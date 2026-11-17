@@ -20,6 +20,30 @@ static inline f32 ByteFloat8032(u8 value, const f64 *bias) {
     return (f32)(convert.d - *bias);
 }
 typedef struct { u8 pad[0x50]; u8 b7:1; u8 b6:1; u8 rest:6; } Flags8032;
+typedef struct GXMemCap8032 {
+    u32 texMap : 4;
+    u32 texSRT : 4;
+    u32 texCoordGen : 4;
+    u32 indSRT : 2;
+    u32 indStage : 3;
+    u32 tevSwap : 1;
+    u32 tevStage : 5;
+    u32 chanCtrl : 1;
+    u32 matCol : 1;
+    u32 alpComp : 1;
+    u32 blendMode : 1;
+    u32 pad : 5;
+} GXMemCap8032;
+#define MEMOFS_TEXSRT8032(c) ((c).texMap * 0x20)
+#define MEMOFS_TEXGEN8032(c) (MEMOFS_TEXSRT8032(c) + (c).texSRT * 0x14)
+#define MEMOFS_CHAN8032(c) (MEMOFS_TEXGEN8032(c) + (c).texCoordGen * 4)
+#define MEMOFS_MATCOL8032(c) (MEMOFS_CHAN8032(c) + (c).chanCtrl * 4)
+#define MEMOFS_SWAP8032(c) (MEMOFS_MATCOL8032(c) + (c).matCol * 4)
+#define MEMOFS_ALP8032(c) (MEMOFS_SWAP8032(c) + (c).tevSwap * 4)
+#define MEMOFS_BLEND8032(c) (MEMOFS_ALP8032(c) + (c).alpComp * 4)
+#define MEMOFS_INDSTAGE8032(c) (MEMOFS_BLEND8032(c) + (c).blendMode * 4)
+#define MEMOFS_INDSRT8032(c) (MEMOFS_INDSTAGE8032(c) + (c).indStage * 4)
+#define MEMOFS_TEV8032(c) (MEMOFS_INDSRT8032(c) + (c).indSRT * 0x14)
 #pragma cplusplus on
 extern "C" s32 MEMAllocFromAllocator(s32,s32);
 extern "C" void *fn_8032A2D0(void *,void *);
@@ -894,19 +918,17 @@ extern "C" void *fn_803265A0(void *arg0, s32 arg1) {
 #pragma global_optimizer on
 #pragma dont_inline on
 #pragma scheduling 750
-s32 fn_803266D0(void *arg0, void *arg1, s32 arg2) {
+s32 fn_803266D0(void *arg0, void * __restrict arg1, s32 arg2) {
  void *fn_80326E60(u32,void*,Resource80326*);
  void fn_8032A530(u8*,u8*);
  Resource80326 res;
  void *parent, *last;
  s32 group, depth;
  u8 *block;
- long i;
+ s32 i;
  void *node, *p;
  s32 tag;
- s32 valid;
- { const u32 magic = 'RLYT'; valid=fn_803251B0((char*)arg1,magic); }
- if(valid){ }else{return 0;}
+ if(!fn_803251B0(arg1,0x524C5954))return 0;
  res.a=0;res.b=0;res.c=0;res.d=arg2;
  parent=0;last=0;group=0;depth=0;i=0;
  block=(u8*)arg1+M2C_FIELD(arg1,u16*,0xC);
@@ -1139,6 +1161,7 @@ static inline void *New80326C(void *arg1, Resource80326 r) { void *p=(void *)MEM
 static inline void *New80326D(void *arg1, Resource80326 r) { void *p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0x104); if(p){if(p)p=fn_8032CCD0(p,arg1,&r);return p;}return 0; }
 static inline void *New80326E(void *arg1, Resource80326 r) { void *p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0xD4); if(p){if(p)p=fn_80324FA0(p,arg1,&r);return p;}return 0; }
 #pragma opt_common_subs reset
+#pragma opt_lifetimes off
 extern "C" void *fn_80326E60(u32 tag, void *arg1, Resource80326 *arg2)
 {
   void *p;
@@ -1279,6 +1302,7 @@ extern "C" void *fn_80326E60(u32 tag, void *arg1, Resource80326 *arg2)
 
   return 0;
 }
+#pragma opt_lifetimes reset
 
 #pragma cplusplus reset
 #pragma global_optimizer reset
@@ -1402,12 +1426,12 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
     u8 *tbl;
     u8 *tsrc;
     u8 *rsrc;
-    u32 cur, initial4C, initial50;
+    u32 cur;
     u8 b12, b23, b24, b25, b27;
     u32 njr, ntr, nur;
     u8 *q;
-    u8 *s2;
     u8 *d2;
+    u8 *s2;
     u32 i;
     u8 ii;
     Header8032 *h;
@@ -1423,7 +1447,6 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
     lst->prev = (u8 *) lst + 4;
     fn_80215630((u8 *) arg0 + 0x3C, (void *) fn_80327390, (void *) fn_803250B0, 4, 4);
 
-    initial50=M2C_FIELD(arg0,u32*,0x50); initial4C=M2C_FIELD(arg0,u32*,0x4C);
     M2C_FIELD(arg0, s16 *, 0x24) = ((const s16 *) lbl_803D8448)[0];
     M2C_FIELD(arg0, s16 *, 0x26) = ((const s16 *) lbl_803D8448)[1];
     M2C_FIELD(arg0, s16 *, 0x28) = ((const s16 *) lbl_803D8448)[2];
@@ -1436,8 +1459,12 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
     M2C_FIELD(arg0, s16 *, 0x36) = 0xFF;
     M2C_FIELD(arg0, s16 *, 0x38) = 0xFF;
     M2C_FIELD(arg0, s16 *, 0x3A) = 0xFF;
-    M2C_FIELD(arg0, u32 *, 0x4C) = initial4C & 0x1F;
-    M2C_FIELD(arg0, u32 *, 0x50) = initial50 & 0x1F;
+    arg0->unk4C_0 = 0; arg0->unk4C_4 = 0; arg0->unk4C_8 = 0; arg0->unk4C_12 = 0;
+    arg0->unk4C_14 = 0; arg0->unk4C_17 = 0; arg0->unk4C_18 = 0; arg0->unk4C_23 = 0;
+    arg0->unk4C_24 = 0; arg0->unk4C_25 = 0; arg0->unk4C_26 = 0;
+    arg0->unk50_0 = 0; arg0->unk50_4 = 0; arg0->unk50_8 = 0; arg0->unk50_12 = 0;
+    arg0->unk50_14 = 0; arg0->unk50_17 = 0; arg0->unk50_18 = 0; arg0->unk50_23 = 0;
+    arg0->unk50_24 = 0; arg0->unk50_25 = 0; arg0->unk50_26 = 0;
     M2C_FIELD(arg0, u8 *, 0x54) = 0;
     M2C_FIELD(arg0, u8 **, 0x58) = 0;
 
@@ -1699,7 +1726,7 @@ extern "C" void fn_803285E0(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, 
     u32 temp_r0;
     u32 temp_r0_2;
     u32 temp_r4;
-    
+    u32 temp_r11;
     u32 temp_r3_2;
     struct { u32 value; } temp_r3_3;
     struct { u32 value; } temp_r6_2;
@@ -1747,13 +1774,13 @@ temp_r4=M2C_FIELD(arg0,volatile u32 *,0x50);
                 f32 value[4]={lbl_803D8460[0],lbl_803D8460[0],lbl_803D8464[0],lbl_803D8464[0]};
 p->x=value[0]; p->y=value[1]; p->angle=lbl_803D8460[0]; p->sx=value[2]; p->sy=value[3];
             }
-            arg7 = M2C_FIELD(arg0, volatile u32 *, 0x4C);
+            temp_r11 = M2C_FIELD(arg0, volatile u32 *, 0x4C);
             ((BitObj *)((u8 *)arg0+4))->unk4C_12 = ((BitObj *)arg0)->unk4C_12;
 temp_r3_2=M2C_FIELD(arg0,volatile u32 *,0x50);
             temp_r3_3.value = (temp_r3_2 >> 0x12U) & 3;
             var_r4.value = 0;
-            arg1 = M2C_FIELD(arg0, u32 *, 0x58);
-            temp_r8_2.value = (u8 *)arg1 + (((arg7 >> 0xCU) & 4) + ((arg7 >> 5U) & 4) + (((arg7 >> 4U) & 4) + ((arg7 >> 6U) & 4)) + ((((arg7 >> 0x18U) & 0xF) * 0x14) + (((arg7 >> 0x12U) & 0x3C) + ((arg7 >> 0x17U) & 0x1E0))) + (((arg7 >> 0xDU) & 0x1C) + ((arg7 >> 3U) & 4)));
+            arg1 = (u32)M2C_FIELD(arg0, u8 **, 0x58);
+            temp_r8_2.value = (u8 *)arg1 + (((temp_r11 >> 0xCU) & 4) + ((temp_r11 >> 5U) & 4) + (((temp_r11 >> 4U) & 4) + ((temp_r11 >> 6U) & 4)) + ((((temp_r11 >> 0x18U) & 0xF) * 0x14) + (((temp_r11 >> 0x12U) & 0x3C) + ((temp_r11 >> 0x17U) & 0x1E0))) + (((temp_r11 >> 0xDU) & 0x1C) + ((temp_r11 >> 3U) & 4)));
             for (; var_r4.value<temp_r3_3.value; ++var_r4.value) {
                 Transform32 *p=(Transform32 *)temp_r8_2.value+var_r4.value;
                 f32 value[4]={lbl_803D8460[0],lbl_803D8460[0],lbl_803D8464[0],lbl_803D8464[0]};
