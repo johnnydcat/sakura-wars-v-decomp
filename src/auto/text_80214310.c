@@ -364,7 +364,7 @@ void fn_80214B9C(void) {
 
 }
 
-#pragma scheduling 602
+#pragma scheduling 7400
 #pragma opt_propagation on
 s32 fn_80214BA0(void *arg0, s32 len, s32 dir) {
     u32 v;
