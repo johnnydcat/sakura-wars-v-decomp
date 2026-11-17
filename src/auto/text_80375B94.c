@@ -2938,22 +2938,19 @@ extern "C" f32 fn_80377790(const f32 *p,const f32 *q,f32 *arg2) {
 #pragma pop
 #pragma pop
 
-#pragma push
-#pragma opt_propagation off
+#pragma opt_propagation on
 f32 fn_803778A8(const f32 *arg0, const f32 *arg1, CollVec4 *out) {
 f32 fn_8039DF18(f32);
 extern const f32 lbl_805757B4, lbl_805757BC;
 f32 dir[4], delta[4], point[4];
 f32 length, distance;
 f32 nx, ny, nz, dx, dy, dz;
-
 length=fn_8039DF20(arg1[4]*arg1[4]+arg1[5]*arg1[5]+arg1[6]*arg1[6]);
 nz=arg1[6]/length; ny=arg1[5]/length; nx=arg1[4]/length;
 dir[0]=nx; dir[1]=ny; dir[2]=nz; dir[3]=lbl_805757B4;
 dz=arg0[2]-arg1[2]; dx=arg0[0]-arg1[0]; dy=arg0[1]-arg1[1];
 delta[0]=dx; delta[1]=dy; delta[2]=dz; delta[3]=lbl_805757B4;
 distance=__fabsf(dir[0]*delta[0]+dir[1]*delta[1]+dir[2]*delta[2]);
-
 if(out) {
 point[0]=dir[0]*distance+arg0[0]; point[1]=dir[1]*distance+arg0[1]; point[2]=dir[2]*distance+arg0[2]; point[3]=lbl_805757B4;
 if(fn_8039DF18(arg1[4]*(point[0]-arg1[0])+arg1[5]*(point[1]-arg1[1])+arg1[6]*(point[2]-arg1[2]))<lbl_805757BC) {
@@ -2973,7 +2970,6 @@ out->z=z;
 }
 return distance;
 }
-#pragma pop
 
 #pragma opt_common_subs off
 f32 fn_80377A4C(const f32 *arg0, f32 *arg1, f32 *arg2) {
@@ -3652,8 +3648,8 @@ block_25:
                 if (var_r30 == 0) {
                     *arg2 = distances[7];
                 }
-                for (var_r21_3=7;var_r21_3>=0;--var_r21_3) {
-                    f32 d=distances[var_r21_3];
+                for (var_r20=7;var_r20>=0;--var_r20) {
+                    f32 d=distances[var_r20];
                     if(d>=zero && d<*arg2) *arg2=d;
                 }
             }
@@ -6561,17 +6557,12 @@ void fn_8037E42C(void *arg0) {
 #pragma push
 #pragma opt_lifetimes on
 s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
-    typedef struct Key58 {
-        f32 f0;
-        s32 i[16];
-        f32 f[5];
-    } Key58;
     s32 fn_8000D7B8(s32);
     M2C_UNK fn_8000D82C(s32);
     void fn_8037E9B4(void *);
-    Key58 *__restrict src;
-    Key58 *__restrict dst;
     u32 i;
+    Key58 *dst;
+    Key58 *src;
 
     if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
         fn_8000D82C(M2C_FIELD(arg0, s32 *, 0x14));
@@ -6583,7 +6574,7 @@ s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
     }
     src = (Key58 *)arg1;
     for (i = 0; i != (u32)arg2; i++, src++) {
-        dst = &M2C_FIELD(arg0, Key58 **, 0x14)[i];
+        dst = (Key58 *)((u8 *)M2C_FIELD(arg0, Key58 **, 0x14) + i * 0x58);
         dst->f0 = src->f0;
         dst->i[0] = src->i[0];
         dst->i[1] = src->i[1];
@@ -6645,6 +6636,7 @@ f32 fn_8037E5C4(f32 arg0, f32 arg1, f32 arg2) {
 
 #pragma push
 #pragma opt_propagation on
+#pragma opt_lifetimes on
 void fn_8037E640(void *arg0, void *arg1, void *arg2, void *arg3) {
 f32 minusBias,plusBias;
 f32 temp_f12_2,a,b,c,d,g,h,i,j,k,l,m,one,temp_f0,temp_f1,temp_f2,temp_f3,var_f4,var_f5,temp_f1b,dx,dy;
@@ -9144,11 +9136,11 @@ v11=M2C_FIELD(arg0,s32*,44);
 *(volatile s32*)&s.fields[10]=v10;
 *(volatile s32*)&s.fields[11]=v11;
 *(void*volatile*)&s.param=arg2;
-*(void*volatile*)&s.zero2=NULL;
-*(void*volatile*)&s.zero1=NULL;
+*(volatile s32*)&s.zero2=0;
+*(volatile s32*)&s.zero1=0;
 *(void*volatile*)&s.a=lbl_80439B38;
 *(void*volatile*)&s.b=lbl_8056B740;
-*(void*volatile*)&s.result=NULL;
+*(volatile s32*)&s.result=0;
 if(((s32 (*)(s32 *,void **))fn_803846C0)(s.fields,&s.a) && s.result)
  M2C_FIELD(s.result,f32*,0x24)=fn_8039DF20(M2C_FIELD(s.result,f32*,0x24));
 return s.result;
@@ -9275,6 +9267,7 @@ Param80382E3C s;
 s32 v11,v10,v9,v8,v7,v6,v5,v4,v3,v2,v1,v0;
 if(!arg1 || !arg0)return NULL;
 if(!arg2)arg2=lbl_8056B760;
+zero=NULL;
 v0=M2C_FIELD(arg0,s32*,0);
 v1=M2C_FIELD(arg0,s32*,4);
 v2=M2C_FIELD(arg0,s32*,8);
@@ -9301,7 +9294,6 @@ v11=M2C_FIELD(arg0,s32*,44);
 *(volatile s32*)&s.fields[10]=v10;
 *(volatile s32*)&s.fields[11]=v11;
 *(void*volatile*)&s.param=arg2;
-zero=NULL;
 *(volatile s32*)&s.zero2=(s32)zero;
 *(volatile s32*)&s.zero1=(s32)zero;
 *(void*volatile*)&s.a=(void*)lbl_80439B48;
@@ -9453,7 +9445,7 @@ void fn_80383BF0(void *arg0, M2C_UNK arg1) {
 
 #pragma opt_lifetimes on
 #pragma push
-#pragma scheduling 7400
+#pragma scheduling 604
 M2C_UNK fn_80383BFC(s32 arg0_,s32 arg1,s32 arg2_) {
 s32 fn_803846C0(s32 *,void **,void *,s32 *,s32 *,s32,s32,s32);
 extern s32 lbl_8056B740[],lbl_80439B58[],lbl_8056B760[];
