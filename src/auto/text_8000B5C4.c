@@ -838,11 +838,8 @@ static inline f32 ReadSwapF32(f32 *p) {
     u32 u = __lwbrx(&v, 0);
     return *(f32 *)&u;
 }
-static inline f32 ReadSwapAt_80051530(f32 *v, f32 *src) {
-    u32 u;
-    *v = *src;
-    u = __lwbrx(v, 0);
-    return *(f32 *)&u;
+static inline u32 SwapWordAt_80051530(f32 *v) {
+    return __lwbrx(v, 0);
 }
 f32 fn_8039E128(f32);
 extern const f32 lbl_805710D8;
@@ -11689,7 +11686,7 @@ y=M2C_FIELD(node,f32*,0x78); x=M2C_FIELD(node,f32*,0x74); M2C_FIELD(lbl_803E50D8
 y=M2C_FIELD(node,f32*,0x80); x=M2C_FIELD(node,f32*,0x74); M2C_FIELD(lbl_803E50D8,f32*,0x24)=x; M2C_FIELD(lbl_803E50D8,f32*,0x28)=y;
 y=M2C_FIELD(node,f32*,0x78); x=M2C_FIELD(node,f32*,0x7C); M2C_FIELD(lbl_803E50D8,f32*,0x3C)=x; M2C_FIELD(lbl_803E50D8,f32*,0x40)=y;
 y=M2C_FIELD(node,f32*,0x80); x=M2C_FIELD(node,f32*,0x7C); M2C_FIELD(lbl_803E50D8,f32*,0x54)=x; M2C_FIELD(lbl_803E50D8,f32*,0x58)=y;
-fn_8036E7B4(&lbl_803E50D8[0].x,4,4,(u8*)node+8);
+fn_8036E7B4(lbl_803E50D8,4,4,(u8*)node+8);
 }
 fn_8036E3A4();fn_80362968(ctx);
 }
@@ -33276,9 +33273,9 @@ f32 step;
         v70[2] = 0;
         v70[3] = 0;
         p = M2C_FIELD(arg0, void **, 0x2C);
-        M2C_FIELD(v70, f32 *, 0) = SwapF32Pair_8005F35C((f32 *) ((u8 *) p + 0x14));
-        M2C_FIELD(v70, f32 *, 4) = SwapF32Pair_8005F35C((f32 *) ((u8 *) p + 0x18));
-        M2C_FIELD(v70, f32 *, 8) = SwapF32Pair_8005F35C((f32 *) ((u8 *) p + 0x1C));
+        M2C_FIELD(v70, f32 *, 0) = SwapF32PairOff_8005F35C(p, 0x14);
+        M2C_FIELD(v70, f32 *, 4) = SwapF32PairOff_8005F35C(p, 0x18);
+        M2C_FIELD(v70, f32 *, 8) = SwapF32PairOff_8005F35C(p, 0x1C);
         fn_803A11D0(M2C_FIELD(arg0, void **, 0x54), M2C_FIELD(arg0, void **, 0x54), v70);
     }
     i = M2C_FIELD(arg0, s32 *, 0x8C);
@@ -40383,10 +40380,11 @@ void fn_80061D18(s32 arg0, s32 arg1, s32 arg2) {
     struct Quat { f32 x, y, z, w; };
     struct Quat sp18;
     struct Quat sp8;
+    u32 t3, t2, t1, t0;
+    u32 t4, t5, t6, t7;
     f32 w, z, y, x;
     f32 rw, rz, ry, rx;
     f32 b, c, a;
-    u32 t3, t2, t1, t0;
     a = M2C_FIELD(arg2, f32 *, 0x60);
     c = M2C_FIELD(arg2, f32 *, 0x68);
     x = -a;
@@ -45845,17 +45843,17 @@ s32 y;
 void *p;
 s32 x;
 char *base=lbl_803E7708;
-s32 *a;
+void *a;
 s32 *b;
 if(M2C_FIELD(arg0,s32 *,4)&0x8000) {
 y=200;
 p=fn_8007F9D4(M2C_FIELD(arg0,s32 *,0x34),-1);
 x=300;
-a=(s32 *)base;
+a=base;
 b=(s32 *)(base+0x10);
 while(p) {
 fn_8039F0F0((f32)x,(f32)y,base+0x208,
-M2C_FIELD(p,s32 *,0xA0), a[M2C_FIELD(p,s32 *,0x9C)],
+M2C_FIELD(p,s32 *,0xA0), ((s32 *)a)[M2C_FIELD(p,s32 *,0x9C)],
 M2C_FIELD(p,s32 *,0x94),M2C_FIELD(p,s32 *,0x98),
 b[M2C_FIELD(p,s32 *,0xA4)],M2C_FIELD(p,s32 *,0xAC));
 y+=12;
