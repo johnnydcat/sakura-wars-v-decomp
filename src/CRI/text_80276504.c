@@ -1,5 +1,9 @@
 /* Functions from 0x80276504 to 0x802813A4, a part of text_8026E0E8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#pragma push
+#pragma inline all
+static inline s32 RingIndex80276F54(s32 index) { return index % 64; }
+#pragma pop
 /* This file's .rodata from 0x803D1EE0: the frame rates (x1000) by stream kind, the timecode converters by kind and
    field mode, then the functions' literal constants. */
 typedef void (*CriTimecodeFn)(s32, s32 *, s32 *, s32 *, s32);
