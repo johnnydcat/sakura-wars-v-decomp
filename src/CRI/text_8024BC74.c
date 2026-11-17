@@ -6298,18 +6298,6 @@ s32 fn_8024F868(void *arg0);
 #pragma cplusplus reset
 #pragma push
 #pragma opt_common_subs off
-#pragma push
-#pragma inline all
-static inline s32 SumWorkSizes_8024F868(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 extra, s32 size) {
-    u32 sum;
-    extra=a+extra;
-    size=(u32)extra+(u32)size;
-    size+=e;
-    sum=b; sum=(s32)sum+c; sum=d+(s32)sum;
-    size=(u32)sum+(u32)size;
-    return (u32)f+(u32)size;
-}
-#pragma pop
 s32 fn_8024F868(void *arg0) {
  M2C_UNK fn_8024E658(s32,...);
  s32 fn_80255568(void);
@@ -6317,7 +6305,8 @@ s32 fn_8024F868(void *arg0) {
  s32 fn_8024E93C();
  s32 fn_8024EBDC(void *);
  s32 f,e,d,c,b,a;
- s32 count,h,w,size,extra,result,total;
+ s32 count,h,w,result,total;
+ u32 size,extra;
  s32 type, frame, sum;
  u32 sum2;
  if(!arg0) {fn_8024E658((s32)(lbl_803CF5AC+0x25));return 0;}
