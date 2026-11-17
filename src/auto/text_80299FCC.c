@@ -901,7 +901,21 @@ static inline void SoundStop(void *arg0) {
 #pragma opt_common_subs off
 #pragma cplusplus off
 #pragma scheduling 750
-void fn_8029A710(void *arg0, s32 arg1) {
+#pragma push
+#pragma inline all
+static inline void SoundAuxValues(f32 *dst, const f32 *src, f32 base) {
+    dst[0] = base + src[0];
+    dst[1] = base + src[1];
+    dst[2] = base + src[2];
+}
+static inline void SoundRemoteValues(f32 *dst, const f32 *src, f32 base) {
+    dst[0] = base * src[0];
+    dst[1] = base * src[1];
+    dst[2] = base * src[2];
+    dst[3] = base * src[3];
+}
+#pragma pop
+void fn_8029A710(void * __restrict arg0, s32 arg1) {
     f32 fn_8029D000();
     f32 fn_8029BEC0(void *);
     f32 fn_802AF870(f32);
