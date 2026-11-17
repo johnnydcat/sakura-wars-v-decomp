@@ -3110,10 +3110,10 @@ void fn_8038BBFC(void *arg0, void *original) {
 u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
     void fn_8039EBFC();
     extern u8 lbl_8056D908[];
-    u16 spA;
-    u16 sp8;
     u16 a;
     u16 b;
+    u16 spA;
+    u16 sp8;
     s32 i;
     u16 *p;
 
@@ -13275,7 +13275,7 @@ void fn_8039F828(f32 *m, const f32 *q) {
     extern f32 lbl_80575BC8;
     extern f32 lbl_80575BCC;
     extern f32 lbl_80575BD0;
-    struct { f32 x, y, z, w; } volatile *qq = (void *)q;
+    const volatile f32 *vq = q;
     f32 zz;
     f32 yy;
     f32 xx;
@@ -13296,11 +13296,11 @@ void fn_8039F828(f32 *m, const f32 *q) {
     f32 a;
     f32 b;
 
-    x = qq->x;
+    x = vq[0];
     two = lbl_80575BD0;
-    y = qq->y;
-    z = qq->z;
-    w = qq->w;
+    y = vq[1];
+    z = vq[2];
+    w = vq[3];
     x2 = two * x;
     y2 = two * y;
     z2 = two * z;
@@ -18098,6 +18098,7 @@ static inline void fn_803A966C_set(void *obj, f32 x, f32 y, f32 z, f32 r, f32 g,
 #pragma auto_inline off
 #pragma push
 #pragma opt_lifetimes reset
+#pragma peephole off
 void fn_803A966C(void *arg0, void *arg1)
 {
     void fn_803A580C();
