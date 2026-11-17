@@ -1528,9 +1528,6 @@ void fn_802BEBD0(void) {
 }
 
 #pragma global_optimizer off
-#pragma push
-#pragma opt_propagation off
-#pragma opt_common_subs off
 s32 fn_802BECB0(void) {
 #pragma dont_inline on
     extern u32 lbl_804A6778[];
