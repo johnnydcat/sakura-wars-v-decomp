@@ -24,17 +24,17 @@ extern const V3_80070C78 lbl_803C9750;
 typedef struct { Entry80070C78 face[7]; u8 msg[0x74]; } FaceTable80070C78;
 typedef struct { Entry80070C78 sprite[3]; u8 msg[0xDC]; } SpriteTable80070C78;
 
-static FaceTable80070C78 lbl_803E7C98 = { { { { 1 } } } };
-static SpriteTable80070C78 lbl_803E7D98 = { { { { 1 } } } };
+FaceTable80070C78 lbl_803E7C98 = { { { { 1 } } } };
+SpriteTable80070C78 lbl_803E7D98 = { { { { 1 } } } };
 
-static V3_80070C78 lbl_803E7EB0 = { 0, 0, (s32)0x8006FF48 };
-static V3_80070C78 lbl_803E7EBC = { 0, 0, (s32)0x8006FF74 };
-static V3_80070C78 lbl_803E7EC8 = { 0, 0, (s32)0x800705D4 };
-static V3_80070C78 lbl_803E7ED4 = { 0, 0, (s32)0x8006FFBC };
-static V3_80070C78 lbl_803E7EE0 = { 0, 0, (s32)0x800703E4 };
-static V3_80070C78 lbl_803E7EEC = { 0, 0, (s32)0x800704E4 };
-static V3_80070C78 lbl_803E7EF8 = { 0, 0, (s32)0x80070A14 };
-static V3_80070C78 lbl_803E7F04 = { 0, 0, (s32)0x80070A60 };
+V3_80070C78 lbl_803E7EB0 = { 0, 0, (s32)0x8006FF48 };
+V3_80070C78 lbl_803E7EBC = { 0, 0, (s32)0x8006FF74 };
+V3_80070C78 lbl_803E7EC8 = { 0, 0, (s32)0x800705D4 };
+V3_80070C78 lbl_803E7ED4 = { 0, 0, (s32)0x8006FFBC };
+V3_80070C78 lbl_803E7EE0 = { 0, 0, (s32)0x800703E4 };
+V3_80070C78 lbl_803E7EEC = { 0, 0, (s32)0x800704E4 };
+V3_80070C78 lbl_803E7EF8 = { 0, 0, (s32)0x80070A14 };
+V3_80070C78 lbl_803E7F04 = { 0, 0, (s32)0x80070A60 };
 #pragma peephole off
 #pragma pool_data on
 #pragma peephole off
