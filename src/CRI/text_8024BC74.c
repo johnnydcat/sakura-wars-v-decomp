@@ -9860,13 +9860,30 @@ void fn_80256028(void *arg0) {
 #pragma pop
 #pragma global_optimizer off
 #pragma push
+#pragma inline all
+#pragma inline_max_size 1000
+static inline void Fill56080(void *arg0, s32 mode) {
+    s32 height = M2C_FIELD(arg0, s16 *, 0xC0E);
+    s32 width = M2C_FIELD(arg0, s16 *, 0xC0C);
+    s32 *p = (s32 *)((u8 *)arg0 + 0xAA4);
+    p[1] = width;
+    M2C_FIELD(arg0, s32 *, 0xAA0) = mode;
+    p[3] = width;
+    p[5] = height;
+    p[7] = height;
+    p[9] = height;
+    p[11] = height;
+}
+#pragma pop
+#pragma push
 #pragma opt_propagation off
 #pragma cplusplus off
 void fn_80256080(void *arg0);
 #pragma cplusplus reset
+#pragma scheduling 750
 void fn_80256080(void *arg0) {
- s32 mode;
  CriEntries56080 entries;
+ register s32 mode;
  s32 height;
  s32 width;
  entries.p = (s32 *)((u8 *)arg0 + 0xAA4);
@@ -11785,6 +11802,8 @@ return result;
 #pragma cplusplus off
 s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
+#pragma push
+#pragma scheduling 750
 s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2) {
     s32 fn_802573D0(u8 *);
     s32 fn_80259508(void *, u8 *, s32);
@@ -11797,8 +11816,8 @@ s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2) {
     u8 *buf;
     u8 *self;
     struct { s32 value; } n;
-    struct { s32 value; } found;
     struct { s32 value; } ret;
+    struct { s32 value; } found;
     s32 size;
 
     self = (u8 *) arg0;
@@ -11846,6 +11865,7 @@ s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2) {
     }
     return ret.value;
 }
+#pragma pop
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
