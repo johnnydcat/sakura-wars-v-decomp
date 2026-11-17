@@ -4271,6 +4271,7 @@ u8 * fn_8023ED88(void);
 #pragma peephole off
 #pragma peephole off
 #pragma optimization_level 4
+#pragma optimization_level 4
 #pragma global_optimizer off
 u8 *fn_8023ED88(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
@@ -8896,10 +8897,9 @@ void fn_80245CF0(void);
 #pragma peephole 1
 void fn_80245CF0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    HookState *state;
+    HookState *state = &lbl_80460E38;
     struct { s32 *p; } counts;
 
-    state = &lbl_80460E38;
     if (state->unk0 == 0) {
         memset(state->running, 0, 0x20);
         memset(&state->callbacks[0], 0, 8);
@@ -8969,6 +8969,7 @@ s32 fn_80245E70(s32 *arg0);
 #pragma peephole on
 #pragma peephole on
 #pragma peephole on
+#pragma opt_propagation off
 s32 fn_80245E70(s32 *arg0) {
 extern const u8 lbl_803CE0E0[440];
 HookState *state=&lbl_80460E38;
@@ -9781,7 +9782,8 @@ for (i = 0, one = 1, ten = 10; i < (s8)((u8 *)arg0)[3]; i++) {
 h = M2C_FIELD(p, s32 *, 8);
 if (h != 0) {
 end = M2C_FIELD(arg0, s32 *, 0x18) * 2;
-addr = M2C_FIELD(p, u32 *, 0x10) + 0x80000000;
+addr = M2C_FIELD(p, u32 *, 0x10);
+addr += 0x80000000;
 end = end + addr - 2;
 current = addr + arg1;
 cmd[0] = one;
