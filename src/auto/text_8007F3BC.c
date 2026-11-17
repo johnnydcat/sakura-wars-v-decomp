@@ -43,6 +43,7 @@ static inline void SetVec8007F3BC(Vec3 *dst, s32 x, s32 y, s32 z) {
 #pragma opt_lifetimes on
 #pragma scheduling 740
 #pragma opt_propagation off
+#pragma opt_lifetimes off
 #pragma scheduling 750
 void fn_8007F3BC(void) {
     extern const Vec3 lbl_803C9750;
