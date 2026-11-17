@@ -14,16 +14,10 @@ typedef struct {
 typedef struct {
     Entry8008ED1C entries[7];
     u8 pad[0x7C];
-} Entries8008ED1C;
-
-typedef struct {
-    u8 pad[0x18];
-    Entries8008ED1C e;
-    Vec3f src[6];
 } Table8008ED1C;
 
-static Table8008ED1C lbl_803EA488 = { { 1 } };
-static Entries8008ED1C lbl_803EA4A0 = { { { { 1 } } } };
+u8 lbl_803EA488[0x18] = { 1 };
+static Table8008ED1C lbl_803EA4A0 = { { { { 1 } } } };
 static Vec3f lbl_803EA5A8 = { 1.0f, 1.0f, 1.0f };
 static Vec3f lbl_803EA5B4 = { 1.0f, 1.0f, 1.0f };
 static Vec3f lbl_803EA5C0 = { 1.0f, 1.0f, 1.0f };
