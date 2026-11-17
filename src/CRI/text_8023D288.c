@@ -890,7 +890,6 @@ s32 fn_8027E748(s32, s32);
 extern s32 lbl_805700FC, lbl_805700F8, lbl_805700F4, lbl_805700F0;
 extern const s32 lbl_803D1C64[25];
 extern u8 lbl_804552C4[12];
-static u8 lbl_804552C4s[12];
 s32 fn_80304440(void *);
 s32 fn_803086D0(void *);
 void DCStoreRange(void *, u32);
