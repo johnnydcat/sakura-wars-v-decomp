@@ -13746,7 +13746,3 @@ extern s32 lbl_8048A02C;
 #pragma fp_contract on
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
-#pragma push
-#pragma inline all
-static inline s32 RingIndex80276F54(s32 index) { return index % 64; }
-#pragma pop
