@@ -7730,8 +7730,7 @@ case 39:
    bits >>= 33-(size>>16);
    M2C_FIELD(arg1,s32*,8)=bits&1;
      }else{   M2C_FIELD(arg1,s32*,0xc)=20;
-   factor=(s32)((bits>>11)&65535)>>2;
-   M2C_FIELD(arg1,s32*,0)=(s8)((u32)factor>>8);
+   { s32 run=(s32)((bits>>11)&65535)>>2; M2C_FIELD(arg1,s32*,0)=(s8)((u32)run>>8); }
   value=(s8)((bits>>13)&255);
  if(((bits>>13)&127)==0){value=(value<<1)|((bits>>5)&255);M2C_FIELD(arg1,s32*,0xc)=28;}
  if(value<0){M2C_FIELD(arg1,s32*,8)=1;value=-value;}else M2C_FIELD(arg1,s32*,8)=0;
