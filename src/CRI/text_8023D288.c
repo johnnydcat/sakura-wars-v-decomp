@@ -8424,19 +8424,36 @@ s32 fn_80245058();
 #pragma cplusplus reset
 #pragma push
 #pragma opt_lifetimes off
-#pragma opt_propagation off
+#pragma scheduling 7400
 s32 fn_80245058(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern const u8 lbl_803CE0E0[440];
+void fn_80249920(s32, M2C_UNK, s32, s32);
 HookState *state=&lbl_80460E38;
 struct HookSlot *slot; s32 i; s32 off; struct HookSlot *base;
-if ((u32)arg0>7) { HookReport2(state,lbl_803CE0E0+0x47); return -1; }
+if ((u32)arg0>7) {
+ const u8 *msg=lbl_803CE0E0+0x47;
+ if (msg==0) HookReportInvokeFn(&state->report,0);
+ else {
+  fn_80249920((s32)state->message,0x100,(s32)msg,0xff);
+  if(state->report.fn) HookReportInvokeFn(&state->report,state->message);
+ }
+ return -1;
+}
 base=state->slots[0]; off=arg0*6;
 for(i=0, slot=base+off;i<6;i++) { if(slot->fn==0) { slot->fn=(s32(*)(s32))arg1; slot->arg=arg2;
     if(arg3) slot->unk8=(s32)arg3; else slot->unk8=(s32)(lbl_803CE0E0+0x6d); break; } slot++; }
-if(i==6) { HookReport2(state,lbl_803CE0E0+0x75); i=-1; }
+if(i==6) {
+ const u8 *msg=lbl_803CE0E0+0x75;
+ if (msg==0) HookReportInvokeFn(&state->report,0);
+ else {
+  fn_80249920((s32)state->message,0x100,(s32)msg,0xff);
+  if(state->report.fn) HookReportInvokeFn(&state->report,state->message);
+ }
+ i=-1;
+}
 return i;
 }
-#pragma opt_propagation reset
+#pragma scheduling reset
 
 #pragma use_lmw_stmw reset
 
@@ -8830,7 +8847,7 @@ void fn_80245CF0(void);
 #pragma peephole 3
 void fn_80245CF0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    HookState *state = &lbl_80460E38;
+    register HookState *state = &lbl_80460E38;
     struct { s32 *p; } counts;
 
     if (state->unk0 == 0) {
@@ -8901,6 +8918,7 @@ s32 fn_80245E70(s32 *arg0);
 #pragma cplusplus off
 s32 fn_80245E70(s32 *arg0);
 #pragma cplusplus reset
+#pragma peephole on
 #pragma peephole on
 #pragma peephole on
 s32 fn_80245E70(s32 *arg0) {
