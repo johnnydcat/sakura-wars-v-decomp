@@ -17222,8 +17222,6 @@ extern "C" void fn_800C4360(void *arg0, s32 arg1) {
 
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
-#pragma push
-#pragma scheduling 750
 extern "C" s32 fn_800C43FC(void *arg0) {
     void *fn_8001BB14(s32);
     s32 *fn_8001E1F0(void *, u32 *);
