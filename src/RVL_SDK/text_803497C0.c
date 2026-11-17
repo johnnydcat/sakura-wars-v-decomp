@@ -1799,7 +1799,6 @@ void ReportOSInfo(void) {
 #pragma global_optimizer off
 #pragma opt_common_subs off
 #pragma scheduling 750
-#pragma peephole off
 void OSInit(void) {
  void SIInit(void);
  void __OSInitAlarm(void); void __OSInitAudioSystem(void); void __OSInitMemoryProtection(void); void __OSInitSram(void); void __OSInitSystemCall(void); void __OSThreadInit(void); void __OSInitIPCBuffer(void);
