@@ -1333,12 +1333,15 @@ static inline void HookCounts_Clear(s32 *counts) {
     counts[4] = 0;
     counts[5] = 0;
 }
+static inline HookState *HookState_Get(void) {
+    return &lbl_80460E38;
+}
 static inline void HookState_Reset(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     HookState *state;
     struct { s32 *p; } counts;
 
-    state = &lbl_80460E38;
+    state = HookState_Get();
     if (state->unk0 == 0) {
         memset(state->running, 0, 0x20);
         memset(&state->callbacks[0], 0, 8);
@@ -10808,16 +10811,17 @@ void fn_802494A4(s32 arg0) {
         fn_80245CF0();
         fn_80245854((s32) fn_80248F88, 0);
         fn_80245868((s32) fn_80249034, 0);
-        settings = (s32 *)((u8 *)base + 0x10);
         if (arg0 == 0) {
-            settings[5] = 0x10;
+            settings = (s32 *)((u32)base + 0x10);
             base[4] = 1;
+            settings[5] = 0x10;
             settings[1] = 8;
             settings[3] = 0xC;
             settings[4] = 0xE;
             settings[6] = 0x18;
         } else {
             s32 *src = (s32 *)arg0;
+            settings = (s32 *)((u32)base + 0x10);
             settings[5] = src[4];
             base[4] = src[0];
             settings[1] = src[1];
