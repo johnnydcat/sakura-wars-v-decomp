@@ -9720,6 +9720,7 @@ s32 fn_802559F8(void *arg0);
 #pragma scheduling 750
 #pragma push
 #pragma opt_lifetimes off
+#pragma opt_store_scheduling off
 s32 fn_802559F8(void *arg0) {
     typedef s32 (*CreateFn)(void *, void *);
     typedef void (*BindFn)(s32, s32);
@@ -9890,25 +9891,19 @@ void fn_80256080(void *arg0);
 #pragma cplusplus reset
 #pragma scheduling 750
 void fn_80256080(void *arg0) {
-    CriEntries56080 entries;
-    s32 mode;
-    s32 height;
-    s32 width;
-
-    entries.p = (s32 *)((u8 *)arg0 + 0xAA4);
-    mode = 4;
-    if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) {
-        mode = -1;
-    }
-    height = M2C_FIELD(arg0, s16 *, 0xC0E);
-    width = M2C_FIELD(arg0, s16 *, 0xC0C);
-    entries.p[1] = width;
-    M2C_FIELD(arg0, s32 *, 0xAA0) = mode;
-    entries.p[3] = width;
-    entries.p[5] = height;
-    entries.p[7] = height;
-    entries.p[9] = height;
-    entries.p[11] = height;
+ CriEntries56080 entries;
+ s32 mode;
+ s32 height;
+ s32 width;
+ entries.p = (s32 *)((u8 *)arg0 + 0xAA4);
+ mode = 4;
+ if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) mode = -1;
+ height = M2C_FIELD(arg0, s16 *, 0xC0E);
+ width = M2C_FIELD(arg0, s16 *, 0xC0C);
+ entries.p[1] = width;
+ M2C_FIELD(arg0, s32 *, 0xAA0) = mode;
+ entries.p[3] = width;
+ entries.p[5] = height; entries.p[7] = height; entries.p[9] = height; entries.p[11] = height;
 }
 #pragma pop
 #pragma peephole on
@@ -11830,8 +11825,8 @@ s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2) {
     u8 *buf;
     u8 *self;
     struct { s32 value; } n;
-    struct { s32 value; } found;
     struct { s32 value; } ret;
+    struct { s32 value; } found;
     s32 size;
 
     self = (u8 *) arg0;
