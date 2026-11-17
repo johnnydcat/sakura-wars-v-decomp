@@ -4224,15 +4224,15 @@ s32 fn_8038DFD4(f32 *arg0, void *arg1, u8 *const *arg2, s32 arg3, f32 arg4) {
 #pragma push
 #pragma scheduling 750
 void fn_8038E078(s32 arg0, s32 arg1, s32 arg2, s32 count, f32 t) {
- f32 *out=(f32 *)arg0; const f32 *a=(const f32 *)arg1, *b=(const f32 *)arg2;
  extern const f32 lbl_80575958, lbl_8057595C;
+ Vec8039318C pos;
+ f32 *out=(f32 *)arg0; const f32 *a=(const f32 *)arg1, *b=(const f32 *)arg2;
  f32 s;
  if(t>lbl_8057595C) t=lbl_8057595C; else if(t<lbl_80575958) t=lbl_80575958;
  s=lbl_8057595C-t;
  for(;count>0;count--,out+=12,a+=12,b+=12) {
  f32 bx=b[4], by=b[5];
  f32 ax=a[4], ay=a[5];
- Vec8039318C pos;
  f32 x,y,z;
  pos.x=a[0]*s+b[0]*t; pos.y=a[1]*s+b[1]*t; pos.z=a[2]*s+b[2]*t;
  out[0]=pos.x;
@@ -5538,8 +5538,6 @@ s32 fn_80390CDC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
 fail:
     return 0;
 }
-
-static inline void ZeroWords4_80390EEC(u32 *p) { p[0] = 0; p[1] = 0; p[2] = 0; p[3] = 0; }
 
 #pragma opt_dead_code off
 s32 fn_80390EEC(s32 arg0_, s32 arg1, s32 arg2, s32 arg3_, void *arg4) {
