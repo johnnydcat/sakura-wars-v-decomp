@@ -1333,7 +1333,7 @@ void fn_80073830(void *arg0) {
 #pragma dont_inline off
 #pragma global_optimizer off
 #pragma scheduling 750
-void fn_800738BC(void *arg0,void *arg1) {
+void fn_800738BC(void *arg0,void * __restrict arg1) {
 M2C_UNK fn_8037D0E8(void*,s32);
 s32 fn_803ACD98(void*,const char*,s32,M2C_UNK);
 u32 strlen(const char*);
@@ -1351,11 +1351,11 @@ s32 current;
 u32 equal;
 str=0;
 fn_803AD000(&it);
-input=*(void**)arg1;
 it.vtable=lbl_80439F78;
+input=*(void**)arg1;
+chosen=0;
 empty=(void*)&lbl_8056EFC0;
 if(input)text=(char*)input+0xC;else text=lbl_8056FC10;
-chosen=0;
 equal=fn_8021C530(text,empty)==0;
 if(equal){fn_803AD01C(&it,0);
 ReleaseString738BC(str);
