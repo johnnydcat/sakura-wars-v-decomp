@@ -8926,7 +8926,6 @@ void fn_80245CF0(void) {
 #pragma pop
 
 #pragma push
-#pragma peephole off
 #pragma opt_propagation off
 #pragma opt_strength_reduction off
 #pragma cplusplus off
