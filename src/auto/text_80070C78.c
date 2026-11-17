@@ -49,7 +49,8 @@ void fn_80070C78(void) {
     lbl_803E7D98.sprite[1].v = lbl_803E7F04;
     lbl_803E7D98.sprite[2].v = lbl_803E7C98.face[6].v;
 }
-#pragma use_lmw_stmw reset
+#pragma peephole reset
+#pragma pool_data reset
 
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B3090)(void) = fn_80070C78;
