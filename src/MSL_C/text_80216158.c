@@ -3349,9 +3349,9 @@ f64 fn_8021C728(s32 max_width, void *proc, void *ReadProcArg, s32 *chars_scanned
     struct Str9 { char s[9]; };
     struct Str5 { char s[5]; };
     extern const struct Str9 lbl_803C9DB0;
-    extern const struct Str5 lbl_80574AC0;
+    extern const u32 lbl_80574AC0;
+    extern const u8 lbl_80574AC4;
     extern const f64 lbl_80574AC8, lbl_80574AD0, lbl_80574AD8;
-    
     void fn_802247D8(void);
     M2C_UNK memset();
     u8 mantissa[8];
@@ -3360,6 +3360,7 @@ f64 fn_8021C728(s32 max_width, void *proc, void *ReadProcArg, s32 *chars_scanned
     struct Str5 nan_str;
     struct Str9 inf_pattern;
     struct Str9 inf_str;
+    s32 scan_state = 1;
     s32 hexv = 0;
     decimal d = {0};
     s32 matched;
@@ -3376,70 +3377,41 @@ f64 fn_8021C728(s32 max_width, void *proc, void *ReadProcArg, s32 *chars_scanned
     s32 sign_seen = 0;
     s32 hex_exp_negative = 0;
     s32 negative = 0;
+    u32 nibble_limit;
     u8 *base;
-    s32 scan_state = 1;
     s32 c, digit, shift, i, bad;
     u8 carry;
     u8 *p;
     f64 v;
 #define ReadProc ((s32 (*)(void *, s32, s32))proc)
 #define hex_value hexv
-
     point = *lbl_8040B7C0[0];
     *overflow = 0;
     c = ReadProc(ReadProcArg, 0, 0);
     inf_str = lbl_803C9DB0;
-    nan_str = lbl_80574AC0;
+    *(u32 *)&nan_str = lbl_80574AC0;
     base = _current_locale;
+    nan_str.s[4] = lbl_80574AC4;
     while (count <= max_width && c != -1 && !(scan_state & 0x1800)) {
         switch (scan_state) {
         case 1:
-            if (MslIsSpaceB(base, c)) {
-                c = ReadProc(ReadProcArg, 0, 0);
-                spaces++;
-                break;
-            }
+            if (MslIsSpaceB(base, c)) { c = ReadProc(ReadProcArg, 0, 0); spaces++; break; }
             switch (MslCtypeUpperB(base, c)) {
-            case '-':
-                negative = 1;
-            case '+':
-                count++;
-                c = ReadProc(ReadProcArg, 0, 0);
-                sign_seen = 1;
-                break;
-            case 'I':
-                count++;
-                c = ReadProc(ReadProcArg, 0, 0);
-                scan_state = 0x4000;
-                break;
-            case 'N':
-                count++;
-                c = ReadProc(ReadProcArg, 0, 0);
-                scan_state = 0x2000;
-                break;
-            default:
-                scan_state = 2;
-                break;
+            case '-': negative = 1;
+            case '+': count++; c = ReadProc(ReadProcArg, 0, 0); sign_seen = 1; break;
+            case 'I': count++; c = ReadProc(ReadProcArg, 0, 0); scan_state = 0x4000; break;
+            case 'N': count++; c = ReadProc(ReadProcArg, 0, 0); scan_state = 0x2000; break;
+            default: scan_state = 2; break;
             }
             break;
         case 0x4000: {
-            char *p;
-            s32 matched;
+            char *p; s32 matched;
             inf_pattern = inf_str;
             p = inf_pattern.s + 1;
             matched = 1;
-            while (matched < 8 && *p == MslCtypeUpperB(base, c)) {
-                p++;
-                matched++;
-                count++;
-                c = ReadProc(ReadProcArg, 0, 0);
-            }
+            while (matched < 8 && *p == MslCtypeUpperB(base, c)) { p++; matched++; count++; c = ReadProc(ReadProcArg, 0, 0); }
             if (matched == 3 || matched == 8) {
-            if (negative) {
-                v = -lbl_8056F5A4;
-            } else {
-                v = lbl_8056F5A4;
-            }
+            if (negative) { v = -lbl_8056F5A4; } else { v = lbl_8056F5A4; }
             *chars_scanned = sign_seen + spaces + matched;
             return v;
             }
@@ -3447,43 +3419,26 @@ f64 fn_8021C728(s32 max_width, void *proc, void *ReadProcArg, s32 *chars_scanned
             break;
         }
         case 0x2000: {
-            s32 arglen;
-            char *p;
-            s32 matched;
+            s32 arglen; char *p; s32 matched;
             nan_pattern = nan_str;
             arglen = 0;
             p = nan_pattern.s + 1;
             matched = 1;
             {
             char nan_arg[32] = {0};
-            while (matched < 4 && *p == MslCtypeUpperB(base, c)) {
-                p++;
-                matched++;
-                count++;
-                c = ReadProc(ReadProcArg, 0, 0);
-            }
+            while (matched < 4 && p[0] == MslCtypeUpperB(base, c)) { matched++; count++; c = ReadProc(ReadProcArg, 0, 0); p++; }
             if (matched == 3 || matched == 4) {
             if (matched == 4) {
                 q = (u8 *)nan_arg;
                 while (arglen < 32 && (MslIsDigitB(base, c) || MslIsAlphaB(base, c) || c == point)) {
-                    *q = c;
-                    arglen++;
-                    q++;
-                    count++;
-                    c = ReadProc(ReadProcArg, 0, 0);
+                    *q = c; arglen++; q++; count++; c = ReadProc(ReadProcArg, 0, 0);
                 }
-                if (c != ')') {
-                    scan_state = 0x1000;
-                    break;
-                }
+                if (c != ')') { scan_state = 0x1000; break; }
                 arglen++;
             }
             nan_arg[arglen] = 0;
-            if (negative) {
-                v = -((f64 (*)(const char *))fn_802247D8)(nan_arg);
-            } else {
-                v = ((f64 (*)(const char *))fn_802247D8)(nan_arg);
-            }
+            if (negative) { v = -((f64 (*)(const char *))fn_802247D8)(nan_arg); }
+            else { v = ((f64 (*)(const char *))fn_802247D8)(nan_arg); }
             *chars_scanned = sign_seen + matched + (arglen + spaces);
             return v;
             }
@@ -3492,163 +3447,77 @@ f64 fn_8021C728(s32 max_width, void *proc, void *ReadProcArg, s32 *chars_scanned
             break;
         }
         case 2:
-            if (c == point) {
-                scan_state = 0x10;
-                count++;
-                c = ReadProc(ReadProcArg, 0, 0);
-                break;
-            }
-            if (!MslIsDigitB(base, c)) {
-                scan_state = 0x1000;
-                break;
-            }
+            if (c == point) { scan_state = 0x10; count++; c = ReadProc(ReadProcArg, 0, 0); break; }
+            if (!MslIsDigitB(base, c)) { scan_state = 0x1000; break; }
             if (c == '0') {
-                count++;
-                c = ReadProc(ReadProcArg, 0, 0);
-                if (MslCtypeUpperB(base, c) == 'X') {
-                    hex_value = 1;
-                    scan_state = 0x8000;
-                } else {
-                    scan_state = 4;
-                }
-            } else {
-                scan_state = 8;
-            }
+                count++; c = ReadProc(ReadProcArg, 0, 0);
+                if (MslCtypeUpperB(base, c) == 'X') { hex_value = 1; scan_state = 0x8000; } else { scan_state = 4; }
+            } else { scan_state = 8; }
             break;
-        case 3:
-            break;
+        case 3: break;
         case 4:
-            if (c == '0') {
-                count++;
-                c = ReadProc(ReadProcArg, 0, 0);
-            } else {
-                scan_state = 8;
-            }
+            if (c == '0') { count++; c = ReadProc(ReadProcArg, 0, 0); } else { scan_state = 8; }
             break;
         case 8:
             if (!MslIsDigitB(base, c)) {
-                if (c == point) {
-                    scan_state = 0x20;
-                    count++;
-                    c = ReadProc(ReadProcArg, 0, 0);
-                } else {
-                    scan_state = 0x40;
-                }
+                if (c == point) { scan_state = 0x20; count++; c = ReadProc(ReadProcArg, 0, 0); } else { scan_state = 0x40; }
                 break;
             }
-            if (d.sig.length < 20) {
-                d.sig.text[d.sig.length++] = c;
-            } else {
-                exp_adjust++;
-            }
-            count++;
-            c = ReadProc(ReadProcArg, 0, 0);
+            if (d.sig.length < 20) { d.sig.text[d.sig.length++] = c; } else { exp_adjust++; }
+            count++; c = ReadProc(ReadProcArg, 0, 0);
             break;
         case 0x10:
-            if (!MslIsDigitB(base, c)) {
-                scan_state = 0x1000;
-            } else {
-                scan_state = 0x20;
-            }
+            if (!MslIsDigitB(base, c)) { scan_state = 0x1000; } else { scan_state = 0x20; }
             break;
         case 0x20:
-            if (!MslIsDigitB(base, c)) {
-                scan_state = 0x40;
-                break;
-            }
+            if (!MslIsDigitB(base, c)) { scan_state = 0x40; break; }
             if (d.sig.length < 20) {
-                if (c != '0' || d.sig.length != 0) {
-                    d.sig.text[d.sig.length++] = c;
-                }
+                if (c != '0' || d.sig.length != 0) { d.sig.text[d.sig.length++] = c; }
                 exp_adjust--;
             }
-            count++;
-            c = ReadProc(ReadProcArg, 0, 0);
+            count++; c = ReadProc(ReadProcArg, 0, 0);
             break;
         case 0x40:
-            if (MslCtypeUpperB(base, c) == 'E') {
-                scan_state = 0x80;
-                count++;
-                c = ReadProc(ReadProcArg, 0, 0);
-            } else {
-                scan_state = 0x800;
-            }
+            if (MslCtypeUpperB(base, c) == 'E') { scan_state = 0x80; count++; c = ReadProc(ReadProcArg, 0, 0); } else { scan_state = 0x800; }
             break;
         case 0x80:
-            if (c == '+') {
-                count++;
-                c = ReadProc(ReadProcArg, 0, 0);
-            } else if (c == '-') {
-                count++;
-                c = ReadProc(ReadProcArg, 0, 0);
-                exp_negative = 1;
-            }
+            if (c == '+') { count++; c = ReadProc(ReadProcArg, 0, 0); }
+            else if (c == '-') { count++; c = ReadProc(ReadProcArg, 0, 0); exp_negative = 1; }
             scan_state = 0x100;
             break;
         case 0x100:
-            if (!MslIsDigitB(base, c)) {
-                scan_state = 0x1000;
-                break;
-            }
-            if (c == '0') {
-                scan_state = 0x200;
-                count++;
-                c = ReadProc(ReadProcArg, 0, 0);
-            } else {
-                scan_state = 0x400;
-            }
+            if (!MslIsDigitB(base, c)) { scan_state = 0x1000; break; }
+            if (c == '0') { scan_state = 0x200; count++; c = ReadProc(ReadProcArg, 0, 0); } else { scan_state = 0x400; }
             break;
         case 0x200:
-            if (c == '0') {
-                count++;
-                c = ReadProc(ReadProcArg, 0, 0);
-            } else {
-                scan_state = 0x400;
-            }
+            if (c == '0') { count++; c = ReadProc(ReadProcArg, 0, 0); } else { scan_state = 0x400; }
             break;
         case 0x400:
-            if (!MslIsDigitB(base, c)) {
-                scan_state = 0x800;
-                break;
-            }
+            if (!MslIsDigitB(base, c)) { scan_state = 0x800; break; }
             exponent = exponent * 10 + c - '0';
-            if (exponent > 308) {
-                *overflow = 1;
-            }
-            count++;
-            c = ReadProc(ReadProcArg, 0, 0);
+            if (exponent > 308) { *overflow = 1; }
+            count++; c = ReadProc(ReadProcArg, 0, 0);
             break;
         case 0x8000:
             switch (hex_value) {
             case 1:
+                nibble_limit=(sizeof(mantissa)-1)*2;
                 memset(mantissa, 0, sizeof(mantissa));
                 q = mantissa;
                 nibbles = 0;
                 nibble_index = 0;
                 hex_value = 2;
-                count++;
-                c = ReadProc(ReadProcArg, 0, 0);
+                count++; c = ReadProc(ReadProcArg, 0, 0);
                 break;
             case 2:
-                if (c == '0') {
-                    count++;
-                    c = ReadProc(ReadProcArg, 0, 0);
-                } else {
-                    hex_value = 4;
-                }
+                if (c == '0') { count++; c = ReadProc(ReadProcArg, 0, 0); } else { hex_value = 4; }
                 break;
             case 4:
                 if (!MslIsXDigitB(base, c)) {
-                    if (c == point) {
-                        hex_value = 8;
-                        count++;
-                        c = ReadProc(ReadProcArg, 0, 0);
-                    } else {
-                        hex_value = 0x10;
-                    }
+                    if (c == point) { hex_value = 8; count++; c = ReadProc(ReadProcArg, 0, 0); } else { hex_value = 0x10; }
                     break;
                 }
-                if (nibbles < (sizeof(mantissa) - 1) * 2) {
+                if (nibbles < nibble_limit) {
                     nibbles++;
                     { u8 next; u8 packed = q[nibble_index / 2];
                     s32 u = MslCtypeUpperB(base, c);
@@ -3656,156 +3525,87 @@ f64 fn_8021C728(s32 max_width, void *proc, void *ReadProcArg, s32 *chars_scanned
                     if (u >= 'A') digit = u - '7';
                     { u8 low = (u8)digit; u8 high = (u8)(digit << 4);
                     next = packed | high; if (nibble_index % 2) next = packed | low; } q[nibble_index++ / 2] = next; }
-                    count++;
-                    c = ReadProc(ReadProcArg, 0, 0);
+                    count++; c = ReadProc(ReadProcArg, 0, 0);
                     break;
                 }
-                count++;
-                c = ReadProc(ReadProcArg, 0, 0);
+                count++; c = ReadProc(ReadProcArg, 0, 0);
                 break;
             case 8:
-                if (!MslIsXDigitB(base, c)) {
-                    hex_value = 0x10;
-                    break;
-                }
-                if (nibbles < (sizeof(mantissa) - 1) * 2) {
+                if (!MslIsXDigitB(base, c)) { hex_value = 0x10; break; }
+                if (nibbles < nibble_limit) {
                     { u8 next; u8 packed = q[nibble_index / 2];
                     s32 u = MslCtypeUpperB(base, c);
                     digit = u - '0';
                     if (u >= 'A') digit = u - '7';
                     { u8 low = (u8)digit; u8 high = (u8)(digit << 4);
                     next = packed | high; if (nibble_index % 2) next = packed | low; } q[nibble_index++ / 2] = next; }
-                    count++;
-                    c = ReadProc(ReadProcArg, 0, 0);
+                    count++; c = ReadProc(ReadProcArg, 0, 0);
                     break;
                 }
-                count++;
-                c = ReadProc(ReadProcArg, 0, 0);
+                count++; c = ReadProc(ReadProcArg, 0, 0);
                 break;
             case 0x10:
-                if (MslCtypeUpperB(base, c) == 'P') {
-                    hex_value = 0x20;
-                    count++;
-                    c = ReadProc(ReadProcArg, 0, 0);
-                } else {
-                    scan_state = 0x800;
-                }
+                if (MslCtypeUpperB(base, c) == 'P') { hex_value = 0x20; count++; c = ReadProc(ReadProcArg, 0, 0); } else { scan_state = 0x800; }
                 break;
             case 0x20:
-                if (c == '-') {
-                    hex_exp_negative = 1;
-                } else if (c != '+') {
-                    ReadProc(ReadProcArg, c, 1);
-                    count--;
-                }
+                if (c == '-') { hex_exp_negative = 1; }
+                else if (c != '+') { ReadProc(ReadProcArg, c, 1); count--; }
                 hex_value = 0x40;
-                count++;
-                c = ReadProc(ReadProcArg, 0, 0);
+                count++; c = ReadProc(ReadProcArg, 0, 0);
                 break;
             case 0x40:
-                if (!MslIsDigitB(base, c)) {
-                    scan_state = 0x1000;
-                    break;
-                }
-                if (c == '0') {
-                    hex_value = 0x80;
-                    count++;
-                    c = ReadProc(ReadProcArg, 0, 0);
-                } else {
-                    hex_value = 0x100;
-                }
+                if (!MslIsDigitB(base, c)) { scan_state = 0x1000; break; }
+                if (c == '0') { hex_value = 0x80; count++; c = ReadProc(ReadProcArg, 0, 0); } else { hex_value = 0x100; }
                 break;
             case 0x80:
-                if (c == '0') {
-                    count++;
-                    c = ReadProc(ReadProcArg, 0, 0);
-                } else {
-                    hex_value = 0x100;
-                }
+                if (c == '0') { count++; c = ReadProc(ReadProcArg, 0, 0); } else { hex_value = 0x100; }
                 break;
             case 0x100:
-                if (!MslIsDigitB(base, c)) {
-                    scan_state = 0x800;
-                    break;
-                }
+                if (!MslIsDigitB(base, c)) { scan_state = 0x800; break; }
                 hex_exponent = hex_exponent * 10 + c - '0';
-                if (exponent > 0x7fff) {
-                    *overflow = 1;
-                }
-                count++;
-                c = ReadProc(ReadProcArg, 0, 0);
+                if (exponent > 0x7fff) { *overflow = 1; }
+                count++; c = ReadProc(ReadProcArg, 0, 0);
                 break;
             }
             break;
         }
     }
-    if (scan_state != 0x8000) {
-        bad = !(scan_state & 0xe2c);
-    } else {
-        bad = 0;
-        if (count - 1 <= 2 || !(hex_value & 0x18e)) bad = 1;
-    }
-    if (bad) {
-        *chars_scanned = 0;
-    } else {
-        *chars_scanned = count + spaces - 1;
-    }
+    if (scan_state != 0x8000) { bad = !(scan_state & 0xe2c); }
+    else { bad = 0; if (count - 1 <= 2 || !(hex_value & 0x18e)) bad = 1; }
+    if (bad) { *chars_scanned = 0; } else { *chars_scanned = count + spaces - 1; }
     ReadProc(ReadProcArg, c, 1);
     if (hex_value == 0) {
-        if (exp_negative) {
-            exponent = -exponent;
-        }
+        if (exp_negative) { exponent = -exponent; }
         {
             u8 *t;
             i = d.sig.length;
             t = &d.sig.text[i];
-            while (i-- != 0 && *--t == '0') {
-                exp_adjust++;
-            }
+            while (i-- != 0 && *--t == '0') { exp_adjust++; }
             d.sig.length = i + 1;
         }
-        if (d.sig.length == 0) {
-            d.sig.text[d.sig.length++] = '0';
-        }
+        if (d.sig.length == 0) { d.sig.text[d.sig.length++] = '0'; }
         if (exponent < -308 || exponent > 308) {
-            if (*overflow == 0 && d.sig.text[0] == '0' && d.sig.text[1] == 0) {
-                return lbl_80574AC8;
-            }
+            if (*overflow == 0 && d.sig.text[0] == '0' && d.sig.text[1] == 0) { return lbl_80574AC8; }
             *overflow = 1;
         }
         exponent += exp_adjust;
         if (*overflow != 0) {
-            if (exp_negative) {
-                return lbl_80574AC8;
-            }
-            if (negative) {
-                return -lbl_8056F5A8;
-            }
+            if (exp_negative) { return lbl_80574AC8; }
+            if (negative) { return -lbl_8056F5A8; }
             return lbl_8056F5A8;
         }
         d.exp = exponent;
         v = fn_8021739C(&d);
-        if (lbl_80574AC8 != v && v < lbl_80574AD0) {
-            *overflow = 1;
-        } else if (v > lbl_80574AD8) {
-            *overflow = 1;
-            v = lbl_8056F5A8;
-        }
-        if (negative && (scan_state & 0xe2c)) {
-            v = -v;
-        }
+        if (lbl_80574AC8 != v && v < lbl_80574AD0) { *overflow = 1; }
+        else if (v > lbl_80574AD8) { *overflow = 1; v = lbl_8056F5A8; }
+        if (negative && (scan_state & 0xe2c)) { v = -v; }
         return v;
     }
     p = result.bytes;
-    if (hex_exp_negative) {
-        hex_exponent = -hex_exponent;
-    }
+    if (hex_exp_negative) { hex_exponent = -hex_exponent; }
     hex_exponent += nibbles * 4;
     i = 0;
-    while ((u32)i < 4 && (mantissa[0] & (0x80 >> i)) == 0) {
-        i++;
-        hex_exponent--;
-    }
+    while ((u32)i < 4 && (mantissa[0] & (0x80 >> i)) == 0) { i++; hex_exponent--; }
     shift = i + 1;
     hex_exponent--;
     if (shift != 0) {
@@ -3818,15 +3618,12 @@ f64 fn_8021C728(s32 max_width, void *proc, void *ReadProcArg, s32 *chars_scanned
     }
     memset(p, 0, 8);
     {
-        u32 bit = 0;
-        
+        s32 bit = 0;
         u8 *dst = &result.bytes[1];
         for (i = 0; i < 7; i++) {
             u8 b = mantissa[i];
             digit = bit + 0xc;
-            if (bit + 8 > 0x34) {
-                b = (u8)(b & (u8)(0xff << (0x34 - bit)));
-            }
+            if ((u32)(bit + 8) > 0x34) { b = (u8)(b & (u8)(0xff << (0x34 - bit))); }
             digit &= 7;
             *dst |= (u8)(b >> digit);
             dst++;
@@ -3836,16 +3633,11 @@ f64 fn_8021C728(s32 max_width, void *proc, void *ReadProcArg, s32 *chars_scanned
     }
     hex_exponent += exponent;
     hex_exponent += 0x3ff;
-    if (hex_exponent & ~0x7ff) {
-        *overflow = 1;
-        return lbl_80574AC8;
-    }
+    if (hex_exponent & ~0x7ff) { *overflow = 1; return lbl_80574AC8; }
     hex_exponent <<= 21;
     result.bytes[0] = (u8)(result.bytes[0] | (u8)((u32)hex_exponent >> 25));
     result.bytes[1] = (u8)(result.bytes[1] | (u8)(hex_exponent >> 17));
-    if (negative) {
-        result.bytes[0] = (u8)(result.bytes[0] | 0x80);
-    }
+    if (negative) { result.bytes[0] = (u8)(result.bytes[0] | 0x80); }
     return result.value;
 #undef hex_value
 #undef ReadProc
@@ -4891,7 +4683,6 @@ u16 *fn_8021E4D8(u16*,u32,s32);
 u32 fn_802183B0(u16*,s8*,u32);
 s32 fn_80218330(u16*,u8*,s32);
 extern const char lbl_803CA3C0[];
-#pragma global_optimizer on
 s32 fn_8021FC9C(void *output_fn, void *output_arg, void *format, void *arg, s32 check) {
     extern const u16 lbl_8040C088[];
     extern const char lbl_803CA3C0[];
@@ -4900,13 +4691,13 @@ s32 fn_8021FC9C(void *output_fn, void *output_arg, void *format, void *arg, s32 
     s32 value;
     s64 llvalue;
     u16 buffer[0x200];
-    u16 *buffer_end = &buffer[0x1FF];
+    u16 *buffer_end;
     u16 *u16_ptr;
     s32 length;
     s32 num_u16s;
     const u16 *wide_lits = lbl_8040C088;
-    s32 total;
-    u16 *format_ptr;
+    s32 total = 0;
+    u16 *format_ptr = (u16 *) format;
     u16 *percent;
     void *__va_arg(va_list, s32);
     const u16 *fn_8021E500(const u16 *, va_list *, wprint_format *);
@@ -4921,7 +4712,8 @@ u32 strlen(s8 *);
     u16 *fn_8021F50C(u16 *, wprint_format *, f64);
     u16 *fn_8021EF90(u16 *, wprint_format *, f64);
 
-    for (total=0, format_ptr=(u16*)format; *format_ptr != 0;) {
+    buffer_end = buffer + 0x1FF;
+    while (*format_ptr != 0) {
         percent = fn_802207D0(format_ptr, '%');
         if (percent == 0) {
             length = fn_80220720(format_ptr);
