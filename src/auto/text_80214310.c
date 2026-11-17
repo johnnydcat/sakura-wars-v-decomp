@@ -361,7 +361,7 @@ void fn_80214B9C(void) {
 
 }
 
-#pragma scheduling 750
+#pragma scheduling 7400
 #pragma opt_propagation on
 s32 fn_80214BA0(void *arg0, s32 len, s32 dir) {
     u32 v;
@@ -382,9 +382,7 @@ s32 fn_80214BA0(void *arg0, s32 len, s32 dir) {
         u8 *data = arg0;
         v = *(volatile u32 *)0xCD006838;
         for (i = 0; i < len; i++) {
-            u8 b = (u8) (v >> ((3 - i) * 8));
-            *data = b;
-            data++;
+            *data++ = v >> ((3 - i) * 8);
         }
     }
     return 1;
