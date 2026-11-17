@@ -904,7 +904,9 @@ s32 fn_803266D0(void *arg0, void *arg1, s32 arg2) {
  s32 i;
  void *node, *p;
  s32 tag;
- if(!fn_803251B0(arg1,0x524C5954))return 0;
+ s32 valid;
+ valid=fn_803251B0(arg1,0x524C5954);
+ if(valid){ }else{return 0;}
  res.a=0;res.b=0;res.c=0;res.d=arg2;
  parent=0;last=0;group=0;depth=0;i=0;
  block=(u8*)arg1+M2C_FIELD(arg1,u16*,0xC);
@@ -1162,24 +1164,24 @@ extern "C" void *fn_80326E60(u32 tag, void *arg1, Resource80326 *arg2)
       u32 copy[4];
       u32 *s = (u32 *) arg2;
       s32 a1 = (s32) arg1;
-      u32 d;
       u32 c;
       u32 b;
       u32 a;
+      u32 d;
+      d = s[3];
       a = s[0];
       b = s[1];
       c = s[2];
-      d = s[3];
       copy[0] = a;
-      copy[2] = c;
       copy[1] = b;
+      copy[2] = c;
       copy[3] = d;
       p = (void *) MEMAllocFromAllocator(lbl_804E73B8[0], 0xEC);
       if (p)
       {
         if (p)
         {
-          p = fn_8032B2C0(p, (void *) a1, &copy);
+          p = ((void *(*)(void *,void *,void *)) fn_8032B2C0)(p, (void *) a1, &copy);
         }
         return p;
       }
@@ -1191,14 +1193,14 @@ extern "C" void *fn_80326E60(u32 tag, void *arg1, Resource80326 *arg2)
       u32 copy[4];
       u32 *s = (u32 *) arg2;
       s32 a1 = (s32) arg1;
-      u32 d;
       u32 c;
       u32 b;
       u32 a;
+      u32 d;
+      d = s[3];
       a = s[0];
       b = s[1];
       c = s[2];
-      d = s[3];
       copy[0] = a;
       copy[1] = b;
       copy[2] = c;
@@ -1220,14 +1222,14 @@ extern "C" void *fn_80326E60(u32 tag, void *arg1, Resource80326 *arg2)
       u32 copy[4];
       u32 *s = (u32 *) arg2;
       s32 a1 = (s32) arg1;
-      u32 d;
       u32 c;
       u32 b;
       u32 a;
+      u32 d;
+      d = s[3];
       a = s[0];
       b = s[1];
       c = s[2];
-      d = s[3];
       copy[0] = a;
       copy[1] = b;
       copy[2] = c;
@@ -1249,14 +1251,14 @@ extern "C" void *fn_80326E60(u32 tag, void *arg1, Resource80326 *arg2)
       u32 copy[4];
       u32 *s = (u32 *) arg2;
       s32 a1 = (s32) arg1;
-      u32 d;
       u32 c;
       u32 b;
       u32 a;
+      u32 d;
+      d = s[3];
       a = s[0];
       b = s[1];
       c = s[2];
-      d = s[3];
       copy[0] = a;
       copy[1] = b;
       copy[2] = c;
@@ -1474,12 +1476,14 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
     nrec = 8;
     if (c.nrec <= 8) nrec = c.nrec;
 
+    u32 flag25 = c.b25;
+    u32 flag27 = c.b27;
     njr = c.njr;
     b12 = c.b12;
     b23 = c.b23;
     nj = 3;
-    b27 = -(s32)c.b27 < 0;
-    b25 = -(s32)c.b25 < 0;
+    b27 = ((0u - flag27) | flag27) >> 31;
+    b25 = ((0u - flag25) | flag25) >> 31;
     b24 = c.b24;
     if (njr <= 3) nj = njr;
     ntr = c.ntr;
@@ -1760,8 +1764,10 @@ p->x=value[0]; p->y=value[1]; p->angle=lbl_803D8460[0]; p->sx=value[2]; p->sy=va
             if ((M2C_FIELD(arg0, volatile u32 *, 0x50) >> 8U) & 1) {
                 u32 bits = M2C_FIELD(arg0, volatile u32 *, 0x4C);
                 u8 *cell = M2C_FIELD(arg0, u8 **, 0x58) + (((bits >> 0x18U) & 0xF) * 0x14) + (((bits >> 0x12U) & 0x3C) + ((bits >> 0x17U) & 0x1E0));
-                cell[1] = cell[0] = 1;
-                cell[3] = cell[2] = 0;
+                cell[0] = 1;
+                cell[1] = 1;
+                cell[2] = 0;
+                cell[3] = 0;
             }
             ((BitObj *)((u8 *)arg0+4))->unk4C_24 = ((BitObj *)arg0)->unk4C_24;
             if ((M2C_FIELD(arg0, volatile u32 *, 0x50) >> 7U) & 1) {
@@ -1784,7 +1790,8 @@ p->x=value[0]; p->y=value[1]; p->angle=lbl_803D8460[0]; p->sx=value[2]; p->sy=va
                 u8 *cell = M2C_FIELD(arg0, u8 **, 0x58) + (((bits >> 0x18U) & 0xF) * 0x14) + (((bits >> 0x12U) & 0x3C) + ((bits >> 0x17U) & 0x1E0)) + (((bits >> 6U) & 4) + (((bits >> 0xCU) & 4) + ((bits >> 5U) & 4)));
                 cell[0] = 0x77;
                 cell[1] = 0;
-                cell[3] = cell[2] = 0;
+                cell[2] = 0;
+                cell[3] = 0;
             }
             ((BitObj *)((u8 *)arg0+4))->unk4C_26 = ((BitObj *)arg0)->unk4C_26;
             if ((M2C_FIELD(arg0, volatile u32 *, 0x50) >> 5U) & 1) {
@@ -2085,7 +2092,7 @@ s32 fn_803291C0(void *arg0, s32 arg1, u8 arg2) {
         ((u8 *)&colorw)[3] = res[3];
         argCopy = colorw;
         GXSetChanMatColor(4, &argCopy);
-        ret = ret == 0 && (u32)(colorw + 0x10000) != 0xFFFF;
+        ret = ret != 0 || (u32)(colorw + 0x10000) != 0xFFFF;
     }
     any = 0;
     for (i = 0; i < 10; i++) used[i] = 0;
