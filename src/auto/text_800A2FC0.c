@@ -7413,7 +7413,8 @@ fail:
 #pragma use_lmw_stmw reset
 
 #pragma push
-#pragma global_optimizer on
+#pragma global_optimizer off
+#pragma opt_lifetimes off
 s32 fn_800B01D4(void *arg0,s32 *arg1) {
 s32 fn_800BE65C(s32 *);
 s32 fn_8000D7B8(s32);
