@@ -13089,6 +13089,7 @@ s32 fn_8025B0B8(void) {
 #pragma cplusplus off
 void fn_8025B0C0(s32 arg0);
 #pragma cplusplus reset
+#pragma push
 void fn_8025B0C0(s32 arg0) {
     typedef struct BaseB0 { u8 first[1024]; } BaseB0;
     void fn_8025B1C4(void);
