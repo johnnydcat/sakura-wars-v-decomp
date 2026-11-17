@@ -4417,9 +4417,9 @@ typedef struct SumEntry { s32 id; s32 count; s32 total; SumItem *items; } SumEnt
 #pragma opt_common_subs off
 #pragma opt_lifetimes off
 s32 fn_800A9A78(void *arg0, s32 arg1) {
+    SumEntry *entry;
     s32 i;
     s32 sum;
-    SumEntry *entry;
     entry = fn_800A9994(arg0, arg1);
     sum = 0;
     for (i = 0; i < entry->count; i++) {
@@ -10832,7 +10832,6 @@ void fn_800B7358(void) {
 #pragma scheduling 750
 #pragma scheduling 750
 s32 fn_800B735C(void *arg0, void *arg1, s32 arg2, u32 *arg3) {
-#pragma scheduling 603
     void fn_8039E2A8(s32, void *, void *);
     u8 *p = arg0;
     u8 i;
@@ -10861,7 +10860,6 @@ s32 fn_800B735C(void *arg0, void *arg1, s32 arg2, u32 *arg3) {
     }
     fn_8039E2A8(arg2, (u8 *)arg0 + 0x14, arg1);
     return 1;
-#pragma scheduling 750
 }
 
 void fn_800B74E0(void *arg0, void *arg1) {
@@ -10947,7 +10945,6 @@ void fn_800B75A8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f
     s32 pos;
     s32 color;
     f32 sv,cv,t;
-f32 endSin;
 struct {f32 value;} z;
     u8 *q;
     u8 *p;
@@ -10988,19 +10985,19 @@ s32 tailOffset;
         color = fn_803A0C8C(arg3, arg4, t);
         M2C_FIELD((void*)pos, s32 *, 0x1C) = color;
         M2C_FIELD((void*)pos, s32 *, 0x0C) = color;
-        i++;
         dist += M2C_FIELD(arg0, s32 *, 0x18);
+        i++;
     }
     pos = arg2;
-    endSin = fn_8039DFA8(pos);
+    sv = fn_8039DFA8(pos);
     cv = fn_8039DFF4(pos);
     tailOffset = n * 0x20;
     p = buf + tailOffset;
     q = buf + (n * 2 + 1) * 0x10;
     M2C_FIELD(buf + tailOffset, f32 *, 0x00) = M2C_FIELD(arg0, f32 *, 0x08) * cv + M2C_FIELD(arg0, f32 *, 0x00);
-    M2C_FIELD(p, f32 *, 0x04) = M2C_FIELD(arg0, f32 *, 0x04) - M2C_FIELD(arg0, f32 *, 0x0C) * endSin;
+    M2C_FIELD(p, f32 *, 0x04) = M2C_FIELD(arg0, f32 *, 0x04) - M2C_FIELD(arg0, f32 *, 0x0C) * sv;
     M2C_FIELD(q, f32 *, 0x00) = M2C_FIELD(arg0, f32 *, 0x10) * cv + M2C_FIELD(arg0, f32 *, 0x00);
-    M2C_FIELD(q, f32 *, 0x04) = M2C_FIELD(arg0, f32 *, 0x04) - M2C_FIELD(arg0, f32 *, 0x14) * endSin;
+    M2C_FIELD(q, f32 *, 0x04) = M2C_FIELD(arg0, f32 *, 0x04) - M2C_FIELD(arg0, f32 *, 0x14) * sv;
     M2C_FIELD(q, f32 *, 0x08) = lbl_80571E00;
     M2C_FIELD(p, f32 *, 0x08) = lbl_80571E00;
     M2C_FIELD(p, s32 *, 0x0C) = arg4;
