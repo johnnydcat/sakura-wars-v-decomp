@@ -8792,7 +8792,6 @@ void fn_800E5C68(s32 arg0);
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
-#pragma scheduling 750
 void fn_800E5C68(s32 arg0) {
     struct Str { u8 pad[8]; s32 ref; };
     struct TBox { u8 *value; };
@@ -8814,7 +8813,7 @@ void fn_800E5C68(s32 arg0) {
 
     e = &lbl_803BB5B8[arg0];
     n = (e->count + 8) / 9;
-    fn_8000ECA8(lbl_803BB628 + 0x18, lbl_803F7308[arg0]);
+    fn_8000ECA8(&lbl_803BB628[0x18], lbl_803F7308[arg0]);
     t = *(struct TBox *)&e->tbl;
     for (i = 0; i < n; i++) {
         fn_8000ECA8(lbl_803BB628 + 0x31, i + 1);
