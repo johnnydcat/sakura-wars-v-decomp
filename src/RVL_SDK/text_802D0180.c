@@ -2147,6 +2147,7 @@ BTA_DmSetVisibility(0,1);
 #pragma global_optimizer on
 #pragma global_optimizer on
 #pragma pool_data on
+typedef struct { u8 hid[0x9FC]; } WudBlock802D0180;
 #pragma push
 #pragma global_optimizer off
 void fn_802D0E30(void *arg0) {
@@ -2162,7 +2163,7 @@ void fn_802D0E30(void *arg0) {
  status=BTA_DmAddDevice(p+0x40,p+0x46,0,0);
  WUD_DEBUGPrint((s32)(str+0x97C),status);
  if(memcmp(p,str+0x268,16)==0 || (memcmp(p,str+0x27C,16)==0 && lbl_8056F638)) {
- config.value=0xD9; config.data=lbl_80419158;
+ config.value=0xD9; config.data=lbl_80419158+0;
  WUD_DEBUGPrint((s32)(str+0x998));
  copy=config;
  BTA_HhAddDev(p+0x40,M2C_FIELD(p,u16 *,0x5E),p[0x57],p[0x58],&copy);
