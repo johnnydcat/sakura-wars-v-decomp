@@ -3378,7 +3378,7 @@ f64 fn_8021C728(s32 max_width, void *proc, void *ReadProcArg, s32 *chars_scanned
     s32 negative = 0;
     u8 *base;
     s32 scan_state = 1;
-    s32 bad, i, shift, digit, c;
+    s32 c, digit, shift, i, bad;
     u8 carry;
     u8 *p;
     f64 v;
@@ -3654,7 +3654,8 @@ f64 fn_8021C728(s32 max_width, void *proc, void *ReadProcArg, s32 *chars_scanned
                     s32 u = MslCtypeUpperB(base, c);
                     digit = u - '0';
                     if (u >= 'A') digit = u - '7';
-                    next = packed | (u8)(digit << 4); if (nibble_index % 2) next = packed | (u8)digit; q[nibble_index++ / 2] = next; }
+                    { u8 low = (u8)digit; u8 high = (u8)(digit << 4);
+                    next = packed | high; if (nibble_index % 2) next = packed | low; } q[nibble_index++ / 2] = next; }
                     count++;
                     c = ReadProc(ReadProcArg, 0, 0);
                     break;
@@ -3672,7 +3673,8 @@ f64 fn_8021C728(s32 max_width, void *proc, void *ReadProcArg, s32 *chars_scanned
                     s32 u = MslCtypeUpperB(base, c);
                     digit = u - '0';
                     if (u >= 'A') digit = u - '7';
-                    next = packed | (u8)(digit << 4); if (nibble_index % 2) next = packed | (u8)digit; q[nibble_index++ / 2] = next; }
+                    { u8 low = (u8)digit; u8 high = (u8)(digit << 4);
+                    next = packed | high; if (nibble_index % 2) next = packed | low; } q[nibble_index++ / 2] = next; }
                     count++;
                     c = ReadProc(ReadProcArg, 0, 0);
                     break;
@@ -3817,18 +3819,18 @@ f64 fn_8021C728(s32 max_width, void *proc, void *ReadProcArg, s32 *chars_scanned
     memset(p, 0, 8);
     {
         u32 bit = 0;
-        u8 *src = mantissa;
+        
         u8 *dst = &result.bytes[1];
         for (i = 0; i < 7; i++) {
-            u8 b = *src;
+            u8 b = mantissa[i];
             digit = bit + 0xc;
             if (bit + 8 > 0x34) {
                 b = (u8)(b & (u8)(0xff << (0x34 - bit)));
             }
             digit &= 7;
             *dst |= (u8)(b >> digit);
-            *++dst |= (u8)(b << (8 - digit));
-            src++;
+            dst++;
+            *dst |= (u8)(b << (8 - digit));
             bit += 8;
         }
     }
@@ -4898,7 +4900,7 @@ s32 fn_8021FC9C(void *output_fn, void *output_arg, void *format, void *arg, s32 
     s32 value;
     s64 llvalue;
     u16 buffer[0x200];
-    u16 * const buffer_end = &buffer[0x1FF];
+    u16 *buffer_end = &buffer[0x1FF];
     u16 *u16_ptr;
     s32 length;
     s32 num_u16s;
@@ -5140,7 +5142,6 @@ case 'c': {u16_ptr=buffer;if(format_spec.argument_options==5){buffer[0]=*(s32*)_
     }
     return total;
 }
-#pragma global_optimizer reset
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 #pragma pop
@@ -5162,7 +5163,7 @@ void fn_80220628(void *arg0, s32 arg1, u32 arg2) {
 }
 
 s32 fn_80220694(u16 *str, u32 max, void *fmt, void *args) {
-    s32 fn_8021FC9C(void *, void *, void *, void *, s32);
+    s32 fn_8021FC9C();
     u32 ctx[3];
     s32 count;
 
