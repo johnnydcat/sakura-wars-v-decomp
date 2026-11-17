@@ -255,7 +255,7 @@ static inline void *GetCtx_801D2AD8(void) {
 #pragma global_optimizer on
 #pragma push
 #pragma opt_lifetimes off
-#pragma global_optimizer off
+#pragma global_optimizer on
 #pragma scheduling 750
 void fn_801D2AD8(void *arg0, s32 arg1, f32 farg0) {
     s32 fn_8007ECAC(void);
@@ -276,8 +276,6 @@ void fn_801D2AD8(void *arg0, s32 arg1, f32 farg0) {
                     farg0);
     }
 }
-#pragma pop
-#pragma global_optimizer on
 #pragma scheduling reset
 #pragma opt_lifetimes on
 #pragma opt_lifetimes on
