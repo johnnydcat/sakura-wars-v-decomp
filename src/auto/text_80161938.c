@@ -1013,7 +1013,7 @@ static inline bool IsMode_62FC8(void *actor, s32 m) { return fn_801C113C(actor) 
 
 #pragma push
 #pragma opt_common_subs off
-#pragma scheduling 7450
+#pragma scheduling on
 #pragma opt_propagation off
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
