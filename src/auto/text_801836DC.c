@@ -32533,6 +32533,7 @@ extern "C" void fn_801C4808(void *arg0) {
         fn_801C2FA8(self.value, M2C_FIELD(a, s32 *, 0x90), 0);
     }
 }
+#pragma global_optimizer off
 #pragma opt_lifetimes reset
 
 #pragma push
