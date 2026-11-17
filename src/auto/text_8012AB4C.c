@@ -7544,6 +7544,7 @@ void fn_8012ED10(void *arg0) {
 }
 
 #pragma push
+#pragma global_optimizer off
 void fn_8012FB20(void *arg0, void *p1) {
     s32 fn_8012FD78(void *, void *);
     f32 fn_80377728(void *, void *);
@@ -20912,7 +20913,7 @@ extern "C" void fn_801490C0(void *arg0, s32 arg1) {
     u32 j;
     void *target;
     void *obj;
-    register s32 k;
+    s32 k;
     s32 result;
     s32 sp8;
 
