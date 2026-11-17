@@ -1992,7 +1992,9 @@ if(block==0){ok=0;}else{nn=block;if(nn!=0){InitCallbackLinks((GroupLink*)nn);Ini
 if(!ok) return 0;
 return 1;
 }
- #pragma pop
+#pragma pop
+#pragma cplusplus reset
+#pragma global_optimizer reset
 #pragma cplusplus reset
 #pragma global_optimizer reset
 
@@ -2104,7 +2106,8 @@ s32 fn_8029C920(void *arg0) {
 #pragma push
 #pragma cplusplus on
 #pragma opt_propagation off
-#pragma global_optimizer on
+#pragma global_optimizer off
+#pragma opt_common_subs off
 extern "C" void fn_8029C9F0(GroupList *arg0,s32 arg1){
 M2C_UNK fn_802B1800(void*,s32);M2C_UNK fn_802B1960(s32,s32);
 M2C_UNK fn_80342570(s32,s32);M2C_UNK fn_803426F0(s32,s32);s32 fn_80342610(s32,s32);
@@ -3362,6 +3365,10 @@ return (s32)arg0;
 #pragma scheduling reset
 #pragma global_optimizer reset
 #pragma opt_strength_reduction reset
+#pragma global_optimizer reset
+#pragma opt_strength_reduction reset
+#pragma global_optimizer reset
+#pragma opt_strength_reduction reset
 #pragma cplusplus on
 extern "C" void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80298900();
@@ -3369,7 +3376,7 @@ extern "C" void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     extern f32 lbl_805750EC;
     f32 value2;
     f32 value1;
-    s32 zero;
+    u32 zero;
     s32 i;
 
     fn_80298900();
@@ -3392,12 +3399,26 @@ extern "C" void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     for (i = 0; i < 16; i++) {
         M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = -1;
     }
-    zero = 0;
+    zero = 0u;
     for (i = 0; i < 16; i++) {
-        M2C_FIELD(arg0, s32 *, 0x100 + i * 4) = zero;
+        M2C_FIELD(arg0, u32 *, 0x100 + i * 4) = zero;
     }
 }
 #pragma cplusplus reset
+#pragma opt_common_subs reset
+#pragma opt_common_subs reset
+#pragma opt_common_subs reset
+#pragma scheduling reset
+#pragma opt_common_subs reset
+#pragma global_optimizer reset
+#pragma opt_strength_reduction reset
+#pragma opt_common_subs reset
+#pragma opt_common_subs reset
+#pragma opt_common_subs reset
+#pragma scheduling reset
+#pragma opt_common_subs reset
+#pragma global_optimizer reset
+#pragma opt_strength_reduction reset
 #pragma opt_common_subs reset
 #pragma opt_common_subs reset
 #pragma opt_common_subs reset
