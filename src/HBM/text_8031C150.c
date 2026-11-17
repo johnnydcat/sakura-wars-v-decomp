@@ -1364,14 +1364,6 @@ struct VHBM1C150G {
     virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
     virtual void s12(); virtual void *s15(void *, s32);
 };
-struct VHBM1C150K {
-    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
-    virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
-    virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
-    virtual void s12(); virtual void s13(); virtual void s14();
-    virtual void *s15(void *, s32);
-    virtual void *s16(void *, s32);
-};
 struct VHBM1C150H { virtual void s0(); virtual void *s3(); };
 struct VHBM1C150I { virtual void s0(); virtual void s3(void *); };
 struct VHBM1C150J {
@@ -3173,7 +3165,7 @@ s32 fn_80323B50();
 void fn_80317BF0(void*);
 extern const s32 lbl_803D80B0[];
 extern const s32 lbl_803D8110[];
-s32 idx,st,k,en,mode,flag;
+s32 idx,st,k,k1,k2,k3,k4,en,mode,flag;
 void *obj;
 idx=fn_80323B50(arg0);
 if(M2C_FIELD((u8*)arg0+idx*4,s32*,0x20)>0){
@@ -3218,17 +3210,15 @@ case 9:
 if(mode==0){
 k=FindHBMEntry(lbl_803D8110,5,3);
 en=1;
-{
-s32 k1=FindHBMEntryQ(lbl_803D8110,4,2);
-s32 k2=FindHBMEntryQ(lbl_803D8110,5,3);
-s32 k3=FindHBMEntryQ(lbl_803D8110,4,0x13);
-s32 k4=FindHBMEntry(lbl_803D8110,5,0x14);
+k1=FindHBMEntryQ(lbl_803D8110,4,2);
+k2=FindHBMEntryQ(lbl_803D8110,5,3);
+k3=FindHBMEntryQ(lbl_803D8110,4,0x13);
+k4=FindHBMEntry(lbl_803D8110,5,0x14);
 if(flag!=2
 ||M2C_FIELD(M2C_FIELD((u8*)arg0+k1*4,void**,0x2F0),s32*,0x14)==1
 ||M2C_FIELD(M2C_FIELD((u8*)arg0+k2*4,void**,0x2F0),s32*,0x14)==1
 ||M2C_FIELD(M2C_FIELD((u8*)arg0+k3*4,void**,0x2F0),s32*,0x14)==1
 ||M2C_FIELD(M2C_FIELD((u8*)arg0+k4*4,void**,0x2F0),s32*,0x14)==1)en=0;
-}
 if(en){
 obj=M2C_FIELD((u8*)arg0+k*4,void**,0x2F0);
 fn_80317BF0(obj);
@@ -3241,17 +3231,15 @@ M2C_FIELD(arg0,s32*,0x70)=k;
 }else if(mode==1){
 k=FindHBMEntry(lbl_803D8110,5,0x14);
 en=1;
-{
-s32 k1=FindHBMEntryQ(lbl_803D8110,4,2);
-s32 k2=FindHBMEntryQ(lbl_803D8110,5,3);
-s32 k3=FindHBMEntryQ(lbl_803D8110,4,0x13);
-s32 k4=FindHBMEntry(lbl_803D8110,5,0x14);
+k1=FindHBMEntryQ(lbl_803D8110,4,2);
+k2=FindHBMEntryQ(lbl_803D8110,5,3);
+k3=FindHBMEntryQ(lbl_803D8110,4,0x13);
+k4=FindHBMEntry(lbl_803D8110,5,0x14);
 if(flag!=2
 ||M2C_FIELD(M2C_FIELD((u8*)arg0+k1*4,void**,0x2F0),s32*,0x14)==1
 ||M2C_FIELD(M2C_FIELD((u8*)arg0+k2*4,void**,0x2F0),s32*,0x14)==1
 ||M2C_FIELD(M2C_FIELD((u8*)arg0+k3*4,void**,0x2F0),s32*,0x14)==1
 ||M2C_FIELD(M2C_FIELD((u8*)arg0+k4*4,void**,0x2F0),s32*,0x14)==1)en=0;
-}
 if(en){
 obj=M2C_FIELD((u8*)arg0+k*4,void**,0x2F0);
 fn_80317BF0(obj);
