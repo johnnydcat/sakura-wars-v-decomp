@@ -6345,12 +6345,11 @@ void fn_80276F54(u8 *arg0, u8 *arg1, s32 arg2) {
     RingEnt *ring;
     u8 *mgr;
     u8 *p;
-    s32 k;
-    s32 j;
     s32 i;
+    s32 j;
+    s32 k;
     s16 v;
-    RingEnt *previous;
-    RingEnt *e;
+    RingEnt *e; RingEnt *previous;
     s32 t;
     s32 spC;
     s32 sp8;
@@ -6495,8 +6494,9 @@ s64 fn_80286634(s64,s64,s64);
 extern const s32 lbl_803D1EE0[];
 extern u8 lbl_803D1C28[];
 const s32 *tabBase=(const s32*)(lbl_803D1C28);
-s32 fps=tabBase[15+index];
+const s32 *fpsTab=tabBase+0xf;
 s32 rate=lbl_803D1EE0[index];
+s32 fps=fpsTab[index];
 
 s32 ticks;
 s32 remain,hours,minutes,seconds;
@@ -6699,7 +6699,7 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     s32 W, H, oldW, oldH;
     s32 rawW=dim[0], rawH=dim[1];
     struct DimValue {s32 v;} width,height;
-    s32 count, total, n, i, m; u8 *buf;
+    s32 count, total, n, i, m, used; u8 *buf;
     void *out;
     u8 *ctx;
     Dec *self;
@@ -6708,7 +6708,7 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     ctx = (u8 *)arg0 + 0x27f8;
     oldW=(self->w+15)/16*16;
     oldH=(self->h+15)/16*16;
-    sizeA=FrameSizeRaw_80277C5C(self->w,self->h);
+    sizeA=oldH*((oldW+31)/32*32)+(oldH/2)*((oldW/2+31)/32*32)*2+32;
     
     W = (rawW + 15) / 16 * 16;
     H = (rawH + 15) / 16 * 16;
@@ -6724,8 +6724,8 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
         n = count;
     } else {
         total = count * sizeA;
-        for (n = 1; n <= 16; n++) {
-            if (n * arg2 > total) {
+        for (n = 1, used=arg2; n <= 16; n++, used+=arg2) {
+            if (used > total) {
                 n--;
                 break;
             }
@@ -7899,7 +7899,6 @@ void fn_8027A054(s32 arg0) {
 }
 
 #pragma push
-#pragma opt_store_scheduling on
 #pragma cplusplus off
 s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride);
 #pragma cplusplus reset
@@ -10364,7 +10363,7 @@ void fn_8027E224(void *arg0) {
                 temp_r4 = (s32) self + 0x1FD8;
                 temp_r3 = M2C_FIELD((s32) self + temp_r3 * 0x74, s32 *, 0x1408);
                 temp_r3 = M2C_FIELD(temp_r4 + temp_r3 * 0x44, s32 *, 0x20);
-                if ((temp_r3 >= 0 ? temp_r3 : -1) != -1) {
+                if ((temp_r3 < 0 ? -1 : temp_r3) != -1) {
                     M2C_FIELD(temp_r30, s32 *, 0xDAC) = var_r6 + temp_r3;
                     var_r5 = 1;
                 }
