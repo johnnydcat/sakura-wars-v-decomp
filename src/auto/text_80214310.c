@@ -198,7 +198,7 @@ void fn_80214890(s32 arg0, s32 arg1) {
 #pragma scheduling on
 #pragma scheduling 750
 #pragma opt_lifetimes off
-#pragma scheduling 7400
+#pragma scheduling 603
 void fn_802148B4(u8 **arg0, void (*arg1)(s32)) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
@@ -361,7 +361,6 @@ s32 fn_80214BA0(void * __restrict arg0, s32 len, s32 dir) {
     u32 v;
     s32 i;
     s32 j;
-    u8 b;
 
     if (dir != 0) {
         v = 0;
@@ -378,7 +377,7 @@ s32 fn_80214BA0(void * __restrict arg0, s32 len, s32 dir) {
         u8 *data = arg0;
         v = *(volatile u32 *)0xCD006838;
         for (j = 0; j < len; j++, data++) {
-            b = (u8) (v >> ((3 - j) * 8));
+            u8 b = (u8) (v >> ((3 - j) * 8));
             *data = b;
         }
     }
@@ -547,6 +546,11 @@ s32 fn_8021516C(u32 arg0, s32 *arg1, s32 arg2) {
 #pragma scheduling 7455
 #pragma opt_aliasing on
 #pragma opt_aliasing on
+#pragma scheduling 7455
+#pragma opt_aliasing on
+#pragma scheduling 7455
+#pragma opt_aliasing on
+#pragma scheduling 7455
 s32 fn_8021524C(s32 arg0, s32 *arg1, s32 arg2) {
     s32 data; s32 cmd; s32 err; s32 *src = arg1; u32 val;
     cmd = arg0;
@@ -555,8 +559,8 @@ s32 fn_8021524C(s32 arg0, s32 *arg1, s32 arg2) {
     while (*(volatile u32 *)0xCD006834 & 1) {}
     while (arg2 > 0) {
         data = *src;
-        err |= fn_80214BA0(&data, 4, 1) == 0;
         ++src;
+        err |= fn_80214BA0(&data, 4, 1) == 0;
         while (*(volatile u32 *)0xCD006834 & 1) {}
         arg2 -= 4;
     }
@@ -564,6 +568,14 @@ s32 fn_8021524C(s32 arg0, s32 *arg1, s32 arg2) {
     *(volatile u32 *)0xCD006828 = val & 0x405;
     return err == 0;
 }
+#pragma scheduling reset
+#pragma opt_aliasing reset
+#pragma scheduling reset
+#pragma opt_aliasing reset
+#pragma scheduling reset
+#pragma opt_aliasing reset
+#pragma scheduling reset
+#pragma opt_aliasing reset
 
 #pragma scheduling reset
 #pragma scheduling reset
@@ -672,9 +684,9 @@ s32 fn_80214A88(s32 arg0, s32 arg1) {
     size = (arg1 + 3) & ~3;
     cnt = lbl_8056F588;
     cnt++;
-    lbl_8056F588 = cnt;
     addr = EXI_bufAddr(cnt) | 0x80000000;
-    while (!fn_8021524C(addr, (s32 *) arg0, size)) {
+    lbl_8056F588 = cnt;
+    while (fn_8021524C(addr, (s32 *) arg0, size) == 0) {
     }
     do {
         fn_80214F44(0x34000000, &sp9, 1);
