@@ -724,11 +724,6 @@ static inline f32 SwapF32Pair_8005F35C(f32 *p) {
 }
 
 
-static inline f32 SwapF32PairOff_8005F35C(void *base, s32 off) {
-    return SwapF32Pair_8005F35C((f32 *) ((u8 *) base + off));
-}
-
-
 static inline f32 SwapF32Res_80026DE4(f32 *p) {
     f32 v;
     u32 u;
@@ -33106,7 +33101,6 @@ s32 fn_80051528(void) {
 #pragma push
 #pragma opt_lifetimes off
 void fn_80051530(void *arg0) {
-u8 *swapAt;
 void fn_800537EC(void *); s32 fn_80053948(void *); s32 fn_800539CC(void *);
 s32 fn_8037D2CC(s32,s32,s32); f32 fn_80381560(s32);
 u32 offset; f32 *values; f32 *previous;
@@ -33115,7 +33109,7 @@ f32 *p;
 u32 startFrame, endFrame;
 s32 kind,i,count; s32 trackIndex; void *trackData; s32 allocationSize;
 f32 duration; f32 frameTime;
-u32 swapWord; f32 swapRaw;
+u32 swapWord; f32 swapRaw; f32 *swapAt;
 if(M2C_FIELD(arg0,u32*,0)&0x40000000)return;
 initial=M2C_FIELD(arg0,void**,0x2C);
 count=(s32)ABDA_SWAP32(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x28),void**,0x30),u32*,0));
@@ -33187,11 +33181,11 @@ if(!fn_800539CC(arg0))goto fail;
 }else M2C_FIELD(arg0,s32*,0x50)=0;
 trackData=M2C_FIELD(arg0,void**,0x2C);
 trackData=M2C_FIELD(trackData,void**,0xA4);
-swapAt=(u8*)&swapRaw;
+swapAt=&swapRaw;
 count=SwapU32_80048E44(M2C_FIELD(trackData,u32*,0));
 for(trackIndex=0;trackIndex<count;trackIndex++){
 p=M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0xA4),void***,4)[trackIndex],f32**,4);
-swapRaw=*p; swapWord=__lwbrx(swapAt,0); frameTime=*(f32*)&swapWord;
+swapRaw=*p; swapWord=SwapWordAt_80051530(swapAt); frameTime=*(f32*)&swapWord;
 if(frameTime<lbl_805714E8)goto fail;
 frameTime=ReadSwapF32(p);
 M2C_FIELD(arg0,f32*,0xA4)+=frameTime;
@@ -33272,10 +33266,9 @@ f32 step;
         v70[1] = 0;
         v70[2] = 0;
         v70[3] = 0;
-        p = M2C_FIELD(arg0, void **, 0x2C);
-        M2C_FIELD(v70, f32 *, 0) = SwapF32PairOff_8005F35C(p, 0x14);
-        M2C_FIELD(v70, f32 *, 4) = SwapF32PairOff_8005F35C(p, 0x18);
-        M2C_FIELD(v70, f32 *, 8) = SwapF32PairOff_8005F35C(p, 0x1C);
+        M2C_FIELD(v70, f32 *, 0) = SwapF32PairOff_8005F35C(M2C_FIELD(arg0, void **, 0x2C), 0x14);
+        M2C_FIELD(v70, f32 *, 4) = SwapF32PairOff_8005F35C(M2C_FIELD(arg0, void **, 0x2C), 0x18);
+        M2C_FIELD(v70, f32 *, 8) = SwapF32PairOff_8005F35C(M2C_FIELD(arg0, void **, 0x2C), 0x1C);
         fn_803A11D0(M2C_FIELD(arg0, void **, 0x54), M2C_FIELD(arg0, void **, 0x54), v70);
     }
     i = M2C_FIELD(arg0, s32 *, 0x8C);
@@ -40381,10 +40374,9 @@ void fn_80061D18(s32 arg0, s32 arg1, s32 arg2) {
     struct Quat sp18;
     struct Quat sp8;
     u32 t3, t2, t1, t0;
-    u32 t4, t5, t6, t7;
     f32 w, z, y, x;
     f32 rw, rz, ry, rx;
-    f32 b, c, a;
+    f32 a, c, b;
     a = M2C_FIELD(arg2, f32 *, 0x60);
     c = M2C_FIELD(arg2, f32 *, 0x68);
     x = -a;
