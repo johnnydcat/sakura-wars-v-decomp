@@ -5695,7 +5695,7 @@ void fn_800AC630(void *arg0) {
     }
 }
 
-void fn_800AC6A4(void *__restrict arg0) {
+void fn_800AC6A4(void *arg0) {
     typedef Vtx18_800AC6A4 V18;
     typedef struct { u32 c[4]; } C16;
     void *fn_8000D760(s32);
@@ -5727,26 +5727,24 @@ void fn_800AC6A4(void *__restrict arg0) {
     C16 colors;
     f32 rect[4];
     f32 pt[4];
-    u8 *hdr;
-    u8 *strip;
-    s32 multi;
-    s32 triangleIndex;
     void *mtx;
     void *data;
     s32 lastTex;
     f32 w, h;
     f32 scale;
     f32 rad;
-    s32 i, j, k, cull, nquads, ntris, a, b, n;
+    s32 i, j, k, cull, multi, nquads, ntris, a, b, n;
     u32 tex0, tex1;
     f32 texWidth, texHeight;
     u32 col;
-    s32 quadIndex;
+    u8 *strip;
+    u8 *hdr;
     struct {u8 *p;} q20, q30, q40, q50;
     V18 *v;
     void *obj;
     void *tex;
     s32 idx;
+    s32 triangleIndex;
 
     colors = lbl_803B9088;
     if (M2C_FIELD(arg0, void **, 0x110) == NULL || !(M2C_FIELD(M2C_FIELD(arg0, void **, 0x110), u32 *, 4) & 0x20000000)) return;
@@ -5895,7 +5893,7 @@ void fn_800AC6A4(void *__restrict arg0) {
             }
             v = verts;
             i = 0;
-            for (quadIndex = 0; quadIndex < nquads; quadIndex++) {
+            for (k = 0; k < nquads; k++) {
                 if (j) {
                     fn_800AD88C((s32)(4.0f * (M2C_FIELD(strip, f32 *, 0x48) - M2C_FIELD(strip, f32 *, 0x28))),
                                 (s32)(4.0f * (M2C_FIELD(strip, f32 *, 0x4C) - M2C_FIELD(strip, f32 *, 0x2C))),
@@ -6034,7 +6032,8 @@ u32 *px;
 u8 *v;
 u32 *py,*pz,*pw;
 s32 i,j,k;
-register s32 record;
+s32 record;
+u8 *tail;
 u8 *arg1=(u8*)data;
 
 h0=M2C_FIELD(arg1,u32*,0);M2C_FIELD(arg1,u32*,0)=__lwbrx(&h0,0);
@@ -6049,7 +6048,7 @@ M2C_FIELD(arg0,s32*,0x38)=fn_8000D7B8(M2C_FIELD(arg1,s32*,0x14));
 fn_8037EDD0(M2C_FIELD(arg0,s32*,0x38),(s32)arg1,M2C_FIELD(arg1,s32*,0x14));
 M2C_FIELD(arg0,f32*,0x44)=M2C_FIELD(M2C_FIELD(arg0,void**,0x38),f32*,0x18);
 M2C_FIELD(arg0,f32*,0x48)=M2C_FIELD(M2C_FIELD(arg0,void**,0x38),f32*,0x1C);
-{ void *obj; u8 *tail;
+{ void *obj;
 tail=arg1+M2C_FIELD(arg1,s32*,0x14);
 obj=fn_8001787C(0x58);
 if(obj)obj=fn_800ABAC8(obj,(s32)arg0,(s32)tail,0,0);
@@ -6062,7 +6061,7 @@ record=M2C_FIELD(group,s16*,2);count=record;record=__lhbrx(&count,0);M2C_FIELD(g
 record=M2C_FIELD(group,u32*,4);offset=record;record=__lwbrx(&offset,0);M2C_FIELD(group,u32*,4)=record;
 record=(s32)(group+record);
 j=0;
-if((count=M2C_FIELD(group,s16*,2))<=0) continue;
+if((k=M2C_FIELD(group,s16*,2))<=0) continue;
 for(;j<M2C_FIELD(group,s16*,2);j++) {
 k=M2C_FIELD((u8*)record,u32*,0);a=k;k=__lwbrx(&a,0);M2C_FIELD((u8*)record,u32*,0)=k;
 k=M2C_FIELD((u8*)record,u32*,4);b=k;k=__lwbrx(&b,0);M2C_FIELD((u8*)record,u32*,4)=k;
@@ -8540,6 +8539,7 @@ fn_800B3568(arg0);
 fn_800B3584(arg0,0);
 break;
 }
+#pragma peephole on
 }
 #pragma pop
 
