@@ -9827,10 +9827,7 @@ void fn_80256028(void *arg0);
 #pragma cplusplus reset
 #pragma cplusplus off
 #pragma cplusplus reset
-#pragma push
-#pragma global_optimizer on
-#pragma cplusplus off
-#pragma cplusplus reset
+#pragma global_optimizer off
 void fn_80256028(void *arg0) {
     s32 mode;
     s32 *p;
@@ -9857,27 +9854,7 @@ void fn_80256028(void *arg0) {
     p[11] = 8;
 }
 #pragma pop
-#pragma pop
 #pragma global_optimizer off
-#pragma push
-#pragma inline all
-#pragma inline_max_size 1000
-static inline void Fill56080(void *arg0, s32 mode) {
-    CriEntries56080 entries;
-    s32 height;
-    s32 width;
-    entries.p = (s32 *)((u8 *)arg0 + 0xAA4);
-    height = M2C_FIELD(arg0, s16 *, 0xC0E);
-    width = M2C_FIELD(arg0, s16 *, 0xC0C);
-    entries.p[1] = width;
-    entries.p[3] = width;
-    M2C_FIELD(arg0, s32 *, 0xAA0) = mode;
-    entries.p[5] = height;
-    entries.p[7] = height;
-    entries.p[9] = height;
-    entries.p[11] = height;
-}
-#pragma pop
 #pragma push
 #pragma opt_propagation off
 #pragma cplusplus off
