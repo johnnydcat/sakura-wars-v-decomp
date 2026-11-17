@@ -64,6 +64,10 @@ static inline void ZeroSpan802559F8(s64 *p, s32 n) {
 }
 #pragma pop
 
+static inline u32 JoinPel8025A8D0(u32 high, u32 low) {
+    return (high << 24) | (low >> 8);
+}
+
 static inline u32 AvgPel8025A8D0(u32 a, u32 b) {
  u32 x = a ^ b;
  u32 lo = (x & 0x01010101) + (a & b);
