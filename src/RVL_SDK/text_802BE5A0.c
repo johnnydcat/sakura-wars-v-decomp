@@ -1588,9 +1588,7 @@ typedef struct Work802BEE30 {
  f64 out[28];
 } Work802BEE30;
 
-#pragma fp_contract off
-#pragma function_align 4
-#pragma opt_propagation off
+#pragma opt_common_subs off
 void fn_802BEE30(s32 arg0, s32 arg1) {
  extern u32 lbl_804A6778[];
  extern const u32 lbl_80575260,lbl_80575268;
@@ -1628,9 +1626,7 @@ void fn_802BEE30(s32 arg0, s32 arg1) {
  }
  }
 }
-#pragma opt_propagation reset
-#pragma function_align reset
-#pragma fp_contract reset
+#pragma opt_common_subs reset
 #pragma opt_common_subs reset
 #pragma opt_propagation reset
 #pragma function_align reset
@@ -2612,7 +2608,7 @@ level=OSDisableInterrupts();
 M2C_FIELD(p,s32*,0x8E0)=arg1==0;
 M2C_FIELD(p,s32*,0x8BC)=0;
 OSRestoreInterrupts(level);
-size=0x2A;if(arg1==0)size=0x14;
+size=arg1==0?0x14:0x2A;
 address=-(arg1==0)&0x176C;
 fn_802CC980((s32)lbl_8041760C,M2C_FIELD(p,s32*,0x8E0)?lbl_8056F658:lbl_80417644);
 mask=(p[0x8C1]==3)?1:(1<<arg0);
@@ -3799,9 +3795,8 @@ s32 sum,j,start;u8 *block;
 f32 offX,offY,base,angleX,angleY;
 const u8 *msg;
 f32 *cal; s32 channelOffset;
-channelOffset=arg0*4;
 state=lbl_804A6CD0[arg0];
-cal=lbl_804AA400;
+cal=lbl_804AA400;channelOffset=arg0*4;
 msg=(u8*)lbl_804178C0;
 *(u32*)dx=lbl_805752D0;*(u32*)dy=lbl_805752D8;
 data=M2C_FIELD(state,u8**,0x974);
@@ -4269,7 +4264,7 @@ void fn_802C9010(s32 arg0,u8 *arg1,u8 *arg2){
  void WPADiDecode(s32,void*,u16,s32);
  void fn_802C7580(s32,s32);void fn_802C8070(s32,s32);void fn_802C85B0(s32,s32);void fn_802C89F0(s32,s32,s32);
  s32 index=(u8)arg0*4;
- u8 *const strings=(u8*)lbl_804178C0;
+ u8 *const strings=(u8*)&lbl_804178C0;
  u8 *p=*(u8**)((u8*)lbl_804A6CD0+index);
  s32 level;
  u32 word;
@@ -4355,6 +4350,28 @@ void fn_802C9340(s32 arg0,u8 *arg1,u8 *arg2) {
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 #pragma dont_inline off
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void ApplyCalib802C9480(f32 *cal, s32 co, void **outp) {
+ extern const f32 lbl_80575308;
+ f64 fn_80224434(f64); f64 fn_80224028(f64);
+ u32 j;
+ for(j=0;j<4;j++){
+ s32 off=(u8)j*8;u8 *base=(u8*)*outp;u8 *q=base+off;s16 x=M2C_FIELD(q,s16*,8);
+ if(x!=0 || M2C_FIELD(q,s16*,10)!=0x2ff) {
+ u8 *p=base+off;
+ f32 dx=(f32)x+M2C_FIELD((u8*)cal+co,f32*,0)-M2C_FIELD((u8*)cal+co,f32*,0x20);
+ f32 tmp;
+ f32 dy=(f32)M2C_FIELD(p,s16*,10)+M2C_FIELD((u8*)cal+co,f32*,0x10)-M2C_FIELD((u8*)cal+co,f32*,0x30);
+ tmp=dy*(f32)fn_80224434(lbl_80575308*M2C_FIELD((u8*)cal+co,f32*,0x40));
+ M2C_FIELD(p,s16*,8)=(s16)(s32)(M2C_FIELD((u8*)cal+co,f32*,0x20)+(dx*(f32)fn_80224028(lbl_80575308*M2C_FIELD((u8*)cal+co,f32*,0x40))-tmp));
+ tmp=dy*(f32)fn_80224028(lbl_80575308*M2C_FIELD((u8*)cal+co,f32*,0x40));
+ M2C_FIELD((u8*)*outp+off,s16*,10)=(s16)(s32)(M2C_FIELD((u8*)cal+co,f32*,0x30)+(dx*(f32)fn_80224434(lbl_80575308*M2C_FIELD((u8*)cal+co,f32*,0x40))+tmp));
+ }
+ }
+}
+#pragma pop
 void fn_802C9480(s32 chan, void **out, u32 mode, void *arg3, s32 len) {
  extern const f32 lbl_80575320, lbl_80575308;
  f64 fn_80224434(f64); f64 fn_80224028(f64);
@@ -4677,7 +4694,7 @@ void fn_802CA230(u8 chan, u8 *data, void *out) {
 void fn_802CA290(u8 chan, u8 *data, void *out) {
     void *p = lbl_804A6CD0[chan];
     void *q;
-    M2C_FIELD(out, u16 *, 0) = ((data[2] << 8) + (data[1] & 0xFF)) & 0x9F1F;
+    M2C_FIELD(out, u16 *, 0) = ((data[2] << 8) + data[1]) & 0x9F1F;
     M2C_FIELD(out, u8 *, 0x28) = M2C_FIELD(p, u8 *, 0x8C1);
     if (M2C_FIELD(p, u32 *, 0x8B8) <= 1) M2C_FIELD(out, s8 *, 0x29) = 0;
     else M2C_FIELD(out, s8 *, 0x29) = -4;
@@ -4862,21 +4879,21 @@ memcpy(lbl_804AA450,data+6,16);
 #pragma global_optimizer off
 #pragma push
 #pragma opt_lifetimes off
-void fn_802CAD90(u8 chan,u8 *data,void *arg2) {
-  void fn_802C9480(s32,void**,u32,void*,s32);
-  void WPADiDecode(s32,void*,u16,s32);
-  M2C_UNK memcpy(void*,void*,s32);
-  s32 memcmp(void*,void*,s32);
-  void *base=arg2;
-  u8 *p=lbl_804A6CD0[chan];
-  M2C_FIELD(arg2,u16*,0)=((data[2]<<8)|data[1])&0x9f1f;
-  M2C_FIELD(base,s8*,0x29)=-4;
-  M2C_FIELD(base,u8*,0x28)=p[0x8c1];
-  M2C_FIELD(p,s32*,0x848)=(data[1]>>7)&1;
-  fn_802C9480(chan,&base,p[0x8cb],data+3,10);
-  memcpy(lbl_804AA450,data+13,9);
-  WPADiDecode(chan,data+13,9,0);
-  if(M2C_FIELD(p,s32*,0x840) && memcmp(lbl_804AA450,(void*)lbl_803D7B60,9)==0 && M2C_FIELD(base,s8*,0x29)==0) M2C_FIELD(base,s8*,0x29)=-7;
+void fn_802CAD90(u8 arg0,u8 *arg1,void *arg2) {
+void fn_802C9480(s32,void**,u32,void*,s32);
+void WPADiDecode(s32,void*,u16,s32);
+M2C_UNK memcpy(void*,void*,s32);
+s32 memcmp(void*,void*,s32);
+void *sp8=arg2;
+u8 *p=lbl_804A6CD0[(u8)arg0];
+M2C_FIELD(arg2,u16*,0)=((arg1[2]<<8)|arg1[1])&0x9F1F;
+M2C_FIELD(sp8,s8*,0x29)=-4;
+M2C_FIELD(sp8,u8*,0x28)=p[0x8C1];
+M2C_FIELD(p,s32*,0x848)=(arg1[1]>>7)&1;
+fn_802C9480(arg0,&sp8,p[0x8CB],arg1+3,10);
+memcpy(lbl_804AA450,arg1+13,9);
+WPADiDecode(arg0,arg1+13,9,0);
+if(M2C_FIELD(p,s32*,0x840) && memcmp(lbl_804AA450,(void*)lbl_803D7B60,9)==0 && M2C_FIELD(sp8,s8*,0x29)==0) M2C_FIELD(sp8,s8*,0x29)=-7;
 }
 #pragma pop
 #pragma global_optimizer on
