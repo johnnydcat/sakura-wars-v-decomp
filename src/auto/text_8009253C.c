@@ -544,13 +544,14 @@ void fn_800930F8(u8 *arg0, u32 *dst, const u32 *src, s32 n) {
     case 6: {
         u32 inv;
         s32 g;
-        s32 gray;
+        u32 gray;
         s32 i;
         u32 c;
         s32 r;
         s32 b;
         u32 t;
         u32 s;
+        u32 blue;
         kr = (u32)(M2C_FIELD(arg0, f32 *, 0x18));
         kg = (u32)(M2C_FIELD(arg0, f32 *, 0x1C));
         kb = (u32)(M2C_FIELD(arg0, f32 *, 0x20));
@@ -558,12 +559,14 @@ void fn_800930F8(u8 *arg0, u32 *dst, const u32 *src, s32 n) {
         inv = 0xFF - ka;
         for (i = 0; i < n; i++) {
             c = *src;
-            b = (c >> 8) & 0xFF;
+            b = (c & 0xFF00) >> 8;
             g = (c >> 16) & 0xFF;
             r = c >> 24;
             s = ((u32)g * 0x96 + 0xFF) >> 8;
             t = (((u32)r * 0x4C + 0xFF) >> 8) + s;
-            gray = (((u32)b * 0x1D + 0xFF) >> 8) + t;
+            blue = ((u32)b * 0x1D + 0xFF);
+            blue = (blue & 0xFFFFFF00u)>>8;
+            gray = blue + t;
             s = (u32)(M2C_FIELD(arg0, f32 *, 0x30));
             t = (gray * kb + 0xFF) >> 8;
             b = s + ((b * inv + 0xFF) >> 8) + ((t * ka + 0xFF) >> 8);
@@ -911,9 +914,8 @@ for(;;){
 stateFlags=M2C_FIELD(arg0,u32*,4);
 node=M2C_FIELD(arg0,u8**,0x60);
 M2C_FIELD(arg0,s32*,0x5c)=1;
-((Flags93E54*)&stateFlags)->b29=1;
-((Flags93E54*)&stateFlags)->b31=0;
-M2C_FIELD(arg0,u32*,4)=stateFlags;
+M2C_FIELD(arg0,u32*,4)&=0x7fffffff;
+M2C_FIELD(arg0,u32*,4)=stateFlags|0x20000000;
 if(!node)return;
 if(M2C_FIELD(node,u32*,0)!=1)break;
 fn_80095484(arg0,node);
@@ -997,7 +999,9 @@ M2C_FIELD(node,u32*,32)=stateFlags;
 node=M2C_FIELD(arg0,u8**,0x64);
 stateFlags=M2C_FIELD(arg0,u32*,84);
 M2C_FIELD(node,u32*,36)=stateFlags;
-M2C_FIELD(M2C_FIELD(arg0,void**,0x64),u32*,40)=M2C_FIELD(arg0,u32*,88);
+node=M2C_FIELD(arg0,u8**,0x64);
+stateFlags=M2C_FIELD(arg0,u32*,88);
+M2C_FIELD(node,u32*,40)=stateFlags;
 M2C_FIELD(arg0,void**,0x64)=0;
 goto next;
 }
