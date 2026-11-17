@@ -6163,9 +6163,9 @@ void fn_8027F824(s32*,s32*,s32*);
 extern void *lbl_8047726C[];
 CriTimeBlock76504 a,b,c;
 CriQueueEntry queue;
-s64 time;
 s64 outTime;
 s32 result,bytes,initial,t0,t1,rate,n2,n1,n3,n0;
+s64 time;
 u8 *state;
 void *decoder;
 u8 *packet;
@@ -10611,6 +10611,14 @@ s32 fn_8027F518(void *, s32 *, s32 *);
 #pragma opt_propagation on
 #pragma opt_lifetimes on
 #pragma opt_propagation off
+static inline void fn_8027E92C_setCallbacks(s32 obj, void *a, void *b, s32 c, void *d, void *e, void *f) {
+    M2C_FIELD(obj, void **, 0xD98) = a;
+    M2C_FIELD(obj, void **, 0xD9C) = b;
+    M2C_FIELD(obj, s32 *, 0xDA0) = c;
+    M2C_FIELD(obj, void **, 0xDA4) = d;
+    M2C_FIELD(obj, void **, 0xDA8) = e;
+    M2C_FIELD(obj, void **, 0xDAC) = f;
+}
 #pragma push
 #pragma opt_propagation off
 #pragma cplusplus off
@@ -10619,6 +10627,7 @@ void fn_8027E92C(s32 arg0, void *arg1);
 #pragma optimization_level 4
 #pragma optimization_level 3
 #pragma opt_store_scheduling on
+#pragma optimization_level 2
 void fn_8027E92C(s32 arg0, void *arg1) {
 s32 fn_8027F380(void *, s32 *, s32 *);
 s32 fn_8027F3E8(void *, s32 *, s32 *);
