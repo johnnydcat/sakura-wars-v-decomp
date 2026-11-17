@@ -1090,6 +1090,18 @@ typedef struct {
     s32 start;
     s32 size;
 } BufRange;
+#pragma push
+#pragma inline all
+#pragma inline_max_size 1000
+static inline s32 ReturnShortRange_8022D6A8(void *stream, BufRange *range, s32 size, s32 minimum) {
+ if (minimum == 0 ? size <= 0 : size < minimum) {
+  M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x1C)(stream,1,range);
+  return 1;
+ }
+ return 0;
+}
+#pragma pop
+
 typedef struct CriStreamStateDAEC { u8 pad[0x14]; BufRange range; } CriStreamStateDAEC;
 #pragma push
 #pragma dont_inline off
@@ -2176,7 +2188,7 @@ s32 fn_8022BC30(s32,s32,s32);
     struct { s32 value; } temp_r8_5;
     struct { s32 value; } temp_r8_6;
     s32 var_r31;
-    register s32 temp_r29;
+    s32 temp_r29;
     s32 var_r3;
     s32 var_r3_2;
     s32 var_r3_3;
@@ -2186,7 +2198,7 @@ s32 fn_8022BC30(s32,s32,s32);
     s32 var_r3_7;
     s32 var_r3_8;
     s32 var_r3_9;
-    u32 var_r7;
+    s32 var_r7;
     s8 var_r0;
     u16 temp_r4_11;
     u16 temp_r4_14;
@@ -2544,7 +2556,7 @@ loop_84:
             lbl_8044ED74 = 0;
             return lbl_8044ED6C;
         }
-        var_r28[var_r4++] = (s16)(u16)var_r7;
+        var_r28[var_r4++] = (s16) var_r7;
         lbl_8044ED60 = var_r4;
 block_97:
         if (var_r4 >= (s32) M2C_FIELD(temp_r30,s32*,0x8)) {
@@ -3489,10 +3501,9 @@ void fn_802371B0(void);
 void fn_80244ED8(s32);
 M2C_UNK fn_802305E0(s32);
 
-Unk8022CEE0 *state;
+Unk8022CEE0 *state = &lbl_80450E10;
 u8 *p;
 s32 i;
-state=&lbl_80450E10;
 if(state->count<=0) {
 fn_80244ED8((s32)(lbl_803CAFF8+0x33));
 return;
@@ -3515,12 +3526,16 @@ fn_80242720();
 fn_80243A74();
 fn_802371E0();
 fn_802371B0();
-for(p=state->records[0], i=0; i<16; i++, p+=0xC4) {
+p=state->records[0];
+i=0;
+do {
 if((s8)*p!=0) {
 fn_80244ED8((s32)(lbl_803CAFF8+0x7E));
 fn_802305E0((s32)p);
 }
-}
+i++;
+p+=0xC4;
+} while(i<16);
 }
 }
 #pragma pop
@@ -3807,7 +3822,8 @@ void fn_8022D670(void *arg0) {
 #pragma push
 #pragma use_lmw_stmw on
 #pragma opt_propagation on
-#pragma scheduling 750
+#pragma push
+#pragma opt_register_coloring on
 void fn_8022D6A8(void *arg0) {
  s32 fn_802356A0(void *); s32 fn_802355B8(void *); s32 fn_80235478();
  s32 fn_802355B0(s32); s32 fn_802355C0(s32);
@@ -3819,8 +3835,7 @@ void fn_8022D6A8(void *arg0) {
  void *handle; void *stream; s32 n; s32 a, b, c; s32 type;
  stream=M2C_FIELD(arg0,void**,8);handle=M2C_FIELD(arg0,void**,4);
  M2C_FIELD(*(void**)stream,void (**)(void*,s32,s32,BufRange*),0x18)(stream,1,0xC800,&range);
- n=range.size;
- if(n<=0){
+ if((s32)range.size<=0){
   M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x1C)(stream,1,&range);
   return;
  }
@@ -3829,8 +3844,7 @@ void fn_8022D6A8(void *arg0) {
   for(p=(char*)range.start,i=0;i<0;p++,i++){ if(*p!=0)break; }
   fn_802449D0(&range,i,&rest,&range);
   M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x20)(stream,0,&rest);
-  n=range.size;
-  if(n<0x10){
+  if(range.size<0x10){
    M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x1C)(stream,1,&range);
    return;
   }
@@ -3869,7 +3883,7 @@ void fn_8022D6A8(void *arg0) {
  if(M2C_FIELD(handle,s32*,0xE0)&&lbl_80451A9C[0]) lbl_80451A9C[0](handle,M2C_FIELD(handle,s32*,0x14));
  M2C_FIELD(arg0,u8*,1)=2;
 }
-#pragma scheduling reset
+#pragma pop
 
 s32 fn_802355C0(s32);
 
