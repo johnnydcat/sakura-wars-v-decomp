@@ -13,6 +13,7 @@ typedef struct Ro801CFC88Sub { f32 v[0xC9]; } Ro801CFC88Sub;
 typedef struct Ro801CFC88 { Ro801CFC88Sub sub; } Ro801CFC88;
 typedef struct CriPool802519EC { f32 head; } CriPool802519EC;
 typedef struct CriBoard802519EC { u8 pad0[0x10]; u8 body[0x1000]; } CriBoard802519EC;
+static inline s32 *CriBoardWords802519EC(u8 *g) { return (s32 *)&((CriBoard802519EC *)g)->body[0]; }
 
 
 #pragma push
@@ -7357,7 +7358,7 @@ config[5]=M2C_FIELD(arg0,s32 *,20);
 config[6]=M2C_FIELD(arg0,s32 *,24);
 config[7]=M2C_FIELD(arg0,s32 *,28);
 cfg=config;
-M2C_FIELD(g,void **,0x3508)=lbl_803CFC88;
+M2C_FIELD(g,void **,0x3508)=(void *)&lbl_803CFC88[0];
 fn_8024E50C();
 config[2]-=2;if(config[2]<0) config[2]=0;
 if(M2C_FIELD(g,s32 *,0)==0) {
@@ -9729,9 +9730,9 @@ s32 fn_802559F8(void *arg0);
 s32 fn_802559F8(void *arg0) {
     typedef s32 (*CreateFn)(void *, void *);
     typedef void (*BindFn)(s32, s32);
-    CriZeroSub559F8 *b;
     s32 h0, h1, h2, h3, h4, h5;
     s64 *a;
+    CriZeroSub559F8 *b;
     u8 *desc;
     s32 i;
 CreateFn create;
