@@ -2270,9 +2270,9 @@ void fn_8036B394(void *arg0, f32 arg1, f32 arg2) {
 }
 
 #pragma cplusplus off
-void fn_8036B39C(void *arg0, f64 arg1);
+void fn_8036B39C(void *arg0, f32 arg1);
 #pragma cplusplus reset
-void fn_8036B39C(void *arg0, f64 arg1) {
+void fn_8036B39C(void *arg0, f32 arg1) {
     if (M2C_FIELD(arg0, s32 *, 0x60) != 0) {
         return;
     }
