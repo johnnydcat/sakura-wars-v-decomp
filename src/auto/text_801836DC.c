@@ -4974,7 +4974,7 @@ void fn_8018A8E0(void *arg0) {
     void fn_801A2734(void *,s32,f32); void fn_801AFCEC(void *);
     f32 matBase[12], matEffect[12], matFinal[12], matAnim[12], matOffset[12];
     Variant b, a, d, c;
-    struct {void **slot;} reference;
+    void **reference;
     f32 facing[4];
     S3_801AE0DC angles;
     f32 offset1[4],offset2[4],offset3[4];
@@ -5109,10 +5109,10 @@ void fn_8018A8E0(void *arg0) {
                         base = M2C_FIELD(stage9, s32 *, 0x184);
                         fn_800A6B68(&a, 1, kind);
                         value = VariantToInt801A(&a);
-                        reference.slot=&a.obj;VariantRelease(reference.slot);
+                        reference=&a.obj;VariantRelease(reference);
                         b.obj = 0; b.value.i = base + value; b.type = 0;
                         fn_800A6BDC(1, kind, &b);
-                        reference.slot=&b.obj;VariantRelease(reference.slot);
+                        reference=&b.obj;VariantRelease(reference);
                     }
                 }
             }
@@ -5131,10 +5131,10 @@ void fn_8018A8E0(void *arg0) {
                         base = M2C_FIELD(stage9, s32 *, 0x184);
                         fn_800A6B68(&c, 1, kind);
                         value = VariantToInt801A(&c);
-                        reference.slot=&c.obj;VariantRelease(reference.slot);
+                        reference=&c.obj;VariantRelease(reference);
                         d.obj = 0; d.value.i = base + value; d.type = 0;
                         fn_800A6BDC(1, kind, &d);
-                        reference.slot=&d.obj;VariantRelease(reference.slot);
+                        reference=&d.obj;VariantRelease(reference);
                     }
                 }
             }
@@ -12601,6 +12601,13 @@ s32 fn_801C2B50(void*);
 #pragma global_optimizer on
 #pragma cplusplus on
 #pragma opt_lifetimes off
+#pragma push
+#pragma dont_inline off
+#pragma inline all
+static inline void StoreSlotLow8019C804(u32 value, s32 offset, u32 lo) {
+ extern s32 lbl_8056FF68, lbl_8056FF6C;
+ if (!lbl_8056FF6C) M2C_FIELD(lbl_8056FF68,u32*,offset)=(value&~15)|(lo&15);
+}
 extern "C" s32 fn_8019C804(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7) {
 extern s32 lbl_8056FF6C;
 s32 changed, reload;
@@ -12639,9 +12646,10 @@ if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,s32*,0x200)=arg3;
 if(!lbl_8056FF6C){
 s32 id=M2C_FIELD(lbl_8056FF68,s32*,8);
 if(!lbl_8056FF6C){
-u32 value=M2C_FIELD(lbl_8056FF68,u32*,(id+0xB0)*4);
-value &= ~15;
-if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,u32*,(id+0xB0)*4)=value | (arg3&15);
+u32 value;
+s32 offset=(id+0xB0)*4;
+value=M2C_FIELD(lbl_8056FF68,u32*,offset);
+if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,u32*,offset)=(value&~15)|(arg3&15);
 }}
 changed=1;
 }
@@ -21200,7 +21208,7 @@ static inline void SyncFromSrcAC8C0(void *arg0) {
 #pragma push
 #pragma scheduling 604
 #pragma opt_lifetimes off
-void *fn_801AC8C0(void *arg0, void *arg1, void *arg2, u32 arg3, void *arg4) {
+void *fn_801AC8C0(void *__restrict arg0, void *arg1, void *arg2, u32 arg3, void *__restrict arg4) {
     extern u8 lbl_80406808[];
     extern f32 lbl_80573600;
     void fn_801CAC58(void *);
