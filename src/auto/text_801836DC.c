@@ -12658,7 +12658,6 @@ M2C_FIELD(arg0,s32*,0x4C)=2;
 }
 return changed;
 }
-#pragma pop
 #pragma opt_lifetimes reset
 #pragma exceptions on
 #pragma global_optimizer reset
