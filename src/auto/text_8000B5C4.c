@@ -723,14 +723,6 @@ static inline f32 SwapF32Pair_8005F35C(f32 *p) {
     return pair[1];
 }
 
-static inline f32 SwapF32At_80051A70(f32 *p) {
-    f32 *q = p;
-    f32 pair[2];
-    pair[0] = *q;
-    *(u32 *)&pair[1] = SwapU32p_8004747C(&pair[0]);
-    return pair[1];
-}
-
 
 static inline f32 SwapF32Res_80026DE4(f32 *p) {
     f32 v;
@@ -33212,7 +33204,6 @@ void fn_80051A70(void *arg0, void *arg1, f32 farg0) {
     s32 fn_8039E1C8(s32);
     M2C_UNK fn_8039E528(f32 *, void *);
     extern s32 lbl_805709A0;
-    f32 *src;
     u32 v70[4];
     f32 v60[4];
     f32 v50[4];
@@ -33255,10 +33246,9 @@ f32 step;
         v70[1] = 0;
         v70[2] = 0;
         v70[3] = 0;
-        src = (f32 *) ((u8 *) M2C_FIELD(arg0, void **, 0x2C) + 0x14);
-        M2C_FIELD(v70, f32 *, 0) = SwapF32Pair_8005F35C(src);
-        M2C_FIELD(v70, f32 *, 4) = SwapF32Pair_8005F35C(src + 1);
-        M2C_FIELD(v70, f32 *, 8) = SwapF32Pair_8005F35C(src + 2);
+        M2C_FIELD(v70, f32 *, 0) = SwapF32At_80051A70((f32 *) ((u8 *) M2C_FIELD(arg0, void **, 0x2C) + 0x14));
+        M2C_FIELD(v70, f32 *, 4) = SwapF32At_80051A70((f32 *) ((u8 *) M2C_FIELD(arg0, void **, 0x2C) + 0x18));
+        M2C_FIELD(v70, f32 *, 8) = SwapF32At_80051A70((f32 *) ((u8 *) M2C_FIELD(arg0, void **, 0x2C) + 0x1C));
         fn_803A11D0(M2C_FIELD(arg0, void **, 0x54), M2C_FIELD(arg0, void **, 0x54), v70);
     }
     i = M2C_FIELD(arg0, s32 *, 0x8C);
