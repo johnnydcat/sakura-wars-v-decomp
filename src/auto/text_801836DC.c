@@ -16464,10 +16464,10 @@ void *fn_8000D760(s32);
 void *fn_801A31F0(void*,void*,s32,u8*);
 void fn_8037EEDC(void*,s32,s32);
 extern u8 lbl_804063A8[];
+u32 count;
 void *buf;
 void *obj;
 s32 i;
-u32 count;
 fn_801A3E10(arg0,arg1,arg2,arg3,arg4);
 count=M2C_FIELD(arg4,u32*,0x4C);
 M2C_FIELD(arg0,u32*,0x4D0)=count;
@@ -25152,8 +25152,11 @@ u64 fn_803AD5E0(s32, s32);
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-static inline s64 Seek801B4C0C(u8 *obj, s32 src) {
-    return M2C_FIELD(obj, s64 *, 0x14) = fn_803AD5E0(src, 0);
+static inline void SetPos801B4C0C(u8 *obj, s64 pos) {
+    M2C_FIELD(obj, s64 *, 0x14) = pos;
+}
+static inline void Seek801B4C0C(u8 *obj, s32 src) {
+    SetPos801B4C0C(obj, fn_803AD5E0(src, 0));
 }
 #pragma pop
 
