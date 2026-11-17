@@ -6560,6 +6560,7 @@ void fn_8037E42C(void *arg0) {
 
 #pragma push
 #pragma opt_lifetimes on
+#pragma scheduling off
 s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
     typedef struct Key58 {
         f32 f0;
@@ -6569,8 +6570,8 @@ s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
     s32 fn_8000D7B8(s32);
     M2C_UNK fn_8000D82C(s32);
     void fn_8037E9B4(void *);
-    Key58 *src;
-    Key58 *dst;
+    Key58 *__restrict src;
+    Key58 *__restrict dst;
     u32 i;
 
     if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
