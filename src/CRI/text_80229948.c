@@ -2544,9 +2544,7 @@ loop_84:
             lbl_8044ED74 = 0;
             return lbl_8044ED6C;
         }
-        temp_r0_11 = var_r4 * 2;
-        var_r4 += 1;
-        *(s16*)((u8*)var_r28 + temp_r0_11) = (s16) var_r7;
+        var_r28[var_r4++] = (s16) var_r7;
         lbl_8044ED60 = var_r4;
 block_97:
         if (var_r4 >= (s32) M2C_FIELD(temp_r30,s32*,0x8)) {
