@@ -1328,7 +1328,6 @@ cleanup:
 }
 #pragma global_optimizer reset
 #pragma scheduling reset
-#pragma pop
 s32 fn_802BA150(s32 arg0, u8 arg1, u8 arg2, u16 arg3, u16 arg4, u16 arg5, s32 arg6, s32 arg7, s32 arg8) {
     M2C_UNK DCFlushRange(s32, s32);
 
