@@ -2218,14 +2218,6 @@ void fn_8036B2EC(void *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
     *arg3 = M2C_FIELD((u8 *) arg0 + (arg1 - 1) * 4, f32 *, 0x74);
 }
 
-static inline void ClampDepth8036B320(void *obj, f32 v) {
-    extern const f32 lbl_805756F0, lbl_805756F4;
-    if (v < lbl_805756F0) {
-        M2C_FIELD(obj, f32 *, 0x68) = lbl_805756F0;
-    } else if (v > lbl_805756F4) {
-        M2C_FIELD(obj, f32 *, 0x68) = lbl_805756F4;
-    }
-}
 #pragma opt_common_subs off
 #pragma push
 #pragma optimization_level 3
