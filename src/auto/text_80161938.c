@@ -4702,14 +4702,17 @@ M2C_FIELD(arg0, s32 *, 0x14) = temp_ret_8.i.hi;
 M2C_FIELD(arg0, s32 *, 0x18) = temp_ret_8.i.lo;
 M2C_FIELD(var_r24_u8, f32 *, 0x0) = fn_801CD9C0(arg0);
 M2C_FIELD(var_r24_u8, f32 *, 0x4) = fn_801CD9C0(arg0);
-temp_f1 = fn_801CD9C0(arg0);
-M2C_FIELD(var_r24_u8, f32 *, 0x8) = (f32) temp_f1;
+temp_f1_4 = fn_801CD9C0(arg0);
+temp_f1 = temp_f1_4;
+M2C_FIELD(var_r24_u8, f32 *, 0x8) = temp_f1_4;
 M2C_FIELD(var_r24_u8, s32 *, 0x14) = fn_80381544(temp_f29 * (f32) temp_f1);
-temp_f1_2 = fn_801CD9C0(arg0);
-M2C_FIELD(var_r24_u8, f32 *, 0xC) = (f32) temp_f1_2;
+temp_f1_4 = fn_801CD9C0(arg0);
+temp_f1_2 = temp_f1_4;
+M2C_FIELD(var_r24_u8, f32 *, 0xC) = temp_f1_4;
 M2C_FIELD(var_r24_u8, s32 *, 0x18) = fn_80381544(temp_f29 * (f32) temp_f1_2);
-temp_f1_3 = fn_801CD9C0(arg0);
-M2C_FIELD(var_r24_u8, f32 *, 0x10) = (f32) temp_f1_3;
+temp_f1_4 = fn_801CD9C0(arg0);
+temp_f1_3 = temp_f1_4;
+M2C_FIELD(var_r24_u8, f32 *, 0x10) = temp_f1_4;
 M2C_FIELD(var_r24_u8, s32 *, 0x1C) = fn_80381544(temp_f29 * (f32) temp_f1_3);
 M2C_FIELD(var_r24_u8, f32 *, 0x20) = fn_801CD9C0(arg0);
 M2C_FIELD(var_r24_u8, f32 *, 0x24) = fn_801CD9C0(arg0);
@@ -9910,13 +9913,13 @@ for(;i<count;off+=0x17C,i++) {
  obj=fn_8000D760(0x9C);
  if(obj) fn_80174E00((u8*)obj+4,1);
  M2C_FIELD(M2C_FIELD(entry,void**,0),void**,itemoff)=obj;
- obj=M2C_FIELD(M2C_FIELD(entry,void**,0),void**,itemoff);
+ obj2=M2C_FIELD(M2C_FIELD(entry,void**,0),void**,itemoff);
  data=(u8*)M2C_FIELD(res,void**,0x104)+dataoff;
- M2C_FIELD(obj,void**,0)=NULL;
- M2C_FIELD(obj,s32*,0x8C)=M2C_FIELD(data,s32*,0);
- M2C_FIELD(obj,s32*,0x90)=M2C_FIELD(data,s32*,4);
- M2C_FIELD(obj,s32*,0x94)=M2C_FIELD(data,s32*,8);
- M2C_FIELD(obj,s32*,0x98)=M2C_FIELD(data,s32*,12);
+ M2C_FIELD(obj2,void**,0)=NULL;
+ M2C_FIELD(obj2,s32*,0x8C)=M2C_FIELD(data,s32*,0);
+ M2C_FIELD(obj2,s32*,0x90)=M2C_FIELD(data,s32*,4);
+ M2C_FIELD(obj2,s32*,0x94)=M2C_FIELD(data,s32*,8);
+ M2C_FIELD(obj2,s32*,0x98)=M2C_FIELD(data,s32*,12);
  }
  }
  }
@@ -12905,7 +12908,6 @@ s32 fn_8016D1F8(void *obj, void *arg1) {
     extern const f32 lbl_805731E0;
     extern const f32 lbl_805731E4;
     extern const f32 lbl_805731E8;
-    u32 n[1];
     ScriptWord16D1F8 cC8, cC0, cB8;
     ScriptWord16D1F8 tB0, tA8, tA0, t98, t90, t88, t80, t78, t70, t68, t60, t58, t50;
     ScriptWord16D1F8 t48, t40, t38, t30, t28, t20, t18, t10, t8;
@@ -12916,6 +12918,7 @@ s32 fn_8016D1F8(void *obj, void *arg1) {
     s32 one;
     const u8 *str;
     s32 zero;
+    u32 n[1];
     u32 row;
     struct { u8 *value; } entry;
     u32 m;
