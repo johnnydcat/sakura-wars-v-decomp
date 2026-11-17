@@ -2064,6 +2064,7 @@ WUD_DEBUGPrint((s32)lbl_80419A68);WUD_DEBUGPrint((s32)lbl_80419A80);
 BTM_VendorSpecificCommand(0xFC4F,1,&lbl_805703B4,(void (*)(void))fn_802D09A0);
 }
 
+#pragma opt_propagation off
 #pragma global_optimizer off
 void fn_802D0BC0(void) {
     void WUD_DEBUGPrint(s32, ...);
@@ -2071,29 +2072,28 @@ void fn_802D0BC0(void) {
     void fn_802D0B60(void);
     void BTM_VendorSpecificCommand(u16, u8, void *, void (*)(void));
     extern u8 lbl_80419158[];
-    extern u8 lbl_80419240[8];
     extern s32 __OSInIPL;
     extern u8 lbl_805703B4;
     extern s32 lbl_805703C8;
     extern s32 lbl_805703D0;
-    u8 *t;
- u32 lo, hi, lo2, hi2;
+    u8 *base = lbl_80419158;
+    u8 *t = base + 0xE8;
+    u32 lo, hi, lo2, hi2;
 
-    WUD_DEBUGPrint((s32)(lbl_80419158 + 0x938));
-    t = lbl_80419240;
-    
- lo2 = (t[3] << 8) + t[2]; hi2 = (t[7] << 8) + t[6];
- lo = (lo2 << 8) + t[1]; hi = (hi2 << 8) + t[5];
- lbl_805703C8 = (lo << 8) + lbl_80419158[0xE8];
- lbl_805703D0 = (hi << 8) + t[4];
+    WUD_DEBUGPrint((s32)(base + 0x938));
+    lo2 = (t[3] << 8) + t[2]; hi2 = (t[7] << 8) + t[6];
+    lo = (lo2 << 8) + t[1]; hi = (hi2 << 8) + t[5];
+    lbl_805703C8 = (lo << 8) + base[0xE8];
+    lbl_805703D0 = (hi << 8) + t[4];
     if (__OSInIPL != 0) {
-        WUD_DEBUGPrint((s32)(lbl_80419158 + 0x954));
-        BTM_VendorSpecificCommand(0xFC0A, 9, lbl_80419158 + 0xDC, fn_802D0B60);
+        WUD_DEBUGPrint((s32)(base + 0x954));
+        BTM_VendorSpecificCommand(0xFC0A, 9, base + 0xDC, fn_802D0B60);
     } else {
-        WUD_DEBUGPrint((s32)(lbl_80419158 + 0x928));
+        WUD_DEBUGPrint((s32)(base + 0x928));
         BTM_VendorSpecificCommand(0xFC4F, 1, &lbl_805703B4, (void (*)(void))fn_802D09A0);
     }
 }
+#pragma opt_propagation reset
 
 M2C_UNK fn_802D0CC0(void) {
 void WUD_DEBUGPrint(s32,...);
@@ -2140,6 +2140,10 @@ OSRestoreInterrupts(level);
 BTA_DmSetVisibility(0,1);
 }
 
+#pragma global_optimizer on
+#pragma global_optimizer on
+#pragma global_optimizer on
+#pragma global_optimizer on
 #pragma global_optimizer on
 #pragma global_optimizer on
 #pragma global_optimizer on
@@ -2544,7 +2548,6 @@ void fn_802D1B90(s32 arg0) {
 #pragma pool_data on
 #pragma pool_data on
 void fn_802D1BD0(u32 arg0, u8 *arg1) {
-#pragma opt_lifetimes off
     void WUD_DEBUGPrint(s32, ...);
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
@@ -2566,8 +2569,8 @@ void fn_802D1BD0(u32 arg0, u8 *arg1) {
     extern u8 lbl_80419158[], lbl_804AA480[1872];
     extern u8 lbl_805703D4;
 
-    register u8 *str;
-    register u8 *p;
+    u8 *str = lbl_80419158;
+    u8 *p = lbl_804AA480;
     u8 *data = arg1;
     u8 *q;
     u8 *dev;
@@ -2579,8 +2582,6 @@ void fn_802D1BD0(u32 arg0, u8 *arg1) {
     u32 status;
     u8 tmp[6];
 
-    p = lbl_804AA480;
-    str = lbl_80419158;
     WUD_DEBUGPrint((s32) (str + 0xa7c));
     switch (arg0) {
     case 0:
