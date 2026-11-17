@@ -4302,13 +4302,11 @@ u8 *fn_8023ED88(void) {
     extern u8 lbl_804552B8[];
     extern u8 lbl_80456278[];
     W8023ED88 *p;
-    volatile W8023ED88 *vp;
     volatile W8023ED88 t;
 
     p = (W8023ED88 *)lbl_804552B8;
-    vp = (volatile W8023ED88 *)lbl_804552B8;
 #pragma peephole off
-    t = *vp;
+    t = *(volatile W8023ED88 *)p;
 #pragma peephole on
     *p = t;
     memset(lbl_80456278, 0, 0x100);
@@ -5046,7 +5044,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        M2C_FIELD(e, u32 *, 0x50) = 1;
+        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
     }
 }
 #pragma cplusplus reset
@@ -8498,9 +8496,11 @@ struct HookSlot *slot;
 s32 i;
 s32 remaining;
 if ((u32)arg0>7) { HookReport(state,lbl_803CE0E0+0x47); return -1; }
+i=0;
+remaining=6;
 slot=state->slots[0];
 slot+=arg0*6;
-for(i=0,remaining=6;remaining;slot++,i++,remaining--) {
+for(;remaining;slot++,i++,remaining--) {
 if(slot->fn==0) {
 slot->fn=(s32 (*)(s32))arg1; slot->arg=arg2;
 if(arg3) slot->unk8=(s32)arg3;
@@ -8596,7 +8596,8 @@ void fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 #pragma cplusplus reset
 #pragma cplusplus reset
 #pragma opt_common_subs off
-#pragma opt_strength_reduction off
+#pragma push
+#pragma opt_propagation off
 void fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     void fn_80249920(s32, M2C_UNK, s32, s32);
     extern const u8 lbl_803CE0E0[440];
@@ -8630,7 +8631,7 @@ if(state->report.fn) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(M2C_FIELD(r
         else slot->unk8 = (s32)(lbl_803CE0E0 + 0x6D);
     }
 }
-#pragma opt_strength_reduction reset
+#pragma pop
 #pragma pop
 #pragma pop
 #pragma pop
@@ -8909,25 +8910,26 @@ static inline void ClearHookCounts80245CF0(s32 *counts) {
 #pragma peephole 16
 void fn_80245CF0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    HookState *state = &lbl_80460E38;
+    struct { HookState *p; } st;
     struct { s32 *p; } counts;
 
-    if (state->unk0 == 0) {
-        memset(state->running, 0, 0x20);
-        memset(&state->callbacks[0], 0, 8);
-        memset(&state->callbacks[1], 0, 8);
-        memset(&state->extra[0], 0, 8);
-        memset(&state->extra[1], 0, 8);
-        counts.p = state->counts;
+    st.p = &lbl_80460E38;
+    if (st.p->unk0 == 0) {
+        memset(st.p->running, 0, 0x20);
+        memset(&st.p->callbacks[0], 0, 8);
+        memset(&st.p->callbacks[1], 0, 8);
+        memset(&st.p->extra[0], 0, 8);
+        memset(&st.p->extra[1], 0, 8);
+        counts.p = st.p->counts;
         counts.p[0] = 0;
         counts.p[1] = 0;
         counts.p[2] = 0;
         counts.p[3] = 0;
         counts.p[4] = 0;
         counts.p[5] = 0;
-        state->unk3F8 = 0;
+        st.p->unk3F8 = 0;
     }
-    state->unk0++;
+    st.p->unk0++;
 }
 #pragma pop
 
@@ -8953,8 +8955,10 @@ void fn_80245DA8(void) {
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
  HookState *state;
  struct { s32 *p; } counts;
+ s32 n;
  state=&lbl_80460E38;
- state->unk0--;
+ n=state->unk0;
+ state->unk0=n-1;
  if(state->unk0!=0) return;
  memset(state->running,0,0x20);
  memset(&state->callbacks[0],0,8);
@@ -10706,8 +10710,8 @@ void fn_80249358(void) {
 }
 
 s32 OSCreateThread(void *, void *, s32, void *, s32, s32, s32);
-static inline void CriCreateThread4935C(void *th, void *fn, u8 *stackEnd, s32 size, s32 prio) {
-    OSCreateThread(th, fn, 0, stackEnd, size, prio, 1);
+static inline void CriCreateThread4935C(void *th, void *fn, u8 *stack, s32 size, s32 prio) {
+    OSCreateThread(th, fn, 0, stack + size, size, prio, 1);
 }
 #pragma global_optimizer off
 #pragma cplusplus off
