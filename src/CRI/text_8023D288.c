@@ -4705,10 +4705,6 @@ M2C_FIELD(arg0,u8*,2)=2;sub=base;sub+=12;sub[4]=2;return M2C_FIELD(arg0,s32*,0x2
 
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
-typedef struct CricGlobal8023F7E4 {
-    u8 pad0[0xC];
-    u8 sub;
-} CricGlobal8023F7E4;
 static inline void SetWord8023F7E4(u8 *sub, s32 value) { M2C_FIELD(sub, s32 *, 8) = value; }
 #pragma push
 #pragma opt_lifetimes off
