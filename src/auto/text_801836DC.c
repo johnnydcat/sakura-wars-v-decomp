@@ -20501,7 +20501,10 @@ void fn_801AB478(s32 self){
  distance=rate*speed;if(distance>lbl_805735DC)distance=lbl_805735DC;
  fn_803A1240((struct Quat*)&delta,(s32)arg0+0x5C,(s32)arg0+0x4C);copy=delta;
  fn_803A12B0((struct Quat*)&result,(struct Quat*)&copy,distance);
- step=result;
+ M2C_FIELD(&step,u32*,0)=M2C_FIELD(&result,u32*,0);
+M2C_FIELD(&step,u32*,4)=M2C_FIELD(&result,u32*,4);
+M2C_FIELD(&step,u32*,8)=M2C_FIELD(&result,u32*,8);
+M2C_FIELD(&step,u32*,12)=M2C_FIELD(&result,u32*,12);
  {
 x=M2C_FIELD(&step,f32*,0)+M2C_FIELD(arg0,f32*,0x4C);
 y=M2C_FIELD(arg0,f32*,0x50)+M2C_FIELD(&step,f32*,4);
@@ -25148,7 +25151,7 @@ u64 fn_803AD5E0(s32, s32);
 #pragma always_inline on
 static inline void Seek801B4C0C(u8 *obj, s32 src) {
     Word801CE w;
-    w.v = M2C_FIELD(obj, s64 *, 0x14) = fn_803AD5E0(src, 0);
+    w.v = M2C_FIELD(obj, Word801CE *, 0x14).v = fn_803AD5E0(src, 0);
 }
 #pragma pop
 
