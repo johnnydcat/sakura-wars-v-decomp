@@ -20150,7 +20150,7 @@ void fn_801A9A14(void*,s32,s32);
 
 void *world=(u8*)lbl_8056FFBC+0x64;
 void *entry; void *p; void **ref; void *actor;
-u32 i,j; s32 found,check;
+u32 i,j; s32 found,check; u32 mask;
 actor=M2C_FIELD(lbl_8056FFBC,void**,0x68);
 if(actor) {
 switch(M2C_FIELD(actor,s32*,0x3b4)) {
@@ -20179,7 +20179,7 @@ if(p) { void *q=(void*)fn_8019F284((u8*)lbl_8056FFBC+0x64,M2C_FIELD(p,s32*,0xd8)
 }
 }
 if(found) M2C_FIELD(M2C_FIELD((u8*)arg0+i*4,void**,0x378),u32*,0x18)|=0x0ef08000;
-else M2C_FIELD(M2C_FIELD((u8*)arg0+i*4,void**,0x378),u32*,0x18)&=0xf10f7fff;
+else { mask=0xf10f7fff; M2C_FIELD(M2C_FIELD((u8*)arg0+i*4,void**,0x378),u32*,0x18)&=mask; }
 }
 }
 }
@@ -25153,8 +25153,8 @@ u64 fn_803AD5E0(s32, s32);
 #pragma dont_inline off
 #pragma always_inline on
 static inline void Seek801B4C0C(u8 *obj, s32 src) {
-    struct { s64 v; } w;
-    M2C_FIELD(obj, s64 *, 0x14) = w.v = fn_803AD5E0(src, 0);
+    Word801CE w;
+    w.v = M2C_FIELD(obj, Word801CE *, 0x14).v = fn_803AD5E0(src, 0);
 }
 #pragma pop
 
