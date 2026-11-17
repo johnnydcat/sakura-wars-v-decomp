@@ -7384,7 +7384,7 @@ if(obj) M2C_FIELD(*(void **)obj,void (**)(void *,void *),0x24)(obj,lbl_804124B8+
  #pragma cplusplus reset
  #pragma opt_store_scheduling on
  #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer on
 void fn_80251C54(void *arg0) {
     extern u8 lbl_8046E740[];
     extern f32 lbl_803CFFAC[];
