@@ -102,10 +102,10 @@ extern u8 lbl_803E7510[];
 extern void *lbl_8056FD70;
 #pragma push
 #pragma pool_data on
-u8 lbl_8043BB28[0x18];
-static u8 selectionOptions8006CD08[0x40];
-static u8 selectionMode8006CD08[0x18];
-static u8 selectionBlend8006CD08[0x60];
+extern u8 lbl_8043BB28[];
+#define selectionOptions8006CD08 (lbl_8043BB28 + 0x18)
+#define selectionMode8006CD08 (lbl_8043BB28 + 0x58)
+#define selectionBlend8006CD08 (lbl_8043BB28 + 0x70)
 #pragma pop
 extern char lbl_803B8218[];
 extern s32 lbl_805709A0;
