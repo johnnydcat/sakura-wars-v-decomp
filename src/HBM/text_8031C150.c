@@ -106,6 +106,7 @@ static inline f32 U16ToFloat8031(u16 value, const f64 *bias) {
     convert.w.hi = 0x43300000;
     return (f32)(convert.d - *bias);
 }
+typedef struct HBMStringTable8031 { u8 pad[0x998]; void *tab[1]; } HBMStringTable8031;
 typedef struct HBMPointerPosition { f32 x, y; } HBMPointerPosition;
 typedef struct HBMVec3 { f32 x, y, z; } HBMVec3;
 static inline void SetHBMPointerPosition(HBMPointerPosition *p, f32 y, f32 x) { p->y=y; p->x=x; }
@@ -1776,8 +1777,7 @@ Ret8031CBB0 fn_8031CBB0(void *arg0) {
  s32 i; u8 *owner;
    u8 flag;
   f32 f30,f31,q;
-  f32 fd;
-  struct { double value; } d;
+  f32 d;
  s=lbl_80422F60+0x58;
  t=lbl_803D80A8;
  if(M2C_FIELD(arg0,u8*,0x94)==0){
@@ -1830,13 +1830,12 @@ Ret8031CBB0 fn_8031CBB0(void *arg0) {
 #pragma cplusplus on
   ((HBMLayoutD5F0*)o)->Update((u8*)arg0+0x258);
 #pragma cplusplus reset
-  fd=-1000.0f;
-  owner=(u8*)arg0;
-  loc.sc[0]=fd;
-  d.value=fd;
-  f30=(f32)d.value;
+  d=-1000.0f;
+  loc.sc[0]=d;
+  f30=(float)(double)d;
   f31=0.0f;
   loc.sc[1]=loc.sc[0];
+  owner=(u8*)arg0;
   for(i=0;i<4;i++){
    o=M2C_FIELD((u8*)arg0+i*4,void**,0x23C);
 #pragma cplusplus on
@@ -2109,10 +2108,13 @@ void OSSetAlarmUserData(void *,s32);
     void *pane;
     HBMLayoutD5F0 *layout;
     s32 (*callback)(s32,s32);
-void *const *names;
+ const u8 *nameBase;
+     const f32 *pool;
      s32 strings;
+void *const *names;
      strings=(s32)lbl_80422F60;
-names=(void *const *)(strings+0x9E4);
+     pool=lbl_803D80A8;
+names=(void *const *)(strings+0x9E4);nameBase=(const u8 *)(strings+0x9E4);
     register void *obj;
 u8 *self=(u8 *)arg0;
 
@@ -3315,7 +3317,6 @@ void fn_80322680(s32 arg0,s32 arg1);
 #pragma cplusplus reset
 #pragma opt_common_subs off
 void fn_80322680(s32 arg0,s32 arg1) {
-#pragma global_optimizer on
 #pragma opt_propagation on
     s32 fn_80323B50(void*,void*);
     extern s32 lbl_804238F8[],lbl_80423944[];
