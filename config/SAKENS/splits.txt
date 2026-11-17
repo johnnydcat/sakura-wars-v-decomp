@@ -311,8 +311,11 @@ auto/text_800D6868.c:
 	.data       start:0x803ED2E8 end:0x803ED348
 
 auto/text_800DA24C.c:
-	.text       start:0x800DA24C end:0x800EF3E4
+	.text       start:0x800DA24C end:0x800DCE94
 	.rodata     start:0x803BA698 end:0x803BA6AC
+
+auto/text_800DCE94.c:
+	.text       start:0x800DCE94 end:0x800EF3E4
 
 auto/text_800EF3E4.c:
 	.text       start:0x800EF3E4 end:0x800EF448
