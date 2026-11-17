@@ -311,6 +311,15 @@ static inline s32 Cull_800AC6A4(u8 *strip, void *data, void *mtx, f32 *rect, f32
     }
     return cull;
 }
+static inline void BindTex_800AC6A4(void *obj, s32 *last, s32 tex) {
+    M2C_UNK fn_8036E4D0();
+    M2C_UNK fn_8036E664(s32);
+    if (*last != tex) {
+        fn_8036E4D0(M2C_FIELD(obj, void **, 0x114));
+        fn_8036E664(M2C_FIELD(obj, s32 *, 0x98));
+        *last = tex;
+    }
+}
 static inline void SetXY_800AC6A4(f32 *p, f32 x, f32 y) {
     p[0] = x;
     p[1] = y;
@@ -4401,7 +4410,7 @@ s32 fn_800A9A78(void *arg0, s32 arg1) {
     s32 sum;
     entry = fn_800A9994(arg0, arg1);
     sum = 0;
-    for (i = 0; i < entry->count; ++i) {
+    for (i = 0; i < entry->count; i++) {
         sum += entry->items[i].value;
     }
     return sum;
@@ -5765,7 +5774,11 @@ void fn_800AC6A4(void *arg0) {
     h = M2C_FIELD(M2C_FIELD(arg0, void **, 0x110), f32 *, 0x48);
     fn_800B3E2C(rect, 0);
     mtx = (u8 *)arg0 + 0x14;
-    scale = MtxScale_800AC6A4(mtx);
+    {
+        f32 sy = fn_8039DF20(((f32 *)mtx)[1] * ((f32 *)mtx)[1] + ((f32 *)mtx)[5] * ((f32 *)mtx)[5]);
+        f32 sx = fn_8039DF20(((f32 *)mtx)[0] * ((f32 *)mtx)[0] + ((f32 *)mtx)[4] * ((f32 *)mtx)[4]);
+        scale = fn_8039DF20(sx * sy);
+    }
     k = 1;
     if ((M2C_FIELD(arg0, u32 *, 0x84) >> 24) == 0 && (M2C_FIELD(arg0, u32 *, 0x88) >> 24) == 0 &&
         (M2C_FIELD(arg0, u32 *, 0x8C) >> 24) == 0 && (M2C_FIELD(arg0, u32 *, 0x90) >> 24) == 0) {
@@ -10476,8 +10489,8 @@ void fn_800B6B20(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0xAC) = M2C_FIELD(arg0, f32 *, 0xB0) = M2C_FIELD(arg0, f32 *, 0xB4) = lbl_80571DF8;
     M2C_FIELD(arg0, f32 *, 0xB8) = lbl_80571DFC;
     M2C_FIELD(arg0, f32 *, 0xBC) = M2C_FIELD(arg0, f32 *, 0xC0) = M2C_FIELD(arg0, f32 *, 0xC4) = M2C_FIELD(arg0, f32 *, 0xC8) = lbl_80571DFC;
+    M2C_FIELD((unsigned short)arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0xCC) = M2C_FIELD(arg0, s32 *, 0xD0) = M2C_FIELD(arg0, s32 *, 0xD4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0x74) = -1;
     M2C_FIELD(arg0, s32 *, 0x78) = -1;
     M2C_FIELD(arg0, s32 *, 0x7C) = -1;
