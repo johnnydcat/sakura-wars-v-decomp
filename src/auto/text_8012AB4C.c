@@ -8,7 +8,8 @@ extern const InitVec8013C420 lbl_803BF5C8[4];
 #pragma always_inline on
 static inline void CopyInitVec8013C420(void *dst, const InitVec8013C420 *src) {
     u32 *out = (u32*)dst;
-    out[0]=src->v[0]; out[1]=src->v[1]; out[2]=src->v[2]; out[3]=src->v[3];
+    s32 i;
+    for(i=0;i<4;++i) out[i]=src->v[i];
 }
 #pragma pop
 M2C_UNK fn_801C19C8(void *, s32);
