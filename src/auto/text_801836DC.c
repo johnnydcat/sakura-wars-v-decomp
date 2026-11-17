@@ -25154,10 +25154,7 @@ u64 fn_803AD5E0(s32, s32);
 #pragma always_inline on
 static inline void Seek801B4C0C(u8 *obj, s32 src) {
     Word801CE w;
-    u64 t;
-    t = fn_803AD5E0(src, 0);
-    w.v = t;
-    M2C_FIELD(obj, Word801CE *, 0x14).v = t;
+    w.v = M2C_FIELD(obj, Word801CE *, 0x14).v = fn_803AD5E0(src, 0);
 }
 #pragma pop
 
@@ -25606,10 +25603,9 @@ fn_8036FED8(M2C_FIELD(arg0,s32*,0x7C),1);fn_80362968(lbl_805709A0);
 left=lbl_805736E0+M2C_FIELD(arg0,f32*,0x84);
 top=lbl_805736E4+M2C_FIELD(arg0,f32*,0x88);
 right[0]=lbl_805736EC+left;
-colors[0]=lbl_805736D8;
+colors[0]=lbl_805736D8;colors[1]=lbl_805736DC;
 bottom[0]=lbl_805736E0+top;
 color=colors;i=0;
-colors[1]=lbl_805736DC;
 do {
 z=M2C_FIELD(arg0,f32*,0xA0);y0=lbl_805736E8*(f32)i+top;y1=lbl_805736E8*(f32)i+bottom[0];
 M2C_FIELD(&v,f32*,0)=left;M2C_FIELD(&v,f32*,4)=y0;M2C_FIELD(&v,f32*,8)=z;v.words[3]=*color;
