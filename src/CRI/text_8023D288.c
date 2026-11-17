@@ -8374,7 +8374,6 @@ M2C_UNK fn_80244D70(void);
 #pragma cplusplus reset
 #pragma push
 #pragma opt_common_subs off
-#pragma opt_propagation off
 M2C_UNK fn_80244D70(void) {
     extern HookState lbl_80460E38;
     extern s32 lbl_80460E50[];
