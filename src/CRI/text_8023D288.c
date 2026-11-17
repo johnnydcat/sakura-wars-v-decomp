@@ -8907,7 +8907,7 @@ void fn_80245CF0(void) {
     HookState *state;
     struct { s32 *p; } counts;
 
-    state = (HookState *)&lbl_80460E38.unk0;
+    state = &lbl_80460E38;
     if (state->unk0 == 0) {
         memset(state->running, 0, 0x20);
         memset(&state->callbacks[0], 0, 8);
