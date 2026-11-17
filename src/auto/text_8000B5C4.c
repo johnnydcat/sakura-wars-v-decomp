@@ -724,17 +724,6 @@ static inline f32 SwapF32Pair_8005F35C(f32 *p) {
 }
 
 
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void SwapF32Store51A70(f32 *src, f32 *dst) {
-    f32 pair[2];
-    pair[0] = *src;
-    *(u32*)&pair[1] = SwapU32p_8004747C(&pair[0]);
-    *dst = pair[1];
-}
-#pragma pop
-
 static inline f32 SwapF32Res_80026DE4(f32 *p) {
     f32 v;
     u32 u;
@@ -28415,7 +28404,7 @@ M2C_FIELD(arg0,u32*,0)|=0x10000000;
 #pragma global_optimizer on
 #pragma global_optimizer reset
 #pragma global_optimizer on
-M2C_UNK fn_80047690(register s32 *arg0) {
+M2C_UNK fn_80047690(s32 *arg0) {
     s32 fn_80381544(f32);
     M2C_UNK fn_803A11D0(void *, void *, void *, s32, s32, s32);
     void fn_803A12B0(void *, void *, f32);
@@ -28426,12 +28415,11 @@ M2C_UNK fn_80047690(register s32 *arg0) {
     f32 sp8;
     void *obj;
     u32 raw;
-    s32 z;
     s32 y;
+    s32 z;
     f32 t;
     f32 scale;
     f32 base;
-
     obj = M2C_FIELD(arg0, void **, 0x2C);
     raw = M2C_FIELD(obj, u32 *, 0x20);
     t = fn_80022DB8(arg0, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
@@ -33273,9 +33261,9 @@ f32 step;
         v70[1] = 0;
         v70[2] = 0;
         v70[3] = 0;
-        SwapF32Store51A70((f32*)((u8*)v70+0), (f32 *)((u8 *)M2C_FIELD(arg0,void**,0x2C)+0x14));
-        SwapF32Store51A70((f32*)((u8*)v70+4), (f32 *)((u8 *)M2C_FIELD(arg0,void**,0x2C)+0x18));
-        SwapF32Store51A70((f32*)((u8*)v70+8), (f32 *)((u8 *)M2C_FIELD(arg0,void**,0x2C)+0x1C));
+        SwapF32Store51A70((f32 *)((u8 *)M2C_FIELD(arg0,void**,0x2C)+0x14), (f32*)((u8*)v70+0));
+        SwapF32Store51A70((f32 *)((u8 *)M2C_FIELD(arg0,void**,0x2C)+0x18), (f32*)((u8*)v70+4));
+        SwapF32Store51A70((f32 *)((u8 *)M2C_FIELD(arg0,void**,0x2C)+0x1C), (f32*)((u8*)v70+8));
         fn_803A11D0(M2C_FIELD(arg0, void **, 0x54), M2C_FIELD(arg0, void **, 0x54), v70);
     }
     i = M2C_FIELD(arg0, s32 *, 0x8C);
