@@ -2056,9 +2056,8 @@ void fn_802D09A0(s32 arg0) {
  } else {
   WUD_DEBUGPrint((s32)(base+0x8B0));
   BTM_DeviceReset(fn_802D0620);
+   }
  }
-}
-#pragma pop
 
  void fn_802D0B60(void) {
 void WUD_DEBUGPrint(s32,...);void fn_802D09A0(s32);
