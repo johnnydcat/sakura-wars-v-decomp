@@ -3545,7 +3545,3 @@ extern u16 lbl_80570332;
 s32 fn_802C7040(void *arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(s32, s32));
 #pragma global_optimizer reset
 #pragma dont_inline off
-
-/* Attribute the string pool this unit's functions read to this TU so symbol
-   references can use the pooled .data base. */
-u8 lbl_80419158[0x21C] = { 0 };
