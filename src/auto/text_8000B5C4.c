@@ -11619,6 +11619,14 @@ top--; lo=lows[top]; hi=highs[top];
 #pragma dont_inline off
 #pragma global_optimizer off
 #pragma dont_inline off
+#pragma global_optimizer off
+#pragma dont_inline off
+#pragma global_optimizer off
+#pragma dont_inline off
+#pragma global_optimizer off
+#pragma dont_inline off
+#pragma global_optimizer off
+#pragma dont_inline off
 #pragma cplusplus on
 #pragma scheduling 750
 extern "C" void fn_8001D424(void *arg0) {
@@ -11629,7 +11637,7 @@ M2C_UNK fn_8036E2B0(void); M2C_UNK fn_8036E3A4(void);
 M2C_UNK fn_8036E4CC(s32,s32); M2C_UNK fn_8036E4D0(s32,u32);
 M2C_UNK fn_8036E664(s32); M2C_UNK fn_8036E7B4(void *,s32,s32,void *);
 s32 fn_8037D2CC(s32,s32,s32);
-u32 oldbit; void *ctx; u16 olddepth; void *node; u32 j,lasttex,lastmode; s32 offset; u32 i; Unk8001D20CEntry *arr; s32 depth; u32 flags,color,texture; s32 renderflags; void *state,*desc,*renderdesc; f32 scale,x,y;
+u32 oldbit; void *ctx; u16 olddepth; void *node; u32 j,lasttex; s32 lastmode; s32 offset; u32 i; Unk8001D20CEntry *arr; s32 depth; u32 flags,color,texture; s32 renderflags; void *state,*desc,*renderdesc; f32 scale,x,y;
 flags=M2C_FIELD(arg0,u32 *,0x0);
 if((flags&0x10000000) && !(flags&0x08000000) && !(flags&0x40000000) && !(flags&0x04000000) && M2C_FIELD(arg0,void **,0x98)) {
 ctx=(void*)lbl_805709A0; oldbit=(M2C_FIELD(M2C_FIELD(ctx,void **,0x120),u32 *,0x10)>>6)&1;
@@ -11649,7 +11657,8 @@ if(M2C_FIELD(arg0,void **,0x84)&&M2C_FIELD(arg0,s32 *,0x80)) {
 lasttex=0;lastmode=-1;
 fn_80362950(ctx);fn_8039E28C((void*)fn_80362980(ctx));fn_8036E2B0();fn_8036E4CC(1,1);
 arr=(Unk8001D20CEntry*)M2C_FIELD(arg0,void **,0x84);fn_8001D2AC(arg0,arr,M2C_FIELD(arg0,u32 *,0x80));fn_8036E664(3);
-for(j=0,scale=lbl_80570FA8;j<M2C_FIELD(arg0,u32 *,0x80);arr++,j++) {
+scale=lbl_80570FA8;
+for(j=0;j<M2C_FIELD(arg0,u32 *,0x80);arr++,j++) {
 node=(void*)arr->unk0;
 texture=M2C_FIELD(node,u32 *,0x6C);
 if(lasttex!=texture||lastmode!=M2C_FIELD(node,u32 *,0x70)) {
@@ -11679,6 +11688,10 @@ if(oldbit) {fn_80362BB0(ctx);state=M2C_FIELD(ctx,void **,0x120);M2C_FIELD(state,
 }
 #pragma scheduling reset
 #pragma cplusplus reset
+#pragma global_optimizer reset
+#pragma global_optimizer reset
+#pragma global_optimizer reset
+#pragma global_optimizer reset
 #pragma global_optimizer reset
 #pragma global_optimizer reset
 #pragma global_optimizer reset
@@ -30494,7 +30507,6 @@ void fn_8004BC68(void *arg0) {
     }
 }
 
-#pragma scheduling 603
 #pragma dont_inline off
 #pragma cplusplus on
 extern "C" void fn_8004BCA8(void *arg0) {
