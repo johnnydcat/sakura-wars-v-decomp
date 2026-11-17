@@ -21207,8 +21207,8 @@ static inline void SyncFromSrcAC8C0(void *arg0) {
 }
 
 #pragma push
-#pragma scheduling 750
-#pragma opt_lifetimes off
+#pragma scheduling 604
+#pragma opt_lifetimes on
 void *fn_801AC8C0(void *arg0, void *arg1, void *arg2, u32 arg3, void *arg4) {
     extern u8 lbl_80406808[];
     extern f32 lbl_80573600;
