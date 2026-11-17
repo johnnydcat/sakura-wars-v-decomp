@@ -4411,10 +4411,6 @@ void fn_8006EDB4(void);
 __declspec(section ".ctors") static void (*const lbl_803B3088)(void) = (void (*)(void))fn_8006EDB4;
 #pragma force_active reset
 
-#pragma push
-#pragma opt_strength_reduction off
-#pragma use_lmw_stmw on
-#pragma opt_lifetimes off
 void fn_8006EDB4(void) {
     extern char lbl_803E7708[];
     extern u8 lbl_8056EEC0;
