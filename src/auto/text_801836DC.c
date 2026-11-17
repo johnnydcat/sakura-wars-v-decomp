@@ -25152,11 +25152,9 @@ u64 fn_803AD5E0(s32, s32);
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-static inline void SetPos801B4C0C(u8 *obj, s64 pos) {
-    M2C_FIELD(obj, s64 *, 0x14) = pos;
-}
 static inline void Seek801B4C0C(u8 *obj, s32 src) {
-    SetPos801B4C0C(obj, fn_803AD5E0(src, 0));
+    Word801CE w;
+    w.v = M2C_FIELD(obj, Word801CE *, 0x14).v = fn_803AD5E0(src, 0);
 }
 #pragma pop
 
