@@ -1222,8 +1222,11 @@ s32 fn_802B9B00(s32 arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 
 static inline void StoreLE16_802B9BA0(u16 *p, u16 v) { __sthbrx(v, p, 0); }
 
-#pragma global_optimizer off
+#pragma opt_propagation off
+#pragma global_optimizer on
+#pragma global_optimizer on
 s32 fn_802B9BA0(s32 arg0,u8 arg1,u8 arg2,u16 arg3,u16 arg4,u16 arg5,void *arg6,s32 arg7,s32 arg8,u8 arg9) {
+#pragma opt_lifetimes off
  void *iosAllocAligned(s32,u32,u32);
  s32 iosFree(s32,void*);
  M2C_UNK memset(void*,s32,s32);
@@ -1269,12 +1272,12 @@ s32 fn_802B9BA0(s32 arg0,u8 arg1,u8 arg2,u16 arg3,u16 arg4,u16 arg5,void *arg6,s
  *reqType=arg1;
  padding=0;
  byteSize=1;
- *request=arg2;
  wordSize=2;
+ *request=arg2;
  flushSize=0x20;
- StoreLE16_802B9BA0(value,arg3);
- StoreLE16_802B9BA0(index,arg4);
- StoreLE16_802B9BA0(length,arg5);
+ *value=(u16)(((arg3&0xFF)<<8)|((arg3>>8)&0xFF));
+ *index=(u16)(((arg4&0xFF)<<8)|((arg4>>8)&0xFF));
+ *length=(u16)(((arg5&0xFF)<<8)|((arg5>>8)&0xFF));
  *(u8*)pad=padding;
  M2C_FIELD(vectors,void**,0)=reqType;M2C_FIELD(vectors,u32*,4)=byteSize;
  M2C_FIELD(vectors,void**,8)=request;M2C_FIELD(vectors,u32*,12)=byteSize;
@@ -1325,9 +1328,8 @@ cleanup:
  }
  }
  return arg0;
+#pragma opt_lifetimes reset
 }
-#pragma global_optimizer reset
-#pragma scheduling reset
 s32 fn_802BA150(s32 arg0, u8 arg1, u8 arg2, u16 arg3, u16 arg4, u16 arg5, s32 arg6, s32 arg7, s32 arg8) {
     M2C_UNK DCFlushRange(s32, s32);
 
