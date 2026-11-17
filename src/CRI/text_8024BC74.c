@@ -13447,8 +13447,7 @@ void fn_8025C00C(void)
     tables.first += 2;
   }
 
-  i = 7;
-  while (i >= 5)
+  for (i = 7; i >= 5; i--)
   {
     v0 = ((u8) i) | 0x800;
     v1 = ((u8) (-i)) | 0x800;
@@ -13464,7 +13463,6 @@ void fn_8025C00C(void)
     }
 
     tables.first += 8;
-    i--;
   }
 
   m = i;
@@ -13554,6 +13552,7 @@ void fn_8025C00C(void)
   }
 
 }
+#pragma scheduling reset
 
 #pragma use_lmw_stmw on
 #pragma cplusplus off
