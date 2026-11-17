@@ -2223,10 +2223,6 @@ void fn_8036B2EC(void *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
 #pragma optimization_level 3
 #pragma cplusplus off
 #pragma cplusplus reset
-static inline void StoreClamped8036B320(f32 *dst, f32 v, f32 lo, f32 hi) {
-    if (v < lo) *dst = lo;
-    else if (v > hi) *dst = hi;
-}
 
 #pragma global_optimizer off
 #pragma opt_common_subs off
