@@ -2128,19 +2128,20 @@ if(!M2C_FIELD(arg0,void **,12) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,
 if(!M2C_FIELD(arg0,void **,16) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,144)) flags&=~4096U;
 if(!M2C_FIELD(arg0,void **,24) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,180)) flags&=~8192U;
 if(!M2C_FIELD(arg0,void **,40) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,72)) flags&=~1024U;
+m200=flags&512;
 weights=(f32*)((u8*)arg2+slot*4);
-m200=flags&512; src16=src*16; dst16=dst*16; m100=flags&256; m800=flags&0x800; dst4=dst*4; src4=src*4; m1000=flags&4096; src8=src*8; dst8=dst*8; m2000=flags&8192;
+src16=src*16; dst16=dst*16; m100=flags&256; m800=flags&0x800; dst4=dst*4; src4=src*4; m1000=flags&4096; src8=src*8; dst8=dst*8; m2000=flags&8192;
 off16=0;off4=0;off8=0;
 for(i=0;i<count;i++) {
 if(m200) {
-u8 * __restrict sourceBase=M2C_FIELD(arg1,u8 **,8);
+u8 *sourceBase=M2C_FIELD(arg1,u8 **,8);
 s32 index=off16+dst16;
 f32 weight=weights[9];
 M2C_FIELD((u8*)M2C_FIELD(arg0,void **,8)+index,f32*,0) = weight*M2C_FIELD(sourceBase,f32*,off16+src16)+M2C_FIELD(M2C_FIELD(arg0,u8 **,8),f32*,index);
 M2C_FIELD((u8*)M2C_FIELD(arg0,void **,8)+index,f32*,4) = weight*M2C_FIELD(sourceBase+(off16+src16),f32*,4)+M2C_FIELD(M2C_FIELD(arg0,u8 **,8),f32*,index+4);
 M2C_FIELD((u8*)M2C_FIELD(arg0,void **,8)+index,f32*,8) = weight*M2C_FIELD(sourceBase+(off16+src16),f32*,8)+M2C_FIELD(M2C_FIELD(arg0,u8 **,8),f32*,index+8);
 }if(m100) {
-u8 * __restrict sourceBase=M2C_FIELD(arg1,u8 **,20);
+u8 *sourceBase=M2C_FIELD(arg1,u8 **,20);
 s32 index=off16+dst16;
 f32 weight=weights[0];
 M2C_FIELD((u8*)M2C_FIELD(arg0,void **,20)+index,f32*,0) = weight*M2C_FIELD(sourceBase,f32*,off16+src16)+M2C_FIELD(M2C_FIELD(arg0,u8 **,20),f32*,index);
@@ -2164,13 +2165,13 @@ result.r=result.r+product.r; result.g=result.g+product.g; result.b=result.b+prod
 r|=g<<8;b=(b<<16)|(a<<24);*out=r|b;}
 }
 if(m1000) {
-u8 * __restrict sourceBase=M2C_FIELD(arg1,u8 **,16);
+u8 *sourceBase=M2C_FIELD(arg1,u8 **,16);
 s32 index=off8+dst8;
 f32 weight=weights[36];
 M2C_FIELD((u8*)M2C_FIELD(arg0,void **,16)+index,f32*,0) = weight*M2C_FIELD(sourceBase,f32*,off8+src8)+M2C_FIELD(M2C_FIELD(arg0,u8 **,16),f32*,index);
 M2C_FIELD((u8*)M2C_FIELD(arg0,void **,16)+index,f32*,4) = weight*M2C_FIELD(sourceBase+(off8+src8),f32*,4)+M2C_FIELD(M2C_FIELD(arg0,u8 **,16),f32*,index+4);
 }if(m2000) {
-u8 * __restrict sourceBase=M2C_FIELD(arg1,u8 **,24);
+u8 *sourceBase=M2C_FIELD(arg1,u8 **,24);
 s32 index=off8+dst8;
 f32 weight=weights[45];
 M2C_FIELD((u8*)M2C_FIELD(arg0,void **,24)+index,f32*,0) = weight*M2C_FIELD(sourceBase,f32*,off8+src8)+M2C_FIELD(M2C_FIELD(arg0,u8 **,24),f32*,index);
@@ -2179,7 +2180,7 @@ M2C_FIELD((u8*)M2C_FIELD(arg0,void **,24)+index,f32*,4) = weight*M2C_FIELD(sourc
 }
 if((flags&0x400) && M2C_FIELD(arg0,u32*,0)==M2C_FIELD(arg1,u32*,0)) {
 for(i=0,off16=0;i<M2C_FIELD(arg0,u32*,36);off16+=24,i++) {
-u8 * __restrict sourceBase=M2C_FIELD(arg1,u8 **,40);
+u8 *sourceBase=M2C_FIELD(arg1,u8 **,40);
 s32 sourceIndex=off16+src*24;
 f32 *input=(f32*)(sourceBase+sourceIndex);
 s32 index=off16+dst*24;
@@ -5756,6 +5757,11 @@ s32 fn_803914B0(s32 *arg0) {
     return (*arg0 * 0x90) + 0x114;
 }
 
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline f32 QuantizeParticleAngle914D0(f32 angle, f32 scale) { return (f32)(s32)(scale*angle); }
+#pragma pop
 #pragma global_optimizer off
 #pragma dont_inline off
 void fn_803914D0(void *arg0,void *arg1,s32 arg2) {
