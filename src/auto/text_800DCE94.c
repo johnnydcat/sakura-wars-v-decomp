@@ -39,9 +39,12 @@ static inline u32 KeepSwapB474(u32 v) {
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
+#pragma global_optimizer off
 static inline void SetItemTypeE26B0(void *state, s32 index, s32 type) {
-    M2C_FIELD((u8*)state + index * 16, s32*, 0xA0) = (s8)type;
+    index *= 16;
+    M2C_FIELD((u8*)state + index, s32*, 0xA0) = (s8)type;
 }
+#pragma global_optimizer reset
 #pragma pop
 typedef struct MenuItemE26B0 { s32 id, copy, status, type; } MenuItemE26B0;
 typedef struct MenuStateE26B0 { u8 pad[0x94]; MenuItemE26B0 items[72]; s32 count; s32 enabled[8]; void *child, *window; } MenuStateE26B0;
@@ -7205,6 +7208,8 @@ value=0; if(first) value=2; return value;
 #pragma cplusplus off
 void fn_800E26B0(void *arg0);
 #pragma cplusplus reset
+#pragma dont_inline off
+#pragma inline all
 void fn_800E26B0(void *arg0) {
     void fn_8009429C(void *, s32 *);
     M2C_UNK fn_80094348(void *, s32);
@@ -7305,7 +7310,7 @@ void fn_800E26B0(void *arg0) {
                 idx = M2C_FIELD(arg0, s32 *, 0x514);
                 entryType=(u8)q[1];
                 rawId=((u8*)q)[0];
-                M2C_FIELD((u8 *)arg0 + idx * 0x10, s32 *, 0xA0) = (s8)entryType;
+                SetItemTypeE26B0(arg0,idx,entryType);
                 entryId=(s8)rawId;
 
                 if (M2C_FIELD(arg0, s32 *, 4) & 0x8000) {
@@ -7393,6 +7398,8 @@ void fn_800E26B0(void *arg0) {
         return;
     }
 }
+#pragma inline reset
+#pragma dont_inline reset
 #pragma pop
 
 #pragma opt_propagation off
