@@ -9815,6 +9815,17 @@ void fn_8028690C(void *arg0, s32 arg1) {
 void fn_80286914(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 #pragma scheduling 750
+#pragma scheduling 750
+#pragma global_optimizer on
+#pragma opt_lifetimes on
+#pragma global_optimizer on
+#pragma opt_lifetimes on
+#pragma push
+#pragma scheduling 7400
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma scheduling 750
+#pragma scheduling 750
 void fn_80286914(void *arg0, s32 arg1, s32 arg2) {
     s32 fn_80244A28(s32 *, const u8 *, const u8 *, s32 *);
     void fn_80287F10(void *, s32, s32);
@@ -9835,6 +9846,8 @@ void fn_80286914(void *arg0, s32 arg1, s32 arg2) {
     }
     M2C_FIELD(arg0, s32 *, 0x14) = 1;
 }
+#pragma pop
+#pragma pop
 #pragma pop
 
 #pragma cplusplus off
@@ -9893,6 +9906,7 @@ void fn_802869F8(void *arg0, s32 arg1, s32 arg2);
 #pragma opt_propagation off
 #pragma cplusplus off
 #pragma cplusplus reset
+#pragma opt_lifetimes on
 #pragma opt_lifetimes on
 #pragma opt_lifetimes on
 void fn_802869F8(void *arg0, s32 arg1, s32 arg2) {
@@ -10227,6 +10241,10 @@ s32 fn_80287828(void) {
 void fn_80287830(void);
 #pragma cplusplus reset
 #pragma push
+#pragma peephole off
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma push
 #pragma global_optimizer on
 #pragma peephole off
 void fn_80287830(void) {
@@ -10253,6 +10271,7 @@ void fn_80287830(void) {
         p->unk0 += 1;
     }
 }
+#pragma pop
 #pragma pop
 #pragma pop
 #pragma cplusplus off
