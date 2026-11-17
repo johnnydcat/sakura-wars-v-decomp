@@ -9445,7 +9445,7 @@ void fn_80383BF0(void *arg0, M2C_UNK arg1) {
 
 #pragma opt_lifetimes on
 #pragma push
-#pragma scheduling 745
+#pragma scheduling 7400
 M2C_UNK fn_80383BFC(s32 arg0_,s32 arg1,s32 arg2_) {
 s32 fn_803846C0(s32 *,void **,void *,s32 *,s32 *,s32,s32,s32);
 extern s32 lbl_8056B740[],lbl_80439B58[],lbl_8056B760[];
