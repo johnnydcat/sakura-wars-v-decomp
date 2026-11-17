@@ -21780,7 +21780,6 @@ extern "C" void fn_801AD3F0(void *arg0, s32 arg1) {
         break;
     }
 }
-#pragma opt_lifetimes reset
 #pragma opt_common_subs reset
 
 #pragma cplusplus on
