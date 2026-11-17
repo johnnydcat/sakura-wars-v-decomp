@@ -1256,11 +1256,11 @@ static inline void HookReport(HookState *state, const u8 *message) {
     void fn_80249920(s32, M2C_UNK, s32, s32);
 
     if (message == NULL) {
-        state->report.fn(state->report.arg, NULL);
+        state->report.fn(HookCallback_ArgWord((s32 *) &state->report), NULL);
     } else {
         fn_80249920((s32) state->message, 0x100, (s32) message, 0xFF);
         if (state->report.fn != NULL) {
-            state->report.fn(state->report.arg, state->message);
+            state->report.fn(HookCallback_ArgWord((s32 *) &state->report), state->message);
         }
     }
 }
@@ -5027,7 +5027,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        M2C_FIELD(e, u32 *, 0x50) = 1;
+        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
     }
 }
 #pragma cplusplus reset
@@ -8368,7 +8368,7 @@ M2C_UNK fn_80244D70(void) {
             }
             state->state = 0;
         }
-        cb->fn(HookCallback_ArgWord((s32 *)lbl_80460E50));
+        cb->fn(((HookCallback *)lbl_80460E50)->arg);
     }
 #pragma pop
 }
@@ -8475,8 +8475,8 @@ s32 fn_80245058(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern const u8 lbl_803CE0E0[440];
 HookState *state=&lbl_80460E38;
 struct HookSlot *slot;
-s32 i;
 s32 remaining;
+s32 i;
 if ((u32)arg0>7) { HookReport(state,lbl_803CE0E0+0x47); return -1; }
 slot=state->slots[0];
 slot+=arg0*6;
