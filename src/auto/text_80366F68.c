@@ -1,13 +1,5 @@
 /* Functions from 0x80366F68 to 0x803698A0, a part of text_80366F68.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#pragma push
-#pragma inline all
-#pragma inline_max_size 1000
-static inline void ClearScroll6888C(void) {
- extern s32 lbl_805709D8, lbl_805709D4;
- lbl_805709D8=0;lbl_805709D4=0;
-}
-#pragma pop
 typedef struct { f32 value; } CurveScalar8037;
 typedef struct { s32 value; } Handle8036;
 typedef void *Arg8037E640;
@@ -1490,6 +1482,7 @@ void fn_8036888C(void *arg0, s32 arg1, s32 arg2, s32 *arg3) {
     s32 w;
     s32 v;
     f32 f;
+    s32 reset;
 #define PRINT ((void (*)(f32, f32, const char *, ...))fn_8039F0F0)
 #define STR(o) ((const char *)(lbl_803D89E0 + (o)))
 
@@ -1518,10 +1511,11 @@ void fn_8036888C(void *arg0, s32 arg1, s32 arg2, s32 *arg3) {
             if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x1F4), u64 *, 0x60) & 0xA00) {
                 v = M2C_FIELD(arg0, s32 *, 0x214);
                 if (v != 0) {
+                    reset = 0;
                     f = lbl_805756A8;
-                    --v;
-                    M2C_FIELD(arg0, s32 *, 0x214) = v;
-                    lbl_805709D8 = lbl_805709D4 = 0;
+                    M2C_FIELD(arg0, u32 *, 0x214) = (u32)v - 1U;
+                    lbl_805709D8 = reset;
+                    lbl_805709D4 = reset;
                     M2C_FIELD(arg0, f32 *, 0x218) = f;
                 }
             }
