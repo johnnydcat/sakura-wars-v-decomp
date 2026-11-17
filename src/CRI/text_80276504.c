@@ -7927,9 +7927,8 @@ void fn_8027A054(s32 arg0) {
 #pragma cplusplus off
 s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride);
 #pragma cplusplus reset
-#pragma opt_store_scheduling on
+#pragma opt_store_scheduling off
 s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
-#pragma opt_store_scheduling on
     s32 fn_80272BE8(M2C_UNK, M2C_UNK);
     s32 *t = (s32 *)(arg0 + 0x38F8);
     s32 addr;
@@ -7952,14 +7951,14 @@ s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
     t[2] = stride;
     t[3] = base;
     addr = base + stride;
-    for (i = 0; i < (count - 1 < 16 ? count - 1 : 16); i++) {
+    count--;
+    for (i = 0; i < (count < 16 ? count : 16); i++) {
         t[5] = addr;
         addr += stride;
         t[6] = 0;
         t += 2;
     }
     return 0;
-#pragma opt_store_scheduling reset
 }
 #pragma opt_store_scheduling reset
 #pragma pop
