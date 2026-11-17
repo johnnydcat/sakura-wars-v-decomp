@@ -666,7 +666,6 @@ M2C_UNK fn_803A1240(struct Quat *, s32, s32);
 static inline void V4_Set(struct V4 *d, f32 x, f32 y, f32 z, f32 w) { d->x=x; d->y=y; d->z=z; d->w=w; }
 static inline struct V4 V4_NegateXYZ(const struct V4 *v) { struct V4 r; r.x=-v->x; r.y=-v->y; r.z=-v->z; r.w=v->w; return r; }
 static inline void V4_CopyFloats(struct V4 *d, const struct V4 *s) { f32 x,y,z,w; x=s->x;y=s->y;z=s->z;w=s->w;d->x=x;d->y=y;d->z=z;d->w=w; }
-static inline void SphereC92AC_Init(SphereC92AC *d, const struct V4 *s, f32 radius) { f32 x,y,z,w; x=s->x;y=s->y;z=s->z;w=s->w;d->center.x=x;d->center.y=y;d->center.z=z;d->center.w=w;d->radius=radius; }
 static inline void V4_CopyFloatsOrdered(struct V4 *d, const struct V4 *s) { f32 x,y,z,w; x=s->x;y=s->y;z=s->z;w=s->w;*(volatile f32 *)&d->x=x;*(volatile f32 *)&d->y=y;*(volatile f32 *)&d->z=z;*(volatile f32 *)&d->w=w; }
 static inline struct V4 V4_Scale(const struct V4 *a, f32 f) { M2C_UNK fn_803A12B0(struct Quat *, struct Quat *, f32); return ((struct V4 (*)(const struct V4 *, f32))fn_803A12B0)(a, f); }
 static inline struct V4 V4_ScaleV(struct V4 a, f32 f) { M2C_UNK fn_803A12B0(struct Quat *, struct Quat *, f32); return ((struct V4 (*)(const struct V4 *, f32))fn_803A12B0)(&a, f); }
@@ -7462,9 +7461,9 @@ void fn_80190DF4(void *arg0) {
     mgr = lbl_8056FF88;
     fn_801AFCEC(mgr ? M2C_FIELD(mgr, void **, 0x88) : NULL);
     if (!(M2C_FIELD(arg0, u32 *, 0x48) & 0x11)) {
-        s32 kind = Actor_IsOne(M2C_FIELD(arg0, void **, 0x4C)) ? 0x1B : 0x1A;
+        u8 kind = Actor_IsOne(M2C_FIELD(arg0, void **, 0x4C));
         mgr = lbl_8056FF88;
-        fn_801A0C20(M2C_FIELD(mgr ? M2C_FIELD(mgr, void **, 0x9C) : NULL, s32 *, 0x48), kind, 0, 1, -1, lbl_805733D8);
+        fn_801A0C20(M2C_FIELD(mgr ? M2C_FIELD(mgr, void **, 0x9C) : NULL, s32 *, 0x48), kind ? 0x1B : 0x1A, 0, 1, -1, lbl_805733D8);
     }
 }
 #pragma pop
@@ -10493,7 +10492,7 @@ static inline s32 fn_80198684_GetParam(void *obj, s32 id) {
 #pragma opt_propagation reset
 #pragma opt_propagation reset
 #pragma opt_lifetimes on
-void fn_80198684(void *arg0, Arg80198684 arg1, void *arg2, s32 arg3) {
+void fn_80198684(void *arg0, register Arg80198684 arg1, void *arg2, s32 arg3) {
     s32 fn_8019F284(void *, s32);
     s32 fn_801B2D10(void *, s32);
     void *fn_801B3700(void *, void *, s32, s32);
@@ -16456,8 +16455,7 @@ extern "C" void fn_801A3434(u8 *arg0) {
     M2C_FIELD(arg0, u8 *, 0) = (M2C_FIELD(arg0, u8 *, 0) & 0xFE) | 2;
 }
 
-#pragma cplusplus on
-#pragma use_lmw_stmw on
+#pragma scheduling 750
 extern "C" void *fn_801A3494(void *arg0,s32 arg1,s32 arg2,s32 arg3,void *arg4) {
 void *fn_801A3E10(void*,s32,s32,s32,void*);
 void *fn_8000D7B8(s32);
@@ -16465,17 +16463,19 @@ void *fn_8000D760(s32);
 void *fn_801A31F0(void*,void*,s32,u8*);
 void fn_8037EEDC(void*,s32,s32);
 extern u8 lbl_804063A8[];
+u32 count;
 void *buf;
 void *obj;
 s32 i;
 fn_801A3E10(arg0,arg1,arg2,arg3,arg4);
-M2C_FIELD(arg0,u32*,0x4D0)=M2C_FIELD(arg4,u32*,0x4C);
+count=M2C_FIELD(arg4,u32*,0x4C);
+M2C_FIELD(arg0,u32*,0x4D0)=count;
 M2C_FIELD(arg0,void**,0x10)=lbl_804063A8;
 M2C_FIELD(arg0,void**,0x34)=lbl_804063A8+0x38;
 M2C_FIELD(arg0,u32*,0)=0x544E554D;
 M2C_FIELD(arg0,u32*,0x4CC)=0;
 
-buf=fn_8000D7B8(M2C_FIELD(arg0,u32*,0x4D0)*4);
+buf=fn_8000D7B8(count*4);
 M2C_FIELD(arg0,void**,0x4CC)=buf;
 if(buf!=NULL) {
 fn_8037EEDC(buf,0,M2C_FIELD(arg0,u32*,0x4D0)*4);
@@ -16490,8 +16490,7 @@ return arg0;
 fail: M2C_FIELD(arg0,u32*,4)|=0x40000000;
 return arg0;
 }
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
+#pragma scheduling reset
 
 extern "C" M2C_UNK fn_8000D82C(void *);
 extern "C" void fn_801A47CC(void *);
@@ -19329,12 +19328,10 @@ void *fn_801A8EBC(s32 selfArg) {
             }
         } else {
             for (i = 0; i < n.value; list++, i++) {
-                s32 et;
-                selfArg = (s32)*list;
-                et = M2C_FIELD((void *)selfArg, s32 *, 0x94);
-                if ((u32)(et - 3000) <= 4 && (M2C_FIELD((void *)selfArg, u32 *, 0xA4) & 0x01000000)
-                    && group == M2C_FIELD((void *)selfArg, u32 *, 0x454)) {
-                    found = (void *)selfArg;
+                e = *list;
+                if ((u32)(M2C_FIELD(e, s32 *, 0x94) - 3000) <= 4 && (M2C_FIELD(e, u32 *, 0xA4) & 0x01000000)
+                    && group == M2C_FIELD(e, u32 *, 0x454)) {
+                    found = e;
                     break;
                 }
             }
@@ -20506,7 +20503,7 @@ void fn_801AB478(s32 self){
  distance=rate*speed;if(distance>lbl_805735DC)distance=lbl_805735DC;
  fn_803A1240((struct Quat*)&delta,(s32)arg0+0x5C,(s32)arg0+0x4C);copy=delta;
  fn_803A12B0((struct Quat*)&result,(struct Quat*)&copy,distance);
- step=result;
+ *(struct Quat*)&step=*(struct Quat*)&result;
  {
 x=M2C_FIELD(&step,f32*,0)+M2C_FIELD(arg0,f32*,0x4C);
 y=M2C_FIELD(arg0,f32*,0x50)+M2C_FIELD(&step,f32*,4);
@@ -23920,7 +23917,7 @@ vertices[3]=lbl_80573674;vertices[4]=lbl_80573674;
 vertices[9]=lbl_80573674;vertices[10]=lbl_80573678;
 vertices[15]=lbl_80573678;vertices[16]=lbl_80573674;
 vertices[21]=lbl_80573678;vertices[22]=lbl_80573678;
-if((M2C_FIELD(arg0,const u32*,0xB0)&0x40)&&!M2C_FIELD(lbl_8056FFBC,s32*,0x44)){
+if((M2C_FIELD(arg0,volatile u32*,0xB0)&0x40)&&!M2C_FIELD(lbl_8056FFBC,s32*,0x44)){
  stage=M2C_FIELD(lbl_8056FFBC,void**,0x60);
  if(!stage||!(M2C_FIELD(stage,u32*,4)&0x20000000)){fn_80174E6C(query,-1);return;}
  sphere[0]=M2C_FIELD(arg0,f32*,0xBC);sphere[1]=M2C_FIELD(arg0,f32*,0xC0);sphere[2]=M2C_FIELD(arg0,f32*,0xC4);sphere[3]=M2C_FIELD(arg0,f32*,0xC8);sphere[4]=distance;
@@ -23971,7 +23968,7 @@ i=0;if(count){matrix=(u8*)arg0+0x150;defaultHit=lbl_8044AE5C;defaultPlane=lbl_80
  fn_803A0ED0(&color,lbl_803C4948,(s32)arg3,opacity*((distance-offset)/distance));
  color.w*=scale;
  red=(s32)(lbl_80573688*color.x);green=(s32)(lbl_80573688*color.y);alpha=(s32)(lbl_80573688*color.w);blue=(s32)(lbl_80573688*color.z);
-rg=(u8)red;rg=(rg&~0xFF00)|((green<<8)&0xFF00);packed=(blue<<16)&0xFF0000;packed=(alpha<<24)|(packed&~0xFF000000);packed|=rg;
+rg=(u8)red;rg=(rg&~0xFF00)|((green<<8)&0xFF00);ba=(blue<<16)&0xFF0000;ba=(alpha<<24)|(ba&~0xFF000000);packed=ba|rg;
  t170=V4_Add((struct V4*)hit,(struct V4*)((u8*)hit+0x10));V4_CopyFloats(&plane[0],&t170);
 {
  f32 dw,dz,dy,dx,sw,sz,sy,sx,nw;
@@ -30394,10 +30391,9 @@ s32 fn_801C0458(void *arg0, void *arg1) {
     extern s32 lbl_8056FF68;
     s32 ret;
     u32 *tbl;
-    s32 ib;
+    s32 ib, a;
     s32 ia;
     u32 b;
-    u32 a;
 
     ret = 0;
     ib = M2C_FIELD(arg1, s32 *, 0x454) + 0xB0;
@@ -30405,7 +30401,7 @@ s32 fn_801C0458(void *arg0, void *arg1) {
     tbl = (u32 *) lbl_8056FF68;
     b = tbl[ib];
     arg0 = (void *) tbl[ia];
-    a = (u32) arg0;
+    a = (s32) arg0;
     if ((a & 0xF) == (b & 0xF)) {
         b = (b >> 4) & 0xF;
         if (((a >> 4) & 0xF) == b) {
@@ -32441,10 +32437,10 @@ extern "C" void fn_801C4808(void *arg0) {
     s32 fn_8019F284(void *, s32);
     void *fn_8019F2E8(void *, s32, s32);
     s32 fn_80169618(s32, s32);
+    struct { void *value; } self;
     struct { s32 * value; } base;
     struct { u32 value; } count;
     struct { s32 value; } min;
-    struct { s32 * value; } walk;
     struct { u32 value; } i;
     s32 offset;
     void *obj;
@@ -32460,8 +32456,8 @@ extern "C" void fn_801C4808(void *arg0) {
     s32 st;
     s32 v;
     s32 k;
+    struct { s32 * value; } walk;
 
-    struct { void *value; } self;
     self.value=arg0;
     for (k = 1; k < 8; k++) {
         ResetSlot_801C4808(k * 16 + 2);
@@ -34026,13 +34022,13 @@ s16 cx,cy,lx,ly,rx,ry,bx,by;
 u32 mask;
 s32 mode;
 void *chosen,*map,*cell,*obj;
+s32 wrap;
 s32 old;
 void *c;
 void *mgr;
 s32 bestx,besty;
 f32 radius,f;
 s16 dx,dy;
-s32 wrap;
 u8 i;
 s16 nx,ny,e;
 s32 x,y;
