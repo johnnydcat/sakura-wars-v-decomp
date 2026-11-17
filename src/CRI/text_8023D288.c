@@ -7063,7 +7063,7 @@ void fn_80242D7C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 #pragma global_optimizer off
-#pragma opt_lifetimes on
+#pragma opt_lifetimes off
 #pragma cplusplus off
 void fn_80242DE4(void *arg0,s32 arg1,s32 arg2,void *arg3);
 #pragma cplusplus reset
@@ -7094,8 +7094,8 @@ M2C_FIELD(arg3,s32*,4)=available;
 if(available<arg2) arg2=available;
 M2C_FIELD(arg3,s32*,4)=arg2;
 M2C_FIELD(arg3,s32*,0)=state->data+state->position14;
-newPosition=state->position14+arg2;capacity=state->size;
 oldAvailable=state->available10;oldTotal.v=state->total28;
+newPosition=state->position14+arg2;capacity=state->size;
 state->position14= (remainder=((s32)newPosition)%capacity);
 state->available10=oldAvailable-M2C_FIELD(arg3,s32*,4);
 state->total28=oldTotal.v+M2C_FIELD(arg3,s32*,4);
@@ -7108,8 +7108,8 @@ M2C_FIELD(arg3,s32*,4)=available;
 if(available<arg2) arg2=available;
 M2C_FIELD(arg3,s32*,4)=arg2;
 M2C_FIELD(arg3,s32*,0)=state->data+state->position18;
-newPosition=state->position18+arg2;capacity=state->size;
 oldAvailable=state->availableC;oldTotal.v=state->total30;
+newPosition=state->position18+arg2;capacity=state->size;
 state->position18= (remainder=((s32)newPosition)%capacity);
 state->availableC=oldAvailable-M2C_FIELD(arg3,s32*,4);
 state->total30=oldTotal.v+M2C_FIELD(arg3,s32*,4);
