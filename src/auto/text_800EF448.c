@@ -219,6 +219,13 @@ static inline Vec4f_ED64 ActorPositionFC6F0(void *obj) {
  return pos;
 }
 extern const Vec4f_ED64 lbl_803BD4D0;
+typedef struct DirTablesFC6F0 {
+    u8 t0[0x60];
+    u8 t1[0x60];
+    u8 t2[0x60];
+    u8 t3[0x60];
+    Vec4f_ED64 seed;
+} DirTablesFC6F0;
 extern f32 lbl_80572988, lbl_8057298C;
 
 extern s32 lbl_8056FF6C;
@@ -16002,11 +16009,11 @@ void fn_80108E04(void *arg0) {
     void *r27;
     void *p;
     void *o;
-    u32 res;
-    s32 res2; u32 animation;
+    s32 res;
+    s32 res2; s32 animation;
     void *eff;
-    void *eff3;
     void *effect2;
+    void *eff3;
     s32 r24;
     M2C_UNK fn_801CBE8C(s32);
 M2C_UNK fn_801CAC58(void *);
