@@ -7769,7 +7769,7 @@ s32 fn_802729C4(s32 *arg0) {
  s32 fn_80280634(void *, s32);
  extern u8 lbl_80477270[804];
  extern u8 lbl_803D1CF8[404];
- struct {s32 value;} result;
+ struct {u32 value;} result;
 
  s32 err;
  s32 a, b;
@@ -8305,6 +8305,7 @@ void fn_80273898(void *arg0, u8 *arg1, s32 arg2, s32 *arg3) {
 }
 
 #pragma push
+#pragma scheduling off
 s32 fn_802739F4(void *arg0,s32 arg1,s32 arg2,s32 *arg3,s32 *arg4) {
 extern s32 lbl_80477F28[];
 extern s32 (*lbl_803D1C18[])(void*,s32,s32,s32,s32,s32,void*);
