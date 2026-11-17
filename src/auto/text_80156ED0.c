@@ -38,10 +38,10 @@ void *fn_80156ED8(void *arg0, s32 arg1, s32 arg2)
   struct { u8 *p; } clear;
   u8 *vtab;
   fn_8014B41C(arg0, arg1, arg2);
-  M2C_FIELD(arg0, void **, 0x10) = lbl_80402B20;
   vtab = lbl_80402B20 + 0x38;
-  M2C_FIELD(arg0, void **, 0x34) = vtab;
+  M2C_FIELD(arg0, void **, 0x10) = lbl_80402B20;
   M2C_FIELD(arg0, u32 *, 0) = 0x474d4153;
+  M2C_FIELD(arg0, void **, 0x34) = vtab;
   M2C_FIELD(arg0, s32 *, 0x50) = 2;
   *((s32 *) (0x4c + ((s8 *) arg0))) = 0;
   table = lbl_80402718;
@@ -91,6 +91,7 @@ void *fn_80156ED8(void *arg0, s32 arg1, s32 arg2)
   return new_var;
 }
 #pragma global_optimizer reset
+#pragma scheduling reset
 void *fn_8015709C(void *arg0, s32 arg1) {
     M2C_UNK fn_8014B4FC(void *, s32);
     M2C_UNK fn_80017884(void *);
