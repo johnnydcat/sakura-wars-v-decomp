@@ -21631,6 +21631,7 @@ static inline s32 StageListIndexOf_801AD3F0(u32 *list, u32 n, u32 key) {
     return -1;
 }
 #pragma opt_common_subs off
+#pragma opt_lifetimes off
 extern "C" void fn_801AD3F0(void *arg0, s32 arg1) {
     typedef struct { f32 x, y, z, w; } V4b;
     M2C_UNK fn_801AB88C(void *, s32);
