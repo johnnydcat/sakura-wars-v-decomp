@@ -724,33 +724,6 @@ static inline f32 SwapF32Pair_8005F35C(f32 *p) {
 }
 
 
-#pragma push
-#pragma inline all
-#pragma inline_max_size 1000
-static inline f32 SwapF32PairB_80051A70(f32 *p) {
-    f32 pair[2];
-    f32 raw = *p;
-    pair[0] = raw;
-    *(u32 *)&pair[1] = __lwbrx(&pair[0], 0);
-    return pair[1];
-}
-#pragma pop
-
-static inline f32 SwapF32PairV_80051A70(f32 raw) {
-    f32 pair[2];
-    pair[0] = raw;
-    *(u32 *)&pair[1] = __lwbrx(&pair[0], 0);
-    return pair[1];
-}
-
-static inline f32 SwapF32PairA_80051A70(f32 *p) {
-    f32 pair[2];
-    f32 raw = *p;
-    pair[0] = raw;
-    *(u32 *)&pair[1] = __lwbrx(&pair[0], 0);
-    return pair[1];
-}
-
 static inline f32 SwapF32Res_80026DE4(f32 *p) {
     f32 v;
     u32 u;
