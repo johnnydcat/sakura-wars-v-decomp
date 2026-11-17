@@ -910,11 +910,11 @@ M2C_FIELD(arg0,u8**,0x60)=node;
 goto lookup;
 next:
 for(;;){
-stateFlags=M2C_FIELD(arg0,u32*,4);
+stateFlags=M2C_FIELD(arg0,u32*,4)&0x7fffffff;
 node=M2C_FIELD(arg0,u8**,0x60);
 M2C_FIELD(arg0,s32*,0x5c)=1;
-M2C_FIELD(arg0,u32*,4)&=0x7fffffff;
-M2C_FIELD(arg0,u32*,4)=stateFlags|0x20000000;
+stateFlags|=0x20000000;
+M2C_FIELD(arg0,u32*,4)=stateFlags;
 if(!node)return;
 if(M2C_FIELD(node,u32*,0)!=1)break;
 fn_80095484(arg0,node);
