@@ -717,7 +717,7 @@ s32 stereo;
 static inline void VIAdjustConfigureBA30(u16 xOrigin,u16 width,u16 active) {
 extern s16 lbl_8057026C,lbl_8057026E;
 s32 limit,bottom,parity,divisor,y,maxX,x,adjustedY,fieldMode,top;
-u16 ph,py; s16 yo;
+u16 py,ph; s16 yo;
  x=(s16)xOrigin+lbl_8057026C;
  maxX=720-width;
  maxX=x>maxX?maxX:(x<0?0:x);
@@ -1246,8 +1246,7 @@ void fn_802BBA30(const u8 *rm) {
  
  void *timing;
  s32 limit,bottom,bottom2,divisor,parity,y,maxX,x;
- u32 stride,words;
- s32 adjustedY,fieldMode;
+ s32 stride,words,adjustedY,fieldMode;
  u16 displayY;
  u16 active,py,ph; s16 yo;
  u32 dirty,ratio,hct; u16 hbe,halfLine;
