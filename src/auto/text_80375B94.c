@@ -6559,7 +6559,7 @@ void fn_8037E42C(void *arg0) {
 }
 
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
 s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
     typedef struct Key58 {
         f32 f0;
@@ -6611,8 +6611,7 @@ s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x1C) = arg2 - 1;
     M2C_FIELD(arg0, s32 *, 0x28) = 1;
     fn_8037E9B4(arg0);
-    arg1 = 1;
-    return arg1;
+    return 1;
 }
 #pragma pop
 #pragma dummy
