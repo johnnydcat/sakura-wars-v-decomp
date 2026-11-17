@@ -5851,6 +5851,7 @@ sum.value=r-M2C_FIELD(arg1,f32*,0xA0);sum.value*=scale;M2C_FIELD(particle,f32*,0
 }
 }
 #pragma scheduling reset
+#pragma opt_lifetimes reset
 #pragma global_optimizer reset
 #pragma global_optimizer reset
 #pragma global_optimizer reset
@@ -21326,9 +21327,9 @@ if((p?M2C_FIELD(p,s32*,4):0)==0) fn_803AEDE8(arg2+8);
 p=M2C_FIELD(arg2,u8**,8);
 id=fn_803AE4B4((void*)arg0,p?p+12:lbl_8056FC10);
 len=fn_803AEB8C((void*)arg0,id);
-out=(u8*)arg1+1;
-*(u8*)arg1=((len-1)<<4)|15;
 tag=(len-1)<<4;
+out=(u8*)arg1+1;
+*(u8*)arg1=tag|15;
 fn_803AEBE8((void*)arg0,out,id,len);
 out+=len;sizepos=out;
 fn_803AEBE8((void*)arg0,out,0,4);
