@@ -4578,6 +4578,7 @@ s32 fn_800AA110(void *arg0, void *arg1) {
  u8 *source;
  u32 i,v;
  u8 *record;
+ s32 j;
  fn_800AA45C(arg0);
  if(M2C_FIELD(arg1,u32*,0)==0x47434F44){
  v=M2C_FIELD(arg1,u32*,4);
@@ -4591,18 +4592,9 @@ s32 fn_800AA110(void *arg0, void *arg1) {
  source=(u8*)arg1+v;
  for(i=0,offset=0;i<M2C_FIELD(arg0,u32*,0x14);offset+=128,i++,source+=64){
  record=M2C_FIELD(arg0,u8**,0x18)+offset;
- M2C_FIELD(record,f32*,0)=M2C_FIELD(source,f32*,0);
- M2C_FIELD(record,f32*,4)=M2C_FIELD(source,f32*,4);
- M2C_FIELD(record,f32*,8)=M2C_FIELD(source,f32*,8);
- M2C_FIELD(record,f32*,12)=M2C_FIELD(source,f32*,12);
- M2C_FIELD(record,u32*,16)=M2C_FIELD(source,u32*,16);
- M2C_FIELD(record,u32*,20)=M2C_FIELD(source,u32*,20);
- M2C_FIELD(record,u32*,24)=M2C_FIELD(source,u32*,24);
- M2C_FIELD(record,u32*,28)=M2C_FIELD(source,u32*,28);
- M2C_FIELD(record,f32*,32)=M2C_FIELD(source,f32*,32);
- M2C_FIELD(record,f32*,36)=M2C_FIELD(source,f32*,36);
- M2C_FIELD(record,f32*,40)=M2C_FIELD(source,f32*,40);
- M2C_FIELD(record,f32*,44)=M2C_FIELD(source,f32*,44);
+ for(j=0;j<4;j++)((f32*)record)[j]=((f32*)source)[j];
+ for(j=0;j<4;j++)((u32*)(record+16))[j]=((u32*)(source+16))[j];
+ for(j=0;j<4;j++)((f32*)(record+32))[j]=((f32*)(source+32))[j];
  M2C_FIELD(record,u32*,0x60)=M2C_FIELD(source,u32*,0x30);
  M2C_FIELD(record,u32*,0x64)=M2C_FIELD(source,u32*,0x34);
  M2C_FIELD(record,u32*,0x68)=0;M2C_FIELD(record,u32*,0x6C)=0;M2C_FIELD(record,u32*,0x70)=0;M2C_FIELD(record,u32*,0x74)=0;
@@ -11778,7 +11770,7 @@ u8 *d,*e,*base;
 void *font;
 u32 offset, size;
 s32 i;
-FontOwnerB8F94 *owner;
+FontOwnerB8F94 *owner=arg0;
 fn_800177E8(arg0,arg1);
 M2C_FIELD(arg0,void**,0x10)=lbl_803EC750;
 if(!lbl_8056FE78)lbl_8056FE78=(s32)arg0;
@@ -11809,10 +11801,9 @@ M2C_FIELD(arg0,void**,0x1604)=(u8*)arg0+0x15b0;
 M2C_FIELD(arg0,u32*,0x1600)=0;
 M2C_FIELD(arg0,u32*,0x15fc)=0;
 M2C_FIELD(arg0,u16*,0x15fa)=0;
-owner=arg0;
 for(i=1;i<125;i++) {
-owner->nodes[i].prev=&owner->nodes[i-1];
-owner->nodes[i].next=&owner->nodes[i+1];
+owner->nodes[i].prev=owner->nodes + (i-1);
+owner->nodes[i].next=owner->nodes + (i+1);
 owner->nodes[i].unk20=0;
 owner->nodes[i].unk1E=0;
 }
@@ -17900,12 +17891,12 @@ extern "C" void fn_800C59B0(void *arg0) {
     }
     for (i = 0; i < M2C_FIELD(M2C_FIELD(M2C_FIELD(self, void **, 0x14), void **, 0x14), u32 *, 0x10); i++) {
         obj = ScnElemC59B0(M2C_FIELD(self, void **, 0x14), i);
-        for (j = 0, arg0 = 0; j < M2C_FIELD(M2C_FIELD(obj, void **, 0x14), u32 *, 0x30); j++, arg0=(u8*)arg0+8) {
+        for (j = 0, arg0 = 0; j < M2C_FIELD(M2C_FIELD(obj, void **, 0x14), u32 *, 0x30); arg0=(u8*)arg0+8, j++) {
             if (M2C_FIELD(M2C_FIELD(obj, void **, 0x14), s32 *, 0x40) != 0) {
                 fn_800C1D2C(obj, (s32)buf, j);
                 fn_8039F0F0(lbl_803B9A80, lbl_80571F7C, (f32)(row * 12), buf);
                 if(j>=M2C_FIELD(M2C_FIELD(obj,void**,0x14),u32*,0x30)) v=0;
-                else v=M2C_FIELD(obj,s32**,0x2C)[j*2];
+                else v=*(s32*)((u8*)M2C_FIELD(obj,s32**,0x2C)+(u32)arg0);
                 valueRef=*(struct ValueRef*)&v;
                 fn_8039F0F0(lbl_803B9A80 + 3, lbl_80571F80, (f32)((row+1)*12), M2C_FIELD(obj,s32**,0x20)[j], M2C_FIELD(obj,s32**,0x24)[j], (*(ScnPair*)((u8*)M2C_FIELD(obj,ScnPair**,0x1C)+(u32)arg0)).a,valueRef.v);
                 fn_800C1DB4(obj, (s32)buf, j);
