@@ -6,8 +6,6 @@
 static inline u32 ReadButtons802C9010(u32 low, u8 high) { return low | ((u32)high << 8); }
 #pragma pop
 u32 lbl_804A6778[256];
-static u16 lbl_804A6B78_v[12];
-static u8 lbl_804A6B78_e[4];
 u8 lbl_804A6CA0[48] = { 0 };
 void *lbl_804A6CD0[4] = { 0 };
 u8 lbl_804A6CE0[4096] = { 0 };
