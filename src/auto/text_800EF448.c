@@ -28413,6 +28413,7 @@ extern "C" void fn_80120950(void *arg0) {
 }
 
 #pragma opt_propagation off
+#pragma global_optimizer off
 extern "C" void fn_80120BCC(void *arg0, s32 arg1) {
     extern const f32 lbl_80572994;
     extern const f32 lbl_80572998;
