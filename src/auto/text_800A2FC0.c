@@ -6032,7 +6032,7 @@ u32 *px;
 u8 *v;
 u32 *py,*pz,*pw;
 s32 i,j,k;
-s32 record;
+register s32 record;
 u8 *arg1=(u8*)data;
 
 h0=M2C_FIELD(arg1,u32*,0);M2C_FIELD(arg1,u32*,0)=__lwbrx(&h0,0);
@@ -10504,8 +10504,8 @@ void fn_800B6B20(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0xAC) = M2C_FIELD(arg0, f32 *, 0xB0) = M2C_FIELD(arg0, f32 *, 0xB4) = lbl_80571DF8;
     M2C_FIELD(arg0, f32 *, 0xB8) = lbl_80571DFC;
     M2C_FIELD(arg0, f32 *, 0xBC) = M2C_FIELD(arg0, f32 *, 0xC0) = M2C_FIELD(arg0, f32 *, 0xC4) = M2C_FIELD(arg0, f32 *, 0xC8) = lbl_80571DFC;
+    M2C_FIELD((unsigned short)arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0xCC) = M2C_FIELD(arg0, s32 *, 0xD0) = M2C_FIELD(arg0, s32 *, 0xD4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0x74) = -1;
     M2C_FIELD(arg0, s32 *, 0x78) = -1;
     M2C_FIELD(arg0, s32 *, 0x7C) = -1;
@@ -11800,8 +11800,8 @@ M2C_FIELD(arg0,u32*,0x1600)=0;
 M2C_FIELD(arg0,u32*,0x15fc)=0;
 M2C_FIELD(arg0,u16*,0x15fa)=0;
 for(i=1;i<125;i++) {
-owner->nodes[i].prev=&owner->nodes[i-1];
-owner->nodes[i].next=&owner->nodes[i+1];
+owner->nodes[i].prev=owner->nodes+(i-1);
+owner->nodes[i].next=owner->nodes+(i+1);
 owner->nodes[i].unk20=0;
 owner->nodes[i].unk1E=0;
 }
@@ -17872,7 +17872,7 @@ extern "C" void fn_800C59B0(void *arg0) {
     u32 row;
     u32 i;
     void *obj;
-    register u32 j;
+    u32 j;
     u32 n;
     u32 k;
     void *e;
@@ -17881,7 +17881,7 @@ extern "C" void fn_800C59B0(void *arg0) {
     struct ValueRef {s32 v;} valueRef;
     s32 w;
     const void *self=arg0;
-    
+    u32 pairOffset;
 
     row = 4;
     if (M2C_FIELD(self, void **, 0x14) == 0) {
@@ -18508,17 +18508,19 @@ extern "C" s32 fn_800C6EC8(void *arg0) {
     extern s32 lbl_8056FE9C, lbl_8056FEA0;
     extern F32_71F78 lbl_80571F78;
     void *__restrict item;
-    void *group,*entry,*tmp,*data;
+    void *group, *tmp, *data;
+    void *__restrict entry;
+    u32 position, count;
     f32 save;
-    s32 index,key,idx; bool flag;
+    s32 flag, index, key, idx;
 
     if (M2C_FIELD(arg0, s32 *, 0x48) < 0 || M2C_FIELD(arg0, s32 *, 0x54) < 0) return 1;
     group = ScnElem1C(M2C_FIELD(arg0, void **, 0x14), M2C_FIELD(arg0, s32 *, 0x48));
     if (M2C_FIELD(arg0, s32 *, 0x50) < 0 || (u32)M2C_FIELD(arg0, s32 *, 0x50) >= M2C_FIELD(M2C_FIELD(group, void **, 0x14), u32 *, 0x1C)) return 1;
     entry = ScnElem1Cb(group, M2C_FIELD(arg0, s32 *, 0x50));
     save = lbl_80571F78;
-    for (; (u32)M2C_FIELD(arg0, s32 *, 0x54) < M2C_FIELD(M2C_FIELD(entry, void **, 0x14), u32 *, 0x20); M2C_FIELD(arg0, s32 *, 0x54)++) {
-        item = (flag = 0, ScnElem18c(entry, M2C_FIELD(arg0, s32 *, 0x54)));
+    for (; (position=(u32)M2C_FIELD(arg0, s32 *, 0x54)) < (count=M2C_FIELD(M2C_FIELD(entry, void **, 0x14), u32 *, 0x20)); M2C_FIELD(arg0, s32 *, 0x54)++) {
+        item = (flag = 0, position >= count ? (void *)0 : M2C_FIELD(entry, void ***, 0x18)[position]);
         data = M2C_FIELD(item, void **, 0x14);
         switch (M2C_FIELD(data, s32 *, 0x10)) {
         case 0:
@@ -18614,16 +18616,18 @@ extern "C" s32 fn_800C6EC8(void *arg0) {
                 flag = 1;
             }
             break;
-        case 12:
+        case 12: {
+            void *__restrict selected;
             index = M2C_FIELD(data, s32 *, 0x14);
-            tmp = ScnElem1C(M2C_FIELD(arg0, void **, 0x14), M2C_FIELD(arg0, s32 *, 0x48));
-            key = (s32)ScnElem18(tmp, index);
+            selected = ScnElem1C(M2C_FIELD(arg0, void **, 0x14), M2C_FIELD(arg0, s32 *, 0x48));
+            key = (s32)ScnElem18(selected, index);
             idx = fn_800C7494(arg0, (void *)key);
             if (idx >= 0) {
                 M2C_FIELD(M2C_FIELD(arg0, void ***, 0x74)[idx], u32 *, 4) |= 0x8000000;
             }
             flag = 1;
             break;
+        }
         case 13:
             if (fn_800C7CFC(arg0, M2C_FIELD(data, s32 *, 0x14)) != 0) flag = 1;
             break;
