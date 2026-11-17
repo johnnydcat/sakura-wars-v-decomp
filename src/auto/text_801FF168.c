@@ -8,7 +8,13 @@ typedef struct {
     s32 flag;
 } NameEntry;
 
-NameEntry lbl_8044BB58[7];
+typedef struct {
+    NameEntry e[7];
+    s32 unk54;
+} NameEntryTable;
+
+NameEntryTable lbl_8044BB58;
+#define lbl_8044BB58 lbl_8044BB58.e
 
 static inline void NameEntry_init(char *name, s32 id, s32 flag, NameEntry *e) {
     e->name = name;
