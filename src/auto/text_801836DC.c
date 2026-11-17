@@ -12634,8 +12634,8 @@ if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,s32*,0x200)=arg3;
 if(!lbl_8056FF6C){
 s32 id=M2C_FIELD(lbl_8056FF68,s32*,8);
 if(!lbl_8056FF6C){
-u32 value=M2C_FIELD(lbl_8056FF68,u32*,(id+0xB0)*4);
-if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,u32*,(id+0xB0)*4)=(value&~15)|(arg3&15);
+arg2=M2C_FIELD(lbl_8056FF68,u32*,(id+0xB0)*4);
+if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,u32*,(id+0xB0)*4)=((u32)arg2&~15)|(arg3&15);
 }}
 changed=1;
 }
@@ -13326,7 +13326,8 @@ void fn_8019DFC4(s32 arg0) {
 }
 
 #pragma push
-#pragma optimization_level 4
+#pragma optimization_level 3
+#pragma global_optimizer off
 s32 fn_8019DFF8(void) {
     M2C_UNK fn_8000ED4C(char *, ...);
     M2C_UNK fn_8008F54C();
