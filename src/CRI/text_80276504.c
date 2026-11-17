@@ -7899,18 +7899,6 @@ void fn_8027A054(s32 arg0) {
 }
 
 #pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static void CriCmdSetParam(s32 *t, s32 base, s32 count, s32 stride) {
-    t[0] = base;
-    t[1] = count;
-    t[2] = stride;
-    t[3] = base;
-    t[4] = 0;
-}
-#pragma pop
-
-#pragma push
 #pragma opt_store_scheduling on
 #pragma cplusplus off
 s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride);
