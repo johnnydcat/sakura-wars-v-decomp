@@ -5,8 +5,8 @@
 #pragma inline_max_size 1000
 static inline void InitSendsA710(f32 *pos, f32 *scale, f32 p0, f32 p2, f32 p1, f32 s0, f32 s2, f32 s1, f32 s3) {
  extern const f32 lbl_80575040, lbl_80575044;
- pos[0]=lbl_80575040+p0;pos[1]=lbl_80575040+p1;pos[2]=lbl_80575040+p2;
- scale[0]=lbl_80575044*s0;scale[1]=lbl_80575044*s1;scale[2]=lbl_80575044*s2;scale[3]=lbl_80575044*s3;
+ pos[0]=p0;pos[1]=p1;pos[2]=p2;
+ scale[0]=s0;scale[1]=s1;scale[2]=s2;scale[3]=s3;
 }
 #pragma pop
 
