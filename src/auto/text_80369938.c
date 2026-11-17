@@ -3887,16 +3887,6 @@ s32 fn_8036DAF8(const s32 *arg0, s32 arg1) {
 #pragma cplusplus on
 typedef union { f64 d; u32 words[2]; } IntFloatDB68;
 extern const f64 lbl_80575720;
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline f32 SignedIntToFloatDB68(s32 value) {
-    IntFloatDB68 bits;
-    bits.words[0] = 0x43300000;
-    bits.words[1] = (u32)value ^ 0x80000000;
-    return (f32)(bits.d - lbl_80575720);
-}
-#pragma pop
 
 extern "C" s32 fn_8036DB68(const s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0) {
 #pragma cplusplus off
