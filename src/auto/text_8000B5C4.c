@@ -33101,9 +33101,9 @@ u32 offset; f32 *values; f32 *previous;
 void *initial;void *data; struct {void *p;} typeData; void *tail;
 f32 *p;
 u32 startFrame, endFrame;
-s32 trackCount; s32 kind,i,count;  void *trackData; s32 allocationSize;
+s32 kind,i,count; s32 trackIndex; void *trackData; s32 allocationSize;
 f32 duration; f32 frameTime;
-u32 swapWord; f32 swapRaw; f32 *swapAt;
+u32 swapWord; f32 swapRaw; f32 * __restrict swapAt;
 if(M2C_FIELD(arg0,u32*,0)&0x40000000)return;
 initial=M2C_FIELD(arg0,void**,0x2C);
 count=(s32)ABDA_SWAP32(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x28),void**,0x30),u32*,0));
@@ -33175,9 +33175,9 @@ if(!fn_800539CC(arg0))goto fail;
 }else M2C_FIELD(arg0,s32*,0x50)=0;
 trackData=M2C_FIELD(arg0,void**,0x2C);
 trackData=M2C_FIELD(trackData,void**,0xA4);
-trackCount=SwapU32_80048E44(M2C_FIELD(trackData,u32*,0));
-for(count=0;count<trackCount;count++){
-p=M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0xA4),void***,4)[count],f32**,4);
+count=SwapU32_80048E44(M2C_FIELD(trackData,u32*,0));
+for(trackIndex=0;trackIndex<count;trackIndex++){
+p=M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0xA4),void***,4)[trackIndex],f32**,4);
 swapAt=&swapRaw;
 swapRaw=*p; swapWord=__lwbrx(swapAt,0); frameTime=*(f32*)&swapWord;
 if(frameTime<lbl_805714E8)goto fail;
@@ -33197,7 +33197,6 @@ M2C_FIELD(arg0,u32*,0)|=0x40000000;
 #pragma opt_lifetimes on
 #pragma push
 #pragma opt_common_subs off
-#pragma opt_propagation off
 void fn_80051A70(void *arg0, void *arg1, f32 farg0) {
     M2C_UNK fn_803A1010();
     M2C_UNK fn_803A1018();
