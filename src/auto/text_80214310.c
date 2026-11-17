@@ -210,11 +210,8 @@ void fn_802148B4(u8 **arg0, void (*arg1)(s32)) {
     s32 level;
 
     level = OSDisableInterrupts();
-    #pragma push
-    #pragma scheduling off
     lbl_80570048 = arg1;
     *arg0 = &lbl_80570050;
-    #pragma pop
     fn_80214E88();
     OSRestoreInterrupts(level);
 }
@@ -287,6 +284,8 @@ static inline void ExiUnlock80214A08(s32 level) {
 #pragma opt_propagation off
 #pragma push
 #pragma opt_propagation off
+#pragma push
+#pragma opt_propagation off
 s32 fn_80214A08(s32 arg0, s32 arg1) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
@@ -295,14 +294,17 @@ s32 fn_80214A08(s32 arg0, s32 arg1) {
     extern u32 lbl_80570054;
     extern s32 lbl_80570058;
     u32 level;
+    s32 restore;
 
     level = OSDisableInterrupts();
     fn_8021516C(((((-((lbl_80570054 >> 0x10) & 1)) & 0x800) + 0xD11000) << 6) & 0x3FFFFF00, (s32 *)arg0, (arg1 + 3) & ~3);
+    restore = level;
     lbl_80570058 = 0;
     lbl_80570050 = 0;
-    OSRestoreInterrupts(level);
+    OSRestoreInterrupts(restore);
     return 0;
 }
+#pragma pop
 #pragma scheduling reset
 #pragma scheduling reset
 #pragma scheduling reset
@@ -334,7 +336,7 @@ s32 fn_80214A88(s32 arg0, s32 arg1) {
     cnt = lbl_8056F588;
     cnt++;
     lbl_8056F588 = cnt;
-    addr = EXI_bufAddr(cnt) | 0x80000000;
+    addr = ((((-((s32)(cnt & 1)) & 0x800) + 0xD10000) << 6) & 0x3FFFFF00) | 0x80000000;
     while ((fn_8021524C)(addr, (s32 *) arg0, size) == 0) {
     }
     do {
@@ -358,12 +360,13 @@ void fn_80214B9C(void) {
 
 }
 
-#pragma scheduling 7400
+#pragma scheduling 603
 #pragma opt_propagation on
 s32 fn_80214BA0(void *arg0, s32 len, s32 dir) {
     u32 v;
     s32 i;
     s32 j;
+    u8 b;
 
     if (dir != 0) {
         v = 0;
@@ -380,8 +383,8 @@ s32 fn_80214BA0(void *arg0, s32 len, s32 dir) {
         u8 *data = arg0;
         v = *(volatile u32 *)0xCD006838;
         for (j = 0; j < len; j++, data++) {
-            u32 shift = (3 - j) * 8;
-            *data = v >> shift;
+            b = (u8) (v >> ((3 - j) * 8));
+            *data = b;
         }
     }
     return 1;
@@ -540,6 +543,12 @@ s32 fn_8021516C(u32 arg0, s32 *arg1, s32 arg2) {
 #pragma opt_aliasing off
 #pragma opt_common_subs off
 #pragma scheduling reset
+#pragma scheduling 7455
+#pragma opt_aliasing on
+#pragma opt_aliasing on
+#pragma scheduling 7455
+#pragma opt_aliasing on
+#pragma opt_aliasing on
 #pragma scheduling 7455
 #pragma opt_aliasing on
 #pragma opt_aliasing on
