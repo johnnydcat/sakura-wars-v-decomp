@@ -1213,10 +1213,6 @@ typedef struct ReportHookBte {
     /* 0x00 */ void (*fn)(s32, void *);
     /* 0x04 */ s32 arg;
 } ReportHookBte;
-static inline void HookReportSet(ReportHookBte *r, void (*fn)(s32, void *), s32 v) {
-    r->fn = fn;
-    r->arg = v;
-}
 typedef struct HookState {
     /* 0x00 */ volatile s32 unk0;
     /* 0x04 */ volatile s32 depth;
