@@ -788,7 +788,7 @@ void fn_8007AE78(void *arg0) {
 #pragma use_lmw_stmw on
 #pragma push
 #pragma dont_inline off
-static inline void fn_8007AFAC_finish(void *arg0, s32 index) {
+static inline void fn_8007AFAC_finish(void *arg0, s32 *message, s32 index) {
     void fn_8009429C(void *, s32 *);
     struct {
         u8 pad0[4];
@@ -804,7 +804,6 @@ static inline void fn_8007AFAC_finish(void *arg0, s32 index) {
         u8 padB0[0x15C];
         s32 index;
     } *obj = arg0;
-    s32 sp8;
     s32 state, a4, ac;
     state = obj->state + 1;
     a4 = (s8) obj->a4;
@@ -814,8 +813,8 @@ static inline void fn_8007AFAC_finish(void *arg0, s32 index) {
     obj->ac = ac;
     obj->done = TRUE;
     obj->index = index;
-    sp8 = index;
-    fn_8009429C(arg0, &sp8);
+    *message = index;
+    fn_8009429C(arg0, message);
 }
 
 #pragma push
