@@ -7175,7 +7175,7 @@ void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2);
 #pragma scheduling 745
 #pragma push
 #pragma opt_propagation off
-#pragma scheduling off
+#pragma scheduling 604
 void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2) {
  void fn_8024B4D8(Arg8024B4D8, Arg8024B4D8, u8 *);
  void fn_8024B348(Arg8024B4D8, Arg8024B4D8);
