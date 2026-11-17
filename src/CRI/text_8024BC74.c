@@ -6327,7 +6327,7 @@ s32 fn_8024F868(void *arg0) {
  frame=h*((w+31)/32*32)+(h/2)*((w/2+31)/32*32)*2+32;
  size=count*frame;extra=frame*2;
  }
- extra=a+extra; size=(u32)extra+(u32)size; size+=e;
+ sum=a; extra=sum+extra; size=(u32)extra+(u32)size; size+=e;
  sum2=b; sum2=(s32)sum2+c; sum2=d+(s32)sum2;
  size=(u32)sum2+(u32)size;
  size=(u32)f+(u32)size;
@@ -7358,7 +7358,7 @@ config[5]=M2C_FIELD(arg0,s32 *,20);
 config[6]=M2C_FIELD(arg0,s32 *,24);
 config[7]=M2C_FIELD(arg0,s32 *,28);
 cfg=config;
-M2C_FIELD(g,void **,0x3508)=(void *)&lbl_803CFC88[0];
+M2C_FIELD(g,void **,0x3508)=lbl_803CFC88;
 fn_8024E50C();
 config[2]-=2;if(config[2]<0) config[2]=0;
 if(M2C_FIELD(g,s32 *,0)==0) {
