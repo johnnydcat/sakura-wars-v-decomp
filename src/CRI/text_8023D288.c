@@ -8369,7 +8369,6 @@ M2C_UNK fn_80244D70(void);
 #pragma cplusplus reset
 #pragma push
 #pragma opt_common_subs off
-static inline s32 HookArg80244D70(HookCallback *cb) { return cb->arg; }
 M2C_UNK fn_80244D70(void) {
     extern HookState lbl_80460E38;
     extern s32 lbl_80460E50[];
