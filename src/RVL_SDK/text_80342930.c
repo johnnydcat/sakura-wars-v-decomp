@@ -1630,6 +1630,7 @@ void fn_80342A30(void) {
  lbl_8057069C=1; lbl_80570694=1;
  }
 }
+#pragma pop
 
 #pragma push
 #pragma global_optimizer off
