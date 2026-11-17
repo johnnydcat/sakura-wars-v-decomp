@@ -744,17 +744,6 @@ static inline f32 SwapF32p_8004747C(f32 *p) {
 
 
 
-#pragma push
-#pragma inline all
-#pragma inline_max_size 1000
-static inline u32 InitHeader_8002D3C4(void *arg0, s32 *count, void *node) {
-    M2C_FIELD(arg0, u32 *, 0x88) = SwapU32_80048E44(M2C_FIELD(node, u32 *, 0x30));
-    M2C_FIELD(arg0, u32 *, 0x8C) = SwapU32_80048E44(M2C_FIELD(node, u32 *, 0x34));
-    *count = ((s32)(SwapF32p_8004747C(&M2C_FIELD(node, f32 *, 0x40)) / SwapF32p_8004747C(&M2C_FIELD(node, f32 *, 0x3C))) + 1) * SwapU32_80048E44(M2C_FIELD(node, u32 *, 0x4)) * SwapU32_80048E44(M2C_FIELD(node, u32 *, 0x48));
-    return SwapU32_80048E44(M2C_FIELD(node, u32 *, 0));
-}
-#pragma pop
-
 static inline f32 SwapF32_8004B150(f32 *p) {
  struct { f32 value; } v;
  u32 u;
@@ -45825,13 +45814,13 @@ s32 y;
 void *p;
 s32 x;
 char *base=lbl_803E7708;
-register s32 *a;
+s32 *a;
 s32 *b;
 if(M2C_FIELD(arg0,s32 *,4)&0x8000) {
 y=200;
 p=fn_8007F9D4(M2C_FIELD(arg0,s32 *,0x34),-1);
 x=300;
-a=(s32 *)base;
+a=(s32 *)(base+0);
 b=(s32 *)(base+0x10);
 while(p) {
 fn_8039F0F0((f32)x,(f32)y,base+0x208,
