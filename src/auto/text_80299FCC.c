@@ -3361,13 +3361,13 @@ return (s32)arg0;
 #pragma global_optimizer reset
 #pragma opt_strength_reduction reset
 #pragma cplusplus on
+#pragma opt_common_subs off
 extern "C" void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80298900();
     extern f32 lbl_805750E8;
     extern f32 lbl_805750EC;
     f32 value2;
     f32 value1;
-    s32 fill = -1;
     s32 i;
 
     fn_80298900();
@@ -3388,11 +3388,11 @@ extern "C" void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0xF0) = arg2;
     M2C_FIELD(arg0, f32 *, 0xD8) = value2;
     for (i = 0; i < 16; i++) {
-        M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = fill;
+        M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = -1;
     }
-    fill = 0;
+    arg1 = 0;
     for (i = 0; i < 16; i++) {
-        M2C_FIELD(arg0, s32 *, 0x100 + i * 4) = fill;
+        M2C_FIELD(arg0, s32 *, 0x100 + i * 4) = arg1;
     }
 }
 #pragma cplusplus reset
@@ -3733,9 +3733,9 @@ extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
   s32 busy, i;
   void *p;
   OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
+  empty=(void*)busy;
   busy=0;
   i=0;
-  empty=(void*)busy;
   offset=0;
   for(; i<16; i++, offset+=4) {
    slot=(void *)((u32)arg0+offset);
