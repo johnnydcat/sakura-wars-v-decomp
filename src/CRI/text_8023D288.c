@@ -15473,3 +15473,5 @@ s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma cplusplus reset
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
+u8 lbl_804552B8[12];
+u8 lbl_804552C4[12];
