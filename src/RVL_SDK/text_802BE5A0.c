@@ -39,7 +39,7 @@ static inline void Flush802B9BA0(void *ptr,u32 size){ DCFlushRange((s32)ptr,size
 #pragma pop
 #pragma push
 #pragma dont_inline off
-static inline s32 WpadAbsDeltaFF50(s32 a,s32 b){if(a-b<0)return b-a;return a-b;}
+static inline s32 WpadAbsDeltaFF50(s32 a,s32 b){return a-b<0 ? b-a : a-b;}
 static inline s32 WpadThresholdFF50(s32 a,s32 b,s32 limit){s32 delta=a-b;if(delta<0)delta=b-a;return delta>limit;}
 static inline s32 WpadMotionFF50(const void *current,const void *previous,s32 offset,s32 limit) {
 s32 y,x,z;
@@ -2138,7 +2138,7 @@ s32 fn_802BFF50(void *state,void *current,void *previous){
 s32 x,z,ax,f;
 u32 y;
 s32 leftScale,rightScale,triggerScale,i;
-s32 changed;
+u32 changed;
 changed=0;
 if(M2C_FIELD(state,u32*,0x8b8)!=14 &&
 (M2C_FIELD(current,s8*,0x29)==0||M2C_FIELD(current,s8*,0x29)==-7) &&
