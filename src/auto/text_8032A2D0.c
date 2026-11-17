@@ -1087,6 +1087,12 @@ void fn_8032B0B0(void *arg0, void *arg1) {
 #pragma push
 #pragma peephole off
 #pragma optimization_level 3
+#pragma push
+#pragma peephole off
+#pragma optimization_level 3
+#pragma scheduling reset
+#pragma push
+#pragma scheduling 7455
 u64 fn_8032B1C0(void *arg0) {
     extern const f32 lbl_803D8478[];
     extern const f32 lbl_803D8490[];
@@ -1120,6 +1126,7 @@ u64 fn_8032B1C0(void *arg0) {
     }
     return *(u64 *) v;
 }
+#pragma pop
 
 #pragma cplusplus reset
 
