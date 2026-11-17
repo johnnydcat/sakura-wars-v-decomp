@@ -8589,14 +8589,14 @@ void fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
     if ((u32)arg1 > 5) {
         { const u8 *message=lbl_803CE0E0 + 0xE9; void *report=&state->report;
-if(message==NULL) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(HookCallback_ArgWord((s32*)report),NULL);
+if(message==NULL) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(HookCallback_ArgWord((s32 *)report),NULL);
 else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
-if(state->report.fn) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(HookCallback_ArgWord((s32*)report),state->message);}}
+if(state->report.fn) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(HookCallback_ArgWord((s32 *)report),state->message);}}
     } else if ((u32)arg0 > 7) {
         { const u8 *message=lbl_803CE0E0 + 0x10B; void *report=&state->report;
-if(message==NULL) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(HookCallback_ArgWord((s32*)report),NULL);
+if(message==NULL) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(HookCallback_ArgWord((s32 *)report),NULL);
 else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
-if(state->report.fn) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(HookCallback_ArgWord((s32*)report),state->message);}}
+if(state->report.fn) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(HookCallback_ArgWord((s32 *)report),state->message);}}
     } else {
         u32 off, a;
         struct {u8 *p;} slots;
@@ -8606,9 +8606,9 @@ if(state->report.fn) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(HookCallbac
         off = (u32)arg1 * 0xC;
         slot = (struct HookSlot *)(slots.p + a + off);
         if (slot->fn != 0) { const u8 *message=lbl_803CE0E0 + 0x131; void *report=&state->report;
-if(message==NULL) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(HookCallback_ArgWord((s32*)report),NULL);
+if(message==NULL) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(HookCallback_ArgWord((s32 *)report),NULL);
 else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
-if(state->report.fn) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(HookCallback_ArgWord((s32*)report),state->message);}}
+if(state->report.fn) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(HookCallback_ArgWord((s32 *)report),state->message);}}
         slot->fn = (s32 (*)(s32))arg2;
         slot->arg = arg3;
         if (arg4 != 0) slot->unk8 = arg4;
@@ -8923,7 +8923,7 @@ void fn_80245CF0(void) {
 #pragma global_optimizer off
 #pragma peephole off
 #pragma opt_propagation off
-#pragma global_optimizer off
+#pragma global_optimizer on
 #pragma opt_strength_reduction off
 #pragma cplusplus off
 void fn_80245DA8(void);
