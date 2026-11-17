@@ -5570,10 +5570,7 @@ void fn_80125AD8(void *arg0,s32 arg1) {
  void *owner; void *initialOwner; void *effect;
  void *table2,*entry; u32 type,index,kind; s32 key;
  f32 height,d;
- if(arg1<0x2c)return;
- if(arg1<=0x30 || arg1==0x30)goto start;
- return;
-start:
+ if(arg1<0x2c || 0x30<arg1)return;
  count=M2C_FIELD((void*)lbl_8056FFBC,u32*,0xBB0);
  table=(u8*)lbl_8056FFBC+0xBB4;
  manager=(void*)lbl_8056FF88?M2C_FIELD((void*)lbl_8056FF88,void**,0x88):0;
@@ -5718,7 +5715,7 @@ extern "C" void fn_80126108(void *arg0, s32 arg1) {
     u8 mtx[0x30];
     EffectStep232D4 desc2;
     Vec4 dir,dir2,pos;
-    u32 k,next,n,pick;struct{u32 v;} count;
+    u32 n,pick,k,next;struct{u32 v;} count;
     s32 isThree;
     struct{void **v;} list;
     u8 *slot;
