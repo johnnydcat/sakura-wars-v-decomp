@@ -724,6 +724,18 @@ static inline f32 SwapF32Pair_8005F35C(f32 *p) {
 }
 
 
+#pragma push
+#pragma inline all
+#pragma inline_max_size 1000
+static inline f32 SwapF32PairB_80051A70(f32 *p) {
+    f32 pair[2];
+    f32 raw = *p;
+    pair[0] = raw;
+    *(u32 *)&pair[1] = __lwbrx(&pair[0], 0);
+    return pair[1];
+}
+#pragma pop
+
 static inline f32 SwapF32PairV_80051A70(f32 raw) {
     f32 pair[2];
     pair[0] = raw;
@@ -33258,11 +33270,11 @@ f32 step;
         v70[1] = 0;
         v70[2] = 0;
         v70[3] = 0;
-        decoded = SwapF32PairA_80051A70((f32 *) ((u8 *) M2C_FIELD(arg0, void **, 0x2C) + 0x14));
+        decoded = SwapF32PairV_80051A70(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x14));
         M2C_FIELD(v70, f32 *, 0) = decoded;
-        decoded = SwapF32PairA_80051A70((f32 *) ((u8 *) M2C_FIELD(arg0, void **, 0x2C) + 0x18));
+        decoded = SwapF32PairV_80051A70(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x18));
         M2C_FIELD(v70, f32 *, 4) = decoded;
-        decoded = SwapF32PairA_80051A70((f32 *) ((u8 *) M2C_FIELD(arg0, void **, 0x2C) + 0x1C));
+        decoded = SwapF32PairV_80051A70(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x1C));
         M2C_FIELD(v70, f32 *, 8) = decoded;
         fn_803A11D0(M2C_FIELD(arg0, void **, 0x54), M2C_FIELD(arg0, void **, 0x54), v70);
     }
