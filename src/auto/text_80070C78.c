@@ -24,8 +24,8 @@ extern const V3_80070C78 lbl_803C9750;
 typedef struct { Entry80070C78 face[7]; u8 msg[0x74]; } FaceTable80070C78;
 typedef struct { Entry80070C78 sprite[3]; u8 msg[0xDC]; } SpriteTable80070C78;
 
-static FaceTable80070C78 lbl_803E7C98 = { { { { 1 } } } };
-static SpriteTable80070C78 lbl_803E7D98 = { { { { 1 } } } };
+FaceTable80070C78 lbl_803E7C98 = { { { { 1 } } } };
+SpriteTable80070C78 lbl_803E7D98 = { { { { 1 } } } };
 
 static V3_80070C78 lbl_803E7EB0 = { 0, 0, (s32)0x8006FF48 };
 static V3_80070C78 lbl_803E7EBC = { 0, 0, (s32)0x8006FF74 };
