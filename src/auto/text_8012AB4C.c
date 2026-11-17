@@ -15917,6 +15917,7 @@ static inline s32 UnitSlotValue2_8013E914(void *obj) {
 }
 #pragma push
 #pragma dont_inline off
+#pragma scheduling 601
 extern "C" void fn_8013E914(void *arg0) {
     extern void *lbl_8056FF68;
     extern s32 lbl_8056FF88;
@@ -17137,7 +17138,7 @@ static inline void *GetTableEntry_80140C68(void *list, u32 index) {
 #pragma opt_prologue on
 #pragma scheduling 7400
 #pragma opt_prologue off
-#pragma scheduling 7400
+#pragma opt_prologue on
 M2C_UNK fn_80140C68(void *arg0, s32 arg1, s32 arg2, void * __restrict arg3, Cmd40C68 * __restrict arg4, s32 arg5) {
     M2C_UNK fn_801A3494();
     void **table;
@@ -17278,7 +17279,7 @@ void *owner=arg0;
     }
 #undef CALL
 }
-#pragma scheduling reset
+#pragma opt_prologue off
 #pragma scheduling reset
 #pragma opt_prologue reset
 #pragma scheduling reset
@@ -18095,8 +18096,8 @@ extern "C" s32 fn_80143794(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     f32 height, scale;
     u32 flags;
     s32 kind;
-    s32 pointerSwap;
     s16 tx1, tx2, ty1, ty2;
+    s32 pointerSwap;
 
     if (M2C_FIELD(arg1, s8 *, 0x84) == 2) {
         flags = M2C_FIELD(arg1, u32 *, 0x78);
@@ -18569,7 +18570,7 @@ extern const f32 lbl_80572ED0;
 extern const f32 lbl_80572ED8;
 extern const f32 lbl_80572EDC;
 struct { void *ptr; } cell;
-void *field;
+void **n1;
 s32 x,y,depth;
 u8 dir;
 s32 idx;
@@ -18579,7 +18580,7 @@ struct {s32 value;} linkedFlags;
 TileVec pos;
 TileCapsule buf;
 TileActor *ctl;
-void **n1;
+void *field;
 s32 nx;
 TileCapsule *cam;
 TileSphere v;
