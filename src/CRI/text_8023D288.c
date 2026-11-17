@@ -7062,6 +7062,12 @@ void fn_80242D7C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     fn_80244CD8();
 }
 
+#pragma push
+#pragma inline all
+#pragma inline_max_size 1000
+static inline s32 Mod42DE4(s32 value, s32 cap) { return value % cap; }
+#pragma pop
+
 #pragma global_optimizer off
 #pragma opt_lifetimes off
 #pragma cplusplus off
@@ -7094,9 +7100,9 @@ M2C_FIELD(arg3,s32*,4)=available;
 if(available<arg2) arg2=available;
 M2C_FIELD(arg3,s32*,4)=arg2;
 M2C_FIELD(arg3,s32*,0)=state->data+state->position14;
-oldAvailable=state->available10;oldTotal.v=state->total28;
 newPosition=state->position14+arg2;capacity=state->size;
 state->position14= (remainder=((s32)newPosition)%capacity);
+oldAvailable=state->available10;oldTotal.v=state->total28;
 state->available10=oldAvailable-M2C_FIELD(arg3,s32*,4);
 state->total28=oldTotal.v+M2C_FIELD(arg3,s32*,4);
 }
@@ -7108,9 +7114,9 @@ M2C_FIELD(arg3,s32*,4)=available;
 if(available<arg2) arg2=available;
 M2C_FIELD(arg3,s32*,4)=arg2;
 M2C_FIELD(arg3,s32*,0)=state->data+state->position18;
-oldAvailable=state->availableC;oldTotal.v=state->total30;
 newPosition=state->position18+arg2;capacity=state->size;
 state->position18= (remainder=((s32)newPosition)%capacity);
+oldAvailable=state->availableC;oldTotal.v=state->total30;
 state->availableC=oldAvailable-M2C_FIELD(arg3,s32*,4);
 state->total30=oldTotal.v+M2C_FIELD(arg3,s32*,4);
 }
