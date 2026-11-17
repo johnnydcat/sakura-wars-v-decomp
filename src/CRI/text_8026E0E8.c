@@ -8169,7 +8169,7 @@ s32 fn_8027350C(void *arg0, u32 arg1, s32 arg2, s32 *arg3, s32 *arg4, s32 arg5)
     s32 fn_802744DC(void *, s32, s32, s32);
     void fn_80273898(void *, u8 *, s32, s32 *);
     void fn_80280CD4(s32, s32, s32);
-    s32 fn_802739F4();
+    s32 fn_802739F4(void *, s32, s32, s32 *, s32 *);
     void fn_80273844(void *, u8, s64);
     void fn_80274968(void *, void *, void *, s32);
     s32 flags;
