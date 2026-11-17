@@ -3,6 +3,7 @@
 typedef struct { f32 value; } CurveScalar8037;
 typedef struct { s32 value; } Handle8036;
 typedef void *Arg8037E640;
+static inline void StoreFloatRaw8036B320(void *p, f64 v) { *(f32 *)p = v; }
 typedef const s32 S32_80439B48;
 extern s32 lbl_805709D4;
 extern s32 lbl_805709D8;
@@ -2226,22 +2227,25 @@ void fn_8036B2EC(void *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
 void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1);
 
 #pragma global_optimizer off
-#pragma fp_store on
+#pragma opt_common_subs off
+#pragma fp_store off
 void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1) {
     extern const f32 lbl_805756F4;
     extern const f32 lbl_805756F0;
     f32 temp_f5;
+    f64 temp_f2;
     register f32 temp_f3;
     unsigned long temp_r5;
     f32 temp_f4;
 
-    temp_f3 = (f32)(f32) farg1;
+    temp_f2 = farg1;
+    temp_f3 = (f32) temp_f2;
     temp_r5 = M2C_FIELD(arg0, u32 *, 0x60);
     temp_f4 = M2C_FIELD(arg0, f32 *, 0x64);
     temp_f5 = M2C_FIELD(arg0, f32 *, 0x68);
     M2C_FIELD(arg0, u32 *, 0x60) = arg1;
     M2C_FIELD(arg0, f32 *, 0x64) = farg0;
-    M2C_FIELD(arg0, f32 *, 0x68) = farg1;
+    M2C_FIELD((s32)arg0, f32 *, 0x68) = temp_f2;
     if (temp_f3 < lbl_805756F0) {
         M2C_FIELD(arg0, f32 *, 0x68) = lbl_805756F0;
     } else if (temp_f3 > lbl_805756F4) {
@@ -2252,7 +2256,6 @@ void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1) {
         M2C_FIELD(arg0, s32 *, 0xF8) = 1;
     }
 }
-#pragma fp_store reset
 #pragma pop
 
 #pragma cplusplus off
@@ -3902,7 +3905,7 @@ f32 one,x,y,sinv,cosv,zc,fx,fy;
 struct { f32 value; } sz,sy,sx;
 f32 zero;
 void *ctx=(void*)lbl_805709A0;
-V4_8036DB68 *dstrow,*dst,*pole;
+V4_8036DB68 *dstrow,*dst;
 s32 sp8=arg4;
 
 if(M2C_FIELD(arg0,s32*,0x14)<1)return 0;
@@ -3952,11 +3955,11 @@ if(i==0||i==n1-1){
 tmp=(i==0)?1:-1;
 zc=sz.value*(f32)tmp+farg0;
 for(j=0;j<n2;j++){
-pole=(V4_8036DB68*)((u8*)base+idx*16);
-pole->x=zero;
-pole->y=zero;
-pole->z=zc;
-pole->w=one;
+dst=(V4_8036DB68*)((u8*)base+idx*16);
+dst->x=zero;
+dst->y=zero;
+dst->z=zc;
+dst->w=one;
 idx+=rows;
 }
 }else{
