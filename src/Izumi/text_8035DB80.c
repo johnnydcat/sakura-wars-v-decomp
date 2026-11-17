@@ -3122,8 +3122,6 @@ void fn_8036108C(s32 arg0, void *arg1) {
 #pragma global_optimizer on
 #pragma global_optimizer off
 #pragma opt_lifetimes on
-#pragma push
-#pragma opt_propagation off
 s32 fn_803610E8(void *arg0, s32 arg1) {
     M2C_UNK fn_80388968(s32);
     M2C_UNK fn_80388A78(s32, s32, s32);
@@ -3158,8 +3156,8 @@ s32 fn_803610E8(void *arg0, s32 arg1) {
     s32 c;
     s32 none;
     void *p;
-    s32 context = arg1;
-    void *self = arg0;
+    const s32 context = arg1;
+    const void *self = arg0;
     s32 e,b;
  struct {s32 v;} a;
     s32 idx;
@@ -3338,7 +3336,12 @@ s32 fn_803610E8(void *arg0, s32 arg1) {
     }
     return 1;
 }
-#pragma pop
+#pragma global_optimizer off
+#pragma global_optimizer off
+#pragma global_optimizer off
+#pragma global_optimizer off
+#pragma global_optimizer off
+#pragma global_optimizer off
 #pragma global_optimizer off
 #pragma global_optimizer off
 #pragma global_optimizer off
@@ -4159,6 +4162,7 @@ s32 fn_80362AA4(s32 arg,s32 arg1,s32 arg2) {
  u32 mask;
  void *child;
  u32 bits;
+ u32 sense;
  if(arg0->unk1B0>=arg0->unk1A0) {fn_8036A57C(3,0x58);return 0;}
  p=(void*)(arg0->unk1A4+arg0->unk1B0*16);
  M2C_FIELD(p,s32*,4)=0;
@@ -4174,7 +4178,8 @@ s32 fn_80362AA4(s32 arg,s32 arg1,s32 arg2) {
  bits=M2C_FIELD(arg0->unk120,u32*,0x10);
  bits=M2C_FIELD(child,u32*,8)|bits;
  M2C_FIELD(child,u32*,8)=bits;
- flags.value=mask&M2C_FIELD(arg0->unk120,u16*,0x42);
+ sense=M2C_FIELD(arg0->unk120,u16*,0x42);
+ flags.value=mask&sense;
  flags.value=M2C_FIELD(p,u32*,0)|(flags.value<<12);
  flags.value|=arg1<<28;
  M2C_FIELD(p,u32*,0)=flags.value|((arg2&15)<<8);
@@ -5541,7 +5546,7 @@ void fn_80365474(void *arg0, u8 *src, s32 mode, u32 width, u32 height, u8 *dst, 
    case 2:
     switch(mask) { case 0x80: value>>=7; break; case 0x40: value>>=6; break; case 0x20: value>>=5; break; case 0x10: value>>=4; break; case 8: value>>=3; break; case 4: value>>=2; break; case 2: value>>=1; break; }
     mask>>=1; if(!mask) {mask=initial; offset++;}
-    if((s32)value==1) {output=0xF; if(px&1) output=0xF0;}
+    if((s32)value==1) output=(px&1)?0xF0:0xF;
     break;
    case 4:
     switch(mask) {case 0xC0: value>>=6; break; case 0x30: value>>=4; break; case 0xC: value>>=2; break;}
@@ -5554,10 +5559,10 @@ void fn_80365474(void *arg0, u8 *src, s32 mode, u32 width, u32 height, u8 *dst, 
    case 16:
     if(value>0xF) value>>=4;
     mask>>=4; if(!mask) {mask=initial; offset++;}
-    { u32 pixel=value; if(pixel) { if(px&1) pixel=value<<4; output=(u8)pixel; } }
+    if(value) output=(u8)((px&1)?(value<<4):value);
     break;
    }
-   if(col<clip && ((output << 24) != 0)) dst[(dx+M2C_FIELD(arg0,u16 *,0xDE4)*(s32)(y+row))/2]|=output;
+   if(col<clip && (u8)output) dst[(dx+M2C_FIELD(arg0,u16 *,0xDE4)*(s32)(y+row))/2]|=output;
    output=0;
   }
  }
