@@ -893,7 +893,7 @@ extern "C" void *fn_803265A0(void *arg0, s32 arg1) {
 #pragma cplusplus off
 #pragma global_optimizer on
 #pragma dont_inline on
-#pragma scheduling 750
+#pragma scheduling 7400
 s32 fn_803266D0(void *arg0, void *arg1, s32 arg2) {
  void *fn_80326E60(u32,void*,Resource80326*);
  void fn_8032A530(u8*,u8*);
@@ -901,11 +901,11 @@ s32 fn_803266D0(void *arg0, void *arg1, s32 arg2) {
  void *parent, *last;
  s32 group, depth;
  u8 *block;
- s32 i;
+ long i;
  void *node, *p;
  s32 tag;
  s32 valid;
- valid=fn_803251B0(arg1,0x524C5954);
+ { const u32 magic = 'RLYT'; valid=fn_803251B0((char*)arg1,magic); }
  if(valid){ }else{return 0;}
  res.a=0;res.b=0;res.c=0;res.d=arg2;
  parent=0;last=0;group=0;depth=0;i=0;
@@ -1406,8 +1406,8 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
     u8 b12, b23, b24, b25, b27;
     u32 njr, ntr, nur;
     u8 *q;
-    u8 *d2;
     u8 *s2;
+    u8 *d2;
     u32 i;
     u8 ii;
     Header8032 *h;
@@ -1476,14 +1476,14 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
     nrec = 8;
     if (c.nrec <= 8) nrec = c.nrec;
 
-    u32 flag25 = c.b25;
     u32 flag27 = c.b27;
+    u32 flag25 = c.b25;
     njr = c.njr;
     b12 = c.b12;
     b23 = c.b23;
     nj = 3;
-    b27 = ((0u - flag27) | flag27) >> 31;
     b25 = ((0u - flag25) | flag25) >> 31;
+    b27 = ((0u - flag27) | flag27) >> 31;
     b24 = c.b24;
     if (njr <= 3) nj = njr;
     ntr = c.ntr;
@@ -1593,8 +1593,7 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
             d2 = (M2C_FIELD(arg0, u8 **, 0x58) + (((v >> 24) & 0xF) * 0x14)) + (((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0))
                 + (((v >> 12) & 4) + ((v >> 5) & 4) + (((v >> 4) & 4) + ((v >> 6) & 4))) + ((v >> 3) & 4);
             for (s32 i = 0; i < nt; i++) {
-                d2[0] = s2[0]; d2[1] = s2[1]; d2[2] = s2[2]; d2[3] = s2[3];
-                s2 += 4; d2 += 4;
+                d2[i*4] = s2[i*4]; d2[i*4+1] = s2[i*4+1]; d2[i*4+2] = s2[i*4+2]; d2[i*4+3] = s2[i*4+3];
             }
         }
         off += h->ntr * 4;
@@ -1606,8 +1605,8 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
             if (i < nu) {
                 TexDef8032 def;
                 def.c0.b0 = 0xFF; def.c0.b1 = 4; def.c0.b2 = 0xFF; def.c0.b3 = 0;
-                def.c1.b0 = 0xFF; def.c1.b1 = 0xAF; def.c1.b2 = 0; def.c1.b3 = 0x61;
-                def.c2.b0 = 0x77; def.c2.b1 = 0x57; def.c2.b2 = 0; def.c2.b3 = 0x81;
+                def.c1.b0 = 0xFF; def.c1.b1 = 0xAF; def.c2.b0 = 0x77; def.c2.b1 = 0x57;
+                def.c1.b2 = 0; def.c1.b3 = 0x61; def.c2.b2 = 0; def.c2.b3 = 0x81;
                 def.c3.b0 = 0; def.c3.b1 = 0; def.c3.b2 = 0; def.c3.b3 = 0;
                 for (; i < nu; i++) {
                     base[i].c0.b0 = def.c0.b0; base[i].c0.b1 = def.c0.b1; base[i].c0.b2 = def.c0.b2; base[i].c0.b3 = def.c0.b3;
@@ -1640,8 +1639,7 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
         if (b23 != 0) {
             u32 v = M2C_FIELD(arg0, u32 *, 0x4C);
             s2 = arg1 + off;
-            d2 = (M2C_FIELD(arg0, u8 **, 0x58) + (((v >> 24) & 0xF) * 0x14)) + (((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0))
-                + (((v >> 12) & 4) + (((v >> 4) & 4) + ((v >> 6) & 4)) + ((v >> 5) & 4));
+            d2 = (M2C_FIELD(arg0, u8 **, 0x58) + (((v >> 6) & 4) + (((v >> 12) & 4) + ((v >> 5) & 4)))) + ((((v >> 24) & 0xF) * 0x14) + (((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0)));
             d2[0] = s2[0]; d2[1] = s2[1]; d2[2] = s2[2]; d2[3] = s2[3];
             off += 4;
         }
@@ -1701,7 +1699,7 @@ extern "C" void fn_803285E0(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, 
     u32 temp_r0;
     u32 temp_r0_2;
     u32 temp_r4;
-    u32 temp_r11;
+    
     u32 temp_r3_2;
     struct { u32 value; } temp_r3_3;
     struct { u32 value; } temp_r6_2;
@@ -1749,12 +1747,13 @@ temp_r4=M2C_FIELD(arg0,volatile u32 *,0x50);
                 f32 value[4]={lbl_803D8460[0],lbl_803D8460[0],lbl_803D8464[0],lbl_803D8464[0]};
 p->x=value[0]; p->y=value[1]; p->angle=lbl_803D8460[0]; p->sx=value[2]; p->sy=value[3];
             }
-            temp_r11 = M2C_FIELD(arg0, volatile u32 *, 0x4C);
+            arg7 = M2C_FIELD(arg0, volatile u32 *, 0x4C);
             ((BitObj *)((u8 *)arg0+4))->unk4C_12 = ((BitObj *)arg0)->unk4C_12;
 temp_r3_2=M2C_FIELD(arg0,volatile u32 *,0x50);
             temp_r3_3.value = (temp_r3_2 >> 0x12U) & 3;
             var_r4.value = 0;
-            temp_r8_2.value = M2C_FIELD(arg0, u8 **, 0x58) + (((temp_r11 >> 0xCU) & 4) + ((temp_r11 >> 5U) & 4) + (((temp_r11 >> 4U) & 4) + ((temp_r11 >> 6U) & 4)) + ((((temp_r11 >> 0x18U) & 0xF) * 0x14) + (((temp_r11 >> 0x12U) & 0x3C) + ((temp_r11 >> 0x17U) & 0x1E0))) + (((temp_r11 >> 0xDU) & 0x1C) + ((temp_r11 >> 3U) & 4)));
+            arg1 = M2C_FIELD(arg0, u32 *, 0x58);
+            temp_r8_2.value = (u8 *)arg1 + (((arg7 >> 0xCU) & 4) + ((arg7 >> 5U) & 4) + (((arg7 >> 4U) & 4) + ((arg7 >> 6U) & 4)) + ((((arg7 >> 0x18U) & 0xF) * 0x14) + (((arg7 >> 0x12U) & 0x3C) + ((arg7 >> 0x17U) & 0x1E0))) + (((arg7 >> 0xDU) & 0x1C) + ((arg7 >> 3U) & 4)));
             for (; var_r4.value<temp_r3_3.value; ++var_r4.value) {
                 Transform32 *p=(Transform32 *)temp_r8_2.value+var_r4.value;
                 f32 value[4]={lbl_803D8460[0],lbl_803D8460[0],lbl_803D8464[0],lbl_803D8464[0]};
