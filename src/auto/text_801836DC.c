@@ -19336,7 +19336,7 @@ void *fn_801A8EBC(s32 selfArg) {
         } else {
             for (i = 0; i < n.value; list++, i++) {
                 e = *list;
-                if ((u32)(M2C_FIELD(e, s32 *, 0x94) - 3000) <= 4 && (M2C_FIELD(e, u32 *, 0xA4) & 0x01000000)
+                if (TypeNear801A8EBC(e) && (M2C_FIELD(e, u32 *, 0xA4) & 0x01000000)
                     && group == M2C_FIELD(e, u32 *, 0x454)) {
                     found = e;
                     break;
@@ -23884,6 +23884,7 @@ struct V4 test[2],plane[2],line[2];
 struct V4 center,color,point,end,side,cross,diagonal1,diagonal2,vertex;
 struct V4 t1C0,t1B0,t1A0,t190,t180,t170,t160,t150,t140,t130,t120,t110;
 u32 tag;
+s32 queryType=4;
 f32 opacity,distance,scale,offset,width,hitDistance;
 u8 *defaultHit,*defaultPlane;
 u32 count;
@@ -23895,7 +23896,7 @@ u32 j;
 s32 previous,result;
 u32 packed,rg,ba,n,index;
 void *table,*motion;
-s32 alpha,blue,green,red;
+s32 red,green,blue,alpha;
 opacity=fn_801BC04C(arg0);
 distance=M2C_FIELD(arg1,f32*,0x20)*(lbl_80573670*M2C_FIELD(arg0,f32*,0x264)+fn_8039DF18(M2C_FIELD(arg0,f32*,0x258)-M2C_FIELD(arg0,f32*,0x248)));
 fn_80174E00(query,0);
@@ -23949,7 +23950,7 @@ i=0;if(count){matrix=(u8*)arg0+0x150;defaultHit=lbl_8044AE5C;defaultPlane=lbl_80
  t1A0=V4_Scale((struct V4*)arg2,lbl_80573680);
  t1B0=V4_Sub(&center,&t1A0);V4_CopyFloats(&ray[0],&t1B0);
  t190=V4_Scale((struct V4*)arg2,lbl_80573680+distance);V4_CopyFloats(&ray[1],&t190);
- *(struct V4*)query=ray[0];*(struct V4*)(query+16)=ray[1];M2C_FIELD(query,s32*,0x40)=4;fn_8006063C(query+0x4C,query);
+ *(struct V4*)query=ray[0];*(struct V4*)(query+16)=ray[1];M2C_FIELD(query,s32*,0x40)=queryType;fn_8006063C(query+0x4C,query);
  hit=0;
  if(M2C_FIELD(lbl_8056FFBC,s32*,0x44)){
  if(!(s8)lbl_8056FFF0){fn_80061720(lbl_8044AE5C);__register_global_object(lbl_8044AE5C,fn_80060C20,lbl_8044AE50);lbl_8056FFF0=1;}
@@ -32443,10 +32444,10 @@ extern "C" void fn_801C4808(void *arg0) {
     s32 fn_8019F284(void *, s32);
     void *fn_8019F2E8(void *, s32, s32);
     s32 fn_80169618(s32, s32);
-    struct { s32 * value; } base;
-    struct { u32 value; } count;
-    struct { s32 value; } min;
     struct { s32 * value; } walk;
+    struct { s32 value; } min;
+    struct { u32 value; } count;
+    struct { s32 * value; } base;
     struct { u32 value; } i;
     s32 offset;
     void *obj;
@@ -33393,7 +33394,6 @@ return 1;
 
 #pragma push
 #pragma cplusplus on
-#pragma scheduling 750
 extern "C" void fn_801C6F0C(void *arg0) {
     extern void *lbl_8056FFBC;
     extern u8 lbl_8044AF00[];
@@ -33406,12 +33406,12 @@ extern "C" void fn_801C6F0C(void *arg0) {
     s32 fn_8039E1C8(s32);
     typedef struct { u32 id; f32 dist; s32 score; s32 kind; } Sel;
     void *config;
-    
+
     void *obj;
     void *found;
     void *res;
     s32 value;
-    
+
 
     {
         s16 unit, limit;
