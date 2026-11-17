@@ -19,13 +19,13 @@ typedef struct Table800746D4 {
     u8 pad[0x2EC];
 } Table800746D4;
 
-Table800746D4 lbl_803E7FC0 = { { { 1 } } };
-Vec3 lbl_803E8338 = { 1, 1, 1 };
-Vec3 lbl_803E8344 = { 1, 1, 1 };
-Vec3 lbl_803E8350 = { 1, 1, 1 };
-Vec3 lbl_803E835C = { 1, 1, 1 };
-Vec3 lbl_803E8368 = { 1, 1, 1 };
-Vec3 lbl_803E8374 = { 1, 1, 1 };
+static Table800746D4 lbl_803E7FC0 = { { { 1 } } };
+static Vec3 lbl_803E8338 = { 1, 1, 1 };
+static Vec3 lbl_803E8344 = { 1, 1, 1 };
+static Vec3 lbl_803E8350 = { 1, 1, 1 };
+static Vec3 lbl_803E835C = { 1, 1, 1 };
+static Vec3 lbl_803E8368 = { 1, 1, 1 };
+static Vec3 lbl_803E8374 = { 1, 1, 1 };
 extern const Vec3 lbl_803C9750;
 
 #pragma peephole off
