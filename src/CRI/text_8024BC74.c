@@ -9559,7 +9559,7 @@ M2C_UNK memcpy(void*,const void*,u32);
 void fn_802864A0(s32*,s32*,u32);
 void fn_802609AC(s32,s32,s32,s32,s32,s32,s32,s32);
 s8 tbl[64];
-Work80255570 *w;
+Work80255570 *__restrict w;
 const u8 *perm;
 u8 *work;
 const s8 *t1;
@@ -9700,6 +9700,7 @@ static inline void ClearTail_802559F8(s64 *p) {
 #pragma cplusplus off
 s32 fn_802559F8(void *arg0);
 #pragma cplusplus reset
+#pragma scheduling 750
 s32 fn_802559F8(void *arg0) {
     typedef s32 (*CreateFn)(void *, void *);
     typedef void (*BindFn)(s32, s32);
@@ -9827,9 +9828,32 @@ void fn_80256028(void *arg0);
 #pragma cplusplus off
 #pragma cplusplus reset
 #pragma push
-#pragma global_optimizer on
+#pragma global_optimizer off
 #pragma cplusplus off
 #pragma cplusplus reset
+static inline void InitEntryTable56028(void *arg0, s32 mode, s32 *p) {
+    CriEntries56080 entries;
+    s32 buffer;
+
+    entries.p = p;
+    buffer = (s32)((u8 *)arg0 + 0x380);
+    if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) {
+        mode = -1;
+    }
+    M2C_FIELD(arg0, s32 *, 0xAD4) = mode;
+    entries.p[0] = buffer;
+    entries.p[2] = buffer;
+    entries.p[4] = buffer;
+    entries.p[6] = buffer;
+    entries.p[8] = buffer;
+    entries.p[10] = buffer;
+    entries.p[1] = 8;
+    entries.p[3] = 8;
+    entries.p[5] = 8;
+    entries.p[7] = 8;
+    entries.p[9] = 8;
+    entries.p[11] = 8;
+}
 void fn_80256028(void *arg0) {
     s32 mode;
     s32 *p;
@@ -9868,8 +9892,8 @@ void fn_80256080(void *arg0) {
  s32 mode;
  s32 height;
  s32 width;
- mode = 4;
  entries.p = (s32 *)((u8 *)arg0 + 0xAA4);
+ mode = 4;
  if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) mode = -1;
  height = M2C_FIELD(arg0, s16 *, 0xC0E);
  width = M2C_FIELD(arg0, s16 *, 0xC0C);
