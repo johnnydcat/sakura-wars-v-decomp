@@ -359,6 +359,11 @@ static inline void SetEightPieceUV8032(f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *
 #pragma sdata2_threshold 0
 #pragma push
 #pragma cplusplus on
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline f32 TextureSpan8032(f32 delta, f32 scale) { return delta * scale; }
+#pragma pop
 extern "C" void fn_8032D680(void *arg0, const Vec2f8032 *arg1, void *arg2, const Rect8032 *arg3, u8 arg4)
 {
   s32 fn_80325490(void *, u8);
@@ -388,9 +393,6 @@ extern "C" void fn_8032D680(void *arg0, const Vec2f8032 *arg1, void *arg2, const
   colors[0] = -1;
   colors[1] = -1;
   colors[2] = -1;
-  if (!arg1)
-  {
-  }
   colors[3] = -1;
   size[0] = lbl_803D84B8[0];
   size[1] = lbl_803D84B8[0];
@@ -414,8 +416,8 @@ extern "C" void fn_8032D680(void *arg0, const Vec2f8032 *arg1, void *arg2, const
     axis2.value = T[8];
     uv[0][axis2.value] = (uv[2][axis2.value] = T[0 + axis2.value]);
     uv[0][axis1.value] = (uv[1][axis1.value] = T[0 + axis1.value]);
-    uv[3][axis2.value] = (uv[1][axis2.value] = T[0 + axis2.value] + (size[0] / (((f32) (T[2 + axis2.value] - T[0 + axis2.value])) * v[axis2.value])));
-    uv[3][axis1.value] = (uv[2][axis1.value] = T[0 + axis1.value] + (size[1] / (((f32) (T[4 + axis1.value] - T[0 + axis1.value])) * v[axis1.value])));
+    uv[3][axis2.value] = (uv[1][axis2.value] = T[0 + axis2.value] + (size[0] / (v[axis2.value] * ((f32) (T[2 + axis2.value] - T[0 + axis2.value])))));
+    uv[3][axis1.value] = (uv[2][axis1.value] = T[0 + axis1.value] + (size[1] / (v[axis1.value] * ((f32) (T[4 + axis1.value] - T[0 + axis1.value])))));
   }
   colorData = (ret) ? (colors) : (0);
   fn_80325B90(&pos, size, 1, (s32) uv[0], colorData, arg4);
