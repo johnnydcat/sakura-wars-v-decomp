@@ -1013,7 +1013,7 @@ static inline bool IsMode_62FC8(void *actor, s32 m) { return fn_801C113C(actor) 
 
 #pragma push
 #pragma opt_common_subs off
-#pragma scheduling on
+#pragma scheduling 7400
 #pragma opt_propagation off
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
@@ -4702,17 +4702,14 @@ M2C_FIELD(arg0, s32 *, 0x14) = temp_ret_8.i.hi;
 M2C_FIELD(arg0, s32 *, 0x18) = temp_ret_8.i.lo;
 M2C_FIELD(var_r24_u8, f32 *, 0x0) = fn_801CD9C0(arg0);
 M2C_FIELD(var_r24_u8, f32 *, 0x4) = fn_801CD9C0(arg0);
-temp_f1_4 = fn_801CD9C0(arg0);
-temp_f1 = temp_f1_4;
-M2C_FIELD(var_r24_u8, f32 *, 0x8) = temp_f1_4;
+temp_f1 = fn_801CD9C0(arg0);
+M2C_FIELD(var_r24_u8, f32 *, 0x8) = (f32) temp_f1;
 M2C_FIELD(var_r24_u8, s32 *, 0x14) = fn_80381544(temp_f29 * (f32) temp_f1);
-temp_f1_4 = fn_801CD9C0(arg0);
-temp_f1_2 = temp_f1_4;
-M2C_FIELD(var_r24_u8, f32 *, 0xC) = temp_f1_4;
+temp_f1_2 = fn_801CD9C0(arg0);
+M2C_FIELD(var_r24_u8, f32 *, 0xC) = (f32) temp_f1_2;
 M2C_FIELD(var_r24_u8, s32 *, 0x18) = fn_80381544(temp_f29 * (f32) temp_f1_2);
-temp_f1_4 = fn_801CD9C0(arg0);
-temp_f1_3 = temp_f1_4;
-M2C_FIELD(var_r24_u8, f32 *, 0x10) = temp_f1_4;
+temp_f1_3 = fn_801CD9C0(arg0);
+M2C_FIELD(var_r24_u8, f32 *, 0x10) = (f32) temp_f1_3;
 M2C_FIELD(var_r24_u8, s32 *, 0x1C) = fn_80381544(temp_f29 * (f32) temp_f1_3);
 M2C_FIELD(var_r24_u8, f32 *, 0x20) = fn_801CD9C0(arg0);
 M2C_FIELD(var_r24_u8, f32 *, 0x24) = fn_801CD9C0(arg0);
@@ -9884,7 +9881,7 @@ s32 fn_80175520(void *arg0, void *arg1) {
  s32 alloc, value, size;
  void *obj, *obj2, *entry, *entry2;
  u32 j, i2, j2, n;
- u32 i;
+ s32 i;
  s32 dataoff,itemoff,itemoff2,off,slot2,off2;
  void *res,*data,*module;
  u32 count;
@@ -9894,8 +9891,7 @@ s32 fn_80175520(void *arg0, void *arg1) {
  M2C_FIELD(arg0,s32*,0x114)=alloc;
  if(!alloc) goto fail;
  fn_8037EEDC(alloc,0,size);
- i=0; off=0;
-for(;i<count;off+=0x17C,i++) {
+ for(i=0,off=0;count>i;off+=0x17C,i++) {
  u8 *tbl;
  module=M2C_FIELD(lbl_8056FFBC,void**,0x50);
  res=module ? (u8*)M2C_FIELD(module,void**,0x20)+off : NULL;
