@@ -4569,7 +4569,7 @@ void *fn_800AA090(void *arg0, s32 arg1) {
 #pragma dont_inline off
 #pragma dont_inline off
 #pragma push
-#pragma scheduling 750
+#pragma scheduling 603
 s32 fn_800AA110(void *arg0, void *arg1) {
  void fn_800AA45C(void*);
  s32 fn_8000D7B8(s32);
@@ -5727,7 +5727,7 @@ void fn_800AC6A4(void *arg0) {
     C16 colors;
     f32 rect[4];
     f32 pt[4];
-    void *mtx;
+    f32 *mtx;
     void *data;
     s32 lastTex;
     f32 w, h;
@@ -5751,7 +5751,7 @@ void fn_800AC6A4(void *arg0) {
     idx = M2C_FIELD(arg0, s32 *, 0x11C);
     data = M2C_FIELD(M2C_FIELD(arg0, void **, 0x110), void **, 0x38);
     if (idx < 0 || idx >= M2C_FIELD(data, s32 *, 0xC)) return;
-    mtx = (u8 *)arg0 + 0x14;
+    mtx = (f32 *)((u8 *)arg0 + 0x14);
     if (M2C_FIELD(arg0, s32 *, 0x124) == 0) {
         u8 *s = (u8 *)data + M2C_FIELD(data, s32 *, 0x10);
         u8 *e;
@@ -8368,8 +8368,10 @@ M2C_FIELD(arg0,s32*,0x3C)++;
 case 11:
 if(lbl_8056FE6C!=1)break;
 if(fn_800B379C(arg0,lbl_8056FE64))goto error;
-{s32 result=lbl_8056FE64; if(result>=-6){switch(result){case -6:case 0:goto state20;}}else{switch(result){case -12:goto state40;}}}
-break;
+{s32 result=lbl_8056FE64;
+if(result==-6)goto state20;
+if(result<-6){switch(result){case -12:goto state40;}goto out;}
+else{switch(result){case 0:goto state20;}goto out;}}
 case 20:
 state20:
 M2C_FIELD(arg0,s32*,0x3C)=20;
@@ -8430,20 +8432,17 @@ M2C_FIELD(arg0,s32*,0x3C)++;
 case 41:
 if(lbl_8056FE6C!=1)break;
 if(fn_800B379C(arg0,lbl_8056FE64))goto error;
-switch(lbl_8056FE64){
-case -6:
+{s32 result=lbl_8056FE64;
+if(result==-6)goto flag6;
+if(result<-6){switch(result){case -12:goto state60;}goto state200;}
+else{switch(result){case 0:goto flag0;}goto state200;}}
+flag0:
 M2C_FIELD(arg0,s32*,0x1EC)=1;
 M2C_FIELD(arg0,s32*,0x1E8)=1;
-break;
-case 0:
+goto state200;
+flag6:
 M2C_FIELD(arg0,s32*,0x1EC)=1;
 M2C_FIELD(arg0,s32*,0x1E8)=1;
-break;
-case -12:
-goto state60;
-default:
-break;
-}
 goto state200;
 case 50:
 state50:
@@ -8532,6 +8531,8 @@ fn_800B3568(arg0);
 fn_800B3584(arg0,0);
 break;
 }
+out:
+;
 }
 #pragma pop
 
@@ -10500,8 +10501,8 @@ void fn_800B6B20(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0xAC) = M2C_FIELD(arg0, f32 *, 0xB0) = M2C_FIELD(arg0, f32 *, 0xB4) = lbl_80571DF8;
     M2C_FIELD(arg0, f32 *, 0xB8) = lbl_80571DFC;
     M2C_FIELD(arg0, f32 *, 0xBC) = M2C_FIELD(arg0, f32 *, 0xC0) = M2C_FIELD(arg0, f32 *, 0xC4) = M2C_FIELD(arg0, f32 *, 0xC8) = lbl_80571DFC;
+    M2C_FIELD((unsigned short)arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0xCC) = M2C_FIELD(arg0, s32 *, 0xD0) = M2C_FIELD(arg0, s32 *, 0xD4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0x74) = -1;
     M2C_FIELD(arg0, s32 *, 0x78) = -1;
     M2C_FIELD(arg0, s32 *, 0x7C) = -1;
