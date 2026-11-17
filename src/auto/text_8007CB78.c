@@ -408,7 +408,7 @@ M2C_FIELD(obj,s32*,0x58)=40;
 if(M2C_FIELD(obj,void**,0x534)){fn_800179FC(obj,messages+0xe4);M2C_FIELD(obj,u8**,0x540)=ChunkNext(M2C_FIELD(obj,u8**,0x540));goto dispatch;}
 header=M2C_FIELD(obj,u8**,0x540);size=ChunkSize(header);
 p=(u8*)fn_80010E2C(size,0);M2C_FIELD(obj,void**,0x534)=p;if(p)fn_8037EDD0(p,M2C_FIELD(obj,void**,0x540),size);
-header=ChunkPayload(M2C_FIELD(obj,u8**,0x534));
+header=ChunkPayload(M2C_FIELD(obj,void**,0x534));
 h4=M2C_FIELD(header,u16*,0);M2C_FIELD(header,u16*,0)=__lhbrx(&h4,0);
 h5=M2C_FIELD(header,u16*,2);M2C_FIELD(header,u16*,2)=__lhbrx(&h5,0);
 p=header+4;for(i=0;i<M2C_FIELD(header,u16*,2);i++,p+=4){d=M2C_FIELD(p,u32*,0);M2C_FIELD(p,u32*,0)=__lwbrx(&d,0);}
@@ -418,7 +418,7 @@ palette:
 M2C_FIELD(obj,s32*,0x58)=50;
 if(M2C_FIELD(obj,void**,0xe0)){fn_800179FC(obj,messages+0x100);M2C_FIELD(obj,u8**,0x540)=ChunkNext(M2C_FIELD(obj,u8**,0x540));goto dispatch;}
 header=M2C_FIELD(obj,u8**,0x540);size=ChunkSize(header);
-p=(u8*)fn_80010E2C(size,0);M2C_FIELD(obj,void**,0xe0)=p;if(p)fn_8037EDD0(p,M2C_FIELD(obj,void**,0x540),size);
+p=(u8*)fn_80010E2C(size,0);M2C_FIELD(obj,void**,0xe0)=p;if(p)fn_8037EDD0(p,M2C_FIELD(obj,u8**,0x540),size);
 M2C_FIELD(obj,u8**,0x540)=ChunkNext(M2C_FIELD(obj,u8**,0x540));goto dispatch;
 case 60:
 sync:
@@ -464,8 +464,8 @@ void fn_8007DF10(void *arg0) {
     u8 *pay;
     s32 count, i, j, n;
     u32 raw;
-    u32 taghi;
     u32 busy;
+    u32 tag;
 
     id1 = M2C_FIELD(arg0, s32 *, 0x38);
     id2 = M2C_FIELD(arg0, s32 *, 0x3C);
@@ -555,8 +555,8 @@ void fn_8007DF10(void *arg0) {
             f5 = M2C_FIELD(pay, f32 *, 0x24); M2C_FIELD(pay, u32 *, 0x24) = __lwbrx(&f5, 0);
             v2 = M2C_FIELD(pay, u32 *, 0x28); M2C_FIELD(pay, u32 *, 0x28) = __lwbrx(&v2, 0);
             v3 = M2C_FIELD(pay, u32 *, 0x2C); M2C_FIELD(pay, u32 *, 0x2C) = __lwbrx(&v3, 0);
-            taghi = 0x4D4E0000;
-            chunk.value = fn_800A8C9C(pay + M2C_FIELD(pay, u32 *, 4), taghi + 0x4341, 0);
+            tag = 0x4D4E0000;
+            chunk.value = fn_800A8C9C(pay + M2C_FIELD(pay, u32 *, 4), tag + 0x4341, 0);
             found = NULL;
             while (chunk.value != NULL) {
                 raw = M2C_FIELD(chunk.value, u32 *, 8);
@@ -582,7 +582,7 @@ void fn_8007DF10(void *arg0) {
                     found = p;
                     break;
                 }
-                chunk.value = fn_800A8D38(chunk.value, taghi + 0x4341, 1, 0);
+                chunk.value = fn_800A8D38(chunk.value, tag + 0x4341, 1, 0);
             }
             if (found == NULL) {
                 p = M2C_FIELD(arg0, void **, 0x538);
