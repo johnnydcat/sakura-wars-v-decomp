@@ -1731,7 +1731,6 @@ irq=OSDisableInterrupts();
 M2C_FIELD(arg1,s32*,0x14348)=fn_8035C5D0((s32)fn_8031AD60);
 OSRestoreInterrupts(irq);
 }
-#pragma scheduling reset
 #pragma dont_inline reset
 #pragma global_optimizer reset
 #pragma dont_inline on
