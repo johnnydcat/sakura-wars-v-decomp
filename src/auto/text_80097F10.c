@@ -10,11 +10,10 @@ typedef struct {
     CopyVec3 v;
 } Entry80097F10;
 
-extern s32 lbl_803EAE60[];
-extern s32 lbl_803C9750[4];
-
 #pragma use_lmw_stmw on
 void fn_80097F10(void) {
+    extern s32 lbl_803EAE60[];
+    extern s32 lbl_803C9750[4];
     lbl_803EAE60[2] = lbl_803EAE60[64];
     lbl_803EAE60[3] = lbl_803EAE60[65];
     lbl_803EAE60[4] = lbl_803EAE60[66];
