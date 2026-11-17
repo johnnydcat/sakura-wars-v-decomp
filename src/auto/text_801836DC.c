@@ -36,6 +36,16 @@ static inline void SetSlotLow8019C804(u32 lo, s32 id) {
  if(!lbl_8056FF6C)*slot=(id&~15)|(lo&15);
  }
 }
+static inline void SetSlotLow8019C804B(s32 id, s32 *base, u32 lo) {
+ extern s32 lbl_8056FF6C;
+ u32 v;
+ u32 *p;
+ if(!lbl_8056FF6C){
+ p=&M2C_FIELD(base,u32*,(id+0xB0)*4);
+ v=*p;
+ if(!lbl_8056FF6C)*p=(v&~15)|(lo&15);
+ }
+}
 #pragma pop
 #pragma push
 #pragma dont_inline off
@@ -32436,7 +32446,7 @@ extern "C" void fn_801C4808(void *arg0) {
     struct { s32 * value; } base;
     struct { u32 value; } count;
     struct { s32 value; } min;
-    union { s32 *value; u8 *bytes; } walk;
+    struct { s32 * value; } walk;
     struct { u32 value; } i;
     s32 offset;
     void *obj;
@@ -32466,7 +32476,7 @@ extern "C" void fn_801C4808(void *arg0) {
     count.value = M2C_FIELD(M2C_FIELD(self.value, void **, 0x48), u32 *, 0x4E0);
     base.value = walk.value;
     i.value = 0;
-    for (; i.value < count.value; walk.bytes += 4, i.value++) {
+    for (; i.value < count.value; walk.value++, i.value++) {
         obj = (void *) fn_8019F284((u8 *) lbl_8056FFBC + 0x64, *walk.value);
         offset = M2C_FIELD(obj, s16 *, 0x8A) + fn_80169618(M2C_FIELD(lbl_8056FFBC, s32 *, 0x50), M2C_FIELD(obj, s32 *, 0x94));
         height = M2C_FIELD(obj, s16 *, 0x84);
