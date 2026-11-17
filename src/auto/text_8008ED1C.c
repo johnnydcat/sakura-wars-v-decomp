@@ -16,14 +16,14 @@ typedef struct {
     u8 pad[0x7C];
 } Table8008ED1C;
 
-u8 lbl_803EA488[0x18] = { 1 };
-Table8008ED1C lbl_803EA4A0 = { { { { 1 } } } };
-Vec3f lbl_803EA5A8 = { 1.0f, 1.0f, 1.0f };
-Vec3f lbl_803EA5B4 = { 1.0f, 1.0f, 1.0f };
-Vec3f lbl_803EA5C0 = { 1.0f, 1.0f, 1.0f };
-Vec3f lbl_803EA5CC = { 1.0f, 1.0f, 1.0f };
-Vec3f lbl_803EA5D8 = { 1.0f, 1.0f, 1.0f };
-Vec3f lbl_803EA5E4 = { 1.0f, 1.0f, 1.0f };
+static u8 lbl_803EA488[0x18] = { 1 };
+static Table8008ED1C lbl_803EA4A0 = { { { { 1 } } } };
+static Vec3f lbl_803EA5A8 = { 1.0f, 1.0f, 1.0f };
+static Vec3f lbl_803EA5B4 = { 1.0f, 1.0f, 1.0f };
+static Vec3f lbl_803EA5C0 = { 1.0f, 1.0f, 1.0f };
+static Vec3f lbl_803EA5CC = { 1.0f, 1.0f, 1.0f };
+static Vec3f lbl_803EA5D8 = { 1.0f, 1.0f, 1.0f };
+static Vec3f lbl_803EA5E4 = { 1.0f, 1.0f, 1.0f };
 extern const Vec3f lbl_803C9750;
 
 #pragma use_lmw_stmw on
