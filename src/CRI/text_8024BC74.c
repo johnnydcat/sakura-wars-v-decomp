@@ -6305,8 +6305,7 @@ s32 fn_8024F868(void *arg0) {
  s32 fn_8024E93C();
  s32 fn_8024EBDC(void *);
  s32 f,e,d,c,b,a;
- s32 count,h,w,result,total;
- u32 size,extra;
+ s32 count,h,w,size,extra,result,total;
  s32 type, frame, sum;
  u32 sum2;
  if(!arg0) {fn_8024E658((s32)(lbl_803CF5AC+0x25));return 0;}
@@ -7386,7 +7385,7 @@ M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
  #pragma opt_store_scheduling on
  #pragma push
  #pragma global_optimizer on
- void fn_80251C54(void *arg0) {
+void fn_80251C54(void *arg0) {
     extern u8 lbl_8046E740[];
     extern f32 lbl_803CFFAC[];
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
@@ -9723,7 +9722,7 @@ s32 fn_802559F8(void *arg0) {
     CriZeroSub559F8 *b;
     u8 *desc;
     s32 i;
-CreateFn create;
+    CreateFn create;
 
     a = (s64 *) arg0;
     for (i = 0; i < 17; i++) {
@@ -9849,28 +9848,28 @@ void fn_80256028(void *arg0);
 #pragma global_optimizer off
 void fn_80256028(void *arg0) {
     s32 mode;
-    s32 *p;
+    s32 base;
     s32 buffer;
 
     mode = 4;
-    p = (s32 *)((u8 *)arg0 + 0xAD8);
+    base = (s32)((u8 *)arg0 + 0xAD8);
     buffer = (s32)((u8 *)arg0 + 0x380);
     if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) {
         mode = -1;
     }
     M2C_FIELD(arg0, s32 *, 0xAD4) = mode;
-    p[0] = buffer;
-    p[2] = buffer;
-    p[4] = buffer;
-    p[6] = buffer;
-    p[8] = buffer;
-    p[10] = buffer;
-    p[1] = 8;
-    p[3] = 8;
-    p[5] = 8;
-    p[7] = 8;
-    p[9] = 8;
-    p[11] = 8;
+    ((s32 *)base)[0] = buffer;
+    ((s32 *)base)[2] = buffer;
+    ((s32 *)base)[4] = buffer;
+    ((s32 *)base)[6] = buffer;
+    ((s32 *)base)[8] = buffer;
+    ((s32 *)base)[10] = buffer;
+    ((s32 *)base)[1] = 8;
+    ((s32 *)base)[3] = 8;
+    ((s32 *)base)[5] = 8;
+    ((s32 *)base)[7] = 8;
+    ((s32 *)base)[9] = 8;
+    ((s32 *)base)[11] = 8;
 }
 #pragma pop
 #pragma global_optimizer off
@@ -11802,7 +11801,7 @@ return result;
 s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 #pragma push
-#pragma scheduling 750
+#pragma opt_propagation off
 s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2) {
     s32 fn_802573D0(u8 *);
     s32 fn_80259508(void *, u8 *, s32);
@@ -12892,7 +12891,7 @@ c1=(a1<<16)|*(u16*)(a+8); d1=(b1<<16)|*(u16*)(b+8);
 out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(c1,d1);
 a+=stride; b+=stride; out+=2;
 } break; }
-case 3: { u32 b0,a1,b1,a0,b2; struct {u32 value;} a2; a-=3; b-=3; for(i=0;i<8;i++) {
+case 3: { u32 b0,a1,b1; struct {u32 value;} a2; u32 a0,b2; a-=3; b-=3; for(i=0;i<8;i++) {
 a1=*(u32*)(a+4); b1=*(u32*)(b+4);
 a0=*(u32*)a; b0=*(u32*)b; a2.value=*(u32*)(a+8); b2=*(u32*)(b+8);
 a0=(a0<<24)|(a1>>8); b0=(b0<<24)|(b1>>8);
@@ -13115,7 +13114,7 @@ s32 fn_8025B0B8(void) {
 void fn_8025B0C0(s32 arg0);
 #pragma cplusplus reset
 #pragma push
-#pragma optimization_level 3
+#pragma optimization_level 4
 void fn_8025B0C0(s32 arg0) {
     typedef struct BaseB0 { u8 first[1024]; } BaseB0;
     void fn_8025B1C4(void);
@@ -13134,7 +13133,7 @@ void fn_8025B0C0(s32 arg0) {
     void fn_8025DC58(void);
     s32 *fn_8025DD2C();
     void fn_802864A0(s32 *arg0, s32 *arg1, u32 arg2);
-    BaseB0 *base = (BaseB0 *)lbl_80472390;
+    u8 *base = lbl_80472390;
     s32 *p;
 
     fn_8025B1C4();
@@ -13143,7 +13142,7 @@ void fn_8025B0C0(s32 arg0) {
     fn_8025BE20();
     fn_8025BEC4();
     fn_8025C00C();
-    fn_8025C3FC(&base->first);
+    fn_8025C3FC(lbl_80472390);
     fn_8025C5A4();
     fn_8025CCC8();
     fn_8025CEF4();
@@ -13422,6 +13421,7 @@ void fn_8025C00C(void)
   s16 v1;
   s32 i;
   s32 j;
+  s32 m;
   tables.first=lbl_804728A8;
   for (i = 0; i < 24; i++)
   {
@@ -13482,14 +13482,15 @@ void fn_8025C00C(void)
     tables.first += 8;
   }
 
+  m = i;
   tables.second = lbl_804729B0;
-  for (j = 0; j < 2; j++)
+  for (i = 0; i < 2; i++)
   {
     *(tables.second++) = 0x7F;
   }
 
-  v0 = ((u8) i) | 0x700;
-  v1 = ((u8) (-i)) | 0x700;
+  v0 = ((u8) m) | 0x700;
+  v1 = ((u8) (-m)) | 0x700;
   for (j = 0; j < 16; j++)
   {
     tables.first[j] = v0;
