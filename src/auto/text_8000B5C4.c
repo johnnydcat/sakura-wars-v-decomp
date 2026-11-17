@@ -16097,12 +16097,6 @@ extern "C" void fn_80027540(void *arg0, f32 arg1) {
 #pragma pop
 
 #pragma cplusplus on
-extern const f64 lbl_80571038;
-static inline f32 IntToF_27A10(s32 v) {
-    union { u64 u; f64 d; } t;
-    t.u = (u64)(u32)(v ^ 0x80000000) | 0x4330000000000000ULL;
-    return (f32)(t.d - lbl_80571038);
-}
 extern "C" void fn_80027A10(void *arg0,s32 arg1,f32 farg0) {
 void fn_8037ED84(void*,f32,f32,f32,f32,f32,f32,f32,f32,f32);
 void fn_80028380(void*,s32,s32,s32);void fn_80028578(void*,s32,void*,void*,s32,f32);
@@ -45767,25 +45761,20 @@ void fn_8006E780(void *arg0) {
   bx=M2C_FIELD(o,f32*,0xa0); ax=M2C_FIELD(o,f32*,0x9c);
   fn_8039F0F0((f32)s.x,(f32)s.y,str+0x178,ax,bx);
   { s32 ny=s.y+M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0xc);
-  px=(f32)s.x;
-  bx=M2C_FIELD(o,f32*,0xc0);
-  py=(f32)ny;
-  ax=M2C_FIELD(o,f32*,0xbc);
+  px=(f32)s.x; py=(f32)ny;
+  bx=M2C_FIELD(o,f32*,0xc0); ax=M2C_FIELD(o,f32*,0xbc);
   s.y=ny; }
   fn_8039F0F0(px,py,str+0x18c,ax,bx);
   { s32 ny=s.y+M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0xc);
-  px=(f32)s.x;
-  bx=M2C_FIELD(o,f32*,0xb0);
-  py=(f32)ny;
-  ax=M2C_FIELD(o,f32*,0xac);
+  px=(f32)s.x; py=(f32)ny;
+  bx=M2C_FIELD(o,f32*,0xb0); ax=M2C_FIELD(o,f32*,0xac);
   s.y=ny; }
   fn_8039F0F0(px,py,str+0x1a0,ax,bx);
-  { s32 ny=s.y+M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0xc);
-  px=(f32)s.x;
+  { s32 ny=s.y+M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0xc); s32 n;
+  px=(f32)s.x; py=(f32)ny;
   s.y=ny;
-  py=(f32)ny;
-  }
-  fn_8039F0F0(px,py,str+0x1b4,M2C_FIELD(o,s32*,0xd4));
+  n=M2C_FIELD(o,s32*,0xd4);
+  fn_8039F0F0(px,py,str+0x1b4,n); }
   f5=M2C_FIELD(o,f32*,0xac);
   f6=M2C_FIELD(o,f32*,0xb0);
   f0=lbl_80571828;
