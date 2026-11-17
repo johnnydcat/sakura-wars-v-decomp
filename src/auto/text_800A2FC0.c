@@ -4568,12 +4568,6 @@ void *fn_800AA090(void *arg0, s32 arg1) {
 #pragma dont_inline off
 #pragma dont_inline off
 #pragma dont_inline off
-typedef struct {
-    f32 f00, f04, f08, f0c;
-    u32 w10, w14, w18, w1c;
-    f32 f20, f24, f28, f2c;
-    u32 w30, w34;
-} AD508Copy;
 #pragma push
 #pragma scheduling 750
 s32 fn_800AA110(void *arg0, void *arg1) {
