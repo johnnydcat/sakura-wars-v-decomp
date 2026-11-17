@@ -4891,8 +4891,11 @@ u16 *fn_8021E4D8(u16*,u32,s32);
 u32 fn_802183B0(u16*,s8*,u32);
 s32 fn_80218330(u16*,u8*,s32);
 extern const char lbl_803CA3C0[];
-#pragma global_optimizer on
-s32 fn_8021FC9C(void *output_fn, void *output_arg, void *format, void *arg, s32 check) {
+#pragma push
+#pragma dont_inline off
+#pragma inline all
+#pragma inline_max_size 10000
+static inline s32 WPrintBodyFC9C(void *output_fn, void *output_arg, void *format, void *arg, s32 check) {
     extern const u16 lbl_8040C088[];
     extern const char lbl_803CA3C0[];
     u16 pad = ' ';
@@ -5133,6 +5136,259 @@ case 'c': {u16_ptr=buffer;if(format_spec.argument_options==5){buffer[0]=*(s32*)_
             while (num_u16s < format_spec.field_width) {
                 u16 left_pad = ' ';
                 if (((s32 (*)(void *, const u16 *, u32)) output_fn)(output_arg, &left_pad, 1) == 0) {
+                    return -1;
+                }
+                num_u16s++;
+            }
+        }
+        total += num_u16s;
+    }
+    return total;
+}
+
+#pragma pop
+#pragma global_optimizer on
+s32 fn_8021FC9C(s32 (*output_fn)(void *, const u16 *, u32), void *output_arg, void *format, void *arg, s32 check) {
+    extern const u16 lbl_8040C088[];
+    extern const char lbl_803CA3C0[];
+    u16 pad = ' ';
+    wprint_format format_spec;
+    s32 value;
+    s64 llvalue;
+    u16 buffer[0x200];
+    u16 *buffer_end = &buffer[0x1FF];
+    u16 *u16_ptr;
+    s32 length;
+    s32 num_u16s;
+    const u16 *wide_lits = lbl_8040C088;
+    s32 total = 0;
+    u16 *format_ptr = (u16 *) format;
+    u16 *percent;
+    void *__va_arg(va_list, s32);
+    const u16 *fn_8021E500(const u16 *, va_list *, wprint_format *);
+    u16 *fn_802207D0(u16 *, u32);
+    s32 fn_80220720(const u16 *);
+    void *memchr(const void *, s32, u32);
+u32 strlen(s8 *);
+    u32 wcstombs(u8 *, u16 *, u32);
+    void __msl_runtime_constraint_violation_s();
+    u16 *fn_8021EA90(s32, u16 *, wprint_format);
+    u16 *fn_8021ECD4(s64, u16 *, wprint_format *);
+    u16 *fn_8021F50C(u16 *, wprint_format *, f64);
+    u16 *fn_8021EF90(u16 *, wprint_format *, f64);
+
+    while (*format_ptr != 0) {
+        percent = fn_802207D0(format_ptr, '%');
+        if (percent == 0) {
+            length = fn_80220720(format_ptr);
+            total += length;
+            if (length != 0 && output_fn(output_arg, format_ptr, length) == 0) {
+                return -1;
+            }
+            break;
+        }
+        length = percent - format_ptr;
+        total += length;
+        if (length != 0 && output_fn(output_arg, format_ptr, length) == 0) {
+            return -1;
+        }
+        format_ptr = (u16 *) fn_8021E500(percent, (va_list *) arg, &format_spec);
+        switch (format_spec.conversion_char) {
+        case 'd':
+        case 'i':
+            if (format_spec.argument_options == 3) {
+                value = *(long *) __va_arg(arg, 1);
+            } else if (format_spec.argument_options == 4) {
+                llvalue = *(s64 *) __va_arg(arg, 2);
+            } else if (format_spec.argument_options == 6) {
+                llvalue = *(s64 *) __va_arg(arg, 2);
+            } else if (format_spec.argument_options == 7) {
+                value = *(unsigned long *) __va_arg(arg, 1);
+            } else if (format_spec.argument_options == 8) {
+                value = *(long *) __va_arg(arg, 1);
+            } else {
+                value = *(int *) __va_arg(arg, 1);
+            }
+            if (format_spec.argument_options == 2) {
+                value = (s16) value;
+            }
+            if (format_spec.argument_options == 4 || format_spec.argument_options == 6) {
+                wprint_format temp;
+                temp = format_spec;
+                if ((u16_ptr = fn_8021ECD4(llvalue, &buffer[0x200], &temp)) == 0) goto fail;
+            } else {
+                wprint_format temp;
+                temp = format_spec;
+                if ((u16_ptr = fn_8021EA90(value, &buffer[0x200], temp)) == 0) goto fail;
+            }
+            length = buffer_end - u16_ptr;
+            break;
+        case 'u':
+        case 'o':
+        case 'x':
+        case 'X':
+            if (format_spec.argument_options == 3) {
+                value = *(unsigned long *) __va_arg(arg, 1);
+            } else if (format_spec.argument_options == 4) {
+                llvalue = *(u64 *) __va_arg(arg, 2);
+            } else if (format_spec.argument_options == 6) {
+                llvalue = *(u64 *) __va_arg(arg, 2);
+            } else if (format_spec.argument_options == 7) {
+                value = *(unsigned long *) __va_arg(arg, 1);
+            } else if (format_spec.argument_options == 8) {
+                value = *(int *) __va_arg(arg, 1);
+            } else {
+                value = *(unsigned int *) __va_arg(arg, 1);
+            }
+            if (format_spec.argument_options == 2) {
+                value = (u16) value;
+            }
+            if (format_spec.argument_options == 4 || format_spec.argument_options == 6) {
+                wprint_format temp;
+                temp = format_spec;
+                if ((u16_ptr = fn_8021ECD4(llvalue, &buffer[0x200], &temp)) == 0) goto fail;
+            } else {
+                wprint_format temp;
+                temp = format_spec;
+                if ((u16_ptr = fn_8021EA90(value, &buffer[0x200], temp)) == 0) goto fail;
+            }
+            length = buffer_end - u16_ptr;
+            break;
+        case 'f':
+        case 'F':
+        case 'e':
+        case 'E':
+        case 'g':
+        case 'G': {
+            f64 dvalue;
+            if (format_spec.argument_options == 9) {
+                dvalue = *(long double *) __va_arg(arg, 3);
+            } else {
+                dvalue = *(f64 *) __va_arg(arg, 3);
+            }
+            { wprint_format temp=format_spec; if ((u16_ptr = fn_8021F50C(&buffer[0x200],&temp,dvalue)) == 0) goto fail; }
+            length = buffer_end - u16_ptr;
+            break;
+        }
+        case 'a':
+        case 'A': {
+            f64 dvalue;
+            if (format_spec.argument_options == 9) {
+                dvalue = *(long double *) __va_arg(arg, 3);
+            } else {
+                dvalue = *(f64 *) __va_arg(arg, 3);
+            }
+            { wprint_format temp=format_spec; if ((u16_ptr = fn_8021EF90(&buffer[0x200], &temp, dvalue)) == 0) goto fail; }
+            length = buffer_end - u16_ptr;
+            break;
+        }
+        case 's': {
+if(format_spec.argument_options==5) {
+u16_ptr=*(u16**)__va_arg(arg,1);
+if(check && !u16_ptr){__msl_runtime_constraint_violation_s(0,0,-1);return -1;}
+if(!u16_ptr)u16_ptr=(u16*)(wide_lits+0x36);
+if(format_spec.alternate_form){length=(u8)*u16_ptr++;if(format_spec.precision_specified&&length>format_spec.precision)length=format_spec.precision;}
+else if(format_spec.precision_specified){u16 *found;length=format_spec.precision;found=fn_8021E4D8(u16_ptr,0,length);if(found)length=found-u16_ptr;}
+else length=fn_80220720(u16_ptr);
+} else {
+char *str=*(char**)__va_arg(arg,1);s32 len;
+if(check&&!str){__msl_runtime_constraint_violation_s(0,0,-1);return -1;}
+if(!str)str=(char*)lbl_803CA3C0;
+if(format_spec.alternate_form){len=(u8)*u16_ptr;if(format_spec.precision_specified&&len>format_spec.precision)len=format_spec.precision;}
+else if(format_spec.precision_specified){char *found;len=format_spec.precision;found=memchr(str,0,len);if(found)len=found-str;}
+else len=strlen((s8*)str);
+if((length=fn_802183B0(buffer,(s8*)str,len))<0)goto fail;u16_ptr=buffer;
+}break;}
+        case 'n': {
+            s32 *ptr;
+            if (check) {
+                __msl_runtime_constraint_violation_s(0, 0, -1);
+                return -1;
+            }
+            ptr = *(s32 **) __va_arg(arg, 1);
+            switch (format_spec.argument_options) {
+            case 0:
+                *ptr = total;
+                break;
+            case 2:
+                *(s16 *) ptr = (s16) total;
+                break;
+            case 3:
+                *ptr = total;
+                break;
+            case 6:
+                *(s64 *) ptr = total;
+                break;
+            case 7:
+                *ptr = total;
+                break;
+            case 8:
+                *ptr = total;
+                break;
+            case 4:
+                *(s64 *) ptr = total;
+                break;
+            default:
+                break;
+            }
+            continue;
+        }
+case 'c': {u16_ptr=buffer;if(format_spec.argument_options==5){buffer[0]=*(s32*)__va_arg(arg,1);length=1;}else{char c=*(s32*)__va_arg(arg,1);length=fn_80218330(buffer,(u8*)&c,1);}break;}
+        case '%': {
+            u16_ptr = buffer;
+            *u16_ptr = '%';
+            length = 1;
+            break;
+        }
+        default:
+        fail:
+            length = fn_80220720(percent);
+            total += length;
+            if (length != 0 && output_fn(output_arg, percent, length) == 0) {
+                return -1;
+            }
+            return total;
+        }
+
+        num_u16s = length;
+        if (format_spec.justification_options != 0) {
+            if (format_spec.justification_options == 2) {
+                pad = '0';
+            } else {
+                pad = ' ';
+            }
+            if ((*u16_ptr == '+' || *u16_ptr == '-' || *u16_ptr == ' ') && pad == '0') {
+                if (output_fn(output_arg, u16_ptr, 1) == 0) {
+                    return -1;
+                }
+                u16_ptr++;
+                length--;
+            }
+            if (format_spec.justification_options == 2 &&
+                (format_spec.conversion_char == 'a' || format_spec.conversion_char == 'A')) {
+                if (length < 2) {
+                    return -1;
+                }
+                if (output_fn(output_arg, u16_ptr, 2) == 0) {
+                    return -1;
+                }
+                length -= 2;
+                u16_ptr += 2;
+            }
+            while (num_u16s < format_spec.field_width) {
+                if (output_fn(output_arg, &pad, 1) == 0) {
+                    return -1;
+                }
+                num_u16s++;
+            }
+        }
+        if (length != 0 && output_fn(output_arg, u16_ptr, length) == 0) {
+            return -1;
+        }
+        if (format_spec.justification_options == 0) {
+            while (num_u16s < format_spec.field_width) {
+                u16 left_pad = ' ';
+                if (output_fn(output_arg, &left_pad, 1) == 0) {
                     return -1;
                 }
                 num_u16s++;
