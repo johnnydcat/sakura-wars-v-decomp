@@ -3395,6 +3395,7 @@ extern "C" void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
         M2C_FIELD(arg0, s32 *, 0x100 + i * 4) = arg1;
     }
 }
+#pragma opt_common_subs reset
 #pragma cplusplus reset
 #pragma opt_common_subs reset
 #pragma opt_common_subs reset
