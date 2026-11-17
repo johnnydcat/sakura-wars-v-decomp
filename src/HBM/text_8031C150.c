@@ -230,14 +230,14 @@ static inline s32 FindHBMEntryP(const s32 *tbl, s32 id, s32 type) {
     }
           return -1;
   }
-  static inline BOOL HBMSoundBtnIdle(s32 a0, s32 state, s32 a, s32 b, s32 c, s32 d) {
-      if (state != 2
-          || M2C_FIELD(M2C_FIELD((u8 *)a0 + a * 4, void **, 0x2F0), s32 *, 0x14) == 1
-          || M2C_FIELD(M2C_FIELD((u8 *)a0 + b * 4, void **, 0x2F0), s32 *, 0x14) == 1
-          || M2C_FIELD(M2C_FIELD((u8 *)a0 + c * 4, void **, 0x2F0), s32 *, 0x14) == 1
-          || M2C_FIELD(M2C_FIELD((u8 *)a0 + d * 4, void **, 0x2F0), s32 *, 0x14) == 1) return 0;
-      return 1;
-  }
+      static inline BOOL HBMSoundBtnIdle(void *a0, s32 state, s32 d, s32 c, s32 b, s32 a) {
+        if (state != 2
+            || M2C_FIELD(M2C_FIELD((u8 *)a0 + a * 4, void **, 0x2F0), s32 *, 0x14) == 1
+            || M2C_FIELD(M2C_FIELD((u8 *)a0 + b * 4, void **, 0x2F0), s32 *, 0x14) == 1
+            || M2C_FIELD(M2C_FIELD((u8 *)a0 + c * 4, void **, 0x2F0), s32 *, 0x14) == 1
+            || M2C_FIELD(M2C_FIELD((u8 *)a0 + d * 4, void **, 0x2F0), s32 *, 0x14) == 1) return 0;
+        return 1;
+    }
               static inline s32 FindHBMEntryQ(const s32 *tbl, s32 id, s32 type) {
       s32 k;
       for (k = 0; k < 74; tbl += 2, k++) {
@@ -2608,7 +2608,7 @@ void fn_8031F890(void *arg0, void *arg1) {
 
     c334 = 5.0f;
     c31c = 0.5f;
-    c33c = 360.0f / 256.0f;
+    c33c = 1.40625f;
     c2e0 = 0.0f;
     c338 = 15.0f;
 
@@ -4033,8 +4033,9 @@ extern "C" void fn_80324700(void *arg0,s32 arg1,void *arg2) {
             for(j=0;j<group[4];tracks++,j++) {
                 track=group+*tracks;
                 f32 value=fn_80324140(track+M2C_FIELD(track,u32*,8),M2C_FIELD(track,u16*,4),frame);
-                value+=bias;
-                ((HBMAnimatedPane*)arg2)->SetColorElement(track[1],__OSf32tou8(value));
+                u8 color=__OSf32tou8(value+bias);
+                u8 idx=track[1];
+                ((HBMAnimatedPane*)arg2)->SetColorElement(idx,color);
             }
             break; }
         }
