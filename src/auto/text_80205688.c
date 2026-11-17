@@ -93,7 +93,7 @@ s32 fn_802057B0(void *arg0) {
     extern const f32 lbl_8057490C, lbl_80574910;
     s32 len;
     char *str;
-    s32 z;
+    register s32 z;
 
     M2C_FIELD(arg0, f32 *, 0x94) = lbl_8057490C;
     M2C_FIELD(arg0, f32 *, 0x98) = lbl_80574910;
@@ -141,19 +141,18 @@ s32 fn_802057B0(void *arg0) {
     }
     M2C_FIELD(arg0, f32 *, 0xC4) = lbl_8057490C;
     M2C_FIELD(arg0, s32 *, 0xC8) = -1;
-    z = 0;
-    M2C_FIELD(arg0, s32 *, 0xC0) = z;
-    M2C_FIELD(arg0, s32 *, 0xD4) = z;
-    M2C_FIELD(arg0, s32 *, 0xD8) = z;
-    M2C_FIELD(arg0, s32 *, 0xDC) = z;
-    M2C_FIELD(arg0, s32 *, 0xE0) = z;
-    M2C_FIELD(arg0, s32 *, 0xE4) = z;
-    M2C_FIELD(arg0, s32 *, 0xE8) = z;
-    M2C_FIELD(arg0, s32 *, 0xEC) = z;
+    M2C_FIELD(arg0, s32 *, 0xC0) = 0;
+    M2C_FIELD(arg0, s32 *, 0xD4) = 0;
+    M2C_FIELD(arg0, s32 *, 0xD8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xDC) = 0;
+    M2C_FIELD(arg0, s32 *, 0xE0) = 0;
+    M2C_FIELD(arg0, s32 *, 0xE4) = 0;
+    M2C_FIELD(arg0, s32 *, 0xE8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xEC) = 0;
     M2C_FIELD(arg0, f32 *, 0xFC) = lbl_8057490C;
     M2C_FIELD(arg0, f32 *, 0xF8) = lbl_8057490C;
-    M2C_FIELD(arg0, s32 *, 0x104) = z;
-    return z;
+    M2C_FIELD(arg0, s32 *, 0x104) = 0;
+    return 0;
 }
 #pragma opt_propagation reset
 #pragma opt_common_subs reset
@@ -1252,10 +1251,10 @@ s32 fn_80208E28(void *arg0,s32 arg1) {
  s32 i;
  void *self;
  s32 active[4];
- const u8 *message;
  s32 count;
  u32 id;
  s32 script;
+ const u8 *message;
  Pair src;
  Word x,t1,t2,t3,t4,t5,t6,t7;
  s32 a,b,c;
