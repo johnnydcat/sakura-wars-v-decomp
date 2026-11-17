@@ -4563,8 +4563,7 @@ EffectStep232D4 step;
 Vec4 directionA,directionB;
 UnkVec4_1045 position;
 struct {s32 v;} special;
-s32 kind,animationKind,action,resource,check;
-s32 variant49;
+s32 animationKind,kind,action,resource,check;
 s32 variant;
 s32 nextVariant;
 u32 i,j;
@@ -4684,10 +4683,10 @@ fn_801B3A84(M2C_FIELD(self,s32*,0x4c),0x272e);
 if(special.v){fn_80124424((s32)self,&directionB);M2C_FIELD(M2C_FIELD(self,void**,0x4c),s32*,0xf0)=fn_8039E0C4(-M2C_FIELD(&directionB,f32*,0),-M2C_FIELD(&directionB,f32*,8));}
 owner=M2C_FIELD(self,void**,0x4c);M2C_FIELD(owner,u32*,0xa4)|=0x2000000;M2C_FIELD(owner,u32*,0xb0)|=0x40;
 n.v=M2C_FIELD(lbl_8056FFBC,u32*,0xbb0);actors.p=(void**)(lbl_8056FFBC+0xbb4);total=M2C_FIELD(self,u32*,0x60)+1;
-slot.p=(u8*)self;variant49=1;
-for(j=0;j<total;variant49+=2,slot.p+=4,j++){
+slot.p=(u8*)self;variant=1;
+for(j=0;j<total;variant+=2,slot.p+=4,j++){
 actorIndex=(j%n.v)*4;actor=M2C_FIELD(actors.p,void**,actorIndex);
-step.animation=GetActorAnimationA9B8(M2C_FIELD(self,void**,0x4c),animationKind,(u8)variant49);
+step.animation=GetActorAnimationA9B8(M2C_FIELD(self,void**,0x4c),animationKind,(u8)variant);
 step.effect=GetActorEffectId17888(M2C_FIELD(self,void**,0x4c),kind,6);
 if(special.v)value=lbl_80572A04;else value=lbl_80572A14;step.time=value;
 step.rate=lbl_80572A04;step.mode=1;step.scale=lbl_80572A18;step.flags=0;
@@ -5391,6 +5390,12 @@ void fn_801255A0(void *arg0) {
     M2C_FIELD(temp_r3, s32 *, 0xAC) = (s32) (M2C_FIELD(temp_r3, s32 *, 0xAC) & 0xFFFFFBFF);
 }
 
+static inline void ActorSetTail801255DC(void *arg0, void *actor) {
+    M2C_FIELD(actor, s32 *, 0xF0) = M2C_FIELD(arg0, s32 *, 0x68);
+    M2C_FIELD(actor, u32 *, 0xA4) |= 0x2000000;
+    M2C_FIELD(actor, u32 *, 0xB0) |= 0x40;
+}
+
 #pragma global_optimizer off
 #pragma dont_inline off
 #pragma cplusplus on
@@ -5423,9 +5428,13 @@ extern "C" void fn_801255DC(void *arg0) {
  if(fn_801887C4(actor)==0 || M2C_FIELD(arg0,s32 *,0x70)) {
  fn_801B41DC((s32)M2C_FIELD(arg0,void **,0x4C),10);
  fn_801B4214((s32)M2C_FIELD(arg0,void **,0x4C),0x283C);
- ActorVt_v45(M2C_FIELD(arg0,void **,0x4C),3);
  actor=M2C_FIELD(arg0,void **,0x4C);
- ActorApply255DC(actor,arg0);
+ ((ActorVt *) actor)->v45(3);
+ M2C_FIELD(arg0,s32 *,0x6C)=1;
+ actor=M2C_FIELD(arg0,void **,0x4C);
+ M2C_FIELD(actor,s32 *,0xF0)=M2C_FIELD(arg0,s32 *,0x68);
+ M2C_FIELD(actor,u32 *,0xA4)|=0x2000000;
+ M2C_FIELD(actor,u32 *,0xB0)|=0x40;
  } else {
  actor=M2C_FIELD(arg0,void **,0x4C);
  M2C_FIELD(arg0,s32 *,0x68)=M2C_FIELD(actor,s32 *,0xF0);
@@ -5723,8 +5732,8 @@ extern "C" void fn_80126108(void *arg0, s32 arg1) {
     void *p;
 
     s32 eff;
-    struct{s32 v;} animId;
     struct{s32 v;} resId;
+    struct{s32 v;} animId;
     s32 alt;
 
 #define OWN M2C_FIELD(arg0, void **, 0x4C)
@@ -5867,7 +5876,7 @@ desc[0].animation=GetActorAnimationA9B8(OWN,animId.v,9);desc[0].effect=GetActorE
         owner=OWN;M2C_FIELD(owner,u32*,0xA4)|=0x02000000;M2C_FIELD(owner,u32*,0xB0)|=0x40;
         n=M2C_FIELD(arg0,s32*,0x60)+1;pick=fn_8039E1C8(n);
         count.v=M2C_FIELD(lbl_8056FFBC,u32*,0xBB0);list.v=(void**)(lbl_8056FFBC+0xBB4);
-        for(i=0,k=1,slot=(u8*)arg0;i<n;k+=2,i++,slot+=4){
+        for(i=0,k=1,slot=(u8*)arg0;i<n;k+=2,slot+=4,i++){
             desc2.animation=GetActorAnimationA9B8(OWN,animId.v,k);
             if(alt)desc2.effect=GetActorEffectId17888(OWN,resId.v,6);else desc2.effect=GetActorEffectId17888(OWN,resId.v,5);
             desc2.time=i==pick?lbl_80572A90:fn_8039E128(lbl_80572AA4);desc2.rate=lbl_80572A90;desc2.mode=1;desc2.scale=lbl_80572AD0;desc2.flags=0;
