@@ -8897,6 +8897,17 @@ static inline void ClearHookCounts80245CF0(s32 *counts) {
 }
 #pragma push
 #pragma global_optimizer off
+#pragma peephole off
+#pragma opt_propagation off
+#pragma opt_strength_reduction off
+#pragma opt_propagation on
+#pragma peephole 4
+#pragma peephole 2
+#pragma peephole 1
+#pragma opt_common_subs off
+#pragma peephole 12
+#pragma peephole 3
+#pragma peephole 16
 void fn_80245CF0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     HookState *state = &lbl_80460E38;
