@@ -50,8 +50,9 @@ void fn_80070C78(void) {
  d[6].v = *def;
  e[0].v = lbl_803E7EF8;
  e[1].v = lbl_803E7F04;
- e[2].v = *def;
+   e[2].v = *def;
 }
+#pragma use_lmw_stmw reset
 
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B3090)(void) = fn_80070C78;
