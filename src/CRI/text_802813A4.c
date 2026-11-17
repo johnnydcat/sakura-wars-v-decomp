@@ -7043,9 +7043,9 @@ arg3->b=arg1->b;
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-static inline s32 CriAvgWindow1A4(s32 *values, s32 count) {
-    s32 i, sum = 0;
-    for (i = 0; i < count; i++) sum += values[i];
+static inline s32 CriAvgWindow1A4(void *w) {
+    s32 i, sum = 0, count = M2C_FIELD(w, s32*, 0x10);
+    for (i = 0; i < count; i++) sum += ((s32*)w)[6+i];
     return sum / count;
 }
 #pragma pop
