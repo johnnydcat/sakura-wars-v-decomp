@@ -219,12 +219,6 @@ static inline Vec4f_ED64 ActorPositionFC6F0(void *obj) {
  return pos;
 }
 extern const Vec4f_ED64 lbl_803BD4D0;
-static inline void CopyVecWordsFC6F0(u32 *dst, const u32 *src) {
-    dst[0] = src[0];
-    dst[1] = src[1];
-    dst[2] = src[2];
-    dst[3] = src[3];
-}
 extern f32 lbl_80572988, lbl_8057298C;
 
 extern s32 lbl_8056FF6C;
@@ -16008,8 +16002,8 @@ void fn_80108E04(void *arg0) {
     void *r27;
     void *p;
     void *o;
-    s32 res;
-    s32 res2; s32 animation;
+    u32 res;
+    s32 res2; u32 animation;
     void *eff;
     void *eff3;
     void *effect2;
