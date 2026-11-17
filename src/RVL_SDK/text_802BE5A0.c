@@ -5825,3 +5825,4 @@ s32 fn_802C7040(void *arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(s32, s32)
 }
 #pragma global_optimizer reset
 #pragma dont_inline off
+f32 lbl_804AA400[4], lbl_804AA410[4], lbl_804AA420[4], lbl_804AA430[4], lbl_804AA440[4];
