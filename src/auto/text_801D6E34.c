@@ -1431,3 +1431,8 @@ if(str && *str) { value = StrCat_801D98C0(arg0,value,str,strlen(str)); *arg0=val
 void fn_801D9B7C(void) {
 
 }
+
+const s32 lbl_803C5170[22] = {
+    0x3F800000, 0x3F800000, 0x3F800000, 0x3F800000, 0x3FC00000, 0x3FC00000, 0x40000000,
+    7, 6, 5, 1, 4, 3, 0x1F, 0x1E, 0x1D, 10, 9, 8, 0x1C, 0x1B, 0x1A
+};
