@@ -5602,8 +5602,8 @@ void fn_8012C130(s32 arg0) {
 #pragma inline_max_size 1000
 static inline int RefDiffFF10(u32 ref) {
  extern u32 lbl_8056FF10;
- u32 old = lbl_8056FF10;
- return old != ref;
+ u32 v = ref;
+ return lbl_8056FF10 != v;
 }
 #pragma pop
 
