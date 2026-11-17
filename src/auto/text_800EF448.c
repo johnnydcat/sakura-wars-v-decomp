@@ -18709,7 +18709,6 @@ extern "C" s32 fn_8010E278(s32 self, void *arg1, s32 arg2) {
     return self;
 }
 #pragma opt_common_subs reset
-#pragma opt_lifetimes reset
 #pragma scheduling reset
 #pragma cplusplus reset
 s32 fn_8010EAA8(void *arg0, s32 arg1) {
