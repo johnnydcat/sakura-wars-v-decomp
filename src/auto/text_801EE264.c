@@ -36,6 +36,18 @@ static inline void CopyWords4_801F4A54(u32 *out, const u32 *in) {
 #pragma pop
 
 typedef struct RouteNode7ADC { f32 x,z,radius; s32 unkC; s32 links[6]; } RouteNode7ADC;
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void RoutePoint7ADC(f32 *point, f32 x, f32 z) {
+    *(u32 *)&point[0] = 0;
+    *(u32 *)&point[2] = 0;
+    *(u32 *)&point[1] = 0;
+    *(u32 *)&point[3] = 0;
+    point[0] = x;
+    point[2] = z;
+}
+#pragma pop
 
 
 
@@ -2727,9 +2739,10 @@ extern MoveVector3848 lbl_803C7618;
     f32 sp28[4];
     MoveVector3848 sp18;
     MoveVector3848 sp8;
+    f32 temp_f0;
     f32 temp_f0_2;
     f32 temp_f0_3;
-    s32 temp_r0;
+    s32 temp_r0_2;
     s32 temp_r0_3;
     u8 *var_r24;
     u8 *var_r23;
@@ -2737,6 +2750,7 @@ extern MoveVector3848 lbl_803C7618;
     u8 *var_r21;
     u8 *var_r20;
     s32 var_r19;
+    s32 var_r4;
 
     var_r23 = (u8 *)arg0 + 0x1F4;
     var_r24 = arg0;
@@ -2745,10 +2759,38 @@ extern MoveVector3848 lbl_803C7618;
     sp8 = lbl_803C7618;
     var_r20 = (u8 *)arg0 + 0x204;
     for (var_r19 = 0; var_r19 < 2; var_r19++) {
-        temp_r0 = M2C_FIELD(var_r24, s32 *, 0x248) - 1;
-        M2C_FIELD(var_r24, s32 *, 0x248) = temp_r0;
-        if (temp_r0 < 0) {
-            Retarget3848(var_r24, var_r23);
+        if (--M2C_FIELD(var_r24, s32 *, 0x248) < 0) {
+            temp_r0_2 = fn_80381544((f32)(u32)fn_8039E1C8(0x5A)) - 45;
+            M2C_FIELD(var_r24,s32*,0x234) += (s32)(temp_r0_2 << 16) / 360;
+            temp_r0_2 = M2C_FIELD(var_r24,s32*,0x234);
+            var_r4 = (u16) temp_r0_2 | 0xFFFF0000;
+            if (temp_r0_2 >= 0) {
+                var_r4 = (u16) temp_r0_2;
+            }
+            if ((s32) var_r4 >= 0x8000) {
+                var_r4 += 0xFFFF0001;
+            } else if ((s32) var_r4 < -0x8000) {
+                var_r4 += 0xFFFF;
+            }
+            M2C_FIELD(var_r24, s32 *, 0x234) = (s32) var_r4;
+            fn_801F1088(var_r23, var_r4 - 0x4000);
+            M2C_FIELD(var_r24, f32 *, 0x1F8) = lbl_805743DC;
+            fn_803A1100((f32*)var_r23, (f32*)var_r23);
+            ((M2C_UNK (*)(void *,void *,f32))fn_803A12B0)(var_r23, var_r23, lbl_80574460);
+            M2C_FIELD(var_r24, s32 *, 0x244) = (s32) M2C_FIELD(var_r24, s32 *, 0x240);
+            temp_f0 = (f32)(u32)fn_8039E1C8(0x64);
+            if (temp_f0 < lbl_80574438) {
+                M2C_FIELD(var_r24, s32 *, 0x240) = 0;
+            } else if (temp_f0 < lbl_80574464) {
+                M2C_FIELD(var_r24, s32 *, 0x240) = 1;
+            } else {
+                M2C_FIELD(var_r24, s32 *, 0x240) = 2;
+            }
+            M2C_FIELD(var_r24, f32 *, 0x238) = lbl_805743DC;
+            if (((s32) M2C_FIELD(var_r24, s32 *, 0x244) == 2) && ((s32) M2C_FIELD(var_r24, s32 *, 0x240) == 2)) {
+                M2C_FIELD(var_r24, s32 *, 0x240) = 0;
+            }
+            M2C_FIELD(var_r24, s32 *, 0x248) = (s32) (fn_80381544((f32)(u32)fn_8039E1C8(0x28)) + 0x1E);
         }
         temp_r0_3 = M2C_FIELD(var_r24, s32 *, 0x240);
         if(temp_r0_3 == 0) goto moving;
@@ -4758,6 +4800,7 @@ void fn_801F7AD4(void *arg0, s32 arg1) {
 #pragma push
 #pragma opt_lifetimes off
 void fn_801F7ADC(void *arg0,s32 arg1) {
+#pragma scheduling 750
 s32 fn_801E7ABC(s32); void fn_801F52EC(s32,s32);
 f32 fn_80377728(void*,void*); M2C_UNK fn_803A1010();
 extern const f32 lbl_803C7AF8[];
