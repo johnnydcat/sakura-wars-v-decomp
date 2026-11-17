@@ -1683,7 +1683,7 @@ void fn_8033E9F0(KPadDpd8033E9F0 *kp, s8 valid) {
         vec.x = kp->scale * (kp->center.x - tx);
         vec.y = kp->scale * (kp->center.y - ty);
         sy=kp->accXY.y; sx=kp->accXY.x;
-        pos.x = -sy * vec.x + sx * vec.y;
+        pos.x = sx * vec.y + -sy * vec.x;
         pos.y = -sx * vec.x - sy * vec.y;
     }
     if (kp->dpd_valid == 0) {
@@ -2421,8 +2421,9 @@ void fn_803407C0(void) {
 #pragma global_optimizer on
 #pragma global_optimizer on
 #pragma global_optimizer on
-#pragma opt_common_subs off
+#pragma opt_common_subs on
 void fn_803407D0(s32 arg0, u32 arg1) {
+#pragma global_optimizer off
  s32 interrupts;
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);void OSRegisterVersion(const char *);
@@ -2434,6 +2435,7 @@ extern f32 lbl_8056F81C,lbl_8056F830,lbl_8056F848,lbl_8056F894;
 extern u32 lbl_8056F820,lbl_8056F824,lbl_8056F828,lbl_8056F82C,lbl_80570650,lbl_80570654;
 extern u8 lbl_80570664,lbl_8057067A,lbl_8057067B,lbl_8057067C,lbl_8057067D,lbl_8057067E;extern u16 lbl_80570678;
 extern f32 lbl_80570680,lbl_80570684,lbl_805754A8,lbl_805754B4,lbl_805754BC,lbl_805754F8,lbl_805754FC;extern f64 lbl_805754E0;
+extern u8 lbl_804E8200[];
 
     s32 var_r31;
     s32 err;
@@ -2604,6 +2606,7 @@ extern f32 lbl_80570680,lbl_80570684,lbl_805754A8,lbl_805754B4,lbl_805754BC,lbl_
         lbl_80570664 = 1;
         OSRegisterVersion(lbl_8056F818);
     }
+#pragma global_optimizer on
 }
 #pragma opt_common_subs reset
 #pragma push
