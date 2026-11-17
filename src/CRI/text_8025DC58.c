@@ -5950,6 +5950,13 @@ void fn_8025F81C(void *arg0) {
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
+#pragma push
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
 void fn_8025FE6C(void *arg0) {
 u32 x0,y0,x1,y1,x2,y2,x3,y3;
 u32 *out; u8 *a,*b; s32 stride,i;
@@ -6006,6 +6013,7 @@ a+=stride; b+=stride; out+=2; if(loop.row==7) out+=16;
 } break; }
 }
 }
+#pragma pop
 #pragma pop
 
 #pragma dont_inline off
@@ -6227,8 +6235,8 @@ typedef struct MpvBlkPrm {
 #define NI_STORE_RL() {                                                                                   s32 lv = prm->level * 2 + 1;                                                                         s32 val;                                                                                             val = ((prm->qmat[prm->last] * (lv * prm->qscale)) >> 4) - 1;                                        val |= 1;                                                                                            if (prm->sign) val = -val;                                                                           prm->coef[prm->last] = (val * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last] + 0x400) >> 11;           }
 #define IN_STORE_RL() {                                                                                   s32 lv = prm->level * 2;                                                                         s32 val;                                                                                             val = ((prm->qmat[prm->last] * (lv * prm->qscale)) >> 4) - 1;                                        val |= 1;                                                                                            if (prm->sign) val = -val;                                                                           prm->coef[prm->last] = (val * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last] + 0x400) >> 11;           }
 /* non-intra: the shifted value stays in quant's register, the forced-odd result comes back through tmp */
-#define NI_STORE2(f) { s32 lq; lq = (f) * prm->qscale; quant = (lq * prm->qmat[prm->last]) >> 4; tmp = quant - 1; quant = tmp | 1; prm->coef[prm->last] = (quant * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last] + 0x400) >> 11; }
-#define NI_STORE2N(f) { s32 lq; lq = (f) * prm->qscale; quant = (lq * prm->qmat[prm->last]) >> 4; tmp = quant - 1; quant = tmp | 1; quant = -quant; prm->coef[prm->last] = (quant * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last] + 0x400) >> 11; }
+#define NI_STORE2(f) { s32 lq; lq = (f) * prm->qscale; quant = (lq * prm->qmat[prm->last]) >> 4; tmp = quant - 1; tmp |= 1; prm->coef[prm->last] = (tmp * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last] + 0x400) >> 11; }
+#define NI_STORE2N(f) { s32 lq; lq = (f) * prm->qscale; quant = (lq * prm->qmat[prm->last]) >> 4; tmp = quant - 1; tmp |= 1; tmp = -tmp; prm->coef[prm->last] = (tmp * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last] + 0x400) >> 11; }
 #define NI_COEF_PRM() {                                                                                   scan += prm->run;                                                                                    prm->last = *++scan;                                                                                 NI_STORE_RL();                                                                                   }
 #define IN_COEF_PRM() {                                                                                   scan += prm->run;                                                                                    prm->last = *++scan;                                                                                 IN_STORE_RL();                                                                                   }
 #define IN_COEF_PRM_B() {                                                                                 \
