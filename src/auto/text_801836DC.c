@@ -12604,7 +12604,7 @@ s32 fn_801C2B50(void*);
 #pragma push
 #pragma dont_inline off
 #pragma inline all
-static inline void StoreSlotLow8019C804(u32 value, u32 lo) {
+static inline void StoreSlotLow8019C804(u32 lo, u32 value) {
  extern s32 lbl_8056FF68, lbl_8056FF6C;
  s32 offset;
  if (!lbl_8056FF6C) {
