@@ -4274,7 +4274,6 @@ void fn_802C9010(s32 arg0,u8 *arg1,u8 *arg2){
  u8 *p;
  s32 level;
  u32 word;
- u16 buttons;
  u16 high;
  u32 address;
  u16 low;
@@ -4329,8 +4328,7 @@ void fn_802C9010(s32 arg0,u8 *arg1,u8 *arg2){
  }else fn_802CC980((s32)(strings+0x500));
  q=*(u8**)((u8*)table+index);
  memcpy(arg2,q+((u32)__cntlzw(q[0x8c8])>>5)*0x60+0xa0,0x60);
- buttons=arg1[1]|(arg1[2]<<8);
- M2C_FIELD(arg2,u16*,0)=(buttons&0x9f1f)|(M2C_FIELD(arg2,u16*,0)&0x6000);
+ M2C_FIELD(arg2,u16*,0)=(ReadButtons802C9010(arg1[1],arg1[2])&0x9f1f)|(M2C_FIELD(arg2,u16*,0)&0x6000);
  if(arg2[0x28]!=p[0x8c1]){arg2[0x28]=p[0x8c1];M2C_FIELD(arg2,s8*,0x29)=-4;}
  OSRestoreInterrupts(level);
 }
