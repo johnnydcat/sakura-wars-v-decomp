@@ -1,6 +1,8 @@
 /* Functions from 0x803AF7D8 to 0x803B3068, found by decomp-toolkit. */
 #include "common.h"
 
+const f64 lbl_80575C78 = 4503599627370496.0; /* 0x4330000000000000: unsigned int->double bias */
+
 #pragma function_align 4
 typedef struct { u8 pad[0x40]; u32 upper:16; u32 index:16; u8 pad44[8]; u8 mode; u8 upperFlags:5; u8 flags:3; } GradientRenderState;
 static inline void SetGradientColor(f32 *out, f32 a, f32 r, f32 g, f32 b) { out[3]=a; out[2]=r; out[1]=g; out[0]=b; }
@@ -624,9 +626,24 @@ s32 fn_803B034C(void *arg0) {
 
 #pragma fp_contract off
 #pragma dont_inline on
+#pragma fp_contract off
+#pragma dont_inline on
+#pragma fp_contract off
+#pragma dont_inline on
+#pragma fp_contract off
+#pragma dont_inline on
+#pragma fp_contract off
+#pragma dont_inline on
+#pragma fp_contract off
+#pragma dont_inline on
+#pragma fp_contract off
+#pragma dont_inline on
+#pragma fp_contract off
+#pragma dont_inline on
 #pragma push
 #pragma global_optimizer off
 #pragma opt_strength_reduction off
+#pragma peephole on
 void fn_803B0354(void *arg0) {
     extern void *lbl_805709A0;
     extern const f32 lbl_80575C60;
@@ -661,7 +678,9 @@ void fn_803B0354(void *arg0) {
     f32 d0[4];
     union {s32 word[4];f32 value[4];} vec;
     struct {u32 value;} x1, x0, x3, x2;
-    u32 flags;
+    f32 component0, component1, component2, component3;
+    f32 a,c,b,d;
+    u32 flags, color0, color1, color2, color3;
     f32 v, w, h, u;
     void *saved;
     void *cur;
@@ -674,10 +693,14 @@ void fn_803B0354(void *arg0) {
     if (!(flags & 0x40000000) && (flags & 0x20000000)) {
         x0.value = M2C_FIELD(arg0, u32 *, 0x28);
         x1.value = M2C_FIELD(arg0, u32 *, 0x2C);
-        c0[3] = lbl_80575C6C * (f32)(x0.value >> 24);
-        c0[2] = lbl_80575C6C * (f32)((x0.value >> 16) & 0xFF);
-        c0[1] = lbl_80575C6C * (f32)((x0.value >> 8) & 0xFF);
-        c0[0] = lbl_80575C6C * (f32)(x0.value & 0xFF);
+        a = (f32)(x0.value >> 24);
+        b = (f32)((x0.value >> 16) & 0xFF);
+        c = (f32)((x0.value >> 8) & 0xFF);
+        d = (f32)(x0.value & 0xFF);
+        c0[2]=lbl_80575C6C*b;
+        c0[3]=lbl_80575C6C*a;
+        c0[0]=lbl_80575C6C*d;
+        c0[1]=lbl_80575C6C*c;
         c1[3] = lbl_80575C6C * (f32)(x1.value >> 24);
         c1[2] = lbl_80575C6C * (f32)((x1.value >> 16) & 0xFF);
         c1[1] = lbl_80575C6C * (f32)((x1.value >> 8) & 0xFF);
@@ -690,10 +713,14 @@ void fn_803B0354(void *arg0) {
         w = M2C_FIELD(arg0, f32 *, 0x10);
         h = M2C_FIELD(arg0, f32 *, 0x14);
         x3.value = M2C_FIELD(arg0, u32 *, 0x34);
-        d1[2] = lbl_80575C6C * (f32)((x3.value >> 16) & 0xFF);
-        d1[3] = lbl_80575C6C * (f32)(x3.value >> 24);
-        d1[0] = lbl_80575C6C * (f32)(x3.value & 0xFF);
-        d1[1] = lbl_80575C6C * (f32)((x3.value >> 8) & 0xFF);
+        component2 = (f32)((x3.value >> 16) & 0xFF);
+        component3 = (f32)(x3.value >> 24);
+        component0 = (f32)(x3.value & 0xFF);
+        component1 = (f32)((x3.value >> 8) & 0xFF);
+        d1[2] = lbl_80575C6C * component2;
+        d1[3] = lbl_80575C6C * component3;
+        d1[0] = lbl_80575C6C * component0;
+        d1[1] = lbl_80575C6C * component1;
         d0[0] -= c0[0];
         d0[1] -= c0[1];
         d0[2] -= c0[2];
@@ -711,31 +738,35 @@ void fn_803B0354(void *arg0) {
         s1[2] = c1[2] + d1[2];
         s1[3] = c1[3] + d1[3];
         v = M2C_FIELD(arg0, f32 *, 0xC);
-        verts[0].color = ((u8)(s32)(lbl_80575C70 * c0[0]) & 0xFF) | (((u8)(s32)(lbl_80575C70 * c0[1]) & 0xFF) << 8) | (((u8)(s32)(lbl_80575C70 * c0[3]) << 24) | (((u8)(s32)(lbl_80575C70 * c0[2]) & 0xFF) << 16));
+        color0 = ((u8)(s32)(lbl_80575C70 * c0[0]) & 0xFF) | (((u8)(s32)(lbl_80575C70 * c0[1]) & 0xFF) << 8) | (((u8)(s32)(lbl_80575C70 * c0[3]) << 24) | (((u8)(s32)(lbl_80575C70 * c0[2]) & 0xFF) << 16));
         verts[0].x = lbl_80575C60;
         verts[0].y = h;
         verts[0].z = lbl_80575C60;
         verts[0].u = lbl_80575C60;
         verts[0].v = v;
-        verts[1].color = ((u8)(s32)(lbl_80575C70 * c1[0]) & 0xFF) | (((u8)(s32)(lbl_80575C70 * c1[1]) & 0xFF) << 8) | (((u8)(s32)(lbl_80575C70 * c1[3]) << 24) | (((u8)(s32)(lbl_80575C70 * c1[2]) & 0xFF) << 16));
+        verts[0].color = color0;
+        color1 = ((u8)(s32)(lbl_80575C70 * c1[0]) & 0xFF) | (((u8)(s32)(lbl_80575C70 * c1[1]) & 0xFF) << 8) | (((u8)(s32)(lbl_80575C70 * c1[3]) << 24) | (((u8)(s32)(lbl_80575C70 * c1[2]) & 0xFF) << 16));
         verts[1].x = lbl_80575C60;
         verts[1].y = lbl_80575C60;
         verts[1].z = lbl_80575C60;
         verts[1].u = lbl_80575C60;
         verts[1].v = lbl_80575C60;
+        verts[1].color = color1;
         u = M2C_FIELD(arg0, f32 *, 0x8);
-        verts[2].color = ((u8)(s32)(lbl_80575C70 * s0[0]) & 0xFF) | (((u8)(s32)(lbl_80575C70 * s0[1]) & 0xFF) << 8) | (((u8)(s32)(lbl_80575C70 * s0[3]) << 24) | (((u8)(s32)(lbl_80575C70 * s0[2]) & 0xFF) << 16));
+        color2 = ((u8)(s32)(lbl_80575C70 * s0[0]) & 0xFF) | (((u8)(s32)(lbl_80575C70 * s0[1]) & 0xFF) << 8) | (((u8)(s32)(lbl_80575C70 * s0[3]) << 24) | (((u8)(s32)(lbl_80575C70 * s0[2]) & 0xFF) << 16));
         verts[2].x = w;
         verts[2].y = h;
         verts[2].z = lbl_80575C60;
         verts[2].u = u;
         verts[2].v = v;
-        verts[3].color = ((u8)(s32)(lbl_80575C70 * s1[0]) & 0xFF) | (((u8)(s32)(lbl_80575C70 * s1[1]) & 0xFF) << 8) | (((u8)(s32)(lbl_80575C70 * s1[3]) << 24) | (((u8)(s32)(lbl_80575C70 * s1[2]) & 0xFF) << 16));
+        verts[2].color = color2;
+        color3 = ((u8)(s32)(lbl_80575C70 * s1[0]) & 0xFF) | (((u8)(s32)(lbl_80575C70 * s1[1]) & 0xFF) << 8) | (((u8)(s32)(lbl_80575C70 * s1[3]) << 24) | (((u8)(s32)(lbl_80575C70 * s1[2]) & 0xFF) << 16));
         verts[3].x = w;
         verts[3].y = lbl_80575C60;
         verts[3].z = lbl_80575C60;
         verts[3].u = u;
         verts[3].v = lbl_80575C60;
+        verts[3].color = color3;
         saved = lbl_805709A0;
         cur = saved;
         if (M2C_FIELD(arg0, void **, 0x38)) {
@@ -799,6 +830,9 @@ void fn_803B0354(void *arg0) {
     }
 }
 #pragma pop
+#pragma fp_contract reset
+#pragma fp_contract reset
+#pragma fp_contract reset
 #pragma fp_contract reset
 s32 fn_803B09DC(void *arg0) {
     void *fn_8000D760(s32);
