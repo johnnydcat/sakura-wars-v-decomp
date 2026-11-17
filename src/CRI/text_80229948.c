@@ -1802,6 +1802,7 @@ extern S8044E4F0 lbl_8044E4F0;
 #pragma global_optimizer off
 #pragma scheduling 7400
 void fn_80229948(void) {
+#pragma scheduling 750
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern u8 lbl_803CA768[];
     extern S8044E4F0 lbl_8044E4F0;
@@ -1853,7 +1854,7 @@ void fn_802299FC(void) {
     extern S8044E4F0 lbl_8044E4F0;
     S8044E4F0 *p = (S8044E4F0 *) (s32 *) &lbl_8044E4F0;
 
-    if (--p->count == 0) {
+    if ((p->count -= 1) == 0) {
         fn_8022B988();
         p->j = 1;
         p->i = -1;
@@ -2474,8 +2475,8 @@ loop_57:
     var_r27_2 = 1;
 block_77:
     temp_r29 = (s32) (lbl_8044ED74 << 0xB) / 4;
-    var_r4 = lbl_8044ED60;
     var_r3_5.value = var_r27_2 * 4;
+    var_r4 = lbl_8044ED60;
     for (; var_r27_2 < temp_r29; var_r27_2 += 2, var_r3_5.value += 8) {
         if ((s32) M2C_FIELD(temp_r30,u8*,0xF) == 1) {
             temp_r0_7 = var_r4 * 4;
@@ -3811,7 +3812,9 @@ void fn_8022D670(void *arg0) {
 #pragma use_lmw_stmw on
 #pragma opt_propagation on
 #pragma push
-#pragma opt_register_coloring on
+#pragma use_lmw_stmw on
+#pragma opt_propagation on
+#pragma opt_register_coloring off
 void fn_8022D6A8(void *arg0) {
  s32 fn_802356A0(void *); s32 fn_802355B8(void *); s32 fn_80235478();
  s32 fn_802355B0(s32); s32 fn_802355C0(s32);
@@ -3820,10 +3823,12 @@ void fn_8022D6A8(void *arg0) {
  M2C_UNK memcpy();
  extern u8 lbl_803CB248[]; extern void (*lbl_80451A9C[])(void *, s32);
  BufRange range, rest;
+ struct {s32 size;} length;
  void *handle; void *stream; s32 n; s32 a, b, c; s32 type;
  stream=M2C_FIELD(arg0,void**,8);handle=M2C_FIELD(arg0,void**,4);
  M2C_FIELD(*(void**)stream,void (**)(void*,s32,s32,BufRange*),0x18)(stream,1,0xC800,&range);
- if((s32)range.size<=0){
+ length.size=range.size;
+ if(length.size<=0){
   M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x1C)(stream,1,&range);
   return;
  }
@@ -3832,7 +3837,8 @@ void fn_8022D6A8(void *arg0) {
   for(p=(char*)range.start,i=0;i<0;p++,i++){ if(*p!=0)break; }
   fn_802449D0(&range,i,&rest,&range);
   M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x20)(stream,0,&rest);
-  if(range.size<0x10){
+  length.size=range.size;
+  if(length.size<0x10){
    M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x1C)(stream,1,&range);
    return;
   }
