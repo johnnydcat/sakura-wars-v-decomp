@@ -29,6 +29,10 @@ typedef struct Data80128778 {
     u8 r2[1][0x1C];
     u8 r3[1][0x1C];
 } Data80128778;
+static inline s32 NeRefFF10(u32 v) {
+ extern u32 lbl_8056FF10;
+ return lbl_8056FF10 != v;
+}
 static inline void CopyActor732C(void *dst, void *src) {
  M2C_FIELD(dst,f32*,0x4EC)=M2C_FIELD(src,f32*,0x98);
  M2C_FIELD(dst,f32*,0x4F0)=M2C_FIELD(src,f32*,0x9C);
