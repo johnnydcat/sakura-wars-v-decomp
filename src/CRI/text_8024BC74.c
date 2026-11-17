@@ -11,9 +11,6 @@ typedef struct CriSlot56028 { s32 *p; s32 n; } CriSlot56028;
 
 typedef struct Ro801CFC88Sub { f32 v[0xC9]; } Ro801CFC88Sub;
 typedef struct Ro801CFC88 { Ro801CFC88Sub sub; } Ro801CFC88;
-typedef struct CriPool802519EC { f32 head; } CriPool802519EC;
-typedef struct CriBoard802519EC { u8 pad0[0x10]; u8 body[0x1000]; } CriBoard802519EC;
-static inline s32 *CriBoardWords802519EC(u8 *g) { return (s32 *)&((CriBoard802519EC *)g)->body[0]; }
 
 
 #pragma push
