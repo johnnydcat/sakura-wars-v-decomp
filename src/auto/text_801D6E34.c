@@ -812,6 +812,19 @@ void fn_801D8350(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
+typedef struct {
+    f32 speeds[7];
+    s32 openA[3];
+    s32 moveA[3];
+    s32 moveB[3];
+    s32 closeA[3];
+    s32 closeB[3];
+} Tbl801D8390;
+const Tbl801D8390 lbl_803C5170 = {
+    { 1.0f, 1.0f, 1.0f, 1.0f, 1.5f, 1.5f, 2.0f },
+    { 7, 6, 5 }, { 1, 4, 3 }, { 0x1F, 0x1E, 0x1D },
+    { 10, 9, 8 }, { 0x1C, 0x1B, 0x1A },
+};
 #pragma push
 #pragma scheduling 750
 #pragma push
@@ -849,14 +862,14 @@ void fn_801D8390(void *arg0) {
     static const s32 moveB[3] = { 0x1F, 0x1E, 0x1D };
     static const s32 closeA[3] = { 10, 9, 8 };
     static const s32 closeB[3] = { 0x1C, 0x1B, 0x1A };
-    s32 off;
+    union {s32 v;u32 u;} off;
     s32 n;
     s32 i;
     u8 *self;
     char *s;
     u8 *slot;
     s32 a, b;
-    s32 cA, cB, selected, total;
+    s32 cA, selected, cB, total;
     s32 h;
     void *p, *res;
     f32 old, t;
@@ -867,7 +880,7 @@ void fn_801D8390(void *arg0) {
 #define ARR(k) M2C_FIELD(M2C_FIELD(M2C_FIELD(self, void **, 0x94), void **, 0x38), s32 *, (k) * 4)
 #define ARR_AT(o) M2C_FIELD((u8 *)M2C_FIELD(M2C_FIELD(self, void **, 0x94), void **, 0x38) + (o), s32 *, 0x28)
 #define BUILD(CNT, ARRO, IDX, T0, T1, T2) \
-    s = M2C_FIELD(self + off, char **, 0x40); \
+    s = M2C_FIELD(self + off.v, char **, 0x40); \
     flag = s != 0; \
     if (flag) flag = *s != 0; \
     if (flag) { \
@@ -902,7 +915,7 @@ void fn_801D8390(void *arg0) {
     case 0:
         { s32 offset, j;
         s32 count = 19;
-        for (j = 0, offset = 0; j < count; j++, offset += 4) {
+        for (j = 0, offset = 0; j != count; ++j, offset += 4) {
             s32 w = 3;
             fn_80096D40(M2C_FIELD((u8 *)M2C_FIELD(M2C_FIELD(arg0, void **, 0x94), void **, 0x38) + offset, s32 *, 0), 3, &w);
         }
@@ -919,12 +932,12 @@ void fn_801D8390(void *arg0) {
         if (lv >= 5) n = 2;
         if (lv >= 7) n = 3;
         }
-        off = 0;
-        M2C_FIELD(self, s32 *, 0xB8) = off;
+        off.v = 0;
+        M2C_FIELD(self, s32 *, 0xB8) = off.v;
         i = 0;
-        M2C_FIELD(self, s32 *, 0x9C) = off;
-        for (; i < n; off += 8, i++) {
-            if (M2C_FIELD(self + off, s32 *, 0x44) != 0) {
+        M2C_FIELD(self, s32 *, 0x9C) = off.v;
+        for (; i < n; off.v += 8, i++) {
+            if (M2C_FIELD(self + off.v, s32 *, 0x44) != 0) {
                 void *t0, *t1, *t2;
                 BUILD(0x9C, 0xA0, 0xA4, t0, t1, t2)
             } else {
@@ -1163,12 +1176,12 @@ void fn_801D8390(void *arg0) {
             s32 g1 = 5;
             fn_80096D40(ARR(3), 3, &g1);
         }
-        for (i = 0, off = 0; i < 8; i++, off += 4) {
+        for (i = 0, off.v = 0; i < 8; i++, off.v += 4) {
             s32 g2 = 5;
             s32 g3;
-            fn_80096D40(ARR_AT(off), 3, &g2);
+            fn_80096D40(ARR_AT(off.v), 3, &g2);
             g3 = 0;
-            fn_80096D40(ARR_AT(off), 0x104, &g3);
+            fn_80096D40(ARR_AT(off.v), 0x104, &g3);
         }
         fn_801D974C(self, M2C_FIELD(self, s32 *, 0xD4));
         fn_8000CD34(0xF, 0, 0);
@@ -1231,9 +1244,9 @@ void fn_801D8390(void *arg0) {
             f32 m2 = lbl_80573C38;
             fn_80096D40(ARR(3), 0x100, &m2);
         }
-        for (i = 0, off = 0; i < 8; i++, off += 4) {
+        for (i = 0, off.v = 0; i < 8; i++, off.v += 4) {
             s32 m3 = 4;
-            fn_80096D40(ARR_AT(off), 3, &m3);
+            fn_80096D40(ARR_AT(off.v), 3, &m3);
         }
         {
             s32 m4 = 0;
