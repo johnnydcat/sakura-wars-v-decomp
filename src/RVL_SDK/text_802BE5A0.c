@@ -1593,8 +1593,7 @@ typedef struct Work802BEE30 {
  f64 out[28];
 } Work802BEE30;
 
-#pragma push
-#pragma opt_lifetimes off
+#pragma scheduling 750
 void fn_802BEE30(s32 arg0, s32 arg1) {
  extern u32 lbl_804A6778[];
  extern const u32 lbl_80575260,lbl_80575268;
@@ -1614,7 +1613,7 @@ void fn_802BEE30(s32 arg0, s32 arg1) {
  v=(u16*)(base+0x400);out=base+0x430;
  for(i=0;i<4;i++,v+=3,out+=0x38) {
  u16 first=v[0];
- for(j=0;j<3;j++){if(M2C_FIELD(info,volatile u8*,3)==1)x[j]=table1[j];else x[j]=table0[j];y[j]=v[j]-first;}
+ for(j=0;j<3;j++){u32 mode=info[3];if(mode==1)x[j]=table1[j];else x[j]=table0[j];y[j]=v[j]-first;}
  {u16 *px=x,*py=y; f64 *m=(f64*)out,*b=(f64*)(out+0x18);
  for(j=0;j<2;j++,px++,py++,m++,b++) {
  f64 dx=(s32)px[1]-(s32)px[0],dy=(s32)py[1]-(s32)py[0];
@@ -1632,7 +1631,7 @@ void fn_802BEE30(s32 arg0, s32 arg1) {
  }
  }
 }
-#pragma pop
+#pragma scheduling reset
 #pragma opt_common_subs reset
 #pragma opt_propagation reset
 #pragma function_align reset
@@ -4702,6 +4701,7 @@ void fn_802CA230(u8 chan, u8 *data, void *out) {
 }
 #pragma scheduling reset
 #pragma global_optimizer off
+#pragma scheduling 7400
 void fn_802CA290(u8 chan, u8 *data, void *out) {
     void *p = lbl_804A6CD0[chan];
     void *q;
@@ -4896,16 +4896,17 @@ void WPADiDecode(s32,void*,u16,s32);
 M2C_UNK memcpy(void*,void*,s32);
 s32 memcmp(void*,void*,s32);
 void *sp8=arg2;
-u16 buttons;
 u8 *p=lbl_804A6CD0[(u8)arg0];
-buttons=arg1[1];
-M2C_FIELD(arg2,u16*,0)=(buttons|(arg1[2]<<8))&0x9F1F;
+u16 buttons;
+buttons=(u16)((arg1[2]<<8)|arg1[1]);
+buttons&=0x9F1F;
+M2C_FIELD(arg2,u16*,0)=buttons;
 M2C_FIELD(sp8,s8*,0x29)=-4;
 M2C_FIELD(sp8,u8*,0x28)=p[0x8C1];
 M2C_FIELD(p,s32*,0x848)=(arg1[1]>>7)&1;
-fn_802C9480(arg0,&sp8,p[0x8CB],&arg1[3],10);
-memcpy(lbl_804AA450,&arg1[13],9);
-WPADiDecode(arg0,&arg1[13],9,0);
+fn_802C9480(arg0,&sp8,p[0x8CB],arg1+3,10);
+memcpy(lbl_804AA450,arg1+13,9);
+WPADiDecode(arg0,arg1+13,9,0);
 if(M2C_FIELD(p,s32*,0x840) && memcmp(lbl_804AA450,(void*)lbl_803D7B60,9)==0 && M2C_FIELD(sp8,s8*,0x29)==0) M2C_FIELD(sp8,s8*,0x29)=-7;
 }
 #pragma pop
