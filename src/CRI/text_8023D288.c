@@ -4634,7 +4634,11 @@ s32 fn_8023F4B4(void *object,s32 arg1,s32 arg2);
 #pragma cplusplus reset
 #pragma cplusplus off
 #pragma cplusplus reset
+#pragma use_lmw_stmw on
+#pragma global_optimizer off
+#pragma opt_common_subs off
 #pragma opt_lifetimes off
+#pragma opt_propagation off
 s32 fn_8023F4B4(void *object,s32 arg1,s32 arg2){
 extern u8 lbl_804552B8[],lbl_803CD380[];extern s32 lbl_80456270[];
 M2C_UNK DCInvalidateRange(void*,u32);s32 DVDReadAsyncPrio(void*,s32,s32,s32,void(*)(void),s32);s32 DVDReadPrio(void*,s32,s32,s32,s32);void fn_8023FBA4(void);
@@ -4661,7 +4665,11 @@ else result=DVDReadPrio((u8*)arg0+0x28,arg2,aligned,offset,2);
 if(!result)return 0;
 sub=base+off;M2C_FIELD(arg0,u8*,2)=2;sub[4]=2;return M2C_FIELD(arg0,s32*,0x24);
 }
+#pragma opt_propagation reset
 #pragma opt_lifetimes reset
+#pragma opt_common_subs reset
+#pragma global_optimizer reset
+#pragma use_lmw_stmw reset
 #pragma opt_common_subs reset
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
@@ -5028,6 +5036,8 @@ void fn_8023FF6C(void *arg0);
 void fn_8023FF6C(void *arg0);
 #pragma cplusplus reset
 #pragma cplusplus off
+#pragma push
+#pragma scheduling 750
 void fn_8023FF6C(void *arg0) {
     s32 a, b, c, d;
     s32 cnt;
@@ -5053,6 +5063,7 @@ void fn_8023FF6C(void *arg0) {
         }
     }
 }
+#pragma pop
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus off
@@ -8315,13 +8326,13 @@ M2C_UNK fn_80244D08(void);
 #pragma cplusplus off
 #pragma cplusplus reset
 M2C_UNK fn_80244D08(void) {
-  extern HookState lbl_80460E38;
-  HookState *state = &lbl_80460E38;
-  if (state->callbacks[0].fn) {
-  state->callbacks[0].fn(((HookCallback *)lbl_80460E48)->arg);
-  if (state->depth == 0) state->state = 1;
-  return state->depth++;
-  }
+ extern HookState lbl_80460E38;
+ HookState *state = &lbl_80460E38;
+ if (state->callbacks[0].fn) {
+ state->callbacks[0].fn(((HookCallback *)lbl_80460E48)->arg);
+ if (state->depth == 0) state->state = 1;
+ return state->depth++;
+ }
 }
 #pragma opt_propagation reset
 #pragma pop
@@ -8915,10 +8926,8 @@ void fn_80245CF0(void) {
 #pragma pop
 
 #pragma push
-#pragma global_optimizer off
 #pragma peephole off
 #pragma opt_propagation off
-#pragma global_optimizer off
 #pragma opt_strength_reduction off
 #pragma cplusplus off
 void fn_80245DA8(void);
