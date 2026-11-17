@@ -2223,7 +2223,6 @@ void fn_8036B2EC(void *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
 #pragma optimization_level 3
 #pragma cplusplus off
 #pragma cplusplus reset
-void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1);
 
 #pragma global_optimizer off
 #pragma opt_common_subs off
@@ -2240,14 +2239,16 @@ void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1) {
     register f32 temp_f3;
     unsigned long temp_r5;
     f32 temp_f4;
+    f64 raw;
 
-    temp_f3 = (f32) farg1;
+    raw = farg1;
+    temp_f3 = (f32) raw;
     temp_r5 = M2C_FIELD(arg0, u32 *, 0x60);
     temp_f4 = M2C_FIELD(arg0, f32 *, 0x64);
     temp_f5 = M2C_FIELD(arg0, f32 *, 0x68);
     M2C_FIELD(arg0, u32 *, 0x60) = arg1;
     M2C_FIELD(arg0, f32 *, 0x64) = farg0;
-    StoreF32_8036B(&M2C_FIELD(arg0, f32 *, 0x68), farg1);
+    M2C_FIELD(arg0, f32 *, 0x68) = raw;
     if (temp_f3 < lbl_805756F0) {
         M2C_FIELD(arg0, f32 *, 0x68) = lbl_805756F0;
     } else if (temp_f3 > lbl_805756F4) {
@@ -3903,7 +3904,7 @@ extern const f32 lbl_80575718,lbl_8057571C;
 s32 nv;
 V4_8036DB68 *base,*buf,*tmprow,*src;
 s32 n1,n2,rows,pstep,pos,inner,i,idx,angle,j,r14,r3,tmp,astep;
-f32 one,x,y,sinv,cosv,zc,fx,fy;
+f32 sinv,one,x,y,cosv,zc,fx,fy;
 struct { f32 value; } sz,sy,sx;
 f32 zero;
 void *ctx=(void*)lbl_805709A0;
