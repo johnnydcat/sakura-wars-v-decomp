@@ -701,6 +701,14 @@ static inline BOOL Actor_IsKind(void *arg0, s32 kind) {
     return fn_801C113C(M2C_FIELD(arg0, void **, 0x4C)) == kind;
 }
 
+static inline void *GetTableEntry40C68(void *list, u32 index) {
+    void **table = M2C_FIELD(list, void ***, 0x38);
+    if (table != NULL && index < M2C_FIELD(list, u32 *, 0x3C)) {
+        return table[index];
+    }
+    return NULL;
+}
+
 static inline s32 GetListEntry(s32 *items, u32 count, s32 index) {
     if (items != NULL) {
         if (count > index) {
@@ -18734,8 +18742,7 @@ extern "C" s32 fn_80145118(const void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,
  void *map; void *cell; s32 n;
  map=M2C_FIELD(arg0,void **,0x34);
  xmin=(s16)((s32)arg1-(s32)arg3);
- n=arg1+arg3;
- xmax=n;
+ xmax=(s16)((s32)arg1+(s32)arg3);
  if(M2C_FIELD(map,s32 *,0x7C)==0) {
   s32 limit=M2C_FIELD(map,s16 *,0x78)-1;
   xmin=xmin<0?0:xmin;
