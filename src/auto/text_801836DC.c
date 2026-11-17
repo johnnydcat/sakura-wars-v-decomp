@@ -319,6 +319,26 @@ static inline void *Actor_SwapMotion(void *p, s32 id) {
     M2C_FIELD(p, void **, 0x1BC) = next;
     return M2C_FIELD(p, void **, 0x1BC);
 }
+
+#pragma push
+#pragma always_inline on
+static inline void Actor_SetMotion1148(void *p, s32 id) {
+    void *table;
+    void *next;
+    u32 index;
+    void *list = M2C_FIELD(p, void **, 0x21C);
+    M2C_FIELD(p, void **, 0x1C0) = M2C_FIELD(p, void **, 0x1BC);
+    if (list == NULL) next = NULL;
+    else {
+        index = fn_801B2D10(p, id);
+        table = M2C_FIELD(p, void **, 0x21C);
+        if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) next = NULL;
+        else next = M2C_FIELD(table, u8 **, 0x1C) + index * 12;
+    }
+    M2C_FIELD(p, void **, 0x1BC) = next;
+}
+#pragma pop
+
 static inline void *Actor_MotionRes(void *p, s32 id) {
     void *table;
     void *entry;
@@ -21722,7 +21742,7 @@ extern "C" void fn_801AD3F0(void *arg0, s32 arg1) {
     }
     case 0xA: {
         void *sys, *tbl;
-        s32 idx2, idx1, stage;
+        s32 stage, idx1, idx2;
         u32 n1, n2;
         s32 ctx;
         if (M2C_FIELD(arg0, void **, 0x140) == NULL) break;
@@ -21733,7 +21753,7 @@ extern "C" void fn_801AD3F0(void *arg0, s32 arg1) {
         n1 = M2C_FIELD(tbl, u32 *, 0xB7C);
         idx1 = StageListIndexOf_801AD3F0(StageEntryListB_801AD3F0(tbl, n1, stage), StageEntryCountB_801AD3F0(tbl, n1, stage), M2C_FIELD(sys, u32 *, 0x14));
         n2 = M2C_FIELD(tbl, u32 *, 0xB7C);
-        idx2 = StageListIndexOf_801AD3F0(StageEntryListB_801AD3F0(tbl, n2, stage), StageEntryCountB_801AD3F0(tbl, n2, stage), ((u32 *)ctx)[2]);
+        idx2 = StageListIndexOf_801AD3F0(StageEntryListB_801AD3F0(tbl, n2, stage), StageEntryCountB_801AD3F0(tbl, n2, stage), M2C_FIELD(ctx, u32 *, 8));
         if (idx1 >= 0 && (u32)idx1 < M2C_FIELD(arg0, u32 *, 0x14C)) {
             s32 *rec = M2C_FIELD(arg0, s32 ***, 0x148)[idx1];
             void *cam;
