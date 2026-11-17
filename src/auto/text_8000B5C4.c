@@ -18455,22 +18455,22 @@ extern "C" void fn_8002D3C4(void *arg0) {
     s32 column;
     u32 raw, flag;
     f32 step, inc, v;
-    s32 total;
+    u32 total;
     new_var = &arg0;
     if (M2C_FIELD(arg0, u32 *, 0) & 0x40000000) return;
     r = fn_800241D8(M2C_FIELD((*new_var), void **, 0x28));
     M2C_FIELD(arg0, s32 *, 0x30) = r;
     if (r == 0) goto fail;
-    node = (u8 *)M2C_FIELD(arg0, void **, 0x2C)+0x30;
-    M2C_FIELD(arg0, u32 *, 0x88) = SwapU32_80048E44(M2C_FIELD(node, u32 *, 0));
-    M2C_FIELD(arg0, u32 *, 0x8C) = SwapU32_80048E44(M2C_FIELD(node, u32 *, 4));
-    total = ((s32)(SwapF32p_8004747C(&M2C_FIELD(node, f32 *, 16)) / SwapF32p_8004747C(&M2C_FIELD(node, f32 *, 12))) + 1) * SwapU32_80048E44(M2C_FIELD(node, u32 *, -44)) * SwapU32_80048E44(M2C_FIELD(node, u32 *, 24));
-    if (SwapU32_80048E44(M2C_FIELD(node, u32 *, -48)) == 0) {
+    node = M2C_FIELD(arg0, void **, 0x2C);
+    M2C_FIELD(arg0, u32 *, 0x88) = SwapU32_80048E44(M2C_FIELD(node, u32 *, 0x30));
+    M2C_FIELD(arg0, u32 *, 0x8C) = SwapU32_80048E44(M2C_FIELD(node, u32 *, 0x34));
+    total = ((s32)(SwapF32p_8004747C(&M2C_FIELD(node, f32 *, 0x40)) / SwapF32p_8004747C(&M2C_FIELD(node, f32 *, 0x3C))) + 1) * SwapU32_80048E44(M2C_FIELD(node, u32 *, 0x4)) * SwapU32_80048E44(M2C_FIELD(node, u32 *, 0x48));
+    if (SwapU32_80048E44(M2C_FIELD(node, u32 *, 0x0)) == 0) {
         r = fn_8037D2CC(lbl_8056FDA0, total * 0x18, 0);
         M2C_FIELD(arg0, s32 *, 0x34) = r;
         if (r == 0) goto fail;
         raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x4);
-        outer = total / (s32)SwapU32_80048E44(raw);
+        outer = (s32)total / (s32)SwapU32_80048E44(raw);
         step = lbl_805710E0 / (f32)(s32)(((((s32)raw >> 24) & 0xFF) | (((s32)raw >> 8) & 0xFF00)) | (((s32)raw << 24) | (((s32)raw << 8) & 0xFF0000)));
         for (i = 0; i < outer; i++) {
             for (j = 0; j < (s32)SwapU32_80048E44(raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x4)); j++) {
@@ -18484,7 +18484,7 @@ extern "C" void fn_8002D3C4(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x34) = r;
         if (r == 0) goto fail;
         raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x4);
-        outer = total / ((s32)SwapU32_80048E44(raw) * 2);
+        outer = (s32)total / ((s32)SwapU32_80048E44(raw) * 2);
         step = lbl_805710E0 / (f32)((s32)(((((s32)raw >> 24) & 0xFF) | (((s32)raw >> 8) & 0xFF00)) | (((s32)raw << 24) | (((s32)raw << 8) & 0xFF0000))) - 1);
         for (i = 0; i < outer; i++) {
             base = i * (s32)SwapU32_80048E44(raw) * 2;
@@ -31473,6 +31473,7 @@ void fn_8004DCCC(void *arg0) {
 #pragma dont_inline off
 
 #pragma cplusplus on
+#pragma scheduling 750
 extern "C" void fn_8004DD0C(void *arg0) {
  u32 ub;
  f32 vb;
