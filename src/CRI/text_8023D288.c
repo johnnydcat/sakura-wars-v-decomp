@@ -1195,6 +1195,13 @@ static inline s32 HookCallback_GetArg(HookCallback *cb) {
 static inline s32 HookCallback_ArgWord(s32 *cb) {
     return cb[1];
 }
+#pragma push
+#pragma inline all
+#pragma inline_max_size 1000
+static inline s32 HookCallback_ArgAt(HookCallback *cb) {
+    return cb->arg;
+}
+#pragma pop
 #pragma cplusplus on
 static inline s32 HookCallback_GetArgRef(HookCallback &cb) {
     return cb.arg;
@@ -4685,7 +4692,7 @@ cb=M2C_FIELD(p,void (**)(s32,u8*,void*),4);
 if(cb) cb(M2C_FIELD(p,s32*,8),msg,0);
 } else if(M2C_FIELD(arg0,u8*,2)>1) {
 fn_803086D0((u8*)arg0+0x28); fn_803087A0();
-sub=(u8*)((u32)p+12); M2C_FIELD(sub,s32*,8)=1;
+sub=lbl_804552B8+12; M2C_FIELD(sub,s32*,8)=1;
 result=fn_80308C10((u8*)arg0+0x28);
 M2C_FIELD(sub,s32*,8)=0;
 if(result<0) {
@@ -4996,7 +5003,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        M2C_FIELD(e, u32 *, 0x50) = 1;
+        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
     }
 }
 #pragma cplusplus reset
@@ -8436,14 +8443,12 @@ s32 fn_80245058();
 s32 fn_80245058(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern const u8 lbl_803CE0E0[440];
 HookState *state=&lbl_80460E38;
-struct HookSlot *base;
+struct HookSlot (*slots)[6];
 struct HookSlot *slot;
 s32 i;
-s32 off;
 if ((u32)arg0>7) { HookReport(state,lbl_803CE0E0+0x47); return -1; }
-base=state->slots[0];
-off=arg0*6;
-slot=base+off;
+slots=state->slots;
+slot=slots[arg0];
 for(i=0;i<6;slot++,i++) {
 if(slot->fn==0) {
 slot->fn=(s32 (*)(s32))arg1; slot->arg=arg2;
@@ -8903,7 +8908,9 @@ extern "C" void fn_80245DA8(void) {
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
  register HookState *state;
  struct { s32 *p; } counts;
+#pragma peephole on
  state=&lbl_80460E38;
+#pragma peephole off
  state->unk0--;
  if(state->unk0!=0) return;
  memset(state->running,0,0x20);
