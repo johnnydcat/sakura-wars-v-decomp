@@ -19334,7 +19334,7 @@ void *fn_801A8EBC(s32 selfArg) {
         } else {
             for (i = 0; i < n.value; list++, i++) {
                 e = *list;
-                if (Near801A8EBC(e) && (M2C_FIELD(e, u32 *, 0xA4) & 0x01000000)
+                if ((u32)(M2C_FIELD(e, s32 *, 0x94) - 3000) <= 4 && (M2C_FIELD(e, u32 *, 0xA4) & 0x01000000)
                     && group == M2C_FIELD(e, u32 *, 0x454)) {
                     found = e;
                     break;
@@ -25155,7 +25155,7 @@ u64 fn_803AD5E0(s32, s32);
 #pragma always_inline on
 static inline void Seek801B4C0C(u8 *obj, s32 src) {
     Word801CE w;
-    w.v = M2C_FIELD(obj, Word801CE *, 0x14).v = fn_803AD5E0(src, 0);
+    M2C_FIELD(obj, Word801CE *, 0x14).v = w.v = fn_803AD5E0(src, 0);
 }
 #pragma pop
 
@@ -33403,12 +33403,12 @@ extern "C" void fn_801C6F0C(void *arg0) {
     s32 fn_8039E1C8(s32);
     typedef struct { u32 id; f32 dist; s32 score; s32 kind; } Sel;
     void *config;
-
+    
     void *obj;
     void *found;
     void *res;
     s32 value;
-
+    
 
     {
         s16 unit, limit;
