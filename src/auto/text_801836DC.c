@@ -32542,6 +32542,17 @@ extern "C" void *fn_801CE0D8(void);
 #pragma global_optimizer on
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes on
+#pragma push
+#pragma inline all
+#pragma inline_max_size 1000
+static inline void CompactActorEntries4BD0(u32 count, u32 index, void *self, u32 offset) {
+    for (; index < count; ++index) {
+        u32 *row=(u32 *)((u8 *)M2C_FIELD(self,void **,0x48)+index*4+offset);
+        row[0]=row[1];
+    }
+}
+#pragma pop
+
 extern "C" void fn_801C4BD0(void *arg0, u32 arg1) {
 extern const char lbl_803C4670[];
 extern F32C801C lbl_8057386C;
@@ -32584,12 +32595,12 @@ M2C_FIELD(M2C_FIELD(arg0,void**,0x48),u32*,0x350)--;
 {u32 off;void *q;u32 m,j,k;
 q=M2C_FIELD(arg0,void**,0x48);m=M2C_FIELD(q,u32*,0x350);
 for(k=0,off=0;k<m;off+=4,k++)if(obj==M2C_FIELD((u8*)q+off,void**,0x1C4))break;
-j=k;while(j<m){u32 *row=(u32*)((u8*)M2C_FIELD(arg0,void**,0x48)+j*4+0x1C4);u32 value=row[1]; row[0]=value;++j;}}
+j=k;while(j<m){u32 *row=(u32*)((u8*)M2C_FIELD(arg0,void**,0x48)+j*4+0x1C4);*row=*(row+1);++j;}}
 if(M2C_FIELD(obj,s32*,0x4A4)>=0){M2C_FIELD(M2C_FIELD(arg0,void**,0x48),u32*,0x1C0)--;
 {u32 off;void *q;u32 m,j,k;
 q=M2C_FIELD(arg0,void**,0x48);m=M2C_FIELD(q,u32*,0x1C0);
 for(k=0,off=0;k<m;off+=4,k++)if(obj==M2C_FIELD((u8*)q+off,void**,0x34))break;
-j=k;while(j<m){u32 *row=(u32*)((u8*)M2C_FIELD(arg0,void**,0x48)+j*4+0x34);u32 value=row[1]; row[0]=value;++j;}}
+j=k;while(j<m){u32 *row=(u32*)((u8*)M2C_FIELD(arg0,void**,0x48)+j*4+0x34);*row=*(row+1);++j;}}
 if(obj)((ActorVt*)obj)->v11();
 }}}
 #pragma opt_lifetimes reset
@@ -33284,15 +33295,15 @@ s32 fn_803767F0(void*,void*);
 ReqB value;
 void **list2;
 u32 count2;
+u32 count1;
 struct {void **p;} actors;
 struct {void *p;} settings;
-u32 count1;
 f32 distance, chance;
 void **walk;
 settings.p=M2C_FIELD(arg0,void**,0x23C);
 chance=M2C_FIELD(settings.p,f32*,0x34);
-actors.p=(void**)((u8*)lbl_8056FFBC+0x98);
 count1=M2C_FIELD(lbl_8056FFBC,u32*,0x224);
+actors.p=(void**)((u8*)lbl_8056FFBC+0x98);
 list2=(void**)((u8*)lbl_8056FFBC+0x228);
 count2=M2C_FIELD(lbl_8056FFBC,u32*,0x3B4);
 distance=lbl_80573884;
