@@ -1,17 +1,6 @@
 /* Functions from 0x8012AB4C to 0x801497E4, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #pragma function_align 4
 #include "common.h"
-typedef struct InitVec8013C420 { u32 v[4]; } InitVec8013C420;
-extern const InitVec8013C420 lbl_803BF5C8[4];
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void CopyInitVec8013C420(void *dst, const InitVec8013C420 *src) {
-    u32 *out = (u32*)dst;
-    s32 i;
-    for(i=0;i<4;++i) out[i]=src->v[i];
-}
-#pragma pop
 M2C_UNK fn_801C19C8(void *, s32);
 s32 fn_8019F2E8(s32, s32, s32);
 
