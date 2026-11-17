@@ -7041,7 +7041,7 @@ arg3->b=arg1->b;
 }
 
 #pragma use_lmw_stmw on
-#pragma opt_common_subs off
+#pragma opt_common_subs on
 #pragma cplusplus off
 void fn_802817A0(void *arg0,U64Pair *arg1,s32 arg2,U64Pair *arg3);
 #pragma cplusplus reset
@@ -7099,7 +7099,7 @@ if(M2C_FIELD(arg0,s32*,8)==0){
  }else{
  ((s32*)arg0)[6+M2C_FIELD(arg0,s32*,0x14)++%M2C_FIELD(arg0,s32*,0x10)]=(s32)delta.value;
  sum=0;for(i=0;i<M2C_FIELD(arg0,s32*,0x10);i++)sum+=((s32*)arg0)[6+i];
- mean=sum/M2C_FIELD(arg0,s32*,0x10);M2C_FIELD(arg0,s32*,0x1B4)=mean;M2C_FIELD(arg0,s32*,0x1B8)=mean;
+ mean=sum/i;M2C_FIELD(arg0,s32*,0x1B4)=mean;M2C_FIELD(arg0,s32*,0x1B8)=mean;
  average=mean;
  threshold=(s64)arg1->b*M2C_FIELD(arg0,s64*,0x138)/M2C_FIELD(arg0,s64*,0x140);
  if((average<0?-average:average)>threshold){
@@ -7108,7 +7108,7 @@ if(M2C_FIELD(arg0,s32*,8)==0){
  shift=threshold*steps/2;M2C_FIELD(arg0,s64*,0x180)=elapsed.a;M2C_FIELD(arg0,s64*,0x188)=predicted+shift;
  for(i=0;i<M2C_FIELD(arg0,s32*,0x10);i++)((s32*)arg0)[6+i]-=(s32)shift;
  sum=0;for(i=0;i<M2C_FIELD(arg0,s32*,0x10);i++)sum+=((s32*)arg0)[6+i];
- M2C_FIELD(arg0,s32*,0x1B8)=sum/M2C_FIELD(arg0,s32*,0x10);
+ M2C_FIELD(arg0,s32*,0x1B8)=sum/i;
  }
  }
 }
@@ -9822,6 +9822,7 @@ void fn_80286914(void *arg0, s32 arg1, s32 arg2) {
     s32 sp10[2];
     s32 sp8[2];
     void *temp_r31;
+
     M2C_FIELD(arg0, s32 *, 0x18) = arg1;
     M2C_FIELD(arg0, s32 *, 0x1C) = arg2;
     temp_r31 = M2C_FIELD(arg0, void **, 0x24);
@@ -9833,7 +9834,6 @@ void fn_80286914(void *arg0, s32 arg1, s32 arg2) {
         fn_80287F10(temp_r31, sp8[0], sp8[1]);
     }
     M2C_FIELD(arg0, s32 *, 0x14) = 1;
-    return;
 }
 #pragma pop
 
@@ -9893,6 +9893,7 @@ void fn_802869F8(void *arg0, s32 arg1, s32 arg2);
 #pragma opt_propagation off
 #pragma cplusplus off
 #pragma cplusplus reset
+#pragma opt_lifetimes on
 #pragma opt_lifetimes on
 void fn_802869F8(void *arg0, s32 arg1, s32 arg2) {
     s32 vh, v, uh, u, yh, y;
