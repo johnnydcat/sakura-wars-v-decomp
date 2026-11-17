@@ -11803,6 +11803,7 @@ s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 #pragma push
 #pragma scheduling 750
+#pragma opt_lifetimes off
 s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2) {
     s32 fn_802573D0(u8 *);
     s32 fn_80259508(void *, u8 *, s32);
@@ -13422,7 +13423,6 @@ void fn_8025C00C(void)
   s16 v1;
   s32 i;
   s32 j;
-  s32 m;
   tables.first=lbl_804728A8;
   for (i = 0; i < 24; i++)
   {
@@ -13483,15 +13483,14 @@ void fn_8025C00C(void)
     tables.first += 8;
   }
 
-  m = i;
   tables.second = lbl_804729B0;
-  for (i = 0; i < 2; i++)
+  for (j = 0; j < 2; j++)
   {
     *(tables.second++) = 0x7F;
   }
 
-  v0 = ((u8) m) | 0x700;
-  v1 = ((u8) (-m)) | 0x700;
+  v0 = ((u8) i) | 0x700;
+  v1 = ((u8) (-i)) | 0x700;
   for (j = 0; j < 16; j++)
   {
     tables.first[j] = v0;
