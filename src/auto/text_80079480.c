@@ -996,7 +996,7 @@ void fn_8007AFAC(void *arg0) {
         M2C_FIELD(arg0,s32*,0xAC)=ac;
         ((struct { u32 pad : 16; u32 done : 1; u32 rest : 15; } *) ((u8 *) arg0 + 4))->done = 1;
         M2C_FIELD(arg0, s32 *, 0x20C) = zero;
-        sp8 = zero;
+        sp8 = M2C_FIELD(arg0, s32 *, 0x20C);
         fn_8009429C(arg0, &sp8);
         break;
     }
