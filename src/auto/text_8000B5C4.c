@@ -31473,7 +31473,7 @@ void fn_8004DCCC(void *arg0) {
 #pragma dont_inline off
 
 #pragma cplusplus on
-#pragma scheduling 603
+#pragma scheduling 601
 extern "C" void fn_8004DD0C(void *arg0) {
  u32 ub;
  f32 vb;
