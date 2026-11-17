@@ -423,7 +423,7 @@ void fn_80157C74(s32 arg0, s32 arg1) {
 #pragma cplusplus on
 #pragma push
 #pragma opt_pointer_aliasing off
-#pragma scheduling 750
+#pragma scheduling 604
 extern "C" void fn_80157C7C(void *arg0)
 {
   extern u8 lbl_80402800[];
