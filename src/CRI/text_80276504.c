@@ -6168,7 +6168,8 @@ u8 *state;
 void *decoder;
 u8 *packet;
 void *logger,*other,*display;
-s32 feature,mode,height,changed,found,codec,enabled,test,delta,limit,channel,first,lastTime,id;
+struct {s32 value;} option;
+s32 mode,height,changed,found,codec,enabled,test,delta,limit,channel,first,lastTime,id;
 
 void (*callback)(s32,s32,s32);
 s32 cbarg;
@@ -6197,8 +6198,8 @@ if(result)return result;
 if(*status==-2)return 0;
 *status=fn_80257EB0(decoder,packet);
 if(*status)return fn_80272BE8((s32)self,0xff000f05);
-feature=mask&0x40;
-if(feature&&fn_8027AB18(self,M2C_FIELD(packet,s32*,0),M2C_FIELD(packet,s32*,4))){*status=-2;return 0;}
+option.value=mask&0x40;
+if(option.value&&fn_8027AB18(self,M2C_FIELD(packet,s32*,0),M2C_FIELD(packet,s32*,4))){*status=-2;return 0;}
 mode=M2C_FIELD(packet,s32*,0x18);
 if(mode==1)M2C_FIELD(state,s32*,0xfc)=0;
 else if(M2C_FIELD(self,s32*,0x40)==3){
@@ -6211,7 +6212,7 @@ fn_802581F8(decoder,0,(s32*)((u8*)self+0x3908));
 id=M2C_FIELD(packet,s32*,0x30);
 if(M2C_FIELD(state,s32*,0x94)!=id){M2C_FIELD(state,s32*,0x94)=id;M2C_FIELD(state,s32*,0x98)=1;}
 else M2C_FIELD(state,s32*,0x98)=0;
-if(feature){
+if(option.value){
 callback=M2C_FIELD(self,void(**)(s32,s32,s32),0xd64);cbarg=M2C_FIELD(self,s32*,0xd68);
 if(callback){found=fn_80257470(input[0],input[1],1);if(found)callback(cbarg,input[0],found+4-input[0]);}
 }
@@ -6494,16 +6495,18 @@ s64 fn_80286634(s64,s64,s64);
 extern const s32 lbl_803D1EE0[];
 extern u8 lbl_803D1C28[];
 const s32 *tabBase=(const s32*)(lbl_803D1C28);
-const s32 *fpsTab=tabBase+0xf;
-s32 rate=lbl_803D1EE0[index];
-s32 fps=fpsTab[index];
-
+struct { const s32 *p; } fpsTab;
+s32 rate;
+s32 fps;
 s32 ticks;
 s32 remain,hours,minutes,seconds;
 struct {s32 value;} last;
 s32 frames;
 s32 tens;
 const s32 *table;
+fpsTab.p=(const s32*)((u8*)lbl_803D1C28+0x3c);
+fps=fpsTab.p[index];
+rate=lbl_803D1EE0[index];
 ticks=(s32)fn_80286634(time,rate*2,90000000);
 frames=ticks>>1;
 frames-=offset;
@@ -6683,9 +6686,11 @@ static inline void SetPlanes_80277C5C(void *out, s32 *cur, s32 w, s32 h) {
 
 
 #pragma push
+#pragma scheduling 750
 #pragma cplusplus off
 s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset
+#pragma scheduling 7400
 s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     typedef struct {
         u8 p0[0x40]; s32 mode; u8 p1[0x2068 - 0x44]; void *out;
@@ -6697,7 +6702,7 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     s32 *dim = arg1;
     s32 sizeA;
     s32 W, H, oldW, oldH;
-    s32 rawW=dim[0], rawH=dim[1];
+    s32 rawW, rawH;
     struct DimValue {s32 v;} width,height;
     s32 count, total, n, i, m, used; u8 *buf;
     void *out;
@@ -6706,6 +6711,7 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
 
     self = arg0;
     ctx = (u8 *)arg0 + 0x27f8;
+    rawW=dim[0]; rawH=dim[1];
     oldW=(self->w+15)/16*16;
     oldH=(self->h+15)/16*16;
     sizeA=oldH*((oldW+31)/32*32)+(oldH/2)*((oldW/2+31)/32*32)*2+32;
@@ -10364,7 +10370,7 @@ void fn_8027E224(void *arg0) {
                 temp_r4 = (s32) self + 0x1FD8;
                 temp_r3 = M2C_FIELD((s32) self + temp_r3 * 0x74, s32 *, 0x1408);
                 temp_r3 = M2C_FIELD(temp_r4 + temp_r3 * 0x44, s32 *, 0x20);
-                if ((temp_r3 < 0 ? -1 : temp_r3) != -1) {
+                if ((temp_r3 >= 0 ? temp_r3 : -1) != -1) {
                     M2C_FIELD(temp_r30, s32 *, 0xDAC) = var_r6 + temp_r3;
                     var_r5 = 1;
                 }
@@ -10655,7 +10661,8 @@ s32 fn_8027F518(void *, s32 *, s32 *);
     M2C_FIELD(arg1, s32 *, 0x114) = 1;
     M2C_FIELD(arg1, s32 *, 0x13C) = 0x7FFFFFFF;
     M2C_FIELD(arg1, s32 *, 0x140) = 1;
-    M2C_FIELD(arg1, s64 *, 0x150) = -1;
+    M2C_FIELD(arg1, s32 *, 0x154) = -1;
+    M2C_FIELD(arg1, s32 *, 0x150) = -1;
     M2C_FIELD(arg1, s32 *, 0x15C) = -1;
     M2C_FIELD(arg1, s32 *, 0x158) = -1;
     M2C_FIELD(arg1, s32 *, 0x84) = 0;
