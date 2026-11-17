@@ -1104,11 +1104,10 @@ extern const f32 lbl_805758A0,lbl_805758B0,lbl_805758B4,lbl_805758B8,lbl_805758B
     f32 temp_f2_2;
     f32 temp_f2_3;
     f32 temp_f2_5;
-    
+    f32 temp_f31_2;
     f32 temp_f3;
     f32 temp_f4_2;
     f32 temp_f31;
-    f32 temp_f31_2;
     f32 temp_f30;
     f32 var_f30;
     f32 temp_f29;
@@ -4145,7 +4144,7 @@ h2=M2C_FIELD(M2C_FIELD(data,u8**,16)+half,u16*,0); M2C_FIELD(M2C_FIELD(data,u8**
 }
 for(s32 k=0,offset=0;k<M2C_FIELD(data,s16*,6);offset+=16,k++) {
 h3=*(s16*)(M2C_FIELD(data,u8**,24)+offset); *(s16*)(M2C_FIELD(data,u8**,24)+offset)=__lhbrx(&h3,0);
-for(u32 j=0;j<14;j++) {M2C_FIELD(data,u8**,24)[offset+j+2] = SwapByteDC78(M2C_FIELD(data,u8**,24)[offset+j+2]);}
+for(s32 j=0;j<14;j++) {M2C_FIELD(data,u8**,24)[offset+j+2] = SwapByteDC78(M2C_FIELD(data,u8**,24)[offset+j+2]);}
 }
 *(void**)arg0=data; M2C_FIELD(arg0,void**,4)=arg1;
 return 1;
@@ -5804,6 +5803,7 @@ start=(u8*)arg0+0x114;
 count=M2C_FIELD(arg1,s32*,0);
 end=start+count*0x60;
 angle58=M2C_FIELD(arg1,f32*,0x58);
+c58=(f32)(s32)(lbl_80575980*angle58);c5c=(f32)(s32)(lbl_80575980*M2C_FIELD(arg1,f32*,0x5C));
 
 v4=M2C_FIELD(arg1,f32*,0x4);v8=M2C_FIELD(arg1,f32*,0x8);vc=M2C_FIELD(arg1,f32*,0xc);v10=M2C_FIELD(arg1,f32*,0x10);
 a14=M2C_FIELD(arg1,s32*,0x14);
@@ -5814,7 +5814,6 @@ v44=M2C_FIELD(arg1,f32*,0x44);v48=M2C_FIELD(arg1,f32*,0x48);v4c=M2C_FIELD(arg1,f
 v60=M2C_FIELD(arg1,f32*,0x60);v64=M2C_FIELD(arg1,f32*,0x64);v68=M2C_FIELD(arg1,f32*,0x68);v6c=M2C_FIELD(arg1,f32*,0x6c);v70=M2C_FIELD(arg1,f32*,0x70);
 a74=M2C_FIELD(arg1,s32*,0x74);a80=M2C_FIELD(arg1,s32*,0x80);a84=M2C_FIELD(arg1,s32*,0x84);
 v9c=M2C_FIELD(arg1,f32*,0x9c);
-c58=(f32)(s32)(lbl_80575980*angle58);c5c=(f32)(s32)(lbl_80575980*M2C_FIELD(arg1,f32*,0x5C));
 InitParticle914D0(arg0,start,end,count,v4,v8,vc,v10,v9c,a84,a80,a74,v70,v6c,v68,v64,v60,c5c,c58,v54,v50,v4c,v48,v44,v40,v3c,v38,v34,v30,a2c,v28,v24,v20,v1c,v18,a14);
 kind=M2C_FIELD(arg1,u32*,0x88);
 amount=M2C_FIELD(arg1,u32*,0x8C);limit=M2C_FIELD(table+0x490,u32*,kind*4);
@@ -12952,9 +12951,9 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
   u64 bits;
   s32 *curves;
   f32 *values;
-  t = time;
-  arg0 = (f32*)dst;
   s = scale;
+  arg0 = (f32*)dst;
+  t = time;
   bits = M2C_FIELD(arg1,u64*,0);
   curves = M2C_FIELD(arg1,s32**,8);
   values = M2C_FIELD(arg1,f32**,12);
@@ -12985,6 +12984,7 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
   }
   }
 }
+#pragma scheduling reset
 
 #pragma dont_inline on
 
@@ -13273,7 +13273,7 @@ void fn_8039F7B4(f32 *arg0, const f32 *arg1) {
 #pragma opt_common_subs reset
 #pragma opt_propagation reset
 #pragma scheduling 750
-void fn_8039F828(f32 *m, const f32 *__restrict q) {
+void fn_8039F828(f32 *m, const f32 *q) {
     extern f32 lbl_80575BC8;
     extern f32 lbl_80575BCC;
     extern f32 lbl_80575BD0;
