@@ -16938,8 +16938,8 @@ extern u8 lbl_80406E20[];extern const char lbl_803C2E68[];extern const f32 lbl_8
         var_r0 = (void **)(M2C_FIELD(temp_r4_2,s32*,temp_r3*4));
     }
     M2C_FIELD(arg0,void**,0x238) = var_r0;
-    temp_r3_2 = (u32)(M2C_FIELD(arg4,s32*,0x10));
     temp_r4_3 = (s32)(M2C_FIELD(temp_r30,s32**,0x44));
+    temp_r3_2 = (u32)(M2C_FIELD(arg4,s32*,0x10));
     if ((temp_r4_3 == 0) || (temp_r3_2 >= (u32) M2C_FIELD(temp_r30,s32**,0x48))) {
         var_r0_2 = (s32)(0);
     } else {
@@ -34039,9 +34039,10 @@ f32 radius,f;
 s16 dx,dy;
 s32 wrap;
 u8 i;
-s16 nx,ny,e;
-void *pathMap;
-s32 x,y;
+s16 nx;
+s32 y;
+s16 ny,e;
+s32 x;
 s32 best;
 mgr=M2C_FIELD(lbl_8056FFBC,void **,0x68);
 old=M2C_FIELD(mgr,s32 *,0x3B4);
@@ -34099,18 +34100,18 @@ obj=fn_8000D760(0x24);
 if(obj)obj=fn_80145C34(obj,arg0->map);
 arg0->path=obj;
 if(!obj)return 0;
-pathMap=arg0->map;wrap=M2C_FIELD(pathMap,s32 *,0x7C);
-cell=CellAt801C8958(pathMap,(s16)bestx,(s16)besty);
+map=arg0->map;wrap=M2C_FIELD(map,s32 *,0x7C);
+cell=CellAt801C8958(map,(s16)bestx,(s16)besty);
 best=M2C_FIELD(cell,s16 *,0xE);
 do{
 fn_80145D54(arg0->path,(s16)bestx,(s16)besty);
 for(i=0;i<4;i++){
 nx=bestx+lbl_80573898[i];ny=besty+lbl_805738A0[i];
 if(ny<0)continue;
-pathMap=arg0->map;
-if(ny>=M2C_FIELD(pathMap,s16 *,0x7A))continue;
-if(!wrap){if(nx<0 || nx>=M2C_FIELD(pathMap,s16 *,0x78))continue;}
-cell=CellAt801C8958(pathMap,nx,ny);
+map=arg0->map;
+if(ny>=M2C_FIELD(map,s16 *,0x7A))continue;
+if(!wrap){if(nx<0 || nx>=M2C_FIELD(map,s16 *,0x78))continue;}
+cell=CellAt801C8958(map,nx,ny);
 if(!cell)continue;
 u32 flags=M2C_FIELD(cell,u32 *,4);
 if(!(flags&0x02000000))continue;
