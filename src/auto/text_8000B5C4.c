@@ -33187,11 +33187,6 @@ M2C_FIELD(arg0,u32*,0)|=0x40000000;
  }
 #pragma pop
 
-static inline f32 SwapField80051A70(void *p, s32 off) {
-    f32 v = M2C_FIELD(p, f32 *, off);
-    u32 u = __lwbrx(&v, 0);
-    return *(f32 *)&u;
-}
 #pragma opt_lifetimes on
 #pragma push
 #pragma opt_common_subs off
@@ -33224,7 +33219,6 @@ void fn_80051A70(void *arg0, void *arg1, f32 farg0) {
     f32 threshold;
 f32 step;
     f32 t;
-    f32 sw;
     void *p;
     u8 *rec;
     s32 off10, off4, off58;
@@ -33259,12 +33253,9 @@ f32 step;
         v70[1] = 0;
         v70[2] = 0;
         v70[3] = 0;
-        sw = SwapF32Pair_8005F35C((f32 *) ((u8 *) M2C_FIELD(arg0, void **, 0x2C) + 0x14));
-        M2C_FIELD(v70, f32 *, 0) = sw;
-        sw = SwapF32Pair_8005F35C((f32 *) ((u8 *) M2C_FIELD(arg0, void **, 0x2C) + 0x18));
-        M2C_FIELD(v70, f32 *, 4) = sw;
-        sw = SwapF32Pair_8005F35C((f32 *) ((u8 *) M2C_FIELD(arg0, void **, 0x2C) + 0x1C));
-        M2C_FIELD(v70, f32 *, 8) = sw;
+        M2C_FIELD(v70, f32 *, 0) = SwapField80051A70(M2C_FIELD(arg0, void **, 0x2C), 0x14);
+        M2C_FIELD(v70, f32 *, 4) = SwapField80051A70(M2C_FIELD(arg0, void **, 0x2C), 0x18);
+        M2C_FIELD(v70, f32 *, 8) = SwapField80051A70(M2C_FIELD(arg0, void **, 0x2C), 0x1C);
         fn_803A11D0(M2C_FIELD(arg0, void **, 0x54), M2C_FIELD(arg0, void **, 0x54), v70);
     }
     i = M2C_FIELD(arg0, s32 *, 0x8C);
@@ -40107,7 +40098,7 @@ void fn_8006164C(void *arg0, void *arg1) {
         f32 w;
     } Vec4;
     typedef struct { f32 v; } F32;
-    Vec4 q;
+    register Vec4 q;
     Vec4 sp18;
     Vec4 sp8;
     F32 px, py, pz;
