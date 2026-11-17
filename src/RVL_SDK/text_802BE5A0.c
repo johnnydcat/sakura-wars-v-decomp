@@ -1528,6 +1528,8 @@ void fn_802BEBD0(void) {
 }
 
 #pragma global_optimizer off
+#pragma push
+#pragma scheduling 750
 s32 fn_802BECB0(void) {
 #pragma dont_inline on
     extern u32 lbl_804A6778[];
@@ -1540,7 +1542,7 @@ s32 fn_802BECB0(void) {
     s32 n;
     u32 crc;
     u32 entry;
-    u16 x0=v[0];
+    u16 x0=*(volatile u16 *)((u8 *)base + 0x400);
     u16 x1=v[3];
     u16 x2=v[6];
     u16 x3=v[9];
@@ -1608,8 +1610,7 @@ void fn_802BEE30(s32 arg0, s32 arg1) {
  M2C_FIELD(table1,u32*,0)=lbl_80575268;table1[2]=lbl_8057526C;
  if(arg1==0) {
  base[0x418]=lbl_8057032C;
- info=base+0x418;
- {u32 crc=fn_802BECB0();
+ {u32 crc=fn_802BECB0();info=&base[0x418];
  if(M2C_FIELD(info,u32*,4)==crc) {
  v=(u16*)(base+0x400);out=base+0x430;
  for(i=0;i<4;i++,v+=3,out+=0x38) {
@@ -4897,14 +4898,13 @@ M2C_UNK memcpy(void*,void*,s32);
 s32 memcmp(void*,void*,s32);
 void *sp8=arg2;
 u8 *p=lbl_804A6CD0[(u8)arg0];
-u16 buttons;
-buttons=(u16)((arg1[2]<<8)|arg1[1]);
+u16 buttons=(u16)((arg1[2]<<8)|arg1[1]);
 buttons&=0x9F1F;
 M2C_FIELD(arg2,u16*,0)=buttons;
 M2C_FIELD(sp8,s8*,0x29)=-4;
 M2C_FIELD(sp8,u8*,0x28)=p[0x8C1];
 M2C_FIELD(p,s32*,0x848)=(arg1[1]>>7)&1;
-fn_802C9480(arg0,&sp8,p[0x8CB],arg1+3,10);
+fn_802C9480(arg0,&sp8,p[0x8CB],(u8*)((s32)arg1+3),10);
 memcpy(lbl_804AA450,arg1+13,9);
 WPADiDecode(arg0,arg1+13,9,0);
 if(M2C_FIELD(p,s32*,0x840) && memcmp(lbl_804AA450,(void*)lbl_803D7B60,9)==0 && M2C_FIELD(sp8,s8*,0x29)==0) M2C_FIELD(sp8,s8*,0x29)=-7;
