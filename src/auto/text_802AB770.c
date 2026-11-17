@@ -6,6 +6,8 @@ inline void *operator new(unsigned long, void *p) { return p; }
 struct FadeItemAB7B0 { f32 a,b; s32 c,d; FadeItemAB7B0() : a(lbl_80575170), b(lbl_80575170), c(0), d(0) {} };
 struct FadeArrayAB7B0 { FadeItemAB7B0 items[7]; };
 struct FadeArray8AB7B0 { FadeItemAB7B0 items[8]; };
+struct FadeTailAB7B0 { FadeItemAB7B0 items[7]; };
+inline void *operator new(unsigned long, FadeTailAB7B0 &p) { return &p; }
 struct FadeHolderAB7B0 { u8 pad0[0xE30]; FadeItemAB7B0 items[8]; };
 inline void *operator new(unsigned long, FadeHolderAB7B0 &p) { return &p; }
 #pragma cplusplus reset
@@ -622,7 +624,10 @@ void fn_802AB7A0(s32 arg0) {
 #pragma opt_unroll_loops off
 #pragma push
 #pragma optimization_level 2
-void *fn_802AB7B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#pragma optimization_level 2
+#pragma optimization_level 2
+#pragma cplusplus on
+extern "C" void *fn_802AB7B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     typedef struct {
         f32 a;
         f32 b;
@@ -634,7 +639,7 @@ void *fn_802AB7B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern const f32 lbl_80575170;
     Item *end;
     Item *p;
-    u32 n;
+    s32 n;
 
     __ct__Q44nw4r3snd6detail10BasicSoundFii(arg0, arg2, arg3);
     M2C_FIELD(arg0, void **, 0) = __vt__Q44nw4r3snd6detail9StrmSound;
@@ -655,10 +660,11 @@ void *fn_802AB7B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
             p->c = 0;
             p->d = 0;
             p++;
-        } while (--n != 0);
+        } while (--n > 0);
     }
     return arg0;
 }
+#pragma cplusplus reset
 
 #pragma push
 #pragma optimization_level 3
