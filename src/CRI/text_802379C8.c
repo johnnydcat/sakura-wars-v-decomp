@@ -3542,11 +3542,11 @@ void fn_80238790(f32 *in, f32 *c, f32 *out) {
     struct {f32 v;} result;
 
 #define DOT32(a, b) \
-    accum.v = a[0]*b[0]; accum.v += a[1]*b[1]; accum.v += a[2]*b[2]; accum.v += a[3]*b[3]; accum.v += a[4]*b[4]; accum.v += a[5]*b[5]; accum.v += a[6]*b[6]; accum.v += a[7]*b[7]; \
-    accum.v += a[8]*b[8]; accum.v += a[9]*b[9]; accum.v += a[10]*b[10]; accum.v += a[11]*b[11]; accum.v += a[12]*b[12]; accum.v += a[13]*b[13]; accum.v += a[14]*b[14]; accum.v += a[15]*b[15]; \
-    accum.v += a[16]*b[16]; accum.v += a[17]*b[17]; accum.v += a[18]*b[18]; accum.v += a[19]*b[19]; \
-    result.v = accum.v; result.v += a[20]*b[20]; result.v += a[21]*b[21]; result.v += a[22]*b[22]; result.v += a[23]*b[23]; \
-    result.v += a[24]*b[24]; result.v += a[25]*b[25]; result.v += a[26]*b[26]; result.v += a[27]*b[27]; result.v += a[28]*b[28]; result.v += a[29]*b[29]; result.v += a[30]*b[30]; result.v += a[31]*b[31];
+    { f32 bv, av; av=a[0]; bv=b[0]; accum.v = av*bv; } { f32 bv, av; av=a[1]; bv=b[1]; accum.v += av*bv; } { f32 bv, av; av=a[2]; bv=b[2]; accum.v += av*bv; } { f32 bv, av; av=a[3]; bv=b[3]; accum.v += av*bv; } { f32 bv, av; av=a[4]; bv=b[4]; accum.v += av*bv; } { f32 bv, av; av=a[5]; bv=b[5]; accum.v += av*bv; } { f32 bv, av; av=a[6]; bv=b[6]; accum.v += av*bv; } { f32 bv, av; av=a[7]; bv=b[7]; accum.v += av*bv; } \
+    { f32 bv, av; av=a[8]; bv=b[8]; accum.v += av*bv; } { f32 bv, av; av=a[9]; bv=b[9]; accum.v += av*bv; } { f32 bv, av; av=a[10]; bv=b[10]; accum.v += av*bv; } { f32 bv, av; av=a[11]; bv=b[11]; accum.v += av*bv; } { f32 bv, av; av=a[12]; bv=b[12]; accum.v += av*bv; } { f32 bv, av; av=a[13]; bv=b[13]; accum.v += av*bv; } { f32 bv, av; av=a[14]; bv=b[14]; accum.v += av*bv; } { f32 bv, av; av=a[15]; bv=b[15]; accum.v += av*bv; } \
+    { f32 bv, av; av=a[16]; bv=b[16]; accum.v += av*bv; } { f32 bv, av; av=a[17]; bv=b[17]; accum.v += av*bv; } { f32 bv, av; av=a[18]; bv=b[18]; accum.v += av*bv; } { f32 bv, av; av=a[19]; bv=b[19]; accum.v += av*bv; } \
+    result.v = accum.v; { f32 bv, av; av=a[20]; bv=b[20]; result.v += av*bv; } { f32 bv, av; av=a[21]; bv=b[21]; result.v += av*bv; } { f32 bv, av; av=a[22]; bv=b[22]; result.v += av*bv; } { f32 bv, av; av=a[23]; bv=b[23]; result.v += av*bv; } \
+    { f32 bv, av; av=a[24]; bv=b[24]; result.v += av*bv; } { f32 bv, av; av=a[25]; bv=b[25]; result.v += av*bv; } { f32 bv, av; av=a[26]; bv=b[26]; result.v += av*bv; } { f32 bv, av; av=a[27]; bv=b[27]; result.v += av*bv; } { f32 bv, av; av=a[28]; bv=b[28]; result.v += av*bv; } { f32 bv, av; av=a[29]; bv=b[29]; result.v += av*bv; } { f32 bv, av; av=a[30]; bv=b[30]; result.v += av*bv; } { f32 bv, av; av=a[31]; bv=b[31]; result.v += av*bv; }
 
     i = 16;
     do {
@@ -5321,12 +5321,7 @@ s32 fn_8023C3CC();
 #pragma cplusplus off
 s32 fn_8023C3CC();
 #pragma cplusplus reset
-#pragma push
-#pragma scheduling 604
-#pragma cplusplus off
-#pragma cplusplus reset
-#pragma cplusplus off
-#pragma cplusplus reset
+#pragma scheduling 750
 s32 fn_8023C3CC(void *arg0) {
  s32 fn_8023B5D8(void *);
  s32 fn_8023C5BC(void *,void *);
@@ -5348,7 +5343,6 @@ s32 fn_8023C3CC(void *arg0) {
  M2C_FIELD(self,s32 *,0x34C)=0;
  return 0;
 }
-#pragma pop
 #pragma pop
 
 #pragma dont_inline off
