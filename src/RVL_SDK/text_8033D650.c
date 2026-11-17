@@ -2606,7 +2606,6 @@ extern f32 lbl_80570680,lbl_80570684,lbl_805754A8,lbl_805754B4,lbl_805754BC,lbl_
     }
 }
 #pragma opt_common_subs reset
-#pragma opt_propagation on
 #pragma push
 #pragma optimization_level 3
 void fn_80340C20(s32 arg0, s32 arg1) {
