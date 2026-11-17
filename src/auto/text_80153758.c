@@ -343,6 +343,14 @@ M2C_FIELD(arg0,u32*,0x338)=next;M2C_FIELD(arg0,f32*,0x33C)=fn_80381588(next);
 
 #pragma global_optimizer on
 #pragma opt_common_subs off
+#pragma push
+#pragma dont_inline off
+#pragma inline all
+static inline void ClearList1541F8(void *p) {
+    s32 i;
+    for(i=0;i<100;i++) M2C_FIELD(p,void**,0x1A4+i*4)=0;
+}
+#pragma pop
 void fn_801541F8(void *arg0, s32 arg1) {
     typedef struct Motion801541F8 {
         s32 type;
@@ -390,12 +398,14 @@ void fn_801541F8(void *arg0, s32 arg1) {
     extern s32 lbl_8056F4E8, lbl_8056F4EC, lbl_8056F4F0, lbl_8056F4F4, lbl_8056F4F8, lbl_8056F4FC;
     f32 fB, fA, fC, fD;
     f32 y, x;
+    u32 idx;
     u32 key;
     void *res;
     void *obj;
-    void **arr;
-    s32 cnt, sel, d;
+    struct { void **p; } arrays;
+    s32 sel, d;
     s32 n;
+    void *empty;
     u32 i, j, grp, k, group;
     struct { void *p; } player;
     struct { s32 value; } level;
@@ -408,7 +418,8 @@ void fn_801541F8(void *arg0, s32 arg1) {
     player.p = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
     level.value = fn_801BEBE8(player.p);
     fn_80154FC4(arg0);
-    for (n = 0; n < 100; n++) o->list[n] = 0;
+    empty=0;
+    for (n = 0; n < 100; n++) o->list[n] = empty;
     o->pos = o->count;
     o->total = o->count + 1;
     for (i = 0, j = 0; i < o->count; j += 4, i++) {
@@ -456,7 +467,8 @@ void fn_801541F8(void *arg0, s32 arg1) {
         }
     }
     grp = 0;
-    for (i = 0, cnt = 0; i < o->numParts; i++) {
+    n = 0;
+ for (i = 0; i < o->numParts; i++) {
         switch (i) {
         case 0:
             fn_80165394(o->parts[i], 0, 0, -1, lbl_80572F98, lbl_80572F98);
@@ -483,9 +495,9 @@ void fn_801541F8(void *arg0, s32 arg1) {
                     fn_80165394(o->parts[i], 1, 0, -1, lbl_80572F98, lbl_80572F98);
                 }
                 if (grp != o->pos) {
-                    cnt++;
-                    d = (u32)cnt % 10;
-                    fn_80165394(o->parts[i + 1], (u32)(cnt - d) / 10 + 0xC, 0, -1, lbl_80572F98, lbl_80572F98);
+                    n++;
+                    d = (u32)n % 10;
+                    fn_80165394(o->parts[i + 1], (u32)(n - d) / 10 + 0xC, 0, -1, lbl_80572F98, lbl_80572F98);
                     fn_80165394(o->parts[i + 2], d + 0xC, 0, -1, lbl_80572F98, lbl_80572F98);
                     fn_80165394(o->parts[i + 3], 0x16, 0, -1, lbl_80572F98, lbl_80572F98);
                     d = o->count % 10;
@@ -520,42 +532,42 @@ void fn_801541F8(void *arg0, s32 arg1) {
     fD = lbl_80572FD8;
     group = 0;
     k = 0;
-    for (i = 0; i < o->numParts; i++) {
-        arr = o->parts;
-        if (arr[i] == 0 || i == 0) continue;
-        switch (i) {
+    for (idx = 0; idx < o->numParts; idx++) {
+        arrays.p = o->parts;
+        if (arrays.p[idx] == 0 || idx == 0) continue;
+        switch (idx) {
         case 1:
             j = o->count * 6 + 5;
             tag1 = 0x534C5442;
             key = __lwbrx(&tag1, 0);
             j *= 4;
-            obj = *(void **)((u8 *)arr + j);
+            obj = *(void **)((u8 *)arrays.p + j);
 #pragma cplusplus on
             res = ((TagObj *)obj)->find(key);
 #pragma cplusplus reset
-            fn_80164F2C(*(void **)((u8 *)arr + j), arr[i], res);
+            fn_80164F2C(*(void **)((u8 *)arrays.p + j), arrays.p[idx], res);
             break;
         case 2:
             tag2 = 0x534C5443;
             key = __lwbrx(&tag2, 0);
-            obj = arr[5];
+            obj = arrays.p[5];
 #pragma cplusplus on
             res = ((TagObj *)obj)->find(key);
 #pragma cplusplus reset
-            fn_80164F2C(arr[5], arr[i], res);
-            obj = o->parts[i];
+            fn_80164F2C(arrays.p[5], arrays.p[idx], res);
+            obj = o->parts[idx];
             M2C_FIELD(obj, f32 *, 0x1E8) = fD;
             M2C_FIELD(obj, f32 *, 0x1EC) = fB;
             break;
         case 4:
             tag3 = 0x534C5443;
             key = __lwbrx(&tag3, 0);
-            obj = arr[(s32)(o->mine * 6) + 5];
+            obj = arrays.p[(s32)(o->mine * 6) + 5];
 #pragma cplusplus on
             res = ((TagObj *)obj)->find(key);
 #pragma cplusplus reset
-            fn_80164F2C(arr[(s32)(o->mine * 6) + 5], arr[i], res);
-            obj = o->parts[i];
+            fn_80164F2C(arrays.p[(s32)(o->mine * 6) + 5], arrays.p[idx], res);
+            obj = o->parts[idx];
             M2C_FIELD(obj, f32 *, 0x1E8) = fC;
             M2C_FIELD(obj, f32 *, 0x1EC) = fB;
             break;
@@ -566,85 +578,85 @@ void fn_801541F8(void *arg0, s32 arg1) {
 #pragma cplusplus on
             res = ((TagObj *)obj)->find(key);
 #pragma cplusplus reset
-            fn_80164F2C(obj, o->parts[i], res);
-            obj = o->parts[i];
+            fn_80164F2C(obj, o->parts[idx], res);
+            obj = o->parts[idx];
             M2C_FIELD(obj, f32 *, 0x1E8) = fA;
             M2C_FIELD(obj, f32 *, 0x1EC) = fB;
             break;
         default:
-            if ((i - 5) % 6 != 0) break;
-            if (i == 5) {
+            if ((idx - 5) % 6 != 0) break;
+            if (idx == 5) {
                 tag5 = 0x534C5441;
                 key = __lwbrx(&tag5, 0);
-                obj = arr[0];
+                obj = arrays.p[0];
 #pragma cplusplus on
                 res = ((TagObj *)obj)->find(key);
 #pragma cplusplus reset
-                fn_80164F2C(arr[0], arr[i], res);
+                fn_80164F2C(arrays.p[0], arrays.p[idx], res);
             } else {
                 tag6 = 0x534C5442;
                 key = __lwbrx(&tag6, 0);
-                j = (i - 6) * 4;
-                obj = *(void **)((u8 *)arr + j);
+                j = (idx - 6) * 4;
+                obj = *(void **)((u8 *)arrays.p + j);
 #pragma cplusplus on
                 res = ((TagObj *)obj)->find(key);
 #pragma cplusplus reset
-                fn_80164F2C(*(void **)((u8 *)arr + j), arr[i], res);
+                fn_80164F2C(*(void **)((u8 *)arrays.p + j), arrays.p[idx], res);
             }
             if (o->icons[k]) {
                 tag7 = 0x534C5443;
                 key = __lwbrx(&tag7, 0);
-                obj = o->parts[i];
+                obj = o->parts[idx];
 #pragma cplusplus on
                 res = ((TagObj *)obj)->find(key);
 #pragma cplusplus reset
-                fn_80164F2C(o->parts[i], o->icons[k], res);
+                fn_80164F2C(o->parts[idx], o->icons[k], res);
             }
             k++;
             if (group != o->pos) {
                 tag8 = 0x534C5444;
                 key = __lwbrx(&tag8, 0);
-                arr = o->parts + i;
+                arrays.p = o->parts + idx;
 #pragma cplusplus on
-                res = ((TagObj *)arr[0])->find(key);
+                res = ((TagObj *)arrays.p[0])->find(key);
 #pragma cplusplus reset
-                fn_80164F2C(arr[0], arr[1], res);
+                fn_80164F2C(arrays.p[0], arrays.p[1], res);
                 tag9 = 0x534C5445;
                 key = __lwbrx(&tag9, 0);
-                arr = o->parts + i;
+                arrays.p = o->parts + idx;
 #pragma cplusplus on
-                res = ((TagObj *)arr[0])->find(key);
+                res = ((TagObj *)arrays.p[0])->find(key);
 #pragma cplusplus reset
-                fn_80164F2C(arr[0], arr[2], res);
+                fn_80164F2C(arrays.p[0], arrays.p[2], res);
                 tag10 = 0x534C5446;
                 key = __lwbrx(&tag10, 0);
-                arr = o->parts + i;
+                arrays.p = o->parts + idx;
 #pragma cplusplus on
-                res = ((TagObj *)arr[0])->find(key);
+                res = ((TagObj *)arrays.p[0])->find(key);
 #pragma cplusplus reset
-                fn_80164F2C(arr[0], arr[3], res);
+                fn_80164F2C(arrays.p[0], arrays.p[3], res);
                 tag11 = 0x534C5447;
                 key = __lwbrx(&tag11, 0);
-                arr = o->parts + i;
+                arrays.p = o->parts + idx;
 #pragma cplusplus on
-                res = ((TagObj *)arr[0])->find(key);
+                res = ((TagObj *)arrays.p[0])->find(key);
 #pragma cplusplus reset
-                fn_80164F2C(arr[0], arr[4], res);
+                fn_80164F2C(arrays.p[0], arrays.p[4], res);
                 tag12 = 0x534C5448;
                 key = __lwbrx(&tag12, 0);
-                arr = o->parts + i;
+                arrays.p = o->parts + idx;
 #pragma cplusplus on
-                res = ((TagObj *)arr[0])->find(key);
+                res = ((TagObj *)arrays.p[0])->find(key);
 #pragma cplusplus reset
-                fn_80164F2C(arr[0], arr[5], res);
+                fn_80164F2C(arrays.p[0], arrays.p[5], res);
             } else {
                 tag13 = 0x534C5444;
                 key = __lwbrx(&tag13, 0);
-                arr = o->parts + i;
+                arrays.p = o->parts + idx;
 #pragma cplusplus on
-                res = ((TagObj *)arr[0])->find(key);
+                res = ((TagObj *)arrays.p[0])->find(key);
 #pragma cplusplus reset
-                fn_80164F2C(arr[0], arr[1], res);
+                fn_80164F2C(arrays.p[0], arrays.p[1], res);
             }
             group++;
             break;
