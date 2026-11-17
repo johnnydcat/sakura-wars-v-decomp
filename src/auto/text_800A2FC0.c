@@ -4605,10 +4605,10 @@ s32 fn_800AA110(void *arg0, void *arg1) {
  SwapWordPtrAD508((u32*)(record+20));
  SwapWordPtrAD508((u32*)(record+24));
  SwapWordPtrAD508((u32*)(record+28));
- M2C_FIELD(record,u32*,32)=SwapFloatAD508((f32*)(record+32));
- M2C_FIELD(record,u32*,36)=SwapFloatAD508((f32*)(record+36));
- M2C_FIELD(record,u32*,40)=SwapFloatAD508((f32*)(record+40));
- M2C_FIELD(record,u32*,44)=SwapFloatAD508((f32*)(record+44));
+   SwapFloatAD508((f32*)(record+32));
+  SwapFloatAD508((f32*)(record+36));
+  SwapFloatAD508((f32*)(record+40));
+  SwapFloatAD508((f32*)(record+44));
  SwapWordPtrAD508((u32*)(record+96));
  SwapWordPtrAD508((u32*)(record+100));
  if(lbl_80571CF8!=M2C_FIELD(record,f32*,0)||lbl_80571CF8!=M2C_FIELD(record,f32*,4)||lbl_80571CF8!=M2C_FIELD(record,f32*,8))M2C_FIELD(record,u32*,0x6C)|=1;
