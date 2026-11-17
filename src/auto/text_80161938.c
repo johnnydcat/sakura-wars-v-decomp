@@ -4607,7 +4607,6 @@ struct {u32 n;} firstCount;
 u32 var_r28_u32;
 u8 * var_r23_u8;
 u8 * var_r24_u8;
-arg2 = input2;
 fn_803AD26C(&stack298[0]);
 temp_ret.v = fn_803AD5E0((ScriptPair16D1F8 *)(arg1), 0);
 
