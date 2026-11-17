@@ -2460,12 +2460,12 @@ extern "C" void fn_801EBCCC(void*);
 extern "C" void fn_801E4890(void *arg0) {
     extern u8 lbl_803C6320[];
     extern f32 lbl_805741F4;
-    s32 n;
+    void *ctx;
     void *p;
-    s32 i;
     u8 *slot;
     u8 *rec;
-    void *ctx;
+    s32 n;
+    s32 i;
 
     if (M2C_FIELD(arg0, s32 *, 0x500) >= 0xE) fn_801ECAA8(arg0);
     fn_801EACFC(arg0);
@@ -2597,9 +2597,6 @@ case 13:
  } else {fn_801EC150(arg0);M2C_FIELD(arg0,s32*,0x500)=15;}
  fn_801E9400(arg0,17,0);fn_801E9400(arg0,18,0);fn_801E9400(arg0,13,0);fn_801E9400(arg0,0,1);
  fn_8001788C(arg0,lbl_803C6320+0xD7);break;
-
-
-
 case 14: { s32 i; 
  for(rec=(u8*)arg0,i=0;i<3;i++,rec+=4) if(M2C_FIELD(rec,void**,0xA0)&&fn_801F53F0(M2C_FIELD(rec,void**,0xA0))==4) break;
  if(M2C_FIELD(arg0,s32*,0x468)==6&&!fn_801FB884(M2C_FIELD(arg0,void**,0x94))) break;
@@ -3361,14 +3358,13 @@ s32 fn_801E6AF0(void *arg0, s32 arg1, void *arg2, s32 arg3) {
     #pragma cplusplus on
     s32 result; s32 &r31=result;
 #pragma cplusplus reset
-    struct {Tbl *p;} table;
+    f32 *a3 = (f32 *)arg3;
     f32 *a2 = (f32 *)arg2;
     u8 *a0 = (u8 *)arg0;
+    struct {Tbl *p;} table;
     const f32 *a1 = (const f32 *)arg1;
-    f32 *a3 = (f32 *)arg3;
     f32 f1;
     f32 x, y;
-    s32 n;
 
     table.p=(Tbl*)lbl_803C5C98;
     if (a1 == NULL || a2 == NULL) {
@@ -3378,8 +3374,7 @@ s32 fn_801E6AF0(void *arg0, s32 arg1, void *arg2, s32 arg3) {
     switch (fn_801E7ABC(a0)) {
     case 0:
         if (a1[0] < lbl_80574234 && a1[2] < lbl_8057423C) {
-            n = 0;
-            fn_8039EBFC(a2, table.p->c0[n], 0x10);
+            fn_8039EBFC(a2, table.p->c0[0], 0x10);
             f1 = a1[0];
             if (f1 < a2[0]) {
                 a2[0] = f1;
@@ -3389,8 +3384,7 @@ s32 fn_801E6AF0(void *arg0, s32 arg1, void *arg2, s32 arg3) {
                 a3[0] = lbl_80574240;
             }
         } else if (a1[0] > lbl_80574244 && a1[0] < lbl_80574248 && a1[2] > lbl_8057423C) {
-            n = 1;
-            fn_8039EBFC(a2, table.p->c0[n], 0x10);
+            fn_8039EBFC(a2, table.p->c0[1], 0x10);
             f1 = a1[2];
             a2[2] = f1;
             if (f1 < lbl_80574240) {
@@ -3401,8 +3395,7 @@ s32 fn_801E6AF0(void *arg0, s32 arg1, void *arg2, s32 arg3) {
                 a3[0] = lbl_8057424C;
             }
         } else if (a1[0] > lbl_80574250 && a1[0] < lbl_80574254 && a1[2] > lbl_80574258) {
-            n = 2;
-            fn_8039EBFC(a2, table.p->c0[n], 0x10);
+            fn_8039EBFC(a2, table.p->c0[2], 0x10);
             f1 = a1[0];
             a2[0] = f1;
             if (f1 < lbl_8057425C) {
@@ -3416,8 +3409,7 @@ s32 fn_801E6AF0(void *arg0, s32 arg1, void *arg2, s32 arg3) {
                 a3[0] = lbl_80574268;
             }
         } else if (a1[0] >= lbl_80574254) {
-            n = 3;
-            fn_8039EBFC(a2, table.p->c0[n], 0x10);
+            fn_8039EBFC(a2, table.p->c0[3], 0x10);
             f1 = a1[0];
             a2[0] = f1;
             if (f1 < lbl_8057426C) {
