@@ -7228,8 +7228,8 @@ void fn_800E26B0(void *arg0) {
     s32 idx;
     s32 count;
     s32 a, done;
-    s32 entryId;
-    struct { s32 type; u8 id; } info;
+    s32 entryId, entryType;
+    u8 rawId;
 
     switch (M2C_FIELD(arg0, s32 *, 0x58)) {
     case -1:
@@ -7299,10 +7299,10 @@ void fn_800E26B0(void *arg0) {
             if (M2C_FIELD((u8*)arg0 + (itemIndex / 9)*4, s32 *, 0x518) != 0) {
                 type = fn_800E2514(arg0, p);
                 idx = M2C_FIELD(arg0, s32 *, 0x514);
-                info.type=q[1];
-                info.id=((u8*)q)[0];
-                M2C_FIELD((u8 *)arg0 + idx * 0x10, s32 *, 0xA0) = info.type;
-                entryId=(s8)info.id;
+                entryType=q[1];
+                rawId=((u8*)q)[0];
+                M2C_FIELD((u8 *)arg0 + idx * 0x10, s32 *, 0xA0) = entryType;
+                entryId=(s8)rawId;
 
                 if (M2C_FIELD(arg0, s32 *, 4) & 0x8000) {
                     switch (type) {
@@ -8149,7 +8149,7 @@ flags=M2C_FIELD(file,u32*,4);
 if(flags&0x80000000) return;
 if((flags&0x40000000) || !(flags&0x20000000)) {fn_800179FC((s32)arg0,(void*)lbl_803BAA1C);goto error;}
 {
-void *map,*data,*rs;
+void *data,*rs,*map;
 data=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),0x41424441,M2C_FIELD(file,s32*,0x4c));
 file=M2C_FIELD(arg0,void**,0xc0);
 rs=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),0x41425253,M2C_FIELD(file,s32*,0x4c));
@@ -8655,7 +8655,7 @@ void fn_800E58E8(void *arg0) {
 
 #pragma use_lmw_stmw on
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
 #pragma cplusplus off
 void fn_800E597C(void *arg0);
 #pragma cplusplus reset
@@ -12404,7 +12404,7 @@ extern M2C_UNK lbl_803BC040[18];
 extern const u32 lbl_803BBFBC[];
 extern u8 *lbl_803F77F0[];
 M2C_UNK fn_8037EEDC(s32,u8,s32);
-s32 i; u8 k; u8 n; s32 r; s32 j; u32 c; u32 carryCount; s32 m; u8 q;
+s32 i; u8 k; u8 n; s32 r; s32 j; s32 c; u32 carryCount; u32 limit; s32 m; u8 q;
 if(count==0) return;
 n=lbl_803BC040[count]; fn_8037EEDC((s32)dst,0,n); k=0;
 for(i=count-1;i>=0;i--){
@@ -12413,7 +12413,7 @@ count=byte.value&15; p=lbl_803F77F0[k];
 for(r=0;r<count;r++) {
 for(j=n-lbl_803BBFBC[k],m=0;j<n;j++,m++) dst[j]+=p[m];
 }
-for(c=n-1,carryCount=c-(n-lbl_803BBFBC[k+1]);(s32)carryCount>0;carryCount--,c--){
+limit=n-lbl_803BBFBC[k+1]; for(c=n-1;limit<c;c--){
 q=dst[c]/10; dst[c-1]+=q; dst[c]%=10;
 }
 k++;
@@ -12421,7 +12421,7 @@ count=byte.value>>4; p=lbl_803F77F0[k];
 for(r=0;r<count;r++) {
 for(j=n-lbl_803BBFBC[k],m=0;j<n;j++,m++) dst[j]+=p[m];
 }
-for(c=n-1,carryCount=c-(n-lbl_803BBFBC[k+1]);(s32)carryCount>0;carryCount--,c--){
+limit=n-lbl_803BBFBC[k+1]; for(c=n-1;limit<c;c--){
 q=dst[c]/10; dst[c-1]+=q; dst[c]%=10;
 }
 k++;
