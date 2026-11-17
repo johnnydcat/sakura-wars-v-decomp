@@ -27,14 +27,6 @@ typedef const void *Arg801C548C;
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-static inline void CompactSlots801C4BD0(void *owner, u32 off, u32 from, u32 to) {
- u32 j;
- for(j=from;j<to;j++){u32 *row=(u32*)((u8*)M2C_FIELD(owner,void**,0x48)+j*4+off);u32 value=row[1];row[0]=value;}
-}
-#pragma pop
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
 static inline void SetSlotLow8019C804(s32 id, u32 lo) {
  extern s32 lbl_8056FF6C;
  extern s32 lbl_8056FF68;
