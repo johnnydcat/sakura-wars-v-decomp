@@ -833,8 +833,10 @@ static inline f32 ReadSwapF32(f32 *p) {
     u32 u = __lwbrx(&v, 0);
     return *(f32 *)&u;
 }
-static inline f32 ReadSwapAt_80051530(f32 *v) {
-    u32 u = __lwbrx(v, 0);
+static inline f32 ReadSwapAt_80051530(f32 *v, f32 *src) {
+    u32 u;
+    *v = *src;
+    u = __lwbrx(v, 0);
     return *(f32 *)&u;
 }
 f32 fn_8039E128(f32);
@@ -33111,7 +33113,7 @@ f32 *p;
 u32 startFrame, endFrame;
 s32 kind,i,count; s32 trackIndex; void *trackData; s32 allocationSize;
 f32 duration; f32 frameTime;
-f32 swapRaw; u32 swapWord; f32 *swapAt;
+u32 swapWord; f32 swapRaw; f32 *swapAt;
 if(M2C_FIELD(arg0,u32*,0)&0x40000000)return;
 initial=M2C_FIELD(arg0,void**,0x2C);
 count=(s32)ABDA_SWAP32(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x28),void**,0x30),u32*,0));
@@ -33184,11 +33186,11 @@ if(!fn_800539CC(arg0))goto fail;
 trackData=M2C_FIELD(arg0,void**,0x2C);
 trackData=M2C_FIELD(trackData,void**,0xA4);
 count=SwapU32_80048E44(M2C_FIELD(trackData,u32*,0));
-swapAt=&swapRaw;
 for(trackIndex=0;trackIndex<count;trackIndex++){
 p=M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0xA4),void***,4)[trackIndex],f32**,4);
+swapAt=&swapRaw;
 swapRaw=*p; swapWord=__lwbrx(swapAt,0); frameTime=*(f32*)&swapWord;
-if(frameTime<0.0f)goto fail;
+if(frameTime<lbl_805714E8)goto fail;
 frameTime=ReadSwapF32(p);
 M2C_FIELD(arg0,f32*,0xA4)+=frameTime;
 }
