@@ -5695,7 +5695,7 @@ void fn_800AC630(void *arg0) {
     }
 }
 
-void fn_800AC6A4(void *arg0) {
+void fn_800AC6A4(void * __restrict arg0) {
     typedef Vtx18_800AC6A4 V18;
     typedef struct { u32 c[4]; } C16;
     void *fn_8000D760(s32);
@@ -5727,24 +5727,27 @@ void fn_800AC6A4(void *arg0) {
     C16 colors;
     f32 rect[4];
     f32 pt[4];
+    u8 *hdr;
+    u8 *strip;
+    s32 multi;
+    s32 triangleIndex;
     void *mtx;
     void *data;
     s32 lastTex;
     f32 w, h;
     f32 scale;
     f32 rad;
-    s32 i, j, k, cull, multi, nquads, ntris, a, b, n;
+    s32 i, j, k, cull, nquads, ntris, a, b, n;
     u32 tex0, tex1;
     f32 texWidth, texHeight;
     u32 col;
-    u8 *strip;
-    u8 *hdr;
+
+    s32 quadIndex;
     struct {u8 *p;} q20, q30, q40, q50;
     V18 *v;
     void *obj;
     void *tex;
     s32 idx;
-    s32 triangleIndex;
 
     colors = lbl_803B9088;
     if (M2C_FIELD(arg0, void **, 0x110) == NULL || !(M2C_FIELD(M2C_FIELD(arg0, void **, 0x110), u32 *, 4) & 0x20000000)) return;
@@ -5893,7 +5896,7 @@ void fn_800AC6A4(void *arg0) {
             }
             v = verts;
             i = 0;
-            for (k = 0; k < nquads; k++) {
+            for (quadIndex = 0; quadIndex < nquads; quadIndex++) {
                 if (j) {
                     fn_800AD88C((s32)(4.0f * (M2C_FIELD(strip, f32 *, 0x48) - M2C_FIELD(strip, f32 *, 0x28))),
                                 (s32)(4.0f * (M2C_FIELD(strip, f32 *, 0x4C) - M2C_FIELD(strip, f32 *, 0x2C))),
