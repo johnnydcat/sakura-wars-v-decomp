@@ -12,6 +12,10 @@ static inline bool MenuTrigger8014(u64 mask) {
  if (!lbl_8056FF40 || !fn_80188764()) return 0;
  return (M2C_FIELD(lbl_8056FF40,u32*,0x84)&mask)>0;
 }
+static inline s32 obj454NeFF68_8014(void *o) {
+ extern void *lbl_8056FF68;
+ return M2C_FIELD(o,u32*,0x454)!=M2C_FIELD(lbl_8056FF68,u32*,0x8);
+}
 static inline bool MenuRepeat8014(u64 mask) {
  extern void *lbl_8056FF40;
  s32 fn_80188764(void);
@@ -2918,7 +2922,10 @@ extern "C" s32 fn_80150234(void *arg0) {
             M2C_FIELD(arg0, f32 *, 0x54) = lbl_80572F6C;
             fn_8016FB80(1);
             fn_8015351C(arg0, M2C_FIELD(lbl_8056FFBC, void **, 0x68));
-            changeScene50234(M2C_FIELD(lbl_8056FFBC, void **, 0x68));
+            obj = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
+            if (M2C_FIELD(lbl_8056FF68, u32 *, 0x8) != M2C_FIELD(obj, u32 *, 0x454)) {
+                fn_8019C7D0(lbl_8056FF88, M2C_FIELD(obj, u32 *, 0x454), 0);
+            }
             ((SoundIface *)((u8 *)arg0 + 0x34))->play(0x78);
         }
         M2C_FIELD(arg0, f32 *, 0x35C) = lbl_80572F68;
