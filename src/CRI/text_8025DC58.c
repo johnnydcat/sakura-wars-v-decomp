@@ -1,5 +1,15 @@
 /* Functions from 0x8025DC58 to 0x8026B7B4, a part of text_8025DC58.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#pragma push
+#pragma dont_inline off
+#pragma inline all
+#pragma inline_max_size 1000
+static inline s32 CriEscapeRun64004(u32 bits) {
+    s32 run = (s32)((bits >> 11) & 65535) >> 2;
+    return (s8)((u32)run >> 8);
+}
+#pragma pop
+
 
 
 
@@ -5905,6 +5915,7 @@ void fn_8025F81C(void *arg0) {
 void fn_8025FE6C(void *arg0) {
 u32 x0,y0,x1,y1,x2,y2,x3,y3;
 u32 *out; u8 *a,*b; s32 stride,i;
+struct {s32 row;} loop;
 b=M2C_FIELD(arg0,u8**,0x28); a=M2C_FIELD(arg0,u8**,0x24);
 out=M2C_FIELD(arg0,u32**,0x18); stride=M2C_FIELD(arg0,s32*,0x20);
 __dcbt(b,0);
@@ -5941,7 +5952,7 @@ out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(a1,b1);
 out[16]=AvgPel8025A8D0(a2,b2); out[17]=AvgPel8025A8D0(a3,b3);
 a+=stride; b+=stride; out+=2; if(i==7) out+=16;
 } break; }
-case 3: { u32 a0,b0,a1,b1,a2,b2,a3,b3,a4,b4; a-=3; b-=3; for(i=0;i<16;i++) {
+case 3: { u32 a0,b0,a1,b1,a2,b2,a3,b3,a4,b4; a-=3; b-=3; for(loop.row=0;loop.row<16;loop.row++) {
 __dcbt(b,stride);
 a0=*(u32*)a; b0=*(u32*)b; a1=*(u32*)(a+4); b1=*(u32*)(b+4);
 a2=*(u32*)(a+8); b2=*(u32*)(b+8); a3=*(u32*)(a+12); b3=*(u32*)(b+12);
@@ -5953,7 +5964,7 @@ y3=(b3<<24)|(b4>>8);
 out[0]=AvgPel8025A8D0(x0,y0); out[1]=AvgPel8025A8D0(x1,y1);
 out[16]=AvgPel8025A8D0(x2,y2);
 out[17]=AvgPel8025A8D0((a3<<24)|(a4>>8),y3);
-a+=stride; b+=stride; out+=2; if(i==7) out+=16;
+a+=stride; b+=stride; out+=2; if(loop.row==7) out+=16;
 } break; }
 }
 }
@@ -7894,8 +7905,9 @@ case 4:case 5:case 6:case 7:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
 bits<<=1;
 M2C_FIELD(arg1,s32*,0xc)=20;
-M2C_FIELD(arg1,s32*,0)=(s8)((u32)((s32)((bits>>11)&65535)>>2)>>8);
-value=(s8)((bits>>13)&255);
+ magnitude=(s32)((bits>>11)&65535)>>2;
+ M2C_FIELD(arg1,s32*,0)=(s8)((u32)magnitude>>8);
+ value=(s8)((bits>>13)&255);
  if(((bits>>13)&127)==0){value=(value<<1)|((bits>>5)&255);M2C_FIELD(arg1,s32*,0xc)=28;}
  if(value<0){M2C_FIELD(arg1,s32*,8)=1;value=-value;}else M2C_FIELD(arg1,s32*,8)=0;
  M2C_FIELD(arg1,s32*,4)=value;
