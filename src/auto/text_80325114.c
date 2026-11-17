@@ -34,26 +34,6 @@ typedef struct GXMemCap8032 {
     u32 blendMode : 1;
     u32 pad : 5;
 } GXMemCap8032;
-#define MEMOFS_TEXSRT8032(c) ((c).texMap * 0x20)
-#define MEMOFS_TEXGEN8032(c) (MEMOFS_TEXSRT8032(c) + (c).texSRT * 0x14)
-#define MEMOFS_CHAN8032(c) (MEMOFS_TEXGEN8032(c) + (c).texCoordGen * 4)
-#define MEMOFS_MATCOL8032(c) (MEMOFS_CHAN8032(c) + (c).chanCtrl * 4)
-#define MEMOFS_SWAP8032(c) (MEMOFS_MATCOL8032(c) + (c).matCol * 4)
-#define MEMOFS_ALP8032(c) (MEMOFS_SWAP8032(c) + (c).tevSwap * 4)
-#define MEMOFS_BLEND8032(c) (MEMOFS_ALP8032(c) + (c).alpComp * 4)
-#define MEMOFS_INDSTAGE8032(c) (MEMOFS_BLEND8032(c) + (c).blendMode * 4)
-#define MEMOFS_INDSRT8032(c) (MEMOFS_INDSTAGE8032(c) + (c).indStage * 4)
-#define MEMOFS_TEV8032(c) (MEMOFS_INDSRT8032(c) + (c).indSRT * 0x14)
-static inline u32 OfsTexSRT8032(const GXMemCap8032 *c) { return c->texMap * 0x20; }
-static inline u32 OfsTexGen8032(const GXMemCap8032 *c) { return OfsTexSRT8032(c) + c->texSRT * 0x14; }
-static inline u32 OfsChan8032(const GXMemCap8032 *c) { return OfsTexGen8032(c) + c->texCoordGen * 4; }
-static inline u32 OfsMatCol8032(const GXMemCap8032 *c) { return OfsChan8032(c) + c->chanCtrl * 4; }
-static inline u32 OfsSwap8032(const GXMemCap8032 *c) { return OfsMatCol8032(c) + c->matCol * 4; }
-static inline u32 OfsAlp8032(const GXMemCap8032 *c) { return OfsSwap8032(c) + c->tevSwap * 4; }
-static inline u32 OfsBlend8032(const GXMemCap8032 *c) { return OfsAlp8032(c) + c->alpComp * 4; }
-static inline u32 OfsIndStage8032(const GXMemCap8032 *c) { return OfsBlend8032(c) + c->blendMode * 4; }
-static inline u32 OfsIndSRT8032(const GXMemCap8032 *c) { return OfsIndStage8032(c) + c->indStage * 4; }
-static inline u32 OfsTev8032(const GXMemCap8032 *c) { return OfsIndSRT8032(c) + c->indSRT * 0x14; }
 #pragma cplusplus on
 extern "C" s32 MEMAllocFromAllocator(s32,s32);
 extern "C" void *fn_8032A2D0(void *,void *);
