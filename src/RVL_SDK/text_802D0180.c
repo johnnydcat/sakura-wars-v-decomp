@@ -2015,7 +2015,7 @@ chunk=remaining<251?remaining:251;
 address=lbl_805703C8+lbl_805703CC;
 msg[0]=address;msg[1]=address>>8;msg[2]=address>>16;msg[3]=address>>24;
 i.v=0;
-for(;chunk>i.v;++i.v) msg[i.v+4]=((u8 *)((u32)lbl_805703CC+i.v+((u32)base+0xE8)))[8];
+for(;chunk>i.v;++i.v) msg[i.v+4]=((u8 *)(((u32)base+0xE8)+((u32)lbl_805703CC+i.v)))[8];
 lbl_805703CC+=chunk;
 WUD_DEBUGPrint((s32)(base+0x8D8),lbl_805703CC);
 BTM_VendorSpecificCommand(0xFC4C,(u8)(chunk+4),msg,(void (*)(void))fn_802D0740);
@@ -2066,25 +2066,36 @@ BTM_VendorSpecificCommand(0xFC4F,1,&lbl_805703B4,(void (*)(void))fn_802D09A0);
 
 #pragma opt_propagation off
 #pragma global_optimizer off
+static void ReadWords802D0BC0(u8 *t) {
+    extern s32 lbl_805703C8, lbl_805703D0;
+    extern u8 lbl_80419158[];
+    u32 lo2, hi2, lo, hi;
+    lo2 = (t[3] << 8) + t[2]; hi2 = (t[7] << 8) + t[6];
+    lo = (lo2 << 8) + t[1]; hi = (hi2 << 8) + t[5];
+    lbl_805703C8 = (lo << 8) + lbl_80419158[0xE8];
+    lbl_805703D0 = (hi << 8) + t[4];
+}
 void fn_802D0BC0(void) {
     void WUD_DEBUGPrint(s32, ...);
     void fn_802D09A0(s32);
     void fn_802D0B60(void);
     void BTM_VendorSpecificCommand(u16, u8, void *, void (*)(void));
     extern u8 lbl_80419158[];
+    extern u8 lbl_80419240[8];
     extern s32 __OSInIPL;
     extern u8 lbl_805703B4;
     extern s32 lbl_805703C8;
     extern s32 lbl_805703D0;
-    struct { u8 *v; } t;
-    u32 lo, hi, lo2, hi2;
+    u8 *t;
+ u32 lo, hi, lo2, hi2;
 
     WUD_DEBUGPrint((s32)(lbl_80419158 + 0x938));
-    t.v = lbl_80419158 + 0xE8;
-    lo2 = (t.v[3] << 8) + t.v[2]; hi2 = (t.v[7] << 8) + t.v[6];
-    lo = (lo2 << 8) + t.v[1]; hi = (hi2 << 8) + t.v[5];
-    lbl_805703C8 = (lo << 8) + lbl_80419158[0xE8];
-    lbl_805703D0 = (hi << 8) + t.v[4];
+    t = lbl_80419240;
+    
+ lo2 = (t[3] << 8) + t[2]; hi2 = (t[7] << 8) + t[6];
+ lo = (lo2 << 8) + t[1]; hi = (hi2 << 8) + t[5];
+ lbl_805703C8 = (lo << 8) + lbl_80419158[0xE8];
+ lbl_805703D0 = (hi << 8) + t[4];
     if (__OSInIPL != 0) {
         WUD_DEBUGPrint((s32)(lbl_80419158 + 0x954));
         BTM_VendorSpecificCommand(0xFC0A, 9, lbl_80419158 + 0xDC, fn_802D0B60);
@@ -2583,7 +2594,7 @@ void fn_802D1BD0(u32 arg0, u8 *arg1) {
     u8 tmp[6];
 
     WUD_DEBUGPrint((s32) (str + 0xa7c));
-    switch ((s32)arg0) {
+    switch (arg0) {
     case 0:
         memcpy(p + 0x702, data, 6);
         WUD_DEBUGPrint((s32) (str + 0xa98));
