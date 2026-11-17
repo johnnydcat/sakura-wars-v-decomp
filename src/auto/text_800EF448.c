@@ -12655,7 +12655,7 @@ s32 fn_80103750(s32 arg0, s32 arg1) {
 s32 fn_80103784(s32 arg0, s32 arg1) {
     M2C_UNK fn_8037EDD0(s32, s32, M2C_UNK);
     M2C_UNK fn_8019F2E8();
-    void fn_80103ABC(s32, s32);
+    void fn_80103ABC();
     extern s32 lbl_8056FFBC;
     s32 *var_r31;
     s32 var_r30;
