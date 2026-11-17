@@ -8927,15 +8927,12 @@ void fn_80245CF0(void) {
 
 #pragma push
 #pragma opt_propagation off
-#pragma opt_strength_reduction off
 #pragma cplusplus off
 void fn_80245DA8(void);
 #pragma cplusplus reset
 #pragma cplusplus off
 void fn_80245DA8(void);
 #pragma cplusplus reset
-#pragma opt_propagation on
-#pragma opt_lifetimes off
 #pragma cplusplus on
 extern "C" void fn_80245DA8(void) {
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
