@@ -8843,8 +8843,9 @@ void fn_80245CF0(void);
 #pragma cplusplus reset
 #pragma cplusplus off
 #pragma cplusplus reset
-#pragma opt_propagation on
-#pragma peephole 3
+#pragma opt_propagation off
+#pragma peephole on
+#pragma use_lmw_stmw off
 void fn_80245CF0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     register HookState *state = &lbl_80460E38;
