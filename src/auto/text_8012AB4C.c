@@ -16155,6 +16155,7 @@ extern "C" void fn_8013E914(void *arg0) {
         break;
     }
 }
+#pragma scheduling reset
 #pragma pop
 
 #pragma cplusplus reset
