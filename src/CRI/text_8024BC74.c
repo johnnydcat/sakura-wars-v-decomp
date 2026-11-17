@@ -9700,8 +9700,6 @@ static inline void ClearTail_802559F8(s64 *p) {
 #pragma cplusplus off
 s32 fn_802559F8(void *arg0);
 #pragma cplusplus reset
-#pragma push
-#pragma opt_strength_reduction off
 s32 fn_802559F8(void *arg0) {
     typedef s32 (*CreateFn)(void *, void *);
     typedef void (*BindFn)(s32, s32);
@@ -9710,8 +9708,6 @@ s32 fn_802559F8(void *arg0) {
     CriZeroSub559F8 *b;
     u8 *desc;
     s32 i;
-    CreateFn create;
-    s32 size, flags, handle;
 
     a = (s64 *) arg0;
     for (i = 0; i < 17; i++) {
@@ -9733,7 +9729,6 @@ s32 fn_802559F8(void *arg0) {
     for (i = 0; i < 11; i++) {
         b->arr[51 + i] = 0;
     }
-    create = M2C_FIELD(arg0, CreateFn *, 0xD3C);
     desc = (u8 *) arg0 + 0x9C4;
     M2C_FIELD(desc, s32 *, 0x24) = M2C_FIELD(arg0, s32 *, 0xC8C);
     M2C_FIELD(desc, void **, 0x20) = (u8 *) arg0 + 0x300;
@@ -9741,7 +9736,7 @@ s32 fn_802559F8(void *arg0) {
     M2C_FIELD(desc, s32 *, 0x2C) = M2C_FIELD(arg0, s32 *, 0xD4C);
     M2C_FIELD(desc, void **, 0x28) = (u8 *) arg0 + 0xCF0;
     M2C_FIELD(desc, s32 *, 0x1C) = M2C_FIELD(arg0, s32 *, 0xD0C);
-    h0 = create(arg0, desc);
+    h0 = M2C_FIELD(arg0, CreateFn *, 0xD3C)(arg0, desc);
     M2C_FIELD(desc, s32 *, 0x1C) = M2C_FIELD(arg0, s32 *, 0xD10);
     h1 = M2C_FIELD(arg0, CreateFn *, 0xD3C)(arg0, desc);
     M2C_FIELD(desc, s32 *, 0x1C) = M2C_FIELD(arg0, s32 *, 0xD14);
@@ -9763,7 +9758,7 @@ s32 fn_802559F8(void *arg0) {
     M2C_FIELD(arg0, BindFn *, 0xC84)(M2C_FIELD(arg0, s32 *, 0xD20), h5);
     return 0;
 }
-#pragma pop
+#pragma scheduling 750
 #pragma opt_strength_reduction reset
 
 #pragma use_lmw_stmw on
@@ -9868,6 +9863,18 @@ void fn_80256028(void *arg0) {
 #pragma cplusplus off
 void fn_80256080(void *arg0);
 #pragma cplusplus reset
+static inline void init56080(void *p, s32 mode) {
+    CriEntries56080 entries;
+    s32 height;
+    s32 width;
+    entries.p = (s32 *)((u8 *)p + 0xAA4);
+    height = M2C_FIELD(p, s16 *, 0xC0E);
+    width = M2C_FIELD(p, s16 *, 0xC0C);
+    entries.p[1] = width;
+    M2C_FIELD(p, s32 *, 0xAA0) = mode;
+    entries.p[3] = width;
+    entries.p[5] = height; entries.p[7] = height; entries.p[9] = height; entries.p[11] = height;
+}
 void fn_80256080(void *arg0) {
  CriEntries56080 entries;
  s32 mode;
@@ -12877,11 +12884,11 @@ c1=(a1<<16)|*(u16*)(a+8); d1=(b1<<16)|*(u16*)(b+8);
 out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(c1,d1);
 a+=stride; b+=stride; out+=2;
 } break; }
-case 3: { u32 b0,a1,b1,a0,b2; struct {u32 value;} a2; a-=3; b-=3; for(i=0;i<8;i++) {
+case 3: { u32 b0,a1,b1,a0,b2; union {u32 value; u32 raw;} a2; a-=3; b-=3; for(i=0;i<8;i++) {
 a1=*(u32*)(a+4); b1=*(u32*)(b+4);
-a0=*(u32*)a; b0=*(u32*)b; a2.value=*(u32*)(a+8); b2=*(u32*)(b+8);
+a0=*(u32*)a; b0=*(u32*)b; a2.raw=*(u32*)(a+8); b2=*(u32*)(b+8);
 a0=(a0<<24)|(a1>>8); b0=(b0<<24)|(b1>>8);
-a2.value=(a1<<24)|(a2.value>>8); b2=(b1<<24)|(b2>>8);
+a2.value=(a1<<24)|(a2.raw>>8); b2=(b1<<24)|(b2>>8);
 out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(a2.value,b2);
 a+=stride; b+=stride; out+=2;
 } break; }
