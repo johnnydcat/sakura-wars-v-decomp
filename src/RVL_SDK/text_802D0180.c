@@ -547,6 +547,7 @@ extern s32 lbl_8056F638, lbl_805703C0;
 extern u8 lbl_804AA450[];
 extern const u8 lbl_803D7B60[];
 extern char lbl_80419970[24], lbl_80419988[27];
+u8 lbl_804AA480[1872]={0};
 #pragma push
 #pragma force_active on
 #pragma pool_data on
