@@ -40,7 +40,6 @@ static Pmf_98794 pmf6_98794 = { 0, -1, fn_80098594 };
 static Pmf_98794 pmf7_98794 = { 0, -1, fn_800985B0 };
 
 #pragma opt_propagation on
-#pragma scheduling 750
 void fn_80098794(void) {
     extern Pmf_98794 lbl_803C9750;
     Entry_98794 *e = lbl_803EAFC0;
