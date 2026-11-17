@@ -2803,11 +2803,11 @@ static inline u8 *AllocDevSlotB_802CEA50(u8 *str) {
     u8 *q;
     s32 n;
     u8 *base;
-    base = lbl_804AA480;
     level = OSDisableInterrupts();
+    base = lbl_804AA480;
     if (base[0x6E9] == 0) {
         q = base; dev = 0;
-        for (n = 0; n < 10; q += 0x60, n++) if (q[0x13D] == 0) { WUD_DEBUGPrint((s32)(str + 0x2CC), n); dev = base + n * 0x60 + 0xE4; break; }
+        for (n = 0; n < 10; q += 0x60, n++) if (q[0x13D] == 0) { WUD_DEBUGPrint((s32)(str + 0x2CC), n); dev = base + 0xE4 + n * 0x60; break; }
     } else dev = *M2C_FIELD(base, u8 ***, 0x18);
     OSRestoreInterrupts(level);
     return dev;
