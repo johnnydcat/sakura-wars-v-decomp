@@ -158,6 +158,7 @@ s32 fn_802057B0(void *arg0) {
 }
 #pragma opt_propagation reset
 #pragma opt_common_subs reset
+#pragma optimization_level reset
 
 #pragma cplusplus on
 extern "C" void fn_8020596C(void *arg0) {
