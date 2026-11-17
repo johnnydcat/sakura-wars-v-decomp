@@ -7335,7 +7335,6 @@ u8 *g=lbl_8046E730;
 u8 *constants=lbl_803CFC88;
 void *obj;
 s32 *cfg;
-s32 *eg;
 if(!arg0) {fn_8024E658((s32)lbl_803CFFB0);return;}
 obj=M2C_FIELD(g,void **,8);
 if(obj) M2C_FIELD(*(void **)obj,void (**)(void *,void *),0x24)(obj,lbl_804124B8+4);
@@ -7353,7 +7352,7 @@ fn_8024E50C();
 config[2]-=2;if(config[2]<0) config[2]=0;
 if(M2C_FIELD(g,s32 *,0)==0) {
 fn_8022CDB0();fn_802426C4();fn_802418A4();fn_80243A18();
-if(fn_8024E7F0()!=0) {eg=(s32 *)(g+0x10);eg[0x1A]=-101;fn_8024E658((s32)(lbl_803CFFB0+0x27));}
+if(fn_8024E7F0()!=0) {M2C_FIELD(g+16,s32 *,0x68)=-101;fn_8024E658((s32)(lbl_803CFFB0+0x27));}
 fn_80251C54(cfg);
 lbl_80471D8C=0;
 if(fn_80251E80((s32)(M2C_FIELD(constants,f32 *,0x320)* *(f32 *)config+M2C_FIELD(constants,f32 *,0x31C)))!=0) fn_8024E658((s32)(lbl_803CFFB0+0x4C));
@@ -7385,7 +7384,7 @@ if(obj) M2C_FIELD(*(void **)obj,void (**)(void *,void *),0x24)(obj,lbl_804124B8+
  #pragma cplusplus reset
  #pragma opt_store_scheduling on
  #pragma push
- #pragma global_optimizer on
+#pragma global_optimizer off
 void fn_80251C54(void *arg0) {
     extern u8 lbl_8046E740[];
     extern f32 lbl_803CFFAC[];
@@ -7406,13 +7405,9 @@ void fn_80251C54(void *arg0) {
         M2C_FIELD(p, s32 *, 0xC) = 1;
         M2C_FIELD(p, s32 *, 0x10) = 0;
     }
-    {
-        s32 zero = 0;
-        s32 one = 1;
-        M2C_FIELD(p, s32 *, 0x38) = one;
-        M2C_FIELD(p, s32 *, 0x3C) = zero;
-        M2C_FIELD(p, s32 *, 0x34F0) = zero;
-    }
+    M2C_FIELD(p, s32 *, 0x38) = 1;
+    M2C_FIELD(p, s32 *, 0x3C) = 0;
+    M2C_FIELD(p, s32 *, 0x34F0) = 0;
 }
 #pragma pop
 #pragma opt_store_scheduling reset
@@ -7470,6 +7465,8 @@ void fn_80251D28(void) {
     void fn_80254510(void *, s32);
     s32 fn_80272AA0(void);
     typedef void (*Fn)(void *, void *);
+    extern u8 lbl_8046E730[];
+    extern u8 lbl_8046E740[];
     extern u8 lbl_8041258C[];
     u8 *g;
     s32 *entry;
@@ -9889,19 +9886,25 @@ void fn_80256080(void *arg0);
 #pragma cplusplus reset
 #pragma scheduling 750
 void fn_80256080(void *arg0) {
- CriEntries56080 entries;
- s32 mode;
- s32 height;
- s32 width;
- entries.p = (s32 *)((u8 *)arg0 + 0xAA4);
- mode = 4;
- if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) mode = -1;
- height = M2C_FIELD(arg0, s16 *, 0xC0E);
- width = M2C_FIELD(arg0, s16 *, 0xC0C);
- entries.p[1] = width;
- M2C_FIELD(arg0, s32 *, 0xAA0) = mode;
- entries.p[3] = width;
- entries.p[5] = height; entries.p[7] = height; entries.p[9] = height; entries.p[11] = height;
+    CriEntries56080 entries;
+    s32 mode;
+    s32 height;
+    s32 width;
+
+    entries.p = (s32 *)((u8 *)arg0 + 0xAA4);
+    mode = 4;
+    if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) {
+        mode = -1;
+    }
+    height = M2C_FIELD(arg0, s16 *, 0xC0E);
+    width = M2C_FIELD(arg0, s16 *, 0xC0C);
+    entries.p[1] = width;
+    M2C_FIELD(arg0, s32 *, 0xAA0) = mode;
+    entries.p[3] = width;
+    entries.p[5] = height;
+    entries.p[7] = height;
+    entries.p[9] = height;
+    entries.p[11] = height;
 }
 #pragma pop
 #pragma peephole on
@@ -11823,8 +11826,8 @@ s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2) {
     u8 *buf;
     u8 *self;
     struct { s32 value; } n;
-    struct { s32 value; } ret;
     struct { s32 value; } found;
+    struct { s32 value; } ret;
     s32 size;
 
     self = (u8 *) arg0;
@@ -13147,8 +13150,11 @@ void fn_8025B0C0(s32 arg0) {
     extern u8 lbl_80472390[];
     u8 *base = lbl_80472390;
     u8 *hdr;
+    s32 *q;
     s32 *p;
+    s32 z = 0;
 
+    q = (s32 *)(base + z);
     fn_8025B1C4();
     fn_8025B6D8();
     fn_8025BA74();
@@ -13156,7 +13162,7 @@ void fn_8025B0C0(s32 arg0) {
     fn_8025BEC4();
     fn_8025C00C();
     hdr = lbl_80472390;
-    fn_8025C3FC(&((Hdr *) hdr)->head[0]);
+    fn_8025C3FC(q);
     fn_8025C5A4();
     fn_8025CCC8();
     fn_8025CEF4();
