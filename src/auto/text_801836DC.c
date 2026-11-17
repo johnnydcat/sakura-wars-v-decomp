@@ -4987,7 +4987,7 @@ void fn_8018A8E0(void *arg0) {
     s32 i13;
     void *stage;
     s32 value, base, count, kind, idx3;
-    struct {s32 value;} valid0,valid1,valid2,valid3;
+    s32 valid0,valid1,valid2,valid3;
     void *mgr, *v, *actorA, *p, *actorB;
     fn_803ABC60();
     if (M2C_FIELD(arg0, u32 *, 0x48) & 3) return;
@@ -5028,8 +5028,7 @@ void fn_8018A8E0(void *arg0) {
         if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x70), s16 *, 0x1C) == 0)
             p = M2C_FIELD(M2C_FIELD(arg0, void **, 0x88), u8 **, 0x238) + 0x5BC;
         else {
-            idx3 = (M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), s32 *, 0x94) - 1) * 8 + 0x6D4;
-            p = &M2C_FIELD(M2C_FIELD(arg0, void **, 0x88), u8 **, 0x238)[idx3];
+            p = M2C_FIELD(M2C_FIELD(arg0, void **, 0x88), u8 **, 0x238) + ((M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), s32 *, 0x94) - 1) * 8 + 0x6D4);
         }
         fn_801A2CF0(Manager951B4(0xA8), M2C_FIELD(p, s32 *, 0), 0, M2C_FIELD(p, f32 *, 4));
         if (!(M2C_FIELD(arg0, u32 *, 0x48) & 0x11))
@@ -5054,8 +5053,7 @@ void fn_8018A8E0(void *arg0) {
         if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x70), s16 *, 0x1C) == 0)
             p = M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), u8 **, 0x238) + 0x5C4;
         else {
-            idx3 = (M2C_FIELD(M2C_FIELD(arg0, void **, 0x88), s32 *, 0x94) - 1) * 8 + 0x704;
-            p = &M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), u8 **, 0x238)[idx3];
+            p = M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), u8 **, 0x238) + ((M2C_FIELD(M2C_FIELD(arg0, void **, 0x88), s32 *, 0x94) - 1) * 8 + 0x704);
         }
         fn_801A2CF0(Manager951B4(0xA8), M2C_FIELD(p, s32 *, 0), 0, M2C_FIELD(p, f32 *, 4));
         if (!(M2C_FIELD(arg0, u32 *, 0x48) & 0x11))
@@ -5096,13 +5094,13 @@ void fn_8018A8E0(void *arg0) {
             actorA = M2C_FIELD(arg0, void **, 0x8C);
             count9 = 0;
             stage9 = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
-            valid0.value=0;
-            if (M2C_FIELD(actorA, s32 *, 0x94) >= 2 && M2C_FIELD(actorA, s32 *, 0x94) < 7) valid0.value=1;
-            if (valid0.value) {
+            valid0=0;
+            if (M2C_FIELD(actorA, s32 *, 0x94) >= 2 && M2C_FIELD(actorA, s32 *, 0x94) < 7) valid0=1;
+            if (valid0) {
                 actorB=M2C_FIELD(arg0,void**,0x90);
-                valid1.value=0;
-                if (M2C_FIELD(actorB, s32 *, 0x94) >= 2 && M2C_FIELD(actorB, s32 *, 0x94) < 7) valid1.value=1;
-            if (valid1.value) {
+                valid1=0;
+                if (M2C_FIELD(actorB, s32 *, 0x94) >= 2 && M2C_FIELD(actorB, s32 *, 0x94) < 7) valid1=1;
+            if (valid1) {
                     kind = fn_801A23B4(M2C_FIELD(actorA, s32 *, 0x94), M2C_FIELD(actorB,s32*,0x94));
                     if (kind >= 0
                         && (u32) M2C_FIELD(lbl_8056FF68, s32 *, ((M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94) * 16) + 5) * 4) < (u32) M2C_FIELD(stage9, s32 *, 0x188)) {
@@ -5118,13 +5116,13 @@ void fn_8018A8E0(void *arg0) {
                 }
             }
             actorA = M2C_FIELD(arg0, void **, 0x88);
-            valid2.value=0;
-            if (M2C_FIELD(actorA, s32 *, 0x94) >= 2 && M2C_FIELD(actorA, s32 *, 0x94) < 7) valid2.value=1;
-            if (valid2.value) {
+            valid2=0;
+            if (M2C_FIELD(actorA, s32 *, 0x94) >= 2 && M2C_FIELD(actorA, s32 *, 0x94) < 7) valid2=1;
+            if (valid2) {
                 actorB=M2C_FIELD(arg0,void**,0x90);
-                valid3.value=0;
-                if (M2C_FIELD(actorB, s32 *, 0x94) >= 2 && M2C_FIELD(actorB, s32 *, 0x94) < 7) valid3.value=1;
-            if (valid3.value) {
+                valid3=0;
+                if (M2C_FIELD(actorB, s32 *, 0x94) >= 2 && M2C_FIELD(actorB, s32 *, 0x94) < 7) valid3=1;
+            if (valid3) {
                     kind = fn_801A23B4(M2C_FIELD(actorB,s32*,0x94), M2C_FIELD(actorA, s32 *, 0x94));
                     if (kind >= 0
                         && (u32) M2C_FIELD(lbl_8056FF68, s32 *, ((M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94) * 16) + 5) * 4) < (u32) M2C_FIELD(stage9, s32 *, 0x188)) {
@@ -7461,9 +7459,9 @@ void fn_80190DF4(void *arg0) {
     mgr = lbl_8056FF88;
     fn_801AFCEC(mgr ? M2C_FIELD(mgr, void **, 0x88) : NULL);
     if (!(M2C_FIELD(arg0, u32 *, 0x48) & 0x11)) {
-        u8 kind = Actor_IsOne(M2C_FIELD(arg0, void **, 0x4C));
+        s32 kind = Actor_IsOne(M2C_FIELD(arg0, void **, 0x4C)) ? 0x1B : 0x1A;
         mgr = lbl_8056FF88;
-        fn_801A0C20(M2C_FIELD(mgr ? M2C_FIELD(mgr, void **, 0x9C) : NULL, s32 *, 0x48), kind ? 0x1B : 0x1A, 0, 1, -1, lbl_805733D8);
+        fn_801A0C20(M2C_FIELD(mgr ? M2C_FIELD(mgr, void **, 0x9C) : NULL, s32 *, 0x48), kind, 0, 1, -1, lbl_805733D8);
     }
 }
 #pragma pop
@@ -20503,7 +20501,7 @@ void fn_801AB478(s32 self){
  distance=rate*speed;if(distance>lbl_805735DC)distance=lbl_805735DC;
  fn_803A1240((struct Quat*)&delta,(s32)arg0+0x5C,(s32)arg0+0x4C);copy=delta;
  fn_803A12B0((struct Quat*)&result,(struct Quat*)&copy,distance);
- *(struct Quat*)&step=*(struct Quat*)&result;
+ step=result;
  {
 x=M2C_FIELD(&step,f32*,0)+M2C_FIELD(arg0,f32*,0x4C);
 y=M2C_FIELD(arg0,f32*,0x50)+M2C_FIELD(&step,f32*,4);
@@ -25987,8 +25985,10 @@ void fn_801B7410(void *arg0) {
     u32 count;
     void **list;
     struct {u8 *value;} elem;
-    u32 n, i, j;
+    u32 n;
+    u32 i;
     s32 rejected;
+    u32 j;
     void *item;
     u8 *other;
     u8 *o;
@@ -26078,7 +26078,7 @@ if (((PartnerVt *)arg0)->CanPair(item,0,(s32)&dist) != 0) {
                 for (j = i + 1; j < n; j++) {
                     o = (u8 *) M2C_FIELD(arg0, void **, 0x8C) + j * 0x54;
                     if (M2C_FIELD(o, void **, 0xE74) != arg0 && M2C_FIELD(o, s32 *, 0xEC4) == 0) {
-                        p = (u8 *) M2C_FIELD(o, void **, 0xEBC);
+                        p = (u8 *) M2C_FIELD(o, u8 **, 0xEBC);
                         seg[0].x = M2C_FIELD(p, f32 *, 0);
                         seg[0].y = M2C_FIELD(p, f32 *, 4);
                         seg[0].z = M2C_FIELD(p, f32 *, 8);
@@ -34012,6 +34012,7 @@ extern "C" M2C_UNK fn_801C8B90(void *);
 #pragma opt_propagation off
 #pragma dont_inline off
 #pragma opt_propagation off
+typedef struct { u8 pad0[0x48]; s32 unk48; void *unk4C; u8 pad50[4]; f32 unk54; u8 pad58[0x1C]; f32 unk74; s16 unk78; s16 unk7A; s32 unk7C; } TileMapC835C;
 #pragma dont_inline off
 extern "C" s32 fn_801C835C(TileSearchC835C *arg0, void *arg1, s32 arg2) {
 extern const f32 lbl_8057388C,lbl_80573888;
@@ -34021,14 +34022,16 @@ f32 rect[4],left[4],right[4],pos[4];
 s16 cx,cy,lx,ly,rx,ry,bx,by;
 u32 mask;
 s32 mode;
-void *chosen,*map,*cell,*obj;
-s32 wrap;
+void *chosen;
+TileMapC835C *map;
+void *cell,*obj;
 s32 old;
 void *c;
 void *mgr;
 s32 bestx,besty;
 f32 radius,f;
 s16 dx,dy;
+s32 wrap;
 u8 i;
 s16 nx,ny,e;
 s32 x,y;
@@ -34089,7 +34092,7 @@ obj=fn_8000D760(0x24);
 if(obj)obj=fn_80145C34(obj,arg0->map);
 arg0->path=obj;
 if(!obj)return 0;
-map=arg0->map;wrap=M2C_FIELD(map,s32 *,0x7C);
+map=(TileMapC835C*)arg0->map;wrap=map->unk7C;
 cell=CellAt801C8958(map,(s16)bestx,(s16)besty);
 best=M2C_FIELD(cell,s16 *,0xE);
 do{
@@ -34097,9 +34100,9 @@ fn_80145D54(arg0->path,(s16)bestx,(s16)besty);
 for(i=0;i<4;i++){
 nx=bestx+lbl_80573898[i];ny=besty+lbl_805738A0[i];
 if(ny<0)continue;
-map=arg0->map;
-if(ny>=M2C_FIELD(map,s16 *,0x7A))continue;
-if(!wrap){if(nx<0 || nx>=M2C_FIELD(map,s16 *,0x78))continue;}
+map=(TileMapC835C*)arg0->map;
+if(ny>=map->unk7A)continue;
+if(!wrap){if(nx<0 || nx>=map->unk78)continue;}
 cell=CellAt801C8958(map,nx,ny);
 if(!cell)continue;
 u32 flags=M2C_FIELD(cell,u32 *,4);
