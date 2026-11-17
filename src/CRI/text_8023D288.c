@@ -1264,6 +1264,9 @@ static inline void HookReport(HookState *state, const u8 *message) {
         }
     }
 }
+static inline void HookReportByVal(ReportHookBte r, void *message) {
+    r.fn(r.arg, message);
+}
 static inline void HookReportInvokeFn(void *report, void *message) {
     void (*fn)(s32, void *) = M2C_FIELD(report, void (**)(s32, void *), 0);
     fn(M2C_FIELD(report, s32 *, 4), message);
@@ -4649,7 +4652,7 @@ s32 fn_8023F4B4(void *object,s32 arg1,s32 arg2){
 extern u8 lbl_804552B8[],lbl_803CD380[];extern s32 lbl_80456270[];
 M2C_UNK DCInvalidateRange(void*,u32);s32 DVDReadAsyncPrio(void*,s32,s32,s32,void(*)(void),s32);s32 DVDReadPrio(void*,s32,s32,s32,s32);void fn_8023FBA4(void);
 u8 *base=lbl_804552B8;void *arg0=object;
-s32 i,offset;u8 *slot,*msg; s8 *sub; s32 valid,valid2,busy,aligned,result,block,length,len;
+s32 i,offset;u8 *slot,*msg,*sub; s32 valid,valid2,busy,aligned,result,block,length,len;
 void (*cb)(s32,u8*,void*);
 if(!arg0){cb=M2C_FIELD(base,void(**)(s32,u8*,void*),4);msg=lbl_803CD380+0x118;if(cb)cb(M2C_FIELD(base,s32*,8),msg,0);return 0;}
 if(arg1<0){cb=M2C_FIELD(base,void(**)(s32,u8*,void*),4);msg=lbl_803CD380+0x130;if(cb)cb(M2C_FIELD(base,s32*,8),msg,arg0);return 0;}
@@ -4657,18 +4660,18 @@ if(!arg2){cb=M2C_FIELD(base,void(**)(s32,u8*,void*),4);msg=lbl_803CD380+0x14E;if
 valid=1;if(M2C_FIELD(arg0,s8*,2)!=1 && M2C_FIELD(arg0,s8*,2)!=0)valid=0;if(!valid)return 0;
 length=M2C_FIELD(arg0,s32*,12);valid2=1;if(length!=0 && length!=10)valid2=0;if(!valid2)return 0;
 if(CriSlotReadingF4B4(base+0x18))return 0;
-if(!arg1){M2C_FIELD(arg0,u8*,2)=1;sub=(s8*)base+12;sub[4]=(s8)1;return 0;}
+if(!arg1){sub=base+12;sub[4]=M2C_FIELD(arg0,u8*,2)=1;return 0;}
 M2C_FIELD(arg0,s32*,0x20)=0;M2C_FIELD(arg0,s32*,8)=arg2;M2C_FIELD(arg0,s32*,0x24)=arg1;
 slot=base+0x18;
 for(i=0;i<40;i++,slot+=0x64)if((s32)slot[0]==1)fn_8023EDFC(slot);
 block=M2C_FIELD(arg0,s32*,0x10);offset=M2C_FIELD(arg0,s32*,0x1C)*block;
 block=M2C_FIELD(arg0,s32*,0x24)*block;len=M2C_FIELD(arg0,s32*,0x14);
-if(offset+block>len){block=len-offset;if(block<0){M2C_FIELD(arg0,u8*,2)=1;sub=(s8*)base+12;sub[4]=(s8)1;return arg1;}}
+if(offset+block>len){block=len-offset;if(block<0){sub=base+12;sub[4]=M2C_FIELD(arg0,u8*,2)=1;return arg1;}}
 aligned=(block+31)&~31;DCInvalidateRange((void*)arg2,aligned);
 if(!lbl_80456270[0])result=DVDReadAsyncPrio((u8*)arg0+0x28,arg2,aligned,offset,fn_8023FBA4,2);
 else result=DVDReadPrio((u8*)arg0+0x28,arg2,aligned,offset,2);
 if(!result)return 0;
-M2C_FIELD(arg0,u8*,2)=2;sub=(s8*)base+12;sub[4]=(s8)2;return M2C_FIELD(arg0,s32*,0x24);
+sub=base+12;sub[4]=M2C_FIELD(arg0,u8*,2)=2;return M2C_FIELD(arg0,s32*,0x24);
 }
 #pragma opt_propagation reset
 #pragma opt_lifetimes reset
@@ -8475,15 +8478,13 @@ s32 fn_80245058(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern const u8 lbl_803CE0E0[440];
 void fn_80249920(s32, M2C_UNK, s32, s32);
 HookState *state=&lbl_80460E38;
-MsgHook *h;
 struct HookSlot *slot; s32 i; u32 off; struct HookSlot *base;
-h=(MsgHook *)(void *)&state->report;
 if ((u32)arg0>7) {
  const u8 *msg=lbl_803CE0E0+0x47;
- if (msg==0) h->func(h->arg,0);
+ if (msg==0) state->report.fn(HookCallback_ArgWord((s32 *)&state->report),0);
  else {
   fn_80249920((s32)state->message,0x100,(s32)msg,0xff);
-  if(state->report.fn) h->func(h->arg,state->message);
+  if(state->report.fn) state->report.fn(HookCallback_ArgWord((s32 *)&state->report),state->message);
  }
  return -1;
 }
@@ -8492,10 +8493,10 @@ for(i=0, slot=off+base;i<6;i++) { if(slot->fn==0) { slot->fn=(s32(*)(s32))arg1; 
     if(arg3) slot->unk8=(s32)arg3; else slot->unk8=(s32)(lbl_803CE0E0+0x6d); break; } slot++; }
 if(i==6) {
  const u8 *msg=lbl_803CE0E0+0x75;
- if (msg==0) h->func(h->arg,0);
+ if (msg==0) state->report.fn(HookCallback_ArgWord((s32 *)&state->report),0);
  else {
   fn_80249920((s32)state->message,0x100,(s32)msg,0xff);
-  if(state->report.fn) h->func(h->arg,state->message);
+  if(state->report.fn) state->report.fn(HookCallback_ArgWord((s32 *)&state->report),state->message);
  }
  i=-1;
 }
