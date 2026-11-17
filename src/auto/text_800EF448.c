@@ -6423,6 +6423,8 @@ void fn_800F8CA8(void *arg0) {
 #pragma opt_lifetimes on
 #pragma opt_lifetimes on
 #pragma opt_lifetimes on
+#pragma push
+#pragma opt_lifetimes off
 void fn_800F8CE0(void *arg0) {
     extern s32 lbl_8056FFBC;
     struct { u32 value; } index;
@@ -6446,6 +6448,7 @@ void fn_800F8CE0(void *arg0) {
     }
     M2C_FIELD(arg0, s32 *, 0x88)++;
 }
+#pragma pop
 #pragma opt_common_subs reset
 #pragma push
 #pragma dont_inline on
@@ -15960,14 +15963,11 @@ extern const f32 lbl_805726D0, lbl_805726DC;
 /* The actor's placement tail: keep the previous rotation, zero the offset and
    mark the transform dirty. */
 static inline void ResetPlacement80108E04(void *p) {
-    u32 a, b;
-    a = M2C_FIELD(p, u32 *, 0xA4) | 0x2000000;
-    b = M2C_FIELD(p, u32 *, 0xB0) | 0x40;
     M2C_FIELD(p, s32 *, 0xEC) = 0;
     M2C_FIELD(p, s32 *, 0xF0) = 0xC000;
     M2C_FIELD(p, s32 *, 0xF4) = 0;
-    M2C_FIELD(p, u32 *, 0xA4) = a;
-    M2C_FIELD(p, u32 *, 0xB0) = b;
+    M2C_FIELD(p, u32 *, 0xA4) |= 0x2000000;
+    M2C_FIELD(p, u32 *, 0xB0) |= 0x40;
 }
 /* Slide the actor along +X and re-centre its Y/Z, then mark it dirty. */
 static inline void NudgeActorPos80108E04(void *p) {
@@ -28409,8 +28409,7 @@ extern "C" void fn_80120950(void *arg0) {
     fn_8018CEA4(self);
 }
 
-#pragma push
-#pragma opt_common_subs off
+#pragma opt_propagation off
 extern "C" void fn_80120BCC(void *arg0, s32 arg1) {
     extern const f32 lbl_80572994;
     extern const f32 lbl_80572998;
@@ -28431,6 +28430,7 @@ extern "C" void fn_80120BCC(void *arg0, s32 arg1) {
     Vec4 dir2;
     Vec4 pos;
     f64 f;
+ u32 pick30;
     void **slot;
     void *eff;
     void *obj;
@@ -28496,7 +28496,7 @@ extern "C" void fn_80120BCC(void *arg0, s32 arg1) {
         fn_801B4074(OWNI, 0x272E, 0x1AE, 1);
         break;
     case 0x30: {
-        u32 pick; s32 base, variant; void *chara; s32 k, i, j;
+         s32 base, variant; void *chara; s32 k, i, j;
         M2C_FIELD(arg0, s32 *, 0xD8) = 0;
         fn_801B3A84(OWNI, 0x2724);
         fn_801B3A84(OWNI, 0x272E);
@@ -28525,11 +28525,11 @@ extern "C" void fn_80120BCC(void *arg0, s32 arg1) {
         owner = OWN;
         M2C_FIELD(owner, u32 *, 0xA4) |= 0x02000000;
         M2C_FIELD(owner, u32 *, 0xB0) |= 0x40;
-        pick = fn_8039E1C8(5);
+        pick30 = fn_8039E1C8(5);
         for (i = 0, base = 0; i < 4; i++, base += 3) {
             chara = list[i % count];
             desc.res = GetActorEffectId17888(OWN, 0x43, 6);
-            if (i == pick) {
+            if (i == pick30) {
                 f = lbl_805729C8;
             } else {
                 f = lbl_80572998 * fn_80381560(i) + lbl_805729C8;
@@ -28570,7 +28570,7 @@ extern "C" void fn_80120BCC(void *arg0, s32 arg1) {
         }
         chara = M2C_FIELD(lbl_8056FFBC, void **, 0xBB4);
         desc.res = GetActorEffectId17888(OWN, 0x43, 6);
-        if (pick == 4) {
+        if (pick30 == 4) {
             f = lbl_805729C8;
         } else {
             f = lbl_805729C8 + fn_8039E128(lbl_80572998);
@@ -28703,7 +28703,7 @@ extern "C" void fn_80120BCC(void *arg0, s32 arg1) {
 #undef OWN
 #undef OWNI
 }
-#pragma pop
+#pragma opt_propagation reset
 
 #pragma cplusplus reset
 
