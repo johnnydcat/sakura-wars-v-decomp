@@ -9973,14 +9973,16 @@ c0 = (obj->colors[0] & 0xFFFFFF00) | (v & 0xFF);
                 obj->colors[0]=c0; obj->colors[1]=c1; obj->colors[2]=c2; obj->colors[3]=c3;
                 return;
             case 2:
-                                c1 = (obj->colors[1] & 0xFFFF00FF) | ((v << 8) & 0xFF00);
-                c2 = (obj->colors[2] & 0xFFFF00FF) | ((v << 8) & 0xFF00);
-                c3 = (obj->colors[3] & 0xFFFF00FF) | ((v << 8) & 0xFF00);
-                c0 = (obj->colors[0] & 0xFFFF00FF) | ((v << 8) & 0xFF00);
+                c1 = obj->colors[1]; c2 = obj->colors[2]; c3 = obj->colors[3];
+                c1 = (c1 & 0xFFFF00FF) | ((v << 8) & 0xFF00);
+                c0 = obj->colors[0];
+                c2 = (c2 & 0xFFFF00FF) | ((v << 8) & 0xFF00);
+                c3 = (c3 & 0xFFFF00FF) | ((v << 8) & 0xFF00);
+                c0 = (c0 & 0xFFFF00FF) | ((v << 8) & 0xFF00);
                 obj->colors[0]=c0; obj->colors[1]=c1; obj->colors[2]=c2; obj->colors[3]=c3;
                 return;
             case 3:
-                                c1 = (obj->colors[1] & 0xFF00FFFF) | ((v << 16) & 0xFF0000);
+                c1 = (obj->colors[1] & 0xFF00FFFF) | ((v << 16) & 0xFF0000);
                 c2 = (obj->colors[2] & 0xFF00FFFF) | ((v << 16) & 0xFF0000);
                 c3 = (obj->colors[3] & 0xFF00FFFF) | ((v << 16) & 0xFF0000);
                 c0 = (obj->colors[0] & 0xFF00FFFF) | ((v << 16) & 0xFF0000);
@@ -13184,7 +13186,6 @@ void fn_800BC238(void *arg0, void *arg1) {
 #pragma auto_inline off
 #pragma global_optimizer on
 #pragma cplusplus on
-#pragma scheduling 604
 extern "C" s32 fn_800BC29C(s32 a0,s32 a1,s32 index){
 extern const f32 lbl_80571E40,lbl_80571E80;
 void *arg0=(void*)a0;void *arg1=(void*)a1;u8 table[16];s32 width,lines,maxwidth; s32 ascii,lead,low,high; s8 *p;u32 color,packed,flags;u8 ch; f32 a,b,c,d;
