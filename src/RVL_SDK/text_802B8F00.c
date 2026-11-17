@@ -1222,8 +1222,6 @@ s32 fn_802B9B00(s32 arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 
 static inline void StoreLE16_802B9BA0(u16 *p, u16 v) { __sthbrx(v, p, 0); }
 
-#pragma push
-#pragma scheduling 7400
 #pragma global_optimizer off
 s32 fn_802B9BA0(s32 arg0,u8 arg1,u8 arg2,u16 arg3,u16 arg4,u16 arg5,void *arg6,s32 arg7,s32 arg8,u8 arg9) {
  void *iosAllocAligned(s32,u32,u32);
