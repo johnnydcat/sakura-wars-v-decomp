@@ -653,7 +653,6 @@ void fn_801D6A14(Obj801D4150 *arg0, f32 arg1);
 #pragma dont_inline off
 #pragma opt_common_subs off
 #pragma opt_propagation off
-#pragma peephole off
 void fn_801D5818(void *arg0) {
     M2C_UNK fn_80095D1C(s32);
     M2C_UNK fn_800943B0(s32, s32, s32 *);
