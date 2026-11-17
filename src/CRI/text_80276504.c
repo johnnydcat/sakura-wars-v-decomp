@@ -6163,9 +6163,9 @@ void fn_8027F824(s32*,s32*,s32*);
 extern void *lbl_8047726C[];
 CriTimeBlock76504 a,b,c;
 CriQueueEntry queue;
+s64 time;
 s64 outTime;
 s32 result,bytes,initial,t0,t1,rate,n2,n1,n3,n0;
-s64 time;
 u8 *state;
 void *decoder;
 u8 *packet;
@@ -6339,6 +6339,14 @@ s64 fn_80276C7C(void *arg0, void *arg1, void *arg2, void *arg3, s32 arg4, s64 *a
 #pragma cplusplus off
 void fn_80276F54();
 #pragma cplusplus reset
+#pragma use_lmw_stmw on
+#pragma global_optimizer on
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma use_lmw_stmw on
+#pragma global_optimizer on
+#pragma cplusplus off
+#pragma cplusplus reset
 void fn_80276F54(u8 *arg0, u8 *arg1, s32 arg2) {
     typedef struct { s16 a; s16 b; } RingEnt;
     typedef struct { s32 w[11]; } Blk44;
@@ -6348,11 +6356,11 @@ void fn_80276F54(u8 *arg0, u8 *arg1, s32 arg2) {
     RingEnt *ring;
     u8 *mgr;
     u8 *p;
-    s32 k;
-    s32 j;
     s32 i;
+    s32 j;
+    s32 k;
     s16 v;
-    RingEnt *previous; RingEnt *e;
+    RingEnt *e; RingEnt *previous;
     s32 t;
     s32 spC;
     s32 sp8;
@@ -6436,6 +6444,14 @@ void fn_80276F54(u8 *arg0, u8 *arg1, s32 arg2) {
 #pragma use_lmw_stmw reset
 #pragma opt_unroll_loops reset
 #pragma use_lmw_stmw reset
+#pragma global_optimizer reset
+#pragma use_lmw_stmw reset
+#pragma opt_unroll_loops reset
+#pragma use_lmw_stmw reset
+#pragma global_optimizer reset
+#pragma use_lmw_stmw reset
+#pragma opt_unroll_loops reset
+#pragma use_lmw_stmw reset
 
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
@@ -6497,9 +6513,10 @@ s64 fn_80286634(s64,s64,s64);
 extern const s32 lbl_803D1EE0[];
 extern u8 lbl_803D1C28[];
 const s32 *tabBase=(const s32*)(lbl_803D1C28);
-const s32 *fpsTab=tabBase+0xf;
-s32 rate=lbl_803D1EE0[index];
-s32 fps=TableEntryD776D0(fpsTab,index);
+const u8 *fpsTab=(const u8*)(tabBase+0xf);
+s32 off=index*4;
+s32 rate=*(const s32*)((const u8*)lbl_803D1EE0+off);
+s32 fps=*(const s32*)(fpsTab+off);
 
 s32 ticks;
 s32 remain,hours,minutes,seconds;
@@ -6537,10 +6554,10 @@ minutes+=table[6]*tens;
 } else {
 normal:
 remain=frames/fps;
-minutes=remain/60;
+tens=remain/60;
 seconds=remain%60;
-hours=minutes/60;
-minutes%=60;
+hours=tens/60;
+minutes=tens%60;
 last.value=frames%fps;
 }
 M2C_FIELD(out,s32*,8)=hours;
@@ -10601,19 +10618,27 @@ void fn_8027E92C(s32 arg0, void *arg1);
 #pragma optimization_level 4
 #pragma optimization_level 3
 #pragma opt_store_scheduling on
+#pragma push
+#pragma global_optimizer off
 void fn_8027E92C(s32 arg0, void *arg1) {
 s32 fn_8027F380(void *, s32 *, s32 *);
 s32 fn_8027F3E8(void *, s32 *, s32 *);
 s32 fn_8027F458(void *, s32 *, s32 *);
 s32 fn_8027F494(void *, s32 *, s32 *);
 s32 fn_8027F518(void *, s32 *, s32 *);
-
-    M2C_FIELD(arg0, void * *, 0xD98) = (void *) &fn_8027F380;
-    M2C_FIELD(arg0, void * *, 0xD9C) = (void *) &fn_8027F3E8;
-    M2C_FIELD(arg0, s32 *, 0xDA0) = 0;
-    M2C_FIELD(arg0, void * *, 0xDA4) = (void *) &fn_8027F458;
-    M2C_FIELD(arg0, void * *, 0xDA8) = (void *) &fn_8027F494;
-    M2C_FIELD(arg0, void * *, 0xDAC) = (void *) &fn_8027F518;
+    struct { s32 (*open)(void *,s32 *,s32 *); s32 (*close)(void *,s32 *,s32 *); s32 zero; s32 (*read)(void *,s32 *,s32 *); s32 (*seek)(void *,s32 *,s32 *); s32 (*tell)(void *,s32 *,s32 *); } cb;
+    cb.open = &fn_8027F380;
+    cb.close = &fn_8027F3E8;
+    cb.zero = 0;
+    cb.read = &fn_8027F458;
+    cb.seek = &fn_8027F494;
+    cb.tell = &fn_8027F518;
+    M2C_FIELD(arg0, void * *, 0xD98) = (void *)cb.open;
+    M2C_FIELD(arg0, void * *, 0xD9C) = (void *)cb.close;
+    M2C_FIELD(arg0, s32 *, 0xDA0) = cb.zero;
+    M2C_FIELD(arg0, void * *, 0xDA4) = (void *)cb.read;
+    M2C_FIELD(arg0, void * *, 0xDA8) = (void *)cb.seek;
+    M2C_FIELD(arg0, void * *, 0xDAC) = (void *)cb.tell;
     M2C_FIELD(arg1, s32 *, 0x18) = 0;
     M2C_FIELD(arg1, s32 *, 0x1C) = 0;
     M2C_FIELD(arg1, s32 *, 0x20) = 0;
