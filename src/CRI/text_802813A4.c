@@ -7099,7 +7099,7 @@ if(M2C_FIELD(arg0,s32*,8)==0){
  }else{
  ((s32*)arg0)[6+M2C_FIELD(arg0,s32*,0x14)++%M2C_FIELD(arg0,s32*,0x10)]=(s32)delta.value;
  sum=0;for(i=0;i<M2C_FIELD(arg0,s32*,0x10);i++)sum+=((s32*)arg0)[6+i];
- mean=sum/i;M2C_FIELD(arg0,s32*,0x1B4)=mean;M2C_FIELD(arg0,s32*,0x1B8)=mean;
+ mean=sum/M2C_FIELD(arg0,s32*,0x10);M2C_FIELD(arg0,s32*,0x1B4)=mean;M2C_FIELD(arg0,s32*,0x1B8)=mean;
  average=mean;
  threshold=(s64)arg1->b*M2C_FIELD(arg0,s64*,0x138)/M2C_FIELD(arg0,s64*,0x140);
  if((average<0?-average:average)>threshold){
@@ -7108,7 +7108,7 @@ if(M2C_FIELD(arg0,s32*,8)==0){
  shift=threshold*steps/2;M2C_FIELD(arg0,s64*,0x180)=elapsed.a;M2C_FIELD(arg0,s64*,0x188)=predicted+shift;
  for(i=0;i<M2C_FIELD(arg0,s32*,0x10);i++)((s32*)arg0)[6+i]-=(s32)shift;
  sum=0;for(i=0;i<M2C_FIELD(arg0,s32*,0x10);i++)sum+=((s32*)arg0)[6+i];
- M2C_FIELD(arg0,s32*,0x1B8)=sum/i;
+ M2C_FIELD(arg0,s32*,0x1B8)=sum/M2C_FIELD(arg0,s32*,0x10);
  }
  }
 }
@@ -9814,7 +9814,7 @@ void fn_8028690C(void *arg0, s32 arg1) {
 #pragma cplusplus off
 void fn_80286914(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
-#pragma push
+#pragma scheduling 750
 void fn_80286914(void *arg0, s32 arg1, s32 arg2) {
     s32 fn_80244A28(s32 *, const u8 *, const u8 *, s32 *);
     void fn_80287F10(void *, s32, s32);
@@ -9822,7 +9822,6 @@ void fn_80286914(void *arg0, s32 arg1, s32 arg2) {
     s32 sp10[2];
     s32 sp8[2];
     void *temp_r31;
-
     M2C_FIELD(arg0, s32 *, 0x18) = arg1;
     M2C_FIELD(arg0, s32 *, 0x1C) = arg2;
     temp_r31 = M2C_FIELD(arg0, void **, 0x24);
@@ -9834,8 +9833,8 @@ void fn_80286914(void *arg0, s32 arg1, s32 arg2) {
         fn_80287F10(temp_r31, sp8[0], sp8[1]);
     }
     M2C_FIELD(arg0, s32 *, 0x14) = 1;
+    return;
 }
-#pragma pop
 #pragma pop
 
 #pragma cplusplus off
@@ -9897,10 +9896,10 @@ void fn_802869F8(void *arg0, s32 arg1, s32 arg2);
 #pragma opt_lifetimes on
 void fn_802869F8(void *arg0, s32 arg1, s32 arg2) {
     s32 vh, v, uh, u, yh, y;
-    s32 a;
     s32 b;
-    s32 a2;
+    s32 a;
     s32 b2;
+    s32 a2;
 
     b = CriRoundEven937F8(arg2);
     a = CriRoundEven937F8(arg1);
