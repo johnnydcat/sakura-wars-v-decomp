@@ -1058,6 +1058,43 @@ typedef struct U64Pair {
     u64 a;
     u64 b;
 } U64Pair;
+typedef struct SyncState802817A0 {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 samples[60];
+    U64Pair unk108;
+    U64Pair unk118;
+    U64Pair unk128;
+    s64 unk138;
+    s64 unk140;
+    s64 unk148;
+    s64 unk150;
+    s64 unk158;
+    s64 unk160;
+    s64 unk168;
+    s64 unk170;
+    s64 unk178;
+    s64 unk180;
+    s64 unk188;
+    s64 unk190;
+    s64 unk198;
+    s32 unk1A0;
+    s32 unk1A4;
+    s32 unk1A8;
+    s32 unk1AC;
+    s32 unk1B0;
+    s32 unk1B4;
+    s32 unk1B8;
+    s32 unk1BC;
+    s32 unk1C0;
+    s32 unk1C4;
+    s32 unk1C8;
+} SyncState802817A0;
+
 typedef struct {
     s32 unk0;
     s32 unk4;
@@ -9845,6 +9882,7 @@ void fn_80286914(void *arg0, s32 arg1, s32 arg2) {
         fn_80287F10(temp_r31, sp8[0], sp8[1]);
     }
     M2C_FIELD(arg0, s32 *, 0x14) = 1;
+    return;
 }
 #pragma pop
 #pragma pop
