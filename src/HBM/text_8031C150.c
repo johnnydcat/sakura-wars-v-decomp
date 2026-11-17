@@ -2090,6 +2090,8 @@ void fn_8031D380(u8 *arg0, s32 *arg1) {
 #pragma opt_common_subs off
 #pragma cplusplus on
 #pragma inline_depth(1)
+#pragma push
+#pragma opt_lifetimes off
 extern "C" void fn_8031D5F0(void *arg0, s32 arg1) {
 extern u8 lbl_80422F60[];
 extern const f32 lbl_803D80A8[];
@@ -2115,9 +2117,8 @@ void OSSetAlarmUserData(void *,s32);
     s32 (*callback)(s32,s32);
  const u8 *nameBase;
      const f32 *pool;
-     s32 strings;
+     s32 strings=(s32)lbl_80422F60;
 void *const *names;
-     strings=(s32)lbl_80422F60;
      pool=lbl_803D80A8;
 names=(void *const *)(strings+0x9E4);nameBase=(const u8 *)(strings+0x9E4);
     register void *obj;
@@ -3326,7 +3327,7 @@ void fn_80322680(s32 arg0,s32 arg1) {
     extern s32 lbl_804238F8[],lbl_80423944[];
     extern u8 lbl_804E73D0[];
     extern M2C_UNK lbl_804E7368[24];
-    u32 c;
+    u16 c;
     u8 *walk;
     const f32 *pool=lbl_803D80A8;
     s32 id,index,found,count,sel;
@@ -3347,10 +3348,8 @@ void fn_80322680(s32 arg0,s32 arg1) {
     if(I(0x14)==2 && id!=-1){
     mode=I(0);
     if(mode==0 && id<I(0xC)){
-        s32 next;
         count=I(0x10);
-        next=id+1;
-        I(0xB8)=next;
+        I(0xB8)=id+1;
         index=FindHBMEntryCount(lbl_803D80B0,count,id+4,1);
         I(0x18)=index;HBMStartAnimation(PX(0x2C0));
         HBMNotify((void*)arg0,5);
@@ -4010,6 +4009,7 @@ extern "C" void fn_80324700(void *arg0,s32 arg1,void *arg2) {
     s32 i;
     u8 *track;
     s32 j;
+    u8 color;
     resource=M2C_FIELD(arg0,u8**,0xC);
 
     animation=resource+M2C_FIELD(resource,u32*,M2C_FIELD(resource,u32*,0x10)+arg1*4);
@@ -4039,7 +4039,8 @@ extern "C" void fn_80324700(void *arg0,s32 arg1,void *arg2) {
                 track=group+*tracks;
                 f32 value=fn_80324140(track+M2C_FIELD(track,u32*,8),M2C_FIELD(track,u16*,4),frame);
                 value+=bias;
-                ((HBMAnimatedPane*)arg2)->SetColorElement(track[1],__OSf32tou8(value));
+                color=__OSf32tou8(value);
+                HbmSetColorElement_80324700((HBMAnimatedPane*)arg2,color,track[1]);
             }
             break; }
         }
