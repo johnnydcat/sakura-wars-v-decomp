@@ -17123,6 +17123,21 @@ static inline void *GetTableEntry_80140C68(void *list, u32 index) {
     return M2C_FIELD(list, void ***, 0x38)[index];
 }
 
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma scheduling 7400
+#pragma opt_prologue on
+#pragma scheduling 7400
+#pragma opt_prologue off
+#pragma opt_lifetimes off
 M2C_UNK fn_80140C68(void *arg0, s32 arg1, s32 arg2, void * __restrict arg3, Cmd40C68 * __restrict arg4, s32 arg5) {
     M2C_UNK fn_801A3494();
     u32 index;
@@ -18791,15 +18806,13 @@ extern "C" s32 fn_8014525C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s
  extern s32 lbl_8056FF20;
  register void **map; void *cell; s32 n;
  s16 ymax,y,x,xmin,xmax;
- s32 flag;
  if(++lbl_8056FF20==0) lbl_8056FF20++;
  map=M2C_FIELD(arg0,void ***,0x34);
  n=arg1-arg3;
  arg1=arg1+arg3;
  xmin=n;
  xmax=arg1;
- flag=M2C_FIELD(map,s32 *,0x7C);
- if(flag==0) {
+ if(M2C_FIELD(map,s32 *,0x7C)==0) {
  s32 limit=M2C_FIELD(map,s16 *,0x78)-1;
  xmin=xmin<0?0:xmin;
  xmax=limit<xmax?limit:xmax;
