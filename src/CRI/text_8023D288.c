@@ -4304,11 +4304,9 @@ u8 *fn_8023ED88(void) {
     W8023ED88 *p;
     volatile W8023ED88 *vp;
     volatile W8023ED88 t;
-    u32 addr;
 
-    addr = (u32)lbl_804552B8;
-    p = (W8023ED88 *)addr;
-    vp = (volatile W8023ED88 *)addr;
+    p = (W8023ED88 *)lbl_804552B8;
+    vp = (volatile W8023ED88 *)lbl_804552B8;
 #pragma peephole off
     t = *vp;
 #pragma peephole on
@@ -8988,6 +8986,8 @@ s32 fn_80245E70(s32 *arg0);
 #pragma peephole on
 s32 fn_80245E70(s32 *arg0) {
 extern const u8 lbl_803CE0E0[440];
+extern s32 lbl_80460E48[];
+extern s32 lbl_80460E50[];
 HookState *state=&lbl_80460E38;
 s32 result; s32 old;
 if(state->unk3F8) result=((s32 (*)(s32 *))state->unk3F8)(arg0);
@@ -9004,7 +9004,7 @@ if(state->depth==0) {
 if(state->state!=1) fn_80244E00(lbl_803CE0E0,state->state,1);
 state->state=0;
 }
-state->callbacks[1].fn(((HookCallback *)lbl_80460E58)->arg);
+state->callbacks[1].fn(((HookCallback *)lbl_80460E50)->arg);
 }
 }
 return result;
@@ -15481,5 +15481,4 @@ s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma cplusplus reset
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
-static u8 lbl_804552B8[12];
-static u8 lbl_804552C4s[12];
+
