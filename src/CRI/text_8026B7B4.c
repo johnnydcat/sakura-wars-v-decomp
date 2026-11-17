@@ -5237,6 +5237,21 @@ static s32 s_coefHandle;
 static f64 s_coefProducts[64];
 static s16 s_coefScaled1[64];
 static s16 s_coefScaled2[64];
+#pragma push
+#pragma inline all
+#pragma inline_max_size 1000
+static inline void CoefBuildRow8026(s32 i) {
+ f64 row,product;
+ s32 j;
+ row=lbl_803D1648[i];
+ for(j=0;j<8;j++) {
+  product=row*lbl_803D1648[j];
+  s_coefProducts[i*8+j]=product;
+  s_coefScaled1[i*8+j]=CriFloorPlain8026B944(131072.0*product+0.5);
+  s_coefScaled2[i*8+j]=CriFloorPlain8026B944(2097152.0*product+0.5);
+ }
+}
+#pragma pop
 #pragma dont_inline off
 #pragma cplusplus off
 void fn_8026B7B4(void);
@@ -5245,15 +5260,15 @@ void fn_8026B7B4(void) {
  s32 fn_8026C168(void);
  void fn_8026B944(void);
  f64 row,product;
- s32 j,i;
+ s32 i,j,k;
  s_coefHandle=fn_8026C168();
- for(i=0;i<8;i++) {
+ for(i=0,k=0;i<8;i++,k+=8) {
   row=lbl_803D1648[i];
   for(j=0;j<8;j++) {
    product=row*lbl_803D1648[j];
-   s_coefProducts[j+i*8]=product;
-   s_coefScaled1[j+i*8]=CriFloorPlain8026B944(131072.0*product+0.5);
-   s_coefScaled2[j+i*8]=CriFloorPlain8026B944(2097152.0*product+0.5);
+   s_coefProducts[k+j]=product;
+   s_coefScaled1[k+j]=CriFloorPlain8026B944(131072.0*product+0.5);
+   s_coefScaled2[k+j]=CriFloorPlain8026B944(2097152.0*product+0.5);
   }
  }
  fn_8026B944();
