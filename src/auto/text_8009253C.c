@@ -1,5 +1,15 @@
 /* Functions from 0x8009253C to 0x800954E0, found by decomp-toolkit. */
 #include "common.h"
+#pragma push
+#pragma inline all
+#pragma inline_max_size 1000
+static inline u32 Gray930F8(u32 g, u32 r, u32 b) {
+ u32 green = (g * 150 + 255) >> 8;
+ u32 red = (r * 76 + 255) >> 8;
+ u32 blue = (b * 29 + 255) >> 8;
+ return red + green + blue;
+}
+#pragma pop
 extern u8 lbl_803EAAD8[];
 #pragma cplusplus on
 struct EventMachine93E54 { u8 pad[0x70]; void (EventMachine93E54::*handler)(); };
