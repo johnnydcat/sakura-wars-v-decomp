@@ -1,5 +1,10 @@
 /* Functions from 0x802BE5A0 to 0x802CB6E4, split off text_802BCA50.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline u32 ReadButtons802C9010(u32 low, u8 high) { return low | ((u32)high << 8); }
+#pragma pop
 u32 lbl_804A6778[256];
 u8 lbl_804A6CA0[48] = { 0 };
 void *lbl_804A6CD0[4] = { 0 };
@@ -1588,7 +1593,8 @@ typedef struct Work802BEE30 {
  f64 out[28];
 } Work802BEE30;
 
-#pragma opt_common_subs off
+#pragma push
+#pragma opt_lifetimes off
 void fn_802BEE30(s32 arg0, s32 arg1) {
  extern u32 lbl_804A6778[];
  extern const u32 lbl_80575260,lbl_80575268;
@@ -1626,7 +1632,7 @@ void fn_802BEE30(s32 arg0, s32 arg1) {
  }
  }
 }
-#pragma opt_common_subs reset
+#pragma pop
 #pragma opt_common_subs reset
 #pragma opt_propagation reset
 #pragma function_align reset
@@ -1884,8 +1890,9 @@ M2C_UNK memset(void*,s32,s32);
 s32 hi, mid;
 s32 i,sign,b2,b1,b0,base,qpart,spart,hpart;
 s32 predictor,step,delta,remainder,half,quarter;
+s32 size=(count+1)/2;
 f64 table[8]={0.8984375,0.8984375,0.8984375,0.8984375,1.19921875,1.59765625,2.0,2.3984375};
-memset(output,0,(count+1)/2);
+memset(output,0,size);
 if(!(flags&1)) {predictor=0;step=127;delta=0;remainder=0;half=0;quarter=0;}
 else {predictor=state[0];step=state[1];delta=state[2];remainder=state[3];half=state[4];quarter=state[5];}
 for(i=0;i<count;i++) {
@@ -2595,9 +2602,8 @@ extern char lbl_8041760C[],lbl_80417644[],lbl_8056F658[4];
 WudCommand7200 copy0,cmd0,copy1,cmd1,copy2,cmd2,copy3,cmd3,copy4,cmd4,copy5,cmd5;
 u32 address2,address3,address4;
 u16 size2,size3,size4;
-s16 size;
-s32 inner;
-s32 level;
+u16 size;
+s32 level,inner;
 u8 *p=lbl_804A6CD0[arg0];
 s32 address;
 u8 mask;
@@ -2608,7 +2614,7 @@ level=OSDisableInterrupts();
 M2C_FIELD(p,s32*,0x8E0)=arg1==0;
 M2C_FIELD(p,s32*,0x8BC)=0;
 OSRestoreInterrupts(level);
-size=arg1==0?0x14:0x2A;
+size=0x2A;if(arg1==0)size=0x14;
 address=-(arg1==0)&0x176C;
 fn_802CC980((s32)lbl_8041760C,M2C_FIELD(p,s32*,0x8E0)?lbl_8056F658:lbl_80417644);
 mask=(p[0x8C1]==3)?1:(1<<arg0);
@@ -4256,26 +4262,30 @@ p[0x8C0]=0;
 OSRestoreInterrupts(level);
 }
 #pragma pop
-#pragma push
-#pragma global_optimizer on
+#pragma opt_propagation off
 void fn_802C9010(s32 arg0,u8 *arg1,u8 *arg2){
  s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);
  void fn_802CC980(s32,...);M2C_UNK memcpy(void*,void*,s32);
  void WPADiDecode(s32,void*,u16,s32);
  void fn_802C7580(s32,s32);void fn_802C8070(s32,s32);void fn_802C85B0(s32,s32);void fn_802C89F0(s32,s32,s32);
- s32 index=(u8)arg0*4;
- u8 *const strings=(u8*)&lbl_804178C0;
- u8 *p=*(u8**)((u8*)lbl_804A6CD0+index);
+ void **table;
+ u8 *strings;
+ s32 index;
+ u8 *p;
  s32 level;
  u32 word;
+ u16 buttons;
  u16 high;
  u32 address;
  u16 low;
  u8 count;
  s16 offset;
  u8 *q;
-u8 **slot;
  void (*callback)(s32,s32);
+ index=(u8)arg0*4;
+ strings=(u8*)lbl_804178C0;
+ table=lbl_804A6CD0;
+ p=*(u8**)((u8*)table+index);
  level=OSDisableInterrupts();
  if(arg1[3]&15){
  fn_802CC980((s32)(strings+0x464));M2C_FIELD(p,s32*,0x97c)=-1;
@@ -4317,13 +4327,14 @@ u8 **slot;
  M2C_FIELD(p,s32*,0x8bc)=0;
  }
  }else fn_802CC980((s32)(strings+0x500));
- slot=(u8**)((u8*)lbl_804A6CD0+index); q=*slot;
+ q=*(u8**)((u8*)table+index);
  memcpy(arg2,q+((u32)__cntlzw(q[0x8c8])>>5)*0x60+0xa0,0x60);
- M2C_FIELD(arg2,u16*,0)=((arg1[1]|(arg1[2]<<8))&0x9f1f)|(M2C_FIELD(arg2,u16*,0)&0x6000);
+ buttons=arg1[1]|(arg1[2]<<8);
+ M2C_FIELD(arg2,u16*,0)=(buttons&0x9f1f)|(M2C_FIELD(arg2,u16*,0)&0x6000);
  if(arg2[0x28]!=p[0x8c1]){arg2[0x28]=p[0x8c1];M2C_FIELD(arg2,s8*,0x29)=-4;}
  OSRestoreInterrupts(level);
 }
-#pragma pop
+#pragma opt_propagation reset
 
 #pragma global_optimizer off
 void fn_802C9340(s32 arg0,u8 *arg1,u8 *arg2) {
