@@ -40040,7 +40040,7 @@ void fn_8006164C(void *arg0, void *arg1) {
         f32 w;
     } Vec4;
     typedef struct { f32 v; } F32;
-    Vec4 q;
+    register Vec4 q;
     Vec4 sp18;
     Vec4 sp8;
     F32 px, py, pz;
@@ -40301,9 +40301,9 @@ void fn_80061D18(s32 arg0, s32 arg1, s32 arg2) {
     struct Quat sp18;
     struct Quat sp8;
     u32 t3, t2, t1, t0;
+    f32 a, b, c;
     f32 w, z, y, x;
     f32 rw, rz, ry, rx;
-    f32 a, b, c;
     a = M2C_FIELD(arg2, f32 *, 0x60);
     c = M2C_FIELD(arg2, f32 *, 0x68);
     x = -a;
@@ -40410,6 +40410,10 @@ M2C_FIELD(arg3,f32 *,0x70)=radii-distance;
 return 1;
 }
 
+#pragma push
+#pragma dont_inline off
+static inline void *KeepOwner_80062138(void *p) { return p; }
+#pragma pop
 #pragma push
 #pragma opt_propagation off
 #pragma opt_common_subs off
@@ -45587,11 +45591,11 @@ case 21:
 
 if(obj) {
  value130=M2C_FIELD(arg0,VValue**,0x10C)->v13();s32 index=fn_800B4718(&value130);if(index<0) index=0;
- const u32 *color=(const u32*)obj+index+29;
- {VValue *ctl=M2C_FIELD(arg0,VValue**,0x110);set23[0]=(*color>>24);set23[1]=1;ctl->v14(set23);}
- {VValue *ctl=M2C_FIELD(arg0,VValue**,0x114);set24[0]=(*color&255);set24[1]=1;ctl->v14(set24);}
- {VValue *ctl=M2C_FIELD(arg0,VValue**,0x118);set25[0]=((*color>>8)&255);set25[1]=1;ctl->v14(set25);}
- {VValue *ctl=M2C_FIELD(arg0,VValue**,0x11C);set26[0]=((*color>>16)&255);set26[1]=1;ctl->v14(set26);}
+ out=(f32*)obj; out += index;
+ {VValue *ctl=M2C_FIELD(arg0,VValue**,0x110);set23[0]=(M2C_FIELD(out,u32*,0x74)>>24);set23[1]=1;ctl->v14(set23);}
+ {VValue *ctl=M2C_FIELD(arg0,VValue**,0x114);set24[0]=(M2C_FIELD(out,u32*,0x74)&255);set24[1]=1;ctl->v14(set24);}
+ {VValue *ctl=M2C_FIELD(arg0,VValue**,0x118);set25[0]=((M2C_FIELD(out,u32*,0x74)>>8)&255);set25[1]=1;ctl->v14(set25);}
+ {VValue *ctl=M2C_FIELD(arg0,VValue**,0x11C);set26[0]=((M2C_FIELD(out,u32*,0x74)>>16)&255);set26[1]=1;ctl->v14(set26);}
 }
 group=fn_8007F8AC(manager,M2C_FIELD(M2C_FIELD(arg0,void**,0x108),s32*,0xF4));
 void *display=M2C_FIELD(arg0,void**,0x144);
