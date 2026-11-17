@@ -1332,7 +1332,7 @@ void fn_80073830(void *arg0) {
 #pragma dont_inline off
 #pragma dont_inline off
 #pragma global_optimizer off
-#pragma scheduling 750
+#pragma scheduling 745
 void fn_800738BC(void *arg0,void *arg1) {
 M2C_UNK fn_8037D0E8(void*,s32);
 s32 fn_803ACD98(void*,const char*,s32,M2C_UNK);
