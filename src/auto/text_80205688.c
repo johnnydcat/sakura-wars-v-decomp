@@ -82,8 +82,8 @@ void *fn_80205688(void *arg0, M2C_UNK arg1) {
       return arg0;
   }
 
-  #pragma opt_common_subs on
-#pragma opt_propagation on
+  #pragma opt_common_subs off
+#pragma opt_propagation off
 s32 fn_802057B0(void *arg0) {
     M2C_UNK fn_8037D0E8(void *, s32);
     void *fn_803ACD98(void *, char *, s32, s32);
