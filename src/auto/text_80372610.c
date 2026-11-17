@@ -235,6 +235,8 @@ typedef struct { f32 x,y,z,w; } V4_8036DB68;
 static inline void SetSphereVertex(V4_8036DB68 *v, f32 x, f32 y, f32 z, f32 w) { v->x=x; v->y=y; v->z=z; v->w=w; }
 #pragma cplusplus on
 struct InitHeap726DC { u8 pad[16]; virtual void destroy(s32); };
+typedef struct { s32 unk0; u32 width; u32 height; f32 unkC; s32 unk10, unk14, unk18, unk1C, unk20, unk24, unk28, unk2C, unk30, unk34, unk38, unk3C; } InitCfg726DC;
+typedef struct { s32 a, b, c, d, e, f; } InitParams726DC;
 #pragma cplusplus reset
 extern const f32 lbl_80575788,lbl_8057578C,lbl_80575790,lbl_80575794,lbl_80575798,lbl_8057579C,lbl_805757A0;
 M2C_UNK fn_80379EB8(void *, ...);
@@ -1849,10 +1851,11 @@ fn_8037EDD0(state,arg0,0x40);fn_80370188();
 {s32 p0=M2C_FIELD(arg0,s32*,0x24),p2=M2C_FIELD(arg0,s32*,0x2c);
 a=(((M2C_FIELD(arg0,s32*,4)*((M2C_FIELD(arg0,s32*,8)+31)&~31)*4+8191)&~8191)>>13)*96;
 params[0]=p0;
-{s32 p1=M2C_FIELD(arg0,s32*,0x34),p3=M2C_FIELD(arg0,s32*,0x18),p4=M2C_FIELD(arg0,s32*,0x1c),p5=M2C_FIELD(arg0,s32*,0x20);params[1]=p1;params[2]=p2;params[3]=p3;params[4]=p4;b=0x4000-a;params[5]=p5;}}
-fn_803A0488(params,arg1,M2C_FIELD(arg0,s32*,0x28));fn_8038EB6C();base=fn_8039ADCC();
+{s32 p1=M2C_FIELD(arg0,s32*,0x34),p3=M2C_FIELD(arg0,s32*,0x18),p4=M2C_FIELD(arg0,s32*,0x1c),p5=M2C_FIELD(arg0,s32*,0x20);params[1]=p1;params[2]=p2;b=0x4000-a;params[3]=p3;params[4]=p4;params[5]=p5;
+fn_803A0488(params,arg1,M2C_FIELD(arg0,s32*,0x28));}}
+fn_8038EB6C();base=fn_8039ADCC();
 size=(M2C_FIELD(arg0,s32*,0x34)+63)&~63;size2=M2C_FIELD(arg0,s32*,0x30);size2=(size2+63)&~63;
-size3=(M2C_FIELD(arg0,s32*,0x3c)+63)&~63;
+size3=M2C_FIELD(arg0,s32*,0x3c);size3=(size3+63)&~63;
 M2C_FIELD(state,s32*,0x7c)=base;M2C_FIELD(state,s32*,0x8c)=base+=size;
 M2C_FIELD(state,s32*,0x80)=size;M2C_FIELD(state,s32*,0x90)=size2;
 M2C_FIELD(state,s32*,0xb8)=(base+=size2)+64;M2C_FIELD(state,s32*,0xbc)=size3;
@@ -1899,6 +1902,7 @@ if(fn_80362470()){M2C_FIELD(state,s32*,0xa8)=1;}else{fn_8036A57C(4,5);return 0;}
 if(fn_80369678()){M2C_FIELD(state,s32*,0xac)=1;}else{fn_8036A57C(4,6);return 0;}
 fn_8036E288();if(!fn_80360FBC()){fn_8036A57C(4,7);return 0;}fn_8037059C();fn_80373558();fn_8036A41C();return result;
 }
+#pragma scheduling reset
 #pragma opt_common_subs reset
 #pragma global_optimizer reset
 
@@ -2404,8 +2408,10 @@ static inline void SleepMs_803735D4(s32 ms) {
 #pragma cplusplus off
 void fn_803735D4(void);
 #pragma cplusplus reset
-#pragma push
+#pragma scheduling 750
+#pragma scheduling 750
 void fn_803735D4(void) {
+void fn_80354900(u64);
 s32 OSIsThreadTerminated(s32);
 M2C_UNK OSResumeThread(s32);
 void fn_8037D0E8(s32,s32);
@@ -2413,22 +2419,20 @@ extern u8 lbl_80510138[792];
 extern PendingEntry lbl_8050D938[0x200];
 extern void *lbl_80570A4C;
 extern s32 lbl_80570A50;
-s32 i;
 s32 busy;
+s32 i;
 OSResumeThread((s32)lbl_80510138);
 busy=1;
 while(busy) {
 busy=0;
-for(i=0;i<0x200;i++) { if(lbl_8050D938[i].active != 0) {busy=1;break;} }
-SleepMs_803735D4(100);
+for(i=0;i<512;i++) { if(lbl_8050D938[i].active) {busy=1;break;} }
+fn_80354900((s64)100*((*(u32*)0x800000F8/4)/1000));
 }
 lbl_80570A50=0;
-while(!OSIsThreadTerminated((s32)lbl_80510138)) {
-SleepMs_803735D4(100);
-}
+while(!OSIsThreadTerminated((s32)lbl_80510138))
+fn_80354900((s64)100*((*(u32*)0x800000F8/4)/1000));
 fn_8037D0E8((s32)lbl_80570A4C,0);
 }
-#pragma pop
 
 static inline s32 fn_80373770_init(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_8000D760(s32);
