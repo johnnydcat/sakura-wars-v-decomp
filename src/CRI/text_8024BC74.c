@@ -9837,28 +9837,6 @@ void fn_80256028(void *arg0);
 #pragma global_optimizer on
 #pragma cplusplus off
 #pragma cplusplus reset
-#pragma push
-#pragma dont_inline off
-static inline void Init56028(void *arg0, s32 mode, CriEntries56080 e, s32 buffer) {
-    if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) {
-        mode = -1;
-    }
-    M2C_FIELD(arg0, s32 *, 0xAD4) = mode;
-    e.p[0] = buffer;
-    e.p[2] = buffer;
-    e.p[4] = buffer;
-    e.p[6] = buffer;
-    e.p[8] = buffer;
-    e.p[10] = buffer;
-    e.p[1] = 8;
-    e.p[3] = 8;
-    e.p[5] = 8;
-    e.p[7] = 8;
-    e.p[9] = 8;
-    e.p[11] = 8;
-}
-#pragma pop
-#pragma opt_common_subs off
 void fn_80256028(void *arg0) {
     s32 mode;
     u32 base;
