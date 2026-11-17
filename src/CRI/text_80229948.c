@@ -2140,12 +2140,6 @@ s32 fn_8022A338(s32 arg0) {
     return temp_r31;
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline s32 CriOff8022A378(s32 v) { return v; }
-#pragma pop
-
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
 s32 fn_8022A378(s32 arg0) {
@@ -2187,6 +2181,7 @@ s32 fn_8022BC30(s32,s32,s32);
     s32 var_r3_2;
     s32 var_r3_3;
     s32 var_r3_4;
+    struct { s32 value; } var_r3_5;
     s32 var_r3_6;
     s32 var_r3_7;
     s32 var_r3_8;
@@ -2244,7 +2239,6 @@ s32 fn_8022BC30(s32,s32,s32);
     void *temp_r9_5;
     s32 game;
     void *active;
-    struct { s32 value; } var_r3_5;
 
     game = lbl_8044ED68;
     var_r28 = 0;
@@ -2480,8 +2474,8 @@ loop_57:
     var_r27_2 = 1;
 block_77:
     temp_r29 = (s32) (lbl_8044ED74 << 0xB) / 4;
-    var_r3_5.value = var_r27_2 * 4;
     var_r4 = lbl_8044ED60;
+    var_r3_5.value = CriOff8022A378(var_r27_2 * 4);
     for (; var_r27_2 < temp_r29; var_r27_2 += 2, var_r3_5.value += 8) {
         if ((s32) M2C_FIELD(temp_r30,u8*,0xF) == 1) {
             temp_r0_7 = var_r4 * 4;
@@ -3831,31 +3825,31 @@ void fn_8022D6A8(void *arg0) {
  s32 length;
  void *handle; void *stream; s32 n; s32 a, b, c; s32 type;
  stream=M2C_FIELD(arg0,void**,8);handle=M2C_FIELD(arg0,void**,4);
- M2C_FIELD(*(void**)stream,s32 (**)(void*,s32,s32,BufRange*),0x18)(stream,1,0xC800,&range);
+ M2C_FIELD(*(void**)stream,void (**)(void*,s32,s32,BufRange*),0x18)(stream,1,0xC800,&range);
  length=range.size;
  if(length<=0){
-  M2C_FIELD(*(void**)stream,s32 (**)(void*,s32,BufRange*),0x1C)(stream,1,&range);
+  M2C_FIELD(*(void**)stream,void (**)(void*,unsigned long,BufRange*),0x1C)(stream,1,&range);
   return;
  }
  if(M2C_FIELD(handle,s16*,0x9A)==0&&M2C_FIELD(handle,s16*,0x98)!=0xD){
   char *p; s32 i;
   for(p=(char*)range.start,i=0;i<0;p++,i++){ if(*p!=0)break; }
   fn_802449D0(&range,i,&rest,&range);
-  M2C_FIELD(*(void**)stream,s32 (**)(void*,s32,BufRange*),0x20)(stream,0,&rest);
+  M2C_FIELD(*(void**)stream,void (**)(void*,unsigned long,BufRange*),0x20)(stream,0,&rest);
   length=range.size;
   if(length<0x10){
-   M2C_FIELD(*(void**)stream,s32 (**)(void*,s32,BufRange*),0x1C)(stream,1,&range);
+   M2C_FIELD(*(void**)stream,void (**)(void*,unsigned long,BufRange*),0x1C)(stream,1,&range);
    return;
   }
  }
  if(M2C_FIELD(handle,s16*,0x9A)==0&&M2C_FIELD(handle,s16*,0x98)!=0xD){
   n=fn_80235478(handle,range.start);
   if(n==0||n>range.size){
-   M2C_FIELD(*(void**)stream,s32 (**)(void*,s32,BufRange*),0x1C)(stream,1,&range);
+   M2C_FIELD(*(void**)stream,void (**)(void*,unsigned long,BufRange*),0x1C)(stream,1,&range);
    return;
   }
   if(n<0){
-   M2C_FIELD(*(void**)stream,s32 (**)(void*,s32,BufRange*),0x1C)(stream,1,&range);
+   M2C_FIELD(*(void**)stream,void (**)(void*,unsigned long,BufRange*),0x1C)(stream,1,&range);
    if(fn_80234DF4()==0) fn_8023807C((s32)lbl_803CB248,(s32)(lbl_803CB248+0x1E));
    M2C_FIELD(arg0,u8*,1)=4;
    return;
@@ -3873,11 +3867,11 @@ void fn_8022D6A8(void *arg0) {
  if(fn_802355B0((s32)handle)==2) memcpy((u8*)arg0+0x60,(void*)range.start,range.size<0x40?range.size:0x40);
  type=fn_802355B0((s32)handle);
  if((u32)(type-10)<=3||type==20||type==15){
-  M2C_FIELD(*(void**)stream,s32 (**)(void*,s32,BufRange*),0x1C)(stream,1,&range);
+  M2C_FIELD(*(void**)stream,void (**)(void*,unsigned long,BufRange*),0x1C)(stream,1,&range);
  } else {
   fn_802449D0(&range,n,&range,&rest);
-  M2C_FIELD(*(void**)stream,s32 (**)(void*,s32,BufRange*),0x20)(stream,0,&range);
-  M2C_FIELD(*(void**)stream,s32 (**)(void*,s32,BufRange*),0x1C)(stream,1,&rest);
+  M2C_FIELD(*(void**)stream,void (**)(void*,unsigned long,BufRange*),0x20)(stream,0,&range);
+  M2C_FIELD(*(void**)stream,void (**)(void*,unsigned long,BufRange*),0x1C)(stream,1,&rest);
  }
  if(M2C_FIELD(handle,s32*,0xE0)&&lbl_80451A9C[0]) lbl_80451A9C[0](handle,M2C_FIELD(handle,s32*,0x14));
  M2C_FIELD(arg0,u8*,1)=2;
