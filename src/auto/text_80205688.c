@@ -32,7 +32,7 @@ static inline Word *SetWordValue(Word *dst, Word src) {
 
 void *fn_80205688(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
-    s32 fn_802057B0();
+    void *fn_802057B0();
     M2C_UNK fn_8009518C(void *, void *);
     extern M2C_UNK lbl_8040A730[38];
     extern M2C_UNK lbl_8040A5E8[40];
@@ -84,7 +84,7 @@ void *fn_802056EC(u8 *arg0, s32 arg1) {
 
 #pragma opt_common_subs off
 #pragma opt_propagation off
-s32 fn_802057B0(void *arg0) {
+void *fn_802057B0(void *arg0) {
     M2C_UNK fn_8037D0E8(void *, s32);
     void *fn_803ACD98(void *, char *, s32, s32);
     s32 strlen(const char *);
@@ -93,6 +93,7 @@ s32 fn_802057B0(void *arg0) {
     extern const f32 lbl_8057490C, lbl_80574910;
     s32 len;
     char *str;
+    void *z;
 
     M2C_FIELD(arg0, f32 *, 0x94) = lbl_8057490C;
     M2C_FIELD(arg0, f32 *, 0x98) = lbl_80574910;
@@ -140,18 +141,19 @@ s32 fn_802057B0(void *arg0) {
     }
     M2C_FIELD(arg0, f32 *, 0xC4) = lbl_8057490C;
     M2C_FIELD(arg0, s32 *, 0xC8) = -1;
-    M2C_FIELD(arg0, s32 *, 0xC0) = 0;
-    M2C_FIELD(arg0, s32 *, 0xD4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xD8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xDC) = 0;
-    M2C_FIELD(arg0, s32 *, 0xE0) = 0;
-    M2C_FIELD(arg0, s32 *, 0xE4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xE8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xEC) = 0;
+    z = NULL;
+    M2C_FIELD(arg0, void **, 0xC0) = z;
+    M2C_FIELD(arg0, void **, 0xD4) = z;
+    M2C_FIELD(arg0, void **, 0xD8) = z;
+    M2C_FIELD(arg0, void **, 0xDC) = z;
+    M2C_FIELD(arg0, void **, 0xE0) = z;
+    M2C_FIELD(arg0, void **, 0xE4) = z;
+    M2C_FIELD(arg0, void **, 0xE8) = z;
+    M2C_FIELD(arg0, void **, 0xEC) = z;
     M2C_FIELD(arg0, f32 *, 0xFC) = lbl_8057490C;
     M2C_FIELD(arg0, f32 *, 0xF8) = lbl_8057490C;
-    M2C_FIELD(arg0, s32 *, 0x104) = 0;
-    return 0;
+    M2C_FIELD(arg0, void **, 0x104) = z;
+    return z;
 }
 #pragma opt_propagation reset
 #pragma opt_common_subs reset
@@ -1250,10 +1252,10 @@ s32 fn_80208E28(void *arg0,s32 arg1) {
  s32 i;
  void *self;
  s32 active[4];
+ const u8 *message;
  s32 count;
  u32 id;
  s32 script;
- const u8 *message;
  Pair src;
  Word x,t1,t2,t3,t4,t5,t6,t7;
  s32 a,b,c;
@@ -1282,7 +1284,8 @@ s32 fn_80208E28(void *arg0,s32 arg1) {
  p=M2C_FIELD(fn_80096314(M2C_FIELD(M2C_FIELD(self,void**,0xa4),s32*,0x40),2),void**,0x38);
  if(M2C_FIELD(p,u32*,4)&0x20000000)script=M2C_FIELD(p,s32*,0x34);else script=0;
  count=fn_8001ED38(script);
- for(i=0;i<count;i++)if(id==fn_8001FEB8(script,i))break;
+ i=0;
+ for(;i<count;i++)if(id==fn_8001FEB8(script,i))break;
  if(i==count)fn_800179FC(self,message+0x8d,M2C_FIELD(self,s32*,0xf0));
  else {
  slot=lbl_803C92D8[kind];change=1;
