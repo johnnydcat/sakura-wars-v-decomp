@@ -12794,7 +12794,7 @@ void fn_80103ABC(s32 arg0, s32 arg1) {
     u32 b0;
 
     if (arg1 == 0) return;
-     {
+    {
         b0 = M2C_FIELD(arg1, u32 *, 0xB0);
         a4 = M2C_FIELD(arg1, u32 *, 0xA4);
         ac = M2C_FIELD(arg1, u32 *, 0xAC);
@@ -15978,8 +15978,9 @@ static inline void ResetPlacement80108E04(void *p) {
 }
 /* Slide the actor along +X and re-centre its Y/Z, then mark it dirty. */
 static inline void NudgeActorPos80108E04(void *p) {
-    f32 x, z, y;
-    x = M2C_FIELD(p, f32 *, 0xBC) + lbl_80572710;
+    f32 z, y;
+    f32 x = M2C_FIELD(p, f32 *, 0xBC);
+    x += lbl_80572710;
     z = M2C_FIELD(p, f32 *, 0xC4) + lbl_805726D0;
     y = M2C_FIELD(p, f32 *, 0xC0) + lbl_805726D0;
     M2C_FIELD(p, f32 *, 0xBC) = x;
@@ -16010,9 +16011,9 @@ void fn_80108E04(void *arg0) {
     void *o;
     s32 res;
     s32 res2; s32 animation;
-    void *__restrict eff;
+    void *eff;
     void *eff3;
-    void *__restrict effect2;
+    void *effect2;
     s32 r24;
     M2C_UNK fn_801CBE8C(s32);
 M2C_UNK fn_801CAC58(void *);
