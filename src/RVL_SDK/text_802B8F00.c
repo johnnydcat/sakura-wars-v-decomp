@@ -1,10 +1,6 @@
 /* Functions from 0x802B8F00 to 0x802BA378, split off text_802B8F00.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
-#pragma push
-#pragma dont_inline off
-#pragma inline all
-static inline u8 *USBSetupRequestBytes(u8 *type, u8 *request, u8 typeValue, u8 requestValue) { *type=typeValue; *request=requestValue; return type; }
-#pragma pop
+
 u8 lbl_804A6CA0[48];
 void *lbl_804A6CD0[4];
 u8 lbl_804A6CE0[4096];
@@ -1246,10 +1242,10 @@ s32 fn_802B9BA0(s32 arg0,u8 arg1,u8 arg2,u16 arg3,u16 arg4,u16 arg5,void *arg6,s
  u16 *length;
  void *req;
  s32 error;
- u32 wordSize, byteSize;
+ u8 wordSize, byteSize;
  u8 padding;
- u8 *flushPtr;
- u32 flushSize;
+ u8 *const *flushPtr;
+ u16 flushSize;
  if((arg6==0 && arg5!=0) || ((u32)arg6&0x1F)) {
  arg0=-4;USB_ERR(base+0x48C);
  } else {
@@ -1278,7 +1274,7 @@ s32 fn_802B9BA0(s32 arg0,u8 arg1,u8 arg2,u16 arg3,u16 arg4,u16 arg5,void *arg6,s
  wordSize=2;
  flushSize=0x20;
  StoreLE16_802B9BA0(value,arg3);
- flushPtr=reqType;
+ flushPtr=(u8*const*)vectors;
  StoreLE16_802B9BA0(index,arg4);
  StoreLE16_802B9BA0(length,arg5);
  *(u8*)pad=padding;
@@ -1289,7 +1285,7 @@ s32 fn_802B9BA0(s32 arg0,u8 arg1,u8 arg2,u16 arg3,u16 arg4,u16 arg5,void *arg6,s
  M2C_FIELD(vectors,void**,32)=length;M2C_FIELD(vectors,u32*,36)=wordSize;
  M2C_FIELD(vectors,void**,40)=pad;M2C_FIELD(vectors,u32*,44)=byteSize;
  M2C_FIELD(vectors,void**,48)=arg6;M2C_FIELD(vectors,u32*,52)=arg5;
- Flush802B9BA0(flushPtr,flushSize);
+ Flush802B9BA0(*flushPtr,flushSize);
  DCFlushRange((s32)request,0x20);DCFlushRange((s32)pad,0x20);
  DCFlushRange((s32)value,0x20);DCFlushRange((s32)index,0x20);DCFlushRange((s32)length,0x20);
  DCFlushRange((s32)vectors,0xE0);
