@@ -3,7 +3,7 @@
 #pragma push
 #pragma inline all
 #pragma inline_max_size 1000
-static inline void ResetPage6888C(void *obj, s32 page, s32 zero, f32 zoom) {
+static inline void ResetPage6888C(s32 zero, s32 page, void *obj, f32 zoom) {
  extern s32 lbl_805709D8, lbl_805709D4;
  M2C_FIELD(obj,s32*,0x214)=page-1;
  lbl_805709D8=zero;lbl_805709D4=zero;
