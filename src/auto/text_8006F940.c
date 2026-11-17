@@ -280,6 +280,7 @@ void fn_8006FF74(void *arg0) {
 #pragma push
 #pragma cplusplus on
 #pragma use_lmw_stmw on
+#pragma scheduling 750
 extern "C" void fn_8006FFBC(void *arg0) {
     char *base = (char *)lbl_803E7C98;
     s32 sp18;
@@ -291,9 +292,7 @@ extern "C" void fn_8006FFBC(void *arg0) {
     u32 *hdr;
     u8 *sec;
     u8 *chunk;
-    s32 count;
     s32 hsize;
-    u8 *ent;
     s32 i;
     s16 x;
     s16 y;
@@ -302,8 +301,10 @@ extern "C" void fn_8006FFBC(void *arg0) {
     Obj *o;
     void *p;
     u8 *e;
+    u8 *ent;
     s16 *py;
     s16 *px;
+    s32 count;
 
     switch (M2C_FIELD(arg0, s32 *, 0x58)) {
     case -1:
@@ -385,8 +386,8 @@ extern "C" void fn_8006FFBC(void *arg0) {
             {
                 u32 b = M2C_FIELD(chunk, u32 *, 4);
                 u32 a = M2C_FIELD(chunk, u32 *, 8);
-                chunk = ((b >> 24) | ((b >> 8) & 0xFF00) | ((b << 24) | ((b << 8) & 0xFF0000))) +
-                        (((a >> 24) | ((a >> 8) & 0xFF00) | ((a << 24) | ((a << 8) & 0xFF0000))) + chunk);
+                chunk = (u8 *)(((a >> 24) | ((a >> 8) & 0xFF00) | ((a << 24) | ((a << 8) & 0xFF0000))) +
+                        (((b >> 24) | ((b >> 8) & 0xFF00) | ((b << 24) | ((b << 8) & 0xFF0000))) + (u32)chunk));
             }
             ent += 4;
         }
