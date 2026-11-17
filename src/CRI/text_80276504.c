@@ -6687,10 +6687,10 @@ static inline void SetPlanes_80277C5C(void *out, s32 *cur, s32 w, s32 h) {
 
 #pragma push
 #pragma cplusplus off
-s32 fn_80277C5C();
+s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset
 #pragma scheduling 7400
-s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2) {
+s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     typedef struct {
         u8 p0[0x40]; s32 mode; u8 p1[0x2068 - 0x44]; void *out;
         u8 p2[0x2788 - 0x206C]; s32 w; s32 h; s32 base; u8 p3[0x279C - 0x2794];
