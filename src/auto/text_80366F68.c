@@ -1464,7 +1464,7 @@ void fn_80368624(void *arg0, s32 x, s32 y, s32 *rect) {
     fn_8039F0F0(lbl_803D89E0 + 0x1DB, (f32)x, (f32)y, M2C_FIELD(info, s32 *, 0x90));
 }
 
-#pragma scheduling 603
+#pragma scheduling 7400
 void fn_8036888C(void *arg0, s32 arg1, s32 arg2, s32 *arg3) {
     extern f32 lbl_805756A8;
     extern const f64 lbl_805756B0;
