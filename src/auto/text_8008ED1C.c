@@ -20,7 +20,7 @@ static inline void Entry_setVec(Entry8008ED1C *e, const Vec3f *v) {
     e->v = *v;
 }
 
-static u8 lbl_803EA488[0x18] = { 1 };
+u8 lbl_803EA488[0x18] = { 1 };
 static Table8008ED1C lbl_803EA4A0 = { { { { 1 } } } };
 static Vec3f lbl_803EA5A8 = { 1.0f, 1.0f, 1.0f };
 static Vec3f lbl_803EA5B4 = { 1.0f, 1.0f, 1.0f };
@@ -32,6 +32,11 @@ extern const Vec3f lbl_803C9750;
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma scheduling 740
+#pragma use_lmw_stmw on
+#pragma scheduling 740
 void fn_8008ED1C(void) {
 lbl_803EA4A0.entries[0].v = lbl_803EA5A8;
 lbl_803EA4A0.entries[1].v = lbl_803EA5B4;
