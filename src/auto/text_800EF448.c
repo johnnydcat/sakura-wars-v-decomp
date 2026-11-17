@@ -4650,9 +4650,6 @@ void *fn_800F5CA0(void *arg0, void *owner, s32 type, s32 arg2, s32 arg3) {
     return arg0;
 }
 
-static inline u32 GetCount5CFC(void **list) {
-    return ((const u32 *) list)[-1];
-}
 #pragma push
 #pragma optimization_level 3
 void fn_800F5CFC(void *arg0) {
