@@ -36,15 +36,13 @@ static inline void SetSlotLow8019C804(u32 lo, s32 id) {
  if(!lbl_8056FF6C)*slot=(id&~15)|(lo&15);
  }
 }
-static inline u32 SlotWord8019C804(s32 *base, s32 id) {
- return M2C_FIELD(base,u32*,(id+0xB0)*4);
-}
 static inline void SetSlotLow8019C804B(s32 id, s32 *base, u32 lo) {
  extern s32 lbl_8056FF6C;
- u32 v;
+ s32 idx;
  if(!lbl_8056FF6C){
- v=SlotWord8019C804(base,id);
- if(!lbl_8056FF6C)M2C_FIELD(base,u32*,(id+0xB0)*4)=(v&~15)|(lo&15);
+ idx=(id+0xB0)*4;
+ id=M2C_FIELD(base,u32*,idx);
+ if(!lbl_8056FF6C)M2C_FIELD(base,u32*,idx)=(id&~15)|(lo&15);
  }
 }
 #pragma pop
@@ -19343,8 +19341,10 @@ void *fn_801A8EBC(s32 selfArg) {
             }
         } else {
             for (i = 0; i < n.value; list++, i++) {
+                s32 et;
                 selfArg = (s32)*list;
-                if ((u32)(M2C_FIELD((void *)selfArg, s32 *, 0x94) - 3000) <= 4 && (M2C_FIELD((void *)selfArg, u32 *, 0xA4) & 0x01000000)
+                et = M2C_FIELD((void *)selfArg, s32 *, 0x94);
+                if ((u32)(et - 3000) <= 4 && (M2C_FIELD((void *)selfArg, u32 *, 0xA4) & 0x01000000)
                     && group == M2C_FIELD((void *)selfArg, u32 *, 0x454)) {
                     found = (void *)selfArg;
                     break;
@@ -23665,19 +23665,17 @@ s32 fn_801B1148(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(arg0, s32 *, 0x1DC) = M2C_FIELD(obj, s32 *, 0x40);
     fn_801B39C0(arg0, old);
     {
-        void *table, *next;
+        void *table;
         u32 index;
-        void *list = M2C_FIELD(arg0, void **, 0x21C);
+        void *next = M2C_FIELD(arg0, void **, 0x21C);
         void *prev = M2C_FIELD(arg0, void **, 0x1BC);
         M2C_FIELD(arg0, void **, 0x1C0) = prev;
-        switch ((s32)list) {
-        case 0: next = NULL; break;
-        default: {
+        if ((s32)next == 0) next = NULL;
+        else {
             index = fn_801B2D10((void *)arg0, id);
             table = M2C_FIELD(arg0, void **, 0x21C);
             if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) next = NULL;
             else next = M2C_FIELD(table, u8 **, 0x1C) + index * 12;
-        } break;
         }
         M2C_FIELD(arg0, void **, 0x1BC) = next;
         if (next == NULL) return 0;
@@ -32452,10 +32450,10 @@ extern "C" void fn_801C4808(void *arg0) {
     s32 fn_8019F284(void *, s32);
     void *fn_8019F2E8(void *, s32, s32);
     s32 fn_80169618(s32, s32);
-    struct { s32 * value; } walk;
-    struct { s32 value; } min;
-    struct { u32 value; } count;
     struct { s32 * value; } base;
+    struct { u32 value; } count;
+    struct { s32 value; } min;
+    union { s32 *value; u8 *bytes; } walk;
     struct { u32 value; } i;
     s32 offset;
     void *obj;
@@ -32485,7 +32483,7 @@ extern "C" void fn_801C4808(void *arg0) {
     count.value = M2C_FIELD(M2C_FIELD(self.value, void **, 0x48), u32 *, 0x4E0);
     base.value = walk.value;
     i.value = 0;
-    for (; i.value < count.value; walk.value++, i.value++) {
+    for (; i.value < count.value; walk.bytes += 4, i.value++) {
         obj = (void *) fn_8019F284((u8 *) lbl_8056FFBC + 0x64, *walk.value);
         offset = M2C_FIELD(obj, s16 *, 0x8A) + fn_80169618(M2C_FIELD(lbl_8056FFBC, s32 *, 0x50), M2C_FIELD(obj, s32 *, 0x94));
         height = M2C_FIELD(obj, s16 *, 0x84);
