@@ -6494,16 +6494,16 @@ s64 fn_80286634(s64,s64,s64);
 extern const s32 lbl_803D1EE0[];
 extern u8 lbl_803D1C28[];
 const s32 *tabBase=(const s32*)(lbl_803D1C28);
-s32 rate;
-s32 fps;
+const s32 *fpsTab=tabBase+0xf;
+s32 rate=lbl_803D1EE0[index];
+s32 fps=fpsTab[index];
+
 s32 ticks;
 s32 remain,hours,minutes,seconds;
 struct {s32 value;} last;
 s32 frames;
 s32 tens;
 const s32 *table;
-fps=((const s32 (*)[15])lbl_803D1C28)[1][index];
-rate=lbl_803D1EE0[index];
 ticks=(s32)fn_80286634(time,rate*2,90000000);
 frames=ticks>>1;
 frames-=offset;
@@ -6686,7 +6686,7 @@ static inline void SetPlanes_80277C5C(void *out, s32 *cur, s32 w, s32 h) {
 #pragma cplusplus off
 s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset
-#pragma scheduling 7400
+#pragma scheduling 601
 s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     typedef struct {
         u8 p0[0x40]; s32 mode; u8 p1[0x2068 - 0x44]; void *out;
@@ -6696,27 +6696,27 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     s32 fn_80272BE8(s32, s32);
     void fn_80279650(u8 *, s32 *, s32);
     s32 *dim = arg1;
-    s32 sizeA;
-    s32 W, H;
-    s32 rawW, rawH;
+    s32 sizeA, sizeB;
+    s32 W, H, oldW, oldH;
+    s32 rawW=dim[0], rawH=dim[1];
     struct DimValue {s32 v;} width,height;
     s32 count, total, n, i, m, used; u8 *buf;
-    void *out;
     u8 *ctx;
     Dec *self;
 
     self = arg0;
     ctx = (u8 *)arg0 + 0x27f8;
-    rawW=dim[0]; rawH=dim[1];
-    sizeA=FrameSizeRaw_80277C5C(self->w,self->h);
-
+    oldW=(self->w+15)/16*16;
+    oldH=(self->h+15)/16*16;
+    sizeA=oldH*((oldW+31)/32*32)+(oldH/2)*((oldW/2+31)/32*32)*2+32;
+    
     W = (rawW + 15) / 16 * 16;
     H = (rawH + 15) / 16 * 16;
-    arg2=FrameSizeRaw_80277C5C(rawW,rawH);
+    sizeB=FrameSizeRaw_80277C5C(rawW,rawH);
     count = self->count;
-    out = self->out;
     width=*(struct DimValue*)&W; height=*(struct DimValue*)&H;
-    if (arg2 * 2 > sizeA * 2) {
+    arg2 = (s32)self->out;
+    if (sizeB * 2 > sizeA * 2) {
         return fn_80272BE8((s32)self, 0xFF000F17);
     }
     buf = (u8 *)self->buf;
@@ -6724,7 +6724,7 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
         n = count;
     } else {
         total = count * sizeA;
-        for (n = 1, used=arg2; n <= 16; n++, used+=arg2) {
+        for (n = 1, used=sizeB; n <= 16; n++, used+=sizeB) {
             if (used > total) {
                 n--;
                 break;
@@ -6734,13 +6734,13 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
             return fn_80272BE8((s32)self, 0xFF000F17);
         }
         self->cur[0] = self->base;
-        self->cur[1] = self->base + arg2;
+        self->cur[1] = self->base + sizeB;
         for (i = 0; i < n; i++) {
-            self->bufs[i] = (s32)(buf + i * arg2);
+            self->bufs[i] = (s32)(buf + i * sizeB);
         }
     }
 
-    SetPlanes_80277C5C(out, self->cur, width.v, height.v);
+    SetPlanes_80277C5C((void *)arg2, self->cur, width.v, height.v);
     if (self->mode == 3) {
         m = 14;
         if (n < 14) {
