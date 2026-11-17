@@ -70,6 +70,8 @@ typedef struct AnimRow7708 { f32 scale; AnimVec4_7708 a; AnimVec4_7708 b; AnimVe
 #pragma push
 #pragma inline all
 #pragma inline_max_size 1000
+#pragma dont_inline off
+#pragma always_inline on
 static inline void CopyAnimEntry7708(u32 scale, AnimEntry7708 *d, const AnimEntry7708 *s) {
  *(AnimVec4_7708 *)d->a=*(const AnimVec4_7708 *)s->a;
  *(u32 *)&d->scale=scale;
