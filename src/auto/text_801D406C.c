@@ -24,7 +24,7 @@ typedef struct Table801D406C {
     u8 pad[0x4C];
 } Table801D406C;
 
-static Table801D406C lbl_80407678 = { { { 1 } } };
+Table801D406C lbl_80407678 = { { { 1 } } };
 static Vec3 lbl_8040773C = { 1, 1, 1 };
 static Vec3 lbl_80407748 = { 1, 1, 1 };
 static Vec3 lbl_80407754 = { 1, 1, 1 };
@@ -55,20 +55,22 @@ static Vec3 lbl_8040776C = { 1, 1, 1 };
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
-#pragma opt_aliasing off
+#pragma opt_lifetimes off
 void fn_801D406C(void) {
     u32 *heap = (u32 *)&lbl_8044B838;
     u32 p = heap[0] + 8;
-    heap[2] = p + 0x28;
+    u32 q = p + 0x28;
+    Entry801D406C *dst = lbl_80407678.entries;
+    heap[2] = q;
     heap[1] = p;
-    lbl_80407678.entries[0].pos = lbl_8040773C;
-    lbl_80407678.entries[1].pos = lbl_80407748;
-    lbl_80407678.entries[2].pos = lbl_80407754;
-    lbl_80407678.entries[3].pos = lbl_80407760;
-    lbl_80407678.entries[4].pos = lbl_8040776C;
-    lbl_80407678.entries[5].pos = lbl_803C9750;
+    dst[0].pos = lbl_8040773C;
+    dst[1].pos = lbl_80407748;
+    dst[2].pos = lbl_80407754;
+    dst[3].pos = lbl_80407760;
+    dst[4].pos = lbl_8040776C;
+    dst[5].pos = lbl_803C9750;
 }
-#pragma opt_aliasing reset
+#pragma opt_lifetimes reset
 
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B314C)(void) = fn_801D406C;
