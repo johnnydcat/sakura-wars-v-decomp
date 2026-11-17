@@ -177,6 +177,7 @@ static inline f32 IntToFloat736F0(s32 value) {
     bits.words[1] = (u32)value ^ 0x80000000;
     return (f32)(bits.d - lbl_805736F0);
 }
+const f64 lbl_805736F0 = 4503599627370496.0;
 extern const f32 lbl_805734F8,lbl_805734FC;
 extern const char lbl_803C25B8[];
 extern const f32 lbl_805735E8;
@@ -23677,23 +23678,7 @@ s32 fn_801B1148(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(arg0, u32 *, 0x1B4) = id;
     M2C_FIELD(arg0, s32 *, 0x1DC) = M2C_FIELD(obj, s32 *, 0x40);
     fn_801B39C0(arg0, old);
-    {
-    void *table;
-    void *next;
-    u32 index;
-    void *previous = M2C_FIELD(arg0,void **,0x1BC);
-    void *list = M2C_FIELD(arg0, void **, 0x21C);
-    M2C_FIELD(arg0, void **, 0x1C0) = previous;
-    if (list == NULL) next = NULL;
-    else {
-        index = fn_801B2D10((void*)arg0, id);
-        table = M2C_FIELD(arg0, void **, 0x21C);
-        if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) next = NULL;
-        else next = M2C_FIELD(table, u8 **, 0x1C) + index * 12;
-    }
-    M2C_FIELD(arg0, void **, 0x1BC) = next;
-    }
-    if (!M2C_FIELD(arg0,void **,0x1BC)) {
+    if (!Actor_SwapMotion((void *)arg0, (s32)id)) {
         return 0;
     }
     zero = lbl_80573674;
