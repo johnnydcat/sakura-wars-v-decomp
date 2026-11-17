@@ -3,7 +3,6 @@
 typedef struct { f32 value; } CurveScalar8037;
 typedef struct { s32 value; } Handle8036;
 typedef void *Arg8037E640;
-static inline void StoreFloatRaw8036B320(void *p, f64 v) { *(f32 *)p = v; }
 typedef const s32 S32_80439B48;
 extern s32 lbl_805709D4;
 extern s32 lbl_805709D8;
