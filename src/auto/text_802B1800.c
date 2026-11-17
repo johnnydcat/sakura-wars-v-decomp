@@ -545,8 +545,7 @@ s32 fn_802B1E90(M2C_UNK arg0, s32 arg1, void *arg2) {
     }
 }
 
-#pragma push
-#pragma opt_lifetimes on
+#pragma scheduling reset
 s32 fn_802B1FC0(M2C_UNK arg0, void *arg1, s32 arg2, void *arg3) {
     f32 GetFontWidth__Q34nw4r2ut10CharWriterCFv(void *);
     f32 GetFontHeight__Q34nw4r2ut10CharWriterCFv(void *);
@@ -641,7 +640,7 @@ s32 fn_802B1FC0(M2C_UNK arg0, void *arg1, s32 arg2, void *arg3) {
         return 0;
     }
 }
-#pragma pop
+#pragma scheduling reset
 
 void fn_802B21B0(M2C_UNK arg0, void *arg1) {
     f32 fn_802B61A0(void *);
