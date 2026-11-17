@@ -4247,7 +4247,6 @@ void fn_8038E078(s32 arg0, s32 arg1, s32 arg2, s32 count, f32 t) {
  }
 }
 
-#pragma scheduling 750
 static inline void SwapMtxT_8038E1F4(f32 *dst, const f32 *src) {
     dst[0] = SwapF32(src[0]);
     dst[1] = SwapF32(src[4]);
