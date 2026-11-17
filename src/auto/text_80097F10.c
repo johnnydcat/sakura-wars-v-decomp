@@ -12,7 +12,7 @@ typedef struct {
 
 extern const CopyVec3 lbl_803C9750;
 
-s32 lbl_803EAE60[45] = { 1 };
+extern s32 lbl_803EAE60[];
 static u8 lbl_803EAF14[0x4C] = { 1 };
 static CopyVec3 lbl_803EAF60 = { 1, 1, 1 };
 static CopyVec3 lbl_803EAF6C = { 1, 1, 1 };
