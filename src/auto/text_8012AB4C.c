@@ -5596,6 +5596,15 @@ void fn_8012C130(s32 arg0) {
     fn_801A47CC(arg0);
 }
 
+#pragma push
+#pragma inline all
+#pragma inline_max_size 1000
+static inline int RefDiffFF10(u32 ref) {
+ extern u32 lbl_8056FF10;
+ return lbl_8056FF10 != ref;
+}
+#pragma pop
+
 #pragma scheduling 750
 void fn_8012C16C(void *arg0)
 {
@@ -17135,7 +17144,7 @@ M2C_UNK fn_80140C68(void *arg0, s32 arg1, s32 arg2, void * __restrict arg3, s32 
     void *obj;
 #define CALL(f) ((void (*)(void *, s32, s32, s32 *)) (f))(arg0, arg1, arg2, arg4); break
 
-    entry = GetTableEntry40C68(arg3, arg4[arg5 + 2]);
+    entry = GetTableEntryAt40C68(arg3, arg4, arg5);
     switch (M2C_FIELD(entry, s32 *, 0x1C)) {
     case 1: case 0xC351: CALL(fn_80128C8C);
     case 2: case 0xC352: CALL(fn_8011D690);
