@@ -4153,10 +4153,6 @@ s32 fn_803629D8(void *arg0) {
     return 1;
 }
 
-static inline u32 PackWord80362(u32 lo, u32 hi, u32 mask, u32 sense) {
-    return (lo | ((mask & sense) << 12)) | hi;
-}
-
 #pragma global_optimizer off
 #pragma cplusplus off
 #pragma use_lmw_stmw on
