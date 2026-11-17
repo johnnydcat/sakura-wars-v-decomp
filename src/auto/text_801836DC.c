@@ -32423,7 +32423,7 @@ u8 *arg1=(u8*)data;
 #pragma pop
 
 #pragma use_lmw_stmw on
-#pragma global_optimizer on
+#pragma global_optimizer off
 #pragma opt_propagation off
 #pragma opt_lifetimes on
 extern "C" void fn_801C4808(void *arg0) {
