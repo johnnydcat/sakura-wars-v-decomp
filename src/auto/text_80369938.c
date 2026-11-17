@@ -2226,7 +2226,7 @@ void fn_8036B2EC(void *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
 void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1);
 
 #pragma global_optimizer off
-#pragma opt_propagation off
+#pragma fp_store on
 void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1) {
     extern const f32 lbl_805756F4;
     extern const f32 lbl_805756F0;
@@ -2252,7 +2252,7 @@ void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1) {
         M2C_FIELD(arg0, s32 *, 0xF8) = 1;
     }
 }
-#pragma opt_propagation reset
+#pragma fp_store reset
 #pragma pop
 
 #pragma cplusplus off
@@ -3885,6 +3885,19 @@ s32 fn_8036DAF8(const s32 *arg0, s32 arg1) {
 #pragma cplusplus on
 #pragma cplusplus on
 #pragma cplusplus on
+typedef union { f64 d; u32 words[2]; } IntFloatDB68;
+extern const f64 lbl_80575720;
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline f32 SignedIntToFloatDB68(s32 value) {
+    IntFloatDB68 bits;
+    bits.words[0] = 0x43300000;
+    bits.words[1] = (u32)value ^ 0x80000000;
+    return (f32)(bits.d - lbl_80575720);
+}
+#pragma pop
+
 extern "C" s32 fn_8036DB68(const s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0) {
 #pragma cplusplus off
 s32 fn_80372F34(s32);
@@ -3902,7 +3915,7 @@ f32 one,x,y,sinv,cosv,zc,fx,fy;
 struct { f32 value; } sz,sy,sx;
 f32 zero;
 void *ctx=(void*)lbl_805709A0;
-V4_8036DB68 *dstrow,*dst;
+V4_8036DB68 *dstrow,*dst,*pole;
 s32 sp8=arg4;
 
 if(M2C_FIELD(arg0,s32*,0x14)<1)return 0;
@@ -3952,11 +3965,11 @@ if(i==0||i==n1-1){
 tmp=(i==0)?1:-1;
 zc=sz.value*(f32)tmp+farg0;
 for(j=0;j<n2;j++){
-dst=(V4_8036DB68*)((u8*)base+idx*16);
-dst->x=zero;
-dst->y=zero;
-dst->z=zc;
-dst->w=one;
+pole=(V4_8036DB68*)((u8*)base+idx*16);
+pole->x=zero;
+pole->y=zero;
+pole->z=zc;
+pole->w=one;
 idx+=rows;
 }
 }else{
@@ -6695,9 +6708,7 @@ void fn_80371F68(void *arg0, s32 arg1, s32 arg2) {
 void fn_80371FB8(M2C_UNK *arg0, s32 arg1, s32 arg2, f32 farg0);
 #pragma cplusplus reset
 #pragma opt_lifetimes on
-#pragma push
-#pragma cplusplus off
-#pragma cplusplus reset
+#pragma opt_lifetimes off
 void fn_80371FB8(M2C_UNK *arg0, s32 arg1, s32 arg2, f32 farg0) {
     M2C_UNK fn_803A1100(f32 *, f32 *);
     const f32 *pos = (const f32 *)arg1;
@@ -6722,7 +6733,6 @@ void fn_80371FB8(M2C_UNK *arg0, s32 arg1, s32 arg2, f32 farg0) {
         out[2] = sp8[2] * farg0 + z;
     }
 }
-#pragma pop
 
 #pragma use_lmw_stmw on
 #pragma cplusplus off
