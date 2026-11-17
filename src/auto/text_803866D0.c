@@ -321,7 +321,7 @@ void fn_8039CEF4(f32, f32, f32, f32);
 #pragma always_inline on
 #pragma global_optimizer off
 static inline void SetParticleVec4914D0(Vec4_803922EC *out,f32 x,f32 y,f32 z,f32 w) { out->x=x;out->y=y;out->z=z;out->w=w; }
-static inline void InitParticle914D0(void *arg0,u8 *start,u8 *end,s32 count,f32 v9c,s32 a84,s32 a80,s32 a74,f32 v70,f32 v6c,f32 v68,f32 v64,f32 v60,f32 v5c,f32 v58,f32 v54,f32 v50,f32 v4c,f32 v48,f32 v44,f32 v40,f32 v3c,f32 v38,f32 v34,f32 v30,s32 a2c,f32 v28,f32 v24,f32 v20,f32 v1c,f32 v18,s32 a14,f32 v4,f32 v8,f32 vc,f32 v10) {
+static inline void InitParticle914D0(void *arg0,u8 *start,u8 *end,s32 count,f32 v9c,s32 a84,s32 a80,s32 a74,f32 v70,f32 v6c,f32 v68,f32 v64,f32 v60,f32 v5c,f32 v58,f32 v54,f32 v50,f32 v4c,f32 v48,f32 v44,f32 v40,f32 v3c,f32 v38,f32 v34,f32 v30,s32 a2c,f32 v28,f32 v24,f32 v20,f32 v1c,f32 v18,s32 a14,f32 v10,f32 vc,f32 v8,f32 v4) {
 extern const f32 lbl_80575984;
 M2C_FIELD(arg0,void**,0)=start;M2C_FIELD(arg0,void**,8)=end;M2C_FIELD(arg0,s32*,0xC)=0;M2C_FIELD(arg0,s32*,4)=count;
  SetParticleVec4914D0((Vec4_803922EC*)((u8*)arg0+0x10),v4,v8,vc,v10);
@@ -3695,7 +3695,6 @@ typedef void Ret8038D124;
 #pragma scheduling 750
 #pragma push
 #pragma use_lmw_stmw on
-#pragma push
 #pragma scheduling 601
 Ret8038D124 fn_8038D124(void *arg0, void *arg1, void *arg2, s32 arg3) {
 void fn_8038E4B0(u8*,const u8*,u8*);
@@ -3703,9 +3702,10 @@ void fn_8038C8B4();
 
 extern u32 lbl_80570AF0;
 extern s32 lbl_8056FB10, lbl_80570B34, lbl_80570B2C, lbl_80570B30;
-s32 mode=0;
 u32 type;
-lbl_80570AF0=type=M2C_FIELD(arg0,u32*,0)>>28;
+s32 mode=0;
+type=M2C_FIELD(arg0,u32*,0)>>28;
+lbl_80570AF0=type;
 switch(type) {
 case 0: case 1:
 if(lbl_8056FB10==-1) goto go;
@@ -3726,9 +3726,6 @@ fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038C8B4);
 if(!lbl_80570B2C) fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038CCEC);
 } else if(!lbl_80570B30) fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038C190);
 }
-#pragma pop
-#pragma use_lmw_stmw reset
-#pragma pop
 #pragma use_lmw_stmw reset
 #pragma pop
 
@@ -5790,7 +5787,7 @@ v44=M2C_FIELD(arg1,f32*,0x44);v48=M2C_FIELD(arg1,f32*,0x48);v4c=M2C_FIELD(arg1,f
 v60=M2C_FIELD(arg1,f32*,0x60);v64=M2C_FIELD(arg1,f32*,0x64);v68=M2C_FIELD(arg1,f32*,0x68);v6c=M2C_FIELD(arg1,f32*,0x6c);v70=M2C_FIELD(arg1,f32*,0x70);
 a74=M2C_FIELD(arg1,s32*,0x74);a80=M2C_FIELD(arg1,s32*,0x80);a84=M2C_FIELD(arg1,s32*,0x84);
 v9c=M2C_FIELD(arg1,f32*,0x9c);
-InitParticle914D0(arg0,start,end,count,v9c,a84,a80,a74,v70,v6c,v68,v64,v60,c5c,c58,v54,v50,v4c,v48,v44,v40,v3c,v38,v34,v30,a2c,v28,v24,v20,v1c,v18,a14,v10,vc,v8,v4);
+InitParticle914D0(arg0,start,end,count,v9c,a84,a80,a74,v70,v6c,v68,v64,v60,c5c,c58,v54,v50,v4c,v48,v44,v40,v3c,v38,v34,v30,a2c,v28,v24,v20,v1c,v18,a14,v4,v8,vc,v10);
 kind=M2C_FIELD(arg1,u32*,0x88);
 amount=M2C_FIELD(arg1,u32*,0x8C);limit=M2C_FIELD(table+0x490,u32*,kind*4);
 M2C_FIELD(arg0,f32*,0xF8)=lbl_80575984;M2C_FIELD(arg0,f32*,0xF0)=lbl_80575988;M2C_FIELD(arg0,s32*,0x110)=0;
