@@ -1,9 +1,5 @@
 /* Functions from 0x80276504 to 0x802813A4, a part of text_8026E0E8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#pragma push
-#pragma inline all
-static inline s32 RingIndex80276F54(s32 index) { return index % 64; }
-#pragma pop
 /* This file's .rodata from 0x803D1EE0: the frame rates (x1000) by stream kind, the timecode converters by kind and
    field mode, then the functions' literal constants. */
 typedef void (*CriTimecodeFn)(s32, s32 *, s32 *, s32 *, s32);
@@ -6349,15 +6345,14 @@ void fn_80276F54(u8 *arg0, u8 *arg1, s32 arg2) {
     void fn_8027F824(s32 *, s32 *, s32 *);
     s32 end;
     s32 start;
-    s32 reset=arg2;
     RingEnt *ring;
     u8 *mgr;
     u8 *p;
-    s32 i;
-    s32 j;
     s32 k;
+    s32 j;
+    s32 i;
     s16 v;
-    RingEnt *e; RingEnt *previous;
+    RingEnt *previous; RingEnt *e;
     s32 t;
     s32 spC;
     s32 sp8;
@@ -6373,7 +6368,7 @@ void fn_80276F54(u8 *arg0, u8 *arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0xDCC) = M2C_FIELD(arg1, s32 *, 0x14);
     M2C_FIELD(arg0, s16 *, 0xDD0) = M2C_FIELD(arg1, s8 *, 0x54);
     M2C_FIELD(arg0, s16 *, 0xDD2) = 0;
-    if (reset != 0) {
+    if (arg2 != 0) {
         for (i = 0; i < 64; i++) {
             ring[i].a = -1;
         }
@@ -6382,11 +6377,11 @@ void fn_80276F54(u8 *arg0, u8 *arg1, s32 arg2) {
         p = M2C_FIELD(mgr, u8 **, 0xEC);
         if (p != NULL) {
             end = M2C_FIELD(arg1, s32 *, 0x14);
-            arg2 = M2C_FIELD(p, s32 *, 0x7C);
-            if (end < arg2) {
+            start = M2C_FIELD(p, s32 *, 0x7C);
+            if (end < start) {
                 end += 0x400;
             }
-            for (i = arg2 + 1; i < end; i++) {
+            for (i = start + 1; i < end; i++) {
                 ring[i % 64].a = -1;
             }
         }
@@ -6394,7 +6389,7 @@ void fn_80276F54(u8 *arg0, u8 *arg1, s32 arg2) {
     i = M2C_FIELD(arg1, s32 *, 0x14) % 64;
     ring[i].a = M2C_FIELD(arg0, s16 *, 0xDD0);
     e = &ring[i];
-    if (reset != 0) {
+    if (arg2 != 0) {
         e->b = 0;
     } else if (M2C_FIELD(arg1, s32 *, 0x14) == 0 && ring[0].b == -1) {
         ring[0].b = 0;
