@@ -13396,7 +13396,7 @@ static inline s16 *VlcFillPair_8025C00C(s16 *p, s32 len, s32 v, s32 n) {
     return p;
 }
 
-#pragma scheduling 750
+#pragma scheduling 602
 void fn_8025C00C(void)
 {
   struct {s16 *first; s16 *second;} tables;
