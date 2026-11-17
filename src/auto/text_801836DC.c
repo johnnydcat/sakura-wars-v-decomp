@@ -27,13 +27,22 @@ typedef const void *Arg801C548C;
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-static inline void SetSlotLow8019C804(s32 id, u32 lo) {
+static inline void SetSlotLow8019C804(u32 lo, s32 id) {
  extern s32 lbl_8056FF6C;
  extern s32 lbl_8056FF68;
  if(!lbl_8056FF6C){
  u32 *slot=&M2C_FIELD(lbl_8056FF68,u32*,(id+0xB0)*4);
  id=*slot;
  if(!lbl_8056FF6C)*slot=(id&~15)|(lo&15);
+ }
+}
+static inline void SetSlotLow8019C804B(s32 id, s32 *base, u32 lo) {
+ extern s32 lbl_8056FF6C;
+ s32 idx;
+ if(!lbl_8056FF6C){
+ idx=(id+0xB0)*4;
+ id=M2C_FIELD(base,u32*,idx);
+ if(!lbl_8056FF6C)M2C_FIELD(base,u32*,idx)=(id&~15)|(lo&15);
  }
 }
 #pragma pop
@@ -11368,21 +11377,22 @@ M2C_UNK fn_8019A248(s32 arg0, s32 arg1) {
     extern struct UpdateObj *lbl_8056FF60;
     void *var_r3;
     void *temp_r0;
-    s32 zero = 0;
+    s32 zero;
 
     fn_8019F090((void *) arg0);
+    zero = 0;
     M2C_FIELD(arg0, M2C_UNK **, 0) = lbl_80405DD8;
     M2C_FIELD(arg0, s32 *, 4) = arg1;
     M2C_FIELD(arg0, s32 *, 8) = zero;
     if (arg1 == 0) {
-        M2C_FIELD(arg0, void **, 0xC) = (void *) zero;
-        M2C_FIELD(arg0, s32 *, 0x10) = zero;
+        M2C_FIELD(arg0, void **, 0xC) = NULL;
+        M2C_FIELD(arg0, s32 *, 0x10) = 0;
         lbl_8056FF60 = (struct UpdateObj *) arg0;
     } else {
         var_r3 = M2C_FIELD(arg1, void **, 8);
         if (var_r3 == NULL) {
             M2C_FIELD(arg1, s32 *, 8) = arg0;
-            M2C_FIELD(arg0, void **, 0xC) = (void *) zero;
+            M2C_FIELD(arg0, void **, 0xC) = NULL;
         } else {
             while ((temp_r0 = M2C_FIELD(var_r3, void **, 0x10)) != NULL) {
                 var_r3 = temp_r0;
@@ -11390,7 +11400,7 @@ M2C_UNK fn_8019A248(s32 arg0, s32 arg1) {
             M2C_FIELD(arg0, void **, 0xC) = var_r3;
             M2C_FIELD(var_r3, s32 *, 0x10) = arg0;
         }
-        M2C_FIELD(arg0, s32 *, 0x10) = zero;
+        M2C_FIELD(arg0, s32 *, 0x10) = 0;
     }
     return arg0;
 }
@@ -23645,22 +23655,9 @@ s32 fn_801B1148(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     obj = M2C_FIELD(arg0, void **, 0x1A8);
     M2C_FIELD(arg0, u32 *, 0x1B4) = id;
     M2C_FIELD(arg0, s32 *, 0x1DC) = M2C_FIELD(obj, s32 *, 0x40);
-    fn_801B39C0(arg0, old);
-    {
-        void *table, *next;
-        u32 index;
-        void *list = M2C_FIELD(arg0, void **, 0x21C);
-        void *prev = M2C_FIELD(arg0, void **, 0x1BC);
-        M2C_FIELD(arg0, void **, 0x1C0) = prev;
-        if ((s32)list == 0) next = NULL;
-        else {
-            index = fn_801B2D10((void *)arg0, id);
-            table = M2C_FIELD(arg0, void **, 0x21C);
-            if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) next = NULL;
-            else next = M2C_FIELD(table, u8 **, 0x1C) + index * 12;
-        }
-        M2C_FIELD(arg0, void **, 0x1BC) = next;
-        if (next == NULL) return 0;
+    ((void (*)(s32,s32))fn_801B39C0)(arg0, old);
+    if (Actor_SwapMotion((void *)arg0, id) == NULL) {
+        return 0;
     }
     zero = lbl_80573674;
     cur = M2C_FIELD(arg0, f32 *, 0x1D8);
