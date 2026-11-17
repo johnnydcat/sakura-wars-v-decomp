@@ -18671,7 +18671,7 @@ extern "C" s32 fn_8010E278(s32 self, void *arg1, s32 arg2) {
     M2C_FIELD(arg0, u8 **, 0x14) = lbl_803FBAF0 + 0xC;
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
     M2C_FIELD(arg0, f32 *, 0x38) = lbl_80572780;
-    fn_801B3A84(owner, 0x20000 - 0x524E);
+    fn_801B3A84(owner, 0x1ADB2);
     obj = M2C_FIELD(arg0, void **, 0x2C);
     if (M2C_FIELD(obj, void **, 0x21C) == NULL) {
         value = 0;
@@ -18693,7 +18693,7 @@ extern "C" s32 fn_8010E278(s32 self, void *arg1, s32 arg2) {
             value = 0;
         }
     }
-    p = fn_801B3700(obj, value, 0x20000 - 0x524E, 0);
+    p = fn_801B3700(obj, value, 0x1ADB2, 0);
     ((V4 *)((u8 *) p + 0x14))->v03(0x7D0, 1);
     actor = M2C_FIELD(arg0, void **, 0x2C);
     fn_801C8D28(actor);
@@ -28707,6 +28707,7 @@ extern "C" void fn_80120BCC(void *arg0, s32 arg1) {
 #undef OWN
 #undef OWNI
 }
+#pragma global_optimizer reset
 #pragma opt_propagation reset
 
 #pragma cplusplus reset
