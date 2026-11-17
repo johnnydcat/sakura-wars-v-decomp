@@ -13331,7 +13331,6 @@ void fn_8039F828(f32 *m, const f32 *q) {
     m[2] = a + b;
     m[8] = a - b;
 }
-#pragma scheduling 750
 #pragma opt_propagation reset
 #pragma opt_common_subs reset
 #pragma peephole reset
