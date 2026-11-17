@@ -276,14 +276,6 @@ static inline u8 *Motion_Seg(const void *set, u8 index) {
     if (index >= M2C_FIELD(set, u8 *, 8)) return NULL;
     return M2C_FIELD(set, u8 **, 0) + index * 0x28;
 }
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline u8 *MotionPartIndex_8018A8E0(u8 index, const void *set) {
-    if (index >= M2C_FIELD(set, u8 *, 9)) return NULL;
-    return M2C_FIELD(set, u8 **, 4) + index * 12;
-}
-#pragma pop
 static inline u8 *Motion_Part(const void *set, u8 index) {
     if (index >= M2C_FIELD(set, u8 *, 9)) return NULL;
     return M2C_FIELD(set, u8 **, 4) + index * 12;
@@ -5203,10 +5195,10 @@ void fn_8018A8E0(void *arg0) {
     }
     case 12:
     L_case12: {
-        void *actor, *linked, *transform, *entry, *resource, *effect;
-        s32 i, index, ready;
-        u8 *cursor;
         void *mgr;
+        u8 *cursor;
+        s32 i, index, ready;
+        void *actor, *linked, *transform, *entry, *resource, *effect;
         M2C_FIELD(arg0,s32*,0x60)=12;
         if (!(M2C_FIELD(arg0,u32*,4)&2)) {
             ready=0;
@@ -5278,7 +5270,8 @@ void fn_8018A8E0(void *arg0) {
             index=(M2C_FIELD(lbl_8056FFBC,s32*,0x2F74)==0)?1:2;
             mgr=M2C_FIELD(arg0,void**,0x4C);
             entry=Actor_MotionEntry(mgr,0x25);
-            effect=fn_801B3700(M2C_FIELD(arg0,void**,0x4C),entry ? Motion_Part(entry,(u8)index) : NULL,0x28A3,1);
+            if (entry) { resource=Motion_Part(entry,(u8)index); } else { resource=NULL; }
+            effect=fn_801B3700(M2C_FIELD(arg0,void**,0x4C),resource,0x28A3,1);
             if(effect) {
                 actor=M2C_FIELD(arg0,void**,0x4C);linked=M2C_FIELD(actor,void**,0x46C);
                 if(linked){fn_801C8D28(linked);transform=(u8*)linked+0x150;}
@@ -5299,7 +5292,7 @@ void fn_8018A8E0(void *arg0) {
         mgr=M2C_FIELD(arg0,void**,0x4C);
         effect=fn_801B3700(M2C_FIELD(arg0,void**,0x4C),Actor_SubResource(mgr,0x25),0x28A3,0);
         p=(void*)Manager951B4(0xB4);
-        ready=M2C_FIELD(lbl_8056FFBC,s32*,0x2F74)==0;
+        kind=M2C_FIELD(lbl_8056FFBC,s32*,0x2F74)==0;
         if(p && lbl_8056FFD0) fn_801A2734((void*)lbl_8056FFD0,0x5E,30.0f);
         if(effect && Actor_IsOne(M2C_FIELD(arg0,void**,0x4C))) {
             actor=M2C_FIELD(arg0,void**,0x4C);linked=M2C_FIELD(actor,void**,0x46C);
@@ -5310,7 +5303,7 @@ void fn_8018A8E0(void *arg0) {
             fn_8039E338(matFinal,transform,offset2);
             fn_8039E270((u8*)effect+0x114,(s32)matFinal);
             M2C_FIELD(effect,u32*,0xE8)|=2;
-            if(ready) {
+            if(kind) {
 #pragma cplusplus on
                 ((ClipObj*)((u8*)effect+0x14))->v03(0x58,1);
 #pragma cplusplus reset
@@ -30353,9 +30346,9 @@ extern "C" s32 fn_801C03C4(void *arg0) {
     extern s32 lbl_8056FF68;
     s32 var_r3;
     u32 a;
-    u32 b;
     u32 lo;
     u32 hi;
+    u32 b;
 
     if (((ActorVt *) arg0)->v24() != 0) {
         return 1;
