@@ -6722,7 +6722,6 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     s32 rawW=dim[0], rawH=dim[1];
     struct DimValue {s32 v;} width,height;
     s32 count, total, n, i, m, used; u8 *buf;
-    void *out;
     u8 *ctx;
     Dec *self;
 
@@ -6736,7 +6735,7 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     H = (rawH + 15) / 16 * 16;
     arg2=FrameSizeRaw_80277C5C(rawW,rawH);
     count = self->count;
-    out = self->out;
+    arg1 = self->out;
     width=*(struct DimValue*)&W; height=*(struct DimValue*)&H;
     if (arg2 * 2 > sizeA * 2) {
         return fn_80272BE8((s32)self, 0xFF000F17);
@@ -6762,7 +6761,7 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
         }
     }
 
-    SetPlanes_80277C5C(out, self->cur, width.v, height.v);
+    SetPlanes_80277C5C(arg1, self->cur, width.v, height.v);
     if (self->mode == 3) {
         m = 14;
         if (n < 14) {
@@ -9300,7 +9299,7 @@ s32 fn_8027C594(void *arg0,s32 arg1);
 #pragma cplusplus reset
 s32 fn_8027C594(void *arg0,s32 arg1) {
  void fn_80286564(void *,s32,u32);
- void fn_8027C818(void *); void fn_8027DD5C(void *); void fn_8027E92C(s32,void *);
+ void fn_8027C818(void *); void fn_8027DD5C(void *); void fn_8027E92C();
  s32 fn_802807A4(s32,s32*,s32**); s32 fn_80280BE8(s32,s32);
  void fn_802812E0(void *); void fn_802822F0(void *);
  extern u8 lbl_80477270[];
