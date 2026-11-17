@@ -998,10 +998,10 @@ static inline void SetVec4YZX_800376C4(f32 *dst, f32 y, f32 z, f32 x, f32 w) {
 }
 
 static inline void SetVec4WXYZ_800376C4(f32 *dst, f32 w, f32 x, f32 y, f32 z) {
-    dst[0] = x;
-    dst[1] = y;
-    dst[2] = z;
     dst[3] = w;
+    dst[2] = z;
+    dst[1] = y;
+    dst[0] = x;
 }
 static inline void SetVec4XZY_800376C4(f32 *dst, f32 x, f32 z, f32 y, f32 w) {
     dst[0] = x;
@@ -6266,8 +6266,8 @@ extern "C" s32 fn_80013520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     }
     fn_803B3008(M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0), (s32) (lbl_803B6F6C + 0x67));
     fn_803B2280(M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0));
+    M2C_FIELD(arg0, s32 *, 0xB8) = 1;
     id = 0;
-    M2C_FIELD(arg0, s32 *, 0xB8) = id + 1;
     obj = M2C_FIELD(arg0, void **, 0x6C);
     M2C_FIELD(arg0, s32 *, 0xBC) = arg3;
     fv = lbl_80570E7C;
