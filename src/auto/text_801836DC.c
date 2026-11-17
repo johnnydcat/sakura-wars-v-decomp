@@ -12643,8 +12643,8 @@ if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,s32*,0x200)=arg3;
 if(!lbl_8056FF6C){
 s32 id=M2C_FIELD(lbl_8056FF68,s32*,8);
 if(!lbl_8056FF6C){
-s32 offset=(id+0xB0)*4; id=M2C_FIELD(lbl_8056FF68,u32*,offset);
-if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,u32*,offset)=(id&~15)|(arg3&15);
+u32 &slot=M2C_FIELD(lbl_8056FF68,u32*,(id+0xB0)*4); u32 value=slot;
+if(!lbl_8056FF6C)slot=(value&~15)|(arg3&15);
 }}
 changed=1;
 }
@@ -21208,13 +21208,13 @@ void *fn_801AC8C0(void *arg0, void *arg1, void *arg2, u32 arg3, void *arg4) {
     M2C_FIELD(arg0,void**,0x34)=lbl_80406808+0x38;
     M2C_FIELD(arg0,s32*,0x4CC)=0;
     flagsA=M2C_FIELD(arg0,s32*,0xA4)|0x02000000;
-    M2C_FIELD(arg0,f32*,0x4D0)=lbl_80573600;
+    M2C_FIELD(arg0,f32*,0x4D0)=*(const f32 *)&lbl_80573600;
     flagsB=M2C_FIELD(arg0,s32*,0xB0)|0x40;
     M2C_FIELD(arg0,s32*,0x4D4)=0;
     M2C_FIELD(arg0,s32*,0x4D8)=0;
     M2C_FIELD(arg0,s32*,0x4DC)=0;
     M2C_FIELD(arg0,s32*,0x4E0)=0;
-    M2C_FIELD(arg0,f32*,0x4E4)=M2C_FIELD(arg4,f32*,0x54);
+    M2C_FIELD(arg0,f32*,0x4E4)=*(const f32 *)&M2C_FIELD(arg4,f32*,0x54);
     M2C_FIELD(arg0,f32*,0xBC)=M2C_FIELD(src,f32*,0x18);
     M2C_FIELD(arg0,f32*,0xC0)=M2C_FIELD(src,f32*,0x1C);
     M2C_FIELD(arg0,f32*,0xC4)=M2C_FIELD(src,f32*,0x20);
@@ -23650,10 +23650,10 @@ s32 fn_801B1148(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     {
         void *table, *next;
         u32 index;
-        void *list = M2C_FIELD(arg0, void **, 0x21C);
+        u32 list = M2C_FIELD(arg0, u32 *, 0x21C);
         u32 prev = M2C_FIELD(arg0, u32 *, 0x1BC);
         M2C_FIELD(arg0, u32 *, 0x1C0) = prev;
-        if ((s32)list == 0) next = NULL;
+        if (!list) next = NULL;
         else {
             index = fn_801B2D10((void *)arg0, id);
             table = M2C_FIELD(arg0, void **, 0x21C);
@@ -25148,7 +25148,7 @@ u64 fn_803AD5E0(s32, s32);
 #pragma always_inline on
 static inline void Seek801B4C0C(u8 *obj, s32 src) {
     Word801CE w;
-    w.v = M2C_FIELD(obj, Word801CE *, 0x14).v = fn_803AD5E0(src, 0);
+    w.v = M2C_FIELD(obj, s64 *, 0x14) = fn_803AD5E0(src, 0);
 }
 #pragma pop
 
@@ -34537,7 +34537,7 @@ M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x60),u32*,0xF4)&=~8;
 M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x60),u32*,0xF4)&=~16;
 fn_80174E00(query,0);
 id=M2C_FIELD(actor,s32*,0x90);M2C_FIELD(query,s16*,0x80)=id;id=(s16)id;if(M2C_FIELD(query,s16*,0x82)<0)M2C_FIELD(query,s16*,0x82)=id;
-radius=M2C_FIELD(actor,f32*,0x264);V4_CopyFloats(&sphere.center,(struct V4*)pointArg);sphere.radius=radius;
+V4_CopyFloats(&sphere.center,(struct V4*)pointArg);radius=M2C_FIELD(actor,f32*,0x264);sphere.radius=radius;
 *(struct Quat*)query=*(struct Quat*)&sphere.center;M2C_FIELD(query,f32*,16)=sphere.radius;M2C_FIELD(query,s32*,0x40)=0;fn_8006063C(query+0x4C,query);
 flags[4]=0;flags[0]=0;flags[1]=0;flags[2]=0;flags[3]=0;
 fn_80175364(flags,3);if(!(M2C_FIELD(actor,u32*,0x54)&2))flags[0]|=0x80;
