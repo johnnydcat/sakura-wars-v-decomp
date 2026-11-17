@@ -3257,21 +3257,13 @@ void fn_8029F370(void) {
 
 #pragma push
 #pragma dont_inline off
-#pragma push
-#pragma inline all
-static inline void *ClearTracks8029F3C0(void *arg0) {
-    s32 i;
-    for (i = 0; i < 16; ++i) M2C_FIELD(arg0, void **, 0x100 + i * 4) = 0;
-    return arg0;
-}
-#pragma pop
 M2C_UNK fn_8029F3C0(void *arg0) {
     M2C_UNK fn_80298840(void *);
     extern u8 lbl_80415C70[];
     s16 *p;
     s32 *q;
     s32 i;
-    s32 j;
+    u32 j;
     s32 zero = 0;
     fn_80298840(arg0);
     M2C_FIELD(arg0, s32 *, 0xB4) = zero;
@@ -3308,7 +3300,7 @@ M2C_UNK fn_8029F3C0(void *arg0) {
     do {
         q[j] = 0;
         j++;
-    } while (j < 16);
+    } while (j != 16);
     return (M2C_UNK) arg0;
 }
 #pragma pop
