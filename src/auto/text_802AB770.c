@@ -629,15 +629,15 @@ void *fn_802AB7B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         s32 c;
         s32 d;
     } Item;
-    M2C_UNK fn_802989B0(void *, s32, s32);
-    extern u8 lbl_80415E78[];
+    M2C_UNK __ct__Q44nw4r3snd6detail10BasicSoundFii(void *, s32, s32);
+    extern u8 __vt__Q44nw4r3snd6detail9StrmSound[];
     extern const f32 lbl_80575170;
     Item *end;
     Item *p;
     u32 n;
 
-    fn_802989B0(arg0, arg2, arg3);
-    M2C_FIELD(arg0, void **, 0) = lbl_80415E78;
+    __ct__Q44nw4r3snd6detail10BasicSoundFii(arg0, arg2, arg3);
+    M2C_FIELD(arg0, void **, 0) = __vt__Q44nw4r3snd6detail9StrmSound;
     __ct__Q44nw4r3snd6detail10StrmPlayerFv((char *) arg0 + 0x110);
     M2C_FIELD(arg0, s32 *, 0xE28) = 0;
     M2C_FIELD(arg0, s32 *, 0xE2C) = arg1;

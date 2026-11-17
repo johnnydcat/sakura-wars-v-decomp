@@ -926,7 +926,7 @@ s32 fn_803266D0(void *arg0, void *arg1, s32 arg2) {
  case 'pae1':last=parent;parent=M2C_FIELD(parent,void**,0xC);break;
  case 'grp1':
  if(!group){
- group=1;p=(void*)fn_803427D0(lbl_804E73B8[0],12);
+ group=1;p=(void*)MEMAllocFromAllocator(lbl_804E73B8[0],12);
  if(p){if(p){
  LayoutGroupHead8032 *h=(LayoutGroupHead8032*)p;
  LayoutGroupNode8032 *n=&h->node;
@@ -936,7 +936,7 @@ s32 fn_803266D0(void *arg0, void *arg1, s32 arg2) {
  M2C_FIELD(arg0,void**,0x14)=p;
  }else if(M2C_FIELD(arg0,void**,0x14)&&depth==1){
  void *allocated;
- node=M2C_FIELD(arg0,void**,0x10);allocated=(void*)fn_803427D0(lbl_804E73B8[0],44);
+ node=M2C_FIELD(arg0,void**,0x10);allocated=(void*)MEMAllocFromAllocator(lbl_804E73B8[0],44);
  if(allocated){p=allocated;if(p)p=fn_80326070(p,block,node);}else p=0;
  if(p)fn_80326300(M2C_FIELD(arg0,s32*,0x14),(s32)p);
  }break;
