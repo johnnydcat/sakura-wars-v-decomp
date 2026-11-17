@@ -7,7 +7,6 @@
 static inline void *RegionEntry6AF0(void *table, s32 index) { return (u8 *)table + index * 16; }
 #pragma pop
 
-static inline void *Row6AF0(void *rows, s32 index) { return (u8 *)rows + index * 16; }
 
 typedef struct Table6AF0 {
     u8 pad[0x438];
@@ -3369,6 +3368,7 @@ s32 fn_801E6AF0(void *arg0, s32 arg1, void *arg2, s32 arg3) {
     f32 *a3 = (f32 *)arg3;
     f32 f1;
     f32 x, y;
+    s32 n;
 
     table.p=(Tbl*)lbl_803C5C98;
     if (a1 == NULL || a2 == NULL) {
@@ -3378,7 +3378,8 @@ s32 fn_801E6AF0(void *arg0, s32 arg1, void *arg2, s32 arg3) {
     switch (fn_801E7ABC(a0)) {
     case 0:
         if (a1[0] < lbl_80574234 && a1[2] < lbl_8057423C) {
-            fn_8039EBFC(a2, table.p->c0[0], 0x10);
+            n = 0;
+            fn_8039EBFC(a2, table.p->c0[n], 0x10);
             f1 = a1[0];
             if (f1 < a2[0]) {
                 a2[0] = f1;
@@ -3388,7 +3389,8 @@ s32 fn_801E6AF0(void *arg0, s32 arg1, void *arg2, s32 arg3) {
                 a3[0] = lbl_80574240;
             }
         } else if (a1[0] > lbl_80574244 && a1[0] < lbl_80574248 && a1[2] > lbl_8057423C) {
-            fn_8039EBFC(a2, table.p->c0[1], 0x10);
+            n = 1;
+            fn_8039EBFC(a2, table.p->c0[n], 0x10);
             f1 = a1[2];
             a2[2] = f1;
             if (f1 < lbl_80574240) {
@@ -3399,7 +3401,8 @@ s32 fn_801E6AF0(void *arg0, s32 arg1, void *arg2, s32 arg3) {
                 a3[0] = lbl_8057424C;
             }
         } else if (a1[0] > lbl_80574250 && a1[0] < lbl_80574254 && a1[2] > lbl_80574258) {
-            fn_8039EBFC(a2, table.p->c0[2], 0x10);
+            n = 2;
+            fn_8039EBFC(a2, table.p->c0[n], 0x10);
             f1 = a1[0];
             a2[0] = f1;
             if (f1 < lbl_8057425C) {
@@ -3413,7 +3416,8 @@ s32 fn_801E6AF0(void *arg0, s32 arg1, void *arg2, s32 arg3) {
                 a3[0] = lbl_80574268;
             }
         } else if (a1[0] >= lbl_80574254) {
-            fn_8039EBFC(a2, table.p->c0[3], 0x10);
+            n = 3;
+            fn_8039EBFC(a2, table.p->c0[n], 0x10);
             f1 = a1[0];
             a2[0] = f1;
             if (f1 < lbl_8057426C) {
