@@ -67,6 +67,7 @@ typedef struct AnimData7708 { f32 f[12]; } AnimData7708;
 typedef struct AnimEntry7708 { f32 scale; f32 a[4]; f32 b[4]; f32 pos[3]; } AnimEntry7708;
 typedef struct AnimVec4_7708 { f32 x, y, z, w; } AnimVec4_7708;
 typedef struct AnimVec3_7708 { f32 x, y, z; } AnimVec3_7708;
+typedef struct AnimHead7708 { f32 scale; f32 a[4]; f32 b[4]; } AnimHead7708;
 typedef struct AnimRow7708 { f32 scale; AnimVec4_7708 a; AnimVec4_7708 b; AnimVec3_7708 pos; } AnimRow7708;
 
 extern u8 lbl_803C6C70[];
@@ -1619,8 +1620,7 @@ void *fn_801F1338(void *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma push
-#pragma optimization_level 3
+#pragma opt_common_subs off
 void fn_801F151C(void *arg0) {
     void *fn_8000D760(s32);
     M2C_UNK fn_8000FB90(s32);
@@ -1825,7 +1825,7 @@ error:
     fn_800179FC(arg0, lbl_803C7628 + 0x5B);
     M2C_FIELD(arg0, s32 *, 0x1C0) = -1;
 }
-#pragma pop
+#pragma opt_common_subs reset
 
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
@@ -2730,6 +2730,7 @@ extern MoveVector3848 lbl_803C7618;
     f32 temp_f0;
     f32 temp_f0_2;
     f32 temp_f0_3;
+    s32 temp_r0;
     s32 temp_r0_2;
     s32 temp_r0_3;
     u8 *var_r24;
@@ -2747,7 +2748,9 @@ extern MoveVector3848 lbl_803C7618;
     sp8 = lbl_803C7618;
     var_r20 = (u8 *)arg0 + 0x204;
     for (var_r19 = 0; var_r19 < 2; var_r19++) {
-        if (--M2C_FIELD(var_r24, s32 *, 0x248) < 0) {
+        temp_r0 = M2C_FIELD(var_r24, s32 *, 0x248) - 1;
+        M2C_FIELD(var_r24, s32 *, 0x248) = temp_r0;
+        if (temp_r0 >= 0) goto disp;
             temp_r0_2 = fn_80381544((f32)(u32)fn_8039E1C8(0x5A)) - 45;
             M2C_FIELD(var_r24,s32*,0x234) += (s32)(temp_r0_2 << 16) / 360;
             temp_r0_2 = M2C_FIELD(var_r24,s32*,0x234);
@@ -2779,7 +2782,7 @@ extern MoveVector3848 lbl_803C7618;
                 M2C_FIELD(var_r24, s32 *, 0x240) = 0;
             }
             M2C_FIELD(var_r24, s32 *, 0x248) = (s32) (fn_80381544((f32)(u32)fn_8039E1C8(0x28)) + 0x1E);
-        }
+        disp:
         temp_r0_3 = M2C_FIELD(var_r24, s32 *, 0x240);
         if(temp_r0_3 == 0) goto moving;
 if(temp_r0_3 == 1) goto idle;
@@ -4786,9 +4789,8 @@ void fn_801F7AD4(void *arg0, s32 arg1) {
 }
 
 #pragma push
-#pragma opt_lifetimes off
-void fn_801F7ADC(void *arg0,s32 arg1) {
 #pragma scheduling 750
+void fn_801F7ADC(void *arg0,s32 arg1) {
 s32 fn_801E7ABC(s32); void fn_801F52EC(s32,s32);
 f32 fn_80377728(void*,void*); M2C_UNK fn_803A1010();
 extern const f32 lbl_803C7AF8[];
@@ -4808,7 +4810,7 @@ default: M2C_FIELD(arg0,u32*,4)|=0x40000000; return;
 }
 { const RouteNode7ADC *src=table+M2C_FIELD(arg0,s32*,0x68);
 node=*src; z=src->z; x=src->x; }
-*(u32*)&point[0]=0; *(u32*)&point[2]=0; *(u32*)&point[1]=0; *(u32*)&point[3]=0;
+*(u32*)&point[0]=0; *(u32*)&point[1]=0; *(u32*)&point[2]=0; *(u32*)&point[3]=0;
 point[2]=z; point[0]=x;
 ((M2C_UNK(*)(void*,void*))fn_803A1010)((u8*)arg0+0x4C,point);
 if(fn_80377728((u8*)arg0+0x3C,(u8*)arg0+0x4C)>lbl_8057459C) { M2C_FIELD(arg0,s32*,0x7C)=0; return; }
