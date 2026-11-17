@@ -13551,7 +13551,6 @@ void fn_8025C00C(void)
   }
 
 }
-#pragma scheduling reset
 
 #pragma use_lmw_stmw on
 #pragma cplusplus off
