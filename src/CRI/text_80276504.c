@@ -6591,7 +6591,7 @@ s32 fn_802779F8(void *arg0, void *arg1, void *arg2, s32 arg3) {
     s32 fn_8027E748(s32,s32);
     s32 fn_80272BE8(s32,s32);
     void fn_80277B28(void *,s32,s32);
-    s32 fn_80277C5C(void *,void *,s32,s32);
+    s32 fn_80277C5C();
     s32 sp14,sp10,spC,sp8;
     s32 value,limit;
     s32 count,id;
@@ -6713,7 +6713,7 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     oldW=(self->w+15)/16*16;
     oldH=(self->h+15)/16*16;
     sizeA=oldH*((oldW+31)/32*32)+(oldH/2)*((oldW/2+31)/32*32)*2+32;
-
+    
     W = (rawW + 15) / 16 * 16;
     H = (rawH + 15) / 16 * 16;
     arg2=FrameSizeRaw_80277C5C(rawW,rawH);
