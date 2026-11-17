@@ -667,7 +667,7 @@ void __destroy_global_chain(void) {
     }
 }
 
-#pragma scheduling 601
+#pragma scheduling 602
 s32 fn_80214A88(s32 arg0, s32 arg1) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
