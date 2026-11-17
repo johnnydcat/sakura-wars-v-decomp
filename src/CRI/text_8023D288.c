@@ -10803,7 +10803,6 @@ void fn_802494A4(s32 arg0);
 #pragma push
 #pragma opt_lifetimes off
 void fn_802494A4(s32 arg0) {
-    void fn_80245CF0(void);
     void fn_80245854(s32, s32);
     void fn_80245868(s32, s32);
     void fn_8024935C(void);
