@@ -6122,6 +6122,10 @@ break;
 #pragma scheduling 750
 #pragma push
 #pragma opt_common_subs off
+static inline void PackPair8026077C(u32 p0,u32 p1,u32 p2,u32 p3,u32 p4,u32 p5,u32 p6,u32 p7,u32 *out) {
+    out[0]=__rlwimi(((p2)<<6)&0xFF00,p3,30,24,31) | __rlwimi(((p1)<<14)&0xFF0000,p0,22,0,7);
+    out[1]=__rlwimi(((p6)<<6)&0xFF00,p7,30,24,31) | __rlwimi(((p5)<<14)&0xFF0000,p4,22,0,7);
+}
 void fn_8026077C(void *arg0) {
     s32 count;
     u32 *out;
