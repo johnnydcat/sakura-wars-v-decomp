@@ -7,7 +7,7 @@
 static inline void *RegionEntry6AF0(void *table, s32 index) { return (u8 *)table + index * 16; }
 #pragma pop
 
-static void *Row6AF0(void *rows, s32 index) { return (u8 *)rows + index * 16; }
+static inline void *Row6AF0(void *rows, s32 index) { return (u8 *)rows + index * 16; }
 
 typedef struct Table6AF0 {
     u8 pad[0x438];
