@@ -232,6 +232,18 @@ static inline void ResetSnapshotPadSampleZ(void *dst,const void *src,u32 zero){
 }
 typedef struct { f32 x,y,z,w; } V4_8036DB68;
 static inline void SetSphereVertex(V4_8036DB68 *v, f32 x, f32 y, f32 z, f32 w) { v->x=x; v->y=y; v->z=z; v->w=w; }
+typedef union { f64 d; u32 words[2]; } IntFloatDB68;
+extern const f64 lbl_80575720;
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline f32 SignedIntToFloatDB68(s32 value) {
+    IntFloatDB68 bits;
+    bits.words[0] = 0x43300000;
+    bits.words[1] = (u32)value ^ 0x80000000;
+    return (f32)(bits.d - lbl_80575720);
+}
+#pragma pop
 #pragma cplusplus on
 struct InitHeap726DC { u8 pad[16]; virtual void destroy(s32); };
 #pragma cplusplus reset
@@ -2235,13 +2247,13 @@ void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1) {
     unsigned long temp_r5;
     f32 temp_f4;
 
-    temp_f3 = (f32) farg1;
+    temp_f3 = (f32)(f32) farg1;
     temp_r5 = M2C_FIELD(arg0, u32 *, 0x60);
     temp_f4 = M2C_FIELD(arg0, f32 *, 0x64);
     temp_f5 = M2C_FIELD(arg0, f32 *, 0x68);
     M2C_FIELD(arg0, u32 *, 0x60) = arg1;
     M2C_FIELD(arg0, f32 *, 0x64) = farg0;
-    M2C_FIELD((s32)arg0, f32 *, 0x68) = (f32) farg1;
+    M2C_FIELD(arg0, f32 *, 0x68) = farg1;
     if (temp_f3 < lbl_805756F0) {
         M2C_FIELD(arg0, f32 *, 0x68) = lbl_805756F0;
     } else if (temp_f3 > lbl_805756F4) {
