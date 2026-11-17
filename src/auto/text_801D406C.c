@@ -11,8 +11,8 @@ typedef struct Entry801D406C {
 } Entry801D406C;
 typedef struct Heap801D406C {
     u32 unk0;
-    u32 unk4;
-    u32 unk8;
+    volatile u32 unk4;
+    volatile u32 unk8;
     u32 unkC;
 } Heap801D406C;
 
