@@ -1016,6 +1016,23 @@ static inline void TRKCopyVector(u32 offset) {
     fn_80224D90((void *) dest, 0x100);
 }
 
+static inline u8 *TRKTranslate_8022540C(u8 *cpu, u8 *arg0) {
+    extern s32 lbl_805700A8;
+
+    if (arg0 >= (u8 *) lbl_805700A8) {
+        if (arg0 < (u8 *) lbl_805700A8 + 0x4000 && (M2C_FIELD(cpu, u32 *, 0x238) & 3)) {
+            return arg0;
+        }
+    }
+    if (arg0 < (u8 *) 0x03000000) {
+        return (u8 *) (((u32) arg0 & 0x3FFFFFFF) | 0x80000000);
+    }
+    if (arg0 >= (u8 *) 0x10000000 && arg0 < (u8 *) 0x1C000000) {
+        return (u8 *) (((u32) arg0 & 0x3FFFFFFF) | 0x90000000);
+    }
+    return arg0;
+}
+
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
@@ -1034,16 +1051,31 @@ static inline void TRKCopyVector(u32 offset) {
 #pragma opt_propagation on
 #pragma opt_lifetimes on
 void fn_8022540C(void) {
+    M2C_UNK fn_80224D90(void *, M2C_UNK);
+    M2C_UNK fn_80224EF0(void *, const void *, M2C_UNK);
+    extern u8 gTRKCPUState[1072];
+    extern s32 lbl_805700A8;
     extern u32 lbl_8040C168[];
+    extern u8 gTRKInterruptVectorTable[];
+    u32 *table;
     s32 i;
     u32 mask;
+    u32 value;
+    u8 *mapped;
 
     mask = *(u32 *) fn_802253A4((u8 *) 0x44);
-    for (i = 0; i <= 0xE; i++) {
-        if ((mask & (1 << i)) && i != 4) {
-            TRKCopyVector(lbl_8040C168[i]);
+    table = lbl_8040C168;
+    i = 0;
+    do {
+        if ((mask & (1 << i)) && (i != 4)) {
+            value = *table;
+            mapped = fn_802253A4((u8 *) value);
+            fn_80224EF0((void *) mapped, gTRKInterruptVectorTable + value, 0x100);
+            fn_80224D90((void *) mapped, 0x100);
         }
-    }
+        i++;
+        table++;
+    } while (i <= 0xE);
 }
 #pragma push
 
