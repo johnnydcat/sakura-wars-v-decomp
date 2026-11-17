@@ -2135,8 +2135,7 @@ if(count>=1U) { p[0x8CD]=1; p[0x8CE]=0; }
 
 #pragma opt_lifetimes off
 s32 fn_802BFF50(void *state,void *current,void *previous){
-s32 x,z,ax;
-u32 f;
+s32 x,z,ax,f;
 u32 y;
 s32 leftScale,rightScale,triggerScale,i;
 u32 changed;
@@ -4204,7 +4203,7 @@ void (*callback)(s32,s32);
 fn_802CC980((s32)lbl_80417CF8);
 level=OSDisableInterrupts();
 if(!M2C_FIELD(p,s32*,0x8DC)) { OSRestoreInterrupts(level);return; }
-M2C_FIELD(p,s32*,0x840)=(s32)((data[3] & 2) << 16) >> 17;
+M2C_FIELD(p,s32*,0x840)=(s32)((data[3]&2)<<16)>>17;
 M2C_FIELD(p,s32*,0x844)=data[3]&1;
 p[0x84D]=(data[3]>>4)&15;
 p[0x84E]=0;
@@ -4891,14 +4890,17 @@ memcpy(lbl_804AA450,data+6,16);
 #pragma global_optimizer off
 #pragma push
 #pragma opt_lifetimes off
+#pragma scheduling 750
 void fn_802CAD90(u8 arg0,u8 *arg1,void *arg2) {
 void fn_802C9480(s32,void**,u32,void*,s32);
 void WPADiDecode(s32,void*,u16,s32);
 M2C_UNK memcpy(void*,void*,s32);
 s32 memcmp(void*,void*,s32);
 void *sp8=arg2;
+u16 buttons;
 u8 *p=lbl_804A6CD0[(u8)arg0];
-M2C_FIELD(arg2,u16*,0)=((arg1[2]<<8)|arg1[1])&0x9F1F;
+buttons=arg1[1];
+M2C_FIELD(arg2,u16*,0)=(buttons|(arg1[2]<<8))&0x9F1F;
 M2C_FIELD(sp8,s8*,0x29)=-4;
 M2C_FIELD(sp8,u8*,0x28)=p[0x8C1];
 M2C_FIELD(p,s32*,0x848)=(arg1[1]>>7)&1;
