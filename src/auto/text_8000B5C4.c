@@ -727,7 +727,7 @@ static inline f32 SwapF32Pair_8005F35C(f32 *p) {
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-static inline void SwapF32Store51A70(f32 *dst, f32 *src) {
+static inline void SwapF32Store51A70(f32 *src, f32 *dst) {
     f32 pair[2];
     pair[0] = *src;
     *(u32*)&pair[1] = SwapU32p_8004747C(&pair[0]);
@@ -33273,10 +33273,9 @@ f32 step;
         v70[1] = 0;
         v70[2] = 0;
         v70[3] = 0;
-        p=M2C_FIELD(arg0,void**,0x2C);
-        M2C_FIELD(v70, f32 *, 0) = SwapF32Pair_8005F35C((f32 *) ((u8 *)p + 0x14));
-        M2C_FIELD(v70, f32 *, 4) = SwapF32Pair_8005F35C((f32 *) ((u8 *)p + 0x18));
-        M2C_FIELD(v70, f32 *, 8) = SwapF32Pair_8005F35C((f32 *) ((u8 *)p + 0x1C));
+        SwapF32Store51A70((f32*)((u8*)v70+0), (f32 *)((u8 *)M2C_FIELD(arg0,void**,0x2C)+0x14));
+        SwapF32Store51A70((f32*)((u8*)v70+4), (f32 *)((u8 *)M2C_FIELD(arg0,void**,0x2C)+0x18));
+        SwapF32Store51A70((f32*)((u8*)v70+8), (f32 *)((u8 *)M2C_FIELD(arg0,void**,0x2C)+0x1C));
         fn_803A11D0(M2C_FIELD(arg0, void **, 0x54), M2C_FIELD(arg0, void **, 0x54), v70);
     }
     i = M2C_FIELD(arg0, s32 *, 0x8C);
@@ -34873,14 +34872,14 @@ void *fn_800564BC(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     extern void *lbl_803E6AB8[];
     extern const f32 lbl_805715A0;
     s32 count;
-    u32 raw;
+
     u32 end;
     u32 start;
 #define HDR(off) M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x2C), u32 *, off)
 
     fn_80022978(arg0);
     M2C_FIELD(arg0, void **, 4) = lbl_803E6AB8;
-    count = fn_80056F2C(arg0);
+    arg2 = fn_80056F2C(arg0);
     M2C_FIELD(arg0, s32 *, 0x3C) = SwapU32_80048E44(HDR(4));
     if (SwapU32_80048E44(HDR(8)) == 0) {
         M2C_FIELD(arg0, s32 *, 0x40) = M2C_FIELD(arg0, s32 *, 0x3C);
@@ -34888,8 +34887,8 @@ void *fn_800564BC(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
         M2C_FIELD(arg0, s32 *, 0x40) = SwapU32_80048E44(HDR(8));
     }
     M2C_FIELD(arg0, s32 *, 0x38) = M2C_FIELD(arg0, s32 *, 0x3C) * M2C_FIELD(arg0, s32 *, 0x40);
-    if (count != 0
-        && (s32)SwapU32_80048E44((raw = HDR(0xC))) < count
+    if (arg2 != 0
+        && (s32)SwapU32_80048E44(HDR(0xC)) < arg2
         && (s32)SwapU32_80048E44(HDR(0x14)) >= 0
         && (s32)SwapU32_80048E44(HDR(0x14)) < M2C_FIELD(arg0, s32 *, 0x38)
         && (s32)SwapU32_80048E44(HDR(0x18)) >= 0
