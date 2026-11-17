@@ -925,8 +925,8 @@ void fn_8029A710(void *arg0, s32 arg1) {
     void SetRemoteOutVolume__Q44nw4r3snd6detail5VoiceFif(s32, s32, f32);
     void SoundStop(void *);
     extern const f32 lbl_80575040, lbl_80575044, lbl_80575048, lbl_8057504C, lbl_80575050;
-    struct { f32 x,y,z; } pos;
-    struct { f32 x,y,z,w; } scale;
+    f32 pos[3];
+    f32 scale[4];
     f32 fade;
     f32 vol;
     f32 pan;
@@ -1023,13 +1023,8 @@ void fn_8029A710(void *arg0, s32 arg1) {
     mode.v = M2C_FIELD(arg0, u8 *, 0x3C);
     f24 = lbl_80575040;
     f24 += M2C_FIELD(arg0, f32 *, 0x60);
-    pos.x = lbl_80575040 + M2C_FIELD(arg0, f32 *, 0x64);
-    pos.y = lbl_80575040 + M2C_FIELD(arg0, f32 *, 0x68);
-    pos.z = lbl_80575040 + M2C_FIELD(arg0, f32 *, 0x6C);
-    scale.x = lbl_80575044 * M2C_FIELD(arg0, f32 *, 0x70);
-    scale.y = lbl_80575044 * M2C_FIELD(arg0, f32 *, 0x74);
-    scale.z = lbl_80575044 * M2C_FIELD(arg0, f32 *, 0x78);
-    scale.w = lbl_80575044 * M2C_FIELD(arg0, f32 *, 0x7C);
+    for(i=0;i<3;i++)pos[i]=lbl_80575040+M2C_FIELD(arg0,f32*,0x64+4*i);
+    for(i=0;i<4;i++)scale[i]=lbl_80575044*M2C_FIELD(arg0,f32*,0x70+4*i);
     if (arg1 != 0) {
         if (M2C_FIELD(arg0, u8 *, 0x38) != 0) {
             max = M2C_FIELD(arg0, s32 *, 0x8C);
@@ -1289,6 +1284,14 @@ node=(NotifyNode*)node->next;
 cur->notify(begin,end);
 }
 }
+static inline void NotifyRangeNodesFromList(NotifyList *list, s32 begin, s32 end) {
+NotifyNode *node=(NotifyNode*)list->next;
+while(node!=(NotifyNode*)&GetRangeList()->next) {
+NotifyNode *cur=node;
+node=(NotifyNode*)node->next;
+cur->notify(begin,end);
+}
+}
 static inline void NotifyRangeNodesRev(s32 begin, s32 end, NotifyNode *node) {
 while(node!=(NotifyNode*)&GetRangeList()->next) {
 NotifyNode *cur=node;
@@ -1348,18 +1351,18 @@ cur->notify(begin,end);
 #pragma push
 #pragma opt_propagation reset
 #pragma global_optimizer reset
-#pragma opt_lifetimes off
+#pragma opt_propagation off
+#pragma global_optimizer on
 extern "C" void fn_8029B560(void *arg0, s32 start, s32 size, s32 unused) {
-s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
-M2C_UNK OSLockMutex(s32);
-M2C_UNK OSUnlockMutex(s32);
+s32 fn_802A7B20(void);
+M2C_UNK fn_803519D0(s32);
+M2C_UNK fn_80351AB0(s32);
 s32 begin=start;
 s32 end=begin+size;
-OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
+fn_803519D0(fn_802A7B20()+0x354);
 NotifyRangeNodesFrom((NotifyNode*)GetRangeList()->next,begin,end);
-OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
+fn_80351AB0(fn_802A7B20()+0x354);
 }
-#pragma opt_lifetimes reset
 #pragma opt_propagation reset
 #pragma opt_lifetimes reset
 #pragma opt_propagation reset
@@ -1936,7 +1939,7 @@ void *fn_8029C4D0(GroupList *arg0,s32 arg1) {
  M2C_UNK fn_802B1960(s32,s32);
  M2C_UNK fn_80342420(s32);
  M2C_UNK fn_80342570(s32,s32);
- struct { CallbackNode *p; } node;
+ struct { CallbackNode *p; } node = { 0 };
  struct { GroupLink *p; } link;
  CallbackGroup *group;
  if(arg0!=0) {
@@ -1966,6 +1969,8 @@ void *fn_8029C4D0(GroupList *arg0,s32 arg1) {
 }
  #pragma pop
 
+#pragma opt_strength_reduction on
+#pragma opt_strength_reduction on
 #pragma opt_strength_reduction on
 #pragma opt_strength_reduction on
 #pragma push
@@ -3718,18 +3723,18 @@ s32 fn_802A0080(s32 arg0, s32 arg1) {
 #pragma opt_common_subs off
 #pragma opt_dead_assignments off
 extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
-  s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
-  M2C_UNK OSLockMutex(s32);
-  M2C_UNK OSUnlockMutex(s32);
-  M2C_UNK UpdateChannelLength__Q44nw4r3snd6detail8SeqTrackFv(void *);
-  s32 ParseNextTick__Q44nw4r3snd6detail8SeqTrackFb(void *, s32);
-  M2C_UNK Close__Q44nw4r3snd6detail8SeqTrackFv(void *);
+  s32 fn_802A7B20(void);
+  M2C_UNK fn_803519D0(s32);
+  M2C_UNK fn_80351AB0(s32);
+  M2C_UNK fn_802A1520(void *);
+  s32 fn_802A15F0(void *, s32);
+  M2C_UNK fn_802A1450(void *);
   s32 offset;
   void *empty;
   void *slot, *channel;
   s32 busy, i;
   void *p;
-  OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
+  fn_803519D0(fn_802A7B20()+0x354);
   empty=(void*)busy;
   busy=0;
   i=0;
@@ -3738,22 +3743,22 @@ extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
    slot=(void *)((u32)arg0+offset);
    channel=M2C_FIELD(slot,void**,0x100);
    if(!channel) continue;
-   UpdateChannelLength__Q44nw4r3snd6detail8SeqTrackFv(channel);
-   if(ParseNextTick__Q44nw4r3snd6detail8SeqTrackFb(channel,arg1)<0) {
-    OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
+   fn_802A1520(channel);
+   if(fn_802A15F0(channel,arg1)<0) {
+    fn_803519D0(fn_802A7B20()+0x354);
     if(i>15) p=NULL; else p=M2C_FIELD(slot,void**,0x100);
-    if(p==NULL) OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
+    if(p==NULL) fn_80351AB0(fn_802A7B20()+0x354);
     else {
-     Close__Q44nw4r3snd6detail8SeqTrackFv(p);
+     fn_802A1450(p);
      M2C_FIELD(arg0,ChannelOwner**,0xF4)->release(M2C_FIELD(slot,void**,0x100));
      M2C_FIELD(slot,void**,0x100)=empty;
-     OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
+     fn_80351AB0(fn_802A7B20()+0x354);
     }
    }
    if(M2C_FIELD(channel,u8*,5)!=0) busy=1;
   }
-  if(busy==0) {OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);return 1;}
-  OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
+  if(busy==0) {fn_80351AB0(fn_802A7B20()+0x354);return 1;}
+  fn_80351AB0(fn_802A7B20()+0x354);
   return 0;
 }
 #pragma pop
