@@ -39,6 +39,13 @@ static inline void SetSlotLow8019C804(s32 id, u32 lo) {
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
+static inline u32 MergeNibble8019C804(u32 value, u32 lo) {
+ return (value & ~15u) | (lo & 15);
+}
+#pragma pop
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
 static inline void AdvanceMotion907C8(void *arg0, s32 offset) {
  extern void *lbl_8056FFC8;
  extern const f32 lbl_805733D8,lbl_805733E8;
@@ -5320,6 +5327,7 @@ void fn_8018A8E0(void *arg0) {
         M2C_FIELD(arg0,s32*,0x60)++;
     }
     case 13: {void *transform,*p,*linked;void *actor13;u32 flags; s32 i13;
+        void *mgr; s32 ready;
         if(Actor_IsOne(M2C_FIELD(arg0,void**,0x4C))) {
             for(cursor13=arg0,i13=0;i13<3;i13++,cursor13+=4) {
                 actor13=M2C_FIELD(cursor13,void**,0x88);
@@ -10540,12 +10548,13 @@ void fn_80198684(void *arg0, register Arg80198684 arg1, void *arg2, s32 arg3) {
         ((ActorVt *) temp)->v44(2, 1, -1);
     }
     #pragma cplusplus reset
-    if ((arg1 = fn_801B3700(temp, arg1, -1, 0)) == NULL) {
+    child = fn_801B3700(temp, arg1, -1, 0);
+    if (child == NULL) {
         return;
     }
-    fn_801B3040(arg1, M2C_FIELD(temp, s32 *, 0x90), arg3);
-    fn_8039E270((u8 *) arg1 + 0x114, (s32) sp8);
-    M2C_FIELD(arg1, u32 *, 0xE8) |= 3;
+    fn_801B3040(child, M2C_FIELD(temp, s32 *, 0x90), arg3);
+    fn_8039E270((u8 *) child + 0x114, (s32) sp8);
+    M2C_FIELD(child, u32 *, 0xE8) |= 3;
 }
 #pragma opt_propagation reset
 
@@ -20147,7 +20156,8 @@ s32 fn_801C113C(void*);
 void fn_801A9A14(void*,s32,s32);
 
 void *world=(u8*)lbl_8056FFBC+0x64;
-void *entry; void *p; void **ref; void *actor;
+void *entry; void *p; void **ref;
+register void *actor;
 u32 i,j; s32 found,check;
 actor=M2C_FIELD(lbl_8056FFBC,void**,0x68);
 if(actor) {
