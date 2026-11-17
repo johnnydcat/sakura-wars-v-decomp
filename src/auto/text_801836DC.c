@@ -1037,6 +1037,16 @@ static inline void *GetUnk88Unk90(void) {
     return M2C_FIELD(GetUnk88(), void **, 0x90);
 }
 
+#pragma push
+#pragma inline all
+#pragma inline_max_size 1000
+static inline void PlayCountKind190D(void *mgr, s32 one) {
+    extern const f32 lbl_805733D8;
+    M2C_UNK fn_801A0C20(s32, s32, s32, s32, s32, f32);
+    fn_801A0C20(M2C_FIELD(mgr ? M2C_FIELD(mgr, void **, 0x9C) : NULL, s32 *, 0x48), one ? 0x1B : 0x1A, 0, 1, -1, lbl_805733D8);
+}
+#pragma pop
+
 static inline void *GetUnk9C(void) {
     extern void *lbl_8056FF88;
 
@@ -7458,7 +7468,9 @@ void fn_80190DF4(void *arg0) {
     mgr = lbl_8056FF88;
     fn_801AFCEC(mgr ? M2C_FIELD(mgr, void **, 0x88) : NULL);
     if (!(M2C_FIELD(arg0, u32 *, 0x48) & 0x11)) {
-        fn_801A0C20(M2C_FIELD(GetUnk9C(), s32 *, 0x48), Unit_IsCount1(M2C_FIELD(arg0, void **, 0x4C)) ? 0x1B : 0x1A, 0, 1, -1, lbl_805733D8);
+        index = Actor_IsOne(M2C_FIELD(arg0, void **, 0x4C));
+        mgr = lbl_8056FF88;
+        fn_801A0C20(M2C_FIELD(mgr ? M2C_FIELD(mgr, void **, 0x9C) : NULL, s32 *, 0x48), index ? 0x1B : 0x1A, 0, 1, -1, lbl_805733D8);
     }
 }
 
@@ -11351,42 +11363,43 @@ void fn_8019A240(s32 arg0) {
     fn_800FA2E8(arg0 - 0x34);
 }
 
-#pragma push
-#pragma scheduling 7455
+#pragma scheduling 750
 M2C_UNK fn_8019A248(s32 arg0, s32 arg1) {
     void *fn_8019F090(void *);
     extern M2C_UNK lbl_80405DD8[6];
     extern struct UpdateObj *lbl_8056FF60;
     void *vt;
+    void *self;
     void *var_r3;
     void *temp_r0;
 
     fn_8019F090((void *) arg0);
+    self = (void *)arg0;
     vt = lbl_80405DD8;
-    M2C_FIELD(arg0, void **, 0) = vt;
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(self, void **, 0) = vt;
+    M2C_FIELD(self, s32 *, 4) = arg1;
+    M2C_FIELD(self, s32 *, 8) = 0;
     if (arg1 == 0) {
-        M2C_FIELD(arg0, void **, 0xC) = NULL;
-        M2C_FIELD(arg0, s32 *, 0x10) = 0;
+        M2C_FIELD(self, void **, 0xC) = NULL;
+        M2C_FIELD(self, s32 *, 0x10) = 0;
         lbl_8056FF60 = (struct UpdateObj *) arg0;
     } else {
         var_r3 = M2C_FIELD(arg1, void **, 8);
         if (var_r3 == NULL) {
             M2C_FIELD(arg1, s32 *, 8) = arg0;
-            M2C_FIELD(arg0, void **, 0xC) = NULL;
+            M2C_FIELD(self, void **, 0xC) = NULL;
         } else {
             while ((temp_r0 = M2C_FIELD(var_r3, void **, 0x10)) != NULL) {
                 var_r3 = temp_r0;
             }
-            M2C_FIELD(arg0, void **, 0xC) = var_r3;
+            M2C_FIELD(self, void **, 0xC) = var_r3;
             M2C_FIELD(var_r3, s32 *, 0x10) = arg0;
         }
-        M2C_FIELD(arg0, s32 *, 0x10) = 0;
+        M2C_FIELD(self, s32 *, 0x10) = 0;
     }
     return arg0;
 }
-#pragma pop
+#pragma scheduling reset
 
 #pragma push
 #pragma auto_inline off
@@ -19312,10 +19325,10 @@ void *fn_801A8EBC(s32 selfArg) {
         void **list;
         struct {u32 value;} n;
         u32 i;
+        void *e;
         n.value = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
         list = (void **)((char *)lbl_8056FFBC + 0x228);
         if (isUnset(M2C_FIELD(self, s32 *, 0x94))) {
-            void *e;
             for (i = 0; i < n.value; list++, i++) {
                 e = *list;
                 if ((M2C_FIELD(e, u32 *, 0xA4) & 0x01000000) && isUnset(M2C_FIELD(e, s32 *, 0x94))
@@ -19329,11 +19342,12 @@ void *fn_801A8EBC(s32 selfArg) {
             }
         } else {
             for (i = 0; i < n.value; list++, i++) {
-                if (TypeNear801A8EBC(*list) && (M2C_FIELD(*list, u32 *, 0xA4) & 0x01000000)
-                    && group == M2C_FIELD(*list, u32 *, 0x454)) {
-                    found = *list;
-                    break;
-                }
+                e = *list;
+                if ((u32)(M2C_FIELD(e, s32 *, 0x94) - 3000) > 4) continue;
+                if (!(M2C_FIELD(e, u32 *, 0xA4) & 0x01000000)) continue;
+                if (group != M2C_FIELD(e, u32 *, 0x454)) continue;
+                found = e;
+                break;
             }
         }
     }
