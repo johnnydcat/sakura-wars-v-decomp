@@ -3333,7 +3333,7 @@ s32 fn_801E6AE8(void *arg0) {
 
 #pragma push
 #pragma scheduling 750
-#pragma opt_propagation off
+#pragma global_optimizer off
 s32 fn_801E6AF0(void *arg0, s32 arg1, void *arg2, s32 arg3) {
     typedef struct { u8 pad[0x438]; f32 c0[4][4]; f32 c2[7][4]; f32 c1[6][4]; f32 c3[11][4]; f32 c4[4]; f32 c5[6][4]; } Tbl;
     s32 fn_801E7ABC(void *);
@@ -3379,7 +3379,7 @@ s32 fn_801E6AF0(void *arg0, s32 arg1, void *arg2, s32 arg3) {
     switch (fn_801E7ABC(a0)) {
     case 0:
         if (a1[0] < lbl_80574234 && a1[2] < lbl_8057423C) {
-            fn_8039EBFC(a2, Row6AF0(table.p->c0, 0), 0x10);
+            fn_8039EBFC(a2, table.p->c0[0], 0x10);
             f1 = a1[0];
             if (f1 < a2[0]) {
                 a2[0] = f1;
@@ -3389,7 +3389,7 @@ s32 fn_801E6AF0(void *arg0, s32 arg1, void *arg2, s32 arg3) {
                 a3[0] = lbl_80574240;
             }
         } else if (a1[0] > lbl_80574244 && a1[0] < lbl_80574248 && a1[2] > lbl_8057423C) {
-            fn_8039EBFC(a2, Row6AF0(table.p->c0, 1), 0x10);
+            fn_8039EBFC(a2, table.p->c0[1], 0x10);
             f1 = a1[2];
             a2[2] = f1;
             if (f1 < lbl_80574240) {
@@ -3400,7 +3400,7 @@ s32 fn_801E6AF0(void *arg0, s32 arg1, void *arg2, s32 arg3) {
                 a3[0] = lbl_8057424C;
             }
         } else if (a1[0] > lbl_80574250 && a1[0] < lbl_80574254 && a1[2] > lbl_80574258) {
-            fn_8039EBFC(a2, Row6AF0(table.p->c0, 2), 0x10);
+            fn_8039EBFC(a2, table.p->c0[2], 0x10);
             f1 = a1[0];
             a2[0] = f1;
             if (f1 < lbl_8057425C) {
@@ -3414,7 +3414,7 @@ s32 fn_801E6AF0(void *arg0, s32 arg1, void *arg2, s32 arg3) {
                 a3[0] = lbl_80574268;
             }
         } else if (a1[0] >= lbl_80574254) {
-            fn_8039EBFC(a2, Row6AF0(table.p->c0, 3), 0x10);
+            fn_8039EBFC(a2, table.p->c0[3], 0x10);
             f1 = a1[0];
             a2[0] = f1;
             if (f1 < lbl_8057426C) {
