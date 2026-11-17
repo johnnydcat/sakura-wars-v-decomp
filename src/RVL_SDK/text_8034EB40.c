@@ -131,7 +131,7 @@ static inline void TerminateAsyncBuffer(char *buffer, u32 size) { buffer[size - 
 extern void *lbl_80570868,*lbl_80570860,*lbl_80570864,*lbl_8057085C,*lbl_80570858,*lbl_80570854;
 extern s32 lbl_805708A8;
 extern u32 lbl_80435928[32], lbl_804359A8[6];
-typedef struct Font8034FEF0 { u8 pad[0x10]; u16 width, height; u32 sheetSize; u16 format, columns, rows, sheetWidth, sheetHeight, widthOffset; u32 imageOffset; } Font8034FEF0;
+typedef struct Font8034FEF0 { u8 pad[0x10]; u16 width, height; u32 sheetSize; u16 format, columns, rows, sheetWidth, sheetHeight, widthOffset; u32 imageOffset; u32 sheetFullSize; u8 palette[4]; } Font8034FEF0;
 u8 DefaultThread_804EE358[0x318];
 u8 lbl_804EE670[256];
 u8 lbl_804EE770[712];
