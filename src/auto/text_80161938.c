@@ -5409,7 +5409,7 @@ if (input2 == 0) {
 fn_8000ECA8(lbl_803C0CA8);
 return 1;
 }
-temp_ret_64.v = fn_803AD5E0(arg2, 0);
+temp_ret_64.v = fn_803AD5E0(input2, 0);
 
 
 M2C_FIELD(arg0, s32 *, 0x18) = temp_ret_64.i.lo;
