@@ -7078,7 +7078,7 @@ arg3->b=arg1->b;
 }
 
 #pragma use_lmw_stmw on
-#pragma opt_common_subs on
+#pragma opt_common_subs off
 #pragma cplusplus off
 void fn_802817A0(void *arg0,U64Pair *arg1,s32 arg2,U64Pair *arg3);
 #pragma cplusplus reset
