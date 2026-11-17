@@ -37,7 +37,8 @@ typedef struct Cb80249188 { void (*fn)(s32); s32 arg; } Cb80249188;
 
 static inline u32 AvgPel8025A8D0(u32 a, u32 b) {
  u32 x = a ^ b;
- return ((x & 0x01010101) + (a & b)) + ((x & 0xFEFEFEFE) >> 1);
+ u32 lo = (x & 0x01010101) + (a & b);
+ return lo + ((x & 0xFEFEFEFE) >> 1);
 }
 
 typedef struct CriThreads4935C {
