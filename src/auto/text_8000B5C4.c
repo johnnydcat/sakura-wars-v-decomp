@@ -33107,7 +33107,7 @@ u32 offset; f32 *values; f32 *previous;
 void *initial;void *data; struct {void *p;} typeData; void *tail;
 f32 *p;
 u32 startFrame, endFrame;
-s32 kind,i,count; s32 trackIndex; void *trackData; s32 allocationSize;
+s32 kind,i,count; s32 trackIndex; s32 trackCount; void *trackData; s32 allocationSize;
 f32 duration; f32 frameTime;
 if(M2C_FIELD(arg0,u32*,0)&0x40000000)return;
 initial=M2C_FIELD(arg0,void**,0x2C);
@@ -33180,8 +33180,8 @@ if(!fn_800539CC(arg0))goto fail;
 }else M2C_FIELD(arg0,s32*,0x50)=0;
 trackData=M2C_FIELD(arg0,void**,0x2C);
 trackData=M2C_FIELD(trackData,void**,0xA4);
-count=SwapU32_80048E44(M2C_FIELD(trackData,u32*,0));
-for(trackIndex=0;trackIndex<count;trackIndex++){
+trackCount=SwapU32_80048E44(M2C_FIELD(trackData,u32*,0));
+for(trackIndex=0;trackIndex<trackCount;trackIndex++){
 p=M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0xA4),void***,4)[trackIndex],f32**,4);
 frameTime=SwapF32p_8004747C(p);
 if(frameTime<0.0f)goto fail;
@@ -33195,7 +33195,7 @@ M2C_FIELD(arg0,f32*,0xB0)=lbl_805714EC/fn_80381560(M2C_FIELD(arg0,s32*,0x94));
 return;
 fail:
 M2C_FIELD(arg0,u32*,0)|=0x40000000;
- }
+}
 #pragma pop
 
 #pragma opt_lifetimes on
@@ -40097,6 +40097,19 @@ void fn_80061648(void) {
     fn_8039E544();
 }
 
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline Vec4_8003EB0C LoadVec4_8006164C(const void *p) {
+    Vec4_8003EB0C v;
+    v.x = M2C_FIELD(p, f32 *, 0);
+    v.y = M2C_FIELD(p, f32 *, 4);
+    v.z = M2C_FIELD(p, f32 *, 8);
+    v.w = M2C_FIELD(p, f32 *, 0xC);
+    return v;
+}
+#pragma pop
+
 #pragma opt_lifetimes on
 #pragma opt_lifetimes on
 #pragma optimization_level 4
@@ -40109,11 +40122,9 @@ void fn_8006164C(void *arg0, void *arg1) {
         f32 z;
         f32 w;
     } Vec4;
-    typedef struct { f32 v; } F32;
-    Vec4 q;
+    register Vec4 q;
     Vec4 sp18;
     Vec4 sp8;
-    F32 px, py, pz;
 
     fn_803A1240(&sp8, arg1, arg0);
     sp18 = sp8;
@@ -40121,16 +40132,13 @@ void fn_8006164C(void *arg0, void *arg1) {
     q.y = M2C_FIELD(arg1, f32 *, 4);
     q.z = M2C_FIELD(arg1, f32 *, 8);
     q.w = M2C_FIELD(arg1, f32 *, 0xC);
-    px.v = M2C_FIELD(arg0, f32 *, 0x10) + sp18.x;
-    py.v = M2C_FIELD(arg0, f32 *, 0x14) + sp18.y;
-    pz.v = M2C_FIELD(arg0, f32 *, 0x18) + sp18.z;
     M2C_FIELD(arg0, f32 *, 0) = q.x;
     M2C_FIELD(arg0, f32 *, 4) = q.y;
     M2C_FIELD(arg0, f32 *, 8) = q.z;
     M2C_FIELD(arg0, f32 *, 0xC) = q.w;
-    M2C_FIELD(arg0, f32 *, 0x10) = px.v;
-    M2C_FIELD(arg0, f32 *, 0x14) = py.v;
-    M2C_FIELD(arg0, f32 *, 0x18) = pz.v;
+    M2C_FIELD(arg0, f32 *, 0x10) = M2C_FIELD(arg0, f32 *, 0x10) + sp18.x;
+    M2C_FIELD(arg0, f32 *, 0x14) = M2C_FIELD(arg0, f32 *, 0x14) + sp18.y;
+    M2C_FIELD(arg0, f32 *, 0x18) = M2C_FIELD(arg0, f32 *, 0x18) + sp18.z;
 }
 #pragma global_optimizer reset
 #pragma optimization_level reset
