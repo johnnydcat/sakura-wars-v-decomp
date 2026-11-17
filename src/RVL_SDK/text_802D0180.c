@@ -84,6 +84,7 @@ typedef struct WpadCalibrationState { u8 pad0[0x882]; s16 unk882,unk884,unk886,u
 extern u8 lbl_8041A300[];
 #pragma push
 #pragma pool_data on
+u8 lbl_80419158[0x21C] = { 0 };
 static char wudEventString0[] = "BTA_HH_ENABLE_EVT\n";
 static char wudEventString20[] = "BTA_HH_DISABLE_EVT\n";
 static char wudEventString40[] = "BTA_HH_OPEN_EVT\n";
