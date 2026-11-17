@@ -1280,11 +1280,7 @@ void fn_8031B710(const HBMSource8031 *arg0);
 void fn_8031B830(void);
 
 typedef void Ret8031CBB0;
-#pragma push
-#pragma always_inline on
-#pragma dont_inline off
-static inline f32 HBMScaleToFloat(f64 value) { return value; }
-#pragma pop
+
 
 void fn_8031B8A0(void);
 
@@ -1778,7 +1774,7 @@ Ret8031CBB0 fn_8031CBB0(void *arg0) {
  struct { s32 value; } j;
  s32 i;
    u8 flag;
-  f32 f31,f30,q;
+  f32 f30,f31,q;
   f32 d;
  s=lbl_80422F60+0x58;
  t=lbl_803D80A8;
