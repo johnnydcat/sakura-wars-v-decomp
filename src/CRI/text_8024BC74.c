@@ -7432,7 +7432,7 @@ s32 fn_80251D18(void) {
     return M2C_FIELD(lbl_8046E740, s32 *, 0x3C);
 }
 
-#pragma opt_common_subs off
+#pragma opt_common_subs on
 typedef struct { s32 state; u8 pad[0x690 - 4]; } Unk80251D28Ent;
 typedef struct { u8 pad[0x70]; Unk80251D28Ent ent[8]; } Unk80251D28Sub;
 typedef struct { s32 count; s32 flag; void *obj; u8 pad[4]; Unk80251D28Sub sub; } Unk80251D28G;
@@ -7465,12 +7465,11 @@ static inline u8 *Unk80251D28_SubOf(u8 *g) {
 void fn_80251D28(void);
 #pragma cplusplus reset
 #pragma opt_propagation off
+#pragma opt_common_subs on
 void fn_80251D28(void) {
     void fn_80254510(void *, s32);
     s32 fn_80272AA0(void);
     typedef void (*Fn)(void *, void *);
-    extern u8 lbl_8046E730[];
-    extern u8 lbl_8046E740[];
     extern u8 lbl_8041258C[];
     u8 *g;
     s32 *entry;
@@ -7520,6 +7519,7 @@ void fn_80251D28(void) {
         M2C_FIELD(M2C_FIELD(obj, void **, 0), Fn *, 0x24)(obj, lbl_8041258C + 0x6C);
     }
 }
+#pragma opt_common_subs reset
 #pragma optimization_level reset
 #pragma opt_common_subs reset
 #pragma cplusplus off
