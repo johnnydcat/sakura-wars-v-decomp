@@ -390,6 +390,7 @@ s32 fn_80214BA0(void *arg0, s32 len, s32 dir) {
     }
     return 1;
 }
+#pragma opt_store_scheduling reset
 #pragma opt_propagation reset
 #pragma scheduling reset
 void fn_80214E88(void) {
