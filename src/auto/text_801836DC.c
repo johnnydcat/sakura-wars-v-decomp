@@ -593,6 +593,10 @@ static inline BOOL isUnset(s32 arg0) {
     return fn_801CC084(arg0) == 0;
 }
 
+static inline s32 World_TypeOf(void *e) {
+    return M2C_FIELD(e, s32 *, 0x94);
+}
+
 static inline void *World_FindPartner(void *self, u32 group) {
     extern void *lbl_8056FFBC;
     void *found = NULL;
@@ -20139,8 +20143,9 @@ void fn_801A9A14(void*,s32,s32);
 
 void *world=(u8*)lbl_8056FFBC+0x64;
 void *entry; void *p; void **ref;
-u32 i,j; s32 found,check;
+u32 i,j;
 void *actor;
+s32 found,check;
 actor=M2C_FIELD(lbl_8056FFBC,void**,0x68);
 if(actor) {
 switch(M2C_FIELD(actor,s32*,0x3b4)) {
