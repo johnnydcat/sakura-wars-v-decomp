@@ -4890,7 +4890,6 @@ memcpy(lbl_804AA450,data+6,16);
 #pragma global_optimizer off
 #pragma push
 #pragma opt_lifetimes off
-#pragma scheduling 750
 void fn_802CAD90(u8 arg0,u8 *arg1,void *arg2) {
 void fn_802C9480(s32,void**,u32,void*,s32);
 void WPADiDecode(s32,void*,u16,s32);
@@ -4904,9 +4903,9 @@ M2C_FIELD(arg2,u16*,0)=(buttons|(arg1[2]<<8))&0x9F1F;
 M2C_FIELD(sp8,s8*,0x29)=-4;
 M2C_FIELD(sp8,u8*,0x28)=p[0x8C1];
 M2C_FIELD(p,s32*,0x848)=(arg1[1]>>7)&1;
-fn_802C9480(arg0,&sp8,p[0x8CB],arg1+3,10);
-memcpy(lbl_804AA450,arg1+13,9);
-WPADiDecode(arg0,arg1+13,9,0);
+fn_802C9480(arg0,&sp8,p[0x8CB],&arg1[3],10);
+memcpy(lbl_804AA450,&arg1[13],9);
+WPADiDecode(arg0,&arg1[13],9,0);
 if(M2C_FIELD(p,s32*,0x840) && memcmp(lbl_804AA450,(void*)lbl_803D7B60,9)==0 && M2C_FIELD(sp8,s8*,0x29)==0) M2C_FIELD(sp8,s8*,0x29)=-7;
 }
 #pragma pop
