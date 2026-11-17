@@ -4668,7 +4668,7 @@ s32 fn_8023F4B4(void *object,s32 arg1,s32 arg2){
 extern u8 lbl_804552B8[],lbl_803CD380[];extern s32 lbl_80456270[];
 M2C_UNK DCInvalidateRange(void*,u32);s32 DVDReadAsyncPrio(void*,s32,s32,s32,void(*)(void),s32);s32 DVDReadPrio(void*,s32,s32,s32,s32);void fn_8023FBA4(void);
 u8 *base=lbl_804552B8;void *arg0=object;
-s32 i,offset;u8 *slot,*msg; u32 *st; s32 valid,valid2,busy,aligned,result,block,length,len;
+s32 i,offset;u8 *slot,*msg; s32 valid,valid2,busy,aligned,result,block,length,len;
 void (*cb)(s32,u8*,void*);
 if(!arg0){cb=M2C_FIELD(base,void(**)(s32,u8*,void*),4);msg=lbl_803CD380+0x118;if(cb)cb(M2C_FIELD(base,s32*,8),msg,0);return 0;}
 if(arg1<0){cb=M2C_FIELD(base,void(**)(s32,u8*,void*),4);msg=lbl_803CD380+0x130;if(cb)cb(M2C_FIELD(base,s32*,8),msg,arg0);return 0;}
@@ -4676,18 +4676,18 @@ if(!arg2){cb=M2C_FIELD(base,void(**)(s32,u8*,void*),4);msg=lbl_803CD380+0x14E;if
 valid=1;if(M2C_FIELD(arg0,s8*,2)!=1 && M2C_FIELD(arg0,s8*,2)!=0)valid=0;if(!valid)return 0;
 length=M2C_FIELD(arg0,s32*,12);valid2=1;if(length!=0 && length!=10)valid2=0;if(!valid2)return 0;
 if(CriSlotReadingF4B4(base+0x18))return 0;
-if(!arg1){M2C_FIELD(arg0,u8*,2)=1;st=(u32*)(base+8)+1;((u8*)st)[4]=1;return 0;}
+if(!arg1){CriSetReadStat(arg0,CriGrpF4B4(base),1);return 0;}
 M2C_FIELD(arg0,s32*,0x20)=0;M2C_FIELD(arg0,s32*,8)=arg2;M2C_FIELD(arg0,s32*,0x24)=arg1;
 slot=base+0x18;
 for(i=0;i<40;i++,slot+=0x64)if((s32)slot[0]==1)fn_8023EDFC(slot);
 block=M2C_FIELD(arg0,s32*,0x10);offset=M2C_FIELD(arg0,s32*,0x1C)*block;
 block=M2C_FIELD(arg0,s32*,0x24)*block;len=M2C_FIELD(arg0,s32*,0x14);
-if(offset+block>len){block=len-offset;if(block<0){M2C_FIELD(arg0,u8*,2)=1;st=(u32*)(base+8)+1;((u8*)st)[4]=1;return arg1;}}
+if(offset+block>len){block=len-offset;if(block<0){CriSetReadStat(arg0,CriGrpF4B4(base),1);return arg1;}}
 aligned=(block+31)&~31;DCInvalidateRange((void*)arg2,aligned);
 if(!lbl_80456270[0])result=DVDReadAsyncPrio((u8*)arg0+0x28,arg2,aligned,offset,fn_8023FBA4,2);
 else result=DVDReadPrio((u8*)arg0+0x28,arg2,aligned,offset,2);
 if(!result)return 0;
-M2C_FIELD(arg0,u8*,2)=2;st=(u32*)(base+8)+1;((u8*)st)[4]=2;return M2C_FIELD(arg0,s32*,0x24);
+CriSetReadStat(arg0,CriGrpF4B4(base),2);return M2C_FIELD(arg0,s32*,0x24);
 }
 #pragma opt_propagation reset
 #pragma opt_propagation reset
@@ -5052,7 +5052,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
+        M2C_FIELD(e, u32 *, 0x50) = 1;
     }
 }
 #pragma cplusplus reset
@@ -8356,13 +8356,14 @@ M2C_UNK fn_80244D08(void);
 #pragma cplusplus off
 #pragma cplusplus reset
 M2C_UNK fn_80244D08(void) {
- extern HookState lbl_80460E38;
- HookState *state = &lbl_80460E38;
- if (state->callbacks[0].fn) {
- state->callbacks[0].fn(((HookCallback *)((u8 *)lbl_80460E48 + 0))->arg);
- if (state->depth == 0) state->state = 1;
- return state->depth++;
- }
+    extern HookState lbl_80460E38;
+    HookState *state = &lbl_80460E38;
+
+    if (state->callbacks[0].fn) {
+        state->callbacks[0].fn(((HookCallback *)lbl_80460E48)->arg);
+        if (state->depth == 0) state->state = 1;
+        return state->depth++;
+    }
 }
 #pragma opt_propagation reset
 #pragma pop
@@ -10823,29 +10824,29 @@ void fn_802494A4(s32 arg0) {
     extern volatile s32 lbl_80462198[];
     extern void *const volatile lbl_803CE860[];
     volatile s32 *base = lbl_80462198;
-    s16 *settings;
+    s32 *settings;
 
     (void) lbl_803CE860[0];
     if (base[1] == 0) {
         fn_80245CF0();
         fn_80245854((s32) fn_80248F88, 0);
         fn_80245868((s32) fn_80249034, 0);
-        settings = (s16 *)(base + 4);
+        settings = (s32 *)((u8 *)base + 0x10);
         if (arg0 == 0) {
-            *(s32 *)(settings + 10) = 0x10;
+            settings[5] = 0x10;
             base[4] = 1;
-            *(s32 *)(settings + 2) = 8;
-            *(s32 *)(settings + 6) = 0xC;
-            *(s32 *)(settings + 8) = 0xE;
-            *(s32 *)(settings + 12) = 0x18;
+            settings[1] = 8;
+            settings[3] = 0xC;
+            settings[4] = 0xE;
+            settings[6] = 0x18;
         } else {
             s32 *src = (s32 *)arg0;
-            *(s32 *)(settings + 10) = src[4];
+            settings[5] = src[4];
             base[4] = src[0];
-            *(s32 *)(settings + 2) = src[1];
-            *(s32 *)(settings + 6) = src[2];
-            *(s32 *)(settings + 8) = src[3];
-            *(s32 *)(settings + 12) = src[5];
+            settings[1] = src[1];
+            settings[3] = src[2];
+            settings[4] = src[3];
+            settings[6] = src[5];
         }
         fn_8024935C();
         base[0x9E0 / 4] = 1;
