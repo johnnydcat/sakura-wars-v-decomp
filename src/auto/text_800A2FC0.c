@@ -4569,7 +4569,7 @@ void *fn_800AA090(void *arg0, s32 arg1) {
 #pragma dont_inline off
 #pragma dont_inline off
 #pragma push
-#pragma scheduling 7400
+#pragma scheduling 750
 s32 fn_800AA110(void *arg0, void *arg1) {
  void fn_800AA45C(void*);
  s32 fn_8000D7B8(s32);
