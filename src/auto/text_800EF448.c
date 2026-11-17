@@ -4650,6 +4650,9 @@ void *fn_800F5CA0(void *arg0, void *owner, s32 type, s32 arg2, s32 arg3) {
     return arg0;
 }
 
+static inline u32 GetCount5CFC(const void **list) {
+    return ((const u32 *) list)[-1];
+}
 #pragma push
 #pragma optimization_level 3
 void fn_800F5CFC(void *arg0) {
@@ -8724,7 +8727,7 @@ void fn_800FCB24(void *arg0, s32 arg1) {
     void *owner;
     void *obj;
     f32 *pw;
-    s32 v;
+    u32 v;
     void *eff;
     u32 i;
     s32 j;
@@ -8769,12 +8772,12 @@ void fn_800FCB24(void *arg0, s32 arg1) {
             if (entry) { if (!M2C_FIELD(entry, u8 *, 9)) v = 0; else v = M2C_FIELD(entry, s32 *, 4); } else v = 0;
         }
         for (i = 0; i < *SelectedCount37EB4(lbl_8056FFBC); i++) {
-            obj = *list;
+            obj = (u8*)*list+0x90;
             pw = &w.x;
             for (j = 0; j < 3; j++) {
                 f = *pw;
                 eff = (void *)fn_801B3700(M2C_FIELD(arg0, void **, 0x4C), v, 0x2774, 0);
-                fn_801B3040(eff, M2C_FIELD(obj, s32 *, 0x90), -1);
+                fn_801B3040(eff, *(s32*)obj, -1);
                 M2C_FIELD(eff, f32 *, 0xFC) = f;
                 pw++;
             }
@@ -27441,7 +27444,8 @@ void *fn_8011EEE8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xAC) = 0;
     M2C_FIELD(arg0, f32 *, 0xB0) = lbl_80572940;
     if (Actor_IsKind(arg0, 1)) {
-        M2C_FIELD(arg0, const void **, 0x68) = tbl;
+        const void **t0 = (const void **) tbl;
+        M2C_FIELD(arg0, const void **, 0x68) = t0;
         M2C_FIELD(arg0, s32 *, 0x6C) = 2;
         M2C_FIELD(arg0, const void **, 0x70) = tbl + 0x38;
         M2C_FIELD(arg0, s32 *, 0x74) = 0x18;
@@ -28444,8 +28448,6 @@ extern "C" void fn_80120BCC(void *arg0, s32 arg1) {
     void *chara;
     BOOL isThree;
     BOOL alt;
-    s32 variant;
-    s32 base;
     void **list;
     u32 count;
     s32 animId;
@@ -28502,7 +28504,7 @@ extern "C" void fn_80120BCC(void *arg0, s32 arg1) {
         fn_801B4074(OWNI, 0x272E, 0x1AE, 1);
         break;
     case 0x30: {
-        u32 pick; void *chara; s32 k, i, j;
+        u32 pick; s32 base, variant; void *chara; s32 k, i, j;
         M2C_FIELD(arg0, s32 *, 0xD8) = 0;
         fn_801B3A84(OWNI, 0x2724);
         fn_801B3A84(OWNI, 0x272E);
