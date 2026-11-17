@@ -5044,7 +5044,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
+        M2C_FIELD(e, u32 *, 0x50) = 1;
     }
 }
 #pragma cplusplus reset
@@ -8348,14 +8348,13 @@ M2C_UNK fn_80244D08(void);
 #pragma cplusplus off
 #pragma cplusplus reset
 M2C_UNK fn_80244D08(void) {
-    extern HookState lbl_80460E38;
-    HookState *state = &lbl_80460E38;
-
-    if (state->callbacks[0].fn) {
-        state->callbacks[0].fn(((HookCallback *)lbl_80460E48)->arg);
-        if (state->depth == 0) state->state = 1;
-        return state->depth++;
-    }
+ extern HookState lbl_80460E38;
+ HookState *state = &lbl_80460E38;
+ if (state->callbacks[0].fn) {
+ state->callbacks[0].fn(((HookCallback *)lbl_80460E48)->arg);
+ if (state->depth == 0) state->state = 1;
+ return state->depth++;
+ }
 }
 #pragma opt_propagation reset
 #pragma pop
@@ -8602,17 +8601,19 @@ void fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     void fn_80249920(s32, M2C_UNK, s32, s32);
     extern const u8 lbl_803CE0E0[440];
     HookState *state = &lbl_80460E38;
+    ReportHookBte *r;
 
+    r = &state->report;
     if ((u32)arg1 > 5) {
-        { const u8 *message=lbl_803CE0E0 + 0xE9; void *report=&state->report;
-if(message==NULL) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(M2C_FIELD(report,s32*,4),NULL);
+        { const u8 *message=lbl_803CE0E0 + 0xE9;
+if(message==NULL) r->fn(r->arg,NULL);
 else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
-if(state->report.fn) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(M2C_FIELD(report,s32*,4),state->message);}}
+if(r->fn) r->fn(r->arg,state->message);}}
     } else if ((u32)arg0 > 7) {
-        { const u8 *message=lbl_803CE0E0 + 0x10B; void *report=&state->report;
-if(message==NULL) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(M2C_FIELD(report,s32*,4),NULL);
+        { const u8 *message=lbl_803CE0E0 + 0x10B;
+if(message==NULL) r->fn(r->arg,NULL);
 else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
-if(state->report.fn) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(M2C_FIELD(report,s32*,4),state->message);}}
+if(r->fn) r->fn(r->arg,state->message);}}
     } else {
         u32 off, a;
         struct {u8 *p;} slots;
@@ -8621,10 +8622,10 @@ if(state->report.fn) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(M2C_FIELD(r
         slots.p = (u8 *)state + 0x128;
         off = (u32)arg1 * 0xC;
         slot = (struct HookSlot *)(slots.p + a + off);
-        if (slot->fn != 0) { const u8 *message=lbl_803CE0E0 + 0x131; void *report=&state->report;
-if(message==NULL) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(M2C_FIELD(report,s32*,4),NULL);
+        if (slot->fn != 0) { const u8 *message=lbl_803CE0E0 + 0x131;
+if(message==NULL) r->fn(r->arg,NULL);
 else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
-if(state->report.fn) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(M2C_FIELD(report,s32*,4),state->message);}}
+if(r->fn) r->fn(r->arg,state->message);}}
         slot->fn = (s32 (*)(s32))arg2;
         slot->arg = arg3;
         if (arg4 != 0) slot->unk8 = arg4;
@@ -10803,6 +10804,7 @@ void fn_802494A4(s32 arg0);
 #pragma push
 #pragma opt_lifetimes off
 void fn_802494A4(s32 arg0) {
+    void fn_80245CF0(void);
     void fn_80245854(s32, s32);
     void fn_80245868(s32, s32);
     void fn_8024935C(void);
@@ -10811,6 +10813,7 @@ void fn_802494A4(s32 arg0) {
     extern volatile s32 lbl_80462198[];
     extern void *const volatile lbl_803CE860[];
     volatile s32 *base = lbl_80462198;
+    union { u8 *bytes; s32 *words; } sel;
     s32 *settings;
 
     (void) lbl_803CE860[0];
@@ -10818,7 +10821,9 @@ void fn_802494A4(s32 arg0) {
         fn_80245CF0();
         fn_80245854((s32) fn_80248F88, 0);
         fn_80245868((s32) fn_80249034, 0);
-        settings = (s32 *)&lbl_80462198[4];
+        sel.bytes = (u8 *) base;
+        sel.bytes += 0x10;
+        settings = sel.words;
         if (arg0 == 0) {
             settings[5] = 0x10;
             base[4] = 1;
