@@ -12605,7 +12605,7 @@ s32 fn_801C2B50(void*);
 #pragma use_lmw_stmw on
 #pragma global_optimizer on
 #pragma cplusplus on
-#pragma opt_lifetimes off
+#pragma dont_inline off
 extern "C" s32 fn_8019C804(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7) {
 extern s32 lbl_8056FF6C;
 s32 changed, reload;
@@ -12641,13 +12641,7 @@ M2C_FIELD(arg0,u32*,0x54)&=~2;
 if(M2C_FIELD(arg0,s32*,0x94))fn_801757AC(M2C_FIELD(arg0,s32*,0x94));
 fn_8018609C(M2C_FIELD(arg0,s32*,0x80));
 if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,s32*,0x200)=arg3;
-if(!lbl_8056FF6C){
-u8 *g=(u8*)lbl_8056FF68;
-s32 id=M2C_FIELD(g,s32*,8);
-if(!lbl_8056FF6C){
-u32 value=M2C_FIELD(g,u32*,(id+0xB0)*4);
-if(!lbl_8056FF6C)M2C_FIELD(g,u32*,(id+0xB0)*4)=(value&~15)|(arg3&15);
-}}
+if(!lbl_8056FF6C)SetSlotLow8019C804(M2C_FIELD(lbl_8056FF68,s32*,8),arg3);
 changed=1;
 }
 if(arg7 || (arg4>=0 && arg4!=M2C_FIELD(lbl_8056FF68,s32*,0x204)))fn_801863A4(M2C_FIELD(arg0,void**,0x80),arg4);
@@ -12663,7 +12657,6 @@ M2C_FIELD(arg0,s32*,0x4C)=2;
 }
 return changed;
 }
-#pragma opt_lifetimes reset
 #pragma exceptions on
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
@@ -18548,11 +18541,6 @@ static inline u16 fn_801A73DC_SwapDepth(void *vi, u16 value) {
     fn_80362BB0((s32)vi);
     M2C_FIELD(M2C_FIELD(vi, void **, 0x120), u16 *, 0x42) = value;
     return old;
-}
-
-static inline void fn_801A73DC_SetDepth(void *vi, u16 value) {
-    fn_80362BB0((s32)vi);
-    M2C_FIELD(M2C_FIELD(vi, void **, 0x120), u16 *, 0x42) = value;
 }
 
 #pragma push
@@ -25996,7 +25984,7 @@ void fn_801B7410(void *arg0) {
     u32 count;
     void **list;
     struct {u8 *value;} elem;
-    u32 n, i, j;
+    u32 n, j, i;
     void *item;
     u8 *other;
     u8 *o;
