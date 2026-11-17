@@ -8547,18 +8547,23 @@ void fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     void fn_80249920(s32, M2C_UNK, s32, s32);
     extern const u8 lbl_803CE0E0[440];
+    extern HookState lbl_80460E38;
     HookState *state = &lbl_80460E38;
 
     if ((u32)arg1 > 5) {
-        { const u8 *message=lbl_803CE0E0 + 0xE9; ReportHookBte *report=&state->report;
-if(message==NULL) report->fn(report->arg,NULL);
-else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
-if(report->fn) report->fn(report->arg,state->message);}}
+        const u8 *message = lbl_803CE0E0 + 0xE9;
+        if (message == NULL) lbl_80460E38.report.fn(lbl_80460E38.report.arg, NULL);
+        else {
+            fn_80249920((s32)lbl_80460E38.message, 0x100, (s32)message, 0xFF);
+            if (lbl_80460E38.report.fn) lbl_80460E38.report.fn(lbl_80460E38.report.arg, lbl_80460E38.message);
+        }
     } else if ((u32)arg0 > 7) {
-        { const u8 *message=lbl_803CE0E0 + 0x10B; ReportHookBte *report=&state->report;
-if(message==NULL) report->fn(report->arg,NULL);
-else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
-if(report->fn) report->fn(report->arg,state->message);}}
+        const u8 *message = lbl_803CE0E0 + 0x10B;
+        if (message == NULL) lbl_80460E38.report.fn(lbl_80460E38.report.arg, NULL);
+        else {
+            fn_80249920((s32)lbl_80460E38.message, 0x100, (s32)message, 0xFF);
+            if (lbl_80460E38.report.fn) lbl_80460E38.report.fn(lbl_80460E38.report.arg, lbl_80460E38.message);
+        }
     } else {
         u32 off, a;
         struct {u8 *p;} slots;
@@ -8567,10 +8572,14 @@ if(report->fn) report->fn(report->arg,state->message);}}
         slots.p = (u8 *)state + 0x128;
         off = (u32)arg1 * 0xC;
         slot = (struct HookSlot *)(slots.p + a + off);
-        if (slot->fn != 0) { const u8 *message=lbl_803CE0E0 + 0x131; ReportHookBte *report=&state->report;
-if(message==NULL) report->fn(report->arg,NULL);
-else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
-if(report->fn) report->fn(report->arg,state->message);}}
+        if (slot->fn != 0) {
+            const u8 *message = lbl_803CE0E0 + 0x131;
+            if (message == NULL) lbl_80460E38.report.fn(lbl_80460E38.report.arg, NULL);
+            else {
+                fn_80249920((s32)lbl_80460E38.message, 0x100, (s32)message, 0xFF);
+                if (lbl_80460E38.report.fn) lbl_80460E38.report.fn(lbl_80460E38.report.arg, lbl_80460E38.message);
+            }
+        }
         slot->fn = (s32 (*)(s32))arg2;
         slot->arg = arg3;
         if (arg4 != 0) slot->unk8 = arg4;
@@ -10464,7 +10473,7 @@ void fn_8024909C(void);
 #pragma cplusplus reset
 #pragma opt_common_subs off
 void fn_8024909C(void) {
-    typedef struct { s32 head; u8 pad[0x14]; s32 value; } Sub;
+    typedef struct { s32 head; s32 unk4; s32 value; s32 unkC; } Sub;
     M2C_UNK fn_803546C0(s32, s32);
     M2C_UNK OSResumeThread(volatile void *);
     void fn_80244ED8();
@@ -10476,7 +10485,7 @@ void fn_8024909C(void) {
     s32 i;
 
     if (base[0xE4] != 1) {
-        sub = (Sub *) ((u8 *) base + 0x10);
+        sub = (Sub *) base + 1;
         old = sub->value;
         base[0x11] = 1;
         fn_803546C0((s32) (base + 0xE6), sub->head);
@@ -15434,4 +15443,7 @@ s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma cplusplus reset
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
-
+#pragma push
+#pragma always_inline on
+static inline s32 RingRemainder42DE4(s32 position, s32 capacity) { return position % capacity; }
+#pragma pop
