@@ -103,6 +103,7 @@ static inline s32 CriInitSlotsStart8026DA70(void *entries, s32 count) {
  s32 i;
  s32 *base=(s32*)entries;
  for(i=0;i<count;i++) base[i*0x4C]=1;
+ if(i<0) return 1;
  fn_8026C194();
  fn_8026D804();
  return 0;
@@ -6248,6 +6249,17 @@ s32 fn_8026D9C8(void *arg0, void *arg1) {
 #pragma cplusplus off
 s32 fn_8026DA70(s32 arg0, void *arg1);
 #pragma cplusplus reset
+#pragma opt_dead_code off
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma cplusplus reset
+#pragma opt_dead_code off
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma cplusplus reset
+#pragma opt_dead_code off
+#pragma cplusplus off
+#pragma cplusplus reset
 s32 fn_8026DA70(s32 arg0, void *arg1) {
     extern void *lbl_80476170[];
     extern void *lbl_80476174[];
@@ -6274,6 +6286,7 @@ s32 fn_8026DA70(s32 arg0, void *arg1) {
     p = (s32 *) ((u8 *) (*(void *volatile *) &lbl_80476174[0]) + 0x10);
     return CriInitSlotsStart8026DA70(p,arg0) ? 0 : CriStart8026DA70();
 }
+#pragma opt_dead_code reset
 #pragma opt_dead_code reset
 #pragma cplusplus off
 void fn_8026DBE0(void);
