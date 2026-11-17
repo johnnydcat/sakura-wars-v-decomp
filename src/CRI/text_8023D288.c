@@ -8892,16 +8892,16 @@ void fn_80245CF0(void);
 #pragma cplusplus reset
 #pragma opt_propagation on
 #pragma push
-#pragma global_optimizer on
-#pragma peephole 3
+#pragma global_optimizer off
+#pragma peephole off
 #pragma opt_propagation off
 #pragma opt_strength_reduction off
 #pragma cplusplus off
 #pragma cplusplus reset
 #pragma cplusplus off
 #pragma cplusplus reset
-#pragma opt_propagation on
-#pragma peephole 3
+#pragma opt_propagation off
+#pragma peephole off
 void fn_80245CF0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     HookState *state;
