@@ -1365,6 +1365,15 @@ struct VHBM1C150G {
     virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
     virtual void s12(); virtual void *s15(void *, s32);
 };
+struct VHBM1C150K {
+    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
+    virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
+    virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
+    virtual void s12(); virtual void s13(); virtual void s14();
+    virtual void *s15(void *, s32); virtual void *s16(void *, s32);
+};
+extern "C" { static inline void *CallBinder15(void *p, void *a, s32 b) { return ((VHBM1C150K *) p)->s15(a, b); } }
+extern "C" { static inline void *CallBinder16(void *p, void *a, s32 b) { return ((VHBM1C150K *) p)->s16(a, b); } }
 struct VHBM1C150H { virtual void s0(); virtual void *s3(); };
 struct VHBM1C150I { virtual void s0(); virtual void s3(void *); };
 struct VHBM1C150J {
@@ -1749,6 +1758,10 @@ void fn_8031CB20(void *arg0) {
 #pragma cplusplus off
 Ret8031CBB0 fn_8031CBB0();
 #pragma cplusplus reset
+#pragma push
+#pragma dont_inline on
+#pragma cplusplus off
+#pragma cplusplus reset
 Ret8031CBB0 fn_8031CBB0(void *arg0) {
  s32 AXFXReverbHiShutdown(void*);
  s32 fn_802C1A10(void);
@@ -1893,6 +1906,7 @@ Ret8031CBB0 fn_8031CBB0(void *arg0) {
    M2C_FIELD(arg0,s32*,0x458)=(s32)q;
  }
 }
+#pragma pop
 #pragma pop
 
 void fn_802C52D0(s32, f32);
@@ -3163,8 +3177,7 @@ s32 fn_80323B50();
 void fn_80317BF0(void*);
 extern const s32 lbl_803D80B0[];
 extern const s32 lbl_803D8110[];
-s32 idx,st,k,en,mode,flag;
-u32 k1,k2,k3,k4;
+s32 idx,st,k,k1,k2,k3,k4,en,mode,flag;
 void *obj;
 idx=fn_80323B50(arg0);
 if(M2C_FIELD((u8*)arg0+idx*4,s32*,0x20)>0){
@@ -3322,7 +3335,7 @@ void fn_80322680(s32 arg0,s32 arg1) {
     extern s32 lbl_804238F8[],lbl_80423944[];
     extern u8 lbl_804E73D0[];
     extern M2C_UNK lbl_804E7368[24];
-    u16 c;
+    u32 c;
     u8 *walk;
     const f32 *pool=lbl_803D80A8;
     s32 id,index,found,count,sel;
@@ -4033,10 +4046,7 @@ extern "C" void fn_80324700(void *arg0,s32 arg1,void *arg2) {
                 track=group+*tracks;
                 f32 value=fn_80324140(track+M2C_FIELD(track,u32*,8),M2C_FIELD(track,u16*,4),frame);
                 value+=bias;
-                {
-                    u8 color=__OSf32tou8(value);
-                    ((HBMAnimatedPane*)arg2)->SetColorElement(track[1],color);
-                }
+                ((HBMAnimatedPane*)arg2)->SetColorElement(track[1],__OSf32tou8(value));
             }
             break; }
         }
