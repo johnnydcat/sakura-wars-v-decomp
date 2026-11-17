@@ -13,7 +13,7 @@ extern const Vec3_80082C7C lbl_803C9750;
 #pragma push
 #pragma cplusplus on
 #pragma opt_lifetimes on
-extern "C" void __sinit_text_80082C7C_c(void) {
+extern "C" void fn_80082C7C(void) {
     Vec3_80082C7C *d = (Vec3_80082C7C *)lbl_803E9198;
     u64 pair = ((u64)(u32)lbl_803E9228.x << 32) | (u64)(u32)lbl_803E9228.y;
     *(u64 *)((u8 *)d + 8) = pair;
