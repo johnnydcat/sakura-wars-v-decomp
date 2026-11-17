@@ -25144,7 +25144,7 @@ static inline void Seek801B4C0C(u8 *obj, s32 src) {
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
 #pragma dont_inline off
-#pragma scheduling 7400
+#pragma scheduling 750
 s32 fn_801B4C0C(s32 object, void *arg1) {
     u8 *p;
     s32 j;
