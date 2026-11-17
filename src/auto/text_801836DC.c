@@ -600,10 +600,6 @@ static inline BOOL isUnset(s32 arg0) {
     return fn_801CC084(arg0) == 0;
 }
 
-static inline s32 World_TypeOf(void *e) {
-    return M2C_FIELD(e, s32 *, 0x94);
-}
-
 static inline void *World_FindPartner(void *self, u32 group) {
     extern void *lbl_8056FFBC;
     void *found = NULL;
@@ -25153,9 +25149,9 @@ static inline void Seek801B4C0C(u8 *obj, s32 src) {
 #pragma dont_inline off
 #pragma scheduling 750
 s32 fn_801B4C0C(s32 object, void *arg1) {
-    u8 *p;
-    s32 j;
+    s8 *p;
     s32 i;
+    s32 j;
     s32 shift;
     s32 t0, t1, t2, t3, old;
     u8 *arg0 = (u8 *)object;
@@ -25226,7 +25222,7 @@ s32 fn_801B4C0C(s32 object, void *arg1) {
     M2C_FIELD(arg0, s32 *, 0x39C) = fn_801CD99C(arg0);
     M2C_FIELD(arg0, s32 *, 0x3A0) = fn_801CD99C(arg0);
     M2C_FIELD(arg0, f32 *, 0x3A4) = fn_801CD9C0(arg0);
-    p = arg0;
+    p = (s8 *)arg0;
     i = 0;
     do {
         M2C_FIELD(p, f32 *, 0x3A8) = fn_801CD9C0(arg0);
@@ -25317,7 +25313,7 @@ s32 fn_801B4C0C(s32 object, void *arg1) {
     Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
     fn_801CD9E8(arg0, (f32 *)(arg0 + 0x88));
     Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
-    p = arg0;
+    p = (s8 *)arg0;
     i = 0;
     do {
         M2C_FIELD(p, s32 *, 0x70) = fn_801CD99C(arg0);
@@ -25325,7 +25321,7 @@ s32 fn_801B4C0C(s32 object, void *arg1) {
         p += 4;
     } while (i < 6);
     Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
-    p = arg0 + 0x98;
+    p = (s8 *)arg0 + 0x98;
     i = 0;
     do {
         fn_801CDA38(arg0, (f32 *)(p));
@@ -25333,7 +25329,7 @@ s32 fn_801B4C0C(s32 object, void *arg1) {
         p += 0x10;
     } while (i < 0xF);
     Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
-    p = arg0 + 0x188;
+    p = (s8 *)arg0 + 0x188;
     i = 0;
     do {
         fn_801CDA38(arg0, (f32 *)(p));
@@ -25354,7 +25350,7 @@ s32 fn_801B4C0C(s32 object, void *arg1) {
     M2C_FIELD(arg0, f32 *, 0x324) = fn_801CD9C0(arg0);
     M2C_FIELD(arg0, s32 *, 0x328) = fn_801CD99C(arg0);
     Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
-    p = arg0;
+    p = (s8 *)arg0;
     i = 0;
     do {
         M2C_FIELD(p, f32 *, 0x32C) = fn_801CD9C0(arg0);
@@ -25381,7 +25377,7 @@ s32 fn_801B4C0C(s32 object, void *arg1) {
     M2C_FIELD(arg0, s16 *, 0x27A) = fn_801CD99C(arg0);
     M2C_FIELD(arg0, s16 *, 0x27C) = fn_801CD99C(arg0);
     Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
-    p = arg0 + 0x554;
+    p = (s8 *)arg0 + 0x554;
     i = 0;
     do {
         Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
@@ -25391,7 +25387,7 @@ s32 fn_801B4C0C(s32 object, void *arg1) {
         p += 8;
     } while (i < 0x17);
     Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
-    p = arg0 + 0x6D4;
+    p = (s8 *)arg0 + 0x6D4;
     i = 0;
     do {
         M2C_FIELD(p, s32 *, 0x0) = fn_801CD99C(arg0);
@@ -25400,7 +25396,7 @@ s32 fn_801B4C0C(s32 object, void *arg1) {
         p += 8;
     } while (i < 6);
     Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
-    p = arg0 + 0x704;
+    p = (s8 *)arg0 + 0x704;
     i = 0;
     do {
         M2C_FIELD(p, s32 *, 0x0) = fn_801CD99C(arg0);
@@ -25409,7 +25405,7 @@ s32 fn_801B4C0C(s32 object, void *arg1) {
         p += 8;
     } while (i < 6);
     Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
-    p = arg0 + 0x3B0;
+    p = (s8 *)arg0 + 0x3B0;
     i = 0;
     do {
         Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
@@ -25420,7 +25416,7 @@ s32 fn_801B4C0C(s32 object, void *arg1) {
         p += 0xC;
     } while (i < 0x23);
     Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
-    p = arg0 + 0x60C;
+    p = (s8 *)arg0 + 0x60C;
     i = 0;
     do {
         Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
@@ -25437,7 +25433,7 @@ s32 fn_801B4C0C(s32 object, void *arg1) {
     Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
     fn_801CDA38(arg0, (f32 *)(arg0 + 0x774));
     Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
-    p = arg0;
+    p = (s8 *)arg0;
     i = 0;
     do {
         M2C_FIELD(p, f32 *, 0x7AC) = fn_801CD9C0(arg0);
