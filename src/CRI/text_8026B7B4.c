@@ -5241,23 +5241,29 @@ static s16 s_coefScaled2[64];
 #pragma cplusplus off
 void fn_8026B7B4(void);
 #pragma cplusplus reset
+#pragma dont_inline off
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma push
 void fn_8026B7B4(void) {
  s32 fn_8026C168(void);
  void fn_8026B944(void);
+ s32 i,j;
  f64 row,product;
- s32 i,j,k;
  s_coefHandle=fn_8026C168();
- for(i=0,k=0;i<8;i++,k+=8) {
+ for(i=0;i<8;i++) {
   row=lbl_803D1648[i];
   for(j=0;j<8;j++) {
    product=row*lbl_803D1648[j];
-   s_coefProducts[k+j]=product;
-   s_coefScaled1[k+j]=CriFloorPlain8026B944(131072.0*product+0.5);
-   s_coefScaled2[k+j]=CriFloorPlain8026B944(2097152.0*product+0.5);
+   s_coefProducts[i*8+j]=product;
+   s_coefScaled1[i*8+j]=CriFloorPlain8026B944(131072.0*product+0.5);
+   s_coefScaled2[i*8+j]=CriFloorPlain8026B944(2097152.0*product+0.5);
   }
  }
  fn_8026B944();
 }
+#pragma pop
+#pragma opt_lifetimes reset
 #pragma opt_lifetimes reset
 #pragma dont_inline reset
 #pragma cplusplus off
