@@ -1,17 +1,6 @@
 /* Functions from 0x802813A4 to 0x80289220, a part of text_8026E0E8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#pragma push
-#pragma dont_inline off
-#pragma opt_common_subs on
-static inline s32 CriMean817A0(void *state) {
-    s32 i, sum = 0;
-    for (i = 0; i < M2C_FIELD(state, s32 *, 0x10); ++i)
-        sum += M2C_FIELD(state, s32 *, 0x18 + i * 4);
-    return sum / M2C_FIELD(state, s32 *, 0x10);
-}
-#pragma pop
-
 
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
 typedef struct CriMode56080 { s32 value; } CriMode56080;
