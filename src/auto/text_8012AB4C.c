@@ -14557,6 +14557,14 @@ extern "C" void *fn_8013C36C(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 #pragma dont_inline on
 #pragma cplusplus on
+#pragma push
+#pragma always_inline on
+static inline void Copy16_8013C420(void *dst, const void *src) {
+    u32 *d = (u32 *)dst;
+    const u32 *s = (const u32 *)src;
+    d[0] = s[0]; d[1] = s[1]; d[2] = s[2]; d[3] = s[3];
+}
+#pragma pop
 extern "C" void fn_8013C420(void *arg0) {
 #pragma cplusplus reset
 u32 fn_801B2D10(void*,s32);
@@ -18087,8 +18095,7 @@ extern "C" s32 fn_80143794(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     s16 sx, sy, px, py;
     s16 cx1, cx2, cy1, cy2;
     s16 count;
-    Vec4 *posA, *posB;
-    void *obj;
+    void *posA, *posB, *obj;
     s32 swap, rx, ry;
     s16 prevX, prevY;
     s16 i, ady;
@@ -18096,7 +18103,6 @@ extern "C" s32 fn_80143794(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     u32 flags;
     s32 kind;
     s16 tx1, tx2, ty1, ty2;
-    s32 pointerSwap;
 
     if (M2C_FIELD(arg1, s8 *, 0x84) == 2) {
         flags = M2C_FIELD(arg1, u32 *, 0x78);
@@ -18105,8 +18111,8 @@ extern "C" s32 fn_80143794(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
     if (M2C_FIELD(arg1, s32 *, 0x40) == 1) {
     height = M2C_FIELD(arg1, f32 *, 0x20);
-    posA = (Vec4 *)arg1 + 1;
-    posB = (Vec4 *)arg1;
+    posA = (u8 *)arg1 + 0x10;
+    posB = arg1;
     fn_801428B4((void *)arg0, &x1, &y1, arg1);
     fn_801428B4((void *)arg0, &x2, &y2, posA);
 
@@ -18120,7 +18126,7 @@ extern "C" s32 fn_80143794(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
         if (y1 > y2) swap = 1;
     }
     if (swap) {
-        pointerSwap = *(s32 *)&posB ^ *(s32 *)&posA;
+        s32 pointerSwap = *(s32 *)&posB ^ *(s32 *)&posA;
         *(s32 *)&posA ^= pointerSwap;
         *(s32 *)&posB = pointerSwap ^ *(s32 *)&posA;
         x2 ^= (x1 ^= x2); x1 = x2 ^ x1;
@@ -20707,7 +20713,7 @@ id=start+secondCount*2+1;end=(e[3]+e[5]*2)+(e[7]+1);k=e[6];
 for(;id<end;id++){fn_80164F2C(root,M2C_FIELD(self,void***,0x60)[id],ResolveNode48220(root,k));k+=0x1000000;}
 ids[0]=SwapId48220(0x43524144);ids[1]=SwapId48220(0x43524142);ids[2]=SwapId48220(0x43524145);ids[3]=SwapId48220(0x43524143);
 count=(e[3]+e[5]*2)+(e[7]+e[8])+1;
-for(j=0;end<count;end++,j++){if((u32)j>=4)break;fn_80164F2C(root,M2C_FIELD(self,void***,0x60)[end],ResolveNode48220(root,ids[j]));}
+for(j=0;end<count;j++,end++){if((u32)j>=4)break;fn_80164F2C(root,M2C_FIELD(self,void***,0x60)[end],ResolveNode48220(root,ids[j]));}
 }
 switch(M2C_FIELD(self,s32*,0x48)){
 case 1:M2C_FIELD(self,s32*,0x4c)=1;M2C_FIELD(self,f32*,0x54)=lbl_80572EF0;break;
