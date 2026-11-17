@@ -200,7 +200,7 @@ void fn_80214890(s32 arg0, s32 arg1) {
 #pragma opt_lifetimes off
 #pragma push
 #pragma scheduling on
-#pragma scheduling 750
+#pragma scheduling 604
 void fn_802148B4(u8 **arg0, void (*arg1)(s32)) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
@@ -289,19 +289,17 @@ static inline void ExiUnlock80214A08(s32 level) {
 s32 fn_80214A08(s32 arg0, s32 arg1) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
-    s32 fn_8021516C(u32, s32 *, s32);
+    M2C_UNK fn_8021516C(u32, s32 *, s32);
     extern u8 lbl_80570050;
     extern u32 lbl_80570054;
     extern s32 lbl_80570058;
-    u32 level;
-    s32 restore;
+    s32 level;
 
     level = OSDisableInterrupts();
     fn_8021516C(((((-((lbl_80570054 >> 0x10) & 1)) & 0x800) + 0xD11000) << 6) & 0x3FFFFF00, (s32 *)arg0, (arg1 + 3) & ~3);
-    restore = level;
     lbl_80570058 = 0;
     lbl_80570050 = 0;
-    OSRestoreInterrupts(restore);
+    OSRestoreInterrupts(level);
     return 0;
 }
 #pragma pop
@@ -327,6 +325,7 @@ s32 fn_80214A88(s32 arg0, s32 arg1) {
     u32 addr;
     s32 level;
     u8 cnt;
+    s32 bit;
 
     level = OSDisableInterrupts();
     do {
@@ -335,9 +334,10 @@ s32 fn_80214A88(s32 arg0, s32 arg1) {
     size = (arg1 + 3) & ~3;
     cnt = lbl_8056F588;
     cnt++;
+    bit = cnt & 1;
     lbl_8056F588 = cnt;
-    addr = ((((-((s32)(cnt & 1)) & 0x800) + 0xD10000) << 6) & 0x3FFFFF00) | 0x80000000;
-    while ((fn_8021524C)(addr, (s32 *) arg0, size) == 0) {
+    addr = ((((-bit & 0x800) + 0xD10000) << 6) & 0x3FFFFF00) | 0x80000000;
+    while (fn_8021524C(addr, (s32 *) arg0, size) == 0) {
     }
     do {
         fn_80214F44(0x34000000, &sp9, 1);
