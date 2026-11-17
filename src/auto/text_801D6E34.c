@@ -1,14 +1,6 @@
 /* Functions from 0x801D6E34 to 0x801D9B80, found by decomp-toolkit. */
 #include "common.h"
 typedef const f32 F32_80573BE0;
-typedef struct {
-    f32 speeds[7];
-    s32 openA[3];
-    s32 moveA[3];
-    s32 moveB[3];
-    s32 closeA[3];
-    s32 closeB[3];
-} Table803C5170;
 static inline s32 GetEntry_801D77C4(s32 obj, s32 off, s32 i) { return M2C_FIELD(obj, s32 **, off)[i]; }
 extern void *fn_803ACD98(void **, char *, s32, s32);
 extern void *fn_803ACF1C(void **, void *, char *, s32);
