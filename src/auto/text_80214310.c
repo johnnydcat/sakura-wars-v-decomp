@@ -198,7 +198,7 @@ void fn_80214890(s32 arg0, s32 arg1) {
 #pragma scheduling on
 #pragma scheduling 750
 #pragma opt_lifetimes off
-#pragma scheduling off
+#pragma scheduling 601
 void fn_802148B4(u8 **arg0, void (*arg1)(s32)) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
