@@ -5044,7 +5044,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        M2C_FIELD(e, u32 *, 0x50) = 1;
+        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
     }
 }
 #pragma cplusplus reset
@@ -5059,7 +5059,7 @@ void fn_8023FF6C(void *arg0);
 #pragma cplusplus reset
 #pragma cplusplus off
 #pragma push
-#pragma scheduling 750
+#pragma scheduling 604
 void fn_8023FF6C(void *arg0) {
     s32 a, b, c, d;
     s32 cnt;
@@ -8910,26 +8910,25 @@ static inline void ClearHookCounts80245CF0(s32 *counts) {
 #pragma peephole 16
 void fn_80245CF0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    struct { HookState *p; } st;
+    HookState *state = &lbl_80460E38;
     struct { s32 *p; } counts;
 
-    st.p = &lbl_80460E38;
-    if (st.p->unk0 == 0) {
-        memset(st.p->running, 0, 0x20);
-        memset(&st.p->callbacks[0], 0, 8);
-        memset(&st.p->callbacks[1], 0, 8);
-        memset(&st.p->extra[0], 0, 8);
-        memset(&st.p->extra[1], 0, 8);
-        counts.p = st.p->counts;
+    if (state->unk0 == 0) {
+        memset(state->running, 0, 0x20);
+        memset(&state->callbacks[0], 0, 8);
+        memset(&state->callbacks[1], 0, 8);
+        memset(&state->extra[0], 0, 8);
+        memset(&state->extra[1], 0, 8);
+        counts.p = state->counts;
         counts.p[0] = 0;
         counts.p[1] = 0;
         counts.p[2] = 0;
         counts.p[3] = 0;
         counts.p[4] = 0;
         counts.p[5] = 0;
-        st.p->unk3F8 = 0;
+        state->unk3F8 = 0;
     }
-    st.p->unk0++;
+    state->unk0++;
 }
 #pragma pop
 
@@ -8953,23 +8952,22 @@ void fn_80245DA8(void);
 #pragma scheduling 7400
 void fn_80245DA8(void) {
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
- HookState *state;
+ register HookState *state;
  struct { s32 *p; } counts;
- s32 n;
  state=&lbl_80460E38;
- n=state->unk0;
- state->unk0=n-1;
- if(state->unk0!=0) return;
- memset(state->running,0,0x20);
- memset(&state->callbacks[0],0,8);
- memset(&state->callbacks[1],0,8);
- memset(&state->extra[0],0,8);
- memset(&state->extra[1],0,8);
- counts.p=(s32 *)((u8 *)state+0x3C8);
- counts.p[0]=0; counts.p[1]=0; counts.p[2]=0;
- counts.p[3]=0; counts.p[4]=0; counts.p[5]=0;
- state->unk3F8=0;
- memset(&state->report,0,8);
+ state->unk0--;
+ if(state->unk0==0) {
+  memset(state->running,0,0x20);
+  memset(&state->callbacks[0],0,8);
+  memset(&state->callbacks[1],0,8);
+  memset(&state->extra[0],0,8);
+  memset(&state->extra[1],0,8);
+  counts.p=(s32 *)((u8 *)state+0x3C8);
+  counts.p[0]=0; counts.p[1]=0; counts.p[2]=0;
+  counts.p[3]=0; counts.p[4]=0; counts.p[5]=0;
+  state->unk3F8=0;
+  memset(&state->report,0,8);
+ }
 }
 #pragma pop
 #pragma pop
