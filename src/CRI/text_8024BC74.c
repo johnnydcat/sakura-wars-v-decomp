@@ -9569,7 +9569,7 @@ struct { s32 n; } index;
 w=&lbl_80471DA8;
 perm=lbl_803D1258;
 for(index.n=0;index.n<64;index.n++) tbl[index.n]=index.n;
-work=(u8*)&lbl_80471DA8;
+work=lbl_80471DA8.arr;
 t1=(const s8*)(perm+0x20);
 t2=(const s8*)(perm+0x60);
 off=0;
@@ -9583,9 +9583,9 @@ dst[0x1124]=tbl[t1[4]]; work[tbl[off+4]]=t2[4];
 dst[0x1125]=tbl[t1[5]]; work[tbl[off+5]]=t2[5];
 dst[0x1126]=tbl[t1[6]]; work[tbl[off+6]]=t2[6];
 dst[0x1127]=tbl[t1[7]]; work[tbl[off+7]]=t2[7];
-off+=8;
-t1+=8;
 t2+=8;
+t1+=8;
+off+=8;
 }
 w->a.p=(u8*)arg0+0x1120;
 w->b.p=w->arr;
@@ -9835,12 +9835,12 @@ static inline void InitEntryTable56028(void *arg0, s32 *p, s32 mode) {
     CriEntries56080 entries;
     s32 buffer;
 
-    entries.p = p;
-    buffer = (s32)((u8 *)arg0 + 0x380);
     if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) {
         mode = -1;
     }
     M2C_FIELD(arg0, s32 *, 0xAD4) = mode;
+    entries.p = p;
+    buffer = (s32)((u8 *)arg0 + 0x380);
     entries.p[0] = buffer;
     entries.p[2] = buffer;
     entries.p[4] = buffer;
