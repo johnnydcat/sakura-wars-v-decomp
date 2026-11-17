@@ -5515,15 +5515,15 @@ l = am + 1; l += bm; \
 h <<= 24; m = (m << 16) & 0xFF0000; m |= h; h = ah + 1; h += bh; h = (h >> 1) + dc[k * 4 + 2]; l = (l >> 1) + dc[k * 4 + 3]; h = clip[h]; l = clip[l]; h = (h << 8) & 0xFF00; h |= m; \
 l |= h; dst[k] = l;
 
+    dc = M2C_FIELD(arg0, s16 **, 0x4);
+    src0 = M2C_FIELD(arg0, u32 **, 0x8);
+    src1 = M2C_FIELD(arg0, u32 **, 0xC);
+    clip = M2C_FIELD(arg0, u8 **, 0x0);
     blk = (u32 *)((u8 *)arg1 + 4);
     for (n = 0; n < 6; n++, arg2 <<= 1) {
         dst = (u32 *)blk[0];
         pitch = blk[1];
         blk += 2;
-        clip = M2C_FIELD(arg0, u8 **, 0x0);
-        dc = M2C_FIELD(arg0, s16 **, 0x4);
-        src0 = M2C_FIELD(arg0, u32 **, 0x8);
-        src1 = M2C_FIELD(arg0, u32 **, 0xC);
         if (((u32)dst & 0x1F) == 0) {
             if (arg2 >= 0) {
                 dc += 0x40;
@@ -5999,15 +5999,15 @@ out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(a1,b1);
 out[16]=AvgPel8025A8D0(a2,b2); out[17]=AvgPel8025A8D0(a3,b3);
 a+=stride; b+=stride; out+=2; if(i==7) out+=16;
 } break; }
-case 3: { u32 a0,b0,a1,b1,a2,b2,a3,b3,a4,b4; a-=3; b-=3; for(loop.row=0;loop.row<16;loop.row++) {
+case 3: { u32 a0,b0,a1,b1,a2,b2,a3,b3,a4; a-=3; b-=3; for(loop.row=0;loop.row<16;loop.row++) {
 __dcbt(b,stride);
 a0=*(u32*)a; b0=*(u32*)b; a1=*(u32*)(a+4); b1=*(u32*)(b+4);
 a2=*(u32*)(a+8); b2=*(u32*)(b+8); a3=*(u32*)(a+12); b3=*(u32*)(b+12);
-a4=*(u32*)(a+16); b4=*(u32*)(b+16);
+a4=*(u32*)(a+16);
 x0=(a0<<24)|(a1>>8); y0=(b0<<24)|(b1>>8);
 x1=(a1<<24)|(a2>>8); y1=(b1<<24)|(b2>>8);
 x2=(a2<<24)|(a3>>8); y2=(b2<<24)|(b3>>8);
-y3=(b3<<24)|(b4>>8);
+y3=(b3<<24)|(*(u32*)(b+16)>>8);
 out[0]=AvgPel8025A8D0(x0,y0); out[1]=AvgPel8025A8D0(x1,y1);
 out[16]=AvgPel8025A8D0(x2,y2);
 out[17]=AvgPel8025A8D0((a3<<24)|(a4>>8),y3);
