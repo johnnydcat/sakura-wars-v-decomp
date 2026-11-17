@@ -8,20 +8,6 @@ extern u8 lbl_8046E740[];
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
 typedef struct CriMode56080 { s32 value; } CriMode56080;
 
-static inline void CriInitEntries56080(void *arg0, s32 mode) {
-    CriEntries56080 entries;
-    s32 height;
-    s32 width;
-
-    entries.p = (s32 *)((u8 *)arg0 + 0xAA4);
-    height = M2C_FIELD(arg0, s16 *, 0xC0E);
-    width = M2C_FIELD(arg0, s16 *, 0xC0C);
-    M2C_FIELD(arg0, s32 *, 0xAA0) = mode;
-    entries.p[1] = width;
-    entries.p[3] = width;
-    entries.p[5] = height; entries.p[7] = height; entries.p[9] = height; entries.p[11] = height;
-}
-
 typedef struct Ro801CFC88Sub { f32 v[0xC9]; } Ro801CFC88Sub;
 typedef struct Ro801CFC88 { Ro801CFC88Sub sub; } Ro801CFC88;
 
