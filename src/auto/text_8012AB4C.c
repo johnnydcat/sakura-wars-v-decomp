@@ -15918,6 +15918,7 @@ static inline s32 UnitSlotValue2_8013E914(void *obj) {
 }
 #pragma push
 #pragma dont_inline off
+#pragma scheduling 750
 extern "C" void fn_8013E914(void *arg0) {
     extern void *lbl_8056FF68;
     extern s32 lbl_8056FF88;
@@ -16053,7 +16054,7 @@ extern "C" void fn_8013E914(void *arg0) {
                         AddPos8013E914(p, -t.x, -t.y, 0.0f);
                     }
                 } else {
-                    AddPos8013E914(p, 0.0f, t.y, t.z);
+                    { f32 dx=0.0f, dy=t.y, dz=t.z; AddPos8013E914(p,dx,dy,dz); }
                     if (fn_8013F3E0(arg0, p) != 0 && d >= 136000.0f) {
                         AddPos8013E914(p, 0.0f, -t.y, -t.z);
                     }
@@ -16091,27 +16092,27 @@ extern "C" void fn_8013E914(void *arg0) {
         break;
     case 2:
         for (i = 0; i < n; i++) {
-            e2 = (ActorPos8013E914 *)base.value[i];
-            if (IsTypeCategory(M2C_FIELD(e2, s32 *, 0x94), 4)) continue;
-            if (IsTypeCategory(M2C_FIELD(e2, s32 *, 0x94), 5)) continue;
-            if (M2C_FIELD(e2, s32 *, 0x94) == M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s32 *, 0x94)) continue;
-            if (M2C_FIELD(e2, s32 *, 0x94) == 0x44C) continue;
-            if (fn_8013F544(arg0, e2) != 0) continue;
-            v18.v[0] = M2C_FIELD(e2, f32 *, 0xBC);
-            v18.v[1] = M2C_FIELD(e2, f32 *, 0xC0);
-            v18.v[2] = M2C_FIELD(e2, f32 *, 0xC4);
-            v18.v[3] = M2C_FIELD(e2, f32 *, 0xC8);
+            obj = (ActorPos8013E914 *)base.value[i];
+            if (IsTypeCategory(M2C_FIELD(obj, s32 *, 0x94), 4)) continue;
+            if (IsTypeCategory(M2C_FIELD(obj, s32 *, 0x94), 5)) continue;
+            if (M2C_FIELD(obj, s32 *, 0x94) == M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s32 *, 0x94)) continue;
+            if (M2C_FIELD(obj, s32 *, 0x94) == 0x44C) continue;
+            if (fn_8013F544(arg0, obj) != 0) continue;
+            v18.v[0] = M2C_FIELD(obj, f32 *, 0xBC);
+            v18.v[1] = M2C_FIELD(obj, f32 *, 0xC0);
+            v18.v[2] = M2C_FIELD(obj, f32 *, 0xC4);
+            v18.v[3] = M2C_FIELD(obj, f32 *, 0xC8);
             if (v18.v[0] * v18.v[0] + v18.v[2] * v18.v[2] < 136000.0f) {
                 v18.v[1] = 0.0f;
                 fn_803A1100(&v8, &v18);
                 fn_803A12B0(&v8, &v8, -120.0f);
                 fn_803A11D0(v18.v, v18.v, (s32)&v8);
                 v18.v[1] = -300.0f;
-                SetPosV8013E914(e2, v18.v);
-                fn_801CBE8C((s32)e2);
+                SetPosV8013E914(obj, v18.v);
+                fn_801CBE8C((s32)obj);
             } else {
-                fn_801CAD48(e2, &v18, 0, 0, 0);
-                SetPosV8013E914(e2, v18.v);
+                fn_801CAD48(obj, &v18, 0, 0, 0);
+                SetPosV8013E914(obj, v18.v);
             }
         }
         ActorVt_v18(M2C_FIELD(arg0, void **, 0x2C), 0xC);
@@ -17143,10 +17144,11 @@ M2C_UNK fn_80140C68(void *arg0, s32 arg1, s32 arg2, void * __restrict arg3, Cmd4
     M2C_UNK fn_801A3494();
     void **table;
     const u32 *slot;
+void *owner=arg0;
     u32 index;
     void *entry;
     void *obj;
-#define CALL(f) ((void (*)(void *, s32, s32, Cmd40C68 *)) (f))(arg0, arg1, arg2, arg4); break
+#define CALL(f) ((void (*)(void *, s32, s32, Cmd40C68 *)) (f))(owner, arg1, arg2, arg4); break
 
     table = M2C_FIELD(arg3, void ***, 0x38);
     slot = &arg4->ids[arg5];
@@ -17693,8 +17695,7 @@ M2C_UNK fn_8000ED4C(char *,...);
 f32 a,b,c,d,e;
 u32 f;
 s16 g,h,j,k;
-u32 x,y,off;
-s32 offset;
+u32 x,y,off,offset;
 u8 *src;
 s32 total;
 u8 *hdr,*data;
@@ -18119,7 +18120,9 @@ extern "C" s32 fn_80143794(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
         if (y1 > y2) swap = 1;
     }
     if (swap) {
-        *(s32 *)&posB ^= *(s32 *)&posA ^= *(s32 *)&posB ^= *(s32 *)&posA;
+        flags = *(s32 *)&posB ^ *(s32 *)&posA;
+        *(s32 *)&posA ^= flags;
+        *(s32 *)&posB = flags ^ *(s32 *)&posA;
         x2 ^= (x1 ^= x2); x1 = x2 ^ x1;
         y2 ^= (y1 ^= y2); y1 = y2 ^ y1;
     }
