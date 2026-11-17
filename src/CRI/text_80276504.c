@@ -6689,7 +6689,7 @@ static inline void SetPlanes_80277C5C(void *out, s32 *cur, s32 w, s32 h) {
 #pragma cplusplus off
 s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset
-#pragma scheduling 750
+#pragma scheduling 7400
 s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     typedef struct {
         u8 p0[0x40]; s32 mode; u8 p1[0x2068 - 0x44]; void *out;
@@ -6718,7 +6718,7 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     H = (rawH + 15) / 16 * 16;
     arg2=FrameSizeRaw_80277C5C(rawW,rawH);
     count = self->count;
-    arg3 = (s32)self->out;
+    out = self->out;
     width=*(struct DimValue*)&W; height=*(struct DimValue*)&H;
     if (arg2 * 2 > sizeA * 2) {
         return fn_80272BE8((s32)self, 0xFF000F17);
@@ -6744,7 +6744,7 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
         }
     }
 
-    SetPlanes_80277C5C((void *)arg3, self->cur, width.v, height.v);
+    SetPlanes_80277C5C(out, self->cur, width.v, height.v);
     if (self->mode == 3) {
         m = 14;
         if (n < 14) {
