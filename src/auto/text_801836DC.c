@@ -11357,18 +11357,18 @@ M2C_UNK fn_8019A248(s32 arg0, s32 arg1) {
     void *fn_8019F090(void *);
     extern M2C_UNK lbl_80405DD8[6];
     extern struct UpdateObj *lbl_8056FF60;
+    void *vt;
     void *var_r3;
     void *temp_r0;
-    s32 zero;
 
-    zero = 0;
     fn_8019F090((void *) arg0);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = lbl_80405DD8;
+    vt = lbl_80405DD8;
+    M2C_FIELD(arg0, void **, 0) = vt;
     M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 8) = zero;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
     if (arg1 == 0) {
         M2C_FIELD(arg0, void **, 0xC) = NULL;
-        M2C_FIELD(arg0, s32 *, 0x10) = zero;
+        M2C_FIELD(arg0, s32 *, 0x10) = 0;
         lbl_8056FF60 = (struct UpdateObj *) arg0;
     } else {
         var_r3 = M2C_FIELD(arg1, void **, 8);
@@ -11382,7 +11382,7 @@ M2C_UNK fn_8019A248(s32 arg0, s32 arg1) {
             M2C_FIELD(arg0, void **, 0xC) = var_r3;
             M2C_FIELD(var_r3, s32 *, 0x10) = arg0;
         }
-        M2C_FIELD(arg0, s32 *, 0x10) = zero;
+        M2C_FIELD(arg0, s32 *, 0x10) = 0;
     }
     return arg0;
 }
@@ -19076,6 +19076,7 @@ s32 checkPartner=arg3;
 s32 paired=arg1;
 void *actor=arg0;
 s32 index,y;
+u8 *lookup;
 void *left,*right,*stats,*table,*obj,*result;
 s32 count,adjust;
 s16 value,rem,step;
@@ -19119,8 +19120,8 @@ if(M2C_FIELD(actor,s16*,0x74)<M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x50),s16*
 x=((s32 (*)(s32))fn_801A21C8)(id);
 stats=M2C_FIELD(lbl_8056FFBC,void**,0x50);
 if(x<M2C_FIELD(stats,s32*,0x34)) return 0;
-arg0=(u8*)stats+0x998;
-if(!arg0) return 0;
+lookup=(u8*)stats+0x998;
+if(!lookup) return 0;
 index=id*16;
 fn_800A6B68(&a,1,index+7);
 if(a.type==0) x=a.value.i;
@@ -19132,7 +19133,7 @@ if(b.type==0) y=b.value.i;
 else if(b.type==1) y=(s32)b.value.f;
 else y=0;
 if((u8*)&b+4) { obj=b.obj; if(obj && --M2C_FIELD(obj,s32*,8)==0) fn_8037D0E8(obj,0); }
-if(M2C_FIELD(arg0,s32*,4)*x+M2C_FIELD(arg0,s32*,8)*y<M2C_FIELD(arg0,s32*,0)) return 0;
+if(M2C_FIELD(lookup,s32*,4)*x+M2C_FIELD(lookup,s32*,8)*y<M2C_FIELD(lookup,s32*,0)) return 0;
 if(paired) {
 if(checkPartner) {
 step=M2C_FIELD(actor,s16*,0x7E);
@@ -20466,7 +20467,6 @@ void fn_801AB468(void *arg0) {
 #pragma global_optimizer off
 #pragma opt_propagation off
 #pragma auto_inline off
-#pragma scheduling 750
 void fn_801AB478(s32 self){
  void *arg0=(void*)self;
  void fn_801AC5E4(void*);void fn_801ABF18(void*,void*);s32 fn_801AC0AC(void*,void*);
@@ -21201,13 +21201,11 @@ void *fn_801AC8C0(void *arg0, void *arg1, void *arg2, u32 arg3, void *arg4) {
     void fn_801CBE8C(void *);
     s32 flagsB, flagsA;
     void *src;
-    u8 *base;
 
     fn_801A3E10(arg0, (s32)arg1, (s32)arg2, arg3, arg4);
-    base = lbl_80406808;
-    M2C_FIELD(arg0,void**,0x10)=base;
+    M2C_FIELD(arg0,void**,0x10)=lbl_80406808;
     src=M2C_FIELD(arg0,void**,0x240);
-    M2C_FIELD(arg0,void**,0x34)=base+0x38;
+    M2C_FIELD(arg0,void**,0x34)=lbl_80406808+0x38;
     M2C_FIELD(arg0,s32*,0x4CC)=0;
     flagsA=M2C_FIELD(arg0,s32*,0xA4)|0x02000000;
     M2C_FIELD(arg0,f32*,0x4D0)=lbl_80573600;
@@ -33272,15 +33270,15 @@ s32 fn_803767F0(void*,void*);
 ReqB value;
 void **list2;
 u32 count2;
-union {void **p; u32 address;} actors;
 struct {void *p;} settings;
 u32 count1;
+union {void **p; u32 address;} actors;
 f32 distance, chance;
 void **walk;
 settings.p=M2C_FIELD(arg0,void**,0x23C);
 chance=M2C_FIELD(settings.p,f32*,0x34);
-count1=M2C_FIELD(lbl_8056FFBC,u32*,0x224);
 actors.address=(u32)lbl_8056FFBC+0x98;
+count1=M2C_FIELD(lbl_8056FFBC,u32*,0x224);
 list2=(void**)((u8*)lbl_8056FFBC+0x228);
 count2=M2C_FIELD(lbl_8056FFBC,u32*,0x3B4);
 distance=lbl_80573884;
