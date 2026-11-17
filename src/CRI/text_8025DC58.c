@@ -5401,7 +5401,7 @@ extern void *lbl_80473A00[8]; extern void *lbl_80473A20[8];
 s32 mode,tableoff,hx,hy,offx,offy,chromaY,ptr2,ptr3;
 struct {s32 value;} address;
 struct Coord {u32 value;} ycoord;
-u32 x;
+register u32 x;
 void *table;
 s32 stride0,stride1;
 s32 off1,off0;
@@ -6294,7 +6294,7 @@ typedef struct MpvBlkPrm {
 #define NI_STORE2(f) { s32 lq; lq = (f) * prm->qscale; quant = (lq * prm->qmat[prm->last]) >> 4; prm->coef[prm->last] = ((((quant - 1) | 1) * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last]) + 0x400) >> 11; }
 #define NI_STORE2N(f) { s32 lq; lq = (f) * prm->qscale; quant = (lq * prm->qmat[prm->last]) >> 4; prm->coef[prm->last] = ((-((quant - 1) | 1)) * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last] + 0x400) >> 11; }
 /* non-intra: quant is materialised in its own register, the forced-odd level lives in val */
-#define NI_STORE3(f, neg) { s32 lq; lq = (f) * prm->qscale; quant = ((lq * prm->qmat[prm->last]) >> 4) - 1; quant |= 1; if (neg) prm->coef[prm->last] = ((-quant) * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last] + 0x400) >> 11; else prm->coef[prm->last] = (quant * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last] + 0x400) >> 11; }
+#define NI_STORE3(f, neg) { s32 lq; lq = (f) * prm->qscale; quant = lq * prm->qmat[prm->last]; tmp = quant >> 4; quant = tmp - 1; quant |= 1; if (neg) prm->coef[prm->last] = ((-quant) * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last] + 0x400) >> 11; else prm->coef[prm->last] = (quant * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last] + 0x400) >> 11; }
 #define NI_COEF_PRM() {                                                                                   scan += prm->run;                                                                                    prm->last = *++scan;                                                                                 NI_STORE_RL();                                                                                   }
 #define IN_COEF_PRM() {                                                                                   scan += prm->run;                                                                                    prm->last = *++scan;                                                                                 IN_STORE_RL();                                                                                   }
 #define IN_COEF_PRM_B() {                                                                                 \
