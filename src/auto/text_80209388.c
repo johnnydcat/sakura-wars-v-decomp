@@ -88,7 +88,7 @@ static inline const char *VariantStrAt80209388(void *self, s32 off) {
  extern u32 lbl_8056ED60[2];
  extern void *lbl_8056FC10;
  if (M2C_FIELD(self, s32 *, off + 0x10) != 2) return (const char *)lbl_8056ED60;
- if (M2C_FIELD(self, void **, off) != NULL) return M2C_FIELD(self, const char **, off) + 0xC;
+ if (M2C_FIELD(self, void **, off + 0x4) != NULL) return M2C_FIELD(self, const char **, off + 0x4) + 0xC;
  return (const char *)lbl_8056FC10;
 }
 
