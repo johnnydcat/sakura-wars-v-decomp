@@ -1294,22 +1294,6 @@ node=(NotifyNode*)node->next;
 cur->notify(begin,end);
 }
 }
-static inline void NotifyRangeNodesN(s32 begin, s32 end) {
-NotifyNode *node=(NotifyNode*)GetRangeList()->next;
-while(node!=(NotifyNode*)&GetRangeList()->next) {
-NotifyNode *cur=node;
-node=(NotifyNode*)node->next;
-cur->notify(begin,end);
-}
-}
-static inline void NotifyRangeNodesCmp(s32 begin, s32 end) {
-NotifyNode *node=(NotifyNode*)GetRangeList()->next;
-while((NotifyNode*)&GetRangeList()->next!=node) {
-NotifyNode *cur=node;
-node=(NotifyNode*)node->next;
-cur->notify(begin,end);
-}
-}
 static inline void NotifyRangeNodesRev(s32 begin, s32 end, NotifyNode *node) {
 while(node!=(NotifyNode*)&GetRangeList()->next) {
 NotifyNode *cur=node;
@@ -1374,8 +1358,10 @@ cur->notify(begin,end);
 extern "C" void fn_8029B560(void *arg0, s32 start, s32 size, s32 unused) {
 s32 begin=start;
 s32 end=begin+size;
+NotifyNode *node;
 RangeLock354 lock;
-NotifyRangeNodesN(begin,end);
+node=(NotifyNode*)GetRangeList()->next;
+NotifyRangeNodesFrom(node,begin,end);
 }
 #pragma opt_propagation reset
 #pragma opt_lifetimes reset
