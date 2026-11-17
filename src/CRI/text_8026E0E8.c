@@ -8305,8 +8305,6 @@ void fn_80273898(void *arg0, u8 *arg1, s32 arg2, s32 *arg3) {
 }
 
 #pragma push
-#pragma opt_register_coloring off
-#pragma optimization_level 3
 s32 fn_802739F4(arg0,arg1,arg2,arg3,arg4)
 void *arg0;
 s32 arg2;
