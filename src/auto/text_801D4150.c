@@ -653,7 +653,7 @@ void fn_801D6A14(Obj801D4150 *arg0, f32 arg1);
 #pragma dont_inline off
 #pragma opt_common_subs off
 #pragma opt_propagation off
-static inline void SetRanges5818(void *p, f32 d, f32 c, f32 b, f32 a) {
+static inline void SetRanges5818(void *p, f32 b, f32 a, f32 d, f32 c) {
  extern const f32 lbl_80573B28;
  f32 hi,lo,delta;
  a/=lbl_80573B28;b/=lbl_80573B28;c/=lbl_80573B28;d/=lbl_80573B28;
