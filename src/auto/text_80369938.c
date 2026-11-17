@@ -6,7 +6,6 @@ typedef void *Arg8037E640;
 typedef const s32 S32_80439B48;
 extern s32 lbl_805709D4;
 extern s32 lbl_805709D8;
-extern const f64 lbl_80575720 = 4503601774854144.0;
 
 
 #pragma push
