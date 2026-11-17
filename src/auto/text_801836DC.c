@@ -1037,16 +1037,6 @@ static inline void *GetUnk88Unk90(void) {
     return M2C_FIELD(GetUnk88(), void **, 0x90);
 }
 
-#pragma push
-#pragma inline all
-#pragma inline_max_size 1000
-static inline void PlayCountKind190D(void *mgr, s32 one) {
-    extern const f32 lbl_805733D8;
-    M2C_UNK fn_801A0C20(s32, s32, s32, s32, s32, f32);
-    fn_801A0C20(M2C_FIELD(mgr ? M2C_FIELD(mgr, void **, 0x9C) : NULL, s32 *, 0x48), one ? 0x1B : 0x1A, 0, 1, -1, lbl_805733D8);
-}
-#pragma pop
-
 static inline void *GetUnk9C(void) {
     extern void *lbl_8056FF88;
 
@@ -7468,9 +7458,9 @@ void fn_80190DF4(void *arg0) {
     mgr = lbl_8056FF88;
     fn_801AFCEC(mgr ? M2C_FIELD(mgr, void **, 0x88) : NULL);
     if (!(M2C_FIELD(arg0, u32 *, 0x48) & 0x11)) {
-        index = Actor_IsOne(M2C_FIELD(arg0, void **, 0x4C));
+        s32 kind; if (Actor_IsOne(M2C_FIELD(arg0, void **, 0x4C))) kind = 0x1B; else kind = 0x1A;
         mgr = lbl_8056FF88;
-        fn_801A0C20(M2C_FIELD(mgr ? M2C_FIELD(mgr, void **, 0x9C) : NULL, s32 *, 0x48), index ? 0x1B : 0x1A, 0, 1, -1, lbl_805733D8);
+        fn_801A0C20(M2C_FIELD(mgr ? M2C_FIELD(mgr, void **, 0x9C) : NULL, s32 *, 0x48), kind, 0, 1, -1, lbl_805733D8);
     }
 }
 
