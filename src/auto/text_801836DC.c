@@ -10489,7 +10489,7 @@ static inline s32 fn_80198684_GetParam(void *obj, s32 id) {
 #pragma opt_propagation reset
 #pragma opt_propagation reset
 #pragma opt_lifetimes on
-void fn_80198684(void *arg0, Arg80198684 arg1, void *arg2, s32 arg3) {
+void fn_80198684(void *arg0, void *arg1, void *arg2, s32 arg3) {
     s32 fn_8019F284(void *, s32);
     s32 fn_801B2D10(void *, s32);
     void *fn_801B3700(void *, void *, s32, s32);
@@ -10512,7 +10512,7 @@ void fn_80198684(void *arg0, Arg80198684 arg1, void *arg2, s32 arg3) {
     }
     id = M2C_FIELD(lbl_8056FF50, s32 *, 0x60) != 0 ? 0xD : 0xB;
     if (M2C_FIELD(temp, void **, 0x21C) == NULL) {
-        arg1 = 0;
+        arg1 = NULL;
     } else {
         index = fn_801B2D10(temp, id);
         table = M2C_FIELD(temp, void **, 0x21C);
@@ -10523,12 +10523,12 @@ void fn_80198684(void *arg0, Arg80198684 arg1, void *arg2, s32 arg3) {
         }
         if (entry != NULL) {
             if (M2C_FIELD(entry, u8 *, 9) == 0) {
-                arg1 = 0;
+                arg1 = NULL;
             } else {
-                arg1 = (Arg80198684) M2C_FIELD(entry, s32 *, 4);
+                arg1 = (void *) M2C_FIELD(entry, s32 *, 4);
             }
         } else {
-            arg1 = 0;
+            arg1 = NULL;
         }
     }
     child = M2C_FIELD(temp, void **, 0x1A8);
@@ -10544,11 +10544,11 @@ void fn_80198684(void *arg0, Arg80198684 arg1, void *arg2, s32 arg3) {
         ((ActorVt *) temp)->v44(2, 1, -1);
     }
     #pragma cplusplus reset
-    arg1 = (Arg80198684) fn_801B3700(temp, (void *) arg1, -1, 0);
-    if (arg1 == 0) {
+    arg1 = fn_801B3700(temp, arg1, -1, 0);
+    if (arg1 == NULL) {
         return;
     }
-    fn_801B3040((void *) arg1, M2C_FIELD(temp, s32 *, 0x90), arg3);
+    fn_801B3040(arg1, M2C_FIELD(temp, s32 *, 0x90), arg3);
     fn_8039E270((u8 *) arg1 + 0x114, (s32) sp8);
     M2C_FIELD(arg1, u32 *, 0xE8) |= 3;
 }
@@ -19314,7 +19314,6 @@ void *fn_801A8EBC(s32 selfArg) {
         u32 i;
         s32 elem94;
         void *e;
-        u32 kind;
         n.value = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
         list = (void **)((char *)lbl_8056FFBC + 0x228);
         if (isUnset(M2C_FIELD(self, s32 *, 0x94))) {
@@ -19333,7 +19332,7 @@ void *fn_801A8EBC(s32 selfArg) {
             for (i = 0; i < n.value; list++, i++) {
                 e = *list;
                 elem94 = M2C_FIELD(e, s32 *, 0x94);
-                if ((u32)(elem94 - 3000) <= 4 && (M2C_FIELD(e, u32 *, 0xA4) & 0x01000000)
+                if (elem94 >= 3000 && elem94 <= 3004 && (M2C_FIELD(e, u32 *, 0xA4) & 0x01000000)
                     && group == M2C_FIELD(e, u32 *, 0x454)) {
                     found = e;
                     break;
@@ -21781,6 +21780,7 @@ extern "C" void fn_801AD3F0(void *arg0, s32 arg1) {
         break;
     }
 }
+#pragma opt_lifetimes reset
 #pragma opt_common_subs reset
 
 #pragma cplusplus on
