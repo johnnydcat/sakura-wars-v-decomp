@@ -9559,9 +9559,7 @@ s32 fn_80255568(void) {
 typedef struct Work80255570 { u8 arr[0x40]; struct { u8 pad[8]; u8 *p; } a; struct { u8 pad[8]; u8 *p; } b; } Work80255570;
 #pragma opt_common_subs on
 void fn_80255570(s32 arg0) {
-extern u8 lbl_80471DA8[0x40];
-extern s32 *lbl_80471DE8[];
-extern s32 *lbl_80471DF4[];
+extern Work80255570 lbl_80471DA8;
 extern const u8 lbl_803D1258[];
 #pragma push
 #pragma sdata_threshold 0
@@ -9571,15 +9569,17 @@ M2C_UNK memcpy(void*,const void*,u32);
 void fn_802864A0(s32*,s32*,u32);
 void fn_802609AC(s32,s32,s32,s32,s32,s32,s32,s32);
 s8 tbl[64];
+Work80255570 *w;
 const u8 *perm;
 u8 *work;
 const s8 *t1;
 const s8 *t2;
 s32 off;
 struct { s32 n; } index;
+w=&lbl_80471DA8;
 perm=lbl_803D1258;
-work=lbl_80471DA8;
 for(index.n=0;index.n<64;index.n++) tbl[index.n]=index.n;
+work=lbl_80471DA8.arr;
 t1=(const s8*)(perm+0x20);
 t2=(const s8*)(perm+0x60);
 off=0;
@@ -9597,8 +9597,8 @@ off+=8;
 t1+=8;
 t2+=8;
 }
-lbl_80471DE8[2]=(s32*)((u8*)arg0+0x1120);
-lbl_80471DF4[2]=(s32*)lbl_80471DA8;
+w->a.p=(u8*)arg0+0x1120;
+w->b.p=w->arr;
 fn_802864A0((s32*)((u8*)arg0+0x1100),(s32*)perm,8);
 memcpy((u8*)arg0+0x11E0,perm+0xA0,0x20);
 M2C_FIELD(arg0,s32*,0x1200)=lbl_804739F8-0x10;
