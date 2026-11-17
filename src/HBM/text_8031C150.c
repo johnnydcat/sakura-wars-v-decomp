@@ -1365,15 +1365,6 @@ struct VHBM1C150G {
     virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
     virtual void s12(); virtual void *s15(void *, s32);
 };
-struct VHBM1C150K {
-    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
-    virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
-    virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
-    virtual void s12(); virtual void s13(); virtual void s14();
-    virtual void *s15(void *, s32); virtual void *s16(void *, s32);
-};
-extern "C" { static inline void *CallBinder15(void *p, void *a, s32 b) { return ((VHBM1C150K *) p)->s15(a, b); } }
-extern "C" { static inline void *CallBinder16(void *p, void *a, s32 b) { return ((VHBM1C150K *) p)->s16(a, b); } }
 struct VHBM1C150H { virtual void s0(); virtual void *s3(); };
 struct VHBM1C150I { virtual void s0(); virtual void s3(void *); };
 struct VHBM1C150J {
