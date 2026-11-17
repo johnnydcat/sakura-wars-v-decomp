@@ -15918,7 +15918,6 @@ static inline s32 UnitSlotValue2_8013E914(void *obj) {
 }
 #pragma push
 #pragma dont_inline off
-#pragma scheduling 750
 extern "C" void fn_8013E914(void *arg0) {
     extern void *lbl_8056FF68;
     extern s32 lbl_8056FF88;
@@ -18096,6 +18095,7 @@ extern "C" s32 fn_80143794(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     f32 height, scale;
     u32 flags;
     s32 kind;
+    s32 pointerSwap;
     s16 tx1, tx2, ty1, ty2;
 
     if (M2C_FIELD(arg1, s8 *, 0x84) == 2) {
@@ -18120,11 +18120,11 @@ extern "C" s32 fn_80143794(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
         if (y1 > y2) swap = 1;
     }
     if (swap) {
-        flags = *(s32 *)&posB ^ *(s32 *)&posA;
-        *(s32 *)&posA ^= flags;
-        *(s32 *)&posB = flags ^ *(s32 *)&posA;
+        pointerSwap = *(s32 *)&posB ^ *(s32 *)&posA;
+        *(s32 *)&posA ^= pointerSwap;
         x2 ^= (x1 ^= x2); x1 = x2 ^ x1;
         y2 ^= (y1 ^= y2); y1 = y2 ^ y1;
+        *(s32 *)&posB = pointerSwap ^ *(s32 *)&posA;
     }
 
     if (M2C_FIELD(arg0, s32 *, 0x7C) == 0) {
