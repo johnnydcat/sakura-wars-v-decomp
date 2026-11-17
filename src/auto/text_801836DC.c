@@ -19271,12 +19271,6 @@ s32 fn_801A8DE0(void *arg0, s32 arg1) {
 static inline s32 TypeNear801A8EBC(void *cand) {
  return (u32)(M2C_FIELD(cand, s32 *, 0x94) - 3000) <= 4;
 }
-static inline void *MatchNear801A8EBC(void *cand, u32 group) {
- if (!TypeNear801A8EBC(cand)) return NULL;
- if (!(M2C_FIELD(cand, u32 *, 0xA4) & 0x01000000)) return NULL;
- if (group != M2C_FIELD(cand, u32 *, 0x454)) return NULL;
- return cand;
-}
 #pragma pop
 
 void *fn_801A8EBC(s32 selfArg) {
