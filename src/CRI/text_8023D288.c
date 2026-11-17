@@ -1214,6 +1214,10 @@ typedef struct ReportHookBte {
     /* 0x00 */ void (*fn)(s32, void *);
     /* 0x04 */ s32 arg;
 } ReportHookBte;
+static inline void HookReportSet(ReportHookBte *r, void (*fn)(s32, void *), s32 v) {
+    r->fn = fn;
+    r->arg = v;
+}
 typedef struct HookState {
     /* 0x00 */ volatile s32 unk0;
     /* 0x04 */ volatile s32 depth;
@@ -8921,7 +8925,7 @@ void fn_80245CF0(void);
 #pragma peephole 16
 void fn_80245CF0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    HookState *const state = &lbl_80460E38;
+    HookState *state = &lbl_80460E38;
     struct { s32 *p; } counts;
 
     if (state->unk0 == 0) {
