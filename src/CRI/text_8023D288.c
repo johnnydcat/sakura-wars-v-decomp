@@ -8974,7 +8974,7 @@ s32 fn_80245E70(s32 *arg0);
 #pragma peephole on
 #pragma peephole on
 #pragma opt_propagation off
-#pragma optimization_level 2
+#pragma opt_strength_reduction off
 s32 fn_80245E70(s32 *arg0) {
 extern const u8 lbl_803CE0E0[440];
 HookState *state=&lbl_80460E38;
