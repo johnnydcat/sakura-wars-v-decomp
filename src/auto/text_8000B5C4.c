@@ -40411,10 +40411,6 @@ return 1;
 }
 
 #pragma push
-#pragma dont_inline off
-static inline void *KeepOwner_80062138(void *p) { return p; }
-#pragma pop
-#pragma push
 #pragma opt_propagation off
 #pragma opt_common_subs off
 s32 fn_80062138(void *arg0,void *arg1,s32 arg2,void *arg3) {
@@ -40422,8 +40418,8 @@ s32 fn_8035F214(s32,void *,void *,s32);
 s32 fn_8035F198(void);
 f32 fn_803A10FC(void *,void *);
 extern const f32 lbl_805716F0;
-void *owner=KeepOwner_80062138(arg1);
 s32 handle;
+void *owner=arg1;
 void *next;
 void *shape=arg0;
 void *p;
