@@ -691,12 +691,6 @@ static inline void SetVec3(void *p, f32 x, f32 y, f32 z) {
     M2C_FIELD(p, f32 *, 8) = z;
 }
 
-static inline void SetVec3i_80047690(void *p, s32 x, s32 y, s32 z) {
-    M2C_FIELD(p, s32 *, 0) = x;
-    M2C_FIELD(p, s32 *, 4) = y;
-    M2C_FIELD(p, s32 *, 8) = z;
-}
-
 static inline void ScaleVec3_8005B788(f32 *p, f32 scale, f32 x, f32 y, f32 z) {
     extern const f32 lbl_80571608;
     p[3] = lbl_80571608;
@@ -18467,11 +18461,11 @@ extern "C" void fn_8002D3C4(void *arg0) {
     r = fn_800241D8(M2C_FIELD((*new_var), void **, 0x28));
     M2C_FIELD(arg0, s32 *, 0x30) = r;
     if (r == 0) goto fail;
-    r = (s32)M2C_FIELD(arg0, void **, 0x2C);
-    M2C_FIELD(arg0, u32 *, 0x88) = SwapU32_80048E44(M2C_FIELD(r, u32 *, 0x30));
-    M2C_FIELD(arg0, u32 *, 0x8C) = SwapU32_80048E44(M2C_FIELD(r, u32 *, 0x34));
-    total = ((s32)(SwapF32p_8004747C(&M2C_FIELD(r, f32 *, 0x40)) / SwapF32p_8004747C(&M2C_FIELD(r, f32 *, 0x3C))) + 1) * SwapU32_80048E44(M2C_FIELD(r, u32 *, 0x4)) * SwapU32_80048E44(M2C_FIELD(r, u32 *, 0x48));
-    if (SwapU32_80048E44(M2C_FIELD(r, u32 *, 0x0)) == 0) {
+    node = (u8 *)M2C_FIELD(arg0, void **, 0x2C)+0x30;
+    M2C_FIELD(arg0, u32 *, 0x88) = SwapU32_80048E44(M2C_FIELD(node, u32 *, 0));
+    M2C_FIELD(arg0, u32 *, 0x8C) = SwapU32_80048E44(M2C_FIELD(node, u32 *, 4));
+    total = ((s32)(SwapF32p_8004747C(&M2C_FIELD(node, f32 *, 16)) / SwapF32p_8004747C(&M2C_FIELD(node, f32 *, 12))) + 1) * SwapU32_80048E44(M2C_FIELD(node, u32 *, -44)) * SwapU32_80048E44(M2C_FIELD(node, u32 *, 24));
+    if (SwapU32_80048E44(M2C_FIELD(node, u32 *, -48)) == 0) {
         r = fn_8037D2CC(lbl_8056FDA0, total * 0x18, 0);
         M2C_FIELD(arg0, s32 *, 0x34) = r;
         if (r == 0) goto fail;
