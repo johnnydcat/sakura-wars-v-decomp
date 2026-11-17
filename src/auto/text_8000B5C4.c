@@ -889,6 +889,9 @@ static inline f32 RandSpeed_8002DC58(f32 base, f32 hi, f32 lo) {
 static inline f32 RandRange_8002DC58(void *obj, f32 lo, f32 hi) {
     return ((f32 (*)(void *, f32, f32))fn_8002EAE4)(obj, lo, hi);
 }
+static inline f32 RandDataRange_8002DC58(u8 *data, void *obj, s32 offset) {
+    return RandRange_8002DC58(obj, SwapF32Pair_8005F35C((f32 *)(data + offset)), SwapF32Pair_8005F35C((f32 *)(data + offset + 4)));
+}
 static inline void SetRandomVector(f32 *v, f32 x, f32 y, f32 z, f32 w) {
     v[3] = w;
     v[1] = y;
@@ -18602,6 +18605,7 @@ void fn_8002DB00(void *arg0) {
 static inline void InitParticle_8002DC58(void *obj, void *owner, s32 buf, f32 *acc, f32 *vel, f32 *res, u32 tag, u32 count, f32 a, f32 b, u32 flags, f32 c) {
     fn_8002CD4C(obj, (s32)owner, lbl_8056FDA0, M2C_FIELD(owner, void ***, 0x38), abda_swap32s(tag), (s32)acc, (s32)vel, (s32)res, abda_swap32s(count), abda_swap32s(flags), buf, a, b, c);
 }
+#pragma scheduling 750
 s32 fn_8002DC58(void *arg0) {
 M2C_UNK fn_8035E898(s32, void *);M2C_UNK fn_803A11D0(void*,void*,void*);M2C_UNK fn_803A1018(f32 *, f32 *, f32 *);
 M2C_UNK fn_8039EBFC(M2C_UNK, M2C_UNK, s32);f32 fn_8039E128(f32);s32 fn_8039E1C8(s32);
@@ -18741,16 +18745,12 @@ if(!buf){fn_8002E9B0((s32*)arg0);return 0;}
 obj=fn_8037D2CC(lbl_8056FDA0,0x58,0);
 if(obj){
 od=M2C_FIELD(arg0,u8**,0x2C);
-c=SwapF32Pair_8005F35C((f32*)(od+0x88));
-rawFlags=M2C_FIELD(od,u32*,0x8C);
-b=SwapF32Pair_8005F35C((f32*)(od+0x40));
-a=SwapF32Pair_8005F35C((f32*)(od+0x2C));
-flags=abda_swap32s(rawFlags);
-count=abda_swap32s(M2C_FIELD(od,u32*,4));
-tag=abda_swap32s(M2C_FIELD(od,u32*,0));
-fn_8002CD4C((void*)obj,(s32)arg0,lbl_8056FDA0,M2C_FIELD(arg0,void***,0x38),tag,(s32)acc,(s32)vel,(s32)res,
-count,flags,buf,
-a,b,c);
+InitParticle_8002DC58((void*)obj,arg0,buf,acc,vel,res,
+M2C_FIELD(od,u32*,0),M2C_FIELD(od,u32*,4),
+SwapF32Pair_8005F35C((f32*)(od+0x2C)),
+SwapF32Pair_8005F35C((f32*)(od+0x40)),
+M2C_FIELD(od,u32*,0x8C),
+SwapF32Pair_8005F35C((f32*)(od+0x88)));
 }
 if(obj){
 M2C_FIELD(arg0,s32*,0x38)=obj;
@@ -18761,6 +18761,7 @@ return 0;
 }
 return 1;
 }
+#pragma scheduling reset
 #pragma scheduling reset
 
 #pragma global_optimizer reset
