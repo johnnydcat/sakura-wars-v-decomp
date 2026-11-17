@@ -15705,8 +15705,8 @@ s32 fn_803A36C0(f32 *arg0, void *arg1) {
     b = (x & 0x200) >> 3;
     c = (x & 0x400) >> 5;
     d = (x & 0x800) >> 7;
-    e = (x >> 9) & 8;
     f = (x >> 0xB) & 4;
+    e = (x >> 9) & 8;
     g = (x >> 0xF) & 1;
     h = (x >> 0xD) & 2;
     b += c;
@@ -18098,7 +18098,6 @@ static inline void fn_803A966C_set(void *obj, f32 x, f32 y, f32 z, f32 r, f32 g,
 #pragma auto_inline off
 #pragma push
 #pragma opt_lifetimes reset
-#pragma peephole off
 void fn_803A966C(void *arg0, void *arg1)
 {
     void fn_803A580C();
