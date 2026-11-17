@@ -5044,7 +5044,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
+        M2C_FIELD(e, u32 *, 0x50) = 1;
     }
 }
 #pragma cplusplus reset
@@ -8491,16 +8491,17 @@ s32 fn_80245058();
 s32 fn_80245058(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern const u8 lbl_803CE0E0[440];
 void fn_80249920(s32, M2C_UNK, s32, s32);
+struct AnchorX { u8 pad[0x120]; u32 report[2]; };
 HookState *state=&lbl_80460E38;
 struct HookSlot *slot;
 s32 i;
 s32 remaining;
 if ((u32)arg0>7) {
-u8 *report=(u8 *)state+0x120;
-if (lbl_803CE0E0+0x47 == NULL) ((void (*)(s32, void *))*(void **)report)(*(s32 *)(report+4), NULL);
+u32 *report=((struct AnchorX *)state)->report;
+if (lbl_803CE0E0+0x47 == NULL) ((void (*)(s32, void *))report[0])(report[1], NULL);
 else {
 fn_80249920((s32)state->message, 0x100, (s32)(lbl_803CE0E0+0x47), 0xFF);
-if(*(void **)report) ((void (*)(s32, void *))*(void **)report)(*(s32 *)(report+4), state->message);
+if(report[0]) ((void (*)(s32, void *))report[0])(report[1], state->message);
 }
 return -1;
 }
@@ -8515,11 +8516,11 @@ break;
 }
 }
 if(i==6) {
-u8 *report=(u8 *)state+0x120;
-if (lbl_803CE0E0+0x75 == NULL) ((void (*)(s32, void *))*(void **)report)(*(s32 *)(report+4), NULL);
+u32 *report=((struct AnchorX *)state)->report;
+if (lbl_803CE0E0+0x75 == NULL) ((void (*)(s32, void *))report[0])(report[1], NULL);
 else {
 fn_80249920((s32)state->message, 0x100, (s32)(lbl_803CE0E0+0x75), 0xFF);
-if(*(void **)report) ((void (*)(s32, void *))*(void **)report)(*(s32 *)(report+4), state->message);
+if(report[0]) ((void (*)(s32, void *))report[0])(report[1], state->message);
 }
 i=-1;
 }
@@ -8621,14 +8622,14 @@ void fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     r = &state->report;
     if ((u32)arg1 > 5) {
         { const u8 *message=lbl_803CE0E0 + 0xE9;
-if(message==NULL) r->fn(r->arg,NULL);
+if(message==NULL) r->fn(lbl_80460E38.report.arg,NULL);
 else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
-if(r->fn) r->fn(r->arg,state->message);}}
+if(r->fn) r->fn(lbl_80460E38.report.arg,state->message);}}
     } else if ((u32)arg0 > 7) {
         { const u8 *message=lbl_803CE0E0 + 0x10B;
-if(message==NULL) r->fn(r->arg,NULL);
+if(message==NULL) r->fn(lbl_80460E38.report.arg,NULL);
 else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
-if(r->fn) r->fn(r->arg,state->message);}}
+if(r->fn) r->fn(lbl_80460E38.report.arg,state->message);}}
     } else {
         u32 off, a;
         struct {u8 *p;} slots;
@@ -8638,9 +8639,9 @@ if(r->fn) r->fn(r->arg,state->message);}}
         off = (u32)arg1 * 0xC;
         slot = (struct HookSlot *)(slots.p + a + off);
         if (slot->fn != 0) { const u8 *message=lbl_803CE0E0 + 0x131;
-if(message==NULL) r->fn(r->arg,NULL);
+if(message==NULL) r->fn(lbl_80460E38.report.arg,NULL);
 else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
-if(r->fn) r->fn(r->arg,state->message);}}
+if(r->fn) r->fn(lbl_80460E38.report.arg,state->message);}}
         slot->fn = (s32 (*)(s32))arg2;
         slot->arg = arg3;
         if (arg4 != 0) slot->unk8 = arg4;
@@ -8925,8 +8926,8 @@ static inline void ClearHookCounts80245CF0(s32 *counts) {
 #pragma peephole 3
 #pragma peephole 16
 void fn_80245CF0(void) {
-    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     HookState *state = &lbl_80460E38;
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     struct { s32 *p; } counts;
 
     if (state->unk0 == 0) {
@@ -9788,6 +9789,11 @@ Ret80247EFC fn_80247EFC();
 #pragma cplusplus off
 Ret80247EFC fn_80247EFC();
 #pragma cplusplus reset
+#pragma use_lmw_stmw on
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma cplusplus off
+#pragma cplusplus reset
 #pragma opt_propagation off
 Ret80247EFC fn_80247EFC(s32 arg0, s32 arg1) {
 void fn_8024750C(void); void fn_80247510(void);
@@ -9847,6 +9853,7 @@ fn_80247528((s32)(lbl_803CE2E0 + 0x163));
 fn_80247510();
 }
 #pragma opt_propagation reset
+#pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus off
@@ -10835,7 +10842,7 @@ void fn_802494A4(s32 arg0) {
         fn_80245CF0();
         fn_80245854((s32) fn_80248F88, 0);
         fn_80245868((s32) fn_80249034, 0);
-        settings = (s32 *) &base[4];
+        settings = (s32 *)((u8 *)base + 0x10);
         if (arg0 == 0) {
             settings[5] = 0x10;
             base[4] = 1;
