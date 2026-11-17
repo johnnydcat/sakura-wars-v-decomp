@@ -1982,7 +1982,6 @@ if(block==0){ok=0;}else{nn=block;if(nn!=0){InitCallbackLinks((GroupLink*)nn);Ini
 if(!ok) return 0;
  return 1;
  }
- #pragma peephole reset
  #pragma pop
 #pragma cplusplus reset
 #pragma global_optimizer reset
