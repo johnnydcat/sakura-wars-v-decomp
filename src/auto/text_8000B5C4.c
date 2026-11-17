@@ -25939,7 +25939,6 @@ f32 delta[4],axis[4];
 u32 ix; f32 ax; u32 iy; f32 ay; u32 iz; f32 az;
 u32 jx; f32 bx; u32 jy; f32 by; u32 jz; f32 bz;
 f32 remaining, distance,length;
-struct {void *value;} data;
 u32 elapsed;
 s32 segment;
 void *self=arg0;
@@ -25948,6 +25947,7 @@ s32 total,sum; struct { u32 value; } count;
 u32 closed;
 s32 offset, fOffset, fIndex;
 void *node,*initial,*header;
+struct {void *value;} data;
 u8 *points;
 f32 z,y,x;
 s32 i;
@@ -25996,7 +25996,7 @@ remaining-=length;
 if(remaining<=lbl_805712E8){segment=j;break;}
 }
 } else {
-sum=0;points=M2C_FIELD(self,u8**,0x78);for(i=0;i<(s32)count.value-1;i++,points+=24)sum+=M2C_FIELD(points,s32*,0x10);
+sum=0;points=M2C_FIELD(self,u8**,0x78);for(i=1;i<(s32)count.value;i++,points+=24)sum+=M2C_FIELD(points,s32*,0x10);
 elapsed=0;header=M2C_FIELD(self,void**,0x28);
 for(i=0,offset=0;i<(s32)count.value-1;offset+=24,i++){
 points=M2C_FIELD(self,u8**,0x78);
@@ -40095,8 +40095,8 @@ void fn_80061648(void) {
     fn_8039E544();
 }
 
-#pragma opt_lifetimes off
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
+#pragma opt_lifetimes on
 #pragma optimization_level 4
 #pragma global_optimizer on
 void fn_8006164C(void *arg0, void *arg1) {
