@@ -1522,12 +1522,6 @@ void fn_802BEBD0(void) {
     lbl_80570314 = 1;
 }
 
-#pragma push
-#pragma dont_inline off
-static inline u16 ReadU16_802BECB0(const u16 *p, s32 i) { return p[i]; }
-static inline u8 ReadU8_802BECB0(const u8 *p, s32 i) { return p[i]; }
-static inline u32 ReadU32_802BECB0(const u32 *p, u32 i) { return p[i]; }
-#pragma pop
 #pragma global_optimizer off
 s32 fn_802BECB0(void) {
 #pragma dont_inline on
@@ -4680,7 +4674,7 @@ void fn_802CA230(u8 chan, u8 *data, void *out) {
 void fn_802CA290(u8 chan, u8 *data, void *out) {
     void *p = lbl_804A6CD0[chan];
     void *q;
-    M2C_FIELD(out, u16 *, 0) = ((data[2] << 8) + data[1]) & 0x9F1F;
+    M2C_FIELD(out, u16 *, 0) = ((data[2] << 8) ^ data[1]) & 0x9F1F;
     M2C_FIELD(out, u8 *, 0x28) = M2C_FIELD(p, u8 *, 0x8C1);
     if (M2C_FIELD(p, u32 *, 0x8B8) <= 1) M2C_FIELD(out, s8 *, 0x29) = 0;
     else M2C_FIELD(out, s8 *, 0x29) = -4;
