@@ -1406,7 +1406,6 @@ void fn_80327390(s32 *arg0) {
 #pragma cplusplus on
 #pragma push
 #pragma opt_lifetimes on
-#pragma scheduling 750
 extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
     u8 nu, nt, nj, nrec;
     u8 *ent;
@@ -1417,13 +1416,10 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
     u8 *tbl;
     u8 *tsrc;
     u8 *rsrc;
-    u32 cur;
     u8 b12, b23, b24, b25, b27;
     u32 njr, ntr, nur;
-    u8 *q;
     u8 *d2;
     u8 *s2;
-    u32 i;
     u8 ii;
     Header8032 *h;
     Header8032 c;
