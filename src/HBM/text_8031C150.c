@@ -3910,6 +3910,26 @@ extern "C" void fn_803243F0(void *arg0, const ResNameList *arg1, ResAccessor *ar
 }
 #pragma cplusplus off
 
+#pragma cplusplus on
+struct HbmDispatch80324540 {
+    virtual void *slot0();
+    virtual void *slot1();
+    virtual void *slot2();
+    virtual void *slot3();
+    virtual void *slot4();
+    virtual void *slot5();
+    virtual void *slot6();
+    virtual void *slot7();
+    virtual void *slot8();
+    virtual void *slot9();
+    virtual void *slot10();
+    virtual void *slot11();
+    virtual void *slot12();
+    virtual void *slot13(void *, s32);
+    virtual void *slot14(void *, s32);
+};
+#pragma cplusplus reset
+
 #pragma cplusplus off
 void fn_80324540(void *arg0, void **arg1, s32 arg2);
 #pragma cplusplus reset
