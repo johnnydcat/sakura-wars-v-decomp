@@ -6,17 +6,17 @@ typedef struct { s32 hdr[2]; V3_80070C78 v; } Entry80070C78;
 
 extern const V3_80070C78 lbl_803C9750;
 
-u8 lbl_803E7C98[0x100] = { 1 };
-u8 lbl_803E7D98[0x118] = { 1 };
+u8 lbl_803E7C98[0x100] = { 0, 0, 0, 1 };
+u8 lbl_803E7D98[0x118] = { 0, 0, 0, 1 };
 
-V3_80070C78 lbl_803E7EB0 = { 0, 0, 0 };
-V3_80070C78 lbl_803E7EBC = { 0, 0, 0 };
-V3_80070C78 lbl_803E7EC8 = { 0, 0, 0 };
-V3_80070C78 lbl_803E7ED4 = { 0, 0, 0 };
-V3_80070C78 lbl_803E7EE0 = { 0, 0, 0 };
-V3_80070C78 lbl_803E7EEC = { 0, 0, 0 };
-V3_80070C78 lbl_803E7EF8 = { 0, 0, 0 };
-V3_80070C78 lbl_803E7F04 = { 0, 0, 0 };
+V3_80070C78 lbl_803E7EB0 = { 0, 0, (s32)0x8006FF48 };
+V3_80070C78 lbl_803E7EBC = { 0, 0, (s32)0x8006FF74 };
+V3_80070C78 lbl_803E7EC8 = { 0, 0, (s32)0x800705D4 };
+V3_80070C78 lbl_803E7ED4 = { 0, 0, (s32)0x8006FFBC };
+V3_80070C78 lbl_803E7EE0 = { 0, 0, (s32)0x800703E4 };
+V3_80070C78 lbl_803E7EEC = { 0, 0, (s32)0x800704E4 };
+V3_80070C78 lbl_803E7EF8 = { 0, 0, (s32)0x80070A14 };
+V3_80070C78 lbl_803E7F04 = { 0, 0, (s32)0x80070A60 };
 #pragma peephole off
 #pragma peephole off
 #pragma peephole off
@@ -24,22 +24,26 @@ V3_80070C78 lbl_803E7F04 = { 0, 0, 0 };
 #pragma pool_data on
 #pragma peephole off
 #pragma peephole off
+#pragma peephole off
+#pragma peephole off
+#pragma pool_data on
 #pragma peephole off
 #pragma peephole off
 #pragma pool_data on
 void fn_80070C78(void) {
- u8 *p=(u8 *)&lbl_803E7C98;
- const V3_80070C78 *def=(const V3_80070C78 *)&lbl_803C9750;
- *(V3_80070C78 *)(p+0x8)=*(const V3_80070C78 *)(p+0x218);
- *(V3_80070C78 *)(p+0x1C)=*(const V3_80070C78 *)(p+0x224);
- *(V3_80070C78 *)(p+0x30)=*(const V3_80070C78 *)(p+0x230);
- *(V3_80070C78 *)(p+0x44)=*(const V3_80070C78 *)(p+0x23C);
- *(V3_80070C78 *)(p+0x58)=*(const V3_80070C78 *)(p+0x248);
- *(V3_80070C78 *)(p+0x6C)=*(const V3_80070C78 *)(p+0x254);
- *(V3_80070C78 *)(p+0x80)=*def;
- *(V3_80070C78 *)(p+0x108)=*(const V3_80070C78 *)(p+0x260);
- *(V3_80070C78 *)(p+0x11C)=*(const V3_80070C78 *)(p+0x26C);
- *(V3_80070C78 *)(p+0x130)=*def;
+ Entry80070C78 *d = (Entry80070C78 *)lbl_803E7C98;
+ Entry80070C78 *e = (Entry80070C78 *)lbl_803E7D98;
+ const V3_80070C78 *def = (const V3_80070C78 *)&lbl_803C9750;
+ d[0].v = lbl_803E7EB0;
+ d[1].v = lbl_803E7EBC;
+ d[2].v = lbl_803E7EC8;
+ d[3].v = lbl_803E7ED4;
+ d[4].v = lbl_803E7EE0;
+ d[5].v = lbl_803E7EEC;
+ d[6].v = *def;
+ e[0].v = lbl_803E7EF8;
+ e[1].v = lbl_803E7F04;
+ e[2].v = *def;
 }
 
 #pragma force_active on
