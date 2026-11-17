@@ -7545,11 +7545,10 @@ void fn_8012ED10(void *arg0) {
 
 #pragma push
 #pragma global_optimizer off
-void fn_8012FB20(void *arg0, void *arg1) {
+void fn_8012FB20(void *arg0, void *p1, s32 idx) {
     s32 fn_8012FD78(void *, void *);
     f32 fn_80377728(void *, void *);
     M2C_UNK fn_8039EBFC(void *, void *, s32);
-    s32 idx;
     void *p0;
     const Vec4 *entry;
     u8 *sel;
@@ -7560,9 +7559,7 @@ void fn_8012FB20(void *arg0, void *arg1) {
     f32 best;
     const Vec4 *entry2;
     u8 *sel2;
-    void *p1;
 
-    p1 = arg1;
     p0 = arg0;
     if ((s32)p1 == 0) {
         return;
@@ -7591,7 +7588,7 @@ void fn_8012FB20(void *arg0, void *arg1) {
                         idx = i;
                         fn_8039EBFC((u8 *)p1 + 0xCC, (u8 *)p1 + 0xBC, 0x10);
                         if (dist < lim) {
-                            goto found;
+                            break;
                         }
                     }
                 }
@@ -7618,7 +7615,7 @@ void fn_8012FB20(void *arg0, void *arg1) {
                         idx = i;
                         fn_8039EBFC((u8 *)p1 + 0xCC, (u8 *)p1 + 0xBC, 0x10);
                         if (dist < lim) {
-                            goto found;
+                            break;
                         }
                     }
                 }
@@ -7627,14 +7624,13 @@ void fn_8012FB20(void *arg0, void *arg1) {
             entry2--;
         }
     }
-found:
     M2C_FIELD(p1, f32 *, 0xBC) = pos[0];
     M2C_FIELD(p1, f32 *, 0xC0) = pos[1];
     M2C_FIELD(p1, f32 *, 0xC4) = pos[2];
     M2C_FIELD(p1, f32 *, 0xC8) = pos[3];
     M2C_FIELD(p1, u32 *, 0xA4) |= 0x02000000;
     M2C_FIELD(p1, u32 *, 0xB0) |= 0x40;
-    ((s32 *)((u8 *)p0 + 0x5C))[idx] = 1;
+    M2C_FIELD((u8 *)p0 + idx * 4, u32 *, 0x5C) = 1;
 }
 #pragma pop
 
@@ -17663,7 +17659,7 @@ M2C_UNK fn_8000ED4C(char *,...);
 f32 a,b,c,d,e;
 u32 f;
 s16 g,h,j,k;
-u32 y,offset,x,off;
+u32 x,y,off,offset;
 u8 *src;
 s32 total;
 u8 *hdr,*data;
@@ -17676,7 +17672,7 @@ off=__rlwimi(__rlwinm(x,24,16,23),x,8,24,31) | __rlwimi(__rlwinm(x,8,8,15),x,24,
 hdr=(u8*)arg1+off;
 if (M2C_FIELD(hdr,u32*,0)!=0x47444946) goto fail;
 offset=M2C_FIELD(hdr,u32*,4); y=M2C_FIELD(hdr,u32*,8);
-data=hdr+__rlwimi(__rlwimi(__rlwimi(y<<24,y,8,8,15),y,24,16,23),y,8,24,31);
+data=__rlwimi(__rlwimi(__rlwimi(y<<24,y,8,8,15),y,24,16,23),y,8,24,31)+hdr;
 off=__rlwimi(__rlwinm(offset,24,16,23),offset,8,24,31) | __rlwimi(__rlwinm(offset,8,8,15),offset,24,0,7);
 src=data+off;
 if(M2C_FIELD(src,u32*,0)!=0x4744434c) goto fail;
@@ -20821,6 +20817,14 @@ void fn_80148CE8(void *arg0) {
 }
 
 #pragma push
+#pragma dont_inline off
+static inline s32 Index_80148D34(u8 *e) {
+    s32 hi = M2C_FIELD(e, s32 *, 0x20) + M2C_FIELD(e, s32 *, 0x1C);
+    s32 lo = M2C_FIELD(e, s32 *, 0xC) + M2C_FIELD(e, s32 *, 0x14) * 2;
+    return hi + lo + 1;
+}
+#pragma pop
+#pragma push
 #pragma cplusplus on
 #pragma global_optimizer off
 extern "C" void fn_80148D34(void *arg0) {
@@ -20836,7 +20840,7 @@ void *mark4;
 void *mark5;
 void *mark6;
 void *mark7;
-s32 b,a; s32 e,d,c,sum,hi,lo; u8 *entry; void *target,*obj;
+s32 b,a; s32 e,d,c,sum,lo,hi; u8 *entry; void *target,*obj;
 if(M2C_FIELD(arg0,s32*,0x19C)==6 && M2C_FIELD(arg0,s32*,0x48)==2) {
 entry=(u8*)&lbl_80401440[M2C_FIELD(arg0,s32*,0x198)];
 hi=M2C_FIELD(entry,s32*,0x20)+M2C_FIELD(entry,s32*,0x1C);
