@@ -266,7 +266,6 @@ static inline void *Actor_FindById(void *manager, u32 id) {
 }
 static inline BOOL IsKind2To6(s32 kind) { BOOL r = 0; if (kind >= 2) { if (kind < 7) { r = 1; } } return r; }
 static inline BOOL Actor_IsOne(void *p) { s32 fn_801C113C(); return fn_801C113C(p)==1; }
-static inline void *Mgr_Get9C(void) { extern void *lbl_8056FF88; void *m = lbl_8056FF88; return m ? M2C_FIELD(m, void **, 0x9C) : NULL; }
 static inline BOOL Actor_IsZero(void *p) { s32 fn_801C113C(); return fn_801C113C(p)==0; }
 static inline s32 Actor_CallB4(void *a, void *b) {
     void *vt = M2C_FIELD(a, void **, 0x10);
@@ -7462,12 +7461,8 @@ void fn_80190DF4(void *arg0) {
     mgr = lbl_8056FF88;
     fn_801AFCEC(mgr ? M2C_FIELD(mgr, void **, 0x88) : NULL);
     if (!(M2C_FIELD(arg0, u32 *, 0x48) & 0x11)) {
-        s32 kind;
-        kind = Actor_IsOne(M2C_FIELD(arg0, void **, 0x4C));
-        mgr = lbl_8056FF88;
-        kind = kind ? 1 : 0;
-        kind += 0x1A;
-        fn_801A0C20(M2C_FIELD(mgr ? M2C_FIELD(mgr, void **, 0x9C) : NULL, s32 *, 0x48), kind, 0, 1, -1, lbl_805733D8);
+        s32 kind = Actor_IsOne(M2C_FIELD(arg0, void **, 0x4C)) ? 0x1B : 0x1A;
+        fn_801A0C20(M2C_FIELD(Mgr_Get9C(), s32 *, 0x48), kind, 0, 1, -1, lbl_805733D8);
     }
 }
 #pragma pop
