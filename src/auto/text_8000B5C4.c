@@ -45715,6 +45715,7 @@ if(M2C_FIELD(pad,u32*,0x4C)&0x80) {{f32 base=M2C_FIELD(obj,f32*,0xBC);M2C_FIELD(
 
 #pragma opt_common_subs off
 #pragma opt_common_subs on
+static inline BOOL IsWindowOwner6E780(void *self) { return M2C_FIELD(M2C_FIELD(self,void**,0x38),void**,8)==self; }
 #pragma push
 #pragma scheduling 750
 void fn_8006E780(void *arg0) {
@@ -45752,7 +45753,7 @@ void fn_8006E780(void *arg0) {
  o=0;
  p=fn_8007F8AC(mgr,M2C_FIELD(M2C_FIELD(arg0,void**,0x108),s32*,0xf4));
  if(p) o=M2C_FIELD(p,void**,0xb8);
- if(M2C_FIELD(M2C_FIELD(arg0,void**,0x38),void**,8)==arg0) {
+ if(M2C_FIELD(M2C_FIELD(arg0,void**,0x38),void**,8)!=arg0) return;
  p=M2C_FIELD(arg0,void**,0x38);
  { s32 x=M2C_FIELD(p,s32*,0x18)+M2C_FIELD(p,s32*,0xc)*0x14;
  s.y=M2C_FIELD(p,s32*,0x1c); s.x=x; }
@@ -45768,7 +45769,8 @@ void fn_8006E780(void *arg0) {
  bx=M2C_FIELD(o,f32*,0xb0); ax=M2C_FIELD(o,f32*,0xac);
  fn_8039F0F0(px,py,str+0x1a0,ax,bx);
   s.y+=M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0xc);
-  fn_8039F0F0((f32)s.x,(f32)s.y,str+0x1b4,M2C_FIELD(o,s32*,0xd4));
+  px=(f32)s.x; py=(f32)s.y;
+  fn_8039F0F0(px,py,str+0x1b4,M2C_FIELD(o,s32*,0xd4));
   f5=M2C_FIELD(o,f32*,0xac);
   f6=M2C_FIELD(o,f32*,0xb0);
   f0=lbl_80571828;
@@ -45807,7 +45809,6 @@ void fn_8006E780(void *arg0) {
   fn_8039F0F0((f32)s.x,(f32)s.y,str+0x1e8);
   s.y+=M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0xc);
   fn_8039F0F0((f32)s.x,(f32)s.y,str+0x1fc);
- }
  }
 }
 #pragma pop
