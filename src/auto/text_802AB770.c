@@ -628,7 +628,7 @@ void fn_802AB7A0(s32 arg0) {
 #pragma optimization_level 2
 #pragma optimization_level 2
 #pragma push
-#pragma optimization_level 2
+#pragma optimization_level 3
 #pragma cplusplus on
 extern "C" void *fn_802AB7B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     typedef struct {
@@ -644,16 +644,18 @@ extern "C" void *fn_802AB7B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     Item *end;
     Item *p;
     u32 n;
+    s32 zero;
 
     __ct__Q44nw4r3snd6detail10BasicSoundFii(arg0, arg2, arg3);
     M2C_FIELD(arg0, void **, 0) = __vt__Q44nw4r3snd6detail9StrmSound;
     __ct__Q44nw4r3snd6detail10StrmPlayerFv((char *) arg0 + 0x110);
-    M2C_FIELD(arg0, s32 *, 0xE28) = 0;
+    zero = 0;
+    M2C_FIELD(arg0, s32 *, 0xE28) = zero;
     M2C_FIELD(arg0, s32 *, 0xE2C) = arg1;
     M2C_FIELD(arg0, f32 *, 0xE30) = lbl_80575170;
     M2C_FIELD(arg0, f32 *, 0xE34) = lbl_80575170;
-    M2C_FIELD(arg0, s32 *, 0xE38) = 0;
-    M2C_FIELD(arg0, s32 *, 0xE3C) = 0;
+    M2C_FIELD(arg0, s32 *, 0xE38) = zero;
+    M2C_FIELD(arg0, s32 *, 0xE3C) = zero;
     p = (Item *) ((char *) arg0 + 0xE40);
     end = (Item *) ((char *) arg0 + 0xEB0);
     if (p < end) {
@@ -661,8 +663,8 @@ extern "C" void *fn_802AB7B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         do {
             p->a = lbl_80575170;
             p->b = lbl_80575170;
-            p->c = 0;
-            p->d = 0;
+            p->c = zero;
+            p->d = zero;
             p++;
         } while (--n != 0);
     }
