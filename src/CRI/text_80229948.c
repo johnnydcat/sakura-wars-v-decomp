@@ -1801,8 +1801,6 @@ S8044E4F0 lbl_8044E4F0;
 #pragma opt_common_subs reset
 #pragma global_optimizer off
 #pragma scheduling 7400
-#pragma optimization_level 3
-#pragma peephole on
 void fn_80229948(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern u8 lbl_803CA768[];
@@ -1845,6 +1843,12 @@ void fn_8022B988(void);
 #pragma global_optimizer off
 #pragma opt_propagation off
 #pragma optimization_level 2
+#pragma push
+#pragma opt_common_subs reset
+#pragma global_optimizer off
+#pragma scheduling 7400
+#pragma optimization_level 3
+#pragma peephole on
 void fn_802299FC(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern S8044E4F0 lbl_8044E4F0;
