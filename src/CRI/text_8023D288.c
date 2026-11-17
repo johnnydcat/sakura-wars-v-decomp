@@ -8899,19 +8899,6 @@ static inline void ClearHookCounts80245CF0(s32 *counts) {
     counts[4] = 0;
     counts[5] = 0;
 }
-static inline void HookStateInit80245CF0(HookState *state) {
-    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    if (state->unk0 == 0) {
-        memset(state->running, 0, 0x20);
-        memset(&state->callbacks[0], 0, 8);
-        memset(&state->callbacks[1], 0, 8);
-        memset(&state->extra[0], 0, 8);
-        memset(&state->extra[1], 0, 8);
-        ClearHookCounts80245CF0(state->counts);
-        state->unk3F8 = 0;
-    }
-    state->unk0++;
-}
 #pragma push
 #pragma global_optimizer off
 #pragma peephole off
