@@ -18130,6 +18130,7 @@ void fn_803A966C(void *arg0, void *arg1)
         M2C_FIELD(arg0, s32 *, 0x4C) = M2C_FIELD(arg1, s32 *, 0xC);
     }
 }
+#pragma peephole reset
 #pragma pop
 #pragma dont_inline reset
 #pragma auto_inline reset
