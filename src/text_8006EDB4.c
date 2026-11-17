@@ -100,15 +100,13 @@ typedef struct Flags8001AC78 { unsigned high:3; unsigned loading:1; unsigned low
 typedef struct Obj13520 { u8 pad0[0x6C]; void *object; u8 pad70[0x40]; void *buffer; s32 id, active, valueBC, valueC0, valueC4, valueC8; } Obj13520;
 extern u8 lbl_803E7510[];
 extern void *lbl_8056FD70;
-typedef struct MenuOpt8006EDB4 { char *label; s32 value; s32 enabled; } MenuOpt8006EDB4;
-typedef struct Menu1_8006EDB4 { char *name; s32 def; s32 enabled; MenuOpt8006EDB4 opt[1]; } Menu1_8006EDB4;
-typedef struct Menu4_8006EDB4 { char *name; s32 def; s32 enabled; MenuOpt8006EDB4 opt[4]; u8 pad[4]; } Menu4_8006EDB4;
-typedef struct Menu7_8006EDB4 { char *name; s32 def; s32 enabled; MenuOpt8006EDB4 opt[7]; } Menu7_8006EDB4;
-typedef struct Tables8006EDB4 { Menu1_8006EDB4 m0; Menu4_8006EDB4 m1; Menu1_8006EDB4 m2; Menu7_8006EDB4 m3; } Tables8006EDB4;
-extern u8 lbl_8043BB28[];
-extern u8 selectionOptions8006CD08[];
-extern u8 selectionMode8006CD08[];
-extern u8 selectionBlend8006CD08[];
+#pragma push
+#pragma pool_data on
+u8 lbl_8043BB28[0x18];
+static u8 selectionOptions8006CD08[0x40];
+static u8 selectionMode8006CD08[0x18];
+static u8 selectionBlend8006CD08[0x60];
+#pragma pop
 extern char lbl_803B8218[];
 extern s32 lbl_805709A0;
 M2C_UNK fn_80069D28(void *, s32, s32);
