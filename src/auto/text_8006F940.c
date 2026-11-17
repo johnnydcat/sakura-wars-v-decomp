@@ -11,6 +11,9 @@ void fn_8037D0E8(void *, s32);
 M2C_UNK fn_8009429C(void *, s32 *);
 M2C_UNK fn_800179FC(void *, char *, ...);
 extern M2C_UNK lbl_803E7C98[54];
+static inline u32 Swap32_8006FFBC(u32 x) { return (x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000)); }
+static inline u32 LoadLE32_8006FFBC(u32 x) { return __lwbrx(&x, 0); }
+static inline s16 LoadLE16_8006FFBC(s16 x) { return (s16)__lhbrx(&x, 0); }
 static inline void PushIntArg6FBD4(void *list, s32 v) {
     u8 *q = (u8 *)fn_803AF448(list);
     void *str;
