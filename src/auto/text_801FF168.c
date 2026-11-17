@@ -16,6 +16,11 @@ static inline void NameEntry_init(char *name, s32 id, s32 flag, NameEntry *e) {
     e->flag = flag;
 }
 
+static inline void SetEntryIdFlag(NameEntry *e, s32 id) {
+    e->id = id;
+    e->flag = 1;
+}
+
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
