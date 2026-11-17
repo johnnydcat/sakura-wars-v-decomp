@@ -5401,7 +5401,7 @@ extern void *lbl_80473A00[8]; extern void *lbl_80473A20[8];
 s32 mode,tableoff,hx,hy,offx,offy,chromaY,ptr2,ptr3;
 struct {s32 value;} address;
 struct Coord {u32 value;} ycoord;
-register u32 x;
+u32 x;
 void *table;
 s32 stride0,stride1;
 s32 off1,off0;
@@ -5409,7 +5409,7 @@ void *sub;
 void (*f)(void *); void (*g)(void *);
 s32 dy,dx;
 sub=(u8 *)arg0+0xA4C;
-ycoord=*(struct Coord*)((u8*)arg4+0x1C); x=M2C_FIELD(arg4,u32 *,0x18);
+ycoord=*(struct Coord*)((u8*)arg4+0x1C); x=(u32)M2C_FIELD(arg4,u32 *,0x18);
 mode=M2C_FIELD(arg0,s32 *,0xB1C);
 hx=(x>>31)+x; hy=(ycoord.value>>31)+ycoord.value; tableoff=mode*16;
 offx=arg2[1]+((s32)x>>1);
@@ -5490,38 +5490,48 @@ void fn_8025E83C(void *arg0, void *arg1, s32 arg2) {
     s32 i;
     u32 a0, b0;
     s32 ah, bh, am, bm; u32 h, m, l;
+    u32 b1;
+    s32 ah1, bh1, am1, bm1; u32 h1, m1, l1;
+    u32 b2;
+    s32 ah2, bh2, am2, bm2; u32 h2, m2, l2;
+    u32 b3;
+    s32 ah3, bh3, am3, bm3; u32 h3, m3, l3;
 
-    blk = (u32 *)((u8 *)arg1 + 4);
+#define AVG_WORD(b0, ah, am, bh, bm, h, m, l, k) \
+ah = a0 >> 24; am = (a0 >> 16) & 255; bh = b0 >> 24; bm = (b0 >> 16) & 255; \
+h = ah + 1; m = am + 1; h += bh; m += bm; \
+ah = (a0 >> 8) & 255; am = a0 & 255; bh = (b0 >> 8) & 255; bm = b0 & 255; \
+if (k == 0) { a0 = src0[1]; b0 = src1[1]; } \
+l = am + 1; l += bm; \
+h = (h << 23) & 0xFF000000; m = (m << 15) & 0xFF0000; m |= h; h = ah + 1; h += bh; h = (h << 7) & 0xFF00; h |= m; l = (l >> 1) & 255; \
+l |= h; dst[k] = l;
+#define CLIP_WORD(b0, ah, am, bh, bm, h, m, l, k) \
+ah = a0 >> 24; am = (a0 >> 16) & 255; bh = b0 >> 24; bm = (b0 >> 16) & 255; \
+h = ah + 1; m = am + 1; h += bh; m += bm; \
+h = (h >> 1) + dc[k * 4 + 0]; m = (m >> 1) + dc[k * 4 + 1]; h = clip[h]; m = clip[m]; \
+ah = (a0 >> 8) & 255; am = a0 & 255; bh = (b0 >> 8) & 255; bm = b0 & 255; \
+if (k == 0) { a0 = src0[1]; b0 = src1[1]; } \
+l = am + 1; l += bm; \
+h <<= 24; m = (m << 16) & 0xFF0000; m |= h; h = ah + 1; h += bh; h = (h >> 1) + dc[k * 4 + 2]; l = (l >> 1) + dc[k * 4 + 3]; h = clip[h]; l = clip[l]; h = (h << 8) & 0xFF00; h |= m; \
+l |= h; dst[k] = l;
+
+    blk = (u32 *)arg1;
     dc = M2C_FIELD(arg0, s16 **, 0x4);
     src0 = M2C_FIELD(arg0, u32 **, 0x8);
     src1 = M2C_FIELD(arg0, u32 **, 0xC);
     clip = M2C_FIELD(arg0, u8 **, 0x0);
     for (n = 0; n < 6; n++, arg2 <<= 1) {
-        dst = (u32 *)blk[0];
-        pitch = blk[1];
-        blk += 2;
+        dst = (u32 *)blk[n * 2 + 1];
+        pitch = blk[n * 2 + 2];
         if (((u32)dst & 0x1F) == 0) {
             if (arg2 >= 0) {
                 dc += 0x40;
                 for (i = 0; i < 8; i++) {
                     a0 = src0[0];
                     b0 = src1[0];
-
                     __dcbz(dst, 0);
-                    ah = a0 >> 24; am = (a0 >> 16) & 255; bh = b0 >> 24; bm = (b0 >> 16) & 255;
-h = ah + 1; m = am + 1; h += bh; m += bm;
-ah = (a0 >> 8) & 255; am = a0 & 255; bh = (b0 >> 8) & 255; bm = b0 & 255;
-a0 = src0[1]; b0 = src1[1];
-l = am + 1; l += bm;
-h = (h << 23) & 0xFF000000; m = (m << 15) & 0xFF0000; m |= h; h = ah + 1; h += bh; h = (h << 7) & 0xFF00; h |= m; l = (l >> 1) & 255;
-dst[0] = l | h;
-                    
-ah = a0 >> 24; am = (a0 >> 16) & 255; bh = b0 >> 24; bm = (b0 >> 16) & 255;
-h = ah + 1; m = am + 1; h += bh; m += bm;
-ah = (a0 >> 8) & 255; am = a0 & 255; bh = (b0 >> 8) & 255; bm = b0 & 255;
-l = am + 1; l += bm;
-h = (h << 23) & 0xFF000000; m = (m << 15) & 0xFF0000; m |= h; h = ah + 1; h += bh; h = (h << 7) & 0xFF00; h |= m; l = (l >> 1) & 255;
-dst[1] = l | h;
+                    AVG_WORD(b0, ah, am, bh, bm, h, m, l, 0)
+                    AVG_WORD(b0, ah, am, bh, bm, h, m, l, 1)
                     src0 += 2;
                     src1 += 2;
                     dst = (u32 *)((u8 *)dst + pitch);
@@ -5529,25 +5539,10 @@ dst[1] = l | h;
             } else {
                 for (i = 0; i < 8; i++) {
                     a0 = src0[0];
-                    b0 = src1[0];
-
+                    b1 = src1[0];
                     __dcbz(dst, 0);
-                    ah = a0 >> 24; am = (a0 >> 16) & 255; bh = b0 >> 24; bm = (b0 >> 16) & 255;
-h = ah + 1; m = am + 1; h += bh; m += bm;
-h = clip[(h >> 1) + dc[0]]; m = clip[(m >> 1) + dc[1]];
-ah = (a0 >> 8) & 255; am = a0 & 255; bh = (b0 >> 8) & 255; bm = b0 & 255;
-a0 = src0[1]; b0 = src1[1];
-l = am + 1; l += bm;
-h <<= 24; m = (m << 16) & 0xFF0000; m |= h; h = ah + 1; h += bh; h = clip[(h >> 1) + dc[2]]; l = clip[(l >> 1) + dc[3]]; h = (h << 8) & 0xFF00; h |= m;
-dst[0] = l | h;
-                    
-ah = a0 >> 24; am = (a0 >> 16) & 255; bh = b0 >> 24; bm = (b0 >> 16) & 255;
-h = ah + 1; m = am + 1; h += bh; m += bm;
-h = clip[(h >> 1) + dc[4]]; m = clip[(m >> 1) + dc[5]];
-ah = (a0 >> 8) & 255; am = a0 & 255; bh = (b0 >> 8) & 255; bm = b0 & 255;
-l = am + 1; l += bm;
-h <<= 24; m = (m << 16) & 0xFF0000; m |= h; h = ah + 1; h += bh; h = clip[(h >> 1) + dc[6]]; l = clip[(l >> 1) + dc[7]]; h = (h << 8) & 0xFF00; h |= m;
-dst[1] = l | h;
+                    CLIP_WORD(b1, ah1, am1, bh1, bm1, h1, m1, l1, 0)
+                    CLIP_WORD(b1, ah1, am1, bh1, bm1, h1, m1, l1, 1)
                     src0 += 2;
                     src1 += 2;
                     dc += 8;
@@ -5558,22 +5553,9 @@ dst[1] = l | h;
             dc += 0x40;
             for (i = 0; i < 8; i++) {
                 a0 = src0[0];
-                b0 = src1[0];
-
-                ah = a0 >> 24; am = (a0 >> 16) & 255; bh = b0 >> 24; bm = (b0 >> 16) & 255;
-h = ah + 1; m = am + 1; h += bh; m += bm;
-ah = (a0 >> 8) & 255; am = a0 & 255; bh = (b0 >> 8) & 255; bm = b0 & 255;
-a0 = src0[1]; b0 = src1[1];
-l = am + 1; l += bm;
-h = (h << 23) & 0xFF000000; m = (m << 15) & 0xFF0000; m |= h; h = ah + 1; h += bh; h = (h << 7) & 0xFF00; h |= m; l = (l >> 1) & 255;
-dst[0] = l | h;
-                
-ah = a0 >> 24; am = (a0 >> 16) & 255; bh = b0 >> 24; bm = (b0 >> 16) & 255;
-h = ah + 1; m = am + 1; h += bh; m += bm;
-ah = (a0 >> 8) & 255; am = a0 & 255; bh = (b0 >> 8) & 255; bm = b0 & 255;
-l = am + 1; l += bm;
-h = (h << 23) & 0xFF000000; m = (m << 15) & 0xFF0000; m |= h; h = ah + 1; h += bh; h = (h << 7) & 0xFF00; h |= m; l = (l >> 1) & 255;
-dst[1] = l | h;
+                b2 = src1[0];
+                AVG_WORD(b2, ah2, am2, bh2, bm2, h2, m2, l2, 0)
+                AVG_WORD(b2, ah2, am2, bh2, bm2, h2, m2, l2, 1)
                 src0 += 2;
                 src1 += 2;
                 dst = (u32 *)((u8 *)dst + pitch);
@@ -5581,24 +5563,9 @@ dst[1] = l | h;
         } else {
             for (i = 0; i < 8; i++) {
                 a0 = src0[0];
-                b0 = src1[0];
-
-                ah = a0 >> 24; am = (a0 >> 16) & 255; bh = b0 >> 24; bm = (b0 >> 16) & 255;
-h = ah + 1; m = am + 1; h += bh; m += bm;
-h = clip[(h >> 1) + dc[0]]; m = clip[(m >> 1) + dc[1]];
-ah = (a0 >> 8) & 255; am = a0 & 255; bh = (b0 >> 8) & 255; bm = b0 & 255;
-a0 = src0[1]; b0 = src1[1];
-l = am + 1; l += bm;
-h <<= 24; m = (m << 16) & 0xFF0000; m |= h; h = ah + 1; h += bh; h = clip[(h >> 1) + dc[2]]; l = clip[(l >> 1) + dc[3]]; h = (h << 8) & 0xFF00; h |= m;
-dst[0] = l | h;
-                
-ah = a0 >> 24; am = (a0 >> 16) & 255; bh = b0 >> 24; bm = (b0 >> 16) & 255;
-h = ah + 1; m = am + 1; h += bh; m += bm;
-h = clip[(h >> 1) + dc[4]]; m = clip[(m >> 1) + dc[5]];
-ah = (a0 >> 8) & 255; am = a0 & 255; bh = (b0 >> 8) & 255; bm = b0 & 255;
-l = am + 1; l += bm;
-h <<= 24; m = (m << 16) & 0xFF0000; m |= h; h = ah + 1; h += bh; h = clip[(h >> 1) + dc[6]]; l = clip[(l >> 1) + dc[7]]; h = (h << 8) & 0xFF00; h |= m;
-dst[1] = l | h;
+                b3 = src1[0];
+                CLIP_WORD(b3, ah3, am3, bh3, bm3, h3, m3, l3, 0)
+                CLIP_WORD(b3, ah3, am3, bh3, bm3, h3, m3, l3, 1)
                 src0 += 2;
                 src1 += 2;
                 dc += 8;
@@ -5606,6 +5573,8 @@ dst[1] = l | h;
             }
         }
     }
+#undef AVG_WORD
+#undef CLIP_WORD
 }
 #pragma opt_lifetimes reset
 #pragma global_optimizer reset
@@ -6093,6 +6062,8 @@ a+=stride; b+=stride; out+=2; if(loop.row==7) out+=16;
 #pragma use_lmw_stmw on
 #pragma dont_inline off
 #pragma use_lmw_stmw on
+#pragma dont_inline off
+#pragma use_lmw_stmw on
 void fn_80260324(void *arg0) {
  u32 *dst;
  u8 *p;
@@ -6309,6 +6280,8 @@ typedef struct MpvBlkPrm {
 #define NI_STORE2N(f) { s32 lq; lq = (f) * prm->qscale; quant = (lq * prm->qmat[prm->last]) >> 4; prm->coef[prm->last] = ((-((quant - 1) | 1)) * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last] + 0x400) >> 11; }
 /* non-intra: quant is materialised in its own register, the forced-odd level lives in val */
 #define NI_STORE3(f, neg) { s32 lq; lq = (f) * prm->qscale; quant = (lq * prm->qmat[prm->last]) >> 4; quant = quant - 1; quant |= 1; if (neg) prm->coef[prm->last] = ((-quant) * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last] + 0x400) >> 11; else prm->coef[prm->last] = (quant * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last] + 0x400) >> 11; }
+/* the same, with the forced-odd level built back in the product's register */
+#define NI_STORE4(f, neg) { s32 lq; lq = (f) * prm->qscale; lq = lq * prm->qmat[prm->last]; quant = lq >> 4; lq = quant - 1; lq |= 1; if (neg) prm->coef[prm->last] = ((-lq) * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last] + 0x400) >> 11; else prm->coef[prm->last] = (lq * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last] + 0x400) >> 11; }
 #define NI_COEF_PRM() {                                                                                   scan += prm->run;                                                                                    prm->last = *++scan;                                                                                 NI_STORE_RL();                                                                                   }
 #define IN_COEF_PRM() {                                                                                   scan += prm->run;                                                                                    prm->last = *++scan;                                                                                 IN_STORE_RL();                                                                                   }
 #define IN_COEF_PRM_B() {                                                                                 \
@@ -8421,10 +8394,10 @@ finish:
 #pragma scheduling 750
 #pragma cplusplus on
 extern "C" s32 fn_80267624(void *mpv, MpvBlkPrm *prm) {
+    s32 tmp;
     s8 *scan;
     u32 current;
     s32 index;
-    s32 tmp;
     u32 next;
     s32 level;
     s32 run;
@@ -8493,7 +8466,7 @@ decoded:
     NI_ADVANCE(prm->len);
     scan = M2C_FIELD(mpv, s8 **, 0x9AC) + prm->run;
     prm->last = prm->first = *scan;
-    {s32 lv=prm->level*2+1; tmp=((prm->qmat[prm->last]*(lv*prm->qscale))>>4)-1; quant=tmp|1; if(prm->sign)quant=-quant; prm->coef[prm->last]=(quant*M2C_FIELD(mpv,s16**,0x9B4)[prm->last]+0x400)>>11;}
+    {s32 lv=prm->level*2+1; s32 prod=prm->qmat[prm->last]*(lv*prm->qscale); tmp=(prod>>4)-1; quant=tmp|1; if(prm->sign)quant=-quant; prm->coef[prm->last]=(quant*M2C_FIELD(mpv,s16**,0x9B4)[prm->last]+0x400)>>11;}
     for (;;) {
         bits = current;
         if (count) bits |= next >> (32 - count);
