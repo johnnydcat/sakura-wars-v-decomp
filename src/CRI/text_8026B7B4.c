@@ -5245,11 +5245,12 @@ void fn_8026B7B4(void);
 #pragma cplusplus off
 #pragma cplusplus reset
 #pragma push
+#pragma opt_lifetimes off
 void fn_8026B7B4(void) {
  s32 fn_8026C168(void);
  void fn_8026B944(void);
- s32 i,j;
  f64 row,product;
+ s32 i,j;
  s_coefHandle=fn_8026C168();
  for(i=0;i<8;i++) {
   row=lbl_803D1648[i];
