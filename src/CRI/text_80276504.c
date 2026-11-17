@@ -6168,8 +6168,7 @@ u8 *state;
 void *decoder;
 u8 *packet;
 void *logger,*other,*display;
-struct {s32 value;} option;
-s32 mode,height,changed,found,codec,enabled,test,delta,limit,channel,first,lastTime,id;
+s32 feature,mode,height,changed,found,codec,enabled,test,delta,limit,channel,first,lastTime,id;
 
 void (*callback)(s32,s32,s32);
 s32 cbarg;
@@ -6198,8 +6197,8 @@ if(result)return result;
 if(*status==-2)return 0;
 *status=fn_80257EB0(decoder,packet);
 if(*status)return fn_80272BE8((s32)self,0xff000f05);
-option.value=mask&0x40;
-if(option.value&&fn_8027AB18(self,M2C_FIELD(packet,s32*,0),M2C_FIELD(packet,s32*,4))){*status=-2;return 0;}
+feature=mask&0x40;
+if(feature&&fn_8027AB18(self,M2C_FIELD(packet,s32*,0),M2C_FIELD(packet,s32*,4))){*status=-2;return 0;}
 mode=M2C_FIELD(packet,s32*,0x18);
 if(mode==1)M2C_FIELD(state,s32*,0xfc)=0;
 else if(M2C_FIELD(self,s32*,0x40)==3){
@@ -6212,7 +6211,7 @@ fn_802581F8(decoder,0,(s32*)((u8*)self+0x3908));
 id=M2C_FIELD(packet,s32*,0x30);
 if(M2C_FIELD(state,s32*,0x94)!=id){M2C_FIELD(state,s32*,0x94)=id;M2C_FIELD(state,s32*,0x98)=1;}
 else M2C_FIELD(state,s32*,0x98)=0;
-if(option.value){
+if(feature){
 callback=M2C_FIELD(self,void(**)(s32,s32,s32),0xd64);cbarg=M2C_FIELD(self,s32*,0xd68);
 if(callback){found=fn_80257470(input[0],input[1],1);if(found)callback(cbarg,input[0],found+4-input[0]);}
 }
@@ -6341,8 +6340,8 @@ void fn_80276F54(u8 *arg0, u8 *arg1, s32 arg2) {
     typedef struct { s16 a; s16 b; } RingEnt;
     typedef struct { s32 w[11]; } Blk44;
     void fn_8027F824(s32 *, s32 *, s32 *);
-    s32 end;
     s32 start;
+    s32 end;
     RingEnt *ring;
     u8 *mgr;
     u8 *p;
@@ -6495,7 +6494,6 @@ s64 fn_80286634(s64,s64,s64);
 extern const s32 lbl_803D1EE0[];
 extern u8 lbl_803D1C28[];
 const s32 *tabBase=(const s32*)(lbl_803D1C28);
-struct { const s32 *p; } fpsTab;
 s32 rate;
 s32 fps;
 s32 ticks;
@@ -6504,8 +6502,7 @@ struct {s32 value;} last;
 s32 frames;
 s32 tens;
 const s32 *table;
-fpsTab.p=(const s32*)((u8*)lbl_803D1C28+0x3c);
-fps=fpsTab.p[index];
+fps=((const s32 (*)[15])lbl_803D1C28)[1][index];
 rate=lbl_803D1EE0[index];
 ticks=(s32)fn_80286634(time,rate*2,90000000);
 frames=ticks>>1;
@@ -6700,7 +6697,7 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     void fn_80279650(u8 *, s32 *, s32);
     s32 *dim = arg1;
     s32 sizeA;
-    s32 W, H, oldW, oldH;
+    s32 W, H;
     s32 rawW, rawH;
     struct DimValue {s32 v;} width,height;
     s32 count, total, n, i, m, used; u8 *buf;
@@ -6711,10 +6708,8 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     self = arg0;
     ctx = (u8 *)arg0 + 0x27f8;
     rawW=dim[0]; rawH=dim[1];
-    oldW=(self->w+15)/16*16;
-    oldH=(self->h+15)/16*16;
-    sizeA=oldH*((oldW+31)/32*32)+(oldH/2)*((oldW/2+31)/32*32)*2+32;
-    
+    sizeA=FrameSizeRaw_80277C5C(self->w,self->h);
+
     W = (rawW + 15) / 16 * 16;
     H = (rawH + 15) / 16 * 16;
     arg2=FrameSizeRaw_80277C5C(rawW,rawH);
@@ -7904,10 +7899,23 @@ void fn_8027A054(s32 arg0) {
 }
 
 #pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static void CriCmdSetParam(s32 *t, s32 base, s32 count, s32 stride) {
+    t[0] = base;
+    t[1] = count;
+    t[2] = stride;
+    t[3] = base;
+    t[4] = 0;
+}
+#pragma pop
+
+#pragma push
 #pragma opt_store_scheduling on
 #pragma cplusplus off
 s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride);
 #pragma cplusplus reset
+#pragma opt_store_scheduling off
 s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
     s32 fn_80272BE8(M2C_UNK, M2C_UNK);
     s32 *t = (s32 *)(arg0 + 0x38F8);
@@ -7940,6 +7948,7 @@ s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
     }
     return 0;
 }
+#pragma opt_store_scheduling reset
 #pragma pop
 
 #pragma cplusplus off
@@ -10339,6 +10348,8 @@ s32 fn_8027E1B4(void *arg0, s32 arg1) {
 #pragma optimization_level 1
 #pragma cplusplus off
 void fn_8027E224(void *arg0);
+#pragma cplusplus reset
+#pragma cplusplus off
 #pragma cplusplus reset
 void fn_8027E224(void *arg0) {
     s32 fn_80270BDC(s32);
