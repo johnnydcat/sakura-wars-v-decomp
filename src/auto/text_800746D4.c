@@ -30,7 +30,6 @@ extern const Vec3 lbl_803C9750;
 
 #pragma peephole on
 #pragma use_lmw_stmw on
-#pragma scheduling 7400
 void fn_800746D4(void) {
     lbl_803E7FC0.entries[0].pos = lbl_803E8338;
     lbl_803E7FC0.entries[1].pos = lbl_803E8344;
