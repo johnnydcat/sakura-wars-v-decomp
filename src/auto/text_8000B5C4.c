@@ -6220,8 +6220,6 @@ f32 fn_80013480(s32 arg0, s32 arg1) {
 #pragma scheduling 604
 #pragma opt_store_scheduling off
 extern "C" s32 fn_80013520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-#pragma opt_store_scheduling on
-#pragma scheduling 604
     void *fn_803B0BC0(void *, s32, s32, s32);
     void *fn_8001787C(s32);
     void *fn_800BCC64(void *, s32, s32);
@@ -6237,6 +6235,7 @@ extern "C" s32 fn_80013520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     extern s32 lbl_803B6F50[7];
     extern f32 lbl_80570E7C;
     typedef struct Tbl7 { s32 w[7]; } Tbl7;
+    Tbl7 tbl;
     void *obj;
     void *buf;
     s32 *p;
@@ -6270,20 +6269,15 @@ extern "C" s32 fn_80013520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     M2C_FIELD(arg0, s32 *, 0xC8) = arg5;
     fn_803B0320((s32) obj, fv);
     fn_800138F0(arg0, fn_8000FBD0());
-    {
-        Tbl7 tbl = *(Tbl7 *) lbl_803B6F50;
-        p = &tbl.w[0];
-        M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0), s32 *, 0x15C) = id;
-        for (; *p; ++p) {
-            if (fn_8021C530(arg2, *p) == 0) {
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0), s32 *, 0x15C) = 1;
-                break;
-            }
+    tbl = *(Tbl7 *) lbl_803B6F50;
+    M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0), s32 *, 0x15C) = id;
+    for (p = tbl.w; *p; ++p) {
+        if (fn_8021C530(arg2, *p) == 0) {
+            M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0), s32 *, 0x15C) = 1;
+            break;
         }
     }
     return 1;
-#pragma opt_store_scheduling reset
-#pragma scheduling reset
 }
 #pragma opt_store_scheduling reset
 #pragma opt_store_scheduling reset
@@ -31383,7 +31377,6 @@ extern "C" void fn_8004D754(void *arg0) {
  }
 }
 #pragma cplusplus reset
-#pragma scheduling reset
 #pragma auto_inline on
  void fn_8004D894(void *arg0) {
 
