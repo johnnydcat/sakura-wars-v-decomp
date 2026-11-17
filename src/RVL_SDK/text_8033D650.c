@@ -1570,7 +1570,7 @@ return 1;
 }
 
 extern f32 lbl_805754AC;
-#pragma global_optimizer on
+#pragma global_optimizer off
 void fn_8033E9F0(KPadDpd8033E9F0 *kp, s8 valid) {
     Vec2D690 pos, vec;
     f32 f, vlen;
@@ -2470,7 +2470,7 @@ extern f32 lbl_80570680,lbl_80570684,lbl_805754A8,lbl_805754B4,lbl_805754BC,lbl_
     u8 value;
     if ((s32) lbl_80570664 == 0) {
         fn_802C1990();
-        base = lbl_804E8200;
+        base = &lbl_804E8200[0];
         memset(base, 0, 0x15E0);
         value = fn_802C5700();
         temp_f29 = lbl_805754B4;
