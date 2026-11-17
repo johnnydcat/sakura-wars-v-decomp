@@ -33105,7 +33105,7 @@ s32 fn_80051528(void) {
 #pragma dont_inline off
 #pragma global_optimizer off
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
 void fn_80051530(void *arg0) {
 void fn_800537EC(void *); s32 fn_80053948(void *); s32 fn_800539CC(void *);
 s32 fn_8037D2CC(s32,s32,s32); f32 fn_80381560(s32);
@@ -33270,11 +33270,11 @@ f32 step;
         v70[1] = 0;
         v70[2] = 0;
         v70[3] = 0;
-        decoded = SwapF32PairV_80051A70(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x14));
+        decoded = SwapF32PairB_80051A70((f32 *) ((u8 *) M2C_FIELD(arg0, void **, 0x2C) + 0x14));
         M2C_FIELD(v70, f32 *, 0) = decoded;
-        decoded = SwapF32PairV_80051A70(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x18));
+        decoded = SwapF32PairB_80051A70((f32 *) ((u8 *) M2C_FIELD(arg0, void **, 0x2C) + 0x18));
         M2C_FIELD(v70, f32 *, 4) = decoded;
-        decoded = SwapF32PairV_80051A70(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x1C));
+        decoded = SwapF32PairB_80051A70((f32 *) ((u8 *) M2C_FIELD(arg0, void **, 0x2C) + 0x1C));
         M2C_FIELD(v70, f32 *, 8) = decoded;
         fn_803A11D0(M2C_FIELD(arg0, void **, 0x54), M2C_FIELD(arg0, void **, 0x54), v70);
     }
