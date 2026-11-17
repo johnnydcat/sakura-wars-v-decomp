@@ -8901,12 +8901,6 @@ static inline void ClearHookCounts80245CF0(s32 *counts) {
 #pragma peephole off
 #pragma opt_propagation off
 #pragma opt_strength_reduction off
-#pragma cplusplus off
-void fn_80245CF0(void);
-#pragma cplusplus reset
-#pragma cplusplus off
-void fn_80245CF0(void);
-#pragma cplusplus reset
 #pragma opt_propagation on
 #pragma peephole 4
 #pragma peephole 2
