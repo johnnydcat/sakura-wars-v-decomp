@@ -25,20 +25,10 @@ extern Vec3 lbl_803E8338, lbl_803E8344, lbl_803E8350;
 extern Vec3 lbl_803E835C, lbl_803E8368, lbl_803E8374;
 extern const Vec3 lbl_803C9750;
 
-#pragma scheduling 7400
+#pragma peephole on
 #pragma use_lmw_stmw on
-#pragma peephole off
 #pragma scheduling 7400
-#pragma use_lmw_stmw on
-#pragma peephole off
-#pragma scheduling 7400
-#pragma use_lmw_stmw on
-#pragma peephole off
-#pragma scheduling 7400
-#pragma use_lmw_stmw on
-#pragma peephole off
-#pragma scheduling 750
-#pragma scheduling 7400
+#pragma opt_propagation off
 void fn_800746D4(void) {
     lbl_803E7FC0.entries[0].pos = lbl_803E8338;
     lbl_803E7FC0.entries[1].pos = lbl_803E8344;
