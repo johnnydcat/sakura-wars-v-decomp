@@ -3367,6 +3367,7 @@ extern "C" void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     extern f32 lbl_805750EC;
     f32 value2;
     f32 value1;
+    s32 zero;
     s32 i;
 
     fn_80298900();
@@ -3389,9 +3390,9 @@ extern "C" void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     for (i = 0; i < 16; i++) {
         M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = -1;
     }
-    arg1 = 0;
+    zero = 0;
     for (i = 0; i < 16; i++) {
-        M2C_FIELD(arg0, s32 *, 0x100 + i * 4) = arg1;
+        M2C_FIELD(arg0, s32 *, 0x100 + i * 4) = zero;
     }
 }
 #pragma cplusplus reset
@@ -3717,7 +3718,7 @@ s32 fn_802A0080(s32 arg0, s32 arg1) {
 #pragma cplusplus on
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-#pragma opt_common_subs off
+#pragma opt_common_subs on
 #pragma opt_dead_assignments off
 extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
   s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
