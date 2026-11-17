@@ -25,6 +25,14 @@ static inline void CriResetBlockE92C(void *p) {
     words[4]=0; words[5]=0; words[6]=0; words[7]=0;
     ((s16*)p)[16]=0; ((s16*)p)[17]=0;
 }
+static inline void CriSetCallbacksE92C(void *h, void *a, void *b, void *c, void *d, void *e) {
+    M2C_FIELD(h, void **, 0xD98) = a;
+    M2C_FIELD(h, void **, 0xD9C) = b;
+    M2C_FIELD(h, s32 *, 0xDA0) = 0;
+    M2C_FIELD(h, void **, 0xDA4) = c;
+    M2C_FIELD(h, void **, 0xDA8) = d;
+    M2C_FIELD(h, void **, 0xDAC) = e;
+}
 #pragma pop
 typedef struct HookOwner57B40 { s32 address; } HookOwner57B40;
 extern void *lbl_80471E10[];
@@ -6555,11 +6563,11 @@ minutes+=table[6]*tens;
 } else {
 normal:
 remain=frames/fps;
+last.value=frames-remain*fps;
 tens=remain/60;
 seconds=remain%60;
 hours=tens/60;
 minutes=tens%60;
-last.value=frames%fps;
 }
 M2C_FIELD(out,s32*,8)=hours;
 M2C_FIELD(out,s32*,12)=minutes;
@@ -6717,13 +6725,15 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     s32 fn_80272BE8(s32, s32);
     void fn_80279650(u8 *, s32 *, s32);
     s32 *dim = arg1;
+    Dec *self;
     s32 sizeA;
     s32 W, H, oldW, oldH;
     s32 rawW=dim[0], rawH=dim[1];
     struct DimValue {s32 v;} width,height;
-    s32 count, total, n, i, m, used; u8 *buf;
+    u8 *buf; s32 used, m, i, n, total, count;
+    void *out;
     u8 *ctx;
-    Dec *self;
+
 
     self = arg0;
     ctx = (u8 *)arg0 + 0x27f8;
@@ -6735,7 +6745,7 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     H = (rawH + 15) / 16 * 16;
     arg2=FrameSizeRaw_80277C5C(rawW,rawH);
     count = self->count;
-    arg1 = self->out;
+    out = self->out;
     width=*(struct DimValue*)&W; height=*(struct DimValue*)&H;
     if (arg2 * 2 > sizeA * 2) {
         return fn_80272BE8((s32)self, 0xFF000F17);
@@ -6761,7 +6771,7 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
         }
     }
 
-    SetPlanes_80277C5C(arg1, self->cur, width.v, height.v);
+    SetPlanes_80277C5C(out, self->cur, width.v, height.v);
     if (self->mode == 3) {
         m = 14;
         if (n < 14) {
@@ -10626,7 +10636,12 @@ s32 fn_8027F458(void *, s32 *, s32 *);
 s32 fn_8027F494(void *, s32 *, s32 *);
 s32 fn_8027F518(void *, s32 *, s32 *);
 
-    fn_8027E92C_setCallbacks(arg0, (void *) &fn_8027F380, (void *) &fn_8027F3E8, 0, (void *) &fn_8027F458, (void *) &fn_8027F494, (void *) &fn_8027F518);
+    M2C_FIELD(arg0, void * *, 0xD98) = (void *) &fn_8027F380;
+    M2C_FIELD(arg0, void * *, 0xD9C) = (void *) &fn_8027F3E8;
+    M2C_FIELD(arg0, s32 *, 0xDA0) = 0;
+    M2C_FIELD(arg0, void * *, 0xDA4) = (void *) &fn_8027F458;
+    M2C_FIELD(arg0, void * *, 0xDA8) = (void *) &fn_8027F494;
+    M2C_FIELD(arg0, void * *, 0xDAC) = (void *) &fn_8027F518;
     M2C_FIELD(arg1, s32 *, 0x18) = 0;
     M2C_FIELD(arg1, s32 *, 0x1C) = 0;
     M2C_FIELD(arg1, s32 *, 0x20) = 0;
