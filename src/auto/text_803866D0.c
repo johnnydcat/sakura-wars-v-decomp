@@ -10895,7 +10895,7 @@ void fn_8039B944(s32 arg0, s32 arg1) {
     const f32 lightDefaultA8039[4] = {0.0f, 0.0f, 0.0f, 1.0f};
     const f32 lightDefaultB8039[4] = {0.0f, 0.0f, 0.0f, 0.0f};
     const f32 lightDefaultC8039[8] = {0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f};
-    static const f32 lightDefaultD8039[20] = {0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f};
+    const f32 lightDefaultD8039[20] = {0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f};
 void fn_8039B950(void) {
     extern s32 lbl_8056E020[];
     void fn_8039EBFC();
