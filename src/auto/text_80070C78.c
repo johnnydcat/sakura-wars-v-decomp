@@ -21,36 +21,34 @@ typedef struct Data80070C78 {
 
 extern const V3_80070C78 lbl_803C9750;
 
-u8 lbl_803E7C98[0x100] = { 0, 0, 0, 1 };
-u8 lbl_803E7D98[0x118] = { 0, 0, 0, 1 };
+typedef struct { Entry80070C78 face[7]; u8 msg[0x74]; } FaceTable80070C78;
+typedef struct { Entry80070C78 sprite[3]; u8 msg[0xDC]; } SpriteTable80070C78;
 
-V3_80070C78 lbl_803E7EB0 = { 0, 0, (s32)0x8006FF48 };
-V3_80070C78 lbl_803E7EBC = { 0, 0, (s32)0x8006FF74 };
-V3_80070C78 lbl_803E7EC8 = { 0, 0, (s32)0x800705D4 };
-V3_80070C78 lbl_803E7ED4 = { 0, 0, (s32)0x8006FFBC };
-V3_80070C78 lbl_803E7EE0 = { 0, 0, (s32)0x800703E4 };
-V3_80070C78 lbl_803E7EEC = { 0, 0, (s32)0x800704E4 };
-V3_80070C78 lbl_803E7EF8 = { 0, 0, (s32)0x80070A14 };
-V3_80070C78 lbl_803E7F04 = { 0, 0, (s32)0x80070A60 };
-#pragma peephole off
-#pragma peephole off
-#pragma pool_data on
-#pragma pool_data on
+static FaceTable80070C78 lbl_803E7C98 = { { { { 1 } } } };
+static SpriteTable80070C78 lbl_803E7D98 = { { { { 1 } } } };
+
+static V3_80070C78 lbl_803E7EB0 = { 0, 0, (s32)0x8006FF48 };
+static V3_80070C78 lbl_803E7EBC = { 0, 0, (s32)0x8006FF74 };
+static V3_80070C78 lbl_803E7EC8 = { 0, 0, (s32)0x800705D4 };
+static V3_80070C78 lbl_803E7ED4 = { 0, 0, (s32)0x8006FFBC };
+static V3_80070C78 lbl_803E7EE0 = { 0, 0, (s32)0x800703E4 };
+static V3_80070C78 lbl_803E7EEC = { 0, 0, (s32)0x800704E4 };
+static V3_80070C78 lbl_803E7EF8 = { 0, 0, (s32)0x80070A14 };
+static V3_80070C78 lbl_803E7F04 = { 0, 0, (s32)0x80070A60 };
+#pragma use_lmw_stmw on
 void fn_80070C78(void) {
- Entry80070C78 *d = (Entry80070C78 *)lbl_803E7C98;
- Entry80070C78 *e = (Entry80070C78 *)lbl_803E7D98;
- const V3_80070C78 *def = (const V3_80070C78 *)&lbl_803C9750;
- d[0].v = lbl_803E7EB0;
- d[1].v = lbl_803E7EBC;
- d[2].v = lbl_803E7EC8;
- d[3].v = lbl_803E7ED4;
- d[4].v = lbl_803E7EE0;
- d[5].v = lbl_803E7EEC;
- d[6].v = *def;
- e[0].v = lbl_803E7EF8;
- e[1].v = lbl_803E7F04;
- e[2].v = *def;
+    lbl_803E7C98.face[0].v = lbl_803E7EB0;
+    lbl_803E7C98.face[1].v = lbl_803E7EBC;
+    lbl_803E7C98.face[2].v = lbl_803E7EC8;
+    lbl_803E7C98.face[3].v = lbl_803E7ED4;
+    lbl_803E7C98.face[4].v = lbl_803E7EE0;
+    lbl_803E7C98.face[5].v = lbl_803E7EEC;
+    lbl_803E7C98.face[6].v = lbl_803C9750;
+    lbl_803E7D98.sprite[0].v = lbl_803E7EF8;
+    lbl_803E7D98.sprite[1].v = lbl_803E7F04;
+    lbl_803E7D98.sprite[2].v = lbl_803C9750;
 }
+#pragma use_lmw_stmw reset
 
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B3090)(void) = fn_80070C78;
