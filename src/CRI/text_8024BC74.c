@@ -9863,15 +9863,20 @@ void fn_80256028(void *arg0) {
 #pragma cplusplus off
 void fn_80256080(void *arg0);
 #pragma cplusplus reset
-static inline void init56080(void *p, s32 mode, s32 *base) {
+static inline void init56080(void *p) {
+    s32 mode;
+    CriEntries56080 entries;
     s32 height;
     s32 width;
+    mode = 4;
+    entries.p = (s32 *)((u8 *)p + 0xAA4);
+    if (M2C_FIELD(p, s32 *, 0xB24) == 0) mode = -1;
     height = M2C_FIELD(p, s16 *, 0xC0E);
     width = M2C_FIELD(p, s16 *, 0xC0C);
-    base[1] = width;
+    entries.p[1] = width;
     M2C_FIELD(p, s32 *, 0xAA0) = mode;
-    base[3] = width;
-    base[5] = height; base[7] = height; base[9] = height; base[11] = height;
+    entries.p[3] = width;
+    entries.p[5] = height; entries.p[7] = height; entries.p[9] = height; entries.p[11] = height;
 }
 void fn_80256080(void *arg0) {
  CriEntries56080 entries;
