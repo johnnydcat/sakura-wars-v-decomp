@@ -1800,7 +1800,7 @@ extern S8044E4F0 lbl_8044E4F0;
 #pragma push
 #pragma opt_common_subs reset
 #pragma global_optimizer off
-#pragma scheduling 7400
+#pragma scheduling off
 void fn_80229948(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern u8 lbl_803CA768[];
@@ -1853,7 +1853,8 @@ void fn_802299FC(void) {
     extern S8044E4F0 lbl_8044E4F0;
     S8044E4F0 *p = (S8044E4F0 *) (s32 *) &lbl_8044E4F0;
 
-    if (!--p->count) {
+    --p->count;
+    if (p->count == 0) {
         fn_8022B988();
         p->j = 1;
         p->i = -1;
@@ -2544,9 +2545,7 @@ loop_84:
             lbl_8044ED74 = 0;
             return lbl_8044ED6C;
         }
-        temp_r0_11 = var_r4 * 2;
-        var_r4 += 1;
-        var_r28[var_r4-1] = (s16) var_r7;
+        var_r4 += 1; var_r28[var_r4-1] = (s16)var_r7;
         lbl_8044ED60 = var_r4;
 block_97:
         if (var_r4 >= (s32) M2C_FIELD(temp_r30,s32*,0x8)) {
@@ -3491,15 +3490,14 @@ void fn_802371B0(void);
 void fn_80244ED8(s32);
 M2C_UNK fn_802305E0(s32);
 
-Unk8022CEE0 *state = &lbl_80450E10;
-s32 *cnt = &state->count;
+Unk8022CEE0 *state = (Unk8022CEE0 *)(u32)&lbl_80450E10;
 u8 *p;
 s32 i;
-if(*cnt<=0) {
+if(state->count<=0) {
 fn_80244ED8((s32)(lbl_803CAFF8+0x33));
 return;
 }
-if(--*cnt==0) {
+if(--state->count==0) {
 fn_80230878();
 fn_80249860();
 fn_802299FC();
@@ -3814,8 +3812,7 @@ void fn_8022D670(void *arg0) {
 #pragma use_lmw_stmw on
 #pragma opt_propagation on
 #pragma push
-#pragma use_lmw_stmw on
-#pragma opt_propagation on
+#pragma opt_propagation off
 void fn_8022D6A8(void *arg0) {
  s32 fn_802356A0(void *); s32 fn_802355B8(void *); s32 fn_80235478();
  s32 fn_802355B0(s32); s32 fn_802355C0(s32);
@@ -3823,13 +3820,11 @@ void fn_8022D6A8(void *arg0) {
  M2C_UNK *fn_80234DF4(void); M2C_UNK fn_8023807C(s32,s32); void fn_802353C0(void *); M2C_UNK fn_802353CC(void *);
  M2C_UNK memcpy();
  extern u8 lbl_803CB248[]; extern void (*lbl_80451A9C[])(void *, s32);
- s32 remaining;
  BufRange range, rest;
  void *handle; void *stream; s32 n; s32 a, b, c; s32 type;
  stream=M2C_FIELD(arg0,void**,8);handle=M2C_FIELD(arg0,void**,4);
  M2C_FIELD(*(void**)stream,void (**)(void*,s32,s32,BufRange*),0x18)(stream,1,0xC800,&range);
- remaining=range.size;
- if(remaining<=0){
+ if ((range.size > 0) == 0){
   M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x1C)(stream,1,&range);
   return;
  }
@@ -3838,8 +3833,7 @@ void fn_8022D6A8(void *arg0) {
   for(p=(char*)range.start,i=0;i<0;p++,i++){ if(*p!=0)break; }
   fn_802449D0(&range,i,&rest,&range);
   M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x20)(stream,0,&rest);
-  remaining=range.size;
-  if(remaining<0x10){
+  if ((range.size >= 0x10) == 0){
    M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x1C)(stream,1,&range);
    return;
   }
