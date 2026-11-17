@@ -284,8 +284,6 @@ static inline void ExiUnlock80214A08(s32 level) {
 #pragma opt_propagation off
 #pragma push
 #pragma opt_propagation off
-#pragma push
-#pragma opt_propagation off
 s32 fn_80214A08(s32 arg0, s32 arg1) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
@@ -309,6 +307,7 @@ s32 fn_80214A08(s32 arg0, s32 arg1) {
 #pragma scheduling reset
 #pragma push
 #pragma push
+#pragma scheduling 750
 s32 fn_80214A88(s32 arg0, s32 arg1) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
@@ -352,6 +351,7 @@ s32 fn_80214A88(s32 arg0, s32 arg1) {
     OSRestoreInterrupts(level);
     return 0;
 }
+#pragma scheduling reset
 void fn_80214B98(void) {
 
 }
@@ -360,7 +360,7 @@ void fn_80214B9C(void) {
 
 }
 
-#pragma scheduling 7400
+#pragma scheduling 601
 #pragma opt_propagation on
 s32 fn_80214BA0(void *arg0, s32 len, s32 dir) {
     u32 v;
