@@ -4487,3 +4487,4 @@ void fn_8006EDB4(void) {
     M2C_FIELD(s, s32 *, 0x58) = 6;
     M2C_FIELD(s, s32 *, 0x5C) = enabled;
 }
+#pragma pop
