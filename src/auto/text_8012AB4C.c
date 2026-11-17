@@ -7,7 +7,8 @@ extern const InitVec8013C420 lbl_803BF5C8[4];
 #pragma dont_inline off
 #pragma always_inline on
 static inline void CopyInitVec8013C420(void *dst, const InitVec8013C420 *src) {
-    *(InitVec8013C420*)dst = *src;
+    u32 *out = (u32*)dst;
+    out[0]=src->v[0]; out[1]=src->v[1]; out[2]=src->v[2]; out[3]=src->v[3];
 }
 #pragma pop
 M2C_UNK fn_801C19C8(void *, s32);
@@ -18096,14 +18097,15 @@ extern "C" s32 fn_80143794(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     s16 sx, sy, px, py;
     s16 cx1, cx2, cy1, cy2;
     s16 count;
-    void *posA, *posB, *obj;
+    Vec4 *posA, *posB;
+    void *obj;
     s32 swap, rx, ry;
     s16 prevX, prevY;
     s16 i, ady;
     f32 height, scale;
     u32 flags;
     s32 kind;
-    u32 pointerSwap;
+    s32 pointerSwap;
     s16 tx1, tx2, ty1, ty2;
 
     if (M2C_FIELD(arg1, s8 *, 0x84) == 2) {
@@ -18113,8 +18115,8 @@ extern "C" s32 fn_80143794(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
     if (M2C_FIELD(arg1, s32 *, 0x40) == 1) {
     height = M2C_FIELD(arg1, f32 *, 0x20);
-    posA = (u8 *)arg1 + 0x10;
-    posB = arg1;
+    posA = (Vec4 *)arg1 + 1;
+    posB = (Vec4 *)arg1;
     fn_801428B4((void *)arg0, &x1, &y1, arg1);
     fn_801428B4((void *)arg0, &x2, &y2, posA);
 
@@ -18128,9 +18130,9 @@ extern "C" s32 fn_80143794(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
         if (y1 > y2) swap = 1;
     }
     if (swap) {
-        pointerSwap = *(u32 *)&posB ^ *(u32 *)&posA;
-        *(u32 *)&posA ^= pointerSwap;
-        *(u32 *)&posB = pointerSwap ^ *(u32 *)&posA;
+        pointerSwap = *(s32 *)&posB ^ *(s32 *)&posA;
+        *(s32 *)&posA ^= pointerSwap;
+        *(s32 *)&posB = pointerSwap ^ *(s32 *)&posA;
         x2 ^= (x1 ^= x2); x1 = x2 ^ x1;
         y2 ^= (y1 ^= y2); y1 = y2 ^ y1;
     }
@@ -18784,9 +18786,9 @@ extern "C" s32 fn_80145118(const void *arg0,s16 arg1,s16 arg2,s16 arg3,s16 arg4,
  s32 fn_80145AF0(void *const *,s32);
  s16 ymax,y,x,xmin,xmax;
  void *map; void *cell; s32 n;
- map=M2C_FIELD(arg0,void **,0x34);
  xmin=(s16)(arg1-arg3);
  xmax=(s16)(arg1+arg3);
+ map=M2C_FIELD(arg0,void **,0x34);
  if(M2C_FIELD(map,s32 *,0x7C)==0) {
  s32 limit=M2C_FIELD(map,s16 *,0x78)-1;
  xmin=xmin<0?0:xmin;
