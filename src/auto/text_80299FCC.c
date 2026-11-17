@@ -1967,7 +1967,7 @@ void *fn_8029C4D0(GroupList *arg0,s32 arg1) {
 #pragma opt_propagation off
 #pragma global_optimizer on
 #pragma opt_dead_code on
- s32 fn_8029C5E0(GroupList *arg0, u32 arg1, u32 arg2) {
+s32 fn_8029C5E0(GroupList *arg0, u32 arg1, u32 arg2) {
 M2C_UNK fn_802B1800(void*,s32);M2C_UNK fn_802B1960(s32,s32);
 M2C_UNK fn_80342570(s32,s32);M2C_UNK fn_80342420(s32);s32 fn_80342390(u32,u32,s32);
 void *fn_80342450(s32,s32,s32);M2C_UNK fn_802B1930(s32,s32*,void*);
@@ -1980,8 +1980,8 @@ if(arg0->handle==0) return 0;
 block=fn_80342450(arg0->handle,0x14,4);
 if(block==0){ok=0;}else{nn=block;if(nn!=0){InitCallbackLinks((GroupLink*)nn);InitCallbackLinks((GroupLink*)((u8*)nn+0xC));M2C_FIELD(nn,s32*,8)=0;M2C_FIELD(block,void**,0xC)=(u8*)nn+0xC;M2C_FIELD(block,void**,0x10)=(u8*)nn+0xC;}pos1=(s32)arg0+8;fn_802B1930((s32)arg0+4,&pos1,nn);ok=1;}
 if(!ok) return 0;
- return 1;
- }
+return 1;
+}
  #pragma pop
 #pragma cplusplus reset
 #pragma global_optimizer reset
@@ -3353,6 +3353,7 @@ return (s32)arg0;
 #pragma global_optimizer reset
 #pragma opt_strength_reduction reset
 #pragma cplusplus on
+#pragma opt_lifetimes off
 extern "C" void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80298900();
     extern f32 lbl_805750E8;
@@ -3387,6 +3388,7 @@ extern "C" void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
         M2C_FIELD(arg0, s32 *, 0x100 + i * 4) = zero;
     }
 }
+#pragma opt_lifetimes reset
 #pragma cplusplus reset
 #pragma opt_common_subs reset
 #pragma opt_common_subs reset
