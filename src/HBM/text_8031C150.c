@@ -212,14 +212,6 @@ static inline void HBMSetVolumeAllPool(void *arg0, const f32 *pool) {
   ((void (*)(void *, s32))fn_80319D80)(M2C_FIELD(p,void**,0x2AC), 1);
  }
 }
-static inline void HBMVolumeSwap8031C150(void *arg0, const f32 *pool) {
- s32 i;
- u8 *p;
- for (i = 0, p = (u8*)arg0; i < 4; i++, p += 4) {
-     ((void (*)(void *, f32))fn_80319D70)(M2C_FIELD(p,void**,0x2AC), (f32)M2C_FIELD(arg0,s32*,0x84) / 10.0f);
-  ((void (*)(void *, s32))fn_80319D80)(M2C_FIELD(p,void**,0x2AC), 1);
- }
-}
 #pragma push
 #pragma always_inline on
 static inline s32 FindHBMEntry(const s32 *tbl, s32 id, s32 type) {
