@@ -5512,10 +5512,11 @@ void fn_8025E83C(void *arg0, void *arg1, s32 arg2) {
                     ah = a0 >> 24; am = (a0 >> 16) & 255; bh = b0 >> 24; bm = (b0 >> 16) & 255;
 h = ah + 1; m = am + 1; h += bh; m += bm;
 ah = (a0 >> 8) & 255; am = a0 & 255; bh = (b0 >> 8) & 255; bm = b0 & 255;
+a0 = src0[1]; b0 = src1[1];
 l = am + 1; l += bm;
 m = ((m << 15) & 0xFF0000) | ((h << 23) & 0xFF000000); h = ah + 1; h += bh; h = ((h << 7) & 0xFF00) | m; l = (l >> 1) & 255;
 dst[0] = l | h;
-                    a0 = src0[1]; b0 = src1[1];
+                    
 ah = a0 >> 24; am = (a0 >> 16) & 255; bh = b0 >> 24; bm = (b0 >> 16) & 255;
 h = ah + 1; m = am + 1; h += bh; m += bm;
 ah = (a0 >> 8) & 255; am = a0 & 255; bh = (b0 >> 8) & 255; bm = b0 & 255;
@@ -5536,10 +5537,11 @@ dst[1] = l | h;
 h = ah + 1; m = am + 1; h += bh; m += bm;
 h = clip[(h >> 1) + dc[0]]; m = clip[(m >> 1) + dc[1]];
 ah = (a0 >> 8) & 255; am = a0 & 255; bh = (b0 >> 8) & 255; bm = b0 & 255;
+a0 = src0[1]; b0 = src1[1];
 l = am + 1; l += bm;
 m = (m << 16) | (h << 24); h = ah + 1; h += bh; h = clip[(h >> 1) + dc[2]]; l = clip[(l >> 1) + dc[3]]; h = (h << 8) | m;
 dst[0] = l | h;
-                    a0 = src0[1]; b0 = src1[1];
+                    
 ah = a0 >> 24; am = (a0 >> 16) & 255; bh = b0 >> 24; bm = (b0 >> 16) & 255;
 h = ah + 1; m = am + 1; h += bh; m += bm;
 h = clip[(h >> 1) + dc[4]]; m = clip[(m >> 1) + dc[5]];
@@ -5562,10 +5564,11 @@ dst[1] = l | h;
                 ah = a0 >> 24; am = (a0 >> 16) & 255; bh = b0 >> 24; bm = (b0 >> 16) & 255;
 h = ah + 1; m = am + 1; h += bh; m += bm;
 ah = (a0 >> 8) & 255; am = a0 & 255; bh = (b0 >> 8) & 255; bm = b0 & 255;
+a0 = src0[1]; b0 = src1[1];
 l = am + 1; l += bm;
 m = ((m << 15) & 0xFF0000) | ((h << 23) & 0xFF000000); h = ah + 1; h += bh; h = ((h << 7) & 0xFF00) | m; l = (l >> 1) & 255;
 dst[0] = l | h;
-                a0 = src0[1]; b0 = src1[1];
+                
 ah = a0 >> 24; am = (a0 >> 16) & 255; bh = b0 >> 24; bm = (b0 >> 16) & 255;
 h = ah + 1; m = am + 1; h += bh; m += bm;
 ah = (a0 >> 8) & 255; am = a0 & 255; bh = (b0 >> 8) & 255; bm = b0 & 255;
@@ -5585,10 +5588,11 @@ dst[1] = l | h;
 h = ah + 1; m = am + 1; h += bh; m += bm;
 h = clip[(h >> 1) + dc[0]]; m = clip[(m >> 1) + dc[1]];
 ah = (a0 >> 8) & 255; am = a0 & 255; bh = (b0 >> 8) & 255; bm = b0 & 255;
+a0 = src0[1]; b0 = src1[1];
 l = am + 1; l += bm;
 m = (m << 16) | (h << 24); h = ah + 1; h += bh; h = clip[(h >> 1) + dc[2]]; l = clip[(l >> 1) + dc[3]]; h = (h << 8) | m;
 dst[0] = l | h;
-                a0 = src0[1]; b0 = src1[1];
+                
 ah = a0 >> 24; am = (a0 >> 16) & 255; bh = b0 >> 24; bm = (b0 >> 16) & 255;
 h = ah + 1; m = am + 1; h += bh; m += bm;
 h = clip[(h >> 1) + dc[4]]; m = clip[(m >> 1) + dc[5]];
@@ -6238,7 +6242,7 @@ typedef struct MpvBlkPrm {
 #define NI_STORE2(f) { s32 lq; lq = (f) * prm->qscale; quant = (lq * prm->qmat[prm->last]) >> 4; prm->coef[prm->last] = ((((quant - 1) | 1) * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last]) + 0x400) >> 11; }
 #define NI_STORE2N(f) { s32 lq; lq = (f) * prm->qscale; quant = (lq * prm->qmat[prm->last]) >> 4; prm->coef[prm->last] = ((-((quant - 1) | 1)) * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last] + 0x400) >> 11; }
 /* non-intra: quant is materialised in its own register, the forced-odd level lives in val */
-#define NI_STORE3(f, neg) { s32 lq; lq = (f) * prm->qscale; quant = (lq * prm->qmat[prm->last]) >> 4; quant = quant - 1; quant |= 1; if (neg) prm->coef[prm->last] = ((-quant) * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last] + 0x400) >> 11; else prm->coef[prm->last] = (quant * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last] + 0x400) >> 11; }
+#define NI_STORE3(f, neg) { s32 lq, val; lq = (f) * prm->qscale; quant = (lq * prm->qmat[prm->last]) >> 4; val = quant - 1; val |= 1; if (neg) prm->coef[prm->last] = ((-val) * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last] + 0x400) >> 11; else prm->coef[prm->last] = (val * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last] + 0x400) >> 11; }
 #define NI_COEF_PRM() {                                                                                   scan += prm->run;                                                                                    prm->last = *++scan;                                                                                 NI_STORE_RL();                                                                                   }
 #define IN_COEF_PRM() {                                                                                   scan += prm->run;                                                                                    prm->last = *++scan;                                                                                 IN_STORE_RL();                                                                                   }
 #define IN_COEF_PRM_B() {                                                                                 \
