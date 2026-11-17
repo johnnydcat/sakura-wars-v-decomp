@@ -1195,13 +1195,6 @@ static inline s32 HookCallback_GetArg(HookCallback *cb) {
 static inline s32 HookCallback_ArgWord(s32 *cb) {
     return cb[1];
 }
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static void HookCallback_InvokeLate(HookCallback *cb) {
-    cb->fn(cb->arg);
-}
-#pragma pop
 #pragma cplusplus on
 static inline s32 HookCallback_GetArgRef(HookCallback &cb) {
     return cb.arg;
