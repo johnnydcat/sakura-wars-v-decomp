@@ -423,7 +423,7 @@ void fn_80157C74(s32 arg0, s32 arg1) {
 #pragma cplusplus on
 #pragma push
 #pragma opt_pointer_aliasing off
-#pragma scheduling 750
+#pragma scheduling 7450
 extern "C" void fn_80157C7C(void *arg0)
 {
   extern u8 lbl_80402800[];
@@ -433,7 +433,7 @@ extern "C" void fn_80157C7C(void *arg0)
   s32 sp8;
   s32 key;
   s32 index;
-  struct { s32 value; } angle;
+  s32 angle;
   u32 flags;
   void *group;
   void *node;
@@ -455,37 +455,37 @@ extern "C" void fn_80157C7C(void *arg0)
   fn_801652EC(M2C_FIELD((M2C_FIELD(arg0, void **, 0x60)), void **, 0x68), M2C_FIELD((M2C_FIELD(arg0, void **, 0x68)), void **, 4), index);
   node = M2C_FIELD((M2C_FIELD(arg0, void **, 0x60)), void **, 0x2C);
   M2C_FIELD(node, u32 *, 0xF0) &= ~0x8000;
-  angle.value = (lbl_803C0250[0][0] << 16) / 360;
+  angle = (lbl_803C0250[0][0] << 16) / 360;
   node = M2C_FIELD((M2C_FIELD(arg0, void **, 0x60)), void **, 52);
-  M2C_FIELD(node, s32 *, 0xD4) = angle.value;
+  M2C_FIELD(node, s32 *, 0xD4) = angle;
   flags = M2C_FIELD(node, u32 *, 0xF0); M2C_FIELD(node, u32 *, 0xF0) = flags | 0x80000000;
-  angle.value = (lbl_803C0250[1][0] << 16) / 360;
+  angle = (lbl_803C0250[1][0] << 16) / 360;
   node = M2C_FIELD((M2C_FIELD(arg0, void **, 0x60)), void **, 56);
-  M2C_FIELD(node, s32 *, 0xD4) = angle.value;
+  M2C_FIELD(node, s32 *, 0xD4) = angle;
   flags = M2C_FIELD(node, u32 *, 0xF0); M2C_FIELD(node, u32 *, 0xF0) = flags | 0x80000000;
-  angle.value = (lbl_803C0250[2][0] << 16) / 360;
+  angle = (lbl_803C0250[2][0] << 16) / 360;
   node = M2C_FIELD((M2C_FIELD(arg0, void **, 0x60)), void **, 60);
-  M2C_FIELD(node, s32 *, 0xD4) = angle.value;
+  M2C_FIELD(node, s32 *, 0xD4) = angle;
   flags = M2C_FIELD(node, u32 *, 0xF0); M2C_FIELD(node, u32 *, 0xF0) = flags | 0x80000000;
-  angle.value = (lbl_803C0250[3][0] << 16) / 360;
+  angle = (lbl_803C0250[3][0] << 16) / 360;
   node = M2C_FIELD((M2C_FIELD(arg0, void **, 0x60)), void **, 64);
-  M2C_FIELD(node, s32 *, 0xD4) = angle.value;
+  M2C_FIELD(node, s32 *, 0xD4) = angle;
   flags = M2C_FIELD(node, u32 *, 0xF0); M2C_FIELD(node, u32 *, 0xF0) = flags | 0x80000000;
-  angle.value = (lbl_803C0250[4][0] << 16) / 360;
+  angle = (lbl_803C0250[4][0] << 16) / 360;
   node = M2C_FIELD((M2C_FIELD(arg0, void **, 0x60)), void **, 68);
-  M2C_FIELD(node, s32 *, 0xD4) = angle.value;
+  M2C_FIELD(node, s32 *, 0xD4) = angle;
   flags = M2C_FIELD(node, u32 *, 0xF0); M2C_FIELD(node, u32 *, 0xF0) = flags | 0x80000000;
   node = M2C_FIELD((M2C_FIELD(arg0, void **, 0x60)), void **, 72);
-  angle.value = (lbl_803C0250[5][0] << 16) / 360;
-  M2C_FIELD(node, s32 *, 0xD4) = angle.value;
+  angle = (lbl_803C0250[5][0] << 16) / 360;
+  M2C_FIELD(node, s32 *, 0xD4) = angle;
   flags = M2C_FIELD(node, u32 *, 0xF0); M2C_FIELD(node, u32 *, 0xF0) = flags | 0x80000000;
-  angle.value = (lbl_803C0250[6][0] << 16) / 360;
+  angle = (lbl_803C0250[6][0] << 16) / 360;
   node = M2C_FIELD((M2C_FIELD(arg0, void **, 0x60)), void **, 76);
-  M2C_FIELD(node, s32 *, 0xD4) = angle.value;
+  M2C_FIELD(node, s32 *, 0xD4) = angle;
   flags = M2C_FIELD(node, u32 *, 0xF0); M2C_FIELD(node, u32 *, 0xF0) = flags | 0x80000000;
-  angle.value = (lbl_803C0250[7][0] << 16) / 360;
+  angle = (lbl_803C0250[7][0] << 16) / 360;
   node = M2C_FIELD((M2C_FIELD(arg0, void **, 0x60)), void **, 80);
-  M2C_FIELD(node, s32 *, 0xD4) = angle.value;
+  M2C_FIELD(node, s32 *, 0xD4) = angle;
   flags = M2C_FIELD(node, u32 *, 0xF0); M2C_FIELD(node, u32 *, 0xF0) = flags | 0x80000000;
   fn_80148020(M2C_FIELD(arg0, void **, 0x224), M2C_FIELD((void *)lbl_8056FFBC, s32 *, 0x68));
   sp8 = 0x4147534B;
