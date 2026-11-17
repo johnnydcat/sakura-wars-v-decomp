@@ -12641,11 +12641,10 @@ if(M2C_FIELD(arg0,s32*,0x94))fn_801757AC(M2C_FIELD(arg0,s32*,0x94));
 fn_8018609C(M2C_FIELD(arg0,s32*,0x80));
 if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,s32*,0x200)=arg3;
 if(!lbl_8056FF6C){
-u32 value; s32 id;
-id=M2C_FIELD(lbl_8056FF68,s32*,8);
+s32 id=M2C_FIELD(lbl_8056FF68,s32*,8);
 if(!lbl_8056FF6C){
-value=M2C_FIELD(lbl_8056FF68,u32*,(id+0xB0)*4);
-if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,u32*,(id+0xB0)*4)=(value&~15)|(arg3&15);
+s32 offset=(id+0xB0)*4; id=M2C_FIELD(lbl_8056FF68,u32*,offset);
+if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,u32*,offset)=(id&~15)|(arg3&15);
 }}
 changed=1;
 }
@@ -25671,7 +25670,6 @@ if(M2C_FIELD(arg0,f32*,0x98)<0.0f){M2C_FIELD(arg0,s16*,0x60)=0;M2C_FIELD(arg0,s1
 }
 fn_8000FC40();
 }
-#pragma scheduling reset
 #pragma opt_common_subs reset
 s32 fn_801B69D8(void *arg0) {
     s32 fn_801B6EE0();
