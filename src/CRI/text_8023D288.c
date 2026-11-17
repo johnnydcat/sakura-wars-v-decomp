@@ -5059,7 +5059,7 @@ void fn_8023FF6C(void *arg0);
 #pragma cplusplus reset
 #pragma cplusplus off
 #pragma push
-#pragma scheduling 750
+#pragma scheduling 604
 void fn_8023FF6C(void *arg0) {
     s32 a, b, c, d;
     s32 cnt;
@@ -8953,19 +8953,18 @@ void fn_80245DA8(void) {
  HookState *state;
  struct { s32 *p; } counts;
  state=&lbl_80460E38;
- state->unk0-=1;
- if(state->unk0==0) {
-  memset(state->running,0,0x20);
-  memset(&state->callbacks[0],0,8);
-  memset(&state->callbacks[1],0,8);
-  memset(&state->extra[0],0,8);
-  memset(&state->extra[1],0,8);
-  counts.p=(s32 *)((u8 *)state+0x3C8);
-  counts.p[0]=0; counts.p[1]=0; counts.p[2]=0;
-  counts.p[3]=0; counts.p[4]=0; counts.p[5]=0;
-  state->unk3F8=0;
-  memset(&state->report,0,8);
- }
+ state->unk0--;
+ if(state->unk0!=0) return;
+ memset(state->running,0,0x20);
+ memset(&state->callbacks[0],0,8);
+ memset(&state->callbacks[1],0,8);
+ memset(&state->extra[0],0,8);
+ memset(&state->extra[1],0,8);
+ counts.p=(s32 *)((u8 *)state+0x3C8);
+ counts.p[0]=0; counts.p[1]=0; counts.p[2]=0;
+ counts.p[3]=0; counts.p[4]=0; counts.p[5]=0;
+ state->unk3F8=0;
+ memset(&state->report,0,8);
 }
 #pragma pop
 #pragma pop
