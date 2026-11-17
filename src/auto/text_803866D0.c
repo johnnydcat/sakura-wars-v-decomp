@@ -17620,7 +17620,7 @@ void fn_803A8004(void *arg0, u8 *data, u32 size) {
     VifStateA9C20 s;
     s32 out[9]; u32 colWord,rowWord,maskWord,word;
     const u8 *src; u8 *dst; s32 *values;
-    u32 low,mask;
+    u32 hdr,low,mask;
     s32 kind,num,valid,more,i,vn,vl,n;
     s32 k,cl;
     VifStateA9C20 *st;
@@ -17653,8 +17653,8 @@ void fn_803A8004(void *arg0, u8 *data, u32 size) {
     s.next = data;
     st = &s;
     do {
-p=st->current; word=*(u32*)p; size=__lwbrx(&word,0);
-num=(size>>16)&255; st->kind=size&0x7F000000; st->immediate=size&65535;
+p=st->current; word=*(u32*)p; hdr=__lwbrx(&word,0);
+num=(hdr>>16)&255; st->kind=hdr&0x7F000000; st->immediate=hdr&65535;
 if(!num)num=256;
 st->num=num;
 switch(kind=st->kind) {
@@ -17673,23 +17673,23 @@ case 335544320:p+=4;goto success;
 case 352321536:p+=4;goto success;
 case 385875968:p+=4;goto success;
 case 0x20000000:
-maskWord=*(u32*)(p+4); mask=__lwbrx(&maskWord,0); st->mask=mask;
-st->selectors[0]=(mask>>0)&3;
-st->selectors[1]=(mask>>2)&3;
-st->selectors[2]=(mask>>4)&3;
-st->selectors[3]=(mask>>6)&3;
-st->selectors[4]=(mask>>8)&3;
-st->selectors[5]=(mask>>10)&3;
-st->selectors[6]=(mask>>12)&3;
-st->selectors[7]=(mask>>14)&3;
-st->selectors[8]=(mask>>16)&3;
-st->selectors[9]=(mask>>18)&3;
-st->selectors[10]=(mask>>20)&3;
-st->selectors[11]=(mask>>22)&3;
-st->selectors[12]=(mask>>24)&3;
-st->selectors[13]=(mask>>26)&3;
-st->selectors[14]=(mask>>28)&3;
-st->selectors[15]=(mask>>30)&3;
+maskWord=*(u32*)(p+4); size=__lwbrx(&maskWord,0); st->mask=size;
+st->selectors[0]=(size>>0)&3;
+st->selectors[1]=(size>>2)&3;
+st->selectors[2]=(size>>4)&3;
+st->selectors[3]=(size>>6)&3;
+st->selectors[4]=(size>>8)&3;
+st->selectors[5]=(size>>10)&3;
+st->selectors[6]=(size>>12)&3;
+st->selectors[7]=(size>>14)&3;
+st->selectors[8]=(size>>16)&3;
+st->selectors[9]=(size>>18)&3;
+st->selectors[10]=(size>>20)&3;
+st->selectors[11]=(size>>22)&3;
+st->selectors[12]=(size>>24)&3;
+st->selectors[13]=(size>>26)&3;
+st->selectors[14]=(size>>28)&3;
+st->selectors[15]=(size>>30)&3;
 st->maskSet=1; p+=8;goto success;
 case 0x30000000:
 src=p;dst=statep;values=rowvp;
@@ -18410,8 +18410,6 @@ static inline s32 ParseHdrA9C20(s32 state, u32 hdr) {
     return num;
 }
 
-#pragma push
-#pragma opt_pointer_aliasing off
 s32 fn_803A9C20(s32 arg0,s32 arg1,s32 state,const u8 *data,s32 count) {
 s32 out[9]; u32 colWord,rowWord,maskWord,word;
 const u8 *p,*src; u8 *dst; s32 *values; s32 *outp,*rowv,*colv;
