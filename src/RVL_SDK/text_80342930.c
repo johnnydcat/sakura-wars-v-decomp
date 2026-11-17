@@ -1635,6 +1635,7 @@ void fn_80342A30(void) {
 #pragma push
 #pragma global_optimizer off
 #pragma opt_propagation off
+#pragma dont_inline on
 void fn_80342B50(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg_sp8) {
     void fn_80345EA0(s32);
     s32 OSDisableInterrupts(void);
