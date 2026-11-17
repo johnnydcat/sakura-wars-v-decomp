@@ -18449,16 +18449,15 @@ struct Obj_8002D3C4 : Obj_8002D3C4_Base {
 };
 extern "C" void fn_8002D3C4(void *arg0) {
     typedef struct { u8 pad[0xC]; f32 c; f32 d; u8 pad2[4]; } Ent;
-    void **new_var;
+    void *&self=arg0;
     void *node;
     s32 r, n, i, j, k, outer, base;
     s32 column;
     u32 raw, flag;
     f32 step, inc, v;
-    u32 total;
-    new_var = &arg0;
+    s32 total;
     if (M2C_FIELD(arg0, u32 *, 0) & 0x40000000) return;
-    r = fn_800241D8(M2C_FIELD((*new_var), void **, 0x28));
+    r = fn_800241D8(M2C_FIELD(self, void **, 0x28));
     M2C_FIELD(arg0, s32 *, 0x30) = r;
     if (r == 0) goto fail;
     node = M2C_FIELD(arg0, void **, 0x2C);
@@ -18470,7 +18469,7 @@ extern "C" void fn_8002D3C4(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x34) = r;
         if (r == 0) goto fail;
         raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x4);
-        outer = (s32)total / (s32)SwapU32_80048E44(raw);
+        outer = total / (s32)SwapU32_80048E44(raw);
         step = lbl_805710E0 / (f32)(s32)(((((s32)raw >> 24) & 0xFF) | (((s32)raw >> 8) & 0xFF00)) | (((s32)raw << 24) | (((s32)raw << 8) & 0xFF0000)));
         for (i = 0; i < outer; i++) {
             for (j = 0; j < (s32)SwapU32_80048E44(raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x4)); j++) {
@@ -18484,7 +18483,7 @@ extern "C" void fn_8002D3C4(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x34) = r;
         if (r == 0) goto fail;
         raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x4);
-        outer = (s32)total / ((s32)SwapU32_80048E44(raw) * 2);
+        outer = total / ((s32)SwapU32_80048E44(raw) * 2);
         step = lbl_805710E0 / (f32)((s32)(((((s32)raw >> 24) & 0xFF) | (((s32)raw >> 8) & 0xFF00)) | (((s32)raw << 24) | (((s32)raw << 8) & 0xFF0000))) - 1);
         for (i = 0; i < outer; i++) {
             base = i * (s32)SwapU32_80048E44(raw) * 2;
@@ -31508,6 +31507,7 @@ extern "C" void fn_8004DD0C(void *arg0) {
   i += 1;
  }
 }
+#pragma scheduling reset
 #pragma cplusplus reset
 
 void fn_8004DE4C(void *arg0) {
