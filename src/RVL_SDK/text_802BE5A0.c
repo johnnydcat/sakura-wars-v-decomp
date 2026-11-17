@@ -4350,6 +4350,7 @@ void fn_802C9340(s32 arg0,u8 *arg1,u8 *arg2) {
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 #pragma dont_inline off
+#pragma opt_propagation off
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
