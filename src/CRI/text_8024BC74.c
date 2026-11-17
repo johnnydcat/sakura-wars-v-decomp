@@ -64,13 +64,6 @@ typedef struct CriFsTableD7BC { u8 pad0[0x10]; CriFsSlotD7BC slots[40]; } CriFsT
 typedef struct CriZeroSub559F8 { s64 pre[17]; s64 arr[62]; } CriZeroSub559F8;
 typedef struct CriZeroObj559F8 { s64 first[17]; CriZeroSub559F8 sub; } CriZeroObj559F8;
 typedef struct CriPtr559F8 { s64 *p; } CriPtr559F8;
-static inline void ZeroSub802559F8(CriZeroSub559F8 *s) {
-    s32 i;
-    for (i = 0; i < 17; i++) s->arr[i] = 0;
-    for (i = 0; i < 17; i++) s->arr[17 + i] = 0;
-    for (i = 0; i < 17; i++) s->arr[34 + i] = 0;
-    for (i = 0; i < 11; i++) s->arr[51 + i] = 0;
-}
 void __dcbi(void *, unsigned int);
 void __dcbz_l(void *, unsigned int);
 typedef struct Fn8023FF6CQuad { s32 x, y, z, w; } Fn8023FF6CQuad;
@@ -9716,33 +9709,31 @@ s32 fn_802559F8(void *arg0) {
     s64 *a;
     CriZeroSub559F8 *b;
     u8 *desc;
-    s32 i, j;
+    s32 i;
     CreateFn create;
     s32 size, flags, handle;
 
     a = (s64 *) arg0;
-    b = (CriZeroSub559F8 *) ((u8 *) arg0 + 0x88);
     for (i = 0; i < 17; i++) {
-        a[i] = 0;
+        *a++ = 0;
+    }
+    b = (CriZeroSub559F8 *) a;
+    for (i = 0; i < 17; i++) {
+        ((CriZeroObj559F8 *) arg0)->sub.pre[i] = 0;
     }
     for (i = 0; i < 17; i++) {
-        b->pre[i] = 0;
+        b->arr[i] = 0;
     }
-    for (j = 0; j < 2; j++) {
-        for (i = 0; i < 17; i++) {
-            b->arr[j * 17 + i] = 0;
-        }
+    for (i = 0; i < 17; i++) {
+        b->arr[17 + i] = 0;
+    }
+    for (i = 0; i < 17; i++) {
+        b->arr[34 + i] = 0;
+    }
+    for (i = 0; i < 11; i++) {
+        b->arr[51 + i] = 0;
     }
     create = M2C_FIELD(arg0, CreateFn *, 0xD3C);
-    size = M2C_FIELD(arg0, s32 *, 0xC8C);
-    flags = M2C_FIELD(arg0, s32 *, 0xD4C);
-    handle = M2C_FIELD(arg0, s32 *, 0xD0C);
-    for (i = 51; i < 68; i++) {
-        b->arr[i-17] = 0;
-    }
-    for (i = 68; i < 79; i++) {
-        b->arr[i-17] = 0;
-    }
     desc = (u8 *) arg0 + 0x9C4;
     M2C_FIELD(desc, s32 *, 0x24) = M2C_FIELD(arg0, s32 *, 0xC8C);
     M2C_FIELD(desc, void **, 0x20) = (u8 *) arg0 + 0x300;
@@ -9882,8 +9873,8 @@ void fn_80256080(void *arg0) {
  s32 mode;
  s32 height;
  s32 width;
- entries.p = (s32 *)((u8 *)arg0 + 0xAA4);
  mode = 4;
+ entries.p = (s32 *)((u8 *)arg0 + 0xAA4);
  if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) mode = -1;
  height = M2C_FIELD(arg0, s16 *, 0xC0E);
  width = M2C_FIELD(arg0, s16 *, 0xC0C);
@@ -13414,9 +13405,9 @@ void fn_8025C00C(void)
   struct {s16 *first; s16 *second;} tables;
   s16 v0;
   s16 v1;
-  s32 m;
-  s32 j;
   s32 i;
+  s32 j;
+  s32 m;
   tables.first=lbl_804728A8;
   for (i = 0; i < 24; i++)
   {
