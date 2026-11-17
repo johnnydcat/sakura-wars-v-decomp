@@ -4646,9 +4646,9 @@ if (temp_r3_7 == 0) goto block_197;
 temp_ret_6.v = fn_803AD5E0((ScriptPair16D1F8 *)((u8 *)arg0 + 0x14), 0);
 
 
-firstCount.n = 0U;
-temp_f29 = lbl_805731D0;
 var_r23_s32 = 0;
+temp_f29 = lbl_805731D0;
+firstCount.n = 0U;
 M2C_FIELD(arg0, s32 *, 0x14) = temp_ret_6.i.hi;
 M2C_FIELD(arg0, s32 *, 0x18) = temp_ret_6.i.lo;
 while (firstCount.n < (u32) M2C_FIELD(arg0, s32 *, 0x218)) {
