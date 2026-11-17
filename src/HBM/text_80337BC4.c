@@ -546,22 +546,6 @@ static inline u16 HbmMixVolume(s32 a, s32 b) {
     return HbmDbToVolume(a + b);
 }
 
-static inline void HbmSetPanS16(s32 *out, s16 *tab, s16 *tab2, s32 i, s32 j) {
-    out[0] = tab[i];
-    out[1] = tab[j];
-    out[2] = tab[0];
-    out[3] = tab[127];
-    out[4] = tab2[j];
-    out[5] = tab2[i];
-}
-static inline void HbmSetPanS32(s32 *out, s32 *tab, s32 i, s32 j) {
-    out[0] = tab[i];
-    out[1] = tab[j];
-    out[2] = tab[0];
-    out[3] = tab[127];
-    out[4] = 0;
-    out[5] = 0;
-}
 
 #pragma push
 #pragma opt_propagation off
