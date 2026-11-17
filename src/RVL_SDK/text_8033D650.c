@@ -1569,26 +1569,6 @@ return 1;
 }
 
 extern f32 lbl_805754AC;
-static inline void DpdCalcLocal8033E9F0(KPadDpd8033E9F0 *kp, Vec2D690 *pos, Vec2D690 *vec) {
-    f32 dx, dy, ax, ay;
-    f32 cx, cy, hx, hy, tx, ty, sx, sy;
-    dx = kp->dpd_hori.x;
-    dy = kp->dpd_hori.y;
-    ax = kp->accHori.x;
-    ay = kp->accHori.y;
-    hx = dx * ax + dy * ay;
-    hy = -dy * ax + dx * ay;
-    cx = lbl_805754AC * (kp->obj[0].x + kp->obj[1].x);
-    cy = lbl_805754AC * (kp->obj[0].y + kp->obj[1].y);
-    ty = hy * cx + hx * cy;
-    tx = hx * cx - hy * cy;
-    vec->x = kp->scale * (kp->center.x - tx);
-    vec->y = kp->scale * (kp->center.y - ty);
-    sy = kp->accXY.y;
-    sx = kp->accXY.x;
-    pos->x = -sy * vec->x + sx * vec->y;
-    pos->y = -sx * vec->x - sy * vec->y;
-}
 #pragma global_optimizer on
 void fn_8033E9F0(KPadDpd8033E9F0 *kp, s8 valid) {
     Vec2D690 pos, vec;
