@@ -2005,7 +2005,7 @@ if((u32)lbl_805703D0==(u32)lbl_805703CC) {
 n=base[0x1A4]; lbl_805703C5=0; lbl_805703C6=n;
 n=n<19?n:19;
 count=n; bytes=count*13; msg1[0]=count;
-memcpy(msg1+1,base+0x1A4+1,bytes);
+{ u8 *records=base+0x1A4; memcpy(msg1+1,records+1,bytes); }
 lbl_805703C5+=count;
 fn_802D33E0((s32)(base+0x8C0));
 fn_802E223C(0xFC4F,(u8)(bytes+1),msg1,(void (*)(void))fn_802D0650);
@@ -3545,3 +3545,7 @@ extern u16 lbl_80570332;
 s32 fn_802C7040(void *arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(s32, s32));
 #pragma global_optimizer reset
 #pragma dont_inline off
+
+/* Attribute the string pool this unit's functions read to this TU so symbol
+   references can use the pooled .data base. */
+u8 lbl_80419158[0x21C] = { 0 };
