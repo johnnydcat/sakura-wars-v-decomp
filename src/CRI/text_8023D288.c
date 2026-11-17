@@ -10818,7 +10818,7 @@ void fn_802494A4(s32 arg0) {
         fn_80245CF0();
         fn_80245854((s32) fn_80248F88, 0);
         fn_80245868((s32) fn_80249034, 0);
-        settings = (s32 *)((u8 *)base + 0x10);
+        settings = (s32 *)&lbl_80462198[4];
         if (arg0 == 0) {
             settings[5] = 0x10;
             base[4] = 1;
@@ -15481,4 +15481,6 @@ s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma cplusplus reset
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
+static u8 lbl_804552B8[12];
+static u8 lbl_804552C4[12];
 
