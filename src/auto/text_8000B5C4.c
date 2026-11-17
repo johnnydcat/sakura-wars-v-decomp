@@ -12440,7 +12440,8 @@ s32 fn_8001F110(void *arg0, u32 arg1) {
 
 #pragma cplusplus on
 extern "C" s32 fn_8001F974(void *, s32, s32, u32, s32);
-#pragma opt_dead_code off
+#pragma push
+#pragma scheduling 750
 extern "C" s32 fn_8001F148(void *arg0, u32 arg1, u32 arg2, s32 arg3) {
     u32 a, b, c;
     f32 d, e, f, g, h, i, j, k, l, m, n, o, qq, rr;
@@ -12549,7 +12550,7 @@ extern "C" s32 fn_8001F148(void *arg0, u32 arg1, u32 arg2, s32 arg3) {
     }
     return 0;
 }
-#pragma opt_dead_code reset
+#pragma pop
 #pragma cplusplus reset
 
 s32 fn_8001F808(void *arg0, s32 arg1) {
@@ -30513,7 +30514,7 @@ void fn_8004BC68(void *arg0) {
 #pragma dont_inline off
 #pragma cplusplus on
 #pragma push
-#pragma scheduling 750
+#pragma scheduling 7400
 extern "C" void fn_8004BCA8(void *arg0) {
  u32 ub;
  f32 vb;
