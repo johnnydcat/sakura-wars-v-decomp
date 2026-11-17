@@ -1058,42 +1058,6 @@ typedef struct U64Pair {
     u64 a;
     u64 b;
 } U64Pair;
-typedef struct SyncState802817A0 {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 samples[60];
-    U64Pair unk108;
-    U64Pair unk118;
-    U64Pair unk128;
-    s64 unk138;
-    s64 unk140;
-    s64 unk148;
-    s64 unk150;
-    s64 unk158;
-    s64 unk160;
-    s64 unk168;
-    s64 unk170;
-    s64 unk178;
-    s64 unk180;
-    s64 unk188;
-    s64 unk190;
-    s64 unk198;
-    s32 unk1A0;
-    s32 unk1A4;
-    s32 unk1A8;
-    s32 unk1AC;
-    s32 unk1B0;
-    s32 unk1B4;
-    s32 unk1B8;
-    s32 unk1BC;
-    s32 unk1C0;
-    s32 unk1C4;
-    s32 unk1C8;
-} SyncState802817A0;
 
 typedef struct {
     s32 unk0;
@@ -7135,8 +7099,8 @@ if(M2C_FIELD(arg0,s32*,8)==0){
  memset((u8*)arg0+0x18,0,0xF0);M2C_FIELD(arg0,s32*,0x14)=0;M2C_FIELD(arg0,s32*,0x1AC)++;M2C_FIELD(arg0,s32*,0x1B0)++;
  }else{
  ((s32*)arg0)[6+M2C_FIELD(arg0,s32*,0x14)++%M2C_FIELD(arg0,s32*,0x10)]=(s32)delta.value;
- sum=0;for(i=0;i<M2C_FIELD(arg0,s32*,0x10);i++)sum+=((s32*)arg0)[6+i];
- mean=sum/i;M2C_FIELD(arg0,s32*,0x1B4)=mean;M2C_FIELD(arg0,s32*,0x1B8)=mean;
+ sum=0;for(index=0;index<M2C_FIELD(arg0,s32*,0x10);index++)sum+=((s32*)arg0)[6+index];
+ mean=sum/index;M2C_FIELD(arg0,s32*,0x1B4)=mean;M2C_FIELD(arg0,s32*,0x1B8)=mean;
  average=mean;
  threshold=(s64)arg1->b*M2C_FIELD(arg0,s64*,0x138)/M2C_FIELD(arg0,s64*,0x140);
  if((average<0?-average:average)>threshold){
@@ -7144,8 +7108,8 @@ if(M2C_FIELD(arg0,s32*,8)==0){
  else {steps=average*2/threshold+1;M2C_FIELD(arg0,s32*,0x1A8)+=(s32)-steps;}
  shift=threshold*steps/2;M2C_FIELD(arg0,s64*,0x180)=elapsed.a;M2C_FIELD(arg0,s64*,0x188)=predicted+shift;
  for(i=0;i<M2C_FIELD(arg0,s32*,0x10);i++)((s32*)arg0)[6+i]-=(s32)shift;
- sum=0;for(i=0;i<M2C_FIELD(arg0,s32*,0x10);i++)sum+=((s32*)arg0)[6+i];
- M2C_FIELD(arg0,s32*,0x1B8)=sum/i;
+ sum=0;for(index=0;index<M2C_FIELD(arg0,s32*,0x10);index++)sum+=((s32*)arg0)[6+index];
+ M2C_FIELD(arg0,s32*,0x1B8)=sum/index;
  }
  }
 }
