@@ -504,12 +504,10 @@ auto/text_801DF368.c:
 	.ctors      start:0x803B3160 end:0x803B3164
 
 auto/text_801DF408.c:
-	.text       start:0x801DF408 end:0x801E0300
-	.sdata2     start:0x80573EC8 end:0x80573ED0
-
-auto/text_801E0300.c:
-	.text       start:0x801E0300 end:0x801E0474
+	.text       start:0x801DF408 end:0x801E0474
 	.ctors      start:0x803B3164 end:0x803B3168
+	.data       start:0x804084A8 end:0x804087C0
+	.sdata2     start:0x80573E88 end:0x80573ED0
 
 auto/text_801E0474.c:
 	.text       start:0x801E0474 end:0x801ED024
