@@ -17,7 +17,7 @@ typedef struct {
     IOSChunk *freeList;
 } IOSHeap;
 
-static IOSHeap __heaps[8];
+extern IOSHeap __heaps[8];
 
 IOSHeapId iosCreateHeap(void *ptr, u32 size) {
     IOSError rv = -4;
