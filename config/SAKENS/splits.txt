@@ -1716,6 +1716,7 @@ RVL_SDK/os/OSIpc.c:
 
 RVL_SDK/text_80355070.c:
 	.text       start:0x80355070 end:0x80355774 align:16
+	.data       start:0x80435298 end:0x804352C0
 
 RVL_SDK/os/OSPlayRecord.c:
 	.text       start:0x80355780 end:0x80355E9C align:16

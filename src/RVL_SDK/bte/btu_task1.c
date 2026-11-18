@@ -1,5 +1,8 @@
 /* Wii SDK: 0x802D89D0 to 0x802D8E14. From the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0);
    identical code here (every function in it matches). */
+/* data the game's other units name by address */
+#define _btu_g_count lbl_80570440
+#define _btu_last_timer_tick lbl_80570444
 #include <bt_types.h>
 #include <bta_sys.h>
 #include <bte.h>
@@ -18,8 +21,8 @@ typedef void(tUSER_TIMEOUT_FUNC)(TIMER_LIST_ENT* p_tle);
 
 static UINT8 btu_count = 1;
 static BOOL execute_btu = TRUE;
-static UINT32 _btu_g_count = 0;
-static UINT32 _btu_last_timer_tick = 0;
+extern UINT32 _btu_g_count;
+extern UINT32 _btu_last_timer_tick;
 
 void btu_task_init(void) {
     btu_count = 1;

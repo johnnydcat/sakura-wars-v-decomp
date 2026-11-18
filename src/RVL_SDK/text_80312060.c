@@ -1,4 +1,9 @@
 /* Functions from 0x80312060 to 0x80312380, split off text_803117F0.c around the SDK's original files; the declarations are that file's. */
+/* data the game's other units name by address */
+#define lbl_805705E8 CPUFifoReady
+#define lbl_805705F4 BreakPointCB
+#define lbl_805705F8 GXOverflowSuspendInProgress
+#define lbl_805705FC __GXCurrentThread
 #include "common.h"
 typedef void *GXDataPointer;
 extern GXDataPointer const __GXDataC;
@@ -349,13 +354,13 @@ typedef struct GXFifoSave {
     u8 state[0x600];
     u8 cpuFifo[0x80];
 } GXFifoSave;
-static u8 lbl_804E6AA8[0x80];
-static u8 lbl_804E6B28[0x600];
-static u8 lbl_804E7128[0x80];
-__declspec(section ".rodata") u8 lbl_804E5EE0[0x8C];
-__declspec(section ".rodata") u8 lbl_804E5F6C[0xD4];
-__declspec(section ".rodata") static u8 lbl_804E60C0[0x80];
-__declspec(section ".rodata") static u8 __ErrorInfo[0x80];
+
+
+
+extern u8 lbl_804E5EE0[0x8C];
+extern u8 lbl_804E5F6C[0xD4];
+
+extern u8 __ErrorInfo[0x80];
 #pragma cplusplus on
 extern "C" void *fn_80331300(void *, u16);
 struct VGroup {
