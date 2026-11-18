@@ -25168,6 +25168,7 @@ static inline void SeekHi801B4C0C(u8 *obj, s32 src) {
     M2C_FIELD(obj, Word801CE *, 0x14).i.hi = w.i.hi;
     M2C_FIELD(obj, Word801CE *, 0x14).i.lo = w.i.lo;
 }
+#define SEEKW801B4C0C(w, obj, src) { (w).v = fn_803AD5E0((src), 0); M2C_FIELD(obj, Word801CE *, 0x14).i.lo = (w).i.lo; M2C_FIELD(obj, Word801CE *, 0x14).i.hi = (w).i.hi; }
 static inline void SeekLo801B4C0C(u8 *obj, s32 src) {
     Word801CE w;
     w.v = fn_803AD5E0(src, 0);
