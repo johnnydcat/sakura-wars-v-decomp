@@ -1,5 +1,7 @@
 /* Wii SDK: 0x80313EE0 to 0x80314728. From the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0);
    identical code here (every function in it matches). */
+/* names this game's symbols.txt has for these functions */
+#define __GetImageTileCount fn_80314CB0
 #include "private/gen_reg.h"
 #include "private/pe_reg.h"
 #include "revolution/gx.h"

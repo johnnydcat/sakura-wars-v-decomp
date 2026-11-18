@@ -807,7 +807,7 @@ config.libs = [
             Object(NonMatching, "RVL_SDK/text_80312ED0.c"),
             Object(Matching, "RVL_SDK/gx/GXGeometry.c", cflags=cflags_rvl),
             Object(Matching, "RVL_SDK/text_80313D10.c"),
-            Object(NonMatching, "RVL_SDK/gx/GXFrameBuf.c", cflags=cflags_rvl),
+            Object(Matching, "RVL_SDK/gx/GXFrameBuf.c", cflags=cflags_rvl),
             Object(NonMatching, "RVL_SDK/gx/GXLight.c", cflags=cflags_rvl),
             Object(NonMatching, "RVL_SDK/text_80314B80.c"),
             Object(NonMatching, "RVL_SDK/gx/GXTexture.c", cflags=cflags_rvl),
