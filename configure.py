@@ -413,6 +413,7 @@ config.libs = [
             Object(Matching, "auto/text_8015EFD8.c", extra_cflags=cflags_game_extra),
             Object(NonMatching, "auto/text_80161938.c", extra_cflags=cflags_game_extra, mw_version="Wii/1.0a"),
             Object(NonMatching, "auto/text_80179570.c", extra_cflags=cflags_game_extra),
+            Object(Matching, "auto/text_80179580.c", extra_cflags=cflags_game_extra),
             Object(Matching, "auto/text_8017A33C.c", extra_cflags=cflags_game_extra),
             Object(NonMatching, "auto/text_8017C100.c", extra_cflags=cflags_game_extra),
             Object(Matching, "auto/text_8017EEB0.c", extra_cflags=cflags_game_extra),

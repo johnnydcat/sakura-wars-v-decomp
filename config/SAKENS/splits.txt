@@ -409,11 +409,13 @@ auto/text_80179104.c:
 	.data       start:0x804038D0 end:0x80403E70
 
 auto/text_80179570.c:
-	.text       start:0x80179570 end:0x8017A274
+	.text       start:0x80179570 end:0x80179580
 
-auto/text_8017A274.c:
-	.text       start:0x8017A274 end:0x8017A33C
+auto/text_80179580.c:
+	.text       start:0x80179580 end:0x8017A33C
 	.ctors      start:0x803B3134 end:0x803B3138
+	.data       start:0x80403E70 end:0x80403FD8
+	.sdata2     start:0x80573290 end:0x805732A8
 
 auto/text_8017A33C.c:
 	.text       start:0x8017A33C end:0x8017BE40
