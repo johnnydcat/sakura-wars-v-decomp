@@ -1078,6 +1078,43 @@ s32 fn_802A3920(void *arg0, s32 arg1, s32 arg2) {
     return -1;
 }
 
+#pragma scheduling on
+s32 fn_802A3A70(FileView * __restrict arg0, s32 arg1, void *arg2) {
+    const FileHeader *h;
+    const FileRefTable *table;
+    const FileRef *entry;
+    void *e;
+    FileRef ref;
+
+    table = fn_802AFB70(arg0->header->unk0, arg0->header->unk4, arg0->header);
+    if (table == NULL) {
+        return 0;
+    }
+    if (arg1 >= table->count) {
+        return 0;
+    }
+    if (M2C_FIELD(arg0, u16 *, 6) >= 0x101) {
+        entry = &table->refs[arg1];
+        e = fn_802AFB70(entry->type, entry->offset, arg0->header);
+        if (e == NULL) {
+            return 0;
+        }
+        ((FileRef *) arg2)->type = M2C_FIELD(e, u8 *, 0x18);
+        ((FileRef *) arg2)->unk1 = M2C_FIELD(e, u8 *, 0x19);
+        ((FileRef *) arg2)->unk2 = M2C_FIELD(e, u16 *, 0x1A);
+        ((FileRef *) arg2)->offset = M2C_FIELD(e, s32 *, 0x1C);
+        return 1;
+    }
+    entry = &table->refs[arg1];
+    ref.type = entry->type;
+    ref.unk1 = entry->unk1;
+    ref.offset = entry->offset + 0x1C;
+    ((FileRef *) arg2)->type = ref.type;
+    ((FileRef *) arg2)->unk1 = ref.unk1;
+    ((FileRef *) arg2)->unk2 = ref.unk2;
+    ((FileRef *) arg2)->offset = ref.offset;
+    return 1;
+}
 void *fn_802A3B70(void *arg0, s32 arg1) {
     M2C_UNK OSInitMutex();
     M2C_FIELD(arg0, s32 *, 0x18) = arg1;
@@ -1268,43 +1305,7 @@ void * __dt__Q44nw4r3snd18SoundArchivePlayer11WsdCallbackFv(void *arg0, s32 arg1
 
 void * __dt__Q44nw4r3snd6detail17SeqTrackAllocatorFv(void *arg0, s32 arg1);
 
-#pragma scheduling on
-s32 fn_802A3A70(FileView * __restrict arg0, s32 arg1, void *arg2) {
-    const FileHeader *h;
-    const FileRefTable *table;
-    const FileRef *entry;
-    void *e;
-    FileRef ref;
 
-    table = fn_802AFB70(arg0->header->unk0, arg0->header->unk4, arg0->header);
-    if (table == NULL) {
-        return 0;
-    }
-    if (arg1 >= table->count) {
-        return 0;
-    }
-    if (M2C_FIELD(arg0, u16 *, 6) >= 0x101) {
-        entry = &table->refs[arg1];
-        e = fn_802AFB70(entry->type, entry->offset, arg0->header);
-        if (e == NULL) {
-            return 0;
-        }
-        ((FileRef *) arg2)->type = M2C_FIELD(e, u8 *, 0x18);
-        ((FileRef *) arg2)->unk1 = M2C_FIELD(e, u8 *, 0x19);
-        ((FileRef *) arg2)->unk2 = M2C_FIELD(e, u16 *, 0x1A);
-        ((FileRef *) arg2)->offset = M2C_FIELD(e, s32 *, 0x1C);
-        return 1;
-    }
-    entry = &table->refs[arg1];
-    ref.type = entry->type;
-    ref.unk1 = entry->unk1;
-    ref.offset = entry->offset + 0x1C;
-    ((FileRef *) arg2)->type = ref.type;
-    ((FileRef *) arg2)->unk1 = ref.unk1;
-    ((FileRef *) arg2)->unk2 = ref.unk2;
-    ((FileRef *) arg2)->offset = ref.offset;
-    return 1;
-}
 #pragma scheduling reset
 void fn_802A4370(void *arg0);
 

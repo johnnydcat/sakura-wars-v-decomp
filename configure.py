@@ -448,7 +448,7 @@ config.libs = [
             Object(NonMatching, "auto/text_80299FCC.c"),
             Object(Matching, "auto/text_802A108C.c"),
             Object(NonMatching, "nw4r/snd/snd_SeqTrack.cpp", cflags=cflags_ss_nw4r),
-            Object(NonMatching, "auto/text_802A2530.c"),
+            Object(Matching, "auto/text_802A2530.c"),
             Object(NonMatching, "nw4r/snd/snd_SoundArchivePlayer_802A41D0.cpp", cflags=cflags_ss_nw4r),
             Object(Matching, "auto/text_802A4370.c"),
             Object(NonMatching, "nw4r/snd/snd_SoundArchivePlayer.cpp", cflags=cflags_ss_nw4r),
