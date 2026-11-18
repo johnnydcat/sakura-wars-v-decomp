@@ -3317,7 +3317,7 @@ break;
 #pragma inline_depth(1)
 #pragma opt_propagation off
 #pragma cplusplus off
-void fn_80322680(s32 arg0,s32 arg1);
+void fn_80322680();
 #pragma cplusplus reset
 #pragma opt_common_subs off
 void fn_80322680(s32 arg0,s32 arg1) {
