@@ -7327,6 +7327,7 @@ void fn_80190DE8(void *arg0) {
 
 #pragma push
 #pragma opt_propagation off
+static inline void *Mgr_Get9C(void) { extern void *lbl_8056FF88; void *m = lbl_8056FF88; return m ? M2C_FIELD(m, void **, 0x9C) : NULL; }
 void fn_80190DF4(void *arg0) {
     extern const f32 lbl_805733D8;
     extern const f32 lbl_805733E8;

@@ -138,7 +138,20 @@ s32 fn_802057B0(void *arg0) {
     } else {
         M2C_FIELD(arg0, void **, 0xBC) = NULL;
     }
-    return fn_802057B0_tail(arg0);
+    M2C_FIELD(arg0, f32 *, 0xC4) = lbl_8057490C;
+    M2C_FIELD(arg0, s32 *, 0xC8) = -1;
+    M2C_FIELD(arg0, s32 *, 0xC0) = 0;
+    M2C_FIELD(arg0, s32 *, 0xD4) = 0;
+    M2C_FIELD(arg0, s32 *, 0xD8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xDC) = 0;
+    M2C_FIELD(arg0, s32 *, 0xE0) = 0;
+    M2C_FIELD(arg0, s32 *, 0xE4) = 0;
+    M2C_FIELD(arg0, s32 *, 0xE8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xEC) = 0;
+    M2C_FIELD(arg0, f32 *, 0xFC) = lbl_8057490C;
+    M2C_FIELD(arg0, f32 *, 0xF8) = lbl_8057490C;
+    M2C_FIELD(arg0, s32 *, 0x104) = 0;
+    return 0;
 }
 #pragma opt_propagation reset
 #pragma opt_common_subs reset

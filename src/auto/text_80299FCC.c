@@ -1,5 +1,6 @@
 /* Functions from 0x80299FCC to 0x802A1080, found by decomp-toolkit. */
 #include "common.h"
+M2C_UNK fn_802B1960(s32, s32); /* C linkage for the C++ code below too */
 
 typedef const void *Arg8029D000;
 static inline void ClearWords8029F3C0(s32 *p) {
@@ -869,7 +870,6 @@ M2C_FIELD(arg0,s32 *,0xbc)=0;
 static inline void SoundStop(void *arg0) {
     M2C_UNK Stop__Q44nw4r3snd6detail5VoiceFv(s32);
     M2C_UNK Free__Q44nw4r3snd6detail5VoiceFv(s32);
-    M2C_UNK fn_802B1960(void *, void *);
     void (*cb)(void *, s32, s32);
     LiveObj *obj;
     char *pool;
@@ -891,7 +891,7 @@ static inline void SoundStop(void *arg0) {
         if (M2C_FIELD(arg0, u8 *, 0x37) != 0) {
             M2C_FIELD(arg0, u8 *, 0x37) = 0;
             pool = (char *)fn_8029A410();
-            fn_802B1960(pool + 4, (char *)arg0 + 0xD8);
+            fn_802B1960((s32)(pool + 4), (s32)((char *)arg0 + 0xD8));
             if (arg0 != NULL) {
                 fn_8029CEC0((s32)pool, arg0);
             }
@@ -1118,7 +1118,6 @@ void fn_8029AEE0(void *arg0) {
 extern "C" void fn_8029AF60(void *arg0) {
     M2C_UNK Stop__Q44nw4r3snd6detail5VoiceFv(s32);
     M2C_UNK Free__Q44nw4r3snd6detail5VoiceFv(s32);
-    M2C_UNK fn_802B1960(void *, void *);
     void (*cb)(void *, s32, s32);
     LiveObj *obj;
     char *pool;
@@ -1140,7 +1139,7 @@ extern "C" void fn_8029AF60(void *arg0) {
         if (M2C_FIELD(arg0, u8 *, 0x37) != 0) {
             M2C_FIELD(arg0, u8 *, 0x37) = 0;
             pool = (char *)fn_8029A410();
-            fn_802B1960(pool + 4, (char *)arg0 + 0xD8);
+            fn_802B1960((s32)(pool + 4), (s32)((char *)arg0 + 0xD8));
             if (arg0 != NULL) {
                 fn_8029CEC0((s32)pool, arg0);
             }
@@ -1175,7 +1174,6 @@ void fn_8029B0D0(void *arg0, s8 arg1, f32 farg0) {
 #pragma cplusplus on
 extern "C" void fn_8029B0E0(s32 arg0,s32 arg1,void *arg2){
 M2C_UNK Free__Q44nw4r3snd6detail5VoiceFv(s32);
-M2C_UNK fn_802B1960(void *,void *);
 s32 status;
 void (*cb)(void *,s32,s32);
 LiveObj *obj;
@@ -1195,7 +1193,7 @@ M2C_FIELD(arg2,u8 *,0x35)=0;
 M2C_FIELD(arg2,u8 *,0x36)=0;
 M2C_FIELD(arg2,u8 *,0x37)=0;
 pool=(char*)fn_8029A410();
-fn_802B1960(pool+4,(char*)arg2+0xD8);
+fn_802B1960((s32)(pool+4),(s32)((char*)arg2+0xD8));
 if(arg2) fn_8029CEC0((s32)pool,arg2);
 }
 

@@ -934,6 +934,11 @@ s32 fn_801DD798(void *arg0) {
 
 #pragma push
 #pragma opt_common_subs off
+static inline s32 WrapAngleDD7E4(s32 a) {
+    while (a > 0x8000) a -= 0x10000;
+    while (a < -0x8000) a += 0x10000;
+    return a;
+}
 void fn_801DD7E4(void *arg0, void *o, u32 arg2, f32 x, f32 y) {
     extern const f32 lbl_80573DC8;
     u16 fn_8039E0C4(f32, f32);
