@@ -645,7 +645,11 @@ MetroTRK/text_80224880.c:
 	.text       start:0x80224880 end:0x80229948
 
 CRI/text_80229948.c:
-	.text       start:0x80229948 end:0x8022CDB0
+	.text       start:0x80229948 end:0x80229AA0
+	.bss        start:0x8044E4F0 end:0x8044ED70
+
+CRI/text_80229AA0.c:
+	.text       start:0x80229AA0 end:0x8022CDB0
 
 CRI/text_8022CDB0.c:
 	.text       start:0x8022CDB0 end:0x8022CFE0
