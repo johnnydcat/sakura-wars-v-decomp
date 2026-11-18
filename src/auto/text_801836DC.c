@@ -25176,6 +25176,14 @@ static inline void SeekLo801B4C0C(u8 *obj, s32 src) {
 }
 #pragma pop
 
+#pragma cplusplus on
+extern "C" s32 fn_801CD99C(void *);
+extern "C" f32 fn_801CD9C0(void *);
+extern "C" void fn_801CD9E8(void *, f32 *);
+extern "C" void fn_801CDA38(void *, f32 *);
+extern "C" void fn_801CDB44(void *, f32 *);
+extern "C" void fn_801CDB94(void *, f32 *);
+#pragma cplusplus reset
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
 #pragma dont_inline off
