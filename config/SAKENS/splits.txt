@@ -328,7 +328,6 @@ auto/text_800D6868.c:
 
 auto/text_800DA24C.c:
 	.text       start:0x800DA24C end:0x800DCE94
-	.rodata     start:0x803BA698 end:0x803BA6AC
 
 auto/text_800DCE94.c:
 	.text       start:0x800DCE94 end:0x800EF3E4
@@ -1243,7 +1242,6 @@ RVL_SDK/bte/hidd_api.c:
 
 RVL_SDK/bte/hidd_conn.c:
 	.text       start:0x802EDE20 end:0x802EDEE0
-	.rodata     start:0x803D7EB8 end:0x803D7EE0
 
 RVL_SDK/bte/hidd_mgmt.c:
 	.text       start:0x802EDEE0 end:0x802EDFA8
@@ -1829,7 +1827,6 @@ RVL_SDK/ax/AXOut.c:
 
 RVL_SDK/text_8035C560.c:
 	.text       start:0x8035C560 end:0x8035DB80 align:16
-	.sdata2     start:0x805758F8 end:0x80575908
 
 Izumi/text_8035DB80.c:
 	.text       start:0x8035DB80 end:0x80365A94
@@ -1841,7 +1838,6 @@ auto/text_80365A94.c:
 
 auto/text_80366F68.c:
 	.text       start:0x80366F68 end:0x803698A0
-	.sdata2     start:0x80575A48 end:0x80575A60
 
 auto/text_803698A0.c:
 	.text       start:0x803698A0 end:0x80369938
