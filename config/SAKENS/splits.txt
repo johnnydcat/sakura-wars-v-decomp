@@ -1469,6 +1469,7 @@ RVL_SDK/text_80312060.c:
 
 RVL_SDK/gx/GXAttr.c:
 	.text       start:0x80312380 end:0x80312EC4
+	.data       start:0x804222D0 end:0x80422508
 	.sdata      start:0x8056F7C0 end:0x8056F7D0
 
 RVL_SDK/text_80312ED0.c:
@@ -1489,6 +1490,8 @@ RVL_SDK/gx/GXLight.c:
 
 RVL_SDK/text_80314B80.c:
 	.text       start:0x80314B80 end:0x80315138 align:16
+	.data       start:0x80422508 end:0x80422730
+	.sdata2     start:0x80575438 end:0x80575440
 
 RVL_SDK/gx/GXTexture.c:
 	.text       start:0x80315140 end:0x80315B30 align:16
