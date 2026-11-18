@@ -1481,7 +1481,7 @@ RVL_SDK/text_80313D10.c:
 
 RVL_SDK/gx/GXFrameBuf.c:
 	.text       start:0x80313EE0 end:0x80314728 align:16
-	.sdata2     start:0x805758C0 end:0x805758D0
+	.sdata2     start:0x80575418 end:0x80575420
 
 RVL_SDK/gx/GXLight.c:
 	.text       start:0x80314730 end:0x80314B74 align:16
@@ -1494,6 +1494,7 @@ RVL_SDK/gx/GXTexture.c:
 
 RVL_SDK/gx/GXBump.c:
 	.text       start:0x80315B30 end:0x80315F84
+	.sdata2     start:0x80575458 end:0x80575460
 
 RVL_SDK/gx/GXTev.c:
 	.text       start:0x80315F90 end:0x80316654 align:16
@@ -1608,6 +1609,7 @@ RVL_SDK/text_80341B00.c:
 
 RVL_SDK/mem/mem_allocator.c:
 	.text       start:0x803427B0 end:0x8034280C align:16
+	.sdata2     start:0x80575518 end:0x80575520
 
 RVL_SDK/mem/mem_list.c:
 	.text       start:0x80342810 end:0x80342930 align:16
@@ -1617,6 +1619,7 @@ RVL_SDK/text_80342930.c:
 
 RVL_SDK/mtx/vec.c:
 	.text       start:0x80346A60 end:0x80346B5C align:16
+	.sdata2     start:0x80575550 end:0x80575558
 
 RVL_SDK/text_80346B60.c:
 	.text       start:0x80346B60 end:0x80347BD4 align:16

@@ -1,13 +1,16 @@
 /* Wii SDK: 0x803427B0 to 0x8034280C. From the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0);
    identical code here (every function in it matches). */
+/* names this game's symbols.txt has for these functions */
+#define MEMAllocFromExpHeapEx fn_80342130
+#define MEMFreeToExpHeap fn_803421E0
 #include "revolution/mem/allocator.h"
 #include "revolution/mem/expHeap.h"
 
-static void* AllocatorAllocForExpHeap_(MEMAllocator *pAllocator, u32 size) {
+void* AllocatorAllocForExpHeap_(MEMAllocator *pAllocator, u32 size) {
     return MEMAllocFromExpHeapEx(pAllocator->pHeap, size, pAllocator->heapParam1);
 }
 
-static void AllocatorFreeForExpHeap_(MEMAllocator *pAllocator, void *pBlock) {
+void AllocatorFreeForExpHeap_(MEMAllocator *pAllocator, void *pBlock) {
     MEMFreeToExpHeap(pAllocator->pHeap, pBlock);
 }
 
