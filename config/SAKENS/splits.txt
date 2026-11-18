@@ -194,11 +194,9 @@ auto/text_800850CC.c:
 	.sdata2     start:0x805719D0 end:0x80571A00
 
 auto/text_8008D290.c:
-	.text       start:0x8008D290 end:0x8008E15C
-
-auto/text_8008E15C.c:
-	.text       start:0x8008E15C end:0x8008E224
+	.text       start:0x8008D290 end:0x8008E224
 	.ctors      start:0x803B30E0 end:0x803B30E4
+	.data       start:0x803EA230 end:0x803EA488
 
 auto/text_8008E224.c:
 	.text       start:0x8008E224 end:0x8008ED1C
