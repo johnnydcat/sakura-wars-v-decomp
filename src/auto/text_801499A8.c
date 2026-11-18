@@ -1,5 +1,16 @@
 /* Functions from 0x801499A8 to 0x8014B318, found by decomp-toolkit. */
 #include "common.h"
+extern void *lbl_80401BA0[];
+extern void fn_8014B3A8();
+extern void fn_8014B3B0();
+extern void fn_8014B5B4();
+extern void fn_8019A3D0();
+extern void fn_803ABC60();
+extern void fn_803ABC64();
+extern void fn_803ABC78();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
 extern void *lbl_8056FFC8;
 extern const f32 lbl_80572F10, lbl_80572F14, lbl_80572F18;
 
@@ -68,6 +79,18 @@ extern void *lbl_8056FF40;
 s32 fn_801CC084(s32);
 extern void *lbl_8056FF88;
 extern void *lbl_8056FFBC;
+#pragma cplusplus off
+void fn_80149A4C(void *arg0);
+void fn_80149BC0(void *arg0);
+void fn_80149E14(void *arg0);
+void fn_80149E40(void *arg0);
+void fn_8014A114(void *arg0, u32 arg1);
+void *fn_8014B2C0(void *arg0, s32 arg1);
+#pragma cplusplus reset
+extern s32 lbl_80401940[];
+#pragma cplusplus off
+#pragma cplusplus reset
+s32 lbl_80401940[0x1E] = { 0x0, 0x1, 0x0, 0x3, 0x2, 0x4, 0x1, 0x13, 0x0, 0x0, 0x7, 0x8, 0x5, 0x8, 0x7, 0x9, 0x6, 0xFFFFFFFF, 0x0, 0x0, 0xE, 0xF, 0xFFFFFFFF, 0xA, 0xFFFFFFFF, 0xB, 0xFFFFFFFF, 0x14, 0x0, 0x0 };
 static inline s32 actor_manager_busy(void) {
  s32 busy=0;
  if(M2C_FIELD(lbl_8056FFBC,s32*,4)||M2C_FIELD(lbl_8056FFBC,s32*,8)) busy=1;
@@ -240,12 +263,12 @@ void *fn_801499B8(void *arg0) {
     M2C_UNK fn_8000ECA8(void *, ...);
     M2C_UNK fn_8014B41C();
     extern u8 lbl_803BFCE0[];
-    extern u8 lbl_80401BA0[];
+    
     extern const f32 lbl_80572F10;
 
     fn_8014B41C();
-    M2C_FIELD(arg0, void **, 0x10) = lbl_80401BA0;
-    M2C_FIELD(arg0, void **, 0x34) = lbl_80401BA0 + 0x38;
+    M2C_FIELD(arg0, void **, 0x10) = ((u8 *)lbl_80401BA0);
+    M2C_FIELD(arg0, void **, 0x34) = ((u8 *)lbl_80401BA0) + 0x38;
     M2C_FIELD(arg0, s32 *, 0) = 0x56414153;
     M2C_FIELD(arg0, s32 *, 0x4C) = 0;
     M2C_FIELD(arg0, s32 *, 0x194) = 0;
@@ -432,6 +455,8 @@ case 119:
 fn_8014A30C(arg0); break;
 }
 }
+void *lbl_80401BA0[0x14] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_8014B2C0, (void *)fn_803ABC60, (void *)fn_803ABC64, (void *)fn_80149BC0, (void *)fn_8014B5B4, (void *)fn_80149E14, (void *)fn_80149E40, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_80149A4C, (void *)0x00000000, (void *)0x00000000, (void *)fn_8014B3A8, (void *)fn_8019A3D0, (void *)fn_8014B3B0, (void *)fn_8014A114 };
+
 
 void fn_8014A22C(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 4) & 1) {
@@ -652,7 +677,7 @@ extern "C" s32 fn_8019F8C0(void *);
 #pragma opt_lifetimes off
 extern "C" void fn_8014A8C8(void *arg0) {
  extern void *lbl_8056FF68;
- extern s32 lbl_80401940[];
+ 
  void *obj;
  s32 index;
  if(group_count_w(0,M2C_FIELD(lbl_8056FFBC,void **,0x50),M2C_FIELD(lbl_8056FF68,s32 *,0xC))<=1) return;
@@ -684,7 +709,7 @@ extern "C" void fn_8014A8C8(void *arg0) {
 #pragma global_optimizer off
 #pragma cplusplus on
 extern "C" s32 fn_8014AAD4(void *self,s32 which,s32 actor) {
- extern s32 lbl_80401940[];
+ 
  void *items[8];
  s32 params[8];
  u32 first,count,n;
@@ -793,7 +818,7 @@ extern "C" void fn_8014ADEC(void *arg0) {
 
 void fn_8014AEB8(void *arg0, s32 arg1) {
     M2C_UNK fn_80165394(void *, s32, s32, s32, f32, f32);
-    extern s32 lbl_80401940[];
+    
     extern void *lbl_8056FFBC;
     extern const f32 lbl_80572F14;
     s32 *entry = (s32 *) ((u8 *) lbl_80401940 + arg1 * 0x28);
@@ -811,7 +836,7 @@ void fn_8014AEB8(void *arg0, s32 arg1) {
 
 s32 fn_8014AF38(void *arg0, s32 arg1) {
     M2C_UNK fn_80165394(void *, s32, s32, s32, f32, f32);
-    extern s32 lbl_80401940[];
+    
     extern const f32 lbl_80572F14;
     s32 *entry = (s32 *) ((u8 *) lbl_80401940 + arg1 * 0x28);
     void *obj = M2C_FIELD(arg0, void ***, 0x60)[entry[0]];
@@ -834,7 +859,7 @@ s32 fn_8014AF38(void *arg0, s32 arg1) {
 
 void fn_8014B02C(void *arg0, s32 arg1) {
     M2C_UNK fn_80165394(void *, s32, s32, s32, f32, f32);
-    extern s32 lbl_80401940[];
+    
     extern void *lbl_8056FFBC;
     extern const f32 lbl_80572F14;
     s32 found;
