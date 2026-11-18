@@ -40,7 +40,7 @@ static BOOL InputBufferValid[4];
 static u32 InputBuffer[4][2];
 static vu32 InputBufferVcount[4];
 
-static const char* __SIVersion = "<< RVL_SDK - SI \trelease build: Aug  8 2007 02:07:10 (0x4199_60831) >>";
+static const char* __SIVersion = "<< RVL_SDK - SI \trelease build: Feb 27 2009 10:04:44 (0x4302_145) >>";
 
 static void GetTypeCallback(s32, u32, OSContext *);
 

@@ -15,9 +15,9 @@ static DVDDiskID CurrDiskID ATTRIBUTE_ALIGN(32);
 static DVDDiskID* IDShouldBe;
 static OSBootInfo* bootInfo;
 #if (VERSION == RMGJ01 || VERSION == RMGE01 || VERSION == RMGP01)
-const char* __DVDVersion = "<< RVL_SDK - DVD \trelease build: Aug  8 2007 01:59:13 (0x4199_60831) >>";
+const char* __DVDVersion = "<< RVL_SDK - DVD \trelease build: Feb 27 2009 10:01:59 (0x4302_145) >>";
 #elif (VERSION == RMGK01 || VERSION == SHIELD)
-const char* __DVDVersion = "<< RVL_SDK - DVD \trelease build: Feb 22 2008 06:17:35 (0x4199_60831) >>";
+const char* __DVDVersion = "<< RVL_SDK - DVD \trelease build: Feb 27 2009 10:01:59 (0x4302_145) >>";
 #endif
 static BOOL autoInvalidation = TRUE;
 

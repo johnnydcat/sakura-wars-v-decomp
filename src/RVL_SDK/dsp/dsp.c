@@ -5,13 +5,13 @@
 #include "revolution/dsp/dsp_task.h"
 #include "private/flipper.h"
 
-static BOOL __DSP_init_flag = 0;
+extern BOOL __DSP_init_flag;
 extern DSPTaskInfo *__DSP_curr_task;
 extern DSPTaskInfo *__DSP_first_task;
 extern DSPTaskInfo *__DSP_last_task;
 extern DSPTaskInfo *__DSP_tmp_task;
 
-const char* __DSPVersion = "<< RVL_SDK - DSP \trelease build: Aug  8 2007 01:59:06 (0x4199_60831) >>";
+const char* __DSPVersion = "<< RVL_SDK - DSP \trelease build: Feb 27 2009 10:01:57 (0x4302_145) >>";
 
 u32 DSPCheckMailToDSP(void) {
     return ((__DSPRegs[0] & 0x8000) >> 15);

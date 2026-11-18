@@ -32,9 +32,9 @@ static GXTlutRegion* __GXDefaultTlutRegionCallback(u32);
 static GXTexRegion* __GXDefaultTexRegionCallback(const GXTexObj*, GXTexMapID);
 
 #if (VERSION == RMGJ01 || VERSION == RMGE01 || VERSION == RMGP01)
-const char* __GXVersion = "<< RVL_SDK - GX \trelease build: Aug  8 2007 02:05:28 (0x4199_60831) >>";
+const char* __GXVersion = "<< RVL_SDK - GX \trelease build: Feb 27 2009 10:04:13 (0x4302_145) >>";
 #elif (VERSION == RMGK01 || VERSION == SHIELD)
-const char* __GXVersion = "<< RVL_SDK - GX \trelease build: Dec 11 2007 01:34:15 (0x4199_60831) >>";
+const char* __GXVersion = "<< RVL_SDK - GX \trelease build: Feb 27 2009 10:04:13 (0x4302_145) >>";
 #endif
 
 static BOOL __GXShutdown(BOOL, u32);
