@@ -12399,19 +12399,6 @@ s32 fn_800ED7C0(s32 arg0, s32 arg1, void *arg2) {
 #pragma global_optimizer on
 #pragma cplusplus off
 void fn_800ED830(u8 *src, s32 count, u8 *dst, s32 dstLen);
-extern const u32 lbl_803BBFBC[];
-extern u8 *lbl_803F77F0[];
-static inline void BcdAddDigit(u8 *dst, u8 n, u8 k, s32 count) {
-    s32 r, j, m, c; u32 limit; u8 q; u8 *p;
-    p = lbl_803F77F0[k];
-    for (r = 0; r < count; r++) {
-        for (j = n - lbl_803BBFBC[k], m = 0; j < n; j++, m++) dst[j] += p[m];
-    }
-    limit = n - lbl_803BBFBC[k + 1];
-    for (c = n - 1; limit < c; c--) {
-        q = dst[c] / 10; dst[c - 1] += q; dst[c] %= 10;
-    }
-}
 #pragma cplusplus reset
 void fn_800ED830(u8 *src, s32 count, u8 *dst, s32 dstLen) {
 extern M2C_UNK lbl_803BC040[18];
