@@ -1082,7 +1082,9 @@ RVL_SDK/text_802D7930.c:
 
 RVL_SDK/bte/uusb_ppc.c:
 	.text       start:0x802D7B90 end:0x802D8108 align:16
+	.bss        start:0x804D5140 end:0x804D71A0
 	.sdata      start:0x8056F6A0 end:0x8056F6B0
+	.sbss       start:0x80570418 end:0x80570430
 
 RVL_SDK/text_802D8110.c:
 	.text       start:0x802D8110 end:0x802D85B4 align:16
@@ -1429,6 +1431,7 @@ RVL_SDK/text_8030D3A0.c:
 
 RVL_SDK/exi/EXIUart.c:
 	.text       start:0x8030ECA0 end:0x8030EFDC align:16
+	.sbss       start:0x80570598 end:0x805705A8
 
 RVL_SDK/exi/EXICommon.c:
 	.text       start:0x8030EFE0 end:0x8030F168 align:16
@@ -1438,6 +1441,11 @@ RVL_SDK/text_8030F170.c:
 
 RVL_SDK/gx/GXInit.c:
 	.text       start:0x80310660 end:0x803117F0
+	.data       start:0x80422060 end:0x804222A0
+	.bss        start:0x804E63E0 end:0x804E6A60
+	.sdata      start:0x8056F7B8 end:0x8056F7BC
+	.sbss       start:0x805705C0 end:0x805705E8
+	.sdata2     start:0x805753F0 end:0x80575418
 
 RVL_SDK/gx/GXFifo.c:
 	.text       start:0x803117F0 end:0x80312058
@@ -1562,6 +1570,7 @@ HBM/midi_parser.c:
 
 RVL_SDK/ipc/ipcMain.c:
 	.text       start:0x8033B550 end:0x8033B638
+	.sbss       start:0x80570620 end:0x80570638
 
 RVL_SDK/text_8033B640.c:
 	.text       start:0x8033B640 end:0x8033BB40 align:16
@@ -1574,6 +1583,8 @@ RVL_SDK/ipc/memory.c:
 
 RVL_SDK/ipc/ipcProfile.c:
 	.text       start:0x8033D470 end:0x8033D64C align:16
+	.bss        start:0x804E8100 end:0x804E8200
+	.sbss       start:0x80570648 end:0x80570650
 
 RVL_SDK/text_8033D650.c:
 	.text       start:0x8033D650 end:0x8034168C align:16
@@ -1607,6 +1618,10 @@ RVL_SDK/text_803480F0.c:
 
 RVL_SDK/nand/NANDLogging.c:
 	.text       start:0x803491D0 end:0x803497B4 align:16
+	.data       start:0x80427958 end:0x8042799C
+	.bss        start:0x804EDC40 end:0x804EDF40
+	.sdata      start:0x8056F8E0 end:0x8056F8E8
+	.sbss       start:0x805706B0 end:0x805706B8
 
 RVL_SDK/text_803497C0.c:
 	.text       start:0x803497C0 end:0x8034AD00 align:16
@@ -1622,6 +1637,8 @@ RVL_SDK/os/OSAlloc.c:
 
 RVL_SDK/os/OSArena.c:
 	.text       start:0x8034B800 end:0x8034B8F4 align:16
+	.sdata      start:0x8056F920 end:0x8056F928
+	.sbss       start:0x80570710 end:0x80570718
 
 RVL_SDK/os/OSAudioSystem.c:
 	.text       start:0x8034B900 end:0x8034BDC0 align:16
@@ -1652,6 +1669,8 @@ RVL_SDK/text_8034EB40.c:
 
 RVL_SDK/os/OSInterrupt.c:
 	.text       start:0x80350720 end:0x80350EF0 align:16
+	.data       start:0x80429150 end:0x80429180
+	.sbss       start:0x80570740 end:0x80570754
 
 RVL_SDK/os/OSLink.c:
 	.text       start:0x80350EF0 end:0x80350F08
@@ -1667,6 +1686,7 @@ RVL_SDK/os/OSMutex.c:
 
 RVL_SDK/os/OSReboot.c:
 	.text       start:0x80351CB0 end:0x80351D34 align:16
+	.sbss       start:0x80570760 end:0x80570768
 
 RVL_SDK/text_80351D40.c:
 	.text       start:0x80351D40 end:0x8035266C align:16
@@ -1703,6 +1723,7 @@ RVL_SDK/os/OSPlayRecord.c:
 RVL_SDK/os/OSStateFlags.c:
 	.text       start:0x80355EA0 end:0x803560B8 align:16
 	.data       start:0x804353A8 end:0x804353D0
+	.bss        start:0x804EF020 end:0x804EF040
 
 RVL_SDK/os/OSNet.c:
 	.text       start:0x803560C0 end:0x80356174 align:16
@@ -1840,6 +1861,7 @@ MetroTRK/__exception.c:
 
 RVL_SDK/os/__start.c:
 	.init       start:0x800062C0 end:0x800065C0
+	.sbss       start:0x805707B0 end:0x805707B4
 
 RVL_SDK/os/__ppc_eabi_init.c:
 	.init       start:0x800065C0 end:0x80006624

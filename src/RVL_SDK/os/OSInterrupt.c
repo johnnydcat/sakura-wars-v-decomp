@@ -511,7 +511,7 @@ void __OSDispatchInterrupt(__OSException exception, OSContext* context) {
 
 // clang-format off
 
-static asm void ExternalInterruptHandler(register __OSException, register OSContext *pContext) {
+asm void ExternalInterruptHandler(register __OSException, register OSContext *pContext) {
     nofralloc
     stw r0, OS_CONTEXT_R0(pContext)
     stw r1, OS_CONTEXT_R1(pContext)

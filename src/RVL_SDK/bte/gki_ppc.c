@@ -1,5 +1,8 @@
 /* Wii SDK: 0x802D6F60 to 0x802D7264. From the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0);
    identical code here (every function in it matches). */
+/* names this game's symbols.txt has for these functions */
+#define App_MEMalloc fn_802CC9E0
+#define App_MEMfree fn_802CCA30
 #include <gki.h>
 
 /* Original source:

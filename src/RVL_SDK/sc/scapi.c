@@ -1,5 +1,8 @@
 /* Wii SDK: 0x80358DA0 to 0x803590F8. From the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0);
    identical code here (every function in it matches). */
+/* names this game's symbols.txt has for these functions */
+#define SCGetProductArea fn_80359270
+#define SCReplaceU8Item fn_80358690
 #include "revolution/sc.h"
 
 u8 SCGetAspectRatio(void) {

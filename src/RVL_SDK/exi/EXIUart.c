@@ -1,5 +1,8 @@
 /* Wii SDK: 0x8030ECA0 to 0x8030EFDC. From the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0);
    identical code here (every function in it matches). */
+/* names this game's symbols.txt has for these functions */
+#define EXIAttach fn_8030DD50
+#define EXIDetach fn_8030DE70
 #include "revolution/exi.h"
 
 static s32 Chan;
@@ -7,7 +10,7 @@ static u32 Dev;
 static u32 Enabled = 0;
 static u32 BarnacleEnabled = 0;
 
-static BOOL ProbeBarnacle(s32 chan, u32 dev, u32* revision) {
+BOOL ProbeBarnacle(s32 chan, u32 dev, u32* revision) {
     BOOL err;
     u32 cmd;
 

@@ -1,5 +1,14 @@
 /* Wii SDK: 0x803491D0 to 0x803497B4. From the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0);
    identical code here (every function in it matches). */
+/* names this game's symbols.txt has for these functions */
+#define ISFS_CloseAsync fn_80310540
+#define ISFS_ReadAsync fn_803103B0
+#define ISFS_SeekAsync fn_80310300
+#define ISFS_WriteAsync fn_80310480
+#define OSTicksToCalendarTime fn_80354AB0
+#define atoi fn_8021E40C
+#define nandGetHomeDir fn_80348DF0
+#define snprintf fn_8021AD08
 #include "revolution/fs.h"
 #include "revolution/nand.h"
 #include <cstdio>
@@ -68,7 +77,7 @@ static void callbackRoutine(BOOL result) {
     }
 }
 
-static void asyncRoutine(ISFSError result, void *ctxt) {
+void asyncRoutine(ISFSError result, void *ctxt) {
     ISFSError ret = ISFS_ERROR_UNKNOWN;
     static char s_rBuf[256] __attribute__ ((aligned (64)));
     static char s_wBuf[256] __attribute__ ((aligned (64)));

@@ -1,5 +1,8 @@
 /* Wii SDK: 0x80355EA0 to 0x803560B8. From the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0);
    identical code here (every function in it matches). */
+/* names this game's symbols.txt has for these functions */
+#define NANDDelete fn_80346ED0
+#define NANDRead fn_803471C0
 #include "revolution/os.h"
 #include "revolution/nand.h"
 #include <cstdio>

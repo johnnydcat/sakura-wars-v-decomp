@@ -1,5 +1,38 @@
 /* Wii SDK: 0x80310660 to 0x803117F0. From the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0);
    identical code here (every function in it matches). */
+/* names this game's symbols.txt has for these functions */
+#define GXInitTexObj fn_80314D70
+#define GXPokeAlphaMode fn_80313420
+#define GXPokeAlphaRead fn_80313430
+#define GXPokeAlphaUpdate fn_80313450
+#define GXPokeBlendMode fn_80313470
+#define GXPokeColorUpdate fn_803134D0
+#define GXPokeDither fn_80313510
+#define GXPokeDstAlpha fn_803134F0
+#define GXPokeZMode fn_80313530
+#define GXSetAlphaUpdate fn_80316A20
+#define GXSetBlendMode fn_803169A0
+#define GXSetBreakPtCallback fn_80312110
+#define GXSetCoPlanar fn_80313D10
+#define GXSetColorUpdate fn_803169F0
+#define GXSetDither fn_80316B70
+#define GXSetDrawDoneCallback fn_80313630
+#define GXSetDrawSyncCallback fn_80313550
+#define GXSetDstAlpha fn_80316BC0
+#define GXSetFieldMask fn_80316BF0
+#define GXSetFieldMode fn_80316C30
+#define GXSetFog fn_80316660
+#define GXSetFogRangeAdj fn_80316890
+#define GXSetPixelFmt fn_80316AC0
+#define GXSetZCompLoc fn_80316A90
+#define GXSetZMode fn_80316A50
+#define __GXAbort fn_80312FF0
+#define __GXSetGenMode fn_80313D50
+/* data the game's other units name by address */
+#define GXEurgb60Hz480IntDf lbl_804224CC
+#define GXMpal480IntDf lbl_80422454
+#define GXNtsc480IntDf lbl_80422418
+#define GXPal528IntDf lbl_80422490
 #include "private/xf_mem.h"
 #include "revolution/gx/GXCull.h"
 #include "revolution/gx/GXEnum.h"
@@ -76,7 +109,7 @@ static void EnableWriteGatherPipe(void) {
     PPCMthid2(hid2);
 }
 
-static GXTexRegion* __GXDefaultTexRegionCallback(const GXTexObj* t_obj, GXTexMapID id) {
+GXTexRegion* __GXDefaultTexRegionCallback(const GXTexObj* t_obj, GXTexMapID id) {
     GXTexFmt fmt;
     GXBool mm;
     fmt = GXGetTexObjFmt(t_obj);
@@ -106,7 +139,7 @@ static GXTexRegion* __GXDefaultTexRegionCallback(const GXTexObj* t_obj, GXTexMap
     }
 }
 
-static GXTlutRegion* __GXDefaultTlutRegionCallback(u32 idx) {
+GXTlutRegion* __GXDefaultTlutRegionCallback(u32 idx) {
     if (idx >= 20) {
         return 0;
     }
@@ -114,7 +147,7 @@ static GXTlutRegion* __GXDefaultTlutRegionCallback(u32 idx) {
     return &gx->TlutRegions[idx];
 }
 
-static BOOL __GXShutdown(BOOL final, u32 event) {
+BOOL __GXShutdown(BOOL final, u32 event) {
     static u32 peCount;
     static OSTime time;
     static u32 calledOnce = 0;

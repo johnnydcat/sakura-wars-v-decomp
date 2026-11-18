@@ -1,5 +1,7 @@
 /* Wii SDK: 0x80351CB0 to 0x80351D34. From the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0);
    identical code here (every function in it matches). */
+/* names this game's symbols.txt has for these functions */
+#define __OSBootDol fn_8034E630
 #include "revolution/os.h"
 
 extern OSExecParams __OSRebootParams;

@@ -1,5 +1,13 @@
 /* Wii SDK: from the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0); here its functions from 0x802D7B90 to 0x802D8108
    are identical to the game's. */
+/* names this game's symbols.txt has for these functions */
+#define IUSB_OpenDeviceIds fn_802B90A0
+#define IUSB_ReadBlkMsgAsync fn_802B9A60
+#define IUSB_WriteBlkMsgAsync fn_802B9B00
+#define IUSB_WriteCtrlMsgAsync fn_802BA150
+/* data the game's other units name by address */
+#define __uusb_ppc_stack1 lbl_804D51A0
+#define uusb_g_usb_devid_found lbl_80570418
 #include <uusb.h>
 
 /*******************************************************************************
@@ -80,11 +88,11 @@ static void uusb_ReleaseCmdBufferPool(void);
 static void uusb_ReleaseAclBufferPool(void);
 static void uusb_CloseDeviceCB(long result, void* p_data);
 static void uusb_ReadIntrDataCB(long result, void* p_data);
-static void uusb_ReadBulkDataCB(long result, void* p_data);
+ void uusb_ReadBulkDataCB(long result, void* p_data);
 static void uusb_issue_bulk_read(void);
 void uusb_issue_intr_read(void) NO_INLINE;
-static void uusb_WriteCtrlDataCB(long result, void* p_data);
-static void uusb_WriteBulkDataCB(long result, void* p_data);
+ void uusb_WriteCtrlDataCB(long result, void* p_data);
+ void uusb_WriteBulkDataCB(long result, void* p_data);
 static long uusb_get_devId(int vid, int pid);
 
 /*******************************************************************************
@@ -92,7 +100,7 @@ static long uusb_get_devId(int vid, int pid);
  */
 
 // .bss
-static tUUSB_CB usb;
+ tUUSB_CB usb;
 unsigned char __uusb_ppc_stack1[0x1000] ATTRIBUTE_ALIGN(32);
 unsigned char __uusb_ppc_stack2[0x1000] ATTRIBUTE_ALIGN(32);
 
@@ -105,8 +113,8 @@ static long __ntd_ios_file_descriptor = -1l;
 static int __ntd_pid;
 static int __ntd_vid;
 static BOOLEAN __ntd_pid_vid_specified;
-static UINT8 uusb_g_usb_devid_found = FALSE;
-static UINT8 uusb_g_trace_state_initialized = FALSE;
+ UINT8 uusb_g_usb_devid_found = FALSE;
+ UINT8 uusb_g_trace_state_initialized = FALSE;
 UINT32 __ntd_ohci = 0;
 UINT32 __ntd_ohci_init_flag = FALSE;
 
@@ -244,7 +252,7 @@ end:
     uusb_issue_intr_read();
 }
 
-static void uusb_ReadBulkDataCB(long result, void* p_data) {
+void uusb_ReadBulkDataCB(long result, void* p_data) {
     unk4_t sp14 = 0;
     UINT32 len;
     void* p_buffer = NULL;
@@ -348,7 +356,7 @@ void uusb_issue_intr_read(void) {
     usb.reading_intr_data = TRUE;
 }
 
-static void uusb_WriteCtrlDataCB(long result, void* p_data) {
+void uusb_WriteCtrlDataCB(long result, void* p_data) {
     HC_BT_HDR* p_buf = NULL;
     void* p_buffer = NULL;
     IPCResult ret = 0;
@@ -390,7 +398,7 @@ static void uusb_WriteCtrlDataCB(long result, void* p_data) {
     }
 }
 
-static void uusb_WriteBulkDataCB(long result, void* p_data) {
+void uusb_WriteBulkDataCB(long result, void* p_data) {
     HC_BT_HDR* p_buf = NULL;
     void* p_buffer = NULL;
     IPCResult ret = 0;
