@@ -60,6 +60,8 @@ static  char sccsid[] = "@(#)e_pow.c 1.5 04/04/22 SMI";
  * to produce the hexadecimal values shown.
  */
 
+/* names this game's symbols.txt has for these functions */
+#define sqrt fn_802247DC
 #include <internal/fdlibm.h>
 #include <math.h>
 #include <errno.h>
@@ -114,7 +116,7 @@ ivln2_l  =  1.92596299112661746887e-08; /* 0x3E54AE0B, 0xF85DDF44 =1/ln2 tail*/
 	int hx,hy,ix,iy;
 	unsigned lx,ly;
 
-	i0 = ((*(int*)&one)>>29)^1; i1=1-i0;
+	i0 = ((0x3ff00000)>>29)^1; i1=1-i0;	/* (*(int*)&one), folded */
 	hx = __HI(x); lx = __LO(x);
 	hy = __HI(y); ly = __LO(y);
 	ix = hx&0x7fffffff;  iy = hy&0x7fffffff;

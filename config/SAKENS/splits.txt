@@ -651,6 +651,7 @@ MSL_C/text_80216158.c:
 MSL_C/e_pow.c:
 	.text       start:0x80221610 end:0x80221E24
 	.rodata     start:0x803CA3D8 end:0x803CA408
+	.sdata2     start:0x80574C78 end:0x80574D88
 
 MSL_C/texttext_80221E24.c:
 	.text       start:0x80221E24 end:0x80224880

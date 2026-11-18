@@ -583,7 +583,7 @@ config.libs = [
         "progress_category": "sdk",
         "objects": [
             Object(NonMatching, "MSL_C/text_80216158.c", extra_cflags=cflags_align4, mw_version="Wii/1.1"),
-            Object(NonMatching, "MSL_C/e_pow.c", cflags=cflags_ogws, mw_version="Wii/1.0"),
+            Object(Matching, "MSL_C/e_pow.c", cflags=cflags_ogws, mw_version="Wii/1.0"),
             Object(NonMatching, "MSL_C/texttext_80221E24.c", extra_cflags=cflags_align4, mw_version="Wii/1.1"),
         ],
     },
