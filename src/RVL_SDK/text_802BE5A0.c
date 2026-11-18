@@ -6,6 +6,10 @@
 static inline u32 ReadButtons802C9010(u32 low, u8 high) { return low | ((u32)high << 8); }
 #pragma pop
 u32 lbl_804A6778[256];
+u8 lbl_804A6B78[0x18];
+u8 lbl_804A6B90[0x18];
+u8 lbl_804A6BA8[0xE0];
+u8 lbl_804A6C88[0x18];
 u8 lbl_804A6CA0[48] = { 0 };
 void *lbl_804A6CD0[4] = { 0 };
 u8 lbl_804A6CE0[4096] = { 0 };
@@ -1530,13 +1534,12 @@ void fn_802BEBD0(void) {
 #pragma global_optimizer off
 s32 fn_802BECB0(void) {
 #pragma dont_inline on
-    typedef struct Ctx802BECB0 { u32 tab[0x100]; u16 key[12]; u8 tail[4]; } Ctx802BECB0;
     extern u32 lbl_804A6778[];
     extern s32 lbl_80570314;
     u8 buf[28];
-    Ctx802BECB0 *base = (Ctx802BECB0 *)lbl_804A6778;
-    volatile u16 *v = base->key;
-    volatile u8 *e = base->tail;
+    u32 *base=lbl_804A6778;
+    volatile u16 *v = (volatile u16 *)(base + 0x100);
+    volatile u8 *e = (volatile u8 *)(base + 0x106);
     u8 *p = buf;
     s32 n;
     u32 crc;
@@ -1575,7 +1578,7 @@ s32 fn_802BECB0(void) {
     crc = -1;
  n=28;
     while (--n >= 0) {
-        entry=base->tab[(u8)crc ^ *p++];
+        entry=base[(u8)crc ^ *p++];
         crc >>= 8;
         crc ^= entry;
     }
@@ -1602,20 +1605,20 @@ void fn_802BEE30(s32 arg0, s32 arg1) {
  extern const f64 lbl_80575270;
  extern u8 lbl_8057032C;extern s32 lbl_80570310;
  u16 table0[3],table1[3],x[3],y[3];
- u8 *base=(u8*)lbl_804A6778;
+ Work802BEE30 *w=(Work802BEE30*)lbl_804A6778;
  s32 i,j;
- u16 *v;u8 *info;u8 *out;
+ u16 *v;u8 *info;f64 *out;
  M2C_FIELD(table0,u32*,0)=lbl_80575260;table0[2]=lbl_80575264;
  M2C_FIELD(table1,u32*,0)=lbl_80575268;table1[2]=lbl_8057526C;
  if(arg1==0) {
- base[0x418]=lbl_8057032C;
- {u32 crc=fn_802BECB0();info=base+0x418;
+ w->info[0]=lbl_8057032C;
+ {u32 crc=fn_802BECB0();info=&w->info[0];
  if(M2C_FIELD(info,u32*,4)==crc) {
- v=(u16*)(base+0x400);out=base+0x430;
- for(i=0;i<4;i++,v+=3,out+=0x38) {
+ v=&w->v[0];out=&w->out[0];
+ for(i=0;i<4;i++,v+=3,out+=7) {
  u16 first=v[0];
  for(j=0;j<3;j++){u32 mode=info[3];if(mode==1)x[j]=table1[j];else x[j]=table0[j];y[j]=v[j]-first;}
- {u16 *px=x,*py=y; f64 *m=(f64*)out,*b=(f64*)(out+0x18);
+ {u16 *px=x,*py=y; f64 *m=out,*b=out+3;
  for(j=0;j<2;j++,px++,py++,m++,b++) {
  f64 dx=(s32)px[1]-(s32)px[0],dy=(s32)py[1]-(s32)py[0];
  if(lbl_80575270==dx||lbl_80575270==dy) {
@@ -4897,7 +4900,8 @@ M2C_UNK memcpy(void*,void*,s32);
 s32 memcmp(void*,void*,s32);
 void *sp8=arg2;
 u8 *p=lbl_804A6CD0[(u8)arg0];
-u16 buttons=(u16)((arg1[2]<<8)|arg1[1]);
+u16 buttons=arg1[1];
+buttons=(u16)((arg1[2]<<8)|buttons);
 buttons&=0x9F1F;
 M2C_FIELD(arg2,u16*,0)=buttons;
 M2C_FIELD(sp8,s8*,0x29)=-4;
