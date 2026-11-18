@@ -214,11 +214,13 @@ auto/text_8008F680.c:
 	.ctors      start:0x803B30E8 end:0x803B30EC
 
 auto/text_8008F6C4.c:
-	.text       start:0x8008F6C4 end:0x800924D8
+	.text       start:0x8008F6C4 end:0x80091F3C
 
-auto/text_800924D8.c:
-	.text       start:0x800924D8 end:0x8009253C
+auto/text_80091F3C.c:
+	.text       start:0x80091F3C end:0x8009253C
 	.ctors      start:0x803B30EC end:0x803B30F0
+	.data       start:0x803EA948 end:0x803EAA08
+	.sdata2     start:0x80571A38 end:0x80571A50
 
 auto/text_8009253C.c:
 	.text       start:0x8009253C end:0x800954E0
