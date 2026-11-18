@@ -5,7 +5,7 @@
 #include "revolution/dsp/dsp_task.h"
 #include "private/flipper.h"
 
-extern BOOL __DSP_init_flag;
+static BOOL __DSP_init_flag = 0;
 extern DSPTaskInfo *__DSP_curr_task;
 extern DSPTaskInfo *__DSP_first_task;
 extern DSPTaskInfo *__DSP_last_task;
