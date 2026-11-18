@@ -25188,7 +25188,6 @@ extern "C" void fn_801CDB94(void *, f32 *);
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
 #pragma dont_inline off
-#pragma scheduling 750
 s32 fn_801B4C0C(s32 object, void *arg1) {
     s32 t1;
     s32 t0;
