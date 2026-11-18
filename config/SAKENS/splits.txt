@@ -568,11 +568,13 @@ auto/text_80200CD4.c:
 	.ctors      start:0x803B3184 end:0x803B3188
 
 auto/text_80200D74.c:
-	.text       start:0x80200D74 end:0x802055AC
+	.text       start:0x80200D74 end:0x80202280
 
-auto/text_802055AC.c:
-	.text       start:0x802055AC end:0x80205688
+auto/text_80202280.c:
+	.text       start:0x80202280 end:0x80205688
 	.ctors      start:0x803B3188 end:0x803B318C
+	.data       start:0x8040A260 end:0x8040A4E8
+	.sdata2     start:0x80574838 end:0x805748B0
 
 auto/text_80205688.c:
 	.text       start:0x80205688 end:0x80209288
