@@ -547,11 +547,10 @@ auto/text_801FF168.c:
 	.bss        start:0x8044BB58 end:0x8044BBB0
 
 auto/text_801FF218.c:
-	.text       start:0x801FF218 end:0x801FF768
-
-auto/text_801FF768.c:
-	.text       start:0x801FF768 end:0x801FF814
+	.text       start:0x801FF218 end:0x801FF814
 	.ctors      start:0x803B317C end:0x803B3180
+	.data       start:0x80409EC8 end:0x80409FA0
+	.sdata2     start:0x80574698 end:0x805746C8
 
 auto/text_801FF814.c:
 	.text       start:0x801FF814 end:0x802006B8

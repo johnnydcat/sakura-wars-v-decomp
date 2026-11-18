@@ -538,7 +538,6 @@ config.libs = [
             Object(Matching, "auto/text_801FABD8.c", extra_cflags=cflags_game_extra),
             Object(NonMatching, "auto/text_801FE4FC.c", extra_cflags=cflags_game_extra),
             Object(Matching, "auto/text_801FF168.c", extra_cflags=cflags_game_extra),
-            Object(NonMatching, "auto/text_801FF768.c", extra_cflags=cflags_game_extra),
             Object(NonMatching, "auto/text_802006B8.c", extra_cflags=cflags_game_extra),
             Object(NonMatching, "auto/text_80200CD4.c", extra_cflags=cflags_game_extra),
             Object(NonMatching, "auto/text_802055AC.c", extra_cflags=cflags_game_extra),
