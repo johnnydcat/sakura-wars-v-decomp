@@ -1,5 +1,15 @@
 /* Functions from 0x801FE5A8 to 0x801FF168, found by decomp-toolkit. */
 #include "common.h"
+extern void *lbl_80409E90[];
+extern void fn_800074F8();
+extern void fn_803ABC64();
+extern void fn_803ABC68();
+extern void fn_803ABC6C();
+extern void fn_803ABC74();
+extern void fn_803ABC78();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
 typedef struct CriSub801FED8C { u8 pad10[0x10]; s32 unk10; s32 unk14; u8 pad18[0x10]; s32 unk28; u8 pad2C[8]; s32 unk34; s32 unk38; u8 pad3C[0xC]; s32 unk48; s32 unk4C; } CriSub801FED8C;
 typedef struct CriWork801FED8C { u8 pad18[0x18]; u32 unk18; u8 pad1C[0x1C]; CriSub801FED8C *unk38; } CriWork801FED8C;
 extern u8 lbl_8043B948[16];
@@ -59,7 +69,7 @@ extern "C" void *fn_80064E18(void *, void *, s32, const char *, const char *, s3
 extern "C" s32 fn_80010730(void);
 extern "C" M2C_UNK fn_8000ECA8(const char *, ...);
 extern "C" void *fn_801FE5A8(void *arg0) {
-    extern u8 lbl_80409E90[];
+    
     extern u8 lbl_8044BB58[];
     extern s32 lbl_80570020;
     extern s32 lbl_80570024;
@@ -76,7 +86,7 @@ extern "C" void *fn_801FE5A8(void *arg0) {
     void *grp4;
     void *grp5;
     fn_800177E8(arg0);
-    M2C_FIELD(arg0, void **, 0x10) = lbl_80409E90;
+    M2C_FIELD(arg0, void **, 0x10) = ((u8 *)lbl_80409E90);
     M2C_FIELD(arg0, s32 *, 0) = 0x47424441;
     p = fn_8001787C(0xF4);
     if (p != NULL) p = fn_800636FC(p, arg0, 0, lbl_803C8DD8);
@@ -164,7 +174,7 @@ extern "C" void *fn_801FE5A8(void *arg0) {
 
 extern "C" void *fn_801FEBB8(void *arg0,s32 arg1) {
 
-extern u8 lbl_80409E90[];
+
 extern s32 lbl_80570020;
 extern s32 lbl_80570024;
 extern s32 lbl_80570028;
@@ -173,7 +183,7 @@ extern s32 lbl_80570030;
 extern s32 lbl_80570038;
 extern s32 lbl_80570034;
 u64 a,b,c,d,e,f,g; VChild *obj;
-if(arg0) { M2C_FIELD(arg0,void**,0x10)=lbl_80409E90;
+if(arg0) { M2C_FIELD(arg0,void**,0x10)=((u8 *)lbl_80409E90);
 obj=M2C_FIELD(arg0,VChild**,68); a=obj->get(); lbl_80570020=fn_800B4718(&a)!=0;
 obj=M2C_FIELD(arg0,VChild**,60); b=obj->get(); lbl_80570024=fn_800B4718(&b)!=0;
 obj=M2C_FIELD(arg0,VChild**,64); c=obj->get(); lbl_80570028=fn_800B4718(&c)!=0;
@@ -296,6 +306,15 @@ extern "C" void fn_801FED8C(void *arg0) {
         break;
     }
 }
+#pragma cplusplus off
+void *fn_801FEBB8(void *arg0,s32 arg1);
+void fn_801FED8C(void *arg0);
+void fn_801FF164(void);
+#pragma cplusplus reset
+#pragma cplusplus off
+#pragma cplusplus reset
+void *lbl_80409E90[0xE] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_801FEBB8, (void *)fn_801FED8C, (void *)fn_803ABC64, (void *)fn_803ABC68, (void *)fn_803ABC6C, (void *)fn_801FF164, (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_800074F8 };
+
 
 #pragma pop
 #pragma cplusplus reset
