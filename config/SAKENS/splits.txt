@@ -680,7 +680,14 @@ CRI/text_80244D08.c:
 	.bss        start:0x80460E38 end:0x80461240
 
 CRI/text_802464B0.c:
-	.text       start:0x802464B0 end:0x80249CF4
+	.text       start:0x802464B0 end:0x80248F88
+
+CRI/text_80248F88.c:
+	.text       start:0x80248F88 end:0x80249700
+	.bss        start:0x80462198 end:0x8046A1C0
+
+CRI/text_80249700.c:
+	.text       start:0x80249700 end:0x80249CF4
 
 CRI/text_80249CF4.c:
 	.text       start:0x80249CF4 end:0x8024B788

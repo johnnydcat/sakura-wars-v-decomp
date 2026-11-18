@@ -1,4 +1,4 @@
-/* Functions from 0x802464B0 to 0x80249CF4, a part of text_8023D288.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x802464B0 to 0x80248F88, a part of text_802464B0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
 
@@ -6902,36 +6902,7 @@ void fn_80248F88(void);
 #pragma cplusplus off
 void fn_80248F88(void);
 #pragma cplusplus reset
-void fn_80248F88(void) {
-    M2C_UNK OSDisableInterrupts(void);
-    M2C_UNK OSRestoreInterrupts(M2C_UNK);
-    M2C_UNK OSDisableScheduler();
-    M2C_UNK OSEnableScheduler();
-    s32 OSGetCurrentThread();
-    s32 fn_803547B0();
-    M2C_UNK fn_803546C0(s32, s32);
-    M2C_UNK OSResumeThread(volatile void *);
-    extern volatile s32 lbl_80462198[];
-    s32 priority;
-    s32 *base = (s32 *) lbl_80462198;
-    M2C_UNK level;
-    s32 thread;
-
-    if (base[0x10] == 0) {
-        level = OSDisableInterrupts();
-        OSDisableScheduler();
-        base[0x1C] = 1;
-        thread = OSGetCurrentThread();
-        priority = fn_803547B0();
-        fn_803546C0(thread, base[4]);
-        base[0x1D] = priority;
-        base[0x1C] = 0;
-        OSEnableScheduler();
-        OSRestoreInterrupts(level);
-        OSResumeThread(base + 0x1E);
-    }
-    ((volatile s32 *) base)[0x10]++;
-}
+void fn_80248F88(void);
 
 #pragma cplusplus off
 void fn_80249034(void);
@@ -6942,21 +6913,7 @@ void fn_80249034(void);
 #pragma cplusplus off
 void fn_80249034(void);
 #pragma cplusplus reset
-void fn_80249034(void) {
-    s32 OSGetCurrentThread();
-    M2C_UNK OSSuspendThread(void *);
-    M2C_UNK fn_803546C0(s32, s32);
-    extern volatile s32 lbl_80462198[];
-    volatile s32 *base = lbl_80462198;
-    s32 thread;
-
-    base[0x10]--;
-    if (base[0x10] == 0) {
-        thread = OSGetCurrentThread();
-        OSSuspendThread((void *) (base + 0x1E));
-        fn_803546C0(thread, base[0x1D]);
-    }
-}
+void fn_80249034(void);
 
 #pragma push
 #pragma opt_strength_reduction off
@@ -6971,37 +6928,7 @@ void fn_8024909C(void);
 #pragma cplusplus off
 void fn_8024909C(void);
 #pragma cplusplus reset
-void fn_8024909C(void) {
-    typedef struct { s32 head; s32 unk4; s32 value; s32 unkC; } Sub;
-    M2C_UNK fn_803546C0(s32, s32);
-    M2C_UNK OSResumeThread(volatile void *);
-    void fn_80244ED8();
-    extern volatile s32 lbl_80462198[];
-    extern const char lbl_803CE864[];
-    volatile s32 *base = lbl_80462198;
-    Sub *sub;
-    s32 old;
-    s32 i;
-
-    if (base[0xE4] != 1) {
-        sub = (Sub *) base + 1;
-        old = sub->value;
-        base[0x11] = 1;
-        fn_803546C0((s32) (base + 0xE6), sub->head);
-        i = 0;
-        do {
-            OSResumeThread(base + 0xE6);
-            if (base[0x11] == 0) {
-                break;
-            }
-            i++;
-        } while (i < 200000000);
-        if (i == 200000000) {
-            fn_80244ED8((s32) lbl_803CE864);
-        }
-        fn_803546C0((s32) (base + 0xE6), old);
-    }
-}
+void fn_8024909C(void);
 #pragma opt_common_subs reset
 #pragma pop
 #pragma cplusplus off
@@ -7013,15 +6940,7 @@ void fn_80249158(void);
 #pragma cplusplus off
 void fn_80249158(void);
 #pragma cplusplus reset
-void fn_80249158(void) {
-    extern volatile s32 lbl_80462198[];
-    volatile s32 *p = lbl_80462198;
-
-    while (p[0x9D0 / 4] == 1) {
-        p[0x48 / 4]++;
-    }
-    p[0x9D4 / 4] = 1;
-}
+void fn_80249158(void);
 
 #pragma cplusplus off
 void fn_80249188(void);
@@ -7034,32 +6953,7 @@ void fn_80249188(void);
 #pragma cplusplus off
 void fn_80249188(void);
 #pragma cplusplus reset
-void fn_80249188(void) {
-    M2C_UNK VIWaitForRetrace(void);
-    M2C_UNK fn_80245990(s32, s32);
-    M2C_UNK OSResumeThread(volatile void *);
-    extern volatile s32 lbl_80462198[];
-    extern s32 lbl_80450E24[];
-    void (*func)(s32);
-    struct { volatile s32 *p; } entry;
-    volatile s32 *p = lbl_80462198;
-    s32 tmp;
-
-    entry.p = (volatile s32 *) &p[0x68 / 4];
-    while (p[0x9D8 / 4] == 1) {
-        VIWaitForRetrace();
-        tmp = p[0x4C / 4]++;
-        fn_80245990(lbl_80450E24[0]++, tmp);
-        if (p[0x390 / 4] == 0) {
-            OSResumeThread(&p[0x398 / 4]);
-            func = (void (*)(s32)) p[0x68 / 4];
-            if (func) {
-                func(entry.p[1]);
-            }
-        }
-    }
-    p[0x9DC / 4] = 1;
-}
+void fn_80249188(void);
 #pragma pop
 #pragma opt_propagation reset
 #pragma cplusplus off
@@ -7071,18 +6965,7 @@ void fn_80249230(void);
 #pragma cplusplus off
 void fn_80249230(void);
 #pragma cplusplus reset
-void fn_80249230(void) {
-    M2C_UNK VIWaitForRetrace(void);
-    M2C_UNK fn_80245AB0(s32);
-    extern volatile s32 lbl_80462198[];
-    volatile s32 *p = lbl_80462198;
-
-    while (p[0x9E0 / 4] == 1) {
-        VIWaitForRetrace();
-        fn_80245AB0(p[0x50 / 4]++);
-    }
-    p[0x9E4 / 4] = 1;
-}
+void fn_80249230(void);
 
 #pragma push
 #pragma optimization_level 2
@@ -7129,40 +7012,7 @@ void fn_80249288(void);
 #pragma cplusplus off
 void fn_80249288(void);
 #pragma cplusplus reset
-void fn_80249288(void) {
-  s32 fn_80245BD0(void);
-  M2C_UNK OSResumeThread(volatile void *);
-  M2C_UNK OSSuspendThread(void *);
-  M2C_UNK fn_803546C0(s32,s32);
-  extern volatile s32 lbl_80462198[];
-  void (*func)(s32);
-  volatile s32 *callback;
-  volatile s32 *settings;
-  s32 zero;
-  s32 ret;
-  s32 result;
-  volatile s32 *p;
-  p = lbl_80462198;
-  zero = 0;
-  settings = &p[0x10/4];
-  callback = &p[0x68/4];
-  while(p[0x9E8/4]==1) {
-  p[0x54/4]++;
-  ret=fn_80245BD0();
-  result=ret;
-  if(ret==0 || p[0x44/4]==1) {
-  if(p[0x44/4]==1) {
-  p[0x44/4]=zero;
-  fn_803546C0((s32)(p+0x398/4),settings[6]);
-  }
-  func=(void (*)(s32))p[0x68/4];
-  if(func) func(callback[1]);
-  if(result==0 && p[8/4]==1) OSResumeThread(p+0x6B8/4);
-  OSSuspendThread((void *)(p+0x398/4));
-  }
-  }
-  p[0x390/4]=1;
-}
+void fn_80249288(void);
 #pragma pop
 #pragma use_lmw_stmw reset
 #pragma pop
@@ -7176,9 +7026,7 @@ void fn_80249358(void);
 #pragma cplusplus off
 void fn_80249358(void);
 #pragma cplusplus reset
-void fn_80249358(void) {
-    ((M2C_UNK (*)())fn_80245764)();
-}
+void fn_80249358(void);
 
 s32 OSCreateThread(void *, void *, s32, void *, s32, s32, s32);
 static inline void CriCreateThread4935C(void *th, void *fn, u8 *stackEnd, s32 size, s32 prio) {
@@ -7194,54 +7042,7 @@ void fn_8024935C(void);
 #pragma cplusplus off
 void fn_8024935C(void);
 #pragma cplusplus reset
-void fn_8024935C(void) {
-    extern volatile s32 lbl_80462198[];
-    extern s32 lbl_8046A1C0[]; extern s32 lbl_8046A1C4[];
-    extern void fn_80249158();
-    extern void fn_80249188();
-    extern void fn_80249230();
-    extern void fn_80249288();
-    s32 OSGetCurrentThread();
-    s32 fn_803547B0();
-    M2C_UNK fn_803546C0(s32, s32);
-    s32 OSDisableInterrupts(void);
-    M2C_UNK OSDisableScheduler(void);
-    M2C_UNK OSEnableScheduler(void);
-    M2C_UNK OSRestoreInterrupts(s32);
-    s32 *p;
-    volatile s32 *settings;
-    u8 *stack;
-    u8 *end;
-    s32 enabled;
-    s32 priority;
-
-    p = (s32 *)lbl_80462198;
-    settings = lbl_80462198 + 4;
-    stack = (u8 *)lbl_80462198 + 0x9F8;
-    end = stack + 0x1000;
-    CriCreateThread4935C(p + 0x1E, fn_80249158, end, 0x1000, settings[1]);
-    stack = (u8 *)lbl_80462198 + 0x1D10;
-    end = stack + 0x2000;
-    CriCreateThread4935C(p + 0x67E, fn_80249188, end, 0x2000, settings[3]);
-    stack = (u8 *)lbl_80462198 + 0x4028;
-    end = stack + 0x2000;
-    CriCreateThread4935C(p + 0xF44, fn_80249230, end, 0x2000, settings[4]);
-    stack = (u8 *)lbl_80462198 + 0x6028;
-    end = stack + 0x2000;
-    CriCreateThread4935C(p + 0xE6, fn_80249288, end, 0x2000, settings[6]);
-    lbl_8046A1C0[0] = OSGetCurrentThread();
-    if (settings[5] != 0x10) {
-        enabled = OSDisableInterrupts();
-        OSDisableScheduler();
-        p[0x70 / 4] = 1;
-        priority = fn_803547B0(lbl_8046A1C0[0]);
-        fn_803546C0(lbl_8046A1C0[0], priority);
-        lbl_8046A1C4[0] = priority;
-        p[0x70 / 4] = 0;
-        OSEnableScheduler();
-        OSRestoreInterrupts(enabled);
-    }
-}
+void fn_8024935C(void);
 #pragma global_optimizer reset
 
 static inline volatile s32 *CriSettings802494A4(void) {
@@ -7283,57 +7084,7 @@ void fn_802494A4(s32 arg0);
 #pragma cplusplus off
 void fn_802494A4(s32 arg0);
 #pragma cplusplus reset
-void fn_802494A4(s32 arg0) {
-    void fn_80245CF0(void);
-    void fn_80245854(s32, s32);
-    void fn_80245868(s32, s32);
-    void fn_8024935C(void);
-    void fn_80245634(s32, void (*)(s32), s32);
-    M2C_UNK OSResumeThread(volatile void *);
-    extern volatile s32 lbl_80462198[];
-    extern void *const volatile lbl_803CE860[];
-    volatile s32 *base = lbl_80462198;
-    s32 *settings;
-
-    (void) lbl_803CE860[0];
-    if (base[1] == 0) {
-        fn_80245CF0();
-        fn_80245854((s32) fn_80248F88, 0);
-        fn_80245868((s32) fn_80249034, 0);
-        settings = (s32 *)((u8 *)base + 0x10);
-        if (arg0 == 0) {
-            settings[5] = 0x10;
-            base[4] = 1;
-            settings[1] = 8;
-            settings[3] = 0xC;
-            settings[4] = 0xE;
-            settings[6] = 0x18;
-        } else {
-            s32 *src = (s32 *)arg0;
-            settings[5] = src[4];
-            base[4] = src[0];
-            settings[1] = src[1];
-            settings[3] = src[2];
-            settings[4] = src[3];
-            settings[6] = src[5];
-        }
-        fn_8024935C();
-        base[0x9E0 / 4] = 1;
-        base[0x9E8 / 4] = 1;
-        base[0x9D8 / 4] = 1;
-        base[0x9D0 / 4] = 1;
-        base[0x9E4 / 4] = 0;
-        base[0x390 / 4] = 0;
-        base[0x9DC / 4] = 0;
-        base[0x9D4 / 4] = 0;
-        base[0x70 / 4] = 0;
-        OSResumeThread((u8 *) base + 0x19F8);
-        OSResumeThread((u8 *) base + 0x3D10);
-        OSResumeThread((u8 *) base + 0x398);
-        fn_80245634(6, (void (*)(s32)) fn_8024909C, 0);
-    }
-    ((s32 *)base)[1]++;
-}
+void fn_802494A4(s32 arg0);
 #pragma pop
 #pragma cplusplus off
 s32 fn_802495F0(void);
@@ -7344,10 +7095,7 @@ s32 fn_802495F0(void);
 #pragma cplusplus off
 s32 fn_802495F0(void);
 #pragma cplusplus reset
-s32 fn_802495F0(void) {
-    extern s32 lbl_8046219C[];
-    return lbl_8046219C[0] != 0;
-}
+s32 fn_802495F0(void);
 
 struct ThreadState80249608 { s32 w[5]; s32 state; };
 static inline s32 *ThreadStatePtr80249608(volatile s32 *p) { return (s32 *) ((volatile s32 *) p + 4); }
@@ -7375,27 +7123,7 @@ void fn_80249608(void);
 #pragma cplusplus off
 void fn_80249608(void);
 #pragma cplusplus reset
-void fn_80249608(void) {
- extern volatile s32 lbl_80462198[];
- extern s32 lbl_8046A1C0[]; extern s32 lbl_8046A1C4[];
- M2C_UNK fn_803546C0(s32,s32); M2C_UNK OSResumeThread(volatile void *); void OSCancelThread(void *); s32 OSDisableInterrupts(void); M2C_UNK OSDisableScheduler(void); M2C_UNK OSEnableScheduler(void); M2C_UNK OSRestoreInterrupts(s32);
- s32 *p=(s32 *)lbl_80462198;
- s32 enabled;
- if(--p[1]==0) {
- p[0x9E8/4]=0; fn_803546C0((s32)p+0x398,1);
- while(p[0x390/4]==0) OSResumeThread((u8 *)p+0x398);
- OSCancelThread((u8 *)p+0x19F8); OSCancelThread((u8 *)p+0x3D10);
- p[0x9D0/4]=0;
- OSResumeThread((u8 *)p+0x78);
- while(p[0x9D4/4]==0) OSResumeThread((u8 *)p+0x78);
-   if(ThreadStateAtInline80249608((u8 *)p+0x10)!=0x10) {
- enabled=OSDisableInterrupts(); OSDisableScheduler();
- p[0x70/4]=1; fn_803546C0(lbl_8046A1C0[0],lbl_8046A1C4[0]); p[0x70/4]=0;
- OSEnableScheduler(); OSRestoreInterrupts(enabled);
- }
- fn_80245DA8();
- }
-}
+void fn_80249608(void);
 #pragma opt_propagation reset
 #pragma global_optimizer reset
 #pragma cplusplus off
@@ -7407,32 +7135,7 @@ s32 fn_80249700(s32 arg0, s32 arg1);
 #pragma cplusplus off
 s32 fn_80249700(s32 arg0, s32 arg1);
 #pragma cplusplus reset
-s32 fn_80249700(s32 arg0, s32 arg1) {
-    void fn_802494A4(s32);
-    extern s32 lbl_8046C4E4[];
-    s32 var_r3;
-    s32 var_r31;
-
-    var_r31 = 1;
-    var_r3 = 2;
-    if (arg0 == 1) {
-        var_r3 = 1;
-    }
-    fn_8022D1B0(var_r3);
-    lbl_8046C4E4[0] = arg0;
-    switch (arg0) {
-    case 0:
-    case 2:
-        fn_802494A4(arg1);
-        break;
-    case 1:
-        break;
-    default:
-        var_r31 = 0;
-        break;
-    }
-    return var_r31;
-}
+s32 fn_80249700(s32 arg0, s32 arg1);
 
 #pragma cplusplus off
 void fn_8024978C(s32 arg0, s32 arg1);
@@ -7443,10 +7146,7 @@ void fn_8024978C(s32 arg0, s32 arg1);
 #pragma cplusplus off
 void fn_8024978C(s32 arg0, s32 arg1);
 #pragma cplusplus reset
-void fn_8024978C(s32 arg0, s32 arg1) {
-    M2C_UNK fn_80237FF8(s32);
-    fn_80237FF8(arg1);
-}
+void fn_8024978C(s32 arg0, s32 arg1);
 
 #pragma push
 #pragma opt_dead_assignments off
@@ -7459,20 +7159,7 @@ void fn_80249794(s32 *arg0);
 #pragma cplusplus off
 void fn_80249794(s32 *arg0);
 #pragma cplusplus reset
-void fn_80249794(s32 *arg0) {
- void fn_8023D360(void *,void *,M2C_UNK);
- void fn_8023D67C(void *);
- extern u8 lbl_803CE8D8[];
- extern const volatile s32 lbl_803CE8D4[];
- (void)lbl_803CE8D4[0];
- fn_8023E840((s32)fn_8024978C,0);
- fn_8023D360(lbl_803CE8D8,fn_80240C18,0);
- fn_8023E840((s32)fn_8024978C,0);
- fn_8023D360(lbl_803CE8D8+4,fn_8023ED88,0);
- fn_8023D67C(lbl_803CE8D8+4);
- if(arg0) fn_8023FBA8(0,0,0,*arg0);
- else fn_8023FBA8(0,0,0,0);
-}
+void fn_80249794(s32 *arg0);
 #pragma pop
 #pragma cplusplus off
 void fn_8024985C(void);
@@ -7483,10 +7170,7 @@ void fn_8024985C(void);
 #pragma cplusplus off
 void fn_8024985C(void);
 #pragma cplusplus reset
-void fn_8024985C(void) {
-    void fn_80247584(void);
-    fn_80247584();
-}
+void fn_8024985C(void);
 
 #pragma cplusplus off
 void fn_80249860(void);
@@ -7497,10 +7181,7 @@ void fn_80249860(void);
 #pragma cplusplus off
 void fn_80249860(void);
 #pragma cplusplus reset
-void fn_80249860(void) {
-    void fn_802475DC(void);
-    fn_802475DC();
-}
+void fn_80249860(void);
 
 #pragma cplusplus off
 void fn_80249864(void);
@@ -7511,9 +7192,7 @@ void fn_80249864(void);
 #pragma cplusplus off
 void fn_80249864(void);
 #pragma cplusplus reset
-void fn_80249864(void) {
-    fn_80247580();
-}
+void fn_80249864(void);
 
 #pragma cplusplus off
 void fn_80249868(void);
@@ -7524,10 +7203,7 @@ void fn_80249868(void);
 #pragma cplusplus off
 void fn_80249868(void);
 #pragma cplusplus reset
-void fn_80249868(void) {
-    M2C_UNK fn_802476F4();
-    fn_802476F4();
-}
+void fn_80249868(void);
 
 #pragma cplusplus off
 void fn_8024986C(s32 arg0);
@@ -7538,15 +7214,7 @@ void fn_8024986C(s32 arg0);
 #pragma cplusplus off
 void fn_8024986C(s32 arg0);
 #pragma cplusplus reset
-void fn_8024986C(s32 arg0) {
-    Ret80247EFC fn_80247EFC();
-    void fn_80247BFC(s32, s32);
-    M2C_UNK fn_80247B38(s32);
-
-    fn_80247EFC(arg0, 0);
-    fn_80247BFC(arg0, 0);
-    fn_80247B38(arg0);
-}
+void fn_8024986C(s32 arg0);
 
 #pragma cplusplus off
 void fn_802498B0(void);
@@ -7557,10 +7225,7 @@ void fn_802498B0(void);
 #pragma cplusplus off
 void fn_802498B0(void);
 #pragma cplusplus reset
-void fn_802498B0(void) {
-    void fn_80247BFC();
-    fn_80247BFC();
-}
+void fn_802498B0(void);
 
 #pragma cplusplus off
 void fn_802498B4(void);
@@ -7571,10 +7236,7 @@ void fn_802498B4(void);
 #pragma cplusplus off
 void fn_802498B4(void);
 #pragma cplusplus reset
-void fn_802498B4(void) {
-    Ret80247EFC fn_80247EFC();
-    fn_80247EFC();
-}
+void fn_802498B4(void);
 
 #pragma cplusplus off
 void fn_802498B8(void);
@@ -7585,10 +7247,7 @@ void fn_802498B8(void);
 #pragma cplusplus off
 void fn_802498B8(void);
 #pragma cplusplus reset
-void fn_802498B8(void) {
-    M2C_UNK fn_8024808C();
-    fn_8024808C();
-}
+void fn_802498B8(void);
 
 #pragma cplusplus off
 void fn_802498BC(void);
@@ -7599,10 +7258,7 @@ void fn_802498BC(void);
 #pragma cplusplus off
 void fn_802498BC(void);
 #pragma cplusplus reset
-void fn_802498BC(void) {
-    M2C_UNK fn_80248100();
-    fn_80248100();
-}
+void fn_802498BC(void);
 
 #pragma cplusplus off
 void fn_802498C0(void);
@@ -7613,10 +7269,7 @@ void fn_802498C0(void);
 #pragma cplusplus off
 void fn_802498C0(void);
 #pragma cplusplus reset
-void fn_802498C0(void) {
-    void fn_802489F4(void);
-    fn_802489F4();
-}
+void fn_802498C0(void);
 
 #pragma cplusplus off
 void fn_802498C4(void);
@@ -7627,10 +7280,7 @@ void fn_802498C4(void);
 #pragma cplusplus off
 void fn_802498C4(void);
 #pragma cplusplus reset
-void fn_802498C4(void) {
-    void fn_80248AF8();
-    fn_80248AF8();
-}
+void fn_802498C4(void);
 
 #pragma cplusplus off
 void fn_802498C8(void);
@@ -7641,10 +7291,7 @@ void fn_802498C8(void);
 #pragma cplusplus off
 void fn_802498C8(void);
 #pragma cplusplus reset
-void fn_802498C8(void) {
-    void fn_80248B08();
-    fn_80248B08();
-}
+void fn_802498C8(void);
 
 #pragma cplusplus off
 void fn_802498CC(s32 arg0, s32 arg1);
@@ -7655,10 +7302,7 @@ void fn_802498CC(s32 arg0, s32 arg1);
 #pragma cplusplus off
 void fn_802498CC(s32 arg0, s32 arg1);
 #pragma cplusplus reset
-void fn_802498CC(s32 arg0, s32 arg1) {
-    void fn_80248BF4();
-    fn_80248BF4(arg0, arg1);
-}
+void fn_802498CC(s32 arg0, s32 arg1);
 
 #pragma cplusplus off
 void fn_802498D0(void);
@@ -7669,10 +7313,7 @@ void fn_802498D0(void);
 #pragma cplusplus off
 void fn_802498D0(void);
 #pragma cplusplus reset
-void fn_802498D0(void) {
-    void fn_80248CA4();
-    fn_80248CA4();
-}
+void fn_802498D0(void);
 
 #pragma cplusplus off
 void fn_802498D4(void);
@@ -7683,10 +7324,7 @@ void fn_802498D4(void);
 #pragma cplusplus off
 void fn_802498D4(void);
 #pragma cplusplus reset
-void fn_802498D4(void) {
-    void fn_80248D5C();
-    fn_80248D5C();
-}
+void fn_802498D4(void);
 
 #pragma dont_inline on
 #pragma cplusplus off
@@ -7698,10 +7336,7 @@ s32 fn_802498D8(s32 arg0, s32 arg1);
 #pragma cplusplus off
 s32 fn_802498D8(s32 arg0, s32 arg1);
 #pragma cplusplus reset
-s32 fn_802498D8(s32 arg0, s32 arg1) {
-    s32 fn_80248D74();
-    return fn_80248D74(arg0, arg1);
-}
+s32 fn_802498D8(s32 arg0, s32 arg1);
 #pragma dont_inline off
 
 #pragma cplusplus off
@@ -7713,9 +7348,7 @@ void fn_802498DC(void);
 #pragma cplusplus off
 void fn_802498DC(void);
 #pragma cplusplus reset
-void fn_802498DC(void) {
-
-}
+void fn_802498DC(void);
 
 #pragma cplusplus off
 s32 fn_802498E0(void);
@@ -7726,11 +7359,7 @@ s32 fn_802498E0(void);
 #pragma cplusplus off
 s32 fn_802498E0(void);
 #pragma cplusplus reset
-s32 fn_802498E0(void) {
-    M2C_UNK fn_80248D6C();
-    fn_80248D6C();
-    return 0;
-}
+s32 fn_802498E0(void);
 
 #pragma cplusplus off
 s32 fn_80249904(void);
@@ -7741,12 +7370,7 @@ s32 fn_80249904(void);
 #pragma cplusplus off
 s32 fn_80249904(void);
 #pragma cplusplus reset
-s32 fn_80249904(void) {
-extern const u8 lbl_803CE8E0[];
-extern const void *lbl_8046C4E8[];
-lbl_8046C4E8[0]=lbl_803CE8E0;
-return (s32)lbl_803CE8E0;
-}
+s32 fn_80249904(void);
 
 #pragma cplusplus off
 void fn_80249918(void *arg0, s32 arg1, void *arg2);
@@ -7757,11 +7381,7 @@ void fn_80249918(void *arg0, s32 arg1, void *arg2);
 #pragma cplusplus off
 void fn_80249918(void *arg0, s32 arg1, void *arg2);
 #pragma cplusplus reset
-void fn_80249918(void *arg0, s32 arg1, void *arg2) {
-    M2C_UNK strcpy(void *, void *);
-
-    strcpy(arg0, arg2);
-}
+void fn_80249918(void *arg0, s32 arg1, void *arg2);
 
 #pragma cplusplus off
 void fn_80249920(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3);
@@ -7772,11 +7392,7 @@ void fn_80249920(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3);
 #pragma cplusplus off
 void fn_80249920(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset
-void fn_80249920(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3) {
-    M2C_UNK strncpy(s32, s32, s32);
-
-    strncpy(arg0, arg2, arg3);
-}
+void fn_80249920(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3);
 
 #pragma cplusplus off
 void fn_8024992C(void *arg0, s32 arg1, void *arg2);
@@ -7787,11 +7403,7 @@ void fn_8024992C(void *arg0, s32 arg1, void *arg2);
 #pragma cplusplus off
 void fn_8024992C(void *arg0, s32 arg1, void *arg2);
 #pragma cplusplus reset
-void fn_8024992C(void *arg0, s32 arg1, void *arg2) {
-    M2C_UNK fn_8021C4B8(void *, void *);
-
-    fn_8021C4B8(arg0, arg2);
-}
+void fn_8024992C(void *arg0, s32 arg1, void *arg2);
 
 #pragma cplusplus off
 void fn_80249934(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3);
@@ -7802,11 +7414,7 @@ void fn_80249934(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3);
 #pragma cplusplus off
 void fn_80249934(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset
-void fn_80249934(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3) {
-    M2C_UNK fn_8021C4E4(s32, s32, s32);
-
-    fn_8021C4E4(arg0, arg2, arg3);
-}
+void fn_80249934(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3);
 
 #pragma cplusplus off
 void fn_80249940(s32 buf, s32 size, s32 fmt, ...);
@@ -7817,12 +7425,7 @@ void fn_80249940(s32 buf, s32 size, s32 fmt, ...);
 #pragma cplusplus off
 void fn_80249940(s32 buf, s32 size, s32 fmt, ...);
 #pragma cplusplus reset
-void fn_80249940(s32 buf, s32 size, s32 fmt, ...) {
-    va_list ap;
-
-    __builtin_va_info(&ap);
-    fn_8021AC84((char *) buf, (const char *) fmt, ap);
-}
+void fn_80249940(s32 buf, s32 size, s32 fmt, ...);
 
 #pragma cplusplus off
 void fn_802499D0(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3);
@@ -7833,9 +7436,7 @@ void fn_802499D0(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3);
 #pragma cplusplus off
 void fn_802499D0(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset
-void fn_802499D0(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3) {
-    fn_8021AC84((char *) arg0, (const char *) arg2, (void *) arg3);
-}
+void fn_802499D0(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3);
 
 #pragma cplusplus off
 void fn_802499DC(s16 *arg0,s32 arg1,s16 *arg2,s32 arg3);
@@ -7846,26 +7447,7 @@ void fn_802499DC(s16 *arg0,s32 arg1,s16 *arg2,s32 arg3);
 #pragma cplusplus off
 void fn_802499DC(s16 *arg0,s32 arg1,s16 *arg2,s32 arg3);
 #pragma cplusplus reset
-void fn_802499DC(s16 *arg0,s32 arg1,s16 *arg2,s32 arg3){
-M2C_UNK memcpy(void*,const void*,u32);
-s16 *src=arg0; s32 count,overlap,i,sample; s32 value; s16 a,b;
-if(arg1<arg3){
-count=arg3-arg1;overlap=arg1-count;
-for(i=0;i<count;i++)arg2[i]=arg0[i];
-for(i=0;i<overlap;i++){
-a=(overlap-i)*arg0[count+i]/overlap;b=i*src[i]/overlap;value=a+b;
-if(value>32767)sample=32767;else if(value< -32768)sample=-32768;else sample=value;
-arg2[count+i]=sample;
-}
-for(i=0;i<count;i++)arg2[arg1+i]=arg0[overlap+i];
-}else if(arg1==arg3)memcpy(arg2,src,arg3*2);
-else if(arg1>arg3){
-for(i=0;i<arg3;i++){
-a=src[i]*(arg3-i)/arg3;b=i*arg0[arg1-arg3+i]/arg3;value=a+b;
-arg2[i]=value>32767?32767:value< -32768?-32768:value;
-}
-}
-}
+void fn_802499DC(s16 *arg0,s32 arg1,s16 *arg2,s32 arg3);
 
 #pragma push
 #pragma global_optimizer off
