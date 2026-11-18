@@ -842,7 +842,7 @@ config.libs = [
             Object(NonMatching, "RVL_SDK/os/OSContext.c", cflags=cflags_rvl),
             Object(Matching, "RVL_SDK/os/OSError.c", cflags=cflags_rvl),
             Object(NonMatching, "RVL_SDK/text_8034D230.c"),
-            Object(NonMatching, "RVL_SDK/os/OSFatal.c", cflags=cflags_rvl),
+            Object(Matching, "RVL_SDK/os/OSFatal.c", cflags=cflags_rvl),
             Object(NonMatching, "RVL_SDK/text_8034EB40.c"),
             Object(NonMatching, "RVL_SDK/os/OSInterrupt.c", cflags=cflags_rvl),
             Object(Matching, "RVL_SDK/os/OSLink.c", cflags=cflags_rvl),
