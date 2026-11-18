@@ -452,12 +452,10 @@ auto/text_801D1B10.c:
 	.ctors      start:0x803B3144 end:0x803B3148
 
 auto/text_801D1C10.c:
-	.text       start:0x801D1C10 end:0x801D25BC
-	.sdata2     start:0x80573A98 end:0x80573AA0
-
-auto/text_801D25BC.c:
-	.text       start:0x801D25BC end:0x801D2668
+	.text       start:0x801D1C10 end:0x801D2668
 	.ctors      start:0x803B3148 end:0x803B314C
+	.data       start:0x80407520 end:0x80407678
+	.sdata2     start:0x80573A68 end:0x80573AA0
 
 auto/text_801D2668.c:
 	.text       start:0x801D2668 end:0x801D406C
