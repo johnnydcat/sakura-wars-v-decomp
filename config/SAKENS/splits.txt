@@ -30,11 +30,9 @@ text_8006EDB4.c:
 	.ctors      start:0x803B3088 end:0x803B308C
 
 auto/text_8006EF18.c:
-	.text       start:0x8006EF18 end:0x8006F894
-
-auto/text_8006F894.c:
-	.text       start:0x8006F894 end:0x8006F940
+	.text       start:0x8006EF18 end:0x8006F940
 	.ctors      start:0x803B308C end:0x803B3090
+	.data       start:0x803E7AE8 end:0x803E7C98
 
 auto/text_8006F940.c:
 	.text       start:0x8006F940 end:0x80070C78
@@ -174,18 +172,15 @@ auto/text_80083BC4.c:
 	.ctors      start:0x803B30D0 end:0x803B30D4
 
 auto/text_80083C64.c:
-	.text       start:0x80083C64 end:0x800842FC
-
-auto/text_800842FC.c:
-	.text       start:0x800842FC end:0x800843A8
+	.text       start:0x80083C64 end:0x800843A8
 	.ctors      start:0x803B30D4 end:0x803B30D8
+	.data       start:0x803E9360 end:0x803E9448
 
 auto/text_800843A8.c:
-	.text       start:0x800843A8 end:0x80085004
-
-auto/text_80085004.c:
-	.text       start:0x80085004 end:0x800850CC
+	.text       start:0x800843A8 end:0x800850CC
 	.ctors      start:0x803B30D8 end:0x803B30DC
+	.data       start:0x803E9448 end:0x803E9570
+	.sdata2     start:0x805719C8 end:0x805719D0
 
 auto/text_800850CC.c:
 	.text       start:0x800850CC end:0x8008D290

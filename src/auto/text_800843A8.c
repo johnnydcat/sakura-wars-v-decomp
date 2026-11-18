@@ -1,5 +1,53 @@
 /* Functions from 0x800843A8 to 0x80085004, found by decomp-toolkit. */
 #include "common.h"
+#pragma cplusplus off
+void fn_8008477C(void *arg0);
+void fn_800847A8(void *arg0);
+void fn_800847F0(void *arg0);
+void fn_80084B64(void *arg0);
+void fn_80084C48(void *arg0);
+#pragma cplusplus reset
+#pragma cplusplus off
+void *fn_80084464(void *arg0, s32 arg1);
+void fn_8008462C(void *arg0);
+#pragma cplusplus reset
+extern void *lbl_803E9448[];
+extern void *lbl_803E94F0[];
+#pragma cplusplus off
+extern void fn_800074F8();
+extern void fn_8006B61C();
+extern void fn_80093DC0();
+extern void fn_80093E54();
+extern void fn_803ABC64();
+extern void fn_803ABC6C();
+extern void fn_803ABC70();
+extern void fn_803ABC74();
+extern void fn_803ABC78();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+extern u8 lbl_8056F288[];
+extern u8 lbl_8056F290[];
+extern u8 lbl_8056F298[];
+extern u8 lbl_8056F2A0[];
+extern u8 lbl_8056F2A8[];
+extern u8 lbl_8056F2B0[];
+#pragma cplusplus reset
+/* fn_80085004 is the static initialiser (.ctors) of its file: it fills the pointer-to-member fields of the table ((M2C_UNK *)lbl_803E9448)
+   from the constants after it, each {this offset, vtable slot (-1: not virtual), function}. The file's .data from
+   0x803E9448, as the game has it; mwcc reaches it all from one base, so it is defined here. */
+typedef struct PtmfConst { u32 a, b, c; } PtmfConst;
+#pragma cplusplus on
+void *lbl_803E9448[0x1E] = { (void *)0x00000001, (void *)&lbl_8056F288, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000002, (void *)&lbl_8056F290, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x010B1000, (void *)&lbl_8056F298, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x010B1001, (void *)&lbl_8056F2A0, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x010B1002, (void *)&lbl_8056F2A8, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_8056F2B0, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
+char lbl_803E94C0[] = "NC %d, Face %d not Found.";
+char lbl_803E94E0[] = "illigal Command";
+void *lbl_803E94F0[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_80084464, (void *)fn_80093E54, (void *)fn_803ABC64, (void *)fn_8008462C, (void *)fn_803ABC6C, (void *)fn_803ABC70, (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_800074F8, (void *)fn_8006B61C, (void *)fn_80093DC0 };
+static PtmfConst lbl_803E9448_ptmfE8 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8008477C };
+static PtmfConst lbl_803E9448_ptmfF4 = { 0x00000000, 0xFFFFFFFF, (u32)fn_800847A8 };
+static PtmfConst lbl_803E9448_ptmf100 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80084C48 };
+static PtmfConst lbl_803E9448_ptmf10C = { 0x00000000, 0xFFFFFFFF, (u32)fn_800847F0 };
+static PtmfConst lbl_803E9448_ptmf118 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80084B64 };
+#pragma cplusplus reset
 
 #pragma cplusplus on
 struct Unk800844D0_DC {
@@ -19,11 +67,11 @@ void *fn_800843A8(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80078680(void *, M2C_UNK, s32);
     void fn_80084434(void *);
     M2C_UNK fn_8009518C(void *, void *);
-    extern M2C_UNK lbl_803E94F0[14];
-    extern M2C_UNK lbl_803E9448[30];
+    
+    
 
     fn_80078680(arg0, arg1, 0x10D);
-    M2C_FIELD(arg0, void **, 0x10) = lbl_803E94F0;
+    M2C_FIELD(arg0, void **, 0x10) = ((M2C_UNK *)lbl_803E94F0);
     fn_80084434(arg0);
     M2C_FIELD(arg0, s32 *, 0xB4) = -1;
     M2C_FIELD(arg0, s32 *, 0xB8) = -1;
@@ -33,7 +81,7 @@ void *fn_800843A8(void *arg0, M2C_UNK arg1) {
     M2C_FIELD(arg0, s32 *, 0xC4) = 0;
     M2C_FIELD(arg0, s32 *, 0xA0) = 2;
     M2C_FIELD(arg0, s32 *, 0) = 0x4543464D;
-    fn_8009518C(arg0, lbl_803E9448);
+    fn_8009518C(arg0, ((M2C_UNK *)lbl_803E9448));
     return arg0;
 }
 
@@ -54,10 +102,10 @@ void *fn_80084464(void *arg0, s32 arg1) {
     M2C_UNK fn_80078824(void *, s32);
     M2C_UNK fn_80017884(void *);
     void fn_800844D0(void *);
-    extern M2C_UNK lbl_803E94F0[14];
+    
 
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, void **, 0x10) = lbl_803E94F0;
+        M2C_FIELD(arg0, void **, 0x10) = ((M2C_UNK *)lbl_803E94F0);
         fn_800844D0(arg0);
         fn_80078824(arg0, 0);
         if (arg1 > 0) {
@@ -211,8 +259,8 @@ void fn_800847F0(void *arg0) {
  void fn_80095228(void*,void*);
  void *fn_800AC524(void*,void*,s32);
  void fn_800B6BC4(void*,void*);
- extern const f32 lbl_805719C8;
- extern u8 lbl_803E94C0[];
+ 
+ 
  s32 sp18,sp14,sp10,spC,sp8;
  s32 index=M2C_FIELD(arg0,s32*,0x40);
  void *owner,*record,*request,*obj;
@@ -234,7 +282,7 @@ void fn_800847F0(void *arg0) {
  M2C_FIELD(arg0,s32*,0xb8)=M2C_FIELD(arg0,s32*,0xc8)=M2C_FIELD(record,s16*,14);
  M2C_FIELD(arg0,s32*,0xbc)=3;
  M2C_FIELD(arg0,s32*,0xc0)=M2C_FIELD(arg0,s32*,0xc4);
- M2C_FIELD(arg0,f32*,0xec)=lbl_805719C8;
+ M2C_FIELD(arg0,f32*,0xec)=0.0f;
  for(i=0,scan=table;i<n;scan+=20,i++) {
  if(M2C_FIELD(arg0,s32*,0xb4)==M2C_FIELD(scan,s32*,0)) {
  entry=table+i*20;
@@ -344,7 +392,7 @@ void fn_80084C48(void *arg0) {
     void fn_80084FBC();
     void fn_800179FC(void *, ...);
     void fn_8009429C(void *, s32 *);
-    extern M2C_UNK lbl_803E94E0[4];
+    
     s32 spC;
     s32 sp8;
 
@@ -504,3 +552,44 @@ void fn_80084FBC(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
+/* ---- the file's static initialiser (was auto/text_80085004.c) ---- */
+
+typedef struct Vec3 {
+    f32 x;
+    f32 y;
+    f32 z;
+} Vec3;
+
+typedef struct Entry80085004 {
+    s32 unk0;
+    s32 unk4;
+    Vec3 pos;
+} Entry80085004;
+
+typedef struct Table80085004 {
+    Entry80085004 entries[6];
+    u8 pad[0x70];
+} Table80085004;
+
+
+#pragma use_lmw_stmw on
+#pragma cplusplus off
+#pragma use_lmw_stmw on
+void fn_80085004(void) {
+    extern const PtmfConst lbl_803C9750;
+
+    *(PtmfConst *)((u8 *)lbl_803E9448 + 0x8) = lbl_803E9448_ptmfE8;
+    *(PtmfConst *)((u8 *)lbl_803E9448 + 0x1C) = lbl_803E9448_ptmfF4;
+    *(PtmfConst *)((u8 *)lbl_803E9448 + 0x30) = lbl_803E9448_ptmf100;
+    *(PtmfConst *)((u8 *)lbl_803E9448 + 0x44) = lbl_803E9448_ptmf10C;
+    *(PtmfConst *)((u8 *)lbl_803E9448 + 0x58) = lbl_803E9448_ptmf118;
+    *(PtmfConst *)((u8 *)lbl_803E9448 + 0x6C) = lbl_803C9750;
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw reset
+
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B30D8)(void) = (void (*)(void))fn_80085004;
+#pragma force_active reset
