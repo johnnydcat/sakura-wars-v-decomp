@@ -946,7 +946,7 @@ RVL_SDK/vi/vi3in1.c:
 RVL_SDK/text_802BE5A0.c:
 	.text       start:0x802BE5A0 end:0x802BFA30
 	.rodata     start:0x803D7AE0 end:0x803D7B20
-	.bss        start:0x804A6778 end:0x804A6B78
+	.bss        start:0x804A6778 end:0x804A6CA0
 	.sbss       start:0x80570314 end:0x80570318
 
 RVL_SDK/text_802BFA30.c:

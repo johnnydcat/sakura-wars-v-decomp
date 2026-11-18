@@ -5,16 +5,16 @@
 #pragma always_inline on
 static inline u32 ReadButtons802C9010(u32 low, u8 high) { return low | ((u32)high << 8); }
 #pragma pop
-u32 lbl_804A6778[256];
-u8 lbl_804A6B78[0x18];
-u8 lbl_804A6B90[0x18];
-u8 lbl_804A6BA8[0xE0];
-u8 lbl_804A6C88[0x18];
-u8 lbl_804A6CA0[48] = { 0 };
-void *lbl_804A6CD0[4] = { 0 };
-u8 lbl_804A6CE0[4096] = { 0 };
-u8 lbl_804A7CE0[32] = { 0 };
-u8 lbl_804A7D00[9984] = { 0 };
+u32 lbl_804A6778[256] = {0};
+u8 lbl_804A6B78[0x18] = {0};
+u8 lbl_804A6B90[0x18] = {0};
+u8 lbl_804A6BA8[0xE0] = {0};
+u8 lbl_804A6C88[0x18] = {0};
+extern u8 lbl_804A6CA0[48];
+extern void * lbl_804A6CD0[4];
+extern u8 lbl_804A6CE0[4096];
+extern u8 lbl_804A7CE0[32];
+extern u8 lbl_804A7D00[9984];
 s32 fn_802B90A0(s32,s32,s32,s32 *);
 void fn_802C7420(s32, s32);
 void fn_802B9A60(s32,s32,u32,s32,s32,s32);
@@ -602,7 +602,7 @@ extern char lbl_80419970[24], lbl_80419988[27];
 #pragma push
 #pragma force_active on
 #pragma pool_data on
-u8 lbl_804AA480[1872]={0};
+extern u8 lbl_804AA480[1872];
 static u8 lbl_804AABD0[264]={0};
 static u8 lbl_804AACD8[96]={0};
 static u8 lbl_804AAD38[1128]={0};
