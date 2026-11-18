@@ -722,7 +722,28 @@ CRI/text_802519D4.c:
 	.bss        start:0x8046E730 end:0x80471D88
 
 CRI/text_80252228.c:
-	.text       start:0x80252228 end:0x80255570
+	.text       start:0x80252228 end:0x80253198
+	.rodata     start:0x803D0370 end:0x803D0990
+
+CRI/text_80253198.c:
+	.text       start:0x80253198 end:0x80253930
+	.rodata     start:0x803D0990 end:0x803D1050
+
+CRI/text_80253930.c:
+	.text       start:0x80253930 end:0x80254CD4
+	.rodata     start:0x803D1050 end:0x803D1110
+
+CRI/text_80254CD4.c:
+	.text       start:0x80254CD4 end:0x80255230
+	.rodata     start:0x803D1110 end:0x803D1190
+
+CRI/text_80255230.c:
+	.text       start:0x80255230 end:0x802554A0
+	.rodata     start:0x803D1190 end:0x803D11C0
+
+CRI/text_802554A0.c:
+	.text       start:0x802554A0 end:0x80255570
+	.rodata     start:0x803D11C0 end:0x803D11E8
 
 CRI/text_80255570.c:
 	.text       start:0x80255570 end:0x802559F8
