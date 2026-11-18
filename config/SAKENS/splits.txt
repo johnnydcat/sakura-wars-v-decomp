@@ -599,11 +599,10 @@ auto/text_802131C4.c:
 	.ctors      start:0x803B3194 end:0x803B3198
 
 auto/text_80213264.c:
-	.text       start:0x80213264 end:0x80214264
-
-auto/text_80214264.c:
-	.text       start:0x80214264 end:0x80214310
+	.text       start:0x80213264 end:0x80214310
 	.ctors      start:0x803B3198 end:0x803B319C
+	.data       start:0x8040B3C0 end:0x8040B4D8
+	.sdata2     start:0x80574A38 end:0x80574A64
 
 auto/text_80214310.c:
 	.text       start:0x80214310 end:0x80215470

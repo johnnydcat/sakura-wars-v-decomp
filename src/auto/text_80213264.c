@@ -1,6 +1,39 @@
 /* Functions from 0x80213264 to 0x80214264, found by decomp-toolkit. */
 #include "common.h"
+extern void *lbl_8040B3C0[];
+extern void *lbl_8040B458[];
+extern void *lbl_8040B4A4[];
+extern void *lbl_8040B4B0[];
+extern void *lbl_8040B4BC[];
+extern void *lbl_8040B4C8[];
+#pragma push /* the file's pragma state at its start, restored for the initialiser */
 typedef union SaveWord137F0 { u64 value; struct { u32 hi, lo; } words; } SaveWord137F0;
+#pragma push
+#pragma readonly_strings on
+#pragma cplusplus off
+void *fn_802132BC(void *arg0, s32 arg1);
+void fn_80213384(void);
+void fn_80213388(void *arg0);
+void fn_802133B4(void *arg0);
+void fn_802133E0(void *arg0);
+void fn_802137F0(void *arg0);
+#pragma cplusplus reset
+#pragma cplusplus off
+extern void fn_800074F8();
+extern void fn_8006B61C();
+extern void fn_80093DC0();
+extern void fn_80093E54();
+extern void fn_803ABC64();
+extern void fn_803ABC6C();
+extern void fn_803ABC70();
+extern void fn_803ABC74();
+extern void fn_803ABC78();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+#pragma cplusplus reset
+void *lbl_8040B3C0[0x19] = { (void *)0x00000001, (void *)"start", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000002, (void *)"stop", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x100B1000, (void *)"memsave", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x100B1001, (void *)"load", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
+#pragma pop
 #pragma cplusplus on
 struct VSaveManager { u8 pad[0x10]; virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(void *, const char *); };
 extern "C" static inline void SaveManagerPath(void *self, void *path, const char *name) { ((VSaveManager *)self)->v12(path,name); }
@@ -54,13 +87,13 @@ void *fn_80213264(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
     void fn_80213328(void *);
     M2C_UNK fn_8009518C(void *, void *);
-    extern M2C_UNK lbl_8040B458[14];
-    extern M2C_UNK lbl_8040B3C0[25];
+    
+    
 
     fn_80093C3C(arg0, arg1, 0x100B);
-    M2C_FIELD(arg0, void **, 0x10) = lbl_8040B458;
+    M2C_FIELD(arg0, void **, 0x10) = ((M2C_UNK *)lbl_8040B458);
     fn_80213328(arg0);
-    fn_8009518C(arg0, lbl_8040B3C0);
+    fn_8009518C(arg0, ((M2C_UNK *)lbl_8040B3C0));
     return arg0;
 }
 
@@ -68,11 +101,11 @@ void *fn_802132BC(void *arg0, s32 arg1) {
     M2C_UNK fn_80093D04(void *, s32);
     M2C_UNK fn_80017884(void *);
     void fn_80213334(void *, void *);
-    extern M2C_UNK lbl_8040B458[14];
+    
 
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, void **, 0x10) = lbl_8040B458;
-        fn_80213334(arg0, lbl_8040B458);
+        M2C_FIELD(arg0, void **, 0x10) = ((M2C_UNK *)lbl_8040B458);
+        fn_80213334(arg0, ((M2C_UNK *)lbl_8040B458));
         fn_80093D04(arg0, 0);
         if (arg1 > 0) {
             fn_80017884(arg0);
@@ -212,14 +245,14 @@ void fn_803AD26C(SaveWord137F0*);void fn_803AD31C(SaveWord137F0*,void*);
 u64 fn_803AD6E0(SaveWord137F0*,char*,s32);void *fn_80095D08(void);
 void fn_8009497C(void*,void*,s32,void*);void fn_80094904(void*,void*,u32);void fn_8009429C(void*,s32*);
 void fn_8037D0E8(void*,s32);s32 strlen(const char*);void *fn_803ACD98(void**,char*,s32,s32);
-extern const f32 lbl_80574A5C,lbl_80574A60;extern char lbl_803C96B0[];
+extern char lbl_803C96B0[];
 SaveWord137F0 word,temp,copy,assigned; s32 success,error;void *param;
 void *p;u8 *chunk; s32 manager;u8 *other;void *owner; s32 len;
 switch(M2C_FIELD(arg0,s32*,0x58)){
 case 0:
 M2C_FIELD(arg0,void**,0x94)=fn_800D9724();M2C_FIELD(arg0,s32*,0x98)=fn_800D9760();M2C_FIELD(arg0,s32*,0x9c)=0;
 p=fn_8001787C(0x94);if(p)p=fn_800C015C(p,arg0,fn_8000FD20(),0xfffe);
-M2C_FIELD(arg0,void**,0xa0)=p;fn_800C01F0(p,0xff000000,lbl_80574A5C,lbl_80574A5C,lbl_80574A60);
+M2C_FIELD(arg0,void**,0xa0)=p;fn_800C01F0(p,0xff000000,0.0f,0.0f,30.0f);
 fn_800BF478(M2C_FIELD(arg0,void**,0xa0),1);fn_800BF484(M2C_FIELD(arg0,void**,0xa0));M2C_FIELD(arg0,s32*,0x58)++;
 case 1:
 if(fn_800BF544(M2C_FIELD(arg0,void**,0xa0)))break;
@@ -272,6 +305,12 @@ failed:
 M2C_FIELD(arg0,s32*,0x58)=11;error=-1;fn_8009429C(arg0,&error);break;
 }
 }
+void *lbl_8040B458[0x13] __attribute__((aligned(8))) = { (void *)0x00000000, (void *)0x00000000, (void *)fn_802132BC, (void *)fn_80093E54, (void *)fn_803ABC64, (void *)fn_80213384, (void *)fn_803ABC6C, (void *)fn_803ABC70, (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_800074F8, (void *)fn_8006B61C, (void *)fn_80093DC0, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
+void *lbl_8040B4A4[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)fn_80213388 };
+void *lbl_8040B4B0[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)fn_802133B4 };
+void *lbl_8040B4BC[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)fn_802133E0 };
+void *lbl_8040B4C8[0x4] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)fn_802137F0, (void *)0x00000000 };
+
 #pragma opt_propagation reset
 #pragma opt_dead_code reset
 #pragma opt_dead_assignments reset
@@ -447,3 +486,35 @@ s32 fn_802141F4(const u32 *arg0) {
     return fn_800A34C0(fn_800A6B18(), temp_r31) != 0;
 }
 
+
+#pragma pop
+/* ---- the file's static initialiser (was auto/text_80214264.c) ---- */
+
+typedef struct S3 {
+    u32 a;
+    u32 b;
+    u32 c;
+} S3;
+
+#pragma push
+#pragma sdata_threshold 0
+#pragma pop
+
+#pragma optimization_level 2
+#pragma optimization_level 2
+#pragma use_lmw_stmw on
+void fn_80214264(void) {
+    extern const S3 lbl_803C9750;
+    S3 *d = (S3 *)((s32 *)((M2C_UNK *)lbl_8040B3C0));
+    d[0].c = 0;
+    *(S3 *)((u8 *)d + 8) = *(S3 *)((u8 *)lbl_8040B4A4);
+    *(S3 *)((u8 *)d + 0x1C) = *(S3 *)((u8 *)lbl_8040B4B0);
+    *(S3 *)((u8 *)d + 0x30) = *(S3 *)((u8 *)lbl_8040B4BC);
+    *(S3 *)((u8 *)d + 0x44) = *(S3 *)((u8 *)lbl_8040B4C8);
+    *(S3 *)((u8 *)d + 0x58) = lbl_803C9750;
+}
+#pragma use_lmw_stmw reset
+
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B3198)(void) = (void (*)(void))fn_80214264;
+#pragma force_active reset
