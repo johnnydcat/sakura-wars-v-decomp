@@ -1770,7 +1770,6 @@ RVL_SDK/pad/Pad.c:
 
 RVL_SDK/text_80357380.c:
 	.text       start:0x80357380 end:0x80357C38 align:16
-	.data       start:0x80435848 end:0x804358E0
 	.sdata      start:0x8056FA78 end:0x8056FA88
 
 RVL_SDK/sc/scsystem.c:
@@ -1794,8 +1793,20 @@ RVL_SDK/text_80359100.c:
 RVL_SDK/si/SIBios.c:
 	.text       start:0x80359390 end:0x8035A3C4 align:16
 
+Runtime.PPCEABI.H/__mem.c:
+	.init       start:0x80004000 end:0x80004380
+
+MetroTRK/__exception.c:
+	.init       start:0x80004380 end:0x800062C0
+
+RVL_SDK/os/__start.c:
+	.init       start:0x800062C0 end:0x800065C0
+	.sbss       start:0x805707B0 end:0x805707B4
+
 RVL_SDK/si/SISamplingRate.c:
 	.text       start:0x8035A3D0 end:0x8035A4B8 align:16
+	.data       start:0x80435848 end:0x804358E0
+	.sbss       start:0x80570830 end:0x80570834
 
 RVL_SDK/text_8035A4C0.c:
 	.text       start:0x8035A4C0 end:0x8035AB1C align:16
@@ -1872,16 +1883,6 @@ auto/text_803AF6FC.c:
 
 auto/text_803AF7D8.c:
 	.text       start:0x803AF7D8 end:0x803B3068
-
-Runtime.PPCEABI.H/__mem.c:
-	.init       start:0x80004000 end:0x80004380
-
-MetroTRK/__exception.c:
-	.init       start:0x80004380 end:0x800062C0
-
-RVL_SDK/os/__start.c:
-	.init       start:0x800062C0 end:0x800065C0
-	.sbss       start:0x805707B0 end:0x805707B4
 
 RVL_SDK/os/__ppc_eabi_init.c:
 	.init       start:0x800065C0 end:0x80006624

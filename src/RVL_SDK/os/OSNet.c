@@ -44,3 +44,8 @@ void __OSInitNet(void) {
         }
     }
 }
+/* left in .data by a function the game dead-strips */
+#pragma push
+#pragma force_active on
+char OSNet_NWC24iPrepareShutdown_name[] = "NWC24iPrepareShutdown";
+#pragma pop
