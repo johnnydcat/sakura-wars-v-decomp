@@ -57,8 +57,8 @@ static Vec3 lbl_8040776C = { 1, 1, 1 };
 #pragma use_lmw_stmw on
 #pragma opt_lifetimes off
 void fn_801D406C(void) {
+    u32 p = lbl_8044B838.unk0 + 8;
     u32 *heap = (u32 *)&lbl_8044B838;
-    u32 p = heap[0] + 8;
     u32 q = p + 0x28;
     Entry801D406C *dst = lbl_80407678.entries;
     heap[2] = q;
