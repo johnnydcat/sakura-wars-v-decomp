@@ -81,7 +81,13 @@ typedef struct { s32 v[3]; } TexSetupTriple;
 typedef struct { TexSetupTriple v[4]; } TexSetupTable;
 typedef struct { s32 stage, coord; u8 *mapping; TexSetupTriple settings; } TexSetupContext;
 typedef struct { TexSetupTable table; TexSetupTriple t80, t40, t20; s32 unk54; TexSetupTable defaults; } Data803DB500;
-extern const Data803DB500 lbl_803DB500;
+/* .rodata 0x803DB500-0x803DB588 of fn_803942C4's file */
+const TexSetupTable lbl_803DB500 = {{{{0, 0, 1}}, {{2, 2, 3}}, {{4, 4, 5}}, {{6, 6, 7}}}};
+const TexSetupTriple lbl_803DB530 = {{10, 19, 60}};
+const TexSetupTriple lbl_803DB53C = {{1, 1, 45}};
+const TexSetupTriple lbl_803DB548 = {{0, 0, 48}};
+const s32 lbl_803DB554 = 0;
+const TexSetupTable lbl_803DB558 = {{{{1, 4, 30}}, {{1, 5, 33}}, {{1, 6, 60}}, {{1, 7, 60}}}};
 extern u8 lbl_80439BB8[],lbl_8056D570[],lbl_8056D8B8[],lbl_8056E678[];
 extern s32 lbl_8056FB24,lbl_8056FB28,lbl_8056FB2C,lbl_8056FB30,lbl_80570AF8,lbl_80570B08,lbl_80570B0C;
 extern const f32 lbl_805758EC;
@@ -7338,33 +7344,32 @@ extern u8 lbl_8056E4A0[];
 extern u8 lbl_8056EAF0[];
 extern u8 lbl_8056FBAC;
 
-    const Data803DB500 *d = &lbl_803DB500;
-    TexSetupTable table;
-    TexSetupTable defaults;
-    TexSetupTriple t80, t40, t20;
-    TexSetupContext context;
-    TexSetupContext *ctx=&context;
-    u8 sp1C[12],sp10[12];
-    s32 sp8;
-    u8 *temp_r30;
-    struct {s32 value;} coordLocal;
-    u8 *mapping;
-    u32 flags=arg2;
     u32 var_r26;
-    u32 var_r27;
-    u32 var_r28;
-    u32 var_r29;
+    u8 *temp_r25;
+    TexSetupContext context;
+    u8 *temp_r30;
+    TexSetupContext *ctx=&context;
+    u8 *mapping;
     s32 temp_r4_4;
-    s32 temp_r4_5;
-    s32 temp_r4_6;
+    u32 var_r28;
     s32 temp_r4_7;
     s32 temp_r8;
-    u8 *temp_r23;
-    u8 *temp_r25;
-    u8 *temp_r28;
+    u32 flags=arg2;
+    u8 sp1C[12],sp10[12];
+    struct {s32 value;} coordLocal;
+    u32 var_r27;
+    TexSetupTable defaults;
     u8 *temp_r5;
+    s32 temp_r4_5;
+    TexSetupTriple t80, t40, t20;
+     TexSetupTable table;
+    s32 sp8;
+    u8 *temp_r23;
+    u8 *temp_r28;
+    u32 var_r29;
+    s32 temp_r4_6;
 
-    table = d->table;
+    table = lbl_803DB500;
     if (arg1 != 0) {
         temp_r5 = lbl_8056DE54 + (M2C_FIELD(lbl_8056DE54, s32 *, 0x90) << 5);
         temp_r30 = temp_r5 + 8;
@@ -7372,11 +7377,11 @@ extern u8 lbl_8056FBAC;
         ctx->coord = fn_80393C0C(0, M2C_FIELD(lbl_8056DE54, s32 *, 0x88));
         ctx->mapping = (u8*)&table + (M2C_FIELD(lbl_8056DE54, s32 *, 0x90) * 0xC);
         if (flags==0x80) {
-t80=d->t80;ctx->settings=t80;} else if (flags==0x40) {
-t40=d->t40;ctx->settings=t40;} else if (flags==0x20) {
-t20=d->t20;ctx->settings=t20;} else {
+t80=lbl_803DB530;ctx->settings=t80;} else if (flags==0x40) {
+t40=lbl_803DB53C;ctx->settings=t40;} else if (flags==0x20) {
+t20=lbl_803DB548;ctx->settings=t20;} else {
             temp_r28=(u8*)&defaults.v[M2C_FIELD(lbl_8056DE54,s32*,0x8C)];
-            defaults=d->defaults;
+            defaults=lbl_803DB558;
             ctx->settings=*(TexSetupTriple*)temp_r28;
             if ((s32) arg2 == 0) {
                 ctx->settings.v[2] = 0x3C;
@@ -8481,10 +8486,10 @@ void fn_8039B90C(s32 arg0);
 
 void fn_8039B944(s32 arg0, s32 arg1);
 
-    static const f32 lightDefaultA8039[4] = {0.0f, 0.0f, 0.0f, 1.0f};
-    static const f32 lightDefaultB8039[4] = {0.0f, 0.0f, 0.0f, 0.0f};
-    static const f32 lightDefaultC8039[8] = {0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f};
-    static const f32 lightDefaultD8039[20] = {0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f};
+    
+    
+    
+    
 void fn_8039B950(void);
 
 void fn_8039BA48(void);
