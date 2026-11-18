@@ -1030,6 +1030,7 @@ RVL_SDK/text_802D2DF0.c:
 
 RVL_SDK/wud/WUDHidHost.c:
 	.text       start:0x802D3370 end:0x802D33D0
+	.data       start:0x8041A558 end:0x8041A598
 
 RVL_SDK/text_802D33D0.c:
 	.text       start:0x802D33D0 end:0x802D33D8
@@ -1131,6 +1132,8 @@ RVL_SDK/bte/utl.c:
 RVL_SDK/bte/bta_dm_act.c:
 	.text       start:0x802D95A4 end:0x802DB8E0
 	.rodata     start:0x803D7C30 end:0x803D7CD8
+	.data       start:0x8041AA18 end:0x8041AB58
+	.bss        start:0x804D8AC8 end:0x804D8AF8
 	.sdata2     start:0x80575398 end:0x805753A0
 
 RVL_SDK/bte/bta_dm_api.c:
@@ -1153,6 +1156,7 @@ RVL_SDK/bte/bta_hh_act.c:
 
 RVL_SDK/bte/bta_hh_api.c:
 	.text       start:0x802DE010 end:0x802DE3E0
+	.data       start:0x8041B0A0 end:0x8041B0D0
 	.sdata2     start:0x805753B0 end:0x805753B8
 
 RVL_SDK/bte/bta_hh_main.c:
@@ -1219,6 +1223,7 @@ RVL_SDK/bte/gap_api.c:
 
 RVL_SDK/bte/gap_conn.c:
 	.text       start:0x802EA544 end:0x802EB080
+	.data       start:0x8041CCE0 end:0x8041CDB0
 	.sdata      start:0x8056F714 end:0x8056F720
 
 RVL_SDK/bte/gap_utils.c:
@@ -1239,6 +1244,8 @@ RVL_SDK/bte/hidd_conn.c:
 
 RVL_SDK/bte/hidd_mgmt.c:
 	.text       start:0x802EDEE0 end:0x802EDFA8
+	.data       start:0x8041D0D0 end:0x8041D0F0
+	.bss        start:0x804DBA50 end:0x804DBB98
 
 RVL_SDK/bte/hidd_pm.c:
 	.text       start:0x802EDFA8 end:0x802EE324
@@ -1270,6 +1277,7 @@ RVL_SDK/bte/l2c_main.c:
 
 RVL_SDK/bte/l2c_utils.c:
 	.text       start:0x802F5348 end:0x802F720C
+	.data       start:0x8041EB28 end:0x8041EC10
 	.sdata      start:0x8056F720 end:0x8056F730
 
 RVL_SDK/bte/port_api.c:
@@ -1314,6 +1322,7 @@ RVL_SDK/bte/sdp_api.c:
 
 RVL_SDK/bte/sdp_db.c:
 	.text       start:0x802FE504 end:0x802FF1D0
+	.data       start:0x8041F960 end:0x8041F9F8
 
 RVL_SDK/bte/sdp_discovery.c:
 	.text       start:0x802FF1D0 end:0x80300448
@@ -1497,6 +1506,7 @@ RVL_SDK/gx/GXTransform.c:
 
 RVL_SDK/gx/GXPerf.c:
 	.text       start:0x80317380 end:0x80317BB0 align:16
+	.data       start:0x804227C8 end:0x804228B0
 
 HBM/text_80317BB0.c:
 	.text       start:0x80317BB0 end:0x80319690

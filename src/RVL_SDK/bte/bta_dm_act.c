@@ -1,5 +1,7 @@
 /* Wii SDK (bte, Bluetooth stack): 0x802D95A4 to 0x802DB8E0. From the Super Mario Galaxy decomp (SMGCommunity/Petari,
    CC0), which adapted Broadcom's bluedroid (notice below); identical code here, built with GC/3.0a3. */
+/* names this game's symbols.txt has for these functions */
+#define bta_dm_co_get_compress_memory fn_802D33D0
 #include <bta_dm_int.h>
 
 /* Original source:
@@ -223,7 +225,7 @@ void bta_dm_disable(tBTA_DM_MSG* p_data) {
     }
 }
 
-static void bta_dm_disable_timer_cback(TIMER_LIST_ENT* p_tle) {
+void bta_dm_disable_timer_cback(TIMER_LIST_ENT* p_tle) {
     UINT8 i;
 
     APPL_TRACE(EVENT, " bta_dm_disable_timer_cback  ");
@@ -588,7 +590,7 @@ void bta_dm_search_result(tBTA_DM_MSG* p_data) {
     }
 }
 
-static void bta_dm_search_timer_cback(TIMER_LIST_ENT* p_tle) {
+void bta_dm_search_timer_cback(TIMER_LIST_ENT* p_tle) {
     APPL_TRACE(EVENT, " bta_dm_search_timer_cback  ");
 
     bta_dm_search_cb.wait_disc = FALSE;
@@ -641,7 +643,7 @@ void bta_dm_search_cancel_notify(tBTA_DM_MSG* p_data) {
     (*bta_dm_search_cb.p_search_cback)(BTA_DM_SEARCH_CANCEL_CMPL_EVT, NULL);
 }
 
-static void bta_dm_find_services(BD_ADDR bd_addr) {
+void bta_dm_find_services(BD_ADDR bd_addr) {
     tSDP_UUID uuid;
     UINT16 attr_list[] = {
         ATTR_ID_SERVICE_CLASS_ID_LIST,
@@ -690,7 +692,7 @@ static void bta_dm_find_services(BD_ADDR bd_addr) {
     }
 }
 
-static void bta_dm_discover_next_device(void) {
+void bta_dm_discover_next_device(void) {
     tBTA_DM_MSG* p_msg;
 
     if ((bta_dm_search_cb.p_btm_inq_info = BTM_InqDbNext(bta_dm_search_cb.p_btm_inq_info)) != NULL) {
@@ -723,7 +725,7 @@ static void bta_dm_discover_next_device(void) {
     }
 }
 
-static void bta_dm_sdp_callback(UINT16 sdp_status) {
+void bta_dm_sdp_callback(UINT16 sdp_status) {
     tBTA_DM_SDP_RESULT* p_msg;
 
     if ((p_msg = GKI_getbuf(sizeof *p_msg)) != NULL) {
@@ -733,7 +735,7 @@ static void bta_dm_sdp_callback(UINT16 sdp_status) {
     }
 }
 
-static void bta_dm_inq_results_cb(tBTM_INQ_RESULTS* p_inq) {
+void bta_dm_inq_results_cb(tBTM_INQ_RESULTS* p_inq) {
     tBTA_DM_SEARCH result;
     tBTM_INQ_INFO* p_inq_info;
 
@@ -750,7 +752,7 @@ static void bta_dm_inq_results_cb(tBTM_INQ_RESULTS* p_inq) {
         p_inq_info->appl_knows_rem_name = result.inq_res.remt_name_not_required;
 }
 
-static void bta_dm_inq_cmpl_cb(void* p_result) {
+void bta_dm_inq_cmpl_cb(void* p_result) {
     tBTA_DM_MSG* p_msg;
 
     if ((p_msg = GKI_getbuf(sizeof *p_msg)) != NULL) {
@@ -760,12 +762,12 @@ static void bta_dm_inq_cmpl_cb(void* p_result) {
     }
 }
 
-static void bta_dm_service_search_remname_cback(BD_ADDR bd_addr, DEV_CLASS dc, tBTM_BD_NAME bd_name) {
+void bta_dm_service_search_remname_cback(BD_ADDR bd_addr, DEV_CLASS dc, tBTM_BD_NAME bd_name) {
     BCM_STRNCPY_S((char*)bta_dm_search_cb.peer_name, sizeof(BD_NAME), (char*)bd_name, BTA_DM_REMOTE_DEVICE_NAME_LENGTH - 1);
     BTM_SecDeleteRmtNameNotifyCallback(&bta_dm_service_search_remname_cback);
 }
 
-static void bta_dm_remname_cback(tBTM_REMOTE_DEV_NAME* p_remote_name) {
+void bta_dm_remname_cback(tBTM_REMOTE_DEV_NAME* p_remote_name) {
     tBTA_DM_DISC_RESULT* p_msg;
 
     bta_dm_stop_remote_name_response_timer();
@@ -779,7 +781,7 @@ static void bta_dm_remname_cback(tBTM_REMOTE_DEV_NAME* p_remote_name) {
     }
 }
 
-static void bta_dm_disc_remname_cback(tBTM_REMOTE_DEV_NAME* p_remote_name) {
+void bta_dm_disc_remname_cback(tBTM_REMOTE_DEV_NAME* p_remote_name) {
     tBTA_DM_DISC_RESULT* p_msg;
 
     bta_dm_stop_remote_name_response_timer();
@@ -819,7 +821,7 @@ void bta_dm_cancel_rmt_name(tBTA_DM_MSG* p_data) {
     BTM_CancelRemoteDeviceName();
 }
 
-static tBTM_STATUS bta_dm_authorize_cback(BD_ADDR bd_addr, DEV_CLASS dev_class, BD_NAME bd_name, UINT8* service_name, UINT8 service_id,
+tBTM_STATUS bta_dm_authorize_cback(BD_ADDR bd_addr, DEV_CLASS dev_class, BD_NAME bd_name, UINT8* service_name, UINT8 service_id,
                                           BOOLEAN is_originator) {
     tBTA_DM_SEC sec_event;
     UINT8 index = 1;
@@ -845,7 +847,7 @@ static tBTM_STATUS bta_dm_authorize_cback(BD_ADDR bd_addr, DEV_CLASS dev_class, 
     }
 }
 
-static void bta_dm_pinname_cback(void* p_data) {
+void bta_dm_pinname_cback(void* p_data) {
     tBTM_REMOTE_DEV_NAME* p_result = p_data;
     tBTA_DM_SEC sec_event;
     UINT32 bytes_to_copy;
@@ -864,7 +866,7 @@ static void bta_dm_pinname_cback(void* p_data) {
     (*bta_dm_cb.p_sec_cback)(BTA_DM_PIN_REQ_EVT, &sec_event);
 }
 
-static tBTM_STATUS bta_dm_pin_cback(BD_ADDR bd_addr, DEV_CLASS dev_class, BD_NAME bd_name) {
+tBTM_STATUS bta_dm_pin_cback(BD_ADDR bd_addr, DEV_CLASS dev_class, BD_NAME bd_name) {
     tBTA_DM_SEC sec_event;
 
     if (!bta_dm_cb.p_sec_cback)
@@ -891,11 +893,11 @@ static tBTM_STATUS bta_dm_pin_cback(BD_ADDR bd_addr, DEV_CLASS dev_class, BD_NAM
     return BTM_CMD_STARTED;
 }
 
-static tBTM_STATUS bta_dm_link_key_request_cback(BD_ADDR bd_addr, LINK_KEY key) {
+tBTM_STATUS bta_dm_link_key_request_cback(BD_ADDR bd_addr, LINK_KEY key) {
     return BTM_NOT_AUTHORIZED;
 }
 
-static tBTM_STATUS bta_dm_new_link_key_cback(BD_ADDR bd_addr, DEV_CLASS dev_class, BD_NAME bd_name, LINK_KEY key, UINT8 key_type) {
+tBTM_STATUS bta_dm_new_link_key_cback(BD_ADDR bd_addr, DEV_CLASS dev_class, BD_NAME bd_name, LINK_KEY key, UINT8 key_type) {
     tBTA_DM_SEC sec_event;
 
     bdcpy(sec_event.auth_cmpl.bd_addr, bd_addr);
@@ -911,7 +913,7 @@ static tBTM_STATUS bta_dm_new_link_key_cback(BD_ADDR bd_addr, DEV_CLASS dev_clas
     return BTM_CMD_STARTED;
 }
 
-static tBTM_STATUS bta_dm_authentication_complete_cback(BD_ADDR bd_addr, DEV_CLASS dev_class, BD_NAME bd_name, int result) {
+tBTM_STATUS bta_dm_authentication_complete_cback(BD_ADDR bd_addr, DEV_CLASS dev_class, BD_NAME bd_name, int result) {
     tBTA_DM_SEC sec_event;
 
     if (result != BTM_SUCCESS) {
@@ -929,7 +931,7 @@ static tBTM_STATUS bta_dm_authentication_complete_cback(BD_ADDR bd_addr, DEV_CLA
     return BTM_SUCCESS;
 }
 
-static void bta_dm_local_addr_cback(BD_ADDR bd_addr) {
+void bta_dm_local_addr_cback(BD_ADDR bd_addr) {
     if (bta_dm_cb.p_sec_cback)
         (*bta_dm_cb.p_sec_cback)(BTA_DM_INQ_RES_EVT, (tBTA_DM_SEC*)bd_addr);
 }
@@ -944,7 +946,7 @@ void bta_dm_signal_strength(tBTA_DM_MSG* p_data) {
     }
 }
 
-static void bta_dm_signal_strength_timer_cback(TIMER_LIST_ENT* p_tle) {
+void bta_dm_signal_strength_timer_cback(TIMER_LIST_ENT* p_tle) {
     UINT8 i;
 
     if (bta_dm_cb.signal_strength_mask & BTA_SIG_STRENGTH_RSSI_MASK) {
@@ -966,7 +968,7 @@ static void bta_dm_signal_strength_timer_cback(TIMER_LIST_ENT* p_tle) {
     }
 }
 
-static void bta_dm_acl_change_cback(BD_ADDR p_bda, DEV_CLASS p_dc, BD_NAME p_bdn, BD_FEATURES features, BOOLEAN is_new) {
+void bta_dm_acl_change_cback(BD_ADDR p_bda, DEV_CLASS p_dc, BD_NAME p_bdn, BD_FEATURES features, BOOLEAN is_new) {
     tBTA_DM_ACL_CHANGE* p_msg;
 
     if ((p_msg = GKI_getbuf(sizeof *p_msg)) != NULL) {
@@ -1043,11 +1045,11 @@ void bta_dm_acl_change(tBTA_DM_MSG* p_data) {
     }
 }
 
-static void bta_dm_disable_conn_down_timer_cback(TIMER_LIST_ENT* p_tle) {
+void bta_dm_disable_conn_down_timer_cback(TIMER_LIST_ENT* p_tle) {
     (*bta_dm_cb.p_sec_cback)(BTA_DM_DISABLE_EVT, NULL);
 }
 
-static void bta_dm_rssi_cback(tBTM_RSSI_RESULTS* p_result) {
+void bta_dm_rssi_cback(tBTM_RSSI_RESULTS* p_result) {
     tBTA_DM_SIG_STRENGTH result;
 
     if (p_result->status == BTM_SUCCESS) {
@@ -1059,7 +1061,7 @@ static void bta_dm_rssi_cback(tBTM_RSSI_RESULTS* p_result) {
     }
 }
 
-static void bta_dm_link_quality_cback(tBTM_LINK_QUALITY_RESULTS* p_result) {
+void bta_dm_link_quality_cback(tBTM_LINK_QUALITY_RESULTS* p_result) {
     tBTA_DM_SIG_STRENGTH result;
 
     if (p_result->status == BTM_SUCCESS) {
@@ -1088,7 +1090,7 @@ BOOLEAN bta_sys_check_compress(unk_t param_1, UINT8 app_id, BD_ADDR peer_addr) {
     return status;
 }
 
-static BOOLEAN bta_dm_l2cap_server_compress_cback(BD_ADDR peer_addr, unk_t param_2, unk_t param_3, unk_t param_4, unk_t param_5, unk_t param_6,
+BOOLEAN bta_dm_l2cap_server_compress_cback(BD_ADDR peer_addr, unk_t param_2, unk_t param_3, unk_t param_4, unk_t param_5, unk_t param_6,
                                                   unk_t param_7, UINT8** p_mem_pool, UINT32* mem_pool_size) {
     BOOLEAN status = FALSE;
     int i;
@@ -1111,7 +1113,7 @@ static void bta_dm_init_compress(void) {
     L2CA_RegisterCompression(&bta_dm_l2cap_server_compress_cback, 0);
 }
 
-static void bta_dm_compress_cback(tBTA_SYS_CONN_STATUS status, UINT8 id, UINT8 app_id, BD_ADDR peer_addr) {
+void bta_dm_compress_cback(tBTA_SYS_CONN_STATUS status, UINT8 id, UINT8 app_id, BD_ADDR peer_addr) {
     // Yes, they are defined like this.
     UINT8 j;
     UINT8 k;
@@ -1165,7 +1167,7 @@ static void bta_dm_compress_cback(tBTA_SYS_CONN_STATUS status, UINT8 id, UINT8 a
     }
 }
 
-static void bta_dm_rm_cback(tBTA_SYS_CONN_STATUS status, UINT8 id, UINT8 app_id, BD_ADDR peer_addr) {
+void bta_dm_rm_cback(tBTA_SYS_CONN_STATUS status, UINT8 id, UINT8 app_id, BD_ADDR peer_addr) {
     UINT8 i;
     UINT8 j;
     tBTA_PREF_ROLES role;

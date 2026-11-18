@@ -1,5 +1,7 @@
 /* Wii SDK: 0x802D3370 to 0x802D33D0. From the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0);
    identical code here (every function in it matches). */
+/* data the game's other units name by address */
+#define _wcb lbl_804AA480
 #include "revolution.h"
 #include "revolution/bte.h"
 #include "revolution/os/OSInterrupt.h"

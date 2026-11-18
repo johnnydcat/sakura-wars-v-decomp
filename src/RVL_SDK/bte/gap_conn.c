@@ -325,7 +325,7 @@ UINT16 GAP_ConnGetL2CAPCid(UINT16 gap_handle) {
     return p_ccb->connection_id;
 }
 
-static void gap_connect_ind(BD_ADDR bd_addr, UINT16 l2cap_cid, UINT16 psm, UINT8 l2cap_id) {
+void gap_connect_ind(BD_ADDR bd_addr, UINT16 l2cap_cid, UINT16 psm, UINT8 l2cap_id) {
     UINT16 xx;
     tGAP_CCB* p_ccb;
 
@@ -359,7 +359,7 @@ static void gap_connect_ind(BD_ADDR bd_addr, UINT16 l2cap_cid, UINT16 psm, UINT8
     L2CA_ConfigReq(l2cap_cid, &p_ccb->cfg);
 }
 
-static void gap_connect_cfm(UINT16 l2cap_cid, UINT16 result) {
+void gap_connect_cfm(UINT16 l2cap_cid, UINT16 result) {
     tGAP_CCB* p_ccb = gap_find_ccb_by_cid(l2cap_cid);
 
     if (!p_ccb)
@@ -377,7 +377,7 @@ static void gap_connect_cfm(UINT16 l2cap_cid, UINT16 result) {
     }
 }
 
-static void gap_config_ind(UINT16 l2cap_cid, tL2CAP_CFG_INFO* p_cfg) {
+void gap_config_ind(UINT16 l2cap_cid, tL2CAP_CFG_INFO* p_cfg) {
     tGAP_CCB* p_ccb = gap_find_ccb_by_cid(l2cap_cid);
 
     if (!p_ccb)
@@ -403,7 +403,7 @@ static void gap_config_ind(UINT16 l2cap_cid, tL2CAP_CFG_INFO* p_cfg) {
     }
 }
 
-static void gap_config_cfm(UINT16 l2cap_cid, tL2CAP_CFG_INFO* p_cfg) {
+void gap_config_cfm(UINT16 l2cap_cid, tL2CAP_CFG_INFO* p_cfg) {
     tGAP_CCB* p_ccb = gap_find_ccb_by_cid(l2cap_cid);
 
     if (!p_ccb)
@@ -423,7 +423,7 @@ static void gap_config_cfm(UINT16 l2cap_cid, tL2CAP_CFG_INFO* p_cfg) {
     }
 }
 
-static void gap_disconnect_ind(UINT16 l2cap_cid, BOOLEAN ack_needed) {
+void gap_disconnect_ind(UINT16 l2cap_cid, BOOLEAN ack_needed) {
     tGAP_CCB* p_ccb;
 
     GAP_TRACE(EVENT, "GAP_CONN - Rcvd L2CAP disc, CID: 0x%x", l2cap_cid);
@@ -438,7 +438,7 @@ static void gap_disconnect_ind(UINT16 l2cap_cid, BOOLEAN ack_needed) {
     gap_release_ccb(p_ccb);
 }
 
-static void gap_data_ind(UINT16 l2cap_cid, BT_HDR* p_msg) {
+void gap_data_ind(UINT16 l2cap_cid, BT_HDR* p_msg) {
     tGAP_CCB* p_ccb = gap_find_ccb_by_cid(l2cap_cid);
 
     if (!p_ccb) {
@@ -455,7 +455,7 @@ static void gap_data_ind(UINT16 l2cap_cid, BT_HDR* p_msg) {
     }
 }
 
-static void gap_congestion_ind(UINT16 lcid, BOOLEAN is_congested) {
+void gap_congestion_ind(UINT16 lcid, BOOLEAN is_congested) {
     tGAP_CCB* p_ccb;
     UINT16 event;
 
