@@ -3626,7 +3626,7 @@ extern "C" void fn_80323D50(void *arg0, s32 arg1, u32 arg2, void *arg3) {
         break;
     case 0:
         if (M2C_FIELD(arg3, s32 *, 0x10) & 0x800) {
-            fn_80322680(d, c);
+            ((void (*)(void *, s32))fn_80322680)((void *)d, c);
         }
         break;
     }
