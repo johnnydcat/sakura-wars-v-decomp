@@ -6506,7 +6506,7 @@ static inline s32 TableEntryD776D0(const s32 *t, s32 i) { return t[i]; }
 #pragma push
 #pragma opt_propagation on
 #pragma cplusplus off
-void fn_802776D0(s64 time,s32 index,s32 drop,s32 offset,void *out);
+void fn_802776D0();
 #pragma cplusplus reset
 #pragma scheduling 750
 #pragma scheduling 750
