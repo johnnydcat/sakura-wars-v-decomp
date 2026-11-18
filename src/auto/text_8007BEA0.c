@@ -1,5 +1,39 @@
 /* Functions from 0x8007BEA0 to 0x8007CB14, found by decomp-toolkit. */
 #include "common.h"
+extern void *lbl_803E8A18[];
+extern void *lbl_803E8AA0[];
+extern void *lbl_803E8AE0[];
+extern void *lbl_803E8AEC[];
+extern char lbl_803E8A94[];
+#pragma cplusplus off
+void *fn_8007BEF8(void *arg0, s32 arg1);
+void fn_8007C324(void *arg0);
+void fn_8007C374(void *arg0,void *arg1,s8 *arg2);
+void fn_8007C7D8(void *arg0);
+void fn_8007CA54(void *arg0);
+#pragma cplusplus reset
+#pragma cplusplus off
+extern void fn_800074F8();
+extern void fn_80093DC0();
+extern void fn_80093E54();
+extern void fn_803ABC64();
+extern void fn_803ABC6C();
+extern void fn_803ABC70();
+extern void fn_803ABC74();
+extern void fn_803ABC78();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+extern u8 lbl_8056F0F8[];
+extern u8 lbl_8056F100[];
+extern u8 lbl_8056F108[];
+#pragma cplusplus reset
+void *lbl_803E8A18[0x1F] = { (void *)0x00000003, (void *)&lbl_8056F0F8, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x01081000, (void *)&lbl_8056F100, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_8056F108, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x41637469, (void *)0x6F6E3A49, (void *)0x6E76616C, (void *)0x69642054, (void *)0x79706500, (void *)0x41637469, (void *)0x6F6E3A49, (void *)0x6E666F20, (void *)0x6E6F7420, (void *)0x466F756E, (void *)0x64000000, (void *)0x41637469, (void *)0x6F6E3A50, (void *)0x6C616E65, (void *)0x2066756C, (void *)0x6C000000 };
+char lbl_803E8A94[] = "ActionInfo";
+void *lbl_803E8AA0[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_8007BEF8, (void *)fn_80093E54, (void *)fn_803ABC64, (void *)fn_8007C324, (void *)fn_803ABC6C, (void *)fn_803ABC70, (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_800074F8, (void *)fn_8007C374, (void *)fn_80093DC0 };
+void *lbl_803E8AE0[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)fn_8007C7D8 };
+void *lbl_803E8AEC[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)fn_8007CA54 };
+#pragma push /* the file's pragma state at its start, restored for the initialiser */
 void *fn_803AF448(void *);
 void fn_8037D0E8(void *,s32);
 s32 fn_803ACD98(s32 *,s32,s32,s32);
@@ -42,7 +76,7 @@ return q;
 }
 
 typedef union { u64 v; struct { s32 hi, lo; } i; } ScriptWord7C;
-extern u8 lbl_803E8A94[12], lbl_8056F114[4], lbl_8056F10C[8];
+extern u8 lbl_8056F114[4];extern u8 lbl_8056F10C[8];
 
 #pragma function_align 4
 
@@ -68,13 +102,13 @@ void *fn_8007BEA0(void *arg0, s32 arg1) {
     M2C_UNK fn_80093C3C(void *, s32, s32);
     void fn_8007BF64();
     M2C_UNK fn_8009518C(void *, void *);
-    extern M2C_UNK lbl_803E8AA0[14];
-    extern M2C_UNK lbl_803E8A18[20];
+    
+    
 
     fn_80093C3C(arg0, arg1, 0x108);
-    M2C_FIELD(arg0, void **, 0x10) = lbl_803E8AA0;
-    fn_8007BF64(arg0, lbl_803E8AA0);
-    fn_8009518C(arg0, lbl_803E8A18);
+    M2C_FIELD(arg0, void **, 0x10) = ((M2C_UNK *)lbl_803E8AA0);
+    fn_8007BF64(arg0, ((M2C_UNK *)lbl_803E8AA0));
+    fn_8009518C(arg0, ((M2C_UNK *)lbl_803E8A18));
     return arg0;
 }
 
@@ -82,11 +116,11 @@ void *fn_8007BEF8(void *arg0, s32 arg1) {
     M2C_UNK fn_80093D04(void *, s32);
     M2C_UNK fn_80017884(void *);
     void fn_8007BF78();
-    extern M2C_UNK lbl_803E8AA0[14];
+    
 
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, void **, 0x10) = lbl_803E8AA0;
-        fn_8007BF78(arg0, lbl_803E8AA0);
+        M2C_FIELD(arg0, void **, 0x10) = ((M2C_UNK *)lbl_803E8AA0);
+        fn_8007BF78(arg0, ((M2C_UNK *)lbl_803E8AA0));
         fn_80093D04(arg0, 0);
         if (arg1 > 0) {
             fn_80017884(arg0);
@@ -162,8 +196,8 @@ s32 fn_8007C0D0(void *arg0, u32 arg1, s32 arg2, s32 arg3) {
     void *fn_8007C214();
     M2C_UNK fn_8000ED4C(char *, ...);
     M2C_UNK fn_800B5000(void *, s32, s32);
-    extern M2C_UNK lbl_803E8A18[20];
-    char *str = (char *)lbl_803E8A18;
+    
+    char *str = (char *)((M2C_UNK *)lbl_803E8A18);
     s32 value;
     s32 index;
     void *p;
@@ -355,7 +389,7 @@ void fn_8007C7D8(void *arg0) {
  p=M2C_FIELD(arg0,ScriptWord7C **,0x38);src.i.hi=p->i.hi;src.i.lo=p->i.lo;
  t0.v=fn_803AD5E0(&src,0);x=t0;
  t1.v=fn_803AD394(&x);M2C_FIELD(arg0,s32*,0x98)=t1.i.lo;
- t2.v=fn_803AD6E0(&src,lbl_803E8A94,0);x=t2;
+ t2.v=fn_803AD6E0(&src,((u8 *)lbl_803E8A94),0);x=t2;
  while(fn_803AD36C(&x)!=0xC0) {
  node=fn_8000D760(0x5C);
  t3.v=fn_803AD5E0(&x,0);y=t3;
@@ -378,7 +412,7 @@ void fn_8007C7D8(void *arg0) {
  fn_8007C0D0(arg0,M2C_FIELD(node,s32*,0),t12.i.lo,t10.i.lo);
  t13.v=fn_803AD888(&y,lbl_8056F10C);y=t13;
  }
- t14.v=fn_803AD888(&x,lbl_803E8A94);x=t14;
+ t14.v=fn_803AD888(&x,((u8 *)lbl_803E8A94));x=t14;
  }
  zero=0;fn_8009429C(arg0,&zero);
 }
@@ -413,3 +447,27 @@ void fn_8007CA54(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
+
+#pragma pop
+/* ---- the file's static initialiser (was auto/text_8007CB14.c) ---- */
+
+typedef struct { f32 x, y, z; } Vec3_8007CB14;
+
+typedef struct {
+    u32 unk0;
+    u32 unk4;
+    Vec3_8007CB14 v;
+} Entry8007CB14;
+
+
+extern const Vec3_8007CB14 lbl_803C9750;
+
+void fn_8007CB14(void) {
+    ((Entry8007CB14 *)((M2C_UNK *)lbl_803E8A18))[0].v = (*(Vec3_8007CB14 *)((u8 *)lbl_803E8AE0));
+    ((Entry8007CB14 *)((M2C_UNK *)lbl_803E8A18))[1].v = (*(Vec3_8007CB14 *)((u8 *)lbl_803E8AEC));
+    ((Entry8007CB14 *)((M2C_UNK *)lbl_803E8A18))[2].v = lbl_803C9750;
+}
+
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B30B0)(void) = fn_8007CB14;
+#pragma force_active reset
