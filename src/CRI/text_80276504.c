@@ -6506,13 +6506,14 @@ static inline s32 TableEntryD776D0(const s32 *t, s32 i) { return t[i]; }
 #pragma push
 #pragma opt_propagation on
 #pragma cplusplus off
-void fn_802776D0();
+void fn_802776D0(s64 time,s32 index,s32 drop,s32 offset,void *out);
 #pragma cplusplus reset
 #pragma scheduling 750
 #pragma scheduling 750
 #pragma scheduling 750
 #pragma scheduling 750
-void fn_802776D0(s64 time,s32 index,s32 drop,s32 offset,s32 *out) {
+#pragma scheduling 750
+void fn_802776D0(s64 time,s32 index,s32 drop,s32 offset,void *out) {
 s64 fn_80286634(s64,s64,s64);
 extern const s32 lbl_803D1EE0[];
 extern u8 lbl_803D1C28[];
@@ -6532,10 +6533,10 @@ fps=*fpsTab;
 ticks=(s32)fn_80286634(time,rate*2,90000000);
 frames=ticks>>1;
 frames-=offset;
-((s16*)out)[0xf]=ticks&1;
+M2C_FIELD(out,s16*,0x1e)=ticks&1;
 frames=frames>0?frames:0;
-out[0]=index;
-out[1]=drop;
+M2C_FIELD(out,s32*,0)=index;
+M2C_FIELD(out,s32*,4)=drop;
 if(drop) {
 if(rate==29970) goto rate30;
 if(rate==59940) goto rate60;
@@ -6565,10 +6566,10 @@ seconds=remain%60;
 hours=tens/60;
 minutes=tens%60;
 }
-out[2]=hours;
-out[3]=minutes;
-out[4]=seconds;
-out[5]=last.value;
+M2C_FIELD(out,s32*,8)=hours;
+M2C_FIELD(out,s32*,12)=minutes;
+M2C_FIELD(out,s32*,16)=seconds;
+M2C_FIELD(out,s32*,20)=last.value;
 }
 #pragma pop
 
