@@ -7944,7 +7944,6 @@ void fn_80395B20(f32 *arg0, f32 *arg1) {
 }
 
 typedef struct { s32 dst[4]; s32 src[8]; s32 op[4]; } BlendTblShared;
-static inline s32 BlendTblLookup(const s32 *table, u32 idx) { return table[idx]; }
 #pragma push
 #pragma dont_inline on
 void fn_80395B64(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 count, f32 z) {
