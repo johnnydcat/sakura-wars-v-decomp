@@ -666,7 +666,14 @@ CRI/text_8023CD28.c:
 	.rodata     start:0x803CC7C0 end:0x803CC7C8
 
 CRI/text_8023D288.c:
-	.text       start:0x8023D288 end:0x80244D08
+	.text       start:0x8023D288 end:0x8023ED88
+
+CRI/text_8023ED88.c:
+	.text       start:0x8023ED88 end:0x8023FBB4
+	.bss        start:0x804552B8 end:0x80456270
+
+CRI/text_8023FBB4.c:
+	.text       start:0x8023FBB4 end:0x80244D08
 
 CRI/text_80244D08.c:
 	.text       start:0x80244D08 end:0x802464B0
