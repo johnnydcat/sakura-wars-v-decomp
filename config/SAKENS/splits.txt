@@ -149,12 +149,10 @@ auto/text_800822A4.c:
 	.ctors      start:0x803B30C4 end:0x803B30C8
 
 auto/text_800822E8.c:
-	.text       start:0x800822E8 end:0x800828A8
-	.sdata2     start:0x80571980 end:0x80571988
-
-auto/text_800828A8.c:
-	.text       start:0x800828A8 end:0x80082954
+	.text       start:0x800822E8 end:0x80082954
 	.ctors      start:0x803B30C8 end:0x803B30CC
+	.data       start:0x803E90C0 end:0x803E9198
+	.sdata2     start:0x80571980 end:0x80571988
 
 auto/text_80082954.c:
 	.text       start:0x80082954 end:0x80082C7C
