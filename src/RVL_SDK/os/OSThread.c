@@ -456,9 +456,12 @@ void OSExitThread(void* val) {
     OSRestoreInterrupts(enabled);
 }
 
+void fn_8034B520(OSThread* thread);
+
 void OSCancelThread(OSThread* thread) {
     BOOL enabled = OSDisableInterrupts();
 
+    fn_8034B520(thread);
     switch (thread->state) {
     case OS_THREAD_STATE_READY:
         if (!IsSuspended(thread->suspend)) {

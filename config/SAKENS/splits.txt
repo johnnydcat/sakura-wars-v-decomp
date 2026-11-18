@@ -1677,13 +1677,10 @@ RVL_SDK/os/OSSync.c:
 	.text       start:0x80353120 end:0x803531A0
 
 RVL_SDK/os/OSThread.c:
-	.text       start:0x803531A0 end:0x80353D64
-
-RVL_SDK/text_80353D70.c:
-	.text       start:0x80353D70 end:0x80353F44 align:16
-
-RVL_SDK/os/OSThread_80353F50.c:
-	.text       start:0x80353F50 end:0x803546B8 align:16
+	.text       start:0x803531A0 end:0x803546B8
+	.bss        start:0x804EE358 end:0x804EEA38
+	.sdata      start:0x8056F950 end:0x8056F954
+	.sbss       start:0x80570778 end:0x80570784
 
 RVL_SDK/text_803546C0.c:
 	.text       start:0x803546C0 end:0x80354DDC align:16
