@@ -801,7 +801,7 @@ config.libs = [
             Object(Matching, "RVL_SDK/exi/EXICommon.c", cflags=cflags_rvl),
             Object(NonMatching, "RVL_SDK/text_8030F170.c"),
             Object(NonMatching, "RVL_SDK/gx/GXInit.c", cflags=cflags_rvl),
-            Object(NonMatching, "RVL_SDK/gx/GXFifo.c", cflags=cflags_rvl),
+            Object(Matching, "RVL_SDK/gx/GXFifo.c", cflags=cflags_rvl),
             Object(NonMatching, "RVL_SDK/text_80312060.c"),
             Object(NonMatching, "RVL_SDK/gx/GXAttr.c", cflags=cflags_rvl),
             Object(NonMatching, "RVL_SDK/text_80312ED0.c"),

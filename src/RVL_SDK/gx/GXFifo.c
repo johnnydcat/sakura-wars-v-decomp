@@ -1,5 +1,11 @@
 /* Wii SDK: from the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0); here its functions from 0x803117F0 to 0x80312058
    are identical to the game's. */
+/* data the game's other units name by address */
+#define CPGPLinked lbl_80570600
+#define CPUFifo lbl_804E6A84
+#define GPFifo lbl_804E6A60
+#define GPFifoReady lbl_805705E9
+#define __GXCurrentBP lbl_805705F0
 #include "revolution/gx/GXFifo.h"
 #include "private/cp_reg.h"
 #include "revolution/gx/GXEnum.h"
@@ -12,14 +18,14 @@
 
 #define TOPHYSICAL(a) (((u32)a) & 0x3FFFFFFF)
 
-static __GXFifoObj CPUFifo;
-static __GXFifoObj GPFifo;
-static GXBool CPUFifoReady = FALSE;
-static GXBool GPFifoReady = FALSE;
-static GXBool CPGPLinked;
-static OSThread* __GXCurrentThread;
-static volatile BOOL GXOverflowSuspendInProgress;
-static GXBreakPtCallback BreakPointCB;
+ __GXFifoObj CPUFifo;
+ __GXFifoObj GPFifo;
+ GXBool CPUFifoReady = FALSE;
+ GXBool GPFifoReady = FALSE;
+ GXBool CPGPLinked;
+ OSThread* __GXCurrentThread;
+ volatile BOOL GXOverflowSuspendInProgress;
+ GXBreakPtCallback BreakPointCB;
 volatile void* __GXCurrentBP;
 static volatile u32 __GXOverflowCount;
 
@@ -404,16 +410,7 @@ void GXDisableBreakPt(void) {
     OSRestoreInterrupts(enabled);
 }
 
-void __GXFifoInit() {
-    __OSSetInterruptHandler(__OS_INTERRUPT_PI_CP, GXCPInterruptHandler);
-    __OSUnmaskInterrupts(OS_INTERRUPTMASK_PI_CP);
-    __GXCurrentThread = OSGetCurrentThread();
-    GXOverflowSuspendInProgress = FALSE;
-    memset(&CPUFifo, 0, sizeof(__GXFifoObj));
-    memset(&GPFifo, 0, sizeof(__GXFifoObj));
-    CPUFifoReady = GX_FALSE;
-    GPFifoReady  = GX_FALSE;
-}
+void __GXFifoInit();
 
 void __GXCleanGPFifo (void)
 {
