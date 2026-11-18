@@ -1915,7 +1915,7 @@ fn_8038E668((u16*)idx,M2C_FIELD(p,u16**,8),M2C_FIELD(p,s16*,4));
 scale = ((f32*)lbl_8056E500)[16];
 ((f32*)lbl_8056E500)[16]=lbl_8056FB08;
 end = buf+n*0x30;
-fn_8038D0F4(lbl_8056EA30);
+fn_8038D0F4();
 while(arg2>0) {
 fn_8039E2A8((s32)mtx,(s32)lbl_8056EA30,arg1);
 fn_8038E8B8((s32)buf,M2C_FIELD(p,s32*,0x10),M2C_FIELD(p,s32*,0xC),idx,M2C_FIELD(p,s16*,4),mtx);
@@ -3110,10 +3110,10 @@ void fn_8038BBFC(void *arg0, void *original) {
 u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
     void fn_8039EBFC();
     extern u8 lbl_8056D908[];
-    u16 a;
-    u16 b;
     u16 spA;
     u16 sp8;
+    u16 a;
+    u16 b;
     s32 i;
     u16 *p;
 
@@ -4143,7 +4143,8 @@ h2=M2C_FIELD(M2C_FIELD(data,u8**,16)+half,u16*,0); M2C_FIELD(M2C_FIELD(data,u8**
 }
 }
 for(s32 k=0,offset=0;k<M2C_FIELD(data,s16*,6);offset+=16,k++) {
-h3=*(s16*)(M2C_FIELD(data,u8**,24)+offset); *(s16*)(M2C_FIELD(data,u8**,24)+offset)=__lhbrx(&h3,0);
+s16 *hp=(s16*)(M2C_FIELD(data,u8**,24)+offset);
+h3=*hp; *hp=__lhbrx(&h3,0);
 for(s32 j=0;j<14;j++) {M2C_FIELD(data,u8**,24)[offset+j+2] = SwapByteDC78(M2C_FIELD(data,u8**,24)[offset+j+2]);}
 }
 *(void**)arg0=data; M2C_FIELD(arg0,void**,4)=arg1;
@@ -7943,6 +7944,7 @@ void fn_80395B20(f32 *arg0, f32 *arg1) {
 }
 
 typedef struct { s32 dst[4]; s32 src[8]; s32 op[4]; } BlendTblShared;
+static inline s32 BlendTblLookup(const s32 *table, u32 idx) { return table[idx]; }
 #pragma push
 #pragma dont_inline on
 void fn_80395B64(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 count, f32 z) {
@@ -8110,6 +8112,33 @@ void fn_80395B64(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
 }
 #pragma pop
 
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma pool_data on
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma pool_data on
+#pragma opt_propagation reset
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma pool_data on
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma pool_data on
+#pragma opt_propagation reset
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma pool_data on
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma pool_data on
+#pragma opt_propagation reset
 #pragma dont_inline on
 #pragma dont_inline on
 #pragma dont_inline on
@@ -15705,8 +15734,8 @@ s32 fn_803A36C0(f32 *arg0, void *arg1) {
     b = (x & 0x200) >> 3;
     c = (x & 0x400) >> 5;
     d = (x & 0x800) >> 7;
-    f = (x >> 0xB) & 4;
     e = (x >> 9) & 8;
+    f = (x >> 0xB) & 4;
     g = (x >> 0xF) & 1;
     h = (x >> 0xD) & 2;
     b += c;
