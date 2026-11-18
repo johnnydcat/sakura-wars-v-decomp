@@ -6464,7 +6464,7 @@ void fn_80276F54(u8 *arg0, u8 *arg1, s32 arg2) {
 void fn_802775AC(void *arg0, void *arg1, s64 time, s32 flag);
 #pragma cplusplus reset
 void fn_802775AC(void *arg0, void *arg1, s64 time, s32 flag) {
- void fn_802776D0();
+ void fn_802776D0(s64,s32,s32,s32,void *);
  void fn_802778A8(void *,void *);
  void *sub=(u8*)arg0+0xD98;
  s32 a=M2C_FIELD(arg1,s32*,0x10);
@@ -6510,7 +6510,9 @@ void fn_802776D0();
 #pragma cplusplus reset
 #pragma scheduling 750
 #pragma scheduling 750
-void fn_802776D0(s64 time,s32 index,s32 drop,s32 offset,void *out) {
+#pragma scheduling 750
+#pragma scheduling 750
+void fn_802776D0(s64 time,s32 index,s32 drop,s32 offset,s32 *out) {
 s64 fn_80286634(s64,s64,s64);
 extern const s32 lbl_803D1EE0[];
 extern u8 lbl_803D1C28[];
@@ -6530,10 +6532,10 @@ fps=*fpsTab;
 ticks=(s32)fn_80286634(time,rate*2,90000000);
 frames=ticks>>1;
 frames-=offset;
-M2C_FIELD(out,s16*,0x1e)=ticks&1;
+((s16*)out)[0xf]=ticks&1;
 frames=frames>0?frames:0;
-M2C_FIELD(out,s32*,0)=index;
-M2C_FIELD(out,s32*,4)=drop;
+out[0]=index;
+out[1]=drop;
 if(drop) {
 if(rate==29970) goto rate30;
 if(rate==59940) goto rate60;
@@ -6563,10 +6565,10 @@ seconds=remain%60;
 hours=tens/60;
 minutes=tens%60;
 }
-M2C_FIELD(out,s32*,8)=hours;
-M2C_FIELD(out,s32*,12)=minutes;
-M2C_FIELD(out,s32*,16)=seconds;
-M2C_FIELD(out,s32*,20)=last.value;
+out[2]=hours;
+out[3]=minutes;
+out[4]=seconds;
+out[5]=last.value;
 }
 #pragma pop
 
