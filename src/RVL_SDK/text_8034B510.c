@@ -2,18 +2,18 @@
 #include "common.h"
 typedef struct { char shutdown[52]; char suspend[52]; char sync[64]; } OSNetMessages;
 typedef struct ThreadLinks54340 { void *next, *prev; } ThreadLinks54340;
-static char s_message_804EDC40[0x100];
-static char s_rBuf_804EDD40[0x100];
-static char s_wBuf_804EDE40[0x100];
-u8 lbl_804E8200[0x15E0];
-u8 lbl_804E97E0[0x30];
-f64 lbl_804E9810[4];
-f64 lbl_804E9830[4];
+
+
+
+extern u8 lbl_804E8200[0x15E0];
+extern u8 lbl_804E97E0[0x30];
+extern f64 lbl_804E9810[4];
+extern f64 lbl_804E9830[4];
 #pragma push
 #pragma pool_data on
-static M2C_UNK Control_804EF140[100] = {0};
-static u8 ConfBuf_804EF2E0[0x4000] __attribute__((aligned(32))) = {0};
-static u8 lbl_804F32E0[0x4000] __attribute__((aligned(32))) = {0};
+extern M2C_UNK Control_804EF140[100];
+
+
 #pragma pop
 typedef struct WpadWork803407D0 { u8 ch[4][0x578]; f32 mtx[12]; f64 a[4]; f64 b[4]; } WpadWork803407D0;
 #pragma push
@@ -132,21 +132,21 @@ extern void *lbl_80570868,*lbl_80570860,*lbl_80570864,*lbl_8057085C,*lbl_8057085
 extern s32 lbl_805708A8;
 extern u32 lbl_80435928[32], lbl_804359A8[6];
 typedef struct Font8034FEF0 { u8 pad[0x10]; u16 width, height; u32 sheetSize; u16 format, columns, rows, sheetWidth, sheetHeight, widthOffset; u32 imageOffset; } Font8034FEF0;
-u8 DefaultThread_804EE358[0x318];
-u8 lbl_804EE670[256];
-u8 lbl_804EE770[712];
+extern u8 DefaultThread_804EE358[0x318];
+extern u8 lbl_804EE670[256];
+extern u8 lbl_804EE770[712];
 extern __declspec(section ".sdata") char lbl_8056F940[];
 
 #pragma section data_type ".data2" ".bss2"
-__declspec(section ".data2") u8 lbl_804FA880[64] __attribute__((aligned(32)));
+extern u8 lbl_804FA880[64];
 extern u8 lbl_804E8040[];
 extern u32 lbl_80429150[];
 extern s16 __OSLastInterrupt;
 extern u64 __OSLastInterruptTime;
 extern u32 __OSLastInterruptSrr0;
-__declspec(section ".data2") s16 lbl_804FA8C0[4][180] __attribute__((aligned(16)));
-__declspec(section ".data2") u8 lbl_804FAE60[0x300] __attribute__((aligned(8)));
-__declspec(section ".data2") u8 lbl_804FB160[0x480] __attribute__((aligned(4)));
+extern s16 lbl_804FA8C0[4][180];
+extern u8 lbl_804FAE60[0x300];
+extern u8 lbl_804FB160[0x480];
 #pragma section data_type ".data" ".bss"
 extern u8 __OSEVStart[], __OSEVEnd[], __OSDBINTSTART[], __OSDBINTEND[], __OSDBJUMPSTART[], __OSDBJUMPEND[];
 extern u32 __OSEVSetNumber[];
@@ -171,7 +171,7 @@ extern void *BootInfo_805706F0;
 typedef struct PlayRecordWork { u32 record[32]; u8 alarm[0x30]; u8 file[0x150]; } PlayRecordWork;
 typedef struct PlayRecordData { u32 checksum; u32 data[23]; u64 time; u32 pad[6]; } PlayRecordData;
 typedef struct PlayRecordWork2 { PlayRecordData record; u8 alarm[0x30]; u8 file[0x150]; } PlayRecordWork2;
-PlayRecordWork lbl_804EEE20;
+extern PlayRecordWork lbl_804EEE20;
 typedef struct IOSHeapBlock { u32 tag, size; struct IOSHeapBlock *prev, *next; } IOSHeapBlock;
 typedef struct Vec2D690 { f32 x, y; } Vec2D690;
 static inline void RotatePairD690(Vec2D690 *out, const Vec2D690 *v, f32 c, f32 s) { f32 x=v->x, y=v->y; out->x=x*c+y*s; out->y=y*c-x*s; }
@@ -350,9 +350,9 @@ typedef struct OSPanicMessages {
  char frame[1];
 } OSPanicMessages;
 extern char lbl_804282F0[];
-u8 lbl_804F7600[4608];
-u8 lbl_804F8800[4608];
-u8 lbl_804F9A00[3456];
+extern u8 lbl_804F7600[4608];
+extern u8 lbl_804F8800[4608];
+extern u8 lbl_804F9A00[3456];
 typedef struct AXBufferStorage { s32 a[1152]; s32 b[1152]; s32 c[864]; } AXBufferStorage;
 extern u8 lbl_804E9878[], lbl_804EC278[];
 extern u8 *lbl_80570690;
@@ -549,15 +549,15 @@ typedef struct SiPacket {
     void *callback;
     u8 pad18[8];
 } SiPacket;
-SiPacket Packet_804F72E0[4];
-static s64 lbl_804F7360[4];
-static s64 TypeTime_804F7380[4];
-static u8 Alarm_804F73A0[4][0x30];
-u32 lbl_804F7460[4][2];
-s32 lbl_804F7480[4];
-u8 lbl_804F7490[0x20];
-u32 CmdFixDevice_804F74B0[4];
-void *TypeCallback_804F74C0[4][4];
+extern SiPacket Packet_804F72E0[4];
+
+
+extern u8 Alarm_804F73A0[4][0x30];
+extern u32 lbl_804F7460[4][2];
+extern s32 lbl_804F7480[4];
+extern u8 lbl_804F7490[0x20];
+extern u32 CmdFixDevice_804F74B0[4];
+extern void * TypeCallback_804F74C0[4][4];
 #pragma cplusplus on
 extern "C" void OSRegisterVersion(const char *id);
 extern "C" s32 __OSSetInterruptHandler(s32, s32);
@@ -1747,49 +1747,7 @@ void OSVReport(void);
 #pragma scheduling 750
 void OSPanic(const char *file, s32 line, const char *fmt, ...);
 #pragma pop
-void (*OSSetErrorHandler(u16 error, void (*handler)(u16,void*,...)))(u16,void*,...) {
-s32 OSDisableInterrupts(void);
-M2C_UNK OSRestoreInterrupts(s32);
-u32 PPCMfmsr(void);
-void PPCMtmsr(u32);
-u32 PPCMffpscr(void);
-void PPCMtfpscr(u32);
-extern void (*__OSErrorTable[])(s16,void*,...);
-extern u32 __OSFpscrEnableBits;
-void (*old)(u16,void*,...);
-s32 enabled,i;
-u32 msr,fpscr;
-void *thread;
-u32 *p1,*p2;
-enabled=OSDisableInterrupts();
-old=(void (*)(u16,void*,...))__OSErrorTable[error];
-__OSErrorTable[error]=(void (*)(s16,void*,...))handler;
-if(error==16) {
-msr=PPCMfmsr(); PPCMtmsr(msr|0x2000); fpscr=PPCMffpscr();
-if(handler!=NULL) {
-for(thread=*(void**)0x800000DC;thread!=NULL;thread=M2C_FIELD(thread,void**,0x2FC)) {
-M2C_FIELD(thread,u32*,0x19C)|=0x900;
-if(!(M2C_FIELD(thread,u16*,0x1A2)&1)) {
-M2C_FIELD(thread,u16*,0x1A2)|=1;
-p1=(u32*)((u8*)thread+0x90);p2=(u32*)((u8*)thread+0x1C8);
-for(i=0;i<64;i+=2) {p1[i+1]=0xFFFFFFFF;p1[i]=0xFFFFFFFF;p2[i+1]=0xFFFFFFFF;p2[i]=0xFFFFFFFF;}
-M2C_FIELD(thread,u32*,0x194)=4;
-}
-M2C_FIELD(thread,u32*,0x194)=(M2C_FIELD(thread,u32*,0x194)|(__OSFpscrEnableBits&0xF8))&0x6005F8FF;
-}
-msr|=0x900;fpscr|=__OSFpscrEnableBits&0xF8;
-} else {
-for(thread=*(void**)0x800000DC;thread!=NULL;thread=M2C_FIELD(thread,void**,0x2FC)) {
-M2C_FIELD(thread,u32*,0x19C)&=~0x900;
-M2C_FIELD(thread,u32*,0x194)&=~0xF8;
-M2C_FIELD(thread,u32*,0x194)&=0x6005F8FF;
-}
-fpscr&=~0xF8;msr&=~0x900;
-}
-PPCMtfpscr(fpscr&0x6005F8FF);PPCMtmsr(msr);
-}
-OSRestoreInterrupts(enabled);return old;
-}
+void (*OSSetErrorHandler(u16 error, void (*handler)(u16,void*,...)))(u16,void*,...);
 
 void __OSUnhandledException(s16 type, void *context, u32 cause, u32 addr);
 
@@ -2761,13 +2719,9 @@ M2C_UNK SIGetType(s32 chan);
 
 #pragma pop
 typedef struct SiXY_80435848 { u16 line; u8 count; u8 pad; } SiXY_80435848;
-static SiXY_80435848 XYNTSC_80435848[12] = {
-    {0x00F6, 0x02}, {0x000E, 0x13}, {0x001E, 0x09}, {0x002C, 0x06}, {0x0034, 0x05}, {0x0041, 0x04}, {0x0057, 0x03}, {0x0057, 0x03}, {0x0057, 0x03}, {0x0083, 0x02}, {0x0083, 0x02}, {0x0083, 0x02}
-};
-static SiXY_80435848 XYPAL_80435878[12] = {
-    {0x0128, 0x02}, {0x000F, 0x15}, {0x001D, 0x0B}, {0x002D, 0x07}, {0x0034, 0x06}, {0x003F, 0x05}, {0x004E, 0x04}, {0x0068, 0x03}, {0x0068, 0x03}, {0x0068, 0x03}, {0x0068, 0x03}, {0x009C, 0x02}
-};
-static char SiSamplingRateMsg_804358A8[56] = "SISetSamplingRate: unknown TV format. Use default.";
+
+
+
 M2C_UNK SISetSamplingRate(s32 msec);
 
 #pragma opt_strength_reduction on
@@ -3020,6 +2974,6 @@ void * fn_8035DB40(void);
 #pragma opt_common_subs reset
 extern char lbl_80435558[17];
 extern u8 lbl_804E8080[128];
-u8 lbl_804F7600[4608];
-u8 lbl_804F8800[4608];
-u8 lbl_804F9A00[3456];
+extern u8 lbl_804F7600[4608];
+extern u8 lbl_804F8800[4608];
+extern u8 lbl_804F9A00[3456];
