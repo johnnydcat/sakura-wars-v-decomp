@@ -1,4 +1,4 @@
-/* Functions from 0x802559F8 to 0x8025DC58, a part of text_80252228.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x802559F8 to 0x8025B0C0, a part of text_802559F8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
 extern u8 lbl_8046E730[];
@@ -9453,63 +9453,7 @@ void fn_8025B0C0(s32 arg0);
 #pragma cplusplus off
 void fn_8025B0C0(s32 arg0);
 #pragma cplusplus reset
-void fn_8025B0C0(s32 arg0) {
-    typedef struct { s16 head[0x20]; } Hdr;
-    void fn_8025B1C4(void);
-    void fn_8025B6D8(void);
-    void fn_8025BA74(void);
-    void fn_8025BE20(void);
-    void fn_8025BEC4(void);
-    void fn_8025C00C();
-    s32 fn_8025C3FC(void *);
-    M2C_UNK fn_8025C5A4();
-    void fn_8025CCC8(void);
-    void fn_8025CEF4(void);
-    void fn_8025D120(void);
-    void fn_8025D5BC(void);
-    void fn_8025D9C8(void);
-    void fn_8025DC58(void);
-    s32 *fn_8025DD2C();
-    void fn_802864A0(s32 *arg0, s32 *arg1, u32 arg2);
-    extern u8 lbl_80472390[];
-    u8 *base = lbl_80472390;
-    u8 *hdr;
-    s32 *q;
-    s32 *p;
-    s32 z = 0;
-
-    q = (s32 *)(base + z);
-    fn_8025B1C4();
-    fn_8025B6D8();
-    fn_8025BA74();
-    fn_8025BE20();
-    fn_8025BEC4();
-    fn_8025C00C();
-    hdr = lbl_80472390;
-    fn_8025C3FC(q);
-    fn_8025C5A4();
-    fn_8025CCC8();
-    fn_8025CEF4();
-    fn_8025D120();
-    fn_8025D5BC();
-    fn_8025D9C8();
-    fn_8025DC58();
-    if (arg0 != 0) {
-        p = fn_8025DD2C(arg0 + 0x5B0);
-        M2C_FIELD(base, s32 **, 0x400) = p - 0x20;
-        fn_802864A0(p - 0x20, (s32 *)(base + 0x408), 0x20);
-        M2C_FIELD(base, s32 **, 0x488) = p - 0x40;
-        fn_802864A0(p - 0x40, (s32 *)(base + 0x490), 0x20);
-        M2C_FIELD(base, s32 **, 0x510) = p - 0x80;
-        fn_802864A0(p - 0x80, (s32 *)(base + 0x518), 0x40);
-        M2C_FIELD(base, s32 **, 0x618) = p - 0x90;
-        fn_802864A0(p - 0x90, (s32 *)(base + 0x620), 0x10);
-        M2C_FIELD(base, s32 **, 0x660) = p - 0xA0;
-        fn_802864A0(p - 0xA0, (s32 *)(base + 0x668), 0x10);
-        M2C_FIELD(base, s32 **, 0x6A8) = p - 0xC0;
-        fn_802864A0(p - 0xC0, (s32 *)(base + 0x6B0), 0x20);
-    }
-}
+void fn_8025B0C0(s32 arg0);
 #pragma pop
 #pragma pop
 
@@ -9522,27 +9466,7 @@ void fn_8025B1C4(void);
 #pragma cplusplus off
 void fn_8025B1C4(void);
 #pragma cplusplus reset
-void fn_8025B1C4(void) {
-u16 *p=lbl_80472AC0;
-u16 *q;
-u16 v0,v1;
-s32 i,j;
-for(i=0;i<16;i++) *p++=0x240;
-for(i=0;i<2;i++) *p++=0x23B;
-for(i=0;i<12;i++) *p++=0x240;
-for(i=0;i<2;i++) *p++=0x22B;
-for(i=0;i<16;i++) *p++=0x240;
-for(i=0x210;i>=0x160;i-=16) { v0=i|0x440D; v1=i|0x40C; for(j=0;j<1;j++) p[j]=v0; p++; for(j=0;j<1;j++) p[j]=v1; p++; }
-for(i=0x150;i>=0x100;i-=16) { v0=i|0x440C; v1=i|0x40B; for(j=0;j<2;j++) p[j]=v0; p+=2; for(j=0;j<2;j++) p[j]=v1; p+=2; }
-for(i=0xF0;i>=0xA0;i-=16) { v0=i|0x440A; v1=i|0x409; for(j=0;j<8;j++) p[j]=v0; p+=8; for(j=0;j<8;j++) p[j]=v1; p+=8; }
-for(i=0x90;i>=0x80;i-=16) { v0=i|0x4409; v1=i|0x408; for(j=0;j<16;j++) p[j]=v0; p+=16; for(j=0;j<16;j++) p[j]=v1; p+=16; }
-q=lbl_80472CC0;
-for(i=0;i<4;i++) *q++=0x240;
-for(i=0x70;i>=0x60;i-=16) { v0=i|0x4407; v1=i|0x406; for(j=0;j<1;j++) q[j]=v0; q++; for(j=0;j<1;j++) q[j]=v1; q++; }
-for(i=0x50;i>=0x40;i-=16) { v0=i|0x4406; v1=i|0x405; for(j=0;j<2;j++) q[j]=v0; q+=2; for(j=0;j<2;j++) q[j]=v1; q+=2; }
-for(i=0x30;i>=0x20;i-=16) { v0=i|0x4405; v1=i|0x404; for(j=0;j<4;j++) q[j]=v0; q+=4; for(j=0;j<4;j++) q[j]=v1; q+=4; }
-for(i=0x10;i>=0x10;i-=16) { v0=i|0x4403; v1=i|0x402; for(j=0;j<16;j++) q[j]=v0; q+=16; for(j=0;j<16;j++) q[j]=v1; q+=16; }
-}
+void fn_8025B1C4(void);
 
 #pragma global_optimizer on
 #pragma use_lmw_stmw on
@@ -9555,71 +9479,7 @@ void fn_8025B6D8(void);
 #pragma cplusplus off
 void fn_8025B6D8(void);
 #pragma cplusplus reset
-void fn_8025B6D8(void) {
-extern s16 lbl_80472D40[128],lbl_80472E40[32];
-s32 v,i;
-struct { s16 v; } j, k;
-s16 *q;
-s16 *p=lbl_80472D40;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x23B;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x22B;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-for(v=0x210;v>=0x160;v-=16) *p++=v|11;
-*p++=0x15a; *p++=-22181;
-*p++=0x14a; *p++=-22197;
-*p++=0x13a; *p++=-22213;
-*p++=0x12a; *p++=-22229;
-*p++=0x11a; *p++=-22245;
-*p++=0x10a; *p++=-22261;
-for(i=0,v=0xF0;i<6;i++,v-=16) {
-p[0]=v|8; p[1]=v|0xA00B;
-p[2]=v|0x880A; p[3]=v|0x880A;
-p[4]=v|0xA809; p[5]=v|0xA809; p[6]=v|0xA809; p[7]=v|0xA809;
-p+=8;
-}
-k.v=0x10;
-for(i=0,j.v=0x90;i<2;i++,j.v-=16) {
-p[0]=j.v|7; p[1]=j.v|7;
-p[2]=j.v|0xA00A; p[3]=j.v|0xA00A;
-p[4]=j.v|0x8809; p[5]=j.v|0x8809; p[6]=j.v|0x8809; p[7]=j.v|0x8809;
-p[8]=j.v|0xA808; p[9]=j.v|0xA808; p[10]=j.v|0xA808; p[11]=j.v|0xA808; p[12]=j.v|0xA808; p[13]=j.v|0xA808; p[14]=j.v|0xA808; p[15]=j.v|0xA808;
-p+=16;
-}
-q=lbl_80472E40;
-*q++=0x240; *q++=0x240;
-*q++=0x75;*q++=0x65;
-*q++=0x54;*q++=-22443;
-*q++=0x44;*q++=-22459;
-*q++=0x33;*q++=0x8835;*q++=-22476; *q++=-22476;
-*q++=0x23;*q++=0x8825;*q++=-22492; *q++=-22492;
-for(i=0;i<1;i++,k.v-=16) {
-*q++=k.v|1; *q++=k.v|1;
-*q++=k.v|0xA004; *q++=k.v|0xA004;
-*q++=k.v|0x8803; *q++=k.v|0x8803; *q++=k.v|0x8803; *q++=k.v|0x8803;
-*q++=k.v|0xA802; *q++=k.v|0xA802; *q++=k.v|0xA802; *q++=k.v|0xA802; *q++=k.v|0xA802; *q++=k.v|0xA802; *q++=k.v|0xA802; *q++=k.v|0xA802;
-}
-}
+void fn_8025B6D8(void);
 #pragma use_lmw_stmw reset
 #pragma global_optimizer reset
 #pragma use_lmw_stmw on
@@ -9633,76 +9493,7 @@ void fn_8025BA74(void);
 #pragma cplusplus off
 void fn_8025BA74(void);
 #pragma cplusplus reset
-void fn_8025BA74(void) {
-s32 v,i;
-s32 k;
-s32 a,b,c,d,e,f,g;
-s16 *q;
-s16 *p=(s16*)lbl_80472E80;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x23B;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x22B;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-for(k=0x210;k>=0x160;k-=16) *p++=k|11;
-*p++=0x15a; *p++=0x15a;
-*p++=0x14a; *p++=0x14a;
-*p++=0x13a; *p++=0x13a;
-*p++=0x12a; *p++=0x12a;
-*p++=0x11a; *p++=0x11a;
-*p++=0x10a; *p++=0x10a;
-for(i=0,v=0xF0;i<6;i++,v-=16) {
-a=v|8; b=v|0x900B; c=v|0x980B; d=v|0xB00A; e=v|0xB80A;
-p[0]=a; p[1]=a;
-p[2]=b; p[3]=c;
-p[4]=d; p[5]=d; p[6]=e; p[7]=e;
-p+=8;
-}
-for(v=0x90;v>=0x80;v-=16) {
-f=v|7; b=v|0xA00B; c=v|0xA80B; a=v|0x900A; d=v|0x980A; e=v|0xB009; g=v|0xB809;
-p[0]=f; p[1]=f;
-p[2]=b; p[3]=c;
-p[4]=a; p[5]=a; p[6]=d; p[7]=d;
-p[8]=e; p[9]=e; p[10]=e; p[11]=e;
-p[12]=g; p[13]=g; p[14]=g; p[15]=g;
-p+=16;
-}
-q=(s16*)lbl_80472F80;
-*q++=0x240; *q++=0x240;
-*q++=0x75;*q++=0x65;
-*q++=0x54;*q++=0x54;
-*q++=0x44;*q++=0x44;
-*q++=0x33;*q++=0x33;*q++=0xB035; *q++=0xB835;
-*q++=0x23;*q++=0x23;*q++=0xB025; *q++=0xB825;
-for(k=0x10;k>0;k-=16) {
-a=k|1; b=k|0xA005; c=k|0xA805; d=k|0x9004; e=k|0x9804; f=k|0xB003; g=k|0xB803;
-q[0]=a; q[1]=a;
-q[2]=b; q[3]=c;
-q[4]=d; q[5]=d; q[6]=e; q[7]=e;
-q[8]=f; q[9]=f; q[10]=f; q[11]=f;
-q[12]=g; q[13]=g; q[14]=g; q[15]=g;
-q+=16;
-}
-}
+void fn_8025BA74(void);
 #pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
@@ -9719,25 +9510,7 @@ void fn_8025BE20(void);
 #pragma cplusplus off
 void fn_8025BE20(void);
 #pragma cplusplus reset
-void fn_8025BE20(void) {
-    extern u16 lbl_804729F8[32];
-    u16 *p = lbl_804729F8;
-    int i;
-
-    *p++ = 0x1106;
-    *p++ = 0x1205;
-    *p++ = 0x1A05;
-    *p++ = 0x105;
-    for (i = 0; i < 4; i++) {
-        *p++ = 0x803;
-    }
-    for (i = 0; i < 8; i++) {
-        *p++ = 0x202;
-    }
-    for (i = 0; i < 16; i++) {
-        *p++ = 0xA01;
-    }
-}
+void fn_8025BE20(void);
 
 #pragma cplusplus off
 void fn_8025BEC4(void);
@@ -9748,23 +9521,7 @@ void fn_8025BEC4(void);
 #pragma cplusplus off
 void fn_8025BEC4(void);
 #pragma cplusplus reset
-void fn_8025BEC4(void) {
- extern u16 lbl_80472A40[];
- u16 *p = lbl_80472A40;
- int i;
- *p++ = 0x1f00;
- *p++ = 0x1106;
- *p++ = 0x1606;
- *p++ = 0x1a06;
- for (i=0;i<2;i++) *p++ = 0x1e05;
- for (i=0;i<2;i++) *p++ = 0x105;
- for (i=0;i<4;i++) *p++ = 0x804;
- for (i=0;i<4;i++) *p++ = 0xa04;
- for (i=0;i<8;i++) *p++ = 0x403;
- for (i=0;i<8;i++) *p++ = 0x603;
- for (i=0;i<16;i++) *p++ = 0xc02;
- for (i=0;i<16;i++) *p++ = 0xe02;
-}
+void fn_8025BEC4(void);
 
 extern s16 lbl_804728A8[128];
 extern s16 lbl_804729B0[32];
@@ -9794,161 +9551,7 @@ void fn_8025C00C(void);
 #pragma cplusplus off
 void fn_8025C00C(void);
 #pragma cplusplus reset
-void fn_8025C00C(void)
-{
-  struct {s16 *first; s16 *second;} tables;
-  s16 v0;
-  s16 v1;
-  s32 i;
-  s32 j;
-  s32 m;
-  tables.first=lbl_804728A8;
-  for (i = 0; i < 24; i++)
-  {
-    *(tables.first++) = 0x7F;
-  }
-
-  for (i = 16; i >= 11; i--)
-  {
-    v0 = ((u8) i) | 0xB00;
-    v1 = ((u8) (-i)) | 0xB00;
-    for (j = 0; j < 1; j++)
-    {
-      tables.first[j] = v0;
-    }
-
-    tables.first++;
-    for (j = 0; j < 1; j++)
-    {
-      tables.first[j] = v1;
-    }
-
-    tables.first++;
-  }
-
-  for (i = 10; i >= 8; i--)
-  {
-    v0 = ((u8) i) | 0xA00;
-    v1 = ((u8) (-i)) | 0xA00;
-    for (j = 0; j < 2; j++)
-    {
-      tables.first[j] = v0;
-    }
-
-    tables.first += 2;
-    for (j = 0; j < 2; j++)
-    {
-      tables.first[j] = v1;
-    }
-
-    tables.first += 2;
-  }
-
-  for (i = 7; i >= 5; i--)
-  {
-    v0 = ((u8) i) | 0x800;
-    v1 = ((u8) (-i)) | 0x800;
-    for (j = 0; j < 8; j++)
-    {
-      tables.first[j] = v0;
-    }
-
-    tables.first += 8;
-    for (j = 0; j < 8; j++)
-    {
-      tables.first[j] = v1;
-    }
-
-    tables.first += 8;
-  }
-
-  m = i;
-  tables.second = lbl_804729B0;
-  for (i = 0; i < 2; i++)
-  {
-    *(tables.second++) = 0x7F;
-  }
-
-  v0 = ((u8) m) | 0x700;
-  v1 = ((u8) (-m)) | 0x700;
-  for (j = 0; j < 16; j++)
-  {
-    tables.first[j] = v0;
-  }
-
-  tables.first += 16;
-  for (j = 0; j < 16; j++)
-  {
-    tables.first[j] = v1;
-  }
-
-  tables.first += 16;
-  for (i = 3; i >= 3; i--)
-  {
-    v0 = ((u8) i) | 0x500;
-    v1 = ((u8) (-i)) | 0x500;
-    for (j = 0; j < 1; j++)
-    {
-      tables.second[j] = v0;
-    }
-
-    tables.second++;
-    for (j = 0; j < 1; j++)
-    {
-      tables.second[j] = v1;
-    }
-
-    tables.second++;
-  }
-
-  for (i = 2; i >= 2; i--)
-  {
-    v0 = ((u8) i) | 0x400;
-    v1 = ((u8) (-i)) | 0x400;
-    for (j = 0; j < 2; j++)
-    {
-      tables.second[j] = v0;
-    }
-
-    tables.second += 2;
-    for (j = 0; j < 2; j++)
-    {
-      tables.second[j] = v1;
-    }
-
-    tables.second += 2;
-  }
-
-  for (i = 1; i >= 1; i--)
-  {
-    v0 = ((u8) i) | 0x300;
-    v1 = ((u8)(-i)) | 0x300;
-    for (j = 0; j < 4; j++)
-    {
-      tables.second[j] = v0;
-    }
-
-    tables.second += 4;
-    for (j = 0; j < 4; j++)
-    {
-      tables.second[j] = v1;
-    }
-
-    tables.second += 4;
-  }
-
-  for (i = 0; i >= 0; i--)
-  {
-    v0 = ((u8) i) | 0x100;
-    for (j = 0; j < 16; j++)
-    {
-      tables.second[j] = v0;
-    }
-
-    tables.second += 16;
-  }
-
-}
+void fn_8025C00C(void);
 
 #pragma use_lmw_stmw on
 #pragma cplusplus off
@@ -9960,74 +9563,7 @@ s32 fn_8025C3FC(void *arg0);
 #pragma cplusplus off
 s32 fn_8025C3FC(void *arg0);
 #pragma cplusplus reset
-s32 fn_8025C3FC(void *arg0) {
- s16 *p=arg0;
- p[0]=0;
- p[1]=0;
- p[2]=-6391;
- p[3]=-9463;
- p[4]=-1271;
- p[5]=-2295;
- p[6]=-4343;
- p[7]=-8439;
- p[8]=-17912;
- p[9]=-17912;
- p[10]=-18936;
- p[11]=-18936;
- p[12]=-20984;
- p[13]=-20984;
- p[14]=-25080;
- p[15]=-25080;
- p[16]=30984;
- p[17]=30984;
- p[18]=29960;
- p[19]=29960;
- p[20]=27912;
- p[21]=27912;
- p[22]=23816;
- p[23]=23816;
- p[24]=-23032;
- p[25]=-23032;
- p[26]=-26104;
- p[27]=-26104;
- p[28]=25864;
- p[29]=25864;
- p[30]=22792;
- p[31]=22792;
- p[32]=-5368;
- p[33]=-5368;
- p[34]=-10488;
- p[35]=-10488;
- p[36]=-3320;
- p[37]=-3320;
- p[38]=-12536;
- p[39]=-12536;
- p[40]=-22008;
- p[41]=-22008;
- p[42]=-27128;
- p[43]=-27128;
- p[44]=-19960;
- p[45]=-19960;
- p[46]=-29176;
- p[47]=-29176;
- p[48]=26888;
- p[49]=26888;
- p[50]=21768;
- p[51]=21768;
- p[52]=28936;
- p[53]=28936;
- p[54]=19720;
- p[55]=19720;
- p[56]=-7416;
- p[57]=-7416;
- p[58]=-11512;
- p[59]=-11512;
- p[60]=-13560;
- p[61]=-13560;
- p[62]=-14584;
- p[63]=-14584;
- return (s32)(p+64);
-}
+s32 fn_8025C3FC(void *arg0);
 
 #pragma use_lmw_stmw on
 #pragma cplusplus off
@@ -10039,39 +9575,7 @@ s32 fn_8025C5A4(s16 *p);
 #pragma cplusplus off
 s32 fn_8025C5A4(s16 *p);
 #pragma cplusplus reset
-s32 fn_8025C5A4(s16 *p) {
-s32 i;
-for(i=0;i<4;i++) *p++=-24057;
-for(i=0;i<4;i++) *p++=-28153;
-for(i=0;i<4;i++) *p++=-30201;
-for(i=0;i<4;i++) *p++=-31225;
-for(i=0;i<4;i++) *p++=0x6107;
-for(i=0;i<4;i++) *p++=0x5107;
-for(i=0;i<4;i++) *p++=0x4907;
-for(i=0;i<4;i++) *p++=0x4507;
-for(i=0;i<8;i++) *p++=-250;
-for(i=0;i<8;i++) *p++=-15610;
-for(i=0;i<8;i++) *p++=0x2406;
-for(i=0;i<8;i++) *p++=0x1806;
-for(i=0;i<16;i++) *p++=-16891;
-for(i=0;i<16;i++) *p++=-32251;
-for(i=0;i<16;i++) *p++=0x7d05;
-for(i=0;i<16;i++) *p++=0x4105;
-for(i=0;i<16;i++) *p++=0x3805;
-for(i=0;i<16;i++) *p++=0x3405;
-for(i=0;i<16;i++) *p++=0x2c05;
-for(i=0;i<16;i++) *p++=0x1c05;
-for(i=0;i<16;i++) *p++=0x2805;
-for(i=0;i<16;i++) *p++=0x1405;
-for(i=0;i<16;i++) *p++=0x3005;
-for(i=0;i<16;i++) *p++=0xc05;
-for(i=0;i<32;i++) *p++=0x2004;
-for(i=0;i<32;i++) *p++=0x1004;
-for(i=0;i<32;i++) *p++=0x804;
-for(i=0;i<32;i++) *p++=0x404;
-for(i=0;i<64;i++) *p++=0x3c03;
-return (s32)p;
-}
+s32 fn_8025C5A4(s16 *p);
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus off
@@ -10083,19 +9587,7 @@ void fn_8025CCC8(void);
 #pragma cplusplus off
 void fn_8025CCC8(void);
 #pragma cplusplus reset
-void fn_8025CCC8(void) {
- s32 i;
- s8 *p=lbl_80472798;
- for(i=0;i<32;i++) *p++=0x12;
- for(i=32;i<64;i++) *p++=0x22;
- for(i=64;i<80;i++) *p++=3;
- for(i=80;i<96;i++) *p++=0x33;
- for(i=96;i<112;i++) *p++=0x43;
- for(i=112;i<120;i++) *p++=0x54;
- for(i=120;i<124;i++) *p++=0x65;
- for(i=124;i<126;i++) *p++=0x76;
- for(i=126;i<128;i++) *p++=-0x79;
-}
+void fn_8025CCC8(void);
 
 #pragma cplusplus off
 void fn_8025CEF4(void);
@@ -10106,19 +9598,7 @@ void fn_8025CEF4(void);
 #pragma cplusplus off
 void fn_8025CEF4(void);
 #pragma cplusplus reset
-void fn_8025CEF4(void) {
-s32 i;
-s8 *p=lbl_80472820;
-for(i=0;i<32;i++) p[i]=2;
-for(i=32;i<64;i++) p[i]=0x12;
-for(i=64;i<96;i++) p[i]=0x22;
-for(i=96;i<112;i++) p[i]=0x33;
-for(i=112;i<120;i++) p[i]=0x44;
-for(i=120;i<124;i++) p[i]=0x55;
-for(i=124;i<126;i++) p[i]=0x66;
-p[126]=0x77;
-p[127]=-120;
-}
+void fn_8025CEF4(void);
 
 #pragma cplusplus off
 void fn_8025D120(void);
@@ -10129,24 +9609,7 @@ void fn_8025D120(void);
 #pragma cplusplus off
 void fn_8025D120(void);
 #pragma cplusplus reset
-void fn_8025D120(void) {
-    extern s8 lbl_80472FC0[];
-    s32 i;
-    s8 *p = lbl_80472FC0;
-
-    for (i = 0; i < 0x100; i++) *p++ = 0x12;
-    for (i = 0x100; i < 0x200; i++) *p++ = 0x22;
-    for (i = 0x200; i < 0x280; i++) *p++ = 3;
-    for (i = 0x280; i < 0x300; i++) *p++ = 0x33;
-    for (i = 0x300; i < 0x380; i++) *p++ = 0x43;
-    for (i = 0x380; i < 0x3C0; i++) *p++ = 0x54;
-    for (i = 0x3C0; i < 0x3E0; i++) *p++ = 0x65;
-    for (i = 0x3E0; i < 0x3F0; i++) *p++ = 0x76;
-    for (i = 0x3F0; i < 0x3F8; i++) *p++ = -0x79;
-    for (i = 0x3F8; i < 0x3FC; i++) *p++ = -0x68;
-    for (i = 0x3FC; i < 0x3FE; i++) *p++ = -0x57;
-    for (i = 0x3FE; i < 0x400; i++) *p++ = -0x47;
-}
+void fn_8025D120(void);
 
 #pragma cplusplus off
 void fn_8025D5BC(void);
@@ -10157,24 +9620,7 @@ void fn_8025D5BC(void);
 #pragma cplusplus off
 void fn_8025D5BC(void);
 #pragma cplusplus reset
-void fn_8025D5BC(void) {
-    extern s8 lbl_804733C0[];
-    s32 i;
-    s8 *p = lbl_804733C0;
-
-    for (i = 0; i < 0x100; i++) *p++ = 2;
-    for (i = 0x100; i < 0x200; i++) *p++ = 0x12;
-    for (i = 0x200; i < 0x300; i++) *p++ = 0x22;
-    for (i = 0x300; i < 0x380; i++) *p++ = 0x33;
-    for (i = 0x380; i < 0x3C0; i++) *p++ = 0x44;
-    for (i = 0x3C0; i < 0x3E0; i++) *p++ = 0x55;
-    for (i = 0x3E0; i < 0x3F0; i++) *p++ = 0x66;
-    for (i = 0x3F0; i < 0x3F8; i++) *p++ = 0x77;
-    for (i = 0x3F8; i < 0x3FC; i++) *p++ = -0x78;
-    for (i = 0x3FC; i < 0x3FE; i++) *p++ = -0x67;
-    *p++ = -0x56;
-    *p++ = -0x46;
-}
+void fn_8025D5BC(void);
 
 #pragma use_lmw_stmw on
 #pragma global_optimizer on
@@ -10187,35 +9633,7 @@ void fn_8025D9C8(void);
 #pragma cplusplus off
 void fn_8025D9C8(void);
 #pragma cplusplus reset
-void fn_8025D9C8(void) {
-    extern s32 lbl_804737C0[128];
-    s32 *p=lbl_804737C0;
-    s32 i;
-    for(i=0;i<=3;i++)*p++=0;
-    for(i=4;i<=7;i++)*p++=0x64040;
-    for(i=8;i<=9;i++)*p++=0x80202;
-    for(i=10;i<=11;i++)*p++=0x80109;
-    for(i=12;i<=13;i++)*p++=0x80400;
-    for(i=14;i<=15;i++)*p++=0x80108;
-    for(i=16;i<=19;i++)*p++=0x70107;
-    for(i=20;i<=23;i++)*p++=0x70106;
-    for(i=24;i<=27;i++)*p++=0x70201;
-    for(i=28;i<=31;i++)*p++=0x70105;
-    *p++ = 0x9010D;
-    *p++ = 0x90600;
-    *p++ = 0x9010C;
-    *p++ = 0x9010B;
-    *p++ = 0x90203;
-    *p++ = 0x90301;
-    *p++ = 0x90500;
-    *p++ = 0x9010A;
-    for(i=40;i<=47;i++)*p++=0x60300;
-    for(i=48;i<=55;i++)*p++=0x60104;
-    for(i=56;i<=63;i++)*p++=0x60103;
-    for(i=64;i<=79;i++)*p++=0x50200;
-    for(i=80;i<=95;i++)*p++=0x50102;
-    for(i=96;i<=127;i++)*p++=0x40101;
-}
+void fn_8025D9C8(void);
 #pragma use_lmw_stmw reset
 #pragma global_optimizer reset
 

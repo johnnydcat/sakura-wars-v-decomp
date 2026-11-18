@@ -704,7 +704,11 @@ CRI/text_80255570.c:
 	.bss        start:0x80471DA8 end:0x80471E10
 
 CRI/text_802559F8.c:
-	.text       start:0x802559F8 end:0x8025DC58
+	.text       start:0x802559F8 end:0x8025B0C0
+
+CRI/text_8025B0C0.c:
+	.text       start:0x8025B0C0 end:0x8025DC58
+	.bss        start:0x80472390 end:0x804739C0
 
 CRI/text_8025DC58.c:
 	.text       start:0x8025DC58 end:0x8026B7B4
