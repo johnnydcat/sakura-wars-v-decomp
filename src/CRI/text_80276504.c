@@ -6464,7 +6464,7 @@ void fn_80276F54(u8 *arg0, u8 *arg1, s32 arg2) {
 void fn_802775AC(void *arg0, void *arg1, s64 time, s32 flag);
 #pragma cplusplus reset
 void fn_802775AC(void *arg0, void *arg1, s64 time, s32 flag) {
- void fn_802776D0(s64,s32,s32,s32,void *);
+ void fn_802776D0();
  void fn_802778A8(void *,void *);
  void *sub=(u8*)arg0+0xD98;
  s32 a=M2C_FIELD(arg1,s32*,0x10);
@@ -6508,6 +6508,7 @@ static inline s32 TableEntryD776D0(const s32 *t, s32 i) { return t[i]; }
 #pragma cplusplus off
 void fn_802776D0(s64 time,s32 index,s32 drop,s32 offset,void *out);
 #pragma cplusplus reset
+#pragma scheduling 750
 #pragma scheduling 750
 void fn_802776D0(s64 time,s32 index,s32 drop,s32 offset,void *out) {
 s64 fn_80286634(s64,s64,s64);
@@ -6709,75 +6710,121 @@ static inline void SetPlanes_80277C5C(void *out, s32 *cur, s32 w, s32 h) {
 s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset
 #pragma scheduling 7400
-s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
-    typedef struct {
-        u8 p0[0x40]; s32 mode; u8 p1[0x2068 - 0x44]; void *out;
-        u8 p2[0x2788 - 0x206C]; s32 w; s32 h; s32 base; u8 p3[0x279C - 0x2794];
-        s32 count; s32 buf; s32 cur[2]; s32 bufs[16]; s32 nbuf; u8 p4[8]; u8 ctx[1];
-    } Dec;
-    s32 fn_80272BE8(s32, s32);
-    void fn_80279650(u8 *, s32 *, s32);
-    s32 *dim = arg1;
-    s32 sizeA;
-    s32 W, H;
-    s32 rawW=dim[0], rawH=dim[1];
-    struct DimValue {s32 v;} width,height;
-    u8 *buf; s32 used, m, i, n, total, count;
+s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3)
+{
+  typedef struct 
+  {
+    u8 p0[0x40];
+    s32 mode;
+    u8 p1[0x2068 - 0x44];
     void *out;
-    u8 *ctx;
-    Dec *self;
+    u8 p2[0x2788 - 0x206C];
+    s32 w;
+    s32 h;
+    s32 base;
+    u8 p3[0x279C - 0x2794];
+    s32 count;
+    s32 buf;
+    s32 cur[2];
+    s32 bufs[16];
+    s32 nbuf;
+    u8 p4[8];
+    u8 ctx[1];
+  } Dec;
+  s32 fn_80272BE8(s32, s32);
+  void fn_80279650(u8 *, s32 *, s32);
+  s32 *dim;
+  s32 sizeA;
+  s32 W;
+  s32 H;
+  s32 oldW;
+  s32 oldH;
+  s32 rawW = dim[0];
+  s32 rawH = dim[1];
+  struct DimValue
+  {
+    s32 v;
+  } width;
+  struct DimValue height;
+  u8 *buf;
+  s32 used;
+  s32 m;
+  s32 i;
+  s32 n;
+  s32 total;
+  s32 count;
+  void *out;
+  u8 *ctx;
+  Dec *self;
+  self = arg0;
+  ctx = ((u8 *) arg0) + 0x27f8;
+  oldW = ((self->w + 15) / 16) * 16;
+  oldH = ((self->h + 15) / 16) * 16;
+  sizeA = ((oldH * (((oldW + 31) / 32) * 32)) + (((oldH / 2) * ((((oldW / 2) + 31) / 32) * 32)) * 2)) + 32;
+  W = ((rawW + 15) / 16) * 16;
+  H = ((rawH + 15) / 16) * 16;
+  arg2 = FrameSizeRaw_80277C5C(rawW, rawH);
+  count = self->count;
+  out = self->out;
+  width = *((struct DimValue *) (&W));
+  height = *((struct DimValue *) (&H));
+  if ((arg2 * 2) > (sizeA * 2))
+  {
+    return fn_80272BE8((s32) self, 0xFF000F17);
+  }
+  buf = (u8 *) self->buf;
+  if (buf == 0)
+  {
+    n = count;
+  }
+  else
+  {
+    total = count * sizeA;
+    for (n = 1, used = arg2; n <= 16; n++, used += arg2)
+    {
+      if (used > total)
+      {
+        n--;
+        break;
+      }
+    }
 
-    self = arg0;
-    ctx = (u8 *)arg0 + 0x27f8;
-    sizeA = FrameSizeRaw_80277C5C(self->w, self->h);
-    W = (rawW + 15) / 16 * 16;
-    H = (rawH + 15) / 16 * 16;
-    arg2=FrameSizeRaw_80277C5C(rawW,rawH);
-    count = self->count;
-    out = self->out;
-    width=*(struct DimValue*)&W; height=*(struct DimValue*)&H;
-    if (arg2 * 2 > sizeA * 2) {
-        return fn_80272BE8((s32)self, 0xFF000F17);
+    if (n < count)
+    {
+      return fn_80272BE8((s32) self, 0xFF000F17);
     }
-    buf = (u8 *)self->buf;
-    if (buf == 0) {
-        n = count;
-    } else {
-        total = count * sizeA;
-        for (n = 1, used=arg2; n <= 16; n++, used+=arg2) {
-            if (used > total) {
-                n--;
-                break;
-            }
-        }
-        if (n < count) {
-            return fn_80272BE8((s32)self, 0xFF000F17);
-        }
-        self->cur[0] = self->base;
-        self->cur[1] = self->base + arg2;
-        for (i = 0; i < n; i++) {
-            self->bufs[i] = (s32)(buf + i * arg2);
-        }
+    self->cur[0] = self->base;
+    self->cur[1] = self->base + arg2;
+    for (i = 0; i < n; i++)
+    {
+      self->bufs[i] = (s32) (buf + (i * arg2));
     }
 
-    SetPlanes_80277C5C(out, self->cur, width.v, height.v);
-    if (self->mode == 3) {
-        m = 14;
-        if (n < 14) {
-            m = n;
-        }
-        self->nbuf = m + 2;
-        fn_80279650(ctx, self->cur, 2);
-        fn_80279650(ctx + 0x220, self->bufs, m);
-    } else {
-        m = 16;
-        if (n < 16) {
-            m = n;
-        }
-        self->nbuf = m;
-        fn_80279650(ctx, self->bufs, m);
+  }
+  SetPlanes_80277C5C(out, self->cur, width.v, height.v);
+  if (self->mode == 3)
+  {
+    m = 14;
+    if (n < 14)
+    {
+      m = n;
     }
-    return 0;
+    self->nbuf = m + 2;
+    fn_80279650(ctx, self->cur, 2);
+    fn_80279650(ctx + 0x220, self->bufs, m);
+  }
+  else
+  {
+    m = 16;
+    dim = arg1;
+    if (n < 16)
+    {
+      m = n;
+    }
+    self->nbuf = m;
+    fn_80279650(ctx, self->bufs, m);
+  }
+  return 0;
 }
 #pragma pop
 
@@ -7947,7 +7994,8 @@ s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
     t[2] = stride;
     t[3] = base;
     addr = base + stride;
-    for (i = 0; i < (count - 1 < 16 ? count - 1 : 16); i++) {
+    count--;
+    for (i = 0; i < (count < 16 ? count : 16); i++) {
         t[5] = addr;
         addr += stride;
         t[6] = 0;
@@ -10358,6 +10406,8 @@ void fn_8027E224(void *arg0);
 #pragma cplusplus reset
 #pragma cplusplus off
 #pragma cplusplus reset
+#pragma push
+#pragma global_optimizer off
 void fn_8027E224(void *arg0) {
     s32 fn_80270BDC(s32);
     void fn_8027E31C(void *);
@@ -10387,7 +10437,7 @@ void fn_8027E224(void *arg0) {
                 temp_r4 = (s32) self + 0x1FD8;
                 temp_r3 = M2C_FIELD((s32) self + temp_r3 * 0x74, s32 *, 0x1408);
                 temp_r3 = M2C_FIELD(temp_r4 + temp_r3 * 0x44, s32 *, 0x20);
-                if ((temp_r3 >= 0 ? temp_r3 : -1) != -1) {
+                if (-1 != (temp_r3 >= 0 ? temp_r3 : -1)) {
                     M2C_FIELD(temp_r30, s32 *, 0xDAC) = var_r6 + temp_r3;
                     var_r5 = 1;
                 }
@@ -10406,6 +10456,7 @@ void fn_8027E224(void *arg0) {
         }
     }
 }
+#pragma pop
 #pragma pop
 #pragma cplusplus off
 void fn_8027E31C(void *arg0);
@@ -10623,18 +10674,13 @@ s32 fn_8027F3E8(void *, s32 *, s32 *);
 s32 fn_8027F458(void *, s32 *, s32 *);
 s32 fn_8027F494(void *, s32 *, s32 *);
 s32 fn_8027F518(void *, s32 *, s32 *);
-    void *e = (void *)fn_8027F518;
-    void *d = (void *)fn_8027F494;
-    void *c = (void *)fn_8027F458;
-    void *b = (void *)fn_8027F3E8;
-    void *a = (void *)fn_8027F380;
 
-    M2C_FIELD(arg0, void **, 0xD98) = a;
-    M2C_FIELD(arg0, void **, 0xD9C) = b;
+    M2C_FIELD(arg0, void * *, 0xD98) = (void *) &fn_8027F380;
+    M2C_FIELD(arg0, void * *, 0xD9C) = (void *) &fn_8027F3E8;
     M2C_FIELD(arg0, s32 *, 0xDA0) = 0;
-    M2C_FIELD(arg0, void **, 0xDA4) = c;
-    M2C_FIELD(arg0, void **, 0xDA8) = d;
-    M2C_FIELD(arg0, void **, 0xDAC) = e;
+    M2C_FIELD(arg0, void * *, 0xDA4) = (void *) &fn_8027F458;
+    M2C_FIELD(arg0, void * *, 0xDA8) = (void *) &fn_8027F494;
+    M2C_FIELD(arg0, void * *, 0xDAC) = (void *) &fn_8027F518;
     M2C_FIELD(arg1, s32 *, 0x18) = 0;
     M2C_FIELD(arg1, s32 *, 0x1C) = 0;
     M2C_FIELD(arg1, s32 *, 0x20) = 0;
