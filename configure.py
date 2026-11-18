@@ -671,6 +671,8 @@ config.libs = [
             Object(NonMatching, "RVL_SDK/text_802BCA50.c"),
             Object(NonMatching, "RVL_SDK/vi/vi3in1.c", cflags=cflags_rvl),
             Object(NonMatching, "RVL_SDK/text_802BE5A0.c"),
+            Object(NonMatching, "RVL_SDK/text_802BFA30.c"),
+            Object(NonMatching, "RVL_SDK/text_802C7420.c"),
             Object(NonMatching, "RVL_SDK/wpad/WPADEncrypt.c", cflags=cflags_rvl),
             Object(NonMatching, "RVL_SDK/text_802CC7B0.c"),
             Object(NonMatching, "RVL_SDK/wud/WUD.c", cflags=cflags_rvl),

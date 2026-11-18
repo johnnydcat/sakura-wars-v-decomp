@@ -1,6 +1,8 @@
 /* Functions from 0x80299FCC to 0x802A1080, found by decomp-toolkit. */
 #include "common.h"
 M2C_UNK fn_802B1960(s32, s32); /* C linkage for the C++ code below too */
+M2C_UNK Stop__Q44nw4r3snd6detail5VoiceFv(s32); /* C linkage: the game calls these symbols by these names */
+M2C_UNK Free__Q44nw4r3snd6detail5VoiceFv(s32);
 
 typedef const void *Arg8029D000;
 static inline void ClearWords8029F3C0(s32 *p) {
