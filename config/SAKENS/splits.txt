@@ -133,12 +133,14 @@ auto/text_80080BA4.c:
 	.data       start:0x803E8D78 end:0x803E8F20
 
 auto/text_80080D2C.c:
-	.text       start:0x80080D2C end:0x80081BB4
+	.text       start:0x80080D2C end:0x80081320
 	.sdata2     start:0x80571948 end:0x80571950
 
-auto/text_80081BB4.c:
-	.text       start:0x80081BB4 end:0x80081C60
+auto/text_80081320.c:
+	.text       start:0x80081320 end:0x80081C60
 	.ctors      start:0x803B30C0 end:0x803B30C4
+	.data       start:0x803E8F60 end:0x803E9048
+	.sdata2     start:0x80571950 end:0x80571970
 
 auto/text_80081C60.c:
 	.text       start:0x80081C60 end:0x800822A4
