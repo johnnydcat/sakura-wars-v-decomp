@@ -3326,6 +3326,7 @@ void fn_80322680(s32 arg0,s32 arg1) {
     extern s32 lbl_804238F8[],lbl_80423944[];
     extern u8 lbl_804E73D0[];
     extern M2C_UNK lbl_804E7368[24];
+    s32 mode;
     u16 c;
     u8 *walk;
     const f32 *pool=lbl_803D80A8;
@@ -3336,7 +3337,6 @@ void fn_80322680(s32 arg0,s32 arg1) {
     void *layout; void *obj,*pane,*type; void *typeId;
     s32 i;
     void *cur;
-    s32 mode;
 #define I(o) M2C_FIELD(arg0,s32*,o)
 #define P(o) M2C_FIELD(arg0,void**,o)
 #define PX(o) M2C_FIELD((u8*)arg0+index*4,void**,o)
@@ -3611,7 +3611,6 @@ p = M2C_FIELD(M2C_FIELD(arg0, void **, 584), void **, 0x10); M2C_FIELD(p, f32 *,
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_80322680(s32, s32);
 extern "C" void fn_80323D50(void *arg0, s32 arg1, u32 arg2, void *arg3) {
     s32 c;
     s32 d;
