@@ -555,12 +555,10 @@ auto/text_801FF218.c:
 	.sdata2     start:0x80574698 end:0x805746C8
 
 auto/text_801FF814.c:
-	.text       start:0x801FF814 end:0x802006B8
-	.sdata2     start:0x80574710 end:0x80574718
-
-auto/text_802006B8.c:
-	.text       start:0x802006B8 end:0x802007B8
+	.text       start:0x801FF814 end:0x802007B8
 	.ctors      start:0x803B3180 end:0x803B3184
+	.data       start:0x80409FA0 end:0x8040A110
+	.sdata2     start:0x805746D0 end:0x80574728
 
 auto/text_802007B8.c:
 	.text       start:0x802007B8 end:0x80200CD4
