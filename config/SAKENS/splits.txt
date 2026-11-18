@@ -273,7 +273,24 @@ auto/text_80098DB0.c:
 	.ctors      start:0x803B3108 end:0x803B310C
 
 auto/text_80098F00.c:
-	.text       start:0x80098F00 end:0x800A253C
+	.text       start:0x80098F00 end:0x8009AFF8
+	.sdata2     start:0x80571B50 end:0x80571B70
+
+auto/text_8009AFF8.c:
+	.text       start:0x8009AFF8 end:0x8009CC28
+	.sdata2     start:0x80571B70 end:0x80571B80
+
+auto/text_8009CC28.c:
+	.text       start:0x8009CC28 end:0x8009D0A4
+	.sdata2     start:0x80571B80 end:0x80571B88
+
+auto/text_8009D0A4.c:
+	.text       start:0x8009D0A4 end:0x8009ED18
+	.sdata2     start:0x80571B88 end:0x80571B90
+
+auto/text_8009ED18.c:
+	.text       start:0x8009ED18 end:0x800A253C
+	.sdata2     start:0x80571B90 end:0x80571BA8
 
 auto/text_800A253C.c:
 	.text       start:0x800A253C end:0x800A2FC0
