@@ -1,7 +1,7 @@
 /* Functions from 0x801ED068 to 0x801EDDF0, found by decomp-toolkit. */
 #include "common.h"
 static u8 debugChoicesSecond[0x58];
-static u8 lbl_8044B898[0x30] = {0};
+ u8 lbl_8044B898[0x30] = {0};
 static u8 debugChoicesThird[0x18];
 static u8 debugChoicesFourth[0x1B0];
 static u8 debugChoicesFifth[0x70];

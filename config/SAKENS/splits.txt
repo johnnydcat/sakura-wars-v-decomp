@@ -208,6 +208,7 @@ auto/text_8008F680.c:
 
 auto/text_8008F6C4.c:
 	.text       start:0x8008F6C4 end:0x80091F3C
+	.sdata2     start:0x80571A20 end:0x80571A28
 
 auto/text_80091F3C.c:
 	.text       start:0x80091F3C end:0x8009253C
