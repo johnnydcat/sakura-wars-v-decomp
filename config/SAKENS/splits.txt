@@ -1761,9 +1761,17 @@ auto/text_8038669C.c:
 	.ctors      start:0x803B31EC end:0x803B31F0
 
 auto/text_803866D0.c:
-	.text       start:0x803866D0 end:0x803AF6FC
-	.rodata     start:0x803DB588 end:0x803DB860
-	.data       start:0x80439B68 end:0x80439C88
+	.text       start:0x803866D0 end:0x80395B64
+	.data       start:0x80439B68 end:0x80439C08
+
+auto/text_80395B64.c:
+	.text       start:0x80395B64 end:0x8039B950
+	.rodata     start:0x803DB588 end:0x803DB7D0
+
+auto/text_8039B950.c:
+	.text       start:0x8039B950 end:0x803AF6FC
+	.rodata     start:0x803DB7D0 end:0x803DB860
+	.data       start:0x80439C08 end:0x80439C88
 
 auto/text_803AF6FC.c:
 	.text       start:0x803AF6FC end:0x803AF7D8
