@@ -1823,14 +1823,31 @@ HBM/text_80319690.c:
 	.bss        start:0x804E71B0 end:0x804E7348
 
 HBM/text_8031A2A0.c:
-	.text       start:0x8031A2A0 end:0x8031C150
+	.text       start:0x8031A2A0 end:0x8031ABC0
+	.data       start:0x80422B90 end:0x80422BC0
+	.bss        start:0x804E7348 end:0x804E7350
+
+HBM/text_8031ABC0.c:
+	.text       start:0x8031ABC0 end:0x8031B6F0 align:16
+
+HBM/text_8031B6F0.c:
+	.text       start:0x8031B6F0 end:0x8031C150
 
 HBM/text_8031C150.c:
-	.text       start:0x8031C150 end:0x80325100
+	.text       start:0x8031C150 end:0x80324050
 
-auto/text_80325100.c:
-	.text       start:0x80325100 end:0x80325114
+HBM/text_80324050.c:
+	.text       start:0x80324050 end:0x80324C00
+
+HBM/text_80324C00.c:
+	.text       start:0x80324C00 end:0x80324FA0
+	.data       start:0x80423CD0 end:0x80423D50
+
+HBM/text_80324FA0.c:
+	.text       start:0x80324FA0 end:0x80325114
 	.ctors      start:0x803B31D0 end:0x803B31D4
+	.data       start:0x80423D50 end:0x80423E38
+	.bss        start:0x804E7388 end:0x804E7390
 
 auto/text_80325114.c:
 	.text       start:0x80325120 end:0x8032A2D0 align:16
@@ -2192,8 +2209,31 @@ RVL_SDK/text_8035C780.c:
 	.sdata2     start:0x805755C8 end:0x805755E8
 
 Izumi/text_8035DB80.c:
-	.text       start:0x8035DB80 end:0x80365A94
+	.text       start:0x8035DB80 end:0x8035E494
+	.sdata2     start:0x805755E8 end:0x80575600
+
+Izumi/text_8035E494.c:
+	.text       start:0x8035E494 end:0x8035EFEC
 	.rodata     start:0x803D8788 end:0x803D87B8
+
+Izumi/text_8035EFEC.c:
+	.text       start:0x8035EFEC end:0x8035F2E4
+	.sdata2     start:0x80575620 end:0x80575628
+
+Izumi/text_8035F2E4.c:
+	.text       start:0x8035F2E4 end:0x8035FB58
+	.sdata2     start:0x80575628 end:0x80575630
+
+Izumi/text_8035FB58.c:
+	.text       start:0x8035FB58 end:0x80360E08
+	.sdata2     start:0x80575630 end:0x80575658
+
+Izumi/text_80360E08.c:
+	.text       start:0x80360E08 end:0x80361024
+	.sdata2     start:0x80575658 end:0x80575668
+
+Izumi/text_80361024.c:
+	.text       start:0x80361024 end:0x80365A94
 
 auto/text_80365A94.c:
 	.text       start:0x80365A94 end:0x80366F68
