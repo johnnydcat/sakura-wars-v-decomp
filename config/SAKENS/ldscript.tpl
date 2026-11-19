@@ -62,6 +62,15 @@ SECTIONS
     __dt__Q44nw4r3snd6detail9WsdPlayerFv = fn_802AFF90;
     OnUpdateVoiceSoundThread__Q54nw4r3snd6detail11SoundThread14PlayerCallbackFv = fn_8029D150;
     __cvt_dbl_ull = fn_80215FCC;
+    /* actor constructors defined as C++ constructors (include/Actor801A3E10.h); the reverse direction defines the
+       game's fn_ name as an alias of the compiled constructor */
+    __ct__13Actor801A3E10FlllPv = fn_801A3E10;
+    __vt__13Actor801A3494 = lbl_804063A8;
+    fn_801A3494 = __ct__13Actor801A3494FlllRC13Param801A3494;
+    __construct_array = fn_80215630;
+    __ct__16AxFxList80293760Fv = fn_80293970;
+    __dt__16AxFxList80293760Fv = fn_80293990;
+    fn_80293760 = __ct__17AxManager80293760Fv;
 }
 
 FORCEACTIVE

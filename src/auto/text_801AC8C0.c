@@ -4703,38 +4703,45 @@ static inline void SyncFromSrcAC8C0(void *arg0) {
 }
 
 #pragma push
-#pragma cplusplus off
-void * fn_801AC8C0(void *arg0, void *arg1, void *arg2, u32 arg3, void *arg4);
-#pragma cplusplus reset
-#pragma cplusplus off
-void * fn_801AC8C0(void *arg0, void *arg1, void *arg2, u32 arg3, void *arg4);
-#pragma cplusplus reset
-void *fn_801AC8C0(void *arg0, void *arg1, void *arg2, u32 arg3, void *arg4) {
-    extern u8 lbl_80406808[];
-    extern f32 lbl_80573600;
-    void fn_801CAC58(void *);
-    void fn_801CBE8C(void *);
-    void *src;
-    f32 fb;
-
-    fn_801A3E10(arg0, (s32)arg1, (s32)arg2, arg3, arg4);
-    fb = M2C_FIELD(arg4,f32*,0x54);
-    M2C_FIELD(arg0,void**,0x10)=lbl_80406808;
-    M2C_FIELD(arg0,void**,0x34)=lbl_80406808+0x38;
-    M2C_FIELD(arg0,s32*,0x4CC)=0;
-    M2C_FIELD(arg0,f32*,0x4D0)=0.0f;
-    M2C_FIELD(arg0,s32*,0x4D4)=0;
-    M2C_FIELD(arg0,s32*,0x4D8)=0;
-    M2C_FIELD(arg0,s32*,0x4DC)=0;
-    M2C_FIELD(arg0,s32*,0x4E0)=0;
-    M2C_FIELD(arg0,f32*,0x4E4)=fb;
-    SyncFromSrcAC8C0(arg0);
-    fn_801CAC58(arg0);
-    fn_801C8D28(arg0);
-    fn_801CBE8C(arg0);
-    return arg0;
+#pragma cplusplus on
+#include "Actor801A3E10.h"
+extern "C" void fn_801CAC58(void *);
+extern "C" void fn_801CBE8C(void *);
+struct Param801AC8C0 { u8 pad[0x54]; f32 unk54; };
+struct Actor801AC8C0 : Actor801A3E10 {
+    s32 unk4CC;
+    f32 unk4D0;
+    s32 unk4D4;
+    s32 unk4D8;
+    s32 unk4DC;
+    s32 unk4E0;
+    f32 unk4E4;
+    Actor801AC8C0(s32 arg1, s32 arg2, u32 arg3, const Param801AC8C0 *arg4);
+    virtual void v00();
+};
+/* fn_801AC8C0 (ldscript.tpl alias) */
+Actor801AC8C0::Actor801AC8C0(s32 arg1, s32 arg2, u32 arg3, const Param801AC8C0 *arg4)
+    : Actor801A3E10(arg1, arg2, arg3, (void *)arg4), unk4CC(0), unk4D0(0.0f), unk4D4(0), unk4D8(0), unk4DC(0), unk4E0(0),
+      unk4E4(arg4->unk54) {
+    /* SyncFromSrcAC8C0 with this->unk240 re-read instead of held in a local (register order) */
+    M2C_FIELD(this, f32 *, 0xBC) = M2C_FIELD(unk240, f32 *, 0x18);
+    M2C_FIELD(this, f32 *, 0xC0) = M2C_FIELD(unk240, f32 *, 0x1C);
+    M2C_FIELD(this, f32 *, 0xC4) = M2C_FIELD(unk240, f32 *, 0x20);
+    M2C_FIELD(this, f32 *, 0xC8) = M2C_FIELD(unk240, f32 *, 0x24);
+    M2C_FIELD(this, s32 *, 0xA4) |= 0x02000000;
+    M2C_FIELD(this, s32 *, 0xB0) |= 0x40;
+    M2C_FIELD(this, s32 *, 0xEC) = M2C_FIELD(unk240, s32 *, 0x28);
+    M2C_FIELD(this, s32 *, 0xF0) = M2C_FIELD(unk240, s32 *, 0x2C);
+    M2C_FIELD(this, s32 *, 0xF4) = M2C_FIELD(unk240, s32 *, 0x30);
+    M2C_FIELD(this, s32 *, 0xF8) = M2C_FIELD(unk240, s32 *, 0x34);
+    M2C_FIELD(this, s32 *, 0xA4) |= 0x02000000;
+    M2C_FIELD(this, s32 *, 0xB0) |= 0x40;
+    fn_801CAC58(this);
+    fn_801C8D28(this);
+    fn_801CBE8C(this);
 }
 #pragma pop
+
 
 #pragma cplusplus off
 M2C_UNK fn_801AC9B4(void *arg0, s32 arg1);

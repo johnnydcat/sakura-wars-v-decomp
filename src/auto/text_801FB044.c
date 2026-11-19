@@ -93,61 +93,63 @@ typedef struct Table801FCCDC {
 extern "C" s32 fn_801FC2E4(void *, s32);
 #pragma global_optimizer reset
 #pragma scheduling reset
-extern "C" void *fn_801FB044(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-void fn_800177E8(void *);
-void fn_800179FC(void *, const char *, ...);
-extern u8 lbl_80409D10[];
+extern "C" void fn_800179FC(void *, const char *, ...);
 extern s32 lbl_80409CFC[];
 extern const char lbl_803C8CD8[];
 extern const f32 lbl_805745C8;
-fn_800177E8(arg0);
-M2C_FIELD(arg0,void**,0x10)=lbl_80409D10;
-if(arg3==6) arg3=4;
-M2C_FIELD(arg0,s32*,0)=0x4C574D41;
-M2C_FIELD(arg0,s32*,0x34)=arg1;
-M2C_FIELD(arg0,s32*,0x90)=arg2;
-M2C_FIELD(arg0,f32*,0xB0)=lbl_805745C8;
-M2C_FIELD(arg0,s32*,0x38)=0;
-M2C_FIELD(arg0,s32*,0x98)=0;
-M2C_FIELD(arg0,s32*,0x94)=0;
-M2C_FIELD(arg0,s32*,0x9c)=0;
-M2C_FIELD(arg0,s32*,0xa0)=0;
-M2C_FIELD(arg0,s32*,0xac)=0;
-M2C_FIELD(arg0,s32*,0xa8)=0;
-M2C_FIELD(arg0,s32*,0x3c)=0;
-M2C_FIELD(arg0,s32*,0x40)=0;
-M2C_FIELD(arg0,s32*,0x44)=0;
-M2C_FIELD(arg0,s32*,0x48)=0;
-M2C_FIELD(arg0,s32*,0x4c)=0;
-M2C_FIELD(arg0,s32*,0x50)=0;
-M2C_FIELD(arg0,s32*,0x54)=0;
-M2C_FIELD(arg0,s32*,0x58)=0;
-M2C_FIELD(arg0,s32*,0x5c)=0;
-M2C_FIELD(arg0,s32*,0x60)=0;
-M2C_FIELD(arg0,s32*,0x64)=0;
-M2C_FIELD(arg0,s32*,0x68)=0;
-M2C_FIELD(arg0,s32*,0x6c)=0;
-M2C_FIELD(arg0,s32*,0x70)=0;
-M2C_FIELD(arg0,s32*,0x74)=0;
-M2C_FIELD(arg0,s32*,0x78)=0;
-M2C_FIELD(arg0,s32*,0x7c)=0;
-M2C_FIELD(arg0,s32*,0x80)=0;
-M2C_FIELD(arg0,s32*,0x84)=0;
-M2C_FIELD(arg0,s32*,0x88)=0;
-M2C_FIELD(arg0,s32*,0x8c)=0;
-M2C_FIELD(arg0,s32*,0xB4)=arg4;
-if(arg4) {
-M2C_FIELD(arg0,s32*,0xA4)=fn_801FC2E4(arg0,arg3);
-while(!(M2C_FIELD(arg0,s32*,0xB4)&(1<<lbl_80409CFC[M2C_FIELD(arg0,s32*,0xA4)]))) {
-if(++M2C_FIELD(arg0,s32*,0xA4)>4) M2C_FIELD(arg0,s32*,0xA4)=0;
+/* base class constructed by fn_800177E8 (vtable pointer at 0x10) */
+struct Base800177E8 {
+    u8 pad00[0x10];
+    virtual void v00();
+    u8 pad14[0x34 - 0x14];
+    Base800177E8();
+};
+struct Lwma801FB044 : Base800177E8 {
+    s32 unk34;
+    s32 unk38;
+    s32 unk3C[21];
+    s32 unk90;
+    s32 unk94;
+    s32 unk98;
+    s32 unk9C;
+    s32 unkA0;
+    s32 unkA4;
+    s32 unkA8;
+    s32 unkAC;
+    f32 unkB0;
+    s32 unkB4;
+    Lwma801FB044(s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+    virtual void v00();
+};
+/* fn_801FB044 (ldscript.tpl alias): a real C++ constructor; the 21 zeroed words are a loop mwcc unrolls */
+Lwma801FB044::Lwma801FB044(s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    s32 i;
+    if (arg3 == 6) arg3 = 4;
+    M2C_FIELD(this, s32 *, 0) = 0x4C574D41;
+    unk34 = arg1;
+    unk90 = arg2;
+    unkB0 = lbl_805745C8;
+    unk38 = 0;
+    unk98 = 0;
+    unk94 = 0;
+    unk9C = 0;
+    unkA0 = 0;
+    unkAC = 0;
+    unkA8 = 0;
+    for (i = 0; i < 21; i++) unk3C[i] = 0;
+    unkB4 = arg4;
+    if (arg4) {
+        unkA4 = fn_801FC2E4(this, arg3);
+        while (!(unkB4 & (1 << lbl_80409CFC[unkA4]))) {
+            if (++unkA4 > 4) unkA4 = 0;
+        }
+        M2C_FIELD(this, u32 *, 4) &= 0xDFFFFFFF;
+        return;
+    }
+    fn_800179FC(this, lbl_803C8CD8);
+    M2C_FIELD(this, u32 *, 4) |= 0x40000000;
 }
-M2C_FIELD(arg0,u32*,4)&=0xDFFFFFFF;
-return arg0;
-}
-fn_800179FC(arg0,lbl_803C8CD8);
-M2C_FIELD(arg0,u32*,4)|=0x40000000;
-return arg0;
-}
+
 #pragma scheduling reset
 #pragma opt_propagation reset
 extern "C" void *fn_801FB1C8(void *arg0, s32 arg1) {

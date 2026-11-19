@@ -845,38 +845,35 @@ void * fn_80168D3C(void *arg0, s32 arg1);
 
 void fn_80168DA4(s32 arg0, s32 arg1);
 
-#pragma cplusplus on
-extern "C" void *fn_80168DAC(void *);
-#pragma cplusplus off
 #pragma push
-#pragma opt_strength_reduction off
-#pragma opt_lifetimes off
-#pragma cplusplus off
-void * fn_80168DAC(void *arg0);
-#pragma cplusplus reset
-void *fn_80168DAC(void *arg0) {
-void fn_801CD6E4(void *);
-extern s32 lbl_80403580[];
-InitPair *p;
-InitOwner *self=arg0;
-fn_801CD6E4(arg0);
-M2C_FIELD(arg0,void**,0x10)=lbl_80403580;
-M2C_FIELD(arg0,s32*,0x7B8)=0;
-M2C_FIELD(arg0,s32*,0x7BC)=0;
-for(p=self->pairs;p <= self->pairs+52;p++){p->a=0;p->b=0;}
-M2C_FIELD(arg0,s32*,0x1C)=0;
-M2C_FIELD(arg0,s32*,0x20)=0;
-M2C_FIELD(arg0,s32*,0x3C)=0;
-M2C_FIELD(arg0,s32*,0x40)=0;
-M2C_FIELD(arg0,s32*,0x218)=0;
-M2C_FIELD(arg0,s32*,0x214)=0;
-M2C_FIELD(arg0,s32*,0x44)=0;
-M2C_FIELD(arg0,s32*,0x48)=0;
-M2C_FIELD(arg0,s32*,0xB7C)=0;
-M2C_FIELD(arg0,s32*,0xB80)=0;
-return arg0;
+#pragma cplusplus on
+#pragma dont_inline off
+#pragma inline_depth(8)
+#include "Actor801CD6E4.h"
+struct Owner80168DAC : Base801CD6E4 {
+    u8 pad7AC[0x7B8 - 0x7AC];
+    Pair801CD6E4 pairs[54];
+    u8 pad968[0xB7C - 0x968];
+    s32 unkB7C;
+    s32 unkB80;
+    Owner80168DAC();
+    virtual void v00();
+};
+/* fn_80168DAC (ldscript.tpl alias) */
+Owner80168DAC::Owner80168DAC() {
+    M2C_FIELD(this, s32 *, 0x1C) = 0;
+    M2C_FIELD(this, s32 *, 0x20) = 0;
+    M2C_FIELD(this, s32 *, 0x3C) = 0;
+    M2C_FIELD(this, s32 *, 0x40) = 0;
+    M2C_FIELD(this, s32 *, 0x218) = 0;
+    M2C_FIELD(this, s32 *, 0x214) = 0;
+    M2C_FIELD(this, s32 *, 0x44) = 0;
+    M2C_FIELD(this, s32 *, 0x48) = 0;
+    unkB7C = 0;
+    unkB80 = 0;
 }
 #pragma pop
+
 #pragma cplusplus off
 #pragma cplusplus off
 void * fn_80168EF4(void *arg0, s32 arg1);

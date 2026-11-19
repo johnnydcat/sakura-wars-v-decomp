@@ -68,6 +68,8 @@ class Object:
             "shift_jis": None,
             "source": name,
             "src_dir": None,
+            # {target symbol: base symbol} for objdiff (e.g. a game fn_XXXXXXXX defined in source as a C++ constructor)
+            "symbol_mappings": None,
         }
         self.options.update(options)
 
@@ -1662,6 +1664,11 @@ def generate_objdiff_config(
         if obj is None:
             objdiff_config["units"].append(unit_config)
             return
+
+        if obj.options["symbol_mappings"]:
+            mappings = dict(unit_config["symbol_mappings"] or {})
+            mappings.update(obj.options["symbol_mappings"])
+            unit_config["symbol_mappings"] = mappings
 
         src_exists = obj.src_path is not None and obj.src_path.exists()
         if src_exists:

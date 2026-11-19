@@ -2432,13 +2432,6 @@ static void fn_80197728(void *arg0);
 void fn_80197718(void *arg0, s32 arg1);
 #pragma global_optimizer reset
 
-#pragma dont_inline on
-static void fn_80197728(void *arg0) {
-    M2C_UNK fn_801B3A84(s32, M2C_UNK);
-    M2C_FIELD(arg0, s32 *, 0x60) = 1;
-    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x2A94);
-}
-#pragma dont_inline off
 
 s32 fn_8019773C(void *arg0);
 
@@ -2941,7 +2934,7 @@ s32 fn_801C2B50(void*);
 #pragma dont_inline off
 #pragma dont_inline off
 extern "C" s32 fn_8019C804(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7);
-#pragma exceptions on
+#pragma exceptions reset
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
@@ -4055,42 +4048,39 @@ extern "C" void fn_801A3434(u8 *arg0) {
     M2C_FIELD(arg0, u8 *, 0) = (M2C_FIELD(arg0, u8 *, 0) & 0xFE) | 2;
 }
 
-#pragma scheduling 750
-extern "C" void *fn_801A3494(void *arg0,s32 arg1,s32 arg2,s32 arg3,void *arg4) {
-void *fn_801A3E10(void*,s32,s32,s32,void*);
-void *fn_8000D7B8(s32);
-void *fn_8000D760(s32);
-void *fn_801A31F0(void*,void*,s32,u8*);
-void fn_8037EEDC(void*,s32,s32);
-extern u8 lbl_804063A8[];
-u32 count;
-void *buf;
-void *obj;
-s32 i;
-fn_801A3E10(arg0,arg1,arg2,arg3,arg4);
-count=M2C_FIELD(arg4,u32*,0x4C);
-M2C_FIELD(arg0,u32*,0x4D0)=count;
-M2C_FIELD(arg0,void**,0x10)=lbl_804063A8;
-M2C_FIELD(arg0,void**,0x34)=lbl_804063A8+0x38;
-M2C_FIELD(arg0,u32*,0)=0x544E554D;
-M2C_FIELD(arg0,u32*,0x4CC)=0;
+#include "Actor801A3E10.h"
+extern "C" void *fn_8000D7B8(s32);
+extern "C" void *fn_8000D760(s32);
+extern "C" void fn_8037EEDC(void*,s32,s32);
+struct Param801A3494 { u8 pad[0x4C]; u32 count; u8 *entries; };
+struct Actor801A3494 : Actor801A3E10 {
+    void **mItems;
+    u32 mCount;
+    Actor801A3494(s32 arg1, s32 arg2, s32 arg3, const Param801A3494 & arg4);
+    virtual void v00();
+};
+Actor801A3494::Actor801A3494(s32 arg1, s32 arg2, s32 arg3, const Param801A3494 & arg4)
+    : Actor801A3E10(arg1, arg2, arg3, (void *)&arg4)  {
+    u32 i;
+    void *obj;
+    M2C_FIELD(this, u32 *, 0) = 0x544E554D;
+    mItems = 0;
+    mCount = arg4. count;
+    mItems = (void **)fn_8000D7B8(mCount * 4);
+    if (mItems != NULL) {
+        fn_8037EEDC(mItems, 0, mCount * 4);
+        for (i = 0; i < mCount; i++) {
+            obj = fn_8000D760(0x10C);
+            if (obj != NULL) obj = fn_801A31F0(obj, this, M2C_FIELD(this, void **, 0x238), arg4 . entries + i * 0x30);
+            mItems[i] = obj;
+            if (mItems[i] == NULL) goto fail;
+        }
+        return;
+    }
+fail:
+    M2C_FIELD(this, u32 *, 4) |= 0x40000000;
+}
 
-buf=fn_8000D7B8(count*4);
-M2C_FIELD(arg0,void**,0x4CC)=buf;
-if(buf!=NULL) {
-fn_8037EEDC(buf,0,M2C_FIELD(arg0,u32*,0x4D0)*4);
-for(i=0;i<M2C_FIELD(arg0,u32*,0x4D0);i++) {
-obj=fn_8000D760(0x10C);
-if(obj!=NULL) obj=fn_801A31F0(obj,arg0,M2C_FIELD(arg0,s32*,0x238),M2C_FIELD(arg4,u8**,0x50)+i*0x30);
-M2C_FIELD(arg0,void***,0x4CC)[i]=obj;
-if(M2C_FIELD(arg0,void***,0x4CC)[i]==NULL) goto fail;
-}
-return arg0;
-}
-fail: M2C_FIELD(arg0,u32*,4)|=0x40000000;
-return arg0;
-}
-#pragma scheduling reset
 
 extern "C" M2C_UNK fn_8000D82C(void *);
 extern "C" void fn_801A47CC(void *);

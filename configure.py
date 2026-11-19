@@ -159,7 +159,7 @@ if not config.non_matching:
 config.binutils_tag = "2.42-2"
 config.compilers_tag = "20251118"
 config.dtk_tag = "v1.8.3"
-config.objdiff_tag = "v3.6.1"
+config.objdiff_tag = "v3.8.2"
 config.sjiswrap_tag = "v1.2.2"
 config.wibo_tag = "1.0.3"
 
@@ -721,7 +721,8 @@ config.libs = [
             Object(Matching, "auto/text_80165764.c", extra_cflags=cflags_game_extra, mw_version="Wii/1.0a"),
             Object(Matching, "auto/text_8016678C.c", extra_cflags=cflags_game_extra, mw_version="Wii/1.0a"),
             Object(Matching, "auto/text_801682DC.c", extra_cflags=cflags_game_extra, mw_version="Wii/1.0a"),
-            Object(NonMatching, "auto/text_80168DAC.c", extra_cflags=cflags_game_extra, mw_version="Wii/1.0a"),
+            Object(NonMatching, "auto/text_80168DAC.c", extra_cflags=cflags_game_extra,
+                   symbol_mappings={"fn_80168DAC": "__ct__13Owner80168DACFv"}),
             Object(Matching, "auto/text_8016F164.c", extra_cflags=cflags_game_extra, mw_version="Wii/1.0a"),
             Object(Matching, "auto/text_8016FDC8.c", extra_cflags=cflags_game_extra, mw_version="Wii/1.0a"),
             Object(Matching, "auto/text_801732D0.c", extra_cflags=cflags_game_extra, mw_version="Wii/1.0a"),
@@ -777,19 +778,22 @@ config.libs = [
             Object(Matching, "auto/text_801A1A18.c", extra_cflags=cflags_game_extra),
             Object(Matching, "auto/text_801A21C8.c", extra_cflags=cflags_game_extra),
             Object(Matching, "auto/text_801A27D4.c", extra_cflags=cflags_game_extra),
-            Object(NonMatching, "auto/text_801A31F0.c", extra_cflags=cflags_game_extra),
+            Object(Matching, "auto/text_801A31F0.c", extra_cflags=cflags_game_extra,
+                   symbol_mappings={"fn_801A3494": "__ct__13Actor801A3494FlllRC13Param801A3494"}),
             Object(NonMatching, "auto/text_801A3E10.c", extra_cflags=cflags_game_extra),
             Object(Matching, "auto/text_801A62EC.c", extra_cflags=cflags_game_extra),
             Object(Matching, "auto/text_801A6BC8.c", extra_cflags=cflags_game_extra),
             Object(NonMatching, "auto/text_801A789C.c", extra_cflags=cflags_game_extra),
             Object(NonMatching, "auto/text_801A9A14.c", extra_cflags=cflags_game_extra),
             Object(NonMatching, "auto/text_801AB1EC.c", extra_cflags=cflags_game_extra),
-            Object(NonMatching, "auto/text_801AC8C0.c", extra_cflags=cflags_game_extra),
+            Object(NonMatching, "auto/text_801AC8C0.c", extra_cflags=cflags_game_extra,
+                   symbol_mappings={"fn_801AC8C0": "__ct__13Actor801AC8C0FllUlPC13Param801AC8C0"}),
             Object(Matching, "auto/text_801AE04C.c", extra_cflags=cflags_game_extra),
             Object(Matching, "auto/text_801AF724.c", extra_cflags=cflags_game_extra),
             Object(NonMatching, "auto/text_801B0EA0.c", extra_cflags=cflags_game_extra),
             Object(Matching, "auto/text_801B2EB4.c", extra_cflags=cflags_game_extra),
-            Object(NonMatching, "auto/text_801B3688.c", extra_cflags=cflags_game_extra),
+            Object(NonMatching, "auto/text_801B3688.c", extra_cflags=cflags_game_extra,
+                   symbol_mappings={"fn_801B49EC": "__ct__13Owner801B49ECFv"}),
             Object(NonMatching, "auto/text_801B5E54.c", extra_cflags=cflags_game_extra),
             Object(NonMatching, "auto/text_801B7410.c", extra_cflags=cflags_game_extra),
             Object(Matching, "auto/text_801B9B68.c", extra_cflags=cflags_game_extra),
@@ -827,7 +831,8 @@ config.libs = [
             Object(NonMatching, "auto/text_801F3EF4.c", extra_cflags=cflags_game_extra),
             Object(NonMatching, "auto/text_801F72B8.c", extra_cflags=cflags_game_extra),
             Object(Matching, "auto/text_801F99C4.c", extra_cflags=cflags_game_extra),
-            Object(NonMatching, "auto/text_801FB044.c", extra_cflags=cflags_game_extra),
+            Object(NonMatching, "auto/text_801FB044.c", extra_cflags=cflags_game_extra,
+                   symbol_mappings={"fn_801FB044": "__ct__12Lwma801FB044Fllll"}),
             Object(Matching, "auto/text_801FC3FC.c", extra_cflags=cflags_game_extra),
             Object(Matching, "auto/text_801FE5A8.c", extra_cflags=cflags_game_extra),
             Object(Matching, "auto/text_801FF218.c", extra_cflags=cflags_game_extra),
@@ -847,7 +852,8 @@ config.libs = [
             Object(Matching, "auto/text_80215820.c", extra_cflags=cflags_align4),
             Object(Matching, "auto/text_8029327C.c"),
             Object(Matching, "auto/text_802932CC.c"),
-            Object(NonMatching, "auto/text_80293760.c"),
+            Object(Matching, "auto/text_80293760.c",
+                   symbol_mappings={"fn_80293760": "__ct__17AxManager80293760Fv"}),
             Object(Matching, "nw4r/snd/snd_AxVoice.cpp", cflags=cflags_ss_nw4r),
             Object(Matching, "nw4r/snd/snd_AxVoiceManager.cpp", cflags=cflags_ss_nw4r),
             Object(Matching, "auto/text_80297E30.c"),

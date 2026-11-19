@@ -17,18 +17,18 @@ inline void ListObj802945_mode(void *obj) { ((ListObj802945 *)obj)->v18(); }
 
 typedef struct { f32 start, end; s32 max, cur; } Fade80294480;
 #pragma cplusplus on
-extern const f32 lbl_80574FB0;
+
 inline void *operator new(unsigned long, void *p) { return p; }
 inline void *operator new[](unsigned long, void *p) { return p; }
 struct FadeInit80294480 {
   Fade80294480 v;
-  FadeInit80294480() { v.start = lbl_80574FB0; v.end = lbl_80574FB0; v.max = 0; v.cur = 0; }
+  FadeInit80294480() { v.start = 0.0f; v.end = 0.0f; v.max = 0; v.cur = 0; }
 };
 struct FadeArray80294480 { FadeInit80294480 item[2]; };
 #pragma cplusplus reset
 static inline void FadeCtor80294480(Fade80294480 *p) {
-  p->start = lbl_80574FB0;
-  p->end = lbl_80574FB0;
+  p->start = 0.0f;
+  p->end = 0.0f;
   p->max = 0;
   p->cur = 0;
 }
@@ -44,9 +44,9 @@ inline void *operator new(unsigned long, Big80293760 &p) { return &p; }
 inline void BigInit80293760(Big80293760 &p) { new (p) Big80293760; }
 #pragma cplusplus reset
 static inline f32 ClampFade80293C80(f32 v) {
-extern const f32 lbl_80574FB0,lbl_80574FB4;
-if(v>lbl_80574FB4) return lbl_80574FB4;
-if(v<lbl_80574FB0) return lbl_80574FB0;
+
+if(v>1.0f) return 1.0f;
+if(v<0.0f) return 0.0f;
 return v;
 }
 static inline s32 FadeDone80293C80(const Fade80294480 *fade) { return fade->cur >= fade->max; }
@@ -70,10 +70,10 @@ return p->start+(f32)cur*(p->end-p->start)/(f32)max;
 }
 
 static inline void FadeSet80294480(u8 *obj, s32 i, s32 dur) {
-extern const f32 lbl_80574FB0;
+
 f32 v=fn_lerpCurrent54(obj+i*16);
 Fade80294480 *p=&((Fade80294480 *)(obj+0x54))[i];
-p->start=v; p->end=lbl_80574FB0; p->max=dur; p->cur=0;
+p->start=v; p->end=0.0f; p->max=dur; p->cur=0;
 }
 
 static inline f32 fn_lerpCurrent3C(const u8 *arg0) {
@@ -130,127 +130,79 @@ extern "C" void fn_80215630(void *,void (*)(void *),void *(*)(void *,s32),s32,s3
 #pragma global_optimizer on
 #pragma opt_unroll_loops off
 #pragma push
+#pragma cplusplus on
+#pragma global_optimizer on
 #pragma opt_unroll_loops on
-extern "C" M2C_UNK fn_80293760(void *arg0)
-{
-  s8 *new_var;
-  void fn_80293970(void *);
-  void *fn_80293990(void *, s32);
-  void fn_80215630(void *, void (*)(void *), void *(*)(void *, s32), s32, s32);
-  extern const f32 lbl_80574FB0;
-  extern const f32 lbl_80574FB4;
-  Fade80294480 *p;
-  Fade80294480 *end;
-  u32 count;
-  u8 *self = (u8 *) arg0;
-  M2C_FIELD(self, s32 *, 0) = 0;
-  M2C_FIELD(self, s32 *, 4) = 0;
-  M2C_FIELD(self, s32 *, 8) = 0;
-  M2C_FIELD(self, void **, 0xC) = self + 0xC;
-  M2C_FIELD(self, void **, 0x10) = self + 0xC;
-  M2C_FIELD(self, u8 *, 0x18) = 0;
-  M2C_FIELD(self, u8 *, 0x19) = 1;
-  M2C_FIELD(self, f32 *, 28) = lbl_80574FB0;
-  M2C_FIELD(self, f32 *, 32) = lbl_80574FB0;
-  M2C_FIELD(self, s32 *, 36) = 0;
-  M2C_FIELD(self, s32 *, 40) = 0;
-  M2C_FIELD(self, f32 *, 44) = lbl_80574FB0;
-  M2C_FIELD(self, f32 *, 48) = lbl_80574FB0;
-  M2C_FIELD(self, s32 *, 52) = 0;
-  M2C_FIELD(self, s32 *, 56) = 0;
-  M2C_FIELD(self, f32 *, 60) = lbl_80574FB0;
-  M2C_FIELD(self, f32 *, 64) = lbl_80574FB0;
-  M2C_FIELD(self, s32 *, 68) = 0;
-  M2C_FIELD(self, s32 *, 72) = 0;
-  M2C_FIELD(self, s32 *, 0x4C) = 0;
-  M2C_FIELD(self, s32 *, 0x50) = -1;
-  M2C_FIELD(self, f32 *, 84) = lbl_80574FB0;
-  M2C_FIELD(self, f32 *, 88) = lbl_80574FB0;
-  M2C_FIELD(self, s32 *, 92) = 0;
-  M2C_FIELD(self, s32 *, 96) = 0;
-  p = (Fade80294480 *) (self + 0x64);
-  end = (Fade80294480 *) (self + 0x84);
-  if (p < end)
-  {
-    count = ((((u32) end) + 15) - ((u32) p)) >> 4;
-    do
-    {
-      p->start = lbl_80574FB0;
-      p->end = lbl_80574FB0;
-      p->max = 0;
-      p->cur = 0;
-      p++;
+/* nw4r::snd::detail::AxManager::AxManager() (zeldaret ss shape, without the newer mSrcType). fn_80293760 is an
+   ldscript.tpl alias of this constructor; the FxList element ctor/dtor are this file's fn_80293970/fn_80293990. */
+struct AxNonCopyable80293760 {
+    AxNonCopyable80293760() {}
+};
+struct AxNode80293760 : AxNonCopyable80293760 {
+    AxNode80293760 *next;
+    AxNode80293760 *prev;
+    AxNode80293760() : next(0), prev(0) {}
+};
+struct AxListImpl80293760 : AxNonCopyable80293760 {
+    u32 size;
+    AxNode80293760 node;
+    /* LinkListImpl::Initialize_(); &node written as this + 4 (the game stores through 0xC(this), not through &node) */
+    AxListImpl80293760() { size = 0; node.next = (AxNode80293760 *)((u8 *)this + 4); node.prev = (AxNode80293760 *)((u8 *)this + 4); }
+};
+struct AxList80293760 : AxListImpl80293760 {
+    AxList80293760() {}
+};
+struct AxFxList80293760 {
+    u32 size;
+    AxNode80293760 node;
+    AxFxList80293760();
+    ~AxFxList80293760();
+};
+struct AxMoveValue80293760 {
+    f32 mOrigin;
+    f32 mTarget;
+    int mFrame;
+    int mCounter;
+    AxMoveValue80293760() : mOrigin(0.0f), mTarget(0.0f), mFrame(0), mCounter(0) {}
+    void InitValue(f32 value) { mOrigin = value; mTarget = value; mFrame = 0; mCounter = 0; }
+};
+struct AxManager80293760 {
+    s32 mOutputMode;
+    void *mZeroBufferAddress;
+    AxList80293760 mCallbackList;
+    void *mNextAxRegisterCallback;
+    bool mInitialized;
+    bool mUpdateVoicePrioFlag;
+    AxMoveValue80293760 mMasterVolume;
+    AxMoveValue80293760 mMainOutVolume;
+    AxMoveValue80293760 mVolumeForReset;
+    void *mOldAidCallback;
+    volatile s32 mResetReadyCounter;
+    AxMoveValue80293760 mAuxFadeVolume[3];
+    AxMoveValue80293760 mAuxUserVolume[3];
+    AxFxList80293760 mFxList[3];
+    void *mAuxCallback[3];
+    void *mAuxCallbackContext[3];
+    u8 mAuxCallbackWaitCounter[3];
+    u32 mEffectProcessTick[3];
+    AxManager80293760();
+};
+AxManager80293760::AxManager80293760()
+    : mOutputMode(0), mZeroBufferAddress(NULL), mInitialized(false), mUpdateVoicePrioFlag(true), mOldAidCallback(NULL),
+      mResetReadyCounter(-1) {
+    mMainOutVolume.InitValue(1.0f);
+    mMasterVolume.InitValue(1.0f);
+    mVolumeForReset.InitValue(1.0f);
+    for (int i = 0; i < 3; i++) {
+        mAuxFadeVolume[i].InitValue(1.0f);
+        mAuxUserVolume[i].InitValue(1.0f);
+        mAuxCallback[i] = NULL;
+        mAuxCallbackContext[i] = 0;
+        mEffectProcessTick[i] = 0;
     }
-    while (--count);
-  }
-  M2C_FIELD(self, f32 *, 0x84) = lbl_80574FB0;
-  M2C_FIELD(self, f32 *, 0x88) = lbl_80574FB0;
-  M2C_FIELD(self, s32 *, 0x8C) = 0;
-  M2C_FIELD(self, s32 *, 0x90) = 0;
-  p = (Fade80294480 *) (self + 0x94);
-  end = (Fade80294480 *) (self + 0xB4);
-  if (p < end)
-  {
-    count = ((((u32) end) + 15) - ((u32) p)) >> 4;
-    do
-    {
-      p->start = lbl_80574FB0;
-      p->end = lbl_80574FB0;
-      p->max = 0;
-      p->cur = 0;
-    }
-    while (--count);
-  }
-  p++;
-  new_var = ((s8 *) self) + 56;
-  fn_80215630(self + 0xB4, fn_80293970, fn_80293990, 12, 3);
-  M2C_FIELD(self, s32 *, 52) = 0;
-  *((s32 *) new_var) = 0;
-  M2C_FIELD(self, s32 *, 36) = 0;
-  M2C_FIELD(self, s32 *, 40) = 0;
-  M2C_FIELD(self, s32 *, 68) = 0;
-  M2C_FIELD(self, s32 *, 72) = 0;
-  M2C_FIELD(self, f32 *, 44) = lbl_80574FB4;
-  M2C_FIELD(self, f32 *, 48) = lbl_80574FB4;
-  M2C_FIELD(self, f32 *, 28) = lbl_80574FB4;
-  M2C_FIELD(self, f32 *, 32) = lbl_80574FB4;
-  M2C_FIELD(self, f32 *, 60) = lbl_80574FB4;
-  M2C_FIELD(self, f32 *, 64) = lbl_80574FB4;
-  M2C_FIELD(self, f32 *, 84) = lbl_80574FB4;
-  M2C_FIELD(self, f32 *, 88) = lbl_80574FB4;
-  M2C_FIELD(self, s32 *, 92) = 0;
-  M2C_FIELD(self, s32 *, 96) = 0;
-  M2C_FIELD(self, f32 *, 132) = lbl_80574FB4;
-  M2C_FIELD(self, f32 *, 136) = lbl_80574FB4;
-  M2C_FIELD(self, s32 *, 140) = 0;
-  M2C_FIELD(self, s32 *, 144) = 0;
-  M2C_FIELD(self, s32 *, 216) = 0;
-  M2C_FIELD(self, s32 *, 228) = 0;
-  M2C_FIELD(self, s32 *, 244) = 0;
-  M2C_FIELD(self, f32 *, 100) = lbl_80574FB4;
-  M2C_FIELD(self, f32 *, 104) = lbl_80574FB4;
-  M2C_FIELD(self, s32 *, 108) = 0;
-  M2C_FIELD(self, s32 *, 112) = 0;
-  M2C_FIELD(self, f32 *, 148) = lbl_80574FB4;
-  M2C_FIELD(self, f32 *, 152) = lbl_80574FB4;
-  M2C_FIELD(self, s32 *, 156) = 0;
-  M2C_FIELD(self, s32 *, 160) = 0;
-  M2C_FIELD(self, s32 *, 220) = 0;
-  M2C_FIELD(self, s32 *, 232) = 0;
-  M2C_FIELD(self, s32 *, 248) = 0;
-  M2C_FIELD(self, f32 *, 116) = lbl_80574FB4;
-  M2C_FIELD(self, f32 *, 120) = lbl_80574FB4;
-  M2C_FIELD(self, s32 *, 124) = 0;
-  M2C_FIELD(self, s32 *, 128) = 0;
-  M2C_FIELD(self, f32 *, 164) = lbl_80574FB4;
-  M2C_FIELD(self, f32 *, 168) = lbl_80574FB4;
-  M2C_FIELD(self, s32 *, 172) = 0;
-  M2C_FIELD(self, s32 *, 176) = 0;
-  M2C_FIELD(self, s32 *, 224) = 0;
-  M2C_FIELD(self, s32 *, 236) = 0;
-  M2C_FIELD(self, s32 *, 252) = 0;
-  return (s32) arg0;
 }
+#pragma pop
+
 #pragma global_optimizer reset
 #pragma cplusplus off
 #pragma cplusplus off
@@ -391,8 +343,8 @@ void fn_80293C80(void *arg0);
 void fn_80293C80(void *arg0){
 void fn_802945E0(void*,s32);void *fn_802AF000(void);M2C_UNK fn_802AF640(void*,s32);
 void fn_8035BE80(u16);void fn_8035BEA0(u16);void fn_8035BEB0(u16);void fn_8035BEC0(u16);
-extern const f32 lbl_80574FB0,lbl_80574FB4,lbl_80574FC0;
-f32 scale=lbl_80574FC0,lo=lbl_80574FB0,hi=lbl_80574FB4;
+
+f32 scale=32768.0f,lo=0.0f,hi=1.0f;
 u8 *p;s32 i,changed,max,cur,volume;f32 v,w,total;
 for(i=0,p=arg0;i<3;i++,p+=16){
 changed=0;
@@ -401,7 +353,7 @@ if(!FadeDone80293C80((Fade80294480 *)((u8 *)p+84))){AdvanceFade80293C80((Fade802
 if(M2C_FIELD(p,s32*,0x60)>=M2C_FIELD(p,s32*,0x5C))fn_802945E0(arg0,i);
 changed=1;}
 if(changed){
-total=lbl_80574FB4;
+total=1.0f;
 max=M2C_FIELD(p,s32*,140);cur=M2C_FIELD(p,s32*,144);
 if(cur>=max)v=M2C_FIELD(p,f32*,136);
 else v=M2C_FIELD(p,f32*,132)+(f32)cur*(M2C_FIELD(p,f32*,136)-M2C_FIELD(p,f32*,132))/(f32)max;if(v>hi)v=hi;else if(v<lo)v=lo;
@@ -424,7 +376,7 @@ if(cur>=max)v=M2C_FIELD(arg0,f32*,64);
 else v=M2C_FIELD(arg0,f32*,60)+(f32)cur*(M2C_FIELD(arg0,f32*,64)-M2C_FIELD(arg0,f32*,60))/(f32)max;
 v=w*v;
 w=ClampFade80293C80(v);
-fn_8035BE80((u16)(lbl_80574FC0*w));
+fn_8035BE80((u16)(32768.0f*w));
 }
 #pragma opt_common_subs reset
 
@@ -500,10 +452,10 @@ void fn_80294250(void *arg0, s32 arg1, f32 arg2);
 void fn_80294250(void *arg0, s32 arg1, f32 arg2) {
     void *fn_802AF000(void);
     M2C_UNK fn_802AF640(void *, s32);
-    extern const f32 lbl_80574FB0;
+    
 
-    if (arg2 < lbl_80574FB0) {
-        arg2 = lbl_80574FB0;
+    if (arg2 < 0.0f) {
+        arg2 = 0.0f;
     }
     M2C_FIELD(arg0, f32 *, 0x1C) = fn_80293C10(arg0);
     M2C_FIELD(arg0, f32 *, 0x20) = arg2;
@@ -541,7 +493,7 @@ M2C_FIELD(p,void (**)(void *),0x14)(p);
 void fn_80294480(void *arg0,s32 arg1,s32 arg2);
 #pragma cplusplus reset
 void fn_80294480(void *arg0,s32 arg1,s32 arg2) {
-extern const f32 lbl_80574FB0;
+
 void fn_802945E0(void *,s32);
 Fade80294480 *p;
 f32 v;
@@ -552,13 +504,13 @@ if(p->cur < p->max) {
 s32 max=p->max; s32 cur=p->cur;
 if(cur>=max) v=p->end; else v=p->start+(f32)cur*(p->end-p->start)/(f32)max;
 p=(Fade80294480 *)((u8 *)arg0+arg1*16+0x54);
-p->start=v; p->end=lbl_80574FB0; p->max=0; p->cur=0;
+p->start=v; p->end=0.0f; p->max=0; p->cur=0;
 }
 } else {
 p=&((Fade80294480 *)((u8 *)arg0+0x54))[arg1];
 if(p->cur>=p->max) v=p->end; else v=p->start+(f32)p->cur*(p->end-p->start)/(f32)p->max;
 p=(Fade80294480 *)((u8 *)arg0+arg1*16+0x54);
-p->start=v; p->end=lbl_80574FB0; p->max=(arg2+2)/3; p->cur=0;
+p->start=v; p->end=0.0f; p->max=(arg2+2)/3; p->cur=0;
 }
 }
 #pragma pop
@@ -637,7 +589,7 @@ void fn_802947B0(void) {
     extern s8 lbl_8057016C;
     extern u8 lbl_8057016D;
     register f32 var_f1;
-    extern const f32 lbl_80574FB0;
+    
     u8 *p;
 
     if (!lbl_8057016C) {
@@ -654,7 +606,7 @@ void fn_802947B0(void) {
         }
     } else {
         var_f1 = fn_lerpCurrent3C(p);
-        if (lbl_80574FB0 == var_f1) {
+        if (0.0f == var_f1) {
             lbl_8057016D = 1;
         }
     }

@@ -5908,35 +5908,23 @@ return 1;
 #pragma global_optimizer reset
 #pragma dont_inline on
 #pragma push
-#pragma opt_loop_invariants off
-#pragma opt_common_subs off
-#pragma opt_propagation off
-#pragma cplusplus off
-void * fn_801B49EC(void *arg0);
-#pragma cplusplus reset
-#pragma cplusplus off
-void * fn_801B49EC(void *arg0);
-#pragma cplusplus reset
-void *fn_801B49EC(void *arg0) {
-    void *fn_801CD6E4(void *);
-    void fn_8037EEDC(void *, s32, s32);
-    extern u32 lbl_80406AE0[];
-    PairOwner801B49EC *o = arg0;
-    Pair8 *p;
-
-    fn_801CD6E4(o);
-    M2C_FIELD(o, void **, 0x10) = lbl_80406AE0;
-    M2C_FIELD(o, s32 *, 0x7AC) = 0;
-    M2C_FIELD(o, s32 *, 0x7B0) = 0;
-    for (p = o->pairs; p < o->pairs + 9; p++) {
-        p->unk0 = 0;
-        p->unk4 = 0;
-    }
-    fn_8037EEDC((u8 *) o + 0x98, 0, 0xF0);
-    fn_8037EEDC((u8 *) o + 0x188, 0, 0xF0);
-    return o;
+#pragma cplusplus on
+#pragma dont_inline off
+#pragma inline_depth(8)
+#include "Actor801CD6E4.h"
+extern "C" void fn_8037EEDC(void *, s32, s32);
+struct Owner801B49EC : Base801CD6E4 {
+    Pair801CD6E4 pairs[10];
+    Owner801B49EC();
+    virtual void v00();
+};
+/* fn_801B49EC (ldscript.tpl alias) */
+Owner801B49EC::Owner801B49EC() {
+    fn_8037EEDC((u8 *)this + 0x98, 0, 0xF0);
+    fn_8037EEDC((u8 *)this + 0x188, 0, 0xF0);
 }
 #pragma pop
+
 
 #pragma cplusplus off
 void * fn_801B4B28(void *arg0, s32 arg1);

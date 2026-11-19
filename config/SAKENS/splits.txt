@@ -2564,6 +2564,7 @@ auto/text_802932CC.c:
 
 auto/text_80293760.c:
 	.text       start:0x80293760 end:0x802948E0 align:16
+	.sdata2     start:0x80574FB0 end:0x80574FC8
 
 auto/text_802948E0.c:
 	.text       start:0x802948E0 end:0x80294920
