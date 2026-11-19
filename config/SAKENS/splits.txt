@@ -1145,6 +1145,8 @@ RVL_SDK/text_802BFA30.c:
 
 RVL_SDK/text_802C7420.c:
 	.text       start:0x802C7420 end:0x802CB6E4
+	.rodata     start:0x803D7B60 end:0x803D7B78
+	.data       start:0x804178C0 end:0x80417E30
 	.bss        start:0x804AA400 end:0x804AA480
 	.sbss       start:0x80570388 end:0x805703A0
 	.sdata2     start:0x805752D0 end:0x80575330
