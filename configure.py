@@ -847,7 +847,7 @@ config.libs = [
             Object(Matching, "RVL_SDK/nand/NANDOpenClose.c", cflags=cflags_rvl),
             Object(Matching, "RVL_SDK/text_803480F0.c"),
             Object(Matching, "RVL_SDK/nand/NANDLogging.c", cflags=cflags_rvl),
-            Object(NonMatching, "RVL_SDK/text_803497C0.c"),
+            Object(Matching, "RVL_SDK/os/OS.c", cflags=cflags_rvl),
             Object(Matching, "RVL_SDK/os/OSAlarm.c", cflags=cflags_rvl),
             Object(Matching, "RVL_SDK/os/OSAlloc.c", cflags=cflags_rvl),
             Object(Matching, "RVL_SDK/os/OSArena.c", cflags=cflags_rvl),

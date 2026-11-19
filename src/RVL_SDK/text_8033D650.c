@@ -5,16 +5,16 @@ typedef struct ThreadLinks54340 { void *next, *prev; } ThreadLinks54340;
 static char s_message_804EDC40[0x100];
 static char s_rBuf_804EDD40[0x100];
 static char s_wBuf_804EDE40[0x100];
-u8 s_bssPad803407D0[8] = {0};
-u8 lbl_804E8200[0x15E0] = {0};
-u8 lbl_804E97E0[0x30] = {0};
-f64 lbl_804E9810[4] = {0};
-f64 lbl_804E9830[4] = {0};
+extern u8 s_bssPad803407D0[8];
+static u8 lbl_804E8200[0x15E0];
+static u8 lbl_804E97E0[0x30];
+static f64 lbl_804E9810[4];
+static f64 lbl_804E9830[4];
 #pragma push
 #pragma pool_data on
-static M2C_UNK Control_804EF140[100] = {0};
-static u8 ConfBuf_804EF2E0[0x4000] __attribute__((aligned(32))) = {0};
-static u8 lbl_804F32E0[0x4000] __attribute__((aligned(32))) = {0};
+extern M2C_UNK Control_804EF140[100];
+extern u8 ConfBuf_804EF2E0[0x4000];
+
 #pragma pop
 typedef struct WpadWork803407D0 { u8 ch[4][0x578]; f32 mtx[12]; f64 a[4]; f64 b[4]; } WpadWork803407D0;
 #pragma push
@@ -134,20 +134,20 @@ extern s32 lbl_805708A8;
 extern u32 lbl_80435928[32], lbl_804359A8[6];
 typedef struct Font8034FEF0 { u8 pad[0x10]; u16 width, height; u32 sheetSize; u16 format, columns, rows, sheetWidth, sheetHeight, widthOffset; u32 imageOffset; } Font8034FEF0;
 u8 DefaultThread_804EE358[0x318];
-u8 lbl_804EE670[256];
-u8 lbl_804EE770[712];
+extern u8 lbl_804EE670[256];
+extern u8 lbl_804EE770[712];
 extern __declspec(section ".sdata") char lbl_8056F940[];
 
 #pragma section data_type ".data2" ".bss2"
-__declspec(section ".data2") u8 lbl_804FA880[64] __attribute__((aligned(32)));
+extern u8 lbl_804FA880[64];
 extern u8 lbl_804E8040[];
 extern u32 lbl_80429150[];
 extern s16 __OSLastInterrupt;
 extern u64 __OSLastInterruptTime;
 extern u32 __OSLastInterruptSrr0;
-__declspec(section ".data2") s16 lbl_804FA8C0[4][180] __attribute__((aligned(16)));
-__declspec(section ".data2") u8 lbl_804FAE60[0x300] __attribute__((aligned(8)));
-__declspec(section ".data2") u8 lbl_804FB160[0x480] __attribute__((aligned(4)));
+extern s16 lbl_804FA8C0[4][180];
+extern u8 lbl_804FAE60[0x300];
+extern u8 lbl_804FB160[0x480];
 #pragma section data_type ".data" ".bss"
 extern u8 __OSEVStart[], __OSEVEnd[], __OSDBINTSTART[], __OSDBINTEND[], __OSDBJUMPSTART[], __OSDBJUMPEND[];
 extern u32 __OSEVSetNumber[];
@@ -172,7 +172,7 @@ extern void *BootInfo_805706F0;
 typedef struct PlayRecordWork { u32 record[32]; u8 alarm[0x30]; u8 file[0x150]; } PlayRecordWork;
 typedef struct PlayRecordData { u32 checksum; u32 data[23]; u64 time; u32 pad[6]; } PlayRecordData;
 typedef struct PlayRecordWork2 { PlayRecordData record; u8 alarm[0x30]; u8 file[0x150]; } PlayRecordWork2;
-PlayRecordWork lbl_804EEE20;
+extern PlayRecordWork lbl_804EEE20;
 typedef struct IOSHeapBlock { u32 tag, size; struct IOSHeapBlock *prev, *next; } IOSHeapBlock;
 typedef struct Vec2D690 { f32 x, y; } Vec2D690;
 
@@ -357,9 +357,9 @@ typedef struct OSPanicMessages {
  char frame[1];
 } OSPanicMessages;
 extern char lbl_804282F0[];
-u8 lbl_804F7600[4608];
-u8 lbl_804F8800[4608];
-u8 lbl_804F9A00[3456];
+extern u8 lbl_804F7600[4608];
+extern u8 lbl_804F8800[4608];
+extern u8 lbl_804F9A00[3456];
 typedef struct AXBufferStorage { s32 a[1152]; s32 b[1152]; s32 c[864]; } AXBufferStorage;
 extern u8 lbl_804E9878[], lbl_804EC278[];
 extern u8 *lbl_80570690;
@@ -557,12 +557,12 @@ typedef struct SiPacket {
     u8 pad18[8];
 } SiPacket;
 SiPacket Packet_804F72E0[4];
-static s64 lbl_804F7360[4];
+
 static s64 TypeTime_804F7380[4];
 static u8 Alarm_804F73A0[4][0x30];
-u32 lbl_804F7460[4][2];
-s32 lbl_804F7480[4];
-u8 lbl_804F7490[0x20];
+extern u32 lbl_804F7460[4][2];
+extern s32 lbl_804F7480[4];
+extern u8 lbl_804F7490[0x20];
 u32 CmdFixDevice_804F74B0[4];
 void *TypeCallback_804F74C0[4][4];
 #pragma cplusplus on
@@ -2399,211 +2399,160 @@ extern u8 lbl_80570664;extern u8 lbl_804E8200[];
 #pragma pop
 
 void fn_803407C0(void) {
-    void fn_803407D0(s32, u32);
+    void fn_803407D0(void *, u32);
     fn_803407D0(0, 0);
 }
 
-#pragma global_optimizer on
-#pragma global_optimizer on
-#pragma global_optimizer on
-#pragma global_optimizer on
-#pragma global_optimizer on
-#pragma global_optimizer on
-#pragma global_optimizer on
-#pragma global_optimizer on
-#pragma global_optimizer on
-#pragma global_optimizer on
-#pragma global_optimizer on
-#pragma global_optimizer on
-#pragma global_optimizer on
-#pragma global_optimizer on
-#pragma global_optimizer on
-#pragma global_optimizer on
-#pragma opt_common_subs off
-void fn_803407D0(s32 arg0, u32 arg1) {
- s32 interrupts;
-M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);void OSRegisterVersion(const char *);
-void fn_802C1990(void); s32 fn_802C1A50(void); s32 fn_802C2E40(s32,void (*)(void)); s32 fn_802C2ED0(s32,void (*)(s32,s32));
-void fn_80340F00(void);void fn_80340C20(s32,s32);void fn_802C3350(s32,s32);u8 fn_802C5700(void);s8 fn_802C5790(s32);void fn_802C7410(s32);
-f64 fn_80224028(f32);f64 fn_80224434();f64 fn_802247DC(f32);
-extern const char *lbl_8056F818;
-extern f32 lbl_8056F81C,lbl_8056F830,lbl_8056F848,lbl_8056F894;
-extern u32 lbl_8056F820,lbl_8056F824,lbl_8056F828,lbl_8056F82C,lbl_80570650,lbl_80570654;
-extern u8 lbl_80570664,lbl_8057067A,lbl_8057067B,lbl_8057067C,lbl_8057067D,lbl_8057067E;extern u16 lbl_80570678;
-extern f32 lbl_80570680,lbl_80570684,lbl_805754A8,lbl_805754B4,lbl_805754BC,lbl_805754F8,lbl_805754FC;extern f64 lbl_805754E0;
-
-    s32 var_r31;
-    s32 err;
-    s32 zeroD;
-    u16 pitch;
-    s32 zeroC;
-    s32 zeroB;
-    s32 one;
-    s32 zeroA;
-    void (*fnA)(s32, s32);
-    u8 *base;
-    u8 *var_r19;
-    u32 temp_r18;
-    u32 var_r17;
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f0_3;
-    f32 temp_f1;
-    f32 temp_f31;
-    f64 temp_f30;
-    f32 temp_f29;
-    f32 var_f28;
-    f32 var_f27;
-    f32 temp_f28_2;
-    f32 temp_f3;
-    f32 var_f1;
-    s32 var_r15;
-    s32 var_r4;
-    u32 var_r5;
-    f32 *temp_r14;
-    u8 *temp_r3;
-    u8 *var_r16;
-    u32 j;
-    u8 value;
-    if ((s32) lbl_80570664 == 0) {
-        fn_802C1990();
-        base = &lbl_804E8200[0];
-        memset(base, 0, 0x15E0);
-        value = fn_802C5700();
-        temp_f29 = lbl_805754B4;
-        lbl_8056F848 = temp_f29 + (f32)value;
-        zeroD = 0;
-        zeroC = 0;
-        zeroB = 0;
-        zeroA = 0;
-        var_r17 = 0;
-        temp_f30 = lbl_805754E0;
-        temp_f31 = lbl_805754A8;
-        var_r19 = base;
-        temp_r18 = arg1 >> 2U;
-        fnA = fn_80340C20;
-        err = -1;
-        one = 1;
-        pitch = 0x9C40;
-        var_r31 = 0;
-        do {
-            M2C_FIELD(var_r19, s32 *, 0x550) = fn_802C2ED0(var_r17, fnA);
-            M2C_FIELD(var_r19, s32 *, 0x54C) = fn_802C2E40(var_r17, &fn_80340F00);
-            M2C_FIELD(var_r19, u8 *, 0x557) = zeroA;
-            lbl_8057067E = zeroA;
-            lbl_8057067D = zeroA;
-            lbl_8057067C = zeroA;
-            lbl_8057067A = zeroA;
-            lbl_80570678 = zeroA;
-            lbl_8057067B = zeroA;
-            for(j=0;j<4;j++){ lbl_804E9810[j]=temp_f30; lbl_804E9830[j]=temp_f30; }
-            M2C_FIELD(var_r19, u8 *, 0x556) = one;
-            M2C_FIELD(var_r19, u8 *, 0x559) = fn_802C5790(var_r17);
-            var_f27 = lbl_805754B4;
-            M2C_FIELD(var_r19, u8 *, 0x5C) = 0xFD;
-            var_f28 = lbl_805754BC;
-            M2C_FIELD(var_r19, u8 *, 0x5F) = zeroB;
-            M2C_FIELD(var_r19, f32 *, 0xD0) = (f32) lbl_8056F81C;
-            M2C_FIELD(var_r19, u32 *, 0xD4) = (s32) lbl_8056F820;
-            M2C_FIELD(var_r19, u32 *, 0xD8) = (s32) lbl_8056F824;
-            M2C_FIELD(var_r19, u32 *, 0xDC) = (s32) lbl_8056F828;
-            M2C_FIELD(var_r19, u32 *, 0xE0) = (s32) lbl_8056F82C;
-            M2C_FIELD(var_r19, u32 *, 0xE4) = lbl_80570650;
-            M2C_FIELD(var_r19, u32 *, 0xE8) = lbl_80570654;
-            var_f1 = (f64) (f32) fn_802247DC((var_f27 * var_f27) + (var_f28 * var_f28));
-            temp_f0 = M2C_FIELD(var_r19, f32 *, 0xE4);
-            if (temp_f0 < temp_f31) {
-                var_f27 += temp_f0;
-            } else {
-                var_f27 -= temp_f0;
-            }
-            temp_f0_2 = M2C_FIELD(var_r19, f32 *, 0xE8);
-            if (temp_f0_2 < temp_f31) {
-                var_f28 += temp_f0_2;
-            } else {
-                var_f28 -= temp_f0_2;
-            }
-            var_f27 = var_f27 < var_f28 ? var_f27 : var_f28;
-            M2C_FIELD(var_r19, f32 *, 0xEC) = (f32) ((f32) var_f1 / var_f27);
-            M2C_FIELD(var_r19, f32 *, 0xC8) = temp_f31;
-            M2C_FIELD(var_r19, f32 *, 0xC0) = temp_f31;
-            M2C_FIELD(var_r19, f32 *, 0xB8) = temp_f31;
-            M2C_FIELD(var_r19, f32 *, 0xB0) = temp_f31;
-            M2C_FIELD(var_r19, f32 *, 0xCC) = temp_f29;
-            M2C_FIELD(var_r19, f32 *, 0xC4) = temp_f29;
-            M2C_FIELD(var_r19, f32 *, 0xBC) = temp_f29;
-            M2C_FIELD(var_r19, f32 *, 0xB4) = temp_f29;
-            M2C_FIELD(var_r19, s32 *, 0x56C) = zeroC;
-            M2C_FIELD(var_r19, s32 *, 0x568) = zeroC;
-            M2C_FIELD(var_r19, s32 *, 0x564) = zeroC;
-            M2C_FIELD(var_r19, s32 *, 0x560) = zeroC;
-            M2C_FIELD(var_r19, u16 *, 0x504) = pitch;
-            M2C_FIELD(var_r19, u16 *, 0x506) = zeroC;
-            M2C_FIELD(var_r19, u16 *, 0x500) = zeroC;
-            M2C_FIELD(var_r19, u16 *, 0x502) = pitch;
-            M2C_FIELD(var_r19, u16 *, 0x508) = zeroC;
-            M2C_FIELD(var_r19, u16 *, 0x50A) = pitch;
-            M2C_FIELD(var_r19, u8 *, 0x55F) = zeroC;
-            M2C_FIELD(var_r19, u8 *, 0x55C) = one;
-            M2C_FIELD(var_r19, u8 *, 0x55D) = one;
-            M2C_FIELD(var_r19, u8 *, 0x574) = one;
-            M2C_FIELD(var_r19, u8 *, 0x55E) = zeroC;
-            if (((s32) arg1 != 0) && (arg0 != 0)) {
-                M2C_FIELD(var_r19, s32 *, 0x4C0) = temp_r18;
-                M2C_FIELD(var_r19, s32 *, 0x4BC) = (s32) (arg0 + (temp_r18 * var_r31));
-            } else {
-                M2C_FIELD(var_r19, s32 *, 0x4C0) = zeroD;
-                M2C_FIELD(var_r19, s32 *, 0x4BC) = zeroD;
-            }
-            temp_r3 = var_r19 + 0x13c;
-            for(j=0;j<16;j++,temp_r3+=0x38) M2C_FIELD(temp_r3,s8*,0x29)=err;
-            for (var_r5=0,var_r4=0; var_r5 < M2C_FIELD(var_r19, u32 *, 0x4C0); var_r5++,var_r4+=0x38) {
-                temp_r3 = (u8*)M2C_FIELD(var_r19, s32 *, 0x4BC) + var_r4;
-                M2C_FIELD(temp_r3, s8 *, 0x29) = err;
-            }
-            var_r17 += 1;
-            var_r31 = var_r17 * 0x38;
-            var_r19 = lbl_804E8200 + var_r17 * 0x578;
-        } while (var_r17 < 4);
-        fn_802C7410(one);
-        temp_f28_2 = lbl_8056F830;
-        interrupts=OSDisableInterrupts();
-        lbl_8056F830 = temp_f28_2;
-        temp_f0_3 = temp_f28_2 / lbl_805754F8;
-        lbl_80570684 = temp_f0_3;
-        lbl_80570680 = temp_f0_3;
-        OSRestoreInterrupts(interrupts);
-        var_r15 = 3;
-        var_r16 = base + 0x1068;
-        do {
-            if (fn_802C1A50() == 3) {
-                fn_802C3350(var_r15, 0);
-            }
-            var_r15 -= 1;
-            M2C_FIELD(var_r16, u8 *, 0x554) = one;
-            var_r16 -= 0x578;
-        } while (var_r15 >= 0);
-        temp_r14 = (f32 *)lbl_804E97E0;
-        temp_r14[0] = lbl_805754B4;
-        temp_r14[1] = lbl_805754A8;
-        temp_r14[2] = lbl_805754A8;
-        temp_r14[3] = lbl_805754A8;
-        temp_r14[4] = lbl_805754A8;
-        temp_r14[5] = (f32) fn_80224028(lbl_805754FC * lbl_8056F894);
-        temp_f3 = (f32) -fn_80224434(lbl_805754FC * lbl_8056F894);
-        temp_r14[7] = lbl_805754A8;
-        temp_r14[6] = temp_f3;
-        temp_r14[8] = lbl_805754A8;
-        temp_r14[9] = (f32) fn_80224434(lbl_805754FC * lbl_8056F894);
-        temp_f1 = (f32) fn_80224028(lbl_805754FC * lbl_8056F894);
-        temp_r14[11] = lbl_805754A8;
-        temp_r14[10] = temp_f1;
-        lbl_80570664 = 1;
-        OSRegisterVersion(lbl_8056F818);
+/* KPADInitEx(buf, len): the newer KPAD's init; Petari's KPADInit with the inlined KPADSetBtnRepeat,
+   KPADEnableAimingMode, calc_dpd2pos_scale, KPADSetObjInterval and KPADReset */
+static inline void KPADiResetWbc803407D0(void) {
+    extern u8 lbl_8057067A, lbl_8057067B, lbl_8057067C, lbl_8057067D, lbl_8057067E;
+    extern u16 lbl_80570678;
+    u32 i;
+    lbl_8057067E = 0;
+    lbl_8057067D = 0;
+    lbl_8057067C = 0;
+    lbl_8057067A = 0;
+    lbl_80570678 = 0;
+    lbl_8057067B = 0;
+    for (i = 0; i < 4; i++) {
+        lbl_804E9810[i] = 0.0;
+        lbl_804E9830[i] = 0.0;
     }
 }
-#pragma opt_common_subs reset
+typedef struct KPADUWS803407D0 { u8 pad0[0x29]; s8 err; u8 pad2A[0x38 - 0x2A]; } KPADUWS803407D0;
+typedef struct KPADInside803407D0 {
+    u8 pad0[0x5C]; u8 dev_type; u8 pad5D[2]; u8 data_format;
+    u8 pad60[0xB0 - 0x60];
+    f32 pos_play_radius, pos_sensitivity, hori_play_radius, hori_sensitivity;
+    f32 dist_play_radius, dist_sensitivity, acc_play_radius, acc_sensitivity;
+    f32 dist_org; u32 accXY_nrm_hori[2]; u32 sec_nrm_hori[2]; f32 center_org[2]; f32 dpd2pos_scale;
+    u8 padF0[0x13C - 0xF0];
+    KPADUWS803407D0 ring[16];
+    KPADUWS803407D0 *ringBuf; u32 ringLen;
+    u8 pad4C4[0x500 - 0x4C4];
+    u16 btn_repeat_time, btn_repeat_next, btn_repeat_delay, btn_repeat_pulse, btn_cl_repeat_time, btn_cl_repeat_next;
+    u8 pad50C[0x54C - 0x50C];
+    s32 connectCb, samplingCb;
+    u8 resetReq; u8 pad555; u8 dpdEnabled; u8 f557; u8 pad558; s8 f559; u8 pad55A[2];
+    u8 aimReq, aimEnabled, fsAccRevise, f55F;
+    s32 pos_play_mode, hori_play_mode, dist_play_mode, acc_play_mode;
+    u8 pad570[4]; u8 f574; u8 pad575[3];
+} KPADInside803407D0;
+static inline void calc_dpd2pos_scale803407D0(KPADInside803407D0 *kp) {
+    f64 fn_802247DC(f32);
+    f32 scale;
+    f32 sx, sy;
+    sx = 1.0f;
+    sy = 0.75f;
+    scale = fn_802247DC(sx * sx + sy * sy);
+    if (kp->center_org[0] < 0.0f) sx += kp->center_org[0];
+    else sx -= kp->center_org[0];
+    if (kp->center_org[1] < 0.0f) sy += kp->center_org[1];
+    else sy -= kp->center_org[1];
+    kp->dpd2pos_scale = scale / ((sx < sy) ? sx : sy);
+}
+static inline void KPADiSetObjInterval803407D0(f32 interval) {
+    s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
+    extern f32 lbl_8056F830, lbl_80570680, lbl_80570684;
+    s32 enabled;
+    enabled = OSDisableInterrupts();
+    lbl_8056F830 = interval;
+    lbl_80570680 = lbl_80570684 = interval / 0.383864f;
+    OSRestoreInterrupts(enabled);
+}
+static inline void KPADiReset803407D0(void) {
+    s32 fn_802C1A50(void); void fn_802C3350(s32, s32);
+    extern f32 lbl_8056F830;
+    s32 chan;
+    KPADiSetObjInterval803407D0(lbl_8056F830);
+    chan = 3;
+    do {
+        if (fn_802C1A50() == 3) fn_802C3350(chan, 0);
+        ((KPADInside803407D0 *)lbl_804E8200)[chan].resetReq = 1;
+    } while (--chan >= 0);
+}
+void fn_803407D0(void *buf, u32 len) {
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+    s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32); void OSRegisterVersion(const char *);
+    void fn_802C1990(void); s32 fn_802C1A50(void); s32 fn_802C2E40(s32, void (*)(void)); s32 fn_802C2ED0(s32, void (*)(s32, s32));
+    void fn_80340F00(); void fn_80340C20(s32, s32); void fn_802C3350(s32, s32); u8 fn_802C5700(void); s8 fn_802C5790(s32); void fn_802C7410(s32);
+    f64 fn_80224028(f32); f64 fn_80224434(f32); f64 fn_802247DC(f32);
+    extern const char *lbl_8056F818;
+    extern f32 lbl_8056F81C, lbl_8056F830, lbl_8056F848, lbl_8056F894;
+    extern u32 lbl_8056F820, lbl_8056F824, lbl_8056F828, lbl_8056F82C, lbl_80570650, lbl_80570654;
+    extern u8 lbl_80570664;
+    extern f32 lbl_80570680, lbl_80570684;
+    s32 i;
+    KPADInside803407D0 *kp;
+    u32 idx;
+
+    if (lbl_80570664) return;
+    fn_802C1990();
+    memset(lbl_804E8200, 0, sizeof(lbl_804E8200));
+    lbl_8056F848 = 1.0f + (f32)fn_802C5700();
+    i = 0;
+    do {
+        kp = (KPADInside803407D0 *)lbl_804E8200 + i;
+        kp->samplingCb = fn_802C2ED0(i, fn_80340C20);
+        kp->connectCb = fn_802C2E40(i, fn_80340F00);
+        kp->f557 = 0;
+        KPADiResetWbc803407D0();
+        kp->dpdEnabled = 1;
+        kp->f559 = fn_802C5790(i);
+        kp->dev_type = 0xFD;
+        kp->data_format = 0;
+        kp->dist_org = lbl_8056F81C;
+        kp->accXY_nrm_hori[0] = lbl_8056F820;
+        kp->accXY_nrm_hori[1] = lbl_8056F824;
+        kp->sec_nrm_hori[0] = lbl_8056F828;
+        kp->sec_nrm_hori[1] = lbl_8056F82C;
+        ((u32 *)kp->center_org)[0] = lbl_80570650;
+        ((u32 *)kp->center_org)[1] = lbl_80570654;
+        calc_dpd2pos_scale803407D0(kp);
+        kp->pos_play_radius = kp->hori_play_radius = kp->dist_play_radius = kp->acc_play_radius = 0.0f;
+        kp->pos_sensitivity = kp->hori_sensitivity = kp->dist_sensitivity = kp->acc_sensitivity = 1.0f;
+        kp->pos_play_mode = kp->hori_play_mode = kp->dist_play_mode = kp->acc_play_mode = 0;
+        kp->btn_repeat_delay = 40000;
+        kp->btn_repeat_pulse = 0;
+        kp->btn_repeat_time = 0;
+        kp->btn_repeat_next = kp->btn_repeat_delay;
+        kp->btn_cl_repeat_time = 0;
+        kp->btn_cl_repeat_next = kp->btn_repeat_delay;
+        kp->f55F = 0;
+        kp->aimReq = 1;
+        kp->aimEnabled = 1;
+        kp->f574 = 1;
+        kp->fsAccRevise = 0;
+        if (len != 0 && buf != NULL) {
+            kp->ringLen = len / 4;
+            kp->ringBuf = (KPADUWS803407D0 *)buf + kp->ringLen * i;
+        } else {
+            kp->ringLen = 0;
+            kp->ringBuf = NULL;
+        }
+        for (idx = 0; idx < 16; idx++) kp->ring[idx].err = -1;
+        for (idx = 0; idx < kp->ringLen; idx++) kp->ringBuf[idx].err = -1;
+    } while (++i < 4);
+    fn_802C7410(1);
+    KPADiReset803407D0();
+#define kp_fs_rot ((f32 (*)[4])lbl_804E97E0)
+    kp_fs_rot[0][0] = 1.0f;
+    kp_fs_rot[0][1] = 0.0f;
+    kp_fs_rot[0][2] = 0.0f;
+    kp_fs_rot[0][3] = 0.0f;
+    kp_fs_rot[1][0] = 0.0f;
+    kp_fs_rot[1][1] = fn_80224028(lbl_8056F894 * 0.017453292f);
+    kp_fs_rot[1][2] = -fn_80224434(lbl_8056F894 * 0.017453292f);
+    kp_fs_rot[1][3] = 0.0f;
+    kp_fs_rot[2][0] = 0.0f;
+    kp_fs_rot[2][1] = fn_80224434(lbl_8056F894 * 0.017453292f);
+    kp_fs_rot[2][2] = fn_80224028(lbl_8056F894 * 0.017453292f);
+    kp_fs_rot[2][3] = 0.0f;
+    lbl_80570664 = 1;
+    OSRegisterVersion(lbl_8056F818);
+#undef kp_fs_rot
+}
 #pragma push
 #pragma optimization_level 3
 void fn_80340C20(s32 arg0, s32 arg1) {
@@ -4511,13 +4460,9 @@ M2C_UNK SIGetType(s32 chan);
 
 #pragma pop
 typedef struct SiXY_80435848 { u16 line; u8 count; u8 pad; } SiXY_80435848;
-static SiXY_80435848 XYNTSC_80435848[12] = {
-    {0x00F6, 0x02}, {0x000E, 0x13}, {0x001E, 0x09}, {0x002C, 0x06}, {0x0034, 0x05}, {0x0041, 0x04}, {0x0057, 0x03}, {0x0057, 0x03}, {0x0057, 0x03}, {0x0083, 0x02}, {0x0083, 0x02}, {0x0083, 0x02}
-};
-static SiXY_80435848 XYPAL_80435878[12] = {
-    {0x0128, 0x02}, {0x000F, 0x15}, {0x001D, 0x0B}, {0x002D, 0x07}, {0x0034, 0x06}, {0x003F, 0x05}, {0x004E, 0x04}, {0x0068, 0x03}, {0x0068, 0x03}, {0x0068, 0x03}, {0x0068, 0x03}, {0x009C, 0x02}
-};
-static char SiSamplingRateMsg_804358A8[56] = "SISetSamplingRate: unknown TV format. Use default.";
+
+
+
 M2C_UNK SISetSamplingRate(s32 msec);
 
 #pragma opt_strength_reduction on
@@ -4770,6 +4715,6 @@ void * fn_8035DB40(void);
 #pragma opt_common_subs reset
 extern char lbl_80435558[17];
 extern u8 lbl_804E8080[128];
-u8 lbl_804F7600[4608];
-u8 lbl_804F8800[4608];
-u8 lbl_804F9A00[3456];
+extern u8 lbl_804F7600[4608];
+extern u8 lbl_804F8800[4608];
+extern u8 lbl_804F9A00[3456];

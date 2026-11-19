@@ -1787,8 +1787,13 @@ RVL_SDK/nand/NANDLogging.c:
 	.sdata      start:0x8056F8E0 end:0x8056F8E8
 	.sbss       start:0x805706B0 end:0x805706B8
 
-RVL_SDK/text_803497C0.c:
+RVL_SDK/os/OS.c:
 	.text       start:0x803497C0 end:0x8034AD00 align:16
+	.data       start:0x8042799C end:0x80427E48
+	.bss        start:0x804EDF40 end:0x804EDFB0
+	.sdata      start:0x8056F8E8 end:0x8056F918
+	.sbss       start:0x805706B8 end:0x80570700
+	.sdata2     start:0x80575568 end:0x80575570
 
 RVL_SDK/os/OSAlarm.c:
 	.text       start:0x8034AD00 end:0x8034B5C8
