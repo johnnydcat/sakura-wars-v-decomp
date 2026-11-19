@@ -1702,7 +1702,7 @@ HBMSoundWork_8031B150 *w=(HBMSoundWork_8031B150*)buffer;
 if((u32)size<0x18700) return;
 if(!fn_802D3580()) { fn_802D3590(0); fn_8035A4C0(); }
 fn_80337C70();fn_803395D0();fn_8033B0D0();
-for(i=0;i<7;i++){ w->voices[i].active=0; w->voices[i].next=0; w->voices[i].prev=0; }
+{ HBMVoice *v=w->voices; for(i=0;i<7;i++,v++){ v->active=0; v->next=0; v->prev=0; } }
 w->res0=0; w->res1=0;
 w->stack=(u8*)w+0x14700;
 w->list0[0]=0; w->list0[1]=0; w->list1[0]=0; w->list1[1]=0; w->alarm=0;
