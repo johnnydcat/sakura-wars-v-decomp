@@ -4160,45 +4160,30 @@ extern "C" void fn_8023FDC0(void *arg) {
 s32 fn_802404C0(s32,s32,s32,s32,s32);
 Ret80240B80 fn_80240B80();
 #pragma use_lmw_stmw on
-#pragma cplusplus off
-void fn_8023FF6C(void *arg0);
-#pragma cplusplus reset
-#pragma cplusplus off
-void fn_8023FF6C(void *arg0);
-#pragma cplusplus reset
-#pragma cplusplus off
-#pragma push
-#pragma scheduling 750
-#pragma cplusplus off
-void fn_8023FF6C(void *arg0);
-#pragma cplusplus reset
-void fn_8023FF6C(void *arg0) {
+typedef struct CriEnt8023FF6C { u8 pad[0x3c]; s32 a; s32 x40; s32 b; s32 c; s32 d; } CriEnt8023FF6C;
+typedef struct CriHn8023FF6C { u8 x0; u8 busy; u8 x2; s8 mode; u8 pad[0x1c]; s32 idx; s32 cnt; s32 hn; } CriHn8023FF6C;
+void fn_8023FF6C(void *arg) {
     s32 a, b, c, d;
-    s32 cnt;
-    u8 *p;
-    a = 0; d = 0; c = 0; b = 0;
-    p = (u8 *)arg0;
-    if (M2C_FIELD(p, s32 *, 0x28)) {
-        if ((s32)M2C_FIELD(p, u8 *, 3) == 1) {
-            p = (u8 *)p + (M2C_FIELD(arg0, s32 *, 0x20) << 5);
-            a = M2C_FIELD(p, s32 *, 0x3C);
-            b = M2C_FIELD(p, s32 *, 0x44);
-            c = M2C_FIELD(p, s32 *, 0x48);
-            d = M2C_FIELD(p, s32 *, 0x4C);
+    CriHn8023FF6C *h;
+    CriEnt8023FF6C *e;
+    a = 0; b = 0; c = 0; d = 0;
+    h = arg;
+    if (h->hn) {
+        if (h->mode == 1) {
+            e = (CriEnt8023FF6C *)((u8 *)h + (h->idx << 5));
+            a = e->a; b = e->b; c = e->c; d = e->d;
         }
-        cnt = --M2C_FIELD(arg0, s32 *, 0x24);
-        M2C_FIELD(arg0, s32 *, 0x20) = (M2C_FIELD(arg0, s32 *, 0x20) + 1) % 16;
-        if (cnt <= 0) {
+        h->cnt--;
+        h->idx = (h->idx + 1) % 16;
+        if (h->cnt <= 0) {
             fn_80240B80();
-            M2C_FIELD(arg0, u8 *, 1) = 1;
+            h->busy = 1;
         }
-        if ((s32)M2C_FIELD(arg0, u8 *, 3) == 1) {
-            fn_802404C0((s32)arg0, a, b, c, d);
+        if (h->mode == 1) {
+            fn_802404C0((s32)h, a, b, c, d);
         }
     }
 }
-#pragma pop
-#pragma cplusplus reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus off
 void fn_80240038(u8 *arg0);
