@@ -2623,6 +2623,7 @@ auto/text_8029D120.c:
 
 auto/text_8029F3C0.c:
 	.text       start:0x8029F3C0 end:0x802A0890 align:16
+	.sdata2     start:0x805750E8 end:0x80575100
 
 auto/text_802A0890.c:
 	.text       start:0x802A0890 end:0x802A1080

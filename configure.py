@@ -860,7 +860,7 @@ config.libs = [
             Object(NonMatching, "auto/text_8029C4D0.c"),
             Object(Matching, "auto/text_8029CC20.c"),
             Object(Matching, "auto/text_8029D120.c"),
-            Object(NonMatching, "auto/text_8029F3C0.c"),
+            Object(Matching, "auto/text_8029F3C0.c"),
             Object(Matching, "auto/text_802A0890.c"),
             Object(Matching, "auto/text_802A108C.c"),
             Object(Matching, "nw4r/snd/snd_SeqTrack.cpp", cflags=cflags_ss_nw4r),

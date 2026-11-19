@@ -548,11 +548,12 @@ s32 fn_803266D0(void *arg0, void * __restrict arg1, s32 arg2) {
  s32 i;
  void *node, *p;
  s32 tag;
- if(!fn_803251B0(arg1,0x524C5954))return 0;
+ void *hdr=arg1;
+ if(!fn_803251B0(hdr,0x524C5954))return 0;
  res.a=0;res.b=0;res.c=0;res.d=arg2;
  parent=0;last=0;group=0;depth=0;i=0;
- block=(u8*)arg1+M2C_FIELD(arg1,u16*,0xC);
- for(;i<M2C_FIELD(arg1,u16*,0xE);i++,block+=M2C_FIELD(block,u32*,4)){
+ block=(u8*)arg1+M2C_FIELD(hdr,u16*,0xC);
+ for(;i<M2C_FIELD(hdr,u16*,0xE);i++,block+=M2C_FIELD(block,u32*,4)){
  tag=*(s32*)block;
  switch(tag){
  case 'lyt1':
