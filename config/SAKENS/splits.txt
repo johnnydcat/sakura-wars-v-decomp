@@ -345,6 +345,7 @@ auto/text_80122C74.c:
 
 auto/text_80128778.c:
 	.text       start:0x80128778 end:0x8012AB4C
+	.rodata     start:0x803BE200 end:0x803BE900
 
 auto/text_8012AB4C.c:
 	.text       start:0x8012AB4C end:0x801497E4
@@ -451,11 +452,13 @@ auto/text_8019A0C4.c:
 	.text       start:0x8019A0C4 end:0x8019A698
 
 auto/text_8019A698.c:
-	.text       start:0x8019A698 end:0x801D1B10
+	.text       start:0x8019A698 end:0x801D0128
 
-auto/text_801D1B10.c:
-	.text       start:0x801D1B10 end:0x801D1C10
+auto/text_801D0128.c:
+	.text       start:0x801D0128 end:0x801D1C10
 	.ctors      start:0x803B3144 end:0x803B3148
+	.data       start:0x80407390 end:0x80407520
+	.sdata2     start:0x805739A0 end:0x80573A68
 
 auto/text_801D1C10.c:
 	.text       start:0x801D1C10 end:0x801D2668
