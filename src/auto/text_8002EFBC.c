@@ -103,10 +103,10 @@ extern u8 lbl_803E7510[];
 extern void *lbl_8056FD70;
 #pragma push
 #pragma pool_data on
-u8 lbl_8043BB28[0x18];
-static u8 selectionOptions8006CD08[0x40];
-static u8 selectionMode8006CD08[0x18];
-static u8 selectionBlend8006CD08[0x60];
+extern u8 lbl_8043BB28[0x18];
+
+
+
 #pragma pop
 extern char lbl_803B8218[];
 extern s32 lbl_805709A0;
@@ -135,16 +135,11 @@ static inline void SetQuad8002B424(QuadVertex8001D424 *v, f32 x0, f32 y0, f32 x1
     v[3].x=x1;v[3].y=y1;v[3].z=0.0f;v[3].u=1.0f;v[3].v=1.0f;v[3].color=color;
 }
 extern const f32 lbl_80571030, lbl_80571034, lbl_80571044;
-const f64 lbl_80571038 = 4503601774854144.0;
+extern const f64 lbl_80571038;
 extern const f32 lbl_805710D8, lbl_805710DC, lbl_805710E0, lbl_805710F0;
 extern const f64 lbl_805710E8;
 extern s32 lbl_8056FDA0;
-QuadVertex8001D424 lbl_803E50D8[4] = {
-    { -0.5f, 0.5f, 0.0f, 0.0f, 0.0f, 0xFFFFFFFF },
-    { -0.5f, -0.5f, 0.0f, 0.0f, 1.0f, 0xFFFFFFFF },
-    { 0.5f, 0.5f, 0.0f, 1.0f, 0.0f, 0xFFFFFFFF },
-    { 0.5f, -0.5f, 0.0f, 1.0f, 1.0f, 0xFFFFFFFF },
-};
+extern QuadVertex8001D424 lbl_803E50D8[4];
 extern const f32 lbl_80570FA8;
 static inline void FillQuad8001D424(QuadVertex8001D424 *v, void *node, f32 scale);
 static inline void FillQuadLit8001D424(QuadVertex8001D424 *v, void *node) {
@@ -4054,7 +4049,7 @@ extern "C" void fn_8002F328(void *arg0, f32 dt) {
  s32 changed;
  u32 flag;
  void *data;
- f32 rawf,scale,curve,duration;
+ f32 rawf,scale,curve,duration,key,raw_curve;
  u32 shape;
  u32 u0; f32 v0;
  u32 u1; f32 v1;
@@ -4086,10 +4081,10 @@ extern "C" void fn_8002F328(void *arg0, f32 dt) {
  M2C_FIELD(state,f32*,0x18)=dt;
  data=M2C_FIELD(state,void**,0);
  rawf=M2C_FIELD(data,f32*,8);
- v0=rawf; u0=__lwbrx(&v0,0);
- if(lbl_80571104==*(f32*)&u0) M2C_FIELD(state,f32*,4)=M2C_FIELD(state,f32*,0xC);
+ v0=rawf; u0=__lwbrx(&v0,0); key=*(f32*)&u0;
+ if(lbl_80571104==key) M2C_FIELD(state,f32*,4)=M2C_FIELD(state,f32*,0xC);
  else {
- v3=M2C_FIELD(data,f32*,0xC); index=__lwbrx(&v3,0); u3=index; curve=*(f32*)&u3;
+ raw_curve=M2C_FIELD(data,f32*,0xC); v3=raw_curve; index=__lwbrx(&v3,0); u3=index; curve=*(f32*)&u3;
  shape=M2C_FIELD(data,u32*,0x10);
  v2=rawf; index=__lwbrx(&v2,0); u2=index; duration=*(f32*)&u2;
  v1=rawf; u1=__lwbrx(&v1,0);
