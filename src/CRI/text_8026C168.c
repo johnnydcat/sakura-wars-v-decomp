@@ -1,4 +1,4 @@
-/* Functions from 0x8026C168 to 0x8026E0E8, a part of text_8025DC58.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x8026C168 to 0x8026DA70, a part of text_8026C168.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
 
@@ -23,13 +23,13 @@ typedef struct CriSub80272890 { u8 pad0[0x14]; s32 check; s32 value; } CriSub802
 #pragma push
 #pragma sdata_threshold 0
 #pragma sbss_threshold 0
-static u32 s_savedInfo[9];
-static u8 s_saved28[8];
-static u8 s_saved30[0x40];
-static s32 s_saved70[1];
-static s32 s_saved74;
-static s32 s_saved78;
-static s32 s_saved7C;
+
+
+
+
+
+
+
 #pragma pop
 typedef struct Cb80249188 { void (*fn)(s32); s32 arg; } Cb80249188;
 
@@ -156,11 +156,11 @@ typedef union CriDoubleWords { f64 value; u32 words[2]; } CriDoubleWords;
 #pragma push
 #pragma pool_data on
 #pragma force_active on
-u8 lbl_80471E28[0x28];
-static u8 table802580C8B[0x50];
-static u8 table802580C8C[0x28];
-static u8 table802580C8D[0x28];
-static u8 table802580C8E[0x28];
+extern u8 lbl_80471E28[0x28];
+
+
+
+
 #pragma pop
 
 
@@ -1219,11 +1219,11 @@ typedef struct HookState {
     /* 0x3F8 */ s32 unk3F8;
 } HookState;
 extern HookState lbl_80460E38;
-static s32 lbl_80460E48[0x46];
-static struct HookSlot s_slots[8][6];
-static HookCallback lbl_804611A0[8];
-static s32 s_running[8];
-static s32 s_counts[8];
+
+
+
+
+
 static inline void HookReportInvoke(void *report, void *message) {
     ((void (*)(s32, void *))M2C_FIELD(report, s32 *, 0))(M2C_FIELD(report, s32 *, 4), message);
 }
@@ -1314,7 +1314,7 @@ typedef struct SavedState {
     /* 0x78 */ s32 unk78;
     /* 0x7C */ u32 pad7C;
   } SavedState;
-  SavedState lbl_80489F58;
+  extern SavedState lbl_80489F58;
 
 typedef struct IsoDirEntry {
     /* 0x00 */ s32 unk0;
@@ -3143,7 +3143,7 @@ typedef struct UnkCallback {
     /* 0xC */ s32 unkC;
 } UnkCallback;
 
-UnkCallback lbl_8045AB88;
+extern UnkCallback lbl_8045AB88;
 
 #pragma push
 #pragma peephole off
@@ -5345,6 +5345,34 @@ void fn_8026C298(void *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *arg4) {
     M2C_FIELD(arg0, void (**)(void *, s32, s32, s32 *, s32 *), 0xD4)(arg0, arg1, arg2, arg3, arg4);
 }
 
+typedef struct Info8026C31C { u32 words[8]; } Info8026C31C;
+s32 fn_8026C428(void *arg0, u8 *arg1, s32 arg2, s32 *arg3, s32 *arg4);
+#pragma push
+#pragma use_lmw_stmw on
+#pragma dont_inline on
+s32 fn_8026C31C(void *arg0, u8 *arg1, s32 arg2, s32 *arg3, s32 *arg4) {
+#pragma dont_inline on
+    s32 flags, used, result, index;
+    while (arg2 >= 4) {
+        result=fn_8026C428(arg0,arg1,arg2,&used,&flags);
+        *arg4 |= flags;
+        arg1 += used;
+        arg2 -= used;
+        *arg3 += used;
+        if (!result) break;
+    }
+    if (*arg4 & 0x20000) {
+        if (M2C_FIELD(arg0,s32 *,0x30)) index=0;
+        else {
+            index=2;
+            if (M2C_FIELD(arg0,s32 *,0x34)) index=1;
+        }
+        ((Info8026C31C *)((u8 *)arg0+0x48))[index]=*(Info8026C31C *)((u8 *)arg0+0x28);
+    }
+    return 0;
+}
+#pragma pop
+
 #pragma cplusplus off
 s32 fn_8026C428(void *arg0, u8 *arg1, s32 arg2, s32 *arg3, s32 *arg4);
 #pragma cplusplus reset
@@ -6259,285 +6287,71 @@ s32 fn_8026DA70(s32 arg0, void *arg1);
 #pragma opt_dead_code off
 #pragma cplusplus off
 #pragma cplusplus reset
-s32 fn_8026DA70(s32 arg0, void *arg1) {
-    extern void *lbl_80476170[];
-    extern void *lbl_80476174[];
-    extern const u8 lbl_803D1720[];
-    void fn_80286564(void *, s32, u32);
-    s32 *p;
-    s32 sp8;
-    s32 i;
-
-    sp8 = 0x01020304;
-    lbl_80476170[0] = (void *) lbl_803D1720;
-    if (*(u8 *) &sp8 != 1) {
-        for (;;) {
-            ((void (*)(void)) -1)();
-        }
-    }
-    lbl_80476174[0] = arg1;
-    fn_80286564(arg1, 0, (u32)((arg0 - 1) * 0x130 + 0x140) >> 2);
-    p = (s32 *) lbl_80476174[0];
-    p[0] = 0;
-    p[1] = 0;
-    p[2] = 0;
-    M2C_FIELD(*(void *volatile *) &lbl_80476174[0], s32 *, 0xC) = arg0;
-    p = (s32 *) ((u8 *) (*(void *volatile *) &lbl_80476174[0]) + 0x10);
-    return CriInitSlotsStart8026DA70(p,arg0) ? 0 : CriStart8026DA70();
-}
+s32 fn_8026DA70(s32 arg0, void *arg1);
 #pragma opt_dead_code reset
 #pragma opt_dead_code reset
 #pragma cplusplus off
 void fn_8026DBE0(void);
 #pragma cplusplus reset
-void fn_8026DBE0(void) {
- extern void *lbl_80476174[];
- s32 *p;
- s32 i;
- s32 n;
- u8 *base;
- s32 err;
- void (*cb)(s32,s32);
- n=M2C_FIELD(lbl_80476174[0],s32 *,0xC);
- p=(s32 *)((u8 *)lbl_80476174[0]+0x10);
- for(i=0;i<n;p=(s32 *)((u8 *)p+0x130),i++) {
- if(*p==1) continue;
- if(inline_8026DDDC(p)!=0) {
- err=0xFF020103;
- base=lbl_80476174[0];
- M2C_FIELD(base,u32 *,8)=err;
- cb=M2C_FIELD(base,void (**)(s32,s32),0);
- if(cb!=NULL) cb(M2C_FIELD(base,s32 *,4),err);
- } else { *p=1; }
- }
- fn_8026C198();
- fn_8026D808();
-}
+void fn_8026DBE0(void);
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus off
 s32 fn_8026DCA4(void *arg0, s32 arg1);
 #pragma cplusplus reset
-s32 fn_8026DCA4(void *arg0, s32 arg1) {
-    extern void *lbl_80476174[];
-    void (*temp_r12)(s32);
-
-    if (arg0 == NULL) {
-        M2C_FIELD(lbl_80476174[0], s32 *, 8) = arg1;
-        if (arg1 != 0) {
-            temp_r12 = M2C_FIELD(lbl_80476174[0], void (**)(s32), 0);
-            if (temp_r12 != NULL) {
-                temp_r12(M2C_FIELD(lbl_80476174[0], s32 *, 4));
-            }
-        }
-    } else {
-        M2C_FIELD(arg0, s32 *, 0xC) = arg1;
-        if (arg1 != 0) {
-            temp_r12 = M2C_FIELD(arg0, void (**)(s32), 4);
-            if (temp_r12 != NULL) {
-                temp_r12(M2C_FIELD(arg0, s32 *, 8));
-            }
-        }
-    }
-    return arg1;
-}
+s32 fn_8026DCA4(void *arg0, s32 arg1);
 
 #pragma cplusplus off
 s32 fn_8026DD2C(void *arg0, void (*arg1)(s32), s32 arg2);
 #pragma cplusplus reset
-s32 fn_8026DD2C(void *arg0, void (*arg1)(s32), s32 arg2) {
-    extern void *lbl_80476174[];
-
-    if (arg0 == NULL) {
-        M2C_FIELD(lbl_80476174[0], void (**)(s32), 0) = arg1;
-        M2C_FIELD(lbl_80476174[0], s32 *, 4) = arg2;
-    } else {
-        if (inline_8026DDDC(arg0) != 0) {
-            void *base = lbl_80476174[0];
-            void (*callback)(s32, s32);
-            M2C_FIELD(base, s32 *, 8) = 0xFF020101;
-            callback = M2C_FIELD(base, void (**)(s32, s32), 0);
-            if (callback != NULL) callback(M2C_FIELD(base, s32 *, 4), 0xFF020101);
-            return 0xFF020101;
-        }
-        M2C_FIELD(arg0, void (**)(s32), 4) = arg1;
-        M2C_FIELD(arg0, s32 *, 8) = arg2;
-    }
-    return 0;
-}
+s32 fn_8026DD2C(void *arg0, void (*arg1)(s32), s32 arg2);
 
 #pragma cplusplus off
 s32 fn_8026DDDC(void *arg0);
 #pragma cplusplus reset
-s32 fn_8026DDDC(void *arg0) {
-    extern void *lbl_80476178[];
-
-    if (arg0 == NULL) {
-        return -1;
-    }
-    if (M2C_FIELD(arg0, s32 *, 0) == 1) {
-        return -1;
-    }
-    lbl_80476178[0] = arg0;
-    return 0;
-}
+s32 fn_8026DDDC(void *arg0);
 
 #pragma cplusplus off
 s32 fn_8026DE10(void);
 #pragma cplusplus reset
-s32 fn_8026DE10(void) {
-    s32 fn_8026DE60(void *);
-    void *entry;
-
-    entry = inline_8026DE10();
-    if (entry == NULL) {
-        return 0;
-    }
-    return fn_8026DE60(entry);
-}
+s32 fn_8026DE10(void);
 
 #pragma cplusplus off
 s32 fn_8026DE60(void *arg0);
 #pragma cplusplus reset
-s32 fn_8026DE60(void *arg0) {
- void fn_80286564(void *,s32,u32);
- s32 fn_8026C31C(void *,u8 *,s32,s32 *,s32 *);
- fn_80286564(arg0,0,0x4C);
-M2C_FIELD(arg0,s32*,0)=2;
-M2C_FIELD(arg0,s32*,4)=0;
-M2C_FIELD(arg0,s32*,8)=0;
-M2C_FIELD(arg0,s32*,12)=0;
-M2C_FIELD(arg0,s32*,16)=2;
-M2C_FIELD(arg0,s32*,28)=-1;
-M2C_FIELD(arg0,s32*,24)=-1;
-M2C_FIELD(arg0,s32*,32)=-1;
-M2C_FIELD(arg0,s32*,36)=-1;
-M2C_FIELD(arg0,s32*,40)=-1;
-M2C_FIELD(arg0,s32*,44)=-1;
-M2C_FIELD(arg0,s32*,48)=-1;
-M2C_FIELD(arg0,s32*,52)=-1;
-M2C_FIELD(arg0,s32*,56)=-1;
-M2C_FIELD(arg0,s32*,60)=-1;
-M2C_FIELD(arg0,s32*,64)=-1;
-M2C_FIELD(arg0,s32*,68)=-1;
-M2C_FIELD(arg0,s32*,72)=-1;
-M2C_FIELD(arg0,s32*,76)=-1;
-M2C_FIELD(arg0,s32*,80)=-1;
-M2C_FIELD(arg0,s32*,84)=-1;
-M2C_FIELD(arg0,s32*,88)=-1;
-M2C_FIELD(arg0,s32*,92)=-1;
-M2C_FIELD(arg0,s32*,96)=-1;
-M2C_FIELD(arg0,s32*,100)=-1;
-M2C_FIELD(arg0,s32*,104)=-1;
-M2C_FIELD(arg0,s32*,108)=-1;
-M2C_FIELD(arg0,s32*,112)=-1;
-M2C_FIELD(arg0,s32*,116)=-1;
-M2C_FIELD(arg0,s32*,120)=-1;
-M2C_FIELD(arg0,s32*,124)=-1;
-M2C_FIELD(arg0,s32*,128)=-1;
-M2C_FIELD(arg0,s32*,132)=-1;
-M2C_FIELD(arg0,s32*,136)=-1;
-M2C_FIELD(arg0,s32*,140)=-1;
-M2C_FIELD(arg0,s32*,144)=-1;
-M2C_FIELD(arg0,s32*,148)=-1;
-M2C_FIELD(arg0,s32*,152)=-1;
-M2C_FIELD(arg0,s32*,156)=-1;
-M2C_FIELD(arg0,s32*,160)=-1;
-M2C_FIELD(arg0,s32*,164)=-1;
-M2C_FIELD(arg0,s32*,172)=-1;
-M2C_FIELD(arg0,s32*,168)=-1;
-M2C_FIELD(arg0,s32*,180)=-1;
-M2C_FIELD(arg0,s32*,176)=-1;
-M2C_FIELD(arg0,s32*,184)=-1;
-M2C_FIELD(arg0,s32*,188)=-1;
-M2C_FIELD(arg0,s32*,192)=-1;
-M2C_FIELD(arg0,s32*,196)=-1;
-M2C_FIELD(arg0,s32*,200)=-1;
-M2C_FIELD(arg0,s32*,204)=-1;
-M2C_FIELD(arg0,s32*,208)=0;
-M2C_FIELD(arg0,void**,0xD4)=(void*)fn_8026C31C;
-M2C_FIELD(arg0,s32*,216)=0;
-M2C_FIELD(arg0,s32*,220)=0;
-M2C_FIELD(arg0,s32*,224)=0;
-M2C_FIELD(arg0,s32*,228)=0;
-M2C_FIELD(arg0,s32*,232)=0;
-M2C_FIELD(arg0,s32*,236)=0;
-M2C_FIELD(arg0,s32*,240)=0;
-M2C_FIELD(arg0,s32*,244)=0;
-M2C_FIELD(arg0,s32*,248)=0;
-M2C_FIELD(arg0,s32*,252)=0;
-return (s32)arg0;
-}
+s32 fn_8026DE60(void *arg0);
 
 #pragma push
 #pragma opt_propagation off
 #pragma cplusplus off
 s32 fn_8026DFA8(s32 *arg0);
 #pragma cplusplus reset
-s32 fn_8026DFA8(s32 *arg0) {
-extern void *lbl_80476174[];
-if (inline_8026DDDC(arg0) != 0) {
-void *base=lbl_80476174[0];
-void (*callback)(s32,s32);
-M2C_FIELD(base,s32*,8)=0xFF020103;
-callback=M2C_FIELD(base,void (**)(s32,s32),0);
-if(callback!=NULL) callback(M2C_FIELD(base,s32*,4),0xFF020103);
-return 0xFF020103;
-}
-*arg0=1;
-return 0;
-}
+s32 fn_8026DFA8(s32 *arg0);
 #pragma pop
 #pragma cplusplus off
 s32 fn_8026E040(u8 *arg0, s32 arg1, s32 *arg2);
 #pragma cplusplus reset
-s32 fn_8026E040(u8 *arg0, s32 arg1, s32 *arg2) {
-    s32 strncmp(void *, s8 *, s32);
-    extern s8 lbl_803D17E0[];
-
-    *arg2 = 0x120;
-    if (arg1 < 0x120) {
-        return 0;
-    }
-    if (arg0[0] != 0x80) {
-        return 0;
-    }
-    if (arg0[1] != 0) {
-        return 0;
-    }
-    return strncmp(arg0 + 0x11A, lbl_803D17E0, 6) == 0;
-}
+s32 fn_8026E040(u8 *arg0, s32 arg1, s32 *arg2);
 
 #pragma cplusplus off
 void fn_8026E0B8(void *arg0);
 #pragma cplusplus reset
-void fn_8026E0B8(void *arg0) {
-    M2C_UNK fn_8023137C();
-    fn_8023137C(*M2C_FIELD(arg0, s32 **, 0x20AC));
-}
+void fn_8026E0B8(void *arg0);
 
 #pragma cplusplus off
 void fn_8026E0C4(void *arg0);
 #pragma cplusplus reset
-void fn_8026E0C4(void *arg0) {
-    s32 fn_80231540();
-    fn_80231540(*M2C_FIELD(arg0, s32 **, 0x20AC));
-}
+void fn_8026E0C4(void *arg0);
 
 #pragma cplusplus off
 void fn_8026E0D0(void *arg0);
 #pragma cplusplus reset
-void fn_8026E0D0(void *arg0) {
-    fn_802315AC(*M2C_FIELD(arg0, s32 **, 0x20AC));
-}
+void fn_8026E0D0(void *arg0);
 
 #pragma cplusplus off
 void fn_8026E0DC(void *arg0);
 #pragma cplusplus reset
-void fn_8026E0DC(void *arg0) {
-    M2C_UNK fn_80231638(s32);
-    fn_80231638(*M2C_FIELD(arg0, s32 **, 0x20AC));
-}
+void fn_8026E0DC(void *arg0);
 
 #pragma push
 #pragma sdata2_threshold 0
@@ -9290,32 +9104,10 @@ s32 fn_80284B8C(void *arg0, s32 arg1, s32 *arg2);
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
-typedef struct Info8026C31C { u32 words[8]; } Info8026C31C;
 #pragma use_lmw_stmw on
 #pragma cplusplus off
 s32 fn_8026C31C(void *arg0, u8 *arg1, s32 arg2, s32 *arg3, s32 *arg4);
 #pragma cplusplus reset
-s32 fn_8026C31C(void *arg0, u8 *arg1, s32 arg2, s32 *arg3, s32 *arg4) {
-#pragma dont_inline on
-    s32 flags, used, result, index;
-    while (arg2 >= 4) {
-        result=fn_8026C428(arg0,arg1,arg2,&used,&flags);
-        *arg4 |= flags;
-        arg1 += used;
-        arg2 -= used;
-        *arg3 += used;
-        if (!result) break;
-    }
-    if (*arg4 & 0x20000) {
-        if (M2C_FIELD(arg0,s32 *,0x30)) index=0;
-        else {
-            index=2;
-            if (M2C_FIELD(arg0,s32 *,0x34)) index=1;
-        }
-        ((Info8026C31C *)((u8 *)arg0+0x48))[index]=*(Info8026C31C *)((u8 *)arg0+0x28);
-    }
-    return 0;
-}
 #pragma use_lmw_stmw on
 void fn_8026EAF8(void *arg0, u8 *arg1, s32 arg2, s32 *arg3);
 #pragma dont_inline on
