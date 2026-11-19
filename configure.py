@@ -747,7 +747,7 @@ config.libs = [
             Object(Matching, "RVL_SDK/bte/hidd_mgmt.c", mw_version="GC/3.0a3", cflags=cflags_bte),
             Object(Matching, "RVL_SDK/bte/hidd_pm.c", mw_version="GC/3.0a3", cflags=cflags_bte),
             Object(Matching, "RVL_SDK/bte/hidh_api.c", mw_version="GC/3.0a3", cflags=cflags_bte),
-            Object(NonMatching, "RVL_SDK/bte/hidh_conn.c", mw_version="GC/3.0a3", cflags=cflags_bte),
+            Object(Matching, "RVL_SDK/bte/hidh_conn.c", mw_version="GC/3.0a3", cflags=cflags_bte),
             Object(Matching, "RVL_SDK/bte/l2c_api.c", mw_version="GC/3.0a3", cflags=cflags_bte),
             Object(Matching, "RVL_SDK/bte/l2c_csm.c", mw_version="GC/3.0a3", cflags=cflags_bte),
             Object(Matching, "RVL_SDK/bte/l2c_link.c", mw_version="GC/3.0a3", cflags=cflags_bte),

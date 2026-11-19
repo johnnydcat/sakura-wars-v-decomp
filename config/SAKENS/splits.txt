@@ -1258,6 +1258,7 @@ RVL_SDK/bte/hidh_api.c:
 
 RVL_SDK/bte/hidh_conn.c:
 	.text       start:0x802EF0A4 end:0x802F10E4
+	.rodata     start:0x803D7EB8 end:0x803D7EE0
 	.data       start:0x8041D208 end:0x8041D5F0
 
 RVL_SDK/bte/l2c_api.c:

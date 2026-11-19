@@ -155,7 +155,7 @@ void hidh_sec_check_complete_term(BD_ADDR bd_addr, void* p_ref_data, UINT8 res) 
     }
 }
 
-static void hidh_l2cif_connect_ind(BD_ADDR bd_addr, UINT16 l2cap_cid, UINT16 psm, UINT8 l2cap_id) {
+void hidh_l2cif_connect_ind(BD_ADDR bd_addr, UINT16 l2cap_cid, UINT16 psm, UINT8 l2cap_id) {
     tHID_CONN* p_hcon;
     BOOLEAN bAccept = TRUE;
     int i;
@@ -257,7 +257,7 @@ void hidh_sec_check_complete_orig(BD_ADDR bd_addr, void* p_ref_data, UINT8 res) 
     }
 }
 
-static void hidh_l2cif_connect_cfm(UINT16 l2cap_cid, UINT16 result) {
+void hidh_l2cif_connect_cfm(UINT16 l2cap_cid, UINT16 result) {
     UINT8 dhandle;
     tHID_CONN* p_hcon = NULL;
     UINT32 reason;
@@ -303,7 +303,7 @@ static void hidh_l2cif_connect_cfm(UINT16 l2cap_cid, UINT16 result) {
     HIDH_TRACE(EVENT, "HID - got CTRL conn cnf, sent cfg req, CID: 0x%x", l2cap_cid);
 }
 
-static void hidh_l2cif_config_ind(UINT16 l2cap_cid, tL2CAP_CFG_INFO* p_cfg) {
+void hidh_l2cif_config_ind(UINT16 l2cap_cid, tL2CAP_CFG_INFO* p_cfg) {
     UINT8 dhandle;
     tHID_CONN* p_hcon = NULL;
     tHID_HOST_DEV_CTB* p_dev;
@@ -344,7 +344,7 @@ static void hidh_l2cif_config_ind(UINT16 l2cap_cid, tL2CAP_CFG_INFO* p_cfg) {
     }
 }
 
-static void hidh_l2cif_config_cfm(UINT16 l2cap_cid, tL2CAP_CFG_INFO* p_cfg) {
+void hidh_l2cif_config_cfm(UINT16 l2cap_cid, tL2CAP_CFG_INFO* p_cfg) {
     UINT8 dhandle;
     tHID_CONN* p_hcon = NULL;
     UINT32 reason;
@@ -380,7 +380,7 @@ static void hidh_l2cif_config_cfm(UINT16 l2cap_cid, tL2CAP_CFG_INFO* p_cfg) {
     }
 }
 
-static void hidh_l2cif_disconnect_ind(UINT16 l2cap_cid, BOOLEAN ack_needed) {
+void hidh_l2cif_disconnect_ind(UINT16 l2cap_cid, BOOLEAN ack_needed) {
     UINT8 dhandle;
     tHID_CONN* p_hcon = NULL;
     UINT16 disc_res = HCI_SUCCESS;
@@ -425,7 +425,7 @@ static void hidh_l2cif_disconnect_ind(UINT16 l2cap_cid, BOOLEAN ack_needed) {
     }
 }
 
-static void hidh_l2cif_disconnect_cfm(UINT16 l2cap_cid, UINT16 result) {
+void hidh_l2cif_disconnect_cfm(UINT16 l2cap_cid, UINT16 result) {
     UINT8 dhandle;
     tHID_CONN* p_hcon = NULL;
 
@@ -451,7 +451,7 @@ static void hidh_l2cif_disconnect_cfm(UINT16 l2cap_cid, UINT16 result) {
     }
 }
 
-static void hidh_l2cif_cong_ind(UINT16 l2cap_cid, BOOLEAN congested) {
+void hidh_l2cif_cong_ind(UINT16 l2cap_cid, BOOLEAN congested) {
     UINT8 dhandle;
     tHID_CONN* p_hcon = NULL;
 
@@ -471,7 +471,7 @@ static void hidh_l2cif_cong_ind(UINT16 l2cap_cid, BOOLEAN congested) {
         p_hcon->conn_flags &= ~HID_CONN_FLAGS_CONGESTED;
 }
 
-static void hidh_l2cif_data_ind(UINT16 l2cap_cid, BT_HDR* p_msg) {
+void hidh_l2cif_data_ind(UINT16 l2cap_cid, BT_HDR* p_msg) {
     UINT8* p_data = (UINT8*)(p_msg + 1) + p_msg->offset;
     UINT8 ttype;
     UINT8 param;
