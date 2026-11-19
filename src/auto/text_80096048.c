@@ -792,15 +792,15 @@ void fn_80097364(void *arg0) {
 
 void fn_80097380(void *arg0) {
     extern M2C_UNK lbl_8043B210[24];
-    extern const f32 lbl_80571A98;
+
     f32 step;
 
-    if (M2C_FIELD(arg0, f32 *, 0x160) > lbl_80571A98) {
+    if (M2C_FIELD(arg0, f32 *, 0x160) > 0.0f) {
         step = (f32) (u32) lbl_8043B210[0] * M2C_FIELD(&lbl_8043B210, f32 *, 0x44);
         M2C_FIELD(arg0, f32 *, 0x160) -= step;
     }
-    if (M2C_FIELD(arg0, f32 *, 0x160) <= lbl_80571A98) {
-        M2C_FIELD(arg0, f32 *, 0x160) = lbl_80571A98;
+    if (M2C_FIELD(arg0, f32 *, 0x160) <= 0.0f) {
+        M2C_FIELD(arg0, f32 *, 0x160) = 0.0f;
         M2C_FIELD(arg0, s32 *, 4) &= 0x7FFFFFFF;
     }
 }
