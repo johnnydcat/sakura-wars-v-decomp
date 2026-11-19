@@ -38,6 +38,11 @@ extern u8 lbl_804E6A60[], lbl_804E6A84[];
 extern u8 lbl_805705E9, lbl_80570600;
 extern s32 lbl_805705F0;
 extern volatile u16 *__memReg;
+const char* __EXIVersion = "<< RVL_SDK - EXI \trelease build: Feb 27 2009 10:02:03 (0x4302_145) >>";
+static u8 Ecb[0xC0];
+static s32 IDSerialPort1;
+#define Ecb_804E6320 Ecb
+#define IDSerialPort1_80570590 IDSerialPort1
 extern void *__cpReg;
 extern GXDataPointer __GXData;
 typedef void Ret80315350;
@@ -169,64 +174,7 @@ static inline s32 EXIAttachInternal(s32 chan, s32 callback) {
     return 1;
 }
 
-#pragma push
-#pragma scheduling off
-s32 EXIGetID(s32 chan,s32 dev,u32 *id) {
-extern u8 Ecb_804E6320[]; extern s32 IDSerialPort1_80570590;
-s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
-s32 EXISelect(s32,s32,s32); s32 EXIImm(s32,s32*,s32,s32,M2C_UNK); s32 EXISync(s32);
-void __OSMaskInterrupts(u32); void SetExiInterruptMask(s32,void*); void *memmove(void*,void*,u32);
-void UnlockedHandler(s32,void*);s32 EXILock(s32,s32,M2C_UNK);s32 EXIDeselect(s32);s32 __EXIProbe(s32);
-u32 cmd; s32 err,time; u8 *exi; s32 level;
-exi=Ecb_804E6320+(chan<<6);
-if(chan==0 && (u32)dev==2 && IDSerialPort1_80570590){*id=IDSerialPort1_80570590;return 1;}
-if(chan<2 && dev==0){
- if(!__EXIProbe(chan))return 0;
- if(M2C_FIELD(exi,s32*,0x20)==M2C_FIELD(&__EXITimeBase[chan],s32*,0x30C0)){*id=M2C_FIELD(exi,u32*,0x1C);return M2C_FIELD(exi,s32*,0x20);}
- if(!EXIAttachInternal(chan,0))return 0;
- time=M2C_FIELD(&__EXITimeBase[chan],s32*,0x30C0);
-}
-level=OSDisableInterrupts();
-err=!EXILock(chan,dev,(s32)((chan<2 && dev==0)?UnlockedHandler:NULL));
-if(!err){
- err=!EXISelect(chan,dev,0);
- if(!err){
- cmd=0;
- err|=!EXIImm(chan,(s32*)&cmd,2,1,0);err|=!EXISync(chan);
- err|=!EXIImm(chan,(s32*)id,4,0,0);err|=!EXISync(chan);
- err|=!EXIDeselect(chan);
- }
- {
- void (*callback)(s32,s32);s32 count;s32 inner=OSDisableInterrupts();
- if(!(M2C_FIELD(exi,volatile u32*,0xC)&0x10)){OSRestoreInterrupts(inner);}
- else {
- M2C_FIELD(exi,volatile u32*,0xC)&=~0x10;
- SetExiInterruptMask(chan,exi);
- count=M2C_FIELD(exi,s32*,0x24);
- if(count>0){callback=M2C_FIELD(exi,void (**)(s32,s32),0x2C);
- count--;M2C_FIELD(exi,s32*,0x24)=count;
- if(count>0)memmove(exi+0x28,exi+0x30,M2C_FIELD(exi,s32*,0x24)<<3);
- callback(chan,0);}
- OSRestoreInterrupts(inner);
- }}
-}
-OSRestoreInterrupts(level);
-if(chan<2 && dev==0){
- {s32 inner=OSDisableInterrupts();
- if(!(M2C_FIELD(exi,volatile u32*,0xC)&8)){OSRestoreInterrupts(inner);}
- else if((M2C_FIELD(exi,volatile u32*,0xC)&0x10) && M2C_FIELD(exi,s32*,0x18)==0){OSRestoreInterrupts(inner);}
- else{M2C_FIELD(exi,volatile u32*,0xC)&=~8;__OSMaskInterrupts(0x500000U>>(chan*3));OSRestoreInterrupts(inner);}
- }
- level=OSDisableInterrupts();
- err|=time!=M2C_FIELD(&__EXITimeBase[chan],s32*,0x30C0);
- if(!err){M2C_FIELD(exi,u32*,0x1C)=*id;M2C_FIELD(exi,s32*,0x20)=time;}
- OSRestoreInterrupts(level);
- if(err)return 0;
- return M2C_FIELD(exi,s32*,0x20);
-}return !err;
-}
-#pragma global_optimizer reset
-#pragma pop
+s32 EXIGetID(s32 chan,s32 dev,u32 *id);
 extern volatile s32 lbl_805704B8;
 
 #pragma cplusplus on
@@ -402,13 +350,13 @@ typedef struct GXFifoSave {
     u8 state[0x600];
     u8 cpuFifo[0x80];
 } GXFifoSave;
-static u8 lbl_804E6AA8[0x80];
-static u8 lbl_804E6B28[0x600];
-static u8 lbl_804E7128[0x80];
-__declspec(section ".rodata") u8 lbl_804E5EE0[0x8C];
-__declspec(section ".rodata") u8 lbl_804E5F6C[0xD4];
-__declspec(section ".rodata") static u8 lbl_804E60C0[0x80];
-__declspec(section ".rodata") static u8 __ErrorInfo[0x80];
+
+
+
+extern u8 lbl_804E5EE0[0x8C];
+extern u8 lbl_804E5F6C[0xD4];
+
+extern u8 __ErrorInfo[0x80];
 #pragma cplusplus on
 extern "C" void *fn_80331300(void *, u16);
 struct VGroup {
@@ -1022,110 +970,9 @@ s32 DVDLowInquiry(s32 arg0, s32 arg1);
 #pragma global_optimizer off
 M2C_UNK DVDLowRequestError(void (*arg0)(void));
 #pragma pop
-#pragma push
-#pragma scheduling off
-#pragma opt_propagation off
-s32 __EXIProbe(s32 chan) {
-extern u8 Ecb_804E6320[];
-M2C_UNK OSDisableInterrupts(void);
-M2C_UNK OSRestoreInterrupts(M2C_UNK);
-u64 OSGetTime(void);
-u8 *exi=Ecb_804E6320+(chan<<6);
-s32 level, present;
-u32 status;
-u32 base, offset;
-u8 *regs;
-u8 *cached;
-s32 now;
-if(chan==2) return 1;
-present=1;
-level=OSDisableInterrupts();
-offset=chan*0x14;
-base=0xCD000000;
-regs=(u8 *)(base+offset);
-status=M2C_FIELD(regs,volatile u32 *,0x6800);
-if(!(M2C_FIELD(exi,u32 *,0xC)&8)) {
-if(status&0x800) {
-M2C_FIELD(regs,volatile u32 *,0x6800)=(M2C_FIELD(regs,volatile u32 *,0x6800)&0x7F5)|0x800;
-M2C_FIELD(exi,s32 *,0x20)=0;
-offset=chan<<2;
-M2C_FIELD((u8*)__EXITimeBase+offset,s32 *,0x30C0)=0;
-}
-if(status&0x1000) {
-{ s64 time=OSGetTime();
-cached=(u8 *)0x80000000;
-now=(s32)(time/((M2C_FIELD(cached,u32 *,0xF8)>>2)/1000)/100)+1;
-offset=chan<<2;
-regs=cached+offset;
-}
-if(M2C_FIELD(regs,s32 *,0x30C0)==0) M2C_FIELD(regs,s32 *,0x30C0)=now;
-if(now-M2C_FIELD(regs,s32 *,0x30C0)<3) present=0;
-} else {
-M2C_FIELD(exi,s32 *,0x20)=0;
-offset=chan<<2;
-M2C_FIELD((u8*)__EXITimeBase+offset,s32 *,0x30C0)=0;
-present=0;
-}
-} else if(!(status&0x1000) || (status&0x800)) {
-M2C_FIELD(exi,s32 *,0x20)=0;
-offset=chan<<2;
-M2C_FIELD((u8*)__EXITimeBase+offset,s32 *,0x30C0)=0;
-present=0;
-}
-OSRestoreInterrupts(level);
-return present;
-}
-#pragma pop
+s32 __EXIProbe(s32 chan);
 
-#pragma push
-#pragma scheduling off
-#pragma opt_propagation off
-s32 EXISelect(s32 chan, s32 dev, s32 freq) {
-    extern u8 Ecb_804E6320[];
-    s32 OSDisableInterrupts();
-    M2C_UNK OSRestoreInterrupts(s32);
-    s32 __EXIProbe(s32);
-    void __OSMaskInterrupts(u32);
-    u8 *exi;
-    u32 reg;
-    u8 *regs;
-    u32 base;
-    u32 offset;
-    s32 level;
-
-    exi = Ecb_804E6320 + (chan << 6);
-    level = OSDisableInterrupts();
-    if ((M2C_FIELD(exi, volatile u32 *, 0xC) & 4) ||
-        (chan != 2 &&
-         ((dev == 0 && !(M2C_FIELD(exi, volatile u32 *, 0xC) & 8) && (__EXIProbe(chan) == 0)) ||
-          !(M2C_FIELD(exi, volatile u32 *, 0xC) & 0x10) ||
-          (M2C_FIELD(exi, u32 *, 0x18) != (u32)dev)))) {
-        OSRestoreInterrupts(level);
-        return 0;
-    }
-    M2C_FIELD(exi, volatile u32 *, 0xC) |= 4;
-    offset = chan * 0x14;
-    base = 0xCD000000;
-    regs = (u8 *)(base + offset);
-    reg = M2C_FIELD(regs, volatile u32 *, 0x6800);
-    reg &= 0x405;
-    reg |= freq << 4;
-    reg |= (1 << dev) << 7;
-    M2C_FIELD(regs, volatile u32 *, 0x6800) = reg;
-    if (M2C_FIELD(exi, volatile u32 *, 0xC) & 8) {
-        switch (chan) {
-        case 0:
-            __OSMaskInterrupts(0x100000);
-            break;
-        case 1:
-            __OSMaskInterrupts(0x20000);
-            break;
-        }
-    }
-    OSRestoreInterrupts(level);
-    return 1;
-}
-#pragma pop
+s32 EXISelect(s32 chan, s32 dev, s32 freq);
 
 s32 DVDLowSetSpinupFlag(s32 arg0);
 
@@ -1395,6 +1242,61 @@ s32 fn_8030DB40(s32 arg0, s32 arg1) {
     return prev;
 }
 
+#pragma push
+#pragma scheduling off
+#pragma opt_propagation off
+s32 __EXIProbe(s32 chan) {
+extern u8 Ecb_804E6320[];
+M2C_UNK OSDisableInterrupts(void);
+M2C_UNK OSRestoreInterrupts(M2C_UNK);
+u64 OSGetTime(void);
+u8 *exi=Ecb_804E6320+(chan<<6);
+s32 level, present;
+u32 status;
+u32 base, offset;
+u8 *regs;
+u8 *cached;
+s32 now;
+if(chan==2) return 1;
+present=1;
+level=OSDisableInterrupts();
+offset=chan*0x14;
+base=0xCD000000;
+regs=(u8 *)(base+offset);
+status=M2C_FIELD(regs,volatile u32 *,0x6800);
+if(!(M2C_FIELD(exi,u32 *,0xC)&8)) {
+if(status&0x800) {
+M2C_FIELD(regs,volatile u32 *,0x6800)=(M2C_FIELD(regs,volatile u32 *,0x6800)&0x7F5)|0x800;
+M2C_FIELD(exi,s32 *,0x20)=0;
+offset=chan<<2;
+M2C_FIELD((u8*)__EXITimeBase+offset,s32 *,0x30C0)=0;
+}
+if(status&0x1000) {
+{ s64 time=OSGetTime();
+cached=(u8 *)0x80000000;
+now=(s32)(time/((M2C_FIELD(cached,u32 *,0xF8)>>2)/1000)/100)+1;
+offset=chan<<2;
+regs=cached+offset;
+}
+if(M2C_FIELD(regs,s32 *,0x30C0)==0) M2C_FIELD(regs,s32 *,0x30C0)=now;
+if(now-M2C_FIELD(regs,s32 *,0x30C0)<3) present=0;
+} else {
+M2C_FIELD(exi,s32 *,0x20)=0;
+offset=chan<<2;
+M2C_FIELD((u8*)__EXITimeBase+offset,s32 *,0x30C0)=0;
+present=0;
+}
+} else if(!(status&0x1000) || (status&0x800)) {
+M2C_FIELD(exi,s32 *,0x20)=0;
+offset=chan<<2;
+M2C_FIELD((u8*)__EXITimeBase+offset,s32 *,0x30C0)=0;
+present=0;
+}
+OSRestoreInterrupts(level);
+return present;
+}
+#pragma pop
+
 s32 fn_8030DD50(s32 chan, s32 callback) {
 extern u8 Ecb_804E6320[];
 s32 __EXIProbe(s32);
@@ -1455,6 +1357,56 @@ s32 fn_8030DE70(s32 arg0) {
     OSRestoreInterrupts(level);
     return 1;
 }
+
+#pragma push
+#pragma scheduling off
+#pragma opt_propagation off
+s32 EXISelect(s32 chan, s32 dev, s32 freq) {
+    extern u8 Ecb_804E6320[];
+    s32 OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts(s32);
+    s32 __EXIProbe(s32);
+    void __OSMaskInterrupts(u32);
+    u8 *exi;
+    u32 reg;
+    u8 *regs;
+    u32 base;
+    u32 offset;
+    s32 level;
+
+    exi = Ecb_804E6320 + (chan << 6);
+    level = OSDisableInterrupts();
+    if ((M2C_FIELD(exi, volatile u32 *, 0xC) & 4) ||
+        (chan != 2 &&
+         ((dev == 0 && !(M2C_FIELD(exi, volatile u32 *, 0xC) & 8) && (__EXIProbe(chan) == 0)) ||
+          !(M2C_FIELD(exi, volatile u32 *, 0xC) & 0x10) ||
+          (M2C_FIELD(exi, u32 *, 0x18) != (u32)dev)))) {
+        OSRestoreInterrupts(level);
+        return 0;
+    }
+    M2C_FIELD(exi, volatile u32 *, 0xC) |= 4;
+    offset = chan * 0x14;
+    base = 0xCD000000;
+    regs = (u8 *)(base + offset);
+    reg = M2C_FIELD(regs, volatile u32 *, 0x6800);
+    reg &= 0x405;
+    reg |= freq << 4;
+    reg |= (1 << dev) << 7;
+    M2C_FIELD(regs, volatile u32 *, 0x6800) = reg;
+    if (M2C_FIELD(exi, volatile u32 *, 0xC) & 8) {
+        switch (chan) {
+        case 0:
+            __OSMaskInterrupts(0x100000);
+            break;
+        case 1:
+            __OSMaskInterrupts(0x20000);
+            break;
+        }
+    }
+    OSRestoreInterrupts(level);
+    return 1;
+}
+#pragma pop
 
 s32 EXIDeselect(s32 arg0) {
     extern u8 Ecb_804E6320[];
@@ -1596,7 +1548,6 @@ void EXIInit(void) {
     void TCIntrruptHandler(s16, void *);
     void EXTIntrruptHandler(s16, void *);
     extern s32 __OSInIPL;
-    extern s32 __EXIVersion;
     extern s32 IDSerialPort1_80570590;
     extern u8 Ecb_804E6320[];
     u32 id;
@@ -1637,7 +1588,7 @@ void EXIInit(void) {
     } else if (EXIGetID(1, 0, &id) != 0 && id == 0x07010000) {
         __OSEnableBarnacle(0, 2);
     }
-    OSRegisterVersion(__EXIVersion);
+    OSRegisterVersion((s32)__EXIVersion);
 }
 #pragma global_optimizer reset
 s32 EXILock(s32 arg0, s32 arg1, M2C_UNK arg2) {
@@ -1717,6 +1668,68 @@ void UnlockedHandler(s32 arg0, void *arg1) {
 
     EXIGetID(arg0, 0, &id);
 }
+
+#pragma push
+#pragma scheduling off
+#pragma auto_inline off
+#pragma dont_inline off
+#pragma always_inline on
+s32 EXIGetID(s32 chan,s32 dev,u32 *id) {
+extern u8 Ecb_804E6320[]; extern s32 IDSerialPort1_80570590;
+s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
+s32 EXISelect(s32,s32,s32); s32 EXIImm(s32,s32*,s32,s32,M2C_UNK); s32 EXISync(s32);
+void __OSMaskInterrupts(u32); void SetExiInterruptMask(s32,void*); void *memmove(void*,void*,u32);
+void UnlockedHandler(s32,void*);s32 EXILock(s32,s32,M2C_UNK);s32 EXIDeselect(s32);s32 __EXIProbe(s32);
+u32 cmd; s32 err,time; u8 *exi; s32 level;
+exi=Ecb_804E6320+(chan<<6);
+if(chan==0 && (u32)dev==2 && IDSerialPort1_80570590){*id=IDSerialPort1_80570590;return 1;}
+if(chan<2 && dev==0){
+ if(!__EXIProbe(chan))return 0;
+ if(M2C_FIELD(exi,s32*,0x20)==M2C_FIELD(&__EXITimeBase[chan],s32*,0x30C0)){*id=M2C_FIELD(exi,u32*,0x1C);return M2C_FIELD(exi,s32*,0x20);}
+ if(!EXIAttachInternal(chan,0))return 0;
+ time=M2C_FIELD(&__EXITimeBase[chan],s32*,0x30C0);
+}
+level=OSDisableInterrupts();
+err=!EXILock(chan,dev,(s32)((chan<2 && dev==0)?UnlockedHandler:NULL));
+if(!err){
+ err=!EXISelect(chan,dev,0);
+ if(!err){
+ cmd=0;
+ err|=!EXIImm(chan,(s32*)&cmd,2,1,0);err|=!EXISync(chan);
+ err|=!EXIImm(chan,(s32*)id,4,0,0);err|=!EXISync(chan);
+ err|=!EXIDeselect(chan);
+ }
+ {
+ void (*callback)(s32,s32);s32 count;s32 inner=OSDisableInterrupts();
+ if(!(M2C_FIELD(exi,volatile u32*,0xC)&0x10)){OSRestoreInterrupts(inner);}
+ else {
+ M2C_FIELD(exi,volatile u32*,0xC)&=~0x10;
+ SetExiInterruptMask(chan,exi);
+ count=M2C_FIELD(exi,s32*,0x24);
+ if(count>0){callback=M2C_FIELD(exi,void (**)(s32,s32),0x2C);
+ count--;M2C_FIELD(exi,s32*,0x24)=count;
+ if(count>0)memmove(exi+0x28,exi+0x30,M2C_FIELD(exi,s32*,0x24)<<3);
+ callback(chan,0);}
+ OSRestoreInterrupts(inner);
+ }}
+}
+OSRestoreInterrupts(level);
+if(chan<2 && dev==0){
+ {s32 inner=OSDisableInterrupts();
+ if(!(M2C_FIELD(exi,volatile u32*,0xC)&8)){OSRestoreInterrupts(inner);}
+ else if((M2C_FIELD(exi,volatile u32*,0xC)&0x10) && M2C_FIELD(exi,s32*,0x18)==0){OSRestoreInterrupts(inner);}
+ else{M2C_FIELD(exi,volatile u32*,0xC)&=~8;__OSMaskInterrupts(0x500000U>>(chan*3));OSRestoreInterrupts(inner);}
+ }
+ level=OSDisableInterrupts();
+ err|=time!=M2C_FIELD(&__EXITimeBase[chan],s32*,0x30C0);
+ if(!err){M2C_FIELD(exi,u32*,0x1C)=*id;M2C_FIELD(exi,s32*,0x20)=time;}
+ OSRestoreInterrupts(level);
+ if(err)return 0;
+ return M2C_FIELD(exi,s32*,0x20);
+}return !err;
+}
+#pragma global_optimizer reset
+#pragma pop
 #pragma pop
 u32 ProbeBarnacle(s32 arg0, s32 arg1, s32 *arg2);
 

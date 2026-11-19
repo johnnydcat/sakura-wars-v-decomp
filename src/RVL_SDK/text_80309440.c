@@ -349,13 +349,10 @@ typedef struct GXFifoSave {
     u8 state[0x600];
     u8 cpuFifo[0x80];
 } GXFifoSave;
-static u8 lbl_804E6AA8[0x80];
-static u8 lbl_804E6B28[0x600];
-static u8 lbl_804E7128[0x80];
-__declspec(section ".rodata") u8 lbl_804E5EE0[0x8C];
-__declspec(section ".rodata") u8 lbl_804E5F6C[0xD4];
-__declspec(section ".rodata") static u8 lbl_804E60C0[0x80];
-__declspec(section ".rodata") static u8 __ErrorInfo[0x80];
+u8 lbl_804E5EE0[0x8C];
+u8 lbl_804E5F6C[0xD4];
+static u8 lbl_804E60C0[0x80];
+u8 __ErrorInfo[0x80];
 #pragma cplusplus on
 extern "C" void *fn_80331300(void *, u16);
 struct VGroup {
@@ -862,6 +859,12 @@ s32 __DVDCheckWaitingQueue(void);
 s32 __DVDGetNextWaitingQueue(void);
 
 s32 __DVDDequeueWaitingQueue(DVDQueue *block);
+
+u8 lbl_80420740[] = "/shared2/test2/dvderror.dat";
+u8 lbl_8042075C[] = "/shared2/test2";
+void (*lbl_80570540[2])(s32, s32);
+s32 lbl_8057053C;
+s32 lbl_80570538;
 
 void fn_80309440(s32 arg0) {
     extern void (*lbl_80570540[2])(s32, s32);

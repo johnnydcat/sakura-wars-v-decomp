@@ -1360,11 +1360,10 @@ RVL_SDK/db/db.c:
 	.sbss       start:0x80570450 end:0x80570458
 
 RVL_SDK/dsp/dsp.c:
-	.text       start:0x80302E10 end:0x80302F30
+	.text       start:0x80302E10 end:0x803030AC
+	.data       start:0x80420008 end:0x80420088
 	.sdata      start:0x8056F740 end:0x8056F748
-
-RVL_SDK/text_80302F30.c:
-	.text       start:0x80302F30 end:0x803030AC
+	.sbss       start:0x80570458 end:0x80570460
 
 RVL_SDK/dsp/dsp_debug.c:
 	.text       start:0x803030B0 end:0x80303100 align:16
@@ -1372,10 +1371,13 @@ RVL_SDK/dsp/dsp_debug.c:
 RVL_SDK/text_80303100.c:
 	.text       start:0x80303100 end:0x80303998
 	.data       start:0x80420088 end:0x804201C8
+	.sbss       start:0x80570460 end:0x80570478
 
 RVL_SDK/dvd/dvdfs.c:
 	.text       start:0x803039A0 end:0x80304438 align:16
+	.data       start:0x804201C8 end:0x80420330
 	.sdata      start:0x8056F748 end:0x8056F758
+	.sbss       start:0x80570478 end:0x80570498
 
 RVL_SDK/dvd/dvd.c:
 	.text       start:0x80304440 end:0x803091B4 align:16
@@ -1390,6 +1392,9 @@ RVL_SDK/dvd/dvdqueue.c:
 
 RVL_SDK/text_80309440.c:
 	.text       start:0x80309440 end:0x80309E58
+	.data       start:0x80420740 end:0x80420770
+	.bss        start:0x804E5EE0 end:0x804E6140
+	.sbss       start:0x80570538 end:0x80570548
 
 RVL_SDK/dvd/dvdidutils.c:
 	.text       start:0x80309E60 end:0x80309F50 align:16
@@ -1399,6 +1404,12 @@ RVL_SDK/text_80309F50.c:
 
 RVL_SDK/dvd/dvdDeviceError.c:
 	.text       start:0x8030A0C0 end:0x8030A34C align:16
+	.rodata     start:0x803D8028 end:0x803D8048
+	.data       start:0x80420F38 end:0x804210D0
+	.bss        start:0x804E6140 end:0x804E6160
+	.sdata      start:0x8056F778 end:0x8056F780
+	.sbss       start:0x80570550 end:0x80570558
+	.sdata2     start:0x805753E0 end:0x805753E8
 
 RVL_SDK/dvd/dvd_broadway.c:
 	.text       start:0x8030A350 end:0x8030C9F8 align:16
@@ -1408,17 +1419,19 @@ RVL_SDK/dvd/dvd_broadway.c:
 	.sbss       start:0x80570558 end:0x80570580
 
 RVL_SDK/esp/esp.c:
-	.text       start:0x8030CA00 end:0x8030CF48 align:16
+	.text       start:0x8030CA00 end:0x8030D020 align:16
 	.sdata      start:0x8056F790 end:0x8056F7A0
-
-RVL_SDK/text_8030CF50.c:
-	.text       start:0x8030CF50 end:0x8030D020 align:16
 
 RVL_SDK/euart/euart.c:
 	.text       start:0x8030D020 end:0x8030D3A0
+	.sbss       start:0x80570580 end:0x80570590
 
 RVL_SDK/text_8030D3A0.c:
 	.text       start:0x8030D3A0 end:0x8030EC98
+	.data       start:0x80421FD8 end:0x80422020
+	.bss        start:0x804E6320 end:0x804E63E0
+	.sdata      start:0x8056F7A0 end:0x8056F7A8
+	.sbss       start:0x80570590 end:0x80570598
 
 RVL_SDK/exi/EXIUart.c:
 	.text       start:0x8030ECA0 end:0x8030EFDC align:16
@@ -1426,9 +1439,13 @@ RVL_SDK/exi/EXIUart.c:
 
 RVL_SDK/exi/EXICommon.c:
 	.text       start:0x8030EFE0 end:0x8030F168 align:16
+	.sdata2     start:0x805753E8 end:0x805753F0
 
 RVL_SDK/text_8030F170.c:
 	.text       start:0x8030F170 end:0x80310660 align:16
+	.data       start:0x80422020 end:0x80422060
+	.sdata      start:0x8056F7A8 end:0x8056F7B8
+	.sbss       start:0x805705A8 end:0x805705C0
 
 RVL_SDK/gx/GXInit.c:
 	.text       start:0x80310660 end:0x803117F0
@@ -1467,14 +1484,13 @@ RVL_SDK/gx/GXFrameBuf.c:
 
 RVL_SDK/gx/GXLight.c:
 	.text       start:0x80314730 end:0x80314B74 align:16
-
-RVL_SDK/text_80314B80.c:
-	.text       start:0x80314B80 end:0x80315138 align:16
-	.data       start:0x80422508 end:0x80422730
-	.sdata2     start:0x80575438 end:0x80575440
+	.sdata2     start:0x80575420 end:0x80575430
 
 RVL_SDK/gx/GXTexture.c:
-	.text       start:0x80315140 end:0x80315B30 align:16
+	.text       start:0x80314B80 end:0x80315B30 align:16
+	.data       start:0x80422508 end:0x80422730
+	.sdata      start:0x8056F7D0 end:0x8056F810
+	.sdata2     start:0x80575430 end:0x80575458
 
 RVL_SDK/gx/GXBump.c:
 	.text       start:0x80315B30 end:0x80315F84
@@ -1486,9 +1502,12 @@ RVL_SDK/gx/GXTev.c:
 
 RVL_SDK/text_80316660.c:
 	.text       start:0x80316660 end:0x80316E84 align:16
+	.bss        start:0x804E6AA8 end:0x804E71A8
+	.sdata2     start:0x80575460 end:0x80575498
 
 RVL_SDK/gx/GXTransform.c:
 	.text       start:0x80316E90 end:0x80317378 align:16
+	.sdata2     start:0x80575498 end:0x805754A8
 
 RVL_SDK/gx/GXPerf.c:
 	.text       start:0x80317380 end:0x80317BB0 align:16

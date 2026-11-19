@@ -349,13 +349,13 @@ typedef struct GXFifoSave {
     u8 state[0x600];
     u8 cpuFifo[0x80];
 } GXFifoSave;
-static u8 lbl_804E6AA8[0x80];
-static u8 lbl_804E6B28[0x600];
-static u8 lbl_804E7128[0x80];
-__declspec(section ".rodata") u8 lbl_804E5EE0[0x8C];
-__declspec(section ".rodata") u8 lbl_804E5F6C[0xD4];
-__declspec(section ".rodata") static u8 lbl_804E60C0[0x80];
-__declspec(section ".rodata") static u8 __ErrorInfo[0x80];
+
+
+
+extern u8 lbl_804E5EE0[0x8C];
+extern u8 lbl_804E5F6C[0xD4];
+
+extern u8 __ErrorInfo[0x80];
 #pragma cplusplus on
 extern "C" void *fn_80331300(void *, u16);
 struct VGroup {
@@ -1127,6 +1127,13 @@ void __OSEnableBarnacle(s32 arg0,s32 arg1);
 
 s32 EXIWriteReg(s32 chan, s32 dev, u32 addr, u8 *buf, s32 size);
 
+static s32 __fsFd_8056F7A8 = -1;
+static s32 hId_805705BC;
+static u32 lbl_805705B8;
+static u32 lbl_805705B4;
+static s32 lbl_805705B0;
+static u32 __devfs_805705AC;
+static s32 __fsInitialized_805705A8;
 s32 ISFS_OpenLib(void) {
 u32 IPCGetBufferLo(void);
 u32 IPCGetBufferHi(void);
@@ -1135,8 +1142,6 @@ s32 IOS_Open(s32 *, s32);
 s32 iosCreateHeap(void *, u32);
 char *strcpy(char *, const char *);
 M2C_UNK OSReport(const void *, ...);
-extern s32 __fsInitialized_805705A8, __fsFd_8056F7A8, hId_805705BC;
-extern u32 lbl_805705B4, lbl_805705B8, __devfs_805705AC;
 s32 result=0;
 u32 base;
 s32 fd;

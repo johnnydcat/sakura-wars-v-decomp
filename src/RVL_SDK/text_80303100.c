@@ -1,5 +1,17 @@
 /* Functions from 0x80303100 to 0x80303998, split off text_80303100.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
+#define lbl_80570474 __DSP_curr_task
+#define lbl_80570470 __DSP_first_task
+#define lbl_8057046C __DSP_last_task
+#define lbl_80570468 __DSP_tmp_task
+#define lbl_80570464 __DSP_rude_task
+#define lbl_80570460 __DSP_rude_task_pending
+void *lbl_80570474;
+void *lbl_80570470;
+void *lbl_8057046C;
+void *lbl_80570468;
+void *lbl_80570464;
+s32 lbl_80570460;
 typedef void *GXDataPointer;
 extern GXDataPointer const __GXDataC;
 #pragma push
@@ -349,13 +361,13 @@ typedef struct GXFifoSave {
     u8 state[0x600];
     u8 cpuFifo[0x80];
 } GXFifoSave;
-static u8 lbl_804E6AA8[0x80];
-static u8 lbl_804E6B28[0x600];
-static u8 lbl_804E7128[0x80];
-__declspec(section ".rodata") u8 lbl_804E5EE0[0x8C];
-__declspec(section ".rodata") u8 lbl_804E5F6C[0xD4];
-__declspec(section ".rodata") static u8 lbl_804E60C0[0x80];
-__declspec(section ".rodata") static u8 __ErrorInfo[0x80];
+
+
+
+extern u8 lbl_804E5EE0[0x8C];
+extern u8 lbl_804E5F6C[0xD4];
+
+extern u8 __ErrorInfo[0x80];
 #pragma cplusplus on
 extern "C" void *fn_80331300(void *, u16);
 struct VGroup {
@@ -886,6 +898,22 @@ void fn_80303870(void *arg0) {
         M2C_FIELD(arg0, void **, 0x3C) = lbl_8057046C;
         lbl_8057046C = arg0;
     }
+}
+
+
+/* __DSP_add_task: dead-stripped from the game, but its debug string is in the file's .data */
+void __DSP_add_task(void *task) {
+    if (lbl_8057046C == NULL) {
+        lbl_80570470 = lbl_8057046C = lbl_80570474 = task;
+        M2C_FIELD(task, void **, 0x38) = M2C_FIELD(task, void **, 0x3C) = NULL;
+    } else {
+        M2C_FIELD(lbl_8057046C, void **, 0x38) = task;
+        M2C_FIELD(task, void **, 0x38) = NULL;
+        M2C_FIELD(task, void **, 0x3C) = lbl_8057046C;
+        lbl_8057046C = task;
+    }
+    M2C_FIELD(task, u32 *, 0) = 0;
+    __DSP_debug_printf((s32) "__DSP_add_task() : Added task    : 0x%08X\n", task);
 }
 
 void fn_80303910(DSPTask *task) {

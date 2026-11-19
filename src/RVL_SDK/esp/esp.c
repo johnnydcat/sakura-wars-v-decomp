@@ -1,4 +1,4 @@
-/* Wii SDK: 0x8030CA00 to 0x8030CF48. From the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0);
+/* Wii SDK: 0x8030CA00 to 0x8030D020. From the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0);
    identical code here (every function in it matches). */
 #include "revolution/esp.h"
 #include "revolution/ipc/ipcclt.h"
@@ -285,7 +285,7 @@ out:
     return rv;
 }
 
-s32 ESP_GetConsumption(ESTicketId ticketId, ESLpEntry* entries, u32* nEntries) {
+s32 fn_8030CF50(ESTicketId ticketId, ESLpEntry* entries, u32* nEntries) {
     s32 rv = 0;
     u8 __esBuf[256] __attribute__ ((aligned(32)));
     IOSIoVector* v = (IOSIoVector *)(__esBuf + 256 - 6 * sizeof(IOSIoVector));

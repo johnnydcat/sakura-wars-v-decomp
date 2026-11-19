@@ -1,5 +1,8 @@
 /* Wii SDK: from the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0); here its functions from 0x803039A0 to 0x80304438
    are identical to the game's. */
+/* names this game's symbols.txt has for these functions */
+#define DVDCancel fn_80308C10
+#define DVDReadAbsAsyncPrio fn_80308500
 #include "revolution/dvd.h"
 #include "revolution/os.h"
 #include "revolution/os/OSBootInfo.h"
@@ -267,7 +270,7 @@ BOOL DVDReadAsyncPrio(DVDFileInfo* fileInfo, void* addr, s32 length, s32 offset,
     return TRUE;
 }
 
-static void cbForReadAsync(s32 result, DVDCommandBlock* block) {
+void cbForReadAsync(s32 result, DVDCommandBlock* block) {
     DVDFileInfo* fileInfo = (DVDFileInfo*)((char*)block - offsetof(DVDFileInfo, cb));
 
     if (fileInfo->callback) {
@@ -324,7 +327,7 @@ s32 DVDReadPrio(DVDFileInfo* fileInfo, void* addr, s32 length, s32 offset, s32 p
     return retVal;
 }
 
-static void cbForReadSync(s32 result, DVDCommandBlock* block) {
+void cbForReadSync(s32 result, DVDCommandBlock* block) {
     OSWakeupThread(&__DVDThreadQueue);
 }
 

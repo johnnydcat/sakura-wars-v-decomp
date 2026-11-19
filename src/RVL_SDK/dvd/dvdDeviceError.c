@@ -154,28 +154,44 @@ fatal:
     return FALSE;
 }
 
+/* strings as the game's bytes (Shift-JIS Japanese, Latin-1 accents) */
 const char* const __DVDDeviceErrorMessage[] = {
-    "\n\n\nエラーコード００１。\n"
-    "不明なデバイスが見つかりました。",
-
-    "\n\n\nError #001,\n"
+    "\n"
+    "\n"
+    "\n"
+    "\x83G\x83\x89\x81[\x83R\x81[\x83h\x82O\x82O\x82P\x81" "B\n"
+    "\x95s\x96\xbe\x82\xc8\x83" "f\x83o\x83" "C\x83X\x82\xaa\x8c\xa9\x82\xc2\x82\xa9\x82\xe8\x82\xdc\x82\xb5\x82\xbd\x81" "B",
+    "\n"
+    "\n"
+    "\n"
+    "Error #001,\n"
     "unauthorized device has been detected.",
-
-    "\n\n\nFehler #001:\n"
-    "Es wurde eine unzul舖sige Komponente\n"
+    "\n"
+    "\n"
+    "\n"
+    "Fehler #001:\n"
+    "Es wurde eine unzul\xe4ssige Komponente\n"
     "entdeckt.",
-
-    "\n\n\nErreur 001:\n"
+    "\n"
+    "\n"
+    "\n"
+    "Erreur 001:\n"
     "un dispositif non autoris\xe9 a \xe9t\xe9 d\xe9tect\xe9.",
-
-    "\n\n\nError 001:\n"
+    "\n"
+    "\n"
+    "\n"
+    "Error 001:\n"
     "Se ha detectado un dispositivo no\n"
     "autorizado.",
-
-    "\n\n\nErrore #001:\n"
+    "\n"
+    "\n"
+    "\n"
+    "Errore #001:\n"
     "rilevato un dispositivo non autorizzato.",
-
-    "\n\n\nFout #001:\n"
+    "\n"
+    "\n"
+    "\n"
+    "Fout #001:\n"
     "ongeoorloofd onderdeel gevonden."
 };
 

@@ -1,5 +1,5 @@
-/* Wii SDK: from the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0); here its functions from 0x80315140 to 0x80315B30
-   are identical to the game's. */
+/* Wii SDK: 0x80314B80 to 0x80315B30. From the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0); the functions the
+   game names by address carry its fn_ names, fn_80315110 (min/mag filter setter) is new in this SDK. */
 #include "private/ra_gen.h"
 #include "revolution/gx/GXCommandList.h"
 #include "revolution/gx/GXTypes.h"
@@ -116,7 +116,7 @@ static void __GXGetTexTileShift(GXTexFmt fmt, u32* rowTileS, u32* colTileS) {
     return;
 }
 
-u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, GXBool mipmap, u8 max_lod) {
+u32 fn_80314B80(u16 width, u16 height, u32 format, GXBool mipmap, u8 max_lod) {
     u32 tileShiftX, tileShiftY, tileBytes;
     u32 bufferSize, nx, ny, level;
 
@@ -153,7 +153,7 @@ u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, GXBool mipmap, u8 max_
     return bufferSize;
 }
 
-void __GetImageTileCount(GXTexFmt fmt, u16 wd, u16 ht, u32* rowTiles, u32* colTiles, u32* cmpTiles) {
+void fn_80314CB0(GXTexFmt fmt, u16 wd, u16 ht, u32* rowTiles, u32* colTiles, u32* cmpTiles) {
     u32 texRowShift, texColShift;
 
     __GXGetTexTileShift(fmt, &texRowShift, &texColShift);
@@ -169,7 +169,7 @@ void __GetImageTileCount(GXTexFmt fmt, u16 wd, u16 ht, u32* rowTiles, u32* colTi
     return;
 }
 
-void GXInitTexObj(GXTexObj* obj, void* image_ptr, u16 width, u16 height, GXTexFmt format, GXTexWrapMode wrap_s, GXTexWrapMode wrap_t, GXBool mipmap) {
+void fn_80314D70(GXTexObj* obj, void* image_ptr, u16 width, u16 height, GXTexFmt format, GXTexWrapMode wrap_s, GXTexWrapMode wrap_t, GXBool mipmap) {
     u32 imageBase;
     u32 maxLOD;
     u16 rowT, colT;
@@ -262,17 +262,17 @@ void GXInitTexObj(GXTexObj* obj, void* image_ptr, u16 width, u16 height, GXTexFm
     t->flags |= 2;
 }
 
-void GXInitTexObjCI(GXTexObj* obj, void* image_ptr, u16 width, u16 height, GXCITexFmt format, GXTexWrapMode wrap_s, GXTexWrapMode wrap_t,
+void fn_80314F80(GXTexObj* obj, void* image_ptr, u16 width, u16 height, GXCITexFmt format, GXTexWrapMode wrap_s, GXTexWrapMode wrap_t,
                     GXBool mipmap, u32 tlut_name) {
     GX_SETUP_TEXOBJ(t, obj)
 
-    GXInitTexObj(obj, image_ptr, width, height, (GXTexFmt)format, wrap_s, wrap_t, mipmap);
+    fn_80314D70(obj, image_ptr, width, height, (GXTexFmt)format, wrap_s, wrap_t, mipmap);
 
     t->flags &= ~2;
     t->tlutName = tlut_name;
 }
 
-void GXInitTexObjLOD(GXTexObj* obj, GXTexFilter min_filt, GXTexFilter mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, GXBool bias_clamp,
+void fn_80314FD0(GXTexObj* obj, GXTexFilter min_filt, GXTexFilter mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, GXBool bias_clamp,
                      GXBool do_edge_lod, GXAnisotropy max_aniso) {
     u8 lbias;
     u8 lmin, lmax;
@@ -314,16 +314,22 @@ void GXInitTexObjLOD(GXTexObj* obj, GXTexFilter min_filt, GXTexFilter mag_filt, 
 // These SDK entry points are retained in the retail binary for the product.sel export symbol table.
 #pragma push
 #pragma force_active on
-void GXInitTexObjWrapMode(GXTexObj* obj, GXTexWrapMode sm, GXTexWrapMode tm) {
+void fn_803150E0(GXTexObj* obj, GXTexWrapMode sm, GXTexWrapMode tm) {
     GX_SETUP_TEXOBJ(t, obj)
     SC_TX_SETMODE0_SET_WRAP_S(t->mode0, sm);
     SC_TX_SETMODE0_SET_WRAP_T(t->mode0, tm);
 }
 #pragma pop
 
-void GXInitTexObjTlut(GXTexObj* obj, u32 tlut_name) {
+void fn_80315100(GXTexObj* obj, u32 tlut_name) {
     GX_SETUP_TEXOBJ(t, obj)
     t->tlutName = tlut_name;
+}
+
+void fn_80315110(GXTexObj* obj, GXTexFilter min_filt, GXTexFilter mag_filt) {
+    GX_SETUP_TEXOBJ(t, obj)
+    SC_TX_SETMODE0_SET_MAG_FILTER(t->mode0, ((mag_filt == GX_LINEAR) ? 1 : 0));
+    SC_TX_SETMODE0_SET_MIN_FILTER(t->mode0, GX2HWFiltConv[min_filt]);
 }
 
 // These SDK entry points are retained in the retail binary for the product.sel export symbol table.

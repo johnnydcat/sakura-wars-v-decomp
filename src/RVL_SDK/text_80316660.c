@@ -1,7 +1,7 @@
 /* Functions from 0x80316660 to 0x80316E84, split off text_80302D10.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
 typedef void *GXDataPointer;
-extern GXDataPointer const __GXDataC;
+
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
@@ -39,7 +39,7 @@ extern u8 lbl_805705E9, lbl_80570600;
 extern s32 lbl_805705F0;
 extern volatile u16 *__memReg;
 extern void *__cpReg;
-extern GXDataPointer __GXData;
+extern GXDataPointer const __GXData;
 typedef void Ret80315350;
 typedef const u8 Arg80315350;
 typedef struct GXColorS10 { s16 r, g, b, a; } GXColorS10;
@@ -134,7 +134,7 @@ static inline s32 GXHasDirtyState(void *gx) { return M2C_FIELD(gx,s32*,0x5FC); }
 #pragma dont_inline off
 #pragma always_inline on
 static inline void GXFlushPrimitive(void *gx) {
-    extern GXDataPointer __GXData;
+    extern GXDataPointer const __GXData;
     u32 i;
     u32 n;
     void *data=__GXData;
@@ -352,10 +352,10 @@ typedef struct GXFifoSave {
 static u8 lbl_804E6AA8[0x80];
 static u8 lbl_804E6B28[0x600];
 static u8 lbl_804E7128[0x80];
-__declspec(section ".rodata") u8 lbl_804E5EE0[0x8C];
-__declspec(section ".rodata") u8 lbl_804E5F6C[0xD4];
-__declspec(section ".rodata") static u8 lbl_804E60C0[0x80];
-__declspec(section ".rodata") static u8 __ErrorInfo[0x80];
+extern u8 lbl_804E5EE0[0x8C];
+extern u8 lbl_804E5F6C[0xD4];
+extern u8 lbl_804E60C0[0x80];
+extern u8 __ErrorInfo[0x80];
 #pragma cplusplus on
 extern "C" void *fn_80331300(void *, u16);
 struct VGroup {
@@ -1564,13 +1564,13 @@ void GXSetNumTevStages(s32 arg0);
 void fn_80316660(u32 arg0, u32 *arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3)
 {
   u32 __cvt_fp2unsigned(f32);
-  extern const f32 lbl_80575460;
-  extern const f32 lbl_80575464;
-  extern const f32 lbl_80575468;
-  extern const f32 lbl_80575478;
-  extern const f32 lbl_80575488;
-  extern const f64 lbl_80575470;
-  extern const f64 lbl_80575480;
+  
+  
+  
+  
+  
+  
+  
   u32 a;
   u32 b;
   u32 c;
@@ -1592,12 +1592,12 @@ void fn_80316660(u32 arg0, u32 *arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3
   {
     if ((farg3 == farg2) || (farg1 == farg0))
     {
-      spC = lbl_80575460;
-      sp8 = lbl_80575460;
+      spC = 0.0f;
+      sp8 = 0.0f;
     }
     else
     {
-      temp_f3 = lbl_80575464 / (farg1 - farg0);
+      temp_f3 = 1.0f / (farg1 - farg0);
       spC = temp_f3 * (farg3 - farg2);
       sp8 = temp_f3 * (farg0 - farg2);
     }
@@ -1606,8 +1606,8 @@ void fn_80316660(u32 arg0, u32 *arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3
   {
     if ((farg3 == farg2) || (farg1 == farg0))
     {
-      var_f3 = lbl_80575460;
-      var_f4 = lbl_80575468;
+      var_f3 = 0.0f;
+      var_f4 = 0.5f;
       b = __rlwimi(b, 0xF0, 24, 0, 7);
       var_f31 = var_f3;
     }
@@ -1618,20 +1618,20 @@ void fn_80316660(u32 arg0, u32 *arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3
       var_f31 = farg0 / (farg1 - farg0);
     }
     var_r28 = 0;
-    while (var_f4 > lbl_80575470)
+    while (var_f4 > 1.0)
     {
-      var_f4 *= lbl_80575468;
+      var_f4 *= 0.5f;
       var_r28++;
     }
 
-    while ((var_f4 > lbl_80575460) && (var_f4 < lbl_80575480))
+    while ((var_f4 > 0.0f) && (var_f4 < 0.5))
     {
-      var_f4 *= lbl_80575478;
+      var_f4 *= 2.0f;
       var_r28--;
     }
 
     spC = var_f3 / ((f32) (1 << (var_r28 + 1)));
-    temp_r3 = __cvt_fp2unsigned(lbl_80575488 * var_f4);
+    temp_r3 = __cvt_fp2unsigned(8388638.0f * var_f4);
     a = __rlwimi(0, temp_r3, 0, 8, 31);
     b = __rlwimi(0, var_r28 + 1, 0, 27, 31);
     a = __rlwimi(a, 0xEF, 24, 0, 7);
@@ -1662,13 +1662,13 @@ void fn_80316660(u32 arg0, u32 *arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3
   c = __rlwimi(c, 0xF2, 24, 0, 7);
   *((volatile u8 *) 0xCC008000) = 0x61;
   *((volatile u32 *) 0xCC008000) = c;
-  M2C_FIELD(__GXDataC, u16 *, 2) = 0;
+  M2C_FIELD(__GXData, u16 *, 2) = 0;
 }
 #pragma pop
 
 #pragma opt_lifetimes off
 void fn_80316890(s32 arg0,s32 arg1,const u16 * __restrict arg2){
-extern GXDataPointer const __GXDataC;
+
 u32 reg;
 if(arg0){
 u32 i;
@@ -1687,12 +1687,12 @@ reg=__rlwimi(reg,arg0,10,21,21);
 reg=__rlwimi(reg,0xE8,24,0,7);
 *(volatile u8*)0xCC008000=0x61;
 *(volatile u32*)0xCC008000=reg;
-M2C_FIELD(__GXDataC,u16*,2)=0;
+M2C_FIELD(__GXData,u16*,2)=0;
 }
 #pragma opt_lifetimes reset
 
 void fn_803169A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    extern GXDataPointer __GXData;
+    extern GXDataPointer const __GXData;
     void *gx = __GXData;
     u32 reg = M2C_FIELD(gx, u32 *, 0x220);
 
@@ -1709,7 +1709,7 @@ void fn_803169A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 void fn_803169F0(u32 arg0) {
-    extern GXDataPointer __GXData;
+    extern GXDataPointer const __GXData;
     void *gx = __GXData;
     u32 reg = M2C_FIELD(gx, u32 *, 0x220);
 
@@ -1721,7 +1721,7 @@ void fn_803169F0(u32 arg0) {
 }
 
 void fn_80316A20(s32 arg0) {
-    extern GXDataPointer __GXData;
+    extern GXDataPointer const __GXData;
     void *gx = __GXData;
     u32 reg = M2C_FIELD(gx, u32 *, 0x220);
 
@@ -1733,7 +1733,7 @@ void fn_80316A20(s32 arg0) {
 }
 
 void fn_80316A50(s32 arg0, s32 arg1, s32 arg2) {
-    extern GXDataPointer __GXData;
+    extern GXDataPointer const __GXData;
     void *gx = __GXData;
     u32 reg = M2C_FIELD(gx, u32 *, 0x228);
 
@@ -1747,7 +1747,7 @@ void fn_80316A50(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 void fn_80316A90(u32 arg0) {
-    extern GXDataPointer __GXData;
+    extern GXDataPointer const __GXData;
     void *gx = __GXData;
 
     M2C_FIELD(gx, u32 *, 0x22C) = __rlwimi(M2C_FIELD(gx, u32 *, 0x22C), arg0, 6, 25, 25);
@@ -1757,7 +1757,7 @@ void fn_80316A90(u32 arg0) {
 }
 
 void fn_80316AC0(s32 arg0, s32 arg1) {
-extern GXDataPointer __GXData; extern u32 lbl_804227A8[8];
+extern GXDataPointer const __GXData; extern u32 lbl_804227A8[8];
 u32 old, reg, format;
 u32 *gx=(u32*)__GXData;
 old=gx[139];
@@ -1780,7 +1780,7 @@ M2C_FIELD(gx,u16*,2)=0;
 }
 
 M2C_UNK fn_80316B70(M2C_UNK arg0) {
-    extern GXDataPointer __GXData;
+    extern GXDataPointer const __GXData;
     void *gx = __GXData;
     u32 reg = __rlwimi(M2C_FIELD(gx, u32 *, 0x220), arg0, 2, 29, 29);
 
@@ -1791,12 +1791,12 @@ M2C_UNK fn_80316B70(M2C_UNK arg0) {
 }
 
 void fn_80316BA0(s8 *arg0){
- extern GXDataPointer __GXData;
+ extern GXDataPointer const __GXData;
  *arg0=(M2C_FIELD(__GXData,u32 *,0x220)>>2)&1;
 }
 
 M2C_UNK fn_80316BC0(M2C_UNK arg0, M2C_UNK arg1) {
-    extern GXDataPointer __GXData;
+    extern GXDataPointer const __GXData;
     void *gx = __GXData;
     u32 reg = M2C_FIELD(gx, u32 *, 0x224);
 
@@ -1809,7 +1809,7 @@ M2C_UNK fn_80316BC0(M2C_UNK arg0, M2C_UNK arg1) {
 }
 
 void fn_80316BF0(s32 arg0, s32 arg1) {
-    extern GXDataPointer const __GXDataC;
+    
     u32 reg = 0;
 
     reg = __rlwimi(reg, arg1, 0, 31, 31);
@@ -1817,19 +1817,19 @@ void fn_80316BF0(s32 arg0, s32 arg1) {
     reg = __rlwimi(reg, 0x44, 24, 0, 7);
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg;
-    M2C_FIELD(__GXDataC, u16 *, 2) = 0;
+    M2C_FIELD(__GXData, u16 *, 2) = 0;
 }
 
 #pragma push
 #pragma dont_inline on
 #pragma scheduling on
 void fn_80316C30(u32 arg0, u32 arg1) {
-    extern GXDataPointer const __GXDataC;
+    
     void __GXFlushTextureState(void);
 
-    M2C_FIELD(__GXDataC, u32 *, 0x7C) = __rlwimi(M2C_FIELD(__GXDataC, u32 *, 0x7C), arg1, 22, 9, 9);
+    M2C_FIELD(__GXData, u32 *, 0x7C) = __rlwimi(M2C_FIELD(__GXData, u32 *, 0x7C), arg1, 22, 9, 9);
     *(volatile u8 *)0xCC008000 = 0x61;
-    *(volatile u32 *)0xCC008000 = M2C_FIELD(__GXDataC, u32 *, 0x7C);
+    *(volatile u32 *)0xCC008000 = M2C_FIELD(__GXData, u32 *, 0x7C);
     __GXFlushTextureState();
     *(volatile u8 *)0xCC008000 = 0x61;
     *(volatile u32 *)0xCC008000 = arg0 | 0x68000000;
@@ -1844,7 +1844,7 @@ void fn_80316CA0(s32 arg0, s32 arg1) {
     void __GXSetDirtyState(void);
     void GXSetCPUFifo(void *);
     void *memcpy(void *, const void *, u32);
-    extern GXDataPointer __GXData;
+    extern GXDataPointer const __GXData;
     void *gx;
     void *fifo;
 
@@ -1877,7 +1877,7 @@ s32 fn_80316D60(void) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
     void *memcpy(void *, const void *, u32);
-    extern GXDataPointer __GXData;
+    extern GXDataPointer const __GXData;
     void *gx;
     void *gx2;
     u8 empty;
@@ -1907,10 +1907,10 @@ s32 fn_80316D60(void) {
 #pragma dont_inline on
 #pragma dont_inline on
 void fn_80316E10(s32 arg0, s32 arg1) {
-    extern GXDataPointer const __GXDataC;
+    
     void __GXSetDirtyState(void);
     void __GXSendFlushPrim(void);
-    void *gx = __GXDataC;
+    void *gx = __GXData;
     struct { s32 address, size; } displayList;
     displayList.address = arg0;
     displayList.size = arg1;
