@@ -1632,6 +1632,11 @@ RVL_SDK/nand/NANDOpenClose.c:
 
 RVL_SDK/text_803480F0.c:
 	.text       start:0x803480F0 end:0x803491C4 align:16
+	.rodata     start:0x803D8598 end:0x803D86E0
+	.data       start:0x80427720 end:0x80427958
+	.bss        start:0x804EDC00 end:0x804EDC40
+	.sdata      start:0x8056F8A8 end:0x8056F8E0
+	.sbss       start:0x805706A8 end:0x805706B0
 
 RVL_SDK/nand/NANDLogging.c:
 	.text       start:0x803491D0 end:0x803497B4 align:16
@@ -1644,10 +1649,9 @@ RVL_SDK/text_803497C0.c:
 	.text       start:0x803497C0 end:0x8034AD00 align:16
 
 RVL_SDK/os/OSAlarm.c:
-	.text       start:0x8034AD00 end:0x8034B508
-
-RVL_SDK/text_8034B510.c:
-	.text       start:0x8034B510 end:0x8034B5C8 align:16
+	.text       start:0x8034AD00 end:0x8034B5C8
+	.data       start:0x80427E48 end:0x80427E58
+	.sbss       start:0x80570700 end:0x80570708
 
 RVL_SDK/os/OSAlloc.c:
 	.text       start:0x8034B5D0 end:0x8034B7F8 align:16
@@ -1697,6 +1701,8 @@ RVL_SDK/os/OSMessage.c:
 
 RVL_SDK/text_803511F0.c:
 	.text       start:0x803511F0 end:0x8035198C
+	.data       start:0x80429180 end:0x80429190
+	.sbss       start:0x80570758 end:0x80570760
 
 RVL_SDK/os/OSMutex.c:
 	.text       start:0x80351990 end:0x80351CAC align:16
@@ -1707,6 +1713,8 @@ RVL_SDK/os/OSReboot.c:
 
 RVL_SDK/text_80351D40.c:
 	.text       start:0x80351D40 end:0x8035266C align:16
+	.data       start:0x80429190 end:0x804293F8
+	.sbss       start:0x80570768 end:0x80570778
 
 RVL_SDK/os/OSRtc.c:
 	.text       start:0x80352670 end:0x80353120 align:16
@@ -1716,13 +1724,14 @@ RVL_SDK/os/OSSync.c:
 	.text       start:0x80353120 end:0x803531A0
 
 RVL_SDK/os/OSThread.c:
-	.text       start:0x803531A0 end:0x803546B8
-	.bss        start:0x804EE358 end:0x804EEA38
+	.text       start:0x803531A0 end:0x803549B0
+	.bss        start:0x804EE358 end:0x804EED50
 	.sdata      start:0x8056F950 end:0x8056F954
 	.sbss       start:0x80570778 end:0x80570784
 
-RVL_SDK/text_803546C0.c:
-	.text       start:0x803546C0 end:0x80354DDC align:16
+RVL_SDK/text_803549B0.c:
+	.text       start:0x803549B0 end:0x80354DDC align:16
+	.data       start:0x804293F8 end:0x80429458
 
 RVL_SDK/os/OSUtf.c:
 	.text       start:0x80354DE0 end:0x80355030 align:16
@@ -1730,41 +1739,12 @@ RVL_SDK/os/OSUtf.c:
 
 RVL_SDK/os/OSIpc.c:
 	.text       start:0x80355030 end:0x80355068
+	.sdata      start:0x8056F958 end:0x8056F960
+	.sbss       start:0x80570788 end:0x8057078C
 
 RVL_SDK/text_80355070.c:
 	.text       start:0x80355070 end:0x80355774 align:16
 	.data       start:0x80435298 end:0x804352C0
-
-RVL_SDK/os/OSPlayRecord.c:
-	.text       start:0x80355780 end:0x80355E9C align:16
-
-RVL_SDK/os/OSStateFlags.c:
-	.text       start:0x80355EA0 end:0x803560B8 align:16
-	.data       start:0x804353A8 end:0x804353D0
-	.bss        start:0x804EF020 end:0x804EF040
-
-RVL_SDK/os/OSNet.c:
-	.text       start:0x803560C0 end:0x80356174 align:16
-	.data       start:0x804353D0 end:0x80435490
-
-RVL_SDK/text_80356180.c:
-	.text       start:0x80356180 end:0x80356238 align:16
-
-RVL_SDK/nwc24/NWC24Time.c:
-	.text       start:0x80356240 end:0x803562D4 align:16
-
-RVL_SDK/text_803562E0.c:
-	.text       start:0x803562E0 end:0x8035665C align:16
-
-RVL_SDK/os/OSNandbootInfo.c:
-	.text       start:0x80356660 end:0x80356868 align:16
-	.data       start:0x80435538 end:0x80435554
-
-RVL_SDK/text_80356870.c:
-	.text       start:0x80356870 end:0x8035731C align:16
-
-RVL_SDK/pad/Pad.c:
-	.text       start:0x80357320 end:0x8035737C align:16
 
 Runtime.PPCEABI.H/__mem.c:
 	.init       start:0x80004000 end:0x80004380
@@ -1775,6 +1755,39 @@ MetroTRK/__exception.c:
 RVL_SDK/os/__start.c:
 	.init       start:0x800062C0 end:0x800065C0
 	.sbss       start:0x805707B0 end:0x805707B4
+
+RVL_SDK/os/OSPlayRecord.c:
+	.text       start:0x80355780 end:0x80355E9C align:16
+	.data       start:0x80435360 end:0x804353A8
+	.bss        start:0x804EEE20 end:0x804EF020
+	.sdata      start:0x8056F960 end:0x8056F964
+	.sbss       start:0x805707B8 end:0x805707D8
+
+RVL_SDK/os/OSStateFlags.c:
+	.text       start:0x80355EA0 end:0x803560B8 align:16
+	.data       start:0x804353A8 end:0x804353D0
+	.bss        start:0x804EF020 end:0x804EF040
+
+RVL_SDK/os/OSNet.c:
+	.text       start:0x803560C0 end:0x80356174 align:16
+	.data       start:0x804353D0 end:0x80435478
+
+RVL_SDK/text_80356180.c:
+	.text       start:0x80356180 end:0x8035665C align:16
+	.data       start:0x80435478 end:0x80435538
+	.bss        start:0x804EF040 end:0x804EF100
+	.sdata      start:0x8056F968 end:0x8056F970
+	.sbss       start:0x805707D8 end:0x805707E8
+
+RVL_SDK/os/OSNandbootInfo.c:
+	.text       start:0x80356660 end:0x80356868 align:16
+	.data       start:0x80435538 end:0x80435554
+
+RVL_SDK/text_80356870.c:
+	.text       start:0x80356870 end:0x8035731C align:16
+
+RVL_SDK/pad/Pad.c:
+	.text       start:0x80357320 end:0x8035737C align:16
 
 RVL_SDK/sc/scsystem.c:
 	.text       start:0x80357380 end:0x80358D08 align:16
@@ -1795,6 +1808,10 @@ RVL_SDK/text_80359100.c:
 
 RVL_SDK/si/SIBios.c:
 	.text       start:0x80359390 end:0x8035A3C4 align:16
+	.data       start:0x804357D8 end:0x80435848
+	.bss        start:0x804F72E0 end:0x804F7500
+	.sdata      start:0x8056FA98 end:0x8056FA9C
+	.sbss       start:0x80570820 end:0x80570830
 
 RVL_SDK/si/SISamplingRate.c:
 	.text       start:0x8035A3D0 end:0x8035A4B8 align:16

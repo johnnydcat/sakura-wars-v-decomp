@@ -16,6 +16,8 @@ typedef struct SIControl {
     SICallback callback;
 } SIControl;
 
+static const char* __SIVersion = "<< RVL_SDK - SI \trelease build: Feb 27 2009 10:04:44 (0x4302_145) >>";
+
 static SIControl Si = {
     -1
 };
@@ -40,8 +42,6 @@ static BOOL InputBufferValid[4];
 static u32 InputBuffer[4][2];
 static vu32 InputBufferVcount[4];
 
-static const char* __SIVersion = "<< RVL_SDK - SI \trelease build: Feb 27 2009 10:04:44 (0x4302_145) >>";
-
 static void GetTypeCallback(s32, u32, OSContext *);
 
 BOOL SIIsChanBusy(s32 chan) {
@@ -56,7 +56,7 @@ static void SIClearTCInterrupt(void){
     __SIRegs[0xD] = reg;
 }
 
-static u32 CompleteTransfer(void) {
+u32 CompleteTransfer(void) {
     u32 sr;
     u32 i;
     u32 rLen;
@@ -308,7 +308,7 @@ u32 SISetXY(u32 x, u32 y) {
     return poll;
 }
 
-static void AlarmHandler(OSAlarm* alarm, OSContext* context) {
+void AlarmHandler(OSAlarm* alarm, OSContext* context) {
     s32 chan;
     SIPacket* packet;
 
@@ -378,7 +378,7 @@ static void CallTypeAndStatusCallback(s32 chan, u32 type) {
     }
 }
 
-static void GetTypeCallback(s32 chan, u32 error, OSContext* context) {
+void GetTypeCallback(s32 chan, u32 error, OSContext* context) {
     static u32 cmdFixDevice[4];
     u32 type;
     u32 chanBit;

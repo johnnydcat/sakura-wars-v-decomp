@@ -1,5 +1,7 @@
-/* Wii SDK: 0x8034AD00 to 0x8034B508. From the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0);
+/* Wii SDK: 0x8034AD00 to 0x8034B5C8. From the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0);
    identical code here (every function in it matches). */
+/* names this game's symbols.txt has for these functions */
+#define __OSTimeToSystemTime fn_80354A50
 #include "revolution/os/OSAlarm.h"
 #include "revolution/dvd.h"
 #include "revolution/os.h"
@@ -48,7 +50,7 @@ static void SetTimer(OSAlarm* alarm) {
     }
 }
 
-static void InsertAlarm(OSAlarm* alarm, OSTime fire, OSAlarmHandler handler) {
+void InsertAlarm(OSAlarm* alarm, OSTime fire, OSAlarmHandler handler) {
     OSAlarm* next;
     OSAlarm* prev;
 
@@ -150,7 +152,7 @@ void OSCancelAlarm(OSAlarm* alarm) {
     OSRestoreInterrupts(enabled);
 }
 
-static void DecrementerExceptionCallback(register __OSException exception, register OSContext* context) {
+void DecrementerExceptionCallback(register __OSException exception, register OSContext* context) {
     OSAlarm* alarm;
     OSAlarm* next;
     OSAlarmHandler handler;
@@ -238,7 +240,7 @@ void OSSetAlarmTag(OSAlarm* alarm, u32 tag) {
     alarm->tag = tag;
 }
 
-static BOOL OnReset(BOOL final, u32 event) {
+BOOL OnReset(BOOL final, u32 event) {
     OSAlarm* alarm;
     OSAlarm* next;
 
@@ -259,4 +261,26 @@ void OSSetAlarmUserData(OSAlarm* alarm, void *userData) {
 
 void* OSGetAlarmUserData(const OSAlarm* alarm) {
     return alarm->userData;
+}
+/* new in this SDK (from the game): alarms a thread owns (tag 0xFFFFFFFF, the thread in userData), which
+   OSCancelThread cancels */
+void fn_8034B510(OSAlarm* alarm, OSThread* thread) {
+    alarm->userData = thread;
+    alarm->tag = 0xFFFFFFFF;
+}
+
+void fn_8034B520(OSThread* thread) {
+    BOOL enabled;
+    OSAlarm* alarm;
+    OSAlarm* next;
+
+    enabled = OSDisableInterrupts();
+
+    for (alarm = AlarmQueue.head, next = alarm ? alarm->next : 0; alarm; alarm = next, next = alarm ? alarm->next : 0) {
+        if (alarm->tag == 0xFFFFFFFF && alarm->userData == thread) {
+            OSCancelAlarm(alarm);
+        }
+    }
+
+    OSRestoreInterrupts(enabled);
 }

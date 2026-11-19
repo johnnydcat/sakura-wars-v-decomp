@@ -658,10 +658,11 @@ static void OSClearStack(u8 val) {
     }
 }
 
-BOOL OSSetThreadPriority(OSThread* thread, OSPriority priority) {
+/* OSSetThreadPriority */
+BOOL fn_803546C0(OSThread* thread, OSPriority priority) {
     BOOL enabled;
 
-    if (priority < 0 || priority > 31) {
+    if (!(0 <= priority && priority <= 31)) {
         return FALSE;
     }
 
@@ -677,15 +678,44 @@ BOOL OSSetThreadPriority(OSThread* thread, OSPriority priority) {
     return TRUE;
 }
 
-OSPriority OSGetThreadPriority(OSThread* thread) {
+/* OSGetThreadPriority */
+OSPriority fn_803547B0(OSThread* thread) {
     return thread->base;
 }
 
-void SleepAlarmHandler(OSAlarm* alarm, OSContext* context) {
-    OSResumeThread((OSThread*)OSGetAlarmUserData(alarm));
+/* new in this SDK (from the game): the idle thread */
+static OSThread IdleThread;
+
+/* OSSetIdleFunction */
+OSThread* fn_803547C0(void (*idleFunction)(void*), void* param, void* stack, u32 stackSize) {
+    if (idleFunction) {
+        if (IdleThread.state == 0) {
+            OSCreateThread(&IdleThread, (void* (*)(void*))idleFunction, param, stack, stackSize, 31, 1);
+            OSResumeThread(&IdleThread);
+            return &IdleThread;
+        }
+    } else if (IdleThread.state != 0) {
+        OSCancelThread(&IdleThread);
+    }
+    return NULL;
 }
 
-void OSSleepTicks(OSTime tick) {
+/* OSGetIdleFunction */
+OSThread* fn_80354860(void) {
+    return (IdleThread.state != 0) ? &IdleThread : NULL;
+}
+
+/* SleepAlarmHandler */
+void fn_80354880(OSAlarm* alarm, OSContext* context) {
+    if (__OSIsThreadActive((OSThread*)OSGetAlarmUserData(alarm))) {
+        OSResumeThread((OSThread*)OSGetAlarmUserData(alarm));
+    }
+}
+
+void fn_8034B510(OSAlarm* alarm, OSThread* thread);
+
+/* OSSleepTicks */
+void fn_80354900(OSTime tick) {
     BOOL enabled;
     OSThread* current;
     OSAlarm sleepAlarm;
@@ -699,9 +729,8 @@ void OSSleepTicks(OSTime tick) {
     }
 
     OSCreateAlarm(&sleepAlarm);
-    OSSetAlarmTag(&sleepAlarm, (u32)current);
-    OSSetAlarmUserData(&sleepAlarm, (void*)current);
-    OSSetAlarm(&sleepAlarm, tick, SleepAlarmHandler);
+    fn_8034B510(&sleepAlarm, current);
+    OSSetAlarm(&sleepAlarm, tick, fn_80354880);
     OSSuspendThread(current);
     OSCancelAlarm(&sleepAlarm);
     OSRestoreInterrupts(enabled);

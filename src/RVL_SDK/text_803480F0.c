@@ -1,19 +1,20 @@
-/* Functions from 0x803480F0 to 0x803491C4, split off text_8033B550.c around the SDK's original files; the declarations are that file's. */
+/* Functions from 0x803480F0 to 0x803491C4 (the SDK's nand/NANDCore.c), split off text_8033B550.c around the SDK's original
+   files; the declarations are that file's. */
 #include "common.h"
 typedef struct { char shutdown[52]; char suspend[52]; char sync[64]; } OSNetMessages;
 typedef struct ThreadLinks54340 { void *next, *prev; } ThreadLinks54340;
-static char s_message_804EDC40[0x100];
-static char s_rBuf_804EDD40[0x100];
-static char s_wBuf_804EDE40[0x100];
-u8 lbl_804E8200[0x15E0];
-u8 lbl_804E97E0[0x30];
-f64 lbl_804E9810[4];
-f64 lbl_804E9830[4];
+extern char s_message_804EDC40[0x100];
+extern char s_rBuf_804EDD40[0x100];
+extern char s_wBuf_804EDE40[0x100];
+extern u8 lbl_804E8200[0x15E0];
+extern u8 lbl_804E97E0[0x30];
+extern f64 lbl_804E9810[4];
+extern f64 lbl_804E9830[4];
 #pragma push
 #pragma pool_data on
-static M2C_UNK Control_804EF140[100] = {0};
-static u8 ConfBuf_804EF2E0[0x4000] __attribute__((aligned(32))) = {0};
-static u8 lbl_804F32E0[0x4000] __attribute__((aligned(32))) = {0};
+extern M2C_UNK Control_804EF140[100];
+extern u8 ConfBuf_804EF2E0[0x4000];
+
 #pragma pop
 typedef struct WpadWork803407D0 { u8 ch[4][0x578]; f32 mtx[12]; f64 a[4]; f64 b[4]; } WpadWork803407D0;
 #pragma push
@@ -132,21 +133,21 @@ extern void *lbl_80570868,*lbl_80570860,*lbl_80570864,*lbl_8057085C,*lbl_8057085
 extern s32 lbl_805708A8;
 extern u32 lbl_80435928[32], lbl_804359A8[6];
 typedef struct Font8034FEF0 { u8 pad[0x10]; u16 width, height; u32 sheetSize; u16 format, columns, rows, sheetWidth, sheetHeight, widthOffset; u32 imageOffset; } Font8034FEF0;
-u8 DefaultThread_804EE358[0x318];
-u8 lbl_804EE670[256];
-u8 lbl_804EE770[712];
+extern u8 DefaultThread_804EE358[0x318];
+extern u8 lbl_804EE670[256];
+extern u8 lbl_804EE770[712];
 extern __declspec(section ".sdata") char lbl_8056F940[];
 
 #pragma section data_type ".data2" ".bss2"
-__declspec(section ".data2") u8 lbl_804FA880[64] __attribute__((aligned(32)));
+extern u8 lbl_804FA880[64];
 extern u8 lbl_804E8040[];
 extern u32 lbl_80429150[];
 extern s16 __OSLastInterrupt;
 extern u64 __OSLastInterruptTime;
 extern u32 __OSLastInterruptSrr0;
-__declspec(section ".data2") s16 lbl_804FA8C0[4][180] __attribute__((aligned(16)));
-__declspec(section ".data2") u8 lbl_804FAE60[0x300] __attribute__((aligned(8)));
-__declspec(section ".data2") u8 lbl_804FB160[0x480] __attribute__((aligned(4)));
+extern s16 lbl_804FA8C0[4][180];
+extern u8 lbl_804FAE60[0x300];
+extern u8 lbl_804FB160[0x480];
 #pragma section data_type ".data" ".bss"
 extern u8 __OSEVStart[], __OSEVEnd[], __OSDBINTSTART[], __OSDBINTEND[], __OSDBJUMPSTART[], __OSDBJUMPEND[];
 extern u32 __OSEVSetNumber[];
@@ -171,7 +172,7 @@ extern void *BootInfo_805706F0;
 typedef struct PlayRecordWork { u32 record[32]; u8 alarm[0x30]; u8 file[0x150]; } PlayRecordWork;
 typedef struct PlayRecordData { u32 checksum; u32 data[23]; u64 time; u32 pad[6]; } PlayRecordData;
 typedef struct PlayRecordWork2 { PlayRecordData record; u8 alarm[0x30]; u8 file[0x150]; } PlayRecordWork2;
-PlayRecordWork lbl_804EEE20;
+extern PlayRecordWork lbl_804EEE20;
 typedef struct IOSHeapBlock { u32 tag, size; struct IOSHeapBlock *prev, *next; } IOSHeapBlock;
 typedef struct Vec2D690 { f32 x, y; } Vec2D690;
 static inline void RotatePairD690(Vec2D690 *out, const Vec2D690 *v, f32 c, f32 s) { f32 x=v->x, y=v->y; out->x=x*c+y*s; out->y=y*c-x*s; }
@@ -350,9 +351,9 @@ typedef struct OSPanicMessages {
  char frame[1];
 } OSPanicMessages;
 extern char lbl_804282F0[];
-u8 lbl_804F7600[4608];
-u8 lbl_804F8800[4608];
-u8 lbl_804F9A00[3456];
+extern u8 lbl_804F7600[4608];
+extern u8 lbl_804F8800[4608];
+extern u8 lbl_804F9A00[3456];
 typedef struct AXBufferStorage { s32 a[1152]; s32 b[1152]; s32 c[864]; } AXBufferStorage;
 extern u8 lbl_804E9878[], lbl_804EC278[];
 extern u8 *lbl_80570690;
@@ -549,15 +550,15 @@ typedef struct SiPacket {
     void *callback;
     u8 pad18[8];
 } SiPacket;
-SiPacket Packet_804F72E0[4];
-static s64 lbl_804F7360[4];
-static s64 TypeTime_804F7380[4];
-static u8 Alarm_804F73A0[4][0x30];
-u32 lbl_804F7460[4][2];
-s32 lbl_804F7480[4];
-u8 lbl_804F7490[0x20];
-u32 CmdFixDevice_804F74B0[4];
-void *TypeCallback_804F74C0[4][4];
+extern SiPacket Packet_804F72E0[4];
+
+extern s64 TypeTime_804F7380[4];
+extern u8 Alarm_804F73A0[4][0x30];
+extern u32 lbl_804F7460[4][2];
+extern s32 lbl_804F7480[4];
+extern u8 lbl_804F7490[0x20];
+extern u32 CmdFixDevice_804F74B0[4];
+extern void *TypeCallback_804F74C0[4][4];
 #pragma cplusplus on
 extern "C" void OSRegisterVersion(const char *id);
 extern "C" s32 __OSSetInterruptHandler(s32, s32);
@@ -1437,6 +1438,32 @@ s32 NANDCloseAsync(void *arg0, s32 arg1, void *arg2);
 
 void nandCloseCallback(s32 arg0, void *arg1);
 
+/* NANDCore.c's data (the functions below reach most of it as offsets from lbl_80427720) */
+#pragma push
+#pragma force_active on
+char lbl_80427720[] = "<< RVL_SDK - NAND \trelease build: Feb 27 2009 10:05:16 (0x4302_145) >>";
+char *__NANDVersion = lbl_80427720;
+s32 s_libState_805706A8;
+char s_currentDir_80427780[64] __attribute__((aligned(32))) = "/";
+u8 s_homeDir_804EDC00[64] __attribute__((aligned(32)));
+s32 fn_803488C0(s32 arg0, u32 arg1);
+void *lbl_804277C0[4] = {(void *) fn_803488C0, (void *) 255, 0, 0};
+char lbl_804277D0[] = "/shared2";
+char lbl_804277DC[] = "/shared2/";
+char lbl_804277E8[] = "ISFS error code: %d";
+char lbl_804277FC[] = "CAUTION!  Unexpected error code [%d] was found.\n";
+char lbl_80427830[] = "ISFS unexpected error code: %d";
+char lbl_80427850[] = "Failed to set home directory.\n";
+char lbl_80427870[] = "/title/00010000";
+char lbl_80427880[] = "/title/00010001";
+char lbl_80427890[] = "/title/00010003";
+char lbl_804278A0[] = "/title/00010004";
+char lbl_804278B0[] = "/title/00010005";
+char lbl_804278C0[] = "/title/00010006";
+char lbl_804278D0[] = "/title/00010007";
+char lbl_804278E0[] = "/shared2/title";
+#pragma pop
+
 void fn_803480F0(char *dst, const char *path) {
     void strncpy(char *, const char *, s32);
     u32 strlen(const char *);
@@ -1547,13 +1574,11 @@ void nandConvertPath(char *out, const char *cur, const char *path) {
 
 s32 nandIsPrivatePath(const char *path) {
     s32 strncmp(const char *, const char *, s32);
-    extern char lbl_804277D0[];
     return strncmp(path, lbl_804277D0, 8) == 0;
 }
 
 s32 fn_803484D0(const char *path) {
     s32 strncmp(const char *, const char *, s32);
-    extern char lbl_804277DC[];
     if (strncmp(path, lbl_804277DC, 9) == 0 && path[9] != 0) {
         return 1;
     }
@@ -1561,7 +1586,6 @@ s32 fn_803484D0(const char *path) {
 }
 
 s32 nandIsInitialized(void) {
-    extern s32 s_libState_805706A8;
     return s_libState_805706A8 == 2 ? 1 : 0;
 }
 
@@ -1570,7 +1594,6 @@ s32 nandConvertErrorCode(s32 arg0) {
 int sprintf(char*,const char*,...);
 void OSReport(const char*,...);
 s32 NANDLoggingAddMessageAsync(void (*)(s32),const char*,...);
-extern char lbl_80427720[];
 char *base=lbl_80427720;
 s32 table[82]={0,0,-102,-1,-103,-4,-114,-5,-105,-6,-116,-15,-101,-8,-108,-9,-109,-10,-107,-11,-110,-16,-106,-12,-115,-13,-104,-64,-111,-14,-117,-64,-118,-3,-119,-128,-1,-1,-2,-6,-3,-64,-4,-8,-5,-64,-6,-12,-7,-64,-8,-3,-9,-64,-10,-64,-11,-64,-12,-5,-13,-64,-14,-64,-15,-64,-16,-64,-17,-64,-18,-64,-19,-64,-20,-64,-21,-64,-22,-2,-23,-64};
 char buf[128] __attribute__((aligned(64)));
@@ -1609,7 +1632,6 @@ static inline s32 nandIsRelativePath(const char *path) {
 #pragma push
 #pragma global_optimizer off
 void nandGenerateAbsPath(char *absPath, const char *path) {
-extern char s_currentDir_80427780[];
 u32 strlen(const char *);
 char *strcpy(char *, const char *);
 void nandConvertPath(char *,const char *,const char *);
@@ -1633,9 +1655,7 @@ s32 NANDInit(void) {
 s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
 s32 ISFS_OpenLib(void); s32 ESP_InitLib(void); s32 ESP_GetTitleId(void *); s32 ESP_GetDataDir(u32,u32,void *); void ESP_CloseLib(void);
 void OSRegisterShutdownFunction(void *); void OSRegisterVersion(const char *); void OSReport(const char *,...);
-char *strcpy(char *,const char *); s32 nandConvertErrorCode(s32);
-extern s32 s_libState_805706A8; extern u8 s_homeDir_804EDC00[720]; extern char *__NANDVersion; extern char lbl_80427720[];
-u32 title[2]; char *base=lbl_80427720; s32 ret; s32 enabled;
+char *strcpy(char *,const char *); s32 nandConvertErrorCode(s32); extern u8 s_homeDir_804EDC00[64]; extern char *__NANDVersion; u32 title[2]; char *base=lbl_80427720; s32 ret; s32 enabled;
 enabled=OSDisableInterrupts();
 if(s_libState_805706A8==1) { OSRestoreInterrupts(enabled); return -3; }
 if(s_libState_805706A8==2) { OSRestoreInterrupts(enabled); return 0; }
@@ -1686,8 +1706,6 @@ void fn_80348990(s32 arg0, s32 *arg1) {
 #pragma global_optimizer off
 s32 fn_803489A0(char *arg0) {
 char *strcpy(char *,const char *);
-extern s32 s_libState_805706A8;
-extern u8 s_homeDir_804EDC00[720];
 s32 ready;
 if(s_libState_805706A8==2) ready=1; else ready=0;
 if(!ready) return -128;
@@ -1710,7 +1728,6 @@ s32 fn_8030F520(const char*,s32,u32*);
 s32 fn_8030F680(const char*,s32,void*,void (*)(s32,void*),void*);
 void fn_80348D70(s32,void*);
 char *strcpy(char*,const char*);
-extern char s_currentDir_80427780[];
 s32 result;
 s32 relative,len;
 u32 count;
@@ -1756,7 +1773,6 @@ return result;
 __declspec(noinline) s32 fn_80348D20(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     s32 nandConvertErrorCode();
     s32 fn_80348A40();
-    extern s32 s_libState_805706A8;
 
     if (s_libState_805706A8 != 2) {
         return -0x80;
@@ -1779,10 +1795,11 @@ void fn_80348D70(s32 arg0, void *arg1) {
 }
 
 void *fn_80348DF0(void) {
-    extern u8 s_homeDir_804EDC00[720];
 
     return &s_homeDir_804EDC00;
 }
+
+/* L"" and L" " */
 
 void fn_80348E00(void *arg0, s32 arg1, char *arg2, char *arg3) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
@@ -1792,17 +1809,25 @@ void fn_80348E00(void *arg0, s32 arg1, char *arg2, char *arg3) {
     memset(arg0, 0, 0xF0A0);
     M2C_FIELD(arg0, s32 *, 4) = arg1;
     M2C_FIELD(arg0, s32 *, 0) = 0x5749424E;
-    if (fn_8022079C(arg2, "") == 0) {
-        fn_80220758((u8 *)arg0 + 0x20, " ", 0x20);
+    if (fn_8022079C(arg2, (const char *) L"") == 0) {
+        fn_80220758((u8 *)arg0 + 0x20, (const char *) L" ", 0x20);
     } else {
         fn_80220758((u8 *)arg0 + 0x20, arg2, 0x20);
     }
-    if (fn_8022079C(arg3, "") == 0) {
-        fn_80220758((u8 *)arg0 + 0x60, " ", 0x20);
+    if (fn_8022079C(arg3, (const char *) L"") == 0) {
+        fn_80220758((u8 *)arg0 + 0x60, (const char *) L" ", 0x20);
     } else {
         fn_80220758((u8 *)arg0 + 0x60, arg3, 0x20);
     }
 }
+
+char lbl_8056F8D0[] = "/meta";
+char lbl_8056F8D8[] = "/ticket";
+/* the directories whose usage NANDCheck adds up */
+const char *lbl_804278F0[11] = {lbl_8056F8D0, lbl_8056F8D8, lbl_80427870, lbl_80427880, lbl_80427890, lbl_804278A0,
+                                lbl_804278B0, lbl_804278C0, lbl_804278D0, lbl_804278E0, 0};
+char lbl_8042791C[] = "nandUserAreaCallback";
+char lbl_80427934[] = "Illegal status is detected at %s()";
 
 #pragma push
 #pragma dont_inline on
@@ -1811,7 +1836,6 @@ s32 fn_80348EE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     s32 nandIsInitialized();
     s32 fn_8030FE40(void *, void *, void *, void *, void *);
     void fn_80348F90();
-    extern u8 lbl_804278F0[];
 
     if (nandIsInitialized() == 0) {
         return -0x80;
@@ -1849,7 +1873,6 @@ s32 fn_80348EE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
 #pragma scheduling 7400
 void fn_80348F90(s32 arg0, void *arg) {
 s32 fn_8030FE40(void *,void *,void *,void *,void *);
-extern char lbl_80427934[],lbl_8042791C[];
 void OSReport(const char *, ...);
 u8 *arg1=(u8 *)arg;
 u32 path;
@@ -2109,49 +2132,7 @@ void OSVReport(void);
 #pragma scheduling 750
 void OSPanic(const char *file, s32 line, const char *fmt, ...);
 #pragma pop
-void (*OSSetErrorHandler(u16 error, void (*handler)(u16,void*,...)))(u16,void*,...) {
-s32 OSDisableInterrupts(void);
-M2C_UNK OSRestoreInterrupts(s32);
-u32 PPCMfmsr(void);
-void PPCMtmsr(u32);
-u32 PPCMffpscr(void);
-void PPCMtfpscr(u32);
-extern void (*__OSErrorTable[])(s16,void*,...);
-extern u32 __OSFpscrEnableBits;
-void (*old)(u16,void*,...);
-s32 enabled,i;
-u32 msr,fpscr;
-void *thread;
-u32 *p1,*p2;
-enabled=OSDisableInterrupts();
-old=(void (*)(u16,void*,...))__OSErrorTable[error];
-__OSErrorTable[error]=(void (*)(s16,void*,...))handler;
-if(error==16) {
-msr=PPCMfmsr(); PPCMtmsr(msr|0x2000); fpscr=PPCMffpscr();
-if(handler!=NULL) {
-for(thread=*(void**)0x800000DC;thread!=NULL;thread=M2C_FIELD(thread,void**,0x2FC)) {
-M2C_FIELD(thread,u32*,0x19C)|=0x900;
-if(!(M2C_FIELD(thread,u16*,0x1A2)&1)) {
-M2C_FIELD(thread,u16*,0x1A2)|=1;
-p1=(u32*)((u8*)thread+0x90);p2=(u32*)((u8*)thread+0x1C8);
-for(i=0;i<64;i+=2) {p1[i+1]=0xFFFFFFFF;p1[i]=0xFFFFFFFF;p2[i+1]=0xFFFFFFFF;p2[i]=0xFFFFFFFF;}
-M2C_FIELD(thread,u32*,0x194)=4;
-}
-M2C_FIELD(thread,u32*,0x194)=(M2C_FIELD(thread,u32*,0x194)|(__OSFpscrEnableBits&0xF8))&0x6005F8FF;
-}
-msr|=0x900;fpscr|=__OSFpscrEnableBits&0xF8;
-} else {
-for(thread=*(void**)0x800000DC;thread!=NULL;thread=M2C_FIELD(thread,void**,0x2FC)) {
-M2C_FIELD(thread,u32*,0x19C)&=~0x900;
-M2C_FIELD(thread,u32*,0x194)&=~0xF8;
-M2C_FIELD(thread,u32*,0x194)&=0x6005F8FF;
-}
-fpscr&=~0xF8;msr&=~0x900;
-}
-PPCMtfpscr(fpscr&0x6005F8FF);PPCMtmsr(msr);
-}
-OSRestoreInterrupts(enabled);return old;
-}
+void (*OSSetErrorHandler(u16 error, void (*handler)(u16,void*,...)))(u16,void*,...);
 
 void __OSUnhandledException(s16 type, void *context, u32 cause, u32 addr);
 
@@ -2911,7 +2892,7 @@ void __SCFlushSyncCallback(void);
 #pragma global_optimizer off
 #pragma always_inline on
 static inline u32 SCBusyResult587B0(u32 status) { if (status == 1) return status; return 2; }
-static u8 *const ControlPtr_587B0 = (u8 *)Control_804EF140;
+#define ControlPtr_587B0 ((u8 *)Control_804EF140)
 static inline void FinishConfSave587B0(void) {
     extern u8 BgJobStatus_80570808,lbl_8057081D;
     M2C_UNK OSWakeupThread(M2C_UNK *);
@@ -3123,13 +3104,6 @@ M2C_UNK SIGetType(s32 chan);
 
 #pragma pop
 typedef struct SiXY_80435848 { u16 line; u8 count; u8 pad; } SiXY_80435848;
-static SiXY_80435848 XYNTSC_80435848[12] = {
-    {0x00F6, 0x02}, {0x000E, 0x13}, {0x001E, 0x09}, {0x002C, 0x06}, {0x0034, 0x05}, {0x0041, 0x04}, {0x0057, 0x03}, {0x0057, 0x03}, {0x0057, 0x03}, {0x0083, 0x02}, {0x0083, 0x02}, {0x0083, 0x02}
-};
-static SiXY_80435848 XYPAL_80435878[12] = {
-    {0x0128, 0x02}, {0x000F, 0x15}, {0x001D, 0x0B}, {0x002D, 0x07}, {0x0034, 0x06}, {0x003F, 0x05}, {0x004E, 0x04}, {0x0068, 0x03}, {0x0068, 0x03}, {0x0068, 0x03}, {0x0068, 0x03}, {0x009C, 0x02}
-};
-static char SiSamplingRateMsg_804358A8[56] = "SISetSamplingRate: unknown TV format. Use default.";
 M2C_UNK SISetSamplingRate(s32 msec);
 
 #pragma opt_strength_reduction on
@@ -3382,6 +3356,6 @@ void * fn_8035DB40(void);
 #pragma opt_common_subs reset
 extern char lbl_80435558[17];
 extern u8 lbl_804E8080[128];
-u8 lbl_804F7600[4608];
-u8 lbl_804F8800[4608];
-u8 lbl_804F9A00[3456];
+extern u8 lbl_804F7600[4608];
+extern u8 lbl_804F8800[4608];
+extern u8 lbl_804F9A00[3456];
