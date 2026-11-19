@@ -253,7 +253,10 @@ cflags_sdk = [
 # and -func_align 4: the game's code (like the Izumi engine's, CRI's, MSL's, MetroTRK's and the Bluetooth stack's) has
 # its functions on 4-byte boundaries, packed; the compiler's default pads each to 16, which moved every later function
 # of a file and changed where its loops are aligned (a stray nop in functions whose C was right)
-cflags_game_extra = ["-inline noauto", "-func_align 4"]
+# and -use_lmw_stmw on: every game function that saves 5+ GPRs uses stmw/lmw (mwcc's threshold), none uses 5+ single
+# stw saves; with the flag, the files' ~43,000 `#pragma use_lmw_stmw` lines are redundant (stripping them all changes
+# no object of the 527 game units, tested 2026-11-19)
+cflags_game_extra = ["-inline noauto", "-func_align 4", "-use_lmw_stmw on"]
 cflags_align4 = ["-func_align 4"]
 # CRI before 0x8026E0E8 has no small data: its code has no sda21 reference
 cflags_cri_nosdata = ["-func_align 4", "-sdata 0", "-sdata2 0"]
