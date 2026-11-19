@@ -1602,11 +1602,11 @@ RVL_SDK/ipc/ipcMain.c:
 	.text       start:0x8033B550 end:0x8033B638
 	.sbss       start:0x80570620 end:0x80570638
 
-RVL_SDK/text_8033B640.c:
-	.text       start:0x8033B640 end:0x8033BB40 align:16
-
 RVL_SDK/ipc/ipcclt.c:
-	.text       start:0x8033BB40 end:0x8033CF3C
+	.text       start:0x8033B640 end:0x8033CF3C
+	.bss        start:0x804E7FC0 end:0x804E8080
+	.sdata      start:0x8056F810 end:0x8056F818
+	.sbss       start:0x80570638 end:0x80570648
 
 RVL_SDK/ipc/memory.c:
 	.text       start:0x8033CF40 end:0x8033D468 align:16

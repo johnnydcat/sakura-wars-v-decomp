@@ -7,6 +7,9 @@
 #include "revolution/os.h"
 #include "revolution/ipc.h"
 #include <cstring>
+/* m2c helpers the bodies from strnlen use (as in common.h) */
+typedef s32 M2C_UNK;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 /* a few of these functions were grabbed from debug builds, because many of these are inlined into functions and they are complex */
 
@@ -34,6 +37,7 @@ static IOSRpcRequest *__relnchRpcSave = 0;
 #define ROUNDUP(sz)     (((u32)(sz) + 31) & \
                         ~(u32)(31))
 
+static OSAlarm __timeout_alarm;
 static u8 __rpcBuf[ROUNDUP(sizeof(IOSRpcRequest))] __attribute__ ((aligned(32)));
 
 static struct {
@@ -49,11 +53,12 @@ static IOSHeapId hid = -1;
 extern void IPCiProfQueueReq(void *, s32);
 
 /* the MSL_C version of strnlen doesn't match when inlined, cool */
-u32 strnlen(const u8 *str, u32 n) {
-    const u8 *s = str;
-    while (*s && n-- > 0)
-        ++s;
-    return (s - str);
+s32 strnlen(const u8 *s, s32 n) {
+    const u8 *p;
+
+    for (p = s; *p != 0 && n-- != 0; p++) {
+    }
+    return p - s;
 }
 
 static inline IOSError ipcFree(IOSRpcRequest *rpc) {
@@ -87,7 +92,7 @@ static inline void __ipcSendRequest(void) {
     IPCWriteReg(1, (IPCReadReg(1) & (1 << 5 | 1 << 4)) | 1 << 0);
 }
 
-void IpcReplyHandler(__OSInterrupt interrupt, OSContext* context) {
+void fn_8033B670(__OSInterrupt interrupt, OSContext* context) {
     OSContext exceptionContext;
     IOSResourceRequest* req;
     IOSRpcRequest* rep;
@@ -194,7 +199,7 @@ static void IpcAckHandler(__OSInterrupt interrupt, OSContext* context) {
 
 void IPCInterruptHandler(__OSInterrupt interrupt, OSContext* context) {
    if ((IPCReadReg(1) & (1 << 4 | 1 << 2)) == (1 << 4 | 1 << 2)) {
-        IpcReplyHandler(interrupt, context);
+        fn_8033B670(interrupt, context);
    }
 
    if ((IPCReadReg(1)
@@ -205,40 +210,34 @@ void IPCInterruptHandler(__OSInterrupt interrupt, OSContext* context) {
     }
 }
 
-IOSError IPCCltInit(void) {
-    static u32 initialized = 0;
-    u32 i;
-    IOSError ret = 0;
-    void* bufferLo;
+s32 IPCCltInit(void) {
+    void IPCiProfInit(void);
+    static s32 initialized;
+    u32 temp_r31;
+    s32 var_r30;
+    s32 temp_r29;
 
-    if (initialized) {
-        goto out;
+    var_r30 = 0;
+    if (initialized == 0) {
+        initialized = 1;
+        IPCInit();
+        temp_r29 = (s32)IPCGetBufferLo();
+        temp_r31 = temp_r29 + 0x1000;
+        if (temp_r31 > (u32)IPCGetBufferHi()) {
+            var_r30 = -0x16;
+        } else {
+            hid = iosCreateHeap((void *)temp_r29, 0x1000);
+            IPCSetBufferLo((void *)temp_r31);
+            __OSSetInterruptHandler(0x1B, (__OSInterruptHandler)IPCInterruptHandler);
+            __OSUnmaskInterrupts(0x10);
+            IPCWriteReg(1, 0x38);
+            IPCiProfInit();
+            OSCreateAlarm(&__timeout_alarm);
+        }
     }
-
-    initialized = 1;
-
-    IPCInit();
-
-    i = ROUNDUP(32 * (ROUNDUP(sizeof(IOSRpcRequest)) + 64));
-    bufferLo = IPCGetBufferLo();
-
-    if ((void*)((u8*)bufferLo + i) > IPCGetBufferHi()) {
-        ret = -22;
-        goto out;
-    }
-
-    hid = iosCreateHeap(bufferLo, i);
-    IPCSetBufferLo((void*)((u8*)bufferLo + i));
-
-    __OSSetInterruptHandler(27, IPCInterruptHandler);
-    __OSUnmaskInterrupts(16);
-
-    IPCWriteReg(1, (1 << 5 | 1<< 4 | 1 << 3));
-    IPCiProfInit();
-
-out:
-    return ret;
+    return var_r30;
 }
+
 
 IOSError IPCCltReInit(void) {
     u32 i;
