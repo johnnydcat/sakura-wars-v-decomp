@@ -1,5 +1,6 @@
 /* Functions from 0x80224880 to 0x80229948, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct TRKCPUState { u8 pad0[0x238]; u32 DBAT3U; u8 pad1[1072 - 0x23C]; } TRKCPUState;
 typedef struct {
     s32 size;
     u8 flag;
@@ -283,11 +284,11 @@ typedef struct DBCommTable {
 extern DBCommTable gDBCommTable;
 extern u8 TRK_Use_BBA;
 static inline s32 TRKEnableTrace(void) {
-    extern u8 gTRKCPUState[1072];
+    extern TRKCPUState gTRKCPUState;
     extern u8 lbl_8044DF58[24];
 
     M2C_FIELD(lbl_8044DF58, s32 *, 0) = 1;
-    M2C_FIELD(gTRKCPUState, u32 *, 0x1F8) = (M2C_FIELD(gTRKCPUState, u32 *, 0x1F8) | 0x400) & ~0x8000;
+    M2C_FIELD(((u8 *) &gTRKCPUState), u32 *, 0x1F8) = (M2C_FIELD(((u8 *) &gTRKCPUState), u32 *, 0x1F8) | 0x400) & ~0x8000;
     return 0;
 }
 static inline void TRKStepDecrement(void) {
@@ -889,7 +890,7 @@ s32 TRKDispatchMessage(TRKMessageBuffer *msg) {
 s32 InitMetroTRKCommTable(s32);
 void TRKSaveExtended1Block(void);
 extern u8 _db_stack_addr[];
-extern u8 gTRKCPUState[1072];
+extern TRKCPUState gTRKCPUState;
 asm void InitMetroTRK(s32 arg0, s32 arg1, s32 channel) {
     nofralloc
     subi r1, r1, 0x4
@@ -936,7 +937,7 @@ L_80225304:
 s32 InitMetroTRKCommTable(s32);
 void TRKSaveExtended1Block(void);
 extern u8 _db_stack_addr[];
-extern u8 gTRKCPUState[1072];
+extern TRKCPUState gTRKCPUState;
 asm void InitMetroTRK_BBA(void) {
     nofralloc
     subi r1, r1, 0x4
@@ -990,11 +991,11 @@ void EnableMetroTRKInterrupts(void) {
 }
 
 u8 *fn_802253A4(u8 *arg0) {
-    extern u8 gTRKCPUState[1072];
+    extern TRKCPUState gTRKCPUState;
     extern s32 lbl_805700A8;
 
     if (arg0 >= (u8 *) lbl_805700A8) {
-        if (arg0 < (u8 *) lbl_805700A8 + 0x4000 && (M2C_FIELD(gTRKCPUState, u32 *, 0x238) & 3)) {
+        if (arg0 < (u8 *) lbl_805700A8 + 0x4000 && (gTRKCPUState.DBAT3U & 3)) {
             return arg0;
         }
     }
@@ -1034,31 +1035,28 @@ static inline void TRKCopyVector(u32 offset) {
 #pragma opt_propagation on
 #pragma opt_lifetimes on
 void fn_8022540C(void) {
-    M2C_UNK fn_80224D90(void *, M2C_UNK);
-    M2C_UNK fn_80224EF0(void *, const void *, M2C_UNK);
-    extern u8 gTRKCPUState[1072];
+    extern TRKCPUState gTRKCPUState;
     extern s32 lbl_805700A8;
     extern u32 lbl_8040C168[];
-    extern u8 gTRKInterruptVectorTable[];
-    u32 *table;
-    s32 i;
-    u32 mask;
-    u32 value;
-    u8 *mapped;
+    u32 r3 = lbl_805700A8;
+    u32 *isrOffsetPtr;
+    int i;
+    u32 r29;
 
-    mask = *(u32 *) fn_802253A4((u8 *) 0x44);
-    table = lbl_8040C168;
+    if (r3 <= 0x44 && r3 + 0x4000 > 0x44 && (gTRKCPUState.DBAT3U & 3)) {
+        r3 = 0x44;
+    } else {
+        r3 = 0x80000044;
+    }
     i = 0;
+    r29 = *(u32 *) r3;
+    isrOffsetPtr = lbl_8040C168;
     do {
-        if ((mask & (1 << i)) && (i != 4)) {
-            value = *table;
-            mapped = fn_802253A4((u8 *) value);
-            fn_80224EF0((void *) mapped, gTRKInterruptVectorTable + value, 0x100);
-            fn_80224D90((void *) mapped, 0x100);
+        if ((r29 & (1 << i)) && i != 4) {
+            TRKCopyVector(isrOffsetPtr[i]);
         }
         i++;
-        table++;
-    } while (i <= 0xE);
+    } while (i <= 14);
 }
 #pragma push
 
@@ -2869,7 +2867,7 @@ void fn_8022821C(u32 dst, u32 src, s32 n, s32 dstMsr, s32 srcMsr) {
 #pragma dont_inline on
 s32 fn_802282E8(s32 *buffer, s32 addr, s32 *size, M2C_UNK unused, M2C_UNK read) {
 extern u8 gTRKExceptionStatus_8040C3D0[16];
-extern u8 gTRKCPUState[1072];
+extern TRKCPUState gTRKCPUState;
 M2C_UNK fn_80224D90(void *, M2C_UNK);
 TRKExcStatus saved;
 s32 err;
@@ -2882,7 +2880,7 @@ err = fn_80228124(translated, *size, read == 0);
 if (err) *size = 0;
 else {
 msr = fn_80228114();
-targetMsr = msr | (M2C_FIELD(gTRKCPUState,u32*,0x1F8) & 0x10);
+targetMsr = msr | (M2C_FIELD(((u8 *) &gTRKCPUState),u32*,0x1F8) & 0x10);
 if(read) fn_8022821C((u32)buffer,(u32)translated,*size,msr,targetMsr);
 else {
 fn_8022821C((u32)translated,(u32)buffer,*size,targetMsr,msr);
@@ -2900,7 +2898,7 @@ return err;
 s32 fn_80228438(u32 first, u32 last, TRKBufferBody *buffer, u32 *size, s32 read) {
     typedef struct { u32 a, b, c, d; } ExcStatus;
     extern u8 gTRKExceptionStatus_8040C3D0[16];
-    extern u8 gTRKCPUState[1072];
+    extern TRKCPUState gTRKCPUState;
     ExcStatus saved;
     u32 count;
     u32 *data;
@@ -2911,7 +2909,7 @@ s32 fn_80228438(u32 first, u32 last, TRKBufferBody *buffer, u32 *size, s32 read)
     }
     saved = *(ExcStatus *)gTRKExceptionStatus_8040C3D0;
     gTRKExceptionStatus_8040C3D0[0xD] = 0;
-    data = (u32 *)gTRKCPUState + first;
+    data = (u32 *)((u8 *) &gTRKCPUState) + first;
     count = last - first + 1;
     *size = count * 4;
     if (read) {
@@ -2957,7 +2955,7 @@ return err;
 
 s32 fn_8022866C(u32 first,u32 last,TRKBufferBody *buffer,u32 *size,s32 read) {
 extern u8 gTRKExceptionStatus_8040C3D0[16];
-extern u8 gTRKCPUState[1072];
+extern TRKCPUState gTRKCPUState;
 extern u8 gTRKRestoreFlags[9];
 TRKExcStatus saved;
 u32 count;
@@ -2970,11 +2968,11 @@ gTRKExceptionStatus_8040C3D0[13]=0;
 if(first<=last){
 count=last-first+1;
 *size=count*4;
-data=(u32*)(gTRKCPUState+0x1A8)+first;
+data=(u32*)(((u8 *) &gTRKCPUState)+0x1A8)+first;
 if(read) err=fn_80226CB4(buffer,data,count);
 else {
-if(data<=(u32*)(gTRKCPUState+0x1EC) && data+count-1>=(u32*)(gTRKCPUState+0x1E8)) gTRKRestoreFlags[0]=1;
-if(data<=(u32*)(gTRKCPUState+0x278) && data+count-1>=(u32*)(gTRKCPUState+0x278)) gTRKRestoreFlags[1]=1;
+if(data<=(u32*)(((u8 *) &gTRKCPUState)+0x1EC) && data+count-1>=(u32*)(((u8 *) &gTRKCPUState)+0x1E8)) gTRKRestoreFlags[0]=1;
+if(data<=(u32*)(((u8 *) &gTRKCPUState)+0x278) && data+count-1>=(u32*)(((u8 *) &gTRKCPUState)+0x278)) gTRKRestoreFlags[1]=1;
 err=fn_80226F1C(buffer,data,count);
 }
 }
@@ -3184,7 +3182,7 @@ L_80228B4C:
 
 void TRKPostInterruptEvent(void) {
     extern u8 gTRKState[164];
-    extern u8 gTRKCPUState[1072];
+    extern TRKCPUState gTRKCPUState;
     M2C_UNK fn_802282E8(s32 *, s32, s32 *, M2C_UNK, M2C_UNK);
     void fn_80225B40(void *, s32);
     M2C_UNK fn_80225A74(void *);
@@ -3197,11 +3195,11 @@ void TRKPostInterruptEvent(void) {
         M2C_FIELD(gTRKState, s32 *, 0x9C) = 0;
         return;
     }
-    switch ((u16) M2C_FIELD(gTRKCPUState, s32 *, 0x2F8)) {
+    switch ((u16) M2C_FIELD(((u8 *) &gTRKCPUState), s32 *, 0x2F8)) {
     case 0x700:
     case 0xD00:
         size = 4;
-        fn_802282E8(&value, M2C_FIELD(gTRKCPUState, s32 *, 0x80), &size, 0, 1);
+        fn_802282E8(&value, M2C_FIELD(((u8 *) &gTRKCPUState), s32 *, 0x80), &size, 0, 1);
         if (value == 0x0FE00000) {
             type = 5;
         } else {
@@ -3325,7 +3323,7 @@ static inline s32 *fn_802298A0p(s32 arg0) {
 s32 fn_80228D9C(s32 arg0) {
     s32 fn_802298A0(s32);
     void fn_802298A8(s32 *, s32 *);
-    extern u8 gTRKCPUState[1072];
+    extern TRKCPUState gTRKCPUState;
     u32 *state;
     s32 reply[0x100];
     s32 header[0x10];
@@ -3339,7 +3337,7 @@ s32 fn_80228D9C(s32 arg0) {
     s32 i;
 
     fn_8022502C(header, 0, 0x40);
-    state = (u32 *) gTRKCPUState;
+    state = (u32 *) ((u8 *) &gTRKCPUState);
     header[0] = 0x4e8;
     *(u8 *) &header[1] = 0x90;
     header[2] = state[0x20];
@@ -3356,7 +3354,7 @@ s32 fn_80228D9C(s32 arg0) {
             fn_80226A8C((TRKBufferBody *) arg0, *state);
             state++;
         }
-        state = (u32 *) gTRKCPUState;
+        state = (u32 *) ((u8 *) &gTRKCPUState);
         fn_80226A8C((TRKBufferBody *) arg0, state[0x20]);
         fn_80226A8C((TRKBufferBody *) arg0, state[0x21]);
         fn_80226A8C((TRKBufferBody *) arg0, state[0x22]);
@@ -3377,7 +3375,7 @@ s32 fn_80228D9C(s32 arg0) {
     }
     if (err == 0) {
         size2 = 0x400;
-        err = fn_802282E8(reply, M2C_FIELD(gTRKCPUState, u32 *, 0x80) & ~0x3FF, &size2, 0, 1);
+        err = fn_802282E8(reply, M2C_FIELD(((u8 *) &gTRKCPUState), u32 *, 0x80) & ~0x3FF, &size2, 0, 1);
         fn_80226958((TRKBufferBody *) arg0, (const u8 *) reply, 0x400);
     }
     return err;
@@ -3407,21 +3405,21 @@ void fn_80228F9C(s32 arg0) {
 #pragma opt_common_subs off
 s32 fn_80229038(void) {
 extern u8 lbl_8044DF58[24];
-extern u8 gTRKCPUState[1072];
+extern TRKCPUState gTRKCPUState;
 M2C_UNK TRKTargetSetStopped(s32);
 s32 stop;
 u32 pc;
 s32 mode;
 if(M2C_FIELD(lbl_8044DF58,s32*,0)) {
 stop=1;
-M2C_FIELD(gTRKCPUState,u32*,0x1f8)=(M2C_FIELD(gTRKCPUState,u32*,0x1f8)&~0x400)|0x8000;
-if(M2C_FIELD(lbl_8044DF58,s32*,0) && (u16)M2C_FIELD(gTRKCPUState,u32*,0x2f8)==0xd00){
+M2C_FIELD(((u8 *) &gTRKCPUState),u32*,0x1f8)=(M2C_FIELD(((u8 *) &gTRKCPUState),u32*,0x1f8)&~0x400)|0x8000;
+if(M2C_FIELD(lbl_8044DF58,s32*,0) && (u16)M2C_FIELD(((u8 *) &gTRKCPUState),u32*,0x2f8)==0xd00){
 switch(M2C_FIELD(lbl_8044DF58,s32*,4)){
 case 0:
 if(M2C_FIELD(lbl_8044DF58,s32*,8)!=0) stop=0;
 break;
 case 1:
-pc=M2C_FIELD(gTRKCPUState,u32*,0x80);
+pc=M2C_FIELD(((u8 *) &gTRKCPUState),u32*,0x80);
 if(pc>=M2C_FIELD(lbl_8044DF58,u32*,0xc) &&
 pc<=M2C_FIELD(lbl_8044DF58,u32*,0x10)) stop=0;
 break;
@@ -3430,7 +3428,7 @@ break;
 if(stop) M2C_FIELD(lbl_8044DF58,s32*,0)=0;
 else {
 M2C_FIELD(lbl_8044DF58,s32*,0)=1;
-M2C_FIELD(gTRKCPUState,u32*,0x1f8)=(M2C_FIELD(gTRKCPUState,u32*,0x1f8)|0x400)&~0x8000;
+M2C_FIELD(((u8 *) &gTRKCPUState),u32*,0x1f8)=(M2C_FIELD(((u8 *) &gTRKCPUState),u32*,0x1f8)|0x400)&~0x8000;
 mode=M2C_FIELD(lbl_8044DF58,s32*,4);
 if(mode==0 || mode==0x10) M2C_FIELD(lbl_8044DF58,s32*,8)--;
 TRKTargetSetStopped(0);
@@ -3474,49 +3472,49 @@ s32 fn_802291E4(s32 arg0, s32 arg1, s32 arg2) {
 #pragma opt_lifetimes reset
 
 s32 fn_80229258(void) {
-    extern u8 gTRKCPUState[1072];
+    extern TRKCPUState gTRKCPUState;
 
-    return M2C_FIELD(gTRKCPUState, s32 *, 0x80);
+    return M2C_FIELD(((u8 *) &gTRKCPUState), s32 *, 0x80);
 }
 
 #pragma push
 #pragma global_optimizer off
 s32 TRKTargetSupportRequest(void) {
-extern u8 gTRKCPUState[1072];
+extern TRKCPUState gTRKCPUState;
 M2C_UNK fn_80224D90(void *,M2C_UNK);
 
 u8 event[12];
 s32 status,position;
 u32 *count;
 s32 command,result;
-command=M2C_FIELD(gTRKCPUState,s32 *,12);
+command=M2C_FIELD(((u8 *) &gTRKCPUState),s32 *,12);
 if((u32)(command-0xD0)<=1)goto io;
 if(command==0xD2)goto open;
 if(command==0xD3)goto close;
 if(command==0xD4)goto seek;
 fn_80225B40(event,4);fn_80225A74(event);return 0;
 open:
-result=fn_80226130(M2C_FIELD(gTRKCPUState,u8 **,16),(u8)M2C_FIELD(gTRKCPUState,u32 *,20),M2C_FIELD(gTRKCPUState,s32 **,24),&status);
+result=fn_80226130(M2C_FIELD(((u8 *) &gTRKCPUState),u8 **,16),(u8)M2C_FIELD(((u8 *) &gTRKCPUState),u32 *,20),M2C_FIELD(((u8 *) &gTRKCPUState),s32 **,24),&status);
 if(status==0 && result!=0)status=1;
-M2C_FIELD(gTRKCPUState,s32 *,12)=status;goto done;
+M2C_FIELD(((u8 *) &gTRKCPUState),s32 *,12)=status;goto done;
 close:
-result=fn_80226248(M2C_FIELD(gTRKCPUState,void **,16),&status);
+result=fn_80226248(M2C_FIELD(((u8 *) &gTRKCPUState),void **,16),&status);
 if(status==0 && result!=0)status=1;
-M2C_FIELD(gTRKCPUState,s32 *,12)=status;goto done;
+M2C_FIELD(((u8 *) &gTRKCPUState),s32 *,12)=status;goto done;
 seek:
-position=*M2C_FIELD(gTRKCPUState,s32 **,20);
-result=fn_8022632C(M2C_FIELD(gTRKCPUState,s32 *,16),&position,(u8)M2C_FIELD(gTRKCPUState,u32 *,24),&status);
+position=*M2C_FIELD(((u8 *) &gTRKCPUState),s32 **,20);
+result=fn_8022632C(M2C_FIELD(((u8 *) &gTRKCPUState),s32 *,16),&position,(u8)M2C_FIELD(((u8 *) &gTRKCPUState),u32 *,24),&status);
 if(status==0 && result!=0)status=1;
-M2C_FIELD(gTRKCPUState,s32 *,12)=status;
-*M2C_FIELD(gTRKCPUState,s32 **,20)=position;goto done;
+M2C_FIELD(((u8 *) &gTRKCPUState),s32 *,12)=status;
+*M2C_FIELD(((u8 *) &gTRKCPUState),s32 **,20)=position;goto done;
 io:
-count=M2C_FIELD(gTRKCPUState,u32 **,20);
-result=fn_80225E14(M2C_FIELD(gTRKCPUState,s32 *,16),M2C_FIELD(gTRKCPUState,u8 **,24),count,&status,1,command==0xD1);
+count=M2C_FIELD(((u8 *) &gTRKCPUState),u32 **,20);
+result=fn_80225E14(M2C_FIELD(((u8 *) &gTRKCPUState),s32 *,16),M2C_FIELD(((u8 *) &gTRKCPUState),u8 **,24),count,&status,1,command==0xD1);
 if(status==0 && result!=0)status=1;
-M2C_FIELD(gTRKCPUState,s32 *,12)=status;
-if(command==0xD1)fn_80224D90(M2C_FIELD(gTRKCPUState,void **,24),*count);
+M2C_FIELD(((u8 *) &gTRKCPUState),s32 *,12)=status;
+if(command==0xD1)fn_80224D90(M2C_FIELD(((u8 *) &gTRKCPUState),void **,24),*count);
 done:
-M2C_FIELD(gTRKCPUState,s32 *,128)+=4;
+M2C_FIELD(((u8 *) &gTRKCPUState),s32 *,128)+=4;
 return result;
 }
 #pragma pop

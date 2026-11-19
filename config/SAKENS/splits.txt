@@ -692,7 +692,24 @@ Runtime.PPCEABI.H/text_802160E4.c:
 	.text       start:0x802160E4 end:0x80216158
 
 MSL_C/text_80216158.c:
-	.text       start:0x80216158 end:0x80221610
+	.text       start:0x80216158 end:0x8021C728
+
+MSL_C/strtold.c:
+	.text       start:0x8021C728 end:0x8021DAA8
+	.rodata     start:0x803C9DB0 end:0x803C9DC0
+	.sdata2     start:0x80574AC0 end:0x80574AE0
+
+MSL_C/text_8021DAA8.c:
+	.text       start:0x8021DAA8 end:0x8021E500
+
+MSL_C/wprintf.c:
+	.text       start:0x8021E500 end:0x80220720
+	.rodata     start:0x803CA3C0 end:0x803CA3C8
+	.data       start:0x8040BE58 end:0x8040C0F8
+	.sdata2     start:0x80574AE0 end:0x80574AE8
+
+MSL_C/text_80220720.c:
+	.text       start:0x80220720 end:0x80221610
 
 MSL_C/e_pow.c:
 	.text       start:0x80221610 end:0x80221E24

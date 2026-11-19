@@ -287,6 +287,18 @@ cflags_ss_nw4r = [
     "-i include/sdk/ss/src/PowerPC_EABI_Support/Runtime/Inc", "-i include/sdk/ss/src/PowerPC_EABI_Support/MetroTRK",
     "-ipa file", "-fp_contract off",
 ]
+# MSL_C files from the Skyward Sword decomp (zeldaret/ss): its MSL flags (cflags_runtime there), with its headers
+cflags_ss_msl = [
+    "-nodefaults", "-proc gekko", "-align powerpc", "-enum int", "-fp hardware", "-Cpp_exceptions off", "-O4,p", "-inline auto",
+    '-pragma "cats off"', '-pragma "warn_notinlined off"', "-maxerrors 1", "-nosyspath", "-RTTI off", "-str reuse", "-enc SJIS",
+    "-DPLATFORM_WII", "-DNDEBUG=1", "-i src", "-i include/sdk/ss/include", "-i include/sdk/ss/src",
+    "-i include/sdk/ss/src/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Include",
+    "-i include/sdk/ss/src/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common_Embedded/Math/Include",
+    "-i include/sdk/ss/src/PowerPC_EABI_Support/MSL/MSL_C/PPC_EABI/Include",
+    "-i include/sdk/ss/src/PowerPC_EABI_Support/MSL/MSL_C++/MSL_Common/Include",
+    "-i include/sdk/ss/src/PowerPC_EABI_Support/Runtime/Inc", "-i include/sdk/ss/src/PowerPC_EABI_Support/MetroTRK",
+    "-use_lmw_stmw on", "-str reuse,pool,readonly", "-gccinc", "-common off", "-func_align 4", "-fp_contract off",
+]
 cflags_ogws_nw4r = [*cflags_ogws, "-i include/sdk/ogws/nw4r"]
 
 # Bluetooth stack (bte): built with a GameCube compiler (GC/3.0a3) and the SDK's own flags, as the SMG decomp found
@@ -586,6 +598,10 @@ config.libs = [
         "progress_category": "sdk",
         "objects": [
             Object(NonMatching, "MSL_C/text_80216158.c", extra_cflags=cflags_align4, mw_version="Wii/1.1"),
+            Object(Matching, "MSL_C/strtold.c", cflags=cflags_ss_msl, mw_version="Wii/1.1"),
+            Object(NonMatching, "MSL_C/text_8021DAA8.c", extra_cflags=cflags_align4, mw_version="Wii/1.1"),
+            Object(Matching, "MSL_C/wprintf.c", cflags=cflags_ss_msl, mw_version="Wii/1.1"),
+            Object(NonMatching, "MSL_C/text_80220720.c", extra_cflags=cflags_align4, mw_version="Wii/1.1"),
             Object(Matching, "MSL_C/e_pow.c", cflags=cflags_ogws, mw_version="Wii/1.0"),
             Object(Matching, "MSL_C/texttext_80221E24.c", extra_cflags=cflags_align4, mw_version="Wii/1.1"),
             Object(Matching, "MSL_C/text_802221A8.c", extra_cflags=cflags_align4, mw_version="Wii/1.1"),
