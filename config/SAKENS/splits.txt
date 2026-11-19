@@ -642,15 +642,17 @@ auto/text_80211860.c:
 	.data       start:0x8040A7C8 end:0x8040B278
 
 auto/text_8021213C.c:
-	.text       start:0x8021213C end:0x802131C4
-	.rodata     start:0x803C9668 end:0x803C96B0
-	.data       start:0x8040B278 end:0x8040B3C0
-	.sdata      start:0x8056F580 end:0x8056F588
-	.sdata2     start:0x80574A08 end:0x80574A38
+	.text       start:0x8021213C end:0x802127A8
+	.data       start:0x8040B278 end:0x8040B308
+	.sdata2     start:0x80574A08 end:0x80574A18
 
-auto/text_802131C4.c:
-	.text       start:0x802131C4 end:0x80213264
+auto/text_802127A8.c:
+	.text       start:0x802127A8 end:0x80213264
 	.ctors      start:0x803B3194 end:0x803B3198
+	.rodata     start:0x803C9668 end:0x803C96B0
+	.data       start:0x8040B308 end:0x8040B3C0
+	.sdata      start:0x8056F580 end:0x8056F588
+	.sdata2     start:0x80574A18 end:0x80574A38
 
 auto/text_80213264.c:
 	.text       start:0x80213264 end:0x80214310
