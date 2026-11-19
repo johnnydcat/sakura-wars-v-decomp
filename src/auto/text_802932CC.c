@@ -641,7 +641,7 @@ void fn_80293AE0(void *arg0) {
     s32 fn_8035C5D0(s32);
     void fn_80294320(void);
     extern u8 lbl_8048BAA0[];
-    extern u8 lbl_8048BBA0[];
+    extern u8 sBiquadFilterCallbackTable__Q44nw4r3snd6detail9AxManager[];
     extern void *lbl_80570158;
     extern void *lbl_8057015C;
     extern void *lbl_80570160;
@@ -663,12 +663,12 @@ void fn_80293AE0(void *arg0) {
         AXRegisterAuxBCallback(0, 0);
         AXRegisterAuxCCallback(0, 0);
         M2C_FIELD(arg0, s32 *, 0x14) = fn_8035C5D0((s32) fn_80294320);
-        memset(lbl_8048BBA0, 0, 0x200);
-        M2C_FIELD(lbl_8048BBA0, void **, 4) = &lbl_80570158;
-        M2C_FIELD(lbl_8048BBA0, void **, 8) = &lbl_8057015C;
-        M2C_FIELD(lbl_8048BBA0, void **, 0xC) = &lbl_80570160;
-        M2C_FIELD(lbl_8048BBA0, void **, 0x10) = &lbl_80570164;
-        M2C_FIELD(lbl_8048BBA0, void **, 0x14) = &lbl_80570168;
+        memset(sBiquadFilterCallbackTable__Q44nw4r3snd6detail9AxManager, 0, 0x200);
+        M2C_FIELD(sBiquadFilterCallbackTable__Q44nw4r3snd6detail9AxManager, void **, 4) = &lbl_80570158;
+        M2C_FIELD(sBiquadFilterCallbackTable__Q44nw4r3snd6detail9AxManager, void **, 8) = &lbl_8057015C;
+        M2C_FIELD(sBiquadFilterCallbackTable__Q44nw4r3snd6detail9AxManager, void **, 0xC) = &lbl_80570160;
+        M2C_FIELD(sBiquadFilterCallbackTable__Q44nw4r3snd6detail9AxManager, void **, 0x10) = &lbl_80570164;
+        M2C_FIELD(sBiquadFilterCallbackTable__Q44nw4r3snd6detail9AxManager, void **, 0x14) = &lbl_80570168;
         M2C_FIELD(arg0, u8 *, 0x18) = 1;
         if (p != NULL) {
             OSRestoreInterrupts(*p);

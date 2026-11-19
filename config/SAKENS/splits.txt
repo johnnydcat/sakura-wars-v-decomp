@@ -874,13 +874,20 @@ nw4r/snd/snd_AxVoice.cpp:
 
 nw4r/snd/snd_AxVoiceManager.cpp:
 	.text       start:0x802976A0 end:0x80297E28 align:16
+	.bss        start:0x8048BEB0 end:0x8048BEE8
+	.sbss       start:0x80570170 end:0x80570178
 
 auto/text_80297E30.c:
-	.text       start:0x80297E30 end:0x802989B0 align:16
+	.text       start:0x80297E30 end:0x80298770 align:16
+	.sdata2     start:0x80574FF0 end:0x80575018
+
+auto/text_80298770.c:
+	.text       start:0x80298770 end:0x802989B0 align:16
+	.sdata2     start:0x80575018 end:0x80575020
 
 nw4r/snd/snd_BasicSound.cpp:
 	.text       start:0x802989B0 end:0x80299EB4
-	.data       start:0x804158D0 end:0x80415930
+	.data       start:0x804158F8 end:0x80415930
 	.sdata2     start:0x80575020 end:0x80575030
 
 auto/text_80299EC0.c:

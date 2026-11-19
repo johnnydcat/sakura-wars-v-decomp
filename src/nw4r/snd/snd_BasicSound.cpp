@@ -29,6 +29,37 @@
 
 #include "nw4r/NW4RAssert.hpp"
 
+/* Link names: the game's symbols.txt names these methods fn_ (their units are C pieces); they are
+   defined here as inline forwarders to C-linkage declarations with the same ABI (objdiff ignores relocation names). */
+namespace nw4r { namespace snd {
+extern "C" void fn_802A6B00(SoundHandle *); /* SoundHandle::DetachSound */
+extern "C" f32 fn_802A6F70(const SoundPlayer *, int); /* SoundPlayer::GetRemoteOutVolume */
+extern "C" void fn_802A7410(SoundPlayer *, detail::BasicSound *); /* SoundPlayer::detail_RemoveSound */
+extern "C" void fn_802A6F80(SoundPlayer *, detail::BasicSound *); /* SoundPlayer::detail_SortPriorityList */
+extern "C" void fn_802A7740(SoundPlayer *, detail::BasicSound *); /* SoundPlayer::detail_FreePlayerHeap */
+inline void SoundHandle::DetachSound() { fn_802A6B00(this); }
+inline f32 SoundPlayer::GetRemoteOutVolume(int remote) const { return fn_802A6F70(this, remote); }
+inline void SoundPlayer::detail_RemoveSound(detail::BasicSound * sound) { fn_802A7410(this, sound); }
+inline void SoundPlayer::detail_SortPriorityList(detail::BasicSound * sound) { fn_802A6F80(this, sound); }
+inline void SoundPlayer::detail_FreePlayerHeap(detail::BasicSound * sound) { fn_802A7740(this, sound); }
+}} // namespace nw4r::snd
+/* (same) */
+namespace nw4r { namespace snd { namespace detail {
+extern "C" void fn_80298950(BasicPlayer *, int, f32); /* BasicPlayer::SetRemoteOutVolume */
+extern "C" void fn_80298930(BasicPlayer *, int, f32); /* BasicPlayer::SetBiquadFilter */
+extern "C" void fn_80298940(BasicPlayer *, int); /* BasicPlayer::SetRemoteFilter */
+extern "C" void fn_80298910(BasicPlayer *, AuxBus, f32); /* BasicPlayer::SetFxSend */
+extern "C" void fn_8029C390(ExternalSoundPlayer *, BasicSound *); /* ExternalSoundPlayer::RemoveSound */
+inline void BasicPlayer::SetRemoteOutVolume(int remote, f32 volume) { fn_80298950(this, remote, volume); }
+inline void BasicPlayer::SetBiquadFilter(int type, f32 value) { fn_80298930(this, type, value); }
+inline void BasicPlayer::SetRemoteFilter(int filter) { fn_80298940(this, filter); }
+inline void BasicPlayer::SetFxSend(AuxBus bus, f32 send) { fn_80298910(this, bus, send); }
+inline void ExternalSoundPlayer::RemoveSound(BasicSound * sound) { fn_8029C390(this, sound); }
+}}} // namespace nw4r::snd::detail
+
+extern "C" void fn_8000D810(void *); /* the game's operator delete */
+inline void operator delete(void *p) { fn_8000D810(p); }
+
 /*******************************************************************************
  * types
  */
@@ -40,10 +71,8 @@ namespace nw4r { namespace snd { namespace detail { class PlayerHeap; }}}
  * variables
  */
 
-namespace nw4r { namespace snd { namespace detail
-{
-	ut::detail::RuntimeTypeInfo const BasicSound::typeInfo(nullptr);
-}}} // namespace nw4r::snd::detail
+/* BasicSound::typeInfo is defined by the game's C pieces: its static initialiser is auto/text_80299FC0.c, its
+   storage lbl_80570178, and the tail of this file (GetAmbientPriority .. GetRuntimeTypeInfo) is auto/text_80299EC0.c. */
 
 /*******************************************************************************
  * functions

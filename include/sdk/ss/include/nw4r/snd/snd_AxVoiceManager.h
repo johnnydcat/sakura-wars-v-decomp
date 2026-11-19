@@ -38,6 +38,7 @@ namespace nw4r { namespace snd { namespace detail
 	private:
 		// cdtors
 		AxVoiceManager();
+		~AxVoiceManager(); // the implicit one, written out in snd_AxVoiceManager.cpp (link names)
 
 		// methods
 		AxVoice *Alloc();

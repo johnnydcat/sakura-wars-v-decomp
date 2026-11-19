@@ -1,5 +1,11 @@
 /* NW4R: from the Skyward Sword decomp (zeldaret/ss, CC0); here its functions from 0x80294920 to 0x80297694
    are identical to the game's. */
+/* Link names: the game's symbols.txt names these functions fn_ (their units are C pieces), so this file calls
+   them by those names. AX functions are #define'd before the headers declare them; the C++ methods are called
+   through C-linkage declarations with the same ABI (objdiff ignores relocation names: code is identical). */
+#define AXSetVoiceAddr fn_8035D890
+#define AXSetVoicePriority fn_8035AA80
+#define AXGetLpfCoefs fn_8035DA10
 #include "nw4r/snd/snd_AxVoice.h"
 
 /* Original source:
@@ -32,6 +38,12 @@
 #include <rvl/OS/OSAddress.h>
 
 #include "nw4r/NW4RAssert.hpp"
+
+extern "C" nw4r::snd::detail::AxManager &fn_802939F0(void); /* AxManager::GetInstance */
+extern "C" void const *fn_80294050(nw4r::snd::detail::AxManager *); /* AxManager::GetZeroBufferAddress */
+extern "C" void fn_802AFAE0(int, u16 *, u16 *, u16 *, u16 *, u16 *); /* Util::GetRemoteFilterCoefs */
+extern "C" void fn_8000D810(void *); /* the game's operator delete */
+inline void operator delete(void *p) { fn_8000D810(p); }
 
 /*******************************************************************************
  * local function declarations
@@ -85,7 +97,7 @@ bool AxVoice::IsPlayFinished() const
 		return false;
 
 	u32 dspAddr = GetCurrentPlayingDspAddress();
-	void const *zeroBuffer = AxManager::GetInstance().GetZeroBufferAddress();
+	void const *zeroBuffer = fn_80294050(&fn_802939F0());
 
 	u32 beginPos = GetDspAddressBySample(zeroBuffer, 0, mFormat);
 	u32 endPos = beginPos;
@@ -154,7 +166,7 @@ void AxVoice::StopAtPoint(void const *baseAddress, u32 samples)
 	if (!mVpb.IsAvailable())
 		return;
 
-	void const *zeroBuffer = AxManager::GetInstance().GetZeroBufferAddress();
+	void const *zeroBuffer = fn_80294050(&fn_802939F0());
 	u32 beginPos = GetDspAddressBySample(zeroBuffer, 0, mFormat);
 	u32 endPos = GetDspAddressBySample(baseAddress, samples - 1, mFormat);
 
@@ -361,7 +373,7 @@ void AxVoice::SetAddr(bool loopFlag, void const *waveAddr, u32 startOffset,
 	if (startOffset > loopEnd)
 	{
 		void const *zeroBuffer =
-			AxManager::GetInstance().GetZeroBufferAddress();
+			fn_80294050(&fn_802939F0());
 		loopFlag = false;
 
 		startPos = GetDspAddressBySample(zeroBuffer, 0, mFormat);
@@ -377,7 +389,7 @@ void AxVoice::SetAddr(bool loopFlag, void const *waveAddr, u32 startOffset,
 		else
 		{
 			void const *zeroBuffer =
-				AxManager::GetInstance().GetZeroBufferAddress();
+				fn_80294050(&fn_802939F0());
 
 			loopPos = GetDspAddressBySample(zeroBuffer, 0, mFormat);
 		}
@@ -799,7 +811,7 @@ void AxVoice::SetBiquad(u8 filterType, f32 value)
 		return;
 
 	BiquadFilterCallback const *biquadFilter =
-		AxManager::GetInstance().GetBiquadFilterCallback(filterType);
+		fn_802939F0().GetBiquadFilterCallback(filterType);
 
 	bool filterEnable = true;
 
@@ -866,7 +878,7 @@ void AxVoice::SetRemoteFilter(u8 filter)
 	else if (mVpb.IsRmtIirEnable())
 	{
 		u16 b0, b1, b2, a1, a2;
-		Util::GetRemoteFilterCoefs(filter, &b0, &b1, &b2, &a1, &a2);
+		fn_802AFAE0(filter, &b0, &b1, &b2, &a1, &a2);
 
 		mVpb.SetVoiceRmtIIRCoefs(AX_PB_BIQUAD_ON, b0, b1, b2, a1, a2);
 	}
@@ -879,7 +891,7 @@ void AxVoice::SetRemoteFilter(u8 filter)
 		iir.biquad.yn1	= 0;
 		iir.biquad.yn2	= 0;
 
-		Util::GetRemoteFilterCoefs(filter, &iir.biquad.b0, &iir.biquad.b1,
+		fn_802AFAE0(filter, &iir.biquad.b0, &iir.biquad.b1,
 		                           &iir.biquad.b2, &iir.biquad.a1,
 		                           &iir.biquad.a2);
 
