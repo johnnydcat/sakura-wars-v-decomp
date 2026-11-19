@@ -8,7 +8,6 @@ typedef struct { u32 w[3]; u32 pad[2]; } BteDst5_98794;
 #pragma use_lmw_stmw on
 typedef struct { s32 x, y, z; } Vec3_80098794;
 
-#pragma opt_propagation off
 typedef struct { s32 a, b; void *f; } Pmf_98794;
 typedef struct { s32 id; const char *name; Pmf_98794 fn; } Entry_98794;
 extern char lbl_80571AE0[], lbl_80571AE8[], lbl_80571AEC[], lbl_80571AF4[];
@@ -20,7 +19,9 @@ void fn_800986E4(); void fn_8009807C(); void fn_8009878C();
 void fn_80098114(); void fn_80098230(); void fn_800983D4(); void fn_80098334();
 void fn_80098384(); void fn_8009857C(); void fn_80098594(); void fn_800985B0();
 
-Entry_98794 lbl_803EAFC0[9] = {
+// The original is a C++ table filled at start-up (pointer-to-member casts): the object is const, so mwcc
+// lets the epilogue restores pass its stores (the "early restore" shape).
+__declspec(section ".data") const Entry_98794 lbl_803EAFC0[9] = {
     { 1, lbl_80571AE0 }, { 2, lbl_80571AE8 }, { 3, lbl_80571AEC },
     { 0x100, lbl_80571AF4 }, { 0x101, lbl_80571AFC }, { 0x102, lbl_80571B04 },
     { 0x103, lbl_803B88C0 }, { 0x104, lbl_803B88CC }, { 0 },
@@ -39,22 +40,18 @@ static Pmf_98794 pmf5_98794 = { 0, -1, fn_8009857C };
 static Pmf_98794 pmf6_98794 = { 0, -1, fn_80098594 };
 static Pmf_98794 pmf7_98794 = { 0, -1, fn_800985B0 };
 
-#pragma opt_propagation on
 void fn_80098794(void) {
-    extern Pmf_98794 lbl_803C9750;
-    u32 *e = (u32 *) lbl_803EAFC0;
-    e[2] = pmf0_98794.a; e[3] = pmf0_98794.b; e[4] = (u32) pmf0_98794.f;
-    e[7] = pmf1_98794.a; e[8] = pmf1_98794.b; e[9] = (u32) pmf1_98794.f;
-    e[12] = pmf2_98794.a; e[13] = pmf2_98794.b; e[14] = (u32) pmf2_98794.f;
-    e[17] = pmf3_98794.a; e[18] = pmf3_98794.b; e[19] = (u32) pmf3_98794.f;
-    e[22] = pmf4_98794.a; e[23] = pmf4_98794.b; e[24] = (u32) pmf4_98794.f;
-    e[27] = pmf5_98794.a; e[28] = pmf5_98794.b; e[29] = (u32) pmf5_98794.f;
-    e[32] = pmf6_98794.a; e[33] = pmf6_98794.b; e[34] = (u32) pmf6_98794.f;
-    e[37] = pmf7_98794.a; e[38] = pmf7_98794.b; e[39] = (u32) pmf7_98794.f;
-    e[42] = lbl_803C9750.a; e[43] = lbl_803C9750.b; e[44] = (u32) lbl_803C9750.f;
+    extern const Pmf_98794 lbl_803C9750;
+    ((Entry_98794 *)lbl_803EAFC0)[0].fn = pmf0_98794;
+    ((Entry_98794 *)lbl_803EAFC0)[1].fn = pmf1_98794;
+    ((Entry_98794 *)lbl_803EAFC0)[2].fn = pmf2_98794;
+    ((Entry_98794 *)lbl_803EAFC0)[3].fn = pmf3_98794;
+    ((Entry_98794 *)lbl_803EAFC0)[4].fn = pmf4_98794;
+    ((Entry_98794 *)lbl_803EAFC0)[5].fn = pmf5_98794;
+    ((Entry_98794 *)lbl_803EAFC0)[6].fn = pmf6_98794;
+    ((Entry_98794 *)lbl_803EAFC0)[7].fn = pmf7_98794;
+    ((Entry_98794 *)lbl_803EAFC0)[8].fn = lbl_803C9750;
 }
-#pragma opt_propagation reset
-#pragma opt_propagation reset
 #pragma use_lmw_stmw reset
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B3104)(void) = fn_80098794;

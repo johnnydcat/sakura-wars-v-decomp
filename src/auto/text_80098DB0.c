@@ -1,47 +1,69 @@
 // Code of main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
-typedef struct { s32 a, b, c; } Triple98;
-extern const Triple98 lbl_803C9750;
-typedef struct { s32 id; void *ptr; Triple98 v; } Entry98;
-typedef struct { Entry98 e[10]; u8 pad[0x50]; } Table98;
-Table98 lbl_803EB120_t = { { { 1 } } };
-static Triple98 lbl_803EB238 = { 1, 1, 1 };
-static Triple98 lbl_803EB244 = { 1, 1, 1 };
-static Triple98 lbl_803EB250 = { 1, 1, 1 };
-static Triple98 lbl_803EB25C = { 1, 1, 1 };
-static Triple98 lbl_803EB268 = { 1, 1, 1 };
-static Triple98 lbl_803EB274 = { 1, 1, 1 };
-static Triple98 lbl_803EB280 = { 1, 1, 1 };
-static Triple98 lbl_803EB28C = { 1, 1, 1 };
-static Triple98 lbl_803EB298 = { 1, 1, 1 };
+
+typedef struct { u32 a, b, c; } Ptmf_80098DB0;
+typedef struct { u32 id; u32 name; Ptmf_80098DB0 fn; } Ent_80098DB0;
+
+extern char lbl_803B8930[];
+extern char lbl_803B893C[];
+extern void fn_80098CFC();
+extern void fn_803ABC60();
+extern void fn_803ABC64();
+extern void fn_803ABC68();
+extern void fn_803ABC6C();
+extern void fn_803ABC70();
+extern void fn_803ABC74();
+extern void fn_803ABC78();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+extern void fn_800074F8();
+extern void fn_80098D98();
+extern void fn_8009891C();
+extern void fn_80098DA8();
+extern void fn_80098990();
+extern void fn_80098A1C();
+extern void fn_80098A74();
+extern void fn_80098AE0();
+extern void fn_80098AF4();
+extern void fn_80098B40();
+extern void fn_80098B54();
+extern void fn_80098B7C();
+extern void fn_80098BE0();
+
+// The file's .data as the game has it. The original is a C++ table {id, name, pointer-to-member} filled at
+// start-up from the PTMF constants after it; the table is const, so mwcc lets the epilogue restores pass its stores.
+__declspec(section ".data") const u32 lbl_803EB120[0x32] = { 0x1, 0x80571B10, 0x0, 0x0, 0x0, 0x2, 0x80571B18, 0x0, 0x0, 0x0, 0x3, 0x80571B1C, 0x0, 0x0, 0x0, 0x100, (u32)&lbl_803B8930, 0x0, 0x0, 0x0, 0x101, 0x80571B24, 0x0, 0x0, 0x0, 0x102, 0x80571B2C, 0x0, 0x0, 0x0, 0x103, 0x80571B34, 0x0, 0x0, 0x0, 0x104, 0x80571B3C, 0x0, 0x0, 0x0, 0x105, (u32)&lbl_803B893C, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0 };
+__declspec(section ".data") u32 lbl_803EB1E8[0x10] = { 0x0, 0x0, (u32)fn_80098CFC, (u32)fn_803ABC60, (u32)fn_803ABC64, (u32)fn_803ABC68, (u32)fn_803ABC6C, (u32)fn_803ABC70, (u32)fn_803ABC74, (u32)fn_803ABC78, (u32)fn_803ABC7C, (u32)fn_803ABC80, (u32)fn_803ABC88, (u32)fn_800074F8, (u32)fn_80098D98, 0x0 };
+__declspec(section ".data") u32 lbl_803EB228[0x4] = { 0x0, 0x0, (u32)fn_8009891C, (u32)fn_80098DA8 };
+static Ptmf_80098DB0 lbl_803EB238 = { 0x0, 0xFFFFFFFF, (u32)fn_80098990 };
+static Ptmf_80098DB0 lbl_803EB244 = { 0x0, 0xFFFFFFFF, (u32)fn_80098A1C };
+static Ptmf_80098DB0 lbl_803EB250 = { 0x0, 0xFFFFFFFF, (u32)fn_80098A74 };
+static Ptmf_80098DB0 lbl_803EB25C = { 0x0, 0xFFFFFFFF, (u32)fn_80098AE0 };
+static Ptmf_80098DB0 lbl_803EB268 = { 0x0, 0xFFFFFFFF, (u32)fn_80098AF4 };
+static Ptmf_80098DB0 lbl_803EB274 = { 0x0, 0xFFFFFFFF, (u32)fn_80098B40 };
+static Ptmf_80098DB0 lbl_803EB280 = { 0x0, 0xFFFFFFFF, (u32)fn_80098B54 };
+static Ptmf_80098DB0 lbl_803EB28C = { 0x0, 0xFFFFFFFF, (u32)fn_80098B7C };
+static Ptmf_80098DB0 lbl_803EB298 = { 0x0, 0xFFFFFFFF, (u32)fn_80098BE0 };
+
+extern const Ptmf_80098DB0 lbl_803C9750;
 
 #pragma use_lmw_stmw on
 void fn_80098DB0(void) {
-    lbl_803EB120_t.e[0].v = lbl_803EB238;
-    lbl_803EB120_t.e[1].v = lbl_803EB244;
-    lbl_803EB120_t.e[2].v = lbl_803EB250;
-    lbl_803EB120_t.e[3].v = lbl_803EB25C;
-    lbl_803EB120_t.e[4].v = lbl_803EB268;
-    lbl_803EB120_t.e[5].v = lbl_803EB274;
-    lbl_803EB120_t.e[6].v = lbl_803EB280;
-    lbl_803EB120_t.e[7].v = lbl_803EB28C;
-    lbl_803EB120_t.e[8].v = lbl_803EB298;
-    lbl_803EB120_t.e[9].v = lbl_803C9750;
+    ((Ent_80098DB0 *)lbl_803EB120)[0].fn = lbl_803EB238;
+    ((Ent_80098DB0 *)lbl_803EB120)[1].fn = lbl_803EB244;
+    ((Ent_80098DB0 *)lbl_803EB120)[2].fn = lbl_803EB250;
+    ((Ent_80098DB0 *)lbl_803EB120)[3].fn = lbl_803EB25C;
+    ((Ent_80098DB0 *)lbl_803EB120)[4].fn = lbl_803EB268;
+    ((Ent_80098DB0 *)lbl_803EB120)[5].fn = lbl_803EB274;
+    ((Ent_80098DB0 *)lbl_803EB120)[6].fn = lbl_803EB280;
+    ((Ent_80098DB0 *)lbl_803EB120)[7].fn = lbl_803EB28C;
+    ((Ent_80098DB0 *)lbl_803EB120)[8].fn = lbl_803EB298;
+    ((Ent_80098DB0 *)lbl_803EB120)[9].fn = lbl_803C9750;
 }
 #pragma use_lmw_stmw reset
-#pragma use_lmw_stmw reset
-#pragma use_lmw_stmw reset
-#pragma use_lmw_stmw reset
-#pragma use_lmw_stmw reset
-#pragma use_lmw_stmw reset
-#pragma use_lmw_stmw reset
-#pragma use_lmw_stmw reset
-#pragma use_lmw_stmw reset
-#pragma use_lmw_stmw reset
-#pragma use_lmw_stmw reset
-#pragma use_lmw_stmw reset
-#pragma use_lmw_stmw reset
-#pragma use_lmw_stmw reset
-#pragma use_lmw_stmw reset
-#pragma use_lmw_stmw reset
+
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B3108)(void) = fn_80098DB0;
+#pragma force_active reset

@@ -6,7 +6,7 @@
    0x803E8840, as the game has it; mwcc reaches it all from one base, so it is defined here. */
 typedef struct PtmfConst { u32 a, b, c; } PtmfConst;
 #pragma cplusplus on
-u32 lbl_803E8840[0x37] = { 0x00000001, 0x8056F098, 0x00000000, 0x00000000, 0x00000000, 0x00000002, 0x8056F0A0, 0x00000000, 0x00000000, 0x00000000, 0x00000003, 0x8056F0A8, 0x00000000, 0x00000000, 0x00000000, 0x01061000, 0x8056F0A8, 0x00000000, 0x00000000, 0x00000000, 0x01061001, 0x8056F0B0, 0x00000000, 0x00000000, 0x00000000, 0x01061002, 0x8056F0B8, 0x00000000, 0x00000000, 0x00000000, 0x01061003, 0x8056F0C0, 0x00000000, 0x00000000, 0x00000000, 0x01061004, 0x8056F0C8, 0x00000000, 0x00000000, 0x00000000, 0x01061005, 0x8056F0CC, 0x00000000, 0x00000000, 0x00000000, 0x01061006, 0x8056F0D4, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x8056F0DC, 0x00000000, 0x00000000, 0x00000000 };
+__declspec(section ".data") extern const u32 lbl_803E8840[0x37] = { 0x00000001, 0x8056F098, 0x00000000, 0x00000000, 0x00000000, 0x00000002, 0x8056F0A0, 0x00000000, 0x00000000, 0x00000000, 0x00000003, 0x8056F0A8, 0x00000000, 0x00000000, 0x00000000, 0x01061000, 0x8056F0A8, 0x00000000, 0x00000000, 0x00000000, 0x01061001, 0x8056F0B0, 0x00000000, 0x00000000, 0x00000000, 0x01061002, 0x8056F0B8, 0x00000000, 0x00000000, 0x00000000, 0x01061003, 0x8056F0C0, 0x00000000, 0x00000000, 0x00000000, 0x01061004, 0x8056F0C8, 0x00000000, 0x00000000, 0x00000000, 0x01061005, 0x8056F0CC, 0x00000000, 0x00000000, 0x00000000, 0x01061006, 0x8056F0D4, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x8056F0DC, 0x00000000, 0x00000000, 0x00000000 };
 u32 lbl_803E891C[0x3] = { 0x4566664C, 0x61796572, 0x00000000 };
 u32 lbl_803E8928[0x6] = { 0x46616365, 0x20526571, 0x75657374, 0x2046756C, 0x6C2E2E2E, 0x00000000 };
 u32 lbl_803E8940[0x8] = { 0x00000000, 0x00000000, 0x80079800, 0x8007BBC8, 0x800B74E0, 0x800B7520, 0x800B7230, 0x00000000 };
@@ -34,28 +34,20 @@ typedef struct { s32 unk00, unk04; DstRecord8007 d[10]; InitRecord8007 tail; } D
 typedef struct { u8 pad[0x160]; InitRecord8007 s[10]; } Src8007;
 
 #pragma use_lmw_stmw on
-#pragma optimization_level 4
-#pragma use_lmw_stmw on
-#pragma optimization_level 4
 void fn_8007BD18(void) {
-extern const PtmfConst lbl_803C9750[1];
-PtmfConst null = lbl_803C9750[0];
-*(PtmfConst *)((u8 *)lbl_803E8840 + 8) = lbl_803E8840_ptmf160;
-*(PtmfConst *)((u8 *)lbl_803E8840 + 28) = lbl_803E8840_ptmf16C;
-*(PtmfConst *)((u8 *)lbl_803E8840 + 48) = lbl_803E8840_ptmf178;
-*(PtmfConst *)((u8 *)lbl_803E8840 + 68) = lbl_803E8840_ptmf184;
-*(PtmfConst *)((u8 *)lbl_803E8840 + 88) = lbl_803E8840_ptmf190;
-*(PtmfConst *)((u8 *)lbl_803E8840 + 108) = lbl_803E8840_ptmf19C;
-*(PtmfConst *)((u8 *)lbl_803E8840 + 128) = lbl_803E8840_ptmf1A8;
-*(PtmfConst *)((u8 *)lbl_803E8840 + 148) = lbl_803E8840_ptmf1B4;
-*(PtmfConst *)((u8 *)lbl_803E8840 + 168) = lbl_803E8840_ptmf1C0;
-*(PtmfConst *)((u8 *)lbl_803E8840 + 188) = lbl_803E8840_ptmf1CC;
-*(PtmfConst *)((u8 *)lbl_803E8840 + 0xD0) = null;
+    extern const PtmfConst lbl_803C9750;
+    *(PtmfConst *)((u8 *)lbl_803E8840 + 0x8) = lbl_803E8840_ptmf160;
+    *(PtmfConst *)((u8 *)lbl_803E8840 + 0x1C) = lbl_803E8840_ptmf16C;
+    *(PtmfConst *)((u8 *)lbl_803E8840 + 0x30) = lbl_803E8840_ptmf178;
+    *(PtmfConst *)((u8 *)lbl_803E8840 + 0x44) = lbl_803E8840_ptmf184;
+    *(PtmfConst *)((u8 *)lbl_803E8840 + 0x58) = lbl_803E8840_ptmf190;
+    *(PtmfConst *)((u8 *)lbl_803E8840 + 0x6C) = lbl_803E8840_ptmf19C;
+    *(PtmfConst *)((u8 *)lbl_803E8840 + 0x80) = lbl_803E8840_ptmf1A8;
+    *(PtmfConst *)((u8 *)lbl_803E8840 + 0x94) = lbl_803E8840_ptmf1B4;
+    *(PtmfConst *)((u8 *)lbl_803E8840 + 0xA8) = lbl_803E8840_ptmf1C0;
+    *(PtmfConst *)((u8 *)lbl_803E8840 + 0xBC) = lbl_803E8840_ptmf1CC;
+    *(PtmfConst *)((u8 *)lbl_803E8840 + 0xD0) = lbl_803C9750;
 }
-#pragma use_lmw_stmw reset
-#pragma use_lmw_stmw reset
-
-#pragma optimization_level reset
 #pragma use_lmw_stmw reset
 
 #pragma force_active on

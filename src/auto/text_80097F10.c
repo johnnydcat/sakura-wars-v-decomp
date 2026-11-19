@@ -1,68 +1,63 @@
 // Code of main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
-typedef struct {
-    s32 x, y, z;
-} CopyVec3;
 
-typedef struct {
-    u32 unk0[2];
-    CopyVec3 v;
-} Entry80097F10;
+typedef struct { u32 a, b, c; } Ptmf_80097F10;
+typedef struct { u32 id; u32 name; Ptmf_80097F10 fn; } Ent_80097F10;
 
-extern const CopyVec3 lbl_803C9750;
+extern char lbl_803B8878[];
+extern char lbl_803B8884[];
+extern void fn_80097DE0();
+extern void fn_803ABC60();
+extern void fn_803ABC64();
+extern void fn_80097E80();
+extern void fn_803ABC6C();
+extern void fn_803ABC70();
+extern void fn_803ABC74();
+extern void fn_803ABC78();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+extern void fn_800074F8();
+extern void fn_80097E70();
+extern void fn_800978B4();
+extern void fn_80097F08();
+extern void fn_8009794C();
+extern void fn_80097A10();
+extern void fn_80097AC8();
+extern void fn_80097AA4();
+extern void fn_80097CA4();
+extern void fn_80097D28();
+extern void fn_80097D30();
+extern void fn_80097D38();
 
-Entry80097F10 lbl_803EAE60[9] = { { { 1 } } };
-static u8 lbl_803EAF14[0x4C] = { 1 };
-static CopyVec3 lbl_803EAF60 = { 1, 1, 1 };
-static CopyVec3 lbl_803EAF6C = { 1, 1, 1 };
-static CopyVec3 lbl_803EAF78 = { 1, 1, 1 };
-static CopyVec3 lbl_803EAF84 = { 1, 1, 1 };
-static CopyVec3 lbl_803EAF90 = { 1, 1, 1 };
-static CopyVec3 lbl_803EAF9C = { 1, 1, 1 };
-static CopyVec3 lbl_803EAFA8 = { 1, 1, 1 };
-static CopyVec3 lbl_803EAFB4 = { 1, 1, 1 };
+// The file's .data as the game has it. The original is a C++ table {id, name, pointer-to-member} filled at
+// start-up from the PTMF constants after it; the table is const, so mwcc lets the epilogue restores pass its stores.
+__declspec(section ".data") const u32 lbl_803EAE60[0x2D] = { 0x1, 0x80571AB0, 0x0, 0x0, 0x0, 0x2, 0x80571AB8, 0x0, 0x0, 0x0, 0x3, 0x80571ABC, 0x0, 0x0, 0x0, 0x100, 0x80571AC4, 0x0, 0x0, 0x0, 0x104, (u32)&lbl_803B8878, 0x0, 0x0, 0x0, 0x105, (u32)&lbl_803B8884, 0x0, 0x0, 0x0, 0x106, 0x80571ACC, 0x0, 0x0, 0x0, 0x107, 0x80571AD4, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0 };
+__declspec(section ".data") u32 lbl_803EAF14[0xF] = { 0x0, 0x0, (u32)fn_80097DE0, (u32)fn_803ABC60, (u32)fn_803ABC64, (u32)fn_80097E80, (u32)fn_803ABC6C, (u32)fn_803ABC70, (u32)fn_803ABC74, (u32)fn_803ABC78, (u32)fn_803ABC7C, (u32)fn_803ABC80, (u32)fn_803ABC88, (u32)fn_800074F8, (u32)fn_80097E70 };
+__declspec(section ".data") u32 lbl_803EAF50[0x4] = { 0x0, 0x0, (u32)fn_800978B4, (u32)fn_80097F08 };
+static Ptmf_80097F10 lbl_803EAF60 = { 0x0, 0xFFFFFFFF, (u32)fn_8009794C };
+static Ptmf_80097F10 lbl_803EAF6C = { 0x0, 0xFFFFFFFF, (u32)fn_80097A10 };
+static Ptmf_80097F10 lbl_803EAF78 = { 0x0, 0xFFFFFFFF, (u32)fn_80097AC8 };
+static Ptmf_80097F10 lbl_803EAF84 = { 0x0, 0xFFFFFFFF, (u32)fn_80097AA4 };
+static Ptmf_80097F10 lbl_803EAF90 = { 0x0, 0xFFFFFFFF, (u32)fn_80097CA4 };
+static Ptmf_80097F10 lbl_803EAF9C = { 0x0, 0xFFFFFFFF, (u32)fn_80097D28 };
+static Ptmf_80097F10 lbl_803EAFA8 = { 0x0, 0xFFFFFFFF, (u32)fn_80097D30 };
+static Ptmf_80097F10 lbl_803EAFB4 = { 0x0, 0xFFFFFFFF, (u32)fn_80097D38 };
+
+extern const Ptmf_80097F10 lbl_803C9750;
 
 #pragma use_lmw_stmw on
 void fn_80097F10(void) {
-    extern const CopyVec3 lbl_803C9750;
-    s32 *d = (s32 *)&lbl_803EAE60;
-    s32 v0 = lbl_803EAF60.x, v1 = lbl_803EAF60.y, v2 = lbl_803EAF60.z;
-    s32 v3 = lbl_803EAF6C.x, v4 = lbl_803EAF6C.y, v5 = lbl_803EAF6C.z;
-    s32 v6 = lbl_803EAF78.x, v7 = lbl_803EAF78.y, v8 = lbl_803EAF78.z;
-    s32 v9 = lbl_803EAF84.x, v10 = lbl_803EAF84.y, v11 = lbl_803EAF84.z;
-    s32 v12 = lbl_803EAF90.x, v13 = lbl_803EAF90.y, v14 = lbl_803EAF90.z;
-    s32 v15 = lbl_803EAF9C.x, v16 = lbl_803EAF9C.y, v17 = lbl_803EAF9C.z;
-    s32 v18 = lbl_803EAFA8.x, v19 = lbl_803EAFA8.y, v20 = lbl_803EAFA8.z;
-    s32 v21 = lbl_803EAFB4.x, v22 = lbl_803EAFB4.y, v23 = lbl_803EAFB4.z;
-    s32 v24 = lbl_803C9750.x, v25 = lbl_803C9750.y, v26 = lbl_803C9750.z;
-    d[2] = v0;
-    d[3] = v1;
-    d[4] = v2;
-    d[7] = v3;
-    d[8] = v4;
-    d[9] = v5;
-    d[12] = v6;
-    d[13] = v7;
-    d[14] = v8;
-    d[17] = v9;
-    d[18] = v10;
-    d[19] = v11;
-    d[22] = v12;
-    d[23] = v13;
-    d[24] = v14;
-    d[27] = v15;
-    d[28] = v16;
-    d[29] = v17;
-    d[32] = v18;
-    d[33] = v19;
-    d[34] = v20;
-    d[37] = v21;
-    d[38] = v22;
-    d[39] = v23;
-    d[42] = v24;
-    d[43] = v25;
-    d[44] = v26;
+    ((Ent_80097F10 *)lbl_803EAE60)[0].fn = lbl_803EAF60;
+    ((Ent_80097F10 *)lbl_803EAE60)[1].fn = lbl_803EAF6C;
+    ((Ent_80097F10 *)lbl_803EAE60)[2].fn = lbl_803EAF78;
+    ((Ent_80097F10 *)lbl_803EAE60)[3].fn = lbl_803EAF84;
+    ((Ent_80097F10 *)lbl_803EAE60)[4].fn = lbl_803EAF90;
+    ((Ent_80097F10 *)lbl_803EAE60)[5].fn = lbl_803EAF9C;
+    ((Ent_80097F10 *)lbl_803EAE60)[6].fn = lbl_803EAFA8;
+    ((Ent_80097F10 *)lbl_803EAE60)[7].fn = lbl_803EAFB4;
+    ((Ent_80097F10 *)lbl_803EAE60)[8].fn = lbl_803C9750;
 }
 #pragma use_lmw_stmw reset
 

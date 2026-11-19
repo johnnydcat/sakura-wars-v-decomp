@@ -1,23 +1,45 @@
 // Code of main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
-typedef struct Vec3_80200CD4 { s32 x,y,z; } Vec3_80200CD4;
-typedef struct InitState_80200CD4 {
-u8 pad0[8]; Vec3_80200CD4 a; u8 pad14[8]; Vec3_80200CD4 b; u8 pad28[8]; Vec3_80200CD4 c; u8 pad3C[8]; Vec3_80200CD4 d;
-u8 pad50[0x40];
-} InitState_80200CD4;
-static InitState_80200CD4 lbl_8040A138;
-static Vec3_80200CD4 lbl_8040A188;
-static Vec3_80200CD4 lbl_8040A194;
-static Vec3_80200CD4 lbl_8040A1A0;
-extern const Vec3_80200CD4 lbl_803C9750;
+
+typedef struct { u32 a, b, c; } Ptmf_80200CD4;
+typedef struct { u32 id; u32 name; Ptmf_80200CD4 fn; } Ent_80200CD4;
+
+extern void fn_802008E4();
+extern void fn_80093E54();
+extern void fn_803ABC64();
+extern void fn_803ABC68();
+extern void fn_803ABC6C();
+extern void fn_802009E8();
+extern void fn_803ABC74();
+extern void fn_803ABC78();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+extern void fn_800074F8();
+extern void fn_8006B61C();
+extern void fn_80093DC0();
+extern void fn_80200A78();
+extern void fn_80200C04();
+extern void fn_80200C4C();
+
+// The file's .data as the game has it. The original is a C++ table {id, name, pointer-to-member} filled at
+// start-up from the PTMF constants after it; the table is const, so mwcc lets the epilogue restores pass its stores.
+__declspec(section ".data") const u32 lbl_8040A138[0x14] = { 0x1, 0x80574778, 0x0, 0x0, 0x0, 0x2, 0x80574780, 0x0, 0x0, 0x0, 0x10121000, 0x80574788, 0x0, 0x0, 0x0, 0x0, 0x80574790, 0x0, 0x0, 0x0 };
+__declspec(section ".data") u32 lbl_8040A188[0x10] = { 0x0, 0x0, (u32)fn_802008E4, (u32)fn_80093E54, (u32)fn_803ABC64, (u32)fn_803ABC68, (u32)fn_803ABC6C, (u32)fn_802009E8, (u32)fn_803ABC74, (u32)fn_803ABC78, (u32)fn_803ABC7C, (u32)fn_803ABC80, (u32)fn_803ABC88, (u32)fn_800074F8, (u32)fn_8006B61C, (u32)fn_80093DC0 };
+static Ptmf_80200CD4 lbl_8040A1C8 = { 0x0, 0xFFFFFFFF, (u32)fn_80200A78 };
+static Ptmf_80200CD4 lbl_8040A1D4 = { 0x0, 0xFFFFFFFF, (u32)fn_80200C04 };
+static Ptmf_80200CD4 lbl_8040A1E0 = { 0x0, 0xFFFFFFFF, (u32)fn_80200C4C };
+
+extern const Ptmf_80200CD4 lbl_803C9750;
 
 void fn_80200CD4(void) {
-    u8 *d = (u8 *)&lbl_8040A138;
-    u64 pair = ((u64)(u32)lbl_8040A188.x << 32) | (u64)(u32)lbl_8040A188.y;
-    *(u64 *)(d + 8) = pair;
-    *(s32 *)(d + 0x10) = lbl_8040A188.z;
-    *(Vec3_80200CD4 *)(d + 0x1C) = lbl_8040A194;
-    *(Vec3_80200CD4 *)(d + 0x30) = lbl_8040A1A0;
-    *(Vec3_80200CD4 *)(d + 0x44) = lbl_803C9750;
+    ((Ent_80200CD4 *)lbl_8040A138)[0].fn = lbl_8040A1C8;
+    ((Ent_80200CD4 *)lbl_8040A138)[1].fn = lbl_8040A1D4;
+    ((Ent_80200CD4 *)lbl_8040A138)[2].fn = lbl_8040A1E0;
+    ((Ent_80200CD4 *)lbl_8040A138)[3].fn = lbl_803C9750;
 }
+
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B3184)(void) = fn_80200CD4;
+#pragma force_active reset
