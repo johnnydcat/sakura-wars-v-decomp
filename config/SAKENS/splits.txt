@@ -693,16 +693,69 @@ Runtime.PPCEABI.H/__init_cpp_exceptions.cpp:
 Runtime.PPCEABI.H/text_802160E4.c:
 	.text       start:0x802160E4 end:0x80216158
 
-MSL_C/text_80216158.c:
-	.text       start:0x80216158 end:0x8021C728
+MSL_C/ansi_files.c:
+	.text       start:0x80216158 end:0x80216268
+	.data       start:0x8040B518 end:0x8040B658
+	.bss        start:0x8044BD30 end:0x8044C030
+
+MSL_C/ansi_fp.c:
+	.text       start:0x80216268 end:0x80217AE8
+	.rodata     start:0x803C9778 end:0x803C9858
+	.data       start:0x8040B658 end:0x8040B7C0
+	.sdata2     start:0x80574A68 end:0x80574AA0
+
+MSL_C/buffer_io.c:
+	.text       start:0x80217AE8 end:0x80217BC8
+
+MSL_C/direct_io.c:
+	.text       start:0x80217BC8 end:0x80217ED0
+
+MSL_C/file_io.c:
+	.text       start:0x80217ED0 end:0x802180C0
+
+MSL_C/FILE_POS.c:
+	.text       start:0x802180C0 end:0x80218330
+
+MSL_C/mbstring.c:
+	.text       start:0x80218330 end:0x80218528
+
+MSL_C/mem.c:
+	.text       start:0x80218528 end:0x80218698
+
+MSL_C/mem_funcs.c:
+	.text       start:0x80218698 end:0x80218968
+
+MSL_C/math_api.c:
+	.text       start:0x80218968 end:0x802189FC
+
+MSL_C/misc_io.c:
+	.text       start:0x802189FC end:0x80218A0C
+
+MSL_C/printf.c:
+	.text       start:0x80218A0C end:0x8021AED0
+	.rodata     start:0x803C9D60 end:0x803C9D88
+	.data       start:0x8040B9B8 end:0x8040BBE8
+	.sdata      start:0x8056F598 end:0x8056F5A0
+	.sdata2     start:0x80574AB8 end:0x80574AC0
+
+MSL_C/scanf.c:
+	.text       start:0x8021AED0 end:0x8021C3B4
+	.rodata     start:0x803C9D88 end:0x803C9DB0
+	.data       start:0x8040BBE8 end:0x8040BE58
+
+MSL_C/string.c:
+	.text       start:0x8021C3B4 end:0x8021C728
 
 MSL_C/strtold.c:
 	.text       start:0x8021C728 end:0x8021DAA8
 	.rodata     start:0x803C9DB0 end:0x803C9DC0
 	.sdata2     start:0x80574AC0 end:0x80574AE0
 
-MSL_C/text_8021DAA8.c:
-	.text       start:0x8021DAA8 end:0x8021E500
+MSL_C/strtoul.c:
+	.text       start:0x8021DAA8 end:0x8021E4D0
+
+MSL_C/wmem.c:
+	.text       start:0x8021E4D0 end:0x8021E500
 
 MSL_C/wprintf.c:
 	.text       start:0x8021E500 end:0x80220720
@@ -710,8 +763,44 @@ MSL_C/wprintf.c:
 	.data       start:0x8040BE58 end:0x8040C0F8
 	.sdata2     start:0x80574AE0 end:0x80574AE8
 
-MSL_C/text_80220720.c:
-	.text       start:0x80220720 end:0x80221610
+MSL_C/wstring.c:
+	.text       start:0x80220720 end:0x802207FC
+
+MSL_C/wchar_io.c:
+	.text       start:0x802207FC end:0x80220874
+
+MSL_C/uart_console_io_gcn.c:
+	.text       start:0x80220874 end:0x8022094C
+	.sbss       start:0x80570070 end:0x80570078
+
+MSL_C/secure_error.c:
+	.text       start:0x8022094C end:0x80220964
+	.sbss       start:0x80570080 end:0x80570088
+
+MSL_C/math_sun.c:
+	.text       start:0x80220964 end:0x802209A4
+
+MSL_C/e_acos.c:
+	.text       start:0x802209A4 end:0x80220C70
+	.sdata2     start:0x80574AE8 end:0x80574B70
+
+MSL_C/e_atan2.c:
+	.text       start:0x80220C70 end:0x80220EC8
+	.sdata2     start:0x80574B70 end:0x80574BC8
+
+MSL_C/e_fmod.c:
+	.text       start:0x80220EC8 end:0x80221248
+	.rodata     start:0x803CA3C8 end:0x803CA3D8
+
+MSL_C/e_log.c:
+	.text       start:0x80221248 end:0x802214FC
+	.sbss       start:0x80570088 end:0x80570090
+	.sdata2     start:0x80574BC8 end:0x80574C48
+
+MSL_C/e_log10.c:
+	.text       start:0x802214FC end:0x80221610
+	.sbss       start:0x80570090 end:0x80570098
+	.sdata2     start:0x80574C48 end:0x80574C78
 
 MSL_C/e_pow.c:
 	.text       start:0x80221610 end:0x80221E24

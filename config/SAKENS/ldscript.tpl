@@ -54,6 +54,7 @@ SECTIONS
     SetRelease__Q44nw4r3snd6detail12EnvGeneratorFi = fn_8029C140;
     __dt__Q44nw4r3snd6detail9WsdPlayerFv = fn_802AFF90;
     OnUpdateVoiceSoundThread__Q54nw4r3snd6detail11SoundThread14PlayerCallbackFv = fn_8029D150;
+    __cvt_dbl_ull = fn_80215FCC;
 }
 
 FORCEACTIVE
