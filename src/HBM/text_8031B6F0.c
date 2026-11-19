@@ -1,5 +1,14 @@
 /* Functions from 0x8031B6F0 to 0x8031C14C, a part of text_8031A2A0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* HBMBase.cpp's data (the file continues in the NonMatching text_8031C150) */
+u8 lbl_804E7358[0x10];            /* the MEMAllocator */
+M2C_UNK lbl_804E7368[2];
+u8 lbl_804E7370[0x18];            /* OSMutex */
+const char *lbl_80422F58 = "<< RVL_SDK - HBM \trelease build: Mar  3 2009 14:00:03 (0x4201_142) >>";
+void *lbl_80422F5C = lbl_804E7358;
+/* stripped by the linker: .bss is laid out in first-use order, and the game has lbl_804E7368 before the mutex
+   lbl_804E7370 (whose first user, the HomeButton constructor, comes first in this part of the file) */
+void *sakens_8031B6F0_bss(void) { return lbl_804E7358 + *(s32 *) lbl_804E7368; }
 extern u8 lbl_804E71B0[];
 void fn_80317BF0(void *);
 typedef struct HBMVoiceWork {
@@ -435,9 +444,9 @@ typedef struct GXFifoSave {
     u8 state[0x600];
     u8 cpuFifo[0x80];
 } GXFifoSave;
-static u8 lbl_804E6AA8[0x80];
-static u8 lbl_804E6B28[0x600];
-static u8 lbl_804E7128[0x80];
+extern u8 lbl_804E6AA8[0x80];
+extern u8 lbl_804E6B28[0x600];
+extern u8 lbl_804E7128[0x80];
 #pragma cplusplus on
 extern "C" void *fn_80331300(void *, u16);
 struct VGroup {
@@ -1345,9 +1354,8 @@ void * fn_8031B6F0(s32 arg0);
 #pragma cplusplus reset
 void *fn_8031B6F0(s32 arg0) {
     void *MEMAllocFromAllocator(s32, s32);
-    extern u8 lbl_80422F5C[];
 
-    return MEMAllocFromAllocator(*(s32 *) lbl_80422F5C, arg0);
+    return MEMAllocFromAllocator(*(s32 *) &lbl_80422F5C, arg0);
 }
 
 #pragma cplusplus off
@@ -1358,9 +1366,8 @@ void fn_8031B700(s32 arg0);
 #pragma cplusplus reset
 void fn_8031B700(s32 arg0) {
     M2C_UNK MEMFreeToAllocator(s32, s32);
-    extern u8 lbl_80422F5C[];
 
-    MEMFreeToAllocator(*(s32 *) lbl_80422F5C, arg0);
+    MEMFreeToAllocator(*(s32 *) &lbl_80422F5C, arg0);
 }
 
 #pragma opt_common_subs off
@@ -1376,8 +1383,6 @@ s32 fn_8031C140(void);
 void fn_8031C150();
 s32 fn_80342050(s32,s32,s32);
 void MEMInitAllocatorForExpHeap(void*,s32,s32);
-extern u8 lbl_804E7358[];
-extern u8 lbl_80422F5C[];
 extern s32 lbl_804E73B8[];
 s32 mode;
 void *ptr;
@@ -1385,7 +1390,7 @@ if(arg0->unk3C) mode=0;
 else {mode=2; if(arg0->unk10) mode=1;}
 if(mode==1) {
 MEMInitAllocatorForExpHeap(lbl_804E7358,fn_80342050(arg0->unk10,arg0->unk2C,0),0x20);
-*(void**)lbl_80422F5C=lbl_804E7358;
+*(void**)&lbl_80422F5C=lbl_804E7358;
 }
 ptr=arg0->unk3C;
 if(ptr) mode=0;
@@ -1394,14 +1399,14 @@ switch(mode) {
 case 0: {
 void *current=arg0->unk3C;
 lbl_804E73B8[0]=(s32)ptr;
-*(void**)lbl_80422F5C=current;
+*(void**)&lbl_80422F5C=current;
 break;
 }
 case 1:
-lbl_804E73B8[0]=*(s32*)lbl_80422F5C;
+lbl_804E73B8[0]=*(s32*)&lbl_80422F5C;
 break;
 case 2:
-*(s32*)lbl_80422F5C=lbl_804E73B8[0];
+*(s32*)&lbl_80422F5C=lbl_804E73B8[0];
 break;
 }
 fn_8031C0A0((s32)arg0);
@@ -1419,7 +1424,6 @@ void fn_8031B830(void) {
     M2C_UNK fn_8031C140(void);
     M2C_UNK fn_8031C0F0(void);
     M2C_UNK fn_80342100(s32);
-    extern u8 lbl_80422F5C[];
     void *obj;
     s32 state;
 
@@ -1434,7 +1438,7 @@ void fn_8031B830(void) {
         }
     }
     if (state == 1) {
-        fn_80342100(M2C_FIELD(*(void **) lbl_80422F5C, s32 *, 4));
+        fn_80342100(M2C_FIELD(*(void **) &lbl_80422F5C, s32 *, 4));
     }
 }
 
@@ -1450,9 +1454,8 @@ void fn_8031B8A0(void) {
     M2C_UNK OSRegisterVersion(s32);
     M2C_UNK fn_8031C140(void);
     Ret8031CBB0 fn_8031CBB0(M2C_UNK);
-    extern u8 lbl_80422F58[];
 
-    OSRegisterVersion(*(s32 *) lbl_80422F58);
+    OSRegisterVersion(*(s32 *) &lbl_80422F58);
     fn_8031CBB0(fn_8031C140());
 }
 
@@ -1641,7 +1644,6 @@ void *fn_8031BC70(void *arg0, s32 arg1) {
     void fn_80325FB0(void *);
     M2C_UNK OSCreateAlarm(void *);
     void OSInitMutex(void *);
-    extern u8 lbl_804E7370[24];
     s32 offset;
     s32 i;
     M2C_FIELD(arg0, s32 *, 4) = arg1;
@@ -1814,7 +1816,6 @@ void fn_8031C0A0(s32 arg0);
 void fn_8031C0A0(s32 arg0);
 #pragma cplusplus reset
 void fn_8031C0A0(s32 arg0) {
-    extern M2C_UNK lbl_804E7368[24];
     void *fn_8031BC70(void *, s32);
     void *p = fn_8031B6F0(0x7A0);
 
@@ -1833,7 +1834,6 @@ M2C_UNK fn_8031C0F0(void);
 M2C_UNK fn_8031C0F0(void);
 #pragma cplusplus reset
 M2C_UNK fn_8031C0F0(void) {
-    extern M2C_UNK lbl_804E7368[24];
     M2C_UNK fn_8031BD80(void *, s32);
 
     fn_8031BD80(*(void **) lbl_804E7368, -1);
@@ -1850,7 +1850,6 @@ M2C_UNK fn_8031C140(void);
 M2C_UNK fn_8031C140(void);
 #pragma cplusplus reset
 M2C_UNK fn_8031C140(void) {
-    extern M2C_UNK lbl_804E7368[24];
     return (M2C_UNK) *(M2C_UNK **) lbl_804E7368;
 }
 

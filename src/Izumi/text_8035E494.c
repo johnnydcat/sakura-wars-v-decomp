@@ -1265,7 +1265,6 @@ void *fn_8035E538(void *arg0, const f32 *arg1, const f32 *arg2, s32 arg3) {
 void * fn_8035E644(void *arg0, s32 arg1);
 #pragma cplusplus reset
 void *fn_8035E644(void *arg0, s32 arg1) {
- extern F80575600 lbl_80575600;
  extern u8 lbl_804389C0[32];
  M2C_UNK fn_8035F2E4(void *,s32);
  M2C_UNK fn_8035EF20(void *,u8 *);
@@ -1295,7 +1294,7 @@ void *fn_8035E644(void *arg0, s32 arg1) {
  a->unk1C=0;
  flags=a->flags;
  a->flags=flags|0x20000000;
- a->unkF0=lbl_80575600*z;
+ a->unkF0=10430.378f*z;
  return a;
 }
 #pragma pop
@@ -1357,11 +1356,10 @@ void fn_8035E7B8(void *arg0, void *arg1, void *arg2, s32 arg3) {
 void fn_8035E814(void *arg0, f32 farg0, f32 farg1, f32 farg2);
 #pragma cplusplus reset
 void fn_8035E814(void *arg0, f32 farg0, f32 farg1, f32 farg2) {
-    extern const f32 lbl_80575604;
     M2C_FIELD(arg0, f32 *, 0xC0) = farg0;
     M2C_FIELD(arg0, f32 *, 0xC4) = farg1;
     M2C_FIELD(arg0, f32 *, 0xC8) = farg2;
-    M2C_FIELD(arg0, f32 *, 0xCC) = lbl_80575604;
+    M2C_FIELD(arg0, f32 *, 0xCC) = 1.0f;
     M2C_FIELD(arg0, s32 *, 0xF4) = 1;
 }
 #pragma pop
@@ -1391,11 +1389,10 @@ void fn_8035E844(const void *arg0, void *arg1) {
 void fn_8035E868(void *arg0, f32 farg0, f32 farg1, f32 farg2);
 #pragma cplusplus reset
 void fn_8035E868(void *arg0, f32 farg0, f32 farg1, f32 farg2) {
-    extern const f32 lbl_80575604;
     M2C_FIELD(arg0, f32 *, 0xD0) = farg0;
     M2C_FIELD(arg0, f32 *, 0xD4) = farg1;
     M2C_FIELD(arg0, f32 *, 0xD8) = farg2;
-    M2C_FIELD(arg0, f32 *, 0xDC) = lbl_80575604;
+    M2C_FIELD(arg0, f32 *, 0xDC) = 1.0f;
     M2C_FIELD(arg0, s32 *, 0xF4) = 1;
 }
 #pragma pop
@@ -1576,7 +1573,6 @@ s32 fn_8035EB38(s32 arg0) {
 s32 fn_8035EB68(void *arg0, void *arg1);
 #pragma cplusplus reset
 s32 fn_8035EB68(void *arg0, void *arg1) {
-    extern F80575600 lbl_80575600;
     f32 fn_8035F118(void *);
     M2C_UNK fn_803A15CC(void *, void *);
     M2C_UNK fn_803A15D4(void *, void *);
@@ -1604,7 +1600,7 @@ s32 fn_8035EB68(void *arg0, void *arg1) {
         fn_803A15D4(a->unkD0, a->mtx);
         fn_803A15E0(a->unkE0, a->mtx);
         fn_803A15EC(sp8, a->mtx);
-        a->unkF0 = lbl_80575600 * -sp8[2];
+        a->unkF0 = 10430.378f * -sp8[2];
         a->unkF4 = 1;
         ret = 1;
     }
@@ -1668,7 +1664,6 @@ M2C_FIELD(arg0,s32*,0xF4)=1;
 M2C_UNK fn_8035ED58(s32 arg0, f32 x, f32 y, f32 z, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 M2C_UNK fn_8035ED58(s32 arg0, f32 x, f32 y, f32 z, s32 arg1, s32 arg2) {
-    extern const f32 lbl_80575604;
     extern u8 lbl_804396A0[48];
     M2C_UNK fn_80371F68(void *, s32, s32);
     M2C_UNK fn_8039E270();
@@ -1684,7 +1679,7 @@ M2C_UNK fn_8035ED58(s32 arg0, f32 x, f32 y, f32 z, s32 arg1, s32 arg2) {
     v[0] = x;
     v[1] = y;
     v[2] = z;
-    v[3] = lbl_80575604;
+    v[3] = 1.0f;
     fn_8039E270(m, lbl_804396A0);
     fn_8039EA48(m, m, t[0], t[1], t[2]);
     fn_8039E750(out, m, v);
@@ -1692,15 +1687,13 @@ M2C_UNK fn_8035ED58(s32 arg0, f32 x, f32 y, f32 z, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0xF4) = 1;
 }
 
+/* stripped by the linker: names 0.0f before fn_8035EE54 does, as in the game's pool */
+f32 sakens_8035EE54_pool(void) { return 0.0f; }
+
 #pragma cplusplus off
 M2C_UNK fn_8035EE54(void *arg0);
 #pragma cplusplus reset
 M2C_UNK fn_8035EE54(void *arg0) {
-    extern const f32 lbl_80575604;
-    extern const f32 lbl_80575608;
-    extern const f32 lbl_8057560C;
-    extern const f32 lbl_80575610;
-    extern const f32 lbl_80575614;
     M2C_UNK fn_803A1458(void *, void *);
     M2C_UNK fn_803A15A0(void *, void *);
     M2C_UNK fn_803A15A8(void *, void *);
@@ -1723,10 +1716,10 @@ M2C_UNK fn_8035EE54(void *arg0) {
         fn_803A15A0(a->mtx, a->unkC0);
         fn_803A15A8(a->mtx, a->unkD0);
         fn_803A15B4(a->mtx, a->unkE0);
-        angle = lbl_8057560C * (lbl_80575610 * (-(f32)a->unkF0 / lbl_80575614));
-        q[0] = lbl_80575608;
-        q[1] = lbl_80575608;
-        q[3] = lbl_80575604;
+        angle = 2.0f * (3.1415927f * (-(f32)a->unkF0 / 65536.0f));
+        q[0] = 0.0f;
+        q[1] = 0.0f;
+        q[3] = 1.0f;
         q[2] = angle;
         fn_803A15C0(a->mtx, q);
         fn_803A1458(a->unk90, a->mtx);

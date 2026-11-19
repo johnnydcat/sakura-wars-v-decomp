@@ -2681,6 +2681,9 @@ void fn_8039ADDC(s32 *arg0, const f32 *arg1);
 #pragma cplusplus off
 void fn_8039ADDC(s32 *arg0, const f32 *arg1);
 #pragma cplusplus reset
+/* stripped by the linker: its signed int-to-float constant comes first in the game's pool */
+f32 sakens_8039ADDC_pool(s32 arg0) { return (f32) arg0; }
+
 void fn_8039ADDC(s32 *arg0, const f32 *arg1) {
     M2C_UNK __cvt_fp2unsigned();
     *arg0 = __cvt_fp2unsigned(*arg1);
