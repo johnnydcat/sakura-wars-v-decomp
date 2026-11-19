@@ -599,6 +599,10 @@ auto/text_80211860.c:
 
 auto/text_8021213C.c:
 	.text       start:0x8021213C end:0x802131C4
+	.rodata     start:0x803C9668 end:0x803C96B0
+	.data       start:0x8040B278 end:0x8040B3C0
+	.sdata      start:0x8056F580 end:0x8056F588
+	.sdata2     start:0x80574A08 end:0x80574A38
 
 auto/text_802131C4.c:
 	.text       start:0x802131C4 end:0x80213264
@@ -619,33 +623,14 @@ auto/text_80214964.c:
 auto/text_8021532C.c:
 	.text       start:0x8021532C end:0x80215470
 
-auto/text_80215470.c:
-	extab       start:0x800066E0 end:0x800066F8
-	extabindex  start:0x80006740 end:0x8000674C
-	.text       start:0x80215470 end:0x80215574
-
-auto/text_80215574.c:
-	extab       start:0x800066F8 end:0x80006700
-	extabindex  start:0x8000674C end:0x80006758
-	.text       start:0x80215574 end:0x80215630
-
-auto/text_80215630.c:
-	extab       start:0x80006700 end:0x80006718
-	extabindex  start:0x80006758 end:0x80006764
-	.text       start:0x80215630 end:0x80215728
-
-auto/text_80215728.c:
-	extab       start:0x80006718 end:0x80006720
-	extabindex  start:0x80006764 end:0x80006770
-	.text       start:0x80215728 end:0x802157A0
-
-auto/text_802157A0.c:
-	extab       start:0x80006720 end:0x80006728
-	extabindex  start:0x80006770 end:0x8000677C
-	.text       start:0x802157A0 end:0x80215820
+Runtime.PPCEABI.H/NMWException.cpp:
+	extab       start:0x800066E0 end:0x80006728
+	extabindex  start:0x80006740 end:0x8000677C
+	.text       start:0x80215470 end:0x80215820
 
 auto/text_80215820.c:
 	.text       start:0x80215820 end:0x80216074
+	.rodata     start:0x803C9750 end:0x803C9778
 
 Runtime.PPCEABI.H/__init_cpp_exceptions.cpp:
 	.text       start:0x80216074 end:0x802160E4
@@ -666,7 +651,64 @@ MSL_C/e_pow.c:
 	.sdata2     start:0x80574C78 end:0x80574D88
 
 MSL_C/texttext_80221E24.c:
-	.text       start:0x80221E24 end:0x80224880
+	.text       start:0x80221E24 end:0x802221A8
+	.rodata     start:0x803CA408 end:0x803CA590
+	.sdata2     start:0x80574D88 end:0x80574DE0
+
+MSL_C/text_802221A8.c:
+	.text       start:0x802221A8 end:0x802222B8
+	.sdata2     start:0x80574DE0 end:0x80574E28
+
+MSL_C/text_802222B8.c:
+	.text       start:0x802222B8 end:0x80223970
+	.rodata     start:0x803CA590 end:0x803CA5E0
+	.sdata2     start:0x80574E28 end:0x80574E68
+
+MSL_C/text_80223970.c:
+	.text       start:0x80223970 end:0x80223A30
+	.sdata2     start:0x80574E68 end:0x80574EA0
+
+MSL_C/text_80223A30.c:
+	.text       start:0x80223A30 end:0x80223C80
+	.rodata     start:0x803CA5E0 end:0x803CA648
+	.sdata2     start:0x80574EA0 end:0x80574ED8
+
+MSL_C/text_80223C80.c:
+	.text       start:0x80223C80 end:0x80223EB0
+	.rodata     start:0x803CA648 end:0x803CA6E0
+	.sdata2     start:0x80574ED8 end:0x80574F00
+
+MSL_C/text_80223EB0.c:
+	.text       start:0x80223EB0 end:0x80224028
+	.sdata2     start:0x80574F00 end:0x80574F10
+
+MSL_C/text_80224028.c:
+	.text       start:0x80224028 end:0x802240F0
+	.sdata2     start:0x80574F10 end:0x80574F18
+
+MSL_C/text_802240F0.c:
+	.text       start:0x802240F0 end:0x80224240
+	.sdata2     start:0x80574F18 end:0x80574F28
+
+MSL_C/text_80224240.c:
+	.text       start:0x80224240 end:0x802242C8
+	.sdata2     start:0x80574F28 end:0x80574F30
+
+MSL_C/text_802242C8.c:
+	.text       start:0x802242C8 end:0x80224434
+	.sdata2     start:0x80574F30 end:0x80574F58
+
+MSL_C/text_80224434.c:
+	.text       start:0x80224434 end:0x80224500
+	.sdata2     start:0x80574F58 end:0x80574F60
+
+MSL_C/text_80224500.c:
+	.text       start:0x80224500 end:0x80224590
+	.sdata2     start:0x80574F60 end:0x80574F68
+
+MSL_C/text_80224590.c:
+	.text       start:0x80224590 end:0x80224880
+	.sdata2     start:0x80574F68 end:0x80574F70
 
 MetroTRK/text_80224880.c:
 	.text       start:0x80224880 end:0x80229948

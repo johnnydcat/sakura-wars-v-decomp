@@ -20,7 +20,8 @@ void *str; s32 value,flags;
 #pragma cplusplus reset
 typedef struct Pair130A4 { s32 a,b; } Pair130A4;
 typedef union Wide130A4 { u64 v; Pair130A4 p; } Wide130A4;
-extern s32 lbl_8056F580;
+typedef struct Key8056F580 { const char *name; s32 unk4; } Key8056F580;
+extern Key8056F580 lbl_8056F580;
 
 typedef struct ScriptValue12240 {
     union { s32 i; f32 f; } value;
@@ -85,11 +86,11 @@ typedef struct Obj8021213C {
 M2C_UNK fn_8021213C(void *arg0, s32 arg1) {
     M2C_UNK fn_800177E8(void *, s32);
     M2C_UNK fn_800160A8(s32, void *);
-    extern u8 lbl_8040B2D0[];
+    extern u32 lbl_8040B2D0[];
     extern u8 lbl_8044AE00[];
 
     fn_800177E8(arg0, arg1);
-    M2C_FIELD(arg0, u8 **, 0x10) = lbl_8040B2D0;
+    M2C_FIELD(arg0, u8 **, 0x10) = (u8 *)lbl_8040B2D0;
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
     M2C_FIELD(arg0, s32 *, 0x38) = 0;
     M2C_FIELD(lbl_8044AE00, s32 *, 0xC) = 0;
@@ -105,7 +106,7 @@ struct DelObj {
 };
 extern "C" M2C_UNK fn_80017824(void *, s32);
 extern "C" M2C_UNK fn_80017884(void *);
-extern "C" u8 lbl_8040B2D0[];
+extern "C" u32 lbl_8040B2D0[];
 extern "C" u8 lbl_8044AE00[];
 
 extern "C" void *fn_80212198(void *arg0, s32 arg1) {
@@ -113,7 +114,7 @@ extern "C" void *fn_80212198(void *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         child = M2C_FIELD(arg0, DelObj **, 0x38);
-        M2C_FIELD(arg0, u8 **, 0x10) = lbl_8040B2D0;
+        M2C_FIELD(arg0, u8 **, 0x10) = (u8 *)lbl_8040B2D0;
         if (child != NULL) {
             delete child;
             M2C_FIELD(arg0, void **, 0x38) = NULL;
@@ -155,8 +156,8 @@ if(fn_8008F638()!=0)return;
 p=fn_8001787C(0x54);if(p)p=fn_800E15CC(p,arg0,0);
 M2C_FIELD(arg0,void**,0x38)=p;M2C_FIELD(lbl_8044AE00,void**,0xC)=p;
 if(fn_800160C8()==0x76C)goto state10;
-M2C_FIELD(arg0,s32*,0x34)=5;
 case 5:
+M2C_FIELD(arg0,s32*,0x34)=5;
 id=fn_800160C8();fn_80099F50((u8*)fn_800A6B18()+0x4C);
 flag=0;fn_800A6B68(&v1,0,0x10);test=ScriptInt12240(&v1)>0;ReleaseValue12E34((PlainValue12E34*)&v1.obj);
 if(test){
@@ -204,6 +205,53 @@ fn_8001595C();M2C_FIELD(arg0,s32*,0x34)++;break;
 }
 #pragma scheduling reset
 #pragma global_optimizer reset
+
+/* This file's data (values from the DOL). Defined here, after fn_80212240, so its jump table comes first in .data
+ * and the small strings land in .sdata2 between fn_80212240's float literals and fn_802128FC's 1.0f. */
+void *fn_80212850(u8 *arg0, s32 arg1);
+void fn_80212994(void *arg0);
+void fn_80212E34(void *arg0, void *arg1, s8 *arg2);
+void fn_802130A4(void *arg0);
+void fn_80212FB0(void *arg0);
+void fn_8021302C(void *arg0);
+void fn_803ABC60(void);
+void fn_803ABC64(void);
+void fn_803ABC6C(void);
+void fn_803ABC70(void);
+void fn_803ABC74(void);
+void fn_803ABC78(void);
+void fn_803ABC7C(void);
+void fn_803ABC80(void);
+void fn_803ABC88(void);
+void fn_800074F8(void);
+void fn_80093E54(void);
+void fn_80093DC0(void);
+#pragma readonly_strings on
+Key8056F580 lbl_8056F580 = {"BankId", 0};
+u32 lbl_8040B2D0[14] = {
+    0, 0, (u32)fn_80212198, (u32)fn_803ABC60, (u32)fn_803ABC64, (u32)fn_80212240, (u32)fn_803ABC6C,
+    (u32)fn_803ABC70, (u32)fn_803ABC74, (u32)fn_803ABC78, (u32)fn_803ABC7C, (u32)fn_803ABC80, (u32)fn_803ABC88,
+    (u32)fn_800074F8,
+};
+M2C_UNK lbl_8040B308[20] = {
+    3, (s32)"loadhsl", 0, 0, 0,
+    0x100F1000, (s32)"loadbank", 0, 0, 0,
+    0x100F1001, (s32)"wait", 0, 0, 0,
+    0, (s32)"", 0, 0, 0,
+};
+M2C_UNK lbl_8040B358[26] = {
+    0, 0, (s32)fn_80212850, (s32)fn_80093E54, (s32)fn_803ABC64, (s32)fn_80212994, (s32)fn_803ABC6C,
+    (s32)fn_803ABC70, (s32)fn_803ABC74, (s32)fn_803ABC78, (s32)fn_803ABC7C, (s32)fn_803ABC80, (s32)fn_803ABC88,
+    (s32)fn_800074F8, (s32)fn_80212E34, (s32)fn_80093DC0,
+    0, -1, (s32)fn_802130A4,
+    0, -1, (s32)fn_80212FB0,
+    0, -1, (s32)fn_8021302C,
+    0,
+};
+#pragma readonly_strings reset
+/* string pool of the code below */
+const char lbl_803C9674[0x3C] = "[ADV][SE]Force Stop No %d.\0SE NUM FULL\0SE Play Error";
+
 void fn_80212768(s32 arg0) {
     void *fn_8001787C(s32);
     M2C_UNK fn_8021213C(void *, s32);
@@ -269,8 +317,8 @@ void *fn_80212850(u8 *arg0, s32 arg1) {
             p = *(void **)(arg0 + (u32)off + 0x98);
             if (p != NULL) {
                 if (p != NULL) {
-                    fn_8000D810(p);
                     fn_802A6B00(p);
+                    fn_8000D810(p);
                 }
                 *(s32 *)(arg0 + off + 0x98) = zero;
             }
@@ -521,7 +569,7 @@ p->str=str;
 PlainValue12E34 temp;
 temp.value=M2C_FIELD(arg0,s32 *,0xD8);
 temp.str=0; temp.flags=0;
-fn_803AF53C(p,lbl_8056F580,&temp);
+fn_803AF53C(p,(s32)lbl_8056F580.name,&temp);
 if((u32)&temp != 0) {
 str=temp.str;
 if(str && --M2C_FIELD(str,s32 *,8)==0) fn_8037D0E8(str,0);
@@ -601,7 +649,7 @@ base.a=src->a; base.b=src->b;
 switch(M2C_FIELD(arg0,s32*,0x58)){
 case 0:
 fn_8021291C(arg0);
-a.v=fn_803ADAB8(&base,lbl_8056F580);
+a.v=fn_803ADAB8(&base,(s32)lbl_8056F580.name);
 if(a.p.b>=0) {out=a.p.b; fn_80094E5C(arg0,0x100F1000,&out); M2C_FIELD(arg0,s32*,0x58)++; break;}
 M2C_FIELD(arg0,s32*,0x58)++;
 case 1:
