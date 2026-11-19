@@ -21,6 +21,13 @@ SECTIONS
     /* SAKENS symbol aliases: a name the compiler emits (a C++ mangled name, a runtime helper) for a function this
        game's symbols.txt names fn_XXXXXXXX. Lets C/C++ sources keep their real names without renaming functions
        in symbols.txt (the decompdecomp database knows them by the fn_ names). */
+    lbl_8056E020 = sakens_8039B1FC_b0;
+    lbl_8056E420 = sakens_8039B1FC_b1;
+    lbl_8056E4A0 = sakens_8039B1FC_b2;
+    lbl_8056E500 = sakens_8039B1FC_b3;
+    lbl_8056E558 = sakens_8039B1FC_b4;
+    lbl_8056E5B8 = sakens_8039B1FC_b5;
+    lbl_8056E678 = sakens_8039B1FC_b6;
     __dt__Q44nw4r3snd6detail10BasicSoundFv = fn_80299F70;
     GetRuntimeTypeInfo__Q44nw4r3snd6detail10BasicSoundCFv = fn_80299FB0;
     Write__Q34nw4r2ut8IOStreamFPCvUl = fn_802B22F0;
