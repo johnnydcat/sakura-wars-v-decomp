@@ -1740,36 +1740,6 @@ s32 fn_802BF670(f64 *out, u8 *p, f64 x) {
 #pragma cplusplus off
 s32 fn_802BF754(s32 *state,s32 flags,s16 *input,s32 count,u8 *output);
 #pragma cplusplus reset
-s32 fn_802BF754(s32 *state,s32 flags,s16 *input,s32 count,u8 *output) {
-M2C_UNK memset(void*,s32,s32);
-s32 hi, mid;
-s32 i,sign,b2,b1,b0,base,qpart,spart,hpart;
-s32 predictor,step,delta,remainder,half,quarter;
-f64 table[8]={0.8984375,0.8984375,0.8984375,0.8984375,1.19921875,1.59765625,2.0,2.3984375};
-memset(output,0,(count+1)/2);
-if(!(flags&1)) {predictor=0;step=127;delta=0;remainder=0;half=0;quarter=0;}
-else {predictor=state[0];step=state[1];delta=state[2];remainder=state[3];half=state[4];quarter=state[5];}
-for(i=0;i<count;i++) {
-s16 sample=*input++;
-b0=0;b1=0;b2=0;sign=0;
-if(sample<predictor)sign=1;
-remainder=__abs(sample-predictor);
-if(remainder>=step){b2=1;remainder-=step;}
-half=step/2;if(remainder>=half){b1=1;remainder-=half;}
-quarter=half/2;if(remainder>=quarter){b0=1;remainder-=quarter;}
-qpart=quarter*b0;base=quarter/2;spart=step*b2;hpart=half*b1;
-delta=(1-sign*2)*((qpart+spart)+(hpart+base));
-if(delta>65535)delta=65535;if(delta< -65536)delta=-65536;
-predictor+=delta;if(predictor>32767)predictor=32767;if(predictor< -32768)predictor=-32768;
-hi=b2*4; b1*=2; mid=b1;
-{u8 nibble=(u8)(sign*8+(b0+(hi+mid)));
-output[i/2]|=nibble<<(((i&1)-1)&4); }
-step=(s32)(step*table[b0+(mid+hi)]);
-if(step<=127)step=127;if(step>=0x6000)step=0x6000;
-}
-state[0]=predictor;state[1]=step;state[2]=delta;state[3]=remainder;state[4]=half;state[5]=quarter;
-return count;
-}
 #pragma pop
 s32 fn_802BFA30(void);
 

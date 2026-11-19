@@ -1,7 +1,12 @@
 /* Functions from 0x80312ED0 to 0x80313764, split off text_80312ED0.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
 typedef void *GXDataPointer;
-extern GXDataPointer const __GXDataC;
+typedef struct GXFinishQueue { void *head; void *tail; } GXFinishQueue;
+s32 lbl_80570618;
+s32 lbl_80570614;
+u8 lbl_80570610;
+GXFinishQueue lbl_80570608;
+extern GXDataPointer const __GXData;
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
@@ -39,7 +44,7 @@ extern u8 lbl_805705E9, lbl_80570600;
 extern s32 lbl_805705F0;
 extern volatile u16 *__memReg;
 extern void *__cpReg;
-extern GXDataPointer __GXData;
+extern GXDataPointer const __GXData;
 typedef void Ret80315350;
 typedef const u8 Arg80315350;
 typedef struct GXColorS10 { s16 r, g, b, a; } GXColorS10;
@@ -134,7 +139,7 @@ static inline s32 GXHasDirtyState(void *gx) { return M2C_FIELD(gx,s32*,0x5FC); }
 #pragma dont_inline off
 #pragma always_inline on
 static inline void GXFlushPrimitive(void *gx) {
-    extern GXDataPointer __GXData;
+    extern GXDataPointer const __GXData;
     u32 i;
     u32 n;
     void *data=__GXData;
@@ -349,13 +354,13 @@ typedef struct GXFifoSave {
     u8 state[0x600];
     u8 cpuFifo[0x80];
 } GXFifoSave;
-static u8 lbl_804E6AA8[0x80];
-static u8 lbl_804E6B28[0x600];
-static u8 lbl_804E7128[0x80];
-__declspec(section ".rodata") u8 lbl_804E5EE0[0x8C];
-__declspec(section ".rodata") u8 lbl_804E5F6C[0xD4];
-__declspec(section ".rodata") static u8 lbl_804E60C0[0x80];
-__declspec(section ".rodata") static u8 __ErrorInfo[0x80];
+
+
+
+extern u8 lbl_804E5EE0[0x8C];
+extern u8 lbl_804E5F6C[0xD4];
+
+extern u8 __ErrorInfo[0x80];
 #pragma cplusplus on
 extern "C" void *fn_80331300(void *, u16);
 struct VGroup {
@@ -1269,7 +1274,7 @@ void GXSetTexCoordGen2(s32 coord,s32 type,s32 source,u32 matrix,u32 normalize,s3
 M2C_UNK GXSetNumTexGens(M2C_UNK arg0);
 
 void GXSetMisc(s32 arg0, u32 arg1) {
-    extern GXDataPointer __GXData;
+    extern GXDataPointer const __GXData;
     void *gx;
 
     switch (arg0) {
@@ -1295,10 +1300,10 @@ void GXSetMisc(s32 arg0, u32 arg1) {
 #pragma dont_inline off
 #pragma always_inline on
 void fn_80312F50(void) {
-    extern GXDataPointer const __GXDataC;
+    extern GXDataPointer const __GXData;
     void __GXSetDirtyState(void);
     void PPCSync(void);
-    void *gx = __GXDataC;
+    void *gx = __GXData;
 
     if (M2C_FIELD(gx, s32 *, 0x5FC) != 0) {
         __GXSetDirtyState();
@@ -1325,7 +1330,7 @@ void fn_80312FB0(void) {
 
 #pragma dont_inline on
 void fn_80312FF0(void){
-extern GXDataPointer __GXData;
+extern GXDataPointer const __GXData;
 extern volatile u16 *__memReg;
 u64 OSGetTime(void);
 u8 __GXIsGPFifoReady(void);
@@ -1365,7 +1370,7 @@ while((s64)OSGetTime()-start<=5){}
 }
 
 void fn_80313160(void){
-extern GXDataPointer __GXData;
+extern GXDataPointer const __GXData;
 extern volatile u16 *__memReg;
 u64 OSGetTime(void);
 u8 __GXIsGPFifoReady(void);
@@ -1428,47 +1433,58 @@ PPCSync();
 #pragma push
 #pragma opt_lifetimes off
 #pragma scheduling 7400
-void fn_80313320(void) {
+static inline void GXFlushX(void) {
+    void __GXSetDirtyState(void);
+    void PPCSync(void);
+    if (M2C_FIELD(__GXData, s32 *, 0x5FC)) {
+        __GXSetDirtyState();
+    }
+    *(volatile u32 *)0xCC008000 = 0;
+    *(volatile u32 *)0xCC008000 = 0;
+    *(volatile u32 *)0xCC008000 = 0;
+    *(volatile u32 *)0xCC008000 = 0;
+    *(volatile u32 *)0xCC008000 = 0;
+    *(volatile u32 *)0xCC008000 = 0;
+    *(volatile u32 *)0xCC008000 = 0;
+    *(volatile u32 *)0xCC008000 = 0;
+    PPCSync();
+}
+static inline void GXSetDrawDoneX(void) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    extern u8 lbl_80570610;
+    u32 reg;
+    M2C_UNK en = OSDisableInterrupts();
+    reg = 0x45000002;
+    *(volatile u8 *)0xCC008000 = 0x61;
+    *(volatile u32 *)0xCC008000 = reg;
+    GXFlushX();
+    lbl_80570610 = 0;
+    OSRestoreInterrupts(en);
+    M2C_FIELD(__GXData, u16 *, 2) = 0;
+}
+static inline void GXWaitDrawDoneX(void) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
     M2C_UNK OSSleepThread(void *);
-    void __GXSetDirtyState(void);
-    void PPCSync(void);
-    extern void *__GXData;
     extern u8 lbl_80570610;
-    extern M2C_UNK lbl_80570608;
-    M2C_UNK level;
-    M2C_UNK level2;
-    void *gx;
-    level = OSDisableInterrupts();
-    *(volatile u8 *)0xCC008000 = 0x61;
-    gx = __GXData;
-    *(volatile u32 *)0xCC008000 = 0x45000002;
-    if (M2C_FIELD(gx, const s32 *, 0x5FC) != 0) {
-        __GXSetDirtyState();
-    }
-    *(volatile s32 *)0xCC008000 = 0;
-    *(volatile s32 *)0xCC008000 = 0;
-    *(volatile s32 *)0xCC008000 = 0;
-    *(volatile s32 *)0xCC008000 = 0;
-    *(volatile s32 *)0xCC008000 = 0;
-    *(volatile s32 *)0xCC008000 = 0;
-    *(volatile s32 *)0xCC008000 = 0;
-    *(volatile s32 *)0xCC008000 = 0;
-
-    PPCSync();
-    lbl_80570610 = 0;
-    OSRestoreInterrupts(level);
-    M2C_FIELD(gx, u16 *, 2) = 0;
-    level2 = OSDisableInterrupts();
-    while (lbl_80570610 == 0) {
+    extern GXFinishQueue lbl_80570608;
+    M2C_UNK en = OSDisableInterrupts();
+    while (!lbl_80570610) {
         OSSleepThread(&lbl_80570608);
     }
-    OSRestoreInterrupts(level2);
+    OSRestoreInterrupts(en);
 }
+#pragma push
+#pragma dont_inline off
+void fn_80313320(void) {
+    GXSetDrawDoneX();
+    GXWaitDrawDoneX();
+}
+#pragma pop
 
 void fn_803133F0(void) {
-    extern GXDataPointer __GXData;
+    extern GXDataPointer const __GXData;
     void *gx;
 
     *(volatile u8 *) 0xCC008000 = 0x61;
@@ -1590,11 +1606,11 @@ s32 fn_80313630(s32 arg0) {
 void fn_80313680(s32 arg0, void *arg1) {
     M2C_UNK OSClearContext(void *);
     M2C_UNK OSSetCurrentContext(void *);
-    M2C_UNK OSWakeupThread(M2C_UNK *);
+    M2C_UNK OSWakeupThread(void *);
     extern volatile u16 *__peReg;
     extern s32 lbl_80570614;
     extern u8 lbl_80570610;
-    extern M2C_UNK lbl_80570608;
+    extern GXFinishQueue lbl_80570608;
     u8 ctx[0x2C8];
 
     __peReg[5] |= 8;
@@ -1610,11 +1626,11 @@ void fn_80313680(s32 arg0, void *arg1) {
 }
 
 void __GXPEInit(void) {
-    M2C_UNK OSInitThreadQueue(M2C_UNK *);
+    M2C_UNK OSInitThreadQueue(void *);
     M2C_UNK __OSSetInterruptHandler(M2C_UNK, void *);
     M2C_UNK __OSUnmaskInterrupts(M2C_UNK);
     extern volatile u16 *__peReg;
-    extern M2C_UNK lbl_80570608;
+    extern GXFinishQueue lbl_80570608;
 
     __OSSetInterruptHandler(0x12, fn_803135A0);
     __OSSetInterruptHandler(0x13, fn_80313680);

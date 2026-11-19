@@ -1,7 +1,16 @@
-/* Wii SDK: from the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0); here its functions from 0x8034E810 to 0x8034EB38
-   are identical to the game's. */
+/* Wii SDK: from the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0); ConfigureVideo has this SDK's EURGB60
+   progressive case. Names: the game's symbols.txt. */
 /* the game's symbols.txt has OSGetFontTexel as fn_8034FEF0 */
 #define OSGetFontTexel fn_8034FEF0
+#define ConfigureVideo fn_8034EB40
+#define VIConfigure fn_802BBA30
+#define EXISetExiCallback fn_8030DB40
+#define GXAbortFrame fn_80313160
+#define __OSCallShutdownFunctions fn_80351DD0
+#define OSLoadFont fn_8034FB10
+#define FatalContext lbl_804EE020
+#define FatalParam lbl_804EE2E8
+#define Halt fn_8034EE50
 #include "revolution/os.h"
 #include "revolution/exi.h"
 #include "revolution/os/OSBootInfo.h"
@@ -135,9 +144,16 @@ static void ConfigureVideo(u16 xfbW, u16 xfbH) {
         break;
 
       case VI_EURGB60:
-        mode.viTVmode = VI_TVMODE_EURGB60_INT;
-        mode.viYOrigin = (480 - 480) / 2;
-        mode.xFBmode = VI_XFBMODE_DF;
+        if (((((u32)(__VIRegs[0x36])) & 1))) {
+            mode.viTVmode = VI_TVMODE_EURGB60_PROG;
+            mode.viYOrigin = (480 - 480) / 2;
+            mode.xFBmode = VI_XFBMODE_SF;
+        }
+        else {
+            mode.viTVmode = VI_TVMODE_EURGB60_INT;
+            mode.viYOrigin = (480 - 480) / 2;
+            mode.xFBmode = VI_XFBMODE_DF;
+        }
         break;
 
       case VI_PAL:
@@ -171,7 +187,65 @@ static GXColor RGB2YUV(GXColor rgb) {
     return yuv;
 }
 
-void OSFatal(GXColor fg, GXColor bg, const char* msg);
+void OSFatal(GXColor fg, GXColor bg, const char* msg) {
+    OSBootInfo* bootInfo = (OSBootInfo*)OSPhysicalToCached(0);
+    u32 count;
+    OSTime t;
+
+    OSDisableInterrupts();
+    OSDisableScheduler();
+    OSClearContext(&FatalContext);
+    OSSetCurrentContext(&FatalContext);
+    __OSStopAudioSystem();
+    VIInit();
+    __OSUnmaskInterrupts(128);
+    VISetBlack(TRUE);
+    VIFlush();
+    VISetPreRetraceCallback(NULL);
+    VISetPostRetraceCallback(NULL);
+    OSEnableInterrupts();
+
+    count = VIGetRetraceCount();
+    while ((s32)VIGetRetraceCount() - (s32)count < 1) {
+
+    }
+
+    t = OSGetTime();
+    while (!__OSCallShutdownFunctions(FALSE, 0) && (OSGetTime() - t) < OSMillisecondsToTicks(1000));
+
+    OSDisableInterrupts();
+    __OSCallShutdownFunctions(TRUE, 0);
+
+    EXISetExiCallback(0, NULL);
+    EXISetExiCallback(2, NULL);
+    
+    while (!EXILock(0, 1, NULL)) {
+        EXISync(0);
+        EXIDeselect(0);
+        EXIUnlock(0);
+    }
+
+    EXIUnlock(0);
+
+    while (((((u32)(__EXIRegs[3])) & 1)) == 1);
+
+    __OSSetExceptionHandler(8, OSDefaultExceptionHandler);
+    GXAbortFrame();
+    OSSetArenaLo((void*)0x81400000);
+
+    #if (VERSION == RMGK01 || VERSION == SHIELD)
+    if (!bootInfo->FSTLocation) {
+        OSSetArenaHi(*(void**)OSPhysicalToCached(0x3110));
+    }
+    else
+    #endif
+        OSSetArenaHi(bootInfo->FSTLocation);
+
+    FatalParam.fg = fg;
+    FatalParam.bg = bg;
+    FatalParam.msg = msg;
+    OSSwitchFiber((u32)Halt, (u32)OSGetArenaHi());
+}
 
 static void Halt(void) {
     u32 count;

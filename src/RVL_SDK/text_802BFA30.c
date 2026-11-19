@@ -1637,6 +1637,13 @@ if(count>=1U) { p[0x8CD]=1; p[0x8CE]=0; }
 }
 #pragma pop
 
+static inline u8 IsButtonChangedW(u16 curr, u16 prev) { return (u8)((curr != prev) ? 1 : 0); }
+static inline u8 IsAnalogChangedW(s32 curr, s32 prev, s32 threshold) {
+    s32 diff = ((curr - prev) < 0) ? prev - curr : curr - prev;
+    return (u8)((diff > threshold) ? 1 : 0);
+}
+#define CUR16(o) M2C_FIELD(current,s16*,o)
+#define PRV16(o) M2C_FIELD(previous,s16*,o)
 #pragma opt_lifetimes off
 #pragma cplusplus off
 s32 fn_802BFF50(void *state,void *current,void *previous);
@@ -1645,64 +1652,46 @@ s32 fn_802BFF50(void *state,void *current,void *previous){
 s32 x,z,ax,f;
 u32 y;
 s32 leftScale,rightScale,triggerScale,i;
-u32 changed;
+u8 changed;
 changed=0;
 if(M2C_FIELD(state,u32*,0x8b8)!=14 &&
 (M2C_FIELD(current,s8*,0x29)==0||M2C_FIELD(current,s8*,0x29)==-7) &&
 (M2C_FIELD(previous,s8*,0x29)==0||M2C_FIELD(previous,s8*,0x29)==-7)){
-x=M2C_FIELD(current,u16*,0)!=M2C_FIELD(previous,u16*,0);
-y=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,4),M2C_FIELD(previous,s16*,4))>12;
-z=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,2),M2C_FIELD(previous,s16*,2))>12;
-ax=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,6),M2C_FIELD(previous,s16*,6))>12;
-f=WpadFilterFF50(state,0,ax|(z|y));
-changed=(u8)(x|f);
-{
-u32 ax, ay, by, bx, cx, cy, dx, dy;
-ay=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0xa),M2C_FIELD(previous,s16*,0xa))>2;
-ax=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x8),M2C_FIELD(previous,s16*,0x8))>2;
-bx=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x10),M2C_FIELD(previous,s16*,0x10))>2;
-by=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x12),M2C_FIELD(previous,s16*,0x12))>2;
-cx=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x18),M2C_FIELD(previous,s16*,0x18))>2;
-cy=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x1a),M2C_FIELD(previous,s16*,0x1a))>2;
-dx=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x20),M2C_FIELD(previous,s16*,0x20))>2;
-dy=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x22),M2C_FIELD(previous,s16*,0x22))>2;
-f=WpadFilterFF50(state,1,dy|((dx|(bx|ax))|((cx|cy)|(by|ay))));
-}
-changed=(u8)(changed|f);
+changed|=IsButtonChangedW(M2C_FIELD(current,u16*,0),M2C_FIELD(previous,u16*,0));
+changed|=WpadFilterFF50(state,0,IsAnalogChangedW(CUR16(2),PRV16(2),12)|IsAnalogChangedW(CUR16(4),PRV16(4),12)|IsAnalogChangedW(CUR16(6),PRV16(6),12));
+changed|=WpadFilterFF50(state,1,IsAnalogChangedW(CUR16(8),PRV16(8),2)|IsAnalogChangedW(CUR16(10),PRV16(10),2)|IsAnalogChangedW(CUR16(16),PRV16(16),2)|IsAnalogChangedW(CUR16(18),PRV16(18),2)
+ |IsAnalogChangedW(CUR16(24),PRV16(24),2)|IsAnalogChangedW(CUR16(26),PRV16(26),2)|IsAnalogChangedW(CUR16(32),PRV16(32),2)|IsAnalogChangedW(CUR16(34),PRV16(34),2));
 }
 if(M2C_FIELD(current,s8*,0x29)==0 && M2C_FIELD(previous,s8*,0x29)==0){
 switch(M2C_FIELD(state,u32*,0x8b8)){
 case 3:case 4:case 5:
-changed=(u8)(changed|WpadFilterFF50(state,2,WpadMotionFF50(current,previous,0x2a,12)));
-changed|=WpadAbsDeltaFF50(M2C_FIELD(current,s8*,0x30),M2C_FIELD(previous,s8*,0x30))>1;
-changed|=WpadAbsDeltaFF50(M2C_FIELD(current,s8*,0x31),M2C_FIELD(previous,s8*,0x31))>1;
+changed|=WpadFilterFF50(state,2,IsAnalogChangedW(CUR16(0x2a),PRV16(0x2a),12)|IsAnalogChangedW(CUR16(0x2c),PRV16(0x2c),12)|IsAnalogChangedW(CUR16(0x2e),PRV16(0x2e),12));
+changed|=IsAnalogChangedW(M2C_FIELD(current,s8*,0x30),M2C_FIELD(previous,s8*,0x30),1);
+changed|=IsAnalogChangedW(M2C_FIELD(current,s8*,0x31),M2C_FIELD(previous,s8*,0x31),1);
 break;
 case 6:case 7:case 8:case 11:case 15:
-switch(M2C_FIELD(state,u8*,0x8c2)){case 1:leftScale=16;rightScale=32;triggerScale=8;break;case 3:leftScale=4;rightScale=4;triggerScale=1;break;default:leftScale=rightScale=triggerScale=1;break;}
-changed|=M2C_FIELD(current,u16*,0x2a)!=M2C_FIELD(previous,u16*,0x2a);
-changed|=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x2c)/leftScale,M2C_FIELD(previous,s16*,0x2c)/leftScale)>1;
-changed|=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x2e)/leftScale,M2C_FIELD(previous,s16*,0x2e)/leftScale)>1;
-changed|=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x30)/rightScale,M2C_FIELD(previous,s16*,0x30)/rightScale)>1;
-changed|=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x32)/rightScale,M2C_FIELD(previous,s16*,0x32)/rightScale)>1;
-changed|=WpadAbsDeltaFF50(M2C_FIELD(current,u8*,0x34)/triggerScale,M2C_FIELD(previous,u8*,0x34)/triggerScale)>1;
-changed|=WpadAbsDeltaFF50(M2C_FIELD(current,u8*,0x35)/triggerScale,M2C_FIELD(previous,u8*,0x35)/triggerScale)>1;
+switch(M2C_FIELD(state,u8*,0x8c2)){case 1:leftScale=16;rightScale=32;triggerScale=8;break;case 3:leftScale=4;rightScale=4;triggerScale=1;break;default:leftScale=1;rightScale=1;triggerScale=1;break;}
+changed|=IsButtonChangedW(M2C_FIELD(current,u16*,0x2a),M2C_FIELD(previous,u16*,0x2a));
+changed|=IsAnalogChangedW(M2C_FIELD(current,s16*,0x2c)/leftScale,M2C_FIELD(previous,s16*,0x2c)/leftScale,1);
+changed|=IsAnalogChangedW(M2C_FIELD(current,s16*,0x2e)/leftScale,M2C_FIELD(previous,s16*,0x2e)/leftScale,1);
+changed|=IsAnalogChangedW(M2C_FIELD(current,s16*,0x30)/rightScale,M2C_FIELD(previous,s16*,0x30)/rightScale,1);
+changed|=IsAnalogChangedW(M2C_FIELD(current,s16*,0x32)/rightScale,M2C_FIELD(previous,s16*,0x32)/rightScale,1);
+changed|=IsAnalogChangedW(M2C_FIELD(current,u8*,0x34)/triggerScale,M2C_FIELD(previous,u8*,0x34)/triggerScale,1);
+changed|=IsAnalogChangedW(M2C_FIELD(current,u8*,0x35)/triggerScale,M2C_FIELD(previous,u8*,0x35)/triggerScale,1);
 break;
 case 10:
-changed|=M2C_FIELD(current,u16*,0x2a)!=M2C_FIELD(previous,u16*,0x2a);
-changed|=WpadAbsDeltaFF50(M2C_FIELD(current,u8*,0x2c),M2C_FIELD(previous,u8*,0x2c))>1;
-changed|=WpadAbsDeltaFF50(M2C_FIELD(current,u8*,0x2d),M2C_FIELD(previous,u8*,0x2d))>1;
+changed|=IsButtonChangedW(M2C_FIELD(current,u16*,0x2a),M2C_FIELD(previous,u16*,0x2a));
+changed|=IsAnalogChangedW(M2C_FIELD(current,u8*,0x2c),M2C_FIELD(previous,u8*,0x2c),1);
+changed|=IsAnalogChangedW(M2C_FIELD(current,u8*,0x2d),M2C_FIELD(previous,u8*,0x2d),1);
 break;
 case 12:
-y=WpadAbsDeltaFF50(M2C_FIELD(current,u16*,0x2c),M2C_FIELD(previous,u16*,0x2c))>50;
-x=WpadAbsDeltaFF50(M2C_FIELD(current,u16*,0x2a),M2C_FIELD(previous,u16*,0x2a))>50;
-z=WpadAbsDeltaFF50(M2C_FIELD(current,u16*,0x2e),M2C_FIELD(previous,u16*,0x2e))>50;
-ax=WpadAbsDeltaFF50(M2C_FIELD(current,u16*,0x30),M2C_FIELD(previous,u16*,0x30))>50;
-changed=(u8)(changed|WpadFilterFF50(state,2,ax|((z|x)|y)));
+changed|=WpadFilterFF50(state,2,IsAnalogChangedW(M2C_FIELD(current,u16*,0x2a),M2C_FIELD(previous,u16*,0x2a),50)|IsAnalogChangedW(M2C_FIELD(current,u16*,0x2c),M2C_FIELD(previous,u16*,0x2c),50)
+ |IsAnalogChangedW(M2C_FIELD(current,u16*,0x2e),M2C_FIELD(previous,u16*,0x2e),50)|IsAnalogChangedW(M2C_FIELD(current,u16*,0x30),M2C_FIELD(previous,u16*,0x30),50));
 break;
 case 13:case 14:
-changed|=M2C_FIELD(current,u8*,0x46)!=M2C_FIELD(previous,u8*,0x46);
-changed|=WpadAbsDeltaFF50(M2C_FIELD(current,u16*,0x44),M2C_FIELD(previous,u16*,0x44))>32;
-for(i=0;i<5;i++){changed|=WpadAbsDeltaFF50(M2C_FIELD(current,u16*,0x2a),M2C_FIELD(current,u16*,0x36))>32;current=(u8*)current+2;}
+changed|=IsButtonChangedW(M2C_FIELD(current,u8*,0x46),M2C_FIELD(previous,u8*,0x46));
+changed|=IsAnalogChangedW(M2C_FIELD(current,u16*,0x44),M2C_FIELD(previous,u16*,0x44),32);
+for(i=0;i<5;i++){changed|=IsAnalogChangedW(M2C_FIELD(current,u16*,0x2a),M2C_FIELD(current,u16*,0x36),32);current=(u8*)current+2;}
 break;
 }
 }

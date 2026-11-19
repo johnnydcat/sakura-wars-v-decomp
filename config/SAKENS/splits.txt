@@ -659,10 +659,15 @@ auto/text_80213264.c:
 	.sdata2     start:0x80574A38 end:0x80574A64
 
 auto/text_80214310.c:
-	.text       start:0x80214310 end:0x80214964
+	.text       start:0x80214310 end:0x8021486C
 
-auto/text_80214964.c:
-	.text       start:0x80214964 end:0x8021532C
+RVL_SDK/NDEV/DebuggerDriver.c:
+	.text       start:0x8021486C end:0x80214BA0
+	.sdata      start:0x8056F588 end:0x8056F590
+	.sbss       start:0x80570048 end:0x80570060
+
+RVL_SDK/NDEV/exi2.c:
+	.text       start:0x80214BA0 end:0x8021532C
 
 auto/text_8021532C.c:
 	.text       start:0x8021532C end:0x80215470
@@ -1092,8 +1097,10 @@ RVL_SDK/vi/vi.c:
 	.sdata      start:0x8056F5F8 end:0x8056F618
 	.sbss       start:0x80570240 end:0x805702F0
 
-RVL_SDK/text_802BCB80.c:
-	.text       start:0x802BCB80 end:0x802BD494
+RVL_SDK/vi/i2c.c:
+	.text       start:0x802BCB80 end:0x802BD494 align:16
+	.sdata      start:0x8056F618 end:0x8056F620
+	.sbss       start:0x805702F0 end:0x805702F8
 
 RVL_SDK/vi/vi3in1.c:
 	.text       start:0x802BD4A0 end:0x802BEBD0 align:16
@@ -1103,13 +1110,17 @@ RVL_SDK/vi/vi3in1.c:
 	.sbss       start:0x805702F8 end:0x80570310
 
 RVL_SDK/text_802BEBD0.c:
-	.text       start:0x802BEBD0 end:0x802BFA30 align:16
-	.rodata     start:0x803D7AE0 end:0x803D7B20
+	.text       start:0x802BEBD0 end:0x802BF754 align:16
 	.bss        start:0x804A6778 end:0x804A6CA0
 	.sbss       start:0x80570314 end:0x80570318
 
+RVL_SDK/wenc/wenc.c:
+	.text       start:0x802BF754 end:0x802BFA30
+	.rodata     start:0x803D7AE0 end:0x803D7B20
+	.sdata2     start:0x805752C0 end:0x805752C8
+
 RVL_SDK/text_802BFA30.c:
-	.text       start:0x802BFA30 end:0x802C7420
+	.text       start:0x802BFA30 end:0x802C7420 align:16
 	.bss        start:0x804A6CA0 end:0x804AA400
 	.sbss       start:0x80570330 end:0x80570388
 
@@ -1569,6 +1580,7 @@ RVL_SDK/gx/GXAttr.c:
 
 RVL_SDK/text_80312ED0.c:
 	.text       start:0x80312ED0 end:0x80313764 align:16
+	.sbss       start:0x80570608 end:0x80570620
 
 RVL_SDK/gx/GXGeometry.c:
 	.text       start:0x80313770 end:0x80313D08 align:16
@@ -1715,8 +1727,11 @@ RVL_SDK/text_8033D650.c:
 RVL_SDK/mem/mem_heapCommon.c:
 	.text       start:0x80341690 end:0x80341AFC align:16
 
-RVL_SDK/text_80341B00.c:
-	.text       start:0x80341B00 end:0x803427A4 align:16
+RVL_SDK/mem/mem_expHeap.c:
+	.text       start:0x80341B00 end:0x80342390 align:16
+
+RVL_SDK/mem/mem_frameHeap.c:
+	.text       start:0x80342390 end:0x803427A4 align:16
 
 RVL_SDK/mem/mem_allocator.c:
 	.text       start:0x803427B0 end:0x8034280C align:16
@@ -1791,10 +1806,17 @@ RVL_SDK/text_8034D230.c:
 	.text       start:0x8034D230 end:0x8034E810 align:16
 
 RVL_SDK/os/OSFatal.c:
-	.text       start:0x8034E810 end:0x8034EB38
+	.text       start:0x8034E810 end:0x8034F440
+	.bss        start:0x804EE020 end:0x804EE300
+	.sdata      start:0x8056F940 end:0x8056F948
+	.sdata2     start:0x80575570 end:0x805755B0
 
-RVL_SDK/text_8034EB40.c:
-	.text       start:0x8034EB40 end:0x80350718 align:16
+RVL_SDK/os/OSFont.c:
+	.text       start:0x8034F440 end:0x80350718 align:16
+	.data       start:0x80428640 end:0x80429150
+	.sdata      start:0x8056F948 end:0x8056F950
+	.sbss       start:0x80570730 end:0x80570740
+	.sdata2     start:0x805755B0 end:0x805755B8
 
 RVL_SDK/os/OSInterrupt.c:
 	.text       start:0x80350720 end:0x80350EF0 align:16
@@ -1893,6 +1915,11 @@ RVL_SDK/os/OSNandbootInfo.c:
 
 RVL_SDK/text_80356870.c:
 	.text       start:0x80356870 end:0x8035731C align:16
+	.data       start:0x80435554 end:0x80435598
+	.bss        start:0x804EF100 end:0x804EF140
+	.sdata      start:0x8056F970 end:0x8056F978
+	.sbss       start:0x805707E8 end:0x80570800
+	.sdata2     start:0x805755B8 end:0x805755C8
 
 RVL_SDK/pad/Pad.c:
 	.text       start:0x80357320 end:0x8035737C align:16
