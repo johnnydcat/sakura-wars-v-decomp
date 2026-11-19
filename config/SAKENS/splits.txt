@@ -1914,6 +1914,11 @@ RVL_SDK/ipc/ipcProfile.c:
 
 RVL_SDK/text_8033D650.c:
 	.text       start:0x8033D650 end:0x8034168C align:16
+	.data       start:0x80426B28 end:0x80426B88
+	.bss        start:0x804E8200 end:0x804E9850
+	.sdata      start:0x8056F818 end:0x8056F898
+	.sbss       start:0x80570650 end:0x80570688
+	.sdata2     start:0x805754A8 end:0x80575518
 
 RVL_SDK/mem/mem_heapCommon.c:
 	.text       start:0x80341690 end:0x80341AFC align:16
@@ -1932,7 +1937,22 @@ RVL_SDK/mem/mem_list.c:
 	.text       start:0x80342810 end:0x80342930 align:16
 
 RVL_SDK/text_80342930.c:
-	.text       start:0x80342930 end:0x80346A54
+	.text       start:0x80342930 end:0x80345F00 align:16
+	.data       start:0x80426B88 end:0x80427720
+	.bss        start:0x804E9878 end:0x804EDC00
+	.sbss       start:0x80570690 end:0x805706A8
+
+RVL_SDK/mtx/mtx.c:
+	.text       start:0x80345F00 end:0x80346510 align:16
+	.sdata      start:0x8056F898 end:0x8056F8A0
+	.sdata2     start:0x80575520 end:0x80575538
+
+RVL_SDK/mtx/mtxvec.c:
+	.text       start:0x80346510 end:0x80346570
+
+RVL_SDK/mtx/mtx44.c:
+	.text       start:0x80346570 end:0x80346A54
+	.sdata2     start:0x80575538 end:0x80575550
 
 RVL_SDK/mtx/vec.c:
 	.text       start:0x80346A60 end:0x80346B5C align:16

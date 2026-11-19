@@ -1,19 +1,19 @@
-/* Functions from 0x80342930 to 0x80346A54, split off text_8033B550.c around the SDK's original files; the declarations are that file's. */
+/* Functions from 0x80342930 to 0x80345EF8, a part of text_80342930.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 typedef struct { char shutdown[52]; char suspend[52]; char sync[64]; } OSNetMessages;
 typedef struct ThreadLinks54340 { void *next, *prev; } ThreadLinks54340;
-static char s_message_804EDC40[0x100];
-static char s_rBuf_804EDD40[0x100];
-static char s_wBuf_804EDE40[0x100];
-u8 lbl_804E8200[0x15E0];
-u8 lbl_804E97E0[0x30];
-f64 lbl_804E9810[4];
-f64 lbl_804E9830[4];
+extern char s_message_804EDC40[0x100];
+extern char s_rBuf_804EDD40[0x100];
+extern char s_wBuf_804EDE40[0x100];
+extern u8 lbl_804E8200[0x15E0];
+extern u8 lbl_804E97E0[0x30];
+extern f64 lbl_804E9810[4];
+extern f64 lbl_804E9830[4];
 #pragma push
 #pragma pool_data on
-static M2C_UNK Control_804EF140[100] = {0};
-static u8 ConfBuf_804EF2E0[0x4000] __attribute__((aligned(32))) = {0};
-static u8 lbl_804F32E0[0x4000] __attribute__((aligned(32))) = {0};
+extern M2C_UNK Control_804EF140[100];
+extern u8 ConfBuf_804EF2E0[0x4000];
+
 #pragma pop
 typedef struct WpadWork803407D0 { u8 ch[4][0x578]; f32 mtx[12]; f64 a[4]; f64 b[4]; } WpadWork803407D0;
 #pragma push
@@ -132,21 +132,21 @@ extern void *lbl_80570868,*lbl_80570860,*lbl_80570864,*lbl_8057085C,*lbl_8057085
 extern s32 lbl_805708A8;
 extern u32 lbl_80435928[32], lbl_804359A8[6];
 typedef struct Font8034FEF0 { u8 pad[0x10]; u16 width, height; u32 sheetSize; u16 format, columns, rows, sheetWidth, sheetHeight, widthOffset; u32 imageOffset; } Font8034FEF0;
-u8 DefaultThread_804EE358[0x318];
-u8 lbl_804EE670[256];
-u8 lbl_804EE770[712];
+extern u8 DefaultThread_804EE358[0x318];
+extern u8 lbl_804EE670[256];
+extern u8 lbl_804EE770[712];
 extern __declspec(section ".sdata") char lbl_8056F940[];
 
 #pragma section data_type ".data2" ".bss2"
-__declspec(section ".data2") u8 lbl_804FA880[64] __attribute__((aligned(32)));
+extern u8 lbl_804FA880[64];
 extern u8 lbl_804E8040[];
 extern u32 lbl_80429150[];
 extern s16 __OSLastInterrupt;
 extern u64 __OSLastInterruptTime;
 extern u32 __OSLastInterruptSrr0;
-__declspec(section ".data2") s16 lbl_804FA8C0[4][180] __attribute__((aligned(16)));
-__declspec(section ".data2") u8 lbl_804FAE60[0x300] __attribute__((aligned(8)));
-__declspec(section ".data2") u8 lbl_804FB160[0x480] __attribute__((aligned(4)));
+extern s16 lbl_804FA8C0[4][180];
+extern u8 lbl_804FAE60[0x300];
+extern u8 lbl_804FB160[0x480];
 #pragma section data_type ".data" ".bss"
 extern u8 __OSEVStart[], __OSEVEnd[], __OSDBINTSTART[], __OSDBINTEND[], __OSDBJUMPSTART[], __OSDBJUMPEND[];
 extern u32 __OSEVSetNumber[];
@@ -171,7 +171,7 @@ extern void *BootInfo_805706F0;
 typedef struct PlayRecordWork { u32 record[32]; u8 alarm[0x30]; u8 file[0x150]; } PlayRecordWork;
 typedef struct PlayRecordData { u32 checksum; u32 data[23]; u64 time; u32 pad[6]; } PlayRecordData;
 typedef struct PlayRecordWork2 { PlayRecordData record; u8 alarm[0x30]; u8 file[0x150]; } PlayRecordWork2;
-PlayRecordWork lbl_804EEE20;
+extern PlayRecordWork lbl_804EEE20;
 typedef struct IOSHeapBlock { u32 tag, size; struct IOSHeapBlock *prev, *next; } IOSHeapBlock;
 typedef struct Vec2D690 { f32 x, y; } Vec2D690;
 static inline void RotatePairD690(Vec2D690 *out, const Vec2D690 *v, f32 c, f32 s) { f32 x=v->x, y=v->y; out->x=x*c+y*s; out->y=y*c-x*s; }
@@ -269,262 +269,22 @@ static inline ExpBlock *ExpInitFreeBlock(MemoryRange *range) {
 extern f32 lbl_8056F898[];
 extern const f32 lbl_80575520;
 extern const f32 lbl_80575524;
-asm void fn_80345F00(void) {
-    nofralloc
-    lfs f0, lbl_80575524(r0)
-    lfs f1, lbl_80575520(r0)
-    psq_st f0, 0x8(r3), 0, 0
-    ps_merge10 f2, f1, f0
-    ps_merge01 f1, f0, f1
-    psq_st f0, 0x18(r3), 0, 0
-    psq_st f0, 0x20(r3), 0, 0
-    psq_st f1, 0x10(r3), 0, 0
-    psq_st f2, 0x0(r3), 0, 0
-    psq_st f2, 0x28(r3), 0, 0
-    blr
-}
+void fn_80345F00(void);
 
-asm void fn_80345F70(const void* a, const void* b, void* ab) {
-    nofralloc
-    stwu r1, -0x40(r1)
-    psq_l f0, 0x0(r3), 0, 0
-    stfd f14, 0x8(r1)
-    psq_l f6, 0x0(r4), 0, 0
-    lis r6, lbl_8056F898@ha
-    psq_l f7, 0x8(r4), 0, 0
-    stfd f15, 0x10(r1)
-    addi r6, r6, lbl_8056F898@l
-    stfd f31, 0x28(r1)
-    psq_l f8, 0x10(r4), 0, 0
-    ps_muls0 f12, f6, f0
-    psq_l f2, 0x10(r3), 0, 0
-    ps_muls0 f13, f7, f0
-    psq_l f31, 0x0(r6), 0, 0
-    ps_muls0 f14, f6, f2
-    psq_l f9, 0x18(r4), 0, 0
-    ps_muls0 f15, f7, f2
-    psq_l f1, 0x8(r3), 0, 0
-    ps_madds1 f12, f8, f0, f12
-    psq_l f3, 0x18(r3), 0, 0
-    ps_madds1 f14, f8, f2, f14
-    psq_l f10, 0x20(r4), 0, 0
-    ps_madds1 f13, f9, f0, f13
-    psq_l f11, 0x28(r4), 0, 0
-    ps_madds1 f15, f9, f2, f15
-    psq_l f4, 0x20(r3), 0, 0
-    psq_l f5, 0x28(r3), 0, 0
-    ps_madds0 f12, f10, f1, f12
-    ps_madds0 f13, f11, f1, f13
-    ps_madds0 f14, f10, f3, f14
-    ps_madds0 f15, f11, f3, f15
-    psq_st f12, 0x0(r5), 0, 0
-    ps_muls0 f2, f6, f4
-    ps_madds1 f13, f31, f1, f13
-    ps_muls0 f0, f7, f4
-    psq_st f14, 0x10(r5), 0, 0
-    ps_madds1 f15, f31, f3, f15
-    psq_st f13, 0x8(r5), 0, 0
-    ps_madds1 f2, f8, f4, f2
-    ps_madds1 f0, f9, f4, f0
-    ps_madds0 f2, f10, f5, f2
-    lfd f14, 0x8(r1)
-    psq_st f15, 0x18(r5), 0, 0
-    ps_madds0 f0, f11, f5, f0
-    psq_st f2, 0x20(r5), 0, 0
-    ps_madds1 f0, f31, f5, f0
-    lfd f15, 0x10(r1)
-    psq_st f0, 0x28(r5), 0, 0
-    lfd f31, 0x28(r1)
-    addi r1, r1, 0x40
-    blr
-}
+void fn_80345F70(const void* a, const void* b, void* ab);
 
 extern const f32 lbl_80575524;
-asm void fn_80346040(void) {
-    nofralloc
-    psq_l f1, 0x0(r3), 0, 0
-    psq_l f2, 0x10(r3), 0, 0
-    lfs f0, lbl_80575524(r0)
-    ps_merge00 f4, f1, f2
-    psq_l f3, 0x8(r3), 1, 0
-    ps_merge11 f5, f1, f2
-    psq_l f2, 0x18(r3), 1, 0
-    psq_l f1, 0x20(r3), 0, 0
-    ps_merge00 f2, f3, f2
-    psq_st f4, 0x0(r4), 0, 0
-    ps_merge00 f4, f1, f0
-    lfs f3, 0x28(r3)
-    psq_st f5, 0x10(r4), 0, 0
-    ps_merge10 f5, f1, f0
-    stfs f0, 0x2c(r4)
-    psq_st f2, 0x20(r4), 0, 0
-    psq_st f4, 0x8(r4), 0, 0
-    psq_st f5, 0x18(r4), 0, 0
-    stfs f3, 0x28(r4)
-    blr
-}
+void fn_80346040(void);
 
-asm s32 fn_80346090(void *arg0) {
-    nofralloc
-    psq_l f0, 0x0(r3), 1, 0
-    psq_l f1, 0x4(r3), 0, 0
-    psq_l f2, 0x10(r3), 1, 0
-    ps_merge10 f6, f1, f0
-    psq_l f3, 0x14(r3), 0, 0
-    psq_l f4, 0x20(r3), 1, 0
-    ps_merge10 f7, f3, f2
-    psq_l f5, 0x24(r3), 0, 0
-    ps_mul f11, f3, f6
-    ps_merge10 f8, f5, f4
-    ps_mul f13, f5, f7
-    ps_msub f11, f1, f7, f11
-    ps_mul f12, f1, f8
-    ps_msub f13, f3, f8, f13
-    ps_mul f10, f3, f4
-    ps_msub f12, f5, f6, f12
-    ps_mul f7, f0, f13
-    ps_mul f9, f0, f5
-    ps_mul f8, f1, f2
-    ps_madd f7, f2, f12, f7
-    ps_sub f6, f6, f6
-    ps_msub f10, f2, f5, f10
-    ps_madd f7, f4, f11, f7
-    ps_msub f9, f1, f4, f9
-    ps_msub f8, f0, f3, f8
-    ps_cmpo0 cr0, f7, f6
-    bne L_80346104
-    li r3, 0x0
-    blr
-L_80346104:
-    fres f0, f7
-    ps_add f6, f0, f0
-    ps_mul f5, f7, f0
-    ps_nmsub f0, f0, f5, f6
-    lfs f1, 0xc(r3)
-    ps_muls0 f13, f13, f0
-    lfs f2, 0x1c(r3)
-    ps_muls0 f12, f12, f0
-    lfs f3, 0x2c(r3)
-    ps_muls0 f11, f11, f0
-    ps_merge00 f5, f13, f12
-    ps_merge11 f4, f13, f12
-    ps_mul f6, f13, f1
-    psq_st f5, 0x0(r4), 0, 0
-    psq_st f4, 0x10(r4), 0, 0
-    ps_muls0 f10, f10, f0
-    ps_muls0 f9, f9, f0
-    ps_madd f6, f12, f2, f6
-    psq_st f10, 0x20(r4), 1, 0
-    ps_muls0 f8, f8, f0
-    ps_nmadd f6, f11, f3, f6
-    psq_st f9, 0x24(r4), 1, 0
-    ps_mul f7, f10, f1
-    ps_merge00 f5, f11, f6
-    psq_st f8, 0x28(r4), 1, 0
-    ps_madd f7, f9, f2, f7
-    ps_merge11 f4, f11, f6
-    psq_st f5, 0x8(r4), 0, 0
-    ps_nmadd f7, f8, f3, f7
-    psq_st f4, 0x18(r4), 0, 0
-    psq_st f7, 0x2c(r4), 1, 0
-    li r3, 0x1
-    blr
-}
+s32 fn_80346090(void *arg0);
 
 extern const f32 lbl_80575538;
 extern const f32 lbl_80575540;
-asm M2C_UNK fn_80346210(s32 arg0, s8 arg1, f32 arg2, f32 arg3) {
-    nofralloc
-    frsp f5, f1
-    ori r0, r4, 0x20
-    frsp f4, f2
-    cmplwi r0, 0x78
-    lfs f0, lbl_80575524(r0)
-    ps_neg f2, f5
-    lfs f1, lbl_80575520(r0)
-    beq L_80346244
-    cmplwi r0, 0x79
-    beq L_8034626C
-    cmplwi r0, 0x7a
-    beq L_80346298
-    blr
-L_80346244:
-    ps_merge00 f3, f5, f4
-    psq_st f1, 0x0(r3), 1, 0
-    ps_merge00 f1, f4, f2
-    psq_st f0, 0x4(r3), 0, 0
-    psq_st f0, 0xc(r3), 0, 0
-    psq_st f0, 0x1c(r3), 0, 0
-    psq_st f0, 0x2c(r3), 1, 0
-    psq_st f3, 0x24(r3), 0, 0
-    psq_st f1, 0x14(r3), 0, 0
-    blr
-L_8034626C:
-    ps_merge00 f3, f4, f0
-    psq_st f0, 0x18(r3), 0, 0
-    ps_merge00 f1, f0, f1
-    ps_merge00 f2, f2, f0
-    psq_st f3, 0x0(r3), 0, 0
-    ps_merge00 f0, f5, f0
-    psq_st f3, 0x28(r3), 0, 0
-    psq_st f1, 0x10(r3), 0, 0
-    psq_st f0, 0x8(r3), 0, 0
-    psq_st f2, 0x20(r3), 0, 0
-    blr
-L_80346298:
-    ps_merge00 f3, f5, f4
-    psq_st f0, 0x8(r3), 0, 0
-    ps_merge00 f2, f4, f2
-    ps_merge00 f1, f1, f0
-    psq_st f0, 0x18(r3), 0, 0
-    psq_st f0, 0x20(r3), 0, 0
-    psq_st f3, 0x10(r3), 0, 0
-    psq_st f2, 0x0(r3), 0, 0
-    psq_st f1, 0x28(r3), 0, 0
-    blr
-}
+M2C_UNK fn_80346210(s32 arg0, s8 arg1, f32 arg2, f32 arg3);
 
-asm void fn_80346510(void * arg0, void * arg1, void * arg2) {
-    nofralloc
-    psq_l f0, 0x0(r4), 0, 0
-    psq_l f2, 0x0(r3), 0, 0
-    psq_l f1, 0x8(r4), 1, 0
-    ps_mul f4, f2, f0
-    psq_l f3, 0x8(r3), 0, 0
-    ps_madd f5, f3, f1, f4
-    psq_l f8, 0x10(r3), 0, 0
-    ps_sum0 f6, f5, f6, f5
-    psq_l f9, 0x18(r3), 0, 0
-    ps_mul f10, f8, f0
-    psq_st f6, 0x0(r5), 1, 0
-    ps_madd f11, f9, f1, f10
-    psq_l f2, 0x20(r3), 0, 0
-    ps_sum0 f12, f11, f12, f11
-    psq_l f3, 0x28(r3), 0, 0
-    ps_mul f4, f2, f0
-    psq_st f12, 0x4(r5), 1, 0
-    ps_madd f5, f3, f1, f4
-    ps_sum0 f6, f5, f6, f5
-    psq_st f6, 0x8(r5), 1, 0
-    blr
-}
+void fn_80346510(void * arg0, void * arg1, void * arg2);
 
-asm void fn_80346A20(void) {
-    nofralloc
-    lfs f0, lbl_80575540(r0)
-    lfs f4, lbl_80575538(r0)
-    stfs f1, 0x0(r3)
-    psq_st f0, 0x4(r3), 0, 0
-    psq_st f0, 0xc(r3), 0, 0
-    stfs f2, 0x14(r3)
-    psq_st f0, 0x18(r3), 0, 0
-    psq_st f0, 0x20(r3), 0, 0
-    stfs f3, 0x28(r3)
-    psq_st f0, 0x2c(r3), 0, 0
-    psq_st f0, 0x34(r3), 0, 0
-    stfs f4, 0x3c(r3)
-    blr
-}
+void fn_80346A20(void);
 
 extern f32 lbl_80575550;
 extern f32 lbl_80575554;
@@ -590,14 +350,12 @@ typedef struct OSPanicMessages {
  char frame[1];
 } OSPanicMessages;
 extern char lbl_804282F0[];
-u8 lbl_804F7600[4608];
-u8 lbl_804F8800[4608];
-u8 lbl_804F9A00[3456];
+extern u8 lbl_804F7600[4608];
+extern u8 lbl_804F8800[4608];
+extern u8 lbl_804F9A00[3456];
 typedef struct AXBufferStorage { s32 a[1152]; s32 b[1152]; s32 c[864]; } AXBufferStorage;
-extern u8 lbl_804E9878[], lbl_804EC278[];
-extern u8 *lbl_80570690;
-extern s32 lbl_80570694;
-extern u32 lbl_80570698, lbl_8057069C;
+u8 lbl_804E9878[0x2A00];
+u8 lbl_804EC278[0x1988];
 volatile u32 __IPCRegs[8] : 0xCD000000;
 volatile u32 __SIRegs[64] : 0xCD006400;
 extern u8 Scb_804EE300[84];
@@ -789,15 +547,15 @@ typedef struct SiPacket {
     void *callback;
     u8 pad18[8];
 } SiPacket;
-SiPacket Packet_804F72E0[4];
-static s64 lbl_804F7360[4];
-static s64 TypeTime_804F7380[4];
-static u8 Alarm_804F73A0[4][0x30];
-u32 lbl_804F7460[4][2];
-s32 lbl_804F7480[4];
-u8 lbl_804F7490[0x20];
-u32 CmdFixDevice_804F74B0[4];
-void *TypeCallback_804F74C0[4][4];
+extern SiPacket Packet_804F72E0[4];
+
+extern s64 TypeTime_804F7380[4];
+extern u8 Alarm_804F73A0[4][0x30];
+extern u32 lbl_804F7460[4][2];
+extern s32 lbl_804F7480[4];
+extern u8 lbl_804F7490[0x20];
+extern u32 CmdFixDevice_804F74B0[4];
+extern void *TypeCallback_804F74C0[4][4];
 #pragma cplusplus on
 extern "C" void OSRegisterVersion(const char *id);
 extern "C" s32 __OSSetInterruptHandler(s32, s32);
@@ -831,7 +589,12 @@ typedef struct Entry44 {
     s16 unk40;
     s16 pad42;
 } Entry44;
-extern Entry44 *lbl_805706A0;
+/* mix.c .sbss (0x80570690): reverse definition order */
+Entry44 *lbl_805706A0;
+u32 lbl_8057069C;
+u32 lbl_80570698;
+s32 lbl_80570694;
+u8 *lbl_80570690;
 typedef struct OSShutdownFunctionInfo {
     s32 (*func)(s32, u32);
     u32 priority;
@@ -3053,209 +2816,28 @@ void fn_80345EA0(s32 arg0) {
     e->unk24 = 0;
 }
 
-asm f32 fn_80345F30(void) {
-    nofralloc
-    psq_l f0, 0x0(r3), 0, 0
-    psq_st f0, 0x0(r4), 0, 0
-    psq_l f1, 0x8(r3), 0, 0
-    psq_st f1, 0x8(r4), 0, 0
-    psq_l f2, 0x10(r3), 0, 0
-    psq_st f2, 0x10(r4), 0, 0
-    psq_l f3, 0x18(r3), 0, 0
-    psq_st f3, 0x18(r4), 0, 0
-    psq_l f4, 0x20(r3), 0, 0
-    psq_st f4, 0x20(r4), 0, 0
-    psq_l f5, 0x28(r3), 0, 0
-    psq_st f5, 0x28(r4), 0, 0
-    blr
-}
+f32 fn_80345F30(void);
 
-void fn_80346190(s32 arg0, s8 arg1, f32 farg0) {
-    f64 fn_80224028(f32);
-    f64 fn_80224434();
-    M2C_UNK fn_80346210(s32, s8, f32, f32);
-    f32 temp_f31;
-
-    temp_f31 = (f32) fn_80224434();
-    fn_80346210(arg0, arg1, temp_f31, (f32) fn_80224028(farg0));
-}
+void fn_80346190(s32 arg0, s8 arg1, f32 farg0);
 
 extern const f32 lbl_80575520;
-asm void fn_803462C0(f32 (*m)[4], f32 x, f32 y, f32 z) {
-    nofralloc
-    lfs f0, lbl_80575524(r0)
-    lfs f4, lbl_80575520(r0)
-    stfs f1, 0xc(r3)
-    stfs f2, 0x1c(r3)
-    psq_st f0, 0x4(r3), 0, 0
-    psq_st f0, 0x20(r3), 0, 0
-    stfs f0, 0x10(r3)
-    stfs f4, 0x14(r3)
-    stfs f0, 0x18(r3)
-    stfs f4, 0x28(r3)
-    stfs f3, 0x2c(r3)
-    stfs f4, 0x0(r3)
-    blr
-}
+void fn_803462C0(f32 (*m)[4], f32 x, f32 y, f32 z);
 
-asm void fn_80346300(void *src, void *dst, f32 x, f32 y, f32 z) {
-    nofralloc
-    psq_l f4, 0x0(r3), 0, 0
-    frsp f1, f1
-    psq_l f5, 0x8(r3), 0, 0
-    frsp f2, f2
-    psq_l f7, 0x18(r3), 0, 0
-    frsp f3, f3
-    psq_l f8, 0x28(r3), 0, 0
-    psq_st f4, 0x0(r4), 0, 0
-    ps_sum1 f5, f1, f5, f5
-    psq_l f6, 0x10(r3), 0, 0
-    psq_st f5, 0x8(r4), 0, 0
-    ps_sum1 f7, f2, f7, f7
-    psq_l f9, 0x20(r3), 0, 0
-    psq_st f6, 0x10(r4), 0, 0
-    ps_sum1 f8, f3, f8, f8
-    psq_st f7, 0x18(r4), 0, 0
-    psq_st f9, 0x20(r4), 0, 0
-    psq_st f8, 0x28(r4), 0, 0
-    blr
-}
+void fn_80346300(void *src, void *dst, f32 x, f32 y, f32 z);
 
-asm void fn_80346350(f32 (*m)[4], f32 x, f32 y, f32 z) {
-    nofralloc
-    lfs f0, lbl_80575524(r0)
-    stfs f1, 0x0(r3)
-    psq_st f0, 0x4(r3), 0, 0
-    psq_st f0, 0xc(r3), 0, 0
-    stfs f2, 0x14(r3)
-    psq_st f0, 0x18(r3), 0, 0
-    psq_st f0, 0x20(r3), 0, 0
-    stfs f3, 0x28(r3)
-    stfs f0, 0x2c(r3)
-    blr
-}
+void fn_80346350(f32 (*m)[4], f32 x, f32 y, f32 z);
 
-void fn_80346380(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5) {
-    f64 fn_80224500(f64);
-    f32 angle;
-    f32 cot;
-
-    angle = 0.5f * farg0;
-    angle = 0.017453292f * angle;
-    cot = 1.0f / (f32) fn_80224500(angle);
-    M2C_FIELD(arg0, f32 *, 0) = (cot / farg1) * farg2;
-    M2C_FIELD(arg0, f32 *, 4) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 8) = -farg4;
-    M2C_FIELD(arg0, f32 *, 0xC) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x10) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x14) = cot * farg3;
-    M2C_FIELD(arg0, f32 *, 0x18) = -farg5;
-    M2C_FIELD(arg0, f32 *, 0x1C) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x20) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x24) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x28) = -1.0f;
-    M2C_FIELD(arg0, f32 *, 0x2C) = 0.0f;
-}
+void fn_80346380(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5);
 
 #pragma fp_contract off
-void fn_80346480(f32 (*m)[4], f32 t, f32 b, f32 l, f32 r, f32 scaleS, f32 scaleT, f32 transS, f32 transT) {
-    f32 tmp;
+void fn_80346480(f32 (*m)[4], f32 t, f32 b, f32 l, f32 r, f32 scaleS, f32 scaleT, f32 transS, f32 transT);
 
-    tmp = 1.0f / (r - l);
-    m[0][0] = 2.0f * tmp * scaleS;
-    m[0][1] = 0.0f;
-    m[0][2] = 0.0f;
-    m[0][3] = (-(r + l) * tmp) * scaleS + transS;
+void fn_80346570(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3);
 
-    tmp = 1.0f / (t - b);
-    m[1][0] = 0.0f;
-    m[1][1] = 2.0f * tmp * scaleT;
-    m[1][2] = 0.0f;
-    m[1][3] = (-(t + b) * tmp) * scaleT + transT;
-
-    m[2][0] = 0.0f;
-    m[2][1] = 0.0f;
-    m[2][2] = 0.0f;
-    m[2][3] = 1.0f;
-}
-
-void fn_80346570(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
-    f64 fn_80224500(f64);
-    f32 angle;
-    f32 cot;
-    f32 tmp;
-
-    angle = 0.5f * farg0;
-    angle = 0.017453292f * angle;
-    cot = 1.0f / (f32) fn_80224500(angle);
-    M2C_FIELD(arg0, f32 *, 0) = cot / farg1;
-    M2C_FIELD(arg0, f32 *, 4) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 8) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0xC) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x10) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x14) = cot;
-    M2C_FIELD(arg0, f32 *, 0x18) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x1C) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x20) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x24) = 0.0f;
-    tmp = 1.0f / (farg3 - farg2);
-    M2C_FIELD(arg0, f32 *, 0x28) = -farg2 * tmp;
-    M2C_FIELD(arg0, f32 *, 0x2C) = -(farg3 * farg2) * tmp;
-    M2C_FIELD(arg0, f32 *, 0x30) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x34) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x38) = -1.0f;
-    M2C_FIELD(arg0, f32 *, 0x3C) = 0.0f;
-}
-
-void fn_80346660(f32 (*m)[4], f32 t, f32 b, f32 l, f32 r, f32 n, f32 f) {
-    f32 tmp;
-
-    tmp = 1.0f / (r - l);
-    m[0][0] = 2.0f * tmp;
-    m[0][1] = 0.0f;
-    m[0][2] = 0.0f;
-    m[0][3] = -(r + l) * tmp;
-
-    tmp = 1.0f / (t - b);
-    m[1][0] = 0.0f;
-    m[1][1] = 2.0f * tmp;
-    m[1][2] = 0.0f;
-    m[1][3] = -(t + b) * tmp;
-
-    m[2][0] = 0.0f;
-    m[2][1] = 0.0f;
-
-    tmp = 1.0f / (f - n);
-    m[2][2] = -1.0f * tmp;
-    m[2][3] = -f * tmp;
-
-    m[3][0] = 0.0f;
-    m[3][1] = 0.0f;
-    m[3][2] = 0.0f;
-    m[3][3] = 1.0f;
-}
+void fn_80346660(f32 (*m)[4], f32 t, f32 b, f32 l, f32 r, f32 n, f32 f);
 
 #pragma scheduling off
-asm void fn_80346700(const f32 (*src)[4], f32 (*dst)[4]) {
-    nofralloc
-    psq_l f1, 0x0(r3), 0, 0
-    psq_st f1, 0x0(r4), 0, 0
-    psq_l f1, 0x8(r3), 0, 0
-    psq_st f1, 0x8(r4), 0, 0
-    psq_l f1, 0x10(r3), 0, 0
-    psq_st f1, 0x10(r4), 0, 0
-    psq_l f1, 0x18(r3), 0, 0
-    psq_st f1, 0x18(r4), 0, 0
-    psq_l f1, 0x20(r3), 0, 0
-    psq_st f1, 0x20(r4), 0, 0
-    psq_l f1, 0x28(r3), 0, 0
-    psq_st f1, 0x28(r4), 0, 0
-    psq_l f1, 0x30(r3), 0, 0
-    psq_st f1, 0x30(r4), 0, 0
-    psq_l f1, 0x38(r3), 0, 0
-    psq_st f1, 0x38(r4), 0, 0
-    blr
-}
+void fn_80346700(const f32 (*src)[4], f32 (*dst)[4]);
 #pragma scheduling reset
 
 #pragma fp_contract off
@@ -3274,195 +2856,7 @@ void fn_80346700(const f32 (*)[4], f32 (*)[4]);
 #pragma peephole on
 #pragma dont_inline on
 #pragma fp_contract off
-asm s32 fn_80346750(const f32 src[4][4], f32 dst[4][4]) {
-    nofralloc
-    stwu r1, -0x50(r1)
-    mflr r0
-    stw r0, 0x54(r1)
-    stw r31, 0x4c(r1)
-    mr r31, r4
-    addi r4, r1, 0x8
-    bl fn_80346700
-    lfs f0, lbl_80575540(r0)
-    mr r7, r31
-    lfs f1, lbl_80575538(r0)
-    addi r6, r1, 0x8
-    stfs f1, 0x0(r31)
-    li r11, 0x0
-    li r4, 0x0
-    li r5, 0x0
-    psq_st f0, 0x4(r31), 0, 0
-    li r0, 0x4
-    psq_st f0, 0xc(r31), 0, 0
-    stfs f1, 0x14(r31)
-    psq_st f0, 0x18(r31), 0, 0
-    psq_st f0, 0x20(r31), 0, 0
-    stfs f1, 0x28(r31)
-    psq_st f0, 0x2c(r31), 0, 0
-    psq_st f0, 0x34(r31), 0, 0
-    stfs f1, 0x3c(r31)
-L_803467B4:
-    addi r9, r1, 0x8
-    subfic r3, r11, 0x4
-    add r9, r9, r5
-    mr r12, r11
-    mr r10, r11
-    lfs f3, lbl_80575540(r0)
-    add r8, r9, r4
-    mtctr r3
-    cmpwi r11, 0x4
-    bge L_80346808
-    nop
-L_803467E0:
-    lfs f2, 0x0(r8)
-    fabs f2, f2
-    frsp f2, f2
-    fcmpo cr0, f2, f3
-    ble L_803467FC
-    fmr f3, f2
-    mr r12, r10
-L_803467FC:
-    addi r8, r8, 0x10
-    addi r10, r10, 0x1
-    bdnz L_803467E0
-L_80346808:
-    fcmpu cr0, f0, f3
-    bne L_80346818
-    li r3, 0x0
-    b L_80346A00
-L_80346818:
-    cmpw r12, r11
-    beq L_803468A8
-    slwi r8, r12, 4
-    lfs f3, 0x0(r6)
-    addi r3, r1, 0x8
-    lfsux f2, r3, r8
-    stfs f2, 0x0(r6)
-    stfs f3, 0x0(r3)
-    lfs f3, 0x0(r7)
-    lfsux f2, r8, r31
-    stfs f2, 0x0(r7)
-    stfs f3, 0x0(r8)
-    lfs f3, 0x4(r6)
-    lfs f2, 0x4(r3)
-    stfs f2, 0x4(r6)
-    stfs f3, 0x4(r3)
-    lfs f3, 0x4(r7)
-    lfs f2, 0x4(r8)
-    stfs f2, 0x4(r7)
-    stfs f3, 0x4(r8)
-    lfs f3, 0x8(r6)
-    lfs f2, 0x8(r3)
-    stfs f2, 0x8(r6)
-    stfs f3, 0x8(r3)
-    lfs f3, 0x8(r7)
-    lfs f2, 0x8(r8)
-    stfs f2, 0x8(r7)
-    stfs f3, 0x8(r8)
-    lfs f3, 0xc(r6)
-    lfs f2, 0xc(r3)
-    stfs f2, 0xc(r6)
-    stfs f3, 0xc(r3)
-    lfs f3, 0xc(r7)
-    lfs f2, 0xc(r8)
-    stfs f2, 0xc(r7)
-    stfs f3, 0xc(r8)
-L_803468A8:
-    lfsx f3, r6, r5
-    mr r8, r31
-    lfs f2, 0x0(r6)
-    addi r3, r1, 0x8
-    fdivs f3, f1, f3
-    li r10, 0x0
-    fmuls f2, f2, f3
-    stfs f2, 0x0(r6)
-    lfs f2, 0x0(r7)
-    fmuls f2, f2, f3
-    stfs f2, 0x0(r7)
-    lfs f2, 0x4(r6)
-    fmuls f2, f2, f3
-    stfs f2, 0x4(r6)
-    lfs f2, 0x4(r7)
-    fmuls f2, f2, f3
-    stfs f2, 0x4(r7)
-    lfs f2, 0x8(r6)
-    fmuls f2, f2, f3
-    stfs f2, 0x8(r6)
-    lfs f2, 0x8(r7)
-    fmuls f2, f2, f3
-    stfs f2, 0x8(r7)
-    lfs f2, 0xc(r6)
-    fmuls f2, f2, f3
-    stfs f2, 0xc(r6)
-    lfs f2, 0xc(r7)
-    fmuls f2, f2, f3
-    stfs f2, 0xc(r7)
-    mtctr r0
-L_80346920:
-    cmpw r10, r11
-    beq L_803469CC
-    lfs f2, 0x0(r9)
-    lfs f4, 0x0(r6)
-    lfs f3, 0x0(r3)
-    fmuls f4, f2, f4
-    fsubs f3, f3, f4
-    stfs f3, 0x0(r3)
-    lfs f4, 0x0(r7)
-    lfs f3, 0x0(r8)
-    fmuls f4, f2, f4
-    fsubs f3, f3, f4
-    stfs f3, 0x0(r8)
-    lfs f4, 0x4(r6)
-    lfs f3, 0x4(r3)
-    fmuls f4, f2, f4
-    fsubs f3, f3, f4
-    stfs f3, 0x4(r3)
-    lfs f4, 0x4(r7)
-    lfs f3, 0x4(r8)
-    fmuls f4, f2, f4
-    fsubs f3, f3, f4
-    stfs f3, 0x4(r8)
-    lfs f4, 0x8(r6)
-    lfs f3, 0x8(r3)
-    fmuls f4, f2, f4
-    fsubs f3, f3, f4
-    stfs f3, 0x8(r3)
-    lfs f4, 0x8(r7)
-    lfs f3, 0x8(r8)
-    fmuls f4, f2, f4
-    fsubs f3, f3, f4
-    stfs f3, 0x8(r8)
-    lfs f4, 0xc(r6)
-    lfs f3, 0xc(r3)
-    fmuls f4, f2, f4
-    fsubs f3, f3, f4
-    stfs f3, 0xc(r3)
-    lfs f4, 0xc(r7)
-    lfs f3, 0xc(r8)
-    fmuls f2, f2, f4
-    fsubs f2, f3, f2
-    stfs f2, 0xc(r8)
-L_803469CC:
-    addi r9, r9, 0x10
-    addi r3, r3, 0x10
-    addi r8, r8, 0x10
-    addi r10, r10, 0x1
-    bdnz L_80346920
-    addi r11, r11, 0x1
-    addi r6, r6, 0x10
-    cmpwi r11, 0x4
-    addi r7, r7, 0x10
-    addi r4, r4, 0x10
-    addi r5, r5, 0x4
-    blt L_803467B4
-    li r3, 0x1
-L_80346A00:
-    lwz r0, 0x54(r1)
-    lwz r31, 0x4c(r1)
-    mtlr r0
-    addi r1, r1, 0x50
-    blr
-}
+s32 fn_80346750(const f32 src[4][4], f32 dst[4][4]);
 #pragma dont_inline reset
 #pragma dont_inline reset
 #pragma dont_inline reset
@@ -3851,49 +3245,7 @@ void OSVReport(void);
 #pragma scheduling 750
 void OSPanic(const char *file, s32 line, const char *fmt, ...);
 #pragma pop
-void (*OSSetErrorHandler(u16 error, void (*handler)(u16,void*,...)))(u16,void*,...) {
-s32 OSDisableInterrupts(void);
-M2C_UNK OSRestoreInterrupts(s32);
-u32 PPCMfmsr(void);
-void PPCMtmsr(u32);
-u32 PPCMffpscr(void);
-void PPCMtfpscr(u32);
-extern void (*__OSErrorTable[])(s16,void*,...);
-extern u32 __OSFpscrEnableBits;
-void (*old)(u16,void*,...);
-s32 enabled,i;
-u32 msr,fpscr;
-void *thread;
-u32 *p1,*p2;
-enabled=OSDisableInterrupts();
-old=(void (*)(u16,void*,...))__OSErrorTable[error];
-__OSErrorTable[error]=(void (*)(s16,void*,...))handler;
-if(error==16) {
-msr=PPCMfmsr(); PPCMtmsr(msr|0x2000); fpscr=PPCMffpscr();
-if(handler!=NULL) {
-for(thread=*(void**)0x800000DC;thread!=NULL;thread=M2C_FIELD(thread,void**,0x2FC)) {
-M2C_FIELD(thread,u32*,0x19C)|=0x900;
-if(!(M2C_FIELD(thread,u16*,0x1A2)&1)) {
-M2C_FIELD(thread,u16*,0x1A2)|=1;
-p1=(u32*)((u8*)thread+0x90);p2=(u32*)((u8*)thread+0x1C8);
-for(i=0;i<64;i+=2) {p1[i+1]=0xFFFFFFFF;p1[i]=0xFFFFFFFF;p2[i+1]=0xFFFFFFFF;p2[i]=0xFFFFFFFF;}
-M2C_FIELD(thread,u32*,0x194)=4;
-}
-M2C_FIELD(thread,u32*,0x194)=(M2C_FIELD(thread,u32*,0x194)|(__OSFpscrEnableBits&0xF8))&0x6005F8FF;
-}
-msr|=0x900;fpscr|=__OSFpscrEnableBits&0xF8;
-} else {
-for(thread=*(void**)0x800000DC;thread!=NULL;thread=M2C_FIELD(thread,void**,0x2FC)) {
-M2C_FIELD(thread,u32*,0x19C)&=~0x900;
-M2C_FIELD(thread,u32*,0x194)&=~0xF8;
-M2C_FIELD(thread,u32*,0x194)&=0x6005F8FF;
-}
-fpscr&=~0xF8;msr&=~0x900;
-}
-PPCMtfpscr(fpscr&0x6005F8FF);PPCMtmsr(msr);
-}
-OSRestoreInterrupts(enabled);return old;
-}
+void (*OSSetErrorHandler(u16 error, void (*handler)(u16,void*,...)))(u16,void*,...);
 
 void __OSUnhandledException(s16 type, void *context, u32 cause, u32 addr);
 
@@ -4653,7 +4005,7 @@ void __SCFlushSyncCallback(void);
 #pragma global_optimizer off
 #pragma always_inline on
 static inline u32 SCBusyResult587B0(u32 status) { if (status == 1) return status; return 2; }
-static u8 *const ControlPtr_587B0 = (u8 *)Control_804EF140;
+#define ControlPtr_587B0 ((u8 *)Control_804EF140)
 static inline void FinishConfSave587B0(void) {
     extern u8 BgJobStatus_80570808,lbl_8057081D;
     M2C_UNK OSWakeupThread(M2C_UNK *);
@@ -4865,13 +4217,9 @@ M2C_UNK SIGetType(s32 chan);
 
 #pragma pop
 typedef struct SiXY_80435848 { u16 line; u8 count; u8 pad; } SiXY_80435848;
-static SiXY_80435848 XYNTSC_80435848[12] = {
-    {0x00F6, 0x02}, {0x000E, 0x13}, {0x001E, 0x09}, {0x002C, 0x06}, {0x0034, 0x05}, {0x0041, 0x04}, {0x0057, 0x03}, {0x0057, 0x03}, {0x0057, 0x03}, {0x0083, 0x02}, {0x0083, 0x02}, {0x0083, 0x02}
-};
-static SiXY_80435848 XYPAL_80435878[12] = {
-    {0x0128, 0x02}, {0x000F, 0x15}, {0x001D, 0x0B}, {0x002D, 0x07}, {0x0034, 0x06}, {0x003F, 0x05}, {0x004E, 0x04}, {0x0068, 0x03}, {0x0068, 0x03}, {0x0068, 0x03}, {0x0068, 0x03}, {0x009C, 0x02}
-};
-static char SiSamplingRateMsg_804358A8[56] = "SISetSamplingRate: unknown TV format. Use default.";
+extern SiXY_80435848 XYNTSC_80435848[12];
+extern SiXY_80435848 XYPAL_80435878[12];
+extern char SiSamplingRateMsg_804358A8[56];
 M2C_UNK SISetSamplingRate(s32 msec);
 
 #pragma opt_strength_reduction on
@@ -5124,6 +4472,6 @@ void * fn_8035DB40(void);
 #pragma opt_common_subs reset
 extern char lbl_80435558[17];
 extern u8 lbl_804E8080[128];
-u8 lbl_804F7600[4608];
-u8 lbl_804F8800[4608];
-u8 lbl_804F9A00[3456];
+extern u8 lbl_804F7600[4608];
+extern u8 lbl_804F8800[4608];
+extern u8 lbl_804F9A00[3456];
