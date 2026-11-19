@@ -1381,37 +1381,12 @@ RVL_SDK/dvd/dvdfs.c:
 	.text       start:0x803039A0 end:0x80304438 align:16
 	.sdata      start:0x8056F748 end:0x8056F758
 
-RVL_SDK/text_80304440.c:
-	.text       start:0x80304440 end:0x80304848 align:16
-
 RVL_SDK/dvd/dvd.c:
-	.text       start:0x80304850 end:0x80306568 align:16
+	.text       start:0x80304440 end:0x803091B4 align:16
+	.data       start:0x80420330 end:0x80420740
 	.bss        start:0x804E1200 end:0x804E5EB0
 	.sdata      start:0x8056F758 end:0x8056F770
-
-RVL_SDK/text_80306570.c:
-	.text       start:0x80306570 end:0x80306704 align:16
-
-RVL_SDK/dvd/dvd_80306710.c:
-	.text       start:0x80306710 end:0x80306A30 align:16
-
-RVL_SDK/text_80306A30.c:
-	.text       start:0x80306A30 end:0x80306B14
-
-RVL_SDK/dvd/dvd_80306B20.c:
-	.text       start:0x80306B20 end:0x80307244 align:16
-
-RVL_SDK/text_80307250.c:
-	.text       start:0x80307250 end:0x8030756C align:16
-
-RVL_SDK/dvd/dvd_80307570.c:
-	.text       start:0x80307570 end:0x80307B20 align:16
-
-RVL_SDK/text_80307B20.c:
-	.text       start:0x80307B20 end:0x80308E30
-
-RVL_SDK/dvd/dvd_80308E30.c:
-	.text       start:0x80308E30 end:0x803091B4
+	.sbss       start:0x805704A0 end:0x80570538
 
 RVL_SDK/dvd/dvdqueue.c:
 	.text       start:0x803091C0 end:0x80309440 align:16
