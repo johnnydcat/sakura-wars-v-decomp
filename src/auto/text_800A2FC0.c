@@ -8371,44 +8371,45 @@ void fn_800B3514(void);
 void fn_800B3518(void);
 void fn_800B351C(void);
 void fn_800B3584(void *, s32);
-static inline void State800B1AF8_0(void *arg0) {}
-static inline void State800B1AF8_1(void *arg0) { fn_800B3584(arg0, 1); }
+static void fn_800B1B44(void *arg0);
+static void fn_800B1B48(void *arg0);
 #pragma optimization_level 4
 #pragma peephole reset
 void fn_800B1AF8(void *arg0) {
     switch (M2C_FIELD(arg0, u32 *, 0x38)) {
     case 0:
-        goto done;
+        fn_800B1B44(arg0);
+        break;
     case 1:
-        goto one;
+        fn_800B1B48(arg0);
+        break;
     case 2:
         fn_800B1B50(arg0);
-        return;
+        break;
     case 3:
         fn_800B24E8(arg0);
-        return;
+        break;
     case 4:
         fn_800B2EC4(arg0);
-        return;
+        break;
     case 5:
         fn_800B329C(arg0);
-        return;
+        break;
     case 6:
         fn_800B3514();
-        return;
+        break;
     case 7:
         fn_800B3518();
-        return;
+        break;
     case 8:
         fn_800B351C();
-        return;
+        break;
     }
-    return;
-done:
-    return;
-one:
-    fn_800B3584(arg0, 1);
 }
+
+static void fn_800B1B44(void *arg0) {}
+
+static void fn_800B1B48(void *arg0) { fn_800B3584(arg0, 1); }
 #pragma push
 #pragma optimization_level 3
 #pragma opt_propagation off
