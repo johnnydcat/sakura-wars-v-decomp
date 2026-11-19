@@ -1,10 +1,20 @@
 /* Wii SDK: 0x802BC5F0 to 0x802BCA44. From the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0);
    identical code here (every function in it matches). */
+/* names this game's symbols.txt has for these functions */
+#define SCGetDisplayOffsetH fn_80358D10
+#define VISetRGBModeImm fn_802BE6C0
+#define __OSSetVIForceDimming fn_80355470
+#define __VISetGamma fn_802BE5B0
+#define __VISetRGBOverDrive fn_802BE630
+#define __VISetRevolutionModeSimple fn_802BE720
+#define __VISetTrapFilter fn_802BE5D0
 #include "private/flipper.h"
 #include "revolution/dvd.h"
 #include "revolution/os.h"
 #include "revolution/sc.h"
 #include "revolution/vi.h"
+/* __shl2i: the game's symbols name it fn_80215E54 (variable 64-bit shifts call it) */
+u64 fn_80215E54(u64, int);
 
 const char* __VIVersion = "<< RVL_SDK - VI \trelease build: Feb 27 2009 10:04:46 (0x4302_145) >>";
 
@@ -59,7 +69,7 @@ static u16 shdwRegs[VI_NUMREGS];
 
 static HorVer_s HorVer;
 static timing_s* CurrTiming;
-static u32 CurrTvMode;
+ u32 CurrTvMode_805702B0;
 
 static u32 NextBufAddr;
 static u32 CurrBufAddr;
@@ -164,10 +174,11 @@ GXRenderModeObj GXPal524ProgAa = {
     {4, 8, 12, 16, 12, 8, 4},
 };
 
-static BOOL OnShutdown(BOOL final, u32 event);
-static OSShutdownFunctionInfo ShutdownFunctionInfo = {OnShutdown, 127};
+static BOOL fn_802BA1E0(BOOL final, u32 event);
+void fn_802BE5A0(void);
+static OSShutdownFunctionInfo ShutdownFunctionInfo = {fn_802BA1E0, 127};
 
-static BOOL OnShutdown(BOOL final, u32 event) {
+BOOL fn_802BA1E0(BOOL final, u32 event) {
     BOOL retval;
     static BOOL first = TRUE;
     static u32 count;
@@ -196,6 +207,7 @@ static BOOL OnShutdown(BOOL final, u32 event) {
         case 0:
         case 6:
         case 5:
+            fn_802BE5A0();  /* this SDK: a vi3in1 gamma reset first */
             retval = TRUE;
             break;
         }
@@ -231,12 +243,12 @@ static BOOL VISetRegs(void) {
         while (shdwChanged) {
             regIndex = cntlzd(shdwChanged);
             __VIRegs[regIndex] = shdwRegs[regIndex];
-            shdwChanged &= ~(1ull << (63 - (regIndex)));
+            shdwChanged &= ~fn_80215E54(1, 63 - (regIndex));
         }
 
         shdwChangeMode = 0;
         CurrTiming = HorVer.timing;
-        CurrTvMode = HorVer.tv;
+        CurrTvMode_805702B0 = HorVer.tv;
         CurrBufAddr = NextBufAddr;
 
         return TRUE;
@@ -247,7 +259,7 @@ static BOOL VISetRegs(void) {
 
 extern DVDCommandBlock __DVDStopMotorCommandBlock;
 
-static void __VIRetraceHandler(__OSInterrupt interrupt, OSContext* context) {
+void __VIRetraceHandler(__OSInterrupt interrupt, OSContext* context) {
     OSContext exceptionContext;
     u16 reg;
     u32 inter = 0;
@@ -587,7 +599,7 @@ VIRetraceCallback VISetPostRetraceCallback(VIRetraceCallback cb) {
     return oldcb;
 }
 
-static timing_s* getTiming(VITVMode mode) {
+timing_s* getTiming(VITVMode mode) {
     switch (mode) {
     case VI_TVMODE_NTSC_INT:
         return &timing[0];
@@ -798,7 +810,7 @@ void VIInit(void) {
     HorVer.timing = getTiming((VITVMode)VI_TVMODE(tv, HorVer.nonInter));
     regs[1] = dspCfg;
     CurrTiming = HorVer.timing;
-    CurrTvMode = HorVer.tv;
+    CurrTvMode_805702B0 = HorVer.tv;
     HorVer.DispSizeX = 640;
     HorVer.DispSizeY = (u16)(CurrTiming->acv * 2);
     HorVer.DispPosX = (u16)((720 - HorVer.DispSizeX) / 2);
@@ -1074,7 +1086,7 @@ void setVerticalRegs(u16 dispPosY, u16 dispSizeY, u8 equ, u16 acv, u16 prbOdd, u
     changed |= (1ull << (63 - (0x08)));
 }
 
-void VIConfigure(const GXRenderModeObj* rm) {
+void fn_802BBA30(const GXRenderModeObj* rm) {
     timing_s* tm;
     u32 regDspCfg, regClksel;
     BOOL enabled;
@@ -1097,7 +1109,7 @@ void VIConfigure(const GXRenderModeObj* rm) {
 
     if (((tvInBootrom != VI_PAL && tvInBootrom != VI_EURGB60) && (tvInGame == VI_PAL || tvInGame == VI_EURGB60)) ||
         ((tvInBootrom == VI_PAL || tvInBootrom == VI_EURGB60) && (tvInGame != VI_PAL && tvInGame != VI_EURGB60))) {
-        OSPanic(__FILE__, 0xA57, "VIConfigure(): Tried to change mode from (%d) to (%d), which is forbidden\n", tvInBootrom, tvInGame);
+        OSPanic(__FILE__, 0xA5B, "VIConfigure(): Tried to change mode from (%d) to (%d), which is forbidden\n", tvInBootrom, tvInGame);
     }
 
     if ((tvInGame == VI_NTSC) || (tvInGame == VI_MPAL)) {
@@ -1215,7 +1227,7 @@ void VIFlush(void) {
     while (changed) {
         regIndex = cntlzd(changed);
         shdwRegs[regIndex] = regs[regIndex];
-        changed &= ~(1ull << (63 - (regIndex)));
+        changed &= ~fn_80215E54(1, 63 - (regIndex));
     }
 
     flushFlag = 1;
@@ -1278,7 +1290,7 @@ u32 VIGetTvFormat(void) {
 
     enabled = OSDisableInterrupts();
 
-    switch (CurrTvMode) {
+    switch (CurrTvMode_805702B0) {
     case 0:
     case 3:
     case 6:
@@ -1294,7 +1306,7 @@ u32 VIGetTvFormat(void) {
 
     case 5:
     case 2:
-        format = CurrTvMode;
+        format = CurrTvMode_805702B0;
         break;
 
     default:
@@ -1454,7 +1466,7 @@ BOOL VIEnableDimming(BOOL enable) {
     return old;
 }
 
-VITimeToDIM VISetTimeToDimming(VITimeToDIM time) {
+VITimeToDIM fn_802BCA50(VITimeToDIM time) {
     VITimeToDIM old_time = g_current_time_to_dim;
     g_current_time_to_dim = time;
 
@@ -1489,11 +1501,11 @@ VITimeToDIM VISetTimeToDimming(VITimeToDIM time) {
     return old_time;
 }
 
-BOOL VIResetDimmingCount(void) {
+BOOL fn_802BCB50(void) {
     return __VIResetDev0Idle();
 }
 
-BOOL __VIResetRFIdle(void) {
+BOOL fn_802BCB70(void) {
     __VIDimmingFlag_RF_IDLE = 0;
     return TRUE;
 }
