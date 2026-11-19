@@ -4,6 +4,7 @@ object: sys/main.dol
 hash: bcac2ab28662d7cb7460a520d5e90cf8e5d4aa60
 symbols: config/SAKENS/symbols.txt
 splits: config/SAKENS/splits.txt
+ldscript_template: config/SAKENS/ldscript.tpl
 mw_comment_version: 14
 detect_objects: true
 detect_strings: true

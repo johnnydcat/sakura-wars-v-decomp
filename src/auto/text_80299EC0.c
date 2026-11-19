@@ -801,41 +801,18 @@ extern "C" void fn_80299F30(VObj *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-/* BasicSound::~BasicSound and BasicSound::GetRuntimeTypeInfo: the game names them fn_; snd_BasicSound.cpp's vtable
-   refers to them by their C++ names, so they are written as asm with those names as second (entry) labels. */
-void __dt__Q44nw4r3snd6detail10BasicSoundFv(void);
-void GetRuntimeTypeInfo__Q44nw4r3snd6detail10BasicSoundCFv(void);
-void fn_8000D810(void);
-extern s32 lbl_80570178;
+/* fn_80299F70 / fn_80299FB0 are BasicSound's deleting destructor and GetRuntimeTypeInfo: the vtable in
+   snd_BasicSound.cpp refers to them by their C++ names, which config/SAKENS/ldscript.tpl aliases to these. */
+void *fn_80299F70(void *arg0, s32 arg1) {
+    void fn_8000D810(void);
 
-#pragma push
-#pragma dont_inline on
-asm void *fn_80299F70(void *arg0, s32 arg1) {
-    nofralloc
-    entry __dt__Q44nw4r3snd6detail10BasicSoundFv
-    stwu r1, -0x10(r1)
-    mflr r0
-    cmpwi r3, 0x0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    beq L_80299F98
-    cmpwi r4, 0x0
-    ble L_80299F98
-    bl fn_8000D810
-L_80299F98:
-    mr r3, r31
-    lwz r31, 0xc(r1)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+    if ((arg0 != NULL) && (arg1 > 0)) {
+        fn_8000D810();
+    }
+    return arg0;
 }
 
-asm void *fn_80299FB0(void) {
-    nofralloc
-    entry GetRuntimeTypeInfo__Q44nw4r3snd6detail10BasicSoundCFv
-    la r3, lbl_80570178(r13)
-    blr
+M2C_UNK *fn_80299FB0(void) {
+    extern M2C_UNK lbl_80570178;
+    return &lbl_80570178;
 }
-#pragma pop
