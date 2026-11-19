@@ -6106,13 +6106,18 @@ void fn_8013D9D8(s32 arg0, s32 arg1);
 
 void fn_8013D9E0(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
+#pragma push
+#pragma explicit_zero_data on
+const f32 lbl_80572E20[1] = {0.0f};
+#pragma pop
+const f32 lbl_80572E24[1] = {10.0f};
+const f32 lbl_80572E28[1] = {1.0f};
 #pragma cplusplus on
 #pragma opt_lifetimes on
 #pragma scheduling reset
 extern "C" void *fn_8013DA50(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_801A3E10(void *);
     
-    extern const f32 lbl_80572E24;
     f32 f0;
     f32 f1;
     f32 f2;
@@ -6129,7 +6134,7 @@ extern "C" void *fn_8013DA50(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg
     vt = (u32)((u8 *)lbl_8040096C);
     vt2 = vt + 0x38;
     f2 = M2C_FIELD(arg0, f32 *, 0xC4);
-    f1 = 0.0f;
+    f1 = lbl_80572E20[0];
     f0 = M2C_FIELD(arg0, f32 *, 0xBC);
     f3 = f2 + f1;
     flagsB0 = M2C_FIELD(arg0, u32 *, 0xB0);
@@ -6137,7 +6142,7 @@ extern "C" void *fn_8013DA50(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg
     flagsAC = M2C_FIELD(arg0, u32 *, 0xAC) | 0x2000;
     midB0 = flagsB0 | 0x08000000;
     f2 = M2C_FIELD(arg0, f32 *, 0xC0);
-    f1 = f2 + lbl_80572E24;
+    f1 = f2 + lbl_80572E24[0];
     type = M2C_FIELD(arg0, u32 *, 0x454);
     M2C_FIELD(arg0, void **, 0x10) = (void *)vt;
     M2C_FIELD(arg0, void **, 0x34) = (void *)vt2;
@@ -6146,7 +6151,7 @@ extern "C" void *fn_8013DA50(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg
     M2C_FIELD(arg0, f32 *, 0xBC) = f4;
     M2C_FIELD(arg0, f32 *, 0xC0) = f1;
     M2C_FIELD(arg0, f32 *, 0xC4) = f3;
-    M2C_FIELD(arg0, f32 *, 0xC8) = 1.0f;
+    M2C_FIELD(arg0, f32 *, 0xC8) = lbl_80572E28[0];
     M2C_FIELD(arg0, u32 *, 0xA4) = M2C_FIELD(arg0, u32 *, 0xA4) | 0x02000000;
     M2C_FIELD(arg0, u32 *, 0xB0) = midB0 | 0x40;
     switch (type) {
@@ -6226,9 +6231,6 @@ extern "C" void fn_8013DBF8(void *arg0, s32 arg1)
   M2C_UNK fn_801BC2B8(s32);
   extern void *lbl_8056FF68;
   extern s32 lbl_8056FF6C;
-  extern const f32 lbl_80572E20;
-  extern const f32 lbl_80572E24;
-  extern const f32 lbl_80572E28;
   fn_801BC2B8((s32) arg0);
   switch (arg1)
   {
@@ -6249,13 +6251,13 @@ extern "C" void fn_8013DBF8(void *arg0, s32 arg1)
     case 16:
     {
       f32 *v = (f32 *)((u8 *)arg0 + 0xBC);
-      f32 z = v[2] + lbl_80572E20;
-      f32 x = v[0] + lbl_80572E20;
-      f32 y = v[1] + lbl_80572E24;
+      f32 z = v[2] + lbl_80572E20[0];
+      f32 x = v[0] + lbl_80572E20[0];
+      f32 y = v[1] + lbl_80572E24[0];
       v[0] = x;
       v[2] = z;
       v[1] = y;
-      v[3] = lbl_80572E28;
+      v[3] = lbl_80572E28[0];
       M2C_FIELD(arg0, s32 *, 0xA4) |= 0x02000000;
       M2C_FIELD(arg0, s32 *, 0xB0) |= 0x40;
       break;

@@ -5448,9 +5448,9 @@ void fn_800E6F10(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x320) = fn_80010730();
         M2C_FIELD(arg0, s32 *, 0x324) = fn_8008E300(obj120);
         M2C_FIELD(arg0, s32 *, 0x32C) = 0;
+    case 10:
     restart:
         M2C_FIELD(arg0, s32 *, 0x58) = 10;
-    case 10:
         sp24 = M2C_FIELD(arg0, s32 *, 0x32C);
         fn_8009497C(arg0, M2C_FIELD(arg0, s32 *, 0x31C), 0x20001001, (f32 *)&sp24);
         M2C_FIELD(arg0, s32 *, 0x58)++;
@@ -5505,15 +5505,14 @@ void fn_800E6F10(void *arg0) {
             M2C_FIELD(arg0, u32 *, 4) |= 0x8000;
             goto close;
         }
-        if (!(M2C_FIELD(obj121, u32 *, 4) & 0x400)) break;
-    case 24:
-        M2C_FIELD(obj121, u32 *, 4) |= 0x1000;
-        goto close;
-    case 27:
+        if (*(volatile u32 *)((u8 *)obj121 + 4) & 0x400) {
+            M2C_FIELD(obj121, u32 *, 4) |= 0x1000;
+            goto close;
+        }
         return;
+    case 25:
     close:
         M2C_FIELD(arg0, s32 *, 0x58) = 25;
-    case 25:
         if (M2C_FIELD(obj121, u32 *, 4) & 0x80000000) break;
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x31C), u32 *, 0x18) &= 0xF10F7FFF;
         fn_8020226C();
@@ -5526,9 +5525,9 @@ void fn_800E6F10(void *arg0) {
     case 26:
         fn_800E6B74(arg0);
         goto restart;
+    case 30:
     finish:
         M2C_FIELD(arg0, s32 *, 0x58) = 30;
-    case 30:
         fn_800C1188((void *)fn_800C136C(), 1);
         fn_800106B8(M2C_FIELD(arg0, s32 *, 0x320));
         sp8 = 0;
