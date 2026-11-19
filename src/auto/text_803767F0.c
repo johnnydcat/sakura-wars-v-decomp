@@ -2420,7 +2420,7 @@ return arg1->radius*arg1->radius >= distances.z*distances.z+(distances.x*distanc
 extern "C" s32 fn_80377264(CollVec4 *arg0, CollCapsule *arg1) {
 f32 fn_80377728(const void*,const void*);
 void fn_8037860C(s32,s32);
-s32 fn_80378D00(void*,void*,f32*);
+s32 fn_80378D00(u8*,u8*,f32*);
 void fn_803793C8(void*,const void*,const void*,const void*);
 M2C_UNK fn_8039EBFC(void*,s32,s32);
 f32 fn_803A10FC(f32*,f32*);
@@ -2455,7 +2455,7 @@ ex=arg1->end.x;ey=arg1->end.y;ez=arg1->end.z;
 }
 for(i=0;i<12;i++){
 fn_803793C8(triangle,arg0+a[i],arg0+b[i],arg0+c[i]);
-fn_80378D00(segment,triangle,&distance);
+fn_80378D00((u8*)segment,(u8*)triangle,&distance);
 if(distance<=arg1->radius)return 1;
 }
 for(i=0;i<12;i+=2){
@@ -3120,23 +3120,22 @@ return 1;
 
 #pragma global_optimizer on
 #pragma cplusplus off
-s32 fn_80378D00(void *p0, void *p1, f32 *p2);
+s32 fn_80378D00(u8 *arg0, u8 *arg1, f32 *arg2);
 #pragma cplusplus reset
-s32 fn_80378D00(void *p0, void *p1, f32 *p2) {
+#pragma push
+#pragma optimization_level 4
+s32 fn_80378D00(u8 *arg0, u8 *arg1, f32 *arg2) {
 f32 fn_8039DF18(f32);
 f32 fn_80377D60(s32,s32,void *,void *);
 M2C_UNK fn_803A1010(void *,void *);
 
     extern const f32 lbl_805757B0,lbl_805757B4,lbl_805757BC,lbl_805757C0;
-    u8 *arg1=p1;
-    u8 *arg0=p0;
-    f32 *arg2=p2;
     f32 edges[3][8], ray[8], plane[8], points[8], distances[8], testRay[8], edgeRay[8], fallback[8], normal[4], hit[4], hit2[4];
-    f32 *var_r22;
     f32 *var_r25;
     f32 *var_r24;
     f32 *var_r24_2;
     f32 *var_r23;
+    f32 *var_r22;
     f32 temp_f0;
     f32 temp_f1;
     f32 temp_f1_10;
@@ -3165,13 +3164,13 @@ M2C_UNK fn_803A1010(void *,void *);
     f32 var_f0;
     f32 var_f1;
     f32 var_f2;
-    s32 var_r20_2;
-    s32 var_r21_3;
     u8 *var_r21_2;
+    s32 var_r21_3;
+    s32 var_r20_2;
     s32 var_r31;
     s32 var_r30;
-    f32 *var_r21;
     s32 var_r20;
+    f32 *var_r21;
 
     var_f31 = lbl_805757B0;
     fn_803786D4(&ray[0], (s32)(arg0), (s32)(arg0 + 0x10));
@@ -3231,7 +3230,7 @@ M2C_UNK fn_803A1010(void *,void *);
         f32 f, e, d, c, b, a;
         a=M2C_FIELD(arg0,f32 *,0); b=M2C_FIELD(arg0,f32 *,4); c=M2C_FIELD(arg0,f32 *,8);
         d=M2C_FIELD(arg0,f32 *,16); e=M2C_FIELD(arg0,f32 *,20); f=M2C_FIELD(arg0,f32 *,24);
-        points[6]=f; points[5]=e; points[4]=d; points[2]=c; points[1]=b; points[0]=a;
+        points[0]=a; points[1]=b; points[2]=c; points[4]=d; points[5]=e; points[6]=f;
         }
 block_25:
         if ((s32)arg2 != 0) {
@@ -3269,10 +3268,10 @@ block_25:
                         *var_r23 = invalid;
                     }
                     var_r20_2 += 1;
+                    var_r24 += 8;
                     var_r23 += 1;
                     var_r22 += 8;
                     var_r21_2 += 0x10;
-                    var_r24 += 8;
                 } while (var_r20_2 < 3);
                 temp_f5 = M2C_FIELD(arg0,f32 *,0x0);
                 temp_f4 = M2C_FIELD(arg0,f32 *,0x4);
@@ -3387,6 +3386,7 @@ block_25:
 block_73:
     return 0;
 }
+#pragma pop
 
 #pragma global_optimizer reset
 #pragma global_optimizer reset

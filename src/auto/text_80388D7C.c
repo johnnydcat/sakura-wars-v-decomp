@@ -2889,12 +2889,10 @@ typedef void Ret8038D124;
 #pragma scheduling 750
 #pragma push
 #pragma use_lmw_stmw on
-#pragma scheduling 601
-#pragma scheduling 601
 #pragma cplusplus off
-Ret8038D124 fn_8038D124(void *arg0, void *arg1, void *arg2, s32 arg3);
+Ret8038D124 fn_8038D124(const u32 *arg0, void *arg1, void *arg2, s32 arg3);
 #pragma cplusplus reset
-Ret8038D124 fn_8038D124(void *arg0, void *arg1, void *arg2, s32 arg3) {
+Ret8038D124 fn_8038D124(const u32 *arg0, void *arg1, void *arg2, s32 arg3) {
 void fn_8038E4B0(u8*,const u8*,u8*);
 void fn_8038C8B4();
 
@@ -2902,7 +2900,7 @@ extern u32 lbl_80570AF0;
 extern s32 lbl_8056FB10, lbl_80570B34, lbl_80570B2C, lbl_80570B30;
 s32 mode=0;
 u32 type;
-lbl_80570AF0=type=M2C_FIELD(arg0,u32*,0)>>28;
+lbl_80570AF0=type=*arg0>>28;
 switch(type) {
 case 0: case 1:
 if(lbl_8056FB10==-1) goto go;
@@ -2913,15 +2911,15 @@ mode=1; break;
 default:return;
 }
 go:
-if(M2C_FIELD(arg0,s16*,0x14)) fn_8038E4B0(arg2,arg0,arg1);
+if(M2C_FIELD((void*)arg0,s16*,0x14)) fn_8038E4B0(arg2,(const u8*)arg0,arg1);
 if(mode) {
 if(!lbl_80570B34) {
-fn_8038C7AC(arg0,arg1);
-fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038C8B4);
+fn_8038C7AC((void*)arg0,arg1);
+fn_8038CDD8((void*)arg0,arg1,arg2,arg3,fn_8038C8B4);
 }
-} else if(M2C_FIELD(arg0,u32*,0)&0x8000) {
-if(!lbl_80570B2C) fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038CCEC);
-} else if(!lbl_80570B30) fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038C190);
+} else if(M2C_FIELD((void*)arg0,u32*,0)&0x8000) {
+if(!lbl_80570B2C) fn_8038CDD8((void*)arg0,arg1,arg2,arg3,fn_8038CCEC);
+} else if(!lbl_80570B30) fn_8038CDD8((void*)arg0,arg1,arg2,arg3,fn_8038C190);
 }
 #pragma scheduling reset
 #pragma use_lmw_stmw reset

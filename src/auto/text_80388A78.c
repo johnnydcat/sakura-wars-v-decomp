@@ -1114,7 +1114,7 @@ fn_8038E668((u16*)idx,M2C_FIELD(p,u16**,8),M2C_FIELD(p,s16*,4));
 scale = ((f32*)lbl_8056E500)[16];
 ((f32*)lbl_8056E500)[16]=lbl_8056FB08;
 end = buf+n*0x30;
-fn_8038D0F4();
+fn_8038D0F4(lbl_8056EA30);
 while(arg2>0) {
 fn_8039E2A8((s32)mtx,(s32)lbl_8056EA30,arg1);
 fn_8038E8B8((s32)buf,M2C_FIELD(p,s32*,0x10),M2C_FIELD(p,s32*,0xC),idx,M2C_FIELD(p,s16*,4),mtx);

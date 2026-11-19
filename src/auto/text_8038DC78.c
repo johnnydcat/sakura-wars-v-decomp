@@ -1518,31 +1518,21 @@ s32 fn_8038DFD4(f32 *arg0, void *arg1, u8 *const *arg2, s32 arg3, f32 arg4) {
 #pragma push
 #pragma scheduling 750
 #pragma cplusplus off
-void fn_8038E078(s32 arg0, s32 arg1, s32 arg2, s32 count, f32 t);
+void fn_8038E078(f32 * __restrict out, const f32 * __restrict a, const f32 * __restrict b, s32 count, f32 t);
 #pragma cplusplus reset
-void fn_8038E078(s32 arg0, s32 arg1, s32 arg2, s32 count, f32 t) {
- f32 *out=(f32 *)arg0; const f32 *a=(const f32 *)arg1, *b=(const f32 *)arg2;
+void fn_8038E078(f32 * __restrict out, const f32 * __restrict a, const f32 * __restrict b, s32 count, f32 t) {
  extern const f32 lbl_80575958, lbl_8057595C;
  f32 s;
  if(t>lbl_8057595C) t=lbl_8057595C; else if(t<lbl_80575958) t=lbl_80575958;
  s=lbl_8057595C-t;
  for(;count>0;count--,out+=12,a+=12,b+=12) {
- f32 bx=b[4], by=b[5];
- f32 ax=a[4], ay=a[5];
- Vec8039318C pos;
- f32 x,y,z;
- pos.x=a[0]*s+b[0]*t; pos.y=a[1]*s+b[1]*t; pos.z=a[2]*s+b[2]*t;
- out[0]=pos.x;
- { f32 az=a[6], bz=b[6], aw=a[7], bw=b[7];
- out[1]=pos.y; out[2]=pos.z;
- if(ax*bx+ay*by+az*bz+aw*bw>lbl_80575958) {
- out[4]=ax*s+bx*t; out[5]=ay*s+by*t; out[6]=az*s+bz*t; out[7]=aw*s+bw*t;
+ out[0]=a[0]*s+b[0]*t; out[1]=a[1]*s+b[1]*t; out[2]=a[2]*s+b[2]*t;
+ if(a[4]*b[4]+a[5]*b[5]+a[6]*b[6]+a[7]*b[7]>lbl_80575958) {
+ out[4]=a[4]*s+b[4]*t; out[5]=a[5]*s+b[5]*t; out[6]=a[6]*s+b[6]*t; out[7]=a[7]*s+b[7]*t;
  } else {
- out[4]=ax*s-bx*t; out[5]=ay*s-by*t; out[6]=az*s-bz*t; out[7]=aw*s-bw*t;
+ out[4]=a[4]*s-b[4]*t; out[5]=a[5]*s-b[5]*t; out[6]=a[6]*s-b[6]*t; out[7]=a[7]*s-b[7]*t;
  }
- }
- x=a[8]*s+b[8]*t; y=a[9]*s+b[9]*t; z=a[10]*s+b[10]*t;
- out[8]=x;out[9]=y;out[10]=z;
+ out[8]=a[8]*s+b[8]*t; out[9]=a[9]*s+b[9]*t; out[10]=a[10]*s+b[10]*t;
  }
 }
 #pragma pop

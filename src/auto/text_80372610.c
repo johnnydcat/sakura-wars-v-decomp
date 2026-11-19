@@ -2425,6 +2425,8 @@ void fn_803735D4(void);
 #pragma cplusplus off
 #pragma cplusplus reset
 #pragma scheduling 750
+#pragma push
+#pragma optimization_level 4
 void fn_803735D4(void) {
 void fn_80354900(u64);
 s32 OSIsThreadTerminated(s32);
@@ -2448,6 +2450,7 @@ while(!OSIsThreadTerminated((s32)lbl_80510138))
 fn_80354900((s64)100*((*(u32*)0x800000F8/4)/1000));
 fn_8037D0E8((s32)lbl_80570A4C,0);
 }
+#pragma pop
 #pragma opt_lifetimes reset
 
 static inline s32 fn_80373770_init(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
