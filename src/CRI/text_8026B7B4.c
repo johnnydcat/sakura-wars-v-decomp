@@ -1032,7 +1032,7 @@ typedef struct { u8 padC[0xC]; void *unkC; u8 pad10[0x18]; } Unk802580C8E;
 typedef struct { Unk802580C8A a; Unk802580C8B b; Unk802580C8C c; Unk802580C8D d; Unk802580C8E e; } Unk802580C8;
 typedef struct { u8 pad4[4]; void *unk4, *unk8, *unkC, *unk10; u8 pad14[0x14]; } Unk802580C8Entry;
 typedef struct { u32 a[2][5]; u32 b[2][2][5]; u32 c[2][5]; u32 d[2][5]; u32 e[2][5]; } Unk80471E28;
-static void ReleaseSlot_8026FE60(s32 type, void **slot) {
+static inline void ReleaseSlot_8026FE60(s32 type, void **slot) {
 void *obj;
 if(type==5) {
 obj=*slot;
@@ -1191,7 +1191,7 @@ typedef struct HookCallback {
 static inline void HookCallback_Invoke(HookCallback *cb) {
     cb->fn(cb->arg);
 }
-static s32 HookCallback_GetArg(HookCallback *cb) {
+static inline s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
 #pragma cplusplus on
@@ -5237,6 +5237,19 @@ static s32 s_coefHandle;
 static f64 s_coefProducts[64];
 static s16 s_coefScaled1[64];
 static s16 s_coefScaled2[64];
+static inline void CriBuildCoef(void) {
+ f64 product,row;
+ s32 i,j;
+ for(i=0;i<8;i++) {
+  row=lbl_803D1648[i];
+  for(j=0;j<8;j++) {
+   product=row*lbl_803D1648[j];
+   s_coefProducts[i*8+j]=product;
+   s_coefScaled1[i*8+j]=CriFloorPlain8026B944(131072.0*product+0.5);
+   s_coefScaled2[i*8+j]=CriFloorPlain8026B944(2097152.0*product+0.5);
+  }
+ }
+}
 #pragma dont_inline off
 #pragma cplusplus off
 void fn_8026B7B4(void);
@@ -5249,18 +5262,8 @@ void fn_8026B7B4(void);
 void fn_8026B7B4(void) {
  s32 fn_8026C168(void);
  void fn_8026B944(void);
- f64 row,product;
- s32 i,j;
  s_coefHandle=fn_8026C168();
- for(i=0;i<8;i++) {
-  row=lbl_803D1648[i];
-  for(j=0;j<8;j++) {
-   product=row*lbl_803D1648[j];
-   s_coefProducts[i*8+j]=product;
-   s_coefScaled1[i*8+j]=CriFloorPlain8026B944(131072.0*product+0.5);
-   s_coefScaled2[i*8+j]=CriFloorPlain8026B944(2097152.0*product+0.5);
-  }
- }
+ CriBuildCoef();
  fn_8026B944();
 }
 #pragma pop
