@@ -1,5 +1,7 @@
 /* Functions from 0x80069C8C to 0x8006A228, a part of text_800635A4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern const f32 lbl_805717E4[1];
+extern const f32 lbl_805717E8[1];
 extern f32 lbl_80570FC8;
 
 void fn_8039F0F0(f32, f32, const char *, ...);
@@ -7761,6 +7763,10 @@ void fn_80069C8C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x40) = 0;
     M2C_FIELD(arg0, s32 *, 0x34) = 0xFF0000FF;
 }
+/* float constants named at their pool position */
+const f32 lbl_805717E4[1] = {2.0f};
+const f32 lbl_805717E8[1] = {182.04444885253906f};
+
 
 #pragma cplusplus off
 void fn_80069CFC(void *arg0);
@@ -7805,7 +7811,6 @@ M2C_UNK fn_80069D28(void *arg0, s32 arg1, s32 arg2) {
  M2C_UNK fn_80371F58(void *,void *);
  M2C_UNK fn_8039E338(s32,s32,s32);
  M2C_UNK fn_8039EA48(s32,s32,s32,s32,s32);
- extern const f32 lbl_805717DC;
  u8 matrix[0x30];
  f32 box[9];
  Vec4_80048EF0 offset, pos, end, delta;
@@ -7874,11 +7879,8 @@ void fn_8006A028(void *arg0, s32 arg1) {
     M2C_UNK fn_8006A040(void *, s32, s32);
     s32 temp = M2C_FIELD(arg0, s32 *, 0x40);
 
-    if (temp != 0) {
-        fn_8006A040(arg0, arg1, temp);
-    } else {
-        fn_8006A040(arg0, arg1, lbl_805709A0);
-    }
+    temp = temp != 0 ? temp : *(volatile s32 *)&lbl_805709A0;
+    fn_8006A040(arg0, arg1, temp);
 }
 
 #pragma push
@@ -7897,7 +7899,6 @@ M2C_UNK fn_8006A040(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8039E414();
     M2C_UNK fn_8039E750();
     M2C_UNK fn_8039EA48(s32, s32, s32, s32, s32);
-    extern const f32 lbl_805717D8, lbl_805717DC, lbl_805717E4, lbl_805717E8;
     u8 m58[0x30];
     u8 m28[0x30];
     u8 v18[0x10];
@@ -7939,8 +7940,8 @@ M2C_UNK fn_8006A040(void *arg0, s32 arg1, s32 arg2) {
     }
     if (0.0f != v[0] || 0.0f != v[1]) {
         fn_8039E28C(m58);
-        ry = fn_80381544(lbl_805717E8 * (lbl_805717E4 * v[0]));
-        fn_8039EA48((s32)m58, (s32)m58, fn_80381544(lbl_805717E8 * (lbl_805717E4 * -v[1])), ry, 0);
+        ry = fn_80381544(lbl_805717E8[0] * (lbl_805717E4[0] * v[0]));
+        fn_8039EA48((s32)m58, (s32)m58, fn_80381544(lbl_805717E8[0] * (lbl_805717E4[0] * -v[1])), ry, 0);
         fn_8039E750(v18, m58, v18);
         fn_8039E414(m28, fn_8035EB38(obj));
         fn_8039E750((u8 *)arg0 + 0x14, m28, v18);

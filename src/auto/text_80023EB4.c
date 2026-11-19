@@ -3678,11 +3678,11 @@ void *fn_80023EB4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(arg0, u8 **, 4) = lbl_803E51D0;
     M2C_FIELD(arg0, s32 *, 0xC) = arg3;
     M2C_FIELD(arg0, s32 *, 0x10) = 1;
-    M2C_FIELD(arg0, f32 *, 0x24) = 1.0f;
-    M2C_FIELD(arg0, f32 *, 0x20) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x14) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x18) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x1C) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x24) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x20) = 1.0f;
+    M2C_FIELD(arg0, f32 *, 0x14) = 1.0f;
+    M2C_FIELD(arg0, f32 *, 0x18) = 1.0f;
+    M2C_FIELD(arg0, f32 *, 0x1C) = 1.0f;
     fn_80024060(arg0, arg1, arg3);
     M2C_FIELD(M2C_FIELD(arg0, void **, 8), s32 *, 0x58) = arg2;
     return arg0;

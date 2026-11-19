@@ -8041,6 +8041,25 @@ extern "C" void fn_800696C4(void *arg0) {
     }
 }
 
+extern "C" void fn_8036ECA4(void *, f32, f32);
+extern "C" void fn_8006977C(void *arg0) {
+    void *target;
+    u32 count;
+    u32 i;
+    u64 val2;
+    u64 val1;
+    f32 a;
+
+    count = fn_8000FC10();
+    for (i = 0; i < count; i++) {
+        target = M2C_FIELD(fn_8000FBB0(i), void **, 0x28);
+        val1 = M2C_FIELD(arg0, VValue **, 0x10C)->v13();
+        a = fn_800B4758(&val1);
+        val2 = M2C_FIELD(arg0, VValue **, 0x108)->v13();
+        fn_8036ECA4(target, fn_800B4758(&val2), a);
+    }
+}
+
 #pragma cplusplus on
 extern "C" void fn_8036ECC4(void *,f32,f32);
 extern "C" void fn_80069844(void *arg0) {
@@ -8127,24 +8146,6 @@ fn_8036ED04(target,fn_800B4758(&val2),value);
 
 #pragma cplusplus reset
 
-extern "C" void fn_8036ECA4(void *, f32, f32);
-extern "C" void fn_8006977C(void *arg0) {
-    void *target;
-    u32 count;
-    u32 i;
-    u64 val2;
-    u64 val1;
-    f32 a;
-
-    count = fn_8000FC10();
-    for (i = 0; i < count; i++) {
-        target = M2C_FIELD(fn_8000FBB0(i), void **, 0x28);
-        val1 = M2C_FIELD(arg0, VValue **, 0x10C)->v13();
-        a = fn_800B4758(&val1);
-        val2 = M2C_FIELD(arg0, VValue **, 0x108)->v13();
-        fn_8036ECA4(target, fn_800B4758(&val2), a);
-    }
-}
 
 #pragma cplusplus on
 extern "C" void fn_8036ED24(void *, f32);
