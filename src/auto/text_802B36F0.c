@@ -1,5 +1,8 @@
 /* Functions from 0x802B36F0 to 0x802B89D8, split off text_802B2E5C.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
+/* nothing in the game calls most of these (nw4r::ut::TextWriterBase<char>/<wchar_t> instantiations), but the game
+   kept them: keep them from being dead-stripped */
+#pragma force_active on
 #pragma push
 #pragma always_inline on
 #pragma fp_contract off

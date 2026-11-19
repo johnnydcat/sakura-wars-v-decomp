@@ -911,14 +911,10 @@ auto/text_802ABE50.c:
 auto/text_802ABE5C.c:
 	.text       start:0x802ABE60 end:0x802AC768 align:16
 
-nw4r/snd/snd_Voice_802AC770.cpp:
-	.text       start:0x802AC770 end:0x802AD27C align:16
-
-auto/text_802AD280.c:
-	.text       start:0x802AD280 end:0x802AD480 align:16
-
 nw4r/snd/snd_Voice.cpp:
-	.text       start:0x802AD480 end:0x802AEFF4
+	.text       start:0x802AC770 end:0x802AEFF4 align:16
+	.data       start:0x80415EB0 end:0x80415EE8
+	.sdata2     start:0x80575180 end:0x805751B8
 
 auto/text_802AF000.c:
 	.text       start:0x802AF000 end:0x802B02D0 align:16
@@ -971,6 +967,7 @@ auto/text_802B2E50.c:
 
 nw4r/ut/ut_CharWriter.cpp:
 	.text       start:0x802B2E60 end:0x802B36EC align:16
+	.bss        start:0x804A65C0 end:0x804A65D0
 	.sdata2     start:0x80575220 end:0x80575240
 
 auto/text_802B36F0.c:

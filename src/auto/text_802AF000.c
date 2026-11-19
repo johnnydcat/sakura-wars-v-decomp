@@ -310,41 +310,11 @@ void fn_802AC070(void *arg0, void *arg1, s32 arg2);
 s32 OSDisableInterrupts();
 
 #pragma global_optimizer off
-struct VJob *fn_802AC0F0(void *arg0) {
-s32 OSDisableInterrupts(); M2C_UNK OSRestoreInterrupts(s32); M2C_UNK fn_802B1890(void *,void **);
-void *a;void *b;void *c; s32 irq; s32 level; s32 obj;
-irq=OSDisableInterrupts();
-level=OSDisableInterrupts();
-if(M2C_FIELD(arg0,s32 *,24)==0){OSRestoreInterrupts(level);obj=0;}
-else{a=M2C_FIELD(arg0,void **,28);obj=(s32)a-4;fn_802B1890((char *)arg0+24,&a);OSRestoreInterrupts(level);}
-if(obj!=0){OSRestoreInterrupts(irq);return (struct VJob *)obj;}
-level=OSDisableInterrupts();
-if(M2C_FIELD(arg0,s32 *,12)==0){OSRestoreInterrupts(level);obj=0;}
-else{b=M2C_FIELD(arg0,void **,16);obj=(s32)b-4;fn_802B1890((char *)arg0+12,&b);OSRestoreInterrupts(level);}
-if(obj!=0){OSRestoreInterrupts(irq);return (struct VJob *)obj;}
-level=OSDisableInterrupts();
-if(M2C_FIELD(arg0,s32 *,0)==0){OSRestoreInterrupts(level);obj=0;}
-else{c=M2C_FIELD(arg0,void **,4);obj=(s32)c-4;fn_802B1890((char *)arg0+0,&c);OSRestoreInterrupts(level);}
-if(obj!=0){OSRestoreInterrupts(irq);return (struct VJob *)obj;}
-OSRestoreInterrupts(irq);return NULL;
-}
+struct VJob *fn_802AC0F0(void *arg0); /* text_802ABE5C's */
 #pragma global_optimizer reset
 #pragma cplusplus on
 #pragma dont_inline on
-s32 fn_802AC360(void *arg0) {
-    VJob *temp_r3;
-
-    temp_r3 = fn_802AC0F0(arg0);
-    if (temp_r3 == NULL) {
-        return 0;
-    }
-    M2C_FIELD(arg0, VJob **, 0x24) = temp_r3;
-    temp_r3->unkC = 0;
-    temp_r3->run();
-    M2C_FIELD(arg0, VJob **, 0x24) = 0;
-    OSWakeupThread((u8 *) arg0 + 0x34);
-    return (s32) temp_r3;
-}
+s32 fn_802AC360(void *arg0); /* text_802ABE5C's */
 #pragma dont_inline reset
 
 #pragma cplusplus on

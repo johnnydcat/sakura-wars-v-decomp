@@ -2,7 +2,14 @@
    are identical to the game's. */
 // ported from https://github.com/kiwi515/ogws/blob/master/src/nw4r/ut/ut_CharWriter.cpp
 
+/* The game's symbols.txt calls these SDK functions fn_XXXXXXXX (C, linked by those names) */
+#define GXInitTexObj fn_80314D70
+#define GXInitTexObjLOD fn_80314FD0
 #include "nw4r/ut.h"
+
+/* the game's operator delete is fn_8000D810 */
+extern "C" void fn_8000D810(void *);
+inline void operator delete(void *p) { fn_8000D810(p); }
 
 namespace {
 

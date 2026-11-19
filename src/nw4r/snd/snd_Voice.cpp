@@ -1,6 +1,11 @@
-/* NW4R: from the Skyward Sword decomp (zeldaret/ss, CC0); here its functions from 0x802AD480 to 0x802AEFF4
-   are identical to the game's. */
+#define BETTER_OBJDIFF_DIFF 1 /* the game folds these constants (no static const members in .sdata2) */
+/* NW4R: from the Skyward Sword decomp (zeldaret/ss, CC0); the whole file, 0x802AC770 to 0x802AEFF4. This SDK's
+   Voice::Setup uses SRC_4TAP_AUTO directly; the game folds the Voice::SEND_MAX... constants. */
+/* The game's symbols.txt calls this SDK function fn_8035D820 (AX C code, linked by that name) */
+#define AXSetVoiceState fn_8035D820
+#define private public /* fn_802AD280 (Voice::Setup) below is not a member */
 #include "nw4r/snd/snd_Voice.h"
+#undef private
 
 /* Original source:
  * kiwi515/ogws
@@ -29,6 +34,32 @@
 #include <rvl/AX/AXAlloc.h> // AX_MAX_VOLUME
 
 #include "nw4r/NW4RAssert.hpp"
+
+/* The game's symbols.txt names these C++ functions fn_XXXXXXXX (they live in C pieces / other units that define
+   those names), so this file calls them by those names: inline forwarders, inlined at every call site. */
+extern "C" {
+nw4r::snd::detail::VoiceManager &fn_802AF000(void);
+void fn_802AF370(nw4r::snd::detail::VoiceManager *, nw4r::snd::detail::Voice *);
+void fn_802AF530(nw4r::snd::detail::VoiceManager *, nw4r::snd::detail::Voice *);
+nw4r::snd::detail::AxManager &fn_802939F0(void);
+f32 fn_80293C10(const nw4r::snd::detail::AxManager *);
+nw4r::snd::OutputMode fn_80294240(nw4r::snd::detail::AxManager *);
+f32 fn_802AF870(f32);
+f32 fn_802AF8D0(f32, const nw4r::snd::detail::Util::PanInfo &);
+f32 fn_802AF9B0(f32, const nw4r::snd::detail::Util::PanInfo &);
+u16 fn_802AFA50(f32);
+void fn_8000D810(void *);
+}
+namespace nw4r { namespace snd { namespace detail {
+inline VoiceManager &VoiceManager::GetInstance() { return fn_802AF000(); }
+inline void VoiceManager::FreeVoice(Voice *voice) { fn_802AF370(this, voice); }
+inline void VoiceManager::ChangeVoicePriority(Voice *voice) { fn_802AF530(this, voice); }
+inline AxManager &AxManager::GetInstance() { return fn_802939F0(); }
+inline f32 AxManager::GetOutputVolume() const { return fn_80293C10(this); }
+inline OutputMode AxManager::GetOutputMode() { return fn_80294240(this); }
+}}} // namespace nw4r::snd::detail
+/* the game's operator delete is fn_8000D810 */
+inline void operator delete(void *p) { fn_8000D810(p); }
 
 /*******************************************************************************
  * local function declarations
@@ -381,13 +412,15 @@ void Voice::Free()
 	mActiveFlag = false;
 }
 
-void Voice::Setup(WaveInfo const &waveParam, u32 startOffset)
+/* Voice::Setup: the game's symbols.txt calls it fn_802AD280 (callers are linked by that name), so it is written as a
+   C-linkage function (no mangling, also inside the namespace) taking the voice explicitly (same code). */
+extern "C" void fn_802AD280(Voice *voice, WaveInfo const &waveParam, u32 startOffset)
 {
 	int sampleRate = waveParam.sampleRate;
 
-	for (int channelIndex = 0; channelIndex < mChannelCount; channelIndex++)
+	for (int channelIndex = 0; channelIndex < voice->mChannelCount; channelIndex++)
 	{
-		if (!mAxVoice[channelIndex][0])
+		if (!voice->mAxVoice[channelIndex][0])
 			continue;
 
 		NW4RAssertPointerNonnull_Line(
@@ -403,10 +436,10 @@ void Voice::Setup(WaveInfo const &waveParam, u32 startOffset)
 			                              startOffset, dataAddr, adpcmParam);
 		}
 
-		for (int voiceOutIndex = 0; voiceOutIndex < mVoiceOutCount;
+		for (int voiceOutIndex = 0; voiceOutIndex < voice->mVoiceOutCount;
 		     voiceOutIndex++)
 		{
-			AxVoice *axVoice = mAxVoice[channelIndex][voiceOutIndex];
+			AxVoice *axVoice = voice->mAxVoice[channelIndex][voiceOutIndex];
 			if (!axVoice)
 				continue;
 
@@ -422,29 +455,29 @@ void Voice::Setup(WaveInfo const &waveParam, u32 startOffset)
 					&waveParam.channelParam[channelIndex].adpcmLoopParam);
 			}
 
-			axVoice->SetSrcType(AxManager::GetInstance().GetSrcType(), mPitch);
+			axVoice->SetSrcType(AxVoice::SRC_4TAP_AUTO, voice->mPitch); /* this SDK: a constant */
 			axVoice->SetVoiceType(AxVoice::VOICE_TYPE_NORMAL);
 		}
 	}
 
-	for (int voiceOutIndex = 0; voiceOutIndex < mVoiceOutCount; voiceOutIndex++)
+	for (int voiceOutIndex = 0; voiceOutIndex < voice->mVoiceOutCount; voiceOutIndex++)
 	{
-		mVoiceOutParam[voiceOutIndex].volume		= 1.0f;
-		mVoiceOutParam[voiceOutIndex].pitch			= 1.0f;
-		mVoiceOutParam[voiceOutIndex].pan			= 0.0f;
-		mVoiceOutParam[voiceOutIndex].surroundPan	= 0.0f;
-		mVoiceOutParam[voiceOutIndex].fxSend		= 0.0f;
-		mVoiceOutParam[voiceOutIndex].lpf			= 0.0f;
+		voice->mVoiceOutParam[voiceOutIndex].volume		= 1.0f;
+		voice->mVoiceOutParam[voiceOutIndex].pitch			= 1.0f;
+		voice->mVoiceOutParam[voiceOutIndex].pan			= 0.0f;
+		voice->mVoiceOutParam[voiceOutIndex].surroundPan	= 0.0f;
+		voice->mVoiceOutParam[voiceOutIndex].fxSend		= 0.0f;
+		voice->mVoiceOutParam[voiceOutIndex].lpf			= 0.0f;
 	}
 
-	mPauseFlag		= false;
-	mPausingFlag	= false;
-	mStartFlag		= false;
-	mStartedFlag	= false;
+	voice->mPauseFlag		= false;
+	voice->mPausingFlag	= false;
+	voice->mStartFlag		= false;
+	voice->mStartedFlag	= false;
 
-	mSyncFlag |= UPDATE_MIX;
-	mSyncFlag |= UPDATE_VE;
-	mSyncFlag |= UPDATE_LPF;
+	voice->mSyncFlag |= Voice::UPDATE_MIX;
+	voice->mSyncFlag |= Voice::UPDATE_VE;
+	voice->mSyncFlag |= Voice::UPDATE_LPF;
 }
 
 void Voice::Start()
@@ -893,7 +926,7 @@ void Voice::CalcAxLpf()
 	for (int voiceOutIndex = 0; voiceOutIndex < mVoiceOutCount; voiceOutIndex++)
 	{
 		u16 freq =
-			Util::CalcLpfFreq(mLpfFreq + mVoiceOutParam[voiceOutIndex].lpf);
+			fn_802AFA50(mLpfFreq + mVoiceOutParam[voiceOutIndex].lpf);
 
 		for (int channelIndex = 0; channelIndex < mChannelCount; channelIndex++)
 		{
@@ -1178,21 +1211,21 @@ void Voice::CalcMixParam(int channelIndex, int voiceOutIndex,
 
 		if (channelIndex == 0)
 		{
-			left = Util::CalcPanRatio(pan, panInfo);
+			left = fn_802AF8D0(pan, panInfo);
 			right = 0.0f;
 		}
 		else if (channelIndex == 1)
 		{
 			left = 0.0f;
-			right = Util::CalcPanRatio(-pan, panInfo);
+			right = fn_802AF8D0(-pan, panInfo);
 		}
 
 		/* ERRATUM: left and right are used uninitialized if channelIndex is
 		 * neither 0 nor 1
 		 */
 
-		front = Util::CalcSurroundPanRatio(surroundPan, panInfo);
-		rear = Util::CalcSurroundPanRatio(2.0f - surroundPan, panInfo);
+		front = fn_802AF9B0(surroundPan, panInfo);
+		rear = fn_802AF9B0(2.0f - surroundPan, panInfo);
 	}
 	else
 	{
@@ -1226,13 +1259,13 @@ void Voice::CalcMixParam(int channelIndex, int voiceOutIndex,
 			break;
 		}
 
-		left = Util::CalcPanRatio(pan, panInfo);
-		right = Util::CalcPanRatio(-pan, panInfo);
-		front = Util::CalcSurroundPanRatio(surroundPan, panInfo);
-		rear = Util::CalcSurroundPanRatio(2.0f - surroundPan, panInfo);
+		left = fn_802AF8D0(pan, panInfo);
+		right = fn_802AF8D0(-pan, panInfo);
+		front = fn_802AF9B0(surroundPan, panInfo);
+		rear = fn_802AF9B0(2.0f - surroundPan, panInfo);
 	}
 
-	surround = Util::CalcVolumeRatio(-3.0f);
+	surround = fn_802AF870(-3.0f);
 	lrMixed = 0.5f * (left + right);
 
 	f32 m_l;
