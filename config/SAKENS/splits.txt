@@ -1430,16 +1430,11 @@ RVL_SDK/dvd/dvdDeviceError.c:
 	.text       start:0x8030A0C0 end:0x8030A34C align:16
 
 RVL_SDK/dvd/dvd_broadway.c:
-	.text       start:0x8030A350 end:0x8030C3E0 align:16
-
-RVL_SDK/text_8030C3E0.c:
-	.text       start:0x8030C3E0 end:0x8030C3EC
-
-RVL_SDK/dvd/dvd_broadway_8030C3F0.c:
-	.text       start:0x8030C3F0 end:0x8030C6DC align:16
-
-RVL_SDK/text_8030C6E0.c:
-	.text       start:0x8030C6E0 end:0x8030C9F8 align:16
+	.text       start:0x8030A350 end:0x8030C9F8 align:16
+	.data       start:0x804210D0 end:0x80421FD8
+	.bss        start:0x804E6160 end:0x804E6320
+	.sdata      start:0x8056F780 end:0x8056F790
+	.sbss       start:0x80570558 end:0x80570580
 
 RVL_SDK/esp/esp.c:
 	.text       start:0x8030CA00 end:0x8030CF48 align:16
