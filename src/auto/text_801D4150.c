@@ -1038,11 +1038,11 @@ u32 fn_801D6838(void *arg0, f32 farg0) {
     if (M2C_FIELD(arg0, s32 *, 4) & 0x200) {
         return 0xC8746AFF;
     }
-    t = 6.0f * ((farg0 - M2C_FIELD(arg0, f32 *, 0xBC)) / (M2C_FIELD(arg0, f32 *, 0xC0) - M2C_FIELD(arg0, f32 *, 0xBC)));
+    t = 4.0f * ((farg0 - M2C_FIELD(arg0, f32 *, 0xBC)) / (M2C_FIELD(arg0, f32 *, 0xC0) - M2C_FIELD(arg0, f32 *, 0xBC)));
     if (t <= 0.0f) {
         return 0xC8EFC38F;
     }
-    if (t >= 6.0f) {
+    if (t >= 4.0f) {
         return 0xC89F91E9;
     }
     i = (s32)t;
