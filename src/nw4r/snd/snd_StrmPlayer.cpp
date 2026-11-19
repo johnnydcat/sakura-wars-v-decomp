@@ -1,5 +1,7 @@
 /* NW4R: from the Skyward Sword decomp (zeldaret/ss, CC0); here its functions from 0x802A8CA0 to 0x802AB768
    are identical to the game's. */
+#define SAKENS_FN 1
+#define DVDGetDriveStatus fn_803087A0
 #include "nw4r/snd/snd_StrmPlayer.h"
 
 /* Original source:
@@ -42,6 +44,7 @@
 #include <rvl/DVD/dvd.h>
 
 #include "nw4r/NW4RAssert.hpp"
+#include "nw4r/sakens_fn.h"
 
 /*******************************************************************************
  * variables
@@ -63,27 +66,138 @@ namespace nw4r { namespace snd { namespace detail
 
 namespace nw4r { namespace snd { namespace detail {
 
-StrmPlayer::StrmPlayer() :
-	mSetupFlag	(false),
-	mActiveFlag	(false),
-	mFileStream	(nullptr)
+}}} // namespace nw4r::snd::detail
+
+/* StrmPlayer's constructor and destructor and its task classes' destructors are written out as the functions they
+   compile to (extern "C" with their linker names): the base/member constructors and destructors and the array helpers
+   they call are functions the game's symbols name fn_XXXXXXXX. The vtables are written out at the end of the file (a
+   definition with a vtable's name replaces the compiler's own, and its thunks): the PlayerCallback part's thunk
+   entries are the game's fn_802AB770... (auto/text_802AB770.c). */
+extern "C" {
+void fn_80298840(void *);					// BasicPlayer::BasicPlayer()
+void fn_802ABEA0(void *, int);				// Task::~Task()
+void fn_80215630(void *, void *, void *, u32, u32);	// __construct_array
+void fn_80215728(void *, void *, u32, u32);	// __destroy_arr
+extern void *__vt__Q44nw4r3snd6detail10StrmPlayer[];
+extern void *__vt__Q54nw4r3snd6detail10StrmPlayer16StrmDataLoadTask[];
+extern void *__vt__Q54nw4r3snd6detail10StrmPlayer18StrmHeaderLoadTask[];
+void *__ct__Q54nw4r3snd6detail10StrmPlayer16StrmDataLoadTaskFv(void *);
+void *__dt__Q54nw4r3snd6detail10StrmPlayer16StrmDataLoadTaskFv(void *, int);
+extern bool sStaticInitFlag__Q44nw4r3snd6detail10StrmPlayer;	// StrmPlayer::sStaticInitFlag
+extern OSMutex sLoadBufferMutex__Q44nw4r3snd6detail10StrmPlayer;	// StrmPlayer::sLoadBufferMutex
+}
+
+#define SAKENS_W(p, off) (*(u32 *)((u8 *)(p) + (off)))
+#define SAKENS_B(p, off) (*(u8 *)((u8 *)(p) + (off)))
+
+namespace {
+/* StrmPlayer's layout as its constructor and destructor see it */
+struct StrmPlayerLayout {
+	void *vtable;						// 0x000 (BasicPlayer)
+	u8 pad004[0xB4 - 0x4];
+	void *callbackNext, *callbackPrev;	// 0x0B4 SoundThread::PlayerCallback
+	void *callbackVtable;				// 0x0BC
+	u8 pad0C0[0x100 - 0xC0];
+	bool setupFlag;						// 0x100
+	bool activeFlag;					// 0x101
+	u8 pad102[0x154 - 0x102];
+	void *headerTaskVtable;				// 0x154 mStrmHeaderLoadTask
+	void *headerTaskNext, *headerTaskPrev;
+	bool headerTaskBusy;
+	void *headerTaskPlayer;				// 0x164
+	void *headerTaskFileStream;
+	int headerTaskStartOffsetType;
+	int headerTaskStartOffset;			// 0x170
+	u32 taskListSize;					// 0x174 mStrmDataLoadTaskList
+	void *taskListNext, *taskListPrev;
+	void *taskPoolNext;					// 0x180 mStrmDataLoadTaskPool
+	u8 taskArea[0x680];					// 0x184 mStrmDataLoadTaskArea
+	u8 pad804[0x808 - 0x804];
+	void *fileStream;					// 0x808
+};
+}
+
+/* StrmPlayer::StrmPlayer() : mSetupFlag(false), mActiveFlag(false), mFileStream(nullptr) */
+extern "C" void *__ct__Q44nw4r3snd6detail10StrmPlayerFv(void *p)
 {
-	if (!sStaticInitFlag)
+	using namespace nw4r::snd::detail;
+	StrmPlayerLayout *self = static_cast<StrmPlayerLayout *>(p);
+
+	fn_80298840(self);
+	self->callbackNext = nullptr;
+	self->vtable = __vt__Q44nw4r3snd6detail10StrmPlayer;
+	self->callbackPrev = nullptr;
+	self->callbackVtable = &__vt__Q44nw4r3snd6detail10StrmPlayer[9];
+	self->setupFlag = false;
+	self->activeFlag = false;
+	self->headerTaskNext = nullptr;
+	self->headerTaskPrev = nullptr;
+	self->headerTaskBusy = false;
+	self->headerTaskVtable = __vt__Q54nw4r3snd6detail10StrmPlayer18StrmHeaderLoadTask;
+	self->headerTaskPlayer = nullptr;
+	self->headerTaskFileStream = nullptr;
+	self->headerTaskStartOffset = 0;
+	self->taskListSize = 0;
+	{ void *node = &self->taskListNext; self->taskListNext = node; self->taskListPrev = node; }
+	self->taskPoolNext = nullptr;
+	fn_80215630(self->taskArea, (void *)&__ct__Q54nw4r3snd6detail10StrmPlayer16StrmDataLoadTaskFv,
+	            (void *)&__dt__Q54nw4r3snd6detail10StrmPlayer16StrmDataLoadTaskFv, 0x34, 0x20);
+	self->fileStream = nullptr;
+
+	if (!sStaticInitFlag__Q44nw4r3snd6detail10StrmPlayer)
 	{
-		OSInitMutex(&sLoadBufferMutex);
-		sStaticInitFlag = true;
+		OSInitMutex(&sLoadBufferMutex__Q44nw4r3snd6detail10StrmPlayer);
+		sStaticInitFlag__Q44nw4r3snd6detail10StrmPlayer = true;
 	}
 
-	u32 taskCount = mStrmDataLoadTaskPool.Create(mStrmDataLoadTaskArea,
-	                                             sizeof mStrmDataLoadTaskArea);
-
-	NW4RAssert_Line(70, taskCount == BUFFER_BLOCK_COUNT_MAX);
+	fn_8029CC20(reinterpret_cast<PoolImpl *>(&self->taskPoolNext), self->taskArea, sizeof self->taskArea, 0x34);	// mStrmDataLoadTaskPool.Create()
+	return self;
 }
 
-StrmPlayer::~StrmPlayer()
+/* StrmPlayer::StrmHeaderLoadTask::~StrmHeaderLoadTask() */
+extern "C" void *__dt__Q54nw4r3snd6detail10StrmPlayer18StrmHeaderLoadTaskFv(void *p, int flag)
 {
-	Shutdown();
+	if (p)
+	{
+		fn_802ABEA0(p, 0);
+		if (flag > 0)
+			fn_8000D810(p);
+	}
+	return p;
 }
+
+/* StrmPlayer::StrmDataLoadTask::~StrmDataLoadTask() */
+extern "C" void *__dt__Q54nw4r3snd6detail10StrmPlayer16StrmDataLoadTaskFv(void *p, int flag)
+{
+	if (p)
+	{
+		fn_802ABEA0(p, 0);
+		if (flag > 0)
+			fn_8000D810(p);
+	}
+	return p;
+}
+
+/* StrmPlayer::~StrmPlayer() { Shutdown(); } */
+extern "C" void *__dt__Q44nw4r3snd6detail10StrmPlayerFv(void *p, int flag)
+{
+	if (p)
+	{
+		SAKENS_W(p, 0x0) = (u32)__vt__Q44nw4r3snd6detail10StrmPlayer;
+		SAKENS_W(p, 0xBC) = (u32)&__vt__Q44nw4r3snd6detail10StrmPlayer[9];
+		static_cast<nw4r::snd::detail::StrmPlayer *>(p)->Shutdown();
+		fn_80215728((u8 *)p + 0x184, (void *)&__dt__Q54nw4r3snd6detail10StrmPlayer16StrmDataLoadTaskFv, 0x34, 0x20);
+		if ((u8 *)p + 0x174)
+			fn_802B1800((u8 *)p + 0x174, 0);
+		if ((u8 *)p + 0x154)
+			fn_802ABEA0((u8 *)p + 0x154, 0);
+		if (flag > 0)
+			fn_8000D810(p);
+	}
+	return p;
+}
+
+namespace nw4r { namespace snd { namespace detail {
 
 StrmPlayer::SetupResult StrmPlayer::Setup(StrmBufferPool *bufferPool,
                                           int allocChannelCount,
@@ -756,7 +870,8 @@ bool StrmPlayer::AllocVoices(int voiceOutCount)
 		if (!track.mActiveFlag)
 			continue;
 
-		Voice *voice = VoiceManager::GetInstance().AllocVoice(
+		VoiceManager &voiceManager = VoiceManager::GetInstance(); // (before the arguments: AllocVoice is an inline forwarder here)
+		Voice *voice = voiceManager.AllocVoice(
 			track.mTrackInfo.channelCount, voiceOutCount, Voice::PRIORITY_MAX,
 			&VoiceCallbackFunc, &mTracks[trackIndex]);
 
@@ -1422,12 +1537,7 @@ StrmPlayer::StrmTrack *StrmPlayer::GetPlayerTrack(int trackNo)
 	return &mTracks[trackNo];
 }
 
-StrmPlayer::StrmHeaderLoadTask::StrmHeaderLoadTask() :
-	player		(nullptr),
-	fileStream	(nullptr),
-	startOffset	(0)
-{
-}
+/* StrmHeaderLoadTask::StrmHeaderLoadTask(): inlined into StrmPlayer's constructor (written out above). */
 
 void StrmPlayer::StrmHeaderLoadTask::Execute()
 {
@@ -1456,6 +1566,7 @@ void StrmPlayer::StrmHeaderLoadTask::OnCancel()
 	}
 }
 
+/* (its vtable, written out at the end of the file, is the one this refers to) */
 StrmPlayer::StrmDataLoadTask::StrmDataLoadTask() :
 	mStrmPlayer				(nullptr),
 	fileStream				(nullptr),
@@ -1504,3 +1615,62 @@ void StrmPlayer::StrmDataLoadTask::OnCancel()
 }
 
 }}} // namespace nw4r::snd::detail
+
+/* The inline virtual functions the vtables reference (the compiler emits them only for a vtable of its own). */
+extern "C" void Update__Q44nw4r3snd6detail10StrmPlayerFv(void *);
+extern "C" void UpdateBuffer__Q44nw4r3snd6detail10StrmPlayerFv(void *);
+extern "C" void OnUpdateFrameSoundThread__Q44nw4r3snd6detail10StrmPlayerFv(void *p) { Update__Q44nw4r3snd6detail10StrmPlayerFv(p); }
+extern "C" void OnUpdateVoiceSoundThread__Q44nw4r3snd6detail10StrmPlayerFv(void *p) { UpdateBuffer__Q44nw4r3snd6detail10StrmPlayerFv(p); }
+extern "C" void OnShutdownSoundThread__Q44nw4r3snd6detail10StrmPlayerFv(void *p) { static_cast<nw4r::snd::detail::StrmPlayer *>(p)->Stop(); }
+extern "C" bool IsPause__Q44nw4r3snd6detail10StrmPlayerCFv(const void *p) { return static_cast<const nw4r::snd::detail::StrmPlayer *>(p)->IsPause(); }
+extern "C" bool IsStarted__Q44nw4r3snd6detail10StrmPlayerCFv(const void *p) { return static_cast<const nw4r::snd::detail::StrmPlayer *>(p)->IsStarted(); }
+extern "C" bool IsActive__Q44nw4r3snd6detail10StrmPlayerCFv(const void *p) { return static_cast<const nw4r::snd::detail::StrmPlayer *>(p)->IsActive(); }
+
+extern "C" {
+void Start__Q44nw4r3snd6detail10StrmPlayerFv();
+void Stop__Q44nw4r3snd6detail10StrmPlayerFv();
+void Pause__Q44nw4r3snd6detail10StrmPlayerFb();
+void fn_802AB770();	// thunks (this - 0xB4) of the SoundThread::PlayerCallback vtable part
+void fn_802AB780();
+void fn_802AB790();
+void fn_802AB7A0();
+void Execute__Q54nw4r3snd6detail10StrmPlayer16StrmDataLoadTaskFv();
+void Cancel__Q54nw4r3snd6detail10StrmPlayer16StrmDataLoadTaskFv();
+void OnCancel__Q54nw4r3snd6detail10StrmPlayer16StrmDataLoadTaskFv();
+void Execute__Q54nw4r3snd6detail10StrmPlayer18StrmHeaderLoadTaskFv();
+void Cancel__Q54nw4r3snd6detail10StrmPlayer18StrmHeaderLoadTaskFv();
+void OnCancel__Q54nw4r3snd6detail10StrmPlayer18StrmHeaderLoadTaskFv();
+
+void *__vt__Q44nw4r3snd6detail10StrmPlayer[] = {
+	nullptr, nullptr,
+	(void *)&__dt__Q44nw4r3snd6detail10StrmPlayerFv,
+	(void *)&Start__Q44nw4r3snd6detail10StrmPlayerFv,
+	(void *)&Stop__Q44nw4r3snd6detail10StrmPlayerFv,
+	(void *)&Pause__Q44nw4r3snd6detail10StrmPlayerFb,
+	(void *)&IsActive__Q44nw4r3snd6detail10StrmPlayerCFv,
+	(void *)&IsStarted__Q44nw4r3snd6detail10StrmPlayerCFv,
+	(void *)&IsPause__Q44nw4r3snd6detail10StrmPlayerCFv,
+	nullptr, nullptr,	// SoundThread::PlayerCallback part
+	(void *)&fn_802AB7A0,
+	(void *)&fn_802AB790,
+	(void *)&fn_802AB780,
+	(void *)&fn_802AB770,
+	(void *)&OnUpdateFrameSoundThread__Q44nw4r3snd6detail10StrmPlayerFv,
+	(void *)&OnUpdateVoiceSoundThread__Q44nw4r3snd6detail10StrmPlayerFv,
+	(void *)&OnShutdownSoundThread__Q44nw4r3snd6detail10StrmPlayerFv,
+};
+void *__vt__Q54nw4r3snd6detail10StrmPlayer16StrmDataLoadTask[] = {
+	nullptr, nullptr,
+	(void *)&__dt__Q54nw4r3snd6detail10StrmPlayer16StrmDataLoadTaskFv,
+	(void *)&Execute__Q54nw4r3snd6detail10StrmPlayer16StrmDataLoadTaskFv,
+	(void *)&Cancel__Q54nw4r3snd6detail10StrmPlayer16StrmDataLoadTaskFv,
+	(void *)&OnCancel__Q54nw4r3snd6detail10StrmPlayer16StrmDataLoadTaskFv,
+};
+void *__vt__Q54nw4r3snd6detail10StrmPlayer18StrmHeaderLoadTask[] = {
+	nullptr, nullptr,
+	(void *)&__dt__Q54nw4r3snd6detail10StrmPlayer18StrmHeaderLoadTaskFv,
+	(void *)&Execute__Q54nw4r3snd6detail10StrmPlayer18StrmHeaderLoadTaskFv,
+	(void *)&Cancel__Q54nw4r3snd6detail10StrmPlayer18StrmHeaderLoadTaskFv,
+	(void *)&OnCancel__Q54nw4r3snd6detail10StrmPlayer18StrmHeaderLoadTaskFv,
+};
+}

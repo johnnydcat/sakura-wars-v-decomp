@@ -4,8 +4,8 @@
 
 void fn_802ABE50(void) {
     extern M2C_UNK lbl_80570178;
-    extern M2C_UNK *lbl_805701C8;
-    lbl_805701C8 = &lbl_80570178;
+    extern M2C_UNK *typeInfo__Q44nw4r3snd6detail9StrmSound;
+    typeInfo__Q44nw4r3snd6detail9StrmSound = &lbl_80570178;
 }
 
 #pragma force_active on

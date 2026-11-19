@@ -38,6 +38,10 @@
 #define NW4R_UT_LIST_TYPEDEF_INST(T)
 #endif
 
+#ifdef SAKENS_FN
+extern "C" void fn_802B1800(void *, int);
+#endif
+
 namespace nw4r {
 namespace ut {
 
@@ -137,7 +141,9 @@ protected:
     LinkListImpl() {
         Initialize_();
     }
+#ifndef SAKENS_FN
     ~LinkListImpl();
+#endif
 
     Iterator GetBeginIter() {
         return Iterator(mNode.GetNext());
@@ -322,7 +328,11 @@ public:
 
 public:
     LinkList() {}
+#ifndef SAKENS_FN
     ~LinkList() {}
+#else
+    ~LinkList() { fn_802B1800(this, 0); } // = LinkListImpl::~LinkListImpl() (see nw4r/sakens_fn.h)
+#endif
 
     Iterator GetBeginIter() {
         return Iterator(LinkListImpl::GetBeginIter());

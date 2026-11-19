@@ -941,12 +941,14 @@ auto/text_802A2530.c:
 
 nw4r/snd/snd_SoundArchivePlayer_802A41D0.cpp:
 	.text       start:0x802A41D0 end:0x802A4370 align:16
+	.data       start:0x80415D58 end:0x80415DA8
 
 auto/text_802A4370.c:
 	.text       start:0x802A4370 end:0x802A44E8
 
 nw4r/snd/snd_SoundArchivePlayer.cpp:
 	.text       start:0x802A44F0 end:0x802A6A7C align:16
+	.sdata2     start:0x80575130 end:0x80575140
 
 auto/text_802A6A80.c:
 	.text       start:0x802A6A80 end:0x802A7AD0 align:16
@@ -957,6 +959,8 @@ auto/text_802A7AD0.c:
 
 nw4r/snd/snd_SoundThread.cpp:
 	.text       start:0x802A7B20 end:0x802A8120 align:16
+	.bss        start:0x804A2160 end:0x804A2508
+	.sbss       start:0x805701B8 end:0x805701C0
 
 nw4r/snd/snd_StrmChannel.cpp:
 	.text       start:0x802A8120 end:0x802A8308
@@ -966,14 +970,17 @@ auto/text_802A8310.c:
 
 nw4r/snd/snd_StrmPlayer.cpp:
 	.text       start:0x802A8CA0 end:0x802AB768 align:16
-	.data       start:0x80415E00 end:0x80415EB0
+	.data       start:0x80415E00 end:0x80415E78
+	.bss        start:0x804A2520 end:0x804A6538
+	.sbss       start:0x805701C0 end:0x805701C8
 	.sdata2     start:0x80575148 end:0x80575170
 
 auto/text_802AB770.c:
-	.text       start:0x802AB770 end:0x802AB864 align:16
+	.text       start:0x802AB770 end:0x802AB7B0 align:16
 
 nw4r/snd/snd_StrmSound.cpp:
-	.text       start:0x802AB870 end:0x802ABE50 align:16
+	.text       start:0x802AB7B0 end:0x802ABE50 align:16
+	.data       start:0x80415E78 end:0x80415EB0
 	.sdata2     start:0x80575170 end:0x80575180
 
 auto/text_802ABE50.c:

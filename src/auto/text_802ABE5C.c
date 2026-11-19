@@ -412,6 +412,52 @@ if(obj!=0){OSRestoreInterrupts(irq);return (struct VJob *)obj;}
 OSRestoreInterrupts(irq);return NULL;
 }
 #pragma global_optimizer reset
+s32 fn_802AC250(void *arg0) {
+    s32 level;
+    s32 result;
+    s32 result2;
+    s32 result3;
+    s32 inner;
+    level=OSDisableInterrupts();
+    inner=OSDisableInterrupts();
+    if(M2C_FIELD(arg0,u32 *,24)==0) {
+        OSRestoreInterrupts(inner);
+        result=0;
+    } else {
+        result=M2C_FIELD(arg0,s32 *,28)-4;
+        OSRestoreInterrupts(inner);
+    }
+    if(result) {
+        OSRestoreInterrupts(level);
+        return result;
+    }
+    inner=OSDisableInterrupts();
+    if(M2C_FIELD(arg0,u32 *,12)==0) {
+        OSRestoreInterrupts(inner);
+        result2=0;
+    } else {
+        result2=M2C_FIELD(arg0,s32 *,16)-4;
+        OSRestoreInterrupts(inner);
+    }
+    if(result2) {
+        OSRestoreInterrupts(level);
+        return result2;
+    }
+    inner=OSDisableInterrupts();
+    if(M2C_FIELD(arg0,u32 *,0)==0) {
+        OSRestoreInterrupts(inner);
+        result3=0;
+    } else {
+        result3=M2C_FIELD(arg0,s32 *,4)-4;
+        OSRestoreInterrupts(inner);
+    }
+    if(result3) {
+        OSRestoreInterrupts(level);
+        return result3;
+    }
+    OSRestoreInterrupts(level);
+    return 0;
+}
 #pragma cplusplus on
 #pragma dont_inline on
 s32 fn_802AC360(void *arg0) {
@@ -480,54 +526,8 @@ extern "C" void fn_802AC3E0(void *arg0, VJob *arg1) {
 #pragma pop
 #pragma global_optimizer reset
 #pragma cplusplus reset
-
 #pragma cplusplus reset
-s32 fn_802AC250(void *arg0) {
-    s32 level;
-    s32 result;
-    s32 result2;
-    s32 result3;
-    s32 inner;
-    level=OSDisableInterrupts();
-    inner=OSDisableInterrupts();
-    if(M2C_FIELD(arg0,u32 *,24)==0) {
-        OSRestoreInterrupts(inner);
-        result=0;
-    } else {
-        result=M2C_FIELD(arg0,s32 *,28)-4;
-        OSRestoreInterrupts(inner);
-    }
-    if(result) {
-        OSRestoreInterrupts(level);
-        return result;
-    }
-    inner=OSDisableInterrupts();
-    if(M2C_FIELD(arg0,u32 *,12)==0) {
-        OSRestoreInterrupts(inner);
-        result2=0;
-    } else {
-        result2=M2C_FIELD(arg0,s32 *,16)-4;
-        OSRestoreInterrupts(inner);
-    }
-    if(result2) {
-        OSRestoreInterrupts(level);
-        return result2;
-    }
-    inner=OSDisableInterrupts();
-    if(M2C_FIELD(arg0,u32 *,0)==0) {
-        OSRestoreInterrupts(inner);
-        result3=0;
-    } else {
-        result3=M2C_FIELD(arg0,s32 *,4)-4;
-        OSRestoreInterrupts(inner);
-    }
-    if(result3) {
-        OSRestoreInterrupts(level);
-        return result3;
-    }
-    OSRestoreInterrupts(level);
-    return 0;
-}
+
 void fn_802AC4E0(void *arg0) {
     typedef struct {
         u8 pad0[0x28];

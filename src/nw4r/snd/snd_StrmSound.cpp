@@ -1,5 +1,6 @@
 /* NW4R: from the Skyward Sword decomp (zeldaret/ss, CC0); here its functions from 0x802AB870 to 0x802ABE48
    are identical to the game's. */
+#define SAKENS_FN 1
 #include "nw4r/snd/snd_StrmSound.h"
 
 /* Original source:
@@ -23,6 +24,7 @@
 #include "nw4r/ut/ut_RuntimeTypeInfo.h"
 
 #include "nw4r/NW4RAssert.hpp"
+#include "nw4r/sakens_fn.h"
 
 /*******************************************************************************
  * types
@@ -37,12 +39,8 @@ namespace nw4r { namespace ut { class FileStream; }}
  * variables
  */
 
-namespace nw4r { namespace snd { namespace detail
-{
-	// .sbss
-	ut::detail::RuntimeTypeInfo const StrmSound::typeInfo(
-		&BasicSound::typeInfo);
-}}} // namespace nw4r::snd::detail
+/* StrmSound::typeInfo (.sbss, = RuntimeTypeInfo(&BasicSound::typeInfo)) is initialised by fn_802ABE50
+   (auto/text_802ABE50.c, this file's static initialiser kept as its own unit). */
 
 /*******************************************************************************
  * functions
@@ -50,13 +48,51 @@ namespace nw4r { namespace snd { namespace detail
 
 namespace nw4r { namespace snd { namespace detail {
 
-StrmSound::StrmSound(SoundInstanceManager<StrmSound> *manager, int priority,
-                     int ambientPriority) :
-	BasicSound			(priority, ambientPriority),
-	mTempSpecialHandle	(nullptr),
-	mManager			(manager)
-{
+}}} // namespace nw4r::snd::detail
+
+/* StrmSound::StrmSound(SoundInstanceManager<StrmSound> *manager, int priority, int ambientPriority) :
+       BasicSound(priority, ambientPriority), mTempSpecialHandle(nullptr), mManager(manager) {}
+   The game's symbols call it fn_802AB7B0 and SoundArchivePlayer calls it by that name, so it is written out here as
+   that function (same code: base and member constructors, then the mTrackVolume[] MoveValue initialisation). */
+extern "C" void __ct__Q44nw4r3snd6detail10BasicSoundFii(void *, int, int);
+extern "C" void *__ct__Q44nw4r3snd6detail10StrmPlayerFv(void *);
+extern "C" u8 __vt__Q44nw4r3snd6detail9StrmSound[];
+namespace {
+struct StrmSoundTrackVolume { f32 value; f32 target; int frame; int counter; };
+struct StrmSoundLayout {
+	void *vtable;
+	u8 pad[0xE28 - 4];
+	nw4r::snd::StrmSoundHandle *tempSpecialHandle;
+	void *manager;
+	StrmSoundTrackVolume trackVolume0;
+	StrmSoundTrackVolume trackVolume[7];
+};
 }
+extern "C" void *fn_802AB7B0(void *p, nw4r::snd::detail::SoundInstanceManager<nw4r::snd::detail::StrmSound> *manager,
+                             int priority, int ambientPriority)
+{
+	StrmSoundLayout *self = static_cast<StrmSoundLayout *>(p);
+
+	__ct__Q44nw4r3snd6detail10BasicSoundFii(p, priority, ambientPriority);
+	self->vtable = __vt__Q44nw4r3snd6detail9StrmSound;
+	__ct__Q44nw4r3snd6detail10StrmPlayerFv(static_cast<u8 *>(p) + 0x110);
+	self->tempSpecialHandle = nullptr;
+	self->manager = manager;
+	self->trackVolume0.value = 0.0f;
+	self->trackVolume0.target = 0.0f;
+	self->trackVolume0.frame = 0;
+	self->trackVolume0.counter = 0;
+	for (StrmSoundTrackVolume *v = self->trackVolume; v < self->trackVolume + 7; v++)
+	{
+		v->value = 0.0f;
+		v->target = 0.0f;
+		v->frame = 0;
+		v->counter = 0;
+	}
+	return p;
+}
+
+namespace nw4r { namespace snd { namespace detail {
 
 void StrmSound::InitParam()
 {

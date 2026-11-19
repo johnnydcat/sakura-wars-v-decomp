@@ -22,6 +22,12 @@
  * classes and functions
  */
 
+#ifdef SAKENS_FN
+extern "C" void fn_80215630(void *, void *, void *, u32, u32); // __construct_array
+extern "C" void fn_80215728(void *, void *, u32, u32); // __destroy_arr
+namespace nw4r { namespace snd { namespace detail { template <class T> struct SakensPriorityListFns; }}}
+#endif
+
 namespace nw4r { namespace snd { namespace detail
 {
 	// [R89JEL]:/bin/RVL/Debug/mainD.elf:.debug::0x2f03c, 0x30a63...
@@ -65,7 +71,11 @@ namespace nw4r { namespace snd { namespace detail
 			{
 				if (void *ptr = mPool.Alloc())
 				{
+#ifndef SAKENS_FN
 					sound = new (ptr) Sound(this, priority, ambientPriority);
+#else
+					sound = SakensNewSound(ptr, this, priority, ambientPriority); // (nw4r/sakens_fn.h)
+#endif
 					continue;
 				}
 
@@ -143,7 +153,15 @@ namespace nw4r { namespace snd { namespace detail
 
 			ut::detail::AutoLock<OSMutex> lock(mMutex);
 
+#ifndef SAKENS_FN
 			typename Sound::PriorityLinkList tmpList[TMP_NUM];
+#else
+			// the same array, its construction and destruction written out (nw4r/sakens_fn.h)
+			typedef typename Sound::PriorityLinkList TmpList;
+			u32 tmpListArea[Sound::PRIORITY_MAX + 1][sizeof(TmpList) / 4];
+#define tmpList (reinterpret_cast<TmpList *>(tmpListArea))
+			fn_80215630(tmpList, SakensPriorityListFns<Sound>::Ctor(), SakensPriorityListFns<Sound>::Dtor(), sizeof(TmpList), Sound::PRIORITY_MAX + 1);
+#endif
 
 			while (!mPriorityList.IsEmpty())
 			{
@@ -163,6 +181,10 @@ namespace nw4r { namespace snd { namespace detail
 					mPriorityList.PushBack(&front);
 				}
 			}
+#ifdef SAKENS_FN
+			fn_80215728(tmpList, SakensPriorityListFns<Sound>::Dtor(), sizeof(TmpList), Sound::PRIORITY_MAX + 1);
+#undef tmpList
+#endif
 		}
 
 		void RemovePriorityList(Sound *sound) { mPriorityList.Erase(sound); }

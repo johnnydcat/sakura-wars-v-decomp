@@ -49,7 +49,11 @@ public:
 
 private:
     mutable OSMutex mMutex;   // at 0x0
+#ifndef SAKENS_FN
     const SoundArchive &mArc; // at 0x18
+#else
+    const SoundArchive *mArc; // at 0x18 (the constructor is fn_802A3B70: see nw4r/sakens_fn.h)
+#endif
     u8 mStreamArea[512];      // at 0x1C
     ut::FileStream *mStream;  // at 0x21C
 };

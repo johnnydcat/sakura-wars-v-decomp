@@ -98,7 +98,11 @@ namespace nw4r { namespace snd
 			{
 			}
 
+#ifndef SAKENS_FN
 			virtual ~SeqNoteOnCallback() {}
+#else
+			virtual ~SeqNoteOnCallback();
+#endif
 
 			// virtual function ordering
 			// vtable NoteOnCallback
@@ -122,7 +126,11 @@ namespace nw4r { namespace snd
 				mSoundArchivePlayer(player)
 			{
 			}
+#ifndef SAKENS_FN
 			virtual ~WsdCallback() {}
+#else
+			virtual ~WsdCallback();
+#endif
 
 			// virtual function ordering
 			// vtable detail::WsdPlayer::WsdCallback

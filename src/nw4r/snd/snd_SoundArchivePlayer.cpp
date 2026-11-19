@@ -1,5 +1,6 @@
 /* NW4R: from the Skyward Sword decomp (zeldaret/ss, CC0); here its functions from 0x802A44F0 to 0x802A6A7C
    are identical to the game's. */
+#define SAKENS_FN 1
 #include "nw4r/snd/snd_SoundArchivePlayer.h"
 
 /* Original source:
@@ -49,12 +50,15 @@
 #include "nw4r/ut/ut_algorithm.h"
 
 #include "nw4r/NW4RAssert.hpp"
+#include "nw4r/sakens_fn.h"
 
 /*******************************************************************************
  * functions
  */
 
 namespace nw4r { namespace snd {
+
+#ifdef SAKENS_SAP_PART_CTOR // this file's code from 0x802A41D0 (unit snd_SoundArchivePlayer_802A41D0.cpp)
 
 SoundArchivePlayer::SoundArchivePlayer() :
 	mSoundArchive			(nullptr),
@@ -74,10 +78,79 @@ SoundArchivePlayer::SoundArchivePlayer() :
 	detail::DisposeCallbackManager::GetInstance().RegisterDisposeCallback(this);
 }
 
-SoundArchivePlayer::~SoundArchivePlayer()
-{
-	detail::DisposeCallbackManager::GetInstance().UnregisterDisposeCallback(this);
+
+SoundArchivePlayer::SeqNoteOnCallback::~SeqNoteOnCallback() {}
+SoundArchivePlayer::WsdCallback::~WsdCallback() {}
+
+}} // namespace nw4r::snd
+
+/* The vtables, written out: their entries include the game's fn_802A2530 (detail_ConvertLabelStringToSoundId, kept by
+   the linker from an earlier file) and the thunks fn_802A6A80... (auto/text_802A6A80.c). */
+extern "C" {
+void __dt__Q34nw4r3snd18SoundArchivePlayerFv();
+void InvalidateData__Q34nw4r3snd18SoundArchivePlayerFPCvPCv();
+void InvalidateWaveData__Q34nw4r3snd18SoundArchivePlayerFPCvPCv();
+void fn_802A6AA0();	// thunks (this - 0xC) of the SoundStartable vtable part
+void fn_802A6A90();
+void fn_802A6A80();
+void fn_802A2530();	// SoundArchivePlayer::detail_ConvertLabelStringToSoundId(const char *)
+void detail_SetupSound__Q34nw4r3snd18SoundArchivePlayerFPQ34nw4r3snd11SoundHandleUlbPCQ44nw4r3snd14SoundStartable9StartInfo();
+void __dt__Q44nw4r3snd18SoundArchivePlayer11WsdCallbackFv();
+void GetWaveSoundData__Q44nw4r3snd18SoundArchivePlayer11WsdCallbackCFPQ44nw4r3snd6detail13WaveSoundInfoPQ44nw4r3snd6detail17WaveSoundNoteInfoPQ44nw4r3snd6detail8WaveInfoPCviiUl();
+void __dt__Q44nw4r3snd18SoundArchivePlayer17SeqNoteOnCallbackFv();
+void NoteOn__Q44nw4r3snd18SoundArchivePlayer17SeqNoteOnCallbackFPQ44nw4r3snd6detail9SeqPlayeriRCQ44nw4r3snd6detail10NoteOnInfo();
+
+void *__vt__Q34nw4r3snd18SoundArchivePlayer[] = {
+	nullptr, nullptr,
+	(void *)&__dt__Q34nw4r3snd18SoundArchivePlayerFv,
+	(void *)&InvalidateData__Q34nw4r3snd18SoundArchivePlayerFPCvPCv,
+	(void *)&InvalidateWaveData__Q34nw4r3snd18SoundArchivePlayerFPCvPCv,
+	nullptr, nullptr,	// SoundStartable part
+	(void *)&fn_802A6AA0,
+	(void *)&fn_802A6A90,
+	(void *)&fn_802A6A80,
+	(void *)&fn_802A2530,
+	(void *)&detail_SetupSound__Q34nw4r3snd18SoundArchivePlayerFPQ34nw4r3snd11SoundHandleUlbPCQ44nw4r3snd14SoundStartable9StartInfo,
+};
+void *__vt__Q44nw4r3snd18SoundArchivePlayer11WsdCallback[] = {
+	nullptr, nullptr,
+	(void *)&__dt__Q44nw4r3snd18SoundArchivePlayer11WsdCallbackFv,
+	(void *)&GetWaveSoundData__Q44nw4r3snd18SoundArchivePlayer11WsdCallbackCFPQ44nw4r3snd6detail13WaveSoundInfoPQ44nw4r3snd6detail17WaveSoundNoteInfoPQ44nw4r3snd6detail8WaveInfoPCviiUl,
+};
+void *__vt__Q44nw4r3snd18SoundArchivePlayer17SeqNoteOnCallback[] = {
+	nullptr, nullptr,
+	(void *)&__dt__Q44nw4r3snd18SoundArchivePlayer17SeqNoteOnCallbackFv,
+	(void *)&NoteOn__Q44nw4r3snd18SoundArchivePlayer17SeqNoteOnCallbackFPQ44nw4r3snd6detail9SeqPlayeriRCQ44nw4r3snd6detail10NoteOnInfo,
+};
 }
+
+#else // the rest of the file (from 0x802A44F0: unit snd_SoundArchivePlayer.cpp)
+
+}} // namespace nw4r::snd
+
+extern "C" void *__vt__Q34nw4r3snd18SoundArchivePlayer[];
+
+/* SoundArchivePlayer::~SoundArchivePlayer() { DisposeCallbackManager::GetInstance().UnregisterDisposeCallback(this); }
+   written out (with its member destructors: the SoundInstanceManagers' priority lists) so that this part of the file
+   needs no vtable of its own. */
+extern "C" void *__dt__Q34nw4r3snd18SoundArchivePlayerFv(void *p, int flag)
+{
+	if (p)
+	{
+		*(void **)((u8 *)p + 0x8) = __vt__Q34nw4r3snd18SoundArchivePlayer;
+		*(void **)((u8 *)p + 0xC) = &__vt__Q34nw4r3snd18SoundArchivePlayer[5];
+		nw4r::snd::detail::DisposeCallbackManager::GetInstance().UnregisterDisposeCallback(
+			static_cast<nw4r::snd::detail::DisposeCallback *>(static_cast<nw4r::snd::SoundArchivePlayer *>(p)));
+		{ u8 *m = (u8 *)p + 0x94; if (m) { u8 *l = m + 4; if (l) fn_802B1800(l, 0); } }
+		{ u8 *m = (u8 *)p + 0x6C; if (m) { u8 *l = m + 4; if (l) fn_802B1800(l, 0); } }
+		{ u8 *m = (u8 *)p + 0x44; if (m) { u8 *l = m + 4; if (l) fn_802B1800(l, 0); } }
+		if (flag > 0)
+			fn_8000D810(p);
+	}
+	return p;
+}
+
+namespace nw4r { namespace snd {
 
 bool SoundArchivePlayer::IsAvailable() const
 {
@@ -275,7 +348,9 @@ detail::PlayerHeap *SoundArchivePlayer::CreatePlayerHeap(void **buffer,
 	void *buf = *buffer;
 	*buffer = ep;
 
-	detail::PlayerHeap *playerHeap = new (buf) detail::PlayerHeap;
+	detail::PlayerHeap *playerHeap = static_cast<detail::PlayerHeap *>(buf); // new (buf) detail::PlayerHeap
+	if (buf)
+		playerHeap = static_cast<detail::PlayerHeap *>(fn_8029E5A0(buf));
 	*buffer = ut::RoundUp(*buffer, 32);
 
 	ep = ut::RoundUp(ut::AddOffsetToPtr(*buffer, heapSize), 4);
@@ -314,7 +389,9 @@ bool SoundArchivePlayer::SetupSoundPlayer(SoundArchive const *arc,
 	for (u32 playerId = 0; playerId < playerCount;
 	     playerId++, ptr += sizeof(SoundPlayer))
 	{
-		SoundPlayer *player = new (ptr) SoundPlayer;
+		SoundPlayer *player = reinterpret_cast<SoundPlayer *>(ptr); // new (ptr) SoundPlayer
+		if (ptr)
+			player = static_cast<SoundPlayer *>(fn_802A6DE0(ptr));
 
 		SoundArchive::PlayerInfo playerInfo;
 		if (!arc->ReadPlayerInfo(playerId, &playerInfo))
@@ -348,7 +425,7 @@ bool SoundArchivePlayer::SetupSoundPlayer(SoundArchive const *arc,
 bool SoundArchivePlayer::CreateGroupAddressTable(SoundArchive const *arc,
                                                  void **buffer, void *endp)
 {
-	u32 requireSize = sizeof(u32) + sizeof(GroupAddress) * arc->GetGroupCount();
+	u32 requireSize = sizeof(u32) + sizeof(GroupAddress) * fn_802A2610(arc); // arc->GetGroupCount() (called directly: through the inline forwarder the sum gets folded)
 
 	void *ep = ut::RoundUp(ut::AddOffsetToPtr(*buffer, requireSize), 4);
 
@@ -373,7 +450,7 @@ bool SoundArchivePlayer::CreateFileAddressTable(SoundArchive const *arc,
                                                 void **buffer, void *endp)
 {
 	u32 requireSize =
-		sizeof(u32) + sizeof(FileAddress) * arc->detail_GetFileCount();
+		sizeof(u32) + sizeof(FileAddress) * fn_802A26D0(arc); // arc->detail_GetFileCount()
 
 	void *ep = ut::RoundUp(ut::AddOffsetToPtr(*buffer, requireSize), 4);
 
@@ -1048,7 +1125,7 @@ SoundStartable::StartResult SoundArchivePlayer::PrepareSeqImpl(
 				return START_ERR_INVALID_SEQ_START_LOCATION_LABEL;
 		}
 
-		seqOffset = detail::MmlParser::ParseAllocTrack(
+		seqOffset = fn_8029E360( // detail::MmlParser::ParseAllocTrack( (called directly: argument order)
 			seqFileReader.GetBaseAddress(), seqOffset, &allocTrack);
 	}
 
@@ -1084,7 +1161,7 @@ SoundStartable::StartResult SoundArchivePlayer::PrepareSeqImpl(
 		if (!fileStream)
 			return START_ERR_CANNOT_OPEN_FILE;
 
-		if (heap->GetFreeSize() < fileStream->GetSize())
+		if (fn_8029E790(heap) < fileStream->GetSize()) // heap->GetFreeSize() (called directly: evaluation order)
 		{
 			fileStream->Close();
 			return SoundStartable::START_ERR_NOT_ENOUGH_PLAYER_HEAP;
@@ -1181,8 +1258,8 @@ SoundStartable::StartResult SoundArchivePlayer::PrepareSeqImpl(
 	{
 		detail::SeqFileReader seqFileReader(seqFile);
 
-		sound->Prepare(seqFileReader.GetBaseAddress(), seqOffset, seqOffsetType,
-		               startOffset);
+		fn_802A0A50(sound, seqFileReader.GetBaseAddress(), seqOffset, seqOffsetType, // sound->Prepare( (called directly: argument order)
+		            startOffset);
 	}
 	else
 	{
@@ -1524,3 +1601,5 @@ bool SoundArchivePlayer::WsdCallback::GetWaveSoundData(
 }
 
 }} // namespace nw4r::snd
+
+#endif // SAKENS_SAP_PART_CTOR

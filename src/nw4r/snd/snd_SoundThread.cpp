@@ -1,5 +1,6 @@
 /* NW4R: from the Skyward Sword decomp (zeldaret/ss, CC0); here its functions from 0x802A7B20 to 0x802A8120
    are identical to the game's. */
+#define SAKENS_FN 1
 #include "nw4r/snd/snd_SoundThread.h"
 
 /* Original source:
@@ -28,6 +29,7 @@
 #include <rvl/OS/OSTime.h>
 
 #include "nw4r/NW4RAssert.hpp"
+#include "nw4r/sakens_fn.h"
 
 /*******************************************************************************
  * functions

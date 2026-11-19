@@ -84,6 +84,9 @@ namespace detail
 		public:
 			// cdtors
 			StrmHeaderLoadTask();
+#ifdef SAKENS_FN
+			virtual ~StrmHeaderLoadTask(); // written out in snd_StrmPlayer.cpp
+#endif
 
 			// virtual function ordering
 			// vtable Task
@@ -111,6 +114,9 @@ namespace detail
 		public:
 			// cdtors
 			StrmDataLoadTask();
+#ifdef SAKENS_FN
+			virtual ~StrmDataLoadTask(); // written out in snd_StrmPlayer.cpp
+#endif
 
 			// virtual function ordering
 			// vtable Task

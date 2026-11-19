@@ -184,6 +184,9 @@ namespace nw4r { namespace snd { namespace detail
 	public:
 		// cdtors
 		BankFileReader(void const *bankData);
+#ifdef SAKENS_FN
+		BankFileReader() {} // (for Bank's constructor forwarder in nw4r/sakens_fn.h)
+#endif
 
 		// methods
 		bool ReadInstInfo(InstInfo *instInfo, int prgNo, int key,
