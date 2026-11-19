@@ -779,7 +779,88 @@ MSL_C/text_80224590.c:
 	.sdata2     start:0x80574F68 end:0x80574F70
 
 MetroTRK/text_80224880.c:
-	.text       start:0x80224880 end:0x80229948
+	.text       start:0x80224880 end:0x802248A0
+
+MetroTRK/text_802248A0.c:
+	.text       start:0x802248A0 end:0x80224B18
+
+MetroTRK/text_80224B18.c:
+	.text       start:0x80224B18 end:0x80224B54
+
+MetroTRK/text_80224B54.c:
+	.text       start:0x80224B54 end:0x80224D90
+
+MetroTRK/text_80224D90.c:
+	.text       start:0x80224D90 end:0x80224DC8
+
+MetroTRK/text_80224DC8.c:
+	.text       start:0x80224DC8 end:0x80224E04
+
+MetroTRK/text_80224E04.c:
+	.text       start:0x80224E04 end:0x80224EF0
+
+MetroTRK/text_80224EF0.c:
+	.text       start:0x80224EF0 end:0x80225154
+
+MetroTRK/text_80225154.c:
+	.text       start:0x80225154 end:0x80225274
+	.data       start:0x8040C0F8 end:0x8040C168
+
+MetroTRK/text_80225274.c:
+	.text       start:0x80225274 end:0x80225598
+	.data       start:0x8040C168 end:0x8040C1A8
+
+MetroTRK/text_80225598.c:
+	.text       start:0x80225598 end:0x80225934
+	.data       start:0x8040C1A8 end:0x8040C290
+
+MetroTRK/text_80225934.c:
+	.text       start:0x80225934 end:0x802259C4
+
+MetroTRK/text_802259C4.c:
+	.text       start:0x802259C4 end:0x80225B60
+	.data       start:0x8040C290 end:0x8040C2B0
+
+MetroTRK/text_80225B60.c:
+	.text       start:0x80225B60 end:0x80225CB0
+	.data       start:0x8040C2B0 end:0x8040C2D0
+
+MetroTRK/text_80225CB0.c:
+	.text       start:0x80225CB0 end:0x80225DF8
+
+MetroTRK/text_80225DF8.c:
+	.text       start:0x80225DF8 end:0x80225E14
+
+MetroTRK/text_80225E14.c:
+	.text       start:0x80225E14 end:0x80226438
+	.data       start:0x8040C2D0 end:0x8040C318
+
+MetroTRK/text_80226438.c:
+	.text       start:0x80226438 end:0x8022646C
+
+MetroTRK/text_8022646C.c:
+	.text       start:0x8022646C end:0x80226794
+
+MetroTRK/text_80226794.c:
+	.text       start:0x80226794 end:0x802267F8
+	.data       start:0x8040C318 end:0x8040C340
+
+MetroTRK/text_802267F8.c:
+	.text       start:0x802267F8 end:0x80227004
+	.data       start:0x8040C340 end:0x8040C368
+
+MetroTRK/text_80227004.c:
+	.text       start:0x80227004 end:0x80227F88
+	.data       start:0x8040C368 end:0x8040C3D0
+
+MetroTRK/text_80227F88.c:
+	.text       start:0x80227F88 end:0x80228114
+
+MetroTRK/text_80228114.c:
+	.text       start:0x80228114 end:0x80229938
+
+MetroTRK/text_80229938.c:
+	.text       start:0x80229938 end:0x80229948
 
 CRI/text_80229948.c:
 	.text       start:0x80229948 end:0x80229AA0
