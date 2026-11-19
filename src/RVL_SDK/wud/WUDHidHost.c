@@ -1,7 +1,17 @@
-/* Wii SDK: 0x802D3370 to 0x802D33D0. From the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0);
-   identical code here (every function in it matches). */
+/* Wii SDK: 0x802D2DF0 to 0x802D33D0. From the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0), updated to this
+   game's SDK (Feb 2009): WUDHidHostCallback (fn_802D2DF0) reaches WUD.c's handle tables and _work through accessor
+   functions, moves only Nintendo RVL-CNT standard devices when fn_802CC9D0() is set, and its cases are in the ROM's order. */
 /* data the game's other units name by address */
 #define _wcb lbl_804AA480
+/* names this game's symbols.txt has for WUD.c's functions */
+#define WUDiGetDevInfo fn_802D1110
+#define WUDiRemoveDevice fn_802D0F90
+#define WUDiMoveTopSmpDevInfoPtr fn_802D11F0
+#define WUDiMoveBottomSmpDevInfoPtr fn_802D1310
+#define WUDiMoveTopOfDisconnectedSmpDevice fn_802D1430
+#define WUDiMoveTopStdDevInfoPtr fn_802D15A0
+#define WUDiMoveBottomStdDevInfoPtr fn_802D16C0
+#define WUDiMoveTopOfDisconnectedStdDevice fn_802D17E0
 #include "revolution.h"
 #include "revolution/bte.h"
 #include "revolution/os/OSInterrupt.h"
@@ -25,7 +35,15 @@ typedef struct WUD_HH_EVT15 {
     } devices[];           // at 0x6
 } WUD_HH_EVT15;
 
-void WUDHidHostCallback(tBTA_HH_EVT event, tBTA_HH* pData) {
+/* WUD.c's accessors (this SDK reaches its tables through them) */
+WUDDevInfo* fn_802D2C30(void);                   /* &_work */
+void fn_802D2D70(u8 handle, BD_ADDR_PTR addr);   /* _dev_handle_to_bda[handle] = addr */
+BD_ADDR_PTR fn_802D2D90(u8 handle);              /* _dev_handle_to_bda[handle] */
+void fn_802D2DB0(u8 handle, u16 size);           /* _dev_handle_queue_size[handle] = size */
+void fn_802D2DD0(u8 handle, u16 num);            /* _dev_handle_notack_num[handle] = num */
+BOOL fn_802CC9D0(void);
+
+void fn_802D2DF0(tBTA_HH_EVT event, tBTA_HH* pData) {
     WUDCB* p = &_wcb;
     WUDDevInfo* pInfo;
     tBTA_HH_CONN* pConn;
@@ -55,7 +73,7 @@ void WUDHidHostCallback(tBTA_HH_EVT event, tBTA_HH* pData) {
                    pConn->bda[4], pConn->bda[5]);
 
         if (pConn->status == BTA_HH_OK) {
-            pInfo = &_work;
+            pInfo = fn_802D2C30();
 
             if (WUD_BDCMP(pInfo->devAddr, pConn->bda) != 0) {
                 pInfo = WUDiGetDevInfo(pConn->bda);
@@ -79,16 +97,16 @@ void WUDHidHostCallback(tBTA_HH_EVT event, tBTA_HH* pData) {
 
             pInfo = WUDiGetDevInfo(pConn->bda);
             if (pInfo == NULL) {
-                pInfo = &_work;
+                pInfo = fn_802D2C30();
             }
 
-            _dev_handle_to_bda[pConn->handle] = pInfo->devAddr;
-            _dev_handle_queue_size[pConn->handle] = 0;
-            _dev_handle_notack_num[pConn->handle] = 0;
+            fn_802D2D70(pConn->handle, pInfo->devAddr);
+            fn_802D2DB0(pConn->handle, 0);
+            fn_802D2DD0(pConn->handle, 0);
 
             if (pInfo->sync_type == 3 || pInfo->sync_type == 1) {
                 WUDiMoveTopSmpDevInfoPtr(pInfo);
-            } else {
+            } else if (!fn_802CC9D0() || (fn_802CC9D0() && memcmp(pInfo->conf.devName, "Nintendo RVL-CNT", 16) == 0)) {
                 WUDiMoveTopStdDevInfoPtr(pInfo);
             }
 
@@ -101,8 +119,9 @@ void WUDHidHostCallback(tBTA_HH_EVT event, tBTA_HH* pData) {
             DEBUGPrint("error code: %d\n", pConn->status);
 
             if (p->syncState != 0) {
-                if (!memcmp(pConn->bda, _work.devAddr, 6)) {
-                    if (_work.status == 2) {
+                pInfo = fn_802D2C30();
+                if (!memcmp(pConn->bda, pInfo->devAddr, 6)) {
+                    if (pInfo->status == 2) {
                         if (WUDiGetDevInfo(pConn->bda) && pConn->status == 12) {
                             WUDiRemoveDevice(pConn->bda);
                             p->linkedNum--;
@@ -139,22 +158,78 @@ void WUDHidHostCallback(tBTA_HH_EVT event, tBTA_HH* pData) {
 
         DEBUGPrint("device handle : %d   status = %d\n", pCbData->handle, pCbData->status);
 
-        pInfo = WUDiGetDevInfo(_dev_handle_to_bda[pCbData->handle]);
+        pInfo = WUDiGetDevInfo(fn_802D2D90(pCbData->handle));
         if (pInfo != NULL) {
             if (pInfo->sync_type == 3 || pInfo->sync_type == 1) {
                 WUDiMoveTopOfDisconnectedSmpDevice(pInfo);
-            } else {
+            } else if (!fn_802CC9D0() || (fn_802CC9D0() && memcmp(pInfo->conf.devName, "Nintendo RVL-CNT", 16) == 0)) {
                 WUDiMoveTopOfDisconnectedStdDevice(pInfo);
             }
         }
 
-        _dev_handle_to_bda[pCbData->handle] = NULL;
-        _dev_handle_queue_size[pCbData->handle] = 0;
-        _dev_handle_notack_num[pCbData->handle] = 0;
+        fn_802D2D70(pCbData->handle, NULL);
+        fn_802D2DB0(pCbData->handle, 0);
+        fn_802D2DD0(pCbData->handle, 0);
 
         if (p->hidConnCB != NULL) {
             p->hidConnCB(pInfo, FALSE);
         }
+        break;
+    }
+
+    case BTA_HH_ADD_DEV_EVT: {
+        pConn = &pData->dev_info;
+
+        DEBUGPrint("BTA_HH_ADD_DEV_EVT\n");
+
+        // clang-format off
+        DEBUGPrint("result: %d, handle: %d, addr: %02x:%02x:%02x:%02x:%02x:%02x\n",
+                   pConn->status, pConn->handle,
+                   pConn->bda[0], pConn->bda[1], pConn->bda[2],
+                   pConn->bda[3], pConn->bda[4], pConn->bda[5]);
+        // clang-format on
+
+        pInfo = WUDiGetDevInfo(pConn->bda);
+        pInfo->devHandle = pConn->handle;
+        fn_802D2D70(pConn->handle, pInfo->devAddr);
+        fn_802D2DB0(pConn->handle, 0);
+        fn_802D2DD0(pConn->handle, 0);
+        break;
+    }
+
+    case BTA_HH_RMV_DEV_EVT: {
+        pConn = &pData->dev_info;
+
+        DEBUGPrint("BTA_HH_RMV_DEV_EVT\n");
+
+        // clang-format off
+        DEBUGPrint("result: %d, handle: %d, addr: %02x:%02x:%02x:%02x:%02x:%02x\n",
+            pConn->status, pConn->handle,
+            pConn->bda[0], pConn->bda[1], pConn->bda[2],
+            pConn->bda[3], pConn->bda[4], pConn->bda[5]);
+        // clang-format on
+        break;
+    }
+
+    case WUD_HH_CUSTOM_EVT: {
+        pEvt15 = (WUD_HH_EVT15*)pData;
+
+        p->bufferStatus0 = pEvt15->status0;
+        p->bufferStatus1 = pEvt15->status1;
+
+        if (p->linkedNum < pEvt15->linkedNum) {
+            OSReport("WARNING: link num count is modified.\n");
+            p->linkedNum = pEvt15->linkedNum;
+        }
+
+        for (i = 0; i < pEvt15->linkedNum; i++) {
+            if (pEvt15->devices[i].handle < WUD_MAX_DEV_ENTRY) {
+                fn_802D2DB0(pEvt15->devices[i].handle, pEvt15->devices[i].queueSize);
+
+                fn_802D2DD0(pEvt15->devices[i].handle, pEvt15->devices[i].notAckNum);
+            }
+        }
+
         break;
     }
 
@@ -190,64 +265,8 @@ void WUDHidHostCallback(tBTA_HH_EVT event, tBTA_HH* pData) {
         break;
     }
 
-    case BTA_HH_ADD_DEV_EVT: {
-        pConn = &pData->dev_info;
-
-        DEBUGPrint("BTA_HH_ADD_DEV_EVT\n");
-
-        // clang-format off
-        DEBUGPrint("result: %d, handle: %d, addr: %02x:%02x:%02x:%02x:%02x:%02x\n",
-                   pConn->status, pConn->handle,
-                   pConn->bda[0], pConn->bda[1], pConn->bda[2],
-                   pConn->bda[3], pConn->bda[4], pConn->bda[5]);
-        // clang-format on
-
-        pInfo = WUDiGetDevInfo(pConn->bda);
-        pInfo->devHandle = pConn->handle;
-        _dev_handle_to_bda[pConn->handle] = pInfo->devAddr;
-        _dev_handle_queue_size[pConn->handle] = 0;
-        _dev_handle_notack_num[pConn->handle] = 0;
-        break;
-    }
-
-    case BTA_HH_RMV_DEV_EVT: {
-        pConn = &pData->dev_info;
-
-        DEBUGPrint("BTA_HH_RMV_DEV_EVT\n");
-
-        // clang-format off
-        DEBUGPrint("result: %d, handle: %d, addr: %02x:%02x:%02x:%02x:%02x:%02x\n",
-            pConn->status, pConn->handle,
-            pConn->bda[0], pConn->bda[1], pConn->bda[2],
-            pConn->bda[3], pConn->bda[4], pConn->bda[5]);
-        // clang-format on
-        break;
-    }
-
     case BTA_HH_VC_UNPLUG_EVT: {
         DEBUGPrint("BTA_HH_VS_UNPLUG_EVT\n");
-        break;
-    }
-
-    case WUD_HH_CUSTOM_EVT: {
-        pEvt15 = (WUD_HH_EVT15*)pData;
-
-        p->bufferStatus0 = pEvt15->status0;
-        p->bufferStatus1 = pEvt15->status1;
-
-        if (p->linkedNum < pEvt15->linkedNum) {
-            OSReport("WARNING: link num count is modified.\n");
-            p->linkedNum = pEvt15->linkedNum;
-        }
-
-        for (i = 0; i < pEvt15->linkedNum; i++) {
-            if (pEvt15->devices[i].handle < WUD_MAX_DEV_ENTRY) {
-                _dev_handle_queue_size[pEvt15->devices[i].handle] = pEvt15->devices[i].queueSize;
-
-                _dev_handle_notack_num[pEvt15->devices[i].handle] = pEvt15->devices[i].notAckNum;
-            }
-        }
-
         break;
     }
     }

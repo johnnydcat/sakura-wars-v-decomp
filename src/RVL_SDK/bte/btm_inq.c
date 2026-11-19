@@ -1,5 +1,5 @@
 /* Wii SDK (bte, Bluetooth stack): 0x802E2BAC to 0x802E4644. From the Super Mario Galaxy decomp (SMGCommunity/Petari,
-   CC0), which adapted Broadcom's bluedroid (notice below); identical code here, built with GC/3.0a3. */
+   CC0), which adapted Broadcom's bluedroid (notice below); identical code here, built with GC/3.0a3; this game's version lacks the periodic-inquiry functions. */
 #include <btm_api.h>
 
 /* Original source:
@@ -252,80 +252,8 @@ tBTM_DISC_MODE BTM_ReadDiscoverability(UINT16* p_window, UINT16* p_interval) {
     return btm_cb.btm_inq_vars.discoverable_mode;
 }
 
-tBTM_STATUS BTM_SetPeriodicInquiryMode(tBTM_INQ_PARMS* p_inqparms, UINT16 max_delay, UINT16 min_delay, tBTM_INQ_RESULTS_CB* p_results_cb) {
-    tBTM_STATUS status;
-    tBTM_INQUIRY_VAR_ST* p_inq = &btm_cb.btm_inq_vars;
-
-    BTM_TRACE(API,
-              "BTM_SetPeriodicInquiryMode: mode: %d, dur: %d, rsps: %d, flt: "
-              "%d, min: %d, max: %d",
-              p_inqparms->mode, p_inqparms->duration, p_inqparms->max_resps, p_inqparms->filter_cond_type, min_delay, max_delay);
-
-    if (!BTM_IsDeviceUp())
-        return BTM_WRONG_MODE;
-
-    if (p_inq->inq_active || p_inq->inqfilt_active)
-        return BTM_BUSY;
-
-    if (p_inqparms->mode != BTM_GENERAL_INQUIRY && p_inqparms->mode != BTM_LIMITED_INQUIRY) {
-        return BTM_ILLEGAL_VALUE;
-    }
-
-    if (p_inqparms->duration < BTM_MIN_INQUIRY_LENGTH || p_inqparms->duration > BTM_MAX_INQUIRY_LENGTH || min_delay <= p_inqparms->duration ||
-        min_delay < BTM_PER_INQ_MIN_MIN_PERIOD || min_delay > BTM_PER_INQ_MAX_MIN_PERIOD || max_delay <= min_delay ||
-        max_delay < BTM_PER_INQ_MIN_MAX_PERIOD || max_delay > BTM_PER_INQ_MAX_MAX_PERIOD) {
-        return BTM_ILLEGAL_VALUE;
-    }
-
-    p_inq->inqparms = *p_inqparms;
-    p_inq->per_min_delay = min_delay;
-    p_inq->per_max_delay = max_delay;
-    p_inq->inq_cmpl_info.num_resp = 0;
-    p_inq->p_inq_results_cb = p_results_cb;
-
-    p_inq->inq_active = p_inqparms->mode == BTM_LIMITED_INQUIRY ? BTM_LIMITED_INQUIRY_ACTIVE | BTM_PERIODIC_INQUIRY_ACTIVE :
-                                                                  BTM_GENERAL_INQUIRY_ACTIVE | BTM_PERIODIC_INQUIRY_ACTIVE;
-
-    if (p_inqparms->filter_cond_type != BTM_CLR_INQUIRY_FILTER) {
-        p_inq->state = BTM_INQ_CLR_FILT_STATE;
-        p_inqparms->filter_cond_type = BTM_CLR_INQUIRY_FILTER;
-    } else {
-        p_inq->state = BTM_INQ_SET_FILT_STATE;
-    }
-
-    if ((status = btm_set_inq_event_filter(p_inqparms->filter_cond_type, &p_inqparms->filter_cond)) != BTM_CMD_STARTED) {
-        p_inq->p_inq_results_cb = NULL;
-        p_inq->state = BTM_INQ_INACTIVE_STATE;
-    }
-
-    return status;
-}
-
-tBTM_STATUS BTM_CancelPeriodicInquiry(void) {
-    tBTM_INQUIRY_VAR_ST* p_inq = &btm_cb.btm_inq_vars;
-    tBTM_STATUS status = BTM_SUCCESS;
-
-    BTM_TRACE(API, "BTM_CancelPeriodicInquiry called");
-
-    if (!BTM_IsDeviceUp())
-        return BTM_WRONG_MODE;
-
-    if (btm_cb.btm_inq_vars.inq_active & BTM_PERIODIC_INQUIRY_ACTIVE) {
-        btm_cb.btm_inq_vars.inq_active = BTM_INQUIRY_INACTIVE;
-        btm_cb.btm_inq_vars.p_inq_results_cb = NULL;
-
-        if (!btsnd_hcic_exit_per_inq())
-            status = BTM_NO_RESOURCES;
-
-        if (p_inq->inqfilt_active)
-            ++p_inq->pending_filt_complete_event;
-
-        p_inq->inqfilt_active = FALSE;
-        ++p_inq->inq_counter;
-    }
-
-    return status;
-}
+/* BTM_SetPeriodicInquiryMode and BTM_CancelPeriodicInquiry: not in this game's version of the stack (their trace
+   strings are not in its .data) */
 
 tBTM_STATUS BTM_SetConnectability(tBTM_CONN_MODE page_mode, UINT16 window, UINT16 interval) {
     void* p_buf;

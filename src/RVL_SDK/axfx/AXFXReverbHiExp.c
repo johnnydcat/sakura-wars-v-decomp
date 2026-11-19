@@ -1,5 +1,6 @@
 /* Wii SDK: 0x802D4490 to 0x802D52B4. From the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0);
-   identical code here (every function in it matches). */
+   identical code here (every function in it matches). This SDK also has AXFXReverbHiExpGetMemSize (the game's
+   linker strips it; it is why 32000.0f is the file's first .sdata2 constant), reconstructed. */
 #include "revolution/axfx.h"
 #include <cmath>
 #include <mem.h>
@@ -19,6 +20,28 @@ static BOOL __AllocDelayLine(AXFX_REVERBHI_EXP* reverb);
 static void __FreeDelayLine(AXFX_REVERBHI_EXP* reverb);
 static void __BzeroDelayLines(AXFX_REVERBHI_EXP* reverb);
 static BOOL __InitParams(AXFX_REVERBHI_EXP* reverb);
+
+s32 AXFXReverbHiExpGetMemSize(AXFX_REVERBHI_EXP* reverb) {
+    s32 size;
+    u32 i;
+
+    size = __EarlySizeTable[8 - 1][2];
+    size += (u32)(reverb->preDelayTimeMax * (f32)32000);
+
+    for (i = 0; i < 3; i++) {
+        size += __FilterSizeTable[6][i];
+    }
+
+    for (i = 0; i < 2; i++) {
+        size += __FilterSizeTable[6][3 + i];
+    }
+
+    for (i = 0; i < 3; i++) {
+        size += __FilterSizeTable[6][5 + i];
+    }
+
+    return size * sizeof(f32) * 3;
+}
 
 BOOL AXFXReverbHiExpInit(AXFX_REVERBHI_EXP* reverb) {
     u32 ch, i;
@@ -330,6 +353,7 @@ static void __FreeDelayLine(AXFX_REVERBHI_EXP* reverb) {
 }
 
 static BOOL __InitParams(AXFX_REVERBHI_EXP* reverb) {
+    f32 exponent;
     u32 ch, i;
 
     if (reverb->earlyMode >= 8)
@@ -377,7 +401,8 @@ static BOOL __InitParams(AXFX_REVERBHI_EXP* reverb) {
     for (i = 0; i < 3; i++) {
         reverb->combPos[i] = 0;
         reverb->combLength[i] = __FilterSizeTable[reverb->fusedMode][i];
-        reverb->combCoef[i] = pow(10.0f, (-3.0f * (f32)(reverb->combLength[i]) / (f32)(reverb->fusedTime * 32000)));
+        exponent = -3.0f * (f32)(reverb->combLength[i]) / (f32)(reverb->fusedTime * 32000);
+        reverb->combCoef[i] = pow(10.0f, exponent);
     }
 
     for (i = 0; i < 2; i++) {

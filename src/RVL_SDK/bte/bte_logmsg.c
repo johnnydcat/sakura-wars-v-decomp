@@ -1,5 +1,7 @@
 /* Wii SDK: 0x802D86C0 to 0x802D8858. From the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0);
    identical code here (every function in it matches). */
+/* vsprintf: the game's symbols name it fn_8021AC84 */
+#define vsprintf fn_8021AC84
 #include <bte.h>
 
 /* Original source:

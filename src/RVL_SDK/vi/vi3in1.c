@@ -1,5 +1,16 @@
-/* Wii SDK: from the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0); here its functions from 0x802BD4A0 to 0x802BE5A0
-   are identical to the game's. */
+/* Wii SDK: 0x802BD4A0 to 0x802BEBD0. From the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0), updated to this
+   game's SDK (Feb 2009): new __VISetGamma1_0; __VISetRevolutionModeSimple also clears lbl_805702FC; VISetCGMS (stripped
+   by the linker, its strings are in the game's .data); __VISetYUVSEL is inlined into __VISetRevolutionModeSimple.
+   The I2C functions it calls (WaitMicroTime, __VISendI2CData) are in their own file before it (text_802BCB80.c). */
+/* names this game's symbols.txt has for these functions */
+#define WaitMicroTime fn_802BCB80
+#define __VISendI2CData fn_802BCF60
+#define __VISetGamma1_0 fn_802BE5A0
+#define __VISetGamma fn_802BE5B0
+#define __VISetTrapFilter fn_802BE5D0
+#define __VISetRGBOverDrive fn_802BE630
+#define VISetRGBModeImm fn_802BE6C0
+#define __VISetRevolutionModeSimple fn_802BE720
 #include "revolution/vi.h"
 #include "revolution/os.h"
 
@@ -513,7 +524,7 @@ VIMacroVisionObj VIZeroACPType = {
 extern s32 __VISendI2CData(u8, u8 *, s32);
 extern void WaitMicroTime(s32);
 
-void __VISetYUVSEL(VIBool outsel) NO_INLINE {
+void __VISetYUVSEL(VIBool outsel) {
     u8 buffer[2];
     u32 tv;
 
@@ -578,6 +589,22 @@ void __VISetCGMS(void) {
     buffer[2] = __wd2;
     __VISendI2CData((u8)0xE0, buffer, 3);
     WaitMicroTime(2);
+}
+
+void VISetCGMS(u8 wd0, u8 wd1, u8 wd2) {
+    if ((wd2 & 0xC) != 0 && VIGetDTVStatus() != 0 && VIGetScanMode() == VI_PROGRESSIVE) {
+        OSPanic("vi3in1.c", 284, "VISetCGMS(): Tried to set APS Trigger bit(WORD2[3:2]) \nwhen the scan is progressive in DTV mode, which is forbidden\n");
+    }
+
+    if ((__wd0 == wd0) && (__wd1 == wd1) && (__wd2 == wd2)) {
+        return;
+    }
+
+    __wd0 = wd0;
+    __wd1 = wd1;
+    __wd2 = wd2;
+
+    Vdac_Flag_Changed |= 1;
 }
 
 void __VISetCGMSClear(void) {
@@ -740,6 +767,10 @@ void __VISetGammaImm(VIGammaObj *gamma) {
     WaitMicroTime(2);
 }
 
+void __VISetGamma1_0(void) {
+    __VISetGammaImm(&gammaSet[VI_GM_1_0]);
+}
+
 static VIGamma __gamma;
 void __VISetGamma(void) {
     __VISetGammaImm(&gammaSet[__gamma]);
@@ -856,6 +887,9 @@ void __VISetRGBModeImm(void) {
     __VISetVideoMode(VI_VMODE_RGB, VI_DISABLE);
 }
 
+/* new in this SDK, cleared after the encoder is set up (no use left in this game) */
+static u32 lbl_805702FC;
+
 void __VISetRevolutionModeSimple(void) {
     u32 dtv;
     
@@ -876,4 +910,5 @@ void __VISetRevolutionModeSimple(void) {
     __VISetRGBOverDrive();
     __VISetTrapFilterImm(VI_DISABLE);
     __VISetGammaImm(&gammaSet[VI_GM_1_0]);
+    lbl_805702FC = 0;
 }

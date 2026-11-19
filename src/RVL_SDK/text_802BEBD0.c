@@ -1,4 +1,4 @@
-/* Functions from 0x802BE5A0 to 0x802BFA2C, a part of text_802BE5A0.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x802BEBD0 to 0x802BFA2C, a part of text_802BE5A0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #pragma push
 #pragma dont_inline off
@@ -1300,216 +1300,25 @@ void __VISetMacrovision(void);
 
 M2C_UNK __VISetGammaImm(void *arg0);
 
-void fn_802BE5A0(void) {
-    M2C_UNK __VISetGammaImm(void *);
-    extern u8 lbl_80416E40[];
+void fn_802BE5A0(void);
 
-    __VISetGammaImm(lbl_80416E40 + 0x154);
-}
+void fn_802BE5B0(void);
 
-void fn_802BE5B0(void) {
-    M2C_UNK __VISetGammaImm(void *);
-    extern u8 lbl_80416E40[];
-    extern s32 lbl_80570304;
+void fn_802BE5D0(void);
 
-    __VISetGammaImm(lbl_80416E40 + lbl_80570304 * 0x22);
-}
+void fn_802BE630(void);
 
-void fn_802BE5D0(void) {
-    void fn_802BCB80(s32);
-    M2C_UNK fn_802BCF60(u8, u8 *, s32);
-    extern u8 lbl_8056F62F;
-    u8 buf[2];
+void fn_802BE6C0(void);
 
-    buf[0] = 3;
-    if (lbl_8056F62F == 1) {
-        buf[1] = 0;
-    } else {
-        buf[1] = 1;
-    }
-    fn_802BCF60(0xE0, buf, 2);
-    fn_802BCB80(2);
-}
-
-void fn_802BE630(void) {
-    void fn_802BCB80(s32);
-    M2C_UNK fn_802BCF60(u8, u8 *, s32);
-    extern s32 lbl_80570300;
-    extern s32 lbl_8057030C;
-    u8 buf[2];
-
-    if (lbl_8057030C == 3) {
-        buf[0] = 0xA;
-        buf[1] = (lbl_80570300 << 1) | 1;
-        fn_802BCF60(0xE0, buf, 2);
-        fn_802BCB80(2);
-    } else {
-        buf[0] = 0xA;
-        buf[1] = 0;
-        fn_802BCF60(0xE0, buf, 2);
-        fn_802BCB80(2);
-    }
-}
-
-void fn_802BE6C0(void) {
-    extern s32 lbl_805702F8;
-    lbl_805702F8 |= 0x80;
-}
-
-void __VISetRGBModeImm(void) {
-    void fn_802BCB80(s32);
-    M2C_UNK fn_802BCF60(u8, u8 *, s32);
-    extern s32 lbl_8057030C;
-    u8 buf[2];
-
-    lbl_8057030C = 3;
-    buf[0] = 1;
-    buf[1] = 3;
-    fn_802BCF60(0xE0, buf, 2);
-    fn_802BCB80(2);
-}
+void __VISetRGBModeImm(void);
 
 #pragma push
 #pragma dont_inline on
-void fn_802BE720(void) {
-    void fn_802BCB80(s32);
-    M2C_UNK fn_802BCF60(u8, u8 *, s32);
-    u32 VIGetDTVStatus(void);
-    M2C_UNK __VISetGammaImm(void *);
-    extern u8 lbl_80416E40[];
-    extern u8 lbl_804A6758[];
-    extern u8 lbl_8056F624, lbl_8056F625, lbl_8056F626;
-    extern u8 lbl_8056F627, lbl_8056F628, lbl_8056F629, lbl_8056F62A;
-    extern u8 lbl_8056F62B, lbl_8056F62C, lbl_8056F62D, lbl_8056F62E;
-    extern s32 lbl_805702F8, lbl_805702FC, lbl_80570300, lbl_8057030C;
-    u8 buf38[0x1B];
-    u8 buf30[5];
-    u8 buf2C[3];
-    u8 buf28[3];
-    u8 buf24[3];
-    u8 buf20[2];
-    u8 buf1C[2];
-    u8 buf18[2];
-    u8 buf14[2];
-    u8 buf10[2];
-    u8 buf0C[2];
-    u8 buf08[2];
-    u32 mode;
-    s32 i;
-
-    buf20[0] = 0x6A;
-    buf20[1] = 1;
-    fn_802BCF60(0xE0, buf20, 2);
-    fn_802BCB80(2);
-    buf1C[0] = 0x65;
-    buf1C[1] = 1;
-    fn_802BCF60(0xE0, buf1C, 2);
-    fn_802BCB80(2);
-
-    mode = VIGetDTVStatus();
-    switch (*(u32 *) 0x800000CC) {
-    case 1:
-    case 5:
-        lbl_8057030C = 2;
-        break;
-    case 2:
-        lbl_8057030C = 1;
-        break;
-    case 0:
-        lbl_8057030C = 0;
-        break;
-    default:
-        lbl_8057030C = 0;
-        break;
-    }
-    buf18[0] = 1;
-    buf18[1] = ((u8) mode << 5) | lbl_8057030C;
-    fn_802BCF60(0xE0, buf18, 2);
-    fn_802BCB80(2);
-
-    buf14[0] = 0;
-    buf14[1] = 0;
-    fn_802BCF60(0xE0, buf14, 2);
-    fn_802BCB80(2);
-
-    buf2C[0] = 0x71;
-    buf2C[1] = 0x8E;
-    buf2C[2] = 0x8E;
-    fn_802BCF60(0xE0, buf2C, 3);
-    fn_802BCB80(2);
-
-    buf10[0] = 2;
-    buf10[1] = 7;
-    fn_802BCF60(0xE0, buf10, 2);
-    fn_802BCB80(2);
-
-    lbl_8056F624 = 0;
-    lbl_8056F625 = 0;
-    lbl_8056F626 = 0;
-    buf28[0] = 5;
-    buf28[1] = 0;
-    buf28[2] = 0;
-    fn_802BCF60(0xE0, buf28, 3);
-    fn_802BCB80(2);
-
-    if (lbl_8056F627 != 0 || lbl_8056F628 != 0 || lbl_8056F629 != 0 || lbl_8056F62A != 0) {
-        lbl_8056F627 = 0;
-        lbl_8056F628 = 0;
-        lbl_8056F629 = 0;
-        lbl_8056F62A = 0;
-        lbl_805702F8 |= 2;
-    }
-    buf24[0] = 8;
-    buf24[1] = ((lbl_8056F628 & 0xF) << 4) | (lbl_8056F627 & 0xF);
-    buf24[2] = ((lbl_8056F62A & 7) << 3) | (lbl_8056F629 & 7);
-    fn_802BCF60(0xE0, buf24, 3);
-    fn_802BCB80(2);
-
-    if (lbl_8056F62B != 0 || lbl_8056F62C != 0 || lbl_8056F62D != 0 || lbl_8056F62E != 0) {
-        lbl_8056F62B = 0;
-        lbl_8056F62C = 0;
-        lbl_8056F62D = 0;
-        lbl_8056F62E = 0;
-        lbl_805702F8 |= 4;
-    }
-    buf30[0] = 0x7A;
-    buf30[1] = lbl_8056F62B & 0x7F;
-    buf30[2] = lbl_8056F62C & 0x7F;
-    buf30[3] = lbl_8056F62D & 0x7F;
-    buf30[4] = lbl_8056F62E & 0x7F;
-    fn_802BCF60(0xE0, buf30, 5);
-    fn_802BCB80(2);
-
-    buf38[0] = 0x40;
-    for (i = 1; i < 0x1B; i++) {
-        buf38[i] = lbl_804A6758[i - 1];
-    }
-    fn_802BCF60(0xE0, buf38, 0x1B);
-    fn_802BCB80(2);
-
-    if (lbl_80570300 != 0) {
-        lbl_80570300 = 0;
-        lbl_805702F8 |= 0x40;
-    }
-    if (lbl_8057030C == 3) {
-        buf0C[0] = 0xA;
-        buf0C[1] = (lbl_80570300 << 1) | 1;
-        fn_802BCF60(0xE0, buf0C, 2);
-        fn_802BCB80(2);
-    } else {
-        buf0C[0] = 0xA;
-        buf0C[1] = 0;
-        fn_802BCF60(0xE0, buf0C, 2);
-        fn_802BCB80(2);
-    }
-    buf08[0] = 3;
-    buf08[1] = 1;
-    fn_802BCF60(0xE0, buf08, 2);
-    fn_802BCB80(2);
-    __VISetGammaImm(lbl_80416E40 + 0x154);
-    lbl_805702FC = 0;
-}
+void fn_802BE720(void);
 #pragma pop
+#pragma cplusplus off
+void fn_802BEBD0(void);
+#pragma cplusplus reset
 void fn_802BEBD0(void) {
     extern u32 lbl_804A6778[];
     extern s32 lbl_80570314;
@@ -1532,6 +1341,9 @@ void fn_802BEBD0(void) {
 }
 
 #pragma global_optimizer off
+#pragma cplusplus off
+s32 fn_802BECB0(void);
+#pragma cplusplus reset
 s32 fn_802BECB0(void) {
 #pragma dont_inline on
     extern u32 lbl_804A6778[];
@@ -1598,6 +1410,9 @@ typedef struct Work802BEE30 {
 } Work802BEE30;
 
 #pragma scheduling 750
+#pragma cplusplus off
+void fn_802BEE30(s32 arg0, s32 arg1);
+#pragma cplusplus reset
 void fn_802BEE30(s32 arg0, s32 arg1) {
  extern const u32 lbl_80575260,lbl_80575268;
  extern const u16 lbl_80575264,lbl_8057526C;
@@ -1640,6 +1455,9 @@ void fn_802BEE30(s32 arg0, s32 arg1) {
 #pragma fp_contract reset
 #pragma fp_contract reset
 
+#pragma cplusplus off
+void fn_802BF030(s32 arg0, s32 arg1);
+#pragma cplusplus reset
 void fn_802BF030(s32 arg0, s32 arg1) {
     M2C_UNK fn_802C6AC0(s32, void *, s32, void (*)(s32, s32));
     void fn_802BEE30(s32, s32);
@@ -1654,6 +1472,9 @@ void fn_802BF030(s32 arg0, s32 arg1) {
     }
 }
 
+#pragma cplusplus off
+void fn_802BF070(s32 arg0, s32 arg1);
+#pragma cplusplus reset
 void fn_802BF070(s32 arg0, s32 arg1) {
     M2C_UNK fn_802C6AC0(s32, void *, s32, void (*)(s32, s32));
     extern u8 lbl_804A6B90[];
@@ -1668,6 +1489,9 @@ void fn_802BF070(s32 arg0, s32 arg1) {
     }
 }
 
+#pragma cplusplus off
+void fn_802BF0C0(s32 arg0, s32 arg1);
+#pragma cplusplus reset
 void fn_802BF0C0(s32 arg0, s32 arg1) {
     M2C_UNK fn_802C6B60(s32, void *, s32, s32, void (*)(s32, s32));
     M2C_UNK memset(void *, s32, s32);
@@ -1681,6 +1505,9 @@ void fn_802BF0C0(s32 arg0, s32 arg1) {
     }
 }
 
+#pragma cplusplus off
+void fn_802BF150(s32 arg0, s32 arg1);
+#pragma cplusplus reset
 void fn_802BF150(s32 arg0, s32 arg1) {
     M2C_UNK fn_802C6B60(s32, void *, s32, s32, void (*)(s32, s32));
     M2C_UNK memset(void *, s32, s32);
@@ -1697,6 +1524,9 @@ void fn_802BF150(s32 arg0, s32 arg1) {
     }
 }
 
+#pragma cplusplus off
+void fn_802BF200(s32 arg0, s32 arg1);
+#pragma cplusplus reset
 void fn_802BF200(s32 arg0, s32 arg1) {
     M2C_UNK fn_802C6B60(s32, void *, s32, s32, void (*)(s32, s32));
     M2C_UNK memset(void *, s32, s32);
@@ -1717,6 +1547,9 @@ void fn_802BF200(s32 arg0, s32 arg1) {
     }
 }
 
+#pragma cplusplus off
+void fn_802BF300(void);
+#pragma cplusplus reset
 void fn_802BF300(void) {
     M2C_UNK OSRegisterVersion(s32);
     s32 memset(void *, s32, s32);
@@ -1766,6 +1599,9 @@ void fn_802BF300(void) {
     }
 }
 
+#pragma cplusplus off
+s32 fn_802BF3F0(void);
+#pragma cplusplus reset
 s32 fn_802BF3F0(void) {
     M2C_UNK memset(void *, s32, s32);
     void fn_802BF300();
@@ -1780,11 +1616,17 @@ s32 fn_802BF3F0(void) {
     return fn_802C6B60(3, lbl_804A6C88, 0x24, 0x10, fn_802BF200) == 0;
 }
 
+#pragma cplusplus off
+s32 fn_802BF460(void);
+#pragma cplusplus reset
 s32 fn_802BF460(void) {
     extern s32 lbl_80570310;
     return lbl_80570310;
 }
 
+#pragma cplusplus off
+s32 fn_802BF470(f64 *arg0, u32 arg1);
+#pragma cplusplus reset
 s32 fn_802BF470(f64 *arg0, u32 arg1) {
     extern s32 lbl_80570310;
     extern u8 lbl_804A6BA8[];
@@ -1802,6 +1644,9 @@ s32 fn_802BF470(f64 *arg0, u32 arg1) {
     return 0;
 }
 
+#pragma cplusplus off
+u32 fn_802BF4D0(void *arg0, f64 *arg1, u32 arg2);
+#pragma cplusplus reset
 u32 fn_802BF4D0(void *arg0, f64 *arg1, u32 arg2) {
 extern s32 lbl_80570310,lbl_80570328;
 extern u8 lbl_804A6B78[],lbl_804A6BA8[];
@@ -1823,6 +1668,9 @@ lbl_80570328=sum;
 return sum>1000;
 }
 
+#pragma cplusplus off
+s32 fn_802BF600(u8 arg0);
+#pragma cplusplus reset
 s32 fn_802BF600(u8 arg0) {
     s32 x = arg0 * 2;
 
@@ -1864,6 +1712,9 @@ static inline s32 CalcAdjusted(u8 *p, f64 x, f64 *value) {
 }
 
 #pragma dont_inline off
+#pragma cplusplus off
+s32 fn_802BF670(f64 *out, u8 *p, f64 x);
+#pragma cplusplus reset
 s32 fn_802BF670(f64 *out, u8 *p, f64 x) {
     extern s32 lbl_80570310;
     extern f64 lbl_80570320;
@@ -1886,6 +1737,9 @@ s32 fn_802BF670(f64 *out, u8 *p, f64 x) {
 }
 #pragma push
 #pragma opt_common_subs off
+#pragma cplusplus off
+s32 fn_802BF754(s32 *state,s32 flags,s16 *input,s32 count,u8 *output);
+#pragma cplusplus reset
 s32 fn_802BF754(s32 *state,s32 flags,s16 *input,s32 count,u8 *output) {
 M2C_UNK memset(void*,s32,s32);
 s32 hi, mid;
