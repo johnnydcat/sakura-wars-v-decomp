@@ -441,6 +441,8 @@ config.libs = [
             Object(NonMatching, "auto/text_8021213C.c", extra_cflags=cflags_game_extra),
             Object(Matching, "auto/text_80213264.c", extra_cflags=cflags_game_extra),
             Object(NonMatching, "auto/text_80214310.c", extra_cflags=cflags_game_extra),
+            Object(NonMatching, "auto/text_80214964.c", extra_cflags=cflags_game_extra, mw_version="GC/3.0a5.2"),
+            Object(NonMatching, "auto/text_8021532C.c", extra_cflags=cflags_game_extra),
             Object(NonMatching, "auto/text_80215820.c", extra_cflags=cflags_align4),
             Object(Matching, "auto/text_8029327C.c"),
             Object(NonMatching, "auto/text_802932CC.c"),
