@@ -7996,66 +7996,92 @@ s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus off
 s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
-s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2) {
-    s32 fn_802573D0(u8 *);
-    s32 fn_80259508(void *, u8 *, s32);
-    M2C_UNK memcpy();
-    struct Ent { void *obj; void (*cb)(void *, s32); void *arg; };
-    BufRange sp10;
-    BufRange sp8;
+s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2)
+{
+  s32 fn_802573D0(u8 *);
+  s32 fn_80259508(void *, u8 *, s32);
+  M2C_UNK memcpy();
+  struct Ent
+  {
     void *obj;
-    s32 i;
-    u8 *buf;
-    u8 *self;
-    struct { s32 value; } n;
-    struct { u32 value; } ret;
-    struct { s32 value; } found;
-    s32 size;
+    void (*cb)(void *, s32);
+    void *arg;
+  };
+  BufRange sp10;
+  BufRange sp8;
+  void *obj;
+  s32 i;
+  u8 *buf;
+  u8 *self;
+  struct 
+  {
+    s32 value;
+  } n;
+  struct 
+  {
+    s32 value;
+  } ret;
+  struct 
+  {
+    s32 value;
+  } found;
+  s32 size;
+  self = (u8 *) arg0;
+  buf = (u8 *) arg1;
+  ret.value = 0;
+  found.value = 0;
+  ret.value = found.value;
+  i = 4;
+  n.value = M2C_FIELD(self, s32 *, 0xD58);
+  while (i < (arg2 - 3))
+  {
+    if (fn_802573D0(buf + i) != 0)
+    {
+      break;
+    }
+    i++;
+  }
 
-    self = (u8 *) arg0;
-    buf = (u8 *) arg1;
-    ret.value = 0;
-    found.value = 0;
-    i = 4;
-    n.value = M2C_FIELD(self, s32 *, 0xD58);
-    while (i < arg2 - 3) {
-        if (fn_802573D0(buf + i) != 0) {
-            break;
-        }
-        i++;
+  if (i == (arg2 - 3))
+  {
+    ret.value = -1;
+  }
+  if (n.value == 1)
+  {
+    found.value = fn_80259508(self, buf, i);
+  }
+  obj = ((struct Ent *) (self + 0xD5C))[n.value].obj;
+  if (obj != NULL)
+  {
+    ((void (*)(void *, s32, s32, BufRange *)) (M2C_FIELD((*((void **) obj)), void **, 0x18)))(obj, 0, i, &sp10);
+    memcpy(sp10.start, buf, sp10.size);
+    ((void (*)(void *, s32, BufRange *)) (M2C_FIELD((*((void **) obj)), void **, 0x20)))(obj, 1, &sp10);
+    if (sp10.size < i)
+    {
+      ((void (*)(void *, s32, s32, BufRange *)) (M2C_FIELD((*((void **) obj)), void **, 0x18)))(obj, 0, i - sp10.size, &sp8);
+      memcpy(sp8.start, buf + sp10.size, sp8.size);
+      ((void (*)(void *, s32, BufRange *)) (M2C_FIELD((*((void **) obj)), void **, 0x20)))(obj, 1, &sp8);
     }
-    if (i == arg2 - 3) {
-        ret.value = -1;
+    if (((struct Ent *) (self + 0xD5C))[n.value].cb != NULL)
+    {
+      ((struct Ent *) (self + 0xD5C))[n.value].cb(((struct Ent *) (self + 0xD5C))[n.value].arg, n.value);
     }
-    if (n.value == 1) {
-        found.value = fn_80259508(self, buf, i);
+  }
+  if ((n.value == 3) && ((M2C_FIELD(self, s32 *, 0xD8C)) != 0))
+  {
+    size = M2C_FIELD(self, s32 *, 0xD90);
+    if (i < size)
+    {
+      size = i;
     }
-    obj = ((struct Ent *) (self + 0xD5C))[n.value].obj;
-    if (obj != NULL) {
-        ((void (*)(void *, s32, s32, BufRange *)) M2C_FIELD(*(void **) obj, void **, 0x18))(obj, 0, i, &sp10);
-        memcpy(sp10.start, buf, sp10.size);
-        ((void (*)(void *, s32, BufRange *)) M2C_FIELD(*(void **) obj, void **, 0x20))(obj, 1, &sp10);
-        if (sp10.size < i) {
-            ((void (*)(void *, s32, s32, BufRange *)) M2C_FIELD(*(void **) obj, void **, 0x18))(obj, 0, i - sp10.size, &sp8);
-            memcpy(sp8.start, buf + sp10.size, sp8.size);
-            ((void (*)(void *, s32, BufRange *)) M2C_FIELD(*(void **) obj, void **, 0x20))(obj, 1, &sp8);
-        }
-        if (((struct Ent *) (self + 0xD5C))[n.value].cb != NULL) {
-            ((struct Ent *) (self + 0xD5C))[n.value].cb(((struct Ent *) (self + 0xD5C))[n.value].arg, n.value);
-        }
-    }
-    if (n.value == 3 && M2C_FIELD(self, s32 *, 0xD8C) != 0) {
-        size = M2C_FIELD(self, s32 *, 0xD90);
-        if (i < size) {
-            size = i;
-        }
-        M2C_FIELD(self, s32 *, 0xD94) = size;
-        memcpy(M2C_FIELD(self, s32 *, 0xD8C), buf, size);
-    }
-    if (found.value != 0) {
-        ret.value = found.value;
-    }
-    return ret.value;
+    M2C_FIELD(self, s32 *, 0xD94) = size;
+    memcpy(M2C_FIELD(self, s32 *, 0xD8C), buf, size);
+  }
+  if (found.value != 0)
+  {
+    ret.value = found.value;
+  }
+  return ret.value;
 }
 #pragma pop
 #pragma use_lmw_stmw reset
