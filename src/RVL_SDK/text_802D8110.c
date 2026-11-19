@@ -1,10 +1,14 @@
 /* Functions from 0x802D8110 to 0x802D85B4, split off text_802D7930.c around the SDK's original files; the declarations are that file's. */
+/* data the game's other units name by address */
+#define lbl_804D5140 usb
+#define lbl_8056F6A0 wait4hci
+#define lbl_80570419 uusb_g_trace_state_initialized
 #include "common.h"
-u8 lbl_804A6CA0[48];
-void *lbl_804A6CD0[4];
-u8 lbl_804A6CE0[4096];
-u8 lbl_804A7CE0[32];
-u8 lbl_804A7D00[9984];
+extern u8 lbl_804A6CA0[48];
+extern void *lbl_804A6CD0[4];
+extern u8 lbl_804A6CE0[4096];
+extern u8 lbl_804A7CE0[32];
+extern u8 lbl_804A7D00[9984];
 s32 fn_802B90A0(s32,s32,s32,s32 *);
 void fn_802B9A60(s32,s32,u32,s32,s32,s32);
 void fn_802B99E0(s32,s32,s32,s32,s32,s32,M2C_UNK);
@@ -15,7 +19,7 @@ typedef struct { u8 len; u8 s[12]; } BteStr13_802D0650;
 typedef struct { u8 pad[0x1A4]; BteStr13_802D0650 rec[32]; } BteCfgS_802D0650;
 typedef struct { u8 pad[0x1A4]; BteRec13_802D0650 rec[32]; } BteCfg_802D0650;
 typedef struct { u8 pad[0xE8]; u8 buf[0x100]; } BteBufE8_802D0740;
-static u8 lbl_80419240[8] = { 0 };
+
 static inline u32 ReadU32BE802D0BC0(const u8 *p) {
     return (((((p[3] << 8) + p[2]) << 8) + p[1]) << 8) + p[0];
 }
@@ -72,9 +76,9 @@ u32 OSGetTick(void);
 #pragma dont_inline off
 static inline u8 WpadRotateByte(s32 value,u8 shift) { shift=shift%8; return (value<<shift)|(value>>(8-shift)); }
 #pragma pop
-static u16 lbl_804A65E8[60]={0};
-static u8 lbl_804A6660[120]={0};
-static u8 lbl_804A66D8[0x58]={0};
+extern u16 lbl_804A65E8[60];
+extern u8 lbl_804A6660[120];
+extern u8 lbl_804A66D8[0x58];
 #pragma global_optimizer off
 static inline s16 WpadDecodeIR7580(s16 low,s32 high) { return low|high; }
 #pragma global_optimizer reset
@@ -85,26 +89,26 @@ typedef struct WpadCalibrationState { u8 pad0[0x882]; s16 unk882,unk884,unk886,u
 extern u8 lbl_8041A300[];
 #pragma push
 #pragma pool_data on
-static char wudEventString0[] = "BTA_HH_ENABLE_EVT\n";
-static char wudEventString20[] = "BTA_HH_DISABLE_EVT\n";
-static char wudEventString40[] = "BTA_HH_OPEN_EVT\n";
-static char wudEventString60[] = "handle: %d, addr: %02x:%02x:%02x:%02x:%02x:%02x\n";
-static char wudEventString112[] = "Nintendo RVL-CNT";
-static char wudEventString136[] = "error code: %d\n";
-static char wudEventString152[] = "BTA_HH_CLOSE_EVT\n";
-static char wudEventString172[] = "device handle : %d   status = %d\n";
-static char wudEventString208[] = "BTA_HH_ADD_DEV_EVT\n";
-static char wudEventString228[] = "result: %d, handle: %d, addr: %02x:%02x:%02x:%02x:%02x:%02x\n";
-static char wudEventString292[] = "BTA_HH_RMV_DEV_EVT\n";
-static char wudEventString312[] = "WARNING: link num count is modified.\n";
-static char wudEventString352[] = "BTA_HH_SET_RPT_EVT\n";
-static char wudEventString372[] = "BTA_HH_GET_RPT_EVT\n";
-static char wudEventString392[] = "BTA_HH_SET_PROTO_EVT\n";
-static char wudEventString416[] = "BTA_HH_GET_PROTO_EVT\n";
-static char wudEventString440[] = "BTA_HH_SET_IDLE_EVT\n";
-static char wudEventString464[] = "BTA_HH_GET_IDLE_EVT\n";
-static char wudEventString488[] = "BTA_HH_GET_DCSP_EVT\n";
-static char wudEventString512[] = "BTA_HH_API_ERR_EVT\n";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 #pragma pop
 extern u8 lbl_80419158[],lbl_804AA480[1872];
 extern char lbl_8056F670[5],lbl_8056F678[5],lbl_8056F680[6];
@@ -126,7 +130,11 @@ s32 NANDInit(void);
 void fn_80347230(void *,void *,s32,void (*)(s32),void *);
 void SCGetBtDeviceInfoArray(void *);
 
-f32 lbl_804AA400[4], lbl_804AA410[4], lbl_804AA420[4], lbl_804AA430[4], lbl_804AA440[4];
+extern f32 lbl_804AA410[4];
+extern f32 lbl_804AA420[4];
+extern f32 lbl_804AA430[4];
+extern f32 lbl_804AA440[4];
+extern f32 lbl_804AA400[4];
 extern u8 lbl_80570394[4], lbl_80570398[4], lbl_8057039C[4];
 extern const u8 lbl_80575380[8];
 extern const u16 lbl_80575388[4];
@@ -551,18 +559,18 @@ extern char lbl_80419970[24], lbl_80419988[27];
 #pragma push
 #pragma force_active on
 #pragma pool_data on
-u8 lbl_804AA480[1872]={0};
-static u8 lbl_804AABD0[264]={0};
-static u8 lbl_804AACD8[96]={0};
-static u8 lbl_804AAD38[1128]={0};
-static u8 lbl_804AB1A0[160]={0};
-static s32 lbl_804AB240[16]={0};
-static u8 lbl_804AB280[140]={0};
-static u8 lbl_804AB30C[212]={0};
-static u8 lbl_804AB3E0[4096]={0};
-static u8 lbl_804AC3E0[520]={0};
-static u16 lbl_804AC5E8[16]={0};
-static u16 lbl_804AC608[16]={0};
+extern u8 lbl_804AA480[1872];
+
+
+extern u8 lbl_804AAD38[1128];
+extern u8 lbl_804AB1A0[160];
+extern s32 lbl_804AB240[16];
+
+
+
+extern u8 lbl_804AC3E0[520];
+
+
 #pragma pop
 static inline s32 WudBusy802CFE00(void) {
 s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);
@@ -923,9 +931,9 @@ typedef struct GXFifoSave {
     u8 cpuFifo[0x80];
 } GXFifoSave;
 
-static u8 lbl_804E6AA8[0x80];
-static u8 lbl_804E6B28[0x600];
-static u8 lbl_804E7128[0x80];
+
+
+
 
 #pragma cplusplus on
 extern "C" void *fn_80331300(void *, u16);

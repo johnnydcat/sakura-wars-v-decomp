@@ -1255,6 +1255,7 @@ RVL_SDK/bte/hidd_api.c:
 
 RVL_SDK/bte/hidd_conn.c:
 	.text       start:0x802EDE20 end:0x802EDEE0
+	.data       start:0x8041D0A0 end:0x8041D0D0
 
 RVL_SDK/bte/hidd_mgmt.c:
 	.text       start:0x802EDEE0 end:0x802EDFA8
