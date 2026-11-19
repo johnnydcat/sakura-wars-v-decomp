@@ -137,69 +137,42 @@ extern "C" void fn_8032B4C0(Base8032B2C0 *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-#pragma opt_propagation on
-#pragma opt_common_subs on
-#pragma push
-#pragma opt_propagation off
-#pragma push
-#pragma opt_propagation off
-#pragma push
-#pragma opt_propagation off
-#pragma cplusplus on
-#pragma opt_propagation on
-#pragma opt_common_subs on
-#pragma push
-#pragma opt_propagation off
-#pragma push
-#pragma opt_propagation off
-#pragma cplusplus on
-#pragma opt_propagation on
-#pragma opt_common_subs on
-#pragma push
-#pragma opt_propagation off
-#pragma push
-#pragma opt_propagation off
-#pragma push
-#pragma opt_propagation off
-#pragma cplusplus on
-#pragma opt_propagation on
-#pragma opt_common_subs on
-#pragma push
-#pragma opt_propagation off
-#pragma push
-#pragma opt_propagation off
-#pragma opt_lifetimes on
-extern "C" void fn_8032B510(void *arg0, s32 arg1) {
-  f32 zero[2]; f32 size[2]; Color8032B2C0 copy, color;
-  s32 one; s32 idx; u32 n; void *p; u32 flags; u8 *dst; s32 equal;
-  one=1;
-  idx=arg1;
-  p=M2C_FIELD(arg0,void**,0x28);
-  n=M2C_FIELD(p,u32*,0x50)>>28;
-  flags=M2C_FIELD(p,u32*,0x4C);
-  if(n >= (flags>>28) || n>=((flags>>20)&15)) return;
-  {
-  fn_80328D20(p,(u8)(n+1));
-  fn_80328FA0(M2C_FIELD(arg0,void**,0x28),n,idx);
-  p=M2C_FIELD(arg0,void**,0x28);
-  fn_80328DB0(p,M2C_FIELD(p,u32*,0x50)>>28);
-  equal=0;
-  color.c[3]=0; color.c[0]=one; color.c[1]=4; color.c[2]=60;
-  copy=color;
-  dst=fn_80328CA0(M2C_FIELD(arg0,void**,0x28))+(u8)n*4;
-  dst[0]=copy.c[0]; dst[1]=copy.c[1]; dst[2]=copy.c[2]; dst[3]=copy.c[3];
-  fn_803252F0((u8*)arg0+0xE4,M2C_FIELD(M2C_FIELD(arg0,void**,0x28),u32*,0x50)>>28);
-  zero[0]=lbl_803D8498; zero[1]=lbl_803D8498;
-  if(M2C_FIELD(arg0,f32*,0x4C)==zero[0] && M2C_FIELD(arg0,f32*,0x50)==zero[1]) equal=one;
-  if(equal && (M2C_FIELD(M2C_FIELD(arg0,void**,0x28),u32*,0x50)>>28)==1) {
-  fn_8032A1C0(size,M2C_FIELD(arg0,void**,0x28),0);
-  M2C_FIELD(arg0,f32*,0x4C)=size[0]; M2C_FIELD(arg0,f32*,0x50)=size[1];
-  }
-  }
+typedef struct Size8032B510 { f32 w, h; } Size8032B510;
+typedef struct Picture8032B510 { u8 pad[0x28]; void *mat; u8 pad2[0x4C-0x2C]; Size8032B510 size; u8 pad3[0xE4-0x54]; u8 texCoordAry[12]; } Picture8032B510;
+#define TEXNUM8032B510(m) (M2C_FIELD(m,u32*,0x50)>>28)
+static inline int SizeEq8032B510(const Size8032B510 *a, const Size8032B510 *b) {
+    return a->w == b->w && a->h == b->h;
 }
-#pragma opt_lifetimes reset
-#pragma opt_common_subs on
-#pragma opt_propagation on
+extern "C" void fn_8032B510(Picture8032B510 *pic, const void *texMap) {
+    u8 texIdx;
+    u32 n = TEXNUM8032B510(pic->mat);
+    u32 flags = M2C_FIELD(pic->mat,u32*,0x4C);
+    if (n >= (flags>>28) || n >= ((flags>>20)&15)) return;
+    texIdx = n;
+    fn_80328D20(pic->mat, texIdx + 1);
+    fn_80328FA0(pic->mat, texIdx, (s32)texMap);
+    fn_80328DB0(pic->mat, TEXNUM8032B510(pic->mat));
+    {
+        Color8032B2C0 v, tg;
+        tg.c[3] = 0; tg.c[0] = 1; tg.c[1] = 4; tg.c[2] = 60;
+        {
+            v = tg;
+            u8 *dst = fn_80328CA0(pic->mat) + texIdx * 4;
+            dst[0] = v.c[0]; dst[1] = v.c[1]; dst[2] = v.c[2]; dst[3] = v.c[3];
+        }
+    }
+    fn_803252F0(pic->texCoordAry, TEXNUM8032B510(pic->mat));
+    {
+        Size8032B510 zero;
+        zero.w = 0.0f; zero.h = 0.0f;
+        if (SizeEq8032B510(&pic->size, &zero) && TEXNUM8032B510(pic->mat) == 1) {
+            Size8032B510 sz;
+            fn_8032A1C0(&sz.w, pic->mat, 0);
+            pic->size = sz;
+        }
+    }
+}
+#pragma cplusplus off
 #pragma cplusplus off
 #pragma opt_common_subs on
 #pragma opt_propagation on

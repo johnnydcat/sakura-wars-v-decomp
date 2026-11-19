@@ -1683,7 +1683,7 @@ typedef struct HBMSoundWork_8031B150 {
     s32 res1;
     u8 pad[0x44];
 } HBMSoundWork_8031B150;
-#pragma global_optimizer off
+#pragma global_optimizer on
 #pragma cplusplus off
 void fn_8031B150(s32 arg0,s32 buffer,s32 size);
 #pragma cplusplus reset
@@ -1697,38 +1697,26 @@ s32 OSCreateThread(void*,void*,s32,void*,u32,s32,s32);
 void OSResumeThread(void*); s32 fn_8035C5D0(s32);
 s32 fn_8031ADD0(void); s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
 extern const f32 lbl_803D8070[]; extern char lbl_803D8084[]; extern void *lbl_804E7350[];
-u8 info1[12],info2[12]; s32 irq;
-u8 *arg1=(u8*)buffer; u32 arg2=size;
-HBMVoice *v;
-u32 workSize;
-u32 stackSize;
-if(arg2<0x18700) return;
+u8 info1[12],info2[12]; s32 irq; int i;
+HBMSoundWork_8031B150 *w=(HBMSoundWork_8031B150*)buffer;
+if((u32)size<0x18700) return;
 if(!fn_802D3580()) { fn_802D3590(0); fn_8035A4C0(); }
 fn_80337C70();fn_803395D0();fn_8033B0D0();
-v=(HBMVoice*)arg1;
-v[0].active=0; v[0].next=0; v[0].prev=0;
-v[1].active=0; v[1].next=0; v[1].prev=0;
-v[2].active=0; v[2].next=0; v[2].prev=0;
-v[3].active=0; v[3].next=0; v[3].prev=0;
-v[4].active=0; v[4].next=0; v[4].prev=0;
-v[5].active=0; v[5].next=0; v[5].prev=0;
-v[6].active=0; v[6].next=0; v[6].prev=0;
-M2C_FIELD(arg1,u32*,0x146B4)=0;M2C_FIELD(arg1,u32*,0x146B8)=0;
-M2C_FIELD(arg1,void**,0x146B0)=arg1+0x14700;
-M2C_FIELD(arg1,u32*,0x14334)=0;M2C_FIELD(arg1,u32*,0x14338)=0;M2C_FIELD(arg1,u32*,0x1433C)=0;M2C_FIELD(arg1,u32*,0x14340)=0;M2C_FIELD(arg1,u32*,0x14348)=0;
-if(!ARCInitHandle(arg0,arg1+0x1434C)) return;
-if(!ARCOpen(arg1+0x1434C,(s32)lbl_803D8070,info1)) return;
-M2C_FIELD(arg1,s32*,0x146B4)=ARCGetStartAddrInMem(info1);
-if(!ARCOpen(arg1+0x1434C,(s32)lbl_803D8084,info2)) return;
-M2C_FIELD(arg1,s32*,0x146B8)=ARCGetStartAddrInMem(info2);
-OSInitMessageQueue(arg1+0x14680,arg1+0x146A0,4);
-workSize=arg2-0x10000;
-stackSize=workSize-0x4700;
-if(!OSCreateThread(arg1+0x14368,fn_8031ADD0,0,M2C_FIELD(arg1,u8**,0x146B0)+stackSize,workSize-0x4700,4,0)) return;
-lbl_804E7350[0]=arg1;
-OSResumeThread(arg1+0x14368);
+for(i=0;i<7;i++){ w->voices[i].active=0; w->voices[i].next=0; w->voices[i].prev=0; }
+w->res0=0; w->res1=0;
+w->stack=(u8*)w+0x14700;
+w->list0[0]=0; w->list0[1]=0; w->list1[0]=0; w->list1[1]=0; w->alarm=0;
+if(!ARCInitHandle(arg0,w->arc)) return;
+if(!ARCOpen(w->arc,(s32)lbl_803D8070,info1)) return;
+w->res0=ARCGetStartAddrInMem(info1);
+if(!ARCOpen(w->arc,(s32)lbl_803D8084,info2)) return;
+w->res1=ARCGetStartAddrInMem(info2);
+OSInitMessageQueue(w->queue,w->msgs,4);
+if(!OSCreateThread(w->thread,fn_8031ADD0,0,w->stack+size-0x14700,size-0x14700,4,0)) return;
+lbl_804E7350[0]=w;
+OSResumeThread(w->thread);
 irq=OSDisableInterrupts();
-M2C_FIELD(arg1,s32*,0x14348)=fn_8035C5D0((s32)fn_8031AD60);
+w->alarm=fn_8035C5D0((s32)fn_8031AD60);
 OSRestoreInterrupts(irq);
 }
 #pragma dont_inline reset

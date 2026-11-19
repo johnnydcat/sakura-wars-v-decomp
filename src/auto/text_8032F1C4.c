@@ -1,5 +1,25 @@
 /* Functions from 0x8032F1C4 to 0x80337B20, found by decomp-toolkit. */
 #include "common.h"
+#pragma push
+#pragma dont_inline off
+static inline f32 FSelect8032F1C4(register f32 value, register f32 ge_zero, register f32 lt_zero) {
+    register f32 ret;
+    asm {
+        fsel ret, value, ge_zero, lt_zero
+    }
+    return ret;
+}
+static inline void RectNormalize8032F1C4(f32 *rect) {
+    f32 l = rect[0];
+    f32 t = rect[1];
+    f32 r = rect[2];
+    f32 b = rect[3];
+    rect[1] = FSelect8032F1C4(b - t, t, b);
+    rect[0] = FSelect8032F1C4(r - l, l, r);
+    rect[2] = FSelect8032F1C4(r - l, r, l);
+    rect[3] = FSelect8032F1C4(b - t, b, t);
+}
+#pragma pop
 typedef struct TexKeyFields { s32 a; u32 b; s32 c; s32 d; } TexKeyFields;
 typedef struct TexKeyRef { TexKeyFields *p; } TexKeyRef;
 struct Col { u8 r, g, b, a; };
@@ -1675,6 +1695,7 @@ s32 fn_80331CF0(M2C_UNK arg0, s32 arg1, void *arg2) {
 
 
 #pragma force_fp_precision off
+#define FSEL8032F1C4(dst, v, a, b) { register f32 r_; register f32 v_ = (v); register f32 a_ = (a); register f32 b_ = (b); asm { fsel r_, v_, a_, b_ } (dst) = r_; }
 s32 fn_80331E50(void *arg0, f32 *rect, s32 type, void **arg3) {
 f32 fn_80330770(void *);
 f32 fn_803307E0(void *);
@@ -1698,20 +1719,14 @@ object = *(struct Ref *)arg3;
 f30 = ((f32 *)arg3)[2];
 fn_80330A20(object.p, f30, fn_80330A80(object.p) + fn_803328C0(object.p));
 rect[0] = fn_80330A70(original.p);
-temp_f0 = fn_80330A80(original.p) + fn_803307E0(arg3[0]);
-f6 = rect[1];
-f7 = rect[0];
-f5 = rect[2];
-f2 = temp_f0 - f6;
-f3 = f5 - f7;
-minY = (f32)__fsel(f2, f6, temp_f0);
-minX = (f32)__fsel(f3, f7, f5);
-maxX = (f32)__fsel(f3, f5, f7);
-rect[1] = minY;
-maxY = (f32)__fsel(f2, temp_f0, f6);
-rect[0] = minX;
-rect[2] = maxX;
-rect[3] = maxY;
+rect[3] = fn_80330A80(original.p) + fn_803307E0(arg3[0]);
+{
+f32 l = rect[0], t = rect[1], r = rect[2], b = rect[3];
+FSEL8032F1C4(rect[0], r - l, l, r);
+FSEL8032F1C4(rect[2], r - l, r, l);
+FSEL8032F1C4(rect[1], b - t, t, b);
+FSEL8032F1C4(rect[3], b - t, b, t);
+}
 return 3;
 case 9:
 r29 = arg3[0];
@@ -1734,19 +1749,14 @@ fn_80330A30(temp_r30, temp_f3 + temp_f0);
 }
 rect[2] = fn_80330A70(r29);
 rect[1] = fn_80330A80(r29);
-temp_f0 = fn_803307E0(r29);
-f2 = rect[1];
-f6 = rect[0];
-temp_f0 = f2 + temp_f0;
-f4 = rect[2];
-minX = (f32)__fsel(f4 - f6, f6, f4);
-maxX = (f32)__fsel(f4 - f6, f4, f6);
-minY = (f32)__fsel(temp_f0 - f2, f2, temp_f0);
-rect[0] = minX;
-rect[2] = maxX;
-rect[1] = minY;
-maxY = (f32)__fsel(temp_f0 - f2, temp_f0, f2);
-rect[3] = maxY;
+rect[3] = rect[1] + fn_803307E0(r29);
+{
+f32 l = rect[0], t = rect[1], r = rect[2], b = rect[3];
+FSEL8032F1C4(rect[0], r - l, l, r);
+FSEL8032F1C4(rect[2], r - l, r, l);
+FSEL8032F1C4(rect[1], b - t, t, b);
+FSEL8032F1C4(rect[3], b - t, b, t);
+}
 return 1;
 default:
 return 0;
@@ -1877,16 +1887,14 @@ object = *(struct Ref *)arg3;
 f30 = ((f32 *)arg3)[2];
 fn_80330A20(object.p, f30, fn_80330A80(object.p) + fn_80335280(object.p));
 rect[0] = fn_80330A70(original.p);
-f0 = fn_80330A80(original.p) + fn_803307E0(arg3[0]);
-f6 = rect[1];
-f7 = rect[0];
-f5 = rect[2];
-f2 = f0 - f6;
-f3 = f5 - f7;
-rect[1] = __fsel(f2, f6, f0);
-rect[0] = __fsel(f3, f7, f5);
-rect[2] = __fsel(f3, f5, f7);
-rect[3] = __fsel(f2, f0, f6);
+rect[3] = fn_80330A80(original.p) + fn_803307E0(arg3[0]);
+{
+f32 l = rect[0], t = rect[1], r = rect[2], b = rect[3];
+FSEL8032F1C4(rect[0], r - l, l, r);
+FSEL8032F1C4(rect[2], r - l, r, l);
+FSEL8032F1C4(rect[1], b - t, t, b);
+FSEL8032F1C4(rect[3], b - t, b, t);
+}
 return 3;
 case 9:
 r29 = arg3[0];
@@ -1909,17 +1917,14 @@ fn_80330A30(temp_r30, temp_f3 + temp_f0);
 }
 rect[2] = fn_80330A70(r29);
 rect[1] = fn_80330A80(r29);
-f0 = fn_803307E0(r29);
-f2 = rect[1];
-f6 = rect[0];
-f0 = f2 + f0;
-f4 = rect[2];
-f3 = f0 - f2;
-f5 = f4 - f6;
-rect[0] = __fsel(f5, f6, f4);
-rect[2] = __fsel(f5, f4, f6);
-rect[1] = __fsel(f3, f2, f0);
-rect[3] = __fsel(f3, f0, f2);
+rect[3] = rect[1] + fn_803307E0(r29);
+{
+f32 l = rect[0], t = rect[1], r = rect[2], b = rect[3];
+FSEL8032F1C4(rect[0], r - l, l, r);
+FSEL8032F1C4(rect[2], r - l, r, l);
+FSEL8032F1C4(rect[1], b - t, t, b);
+FSEL8032F1C4(rect[3], b - t, b, t);
+}
 return 1;
 default:
 return 0;

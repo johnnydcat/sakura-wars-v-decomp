@@ -1,5 +1,7 @@
 /* Functions from 0x8032A2D0 to 0x8032B2A8, a part of text_80325114.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+typedef struct Vec2_8032B1C0 { f32 x, y; } Vec2_8032B1C0;
+typedef struct Pane8032B1C0 { u8 pad[0x4C]; f32 w, h; u8 pad2[0xCC-0x54]; u8 basePos; } Pane8032B1C0;
 void fn_80325CD0(const u64 *, const void *, s32 *);
 #pragma push
 #pragma dont_inline off
@@ -662,15 +664,15 @@ void fn_8032A530(u8 *arg0, u8 *arg1) {
 }
 
 void fn_8032A580(void *arg0, void *arg1, void * __restrict arg2) {
- u64 fn_8032B1C0(void *); extern const f32 lbl_803D8478[];
- union {u64 u; f32 f[2];} a,b; u64 r;
+ Vec2_8032B1C0 fn_8032B1C0(const Pane8032B1C0 *); extern const f32 lbl_803D8478[];
+ union {u64 u; f32 f[2]; Vec2_8032B1C0 v;} a,b;
  f32 h; f32 d; f32 w; f32 y; f32 x; f32 s; s32 neg;
  M2C_FIELD(arg0,f32 *,0)=0.0f;
  M2C_FIELD(arg0,f32 *,4)=0.0f;
  M2C_FIELD(arg0,f32 *,8)=0.0f;
  M2C_FIELD(arg0,f32 *,12)=0.0f;
- r=fn_8032B1C0(arg1);
- d=M2C_FIELD(arg2,f32 *,0x40); b.u=r; a=b;
+ b.v=fn_8032B1C0(arg1);
+ d=M2C_FIELD(arg2,f32 *,0x40); a=b;
  x=a.f[0]; y=a.f[1];
  M2C_FIELD(arg0,f32 *,0)=x;
  d-=M2C_FIELD(arg2,f32 *,0x38);
@@ -890,7 +892,7 @@ extern "C" void fn_8032AB60(VNode8032A *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" u64 fn_8032B1C0(void *);
+extern "C" Vec2_8032B1C0 fn_8032B1C0(const Pane8032B1C0 *);
 
 extern "C" void fn_8032ABF0(VNode8032A *arg0, void *arg1) {
     s32 color;
@@ -899,7 +901,7 @@ extern "C" void fn_8032ABF0(VNode8032A *arg0, void *arg1) {
     if (M2C_FIELD(arg0, s32 *, 0xC) != 0 && ((M2C_FIELD(arg1, u8 *, 0x50) >> 3) & 1)) {
         arg0->s22(arg1);
         color = 0xFF00FF;
-        ret = fn_8032B1C0(arg0);
+        *(Vec2_8032B1C0 *)&ret = fn_8032B1C0((const Pane8032B1C0 *)arg0);
         fn_80325CD0(&ret, (u8 *) arg0 + 0x4C, &color);
     }
 }
@@ -1084,49 +1086,24 @@ void fn_8032B0B0(void *arg0, void *arg1) {
  GXLoadPosMtxImm(p,0);GXSetCurrentMtx(0);
 }
 #pragma cplusplus reset
-#pragma push
-#pragma peephole off
-#pragma optimization_level 3
-#pragma push
-#pragma peephole off
-#pragma optimization_level 3
-#pragma scheduling reset
-#pragma push
-#pragma scheduling 7400
-u64 fn_8032B1C0(void *arg0) {
+Vec2_8032B1C0 fn_8032B1C0(const Pane8032B1C0 *p) {
     extern const f32 lbl_803D8478[];
     extern const f32 lbl_803D8490[];
-    f32 v[2];
-    u8 mode;
-
-    mode = M2C_FIELD(arg0, u8 *, 0xCC);
-    v[0] = lbl_803D8478[0];
-    v[1] = lbl_803D8478[0];
-    switch (mode % 3) {
-    default:
-        v[0] = lbl_803D8478[0];
-        break;
-    case 1:
-        v[0] = -M2C_FIELD(arg0, f32 *, 0x4C) * lbl_803D8490[0];
-        break;
-    case 2:
-        v[0] = -M2C_FIELD(arg0, f32 *, 0x4C);
-        break;
+    Vec2_8032B1C0 base;
+    base.x = 0.0f;
+    base.y = 0.0f;
+    switch (p->basePos % 3) {
+    default: case 0: base.x = 0.0f; break;
+    case 1: base.x = -p->w / 2; break;
+    case 2: base.x = -p->w; break;
     }
-    switch (mode / 3) {
-    default:
-        v[1] = lbl_803D8478[0];
-        break;
-    case 1:
-        v[1] = -M2C_FIELD(arg0, f32 *, 0x50) * lbl_803D8490[0];
-        break;
-    case 2:
-        v[1] = -M2C_FIELD(arg0, f32 *, 0x50);
-        break;
+    switch (p->basePos / 3) {
+    default: case 0: base.y = 0.0f; break;
+    case 1: base.y = -p->h / 2; break;
+    case 2: base.y = -p->h; break;
     }
-    return *(u64 *) v;
+    return base;
 }
-#pragma pop
 
 #pragma cplusplus reset
 
@@ -1138,3 +1115,9 @@ s32 fn_8032B2A0(void *arg0) {
 
 M2C_UNK fn_80325E70(u8 *arg0, s32 arg1, s32 arg2);
 
+
+/* stripped by the game's linker: its literal 1/255 ends the file's pool (0x803D8494) */
+f32 fn_8032A2D0_stripped(f32 alpha) {
+    static const f32 inv255 = 0.0039215688593685627f;
+    return inv255 * alpha;
+}
