@@ -868,7 +868,6 @@ void fn_8007AFAC(void *arg0) {
     s32 n;
     s32 i;
     s32 zero;
-    s32 state, a4, ac;
 
     mgr = fn_80095D1C(0x10A);
     fn_80095D1C(0x105);
@@ -987,16 +986,12 @@ void fn_8007AFAC(void *arg0) {
         } else {
             fn_80079CF0(arg0);
         }
-        state=M2C_FIELD(arg0,s32*,0x58)+1;
-        a4=(s8)M2C_FIELD(arg0,s32*,0xA4);
-        zero=0;
-        ac=(s16)M2C_FIELD(arg0,s32*,0xAC);
-        M2C_FIELD(arg0,s32*,0x58)=state;
-        M2C_FIELD(arg0,s32*,0xA4)=a4;
-        M2C_FIELD(arg0,s32*,0xAC)=ac;
+        M2C_FIELD(arg0, s32 *, 0x58)++;
+        M2C_FIELD(arg0, s32 *, 0xA4) = (s8) M2C_FIELD(arg0, s32 *, 0xA4);
+        M2C_FIELD(arg0, s32 *, 0xAC) = (s16) M2C_FIELD(arg0, s32 *, 0xAC);
+        M2C_FIELD(arg0, s32 *, 0x20C) = 0;
         ((struct { u32 pad : 16; u32 done : 1; u32 rest : 15; } *) ((u8 *) arg0 + 4))->done = 1;
-        M2C_FIELD(arg0, s32 *, 0x20C) = zero;
-        sp8 = zero;
+        sp8 = 0;
         fn_8009429C(arg0, &sp8);
         break;
     }

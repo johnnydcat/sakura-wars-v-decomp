@@ -267,6 +267,7 @@ s16 *shorts;
 s32 size,id1,id2,i,j,index,count;
 u32 flags;
 void *obj=arg0;
+u8 *new_var;
 switch(M2C_FIELD(obj,s32*,0x58)){
 case -1:
 error:
@@ -408,7 +409,7 @@ M2C_FIELD(obj,s32*,0x58)=40;
 if(M2C_FIELD(obj,void**,0x534)){fn_800179FC(obj,messages+0xe4);M2C_FIELD(obj,u8**,0x540)=ChunkNext(M2C_FIELD(obj,u8**,0x540));goto dispatch;}
 header=M2C_FIELD(obj,u8**,0x540);size=ChunkSize(header);
 p=(u8*)fn_80010E2C(size,0);M2C_FIELD(obj,void**,0x534)=p;if(p)fn_8037EDD0(p,M2C_FIELD(obj,void**,0x540),size);
-header=ChunkPayload(M2C_FIELD(obj,void**,0x534));
+new_var=ChunkPayload(M2C_FIELD(obj,void**,0x534));header=new_var;
 h4=M2C_FIELD(header,u16*,0);M2C_FIELD(header,u16*,0)=__lhbrx(&h4,0);
 h5=M2C_FIELD(header,u16*,2);M2C_FIELD(header,u16*,2)=__lhbrx(&h5,0);
 p=header+4;for(i=0;i<M2C_FIELD(header,u16*,2);i++,p+=4){d=M2C_FIELD(p,u32*,0);M2C_FIELD(p,u32*,0)=__lwbrx(&d,0);}
@@ -439,7 +440,7 @@ M2C_FIELD(obj,u32*,4)|=0x8000;resultDone=0;fn_8009429C(obj,&resultDone);break;
 #pragma auto_inline reset
 
 #pragma opt_propagation off
-void fn_8007DF10(void *arg0) {
+void fn_8007DF10(void *arg0_) {
     void *fn_8001787C(s32);
     void *fn_8000D760(s32);
     void *fn_80077FA8(void *);
@@ -458,6 +459,7 @@ void fn_8007DF10(void *arg0) {
     s16 h0, h1, h2, h3, j0, j1, j2, j3;
     s32 id1, id2;
     void *found;
+    void *arg0 = arg0_;
     void *p, *entry, *node;
     struct {void *value;} chunk;
     u8 *q;
@@ -465,6 +467,7 @@ void fn_8007DF10(void *arg0) {
     s32 count, i, j, n;
     u32 raw;
     u32 busy;
+    u32 *pc, *pb, *pa;
     u32 tag;
 
     id1 = M2C_FIELD(arg0, s32 *, 0x38);
@@ -557,13 +560,14 @@ void fn_8007DF10(void *arg0) {
             v3 = M2C_FIELD(pay, u32 *, 0x2C); M2C_FIELD(pay, u32 *, 0x2C) = __lwbrx(&v3, 0);
             tag = 0x4D4E0000;
             chunk.value = fn_800A8C9C(pay + M2C_FIELD(pay, u32 *, 4), tag + 0x4341, 0);
+            pa = &a; pb = &b; pc = &c;
             found = NULL;
             while (chunk.value != NULL) {
                 raw = M2C_FIELD(chunk.value, u32 *, 8);
                 p = (u8 *) chunk.value + (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
-                a = M2C_FIELD(p, u32 *, 0); M2C_FIELD(p, u32 *, 0) = __lwbrx(&a, 0);
-                b = M2C_FIELD(p, u32 *, 4); M2C_FIELD(p, u32 *, 4) = __lwbrx(&b, 0);
-                c = M2C_FIELD(p, u32 *, 8); M2C_FIELD(p, u32 *, 8) = __lwbrx(&c, 0);
+                a = M2C_FIELD(p, u32 *, 0); M2C_FIELD(p, u32 *, 0) = __lwbrx(pa, 0);
+                b = M2C_FIELD(p, u32 *, 4); M2C_FIELD(p, u32 *, 4) = __lwbrx(pb, 0);
+                c = M2C_FIELD(p, u32 *, 8); M2C_FIELD(p, u32 *, 8) = __lwbrx(pc, 0);
                 if (M2C_FIELD(p, s32 *, 4) == id1) {
                     q = (u8 *) p + 0xC;
                     for (j = 0; j < M2C_FIELD(p, s32 *, 8); q += 0x10, j++) {
