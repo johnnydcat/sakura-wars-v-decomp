@@ -6239,76 +6239,149 @@ void fn_80273898(void *arg0, u8 *arg1, s32 arg2, s32 *arg3) {
 #pragma cplusplus off
 s32 fn_802739F4(void *arg0,s32 arg1,s32 arg2,s32 *arg3,s32 *arg4);
 #pragma cplusplus reset
-s32 fn_802739F4(void *arg0,s32 arg1,s32 arg2,s32 *arg3,s32 *arg4) {
-extern s32 lbl_80477F28[];
-extern s32 (*lbl_803D1C18[])(void*,s32,s32,s32,s32,s32,void*);
-s32 fn_802709D8(s32,s32);
-void fn_802709C0(s32,s32,s32);
-void fn_80280CD4(s32,s32,s32);
-s32 fn_80272BE8(s32,s32);
-s32 info[12], work[12];
-BufRange first,second;
+s32 fn_802739F4(void *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *arg4)
+{
+  extern s32 lbl_80477F28[];
+  extern s32 (*lbl_803D1C18[])(void *, s32, s32, s32, s32, s32, void *);
+  s32 fn_802709D8(s32, s32);
+  void fn_802709C0(s32, s32, s32);
+  void fn_80280CD4(s32, s32, s32);
+  s32 *new_var;
+  s32 fn_80272BE8(s32, s32);
+  s32 info[12];
+  BufRange first;
+  BufRange second;
+  void *cbarg = arg0;
+  s32 status;
+  s32 ret = 0;
+  s32 id;
+  s32 size;
+  s32 work[12];
+  s32 type;
+  s32 extra;
+  s32 hi;
+  s32 lo;
+  s32 remaining;
+  void *state;
+  s32 obj;
+  *arg4 = (*arg3 = 0);
+  state = M2C_FIELD(cbarg, void **, 0x2024);
+  if (fn_8026D9C8(M2C_FIELD(state, void **, 0), info) != 0)
+  {
+    ret = fn_80272BE8((s32) cbarg, 0xFF000D06);
+  }
+  id = info[4];
+  type = info[5];
+  extra = info[6];
+  hi = info[0];
+  lo = info[1];
+  size = info[9];
+  if (((u32) (id - 0xBC)) > 0x43)
+  {
+    *arg4 = 1;
+    return fn_80272BE8((s32) cbarg, 0xFF000D0F);
+  }
+  if (((u32) type) > 3)
+  {
+    *arg4 = 1;
+    return 0;
+  }
+  new_var = &arg2;
+  if (size < 0)
+  {
+    return fn_80272BE8((s32) cbarg, 0xFF000D0E);
+  }
+  if (size == 0)
+  {
+    *arg3 = 0;
+    *arg4 = 1;
+    return 0;
+  }
+  if ((*new_var) < size)
+  {
+    if (fn_802709D8((s32) cbarg, M2C_FIELD(cbarg, s32 *, 0x202C)) == 1)
+    {
+      fn_80280CD4((s32) cbarg, 1, 1);
+      if ((M2C_FIELD(cbarg, s32 *, 0x2034)) != 8)
+      {
+        fn_802709C0((s32) cbarg, M2C_FIELD(cbarg, s32 *, 0x2034), 1);
+      }
+      if ((M2C_FIELD(cbarg, s32 *, 0x2030)) != 8)
+      {
+        fn_802709C0((s32) cbarg, M2C_FIELD(cbarg, s32 *, 0x2030), 1);
+      }
+      if ((M2C_FIELD(cbarg, s32 *, 0x2038)) != 8)
+      {
+        fn_802709C0((s32) cbarg, M2C_FIELD(cbarg, s32 *, 0x2038), 1);
+      }
+    }
+    return 0;
+  }
+  obj = M2C_FIELD((((u8 *) state) + ((id - 0xBC) * 4)), s32 *, 0x40);
+  if (obj != 0U)
+  {
+    cbarg = M2C_FIELD(state, void **, 0x154);
+    arg2 = M2C_FIELD(state, s32 *, 0x150);
+    if (((s32 (*)(s32, s32)) (M2C_FIELD((M2C_FIELD(obj, void **, 0)), void **, 0x24)))(obj, 0) < size)
+    {
+      remaining = 0;
+    }
+    else
+    {
+      ((void (*)(s32, s32, s32, void *)) (M2C_FIELD((M2C_FIELD(obj, void **, 0)), void **, 0x18)))(obj, 0, size, &first);
+      fn_8026C190((void *) first.start, (void *) arg1, first.size);
+      ((void (*)(s32, s32, void *)) (M2C_FIELD((M2C_FIELD(obj, void **, 0)), void **, 0x20)))(obj, 1, &first);
+      if (first.size == 0)
+      {
+        remaining = 0;
+      }
+      else
+      {
+        remaining = size - first.size;
+        arg1 += first.size;
+        if (remaining > 0)
+        {
+          ((void (*)(s32, s32, s32, void *)) (M2C_FIELD((M2C_FIELD(obj, void **, 0)), void **, 0x18)))(obj, 0, remaining, &second);
+          fn_8026C190((void *) second.start, (void *) arg1, second.size);
+          ((void (*)(s32, s32, void *)) (M2C_FIELD((M2C_FIELD(obj, void **, 0)), void **, 0x20)))(obj, 1, &second);
+          if (second.size != remaining)
+          {
+            lbl_80477F28[0]++;
+          }
+        }
+        remaining = 1;
+      }
+    }
+    if ((remaining == 1) && arg2)
+    {
+      ((void (*)(void *, s32)) arg2)(cbarg, id);
+    }
+    *arg4 = remaining;
+  }
+  else
+  {
+    *arg4 = lbl_803D1C18[type](cbarg, extra, arg1, size, hi, lo, work);
+  }
+  status = *arg4;
+  if (status == 1)
+  {
+    goto success;
+  }
+  if (status == 0)
+  {
+    goto done;
+  }
+  goto error;
+  success:
+  *arg3 = size;
 
-void *cbarg=arg0;
-s32 status;
-s32 ret=0;
-s32 id,size,type,extra,hi,lo;
-s32 remaining;
+  goto done;
+  error:
+  ret = status;
 
-void *state;
-s32 obj;
-*arg3=0; *arg4=0;
-state=M2C_FIELD(cbarg,void**,0x2024);
-if(fn_8026D9C8(M2C_FIELD(state,void**,0),info)!=0) ret=fn_80272BE8((s32)cbarg,0xFF000D06);
-id=info[4]; type=info[5]; extra=info[6]; hi=info[0];lo=info[1];size=info[9];
-if((u32)(id-0xBC)>0x43) { *arg4=1;return fn_80272BE8((s32)cbarg,0xFF000D0F); }
-if((u32)type>3) {*arg4=1;return 0;}
-if(size<0) return fn_80272BE8((s32)cbarg,0xFF000D0E);
-if(size==0) {*arg3=0;*arg4=1;return 0;}
-if(arg2<size) {
-if(fn_802709D8((s32)cbarg,M2C_FIELD(cbarg,s32*,0x202C))==1) {
-fn_80280CD4((s32)cbarg,1,1);
-if(M2C_FIELD(cbarg,s32*,0x2034)!=8) fn_802709C0((s32)cbarg,M2C_FIELD(cbarg,s32*,0x2034),1);
-if(M2C_FIELD(cbarg,s32*,0x2030)!=8) fn_802709C0((s32)cbarg,M2C_FIELD(cbarg,s32*,0x2030),1);
-if(M2C_FIELD(cbarg,s32*,0x2038)!=8) fn_802709C0((s32)cbarg,M2C_FIELD(cbarg,s32*,0x2038),1);
-}
-return 0;
-}
-obj=M2C_FIELD((u8*)state+(id-0xBC)*4,s32*,0x40);
-if(obj) {
-cbarg=M2C_FIELD(state,void**,0x154);
-arg2=M2C_FIELD(state,s32*,0x150);
-if(((s32(*)(s32,s32))M2C_FIELD(M2C_FIELD(obj,void**,0),void**,0x24))(obj,0)<size) remaining=0;
-else {
-((void(*)(s32,s32,s32,void*))M2C_FIELD(M2C_FIELD(obj,void**,0),void**,0x18))(obj,0,size,&first);
-fn_8026C190((void*)first.start,(void*)arg1,first.size);
-((void(*)(s32,s32,void*))M2C_FIELD(M2C_FIELD(obj,void**,0),void**,0x20))(obj,1,&first);
-if(first.size==0) remaining=0;
-else {
-remaining=size-first.size;arg1+=first.size;
-if(remaining>0) {
-((void(*)(s32,s32,s32,void*))M2C_FIELD(M2C_FIELD(obj,void**,0),void**,0x18))(obj,0,remaining,&second);
-fn_8026C190((void*)second.start,(void*)arg1,second.size);
-((void(*)(s32,s32,void*))M2C_FIELD(M2C_FIELD(obj,void**,0),void**,0x20))(obj,1,&second);
-if(second.size!=remaining) lbl_80477F28[0]++;
-}
-remaining=1;
-}
-}
-if(remaining==1 && arg2) ((void(*)(void*,s32))arg2)(cbarg,id);
-*arg4=remaining;
-} else *arg4=lbl_803D1C18[type](cbarg,extra,arg1,size,hi,lo,work);
-status=*arg4;
-if(status==1) goto success;
-if(status==0) goto done;
-goto error;
-success:
-*arg3=size;
-goto done;
-error:
-ret=status;
-done:
-return ret;
+  done:
+  return ret;
+
 }
 #pragma pop
 
