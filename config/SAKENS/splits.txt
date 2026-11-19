@@ -1519,7 +1519,7 @@ RVL_SDK/gx/GXPerf.c:
 
 HBM/text_80317BB0.c:
 	.text       start:0x80317BB0 end:0x80319690
-	.rodata     start:0x803D8048 end:0x803D8428
+	.rodata     start:0x803D8048 end:0x803D8060
 
 HBM/text_80319690.c:
 	.text       start:0x80319690 end:0x8031A2A0
@@ -1580,12 +1580,21 @@ auto/text_80337B20.c:
 	.ctors      start:0x803B31E4 end:0x803B31E8
 
 HBM/text_80337BC4.c:
-	.text       start:0x80337BD0 end:0x8033AC50 align:16
-	.rodata     start:0x803D8538 end:0x803D8598
-	.bss        start:0x804E7428 end:0x804E7FB0
+	.text       start:0x80337BD0 end:0x8033A3A0 align:16
+	.rodata     start:0x803D8538 end:0x803D8558
+	.data       start:0x80425598 end:0x804266B8
+	.bss        start:0x804E7428 end:0x804E7FB8
+
+HBM/text_8033A3A0.c:
+	.text       start:0x8033A3A0 end:0x8033AC50
+	.rodata     start:0x803D8558 end:0x803D8570
+	.data       start:0x804266B8 end:0x80426AA8
 
 HBM/midi_parser.c:
 	.text       start:0x8033AC50 end:0x8033B550
+	.rodata     start:0x803D8570 end:0x803D8598
+	.data       start:0x80426AA8 end:0x80426B28
+	.bss        start:0x804E7FB8 end:0x804E7FC0
 
 RVL_SDK/ipc/ipcMain.c:
 	.text       start:0x8033B550 end:0x8033B638

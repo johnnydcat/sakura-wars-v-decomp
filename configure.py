@@ -653,7 +653,7 @@ config.libs = [
         "cflags": [*cflags_base, "-sdata 0", "-sdata2 0"],
         "progress_category": "sdk",
         "objects": [
-            Object(NonMatching, "HBM/text_80317BB0.c"),
+            Object(Matching, "HBM/text_80317BB0.c"),
             Object(Matching, "HBM/text_80319690.c"),
             Object(NonMatching, "HBM/text_8031A2A0.c"),
             Object(NonMatching, "HBM/text_8031C150.c"),
@@ -669,8 +669,9 @@ config.libs = [
             Object(Matching, "auto/text_8032F1B0.c"),
             Object(NonMatching, "auto/text_8032F1C4.c"),
             Object(Matching, "auto/text_80337B20.c"),
-            Object(NonMatching, "HBM/text_80337BC4.c", mw_version="Wii/1.0a"),
-            Object(NonMatching, "HBM/midi_parser.c", mw_version="Wii/1.0a"),
+            Object(Matching, "HBM/text_80337BC4.c", mw_version="Wii/1.0a"),
+            Object(Matching, "HBM/text_8033A3A0.c", mw_version="Wii/1.0a"),
+            Object(Matching, "HBM/midi_parser.c", mw_version="Wii/1.0a"),
         ],
     },
     {
