@@ -1785,24 +1785,24 @@ RVL_SDK/si/SISamplingRate.c:
 RVL_SDK/text_8035A4C0.c:
 	.text       start:0x8035A4C0 end:0x8035AB1C align:16
 
-RVL_SDK/ax/AXAux_8035AB20.c:
-	.text       start:0x8035AB20 end:0x8035AC34 align:16
-
-RVL_SDK/text_8035AC40.c:
-	.text       start:0x8035AC40 end:0x8035AC54 align:16
-
 RVL_SDK/ax/AXAux.c:
-	.text       start:0x8035AC60 end:0x8035B3D4 align:16
+	.text       start:0x8035AB20 end:0x8035B3D4 align:16
+	.bss        start:0x804F7600 end:0x804FA780
+	.sbss       start:0x80570848 end:0x80570890
 
 RVL_SDK/text_8035B3E0.c:
-	.text       start:0x8035B3E0 end:0x8035C1E0 align:16
-	.bss        start:0x804FA880 end:0x804FB5E0
+	.text       start:0x8035B3E0 end:0x8035BED0 align:16
+	.bss        start:0x804FA780 end:0x804FA880
+	.sbss       start:0x80570890 end:0x805708B8
 
 RVL_SDK/ax/AXOut.c:
-	.text       start:0x8035C1E0 end:0x8035C558
+	.text       start:0x8035BED0 end:0x8035C780 align:16
+	.bss        start:0x804FA880 end:0x804FB680
+	.sbss       start:0x805708B8 end:0x805708F8
 
-RVL_SDK/text_8035C560.c:
-	.text       start:0x8035C560 end:0x8035DB80 align:16
+RVL_SDK/text_8035C780.c:
+	.text       start:0x8035C780 end:0x8035DB80 align:16
+	.sdata2     start:0x805755C8 end:0x805755E8
 
 Izumi/text_8035DB80.c:
 	.text       start:0x8035DB80 end:0x80365A94

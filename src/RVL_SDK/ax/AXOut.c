@@ -1,5 +1,20 @@
-/* Wii SDK: from the Wii Sports decomp (doldecomp/ogws, CC0); here its functions from 0x8035C1E0 to 0x8035C558
-   are identical to the game's. */
+/* Wii SDK: from the Wii Sports decomp (doldecomp/ogws, CC0); the whole file (0x8035BED0-0x8035C780);
+   fn_8035C560 (__AXOutQuit) added, AXRmtAdvancePtr returns nothing in this SDK. */
+/* the game's names of the SDK functions this file calls */
+#define AIGetDMABytesLeft fn_802D3540
+#define __AXSyncPBs fn_8035D120
+#define __AXPrintStudio fn_8035C870
+#define __AXGetCommandListAddress fn_8035B3F0
+#define __AXServiceCallbackStack fn_8035A5A0
+#define __AXNextFrame fn_8035B420
+#define AIInitDMA fn_802D3480
+#define __AXGetNumVoices fn_8035CBC0
+#define __AXGetCurrentProfile fn_8035DB40
+#define DSPAssertTask fn_80302FF0
+#define DSPCheckInit fn_80302F30
+#define DSPAddTask fn_80302F40
+#define AIRegisterDMACallback fn_802D3430
+#define AIStartDMA fn_802D3500
 #include <revolution/AI.h>
 #include <revolution/AX.h>
 #include <revolution/DSP.h>
@@ -63,7 +78,7 @@ static void __AXDSPResumeCallback(DSPTask* task);
 static void __AXDSPDoneCallback(DSPTask* task);
 static void __AXDSPRequestCallback(DSPTask* task);
 
-u32 __AXOutNewFrame(void) {
+u32 fn_8035BED0(void) {
     AXPROFILE* current;
     u32 cycles;
     void* list;
@@ -137,25 +152,27 @@ u32 __AXOutNewFrame(void) {
     return cycles;
 }
 
-void __AXOutAiCallback(void) {
+void fn_8035C130(void) {
     u32 frame;
 
-    if (__AXOutDspReady == 1) {
-        __AXOutDspReady = 0;
-        __AXOutNewFrame();
-    } else {
-        __AXOutDspReady = 2;
-        DSPAssertTask(&__AXDSPTask);
-    }
+    if (__AXDSPDoneFlag != TRUE) {
+        if (__AXOutDspReady == 1) {
+            __AXOutDspReady = 0;
+            fn_8035BED0();
+        } else {
+            __AXOutDspReady = 2;
+            DSPAssertTask(&__AXDSPTask);
+        }
 
-    if (__AXOutputBufferMode == 1) {
-        AIInitDMA(__AXOutBuffer[__AXAiDmaFrame], AX_FRAME_SIZE);
+        if (__AXOutputBufferMode == 1) {
+            AIInitDMA(__AXOutBuffer[__AXAiDmaFrame], AX_FRAME_SIZE);
 
-        frame = __AXAiDmaFrame + 1;
-        frame %= OUT_RING_MAX;
+            frame = __AXAiDmaFrame + 1;
+            frame %= OUT_RING_MAX;
 
-        if (frame != __AXOutFrame) {
-            __AXAiDmaFrame = frame;
+            if (frame != __AXOutFrame) {
+                __AXAiDmaFrame = frame;
+            }
         }
     }
 }
@@ -174,7 +191,7 @@ static void __AXDSPResumeCallback(DSPTask* task) {
     if (__AXOutDspReady == 2) {
         __AXOutDspReady = 0;
 
-        cycles = __AXOutNewFrame();
+        cycles = fn_8035BED0();
 
         if (__AXExceedCallback != NULL) {
             __AXExceedCallback(cycles);
@@ -260,7 +277,7 @@ void __AXOutInit(u32 mode) {
     DCFlushRange(__AXRmtOutBuffer, sizeof(__AXRmtOutBuffer));
 
     __AXOutInitDSP();
-    AIRegisterDMACallback(__AXOutAiCallback);
+    AIRegisterDMACallback(fn_8035C130);
 
     rmt[0] = __AXRmtOutBuffer[0];
     rmt[1] = __AXRmtOutBuffer[1];
@@ -291,7 +308,23 @@ void __AXOutInit(u32 mode) {
     __AXExceedCallback = NULL;
 }
 
-AXOutCallback AXRegisterCallback(AXOutCallback callback) {
+void fn_80302FB0(DSPTask* task);
+void fn_802D3520(void);
+
+void fn_8035C560(void) {
+    BOOL enabled = OSDisableInterrupts();
+
+    __AXUserFrameCallback = NULL;
+    fn_80302FB0(&__AXDSPTask); /* DSPCancelTask */
+    OSSleepThread(&__AXOutThreadQueue);
+    AIRegisterDMACallback(NULL);
+    fn_802D3520(); /* AIStopDMA */
+    __AXExceedCallback = NULL;
+
+    OSRestoreInterrupts(enabled);
+}
+
+AXOutCallback fn_8035C5D0(AXOutCallback callback) {
     AXOutCallback old = __AXUserFrameCallback;
     BOOL enabled = OSDisableInterrupts();
 
@@ -301,7 +334,7 @@ AXOutCallback AXRegisterCallback(AXOutCallback callback) {
     return old;
 }
 
-s32 AXRmtGetSamplesLeft(void) {
+s32 fn_8035C620(void) {
     s32 samples = __AXRmtDspPtr - (AX_SAMPLES_PER_FRAME_RMT * 2);
 
     if (samples < 0) {
@@ -317,8 +350,8 @@ s32 AXRmtGetSamplesLeft(void) {
     return samples;
 }
 
-s32 AXRmtGetSamples(s32 chan, s16* out, s32 num) {
-    s32 avail = AXRmtGetSamplesLeft();
+s32 fn_8035C650(s32 chan, s16* out, s32 num) {
+    s32 avail = fn_8035C620();
     s32 actual = num > avail ? avail : num;
     s32 ptr = __AXRmtCpuPtr;
     int i;
@@ -335,8 +368,8 @@ s32 AXRmtGetSamples(s32 chan, s16* out, s32 num) {
     return actual;
 }
 
-s32 AXRmtAdvancePtr(s32 num) {
-    s32 avail = AXRmtGetSamplesLeft();
+void fn_8035C720(s32 num) {
+    s32 avail = fn_8035C620();
     s32 actual = num > avail ? avail : num;
 
     __AXRmtCpuPtr += actual;
@@ -344,6 +377,4 @@ s32 AXRmtAdvancePtr(s32 num) {
     if (__AXRmtCpuPtr >= __AXRmtBuffLen) {
         __AXRmtCpuPtr -= __AXRmtBuffLen;
     }
-
-    return actual;
 }
