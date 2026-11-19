@@ -4223,30 +4223,134 @@ s32 fn_8023F4B4(void *object,s32 arg1,s32 arg2);
 #pragma cplusplus off
 s32 fn_8023F4B4(void *object,s32 arg1,s32 arg2);
 #pragma cplusplus reset
-s32 fn_8023F4B4(void *object,s32 arg1,s32 arg2){
-extern u8 lbl_803CD380[];
-M2C_UNK DCInvalidateRange(void*,u32);s32 DVDReadAsyncPrio(void*,s32,s32,s32,void(*)(void),s32);s32 DVDReadPrio(void*,s32,s32,s32,s32);void fn_8023FBA4(void);
-u8 *base=(u8 *)lbl_804552B8;void *arg0=object;
-s32 i,offset;u8 *slot,*msg,*sub; s32 valid,valid2,busy,aligned,result,block,length,len;
-void (*cb)(s32,u8*,void*);
-if(!arg0){cb=(*(void(**)(s32,u8*,void*))lbl_804552BC);msg=lbl_803CD380+0x118;if(cb)cb(lbl_804552C0[0],msg,0);return 0;}
-if(arg1<0){cb=(*(void(**)(s32,u8*,void*))lbl_804552BC);msg=lbl_803CD380+0x130;if(cb)cb(lbl_804552C0[0],msg,arg0);return 0;}
-if(!arg2){cb=(*(void(**)(s32,u8*,void*))lbl_804552BC);msg=lbl_803CD380+0x14E;if(cb)cb(lbl_804552C0[0],msg,arg0);return 0;}
-valid=1;if(M2C_FIELD(arg0,s8*,2)!=1 && M2C_FIELD(arg0,s8*,2)!=0)valid=0;if(!valid)return 0;
-length=M2C_FIELD(arg0,s32*,12);valid2=1;if(length!=0 && length!=10)valid2=0;if(!valid2)return 0;
-if(CriSlotReadingF4B4(lbl_804552D0))return 0;
-if(!arg1){M2C_FIELD(arg0,u8*,2)=1;sub=lbl_804552C4;sub[4]=1;return 0;}
-M2C_FIELD(arg0,s32*,0x20)=0;M2C_FIELD(arg0,s32*,8)=arg2;M2C_FIELD(arg0,s32*,0x24)=arg1;
-slot=lbl_804552D0;
-for(i=0;i<40;i++,slot+=0x64)if((s32)slot[0]==1)fn_8023EDFC(slot);
-block=M2C_FIELD(arg0,s32*,0x10);offset=M2C_FIELD(arg0,s32*,0x1C)*block;
-block=M2C_FIELD(arg0,s32*,0x24)*block;len=M2C_FIELD(arg0,s32*,0x14);
-if(offset+block>len){block=len-offset;if(block<0){M2C_FIELD(arg0,u8*,2)=1;sub=lbl_804552C4;sub[4]=1;return arg1;}}
-aligned=(block+31)&~31;DCInvalidateRange((void*)arg2,aligned);
-if(!lbl_80456270[0])result=DVDReadAsyncPrio((u8*)arg0+0x28,arg2,aligned,offset,fn_8023FBA4,2);
-else result=DVDReadPrio((u8*)arg0+0x28,arg2,aligned,offset,2);
-if(!result)return 0;
-M2C_FIELD(arg0,u8*,2)=2;sub=lbl_804552C4;sub[4]=2;return M2C_FIELD(arg0,s32*,0x24);
+s32 fn_8023F4B4(void *object, s32 arg1, s32 arg2)
+{
+  extern u8 lbl_803CD380[];
+  M2C_UNK DCInvalidateRange(void *, u32);
+  s32 DVDReadAsyncPrio(void *, s32, s32, s32, void (*)(void), s32);
+  s32 DVDReadPrio(void *, s32, s32, s32, s32);
+  void fn_8023FBA4(void);
+  u8 *base = (u8 *) lbl_804552B8;
+  void *arg0 = object;
+  s32 i;
+  s32 offset;
+  u8 *slot;
+  u8 *msg;
+  u8 *sub;
+  s32 valid;
+  s32 valid2;
+  s32 busy;
+  s32 aligned;
+  s32 result;
+  s32 block;
+  s32 length;
+  long len;
+  void (*cb)(s32, u8 *, void *);
+  if (!arg0)
+  {
+    cb = *((void (**)(s32, u8 *, void *)) lbl_804552BC);
+    msg = lbl_803CD380 + 0x118;
+    if (cb)
+    {
+      cb(lbl_804552C0[0], msg, 0);
+    }
+    return 0;
+  }
+  if (arg1 < 0)
+  {
+    cb = *((void (**)(s32, u8 *, void *)) lbl_804552BC);
+    msg = lbl_803CD380 + 0x130;
+    if (cb)
+    {
+      cb(lbl_804552C0[0], msg, arg0);
+    }
+    return 0;
+  }
+  if (!arg2)
+  {
+    cb = *((void (**)(s32, u8 *, void *)) lbl_804552BC);
+    msg = lbl_803CD380 + 0x14E;
+    if (cb)
+    {
+      cb(lbl_804552C0[0], msg, arg0);
+    }
+    return 0;
+  }
+  valid = 1;
+  if (((M2C_FIELD(arg0, s8 *, 2)) != 1) && ((M2C_FIELD(arg0, s8 *, 2)) != 0))
+  {
+    valid = 0;
+  }
+  if (!valid)
+  {
+    return 0;
+  }
+  length = M2C_FIELD(arg0, s32 *, 12);
+  valid2 = 1;
+  if ((length != 0) && (length != 10))
+  {
+    valid2 = 0;
+  }
+  if (!valid2)
+  {
+    return 0;
+  }
+  if (CriSlotReadingF4B4(lbl_804552D0))
+  {
+    return 0;
+  }
+  if (!arg1)
+  {
+    M2C_FIELD(arg0, u8 *, 2) = 1;
+    sub = lbl_804552C4;
+    sub[4] = 1;
+    return 0;
+  }
+  M2C_FIELD(arg0, s32 *, 0x20) = 0;
+  M2C_FIELD(arg0, s32 *, 8) = arg2;
+  M2C_FIELD(arg0, s32 *, 0x24) = arg1;
+  slot = lbl_804552D0;
+  for (i = 0; i < 40; i++, slot += 0x64)
+  {
+    if (((s32) slot[0]) == 1)
+    {
+      fn_8023EDFC(slot);
+    }
+  }
+
+  block = M2C_FIELD(arg0, s32 *, 0x10);
+  offset = (M2C_FIELD(arg0, s32 *, 0x1C)) * block;
+  block = (M2C_FIELD(arg0, s32 *, 0x24)) * block;
+  len = M2C_FIELD(arg0, s32 *, 0x14);
+  if ((offset + block) > len)
+  {
+    block = len - offset;
+    if (block < 0)
+    {
+      M2C_FIELD(arg0, u8 *, 2) = 1;
+      sub = lbl_804552C4;
+      sub[4] = 1;
+      return arg1;
+    }
+  }
+  aligned = (block + 31) & (~31);
+  DCInvalidateRange((void *) arg2, aligned);
+  if (!lbl_80456270[0])
+  {
+    result = DVDReadAsyncPrio(((u8 *) arg0) + 0x28, arg2, aligned, offset, fn_8023FBA4, 2);
+  }
+  else
+  {
+    result = DVDReadPrio(((u8 *) arg0) + 0x28, arg2, aligned, offset, 2);
+  }
+  if (!result)
+  {
+    return 0;
+  }
+  M2C_FIELD(arg0, u8 *, 2) = 2;
+  ;
+  lbl_804552C4[4] = 2;
+  return M2C_FIELD(arg0, s32 *, 0x24);
 }
 #pragma opt_propagation reset
 #pragma opt_propagation reset
