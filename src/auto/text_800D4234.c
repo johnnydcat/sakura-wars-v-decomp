@@ -462,7 +462,7 @@ static inline void TaskSetFlag(void *p, u32 f) { M2C_FIELD(p,u32*,4) |= f; }
 typedef struct { union { s32 i; f32 f; } value; void *obj; s32 unk8, unkC, type; } Variant;
 struct Unk803ED228 { s32 a, b, c; };
 extern struct Triple lbl_803ED158;
-extern u8 lbl_803ED188[56];
+extern u32 lbl_803ED188[14];
 typedef struct ResourceA8804 { u8 pad0[4]; u32 flags; u8 pad8[0xC]; s32 resource, count, entries, unk20, data; } ResourceA8804;
 #pragma pack(push, 2)
 typedef struct BDRecordPart { u32 values[7]; u16 tail; } BDRecordPart;
@@ -4187,7 +4187,7 @@ void *fn_800D4DB0(void *arg0) {
         s32 b;
         s32 c;
     };
-    extern struct V3 lbl_803ED1C0;
+    extern Triple lbl_803ED1C0;
     extern M2C_UNK lbl_803ED1D8[14];
 
     fn_800D7FE8();
@@ -4195,7 +4195,7 @@ void *fn_800D4DB0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x70) = 0;
     M2C_FIELD(arg0, s32 *, 0x74) = 0;
     fn_800D62F4(arg0, fn_800116AC(lbl_803ED1D8), 0);
-    *(struct V3 *) ((char *) arg0 + 0x34) = lbl_803ED1C0;
+    *(Triple *) ((char *) arg0 + 0x34) = lbl_803ED1C0;
     M2C_FIELD(arg0, s32 *, 0x4C) = 0;
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) | 0x80000000);
     return arg0;
@@ -4298,10 +4298,10 @@ void *fn_800D5450(void *arg0, void *arg1) {
     struct Unk803ED210 { s32 a, b, c; };
     M2C_UNK fn_800D7FE8();
     void fn_800D8064(s32, void *, s32);
-    extern struct Unk803ED210 lbl_803ED210;
+    extern Triple lbl_803ED210;
     extern M2C_UNK lbl_803ED288[14];
     extern s32 lbl_8056FEB0;
-    struct Unk803ED210 tmp;
+    Triple tmp;
 
     fn_800D7FE8();
     M2C_FIELD(arg0, void **, 0x10) = lbl_803ED288;
@@ -4664,8 +4664,8 @@ extern "C" void fn_800D8064(s32, void *, s32);
 #pragma global_optimizer off
 extern "C" void fn_800D6068(s32 arg0) {
     extern const u8 lbl_803BA020[];
-    extern struct Unk803ED228 lbl_803ED228;
-    struct Unk803ED228 tmp;
+    extern Triple lbl_803ED228;
+    Triple tmp;
     VTask *obj;
     if (__ptmf_test(arg0 + 0x50) != 0 || M2C_FIELD(arg0, s32 *, 0x84) == 0) {
         fn_800179FC(arg0, (void *) (lbl_803BA020 + 0xA2));
@@ -4693,8 +4693,8 @@ M2C_UNK fn_800D6134(s32 arg0, s32 arg1) {
     M2C_UNK fn_8001788C(s32, void *, ...);
     void fn_800D8064(s32, void *, s32);
     extern const u8 lbl_803BA020[];
-    extern struct Unk803ED234 lbl_803ED234;
-    struct Unk803ED234 tmp;
+    extern Triple lbl_803ED234;
+    Triple tmp;
 
     if (__ptmf_test(arg0 + 0x50) != 0 || M2C_FIELD(arg0, s32 *, 0x84) == 0) {
         fn_800179FC(arg0, (void *) (lbl_803BA020 + 0xC0));
@@ -4716,8 +4716,8 @@ void fn_800D61E8(s32 arg0, s32 arg1) {
     M2C_UNK fn_8001788C(s32, void *, ...);
     void fn_800D8064(s32, void *, s32);
     extern const u8 lbl_803BA020[];
-    extern struct Unk803ED240 lbl_803ED240;
-    struct Unk803ED240 tmp;
+    extern Triple lbl_803ED240;
+    Triple tmp;
 
     if (__ptmf_test(arg0 + 0x50) != 0 || M2C_FIELD(arg0, s32 *, 0x84) == 0) {
         fn_800179FC(arg0, (void *) (lbl_803BA020 + 0xE4));
@@ -4758,7 +4758,7 @@ extern void *lbl_8056FEB4;
 extern "C" void fn_800D62F4(void *arg0,s32 arg1,s32 arg2) {
 M2C_UNK fn_800177E8(void *,s32);
 M2C_UNK fn_8001788C(s32,void *,...);
-extern u8 lbl_803ED250[],lbl_803ED2C0[];
+extern u32 lbl_803ED250[]; extern char lbl_803ED2C0[];
 extern s32 lbl_8056FEB0;
 VTask *old;
 void *p=fn_8001787C(0x34);
@@ -4950,8 +4950,8 @@ void *fn_800D67E0(void *arg0, s32 arg1) {
     M2C_UNK fn_80017884(void *);
     M2C_UNK fn_800179FC(s32, void *, ...);
     s32 fn_800D63D8(void);
-    extern u8 lbl_803ED250[];
-    extern u8 lbl_803ED2D0[];
+    extern u32 lbl_803ED250[];
+    extern char lbl_803ED2D0[];
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 0x10) = lbl_803ED250;
@@ -6226,3 +6226,61 @@ void fn_800CFB4C(void *arg0);
 #pragma cplusplus reset
 #pragma pop
 extern const s32 lbl_803BA698[5];
+#pragma cplusplus off
+extern void fn_8000C47C();
+extern void fn_803ABC64();
+extern void fn_8000C41C();
+extern void fn_803ABC6C();
+extern void fn_8000C40C();
+extern void fn_803ABC74();
+extern void fn_8000C3FC();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+extern void fn_800074F8();
+u32 lbl_803ED188[14] = { 0x0, 0x0, (u32)fn_800D4D50, (u32)fn_8000C47C, (u32)fn_803ABC64, (u32)fn_8000C41C, (u32)fn_803ABC6C, (u32)fn_8000C40C, (u32)fn_803ABC74, (u32)fn_8000C3FC, (u32)fn_803ABC7C, (u32)fn_803ABC80, (u32)fn_803ABC88, (u32)fn_800074F8 };
+Triple lbl_803ED1C0 = { 0x0, -1, (s32)fn_800D4E40 };
+Triple lbl_803ED1CC = { 0x0, -1, (s32)fn_800D530C };
+extern void fn_8000C47C();
+extern void fn_803ABC64();
+extern void fn_8000C41C();
+extern void fn_803ABC6C();
+extern void fn_8000C40C();
+extern void fn_803ABC74();
+extern void fn_8000C3FC();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+extern void fn_800074F8();
+s32 lbl_803ED1D8[14] = { 0x0, 0x0, (s32)fn_800D53F0, (s32)fn_8000C47C, (s32)fn_803ABC64, (s32)fn_8000C41C, (s32)fn_803ABC6C, (s32)fn_8000C40C, (s32)fn_803ABC74, (s32)fn_8000C3FC, (s32)fn_803ABC7C, (s32)fn_803ABC80, (s32)fn_803ABC88, (s32)fn_800074F8 };
+Triple lbl_803ED210 = { 0x0, -1, (s32)fn_800D5694 };
+Triple lbl_803ED21C = { 0x0, -1, (s32)fn_800D5774 };
+Triple lbl_803ED228 = { 0x0, -1, (s32)fn_800D591C };
+Triple lbl_803ED234 = { 0x0, -1, (s32)fn_800D59B0 };
+Triple lbl_803ED240 = { 0x0, -1, (s32)fn_800D5D28 };
+extern void fn_803ABC60();
+extern void fn_803ABC64();
+extern void fn_803ABC68();
+extern void fn_803ABC6C();
+extern void fn_803ABC70();
+extern void fn_803ABC74();
+extern void fn_803ABC78();
+extern void fn_803ABC7C();
+extern void fn_803ABC88();
+extern void fn_800074F8();
+u32 lbl_803ED250[14]__attribute__((aligned(8))) = { 0x0, 0x0, (u32)fn_800D67E0, (u32)fn_803ABC60, (u32)fn_803ABC64, (u32)fn_803ABC68, (u32)fn_803ABC6C, (u32)fn_803ABC70, (u32)fn_803ABC74, (u32)fn_803ABC78, (u32)fn_803ABC7C, (u32)fn_800D6770, (u32)fn_803ABC88, (u32)fn_800074F8 };
+extern void fn_8000C47C();
+extern void fn_803ABC64();
+extern void fn_8000C41C();
+extern void fn_803ABC6C();
+extern void fn_8000C40C();
+extern void fn_803ABC74();
+extern void fn_8000C3FC();
+extern void fn_803ABC7C();
+extern void fn_803ABC88();
+extern void fn_800074F8();
+s32 lbl_803ED288[14] = { 0x0, 0x0, (s32)fn_800D5500, (s32)fn_8000C47C, (s32)fn_803ABC64, (s32)fn_8000C41C, (s32)fn_803ABC6C, (s32)fn_8000C40C, (s32)fn_803ABC74, (s32)fn_8000C3FC, (s32)fn_803ABC7C, (s32)fn_800D564C, (s32)fn_803ABC88, (s32)fn_800074F8 };
+char lbl_803ED2C0[] = "SysSaveLoadInit";
+char lbl_803ED2D0[] = "SysSaveLoadInit Error";
+#pragma cplusplus reset
+

@@ -237,89 +237,6 @@ void *fn_8007F920(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return NULL;
 }
 
-void fn_8007FCE8(void *arg0, void *arg1) {
-    M2C_UNK fn_80092E80(void *, void *);
-    fn_80092E80((u8 *)arg0 + 0x9C, arg1);
-}
-
-void fn_8007FCF0(void *arg0) {
-    M2C_UNK fn_80079B64(void *);
-    void *fn_8007F9D4(void *, s32);
-    void *fn_8007FA0C(void *, void *, s32);
-    void *node;
-
-    for (node = fn_8007F9D4(arg0, -1); node != NULL; node = (fn_8007FA0C)(arg0, node, -1)) {
-        fn_80079B64(node);
-    }
-}
-
-#pragma use_lmw_stmw on
-#pragma dont_inline on
-#pragma cplusplus on
-extern "C" void *fn_803AF448(void *);
-extern "C" void *fn_803ACD98(void *,s8 *,s32,s32);
-extern "C" void fn_8037D0E8(void *,s32);
-extern "C" void fn_80093760(void *,void *);
-extern "C" s32 strlen(const s8 *);
-extern "C" s32 fn_8007FAB4(void *);
-extern "C" void *fn_8007F9D4(void *,s32);
-extern "C" void *fn_8007FA0C(void *,void *,s32);
-static inline void PushIntArg7FD54(void *list, s32 v) {
-    ScriptEvent *q = (ScriptEvent *)fn_803AF448(list);
-    void *str;
-    q->unk4 = 0; q->unk10 = 0; q->unkC = v;
-    str = q->str;
-    if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
-    q->str = NULL;
-}
-static inline ScriptEvent *PushStrArg7FD54(void *list, s8 *s) {
-    ScriptEvent *p = (ScriptEvent *)fn_803AF448(list);
-    void *str;
-    s32 len;
-    p->unk4 = 1; p->unk10 = 2;
-    str = p->str;
-    if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
-    if (s && *s) {
-        len = strlen(s);
-        if (!s || len <= 0) str = 0;
-        else str = fn_803ACD98(&p->str, s, len, 0);
-        p->str = str;
-    } else p->str = 0;
-    return p;
-}
-static inline void PushIntArgOld(void *list, s32 v) {
-    u8 *q = (u8 *)fn_803AF448(list);
-    void *str;
-    M2C_FIELD(q, s32 *, 4) = 0; M2C_FIELD(q, s32 *, 0x10) = 0; M2C_FIELD(q, s32 *, 0xC) = v;
-    str = M2C_FIELD(q, void **, 8);
-    if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
-    M2C_FIELD(q, void **, 8) = NULL;
-}
-#pragma use_lmw_stmw on
-#pragma dont_inline off
-#pragma global_optimizer on
-#pragma cplusplus on
-extern "C" void fn_8007FD54(void *arg0,void *arg1,s8 *arg2) {
-ScriptEvent *p;
-s32 count,i;
-Obj **list;
-void *node;
-p=PushStrArg7FD54(arg1,arg2);
-PushIntArgOld(p, M2C_FIELD(arg0,s32*,0x3D0));
-PushIntArgOld(p, M2C_FIELD(arg0,s32*,0x98));
-PushIntArgOld(p, M2C_FIELD(arg0,u32*,4) & 0xFFFF);
-fn_80093760((u8*)arg0+0x9C,p);
-count=fn_8007FAB4(arg0);
-list=(Obj**)__alloca(count*4);
-node=fn_8007F9D4(arg0,-1);
-for(i=0;i<count;i++) { (list+(count-i))[-1]=(Obj*)node; node=fn_8007FA0C(arg0,node,-1); }
-for(i=0;i<count;i++) { (*list)->dispatch(p,lbl_8056F1AC); list++; }
-}
-#pragma cplusplus off
-#pragma global_optimizer reset
-#pragma dont_inline reset
-#pragma use_lmw_stmw reset
-
 #pragma push
 #pragma function_align 4
 #pragma dont_inline on
@@ -403,6 +320,90 @@ fn_8007FCF0(self);
 #pragma pop
 #pragma global_optimizer reset
 #pragma dont_inline off
+
+void fn_8007FCE8(void *arg0, void *arg1) {
+    M2C_UNK fn_80092E80(void *, void *);
+    fn_80092E80((u8 *)arg0 + 0x9C, arg1);
+}
+
+void fn_8007FCF0(void *arg0) {
+    M2C_UNK fn_80079B64(void *);
+    void *fn_8007F9D4(void *, s32);
+    void *fn_8007FA0C(void *, void *, s32);
+    void *node;
+
+    for (node = fn_8007F9D4(arg0, -1); node != NULL; node = (fn_8007FA0C)(arg0, node, -1)) {
+        fn_80079B64(node);
+    }
+}
+
+#pragma use_lmw_stmw on
+#pragma dont_inline on
+#pragma cplusplus on
+extern "C" void *fn_803AF448(void *);
+extern "C" void *fn_803ACD98(void *,s8 *,s32,s32);
+extern "C" void fn_8037D0E8(void *,s32);
+extern "C" void fn_80093760(void *,void *);
+extern "C" s32 strlen(const s8 *);
+extern "C" s32 fn_8007FAB4(void *);
+extern "C" void *fn_8007F9D4(void *,s32);
+extern "C" void *fn_8007FA0C(void *,void *,s32);
+static inline void PushIntArg7FD54(void *list, s32 v) {
+    ScriptEvent *q = (ScriptEvent *)fn_803AF448(list);
+    void *str;
+    q->unk4 = 0; q->unk10 = 0; q->unkC = v;
+    str = q->str;
+    if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
+    q->str = NULL;
+}
+static inline ScriptEvent *PushStrArg7FD54(void *list, s8 *s) {
+    ScriptEvent *p = (ScriptEvent *)fn_803AF448(list);
+    void *str;
+    s32 len;
+    p->unk4 = 1; p->unk10 = 2;
+    str = p->str;
+    if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
+    if (s && *s) {
+        len = strlen(s);
+        if (!s || len <= 0) str = 0;
+        else str = fn_803ACD98(&p->str, s, len, 0);
+        p->str = str;
+    } else p->str = 0;
+    return p;
+}
+static inline void PushIntArgOld(void *list, s32 v) {
+    u8 *q = (u8 *)fn_803AF448(list);
+    void *str;
+    M2C_FIELD(q, s32 *, 4) = 0; M2C_FIELD(q, s32 *, 0x10) = 0; M2C_FIELD(q, s32 *, 0xC) = v;
+    str = M2C_FIELD(q, void **, 8);
+    if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
+    M2C_FIELD(q, void **, 8) = NULL;
+}
+#pragma use_lmw_stmw on
+#pragma dont_inline off
+#pragma global_optimizer on
+#pragma cplusplus on
+extern "C" void fn_8007FD54(void *arg0,void *arg1,s8 *arg2) {
+ScriptEvent *p;
+s32 count,i;
+Obj **list;
+void *node;
+p=PushStrArg7FD54(arg1,arg2);
+PushIntArgOld(p, M2C_FIELD(arg0,s32*,0x3D0));
+PushIntArgOld(p, M2C_FIELD(arg0,s32*,0x98));
+PushIntArgOld(p, M2C_FIELD(arg0,u32*,4) & 0xFFFF);
+fn_80093760((u8*)arg0+0x9C,p);
+count=fn_8007FAB4(arg0);
+list=(Obj**)__alloca(count*4);
+node=fn_8007F9D4(arg0,-1);
+for(i=0;i<count;i++) { (list+(count-i))[-1]=(Obj*)node; node=fn_8007FA0C(arg0,node,-1); }
+for(i=0;i<count;i++) { (*list)->dispatch(p,lbl_8056F1AC); list++; }
+}
+#pragma cplusplus off
+#pragma global_optimizer reset
+#pragma dont_inline reset
+#pragma use_lmw_stmw reset
+
 void fn_8007FFAC(void *arg0, s32 arg1, s32 arg2) {
     void *fn_8007F9D4(void *, s32);
     void *fn_8007FA0C(void *, void *, s32);

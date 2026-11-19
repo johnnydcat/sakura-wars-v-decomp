@@ -1940,7 +1940,7 @@ void fn_8000A5D0(void) {
     }
     for (i = 0; i < 9; i++) {
         fn_8000ECA8(lbl_803DCD60, lbl_803DCD3C[i], fn_8000A770(i),
-                    fn_8000A718(i) + fn_8000A770(i) - 1, fn_8000A718(i));
+                    fn_8000A770(i) + fn_8000A718(i) - 1, fn_8000A718(i));
     }
 }
 #pragma use_lmw_stmw reset
