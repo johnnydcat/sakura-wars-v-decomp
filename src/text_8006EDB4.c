@@ -4398,91 +4398,27 @@ extern u8 lbl_8043BA68[192];
 extern const u8 lbl_803B8170[];
 extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
+/* fn_8006EDB4 is this file's static initialiser (__sinit, .ctors): the four selection tables are arrays of a small
+   C++ class whose inline constructor fills {name, value, enabled}; mwcc pools the static arrays at one .bss base. */
 #pragma push
-#pragma opt_strength_reduction off
-#pragma use_lmw_stmw on
-#pragma opt_lifetimes off
-
-#pragma pop
-
-#pragma force_active on
-void fn_8006EDB4(void);
-__declspec(section ".ctors") static void (*const lbl_803B3088)(void) = (void (*)(void))fn_8006EDB4;
-#pragma force_active reset
-
-void fn_8006EDB4(void) {
-    extern char lbl_803E7708[];
-    extern u8 lbl_8056EEC0;
-    extern u8 lbl_8056EEC8;
-    extern u8 lbl_8056EED0;
-    extern u8 lbl_8056EED4;
-    extern u8 lbl_8056EEDC;
-    extern u8 lbl_8056EEE0;
-    extern u8 lbl_8056EEE8;
-    extern u8 lbl_8056EEEC;
-    extern u8 lbl_8056EEF0;
-    extern u8 lbl_8056EEF8;
-    extern u8 lbl_8056EF00;
-    s32 enabled=1, disabled=0, invalid=-1;
-    u8 *base;
-    u8 *q;
-    u8 *r;
-    u8 *s;
-
-    base = lbl_8043BB28;
-    q = selectionOptions8006CD08;
-    r = selectionMode8006CD08;
-    s = selectionBlend8006CD08;
-    M2C_FIELD(s, s32 *, 0x34) = 5;
-    M2C_FIELD(base, u8 **, 0x0) = &lbl_8056EEC0;
-    M2C_FIELD(base, s32 *, 0x4) = disabled;
-    M2C_FIELD(base, s32 *, 0x8) = enabled;
-    M2C_FIELD(base, u8 **, 0xC) = &lbl_8056EEC8;
-    M2C_FIELD(base, s32 *, 0x10) = enabled;
-    M2C_FIELD(base, s32 *, 0x14) = enabled;
-    M2C_FIELD(q, u8 **, 0x0) = &lbl_8056EED0;
-    M2C_FIELD(q, s32 *, 0x4) = invalid;
-    M2C_FIELD(q, s32 *, 0x8) = enabled;
-    M2C_FIELD(q, u8 **, 0xC) = (u8 *)lbl_803E7708 + 0x38C;
-    M2C_FIELD(q, s32 *, 0x10) = disabled;
-    M2C_FIELD(q, s32 *, 0x14) = enabled;
-    M2C_FIELD(q, u8 **, 0x18) = (u8 *)lbl_803E7708 + 0x398;
-    M2C_FIELD(q, s32 *, 0x1C) = enabled;
-    M2C_FIELD(q, s32 *, 0x20) = enabled;
-    M2C_FIELD(q, u8 **, 0x24) = (u8 *)lbl_803E7708 + 0x3A8;
-    M2C_FIELD(q, s32 *, 0x28) = 2;
-    M2C_FIELD(q, s32 *, 0x2C) = enabled;
-    M2C_FIELD(q, u8 **, 0x30) = (u8 *)lbl_803E7708 + 0x3B4;
-    M2C_FIELD(q, s32 *, 0x34) = 3;
-    M2C_FIELD(q, s32 *, 0x38) = enabled;
-    M2C_FIELD(r, u8 **, 0x0) = &lbl_8056EED4;
-    M2C_FIELD(r, s32 *, 0x4) = 3;
-    M2C_FIELD(r, s32 *, 0x8) = enabled;
-    M2C_FIELD(r, u8 **, 0xC) = &lbl_8056EEDC;
-    M2C_FIELD(r, s32 *, 0x10) = 4;
-    M2C_FIELD(s, s32 *, 0x40) = 4;
-    M2C_FIELD(r, s32 *, 0x14) = enabled;
-    M2C_FIELD(s, u8 **, 0x0) = &lbl_8056EEE0;
-    M2C_FIELD(s, s32 *, 0x4) = invalid;
-    M2C_FIELD(s, s32 *, 0x8) = enabled;
-    M2C_FIELD(s, u8 **, 0xC) = &lbl_8056EEE8;
-    M2C_FIELD(s, s32 *, 0x10) = disabled;
-    M2C_FIELD(s, s32 *, 0x14) = enabled;
-    M2C_FIELD(s, u8 **, 0x18) = &lbl_8056EEEC;
-    M2C_FIELD(s, s32 *, 0x1C) = 2;
-    M2C_FIELD(s, s32 *, 0x20) = enabled;
-    M2C_FIELD(s, u8 **, 0x24) = &lbl_8056EEF0;
-    M2C_FIELD(s, s32 *, 0x28) = 3;
-    M2C_FIELD(s, s32 *, 0x2C) = enabled;
-    M2C_FIELD(s, u8 **, 0x30) = (u8 *)lbl_803E7708 + 0x3C4;
-    M2C_FIELD(s, s32 *, 0x38) = enabled;
-    M2C_FIELD(s, u8 **, 0x3C) = &lbl_8056EEF8;
-    M2C_FIELD(s, s32 *, 0x44) = enabled;
-    M2C_FIELD(s, u8 **, 0x48) = &lbl_8056EF00;
-    M2C_FIELD(s, s32 *, 0x4C) = enabled;
-    M2C_FIELD(s, s32 *, 0x50) = enabled;
-    M2C_FIELD(s, u8 **, 0x54) = (u8 *)lbl_803E7708 + 0x3D0;
-    M2C_FIELD(s, s32 *, 0x58) = 6;
-    M2C_FIELD(s, s32 *, 0x5C) = enabled;
-}
+#pragma cplusplus on
+#pragma dont_inline off
+#pragma inline_depth(8)
+#pragma always_inline on
+struct SelOpt8006EDB4 {
+    const char *name;
+    s32 value;
+    s32 enabled;
+    SelOpt8006EDB4(const char *n, s32 v) : name(n), value(v), enabled(1) {}
+};
+static SelOpt8006EDB4 sGrid8006EDB4[2] = { SelOpt8006EDB4("[GRD]", 0), SelOpt8006EDB4("[PLN]", 1) };
+static SelOpt8006EDB4 sPos8006EDB4[5] = {
+    SelOpt8006EDB4("All", -1), SelOpt8006EDB4("Left -Top", 0), SelOpt8006EDB4("Left -Bottom", 1),
+    SelOpt8006EDB4("Right-Top", 2), SelOpt8006EDB4("Right-Bottom", 3),
+};
+static SelOpt8006EDB4 sBlend8006EDB4[2] = { SelOpt8006EDB4("Ratio", 3), SelOpt8006EDB4("Add", 4) };
+static SelOpt8006EDB4 sMode8006EDB4[8] = {
+    SelOpt8006EDB4("Normal", -1), SelOpt8006EDB4("Org", 0), SelOpt8006EDB4("Inv", 2), SelOpt8006EDB4("Monoc", 3),
+    SelOpt8006EDB4("Inv-Mono", 5), SelOpt8006EDB4("Single", 4), SelOpt8006EDB4("Bright", 1),
+    SelOpt8006EDB4("Mono-Alpha", 6),
+};
