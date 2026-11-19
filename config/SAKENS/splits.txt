@@ -1006,11 +1006,9 @@ auto/text_802B02DC.c:
 	.text       start:0x802B02E0 end:0x802B06E4 align:16
 
 nw4r/snd/snd_WsdPlayer.cpp:
-	.text       start:0x802B06F0 end:0x802B1704 align:16
+	.text       start:0x802B06F0 end:0x802B1768 align:16
+	.data       start:0x80415F30 end:0x80415F90
 	.sdata2     start:0x805751F0 end:0x80575218
-
-auto/text_802B1710.c:
-	.text       start:0x802B1710 end:0x802B1768 align:16
 
 nw4r/snd/snd_adpcm.cpp:
 	.text       start:0x802B1770 end:0x802B17FC align:16
@@ -1031,11 +1029,10 @@ auto/text_802B2420.c:
 	.ctors      start:0x803B31C0 end:0x803B31C4
 
 nw4r/ut/ut_DvdFileStream.cpp:
-	.text       start:0x802B2430 end:0x802B2A60 align:16
-
-auto/text_802B2A60.c:
-	.text       start:0x802B2A60 end:0x802B2A6C
+	.text       start:0x802B2430 end:0x802B2A6C align:16
 	.ctors      start:0x803B31C4 end:0x803B31C8
+	.data       start:0x80415FB8 end:0x80416020
+	.sbss       start:0x805701F8 end:0x80570200
 
 auto/text_802B2A6C.c:
 	.text       start:0x802B2A70 end:0x802B2E50 align:16

@@ -1,5 +1,6 @@
 /* NW4R: from the Skyward Sword decomp (zeldaret/ss, CC0); here its functions from 0x802B06F0 to 0x802B1704
    are identical to the game's. */
+#define SAKENS_FN 1
 #include "nw4r/snd/snd_WsdPlayer.h"
 
 /* Original source:
@@ -24,6 +25,7 @@
 #include "nw4r/ut/ut_algorithm.h" // ut::Min
 
 #include "nw4r/NW4RAssert.hpp"
+#include "nw4r/sakens_fn.h"
 
 /*******************************************************************************
  * functions

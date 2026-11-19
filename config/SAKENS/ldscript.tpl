@@ -23,6 +23,37 @@ SECTIONS
        in symbols.txt (the decompdecomp database knows them by the fn_ names). */
     __dt__Q44nw4r3snd6detail10BasicSoundFv = fn_80299F70;
     GetRuntimeTypeInfo__Q44nw4r3snd6detail10BasicSoundCFv = fn_80299FB0;
+    Write__Q34nw4r2ut8IOStreamFPCvUl = fn_802B22F0;
+    WriteAsync__Q34nw4r2ut8IOStreamFPCvUlPFlPQ34nw4r2ut8IOStreamPv_vPv = fn_802B2300;
+    Seek__Q44nw4r2ut10FileStream12FilePositionFlUl = fn_802B2390;
+    Skip__Q44nw4r2ut10FileStream12FilePositionFl = fn_802B2320;
+    DVDCancel = fn_80308C10;
+    DVDCancelAsync = fn_803088A0;
+    GetBufferAlign__Q34nw4r2ut13DvdFileStreamCFv = fn_8029BCB0;
+    GetSizeAlign__Q34nw4r2ut13DvdFileStreamCFv = fn_8029BCC0;
+    GetOffsetAlign__Q34nw4r2ut13DvdFileStreamCFv = fn_8029BCD0;
+    CanCancel__Q34nw4r2ut13DvdFileStreamCFv = fn_8029BCE0;
+    CanWrite__Q34nw4r2ut13DvdFileStreamCFv = fn_8029BCF0;
+    CanRead__Q34nw4r2ut13DvdFileStreamCFv = fn_8029BD00;
+    CanSeek__Q34nw4r2ut13DvdFileStreamCFv = fn_8029BD10;
+    IsBusy__Q34nw4r2ut13DvdFileStreamCFv = fn_8029BD20;
+    AllocChannel__Q44nw4r3snd6detail7ChannelFiiiPFPQ44nw4r3snd6detail7ChannelQ54nw4r3snd6detail7Channel21ChannelCallbackStatusUl_vUl = fn_8029B220;
+    FreeChannel__Q44nw4r3snd6detail7ChannelFPQ44nw4r3snd6detail7Channel = fn_8029B410;
+    Release__Q44nw4r3snd6detail7ChannelFv = fn_8029AE70;
+    Start__Q44nw4r3snd6detail7ChannelFRCQ44nw4r3snd6detail8WaveInfoiUl = fn_8029ADF0;
+    SetBiquadFilter__Q44nw4r3snd6detail7ChannelFif = fn_8029B0D0;
+    __ct__Q44nw4r3snd6detail11BasicPlayerFv = fn_80298840;
+    InitParam__Q44nw4r3snd6detail11BasicPlayerFv = fn_80298900;
+    GetFxSend__Q44nw4r3snd6detail11BasicPlayerCFQ34nw4r3snd6AuxBus = fn_80298920;
+    GetRemoteOutVolume__Q44nw4r3snd6detail11BasicPlayerCFi = fn_80298960;
+    Init__Q44nw4r3snd6detail8LfoParamFv = fn_8029CF10;
+    SetAttack__Q44nw4r3snd6detail12EnvGeneratorFi = fn_8029C050;
+    SetHold__Q44nw4r3snd6detail12EnvGeneratorFi = fn_8029C070;
+    SetDecay__Q44nw4r3snd6detail12EnvGeneratorFi = fn_8029C090;
+    SetSustain__Q44nw4r3snd6detail12EnvGeneratorFi = fn_8029C130;
+    SetRelease__Q44nw4r3snd6detail12EnvGeneratorFi = fn_8029C140;
+    __dt__Q44nw4r3snd6detail9WsdPlayerFv = fn_802AFF90;
+    OnUpdateVoiceSoundThread__Q54nw4r3snd6detail11SoundThread14PlayerCallbackFv = fn_8029D150;
 }
 
 FORCEACTIVE

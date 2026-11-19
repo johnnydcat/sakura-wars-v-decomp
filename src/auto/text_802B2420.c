@@ -4,8 +4,8 @@
 
 void fn_802B2420(void) {
     extern M2C_UNK lbl_805701E8;
-    extern M2C_UNK *lbl_805701F0;
-    lbl_805701F0 = &lbl_805701E8;
+    extern M2C_UNK *typeInfo__Q34nw4r2ut10FileStream;
+    typeInfo__Q34nw4r2ut10FileStream = &lbl_805701E8;
 }
 
 #pragma force_active on

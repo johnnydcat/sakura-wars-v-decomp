@@ -242,7 +242,7 @@ return valid;
 }
 struct SoundTypeNode { SoundTypeNode *parent; u32 unk4; };
 struct SoundTyped { virtual SoundTypeNode *type(); };
-extern "C" SoundTypeNode lbl_805701F8;
+extern "C" SoundTypeNode typeInfo__Q34nw4r2ut13DvdFileStream;
 extern "C" u32 fn_803087A0(void);
 static inline bool SoundTypeIs(SoundTypeNode *node, const SoundTypeNode *type) {
 while(node) { if(node==type) return true; node=node->parent; }

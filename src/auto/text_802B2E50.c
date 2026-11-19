@@ -3,9 +3,9 @@
 #include "common.h"
 
 void fn_802B2E50(void) {
-    extern M2C_UNK lbl_805701F8;
+    extern M2C_UNK typeInfo__Q34nw4r2ut13DvdFileStream;
     extern M2C_UNK *lbl_80570200;
-    lbl_80570200 = &lbl_805701F8;
+    lbl_80570200 = &typeInfo__Q34nw4r2ut13DvdFileStream;
 }
 
 #pragma force_active on

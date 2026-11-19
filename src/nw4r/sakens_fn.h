@@ -137,13 +137,6 @@ inline bool StrmFileLoader::ReadAdpcBlockData(u16 *yn1, u16 *yn2, int blockIndex
 }}}
 #endif
 
-#ifdef NW4R_UT_DVD_FILE_STREAM_H
-/* DvdFileStream::typeInfo: the game's linked units call it lbl_805701F8 */
-extern "C" nw4r::ut::detail::RuntimeTypeInfo lbl_805701F8;
-namespace nw4r { namespace ut { namespace detail {
-template <> inline const RuntimeTypeInfo *GetTypeInfoFromPtr_<DvdFileStream>(DvdFileStream *) { return &lbl_805701F8; }
-}}}
-#endif
 
 #ifdef NW4R_SND_BASIC_SOUND_H
 extern "C" int fn_80299EC0(nw4r::snd::detail::BasicSound::AmbientInfo const &, u32);
