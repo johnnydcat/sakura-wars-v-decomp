@@ -5472,7 +5472,7 @@ void fn_8026BE60(s16 *blk) {
 
     p = blk;
     i = 9;
-    while (i--) {
+    while (--i) {
         x1 = p[8];
         x7.v = p[56];
         x3 = p[24];
