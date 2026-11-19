@@ -394,7 +394,7 @@ u8 *effectResources,*effectObject,*effectHeader;
 M2C_FIELD(obj,s32*,0x58)=30;
 if(M2C_FIELD(obj,void**,0xd8)){fn_800179FC(obj,messages+0xb8);M2C_FIELD(obj,u8**,0x540)=ChunkNext(M2C_FIELD(obj,u8**,0x540));goto dispatch;}
 effectHeader=ChunkPayload(M2C_FIELD(obj,u8**,0x540));
-effectObject=(u8*)fn_8001787C(0x164);if(effectObject){effectResources=(u8*)fn_800A8C9C(effectHeader,0x41425253,0);effectObject=(u8*)fn_800AE3C4(effectObject,obj,fn_800A8C9C(effectHeader,0x41424441,0),effectResources);}
+effectObject=(u8*)fn_8001787C(0x164);if(effectObject){effectObject=(u8*)fn_800AE3C4(effectObject,obj,fn_800A8C9C(effectHeader,0x41424441,0),((u8*)fn_800A8C9C(effectHeader,0x41425253,0)));}
 M2C_FIELD(obj,void**,0xd8)=effectObject;M2C_FIELD(obj,s32*,0x58)++;break;
 }
 case 31:

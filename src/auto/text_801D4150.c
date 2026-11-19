@@ -782,7 +782,7 @@ s32 v46;
         t1=((f32)M2C_FIELD(arg0,s32 *,0x40)-lbl_80573B24)/lbl_80573B28;
         t2=((f32)M2C_FIELD(arg0,s32 *,0x44)-lbl_80573B24)/lbl_80573B28;
         t3=((f32)M2C_FIELD(arg0,s32 *,0x48)-lbl_80573B24)/lbl_80573B28;
-        SetRanges5818(arg0, t2,normalized.value,t3,t1);
+        SetRanges5818(arg0, normalized.value,t1,t2,t3);
         fn_801D6A14(arg0, lbl_80573B14);
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x9C), f32 *, 0x38) = M2C_FIELD(arg0, f32 *, 0x38);
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x9C), u32 *, 0x4) |= 0x4000;

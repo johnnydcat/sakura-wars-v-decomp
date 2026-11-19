@@ -1,6 +1,6 @@
 /* Functions from 0x80022978 to 0x800233DC, a part of text_8001E134.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-extern f32 lbl_80570FC8;
+extern const f32 lbl_80570FC8;
 
 void fn_8039F0F0(f32, f32, const char *, ...);
 #pragma push
@@ -3390,23 +3390,21 @@ s32 arg3;
 {
     void fn_8001BAB4(void *);
     extern M2C_UNK lbl_803E5180[16];
-    void *p;
     f32 f;
 
     fn_8001BAB4(arg0);
     M2C_FIELD(arg0, void **, 4) = lbl_803E5180;
     M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    f = 0.0f;
+    f = lbl_80570FC8;
     M2C_FIELD(arg0, void **, 0x20) = arg1;
     M2C_FIELD(arg0, s32 *, 0x24) = arg2;
     M2C_FIELD(arg0, s32 *, 0x28) = arg3;
-    p = M2C_FIELD(arg1, void **, 0x60);
-    M2C_FIELD(arg0, void **, 8) = p;
-    M2C_FIELD(arg0, void **, 0xC) = M2C_FIELD(p, void **, 0x18);
-    M2C_FIELD(arg0, void **, 0x10) = M2C_FIELD(p, void **, 0x14);
+    M2C_FIELD(arg0, void **, 8) = M2C_FIELD(arg1, void **, 0x60);
+    M2C_FIELD(arg0, void **, 0xC) = M2C_FIELD(M2C_FIELD(arg0, void **, 8), void **, 0x18);
+    M2C_FIELD(arg0, void **, 0x10) = M2C_FIELD(M2C_FIELD(arg0, void **, 8), void **, 0x14);
     M2C_FIELD(arg0, f32 *, 0x18) = f;
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    M2C_FIELD(arg0, u8 **, 0x2C) = M2C_FIELD(M2C_FIELD(p, u8 **, 0x18), u8 **, 0x18);
+    M2C_FIELD(arg0, u8 **, 0x2C) = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 8), u8 **, 0x18), u8 **, 0x18);
     M2C_FIELD(arg0, u32 *, 0) &= 0x3FFFFFFF;
     return arg0;
 }
@@ -3459,7 +3457,7 @@ void fn_80022AC4(void) {
 
 #pragma cplusplus on
 extern "C" void fn_80022AC8(void *arg0, s32 arg1, f32 farg0) {
-extern f32 lbl_80570FC8;
+extern const f32 lbl_80570FC8;
 VBase4Update *obj=(VBase4Update*)arg0;
 UpdateState80022AC8 *state=(UpdateState80022AC8*)arg0;
 void *data=state->data;
@@ -3619,7 +3617,7 @@ f32 fn_80022D94(void *arg0);
 f32 fn_80022D94(void *arg0);
 #pragma cplusplus reset
 f32 fn_80022D94(void *arg0) {
-    extern f32 lbl_80570FC8;
+    extern const f32 lbl_80570FC8;
     f32 var_f1;
 
     var_f1 = M2C_FIELD(M2C_FIELD(arg0, void **, 0xC), f32 *, 0xC);
