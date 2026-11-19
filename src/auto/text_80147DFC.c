@@ -7135,7 +7135,7 @@ if(!IsLast48220(count,start,i,e))M2C_FIELD(M2C_FIELD(self,void***,0x60)[count],u
 switch(M2C_FIELD(self,s32*,0x48)){
 case 1:
 count=e[5];start=e[3]+1;
-for(i=0;i<M2C_FIELD(self,s32*,0x64);i++){inside=1;if(start+count>i || i>=start+count*2)inside=0;if(!inside){M2C_FIELD(M2C_FIELD(self,void***,0x60)[i],f32*,0x1f8)=lbl_80572F04;M2C_FIELD(M2C_FIELD(self,void***,0x60)[i],f32*,0x1fc)=lbl_80572F04;}}
+for(i=0;i<M2C_FIELD(self,s32*,0x64);i++){if(!IsMiddle48220(i,start,count)){M2C_FIELD(M2C_FIELD(self,void***,0x60)[i],f32*,0x1f8)=lbl_80572F04;M2C_FIELD(M2C_FIELD(self,void***,0x60)[i],f32*,0x1fc)=lbl_80572F04;}}
 break;
 case 2:
 obj=M2C_FIELD(self,void***,0x60)[0];

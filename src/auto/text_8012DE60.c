@@ -5018,10 +5018,8 @@ void *fn_8012DE60(void *arg0) {
     u8 *vtable;
 
     fn_801A3E10(arg0);
-    vtable = lbl_803FEF88;
-    M2C_FIELD(arg0, void **, 0x10) = vtable;
-    vtable += 0x38;
-    M2C_FIELD(arg0, void **, 0x34) = vtable;
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803FEF88;
+    M2C_FIELD(arg0, void **, 0x34) = lbl_803FEF88 + 0x38;
     M2C_FIELD(arg0, s32 *, 0x52C) = 0;
     M2C_FIELD(arg0, s32 *, 0x534) = 0;
     M2C_FIELD(arg0, s32 *, 0x530) = 0;

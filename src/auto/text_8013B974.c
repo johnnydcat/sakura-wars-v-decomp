@@ -6416,7 +6416,7 @@ if(lbl_8056FF88!=0)val=M2C_FIELD(lbl_8056FF88,s32*,0x88); else val=0;
 owner=M2C_FIELD(arg0,void**,0x2C);
 effect=fn_801C39F0(val,M2C_FIELD(owner,s32*,0x90),0,M2C_FIELD(owner,s32*,0x454),sp48,sp38,-1);
 M2C_FIELD(arg0,void**,0x3C)=effect;
-M2C_FIELD(arg0,s32*,0x34)+=1;
+M2C_FIELD(arg0,s32*,0x34)=2;
 }
 case 2:
 owner=M2C_FIELD(arg0,void**,0x2C);
@@ -6544,8 +6544,8 @@ M2C_FIELD(p,f32*,0xC4)=g2;
 M2C_FIELD(p,f32*,0xC8)=g3;
 M2C_FIELD(p,u32*,0xA4)|=0x02000000;
 M2C_FIELD(p,u32*,0xB0)|=0x40;
-}
 fn_801CBE8C(M2C_FIELD(arg0,s32*,0x3C));
+}
 M2C_FIELD(arg0,u32*,4)|=0x08000000;
 break;
 }

@@ -4151,7 +4151,7 @@ extern "C" s32 fn_8010E278(s32 self, void *arg1, s32 arg2) {
             value = 0;
         }
     }
-    p = fn_801B3700(obj, value, 0x1ADB2, 0);
+    p = fn_801B3700(M2C_FIELD(arg0, void **, 0x2C), value, 0x1ADB2, 0);
     ((V4 *)((u8 *) p + 0x14))->v03(0x7D0, 1);
     actor = M2C_FIELD(arg0, void **, 0x2C);
     fn_801C8D28(actor);

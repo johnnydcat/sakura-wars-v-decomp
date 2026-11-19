@@ -4901,16 +4901,51 @@ void fn_8011EEE4(void) {
 
 }
 
-#pragma pool_data off
+#pragma pool_data reset
 #pragma cplusplus off
 void * fn_8011EEE8(void *arg0);
 #pragma cplusplus reset
+typedef struct { s32 id; s32 flag; f32 x, y, z; s32 a; s32 b; } Ent8011EEE8;
 void *fn_8011EEE8(void *arg0) {
+    static const Ent8011EEE8 lbl_8011EEE8_A[2] = {
+        {1000, 0, 0.0f, 0.0f, 550.0f, 0, 0},
+        {7000, 0, 0.0f, -300.0f, 600.0f, 0, 0},
+    };
+    static const Ent8011EEE8 lbl_8011EEE8_B[24] = {
+        {1002, 1, 30.0f, -60.0f, -17.0f, 0, 0},
+        {1003, 1, 20.0f, -10.0f, -17.0f, 0, -10922},
+        {1001, 1, 0.0f, 12.5f, 80.0f, 0, 3640},
+        {1004, 1, 13.0f, 20.0f, -50.0f, 0, 16384},
+        {1008, 1, 0.0f, 15.0f, 5.0f, 0, 0},
+        {1005, 1, 0.0f, -40.0f, 17.0f, 0, -7281},
+        {1007, 1, 0.0f, -1.0f, 61.0f, 0, 3640},
+        {1010, 1, -35.0f, 30.0f, -4.0f, 0, 3640},
+        {1009, 1, 35.0f, 30.0f, -4.0f, 0, 1820},
+        {1013, 1, 0.0f, 15.0f, 0.0f, 0, 34588},
+        {7000, 1, 0.0f, 0.0f, 0.0f, 0, 0},
+        {7004, 1, -10.0f, 0.0f, -45.0f, 0, -7281},
+        {7005, 1, -30.0f, -30.0f, -5.0f, 0, 2730},
+        {7006, 1, 50.0f, -10.0f, -15.0f, 0, 2730},
+        {7001, 1, 10.0f, 0.0f, -45.0f, 0, 1820},
+        {7002, 1, 30.0f, -30.0f, -5.0f, 0, 1820},
+        {7003, 1, -50.0f, -10.0f, -15.0f, 0, 2730},
+        {7008, 1, 5.0f, -75.0f, 0.0f, 0, 0},
+        {7007, 1, -5.0f, -75.0f, 0.0f, 0, 3640},
+        {7010, 1, 45.0f, 5.0f, -25.0f, 0, 0},
+        {7009, 1, -45.0f, 5.0f, -25.0f, 0, -3640},
+        {7012, 1, 0.0f, 30.0f, 0.0f, 0, 0},
+        {7011, 1, 0.0f, 30.0f, 0.0f, 0, 3640},
+        {7013, 1, 0.0f, 100.0f, 100.0f, 0, 8192},
+    };
+    static const Ent8011EEE8 lbl_8011EEE8_C[1] = {
+        {0, 0, 0.0f, 0.0f, 550.0f, 0, 0},
+    };
+    static const Ent8011EEE8 lbl_8011EEE8_D[1] = {
+        {0, 0, 0.0f, -10.0f, 0.0f, 0, 0},
+    };
     M2C_UNK fn_8018D934();
-    extern const u8 lbl_803BD190[];
     extern u8 lbl_803FD698[];
     extern const f32 lbl_80572940;
-    const u8 *tbl = lbl_803BD190;
 
     fn_8018D934();
     M2C_FIELD(arg0, void **, 0x10) = lbl_803FD698;
@@ -4920,13 +4955,12 @@ void *fn_8011EEE8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xAC) = 0;
     M2C_FIELD(arg0, f32 *, 0xB0) = lbl_80572940;
     if (Actor_IsKind(arg0, 1)) {
-        const void *base = tbl;
-        M2C_FIELD(arg0, const void **, 0x68) = base;
+        M2C_FIELD(arg0, const void **, 0x68) = lbl_8011EEE8_A;
         M2C_FIELD(arg0, s32 *, 0x6C) = 2;
-        M2C_FIELD(arg0, const void **, 0x70) = tbl + 0x38;
+        M2C_FIELD(arg0, const void **, 0x70) = lbl_8011EEE8_B;
         M2C_FIELD(arg0, s32 *, 0x74) = 0x18;
-        M2C_FIELD(arg0, const void **, 0x78) = tbl + 0x2D8;
-        M2C_FIELD(arg0, const void **, 0x7C) = tbl + 0x2F4;
+        M2C_FIELD(arg0, const void **, 0x78) = lbl_8011EEE8_C;
+        M2C_FIELD(arg0, const void **, 0x7C) = lbl_8011EEE8_D;
     }
     return arg0;
 }
