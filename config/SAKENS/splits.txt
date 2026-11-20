@@ -1983,11 +1983,10 @@ auto/text_80202280.c:
 	.sdata2     start:0x80574838 end:0x805748B0
 
 auto/text_80205688.c:
-	.text       start:0x80205688 end:0x80209288
-
-auto/text_80209288.c:
-	.text       start:0x80209288 end:0x80209388
+	.text       start:0x80205688 end:0x80209388
 	.ctors      start:0x803B318C end:0x803B3190
+	.data       start:0x8040A4E8 end:0x8040A7C8
+	.sdata2     start:0x805748B0 end:0x80574948
 
 auto/text_80209388.c:
 	.text       start:0x80209388 end:0x80211860
