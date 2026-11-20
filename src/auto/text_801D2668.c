@@ -1,5 +1,6 @@
 /* Functions from 0x801D2668 to 0x801D406C, found by decomp-toolkit. */
 #include "common.h"
+#pragma push /* the file's pragma state at its start, restored for the initialiser */
 typedef struct { s32 value; } ManagerHandle801D;
 typedef struct { void *value; } ContextHandle801D;
 typedef struct { u8 pad[0x94]; f32 width, height; s32 cols, rows; f32 scale; } Context801D;
@@ -53,7 +54,7 @@ extern "C" void fn_801D3028(void *);
 extern "C" void fn_800179FC(void *, const char *, ...);
 extern "C" u8 *fn_8000A770(s32);
 extern "C" const char lbl_803C4F40[];
-extern "C" s32 lbl_8044B838[];
+extern "C" const s32 lbl_8044B838[];
 extern "C" s32 lbl_8056FDF0;
 #pragma cplusplus reset
 
@@ -68,8 +69,8 @@ void *fn_801D2668(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
     void fn_801D2738(void *);
     M2C_UNK fn_8009518C(void *, void *);
-    extern M2C_UNK lbl_804076F0[14];
-    extern M2C_UNK lbl_80407678[30];
+    extern M2C_UNK lbl_804076F0[];
+    extern M2C_UNK lbl_80407678[];
 
     fn_80093C3C(arg0, arg1, 0x100D);
     M2C_FIELD(arg0, void **, 0x10) = lbl_804076F0;
@@ -83,7 +84,7 @@ void *fn_801D26CC(void *arg0, s32 arg1) {
     M2C_UNK fn_80093D04(void *, s32);
     M2C_UNK fn_80017884(void *);
     void fn_801D27B4(void *);
-    extern M2C_UNK lbl_804076F0[14];
+    extern M2C_UNK lbl_804076F0[];
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 0x10) = lbl_804076F0;
@@ -850,3 +851,62 @@ void fn_801D400C(void) {
     }
 }
 
+#pragma pop
+/* ---- the file's data and static initialiser (was auto/text_801D406C.c) ---- */
+/* C++ source: a const offset table filled at start-up (`const s32 offs[] = { 0, offs[0] + 8, offs[1] + 0x28 }`, so the
+   stores go to a const object and are scheduled first) and a {id, name, pointer-to-member} table whose PTMFs were cast
+   from a derived class, so mwcc keeps them as .data temporaries copied in by the initialiser. */
+typedef struct Ptmf801D406C {
+    u32 thisDelta;
+    s32 vtblOffset;
+    u32 func;
+} Ptmf801D406C;
+typedef struct Entry801D406C {
+    s32 id;
+    const char *name;
+    Ptmf801D406C fn;
+} Entry801D406C;
+
+extern char lbl_80573AA0[], lbl_80573AA8[], lbl_80573AB0[], lbl_80573AB8[], lbl_80573AC0[], lbl_803C4F34[];
+void fn_80093E54(), fn_803ABC64(), fn_803ABC68(), fn_803ABC6C(), fn_803ABC70(), fn_803ABC74(),
+    fn_803ABC78(), fn_803ABC7C(), fn_803ABC80(), fn_803ABC88(), fn_800074F8(), fn_8006B61C(), fn_80093DC0();
+
+M2C_UNK lbl_80407678[30] = {
+    1, (M2C_UNK)lbl_80573AA0, 0, 0, 0,
+    2, (M2C_UNK)lbl_80573AA8, 0, 0, 0,
+    0x100D1000, (M2C_UNK)lbl_80573AB0, 0, 0, 0,
+    0x100D1001, (M2C_UNK)lbl_80573AB8, 0, 0, 0,
+    0x100D1002, (M2C_UNK)lbl_803C4F34, 0, 0, 0,
+    0, (M2C_UNK)lbl_80573AC0, 0, 0, 0,
+};
+M2C_UNK lbl_804076F0[19] = {
+    0, 0, (M2C_UNK)fn_801D26CC, (M2C_UNK)fn_80093E54, (M2C_UNK)fn_803ABC64, (M2C_UNK)fn_803ABC68,
+    (M2C_UNK)fn_803ABC6C, (M2C_UNK)fn_803ABC70, (M2C_UNK)fn_803ABC74, (M2C_UNK)fn_803ABC78, (M2C_UNK)fn_803ABC7C,
+    (M2C_UNK)fn_803ABC80, (M2C_UNK)fn_803ABC88, (M2C_UNK)fn_800074F8, (M2C_UNK)fn_8006B61C, (M2C_UNK)fn_80093DC0,
+    0, 0, 0,
+};
+static Ptmf801D406C lbl_8040773C = { 0, -1, (u32)fn_801D363C };
+static Ptmf801D406C lbl_80407748 = { 0, -1, (u32)fn_801D3668 };
+static Ptmf801D406C lbl_80407754 = { 0, -1, (u32)fn_801D3A10 };
+static Ptmf801D406C lbl_80407760 = { 0, -1, (u32)fn_801D36B0 };
+static Ptmf801D406C lbl_8040776C = { 0, -1, (u32)fn_801D3900 };
+extern const Ptmf801D406C lbl_803C9750; /* __ptmf_null */
+
+#pragma use_lmw_stmw on
+void fn_801D406C(void) {
+#define dst ((Entry801D406C *)lbl_80407678)
+    ((s32 *)lbl_8044B838)[1] = lbl_8044B838[0] + 8;
+    ((s32 *)lbl_8044B838)[2] = lbl_8044B838[1] + 0x28;
+    dst[0].fn = lbl_8040773C;
+    dst[1].fn = lbl_80407748;
+    dst[2].fn = lbl_80407754;
+    dst[3].fn = lbl_80407760;
+    dst[4].fn = lbl_8040776C;
+    dst[5].fn = lbl_803C9750;
+#undef dst
+}
+#pragma use_lmw_stmw reset
+
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B314C)(void) = fn_801D406C;
+#pragma force_active reset

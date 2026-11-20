@@ -1,7 +1,16 @@
 /* Functions from 0x8007CB78 to 0x8007E770, found by decomp-toolkit. */
 #include "common.h"
+#pragma push /* the file's pragma state at its start, restored for the initialiser */
+extern char lbl_8056F118[], lbl_8056F120[], lbl_8056F128[], lbl_8056F130[], lbl_8056F138[];
+M2C_UNK lbl_803E8AF8[25] = {
+    1, (M2C_UNK)lbl_8056F118, 0, 0, 0,
+    2, (M2C_UNK)lbl_8056F120, 0, 0, 0,
+    0x01071000, (M2C_UNK)lbl_8056F128, 0, 0, 0,
+    0x01071001, (M2C_UNK)lbl_8056F130, 0, 0, 0,
+    0, (M2C_UNK)lbl_8056F138, 0, 0, 0,
+};
 
-extern u8 lbl_803E8C10[];
+extern M2C_UNK lbl_803E8C10[];
 
 static inline u32 ChunkSwap32(u32 value) { return (__rlwinm(value,24,16,23) | (value>>24)) | (__rlwinm(value,8,8,15) | (value<<24)); }
 static inline u8 *ChunkNext(u8 *p) { u32 offset=M2C_FIELD(p,u32*,8),size=M2C_FIELD(p,u32*,4),base;offset=(__rlwinm(offset,24,16,23)|(offset>>24))|(__rlwinm(offset,8,8,15)|(offset<<24));size=(__rlwinm(size,24,16,23)|(size>>24))|(__rlwinm(size,8,8,15)|(size<<24));base=offset+(u32)p;return (u8*)(size+base); }
@@ -41,7 +50,7 @@ void *fn_8007CB78(void *arg0, M2C_UNK arg1, s32 arg2) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
     void fn_8007CBF8(void *);
     M2C_UNK fn_8009518C(void *, void *);
-    extern M2C_UNK lbl_803E8C50[14];
+    extern M2C_UNK lbl_803E8C50[];
     extern M2C_UNK lbl_803E8AF8[25];
 
     fn_80093C3C(arg0, arg1, 0x107);
@@ -101,7 +110,7 @@ void *fn_8007CCD8(void *arg0, s32 arg1) {
     M2C_UNK fn_80093D04(void *, s32);
     M2C_UNK fn_80017884(void *);
     void fn_8007CD44();
-    extern M2C_UNK lbl_803E8C50[14];
+    extern M2C_UNK lbl_803E8C50[];
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 0x10) = lbl_803E8C50;
@@ -257,8 +266,7 @@ void *fn_800A8C9C();void *fn_800A8D38(void*,s32,s32,s32);void fn_8009429C(void*,
 void fn_800179FC(void*,void*,...);void fn_8037EDD0(void*,void*,s32);
 extern M2C_UNK lbl_803E8AF8[25];
 
-u8 *end,*chunk;
-u8 *messages=(u8*)lbl_803E8AF8;
+u8 *chunk,*end;
 s32 resultError,resultEarly,resultDone;
 u32 v0,v1;f32 f0,f1,f2,f3,f4,f5;u32 v2,v3,a,b,c,d;f32 f6,f7;
 s16 h0,h1,h2,h3,j0,j1,j2,j3;u16 h4,h5;
@@ -277,7 +285,7 @@ if(M2C_FIELD(obj,u32*,4)&0x8000){resultEarly=0;fn_8009429C(obj,&resultEarly);bre
 fn_8007CD44(obj);p=(u8*)fn_8001787C(0x58);if(p)p=(u8*)fn_8007747C(p,obj,M2C_FIELD(obj,s32*,0x94),M2C_FIELD(obj,s32*,0x98),M2C_FIELD(obj,s32*,0x9c),1);M2C_FIELD(obj,void**,0x538)=p;M2C_FIELD(obj,s32*,0x58)++;
 case 1:
 flags=M2C_FIELD(M2C_FIELD(obj,void**,0x538),u32*,4);if(flags&0x80000000)break;
-if(!(flags&0x20000000)||(flags&0x40000000)){fn_800179FC(obj,messages+0x64);goto error;}
+if(!(flags&0x20000000)||(flags&0x40000000)){fn_800179FC(obj,"Fail Create Plane");goto error;}
 if(flags&0x80)M2C_FIELD(obj,u32*,4)|=0x4000;
 M2C_FIELD(obj,void**,0x540)=fn_80077FA8(M2C_FIELD(obj,void**,0x538));M2C_FIELD(obj,s32*,0x58)++;
 case 10:
@@ -290,7 +298,7 @@ if(flags==0x4d434349)goto camera;
 if(flags==0x4d50414c)goto palette;
 if(flags==0x4d534e43)goto sync;
 if(flags==0x454f4643)goto done;
-fn_800179FC(obj,messages+0x78);
+fn_800179FC(obj,"Illegal Chunk");
 M2C_FIELD(obj,u8**,0x540)=ChunkNext(M2C_FIELD(obj,u8**,0x540));goto dispatch;
 case 20:
 plane:
@@ -323,7 +331,7 @@ pal16:M2C_FIELD(obj,s32*,0x528)=16;goto palEnd;
 pal256:M2C_FIELD(obj,s32*,0x528)=256;
 palEnd:;
 }
-chunk=header+M2C_FIELD(header,s32*,4);end=ChunkNext(M2C_FIELD(obj,u8**,0x540));
+chunk=header+M2C_FIELD(header,s32*,4);{u8 *q=M2C_FIELD(obj,u8**,0x540);u32 s,o;o=M2C_FIELD(q,u32*,8);s=M2C_FIELD(q,u32*,4);o=ChunkSwap32(o);end=(u8*)(ChunkSwap32(s)+(o+(u32)q));}
 for(;chunk<end;chunk=ChunkNext(chunk)){
 flags=M2C_FIELD(chunk,u32*,0);
 if(flags==0x4d444347)goto graphic;
@@ -370,20 +378,20 @@ M2C_FIELD(node,s32*,12)=0;M2C_FIELD(node,void**,16)=M2C_FIELD(obj,void**,0xd4);M
 }
 M2C_FIELD(obj,s32*,0xe4)++;
 }continue;
-unknown:fn_800179FC(obj,messages+0x78);break;
+unknown:fn_800179FC(obj,"Illegal Chunk");break;
 }
 M2C_FIELD(obj,s32*,0x58)++;break;
 case 21:
 flags=M2C_FIELD(M2C_FIELD(obj,void**,0xd0),u32*,4);if(flags&0x80000000)break;
 if(flags&0x40000000){
-fn_800179FC(obj,messages+0x88,M2C_FIELD(obj,s32*,0x94),M2C_FIELD(obj,s32*,0x98));
+fn_800179FC(obj,"Fail Read Body(%d,%d)",M2C_FIELD(obj,s32*,0x94),M2C_FIELD(obj,s32*,0x98));
 p=M2C_FIELD(obj,u8**,0xd0);if(p){
 #pragma cplusplus on
 ((Node8007E*)p)->destroy();
 #pragma cplusplus reset
 M2C_FIELD(obj,void**,0xd0)=0;}}
 node=M2C_FIELD(obj,u8**,0xd4);prev=0;while(node){flags=M2C_FIELD(M2C_FIELD(node,void**,8),u32*,4);if(flags&0x80000000)return;
-if(flags&0x40000000){fn_800179FC(obj,messages+0xa0,M2C_FIELD(obj,s32*,0x94),M2C_FIELD(obj,s32*,0x98));
+if(flags&0x40000000){fn_800179FC(obj,"Fail Read Face(%d,%d)",M2C_FIELD(obj,s32*,0x94),M2C_FIELD(obj,s32*,0x98));
 if(prev)M2C_FIELD(prev,void**,16)=M2C_FIELD(node,void**,16);else M2C_FIELD(obj,void**,0xd4)=M2C_FIELD(node,void**,16);
 fn_8007CEE4(obj,node);if(node)fn_8000D810(node);if(prev)node=M2C_FIELD(prev,u8**,16);else node=M2C_FIELD(obj,u8**,0xd4);
 }else{prev=node;node=M2C_FIELD(node,u8**,16);}}
@@ -392,21 +400,21 @@ case 30:
 effect:{
 u8 *effectResources,*effectObject,*effectHeader;
 M2C_FIELD(obj,s32*,0x58)=30;
-if(M2C_FIELD(obj,void**,0xd8)){fn_800179FC(obj,messages+0xb8);M2C_FIELD(obj,u8**,0x540)=ChunkNext(M2C_FIELD(obj,u8**,0x540));goto dispatch;}
+if(M2C_FIELD(obj,void**,0xd8)){fn_800179FC(obj,"Create Multiple Effect");M2C_FIELD(obj,u8**,0x540)=ChunkNext(M2C_FIELD(obj,u8**,0x540));goto dispatch;}
 effectHeader=ChunkPayload(M2C_FIELD(obj,u8**,0x540));
 effectObject=(u8*)fn_8001787C(0x164);if(effectObject){effectObject=(u8*)fn_800AE3C4(effectObject,obj,fn_800A8C9C(effectHeader,0x41424441,0),((u8*)fn_800A8C9C(effectHeader,0x41425253,0)));}
 M2C_FIELD(obj,void**,0xd8)=effectObject;M2C_FIELD(obj,s32*,0x58)++;break;
 }
 case 31:
 flags=M2C_FIELD(M2C_FIELD(obj,void**,0xd8),u32*,4);if(flags&0x80000000)break;
-if((flags&0x40000000)||!(flags&0x20000000)){fn_800179FC(obj,messages+0xd0);M2C_FIELD(obj,u8**,0x540)=ChunkNext(M2C_FIELD(obj,u8**,0x540));goto dispatch;}
+if((flags&0x40000000)||!(flags&0x20000000)){fn_800179FC(obj,"Fail Create Effect");M2C_FIELD(obj,u8**,0x540)=ChunkNext(M2C_FIELD(obj,u8**,0x540));goto dispatch;}
 M2C_FIELD(obj,s32*,0x58)++;break;
 case 32:
 M2C_FIELD(obj,u8**,0x540)=ChunkNext(M2C_FIELD(obj,u8**,0x540));goto dispatch;
 case 40:
 camera:
 M2C_FIELD(obj,s32*,0x58)=40;
-if(M2C_FIELD(obj,void**,0x534)){fn_800179FC(obj,messages+0xe4);M2C_FIELD(obj,u8**,0x540)=ChunkNext(M2C_FIELD(obj,u8**,0x540));goto dispatch;}
+if(M2C_FIELD(obj,void**,0x534)){fn_800179FC(obj,"Create Multiple Click");M2C_FIELD(obj,u8**,0x540)=ChunkNext(M2C_FIELD(obj,u8**,0x540));goto dispatch;}
 header=M2C_FIELD(obj,u8**,0x540);size=ChunkSize(header);
 p=(u8*)fn_80010E2C(size,0);M2C_FIELD(obj,void**,0x534)=p;if(p)fn_8037EDD0(p,M2C_FIELD(obj,void**,0x540),size);
 new_var=ChunkPayload(M2C_FIELD(obj,void**,0x534));header=new_var;
@@ -417,7 +425,7 @@ M2C_FIELD(obj,u8**,0x540)=ChunkNext(M2C_FIELD(obj,u8**,0x540));goto dispatch;
 case 50:
 palette:
 M2C_FIELD(obj,s32*,0x58)=50;
-if(M2C_FIELD(obj,void**,0xe0)){fn_800179FC(obj,messages+0x100);M2C_FIELD(obj,u8**,0x540)=ChunkNext(M2C_FIELD(obj,u8**,0x540));goto dispatch;}
+if(M2C_FIELD(obj,void**,0xe0)){fn_800179FC(obj,"Create Multiple Palette");M2C_FIELD(obj,u8**,0x540)=ChunkNext(M2C_FIELD(obj,u8**,0x540));goto dispatch;}
 header=M2C_FIELD(obj,u8**,0x540);size=ChunkSize(header);
 p=(u8*)fn_80010E2C(size,0);M2C_FIELD(obj,void**,0xe0)=p;if(p)fn_8037EDD0(p,M2C_FIELD(obj,u8**,0x540),size);
 M2C_FIELD(obj,u8**,0x540)=ChunkNext(M2C_FIELD(obj,u8**,0x540));goto dispatch;
@@ -450,7 +458,6 @@ void fn_8007DF10(void *arg0_) {
     void *fn_8007747C(void *, void *, s32, s32, s32, s32);
     void fn_8009429C(void *, s32 *);
     void fn_800179FC(void *, void *, ...);
-    extern u8 lbl_803E8B5C[];
     s32 sp64, sp60, sp5C, sp58, sp54, sp50, sp4C;
     u32 v0, v1;
     f32 f0, f1, f2, f3, f4, f5;
@@ -526,7 +533,7 @@ void fn_8007DF10(void *arg0_) {
         busy = M2C_FIELD(M2C_FIELD(arg0, void **, 0x538), u32 *, 4) & 0x80000000;
         if (busy) return;
         if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x538), u32 *, 4) & 0x40000000) {
-            fn_800179FC(arg0, lbl_803E8B5C);
+            fn_800179FC(arg0, "Fail Create Plane");
             p = M2C_FIELD(arg0, void **, 0x538);
             if (p != NULL) {
 #pragma cplusplus on
@@ -630,7 +637,7 @@ void *fn_8007E4F0(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
 
     fn_80093C3C(arg0, arg1, 0x10A);
-    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803E8C10;
+    M2C_FIELD(arg0, u8 **, 0x10) = (u8 *)lbl_803E8C10;
     M2C_FIELD(arg0, s32 *, 0x94) = 0;
     M2C_FIELD(arg0, s32 *, 0x98) = 1;
     return arg0;
@@ -643,7 +650,7 @@ void *fn_8007E540(void *arg0, s32 arg1) {
 
     if (arg0 != 0) {
         node = M2C_FIELD(arg0, Node8007E **, 0x94);
-        M2C_FIELD(arg0, u8 **, 0x10) = lbl_803E8C10;
+        M2C_FIELD(arg0, u8 **, 0x10) = (u8 *)lbl_803E8C10;
         while (node != 0) {
             cur = node;
             node = node->next;
@@ -732,3 +739,43 @@ s32 fn_8007E744(void *arg0, void *arg1) {
     return 0;
 }
 
+#pragma pop
+/* ---- the file's vtables, PTMF constants and static initialiser (was auto/text_8007E770.c) ---- */
+/* C++ source: lbl_803E8AF8 is a {id, name, pointer-to-member} table whose PTMFs were cast from a derived class, so
+   mwcc keeps them as .data temporaries copied in by the initialiser (cf. text_801D2668). */
+void fn_80093E54(), fn_803ABC64(), fn_803ABC68(), fn_803ABC6C(), fn_803ABC70(), fn_803ABC74(),
+    fn_803ABC78(), fn_803ABC7C(), fn_803ABC80(), fn_803ABC88(), fn_800074F8(), fn_8006B61C(), fn_80093DC0();
+M2C_UNK lbl_803E8C10[16] = { 0x0, 0x0, (M2C_UNK)fn_8007E540, (M2C_UNK)fn_80093E54, (M2C_UNK)fn_803ABC64, (M2C_UNK)fn_803ABC68, (M2C_UNK)fn_803ABC6C, (M2C_UNK)fn_803ABC70, (M2C_UNK)fn_803ABC74, (M2C_UNK)fn_803ABC78, (M2C_UNK)fn_803ABC7C, (M2C_UNK)fn_803ABC80, (M2C_UNK)fn_803ABC88, (M2C_UNK)fn_800074F8, (M2C_UNK)fn_8006B61C, (M2C_UNK)fn_80093DC0 };
+M2C_UNK lbl_803E8C50[16] = { 0x0, 0x0, (M2C_UNK)fn_8007CCD8, (M2C_UNK)fn_80093E54, (M2C_UNK)fn_803ABC64, (M2C_UNK)fn_803ABC68, (M2C_UNK)fn_803ABC6C, (M2C_UNK)fn_803ABC70, (M2C_UNK)fn_803ABC74, (M2C_UNK)fn_803ABC78, (M2C_UNK)fn_803ABC7C, (M2C_UNK)fn_803ABC80, (M2C_UNK)fn_803ABC88, (M2C_UNK)fn_8007E5E0, (M2C_UNK)fn_8006B61C, (M2C_UNK)fn_80093DC0 };
+
+typedef struct Ptmf8007E770 {
+    u32 thisDelta;
+    s32 vtblOffset;
+    u32 func;
+} Ptmf8007E770;
+typedef struct Entry8007E770 {
+    s32 id;
+    const char *name;
+    Ptmf8007E770 fn;
+} Entry8007E770;
+static Ptmf8007E770 lbl_803E8C90 = { 0, -1, (u32)fn_8007D044 };
+static Ptmf8007E770 lbl_803E8C9C = { 0, -1, (u32)fn_8007D070 };
+static Ptmf8007E770 lbl_803E8CA8 = { 0, -1, (u32)fn_8007D0B8 };
+static Ptmf8007E770 lbl_803E8CB4 = { 0, -1, (u32)fn_8007DF10 };
+extern const Ptmf8007E770 lbl_803C9750; /* __ptmf_null */
+
+#pragma use_lmw_stmw on
+void fn_8007E770(void) {
+#define tbl ((Entry8007E770 *)lbl_803E8AF8)
+    tbl[0].fn = lbl_803E8C90;
+    tbl[1].fn = lbl_803E8C9C;
+    tbl[2].fn = lbl_803E8CA8;
+    tbl[3].fn = lbl_803E8CB4;
+    tbl[4].fn = lbl_803C9750;
+#undef tbl
+}
+#pragma use_lmw_stmw reset
+
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B30B4)(void) = fn_8007E770;
+#pragma force_active reset
