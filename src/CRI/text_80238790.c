@@ -172,11 +172,7 @@ typedef union CriDoubleWords { f64 value; u32 words[2]; } CriDoubleWords;
 #pragma push
 #pragma pool_data on
 #pragma force_active on
-u8 lbl_80471E28[0x28];
-static u8 table802580C8B[0x50];
-static u8 table802580C8C[0x28];
-static u8 table802580C8D[0x28];
-static u8 table802580C8E[0x28];
+extern u8 lbl_80471E28[0x28];
 #pragma pop
 
 
@@ -1330,7 +1326,7 @@ typedef struct SavedState {
     /* 0x78 */ s32 unk78;
     /* 0x7C */ u32 pad7C;
   } SavedState;
-  SavedState lbl_80489F58;
+  extern SavedState lbl_80489F58;
 
 typedef struct IsoDirEntry {
     /* 0x00 */ s32 unk0;
@@ -3158,40 +3154,122 @@ void fn_80238790(f32 *in, f32 *c, f32 *out) {
     f32 *hi = out + 32;
     f32 *lo2 = out + 33;
     f32 *hi2 = out + 63;
+    f32 *a;
     s32 i;
     f32 total;
- struct {f32 v;} accum;
-    struct {f32 v;} result;
-
-#define DOT32(a, b) \
-    { f32 bv, av; av=a[0]; bv=b[0]; accum.v = av*bv; } { f32 bv, av; av=a[1]; bv=b[1]; accum.v += av*bv; } { f32 bv, av; av=a[2]; bv=b[2]; accum.v += av*bv; } { f32 bv, av; av=a[3]; bv=b[3]; accum.v += av*bv; } { f32 bv, av; av=a[4]; bv=b[4]; accum.v += av*bv; } { f32 bv, av; av=a[5]; bv=b[5]; accum.v += av*bv; } { f32 bv, av; av=a[6]; bv=b[6]; accum.v += av*bv; } { f32 bv, av; av=a[7]; bv=b[7]; accum.v += av*bv; } \
-    { f32 bv, av; av=a[8]; bv=b[8]; accum.v += av*bv; } { f32 bv, av; av=a[9]; bv=b[9]; accum.v += av*bv; } { f32 bv, av; av=a[10]; bv=b[10]; accum.v += av*bv; } { f32 bv, av; av=a[11]; bv=b[11]; accum.v += av*bv; } { f32 bv, av; av=a[12]; bv=b[12]; accum.v += av*bv; } { f32 bv, av; av=a[13]; bv=b[13]; accum.v += av*bv; } { f32 bv, av; av=a[14]; bv=b[14]; accum.v += av*bv; } { f32 bv, av; av=a[15]; bv=b[15]; accum.v += av*bv; } \
-    { f32 bv, av; av=a[16]; bv=b[16]; accum.v += av*bv; } { f32 bv, av; av=a[17]; bv=b[17]; accum.v += av*bv; } { f32 bv, av; av=a[18]; bv=b[18]; accum.v += av*bv; } { f32 bv, av; av=a[19]; bv=b[19]; accum.v += av*bv; } \
-    result.v = accum.v; { f32 bv, av; av=a[20]; bv=b[20]; result.v += av*bv; } { f32 bv, av; av=a[21]; bv=b[21]; result.v += av*bv; } { f32 bv, av; av=a[22]; bv=b[22]; result.v += av*bv; } { f32 bv, av; av=a[23]; bv=b[23]; result.v += av*bv; } \
-    { f32 bv, av; av=a[24]; bv=b[24]; result.v += av*bv; } { f32 bv, av; av=a[25]; bv=b[25]; result.v += av*bv; } { f32 bv, av; av=a[26]; bv=b[26]; result.v += av*bv; } { f32 bv, av; av=a[27]; bv=b[27]; result.v += av*bv; } { f32 bv, av; av=a[28]; bv=b[28]; result.v += av*bv; } { f32 bv, av; av=a[29]; bv=b[29]; result.v += av*bv; } { f32 bv, av; av=a[30]; bv=b[30]; result.v += av*bv; } { f32 bv, av; av=a[31]; bv=b[31]; result.v += av*bv; }
+    f32 s;
 
     i = 16;
     do {
-        DOT32(in, c)
-        c += 32;
-        *lo++ = result.v;
-        *hi-- = -result.v;
+        a = in;
+        s = *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        *lo++ = s;
+        *hi-- = -s;
     } while (--i);
     c = base + 0x420;
     out[16] = lbl_803CC6D8[0];
     i = 15;
     do {
-        DOT32(in, c)
-        c += 32;
-        *lo2++ = result.v;
-        *hi2-- = result.v;
+        a = in;
+        s = *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        s += *a++ * *c++;
+        *lo2++ = s;
+        *hi2-- = s;
     } while (--i);
-    total = in[0]; total += in[1]; total += in[2]; total += in[3]; total += in[4]; total += in[5]; total += in[6]; total += in[7];
-    total += in[8]; total += in[9]; total += in[10]; total += in[11]; total += in[12]; total += in[13]; total += in[14]; total += in[15];
-    total += in[16]; total += in[17]; total += in[18]; total += in[19]; total += in[20]; total += in[21]; total += in[22]; total += in[23];
-    total += in[24]; total += in[25]; total += in[26]; total += in[27]; total += in[28]; total += in[29]; total += in[30]; total += in[31];
+    total = in[0];
+    total += in[1];
+    total += in[2];
+    total += in[3];
+    total += in[4];
+    total += in[5];
+    total += in[6];
+    total += in[7];
+    total += in[8];
+    total += in[9];
+    total += in[10];
+    total += in[11];
+    total += in[12];
+    total += in[13];
+    total += in[14];
+    total += in[15];
+    total += in[16];
+    total += in[17];
+    total += in[18];
+    total += in[19];
+    total += in[20];
+    total += in[21];
+    total += in[22];
+    total += in[23];
+    total += in[24];
+    total += in[25];
+    total += in[26];
+    total += in[27];
+    total += in[28];
+    total += in[29];
+    total += in[30];
+    total += in[31];
     out[48] = -total;
-#undef DOT32
 }
 #pragma pop
 #pragma pop
@@ -4811,7 +4889,7 @@ typedef struct UnkCallback {
     /* 0xC */ s32 unkC;
 } UnkCallback;
 
-UnkCallback lbl_8045AB88;
+extern UnkCallback lbl_8045AB88;
 
 #pragma push
 #pragma peephole off

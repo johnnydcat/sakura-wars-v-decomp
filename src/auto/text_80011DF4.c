@@ -3031,7 +3031,6 @@ extern "C" s32 fn_80013520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     s32 fn_8000FBD0(void);
     s32 fn_8021C530(s32, s32);
     extern char lbl_803B6F6C[];
-    s32 *new_var3;
     extern s32 lbl_803B6F50[7];
     extern f32 lbl_80570E7C;
     typedef struct Tbl7 { s32 w[7]; } Tbl7;
@@ -3050,7 +3049,6 @@ extern "C" s32 fn_80013520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     }
     id = M2C_FIELD(arg0, s32 *, 0xB4);
     M2C_FIELD(arg0, void **, 0x6C) = obj;
-    new_var3 = &arg5;
     if (id != -1) {
         buf = fn_8001787C(0x10C);
         if (buf != 0) {
@@ -3067,12 +3065,11 @@ extern "C" s32 fn_80013520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     M2C_FIELD(arg0, s32 *, 0xBC) = arg3;
     fv = lbl_80570E7C;
     M2C_FIELD(arg0, s32 *, 0xC0) = arg4;
-    M2C_FIELD(arg0, s32 *, 0xC8) = *new_var3;
     M2C_FIELD(arg0, s32 *, 0xC4) = id;
+    M2C_FIELD(arg0, s32 *, 0xC8) = arg5;
     fn_803B0320((s32) obj, fv);
     fn_800138F0(arg0, fn_8000FBD0());
     tbl = *(Tbl7 *) lbl_803B6F50;
-    id = 0;
     M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0), s32 *, 0x15C) = id;
     for (p = tbl.w; *p; ++p) {
         if (fn_8021C530(arg2, *p) == 0) {
