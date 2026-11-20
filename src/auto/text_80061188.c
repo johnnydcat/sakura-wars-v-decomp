@@ -103,10 +103,6 @@ extern u8 lbl_803E7510[];
 extern void *lbl_8056FD70;
 #pragma push
 #pragma pool_data on
-u8 lbl_8043BB28[0x18];
-static u8 selectionOptions8006CD08[0x40];
-static u8 selectionMode8006CD08[0x18];
-static u8 selectionBlend8006CD08[0x60];
 #pragma pop
 extern char lbl_803B8218[];
 extern s32 lbl_805709A0;
@@ -135,16 +131,9 @@ static inline void SetQuad8002B424(QuadVertex8001D424 *v, f32 x0, f32 y0, f32 x1
     v[3].x=x1;v[3].y=y1;v[3].z=0.0f;v[3].u=1.0f;v[3].v=1.0f;v[3].color=color;
 }
 extern const f32 lbl_80571030, lbl_80571034, lbl_80571044;
-const f64 lbl_80571038 = 4503601774854144.0;
 extern const f32 lbl_805710D8, lbl_805710DC, lbl_805710E0, lbl_805710F0;
 extern const f64 lbl_805710E8;
 extern s32 lbl_8056FDA0;
-QuadVertex8001D424 lbl_803E50D8[4] = {
-    { -0.5f, 0.5f, 0.0f, 0.0f, 0.0f, 0xFFFFFFFF },
-    { -0.5f, -0.5f, 0.0f, 0.0f, 1.0f, 0xFFFFFFFF },
-    { 0.5f, 0.5f, 0.0f, 1.0f, 0.0f, 0xFFFFFFFF },
-    { 0.5f, -0.5f, 0.0f, 1.0f, 1.0f, 0xFFFFFFFF },
-};
 extern const f32 lbl_80570FA8;
 static inline void FillQuad8001D424(QuadVertex8001D424 *v, void *node, f32 scale);
 static inline void FillQuadLit8001D424(QuadVertex8001D424 *v, void *node) {
@@ -6333,14 +6322,7 @@ void fn_80059F80(void *arg0, M2C_UNK arg1, M2C_UNK arg2);
 
 s32 fn_80059FE0(void);
 
-static f32 fn_80059F90(f32 arg0) {
-    u32 u;
-    f32 v;
 
-    v = arg0;
-    u = __lwbrx(&v, 0);
-    return *(f32 *) &u;
-}
 
 void fn_80059FE8(void *arg0);
 
@@ -7182,38 +7164,22 @@ void fn_80061648(void) {
 #pragma optimization_level 4
 #pragma global_optimizer on
 #pragma cplusplus off
-void fn_8006164C(void *arg0, void *arg1);
-#pragma cplusplus reset
-void fn_8006164C(void *arg0, void *arg1) {
-    M2C_UNK fn_803A1240();
-    typedef struct {
-        f32 x;
-        f32 y;
-        f32 z;
-        f32 w;
-    } Vec4;
-    typedef struct { f32 v; } F32;
-    Vec4 q;
-    Vec4 sp18;
-    Vec4 sp8;
-    F32 px, py, pz;
 
-    fn_803A1240(&sp8, arg1, arg0);
-    sp18 = sp8;
-    q.x = M2C_FIELD(arg1, f32 *, 0);
-    q.y = M2C_FIELD(arg1, f32 *, 4);
-    q.z = M2C_FIELD(arg1, f32 *, 8);
-    q.w = M2C_FIELD(arg1, f32 *, 0xC);
-    px.v = M2C_FIELD(arg0, f32 *, 0x10) + sp18.x;
-    py.v = M2C_FIELD(arg0, f32 *, 0x14) + sp18.y;
-    pz.v = M2C_FIELD(arg0, f32 *, 0x18) + sp18.z;
-    M2C_FIELD(arg0, f32 *, 0) = q.x;
-    M2C_FIELD(arg0, f32 *, 4) = q.y;
-    M2C_FIELD(arg0, f32 *, 8) = q.z;
-    M2C_FIELD(arg0, f32 *, 0xC) = q.w;
-    M2C_FIELD(arg0, f32 *, 0x10) = px.v;
-    M2C_FIELD(arg0, f32 *, 0x14) = py.v;
-    M2C_FIELD(arg0, f32 *, 0x18) = pz.v;
+#pragma cplusplus reset
+typedef struct { f32 x, y, z, w; } Q8006164C;
+typedef struct { Q8006164C rot; f32 x, y, z; } O8006164C;
+void fn_8006164C(O8006164C *o, const Q8006164C *q) {
+    Q8006164C d;
+    Q8006164C t;
+    fn_803A1240(&t, (void *)q, o);
+    d = t;
+    o->rot.x = q->x;
+    o->rot.y = q->y;
+    o->rot.z = q->z;
+    o->rot.w = q->w;
+    o->x += d.x;
+    o->y += d.y;
+    o->z += d.z;
 }
 #pragma global_optimizer reset
 #pragma optimization_level reset
