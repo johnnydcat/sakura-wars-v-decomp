@@ -6162,7 +6162,7 @@ M2C_FIELD(arg0,s32*,0x4C)=fn_8037D2CC(lbl_8056FDA0,20,0);
 M2C_FIELD(arg0,s32*,0x54)=fn_8037D2CC(lbl_8056FDA0,M2C_FIELD(arg0,s32*,0x88)*16,0);
 if(!fn_80053948(arg0))goto fail;
 if(!M2C_FIELD(arg0,void**,0x4C))goto fail;
-M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),f32*,0)=0.0f;
+M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),f32*,0)=lbl_805714E8;
 M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),f32*,4)=lbl_805714EC/fn_80381560(M2C_FIELD(arg0,s32*,0x88));
 for(i=2,offset=8;i<M2C_FIELD(arg0,s32*,0x88);i++,offset+=4){
 values=M2C_FIELD(arg0,f32**,0x4C);
