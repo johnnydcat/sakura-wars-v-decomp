@@ -1743,6 +1743,7 @@ auto/text_801AB1EC.c:
 
 auto/text_801AC8C0.c:
 	.text       start:0x801AC8C0 end:0x801AE04C
+	.sdata2     start:0x80573600 end:0x80573620
 
 auto/text_801AE04C.c:
 	.text       start:0x801AE04C end:0x801AF724
