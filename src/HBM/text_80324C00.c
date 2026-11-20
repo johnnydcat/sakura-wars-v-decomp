@@ -262,15 +262,15 @@ s32 fn_80324F30(void *arg0, void *arg1);
 extern void *lbl_80423CD8[];
 extern void *lbl_80423D10[];
 extern void *lbl_80423D20[];
-extern void *lbl_80423D48[];
+extern void *__RTTI__Q36nw4hbm3lyt16ResourceAccessor[];
 extern char lbl_80423CEC[];
 extern char lbl_80423D28[];
 void *lbl_80423CD8[0x5] = { (void *)((u8 *)lbl_80423D20), (void *)0x00000000, (void *)fn_8031C030, (void *)fn_80324F10, (void *)fn_80324F30 };
 char lbl_80423CEC[] = "nw4hbm::lyt::ArcResourceAccessor";
-void *lbl_80423D10[0x4] = { (void *)((u8 *)lbl_80423D48), (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
+void *lbl_80423D10[0x4] = { (void *)((u8 *)__RTTI__Q36nw4hbm3lyt16ResourceAccessor), (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
 void *lbl_80423D20[0x2] = { (void *)&lbl_80423CEC, (void *)((u8 *)lbl_80423D10) };
 char lbl_80423D28[] = "nw4hbm::lyt::ResourceAccessor";
-void *lbl_80423D48[0x2] = { (void *)&lbl_80423D28, (void *)0x00000000 };
+void *__RTTI__Q36nw4hbm3lyt16ResourceAccessor[0x2] = { (void *)&lbl_80423D28, (void *)0x00000000 };
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on

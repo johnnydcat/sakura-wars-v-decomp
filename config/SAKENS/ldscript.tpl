@@ -152,6 +152,60 @@ SECTIONS
     fn_80331CB0 = "__dt__Q36nw4hbm2ut19TagProcessorBase<c>Fv";
     fn_80332200 = "__ct__Q36nw4hbm2ut19TagProcessorBase<w>Fv";
     fn_80332210 = "__dt__Q36nw4hbm2ut19TagProcessorBase<w>Fv";
+    /* nw4hbm::lyt::ResourceAccessor (src/auto/text_8032B814.cpp) */
+    fn_8032B820 = __dt__Q36nw4hbm3lyt16ResourceAccessorFv;
+    fn_8032B860 = __ct__Q36nw4hbm3lyt16ResourceAccessorFv;
+    /* nw4hbm::lyt::TextBox (src/auto/text_8032B880.cpp): the calls/vtable entries into other units' functions (the
+       game's names), weak functions another unit keeps, and the game's names of this file's functions/data */
+    AnimateSelf__Q36nw4hbm3lyt4PaneFUl = fn_8032AD00;
+    Animate__Q36nw4hbm3lyt4PaneFUl = fn_8032AC70;
+    BindAnimation__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransformb = fn_8032ADC0;
+    CalculateMtx__Q36nw4hbm3lyt4PaneFRCQ36nw4hbm3lyt8DrawInfo = fn_8032A860;
+    Draw__Q36nw4hbm3lyt4PaneFRCQ36nw4hbm3lyt8DrawInfo = fn_8032AB60;
+    FindAnimationLink__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransform = fn_8032AF70;
+    FindMaterialByName__Q36nw4hbm3lyt4PaneFPCcb = fn_8032A7A0;
+    FindPaneByName__Q36nw4hbm3lyt4PaneFPCcb = fn_8032A6F0;
+    "GetCharSpace__Q36nw4hbm2ut17TextWriterBase<w>CFv" = fn_80335340;
+    GetColorElement__Q36nw4hbm3lyt4PaneCFUl = fn_8032A670;
+    GetFont__Q36nw4hbm2ut10CharWriterCFv = fn_8032FA00;
+    "GetLineHeight__Q36nw4hbm2ut17TextWriterBase<w>CFv" = fn_80335280;
+    GetMaterial__Q36nw4hbm3lyt4PaneCFv = fn_8032B2A0;
+    GetScaleH__Q36nw4hbm2ut10CharWriterCFv = fn_80330680;
+    "GetTagProcessor__Q36nw4hbm2ut17TextWriterBase<w>CFv" = fn_803353B0;
+    GetVtxPos__Q36nw4hbm3lyt4PaneCFv = fn_8032B1C0;
+    LoadMtx__Q36nw4hbm3lyt4PaneFRCQ36nw4hbm3lyt8DrawInfo = fn_8032B0B0;
+    MultipleAlpha__Q36nw4hbm3lyt6detailFQ36nw4hbm2ut5ColorUc = fn_80325500;
+    "Print__Q36nw4hbm2ut17TextWriterBase<w>FPCw" = fn_803367C0;
+    "Print__Q36nw4hbm2ut17TextWriterBase<w>FPCwi" = fn_80336660;
+    SetAnimationEnable__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransformbb = fn_8032AFF0;
+    "SetCharSpace__Q36nw4hbm2ut17TextWriterBase<w>Ff" = fn_80335320;
+    SetColorElement__Q36nw4hbm3lyt4PaneFUlUc = fn_8032A6A0;
+    SetColorMapping__Q36nw4hbm2ut10CharWriterFQ36nw4hbm2ut5ColorQ36nw4hbm2ut5Color = fn_80330360;
+    SetFontSize__Q36nw4hbm2ut10CharWriterFff = fn_803306A0;
+    SetFont__Q36nw4hbm2ut10CharWriterFRCQ36nw4hbm2ut4Font = fn_8032F9F0;
+    SetGradationMode__Q36nw4hbm2ut10CharWriterFQ46nw4hbm2ut10CharWriter13GradationMode = fn_803303B0;
+    "SetLineSpace__Q36nw4hbm2ut17TextWriterBase<w>Ff" = fn_80335310;
+    SetResource__Q36nw4hbm2ut7ResFontFPv = fn_803313F0;
+    "SetTagProcessor__Q36nw4hbm2ut17TextWriterBase<w>FPQ36nw4hbm2ut19TagProcessorBase<w>" = fn_80335390;
+    SetTextColor__Q36nw4hbm2ut10CharWriterFQ36nw4hbm2ut5ColorQ36nw4hbm2ut5Color = fn_80330500;
+    SetupGX__Q36nw4hbm2ut10CharWriterFv = fn_8032FA10;
+    UnbindAllAnimation__Q36nw4hbm3lyt4PaneFb = fn_8032AE70;
+    UnbindAnimationSelf__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransform = fn_8032AE90;
+    UnbindAnimation__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransformb = fn_8032ADE0;
+    "__ct__Q36nw4hbm2ut17TextWriterBase<w>Fv" = fn_80335120;
+    __ct__Q36nw4hbm2ut7ResFontFv = fn_80331350;
+    __ct__Q36nw4hbm3lyt4PaneFPCQ46nw4hbm3lyt3res4Pane = fn_8032A2D0;
+    __ct__Q36nw4hbm3lyt8MaterialFPCQ46nw4hbm3lyt3res8MaterialRCQ36nw4hbm3lyt11ResBlockSet = fn_803273A0;
+    __destroy_arr = fn_80215728;
+    "__dt__Q36nw4hbm2ut17TextWriterBase<w>Fv" = fn_80335180;
+    __dt__Q36nw4hbm3lyt4PaneFv = fn_8032A3F0;
+    wcslen = fn_80220720;
+    typeInfo__Q36nw4hbm3lyt4Pane = lbl_804E73C0;
+    __ct__Q36nw4hbm2ut5ColorFv = fn_80327390;
+    __dt__Q36nw4hbm2ut5ColorFv = fn_803250B0;
+    fn_8032B880 = __ct__Q36nw4hbm3lyt7TextBoxFPCQ46nw4hbm3lyt3res7TextBoxRCQ36nw4hbm3lyt11ResBlockSet;
+    fn_8032CAF0 = __dt__Q36nw4hbm2ut4FontFv;
+    lbl_804E73D0 = typeInfo__Q36nw4hbm3lyt7TextBox;
 }
 
 FORCEACTIVE

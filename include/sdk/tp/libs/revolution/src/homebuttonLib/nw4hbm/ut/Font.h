@@ -65,7 +65,12 @@ namespace nw4hbm {
 
             void InitReaderFunc(FontEncoding encoding);
 
+#if defined(SAKENS_FN) && defined(SAKENS_INLINE_CHARSTRMREADER)
+            /* SAKENS: this game's nw4hbm inlines GetCharStrmReader into lyt_textBox.cpp's CalcLineRectImpl */
+            CharStrmReader GetCharStrmReader() const {
+#else
             CharStrmReader GetCharStrmReader() const NO_INLINE {
+#endif
                 //! TODO: required to make `ut_TextWriterBase.cpp` happy
                 #ifndef NO_THIS_ASSERT
                 NW4HBM_ASSERT_VALID_PTR(117, this);

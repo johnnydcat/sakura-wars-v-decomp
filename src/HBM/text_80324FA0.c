@@ -2166,8 +2166,8 @@ extern void *lbl_80423D50[];
 extern void *lbl_80423DCC[];
 extern void *lbl_80423DE0[];
 extern void *lbl_80423DFC[];
-extern void *lbl_80423E08[];
-extern void *lbl_80423E30[];
+extern void *__RTTI__Q36nw4hbm3lyt4Pane[];
+extern void *__RTTI__Q46nw4hbm3lyt6detail8PaneBase[];
 #pragma cplusplus off
 extern void fn_8032A650();
 extern void fn_8032A660();
@@ -2196,13 +2196,13 @@ extern char lbl_80423E10[];
 void *lbl_804E7388[2]; /* nw4hbm::lyt::Bounding::typeInfo */
 void *lbl_80423D50[0x19] = { (void *)((u8 *)lbl_80423DE0), (void *)0x00000000, (void *)fn_80324FE0, (void *)fn_803250F0, (void *)fn_8032A860, (void *)fn_8032AB60, (void *)fn_80325040, (void *)fn_8032AC70, (void *)fn_8032AD00, (void *)fn_8032A650, (void *)fn_8032A660, (void *)fn_8032A670, (void *)fn_8032A6A0, (void *)fn_8032A6D0, (void *)fn_8032A6E0, (void *)fn_8032A6F0, (void *)fn_8032A7A0, (void *)fn_8032ADC0, (void *)fn_8032ADE0, (void *)fn_8032AE70, (void *)fn_8032AE90, (void *)fn_8032AF70, (void *)fn_8032AFF0, (void *)fn_8032B2A0, (void *)fn_8032B0B0 };
 char lbl_80423DB4[] = "nw4hbm::lyt::Bounding";
-void *lbl_80423DCC[0x5] = { (void *)((u8 *)lbl_80423E30), (void *)0x00000000, (void *)((u8 *)lbl_80423E08), (void *)0x00000000, (void *)0x00000000 };
+void *lbl_80423DCC[0x5] = { (void *)((u8 *)__RTTI__Q46nw4hbm3lyt6detail8PaneBase), (void *)0x00000000, (void *)((u8 *)__RTTI__Q36nw4hbm3lyt4Pane), (void *)0x00000000, (void *)0x00000000 };
 void *lbl_80423DE0[0x2] = { (void *)&lbl_80423DB4, (void *)((u8 *)lbl_80423DCC) };
 char lbl_80423DE8[] = "nw4hbm::lyt::Pane";
-void *lbl_80423DFC[0x3] = { (void *)((u8 *)lbl_80423E30), (void *)0x00000000, (void *)0x00000000 };
-void *lbl_80423E08[0x2] = { (void *)&lbl_80423DE8, (void *)((u8 *)lbl_80423DFC) };
+void *lbl_80423DFC[0x3] = { (void *)((u8 *)__RTTI__Q46nw4hbm3lyt6detail8PaneBase), (void *)0x00000000, (void *)0x00000000 };
+void *__RTTI__Q36nw4hbm3lyt4Pane[0x2] = { (void *)&lbl_80423DE8, (void *)((u8 *)lbl_80423DFC) };
 char lbl_80423E10[] = "nw4hbm::lyt::detail::PaneBase";
-void *lbl_80423E30[0x2] = { (void *)&lbl_80423E10, (void *)0x00000000 };
+void *__RTTI__Q46nw4hbm3lyt6detail8PaneBase[0x2] = { (void *)&lbl_80423E10, (void *)0x00000000 };
 #pragma cplusplus reset
 
 #pragma cplusplus off

@@ -3390,13 +3390,16 @@ auto/text_8032B800.c:
 	.text       start:0x8032B800 end:0x8032B814
 	.ctors      start:0x803B31D8 end:0x803B31DC
 
-auto/text_8032B814.c:
-	.text       start:0x8032B820 end:0x8032CCB0 align:16
-	.rodata     start:0x803D84A0 end:0x803D84B8
+auto/text_8032B814.cpp:
+	.text       start:0x8032B820 end:0x8032B880 align:16
+	.data       start:0x80424070 end:0x80424088
 
-auto/text_8032CCB0.c:
-	.text       start:0x8032CCB0 end:0x8032CCC4
+auto/text_8032B880.cpp:
+	.text       start:0x8032B880 end:0x8032CCC4 align:16
 	.ctors      start:0x803B31DC end:0x803B31E0
+	.rodata     start:0x803D84A0 end:0x803D84B8
+	.data       start:0x80424088 end:0x80424138
+	.bss        start:0x804E73D0 end:0x804E73D8
 
 auto/text_8032CCC4.c:
 	.text       start:0x8032CCD0 end:0x8032F1B0 align:16

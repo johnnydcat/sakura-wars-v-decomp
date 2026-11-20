@@ -39,7 +39,12 @@ namespace nw4hbm {
             /* 1 */ ANIMOPTION_SKIP_INVISIBLE = (1 << 0),
         };
 
+#ifdef SAKENS_FN
+        /* SAKENS: PaneBase is a public base in this game's nw4hbm (the type_info base lists of Window/TextBox name it) */
+        class Pane : public detail::PaneBase {
+#else
         class Pane : detail::PaneBase {
+#endif
         private:
             enum {
                 /* 0 */ BIT_VISIBLE = 0,
