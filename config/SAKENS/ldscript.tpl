@@ -96,6 +96,20 @@ SECTIONS
     /* text_8012DE60: fn_8012DE60 is a C++ constructor */
     __vt__13Actor8012DE60 = lbl_803FEF88;
     fn_8012DE60 = __ct__13Actor8012DE60FlllPv;
+    /* nw4hbm::ut::TagProcessorBase (src/auto/text_80331CA0.cpp): the CharWriter calls, and the game's names of the
+       constructors/destructors (called by auto/text_80337B20.c) */
+    GetFontWidth__Q36nw4hbm2ut10CharWriterCFv = fn_80330770;
+    GetFontHeight__Q36nw4hbm2ut10CharWriterCFv = fn_803307E0;
+    IsWidthFixed__Q36nw4hbm2ut10CharWriterCFv = fn_803308C0;
+    GetFixedWidth__Q36nw4hbm2ut10CharWriterCFv = fn_803308D0;
+    SetCursor__Q36nw4hbm2ut10CharWriterFff = fn_80330A20;
+    SetCursorX__Q36nw4hbm2ut10CharWriterFf = fn_80330A30;
+    GetCursorX__Q36nw4hbm2ut10CharWriterCFv = fn_80330A70;
+    GetCursorY__Q36nw4hbm2ut10CharWriterCFv = fn_80330A80;
+    fn_80331CA0 = "__ct__Q36nw4hbm2ut19TagProcessorBase<c>Fv";
+    fn_80331CB0 = "__dt__Q36nw4hbm2ut19TagProcessorBase<c>Fv";
+    fn_80332200 = "__ct__Q36nw4hbm2ut19TagProcessorBase<w>Fv";
+    fn_80332210 = "__dt__Q36nw4hbm2ut19TagProcessorBase<w>Fv";
 }
 
 FORCEACTIVE
