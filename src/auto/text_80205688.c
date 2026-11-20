@@ -32,7 +32,7 @@ static inline Word *SetWordValue(Word *dst, Word src) {
 
 void *fn_80205688(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
-          s32 fn_802057B0();
+          void fn_802057B0();
       M2C_UNK fn_8009518C(void *, void *);
       extern M2C_UNK lbl_8040A730[38];
       extern M2C_UNK lbl_8040A5E8[40];
@@ -84,7 +84,7 @@ void *fn_80205688(void *arg0, M2C_UNK arg1) {
 
   #pragma opt_common_subs off
 #pragma opt_propagation off
-s32 fn_802057B0(void *arg0) {
+void fn_802057B0(void *arg0) {
     M2C_UNK fn_8037D0E8(void *, s32);
     void *fn_803ACD98(void *, char *, s32, s32);
     s32 strlen(const char *);
@@ -138,20 +138,15 @@ s32 fn_802057B0(void *arg0) {
     } else {
         M2C_FIELD(arg0, void **, 0xBC) = NULL;
     }
+    M2C_FIELD(arg0, s32 *, 0xC0) = 0;
     M2C_FIELD(arg0, f32 *, 0xC4) = lbl_8057490C;
     M2C_FIELD(arg0, s32 *, 0xC8) = -1;
-    M2C_FIELD(arg0, s32 *, 0xC0) = 0;
-    M2C_FIELD(arg0, s32 *, 0xD4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xD8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xDC) = 0;
-    M2C_FIELD(arg0, s32 *, 0xE0) = 0;
-    M2C_FIELD(arg0, s32 *, 0xE4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xE8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xEC) = 0;
+    for (len = 0; len < 7; len++) {
+        ((s32 *)((u8 *)arg0 + 0xD4))[len] = 0;
+    }
     M2C_FIELD(arg0, f32 *, 0xFC) = lbl_8057490C;
     M2C_FIELD(arg0, f32 *, 0xF8) = lbl_8057490C;
     M2C_FIELD(arg0, s32 *, 0x104) = 0;
-    return 0;
 }
 #pragma opt_propagation reset
 #pragma opt_common_subs reset
@@ -796,7 +791,7 @@ extern "C" void fn_80207050(void *arg0) {
     typedef struct { union { s32 i; f32 f; } value; void *obj; s32 unk8, unkC, type; } Variant;
     Variant v1, v2, v;
     void *p29, *p30;
-    s32 n, i28, i25, i27, i24, i26, i23, i31, value, count;
+    s32 n, i28, i26, i27, i25, i24, i23, i31, value, count;
 void *a24p,*a28p,*a2cp,*a30p;
     s32 blocked,disallow;
     f32 fn_8009195C(void);s32 fn_80011CDC(s32);s32 fn_800160C8(void);
@@ -831,7 +826,7 @@ extern const f32 lbl_80574920;
     i28 = (n >= 6) ? M2C_FIELD(arg0, s32 *, 0x4C) : -1;
     if(p30 != NULL)i24=M2C_FIELD(p30,s32*,0x14);else i24=0;
     i27 = (n >= 4) ? M2C_FIELD(arg0, s32 *, 0x44) : 0;
-    i23 = (n >= 5) ? M2C_FIELD(arg0, s32 *, 0x48) : 0;
+    if (n >= 5) i23 = M2C_FIELD(arg0, s32 *, 0x48); else i23 = 0;
 
     fn_800A6B68(&v1, 2, 4);
     if (v1.type == 0) value = v1.value.i;
@@ -1025,10 +1020,10 @@ fn_8000CD34(3,0,0);
 }
 if(((s32(*)(u64))fn_80092B6C)(0x20100)&&(u32)__cvt_fp2unsigned(lbl_80574930*(M2C_FIELD(arg0,f32*,0x94)*M2C_FIELD(arg0,f32*,0x98)))==0xFF){
 fn_800A6B68(&v28,2,0x1C);if(v28.type==0)value=v28.value.i;else if(v28.type==1)value=(s32)v28.value.f;else value=0;
-blocked=1;disallow=0;if(value||!((s32(*)(void*))fn_80206450)(arg0))disallow=1;
-if(!disallow&&fn_800160C8()/1000!=2)blocked=0;
+disallow=1;blocked=0;if(value||!((s32(*)(void*))fn_80206450)(arg0))blocked=1;
+if(!blocked&&fn_800160C8()/1000!=2)disallow=0;
 if (&v28.obj != NULL && (ref=v28.obj) != NULL) {count=M2C_FIELD(ref,s32*,8)-1;M2C_FIELD(ref,s32*,8)=count;if(count==0)fn_8037D0E8(ref,0);}
-if(!blocked)goto menu30;
+if(!disallow)goto menu30;
 fn_8000CD34(3,0,0);
 }
 checkFinish:

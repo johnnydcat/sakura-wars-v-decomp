@@ -6977,18 +6977,15 @@ extern "C" s32 fn_801C03C4(void *arg0) {
     s32 var_r3;
     u32 a;
     u32 lo;
-    u32 hi;
-    u32 b;
 
     if (((ActorVt *) arg0)->v24() != 0) {
         return 1;
     }
     var_r3 = 0;
     a = *(u32 *) (lbl_8056FF68 + (M2C_FIELD(lbl_8056FF68, s32 *, 8) + 0xB0) * 4);
-    b = *(u32 *) (lbl_8056FF68 + (M2C_FIELD(arg0, s32 *, 0x454) + 0xB0) * 4);
     lo = a & 0xF;
-    hi = (a >> 4) & 0xF;
-    if (lo == (b & 0xF) && hi == ((b >> 4) & 0xF)) {
+    a = (a >> 4) & 0xF;
+    if (lo == (*(u32 *) (lbl_8056FF68 + (M2C_FIELD(arg0, s32 *, 0x454) + 0xB0) * 4) & 0xF) && a == ((*(u32 *) (lbl_8056FF68 + (M2C_FIELD(arg0, s32 *, 0x454) + 0xB0) * 4) >> 4) & 0xF)) {
         var_r3 = 1;
     }
     return var_r3;
