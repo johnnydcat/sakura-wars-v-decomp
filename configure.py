@@ -1241,7 +1241,7 @@ config.libs = [
             Object(Matching, "HBM/text_80317BB0.c"),
             Object(Matching, "HBM/text_80319690.c"),
             Object(Matching, "HBM/text_8031A2A0.c"),
-            Object(NonMatching, "HBM/text_8031ABC0.c"),
+            Object(Matching, "HBM/text_8031ABC0.c"),
             Object(Matching, "HBM/text_8031B6F0.c"),
             Object(NonMatching, "HBM/text_8031C150.c"),
             Object(Matching, "HBM/text_80324050.cpp", cflags=cflags_tp_hbm),

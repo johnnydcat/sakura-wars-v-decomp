@@ -1462,12 +1462,12 @@ typedef struct HBMSoundWork_8031B150 {
 } HBMSoundWork_8031B150;
 #pragma global_optimizer on
 #pragma cplusplus off
-void fn_8031B150(s32 arg0,s32 buffer,s32 size);
+void fn_8031B150(s32 arg0,void *buffer,u32 size);
 #pragma cplusplus reset
 #pragma cplusplus off
-void fn_8031B150(s32 arg0,s32 buffer,s32 size);
+void fn_8031B150(s32 arg0,void *buffer,u32 size);
 #pragma cplusplus reset
-void fn_8031B150(s32 arg0,s32 buffer,s32 size) {
+void fn_8031B150(s32 arg0,void *buffer,u32 size) {
 #pragma dont_inline on
 s32 fn_802D3580(void); void fn_802D3590(s32); void fn_8035A4C0(void);
 void fn_80337C70(void); void fn_803395D0(void); void fn_8033B0D0(void);
@@ -1479,10 +1479,10 @@ s32 fn_8031ADD0(void); s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupt
 extern const f32 lbl_803D8070[]; extern char lbl_803D8084[]; extern void *lbl_804E7350[];
 u8 info1[12],info2[12]; s32 irq; int i;
 HBMSoundWork_8031B150 *w=(HBMSoundWork_8031B150*)buffer;
-if((u32)size<0x18700) return;
+if(size<0x18700) return;
 if(!fn_802D3580()) { fn_802D3590(0); fn_8035A4C0(); }
 fn_80337C70();fn_803395D0();fn_8033B0D0();
-{ HBMVoice *v=w->voices; for(i=0;i<7;i++,v++){ v->active=0; v->next=0; v->prev=0; } }
+for(i=0;i<7;i++){ w->voices[i].active=0; w->voices[i].next=0; w->voices[i].prev=0; }
 w->res0=0; w->res1=0;
 w->stack=(u8*)w+0x14700;
 w->list0[0]=0; w->list0[1]=0; w->list1[0]=0; w->list1[1]=0; w->alarm=0;

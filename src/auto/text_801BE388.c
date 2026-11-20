@@ -9318,7 +9318,10 @@ u8 *arg1=(u8*)data;
 #pragma global_optimizer off
 #pragma opt_propagation off
 #pragma opt_lifetimes off
-extern "C" void fn_801C4808(void *arg0) {
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+extern "C" { static inline void Body801C4808(void *arg0) {
     extern s32 lbl_8056FF6C;
     extern s32 lbl_8056FF68;
     extern void *lbl_8056FFBC;
@@ -9333,25 +9336,25 @@ extern "C" void fn_801C4808(void *arg0) {
     s32 fn_8019F284(void *, s32);
     void *fn_8019F2E8(void *, s32, s32);
     s32 fn_80169618(s32, s32);
-    struct { s32 * value; } walk;
-    struct { s32 value; } min;
-    struct { u32 value; } count;
-    struct { s32 * value; } base;
-    struct { u32 value; } i;
-    s32 offset;
-    void *obj;
+    void *b;
+    u32 i;
+    s32 * base;
+    u32 count;
+    s32 k;
+    s32 v;
+    u32 j;
     s32 height;
+    s32 x;
+    s32 min;
+    s32 * walk;
+    void *a;
     s32 total;
-    void *cfg;
+    void *obj;
+    s32 offset;
     s32 t;
     s32 cur;
-    s32 x;
-    u32 j;
-    void *a;
-    void *b;
     s32 st;
-    s32 v;
-    s32 k;
+    void *cfg;
 
     for (k = 1; k < 8; k++) {
         ResetSlot_801C4808(k * 16 + 2);
@@ -9359,13 +9362,13 @@ extern "C" void fn_801C4808(void *arg0) {
     }
     ResetSlot_801C4808(4);
     fn_801C319C(arg0);
-    walk.value = (s32 *) ((u8 *) M2C_FIELD(arg0, void **, 0x48) + 0x354);
-    min.value = M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x50), s32 *, 0x1D4);
-    count.value = M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), u32 *, 0x4E0);
-    base.value = walk.value;
-    i.value = 0;
-    for (; i.value < count.value; walk.value++, i.value++) {
-        obj = (void *) fn_8019F284((u8 *) lbl_8056FFBC + 0x64, *walk.value);
+    base = (s32 *) ((u8 *) M2C_FIELD(arg0, void **, 0x48) + 0x354);
+    min = M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x50), s32 *, 0x1D4);
+    count = M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), u32 *, 0x4E0);
+    walk = base;
+    i = 0;
+    for (; i < count; walk++, i++) {
+        obj = (void *) fn_8019F284((u8 *) lbl_8056FFBC + 0x64, *walk);
         offset = M2C_FIELD(obj, s16 *, 0x8A) + fn_80169618(M2C_FIELD(lbl_8056FFBC, s32 *, 0x50), M2C_FIELD(obj, s32 *, 0x94));
         height = M2C_FIELD(obj, s16 *, 0x84);
         total = fn_801C0C48(obj) + (height + offset);
@@ -9373,18 +9376,18 @@ extern "C" void fn_801C4808(void *arg0) {
         t = fn_801A64EC(obj, 3);
         cur = (M2C_FIELD(cfg, s32 *, 0x1D4) - total) - fn_800B4718((void *) t);
         M2C_FIELD(obj, s32 *, 0x98) = cur;
-        if (cur < min.value) min.value = cur;
+        if (cur < min) min = cur;
     }
-    while ((v = M2C_FIELD(lbl_8056FF68, s32 *, 0x10)) <= min.value) {
-        min.value -= v;
+    while ((v = M2C_FIELD(lbl_8056FF68, s32 *, 0x10)) <= min) {
+        min -= v;
         ((StateObj *) ((u8 *) arg0 + 0x34))->SetState(6);
     }
-    t = min.value - 1;
+    t = min - 1;
     x = t & ~(t >> 31);
-    for (j = 0; j < count.value; j++) {
-        obj = (void *) fn_8019F284((u8 *) lbl_8056FFBC + 0x64, *base.value);
+    for (j = 0; j < count; j++) {
+        obj = (void *) fn_8019F284((u8 *) lbl_8056FFBC + 0x64, *base);
         M2C_FIELD(obj, s32 *, 0x98) -= x;
-        base.value++;
+        base++;
     }
     if (lbl_8056FF6C == 0) M2C_FIELD(lbl_8056FF68, s32 *, 0x10) -= x;
     a = NULL;
@@ -9423,6 +9426,9 @@ extern "C" void fn_801C4808(void *arg0) {
         fn_801C2FA8(arg0, M2C_FIELD(a, s32 *, 0x90), 0);
     }
 }
+}
+#pragma pop
+extern "C" void fn_801C4808(void *arg0) { Body801C4808(arg0); }
 #pragma opt_lifetimes on
 
 #pragma push
