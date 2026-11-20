@@ -4057,9 +4057,9 @@ void fn_800BC238(void *arg0, void *arg1) {
 #pragma auto_inline off
 #pragma global_optimizer on
 #pragma cplusplus on
-extern "C" s32 fn_800BC29C(s32 a0,s32 a1,s32 index){
+extern "C" s32 fn_800BC29C(void *arg0,void *arg1,s32 index){
 extern const f32 lbl_80571E40,lbl_80571E80;
-void *arg0=(void*)a0;void *arg1=(void*)a1;u8 table[16];s32 width,lines,maxwidth; s32 ascii,lead,low,high; s8 *p;u32 color,packed,flags;u8 ch; f32 a,b,c,d;
+u8 table[16];s32 width,lines,maxwidth; s32 ascii,lead,low,high; s8 *p;u32 color,packed,flags;u8 ch; f32 a,b,c,d;
 fn_800B071C(table,arg1);
 if(index<0 || index>=(s32)fn_800B0960(table))return 0;
 width=0;lines=1;maxwidth=0;
@@ -4951,7 +4951,7 @@ extern "C" void fn_800C8F70(void *arg0);
 #pragma cplusplus on
 extern "C" void *fn_8000D760(s32);
 extern "C" f32 fn_800B9EA0(void *);
-extern "C" M2C_UNK fn_800BC29C(s32, s32, s32);
+extern "C" M2C_UNK fn_800BC29C(void *, void *, s32);
 extern "C" const f32 lbl_80571FA4;
 extern "C" void fn_800C90B4(void *arg0);
 #pragma cplusplus reset

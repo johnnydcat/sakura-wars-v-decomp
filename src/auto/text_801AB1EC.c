@@ -2432,13 +2432,6 @@ static void fn_80197728(void *arg0);
 void fn_80197718(void *arg0, s32 arg1);
 #pragma global_optimizer reset
 
-#pragma dont_inline on
-static void fn_80197728(void *arg0) {
-    M2C_UNK fn_801B3A84(s32, M2C_UNK);
-    M2C_FIELD(arg0, s32 *, 0x60) = 1;
-    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x2A94);
-}
-#pragma dont_inline off
 
 s32 fn_8019773C(void *arg0);
 
@@ -2941,7 +2934,7 @@ s32 fn_801C2B50(void*);
 #pragma dont_inline off
 #pragma dont_inline off
 extern "C" s32 fn_8019C804(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7);
-#pragma exceptions on
+#pragma exceptions off
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
@@ -4680,13 +4673,12 @@ void fn_801AB468(void *arg0) {
 #pragma auto_inline off
 #pragma opt_register_coloring off
 #pragma cplusplus off
-void fn_801AB478(s32 self);
+void fn_801AB478(void *arg0);
 #pragma cplusplus reset
 #pragma cplusplus off
-void fn_801AB478(s32 self);
+void fn_801AB478(void *arg0);
 #pragma cplusplus reset
-void fn_801AB478(s32 self){
- void *arg0=(void*)self;
+void fn_801AB478(void *arg0){
  void fn_801AC5E4(void*);void fn_801ABF18(void*,void*);s32 fn_801AC0AC(void*,void*);
  void *fn_8000FBB0(s32); Ret801C8D28 fn_801C8D28(void*);
  M2C_UNK fn_800AED0C(void*,s32,s32,s32,s32);M2C_UNK fn_800AEDE4(void*,s32);
@@ -4719,7 +4711,7 @@ void fn_801AB478(s32 self){
  fn_803A12B0((struct Quat*)&result,(struct Quat*)&copy,distance);
  step=result;
  {
-x=M2C_FIELD(&step,f32*,0)+M2C_FIELD(arg0,f32*,0x4C);
+x=M2C_FIELD(arg0,f32*,0x4C)+M2C_FIELD(&step,f32*,0);
 y=M2C_FIELD(arg0,f32*,0x50)+M2C_FIELD(&step,f32*,4);
 z=M2C_FIELD(arg0,f32*,0x54)+M2C_FIELD(&step,f32*,8);
 M2C_FIELD(arg0,f32*,0x4C)=x;M2C_FIELD(arg0,f32*,0x50)=y;M2C_FIELD(arg0,f32*,0x54)=z;

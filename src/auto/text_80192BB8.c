@@ -2101,7 +2101,7 @@ void fn_80192BB0(s32 arg0);
 extern "C" void *fn_80192BB8(void *arg0) {
 extern u8 lbl_80405854[];
 extern s32 lbl_8056FF48;
-extern f32 lbl_80573420;
+extern const f32 lbl_80573420;
 void *obj;
 ActorVt *child;
 fn_801BE204(arg0);
@@ -2183,7 +2183,7 @@ extern "C" void fn_80192CE0(void *arg0) {
 #pragma cplusplus on
 extern "C" void fn_801BE51C(void *);
 static inline f32 UnitHpRatio_80192DD4(void *p) {
-    extern f32 lbl_80573420, lbl_8057342C;
+    extern const f32 lbl_80573420, lbl_8057342C;
     f32 r;
     f32 d;
     s32 t;
@@ -2241,7 +2241,7 @@ static inline BOOL UnitIsKind12_80192DD4(void *unit) {
 extern "C" void fn_80192DD4(void *arg0) {
     extern s32 lbl_8056FF6C;
     extern const char lbl_803C24A0[];
-    extern f32 lbl_80573420, lbl_80573424, lbl_80573428, lbl_8057342C, lbl_80573430;
+    extern const f32 lbl_80573420, lbl_80573424, lbl_80573428, lbl_8057342C, lbl_80573430;
     u8 mtx[0x30];
     struct Quat q;
     void *p;
@@ -2352,7 +2352,7 @@ c4:
 c5:
     M2C_FIELD(arg0, s32 *, 0x60) = 5;
     M2C_FIELD(arg0, u32 *, 4) = (M2C_FIELD(arg0, u32 *, 4) & 0x7FFFFFFF) | 0x20000000;
-    M2C_FIELD(arg0, f32 *, 0x70) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x70) = lbl_80573420;
     fn_801B1148(M2C_FIELD(arg0, s32 *, 0x4C), 4, 0, -1);
     if (!(M2C_FIELD(arg0, u32 *, 0x48) & 9)) {
         flag = 0;
@@ -2523,7 +2523,7 @@ void fn_801937C8(void *arg0);
 void fn_801937C8(void *arg0) {
     M2C_UNK fn_801BE340();
     extern void *lbl_8056FFC8;
-    extern f32 lbl_80573420;
+    extern const f32 lbl_80573420;
     f32 v;
     void *p;
 
@@ -2555,7 +2555,7 @@ M2C_UNK fn_8001169C(void *);
 s32 fn_801B2D98(void *,u32,s32);
 void fn_8019FC44(s32,s32,f32);
 extern s32 lbl_8056FF48,lbl_805738F4,lbl_805738F8;
-extern f32 lbl_80573420;
+extern const f32 lbl_80573420;
 void *obj; void **cursor; u32 count,i; u32 index; void *table,*entry; s32 value;
 obj=(void*)fn_8019F284((u8*)lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0xF0));
 if(obj) switch(arg2) {
