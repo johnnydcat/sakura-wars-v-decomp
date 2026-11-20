@@ -7494,7 +7494,7 @@ void fn_80061D18(s32 arg0, s32 arg1, s32 arg2) {
     struct Quat { f32 x, y, z, w; };
     struct Quat sp18;
     struct Quat sp8;
-    u32 t3, t2, t1, t0;
+    u32 t3, t2, t0, t1;
     f32 w, z, y, x;
     f32 rw, rz, ry, rx;
     f32 b, a, c;

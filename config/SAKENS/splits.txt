@@ -92,6 +92,9 @@ auto/text_8001DC68.c:
 
 auto/text_8001E134.c:
 	.text       start:0x8001E134 end:0x80022370
+	.rodata     start:0x803B78E8 end:0x803B7918
+	.data       start:0x803E5148 end:0x803E5180
+	.sdata2     start:0x80570FB0 end:0x80570FC0
 
 auto/text_80022370.c:
 	.text       start:0x80022370 end:0x80022978
