@@ -2614,11 +2614,11 @@ auto/text_8029A410.c:
 	.text       start:0x8029A410 end:0x8029B7C0
 
 auto/text_8029B7C0.c:
-	.text       start:0x8029B7C0 end:0x8029C4CC
+	.text       start:0x8029B7C0 end:0x8029C4B0
 	.sdata2     start:0x80575080 end:0x80575088
 
-auto/text_8029C4D0.c:
-	.text       start:0x8029C4D0 end:0x8029CC20 align:16
+nw4r/snd/snd_FrameHeap.cpp:
+	.text       start:0x8029C4B0 end:0x8029CC20 align:16
 
 auto/text_8029CC20.c:
 	.text       start:0x8029CC20 end:0x8029D118

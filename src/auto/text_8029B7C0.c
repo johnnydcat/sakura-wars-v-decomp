@@ -1384,17 +1384,6 @@ s32 fn_8029C3E0(void *arg0, s32 arg1) {
 }
 #pragma pop
 
-#pragma cplusplus off
-void fn_8029C4B0(void *arg0);
-#pragma cplusplus reset
-void fn_8029C4B0(void *arg0) {
-    s32 *p = (s32 *) arg0;
-
-    p[0] = 0;
-    p[1] = 0;
-    p[2] = (s32) ((char *) arg0 + 8);
-    p[3] = (s32) ((char *) arg0 + 8);
-}
 
 #pragma global_optimizer off
 #pragma cplusplus off

@@ -71,6 +71,28 @@ SECTIONS
     __ct__16AxFxList80293760Fv = fn_80293970;
     __dt__16AxFxList80293760Fv = fn_80293990;
     fn_80293760 = __ct__17AxManager80293760Fv;
+    /* nw4r::snd::detail::FrameHeap (src/nw4r/snd/snd_FrameHeap.cpp) */
+    fn_8029C4B0 = __ct__Q44nw4r3snd6detail9FrameHeapFv;
+    fn_8029C4D0 = __dt__Q44nw4r3snd6detail9FrameHeapFv;
+    fn_8029C5E0 = Create__Q44nw4r3snd6detail9FrameHeapFPvUl;
+    fn_8029C780 = Destroy__Q44nw4r3snd6detail9FrameHeapFv;
+    fn_8029C870 = Alloc__Q44nw4r3snd6detail9FrameHeapFUlPFPvUlPv_vPv;
+    fn_8029C920 = SaveState__Q44nw4r3snd6detail9FrameHeapFv;
+    fn_8029C9F0 = LoadState__Q44nw4r3snd6detail9FrameHeapFi;
+    MEMCreateFrmHeapEx = fn_80342390;
+    MEMDestroyFrmHeap = fn_80342420;
+    MEMAllocFromFrmHeapEx = fn_80342450;
+    MEMFreeToFrmHeap = fn_80342570;
+    MEMRecordStateForFrmHeap = fn_80342610;
+    MEMFreeByStateToFrmHeap = fn_803426F0;
+    Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode = fn_802B1930;
+    Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode = fn_802B1960;
+    __dl__FPv = fn_8000D810;
+    __dt__Q44nw4r2ut6detail12LinkListImplFv = fn_802B1800;
+    /* text_8010C708: fn_8010E278 is a C++ constructor */
+    __ct__12Task801474CCFPvll = fn_801474CC;
+    __vt__12Task8010E278 = lbl_803FBAF0;
+    fn_8010E278 = __ct__12Task8010E278FPvl;
 }
 
 FORCEACTIVE
