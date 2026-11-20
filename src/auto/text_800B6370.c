@@ -3089,26 +3089,6 @@ void fn_800B7358(void) {
 
 }
 
-#pragma scheduling 750
-#pragma scheduling 750
-#pragma scheduling 750
-#pragma scheduling 750
-#pragma scheduling 750
-#pragma scheduling 750
-#pragma scheduling 750
-#pragma scheduling 750
-#pragma scheduling 750
-#pragma scheduling 750
-#pragma scheduling 750
-#pragma scheduling 750
-#pragma scheduling 750
-#pragma scheduling 750
-#pragma scheduling 750
-#pragma scheduling 750
-#pragma scheduling 750
-#pragma scheduling 750
-#pragma scheduling 750
-#pragma scheduling 750
 #pragma cplusplus off
 s32 fn_800B735C(void *arg0, void *arg1, s32 arg2, u32 *arg3);
 #pragma cplusplus reset

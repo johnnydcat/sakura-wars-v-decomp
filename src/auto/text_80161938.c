@@ -769,15 +769,7 @@ void fn_801625E8(void *arg0) {
     fn_801A0C20(M2C_FIELD(obj, s32 *, 0x48), 3, 0, 1, -1, lbl_80573120);
 }
 
-#pragma use_lmw_stmw on
 #pragma dont_inline off
-#pragma use_lmw_stmw on
-#pragma dont_inline off
-#pragma use_lmw_stmw on
-#pragma dont_inline off
-#pragma use_lmw_stmw on
-#pragma dont_inline off
-#pragma opt_lifetimes off
 s32 fn_8016281C(void *arg0) {
     void *fn_8001787C(s32);
     void *fn_8014796C(void *, void *);
@@ -958,10 +950,6 @@ s32 fn_8016281C(void *arg0) {
 fail:
     return 0;
 }
-#pragma opt_lifetimes reset
-#pragma opt_lifetimes reset
-#pragma opt_lifetimes reset
-#pragma opt_lifetimes reset
 
 #pragma cplusplus on
 extern "C" s32 fn_80162DF4(void *arg0) {
@@ -1013,9 +1001,7 @@ static inline bool IsMode_62FC8(void *actor, s32 m) { return fn_801C113C(actor) 
 
 #pragma push
 #pragma opt_common_subs off
-#pragma scheduling on
 #pragma opt_propagation off
-#pragma opt_lifetimes off
 #pragma opt_strength_reduction off
 extern "C" void fn_80162FC8(void *arg0) {
 extern QuatA040 lbl_803C4968, lbl_803C4958;
@@ -1187,8 +1173,6 @@ static inline void ShowUnitModels35C0(void *arg0, s32 i) {
     }
 }
 #pragma push
-#pragma dont_inline off
-#pragma use_lmw_stmw on
 extern "C" void fn_801635C0(void *arg0, s32 arg1, s32 arg2) {
     extern void *lbl_8056FF88;
     s32 mode;
@@ -1347,7 +1331,6 @@ extern "C" void fn_801635C0(void *arg0, s32 arg1, s32 arg2) {
     }
     }
 }
-#pragma use_lmw_stmw reset
 #pragma pop
 
 #pragma cplusplus reset

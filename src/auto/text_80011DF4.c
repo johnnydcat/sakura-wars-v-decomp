@@ -2977,45 +2977,17 @@ f32 fn_80013480(s32 arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-#pragma opt_common_subs off
-#pragma opt_propagation off
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
 #pragma cplusplus on
 #pragma opt_common_subs off
-#pragma opt_propagation off
 #pragma scheduling 604
-#pragma cplusplus on
-#pragma opt_common_subs off
-#pragma opt_propagation off
-#pragma scheduling 604
-#pragma cplusplus on
-#pragma opt_common_subs off
-#pragma opt_propagation off
-#pragma scheduling 603
-#pragma cplusplus on
-#pragma opt_common_subs off
-#pragma opt_propagation off
-#pragma scheduling 604
-#pragma cplusplus on
-#pragma opt_common_subs off
-#pragma opt_propagation off
-#pragma scheduling 603
-#pragma cplusplus on
-#pragma opt_common_subs off
-#pragma opt_propagation off
-#pragma scheduling 604
-#pragma cplusplus on
-#pragma opt_common_subs off
-#pragma opt_propagation off
-#pragma cplusplus on
-#pragma opt_common_subs off
-#pragma opt_propagation off
-#pragma cplusplus on
-#pragma opt_common_subs off
-#pragma opt_propagation off
-#pragma scheduling 604
-#pragma opt_store_scheduling off
-#pragma scheduling 604
-#pragma opt_store_scheduling off
 extern "C" s32 fn_80013520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     void *fn_803B0BC0(void *, s32, s32, s32);
     void *fn_8001787C(s32);
@@ -3078,10 +3050,7 @@ extern "C" s32 fn_80013520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     }
     return 1;
 }
-#pragma opt_store_scheduling reset
-#pragma opt_store_scheduling reset
 #pragma cplusplus reset
-#pragma opt_common_subs reset
 #pragma opt_propagation reset
 #pragma scheduling reset
 #pragma cplusplus reset
@@ -3329,11 +3298,11 @@ M2C_UNK fn_80013D00(s32,s32,f32);
 #pragma push
 #pragma push
 #pragma push
-#pragma opt_common_subs off
 #pragma scheduling 7455
 #pragma cplusplus off
 s32 fn_80013A44(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4);
 #pragma cplusplus reset
+typedef struct Msg80013A44 { u8 pad[0x698]; char text[1]; } Msg80013A44;
 s32 fn_80013A44(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
     s32 fn_80230D1C(s32);
     M2C_UNK fn_8022CFE0(s32,void *);
@@ -3344,12 +3313,9 @@ s32 fn_80013A44(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
     s32 sprintf(char *,const char *,...);
     extern char lbl_803B6F6C[];
     extern const f32 lbl_80570E4C,lbl_80570E5C;
-    f32 a;
-    f32 b;
-    s32 z;
     if(fn_80230D1C(M2C_FIELD(arg0,s32*,0x680))==5 || fn_80230D1C(M2C_FIELD(arg0,s32*,0x680))==0)
         fn_80013BF8((void*)arg0,0);
-    sprintf((char*)arg0+0x698,(char*)lbl_803B6F6C+0x61,arg1,arg2);
+    sprintf(((Msg80013A44 *)arg0)->text,(char*)lbl_803B6F6C+0x61,arg1,arg2);
     if(arg4) fn_8022CFE0(M2C_FIELD(arg0,s32*,0x680),(u8*)arg0+0x698);
     else fn_80230050(M2C_FIELD(arg0,s32*,0x680),(u8*)arg0+0x698);
     fn_80231B9C(M2C_FIELD(arg0,s32*,0x680),arg3);
@@ -3360,16 +3326,16 @@ s32 fn_80013A44(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
         fn_8023137C(M2C_FIELD(arg0,s32*,0x680),0,-128);
         fn_8023137C(M2C_FIELD(arg0,s32*,0x680),1,-128);
     }
-    a = lbl_80570E4C;
-    b = lbl_80570E5C;
+    {
+    f32 a = lbl_80570E4C;
+    f32 b = lbl_80570E5C;
     M2C_FIELD(arg0,f32*,0x68C) = a;
-    z = 0;
     M2C_FIELD(arg0,f32*,0x694) = b;
-    fn_80013D00((s32)arg0,z,a);
+    fn_80013D00(arg0,0,a);
+    }
     return 0;
 }
 #pragma scheduling reset
-#pragma opt_common_subs reset
 #pragma cplusplus off
 s32 fn_80013B70(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset

@@ -4543,10 +4543,9 @@ extern "C" void fn_801231FC(void *arg0) {
     fn_8018CEA4(arg0);
 }
 #pragma cplusplus reset
-#pragma opt_propagation off
 #pragma dont_inline off
-#pragma auto_inline off
-#pragma global_optimizer on
+#pragma push
+#pragma optimization_level 4
 void fn_801232D4(void *arg0,s32 event){
 s32 fn_801C1A10(void*);
 void fn_80124424(M2C_UNK,Vec4*);void fn_80124588(s32,s32);
@@ -4723,10 +4722,7 @@ M2C_FIELD(effect,s32*,0x144)=0;fn_8039E270((u8*)effect+0x114,matrix);M2C_FIELD(e
 }
 fn_801B417C(M2C_FIELD(self,s32*,0x4c),0x29cc);
 }
-#pragma global_optimizer reset
-#pragma auto_inline reset
-#pragma dont_inline reset
-#pragma opt_propagation reset
+#pragma pop
 
 void fn_80124424(M2C_UNK arg0, Vec4 *arg1) {
     M2C_UNK fn_801C8D28(void *);
@@ -5392,7 +5388,6 @@ void fn_801255A0(void *arg0) {
 }
 
 #pragma global_optimizer off
-#pragma dont_inline off
 #pragma cplusplus on
 extern "C" void fn_801255DC(void *arg0) {
  s32 fn_801253E4(void*); s32 fn_801887C4(void*);
@@ -5703,7 +5698,6 @@ extern "C" void fn_80126034(void *arg0) {
 
 extern "C" void fn_80127E7C(s32 arg0, s32 arg1);
 #pragma push
-#pragma opt_propagation off
 extern "C" void fn_80126108(void *arg0, s32 arg1) {
     void *fn_8036B098(s32, s32);
     M2C_UNK fn_8039E2A8(void *, void *, void *);

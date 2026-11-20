@@ -6487,7 +6487,6 @@ void fn_801424EC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) &= 0x9FFFFFFF;
 }
 
-#pragma scheduling 750
 #pragma cplusplus on
 extern "C" s32 fn_80142588(void *arg0, void *arg1, s32 arg2, s32 arg3) {
 extern char lbl_803BF788[];
@@ -6892,8 +6891,6 @@ if(valid) {*outX=x;*outY=y;return 1;}
 return 0;
 }
 #pragma opt_common_subs reset
-#pragma global_optimizer reset
-#pragma use_lmw_stmw reset
 #pragma cplusplus on
 #pragma cplusplus on
 extern "C" s32 fn_80143794(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {

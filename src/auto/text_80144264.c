@@ -6665,9 +6665,7 @@ static inline u8 *GetMapCell80144624(void *map, s16 x, s16 y) {
     return M2C_FIELD(map, u8 **, 0x4C) + n * 16;
 }
 #pragma cplusplus on
-#pragma dont_inline off
 #pragma cplusplus on
-#pragma dont_inline off
 #pragma cplusplus on
 #pragma dont_inline off
 #pragma cplusplus on
@@ -6865,14 +6863,9 @@ if(!(M2C_FIELD(ev,void**,0x6A60)=M2C_FIELD(arg1,void**,0)))M2C_FIELD(ev,void**,0
 fn_8037D388(M2C_FIELD((u8*)arg0+0x180000,s32*,0x6A54),(s32)arg1,0);
 if(!link)M2C_FIELD(cell.ptr,u32*,4)&=~0x0C000000;
 }
-#pragma scheduling reset
-#pragma opt_lifetimes reset
 #pragma cplusplus reset
 #pragma cplusplus reset
 #pragma cplusplus reset
-#pragma global_optimizer reset
-#pragma dont_inline reset
-#pragma use_lmw_stmw reset
 #pragma opt_lifetimes reset
 
 #pragma cplusplus reset
@@ -6880,21 +6873,12 @@ if(!link)M2C_FIELD(cell.ptr,u32*,4)&=~0x0C000000;
 #pragma cplusplus reset
 
 #pragma global_optimizer reset
-#pragma dont_inline reset
-#pragma use_lmw_stmw reset
 
-#pragma use_lmw_stmw on
 #pragma opt_common_subs off
 #pragma cplusplus on
-#pragma use_lmw_stmw on
 #pragma cplusplus on
-#pragma use_lmw_stmw on
 #pragma cplusplus on
-#pragma use_lmw_stmw on
-#pragma scheduling 750
-#pragma scheduling 750
 #pragma push
-#pragma opt_common_subs on
 extern "C" s32 fn_80145118(const void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5) {
  s32 fn_80142D30(void *,s16,s32);
  s32 fn_80145AF0(void *const *,s32);
@@ -6924,9 +6908,7 @@ extern "C" s32 fn_80145118(const void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,
 #pragma cplusplus reset
 #pragma cplusplus reset
 #pragma cplusplus reset
-#pragma use_lmw_stmw reset
 #pragma cplusplus on
-#pragma use_lmw_stmw on
 extern "C" s32 fn_8014525C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
  s32 fn_80142D30(void *,s16,s32);
  s32 fn_80145B7C(void *const *,s32,s32,u32);
@@ -6956,10 +6938,7 @@ extern "C" s32 fn_8014525C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s
  }
  } return 0;
 }
-#pragma use_lmw_stmw reset
 #pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
 

@@ -5567,26 +5567,17 @@ void fn_801B6CA4(void *arg0, s32 arg1, s32 arg2);
 void fn_801B6D88(void *arg0,u32 arg1,s32 arg2,s32 arg3);
 #pragma cplusplus reset
 void fn_801B6D88(void *arg0,u32 arg1,s32 arg2,s32 arg3);
-#pragma dont_inline on
 
-#pragma global_optimizer off
 #pragma cplusplus off
 s32 fn_801B6EE0(void *arg0);
 #pragma cplusplus reset
 s32 fn_801B6EE0(void *arg0);
-#pragma global_optimizer reset
 #pragma push
-#pragma dont_inline off
-#pragma opt_common_subs off
-#pragma opt_propagation off
 #pragma cplusplus off
 void fn_801B7178(void *arg0);
 #pragma cplusplus reset
 void fn_801B7178(void *arg0);
 #pragma pop
-#pragma opt_propagation reset
-#pragma opt_common_subs reset
-#pragma dont_inline on
 #pragma cplusplus off
 M2C_UNK fn_801B73A0(s32 arg0, s32 arg1);
 #pragma cplusplus reset
@@ -5597,15 +5588,13 @@ void fn_801B7408(s32 arg0, s32 arg1);
 #pragma cplusplus reset
 void fn_801B7408(s32 arg0, s32 arg1);
 
-#pragma dont_inline off
-#pragma opt_common_subs off
-#pragma opt_propagation on
 #pragma cplusplus off
 void fn_801B7410(void *arg0);
 #pragma cplusplus reset
 #pragma cplusplus off
 void fn_801B7410(void *arg0);
 #pragma cplusplus reset
+typedef struct SortEntry801B7410 { u8 pad[0x38]; s32 order; } SortEntry801B7410;
 void fn_801B7410(void *arg0) {
     M2C_UNK fn_8016F50C(s32, s32, void *, void *, s32);
     void fn_801CDD3C(void *, void *, s32, s32);
@@ -5756,7 +5745,7 @@ if (((PartnerVt *)arg0)->CanPair(item,0,(s32)&dist) != 0) {
                 d = M2C_FIELD(rhs, s32 *, 0x38) - M2C_FIELD(lhs, s32 *, 0x38);
                 { s32 sign=d; d=(u16)d | 0xFFFF0000; if(sign>=0)d=(u16)sign; }
                 if (d < 0x12) {
-                    M2C_FIELD(rhs, s32 *, 0x38) = (s32) ((f32) M2C_FIELD(rhs, s32 *, 0x38) + lbl_8057373C);
+                    ((SortEntry801B7410 *)rhs)->order = (s32) ((f32) ((SortEntry801B7410 *)rhs)->order + lbl_8057373C);
                 }
             }
         }
@@ -5776,9 +5765,6 @@ if (((PartnerVt *)arg0)->CanPair(item,0,(s32)&dist) != 0) {
     item = lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x88) : NULL;
     fn_801AAA58(M2C_FIELD(item, void **, 0x54), arg0);
 }
-#pragma opt_propagation reset
-#pragma opt_common_subs reset
-#pragma dont_inline reset
 #pragma cplusplus off
 s32 fn_801B7A40(void *arg0,s32 arg1);
 #pragma cplusplus reset
@@ -6120,8 +6106,6 @@ s32 fn_801B8264(void *arg0, s32 arg1, void *arg2) {
 
 #pragma global_optimizer on
 #pragma opt_common_subs off
-#pragma opt_propagation on
-#pragma dont_inline off
 #pragma cplusplus off
 void fn_801B8538(s32 arg0);
 #pragma cplusplus reset
@@ -6534,9 +6518,6 @@ blockB:
         fn_8039E6D0(mp, (u8 *) M2C_FIELD(self, void **, 0x8C) + 0x2FF0, mp, 8);
     }
 }
-#pragma dont_inline on
-#pragma opt_propagation reset
-#pragma opt_common_subs reset
 #pragma global_optimizer reset
 
 #pragma cplusplus on

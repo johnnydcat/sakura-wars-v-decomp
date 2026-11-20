@@ -5642,39 +5642,22 @@ s32 fn_800C6740(void *arg0) {
     return 1;
 }
 
-#pragma use_lmw_stmw on
-#pragma global_optimizer off
 #pragma cplusplus on
 extern "C" void fn_800C7504(void *, s32, u32);
 #pragma cplusplus on
-#pragma use_lmw_stmw on
 #pragma cplusplus on
-#pragma use_lmw_stmw on
 #pragma cplusplus on
-#pragma use_lmw_stmw on
 #pragma cplusplus on
-#pragma use_lmw_stmw on
 #pragma cplusplus on
-#pragma use_lmw_stmw on
 #pragma cplusplus on
-#pragma use_lmw_stmw on
 #pragma cplusplus on
-#pragma use_lmw_stmw on
 #pragma cplusplus on
-#pragma use_lmw_stmw on
 #pragma cplusplus on
-#pragma use_lmw_stmw on
 #pragma cplusplus on
-#pragma use_lmw_stmw on
 #pragma cplusplus on
-#pragma use_lmw_stmw on
 #pragma cplusplus on
-#pragma use_lmw_stmw on
 #pragma cplusplus on
-#pragma use_lmw_stmw on
 #pragma cplusplus on
-#pragma use_lmw_stmw on
-#pragma global_optimizer on
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
 extern "C" void fn_800C685C(void *arg0, u32 arg1, s32 arg2, s32 arg3) {
@@ -5798,8 +5781,6 @@ extern "C" void fn_800C685C(void *arg0, u32 arg1, s32 arg2, s32 arg3) {
 }
 #pragma opt_loop_invariants reset
 #pragma opt_common_subs reset
-#pragma global_optimizer reset
-#pragma use_lmw_stmw reset
 #pragma cplusplus reset
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset

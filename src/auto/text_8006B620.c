@@ -8667,14 +8667,9 @@ extern "C" void fn_8006C4A4(void*,s32);
 extern "C" u8 fn_8037F970(void*);
 extern "C" s16 fn_8037F754(void*,s32);
 
-#pragma global_optimizer on
-#pragma opt_common_subs off
 #pragma push
-#pragma always_inline on
 static inline f32 AddScaledD4F8(f32 base, f32 delta, f32 scale) { return delta * scale + base; }
 #pragma pop
-#pragma global_optimizer on
-#pragma opt_common_subs off
 extern "C" void fn_8006D4F8(void *arg0) {
 u8 *color;
 u64 value158;
@@ -8846,10 +8841,6 @@ if(M2C_FIELD(pad,u32*,0x4C)&0x80) {{f32 base=M2C_FIELD(obj,f32*,0xBC);M2C_FIELD(
 }
 
 }
-#pragma opt_common_subs reset
-#pragma global_optimizer reset
-#pragma opt_common_subs reset
-#pragma global_optimizer reset
 
 #pragma cplusplus reset
 #pragma pop

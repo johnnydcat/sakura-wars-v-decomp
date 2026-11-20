@@ -7027,7 +7027,6 @@ s32 fn_801C0458(void *arg0, void *arg1) {
 #pragma opt_lifetimes reset
 
 #pragma push
-#pragma dont_inline off
 #pragma cplusplus off
 void fn_801C04AC(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
@@ -9438,7 +9437,6 @@ extern "C" void *fn_801CE0D8(void);
 #pragma cplusplus on
 #pragma global_optimizer on
 #pragma opt_strength_reduction off
-#pragma opt_lifetimes on
 extern "C" void fn_801C4BD0(void *arg0, u32 arg1) {
 extern const char lbl_803C4670[];
 extern F32C801C lbl_8057386C;
@@ -9489,8 +9487,6 @@ for(k=0,off=0;k<m;off+=4,k++)if(obj==M2C_FIELD((u8*)q+off,void**,0x34))break;
 for(j=k;j<m;j++)M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,u32*,0x34)=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,u32*,0x34+4);}
 if(obj)((ActorVt*)obj)->v11();
 }}}
-#pragma opt_lifetimes reset
-#pragma opt_strength_reduction reset
 #pragma global_optimizer reset
 #pragma cplusplus reset
 #pragma pop

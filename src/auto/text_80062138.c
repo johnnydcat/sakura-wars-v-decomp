@@ -7110,12 +7110,10 @@ static inline void QuatSet_61D18(Quat_61D18 *dst, Quat_61D18 q) {
     dst->z = q.z;
     dst->w = q.w;
 }
-#pragma scheduling off
 #pragma cplusplus off
 void fn_80061D18(s32 arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 void fn_80061D18(s32 arg0, s32 arg1, s32 arg2);
-#pragma scheduling reset
 
 #pragma cplusplus on
 extern "C" s32 fn_80061D94(PmfObj *arg0, PmfObj *arg1, s32 arg2, s32 arg3);
@@ -7400,7 +7398,6 @@ fn_800619A4(arg3);fn_80061B38(arg3);fn_800618D8();
 return 1;
 }
 #pragma pop
-#pragma global_optimizer reset
 
 #pragma cplusplus off
 s32 fn_80062990(s32 arg0, s32 arg1);
