@@ -2608,8 +2608,16 @@ auto/text_80299FCC.c:
 	.text       start:0x80299FD0 end:0x8029A410 align:16
 	.sdata2     start:0x80575030 end:0x80575040
 
-auto/text_8029A410.c:
-	.text       start:0x8029A410 end:0x8029B7C0
+nw4r/snd/snd_Channel.cpp:
+	.text       start:0x8029A410 end:0x8029B430
+	.bss        start:0x8048BEE8 end:0x8048BF18
+	.sbss       start:0x80570180 end:0x80570188
+	.sdata2     start:0x80575040 end:0x80575068
+
+nw4r/snd/snd_DisposeCallbackManager.cpp:
+	.text       start:0x8029B430 end:0x8029B7C0
+	.bss        start:0x8048BF18 end:0x8048BF30
+	.sbss       start:0x80570188 end:0x80570190
 
 auto/text_8029B7C0.c:
 	.text       start:0x8029B7C0 end:0x8029C4B0

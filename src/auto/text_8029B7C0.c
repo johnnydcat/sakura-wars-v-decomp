@@ -1084,9 +1084,9 @@ static inline void initVoice(void *arg0, f32 arg1) {
 void fn_8029BE10(void *arg0);
 #pragma cplusplus reset
 void fn_8029BE10(void *arg0) {
-    extern const f32 lbl_80575068;
+    extern const f32 VOLUME_INIT__Q44nw4r3snd6detail12EnvGenerator;
 
-    initVoice(arg0, lbl_80575068);
+    initVoice(arg0, VOLUME_INIT__Q44nw4r3snd6detail12EnvGenerator);
 }
 
 #pragma cplusplus off
