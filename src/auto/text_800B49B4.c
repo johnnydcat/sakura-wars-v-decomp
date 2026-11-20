@@ -2200,9 +2200,8 @@ void * fn_800B4944(struct { union { f32 f; s32 i; } v; s32 type; } *arg0, s32 ar
 
 void *fn_800B49B4(struct { void *vt; f32 unk4; s32 unk8; s32 unkC; s32 unk10; } *arg0) {
     extern u8 lbl_803EC440[];
-    extern const f32 lbl_80571DD0;
 
-    arg0->unk4 = lbl_80571DD0;
+    arg0->unk4 = 0.0f;
     arg0->vt = lbl_803EC440;
     arg0->unk10 = 0;
     arg0->unkC = 0;
@@ -2259,7 +2258,6 @@ s32 fn_800B4AC8(void *arg0, f32 start, f32 end, f32 a, f32 b, f32 blend) {
     M2C_UNK fn_8037EDD0(s32,s32,s32);
     M2C_UNK fn_8000ED4C(char*,...);
     extern char lbl_803B9430[];
-    extern const f32 lbl_80571DD0, lbl_80571DD4;
     s32 buffer;
     s32 count;
     if(M2C_FIELD(arg0,s32*,0x10)>=M2C_FIELD(arg0,s32*,0xC)) {
@@ -2278,10 +2276,10 @@ s32 fn_800B4AC8(void *arg0, f32 start, f32 end, f32 a, f32 b, f32 blend) {
     if(count>0 && M2C_FIELD(M2C_FIELD(arg0,u8**,8)+(count-1)*20,f32*,16)>start) {
         fn_8000ED4C(lbl_803B9430); return 0;
     }
-    if(blend<lbl_80571DD0) blend=lbl_80571DD0;
-    if(blend>lbl_80571DD4) blend=lbl_80571DD4;
+    if(blend<0.0f) blend=0.0f;
+    if(blend>1.0f) blend=1.0f;
     M2C_FIELD(M2C_FIELD(arg0,u8**,8)+count*20,f32*,0)=a;
-    M2C_FIELD(M2C_FIELD(arg0,u8**,8)+M2C_FIELD(arg0,s32*,0x10)*20,f32*,4)=a*(lbl_80571DD4-blend)+b*blend;
+    M2C_FIELD(M2C_FIELD(arg0,u8**,8)+M2C_FIELD(arg0,s32*,0x10)*20,f32*,4)=a*(1.0f-blend)+b*blend;
     M2C_FIELD(M2C_FIELD(arg0,u8**,8)+M2C_FIELD(arg0,s32*,0x10)*20,f32*,8)=b;
     M2C_FIELD(M2C_FIELD(arg0,u8**,8)+M2C_FIELD(arg0,s32*,0x10)*20,f32*,12)=start;
     M2C_FIELD(M2C_FIELD(arg0,u8**,8)+M2C_FIELD(arg0,s32*,0x10)*20,f32*,16)=end;
@@ -2297,15 +2295,14 @@ f32 fn_800B4CC0(void *arg0, f32 t) {
 M2C_UNK fn_8000ED4C(char *,...);
 f32 fn_800B4E48(void *,Arg800B4E48T,f32);
 extern char lbl_803B9430[];
-extern const f32 lbl_80571DD0;
 u8 *base;
 s32 off;
 u8 *p;
 s32 count,i,n;
 f32 d,duration,end,start;
 count=M2C_FIELD(arg0,s32*,16);
-if(count==0) {fn_8000ED4C(lbl_803B9430+24); return lbl_80571DD0;}
-if(t<lbl_80571DD0) t=lbl_80571DD0;
+if(count==0) {fn_8000ED4C(lbl_803B9430+24); return 0.0f;}
+if(t<0.0f) t=0.0f;
 duration=M2C_FIELD(arg0,f32*,4);
 if(t>duration) {
 if(M2C_FIELD(arg0,s32*,20)) {d=t-duration;t=d-duration*(s32)(d/duration);}
@@ -2336,13 +2333,11 @@ return M2C_FIELD(M2C_FIELD(arg0,u8**,8)+(count-1)*20,f32*,8);
 f32 fn_800B4E48(void *arg0, const void *arg1, f32 farg0);
 #pragma cplusplus reset
 f32 fn_800B4E48(void *arg0, const void *arg1, f32 farg0) {
-    extern const f32 lbl_80571DD4;
-    extern const f32 lbl_80571DE0;
     f32 temp_f4;
     f32 temp_f1;
 
-    temp_f4 = lbl_80571DD4 - farg0;
-    return (farg0 * (M2C_FIELD(arg1, f32 *, 8) * farg0)) + ((temp_f4 * (M2C_FIELD(arg1, f32 *, 0) * temp_f4)) + (temp_f4 * ((lbl_80571DE0 * M2C_FIELD(arg1, f32 *, 4)) * (temp_f1 = farg0))));
+    temp_f4 = 1.0f - farg0;
+    return (farg0 * (M2C_FIELD(arg1, f32 *, 8) * farg0)) + ((temp_f4 * (M2C_FIELD(arg1, f32 *, 0) * temp_f4)) + (temp_f4 * ((2.0f * M2C_FIELD(arg1, f32 *, 4)) * (temp_f1 = farg0))));
 }
 
 #pragma cplusplus off
@@ -2384,15 +2379,13 @@ void *fn_800B4ED0(void *arg0, s32 arg1) {
 void fn_800B4F3C(void *arg0);
 #pragma cplusplus reset
 void fn_800B4F3C(void *arg0) {
-    extern const f32 lbl_80571DD0;
-    extern const f32 lbl_80571DD4;
 
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
     M2C_FIELD(arg0, s32 *, 0x38) = 0;
-    M2C_FIELD(arg0, f32 *, 0x3C) = lbl_80571DD0;
-    M2C_FIELD(arg0, f32 *, 0x40) = lbl_80571DD0;
-    M2C_FIELD(arg0, f32 *, 0x44) = lbl_80571DD0;
-    M2C_FIELD(arg0, f32 *, 0x48) = lbl_80571DD4;
+    M2C_FIELD(arg0, f32 *, 0x3C) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x40) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x44) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x48) = 1.0f;
     M2C_FIELD(arg0, s32 *, 0x4C) = 0;
     M2C_FIELD(arg0, s32 *, 0x50) = 0;
     M2C_FIELD(arg0, u32 *, 4) = M2C_FIELD(arg0, u32 *, 4) & 0xFFFF0000;
@@ -2484,13 +2477,13 @@ void fn_800B5124(void *arg0, s32 arg1);
 #pragma cplusplus reset
 void fn_800B5124(void *arg0, s32 arg1) {
     f32 fn_800B4CC0(void *, f32);
-    void fn_800B527C(void *, s32, u32, u32, f32);
+    void fn_800B527C(void *, TransformB527C *, u32, u32, f32);
     void *var_r31;
 
     if (arg1 != 0) {
         for (var_r31 = M2C_FIELD(arg0, void **, 0x34); var_r31 != NULL; var_r31 = M2C_FIELD(var_r31, void **, 0x24)) {
             f32 value = fn_800B4CC0(var_r31, M2C_FIELD(arg0, f32 *, 0x3C));
-            fn_800B527C(arg0, arg1, M2C_FIELD(var_r31, s32 *, 0x18), M2C_FIELD(var_r31, s32 *, 0x1C), value);
+            fn_800B527C(arg0, (TransformB527C *)arg1, M2C_FIELD(var_r31, s32 *, 0x18), M2C_FIELD(var_r31, s32 *, 0x1C), value);
         }
     }
 }
@@ -2535,52 +2528,32 @@ void *fn_800B5224(void *arg0, u32 arg1) {
 }
 
 #pragma push
-#pragma opt_propagation off
 #pragma cplusplus off
-void fn_800B527C(void *arg0, s32 arg1, u32 arg2, u32 arg3, f32 farg0);
+void fn_800B527C(void *arg0, TransformB527C *obj, u32 arg2, u32 arg3, f32 farg0);
 #pragma cplusplus reset
-void fn_800B527C(void *arg0, s32 arg1, u32 arg2, u32 arg3, f32 farg0)
+void fn_800B527C(void *arg0, TransformB527C *obj, u32 arg2, u32 arg3, f32 farg0)
 {
   extern char lbl_803B9430[];
-  extern const f32 lbl_80571DE4;
-  extern const f32 lbl_80571DE8;
-  s32 new_var;
-  u32 new_var3;
-  TransformB527C *obj = (TransformB527C *) arg1;
   u32 temp_r0;
-  TransformB527C *temp_r3_2;
-  TransformB527C *temp_r3_3;
-  TransformB527C *temp_r3_4;
-  TransformB527C *temp_r3_5;
-  new_var3 = arg3;
   temp_r0 = arg2 - 4;
   switch (arg2)
   {
     case 0:
-      switch (new_var3)
+      switch (arg3)
     {
       case 0:
-      {
-        u32 flags = obj->flags;
-        obj->position[0] = farg0;
-        obj->flags = flags | 0x80000000;
-      }
+      obj->position[0] = farg0;
+        obj->flags |= 0x80000000;
         return;
 
       case 1:
-      {
-        u32 flags = obj->flags;
-        obj->position[1] = farg0;
-        obj->flags = flags | 0x80000000;
-      }
+      obj->position[1] = farg0;
+        obj->flags |= 0x80000000;
         return;
 
       case 2:
-      {
-        u32 flags = obj->flags;
-        obj->position[2] = farg0;
-        obj->flags = flags | 0x80000000;
-      }
+      obj->position[2] = farg0;
+        obj->flags |= 0x80000000;
         return;
 
     }
@@ -2589,31 +2562,22 @@ void fn_800B527C(void *arg0, s32 arg1, u32 arg2, u32 arg3, f32 farg0)
 
     case 1:
     {
-      arg2 = (s32) ((lbl_80571DE4 * farg0) / lbl_80571DE8);
+      s32 rot = (s32) ((65536.0f * farg0) / 360.0f);
       switch (arg3)
       {
         case 0:
-        {
-          u32 flags = obj->flags;
-          obj->rotation[0] = arg2;
-          obj->flags = flags | 0x80000000;
-        }
+        obj->rotation[0] = rot;
+          obj->flags |= 0x80000000;
           return;
 
         case 1:
-        {
-          u32 flags = obj->flags;
-          obj->rotation[1] = arg2;
-          obj->flags = flags | 0x80000000;
-        }
+        obj->rotation[1] = rot;
+          obj->flags |= 0x80000000;
           return;
 
         case 2:
-        {
-          u32 flags = obj->flags;
-          obj->rotation[2] = arg2;
-          obj->flags = flags | 0x80000000;
-        }
+        obj->rotation[2] = rot;
+          obj->flags |= 0x80000000;
           return;
 
       }
@@ -2625,35 +2589,23 @@ void fn_800B527C(void *arg0, s32 arg1, u32 arg2, u32 arg3, f32 farg0)
       switch (arg3)
     {
       case 0:
-      {
-        u32 flags = obj->flags;
-        obj->scale[0] = farg0;
-        obj->flags = flags | 0x80000000;
-      }
+      obj->scale[0] = farg0;
+        obj->flags |= 0x80000000;
         return;
 
       case 1:
-      {
-        u32 flags = obj->flags;
-        obj->scale[1] = farg0;
-        obj->flags = flags | 0x80000000;
-      }
+      obj->scale[1] = farg0;
+        obj->flags |= 0x80000000;
         return;
 
       case 2:
-      {
-        u32 flags = obj->flags;
-        obj->scale[2] = farg0;
-        obj->flags = flags | 0x80000000;
-      }
+      obj->scale[2] = farg0;
+        obj->flags |= 0x80000000;
         return;
 
       case 3:
-      {
-        u32 flags = obj->flags;
-        obj->scale[0] = farg0;
-        obj->flags = flags | 0x80000000;
-      }
+      obj->scale[0] = farg0;
+        obj->flags |= 0x80000000;
         obj->scale[1] = farg0;
         return;
 
@@ -2665,27 +2617,18 @@ void fn_800B527C(void *arg0, s32 arg1, u32 arg2, u32 arg3, f32 farg0)
       switch (arg3)
     {
       case 0:
-      {
-        u32 flags = obj->flags;
-        obj->offset[0] = farg0;
-        obj->flags = flags | 0x80000000;
-      }
+      obj->offset[0] = farg0;
+        obj->flags |= 0x80000000;
         return;
 
       case 1:
-      {
-        u32 flags = obj->flags;
-        obj->offset[1] = farg0;
-        obj->flags = flags | 0x80000000;
-      }
+      obj->offset[1] = farg0;
+        obj->flags |= 0x80000000;
         return;
 
       case 2:
-      {
-        u32 flags = obj->flags;
-        obj->offset[2] = farg0;
-        obj->flags = flags | 0x80000000;
-      }
+      obj->offset[2] = farg0;
+        obj->flags |= 0x80000000;
         return;
 
     }
@@ -2693,106 +2636,52 @@ void fn_800B527C(void *arg0, s32 arg1, u32 arg2, u32 arg3, f32 farg0)
       break;
 
     case 4:
-
     case 5:
-
     case 6:
-
     case 7:
     {
-      s32 temp_r5 = (s32) farg0;
+      s32 v = (s32) farg0;
       switch (arg3)
       {
-        case 0:
-          temp_r3_2 = (TransformB527C *) (((u8 *) obj) + (temp_r0 * 4));
-          temp_r3_2->colors[0] &= 0xFFFFFF;
-          temp_r3_2->colors[0] |= temp_r5 << 24;
-          return;
-
-        case 1:
-          temp_r3_3 = (TransformB527C *) (((u8 *) obj) + (temp_r0 * 4));
-          temp_r3_3->colors[0] &= 0xFFFFFF00;
-          temp_r3_3->colors[0] |= temp_r5 & 0xFF;
-          return;
-
-        case 2:
-          temp_r3_4 = (TransformB527C *) (((u8 *) obj) + (temp_r0 * 4));
-          temp_r3_4->colors[0] = (s32) ((temp_r3_4->colors[0] & 0xFFFF00FF & ~0xFF00) | ((temp_r5 << 8) & 0xFF00));
-          return;
-
-        case 3:
-          temp_r3_5 = (TransformB527C *) (((u8 *) obj) + (temp_r0 * 4));
-          temp_r3_5->colors[0] = (s32) ((temp_r3_5->colors[0] & 0xFF00FFFF & ~0xFF0000) | ((temp_r5 << 0x10) & 0xFF0000));
-          return;
-
+        case 0: obj->colors[temp_r0] = (obj->colors[temp_r0] & 0xFFFFFF) | (v << 24); return;
+        case 1: obj->colors[temp_r0] = (obj->colors[temp_r0] & 0xFFFFFF00) | (v & 0xFF); return;
+        case 2: obj->colors[temp_r0] = (obj->colors[temp_r0] & 0xFFFF00FF) | ((v << 8) & 0xFF00); return;
+        case 3: obj->colors[temp_r0] = (obj->colors[temp_r0] & 0xFF00FFFF) | ((v << 16) & 0xFF0000); return;
       }
-
       break;
     }
-
     case 8:
     {
       s32 v = (s32) farg0;
-      u32 c0;
-      u32 c1;
-      u32 c2;
-      u32 c3;
       switch (arg3)
       {
         case 0:
-          c1 = (c2 = v << 24);
-          temp_r0 = obj->colors[0];
-          c2 |= obj->colors[2] & 0xFFFFFF;
-          c0 = (temp_r0 & 0xFFFFFF) | (v << 24);
-          c1 |= obj->colors[1] & 0xFFFFFF;
-          new_var3 = obj->colors[3];
-          c3 = v << 24;
-          obj->colors[3] = (c3 |= new_var3 & 0xFFFFFF);
-          obj->colors[0] = c0;
-          obj->colors[1] = c1;
-          obj->colors[2] = c2;
+          obj->colors[0] = (obj->colors[0] & 0xFFFFFF) | (v << 24);
+          obj->colors[1] = (obj->colors[1] & 0xFFFFFF) | (v << 24);
+          obj->colors[2] = (obj->colors[2] & 0xFFFFFF) | (v << 24);
+          obj->colors[3] = (obj->colors[3] & 0xFFFFFF) | (v << 24);
           return;
-
         case 1:
-          c2 = (v & 0xFF); c2 |= (obj->colors[2] & 0xFFFFFF00);
-          c0 = (obj->colors[0] & 0xFFFFFF00) | (v & 0xFF);
-          c1 = (v & 0xFF); c1 |= (obj->colors[1] & 0xFFFFFF00);
-          c3 = (v & 0xFF); c3 |= (obj->colors[3] & 0xFFFFFF00);
-          obj->colors[0]=c0; obj->colors[1]=c1; obj->colors[2]=c2; obj->colors[3]=c3;
+          obj->colors[0] = (obj->colors[0] & 0xFFFFFF00) | (v & 0xFF);
+          obj->colors[1] = (obj->colors[1] & 0xFFFFFF00) | (v & 0xFF);
+          obj->colors[2] = (obj->colors[2] & 0xFFFFFF00) | (v & 0xFF);
+          obj->colors[3] = (obj->colors[3] & 0xFFFFFF00) | (v & 0xFF);
           return;
-
         case 2:
-          c1 = obj->colors[1];
-          c2 = obj->colors[2];
-          c3 = obj->colors[3];
-          c1 = (c1 & 0xFFFF00FF) | ((v << 8) & 0xFF00);
-          c0 = obj->colors[0];
-          new_var = v << 8;
-          c2 = (c2 & 0xFFFF00FF) | (new_var & 0xFF00);
-          c3 = (c3 & 0xFFFF00FF) | (new_var & 0xFF00);
-          c0 = (c0 & 0xFFFF00FF) | ((v << 8) & 0xFF00);
-          obj->colors[0] = c0;
-          obj->colors[1] = c1;
-          obj->colors[2] = c2;
-          obj->colors[3] = c3;
+          obj->colors[0] = (obj->colors[0] & 0xFFFF00FF) | ((v << 8) & 0xFF00);
+          obj->colors[1] = (obj->colors[1] & 0xFFFF00FF) | ((v << 8) & 0xFF00);
+          obj->colors[2] = (obj->colors[2] & 0xFFFF00FF) | ((v << 8) & 0xFF00);
+          obj->colors[3] = (obj->colors[3] & 0xFFFF00FF) | ((v << 8) & 0xFF00);
           return;
-
         case 3:
-          c1 = (obj->colors[1] & 0xFF00FFFF) | ((v << 16) & 0xFF0000);
-          c2 = (obj->colors[2] & 0xFF00FFFF) | ((v << 16) & 0xFF0000);
-          c3 = (obj->colors[3] & 0xFF00FFFF) | ((v << 16) & 0xFF0000);
-          c0 = (obj->colors[0] & 0xFF00FFFF) | ((v << 16) & 0xFF0000);
-          obj->colors[0] = c0;
-          obj->colors[1] = c1;
-          obj->colors[2] = c2;
-          obj->colors[3] = c3;
+          obj->colors[0] = (obj->colors[0] & 0xFF00FFFF) | ((v << 16) & 0xFF0000);
+          obj->colors[1] = (obj->colors[1] & 0xFF00FFFF) | ((v << 16) & 0xFF0000);
+          obj->colors[2] = (obj->colors[2] & 0xFF00FFFF) | ((v << 16) & 0xFF0000);
+          obj->colors[3] = (obj->colors[3] & 0xFF00FFFF) | ((v << 16) & 0xFF0000);
           return;
-
       }
-
       break;
     }
-
   }
 
   fn_8000ED4C(lbl_803B9430 + 0x52);
@@ -2805,7 +2694,6 @@ void fn_800B5660(void *arg0);
 #pragma cplusplus reset
 void fn_800B5660(void *arg0) {
     void fn_800B5078(void *);
-    extern const f32 lbl_80571DD0;
     f32 max;
     f32 prior;
     f32 speed;
@@ -2822,7 +2710,7 @@ void fn_800B5660(void *arg0) {
         cur = speed * coef + prior;
         M2C_FIELD(arg0, f32 *, 0x3C) = cur;
         max = M2C_FIELD(arg0, f32 *, 0x44);
-        if (max >= lbl_80571DD0 && cur >= max) {
+        if (max >= 0.0f && cur >= max) {
             if (M2C_FIELD(arg0, s32 *, 0x4C) != 0) {
                 while (M2C_FIELD(arg0, f32 *, 0x3C) >= M2C_FIELD(arg0, f32 *, 0x44)) {
                     M2C_FIELD(arg0, f32 *, 0x3C) = M2C_FIELD(arg0, f32 *, 0x3C) - (M2C_FIELD(arg0, f32 *, 0x44) - M2C_FIELD(arg0, f32 *, 0x40));
