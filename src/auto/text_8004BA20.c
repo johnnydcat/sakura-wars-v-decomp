@@ -103,10 +103,10 @@ extern u8 lbl_803E7510[];
 extern void *lbl_8056FD70;
 #pragma push
 #pragma pool_data on
-u8 lbl_8043BB28[0x18];
-static u8 selectionOptions8006CD08[0x40];
-static u8 selectionMode8006CD08[0x18];
-static u8 selectionBlend8006CD08[0x60];
+extern u8 lbl_8043BB28[0x18];
+
+
+
 #pragma pop
 extern char lbl_803B8218[];
 extern s32 lbl_805709A0;
@@ -135,16 +135,11 @@ static inline void SetQuad8002B424(QuadVertex8001D424 *v, f32 x0, f32 y0, f32 x1
     v[3].x=x1;v[3].y=y1;v[3].z=0.0f;v[3].u=1.0f;v[3].v=1.0f;v[3].color=color;
 }
 extern const f32 lbl_80571030, lbl_80571034, lbl_80571044;
-const f64 lbl_80571038 = 4503601774854144.0;
+extern const f64 lbl_80571038;
 extern const f32 lbl_805710D8, lbl_805710DC, lbl_805710E0, lbl_805710F0;
 extern const f64 lbl_805710E8;
 extern s32 lbl_8056FDA0;
-QuadVertex8001D424 lbl_803E50D8[4] = {
-    { -0.5f, 0.5f, 0.0f, 0.0f, 0.0f, 0xFFFFFFFF },
-    { -0.5f, -0.5f, 0.0f, 0.0f, 1.0f, 0xFFFFFFFF },
-    { 0.5f, 0.5f, 0.0f, 1.0f, 0.0f, 0xFFFFFFFF },
-    { 0.5f, -0.5f, 0.0f, 1.0f, 1.0f, 0xFFFFFFFF },
-};
+extern QuadVertex8001D424 lbl_803E50D8[4];
 extern const f32 lbl_80570FA8;
 static inline void FillQuad8001D424(QuadVertex8001D424 *v, void *node, f32 scale);
 static inline void FillQuadLit8001D424(QuadVertex8001D424 *v, void *node) {
@@ -820,10 +815,10 @@ static inline f32 ReadParticleFloat398CC(void *obj, s32 offset) {
     return *(f32 *)&bits;
 }
 
-f32 fn_80023768(s32 arg0, f32 farg0, f32 farg1, f32 farg2);
+f32 fn_80023768(f32 value, s32 mode, f32 min, f32 max);
 static inline f32 ParticleGain8004B8E0(void *obj) {
     u32 raw = M2C_FIELD(M2C_FIELD(obj, void **, 0x2C), u32 *, 0xC);
-    return fn_80023768(ABDA_SWAP32(raw), M2C_FIELD(obj, f32 *, 0x34),
+    return fn_80023768(M2C_FIELD(obj, f32 *, 0x34), ABDA_SWAP32(raw),
                                                 ReadParticleFloat398CC(obj, 0x10), ReadParticleFloat398CC(obj, 0x14));
 }
 
@@ -3349,7 +3344,7 @@ void fn_8002359C(void *arg0);
 
 void fn_80023640(s32 arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1);
 
-f32 fn_80023768(s32 arg0, f32 farg0, f32 farg1, f32 farg2);
+f32 fn_80023768(f32 value, s32 mode, f32 min, f32 max);
 
 void fn_80023824(void *arg0, f32 farg0, f32 farg1, f32 farg2);
 
@@ -5711,6 +5706,7 @@ extern "C" void fn_8004BCA8(void *arg0) {
  f32 va;
  f32 value;
  u32 raw;
+ void *data;
  u32 flags;
  u32 off;
  u32 count;
@@ -5719,14 +5715,15 @@ extern "C" void fn_8004BCA8(void *arg0) {
  void *obj;
  flags=M2C_FIELD(arg0,u32 *,0);
  if((flags&0x40000000)||!(flags&0x10000000)) return;
- va=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0x14);
- raw=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0xC);
+ data=M2C_FIELD(arg0,void **,0x2C);
+ va=M2C_FIELD(data,f32 *,0x14);
+ raw=M2C_FIELD(data,u32 *,0xC);
  ua=SwapU32p_8004747C(&va);
  va=*(f32 *)&ua;
- vb=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0x10);
+ vb=M2C_FIELD(data,f32 *,0x10);
  ub=SwapU32p_8004747C(&vb);
  vb=*(f32 *)&ub;
- value=fn_80023768(((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF),M2C_FIELD(arg0,f32 *,0x34),vb,va);
+ value=fn_80023768(M2C_FIELD(arg0,f32 *,0x34),((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF),vb,va);
  i = 0;
  off = 0;
  val = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 **, 0), u32 *, 0);
