@@ -103,10 +103,10 @@ extern u8 lbl_803E7510[];
 extern void *lbl_8056FD70;
 #pragma push
 #pragma pool_data on
-u8 lbl_8043BB28[0x18];
-static u8 selectionOptions8006CD08[0x40];
-static u8 selectionMode8006CD08[0x18];
-static u8 selectionBlend8006CD08[0x60];
+extern u8 lbl_8043BB28[0x18];
+
+
+
 #pragma pop
 extern char lbl_803B8218[];
 extern s32 lbl_805709A0;
@@ -135,16 +135,11 @@ static inline void SetQuad8002B424(QuadVertex8001D424 *v, f32 x0, f32 y0, f32 x1
     v[3].x=x1;v[3].y=y1;v[3].z=0.0f;v[3].u=1.0f;v[3].v=1.0f;v[3].color=color;
 }
 extern const f32 lbl_80571030, lbl_80571034, lbl_80571044;
-const f64 lbl_80571038 = 4503601774854144.0;
+extern const f64 lbl_80571038;
 extern const f32 lbl_805710D8, lbl_805710DC, lbl_805710E0, lbl_805710F0;
 extern const f64 lbl_805710E8;
 extern s32 lbl_8056FDA0;
-QuadVertex8001D424 lbl_803E50D8[4] = {
-    { -0.5f, 0.5f, 0.0f, 0.0f, 0.0f, 0xFFFFFFFF },
-    { -0.5f, -0.5f, 0.0f, 0.0f, 1.0f, 0xFFFFFFFF },
-    { 0.5f, 0.5f, 0.0f, 1.0f, 0.0f, 0xFFFFFFFF },
-    { 0.5f, -0.5f, 0.0f, 1.0f, 1.0f, 0xFFFFFFFF },
-};
+extern QuadVertex8001D424 lbl_803E50D8[4];
 extern const f32 lbl_80570FA8;
 static inline void FillQuad8001D424(QuadVertex8001D424 *v, void *node, f32 scale);
 static inline void FillQuadLit8001D424(QuadVertex8001D424 *v, void *node) {
@@ -5274,51 +5269,25 @@ M2C_FIELD(arg0,u32*,0)|=0x10000000;
 #pragma global_optimizer on
 #pragma global_optimizer reset
 #pragma global_optimizer on
-#pragma push
-#pragma global_optimizer off
+typedef struct V4_80047690 { f32 x, y, z, w; } V4_80047690;
+void fn_803A12B0(void *, void *, f32);
+void fn_803A11D0(void *, void *, void *);
+static inline V4_80047690 Scale_80047690(void *a, f32 s) { V4_80047690 r; fn_803A12B0(&r, a, s); return r; }
+static inline V4_80047690 Add_80047690(void *a, V4_80047690 b) { V4_80047690 r; fn_803A11D0(&r, a, &b); return r; }
+static inline f32 SwapF_80047690(f32 *p) { f32 v = *p; u32 u = __lwbrx(&v, 0); return *(f32 *)&u; }
+static inline void SetI3_80047690(s32 *p, s32 x, s32 y, s32 z) { p[0] = x; p[1] = y; p[2] = z; }
 #pragma cplusplus off
-void fn_80047690(s32 *arg0);
+void fn_80047690(u8 *self);
 #pragma cplusplus reset
-void fn_80047690(s32 *arg0) {
-    s32 fn_80381544(f32);
-    M2C_UNK fn_803A11D0(void *, void *, void *, s32, s32, s32);
-    void fn_803A12B0(void *, void *, f32);
+void fn_80047690(u8 *self) {
     f32 fn_80022DB8(void *, u32);
-    extern f32 lbl_805713CC;
-    s32 *self;
-    Vec4_8003EB0C sp40, sp30, sp20, sp10;
-    u32 spC;
-    f32 sp8;
-    void *obj;
-    u32 raw;
-    s32 z;
-    s32 y;
-    f32 t;
-    f32 scale;
-    f32 base;
-    self = arg0;
-    obj = M2C_FIELD(arg0, void **, 0x2C);
-    raw = M2C_FIELD(obj, u32 *, 0x20);
-    t = fn_80022DB8(arg0, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
-    sp8 = M2C_FIELD(M2C_FIELD(self, void **, 0x2C), f32 *, 0x1C);
-    spC = __lwbrx(&sp8, 0);
-    scale = M2C_FIELD(self, f32 *, 0x40);
-    base = *(f32 *)&spC;
-    fn_8039DFA8(fn_80381544(lbl_805713CC * (scale * t + base)));
-    ((void (*)(void *, void *)) fn_803A12B0)(&sp20, (char *)self + 0x54);
-    sp30 = sp20;
-    fn_803A11D0(&sp10, (char *)self + 0x44, &sp30, M2C_FIELD(&sp30,s32 *,8), M2C_FIELD(&sp30,s32 *,4), M2C_FIELD(&sp30,s32 *,0));
-    sp40 = sp10;
-    t = sp40.z;
-    z = fn_80381544(lbl_805713CC * t);
-    t = sp40.y;
-    y = fn_80381544(lbl_805713CC * t);
-    t = sp40.x;
-    M2C_FIELD(self,s32 *,0x30) = fn_80381544(lbl_805713CC * t);
-    M2C_FIELD(self,s32 *,0x38) = z;
-    M2C_FIELD(self,s32 *,0x34) = y;
+    u32 raw = M2C_FIELD(M2C_FIELD(self, void **, 0x2C), u32 *, 0x20);
+    f32 t = fn_80022DB8(self, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
+    f32 base = SwapF_80047690(&M2C_FIELD(M2C_FIELD(self, void **, 0x2C), f32 *, 0x1C));
+    f32 s = fn_8039DFA8(Angle_80047690(M2C_FIELD(self, f32 *, 0x40) * t + base));
+    V4_80047690 v = Add_80047690(self + 0x44, Scale_80047690(self + 0x54, s));
+    SetI3_80047690((s32 *)(self + 0x30), Angle_80047690(v.x), Angle_80047690(v.y), Angle_80047690(v.z));
 }
-#pragma pop
 #pragma cplusplus off
 void fn_800477BC(void *arg0);
 #pragma cplusplus reset

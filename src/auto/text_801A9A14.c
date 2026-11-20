@@ -2426,19 +2426,11 @@ extern "C" void fn_801974BC(void *arg0);
 
 #pragma cplusplus reset
 
-static void fn_80197728(void *arg0);
 
 #pragma global_optimizer on
 void fn_80197718(void *arg0, s32 arg1);
 #pragma global_optimizer reset
 
-#pragma dont_inline on
-static void fn_80197728(void *arg0) {
-    M2C_UNK fn_801B3A84(s32, M2C_UNK);
-    M2C_FIELD(arg0, s32 *, 0x60) = 1;
-    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x2A94);
-}
-#pragma dont_inline off
 
 s32 fn_8019773C(void *arg0);
 
@@ -2941,7 +2933,7 @@ s32 fn_801C2B50(void*);
 #pragma dont_inline off
 #pragma dont_inline off
 extern "C" s32 fn_8019C804(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7);
-#pragma exceptions on
+#pragma exceptions off
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
@@ -5044,6 +5036,7 @@ void fn_801AAC28(void *arg0)
   void *p;
   void **ref;
   void *actor;
+  void *cur;
   void *iw;
   void *jw;
   u32 i;
@@ -5132,8 +5125,8 @@ void fn_801AAC28(void *arg0)
         if (child)
         {
           ref = M2C_FIELD(world, void ***, 0xcdc);
-          entry = (ref) ? (*ref) : (0);
-          if (((void *) fn_8019F284(world, M2C_FIELD(child, s32 *, 0xd8))) == entry)
+          if (ref) cur = *ref; else cur = 0;
+          if (((void *) fn_8019F284(world, M2C_FIELD(child, s32 *, 0xd8))) == cur)
           {
             goto done;
           }
