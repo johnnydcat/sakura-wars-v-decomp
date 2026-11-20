@@ -191,7 +191,7 @@ extern "C" void fn_800B4068(void *, void *);
 M2C_UNK fn_803ABC68();
 extern s32 lbl_8056FF68;
 extern void *lbl_8056FF88;
-extern f32 lbl_805736C4;
+extern const f32 lbl_805736C4;
 extern const s32 lbl_803C22B0[16][7];
 extern const char lbl_803C2470[];
 
@@ -253,10 +253,10 @@ void *fn_80166244(s32);
 void fn_80147AE4(void *,s32,s32,s32);
 M2C_UNK fn_8001AEA4(void *,s32);
 extern void *lbl_8056FFBC;
-extern f32 lbl_805736C0, lbl_805736F8;
+extern const f32 lbl_805736C0, lbl_805736F8;
 extern const f32 lbl_805736FC;
 f32 fn_80381560(s32);
-extern f32 lbl_8057360C;
+extern const f32 lbl_8057360C;
 static inline void *Actor_FindById(void *manager, u32 id) {
     u32 i, count = M2C_FIELD(manager,u32*,0x1C0);
     void *found = NULL;
@@ -432,7 +432,7 @@ v->x=x; v->y=y; v->z=z;
 }
 
 static inline void Vec4Copy_SetPoint(Vec4Copy *v, f32 x, f32 y, f32 z) {
-extern f32 lbl_805736D4;
+extern const f32 lbl_805736D4;
 v->x=x; v->y=y; v->z=z; v->w=lbl_805736D4;
 }
 
@@ -2116,7 +2116,7 @@ extern "C" void fn_80192CE0(void *arg0);
 #pragma cplusplus on
 extern "C" void fn_801BE51C(void *);
 static inline f32 UnitHpRatio_80192DD4(void *p) {
-    extern f32 lbl_80573420, lbl_8057342C;
+    extern const f32 lbl_80573420, lbl_8057342C;
     f32 r;
     f32 d;
     s32 t;
@@ -5561,7 +5561,7 @@ void fn_801B5FE4(void *arg0);
 #pragma cplusplus reset
 void fn_801B5FE4(void *arg0) {
 extern void *lbl_8056FFC8;
-extern f32 lbl_805736C0,lbl_805736CC,lbl_805736D0,lbl_805736D4;
+extern const f32 lbl_805736C0, lbl_805736CC, lbl_805736D0, lbl_805736D4;
 f32 fn_8039DF18(f32);
 f32 limit, rate, threshold, zero, dt, start, value, end, current, progress;
 u8 *p;
@@ -5619,7 +5619,7 @@ void fn_801B618C(void *arg0);
 void fn_801B618C(void *arg0);
 #pragma cplusplus reset
 void fn_801B618C(void *arg0) {
-extern f32 lbl_805736C0,lbl_805736D4,lbl_805736E0,lbl_805736E4,lbl_805736E8,lbl_805736EC;
+extern const f32 lbl_805736C0, lbl_805736D4, lbl_805736E0, lbl_805736E4, lbl_805736E8, lbl_805736EC;
 extern u32 lbl_805736D8,lbl_805736DC;
 extern u32 lbl_80406AF0[],lbl_80406B08[];
 extern s32 lbl_805709A0;
@@ -5639,7 +5639,6 @@ f32 left,top,z,y0,y1,dt,zz;
 f32 width;
 f32 right[1];
 f32 bottom[1];
-f32 step[1];
 u32 ca,cb,tag;
 if((M2C_FIELD(arg0,u32*,4)&0x40000000)||!fn_801B6EE0(arg0)||!M2C_FIELD(arg0,s32*,0xB0)||M2C_FIELD(arg0,f32*,0x94)>lbl_805736C0)return;
 fn_801B7178(arg0);fn_8000FC28();fn_8000FB90(2);ctx=fn_8000FBB0(2);
@@ -5650,10 +5649,9 @@ left=lbl_805736E0+M2C_FIELD(arg0,f32*,0x84);
 top=lbl_805736E4+M2C_FIELD(arg0,f32*,0x88);
 right[0]=lbl_805736EC+left;bottom[0]=lbl_805736E0+top;
 colors[0]=lbl_805736D8;colors[1]=lbl_805736DC;
-step[0]=lbl_805736E8;
 color=colors;i=0;
 do {
-z=M2C_FIELD(arg0,f32*,0xA0);y0=step[0]*(f32)i+top;y1=step[0]*(f32)i+bottom[0];
+z=M2C_FIELD(arg0,f32*,0xA0);y0=lbl_805736E8*(f32)i+top;y1=lbl_805736E8*(f32)i+bottom[0];
 M2C_FIELD(&v,f32*,0)=left;M2C_FIELD(&v,f32*,4)=y0;M2C_FIELD(&v,f32*,8)=z;v.words[3]=*color;
 M2C_FIELD(&v,f32*,16)=left;M2C_FIELD(&v,f32*,20)=y1;M2C_FIELD(&v,f32*,24)=z;v.words[7]=*color;
 M2C_FIELD(&v,f32*,32)=right[0];M2C_FIELD(&v,f32*,36)=y0;M2C_FIELD(&v,f32*,40)=z;v.words[11]=*color;
@@ -5719,7 +5717,7 @@ if(M2C_FIELD(arg0,f32*,0x9C)>lbl_805736E8){
 M2C_FIELD(arg0,f32*,0x9C)=lbl_805736E8;
 dt=(M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5C),u32*,0x18)&0x0ED00000)==0x0ED00000?lbl_805736C0:M2C_FIELD(lbl_8056FFC8,f32*,0x50);
 M2C_FIELD(arg0,f32*,0x98)-=dt;
-if(M2C_FIELD(arg0,f32*,0x98)<0.0f){M2C_FIELD(arg0,s16*,0x60)=0;M2C_FIELD(arg0,s16*,0x78)=0;}
+if(M2C_FIELD(arg0,f32*,0x98)<lbl_805736C0){M2C_FIELD(arg0,s16*,0x60)=0;M2C_FIELD(arg0,s16*,0x78)=0;}
 }
 fn_8000FC40();
 }
@@ -5733,8 +5731,8 @@ s32 fn_801B69D8(void *arg0);
 s32 fn_801B69D8(void *arg0) {
     s32 fn_801B6EE0();
     f32 fn_8039DF18(f32);
-    extern f32 lbl_805736C0;
-    extern f32 lbl_805736CC;
+    extern const f32 lbl_805736C0;
+    extern const f32 lbl_805736CC;
     u8 *p;
     s32 i;
     f32 limit;
@@ -5813,8 +5811,8 @@ void fn_801B6ADC(void *arg0, s32 arg1, f32 farg0);
 void fn_801B6ADC(void *arg0, s32 arg1, f32 farg0);
 #pragma cplusplus reset
 void fn_801B6ADC(void *arg0, s32 arg1, f32 farg0) {
-    extern f32 lbl_805736C0;
-    extern f32 lbl_805736E4;
+    extern const f32 lbl_805736C0;
+    extern const f32 lbl_805736E4;
     u8 *p;
     f32 zero;
 
@@ -5865,8 +5863,8 @@ void fn_801B6CA4(void *arg0, s32 arg1, s32 arg2);
 void fn_801B6CA4(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 void fn_801B6CA4(void *arg0, s32 arg1, s32 arg2) {
-    extern f32 lbl_805736C0;
-    extern f32 lbl_805736F8;
+    extern const f32 lbl_805736C0;
+    extern const f32 lbl_805736F8;
     
     f32 fn_80381560(s32);
     f32 divisor;
@@ -5918,7 +5916,7 @@ void fn_801B6D88(void *arg0,u32 arg1,s32 arg2,s32 arg3) {
     void fn_8036FED8(s32,s32);
     s32 fn_80362968(s32);
     extern s32 lbl_805709A0;
-    extern f32 lbl_805736D4,lbl_80573700,lbl_80573704,lbl_80573708,lbl_8057370C;
+    extern const f32 lbl_805736D4, lbl_80573700, lbl_80573704, lbl_80573708, lbl_8057370C;
     f32 vec[4];
     f32 mat[12];
     s32 p;
@@ -6007,7 +6005,7 @@ f32 fn_80377728(void *,void *);
 Ret801C8D28 fn_801C8D28(void *);
 void *fn_8035EB38(void *);
 M2C_UNK fn_8036EEEC(s32,void *,void *,void *);
-extern f32 lbl_80573710,lbl_80573704,lbl_805736D4,lbl_805736E4,lbl_80573714,lbl_80573718,lbl_8057371C,lbl_80573720,lbl_80573724,lbl_80573728;
+extern const f32 lbl_80573710, lbl_80573704, lbl_805736D4, lbl_805736E4, lbl_80573714, lbl_80573718, lbl_8057371C, lbl_80573720, lbl_80573724, lbl_80573728;
 Vec4Copy pos;
 void *camera;
 void *context;
@@ -8189,7 +8187,7 @@ void fn_801D1A60(void *arg0);
 
 #pragma pop
 extern u8 lbl_80406B44[];
-extern f32 lbl_805736C4, lbl_805736C8;
+extern const f32 lbl_805736C4, lbl_805736C8;
 #pragma cplusplus off
 s32 fn_801CC1D4(s32 arg0);
 #pragma cplusplus reset

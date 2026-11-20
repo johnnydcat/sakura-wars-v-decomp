@@ -1642,7 +1642,8 @@ s32 fn_801E6AF0(u8 *a0, const f32 *a1, f32 *a2, f32 *a3) {
     s32 fn_801E7ABC(void *);
     void fn_8039EBFC(void *, const void *, s32);
     extern f32 lbl_805741F8, lbl_805741FC, lbl_80574204, lbl_80574210;
-    extern f32 lbl_80574290, lbl_805742A4, lbl_805742D8, lbl_80574354;
+    extern f32 lbl_805742A4, lbl_805742D8, lbl_80574354;
+    extern const f32 lbl_80574290;
     extern const f32 lbl_80574234, lbl_80574238, lbl_8057423C, lbl_80574240;
     extern const f32 lbl_80574244, lbl_80574248, lbl_8057424C, lbl_80574250;
     extern const f32 lbl_80574254, lbl_80574258, lbl_8057425C, lbl_80574260;
@@ -2212,7 +2213,7 @@ s32 fn_801E7B98(void *arg0, s32 arg1, s32 arg2) {
  M2C_UNK fn_803A1240(void *,void *,void *);
  M2C_UNK fn_803A11D0(void *,void *,void *);
  M2C_UNK fn_803A12B0(void *,void *,f32);
- extern f32 lbl_80574290, lbl_805742A4, lbl_805742D8, lbl_80574354, lbl_8057436C, lbl_80574370, lbl_80574374;
+ extern const f32 lbl_80574290; extern f32 lbl_805742A4, lbl_805742D8, lbl_80574354, lbl_8057436C, lbl_80574370, lbl_80574374;
  f32 other[4], pos[4], delta[4];
  f32 dist, limit;
  u8 *p;
@@ -2269,7 +2270,7 @@ s32 fn_801E7EE8(struct { u8 pad[0xA0]; void *unkA0[3]; } *arg0, s32 arg1, void *
     s32 fn_801F50F0(void *);
     M2C_UNK fn_801F52EC(s32, M2C_UNK *);
     f32 fn_80377728(void *, s32);
-    extern f32 lbl_80574290;
+    extern const f32 lbl_80574290;
     extern f32 lbl_80574374;
     s32 sp8[3];
     f32 limit;
