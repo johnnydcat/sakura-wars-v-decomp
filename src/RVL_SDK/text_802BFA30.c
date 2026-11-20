@@ -94,29 +94,6 @@ static inline s32 WpadCalibrationSum7580(const u8 *data,s32 start,s32 count) { s
 typedef struct WpadIRCalibrationPoint { s16 x,y; u16 size; u8 index; } WpadIRCalibrationPoint;
 typedef struct WpadCalibrationState { u8 pad0[0x882]; s16 unk882,unk884,unk886,unk888,unk88A,unk88C,unk88E,unk890,unk892,unk894,unk896,unk898; u8 unk89A,unk89B; void (*unk89C)(s32,s32); void (*unk8A0)(s32,s32); u8 pad8A4[0x1D]; u8 unk8C1,unk8C2; u8 pad8C3[0x4E]; u8 unk911; u8 pad912[0x62]; u8 *unk974; u8 pad978[8]; u16 unk980; u8 pad982[14]; u8 unk990,unk991; } WpadCalibrationState;
 extern u8 lbl_8041A300[];
-#pragma push
-#pragma pool_data on
-static char wudEventString0[] = "BTA_HH_ENABLE_EVT\n";
-static char wudEventString20[] = "BTA_HH_DISABLE_EVT\n";
-static char wudEventString40[] = "BTA_HH_OPEN_EVT\n";
-static char wudEventString60[] = "handle: %d, addr: %02x:%02x:%02x:%02x:%02x:%02x\n";
-static char wudEventString112[] = "Nintendo RVL-CNT";
-static char wudEventString136[] = "error code: %d\n";
-static char wudEventString152[] = "BTA_HH_CLOSE_EVT\n";
-static char wudEventString172[] = "device handle : %d   status = %d\n";
-static char wudEventString208[] = "BTA_HH_ADD_DEV_EVT\n";
-static char wudEventString228[] = "result: %d, handle: %d, addr: %02x:%02x:%02x:%02x:%02x:%02x\n";
-static char wudEventString292[] = "BTA_HH_RMV_DEV_EVT\n";
-static char wudEventString312[] = "WARNING: link num count is modified.\n";
-static char wudEventString352[] = "BTA_HH_SET_RPT_EVT\n";
-static char wudEventString372[] = "BTA_HH_GET_RPT_EVT\n";
-static char wudEventString392[] = "BTA_HH_SET_PROTO_EVT\n";
-static char wudEventString416[] = "BTA_HH_GET_PROTO_EVT\n";
-static char wudEventString440[] = "BTA_HH_SET_IDLE_EVT\n";
-static char wudEventString464[] = "BTA_HH_GET_IDLE_EVT\n";
-static char wudEventString488[] = "BTA_HH_GET_DCSP_EVT\n";
-static char wudEventString512[] = "BTA_HH_API_ERR_EVT\n";
-#pragma pop
 extern u8 lbl_80419158[],lbl_804AA480[1872];
 extern char lbl_8056F670[5],lbl_8056F678[5],lbl_8056F680[6];
 extern s32 lbl_805703B8,lbl_805703C0;
@@ -208,11 +185,41 @@ return length;
 }
 typedef struct GkiBufferHeader { struct GkiBufferHeader *next; u8 pool, status, type, reserved; } GkiBufferHeader;
 extern u8 lbl_80417600[];
-extern u8 lbl_80570338,lbl_8057033C,lbl_80570374,lbl_80570376,lbl_80570384;
+extern u8 lbl_80570338[4],lbl_8057033C[4],lbl_80570374,lbl_80570376,lbl_80570384;
 extern u16 lbl_80570336;
 extern s32 lbl_80570368,lbl_80570380;
 extern char *lbl_8056F640;
 extern void (*lbl_80570348)(void),(*lbl_8057034C)(void),(*lbl_80570350)(void),(*lbl_80570354)(void);
+/* this file's .sbss (mwcc emits uninitialised globals in reverse definition order) */
+u8 lbl_80570384;
+s32 lbl_80570380;
+u8 lbl_8057037E;
+u8 lbl_8057037D;
+u8 lbl_8057037C;
+s32 lbl_80570378;
+u8 lbl_80570377;
+u8 lbl_80570376;
+u8 lbl_80570375;
+u8 lbl_80570374;
+u8 lbl_80570370[4];
+s32 lbl_8057036C;
+s32 lbl_80570368;
+s32 lbl_80570364;
+s32 lbl_80570360;
+s32 lbl_8057035C;
+s32 lbl_80570358;
+void (*lbl_80570354)(void);
+void (*lbl_80570350)(void);
+void (*lbl_8057034C)(void);
+void (*lbl_80570348)(void);
+s32 lbl_80570344;
+s32 lbl_80570340;
+u8 lbl_8057033C[4];
+u8 lbl_80570338[4];
+u16 lbl_80570336;
+u8 lbl_80570334;
+u16 lbl_80570332;
+u8 lbl_80570330;
 
 
 typedef struct WudWriteHeader { s32 address; u8 size; } WudWriteHeader;
@@ -1393,6 +1400,7 @@ s32 fn_802BF670(f64 *out, u8 *p, f64 x);
 #pragma opt_common_subs off
 s32 fn_802BF754(s32 *state,s32 flags,s16 *input,s32 count,u8 *output);
 #pragma pop
+u8 lbl_80417498[136] = { 0x3C, 0x3C, 0x20, 0x52, 0x56, 0x4C, 0x5F, 0x53, 0x44, 0x4B, 0x20, 0x2D, 0x20, 0x57, 0x50, 0x41, 0x44, 0x20, 0x09, 0x72, 0x65, 0x6C, 0x65, 0x61, 0x73, 0x65, 0x20, 0x62, 0x75, 0x69, 0x6C, 0x64, 0x3A, 0x20, 0x4A, 0x75, 0x6E, 0x20, 0x32, 0x32, 0x20, 0x32, 0x30, 0x30, 0x39, 0x20, 0x31, 0x38, 0x3A, 0x33, 0x33, 0x3A, 0x32, 0x31, 0x20, 0x28, 0x30, 0x78, 0x34, 0x33, 0x30, 0x32, 0x5F, 0x31, 0x34, 0x35, 0x29, 0x20, 0x3E, 0x3E, 0x00, 0x00, 0x57, 0x42, 0x43, 0x52, 0x65, 0x61, 0x64, 0x44, 0x75, 0x6D, 0x6D, 0x79, 0x0A, 0x00, 0x00, 0x00, 0x57, 0x42, 0x43, 0x53, 0x65, 0x74, 0x5A, 0x45, 0x52, 0x4F, 0x50, 0x6F, 0x69, 0x6E, 0x74, 0x44, 0x75, 0x6D, 0x6D, 0x79, 0x0A, 0x00, 0x00, 0x00, 0x57, 0x42, 0x43, 0x47, 0x65, 0x74, 0x54, 0x47, 0x43, 0x57, 0x65, 0x69, 0x67, 0x68, 0x74, 0x44, 0x75, 0x6D, 0x6D, 0x79, 0x0A, 0x00, 0x00, 0x00 };
 #pragma cplusplus off
 s32 fn_802BFA30(void);
 #pragma cplusplus reset
@@ -1439,6 +1447,7 @@ s32 fn_802BFA80(void) {
     return lbl_80570364;
 }
 
+char lbl_80417520[40] = { 0x57, 0x61, 0x69, 0x74, 0x20, 0x66, 0x6F, 0x72, 0x20, 0x25, 0x64, 0x20, 0x6D, 0x73, 0x20, 0x75, 0x6E, 0x74, 0x69, 0x6C, 0x20, 0x73, 0x74, 0x61, 0x72, 0x74, 0x20, 0x72, 0x65, 0x63, 0x6F, 0x6E, 0x6E, 0x65, 0x63, 0x74, 0x21, 0x0A, 0x00, 0x00 };
 #pragma cplusplus off
 s32 fn_802BFA90(s32 arg0,s32 arg1);
 #pragma cplusplus reset
@@ -1452,7 +1461,7 @@ s32 fn_802BFA90(s32 arg0,s32 arg1) {
  extern s32 lbl_8057076C,lbl_80570340,lbl_80570344,lbl_8056F644;
  extern u8 lbl_80570375;
  extern u8 lbl_804A6CA0[48];
- extern char lbl_80417520[39];
+ extern char lbl_80417520[];
  s32 status,i,level;
  u32 mode;
  status=WUDGetStatus();
@@ -1506,6 +1515,9 @@ static inline void WudFillBody(u8 *body, u8 type, void *data, u16 len, u32 maske
     }
 }
 
+s32 fn_802BFA90(s32 arg0,s32 arg1);
+u32 lbl_80417548[4] = { (u32)fn_802BFA90, 127, 0, 0 };
+char lbl_80417558[28] = { 0x68, 0x61, 0x6E, 0x64, 0x6C, 0x65, 0x20, 0x3D, 0x20, 0x25, 0x64, 0x2C, 0x20, 0x72, 0x65, 0x70, 0x69, 0x64, 0x20, 0x3D, 0x20, 0x25, 0x30, 0x32, 0x78, 0x0A, 0x00, 0x00 };
 #pragma cplusplus off
 void fn_802BFC60(s32 arg0, void *arg1);
 #pragma cplusplus reset
@@ -1788,7 +1800,7 @@ if(lbl_80570336==60000){DCInvalidateRange((s32)0x800031A2,1);fn_802CC980((s32)(s
 if(SCCheckStatus()==0){fn_802D2D20();if(lbl_80570376){u32 setting=SCGetBtDpdSensibility();u8 v,volume;if(setting<1)setting=1;if(setting>5)setting=5;lbl_8057037D=setting;lbl_8057037C=SCGetWpadSensorBarPosition()==1;lbl_80570378=SCGetWpadMotorMode()==1;v=SCGetWpadSpeakerVolume();volume=v;if(v==0)volume=0;if(v>=127)volume=127;lbl_80570377=volume;lbl_80570376=0;}}
 {
 s32 dispatchStatus; struct { u8 *p; } dev; struct { s32 value; } sent; u8 *p; s32 dispatchStatus2; u8 *q; void **slot;u8 *tick;u8 *idle;s32 chan;
-chan=0;slot=lbl_804A6CD0;tick=&lbl_80570338;idle=&lbl_8057033C;
+chan=0;slot=lbl_804A6CD0;tick=lbl_80570338;idle=lbl_8057033C;
 do{
 p=*slot;
 if(M2C_FIELD(p,s32*,0x8D8)){
@@ -1871,7 +1883,7 @@ M2C_UNK memcpy(void *, void *, s32);
 u64 __OSGetSystemTime(void);
 void fn_802CC7B0(s32);
 extern void *lbl_804A6CD0[];
-extern u8 lbl_80570338, lbl_8057033C;
+extern u8 lbl_80570338[4], lbl_8057033C[4];
 u8 *p = lbl_804A6CD0[chan];
 M2C_UNK level;
 M2C_FIELD(p,s32*,0x850)=0;
@@ -1955,11 +1967,16 @@ M2C_FIELD(p,u8*,0x5ed)=0;
 memset(M2C_FIELD(p,void**,0x5f0),0,M2C_FIELD(p,s32*,0x5f4)*0x30);
 OSRestoreInterrupts(level);
 fn_802CC7B0(chan);
-(&lbl_80570338)[chan]=0;
-(&lbl_8057033C)[chan]=0;
+lbl_80570338[chan]=0;
+lbl_8057033C[chan]=0;
 }
 
 #pragma opt_propagation off
+/* strings of WPAD debug functions the game's linker stripped ("Reconnect Start!!", the WiFi channel messages) */
+#pragma force_active on
+u8 lbl_804175A8[88] = { 0x52, 0x65, 0x63, 0x6F, 0x6E, 0x6E, 0x65, 0x63, 0x74, 0x20, 0x53, 0x74, 0x61, 0x72, 0x74, 0x21, 0x21, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x43, 0x68, 0x65, 0x63, 0x6B, 0x20, 0x74, 0x68, 0x65, 0x20, 0x75, 0x70, 0x64, 0x61, 0x74, 0x65, 0x20, 0x6F, 0x66, 0x20, 0x57, 0x69, 0x46, 0x69, 0x20, 0x75, 0x73, 0x69, 0x6E, 0x67, 0x20, 0x63, 0x68, 0x61, 0x6E, 0x6E, 0x65, 0x6C, 0x0A, 0x00, 0x57, 0x69, 0x46, 0x69, 0x20, 0x75, 0x73, 0x65, 0x73, 0x20, 0x63, 0x68, 0x61, 0x6E, 0x6E, 0x65, 0x6C, 0x20, 0x3D, 0x20, 0x25, 0x64, 0x0A, 0x00 };
+#pragma force_active reset
+u8 lbl_80417600[12] = { 0x57, 0x50, 0x41, 0x44, 0x49, 0x6E, 0x69, 0x74, 0x28, 0x29, 0x0A, 0x00 };
 #pragma cplusplus off
 void fn_802C1730(void);
 #pragma cplusplus reset
@@ -1970,7 +1987,7 @@ s64 OSGetTime(void);void OSSetPeriodicAlarm(void*,s64,s64,void(*)(void));
 void fn_802C14B0(s32);void fn_802CC980(s32,...);
 s32 fn_8034AC50(void);u8 fn_8034ACE0(void);
 u8 SCGetBtDpdSensibility(void);u8 SCGetWpadSensorBarPosition(void);u8 SCGetWpadMotorMode(void);u8 SCGetWpadSpeakerVolume(void);
-extern u8 lbl_804A6CA0[48],lbl_80570370,lbl_8057037E,lbl_8057037D,lbl_8057037C,lbl_80570377,lbl_80570334,lbl_80570375;
+extern u8 lbl_804A6CA0[48],lbl_80570370[4],lbl_8057037E,lbl_8057037D,lbl_8057037C,lbl_80570377,lbl_80570334,lbl_80570375;
 extern u16 lbl_80570332;extern s32 lbl_80570378;
 void **slot;s32 level;u8 *a,*b,*c;s32 i;u8 *p;u32 value;u8 volume,v;
 volatile s8 *q;
@@ -1993,7 +2010,7 @@ q[13]=-1;
 q[14]=-1;
 q[15]=-1;
 fn_802CC980((s32)lbl_80417600,p);
-p=lbl_804A7D00;slot=lbl_804A6CD0;i=0;a=&lbl_80570370;b=&lbl_80570338;c=&lbl_8057033C;
+p=lbl_804A7D00;slot=lbl_804A6CD0;i=0;a=lbl_80570370;b=lbl_80570338;c=lbl_8057033C;
 do {*slot=p;*a=0;M2C_FIELD(p,s32*,0x8A4)=0;fn_802C14B0(i);OSInitThreadQueue(p+0x8E4);i++;*b=0;*c=0;p+=0x9C0;slot++;a++;b++;c++;}while(i<4);
 lbl_8057037E=5;lbl_80570380=fn_8034AC50();lbl_80570384=fn_8034ACE0();
 value=SCGetBtDpdSensibility();if(value<1)value=1;if(value>5)value=5;lbl_8057037D=value;
@@ -2012,7 +2029,7 @@ void fn_802C1990(void) {
     void OSRegisterShutdownFunction(void *);
     void fn_802C1730(void);
     s32 fn_802CFC80();
-    extern M2C_UNK lbl_80417548[4];
+    extern u32 lbl_80417548[4];
     extern s32 lbl_8056F644;
     extern u8 lbl_80570330;
     extern s32 lbl_80570340;
@@ -2137,97 +2154,95 @@ q=lbl_804A6CD0[arg0];level=OSDisableInterrupts();status=M2C_FIELD(q,s32*,0x8BC);
 if(status!=-1){q2=lbl_804A6CD0[arg0];level=OSDisableInterrupts();id=M2C_FIELD(q2,u8*,0x8C3);OSRestoreInterrupts(level);src=(void*)fn_802D2AD0(id);if(src)memcpy(address,src,6);else memset(address,0,6);btm_remove_acl(address);}
 }}
 
-#pragma global_optimizer off
-#pragma opt_lifetimes off
+typedef struct WQueue802C { s8 head; s8 tail; WudCommand7200 *cmd; u32 cmdlen; } WQueue802C;
+static inline s8 WCmdNum(WQueue802C *queue) {
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(s32);
+    s32 enable;
+    s8 num;
+    enable = OSDisableInterrupts();
+    num = (s8)(queue->tail - queue->head);
+    if (num < 0) {
+        num += queue->cmdlen;
+    }
+    OSRestoreInterrupts(enable);
+    return num;
+}
+static inline s32 WPush(u8 *p, WudCommand7200 cmd) {
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(s32);
+    M2C_UNK memcpy(void*,void*,s32);M2C_UNK memset(void*,s32,s32);
+    WQueue802C *queue = (WQueue802C *)(p + 0x160);
+    s32 enable;
+    enable = OSDisableInterrupts();
+    if (WCmdNum(queue) == queue->cmdlen - 1) {
+        OSRestoreInterrupts(enable);
+        return 0;
+    }
+    memset(queue->cmd + queue->tail, 0, sizeof(WudCommand7200));
+    memcpy(queue->cmd + queue->tail, &cmd, sizeof(WudCommand7200));
+    queue->tail = (s8)((queue->tail == queue->cmdlen - 1) ? 0 : queue->tail + 1);
+    OSRestoreInterrupts(enable);
+    return 1;
+}
+static inline s32 WSendDPD(u8 *p, void (*cb)(s32,s32)) {
+    WudCommand7200 cmd; s32 result;
+    cmd.command = 0x1A; cmd.length = 1; cmd.data[0] = 0; cmd.callback = cb;
+    result = WPush(p, cmd); return result;
+}
+static inline s32 WSendPort(u8 *p, u8 pattern, void (*cb)(s32,s32)) {
+    WudCommand7200 cmd; s32 result;
+    cmd.command = 0x11; cmd.length = 1; cmd.data[0] = (u8)(pattern << 4); cmd.callback = cb;
+    result = WPush(p, cmd); return result;
+}
+static inline s32 WSendRead(u8 *p, void *buf, u16 len, u32 addr, void (*cb)(s32,s32)) {
+    M2C_UNK memcpy(void*,void*,s32);
+    WudCommand7200 cmd; s32 result;
+    cmd.command = 0x17; cmd.length = 6; cmd.callback = cb;
+    memcpy(cmd.data, &addr, 4); memcpy(cmd.data + 4, &len, 2);
+    cmd.buffer = (s32)buf; cmd.size = len; cmd.address = addr;
+    result = WPush(p, cmd); return result;
+}
+static inline s32 WSendStat(u8 *p, void *info, void (*cb)(s32,s32)) {
+    WudCommand7200 cmd; s32 result;
+    cmd.command = 0x15; cmd.length = 1; cmd.data[0] = 0; cmd.callback = cb; cmd.unk28 = (u32)info;
+    result = WPush(p, cmd); return result;
+}
+static inline void WReadCalib(u8 *p, u16 size, u32 address) {
+    WSendRead(p, p + 0x934, size, address, fn_802C1AF0);
+    WSendStat(p, 0, 0);
+}
 #pragma cplusplus off
 void fn_802C1CB0(s32 arg0,s32 arg1);
 #pragma cplusplus reset
 void fn_802C1CB0(s32 arg0,s32 arg1) {
 s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
-M2C_UNK memcpy(void*,void*,s32); M2C_UNK memset(void*,s32,s32);
 s32 fn_802C6C10(void*,u32,u8,s32);
 void fn_802CC980(s32,...);
-extern char lbl_8041760C[],lbl_80417644[],lbl_8056F658[4];
-WudCommand7200 copy0,cmd0,copy1,cmd1,copy2,cmd2,copy3,cmd3,copy4,cmd4,copy5,cmd5;
-u32 address2,address3,address4;
-u16 size2,size3,size4;
-u16 size;
-s32 level,inner;
+extern char lbl_8056F658[4];
 u8 *p=lbl_804A6CD0[arg0];
-s32 address;
+u16 size;
+u32 address;
 u8 mask;
-s8 count0,count1,count2,count3;
-s32 pos,end,diff,equal;
+s32 level;
 if(arg1==-1)return;
 level=OSDisableInterrupts();
 M2C_FIELD(p,s32*,0x8E0)=arg1==0;
 M2C_FIELD(p,s32*,0x8BC)=0;
 OSRestoreInterrupts(level);
-size=0x2A;if(arg1==0)size=0x14;
-address=-(arg1==0)&0x176C;
-fn_802CC980((s32)lbl_8041760C,M2C_FIELD(p,s32*,0x8E0)?lbl_8056F658:lbl_80417644);
-mask=(p[0x8C1]==3)?1:(1<<arg0);
+size=(u16)(arg1==0?20:42);
+address=(u32)(arg1==0?0x176C:0);
+fn_802CC980((s32)" ==>this error means that the firmware is for NDEV %s\n",M2C_FIELD(p,s32*,0x8E0)?lbl_8056F658:"2.1 or later");
+mask=(u8)((p[0x8C1]==3)?1:(1<<arg0));
 fn_802C6C10(p+0x160,0,p[0x98E],(s32)fn_802C1BC0);
-cmd0.length=1;cmd0.data[0]=0;cmd0.command=0x1A;cmd0.callback=fn_802C1BC0;
-copy0=cmd0;
-level=OSDisableInterrupts();inner=OSDisableInterrupts();
-count0=p[0x161]-p[0x160];if(count0<0)count0+=M2C_FIELD(p,s32*,0x168);
-OSRestoreInterrupts(inner);
-if((u32)(M2C_FIELD(p,s32*,0x168)-1)==(u32)count0){OSRestoreInterrupts(level);}else {
-memset((u8*)M2C_FIELD(p,void**,0x164)+(s8)p[0x161]*0x30,0,0x30);
-memcpy((u8*)M2C_FIELD(p,void**,0x164)+(s8)p[0x161]*0x30,&copy0,0x30);
-pos=(s8)p[0x161];end=M2C_FIELD(p,s32*,0x168)-1;
-p[0x161]=pos==end?0:pos+1;
-OSRestoreInterrupts(level);}
-cmd1.data[0]=(mask<<4)&0xF0;cmd1.length=1;cmd1.command=0x11;cmd1.callback=fn_802C1BC0;
-copy1=cmd1;
-level=OSDisableInterrupts();inner=OSDisableInterrupts();
-count1=p[0x161]-p[0x160];if(count1<0)count1+=M2C_FIELD(p,s32*,0x168);
-OSRestoreInterrupts(inner);
-if((u32)(M2C_FIELD(p,s32*,0x168)-1)==(u32)count1){OSRestoreInterrupts(level);}else {
-memset((u8*)M2C_FIELD(p,void**,0x164)+(s8)p[0x161]*0x30,0,0x30);
-memcpy((u8*)M2C_FIELD(p,void**,0x164)+(s8)p[0x161]*0x30,&copy1,0x30);
-pos=(s8)p[0x161];end=M2C_FIELD(p,s32*,0x168)-1;
-p[0x161]=pos==end?0:pos+1;
-OSRestoreInterrupts(level);}
-address2=0x2A;size2=0x38;cmd2.command=0x17;cmd2.length=6;cmd2.callback=fn_802C1BC0;
-memcpy(cmd2.data,&address2,4);memcpy(cmd2.data+4,&size2,2);
-cmd2.size=size2;cmd2.buffer=(s32)(p+0x934);cmd2.address=address2;
-copy2=cmd2;
-level=OSDisableInterrupts();inner=OSDisableInterrupts();
-count2=p[0x161]-p[0x160];if(count2<0)count2+=M2C_FIELD(p,s32*,0x168);
-OSRestoreInterrupts(inner);
-if((u32)(M2C_FIELD(p,s32*,0x168)-1)==(u32)count2){OSRestoreInterrupts(level);}else {
-memset((u8*)M2C_FIELD(p,void**,0x164)+(s8)p[0x161]*0x30,0,0x30);
-memcpy((u8*)M2C_FIELD(p,void**,0x164)+(s8)p[0x161]*0x30,&copy2,0x30);
-pos=(s8)p[0x161];end=M2C_FIELD(p,s32*,0x168)-1;
-p[0x161]=pos==end?0:pos+1;
-OSRestoreInterrupts(level);}
-address3=0x62;size3=0x38;cmd3.command=0x17;cmd3.length=6;cmd3.callback=fn_802C1BC0;
-memcpy(cmd3.data,&address3,4);memcpy(cmd3.data+4,&size3,2);
-cmd3.size=size3;cmd3.buffer=(s32)(p+0x934);cmd3.address=address3;
-copy3=cmd3;
-level=OSDisableInterrupts();inner=OSDisableInterrupts();
-count3=p[0x161]-p[0x160];if(count3<0)count3+=M2C_FIELD(p,s32*,0x168);
-OSRestoreInterrupts(inner);
-if((u32)(M2C_FIELD(p,s32*,0x168)-1)==(u32)count3){OSRestoreInterrupts(level);}else {
-memset((u8*)M2C_FIELD(p,void**,0x164)+(s8)p[0x161]*0x30,0,0x30);
-memcpy((u8*)M2C_FIELD(p,void**,0x164)+(s8)p[0x161]*0x30,&copy3,0x30);
-pos=(s8)p[0x161];end=M2C_FIELD(p,s32*,0x168)-1;
-p[0x161]=pos==end?0:pos+1;
-OSRestoreInterrupts(level);}
-address4=address;size4=size;cmd4.command=0x17;cmd4.length=6;cmd4.callback=fn_802C1AF0;
-memcpy(cmd4.data,&address4,4);memcpy(cmd4.data+4,&size4,2);
-cmd4.size=size4;cmd4.buffer=(s32)(p+0x934);cmd4.address=address4;
-copy4=cmd4;
-WudPushPtr802C(p,&copy4);
-cmd5.command=0x15;cmd5.length=1;cmd5.data[0]=0;cmd5.callback=0;cmd5.unk28=0;
-copy5=cmd5;
-WudPushPtr802C(p,&copy5);
+WSendDPD(p,fn_802C1BC0);
+WSendPort(p,mask,fn_802C1BC0);
+WSendRead(p,p+0x934,0x38,0x2A,fn_802C1BC0);
+WSendRead(p,p+0x934,0x38,0x62,fn_802C1BC0);
+WReadCalib(p,size,address);
 }
-#pragma opt_lifetimes reset
-#pragma global_optimizer reset
 
+u8 lbl_80417654[156] = { 0x4E, 0x69, 0x6E, 0x74, 0x65, 0x6E, 0x64, 0x6F, 0x20, 0x52, 0x56, 0x4C, 0x2D, 0x57, 0x42, 0x43, 0x00, 0x00, 0x00, 0x00, 0x63, 0x6F, 0x6E, 0x6E, 0x65, 0x63, 0x74, 0x69, 0x6F, 0x6E, 0x20, 0x69, 0x73, 0x20, 0x25, 0x73, 0x0A, 0x00, 0x00, 0x00, 0x4E, 0x69, 0x6E, 0x74, 0x65, 0x6E, 0x64, 0x6F, 0x20, 0x52, 0x56, 0x4C, 0x2D, 0x43, 0x4E, 0x54, 0x00, 0x00, 0x00, 0x00, 0x63, 0x6C, 0x65, 0x61, 0x6E, 0x20, 0x75, 0x70, 0x20, 0x63, 0x6F, 0x6D, 0x6D, 0x61, 0x6E, 0x64, 0x20, 0x71, 0x75, 0x65, 0x75, 0x65, 0x0A, 0x00, 0x57, 0x41, 0x52, 0x4E, 0x49, 0x4E, 0x47, 0x3A, 0x20, 0x64, 0x69, 0x73, 0x63, 0x6F, 0x6E, 0x6E, 0x65, 0x63, 0x74, 0x69, 0x6F, 0x6E, 0x20, 0x66, 0x6F, 0x72, 0x20, 0x64, 0x65, 0x76, 0x69, 0x63, 0x65, 0x20, 0x68, 0x61, 0x6E, 0x64, 0x6C, 0x65, 0x20, 0x6E, 0x6F, 0x74, 0x20, 0x61, 0x73, 0x73, 0x69, 0x67, 0x6E, 0x65, 0x64, 0x20, 0x74, 0x6F, 0x20, 0x63, 0x68, 0x61, 0x6E, 0x6E, 0x65, 0x6C, 0x2E, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
 #pragma cplusplus off
 s32 fn_802C25B0(void *arg0);
 #pragma cplusplus reset
@@ -2237,7 +2252,7 @@ s32 fn_802C25B0(void *arg0) {
  s32 fn_802D2CC0(s32,s32);
  void fn_802D2C40(s32,s32);
  void btm_remove_acl(void*);
- extern u8 lbl_80417654[],lbl_80570370;
+ extern u8 lbl_80417654[],lbl_80570370[4];
  u8 *p;
  s32 temp;
  s32 i;
@@ -2250,13 +2265,13 @@ s32 fn_802C25B0(void *arg0) {
    return -1;
   }
  } else {
-  for(i=0,p=&lbl_80570370;i<4;i++,p++) {
+  for(i=0,p=lbl_80570370;i<4;i++,p++) {
    if(fn_802D2CC0(i,temp)!=0 && *p==0) { var=i; break; }
    if(*p==0 && var<0) var=i;
   }
  }
  if(fn_802D2CC0(var,temp)==0) fn_802D2C40(var,temp);
- *(&lbl_80570370+var)=1;
+ *(lbl_80570370+var)=1;
  return var;
 }
 
@@ -2265,7 +2280,7 @@ s32 fn_802C25B0(void *arg0) {
 void fn_802C26D0(void *arg0,s32 arg1);
 #pragma cplusplus reset
 void fn_802C26D0(void *arg0,s32 arg1) {
-extern u8 lbl_80417498[],lbl_804A7CE0[],lbl_80570370;
+extern u8 lbl_80417498[],lbl_804A7CE0[],lbl_80570370[4];
 extern char lbl_8056F664[7],lbl_8056F65C[7];
 void fn_802CC980(s32,...);s32 fn_802C25B0(void*);void fn_802C14B0(s32);s32 memcmp(void*,void*,s32);s32 fn_802CC9D0(void);
 void fn_802C1CB0(s32,s32);M2C_UNK fn_802BCB70(void);void fn_802C3830(s32,void*,u32);
@@ -2320,11 +2335,12 @@ if(available)goto queue_body;
 }
 fn_802CC980((s32)(base+0x1f8));
 if(M2C_FIELD(p,void**,0x8ac))fn_802C3830(chan,M2C_FIELD(p,void**,0x8ac),M2C_FIELD(p,u32*,0x8b4));
-fn_802C14B0(chan);*(&lbl_80570370+chan)=0;
+fn_802C14B0(chan);*(lbl_80570370+chan)=0;
 callback=M2C_FIELD(p,void(**)(s32,s32),0x8a4);if(callback)callback(chan,-1);
 }else fn_802CC980((s32)(base+0x210));
 }
 }
+char lbl_804176F0[24] = { 0x48, 0x49, 0x44, 0x20, 0x50, 0x61, 0x72, 0x73, 0x65, 0x72, 0x20, 0x72, 0x65, 0x70, 0x6F, 0x72, 0x74, 0x73, 0x3A, 0x20, 0x25, 0x64, 0x0A, 0x00 };
 #pragma cplusplus off
 void fn_802C2B90(s32 arg0, s32 arg1);
 #pragma cplusplus reset
@@ -2448,6 +2464,8 @@ s32 fn_802C2DB0(s32 chan, s32 *type) {
     return ret;
 }
 
+char lbl_80417708[52] = { 0x57, 0x41, 0x52, 0x4E, 0x49, 0x4E, 0x47, 0x3A, 0x20, 0x4F, 0x76, 0x65, 0x72, 0x77, 0x72, 0x69, 0x74, 0x74, 0x65, 0x6E, 0x20, 0x74, 0x68, 0x65, 0x20, 0x63, 0x61, 0x6C, 0x6C, 0x62, 0x61, 0x63, 0x6B, 0x20, 0x6E, 0x65, 0x65, 0x64, 0x65, 0x64, 0x20, 0x62, 0x79, 0x20, 0x4B, 0x50, 0x41, 0x44, 0x2E, 0x0A, 0x00, 0x00 };
+char lbl_8041773C[84] = { 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x50, 0x6C, 0x65, 0x61, 0x73, 0x65, 0x20, 0x63, 0x61, 0x6C, 0x6C, 0x20, 0x4B, 0x50, 0x41, 0x44, 0x53, 0x65, 0x74, 0x53, 0x61, 0x6D, 0x70, 0x6C, 0x69, 0x6E, 0x67, 0x43, 0x61, 0x6C, 0x6C, 0x62, 0x61, 0x63, 0x6B, 0x20, 0x69, 0x6E, 0x73, 0x74, 0x65, 0x61, 0x64, 0x20, 0x6F, 0x66, 0x20, 0x57, 0x50, 0x41, 0x44, 0x53, 0x65, 0x74, 0x53, 0x61, 0x6D, 0x70, 0x6C, 0x69, 0x6E, 0x67, 0x43, 0x61, 0x6C, 0x6C, 0x62, 0x61, 0x63, 0x6B, 0x2E, 0x0A, 0x00, 0x00, 0x00 };
 #pragma cplusplus off
 s32 fn_802C2E40(s32 chan, s32 val);
 #pragma cplusplus reset
@@ -2474,6 +2492,7 @@ s32 fn_802C2E40(s32 chan, s32 val) {
     return old;
 }
 
+char lbl_80417790[80] = { 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x50, 0x6C, 0x65, 0x61, 0x73, 0x65, 0x20, 0x63, 0x61, 0x6C, 0x6C, 0x20, 0x4B, 0x50, 0x41, 0x44, 0x53, 0x65, 0x74, 0x43, 0x6F, 0x6E, 0x6E, 0x65, 0x63, 0x74, 0x43, 0x61, 0x6C, 0x6C, 0x62, 0x61, 0x63, 0x6B, 0x20, 0x69, 0x6E, 0x73, 0x74, 0x65, 0x61, 0x64, 0x20, 0x6F, 0x66, 0x20, 0x57, 0x50, 0x41, 0x44, 0x53, 0x65, 0x74, 0x43, 0x6F, 0x6E, 0x6E, 0x65, 0x63, 0x74, 0x43, 0x61, 0x6C, 0x6C, 0x62, 0x61, 0x63, 0x6B, 0x2E, 0x0A, 0x00 };
 #pragma cplusplus off
 s32 fn_802C2ED0(s32 chan, s32 val);
 #pragma cplusplus reset
@@ -3349,6 +3368,30 @@ pos=M2C_FIELD(arg0,s8*,1);end=M2C_FIELD(arg0,s32*,8)-1;
 M2C_FIELD(arg0,s8*,1)=pos==end?0:pos+1;
 OSRestoreInterrupts(level);return 1;
 }
+#pragma push
+#pragma dont_inline off
+#pragma global_optimizer off
+#pragma cplusplus off
+s32 fn_802C7040(void *arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(s32, s32));
+#pragma cplusplus reset
+s32 fn_802C7040(void *arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(s32, s32))
+{
+  M2C_UNK memcpy(void *, void *, s32);
+  WudCommand7200 cmd;
+  WudWriteHeader header;
+  header.address = arg3;
+  header.size = arg2 & 31;
+  cmd.command = 0x16;
+  cmd.length = 0x15;
+  cmd.callback = arg4;
+  memcpy(cmd.data, &header.address, 4);
+  memcpy(cmd.data + 4, &header.size, 1);
+  memcpy(5 + cmd.data, (void *) arg1, arg2);
+  return WudPush6E80(arg0, cmd);
+}
+#pragma global_optimizer reset
+#pragma dont_inline off
+#pragma pop
 #pragma cplusplus off
 s32 fn_802C7200(void *arg0,s32 arg1,s32 arg2,s32 arg3,void (*cb)(s32,s32));
 #pragma cplusplus reset
@@ -4326,26 +4369,4 @@ void btu_start_timer(void *arg0,s16 arg1,s32 arg2);
 void btu_stop_timer(void *arg0);
 
 extern u16 lbl_80570332;
-#pragma dont_inline off
-#pragma global_optimizer off
-#pragma cplusplus off
-s32 fn_802C7040(void *arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(s32, s32));
-#pragma cplusplus reset
-s32 fn_802C7040(void *arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(s32, s32))
-{
-  M2C_UNK memcpy(void *, void *, s32);
-  WudCommand7200 cmd;
-  WudWriteHeader header;
-  header.address = arg3;
-  header.size = arg2 & 31;
-  cmd.command = 0x16;
-  cmd.length = 0x15;
-  cmd.callback = arg4;
-  memcpy(cmd.data, &header.address, 4);
-  memcpy(cmd.data + 4, &header.size, 1);
-  memcpy(5 + cmd.data, (void *) arg1, arg2);
-  return WudPush6E80(arg0, cmd);
-}
-#pragma global_optimizer reset
-#pragma dont_inline off
 

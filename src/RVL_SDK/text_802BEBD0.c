@@ -1340,34 +1340,29 @@ void fn_802BEBD0(void) {
     lbl_80570314 = 1;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer on
 #pragma cplusplus off
 s32 fn_802BECB0(void);
 #pragma cplusplus reset
 s32 fn_802BECB0(void) {
-#pragma dont_inline on
-    extern u32 lbl_804A6778[];
     extern s32 lbl_80570314;
     u8 buf[28];
-    u32 *base=lbl_804A6778;
-    volatile u16 *v = (volatile u16 *)(base + 0x100);
-    volatile u8 *e = (volatile u8 *)(base + 0x106);
     u8 *p = buf;
     s32 n;
     u32 crc;
     u32 entry;
-    u16 x0=v[0];
-    u16 x1=v[3];
-    u16 x2=v[6];
-    u16 x3=v[9];
-    u16 x4=v[1];
-    u16 x5=v[4];
-    u16 x6=v[7];
-    u16 x7=v[10];
-    u16 x8=v[2];
-    u16 x9=v[5];
-    u16 x10=v[8];
-    u16 x11=v[11];
+    u16 x0=((volatile u16 *)lbl_804A6B78)[0];
+    u16 x1=((volatile u16 *)lbl_804A6B78)[3];
+    u16 x2=((volatile u16 *)lbl_804A6B78)[6];
+    u16 x3=((volatile u16 *)lbl_804A6B78)[9];
+    u16 x4=((volatile u16 *)lbl_804A6B78)[1];
+    u16 x5=((volatile u16 *)lbl_804A6B78)[4];
+    u16 x6=((volatile u16 *)lbl_804A6B78)[7];
+    u16 x7=((volatile u16 *)lbl_804A6B78)[10];
+    u16 x8=((volatile u16 *)lbl_804A6B78)[2];
+    u16 x9=((volatile u16 *)lbl_804A6B78)[5];
+    u16 x10=((volatile u16 *)lbl_804A6B78)[8];
+    u16 x11=((volatile u16 *)lbl_804A6B78)[11];
     buf[0] = (x0 >> 8) & 0xFF; buf[1] = x0 & 0xFF;
     buf[2] = (x1 >> 8) & 0xFF; buf[3] = x1 & 0xFF;
     buf[4] = (x2 >> 8) & 0xFF; buf[5] = x2 & 0xFF;
@@ -1380,17 +1375,17 @@ s32 fn_802BECB0(void) {
     buf[18] = (x9 >> 8) & 0xFF; buf[19] = x9 & 0xFF;
     buf[20] = (x10 >> 8) & 0xFF; buf[21] = x10 & 0xFF;
     buf[22] = (x11 >> 8) & 0xFF; buf[23] = x11 & 0xFF;
-    buf[24] = e[0];
-    buf[25] = e[1];
-    buf[26] = e[2];
-    buf[27] = e[3];
+    buf[24] = ((volatile u8 *)lbl_804A6B90)[0];
+    buf[25] = ((volatile u8 *)lbl_804A6B90)[1];
+    buf[26] = ((volatile u8 *)lbl_804A6B90)[2];
+    buf[27] = ((volatile u8 *)lbl_804A6B90)[3];
+    n=28;
     if (lbl_80570314 == 0) {
         fn_802BEBD0();
     }
     crc = -1;
- n=28;
     while (--n >= 0) {
-        entry=base[(u8)crc ^ *p++];
+        entry=lbl_804A6778[(u8)crc ^ *p++];
         crc >>= 8;
         crc ^= entry;
     }
