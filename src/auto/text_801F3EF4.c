@@ -2105,6 +2105,7 @@ void fn_801F7020(void *arg0, void *arg1) {
     M2C_UNK fn_80369EA0(s32, s32, s32);
     extern const AnimEntry7708 lbl_803C7708[];
     extern const f32 lbl_8057448C, lbl_8057456C, lbl_80574570, lbl_80574574;
+    f32 new_var3;
     AnimEntry7708 d;
     f32 params[8];
     f32 pos[4];
@@ -2118,15 +2119,16 @@ void fn_801F7020(void *arg0, void *arg1) {
  f32 az,ay,ax,aw,bz,by,bx,bw;
 
     i = fn_801E7A80(M2C_FIELD(arg0, s32 *, 0x34)) * 6 + fn_801E7ABC(M2C_FIELD(arg0, s32 *, 0x34));
-    *(AnimVec4_7708 *)d.a=*(const AnimVec4_7708 *)lbl_803C7708[i].a;
     *(u32 *)&d.scale=*(const u32 *)&lbl_803C7708[i].scale;
     *(AnimVec4_7708 *)d.b=*(const AnimVec4_7708 *)lbl_803C7708[i].b;
     *(AnimVec3_7708 *)d.pos=*(const AnimVec3_7708 *)lbl_803C7708[i].pos;
+    *(AnimVec4_7708 *)d.a=*(const AnimVec4_7708 *)lbl_803C7708[i].a;
     r31 = 1;
     bx=d.b[0]; by=d.b[1]; bz=d.b[2]; bw=d.b[3];
     ax=d.a[0]; ay=d.a[1]; az=d.a[2]; aw=d.a[3];
     params[7] = aw;
-    f31 = d.scale;
+    new_var3 = d.scale;
+    f31 = new_var3;
     params[4] = ax;
     params[5] = ay;
     params[6] = az;

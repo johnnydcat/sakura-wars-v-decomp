@@ -4714,6 +4714,8 @@ extern "C" void fn_80120950(void *arg0) {
 #pragma push
 #pragma opt_propagation off
 extern "C" void fn_80120BCC(void *arg0, s32 arg1) {
+    int new_var2;
+    u32 new_var4;
     extern const f32 lbl_80572994;
     extern const f32 lbl_80572998;
     extern const f32 lbl_805729BC;
@@ -4759,7 +4761,8 @@ extern "C" void fn_80120BCC(void *arg0, s32 arg1) {
     if (alt) {
         animId = 0x44;
     }
-    count = M2C_FIELD(lbl_8056FFBC, u32 *, 0xBB0);
+    new_var4 = M2C_FIELD(lbl_8056FFBC, u32 *, 0xBB0);
+    count = new_var4;
     list = (void **) (lbl_8056FFBC + 0xBB4);
     switch (arg1) {
     case 0x2C:
@@ -4935,7 +4938,8 @@ extern "C" void fn_80120BCC(void *arg0, s32 arg1) {
         M2C_FIELD(owner, u32 *, 0xB0) |= 0x40;
         n = M2C_FIELD(arg0, s32 *, 0x60) + 1;
         pick = fn_8039E1C8(n);
-        for (loop = 0, base = 0; (u32) loop < n; loop++, base += 3) {
+        base = 0;
+        for (loop = 0; (u32) loop < n; loop++, base += 3) {
             chara = list[loop % count];
             desc.res = GetActorEffectId17888(OWN, resId, 5);
             if (loop == pick) {
@@ -4950,6 +4954,7 @@ extern "C" void fn_80120BCC(void *arg0, s32 arg1) {
             desc.zero = 0;
             M2C_FIELD((u8 *) arg0 + loop * 4, s32 *, 0xC4) = fn_80381544(f);
             for (j = 0; j < 3; j++) {
+                new_var2 = 0xC350;
                 k = j + base;
                 desc.anim = GetActorAnimationA9B8(OWN, animId, k);
                 p = fn_8001787C(0x124);
@@ -4960,7 +4965,7 @@ extern "C" void fn_80120BCC(void *arg0, s32 arg1) {
                 slot = (void **) ((u8 *) arg0 + k * 4);
                 M2C_FIELD(slot, void **, 0x88) = p;
                 fn_8011A72C(M2C_FIELD(slot, void **, 0x88), &desc, 1);
-                M2C_FIELD(M2C_FIELD(slot, void **, 0x88), s32 *, 0xF8) = 0xC350;
+                M2C_FIELD(M2C_FIELD(slot, void **, 0x88), s32 *, 0xF8) = new_var2;
                 p=M2C_FIELD(slot,void**,0x88);
                 M2C_FIELD(p, s32 *, 0x100) = 0xF;
                 M2C_FIELD(p, s32 *, 0x108) = 0;

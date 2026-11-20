@@ -470,6 +470,7 @@ extern "C" void fn_80157C7C(void *arg0)
   angle = (lbl_803C0250[3][0] << 16) / 360;
   node = M2C_FIELD((M2C_FIELD(arg0, void **, 0x60)), void **, 64);
   M2C_FIELD(node, s32 *, 0xD4) = angle;
+  if (arg0 && arg0 && arg0) {}
   flags = M2C_FIELD(node, u32 *, 0xF0); M2C_FIELD(node, u32 *, 0xF0) = flags | 0x80000000;
   angle = (lbl_803C0250[4][0] << 16) / 360;
   node = M2C_FIELD((M2C_FIELD(arg0, void **, 0x60)), void **, 68);

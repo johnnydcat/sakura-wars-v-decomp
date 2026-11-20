@@ -963,6 +963,7 @@ static inline s32 WrapAngleDD7E4(s32 a) {
     return a;
 }
 void fn_801DD7E4(void *arg0, void *o, u32 arg2, f32 x, f32 y) {
+    unsigned int new_var;
     extern const f32 lbl_80573DC8;
     u16 fn_8039E0C4(f32, f32);
     void fn_8037EDD0(void *, void *, s32);
@@ -1068,8 +1069,9 @@ void fn_801DD7E4(void *arg0, void *o, u32 arg2, f32 x, f32 y) {
             }
             cur.value = M2C_FIELD(o, s32 *, 0x20);
             if (cur.value >= hi - 0x2000 && cur.value <= hi) {
+                new_var = M2C_FIELD(o, u32 *, 0x54) | 0x40000000;
                 M2C_FIELD(o, s32 *, 0x28) = 0;
-                M2C_FIELD(o, u32 *, 0x54) = (M2C_FIELD(o, u32 *, 0x54) | 0x40000000) & ~0x10000000;
+                M2C_FIELD(o, u32 *, 0x54) = new_var & ~0x10000000;
             }
             f = M2C_FIELD(o, u32 *, 0x54);
             if (f & 0x01000000) {
@@ -1082,8 +1084,8 @@ void fn_801DD7E4(void *arg0, void *o, u32 arg2, f32 x, f32 y) {
                 }
                 cur.value = M2C_FIELD(o, s32 *, 0x20);
                 if (cur.value >= hi - 0x2000 && cur.value <= hi) {
-                    M2C_FIELD(o, s32 *, 0x28) = 0;
                     M2C_FIELD(o, u32 *, 0x54) = (M2C_FIELD(o, u32 *, 0x54) | 0x40000000) & ~0x10000000;
+                    M2C_FIELD(o, s32 *, 0x28) = 0;
                 }
             }
         }

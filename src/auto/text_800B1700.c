@@ -2344,8 +2344,8 @@ if(lbl_8056FE6C!=1)break;
 if(fn_800B379C(arg0,lbl_8056FE64))goto error;
 {s32 result=lbl_8056FE64;
 if(result==-6)goto state20;
-if(result<-6){switch(result){case -12:goto state40;default:goto out;}}
-else{switch(result){case 0:goto state20;default:goto out;}}}
+if(!(result<-6)){switch(result){case 0:goto state20;default:goto out;}}
+else{switch(result){case -12:goto state40;default:goto out;}}}
 case 20:
 state20:
 M2C_FIELD(arg0,s32*,0x3C)=20;
@@ -2408,8 +2408,8 @@ if(lbl_8056FE6C!=1)break;
 if(fn_800B379C(arg0,lbl_8056FE64))goto error;
 {s32 result=lbl_8056FE64;
 if(result==-6)goto flag6;
-if(result<-6){switch(result){case -12:goto state60;default:goto state200;}}
-else{switch(result){case 0:goto flag0;default:goto state200;}}}
+if(!(result<-6)){switch(result){case 0:goto flag0;default:goto state200;}}
+else{switch(result){case -12:goto state60;default:goto state200;}}}
 flag0:
 M2C_FIELD(arg0,s32*,0x1EC)=1;
 M2C_FIELD(arg0,s32*,0x1E8)=1;
