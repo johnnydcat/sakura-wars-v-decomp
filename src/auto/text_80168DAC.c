@@ -4673,6 +4673,7 @@ static inline void ReadEntryIndices16D1F8(void *arg0, s32 *e, ScriptWord16D1F8 *
 #pragma cplusplus off
 s32 fn_8016D1F8(void *obj, void *arg1);
 #pragma cplusplus reset
+typedef struct Sub30_16D1F8 { u8 b[0x30]; } Sub30_16D1F8;
 s32 fn_8016D1F8(void *obj, void *arg1) {
     M2C_UNK fn_803AD26C(void *);
     u64 fn_803AD5E0(ScriptPair16D1F8 *, s32);
@@ -4710,7 +4711,6 @@ s32 fn_8016D1F8(void *obj, void *arg1) {
     struct { u8 *value; } entry;
     u32 m;
     u8 *d;
-    struct { u32 value; } sub;
     u32 j;
     u8 *q;
     s32 kk;
@@ -4831,11 +4831,11 @@ s32 fn_8016D1F8(void *obj, void *arg1) {
                     M2C_FIELD(arg0, s32 *, 0x14) = t28.i.hi;
                     M2C_FIELD(arg0, s32 *, 0x18) = t28.i.lo;
                     M2C_FIELD(entry.value, u8 **, 0x50) = (u8 *)fn_8000D7B8(M2C_FIELD(entry.value, s32 *, 0x4C) * 0x30);
-                    for (m = 0, sub.value=0; m < M2C_FIELD(entry.value, u32 *, 0x4C); sub.value+=0x30, m++) {
+                    for (m = 0; m < M2C_FIELD(entry.value, u32 *, 0x4C); m++) {
                         t20.v = fn_803AD5E0((ScriptPair16D1F8 *)((u8 *)arg0 + 0x14), 0);
                         M2C_FIELD(arg0, s32 *, 0x14) = t20.i.hi;
                         M2C_FIELD(arg0, s32 *, 0x18) = t20.i.lo;
-                        d = M2C_FIELD(entry.value, u8 **, 0x50) + sub.value;
+                        d = (u8 *)&M2C_FIELD(entry.value, Sub30_16D1F8 **, 0x50)[m];
                         fn_801CDA38(arg0, d);
                         fn_801CDAA4(arg0, d + 0x10);
                         fn_801CDA38(arg0, d + 0x20);
