@@ -2795,8 +2795,8 @@ void fn_8020FCAC(void *arg0) {
         if (!(VariantInt((Variant *)((u8 *)arg0 + 0x28)) && fn_80092B6C(0, 0x41000))) {
             if (!(M2C_FIELD(p, u32 *, 4) & 0x400)) break;
         }
-        M2C_FIELD(arg0, s32 *, 0x2C0) = 10;
     case 10:
+        M2C_FIELD(arg0, s32 *, 0x2C0) = 10;
         fn_8020226C();
         fz = lbl_80574948;
         fn_800943B0(r, 0x01051002, (s32 *)&fz);

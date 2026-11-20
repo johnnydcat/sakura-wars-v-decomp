@@ -2437,7 +2437,6 @@ return 0;
 
 #pragma push
 #pragma cplusplus off
-s32 fn_802158B4x(f32);
 #pragma dont_inline off
 #pragma cplusplus off
 void fn_80012738(void *arg0);
@@ -2501,12 +2500,12 @@ void fn_80012738(void *arg0) {
         fn_803B1594((s32)((u8 *)M2C_FIELD(arg0, void **, 0x6C) + 0x50), r, v, v, 0, 0x7F);
         r = fn_803738B4();
         v = fn_80012C94((s32)arg0, r);
-        v = (u32)fn_802158B4x(lbl_80570E60 * (f32)v);
+        v = (u32)(lbl_80570E60 * (f32)v);
         w = v > 0x1E0000U ? 0x1E0000U : v;
         fn_803B1594((s32)((u8 *)M2C_FIELD(arg0, void **, 0x6C) + 0x50), r, v, w, 0, 0x7E);
         r = fn_8036C3A0();
         v = fn_80012C94((s32)arg0, r);
-        v = (u32)fn_802158B4x(lbl_80570E60 * (f32)v);
+        v = (u32)(lbl_80570E60 * (f32)v);
         w = v > 0x1E0000U ? 0x1E0000U : v;
         fn_803B1594((s32)((u8 *)M2C_FIELD(arg0, void **, 0x6C) + 0x50), r, v, w, 0, 0x7C);
         r = fn_80010EB0();

@@ -3312,7 +3312,7 @@ loop:
             cmdDb: {p++;if(fn_800BBC18(arg0,&p,&drawBorder))M2C_FIELD(arg0,f32*,0x3c)=drawBorder;goto loop;}
             cmdDt: {p++;if(fn_800BBC18(arg0,&p,&drawType))M2C_FIELD(arg0,u8*,0x48)=(s32)drawType;goto loop;}
             goto loop;
-        case 'P':case 'p':p++;
+        case 'L':case 'l':p++;
             switch((s32)*p){
             case 'm':case 'M':goto cmdPm;
             case 't':case 'T':goto cmdPt;

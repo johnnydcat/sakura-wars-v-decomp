@@ -807,7 +807,7 @@ case 14: { s32 i;
  fn_801EC22C(arg0);break;
 }
 case 15: fn_801EC4A0(arg0);break;
-case 16: break;
+case 16: goto end;
 case 17: ((void(*)(void*))fn_801ECC68)(arg0);fn_801E9400(arg0,0,1);break;
 case 18:
  if(!M2C_FIELD(arg0,s32*,0x55C)||fn_8008E124()) {M2C_FIELD(arg0,s32*,0x55C)=0;fn_801EB7A4(arg0);}
@@ -864,6 +864,7 @@ case 31:
 return;
 failure:
  M2C_FIELD(arg0,s32*,0x500)=-1;M2C_FIELD(arg0,u32*,4)|=0x40000000;
+end:;
 }
 #pragma opt_common_subs reset
 
