@@ -23,13 +23,6 @@ typedef struct CriSub80272890 { u8 pad0[0x14]; s32 check; s32 value; } CriSub802
 #pragma push
 #pragma sdata_threshold 0
 #pragma sbss_threshold 0
-static u32 s_savedInfo[9];
-static u8 s_saved28[8];
-static u8 s_saved30[0x40];
-static s32 s_saved70[1];
-static s32 s_saved74;
-static s32 s_saved78;
-static s32 s_saved7C;
 #pragma pop
 typedef struct Cb80249188 { void (*fn)(s32); s32 arg; } Cb80249188;
 
@@ -156,11 +149,7 @@ typedef union CriDoubleWords { f64 value; u32 words[2]; } CriDoubleWords;
 #pragma push
 #pragma pool_data on
 #pragma force_active on
-u8 lbl_80471E28[0x28];
-static u8 table802580C8B[0x50];
-static u8 table802580C8C[0x28];
-static u8 table802580C8D[0x28];
-static u8 table802580C8E[0x28];
+extern u8 lbl_80471E28[0x28];
 #pragma pop
 
 
@@ -1220,11 +1209,8 @@ typedef struct HookState {
     /* 0x3F8 */ s32 unk3F8;
 } HookState;
 extern HookState lbl_80460E38;
-static s32 lbl_80460E48[0x46];
-static struct HookSlot s_slots[8][6];
-static HookCallback lbl_804611A0[8];
-static s32 s_running[8];
-static s32 s_counts[8];
+
+
 static inline void HookReportInvoke(void *report, void *message) {
     ((void (*)(s32, void *))M2C_FIELD(report, s32 *, 0))(M2C_FIELD(report, s32 *, 4), message);
 }
@@ -1315,7 +1301,7 @@ typedef struct SavedState {
     /* 0x78 */ s32 unk78;
     /* 0x7C */ u32 pad7C;
   } SavedState;
-  SavedState lbl_80489F58;
+  extern SavedState lbl_80489F58;
 
 typedef struct IsoDirEntry {
     /* 0x00 */ s32 unk0;
@@ -3144,7 +3130,7 @@ typedef struct UnkCallback {
     /* 0xC */ s32 unkC;
 } UnkCallback;
 
-UnkCallback lbl_8045AB88;
+extern UnkCallback lbl_8045AB88;
 
 #pragma push
 #pragma peephole off
@@ -4998,17 +4984,9 @@ void fn_8025D9C8(void);
 extern const u32 lbl_803D1550[8];
 extern const u32 lbl_803D1570[8];
 extern const u32 lbl_803D1590[8];
-static const u32 lbl_803D15B0[8] = {
-    0x020A0209, 0x03050403, 0x05020701, 0x06010F00,
-    0x0E000D00, 0x0C00011A, 0x01190118, 0x01170116,
-};
-static const u32 lbl_803D15D0[8] = {
-    0x0B000208, 0x03040A00, 0x04020207, 0x01150114,
-    0x09000113, 0x01120501, 0x03030800, 0x02060111,
-};
-static const u32 lbl_803D15F0[4] = {
-    0x01100205, 0x07000302, 0x0401010F, 0x010E0204,
-};
+
+
+
 #pragma pop
 
 #pragma use_lmw_stmw on
@@ -7630,9 +7608,9 @@ typedef struct CriTimer64 {
     volatile u32 lo;
 } CriTimer64;
 
-volatile s32 lbl_8048A028[1];
-s32 lbl_8048A02C;
-u64 lbl_8048A030[1];
+extern volatile s32 lbl_8048A028[1];
+extern s32 lbl_8048A02C;
+extern u64 lbl_8048A030[1];
 
 #pragma opt_strength_reduction reset
 #pragma push
@@ -7842,43 +7820,38 @@ s32 fn_80287828(void);
 #pragma cplusplus reset
 s32 fn_80287828(void);
 
-#pragma push
-#pragma peephole off
-#pragma cplusplus off
-void fn_80287830(void);
+#pragma cplusplus on
+extern "C" {
+s32 lbl_8048A038;
+s32 lbl_8048A03C;
+void *lbl_8048A040;
+s32 lbl_8048A044;
+u8 lbl_8048A048[0x528];
+}
 #pragma cplusplus reset
-#pragma global_optimizer off
-#pragma peephole off
-#pragma global_optimizer reset
-#pragma opt_lifetimes off
 #pragma cplusplus off
 void fn_80287830(void);
 #pragma cplusplus reset
 void fn_80287830(void) {
-    extern u8 lbl_8048A038[];
     extern u8 lbl_803D2460[];
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     void fn_80289068(void);
     void fn_80287E20(void);
     void fn_80287C70(void);
-    Unk8048A038 *p = (Unk8048A038 *)lbl_8048A038;
-    UnkInner8048A048 *q;
 
-    if (p->unk0 < 1) {
-        p->unk8 = lbl_803D2460;
-        memset(&p->unk10, 0, 0x528);
-        q = &p->unk10;
-        q->unk4 = 8;
-        q->unk14 = 1;
-        ((void (*)(void *))fn_8024BC5C)(q);
+    if (lbl_8048A038 < 1) {
+        lbl_8048A040 = lbl_803D2460;
+        memset(lbl_8048A048, 0, 0x528);
+        M2C_FIELD(lbl_8048A048, s32 *, 4) = 8;
+        M2C_FIELD(lbl_8048A048, s32 *, 0x14) = 1;
+        ((void (*)(void *))fn_8024BC5C)(lbl_8048A048);
         fn_80289068();
         fn_80287E20();
         fn_80287C70();
-        p->unk4 = 0;
-        p->unk0 += 1;
+        lbl_8048A03C = 0;
+        lbl_8048A038 += 1;
     }
 }
-#pragma pop
 #pragma cplusplus off
 void fn_802878BC(void);
 #pragma cplusplus reset
@@ -7886,17 +7859,16 @@ void fn_802878BC(void);
 void fn_802878BC(void);
 #pragma cplusplus reset
 void fn_802878BC(void) {
-    extern u8 lbl_8048A038[];
     void fn_80287E6C(void);
     void fn_80287CB4(void);
     void fn_8028906C(void);
 
-    if (M2C_FIELD(lbl_8048A038, s32 *, 0) > 0) {
+    if (lbl_8048A038 > 0) {
         fn_80287E6C();
         fn_80287CB4();
         fn_8028906C();
         fn_8024BC70();
-        M2C_FIELD(lbl_8048A038, s32 *, 0) -= 1;
+        lbl_8048A038 -= 1;
     }
 }
 
@@ -8121,9 +8093,7 @@ M2C_UNK * fn_80287C64(void);
 M2C_UNK * fn_80287C64(void);
 #pragma cplusplus reset
 M2C_UNK *fn_80287C64(void) {
-    extern M2C_UNK lbl_8048A03C[24];
-
-    return *(M2C_UNK **) lbl_8048A03C;
+    return (M2C_UNK *) lbl_8048A03C;
 }
 
 #pragma cplusplus off

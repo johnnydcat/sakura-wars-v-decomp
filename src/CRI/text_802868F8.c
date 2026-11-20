@@ -7737,7 +7737,7 @@ void fn_80286914(void *arg0, s32 arg1, s32 arg2) {
     } else {
         fn_80287F10(temp_r31, sp8[0], sp8[1]);
     }
-    M2C_FIELD(arg0, s32 *, 0x14) = 1;
+    M2C_FIELD(arg0, volatile s32 *, 0x14) = 1;
 }
 #pragma pop
 #pragma pop

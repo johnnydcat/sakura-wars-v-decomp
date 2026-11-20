@@ -2530,6 +2530,7 @@ CRI/text_80286B6C.c:
 
 CRI/text_80287830.c:
 	.text       start:0x80287830 end:0x80287C70
+	.bss        start:0x8048A038 end:0x8048A570
 
 CRI/text_80287C70.c:
 	.text       start:0x80287C70 end:0x80287E20
