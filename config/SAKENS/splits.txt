@@ -1401,14 +1401,12 @@ auto/text_801475F8.c:
 
 auto/text_8014796C.c:
 	.text       start:0x8014796C end:0x80147DFC
-	.data       start:0x80401408 end:0x804018F0
+	.data       start:0x80401408 end:0x80401440
 
 auto/text_80147DFC.c:
-	.text       start:0x80147DFC end:0x801497E4
-
-auto/text_801497E4.c:
-	.text       start:0x801497E4 end:0x801499A8
+	.text       start:0x80147DFC end:0x801499A8
 	.ctors      start:0x803B3114 end:0x803B3118
+	.data       start:0x80401440 end:0x80401940
 
 auto/text_801499A8.c:
 	.text       start:0x801499A8 end:0x8014B318
@@ -2471,12 +2469,12 @@ CRI/text_802559F8.c:
 	.text       start:0x802559F8 end:0x8025B0C0
 
 CRI/text_8025B0C0.c:
-	.text       start:0x8025B0C0 end:0x8025DC58
-	.bss        start:0x80472390 end:0x804739C0
-
-CRI/text_8025DC58.c:
-	.text       start:0x8025DC58 end:0x8026B7B4
+	.text       start:0x8025B0C0 end:0x8025DE08
 	.rodata     start:0x803D1550 end:0x803D1600
+	.bss        start:0x80472390 end:0x80473A00
+
+CRI/text_8025DE08.c:
+	.text       start:0x8025DE08 end:0x8026B7B4
 
 CRI/text_8026B7B4.c:
 	.text       start:0x8026B7B4 end:0x8026C168

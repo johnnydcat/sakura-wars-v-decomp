@@ -1,4 +1,4 @@
-/* Functions from 0x8025DC58 to 0x8026B7B4, a part of text_8025DC58.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x8025DE08 to 0x8026B7B4, a part of text_8025DC58.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
 
@@ -5027,61 +5027,27 @@ static const u32 lbl_803D15F0[4] = {
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
 #pragma optimization_level 2
-void fn_8025DC58(void) {
-    u8 *self;
-    u8 *blob;
-
-    blob = (u8 *)lbl_80472790;
-    self = blob - 0x400;
-    *(u8 **) (blob + 0x1230) = blob + 0x330;
-    *(u8 **) (blob + 0x1234) = blob + 0x530;
-    *(u8 **) (blob + 0x1238) = blob + 0x5B0;
-    *(u8 **) (blob + 0x123C) = blob + 0x6B0;
-    *(u8 **) (blob + 0x1240) = blob + 0x6F0;
-    *(u8 **) (blob + 0x1244) = blob + 0x7F0;
-    *(u8 **) (blob + 0x260) = blob + 0x268;
-    *(u8 **) (blob + 0x2A8) = blob + 0x2B0;
-    *(u8 **) (blob + 0x110) = blob + 0x118;
-    *(u8 **) (blob + 0x218) = blob + 0x220;
-    *(u8 **) (blob + 0x1248) = self;
-    *(u8 **) (blob + 0x0) = blob + 0x8;
-    *(u8 **) (blob + 0x88) = blob + 0x90;
-    *(u8 **) (blob + 0x124C) = blob + 0x830;
-    *(u8 **) (blob + 0x1250) = blob + 0xC30;
-    *(u8 **) (blob + 0x1254) = (u8 *)lbl_803D1550;
-    *(u8 **) (blob + 0x1258) = (u8 *)lbl_803D1570;
-    *(u8 **) (blob + 0x125C) = (u8 *)lbl_803D1590;
-    *(u8 **) (blob + 0x1260) = (u8 *)lbl_803D15B0;
-    *(u8 **) (blob + 0x1264) = (u8 *)lbl_803D15D0;
-    *(u8 **) (blob + 0x1268) = (u8 *)lbl_803D15F0;
-    *(u8 **) (blob + 0x126C) = blob + 0x1030;
-}
+void fn_8025DC58(void);
 #pragma optimization_level reset
 
 #pragma push
 #pragma pool_data on
-s32 *fn_8025DD2C(s32 *arg0) {
-    void fn_802864A0(s32 *arg0, s32 *arg1, u32 arg2);
-    s32 **slots = (s32 **)(lbl_80472390 + 0x1654);
-    s32 *p;
-    p = arg0 - 0x80; slots[6] = p; fn_802864A0(p, (s32 *)(lbl_80472390 + 0x1430), 0x80);
-    p = arg0 - 0x84; slots[5] = p; fn_802864A0(p, (s32 *)lbl_803D15F0, 4);
-    p = arg0 - 0x8C; slots[4] = p; fn_802864A0(p, (s32 *)lbl_803D15D0, 8);
-    p = arg0 - 0x94; slots[3] = p; fn_802864A0(p, (s32 *)lbl_803D15B0, 8);
-    p = arg0 - 0x9C; slots[2] = p; fn_802864A0(p, (s32 *)lbl_803D1590, 8);
-    p = arg0 - 0xA4; slots[1] = p; fn_802864A0(p, (s32 *)lbl_803D1570, 8);
-    p = arg0 - 0xAC; slots[0] = p; fn_802864A0(p, (s32 *)lbl_803D1550, 8);
-    return arg0 - 0xAC;
-}
+s32 * fn_8025DD2C(s32 *arg0);
 #pragma pop
 void fn_8025DE0C(void);
 #pragma push
 #pragma dont_inline on
+#pragma cplusplus off
+void fn_8025DE08(void);
+#pragma cplusplus reset
 void fn_8025DE08(void) {
     fn_8025DE0C();
 }
 #pragma pop
 
+#pragma cplusplus off
+void fn_8025DE0C(void);
+#pragma cplusplus reset
 void fn_8025DE0C(void) {
     extern void fn_8025A3F0();
     extern void fn_8025A8D0();
@@ -5112,10 +5078,16 @@ void fn_8025DE0C(void) {
     lbl_80473A20[7] = fn_8025FE6C;
 }
 
+#pragma cplusplus off
+void fn_8025DEB8(void);
+#pragma cplusplus reset
 void fn_8025DEB8(void) {
 
 }
 
+#pragma cplusplus off
+void fn_8025DEBC(void *arg0);
+#pragma cplusplus reset
 void fn_8025DEBC(void *arg0) {
     s32 v5, v6, v7;
     s16 b, a;
@@ -5163,10 +5135,16 @@ void fn_8025DEBC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xC38) = base + (w10 / 2) * h10;
 }
 
+#pragma cplusplus off
+void fn_8025DFEC(void);
+#pragma cplusplus reset
 void fn_8025DFEC(void) {
 
 }
 
+#pragma cplusplus off
+void fn_8025DFF0(void *arg0);
+#pragma cplusplus reset
 asm void fn_8025DFF0(void *arg0) {
     nofralloc
     lwz r5, 0xcdc(r3)
@@ -5307,6 +5285,9 @@ L_8025E1E0:
 }
 
 #pragma opt_propagation off
+#pragma cplusplus off
+void fn_8025E1F4(void *arg0);
+#pragma cplusplus reset
 void fn_8025E1F4(void *arg0) {
 void fn_8025E518();
 void fn_8025E67C(void *,void *,s32);
@@ -5336,6 +5317,9 @@ fn_8025E67C((u8*)arg0+0xA90,q2,M2C_FIELD(arg0,s32*,0xCEC));
 #pragma opt_propagation reset
 
 #pragma opt_propagation off
+#pragma cplusplus off
+void fn_8025E2F8(void *arg0);
+#pragma cplusplus reset
 void fn_8025E2F8(void *arg0) {
  void fn_8025E518();
  void fn_8025E67C(void *,void *,s32);
@@ -5364,6 +5348,9 @@ void fn_8025E2F8(void *arg0) {
 }
 #pragma opt_propagation reset
 #pragma opt_propagation off
+#pragma cplusplus off
+void fn_8025E3FC(void *arg0);
+#pragma cplusplus reset
 void fn_8025E3FC(void *arg0) {
 void fn_8025E518();
 void fn_8025E83C(void *,void *,s32);
@@ -5396,6 +5383,9 @@ fn_8025E83C((u8*)arg0+0xA90,dst,M2C_FIELD(arg0,s32*,0xCEC));
 #pragma push
 #pragma global_optimizer off
 #pragma use_lmw_stmw on
+#pragma cplusplus off
+void fn_8025E518(void *arg0,s32 arg1,s32 *arg2,void *arg3,void *arg4);
+#pragma cplusplus reset
 void fn_8025E518(void *arg0,s32 arg1,s32 *arg2,void *arg3,void *arg4) {
 extern void *lbl_80473A00[8]; extern void *lbl_80473A20[8];
 s32 mode,tableoff,hx,hy,offx,offy,chromaY,ptr2,ptr3;
@@ -5444,6 +5434,9 @@ M2C_FIELD(sub,s32 *,0x28)=ptr3+(stride1+dy);
 g(sub);
 }
 #pragma pop
+#pragma cplusplus off
+void fn_8025E67C(void *arg0,void *arg,s32 flags);
+#pragma cplusplus reset
 void fn_8025E67C(void *arg0,void *arg,s32 flags) {
  u32 *arg1=(u32*)arg;
  u8 *table; u8 *dst; u32 *src; s16 *delta; u32 stride; s32 block,i;
@@ -5478,6 +5471,9 @@ void fn_8025E67C(void *arg0,void *arg,s32 flags) {
 #pragma opt_lifetimes off
 #pragma global_optimizer off
 #pragma opt_lifetimes off
+#pragma cplusplus off
+void fn_8025E83C(void *arg0, void *arg1, s32 arg2);
+#pragma cplusplus reset
 void fn_8025E83C(void *arg0, void *arg1, s32 arg2) {
     s32 pitch;
     u32 *blk;
@@ -5593,6 +5589,9 @@ l |= h; dst[k] = l;
 
 #pragma push
 #pragma global_optimizer off
+#pragma cplusplus off
+void fn_8025ED50(void *arg0, s32 arg1);
+#pragma cplusplus reset
 void fn_8025ED50(void *arg0, s32 arg1) {
 void fn_8025EE60(s32 *, void *, void *);
 s32 pos[2];
@@ -5627,6 +5626,9 @@ M2C_FIELD(arg0,s32*,0xCDC)++;
 #pragma pop
 #pragma push
 #pragma global_optimizer on
+#pragma cplusplus off
+void fn_8025EE60(s32 *arg0, void *arg1, void *arg2);
+#pragma cplusplus reset
 void fn_8025EE60(s32 *arg0, void *arg1, void *arg2) {
     s32 off;
     s16 n; s32 cn;
@@ -5696,6 +5698,9 @@ void fn_8025EE60(s32 *arg0, void *arg1, void *arg2) {
 #pragma global_optimizer reset
 #pragma push
 #pragma scheduling 750
+#pragma cplusplus off
+void fn_8025F704(void *arg0, s32 arg1);
+#pragma cplusplus reset
 void fn_8025F704(void *arg0, s32 arg1)
 {
   s32 limit;
@@ -5731,6 +5736,9 @@ void fn_8025F704(void *arg0, s32 arg1)
 }
 #pragma pop
 
+#pragma cplusplus off
+M2C_UNK fn_8025F7F0(s32 *arg0);
+#pragma cplusplus reset
 M2C_UNK fn_8025F7F0(s32 *arg0) {
     extern const s32 lbl_803D1600[];
     s32 a = lbl_803D1600[0];
@@ -5757,6 +5765,9 @@ static inline void CopyBlockRow8025F81C(u32 *dst, const u8 *src) {
     dst[17] = a3;
 }
 
+#pragma cplusplus off
+void fn_8025F81C(void *arg0);
+#pragma cplusplus reset
 void fn_8025F81C(void *arg0) {
     u8 *a;
 
@@ -5952,6 +5963,9 @@ void fn_8025F81C(void *arg0) {
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
+#pragma cplusplus off
+void fn_8025FE6C(void *arg0);
+#pragma cplusplus reset
 void fn_8025FE6C(void *arg0) {
     u32 y1;
     u32 x1;
@@ -6093,6 +6107,9 @@ a+=stride; b+=stride; out+=2; if(loop.row==7) out+=16;
 #pragma use_lmw_stmw on
 #pragma dont_inline off
 #pragma use_lmw_stmw on
+#pragma cplusplus off
+void fn_80260324(void *arg0);
+#pragma cplusplus reset
 void fn_80260324(void *arg0) {
  u32 *dst;
  u8 *p;
@@ -6192,6 +6209,9 @@ break;
 #pragma scheduling 750
 #pragma push
 #pragma opt_common_subs off
+#pragma cplusplus off
+void fn_8026077C(void *arg0);
+#pragma cplusplus reset
 void fn_8026077C(void *arg0) {
     s32 count;
     u32 *out;
@@ -6235,42 +6255,72 @@ void fn_8026077C(void *arg0) {
 #pragma pop
 #pragma scheduling reset
 
+#pragma cplusplus off
+void fn_8026097C(void);
+#pragma cplusplus reset
 void fn_8026097C(void) {
 
 }
 
+#pragma cplusplus off
+void fn_80260980(void);
+#pragma cplusplus reset
 void fn_80260980(void) {
 
 }
 
+#pragma cplusplus off
+s32 fn_80260984(void);
+#pragma cplusplus reset
 s32 fn_80260984(void) {
     return 0;
 }
 
+#pragma cplusplus off
+void fn_8026098C(void);
+#pragma cplusplus reset
 void fn_8026098C(void) {
 
 }
 
+#pragma cplusplus off
+void fn_80260990(void);
+#pragma cplusplus reset
 void fn_80260990(void) {
 
 }
 
+#pragma cplusplus off
+void fn_80260994(void);
+#pragma cplusplus reset
 void fn_80260994(void) {
 
 }
 
+#pragma cplusplus off
+s32 fn_80260998(void);
+#pragma cplusplus reset
 s32 fn_80260998(void) {
     return -1;
 }
 
+#pragma cplusplus off
+s32 fn_802609A0(void);
+#pragma cplusplus reset
 s32 fn_802609A0(void) {
     return -1;
 }
 
+#pragma cplusplus off
+void fn_802609A8(void);
+#pragma cplusplus reset
 void fn_802609A8(void) {
 
 }
 
+#pragma cplusplus off
+void fn_802609AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
+#pragma cplusplus reset
 void fn_802609AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     extern void *lbl_80473A40[4];
     extern const u8 lbl_803D1610[16];
@@ -6353,6 +6403,9 @@ typedef struct MpvBlkPrm {
 
 #pragma use_lmw_stmw on
 /* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
+#pragma cplusplus off
+s32 fn_802609C4(void *mpv, MpvBlkPrm *prm);
+#pragma cplusplus reset
 s32 fn_802609C4(void *mpv, MpvBlkPrm *prm) {
     u32 current, next, bits;
     s32 count, index, quant, level, len, run, tmp;
@@ -8849,23 +8902,38 @@ decoded:
 
 #pragma cplusplus reset
 
+#pragma cplusplus off
+void fn_8026B0A4(void);
+#pragma cplusplus reset
 void fn_8026B0A4(void) {
 
 }
 
+#pragma cplusplus off
+void fn_8026B0A8(void);
+#pragma cplusplus reset
 void fn_8026B0A8(void) {
 
 }
 
+#pragma cplusplus off
+void fn_8026B0AC(void);
+#pragma cplusplus reset
 void fn_8026B0AC(void) {
 
 }
 
+#pragma cplusplus off
+void fn_8026B0B0(void);
+#pragma cplusplus reset
 void fn_8026B0B0(void) {
 
 }
 
 #pragma use_lmw_stmw on
+#pragma cplusplus off
+s32 fn_8026B0B4(void *arg0, s32 arg1p);
+#pragma cplusplus reset
 s32 fn_8026B0B4(void *arg0, s32 arg1p) {
     typedef struct { u8 *start; s32 size; } Range8026B0B4;
     typedef struct { s32 unk0, unk4, unk8, unkC, unk10, unk14; } Out8026B0B4;
@@ -8920,6 +8988,9 @@ s32 fn_8026B0B4(void *arg0, s32 arg1p) {
 
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
+#pragma cplusplus off
+void fn_8026B214(void *arg0, void **arg1, void *arg2, s16 arg3);
+#pragma cplusplus reset
 void fn_8026B214(void *arg0, void **arg1, void *arg2, s16 arg3) {
     BufRange sp8;
     u32 acc,next;
@@ -9007,6 +9078,9 @@ void fn_8026B214(void *arg0, void **arg1, void *arg2, s16 arg3) {
 
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
+#pragma cplusplus off
+void fn_8026B490(void);
+#pragma cplusplus reset
 void fn_8026B490(void) {
 s32 fn_8026C168(void);
 f64 fn_80224028(f64);
@@ -9047,11 +9121,17 @@ forward+=8;
 void fn_8026B594(f64 *arg0, f64 *arg1, f64 mtx[8][8]);
 
 /* The forward DCT: the worker below with the file's coefficient table (lbl_80473A58). */
+#pragma cplusplus off
+void fn_8026B588(f64 *arg0, f64 *arg1);
+#pragma cplusplus reset
 void fn_8026B588(f64 *arg0, f64 *arg1) {
     extern f64 lbl_80473A58[8][8];
     fn_8026B594(arg0, arg1, lbl_80473A58);
 }
 
+#pragma cplusplus off
+void fn_8026B594(f64 *arg0, f64 *arg1, f64 mtx[8][8]);
+#pragma cplusplus reset
 void fn_8026B594(f64 *arg0, f64 *arg1, f64 mtx[8][8]) {
 extern const f64 lbl_803D1640[];
 f64 sum;

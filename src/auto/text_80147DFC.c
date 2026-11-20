@@ -245,7 +245,34 @@ typedef struct UnkOffsetEntry {
 extern const UnkOffsetEntry lbl_803BCB28[12];
 
 typedef struct { s32 a; s32 b; } Pair;
-typedef struct { u8 pad[0x28]; Pair pairs[10]; } Entry;
+typedef struct { s32 w[10]; Pair pairs[10]; } Entry;
+#pragma cplusplus on
+/* the file's {id, ..., tags, ...} table (.data 0x80401440); the tags are byte-swapped at start-up by the compiler's
+   static initializer at the end of this file (was auto/text_801497E4.c) */
+static inline u32 SwapTag(u32 tag) { return __lwbrx(&tag, 0); }
+Entry lbl_80401440[10] = {
+    { { 0x1A, 0xD, SwapTag('IEAA'), 1, 0, 0, 0, 0, 0, 0 },
+      { { -1, -1 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, -1 }, { 0, 0 }, { 0, 0 } } },
+    { { 3, 5, SwapTag('AEAA'), 3, SwapTag('ARAA'), 3, 0, 0, 0, 0 },
+      { { 2, 1 }, { 2, 0 }, { 1, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 2, 1 }, { 0, -1 }, { 0, 0 } } },
+    { { 4, 6, SwapTag('BEAA'), 2, SwapTag('BRAA'), 1, 0, 0, 0, 0 },
+      { { 3, 4 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 4, 3 }, { -1, 0 }, { 0, 0 } } },
+    { { 6, 7, SwapTag('CEAA'), 6, SwapTag('CRAA'), 7, SwapTag('CHAA'), 4, 4, 1 },
+      { { 5, 4 }, { 3, 4 }, { 3, 2 }, { 5, 1 }, { 0, 1 }, { 1, 3 }, { 0, 2 }, { 5, 4 }, { 3, 2 }, { 0, 1 } } },
+    { { 8, 8, SwapTag('DEAA'), 2, SwapTag('DRAA'), 1, 0, 0, 0, 0 },
+      { { 0, 1 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { -1, 0 }, { 0, 0 } } },
+    { { 0xE, 9, SwapTag('EEAA'), 5, SwapTag('ERAA'), 4, 0, 0, 0, 0 },
+      { { 2, 0 }, { 3, 0 }, { 4, 0 }, { 1, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 2 }, { 3, 4 }, { 1, -1 } } },
+    { { 0x11, 9, SwapTag('EEAA'), 5, SwapTag('ERAA'), 4, 0, 0, 0, 0 },
+      { { 2, 0 }, { 3, 0 }, { 4, 0 }, { 1, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 2 }, { 3, 4 }, { 1, -1 } } },
+    { { 0x12, 0xB, SwapTag('GEAA'), 4, SwapTag('GRAA'), 6, 0, 0, 0, 1 },
+      { { 0, 1 }, { 0, 1 }, { 0, 2 }, { 1, 2 }, { 0, 3 }, { 1, 3 }, { 0, 0 }, { 0, 1 }, { 2, 3 }, { -1, 0 } } },
+    { { 0x15, 0x12, SwapTag('IEAA'), 5, 0, 0, 0, 0, 0, 0 },
+      { { -1, -1 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 2, 3 }, { 4, -1 } } },
+    { { 0x18, 0xC, SwapTag('HEAA'), 3, SwapTag('HRAA'), 2, 0, 0, 0, 0 },
+      { { 0, 1 }, { 1, 2 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 1 }, { 2, -1 }, { 0, 0 } } },
+};
+#pragma cplusplus reset
 
 typedef struct { f32 x, y, z, w; } UnkVec4_1045;
 typedef struct { UnkVec4_1045 a, b; f32 offset; } Bounds80136CB0;
@@ -7108,7 +7135,7 @@ extern "C" void fn_80148220(void *self) {
 s32 fn_8019F8C0(s32); M2C_UNK fn_8014BEA0(void*);M2C_UNK fn_8014B810(void*,s32,s32,s32);
 void fn_80165394(void*,s32,s32,s32,f32,f32);M2C_UNK fn_80165224(void*);M2C_UNK fn_80164F2C(void*,void*,s32);M2C_UNK fn_80149684(void*);
 s32 fn_8019F284(s32,s32);
-extern Entry lbl_80401440[16];
+extern Entry lbl_80401440[10];
 extern const f32 lbl_80572EF0,lbl_80572EF4,lbl_80572EF8,lbl_80572F00;
 s32 offset;
 s32 i,start,count,end,id,baseCount,secondCount,inside,otherStart,inside2,k;
@@ -7276,7 +7303,7 @@ M2C_UNK fn_8014895C(void *arg0) {
 s32 fn_80148A1C(void *arg0, s32 arg1);
 #pragma cplusplus reset
 s32 fn_80148A1C(void *arg0, s32 arg1) {
-    extern Entry lbl_80401440[16];
+    extern Entry lbl_80401440[10];
     Entry *e;
     s32 idx;
 
@@ -7331,7 +7358,7 @@ extern "C" M2C_UNK fn_80148AF0(void *arg0, s32 arg1) {
 s32 fn_80148A1C(void *,s32);
 void fn_80148CE8(void *); void fn_80148D34(void *); void fn_801490C0(void *,s32);
 void fn_80165394(void *,s32,s32,s32,f32,f32);
-extern Entry lbl_80401440[16];
+extern Entry lbl_80401440[10];
 extern void *lbl_8056FF68;
 extern const f32 lbl_80572EF0;
 s32 last;
@@ -7391,7 +7418,7 @@ void fn_80148CE8(void *arg0) {
 extern "C" void fn_80148D34(void *arg0) {
 s32 fn_8014924C(void*,s32,s32);
 void fn_80165394(void*,s32,s32,s32,f32,f32);
-extern Entry lbl_80401440[16]; extern const f32 lbl_80572EF0;
+extern Entry lbl_80401440[10]; extern const f32 lbl_80572EF0;
 s32 oa0,ob0,oa1,ob1,oa2,ob2,oa3,ob3;
 void *mark0;
 void *mark1;
@@ -7473,7 +7500,7 @@ extern "C" void fn_801490C0(void *arg0, s32 arg1) {
     M2C_UNK fn_80164F2C(void *, void *, s32);
     M2C_UNK fn_80164FE4(void *, void *);
     void fn_80165394(void *, s32, s32, s32, f32, f32);
-    extern Entry lbl_80401440[16];
+    extern Entry lbl_80401440[10];
     extern const f32 lbl_80572EF0;
     s32 n;
     u8 *entry;
@@ -7559,7 +7586,7 @@ extern "C" void fn_80149350(void *arg0) {
     void fn_8014807C(void *, void *);
     M2C_UNK fn_8000ECA8(void *, ...);
     extern s32 lbl_8056FFBC;
-    extern Entry lbl_80401440[16];
+    extern Entry lbl_80401440[10];
     extern u8 lbl_803BFB68[];
     extern const f32 lbl_80572EF0;
     s32 i;
