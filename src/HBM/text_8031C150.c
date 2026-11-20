@@ -1,12 +1,20 @@
 /* Functions from 0x8031C150 to 0x80324050, a part of text_8031C150.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* HBMBase.cpp of the HOME Button Menu library (a newer revision than zeldaret/tp's CC0 HBMBase.cpp). Built with
+   -ipa file like tp's HBM files (configure.py): the functions rewritten from tp's source (startLeftEvent,
+   startPointEvent, update, startTrigEvent, against the game's HomeButton layout in the hbm21 block below) only match
+   with it. Under -ipa file unreferenced statics are dropped, so the .data block is force_active; the animation
+   tables are typed (AnmControllerTable) so their element addresses are not CSE'd like a cast int array's. */
 /* This file's .rodata from 0x803D80A8, as the game has it (the pane and animation tables), then the functions' literal
    constants, which mwcc adds after them in order of use. */
 const f32 lbl_803D80A8[2] = { 3.57331108e-43f, 0.0f }; /* the game's bytes: 0x000000FF, 0 */
-const s32 lbl_803D80B0[24] = { 0x00000000, 0x00000000, 0x00000000, 0x00000002, 0x00000004, 0x00000001, 0x00000001, 0x00000000, 0x00000001, 0x00000002, 0x00000005, 0x00000001, 0x00000002, 0x00000000, 0x00000002, 0x00000002, 0x00000006, 0x00000001, 0x00000003, 0x00000000, 0x00000003, 0x00000002, 0x00000007, 0x00000001 };
-const s32 lbl_803D8110[157] = { 0x00000000, 0x00000000, 0x00000001, 0x00000001, 0x00000002, 0x00000000, 0x00000003, 0x00000001, 0x00000004, 0x00000002, 0x00000004, 0x00000013, 0x00000005, 0x00000003, 0x00000005, 0x00000014, 0x00000006, 0x00000004, 0x00000006, 0x00000007, 0x00000007, 0x00000004, 0x00000007, 0x00000007, 0x00000008, 0x00000004, 0x00000008, 0x00000007, 0x00000009, 0x00000004, 0x00000009, 0x00000007, 0x0000000A, 0x00000004, 0x0000000A, 0x00000007, 0x0000000B, 0x00000005, 0x0000000C, 0x00000005, 0x0000000D, 0x00000006, 0x0000000D, 0x00000008, 0x0000000E, 0x0000000E, 0x0000000E, 0x00000006, 0x0000000E, 0x00000008, 0x0000000F, 0x00000005, 0x00000010, 0x00000006, 0x00000010, 0x0000000E, 0x00000011, 0x0000000B, 0x00000011, 0x0000000C, 0x00000012, 0x0000000B, 0x00000012, 0x0000000C, 0x00000013, 0x0000000D, 0x00000014, 0x0000000D, 0x00000015, 0x00000009, 0x00000015, 0x0000000A, 0x00000016, 0x00000009, 0x00000016, 0x0000000A, 0x00000017, 0x00000009, 0x00000017, 0x0000000A, 0x00000018, 0x00000009, 0x00000018, 0x0000000A, 0x00000019, 0x00000009, 0x00000019, 0x0000000A, 0x0000001A, 0x00000009, 0x0000001A, 0x0000000A, 0x0000001B, 0x00000009, 0x0000001B, 0x0000000A, 0x0000001C, 0x00000009, 0x0000001C, 0x0000000A, 0x0000001D, 0x00000009, 0x0000001D, 0x0000000A, 0x0000001E, 0x00000009, 0x0000001E, 0x0000000A, 0x0000001F, 0x0000000F, 0x0000001F, 0x00000010, 0x0000001F, 0x00000011, 0x0000001F, 0x00000012, 0x0000001F, 0x00000015, 0x00000020, 0x0000000F, 0x00000020, 0x00000010, 0x00000020, 0x00000011, 0x00000020, 0x00000012, 0x00000020, 0x00000015, 0x00000021, 0x0000000F, 0x00000021, 0x00000010, 0x00000021, 0x00000011, 0x00000021, 0x00000012, 0x00000021, 0x00000015, 0x00000022, 0x0000000F, 0x00000022, 0x00000010, 0x00000022, 0x00000011, 0x00000022, 0x00000012, 0x00000022, 0x00000015, 0x00000E10, 0x00000DF2, 0x00000005, 0x00000064, 0x00000002, 0x40400000, 0x41100000, 0x0000001E, 0x000000B4 };
+typedef struct AnmControllerTable { int pane; int anm; } AnmControllerTable;
+const AnmControllerTable lbl_803D80B0[12] = { { 0, 0 }, { 0, 2 }, { 4, 1 }, { 1, 0 }, { 1, 2 }, { 5, 1 }, { 2, 0 }, { 2, 2 }, { 6, 1 }, { 3, 0 }, { 3, 2 }, { 7, 1 } };
+const AnmControllerTable lbl_803D8110[74] = { { 0, 0 }, { 1, 1 }, { 2, 0 }, { 3, 1 }, { 4, 2 }, { 4, 19 }, { 5, 3 }, { 5, 20 }, { 6, 4 }, { 6, 7 }, { 7, 4 }, { 7, 7 }, { 8, 4 }, { 8, 7 }, { 9, 4 }, { 9, 7 }, { 10, 4 }, { 10, 7 }, { 11, 5 }, { 12, 5 }, { 13, 6 }, { 13, 8 }, { 14, 14 }, { 14, 6 }, { 14, 8 }, { 15, 5 }, { 16, 6 }, { 16, 14 }, { 17, 11 }, { 17, 12 }, { 18, 11 }, { 18, 12 }, { 19, 13 }, { 20, 13 }, { 21, 9 }, { 21, 10 }, { 22, 9 }, { 22, 10 }, { 23, 9 }, { 23, 10 }, { 24, 9 }, { 24, 10 }, { 25, 9 }, { 25, 10 }, { 26, 9 }, { 26, 10 }, { 27, 9 }, { 27, 10 }, { 28, 9 }, { 28, 10 }, { 29, 9 }, { 29, 10 }, { 30, 9 }, { 30, 10 }, { 31, 15 }, { 31, 16 }, { 31, 17 }, { 31, 18 }, { 31, 21 }, { 32, 15 }, { 32, 16 }, { 32, 17 }, { 32, 18 }, { 32, 21 }, { 33, 15 }, { 33, 16 }, { 33, 17 }, { 33, 18 }, { 33, 21 }, { 34, 15 }, { 34, 16 }, { 34, 17 }, { 34, 18 }, { 34, 21 } };
+const s32 lbl_803D8360[9] = { 0x00000E10, 0x00000DF2, 0x00000005, 0x00000064, 0x00000002, 0x40400000, 0x41100000, 0x0000001E, 0x000000B4 };
 /* This file's .data from 0x80422F60 (DOL bytes): the HomeButton name tables and their strings, then the string literals. */
 #pragma cplusplus on
+#pragma force_active on
 static u8 lbl_80422F60[13] = "P1_Def.brlyt";
 static char lbl_80422F70[13] = "P2_Def.brlyt";
 static char lbl_80422F80[13] = "P3_Def.brlyt";
@@ -173,9 +181,243 @@ static char lbl_80423A98[8] = "back_01";
 static char lbl_80423AA0[11] = "N_cntrl_01";
 static char lbl_80423AB0[8] = "back_00";
 static char lbl_80423AB8[8] = "back_02";
+#pragma force_active reset
 #pragma cplusplus reset
 extern u8 lbl_804E71B0[];
 void fn_80317BF0(void *);
+/* homebutton::HomeButton as the game has it (a newer HBM than zeldaret/tp's HBMBase.h: one more int at 0x08, the
+   controller tables 0x54 bytes further on), with tp's inline helpers. Used by the functions rewritten from tp's
+   HBMBase.cpp (CC0). */
+void fn_8031A0F0(void *arg0);
+void fn_8031B010(s32);
+extern u8 lbl_804E73D0[];
+#pragma cplusplus on
+namespace hbm21 {
+struct FrameController {
+    void *vt;
+    f32 mMaxFrame, mMinFrame, mFrame, mDelta;
+    int mState;
+    int mAnmType;
+    bool mbAlternateBack;
+    void start() { fn_80317BF0(this); mState = 1; }
+    void stop() { mState = 0; }
+    bool isPlaying() const { return mState == 1; }
+};
+typedef FrameController GroupAnmController;
+typedef int HBMSoundCallback(int evt, int num);
+struct HBMDataInfo {
+    void *layoutBuf, *spkSeBuf, *msgBuf, *configBuf, *mem;
+    HBMSoundCallback *sound_callback;
+    int backFlag;
+    int region;
+    int cursor;
+    int m24;
+    u8 pad28[0x30 - 0x28];
+    f32 frameDelta;
+};
+struct HBController { int chan; f32 spVol; f32 x, y; u32 trig, hold, release; bool rumble; };
+struct Controller {
+    HBController mHBController;
+    u8 pad20[0x44 - 0x20];
+    bool m44;
+    bool isRumbling() { return mHBController.rumble; }
+    void startMotor() { fn_8031A0F0(this); }
+};
+struct VEC2 { f32 x, y; VEC2() {} VEC2(f32 fx, f32 fy) { x = fx; y = fy; } };
+struct VEC3 { f32 x, y, z; VEC3() {} VEC3(f32 fx, f32 fy, f32 fz) { x = fx; y = fy; z = fz; } };
+struct Rect {
+    Rect() : left(), top(), right(), bottom() {}
+    Rect(f32 l, f32 t, f32 r, f32 b) : left(l), top(t), right(r), bottom(b) {}
+//    ~Rect() {}
+    f32 left, top, right, bottom;
+};
+struct Vec2C { f32 x, y; };
+struct RuntimeTypeInfo {
+    const RuntimeTypeInfo *mParentTypeInfo;
+    bool IsDerivedFrom(const RuntimeTypeInfo *base) const {
+        for (const RuntimeTypeInfo *it = this; it != 0; it = it->mParentTypeInfo) {
+            if (it == base) {
+                return true;
+            }
+        }
+        return false;
+    }
+};
+struct Pane {
+    virtual void v00(); virtual const RuntimeTypeInfo *GetRuntimeTypeInfo() const; virtual void v02(); virtual void v03(); virtual void v04();
+    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+    virtual void v10(); virtual void v11(); virtual void v12();
+    virtual Pane *FindPaneByName(const char *findName, bool bRecursive);
+    u8 pad04[0x2C - 4];
+    /* 0x2C */ VEC3 mTranslate;
+    /* 0x38 */ VEC3 mRotate;
+    u8 pad44[0xCF - 0x44];
+    /* 0xCF */ u8 mFlag;
+    void SetTranslate(const VEC2 &value) { mTranslate = VEC3(value.x, value.y, 0.0f); }
+    void SetRotate(const VEC3 &value) { mRotate = value; }
+    void SetVisible(bool visible) {
+        const u8 mask = (u8)(~(1 << 0));
+        mFlag &= mask;
+        mFlag |= (visible ? 1 : 0) << 0;
+    }
+};
+struct TextBox : Pane {
+    virtual void t14(); virtual void t15(); virtual void t16(); virtual void t17(); virtual void t18();
+    virtual void t19(); virtual void t20(); virtual void t21(); virtual void t22(); virtual void t23();
+    virtual void t24();
+    virtual u16 SetString(const wchar_t *str, u16 dstIdx = 0);
+    virtual u16 SetString(const wchar_t *str, u16 dstIdx, u16 strLen);
+};
+inline TextBox *DynamicCastTextBox(Pane *pPtr) {
+    const RuntimeTypeInfo *pDerivedTypeInfo = (const RuntimeTypeInfo *)lbl_804E73D0;
+    if (pPtr->GetRuntimeTypeInfo()->IsDerivedFrom(pDerivedTypeInfo)) {
+        return static_cast<TextBox *>(pPtr);
+    }
+    return 0;
+}
+struct Layout {
+    void *vt;
+    u8 pad04[0xC];
+    /* 0x10 */ Pane *mpRootPane;
+    Pane *GetRootPane() const { return mpRootPane; }
+};
+struct PaneManager {
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+    virtual void update(int, u32, u32, u32, void *, f32, f32);
+};
+struct KPADStatus { u8 pad00[0x34]; Vec2C horizon; u8 pad3c[0x5C - 0x3C]; u8 dev_type; s8 wpad_err; s8 dpd_valid_fg; };
+struct HBMKPadData { KPADStatus *kpad; f32 pos_x, pos_y; u32 use_devtype; };
+struct HBMControllerData { HBMKPadData wiiCon[4]; };
+struct HomeButton {
+    /* 0x000 */ int mSequence;
+    /* 0x004 */ const HBMDataInfo *mpHBInfo;
+    /* 0x008 */ int m008;
+    /* 0x00C */ int mButtonNum;
+    /* 0x010 */ int mAnmNum;
+    /* 0x014 */ int mState;
+    /* 0x018 */ int mSelectAnmNum;
+    /* 0x01C */ int mMsgCount;
+    /* 0x020 */ int mPaneCounter[14];
+    /* 0x058 */ int mPadDrawTime[4];
+    /* 0x068 */ int mForcusSEWaitTime;
+    /* 0x06C */ int mBar0AnmRev;
+    /* 0x070 */ int mBar1AnmRev;
+    /* 0x074 */ int mBar0AnmRevHold;
+    /* 0x078 */ int mBar1AnmRevHold;
+    /* 0x07C */ int mGetPadInfoTime;
+    /* 0x080 */ bool mControllerFlag[4];
+    /* 0x084 */ int mVolumeNum;
+    /* 0x088 */ int m088;
+    /* 0x08C */ bool mVibFlag;
+    /* 0x08D */ bool mControlFlag;
+    /* 0x08E */ bool mLetterFlag;
+    /* 0x08F */ bool mAdjustFlag;
+    /* 0x090 */ bool mReassignedFlag;
+    /* 0x091 */ u8 pad091[0xA0 - 0x91];
+    /* 0x0A0 */ int mDialogFlag[4];
+    /* 0x0B0 */ char *mpLayoutName;
+    /* 0x0B4 */ char *mpAnmName;
+    /* 0x0B8 */ int mSelectBtnNum;
+    /* 0x0BC */ wchar_t *mpText[7][6];
+    /* 0x164 */ u8 pad164[0x1AC - 0x164];
+    /* 0x1AC */ u8 mWpadInfo[4][0x18];
+    /* 0x20C */ void *mSimpleSyncCallback;
+    /* 0x210 */ f32 mOnPaneVibFrame[4];
+    /* 0x220 */ f32 mOnPaneVibWaitFrame[4];
+    /* 0x230 */ int mWaitStopMotorCount;
+    /* 0x234 */ u8 pad234[4];
+    /* 0x238 */ Layout *mpLayout;
+    /* 0x23C */ Layout *mpCursorLayout[4];
+    /* 0x24C */ void *mpResAccessor;
+    /* 0x250 */ PaneManager *mpPaneManager;
+    /* 0x254 */ u8 pad254[0x2AC - 0x254];
+    /* 0x2AC */ Controller *mpController[4];
+    /* 0x2BC */ void *mpRemoteSpk;
+    /* 0x2C0 */ GroupAnmController *mpAnmController[12];
+    /* 0x2F0 */ GroupAnmController *mpGroupAnmController[74];
+    /* 0x418 */ GroupAnmController *mpPairGroupAnmController[15];
+    /* 0x454 */ struct BlackFader {
+        int frame_, maxFrame_, state_;
+        bool m0C;
+        u8 pad[3];
+        void calc() {
+            if (state_ == 1) {
+                frame_++;
+            } else if (state_ == 2) {
+                frame_--;
+            }
+            if (frame_ < 0) {
+                frame_ = 0;
+            } else if (frame_ > maxFrame_) {
+                frame_ = maxFrame_;
+            }
+        }
+    } mFader;
+    /* 0x464 */ u8 pad464[4];
+    /* 0x468 */ u8 mAlarm[4][0x30];
+    /* 0x528 */ u8 mSpeakerAlarm[4][0x30];
+
+    bool isActive() const { return mState == 2; }
+    Controller *getController(int chan) { return mpController[chan]; }
+    void play_sound(int id) {
+        int ret = 0;
+        if (mpHBInfo->sound_callback != NULL) {
+            ret = mpHBInfo->sound_callback(5, id);
+        }
+        if (ret == 0) {
+            fn_8031B010(id);
+        }
+    }
+    void setForcusSE() {
+        if (mForcusSEWaitTime <= 2) {
+            return;
+        }
+        play_sound(4);
+        mForcusSEWaitTime = 0;
+    }
+    int findAnimator(int pane, int anm) {
+        for (int i = 0; i < mAnmNum; i++) {
+            if (lbl_803D80B0[i].pane == pane &&
+                lbl_803D80B0[i].anm == anm) {
+                return i;
+            }
+        }
+        return -1;
+    }
+    int findGroupAnimator(int pane, int anm) {
+        for (int i = 0; i < 74; i++) {
+            if (lbl_803D8110[i].pane == pane &&
+                lbl_803D8110[i].anm == anm) {
+                return i;
+            }
+        }
+        return -1;
+    }
+    bool isUpBarActive() const {
+        bool flag = true;
+        if (!isActive() || mpPairGroupAnmController[12]->isPlaying() || mpPairGroupAnmController[3]->isPlaying()) {
+            flag = false;
+        }
+        return flag;
+    }
+    bool isDownBarActive() {
+        bool flag = true;
+        int anm_no[4];
+        anm_no[0] = findGroupAnimator(4, 2);
+        anm_no[1] = findGroupAnimator(5, 3);
+        anm_no[2] = findGroupAnimator(4, 19);
+        anm_no[3] = findGroupAnimator(5, 20);
+        if (!isActive() || mpGroupAnmController[anm_no[0]]->isPlaying() ||
+            mpGroupAnmController[anm_no[1]]->isPlaying() || mpGroupAnmController[anm_no[2]]->isPlaying() ||
+            mpGroupAnmController[anm_no[3]]->isPlaying()) {
+            flag = false;
+        }
+        return flag;
+    }
+};
+}
+#pragma cplusplus reset
 typedef struct HBMVoiceWork {
     u8 buf[8];
     f32 xy[2];
@@ -1650,7 +1892,7 @@ void fn_8031C150(void *arg0) {
         }
     }
     }
-    e.p = lbl_803D80B0;
+    e.p = (const s32 *)lbl_803D80B0;
     names = (void **) (data + 0x1AC);
     ids.p = (s32 *) (data + 0x150);
     for (i.value = 0; i.value < M2C_FIELD(arg0, s32 *, 0x10); i.value++) {
@@ -1686,7 +1928,7 @@ void fn_8031C150(void *arg0) {
         fn_80317BB0(M2C_FIELD((u8 *) arg0 + i.value * 4, void **, 0x2C0), 0, M2C_FIELD(arg0, void **, 4), (f32) fn_80324310(M2C_FIELD(M2C_FIELD((u8 *) arg0 + i.value * 4, void **, 0x2C0), void **, 0x24)), 0.0f, M2C_FIELD(M2C_FIELD(arg0, void **, 4), f32 *, 0x30));
         e.p += 2;
     }
-    e.p = lbl_803D8110;
+    e.p = (const s32 *)lbl_803D8110;
     names = (void **) (data + 0x610);
     ids.p = (s32 *) (data + 0x838);
     for (i.value = 0; i.value < 0x4A; i.value++) {
@@ -2112,7 +2354,7 @@ void fn_8031D050(void *arg0) {
     }
     for (j = 0; j < 10; j++) {
         if (j < M2C_FIELD(arg0, s32 *, 0x84)) {
-            tbl = lbl_803D8110;
+            tbl = (const s32 *)lbl_803D8110;
             for (k = 0; k < 74; tbl += 2, k++) {
                 if (j + 0x15 == tbl[0] && tbl[1] == 10) { r = k; goto found1; }
             }
@@ -2122,7 +2364,7 @@ found1:
             fn_80317BF0(p);
             M2C_FIELD(p, s32 *, 0x14) = 1;
         } else {
-            tbl2 = lbl_803D8110;
+            tbl2 = (const s32 *)lbl_803D8110;
             for (k2 = 0; k2 < 74; tbl2 += 2, k2++) {
                 if (j + 0x15 == tbl2[0] && tbl2[1] == 9) { r2 = k2; goto found2; }
             }
@@ -2189,7 +2431,7 @@ void fn_8031D380(u8 *arg0, s32 *arg1) {
                 p = CallBinder13(M2C_FIELD(M2C_FIELD(arg0 + i * 4, void **, 0x23C), void **, 0x10), lbl_80422FB8, 1);
                 M2C_FIELD(p, u8 *, 0xCF) = (M2C_FIELD(p, u8 *, 0xCF) & 0xFE) | 1;
             }
-            k = FindHBMEntry(lbl_803D8110, i + 0x1F, 0x11);
+            k = FindHBMEntry((const s32 *)lbl_803D8110, i + 0x1F, 0x11);
             p = M2C_FIELD(arg0 + k * 4, void **, 0x2F0);
             fn_80317BF0(p);
             M2C_FIELD(p, s32 *, 0x14) = 1;
@@ -2200,7 +2442,7 @@ void fn_8031D380(u8 *arg0, s32 *arg1) {
                 p = CallBinder13(M2C_FIELD(M2C_FIELD(arg0 + i * 4, void **, 0x23C), void **, 0x10), lbl_80422FB8, 1);
                 M2C_FIELD(p, u8 *, 0xCF) = M2C_FIELD(p, u8 *, 0xCF) & 0xFE;
             }
-            k = FindHBMEntry(lbl_803D8110, i + 0x1F, 0x10);
+            k = FindHBMEntry((const s32 *)lbl_803D8110, i + 0x1F, 0x10);
             p = M2C_FIELD(arg0 + k * 4, void **, 0x2F0);
             fn_80317BF0(p);
             M2C_FIELD(p, s32 *, 0x14) = 1;
@@ -2348,15 +2590,15 @@ u8 *self=(u8 *)arg0;
 }
 switch(M2C_FIELD(arg0,s32 *,0x14)) {
 case 0:
- if(M2C_FIELD(M2C_FIELD(arg0,void **,0x4),s32 *,0x18)) {index=FindHBMEntry(lbl_803D8110,2,0);M2C_FIELD(arg0,s32 *,0x18)=index;layout=M2C_FIELD(M2C_FIELD(arg0,void **,0x238),HBMLayoutD5F0 **,0x10);pane=layout->FindPane((void *)lbl_80423AB0,1); M2C_FIELD(pane,u8 *,0xCF)&=0xFE;layout=M2C_FIELD(M2C_FIELD(arg0,void **,0x238),HBMLayoutD5F0 **,0x10);pane=layout->FindPane((void *)lbl_80423AB8,1); M2C_FIELD(pane,u8 *,0xCF)=(M2C_FIELD(pane,u8 *,0xCF)&0xFE)|1;}
- else {index=FindHBMEntry(lbl_803D8110,0,0);M2C_FIELD(arg0,s32 *,0x18)=index;layout=M2C_FIELD(M2C_FIELD(arg0,void **,0x238),HBMLayoutD5F0 **,0x10);pane=layout->FindPane((void *)lbl_80423AB0,1); M2C_FIELD(pane,u8 *,0xCF)=(M2C_FIELD(pane,u8 *,0xCF)&0xFE)|1;layout=M2C_FIELD(M2C_FIELD(arg0,void **,0x238),HBMLayoutD5F0 **,0x10);pane=layout->FindPane((void *)lbl_80423AB8,1); M2C_FIELD(pane,u8 *,0xCF)&=0xFE;}
+ if(M2C_FIELD(M2C_FIELD(arg0,void **,0x4),s32 *,0x18)) {index=FindHBMEntry((const s32 *)lbl_803D8110,2,0);M2C_FIELD(arg0,s32 *,0x18)=index;layout=M2C_FIELD(M2C_FIELD(arg0,void **,0x238),HBMLayoutD5F0 **,0x10);pane=layout->FindPane((void *)lbl_80423AB0,1); M2C_FIELD(pane,u8 *,0xCF)&=0xFE;layout=M2C_FIELD(M2C_FIELD(arg0,void **,0x238),HBMLayoutD5F0 **,0x10);pane=layout->FindPane((void *)lbl_80423AB8,1); M2C_FIELD(pane,u8 *,0xCF)=(M2C_FIELD(pane,u8 *,0xCF)&0xFE)|1;}
+ else {index=FindHBMEntry((const s32 *)lbl_803D8110,0,0);M2C_FIELD(arg0,s32 *,0x18)=index;layout=M2C_FIELD(M2C_FIELD(arg0,void **,0x238),HBMLayoutD5F0 **,0x10);pane=layout->FindPane((void *)lbl_80423AB0,1); M2C_FIELD(pane,u8 *,0xCF)=(M2C_FIELD(pane,u8 *,0xCF)&0xFE)|1;layout=M2C_FIELD(M2C_FIELD(arg0,void **,0x238),HBMLayoutD5F0 **,0x10);pane=layout->FindPane((void *)lbl_80423AB8,1); M2C_FIELD(pane,u8 *,0xCF)&=0xFE;}
  HBMStartAnimation(M2C_FIELD((u8 *)arg0+(M2C_FIELD(arg0,s32 *,0x18))*4,void **,0x2f0));
  if(arg1){M2C_FIELD(arg0,s32 *,0x14)=1;fn_8031D380((u8 *)arg0,(s32 *)arg1);}
  break;
 case 1:
  if(M2C_FIELD(M2C_FIELD((u8 *)arg0+(M2C_FIELD(arg0,s32 *,0x18))*4,void **,0x2f0),s32 *,0x14)==1)break;
  fn_8031D050(arg0);M2C_FIELD(arg0,u8 *,0x8c)=fn_802C3460()!=0;
- if(M2C_FIELD(arg0,u8 *,0x8c)){index=FindHBMEntry(lbl_803D8110,13,6);HBMStartAnimation(M2C_FIELD((u8 *)arg0+(index)*4,void **,0x2f0));index=FindHBMEntry(lbl_803D8110,14,8);HBMStartAnimation(M2C_FIELD((u8 *)arg0+(index)*4,void **,0x2f0));}else{index=FindHBMEntry(lbl_803D8110,13,8);HBMStartAnimation(M2C_FIELD((u8 *)arg0+(index)*4,void **,0x2f0));index=FindHBMEntry(lbl_803D8110,14,6);HBMStartAnimation(M2C_FIELD((u8 *)arg0+(index)*4,void **,0x2f0));}
+ if(M2C_FIELD(arg0,u8 *,0x8c)){index=FindHBMEntry((const s32 *)lbl_803D8110,13,6);HBMStartAnimation(M2C_FIELD((u8 *)arg0+(index)*4,void **,0x2f0));index=FindHBMEntry((const s32 *)lbl_803D8110,14,8);HBMStartAnimation(M2C_FIELD((u8 *)arg0+(index)*4,void **,0x2f0));}else{index=FindHBMEntry((const s32 *)lbl_803D8110,13,8);HBMStartAnimation(M2C_FIELD((u8 *)arg0+(index)*4,void **,0x2f0));index=FindHBMEntry((const s32 *)lbl_803D8110,14,6);HBMStartAnimation(M2C_FIELD((u8 *)arg0+(index)*4,void **,0x2f0));}
  fn_8031D250(arg0);callback=M2C_FIELD(M2C_FIELD(arg0,void **,0x4),s32 (**)(s32,s32),0x14);k=0;if(callback)k=callback(5,0);if(k==0)fn_8031B010(0);
  M2C_FIELD(arg0,s32 *,0x14)=2;
  break;
@@ -2393,7 +2635,7 @@ case 4:
 case 5:case 6:
  if(!M2C_FIELD(arg0,u8 *,0x91) || M2C_FIELD(M2C_FIELD((u8 *)arg0+(M2C_FIELD(arg0,s32 *,0x18))*4,void **,0x418),s32 *,0x14)==1)break;
  if(M2C_FIELD(arg0,s32 *,0x1c)==0) {
- for(i=0;i<5;i++){index=FindHBMEntry(lbl_803D8110,i+6,7);HBMStartAnimation(M2C_FIELD((u8 *)arg0+(index)*4,void **,0x2f0));}
+ for(i=0;i<5;i++){index=FindHBMEntry((const s32 *)lbl_803D8110,i+6,7);HBMStartAnimation(M2C_FIELD((u8 *)arg0+(index)*4,void **,0x2f0));}
  fn_803238E0(arg0);M2C_FIELD(M2C_FIELD(arg0,void **,0x450),s32 *,0x18)=2;HBMStartAnimation(M2C_FIELD((u8 *)arg0+(14)*4,void **,0x418));
  }
  for(i=0;i<4;i++)if(!self[i+0x80])break;
@@ -2419,8 +2661,8 @@ case 7:
 case 8:
  if(M2C_FIELD(M2C_FIELD((u8 *)arg0+(M2C_FIELD(arg0,s32 *,0x18))*4,void **,0x418),s32 *,0x14)==1)break;
  if(M2C_FIELD(arg0,s32 *,0x18)==13){
- index=FindHBMEntry(lbl_803D8110,17,12);HBMStartAnimation(M2C_FIELD((u8 *)arg0+(index)*4,void **,0x2f0));
- index=FindHBMEntry(lbl_803D8110,18,12);HBMStartAnimation(M2C_FIELD((u8 *)arg0+(index)*4,void **,0x2f0));
+ index=FindHBMEntry((const s32 *)lbl_803D8110,17,12);HBMStartAnimation(M2C_FIELD((u8 *)arg0+(index)*4,void **,0x2f0));
+ index=FindHBMEntry((const s32 *)lbl_803D8110,18,12);HBMStartAnimation(M2C_FIELD((u8 *)arg0+(index)*4,void **,0x2f0));
  layout=M2C_FIELD(M2C_FIELD(arg0,void **,0x238),HBMLayoutD5F0 **,0x10);pane=layout->FindPane((void *)lbl_80423944[2],1); M2C_FIELD(pane,u8 *,0xCF)&=0xFE;
  }else if(M2C_FIELD(arg0,s32 *,0x18)==6){layout=M2C_FIELD(M2C_FIELD(arg0,void **,0x238),HBMLayoutD5F0 **,0x10);pane=layout->FindPane((void *)lbl_80423944[0],1); M2C_FIELD(pane,u8 *,0xCF)&=0xFE;layout=M2C_FIELD(M2C_FIELD(arg0,void **,0x238),HBMLayoutD5F0 **,0x10);pane=layout->FindPane((void *)lbl_80423944[1],1); M2C_FIELD(pane,u8 *,0xCF)&=0xFE;}
  M2C_FIELD(arg0,s32 *,0x14)=2;break;
@@ -2457,8 +2699,8 @@ case 13:
 case 14:
  if(M2C_FIELD(M2C_FIELD((u8 *)arg0+(M2C_FIELD(arg0,s32 *,0x18))*4,void **,0x418),s32 *,0x14)==1)break;
  layout=M2C_FIELD(M2C_FIELD(arg0,void **,0x238),HBMLayoutD5F0 **,0x10);pane=layout->FindPane((void *)lbl_80423944[2],1); M2C_FIELD(pane,u8 *,0xCF)&=0xFE;
- if(M2C_FIELD(M2C_FIELD(arg0,void **,0x4),s32 *,0x18)){index=FindHBMEntry(lbl_803D8110,3,1);M2C_FIELD(arg0,s32 *,0x18)=index;}
- else{index=FindHBMEntry(lbl_803D8110,1,1);M2C_FIELD(arg0,s32 *,0x18)=index;}
+ if(M2C_FIELD(M2C_FIELD(arg0,void **,0x4),s32 *,0x18)){index=FindHBMEntry((const s32 *)lbl_803D8110,3,1);M2C_FIELD(arg0,s32 *,0x18)=index;}
+ else{index=FindHBMEntry((const s32 *)lbl_803D8110,1,1);M2C_FIELD(arg0,s32 *,0x18)=index;}
  HBMStartAnimation(M2C_FIELD((u8 *)arg0+(M2C_FIELD(arg0,s32 *,0x18))*4,void **,0x2f0));
  M2C_FIELD(arg0,s32 *,0x14)=16;M2C_FIELD(arg0,f32 *,0x79c)=M2C_FIELD(M2C_FIELD((u8 *)arg0+(M2C_FIELD(arg0,s32 *,0x18))*4,void **,0x2f0),f32 *,4);
  callback=M2C_FIELD(M2C_FIELD(arg0,void **,0x4),s32 (**)(s32,s32),0x14);if(callback)callback(2,(s32)M2C_FIELD(arg0,f32 *,0x79c));
@@ -2497,16 +2739,16 @@ case 17:
  {u8 *p; s32 i;for(i=0,p=(u8 *)arg0;i<4;i++,p+=4){fn_8031A160(M2C_FIELD(p,void **,0x2ac));fn_80319B00(M2C_FIELD(p,void **,0x2ac));}}
  if(M2C_FIELD(arg0,s32 *,0xb8)!=3){callback=M2C_FIELD(M2C_FIELD(arg0,void **,0x4),s32 (**)(s32,s32),0x14);if(callback)callback(4,0);}
  for(i=0;i<4;i++){
- index=FindHBMEntry(lbl_803D8110,i+31,17);M2C_FIELD(M2C_FIELD((u8 *)arg0+(index)*4,void **,0x2f0),s32 *,0x14)=0;
- index=FindHBMEntry(lbl_803D8110,i+31,18);M2C_FIELD(M2C_FIELD((u8 *)arg0+(index)*4,void **,0x2f0),s32 *,0x14)=0;
- index=FindHBMEntry(lbl_803D8110,i+31,15);M2C_FIELD(M2C_FIELD((u8 *)arg0+(index)*4,void **,0x2f0),s32 *,0x14)=0;
+ index=FindHBMEntry((const s32 *)lbl_803D8110,i+31,17);M2C_FIELD(M2C_FIELD((u8 *)arg0+(index)*4,void **,0x2f0),s32 *,0x14)=0;
+ index=FindHBMEntry((const s32 *)lbl_803D8110,i+31,18);M2C_FIELD(M2C_FIELD((u8 *)arg0+(index)*4,void **,0x2f0),s32 *,0x14)=0;
+ index=FindHBMEntry((const s32 *)lbl_803D8110,i+31,15);M2C_FIELD(M2C_FIELD((u8 *)arg0+(index)*4,void **,0x2f0),s32 *,0x14)=0;
  }
  M2C_FIELD(arg0,u8 *,0x94)=0;break;
 case 18:M2C_FIELD(arg0,s32 *,0x14)=2;break;
 
 case 19:
  if(M2C_FIELD(arg0,u8 *,0x95)){fn_8031D380((u8 *)arg0,(s32 *)arg1);M2C_FIELD(arg0,u8 *,0x95)=0;}
- if(M2C_FIELD(arg0,u8 *,0x96)){fn_8031D050(arg0);M2C_FIELD(arg0,u8 *,0x8c)=fn_802C3460()!=0;if(M2C_FIELD(arg0,u8 *,0x8c)){index=FindHBMEntry(lbl_803D8110,13,6);HBMStartAnimation(M2C_FIELD((u8 *)arg0+(index)*4,void **,0x2f0));index=FindHBMEntry(lbl_803D8110,14,8);HBMStartAnimation(M2C_FIELD((u8 *)arg0+(index)*4,void **,0x2f0));}else{index=FindHBMEntry(lbl_803D8110,13,8);HBMStartAnimation(M2C_FIELD((u8 *)arg0+(index)*4,void **,0x2f0));index=FindHBMEntry(lbl_803D8110,14,6);HBMStartAnimation(M2C_FIELD((u8 *)arg0+(index)*4,void **,0x2f0));}M2C_FIELD(arg0,u8 *,0x96)=0;}
+ if(M2C_FIELD(arg0,u8 *,0x96)){fn_8031D050(arg0);M2C_FIELD(arg0,u8 *,0x8c)=fn_802C3460()!=0;if(M2C_FIELD(arg0,u8 *,0x8c)){index=FindHBMEntry((const s32 *)lbl_803D8110,13,6);HBMStartAnimation(M2C_FIELD((u8 *)arg0+(index)*4,void **,0x2f0));index=FindHBMEntry((const s32 *)lbl_803D8110,14,8);HBMStartAnimation(M2C_FIELD((u8 *)arg0+(index)*4,void **,0x2f0));}else{index=FindHBMEntry((const s32 *)lbl_803D8110,13,8);HBMStartAnimation(M2C_FIELD((u8 *)arg0+(index)*4,void **,0x2f0));index=FindHBMEntry((const s32 *)lbl_803D8110,14,6);HBMStartAnimation(M2C_FIELD((u8 *)arg0+(index)*4,void **,0x2f0));}M2C_FIELD(arg0,u8 *,0x96)=0;}
  { s32 st=M2C_FIELD(arg0,s32 *,0x45c);
  if(st==1&&M2C_FIELD(arg0,s32 *,0x454)==M2C_FIELD(arg0,s32 *,0x458)) k=1;
  else if(st==2&&M2C_FIELD(arg0,s32 *,0x454)==0) k=1; else k=0; }
@@ -2539,7 +2781,7 @@ case 19:
  {s32 a,b,c,d,k; const s32 *table; s32 scan; s32 index=M2C_FIELD(arg0,s32 *,0x70);
  if(index){
  k=1;
- for(scan=0,table=lbl_803D8110;scan<74;table+=2,scan++) { if(table[0]==4 && table[1]==2) { a=scan; goto found_a; } } a=-1; found_a:;for(scan=0,table=lbl_803D8110;scan<74;table+=2,scan++) { if(table[0]==5 && table[1]==3) { b=scan; goto found_b; } } b=-1; found_b:;for(scan=0,table=lbl_803D8110;scan<74;table+=2,scan++) { if(table[0]==4 && table[1]==19) { c=scan; goto found_c; } } c=-1; found_c:;d=FindHBMEntry(lbl_803D8110,5,20);
+ for(scan=0,table=(const s32 *)lbl_803D8110;scan<74;table+=2,scan++) { if(table[0]==4 && table[1]==2) { a=scan; goto found_a; } } a=-1; found_a:;for(scan=0,table=(const s32 *)lbl_803D8110;scan<74;table+=2,scan++) { if(table[0]==5 && table[1]==3) { b=scan; goto found_b; } } b=-1; found_b:;for(scan=0,table=(const s32 *)lbl_803D8110;scan<74;table+=2,scan++) { if(table[0]==4 && table[1]==19) { c=scan; goto found_c; } } c=-1; found_c:;d=FindHBMEntry((const s32 *)lbl_803D8110,5,20);
  if(!(M2C_FIELD(arg0,s32 *,0x14)==2 && M2C_FIELD(M2C_FIELD((u8 *)arg0+(a)*4,void **,0x2f0),s32 *,0x14)!=1 && M2C_FIELD(M2C_FIELD((u8 *)arg0+(b)*4,void **,0x2f0),s32 *,0x14)!=1 && M2C_FIELD(M2C_FIELD((u8 *)arg0+(c)*4,void **,0x2f0),s32 *,0x14)!=1 && M2C_FIELD(M2C_FIELD((u8 *)arg0+(d)*4,void **,0x2f0),s32 *,0x14)!=1)) k=0;
  if(k){
  if(index && index!=M2C_FIELD(arg0,s32 *,0x78)){HBMStartAnimation(M2C_FIELD((u8 *)arg0+(index)*4,void **,0x2f0));M2C_FIELD(arg0,s32 *,0x78)=M2C_FIELD(arg0,s32 *,0x70);}
@@ -2584,10 +2826,10 @@ M2C_FIELD(p,u8 *,0xCF)=M2C_FIELD(p,u8 *,0xCF)&0xFE;
 }
 }
 if(M2C_FIELD((u8 *)arg0+arg1*24,u8 *,0x1C0)<2) {
-{s32 k; const s32 *tbl=lbl_803D8110; for(k=0;k<74;tbl+=2,k++) { if(arg1+31==tbl[0] && tbl[1]==21) { i=k; goto found21; } } i=-1; } found21:
+{s32 k; const s32 *tbl=(const s32 *)lbl_803D8110; for(k=0;k<74;tbl+=2,k++) { if(arg1+31==tbl[0] && tbl[1]==21) { i=k; goto found21; } } i=-1; } found21:
 list=*(struct List *)((u8 *)arg0+i*4+0x2F0); fn_80317BF0(list.p); M2C_FIELD(list.p,s32 *,0x14)=1;
 } else {
-{s32 k; const s32 *tbl=lbl_803D8110; for(k=0;k<74;tbl+=2,k++) { if(arg1+31==tbl[0] && tbl[1]==17) { i=k; goto found17; } } i=-1; } found17:
+{s32 k; const s32 *tbl=(const s32 *)lbl_803D8110; for(k=0;k<74;tbl+=2,k++) { if(arg1+31==tbl[0] && tbl[1]==17) { i=k; goto found17; } } i=-1; } found17:
 list=*(struct List *)((u8 *)arg0+i*4+0x2F0); fn_80317BF0(list.p); M2C_FIELD(list.p,s32 *,0x14)=1;
 }
 if(M2C_FIELD(arg0,s32 *,0x7C)<100) M2C_FIELD(arg0,s32 *,0x7C)=0;
@@ -2743,291 +2985,159 @@ void fn_8031F850(s32 arg0, s32 arg1) {
 #pragma dont_inline on
 #pragma opt_lifetimes on
 #pragma dont_inline on
-#pragma cplusplus off
-void fn_8031F890(void *arg0, void *arg1);
-#pragma cplusplus reset
-#pragma cplusplus off
-#pragma cplusplus reset
-#pragma cplusplus off
-#pragma cplusplus reset
-void fn_8031F890(void *arg0, void *arg1) {
-
-    extern M2C_UNK lbl_804E7368[24];
-    s32 fn_802C2DB0(s32, void *);
-    f32 fn_8032F2C0(f32, f32);
-    void fn_80326C40(void *, void *);
-    void OSSetAlarmUserData(void *, s32);
-    M2C_UNK OSCancelAlarm(void *);
-    void fn_803201F0(void *, s32);
-    void OSSetAlarm(void *, s64, void (*)(void *, void *));
-    s32 k, n, r;
-    u8 *entry;
-    u8 *obj;
-    u8 *entry2;
-    u8 *anim;
-    u8 *alarmA;
-    u32 hi;
-    u8 *alarmB;
-    u8 *names,*name;
-    u8 *o2, *o3;
-    s32 (*cb)(s32, s32);
-    HBMVec3 v[4];
-    f32 m[4];
-    HBMPointerPosition dir;
-    HBMPointerPosition xy;
-    u8 buf[8];
-    f32 z, x, y;
-    f32 c334, c2e0, c33c, c338, c31c;
-    u8 *strs = lbl_80422F60;
-    s32 i;
-
-    if (M2C_FIELD(arg0, s32 *, 0x45C) == 1) {
-        M2C_FIELD(arg0, s32 *, 0x454)++;
-    } else if (M2C_FIELD(arg0, s32 *, 0x45C) == 2) {
-        M2C_FIELD(arg0, s32 *, 0x454)--;
-    }
-    if (M2C_FIELD(arg0, s32 *, 0x454) < 0) {
-        M2C_FIELD(arg0, s32 *, 0x454) = 0;
-    } else if (M2C_FIELD(arg0, s32 *, 0x454) > M2C_FIELD(arg0, s32 *, 0x458)) {
-        M2C_FIELD(arg0, s32 *, 0x454) = M2C_FIELD(arg0, s32 *, 0x458);
-    }
-
-    c334 = 5.0f;
-    c31c = 0.5f;
-    (void) 15.0f;
-    c33c = 1.40625f;
-    c2e0 = 0.0f;
-    c338 = 15.0f;
-
-    entry = (u8 *) arg1;
-    obj = (u8 *) arg0;
-    entry2 = (u8 *) arg1;
-    anim = (u8 *) arg0 + 0x1AC;
-    alarmA = (u8 *) arg0 + 0x468;
-    alarmB = (u8 *) arg0 + 0x528;
-
-    names = strs + 0xAF0;
-    i = 0;
-    hi = 0;
-    do {
-        if (M2C_FIELD(entry, void **, 0) != NULL) {
-            s32 state = (s8) M2C_FIELD(M2C_FIELD(entry, u8 **, 0), u8 *, 0x5D);
-
-            if (state != -1) {
-                if (M2C_FIELD(obj, s32 *, 0x58) >
-                    (s32) (c31c + c334 / M2C_FIELD(M2C_FIELD(*(void **) lbl_804E7368, void **, 4), f32 *, 0x30))) {
-                    if (state == 0 || state == -7) {
-                        s32 en;
-                        if (M2C_FIELD(entry, u32 *, 0xC) != 2 || M2C_FIELD(M2C_FIELD(entry, void **, 0), u8 *, 0x5C) != 2) {
-                            if ((s8) M2C_FIELD(M2C_FIELD(entry, void **, 0), u8 *, 0x5E) > 0) en = 1;
-                            else en = 0;
-                        } else en = 1;
-                        fn_80319B80(M2C_FIELD(obj, void **, 0x2AC), entry2, en);
-                        if (M2C_FIELD(M2C_FIELD(arg0, void **, 4), s32 *, 0x20) == 0) {
+#pragma push
+#pragma dont_inline off
+#pragma opt_lifetimes on
 #pragma cplusplus on
-                            o2 = (u8 *) ((VBinder *) M2C_FIELD(M2C_FIELD(obj, void **, 0x23C), void **, 0x10))->s13(M2C_FIELD(strs + 0x58, void **, 0), 1);
-#pragma cplusplus reset
-                            M2C_FIELD(o2, u8 *, 0xCF) = (M2C_FIELD(o2, u8 *, 0xCF) & 0xFE) | 1;
+extern "C" {
+s32 fn_802C2DB0(s32, void *);
+f32 fn_8032F2C0(f32, f32);
+void OSSetAlarmUserData(void *, s32);
+M2C_UNK OSCancelAlarm(void *);
+void OSSetAlarm(void *, s64, void (*)(void *, void *));
+void fn_803201F0(void *, s32);
+}
+extern "C" const hbm21::Rect fn_80326C40(const hbm21::Layout *);
+static void update_posController(hbm21::HomeButton *self, int id) {
+    hbm21::HBController *pCon = ((hbm21::HBController *(*)(hbm21::Controller *))fn_8031A0E0)(self->mpController[id]);
+    hbm21::Rect layoutRect = fn_80326C40(self->mpLayout);
+    f32 x = pCon->x * layoutRect.right;
+    f32 y = pCon->y * layoutRect.bottom;
+    hbm21::VEC2 pos(x, y);
+    self->mpCursorLayout[id]->GetRootPane()->FindPaneByName((const char *)lbl_80422FB8, true)->SetTranslate(pos);
+}
+/* HomeButton::update (tp HBMBase.cpp, newer: frame-rate scaled draw delay, wpad_err -7, m088, the speaker alarm and
+   the cursor position update inlined) */
+extern "C" void fn_8031F890(hbm21::HomeButton *self, const hbm21::HBMControllerData *pController) {
+#define IsValidDevType_(x) ((x)->use_devtype != 2 || (x)->kpad->dev_type != 2)
+#define IsValidDevType2_(x) ((x)->use_devtype == 2 && (x)->kpad->dev_type == 2)
+    extern M2C_UNK lbl_804E7368[24];
+    int i, anm_no;
+
+    self->mFader.calc();
+
+    for (i = 0; i < 4; i++) {
+        if (pController->wiiCon[i].kpad) {
+            if (pController->wiiCon[i].kpad->wpad_err != -1) {
+                if (self->mPadDrawTime[i] > (int)(0.5f + 5.0f / (*(hbm21::HomeButton **)lbl_804E7368)->mpHBInfo->frameDelta)) {
+                    if (pController->wiiCon[i].kpad->wpad_err == 0 || pController->wiiCon[i].kpad->wpad_err == -7) {
+                        bool pointerEnableFlag;
+                        if (IsValidDevType_(&pController->wiiCon[i])) {
+                            if (pController->wiiCon[i].kpad->dpd_valid_fg > 0) {
+                                pointerEnableFlag = true;
+                            } else {
+                                pointerEnableFlag = false;
+                            }
+                        } else {
+                            pointerEnableFlag = true;
+                        }
+                        fn_80319B80(self->mpController[i], (void *)&pController->wiiCon[i], pointerEnableFlag);
+                        if (!self->mpHBInfo->cursor) {
+                            self->mpCursorLayout[i]->GetRootPane()->FindPaneByName((const char *)lbl_80422FB8, true)->SetVisible(true);
                         }
                     }
                 } else {
-                    M2C_FIELD(obj, s32 *, 0x58)++;
+                    self->mPadDrawTime[i]++;
                 }
-                if ((M2C_FIELD(entry, u32 *, 0xC) != 2 || M2C_FIELD(M2C_FIELD(entry, void **, 0), u8 *, 0x5C) != 2)
-                    && (s8) M2C_FIELD(M2C_FIELD(entry, void **, 0), u8 *, 0x5E) <= 0) {
-                    r = fn_802C2DB0(i, buf);
-                    if ((s8) M2C_FIELD(M2C_FIELD(entry, void **, 0), u8 *, 0x5D) != -2 && r != -2) {
-                        fn_80319D30(M2C_FIELD(obj, void **, 0x2AC));
+                if (IsValidDevType_(&pController->wiiCon[i]) && pController->wiiCon[i].kpad->dpd_valid_fg <= 0) {
+                    s32 result;
+                    u32 type;
+                    result = fn_802C2DB0(i, &type);
+                    if (pController->wiiCon[i].kpad->wpad_err != -2 && result != -2) {
+                        fn_80319D30(self->mpController[i]);
                     }
                 }
             } else {
-                fn_80319D30(M2C_FIELD(obj, void **, 0x2AC));
-                if (M2C_FIELD(M2C_FIELD(arg0, void **, 4), s32 *, 0x20) == 0) {
-#pragma cplusplus on
-                    o2 = (u8 *) ((VBinder *) M2C_FIELD(M2C_FIELD(obj, void **, 0x23C), void **, 0x10))->s13(M2C_FIELD(strs + 0x58, void **, 0), 1);
-#pragma cplusplus reset
-                    M2C_FIELD(o2, u8 *, 0xCF) &= 0xFE;
+                fn_80319D30(self->mpController[i]);
+                if (!self->mpHBInfo->cursor) {
+                    self->mpCursorLayout[i]->GetRootPane()->FindPaneByName((const char *)lbl_80422FB8, true)->SetVisible(false);
                 }
             }
-            if (M2C_FIELD((u8 *) ((u32) arg0 + i), u8 *, 0x80) == 0) {
-                M2C_FIELD(arg0, s32 *, 0x88) = i;
-                M2C_FIELD((u8 *) ((u32) arg0 + i), u8 *, 0x80) = 1;
-                fn_8031A190(M2C_FIELD(obj, void **, 0x2AC), (s32) anim);
-                {
-                    const s32 *tbl = lbl_803D8110;
-                    for (k = 0; k < 74; tbl += 2, k++) {
-                        if (i + 0x1F == tbl[0] && tbl[1] == 0x11) { n = k; goto found11; }
-                    }
-                    n = -1;
-                found11:
-                    o3 = M2C_FIELD((u8 *) arg0 + n * 4, void **, 0x2F0);
-                    fn_80317BF0(o3);
-                    M2C_FIELD(o3, s32 *, 0x14) = 1;
-                }
-                {
-                    const s32 *tbl = lbl_803D8110;
-                    for (k = 0; k < 74; tbl += 2, k++) {
-                        if (i + 0x1F == tbl[0] && tbl[1] == 0x12) { n = k; goto found12; }
-                    }
-                    n = -1;
-                found12:
-                    M2C_FIELD(M2C_FIELD((u8 *) arg0 + n * 4, void **, 0x2F0), s32 *, 0x14) = 0;
-                }
-                {
-                    const s32 *tbl = lbl_803D8110;
-                    for (k = 0; k < 74; tbl += 2, k++) {
-                        if (i + 0x1F == tbl[0] && tbl[1] == 0xF) { n = k; goto found0F; }
-                    }
-                    n = -1;
-                found0F:
-                    o3 = M2C_FIELD((u8 *) arg0 + n * 4, void **, 0x2F0);
-                    fn_80317BF0(o3);
-                    M2C_FIELD(o3, s32 *, 0x14) = 1;
-                }
-                cb = M2C_FIELD(M2C_FIELD(arg0, void **, 4), s32(**)(s32, s32), 0x14);
-                r = 0;
-                if (cb != NULL) r = cb(5, i + 0x11);
-                if (r == 0) fn_8031B010(i + 0x11);
-                fn_80319D50(M2C_FIELD(obj, void **, 0x2AC));
-                fn_8031A0F0(M2C_FIELD(obj, void **, 0x2AC));
-                OSSetAlarmUserData(alarmA, (s32) M2C_FIELD(obj, void **, 0x2AC));
-                OSCancelAlarm(alarmA);
-                OSSetAlarm(alarmA, (*(u32 *) 0x800000F8 / 4 / 1000) * 300, (void (*)(void *, void *)) fn_8031F750);
-                OSSetAlarmUserData(alarmB, hi | (i + 2));
-                OSCancelAlarm(alarmB);
-                OSSetAlarm(alarmB, (*(u32 *) 0x800000F8 / 4 / 1000) * 400, (void (*)(void *, void *)) fn_8031F660);
+
+            if (!self->mControllerFlag[i]) {
+                self->m088 = i;
+                self->mControllerFlag[i] = true;
+                fn_8031A190(self->getController(i), (s32)&self->mWpadInfo[i]);
+                anm_no = self->findGroupAnimator(i + 31, 17);
+                self->mpGroupAnmController[anm_no]->start();
+                anm_no = self->findGroupAnimator(i + 31, 18);
+                self->mpGroupAnmController[anm_no]->stop();
+                anm_no = self->findGroupAnimator(i + 31, 15);
+                self->mpGroupAnmController[anm_no]->start();
+                self->play_sound(i + 17);
+                fn_80319D50(self->getController(i));
+                self->getController(i)->startMotor();
+                OSSetAlarmUserData(&self->mAlarm[i], (s32)self->getController(i));
+                OSCancelAlarm(&self->mAlarm[i]);
+                OSSetAlarm(&self->mAlarm[i], (*(u32 *)0x800000F8 / 4 / 1000) * 300, (void (*)(void *, void *))fn_8031F750);
+                OSSetAlarmUserData(&self->mSpeakerAlarm[i], (i << 16) | (i + 2));
+                OSCancelAlarm(&self->mSpeakerAlarm[i]);
+                OSSetAlarm(&self->mSpeakerAlarm[i], (*(u32 *)0x800000F8 / 4 / 1000) * 400, (void (*)(void *, void *))fn_8031F660);
             }
-            state = (s8) M2C_FIELD(M2C_FIELD(entry, u8 **, 0), u8 *, 0x5D);
-            if (state == 0 || state == -7) {
-                if (M2C_FIELD(entry, u32 *, 0xC) == 2 && M2C_FIELD(M2C_FIELD(entry, void **, 0), u8 *, 0x5C) == 2) {
-                    z = c338;
-                    v[2].x = c2e0;
-                    v[2].y = c2e0;
-                    v[2].z = z;
-                    v[3].x = c2e0;
-                    v[3].y = c2e0;
-                    v[3].z = z;
+
+            if (pController->wiiCon[i].kpad->wpad_err == 0 || pController->wiiCon[i].kpad->wpad_err == -7) {
+                hbm21::VEC3 vec;
+                if (IsValidDevType2_(&pController->wiiCon[i])) {
+                    vec = hbm21::VEC3(0.0f, 0.0f, 15.0f);
                 } else {
-                    dir = *(HBMPointerPosition *) (M2C_FIELD(entry, u8 **, 0) + 0x34);
-                    z = c33c * fn_8032F2C0(-dir.y, dir.x);
-                    v[1].x = c2e0;
-                    v[1].y = c2e0;
-                    v[1].z = z;
-                    v[3].x = c2e0;
-                    v[3].y = c2e0;
-                    v[3].z = z;
+                    hbm21::Vec2C v = pController->wiiCon[i].kpad->horizon;
+                    f32 mRad = fn_8032F2C0(-v.y, v.x) * 1.40625f;
+                    vec = hbm21::VEC3(0.0f, 0.0f, mRad);
                 }
-                if (M2C_FIELD(M2C_FIELD(arg0, void **, 4), s32 *, 0x20) == 0) {
-#pragma cplusplus on
-                    o2 = (u8 *) ((VBinder *) M2C_FIELD(M2C_FIELD(obj, void **, 0x23C), void **, 0x10))->s13(M2C_FIELD(strs + 0x64, void **, 0), 1);
-#pragma cplusplus reset
-                    M2C_FIELD(o2, f32 *, 0x38) = v[3].x;
-                    M2C_FIELD(o2, f32 *, 0x3C) = v[3].y;
-                    M2C_FIELD(o2, f32 *, 0x40) = v[3].z;
-#pragma cplusplus on
-                    o2 = (u8 *) ((VBinder *) M2C_FIELD(M2C_FIELD(obj, void **, 0x23C), void **, 0x10))->s13(M2C_FIELD(strs + 0x70, void **, 0), 1);
-#pragma cplusplus reset
-                    M2C_FIELD(o2, f32 *, 0x38) = v[3].x;
-                    M2C_FIELD(o2, f32 *, 0x3C) = v[3].y;
-                    M2C_FIELD(o2, f32 *, 0x40) = v[3].z;
+                if (!self->mpHBInfo->cursor) {
+                    self->mpCursorLayout[i]->GetRootPane()->FindPaneByName((const char *)lbl_80422FC4[0], true)->SetRotate(vec);
+                    self->mpCursorLayout[i]->GetRootPane()->FindPaneByName((const char *)lbl_80422FD0[0], true)->SetRotate(vec);
                 }
-                if (M2C_FIELD(arg0, s32 *, 0x7C) > 0x64) {
-                    fn_8031A190(M2C_FIELD(obj, void **, 0x2AC), (s32) anim);
+                if (self->mGetPadInfoTime > 100) {
+                    fn_8031A190(self->getController(i), (s32)&self->mWpadInfo[i]);
                 }
-                fn_803201F0(arg0, i);
-                if (M2C_FIELD(M2C_FIELD(arg0, void **, 4), s32 *, 0x20) == 0) {
-                    o3 = ((u8 *(*)(void *)) fn_8031A0E0)(M2C_FIELD(obj, void **, 0x2AC));
-                    fn_80326C40(m, M2C_FIELD(arg0, void **, 0x238));
-                    xy.x = M2C_FIELD(o3, f32 *, 0x8) * m[2];
-                    xy.y = M2C_FIELD(o3, f32 *, 0xC) * m[3];
-#pragma cplusplus on
-                    o2 = (u8 *) ((VBinder *) M2C_FIELD(M2C_FIELD(obj, void **, 0x23C), void **, 0x10))->s13(M2C_FIELD(strs + 0x58, void **, 0), 1);
-#pragma cplusplus reset
-                    x = xy.x; y = xy.y;
-                    M2C_FIELD(o2, f32 *, 0x2C) = x;
-                    M2C_FIELD(o2, f32 *, 0x30) = y;
-                    v[0].x = x;
-                    v[0].y = y;
-                    v[0].z = c2e0;
-                    M2C_FIELD(o2, f32 *, 0x34) = v[0].z;
+                fn_803201F0(self, i);
+                if (!self->mpHBInfo->cursor) {
+                    update_posController(self, i);
                 }
             }
-            if (fn_8031A250((s32 *) M2C_FIELD(obj, void **, 0x2AC)) != 0) {
-                fn_8031F2F0(arg0, i);
+
+            if (fn_8031A250((s32 *)self->getController(i))) {
+                fn_8031F2F0(self, i);
             }
         } else {
-            u8 *o = (u8 *) ((u32) arg0 + i);
-            if (M2C_FIELD(o, u8 *, 0x80) != 0) {
-                {
-                    const s32 *tbl = lbl_803D8110;
-                    for (k = 0; k < 74; tbl += 2, k++) {
-                        if (i + 0x1F == tbl[0] && tbl[1] == 0x11) { n = k; goto found11b; }
-                    }
-                    n = -1;
-                found11b:
-                    o3 = M2C_FIELD((u8 *) arg0 + n * 4, void **, 0x2F0);
-                    fn_80317BF0(o3);
-                    M2C_FIELD(o3, s32 *, 0x14) = 1;
+            if (self->mControllerFlag[i]) {
+                anm_no = self->findGroupAnimator(i + 31, 17);
+                self->mpGroupAnmController[anm_no]->start();
+                anm_no = self->findGroupAnimator(i + 31, 18);
+                self->mpGroupAnmController[anm_no]->start();
+                for (int j = 0; j < 4; j++) {
+                    self->mpLayout->GetRootPane()->FindPaneByName(((const char *(*)[4])lbl_80423A50)[i][j], true)->SetVisible(false);
                 }
-                {
-                    const s32 *tbl = lbl_803D8110;
-                    for (k = 0; k < 74; tbl += 2, k++) {
-                        if (i + 0x1F == tbl[0] && tbl[1] == 0x12) { n = k; goto found12b; }
-                    }
-                    n = -1;
-                found12b:
-                    o3 = M2C_FIELD((u8 *) arg0 + n * 4, void **, 0x2F0);
-                    fn_80317BF0(o3);
-                    M2C_FIELD(o3, s32 *, 0x14) = 1;
+                if (!self->mpHBInfo->cursor) {
+                    self->mpCursorLayout[i]->GetRootPane()->FindPaneByName((const char *)lbl_80422FB8, true)->SetVisible(false);
                 }
-                {
-                    s32 j;
-                    for (j = 0, name=names; j < 4; j++, name+=4) {
-#pragma cplusplus on
-                        o2 = (u8 *) ((VBinder *) M2C_FIELD(M2C_FIELD(arg0, void **, 0x238), void **, 0x10))->s13(M2C_FIELD(name, void **, 0), 1);
-#pragma cplusplus reset
-                        M2C_FIELD(o2, u8 *, 0xCF) &= 0xFE;
-                    }
-                }
-                if (M2C_FIELD(M2C_FIELD(arg0, void **, 4), s32 *, 0x20) == 0) {
-#pragma cplusplus on
-                    o2 = (u8 *) ((VBinder *) M2C_FIELD(M2C_FIELD(obj, void **, 0x23C), void **, 0x10))->s13(M2C_FIELD(strs + 0x58, void **, 0), 1);
-#pragma cplusplus reset
-                    M2C_FIELD(o2, u8 *, 0xCF) &= 0xFE;
-                }
-                M2C_FIELD(obj, s32 *, 0x58) = 0;
-                M2C_FIELD(o, u8 *, 0x80) = 0;
-                fn_80319D30(M2C_FIELD(obj, void **, 0x2AC));
-                fn_80319D10(M2C_FIELD(obj, void **, 0x2AC));
-                fn_80319D60(M2C_FIELD(obj, void **, 0x2AC));
+                self->mPadDrawTime[i] = 0;
+                self->mControllerFlag[i] = false;
+                fn_80319D30(self->mpController[i]);
+                fn_80319D10(self->mpController[i]);
+                fn_80319D60(self->mpController[i]);
             }
             if (i < 0) {
-                for (k = 0; k < 8; k++) {
-#pragma cplusplus on
-                    ((VHBM250 *) M2C_FIELD(arg0, void **, 0x250))->s10(k, 0, 0, 0, 0, -10000.0f, -10000.0f);
-#pragma cplusplus reset
+                for (int k = 0; k < 8; k++) {
+                    self->mpPaneManager->update(k, 0, 0, 0, NULL, -10000.0f, -10000.0f);
                 }
             } else {
-#pragma cplusplus on
-                ((VHBM250 *) M2C_FIELD(arg0, void **, 0x250))->s10(i, 0, 0, 0, 0, -10000.0f, -10000.0f);
-#pragma cplusplus reset
+                self->mpPaneManager->update(i, 0, 0, 0, NULL, -10000.0f, -10000.0f);
             }
         }
-        hi += 0x10000;
-        alarmB += 0x30;
-        names += 0x10;
-        entry += 0x10;
-        obj += 4;
-        entry2 += 0x10;
-        anim += 0x18;
-        alarmA += 0x30;
-    } while (++i < 4);
-    if (M2C_FIELD(arg0, s32 *, 0x7C) > 0x64) {
-        M2C_FIELD(arg0, s32 *, 0x7C) = 0;
-    } else {
-        M2C_FIELD(arg0, s32 *, 0x7C)++;
     }
+
+    if (self->mGetPadInfoTime > 100) {
+        self->mGetPadInfoTime = 0;
+    } else {
+        self->mGetPadInfoTime++;
+    }
+#undef IsValidDevType2_
+#undef IsValidDevType_
 }
+#pragma cplusplus reset
+#pragma pop
 
 #pragma push
 #pragma dont_inline off
@@ -3076,11 +3186,11 @@ extern "C" void fn_803201F0(void *arg0, s32 arg1) {
    if (btn & 0x1000) {
     if (M2C_FIELD(arg0,s32*,0x84) > 0) {
      M2C_FIELD(arg0,s32*,0x84)--;
-     k = FindHBMEntryCount(lbl_803D8110, 74, M2C_FIELD(arg0,s32*,0x84) + 21, 10);
+     k = FindHBMEntryCount((const s32 *)lbl_803D8110, 74, M2C_FIELD(arg0,s32*,0x84) + 21, 10);
      M2C_FIELD(M2C_FIELD((u8*)arg0+k*4,void**,0x2F0),s32*,0x14) = 0;
-     k = FindHBMEntryCount(lbl_803D8110, 74, M2C_FIELD(arg0,s32*,0x84) + 21, 9);
+     k = FindHBMEntryCount((const s32 *)lbl_803D8110, 74, M2C_FIELD(arg0,s32*,0x84) + 21, 9);
      obj = M2C_FIELD((u8*)arg0+k*4,u8**,0x2F0); fn_80317BF0(obj); M2C_FIELD(obj,s32*,0x14) = 1;
-     k = FindHBMEntry(lbl_803D8110, 11, 5);
+     k = FindHBMEntry((const s32 *)lbl_803D8110, 11, 5);
      obj = M2C_FIELD((u8*)arg0+k*4,u8**,0x2F0); fn_80317BF0(obj); M2C_FIELD(obj,s32*,0x14) = 1;
      if (M2C_FIELD(arg0,s32*,0x84) == 0) {
       HBMNotify(arg0, 12);
@@ -3094,12 +3204,12 @@ extern "C" void fn_803201F0(void *arg0, s32 arg1) {
     }
    } else if (btn & 0x10) {
     if (M2C_FIELD(arg0,s32*,0x84) < 10) {
-     k = FindHBMEntryCount(lbl_803D8110, 74, M2C_FIELD(arg0,s32*,0x84) + 21, 9);
+     k = FindHBMEntryCount((const s32 *)lbl_803D8110, 74, M2C_FIELD(arg0,s32*,0x84) + 21, 9);
      M2C_FIELD(M2C_FIELD((u8*)arg0+k*4,void**,0x2F0),s32*,0x14) = 0;
-     k = FindHBMEntryCount(lbl_803D8110, 74, M2C_FIELD(arg0,s32*,0x84) + 21, 10);
+     k = FindHBMEntryCount((const s32 *)lbl_803D8110, 74, M2C_FIELD(arg0,s32*,0x84) + 21, 10);
      obj = M2C_FIELD((u8*)arg0+k*4,u8**,0x2F0); fn_80317BF0(obj); M2C_FIELD(obj,s32*,0x14) = 1;
      M2C_FIELD(arg0,s32*,0x84)++;
-     k = FindHBMEntry(lbl_803D8110, 12, 5);
+     k = FindHBMEntry((const s32 *)lbl_803D8110, 12, 5);
      obj = M2C_FIELD((u8*)arg0+k*4,u8**,0x2F0); fn_80317BF0(obj); M2C_FIELD(obj,s32*,0x14) = 1;
      if (M2C_FIELD(arg0,s32*,0x84) == 10) {
       HBMNotify(arg0, 11);
@@ -3196,481 +3306,406 @@ break;
 
 #pragma push
 #pragma dont_inline off
-#pragma inline_depth(8)
-#pragma opt_common_subs off
-#pragma scheduling 7400
-#pragma cplusplus off
-void fn_80320D60(void *a0, s32 a1, void *a2);
-s32 fn_80323B50(void *, void *);
-#pragma cplusplus reset
-#pragma push
-#pragma scheduling 750
-void fn_80320D60(void *a0, s32 a1, void *a2) {
-    s32 idx;
-    const f32 *const pool = lbl_803D80A8;
-    void *obj;
-    BOOL played;
-    s32 k, st, st1, mode, state;
-    BOOL en;
+#pragma opt_lifetimes on
+#pragma cplusplus on
+extern "C" s32 fn_80323B50(void *, void *);
+/* HomeButton::startPointEvent (tp HBMBase.cpp; setForcusSE and play_sound inlined) */
+extern "C" void fn_80320D60(hbm21::HomeButton *self, const char *pPane, void *pData) {
+    int anm_no;
+    int btn_no = fn_80323B50(self, (void *)pPane);
+    hbm21::HBController *pCon = static_cast<hbm21::HBController *>(pData);
+    bool onFlag = false;
 
-    idx = fn_80323B50((void *)a0, (void *)a1);
-    played = 0;
-    state = M2C_FIELD(a0, s32 *, 0x14);
-    if (state == 2 && idx != -1 && M2C_FIELD((u8 *)a0 + idx * 4, s32 *, 0x20) == 0) {
-        mode = M2C_FIELD(a0,s32*,0);
-        if (mode!=2 && idx<M2C_FIELD(a0,s32*,0xc)) {
-            k = FindHBMEntryCount(lbl_803D80B0, M2C_FIELD(a0, s32 *, 0x10), idx, 0);
-            obj = M2C_FIELD((u8 *)a0 + k * 4, void **, 0x2C0);
-            fn_80317BF0(obj);
-            M2C_FIELD(obj, s32 *, 0x14) = 1;
-            if (M2C_FIELD(a0, s32 *, 0) == 0) {
-                if (M2C_FIELD(a0, s32 *, 0x68) > 2) {
-                    HBMNotify((void *)a0, 4);
-                    M2C_FIELD(a0, s32 *, 0x68) = 0;
-                }
-                played = 1;
+    if (self->isActive() && btn_no != -1 && !self->mPaneCounter[btn_no]) {
+        if (self->mSequence != 2 && btn_no < self->mButtonNum) {
+            anm_no = self->findAnimator(btn_no, 0);
+            self->mpAnmController[anm_no]->start();
+            if (self->mSequence == 0) {
+                self->setForcusSE();
+                onFlag = true;
             }
         } else {
-            switch (idx - M2C_FIELD(a0, s32 *, 0xC)) {
+            switch (btn_no - self->mButtonNum) {
             case 0:
-                if (mode != 0) break;
-                en = 1;
-                if (state != 2 || M2C_FIELD(M2C_FIELD(a0, void **, 0x448), s32 *, 0x14) == 1 || M2C_FIELD(M2C_FIELD(a0, void **, 0x424), s32 *, 0x14) == 1) en = 0;
-                if (en) {
-                    s32 n;
-                    obj = M2C_FIELD(a0, void **, 0x424);
-                    fn_80317BF0(obj);
-                    M2C_FIELD(obj, s32 *, 0x14) = 1;
-                    M2C_FIELD(a0, s32 *, 0x74) = 3;
-                    M2C_FIELD(a0, s32 *, 0x6C) = 0;
-                    if (M2C_FIELD(a0, s32 *, 0x68) > 2) {
-                        HBMNotify((void *)a0, 4);
-                        M2C_FIELD(a0, s32 *, 0x68) = 0;
+                if (self->mSequence == 0) {
+                    if (self->isUpBarActive()) {
+                        self->mpPairGroupAnmController[3]->start();
+                        self->mBar0AnmRevHold = 3;
+                        self->mBar0AnmRev = 0;
+                        self->setForcusSE();
+                        onFlag = true;
+                    } else {
+                        self->mBar0AnmRev = 3;
                     }
-                    played = 1;
-                } else {
-                    M2C_FIELD(a0, s32 *, 0x6C) = 3;
                 }
                 break;
             case 1:
             case 9:
-                if (mode==0) {
-                    k=FindHBMEntry(lbl_803D8110,4,2);
-                    en = 1;
-                    {
-                    s32 a = FindHBMEntryQ(lbl_803D8110, 4, 2);
-                    s32 b = FindHBMEntryQ(lbl_803D8110, 5, 3);
-                    s32 c = FindHBMEntryQ(lbl_803D8110, 4, 0x13);
-                    s32 d = FindHBMEntry(lbl_803D8110, 5, 0x14);
-                    if (state != 2
-                        || M2C_FIELD(M2C_FIELD((u8 *)a0 + a * 4, void **, 0x2F0), s32 *, 0x14) == 1
-                        || M2C_FIELD(M2C_FIELD((u8 *)a0 + b * 4, void **, 0x2F0), s32 *, 0x14) == 1
-                        || M2C_FIELD(M2C_FIELD((u8 *)a0 + c * 4, void **, 0x2F0), s32 *, 0x14) == 1
-                        || M2C_FIELD(M2C_FIELD((u8 *)a0 + d * 4, void **, 0x2F0), s32 *, 0x14) == 1) en = 0;
-                    }
-                    if (en) {
-                        obj = M2C_FIELD((u8 *)a0 + k * 4, void **, 0x2F0);
-                        fn_80317BF0(obj);
-                        M2C_FIELD(obj, s32 *, 0x14) = 1;
-                        M2C_FIELD(a0, s32 *, 0x78) = k;
-                        M2C_FIELD(a0, s32 *, 0x70) = 0;
-                        if (M2C_FIELD(a0, s32 *, 0x68) > 2) {
-                            HBMNotify((void *)a0, 4);
-                            M2C_FIELD(a0, s32 *, 0x68) = 0;
-                        }
-                        played = 1;
+                if (self->mSequence == 0) {
+                    anm_no = self->findGroupAnimator(4, 2);
+                    if (self->isDownBarActive()) {
+                        self->mpGroupAnmController[anm_no]->start();
+                        self->mBar1AnmRevHold = anm_no;
+                        self->mBar1AnmRev = 0;
+                        self->setForcusSE();
+                        onFlag = true;
                     } else {
-                        M2C_FIELD(a0, s32 *, 0x70) = k;
+                        self->mBar1AnmRev = anm_no;
                     }
-                } else if (mode==1) {
-                    k=FindHBMEntry(lbl_803D8110,4,19);
-                    en = 1;
-                    {
-                    s32 a = FindHBMEntryQ(lbl_803D8110, 4, 2);
-                    s32 b = FindHBMEntryQ(lbl_803D8110, 5, 3);
-                    s32 c = FindHBMEntryQ(lbl_803D8110, 4, 0x13);
-                    s32 d = FindHBMEntry(lbl_803D8110, 5, 0x14);
-                    if (state != 2
-                        || M2C_FIELD(M2C_FIELD((u8 *)a0 + a * 4, void **, 0x2F0), s32 *, 0x14) == 1
-                        || M2C_FIELD(M2C_FIELD((u8 *)a0 + b * 4, void **, 0x2F0), s32 *, 0x14) == 1
-                        || M2C_FIELD(M2C_FIELD((u8 *)a0 + c * 4, void **, 0x2F0), s32 *, 0x14) == 1
-                        || M2C_FIELD(M2C_FIELD((u8 *)a0 + d * 4, void **, 0x2F0), s32 *, 0x14) == 1) en = 0;
-                    }
-                    if (en) {
-                        obj = M2C_FIELD((u8 *)a0 + k * 4, void **, 0x2F0);
-                        fn_80317BF0(obj);
-                        M2C_FIELD(obj, s32 *, 0x14) = 1;
-                        M2C_FIELD(a0, s32 *, 0x78) = k;
-                        M2C_FIELD(a0, s32 *, 0x70) = 0;
-                        if (M2C_FIELD(a0, s32 *, 0x68) > 2) {
-                            HBMNotify((void *)a0, 4);
-                            M2C_FIELD(a0, s32 *, 0x68) = 0;
-                        }
-                        played = 1;
+                } else if (self->mSequence == 1) {
+                    anm_no = self->findGroupAnimator(4, 19);
+                    if (self->isDownBarActive()) {
+                        self->mpGroupAnmController[anm_no]->start();
+                        self->mBar1AnmRevHold = anm_no;
+                        self->mBar1AnmRev = 0;
+                        self->setForcusSE();
+                        onFlag = true;
                     } else {
-                        M2C_FIELD(a0, s32 *, 0x70) = k;
+                        self->mBar1AnmRev = anm_no;
                     }
                 }
                 break;
-case 2: if(mode==1){ k=FindHBMEntry(lbl_803D8110,6,4); obj=M2C_FIELD((u8*)a0+k*4,void**,0x2f0); fn_80317BF0(obj); M2C_FIELD(obj,s32*,0x14)=1; if(M2C_FIELD(a0,s32*,0x68)>2){HBMNotify((void*)a0,4);M2C_FIELD(a0,s32*,0x68)=0;} played=1;} break;
-case 3: if(mode==1){ k=FindHBMEntry(lbl_803D8110,7,4); obj=M2C_FIELD((u8*)a0+k*4,void**,0x2f0); fn_80317BF0(obj); M2C_FIELD(obj,s32*,0x14)=1; if(M2C_FIELD(a0,s32*,0x68)>2){HBMNotify((void*)a0,4);M2C_FIELD(a0,s32*,0x68)=0;} played=1;} break;
-case 4: if(mode==1){ k=FindHBMEntry(lbl_803D8110,8,4); obj=M2C_FIELD((u8*)a0+k*4,void**,0x2f0); fn_80317BF0(obj); M2C_FIELD(obj,s32*,0x14)=1; if(M2C_FIELD(a0,s32*,0x68)>2){HBMNotify((void*)a0,4);M2C_FIELD(a0,s32*,0x68)=0;} played=1;} break;
-case 5: if(mode==1){ k=FindHBMEntry(lbl_803D8110,9,4); obj=M2C_FIELD((u8*)a0+k*4,void**,0x2f0); fn_80317BF0(obj); M2C_FIELD(obj,s32*,0x14)=1; if(M2C_FIELD(a0,s32*,0x68)>2){HBMNotify((void*)a0,4);M2C_FIELD(a0,s32*,0x68)=0;} played=1;} break;
-case 6: if(mode==1){ k=FindHBMEntry(lbl_803D8110,10,4); obj=M2C_FIELD((u8*)a0+k*4,void**,0x2f0); fn_80317BF0(obj); M2C_FIELD(obj,s32*,0x14)=1; if(M2C_FIELD(a0,s32*,0x68)>2){HBMNotify((void*)a0,4);M2C_FIELD(a0,s32*,0x68)=0;} played=1;} break;
-case 7: if(mode==2){ k=FindHBMEntry(lbl_803D8110,17,11); obj=M2C_FIELD((u8*)a0+k*4,void**,0x2f0); fn_80317BF0(obj); M2C_FIELD(obj,s32*,0x14)=1; if(M2C_FIELD(a0,s32*,0x68)>2){HBMNotify((void*)a0,4);M2C_FIELD(a0,s32*,0x68)=0;} played=1;} break;
-case 8: if(mode==2){ k=FindHBMEntry(lbl_803D8110,18,11); obj=M2C_FIELD((u8*)a0+k*4,void**,0x2f0); fn_80317BF0(obj); M2C_FIELD(obj,s32*,0x14)=1; if(M2C_FIELD(a0,s32*,0x68)>2){HBMNotify((void*)a0,4);M2C_FIELD(a0,s32*,0x68)=0;} played=1;} break;
+#define SPE_CASE(n, seq, pane, anm) \
+            case n: \
+                if (self->mSequence == seq) { \
+                    anm_no = self->findGroupAnimator(pane, anm); \
+                    self->mpGroupAnmController[anm_no]->start(); \
+                    self->setForcusSE(); \
+                    onFlag = true; \
+                } \
+                break;
+            SPE_CASE(2, 1, 6, 4)
+            SPE_CASE(3, 1, 7, 4)
+            SPE_CASE(4, 1, 8, 4)
+            SPE_CASE(5, 1, 9, 4)
+            SPE_CASE(6, 1, 10, 4)
+            SPE_CASE(7, 2, 17, 11)
+            SPE_CASE(8, 2, 18, 11)
+#undef SPE_CASE
             }
         }
     }
-    st = M2C_FIELD(a0, s32 *, 0xC);
-    st1 = st + 1;
-    if (idx == st1 || idx == st + 9) {
-        M2C_FIELD((u8 *)a0 + st1 * 4, s32 *, 0x20)++;
-        M2C_FIELD((u8 *)a0 + (M2C_FIELD(a0, s32 *, 0xC) + 9) * 4, s32 *, 0x20)++;
+
+    if (btn_no == self->mButtonNum + 1 || btn_no == self->mButtonNum + 9) {
+        self->mPaneCounter[self->mButtonNum + 1]++;
+        self->mPaneCounter[self->mButtonNum + 9]++;
     } else {
-        M2C_FIELD((u8 *)a0 + idx * 4, s32 *, 0x20)++;
+        self->mPaneCounter[btn_no]++;
     }
-    if (played && a2 && M2C_FIELD(M2C_FIELD((u8 *)a0 + *(s32 *)a2 * 4, void **, 0x2AC), u8 *, 0x1C) == 0
-        && M2C_FIELD((u8 *)a0 + *(s32 *)a2 * 4, f32 *, 0x220) <= 0.0f) {
-        M2C_FIELD((u8 *)a0 + *(s32 *)a2 * 4, f32 *, 0x210) = 3.0f;
-        fn_8031A0F0(M2C_FIELD((u8 *)a0 + *(s32 *)a2 * 4, void **, 0x2AC));
+
+    if (onFlag && pCon) {
+        if (!self->getController(pCon->chan)->isRumbling() && self->mOnPaneVibWaitFrame[pCon->chan] <= 0.0f) {
+            self->mOnPaneVibFrame[pCon->chan] = 3.0f;
+            self->getController(pCon->chan)->startMotor();
+        }
     }
 }
-#pragma pop
+#pragma cplusplus reset
 #pragma pop
 
 #pragma push
 #pragma dont_inline off
-#pragma always_inline on
-#pragma inline_depth(8)
-#pragma opt_lifetimes off
-#pragma cplusplus off
-void fn_80321BB0(void *arg0, s32 arg1);
+#pragma opt_lifetimes on
+#pragma cplusplus on
+extern "C" s32 fn_80323B50(void *, void *);
+/* HomeButton::startLeftEvent (tp HBMBase.cpp) */
+extern "C" void fn_80321BB0(hbm21::HomeButton *self, const char *pPane) {
+    int anm_no;
+    int btn_no = fn_80323B50(self, (void *)pPane);
+
+    if (0 < self->mPaneCounter[btn_no]) {
+        if (btn_no == self->mButtonNum + 1 || btn_no == self->mButtonNum + 9) {
+            self->mPaneCounter[self->mButtonNum + 1]--;
+            self->mPaneCounter[self->mButtonNum + 9]--;
+        } else {
+            self->mPaneCounter[btn_no]--;
+        }
+    }
+
+    if (self->isActive() && btn_no != -1 && !self->mPaneCounter[btn_no]) {
+        if (self->mSequence != 2 && btn_no < self->mButtonNum) {
+            anm_no = self->findAnimator(btn_no, 2);
+            self->mpAnmController[anm_no]->start();
+        } else {
+            switch (btn_no - self->mButtonNum) {
+            case 0:
+                if (self->mSequence == 0) {
+                    if (self->isUpBarActive()) {
+                        self->mpPairGroupAnmController[12]->start();
+                        self->mBar0AnmRevHold = 12;
+                        self->mBar0AnmRev = 0;
+                    } else {
+                        self->mBar0AnmRev = 12;
+                    }
+                }
+                break;
+            case 1:
+            case 9:
+                if (self->mSequence == 0) {
+                    anm_no = self->findGroupAnimator(5, 3);
+                    if (self->isDownBarActive()) {
+                        self->mpGroupAnmController[anm_no]->start();
+                        self->mBar1AnmRevHold = anm_no;
+                        self->mBar1AnmRev = 0;
+                    } else {
+                        self->mBar1AnmRev = anm_no;
+                    }
+                } else if (self->mSequence == 1) {
+                    anm_no = self->findGroupAnimator(5, 20);
+                    if (self->isDownBarActive()) {
+                        self->mpGroupAnmController[anm_no]->start();
+                        self->mBar1AnmRevHold = anm_no;
+                        self->mBar1AnmRev = 0;
+                    } else {
+                        self->mBar1AnmRev = anm_no;
+                    }
+                }
+                break;
+            case 2:
+                if (self->mSequence == 1) { anm_no = self->findGroupAnimator(6, 7); self->mpGroupAnmController[anm_no]->start(); }
+                break;
+            case 3:
+                if (self->mSequence == 1) { anm_no = self->findGroupAnimator(7, 7); self->mpGroupAnmController[anm_no]->start(); }
+                break;
+            case 4:
+                if (self->mSequence == 1) { anm_no = self->findGroupAnimator(8, 7); self->mpGroupAnmController[anm_no]->start(); }
+                break;
+            case 5:
+                if (self->mSequence == 1) { anm_no = self->findGroupAnimator(9, 7); self->mpGroupAnmController[anm_no]->start(); }
+                break;
+            case 6:
+                if (self->mSequence == 1) { anm_no = self->findGroupAnimator(10, 7); self->mpGroupAnmController[anm_no]->start(); }
+                break;
+            case 7:
+                if (self->mSequence == 2) { anm_no = self->findGroupAnimator(17, 12); self->mpGroupAnmController[anm_no]->start(); }
+                break;
+            case 8:
+                if (self->mSequence == 2) { anm_no = self->findGroupAnimator(18, 12); self->mpGroupAnmController[anm_no]->start(); }
+                break;
+            }
+        }
+    }
+}
 #pragma cplusplus reset
-void fn_80321BB0(void *arg0, s32 arg1){
-s32 fn_80323B50();
-void fn_80317BF0(void*);
-extern const s32 lbl_803D80B0[];
-extern const s32 lbl_803D8110[];
-s32 idx,st,k,k1,k2,k3,k4,en,mode,flag;
-void *obj;
-idx=fn_80323B50(arg0);
-if(M2C_FIELD((u8*)arg0+idx*4,s32*,0x20)>0){
-s32 n;
-st=M2C_FIELD(arg0,s32*,0xC);
-n=st+1;
-if(idx==n||idx==st+9){
-M2C_FIELD((u8*)arg0+n*4,s32*,0x20)--;
-M2C_FIELD((u8*)arg0+(M2C_FIELD(arg0,s32*,0xC)+9)*4,s32*,0x20)--;
-}else{
-M2C_FIELD((u8*)arg0+idx*4,s32*,0x20)--;
-}
-}
-flag=M2C_FIELD(arg0,s32*,0x14);
-if(flag==2&&idx!=-1&&M2C_FIELD((u8*)arg0+idx*4,s32*,0x20)==0){
-mode=M2C_FIELD(arg0,s32*,0);
-if(mode!=2&&idx<M2C_FIELD(arg0,s32*,0xC)){
-k=FindHBMEntryCount(lbl_803D80B0,M2C_FIELD(arg0,s32*,0x10),idx,2);
-arg0=M2C_FIELD((u8*)arg0+k*4,void**,0x2C0);
-fn_80317BF0((void*)arg0);
-M2C_FIELD(arg0,s32*,0x14)=1;
-}else{
-switch(idx-M2C_FIELD(arg0,s32*,0xC)){
-case 0:
-if(mode!=0)break;
-{
-s32 e=1;
-if(flag!=2||M2C_FIELD(M2C_FIELD(arg0,void**,0x448),s32*,0x14)==1||M2C_FIELD(M2C_FIELD(arg0,void**,0x424),s32*,0x14)==1)e=0;
-if(e){
-k=M2C_FIELD(arg0,s32*,0x448);
-fn_80317BF0((void*)k);
-M2C_FIELD(k,s32*,0x14)=1;
-M2C_FIELD(arg0,s32*,0x74)=0xC;
-M2C_FIELD(arg0,s32*,0x6C)=0;
-}else{
-M2C_FIELD(arg0,s32*,0x6C)=0xC;
-}
-}
-break;
-case 1:
-case 9:
-if(mode==0){
-k=FindHBMEntry(lbl_803D8110,5,3);
-en=1;
-k1=FindHBMEntryQ(lbl_803D8110,4,2);
-k2=FindHBMEntryQ(lbl_803D8110,5,3);
-k3=FindHBMEntryQ(lbl_803D8110,4,0x13);
-k4=FindHBMEntry(lbl_803D8110,5,0x14);
-if(flag!=2
-||M2C_FIELD(M2C_FIELD((u8*)arg0+k1*4,void**,0x2F0),s32*,0x14)==1
-||M2C_FIELD(M2C_FIELD((u8*)arg0+k2*4,void**,0x2F0),s32*,0x14)==1
-||M2C_FIELD(M2C_FIELD((u8*)arg0+k3*4,void**,0x2F0),s32*,0x14)==1
-||M2C_FIELD(M2C_FIELD((u8*)arg0+k4*4,void**,0x2F0),s32*,0x14)==1)en=0;
-if(en){
-obj=M2C_FIELD((u8*)arg0+k*4,void**,0x2F0);
-fn_80317BF0(obj);
-M2C_FIELD(obj,s32*,0x14)=1;
-M2C_FIELD(arg0,s32*,0x78)=k;
-M2C_FIELD(arg0,s32*,0x70)=0;
-}else{
-M2C_FIELD(arg0,s32*,0x70)=k;
-}
-}else if(mode==1){
-k=FindHBMEntry(lbl_803D8110,5,0x14);
-en=1;
-k1=FindHBMEntryQ(lbl_803D8110,4,2);
-k2=FindHBMEntryQ(lbl_803D8110,5,3);
-k3=FindHBMEntryQ(lbl_803D8110,4,0x13);
-k4=FindHBMEntry(lbl_803D8110,5,0x14);
-if(flag!=2
-||M2C_FIELD(M2C_FIELD((u8*)arg0+k1*4,void**,0x2F0),s32*,0x14)==1
-||M2C_FIELD(M2C_FIELD((u8*)arg0+k2*4,void**,0x2F0),s32*,0x14)==1
-||M2C_FIELD(M2C_FIELD((u8*)arg0+k3*4,void**,0x2F0),s32*,0x14)==1
-||M2C_FIELD(M2C_FIELD((u8*)arg0+k4*4,void**,0x2F0),s32*,0x14)==1)en=0;
-if(en){
-obj=M2C_FIELD((u8*)arg0+k*4,void**,0x2F0);
-fn_80317BF0(obj);
-M2C_FIELD(obj,s32*,0x14)=1;
-M2C_FIELD(arg0,s32*,0x78)=k;
-M2C_FIELD(arg0,s32*,0x70)=0;
-}else{
-M2C_FIELD(arg0,s32*,0x70)=k;
-}
-}
-break;
-case 2:
-if(mode!=1)break;
-k=FindHBMEntry(lbl_803D8110,6,7);
-obj=M2C_FIELD((u8*)arg0+k*4,void**,0x2F0);
-fn_80317BF0(obj);
-M2C_FIELD(obj,s32*,0x14)=1;
-break;
-case 3:
-if(mode!=1)break;
-k=FindHBMEntry(lbl_803D8110,7,7);
-obj=M2C_FIELD((u8*)arg0+k*4,void**,0x2F0);
-fn_80317BF0(obj);
-M2C_FIELD(obj,s32*,0x14)=1;
-break;
-case 4:
-if(mode!=1)break;
-k=FindHBMEntry(lbl_803D8110,8,7);
-obj=M2C_FIELD((u8*)arg0+k*4,void**,0x2F0);
-fn_80317BF0(obj);
-M2C_FIELD(obj,s32*,0x14)=1;
-break;
-case 5:
-if(mode!=1)break;
-k=FindHBMEntry(lbl_803D8110,9,7);
-obj=M2C_FIELD((u8*)arg0+k*4,void**,0x2F0);
-fn_80317BF0(obj);
-M2C_FIELD(obj,s32*,0x14)=1;
-break;
-case 6:
-if(mode!=1)break;
-k=FindHBMEntry(lbl_803D8110,10,7);
-obj=M2C_FIELD((u8*)arg0+k*4,void**,0x2F0);
-fn_80317BF0(obj);
-M2C_FIELD(obj,s32*,0x14)=1;
-break;
-case 7:
-if(mode!=2)break;
-k=FindHBMEntry(lbl_803D8110,0x11,0xC);
-obj=M2C_FIELD((u8*)arg0+k*4,void**,0x2F0);
-fn_80317BF0(obj);
-M2C_FIELD(obj,s32*,0x14)=1;
-break;
-case 8:
-if(mode!=2)break;
-k=FindHBMEntry(lbl_803D8110,0x12,0xC);
-obj=M2C_FIELD((u8*)arg0+k*4,void**,0x2F0);
-fn_80317BF0(obj);
-M2C_FIELD(obj,s32*,0x14)=1;
-break;
-}
-}
-}
-}
-#pragma scheduling reset
-#pragma opt_lifetimes reset
 #pragma pop
 
 #pragma push
-#pragma opt_lifetimes off
 #pragma dont_inline off
-#pragma inline_depth(1)
-#pragma opt_propagation off
-#pragma cplusplus off
-void fn_80322680();
-#pragma cplusplus reset
-#pragma opt_common_subs off
-void fn_80322680(s32 arg0,s32 arg1) {
-#pragma opt_propagation on
-    s32 fn_80323B50(void*,void*);
-
-    extern u8 lbl_804E73D0[];
+#pragma opt_lifetimes on
+#pragma cplusplus on
+extern "C" s32 fn_80323B50(void *, void *);
+extern "C" void fn_802C3420(s32);
+/* HomeButton::startTrigEvent (tp HBMBase.cpp, newer: the dialog text length, the control-bar order, frame-rate
+   scaled motor wait, the fader flag) */
+extern "C" void fn_80322680(hbm21::HomeButton *self, const char *pPane) {
     extern M2C_UNK lbl_804E7368[24];
-    s32 mode;
-    u16 c;
-    u8 *walk;
-    const f32 *pool=lbl_803D80A8;
-    s32 id,index,found,count,sel;
-    void *cfg;
-    s32 len;
-    s32 strOff;
-    void *layout; void *obj,*pane,*type; void *typeId;
-    s32 i;
-    void *cur;
-#define I(o) M2C_FIELD(arg0,s32*,o)
-#define P(o) M2C_FIELD(arg0,void**,o)
-#define PX(o) M2C_FIELD((u8*)arg0+index*4,void**,o)
-#define FIND(id,type) FindHBMEntry(lbl_803D8110,id,type)
-#define LOOK(name) ((VHBM1C150G*)M2C_FIELD(P(0x238),void**,0x10))->s15((void*)(name),1)
-#define STRP() ((u16**)((u8*)arg0+0xBC+M2C_FIELD(cfg,s32*,0x1C)*0x18))[strOff]
-    id=fn_80323B50((void*)arg0,(void*)arg1);
-    if(I(0x14)==2 && id!=-1){
-    mode=I(0);
-    if(mode==0 && id<I(0xC)){
-        count=I(0x10);
-        I(0xB8)=id+1;
-        index=FindHBMEntryCount(lbl_803D80B0,count,id+4,1);
-        I(0x18)=index;HBMStartAnimation(PX(0x2C0));
-        HBMNotify((void*)arg0,5);
-        if(M2C_FIELD((u8*)arg0+id*4,s32*,0xA0)){
-            I(0x14)=11;
-            layout=P(0x238);
-            I(0)=2;
-#pragma cplusplus on
-            pane=((VHBM1C150G*)M2C_FIELD(layout,void**,0x10))->s15((void*)lbl_80423944[2],1);
-            typeId=lbl_804E73D0;
-            type=((VHBM1C150H*)pane)->s3();
-#pragma cplusplus reset
-            for(;type;type=M2C_FIELD(type,void**,0)){if(type==typeId){found=1;goto foundType;}}
-            found=0;
-foundType:
-            pane=found?pane:NULL;
-            cfg=P(4);
-            if(M2C_FIELD(cfg,s32*,0x24)&(id+1)){
-                strOff=id+2;
-                for(len=0;;len++){c=STRP()[(u16)len];if(c==0xFF1F || c==0x3F)break;}
-            }else{
-                strOff=id+2;
-                for(len=0;;len++){if(M2C_FIELD(M2C_FIELD(cfg,s32*,0x1C)*0x18+(strOff*4+arg0),u16**,0xBC)[(u16)len+1]==0x22)break;}
-            }
-#pragma cplusplus on
-            { u16 *text=STRP(); u16 length=(u16)len+1; ((VHBM1C150J*)pane)->s28((s32)text,0,length); }
-            pane=LOOK(lbl_80423944[2]);
-#pragma cplusplus reset
-            M2C_FIELD(pane,u8*,0xCF)=(M2C_FIELD(pane,u8*,0xCF)&0xFE)|1;
-        }else I(0x14)=15;
-        return;
-    }
-    switch(id-I(0xC)){
-    case 0:
-        cur=P(0x448);if(M2C_FIELD(cur,s32*,0x14)==1)M2C_FIELD(cur,s32*,0x14)=0;
-        cur=P(0x424);if(M2C_FIELD(cur,s32*,0x14)==1)M2C_FIELD(cur,s32*,0x14)=0;
-        I(0xB8)=0;I(0x18)=4;
-        obj=P(0x428);fn_80317BF0(obj);M2C_FIELD(obj,s32*,0x14)=1;
-        I(0x14)=14;HBMNotify((void*)arg0,1);break;
-    case 1: case 9:
-        if(mode==1){
-            obj=P(0x428);fn_80317BF0(obj);M2C_FIELD(obj,s32*,0x14)=1;
-            obj=P(0x444);fn_80317BF0(obj);M2C_FIELD(obj,s32*,0x14)=1;
-            I(0x18)=2;
-            obj=P(0x420);fn_80317BF0(obj);M2C_FIELD(obj,s32*,0x14)=1;
-            I(0x14)=10;I(0)=0;HBMNotify((void*)arg0,8);
-        }else if(mode==0){
-            obj=P(0x41C);fn_80317BF0(obj);M2C_FIELD(obj,s32*,0x14)=1;
-            I(0x18)=9;
-            obj=P(0x43C);fn_80317BF0(obj);M2C_FIELD(obj,s32*,0x14)=1;
-            I(0x14)=10;
-            for(i=2;i<7;i++){
-#pragma cplusplus on
-                pane=LOOK(lbl_804238F8[i]);
-#pragma cplusplus reset
-                M2C_FIELD(pane,u8*,0xCF)=(M2C_FIELD(pane,u8*,0xCF)&0xFE)|1;
-            }
-            I(0)=1;HBMNotify((void*)arg0,5);
-        }
-        break;
-    case 2:
-        if(I(0x84)>0){
-            I(0x84)--;
-            index=FIND(I(0x84)+21,10);M2C_FIELD(PX(0x2F0),s32*,0x14)=0;
-            index=FIND(I(0x84)+21,9);HBMStartAnimation(PX(0x2F0));
-            if(I(0x84)==0){HBMNotify((void*)arg0,12);HBMSetVolumeAllPool((void*)arg0,pool);}
-            else {HBMNotify((void*)arg0,10);HBMSetVolumeAllPool((void*)arg0,pool);}
-            index=FIND(11,5);HBMStartAnimation(PX(0x2F0));
-        }else HBMNotify((void*)arg0,13);
-        break;
+    int anm_no;
+    int btn_no;
 
-    case 3:
-        if(I(0x84)<10){
-            index=FIND(I(0x84)+21,9);M2C_FIELD(PX(0x2F0),s32*,0x14)=0;
-            index=FIND(I(0x84)+21,10);HBMStartAnimation(PX(0x2F0));I(0x84)++;
-            if(I(0x84)==10){HBMNotify((void*)arg0,11);HBMSetVolumeAllPool((void*)arg0,pool);}
-            else{HBMNotify((void*)arg0,9);HBMSetVolumeAllPool((void*)arg0,pool);}
-            index=FIND(12,5);HBMStartAnimation(PX(0x2F0));
-        }else HBMNotify((void*)arg0,13);
-        break;
-    case 4:
-        if(!M2C_FIELD(arg0,u8*,0x8C)){
-            M2C_FIELD(arg0,u8*,0x8C)=1;fn_802C3420(1);
-            index=FIND(14,8);HBMStartAnimation(PX(0x2F0));
-            index=FIND(16,6);I(0x18)=index;HBMStartAnimation(PX(0x2F0));
-            HBMNotify((void*)arg0,14);
-        }else{
-            index=FIND(16,14);I(0x18)=index;HBMStartAnimation(PX(0x2F0));
-            HBMNotify((void*)arg0,13);
+    btn_no = fn_80323B50(self, (void *)pPane);
+
+    if (self->isActive() && btn_no != -1) {
+        if (self->mSequence == 0 && btn_no < self->mButtonNum) {
+            self->mSelectBtnNum = btn_no + 1;
+            self->mSelectAnmNum = self->findAnimator(btn_no + 4, 1);
+            self->mpAnmController[self->mSelectAnmNum]->start();
+            self->play_sound(5);
+
+            if (self->mDialogFlag[btn_no]) {
+                self->mState = 11;
+                self->mSequence = 2;
+
+                hbm21::Pane *p_pane = self->mpLayout->GetRootPane()->FindPaneByName((const char *)lbl_80423944[2], true);
+                hbm21::TextBox *p_text = hbm21::DynamicCastTextBox(p_pane);
+                int len;
+                if (self->mpHBInfo->m24 & (btn_no + 1)) {
+                    for (len = 0;; len++) {
+                        if (self->mpText[self->mpHBInfo->region][btn_no + 2][(u16)len] == 0xFF1F || self->mpText[self->mpHBInfo->region][btn_no + 2][(u16)len] == 0x3F) {
+                            break;
+                        }
+                    }
+                } else {
+                    for (len = 0;; len++) {
+                        if (self->mpText[self->mpHBInfo->region][btn_no + 2][(u16)len + 1] == 0x22) {
+                            break;
+                        }
+                    }
+                }
+                p_text->SetString(self->mpText[self->mpHBInfo->region][btn_no + 2], 0, (u16)len + 1);
+                self->mpLayout->GetRootPane()->FindPaneByName((const char *)lbl_80423944[2], true)->SetVisible(true);
+            } else {
+                self->mState = 15;
+            }
+        } else {
+            switch (btn_no - self->mButtonNum) {
+            case 0:
+                if (self->mpPairGroupAnmController[12]->isPlaying()) {
+                    self->mpPairGroupAnmController[12]->stop();
+                }
+                if (self->mpPairGroupAnmController[3]->isPlaying()) {
+                    self->mpPairGroupAnmController[3]->stop();
+                }
+                self->mSelectBtnNum = 0;
+                self->mSelectAnmNum = 4;
+                self->mpPairGroupAnmController[self->mSelectAnmNum]->start();
+                self->mState = 14;
+                self->play_sound(1);
+                break;
+            case 1:
+            case 9:
+                if (self->mSequence == 1) {
+                    self->mpPairGroupAnmController[4]->start();
+                    self->mpPairGroupAnmController[11]->start();
+                    self->mSelectAnmNum = 2;
+                    self->mpPairGroupAnmController[self->mSelectAnmNum]->start();
+                    self->mState = 10;
+                    self->mSequence = 0;
+                    self->play_sound(8);
+                } else if (self->mSequence == 0) {
+                    self->mpPairGroupAnmController[1]->start();
+                    self->mSelectAnmNum = 9;
+                    self->mpPairGroupAnmController[self->mSelectAnmNum]->start();
+                    self->mState = 10;
+                    for (int i = 2; i < 7; i++) {
+                        self->mpLayout->GetRootPane()->FindPaneByName((const char *)lbl_804238F8[i], true)->SetVisible(true);
+                    }
+                    self->mSequence = 1;
+                    self->play_sound(5);
+                }
+                break;
+            case 2:
+                if (self->mVolumeNum > 0) {
+                    self->mVolumeNum--;
+                    anm_no = self->findGroupAnimator(self->mVolumeNum + 21, 10);
+                    self->mpGroupAnmController[anm_no]->stop();
+                    anm_no = self->findGroupAnimator(self->mVolumeNum + 21, 9);
+                    self->mpGroupAnmController[anm_no]->start();
+                    if (self->mVolumeNum == 0) {
+                        self->play_sound(12);
+                        for (int i = 0; i < 4; i++) {
+                            fn_80319D70(self->getController(i), self->mVolumeNum / 10.0f);
+                            fn_80319D80(self->getController(i), 1);
+                        }
+                    } else {
+                        self->play_sound(10);
+                        for (int i = 0; i < 4; i++) {
+                            fn_80319D70(self->getController(i), self->mVolumeNum / 10.0f);
+                            fn_80319D80(self->getController(i), 1);
+                        }
+                    }
+                    anm_no = self->findGroupAnimator(11, 5);
+                    self->mpGroupAnmController[anm_no]->start();
+                } else {
+                    self->play_sound(13);
+                }
+                break;
+            case 3:
+                if (self->mVolumeNum < 10) {
+                    anm_no = self->findGroupAnimator(self->mVolumeNum + 21, 9);
+                    self->mpGroupAnmController[anm_no]->stop();
+                    anm_no = self->findGroupAnimator(self->mVolumeNum + 21, 10);
+                    self->mpGroupAnmController[anm_no]->start();
+                    self->mVolumeNum++;
+                    if (self->mVolumeNum == 10) {
+                        self->play_sound(11);
+                        for (int i = 0; i < 4; i++) {
+                            fn_80319D70(self->getController(i), self->mVolumeNum / 10.0f);
+                            fn_80319D80(self->getController(i), 1);
+                        }
+                    } else {
+                        self->play_sound(9);
+                        for (int i = 0; i < 4; i++) {
+                            fn_80319D70(self->getController(i), self->mVolumeNum / 10.0f);
+                            fn_80319D80(self->getController(i), 1);
+                        }
+                    }
+                    anm_no = self->findGroupAnimator(12, 5);
+                    self->mpGroupAnmController[anm_no]->start();
+                } else {
+                    self->play_sound(13);
+                }
+                break;
+            case 4:
+                if (!self->mVibFlag) {
+                    self->mVibFlag = true;
+                    fn_802C3420(self->mVibFlag);
+                    anm_no = self->findGroupAnimator(14, 8);
+                    self->mpGroupAnmController[anm_no]->start();
+                    self->mSelectAnmNum = self->findGroupAnimator(16, 6);
+                    self->mpGroupAnmController[self->mSelectAnmNum]->start();
+                    self->play_sound(14);
+                } else {
+                    self->mSelectAnmNum = self->findGroupAnimator(16, 14);
+                    self->mpGroupAnmController[self->mSelectAnmNum]->start();
+                    self->play_sound(13);
+                }
+                for (int i = 0; i < 4; i++) {
+                    self->getController(i)->startMotor();
+                    self->mOnPaneVibFrame[i] = 0.0f;
+                    self->mOnPaneVibWaitFrame[i] = 0.0f;
+                }
+                self->mState = 9;
+                break;
+            case 5:
+                if (self->mVibFlag) {
+                    self->mVibFlag = false;
+                    fn_802C3420(self->mVibFlag);
+                    anm_no = self->findGroupAnimator(14, 6);
+                    self->mpGroupAnmController[anm_no]->start();
+                    self->mSelectAnmNum = self->findGroupAnimator(13, 8);
+                    self->mpGroupAnmController[self->mSelectAnmNum]->start();
+                    self->play_sound(15);
+                } else {
+                    self->play_sound(13);
+                }
+                self->mState = 9;
+                break;
+            case 6:
+                self->mSelectAnmNum = self->findGroupAnimator(15, 5);
+                self->mpGroupAnmController[self->mSelectAnmNum]->start();
+                self->mState = 3;
+                self->mReassignedFlag = true;
+                for (int i = 0; i < 4; i++) {
+                    self->mOnPaneVibFrame[i] = 0.0f;
+                    self->mOnPaneVibWaitFrame[i] = 0.0f;
+                    self->getController(i)->startMotor();
+                    self->getController(i)->m44 = false;
+                }
+                self->mWaitStopMotorCount = (int)(30.0f / (*(hbm21::HomeButton **)lbl_804E7368)->mpHBInfo->frameDelta);
+                self->mpLayout->GetRootPane()->FindPaneByName((const char *)lbl_80423944[0], true)->SetVisible(true);
+                self->mpLayout->GetRootPane()->FindPaneByName((const char *)lbl_80423944[1], true)->SetVisible(true);
+                self->play_sound(5);
+                self->play_sound(16);
+                break;
+            case 7:
+                self->mSelectAnmNum = self->findGroupAnimator(19, 13);
+                self->mpGroupAnmController[self->mSelectAnmNum]->start();
+                self->mState = 13;
+                self->mSequence = 0;
+                if (self->mSelectBtnNum == 1) {
+                    self->play_sound(2);
+                    self->mFader.m0C = false;
+                } else if (self->mSelectBtnNum == 2) {
+                    self->play_sound(3);
+                    self->mFader.m0C = true;
+                } else if (self->mSelectBtnNum == 4) {
+                    self->play_sound(3);
+                    self->mFader.m0C = false;
+                }
+                break;
+            case 8:
+                self->mSelectAnmNum = self->findGroupAnimator(20, 13);
+                self->mpGroupAnmController[self->mSelectAnmNum]->start();
+                self->mState = 13;
+                self->mSelectBtnNum = -1;
+                self->mSequence = 0;
+                self->play_sound(6);
+                break;
+            }
         }
-        for(i=0,walk=(u8*)arg0;i<4;i++,walk+=4){
-            fn_8031A0F0(M2C_FIELD(walk,void**,0x2AC));
-            M2C_FIELD(walk,f32*,0x210)=0.0f;M2C_FIELD(walk,f32*,0x220)=0.0f;
-        }
-        I(0x14)=9;break;
-    case 5:
-        if(M2C_FIELD(arg0,u8*,0x8C)){
-            M2C_FIELD(arg0,u8*,0x8C)=0;fn_802C3420(0);
-            index=FIND(14,6);HBMStartAnimation(PX(0x2F0));
-            index=FIND(13,8);I(0x18)=index;HBMStartAnimation(PX(0x2F0));HBMNotify((void*)arg0,15);
-        }else HBMNotify((void*)arg0,13);
-        I(0x14)=9;break;
-    case 6:
-        index=FIND(15,5);I(0x18)=index;HBMStartAnimation(PX(0x2F0));
-        I(0x14)=3;M2C_FIELD(arg0,u8*,0x90)=1;
-        for(i=0,walk=(u8*)arg0;i<4;i++,walk+=4){
-            M2C_FIELD(walk,f32*,0x210)=0.0f;M2C_FIELD(walk,f32*,0x220)=0.0f;
-            fn_8031A0F0(M2C_FIELD(walk,void**,0x2AC));
-            M2C_FIELD(M2C_FIELD(walk,void**,0x2AC),u8*,0x44)=0;
-        }
-        {
-        void *lay=P(0x238);
-        I(0x230)=(s32)(30.0f/M2C_FIELD(M2C_FIELD(*(void**)lbl_804E7368,void**,4),f32*,0x30));
-#pragma cplusplus on
-        pane=((VHBM1C150G*)M2C_FIELD(lay,void**,0x10))->s15((void*)lbl_80423944[0],1);M2C_FIELD(pane,u8*,0xCF)=(M2C_FIELD(pane,u8*,0xCF)&0xFE)|1;
-        pane=LOOK(lbl_80423944[1]);M2C_FIELD(pane,u8*,0xCF)=(M2C_FIELD(pane,u8*,0xCF)&0xFE)|1;
-#pragma cplusplus reset
-        }
-        HBMNotifyT((void*)arg0,5);HBMNotify((void*)arg0,16);break;
-    case 7:
-        index=FIND(19,13);I(0x18)=index;HBMStartAnimation(PX(0x2F0));
-        sel=I(0xB8);I(0x14)=13;I(0)=0;
-        if(sel==1){HBMNotify((void*)arg0,2);M2C_FIELD(arg0,u8*,0x460)=0;}
-        else if(sel==2){HBMNotify((void*)arg0,3);M2C_FIELD(arg0,u8*,0x460)=1;}
-        else if(sel==4){HBMNotify((void*)arg0,3);M2C_FIELD(arg0,u8*,0x460)=0;}
-        break;
-    case 8:
-        index=FIND(20,13);I(0x18)=index;HBMStartAnimation(PX(0x2F0));I(0x14)=13;I(0xB8)=-1;I(0)=0;HBMNotify((void*)arg0,6);break;
     }
 }
-#undef I
-#undef P
-#undef PX
-#undef FIND
-#undef LOOK
-#undef STRP
-}
-#pragma opt_common_subs reset
+#pragma cplusplus reset
 #pragma pop
 
 #pragma global_optimizer on
@@ -3686,7 +3721,7 @@ void fn_803238E0(void *arg0) {
  const s32 *tbl;
  for(i=0,p=(u8*)arg0;i<M2C_FIELD(arg0,s32*,0xC);p+=4,i++) {
  if(M2C_FIELD(p,s32*,0x20)) {
- k=FindHBMEntryCount(lbl_803D80B0,M2C_FIELD(arg0,s32*,0x10),i,2);
+ k=FindHBMEntryCount((const s32 *)lbl_803D80B0,M2C_FIELD(arg0,s32*,0x10),i,2);
  obj=M2C_FIELD((u8*)arg0+k*4,void**,0x2C0);
  fn_80317BF0(obj); M2C_FIELD(obj,s32*,0x14)=1; M2C_FIELD(p,s32*,0x20)=0;
  }
@@ -3698,12 +3733,12 @@ void fn_803238E0(void *arg0) {
  if(M2C_FIELD((u8*)arg0+(M2C_FIELD(arg0,s32*,0xC)+1)*4,s32*,0x20)) {
  if(M2C_FIELD(arg0,s32*,0)==1) {
  if(M2C_FIELD(arg0,s32*,0x1C)==0) {
- k=FindHBMEntry(lbl_803D8110,5,20);
+ k=FindHBMEntry((const s32 *)lbl_803D8110,5,20);
  obj=M2C_FIELD((u8*)arg0+k*4,void**,0x2F0);fn_80317BF0(obj);M2C_FIELD(obj,s32*,0x14)=1;
  M2C_FIELD((u8*)arg0+M2C_FIELD(arg0,s32*,0xC)*4,s32*,0x20)=0;
  }
  } else {
- k=FindHBMEntry(lbl_803D8110,5,3);
+ k=FindHBMEntry((const s32 *)lbl_803D8110,5,3);
  obj=M2C_FIELD((u8*)arg0+k*4,void**,0x2F0);fn_80317BF0(obj);M2C_FIELD(obj,s32*,0x14)=1;
  M2C_FIELD((u8*)arg0+M2C_FIELD(arg0,s32*,0xC)*4,s32*,0x20)=0;
  }
@@ -3803,14 +3838,14 @@ extern "C" void fn_80323D50(void *arg0, s32 arg1, u32 arg2, void *arg3) {
     d = M2C_FIELD(arg0, s32 *, 8);
     switch (arg2) {
     case 1:
-        fn_80320D60((void *)d, c, (s32 *)arg3);
+        fn_80320D60((hbm21::HomeButton *)d, (const char *)c, (void *)arg3);
         break;
     case 2:
-        fn_80321BB0((void *)d, c);
+        fn_80321BB0((hbm21::HomeButton *)d, (const char *)c);
         break;
     case 0:
         if (M2C_FIELD(arg3, s32 *, 0x10) & 0x800) {
-            ((void (*)(void *, s32))fn_80322680)((void *)d, c);
+            fn_80322680((hbm21::HomeButton *)d, (const char *)c);
         }
         break;
     }
