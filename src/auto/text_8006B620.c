@@ -8420,7 +8420,9 @@ struct SelOpt8006EDB4 {
     const char *name;
     s32 value;
     s32 enabled;
-    SelOpt8006EDB4(const char *n, s32 v) : name(n), value(v), enabled(1) {}
+    /* value/enabled are zeroed in the init list and set in the body: the dead zero stores make mwcc create each
+       array's base register before the stored values (fn_8006EDB4's register order; same shape as fn_801EDDF0). */
+    SelOpt8006EDB4(const char *n, s32 v) : name(n), value(0), enabled(0) { value = v; enabled = 1; }
 };
 static SelOpt8006EDB4 sGrid8006EDB4[2] = { SelOpt8006EDB4("[GRD]", 0), SelOpt8006EDB4("[PLN]", 1) };
 static SelOpt8006EDB4 sPos8006EDB4[5] = {

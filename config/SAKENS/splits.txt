@@ -1895,12 +1895,10 @@ auto/text_801ED024.c:
 	.ctors      start:0x803B3168 end:0x803B316C
 
 auto/text_801ED068.c:
-	.text       start:0x801ED068 end:0x801EDDF0
-	.bss        start:0x8044B898 end:0x8044BB58
-
-auto/text_801EDDF0.c:
-	.text       start:0x801EDDF0 end:0x801EE264
+	.text       start:0x801ED068 end:0x801EE264
 	.ctors      start:0x803B316C end:0x803B3170
+	.rodata     start:0x803C66C8 end:0x803C69B8
+	.bss        start:0x8044B898 end:0x8044BB58
 
 auto/text_801EE264.c:
 	.text       start:0x801EE264 end:0x801F0194

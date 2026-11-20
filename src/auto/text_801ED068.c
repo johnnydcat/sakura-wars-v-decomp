@@ -1,12 +1,88 @@
-/* Functions from 0x801ED068 to 0x801EDDF0, found by decomp-toolkit. */
+/* Functions from 0x801ED068 to 0x801EE264 (its static initialiser fn_801EDDF0, was text_801EDDF0.c, merged at the end). */
 #include "common.h"
-static u8 debugChoicesSecond[0x58];
- u8 lbl_8044B898[0x30] = {0};
-static u8 debugChoicesThird[0x18];
-static u8 debugChoicesFourth[0x1B0];
-static u8 debugChoicesFifth[0x70];
+#pragma cplusplus on
+#pragma readonly_strings on
+#pragma pool_strings on
+#pragma dont_inline off
+#pragma inline_depth(8)
+struct SelOpt801EDDF0 {
+    const char *name;
+    s32 value;
+    s32 enabled;
+    /* value/enabled are zeroed in the init list and set in the body: the dead zero stores make mwcc create each
+       array's base register before the stored values (fn_801EDDF0's register order and block splits). */
+    SelOpt801EDDF0(const char *n, s32 v) : name(n), value(0), enabled(0) { value = v; enabled = 1; }
+};
+SelOpt801EDDF0 lbl_8044B898[4] = {
+    SelOpt801EDDF0("DEFAULT", -1),
+    SelOpt801EDDF0("DAY", 0),
+    SelOpt801EDDF0("NIGHT", 1),
+    SelOpt801EDDF0("FOG", 2),
+};
+static SelOpt801EDDF0 debugChoicesSecond[7] = {
+    SelOpt801EDDF0("VILLAGE", 0),
+    SelOpt801EDDF0("MIDTOWN", 1),
+    SelOpt801EDDF0("HARLEM", 2),
+    SelOpt801EDDF0("BAY-AREA", 3),
+    SelOpt801EDDF0("LOBBY", 4),
+    SelOpt801EDDF0("ROOF", 5),
+    SelOpt801EDDF0("WORLD MAP", 6),
+};
+static SelOpt801EDDF0 debugChoicesThird[2] = {
+    SelOpt801EDDF0("CONTROL", 1),
+    SelOpt801EDDF0("AUTO", 4),
+};
+static SelOpt801EDDF0 debugChoicesFourth[36] = {
+    SelOpt801EDDF0("VILLAGE", 100),
+    SelOpt801EDDF0("CAFE", 101),
+    SelOpt801EDDF0("LIBRARY", 102),
+    SelOpt801EDDF0("MAGGY", 103),
+    SelOpt801EDDF0("TAIGA", 104),
+    SelOpt801EDDF0("GEMINI", 105),
+    SelOpt801EDDF0("CROSSING", 106),
+    SelOpt801EDDF0("MIDTOWN", 200),
+    SelOpt801EDDF0("5THSTREET", 201),
+    SelOpt801EDDF0("ROMANDO", 202),
+    SelOpt801EDDF0("SUBARU", 203),
+    SelOpt801EDDF0("CENTRAL", 204),
+    SelOpt801EDDF0("DIANA", 205),
+    SelOpt801EDDF0("HARLEM", 300),
+    SelOpt801EDDF0("BACKYARD", 301),
+    SelOpt801EDDF0("BAR", 302),
+    SelOpt801EDDF0("CHURCH", 303),
+    SelOpt801EDDF0("SAGITTA", 304),
+    SelOpt801EDDF0("BAYAREA", 400),
+    SelOpt801EDDF0("BAYPARK", 401),
+    SelOpt801EDDF0("COURTHOUSE", 402),
+    SelOpt801EDDF0("CONSTRUCTION", 403),
+    SelOpt801EDDF0("CHINATOWN", 404),
+    SelOpt801EDDF0("RIKA", 405),
+    SelOpt801EDDF0("LOBBY", 500),
+    SelOpt801EDDF0("DRINK BAR", 502),
+    SelOpt801EDDF0("STALL", 503),
+    SelOpt801EDDF0("BACK STAGE", 504),
+    SelOpt801EDDF0("TO ROOF", 505),
+    SelOpt801EDDF0("SEAT", 506),
+    SelOpt801EDDF0("ROOF", 600),
+    SelOpt801EDDF0("MANAGER", 601),
+    SelOpt801EDDF0("SALON", 602),
+    SelOpt801EDDF0("JACUZZI", 603),
+    SelOpt801EDDF0("DIRECTIVE", 604),
+    SelOpt801EDDF0("TO LOBBY", 605),
+};
+static SelOpt801EDDF0 debugChoicesFifth[9] = {
+    SelOpt801EDDF0("NORMAL", 1),
+    SelOpt801EDDF0("A MELO", 2),
+    SelOpt801EDDF0("SONG", 3),
+    SelOpt801EDDF0("GEMINI", 4),
+    SelOpt801EDDF0("SAGITTA", 5),
+    SelOpt801EDDF0("RIKA", 6),
+    SelOpt801EDDF0("DIANA", 7),
+    SelOpt801EDDF0("SUBARU", 8),
+    SelOpt801EDDF0("RATCHET", 9),
+};
+#pragma cplusplus reset
 extern u8 lbl_80408950[];
-extern const char lbl_803C66C8[];
 extern const f32 lbl_80574390,lbl_80574394;
 typedef struct { f32 x,y,z; u32 color; } DebugVertexED;
 extern const f32 lbl_805743A8,lbl_80574398,lbl_805743AC,lbl_805743B0,lbl_805743B4,lbl_805743B8,lbl_8057439C,lbl_805743BC,lbl_805743C0;
@@ -99,36 +175,35 @@ M2C_FIELD(arg0,f32*,0x40)=lbl_80574390;
 M2C_FIELD(arg0,f32*,0x44)=lbl_80574394;
 M2C_FIELD(arg0,f32*,0x48)=lbl_80574398;
 M2C_FIELD(arg0,f32*,0x4c)=lbl_8057439C;
-group=fn_8001787C(0xf4);if(group)group=fn_800636FC(group,arg0,0,lbl_803C66C8);
+group=fn_8001787C(0xf4);if(group)group=fn_800636FC(group,arg0,0,"Adv Move Debug Main Menu");
 M2C_FIELD(arg0,void**,0x34)=group;
-group=fn_8001787C(0xf4);if(group)group=fn_800636FC(group,M2C_FIELD(arg0,void**,0x34),-1,lbl_803C66C8+0x19);
-p=fn_8001787C(0x2b0);if(p)fn_8006633C(p,group,M2C_FIELD(fn_8000FBB0(1),void**,0x24),-1,lbl_803C66C8+0x27);
-p=fn_8001787C(0x18c);if(p)fn_80066FA4(p,group,fn_8000FBB0(1),-1,lbl_803C66C8+0x35);
-p=fn_8001787C(0x144);if(p)fn_80068988(p,group,-1,lbl_803C66C8+0x42);
-settings=fn_8001787C(0xf4);if(settings)settings=fn_800636FC(settings,M2C_FIELD(arg0,void**,0x34),-1,lbl_803C66C8+0x50);
-p=fn_8001787C(0x140);if(p)fn_80065364(p,settings,1,lbl_803C66C8+87,debugChoicesSecond,7,1);
-p=fn_8001787C(0x140);if(p)fn_800659C0(p,settings,2,lbl_803C66C8+101,1,1);
-p=fn_8001787C(0x140);if(p)fn_800659C0(p,settings,3,lbl_803C66C8+112,0,1);
-p=fn_8001787C(0x140);if(p)fn_80065AAC(p,settings,4,lbl_803C66C8+123,-1,1);
-p=fn_8001787C(0x140);if(p)fn_80065364(p,settings,5,lbl_803C66C8+139,lbl_8044B898,4,1);
-p=fn_8001787C(0xf0);if(p)fn_80064CAC(p,settings,6,lbl_803C66C8+0x94,lbl_803C66C8+0x9d,0,3,0,1,1);
-p=fn_8001787C(0x140);if(p)fn_800659C0(p,settings,7,lbl_803C66C8+160,0,1);
-p=fn_8001787C(0x140);if(p)fn_800659C0(p,settings,8,lbl_803C66C8+173,1,1);
-p=fn_8001787C(0x140);if(p)fn_800659C0(p,settings,9,lbl_803C66C8+185,1,1);
-p=fn_8001787C(0x140);if(p)fn_80065364(p,settings,10,lbl_803C66C8+199,debugChoicesThird,2,1);
-p=fn_8001787C(0x140);if(p)fn_80065364(p,settings,11,lbl_803C66C8+213,debugChoicesFourth,36,1);
-p=fn_8001787C(0x140);if(p)fn_80065364(p,settings,12,lbl_803C66C8+218,debugChoicesFifth,9,1);
+group=fn_8001787C(0xf4);if(group)group=fn_800636FC(group,M2C_FIELD(arg0,void**,0x34),-1,"Debug Package");
+p=fn_8001787C(0x2b0);if(p)fn_8006633C(p,group,M2C_FIELD(fn_8000FBB0(1),void**,0x24),-1,"Camera Editor");
+p=fn_8001787C(0x18c);if(p)fn_80066FA4(p,group,fn_8000FBB0(1),-1,"Light Editor");
+p=fn_8001787C(0x144);if(p)fn_80068988(p,group,-1,"Screen Editor");
+settings=fn_8001787C(0xf4);if(settings)settings=fn_800636FC(settings,M2C_FIELD(arg0,void**,0x34),-1,"System");
+p=fn_8001787C(0x140);if(p)fn_80065364(p,settings,1,"Area(Push R3)",debugChoicesSecond,7,1);
+p=fn_8001787C(0x140);if(p)fn_800659C0(p,settings,2,"Infomation",1,1);
+p=fn_8001787C(0x140);if(p)fn_800659C0(p,settings,3,"Debug Wipe",0,1);
+p=fn_8001787C(0x140);if(p)fn_80065AAC(p,settings,4,"CameraTron Mode",-1,1);
+p=fn_8001787C(0x140);if(p)fn_80065364(p,settings,5,"Map Type",lbl_8044B898,4,1);
+p=fn_8001787C(0xf0);if(p)fn_80064CAC(p,settings,6,"Map Draw","%d",0,3,0,1,1);
+p=fn_8001787C(0x140);if(p)fn_800659C0(p,settings,7,"Route Target",0,1);
+p=fn_8001787C(0x140);if(p)fn_800659C0(p,settings,8,"Auto Camera",1,1);
+p=fn_8001787C(0x140);if(p)fn_800659C0(p,settings,9,"Map Collision",1,1);
+p=fn_8001787C(0x140);if(p)fn_80065364(p,settings,10,"Mode(Push R3)",debugChoicesThird,2,1);
+p=fn_8001787C(0x140);if(p)fn_80065364(p,settings,11,"Goal",debugChoicesFourth,36,1);
+p=fn_8001787C(0x140);if(p)fn_80065364(p,settings,12,"CTron Voice",debugChoicesFifth,9,1);
 if(M2C_FIELD(arg0,void**,0x34)) {
 M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x34),void**,0x38),s32*,0x48)=0;
 M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x34),void**,0x38),s32*,0x4c)=0;
 M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x34),void**,0x38),s32*,0x28)=0;
 }
-fn_8001788C(arg0,lbl_803C66C8+0xe6);
+fn_8001788C(arg0,"[AMV][Debug] Initialized.");
 return arg0;
 }
 
 extern "C" void *fn_801ED4F0(void *arg0, s32 arg1) {
-    extern const char lbl_803C66C8[];
     extern u8 lbl_80408950[];
     VChild *child;
 
@@ -139,7 +214,7 @@ extern "C" void *fn_801ED4F0(void *arg0, s32 arg1) {
             child->destroy();
             M2C_FIELD(arg0, void **, 0x34) = NULL;
         }
-        fn_8001788C(arg0, lbl_803C66C8 + 0x100);
+        fn_8001788C(arg0, "[AMV][Debug] Release.");
         fn_80017824(arg0, 0);
         if (arg1 > 0) {
             fn_80017884(arg0);
@@ -288,7 +363,6 @@ void fn_801EDB18(s32 arg0) {
  void fn_801E68A0(void*,f32*);void *fn_801E69EC(void*);void *fn_801E69F4(void*);
  void fn_801E2998(void*,f32*);void fn_801E29F0(void*,f32*);void fn_801F7578(void*,f32*);
  s32 fn_801E7A78(void*);void fn_8039F0F0(const char*,f32,f32,...);
- extern const char lbl_803C66C8[];
  DebugVertexED v[4]; f32 pos[4];f32 vec[4];f32 x,y; void *obj;
  fn_8000FC28();fn_8000FB90(1);
  v[0].x=M2C_FIELD(arg0,f32*,0x40);
@@ -303,16 +377,16 @@ void fn_801EDB18(s32 arg0) {
  fn_80362410(v,4,1);fn_80360E3C();fn_80360E18(12);
  x=lbl_805743AC+M2C_FIELD(arg0,f32*,0x40);y=lbl_805743AC+M2C_FIELD(arg0,f32*,0x44);
  fn_801E68A0(M2C_FIELD(arg0,void**,0x38),pos);
- fn_8039F0F0(lbl_803C66C8+0x116,x,y,pos[0],pos[1],pos[2]);
+ fn_8039F0F0("HPos (%.1f, %.1f, %.1f)",x,y,pos[0],pos[1],pos[2]);
  fn_801E69EC(M2C_FIELD(arg0,void**,0x38));
  obj=fn_801E69EC(M2C_FIELD(arg0,void**,0x38));fn_801E2998(obj,vec);
- fn_8039F0F0(lbl_803C66C8+0x12E,x,lbl_805743B0+y,vec[0],vec[1],vec[2]);
+ fn_8039F0F0("CPos (%.1f, %.1f, %.1f)",x,lbl_805743B0+y,vec[0],vec[1],vec[2]);
  obj=fn_801E69EC(M2C_FIELD(arg0,void**,0x38));fn_801E29F0(obj,vec);
- fn_8039F0F0(lbl_803C66C8+0x146,x,lbl_805743B4+y,vec[0],vec[1],vec[2]);
+ fn_8039F0F0("CTgt (%.1f, %.1f, %.1f)",x,lbl_805743B4+y,vec[0],vec[1],vec[2]);
  obj=fn_801E69F4(M2C_FIELD(arg0,void**,0x38));
  if(obj)fn_801F7578(obj,vec);else {vec[0]=lbl_805743B8;vec[1]=lbl_805743B8;vec[2]=lbl_805743B8;vec[3]=lbl_8057439C;}
- fn_8039F0F0(lbl_803C66C8+0x15E,x,lbl_805743BC+y,vec[0],vec[1],vec[2]);
- fn_8039F0F0(lbl_803C66C8+0x176,x,lbl_805743C0+y,fn_801E7A78(M2C_FIELD(arg0,void**,0x38)));
+ fn_8039F0F0("RPos (%.1f, %.1f, %.1f)",x,lbl_805743BC+y,vec[0],vec[1],vec[2]);
+ fn_8039F0F0("Collision No. %d",x,lbl_805743C0+y,fn_801E7A78(M2C_FIELD(arg0,void**,0x38)));
  fn_80360EA0();fn_8000FC40();
 }
 
