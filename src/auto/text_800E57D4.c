@@ -4478,14 +4478,14 @@ void fn_800DCB30(void *arg0);
 #pragma cplusplus on
 #pragma cplusplus reset
 
-u8 lbl_803ED8F8[12] = {0x00,0x00,0x00,0x00,0xFF,0xFF,0xFF,0xFF,0x80,0x0D,0xD0,0x48};
-u8 lbl_803ED928[12] = {0x00,0x00,0x00,0x00,0xFF,0xFF,0xFF,0xFF,0x80,0x0D,0xE3,0x40};
-u8 lbl_803ED934[12] = {0x00,0x00,0x00,0x00,0xFF,0xFF,0xFF,0xFF,0x80,0x0D,0xE4,0x20};
-u8 lbl_803ED940[12] = {0x00,0x00,0x00,0x00,0xFF,0xFF,0xFF,0xFF,0x80,0x0D,0xDB,0xB4};
-u8 lbl_803ED94C[12] = {0x00,0x00,0x00,0x00,0xFF,0xFF,0xFF,0xFF,0x80,0x0D,0xDD,0xD8};
-u8 lbl_803ED958[12] = {0x00,0x00,0x00,0x00,0xFF,0xFF,0xFF,0xFF,0x80,0x0D,0xDF,0x50};
-u8 lbl_803ED964[12] = {0x00,0x00,0x00,0x00,0xFF,0xFF,0xFF,0xFF,0x80,0x0D,0xE0,0xC0};
-u8 lbl_803ED970[12] = {0x00,0x00,0x00,0x00,0xFF,0xFF,0xFF,0xFF,0x80,0x0D,0xE1,0xF8};
+extern u8 lbl_803ED8F8[12];
+extern u8 lbl_803ED928[12];
+extern u8 lbl_803ED934[12];
+extern u8 lbl_803ED940[12];
+extern u8 lbl_803ED94C[12];
+extern u8 lbl_803ED958[12];
+extern u8 lbl_803ED964[12];
+extern u8 lbl_803ED970[12];
 
 
 #pragma cplusplus off
@@ -5173,7 +5173,6 @@ void fn_800E58E8(void *arg0) {
 
 #pragma use_lmw_stmw on
 #pragma push
-#pragma opt_lifetimes off
 #pragma cplusplus off
 void fn_800E597C(void *arg0);
 #pragma cplusplus reset
@@ -5193,10 +5192,6 @@ void fn_800E597C(void *arg0) {
     extern const ItemTable803BB5B8 lbl_803BB5B8[];
     extern const u8 lbl_803BB628[];
     extern const char *lbl_8056F4C8;
-    struct ItemPtr {struct Item *v;} item;
-    u8 *tbl;
-    s32 off;
-    s32 *slot;
     const ItemTable803BB5B8 *e;
     s32 i;
     s32 a;
@@ -5215,24 +5210,21 @@ void fn_800E597C(void *arg0) {
             fn_800179FC((s32)arg0, (void *)lbl_803BB628);
         }
         e = &lbl_803BB5B8[M2C_FIELD(arg0, s32 *, 0x5A0)];
-        slot = arg0;
-        i = 0;
-        off = 0;
         M2C_FIELD(arg0, s32 *, 0x94) = e->count;
-        tbl = e->tbl;
-        item = *(struct ItemPtr *)&tbl;
-        for (; i < M2C_FIELD(arg0, s32 *, 0x94); i++, ++item.v) {
-            if (fn_800785A0(item.v->id) != 0) {
-                slot[0xA0 / 4] = 0;
-                slot[0x98 / 4] = i;
-                slot[0x9C / 4] = ((struct Item *)(tbl + off))->val;
-            } else {
-                slot[0xA0 / 4] = 2;
-                slot[0x98 / 4] = -1;
-                slot[0x9C / 4] = -1;
+        {
+            struct Slot { s32 idx; s32 val; s32 state; s32 pad; };
+            struct Obj { u8 pad[0x98]; struct Slot slots[1]; } *o = (struct Obj *)arg0;
+            for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x94); i++) {
+                if (fn_800785A0(((struct Item *)e->tbl)[i].id) != 0) {
+                    o->slots[i].state = 0;
+                    o->slots[i].idx = i;
+                    o->slots[i].val = ((struct Item *)e->tbl)[i].val;
+                } else {
+                    o->slots[i].state = 2;
+                    o->slots[i].idx = -1;
+                    o->slots[i].val = -1;
+                }
             }
-            off += sizeof(struct Item);
-            slot += 4;
         }
         p = fn_8001787C(0x224);
         if (p != NULL) {
@@ -5302,72 +5294,49 @@ break;
 }
 
 #pragma use_lmw_stmw on
-#pragma global_optimizer on
-#pragma opt_strength_reduction off
-#pragma opt_common_subs off
-#pragma cplusplus off
-void fn_800E5C68(s32 arg0);
-#pragma cplusplus reset
-#pragma use_lmw_stmw on
-#pragma global_optimizer on
-#pragma opt_lifetimes off
-#pragma opt_strength_reduction off
-#pragma opt_common_subs off
 #pragma cplusplus off
 void fn_800E5C68(s32 arg0);
 #pragma cplusplus reset
 void fn_800E5C68(s32 arg0) {
-    struct Str { u8 pad[8]; s32 ref; };
-    struct TBox { u8 *value; };
+    struct Item { s16 id; s16 unk2; s16 val; u8 pad[8]; };
+    struct Str { u8 pad[8]; s32 ref; char text[1]; };
     void fn_8000ECA8(const void *, ...);
     s32 fn_800785A0(s32);
     void fn_8037D0E8(void *, s32);
     M2C_UNK fn_803AC8AC(void *, ...);
     extern const ItemTable803BB5B8 lbl_803BB5B8[];
     extern const u8 lbl_803BB628[];
-    extern char *lbl_803F7308[];
+    extern char *const lbl_803F7308[];
     extern void *lbl_8056FC10;
-    struct TBox t;
-    struct Str *str;
-    struct Str *p;
-    s32 ko;
-    s32 offset;
     const ItemTable803BB5B8 *e;
-    s32 n, i, j, k;
+    struct Str *str;
+    s32 rows, i, j, k;
 
     e = &lbl_803BB5B8[arg0];
-    n = (e->count + 8) / 9;
-    fn_8000ECA8(&lbl_803BB628[0x18], lbl_803F7308[arg0]);
-    t = *(struct TBox *)&e->tbl;
-    for (i = 0; i < n; i++) {
+    rows = (e->count + 8) / 9;
+    fn_8000ECA8(lbl_803BB628 + 0x18, lbl_803F7308[arg0]);
+    for (i = 0; i < rows; i++) {
         fn_8000ECA8(lbl_803BB628 + 0x31, i + 1);
         for (j = 0; j < 3; j++) {
             str = NULL;
-            offset = i * 0x7E + j * 0x2A;
-            for (k = 0, ko = 0; k < 3; k++, ko += 0xE) {
-                if (fn_800785A0(*(s16 *)&t.value[ko + offset]) != 0) {
-                    fn_803AC8AC(&str, lbl_803BB628 + 0x42, *(s16 *)&t.value[ko + offset]);
+            for (k = 0; k < 3; k++) {
+                if (fn_800785A0(((struct Item *)e->tbl)[i * 9 + j * 3 + k].id) != 0) {
+                    fn_803AC8AC(&str, lbl_803BB628 + 0x42, ((struct Item *)e->tbl)[i * 9 + j * 3 + k].id);
                 } else {
                     fn_803AC8AC(&str, lbl_803BB628 + 0x49);
                 }
             }
-            fn_8000ECA8(lbl_803BB628 + 0x51, str ? (void *)((u8 *)str + 0xC) : lbl_8056FC10);
-            p = str;
-            if (p && --p->ref == 0) {
-                fn_8037D0E8(p, 0);
+            fn_8000ECA8(lbl_803BB628 + 0x51, str ? (void *)str->text : lbl_8056FC10);
+            {
+                struct Str *p = str;
+                if (p && --p->ref == 0) {
+                    fn_8037D0E8(p, 0);
+                }
             }
         }
     }
     fn_8000ECA8(lbl_803BB628 + 0x54);
 }
-#pragma opt_common_subs reset
-#pragma opt_strength_reduction reset
-#pragma opt_lifetimes reset
-#pragma global_optimizer reset
-#pragma use_lmw_stmw reset
-#pragma opt_common_subs reset
-#pragma opt_strength_reduction reset
-#pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus off
 void * fn_800E5DE8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
@@ -6185,4 +6154,4 @@ void fn_800CFB4C(void *arg0);
 #pragma cplusplus on
 #pragma cplusplus reset
 #pragma pop
-const s32 lbl_803BA698[5] = {2, 3, 4, 5, 6};
+extern const s32 lbl_803BA698[5];
