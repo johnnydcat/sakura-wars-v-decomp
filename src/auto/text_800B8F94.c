@@ -4087,7 +4087,7 @@ packed=(color&0xFF000000)|(color&0xFF00);
 packed=(packed&~0xFF0000)|((color<<16)&0xFF0000);packed=(packed&~0xFF)|((color>>16)&0xFF);
 M2C_FIELD(arg0,f32*,0x34)=lbl_80571E80;
 M2C_FIELD(arg0,u32*,0x40)=packed;
-fn_800BBADC(arg0,M2C_FIELD(arg0,f32*,0x34));
+fn_800BBADC(arg0,lbl_80571E80);
 d=fn_800B0ADC(table,index,9,lbl_80571E40);
 flags=M2C_FIELD(arg0,u32*,4)|0x4000;
 M2C_FIELD(arg0,f32*,0x54)=d;M2C_FIELD(arg0,u32*,4)=flags;

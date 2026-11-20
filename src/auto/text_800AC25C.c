@@ -1975,13 +1975,13 @@ void fn_800AC6A4(void *arg0) {
     void *tex;
     s32 idx;
     s32 triangleIndex;
+    s32 qi;
 
     colors = lbl_803B9088;
     if (M2C_FIELD(arg0, void **, 0x110) == NULL || !(M2C_FIELD(M2C_FIELD(arg0, void **, 0x110), u32 *, 4) & 0x20000000)) return;
     idx = M2C_FIELD(arg0, s32 *, 0x11C);
     data = M2C_FIELD(M2C_FIELD(arg0, void **, 0x110), void **, 0x38);
     if (idx < 0 || idx >= M2C_FIELD(data, s32 *, 0xC)) return;
-    mtx = (u8 *)arg0 + 0x14;
     if (M2C_FIELD(arg0, s32 *, 0x124) == 0) {
         u8 *s = (u8 *)data + M2C_FIELD(data, s32 *, 0x10);
         u8 *e;
@@ -2019,6 +2019,7 @@ void fn_800AC6A4(void *arg0) {
     w = M2C_FIELD(M2C_FIELD(arg0, void **, 0x110), f32 *, 0x44);
     h = M2C_FIELD(M2C_FIELD(arg0, void **, 0x110), f32 *, 0x48);
     fn_800B3E2C(rect, 0);
+    mtx = (u8 *)arg0 + 0x14;
     scale = MtxScale_800AC6A4(mtx);
     k = 1;
     if ((M2C_FIELD(arg0, u32 *, 0x84) >> 24) == 0 && (M2C_FIELD(arg0, u32 *, 0x88) >> 24) == 0 &&
@@ -2123,7 +2124,7 @@ void fn_800AC6A4(void *arg0) {
             }
             v = verts;
             i = 0;
-            for (k = 0; k < nquads; k++) {
+            for (qi = 0; qi < nquads; qi++) {
                 if (j) {
                     fn_800AD88C((s32)(4.0f * (M2C_FIELD(strip, f32 *, 0x48) - M2C_FIELD(strip, f32 *, 0x28))),
                                 (s32)(4.0f * (M2C_FIELD(strip, f32 *, 0x4C) - M2C_FIELD(strip, f32 *, 0x2C))),

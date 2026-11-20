@@ -4943,11 +4943,12 @@ extern "C" void fn_80120BCC(void *arg0, s32 arg1) {
             chara = list[loop % count];
             desc.res = GetActorEffectId17888(OWN, resId, 5);
             if (loop == pick) {
-                f = lbl_80572994;
+                sf = lbl_80572994;
             } else {
-                f = fn_8039E128(lbl_80572998);
+                sf = fn_8039E128(lbl_80572998);
             }
-            desc.scale = f;
+            f = sf;
+            desc.scale = sf;
             desc.a = lbl_80572994;
             desc.one = 1;
             desc.b = lbl_805729BC;
