@@ -4385,18 +4385,20 @@ void fn_8023F7E4(void *object);
 #pragma cplusplus off
 void fn_8023F7E4(void *object);
 #pragma cplusplus reset
+static inline s32 CriIdle8023F7E4(s32 s){ s32 r=1; if(s!=0 && s!=10) r=0; return r; }
 void fn_8023F7E4(void *object) {
 extern u8 lbl_803CD380[];
 u32 OSGetTick(void);
 void fn_803087A0(void);
 s32 fn_80308C10(void *);
+s32 state;
 void (*cb)(s32,u8*,void*);
 u8 *sub;
 u8 *msg;
 u32 wrap, elapsed, now;
+u32 start;
 void *arg0=object;
 s32 result;
-u32 start;
 if (!arg0) {
 msg=lbl_803CD380+0x118;
 cb=(*(void (**)(s32,u8*,void*))lbl_804552BC);
@@ -4413,7 +4415,7 @@ if(cb) cb(lbl_804552C0[0],msg,arg0);
 } else {
 start=OSGetTick()/(*(u32*)0x800000F8/4/1000);
 wrap=-1-start;
-while((M2C_FIELD(arg0,s32*,12)==0 || M2C_FIELD(arg0,s32*,12)==10)==0) {
+while(!CriIdle8023F7E4(state=M2C_FIELD(arg0,s32*,12))) {
 result=fn_803086D0((u8*)arg0+0x28);
 M2C_FIELD(arg0,s32*,12)=result; M2C_FIELD(lbl_804552C4,s32*,0)=result;
 now=OSGetTick()/(*(u32*)0x800000F8/4/1000);
@@ -4425,7 +4427,7 @@ if(cb) cb(lbl_804552C0[0],msg,arg0);
 break;
 }
 }
-M2C_FIELD(arg0,u8*,2)=0; sub=lbl_804552C4; M2C_FIELD(sub,u8*,4)=0;
+M2C_FIELD(arg0,u8*,2)=0; M2C_FIELD(lbl_804552C4,u8*,4)=0;
 fn_803086D0((u8*)arg0+0x28); fn_803087A0();
 }
 }

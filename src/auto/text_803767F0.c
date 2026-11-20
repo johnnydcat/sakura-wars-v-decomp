@@ -2420,7 +2420,7 @@ return arg1->radius*arg1->radius >= distances.z*distances.z+(distances.x*distanc
 extern "C" s32 fn_80377264(CollVec4 *arg0, CollCapsule *arg1) {
 f32 fn_80377728(const void*,const void*);
 void fn_8037860C(s32,s32);
-s32 fn_80378D00(u8*,u8*,f32*);
+s32 fn_80378D00(const u8*,u8*,f32*);
 void fn_803793C8(void*,const void*,const void*,const void*);
 M2C_UNK fn_8039EBFC(void*,s32,s32);
 f32 fn_803A10FC(f32*,f32*);
@@ -3120,11 +3120,11 @@ return 1;
 
 #pragma global_optimizer on
 #pragma cplusplus off
-s32 fn_80378D00(u8 *arg0, u8 *arg1, f32 *arg2);
+s32 fn_80378D00(const u8 *arg0, u8 *arg1, f32 *arg2);
 #pragma cplusplus reset
 #pragma push
 #pragma optimization_level 4
-s32 fn_80378D00(u8 *arg0, u8 *arg1, f32 *arg2) {
+s32 fn_80378D00(const u8 *arg0, u8 *arg1, f32 *arg2) {
 f32 fn_8039DF18(f32);
 f32 fn_80377D60(s32,s32,void *,void *);
 M2C_UNK fn_803A1010(void *,void *);

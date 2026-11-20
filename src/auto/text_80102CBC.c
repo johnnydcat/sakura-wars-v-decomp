@@ -2848,36 +2848,37 @@ s32 fn_80103A4C(void *arg0, void *arg1) {
     return 1;
 }
 
+typedef struct Actor80103ABC {
+    u8 pad0[0x48]; s32 x48;
+    u8 pad4C[0xA4 - 0x4C]; u32 xA4;
+    u8 padA8[0xAC - 0xA8]; u32 xAC; u32 xB0;
+    u8 padB4[0xBC - 0xB4]; f32 xBC, xC0, xC4, xC8;
+    u8 padCC[0x3D4 - 0xCC]; s32 x3D4;
+} Actor80103ABC;
 #pragma push
-#pragma scheduling 7450
-#pragma peephole off
-#pragma opt_lifetimes off
 #pragma cplusplus off
-void fn_80103ABC(s32 arg0, s32 arg1);
+void fn_80103ABC(s32 arg0, Actor80103ABC *arg1);
 #pragma cplusplus reset
-void fn_80103ABC(s32 arg0, s32 arg1) {
+void fn_80103ABC(s32 arg0, Actor80103ABC *arg1) {
     M2C_UNK fn_801CBE8C(s32);
     extern const f32 lbl_80572608;
     extern const f32 lbl_8057260C;
     extern const f32 lbl_805725F8;
-    u32 a4;
-    u32 ac;
-    u32 b0;
+
+    u32 flags;
 
     if (arg1 != 0) {
-        b0 = M2C_FIELD(arg1, u32 *, 0xB0);
-        a4 = M2C_FIELD(arg1, u32 *, 0xA4);
-        ac = M2C_FIELD(arg1, u32 *, 0xAC);
-        M2C_FIELD(arg1, u32 *, 0xAC) = ac | 0xA20;
-        M2C_FIELD(arg1, s32 *, 0x48) = 2;
-        M2C_FIELD(arg1, f32 *, 0xBC) = lbl_80572608;
-        M2C_FIELD(arg1, f32 *, 0xC0) = lbl_8057260C;
-        M2C_FIELD(arg1, f32 *, 0xC4) = lbl_80572608;
-        M2C_FIELD(arg1, f32 *, 0xC8) = lbl_805725F8;
-        M2C_FIELD(arg1, u32 *, 0xA4) = a4 | 0x2000000;
-        M2C_FIELD(arg1, u32 *, 0xB0) = b0 | 0x44;
-        M2C_FIELD(arg1, s32 *, 0x3D4) = arg0 + 0x50C;
-        fn_801CBE8C(arg1);
+        flags = arg1->xB0;
+        arg1->xAC |= 0xA20;
+        arg1->x48 = 2;
+        arg1->xBC = lbl_80572608;
+        arg1->xC0 = lbl_8057260C;
+        arg1->xC4 = lbl_80572608;
+        arg1->xC8 = lbl_805725F8;
+        arg1->xA4 |= 0x2000000;
+        arg1->xB0 = flags | 0x44;
+        arg1->x3D4 = arg0 + 0x50C;
+        fn_801CBE8C((s32)arg1);
     }
 }
 #pragma pop
