@@ -38,13 +38,13 @@ typedef struct CriSub80272890 { u8 pad0[0x14]; s32 check; s32 value; } CriSub802
 #pragma push
 #pragma sdata_threshold 0
 #pragma sbss_threshold 0
-static u32 s_savedInfo[9];
-static u8 s_saved28[8];
-static u8 s_saved30[0x40];
-static s32 s_saved70[1];
-static s32 s_saved74;
-static s32 s_saved78;
-static s32 s_saved7C;
+extern u32 s_savedInfo[9];
+extern u8 s_saved28[8];
+extern u8 s_saved30[0x40];
+extern s32 s_saved70[1];
+extern s32 s_saved74;
+extern s32 s_saved78;
+extern s32 s_saved7C;
 #pragma pop
 typedef struct Cb80249188 { void (*fn)(s32); s32 arg; } Cb80249188;
 
@@ -179,11 +179,11 @@ typedef union CriDoubleWords { f64 value; u32 words[2]; } CriDoubleWords;
 #pragma push
 #pragma pool_data on
 #pragma force_active on
-u8 lbl_80471E28[0x28];
-u8 table802580C8B[0x50];
-u8 table802580C8C[0x28];
-u8 table802580C8D[0x28];
-u8 table802580C8E[0x28];
+extern u8 lbl_80471E28[0x28];
+extern u8 table802580C8B[0x50];
+extern u8 table802580C8C[0x28];
+extern u8 table802580C8D[0x28];
+extern u8 table802580C8E[0x28];
 #pragma pop
 
 
@@ -1242,11 +1242,11 @@ typedef struct HookState {
     /* 0x3F8 */ s32 unk3F8;
 } HookState;
 extern HookState lbl_80460E38;
-static s32 lbl_80460E48[0x46];
-static struct HookSlot s_slots[8][6];
-static HookCallback lbl_804611A0[8];
-static s32 s_running[8];
-static s32 s_counts[8];
+
+extern struct HookSlot s_slots[8][6];
+
+extern s32 s_running[8];
+extern s32 s_counts[8];
 static inline void HookReportInvoke(void *report, void *message) {
     ((void (*)(s32, void *))M2C_FIELD(report, s32 *, 0))(M2C_FIELD(report, s32 *, 4), message);
 }
@@ -1337,7 +1337,7 @@ typedef struct SavedState {
     /* 0x78 */ s32 unk78;
     /* 0x7C */ u32 pad7C;
   } SavedState;
-  SavedState lbl_80489F58;
+  extern SavedState lbl_80489F58;
 
 typedef struct IsoDirEntry {
     /* 0x00 */ s32 unk0;
@@ -3166,7 +3166,7 @@ typedef struct UnkCallback {
     /* 0xC */ s32 unkC;
 } UnkCallback;
 
-UnkCallback lbl_8045AB88;
+extern UnkCallback lbl_8045AB88;
 
 #pragma push
 #pragma peephole off
@@ -5570,6 +5570,26 @@ s32 fn_80255568(void);
 #pragma use_lmw_stmw on
 #pragma cplusplus off
 #pragma cplusplus reset
+const u8 lbl_803D1258[32] = {
+    0xFF, 0xFF, 0x7F, 0xFF, 0x3F, 0xFF, 0x1F, 0xFF, 0x0F, 0xFF, 0x07, 0xFF, 0x03, 0xFF, 0x01, 0xFF,
+    0x00, 0xFF, 0x00, 0x7F, 0x00, 0x3F, 0x00, 0x1F, 0x00, 0x0F, 0x00, 0x07, 0x00, 0x03, 0x00, 0x01,
+};
+const s8 lbl_803D1278[64] = {
+    0x00, 0x01, 0x08, 0x10, 0x09, 0x02, 0x03, 0x0A, 0x11, 0x18, 0x20, 0x19, 0x12, 0x0B, 0x04, 0x05,
+    0x0C, 0x13, 0x1A, 0x21, 0x28, 0x30, 0x29, 0x22, 0x1B, 0x14, 0x0D, 0x06, 0x07, 0x0E, 0x15, 0x1C,
+    0x23, 0x2A, 0x31, 0x38, 0x39, 0x32, 0x2B, 0x24, 0x1D, 0x16, 0x0F, 0x17, 0x1E, 0x25, 0x2C, 0x33,
+    0x3A, 0x3B, 0x34, 0x2D, 0x26, 0x1F, 0x27, 0x2E, 0x35, 0x3C, 0x3D, 0x36, 0x2F, 0x37, 0x3E, 0x3F,
+};
+const s8 lbl_803D12B8[64] = {
+    0x08, 0x10, 0x13, 0x16, 0x1A, 0x1B, 0x1D, 0x22, 0x10, 0x10, 0x16, 0x18, 0x1B, 0x1D, 0x22, 0x25,
+    0x13, 0x16, 0x1A, 0x1B, 0x1D, 0x22, 0x22, 0x26, 0x16, 0x16, 0x1A, 0x1B, 0x1D, 0x22, 0x25, 0x28,
+    0x16, 0x1A, 0x1B, 0x1D, 0x20, 0x23, 0x28, 0x30, 0x1A, 0x1B, 0x1D, 0x20, 0x23, 0x28, 0x30, 0x3A,
+    0x1A, 0x1B, 0x1D, 0x22, 0x26, 0x2E, 0x38, 0x45, 0x1B, 0x1D, 0x23, 0x26, 0x2E, 0x38, 0x45, 0x53,
+};
+const u8 lbl_803D12F8[32] = {
+    0x05, 0x04, 0x03, 0x03, 0x02, 0x02, 0x02, 0x02, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+};
 typedef struct Work80255570 { u8 arr[0x40]; struct { u8 pad[8]; u8 *p; } a; struct { u8 pad[8]; u8 *p; } b; } Work80255570;
 #pragma opt_common_subs on
 #pragma cplusplus off
@@ -5579,7 +5599,6 @@ void fn_80255570(s32 arg0);
 void fn_80255570(s32 arg0);
 #pragma cplusplus reset
 void fn_80255570(s32 arg0) {
-extern const u8 lbl_803D1258[];
 #pragma push
 #pragma sdata_threshold 0
 extern s32 lbl_804739E4,lbl_804739E8,lbl_804739EC,lbl_804739F0,lbl_804739F4,lbl_804739F8;
@@ -5589,35 +5608,34 @@ void fn_802864A0(s32*,s32*,u32);
 void fn_802609AC(s32,s32,s32,s32,s32,s32,s32,s32);
 s32 off;
 const s8 *t1;
-const u8 *perm;
 const s8 *t2;
 s8 tbl[64];
-u8 *work;
+s8 *row;
 struct { s32 n; } index;
-perm=lbl_803D1258;
 for(index.n=0;index.n<64;index.n++) tbl[index.n]=index.n;
-work=lbl_80471DA8;
-t1=(const s8*)(perm+0x20);
-t2=(const s8*)(perm+0x60);
+t1=lbl_803D1278;
+t2=lbl_803D12B8;
 off=0;
+row=tbl;
 for(index.n=0;index.n<8;index.n++) {
 u8 *dst=(u8*)(arg0+off);
-dst[0x1120]=tbl[t1[0]]; work[tbl[off+0]]=t2[0];
-dst[0x1121]=tbl[t1[1]]; work[tbl[off+1]]=t2[1];
-dst[0x1122]=tbl[t1[2]]; work[tbl[off+2]]=t2[2];
-dst[0x1123]=tbl[t1[3]]; work[tbl[off+3]]=t2[3];
-dst[0x1124]=tbl[t1[4]]; work[tbl[off+4]]=t2[4];
-dst[0x1125]=tbl[t1[5]]; work[tbl[off+5]]=t2[5];
-dst[0x1126]=tbl[t1[6]]; work[tbl[off+6]]=t2[6];
-dst[0x1127]=tbl[t1[7]]; work[tbl[off+7]]=t2[7];
+dst[0x1120]=tbl[t1[0]]; lbl_80471DA8[row[0]]=t2[0];
+dst[0x1121]=tbl[t1[1]]; lbl_80471DA8[row[1]]=t2[1];
+dst[0x1122]=tbl[t1[2]]; lbl_80471DA8[row[2]]=t2[2];
+dst[0x1123]=tbl[t1[3]]; lbl_80471DA8[row[3]]=t2[3];
+dst[0x1124]=tbl[t1[4]]; lbl_80471DA8[row[4]]=t2[4];
+dst[0x1125]=tbl[t1[5]]; lbl_80471DA8[row[5]]=t2[5];
+dst[0x1126]=tbl[t1[6]]; lbl_80471DA8[row[6]]=t2[6];
+dst[0x1127]=tbl[t1[7]]; lbl_80471DA8[row[7]]=t2[7];
 off+=8;
 t1+=8;
 t2+=8;
+row+=8;
 }
 lbl_80471DE8.p=(u8*)arg0+0x1120;
 lbl_80471DF4.p=lbl_80471DA8;
-fn_802864A0((s32*)((u8*)arg0+0x1100),(s32*)perm,8);
-memcpy((u8*)arg0+0x11E0,perm+0xA0,0x20);
+fn_802864A0((s32*)((u8*)arg0+0x1100),(s32*)lbl_803D1258,8);
+memcpy((u8*)arg0+0x11E0,lbl_803D12F8,0x20);
 M2C_FIELD(arg0,s32*,0x1200)=lbl_804739F8-0x10;
 M2C_FIELD(arg0,s32*,0x1204)=0x15;
 M2C_FIELD(arg0,s32*,0x1208)=lbl_804739F4-0x20;
@@ -6621,29 +6639,12 @@ void fn_8025D9C8(void);
 
 #pragma push
 #pragma pool_data on
-const u32 lbl_803D1550[8] = {
-    0x12011101, 0x10010F01, 0x03060210, 0x020F020E,
-    0x020D020C, 0x020B011F, 0x011E011D, 0x011C011B,
-};
-static const u32 lbl_803D1570[8] = {
-    0x28002700, 0x26002500, 0x24002300, 0x22002100,
-    0x20000E01, 0x0D010C01, 0x0B010A01, 0x09010801,
-};
-static const u32 lbl_803D1590[8] = {
-    0x1F001E00, 0x1D001C00, 0x1B001A00, 0x19001800,
-    0x17001600, 0x15001400, 0x13001200, 0x11001000,
-};
-static const u32 lbl_803D15B0[8] = {
-    0x020A0209, 0x03050403, 0x05020701, 0x06010F00,
-    0x0E000D00, 0x0C00011A, 0x01190118, 0x01170116,
-};
-static const u32 lbl_803D15D0[8] = {
-    0x0B000208, 0x03040A00, 0x04020207, 0x01150114,
-    0x09000113, 0x01120501, 0x03030800, 0x02060111,
-};
-static const u32 lbl_803D15F0[4] = {
-    0x01100205, 0x07000302, 0x0401010F, 0x010E0204,
-};
+extern const u32 lbl_803D1550[8];
+
+
+
+
+
 #pragma pop
 
 #pragma use_lmw_stmw on

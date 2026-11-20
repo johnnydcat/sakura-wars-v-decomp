@@ -6736,7 +6736,7 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3)
   } Dec;
   s32 fn_80272BE8(s32, s32);
   void fn_80279650(u8 *, s32 *, s32);
-  s32 *dim;
+  s32 *dim = arg1;
   s32 sizeA;
   s32 W;
   s32 H;
@@ -6819,7 +6819,6 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3)
   else
   {
     m = 16;
-    dim = arg1;
     if (n < 16)
     {
       m = n;

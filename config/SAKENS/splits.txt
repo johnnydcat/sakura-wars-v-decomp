@@ -2464,6 +2464,7 @@ CRI/text_802554A0.c:
 
 CRI/text_80255570.c:
 	.text       start:0x80255570 end:0x802559F8
+	.rodata     start:0x803D1258 end:0x803D1318
 	.bss        start:0x80471DA8 end:0x80471E10
 
 CRI/text_802559F8.c:
