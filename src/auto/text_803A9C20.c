@@ -100,13 +100,15 @@ size:
 bits=n*(32>>vl);bits*=vn+1;rem=bits%32;if(rem)bits+=32-rem;return bits/8;
 }
 static inline s32 UnpackStateBytesA9C20(s32 state,s32 vn,s32 vl,s32 n) {
-s32 q,r,bits,rem,cl,wl;
+s32 q,r,bits,rem,cl,wl,m;
 cl=M2C_FIELD(state,s32*,0);
 if(cl<0 || (wl=M2C_FIELD(state,s32*,4))<0 || vn<0 || vl<0 || n<0)return 0;
-if(cl<wl) {
-q=n/wl;r=n%wl;n=cl*q;if(r>cl)r=cl;n+=r;
+if(cl>=wl) {
+m=n;
+} else {
+q=n/wl;r=n%wl;m=cl*q;if(r>cl)r=cl;m+=r;
 }
-n*=32>>vl;bits=n*(vn+1);rem=bits%32;if(rem)bits+=32-rem;return bits/8;
+m*=32>>vl;bits=m*(vn+1);rem=bits%32;if(rem)bits+=32-rem;return bits/8;
 }
 void fn_803A2EE8(s32,s32,s32,s32); void fn_803A2EFC(s32,s32,s32,s32); void fn_803A2F10(s32,s32,s32,s32);
 void fn_803A2F24(s32,s32,s32,s32); void fn_803A2F38(s32,s32,s32,s32); void fn_803A2F4C(s32,s32,s32,s32);
