@@ -6516,7 +6516,7 @@ void fn_802776D0(s64 time,s32 index,s32 drop,s32 offset,void *out);
 void fn_802776D0(s64 time,s32 index,s32 drop,s32 offset,void *out) {
 s64 fn_80286634(s64,s64,s64);
 extern const s32 lbl_803D1EE0[];
-extern u8 lbl_803D1C28[];
+extern const u8 lbl_803D1C28[];
 const s32 *tabBase=(const s32*)(lbl_803D1C28);
 const s32 *fpsTab=tabBase+0xf;
 s32 rate=lbl_803D1EE0[index];
@@ -7948,12 +7948,12 @@ void fn_80279FD4(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void fn_80279FD4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_80272BE8();
     M2C_UNK fn_80272D98();
-    M2C_UNK fn_8027A06C(s32, s32, s32, s32);
+    M2C_UNK fn_8027A06C(u8 *, s32, s32, s32);
 
     if (fn_80272D98() != 0) {
         fn_80272BE8(0, 0xFF000185);
     } else {
-        fn_8027A06C(arg0, arg1, arg2, arg3);
+        fn_8027A06C((u8 *)arg0, arg1, arg2, arg3);
     }
 }
 
@@ -7962,18 +7962,15 @@ void fn_8027A054(s32 arg0);
 #pragma cplusplus reset
 void fn_8027A054(s32 arg0) {
     extern SavedState lbl_80489F58;
-    M2C_UNK fn_8027A06C(s32, s32, s32, s32);
+    M2C_UNK fn_8027A06C(u8 *, s32, s32, s32);
 
-    fn_8027A06C(arg0, lbl_80489F58.unk70, lbl_80489F58.unk74, lbl_80489F58.unk78);
+    fn_8027A06C((u8 *)arg0, lbl_80489F58.unk70, lbl_80489F58.unk74, lbl_80489F58.unk78);
 }
 
-#pragma push
-#pragma opt_store_scheduling on
 #pragma cplusplus off
-s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride);
+s32 fn_8027A06C(u8 *arg0, s32 base, s32 count, s32 stride);
 #pragma cplusplus reset
-#pragma opt_store_scheduling on
-s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
+s32 fn_8027A06C(u8 *arg0, s32 base, s32 count, s32 stride) {
     s32 fn_80272BE8(M2C_UNK, M2C_UNK);
     s32 *t = (s32 *)(arg0 + 0x38F8);
     s32 addr;
@@ -7988,13 +7985,13 @@ s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
         return 0;
     }
     if (count < M2C_FIELD(arg0, s32 *, 0x30) + 3) {
-        return fn_80272BE8(arg0, 0xFF000F1D);
+        return fn_80272BE8((s32)arg0, 0xFF000F1D);
     }
-    t[4] = 0;
     t[0] = base;
     t[1] = count;
     t[2] = stride;
     t[3] = base;
+    t[4] = 0;
     addr = base + stride;
     count--;
     for (i = 0; i < (count < 16 ? count : 16); i++) {
@@ -8005,8 +8002,6 @@ s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
     }
     return 0;
 }
-#pragma opt_store_scheduling reset
-#pragma pop
 
 #pragma cplusplus off
 void fn_8027A1A0(void *arg0);
