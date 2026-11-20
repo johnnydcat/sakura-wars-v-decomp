@@ -2941,7 +2941,6 @@ s32 fn_801C2B50(void*);
 #pragma dont_inline off
 #pragma dont_inline off
 extern "C" s32 fn_8019C804(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7);
-#pragma exceptions on
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
@@ -7264,7 +7263,7 @@ fn_801B7C8C((s32)actor);
 #pragma cplusplus on
 #pragma cplusplus on
 #pragma opt_reorder off
-extern "C" s32 fn_801C9A28(void *actor, void *pointArg, void *dirArg) {
+extern "C" s32 fn_801C9A28(void *actor, const struct V4 *pointArg, void *dirArg) {
 #pragma cplusplus off
 #pragma cplusplus off
 void fn_80174E00(void*,s32);M2C_UNK fn_80174E6C(void*,s32);void fn_80175364(void*,s32);void fn_8006063C(void*,void*);
@@ -7910,6 +7909,282 @@ void fn_801CC03C(void *arg0, s32 arg1) {
     }
 }
 
+#pragma cplusplus off
+s32 fn_801CC084(s32 arg0);
+#pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_801CC084(s32 arg0);
+#pragma cplusplus reset
+s32 fn_801CC084(s32 arg0) {
+    switch (arg0) {
+    case 1 ... 7:
+        return 0;
+    case 100 ... 117:
+        return 1;
+    case 500 ... 501:
+        return 2;
+    case 1000 ... 8001:
+        return 3;
+    case 10000 ... 10025:
+        return 4;
+    case 20000 ... 20069:
+        return 5;
+    case 30000 ... 30005:
+        return 6;
+    case 50001 ... 50007:
+        return 7;
+    case 100000 ... 100001:
+        return 8;
+    case 80000:
+        return 9;
+    case 80001:
+        return 10;
+    case 80002:
+        return 11;
+    default:
+        return -1;
+    }
+}
+
+extern u8 lbl_80406B44[];
+extern f32 lbl_805736C4, lbl_805736C8;
+#pragma cplusplus off
+s32 fn_801CC1D4(s32 arg0);
+#pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_801CC1D4(s32 arg0);
+#pragma cplusplus reset
+s32 fn_801CC1D4(s32 arg0) {
+s32 fn_801CC084(s32);
+extern s32 lbl_8056FF68;
+s32 result;
+switch(fn_801CC084(arg0)) {
+case 0: return arg0;
+case 1: return arg0-92;
+case 2: return arg0-476;
+case 3:
+switch(arg0) {
+case 1000:
+case 1001:
+case 1002:
+case 1003:
+case 1004:
+case 1005:
+case 1006:
+case 1007:
+case 1008:
+case 1009:
+case 1010:
+case 1011:
+case 1012:
+case 1013:
+case 1014:
+case 1015:
+case 1016:
+case 1017:
+case 1018:
+case 1019:
+case 1020:
+case 1021:
+case 1022:
+case 1023:
+case 1024:
+case 1025:
+case 1026:
+case 1027:
+case 1028:
+case 1029:
+case 1030:
+case 1031:
+case 1032:
+case 1033:
+case 1034:
+case 1035:
+case 1036:
+case 1037:
+case 1038:
+case 1039:
+case 1040:
+case 1041:
+case 1042:
+case 1043:
+case 1044:
+case 1045:
+case 1046:
+case 1047:
+case 1048:
+case 1049:
+case 1050:
+case 1051:
+case 1052:
+case 1053:
+case 1054:
+case 1055:
+case 1056:
+case 1057:
+case 1058:
+case 1059:
+case 1060:
+case 1061:
+case 1062:
+case 1063:
+case 1064:
+case 1065:
+case 1066:
+case 1067:
+case 1068:
+case 1069:
+case 1070:
+case 1071:
+case 1072:
+case 1073:
+case 1074:
+case 1075:
+case 1076:
+case 1077:
+case 1078:
+case 1079:
+case 1080:
+case 1081:
+case 1082:
+case 1083:
+case 1084:
+case 1085:
+case 1086:
+case 1087:
+case 1088:
+case 1089:
+case 1090:
+case 1091:
+case 1092:
+case 1093:
+case 1094:
+case 1095:
+case 1096:
+case 1097:
+case 1098:
+case 1099:
+case 1100:
+if(M2C_FIELD(lbl_8056FF68,s32*,0)==7) return 45;
+if(M2C_FIELD(lbl_8056FF68,s32*,0)==6) {
+switch(arg0) {
+case 1000: return 33;
+case 1001: return 34;
+case 1002: return 35;
+case 1011: return 36;
+case 1004: return 37;
+case 1005: return 38;
+case 1006: return 39;
+case 1007: return 40;
+case 1009: return 41;
+case 1010: return 42;
+case 1013: return 44;
+case 1008:
+case 1012: return 43;
+} } else { switch(arg0) {
+case 1000: return 25;
+case 1001: return 26;
+case 1002: return 27;
+case 1003: return 28;
+case 1004: return 29;
+case 1005: return 30;
+case 1006: return 31;
+case 1008: return 43;
+} } break;
+case 2000:
+case 2001:
+case 2002:
+case 2003:
+case 2004:
+case 2005:
+case 2006:
+case 2007:
+case 2008:
+case 2009:
+case 2010:
+return arg0-1954;
+case 3000:
+case 3001:
+case 3002:
+case 3003:
+case 3004:
+case 3005:
+switch(arg0) {
+case 3000: result=57; if(M2C_FIELD(lbl_8056FF68,s32*,0x4B0)==0) result=56; return result;
+case 3001: return 58;
+case 3002: return 59;
+case 3003: return 60;
+case 3004: return 61;
+} break;
+case 4000:
+case 4001:
+case 4002:
+case 4003:
+case 4004:
+case 4005:
+case 4006:
+case 4007:
+case 4008:
+case 4009:
+case 4010:
+case 4011:
+case 4012:
+case 4013:
+case 4014:
+case 4015:
+case 4016:
+case 4017:
+case 4018:
+case 4019:
+case 4020:
+case 4021:
+case 4022:
+case 4023:
+return arg0-3938;
+case 5000:
+case 5001:
+case 5002:
+case 5003:
+case 5004:
+case 5005:
+case 5006:
+case 5007:
+case 5008:
+return arg0-4916;
+case 6000:
+case 6001:
+case 6002:
+case 6003:
+return arg0-5908;
+case 7000:
+case 7001:
+case 7002:
+case 7003:
+case 7004:
+case 7005:
+case 7006:
+case 7007:
+case 7008:
+case 7009:
+case 7010:
+case 7011:
+case 7012:
+case 7013:
+case 7014:
+case 7015:
+return arg0-6905;
+case 8000:
+case 8001:
+return arg0-7890;
+} break;
+case 4: return arg0-9890;
+case 5: return arg0-19865;
+case 6: return arg0-29796;
+case 7: return arg0-49796;
+}
+return 0;
+}
+
 #pragma use_lmw_stmw off
 #pragma cplusplus off
 void fn_801CC49C(void *arg0, s32 *arg1);
@@ -7993,42 +8268,6 @@ void fn_8019ECE0(void *arg0, s32 arg1, s32 arg2, f32 farg0);
 #pragma cplusplus reset
 void fn_8019ECE0(void *arg0, s32 arg1, s32 arg2, f32 farg0);
 
-#pragma cplusplus off
-s32 fn_801CC084(s32 arg0);
-#pragma cplusplus reset
-#pragma cplusplus off
-s32 fn_801CC084(s32 arg0);
-#pragma cplusplus reset
-s32 fn_801CC084(s32 arg0) {
-    switch (arg0) {
-    case 1 ... 7:
-        return 0;
-    case 100 ... 117:
-        return 1;
-    case 500 ... 501:
-        return 2;
-    case 1000 ... 8001:
-        return 3;
-    case 10000 ... 10025:
-        return 4;
-    case 20000 ... 20069:
-        return 5;
-    case 30000 ... 30005:
-        return 6;
-    case 50001 ... 50007:
-        return 7;
-    case 100000 ... 100001:
-        return 8;
-    case 80000:
-        return 9;
-    case 80001:
-        return 10;
-    case 80002:
-        return 11;
-    default:
-        return -1;
-    }
-}
 
 #pragma cplusplus off
 s32 fn_801CC6C0(s32 arg0);
@@ -9241,244 +9480,6 @@ void fn_801D1A60(void *arg0);
 #pragma cplusplus reset
 
 #pragma pop
-extern u8 lbl_80406B44[];
-extern f32 lbl_805736C4, lbl_805736C8;
-#pragma cplusplus off
-s32 fn_801CC1D4(s32 arg0);
-#pragma cplusplus reset
-#pragma cplusplus off
-s32 fn_801CC1D4(s32 arg0);
-#pragma cplusplus reset
-s32 fn_801CC1D4(s32 arg0) {
-s32 fn_801CC084(s32);
-extern s32 lbl_8056FF68;
-s32 result;
-switch(fn_801CC084(arg0)) {
-case 0: return arg0;
-case 1: return arg0-92;
-case 2: return arg0-476;
-case 3:
-switch(arg0) {
-case 1000:
-case 1001:
-case 1002:
-case 1003:
-case 1004:
-case 1005:
-case 1006:
-case 1007:
-case 1008:
-case 1009:
-case 1010:
-case 1011:
-case 1012:
-case 1013:
-case 1014:
-case 1015:
-case 1016:
-case 1017:
-case 1018:
-case 1019:
-case 1020:
-case 1021:
-case 1022:
-case 1023:
-case 1024:
-case 1025:
-case 1026:
-case 1027:
-case 1028:
-case 1029:
-case 1030:
-case 1031:
-case 1032:
-case 1033:
-case 1034:
-case 1035:
-case 1036:
-case 1037:
-case 1038:
-case 1039:
-case 1040:
-case 1041:
-case 1042:
-case 1043:
-case 1044:
-case 1045:
-case 1046:
-case 1047:
-case 1048:
-case 1049:
-case 1050:
-case 1051:
-case 1052:
-case 1053:
-case 1054:
-case 1055:
-case 1056:
-case 1057:
-case 1058:
-case 1059:
-case 1060:
-case 1061:
-case 1062:
-case 1063:
-case 1064:
-case 1065:
-case 1066:
-case 1067:
-case 1068:
-case 1069:
-case 1070:
-case 1071:
-case 1072:
-case 1073:
-case 1074:
-case 1075:
-case 1076:
-case 1077:
-case 1078:
-case 1079:
-case 1080:
-case 1081:
-case 1082:
-case 1083:
-case 1084:
-case 1085:
-case 1086:
-case 1087:
-case 1088:
-case 1089:
-case 1090:
-case 1091:
-case 1092:
-case 1093:
-case 1094:
-case 1095:
-case 1096:
-case 1097:
-case 1098:
-case 1099:
-case 1100:
-if(M2C_FIELD(lbl_8056FF68,s32*,0)==7) return 45;
-if(M2C_FIELD(lbl_8056FF68,s32*,0)==6) {
-switch(arg0) {
-case 1000: return 33;
-case 1001: return 34;
-case 1002: return 35;
-case 1011: return 36;
-case 1004: return 37;
-case 1005: return 38;
-case 1006: return 39;
-case 1007: return 40;
-case 1009: return 41;
-case 1010: return 42;
-case 1013: return 44;
-case 1008:
-case 1012: return 43;
-} } else { switch(arg0) {
-case 1000: return 25;
-case 1001: return 26;
-case 1002: return 27;
-case 1003: return 28;
-case 1004: return 29;
-case 1005: return 30;
-case 1006: return 31;
-case 1008: return 43;
-} } break;
-case 2000:
-case 2001:
-case 2002:
-case 2003:
-case 2004:
-case 2005:
-case 2006:
-case 2007:
-case 2008:
-case 2009:
-case 2010:
-return arg0-1954;
-case 3000:
-case 3001:
-case 3002:
-case 3003:
-case 3004:
-case 3005:
-switch(arg0) {
-case 3000: result=57; if(M2C_FIELD(lbl_8056FF68,s32*,0x4B0)==0) result=56; return result;
-case 3001: return 58;
-case 3002: return 59;
-case 3003: return 60;
-case 3004: return 61;
-} break;
-case 4000:
-case 4001:
-case 4002:
-case 4003:
-case 4004:
-case 4005:
-case 4006:
-case 4007:
-case 4008:
-case 4009:
-case 4010:
-case 4011:
-case 4012:
-case 4013:
-case 4014:
-case 4015:
-case 4016:
-case 4017:
-case 4018:
-case 4019:
-case 4020:
-case 4021:
-case 4022:
-case 4023:
-return arg0-3938;
-case 5000:
-case 5001:
-case 5002:
-case 5003:
-case 5004:
-case 5005:
-case 5006:
-case 5007:
-case 5008:
-return arg0-4916;
-case 6000:
-case 6001:
-case 6002:
-case 6003:
-return arg0-5908;
-case 7000:
-case 7001:
-case 7002:
-case 7003:
-case 7004:
-case 7005:
-case 7006:
-case 7007:
-case 7008:
-case 7009:
-case 7010:
-case 7011:
-case 7012:
-case 7013:
-case 7014:
-case 7015:
-return arg0-6905;
-case 8000:
-case 8001:
-return arg0-7890;
-} break;
-case 4: return arg0-9890;
-case 5: return arg0-19865;
-case 6: return arg0-29796;
-case 7: return arg0-49796;
-}
-return 0;
-}
 #pragma dont_inline off
 #pragma global_optimizer off
 #pragma cplusplus off

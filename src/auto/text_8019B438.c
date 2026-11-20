@@ -3467,12 +3467,10 @@ if(M2C_FIELD(arg0,s32*,0x94))fn_801757AC(M2C_FIELD(arg0,s32*,0x94));
 fn_8018609C(M2C_FIELD(arg0,s32*,0x80));
 if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,s32*,0x200)=arg3;
 if(!lbl_8056FF6C){
-u32 *tbl=(u32*)lbl_8056FF68;
-u32 value=tbl[2];
+s32 idx=M2C_FIELD(lbl_8056FF68,s32*,8);
 if(!lbl_8056FF6C){
-tbl+=value+0xB0;
-value=*tbl;
-if(!lbl_8056FF6C)*tbl=(value&~15)|(arg3&15);
+u32 v=M2C_FIELD(lbl_8056FF68,u32*,(idx+0xB0)*4);
+if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,u32*,(idx+0xB0)*4)=(v&~15)|(arg3&15);
 }}
 changed=1;
 }
@@ -3489,7 +3487,6 @@ M2C_FIELD(arg0,s32*,0x4C)=2;
 }
 return changed;
 }
-#pragma exceptions on
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset

@@ -2267,7 +2267,6 @@ case 80:fn_801C19C8(obj,6);M2C_FIELD(arg0,s32*,0x8c)=-1;break;
 #pragma scheduling reset
 
 #pragma push
-#pragma opt_common_subs off
 #pragma cplusplus off
 void fn_800FCB24(void *arg0, s32 arg1);
 #pragma cplusplus reset

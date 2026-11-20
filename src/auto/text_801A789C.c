@@ -2941,7 +2941,6 @@ s32 fn_801C2B50(void*);
 #pragma dont_inline off
 #pragma dont_inline off
 extern "C" s32 fn_8019C804(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7);
-#pragma exceptions on
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset

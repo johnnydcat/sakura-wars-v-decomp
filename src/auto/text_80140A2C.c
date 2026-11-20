@@ -6419,11 +6419,6 @@ static inline void *GetTableEntry_80140C68(void *list, u32 index) {
 #pragma cplusplus off
 #pragma cplusplus off
 #pragma cplusplus off
-#pragma scheduling 7400
-#pragma opt_prologue on
-#pragma scheduling 7400
-#pragma opt_prologue off
-#pragma opt_lifetimes off
 #pragma cplusplus off
 M2C_UNK fn_80140C68(void *arg0, s32 arg1, s32 arg2, void * __restrict arg3, Cmd40C68 * __restrict arg4, s32 arg5);
 #pragma cplusplus reset
@@ -6435,13 +6430,7 @@ M2C_UNK fn_80140C68(void *arg0, s32 arg1, s32 arg2, void * __restrict arg3, Cmd4
     void *obj;
 #define CALL(f) return ((M2C_UNK (*)(void *, s32, s32, Cmd40C68 *)) (f))(arg0, arg1, arg2, arg4)
 
-    table = M2C_FIELD(arg3, void ***, 0x38);
-    index = arg4->ids[arg5];
-    if (table == NULL || index >= M2C_FIELD(arg3, u32 *, 0x3C)) {
-        entry = NULL;
-    } else {
-        entry = table[index];
-    }
+    entry = GetTableEntry_80140C68(arg3, arg4->ids[arg5]);
     switch (M2C_FIELD(entry, s32 *, 0x1C)) {
     case 1: case 0xC351: CALL(fn_80128C8C);
     case 2: case 0xC352: CALL(fn_8011D690);
@@ -6564,11 +6553,6 @@ M2C_UNK fn_80140C68(void *arg0, s32 arg1, s32 arg2, void * __restrict arg3, Cmd4
     }
 #undef CALL
 }
-#pragma opt_lifetimes on
-#pragma scheduling reset
-#pragma opt_prologue reset
-#pragma scheduling reset
-#pragma opt_prologue reset
 void * fn_80141A98(void *arg0);
 
 void * fn_80141AE4(void *arg0, s32 arg1);
