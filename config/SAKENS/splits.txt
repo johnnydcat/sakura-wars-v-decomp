@@ -1475,13 +1475,10 @@ auto/text_8015EF98.c:
 	.ctors      start:0x803B3128 end:0x803B312C
 
 auto/text_8015EFD8.c:
-	.text       start:0x8015EFD8 end:0x801617AC
+	.text       start:0x8015EFD8 end:0x80161938
+	.ctors      start:0x803B312C end:0x803B3130
 	.data       start:0x80402F08 end:0x80403330
 	.sdata2     start:0x80573108 end:0x80573120
-
-auto/text_801617AC.c:
-	.text       start:0x801617AC end:0x80161938
-	.ctors      start:0x803B312C end:0x803B3130
 
 auto/text_80161938.c:
 	.text       start:0x80161938 end:0x80163DF0

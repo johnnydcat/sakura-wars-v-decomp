@@ -249,7 +249,9 @@ typedef struct { s32 w[10]; Pair pairs[10]; } Entry;
 #pragma cplusplus on
 /* the file's {id, ..., tags, ...} table (.data 0x80401440); the tags are byte-swapped at start-up by the compiler's
    static initializer at the end of this file (was auto/text_801497E4.c) */
-static inline u32 SwapTag(u32 tag) { return __lwbrx(&tag, 0); }
+struct Tag80147DFC { u32 v; Tag80147DFC(u32 x) : v(x) {} };
+static inline u32 SwapTag80147DFC(Tag80147DFC t) { return __lwbrx(&t.v, 0); }
+#define SwapTag(x) SwapTag80147DFC(Tag80147DFC(x))
 Entry lbl_80401440[10] = {
     { { 0x1A, 0xD, SwapTag('IEAA'), 1, 0, 0, 0, 0, 0, 0 },
       { { -1, -1 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, -1 }, { 0, 0 }, { 0, 0 } } },

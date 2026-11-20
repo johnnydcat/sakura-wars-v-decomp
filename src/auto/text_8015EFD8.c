@@ -5,11 +5,33 @@ typedef struct { u8 v[0x118]; } UIInitPart0;
 typedef struct { u8 t0[0x118]; u8 t1[0xA8]; u8 t2[0x70]; u8 t3[0x38]; } UIInitTableParts;
 typedef struct { u32 v[4]; } UIInitVec;
 typedef struct { u32 v[8]; } UIInitColors;
-/* The game's initialised tables (.data 0x80402F08), as words so they keep 4-byte alignment. */
-u32 lbl_80402F08[0x46] = { 0x00000001, 0x0000000C, 0x00000001, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000002, 0x0000000C, 0x00000001, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000003, 0x0000000C, 0x00000001, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000004, 0x0000000C, 0x00000001, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000005, 0x00000020, 0x00000001, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000006, 0x0000001A, 0x00000001, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000007, 0x0000001A, 0x00000001, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000008, 0x0000000C, 0x00000001, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000009, 0x0000000D, 0x00000001, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0xFFFFFFFF, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000 };
-u32 lbl_80403020[0x2A] = { 0x0000000A, 0x0000001C, 0x00000001, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x0000000B, 0x0000001C, 0x00000001, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x0000000C, 0x0000001C, 0x00000001, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x0000000D, 0x0000001C, 0x00000001, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x0000000E, 0x0000001C, 0x00000001, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0xFFFFFFFF, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000 };
-u32 lbl_804030C8[0x1C] = { 0x0000000F, 0x0000000C, 0x00000001, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000010, 0x0000000C, 0x00000001, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000011, 0x00000021, 0x00000001, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0xFFFFFFFF, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000 };
-u32 lbl_80403138[0xE] = { 0x00000012, 0x0000001B, 0x00000001, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0xFFFFFFFF, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000 };
+#pragma cplusplus on
+/* The game's tag tables (.data 0x80402F08): {id, size, 1, 0, tag, 0, 0}; the tags are byte-swapped at start-up
+   (the compiler's static initializer at the end of this file). */
+typedef struct TagEntry8015EFD8 { s32 id; s32 size; s32 unk8; s32 unkC; u32 tag; s32 unk14; s32 unk18; } TagEntry8015EFD8;
+struct Tag8015EFD8 { u32 v; Tag8015EFD8(u32 x) : v(x) {} };
+static inline u32 SwapTag8015EFD8(Tag8015EFD8 t) { return __lwbrx(&t.v, 0); }
+#define SwapTag(x) SwapTag8015EFD8(Tag8015EFD8(x))
+TagEntry8015EFD8 lbl_80402F08[10] = {
+    { 1, 0xC, 1, 0, SwapTag('SLHB') }, { 2, 0xC, 1, 0, SwapTag('SLHC') }, { 3, 0xC, 1, 0, SwapTag('SLHD') },
+    { 4, 0xC, 1, 0, SwapTag('SLHE') }, { 5, 0x20, 1, 0, SwapTag('SLHF') }, { 6, 0x1A, 1, 0, SwapTag('SLHR') },
+    { 7, 0x1A, 1, 0, SwapTag('SLHU') }, { 8, 0xC, 1, 0, SwapTag('SLHO') }, { 9, 0xD, 1, 0, SwapTag('SLHP') },
+    { -1 },
+};
+TagEntry8015EFD8 lbl_80403020[6] = {
+    { 0xA, 0x1C, 1, 0, SwapTag('SLHH') }, { 0xB, 0x1C, 1, 0, SwapTag('SLHI') }, { 0xC, 0x1C, 1, 0, SwapTag('SLHJ') },
+    { 0xD, 0x1C, 1, 0, SwapTag('SLHK') }, { 0xE, 0x1C, 1, 0, SwapTag('SLHL') },
+    { -1 },
+};
+TagEntry8015EFD8 lbl_804030C8[4] = {
+    { 0xF, 0xC, 1, 0, SwapTag('SLHM') }, { 0x10, 0xC, 1, 0, SwapTag('SLHN') }, { 0x11, 0x21, 1, 0, SwapTag('SLHU') },
+    { -1 },
+};
+TagEntry8015EFD8 lbl_80403138[2] = {
+    { 0x12, 0x1B, 1, 0, SwapTag('SLHG') },
+    { -1 },
+};
+#pragma cplusplus reset
 extern u32 lbl_8056B6A0[4];
 extern const u32 lbl_803C0608[8];
 
@@ -1058,3 +1080,5 @@ s32 fn_80161720(void *arg0, void *arg1) {
 
 #pragma dont_inline off
 
+/* the compiler-generated static initializer (fn_801617AC) is code-generated with the end-of-file pragma state */
+#pragma opt_propagation off
