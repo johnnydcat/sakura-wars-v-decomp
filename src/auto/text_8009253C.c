@@ -192,9 +192,9 @@ extern "C" void *fn_80092720(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 void fn_800927F4(s32 arg0) {
     void fn_80092828();
-    void fn_80093E54(s32);
+    void fn_80093E54(void *);
     fn_80092828();
-    fn_80093E54(arg0);
+    fn_80093E54((void *)arg0);
 }
 
 const f64 lbl_80571A68 = 4503599627370496.0;
@@ -866,7 +866,7 @@ void fn_80093DC0(void *arg0, s32 arg1) {
 }
 
 #pragma opt_common_subs off
-void fn_80093E54(s32 self) {
+void fn_80093E54(void *self) {
 s32 fn_80094D18(void*);
 void *fn_800952A0(s32);
 u32 *fn_800952F8(void*,u32*,u32);
@@ -903,7 +903,7 @@ fn_80095484(arg0,node);
 if(M2C_FIELD(node,s32*,0x34)==0 && !(M2C_FIELD(node,u8*,0x40)&0x80) && !(M2C_FIELD(node,u8*,0x40)&0x10))fn_80093BC4((s32*)node,1);
 }
 if(M2C_FIELD(node,u32*,0)!=1){
-node=(u8*)fn_800952A0(self);
+node=(u8*)fn_800952A0((s32)self);
 M2C_FIELD(node,u8**,0x3c)=M2C_FIELD(arg0,u8**,0x60);
 M2C_FIELD(arg0,u8**,0x60)=node;
 }
@@ -960,11 +960,9 @@ M2C_FIELD(arg0,u32*,84)=M2C_FIELD(node,u32*,36);
 M2C_FIELD(arg0,u32*,88)=M2C_FIELD(node,u32*,40);
 M2C_FIELD(node,u8*,0x40)|=0x10;
 run:
-stateFlags=M2C_FIELD(arg0,u32*,4)|0xa0000000;
-node=M2C_FIELD(arg0,u8**,0x60);
 M2C_FIELD(arg0,s32*,0x5c)=2;
-M2C_FIELD(arg0,u32*,4)=stateFlags;
-M2C_FIELD(arg0,u8**,0x64)=node;
+M2C_FIELD(arg0,u32*,4)|=0xa0000000;
+M2C_FIELD(arg0,u8**,0x64)=M2C_FIELD(arg0,u8**,0x60);
 #pragma cplusplus on
 (((EventMachine93E54*)arg0)->*((EventMachine93E54*)arg0)->handler)();
 #pragma cplusplus reset

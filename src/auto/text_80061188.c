@@ -6890,13 +6890,13 @@ s32 fn_8006118C(s32 arg0, s32 arg1, M2C_UNK arg2, s32 arg3);
 #pragma cplusplus reset
 s32 fn_8006118C(s32 arg0, s32 arg1, M2C_UNK arg2, s32 arg3) {
     M2C_UNK fn_80062D1C(s32, s32);
-    void fn_80061D18(s32, s32, s32);
+    void fn_80061D18(s32, s32, void *);
 
     if (fn_80062D1C(arg1, arg0) == 0) {
         return 0;
     }
     if (arg3 != 0) {
-        fn_80061D18(arg0, arg1, arg3);
+        fn_80061D18(arg0, arg1, (void *)arg3);
     }
     return 1;
 }
@@ -6906,13 +6906,13 @@ s32 fn_80061204(s32 arg0, s32 arg1, M2C_UNK arg2, s32 arg3);
 #pragma cplusplus reset
 s32 fn_80061204(s32 arg0, s32 arg1, M2C_UNK arg2, s32 arg3) {
     M2C_UNK fn_80062B5C(s32, s32);
-    void fn_80061D18(s32, s32, s32);
+    void fn_80061D18(s32, s32, void *);
 
     if (fn_80062B5C(arg1, arg0) == 0) {
         return 0;
     }
     if (arg3 != 0) {
-        fn_80061D18(arg0, arg1, arg3);
+        fn_80061D18(arg0, arg1, (void *)arg3);
     }
     return 1;
 }
@@ -6922,13 +6922,13 @@ s32 fn_8006127C(s32 arg0, s32 arg1, M2C_UNK arg2, s32 arg3);
 #pragma cplusplus reset
 s32 fn_8006127C(s32 arg0, s32 arg1, M2C_UNK arg2, s32 arg3) {
     M2C_UNK fn_800629C8(s32, s32);
-    void fn_80061D18(s32, s32, s32);
+    void fn_80061D18(s32, s32, void *);
 
     if (fn_800629C8(arg1, arg0) == 0) {
         return 0;
     }
     if (arg3 != 0) {
-        fn_80061D18(arg0, arg1, arg3);
+        fn_80061D18(arg0, arg1, (void *)arg3);
     }
     return 1;
 }
@@ -6962,13 +6962,13 @@ s32 fn_80061300(s32 arg0, s32 arg1, M2C_UNK arg2, s32 arg3);
 #pragma cplusplus reset
 s32 fn_80061300(s32 arg0, s32 arg1, M2C_UNK arg2, s32 arg3) {
     M2C_UNK fn_80062B54(s32, s32);
-    void fn_80061D18(s32, s32, s32);
+    void fn_80061D18(s32, s32, void *);
 
     if (fn_80062B54(arg1, arg0) == 0) {
         return 0;
     }
     if (arg3 != 0) {
-        fn_80061D18(arg0, arg1, arg3);
+        fn_80061D18(arg0, arg1, (void *)arg3);
     }
     return 1;
 }
@@ -6978,13 +6978,13 @@ s32 fn_80061378(s32 arg0, s32 arg1, M2C_UNK arg2, s32 arg3);
 #pragma cplusplus reset
 s32 fn_80061378(s32 arg0, s32 arg1, M2C_UNK arg2, s32 arg3) {
     M2C_UNK fn_80062990(s32, s32);
-    void fn_80061D18(s32, s32, s32);
+    void fn_80061D18(s32, s32, void *);
 
     if (fn_80062990(arg1, arg0) == 0) {
         return 0;
     }
     if (arg3 != 0) {
-        fn_80061D18(arg0, arg1, arg3);
+        fn_80061D18(arg0, arg1, (void *)arg3);
     }
     return 1;
 }
@@ -6994,13 +6994,13 @@ s32 fn_800613F0(s32 arg0, s32 arg1, M2C_UNK arg2, s32 arg3);
 #pragma cplusplus reset
 s32 fn_800613F0(s32 arg0, s32 arg1, M2C_UNK arg2, s32 arg3) {
     M2C_UNK fn_8006234C(s32, s32);
-    void fn_80061D18(s32, s32, s32);
+    void fn_80061D18(s32, s32, void *);
 
     if (fn_8006234C(arg1, arg0) == 0) {
         return 0;
     }
     if (arg3 != 0) {
-        fn_80061D18(arg0, arg1, arg3);
+        fn_80061D18(arg0, arg1, (void *)arg3);
     }
     return 1;
 }
@@ -7034,13 +7034,13 @@ s32 fn_80061474(s32 arg0, s32 arg1, M2C_UNK arg2, s32 arg3);
 #pragma cplusplus reset
 s32 fn_80061474(s32 arg0, s32 arg1, M2C_UNK arg2, s32 arg3) {
     M2C_UNK fn_800626D8(s32, s32);
-    void fn_80061D18(s32, s32, s32);
+    void fn_80061D18(s32, s32, void *);
 
     if (fn_800626D8(arg1, arg0) == 0) {
         return 0;
     }
     if (arg3 != 0) {
-        fn_80061D18(arg0, arg1, arg3);
+        fn_80061D18(arg0, arg1, (void *)arg3);
     }
     return 1;
 }
@@ -7050,13 +7050,13 @@ s32 fn_800614EC(s32 arg0, s32 arg1, M2C_UNK arg2, s32 arg3);
 #pragma cplusplus reset
 s32 fn_800614EC(s32 arg0, s32 arg1, M2C_UNK arg2, s32 arg3) {
     M2C_UNK fn_80062138();
-    void fn_80061D18(s32, s32, s32);
+    void fn_80061D18(s32, s32, void *);
 
     if (fn_80062138(arg1, arg0) == 0) {
         return 0;
     }
     if (arg3 != 0) {
-        fn_80061D18(arg0, arg1, arg3);
+        fn_80061D18(arg0, arg1, (void *)arg3);
     }
     return 1;
 }
@@ -7098,13 +7098,13 @@ s32 fn_80061574(s32 arg0, s32 arg1, M2C_UNK arg2, s32 arg3);
 #pragma cplusplus reset
 s32 fn_80061574(s32 arg0, s32 arg1, M2C_UNK arg2, s32 arg3) {
     M2C_UNK fn_80061F68(s32, s32);
-    void fn_80061D18(s32, s32, s32);
+    void fn_80061D18(s32, s32, void *);
 
     if (fn_80061F68(arg1, arg0) == 0) {
         return 0;
     }
     if (arg3 != 0) {
-        fn_80061D18(arg0, arg1, arg3);
+        fn_80061D18(arg0, arg1, (void *)arg3);
     }
     return 1;
 }
@@ -7471,12 +7471,9 @@ void fn_80061C28(void *arg0, void *arg1, void *arg2) {
 typedef struct Quat_61D18 { f32 x, y, z, w; } Quat_61D18;
 static inline Quat_61D18 QuatConj_61D18(const Quat_61D18 *q) {
     Quat_61D18 r;
-    f32 x = -q->x;
-    f32 z = -q->z;
-    f32 y = -q->y;
-    r.x = x;
-    r.y = y;
-    r.z = z;
+    r.x = -q->x;
+    r.y = -q->y;
+    r.z = -q->z;
     r.w = q->w;
     return r;
 }
@@ -7486,47 +7483,16 @@ static inline void QuatSet_61D18(Quat_61D18 *dst, Quat_61D18 q) {
     dst->z = q.z;
     dst->w = q.w;
 }
-#pragma scheduling off
+#pragma scheduling on
 #pragma cplusplus off
-void fn_80061D18(s32 arg0, s32 arg1, s32 arg2);
+void fn_80061D18(s32 arg0, s32 arg1, void *arg2);
 #pragma cplusplus reset
-void fn_80061D18(s32 arg0, s32 arg1, s32 arg2) {
-    struct Quat { f32 x, y, z, w; };
-    struct Quat sp18;
-    struct Quat sp8;
-    u32 t3, t2, t0, t1;
-    f32 w, z, y, x;
-    f32 rw, rz, ry, rx;
-    f32 b, a, c;
-    a = M2C_FIELD(arg2, f32 *, 0x60);
-    c = M2C_FIELD(arg2, f32 *, 0x68);
-    x = -a;
-    b = M2C_FIELD(arg2, f32 *, 0x64);
-    z = -c;
+void fn_80061D18(s32 arg0, s32 arg1, void *arg2) {
+    Quat_61D18 q = QuatConj_61D18((Quat_61D18 *)((u8 *)arg2 + 0x60));
     M2C_FIELD(arg2, s32 *, 0x78) = arg1;
-    y = -b;
-    w = M2C_FIELD(arg2, f32 *, 0x6C);
-    sp8.x = x;
-    sp8.y = y;
-    t0 = M2C_FIELD(&sp8, u32 *, 0);
-    sp8.z = z;
-    t1 = M2C_FIELD(&sp8, u32 *, 4);
-    sp8.w = w;
-    t2 = M2C_FIELD(&sp8, u32 *, 8);
-    t3 = M2C_FIELD(&sp8, u32 *, 0xC);
-    M2C_FIELD(&sp18, u32 *, 0) = t0;
-    M2C_FIELD(&sp18, u32 *, 4) = t1;
-    rx = sp18.x;
-    M2C_FIELD(&sp18, u32 *, 8) = t2;
-    ry = sp18.y;
-    M2C_FIELD(&sp18, u32 *, 0xC) = t3;
-    rz = sp18.z;
-    rw = sp18.w;
-    M2C_FIELD(arg2, f32 *, 0x60) = rx;
-    M2C_FIELD(arg2, f32 *, 0x64) = ry;
-    M2C_FIELD(arg2, f32 *, 0x68) = rz;
-    M2C_FIELD(arg2, f32 *, 0x6C) = rw;
+    QuatSet_61D18((Quat_61D18 *)((u8 *)arg2 + 0x60), q);
 }
+#pragma scheduling off
 #pragma scheduling reset
 
 #pragma cplusplus on

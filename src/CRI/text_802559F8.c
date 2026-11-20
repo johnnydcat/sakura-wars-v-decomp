@@ -5,7 +5,6 @@ extern u8 lbl_8046E730[];
 extern u8 lbl_8046E740[];
 
 
-typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
 typedef struct CriMode56080 { s32 value; } CriMode56080;
 typedef struct CriSlot56028 { s32 *p; s32 n; } CriSlot56028;
 
@@ -5834,19 +5833,27 @@ void fn_80256080(void *arg0);
 void fn_80256080(void *arg0);
 #pragma cplusplus reset
 void fn_80256080(void *arg0) {
- CriEntries56080 entries;
- s32 mode;
- s32 height;
- s32 width;
- entries.p = (s32 *)((u8 *)arg0 + 0xAA4);
- mode = 4;
- if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) mode = -1;
- height = M2C_FIELD(arg0, s16 *, 0xC0E);
- width = M2C_FIELD(arg0, s16 *, 0xC0C);
- entries.p[1] = width;
- M2C_FIELD(arg0, s32 *, 0xAA0) = mode;
- entries.p[3] = width;
- entries.p[5] = height; entries.p[7] = height; entries.p[9] = height; entries.p[11] = height;
+    s32 mode;
+    s32 *base;
+    s32 *p;
+    s32 height;
+    s32 width;
+
+    mode = 4;
+    base = (s32 *)((u8 *)arg0 + 0xAA0);
+    p = base + 1;
+    if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) {
+        mode = -1;
+    }
+    height = M2C_FIELD(arg0, s16 *, 0xC0E);
+    width = M2C_FIELD(arg0, s16 *, 0xC0C);
+    *base = mode;
+    p[1] = width;
+    p[3] = width;
+    p[5] = height;
+    p[7] = height;
+    p[9] = height;
+    p[11] = height;
 }
 #pragma pop
 #pragma peephole on
