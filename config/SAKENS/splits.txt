@@ -363,6 +363,7 @@ auto/text_80055D68.c:
 
 auto/text_800564BC.c:
 	.text       start:0x800564BC end:0x80057188
+	.sdata2     start:0x805715A0 end:0x805715B0
 
 auto/text_80057188.c:
 	.text       start:0x80057188 end:0x80059D2C
@@ -949,6 +950,8 @@ auto/text_800E2E9C.c:
 
 auto/text_800E3D24.c:
 	.text       start:0x800E3D24 end:0x800E57D4
+	.data       start:0x803F71A0 end:0x803F72C0
+	.sdata2     start:0x80572200 end:0x80572228
 
 auto/text_800E57D4.c:
 	.text       start:0x800E57D4 end:0x800E5DE8
@@ -1919,6 +1922,8 @@ auto/text_801F11C8.c:
 
 auto/text_801F3EF4.c:
 	.text       start:0x801F3EF4 end:0x801F72B8
+	.rodata     start:0x803C76F8 end:0x803C7AF8
+	.sdata2     start:0x80574488 end:0x80574578
 
 auto/text_801F72B8.c:
 	.text       start:0x801F72B8 end:0x801F99C4

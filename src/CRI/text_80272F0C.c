@@ -23,13 +23,13 @@ typedef struct CriSub80272890 { u8 pad0[0x14]; s32 check; s32 value; } CriSub802
 #pragma push
 #pragma sdata_threshold 0
 #pragma sbss_threshold 0
-static u32 s_savedInfo[9];
-static u8 s_saved28[8];
-static u8 s_saved30[0x40];
-static s32 s_saved70[1];
-static s32 s_saved74;
-static s32 s_saved78;
-static s32 s_saved7C;
+
+
+
+
+
+
+
 #pragma pop
 typedef struct Cb80249188 { void (*fn)(s32); s32 arg; } Cb80249188;
 
@@ -156,11 +156,11 @@ typedef union CriDoubleWords { f64 value; u32 words[2]; } CriDoubleWords;
 #pragma push
 #pragma pool_data on
 #pragma force_active on
-u8 lbl_80471E28[0x28];
-static u8 table802580C8B[0x50];
-static u8 table802580C8C[0x28];
-static u8 table802580C8D[0x28];
-static u8 table802580C8E[0x28];
+extern u8 lbl_80471E28[0x28];
+
+
+
+
 #pragma pop
 
 
@@ -1219,11 +1219,11 @@ typedef struct HookState {
     /* 0x3F8 */ s32 unk3F8;
 } HookState;
 extern HookState lbl_80460E38;
-static s32 lbl_80460E48[0x46];
-static struct HookSlot s_slots[8][6];
-static HookCallback lbl_804611A0[8];
-static s32 s_running[8];
-static s32 s_counts[8];
+
+
+
+
+
 static inline void HookReportInvoke(void *report, void *message) {
     ((void (*)(s32, void *))M2C_FIELD(report, s32 *, 0))(M2C_FIELD(report, s32 *, 4), message);
 }
@@ -1314,7 +1314,7 @@ typedef struct SavedState {
     /* 0x78 */ s32 unk78;
     /* 0x7C */ u32 pad7C;
   } SavedState;
-  SavedState lbl_80489F58;
+  extern SavedState lbl_80489F58;
 
 typedef struct IsoDirEntry {
     /* 0x00 */ s32 unk0;
@@ -3143,7 +3143,7 @@ typedef struct UnkCallback {
     /* 0xC */ s32 unkC;
 } UnkCallback;
 
-UnkCallback lbl_8045AB88;
+extern UnkCallback lbl_8045AB88;
 
 #pragma push
 #pragma peephole off
@@ -4997,17 +4997,9 @@ void fn_8025D9C8(void);
 extern const u32 lbl_803D1550[8];
 extern const u32 lbl_803D1570[8];
 extern const u32 lbl_803D1590[8];
-static const u32 lbl_803D15B0[8] = {
-    0x020A0209, 0x03050403, 0x05020701, 0x06010F00,
-    0x0E000D00, 0x0C00011A, 0x01190118, 0x01170116,
-};
-static const u32 lbl_803D15D0[8] = {
-    0x0B000208, 0x03040A00, 0x04020207, 0x01150114,
-    0x09000113, 0x01120501, 0x03030800, 0x02060111,
-};
-static const u32 lbl_803D15F0[4] = {
-    0x01100205, 0x07000302, 0x0401010F, 0x010E0204,
-};
+
+
+
 #pragma pop
 
 #pragma use_lmw_stmw on

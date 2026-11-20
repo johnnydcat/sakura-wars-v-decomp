@@ -19,12 +19,7 @@ static inline void SetEffectPositionW(void *p, f32 x, f32 z, f32 w, f32 y) {
 }
 
 typedef struct { f32 v[4]; } TexV4_801F4A54;
-static const TexV4_801F4A54 src803C76F8 = { { 1.0f, 0.0f, 1.0f, 0.0f } };
-/* lbl_803C7708[0..0x35F], kept only so the colours below stay at their original
-   offsets (0x370/0x380) from lbl_803C76F8; nothing reads this. */
-static const f32 pad803C76F8[0xD8] = { 1.0f };
-static const TexV4_801F4A54 src803C7A68 = { { 1.0f, 1.0f, 1.0f, 1.0f } };
-static const TexV4_801F4A54 src803C7A78 = { { 1.0f, 1.0f, 1.0f, 0.0f } };
+extern const f32 lbl_80574488,lbl_8057448C,lbl_80574498,lbl_805744F0,lbl_805744F4;
 
 #pragma push
 #pragma inline all
@@ -69,6 +64,32 @@ typedef struct AnimVec4_7708 { f32 x, y, z, w; } AnimVec4_7708;
 typedef struct AnimVec3_7708 { f32 x, y, z; } AnimVec3_7708;
 typedef struct AnimHead7708 { f32 scale; f32 a[4]; f32 b[4]; } AnimHead7708;
 typedef struct AnimRow7708 { f32 scale; AnimVec4_7708 a; AnimVec4_7708 b; AnimVec3_7708 pos; } AnimRow7708;
+/* this file's .rodata (0x803C76F8-0x803C7AF8) */
+static const TexV4_801F4A54 src803C76F8 = { { 1.0f, 0.0f, 1.0f, 0.0f } };
+const AnimEntry7708 lbl_803C7708[18] = {
+    { 0.9f, { 0.85f, 1.0f, 0.85f, 1.0f }, { 1.0f, 1.0f, 1.0f, 1.0f }, { -1.85f, -2.45f, -1.65f } },
+    { 0.75f, { 0.8f, 0.8f, 1.0f, 1.0f }, { 1.0f, 1.0f, 1.0f, 1.0f }, { -1.0f, -1.8f, 2.75f } },
+    { 0.8f, { 0.5f, 0.6f, 0.55f, 1.0f }, { 1.0f, 1.0f, 1.0f, 1.0f }, { -1.0f, -1.75f, 1.2f } },
+    { 1.0f, { 0.2f, 0.2f, 0.25f, 1.0f }, { 1.0f, 1.0f, 1.0f, 1.0f }, { -1.2f, -1.5f, -1.0f } },
+    { 1.0f, { 1.0f, 1.0f, 1.0f, 1.0f }, { 1.0f, 1.0f, 1.0f, 1.0f }, { 2.5f, 0.0f, -1.5f } },
+    { 1.0f, { 1.0f, 1.0f, 1.0f, 1.0f }, { 1.0f, 1.0f, 1.0f, 1.0f }, { 3.7f, -4.3f, -3.2f } },
+    { 0.75f, { 0.1f, 0.0f, 0.75f, 1.0f }, { 1.0f, 1.0f, 1.0f, 1.0f }, { 1.85f, -0.75f, -0.9f } },
+    { 0.8f, { 0.0f, 0.0f, 0.7f, 1.0f }, { 1.0f, 1.0f, 1.0f, 1.0f }, { 1.8f, -1.75f, -0.8f } },
+    { 1.0f, { 0.25f, 0.3f, 0.6f, 1.0f }, { 1.0f, 1.0f, 1.0f, 1.0f }, { 1.85f, -1.2f, -0.8f } },
+    { 0.6f, { 0.0f, 0.0f, 1.0f, 1.0f }, { 1.0f, 1.0f, 1.0f, 1.0f }, { -2.76f, -4.0f, 3.0f } },
+    { 1.0f, { 0.7f, 0.5f, 0.55f, 1.0f }, { 0.85f, 0.8f, 0.5f, 1.0f }, { 1.5f, -1.0f, 1.0f } },
+    { 0.7f, { 0.3f, 0.3f, 0.85f, 1.0f }, { 1.0f, 1.0f, 1.0f, 1.0f }, { -0.5f, -1.0f, 0.25f } },
+    { 0.65f, { 0.15f, 0.0f, 0.35f, 1.0f }, { 1.0f, 1.0f, 1.0f, 1.0f }, { -2.75f, -3.2f, 2.0f } },
+    { 0.65f, { 0.2f, 0.0f, 0.5f, 1.0f }, { 1.0f, 1.0f, 1.0f, 1.0f }, { -2.25f, -3.1f, 2.0f } },
+    { 0.65f, { 0.1f, 0.0f, 0.3f, 1.0f }, { 1.0f, 1.0f, 1.0f, 1.0f }, { -0.8f, -3.9f, 1.0f } },
+    { 0.5f, { 0.15f, 1.0f, 0.3f, 1.0f }, { 1.0f, 1.0f, 1.0f, 1.0f }, { -0.25f, -1.85f, 0.45f } },
+    { 1.0f, { 0.7f, 0.5f, 0.55f, 1.0f }, { 0.85f, 0.8f, 0.5f, 1.0f }, { 1.5f, -1.0f, 1.0f } },
+    { 0.65f, { 0.15f, 0.0f, 0.3f, 1.0f }, { 0.7f, 0.5f, 0.75f, 1.0f }, { 0.75f, -1.2f, -1.0f } }
+};
+static const TexV4_801F4A54 src803C7A68 = { { 1.0f, 1.0f, 1.0f, 1.0f } };
+static const TexV4_801F4A54 src803C7A78 = { { 1.0f, 1.0f, 1.0f, 0.0f } };
+const TexV4_801F4A54 lbl_803C7A88 = { { 0.0f, 1.0f, 0.0f, 0.0f } };
+const char lbl_803C7A98[0x60] = "[AMV] Create Puppet Error (1)\0[AMV] Create Puppet Error (2)\0[AMV] Create Puppet Error (3)";
 
 extern u8 lbl_803C6C70[];
 extern u8 lbl_803C6C84[];
@@ -90,9 +111,6 @@ extern u8 lbl_803C6DB0[];
 extern u8 lbl_803C6DC4[];
 extern u8 lbl_803C6DD8[];
 extern u8 lbl_803C6DEC[];
-static s32 lbl_80408A38[7] = {(s32)lbl_803C6C70,(s32)lbl_803C6C84,(s32)lbl_803C6C98,(s32)lbl_803C6CAC,(s32)lbl_803C6CC0,(s32)lbl_803C6CD4,(s32)lbl_803C6CE8};
-static s32 lbl_80408A54[7] = {(s32)lbl_803C6CFC,(s32)lbl_803C6D10,(s32)lbl_803C6D24,(s32)lbl_803C6D38,(s32)lbl_803C6D4C,(s32)lbl_803C6D60,(s32)lbl_803C6D74};
-static s32 lbl_80408A70[8] = {(s32)lbl_803C6D88,(s32)lbl_803C6D9C,(s32)lbl_803C6DB0,(s32)lbl_803C6DC4,(s32)lbl_803C6D4C,(s32)lbl_803C6DD8,(s32)lbl_803C6DEC,0};
 
 static inline s32 StringEquals(s32 a, s32 b) {
     s32 fn_8021C530(s32, s32);
@@ -560,7 +578,7 @@ void fn_801F552C(s32);
 void fn_801F50B4(void*);void fn_801F5328(void*,s32);void fn_801F5564(void*);void fn_801F56C8(void*);void fn_801F5948(void*,f32*);void fn_801F6468(void*);
 s32 fn_801F7A94(void*);s32 fn_801F7AC4(void*);s32 fn_80354900(s32,s32);
 void *fn_8035F4FC(void*,s32);void *fn_8035F900(void*,s32);void *fn_803696A4(void*);void *fn_8036A7EC(void*,void*);void *fn_8036A918(void*,void*,void*);void *fn_80370FFC(void*,s32,s32);s32 fn_803718D8(void*);
-M2C_UNK fn_803A1100(f32*,f32*);extern u8 lbl_803C7A98[];extern const f32 lbl_80574488,lbl_80574490;
+M2C_UNK fn_803A1100(f32*,f32*);extern const f32 lbl_80574488,lbl_80574490;
     f32 sp8[4];
     f32 temp_f1;
     s32 temp_r0;
@@ -625,7 +643,7 @@ M2C_UNK fn_803A1100(f32*,f32*);extern u8 lbl_803C7A98[];extern const f32 lbl_805
             }
             M2C_FIELD(arg0,void**,0x3C) = var_r28;
             if (((s32) M2C_FIELD(arg0,void**,0x68) == 0) || ((s32) M2C_FIELD(arg0,void**,0x6C) == 0) || ((s32) M2C_FIELD(arg0,void**,0x38) == 0) || ((s32) M2C_FIELD(arg0,void**,0x40) == 0) || ((s32)var_r28 == 0)) {
-                fn_800179FC(arg0, lbl_803C7A98);
+                fn_800179FC(arg0, (void *)lbl_803C7A98);
                 goto block_49;
             }
 while ((s32) M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0x90) != 0) {
@@ -651,7 +669,7 @@ while(var_r26<var_r29) {
             }
             M2C_FIELD(var_r27,void**,0x44) = var_r28;
             if ((s32)var_r28 == 0) {
-                fn_800179FC(arg0, lbl_803C7A98 + 0x1E);
+                fn_800179FC(arg0, (void *)(lbl_803C7A98 + 0x1E));
                 goto block_49;
             }
             var_r27 = (u8*)var_r27+4;
@@ -668,7 +686,7 @@ while(var_r26<var_r29) {
                 }
                 M2C_FIELD(arg0,void**,0x5C) = var_r3_4;
                 if (((s32) M2C_FIELD(arg0,void**,0x58) == 0) || ((s32)var_r3_4 == 0)) {
-                    fn_800179FC(arg0, lbl_803C7A98 + 0x3C);
+                    fn_800179FC(arg0, (void *)(lbl_803C7A98 + 0x3C));
                     goto block_49;
                 }
                 M2C_FIELD(arg0,s32*,0x70) = 1;
@@ -1070,7 +1088,7 @@ void fn_801F50F8(void *arg0, f32 farg0, f32 farg1, f32 farg2) {
     pos[0] = farg0;
     pos[1] = farg1;
     pos[2] = farg2;
-    pos[3] = 1.0f;
+    pos[3] = lbl_8057448C;
     fn_801F5130(arg0, pos);
 }
 
@@ -1083,7 +1101,7 @@ void fn_801F5130(void *arg0, void *arg1) {
     M2C_UNK fn_803A1010();
 
     if (fn_801E7B80(M2C_FIELD(arg0, s32 *, 0x34)) < 0) {
-        M2C_FIELD(arg1, f32 *, 4) = 0.0f;
+        M2C_FIELD(arg1, f32 *, 4) = lbl_80574488;
     }
     fn_803A1010((u8 *)arg0 + 0xE0, arg1);
     fn_801F7570(M2C_FIELD(arg0, s32 *, 0x60), arg1);
@@ -1195,9 +1213,9 @@ void fn_801F5328(void *arg0, s32 arg1) {
         M2C_FIELD(arg0, f32 *, 0xB4) = M2C_FIELD(arg0, f32 *, 0xD0);
         M2C_FIELD(arg0, f32 *, 0xB8) = M2C_FIELD(arg0, f32 *, 0xD4);
         M2C_FIELD(arg0, s32 *, 0x80) = arg1;
-        M2C_FIELD(arg0, f32 *, 0xD0) = 0.0f;
+        M2C_FIELD(arg0, f32 *, 0xD0) = lbl_80574488;
         M2C_FIELD(arg0, f32 *, 0xD4) = fn_8035FA74(((s32 *) ((char *) arg0 + 0x44))[arg1]);
-        M2C_FIELD(arg0, f32 *, 0xBC) = 0.2f;
+        M2C_FIELD(arg0, f32 *, 0xBC) = lbl_80574498;
     }
 }
 
@@ -1628,16 +1646,13 @@ void fn_801F5FDC(void *arg0) {
 void fn_801F60A8(void *arg0, f32 *arg1, f32 *arg2);
 #pragma cplusplus reset
 void fn_801F60A8(void *arg0, f32 *arg1, f32 *arg2) {
-    typedef struct {
-        f32 v[4];
-    } Vec4;
+    typedef TexV4_801F4A54 Vec4;
     void *fn_8000FBB0(s32);
     M2C_UNK fn_8035E844(s32, f32 *);
     M2C_UNK fn_8035E898(s32, f32 *);
     M2C_UNK fn_803A1240(f32 *, f32 *, s32);
     M2C_UNK fn_803A1018(f32 *, f32 *, f32 *);
     M2C_UNK fn_803A1100(f32 *, f32 *);
-    extern const Vec4 lbl_803C7A88;
     extern const f32 lbl_80574488;
     Vec4 c;
     Vec4 b;
@@ -1800,7 +1815,7 @@ void fn_801F65D0(void *arg0) {
     f32 fn_8039E128(f32);
 
     M2C_FIELD(arg0, s32 *, 0x9C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x98) = (s32) (400.0f + fn_8039E128(200.0f));
+    M2C_FIELD(arg0, s32 *, 0x98) = (s32) (lbl_805744F0 + fn_8039E128(lbl_805744F4));
 }
 
 #pragma cplusplus off
@@ -2404,3 +2419,65 @@ void * fn_801FAB98(void *arg0, s32 arg1);
 #pragma dont_inline off
 
 #pragma dont_inline reset
+
+/* this file's .sdata2 pool (0x80574488-0x80574578) */
+const f32 lbl_80574488 = 0.0f;
+const f32 lbl_8057448C = 1.0f;
+const f32 lbl_80574490 = 0.05f;
+const f32 lbl_80574494 = -1.0f;
+const f32 lbl_80574498 = 0.2f;
+const f32 lbl_8057449C = 0.5f;
+const f32 lbl_805744A0 = -0.05f;
+const f32 lbl_805744A4 = 3.6e+02f;
+const f32 lbl_805744A8 = 182.04445f;
+const f32 lbl_805744AC = 7.0f;
+const f32 lbl_805744B0 = 0.001f;
+const f32 lbl_805744B4 = 18.0f;
+const f32 lbl_805744B8 = 8.0f;
+const f32 lbl_805744BC = 0.93f;
+const f32 lbl_805744C0 = 13.0f;
+const f32 lbl_805744C4 = 22.0f;
+const f32 lbl_805744C8 = 132.0f;
+const f32 lbl_805744CC = -2.5e+02f;
+const f32 lbl_805744D0 = 3.0f;
+const f32 lbl_805744D4 = 134.0f;
+const f32 lbl_805744D8 = -11.0f;
+const f32 lbl_805744DC = -1.6e+02f;
+const f32 lbl_805744E0 = 1.2e+02f;
+const f32 lbl_805744E4 = -1.7e+02f;
+const f32 lbl_805744E8 = 5.0f;
+const f32 lbl_805744EC = 1e+01f;
+const f32 lbl_805744F0 = 4e+02f;
+const f32 lbl_805744F4 = 2e+02f;
+const f32 lbl_805744F8 = 4e+01f;
+const f32 lbl_805744FC = 37.0f;
+const f32 lbl_80574500 = 2.1e+02f;
+const f32 lbl_80574504 = 123.0f;
+const f32 lbl_80574508 = 35.0f;
+const f32 lbl_8057450C = 212.0f;
+const f32 lbl_80574510 = -1.3e+02f;
+const f32 lbl_80574514 = -4.0f;
+const f32 lbl_80574518 = -67.0f;
+const f32 lbl_8057451C = -2.0f;
+const f32 lbl_80574520 = -132.0f;
+const f32 lbl_80574524 = -25.0f;
+const f32 lbl_80574528 = 11.0f;
+const f32 lbl_8057452C = 64.0f;
+const f32 lbl_80574530 = 38.0f;
+const f32 lbl_80574534 = 65.0f;
+const f32 lbl_80574538 = 25.0f;
+const f32 lbl_8057453C = 75.0f;
+const f32 lbl_80574540 = 93.0f;
+const f32 lbl_80574544 = 92.0f;
+const f32 lbl_80574548 = 7e+01f;
+const f32 lbl_8057454C = 2e+01f;
+const f32 lbl_80574550 = 91.0f;
+const f32 lbl_80574554 = 3e+01f;
+const f32 lbl_80574558 = -3e+01f;
+const f32 lbl_8057455C = 1.5f;
+const f32 lbl_80574560 = 1.9f;
+const f32 lbl_80574564 = 1.85f;
+const f32 lbl_80574568 = 2.0f;
+const f32 lbl_8057456C = 0.85f;
+const f32 lbl_80574570 = 0.03f;
+const f32 lbl_80574574 = 0.4f;
