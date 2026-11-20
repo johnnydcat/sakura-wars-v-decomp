@@ -5387,43 +5387,26 @@ static inline void fn_803A966C_set(void *obj, f32 x, f32 y, f32 z, f32 r, f32 g,
 #pragma push
 #pragma opt_lifetimes reset
 #pragma cplusplus off
-void fn_803A966C(void *arg0, void *arg1);
 #pragma cplusplus reset
 #pragma cplusplus off
-void fn_803A966C(void *arg0, void *arg1);
 #pragma cplusplus reset
 #pragma cplusplus off
-void fn_803A966C(void *arg0, void *arg1);
 #pragma cplusplus reset
-void fn_803A966C(void *arg0, void *arg1)
+typedef struct LightSrc803A966C { f32 pos[3]; s32 id; s32 color[3]; } LightSrc803A966C;
+typedef struct Light803A966C { f32 pos[3]; f32 unk0C; f32 color[3]; u8 unk1C[0x38 - 0x1C]; s32 flag; u8 unk3C[0x4C - 0x3C]; s32 id; } Light803A966C;
+void fn_803A966C(Light803A966C *d, const LightSrc803A966C *s)
 {
     void fn_803A580C();
     void fn_803A57F4();
-    if (arg0 && arg1) {
-        struct { f32 value; } a;
-        f32 z;
-        f32 y;
-        f32 x;
-        f32 r;
-        f32 g;
-        f32 b;
-        r = (f32) M2C_FIELD(arg1, s32 *, 0x10);
-        x = M2C_FIELD(arg1, f32 *, 0);
-        a.value = r / 32768.0f;
-        y = M2C_FIELD(arg1, f32 *, 4);
-        z = M2C_FIELD(arg1, f32 *, 8);
-        g = (f32) M2C_FIELD(arg1, s32 *, 0x14);
-        b = (f32) M2C_FIELD(arg1, s32 *, 0x18);
-        M2C_FIELD(arg0, f32 *, 0) = x;
-        M2C_FIELD(arg0, f32 *, 4) = y;
-        M2C_FIELD(arg0, f32 *, 8) = z;
-        M2C_FIELD(arg0, f32 *, 0x10) = a.value;
-        M2C_FIELD(arg0, s32 *, 0x38) = -1;
-        M2C_FIELD(arg0, f32 *, 0x14) = g / 32768.0f;
-        M2C_FIELD(arg0, f32 *, 0x18) = b / 32768.0f;
-        fn_803A580C(arg0);
-        fn_803A57F4(arg0);
-        M2C_FIELD(arg0, s32 *, 0x4C) = M2C_FIELD(arg1, s32 *, 0xC);
+    s32 i;
+
+    if (d && s) {
+        for (i = 0; i < 3; i++) d->pos[i] = s->pos[i];
+        for (i = 0; i < 3; i++) d->color[i] = s->color[i] / 32768.0f;
+        d->flag = -1;
+        fn_803A580C(d);
+        fn_803A57F4(d);
+        d->id = s->id;
     }
 }
 #pragma pop
