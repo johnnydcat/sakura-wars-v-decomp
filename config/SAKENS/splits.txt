@@ -469,12 +469,22 @@ auto/text_80069C8C.c:
 	.sdata2     start:0x805717D8 end:0x805717F0
 
 auto/text_8006A228.c:
-	.text       start:0x8006A228 end:0x8006EDB4
-	.bss        start:0x8043BB28 end:0x8043BBF8
+	.text       start:0x8006A228 end:0x8006B620
+	.rodata     start:0x803B82F8 end:0x803B8460
+	.data       start:0x803E7570 end:0x803E7708
+	.sdata      start:0x8056EC80 end:0x8056ED68
+	.sbss       start:0x8056FDE0 end:0x8056FDF8
+	.sdata2     start:0x805717F0 end:0x80571808
 
-text_8006EDB4.c:
-	.text       start:0x8006EDB4 end:0x8006EF18
+auto/text_8006B620.c:
+	.text       start:0x8006B620 end:0x8006EF18
 	.ctors      start:0x803B3088 end:0x803B308C
+	.rodata     start:0x803B8460 end:0x803B84F8
+	.data       start:0x803E7708 end:0x803E7AE8
+	.bss        start:0x8043BB28 end:0x8043BBF8
+	.sdata      start:0x8056ED68 end:0x8056EF08
+	.sbss       start:0x8056FDF8 end:0x8056FDFC
+	.sdata2     start:0x80571808 end:0x80571830
 
 auto/text_8006EF18.c:
 	.text       start:0x8006EF18 end:0x8006F940
