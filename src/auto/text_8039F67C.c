@@ -31,8 +31,8 @@ static inline u8 SwapByteDC78(u8 value) {
     return value;
 }
 #pragma pop
-const f64 lbl_80575C08 = 6755399441055744.0;
-const f64 lbl_80575A28 = 4503599627370496.0;
+extern const f64 lbl_80575C08;
+extern const f64 lbl_80575A28;
 void fn_8038E6EC(s32, s32, s32, s32, s32);
 static inline u16 MergeHalfwordsE594(u16 a, u16 b) { return a | b; }
 static inline void StoreRGB5A3(u16 *dst, s32 idx, u32 g, u32 b, u32 r, u8 a) {
@@ -2350,13 +2350,6 @@ u8 * fn_8039B1D8(u8 *arg0);
 #pragma dont_inline on
 void fn_8039B1F8(void);
 
-static u8 b0[0x400];
-static u8 b1[0x80];
-static u8 b2[0x60];
-static u8 b3[0x58];
-static u8 b4[0x60];
-static u8 b5[0xC0];
-static u8 b6[0x378];
 
 #pragma push
 #pragma global_optimizer off
@@ -2431,10 +2424,6 @@ void fn_8039B90C(s32 arg0);
 
 void fn_8039B944(s32 arg0, s32 arg1);
 
-    static const f32 lightDefaultA8039[4] = {0.0f, 0.0f, 0.0f, 1.0f};
-    static const f32 lightDefaultB8039[4] = {0.0f, 0.0f, 0.0f, 0.0f};
-    static const f32 lightDefaultC8039[8] = {0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f};
-    static const f32 lightDefaultD8039[20] = {0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f};
 #pragma cplusplus off
 void fn_8039B950(void);
 #pragma cplusplus reset
@@ -3387,8 +3376,14 @@ void fn_8039F7B4(f32 *arg0, const f32 *arg1) {
 #pragma opt_common_subs reset
 #pragma opt_propagation reset
 #pragma scheduling 750
+/* Not in the DOL (unreferenced, dead-stripped by the linker); it is the first user of 1.0f/0.0f, which puts this
+   file's .sdata2 pool in ROM order (1.0, 0.0, 2.0, ...) ahead of fn_8039F828's 2.0f. */
+static void MtxIdentity8039F828(f32 *m) {
+    m[0] = 1.0f; m[1] = 0.0f; m[2] = 0.0f; m[3] = 0.0f;
+    m[4] = 0.0f; m[5] = 1.0f; m[6] = 0.0f; m[7] = 0.0f;
+    m[8] = 0.0f; m[9] = 0.0f; m[10] = 1.0f; m[11] = 0.0f;
+}
 #pragma push
-#pragma scheduling 745
 #pragma cplusplus off
 void fn_8039F828(f32 *m, const f32 *q);
 #pragma cplusplus reset
@@ -3400,29 +3395,28 @@ void fn_8039F828(f32 *m, const f32 *q) {
     f32 y = q[1];
     f32 z = q[2];
     f32 w = q[3];
+    f32 xy = 2.0f * x * y;
+    f32 yz = 2.0f * y * z;
+    f32 zx = 2.0f * z * x;
+    f32 wx = 2.0f * w * x;
+    f32 wy = 2.0f * w * y;
+    f32 wz = 2.0f * w * z;
     f32 xx = 2.0f * x * x;
     f32 yy = 2.0f * y * y;
     f32 zz = 2.0f * z * z;
-    f32 a, b;
 
+    m[0] = 1.0f - yy - zz;
     m[3] = 0.0f;
     m[7] = 0.0f;
     m[11] = 0.0f;
-    m[0] = 1.0f - yy - zz;
     m[5] = 1.0f - zz - xx;
     m[10] = 1.0f - xx - yy;
-    a = 2.0f * x * y;
-    b = 2.0f * w * z;
-    m[4] = a + b;
-    m[1] = a - b;
-    a = 2.0f * y * z;
-    b = 2.0f * w * x;
-    m[6] = a - b;
-    m[9] = a + b;
-    a = 2.0f * z * x;
-    b = 2.0f * w * y;
-    m[2] = a + b;
-    m[8] = a - b;
+    m[1] = xy - wz;
+    m[4] = xy + wz;
+    m[2] = zx + wy;
+    m[8] = zx - wy;
+    m[6] = yz - wx;
+    m[9] = yz + wx;
 }
 #pragma pop
 #pragma opt_propagation reset
@@ -3438,7 +3432,6 @@ void fn_8039F8DC(f32 * __restrict out, f32 * __restrict m, s32 *order);
 void fn_8039F8DC(f32 * __restrict out, f32 * __restrict m, s32 *order) {
     f32 fn_8039DF20(f32);
     s32 fn_8039E0C4();
-    extern f32 lbl_80575BCC, lbl_80575BD4, lbl_80575BD8;
     f32 norm;
     s32 a, b, c;
 
@@ -3446,16 +3439,22 @@ void fn_8039F8DC(f32 * __restrict out, f32 * __restrict m, s32 *order) {
     b = order[1];
     c = order[2];
     norm = fn_8039DF20(m[a*4+a]*m[a*4+a] + m[a*4+b]*m[a*4+b]);
-    if (norm > lbl_80575BD4) {
-        out[0] = lbl_80575BD8 * (f32)fn_8039E0C4(m[b*4+c], m[c*4+c]);
-        out[1] = lbl_80575BD8 * (f32)fn_8039E0C4(-m[a*4+c], norm);
-        out[2] = lbl_80575BD8 * (f32)fn_8039E0C4(m[a*4+b], m[a*4+a]);
+    if (norm > 1.90734863e-06f) {
+        out[0] = 9.58738019e-05f * (f32)fn_8039E0C4(m[b*4+c], m[c*4+c]);
+        out[1] = 9.58738019e-05f * (f32)fn_8039E0C4(-m[a*4+c], norm);
+        out[2] = 9.58738019e-05f * (f32)fn_8039E0C4(m[a*4+b], m[a*4+a]);
     } else {
-        out[0] = lbl_80575BD8 * (f32)fn_8039E0C4(-m[c*4+b], m[b*4+b]);
-        out[1] = lbl_80575BD8 * (f32)fn_8039E0C4(-m[a*4+c], norm);
-        out[2] = lbl_80575BCC;
+        out[0] = 9.58738019e-05f * (f32)fn_8039E0C4(-m[c*4+b], m[b*4+b]);
+        out[1] = 9.58738019e-05f * (f32)fn_8039E0C4(-m[a*4+c], norm);
+        out[2] = 0.0f;
     }
 }
+
+
+typedef struct {
+    s32 v[4];
+} Order;
+const Order lbl_803DB870 = {{2, 1, 0, 0}};
 
 #pragma cplusplus off
 void fn_8039FAA4(f32 *out, void *m);
@@ -3464,10 +3463,6 @@ void fn_8039FAA4(f32 *out, void *m);
 void fn_8039FAA4(f32 *out, void *m);
 #pragma cplusplus reset
 void fn_8039FAA4(f32 *out, void *m) {
-    typedef struct {
-        s32 v[4];
-    } Order;
-    extern const Order lbl_803DB870;
     void fn_8039F8DC(f32 *, f32 *, s32 *);
     f32 angles[3];
     Order order = lbl_803DB870;
@@ -3486,14 +3481,13 @@ void fn_8039FB14(s32 *out, void *q);
 void fn_8039FB14(s32 *out, void *q);
 #pragma cplusplus reset
 void fn_8039FB14(s32 *out, void *q) {
-    extern const f32 lbl_80575BE8;
     f32 m[12];
     f32 angles[3];
     f32 scale;
 
     fn_8039F828(m, q);
     fn_8039FAA4(angles, m);
-    scale = lbl_80575BE8;
+    scale = 10430.3779f;
     out[0] = scale * angles[0];
     out[1] = scale * angles[1];
     out[2] = scale * angles[2];
@@ -3507,12 +3501,10 @@ void fn_8039FBA4(f32 *out, f32 * __restrict angles);
 void fn_8039FBA4(f32 *out, f32 * __restrict angles);
 #pragma cplusplus reset
 void fn_8039FBA4(f32 *out, f32 * __restrict angles) {
-extern const f32 lbl_80575BE8;
-extern const f32 lbl_80575BEC;
 f32 cx,cy,cz,sx,sy,sz;
-fn_8039E040(&sx,&cx,(s32)(lbl_80575BE8*(lbl_80575BEC*angles[0])));
-fn_8039E040(&sy,&cy,(s32)(lbl_80575BE8*(lbl_80575BEC*angles[1])));
-fn_8039E040(&sz,&cz,(s32)(lbl_80575BE8*(lbl_80575BEC*angles[2])));
+fn_8039E040(&sx,&cx,(s32)(10430.3779f*(0.5f*angles[0])));
+fn_8039E040(&sy,&cy,(s32)(10430.3779f*(0.5f*angles[1])));
+fn_8039E040(&sz,&cz,(s32)(10430.3779f*(0.5f*angles[2])));
 out[3]=cz*(cx*cy)+sz*(sx*sy);
 out[0]=sz*(-cx*sy)+cz*(sx*cy);
 out[1]=sx*(cy*sz)+cx*(sy*cz);
@@ -4804,7 +4796,7 @@ void fn_803A5854(void *arg0);
 #pragma cplusplus reset
 void fn_803A5854(void *arg0);
 
-const f64 lbl_80575C18 = 4503601774854144.0; /* 0x4330000080000000: signed int->double bias, the game's bytes */
+extern const f64 lbl_80575C18; /* 0x4330000080000000: signed int->double bias, the game's bytes */
 #pragma cplusplus off
 f32 fn_803A58AC(s32 arg0, s32 arg1);
 #pragma cplusplus reset

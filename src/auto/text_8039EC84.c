@@ -274,7 +274,8 @@ typedef struct StringRep803AC148 { s32 capacity, length, refcount; u8 data[1]; }
 extern f32 lbl_80575C2C;
 typedef struct Mesh803898D0 { u32 count, unk4; void *vertices, *colors, *texcoords, *unk14, *unk18; u32 unk1c, unk20, count24; void *items; u32 unk2c, unk30, unk34; } Mesh803898D0;
 typedef struct Texture05B4 { u32 unk0; u16 width, height; u8 pad8[0x24]; void *data; u8 pad30[0x1A]; u16 format; } Texture05B4;
-void fn_8039EF84(s32, s32, f32, f32);
+typedef struct AnimTrack8039EF84 { u64 bits; s32 *curves; f32 *values; } AnimTrack8039EF84;
+void fn_8039EF84(f32 *, AnimTrack8039EF84 *, f32, f32);
 typedef struct { f32 x, y, z, u, v; u32 c; } Vertex8039318C;
 typedef struct { f32 x, y, z; } Vec8039318C;
 typedef struct { f32 x, y, z, w; } Vec4_803922EC;
@@ -1036,7 +1037,7 @@ void fn_80388408(void *arg0);
 static inline void fn_80388418_set(s32 arg0, void *temp_r5, f32 farg2) {
     
 
-    fn_8039EF84(arg0, M2C_FIELD(temp_r5, s32 *, 8), farg2, M2C_FIELD(temp_r5, f32 *, 4));
+    fn_8039EF84((f32 *)arg0, M2C_FIELD(temp_r5, AnimTrack8039EF84 **, 8), farg2, M2C_FIELD(temp_r5, f32 *, 4));
 }
 
 #pragma opt_lifetimes off
@@ -3313,12 +3314,12 @@ f32 fn_8039EDB4(CurveArg8039EDB4 arg0,s32 input,f32 time,f32 end) {
 #pragma opt_store_scheduling on
 #pragma scheduling 750
 #pragma cplusplus off
-void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale);
+void fn_8039EF84(f32 *dst, AnimTrack8039EF84 *track, f32 time, f32 scale);
 #pragma cplusplus reset
 #pragma cplusplus off
-void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale);
+void fn_8039EF84(f32 *dst, AnimTrack8039EF84 *track, f32 time, f32 scale);
 #pragma cplusplus reset
-void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
+void fn_8039EF84(f32 *dst, AnimTrack8039EF84 *track, f32 time, f32 scale) {
   s32 index;
   f32 temp1;
   union {u32 i; f32 f;} swap1;
@@ -3328,10 +3329,10 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
   u64 bits;
   s32 *curves;
   f32 *values;
-  arg0 = (f32*)dst;
-  bits = M2C_FIELD(arg1,u64*,0);
-  curves = M2C_FIELD(arg1,s32**,8);
-  values = M2C_FIELD(arg1,f32**,12);
+  arg0 = dst;
+  bits = track->bits;
+  curves = track->curves;
+  values = track->values;
   fn_8039ADDC(&index,&time);
   if(curves==0) {
   while(bits != 0) {

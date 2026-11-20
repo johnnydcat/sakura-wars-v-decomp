@@ -3957,6 +3957,8 @@ auto/text_8039F0B8.c:
 
 auto/text_8039F67C.c:
 	.text       start:0x8039F67C end:0x8039FE3C
+	.rodata     start:0x803DB870 end:0x803DB880
+	.sdata2     start:0x80575BC8 end:0x80575BF0
 
 auto/text_8039FE3C.c:
 	.text       start:0x8039FE3C end:0x803A2D3C
