@@ -3437,7 +3437,7 @@ RVL_SDK/ipc/ipcMain.c:
 	.sbss       start:0x80570620 end:0x80570638
 
 RVL_SDK/ipc/ipcclt.c:
-	.text       start:0x8033B640 end:0x8033CF3C
+	.text       start:0x8033B640 end:0x8033CF3C align:16
 	.bss        start:0x804E7FC0 end:0x804E8080
 	.sdata      start:0x8056F810 end:0x8056F818
 	.sbss       start:0x80570638 end:0x80570648
