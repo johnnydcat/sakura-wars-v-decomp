@@ -93,6 +93,9 @@ SECTIONS
     __ct__12Task801474CCFPvll = fn_801474CC;
     __vt__12Task8010E278 = lbl_803FBAF0;
     fn_8010E278 = __ct__12Task8010E278FPvl;
+    /* text_8012DE60: fn_8012DE60 is a C++ constructor */
+    __vt__13Actor8012DE60 = lbl_803FEF88;
+    fn_8012DE60 = __ct__13Actor8012DE60FlllPv;
 }
 
 FORCEACTIVE

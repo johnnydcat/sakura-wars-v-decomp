@@ -1276,6 +1276,7 @@ auto/text_8012D81C.c:
 
 auto/text_8012DE60.c:
 	.text       start:0x8012DE60 end:0x801300FC
+	.data       start:0x803FEDD0 end:0x803FEF00
 
 auto/text_801300FC.c:
 	.text       start:0x801300FC end:0x801308FC
