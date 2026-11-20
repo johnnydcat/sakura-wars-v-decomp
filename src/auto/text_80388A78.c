@@ -290,14 +290,13 @@ static inline void Vec8039318C_Set(f32 *v, f32 x, f32 y, f32 z) { v[0]=x; v[1]=y
 extern u8 lbl_80439F30[];
 extern s32 lbl_80570BC0;
 extern const f32 lbl_80575AC0;
-extern s32 lbl_8056E500[];
+typedef struct RenderState8056E500 { u8 pad00[0x40]; f32 scale; } RenderState8056E500;
+extern RenderState8056E500 lbl_8056E500;
 extern const f32 lbl_80575908;
 extern u32 lbl_8056D620[6];
 extern f32 lbl_8056FB34, lbl_8056FB38, lbl_8056FB3C, lbl_8056FB40, lbl_8056FB44, lbl_8056FB48, lbl_8056FB4C, lbl_8056FB50, lbl_8056FB58, lbl_8056FB5C;
 extern const s32 lbl_8056FB54;
 extern const f32 lbl_80575910, lbl_80575914;
-static inline f32 GetRenderScale(void) { extern s32 lbl_8056E500[]; return M2C_FIELD(lbl_8056E500, f32 *, 0x40); }
-static inline void SetRenderScale(f32 value) { extern s32 lbl_8056E500[]; M2C_FIELD(lbl_8056E500, f32 *, 0x40) = value; }
 
 extern s32 lbl_8056E020[];
 typedef struct CursorRec39D { s32 id; u32 x; u32 y; s32 pad; } CursorRec39D;
@@ -1084,7 +1083,6 @@ void fn_803887BC(void *arg0, void *arg1, void *arg2);
 void fn_80388968(void **arg0);
 #pragma pop
 
-#pragma global_optimizer off
 #pragma cplusplus off
 void fn_80388A78(void **arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
@@ -1111,8 +1109,8 @@ n = M2C_FIELD(p,s16*,4) + M2C_FIELD(p,s16*,0x14);
 buf = (u8*)fn_80388CAC(n*0x60);
 idx = fn_80388CAC(M2C_FIELD(p,s16*,4)*2);
 fn_8038E668((u16*)idx,M2C_FIELD(p,u16**,8),M2C_FIELD(p,s16*,4));
-scale = ((f32*)lbl_8056E500)[16];
-((f32*)lbl_8056E500)[16]=lbl_8056FB08;
+scale = lbl_8056E500.scale;
+lbl_8056E500.scale = lbl_8056FB08;
 end = buf+n*0x30;
 fn_8038D0F4(lbl_8056EA30);
 while(arg2>0) {
@@ -1122,9 +1120,8 @@ if(M2C_FIELD(p,u32*,0)&0x8000) fn_803887BC(p,buf,end);
 else fn_803885D4(p,buf,end);
 arg2--; arg1+=0x30;
 }
-M2C_FIELD(lbl_8056E500,f32*,0x40)=scale;
+lbl_8056E500.scale = scale;
 }
-#pragma global_optimizer reset
 
 void fn_80388B9C(s32 arg0);
 

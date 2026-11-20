@@ -103,10 +103,10 @@ extern u8 lbl_803E7510[];
 extern void *lbl_8056FD70;
 #pragma push
 #pragma pool_data on
-u8 lbl_8043BB28[0x18];
-static u8 selectionOptions8006CD08[0x40];
-static u8 selectionMode8006CD08[0x18];
-static u8 selectionBlend8006CD08[0x60];
+extern u8 lbl_8043BB28[0x18];
+
+
+
 #pragma pop
 extern char lbl_803B8218[];
 extern s32 lbl_805709A0;
@@ -139,12 +139,7 @@ extern const f64 lbl_80571038;
 extern const f32 lbl_805710D8, lbl_805710DC, lbl_805710E0, lbl_805710F0;
 extern const f64 lbl_805710E8;
 extern s32 lbl_8056FDA0;
-QuadVertex8001D424 lbl_803E50D8[4] = {
-    { -0.5f, 0.5f, 0.0f, 0.0f, 0.0f, 0xFFFFFFFF },
-    { -0.5f, -0.5f, 0.0f, 0.0f, 1.0f, 0xFFFFFFFF },
-    { 0.5f, 0.5f, 0.0f, 1.0f, 0.0f, 0xFFFFFFFF },
-    { 0.5f, -0.5f, 0.0f, 1.0f, 1.0f, 0xFFFFFFFF },
-};
+extern QuadVertex8001D424 lbl_803E50D8[4];
 extern const f32 lbl_80570FA8;
 static inline void FillQuad8001D424(QuadVertex8001D424 *v, void *node, f32 scale);
 static inline void FillQuadLit8001D424(QuadVertex8001D424 *v, void *node) {
@@ -2652,19 +2647,21 @@ s32 fn_80016F4C(void);
 s32 fn_80016F4C(void);
 
 #pragma push
-#pragma dont_inline on
 #pragma cplusplus off
 s32 fn_800171F8(s32 arg0);
 #pragma cplusplus reset
 s32 fn_800171F8(s32 arg0);
-#pragma dont_inline on
 
 extern s32 lbl_8043B210[24];
-extern void *lbl_8043B948[4];
 #pragma cplusplus on
 #pragma cplusplus on
 #pragma cplusplus on
 #pragma cplusplus on
+typedef struct Pad80016F70 { u8 pad00[0x2C]; f32 x2C; } Pad80016F70;
+extern Pad80016F70 *lbl_8043B948[4];
+static inline Pad80016F70 *GetPad80016F70(s32 i) {
+    return lbl_8043B948[i];
+}
 extern "C" s32 fn_80016F70(void *arg0) {
 #pragma cplusplus off
     void fn_80017C04(void);
@@ -2674,7 +2671,7 @@ extern "C" s32 fn_80016F70(void *arg0) {
     void fn_80017BB8(void);
     s32 fn_8001067C(void);
     extern s32 lbl_8043B210[24];
-    extern void *lbl_8043B948[4];
+    s32 i;
 
     fn_80017C04();
     fn_80017370();
@@ -2682,10 +2679,10 @@ extern "C" s32 fn_80016F70(void *arg0) {
     fn_800171F8(M2C_FIELD(arg0, s32 *, 0x10));
     fn_80017BB8();
     fn_8001067C();
-    M2C_FIELD(lbl_8043B948[0], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
-    M2C_FIELD(lbl_8043B948[1], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
-    M2C_FIELD(lbl_8043B948[2], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
-    M2C_FIELD(lbl_8043B948[3], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
+    for (i = 0; i < 4; i++) {
+        Pad80016F70 *pad = GetPad80016F70(i);
+        pad->x2C = (f32) (u32) lbl_8043B210[0];
+    }
     return 1;
 }
 #pragma opt_strength_reduction reset

@@ -2550,12 +2550,16 @@ void fn_800B7588(void *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg
 
 #pragma global_optimizer off
 #pragma cplusplus off
-void fn_800B75A8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f32 farg0);
+struct Arc800B75A8;
+void fn_800B75A8(struct Arc800B75A8 *arc, s32 start, s32 end, s32 color0, s32 color1, s32 mode, f32 z);
 #pragma cplusplus reset
 #pragma cplusplus off
-void fn_800B75A8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f32 farg0);
+struct Arc800B75A8;
+void fn_800B75A8(struct Arc800B75A8 *arc, s32 start, s32 end, s32 color0, s32 color1, s32 mode, f32 z);
 #pragma cplusplus reset
-void fn_800B75A8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f32 farg0) {
+typedef struct ArcVtx800B75A8 { f32 x, y, z; s32 color; } ArcVtx800B75A8;
+typedef struct Arc800B75A8 { f32 cx, cy, rx0, ry0, rx1, ry1; s32 step; } Arc800B75A8;
+void fn_800B75A8(Arc800B75A8 *arc, s32 start, s32 end, s32 color0, s32 color1, s32 mode, f32 z) {
     s32 fn_8000D7B8(s32);
     M2C_UNK fn_8000ED4C(char *, ...);
     M2C_UNK fn_80362950(void *);
@@ -2566,80 +2570,77 @@ void fn_800B75A8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f
     s32 fn_803A0C8C(s32, s32, f32);
     extern u8 lbl_803B9500[];
     extern void *lbl_805709A0;
-    extern const f32 lbl_80571E00;
     s32 verts;
-    u8 *buf;
+    ArcVtx800B75A8 *buf;
     s32 n;
     s32 forward;
     s32 dist;
     s32 i;
+    s32 k;
     s32 dir;
     s32 pos;
     s32 color;
-    f32 sv,cv,t;
-struct {f32 value;} z;
-    u8 *q;
-    u8 *p;
-s32 tailOffset;
-    s32 v[4];
+    f32 sv, cv, t;
+    ArcVtx800B75A8 *v;
+    ArcVtx800B75A8 *w;
+    u8 *m;
+    s32 trans[4];
 
     forward = 1;
-    dir = arg2 - arg1;
-    if (arg1 == arg2) {
+    dir = end - start;
+    if (start == end) {
         return;
     }
     if (dir < 0) {
         dir = -dir;
         forward = 0;
     }
-    n = (dir + M2C_FIELD(arg0, s32 *, 0x18) - 1) / M2C_FIELD(arg0, s32 *, 0x18);
+    n = (dir + arc->step - 1) / arc->step;
     verts = (n + 1) * 2;
-    buf = (u8 *) fn_8000D7B8((n + 1) * 0x20);
+    buf = (ArcVtx800B75A8 *) fn_8000D7B8((n + 1) * 0x20);
     if (buf == 0) {
         fn_8000ED4C((char *) lbl_803B9500);
         return;
     }
     dist = 0;
     i = 0;
+    k = 0;
     while (i < n) {
-        z.value=lbl_80571E00;
-        pos = forward ? arg1 + dist : arg1 - dist;
+        pos = forward ? start + dist : start - dist;
         sv = fn_8039DFA8(pos);
         cv = fn_8039DFF4(pos);
-        pos = (s32)((u32)buf+i*32);
-        M2C_FIELD((void*)pos, f32 *, 0x00) = M2C_FIELD(arg0, f32 *, 0x08) * cv + M2C_FIELD(arg0, f32 *, 0x00);
-        M2C_FIELD((void*)pos, f32 *, 0x04) = M2C_FIELD(arg0, f32 *, 0x04) - M2C_FIELD(arg0, f32 *, 0x0C) * sv;
+        pos = (s32) &buf[k];
+        ((ArcVtx800B75A8 *) pos)->x = arc->rx0 * cv + arc->cx;
+        ((ArcVtx800B75A8 *) pos)->y = arc->cy - arc->ry0 * sv;
+        ((ArcVtx800B75A8 *) pos)[1].x = arc->rx1 * cv + arc->cx;
+        ((ArcVtx800B75A8 *) pos)[1].y = arc->cy - arc->ry1 * sv;
+        ((ArcVtx800B75A8 *) pos)[1].z = 0.0f;
+        ((ArcVtx800B75A8 *) pos)->z = 0.0f;
         t = (f32) dist / (f32) dir;
-        M2C_FIELD((void*)pos, f32 *, 0x10) = M2C_FIELD(arg0, f32 *, 0x10) * cv + M2C_FIELD(arg0, f32 *, 0x00);
-        M2C_FIELD((void*)pos, f32 *, 0x14) = M2C_FIELD(arg0, f32 *, 0x04) - M2C_FIELD(arg0, f32 *, 0x14) * sv;
-        M2C_FIELD((void*)pos, f32 *, 0x18) = z.value;
-        M2C_FIELD((void*)pos, f32 *, 0x08) = z.value;
-        color = fn_803A0C8C(arg3, arg4, t);
-        M2C_FIELD((void*)pos, s32 *, 0x1C) = color;
-        M2C_FIELD((void*)pos, s32 *, 0x0C) = color;
+        color = fn_803A0C8C(color0, color1, t);
+        ((ArcVtx800B75A8 *) pos)[1].color = color;
+        ((ArcVtx800B75A8 *) pos)->color = color;
+
         i++;
-        dist += M2C_FIELD(arg0, s32 *, 0x18);
+        dist += arc->step;
+        k += 2;
     }
-    pos = arg2;
-    sv = fn_8039DFA8(pos);
-    cv = fn_8039DFF4(pos);
-    tailOffset = n * 0x20;
-    p = buf + tailOffset;
-    q = buf + (n * 2 + 1) * 0x10;
-    M2C_FIELD(buf + tailOffset, f32 *, 0x00) = M2C_FIELD(arg0, f32 *, 0x08) * cv + M2C_FIELD(arg0, f32 *, 0x00);
-    M2C_FIELD(p, f32 *, 0x04) = M2C_FIELD(arg0, f32 *, 0x04) - M2C_FIELD(arg0, f32 *, 0x0C) * sv;
-    M2C_FIELD(q, f32 *, 0x00) = M2C_FIELD(arg0, f32 *, 0x10) * cv + M2C_FIELD(arg0, f32 *, 0x00);
-    M2C_FIELD(q, f32 *, 0x04) = M2C_FIELD(arg0, f32 *, 0x04) - M2C_FIELD(arg0, f32 *, 0x14) * sv;
-    M2C_FIELD(q, f32 *, 0x08) = lbl_80571E00;
-    M2C_FIELD(p, f32 *, 0x08) = lbl_80571E00;
-    M2C_FIELD(p, s32 *, 0x0C) = arg4;
-    M2C_FIELD(q, s32 *, 0x0C) = arg4;
+    sv = fn_8039DFA8(end);
+    cv = fn_8039DFF4(end);
+    buf[n * 2].x = arc->rx0 * cv + arc->cx;
+    buf[n * 2].y = arc->cy - arc->ry0 * sv;
+    buf[n * 2 + 1].x = arc->rx1 * cv + arc->cx;
+    buf[n * 2 + 1].y = arc->cy - arc->ry1 * sv;
+    buf[n * 2 + 1].z = 0.0f;
+    buf[n * 2].z = 0.0f;
+    buf[n * 2].color = color1;
+    buf[n * 2 + 1].color = color1;
     fn_80362950(lbl_805709A0);
-    p = (u8 *) fn_80362980(lbl_805709A0);
-    v[0] = 0; v[1] = 0; v[2] = 0; v[3] = 0;
-    ((f32 *) v)[2] = farg0;
-    fn_8039E338(p, p, v);
-    fn_80362410(buf, verts, arg5);
+    m = (u8 *) fn_80362980(lbl_805709A0);
+    trans[0] = 0; trans[1] = 0; trans[2] = 0; trans[3] = 0;
+    ((f32 *) trans)[2] = z;
+    fn_8039E338(m, m, trans);
+    fn_80362410(buf, verts, mode);
     fn_80362968(lbl_805709A0);
     fn_8000D82C((s32) buf);
 }
@@ -2649,7 +2650,6 @@ void *fn_800B784C(struct { s32 unk0; s32 unk4; s32 unk8; s32 unkC; void *unk10; 
     s32 fn_8000D7B8(s32);
     s32 fn_80215470(s32, s32, s32, s32, s32);
     extern u8 lbl_803EC4A8[];
-    extern const f32 lbl_80571E00;
 
     arg0->unk0 = 0x45534142;
     arg0->unk4 = 0;
@@ -2659,7 +2659,7 @@ void *fn_800B784C(struct { s32 unk0; s32 unk4; s32 unk8; s32 unkC; void *unk10; 
     arg0->unk18 = arg1;
     arg0->unk1C = 0;
     arg0->unk14 = fn_80215470(fn_8000D7B8(arg1 * 0x4C + 0x10), 0, 0, 0x4C, arg1);
-    arg0->unk20 = lbl_80571E00;
+    arg0->unk20 = 0.0f;
     arg0->unk0 = 0x45475047;
     return arg0;
 }
@@ -2735,13 +2735,12 @@ void fn_800B7AC0(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1,
 #pragma cplusplus reset
 void fn_800B7AC0(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5) {
 f32 fn_8039DF18(f32);
-extern const f32 lbl_80571E10, lbl_80571E14;
 f32 angle;
 f32 sum, scale;
 if(M2C_FIELD(arg0,s32*,0x1c)<M2C_FIELD(arg0,s32*,0x18)) {
 sum=farg4+farg5;
-scale=lbl_80571E10*sum;
-angle=scale*(f32)(arg3-arg2)/lbl_80571E14;
+scale=3.14f*sum;
+angle=scale*(f32)(arg3-arg2)/63536.0f;
 M2C_FIELD(M2C_FIELD(arg0,u8**,0x14),s32*,M2C_FIELD(arg0,s32*,0x1c)*0x4c)=1;
 M2C_FIELD(M2C_FIELD(arg0,u8**,0x14)+M2C_FIELD(arg0,s32*,0x1c)*0x4c,f32*,4)=fn_8039DF18(angle);
 fn_800B7588(M2C_FIELD(arg0,u8**,0x14)+M2C_FIELD(arg0,s32*,0x1c)*0x4c+0x28,arg1,farg0,farg1,farg2,farg3,farg4,farg5);
@@ -2764,14 +2763,13 @@ s32 fn_800B7C78(void *arg0, f32 farg0) {
         f32 unk4;
         u8 pad8[0x44];
     } Entry;
-    extern const f32 lbl_80571E00;
     s32 i;
     f32 t;
 
     t = farg0 * M2C_FIELD(arg0, f32 *, 0x20);
     for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x1C) - 1; i++) {
         t -= M2C_FIELD(arg0, Entry **, 0x14)[i].unk4;
-        if (t < lbl_80571E00) {
+        if (t < 0.0f) {
             break;
         }
     }
@@ -2782,7 +2780,7 @@ s32 fn_800B7C78(void *arg0, f32 farg0) {
 #pragma dont_inline off
 #pragma always_inline on
 static inline void DrawRange800B7CC8(u8 *record,s32 c0,s32 c1,s32 mode,f32 z,f32 t0,f32 cEnd,f32 t1,f32 cStart) {
- fn_800B75A8(record+0x28,
+ fn_800B75A8((struct Arc800B75A8 *)(record+0x28),
  (s32)(cStart*(f32)M2C_FIELD(record,s32*,0x44)+t0*(f32)M2C_FIELD(record,s32*,0x48)),
  (s32)(cEnd*(f32)M2C_FIELD(record,s32*,0x44)+t1*(f32)M2C_FIELD(record,s32*,0x48)),
  c0,c1,mode,z);
@@ -2802,8 +2800,6 @@ void fn_800B7CC8(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4, f32 farg0
     M2C_UNK fn_80362428(void *,s32,s32);
     M2C_UNK fn_8039E338(void *,void *,void *);
     s32 fn_800B81E0(void *,s32,s32,f32,f32,f32);
-    extern const f32 lbl_80571E00;
-    extern f32 lbl_80571E18;
     extern void *lbl_805709A0;
     QuadVertex textured[4];
     ColorVertex plain[4];
@@ -2815,8 +2811,8 @@ void fn_800B7CC8(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4, f32 farg0
     farg0=farg0*M2C_FIELD(arg0,f32*,0x20);
     farg1=farg1*M2C_FIELD(arg0,f32*,0x20);
     if (farg0 >= farg1) return;
-    distance = lbl_80571E00;
-    one=lbl_80571E18;
+    distance = 0.0f;
+    one=1.0f;
     i=0;
     while (i<M2C_FIELD(arg0,s32*,0x1c)) {
         off=i*0x4c;
@@ -2826,11 +2822,11 @@ void fn_800B7CC8(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4, f32 farg0
             distance+=M2C_FIELD(record,f32*,4);
         } else {
             s32 c0;
-            if(distance>=farg0) t0=lbl_80571E00;
+            if(distance>=farg0) t0=0.0f;
             else t0=(farg0-distance)/M2C_FIELD(record,f32*,4);
             c0=fn_800B81E0(arg0,arg1,arg2,farg0,farg1,t0*M2C_FIELD(record,f32*,4)+distance);
             record=M2C_FIELD(arg0,u8**,0x14)+off;
-            if(distance+M2C_FIELD(record,f32*,4)<=farg1) t1=lbl_80571E18;
+            if(distance+M2C_FIELD(record,f32*,4)<=farg1) t1=1.0f;
             else t1=(farg1-distance)/M2C_FIELD(record,f32*,4);
             c1=fn_800B81E0(arg0,arg1,arg2,farg0,farg1,t1*M2C_FIELD(record,f32*,4)+distance);
             record=M2C_FIELD(arg0,u8**,0x14)+off;
@@ -2848,7 +2844,7 @@ plain[2].y=b2.v*M2C_FIELD(record,f32*,12)+t1*M2C_FIELD(record,f32*,28);
 plain[3].x=b2.v*M2C_FIELD(record,f32*,16)+t1*M2C_FIELD(record,f32*,32);
 plain[3].y=b2.v*M2C_FIELD(record,f32*,20)+t1*M2C_FIELD(record,f32*,36);
 }
-plain[0].z=plain[1].z=plain[2].z=plain[3].z=lbl_80571E00;
+plain[0].z=plain[1].z=plain[2].z=plain[3].z=0.0f;
 plain[0].color=plain[1].color=c0;
 plain[2].color=plain[3].color=c1;
 
@@ -2872,7 +2868,7 @@ textured[2].y=b2.v*M2C_FIELD(record,f32*,12)+t1*M2C_FIELD(record,f32*,28);
 textured[3].x=b2.v*M2C_FIELD(record,f32*,16)+t1*M2C_FIELD(record,f32*,32);
 textured[3].y=b2.v*M2C_FIELD(record,f32*,20)+t1*M2C_FIELD(record,f32*,36);
 }
-textured[0].z=textured[1].z=textured[2].z=textured[3].z=lbl_80571E00;
+textured[0].z=textured[1].z=textured[2].z=textured[3].z=0.0f;
 textured[0].color=textured[1].color=c0;
 textured[2].color=textured[3].color=c1;
 
@@ -2910,16 +2906,14 @@ s32 fn_800B81E0(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2)
 #pragma cplusplus reset
 s32 fn_800B81E0(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2) {
     s32 fn_803A0C8C(s32, s32, f32);
-    extern const f32 lbl_80571E00;
-    extern f32 lbl_80571E18;
     f32 var_f1;
 
     var_f1 = (farg2 - farg0) / (farg1 - farg0);
-    if (var_f1 > lbl_80571E18) {
-        var_f1 = lbl_80571E18;
+    if (var_f1 > 1.0f) {
+        var_f1 = 1.0f;
     }
-    if (var_f1 < lbl_80571E00) {
-        var_f1 = lbl_80571E00;
+    if (var_f1 < 0.0f) {
+        var_f1 = 0.0f;
     }
     return fn_803A0C8C(arg1, arg2, var_f1);
 }
