@@ -328,30 +328,6 @@ extern "C" void fn_8032D570(void *arg0, Vec2f8032 *arg1, Rect8032 *arg2, u8 arg3
 }
 
 const f32 lbl_803D84B8[1] = { 0.0f };
-static inline void SetPieceUV8032(f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *size, u8 kind, Vec2f8032 tex, s32 a, s32 bx, s32 by) {
-    extern u8 lbl_80424138[];
-    u8 *T = lbl_80424138 + kind * 10;
-    f32 *s = &tex.x;
-    u8 i2 = T[8];
-    u8 i1 = T[9];
-    qa[i2] = qc[i2] = T[a + i2];
-    qa[i1] = qb[i1] = T[a + i1];
-    qd[i2] = qb[i2] = T[a + i2] + size[0] / (s[i2] * (f32)(T[bx + i2] - T[a + i2]));
-    qd[i1] = qc[i1] = T[a + i1] + size[1] / (s[i1] * (f32)(T[by + i1] - T[a + i1]));
-}
-
-static inline void SetEightPieceUV8032(f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *size, u8 kind, Vec2f8032 tex, s32 a, s32 bx, s32 by) {
-    extern u8 lbl_80424138[];
-    u8 *T = lbl_80424138 + kind * 10;
-    f32 *s = &tex.x;
-    u8 i2 = T[8];
-    u8 i1 = T[9];
-    qa[i2] = qc[i2] = T[a + i2];
-    qa[i1] = qb[i1] = T[a + i1];
-    qd[i2] = qb[i2] = T[a + i2] + size[0] / (s[i2] * (f32)(T[bx + i2] - T[a + i2]));
-    qd[i1] = qc[i1] = T[a + i1] + size[1] / (s[i1] * (f32)(T[by + i1] - T[a + i1]));
-}
-
 
 #pragma push
 #pragma sdata2_threshold 0
@@ -359,330 +335,277 @@ static inline void SetEightPieceUV8032(f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *
 #pragma sdata2_threshold 0
 #pragma push
 #pragma cplusplus on
-extern "C" void fn_8032D680(void *arg0, const Vec2f8032 *arg1, void *arg2, const Rect8032 *arg3, u8 arg4)
-{
-  s32 fn_80325490(void *, u8);
-  void fn_80325540(s32, u8);
-  void fn_80325B90(void *, void *, u8, s32, void *, u8);
-  extern const f32 lbl_803D84B8[];
-  f32 uv[4][2];
-  u8 new_var;
-  s32 colors[4];
-  s32 ret;
-  void *colorData;
-  void *self = arg0;
-  f32 ty;
-  f32 tx;
-  ret = (M2C_FIELD(arg2, Sub8032D570 **, 4))->v0C(fn_80325490(0, arg4), arg4);
-  fn_80325540(ret, 1);
-  const Vec2f8032 tex = fn_8032A1C0(M2C_FIELD(arg2, void **, 4), 0);
-  Vec2f8032 pos;
-  f32 size[2];
-  Vec2f8032 scale0;
-  Vec2f8032 nextPos1;
-  Vec2f8032 scale1;
-  Vec2f8032 nextPos2;
-  Vec2f8032 scale2;
-  Vec2f8032 nextPos3;
-  Vec2f8032 scale3;
-  colors[0] = -1;
-  colors[1] = -1;
-  colors[2] = -1;
-  colors[3] = -1;
-  size[0] = lbl_803D84B8[0];
-  size[1] = lbl_803D84B8[0];
-  pos = *arg1;
-  ty = tex.y;
-  tx = tex.x;
-  size[0] = (M2C_FIELD(self, f32 *, 0x4C)) - arg3->x1;
-  size[1] = arg3->y0;
-  scale0.x = tx;
-  scale0.y = ty;
-  {
-    extern u8 lbl_80424138[];
-    u8 *T = lbl_80424138 + (0 * 10);
-    f32 *v = &scale0.x;
-    struct _PermuterAnon1
-    {
-      s32 value;
-    } axis1;
-    struct _PermuterAnon1 axis2;
-    axis1.value = T[9];
-    axis2.value = T[8];
-    uv[0][axis2.value] = (uv[2][axis2.value] = T[0 + axis2.value]);
-    uv[0][axis1.value] = (uv[1][axis1.value] = T[0 + axis1.value]);
-    uv[3][axis2.value] = (uv[1][axis2.value] = T[0 + axis2.value] + (size[0] / (((f32) (T[2 + axis2.value] - T[0 + axis2.value])) * v[axis2.value])));
-    uv[3][axis1.value] = (uv[2][axis1.value] = T[0 + axis1.value] + (size[1] / (((f32) (T[4 + axis1.value] - T[0 + axis1.value])) * v[axis1.value])));
-  }
-  colorData = (ret) ? (colors) : (0);
-  fn_80325B90(&pos, size, 1, (s32) uv[0], colorData, arg4);
-  {
-    ty = tex.y;
-    tx = tex.x;
-    nextPos1.x = (arg1->x + (M2C_FIELD(self, f32 *, 0x4C))) - arg3->x1;
-    nextPos1.y = arg1->y;
-    pos = nextPos1;
-    size[0] = arg3->x1;
-    size[1] = (M2C_FIELD(self, f32 *, 0x50)) - arg3->y1;
-    scale1.x = tx;
-    scale1.y = ty;
-    {
-      extern u8 lbl_80424138[];
-      u8 *T = lbl_80424138 + (1 * 10);
-      f32 *v = &scale1.x;
-      struct _PermuterAnon2
-      {
-        s32 value;
-      } axis1;
-      struct _PermuterAnon2 axis2;
-      axis1.value = T[9];
-      axis2.value = T[8];
-      uv[1][axis2.value] = (uv[3][axis2.value] = T[2 + axis2.value]);
-      uv[1][axis1.value] = (uv[0][axis1.value] = T[2 + axis1.value]);
-      new_var = T[6 + axis1.value];
-      uv[2][axis2.value] = (uv[0][axis2.value] = T[2 + axis2.value] + (size[0] / (((f32) (T[0 + axis2.value] - T[2 + axis2.value])) * v[axis2.value])));
-      uv[2][axis1.value] = (uv[3][axis1.value] = T[2 + axis1.value] + (size[1] / (((f32) (new_var - T[2 + axis1.value])) * v[axis1.value])));
+namespace hbmwnd {
+
+struct VEC2 {
+    f32 x;
+    f32 y;
+    VEC2() {}
+    VEC2(f32 fx, f32 fy) {
+        x = fx;
+        y = fy;
     }
-    colorData = (ret) ? (colors) : (0);
-    fn_80325B90(&pos, size, 1, (s32) uv[0], colorData, arg4);
-  }
-  {
-    ty = tex.y;
-    tx = tex.x;
-    nextPos2.x = arg1->x + arg3->x0;
-    nextPos2.y = (arg1->y + (M2C_FIELD(self, f32 *, 0x50))) - arg3->y1;
-    pos.x = nextPos2.x;
-    pos.y = nextPos2.y;
-    size[0] = (M2C_FIELD(self, f32 *, 0x4C)) - arg3->x0;
-    size[1] = arg3->y1;
-    scale2.x = tx;
-    scale2.y = ty;
-    {
-      extern u8 lbl_80424138[];
-      u8 *T = lbl_80424138 + (4 * 10);
-      f32 *v = &scale2.x;
-      struct _PermuterAnon3
-      {
-        s32 value;
-      } axis1;
-      struct _PermuterAnon3 axis2;
-      axis1.value = T[9];
-      axis2.value = T[8];
-      uv[3][axis2.value] = (uv[1][axis2.value] = T[6 + axis2.value]);
-      uv[3][axis1.value] = (uv[2][axis1.value] = T[6 + axis1.value]);
-      uv[0][axis2.value] = (uv[2][axis2.value] = T[6 + axis2.value] + (size[0] / (((f32) (T[4 + axis2.value] - T[6 + axis2.value])) * v[axis2.value])));
-      uv[0][axis1.value] = (uv[1][axis1.value] = T[6 + axis1.value] + (size[1] / (((f32) (T[2 + axis1.value] - T[6 + axis1.value])) * v[axis1.value])));
+    operator f32 *() { return reinterpret_cast<f32 *>(this); }
+    operator const f32 *() const { return reinterpret_cast<const f32 *>(this); }
+};
+
+struct Size {
+    f32 width;
+    f32 height;
+    Size() : width(0.0f), height(0.0f) {}
+    Size(const Size &rOther) : width(rOther.width), height(rOther.height) {}
+    Size(f32 w, f32 h) : width(w), height(h) {}
+};
+
+struct Color {
+    u8 r, g, b, a;
+    static const u32 WHITE = 0xFFFFFFFF;
+    Color() { *this = WHITE; }
+    ~Color() {}
+    Color &operator=(u32 color) {
+        ToU32ref() = color;
+        return *this;
     }
-    colorData = (ret) ? (colors) : (0);
-    fn_80325B90(&pos, size, 1, (s32) uv[0], colorData, arg4);
-  }
-  {
-    ty = tex.y;
-    tx = tex.x;
-    nextPos3.x = arg1->x;
-    nextPos3.y = arg1->y + arg3->y0;
-    pos = nextPos3;
-    size[0] = arg3->x0;
-    size[1] = (M2C_FIELD(self, f32 *, 0x50)) - arg3->y0;
-    scale3.x = tx;
-    scale3.y = ty;
+    u32 &ToU32ref() { return *reinterpret_cast<u32 *>(this); }
+};
+
+typedef VEC2 TexCoord[4];
+
+struct Material {
+    virtual ~Material();
+    virtual bool SetupGX(bool modVtxColor, u8 alpha);
+};
+
+struct Frame {
+    u8 textureFlip;
+    Material *pMaterial;
+};
+
+struct WindowFrameSize {
+    f32 l;
+    f32 r;
+    f32 t;
+    f32 b;
+};
+
+struct Window {
+    u8 pad0[0x4C];
+    Size mSize;
+};
+
+extern "C" bool fn_80325490(Color *, u8);
+extern "C" void fn_80325540(bool, u8);
+extern "C" Size fn_8032A1C0(Material *, u8);
+extern "C" void fn_80325B90(const VEC2 &, const Size &, u8, const TexCoord *, const Color *, u8);
+
+enum { VERTEXCOLOR_LT, VERTEXCOLOR_RT, VERTEXCOLOR_LB, VERTEXCOLOR_RB };
+enum { WINDOWFRAME_LT, WINDOWFRAME_RT, WINDOWFRAME_LB, WINDOWFRAME_RB, WINDOWFRAME_L, WINDOWFRAME_R, WINDOWFRAME_T, WINDOWFRAME_B };
+enum { TEXTUREFLIP_NONE, TEXTUREFLIP_H, TEXTUREFLIP_V, TEXTUREFLIP_90, TEXTUREFLIP_180, TEXTUREFLIP_270 };
+
+struct TextureFlipInfo {
+    u8 coords[4][2];
+    u8 idx[2];
+};
+
+extern "C" TextureFlipInfo lbl_80424138[6];
+namespace {
+
+TextureFlipInfo &GetTexutreFlipInfo(u8 flipType) {
+    return lbl_80424138[flipType];
+}
+
+void GetLTFrameSize(VEC2 *pPoint, Size *pSize, const VEC2 &rBase, const Size &rWindowSize, const WindowFrameSize &rFrameSize) {
+    *pPoint = rBase;
+    pSize->width = rWindowSize.width - rFrameSize.r;
+    pSize->height = rFrameSize.t;
+}
+
+void GetLTTexCoord(VEC2 *pTexCoords, const Size &rSize, const Size &rTexSize, u8 flipType) {
+    const TextureFlipInfo &rInfo = GetTexutreFlipInfo(flipType);
+    int ix = rInfo.idx[0];
+    int iy = rInfo.idx[1];
+    const VEC2 texSize(rTexSize.width, rTexSize.height);
+
+    pTexCoords[VERTEXCOLOR_LT][ix] = pTexCoords[VERTEXCOLOR_LB][ix] = rInfo.coords[VERTEXCOLOR_LT][ix];
+    pTexCoords[VERTEXCOLOR_LT][iy] = pTexCoords[VERTEXCOLOR_RT][iy] = rInfo.coords[VERTEXCOLOR_LT][iy];
+    pTexCoords[VERTEXCOLOR_RB][ix] = pTexCoords[VERTEXCOLOR_RT][ix] =
+        rInfo.coords[VERTEXCOLOR_LT][ix] + rSize.width / ((rInfo.coords[VERTEXCOLOR_RT][ix] - rInfo.coords[VERTEXCOLOR_LT][ix]) * texSize[ix]);
+    pTexCoords[VERTEXCOLOR_RB][iy] = pTexCoords[VERTEXCOLOR_LB][iy] =
+        rInfo.coords[VERTEXCOLOR_LT][iy] + rSize.height / ((rInfo.coords[VERTEXCOLOR_LB][iy] - rInfo.coords[VERTEXCOLOR_LT][iy]) * texSize[iy]);
+}
+
+void GetRTFrameSize(VEC2 *pPoint, Size *pSize, const VEC2 &rBase, const Size &rWindowSize, const WindowFrameSize &rFrameSize) {
+    *pPoint = VEC2(rBase.x + rWindowSize.width - rFrameSize.r, rBase.y);
+    pSize->width = rFrameSize.r;
+    pSize->height = rWindowSize.height - rFrameSize.b;
+}
+
+void GetRTTexCoord(VEC2 *pTexCoords, const Size &rSize, const Size &rTexSize, u8 flipType) {
+    const TextureFlipInfo &rInfo = GetTexutreFlipInfo(flipType);
+    int ix = rInfo.idx[0];
+    int iy = rInfo.idx[1];
+    const VEC2 texSize(rTexSize.width, rTexSize.height);
+
+    pTexCoords[VERTEXCOLOR_RT][ix] = pTexCoords[VERTEXCOLOR_RB][ix] = rInfo.coords[VERTEXCOLOR_RT][ix];
+    pTexCoords[VERTEXCOLOR_RT][iy] = pTexCoords[VERTEXCOLOR_LT][iy] = rInfo.coords[VERTEXCOLOR_RT][iy];
+    pTexCoords[VERTEXCOLOR_LB][ix] = pTexCoords[VERTEXCOLOR_LT][ix] =
+        rInfo.coords[VERTEXCOLOR_RT][ix] + rSize.width / ((rInfo.coords[VERTEXCOLOR_LT][ix] - rInfo.coords[VERTEXCOLOR_RT][ix]) * texSize[ix]);
+    pTexCoords[VERTEXCOLOR_LB][iy] = pTexCoords[VERTEXCOLOR_RB][iy] =
+        rInfo.coords[VERTEXCOLOR_RT][iy] + rSize.height / ((rInfo.coords[VERTEXCOLOR_RB][iy] - rInfo.coords[VERTEXCOLOR_RT][iy]) * texSize[iy]);
+}
+
+void GetLBFrameSize(VEC2 *pPoint, Size *pSize, const VEC2 &rBase, const Size &rWindowSize, const WindowFrameSize &rFrameSize) {
+    *pPoint = VEC2(rBase.x, rBase.y + rFrameSize.t);
+    pSize->width = rFrameSize.l;
+    pSize->height = rWindowSize.height - rFrameSize.t;
+}
+
+void GetLBTexCoord(VEC2 *pTexCoords, const Size &rSize, const Size &rTexSize, u8 flipType) {
+    const TextureFlipInfo &rInfo = GetTexutreFlipInfo(flipType);
+    int ix = rInfo.idx[0];
+    int iy = rInfo.idx[1];
+    const VEC2 texSize(rTexSize.width, rTexSize.height);
+
+    pTexCoords[VERTEXCOLOR_LB][ix] = pTexCoords[VERTEXCOLOR_LT][ix] = rInfo.coords[VERTEXCOLOR_LB][ix];
+    pTexCoords[VERTEXCOLOR_LB][iy] = pTexCoords[VERTEXCOLOR_RB][iy] = rInfo.coords[VERTEXCOLOR_LB][iy];
+    pTexCoords[VERTEXCOLOR_RT][ix] = pTexCoords[VERTEXCOLOR_RB][ix] =
+        rInfo.coords[VERTEXCOLOR_LB][ix] + rSize.width / ((rInfo.coords[VERTEXCOLOR_RB][ix] - rInfo.coords[VERTEXCOLOR_LB][ix]) * texSize[ix]);
+    pTexCoords[VERTEXCOLOR_RT][iy] = pTexCoords[VERTEXCOLOR_LT][iy] =
+        rInfo.coords[VERTEXCOLOR_LB][iy] + rSize.height / ((rInfo.coords[VERTEXCOLOR_LT][iy] - rInfo.coords[VERTEXCOLOR_LB][iy]) * texSize[iy]);
+}
+
+void GetRBFrameSize(VEC2 *pPoint, Size *pSize, const VEC2 &rBase, const Size &rWindowSize, const WindowFrameSize &rFrameSize) {
+    *pPoint = VEC2(rBase.x + rFrameSize.l, rBase.y + rWindowSize.height - rFrameSize.b);
+    pSize->width = rWindowSize.width - rFrameSize.l;
+    pSize->height = rFrameSize.b;
+}
+
+void GetRBTexCoord(VEC2 *pTexCoords, const Size &rSize, const Size &rTexSize, u8 flipType) {
+    const TextureFlipInfo &rInfo = GetTexutreFlipInfo(flipType);
+    int ix = rInfo.idx[0];
+    int iy = rInfo.idx[1];
+    const VEC2 texSize(rTexSize.width, rTexSize.height);
+
+    pTexCoords[VERTEXCOLOR_RB][ix] = pTexCoords[VERTEXCOLOR_RT][ix] = rInfo.coords[VERTEXCOLOR_RB][ix];
+    pTexCoords[VERTEXCOLOR_RB][iy] = pTexCoords[VERTEXCOLOR_LB][iy] = rInfo.coords[VERTEXCOLOR_RB][iy];
+    pTexCoords[VERTEXCOLOR_LT][ix] = pTexCoords[VERTEXCOLOR_LB][ix] =
+        rInfo.coords[VERTEXCOLOR_RB][ix] + rSize.width / ((rInfo.coords[VERTEXCOLOR_LB][ix] - rInfo.coords[VERTEXCOLOR_RB][ix]) * texSize[ix]);
+    pTexCoords[VERTEXCOLOR_LT][iy] = pTexCoords[VERTEXCOLOR_RT][iy] =
+        rInfo.coords[VERTEXCOLOR_RB][iy] + rSize.height / ((rInfo.coords[VERTEXCOLOR_RT][iy] - rInfo.coords[VERTEXCOLOR_RB][iy]) * texSize[iy]);
+}
+
+
+} // anon
+/* nw4hbm::lyt::Window::DrawFrame */
+extern "C" void fn_8032D680(Window *self, const VEC2 &rBase, const Frame &rFrame, const WindowFrameSize &rFrameSize, u8 alpha) {
+    bool useVtxColor = rFrame.pMaterial->SetupGX(fn_80325490(0, alpha), alpha);
+    fn_80325540(useVtxColor, 1);
+
+    const Size texSize = fn_8032A1C0(rFrame.pMaterial, 0);
+    const Color vtxColors[4];
+    TexCoord texCoords[1];
+
+    VEC2 point;
+    Size size;
+
+#define DRAW_FRAME(FRAME, FLIP)                                                \
+    Get##FRAME##FrameSize(&point, &size, rBase, self->mSize, rFrameSize);      \
+    Get##FRAME##TexCoord(texCoords[0], size, texSize, FLIP);                   \
+    fn_80325B90(point, size, 1, texCoords, useVtxColor ? vtxColors : 0, alpha);
+
+    /* DRAW_FRAME(LT, TEXTUREFLIP_NONE) written out: the real macro (zeldaret/tp's lyt_window.cpp, compiled with its
+       own headers too) leaves only this first quad's registers different (98.44% here vs 92.5% with the macro);
+       see the agent h1 notes. */
     {
-      extern u8 lbl_80424138[];
-      u8 *T = lbl_80424138 + (2 * 10);
-      f32 *v = &scale3.x;
-      struct _PermuterAnon4
-      {
-        s32 value;
-      } axis1;
-      struct _PermuterAnon4 axis2;
-      axis1.value = T[9];
-      axis2.value = T[8];
-      uv[2][axis2.value] = (uv[0][axis2.value] = T[4 + axis2.value]);
-      uv[2][axis1.value] = (uv[3][axis1.value] = T[4 + axis1.value]);
-      uv[1][axis2.value] = (uv[3][axis2.value] = T[4 + axis2.value] + (size[0] / (((f32) (T[6 + axis2.value] - T[4 + axis2.value])) * v[axis2.value])));
-      uv[1][axis1.value] = (uv[0][axis1.value] = T[4 + axis1.value] + (size[1] / (((f32) (T[0 + axis1.value] - T[4 + axis1.value])) * v[axis1.value])));
+        GetLTFrameSize(&point, &size, rBase, self->mSize, rFrameSize);
+        f32 ty = texSize.height; f32 tx = texSize.width; VEC2 tSz; tSz.x = tx; tSz.y = ty;
+        TextureFlipInfo &rInfo = GetTexutreFlipInfo(TEXTUREFLIP_NONE);
+        int ix = rInfo.idx[0];
+        int iy = rInfo.idx[1];
+        VEC2 *pTexCoords = texCoords[0];
+        pTexCoords[VERTEXCOLOR_LT][ix] = pTexCoords[VERTEXCOLOR_LB][ix] = rInfo.coords[VERTEXCOLOR_LT][ix];
+        pTexCoords[VERTEXCOLOR_LT][iy] = pTexCoords[VERTEXCOLOR_RT][iy] = rInfo.coords[VERTEXCOLOR_LT][iy];
+        pTexCoords[VERTEXCOLOR_RB][ix] = pTexCoords[VERTEXCOLOR_RT][ix] =
+            rInfo.coords[VERTEXCOLOR_LT][ix] + size.width / ((rInfo.coords[VERTEXCOLOR_RT][ix] - rInfo.coords[VERTEXCOLOR_LT][ix]) * tSz[ix]);
+        pTexCoords[VERTEXCOLOR_RB][iy] = pTexCoords[VERTEXCOLOR_LB][iy] =
+            rInfo.coords[VERTEXCOLOR_LT][iy] + size.height / ((rInfo.coords[VERTEXCOLOR_LB][iy] - rInfo.coords[VERTEXCOLOR_LT][iy]) * tSz[iy]);
+        fn_80325B90(point, size, 1, texCoords, useVtxColor ? vtxColors : 0, alpha);
     }
-    colorData = (ret) ? (colors) : (0);
-    fn_80325B90(&pos, size, 1, (s32) uv[0], colorData, arg4);
-  }
+    DRAW_FRAME(RT, TEXTUREFLIP_H);
+    DRAW_FRAME(RB, TEXTUREFLIP_180);
+    DRAW_FRAME(LB, TEXTUREFLIP_V);
+
+#undef DRAW_FRAME
 }
 
-#pragma global_optimizer on
+/* nw4hbm::lyt::Window::DrawFrame4 */
+extern "C" void fn_8032DC60(Window *self, const VEC2 &rBase, const Frame *pFrames, const WindowFrameSize &rFrameSize, u8 alpha) {
+    Color vtxColors[4];
+    TexCoord texCoords[1];
 
+    VEC2 point;
+    Size size;
 
+    bool modVtxColor = fn_80325490(0, alpha);
 
-#pragma global_optimizer reset
+#define DRAW_FRAME(FRAME)                                                                   \
+    {                                                                                       \
+        bool useVtxColor = pFrames[WINDOWFRAME_##FRAME].pMaterial->SetupGX(modVtxColor, alpha); \
+        Get##FRAME##FrameSize(&point, &size, rBase, self->mSize, rFrameSize);               \
+        Get##FRAME##TexCoord(texCoords[0], size, fn_8032A1C0(pFrames[WINDOWFRAME_##FRAME].pMaterial, 0), \
+                             pFrames[WINDOWFRAME_##FRAME].textureFlip);                    \
+        fn_80325540(useVtxColor, 1);                                                        \
+        fn_80325B90(point, size, 1, texCoords, useVtxColor ? vtxColors : 0, alpha);     \
+    }
 
-#pragma push
-#pragma opt_propagation on
-extern "C" void fn_8032DC60(void *arg0, Vec2f8032 *arg1, u8 *arg2, Rect8032 *arg3, u8 arg4) {
-    extern u8 lbl_80424138[];
-    s32 fn_80325490(void *, u8);
-    void fn_80325540(s32, u8);
-    void fn_80325B90(void *, void *, u8, s32, void *, u8);
-    extern const f32 lbl_803D84B8[];
-    f32 uv[4][2];
-    s32 colors[4];
-    Vec2f8032 pos;
-    f32 size[2];
-    s32 base;
-    s32 ret;
-    u8 kind;
-    void *self=arg0;
+    DRAW_FRAME(LT);
+    DRAW_FRAME(RT);
+    DRAW_FRAME(RB);
+    DRAW_FRAME(LB);
 
-    colors[0] = -1; colors[1] = -1; colors[2] = -1; colors[3] = -1;
-    size[0] = lbl_803D84B8[0];
-    size[1] = lbl_803D84B8[0];
-    base = fn_80325490(0, arg4);
-
-    ret = M2C_FIELD(arg2, Sub8032D570 **, 4)->v0C(base, arg4);
-    pos = *arg1;
-    size[0] = M2C_FIELD(self, f32 *, 0x4C) - arg3->x1;
-    size[1] = arg3->y0;
-    kind = arg2[0];
-    { Vec2f8032 tex = fn_8032A1C0(M2C_FIELD(arg2, void **, 4), 0); SetPieceUV8032(uv[0], uv[1], uv[2], uv[3], size, kind, tex, 0, 2, 4); }
-    fn_80325540(ret, 1);
-    fn_80325B90(&pos, size, 1, (s32)uv[0], (void *)((u32)colors & -(ret != 0)), arg4);
-
-    ret = M2C_FIELD(arg2, Sub8032D570 **, 0xC)->v0C(base, arg4);
-    pos = Vec2f8032(arg1->x + M2C_FIELD(self, f32 *, 0x4C) - arg3->x1, arg1->y);
-    size[0] = arg3->x1;
-    size[1] = M2C_FIELD(self, f32 *, 0x50) - arg3->y1;
-    kind = arg2[8];
-    { Vec2f8032 tex = fn_8032A1C0(M2C_FIELD(arg2, void **, 0xC), 0); SetPieceUV8032(uv[1], uv[0], uv[3], uv[2], size, kind, tex, 2, 0, 6); }
-    fn_80325540(ret, 1);
-    fn_80325B90(&pos, size, 1, (s32)uv[0], (void *)((u32)colors & -(ret != 0)), arg4);
-
-    ret = M2C_FIELD(arg2, Sub8032D570 **, 0x1C)->v0C(base, arg4);
-    pos = Vec2f8032(arg1->x + arg3->x0, arg1->y + M2C_FIELD(self, f32 *, 0x50) - arg3->y1);
-    size[0] = M2C_FIELD(self, f32 *, 0x4C) - arg3->x0;
-    size[1] = arg3->y1;
-    kind = arg2[0x18];
-    { Vec2f8032 tex = fn_8032A1C0(M2C_FIELD(arg2, void **, 0x1C), 0); SetPieceUV8032(uv[3], uv[2], uv[1], uv[0], size, kind, tex, 6, 4, 2); }
-    fn_80325540(ret, 1);
-    fn_80325B90(&pos, size, 1, (s32)uv[0], (void *)((u32)colors & -(ret != 0)), arg4);
-
-    ret = M2C_FIELD(arg2, Sub8032D570 **, 0x14)->v0C(base, arg4);
-    pos = Vec2f8032(arg1->x, arg1->y + arg3->y0);
-    size[0] = arg3->x0;
-    size[1] = M2C_FIELD(self, f32 *, 0x50) - arg3->y0;
-    kind = arg2[0x10];
-    { Vec2f8032 tex = fn_8032A1C0(M2C_FIELD(arg2, void **, 0x14), 0); SetPieceUV8032(uv[2], uv[3], uv[0], uv[1], size, kind, tex, 4, 6, 0); }
-    fn_80325540(ret, 1);
-    fn_80325B90(&pos, size, 1, (s32)uv[0], (void *)((u32)colors & -(ret != 0)), arg4);
-}
-#pragma pop
-
-extern "C" void fn_8032E330(void *arg0, Vec2f8032 *arg1, u8 *arg2, Rect8032 *arg3, u8 arg4) {
-s32 fn_80325490(void *, u8);
-void fn_80325540(s32, u8);
-extern const f32 lbl_803D84B8[];
-f32 uv[4][2];
-s32 colors[4];
-Vec2f8032 size;
-struct {s32 value;} base;
-s32 ret;
-u8 kind;
-colors[0]=-1; colors[1]=-1; colors[2]=-1; colors[3]=-1;
-size.x=lbl_803D84B8[0];size.y=lbl_803D84B8[0];
-base.value=fn_80325490(0,arg4);
-
-ret=M2C_FIELD(arg2, Sub8032D570 **, 4)->v0C(base.value,arg4);
-{ Vec2f8032 requested(arg3->x0,arg3->y0);
-size=requested;
-kind=arg2[0];
-Vec2f8032 tex=fn_8032A1C0(M2C_FIELD(arg2,void **,4),0);
-SetEightPieceUV8032(uv[0],uv[1],uv[2],uv[3],&size.x,kind,tex,0,2,4); }
-fn_80325540(ret,1);
-
-fn_80325B90(arg1,&size,1,(s32)uv[0],(void *)((u32)colors & -(ret != 0)),arg4);
-
-
-
-ret=M2C_FIELD(arg2, Sub8032D570 **, 52)->v0C(base.value,arg4);
-{ Vec2f8032 requested(M2C_FIELD(arg0, f32 *, 0x4C) - arg3->x0 - arg3->x1,arg3->y0);
-size=requested;
-kind=arg2[48];
-Vec2f8032 tex=fn_8032A1C0(M2C_FIELD(arg2,void **,52),0);
-SetEightPieceUV8032(uv[0],uv[1],uv[2],uv[3],&size.x,kind,tex,0,2,4); }
-fn_80325540(ret,1);
-{ Vec2f8032 pos(arg1->x + arg3->x0,arg1->y);
-fn_80325B90(&pos,&size,1,(s32)uv[0],(void *)((u32)colors & -(ret != 0)),arg4);
+#undef DRAW_FRAME
 }
 
+/* nw4hbm::lyt::Window::DrawFrame8 */
+extern "C" void fn_8032E330(Window *self, const VEC2 &rBase, const Frame *pFrames, const WindowFrameSize &rFrameSize, u8 alpha) {
+    Color vtxColors[4];
+    TexCoord texCoords[1];
 
-ret=M2C_FIELD(arg2, Sub8032D570 **, 12)->v0C(base.value,arg4);
-{ Vec2f8032 requested(arg3->x1,arg3->y0);
-size=requested;
-kind=arg2[8];
-Vec2f8032 tex=fn_8032A1C0(M2C_FIELD(arg2,void **,12),0);
-SetEightPieceUV8032(uv[1],uv[0],uv[3],uv[2],&size.x,kind,tex,2,0,6); }
-fn_80325540(ret,1);
-{ Vec2f8032 pos(arg1->x + M2C_FIELD(arg0, f32 *, 0x4C) - arg3->x1,arg1->y);
-fn_80325B90(&pos,&size,1,(s32)uv[0],(void *)((u32)colors & -(ret != 0)),arg4);
+    Size size;
+
+    bool modVtxColor = fn_80325490(0, alpha);
+
+#define DRAW_FRAME_EX(FRAME, TEXCOORD, SIZE, POINT)                                         \
+    {                                                                                       \
+        bool useVtxColor = pFrames[WINDOWFRAME_##FRAME].pMaterial->SetupGX(modVtxColor, alpha); \
+        size = SIZE;                                                                        \
+        Get##TEXCOORD##TexCoord(texCoords[0], size, fn_8032A1C0(pFrames[WINDOWFRAME_##FRAME].pMaterial, 0), \
+                                pFrames[WINDOWFRAME_##FRAME].textureFlip);                 \
+        fn_80325540(useVtxColor, 1);                                                        \
+        fn_80325B90(POINT, size, 1, texCoords, useVtxColor ? vtxColors : 0, alpha);     \
+    }
+
+#define DRAW_FRAME(FRAME, SIZE, POINT) DRAW_FRAME_EX(FRAME, FRAME, SIZE, POINT)
+
+    DRAW_FRAME(LT, Size(rFrameSize.l, rFrameSize.t), rBase);
+    DRAW_FRAME_EX(T, LT, Size(self->mSize.width - rFrameSize.l - rFrameSize.r, rFrameSize.t),
+                  VEC2(rBase.x + rFrameSize.l, rBase.y));
+    DRAW_FRAME(RT, Size(rFrameSize.r, rFrameSize.t), VEC2(rBase.x + self->mSize.width - rFrameSize.r, rBase.y));
+    DRAW_FRAME_EX(R, RT, Size(rFrameSize.r, self->mSize.height - rFrameSize.t - rFrameSize.b),
+                  VEC2(rBase.x + self->mSize.width - rFrameSize.r, rBase.y + rFrameSize.t));
+    DRAW_FRAME(RB, Size(rFrameSize.r, rFrameSize.b),
+               VEC2(rBase.x + self->mSize.width - rFrameSize.r, rBase.y + self->mSize.height - rFrameSize.b));
+    DRAW_FRAME_EX(B, RB, Size(self->mSize.width - rFrameSize.l - rFrameSize.r, rFrameSize.b),
+                  VEC2(rBase.x + rFrameSize.l, rBase.y + self->mSize.height - rFrameSize.b));
+    DRAW_FRAME(LB, Size(rFrameSize.l, rFrameSize.b), VEC2(rBase.x, rBase.y + self->mSize.height - rFrameSize.b));
+    DRAW_FRAME_EX(L, LB, Size(rFrameSize.l, self->mSize.height - rFrameSize.t - rFrameSize.b),
+                  VEC2(rBase.x, rBase.y + rFrameSize.t));
+
+#undef DRAW_FRAME
+#undef DRAW_FRAME_EX
 }
 
-
-ret=M2C_FIELD(arg2, Sub8032D570 **, 44)->v0C(base.value,arg4);
-{ Vec2f8032 requested(arg3->x1,M2C_FIELD(arg0, f32 *, 0x50) - arg3->y0 - arg3->y1);
-size=requested;
-kind=arg2[40];
-Vec2f8032 tex=fn_8032A1C0(M2C_FIELD(arg2,void **,44),0);
-SetEightPieceUV8032(uv[1],uv[0],uv[3],uv[2],&size.x,kind,tex,2,0,6); }
-fn_80325540(ret,1);
-{ Vec2f8032 pos(arg1->x + M2C_FIELD(arg0, f32 *, 0x4C) - arg3->x1,arg1->y + arg3->y0);
-fn_80325B90(&pos,&size,1,(s32)uv[0],(void *)((u32)colors & -(ret != 0)),arg4);
-}
-
-
-ret=M2C_FIELD(arg2, Sub8032D570 **, 28)->v0C(base.value,arg4);
-{ Vec2f8032 requested(arg3->x1,arg3->y1);
-size=requested;
-kind=arg2[24];
-Vec2f8032 tex=fn_8032A1C0(M2C_FIELD(arg2,void **,28),0);
-SetEightPieceUV8032(uv[3],uv[2],uv[1],uv[0],&size.x,kind,tex,6,4,2); }
-fn_80325540(ret,1);
-{ Vec2f8032 pos(arg1->x + M2C_FIELD(arg0, f32 *, 0x4C) - arg3->x1,arg1->y + M2C_FIELD(arg0, f32 *, 0x50) - arg3->y1);
-fn_80325B90(&pos,&size,1,(s32)uv[0],(void *)((u32)colors & -(ret != 0)),arg4);
-}
-
-
-ret=M2C_FIELD(arg2, Sub8032D570 **, 60)->v0C(base.value,arg4);
-{ Vec2f8032 requested(M2C_FIELD(arg0, f32 *, 0x4C) - arg3->x0 - arg3->x1,arg3->y1);
-size=requested;
-kind=arg2[56];
-Vec2f8032 tex=fn_8032A1C0(M2C_FIELD(arg2,void **,60),0);
-SetEightPieceUV8032(uv[3],uv[2],uv[1],uv[0],&size.x,kind,tex,6,4,2); }
-fn_80325540(ret,1);
-{ Vec2f8032 pos(arg1->x + arg3->x0,arg1->y + M2C_FIELD(arg0, f32 *, 0x50) - arg3->y1);
-fn_80325B90(&pos,&size,1,(s32)uv[0],(void *)((u32)colors & -(ret != 0)),arg4);
-}
-
-
-ret=M2C_FIELD(arg2, Sub8032D570 **, 20)->v0C(base.value,arg4);
-{ Vec2f8032 requested(arg3->x0,arg3->y1);
-size=requested;
-kind=arg2[16];
-Vec2f8032 tex=fn_8032A1C0(M2C_FIELD(arg2,void **,20),0);
-SetEightPieceUV8032(uv[2],uv[3],uv[0],uv[1],&size.x,kind,tex,4,6,0); }
-fn_80325540(ret,1);
-{ Vec2f8032 pos(arg1->x,arg1->y + M2C_FIELD(arg0, f32 *, 0x50) - arg3->y1);
-fn_80325B90(&pos,&size,1,(s32)uv[0],(void *)((u32)colors & -(ret != 0)),arg4);
-}
-
-
-ret=M2C_FIELD(arg2, Sub8032D570 **, 36)->v0C(base.value,arg4);
-{ Vec2f8032 requested(arg3->x0,M2C_FIELD(arg0, f32 *, 0x50) - arg3->y0 - arg3->y1);
-size=requested;
-kind=arg2[32];
-Vec2f8032 tex=fn_8032A1C0(M2C_FIELD(arg2,void **,36),0);
-SetEightPieceUV8032(uv[2],uv[3],uv[0],uv[1],&size.x,kind,tex,4,6,0); }
-fn_80325540(ret,1);
-{ Vec2f8032 pos(arg1->x,arg1->y + arg3->y0);
-fn_80325B90(&pos,&size,1,(s32)uv[0],(void *)((u32)colors & -(ret != 0)),arg4);
-}
-
-}
+} // namespace hbmwnd
 #pragma cplusplus reset
 #pragma cplusplus reset
 #pragma cplusplus reset

@@ -290,6 +290,19 @@ cflags_ss_nw4r = [
     "-i include/sdk/ss/src/PowerPC_EABI_Support/Runtime/Inc", "-i include/sdk/ss/src/PowerPC_EABI_Support/MetroTRK",
     "-ipa file", "-fp_contract off",
 ]
+# nw4hbm (HOME Button Menu) files from the Twilight Princess decomp (zeldaret/tp, CC0): its homebuttonLib flags
+# (cflags_revolution_retail there) and its headers; no small data (the HBM code has no sda21 reference)
+cflags_tp_hbm = [
+    "-nodefaults", "-proc gekko", "-align powerpc", "-enum int", "-fp hardware", "-Cpp_exceptions off", "-O4,p", "-inline auto",
+    '-pragma "cats off"', '-pragma "warn_notinlined off"', "-maxerrors 1", "-nosyspath", "-RTTI off", "-str reuse",
+    "-i include/sdk/tp/include",
+    "-i include/sdk/tp/libs/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Include",
+    "-i include/sdk/tp/libs/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common_Embedded/Math/Include",
+    "-i include/sdk/tp/libs/PowerPC_EABI_Support/MSL/MSL_C/PPC_EABI/Include",
+    "-i include/sdk/tp/libs/PowerPC_EABI_Support/MSL/MSL_C++/MSL_Common/Include",
+    "-DVERSION=3", "-D__GEKKO__", "-ir include/sdk/tp/libs/revolution/src", "-i include/sdk/tp/libs/revolution/include",
+    "-fp_contract off", "-ipa file", "-D__REVOLUTION_SDK__", "-sdata 0", "-sdata2 0", "-i src",
+]
 # MSL_C files from the Skyward Sword decomp (zeldaret/ss): its MSL flags (cflags_runtime there), with its headers
 cflags_ss_msl = [
     "-nodefaults", "-proc gekko", "-align powerpc", "-enum int", "-fp hardware", "-Cpp_exceptions off", "-O4,p", "-inline auto",
@@ -1232,18 +1245,19 @@ config.libs = [
             Object(NonMatching, "HBM/text_8031ABC0.c"),
             Object(Matching, "HBM/text_8031B6F0.c"),
             Object(NonMatching, "HBM/text_8031C150.c"),
-            Object(NonMatching, "HBM/text_80324050.c"),
+            Object(Matching, "HBM/text_80324050.cpp", cflags=cflags_tp_hbm),
             Object(Matching, "HBM/text_80324C00.c"),
             Object(Matching, "HBM/text_80324FA0.c"),
             Object(Matching, "auto/text_80325114.c"),
-            Object(NonMatching, "auto/text_80326340.c"),
+            Object(Matching, "auto/text_80326340.c"),
+            Object(Matching, "auto/text_80327060.cpp", cflags=cflags_tp_hbm),
             Object(Matching, "auto/text_8032A2D0.c"),
             Object(Matching, "auto/text_8032B2B0.c"),
             Object(Matching, "auto/text_8032B2C0.c"),
             Object(Matching, "auto/text_8032B800.c"),
             Object(NonMatching, "auto/text_8032B814.c"),
             Object(Matching, "auto/text_8032CCB0.c"),
-            Object(NonMatching, "auto/text_8032CCC4.c"),
+            Object(NonMatching, "auto/text_8032CCC4.c", extra_cflags=["-ipa file"]),
             Object(Matching, "auto/text_8032F1B0.c"),
             Object(Matching, "auto/text_8032F1C4.c"),
             Object(NonMatching, "auto/text_80331CA0.c"),
