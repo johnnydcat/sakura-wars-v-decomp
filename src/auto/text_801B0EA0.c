@@ -110,7 +110,7 @@ s32 fn_801C1A50(void *, s32);
 s32 fn_801CC724(s32);
 void fn_801A2270(s32);
 void *fn_8000D760(s32);
-M2C_UNK fn_801B1148(s32, s32, s32, s32);
+M2C_UNK fn_801B1148(void *, s32, s32, s32);
 static inline s32 StageHasPending193BB0(void *stage) {
     s32 active=0;
     if(M2C_FIELD(stage,s32*,4)!=0 || M2C_FIELD(stage,s32*,8)!=0)active=1;
@@ -1883,7 +1883,7 @@ void fn_801C3994(void *arg0, f32 farg0, f32 farg1);
 typedef void VisibilityUpdateReturn;
 VisibilityUpdateReturn fn_801C355C();
 M2C_UNK fn_801C8F18(void *);
-M2C_UNK fn_801B1148(s32, s32, s32, s32);
+M2C_UNK fn_801B1148(void *, s32, s32, s32);
 s32 fn_801CC084(s32);
 Ret801C8D28 fn_801C8D28();
 M2C_UNK fn_8039E270();
@@ -1992,7 +1992,7 @@ void * fn_8019136C(void *arg0, s32 arg1);
 void fn_801913D8(s32 arg0, s32 arg1);
 
 #pragma cplusplus on
-extern "C" M2C_UNK fn_801B1148(s32, s32, s32, s32);
+extern "C" M2C_UNK fn_801B1148(void *, s32, s32, s32);
 #pragma cplusplus reset
 M2C_UNK fn_801BE204();
 #pragma cplusplus on
@@ -5261,12 +5261,12 @@ void fn_801B0EA0(u8 *arg0) {
 
 #pragma opt_strength_reduction off
 #pragma cplusplus off
-s32 fn_801B1148(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 fn_801B1148(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset
 #pragma cplusplus off
-s32 fn_801B1148(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 fn_801B1148(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset
-s32 fn_801B1148(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 fn_801B1148(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_801B39C0(s32, s32);
     M2C_UNK fn_8036B3BC(void *);
     M2C_UNK fn_8036AE90(void *, s32);
@@ -5303,7 +5303,6 @@ s32 fn_801B1148(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *obj;
     f32 cur;
     f32 zero;
-    struct { u32 v; } prev;
 
     sel = -1;
     id = fn_801B2D10((void *)arg0, arg1);
@@ -5312,14 +5311,12 @@ s32 fn_801B1148(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     obj = M2C_FIELD(arg0, void **, 0x1A8);
     M2C_FIELD(arg0, u32 *, 0x1B4) = id;
     M2C_FIELD(arg0, s32 *, 0x1DC) = M2C_FIELD(obj, s32 *, 0x40);
-    fn_801B39C0(arg0, old);
+    fn_801B39C0((s32)arg0, old);
     {
         void *table, *next;
         u32 index;
-        u32 list = M2C_FIELD(arg0, u32 *, 0x21C);
-        prev.v = M2C_FIELD(arg0, u32 *, 0x1BC);
-        M2C_FIELD(arg0, u32 *, 0x1C0) = prev.v;
-        if (!list) next = NULL;
+        M2C_FIELD(arg0, u32 *, 0x1C0) = M2C_FIELD(arg0, u32 *, 0x1BC);
+        if (!M2C_FIELD(arg0, u32 *, 0x21C)) next = NULL;
         else {
             index = fn_801B2D10((void *)arg0, id);
             table = M2C_FIELD(arg0, void **, 0x21C);
