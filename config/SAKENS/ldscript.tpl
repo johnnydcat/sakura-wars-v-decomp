@@ -152,6 +152,17 @@ SECTIONS
     fn_80331CB0 = "__dt__Q36nw4hbm2ut19TagProcessorBase<c>Fv";
     fn_80332200 = "__ct__Q36nw4hbm2ut19TagProcessorBase<w>Fv";
     fn_80332210 = "__dt__Q36nw4hbm2ut19TagProcessorBase<w>Fv";
+    /* homebutton::HomeButton::create (src/HBM/text_8031C150.c, real constructors in its hbm21 namespace): the
+       constructors and FrameController::init it calls, the vtables its inlined constructors store */
+    __ct__Q25hbm2119ArcResourceAccessorFv = fn_80324E30;
+    __ct__Q25hbm216LayoutFv = fn_80326560;
+    __ct__Q25hbm2118GroupAnmControllerFv = fn_80317D60;
+    __ct__Q25hbm219RemoteSpkFPv = fn_8031A540;
+    __ct__Q25hbm2110ControllerFiPQ25hbm219RemoteSpk = fn_80319920;
+    init__Q25hbm2115FrameControllerFifff = fn_80317BB0;
+    __vt__Q25hbm217Manager = lbl_80422A68;
+    __vt__Q25hbm2111PaneManager = lbl_804229C8;
+    __vt__Q25hbm2122HomeButtonEventHandler = lbl_80423B88;
     /* nw4hbm::lyt::ResourceAccessor (src/auto/text_8032B814.cpp) */
     fn_8032B820 = __dt__Q36nw4hbm3lyt16ResourceAccessorFv;
     fn_8032B860 = __ct__Q36nw4hbm3lyt16ResourceAccessorFv;

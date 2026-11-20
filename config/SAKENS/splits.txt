@@ -3345,6 +3345,8 @@ HBM/text_8031B6F0.c:
 
 HBM/text_8031C150.c:
 	.text       start:0x8031C150 end:0x80324050 align:16
+	.rodata     start:0x803D80A8 end:0x803D8408
+	.data       start:0x80422F60 end:0x80423C50
 
 HBM/text_80324050.cpp:
 	.text       start:0x80324050 end:0x80324C00
