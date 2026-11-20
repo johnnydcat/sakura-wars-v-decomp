@@ -7424,7 +7424,7 @@ s32 fn_8027C594(void *arg0,s32 arg1) {
  M2C_FIELD(obj,f32*,0x277C)=lbl_803D1E8C;
  fn_80272BC8(obj+0xA08); fn_8026C190(obj+0xA1C,lbl_80477270,0x190); fn_8026C190(obj+0xBAC,lbl_80477270,0x190);
  memset(obj+0xD3C,0,0x5C); M2C_FIELD(obj,s32*,0xD8C)=0x7FFFFFFF;
- fn_8027E92C((s32)obj,obj+0xD98);
+ fn_8027E92C(obj,obj+0xD98);
  if(fn_8026FB30((s32)obj,obj+0x13B8,arg0))return 0;
  ((s32 (*)(s32,s32*,s32**,s32))fn_802807A4)((s32)obj,(s32*)(obj+0x1FD8),arg0,arg1);
  fn_802822F0(obj+0x2680); fn_8027DD5C(obj+0x2670);
@@ -8458,7 +8458,7 @@ void fn_8027E92C();
 #pragma optimization_level 3
 #pragma opt_store_scheduling on
 #pragma optimization_level 2
-void fn_8027E92C(s32 arg0, void *arg1);
+void fn_8027E92C(void *arg0, void *arg1);
 #pragma pop
 #pragma optimization_level reset
 #pragma opt_propagation reset

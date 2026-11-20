@@ -277,7 +277,6 @@ void fn_80209388(void *arg0) {
     }
 }
 
-#pragma scheduling 750
 void fn_80209AF4(void *arg0)
 {
   s32 fn_80095D1C(s32);
@@ -440,7 +439,6 @@ void fn_80209AF4(void *arg0)
   }
 
 }
-#pragma scheduling reset
 void fn_80209FC4(void *arg0) {
     M2C_UNK fn_80095D1C(s32);
     M2C_UNK fn_80094348(s32, s32);
@@ -1078,7 +1076,6 @@ b.obj=0;b.value.i=value;b.type=0;M2C_FIELD(arg0,u16*,0x2bc)|=0x80;fn_8009AE54((s
 }
 }
 
-#pragma push
 void fn_8020BDC8(void *arg0){
 s32 fn_80095D1C(s32);
 M2C_UNK fn_80094348(s32,s32);
@@ -1156,7 +1153,6 @@ value=M2C_FIELD(r,s32*,0x80);fn_80094348(r,2);
 c.obj=0;c.value.i=value;c.type=0;M2C_FIELD(arg0,u16*,0x2bc)|=0x80;fn_8009AE54((s32)arg0+0x29c,&c);if(&c.obj!=NULL){obj=c.obj;if(obj){count=M2C_FIELD(obj,s32*,8)-1;M2C_FIELD(obj,s32*,8)=count;if(count==0)fn_8037D0E8(obj,0);}}
 }
 }}
-#pragma pop
 
 #pragma pop
 void fn_8020C5A4(void *arg0) {
@@ -1678,7 +1674,6 @@ void fn_8020D4E8(void *arg0) {
 }
 
 #pragma push
-#pragma dont_inline off
 #pragma global_optimizer off
 void fn_8020D5B0(void *arg0){
 s32 fn_80095D1C(s32);M2C_UNK fn_80094348(s32,s32);M2C_UNK fn_800943B0(s32,s32,s32*);M2C_UNK fn_8009442C(s32,s32,s32*,s32*);M2C_UNK fn_800944BC(s32,s32,s32*,s32*,s32*);M2C_UNK fn_80094540(s32,s32,s32*,s32*,s32*,s32*);
@@ -1940,7 +1935,6 @@ void fn_8020E2E4(void *arg0) {
         break;
     }
 }
-#pragma opt_propagation reset
 void fn_8020E6B0(void *arg0) {
 M2C_UNK fn_8037D0E8(void *,M2C_UNK);
 s32 fn_80095D1C(s32);
@@ -2938,7 +2932,6 @@ void fn_802104E4(void *arg0) {
     }
 }
 
-#pragma opt_lifetimes off
 void fn_802105AC(VarObj802105AC *arg0) {
     M2C_UNK fn_8000ED4C(const char *, ...);
     extern char lbl_803C962C[];
@@ -2998,9 +2991,7 @@ skip:
     REL(empty)
 #undef REL
 }
-#pragma opt_lifetimes reset
 
-#pragma dont_inline off
 void fn_80210B4C(void *arg0) {
  s32 fn_800160C8(void); s32 fn_80200808(s32,s32);
  Variant fn_800A6B68(s32,s32); void fn_800A6BDC(s32,s32,Variant*);
@@ -3034,7 +3025,6 @@ void fn_80210B4C(void *arg0) {
  fn_8009AE54((s32)arg0+0x29c,&empty);
  if(&empty.obj!=NULL){obj=empty.obj;if(obj){count=M2C_FIELD(obj,s32*,8)-1;M2C_FIELD(obj,s32*,8)=count;if(count==0)fn_8037D0E8(obj,0);}}
 }
-#pragma dont_inline reset
 
 void fn_80210E90(void *arg0) {
     M2C_UNK fn_802054BC(void *);

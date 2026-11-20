@@ -52,7 +52,6 @@ static inline u32 SwapLoadE3FC(u32 x) { return ((x>>8)&0xFF00)|(x>>24)|(((x<<8)&
 typedef union { u64 v; struct { s32 hi; s32 lo; } i; } Word;
 typedef union { f64 d; u32 words[2]; } FloatBits3848;
 #pragma push
-#pragma dont_inline off
 #pragma always_inline on
 static inline f32 UnsignedFloat3848(u32 value) {
     FloatBits3848 bits;
@@ -187,19 +186,13 @@ extern "C" void * fn_801EE31C(void *arg0, s32 arg1);
 
 #pragma push
 #pragma cplusplus off
-#pragma dont_inline on
-#pragma global_optimizer on
-#pragma opt_common_subs off
-#pragma opt_propagation off
 void fn_801EE3FC(void *arg0);
 #pragma cplusplus on
 #pragma cplusplus off
 #pragma cplusplus on
 #pragma pop
 
-#pragma use_lmw_stmw on
 extern "C" s32 fn_801EE7A8(void *arg0, void **arg1, s32 arg2, s32 arg3);
-#pragma use_lmw_stmw reset
 
 #pragma cplusplus off
 u32 fn_801EEAF0(void *arg0, void **arg1);
@@ -230,37 +223,25 @@ u8 fn_801EF138(void *arg0, s32 arg1);
 
 void fn_801EF154(void *arg0, void **arg1);
 
-#pragma use_lmw_stmw on
 void fn_801EF350(void *arg0, s32 arg1, s32 arg2);
 
 s32 fn_801EF58C(void *arg0, s32 arg1);
 
-#pragma use_lmw_stmw reset
 
-#pragma dont_inline on
 void fn_801EF864(void *arg0,u8 *arg1);
-#pragma dont_inline reset
 u64 fn_801EF9A0(s32 arg0, s32 arg1);
 
-#pragma use_lmw_stmw on
 u64 fn_801EFA84(void *arg0, void **arg1);
 
 u32 fn_801EFBF8(void *arg0, Word *arg1);
 
-#pragma use_lmw_stmw reset
 
 s32 fn_801F0184(s32 arg0, s32 arg1, s32 arg2);
 
 void * fn_801F0194(void *arg0, s32 arg1);
 
 #pragma cplusplus on
-#pragma use_lmw_stmw on
-#pragma opt_common_subs off
-#pragma opt_strength_reduction off
 extern "C" void * fn_801F0210(void *arg0, s32 arg1);
-#pragma opt_strength_reduction reset
-#pragma opt_common_subs reset
-#pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
 s32 fn_801F0300(void *arg0);
@@ -271,9 +252,7 @@ s32 fn_801F0350(void *arg0);
 
 void fn_801F03B8(void *arg0);
 
-#pragma opt_propagation off
 void fn_801F0420(void *arg0,s32 arg1);
-#pragma opt_propagation reset
 void fn_801F05E8(void *arg0, s32 arg1, s32 arg2);
 
 void * fn_801F0678(void *arg0);
@@ -311,14 +290,10 @@ s32 fn_801F0FA0(s32 arg0);
 
 s32 fn_801F0FB4(f32 *arg0);
 
-#pragma push
-#pragma dont_inline on
 void fn_801F1088(void *arg0, s32 arg1);
-#pragma pop
 
 char * fn_801F10FC(u32 arg0);
 
-#pragma use_lmw_stmw on
 #pragma cplusplus off
 void * fn_801F11C8(void *arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma cplusplus reset
@@ -373,7 +348,6 @@ if(arg2==0) { fn_800179FC(arg0,lbl_803C7628+0x17); M2C_FIELD(arg0,s32*,0x1C0)=-1
 return arg0;
 }
 
-#pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 #pragma cplusplus off
@@ -448,7 +422,6 @@ void *fn_801F1338(void *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma opt_common_subs off
 #pragma cplusplus off
 void fn_801F151C(void *arg0);
 #pragma cplusplus reset
@@ -656,13 +629,10 @@ error:
     fn_800179FC(arg0, lbl_803C7628 + 0x5B);
     M2C_FIELD(arg0, s32 *, 0x1C0) = -1;
 }
-#pragma opt_common_subs reset
 
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
-#pragma use_lmw_stmw reset
 
-#pragma use_lmw_stmw reset
 
 #pragma cplusplus off
 void fn_801F1A94(void *arg0);
@@ -786,11 +756,7 @@ void fn_801F1C40(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x1BC) = -1;
 }
 
-#pragma global_optimizer on
-#pragma opt_common_subs off
-#pragma opt_common_subs on
 #pragma opt_strength_reduction off
-#pragma opt_loop_invariants off
 #pragma cplusplus off
 s32 fn_801F1CEC(void *arg0, s32 arg1);
 #pragma cplusplus reset
@@ -883,11 +849,7 @@ s32 fn_801F1CEC(void *arg0, s32 arg1) {
     }
     return 1;
 }
-#pragma opt_loop_invariants reset
 #pragma opt_strength_reduction reset
-#pragma opt_common_subs off
-#pragma global_optimizer reset
-#pragma opt_common_subs reset
 
 #pragma push
 #pragma dont_inline on
@@ -1576,26 +1538,11 @@ void fn_801F37E4(void *arg0) {
 }
 
 #pragma push
-#pragma opt_common_subs off
 #pragma push
-#pragma opt_common_subs off
 #pragma push
 #pragma global_optimizer off
 #pragma push
-#pragma opt_lifetimes off
 
-#pragma opt_lifetimes off
-#pragma opt_common_subs off
-#pragma opt_propagation off
-#pragma opt_lifetimes off
-#pragma opt_common_subs off
-#pragma opt_propagation off
-#pragma opt_lifetimes off
-#pragma opt_common_subs off
-#pragma opt_propagation off
-#pragma opt_lifetimes off
-#pragma opt_common_subs off
-#pragma opt_propagation off
 #pragma cplusplus off
 void fn_801F3848(void *arg0);
 #pragma cplusplus reset
@@ -1747,7 +1694,6 @@ done:
 }
 #pragma pop
 
-#pragma global_optimizer off
 #pragma cplusplus off
 M2C_UNK fn_801F3D18(void *arg0);
 #pragma cplusplus reset
@@ -1788,49 +1734,29 @@ fn_8039EA04(m,m,M2C_FIELD(p,s32*,0x234));
 i++;p+=0x6C;m+=0x6C;pos+=0x6C;
 }while(i<3);
 }
-#pragma global_optimizer reset
-#pragma global_optimizer off
 void * fn_801F3EF4(void *arg0, s32 arg1, s32 arg2, void *arg3, s32 arg4);
-#pragma dont_inline on
-#pragma global_optimizer reset
-#pragma global_optimizer reset
 
 #pragma cplusplus on
-#pragma use_lmw_stmw on
 extern "C" void fn_800121FC(void*);
 extern "C" void fn_802A6B00(void*);
 #pragma push
-#pragma global_optimizer off
 #pragma cplusplus on
-#pragma use_lmw_stmw on
 extern "C" void * fn_801F40D8(void *arg0,s32 arg1);
 
 #pragma push
 #pragma cplusplus off
-#pragma use_lmw_stmw off
-#pragma dont_inline on
-#pragma global_optimizer off
 void fn_801F42B4(void *arg0);
-#pragma global_optimizer reset
-#pragma dont_inline reset
-#pragma use_lmw_stmw reset
 #pragma cplusplus reset
 #pragma pop
 
 #pragma cplusplus off
-#pragma push
-#pragma opt_propagation off
 void fn_801F4A54(void *arg0);
-#pragma pop
 #pragma cplusplus on
 
-#pragma use_lmw_stmw reset
 #pragma pop
 #pragma cplusplus off
 
-#pragma dont_inline on
 void fn_801F4F70(void *arg0, s32 arg1, s32 arg2);
-#pragma dont_inline off
 s32 fn_801F4FE8(void *arg0, s32 arg1);
 
 void fn_801F4FFC(void *arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -1847,9 +1773,7 @@ void fn_801F50F8(void *arg0, f32 farg0, f32 farg1, f32 farg2);
 
 void fn_801F5130(void *arg0, void *arg1);
 
-#pragma dont_inline on
 M2C_UNK fn_801F5194(void *arg0, s32 arg1);
-#pragma dont_inline reset
 void fn_801F52EC(s32 arg0, s32 arg1);
 
 s32 fn_801F52FC(s32 arg0);
@@ -1864,9 +1788,7 @@ void fn_801F531C(void *arg0);
 
 void fn_801F5328(void *arg0, s32 arg1);
 
-#pragma scheduling 601
 M2C_UNK fn_801F53B0(s32 arg0, M2C_UNK arg1);
-#pragma scheduling reset
 
 s32 fn_801F53F0(void *arg0);
 
@@ -1874,67 +1796,42 @@ void fn_801F53F8(void *arg0, s32 arg1);
 
 f32 fn_801F5400(void *arg0);
 
-#pragma dont_inline on
 void fn_801F5408(void *arg0, s32 arg1);
-#pragma dont_inline on
 void fn_801F54A4(s32 arg0, s32 arg1, s32 arg2);
-#pragma dont_inline reset
 
 void fn_801F552C(s32 arg0);
 
 void fn_801F5564(void *arg0);
 
-#pragma global_optimizer off
-#pragma dont_inline on
 void fn_801F56C8(void *arg0);
 
-#pragma global_optimizer reset
-#pragma opt_propagation off
 void fn_801F5948(void *arg0, f32 *arg1);
-#pragma opt_propagation reset
 void fn_801F5FDC(void *arg0);
-#pragma global_optimizer reset
 
 void fn_801F60A8(void *arg0, f32 *arg1, f32 *arg2);
 
-#pragma global_optimizer off
 s32 fn_801F616C(void *arg0, f32 *arg1);
-#pragma global_optimizer reset
 void fn_801F6468(void *self);
-#pragma dont_inline reset
 
 void fn_801F65D0(void *arg0);
 
 s32 fn_801F6620(void *arg0, void *arg1, s32 arg2);
 
-#pragma global_optimizer off
 void fn_801F6B6C(void *arg0,f32 *arg1);
-#pragma global_optimizer reset
 void fn_801F6DBC(void *arg0,f32 *arg1);
 
 void fn_801F6F5C(void *arg0, s32 arg1);
 
-#pragma global_optimizer off
-#pragma fp_contract off
-#pragma scheduling 750
-#pragma opt_propagation off
 #pragma inline all
 void fn_801F7020(void *arg0, void *arg1);
 #pragma inline reset
-#pragma opt_propagation reset
-#pragma scheduling reset
-#pragma fp_contract reset
-#pragma global_optimizer reset
 void fn_801F7280(void *arg0);
 
 void * fn_801F72B8(void *arg0, s32 arg1);
 
 void * fn_801F7380(void *arg0, s32 arg1);
 
-#pragma push
-#pragma global_optimizer off
 void fn_801F73D8(void *arg0,s32 arg1);
-#pragma pop
 void fn_801F756C(void);
 
 void fn_801F7570(s32 arg0, s32 arg1, s32 arg2);
@@ -1947,14 +1844,11 @@ extern f32 lbl_80574594;
 extern f32 lbl_80574598;
 void fn_801F7FE8(void *);
 void fn_801F7A9C(void *);
-#pragma opt_propagation on
 void fn_801F7588(Arg801F7588 arg0, s32 arg1, s32 arg2);
 
 s32 fn_801F7A94(void *arg0);
 
-#pragma dont_inline on
 void fn_801F7A9C(void *arg0);
-#pragma dont_inline reset
 s32 fn_801F7ABC(void *arg0);
 
 s32 fn_801F7AC4(void *arg0);
@@ -1963,99 +1857,9 @@ void fn_801F7ACC(void *arg0, s32 arg1);
 
 void fn_801F7AD4(void *arg0, s32 arg1);
 
-#pragma push
-#pragma scheduling 750
 void fn_801F7ADC(void *arg0,s32 arg1);
-#pragma pop
 
-#pragma global_optimizer off
-#pragma dont_inline off
-#pragma scheduling 750
-#pragma opt_propagation off
-#pragma global_optimizer off
-#pragma dont_inline off
-#pragma scheduling 750
-#pragma opt_propagation off
-#pragma global_optimizer off
-#pragma dont_inline off
-#pragma scheduling 750
-#pragma opt_propagation off
-#pragma global_optimizer off
-#pragma dont_inline off
-#pragma scheduling 750
-#pragma opt_propagation off
-#pragma global_optimizer off
-#pragma dont_inline off
-#pragma scheduling 750
-#pragma opt_propagation off
-#pragma global_optimizer off
-#pragma dont_inline off
-#pragma scheduling 750
-#pragma opt_propagation off
-#pragma global_optimizer off
-#pragma dont_inline off
-#pragma opt_propagation off
-#pragma global_optimizer off
-#pragma dont_inline off
-#pragma scheduling 750
-#pragma opt_propagation off
-#pragma global_optimizer off
-#pragma dont_inline off
-#pragma scheduling 750
-#pragma opt_propagation off
-#pragma global_optimizer off
-#pragma dont_inline off
-#pragma scheduling 750
-#pragma opt_propagation off
-#pragma global_optimizer off
-#pragma dont_inline off
-#pragma scheduling 750
-#pragma opt_propagation off
 void fn_801F7FE8(void *arg0);
-#pragma peephole reset
-#pragma scheduling reset
-#pragma dont_inline reset
-#pragma global_optimizer reset
-#pragma peephole reset
-#pragma scheduling reset
-#pragma dont_inline reset
-#pragma global_optimizer reset
-#pragma peephole reset
-#pragma scheduling reset
-#pragma dont_inline reset
-#pragma global_optimizer reset
-#pragma peephole reset
-#pragma scheduling reset
-#pragma dont_inline reset
-#pragma global_optimizer reset
-#pragma peephole reset
-#pragma scheduling reset
-#pragma dont_inline reset
-#pragma global_optimizer reset
-#pragma peephole reset
-#pragma scheduling reset
-#pragma dont_inline reset
-#pragma global_optimizer reset
-#pragma peephole reset
-#pragma scheduling reset
-#pragma dont_inline reset
-#pragma global_optimizer reset
-#pragma peephole reset
-#pragma scheduling reset
-#pragma dont_inline reset
-#pragma global_optimizer reset
-#pragma peephole reset
-#pragma scheduling reset
-#pragma dont_inline reset
-#pragma global_optimizer reset
-#pragma peephole reset
-#pragma scheduling reset
-#pragma dont_inline reset
-#pragma global_optimizer reset
-#pragma peephole reset
-#pragma scheduling reset
-#pragma dont_inline reset
-#pragma global_optimizer reset
 
 void fn_801F8238(void *arg0);
 
@@ -2092,11 +1896,7 @@ void fn_801F9008(void *arg0);
 void fn_801F932C(void *arg0);
 
 #pragma push
-#pragma dont_inline off
-#pragma auto_inline off
 #pragma push
-#pragma dont_inline off
-#pragma auto_inline off
 void fn_801F93E8(void *arg0);
 
 void fn_801F99C4(void *arg0);
@@ -2111,9 +1911,7 @@ void fn_801F9E18(void *arg0);
 
 void fn_801F9ED4(void *arg0);
 
-#pragma global_optimizer off
 void fn_801F9F5C(void *arg0);
-#pragma global_optimizer reset
 void fn_801FA0A0(void *arg0);
 
 void fn_801FA234(void *arg0);
@@ -2141,6 +1939,4 @@ void fn_801FAAC0(void *arg0);
 void * fn_801FAACC(Obj *arg0, s32 arg1);
 
 void * fn_801FAB98(void *arg0, s32 arg1);
-#pragma dont_inline off
 
-#pragma dont_inline reset
