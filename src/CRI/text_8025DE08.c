@@ -5631,7 +5631,7 @@ void fn_8025EE60(s32 *arg0, void *arg1, void *arg2);
 #pragma cplusplus reset
 void fn_8025EE60(s32 *arg0, void *arg1, void *arg2) {
     s32 off;
-    s16 n; s32 cn;
+    s32 n; s32 cn;
     u8 *d;
     u8 *s;
     u64 a, b;
@@ -5645,7 +5645,7 @@ void fn_8025EE60(s32 *arg0, void *arg1, void *arg2) {
     a = *(u64 *)s; b = *(u64 *)(s + n * 8); \
     *(u64 *)d = a; \
     *(u64 *)(d + n * 8) = b;
-#define Y_NEXT() d += n * 16; s += n * 16;
+#define Y_NEXT() d += n * 16; s += n << 4;
 #define C_ROW_Z() __dcbz(d, 0); a = ((u64 *)s)[0]; b = ((u64 *)s)[1]; s += cn * 8; ((u64 *)d)[0] = a; ((u64 *)d)[1] = b;
 #define C_ROW() a = ((u64 *)s)[0]; b = ((u64 *)s)[1]; s += cn * 8; ((u64 *)d)[0] = a; ((u64 *)d)[1] = b;
 #define C_NEXT() d += cn * 8;
