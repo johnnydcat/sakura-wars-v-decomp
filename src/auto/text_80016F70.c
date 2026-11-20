@@ -135,7 +135,7 @@ static inline void SetQuad8002B424(QuadVertex8001D424 *v, f32 x0, f32 y0, f32 x1
     v[3].x=x1;v[3].y=y1;v[3].z=0.0f;v[3].u=1.0f;v[3].v=1.0f;v[3].color=color;
 }
 extern const f32 lbl_80571030, lbl_80571034, lbl_80571044;
-const f64 lbl_80571038 = 4503601774854144.0;
+extern const f64 lbl_80571038;
 extern const f32 lbl_805710D8, lbl_805710DC, lbl_805710E0, lbl_805710F0;
 extern const f64 lbl_805710E8;
 extern s32 lbl_8056FDA0;

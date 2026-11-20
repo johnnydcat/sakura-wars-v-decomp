@@ -42,6 +42,7 @@ void *fn_80156ED8(void *arg0, s32 arg1, s32 arg2)
   M2C_FIELD(arg0, void **, 0x10) = lbl_80402B20;
   M2C_FIELD(arg0, u32 *, 0) = 0x474d4153;
   M2C_FIELD(arg0, void **, 0x34) = vtab;
+  i = 0;
   M2C_FIELD(arg0, s32 *, 0x50) = 2;
   *((s32 *) (0x4c + ((s8 *) arg0))) = 0;
   table = lbl_80402718;

@@ -6620,6 +6620,12 @@ struct TileActor {
     virtual void v40(); virtual void v41(); virtual void v42(); virtual s32 v43(void *obj);
     virtual void v44(); virtual void v45(); virtual void v46(); virtual s32 v47(s32 a, s32 b);
 };
+extern "C" {
+M2C_UNK fn_803A11D0(f32 *, f32 *, s32);
+M2C_UNK fn_803A1240(void *, void *, void *);
+void fn_803A12B0(void *, void *, f32);
+f32 fn_803A1194(void *);
+}
 inline TileVec TileVecAdd(const TileVec &a, const TileVec &b) {
     M2C_UNK fn_803A11D0(f32 *, f32 *, s32);
     TileVec r;
