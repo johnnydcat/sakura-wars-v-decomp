@@ -5033,67 +5033,122 @@ void fn_801AAC28(void *arg0);
 #pragma cplusplus off
 void fn_801AAC28(void *arg0);
 #pragma cplusplus reset
-void fn_801AAC28(void *arg0) {
-s32 fn_8019F284(void*,s32);
-s32 fn_801C113C(void*);
-void fn_801A9A14(void*,s32,s32);
+void fn_801AAC28(void *arg0)
+{
+  s32 fn_8019F284(void *, s32);
+  s32 fn_801C113C(void *);
+  s8 *new_var6;
+  void fn_801A9A14(void *, s32, s32);
+  void *world = ((u8 *) lbl_8056FFBC) + 0x64;
+  void *entry;
+  void *p;
+  void **ref;
+  void *actor;
+  void *iw;
+  void *jw;
+  u32 i;
+  u32 j;
+  s32 found;
+  s32 check;
+  u32 mask = 0xf10f7fff;
+  actor = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
+  if (actor)
+  {
+    switch (M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x68), s32 *, 0x3b4))
+    {
+      case 0:
 
-void *world=(u8*)lbl_8056FFBC+0x64;
-void *entry; void *p; void **ref; void *actor;
-void *iw; void *jw;
-u32 i,j; s32 found,check; u32 mask=0xf10f7fff;
-actor=M2C_FIELD(lbl_8056FFBC,void**,0x68);
-if(actor) {
-switch(M2C_FIELD(actor,s32*,0x3b4)) {
-case 0: case 3:
-fn_801AA14C(arg0);
-fn_801A9764(arg0,actor);
-check=fn_801C113C(actor)==0;
-if(!check) {
-iw=arg0;
-for(i=0;i<99;i++) {
-p=M2C_FIELD((u8*)iw,void**,0x378);
-if(p) {
-entry=(void*)fn_8019F284((u8*)lbl_8056FFBC+0x64,M2C_FIELD(p,s32*,0xd8));
-if(entry) {
-found=0;
-if(M2C_FIELD(arg0,s32*,0x4c)) {
-ref=M2C_FIELD(lbl_8056FFBC,void***,0xd40);
-if(ref ? *ref : 0) {
-p=ref ? *ref : 0;
-if(M2C_FIELD(p,u32*,0x90)==M2C_FIELD(entry,u32*,0x90)) found=1;
-}
-}
-if(!found) {
-jw=arg0;
-for(j=0;j<99;j++) {
-p=M2C_FIELD((u8*)jw,void**,0x50);
-if(p) { void *q=(void*)fn_8019F284((u8*)lbl_8056FFBC+0x64,M2C_FIELD(p,s32*,0xd8)); if(M2C_FIELD(q,u32*,0x90)==M2C_FIELD(entry,u32*,0x90)) { found=1; break; } }
-jw=(u8*)jw+4;
-}
-}
-if(found) M2C_FIELD(M2C_FIELD((u8*)iw,void**,0x378),u32*,0x18)|=0x0ef08000;
-else M2C_FIELD(M2C_FIELD((u8*)iw,void**,0x378),u32*,0x18)&=mask;
-}
-}
-iw=(u8*)iw+4;
-}
-}
-break;
-case 1: fn_801AA2C8(arg0); break;
-case 2: {
-void *child=M2C_FIELD(arg0,void**,0x69c);
-if(child) {
-ref=M2C_FIELD(world,void***,0xcdc);
-entry=ref ? *ref : 0;
-if((void*)fn_8019F284(world,M2C_FIELD(child,s32*,0xd8))==entry) goto done;
-}
-ref=M2C_FIELD(lbl_8056FFBC,void***,0xd40);
-fn_801A9A14(arg0,(s32)(ref ? *ref : 0),8);
-done: fn_801AA14C(arg0); break;
-}
-}
-}
+      case 3:
+        fn_801AA14C(arg0);
+        fn_801A9764(arg0, actor);
+        check = fn_801C113C(actor) == 0;
+        if (!check)
+      {
+        iw = arg0;
+        for (i = 0; i < 99; i++)
+        {
+          p = M2C_FIELD(iw, void **, 0x378);
+          if (p)
+          {
+            entry = (void *) fn_8019F284(((u8 *) lbl_8056FFBC) + 0x64, M2C_FIELD(p, s32 *, 0xd8));
+            if (entry)
+            {
+              found = 0;
+              if (M2C_FIELD(arg0, s32 *, 0x4c))
+              {
+                ref = M2C_FIELD(lbl_8056FFBC, void ***, 0xd40);
+                if ((ref) ? (*ref) : (0))
+                {
+                  p = (ref) ? (*ref) : (0);
+                  if ((M2C_FIELD(p, u32 *, 0x90)) == (M2C_FIELD(entry, u32 *, 0x90)))
+                  {
+                    found = 1;
+                  }
+                }
+              }
+              if (!found)
+              {
+                new_var6 = entry;
+                jw = arg0;
+                for (j = 0; j < 99; j++)
+                {
+                  p = M2C_FIELD(((u8 *) jw), void **, 0x50);
+                  if (p)
+                  {
+                    void *q = (void *) fn_8019F284(((u8 *) lbl_8056FFBC) + 0x64, M2C_FIELD(p, s32 *, 0xd8));
+                    if ((M2C_FIELD(q, u32 *, 0x90)) == (*((u32 *) (new_var6 + 0x90))))
+                    {
+                      found = 1;
+                      break;
+                    }
+                  }
+                  jw = ((u8 *) jw) + 4;
+                }
+
+              }
+              if (found)
+              {
+                M2C_FIELD(M2C_FIELD(iw, void **, 0x378), u32 *, 0x18) |= 0x0ef08000;
+              }
+              else
+              {
+                M2C_FIELD(M2C_FIELD(iw, void **, 0x378), u32 *, 0x18) &= mask;
+              }
+            }
+          }
+          iw = ((u8 *) iw) + 4;
+        }
+
+      }
+        break;
+
+      case 1:
+        fn_801AA2C8(arg0);
+        break;
+
+      case 2:
+      {
+        void *child = M2C_FIELD(arg0, void **, 0x69c);
+        if (child)
+        {
+          ref = M2C_FIELD(world, void ***, 0xcdc);
+          entry = (ref) ? (*ref) : (0);
+          if (((void *) fn_8019F284(world, M2C_FIELD(child, s32 *, 0xd8))) == entry)
+          {
+            goto done;
+          }
+        }
+        ref = M2C_FIELD(lbl_8056FFBC, void ***, 0xd40);
+        fn_801A9A14(arg0, (s32) ((ref) ? (*ref) : (0)), 8);
+        done:
+        fn_801AA14C(arg0);
+
+        break;
+      }
+
+    }
+
+  }
 }
 #pragma opt_loop_invariants reset
 

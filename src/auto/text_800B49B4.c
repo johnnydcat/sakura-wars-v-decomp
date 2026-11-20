@@ -2539,133 +2539,263 @@ void *fn_800B5224(void *arg0, u32 arg1) {
 #pragma cplusplus off
 void fn_800B527C(void *arg0, s32 arg1, u32 arg2, u32 arg3, f32 farg0);
 #pragma cplusplus reset
-void fn_800B527C(void *arg0, s32 arg1, u32 arg2, u32 arg3, f32 farg0) {
-extern char lbl_803B9430[]; extern const f32 lbl_80571DE4,lbl_80571DE8;
-    TransformB527C *obj=(TransformB527C*)arg1;
-    u32 temp_r0;
-    TransformB527C *temp_r3_2;
-    TransformB527C *temp_r3_3;
-    TransformB527C *temp_r3_4;
-    TransformB527C *temp_r3_5;
+void fn_800B527C(void *arg0, s32 arg1, u32 arg2, u32 arg3, f32 farg0)
+{
+  extern char lbl_803B9430[];
+  extern const f32 lbl_80571DE4;
+  extern const f32 lbl_80571DE8;
+  s32 new_var;
+  u32 new_var3;
+  TransformB527C *obj = (TransformB527C *) arg1;
+  u32 temp_r0;
+  TransformB527C *temp_r3_2;
+  TransformB527C *temp_r3_3;
+  TransformB527C *temp_r3_4;
+  TransformB527C *temp_r3_5;
+  new_var3 = arg3;
+  temp_r0 = arg2 - 4;
+  switch (arg2)
+  {
+    case 0:
+      switch (new_var3)
+    {
+      case 0:
+      {
+        u32 flags = obj->flags;
+        obj->position[0] = farg0;
+        obj->flags = flags | 0x80000000;
+      }
+        return;
 
-    temp_r0 = arg2 - 4;
-        switch (arg2) {
+      case 1:
+      {
+        u32 flags = obj->flags;
+        obj->position[1] = farg0;
+        obj->flags = flags | 0x80000000;
+      }
+        return;
+
+      case 2:
+      {
+        u32 flags = obj->flags;
+        obj->position[2] = farg0;
+        obj->flags = flags | 0x80000000;
+      }
+        return;
+
+    }
+
+      break;
+
+    case 1:
+    {
+      arg2 = (s32) ((lbl_80571DE4 * farg0) / lbl_80571DE8);
+      switch (arg3)
+      {
         case 0:
-            switch (arg3) {
-            case 0:
-                { u32 flags=obj->flags; obj->position[0] = farg0; obj->flags=flags|0x80000000; }
-                return;
-            case 1:
-                { u32 flags=obj->flags; obj->position[1] = farg0; obj->flags=flags|0x80000000; }
-                return;
-            case 2:
-                { u32 flags=obj->flags; obj->position[2] = farg0; obj->flags=flags|0x80000000; }
-                return;
-            }
-            break;
-        case 1: {
-            arg2 = (s32) ((lbl_80571DE4 * farg0) / lbl_80571DE8);
-            switch (arg3) {
-            case 0:
-                { u32 flags=obj->flags; obj->rotation[0] = arg2; obj->flags=flags|0x80000000; }
-                return;
-            case 1:
-                { u32 flags=obj->flags; obj->rotation[1] = arg2; obj->flags=flags|0x80000000; }
-                return;
-            case 2:
-                { u32 flags=obj->flags; obj->rotation[2] = arg2; obj->flags=flags|0x80000000; }
-                return;
-            }
-            break;
-        } case 2:
-            switch (arg3) {
-            case 0:
-                { u32 flags=obj->flags; obj->scale[0] = farg0; obj->flags=flags|0x80000000; }
-                return;
-            case 1:
-                { u32 flags=obj->flags; obj->scale[1] = farg0; obj->flags=flags|0x80000000; }
-                return;
-            case 2:
-                { u32 flags=obj->flags; obj->scale[2] = farg0; obj->flags=flags|0x80000000; }
-                return;
-            case 3:
-                { u32 flags=obj->flags; obj->scale[0] = farg0; obj->flags=flags|0x80000000; }
-                obj->scale[1] = farg0;
-                return;
-            }
-            break;
-        case 3:
-            switch (arg3) {
-            case 0:
-                { u32 flags=obj->flags; obj->offset[0] = farg0; obj->flags=flags|0x80000000; }
-                return;
-            case 1:
-                { u32 flags=obj->flags; obj->offset[1] = farg0; obj->flags=flags|0x80000000; }
-                return;
-            case 2:
-                { u32 flags=obj->flags; obj->offset[2] = farg0; obj->flags=flags|0x80000000; }
-                return;
-            }
-            break;
-        case 4: case 5: case 6: case 7: {
-        s32 temp_r5 = (s32) farg0;
-        switch (arg3) {
-        case 0:
-            temp_r3_2 = (TransformB527C*)((u8*)obj + (temp_r0 * 4));
-            temp_r3_2->colors[0] &= 0xFFFFFF; temp_r3_2->colors[0] |= temp_r5 << 24;
-            return;
-        case 1:
-            temp_r3_3 = (TransformB527C*)((u8*)obj + (temp_r0 * 4));
-            temp_r3_3->colors[0] &= 0xFFFFFF00; temp_r3_3->colors[0] |= temp_r5 & 0xFF;
-            return;
-        case 2:
-            temp_r3_4 = (TransformB527C*)((u8*)obj + (temp_r0 * 4));
-            temp_r3_4->colors[0] = (s32) ((temp_r3_4->colors[0] & 0xFFFF00FF & ~0xFF00) | ((temp_r5 << 8) & 0xFF00));
-            return;
-        case 3:
-            temp_r3_5 = (TransformB527C*)((u8*)obj + (temp_r0 * 4));
-            temp_r3_5->colors[0] = (s32) ((temp_r3_5->colors[0] & 0xFF00FFFF & ~0xFF0000) | ((temp_r5 << 0x10) & 0xFF0000));
-            return;
+        {
+          u32 flags = obj->flags;
+          obj->rotation[0] = arg2;
+          obj->flags = flags | 0x80000000;
         }
- break;
-        } case 8: {
-            s32 v = (s32) farg0;
-            u32 c0,c1,c2,c3;
-            switch (arg3) {
-            case 0:
-                                                c2 = (v << 24); c2 |= (obj->colors[2] & 0xFFFFFF);
-c0 = (obj->colors[0] & 0xFFFFFF) | (v << 24);
-                c1 = (v << 24); c1 |= (obj->colors[1] & 0xFFFFFF);
-                c3 = (v << 24); c3 |= (obj->colors[3] & 0xFFFFFF);
-                obj->colors[0]=c0; obj->colors[1]=c1; obj->colors[2]=c2; obj->colors[3]=c3;
-                return;
-            case 1:
-                                                c2 = (v & 0xFF); c2 |= (obj->colors[2] & 0xFFFFFF00);
-c0 = (obj->colors[0] & 0xFFFFFF00) | (v & 0xFF);
-                c1 = (v & 0xFF); c1 |= (obj->colors[1] & 0xFFFFFF00);
-                c3 = (v & 0xFF); c3 |= (obj->colors[3] & 0xFFFFFF00);
-                obj->colors[0]=c0; obj->colors[1]=c1; obj->colors[2]=c2; obj->colors[3]=c3;
-                return;
-            case 2:
-                c1 = obj->colors[1]; c2 = obj->colors[2]; c3 = obj->colors[3];
-                c1 = (c1 & 0xFFFF00FF) | ((v << 8) & 0xFF00);
-                c0 = obj->colors[0];
-                c2 = (c2 & 0xFFFF00FF) | ((v << 8) & 0xFF00);
-                c3 = (c3 & 0xFFFF00FF) | ((v << 8) & 0xFF00);
-                c0 = (c0 & 0xFFFF00FF) | ((v << 8) & 0xFF00);
-                obj->colors[0]=c0; obj->colors[1]=c1; obj->colors[2]=c2; obj->colors[3]=c3;
-                return;
-            case 3:
-                c1 = (obj->colors[1] & 0xFF00FFFF) | ((v << 16) & 0xFF0000);
-                c2 = (obj->colors[2] & 0xFF00FFFF) | ((v << 16) & 0xFF0000);
-                c3 = (obj->colors[3] & 0xFF00FFFF) | ((v << 16) & 0xFF0000);
-                c0 = (obj->colors[0] & 0xFF00FFFF) | ((v << 16) & 0xFF0000);
-                obj->colors[0]=c0; obj->colors[1]=c1; obj->colors[2]=c2; obj->colors[3]=c3;
-                return;
-            }
-            break;
- } }
- fn_8000ED4C(lbl_803B9430 + 0x52);
+          return;
+
+        case 1:
+        {
+          u32 flags = obj->flags;
+          obj->rotation[1] = arg2;
+          obj->flags = flags | 0x80000000;
+        }
+          return;
+
+        case 2:
+        {
+          u32 flags = obj->flags;
+          obj->rotation[2] = arg2;
+          obj->flags = flags | 0x80000000;
+        }
+          return;
+
+      }
+
+      break;
+    }
+
+    case 2:
+      switch (arg3)
+    {
+      case 0:
+      {
+        u32 flags = obj->flags;
+        obj->scale[0] = farg0;
+        obj->flags = flags | 0x80000000;
+      }
+        return;
+
+      case 1:
+      {
+        u32 flags = obj->flags;
+        obj->scale[1] = farg0;
+        obj->flags = flags | 0x80000000;
+      }
+        return;
+
+      case 2:
+      {
+        u32 flags = obj->flags;
+        obj->scale[2] = farg0;
+        obj->flags = flags | 0x80000000;
+      }
+        return;
+
+      case 3:
+      {
+        u32 flags = obj->flags;
+        obj->scale[0] = farg0;
+        obj->flags = flags | 0x80000000;
+      }
+        obj->scale[1] = farg0;
+        return;
+
+    }
+
+      break;
+
+    case 3:
+      switch (arg3)
+    {
+      case 0:
+      {
+        u32 flags = obj->flags;
+        obj->offset[0] = farg0;
+        obj->flags = flags | 0x80000000;
+      }
+        return;
+
+      case 1:
+      {
+        u32 flags = obj->flags;
+        obj->offset[1] = farg0;
+        obj->flags = flags | 0x80000000;
+      }
+        return;
+
+      case 2:
+      {
+        u32 flags = obj->flags;
+        obj->offset[2] = farg0;
+        obj->flags = flags | 0x80000000;
+      }
+        return;
+
+    }
+
+      break;
+
+    case 4:
+
+    case 5:
+
+    case 6:
+
+    case 7:
+    {
+      s32 temp_r5 = (s32) farg0;
+      switch (arg3)
+      {
+        case 0:
+          temp_r3_2 = (TransformB527C *) (((u8 *) obj) + (temp_r0 * 4));
+          temp_r3_2->colors[0] &= 0xFFFFFF;
+          temp_r3_2->colors[0] |= temp_r5 << 24;
+          return;
+
+        case 1:
+          temp_r3_3 = (TransformB527C *) (((u8 *) obj) + (temp_r0 * 4));
+          temp_r3_3->colors[0] &= 0xFFFFFF00;
+          temp_r3_3->colors[0] |= temp_r5 & 0xFF;
+          return;
+
+        case 2:
+          temp_r3_4 = (TransformB527C *) (((u8 *) obj) + (temp_r0 * 4));
+          temp_r3_4->colors[0] = (s32) ((temp_r3_4->colors[0] & 0xFFFF00FF & ~0xFF00) | ((temp_r5 << 8) & 0xFF00));
+          return;
+
+        case 3:
+          temp_r3_5 = (TransformB527C *) (((u8 *) obj) + (temp_r0 * 4));
+          temp_r3_5->colors[0] = (s32) ((temp_r3_5->colors[0] & 0xFF00FFFF & ~0xFF0000) | ((temp_r5 << 0x10) & 0xFF0000));
+          return;
+
+      }
+
+      break;
+    }
+
+    case 8:
+    {
+      s32 v = (s32) farg0;
+      u32 c0;
+      u32 c1;
+      u32 c2;
+      u32 c3;
+      switch (arg3)
+      {
+        case 0:
+          c1 = (c2 = v << 24);
+          temp_r0 = obj->colors[0];
+          c2 |= obj->colors[2] & 0xFFFFFF;
+          c0 = (temp_r0 & 0xFFFFFF) | (v << 24);
+          c1 |= obj->colors[1] & 0xFFFFFF;
+          new_var3 = obj->colors[3];
+          c3 = v << 24;
+          obj->colors[3] = (c3 |= new_var3 & 0xFFFFFF);
+          obj->colors[0] = c0;
+          obj->colors[1] = c1;
+          obj->colors[2] = c2;
+          return;
+
+        case 1:
+          c2 = (v & 0xFF); c2 |= (obj->colors[2] & 0xFFFFFF00);
+          c0 = (obj->colors[0] & 0xFFFFFF00) | (v & 0xFF);
+          c1 = (v & 0xFF); c1 |= (obj->colors[1] & 0xFFFFFF00);
+          c3 = (v & 0xFF); c3 |= (obj->colors[3] & 0xFFFFFF00);
+          obj->colors[0]=c0; obj->colors[1]=c1; obj->colors[2]=c2; obj->colors[3]=c3;
+          return;
+
+        case 2:
+          c1 = obj->colors[1];
+          c2 = obj->colors[2];
+          c3 = obj->colors[3];
+          c1 = (c1 & 0xFFFF00FF) | ((v << 8) & 0xFF00);
+          c0 = obj->colors[0];
+          new_var = v << 8;
+          c2 = (c2 & 0xFFFF00FF) | (new_var & 0xFF00);
+          c3 = (c3 & 0xFFFF00FF) | (new_var & 0xFF00);
+          c0 = (c0 & 0xFFFF00FF) | ((v << 8) & 0xFF00);
+          obj->colors[0] = c0;
+          obj->colors[1] = c1;
+          obj->colors[2] = c2;
+          obj->colors[3] = c3;
+          return;
+
+        case 3:
+          c1 = (obj->colors[1] & 0xFF00FFFF) | ((v << 16) & 0xFF0000);
+          c2 = (obj->colors[2] & 0xFF00FFFF) | ((v << 16) & 0xFF0000);
+          c3 = (obj->colors[3] & 0xFF00FFFF) | ((v << 16) & 0xFF0000);
+          c0 = (obj->colors[0] & 0xFF00FFFF) | ((v << 16) & 0xFF0000);
+          obj->colors[0] = c0;
+          obj->colors[1] = c1;
+          obj->colors[2] = c2;
+          obj->colors[3] = c3;
+          return;
+
+      }
+
+      break;
+    }
+
+  }
+
+  fn_8000ED4C(lbl_803B9430 + 0x52);
 }
 #pragma pop
 #pragma push
