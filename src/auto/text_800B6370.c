@@ -2697,9 +2697,9 @@ void fn_800B6AC0(void *arg0);
 #pragma cplusplus reset
 void fn_800B6AC0(void *arg0) {
     s32 fn_8000FD20();
-    void fn_800B6B20(void *);
+    void fn_800B6B20(s32);
 
-    fn_800B6B20(arg0);
+    fn_800B6B20((s32)arg0);
     M2C_FIELD(arg0, s32 *, 0xE4) = fn_8000FD20();
     M2C_FIELD(arg0, void **, 0xF0) = (void *)0x8000C000;
     M2C_FIELD(arg0, s32 *, 0xE8) = 0x7F;
@@ -2719,23 +2719,25 @@ void fn_800B6B1C(void) {
 }
 
 #pragma cplusplus off
-void fn_800B6B20(void *arg0);
+void fn_800B6B20(s32 arg0);
 #pragma cplusplus reset
 #pragma cplusplus off
-void fn_800B6B20(void *arg0);
+void fn_800B6B20(s32 arg0);
 #pragma cplusplus reset
-void fn_800B6B20(void *arg0) {
+void fn_800B6B20(s32 arg0) {
     extern const f32 lbl_80571DF8;
-    extern const f32 lbl_80571DFC;
+    extern f32 lbl_80571DFC;
     M2C_UNK fn_8039E28C();
+    f32 o, z;
 
     fn_8039E28C((u8 *) arg0 + 0x14);
     fn_8039E28C((u8 *) arg0 + 0x44);
-    M2C_FIELD(arg0, f32 *, 0x9C) = M2C_FIELD(arg0, f32 *, 0xA0) = M2C_FIELD(arg0, f32 *, 0xA4) = lbl_80571DF8;
-    M2C_FIELD(arg0, f32 *, 0xA8) = lbl_80571DFC;
-    M2C_FIELD(arg0, f32 *, 0xAC) = M2C_FIELD(arg0, f32 *, 0xB0) = M2C_FIELD(arg0, f32 *, 0xB4) = lbl_80571DF8;
-    M2C_FIELD(arg0, f32 *, 0xB8) = lbl_80571DFC;
-    M2C_FIELD(arg0, f32 *, 0xBC) = M2C_FIELD(arg0, f32 *, 0xC0) = M2C_FIELD(arg0, f32 *, 0xC4) = M2C_FIELD(arg0, f32 *, 0xC8) = lbl_80571DFC;
+    z = lbl_80571DF8; o = lbl_80571DFC;
+    M2C_FIELD(arg0, f32 *, 0x9C) = M2C_FIELD(arg0, f32 *, 0xA0) = M2C_FIELD(arg0, f32 *, 0xA4) = z;
+    M2C_FIELD(arg0, f32 *, 0xA8) = o;
+    M2C_FIELD(arg0, f32 *, 0xAC) = M2C_FIELD(arg0, f32 *, 0xB0) = M2C_FIELD(arg0, f32 *, 0xB4) = z;
+    M2C_FIELD(arg0, f32 *, 0xB8) = o;
+    M2C_FIELD(arg0, f32 *, 0xBC) = M2C_FIELD(arg0, f32 *, 0xC0) = M2C_FIELD(arg0, f32 *, 0xC4) = M2C_FIELD(arg0, f32 *, 0xC8) = o;
     M2C_FIELD(arg0, s32 *, 0xCC) = M2C_FIELD(arg0, s32 *, 0xD0) = M2C_FIELD(arg0, s32 *, 0xD4) = 0;
     M2C_FIELD(arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0x74) = -1;

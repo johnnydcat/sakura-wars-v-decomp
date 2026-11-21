@@ -6578,21 +6578,25 @@ extern "C" void fn_801C6F0C(void *arg0) {
             for (u32 i = 0; count > i; i++) {
                 u8 *entry = (u8 *)arg0 + 0xA0 + i * 0x10;
                 s32 result = 0;
-                switch (M2C_FIELD(entry, u32 *, 0xC)) {
+                {
+                s32 type = M2C_FIELD(entry, s32 *, 0xC);
+                type = type; /* keeps `type` a register variable: gives the target's cmplwi 2 / cmpwi 3 switch */
+                switch (type) {
                 case 0:
                 case 1:
                 case 2: {
                     u32 save = 1;
-                    if (M2C_FIELD(entry, u32 *, 0) == M2C_FIELD(arg0, u32 *, 0x284)) save = 0;
-                    else if (M2C_FIELD(entry, u32 *, 0) == M2C_FIELD(arg0, u32 *, 0x288)) save = 0;
-                    else if (M2C_FIELD(entry, u32 *, 0) == M2C_FIELD(arg0, u32 *, 0x28C)) save = 0;
-                    else if (M2C_FIELD(entry, u32 *, 0) == M2C_FIELD(arg0, u32 *, 0x290)) save = 0;
+                    if (M2C_FIELD(arg0, u32 *, 0x284) == M2C_FIELD(entry, u32 *, 0)) save = 0;
+                    else if (M2C_FIELD(arg0, u32 *, 0x288) == M2C_FIELD(entry, u32 *, 0)) save = 0;
+                    else if (M2C_FIELD(arg0, u32 *, 0x28C) == M2C_FIELD(entry, u32 *, 0)) save = 0;
+                    else if (M2C_FIELD(arg0, u32 *, 0x290) == M2C_FIELD(entry, u32 *, 0)) save = 0;
                     if (save != 0) result = fn_801C835C(arg0, (void *)M2C_FIELD(entry, s32 *, 0), (s32)M2C_FIELD(entry, s32 *, 0xC));
                     break;
                 }
                 case 3:
                     result = fn_801C8958(arg0, M2C_FIELD(entry, s16 *, 8), M2C_FIELD(entry, s16 *, 0xA));
                     break;
+                }
                 }
                 if (result != 0) {
                     fn_80145E5C(M2C_FIELD(arg0, void **, 0x58));
@@ -6671,10 +6675,11 @@ extern "C" void fn_801C6F0C(void *arg0) {
         u32 count = M2C_FIELD(lbl_8044AF00, u32 *, 0x630);
         for (u32 i = 0; count > i; i++) {
             u32 sel = 0;
-            if (table[i].id == M2C_FIELD(arg0, u32 *, 0x284)) sel = 1;
-            else if (table[i].id == M2C_FIELD(arg0, u32 *, 0x288)) sel = 1;
-            else if (table[i].id == M2C_FIELD(arg0, u32 *, 0x28C)) sel = 1;
-            else if (table[i].id == M2C_FIELD(arg0, u32 *, 0x290)) sel = 1;
+            u32 id = table[i].id;
+            if (id == M2C_FIELD(arg0, u32 *, 0x284)) sel = 1;
+            else if (id == M2C_FIELD(arg0, u32 *, 0x288)) sel = 1;
+            else if (id == M2C_FIELD(arg0, u32 *, 0x28C)) sel = 1;
+            else if (id == M2C_FIELD(arg0, u32 *, 0x290)) sel = 1;
             if (sel != 0) {
                 for (s32 j = i; (u32)j < count - 1; j++) {
                     table[j].id = table[j + 1].id;
@@ -6694,10 +6699,10 @@ extern "C" void fn_801C6F0C(void *arg0) {
             bestId = 0;
             bestIndex = -1;
             for (u32 i = 0; count > i; i++) {
-                if (table[i].score > bestScore) {
-                    bestId = table[i].id;
+                if (((Sel *)lbl_8044AF00)[i].score > bestScore) {
+                    bestId = ((Sel *)lbl_8044AF00)[i].id;
                     bestIndex = (s32)i;
-                    bestScore = table[i].score;
+                    bestScore = ((Sel *)lbl_8044AF00)[i].score;
                 }
             }
             if (bestIndex < 0) break;

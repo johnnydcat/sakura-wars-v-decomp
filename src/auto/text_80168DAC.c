@@ -2456,8 +2456,8 @@ M2C_FIELD(arg0, f32 *, 0x97C) = fn_801CD9C0(arg0);
 M2C_FIELD(arg0, f32 *, 0x980) = fn_801CD9C0(arg0);
 M2C_FIELD(arg0, f32 *, 0x988) = fn_801CD9C0(arg0);
 temp_f1_4 = fn_801CD9C0(arg0);
-M2C_FIELD(arg0, f32 *, 0x984) = (f32) temp_f1_4;
-M2C_FIELD(arg0, f32 *, 0x98C) = (f32) temp_f1_4;
+M2C_FIELD(arg0, f32 *, 0x984) = temp_f1_4;
+M2C_FIELD(arg0, f32 *, 0x98C) = (f64)temp_f1_4;
 temp_ret_59.v = fn_803AD5E0((ScriptPair16D1F8 *)((u8 *)arg0 + 0x14), 0);
 
 
