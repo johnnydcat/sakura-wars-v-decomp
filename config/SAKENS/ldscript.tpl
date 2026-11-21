@@ -141,6 +141,10 @@ SECTIONS
     /* text_801AC8C0: fn_801AC8C0 is a C++ constructor */
     __vt__13Actor801AC8C0 = lbl_80406808;
     fn_801AC8C0 = __ct__13Actor801AC8C0FllUlPC13Param801AC8C0;
+    /* text_801FB044: fn_801FB044 is a C++ constructor */
+    __ct__12Base800177E8Fv = fn_800177E8;
+    __vt__12Lwma801FB044 = lbl_80409D10;
+    fn_801FB044 = __ct__12Lwma801FB044Fllll;
     /* nw4hbm::ut::TagProcessorBase (src/auto/text_80331CA0.cpp): the CharWriter calls, and the game's names of the
        constructors/destructors (called by auto/text_80337B20.c) */
     GetFontWidth__Q36nw4hbm2ut10CharWriterCFv = fn_80330770;

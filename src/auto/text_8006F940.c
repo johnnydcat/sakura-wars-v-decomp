@@ -280,29 +280,35 @@ void fn_8006FF74(void *arg0) {
 #pragma push
 #pragma cplusplus on
 #pragma use_lmw_stmw on
+#pragma opt_propagation off
+#pragma opt_common_subs off
 extern "C" void fn_8006FFBC(void *arg0) {
     char *base = (char *)lbl_803E7C98;
     s32 sp18;
+    s16 tb;
     s32 sp14;
     u32 t32a;
     u32 t32b;
     s16 t16a;
     s16 t16b;
-    u32 *hdr;
-    u8 *sec;
     u8 *chunk;
-    s32 hsize;
-    s32 i;
-    s16 x;
-    s16 y;
-    u32 flags;
-    u32 off;
     Obj *o;
     void *p;
-    u8 *e;
     s16 *py;
+    s16 x;
+    u32 *hdr;
     s16 *px;
+    s16 y;
+    u32 b;
     s32 count;
+    u32 off;
+    s32 hsize;
+    u8 *cur;
+    u32 a;
+    u8 *e;
+    s32 i;
+    u8 *sec;
+    u32 flags;
 
     switch (M2C_FIELD(arg0, s32 *, 0x58)) {
     case -1:
@@ -367,30 +373,30 @@ extern "C" void fn_8006FFBC(void *arg0) {
         t32b = M2C_FIELD(sec, u32 *, 4);
         hsize = __lwbrx(&t32b, 0);
         px=&t16a; py=&t16b;
-        e = sec;
+        cur = sec;
         chunk = sec + hsize;
         for (i = 0; i < count; i++) {
             if (M2C_FIELD(chunk, u32 *, 0) != 0x48544558) {
                 fn_800179FC(arg0, base + 0xB4);
                 goto fail;
             }
-            t16a = M2C_FIELD(e, s16 *, 0x10);
+            t16a = M2C_FIELD(cur, s16 *, 0x10);
             x = (s16)__lhbrx(px, 0);
-            t16b = M2C_FIELD(e, s16 *, 0x12);
+            tb = M2C_FIELD(cur, s16 *, 0x12); t16b = tb;
             y = (s16)__lhbrx(py, 0);
             if (y == M2C_FIELD(arg0, s32 *, 0x44) && x == M2C_FIELD(arg0, s32 *, 0x40)) {
                 break;
             }
             {
-                u32 b = M2C_FIELD(chunk, u32 *, 4);
-                u32 a = M2C_FIELD(chunk, u32 *, 8);
+                b = M2C_FIELD(chunk, u32 *, 4);
+                a = M2C_FIELD(chunk, u32 *, 8);
                 chunk = (u8 *)(((a >> 24) | ((a >> 8) & 0xFF00) | ((a << 24) | ((a << 8) & 0xFF0000))) +
                         (((b >> 24) | ((b >> 8) & 0xFF00) | ((b << 24) | ((b << 8) & 0xFF0000))) + (u32)chunk));
             }
-            e += 4;
+            cur += 4;
         }
         if (i == count) {
-            chunk = (u8 *)hdr + off + hsize;
+            chunk = sec + hsize;
             M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xB4), u16 *, 0x10) |= 0x1000;
         }
         p = fn_8001787C(0x48);
