@@ -6872,12 +6872,12 @@ void * fn_80147DFC(void *arg0);
 void *fn_80147DFC(void *arg0) {
     void fn_8014B41C(void *);
     M2C_UNK fn_8000ECA8(void *, ...);
-    extern u8 lbl_804018F0[];
+    extern u32 lbl_804018F0[];
     extern u8 lbl_803BFB68[];
 
     fn_8014B41C(arg0);
     M2C_FIELD(arg0, void **, 0x10) = lbl_804018F0;
-    M2C_FIELD(arg0, void **, 0x34) = lbl_804018F0 + 0x38;
+    M2C_FIELD(arg0, void **, 0x34) = (u8 *)lbl_804018F0 + 0x38;
     M2C_FIELD(arg0, s32 *, 0) = 0x44414153;
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
     M2C_FIELD(arg0, s32 *, 0x4C) = 0;
@@ -7210,9 +7210,9 @@ start=e[3];count=e[5];secondCount=e[4];
 for(offset=baseCount*4;baseCount<start+count+1;offset+=4,baseCount++){fn_80164F2C(root,M2C_FIELD(M2C_FIELD(self,void**,0x60),void**,offset),ResolveNode48220(root,secondCount));secondCount+=0x1000000;}
 if(M2C_FIELD(self,s32*,0x48)==2){
 n3=start+count*2+1;k3=e[6];
-for(;n3<e[7]+(1+e[3]+e[5]*2);n3++){fn_80164F2C(root,M2C_FIELD(self,void***,0x60)[n3],ResolveNode48220(root,k3));k3+=0x1000000;}
+for(offset=n3*4;n3<e[7]+(1+e[3]+e[5]*2);offset+=4,n3++){fn_80164F2C(root,M2C_FIELD(M2C_FIELD(self,void**,0x60),void**,offset),ResolveNode48220(root,k3));k3+=0x1000000;}
 ids[0]=SwapId48220(0x43524144);ids[1]=SwapId48220(0x43524142);ids[2]=SwapId48220(0x43524145);ids[3]=SwapId48220(0x43524143);
-for(j=0,end=e[7]+(1+e[3]+e[5]*2);end<(e[8]+e[7])+(1+e[3]+e[5]*2);end++,j++){if((u32)j>=4)break;fn_80164F2C(root,M2C_FIELD(self,void***,0x60)[end],ResolveNode48220(root,ids[j]));}
+for(j=0,i=(s32)ids,end=e[7]+(1+e[3]+e[5]*2);end<(e[8]+e[7])+(1+e[3]+e[5]*2);end++,i+=4,j++){if((u32)j>=4)break;fn_80164F2C(root,M2C_FIELD(self,void***,0x60)[end],ResolveNode48220(root,*(u32*)i));}
 }
 switch(M2C_FIELD(self,s32*,0x48)){
 case 1:M2C_FIELD(self,s32*,0x4c)=1;M2C_FIELD(self,f32*,0x54)=lbl_80572EF0;break;
@@ -7727,3 +7727,11 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma opt_common_subs reset
 extern u8 lbl_803F9958[];
 extern f32 lbl_805724C0;
+
+#pragma cplusplus off
+/* the class's vtable (.data 0x804018F0, after the entry table) */
+extern void fn_803ABC60(); extern void fn_803ABC64(); extern void fn_803ABC78(); extern void fn_803ABC7C();
+extern void fn_803ABC80(); extern void fn_803ABC88(); extern void fn_801499A8(); extern void fn_8019A3D0();
+extern void fn_801499B0();
+u32 lbl_804018F0[20] = { 0x0, 0x0, (u32)fn_80147E80, (u32)fn_803ABC60, (u32)fn_803ABC64, (u32)fn_80147F20, (u32)fn_80147FB0, (u32)fn_80147FD4, (u32)fn_80147FF8, (u32)fn_803ABC78, (u32)fn_803ABC7C, (u32)fn_803ABC80, (u32)fn_803ABC88, (u32)fn_80147ED8, 0x0, 0x0, (u32)fn_801499A8, (u32)fn_8019A3D0, (u32)fn_801499B0, (u32)fn_8014801C };
+#pragma cplusplus reset
