@@ -391,6 +391,25 @@ static inline void *Actor_SubResource(void *p, s32 id) {
     }
     return result;
 }
+static inline void *Actor_PartRes(void *p, s32 id, u8 idx) {
+    void *table;
+    void *entry;
+    void *result;
+    u32 index;
+    if (!M2C_FIELD(p, void **, 0x21C)) result = NULL;
+    else {
+        index = fn_801B2D10(p, id);
+        table = M2C_FIELD(p, void **, 0x21C);
+        if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) entry = NULL;
+        else entry = (u8 *)M2C_FIELD(table, void **, 0x1C) + index * 12;
+        if (entry) {
+            if (idx >= M2C_FIELD(entry, u8 *, 9)) result = NULL;
+            else result = M2C_FIELD(entry, u8 **, 4) + idx * 12;
+        }
+        else result = NULL;
+    }
+    return result;
+}
 static inline void Actor_SpawnAt(void *actor, void *res, s32 flags, f32 *mtx) {
     void *fn_801B3700(void *, void *, s32, s32);
     void fn_801B3040(void *, s32, s32);
@@ -2038,8 +2057,8 @@ void fn_8018A8E0(void *arg0) {
         if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x70), s16 *, 0x1C) == 0)
             p = M2C_FIELD(M2C_FIELD(arg0, void **, 0x88), u8 **, 0x238) + 0x5BC;
         else {
-            idx3 = (M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), s32 *, 0x94) - 1) * 8 + 0x6D4;
-            p = &M2C_FIELD(M2C_FIELD(arg0, void **, 0x88), u8 **, 0x238)[idx3];
+            idx3 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), s32 *, 0x94) - 1;
+            p = M2C_FIELD(M2C_FIELD(arg0, void **, 0x88), u8 **, 0x238) + 0x6D4 + idx3 * 8;
         }
         fn_801A2CF0(Manager951B4(0xA8), M2C_FIELD(p, s32 *, 0), 0, M2C_FIELD(p, f32 *, 4));
         if (!(M2C_FIELD(arg0, u32 *, 0x48) & 0x11))
@@ -2064,8 +2083,8 @@ void fn_8018A8E0(void *arg0) {
         if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x70), s16 *, 0x1C) == 0)
             p = M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), u8 **, 0x238) + 0x5C4;
         else {
-            idx3 = (M2C_FIELD(M2C_FIELD(arg0, void **, 0x88), s32 *, 0x94) - 1) * 8 + 0x704;
-            p = &M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), u8 **, 0x238)[idx3];
+            idx3 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x88), s32 *, 0x94) - 1;
+            p = M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), u8 **, 0x238) + 0x704 + idx3 * 8;
         }
         fn_801A2CF0(Manager951B4(0xA8), M2C_FIELD(p, s32 *, 0), 0, M2C_FIELD(p, f32 *, 4));
         if (!(M2C_FIELD(arg0, u32 *, 0x48) & 0x11))
@@ -2247,7 +2266,7 @@ void fn_8018A8E0(void *arg0) {
             facing[0]=M2C_FIELD(mgr,f32*,0x434);
             facing[1]=M2C_FIELD(mgr,f32*,0x438);
             facing[2]=M2C_FIELD(mgr,f32*,0x43C);
-            facing[0]=-facing[0];facing[1]=0.0f;facing[2]=-facing[2];facing[3]=1.0f;
+            {f32 t0=-facing[0];f32 t2=-facing[2];facing[0]=t0;facing[1]=0.0f;facing[2]=t2;}facing[3]=1.0f;
             angles=fn_80371F58(facing);
             fn_8039E28C((s32)matBase);
             fn_8039E544((s32)matBase,(u8*)actor+0xBC);
@@ -2280,8 +2299,7 @@ void fn_8018A8E0(void *arg0) {
         if(Actor_IsOne(M2C_FIELD(arg0,void**,0x4C))) {
             index=(M2C_FIELD(lbl_8056FFBC,s32*,0x2F74)==0)?1:2;
             mgr=M2C_FIELD(arg0,void**,0x4C);
-            entry=Actor_MotionEntry(mgr,0x25);
-            if (entry) { resource=Motion_Part(entry,(u8)index); } else { resource=NULL; }
+            resource=Actor_PartRes(mgr,0x25,(u8)index);
             effect=fn_801B3700(M2C_FIELD(arg0,void**,0x4C),resource,0x28A3,1);
             if(effect) {
                 actor=M2C_FIELD(arg0,void**,0x4C);linked=M2C_FIELD(actor,void**,0x46C);
