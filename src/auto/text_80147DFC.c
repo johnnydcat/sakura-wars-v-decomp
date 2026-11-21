@@ -7142,10 +7142,26 @@ void fn_80165394(void*,s32,s32,s32,f32,f32);M2C_UNK fn_80165224(void*);M2C_UNK f
 s32 fn_8019F284(s32,s32);
 extern const Entry lbl_80401440[10];
 extern const f32 lbl_80572EF0,lbl_80572EF4,lbl_80572EF8,lbl_80572F00;
+s32 n3;
 s32 offset;
-s32 i,start,count,end,id,baseCount,secondCount,inside,otherStart,inside2,k;
-u32 ids[4];s32 j;
-s32 *e; void *obj,*root,*manager;
+s32 i;
+s32 start;
+s32 count;
+s32 end;
+s32 id;
+s32 baseCount;
+s32 k3;
+s32 secondCount;
+s32 inside;
+s32 otherStart;
+s32 inside2;
+s32 k;
+u32 ids[4];
+s32 j;
+s32 *e;
+void *obj;
+void *root;
+void *manager;
 M2C_FIELD(self,s32*,0x19c)=fn_8019F8C0((s32)self+0x34);
 fn_8014BEA0(self);
 for(i=1;i<10;i++){e=(s32*)&lbl_80401440[i];if(e[0]==M2C_FIELD(self,s32*,0x19c)){M2C_FIELD(self,s32*,0x198)=i;break;}}
@@ -7193,8 +7209,8 @@ for(id=1,offset=4;id<baseCount;offset+=4,id++){fn_80164F2C(root,M2C_FIELD(M2C_FI
 start=e[3];count=e[5];secondCount=e[4];
 for(offset=baseCount*4;baseCount<start+count+1;offset+=4,baseCount++){fn_80164F2C(root,M2C_FIELD(M2C_FIELD(self,void**,0x60),void**,offset),ResolveNode48220(root,secondCount));secondCount+=0x1000000;}
 if(M2C_FIELD(self,s32*,0x48)==2){
-id=start+count*2+1;k=e[6];
-for(;id<e[7]+(1+e[3]+e[5]*2);id++){fn_80164F2C(root,M2C_FIELD(self,void***,0x60)[id],ResolveNode48220(root,k));k+=0x1000000;}
+n3=start+count*2+1;k3=e[6];
+for(;n3<e[7]+(1+e[3]+e[5]*2);n3++){fn_80164F2C(root,M2C_FIELD(self,void***,0x60)[n3],ResolveNode48220(root,k3));k3+=0x1000000;}
 ids[0]=SwapId48220(0x43524144);ids[1]=SwapId48220(0x43524142);ids[2]=SwapId48220(0x43524145);ids[3]=SwapId48220(0x43524143);
 for(j=0,end=e[7]+(1+e[3]+e[5]*2);end<(e[8]+e[7])+(1+e[3]+e[5]*2);end++,j++){if((u32)j>=4)break;fn_80164F2C(root,M2C_FIELD(self,void***,0x60)[end],ResolveNode48220(root,ids[j]));}
 }

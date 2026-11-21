@@ -657,10 +657,10 @@ static inline void SetRanges5818(void *p, f32 a, f32 b, f32 c, f32 d) {
  f32 hi=M2C_FIELD(p,f32*,0xC0);
  f32 lo=M2C_FIELD(p,f32*,0xBC);
  f32 delta=hi-lo;
- M2C_FIELD(p,f32*,0xE4)=lo+delta*a;
- M2C_FIELD(p,f32*,0xE8)=lo+delta*b;
- M2C_FIELD(p,f32*,0xEC)=lo+delta*c;
- M2C_FIELD(p,f32*,0xF0)=lo+delta*d;
+ M2C_FIELD(p,f32*,0xE4)=a*delta+lo;
+ M2C_FIELD(p,f32*,0xE8)=b*delta+lo;
+ M2C_FIELD(p,f32*,0xEC)=c*delta+lo;
+ M2C_FIELD(p,f32*,0xF0)=d*delta+lo;
 }
 void fn_801D5818(void *arg0) {
     M2C_UNK fn_80095D1C(s32);
