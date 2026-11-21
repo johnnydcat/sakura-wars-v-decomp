@@ -6879,6 +6879,8 @@ if(!link)M2C_FIELD(cell.ptr,u32*,4)&=~0x0C000000;
 #pragma cplusplus on
 #pragma cplusplus on
 #pragma push
+#pragma push
+#pragma opt_propagation off
 extern "C" s32 fn_80145118(const void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5) {
  s32 fn_80142D30(void *,s16,s32);
  s32 fn_80145AF0(void *const *,s32);
@@ -6886,7 +6888,8 @@ extern "C" s32 fn_80145118(const void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,
  void *map; void *cell; s32 n;
  map=M2C_FIELD(arg0,void **,0x34);
  xmin=arg1-arg3; xmax=arg1+arg3;
- if(M2C_FIELD(map,s32 *,0x7C)==0) {
+ n=M2C_FIELD(map,s32 *,0x7C);
+ if(n==0) {
  s32 limit=M2C_FIELD(map,s16 *,0x78)-1;
  xmin=xmin<0?0:xmin;
  xmax=limit<xmax?limit:xmax;
@@ -6904,6 +6907,7 @@ extern "C" s32 fn_80145118(const void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,
  }
  } return 0;
 }
+#pragma pop
 #pragma pop
 #pragma cplusplus reset
 #pragma cplusplus reset

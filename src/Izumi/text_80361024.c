@@ -2460,13 +2460,18 @@ s32 fn_803629D8(void *arg0) {
 #pragma cplusplus off
 s32 fn_80362AA4(s32 arg,s32 arg1,s32 arg2);
 #pragma cplusplus reset
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+typedef struct { u32 v; } W1_2AA4;
+static inline W1_2AA4 Mask2AA4(void) { W1_2AA4 w; w.v = 0xFFFF; return w; }
+#pragma pop
 s32 fn_80362AA4(s32 arg,s32 arg1,s32 arg2) {
  Obj80362 *arg0=(Obj80362*)arg;
  M2C_UNK fn_8039E270();
  void *p;
  s32 m;
  struct Word { u32 value; } flags;
- u32 mask;
  void *child;
  u32 bits;
  if(arg0->unk1B0>=arg0->unk1A0) {fn_8036A57C(3,0x58);return 0;}
@@ -2478,14 +2483,12 @@ s32 fn_80362AA4(s32 arg,s32 arg1,s32 arg2) {
  M2C_FIELD(p,s32*,8)=arg0->unk1A8+arg0->unk1B0*16;
  fn_8039E270(m,M2C_FIELD(arg0->unk190,s32*,0x1C));
  arg0->unk1B0++;
- mask=0xFFFF;
  M2C_FIELD(M2C_FIELD(p,void**,8),u32*,8)=0;
  child=M2C_FIELD(p,void**,8);
- bits=M2C_FIELD(arg0->unk120,u32*,0x10);
- bits=M2C_FIELD(child,u32*,8)|bits;
- M2C_FIELD(child,u32*,8)=bits;
- flags.value=mask&M2C_FIELD(arg0->unk120,u16*,0x42);
- flags.value=M2C_FIELD(p,u32*,0)|(flags.value<<12);
+ M2C_FIELD(child,u32*,8)|=M2C_FIELD(arg0->unk120,u32*,0x10);
+ flags.value=Mask2AA4().v&M2C_FIELD(arg0->unk120,u16*,0x42);
+ bits=M2C_FIELD(p,u32*,0);
+ flags.value=bits|(flags.value<<12);
  flags.value|=arg1<<28;
  M2C_FIELD(p,u32*,0)=flags.value|((arg2&15)<<8);
  return (s32)p;
