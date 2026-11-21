@@ -4909,13 +4909,15 @@ void fn_800429C0(void*,void*,f32*,s32);
 extern const f32 lbl_805712E0,lbl_805712E4,lbl_805712E8,lbl_805712EC,lbl_805712F0,lbl_805712F4,lbl_805712F8;
 extern u8 lbl_8043BA58[]; typedef struct { f32 pos[4]; s32 time; s32 mode; } PathPt_80041ED8;
 f32 delta[4],axis[4];
+
 u32 ix; f32 ax; u32 iy; f32 ay; u32 iz; f32 az;
 u32 jx; f32 bx; u32 jy; f32 by; u32 jz; f32 bz;
 f32 remaining, distance,length;
 u32 elapsed;
 s32 segment;
 int j,step;
-s32 total,cnt,sum;
+s32 total,cnt;
+s32 sum;
 u32 closed;
 s32 offset;
 void *node,*initial,*header;
@@ -4923,6 +4925,7 @@ struct {void *value;} data;
 u8 *points;
 f32 z,y,x;
 int i;
+int si;
 if(M2C_FIELD(M2C_FIELD(self,void**,0x28),u16*,0x54)<=1)return;
 initial=M2C_FIELD(self,void**,0x2c);
 M2C_FIELD(self,s32*,0x70)=SwapU32_80048E44(M2C_FIELD(M2C_FIELD(initial,void**,0xc),u32*,0));
@@ -4966,7 +4969,7 @@ remaining-=length;
 if(remaining<=lbl_805712E8){segment=j;break;}
 }
 } else {
-sum=0;for(i=0;i<M2C_FIELD(self,s32*,0x70)-1;i++)sum+=M2C_FIELD(self,PathPt_80041ED8**,0x78)[i].time;
+for(si=0,sum=0;si<M2C_FIELD(self,s32*,0x70)-1;si++)sum+=M2C_FIELD(self,PathPt_80041ED8**,0x78)[si].time;
 elapsed=0;header=M2C_FIELD(self,void**,0x28);
 for(i=0,offset=0;i<(s32)cnt-1;offset+=24,i++){
 points=M2C_FIELD(self,u8**,0x78);

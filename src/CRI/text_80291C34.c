@@ -8525,22 +8525,20 @@ static inline s32 HashSuffix92438(s32 hash, s8 *text, s32 first, s32 length) {
 s32 fn_80292438(s8 *arg0, u8 *arg1);
 #pragma cplusplus reset
 #pragma opt_lifetimes on
-#pragma scheduling 7400
 #pragma cplusplus off
 s32 fn_80292438(s8 *arg0, u8 *arg1);
 #pragma cplusplus reset
 s32 fn_80292438(s8 *arg0, u8 *arg1) {
  u32 strlen(s8 *); s32 fn_80291C34(u8 *,s32,u16 *,u16 *,u16 *);
  u16 c,b,a;
- s32 hash=0; s32 n=strlen(arg0); s32 j,i,k; u32 v; u8 hi,lo,mid;
- for(i=0;i<n;i++) { hash=arg0[i]*(hash+arg0[i]); for(j=i+1;j<n;j++) { s32 ch=arg0[j]; hash=(s32)((u32)hash+(u32)ch); } }
+ s32 hash=0; s32 n=strlen(arg0); s32 j,i,k; s8 ch; u32 v; u8 hi,lo,mid;
+ for(i=0;i<n;i++) { ch=arg0[i]; hash=ch*(hash+ch); for(j=i+1;j<n;j++) { ch=arg0[j]; hash+=ch; } }
  hash=hash+(hash<<20);
  lo=(u32)hash>>8;mid=(u32)hash>>16;hi=(u32)hash>>24;
  arg1[1]=hash; arg1[0]=hi; arg1[2]=mid; arg1[3]=lo; arg1[4]=lo; arg1[5]=mid; arg1[6]=hash; arg1[7]=hi;
  for(arg0=0;(s32)arg0<8;arg0+=2) { fn_80291C34(arg1+(s32)arg0,2,&a,&b,&c); v=a; arg1[(s32)arg0+1]=v; arg1[(s32)arg0]=(s32)v>>8; }
  return 0;
 }
-#pragma scheduling reset
 #pragma opt_lifetimes reset
 #pragma opt_lifetimes reset
 #pragma use_lmw_stmw on
