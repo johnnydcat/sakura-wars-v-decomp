@@ -5155,7 +5155,7 @@ void fn_80276F54(u8 *arg0, u8 *arg1, s32 arg2) {
         if (p != NULL) {
             end = M2C_FIELD(arg1, s32 *, 0x14);
             start = M2C_FIELD(p, s32 *, 0x7C);
-            if (end < start) {
+            if (end < M2C_FIELD(p, s32 *, 0x7C)) {
                 end += 0x400;
             }
             for (i = start + 1; i < end; i++) {
