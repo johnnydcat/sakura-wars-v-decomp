@@ -2726,14 +2726,18 @@ void fn_800B6B20(s32 arg0);
 #pragma cplusplus reset
 void fn_800B6B20(s32 arg0) {
     extern const f32 lbl_80571DF8;
-    extern f32 lbl_80571DFC;
+    extern const f32 lbl_80571DFC;
     M2C_UNK fn_8039E28C();
     f32 o, z;
 
     fn_8039E28C((u8 *) arg0 + 0x14);
     fn_8039E28C((u8 *) arg0 + 0x44);
-    z = lbl_80571DF8; o = lbl_80571DFC;
-    M2C_FIELD(arg0, f32 *, 0x9C) = M2C_FIELD(arg0, f32 *, 0xA0) = M2C_FIELD(arg0, f32 *, 0xA4) = z;
+    /* The target loads 0.0f, then 1.0f, then stores 0.0f at 0xA4. A plain const load of 1.0f sinks below the
+       first store and a non-const one is an alias predecessor of that store with latency 2 (it is issued first
+       and the store one cycle late). Volatile accesses keep their order with latency 0: the 1.0f load and the
+       first store are both volatile, so the load is pinned just before the store. */
+    z = lbl_80571DF8; o = *(volatile const f32 *)&lbl_80571DFC;
+    M2C_FIELD(arg0, volatile f32 *, 0xA4) = z; M2C_FIELD(arg0, f32 *, 0x9C) = M2C_FIELD(arg0, f32 *, 0xA0) = z;
     M2C_FIELD(arg0, f32 *, 0xA8) = o;
     M2C_FIELD(arg0, f32 *, 0xAC) = M2C_FIELD(arg0, f32 *, 0xB0) = M2C_FIELD(arg0, f32 *, 0xB4) = z;
     M2C_FIELD(arg0, f32 *, 0xB8) = o;
@@ -6443,3 +6447,7 @@ void fn_800CFB4C(void *arg0);
 #pragma cplusplus reset
 #pragma pop
 extern const s32 lbl_803BA698[5];
+
+/* This file's .sdata2 pool (0x80571DF8-0x80571E00); defined after the code so fn_800B6B20 keeps named references. */
+const f32 lbl_80571DF8 = 0.0f;
+const f32 lbl_80571DFC = 1.0f;

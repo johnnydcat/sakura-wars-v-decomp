@@ -23,13 +23,13 @@ typedef struct CriSub80272890 { u8 pad0[0x14]; s32 check; s32 value; } CriSub802
 #pragma push
 #pragma sdata_threshold 0
 #pragma sbss_threshold 0
-static u32 s_savedInfo[9];
-static u8 s_saved28[8];
-static u8 s_saved30[0x40];
-static s32 s_saved70[1];
-static s32 s_saved74;
-static s32 s_saved78;
-static s32 s_saved7C;
+
+
+
+
+
+
+
 #pragma pop
 typedef struct Cb80249188 { void (*fn)(s32); s32 arg; } Cb80249188;
 
@@ -156,11 +156,11 @@ typedef union CriDoubleWords { f64 value; u32 words[2]; } CriDoubleWords;
 #pragma push
 #pragma pool_data on
 #pragma force_active on
-u8 lbl_80471E28[0x28];
-static u8 table802580C8B[0x50];
-static u8 table802580C8C[0x28];
-static u8 table802580C8D[0x28];
-static u8 table802580C8E[0x28];
+extern u8 lbl_80471E28[0x28];
+
+
+
+
 #pragma pop
 
 
@@ -1029,16 +1029,6 @@ typedef struct { u8 padC[0xC]; void *unkC; u8 pad10[0x18]; } Unk802580C8E;
 typedef struct { Unk802580C8A a; Unk802580C8B b; Unk802580C8C c; Unk802580C8D d; Unk802580C8E e; } Unk802580C8;
 typedef struct { u8 pad4[4]; void *unk4, *unk8, *unkC, *unk10; u8 pad14[0x14]; } Unk802580C8Entry;
 typedef struct { u32 a[2][5]; u32 b[2][2][5]; u32 c[2][5]; u32 d[2][5]; u32 e[2][5]; } Unk80471E28;
-static void ReleaseSlot_8026FE60(s32 type, void **slot) {
-void *obj;
-if(type==5) {
-obj=*slot;
-if(obj) {
-M2C_FIELD(*(void **)obj,void (**)(void *),0xC)(obj);
-*slot=0;
-}
-}
-}
 
 
 #include "stdarg.h"
@@ -1189,9 +1179,6 @@ typedef struct HookCallback {
 static inline void HookCallback_Invoke(HookCallback *cb) {
     cb->fn(cb->arg);
 }
-static s32 HookCallback_GetArg(HookCallback *cb) {
-    return cb->arg;
-}
 #pragma cplusplus on
 static inline s32 HookCallback_GetArgRef(HookCallback &cb) {
     return cb.arg;
@@ -1220,11 +1207,11 @@ typedef struct HookState {
     /* 0x3F8 */ s32 unk3F8;
 } HookState;
 extern HookState lbl_80460E38;
-static s32 lbl_80460E48[0x46];
-static struct HookSlot s_slots[8][6];
-static HookCallback lbl_804611A0[8];
-static s32 s_running[8];
-static s32 s_counts[8];
+
+
+
+
+
 static inline void HookReportInvoke(void *report, void *message) {
     ((void (*)(s32, void *))M2C_FIELD(report, s32 *, 0))(M2C_FIELD(report, s32 *, 4), message);
 }
@@ -1315,7 +1302,7 @@ typedef struct SavedState {
     /* 0x78 */ s32 unk78;
     /* 0x7C */ u32 pad7C;
   } SavedState;
-  SavedState lbl_80489F58;
+  extern SavedState lbl_80489F58;
 
 typedef struct IsoDirEntry {
     /* 0x00 */ s32 unk0;
@@ -3144,7 +3131,7 @@ typedef struct UnkCallback {
     /* 0xC */ s32 unkC;
 } UnkCallback;
 
-UnkCallback lbl_8045AB88;
+extern UnkCallback lbl_8045AB88;
 
 #pragma push
 #pragma peephole off
@@ -4998,17 +4985,9 @@ void fn_8025D9C8(void);
 extern const u32 lbl_803D1550[8];
 extern const u32 lbl_803D1570[8];
 extern const u32 lbl_803D1590[8];
-static const u32 lbl_803D15B0[8] = {
-    0x020A0209, 0x03050403, 0x05020701, 0x06010F00,
-    0x0E000D00, 0x0C00011A, 0x01190118, 0x01170116,
-};
-static const u32 lbl_803D15D0[8] = {
-    0x0B000208, 0x03040A00, 0x04020207, 0x01150114,
-    0x09000113, 0x01120501, 0x03030800, 0x02060111,
-};
-static const u32 lbl_803D15F0[4] = {
-    0x01100205, 0x07000302, 0x0401010F, 0x010E0204,
-};
+
+
+
 #pragma pop
 
 #pragma use_lmw_stmw on
@@ -7041,8 +7020,24 @@ arg3->a=output.a;
 arg3->b=arg1->b;
 }
 
+/* fn_802817A0: the sync object as a typed struct with common-subexpression elimination ON (the old
+   opt_common_subs off only hid the address temps that M2C_FIELD casts create): the averages divide by the
+   window count that the loop's exit test just loaded. The second average and the shift loop are inline
+   helpers, so their counters are inline temps that colour before the unroller's. */
+typedef struct Sync817A0 {
+    s32 x0, x4, x8, xC, x10, x14;
+    s32 win[60];
+    s64 q108, q110, q118, q120, q128, q130, q138, q140, q148, q150, q158, q160, q168, q170, q178, q180, q188, q190;
+    s32 x198, x19C, x1A0, x1A4, x1A8, x1AC, x1B0, x1B4, x1B8, x1BC, x1C0, x1C4, x1C8;
+} Sync817A0;
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline s32 Avg817A0(Sync817A0 *self) { s32 sum; s32 i; sum=0; for(i=0;i<self->x10;i++)sum+=self->win[i]; return sum/self->x10; }
+static inline void Shift817A0(Sync817A0 *self, s32 d) { s32 k; for(k=0;k<self->x10;k++)self->win[k]-=d; }
+#pragma pop
 #pragma use_lmw_stmw on
-#pragma opt_common_subs off
+#pragma opt_common_subs on
 #pragma cplusplus off
 void fn_802817A0(void *arg0,U64Pair *arg1,s32 arg2,U64Pair *arg3);
 #pragma cplusplus reset
@@ -7057,88 +7052,90 @@ s64 predicted,limit,amount,steps,shift,average, input;
 struct { u64 value; } delta;
 struct { u32 *p; } log;
 s32 i,sum,difference,length,value,previous,count,index;
-s64 out,in,rate,t;
-s32 ms,last;
+s64 out,in;
+s32 last;
+s64 rate,t;
+s32 ms;
 s32 mean;
 s64 threshold;
 U64Pair *clock=(U64Pair*)arg2;
+Sync817A0 *self=(Sync817A0*)arg0;
 log.p=lbl_8048A008;
-if(clock->b==1 || M2C_FIELD(arg0,s32*,0)==0){*arg3=*arg1;return;}
-if(M2C_FIELD(arg0,s64*,0x178)==-1)M2C_FIELD(arg0,s64*,0x178)=clock->a;
-elapsed.a=clock->a-M2C_FIELD(arg0,s64*,0x178);elapsed.b=clock->b;
+if(clock->b==1 || self->x0==0){*arg3=*arg1;return;}
+if(self->q178==-1)self->q178=clock->a;
+elapsed.a=clock->a-self->q178;elapsed.b=clock->b;
 input=arg1->a;
-latest=M2C_FIELD(arg0,s64*,0x190);
+latest=self->q190;
 arg1->a=input<latest?latest:input;
-if(M2C_FIELD(arg0,s32*,4)==1){
- M2C_FIELD(arg0,s32*,8)=0;
- if(M2C_FIELD(arg0,s64*,0x180)==-1){M2C_FIELD(arg0,s64*,0x180)=elapsed.a;M2C_FIELD(arg0,s64*,0x188)=arg1->a;}
-}else if(M2C_FIELD(arg0,s32*,8)==0){
- if(M2C_FIELD(arg0,s64*,0x190)<(s64)arg1->a){
- M2C_FIELD(arg0,s32*,8)=1;
- if(M2C_FIELD(arg0,s64*,0x180)==-1)amount=(s64)arg1->b*M2C_FIELD(arg0,s64*,0x158)/M2C_FIELD(arg0,s64*,0x160);
- else amount=(s64)arg1->b*M2C_FIELD(arg0,s64*,0x168)/M2C_FIELD(arg0,s64*,0x170);
- M2C_FIELD(arg0,s64*,0x180)=elapsed.a;M2C_FIELD(arg0,s64*,0x188)=arg1->a+amount;
- memset((u8*)arg0+0x18,0,0xF0);M2C_FIELD(arg0,s32*,0x14)=0;M2C_FIELD(arg0,s32*,0x1AC)++;
- }else if(M2C_FIELD(arg0,s32*,0xC)==0)M2C_FIELD(arg0,s32*,8)=1;
+if(self->x4==1){
+ self->x8=0;
+ if(self->q180==-1){self->q180=elapsed.a;self->q188=arg1->a;}
+}else if(self->x8==0){
+ if(self->q190<(s64)arg1->a){
+ self->x8=1;
+ if(self->q180==-1)amount=(s64)arg1->b*self->q158/self->q160;
+ else amount=(s64)arg1->b*self->q168/self->q170;
+ self->q180=elapsed.a;self->q188=arg1->a+amount;
+ memset(self->win,0,0xF0);self->x14=0;self->x1AC++;
+ }else if(self->xC==0)self->x8=1;
 }
 input=arg1->a;
-M2C_FIELD(arg0,s64*,0x190)=input<M2C_FIELD(arg0,s64*,0x190)?M2C_FIELD(arg0,s64*,0x190):input;
-epoch=M2C_FIELD(arg0,s64*,0x180);
-predicted=epoch==-1?0:((s64)elapsed.a-epoch)*(s64)arg1->b/(s64)elapsed.b+M2C_FIELD(arg0,s64*,0x188);
-if(M2C_FIELD(arg0,s32*,8)==0){
- if(M2C_FIELD(arg0,s64*,0x190)<predicted){
- if(M2C_FIELD(arg0,s32*,0xC)){M2C_FIELD(arg0,s64*,0x180)=elapsed.a;M2C_FIELD(arg0,s64*,0x188)=M2C_FIELD(arg0,s64*,0x190);}
- else {M2C_FIELD(arg0,s64*,0x180)=elapsed.a;M2C_FIELD(arg0,s64*,0x188)=M2C_FIELD(arg0,s64*,0x128);}
- M2C_FIELD(arg0,s32*,0x1A0)++;
+self->q190=input<self->q190?self->q190:input;
+epoch=self->q180;
+predicted=epoch==-1?0:((s64)elapsed.a-epoch)*(s64)arg1->b/(s64)elapsed.b+self->q188;
+if(self->x8==0){
+ if(self->q190<predicted){
+ if(self->xC){self->q180=elapsed.a;self->q188=self->q190;}
+ else {self->q180=elapsed.a;self->q188=self->q128;}
+ self->x1A0++;
  }
-}else if(M2C_FIELD(arg0,s32*,0xC)==1){
+}else if(self->xC==1){
  delta.value=arg1->a-predicted;
- limit=(s64)arg1->b*M2C_FIELD(arg0,s64*,0x148)/M2C_FIELD(arg0,s64*,0x150);
+ limit=(s64)arg1->b*self->q148/self->q150;
  if(((s64)delta.value<0?-(s64)delta.value:(s64)delta.value)>limit){
- M2C_FIELD(arg0,s64*,0x180)=elapsed.a;M2C_FIELD(arg0,s64*,0x188)=arg1->a;
- memset((u8*)arg0+0x18,0,0xF0);M2C_FIELD(arg0,s32*,0x14)=0;M2C_FIELD(arg0,s32*,0x1AC)++;M2C_FIELD(arg0,s32*,0x1B0)++;
+ self->q180=elapsed.a;self->q188=arg1->a;
+ memset(self->win,0,0xF0);self->x14=0;self->x1AC++;self->x1B0++;
  }else{
- ((s32*)arg0)[6+M2C_FIELD(arg0,s32*,0x14)++%M2C_FIELD(arg0,s32*,0x10)]=(s32)delta.value;
- sum=0;for(i=0;i<M2C_FIELD(arg0,s32*,0x10);i++)sum+=((s32*)arg0)[6+i];
- mean=sum/i;M2C_FIELD(arg0,s32*,0x1B4)=mean;M2C_FIELD(arg0,s32*,0x1B8)=mean;
+ self->win[self->x14++%self->x10]=(s32)delta.value;
+ sum=0;for(i=0;i<self->x10;i++)sum+=self->win[i];
+ mean=sum/self->x10;self->x1B4=mean;self->x1B8=mean;
  average=mean;
- threshold=(s64)arg1->b*M2C_FIELD(arg0,s64*,0x138)/M2C_FIELD(arg0,s64*,0x140);
+ threshold=(s64)arg1->b*self->q138/self->q140;
  if((average<0?-average:average)>threshold){
- if(average>threshold){steps=average*2/threshold-1;M2C_FIELD(arg0,s32*,0x1A4)+=(s32)steps;}
- else {steps=average*2/threshold+1;M2C_FIELD(arg0,s32*,0x1A8)+=(s32)-steps;}
- shift=threshold*steps/2;M2C_FIELD(arg0,s64*,0x180)=elapsed.a;M2C_FIELD(arg0,s64*,0x188)=predicted+shift;
- for(i=0;i<M2C_FIELD(arg0,s32*,0x10);i++)((s32*)arg0)[6+i]-=(s32)shift;
- sum=0;for(i=0;i<M2C_FIELD(arg0,s32*,0x10);i++)sum+=((s32*)arg0)[6+i];
- M2C_FIELD(arg0,s32*,0x1B8)=sum/i;
+ if(average>threshold){steps=average*2/threshold-1;self->x1A4+=(s32)steps;}
+ else {steps=average*2/threshold+1;self->x1A8+=(s32)-steps;}
+ shift=steps*threshold/2;self->q180=elapsed.a;self->q188=predicted+shift;
+ Shift817A0(self,shift);
+ self->x1B8=Avg817A0(self);
  }
  }
 }
-predicted=M2C_FIELD(arg0,s64*,0x180)==-1?0:((s64)elapsed.a-M2C_FIELD(arg0,s64*,0x180))*(s64)arg1->b/(s64)elapsed.b+M2C_FIELD(arg0,s64*,0x188);
+predicted=self->q180==-1?0:((s64)elapsed.a-self->q180)*(s64)arg1->b/(s64)elapsed.b+self->q188;
 arg3->a=predicted;arg3->b=arg1->b;
-if(predicted<M2C_FIELD(arg0,s64*,0x128))*arg3=M2C_FIELD(arg0,U64Pair*,0x128);
-M2C_FIELD(arg0,U64Pair*,0x108)=*arg1;
-M2C_FIELD(arg0,U64Pair*,0x118)=elapsed;
-M2C_FIELD(arg0,U64Pair*,0x128)=*arg3;
+if(predicted<self->q128)*arg3=(*(U64Pair*)&self->q128);
+(*(U64Pair*)&self->q108)=*arg1;
+(*(U64Pair*)&self->q118)=elapsed;
+(*(U64Pair*)&self->q128)=*arg3;
 difference=(s32)(arg1->a-arg3->a);
-if(M2C_FIELD(arg0,s32*,8)==0){
- previous=M2C_FIELD(arg0,s32*,0x1BC);M2C_FIELD(arg0,s32*,0x1BC)=previous>difference?previous:difference;
- previous=M2C_FIELD(arg0,s32*,0x1C0);M2C_FIELD(arg0,s32*,0x1C0)=previous<difference?previous:difference;
+if(self->x8==0){
+ previous=self->x1BC;self->x1BC=previous>difference?previous:difference;
+ previous=self->x1C0;self->x1C0=previous<difference?previous:difference;
 }else{
- previous=M2C_FIELD(arg0,s32*,0x1C4);M2C_FIELD(arg0,s32*,0x1C4)=previous>difference?previous:difference;
- previous=M2C_FIELD(arg0,s32*,0x1C8);M2C_FIELD(arg0,s32*,0x1C8)=previous<difference?previous:difference;
+ previous=self->x1C4;self->x1C4=previous>difference?previous:difference;
+ previous=self->x1C8;self->x1C8=previous<difference?previous:difference;
 }
 log.p[4]=(u32)arg0;
 if(log.p[1]){
-t=M2C_FIELD(arg0,s64*,0x118);rate=M2C_FIELD(arg0,s64*,0x120);
-out=M2C_FIELD(arg0,s64*,0x128);last=M2C_FIELD(arg0,s32*,0x194);in=M2C_FIELD(arg0,s64*,0x108);
+t=self->q118;rate=self->q120;
+out=self->q128;last=((s32*)&self->q190)[1];in=self->q108;
 ms=(s32)(t*1000/rate);
 length=sprintf(text,lbl_803D2114,arg0,(s32)(t/rate),ms,(u32)((u64)t>>32),(u32)t,(s32)(t&0x7FFFFFFFLL),last,(s32)in,(s32)out,(s32)(in-out),(s32)((u64)(u32)last-(u64)out),
-M2C_FIELD(arg0,s32*,0x1BC),M2C_FIELD(arg0,s32*,0x1C0),M2C_FIELD(arg0,s32*,0x1C4),M2C_FIELD(arg0,s32*,0x1C8),
-M2C_FIELD(arg0,s32*,4),M2C_FIELD(arg0,s32*,8),
-M2C_FIELD(arg0,s32*,0x1AC),M2C_FIELD(arg0,s32*,0x1B0),M2C_FIELD(arg0,s32*,0x1A0),M2C_FIELD(arg0,s32*,0x1A4),M2C_FIELD(arg0,s32*,0x1A8),
-M2C_FIELD(arg0,s32*,0x1B4),M2C_FIELD(arg0,s32*,0x1B8),lbl_804761A0);
+self->x1BC,self->x1C0,self->x1C4,self->x1C8,
+self->x4,self->x8,
+self->x1AC,self->x1B0,self->x1A0,self->x1A4,self->x1A8,
+self->x1B4,self->x1B8,lbl_804761A0);
 strcpy((char*)log.p[2],text);log.p[2]+=length;
-if(log.p[2]>=log.p[1]+log.p[0]-0x400)log.p[2]=log.p[3];
+if(log.p[2]>=(u32)((u8*)log.p[1]+log.p[0]-0x400))log.p[2]=log.p[3];
 }
 }
 #pragma opt_common_subs reset
@@ -7815,9 +7812,9 @@ typedef struct CriTimer64 {
     volatile u32 lo;
 } CriTimer64;
 
-volatile s32 lbl_8048A028[1];
-s32 lbl_8048A02C;
-u64 lbl_8048A030[1];
+extern volatile s32 lbl_8048A028[1];
+extern s32 lbl_8048A02C;
+extern u64 lbl_8048A030[1];
 
 #pragma opt_strength_reduction reset
 #pragma push

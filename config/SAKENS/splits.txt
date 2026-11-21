@@ -828,6 +828,7 @@ auto/text_800B49B4.c:
 
 auto/text_800B6370.c:
 	.text       start:0x800B6370 end:0x800B75A8
+	.sdata2     start:0x80571DF8 end:0x80571E00
 
 auto/text_800B75A8.c:
 	.text       start:0x800B75A8 end:0x800B8218
