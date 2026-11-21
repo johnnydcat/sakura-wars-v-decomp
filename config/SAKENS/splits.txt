@@ -3955,6 +3955,7 @@ auto/text_8039E270.c:
 
 auto/text_8039EC84.c:
 	.text       start:0x8039EC84 end:0x8039F0B8
+	.sdata2     start:0x80575B98 end:0x80575BB0
 
 auto/text_8039F0B8.c:
 	.text       start:0x8039F0B8 end:0x8039F67C

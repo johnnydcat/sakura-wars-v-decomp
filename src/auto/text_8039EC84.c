@@ -31,8 +31,8 @@ static inline u8 SwapByteDC78(u8 value) {
     return value;
 }
 #pragma pop
-const f64 lbl_80575C08 = 6755399441055744.0;
-const f64 lbl_80575A28 = 4503599627370496.0;
+extern const f64 lbl_80575C08;
+extern const f64 lbl_80575A28;
 void fn_8038E6EC(s32, s32, s32, s32, s32);
 static inline u16 MergeHalfwordsE594(u16 a, u16 b) { return a | b; }
 static inline void StoreRGB5A3(u16 *dst, s32 idx, u32 g, u32 b, u32 r, u8 a) {
@@ -275,7 +275,7 @@ extern f32 lbl_80575C2C;
 typedef struct Mesh803898D0 { u32 count, unk4; void *vertices, *colors, *texcoords, *unk14, *unk18; u32 unk1c, unk20, count24; void *items; u32 unk2c, unk30, unk34; } Mesh803898D0;
 typedef struct Texture05B4 { u32 unk0; u16 width, height; u8 pad8[0x24]; void *data; u8 pad30[0x1A]; u16 format; } Texture05B4;
 typedef struct AnimTrack8039EF84 { u64 bits; s32 *curves; f32 *values; } AnimTrack8039EF84;
-void fn_8039EF84(f32 *, AnimTrack8039EF84 *, f32, f32);
+void fn_8039EF84(f32 *, const AnimTrack8039EF84 *, f32, f32);
 typedef struct { f32 x, y, z, u, v; u32 c; } Vertex8039318C;
 typedef struct { f32 x, y, z; } Vec8039318C;
 typedef struct { f32 x, y, z, w; } Vec4_803922EC;
@@ -2351,13 +2351,13 @@ u8 * fn_8039B1D8(u8 *arg0);
 #pragma dont_inline on
 void fn_8039B1F8(void);
 
-static u8 b0[0x400];
-static u8 b1[0x80];
-static u8 b2[0x60];
-static u8 b3[0x58];
-static u8 b4[0x60];
-static u8 b5[0xC0];
-static u8 b6[0x378];
+
+
+
+
+
+
+
 
 #pragma push
 #pragma global_optimizer off
@@ -2432,10 +2432,10 @@ void fn_8039B90C(s32 arg0);
 
 void fn_8039B944(s32 arg0, s32 arg1);
 
-    static const f32 lightDefaultA8039[4] = {0.0f, 0.0f, 0.0f, 1.0f};
-    static const f32 lightDefaultB8039[4] = {0.0f, 0.0f, 0.0f, 0.0f};
-    static const f32 lightDefaultC8039[8] = {0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f};
-    static const f32 lightDefaultD8039[20] = {0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f};
+    
+    
+    
+    
 #pragma cplusplus off
 void fn_8039B950(void);
 #pragma cplusplus reset
@@ -3151,7 +3151,6 @@ f32 fn_8039ECE0(const void *arg0, s32 arg1);
 f32 fn_8039ECE0(const void *arg0, s32 arg1);
 #pragma cplusplus reset
 f32 fn_8039ECE0(const void *arg0, s32 arg1) {
-    extern f32 lbl_80575B98;
     u16 raw;
     f32 fv;
     union {
@@ -3185,7 +3184,7 @@ f32 fn_8039ECE0(const void *arg0, s32 arg1) {
         break;
     }
     v <<= 0xF - M2C_FIELD(arg0, s8 *, 2);
-    return lbl_80575B98 * (f32) v;
+    return 3.0517578125e-05f * (f32) v;
 }
 #pragma scheduling reset
 typedef struct Curve8039EDB4 { u16 f0; u16 f2; u32 f4; u32 f8; } Curve8039EDB4;
@@ -3198,7 +3197,6 @@ f32 fn_8039EDB4(CurveArg8039EDB4 arg0,s32 input,f32 time,f32 end);
 #pragma cplusplus reset
 f32 fn_8039EDB4(CurveArg8039EDB4 arg0,s32 input,f32 time,f32 end) {
 #pragma dont_inline on
- extern f32 lbl_80575BA8,lbl_80575BAC;
  f32 startTime, duration;
  u32 frame;
  u32 raw0,raw1,raw2;
@@ -3215,7 +3213,7 @@ f32 fn_8039EDB4(CurveArg8039EDB4 arg0,s32 input,f32 time,f32 end) {
  if(time>end) {
  first=fn_8039ECE0((u8 *)arg0,arg1);
  second=fn_8039ECE0((u8 *)arg0,0);
- result=(time-(end-lbl_80575BA8))*(second-first)+first;
+ result=(time-(end-1.0f))*(second-first)+first;
  } else {
  first=fn_8039ECE0((u8 *)arg0,arg1);
  second=fn_8039ECE0((u8 *)arg0,arg1+1);
@@ -3228,7 +3226,7 @@ f32 fn_8039EDB4(CurveArg8039EDB4 arg0,s32 input,f32 time,f32 end) {
  raw1=rawTable;
  table=__lwbrx(&raw1,0);
  index=fn_8039EC84((u16 *)table,0,count,(u16)arg1);
- startTime=lbl_80575BAC;
+ startTime=0.0f;
  if(index!=0) {
  { s32 previous=index-1; half[1]=((u16 *)arg0->f8)[previous]; }
  frame=(u16)__lhbrx(&half[1],0);
@@ -3314,12 +3312,12 @@ f32 fn_8039EDB4(CurveArg8039EDB4 arg0,s32 input,f32 time,f32 end) {
 #pragma opt_store_scheduling on
 #pragma scheduling 750
 #pragma cplusplus off
-void fn_8039EF84(f32 *dst, AnimTrack8039EF84 *track, f32 time, f32 scale);
+void fn_8039EF84(f32 *dst, const AnimTrack8039EF84 *track, f32 time, f32 scale);
 #pragma cplusplus reset
 #pragma cplusplus off
-void fn_8039EF84(f32 *dst, AnimTrack8039EF84 *track, f32 time, f32 scale);
+void fn_8039EF84(f32 *dst, const AnimTrack8039EF84 *track, f32 time, f32 scale);
 #pragma cplusplus reset
-void fn_8039EF84(f32 *dst, AnimTrack8039EF84 *track, f32 time, f32 scale) {
+void fn_8039EF84(f32 *dst, const AnimTrack8039EF84 *track, f32 time, f32 scale) {
   s32 index;
   f32 temp1;
   union {u32 i; f32 f;} swap1;
@@ -3351,7 +3349,7 @@ void fn_8039EF84(f32 *dst, AnimTrack8039EF84 *track, f32 time, f32 scale) {
   swap2.i=__lwbrx(&temp2,0);
   *arg0=swap2.f;
   {s32 curve=*curves;
-  if(curve) { *arg0 += fn_8039EDB4((CurveArg8039EDB4)curve,index,time,scale); }
+  if(curve) { *arg0 += ((f32(*)(CurveArg8039EDB4,f32,s32,f32))fn_8039EDB4)((CurveArg8039EDB4)curve,time,index,scale); }
   }
   curves++; values++;
   }
@@ -3359,6 +3357,7 @@ void fn_8039EF84(f32 *dst, AnimTrack8039EF84 *track, f32 time, f32 scale) {
   }
   }
 }
+
 
 #pragma dont_inline on
 
@@ -4773,7 +4772,7 @@ void fn_803A5854(void *arg0);
 #pragma cplusplus reset
 void fn_803A5854(void *arg0);
 
-const f64 lbl_80575C18 = 4503601774854144.0; /* 0x4330000080000000: signed int->double bias, the game's bytes */
+extern const f64 lbl_80575C18; /* 0x4330000080000000: signed int->double bias, the game's bytes */
 #pragma cplusplus off
 f32 fn_803A58AC(s32 arg0, s32 arg1);
 #pragma cplusplus reset

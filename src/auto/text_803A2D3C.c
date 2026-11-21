@@ -4090,16 +4090,16 @@ void fn_803A2C8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, voi
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
 #pragma cplusplus off
-void fn_803A2D3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), void (*arg5)());
+void fn_803A2D3C(s32 arg0, const s32 *arg1, const s32 *arg2, s32 arg3, void (*arg4)(), void (*arg5)());
 #pragma cplusplus reset
 #pragma cplusplus off
-void fn_803A2D3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), void (*arg5)());
+void fn_803A2D3C(s32 arg0, const s32 *arg1, const s32 *arg2, s32 arg3, void (*arg4)(), void (*arg5)());
 #pragma cplusplus reset
-void fn_803A2D3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), void (*arg5)()) {
+void fn_803A2D3C(s32 arg0, const s32 *arg1, const s32 *arg2, s32 arg3, void (*arg4)(), void (*arg5)()) {
     extern u8 lbl_803DB958[];
     void (*callback5)() = arg5;
-    s32 obj2 = arg2;
-    s32 obj1 = arg1;
+    const s32 *obj2 = arg2;
+    const s32 *obj1 = arg1;
     void (*callback4)() = arg4;
     long i;
     s32 dest;
@@ -4110,31 +4110,32 @@ void fn_803A2D3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), void (*
     s32 table;
     s32 mode;
     if (!arg0 || !obj1 || !obj2 || !arg3 || !callback4 || !callback5) return;
-    mode = M2C_FIELD(obj2,s32*,0);
+    mode = obj2[0];
     arg3 += 4;
     stream = arg3;
-    arg3 = M2C_FIELD(obj2,s32*,0x1C);
+    arg3 = obj2[7];
     dest = arg0 + arg3 * 4;
-    remaining = M2C_FIELD(obj2,s32*,0x20);
-    width = M2C_FIELD(obj1,s32*,0);
-    count = M2C_FIELD(obj1,s32*,4);
-    if (mode) table = obj1 + 0x18;
+    remaining = obj2[8];
+    width = obj1[0];
+    count = obj1[1];
+    if (mode) table = (s32)(obj1 + 6);
     else table = (s32)lbl_803DB958;
     if (width >= count) {
         do {
             for (i=0; i<count && remaining>0; i++,remaining--,dest+=16)
-                fn_803A2C8C(dest,obj1,obj2,(s32)&stream,table,i,callback4,(s32)callback5);
+                fn_803A2C8C(dest,(s32)obj1,(s32)obj2,(s32)&stream,table,i,callback4,(s32)callback5);
             if (i<width) dest += (width-i)*16;
         } while (remaining>0);
         return;
     }
     do {
         for (i=0; i<width && remaining>0; i++,remaining--,dest+=16)
-            fn_803A2C8C(dest,obj1,obj2,(s32)&stream,table,i,callback4,(s32)callback5);
+            fn_803A2C8C(dest,(s32)obj1,(s32)obj2,(s32)&stream,table,i,callback4,(s32)callback5);
         for (; i<count && remaining>0; i++,remaining--,dest+=16)
-            fn_803A2C8C(dest,obj1,obj2,(s32)&stream,table,i,callback4,(s32)fn_803A2C60);
+            fn_803A2C8C(dest,(s32)obj1,(s32)obj2,(s32)&stream,table,i,callback4,(s32)fn_803A2C60);
     } while (remaining>0);
 }
+
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
