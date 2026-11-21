@@ -3267,7 +3267,9 @@ if(M2C_FIELD(entry,u8*,8)<=1) resource=NULL;
 else resource=(u8*)M2C_FIELD(entry,void**,0)+40;
 }else resource=NULL;
 }
-        animation = M2C_FIELD(resource, s32 *, 4);
+        /* case 3 keeps the animation id in eff and the second effect in animation (the original
+           variable roles: they give the allocator the target's numbering) */
+        eff = (void *)M2C_FIELD(resource, s32 *, 4);
 owner=M2C_FIELD(arg0,void**,0x2C);
 if(!M2C_FIELD(owner,void**,0x21C)) resource=NULL;
 else {
@@ -3280,7 +3282,7 @@ if(M2C_FIELD(entry,u8*,9)<=0) resource=NULL;
 else resource=(u8*)M2C_FIELD(entry,void**,4)+0;
 }else resource=NULL;
 }
-        eff = fn_801B3700(M2C_FIELD(arg0, void **, 0x2C), (s32)resource, 0x2710, 1);
+        effect2 = fn_801B3700(M2C_FIELD(arg0, void **, 0x2C), (s32)resource, 0x2710, 1);
 owner=M2C_FIELD(arg0,void**,0x2C);
 if(!M2C_FIELD(owner,void**,0x21C)) resource=NULL;
 else {
@@ -3293,7 +3295,7 @@ if(M2C_FIELD(entry,u8*,9)<=1) resource=NULL;
 else resource=(u8*)M2C_FIELD(entry,void**,4)+12;
 }else resource=NULL;
 }
-        effect2 = fn_801B3700(M2C_FIELD(arg0, void **, 0x2C), (s32)resource, 0x2710, 0);
+        animation = (s32)fn_801B3700(M2C_FIELD(arg0, void **, 0x2C), (s32)resource, 0x2710, 0);
 owner=M2C_FIELD(arg0,void**,0x2C);
 if(!M2C_FIELD(owner,void**,0x21C)) resource=NULL;
 else {
@@ -3307,7 +3309,7 @@ else resource=(u8*)M2C_FIELD(entry,void**,4)+24;
 }else resource=NULL;
 }
         eff3 = fn_801B3700(M2C_FIELD(arg0, void **, 0x2C), (s32)resource, 0x2710, 0);
-        if (res == 0 || animation == 0 || eff == NULL || effect2 == NULL || eff3 == NULL) break;
+        if (res == 0 || eff == NULL || effect2 == NULL || animation == 0 || eff3 == NULL) break;
         o = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 0x46C);
         M2C_FIELD(arg0, f32 *, 0xE0) = M2C_FIELD(o, f32 *, 0xBC);
         y=M2C_FIELD(o,f32*,0xC0); M2C_FIELD(arg0, f32 *, 0xE4) = y;
@@ -3324,16 +3326,16 @@ fn_801B27DC(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0x46C),res);
 o=M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0x46C);
 fn_801C8D28(o);
 fn_8039E9C0((u8*)o+0x150,(u8*)o+0x150,0x4000);
-fn_801B27DC(object.p,animation);
+fn_801B27DC(object.p,(s32)eff);
 fn_801B3A84(M2C_FIELD(arg0,s32*,0x2C),0x2B5C);
 fn_8039E28C(work.mtx);
 x=M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0x46C),f32*,0xBC);
 *(s32*)&work.v2.x=0;*(s32*)&work.v2.y=0;*(s32*)&work.v2.z=0;*(s32*)&work.v2.w=0;
 work.v2.x=x;
 fn_8039E338(work.mtx,work.mtx,&work.v2);
-fn_8039E270((u8*)eff+0x114,work.mtx);
-M2C_FIELD(eff,u32*,0xE8)|=2;
-fn_801B3040(effect2,M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0x46C),s32*,0x90),-1);
+fn_8039E270((u8*)effect2+0x114,work.mtx);
+M2C_FIELD(effect2,u32*,0xE8)|=2;
+fn_801B3040((void *)animation,M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0x46C),s32*,0x90),-1);
 fn_801B3040(eff3,M2C_FIELD(object.p,s32*,0x90),-1);
 if(M2C_FIELD(arg0,s32*,0xF0))fn_801B4074(M2C_FIELD(arg0,s32*,0x2C),0x2710,0x4CE,1);
 if(M2C_FIELD(arg0,s32*,0xF4))fn_801B4074(M2C_FIELD(arg0,s32*,0x2C),0x2710,0x4D8,1);
