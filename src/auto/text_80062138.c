@@ -103,10 +103,10 @@ extern u8 lbl_803E7510[];
 extern void *lbl_8056FD70;
 #pragma push
 #pragma pool_data on
-u8 lbl_8043BB28[0x18];
-static u8 selectionOptions8006CD08[0x40];
-static u8 selectionMode8006CD08[0x18];
-static u8 selectionBlend8006CD08[0x60];
+extern u8 lbl_8043BB28[0x18];
+
+
+
 #pragma pop
 extern char lbl_803B8218[];
 extern s32 lbl_805709A0;
@@ -135,16 +135,11 @@ static inline void SetQuad8002B424(QuadVertex8001D424 *v, f32 x0, f32 y0, f32 x1
     v[3].x=x1;v[3].y=y1;v[3].z=0.0f;v[3].u=1.0f;v[3].v=1.0f;v[3].color=color;
 }
 extern const f32 lbl_80571030, lbl_80571034, lbl_80571044;
-const f64 lbl_80571038 = 4503601774854144.0;
+extern const f64 lbl_80571038;
 extern const f32 lbl_805710D8, lbl_805710DC, lbl_805710E0, lbl_805710F0;
 extern const f64 lbl_805710E8;
 extern s32 lbl_8056FDA0;
-QuadVertex8001D424 lbl_803E50D8[4] = {
-    { -0.5f, 0.5f, 0.0f, 0.0f, 0.0f, 0xFFFFFFFF },
-    { -0.5f, -0.5f, 0.0f, 0.0f, 1.0f, 0xFFFFFFFF },
-    { 0.5f, 0.5f, 0.0f, 1.0f, 0.0f, 0xFFFFFFFF },
-    { 0.5f, -0.5f, 0.0f, 1.0f, 1.0f, 0xFFFFFFFF },
-};
+extern QuadVertex8001D424 lbl_803E50D8[4];
 extern const f32 lbl_80570FA8;
 static inline void FillQuad8001D424(QuadVertex8001D424 *v, void *node, f32 scale);
 static inline void FillQuadLit8001D424(QuadVertex8001D424 *v, void *node) {
@@ -6333,14 +6328,6 @@ void fn_80059F80(void *arg0, M2C_UNK arg1, M2C_UNK arg2);
 
 s32 fn_80059FE0(void);
 
-static f32 fn_80059F90(f32 arg0) {
-    u32 u;
-    f32 v;
-
-    v = arg0;
-    u = __lwbrx(&v, 0);
-    return *(f32 *) &u;
-}
 
 void fn_80059FE8(void *arg0);
 
@@ -7352,6 +7339,7 @@ s32 fn_80062494(void *arg0, void *arg1, void *arg2, void *arg3) {
 #pragma global_optimizer reset
 #pragma push
 #pragma opt_common_subs off
+#pragma opt_propagation off
 #pragma cplusplus off
 s32 fn_800626D8(void *arg0,void *arg1,s32 arg2,void *arg3);
 #pragma cplusplus reset
@@ -7366,9 +7354,9 @@ extern const f32 lbl_805716F0;
 f32 sphere[12];
 Vec4_80048EF0 segment[2], point, copy, dir, dirTmp, tmp;
 f32 fn_803A1194(void *);
-void *next;
-s32 handle;
 void *self=arg0;
+s32 handle;
+void *next;
 void *p;
 handle=M2C_FIELD(arg1,s32*,0x30);
 if(!handle) return 0;
