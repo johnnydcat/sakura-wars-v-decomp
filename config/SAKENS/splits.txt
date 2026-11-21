@@ -1368,6 +1368,7 @@ auto/text_8013E184.c:
 
 auto/text_8013E738.c:
 	.text       start:0x8013E738 end:0x8013FA10
+	.sdata2     start:0x80572E38 end:0x80572EA0
 
 auto/text_8013FA10.c:
 	.text       start:0x8013FA10 end:0x801407F4

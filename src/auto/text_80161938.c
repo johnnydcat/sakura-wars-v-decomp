@@ -1179,6 +1179,7 @@ extern "C" void fn_801635C0(void *arg0, s32 arg1, s32 arg2) {
     void *model;
     void *e;
     void *p;
+    s32 id;
     void *m;
     u32 n;
     void *base;
@@ -1188,10 +1189,10 @@ extern "C" void fn_801635C0(void *arg0, s32 arg1, s32 arg2) {
     s32 old;
     void *m3;
     u32 i;
-    s32 id;
     s32 k;
     u32 idx;
     BOOL ok;
+    u32 n2;
 
     old = M2C_FIELD(arg0, s32 *, 0x1C4);
     mode = fn_8019F8C0((void *)((s32)arg0 + 0x34));
@@ -1255,8 +1256,8 @@ extern "C" void fn_801635C0(void *arg0, s32 arg1, s32 arg2) {
     if (M2C_FIELD(arg0, void **, 0x1A4) != NULL) {
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x1A4), u32 *, 0x18) |= 0x0EF08000;
     }
-    n = M2C_FIELD(lbl_8056FFBC, u32 *, 0x224);
-    for (arg2 = 0; (u32)arg2 < n; arg2++) {
+    n2 = M2C_FIELD(lbl_8056FFBC, u32 *, 0x224);
+    for (arg2 = 0; (u32)arg2 < n2; arg2++) {
         base = (u8 *)lbl_8056FFBC + 0x64;
         u = (u32)arg2 >= M2C_FIELD(base, u32 *, 0x1C0) ? NULL : M2C_FIELD((u8 *)base + arg2 * 4, void **, 0x34);
         if (u == NULL) continue;

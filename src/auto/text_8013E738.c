@@ -6250,6 +6250,24 @@ static inline s32 UnitSlotValue2_8013E914(void *obj) {
     }
     return 0;
 }
+static inline void AddBit8013E914(s32 bit) {
+    extern void *lbl_8056FF68;
+    if (lbl_8056FF6C == 0) {
+        void *g = lbl_8056FF68;
+        s32 total = bit + M2C_FIELD(g, s32 *, 0x240);
+        if (lbl_8056FF6C == 0) {
+            M2C_FIELD(g, s32 *, 0x240) = total;
+        }
+    }
+}
+static inline void AddPosC8013E914(void *p, f32 x, f32 y, f32 z) {
+    ActorPos8013E914 *a = (ActorPos8013E914 *)p;
+    f32 nx, ny, nz;
+    nz = a->z + z;
+    ny = a->y + y;
+    nx = a->x + x;
+    SetPos8013E914(p, nx, ny, nz, 1.0f);
+}
 #pragma push
 #pragma dont_inline off
 extern "C" void fn_8013E914(void *arg0) {
@@ -6284,7 +6302,6 @@ extern "C" void fn_8013E914(void *arg0) {
     f32 d;
     f32 scale;
     s32 pressed;
-    s32 bit;
 
     n = M2C_FIELD(lbl_8056FFBC, s32 *, 0x3B4);
     base.value = (void **)((u8 *)lbl_8056FFBC + 0x228);
@@ -6461,11 +6478,7 @@ extern "C" void fn_8013E914(void *arg0) {
                         0.0f, -10000.0f, 0.0f);
             M2C_FIELD(p, u32 *, 0xA4) |= 0x8000;
             if (IsTypeCategory(M2C_FIELD(p, s32 *, 0x94), 0)) {
-                bit = 1 << M2C_FIELD(p, s32 *, 0x94);
-                if (lbl_8056FF6C == 0) {
-                    s32 total=bit+M2C_FIELD(lbl_8056FF68, s32 *, 0x240);
-                    if(lbl_8056FF6C==0) M2C_FIELD(lbl_8056FF68,s32*,0x240)=total;
-                }
+                AddBit8013E914(1 << M2C_FIELD(p, s32 *, 0x94));
             }
             if (lbl_8056FF6C == 0) {
                 M2C_FIELD(lbl_8056FF68, s32 *, 0x3C) = 0;
@@ -6479,7 +6492,7 @@ extern "C" void fn_8013E914(void *arg0) {
         for (i = 0; i < n; i++) {
             p = (ActorPos8013E914 *)base.value[i];
             if (M2C_FIELD(p, f32 *, 0xC0) < -200.0f && M2C_FIELD(p, f32 *, 0xC0) > -360.0f) {
-                AddPos8013E914(p, 0.0f, -0.5f, 0.0f);
+                AddPosC8013E914(p, 0.0f, -0.5f, 0.0f);
             }
         }
         if (M2C_FIELD(lbl_8056FFBC, s32 *, 0x10) != 2) {
@@ -7637,3 +7650,14 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma opt_common_subs reset
 extern u8 lbl_803F9958[];
 extern f32 lbl_805724C0;
+/* named .sdata2 pool of this file, defined at its end so references stay named */
+extern const f32 lbl_80572E80 = 34.0f;
+extern const f32 lbl_80572E84 = 230.0f;
+extern const f32 lbl_80572E88 = 235.0f;
+extern const f32 lbl_80572E8C = 265.0f;
+extern const f32 lbl_80572E90 = -260.0f;
+#pragma force_active on
+extern const f32 lbl_80572E94 = 0.0f;
+#pragma force_active reset
+extern const f32 lbl_80572E98 = -3000.0f;
+extern const f32 lbl_80572E9C = 3000.0f;
