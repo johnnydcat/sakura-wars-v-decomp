@@ -469,6 +469,11 @@ void fn_801F151C(void *arg0) {
     extern void *lbl_8043B948[4];
     u8 *cursor;
     s32 data;
+    s32 i0;
+    s32 r0;
+    u8 *q;
+    u8 *qa;
+    s32 ib;
 
 
     switch (M2C_FIELD(arg0, s32 *, 0x1C0)) {
@@ -476,22 +481,18 @@ void fn_801F151C(void *arg0) {
         M2C_FIELD(arg0, u32 *, 4) |= 0x40000000;
         return;
     case 0: {
-        struct {u8 *p;} q;
-        s32 i;
-        s32 r;
-        for (q.p = arg0, i = 0; i < M2C_FIELD(arg0, s32 *, 0x1B8); q.p += 4, i++) {
-            r = fn_8001BB14(0xD0);
-            if (r != 0) {
-                r = fn_8001A024(r, lbl_805743D8);
+        for (qa = arg0, i0 = 0; i0 < M2C_FIELD(arg0, s32 *, 0x1B8); qa += 4, i0++) {
+            r0 = fn_8001BB14(0xD0);
+            if (r0 != 0) {
+                r0 = fn_8001A024(r0, lbl_805743D8);
             }
-            M2C_FIELD(q.p, s32 *, 0x5C) = r;
-            if (r == 0) goto error;
+            M2C_FIELD(qa, s32 *, 0x5C) = r0;
+            if (r0 == 0) goto error;
         }
         M2C_FIELD(arg0, s32 *, 0x1CC) = 0;
         M2C_FIELD(arg0, s32 *, 0x1C0) = 1;
     }
     case 1: {
-        u8 *q;
         s32 j;
         s32 i;
         s32 r;
@@ -552,7 +553,7 @@ void fn_801F151C(void *arg0) {
             if (*M2C_FIELD(q, u32 **, 0x3C) & 0x80000000) return;
         }
         if (fn_801E4294(M2C_FIELD(arg0, s32 *, 0x6C)) == 0) return;
-        for (cursor = arg0, i = 0; i < M2C_FIELD(arg0, s32 *, 0x1B8); cursor += 4, i++) {
+        for (cursor = arg0, ib = 0; ib < M2C_FIELD(arg0, s32 *, 0x1B8); cursor += 4, ib++) {
             if (fn_8001AC78(M2C_FIELD(cursor, s32 *, 0x5C), M2C_FIELD(cursor, s32 *, 0x3C), 0, 0, 0, 0) == 0) {
                 fn_800179FC(arg0, lbl_803C7628 + 0x37);
                 M2C_FIELD(arg0, s32 *, 0x1C0) = -1;

@@ -6420,17 +6420,17 @@ static inline void *GetTableEntry_80140C68(void *list, u32 index) {
 #pragma cplusplus off
 #pragma cplusplus off
 #pragma cplusplus off
-M2C_UNK fn_80140C68(void *arg0, s32 arg1, s32 arg2, void * __restrict arg3, Cmd40C68 * __restrict arg4, s32 arg5);
+M2C_UNK fn_80140C68(void *arg0, s32 arg1, s32 arg2, const void *arg3, const Cmd40C68 *arg4, s32 arg5);
 #pragma cplusplus reset
-M2C_UNK fn_80140C68(void *arg0, s32 arg1, s32 arg2, void * __restrict arg3, Cmd40C68 * __restrict arg4, s32 arg5) {
+M2C_UNK fn_80140C68(void *arg0, s32 arg1, s32 arg2, const void *arg3, const Cmd40C68 *arg4, s32 arg5) {
     M2C_UNK fn_801A3494();
     u32 index;
     void **table;
     void *entry;
     void *obj;
-#define CALL(f) return ((M2C_UNK (*)(void *, s32, s32, Cmd40C68 *)) (f))(arg0, arg1, arg2, arg4)
+#define CALL(f) return ((M2C_UNK (*)(void *, s32, s32, Cmd40C68 *)) (f))(arg0, arg1, arg2, (Cmd40C68 *)arg4)
 
-    entry = GetTableEntry_80140C68(arg3, arg4->ids[arg5]);
+    entry = GetTableEntry_80140C68((void*)arg3, arg4->ids[arg5]);
     switch (M2C_FIELD(entry, s32 *, 0x1C)) {
     case 1: case 0xC351: CALL(fn_80128C8C);
     case 2: case 0xC352: CALL(fn_8011D690);
@@ -6539,12 +6539,12 @@ M2C_UNK fn_80140C68(void *arg0, s32 arg1, s32 arg2, void * __restrict arg3, Cmd4
         if (arg4->state == 0) {
             obj = ((void *(*)(s32))fn_8001787C)(0x4CC);
             if (obj != NULL) {
-                return ((M2C_UNK (*)(void *, void *, s32, s32, Cmd40C68 *))fn_801A3E10)(obj, arg0, arg1, arg2, arg4);
+                return ((M2C_UNK (*)(void *, void *, s32, s32, Cmd40C68 *))fn_801A3E10)(obj, arg0, arg1, arg2, (Cmd40C68 *)arg4);
             }
         } else if (arg4->state == 1) {
             obj = ((void *(*)(s32))fn_8001787C)(0x4D4);
             if (obj != NULL) {
-                return fn_801A3494(obj, arg0, arg1, arg2, arg4);
+                return fn_801A3494(obj, arg0, arg1, arg2, (Cmd40C68 *)arg4);
             }
         } else {
             return 0;
