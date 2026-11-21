@@ -103,10 +103,7 @@ extern u8 lbl_803E7510[];
 extern void *lbl_8056FD70;
 #pragma push
 #pragma pool_data on
-u8 lbl_8043BB28[0x18];
-static u8 selectionOptions8006CD08[0x40];
-static u8 selectionMode8006CD08[0x18];
-static u8 selectionBlend8006CD08[0x60];
+extern u8 lbl_8043BB28[0x18];
 #pragma pop
 extern char lbl_803B8218[];
 extern s32 lbl_805709A0;
@@ -135,16 +132,11 @@ static inline void SetQuad8002B424(QuadVertex8001D424 *v, f32 x0, f32 y0, f32 x1
     v[3].x=x1;v[3].y=y1;v[3].z=0.0f;v[3].u=1.0f;v[3].v=1.0f;v[3].color=color;
 }
 extern const f32 lbl_80571030, lbl_80571034, lbl_80571044;
-const f64 lbl_80571038 = 4503601774854144.0;
+extern const f64 lbl_80571038;
 extern const f32 lbl_805710D8, lbl_805710DC, lbl_805710E0, lbl_805710F0;
 extern const f64 lbl_805710E8;
 extern s32 lbl_8056FDA0;
-QuadVertex8001D424 lbl_803E50D8[4] = {
-    { -0.5f, 0.5f, 0.0f, 0.0f, 0.0f, 0xFFFFFFFF },
-    { -0.5f, -0.5f, 0.0f, 0.0f, 1.0f, 0xFFFFFFFF },
-    { 0.5f, 0.5f, 0.0f, 1.0f, 0.0f, 0xFFFFFFFF },
-    { 0.5f, -0.5f, 0.0f, 1.0f, 1.0f, 0xFFFFFFFF },
-};
+extern QuadVertex8001D424 lbl_803E50D8[4];
 extern const f32 lbl_80570FA8;
 static inline void FillQuad8001D424(QuadVertex8001D424 *v, void *node, f32 scale);
 static inline void FillQuadLit8001D424(QuadVertex8001D424 *v, void *node) {
@@ -192,7 +184,6 @@ extern const Params8006C694 lbl_803B84D8;
 typedef struct Dialog80066FA4 { u8 pad[0xF4]; void *controls[19]; } Dialog80066FA4;
 extern u8 lbl_803E74C0[];
 extern f32 lbl_803E74B0[4];
-extern s8 lbl_8056FDD8;
 extern const f32 lbl_80571768;
 typedef struct Unk80044218 { u32 flags; u8 pad4[0x28]; void *data; s32 angles[4]; f32 current[4], start[4], end[4]; u32 index; void *key; f32 duration, elapsed; } Unk80044218;
 extern u8 lbl_8043B9E8[48];
@@ -7493,6 +7484,7 @@ static u8 lbl_8043BA68[108];
 #pragma opt_propagation off
 #pragma dont_inline off
 extern "C" void *fn_80066FA4(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
+static s8 lbl_8056FDD8;
 void *fn_8037EEDC(void*,s32,u32);
 void fn_80069C8C(void*); void fn_80067EE0(void*,s32);
 M2C_UNK fn_80067C34(void*,void*);
@@ -7888,6 +7880,7 @@ void fn_80067E64(void *arg0, s32 arg1, s32 arg2) {
 #pragma use_lmw_stmw off
 #pragma push
 #pragma optimization_level 4
+#pragma opt_propagation off
 #pragma dont_inline off
 #pragma cplusplus off
 void fn_80067EE0(void *arg0,s32 arg1);
@@ -7900,9 +7893,25 @@ extern "C" void fn_80067EE0(void *arg0,s32 arg1) {
 extern const u8 lbl_803B8170[];
 Unk80065930Pair sp28,sp20,sp18,sp10,sp8;
 void *obj,*value,*p;
+struct SelPod7EE0 { const u8 *name; s32 value; s32 one; };
 static SelEntry80066FA4 sAll80067EE0[1] = { SelEntry80066FA4(lbl_803B8170,0) };
-static SelEntry80066FA4 sTwo80067EE0[2] = { SelEntry80066FA4(lbl_803B8170+27,-1), SelEntry80066FA4(lbl_803B8170+32,1) };
-static SelEntry80066FA4 sFour80067EE0[4] = { SelEntry80066FA4(lbl_803B8170+27,-1), SelEntry80066FA4(lbl_803B8170+41,2), SelEntry80066FA4(lbl_803B8170+50,4), SelEntry80066FA4(lbl_803B8170+56,6) };
+static SelPod7EE0 sTwo80067EE0[2]; static s8 gTwo7EE0;
+if(!gTwo7EE0){ SelPod7EE0 *t; const u8 *s,*m27,*m32;
+s=lbl_803B8170;m27=s+27;m32=s+32;
+sTwo80067EE0[0].name=m27;
+t=sTwo80067EE0;
+t[0].value=-1;t[0].one=1;
+t[1].name=m32;t[1].value=1;t[1].one=1;
+gTwo7EE0=1;}
+static SelPod7EE0 sFour80067EE0[4]; static s8 gFour7EE0;
+if(!gFour7EE0){ SelPod7EE0 *e; const u8 *n27,*n41,*n50,*n56;
+n27=lbl_803B8170+27;n41=lbl_803B8170+41;n50=lbl_803B8170+50;n56=lbl_803B8170+56;
+e=sFour80067EE0;
+sFour80067EE0[0].name=n27;e[0].value=-1;e[0].one=1;
+e[1].name=n41;e[1].value=2;e[1].one=1;
+e[2].name=n50;e[2].value=4;e[2].one=1;
+e[3].name=n56;e[3].value=6;e[3].one=1;
+gFour7EE0=1;}
 if(!M2C_FIELD(arg0,void**,0xF8)){
 p=fn_8001787C(0x140);
 if(p) p=fn_80065304(p,(s32)arg0,-0x283B,(s32)(lbl_803B8170+0x45),1);

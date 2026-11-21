@@ -464,6 +464,8 @@ auto/text_8006633C.c:
 
 auto/text_80066FA4.c:
 	.text       start:0x80066FA4 end:0x80068988
+	.bss        start:0x8043BA68 end:0x8043BB28
+	.sbss       start:0x8056FDD8 end:0x8056FDE0
 
 auto/text_80068988.c:
 	.text       start:0x80068988 end:0x80069C8C
@@ -1098,6 +1100,7 @@ auto/text_800FBDE4.c:
 
 auto/text_800FBF54.c:
 	.text       start:0x800FBF54 end:0x800FD364
+	.rodata     start:0x803BC680 end:0x803BC810
 
 auto/text_800FD364.c:
 	.text       start:0x800FD364 end:0x800FD7E8

@@ -2267,6 +2267,7 @@ case 80:fn_801C19C8(obj,6);M2C_FIELD(arg0,s32*,0x8c)=-1;break;
 #pragma scheduling reset
 
 #pragma push
+#pragma opt_propagation off
 #pragma cplusplus off
 void fn_800FCB24(void *arg0, s32 arg1);
 #pragma cplusplus reset
@@ -2283,11 +2284,12 @@ void fn_800FCB24(void *arg0, s32 arg1) {
     M2C_UNK fn_8036AEF4(s32, s32);
     V3_800FCB24 w;
     V4_800FCB24 q;
-    void **list;
     void *owner;
-    void *obj;
-    f32 *pw;
+    void *owner2;
+    void **list;
     s32 v;
+    f32 *pw;
+    void *obj;
     void *eff;
     u32 i;
     s32 j;
@@ -2345,16 +2347,16 @@ void fn_800FCB24(void *arg0, s32 arg1) {
         }
         break;
     case 0xD:
-        owner = M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x46C);
-        if (!M2C_FIELD(owner, void **, 0x21C)) table = 0;
+        owner2 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x46C);
+        if (!M2C_FIELD(owner2, void **, 0x21C)) table = 0;
         else {
-            index = fn_801B2D10(owner, 2);
-            table = M2C_FIELD(owner, void **, 0x21C);
+            index = fn_801B2D10(owner2, 2);
+            table = M2C_FIELD(owner2, void **, 0x21C);
             if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) entry = 0;
             else entry = (u8 *)M2C_FIELD(table, void **, 0x1C) + index * 12;
             if (entry) { if (!M2C_FIELD(entry, u8 *, 8)) table = 0; else table = M2C_FIELD(entry, void **, 0); } else table = 0;
         }
-        fn_8036AEF4(M2C_FIELD(owner, s32 *, 0x1A8), M2C_FIELD(table, s32 *, 4));
+        fn_8036AEF4(M2C_FIELD(owner2, s32 *, 0x1A8), M2C_FIELD(table, s32 *, 4));
         break;
     }
 }
