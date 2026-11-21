@@ -1940,6 +1940,8 @@ auto/text_801F0B34.c:
 
 auto/text_801F11C8.c:
 	.text       start:0x801F11C8 end:0x801F3EF4
+	.data       start:0x804096A0 end:0x804096C8
+	.sdata2     start:0x805743D8 end:0x80574488
 
 auto/text_801F3EF4.c:
 	.text       start:0x801F3EF4 end:0x801F72B8

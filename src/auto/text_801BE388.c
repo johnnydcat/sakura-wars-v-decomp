@@ -7000,30 +7000,31 @@ s32 fn_801C0458(void *arg0, void *arg1);
 #pragma cplusplus off
 s32 fn_801C0458(void *arg0, void *arg1);
 #pragma cplusplus reset
+#pragma push
+#pragma opt_propagation off
 s32 fn_801C0458(void *arg0, void *arg1) {
     extern s32 lbl_8056FF68;
-    s32 ret;
-    s32 ib;
     s32 ia;
-    u32 b;
+    s32 ib;
+    s32 ret;
     u32 a;
+    u32 b;
+    u32 bf;
     u32 *tbl;
-
     ret = 0;
     ib = M2C_FIELD(arg1, s32 *, 0x454) + 0xB0;
     ia = M2C_FIELD(arg0, s32 *, 0x454) + 0xB0;
     tbl = (u32 *) lbl_8056FF68;
     b = tbl[ib];
-    arg0 = (void *) tbl[ia];
-    a = (u32) arg0;
-    if ((a & 0xF) == (b & 0xF)) {
+    a = tbl[ia];
+    bf = b & 0xF;
+    if ((a & 0xF) == bf) {
         b = (b >> 4) & 0xF;
-        if (((a >> 4) & 0xF) == b) {
-            ret = 1;
-        }
+        if (((a >> 4) & 0xF) == b) ret = 1;
     }
     return ret;
 }
+#pragma pop
 #pragma opt_lifetimes reset
 
 #pragma push
