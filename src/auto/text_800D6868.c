@@ -4117,13 +4117,10 @@ void *fn_800D6868(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 #pragma dont_inline off
 #pragma dont_inline off
 #pragma dont_inline off
-static inline void MenuClearPads2D6918(void **pads, void *self) {
-    M2C_FIELD(self, s32 *, 0x4C) = M2C_FIELD(self, s32 *, 0x4C) + 1;
-    M2C_FIELD(pads[0], s32 *, 0x40) = 0;
-    M2C_FIELD(pads[1], s32 *, 0x40) = 0;
-    M2C_FIELD(pads[2], s32 *, 0x40) = 0;
-    M2C_FIELD(pads[3], s32 *, 0x40) = 0;
-}
+/* the pads are cleared through an inline getter in a loop: the array base is then a late backend temp
+   (the target colours it before the element loads) */
+extern void *lbl_8043B948[4];
+static inline void *GetPadD6918(s32 i) { return lbl_8043B948[i]; }
 void fn_800D6918(void *self) {
 
 extern Triple lbl_803ED2E8;
@@ -4484,7 +4481,7 @@ extern const f32 lbl_80572088,lbl_8057208C;
     case 0xC81:
         if (!(M2C_FIELD(M2C_FIELD(arg0,void**,0x70),u32*,4) & 0x80000000)) {
             fn_8001788C((s32)arg0,(void*)(lbl_803BA128 + 0xB9));
-            MenuClearPads2D6918(lbl_8043B948, arg0);
+            {s32 i; M2C_FIELD(arg0,s32*,0x4C)++; for(i=0;i<4;i++){void *pad=GetPadD6918(i); M2C_FIELD(pad,s32*,0x40)=0;}}
             lbl_8056FCE8 = 1;
             fn_80019518();
         }
@@ -5743,6 +5740,25 @@ void *fn_800D94D8(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma push
+#pragma auto_inline off
+void *fn_800D9538(void *arg0, s32 arg1) {
+    s32 fn_80010EB0(void);
+    M2C_UNK fn_800177E8(void *, s32);
+    extern u8 lbl_803ED4E0[];
+
+    fn_800177E8(arg0, arg1);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803ED4E0;
+    M2C_FIELD(arg0, s32 *, 0) = 0x20575353;
+    M2C_FIELD(arg0, s32 *, 0x34) = 0;
+    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x34) = fn_80010EB0();
+    M2C_FIELD(arg0, u32 *, 4) |= 0x80000000;
+    return arg0;
+}
+#pragma pop
+
 void *fn_800D95A4(void *arg0, s32 arg1) {
     M2C_UNK fn_8037D388(s32, s32, s32);
     M2C_UNK fn_80017824(void *, s32);
@@ -5794,24 +5810,6 @@ void fn_800D9654(void *arg0) {
     }
 }
 
-#pragma push
-#pragma auto_inline off
-void *fn_800D9538(void *arg0, s32 arg1) {
-    s32 fn_80010EB0(void);
-    M2C_UNK fn_800177E8(void *, s32);
-    extern u8 lbl_803ED4E0[];
-
-    fn_800177E8(arg0, arg1);
-    M2C_FIELD(arg0, void **, 0x10) = lbl_803ED4E0;
-    M2C_FIELD(arg0, s32 *, 0) = 0x20575353;
-    M2C_FIELD(arg0, s32 *, 0x34) = 0;
-    M2C_FIELD(arg0, s32 *, 0x38) = 0;
-    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x34) = fn_80010EB0();
-    M2C_FIELD(arg0, u32 *, 4) |= 0x80000000;
-    return arg0;
-}
-#pragma pop
 
 void fn_800D96DC(s32 arg0) {
     void *fn_8001787C(s32);
@@ -5996,6 +5994,24 @@ void *fn_800D9AD0(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma push
+#pragma auto_inline off
+void *fn_800D9B30(void *arg0, s32 arg1) {
+    M2C_UNK fn_800177E8(void *, s32);
+    extern u8 lbl_803ED560[];
+    extern s32 lbl_8056FEC8;
+
+    fn_800177E8(arg0, arg1);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803ED560;
+    M2C_FIELD(arg0, s32 *, 0) = 0x43545053;
+    M2C_FIELD(arg0, s32 *, 0x34) = 0;
+    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    M2C_FIELD(arg0, u32 *, 4) |= 0x20000000;
+    lbl_8056FEC8 = (s32) arg0;
+    return arg0;
+}
+#pragma pop
+
 void *fn_800D9B94(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
@@ -6033,23 +6049,6 @@ void fn_800D9C04(void *arg0) {
     }
 }
 
-#pragma push
-#pragma auto_inline off
-void *fn_800D9B30(void *arg0, s32 arg1) {
-    M2C_UNK fn_800177E8(void *, s32);
-    extern u8 lbl_803ED560[];
-    extern s32 lbl_8056FEC8;
-
-    fn_800177E8(arg0, arg1);
-    M2C_FIELD(arg0, void **, 0x10) = lbl_803ED560;
-    M2C_FIELD(arg0, s32 *, 0) = 0x43545053;
-    M2C_FIELD(arg0, s32 *, 0x34) = 0;
-    M2C_FIELD(arg0, s32 *, 0x38) = 0;
-    M2C_FIELD(arg0, u32 *, 4) |= 0x20000000;
-    lbl_8056FEC8 = (s32) arg0;
-    return arg0;
-}
-#pragma pop
 
 void fn_800D9C6C(s32 arg0) {
     void *fn_8001787C(s32);

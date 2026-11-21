@@ -295,6 +295,7 @@ void fn_80209AF4(void *arg0)
   s32 tb;
   s32 tc;
   s32 td;
+  s8 *new_var2; /* (perm2) a second web for q: it then stays a named value coloured first */
   s32 te;
   void *obj;
   void *table;
@@ -348,6 +349,7 @@ void fn_80209AF4(void *arg0)
       goto send;
     }
       value = VariantInt((Variant *) (((u8 *) arg0) + 40));
+      new_var2 = (s8 *) q;
       if (value != ((M2C_FIELD(manager, void **, 0xb0)) ? (M2C_FIELD((M2C_FIELD(manager, void **, 0xb0)), u16 *, 10)) : (0)))
     {
       goto send;
@@ -364,7 +366,7 @@ void fn_80209AF4(void *arg0)
       goto send;
     }
       value = VariantInt((Variant *) (((u8 *) arg0) + 100));
-      if (value != (M2C_FIELD(q, s32 *, 0xf0)))
+      if (value != (*((s32 *) (new_var2 + 0xf0))))
     {
       goto send;
     }
