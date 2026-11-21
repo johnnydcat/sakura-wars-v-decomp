@@ -949,6 +949,7 @@ auto/text_800E21C8.c:
 
 auto/text_800E22D4.c:
 	.text       start:0x800E22D4 end:0x800E2E9C
+	.data       start:0x803F6FC0 end:0x803F7040
 
 auto/text_800E2E9C.c:
 	.text       start:0x800E2E9C end:0x800E3D24
