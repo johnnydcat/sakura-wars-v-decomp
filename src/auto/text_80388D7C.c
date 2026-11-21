@@ -1712,6 +1712,7 @@ void fn_8038A7F0(void *arg0, void *arg1) {
     s32 cnt;
     f32 *cfg;
 
+    boff.value = 0;
     n = M2C_FIELD(arg0, s32 *, 0x1C);
     cnt = 0;
     {
@@ -1726,8 +1727,7 @@ void fn_8038A7F0(void *arg0, void *arg1) {
     }
     }
     size = cnt * 16;
-    buf1 = (u8 *)fn_80388CAC(size);
-    buf2 = (u8 *)fn_80388CAC(size);
+    {struct {u8 *p;} w1, w2; w2.p = 0; w1.p = (u8 *)fn_80388CAC(size); w2.p = (u8 *)fn_80388CAC(size); buf1 = w1.p; buf2 = w2.p;}
     cfg = (f32 *)lbl_8056E558;
     col = *(V4M *)&cfg[0x50 / 4];
     s = cfg[0x30 / 4];

@@ -5777,6 +5777,7 @@ void fn_8027E224(void *arg0);
 void fn_8027E224(void *arg0) {
     s32 fn_80270BDC(s32);
     void fn_8027E31C(void *);
+    s32 cl;
     void *self;
     u8 *temp_r30;
     s32 *temp_r29;
@@ -5801,10 +5802,15 @@ void fn_8027E224(void *arg0) {
             if (var_r6 >= 0) {
                 temp_r3 = M2C_FIELD(self, s32 *, 0x1FEC);
                 temp_r4 = (s32) self + 0x1FD8;
-                temp_r3 = M2C_FIELD((s32) self + temp_r3 * 0x74, s32 *, 0x1408);
-                temp_r3 = M2C_FIELD(temp_r4 + temp_r3 * 0x44, s32 *, 0x20);
-                if (-1 != (temp_r3 >= 0 ? temp_r3 : -1)) {
-                    M2C_FIELD(temp_r30, s32 *, 0xDAC) = var_r6 + temp_r3;
+                temp_r3 = temp_r3 * 0x74;
+                temp_r3 = (s32) self + temp_r3;
+                temp_r3 = M2C_FIELD(temp_r3, s32 *, 0x1408);
+                temp_r3 = temp_r3 * 0x44;
+                temp_r3 = temp_r4 + temp_r3;
+                temp_r3 = M2C_FIELD(temp_r3, s32 *, 0x20);
+                cl = temp_r3 >= 0 ? temp_r3 : -1;
+                if (-1 != cl) {
+                    M2C_FIELD(temp_r30, s32 *, 0xDAC) = var_r6 + cl;
                     var_r5 = 1;
                 }
             }

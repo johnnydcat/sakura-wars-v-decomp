@@ -3812,6 +3812,7 @@ extern "C" void fn_8011052C(void *arg0) {
     void *table;
     void *entry;
     void *manager;
+    void *e3;
 
     switch (M2C_FIELD(arg0, s32 *, 0x34)) {
     case 0: {
@@ -3937,10 +3938,10 @@ extern "C" void fn_8011052C(void *arg0) {
                         else res = M2C_FIELD(entry, s32 *, 4);
                     } else res = 0;
                 }
-                e1 = fn_801B3700(M2C_FIELD(arg0, void **, 0x2C), res, 0x30D41, 1);
+                e3 = fn_801B3700(M2C_FIELD(arg0, void **, 0x2C), res, 0x30D41, 1);
                 fn_801C8D28(o);
-                fn_8039E270((u8 *)e1 + 0x114, (u8 *)o + 0x150);
-                M2C_FIELD(e1, u32 *, 0xE8) |= 2;
+                fn_8039E270((u8 *)e3 + 0x114, (u8 *)o + 0x150);
+                M2C_FIELD(e3, u32 *, 0xE8) |= 2;
                 owner = M2C_FIELD(arg0, void **, 0x2C);
                 if (!M2C_FIELD(owner, void **, 0x21C)) res = 0;
                 else {
@@ -3959,8 +3960,8 @@ extern "C" void fn_8011052C(void *arg0) {
                 M2C_FIELD(e2, u32 *, 0xE8) |= 2;
                 fn_801C19C8(M2C_FIELD(arg0, void **, 0x2C), 0x14);
             } else {
-                e1 = (void *)fn_801B4334(M2C_FIELD(arg0, s32 *, 0x2C), 0x30D41);
-                ((UnkSelectionOwner *)e1)->selection.v06(M2C_FIELD(arg0, s32 *, 0x40) + 0x3DD);
+                e3 = (void *)fn_801B4334(M2C_FIELD(arg0, s32 *, 0x2C), 0x30D41);
+                ((UnkSelectionOwner *)e3)->selection.v06(M2C_FIELD(arg0, s32 *, 0x40) + 0x3DD);
                 owner = M2C_FIELD(arg0, void **, 0x2C);
                 if (!M2C_FIELD(owner, void **, 0x21C)) res = 0;
                 else {
@@ -3978,7 +3979,7 @@ extern "C" void fn_8011052C(void *arg0) {
                 fn_8039E270((u8 *)e2 + 0x114, (u8 *)o + 0x150);
                 M2C_FIELD(e2, u32 *, 0xE8) |= 2;
             }
-            ((UnkSelectionOwner *)e1)->selection.v03(M2C_FIELD(arg0, s32 *, 0x40) + 0x3DE, 1);
+            ((UnkSelectionOwner *)e3)->selection.v03(M2C_FIELD(arg0, s32 *, 0x40) + 0x3DE, 1);
             M2C_FIELD(arg0, ActorVt **, 0x2C)->v44(0x1B, 0, -1);
             M2C_FIELD(arg0, u32 *, 0x40)++;
             if (M2C_FIELD(arg0, u32 *, 0x40) < M2C_FIELD(arg0, u32 *, 0x3C)) {
