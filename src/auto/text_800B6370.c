@@ -3097,10 +3097,14 @@ s32 fn_800B735C(void *arg0, void *arg1, s32 arg2, u32 *arg3);
 #pragma cplusplus off
 s32 fn_800B735C(void *arg0, void *arg1, s32 arg2, u32 *arg3);
 #pragma cplusplus reset
+/* k is a counter nobody reads; the target keeps its increments (opt_dead_assignments off) */
+#pragma push
+#pragma opt_dead_assignments off
 s32 fn_800B735C(void *arg0, void *arg1, s32 arg2, u32 *arg3) {
     void fn_8039E2A8(s32, void *, void *);
     u8 *p = arg0;
-    u8 i;
+    s32 i;
+    u8 k = 0;
     s32 j;
     u32 c;
     u32 a;
@@ -3121,12 +3125,14 @@ s32 fn_800B735C(void *arg0, void *arg1, s32 arg2, u32 *arg3) {
                 arg3[j] = ((u32 *)(p + 0x84))[j];
             }
         }
+        k++;
         p += 8;
         arg3 += 2;
     }
     fn_8039E2A8(arg2, (u8 *)arg0 + 0x14, arg1);
     return 1;
 }
+#pragma pop
 
 #pragma cplusplus off
 void fn_800B74E0(void *arg0, void *arg1);

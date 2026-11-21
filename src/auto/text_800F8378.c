@@ -2009,9 +2009,22 @@ void fn_800F8CA8(void *arg0) {
 #pragma cplusplus off
 void fn_800F8CE0(void *arg0);
 #pragma cplusplus reset
+/* Same hand-unrolled loop as fn_800F5CFC (see the note there); optimization_level 3 undoes the leaked pragma state. */
+#pragma push
+#pragma optimization_level 3
+#pragma opt_unroll_loops off
+#pragma ppc_unroll_speculative off
+#pragma ppc_unroll_factor_limit 1
+#pragma ppc_unroll_instructions_limit 1
 void fn_800F8CE0(void *arg0) {
     extern s32 lbl_8056FFBC;
-    struct { u32 value; } index;
+    u32 m;
+    void **list;
+    u32 n;
+    void **p;
+    u8 *e0, *e1, *e2, *e3, *e4, *e5, *e6, *e7;
+    u32 v0, v1, v2, v3, v4, v5, v6, v7;
+    u32 i;
 
     fn_8018CEA4(arg0);
     if (M2C_FIELD(arg0, u32 *, 0x4) & 0x40000000) {
@@ -2023,15 +2036,32 @@ void fn_800F8CE0(void *arg0) {
     if (M2C_FIELD(arg0, f32 *, 0x64) <= M2C_FIELD(arg0, f32 *, 0x90)) {
         return;
     }
-    {
-        void **list = (void **)(lbl_8056FFBC + 0xBB4);
-        u32 n = ((u32 *)list)[-1];
-        for (index.value = 0; index.value < n; index.value++) {
-            M2C_FIELD(list[index.value], u32 *, 0xB0) |= 1;
+    list = (void **)(lbl_8056FFBC + 0xBB4);
+    n = M2C_FIELD(lbl_8056FFBC, u32 *, 0xBB0);
+    i = 0;
+    if ((s32)n != 0) {
+        m = n - 8;
+        if (n > 8) {
+            for (p = list; i < m; i += 8) {
+                e0 = p[0]; v0 = M2C_FIELD(e0, u32 *, 0xB0); v0 |= 1; M2C_FIELD(e0, u32 *, 0xB0) = v0;
+                e1 = p[1]; v1 = M2C_FIELD(e1, u32 *, 0xB0); v1 |= 1; M2C_FIELD(e1, u32 *, 0xB0) = v1;
+                e2 = p[2]; v2 = M2C_FIELD(e2, u32 *, 0xB0); v2 |= 1; M2C_FIELD(e2, u32 *, 0xB0) = v2;
+                e3 = p[3]; v3 = M2C_FIELD(e3, u32 *, 0xB0); v3 |= 1; M2C_FIELD(e3, u32 *, 0xB0) = v3;
+                e4 = p[4]; v4 = M2C_FIELD(e4, u32 *, 0xB0); v4 |= 1; M2C_FIELD(e4, u32 *, 0xB0) = v4;
+                e5 = p[5]; v5 = M2C_FIELD(e5, u32 *, 0xB0); v5 |= 1; M2C_FIELD(e5, u32 *, 0xB0) = v5;
+                e6 = p[6]; v6 = M2C_FIELD(e6, u32 *, 0xB0); v6 |= 1; M2C_FIELD(e6, u32 *, 0xB0) = v6;
+                e7 = p[7]; v7 = M2C_FIELD(e7, u32 *, 0xB0); v7 |= 1; M2C_FIELD(e7, u32 *, 0xB0) = v7;
+                p += 8;
+            }
+        }
+        for (p = &list[i]; i < n; i++) {
+            M2C_FIELD(*p, u32 *, 0xB0) |= 1;
+            p++;
         }
     }
     M2C_FIELD(arg0, s32 *, 0x88)++;
 }
+#pragma pop
 #pragma opt_common_subs reset
 #pragma push
 #pragma dont_inline on

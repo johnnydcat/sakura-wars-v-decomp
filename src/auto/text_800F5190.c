@@ -1740,12 +1740,25 @@ void *fn_800F5CA0(void *arg0, void *owner, s32 type, s32 arg2, s32 arg3) {
 #pragma cplusplus off
 void fn_800F5CFC(void *arg0);
 #pragma cplusplus reset
+/* The 8x-unrolled flag loop written out by hand (byte-exact hack): the compiler's own unroller numbers the
+   loop pointer and n - 8 the other way round. Target order needs the per-copy values (e*, v*) numbered below
+   p < n < list < m, and i lowest, so the declaration order below matters; the pragmas keep mwcc from
+   unrolling these loops again. Source meaning: for (i = 0; i < n; i++) list[i]->flags(0xB0) |= 1; */
+#pragma push
+#pragma opt_unroll_loops off
+#pragma ppc_unroll_speculative off
+#pragma ppc_unroll_factor_limit 1
+#pragma ppc_unroll_instructions_limit 1
 void fn_800F5CFC(void *arg0) {
     extern s32 lbl_8056FFBC;
     extern const f32 lbl_8057241C;
+    u32 m;
     void **list;
     u32 n;
-    struct {u32 value;} index;
+    void **p;
+    u8 *e0, *e1, *e2, *e3, *e4, *e5, *e6, *e7;
+    u32 v0, v1, v2, v3, v4, v5, v6, v7;
+    u32 i;
 
     fn_8018CEA4(arg0);
     if (M2C_FIELD(arg0, u32 *, 0x4) & 0x40000000) {
@@ -1758,12 +1771,31 @@ void fn_800F5CFC(void *arg0) {
         return;
     }
     list = (void **)(lbl_8056FFBC + 0xBB4);
-    n = ((u32 *)list)[-1];
-    for (index.value = 0; index.value < n; index.value++) {
-        M2C_FIELD(list[index.value], u32 *, 0xB0) |= 1;
+    n = M2C_FIELD(lbl_8056FFBC, u32 *, 0xBB0);
+    i = 0;
+    if ((s32)n != 0) {
+        m = n - 8;
+        if (n > 8) {
+            for (p = list; i < m; i += 8) {
+                e0 = p[0]; v0 = M2C_FIELD(e0, u32 *, 0xB0); v0 |= 1; M2C_FIELD(e0, u32 *, 0xB0) = v0;
+                e1 = p[1]; v1 = M2C_FIELD(e1, u32 *, 0xB0); v1 |= 1; M2C_FIELD(e1, u32 *, 0xB0) = v1;
+                e2 = p[2]; v2 = M2C_FIELD(e2, u32 *, 0xB0); v2 |= 1; M2C_FIELD(e2, u32 *, 0xB0) = v2;
+                e3 = p[3]; v3 = M2C_FIELD(e3, u32 *, 0xB0); v3 |= 1; M2C_FIELD(e3, u32 *, 0xB0) = v3;
+                e4 = p[4]; v4 = M2C_FIELD(e4, u32 *, 0xB0); v4 |= 1; M2C_FIELD(e4, u32 *, 0xB0) = v4;
+                e5 = p[5]; v5 = M2C_FIELD(e5, u32 *, 0xB0); v5 |= 1; M2C_FIELD(e5, u32 *, 0xB0) = v5;
+                e6 = p[6]; v6 = M2C_FIELD(e6, u32 *, 0xB0); v6 |= 1; M2C_FIELD(e6, u32 *, 0xB0) = v6;
+                e7 = p[7]; v7 = M2C_FIELD(e7, u32 *, 0xB0); v7 |= 1; M2C_FIELD(e7, u32 *, 0xB0) = v7;
+                p += 8;
+            }
+        }
+        for (p = &list[i]; i < n; i++) {
+            M2C_FIELD(*p, u32 *, 0xB0) |= 1;
+            p++;
+        }
     }
     M2C_FIELD(arg0, s32 *, 0x88)++;
 }
+#pragma pop
 #pragma pop
 
 #pragma cplusplus off
@@ -1962,7 +1994,7 @@ s32 fn_800F6230(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     owner = M2C_FIELD(arg0, void **, 0x2C);
     M2C_FIELD(arg0, void **, 0x14) = lbl_803F89F4 + 0xC;
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
-    M2C_FIELD(arg0, f32 *, 0x38) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x38) = lbl_80572420;
     M2C_FIELD(arg0, s32 *, 0x3C) = 0;
     M2C_FIELD(arg0, s32 *, 0x40) = arg3;
     M2C_FIELD(arg0, s32 *, 0x44) = 0;
