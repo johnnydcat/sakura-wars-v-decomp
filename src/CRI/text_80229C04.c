@@ -23,13 +23,13 @@ typedef struct CriSub80272890 { u8 pad0[0x14]; s32 check; s32 value; } CriSub802
 #pragma push
 #pragma sdata_threshold 0
 #pragma sbss_threshold 0
-static u32 s_savedInfo[9];
-static u8 s_saved28[8];
-static u8 s_saved30[0x40];
-static s32 s_saved70[1];
-static s32 s_saved74;
-static s32 s_saved78;
-static s32 s_saved7C;
+
+
+
+
+
+
+
 #pragma pop
 typedef struct Cb80249188 { void (*fn)(s32); s32 arg; } Cb80249188;
 
@@ -156,11 +156,11 @@ typedef union CriDoubleWords { f64 value; u32 words[2]; } CriDoubleWords;
 #pragma push
 #pragma pool_data on
 #pragma force_active on
-u8 lbl_80471E28[0x28];
-static u8 table802580C8B[0x50];
-static u8 table802580C8C[0x28];
-static u8 table802580C8D[0x28];
-static u8 table802580C8E[0x28];
+extern u8 lbl_80471E28[0x28];
+
+
+
+
 #pragma pop
 
 
@@ -1219,11 +1219,11 @@ typedef struct HookState {
     /* 0x3F8 */ s32 unk3F8;
 } HookState;
 extern HookState lbl_80460E38;
-static s32 lbl_80460E48[0x46];
-static struct HookSlot s_slots[8][6];
-static HookCallback lbl_804611A0[8];
-static s32 s_running[8];
-static s32 s_counts[8];
+
+
+
+
+
 static inline void HookReportInvoke(void *report, void *message) {
     ((void (*)(s32, void *))M2C_FIELD(report, s32 *, 0))(M2C_FIELD(report, s32 *, 4), message);
 }
@@ -1314,7 +1314,7 @@ typedef struct SavedState {
     /* 0x78 */ s32 unk78;
     /* 0x7C */ u32 pad7C;
   } SavedState;
-  SavedState lbl_80489F58;
+  extern SavedState lbl_80489F58;
 
 typedef struct IsoDirEntry {
     /* 0x00 */ s32 unk0;
@@ -2138,7 +2138,7 @@ s32 fn_8022BC30(s32,s32,s32);
     s32 var_r3_2;
     s32 var_r3_3;
     s32 var_r3_4;
-    struct { s32 value; } var_r3_5;
+    s32 var_r3_5;
     s32 var_r3_6;
     s32 var_r3_7;
     s32 var_r3_8;
@@ -2430,19 +2430,15 @@ loop_57:
     }
     var_r27_2 = 1;
 block_77:
-    var_r3_5.value = var_r27_2 * 4;
+    var_r3_5 = var_r27_2 * 4;
     temp_r29 = (s32) (lbl_8044ED74 << 0xB) / 4;
-    var_r4 = lbl_8044ED60;
-    for (; var_r27_2 < temp_r29; var_r27_2 += 2, var_r3_5.value += 8) {
+    for (; var_r27_2 < temp_r29; var_r3_5 += 8, var_r27_2 += 2) {
         if ((s32) M2C_FIELD(temp_r30,u8*,0xF) == 1) {
-            temp_r0_7 = var_r4 + 1;
-            temp_r10 = (void*)(lbl_8044ED70 + var_r3_5.value);
-            var_r26[var_r4] = (((((M2C_FIELD(lbl_8044ED70,u8*,var_r3_5.value) & ~0xFF00) | ((M2C_FIELD(temp_r10,u8*,0x1) << 8) & 0xFF00)) & ~0xFF0000) | ((M2C_FIELD(temp_r10,u8*,0x2) << 0x10) & 0xFF0000)) & ~0xFF000000) | (M2C_FIELD(temp_r10,u8*,0x3) << 0x18);
-            var_r4 = temp_r0_7;
-            lbl_8044ED60 = var_r4;
+            temp_r10 = (void*)(lbl_8044ED70 + var_r3_5);
+            var_r26[lbl_8044ED60++] = (((((M2C_FIELD(lbl_8044ED70,u8*,var_r3_5) & ~0xFF00) | ((M2C_FIELD(temp_r10,u8*,0x1) << 8) & 0xFF00)) & ~0xFF0000) | ((M2C_FIELD(temp_r10,u8*,0x2) << 0x10) & 0xFF0000)) & ~0xFF000000) | (M2C_FIELD(temp_r10,u8*,0x3) << 0x18);
             goto block_97;
         }
-        temp_r9_3 = (void*)(lbl_8044ED70 + var_r3_5.value);
+        temp_r9_3 = (void*)(lbl_8044ED70 + var_r3_5);
         temp_r7_7 = (((((M2C_FIELD(temp_r9_3,u8*,0x0) & ~0xFF00) | ((M2C_FIELD(temp_r9_3,u8*,0x1) << 8) & 0xFF00)) & ~0xFF0000) | (((byte2 = M2C_FIELD(temp_r9_3,u8*,0x2)) << 0x10) & 0xFF0000)) & ~0xFF000000) | (M2C_FIELD(temp_r9_3,u8*,0x3) << 0x18);
         var_r7 = (s32)temp_r7_7 / 2048;
         if ((s32)temp_r7_7 % 2048 > 0) {
@@ -2501,12 +2497,9 @@ loop_84:
             lbl_8044ED74 = 0;
             return lbl_8044ED6C;
         }
-        temp_r0_7 = var_r4 + 1;
-        var_r28[var_r4] = (s16)var_r7;
-        var_r4 = temp_r0_7;
-        lbl_8044ED60 = var_r4;
+        var_r28[lbl_8044ED60++] = (s16)var_r7;
 block_97:
-        if (var_r4 >= (s32) M2C_FIELD(temp_r30,s32*,0x8)) {
+        if (lbl_8044ED60 >= (s32) M2C_FIELD(temp_r30,s32*,0x8)) {
             lbl_8044ED6C = 3;
             p = lbl_8044ED64;
             temp_r7_10.value = lbl_8044ED58 % 16;
@@ -4776,7 +4769,7 @@ typedef struct UnkCallback {
     /* 0xC */ s32 unkC;
 } UnkCallback;
 
-UnkCallback lbl_8045AB88;
+extern UnkCallback lbl_8045AB88;
 
 #pragma push
 #pragma peephole off

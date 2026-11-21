@@ -787,7 +787,7 @@ config.libs = [
             Object(Matching, "auto/text_8019A698.c", extra_cflags=cflags_game_extra),
             Object(Matching, "auto/text_8019AB38.c", extra_cflags=cflags_game_extra),
             Object(Matching, "auto/text_8019AFF0.c", extra_cflags=cflags_game_extra),
-            Object(NonMatching, "auto/text_8019B438.c", extra_cflags=cflags_game_extra),
+            Object(Matching, "auto/text_8019B438.c", extra_cflags=cflags_game_extra),
             Object(NonMatching, "auto/text_8019D048.c", extra_cflags=cflags_game_extra),
             Object(Matching, "auto/text_8019E8AC.c", extra_cflags=cflags_game_extra),
             Object(Matching, "auto/text_8019FB7C.c", extra_cflags=cflags_game_extra),
@@ -1162,7 +1162,7 @@ config.libs = [
         "objects": [
             Object(Matching, "CRI/text_80229948.c", extra_cflags=cflags_cri_nosdata),
             Object(Matching, "CRI/text_80229AA0.c", extra_cflags=cflags_align4),
-            Object(NonMatching, "CRI/text_80229C04.c", extra_cflags=cflags_align4),
+            Object(Matching, "CRI/text_80229C04.c", extra_cflags=cflags_align4),
             Object(Matching, "CRI/text_8022CDB0.c", extra_cflags=cflags_cri_nosdata),
             Object(Matching, "CRI/text_8022CFE0.c", extra_cflags=cflags_align4),
             Object(Matching, "CRI/text_8022D148.c", extra_cflags=cflags_align4),

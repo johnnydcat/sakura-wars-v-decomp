@@ -3431,6 +3431,8 @@ s32 fn_801C2B50(void*);
 #pragma cplusplus on
 #pragma dont_inline off
 #pragma dont_inline off
+#pragma push
+#pragma opt_propagation off
 extern "C" s32 fn_8019C804(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7) {
 extern s32 lbl_8056FF6C;
 s32 changed, reload;
@@ -3467,10 +3469,11 @@ if(M2C_FIELD(arg0,s32*,0x94))fn_801757AC(M2C_FIELD(arg0,s32*,0x94));
 fn_8018609C(M2C_FIELD(arg0,s32*,0x80));
 if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,s32*,0x200)=arg3;
 if(!lbl_8056FF6C){
-s32 idx=M2C_FIELD(lbl_8056FF68,s32*,8);
+s32 idx; s32 base;
+base=lbl_8056FF68; idx=M2C_FIELD(base,s32*,8);
 if(!lbl_8056FF6C){
-u32 v=M2C_FIELD(lbl_8056FF68,u32*,(idx+0xB0)*4);
-if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,u32*,(idx+0xB0)*4)=(v&~15)|(arg3&15);
+u32 v; s32 off=(idx+0xB0)*4; v=M2C_FIELD(base,u32*,off);
+if(!lbl_8056FF6C)M2C_FIELD(base,u32*,off)=(v&~15)|(arg3&15);
 }}
 changed=1;
 }
@@ -3487,6 +3490,7 @@ M2C_FIELD(arg0,s32*,0x4C)=2;
 }
 return changed;
 }
+#pragma pop
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
