@@ -2424,18 +2424,11 @@ extern "C" void fn_801974BC(void *arg0);
 
 #pragma cplusplus reset
 
-static void fn_80197728(void *arg0);
-
 #pragma global_optimizer on
 void fn_80197718(void *arg0, s32 arg1);
 #pragma global_optimizer reset
 
 #pragma dont_inline on
-static void fn_80197728(void *arg0) {
-    M2C_UNK fn_801B3A84(s32, M2C_UNK);
-    M2C_FIELD(arg0, s32 *, 0x60) = 1;
-    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x2A94);
-}
 #pragma dont_inline off
 
 s32 fn_8019773C(void *arg0);
@@ -2520,7 +2513,7 @@ extern "C" void *fn_80197A58(void *arg0) {
 extern "C" void fn_80197B48(void *arg0) {
 
     extern void *lbl_8056FFC8,*lbl_8056FFBC,*lbl_8056FF40;
-    extern f32 lbl_805734A4,lbl_805734A8;
+    extern const f32 lbl_805734A4,lbl_805734A8;
     f32 fn_80377728(void*,void*);
     s32 fn_801C8C84(void*,s32);
     M2C_UNK fn_803A1100(struct Quat*,struct Quat*);
@@ -2599,7 +2592,7 @@ extern "C" void fn_80197B48(void *arg0) {
         }
     }
     if(*fn_801C116C(ACT)==0){
-        a=ACT; f32 z=pos.z-F(a,0xC4),x=pos.x-F(a,0xBC); F(a,0x3BC)=x;F(a,0x3C0)=0.0f;F(a,0x3C4)=z;F(a,0x3C8)=1.0f;
+        a=ACT; f32 z=pos.z-F(a,0xC4),x=pos.x-F(a,0xBC); F(a,0x3BC)=x;F(a,0x3C0)=lbl_805734A4;F(a,0x3C4)=z;F(a,0x3C8)=lbl_805734A8;
     }else{
         struct V4 *dst;
         tDelta=V4_Sub(&pos,P(ACT,0xBC));
@@ -2738,6 +2731,7 @@ static inline s32 fn_80198684_GetParam(void *obj, s32 id) {
 #pragma opt_lifetimes on
 #pragma push
 #pragma opt_propagation off
+#pragma opt_lifetimes off
 #pragma cplusplus off
 void fn_80198684(void *arg0, void *arg1, void *arg2, s32 arg3);
 #pragma cplusplus reset
@@ -2749,6 +2743,7 @@ void fn_80198684(void *arg0, void *arg1, void *arg2, s32 arg3) {
     M2C_UNK fn_8036AFF0(void *, void *, s32);
     M2C_UNK fn_8039E414(void *, void *);
     extern s32 lbl_8056FF50;
+    void *mtx2;
     f32 sp8[12];
     void *entry;
     void *table;
@@ -2757,6 +2752,8 @@ void fn_80198684(void *arg0, void *arg1, void *arg2, s32 arg3) {
     s32 id;
     s32 type;
     void *temp;
+
+    mtx2 = arg2;
 
     temp = (void *) fn_8019F284((u8 *) lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0xF0));
     if (temp == NULL || (type = M2C_FIELD(temp, s32 *, 0x94)) == 6 || type == 0xC356) {
@@ -2787,7 +2784,7 @@ void fn_80198684(void *arg0, void *arg1, void *arg2, s32 arg3) {
     if (child != NULL) {
         fn_8036AFF0(child, sp8, arg3);
         fn_8039E414(sp8, sp8);
-        fn_8039E2A8((s32) sp8, (s32) sp8, arg2);
+        fn_8039E2A8((s32) sp8, (s32) sp8, mtx2);
     } else {
         fn_8039E28C((s32) sp8);
     }
