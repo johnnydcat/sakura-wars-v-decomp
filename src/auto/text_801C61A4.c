@@ -6388,9 +6388,10 @@ void **list2;
 u32 count2;
 struct {void **p;} actors;
 struct {void *p;} settings;
+struct {s32 v;} required;
 u32 count1;
 f32 distance, chance;
-void **walk;
+struct {void **p;} walk;
 settings.p=M2C_FIELD(arg0,void**,0x23C);
 chance=M2C_FIELD(settings.p,f32*,0x34);
 actors.p=(void**)((u8*)lbl_8056FFBC+0x98);
@@ -6435,13 +6436,13 @@ if(M2C_FIELD(settings.p,f32*,0x4C)>lbl_8057388C){
 }
 if(M2C_FIELD(settings.p,s32*,0x50)>=0 && !fn_8019AD50(M2C_FIELD(settings.p,s32*,0x50)))return 0;
 {
- s32 required=M2C_FIELD(settings.p,s32*,0x54);
- if(required>=0){
+ required.v=M2C_FIELD(settings.p,s32*,0x54);
+ if(required.v>=0){
  s32 count=0;
  u32 i;
- walk=list2;
- for(i=0;i<count2;i++){if(fn_801C1CD4(arg0,*walk))count++; walk++;}
- if(required>count)return 0;
+ walk.p=list2;
+ for(i=0;i<count2;i++){if(fn_801C1CD4(arg0,*walk.p))count++; walk.p++;}
+ if(required.v>count)return 0;
  }
 }
 {
@@ -7108,7 +7109,8 @@ f32 rect[4],left[4],right[4],pos[4];
 s16 cx,cy,lx,ly,rx,ry,bx,by;
 u32 mask;
 s32 mode;
-void *chosen,*map,*cell,*obj;
+void *chosen,*cell,*obj;
+struct {void *p;} wmap;
 s32 old;
 void *c;
 void *mgr;
@@ -7117,9 +7119,15 @@ f32 radius,f;
 s16 dx,dy;
 s32 wrap;
 u8 i;
-s32 best2; s32 wrap2; s16 e;
+s32 best2;
+s32 wrap2;
+struct {s16 v;} wnx;
+struct {s16 v;} wny;
+s16 e;
 s32 x,y;
 s32 best;
+wny.v=0;
+wnx.v=0;
 mgr=M2C_FIELD(lbl_8056FFBC,void **,0x68);
 old=M2C_FIELD(mgr,s32 *,0x3B4);
 mask=0;
@@ -7176,25 +7184,25 @@ obj=fn_8000D760(0x24);
 if(obj)obj=fn_80145C34(obj,arg0->map);
 arg0->path=obj;
 if(!obj)return 0;
-obj=arg0->map;wrap2=M2C_FIELD(obj,s32 *,0x7C);
-cell=CellAt801C8958(obj,(s16)bestx,(s16)besty);
+wmap.p=arg0->map;wrap2=M2C_FIELD(wmap.p,s32 *,0x7C);
+cell=CellAt801C8958(wmap.p,(s16)bestx,(s16)besty);
 best2=M2C_FIELD(cell,s16 *,0xE);
 do{
 fn_80145D54(arg0->path,(s16)bestx,(s16)besty);
 for(i=0;i<4;i++){
-x=(s16)(bestx+lbl_80573898[i]);y=(s16)(besty+lbl_805738A0[i]);
-if(y<0)continue;
-map=arg0->map;
-if(y>=M2C_FIELD(map,s16 *,0x7A))continue;
-if(!wrap2){if(x<0 || x>=M2C_FIELD(map,s16 *,0x78))continue;}
-cell=CellAt801C8958(map,x,y);
+wnx.v=bestx+lbl_80573898[i];wny.v=besty+lbl_805738A0[i];
+if(wny.v<0)continue;
+wmap.p=arg0->map;
+if(wny.v>=M2C_FIELD(wmap.p,s16 *,0x7A))continue;
+if(!wrap2){if(wnx.v<0 || wnx.v>=M2C_FIELD(wmap.p,s16 *,0x78))continue;}
+cell=CellAt801C8958(wmap.p,wnx.v,wny.v);
 if(!cell)continue;
 u32 flags=M2C_FIELD(cell,u32 *,4);
 if(!(flags&0x02000000))continue;
-if(x!=cx || y!=cy){if(flags&0x0C000000)continue;if(flags&4)continue;}
+if(wnx.v!=cx || wny.v!=cy){if(flags&0x0C000000)continue;if(flags&4)continue;}
 e=M2C_FIELD(cell,s16 *,0xE);
 if(e==0)goto success;
-if((s16)best2>e){best2=e;bestx=x;besty=y;M2C_FIELD(cell,u32 *,4)|=0x80000000;break;}
+if((s16)best2>e){best2=e;bestx=wnx.v;besty=wny.v;M2C_FIELD(cell,u32 *,4)|=0x80000000;break;}
 }
 }while(i<4);
 if((s16)best2!=0)goto fail;

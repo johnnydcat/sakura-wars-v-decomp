@@ -1267,8 +1267,8 @@ extern "C" s32 fn_80150234(void *arg0) {
             fn_8016FB80(1);
             fn_8015351C(arg0, M2C_FIELD(lbl_8056FFBC, void **, 0x68));
             obj = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
-            if (M2C_FIELD(lbl_8056FF68, u32 *, 0x8) != M2C_FIELD(obj, u32 *, 0x454)) {
-                fn_8019C7D0(lbl_8056FF88, M2C_FIELD(obj, u32 *, 0x454), 0);
+            if (M2C_FIELD(lbl_8056FF68, u32 *, 0x8) != (idx = M2C_FIELD(obj, u32 *, 0x454))) {
+                fn_8019C7D0(lbl_8056FF88, idx, 0);
             }
             ((SoundIface *)((u8 *)arg0 + 0x34))->play(0x78);
         }

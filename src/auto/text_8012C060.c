@@ -4914,40 +4914,47 @@ void fn_8012C16C(void *arg0)
   extern s32 lbl_805709A0;
   extern u32 lbl_8056FF10;
   extern f32 lbl_8044AE30[4];
-  s8 *new_var;
   u8 *obj;
+  s8 *flagsBase;
+  u32 key;
   s32 cam;
   s32 rz;
   s32 ry;
-  s32 rx; f32 s;
+  s32 rx;
+  f32 s;
   f32 info[4];
   f32 pos[4];
   u8 mtx[0x30];
   obj = (u8 *) fn_801B4334((s32) arg0, 100000);
+  flagsBase = (s8 *) obj;
   if (obj != NULL)
   {
     if (ActorVt_IsActive(arg0) == 0)
     {
-      M2C_FIELD(obj, u32 *, 0xE8) |= 8;
+      *((u32 *) (flagsBase + 0xE8)) |= 8;
       return;
     }
     M2C_FIELD(obj, u32 *, 0xE8) &= ~8;
-    new_var = (s8 *) arg0;
     cam = M2C_FIELD(lbl_805709A0, s32 *, 0x24);
-    fn_8035E844(cam, info);
+    fn_8035E844(M2C_FIELD(lbl_805709A0, s32 *, 0x24), info);
     fn_8035E898(cam, pos);
     pos[1] = 0.0f;
-    if ((M2C_FIELD(arg0, u32 *, 0x454)) != lbl_8056FF10)
+    key = M2C_FIELD(arg0, u32 *, 0x454);
+    if (lbl_8056FF10 != key)
     {
-      lbl_8056FF10 = *((u32 *) (new_var + 0x454));
+      lbl_8056FF10 = key;
       rz = 0;
       ry = 0;
       rx = 0;
     }
     else
     {
-      s = fn_80293440(2.0f * ((pos[0] - lbl_8044AE30[0]) / info[1])); s = 0.024543693f * s; rz = -((s32) (10430.378f * s));
-      s = fn_80293440(2.0f * ((pos[2] - lbl_8044AE30[2]) / info[1])); s = 0.024543693f * s; rx = (s32) (10430.378f * s);
+      s = fn_80293440(2.0f * ((pos[0] - lbl_8044AE30[0]) / info[1]));
+      s = 0.024543693f * s;
+      rz = -((s32) (10430.378f * s));
+      s = fn_80293440(2.0f * ((pos[2] - lbl_8044AE30[2]) / info[1]));
+      s = 0.024543693f * s;
+      rx = (s32) (10430.378f * s);
       ry = 0;
       if ((fn_8039DF18(rx) > 2730.0f) || (fn_8039DF18(rz) > 2730.0f))
       {
@@ -4960,7 +4967,7 @@ void fn_8012C16C(void *arg0)
     fn_8039E544(mtx, lbl_8044AE30);
     fn_8039EA48(mtx, mtx, rx, ry, rz);
     fn_8039E270(obj + 0x114, mtx);
-    M2C_FIELD(obj, u32 *, 0xE8) |= 2;
+    *((u32 *) (flagsBase + 0xE8)) |= 2;
     lbl_8044AE30[0] = pos[0];
     lbl_8044AE30[1] = pos[1];
     lbl_8044AE30[2] = pos[2];

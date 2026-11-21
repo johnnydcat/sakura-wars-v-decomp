@@ -3845,6 +3845,7 @@ auto/text_80379718.c:
 
 auto/text_8037E0B4.c:
 	.text       start:0x8037E0B4 end:0x8037EDD0
+	.sdata2     start:0x805757D0 end:0x805757F8
 
 auto/text_8037EDD0.c:
 	.text       start:0x8037EDD0 end:0x8037F9D0
