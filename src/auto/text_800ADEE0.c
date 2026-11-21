@@ -1822,10 +1822,9 @@ void *fn_800ADEE0(void *arg0,s32 arg1,s32 arg2,s32 arg3) {
 M2C_UNK fn_800B694C(void *);
 void fn_800AE038(void *,s32);
 extern u8 lbl_803EC290[];
-extern const f32 lbl_80571D78,lbl_80571D7C;
 f32 y,x;
 fn_800B694C(arg0);
-x=lbl_80571D78; y=lbl_80571D7C;
+x=1.0f; y=0.0f;
 M2C_FIELD(arg0,void **,0x10)=lbl_803EC290;
 M2C_FIELD(arg0,s32 *,0x110)=arg1;
 M2C_FIELD(arg0,f32 *,0x114)=x;
@@ -1859,12 +1858,11 @@ extern "C" void fn_800AE038(void *arg0,s32 arg1) {
 void *fn_8001A024(f32);
 M2C_UNK fn_8001AC78(void *,s32,s32,M2C_UNK,M2C_UNK,M2C_UNK);
 void *fn_8001BB14(M2C_UNK);
-extern const f32 lbl_80571D78;
 DelObj4 *owned=M2C_FIELD(arg0,DelObj4 **,0x120);
 void *p;
 if(owned) {delete owned;M2C_FIELD(arg0,void **,0x120)=NULL;}
 p=fn_8001BB14(0xD0);
-if(p) p=fn_8001A024(lbl_80571D78);
+if(p) p=fn_8001A024(1.0f);
 M2C_FIELD(arg0,void **,0x120)=p;
 M2C_FIELD(arg0,s32 *,0x124)=arg1;
 M2C_FIELD(p,s32 *,0xA4)=1;
@@ -1884,7 +1882,6 @@ extern "C" void fn_800AE0E4(void *arg0) {
 }
 
 #pragma cplusplus off
-extern const f64 lbl_80571D88,lbl_80571D90;
 
 #pragma cplusplus off
 #pragma cplusplus off
@@ -1908,8 +1905,7 @@ extern void *lbl_805709A0;
 u8 result[0x30],matrix[0x30];
 f32 base;
 Vec4B111C color;
-f32 blue,green,red,alphaRaw;
-struct { f32 value; } alpha;
+f32 sa,sg,sb,sr;
 s32 enabled;
 u32 flags,c;
 void *mgr,*p;
@@ -1923,18 +1919,8 @@ M2C_FIELD(p,f32*,0x94)=1.0f;
 M2C_FIELD(p,f32*,0x98)=1.0f;
 M2C_FIELD(p,f32*,0x9C)=1.0f;
 } else {
-alphaRaw=(s32)(c>>24)-255;
-alpha.value=0.003921568859368563f*alphaRaw;
-red=0.003921568859368563f*((s32)((c>>16)&255)-255);
-green=0.003921568859368563f*((s32)((c>>8)&255)-255);
-blue=0.003921568859368563f*((s32)(c&255)-255);
-color.w=alpha.value; color.z=red; color.y=green; color.x=blue;
-M2C_FIELD(p,s32*,0x90)=1;
-
-M2C_FIELD(p,f32*,0xA0)=1.0f+color.w;
-M2C_FIELD(p,f32*,0x94)=1.0f+color.x;
-M2C_FIELD(p,f32*,0x98)=1.0f+color.y;
-M2C_FIELD(p,f32*,0x9C)=1.0f+color.z;
+color.w=0.003921568859368563f*((s32)(c>>24)-255);color.z=0.003921568859368563f*((s32)((c>>16)&255)-255);color.y=0.003921568859368563f*((s32)((c>>8)&255)-255);color.x=0.003921568859368563f*((s32)(c&255)-255);M2C_FIELD(p,s32*,0x90)=1;
+sa=1.0f+color.w;M2C_FIELD(p,f32*,0xA0)=sa;sb=1.0f+color.x;M2C_FIELD(p,f32*,0x94)=sb;sg=1.0f+color.y;M2C_FIELD(p,f32*,0x98)=sg;sr=1.0f+color.z;M2C_FIELD(p,f32*,0x9C)=sr;
 }
 fn_8039E28C(matrix);
 fn_800B3CA0(result,M2C_FIELD(lbl_805709A0,s32*,0x28),M2C_FIELD(lbl_805709A0,s32*,0x24),matrix,(u8*)arg0+0x14);

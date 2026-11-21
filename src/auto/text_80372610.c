@@ -238,12 +238,12 @@ struct InitHeap726DC { u8 pad[16]; virtual void destroy(s32); };
 typedef struct { s32 unk0; u32 width; u32 height; f32 unkC; s32 unk10, unk14, unk18, unk1C, unk20, unk24, unk28, unk2C, unk30, unk34, unk38, unk3C; } InitCfg726DC;
 typedef struct { s32 a, b, c, d, e, f; } InitParams726DC;
 #pragma cplusplus reset
-extern const f32 lbl_80575788,lbl_8057578C,lbl_80575790,lbl_80575794,lbl_80575798,lbl_8057579C,lbl_805757A0;
+
 M2C_UNK fn_80379EB8(void *, ...);
 extern u8 lbl_8056CF70[1536];
 typedef struct { u32 words[12]; } MatrixWords48;
 extern const MatrixWords48 lbl_803D9FC8[3];
-extern const f32 lbl_80575870;
+
 void fn_8038B6A8(void *, void *, void *);
 void *fn_80388CAC(s32);
 static inline void ClearTextureSlots(void **p, s32 n) { while(n>0){ *p++=0; --n; } }
@@ -254,7 +254,7 @@ typedef struct QuadRenderFlags { u8 pad[0x4D]; u8 upper:5; u8 mode:3; } QuadRend
 extern u8 lbl_803D89E0[];
 M2C_UNK fn_8039F0F0(void *, ...);
 u32 fn_8037EF34(u32);
-extern const f32 lbl_8057571C;
+
 static inline void SetBoxVertex(f32 *v, f32 x, f32 y, f32 z) {
  v[0]=x; v[1]=y; v[2]=z;
 }
@@ -338,7 +338,7 @@ extern class StreamTarget;;
 typedef s32 (StreamTarget::*StreamMethod)();
 class StreamTarget { public: u8 pad[0x3C]; StreamMethod method; };
 #pragma cplusplus reset
-extern const f32 lbl_80575740;
+
 void fn_8039E5C8(f32 *);
 
 typedef struct {
@@ -400,7 +400,7 @@ static u8 lbl_8050D530[0x2B0];
 static u8 lbl_8050D7E0[208];
 static u8 lbl_8050D8B0[40];
 static u8 lbl_8050D8D8[32];
-u8 lbl_8050D8F8[720];
+u8 lbl_8050D8F8[0x28];
 #pragma cplusplus reset
 
 typedef struct { u8 pad[0xC]; } TagSub;
@@ -518,7 +518,7 @@ typedef struct CollVec4 {
 static inline void SetCollisionVector(CollVec4 *dst, f32 w, f32 z, f32 y, f32 x) { dst->x=x;dst->y=y;dst->z=z;dst->w=w; }
 static inline void CopyCollisionVectorRef(CollVec4 *dst, const CollVec4 *src) { f32 w,z,y,x; x=src->x;y=src->y;z=src->z;w=src->w;dst->x=x;dst->y=y;dst->z=z;dst->w=w; }
 static inline void CopyCollisionVector(CollVec4 *dst, f32 x, f32 y, f32 z, f32 w) { dst->x=x;dst->y=y;dst->z=z;dst->w=w; }
-static inline CollVec4 MakeCollisionVector(f32 x,f32 y,f32 z) { CollVec4 v; extern const f32 lbl_805757B4; v.x=x;v.y=y;v.z=z;v.w=lbl_805757B4;return v; }
+static inline CollVec4 MakeCollisionVector(f32 x,f32 y,f32 z) { CollVec4 v;  v.x=x;v.y=y;v.z=z;v.w=1.0f;return v; }
 
 typedef struct CollSphere {
     CollVec4 center;
@@ -549,8 +549,8 @@ typedef struct Color4b {
 } Color4b;
 
 extern Color4f lbl_8056D5E0;
-extern f32 lbl_80575768;
-extern f32 lbl_8057576C;
+
+
 
 typedef struct RpshBody {
     u8 pad0[0x1C];
@@ -574,10 +574,10 @@ typedef struct RpshObj {
     s32 unk74;
     s32 unk78;
 } RpshObj;
-extern const f32 lbl_80575898;
+
 
 extern u8 lbl_804392E0[];
-extern f32 lbl_80575760;
+
 
 typedef struct StreamCmdHead {
     s32 words[3];
@@ -781,7 +781,7 @@ typedef struct {
 
 f32 fn_8039DF20(f32 farg0);
 
-extern f32 lbl_805757D0;
+
 
 typedef struct {
     f32 x;
@@ -1521,7 +1521,7 @@ f32 fn_8036F7A4(void *arg0);
 void fn_8036F7C0(s32 arg0);
 
 extern u8 lbl_804392E0[];
-extern f32 lbl_80575760;
+
 void fn_8036F7C8(s32 arg0, s32 arg1);
 
 void fn_8036F810(s32 arg0, s32 arg1, s32 arg2, f32 farg0);
@@ -1871,22 +1871,18 @@ params[3]=arg0->x18;
 params[4]=arg0->x1C;
 params[5]=arg0->x20;
 fn_803A0488(params,arg1,arg0->x28);fn_8038EB6C();base=fn_8039ADCC();
-size2=arg0->x30;size2+=63;size2&=~63;
-size=(arg0->x34+63)&~63;
+size=(arg0->x34+63)&~63;M2C_FIELD(state,s32*,0x7c)=base;base+=size;M2C_FIELD(state,s32*,0x8c)=base;M2C_FIELD(state,s32*,0x80)=size;size2=(arg0->x30+63)&~63;M2C_FIELD(state,s32*,0x90)=size2;base+=size2;M2C_FIELD(state,s32*,0xb8)=base+64;M2C_FIELD(state,s32*,0xbc)=(arg0->x3C+63)&~63;
 
-M2C_FIELD(state,s32*,0x7c)=base;M2C_FIELD(state,s32*,0x8c)=base+=size;
-M2C_FIELD(state,s32*,0x80)=size;M2C_FIELD(state,s32*,0x90)=size2;
-M2C_FIELD(state,s32*,0xb8)=(base+=size2)+64;M2C_FIELD(state,s32*,0xbc)=(arg0->x3C+63)&~63;
-M2C_FIELD(state,f32*,0xc8)=lbl_80575788;
+M2C_FIELD(state,f32*,0xc8)=64.0f;
 fn_803A0504((s32)fn_80372610);fn_803A0514((s32)fn_8037264C);
 fn_8039D200(0,0);fn_8039D200(1,0);fn_8039D200(2,1);
 if(arg0->x14==1)((void(*)(s32))fn_8039CC5C)(1);else ((void(*)(s32))fn_8039CC5C)(0);
 ((void(*)(f32,f32))fn_8039CC68)((f32)(u32)arg0->w,(f32)(u32)arg0->h);
-fn_8039CC7C(lbl_8057578C,lbl_8057578C);
-fn_8039CC90(lbl_8057578C,lbl_8057578C,(f32)((u32)arg0->w-1),(f32)((u32)arg0->h-1));
-fn_8039CCAC(lbl_80575790);fn_8039CCBC(lbl_80575794);
-fn_8039CD40(lbl_80575798*(f32)(u32)arg0->w,lbl_80575798*(f32)(u32)arg0->h,lbl_8057579C,lbl_8057579C,lbl_805757A0);
-fn_8039CD70(lbl_8057578C,lbl_8057578C,lbl_8057579C,lbl_8057579C);fn_8039C9B0();
+fn_8039CC7C(0.0f,0.0f);
+fn_8039CC90(0.0f,0.0f,(f32)((u32)arg0->w-1),(f32)((u32)arg0->h-1));
+fn_8039CCAC(-1.0f);fn_8039CCBC(-65535.0f);
+fn_8039CD40(0.5f*(f32)(u32)arg0->w,0.5f*(f32)(u32)arg0->h,1.0f,1.0f,500.0f);
+fn_8039CD70(0.0f,0.0f,1.0f,1.0f);fn_8039C9B0();
 if(!fn_80370F18()) { fail1:fn_8036A57C(4,3);result=0;} else {
 heap=fn_8000D760(36);if(heap)heap=fn_8037D1B4(heap,M2C_FIELD(state,s32*,0x7c),M2C_FIELD(state,s32*,0x80),64);
 M2C_FIELD(state,void**,0x84)=heap;
@@ -1999,7 +1995,7 @@ s32 fn_80372E6C(void) {
     u64 fn_80382C50(void);
     M2C_UNK fn_8039ACBC(s32);
     M2C_UNK fn_8039AD90();
-    extern u8 lbl_8050D8F8[720];
+    extern u8 lbl_8050D8F8[0x28];
 
     fn_80360F38();
     fn_8039ACBC(M2C_FIELD(lbl_8050D8F8, s32 *, 4) - 1);
@@ -2100,7 +2096,7 @@ void *fn_80372FA8(void) {
 void * fn_80372FB4(void);
 #pragma cplusplus reset
 void *fn_80372FB4(void) {
-    extern u8 lbl_8050D8F8[720];
+    extern u8 lbl_8050D8F8[0x28];
 
     return &lbl_8050D8F8;
 }
@@ -2109,7 +2105,7 @@ void *fn_80372FB4(void) {
 f32 fn_80372FC0(void);
 #pragma cplusplus reset
 f32 fn_80372FC0(void) {
-    extern u8 lbl_8050D8F8[720];
+    extern u8 lbl_8050D8F8[0x28];
     return M2C_FIELD(lbl_8050D8F8, f32 *, 0);
 }
 
@@ -2117,7 +2113,7 @@ f32 fn_80372FC0(void) {
 s32 fn_80372FCC(void);
 #pragma cplusplus reset
 s32 fn_80372FCC(void) {
-    extern u8 lbl_8050D8F8[720];
+    extern u8 lbl_8050D8F8[0x28];
 
     return M2C_FIELD(lbl_8050D8F8, s32 *, 4);
 }
@@ -2126,7 +2122,7 @@ s32 fn_80372FCC(void) {
 f32 fn_80372FDC(void);
 #pragma cplusplus reset
 f32 fn_80372FDC(void) {
-    extern u8 lbl_8050D8F8[720];
+    extern u8 lbl_8050D8F8[0x28];
     return M2C_FIELD(lbl_8050D8F8, f32 *, 0xC);
 }
 
@@ -2134,7 +2130,7 @@ f32 fn_80372FDC(void) {
 f32 fn_80372FEC(void);
 #pragma cplusplus reset
 f32 fn_80372FEC(void) {
-    extern u8 lbl_8050D8F8[720];
+    extern u8 lbl_8050D8F8[0x28];
     u8 *p = lbl_8050D8F8;
 
     return M2C_FIELD(p, f32 *, 0x10);
@@ -2144,7 +2140,7 @@ f32 fn_80372FEC(void) {
 s32 fn_80372FFC(void);
 #pragma cplusplus reset
 s32 fn_80372FFC(void) {
-    extern u8 lbl_8050D8F8[720];
+    extern u8 lbl_8050D8F8[0x28];
     return M2C_FIELD(lbl_8050D8F8, s32 *, 0x1C);
 }
 
@@ -2152,7 +2148,7 @@ s32 fn_80372FFC(void) {
 void fn_8037300C(f32 arg0);
 #pragma cplusplus reset
 void fn_8037300C(f32 arg0) {
-    extern u8 lbl_8050D8F8[720];
+    extern u8 lbl_8050D8F8[0x28];
     M2C_UNK fn_8039CC68(void *, f32, f32);
     M2C_UNK fn_8039C9B0(void);
     f64 d;
@@ -2167,7 +2163,7 @@ void fn_8037300C(f32 arg0) {
 void fn_80373044(f32 arg0);
 #pragma cplusplus reset
 void fn_80373044(f32 arg0) {
-    extern u8 lbl_8050D8F8[720];
+    extern u8 lbl_8050D8F8[0x28];
     M2C_UNK fn_8039CC68(void *, f32, f32);
     M2C_UNK fn_8039C9B0(void);
     f64 d;
@@ -2184,7 +2180,7 @@ void fn_8037307C(s32 arg0);
 void fn_8037307C(s32 arg0) {
     M2C_UNK fn_8039CC5C(s32, void *);
     M2C_UNK fn_8039C9B0();
-    extern u8 lbl_8050D8F8[720];
+    extern u8 lbl_8050D8F8[0x28];
 
     M2C_FIELD(lbl_8050D8F8, s32 *, 0x1C) = arg0;
     fn_8039CC5C(arg0 != 0, lbl_8050D8F8);
@@ -2195,7 +2191,7 @@ void fn_8037307C(s32 arg0) {
 void fn_803730B8(s32 arg0);
 #pragma cplusplus reset
 void fn_803730B8(s32 arg0) {
-    extern u8 lbl_8050D8F8[720];
+    extern u8 lbl_8050D8F8[0x28];
 
     M2C_FIELD(lbl_8050D8F8, s32 *, 4) = arg0;
 }
@@ -2209,7 +2205,7 @@ s32 fn_803730C8(void *arg0,void *arg1,s32 arg2,s32 arg3){
 extern void *lbl_80570A44,*lbl_80570A48;
 extern f32 lbl_80570A38,lbl_80570A3C,lbl_8050D920[6];
 extern s32 lbl_80570A40;
-extern const f32 lbl_8057578C;
+
 s32 fn_8039FE3C(s32,void*,void*,s32);
 s32 fn_803983B8(void*);
 s32 fn_803983C0(void*);
@@ -2231,7 +2227,7 @@ fn_8037300C(fn_80381588(width));fn_80373044(fn_80381588(height));fn_8037307C(arg
 GXGetViewportv(saved);
 lbl_8050D920[0]=saved[0];lbl_8050D920[1]=saved[1];lbl_8050D920[2]=saved[2];
 lbl_8050D920[3]=saved[3];lbl_8050D920[4]=saved[4];lbl_8050D920[5]=saved[5];
-GXSetViewport(lbl_8057578C,M2C_FIELD(state,f32*,0xC8),width,height,saved[4],saved[5]);
+GXSetViewport(0.0f,M2C_FIELD(state,f32*,0xC8),width,height,saved[4],saved[5]);
 GXSetScissor(0,__cvt_fp2unsigned(M2C_FIELD(state,f32*,0xC8)),width,height);
 return 1;
 }
@@ -3317,7 +3313,7 @@ void fn_8037E968(void *arg0, void *arg1, void *arg2);
 #pragma opt_strength_reduction off
 void fn_8037E9B4(void *arg0);
 #pragma pop
-extern f32 lbl_805757E8;
+
 void fn_8037EB04(void *,f32 *,f32 *,f32 *,f32);
 void fn_8037EAF8(void *arg0, void *arg1, f32 t);
 

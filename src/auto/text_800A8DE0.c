@@ -324,7 +324,7 @@ static inline void SetXY_800AC6A4(f32 *p, f32 x, f32 y) {
     p[0] = x;
     p[1] = y;
 }
-extern const f32 lbl_80571D50,lbl_80571D54,lbl_80571D58,lbl_80571D5C,lbl_80571D60,lbl_80571D64,lbl_80571D68,lbl_80571D6C;
+
 extern const char lbl_803B9118[];
 void *fn_800CF168(void *, s32);
 void *fn_8000E708(void *, s32, s32, s32);
@@ -338,8 +338,8 @@ extern s32 lbl_8056FEE8;
 extern const char lbl_803BA640[];
 extern s32 lbl_803ECCD8[14];
 extern char lbl_803B9E10[], lbl_803B9E24[];
-extern const f32 lbl_80571FD8, lbl_80571FE0;
-extern const f32 lbl_80571CF8, lbl_80571CFC;
+
+
 static inline void CleanupCollectionA5C9C(void *p) { void fn_800A9750(void *); M2C_UNK fn_8009BBE4(void *); fn_800A9750(p); fn_8009BBE4(p); if(p) fn_800A9750(p); }
 static inline u32 SwapWordAD508(u32 value) { return __lwbrx(&value,0); }
 static inline u16 SwapHalfAD508(u16 value) { return __lhbrx(&value,0); }
@@ -423,7 +423,7 @@ extern "C" M2C_UNK sprintf(s32, void *, ...);
 #pragma cplusplus reset
 extern const char lbl_803B9168[];
 void *fn_800C7C00(void *, u32);
-extern const f32 lbl_80572010, lbl_80572014, lbl_80572018;
+
 extern s32 lbl_803ECECC[3];
 #pragma cplusplus on
 extern "C" M2C_UNK fn_80007508();
@@ -446,7 +446,7 @@ extern "C" s32 fn_800D89B8(void);
 
 #pragma cplusplus reset
 M2C_UNK fn_8039E270();
-extern const f32 lbl_80571FDC, lbl_80571FE4, lbl_80571FF0, lbl_80571FF4;
+
 void *fn_800DF8F8(void *, s32);
 #pragma push
 #pragma inline on
@@ -628,29 +628,29 @@ typedef struct RenderMaskCCE88 { u8 pad[0x42]; u16 flags:16; } RenderMaskCCE88;
 typedef union QuadColorCCE88 { u32 value; struct { u32 alpha:8, red:8, green:8, blue:8; } c; } QuadColorCCE88;
 typedef struct QuadVertex { f32 x, y, z, u, v; u32 color; } QuadVertex;
 static inline void InitQuadC0658(QuadVertex *v,void *obj,f32 x,f32 y) {
-extern const f32 lbl_80571F4C;
+
   f32 w=M2C_FIELD(obj,f32*,0x44)-M2C_FIELD(obj,f32*,0x3C);
  f32 h=M2C_FIELD(obj,f32*,0x48)-M2C_FIELD(obj,f32*,0x40);
- v->x=x;v->y=y;v->z=lbl_80571F4C;
+ v->x=x;v->y=y;v->z=0.0f;
  v->u=(M2C_FIELD(obj,f32*,0x58)-M2C_FIELD(obj,f32*,0x50))*((x-M2C_FIELD(obj,f32*,0x3C))/w)+M2C_FIELD(obj,f32*,0x50);
  v->v=(M2C_FIELD(obj,f32*,0x5C)-M2C_FIELD(obj,f32*,0x54))*((y-M2C_FIELD(obj,f32*,0x40))/h)+M2C_FIELD(obj,f32*,0x54);
  v->color=-1;
 }
 static inline void InitQuad2C0658(QuadVertex *v,void *obj,f32 x,f32 y) {
-extern const f32 lbl_80571F4C;
+
 f32 w=M2C_FIELD(obj,f32*,0x44)-M2C_FIELD(obj,f32*,0x3C);
 f32 h=M2C_FIELD(obj,f32*,0x48)-M2C_FIELD(obj,f32*,0x40);
 f32 dy=y-M2C_FIELD(obj,f32*,0x40);
-v->x=x;v->y=y;v->z=lbl_80571F4C;
+v->x=x;v->y=y;v->z=0.0f;
 v->u=(M2C_FIELD(obj,f32*,0x58)-M2C_FIELD(obj,f32*,0x50))*((x-M2C_FIELD(obj,f32*,0x3C))/w)+M2C_FIELD(obj,f32*,0x50);
 v->v=(M2C_FIELD(obj,f32*,0x5C)-M2C_FIELD(obj,f32*,0x54))*(dy/h)+M2C_FIELD(obj,f32*,0x54);
 v->color=-1;
 }
 static inline void InitQuad3C0658(QuadVertex *v,void *obj,const f32 *p) {
-extern const f32 lbl_80571F4C;
+
  f32 w=M2C_FIELD(obj,f32*,0x44)-M2C_FIELD(obj,f32*,0x3C);
  f32 h=M2C_FIELD(obj,f32*,0x48)-M2C_FIELD(obj,f32*,0x40);
- v->x=p[0];v->y=p[1];v->z=lbl_80571F4C;
+ v->x=p[0];v->y=p[1];v->z=0.0f;
  v->u=(M2C_FIELD(obj,f32*,0x58)-M2C_FIELD(obj,f32*,0x50))*((p[0]-M2C_FIELD(obj,f32*,0x3C))/w)+M2C_FIELD(obj,f32*,0x50);
  v->v=(M2C_FIELD(obj,f32*,0x5C)-M2C_FIELD(obj,f32*,0x54))*((p[1]-M2C_FIELD(obj,f32*,0x40))/h)+M2C_FIELD(obj,f32*,0x54);
  v->color=-1;
@@ -658,12 +658,12 @@ extern const f32 lbl_80571F4C;
 static inline void InitQuadPointC0658(QuadVertex *v,void *obj,const f32 *p) { InitQuadC0658(v,obj,p[0],p[1]); }
 static inline void CopyQuadC0658(QuadVertex *d,const QuadVertex *s) { d->x=s->x;d->y=s->y;d->z=s->z;d->u=s->u;d->v=s->v;d->color=s->color; }
 static inline void RingVertexBF750(void *self, QuadVertex *vertex, f32 radius, f32 c, f32 s) {
- extern const f32 lbl_80571EE8;
+ 
  f32 x=radius*c+(M2C_FIELD(self,f32*,0x3C)+M2C_FIELD(self,f32*,0x74));
  f32 y;
  vertex->x=x;
  y=radius*s+(M2C_FIELD(self,f32*,0x40)+M2C_FIELD(self,f32*,0x78));
- vertex->y=y;vertex->z=lbl_80571EE8;
+ vertex->y=y;vertex->z=0.0f;
  vertex->u=(M2C_FIELD(self,f32*,0x58)-M2C_FIELD(self,f32*,0x50))*((x-M2C_FIELD(self,f32*,0x3C))/(M2C_FIELD(self,f32*,0x44)-M2C_FIELD(self,f32*,0x3C)))+M2C_FIELD(self,f32*,0x50);
  vertex->v=(M2C_FIELD(self,f32*,0x5C)-M2C_FIELD(self,f32*,0x54))*((y-M2C_FIELD(self,f32*,0x40))/(M2C_FIELD(self,f32*,0x48)-M2C_FIELD(self,f32*,0x40)))+M2C_FIELD(self,f32*,0x54);
  vertex->color=0xFFFFFFFF;
@@ -971,8 +971,8 @@ typedef struct Vec12 {
 extern Vec12 lbl_803ED664;
 typedef struct { u8 pad0[0x44]; f32 timer; u32 unk48; u32 state; u8 pad50[0x6C]; f32 duration, elapsed; } StateDAAB4;
 extern void *lbl_8056FEDC;
-extern f32 lbl_805720B0, lbl_805720B4, lbl_805720C0, lbl_805720C4;
-extern const f32 lbl_805720B8, lbl_805720BC;
+
+
 
 typedef struct Pair {
     s32 unk0;
@@ -1047,7 +1047,7 @@ extern Triple menuStateD6918_7;
 
 #pragma cplusplus on
 extern "C" {
-extern const f32 lbl_80571F90,lbl_80571F94;
+
 extern const char lbl_803B9B58[];
 extern Triple lbl_803C9750;
 void *fn_8000D760(s32);
@@ -1588,23 +1588,23 @@ f32 fn_800A8DF0(f32 arg0);
 #pragma cplusplus reset
 f32 fn_800A8DF0(f32 arg0) {
     extern s32 lbl_8056FE48;
-    extern const f32 lbl_80571CD0;
+    
     u32 temp;
 
     temp = lbl_8056FE48 * 0x25 + 0x5F5E;
     lbl_8056FE48 = temp;
-    return ((f32) temp * arg0) / lbl_80571CD0;
+    return ((f32) temp * arg0) / 4.2949673e+09f;
 }
 
 #pragma cplusplus off
 void fn_800A8E30(void *arg0);
 #pragma cplusplus reset
 void fn_800A8E30(void *arg0) {
-    extern const f32 lbl_80571CE0;
+    
     void fn_800A8E78(void *, u16);
     f32 fn_8039E128(f32);
 
-    fn_800A8E78(arg0, (u16) (s32) fn_8039E128(lbl_80571CE0));
+    fn_800A8E78(arg0, (u16) (s32) fn_8039E128(65536.0f));
 }
 
 #pragma cplusplus off
@@ -1615,14 +1615,14 @@ void fn_800A8E78(void *arg0, u16 arg1) {
     u32 __cvt_fp2unsigned(f32);
     f32 fn_8039E128(f32);
     extern s32 lbl_8056FE4C;
-    extern const f32 lbl_80571CD0;
-    extern f32 lbl_80571CE4;
+    
+    
     f32 temp_f31;
 
-    temp_f31 = lbl_80571CD0;
+    temp_f31 = 4.2949673e+09f;
     while (lbl_8056FE4C == 0) {
-        lbl_8056FE4C = __cvt_fp2unsigned(temp_f31 * fn_8039E128(lbl_80571CE4)) & 0xFFFF0000;
-        lbl_8056FE4C |= __cvt_fp2unsigned(temp_f31 * fn_8039E128(lbl_80571CE4)) >> 16;
+        lbl_8056FE4C = __cvt_fp2unsigned(temp_f31 * fn_8039E128(1.0f)) & 0xFFFF0000;
+        lbl_8056FE4C |= __cvt_fp2unsigned(temp_f31 * fn_8039E128(1.0f)) >> 16;
     }
     M2C_FIELD(arg0, s16 *, 6) = arg1;
     M2C_FIELD(arg0, s32 *, 0) = fn_800A9120(arg0, 0);
@@ -1726,15 +1726,15 @@ s32 fn_800A9120(const void *arg0, s32 arg1);
 s32 fn_800A9120(const void *arg0, s32 arg1) {
     u32 __cvt_fp2unsigned(f32);
     extern s32 lbl_8056FE4C;
-    extern const f32 lbl_80571CD0;
+    
     u32 temp_r3;
     s32 temp_r31;
     s32 temp_r30;
 
     temp_r3 = M2C_FIELD(arg0, u16 *, 6);
     temp_r30 = fn_800A8DE0(lbl_8056FE4C + (temp_r3 | (temp_r3 << 16)));
-    temp_r31 = __cvt_fp2unsigned(fn_800A8DF0(lbl_80571CD0)) & 0xFFFF0000;
-    temp_r31 |= __cvt_fp2unsigned(fn_800A8DF0(lbl_80571CD0)) >> 16;
+    temp_r31 = __cvt_fp2unsigned(fn_800A8DF0(4.2949673e+09f)) & 0xFFFF0000;
+    temp_r31 |= __cvt_fp2unsigned(fn_800A8DF0(4.2949673e+09f)) >> 16;
     fn_800A8DE0(temp_r30);
     return arg1 + temp_r31;
 }
@@ -1747,15 +1747,15 @@ s32 fn_800A91A0(const void *arg0, s32 arg1);
 s32 fn_800A91A0(const void *arg0, s32 arg1) {
     u32 __cvt_fp2unsigned(f32);
     extern s32 lbl_8056FE4C;
-    extern const f32 lbl_80571CD0;
+    
     u32 temp_r3;
     s32 temp_r31;
     s32 temp_r30;
 
     temp_r3 = M2C_FIELD(arg0, u16 *, 6);
     temp_r30 = fn_800A8DE0(lbl_8056FE4C + (temp_r3 | (temp_r3 << 16)));
-    temp_r31 = __cvt_fp2unsigned(fn_800A8DF0(lbl_80571CD0)) & 0xFFFF0000;
-    temp_r31 |= __cvt_fp2unsigned(fn_800A8DF0(lbl_80571CD0)) >> 16;
+    temp_r31 = __cvt_fp2unsigned(fn_800A8DF0(4.2949673e+09f)) & 0xFFFF0000;
+    temp_r31 |= __cvt_fp2unsigned(fn_800A8DF0(4.2949673e+09f)) >> 16;
     fn_800A8DE0(temp_r30);
     return arg1 - temp_r31;
 }
@@ -1972,9 +1972,9 @@ s32 fn_800A9A44(void) {
 
 typedef struct SumItem { s32 value; u16 tag; u16 flags; } SumItem;
 typedef struct SumEntry { s32 id; s32 count; s32 total; SumItem *items; } SumEntry;
+static inline s32 SumItemValue(SumItem *item) { return item->value; }
 #pragma push
-#pragma opt_common_subs off
-#pragma opt_lifetimes off
+#pragma dont_inline off
 #pragma cplusplus off
 s32 fn_800A9A78(void *arg0, s32 arg1);
 #pragma cplusplus reset
@@ -1984,9 +1984,7 @@ s32 fn_800A9A78(void *arg0, s32 arg1) {
     s32 sum;
     entry = fn_800A9994(arg0, arg1);
     sum = 0;
-    for (i = 0; i < entry->count; i++) {
-        sum += entry->items[i].value;
-    }
+    for (i = 0; i < entry->count; i++) { sum += SumItemValue(&entry->items[i]); }
     return sum;
 }
 #pragma pop
@@ -2286,7 +2284,7 @@ extern "C" void fn_800AE038(void *arg0,s32 arg1);
 extern "C" void fn_800AE0E4(void *arg0);
 
 #pragma cplusplus off
-extern const f64 lbl_80571D88,lbl_80571D90;
+
 
 #pragma cplusplus off
 #pragma cplusplus off
@@ -3689,8 +3687,8 @@ void fn_800C1D2C(void *, s32, s32);
 void fn_800C1DB4(void *, s32, s32);
 void fn_8039F0F0(const char *, ...);
 extern const char lbl_803B9A80[];
-extern f32 lbl_80571F7C;
-extern f32 lbl_80571F80;
+
+
 #pragma cplusplus on
 #pragma scheduling 750
 extern "C" void fn_800C59B0(void *arg0);
@@ -5576,12 +5574,12 @@ static inline void PlayUiSound105(void *self) {
     M2C_UNK fn_8009497C(void *, s32, s32, f32 *);
     M2C_UNK fn_80094904(void *, s32, s32);
     s32 fn_80095D1C(s32);
-    extern const f32 lbl_805722A0;
+    
     s32 handle;
     f32 volume;
 
     handle = fn_80095D1C(0x105);
-    volume = lbl_805722A0;
+    volume = 0.0f;
     fn_8009497C(self, handle, 0x1051002, &volume);
     fn_80094904(self, handle, 0x1051005);
 }

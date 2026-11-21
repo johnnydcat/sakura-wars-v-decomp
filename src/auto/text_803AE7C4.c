@@ -31,8 +31,8 @@ static inline u8 SwapByteDC78(u8 value) {
     return value;
 }
 #pragma pop
-const f64 lbl_80575C08 = 6755399441055744.0;
-const f64 lbl_80575A28 = 4503599627370496.0;
+extern const f64 lbl_80575C08;
+extern const f64 lbl_80575A28;
 void fn_8038E6EC(s32, s32, s32, s32, s32);
 static inline u16 MergeHalfwordsE594(u16 a, u16 b) { return a | b; }
 static inline void StoreRGB5A3(u16 *dst, s32 idx, u32 g, u32 b, u32 r, u8 a) {
@@ -2350,13 +2350,13 @@ u8 * fn_8039B1D8(u8 *arg0);
 #pragma dont_inline on
 void fn_8039B1F8(void);
 
-static u8 b0[0x400];
-static u8 b1[0x80];
-static u8 b2[0x60];
-static u8 b3[0x58];
-static u8 b4[0x60];
-static u8 b5[0xC0];
-static u8 b6[0x378];
+
+
+
+
+
+
+
 
 #pragma push
 #pragma global_optimizer off
@@ -2431,10 +2431,10 @@ void fn_8039B90C(s32 arg0);
 
 void fn_8039B944(s32 arg0, s32 arg1);
 
-    static const f32 lightDefaultA8039[4] = {0.0f, 0.0f, 0.0f, 1.0f};
-    static const f32 lightDefaultB8039[4] = {0.0f, 0.0f, 0.0f, 0.0f};
-    static const f32 lightDefaultC8039[8] = {0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f};
-    static const f32 lightDefaultD8039[20] = {0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f};
+    
+    
+    
+    
 #pragma cplusplus off
 void fn_8039B950(void);
 #pragma cplusplus reset
@@ -4622,7 +4622,7 @@ void fn_803A5854(void *arg0);
 #pragma cplusplus reset
 void fn_803A5854(void *arg0);
 
-const f64 lbl_80575C18 = 4503601774854144.0; /* 0x4330000080000000: signed int->double bias, the game's bytes */
+extern const f64 lbl_80575C18; /* 0x4330000080000000: signed int->double bias, the game's bytes */
 #pragma cplusplus off
 f32 fn_803A58AC(s32 arg0, s32 arg1);
 #pragma cplusplus reset
@@ -5843,24 +5843,26 @@ extern u8 *lbl_8056FC10;
 u8 *out;
 s32 attrlen;
 u8 *sizepos,*endpos;
-s32 tag;
+struct {s32 value;} tag;
+s32 len;
 u8 *attrs;
+u8 *node;
+s32 shift;
 s32 childsize,childlen;
 u8 *tail;
 struct {s32 value;} totalsize;
-s32 totallen,shift,id,shift2;
-u8 *node,*p;
+struct {s32 value;} totallen; struct {s32 value;} id; s32 shift2;
+u8 *p;
 struct {s32 value;} attrsize;
-s32 len;
 p=M2C_FIELD(arg2,u8**,8);
 if((p?M2C_FIELD(p,s32*,4):0)==0) fn_803AEDE8(arg2+8);
 p=M2C_FIELD(arg2,u8**,8);
-id=fn_803AE4B4((void*)arg0,p?p+12:lbl_8056FC10);
-len=fn_803AEB8C((void*)arg0,id);
-tag=(len-1)<<4;
+id.value=fn_803AE4B4((void*)arg0,p?p+12:lbl_8056FC10);
+len=fn_803AEB8C((void*)arg0,id.value);
+tag.value=(len-1)<<4;
 out=(u8*)arg1+1;
-*(u8*)arg1=tag|15;
-fn_803AEBE8((void*)arg0,out,id,len);
+*(u8*)arg1=tag.value|15;
+fn_803AEBE8((void*)arg0,out,id.value,len);
 out+=len;sizepos=out;
 fn_803AEBE8((void*)arg0,out,0,4);
 endpos=out+4;
@@ -5889,17 +5891,17 @@ childlen=fn_803AEB8C((void*)arg0,childsize);
 *out=((childlen-1)<<2)|0xC0;
 out++;tail=out;out+=childlen;
 totalsize.value=out-(u8*)arg1;
-totallen=fn_803AEB8C((void*)arg0,totalsize.value);
-if(totallen<4) {
-shift2=4-totallen;
+totallen.value=fn_803AEB8C((void*)arg0,totalsize.value);
+if(totallen.value<4) {
+shift2=4-totallen.value;
 fn_8037EDD0((s32)(attrs-shift2),(s32)attrs,out-attrs);
 out-=shift2;attrsize.value-=shift2;totalsize.value-=shift2;tail-=shift2;childsize-=shift2;
 }
 fn_803AEBE8((void*)arg0,tail,childsize,childlen);
-tag|=totallen-1;
-*(u8*)arg1=tag|((attrlen-1)<<2);
+{s32 hdr=(totallen.value-1)|tag.value;
+*(u8*)arg1=hdr|((attrlen-1)<<2);}
 fn_803AEBE8((void*)arg0,sizepos,attrsize.value,attrlen);
-fn_803AEBE8((void*)arg0,endpos,totalsize.value,totallen);
+fn_803AEBE8((void*)arg0,endpos,totalsize.value,totallen.value);
 return out-(u8*)arg1;
 }
 #pragma use_lmw_stmw reset
