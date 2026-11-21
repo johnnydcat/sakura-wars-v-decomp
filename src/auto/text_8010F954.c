@@ -3785,6 +3785,25 @@ extern "C" M2C_UNK fn_801C19C8(void *, s32);
 #pragma dont_inline off
 #pragma inline all
 #pragma inline_max_size 1000
+static inline void *LookupEntry_8011052C(void *obj, s32 id) {
+    u32 fn_801B2D10(void *, s32);
+    u32 index;
+    void *table;
+    index = fn_801B2D10(obj, id);
+    table = M2C_FIELD(obj, void **, 0x21C);
+    if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) return NULL;
+    return (u8 *) M2C_FIELD(table, void **, 0x1C) + index * 12;
+}
+static inline s32 GetParam_8011052C(void *obj, s32 id) {
+    void *entry;
+    if (M2C_FIELD(obj, void **, 0x21C) == NULL) return 0;
+    entry = LookupEntry_8011052C(obj, id);
+    if (entry) {
+        if (M2C_FIELD(entry, u8 *, 9) == 0) return 0;
+        return M2C_FIELD(entry, s32 *, 4);
+    }
+    return 0;
+}
 extern "C" void fn_8011052C(void *arg0) {
     extern void *lbl_8056FF40;
     extern void *lbl_8056FFC8;
@@ -3926,34 +3945,12 @@ extern "C" void fn_8011052C(void *arg0) {
             if (M2C_FIELD(arg0, s32 *, 0x40) == 0) {
                 e1 = (void *)fn_801B4334(M2C_FIELD(arg0, s32 *, 0x2C), 0x30D40);
                 ((UnkSelectionOwner *)e1)->selection.v06(1000);
-                e1 = M2C_FIELD(arg0, void **, 0x2C);
-                if (!M2C_FIELD(e1, void **, 0x21C)) res = 0;
-                else {
-                    index = fn_801B2D10(e1, 0x44);
-                    table = M2C_FIELD(e1, void **, 0x21C);
-                    if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) entry = NULL;
-                    else entry = (u8 *)M2C_FIELD(table, void **, 0x1C) + index * 12;
-                    if (entry) {
-                        if (M2C_FIELD(entry, u8 *, 9) == 0) res = 0;
-                        else res = M2C_FIELD(entry, s32 *, 4);
-                    } else res = 0;
-                }
+                res = GetParam_8011052C(M2C_FIELD(arg0, void **, 0x2C), 0x44);
                 e3 = fn_801B3700(M2C_FIELD(arg0, void **, 0x2C), res, 0x30D41, 1);
                 fn_801C8D28(o);
                 fn_8039E270((u8 *)e3 + 0x114, (u8 *)o + 0x150);
                 M2C_FIELD(e3, u32 *, 0xE8) |= 2;
-                owner = M2C_FIELD(arg0, void **, 0x2C);
-                if (!M2C_FIELD(owner, void **, 0x21C)) res = 0;
-                else {
-                    index = fn_801B2D10(owner, 0x45);
-                    table = M2C_FIELD(owner, void **, 0x21C);
-                    if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) entry = NULL;
-                    else entry = (u8 *)M2C_FIELD(table, void **, 0x1C) + index * 12;
-                    if (entry) {
-                        if (M2C_FIELD(entry, u8 *, 9) == 0) res = 0;
-                        else res = M2C_FIELD(entry, s32 *, 4);
-                    } else res = 0;
-                }
+                res = GetParam_8011052C(M2C_FIELD(arg0, void **, 0x2C), 0x45);
                 e2 = fn_801B3700(M2C_FIELD(arg0, void **, 0x2C), res, 0x30D42, 0);
                 fn_801C8D28(o);
                 fn_8039E270((u8 *)e2 + 0x114, (u8 *)o + 0x150);
@@ -3962,18 +3959,7 @@ extern "C" void fn_8011052C(void *arg0) {
             } else {
                 e3 = (void *)fn_801B4334(M2C_FIELD(arg0, s32 *, 0x2C), 0x30D41);
                 ((UnkSelectionOwner *)e3)->selection.v06(M2C_FIELD(arg0, s32 *, 0x40) + 0x3DD);
-                owner = M2C_FIELD(arg0, void **, 0x2C);
-                if (!M2C_FIELD(owner, void **, 0x21C)) res = 0;
-                else {
-                    index = fn_801B2D10(owner, 0x46);
-                    table = M2C_FIELD(owner, void **, 0x21C);
-                    if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) entry = NULL;
-                    else entry = (u8 *)M2C_FIELD(table, void **, 0x1C) + index * 12;
-                    if (entry) {
-                        if (M2C_FIELD(entry, u8 *, 9) == 0) res = 0;
-                        else res = M2C_FIELD(entry, s32 *, 4);
-                    } else res = 0;
-                }
+                res = GetParam_8011052C(M2C_FIELD(arg0, void **, 0x2C), 0x46);
                 e2 = fn_801B3700(M2C_FIELD(arg0, void **, 0x2C), res, 0x30D43, 0);
                 fn_801C8D28(o);
                 fn_8039E270((u8 *)e2 + 0x114, (u8 *)o + 0x150);

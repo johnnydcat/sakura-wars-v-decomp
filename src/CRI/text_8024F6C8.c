@@ -3788,9 +3788,12 @@ s32 fn_8024F868(void *arg0) {
  s32 fn_8024E93C();
  s32 fn_8024EBDC(void *);
  s32 f,e,d,c,b,a;
- s32 count,h,w,size,extra,result,total;
- s32 type, frame, sum;
+ u32 t2;
  u32 sum2;
+ s32 sum;
+ s32 count,h,w,size,extra,result,total;
+ s32 type, frame;
+ t2=0;
  if(!arg0) {fn_8024E658((s32)(lbl_803CF5AC+0x25));return 0;}
  type=M2C_FIELD(arg0,s32 *,0);
  if(type==7 || type==6 || type==10) {fn_8024E658((s32)(lbl_803CF5AC+0x52));return 0;}
@@ -3807,9 +3810,9 @@ s32 fn_8024F868(void *arg0) {
  frame=h*((w+31)/32*32)+(h/2)*((w/2+31)/32*32)*2+32;
  size=count*frame;extra=frame*2;
  }
- sum=a; extra=sum+extra; size=(u32)extra+(u32)size; size+=e;
- sum2=b; sum2=(s32)sum2+c; sum2=d+(s32)sum2;
- size=(u32)sum2+(u32)size;
+ sum=a; sum=sum+extra; size=(u32)sum+(u32)size; sum2=e; size+=sum2;
+ sum2=b; sum2=(s32)sum2+c; t2=d; t2=(s32)sum2+(s32)t2;
+ size=(u32)t2+(u32)size;
  size=(u32)f+(u32)size;
  total=size+0x5060;
  result=fn_8024E93C(M2C_FIELD(arg0,s32 *,8),M2C_FIELD(arg0,s32 *,12));
