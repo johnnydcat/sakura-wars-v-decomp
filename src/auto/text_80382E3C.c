@@ -334,9 +334,9 @@ typedef struct Init75B94 { char *a,*b; s32 enabled; void *memory; s32 n,m,k,flag
 /* This file's .bss from 0x80510450. The game is C++, where mwcc lays .bss out in declaration order (in C it
    uses the order the code first names each object). */
 #pragma cplusplus on
-u8 lbl_80510450[0x100];
-u8 lbl_80510550[0x100];
-u8 lbl_80510650[32];
+extern u8 lbl_80510450[0x100];
+extern u8 lbl_80510550[0x100];
+extern u8 lbl_80510650[32];
 #pragma cplusplus reset
 #pragma force_active reset
 #define init75B94 (*(Init75B94 *)lbl_80510650)
@@ -779,31 +779,29 @@ extern "C" { static inline void CallV2Sub68b10(void *p) { ((V2Derived68 *) p)->b
 
 typedef struct { s32 a, b, c; } Cmd12;
 
-Cmd12 lbl_80439428[1] = {{0, 0x10, 0x10}};
-Cmd12 lbl_80439434 = {0, 0x18, 0x10};
-Cmd12 lbl_80439440 = {0, 0x10, 0x10};
-Cmd12 lbl_8043944C = {0, 0x18, 0x10};
-Cmd12 lbl_80439458 = {0, 0x28, 0x10};
-Cmd12 lbl_80439464 = {0, 0x1C, 0x10};
-Cmd12 lbl_80439470 = {0, 0x10, 0x10};
-Cmd12 lbl_8043947C = {0, 0x18, 0x10};
-Cmd12 lbl_80439488 = {0, 0x28, 0x10};
-Cmd12 lbl_80439494 = {0, 0x1C, 0x10};
-Cmd12 lbl_804394A0 = {0, 0x10, 0x10};
-Cmd12 lbl_804394AC = {0, 0x18, 0x10};
-Cmd12 lbl_804394B8 = {0, 0x28, 0x10};
-Cmd12 lbl_804394C4 = {0, 0x24, 0x10};
-static Cmd12 s_cmdTab[4] = {
-    {0, 0x14, 0x10}, {0, 0x20, 0x10}, {0, 0x2C, 0x10}, {0, 0x34, 0x10},
-};
-Cmd12 lbl_80439500 = {0, 0x2C, 0x10};
-Cmd12 lbl_8043950C = {0, 0x34, 0x10};
-Cmd12 lbl_80439518 = {0, 0x40, 0x10};
-Cmd12 lbl_80439524 = {0, 0x38, 0x10};
-Cmd12 lbl_80439530 = {0, 0x2C, 0x10};
-Cmd12 lbl_8043953C = {0, 0x34, 0x10};
-Cmd12 lbl_80439548 = {0, 0x40, 0x10};
-Cmd12 lbl_80439554 = {0, 0x38, 0x10};
+extern Cmd12 lbl_80439428[1];
+extern Cmd12 lbl_80439434;
+extern Cmd12 lbl_80439440;
+extern Cmd12 lbl_8043944C;
+extern Cmd12 lbl_80439458;
+extern Cmd12 lbl_80439464;
+extern Cmd12 lbl_80439470;
+extern Cmd12 lbl_8043947C;
+extern Cmd12 lbl_80439488;
+extern Cmd12 lbl_80439494;
+extern Cmd12 lbl_804394A0;
+extern Cmd12 lbl_804394AC;
+extern Cmd12 lbl_804394B8;
+extern Cmd12 lbl_804394C4;
+
+extern Cmd12 lbl_80439500;
+extern Cmd12 lbl_8043950C;
+extern Cmd12 lbl_80439518;
+extern Cmd12 lbl_80439524;
+extern Cmd12 lbl_80439530;
+extern Cmd12 lbl_8043953C;
+extern Cmd12 lbl_80439548;
+extern Cmd12 lbl_80439554;
 
 typedef struct {
     u8 pad[0x54];
@@ -3202,6 +3200,11 @@ void fn_80383FCC(void *arg0) {
 
 #pragma push
 #pragma cplusplus on
+#pragma cplusplus off
+typedef struct { u32 w; } W4;
+#pragma cplusplus reset
+#pragma opt_common_subs off
+#pragma opt_propagation off
 extern "C" s32 fn_80383FE0(void *arg0, TagSub *arg1, void *arg2) {
 extern Entry60 lbl_8056B770[64];
 extern s32 lbl_80570AC0;
@@ -3220,35 +3223,16 @@ mesh=M2C_FIELD(arg1,void**,8);
 result=0;
 if(!mesh) return 0;
 nearest=lbl_80575870;
+
 for(u32 j=0;j<(u32)M2C_FIELD(arg1,s16*,0);j++){
-u16 *pair=M2C_FIELD(arg1,u16**,4)+j*2;
-dstIndex=pair[1];
-u32 d=(u16)__lhbrx(&dstIndex,0);
-u32 *out; u32 *in;
-srcIndex=M2C_FIELD(arg1,u16**,4)[j*2];
-u32 s=(u16)__lhbrx(&srcIndex,0);
-in=(u32*)((u8*)arg2+s*48);
-out=(u32*)(lbl_8056CF70+d*48);
-M2C_FIELD(out,u32*,0)=M2C_FIELD(in,u32*,0);
-M2C_FIELD(out,u32*,4)=M2C_FIELD(in,u32*,4);
-M2C_FIELD(out,u32*,8)=M2C_FIELD(in,u32*,8);
-M2C_FIELD(out,u32*,12)=M2C_FIELD(in,u32*,12);
-M2C_FIELD(out,u32*,16)=M2C_FIELD(in,u32*,16);
-M2C_FIELD(out,u32*,20)=M2C_FIELD(in,u32*,20);
-M2C_FIELD(out,u32*,24)=M2C_FIELD(in,u32*,24);
-M2C_FIELD(out,u32*,28)=M2C_FIELD(in,u32*,28);
-M2C_FIELD(out,u32*,32)=M2C_FIELD(in,u32*,32);
-M2C_FIELD(out,u32*,36)=M2C_FIELD(in,u32*,36);
-M2C_FIELD(out,u32*,40)=M2C_FIELD(in,u32*,40);
-M2C_FIELD(out,u32*,44)=M2C_FIELD(in,u32*,44);
-}
+u16 *pair=M2C_FIELD(arg1,u16**,4)+j*2;u16 sv;dstIndex=pair[1];u32 d=(u16)__lhbrx(&dstIndex,0);sv=M2C_FIELD(arg1,u16**,4)[j*2];srcIndex=sv;u32 s=(u16)__lhbrx(&srcIndex,0);*(W4*)(lbl_8056CF70+d*48)=*(W4*)((u8*)arg2+s*48);((u32*)(lbl_8056CF70+d*48))[1]=((u32*)((u8*)arg2+s*48))[1];((u32*)(lbl_8056CF70+d*48))[2]=((u32*)((u8*)arg2+s*48))[2];((u32*)(lbl_8056CF70+d*48))[3]=((u32*)((u8*)arg2+s*48))[3];((u32*)(lbl_8056CF70+d*48))[4]=((u32*)((u8*)arg2+s*48))[4];((u32*)(lbl_8056CF70+d*48))[5]=((u32*)((u8*)arg2+s*48))[5];((u32*)(lbl_8056CF70+d*48))[6]=((u32*)((u8*)arg2+s*48))[6];((u32*)(lbl_8056CF70+d*48))[7]=((u32*)((u8*)arg2+s*48))[7];((u32*)(lbl_8056CF70+d*48))[8]=((u32*)((u8*)arg2+s*48))[8];((u32*)(lbl_8056CF70+d*48))[9]=((u32*)((u8*)arg2+s*48))[9];((u32*)(lbl_8056CF70+d*48))[10]=((u32*)((u8*)arg2+s*48))[10];((u32*)(lbl_8056CF70+d*48))[11]=((u32*)((u8*)arg2+s*48))[11];}
 if(M2C_FIELD(mesh,s32*,0x1C)){
 vertices=(CollVec4*)fn_80388CAC(0);
 fn_8038B6A8(vertices,mesh,lbl_8056CF70);
 indices=M2C_FIELD(mesh,u16**,0x20);
 u32 count=M2C_FIELD(mesh,u32*,0x1C);
-count-=2;
-for(i=0;i<count;indices++,i++){
+
+for(i=0;i<count-2;indices++,i++){
 s32 a=indices[0],b=indices[1],c=indices[2];
 if((a-c)*((a-b)*(b-c))){
 if(i&1){
