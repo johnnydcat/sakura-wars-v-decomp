@@ -5035,7 +5035,7 @@ extern "C" void fn_8012AE5C(void *arg0) {
  f32 f31,f30,f29,f28,f27,f26,t;
  if(lbl_8056FF88) id=M2C_FIELD(lbl_8056FF88,s32*,0x88); else id=0;
  if(M2C_FIELD(arg0,s32*,0x8C)!=0) {
-  fn_80186400(lbl_8056FF88 ? M2C_FIELD(*(void * volatile *)&lbl_8056FF88,s32*,0x80) : 0,lbl_80572B04,lbl_80572B04);
+  fn_80186400(lbl_8056FF88 ? M2C_FIELD(*(void * const *)&lbl_8056FF88,s32*,0x80) : 0,lbl_80572B04,lbl_80572B04);
   fn_801C3994(lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,s32*,0x88) : 0,lbl_80572B04,lbl_80572B04);
   obj=M2C_FIELD(arg0,void**,0x4C);
   M2C_FIELD(obj,u32*,0xB4)|=2;

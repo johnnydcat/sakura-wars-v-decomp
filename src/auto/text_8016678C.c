@@ -860,9 +860,9 @@ M2C_FIELD(arg0,u32 *,4)=flags|2;
         fn_80167B3C(arg0);
         fn_80167E58(arg0);
         mgr = lbl_8056FF88; sub = mgr ? M2C_FIELD(mgr, void **, 0x80) : NULL;
-        if (sub) fn_80186400(mgr ? M2C_FIELD(*(void * volatile *)&lbl_8056FF88, void **, 0x80) : NULL, 0.0f, 5.0f);
+        if (sub) fn_80186400(mgr ? M2C_FIELD(*(void * const *)&lbl_8056FF88, void **, 0x80) : NULL, 0.0f, 5.0f);
         mgr = lbl_8056FF88; sub = mgr ? M2C_FIELD(mgr, void **, 0x88) : NULL;
-        if (sub) fn_801C3994(mgr ? M2C_FIELD(*(void * volatile *)&lbl_8056FF88, void **, 0x88) : NULL, 0.0f, 5.0f);
+        if (sub) fn_801C3994(mgr ? M2C_FIELD(*(void * const *)&lbl_8056FF88, void **, 0x88) : NULL, 0.0f, 5.0f);
         M2C_FIELD(arg0, s32 *, 0x4C) = 13;
     case 13:
         flag = 0;
@@ -892,9 +892,9 @@ if (held) {
             M2C_FIELD(arg0, void **, 0x19C) = NULL;
         }
         mgr = lbl_8056FF88; sub = mgr ? M2C_FIELD(mgr, void **, 0x80) : NULL;
-        if (sub) fn_80186400(mgr ? M2C_FIELD(*(void * volatile *)&lbl_8056FF88, void **, 0x80) : NULL, 1.0f, rate);
+        if (sub) fn_80186400(mgr ? M2C_FIELD(*(void * const *)&lbl_8056FF88, void **, 0x80) : NULL, 1.0f, rate);
         mgr = lbl_8056FF88; sub = mgr ? M2C_FIELD(mgr, void **, 0x88) : NULL;
-        if (sub) fn_801C3994(mgr ? M2C_FIELD(*(void * volatile *)&lbl_8056FF88, void **, 0x88) : NULL, 1.0f, rate);
+        if (sub) fn_801C3994(mgr ? M2C_FIELD(*(void * const *)&lbl_8056FF88, void **, 0x88) : NULL, 1.0f, rate);
         M2C_FIELD(arg0, s32 *, 0x4C) = 14;
         M2C_FIELD(arg0, f32 *, 0x54) = rate;
     case 14:

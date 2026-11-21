@@ -2154,12 +2154,12 @@ typedef struct UnitSound_80192DD4 { s32 id; f32 volume; } UnitSound_80192DD4;
 
 static inline void UnitPlayBgm_80192DD4(s32 *pos) {
     if ((lbl_8056FF88 != 0 ? M2C_FIELD(lbl_8056FF88, void **, 0xA8) : 0) != 0) {
-        fn_801A2CF0(lbl_8056FF88 != 0 ? M2C_FIELD(*(void * volatile *)&lbl_8056FF88, void **, 0xA8) : 0, pos[0], 0, ((f32 *)pos)[1]);
+        fn_801A2CF0(lbl_8056FF88 != 0 ? M2C_FIELD(*(void * const *)&lbl_8056FF88, void **, 0xA8) : 0, pos[0], 0, ((f32 *)pos)[1]);
     }
 }
 static inline void UnitPlayBgmMode_80192DD4(s32 *pos, s32 mode) {
     if ((lbl_8056FF88 != 0 ? M2C_FIELD(lbl_8056FF88, void **, 0xA8) : 0) != 0) {
-        fn_801A2CF0(lbl_8056FF88 != 0 ? M2C_FIELD(*(void * volatile *)&lbl_8056FF88, void **, 0xA8) : 0, pos[0], mode, ((f32 *)pos)[1]);
+        fn_801A2CF0(lbl_8056FF88 != 0 ? M2C_FIELD(*(void * const *)&lbl_8056FF88, void **, 0xA8) : 0, pos[0], mode, ((f32 *)pos)[1]);
     }
 }
 static inline BOOL UnitIsKind12_80192DD4(void *unit) {
@@ -4375,7 +4375,7 @@ s32 fn_801A1818(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0) {
     if ((lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x9C) : NULL) == NULL) {
         return -1;
     }
-    return fn_801A0C20(M2C_FIELD(lbl_8056FF88 != NULL ? M2C_FIELD(*(void * volatile *) &lbl_8056FF88, void **, 0x9C) : NULL, s32 *, 0x48), arg0, arg1, arg2, arg3, farg0);
+    return fn_801A0C20(M2C_FIELD(lbl_8056FF88 != NULL ? M2C_FIELD(*(void * const *)&lbl_8056FF88, void **, 0x9C) : NULL, s32 *, 0x48), arg0, arg1, arg2, arg3, farg0);
 }
 #pragma pop
 
@@ -4392,7 +4392,7 @@ void fn_801A1880(s32 arg0) {
     extern void *lbl_8056FF88;
 
     if (GetUnk9C() != NULL) {
-        fn_801A0DC8(M2C_FIELD(lbl_8056FF88 != NULL ? M2C_FIELD(*(void * volatile *) &lbl_8056FF88, void **, 0x9C) : NULL, s32 *, 0x48), arg0);
+        fn_801A0DC8(M2C_FIELD(lbl_8056FF88 != NULL ? M2C_FIELD(*(void * const *)&lbl_8056FF88, void **, 0x9C) : NULL, s32 *, 0x48), arg0);
     }
 }
 #pragma push
@@ -4407,7 +4407,7 @@ s32 fn_801A18C8(s32 arg0) {
 s32 fn_801A0F20(void *, s32);
 extern void *lbl_8056FF88;
 if(GetUnk9C()==NULL) return 0;
-return fn_801A0F20(M2C_FIELD(lbl_8056FF88 != NULL ? M2C_FIELD(*(void * volatile *)&lbl_8056FF88,void**,0x9C):NULL,void**,0x48),arg0);
+return fn_801A0F20(M2C_FIELD(lbl_8056FF88 != NULL ? M2C_FIELD(*(void * const *)&lbl_8056FF88,void**,0x9C):NULL,void**,0x48),arg0);
 }
 #pragma scheduling reset
 #pragma pop

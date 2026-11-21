@@ -3491,12 +3491,12 @@ typedef struct UnitSound_80192DD4 { s32 id; f32 volume; } UnitSound_80192DD4;
 
 static inline void UnitPlayBgm_80192DD4(s32 *pos) {
     if ((lbl_8056FF88 != 0 ? M2C_FIELD(lbl_8056FF88, void **, 0xA8) : 0) != 0) {
-        fn_801A2CF0(lbl_8056FF88 != 0 ? M2C_FIELD(*(void * volatile *)&lbl_8056FF88, void **, 0xA8) : 0, pos[0], 0, ((f32 *)pos)[1]);
+        fn_801A2CF0(lbl_8056FF88 != 0 ? M2C_FIELD(*(void * const *)&lbl_8056FF88, void **, 0xA8) : 0, pos[0], 0, ((f32 *)pos)[1]);
     }
 }
 static inline void UnitPlayBgmMode_80192DD4(s32 *pos, s32 mode) {
     if ((lbl_8056FF88 != 0 ? M2C_FIELD(lbl_8056FF88, void **, 0xA8) : 0) != 0) {
-        fn_801A2CF0(lbl_8056FF88 != 0 ? M2C_FIELD(*(void * volatile *)&lbl_8056FF88, void **, 0xA8) : 0, pos[0], mode, ((f32 *)pos)[1]);
+        fn_801A2CF0(lbl_8056FF88 != 0 ? M2C_FIELD(*(void * const *)&lbl_8056FF88, void **, 0xA8) : 0, pos[0], mode, ((f32 *)pos)[1]);
     }
 }
 static inline BOOL UnitIsKind12_80192DD4(void *unit) {

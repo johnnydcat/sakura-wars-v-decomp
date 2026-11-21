@@ -6412,7 +6412,7 @@ return;
 case 1: {
 f32 sp48[4] = {5000.0f, 80.0f, 0.0f, 0.0f};
 s32 sp38[4] = {0, 0xC000, 0, 0};
-if(lbl_8056FF88!=0)val=M2C_FIELD(lbl_8056FF88,s32*,0x88); else val=0;
+if(lbl_8056FF88!=0)val=M2C_FIELD(*(char**)&lbl_8056FF88,s32*,0x88); else val=0;
 owner=M2C_FIELD(arg0,void**,0x2C);
 effect=fn_801C39F0(val,M2C_FIELD(owner,s32*,0x90),0,M2C_FIELD(owner,s32*,0x454),sp48,sp38,-1);
 M2C_FIELD(arg0,void**,0x3C)=effect;

@@ -1104,7 +1104,7 @@ s32 fn_801688D0(void *arg0, u32 *arg1) {
     arg1 = (u32 *)fn_800BE474((s32)arg1, 6);
     if (!fn_800AF6DC(M2C_FIELD(arg0, void **, 0x4C), (void *)fn_800BE474(list, 0), (s32)arg1)) goto fail;
     if (fn_800BE474(list, 1) && (lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88, void **, 0x98) : NULL)) {
-        fn_8018401C(lbl_8056FF88 ? M2C_FIELD(*(void * volatile *)&lbl_8056FF88, void **, 0x98) : NULL, fn_800BE474(list, 1));
+        fn_8018401C(lbl_8056FF88 ? M2C_FIELD(*(void * const *)&lbl_8056FF88, void **, 0x98) : NULL, fn_800BE474(list, 1));
     } else {
         fn_8019DFC4(0);
         M2C_FIELD(lbl_8056FFBC, s32 *, 0) = 1;

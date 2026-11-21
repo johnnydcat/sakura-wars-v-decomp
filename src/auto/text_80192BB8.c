@@ -2,6 +2,7 @@
 #pragma function_align 4
 #include "common.h"
 
+
 typedef struct A801A3494 { u32 tag; u32 flags; u8 pad08[8]; void *vt; u8 pad14[0x20]; void *sub; u8 pad38[0x200]; s32 unk238; u8 pad23C[0x290]; void **table; u32 count; } A801A3494;
 typedef struct B801A3494 { u8 pad[0x4C]; u32 count; u8 *entries; } B801A3494;
 typedef struct Obj80193AF0 { s32 id; u8 pad04[12]; u8 *vptr; u8 pad14[32]; u8 *stateVptr; u8 pad38[40]; s32 timer; f32 elapsed; } Obj80193AF0;
@@ -2113,7 +2114,7 @@ lbl_8056FF48=(s32)arg0;
 M2C_FIELD(arg0,s32*,0x60)=0;
 M2C_FIELD(arg0,s32*,0x64)=0;
 M2C_FIELD(arg0,s32*,0x68)=0;
-M2C_FIELD(arg0,f32*,0x70)=0.0f;
+M2C_FIELD(arg0,f32*,0x70)=lbl_80573420;
 M2C_FIELD(arg0,s32*,0x6C)=0;
 fn_801B1148(M2C_FIELD(arg0,s32*,0x4C),2,0,-1);
 Actor_fn_801B3A84(M2C_FIELD(arg0,void**,0x4C),0x283C);
@@ -2221,12 +2222,12 @@ typedef struct UnitSound_80192DD4 { s32 id; f32 volume; } UnitSound_80192DD4;
 
 static inline void UnitPlayBgm_80192DD4(s32 *pos) {
     if ((lbl_8056FF88 != 0 ? M2C_FIELD(lbl_8056FF88, void **, 0xA8) : 0) != 0) {
-        fn_801A2CF0(lbl_8056FF88 != 0 ? M2C_FIELD(*(void * volatile *)&lbl_8056FF88, void **, 0xA8) : 0, pos[0], 0, ((f32 *)pos)[1]);
+        fn_801A2CF0(lbl_8056FF88 != 0 ? M2C_FIELD(*(void * const *)&lbl_8056FF88, void **, 0xA8) : 0, pos[0], 0, ((f32 *)pos)[1]);
     }
 }
 static inline void UnitPlayBgmMode_80192DD4(s32 *pos, s32 mode) {
     if ((lbl_8056FF88 != 0 ? M2C_FIELD(lbl_8056FF88, void **, 0xA8) : 0) != 0) {
-        fn_801A2CF0(lbl_8056FF88 != 0 ? M2C_FIELD(*(void * volatile *)&lbl_8056FF88, void **, 0xA8) : 0, pos[0], mode, ((f32 *)pos)[1]);
+        fn_801A2CF0(lbl_8056FF88 != 0 ? M2C_FIELD(*(void * const *)&lbl_8056FF88, void **, 0xA8) : 0, pos[0], mode, ((f32 *)pos)[1]);
     }
 }
 static inline BOOL UnitIsKind12_80192DD4(void *unit) {
@@ -2456,7 +2457,7 @@ c6:
             position = (s32 *)((u8 *)a + 0x5DC);
         }
         if ((lbl_8056FF88 != 0 ? M2C_FIELD(lbl_8056FF88, void **, 0xA8) : 0) != 0) {
-            fn_801A2FA0(lbl_8056FF88 != 0 ? M2C_FIELD(*(void * volatile *)&lbl_8056FF88, void **, 0xA8) : 0, position[0]);
+            fn_801A2FA0(lbl_8056FF88 != 0 ? M2C_FIELD(*(void * const *)&lbl_8056FF88, void **, 0xA8) : 0, position[0]);
         }
     }
     fn_80192CE0(arg0);
@@ -6236,3 +6237,16 @@ typedef struct { s32 v[4]; } Q4;
 extern "C" void fn_8018F1C8(void *arg0);
 #pragma opt_common_subs reset
 #pragma cplusplus reset
+
+/* .sdata2 pool of this file (0x80573420-0x80573438), named: other units reference these labels */
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern const f32 lbl_80573420 = 0.0f;
+extern const f32 lbl_80573424 = 20.0f;
+extern const f32 lbl_80573428 = 10.0f;
+extern const f32 lbl_8057342C = 1.0f;
+extern const f32 lbl_80573430 = 0.3f;
+#ifdef __cplusplus
+}
+#endif

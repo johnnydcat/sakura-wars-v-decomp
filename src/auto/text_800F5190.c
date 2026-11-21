@@ -2059,7 +2059,7 @@ void *fn_800F64F4(void *arg0, s32 arg1) {
 #pragma cplusplus reset
             g = (void *) lbl_8056FF88;
             if ((g != NULL ? M2C_FIELD(g, s32 *, 0xA8) : 0) != 0) {
-                fn_801A2FA0((g != NULL ? M2C_FIELD((void *) *(volatile void **) &lbl_8056FF88, s32 *, 0xA8) : 0),
+                fn_801A2FA0((g != NULL ? M2C_FIELD((void *) *(void * const *)&lbl_8056FF88, s32 *, 0xA8) : 0),
                             M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 0x238), s32 *, 0x5E4));
             }
         } else {
