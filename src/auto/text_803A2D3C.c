@@ -31,8 +31,8 @@ static inline u8 SwapByteDC78(u8 value) {
     return value;
 }
 #pragma pop
-const f64 lbl_80575C08 = 6755399441055744.0;
-const f64 lbl_80575A28 = 4503599627370496.0;
+extern const f64 lbl_80575C08;
+extern const f64 lbl_80575A28;
 void fn_8038E6EC(s32, s32, s32, s32, s32);
 static inline u16 MergeHalfwordsE594(u16 a, u16 b) { return a | b; }
 static inline void StoreRGB5A3(u16 *dst, s32 idx, u32 g, u32 b, u32 r, u8 a) {
@@ -2350,13 +2350,13 @@ u8 * fn_8039B1D8(u8 *arg0);
 #pragma dont_inline on
 void fn_8039B1F8(void);
 
-static u8 b0[0x400];
-static u8 b1[0x80];
-static u8 b2[0x60];
-static u8 b3[0x58];
-static u8 b4[0x60];
-static u8 b5[0xC0];
-static u8 b6[0x378];
+
+
+
+
+
+
+
 
 #pragma push
 #pragma global_optimizer off
@@ -2431,10 +2431,10 @@ void fn_8039B90C(s32 arg0);
 
 void fn_8039B944(s32 arg0, s32 arg1);
 
-    static const f32 lightDefaultA8039[4] = {0.0f, 0.0f, 0.0f, 1.0f};
-    static const f32 lightDefaultB8039[4] = {0.0f, 0.0f, 0.0f, 0.0f};
-    static const f32 lightDefaultC8039[8] = {0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f};
-    static const f32 lightDefaultD8039[20] = {0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f};
+    
+    
+    
+    
 #pragma cplusplus off
 void fn_8039B950(void);
 #pragma cplusplus reset
@@ -4095,13 +4095,10 @@ void fn_803A2D3C(s32 arg0, const s32 *arg1, const s32 *arg2, s32 arg3, void (*ar
 #pragma cplusplus off
 void fn_803A2D3C(s32 arg0, const s32 *arg1, const s32 *arg2, s32 arg3, void (*arg4)(), void (*arg5)());
 #pragma cplusplus reset
-void fn_803A2D3C(s32 arg0, const s32 *arg1, const s32 *arg2, s32 arg3, void (*arg4)(), void (*arg5)()) {
+void fn_803A2D3C(s32 arg0, const s32 *obj1, const s32 *obj2, s32 arg3, void (*callback4)(), void (*callback5)()) {
     extern u8 lbl_803DB958[];
-    void (*callback5)() = arg5;
-    const s32 *obj2 = arg2;
-    const s32 *obj1 = arg1;
-    void (*callback4)() = arg4;
     long i;
+    long j;
     s32 dest;
     s32 stream;
     s32 remaining;
@@ -4109,12 +4106,14 @@ void fn_803A2D3C(s32 arg0, const s32 *arg1, const s32 *arg2, s32 arg3, void (*ar
     s32 count;
     s32 table;
     s32 mode;
+    s32 idx;
+    s32 st;
     if (!arg0 || !obj1 || !obj2 || !arg3 || !callback4 || !callback5) return;
     mode = obj2[0];
-    arg3 += 4;
-    stream = arg3;
-    arg3 = obj2[7];
-    dest = arg0 + arg3 * 4;
+    st = arg3 + 4;
+    stream = st;
+    idx = obj2[7];
+    dest = arg0 + idx * 4;
     remaining = obj2[8];
     width = obj1[0];
     count = obj1[1];
@@ -4122,9 +4121,9 @@ void fn_803A2D3C(s32 arg0, const s32 *arg1, const s32 *arg2, s32 arg3, void (*ar
     else table = (s32)lbl_803DB958;
     if (width >= count) {
         do {
-            for (i=0; i<count && remaining>0; i++,remaining--,dest+=16)
-                fn_803A2C8C(dest,(s32)obj1,(s32)obj2,(s32)&stream,table,i,callback4,(s32)callback5);
-            if (i<width) dest += (width-i)*16;
+            for (j=0; j<count && remaining>0; j++,remaining--,dest+=16)
+                fn_803A2C8C(dest,(s32)obj1,(s32)obj2,(s32)&stream,table,j,callback4,(s32)callback5);
+            if (j<width) dest += (width-j)*16;
         } while (remaining>0);
         return;
     }
@@ -4935,7 +4934,7 @@ void fn_803A5854(void *arg0);
 #pragma cplusplus reset
 void fn_803A5854(void *arg0);
 
-const f64 lbl_80575C18 = 4503601774854144.0; /* 0x4330000080000000: signed int->double bias, the game's bytes */
+extern const f64 lbl_80575C18; /* 0x4330000080000000: signed int->double bias, the game's bytes */
 #pragma cplusplus off
 f32 fn_803A58AC(s32 arg0, s32 arg1);
 #pragma cplusplus reset
