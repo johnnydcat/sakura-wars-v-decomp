@@ -27,7 +27,7 @@ void *fn_80156ED8(void *arg0, s32 arg1, s32 arg2)
   extern u8 lbl_804027B8[];
   extern u8 lbl_803C0310[];
   void *new_var;
-  extern s32 lbl_803C0250[][4];
+  extern const s32 lbl_803C0250[][4];
   extern const f32 lbl_80573028;
   extern const f32 lbl_8057302C;
   s32 i;
@@ -73,9 +73,9 @@ void *fn_80156ED8(void *arg0, s32 arg1, s32 arg2)
   M2C_FIELD(arg0, f32 *, 0x20c) = lbl_8057302C;
   mode = M2C_FIELD(arg0, s32 *, 0x50);
   value = lbl_803C0250[mode][0];
+  M2C_FIELD(arg0, s32 *, 0x214) = 0;
   M2C_FIELD(arg0, s32 *, 0x210) = mode;
   M2C_FIELD(arg0, s32 *, 0x218) = value;
-  M2C_FIELD(arg0, s32 *, 0x214) = 0;
   M2C_FIELD(arg0, s32 *, 0x21c) = 0;
   M2C_FIELD(arg0, s32 *, 0x220) = mode;
   p = fn_8001787C(0x1a4);

@@ -7003,10 +7003,10 @@ void fn_8025C00C(void)
     tables.first += 2;
   }
 
-  for (i = 7; i >= 5; i--)
+  for (m = 7; m >= 5; m--)
   {
-    v0 = ((u8) i) | 0x800;
-    v1 = ((u8) (-i)) | 0x800;
+    v0 = ((u8) m) | 0x800;
+    v1 = ((u8) (-m)) | 0x800;
     for (j = 0; j < 8; j++)
     {
       tables.first[j] = v0;
@@ -7021,27 +7021,30 @@ void fn_8025C00C(void)
     tables.first += 8;
   }
 
-  m = i;
+  for (i = 4; i >= 4; i--)
+  {
+    v0 = ((u8) i) | 0x700;
+    v1 = ((u8) (-i)) | 0x700;
+    for (j = 0; j < 16; j++)
+    {
+      tables.first[j] = v0;
+    }
+
+    tables.first += 16;
+    for (j = 0; j < 16; j++)
+    {
+      tables.first[j] = v1;
+    }
+
+    tables.first += 16;
+  }
+
   tables.second = lbl_804729B0;
   for (i = 0; i < 2; i++)
   {
     *(tables.second++) = 0x7F;
   }
 
-  v0 = ((u8) m) | 0x700;
-  v1 = ((u8) (-m)) | 0x700;
-  for (j = 0; j < 16; j++)
-  {
-    tables.first[j] = v0;
-  }
-
-  tables.first += 16;
-  for (j = 0; j < 16; j++)
-  {
-    tables.first[j] = v1;
-  }
-
-  tables.first += 16;
   for (i = 3; i >= 3; i--)
   {
     v0 = ((u8) i) | 0x500;
