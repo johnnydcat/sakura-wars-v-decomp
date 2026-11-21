@@ -6463,13 +6463,14 @@ void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 * __restrict lut) {
 #pragma pop
 #pragma push
 #pragma cplusplus off
-void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2);
+typedef struct S8024B6EC_a { s32 x0; s32 x4; s32 x8; s32 xC; s32 x10; s32 x14; s32 x18; s32 x1C; s32 x20; s32 x24; s32 x28; s32 x2C; s32 x30; } S8024B6EC_a;
+void fn_8024B6EC(const S8024B6EC_a *arg0, const S8024B6EC_a *arg1, const s32 *arg2);
 #pragma cplusplus reset
 #pragma cplusplus off
-void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2);
+void fn_8024B6EC(const S8024B6EC_a *arg0, const S8024B6EC_a *arg1, const s32 *arg2);
 #pragma cplusplus reset
 #pragma cplusplus off
-void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2);
+void fn_8024B6EC(const S8024B6EC_a *arg0, const S8024B6EC_a *arg1, const s32 *arg2);
 #pragma cplusplus reset
 #pragma push
 #pragma cplusplus off
@@ -6480,18 +6481,15 @@ void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2);
 #pragma cplusplus reset
 #pragma push
 #pragma opt_propagation off
-void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2) {
+void fn_8024B6EC(const S8024B6EC_a *arg0, const S8024B6EC_a *arg1, const s32 *arg2) {
  void fn_8024B4D8(Arg8024B4D8, Arg8024B4D8, u8 *);
  void fn_8024B348(Arg8024B4D8, Arg8024B4D8);
  s32 a[8], b[6];
- s32 b3,b2,b1,b0,a5,a4,a3,a2,a1,a0;
  s32 mode;
  mode=*arg2;
- a0=M2C_FIELD(arg0,s32 *,4); a1=M2C_FIELD(arg0,s32 *,0x14); a2=M2C_FIELD(arg0,s32 *,0x24);
- a3=M2C_FIELD(arg0,s32 *,0x10); a4=M2C_FIELD(arg0,s32 *,0x20); a5=M2C_FIELD(arg0,s32 *,0x30);
- b0=M2C_FIELD(arg1,s32 *,4); b1=M2C_FIELD(arg1,s32 *,8); b2=M2C_FIELD(arg1,s32 *,12); b3=M2C_FIELD(arg1,s32 *,16);
- *(volatile s32 *)&a[0]=a0; *(volatile s32 *)&a[1]=a1; *(volatile s32 *)&a[2]=a2; *(volatile s32 *)&a[3]=a3; *(volatile s32 *)&a[4]=a4; *(volatile s32 *)&a[5]=a5;
- *(volatile s32 *)&b[0]=b0; *(volatile s32 *)&b[1]=b1; *(volatile s32 *)&b[2]=b2; *(volatile s32 *)&b[3]=b3;
+ a[0]=arg0->x4; a[1]=arg0->x14; a[2]=arg0->x24;
+ a[3]=arg0->x10; a[4]=arg0->x20; a[5]=arg0->x30;
+ b[0]=arg1->x4; b[1]=arg1->x8; b[2]=arg1->xC; b[3]=arg1->x10;
  if(mode==0) fn_8024B348(a,b); else fn_8024B4D8(a,b,(u8 *)mode);
 }
 

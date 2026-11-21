@@ -31,8 +31,8 @@ static inline u8 SwapByteDC78(u8 value) {
     return value;
 }
 #pragma pop
-const f64 lbl_80575C08 = 6755399441055744.0;
-const f64 lbl_80575A28 = 4503599627370496.0;
+extern const f64 lbl_80575C08;
+extern const f64 lbl_80575A28;
 void fn_8038E6EC(s32, s32, s32, s32, s32);
 static inline u16 MergeHalfwordsE594(u16 a, u16 b) { return a | b; }
 static inline void StoreRGB5A3(u16 *dst, s32 idx, u32 g, u32 b, u32 r, u8 a) {
@@ -82,12 +82,12 @@ typedef struct { TexSetupTriple v[4]; } TexSetupTable;
 typedef struct { s32 stage, coord; u8 *mapping; TexSetupTriple settings; } TexSetupContext;
 typedef struct { TexSetupTable table; TexSetupTriple t80, t40, t20; s32 unk54; TexSetupTable defaults; } Data803DB500;
 /* .rodata 0x803DB500-0x803DB588 of fn_803942C4's file */
-const TexSetupTable lbl_803DB500 = {{{{0, 0, 1}}, {{2, 2, 3}}, {{4, 4, 5}}, {{6, 6, 7}}}};
-const TexSetupTriple lbl_803DB530 = {{10, 19, 60}};
-const TexSetupTriple lbl_803DB53C = {{1, 1, 45}};
-const TexSetupTriple lbl_803DB548 = {{0, 0, 48}};
-const s32 lbl_803DB554 = 0;
-const TexSetupTable lbl_803DB558 = {{{{1, 4, 30}}, {{1, 5, 33}}, {{1, 6, 60}}, {{1, 7, 60}}}};
+extern const TexSetupTable lbl_803DB500;
+extern const TexSetupTriple lbl_803DB530;
+extern const TexSetupTriple lbl_803DB53C;
+extern const TexSetupTriple lbl_803DB548;
+extern const s32 lbl_803DB554;
+extern const TexSetupTable lbl_803DB558;
 extern u8 lbl_80439BB8[],lbl_8056D570[],lbl_8056D8B8[],lbl_8056E678[];
 extern s32 lbl_8056FB24,lbl_8056FB28,lbl_8056FB2C,lbl_8056FB30,lbl_80570AF8,lbl_80570B08,lbl_80570B0C;
 extern const f32 lbl_805758EC;
@@ -965,11 +965,11 @@ void fn_80386AB4(Color4f *arg0, s32 width, s32 height, f32 x, f32 y);
 void fn_80386C4C(Color4f *arg0, s32 width, s32 height, f32 x, f32 y);
 #pragma dont_inline on
 
-Color4f lbl_80439B68 = {1.0f, 1.0f, 1.0f, 1.0f};
-Color4f lbl_80439B78 = {0.0f, 0.0f, 0.0f, 1.0f};
-Color4f lbl_80439B88 = {1.0f, 1.0f, 1.0f, 1.0f};
-Color4f lbl_80439B98 = {1.0f, 1.0f, 1.0f, 1.0f};
-Color4f lbl_80439BA8 = {1.0f, 1.0f, 1.0f, 1.0f};
+extern Color4f lbl_80439B68;
+extern Color4f lbl_80439B78;
+extern Color4f lbl_80439B88;
+extern Color4f lbl_80439B98;
+extern Color4f lbl_80439BA8;
 
 #pragma push
 s32 fn_80386D80(void *arg0, void *arg1, void *arg2, void *arg3, void * __restrict arg4, s32 arg5);
@@ -1100,6 +1100,7 @@ extern f32 lbl_8056FB08;
 s32 mtx[12];
 f32 scale;
 u8 *end;
+u8 *buf2; /* copy of buf: its own variable (scheduling) */
 s32 n;
 u8 *buf;
 s32 idx;
@@ -1112,12 +1113,13 @@ fn_8038E668((u16*)idx,M2C_FIELD(p,u16**,8),M2C_FIELD(p,s16*,4));
 scale = lbl_8056E500.scale;
 lbl_8056E500.scale = lbl_8056FB08;
 end = buf+n*0x30;
+buf2 = buf;
 fn_8038D0F4(lbl_8056EA30);
 while(arg2>0) {
 fn_8039E2A8((s32)mtx,(s32)lbl_8056EA30,arg1);
-fn_8038E8B8((s32)buf,M2C_FIELD(p,s32*,0x10),M2C_FIELD(p,s32*,0xC),idx,M2C_FIELD(p,s16*,4),mtx);
-if(M2C_FIELD(p,u32*,0)&0x8000) fn_803887BC(p,buf,end);
-else fn_803885D4(p,buf,end);
+fn_8038E8B8((s32)buf2,M2C_FIELD(p,s32*,0x10),M2C_FIELD(p,s32*,0xC),idx,M2C_FIELD(p,s16*,4),mtx);
+if(M2C_FIELD(p,u32*,0)&0x8000) fn_803887BC(p,buf2,end);
+else fn_803885D4(p,buf2,end);
 arg2--; arg1+=0x30;
 }
 lbl_8056E500.scale = scale;
@@ -2391,13 +2393,13 @@ u8 * fn_8039B1D8(u8 *arg0);
 #pragma dont_inline on
 void fn_8039B1F8(void);
 
-static u8 b0[0x400];
-static u8 b1[0x80];
-static u8 b2[0x60];
-static u8 b3[0x58];
-static u8 b4[0x60];
-static u8 b5[0xC0];
-static u8 b6[0x378];
+
+
+
+
+
+
+
 
 #pragma push
 #pragma global_optimizer off
@@ -3583,7 +3585,7 @@ void fn_803A5824(void *arg0, u8 arg1);
 
 void fn_803A5854(void *arg0);
 
-const f64 lbl_80575C18 = 4503601774854144.0; /* 0x4330000080000000: signed int->double bias, the game's bytes */
+extern const f64 lbl_80575C18; /* 0x4330000080000000: signed int->double bias, the game's bytes */
 f32 fn_803A58AC(s32 arg0, s32 arg1);
 #pragma peephole reset
 M2C_UNK fn_803A5904(s32 arg0, s32 arg1, s32 arg2);
