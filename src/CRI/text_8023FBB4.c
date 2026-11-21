@@ -1233,7 +1233,7 @@ typedef struct HookState {
     /* 0x3F8 */ s32 unk3F8;
 } HookState;
 extern HookState lbl_80460E38;
-HookState lbl_80460E38Def;
+extern HookState lbl_80460E38Def;
 static s32 lbl_80460E48[0x46];
 static struct HookSlot s_slots[8][6];
 static HookCallback lbl_804611A0[8];
@@ -4120,6 +4120,8 @@ void fn_8023FD20(void) {
 }
 
 #pragma cplusplus on
+struct W8023FDC0 { s32 v; };
+static inline W8023FDC0 One8023FDC0() { W8023FDC0 w; w.v = 1; return w; }
 extern "C" void fn_8023FDC0(void *arg) {
     extern u8 lbl_803CD5B0[88];
     u32 strlen(s8 *);
@@ -4152,8 +4154,8 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022FCC0(M2C_FIELD(arg0, void **, 0x28), M2C_FIELD(arg0, s32 *, 0x14), M2C_FIELD(arg0, s32 *, 0x18));
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
-        M2C_FIELD(arg0, s8 *, 2) = 1;
-        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
+        if (One8023FDC0().v) { M2C_FIELD(arg0, s8 *, 2) = 1; }
+        M2C_FIELD(e, u32 *, 0x50) = 1;
     }
 }
 #pragma cplusplus reset
@@ -4392,7 +4394,7 @@ typedef struct UnkCallback {
     /* 0xC */ s32 unkC;
 } UnkCallback;
 
-UnkCallback lbl_8045AB88;
+extern UnkCallback lbl_8045AB88;
 
 #pragma push
 #pragma peephole off

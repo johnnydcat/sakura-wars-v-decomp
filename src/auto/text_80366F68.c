@@ -4,8 +4,6 @@ typedef struct { f32 value; } CurveScalar8037;
 typedef struct { s32 value; } Handle8036;
 typedef void *Arg8037E640;
 typedef const s32 S32_80439B48;
-extern s32 lbl_805709D4;
-extern s32 lbl_805709D8;
 
 
 static inline void SetHandler8036E(void *obj, void *fn, s32 ctx) {
@@ -1036,7 +1034,7 @@ void fn_803677B4(s32 arg0) {
 
 void fn_803677D4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     void fn_803677E0(s32, s32, s32, u32, u32, s32, f32, f32);
-    extern f32 lbl_805756A8;
+    extern const f32 lbl_805756A8;
     fn_803677E0(arg0, arg1, arg2, arg3, arg4, arg5, lbl_805756A8, lbl_805756A8);
 }
 
@@ -1460,13 +1458,14 @@ void fn_80368624(void *arg0, s32 x, s32 y, s32 *rect) {
 }
 
 void fn_8036888C(void *arg0, s32 arg1, s32 arg2, s32 *arg3) {
-    extern f32 lbl_805756A8;
+    extern const f32 lbl_805756A8;
     extern const f64 lbl_805756B0;
     extern const f64 lbl_805756B8;
     extern const f32 lbl_805756C8;
     extern const f32 lbl_805756CC;
-    extern s32 lbl_805709D4;
-    extern s32 lbl_805709D8;
+    /* only this function uses them: function-local statics (their stores don't alias arg0's) */
+    static s32 lbl_805709D4;
+    static s32 lbl_805709D8;
     extern u8 lbl_803D89E0[];
     s32 fn_80370F34(void);
     void fn_80369160();
@@ -1503,14 +1502,11 @@ void fn_8036888C(void *arg0, s32 arg1, s32 arg2, s32 *arg3) {
                 }
             }
             if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x1F4), u64 *, 0x60) & 0xA00) {
-                v = M2C_FIELD(arg0, s32 *, 0x214);
-                if (v != 0) {
-                    reset = 0;
-                    f = lbl_805756A8;
-                    M2C_FIELD(arg0, u32 *, 0x214) = (u32)v - 1U;
-                    lbl_805709D8 = reset;
-                    lbl_805709D4 = reset;
-                    M2C_FIELD(arg0, f32 *, 0x218) = f;
+                if (M2C_FIELD(arg0, s32 *, 0x214) != 0) {
+                    M2C_FIELD(arg0, s32 *, 0x214)--;
+                    lbl_805709D8 = 0;
+                    lbl_805709D4 = 0;
+                    M2C_FIELD(arg0, f32 *, 0x218) = lbl_805756A8;
                 }
             }
             if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x1F4), u64 *, 0x60) & 0x20100) {

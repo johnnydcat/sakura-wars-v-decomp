@@ -6644,6 +6644,12 @@ inline TileVec TileVecScale(const TileVec &a, f32 k) {
     fn_803A12B0(&r, (void *)&a, k);
     return r;
 }
+inline void TileVecSubTo(TileVec &d, const TileVec &a, const TileVec &b) {
+    M2C_UNK fn_803A1240(void *, void *, void *);
+    TileVec r;
+    fn_803A1240(&r, (void *)&a, (void *)&b);
+    struct W4 { u32 w[4]; }; *(W4 *)&d = *(W4 *)&r;
+}
 inline f32 TileVecLen(const TileVec &a) {
     f32 fn_803A1194(void *);
     return fn_803A1194((void *)&a);
@@ -6699,7 +6705,7 @@ s32 y;
 TileCapsule *cam;
 s32 depth;
 struct {s32 value;} linkedFlags;
-TileVec pos;
+TileVec pos; TileVec d;
 TileCapsule buf;
 u8 *ob1;
 u8 *ev;
@@ -6765,7 +6771,7 @@ ny+=(s16)((dir>>1)&1);
 cam=(TileCapsule*)((u8*)M2C_FIELD(M2C_FIELD(arg0,void**,0x38),void**,0x238)+0x294);
 TileVecSet(v.c,TileVecScale(TileVecAdd(cam->a,cam->b),lbl_80572ED0));
 if(!M2C_FIELD(M2C_FIELD(arg0,void**,0x34),s32*,0x7C))v.r=cam->r;
-else v.r=cam->r+lbl_80572ED0*TileVecLen(TileVecSub(cam->b,cam->a));
+else {TileVecSubTo(d,cam->b,cam->a); v.r=cam->r+lbl_80572ED0*TileVecLen(d);}
 if((s16)nx==M2C_FIELD(arg0,s16*,0x40)&&(s16)ny==M2C_FIELD(arg0,s16*,0x42)){
 TileVecSet(buf.a,TileVecAdd(v.c,*(TileVec*)((u8*)M2C_FIELD(arg0,void**,0x38)+0xBC)));
 }else{
@@ -6818,8 +6824,8 @@ if(tflags&0x10){
 p=M2C_FIELD(arg0,TileActor**,0x38);
 saved=M2C_FIELD(p,s32*,0x3B4);
 linkedFlags.value=p->v30(0,0);
-vb=M2C_FIELD(arg0,TileActor**,0x38)->v32(0,0);
-vc=M2C_FIELD(arg0,TileActor**,0x38)->v33(0,0,1);
+vc=M2C_FIELD(arg0,TileActor**,0x38)->v32(0,0);
+vb=M2C_FIELD(arg0,TileActor**,0x38)->v33(0,0,1);
 for(n3=*(void***)cell.ptr;n3;n3=(void**)n3[1]){
 ob3=(u8*)n3[0];
 if(M2C_FIELD(ob3,s8*,0x84))continue;
