@@ -4710,12 +4710,14 @@ s32 fn_8016D1F8(void *obj, void *arg1) {
     u32 row;
     struct { u8 *value; } entry;
     u32 m;
+    struct { u32 v; } o;
     u8 *d;
     u32 j;
     u8 *q;
     s32 kk;
     f32 f31, f30, f29;
 
+    o.v = 0;
     fn_803AD26C(&cC8);
     fn_803AD26C(&cC0);
     fn_803AD26C(&cB8);
@@ -4831,11 +4833,11 @@ s32 fn_8016D1F8(void *obj, void *arg1) {
                     M2C_FIELD(arg0, s32 *, 0x14) = t28.i.hi;
                     M2C_FIELD(arg0, s32 *, 0x18) = t28.i.lo;
                     M2C_FIELD(entry.value, u8 **, 0x50) = (u8 *)fn_8000D7B8(M2C_FIELD(entry.value, s32 *, 0x4C) * 0x30);
-                    for (m = 0; m < M2C_FIELD(entry.value, u32 *, 0x4C); m++) {
+                    for (m = 0, o.v = 0; m < M2C_FIELD(entry.value, u32 *, 0x4C); o.v += 0x30, m++) {
                         t20.v = fn_803AD5E0((ScriptPair16D1F8 *)((u8 *)arg0 + 0x14), 0);
                         M2C_FIELD(arg0, s32 *, 0x14) = t20.i.hi;
                         M2C_FIELD(arg0, s32 *, 0x18) = t20.i.lo;
-                        d = (u8 *)&M2C_FIELD(entry.value, Sub30_16D1F8 **, 0x50)[m];
+                        d = M2C_FIELD(entry.value, u8 **, 0x50) + o.v;
                         fn_801CDA38(arg0, d);
                         fn_801CDAA4(arg0, d + 0x10);
                         fn_801CDA38(arg0, d + 0x20);
