@@ -6677,6 +6677,17 @@ static inline u8 *GetMapCell80144624(void *map, s16 x, s16 y) {
 #pragma cplusplus on
 #pragma dont_inline off
 #pragma scheduling 750
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+/* fn_80144624 (global_optimizer off): register colouring levers, all byte-exact with the target.
+   - struct-member locals are single allocator nodes numbered after every temp, in order of first reference
+     (earliest = highest); field/saved/r3 are referenced first (dead `.v = 0` stores) so they colour before the
+     low-degree named locals, in that order (r19, r18, r17); ctl after linkedFlags gives r27.
+   - `x = 0; if (One80144624().v) x = call;` keeps vb / field.v a variable node (two reaching definitions): the
+     frontend cannot fold the one-word-struct guard, the backend removes it. */
+struct W80144624 { s32 v; }; static inline W80144624 One80144624() { W80144624 w; w.v = 1; return w; }
+#pragma pop
 extern "C" void fn_80144624(void *arg0, void *arg1){
 s32 fn_80142D30(void*,s16,s32);
 void fn_80142AF8(void*,void*,s16,s32,s32);
@@ -6695,6 +6706,9 @@ extern const f32 lbl_80572ED4;
 extern const f32 lbl_80572ED0;
 extern const f32 lbl_80572ED8;
 extern const f32 lbl_80572EDC;
+struct { void *v; } field;
+struct { s32 v; } saved;
+struct { void *v; } r3;
 struct { void *ptr; } cell;
 s32 tflags;
 u8 *ob2;
@@ -6705,6 +6719,7 @@ s32 y;
 TileCapsule *cam;
 s32 depth;
 struct {s32 value;} linkedFlags;
+struct {TileActor *v;} ctl;
 TileVec pos; TileVec d;
 TileCapsule buf;
 u8 *ob1;
@@ -6714,12 +6729,11 @@ void *link;
 TileSphere v;
 TileVec o;
 TileActor *p;
-s32 vb;
 TileCapsule box;
 TileCapsule seg;
-void **n2;
 s32 nx;
-TileActor *ctl;
+void **n2;
+s32 vb;
 s32 ny;
 s32 vc;
 s32 flag;
@@ -6727,22 +6741,20 @@ s32 k;
 void *r;
 u32 mask;
 s32 idx;
-void *field;
 void **n3;
 TileCapsule *cam2;
 u8 *ob3;
 s16 nd;
-s32 saved;
-void *r3;
+field.v=0;saved.v=0;r3.v=0;
 y=M2C_FIELD(arg1,s16*,0xA);
-field=M2C_FIELD(arg0,void**,0x34);
+if(One80144624().v)field.v=M2C_FIELD(arg0,void**,0x34);
 x=M2C_FIELD(arg1,s16*,8);
 depth=M2C_FIELD(arg1,s16*,0xC);
 dir=M2C_FIELD(arg1,u8*,0xE);
 link=M2C_FIELD(arg1,void**,4);
-idx=fn_80142D30(field,x,y);
-if(idx<0||idx>=M2C_FIELD(field,s32*,0x48))cell.ptr=NULL;
-else cell.ptr=(u8*)M2C_FIELD(field,void**,0x4C)+idx*0x10;
+idx=fn_80142D30(field.v,x,y);
+if(idx<0||idx>=M2C_FIELD(field.v,s32*,0x48))cell.ptr=NULL;
+else cell.ptr=(u8*)M2C_FIELD(field.v,void**,0x4C)+idx*0x10;
 tflags=M2C_FIELD(cell.ptr,s32*,4);
 if(link)linkedFlags.value=M2C_FIELD(link,s32*,4);
 else linkedFlags.value=0;
@@ -6795,13 +6807,13 @@ M2C_FIELD(cell.ptr,u32*,4)|=0x0C000000;
 }
 }
 p=M2C_FIELD(arg0,TileActor**,0x38);
-ctl=M2C_FIELD(p,TileActor**,0x468);
+ctl.v=M2C_FIELD(p,TileActor**,0x468);
 if(M2C_FIELD(p,s32*,0x94)==0x74&&(tflags&0x10)&&!p->v47(0,0)){
 for(n1=*(void***)cell.ptr;n1;n1=(void**)n1[1]){
 ob1=(u8*)n1[0];
 if(!M2C_FIELD(ob1,s8*,0x84)&&M2C_FIELD(ob1,s16*,0x82)>=0){
 r=(void*)fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(ob1,s16*,0x82));
-if(r&&M2C_FIELD(r,s32*,0x94)==0x4E23){fn_801C7A68(ctl,r,1,5000-depth);break;}
+if(r&&M2C_FIELD(r,s32*,0x94)==0x4E23){fn_801C7A68(ctl.v,r,1,5000-depth);break;}
 }
 }
 }
@@ -6816,42 +6828,42 @@ box.a.y=lbl_80572ED8;box.b.y=lbl_80572ED8;
 TileVecSetFlat(seg.a,TileVecAdd(cam2->a,pos),lbl_80572ED8);
 TileVecSetFlat(seg.b,TileVecAdd(cam2->b,pos),lbl_80572ED8);
 seg.r=lbl_80572EDC*cam2->r;
-if(fn_803767F0(&box,(s32)&seg)){fn_801C7B98(ctl,x,y,10000);break;}
+if(fn_803767F0(&box,(s32)&seg)){fn_801C7B98(ctl.v,x,y,10000);break;}
 }
 }
 }
 if(tflags&0x10){
 p=M2C_FIELD(arg0,TileActor**,0x38);
-saved=M2C_FIELD(p,s32*,0x3B4);
+saved.v=M2C_FIELD(p,s32*,0x3B4);
 linkedFlags.value=p->v30(0,0);
 vc=M2C_FIELD(arg0,TileActor**,0x38)->v32(0,0);
-vb=M2C_FIELD(arg0,TileActor**,0x38)->v33(0,0,1);
+vb=0;if(One80144624().v)vb=M2C_FIELD(arg0,TileActor**,0x38)->v33(0,0,1);
 for(n3=*(void***)cell.ptr;n3;n3=(void**)n3[1]){
 ob3=(u8*)n3[0];
 if(M2C_FIELD(ob3,s8*,0x84))continue;
 if(M2C_FIELD(ob3,s16*,0x82)<0)continue;
-r3=(void*)fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(ob3,s16*,0x82));
-if(!r3)continue;
+r3.v=(void*)fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(ob3,s16*,0x82));
+if(!r3.v)continue;
 if(linkedFlags.value){
 if(M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0x3B4)!=2)fn_801C06D0(M2C_FIELD(arg0,void**,0x38),2);
-if(M2C_FIELD(arg0,TileActor**,0x38)->v43(r3)&&(k=ctl->v20(r3,0))>0){
-fn_801C7A68(ctl,r3,0,k);continue;
+if(M2C_FIELD(arg0,TileActor**,0x38)->v43(r3.v)&&(k=ctl.v->v20(r3.v,0))>0){
+fn_801C7A68(ctl.v,r3.v,0,k);continue;
 }
 }
 if(vb){
 if(M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0x3B4)!=3)fn_801C06D0(M2C_FIELD(arg0,void**,0x38),3);
-if(M2C_FIELD(arg0,TileActor**,0x38)->v43(r3)&&(k=ctl->v20(r3,2))>0){
-fn_801C7A68(ctl,r3,2,k);continue;
+if(M2C_FIELD(arg0,TileActor**,0x38)->v43(r3.v)&&(k=ctl.v->v20(r3.v,2))>0){
+fn_801C7A68(ctl.v,r3.v,2,k);continue;
 }
 }
 if(vc){
 if(M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0x3B4)!=0)fn_801C06D0(M2C_FIELD(arg0,void**,0x38),0);
-if(M2C_FIELD(arg0,TileActor**,0x38)->v43(r3)&&(k=ctl->v20(r3,1))>0){
-fn_801C7A68(ctl,r3,1,k);
+if(M2C_FIELD(arg0,TileActor**,0x38)->v43(r3.v)&&(k=ctl.v->v20(r3.v,1))>0){
+fn_801C7A68(ctl.v,r3.v,1,k);
 }
 }
 }
-if(saved!=M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0x3B4))fn_801C06D0(M2C_FIELD(arg0,void**,0x38),saved);
+if(saved.v!=M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0x3B4))fn_801C06D0(M2C_FIELD(arg0,void**,0x38),saved.v);
 }
 }
 M2C_FIELD(cell.ptr,s16*,0xE)=depth;
