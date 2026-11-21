@@ -301,6 +301,11 @@ static inline void SetPos8013E914(void *p, f32 x, f32 y, f32 z, f32 w) {
     a->flagsA4 |= 0x2000000;
     a->flagsB0 |= 0x40;
 }
+static inline void AddPosB8013E914(void *p, f32 x, f32 y, f32 z) {
+    ActorPos8013E914 *a = (ActorPos8013E914 *)p;
+    f32 nx = a->x + x; f32 ny = a->y + y; f32 nz = a->z + z;
+    SetPos8013E914(p, nx, ny, nz, 1.0f);
+}
 static inline void AddPos8013E914(void *p, f32 x, f32 y, f32 z) {
     ActorPos8013E914 *a = (ActorPos8013E914 *)p;
     SetPos8013E914(p, a->x + x, a->y + y, a->z + z, 1.0f);
@@ -6382,7 +6387,7 @@ extern "C" void fn_8013E914(void *arg0) {
                         AddPos8013E914(p, -t.x, -t.y, 0.0f);
                     }
                 } else {
-                    AddPos8013E914(p, 0.0f, t.y, t.z);
+                    AddPosB8013E914(p, 0.0f, t.y, t.z);
                     if (fn_8013F3E0(arg0, p) != 0 && d >= 136000.0f) {
                         AddPos8013E914(p, 0.0f, -t.y, -t.z);
                     }
@@ -6446,8 +6451,8 @@ extern "C" void fn_8013E914(void *arg0) {
         ActorVt_v18(M2C_FIELD(arg0, void **, 0x2C), 0xC);
         M2C_FIELD(arg0, s32 *, 0x34) = 3;
     case 3:
-        for (i = 0, offset = 0; i < n; offset = ++i * 4) {
-            p = *(ActorPos8013E914 **)((u8 *)base.value + offset);
+        for (i = 0; i < n; i++) {
+            p = (ActorPos8013E914 *)base.value[(u32)i];
             if (M2C_FIELD(p, s32 *, 0x94) == M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s32 *, 0x94)) continue;
             if (M2C_FIELD(p, s32 *, 0x94) == 0x44C) continue;
             if (M2C_FIELD(p, f32 *, 0xC0) < -200.0f) {

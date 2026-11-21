@@ -1183,9 +1183,9 @@ extern "C" void fn_801635C0(void *arg0, s32 arg1, s32 arg2) {
     u32 n;
     void *base;
     void *u;
-    void *m1;
-    s32 old;
+    struct { void *p; } m1s;
     void *m2;
+    s32 old;
     void *m3;
     u32 i;
     s32 id;
@@ -1261,23 +1261,23 @@ extern "C" void fn_801635C0(void *arg0, s32 arg1, s32 arg2) {
         u = (u32)arg2 >= M2C_FIELD(base, u32 *, 0x1C0) ? NULL : M2C_FIELD((u8 *)base + arg2 * 4, void **, 0x34);
         if (u == NULL) continue;
         if (*(void **)(M2C_FIELD(arg0, u8 **, 0x1B0) + arg2 * 4) == NULL) continue;
-        m1 = M2C_FIELD(*(void **)(M2C_FIELD(arg0, u8 **, 0x1B0) + arg2 * 4), void **, 0x34);
+        m1s.p = M2C_FIELD(*(void **)(M2C_FIELD(arg0, u8 **, 0x1B0) + arg2 * 4), void **, 0x34);
         id = M2C_FIELD(u, s32 *, 0x94);
-        if (m1 == NULL) continue;
-        m2 = *(void **)(M2C_FIELD(arg0, u8 **, 0x1B4) + arg2 * 4) != NULL ? M2C_FIELD(*(void **)(M2C_FIELD(arg0, u8 **, 0x1B4) + arg2 * 4), void **, 0x34) : NULL;
+        if (m1s.p == NULL) continue;
+        if (*(void **)(M2C_FIELD(arg0, u8 **, 0x1B4) + arg2 * 4) != NULL) m2 = M2C_FIELD(*(void **)(M2C_FIELD(arg0, u8 **, 0x1B4) + arg2 * 4), void **, 0x34); else m2 = NULL;
         if ((!(M2C_FIELD(u, u32 *, 0xAC) & 1) || (M2C_FIELD(u, u32 *, 0x54) & 0x800)) &&
             (M2C_FIELD(arg0, u32 *, 0x1C8) == M2C_FIELD(u, u32 *, 0x454) || (k = fn_801CC724(id)) == 1 || k == 6)) {
             M2C_FIELD(*(void **)(M2C_FIELD(arg0, u8 **, 0x1B0) + arg2 * 4), u32 *, 0x18) &= 0xF10F7FFF;
-            fn_8001AE30(m1);
+            fn_8001AE30(m1s.p);
             if (*(void **)(M2C_FIELD(arg0, u8 **, 0x1B4) + arg2 * 4) != NULL) {
                 M2C_FIELD(*(void **)(M2C_FIELD(arg0, u8 **, 0x1B4) + arg2 * 4), u32 *, 0x18) &= 0xF10F7FFF;
                 if (m2 != NULL) fn_8001AE30(m2);
             }
             if (M2C_FIELD(arg0, s32 *, 0x1D0) == 0) {
-                fn_8001B480(m1, 0, 0, 0);
+                fn_8001B480(m1s.p, 0, 0, 0);
                 if (m2 != NULL) fn_8001B480(m2, 0, 0, 0);
             } else {
-                fn_8001B480(m1, 0, 0, 1);
+                fn_8001B480(m1s.p, 0, 0, 1);
                 if (m2 != NULL) fn_8001B480(m2, 0, 0, 1);
             }
             if (M2C_FIELD(lbl_8056FFBC, void **, 0x68) == u) {
