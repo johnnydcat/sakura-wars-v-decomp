@@ -790,11 +790,19 @@ s32 fn_8016281C(void *arg0) {
     void *ent;
     void *mgr;
     s32 id;
+    u32 n;
     u32 *list;
     u32 key;
     s32 flag;
     s32 state;
     u8 *found;
+    u8 *e2;
+    u32 i2;
+    s32 key2;
+    void *t2;
+    u32 o2;
+    void *gs;
+    u32 cur;
 
     res = GetResource2816(arg0, 0);
     {
@@ -923,9 +931,8 @@ s32 fn_8016281C(void *arg0) {
     }
     }
     {
-        u32 n;
         found = FindStageEntry2816();
-        n = found ? M2C_FIELD(found, u32 *, 4) : 0;
+        if (found) n = M2C_FIELD(found, u32 *, 4); else n = 0;
         if (n >= 2) {
             state = fn_8019F8C0((u8 *)arg0 + 0x34);
             flag = 1;
@@ -938,14 +945,22 @@ s32 fn_8016281C(void *arg0) {
                 M2C_FIELD(arg0, s32 *, 0x1F8) = 1;
             }
         }
-        found = FindStageEntry2816();
+        gs = *(void * const *)&lbl_8056FF68;
+        key2 = M2C_FIELD(gs, s32 *, 0xC);
+        t2 = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
+        for (i2 = 0, o2 = 0; i2 < M2C_FIELD(t2, u32 *, 0xB7C); o2 += 16, i2++) {
+            e2 = M2C_FIELD(t2, u8 **, 0xB80);
+            if (key2 == *(s32 *)(e2 + o2)) { found = e2 + i2 * 16; goto got2; }
+        }
+        found = NULL;
+got2:
         list = found ? M2C_FIELD(found, u32 **, 8) : NULL;
-        key = M2C_FIELD(lbl_8056FF68, u32 *, 8);
-        for (M2C_FIELD(arg0, u32 *, 0x1C4) = 0; M2C_FIELD(arg0, u32 *, 0x1C4) < n; M2C_FIELD(arg0, u32 *, 0x1C4)++) {
-            if (key == list[M2C_FIELD(arg0, u32 *, 0x1C4)]) break;
+        key = M2C_FIELD(gs, u32 *, 8);
+        for (M2C_FIELD(arg0, u32 *, 0x1C4) = 0; (cur = M2C_FIELD(arg0, u32 *, 0x1C4)) < n; M2C_FIELD(arg0, u32 *, 0x1C4)++) {
+            if (key == list[cur]) break;
         }
     }
-    M2C_FIELD(arg0, u32 *, 0x1C8) = list[M2C_FIELD(arg0, u32 *, 0x1C4)];
+    M2C_FIELD(arg0, u32 *, 0x1C8) = list[cur];
     return 1;
 fail:
     return 0;

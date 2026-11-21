@@ -3893,7 +3893,6 @@ auto/text_8038669C.c:
 
 auto/text_803866D0.c:
 	.text       start:0x803866D0 end:0x80387FCC
-	.rodata     start:0x803DB500 end:0x803DB588
 	.data       start:0x80439B68 end:0x80439C08
 
 auto/text_80387FCC.c:
@@ -3931,6 +3930,7 @@ auto/text_803926FC.c:
 
 auto/text_803942C4.c:
 	.text       start:0x803942C4 end:0x8039593C
+	.rodata     start:0x803DB500 end:0x803DB588
 
 auto/text_8039593C.c:
 	.text       start:0x8039593C end:0x80395B64
