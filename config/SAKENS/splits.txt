@@ -348,6 +348,7 @@ auto/text_80050EF0.c:
 
 auto/text_80051248.c:
 	.text       start:0x80051248 end:0x80054184
+	.sdata2     start:0x805714E8 end:0x80571548
 
 auto/text_80054184.c:
 	.text       start:0x80054184 end:0x800554BC
@@ -1780,6 +1781,8 @@ auto/text_801B3688.c:
 
 auto/text_801B5E54.c:
 	.text       start:0x801B5E54 end:0x801B7410
+	.data       start:0x80406AF0 end:0x80406B90
+	.sdata2     start:0x805736C0 end:0x80573730
 
 auto/text_801B7410.c:
 	.text       start:0x801B7410 end:0x801B9B68

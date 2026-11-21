@@ -3070,8 +3070,10 @@ static inline void ResetPlacement80108E04(void *p) {
 /* Slide the actor along +X and re-centre its Y/Z, then mark it dirty. */
 static inline void NudgeActorPos80108E04(void *p) {
     f32 x, z, y;
-    x = M2C_FIELD(p, f32 *, 0xBC) + lbl_80572710;
-    z = M2C_FIELD(p, f32 *, 0xC4) + lbl_805726D0;
+    x = M2C_FIELD(p, f32 *, 0xBC);
+    z = M2C_FIELD(p, f32 *, 0xC4);
+    x = x + lbl_80572710;
+    z = z + lbl_805726D0;
     y = M2C_FIELD(p, f32 *, 0xC0) + lbl_805726D0;
     M2C_FIELD(p, f32 *, 0xBC) = x;
     M2C_FIELD(p, f32 *, 0xC0) = y;
@@ -3488,22 +3490,22 @@ M2C_FIELD(arg0,s32*,0x34)=8;
 break;
     case 8:
         effect2=lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,0x88):NULL;
-        res=0;
+        res2=0;
         if(!effect2) break;
         for(i=0;i<r24;r27=(u8*)r27+4,i++){
             p=*(void**)r27;
-            res2=0;
-            if(fn_801CC084(M2C_FIELD(p,s32*,0x94))==1 || fn_801CC084(M2C_FIELD(p,s32*,0x94))==2)res2=1;
-            if(res2){
+            res=0;
+            if(fn_801CC084(M2C_FIELD(p,s32*,0x94))==1 || fn_801CC084(M2C_FIELD(p,s32*,0x94))==2)res=1;
+            if(res){
                 p=*(void**)r27;
                 if(M2C_FIELD(p,u32*,0x454)==3){
                     fn_801AF86C((s32)effect2,M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),s32*,0x90),M2C_FIELD(p,s32*,0x90),lbl_805726D0);
                     M2C_FIELD(p,u32*,0xA4)|=0x8000;
-                    res=1;
+                    res2=1;
                 }
             }
         }
-        if(res){
+        if(res2){
             NotifyV14((u8 *)arg0 + 0x14, 14);
             M2C_FIELD(arg0,s32*,0x34)=9;
         }else M2C_FIELD(arg0,s32*,0x34)=10;
