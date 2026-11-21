@@ -6939,12 +6939,9 @@ extern "C" s32 fn_80143794(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
         if (y1 > y2) swap = 1;
     }
     if (swap) {
-        x2 ^= (x1 ^= x2); x1 = x2 ^ x1;
-        y2 ^= (y1 ^= y2);
-        *(s32 *)&posB ^= *(s32 *)&posA;
-        *(s32 *)&posA ^= *(s32 *)&posB;
-        *(s32 *)&posB ^= *(s32 *)&posA;
-        y1 = y2 ^ y1;
+        x2 ^= (x1 ^= x2); x1 ^= x2;
+        y2 ^= (y1 ^= y2); y1 ^= y2;
+        *(s32 *)&posB ^= *(s32 *)&posA; *(s32 *)&posA ^= *(s32 *)&posB; *(s32 *)&posB ^= *(s32 *)&posA;
     }
 
     if (M2C_FIELD(arg0, s32 *, 0x7C) == 0) {
