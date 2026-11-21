@@ -120,6 +120,7 @@ auto/text_80024D4C.c:
 
 auto/text_80026AFC.c:
 	.text       start:0x80026AFC end:0x80028B0C
+	.sdata2     start:0x80571030 end:0x80571050
 
 auto/text_80028B0C.c:
 	.text       start:0x80028B0C end:0x80028CB8
@@ -1351,6 +1352,7 @@ auto/text_8013B4D8.c:
 
 auto/text_8013B974.c:
 	.text       start:0x8013B974 end:0x8013CCF0
+	.rodata     start:0x803BF5C8 end:0x803BF608
 
 auto/text_8013CCF0.c:
 	.text       start:0x8013CCF0 end:0x8013DA50
