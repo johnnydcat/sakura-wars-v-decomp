@@ -4921,6 +4921,8 @@ void * fn_801A8EBC(s32 selfArg);
 #pragma cplusplus off
 void * fn_801A8EBC(s32 selfArg);
 #pragma cplusplus reset
+#pragma push
+#pragma opt_propagation off
 void *fn_801A8EBC(s32 selfArg) {
     s32 fn_801A9228(s32);
     s32 fn_8019F8C0(void *);
@@ -4967,6 +4969,7 @@ void *fn_801A8EBC(s32 selfArg) {
         struct {u32 value;} n;
         u32 i;
         void *e;
+        s32 kind;
         n.value = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
         list = (void **)((char *)lbl_8056FFBC + 0x228);
         if (isUnset(M2C_FIELD(self, s32 *, 0x94))) {
@@ -4984,7 +4987,8 @@ void *fn_801A8EBC(s32 selfArg) {
         } else {
             for (i = 0; i < n.value; list++, i++) {
                 e = *list;
-                if ((u32)(M2C_FIELD(e, s32 *, 0x94) - 3000) <= 4 && (M2C_FIELD(e, u32 *, 0xA4) & 0x01000000)
+                kind = M2C_FIELD(e, s32 *, 0x94);
+                if ((u32)(kind - 3000) <= 4 && (M2C_FIELD(e, u32 *, 0xA4) & 0x01000000)
                     && group == M2C_FIELD(e, u32 *, 0x454)) {
                     found = e;
                     break;
@@ -5035,6 +5039,7 @@ check:
     }
     return found;
 }
+#pragma pop
 
 #pragma cplusplus off
 s32 fn_801A9228(s32 arg0);
@@ -5123,6 +5128,24 @@ void fn_801A9494(void *arg0) {
     }
 }
 
+#pragma cplusplus off
+void fn_801A94AC(void *arg0, s32 arg1);
+#pragma cplusplus reset
+#pragma cplusplus off
+void fn_801A94AC(void *arg0, s32 arg1);
+#pragma cplusplus reset
+void fn_801A94AC(void *arg0, s32 arg1) {
+    extern void fn_801AA414(void *, s32);
+
+    M2C_FIELD(arg0, s32 *, 0x48) = arg1;
+    if (arg1 != 0) {
+        M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) | 0x20000000);
+    } else {
+        fn_801AA414(arg0, -1);
+        M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xDFFFFFFF);
+    }
+}
+
 #pragma use_lmw_stmw on
 #pragma cplusplus off
 void fn_801A9504(void *arg0, void *arg1);
@@ -5200,23 +5223,6 @@ fn_801606E4(M2C_FIELD((lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,0x88):NULL),
 }
 #pragma use_lmw_stmw reset
 
-#pragma cplusplus off
-void fn_801A94AC(void *arg0, s32 arg1);
-#pragma cplusplus reset
-#pragma cplusplus off
-void fn_801A94AC(void *arg0, s32 arg1);
-#pragma cplusplus reset
-void fn_801A94AC(void *arg0, s32 arg1) {
-    extern void fn_801AA414(void *, s32);
-
-    M2C_FIELD(arg0, s32 *, 0x48) = arg1;
-    if (arg1 != 0) {
-        M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) | 0x20000000);
-    } else {
-        fn_801AA414(arg0, -1);
-        M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xDFFFFFFF);
-    }
-}
 
 #pragma push
 #pragma auto_inline off

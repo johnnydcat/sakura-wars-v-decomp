@@ -3804,6 +3804,17 @@ static inline s32 GetParam_8011052C(void *obj, s32 id) {
     }
     return 0;
 }
+/* the owner's (or its partner's) position: the inline's local is an @ temp numbered after the case-2 loop's element */
+static inline void *Pos_8011052C(void *obj) {
+    void *a = M2C_FIELD(obj, void **, 0x46C);
+    if (a != NULL) {
+        fn_801C8D28(a);
+        return (u8 *)a + 0x150;
+    } else {
+        fn_801C8D28(obj);
+        return (u8 *)obj + 0x150;
+    }
+}
 extern "C" void fn_8011052C(void *arg0) {
     extern void *lbl_8056FF40;
     extern void *lbl_8056FFC8;
@@ -3818,7 +3829,6 @@ extern "C" void fn_8011052C(void *arg0) {
     s32 *count;
     void **list;
     u32 i;
-    void *a;
     f32 angle;
     s32 idx;
     u32 k;
@@ -3837,15 +3847,7 @@ extern "C" void fn_8011052C(void *arg0) {
     case 0: {
         fn_801A5B18(M2C_FIELD(arg0, void **, 0x2C), 6, 0, 0, 1, lbl_805727B8);
         e1 = (void *)fn_801B4334(M2C_FIELD(arg0, s32 *, 0x2C), 0x30D40);
-        o = M2C_FIELD(arg0, void **, 0x2C);
-        a = M2C_FIELD(o, void **, 0x46C);
-        if (a != NULL) {
-            fn_801C8D28(a);
-            pos = (u8 *)a + 0x150;
-        } else {
-            fn_801C8D28(o);
-            pos = (u8 *)o + 0x150;
-        }
+        pos = Pos_8011052C(M2C_FIELD(arg0, void **, 0x2C));
         fn_8039E270((u8 *)e1 + 0x114, pos);
         M2C_FIELD(e1, u32 *, 0xE8) |= 2;
         ((UnkSelectionOwner *)e1)->selection.v03(1000, 1);
@@ -3874,13 +3876,13 @@ extern "C" void fn_8011052C(void *arg0) {
         n = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
         src = (void **)(lbl_8056FFBC + 0x228);
         for (i = 0; i < n; i++) {
-            a = *src;
-            M2C_FIELD(a, u32 *, 0xA4) &= ~0x01000000;
-            if (M2C_FIELD(arg0, void **, 0x2C) != a && M2C_FIELD(a, u32 *, 0x454) == 1) {
-                bool inactive = fn_801CC084(M2C_FIELD(a, s32 *, 0x94)) == 0;
+            sub = *src;
+            M2C_FIELD(sub, u32 *, 0xA4) &= ~0x01000000;
+            if (M2C_FIELD(arg0, void **, 0x2C) != sub && M2C_FIELD(sub, u32 *, 0x454) == 1) {
+                bool inactive = fn_801CC084(M2C_FIELD(sub, s32 *, 0x94)) == 0;
                 if (inactive) {
-                    M2C_FIELD(a, u32 *, 0xA4) |= 0x01000000;
-                    list[*count] = a;
+                    M2C_FIELD(sub, u32 *, 0xA4) |= 0x01000000;
+                    list[*count] = sub;
                     (*count)++;
                 }
             }

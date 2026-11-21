@@ -397,7 +397,7 @@ void fn_801541F8(void *arg0, s32 arg1) {
     struct { void **p; } arrays;
     s32 sel, d;
     s32 n;
-    u32 i, j, grp, k, group;
+    u32 j, i, grp, k, group;
     struct { void *p; } player;
     struct { s32 value; } level;
     struct { void *p; } arg;
@@ -409,7 +409,10 @@ void fn_801541F8(void *arg0, s32 arg1) {
     player.p = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
     level.value = fn_801BEBE8(player.p);
     fn_80154FC4(arg0);
-    for (n = 0; n < 100; n++) o->list[n] = 0;
+    for (n = 0; n < 100; n++) {
+        o->list[n] = (void *)1; /* dead store: the remainder's zero is created after the index (target order) */
+        o->list[n] = 0;
+    }
     o->pos = o->count;
     o->total = o->count + 1;
     for (i = 0, j = 0; i < o->count; j += 4, i++) {
@@ -737,6 +740,29 @@ void fn_80154EF4(void *arg0) {
     }
 }
 
+#pragma push
+#pragma cplusplus on
+extern "C" void fn_80154FC4(void *arg0) {
+    s32 zero;
+    u32 i;
+
+    zero = 0;
+    if (M2C_FIELD(arg0, DelObj ***, 0x334) != NULL) {
+        for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x1A0); i++) {
+            if (M2C_FIELD(arg0, DelObj ***, 0x334)[i] != NULL) {
+                delete M2C_FIELD(arg0, DelObj ***, 0x334)[i];
+                M2C_FIELD(arg0, s32 **, 0x334)[i] = zero;
+            }
+        }
+    }
+    if (M2C_FIELD(arg0, void **, 0x334) != NULL) {
+        fn_8000D82C(M2C_FIELD(arg0, void **, 0x334));
+        M2C_FIELD(arg0, void **, 0x334) = NULL;
+    }
+    M2C_FIELD(arg0, u32 *, 0x1A0) = 0;
+}
+#pragma pop
+
 void fn_80155084(void *arg0) {
     M2C_UNK fn_80164FE4(M2C_UNK, M2C_UNK);
     s32 off;
@@ -776,26 +802,6 @@ void fn_80155788(void *arg0);
 
 M2C_UNK fn_80155844(s32 arg0, s32 arg1);
 
-#pragma cplusplus on
-extern "C" void fn_80154FC4(void *arg0) {
-    s32 zero;
-    u32 i;
-
-    zero = 0;
-    if (M2C_FIELD(arg0, DelObj ***, 0x334) != NULL) {
-        for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x1A0); i++) {
-            if (M2C_FIELD(arg0, DelObj ***, 0x334)[i] != NULL) {
-                delete M2C_FIELD(arg0, DelObj ***, 0x334)[i];
-                M2C_FIELD(arg0, s32 **, 0x334)[i] = zero;
-            }
-        }
-    }
-    if (M2C_FIELD(arg0, void **, 0x334) != NULL) {
-        fn_8000D82C(M2C_FIELD(arg0, void **, 0x334));
-        M2C_FIELD(arg0, void **, 0x334) = NULL;
-    }
-    M2C_FIELD(arg0, u32 *, 0x1A0) = 0;
-}
 #pragma cplusplus off
 
 #pragma dont_inline on
