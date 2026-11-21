@@ -5591,8 +5591,8 @@ M2C_FIELD(state,const u8 **,0x5C)=data; M2C_FIELD(state,const u8 **,0x60)=data;
 do {
 p=M2C_FIELD(state,const u8 **,0x5C); word=*(u32*)p; hdr=__lwbrx(&word,0);
 num=(hdr>>16)&255; kind=hdr&0x7F000000; low=hdr&65535;
-if(!num)num=256;
 M2C_FIELD(state,s32*,0x64)=kind; M2C_FIELD(state,u32*,0x6C)=low;
+if(!num)num=256;
 kind=M2C_FIELD(state,s32*,0x64);
 M2C_FIELD(state,s32*,0x68)=num;
 switch(kind) {

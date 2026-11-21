@@ -4966,7 +4966,7 @@ remaining-=length;
 if(remaining<=lbl_805712E8){segment=j;break;}
 }
 } else {
-sum=0;for(i=0;i<(s32)cnt-1;i++)sum+=M2C_FIELD(self,PathPt_80041ED8**,0x78)[i].time;
+sum=0;for(i=0;i<M2C_FIELD(self,s32*,0x70)-1;i++)sum+=M2C_FIELD(self,PathPt_80041ED8**,0x78)[i].time;
 elapsed=0;header=M2C_FIELD(self,void**,0x28);
 for(i=0,offset=0;i<(s32)cnt-1;offset+=24,i++){
 points=M2C_FIELD(self,u8**,0x78);

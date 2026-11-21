@@ -1344,6 +1344,7 @@ for (; var_f30 <= temp_f31_2; var_f30 += temp_f29) {
         GXCopyTex(M2C_FIELD(arg1,s32*,0x2C), 1);
         fn_803133F0();
         if (arg3 != NULL) {
+            color.a = lbl_80439B98.a;
             color.r = lbl_80439B98.r * lbl_8056FB00;
             color.g = lbl_80439B98.g * lbl_8056FB00;
             color.b = lbl_80439B98.b * lbl_8056FB00;
@@ -1351,7 +1352,6 @@ for (; var_f30 <= temp_f31_2; var_f30 += temp_f29) {
             temp_f2_5 = (f32)M2C_FIELD(arg3,u16*,6);
             view[0] = lbl_805758A0;
             view[1] = lbl_805758A0;
-            color.a = lbl_80439B98.a;
             view[2] = temp_f1_6;
             view[3] = temp_f2_5;
             if ((s32) lbl_80570ADC != 0) {
@@ -1393,10 +1393,10 @@ for (; var_f30 <= temp_f31_2; var_f30 += temp_f29) {
     fn_80386AB4(&c40, lbl_805758A0, lbl_805758A0, (s32) view[2], (s32) view[3]);
     fn_803169A0(1, 4, 1, 0);
     GXLoadTexObj(tex1,0);
+    color.a = lbl_80439BA8.a;
     color.r = lbl_80439BA8.r * lbl_8056FAE8;
     color.g = lbl_80439BA8.g * lbl_8056FAE8;
     color.b = lbl_80439BA8.b * lbl_8056FAE8;
-    color.a = lbl_80439BA8.a;
     c30 = color;
     fn_80386AB4(&c30, lbl_805758A0, lbl_805758A0, (s32) view[2], (s32) view[3]);
     if ((s32) lbl_80570AE0 != 0) {
