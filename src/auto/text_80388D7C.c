@@ -2171,7 +2171,8 @@ u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
         while (i > 0) {
             spA = p[1];
             a = __lhbrx(&spA, 0);
-            sp8 = p[0];
+            b = p[0];
+            sp8 = b;
             b = __lhbrx(&sp8, 0);
             fn_8039EBFC(lbl_8056D908 + a * 0x30, arg1 + b * 0x30, 0x30);
             i--;

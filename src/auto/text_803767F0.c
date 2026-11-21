@@ -337,9 +337,9 @@ typedef struct Init75B94 { char *a,*b; s32 enabled; void *memory; s32 n,m,k,flag
 /* This file's .bss from 0x80510450. The game is C++, where mwcc lays .bss out in declaration order (in C it
    uses the order the code first names each object). */
 #pragma cplusplus on
-u8 lbl_80510450[0x100];
-u8 lbl_80510550[0x100];
-u8 lbl_80510650[32];
+extern u8 lbl_80510450[0x100];
+extern u8 lbl_80510550[0x100];
+extern u8 lbl_80510650[32];
 #pragma cplusplus reset
 #pragma force_active reset
 #define init75B94 (*(Init75B94 *)lbl_80510650)
@@ -782,31 +782,29 @@ extern "C" { static inline void CallV2Sub68b10(void *p) { ((V2Derived68 *) p)->b
 
 typedef struct { s32 a, b, c; } Cmd12;
 
-Cmd12 lbl_80439428[1] = {{0, 0x10, 0x10}};
-Cmd12 lbl_80439434 = {0, 0x18, 0x10};
-Cmd12 lbl_80439440 = {0, 0x10, 0x10};
-Cmd12 lbl_8043944C = {0, 0x18, 0x10};
-Cmd12 lbl_80439458 = {0, 0x28, 0x10};
-Cmd12 lbl_80439464 = {0, 0x1C, 0x10};
-Cmd12 lbl_80439470 = {0, 0x10, 0x10};
-Cmd12 lbl_8043947C = {0, 0x18, 0x10};
-Cmd12 lbl_80439488 = {0, 0x28, 0x10};
-Cmd12 lbl_80439494 = {0, 0x1C, 0x10};
-Cmd12 lbl_804394A0 = {0, 0x10, 0x10};
-Cmd12 lbl_804394AC = {0, 0x18, 0x10};
-Cmd12 lbl_804394B8 = {0, 0x28, 0x10};
-Cmd12 lbl_804394C4 = {0, 0x24, 0x10};
-static Cmd12 s_cmdTab[4] = {
-    {0, 0x14, 0x10}, {0, 0x20, 0x10}, {0, 0x2C, 0x10}, {0, 0x34, 0x10},
-};
-Cmd12 lbl_80439500 = {0, 0x2C, 0x10};
-Cmd12 lbl_8043950C = {0, 0x34, 0x10};
-Cmd12 lbl_80439518 = {0, 0x40, 0x10};
-Cmd12 lbl_80439524 = {0, 0x38, 0x10};
-Cmd12 lbl_80439530 = {0, 0x2C, 0x10};
-Cmd12 lbl_8043953C = {0, 0x34, 0x10};
-Cmd12 lbl_80439548 = {0, 0x40, 0x10};
-Cmd12 lbl_80439554 = {0, 0x38, 0x10};
+extern Cmd12 lbl_80439428[1];
+extern Cmd12 lbl_80439434;
+extern Cmd12 lbl_80439440;
+extern Cmd12 lbl_8043944C;
+extern Cmd12 lbl_80439458;
+extern Cmd12 lbl_80439464;
+extern Cmd12 lbl_80439470;
+extern Cmd12 lbl_8043947C;
+extern Cmd12 lbl_80439488;
+extern Cmd12 lbl_80439494;
+extern Cmd12 lbl_804394A0;
+extern Cmd12 lbl_804394AC;
+extern Cmd12 lbl_804394B8;
+extern Cmd12 lbl_804394C4;
+
+extern Cmd12 lbl_80439500;
+extern Cmd12 lbl_8043950C;
+extern Cmd12 lbl_80439518;
+extern Cmd12 lbl_80439524;
+extern Cmd12 lbl_80439530;
+extern Cmd12 lbl_8043953C;
+extern Cmd12 lbl_80439548;
+extern Cmd12 lbl_80439554;
 
 typedef struct {
     u8 pad[0x54];
@@ -2250,7 +2248,6 @@ s32 fn_80376954(const f32 *arg0, const f32 *arg1)
   M2C_UNK fn_803A1240(void *, s32, s32);
   f32 fn_8039DF18(f32);
   extern const f32 lbl_805757B4;
-  extern const f32 lbl_805757B8;
   f32 copy2[4];
   f32 copy1[4];
   f32 center[4];
@@ -2279,9 +2276,9 @@ s32 fn_80376954(const f32 *arg0, const f32 *arg1)
   f32 cz;
   f32 cy;
   f32 cx;
-  CopyCollisionVector((CollVec4 *) edge1, arg0[4] * lbl_805757B8, arg0[5] * lbl_805757B8, arg0[6] * lbl_805757B8, lbl_805757B4);
-  CopyCollisionVector((CollVec4 *) edge2, arg0[8] * lbl_805757B8, arg0[9] * lbl_805757B8, arg0[10] * lbl_805757B8, lbl_805757B4);
-  CopyCollisionVector((CollVec4 *) edge3, arg0[12] * lbl_805757B8, arg0[13] * lbl_805757B8, arg0[14] * lbl_805757B8, lbl_805757B4);
+  CopyCollisionVector((CollVec4 *) edge1, arg0[4] / 2.0f, arg0[5] / 2.0f, arg0[6] / 2.0f, lbl_805757B4);
+  CopyCollisionVector((CollVec4 *) edge2, arg0[8] / 2.0f, arg0[9] / 2.0f, arg0[10] / 2.0f, lbl_805757B4);
+  CopyCollisionVector((CollVec4 *) edge3, arg0[12] / 2.0f, arg0[13] / 2.0f, arg0[14] / 2.0f, lbl_805757B4);
   len1 = fn_803A1194(edge1);
   len2 = fn_803A1194(edge2);
   len3 = fn_803A1194(edge3);
@@ -2328,7 +2325,7 @@ s32 fn_80376CE4(f32 *arg0,f32 *arg1);
 #pragma cplusplus reset
 s32 fn_80376CE4(f32 *arg0,f32 *arg1) {
 M2C_UNK fn_803A1100(f32 *,f32 *);
-extern const f32 lbl_805757B0,lbl_805757B8;
+extern const f32 lbl_805757B0;
 f32 d[4],q[4],a[4],b[4],c[4];
 f32 total=lbl_805757B0;
 f32 x,y,z,t;
@@ -2570,37 +2567,30 @@ extern "C" f32 fn_80377790(const f32 *p,const f32 *q,f32 *arg2) {
 #pragma cplusplus off
 f32 fn_803778A8(const f32 *arg0, const f32 *arg1, CollVec4 *out);
 #pragma cplusplus reset
+#pragma push
+#pragma dont_inline off
 f32 fn_803778A8(const f32 *arg0, const f32 *arg1, CollVec4 *out) {
 f32 fn_8039DF18(f32);
 extern const f32 lbl_805757B4, lbl_805757BC;
-f32 dir[4], delta[4], point[4];
+CollVec4 dir, delta, point;
 f32 length, distance;
-f32 nx, ny, nz, dy, dx, dz;
 length=fn_8039DF20(arg1[4]*arg1[4]+arg1[5]*arg1[5]+arg1[6]*arg1[6]);
-nz=arg1[6]/length; ny=arg1[5]/length; nx=arg1[4]/length;
-dir[0]=nx; dir[1]=ny; dir[2]=nz; dir[3]=lbl_805757B4;
-dz=arg0[2]-arg1[2]; dx=arg0[0]-arg1[0]; dy=arg0[1]-arg1[1];
-delta[0]=dx; delta[1]=dy; delta[2]=dz; delta[3]=lbl_805757B4;
-distance=__fabsf(dir[0]*delta[0]+dir[1]*delta[1]+dir[2]*delta[2]);
+CopyCollisionVector(&dir, arg1[4]/length, arg1[5]/length, arg1[6]/length, lbl_805757B4);
+CopyCollisionVector(&delta, arg0[0]-arg1[0], arg0[1]-arg1[1], arg0[2]-arg1[2], lbl_805757B4);
+distance=__fabsf(dir.x*delta.x+dir.y*delta.y+dir.z*delta.z);
 if(out) {
-point[0]=dir[0]*distance+arg0[0]; point[1]=dir[1]*distance+arg0[1]; point[2]=dir[2]*distance+arg0[2]; point[3]=lbl_805757B4;
-if(fn_8039DF18(arg1[4]*(point[0]-arg1[0])+arg1[5]*(point[1]-arg1[1])+arg1[6]*(point[2]-arg1[2]))<lbl_805757BC) {
-f32 w,x,y,z;
-z=point[2]; y=point[1]; x=point[0]; w=lbl_805757B4;
-out->x=x; out->y=y; out->z=z; out->w=w;
+CopyCollisionVector(&point, dir.x*distance+arg0[0], dir.y*distance+arg0[1], dir.z*distance+arg0[2], lbl_805757B4);
+if(fn_8039DF18(arg1[4]*(point.x-arg1[0])+arg1[5]*(point.y-arg1[1])+arg1[6]*(point.z-arg1[2]))<lbl_805757BC) {
+CopyCollisionVector(out,point.x,point.y,point.z,lbl_805757B4);
 } else {
-f32 z,y,x;
-z=-dir[2]*distance+arg0[2];
-y=-dir[1]*distance+arg0[1];
-x=-dir[0]*distance+arg0[0];
-out->w=lbl_805757B4;
-out->y=y;
-out->x=x;
-out->z=z;
+CopyCollisionVector(out, -dir.x*distance+arg0[0], -dir.y*distance+arg0[1], -dir.z*distance+arg0[2], lbl_805757B4);
 }
 }
 return distance;
 }
+
+#pragma pop
+
 
 #pragma opt_common_subs off
 #pragma cplusplus off

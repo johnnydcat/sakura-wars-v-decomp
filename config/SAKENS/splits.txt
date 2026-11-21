@@ -3824,6 +3824,8 @@ auto/text_80375B94.c:
 
 auto/text_803767F0.c:
 	.text       start:0x803767F0 end:0x80379718
+	.rodata     start:0x803D9FC8 end:0x803DA058
+	.sdata2     start:0x805757B8 end:0x805757BC
 
 auto/text_80379718.c:
 	.text       start:0x80379718 end:0x8037E0B4
