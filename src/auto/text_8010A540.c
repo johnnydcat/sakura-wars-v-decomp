@@ -3179,8 +3179,15 @@ extern "C" s32 fn_8010ADE0(void *arg0) {
 extern "C" void fn_8010AF74(void *arg0) {
 extern M2C_UNK lbl_8056FF88;
 extern const f32 lbl_80572720,lbl_80572724,lbl_80572728,lbl_8057272C,lbl_80572730,lbl_80572734,lbl_80572738,lbl_8057273C,lbl_80572740,lbl_80572744,lbl_80572748,lbl_8057274C,lbl_80572750;
-void **list; void *self; u32 i,count; void *actor;
-s32 a,b,j,kind; u32 mode; f32 start,end,distance,value,angle;
+void *self;
+u32 i;
+void **list;
+void *actor;
+s32 kind;
+s32 j;
+u32 mode;
+u32 count;
+f32 start,end,distance,value,angle;
 self=arg0;
 count=M2C_FIELD(lbl_8056FFBC,u32*,0xBB0);
 list=(void**)(lbl_8056FFBC+0xBB4);
