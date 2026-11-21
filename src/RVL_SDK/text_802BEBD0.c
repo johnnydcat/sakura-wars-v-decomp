@@ -10,6 +10,14 @@ u8 lbl_804A6B78[0x18] = {0};
 u8 lbl_804A6B90[0x18] = {0};
 u8 lbl_804A6BA8[0xE0] = {0};
 u8 lbl_804A6C88[0x18] = {0};
+s32 lbl_80570310 = 0;
+s32 lbl_80570314 = 0;
+s32 lbl_80570318 = 0;
+f64 lbl_80570320 = 0;
+s32 lbl_80570328 = 0;
+u8 lbl_8057032C = 0;
+u8 lbl_8057032D = 0;
+const char *lbl_8056F630 = "<< RVL_SDK - WBC \trelease build: Feb 27 2009 10:06:12 (0x4302_145) >>";
 extern u8 lbl_804A6CA0[48];
 extern void * lbl_804A6CD0[4];
 extern u8 lbl_804A6CE0[4096];
@@ -26,7 +34,7 @@ typedef struct { u8 len; u8 s[12]; } BteStr13_802D0650;
 typedef struct { u8 pad[0x1A4]; BteStr13_802D0650 rec[32]; } BteCfgS_802D0650;
 typedef struct { u8 pad[0x1A4]; BteRec13_802D0650 rec[32]; } BteCfg_802D0650;
 typedef struct { u8 pad[0xE8]; u8 buf[0x100]; } BteBufE8_802D0740;
-static u8 lbl_80419240[8] = { 0 };
+
 static inline u32 ReadU32BE802D0BC0(const u8 *p) {
     return (((((p[3] << 8) + p[2]) << 8) + p[1]) << 8) + p[0];
 }
@@ -83,9 +91,9 @@ u32 OSGetTick(void);
 #pragma dont_inline off
 static inline u8 WpadRotateByte(s32 value,u8 shift) { shift=shift%8; return (value<<shift)|(value>>(8-shift)); }
 #pragma pop
-static u16 lbl_804A65E8[60]={0};
-static u8 lbl_804A6660[120]={0};
-static u8 lbl_804A66D8[0x58]={0};
+extern u16 lbl_804A65E8[60];
+extern u8 lbl_804A6660[120];
+extern u8 lbl_804A66D8[0x58];
 #pragma global_optimizer off
 static inline s16 WpadDecodeIR7580(s16 low,s32 high) { return low|high; }
 #pragma global_optimizer reset
@@ -96,26 +104,26 @@ typedef struct WpadCalibrationState { u8 pad0[0x882]; s16 unk882,unk884,unk886,u
 extern u8 lbl_8041A300[];
 #pragma push
 #pragma pool_data on
-static char wudEventString0[] = "BTA_HH_ENABLE_EVT\n";
-static char wudEventString20[] = "BTA_HH_DISABLE_EVT\n";
-static char wudEventString40[] = "BTA_HH_OPEN_EVT\n";
-static char wudEventString60[] = "handle: %d, addr: %02x:%02x:%02x:%02x:%02x:%02x\n";
-static char wudEventString112[] = "Nintendo RVL-CNT";
-static char wudEventString136[] = "error code: %d\n";
-static char wudEventString152[] = "BTA_HH_CLOSE_EVT\n";
-static char wudEventString172[] = "device handle : %d   status = %d\n";
-static char wudEventString208[] = "BTA_HH_ADD_DEV_EVT\n";
-static char wudEventString228[] = "result: %d, handle: %d, addr: %02x:%02x:%02x:%02x:%02x:%02x\n";
-static char wudEventString292[] = "BTA_HH_RMV_DEV_EVT\n";
-static char wudEventString312[] = "WARNING: link num count is modified.\n";
-static char wudEventString352[] = "BTA_HH_SET_RPT_EVT\n";
-static char wudEventString372[] = "BTA_HH_GET_RPT_EVT\n";
-static char wudEventString392[] = "BTA_HH_SET_PROTO_EVT\n";
-static char wudEventString416[] = "BTA_HH_GET_PROTO_EVT\n";
-static char wudEventString440[] = "BTA_HH_SET_IDLE_EVT\n";
-static char wudEventString464[] = "BTA_HH_GET_IDLE_EVT\n";
-static char wudEventString488[] = "BTA_HH_GET_DCSP_EVT\n";
-static char wudEventString512[] = "BTA_HH_API_ERR_EVT\n";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 #pragma pop
 extern u8 lbl_80419158[],lbl_804AA480[1872];
 extern char lbl_8056F670[5],lbl_8056F678[5],lbl_8056F680[6];
@@ -603,17 +611,17 @@ extern char lbl_80419970[24], lbl_80419988[27];
 #pragma force_active on
 #pragma pool_data on
 extern u8 lbl_804AA480[1872];
-static u8 lbl_804AABD0[264]={0};
-static u8 lbl_804AACD8[96]={0};
-static u8 lbl_804AAD38[1128]={0};
-static u8 lbl_804AB1A0[160]={0};
-static s32 lbl_804AB240[16]={0};
-static u8 lbl_804AB280[140]={0};
-static u8 lbl_804AB30C[212]={0};
-static u8 lbl_804AB3E0[4096]={0};
-static u8 lbl_804AC3E0[520]={0};
-static u16 lbl_804AC5E8[16]={0};
-static u16 lbl_804AC608[16]={0};
+
+
+extern u8 lbl_804AAD38[1128];
+extern u8 lbl_804AB1A0[160];
+extern s32 lbl_804AB240[16];
+
+
+
+extern u8 lbl_804AC3E0[520];
+
+
 #pragma pop
 static inline s32 WudBusy802CFE00(void) {
 s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);
@@ -974,9 +982,9 @@ typedef struct GXFifoSave {
     u8 cpuFifo[0x80];
 } GXFifoSave;
 
-static u8 lbl_804E6AA8[0x80];
-static u8 lbl_804E6B28[0x600];
-static u8 lbl_804E7128[0x80];
+
+
+
 
 #pragma cplusplus on
 extern "C" void *fn_80331300(void *, u16);
@@ -1351,18 +1359,19 @@ s32 fn_802BECB0(void) {
     s32 n;
     u32 crc;
     u32 entry;
-    u16 x0=((volatile u16 *)lbl_804A6B78)[0];
-    u16 x1=((volatile u16 *)lbl_804A6B78)[3];
-    u16 x2=((volatile u16 *)lbl_804A6B78)[6];
-    u16 x3=((volatile u16 *)lbl_804A6B78)[9];
-    u16 x4=((volatile u16 *)lbl_804A6B78)[1];
-    u16 x5=((volatile u16 *)lbl_804A6B78)[4];
-    u16 x6=((volatile u16 *)lbl_804A6B78)[7];
-    u16 x7=((volatile u16 *)lbl_804A6B78)[10];
-    u16 x8=((volatile u16 *)lbl_804A6B78)[2];
-    u16 x9=((volatile u16 *)lbl_804A6B78)[5];
-    u16 x10=((volatile u16 *)lbl_804A6B78)[8];
-    u16 x11=((volatile u16 *)lbl_804A6B78)[11];
+    u16 x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x0;
+    x0=((u16 *)lbl_804A6B78)[0];
+    x1=((u16 *)lbl_804A6B78)[3];
+    x2=((u16 *)lbl_804A6B78)[6];
+    x3=((u16 *)lbl_804A6B78)[9];
+    x4=((u16 *)lbl_804A6B78)[1];
+    x5=((u16 *)lbl_804A6B78)[4];
+    x6=((u16 *)lbl_804A6B78)[7];
+    x7=((u16 *)lbl_804A6B78)[10];
+    x8=((u16 *)lbl_804A6B78)[2];
+    x9=((u16 *)lbl_804A6B78)[5];
+    x10=((u16 *)lbl_804A6B78)[8];
+    x11=((u16 *)lbl_804A6B78)[11];
     buf[0] = (x0 >> 8) & 0xFF; buf[1] = x0 & 0xFF;
     buf[2] = (x1 >> 8) & 0xFF; buf[3] = x1 & 0xFF;
     buf[4] = (x2 >> 8) & 0xFF; buf[5] = x2 & 0xFF;
@@ -1409,16 +1418,11 @@ typedef struct Work802BEE30 {
 void fn_802BEE30(s32 arg0, s32 arg1);
 #pragma cplusplus reset
 void fn_802BEE30(s32 arg0, s32 arg1) {
- extern const u32 lbl_80575260,lbl_80575268;
- extern const u16 lbl_80575264,lbl_8057526C;
- extern const f64 lbl_80575270;
  extern u8 lbl_8057032C;extern s32 lbl_80570310;
- u16 table0[3],table1[3],x[3],y[3];
+ u16 table0[3]={0,12500,25000},table1[3]={0,17000,34000},x[3],y[3];
  volatile u8 *info;u16 *v;f64 *out;
  u16 *px,*py;f64 *m,*b;
  s32 i,j;
- M2C_FIELD(table0,u32*,0)=lbl_80575260;table0[2]=lbl_80575264;
- M2C_FIELD(table1,u32*,0)=lbl_80575268;table1[2]=lbl_8057526C;
  if(arg1==0) {
   lbl_804A6B90[0]=lbl_8057032C;
   {u32 crc=fn_802BECB0();info=(volatile u8*)lbl_804A6B90;
@@ -1430,8 +1434,8 @@ void fn_802BEE30(s32 arg0, s32 arg1) {
     px=x;py=y;m=out;b=out+3;
     for(j=0;j<2;j++,px++,py++,m++,b++) {
      f64 dx=(s32)px[1]-(s32)px[0],dy=(s32)py[1]-(s32)py[0];
-     if(lbl_80575270==dx||lbl_80575270==dy) {
-      *m=lbl_80575270;*b=(f64)py[0];
+     if(0.0==dx||0.0==dy) {
+      *m=0.0;*b=(f64)py[0];
      }else{
       *m=dy/dx;
       *b=(f64)py[0]-*m*(f64)px[0];
@@ -1551,12 +1555,8 @@ void fn_802BF300(void) {
     s8 fn_80359270();
     extern u8 lbl_804A6B78[];
     extern u8 lbl_804A6BA8[];
-    extern s32 lbl_8056F630;
     extern s32 lbl_80570318;
     extern f64 lbl_80570320;
-    extern f64 lbl_80575288;
-    extern f64 lbl_80575290;
-    extern f64 lbl_80575298;
 
     if (lbl_80570318 == 0) {
         memset(lbl_804A6BA8, 0, 0xE0);
@@ -1572,7 +1572,7 @@ void fn_802BF300(void) {
         M2C_FIELD(lbl_804A6B78, s16 *, 0xA) = 0;
         M2C_FIELD(lbl_804A6B78, s16 *, 0x10) = 0;
         M2C_FIELD(lbl_804A6B78, s16 *, 0x16) = 0;
-        OSRegisterVersion(lbl_8056F630);
+        OSRegisterVersion((s32)lbl_8056F630);
     }
     lbl_80570318 = 1;
     switch (fn_80359270()) {
@@ -1580,16 +1580,16 @@ void fn_802BF300(void) {
     case 1:
     case 5:
     case 6:
-        lbl_80570320 = lbl_80575288;
+        lbl_80570320 = 0.99908137321472168;
         break;
     case 2:
-        lbl_80570320 = lbl_80575290;
+        lbl_80570320 = 0.99775761365890503;
         break;
     case 11:
-        lbl_80570320 = lbl_80575298;
+        lbl_80570320 = 0.99948948621749878;
         break;
     default:
-        lbl_80570320 = lbl_80575288;
+        lbl_80570320 = 0.99908137321472168;
         break;
     }
 }
@@ -1645,7 +1645,6 @@ u32 fn_802BF4D0(void *arg0, f64 *arg1, u32 arg2);
 u32 fn_802BF4D0(void *arg0, f64 *arg1, u32 arg2) {
 extern s32 lbl_80570310,lbl_80570328;
 extern u8 lbl_804A6B78[],lbl_804A6BA8[];
-extern const f64 lbl_80575270,lbl_805752A0;
 u16 *table; f64 *coef; s32 index; f64 *segment; s32 sum; s32 i; s32 channel; u16 raw; f64 value, scale, offset, adjusted;
 if(!lbl_80570310) return -2;
 if(arg2<4 || !arg0 || !arg1) return -4;
@@ -1655,8 +1654,8 @@ raw=M2C_FIELD(arg0,u16*,0x2A); index=0;
 for(index=0,i=0;i<2;i++) { if(raw>table[i+1]) index++; }
 if(index==2) index--;
 segment=coef+index; scale=segment[0]; offset=segment[3]; value=(f64)(u32)raw; value-=offset; adjusted=value-coef[6];
-if(lbl_80575270==scale || lbl_80575270==adjusted) *arg1=lbl_80575270;
-else *arg1=(adjusted/scale)/lbl_805752A0;
+if(0.0==scale || 0.0==adjusted) *arg1=0.0;
+else *arg1=(adjusted/scale)/1000.0;
 sum+=raw-table[0]; arg0=(u8*)arg0+2; table+=3; coef+=7; arg1++;
 }
 lbl_80570328=sum;
@@ -1684,6 +1683,7 @@ s32 fn_802BF600(u8 arg0) {
     return x >= 0xD4 ? -1 : 0;
 }
 
+#pragma fp_contract off
 static inline s32 CalcAdjusted(u8 *p, f64 x, f64 *value) {
     extern s32 lbl_80570310;
     extern u8 lbl_804A6B90[];
@@ -1701,8 +1701,7 @@ static inline s32 CalcAdjusted(u8 *p, f64 x, f64 *value) {
     if (c == 0x7F || c == -0x80) {
         return -3;
     }
-    scale = 0.007f * ((f64)(c - (s8)lbl_804A6B90[2]) / 10.0);
-    *value = x * (1.0 - scale);
+    *value = x * (1.0 - 0.007f * ((f64)(c - (s8)lbl_804A6B90[2]) / 10.0));
     return 0;
 }
 
@@ -1730,6 +1729,7 @@ s32 fn_802BF670(f64 *out, u8 *p, f64 x) {
     *out = value * lbl_80570320;
     return 0;
 }
+#pragma fp_contract reset
 #pragma push
 #pragma opt_common_subs off
 #pragma cplusplus off

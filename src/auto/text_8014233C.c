@@ -6488,6 +6488,10 @@ void fn_801424EC(void *arg0) {
 }
 
 #pragma cplusplus on
+#pragma push
+#pragma opt_propagation off
+#define SWU(v) (((v)<<24)|(((v)<<8)&0xFF0000)|(((v)>>8)&0xFF00)|((v)>>24))
+#define SWS(v) ((((v)<<8)&0xFF0000)|((v)<<24)|(((v)>>8)&0xFF00)|(((v)>>24)&0xFF))
 extern "C" s32 fn_80142588(void *arg0, void *arg1, s32 arg2, s32 arg3) {
 extern char lbl_803BF788[];
 extern s32 lbl_8056FF9C;
@@ -6501,21 +6505,21 @@ M2C_UNK fn_8000ED4C(char *,...);
 f32 a,b,c,d,e;
 u32 f;
 s16 g,h,j,k;
-u32 x,y,off,offset;
+u32 x,off,offset; s32 y;
 u8 *src;
 s32 total;
-u8 *hdr,*data;
+u32 size; u8 *hdr,*data;
 void *obj;
 f32 scale;
 M2C_FIELD(arg0,u32*,4)&=~0x20000000;
 if (!arg1 || M2C_FIELD(arg1,u32*,0)!=0x47524944) goto fail;
 x=M2C_FIELD(arg1,u32*,8);
-off=__rlwimi(__rlwinm(x,24,16,23),x,8,24,31) | __rlwimi(__rlwinm(x,8,8,15),x,24,0,7);
+off=SWU(x);
 hdr=(u8*)arg1+off;
 if (M2C_FIELD(hdr,u32*,0)!=0x47444946) goto fail;
 offset=M2C_FIELD(hdr,u32*,4); y=M2C_FIELD(hdr,u32*,8);
-data=(u8*)((u32)hdr+__rlwimi(__rlwimi(__rlwimi(y<<24,y,8,8,15),y,24,16,23),y,8,24,31));
-off=__rlwimi(__rlwinm(offset,24,16,23),offset,8,24,31) | __rlwimi(__rlwinm(offset,8,8,15),offset,24,0,7);
+size=SWS(y); data=(u8*)((u32)hdr+size);
+off=SWU(offset);
 src=off+data;
 if(M2C_FIELD(src,u32*,0)!=0x4744434c) goto fail;
 a=M2C_FIELD(data,f32*,0); M2C_FIELD(data,u32*,0)=__lwbrx(&a,0);
@@ -6547,7 +6551,7 @@ dst=(u8*)obj;
 x=M2C_FIELD(src,u32*,8);
 n=M2C_FIELD(arg0,s32*,0x48);
 i=0;
-s=src+(__rlwimi(__rlwinm(x,24,16,23),x,8,24,31) | __rlwimi(__rlwinm(x,8,8,15),x,24,0,7));
+s=src+(SWU(x));
 while(i<n){
 fn_80145648(dst);
 e=M2C_FIELD(s,f32*,4); M2C_FIELD(s,u32*,4)=__lwbrx(&e,0);
@@ -6575,6 +6579,9 @@ fn_8000ED4C(lbl_803BF788+0x4f);
 M2C_FIELD(arg0,u32*,4)|=0x40000000;
 return 0;
 }
+#pragma pop
+#undef SWU
+#undef SWS
 #pragma cplusplus reset
 
 #pragma cplusplus on

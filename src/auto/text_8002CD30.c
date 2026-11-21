@@ -4126,7 +4126,7 @@ extern "C" void fn_8002D3C4(void *arg0) {
     void *node;
     s32 r, n, i, j, k, outer, base;
     s32 column;
-    u32 raw, flag;
+    u32 raw, flag, raw2;
     f32 step, inc, v;
     s32 total;
     new_var = &arg0;
@@ -4135,9 +4135,13 @@ extern "C" void fn_8002D3C4(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x30) = r;
     if (r == 0) goto fail;
     node = M2C_FIELD(arg0, void **, 0x2C);
-    M2C_FIELD(arg0, u32 *, 0x88) = SwapU32_80048E44(M2C_FIELD(node, u32 *, 0x30));
-    M2C_FIELD(arg0, u32 *, 0x8C) = SwapU32_80048E44(M2C_FIELD(node, u32 *, 0x34));
-    total = ((s32)(SwapF32p_8004747C(&M2C_FIELD(node, f32 *, 0x40)) / SwapF32p_8004747C(&M2C_FIELD(node, f32 *, 0x3C))) + 1) * SwapU32_80048E44(M2C_FIELD(node, u32 *, 0x4)) * SwapU32_80048E44(M2C_FIELD(node, u32 *, 0x48));
+    raw = M2C_FIELD(node, u32 *, 0x30);
+    M2C_FIELD(arg0, u32 *, 0x88) = ABDA_SWAP32(raw);
+    raw2 = M2C_FIELD(node, u32 *, 0x34);
+    M2C_FIELD(arg0, u32 *, 0x8C) = ABDA_SWAP32(raw2);
+    k = ((s32)(SwapF32p_8004747C(&M2C_FIELD(node, f32 *, 0x40)) / SwapF32p_8004747C(&M2C_FIELD(node, f32 *, 0x3C))) + 1);
+    n = k * SwapU32_80048E44(M2C_FIELD(node, u32 *, 0x4));
+    total = n * SwapU32_80048E44(M2C_FIELD(node, u32 *, 0x48));
     if (SwapU32_80048E44(M2C_FIELD(node, u32 *, 0x0)) == 0) {
         r = fn_8037D2CC(lbl_8056FDA0, total * 0x18, 0);
         M2C_FIELD(arg0, s32 *, 0x34) = r;
