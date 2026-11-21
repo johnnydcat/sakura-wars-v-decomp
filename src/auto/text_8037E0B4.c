@@ -2413,7 +2413,7 @@ void * fn_8037E314(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 void *fn_8037E314(void *arg0, s32 arg1, s32 arg2) {
     void fn_8037E42C(void *);
-    s32 fn_8037E458(void *, s32, s32);
+    s32 fn_8037E458(void *, const Key58 *, s32);
     extern u8 lbl_80439658[];
 
     M2C_FIELD(arg0, s32 *, 0) = 0x45534142;
@@ -2422,7 +2422,7 @@ void *fn_8037E314(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     M2C_FIELD(arg0, void **, 0x10) = lbl_80439658;
     fn_8037E42C(arg0);
-    fn_8037E458(arg0, arg1, arg2);
+    fn_8037E458(arg0, (const Key58 *)arg1, arg2);
     return arg0;
 }
 
@@ -2468,20 +2468,16 @@ void fn_8037E42C(void *arg0) {
 }
 
 #pragma cplusplus off
-s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2);
+s32 fn_8037E458(void *arg0, const Key58 *arg1, s32 arg2);
 #pragma cplusplus reset
-s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
-    typedef struct Key58 {
-        f32 f0;
-        s32 i[16];
-        f32 f[5];
-    } Key58;
+s32 fn_8037E458(void *arg0, const Key58 *arg1, s32 arg2) {
     s32 fn_8000D7B8(s32);
     M2C_UNK fn_8000D82C(s32);
     void fn_8037E9B4(void *);
-    Key58 *src;
+    const Key58 *src;
     Key58 *dst;
     u32 i;
+    u32 off;
 
     if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
         fn_8000D82C(M2C_FIELD(arg0, s32 *, 0x14));
@@ -2491,10 +2487,10 @@ s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
         M2C_FIELD(arg0, s32 *, 0x28) = 0;
         return 0;
     }
-    src = (Key58 *)arg1;
-    i = 0;
+    src = arg1;
+    i = 0; off = 0;
     while (i != (u32)arg2) {
-        dst = &M2C_FIELD(arg0, Key58 **, 0x14)[i];
+        dst = (Key58 *)((u8 *)M2C_FIELD(arg0, Key58 **, 0x14) + off);
         dst->f0 = src->f0;
         dst->i[0] = src->i[0];
         dst->i[1] = src->i[1];
@@ -2517,7 +2513,7 @@ s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
         dst->f[2] = src->f[2];
         dst->f[3] = src->f[3];
         dst->f[4] = src->f[4];
-        i++;
+        i++; off += 0x58;
         src++;
     }
     M2C_FIELD(arg0, s32 *, 0x18) = arg2;

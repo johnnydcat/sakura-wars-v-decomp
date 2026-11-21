@@ -2890,7 +2890,7 @@ SortEntry803634 tmp;
 while(i<j) {
 if(a[i].key<pivot) {i++; continue;}
 if(a[j].key>pivot) {j--; continue;}
-{ tmp.key=a[i].key; tmp.value=a[i].value; tmp.extra=a[i].extra;
+{ a++; a--; /* perm2: splits a's web so the a[j].key CSE temp is numbered after tmp's (r11/r12) */ tmp.key=a[i].key; tmp.value=a[i].value; tmp.extra=a[i].extra;
 a[i].key=a[j].key; a[i].value=a[j].value; a[i].extra=a[j].extra;
 a[j].key=tmp.key; a[j].value=tmp.value; a[j].extra=tmp.extra; }
 i++; j--;
