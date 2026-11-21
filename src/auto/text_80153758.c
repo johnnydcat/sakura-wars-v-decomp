@@ -564,7 +564,7 @@ void fn_801541F8(void *arg0, s32 arg1) {
         case 3:
             tag4 = 0x534C5443;
             key = __lwbrx(&tag4, 0);
-            obj = o->parts[sel];
+            obj = (*(void ** const *)&o->parts)[sel];
 #pragma cplusplus on
             res = ((TagObj *)obj)->find(key);
 #pragma cplusplus reset
