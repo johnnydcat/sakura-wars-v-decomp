@@ -5146,14 +5146,14 @@ void fn_80124F58(s32 arg0, s32 arg1) {
     fn_80124D18((void *)(arg0 - 0x34), arg1);
 }
 
-void fn_80124F60(s32 arg0) {
+void fn_80124F60(s32 arg0, s32 arg1) {
     M2C_UNK fn_80124D88();
-    fn_80124D88(arg0 - 0x34);
+    fn_80124D88(arg0 - 0x34, arg1);
 }
 
-void fn_80124F68(s32 arg0) {
+void fn_80124F68(s32 arg0, s32 arg1) {
     M2C_UNK fn_80124DF8();
-    fn_80124DF8(arg0 - 0x34);
+    fn_80124DF8(arg0 - 0x34, arg1);
 }
 
 void fn_80124F70(s32 arg0, s32 arg1) {
@@ -5161,9 +5161,9 @@ void fn_80124F70(s32 arg0, s32 arg1) {
     fn_8012305C((char *) arg0 - 0x34, arg1);
 }
 
-void fn_80124F78(s32 arg0) {
+void fn_80124F78(s32 arg0, s32 arg1) {
     M2C_UNK fn_80124E68();
-    fn_80124E68(arg0 - 0x34);
+    fn_80124E68(arg0 - 0x34, arg1);
 }
 
 void fn_80124F80(s32 arg0) {

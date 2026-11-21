@@ -674,7 +674,7 @@ void fn_801D5818(void *arg0) {
     M2C_UNK fn_80096C94(s32);
     void fn_80096DC8(s32, s32, void *, void *);
     void fn_80011FAC(void *, f32);
-    s32 fn_80092B6C(s32, s32);
+    s32 fn_80092B6C(u64);
     void fn_800BDB64(s32);
     f32 fn_8039E128(f32);
     f32 fn_8039DF18(f32);
@@ -754,7 +754,6 @@ s32 v46;
     s32 a;
     s32 b;
     s32 i;
-    s32 v;
     s32 w;
     struct {s32 value;} choice;
     struct {s32 *p;} output;
@@ -871,8 +870,7 @@ s32 v46;
         fn_80011FAC((u8 *)arg0+0x1F0,x);
         I(0x58)++;
     case 11:
-        v=0x1000000;
-        if(fn_80092B6C(0,v) && F(0xA0)>=10.0f) goto stop;
+        if(fn_80092B6C(0x1000000ULL) && F(0xA0)>=10.0f) goto stop;
         x=fn_801D6A84(arg0);
         y=fn_801D43E8(arg0);
         fn_801D6A14(arg0,y);

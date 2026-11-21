@@ -426,7 +426,7 @@ void fn_803B0354(void *arg0) {
     M2C_UNK fn_8036E4CC(s32, s32);
     M2C_UNK fn_8036E564(s32);
     M2C_UNK fn_8036E6F8(void *, s32, s32);
-    M2C_UNK fn_8039E28C(void);
+    M2C_UNK fn_8039E28C(s32);
     M2C_UNK fn_8039E338(s32, s32, f32 *);
     s32 fn_803B028C(const s32 *);
     s32 fn_803B02B4(s32 *);
@@ -560,8 +560,7 @@ void fn_803B0354(void *arg0) {
         obj.value = M2C_FIELD(cur, void **, 0x120);
         M2C_FIELD(obj.value, u8 *, 0x4D) = (M2C_FIELD(obj.value, u8 *, 0x4D) & 0xC7) | 0x18;
         fn_80362950(cur);
-        fn_80362980(lbl_805709A0);
-        fn_8039E28C();
+        fn_8039E28C(fn_80362980(lbl_805709A0));
         vz = M2C_FIELD(arg0, f32 *, 0x20);
         vy = M2C_FIELD(arg0, f32 *, 0x1C);
         vx = M2C_FIELD(arg0, f32 *, 0x18);

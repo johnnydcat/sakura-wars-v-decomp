@@ -4964,20 +4964,19 @@ void fn_80247528(s32 arg0) {
 }
 
 #pragma cplusplus off
-void fn_80247580(void);
+void fn_80247580(s32, s32);
 #pragma cplusplus reset
 #pragma cplusplus off
-void fn_80247580(void);
+void fn_80247580(s32, s32);
 #pragma cplusplus reset
 #pragma cplusplus off
-void fn_80247580(void);
+void fn_80247580(s32, s32);
 #pragma cplusplus reset
 #pragma cplusplus off
-void fn_80247580(void);
+void fn_80247580(s32, s32);
 #pragma cplusplus reset
-void fn_80247580(void) {
-    M2C_UNK fn_80247514();
-    fn_80247514();
+void fn_80247580(s32 arg0, s32 arg1) {
+    fn_80247514(arg0, arg1);
 }
 
 #pragma push

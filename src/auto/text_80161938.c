@@ -373,14 +373,14 @@ typedef struct {
     void *field2B0;
 } Obj_80178FB4;
 
-void fn_80161938(s32 arg0) {
-    M2C_UNK fn_8015FBE0(s32);
-    fn_8015FBE0(arg0 - 0x34);
+void fn_80161938(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8015FBE0(s32, s32);
+    fn_8015FBE0(arg0 - 0x34, arg1);
 }
 
-void fn_80161940(s32 arg0) {
-    M2C_UNK fn_80160178(s32);
-    fn_80160178(arg0 - 0x34);
+void fn_80161940(s32 arg0, u32 arg1) {
+    M2C_UNK fn_80160178(s32, u32);
+    fn_80160178(arg0 - 0x34, arg1);
 }
 
 #pragma opt_common_subs off
@@ -611,14 +611,14 @@ void fn_801621D8(void *arg0) {
     fn_803ABC68(arg0);
 }
 
-void fn_80162228(void) {
-    M2C_UNK fn_8014B6A0();
-    fn_8014B6A0();
+void fn_80162228(void *arg0) {
+    void fn_8014B6A0(void *);
+    fn_8014B6A0(arg0);
 }
 
-void fn_8016222C(void) {
-    M2C_UNK fn_8014B7F0();
-    fn_8014B7F0();
+void fn_8016222C(void *arg0) {
+    M2C_UNK fn_8014B7F0(void *);
+    fn_8014B7F0(arg0);
 }
 
 void fn_80162230(void *arg0) {
@@ -990,7 +990,7 @@ extern "C" M2C_UNK fn_8039E28C(void *);
 extern "C" M2C_UNK fn_8039E338(void *, void *, void *);
 extern "C" M2C_UNK fn_8039E3D0(void *, void *, void *);
 extern "C" M2C_UNK fn_8039E544(void *, void *);
-extern "C" M2C_UNK fn_803A0ED0(void *, void *, void *);
+extern "C" M2C_UNK fn_803A0ED0(void *, void *, void *, f32);
 extern "C" void fn_803A11D0(void *, void *, void *);
 extern "C" void fn_803A1100(void *, void *);
 extern "C" void fn_803A12B0(void *, void *, f32);
@@ -1026,8 +1026,8 @@ QuatA040 *c;
 u32 i;
 u32 z8;
 s32 off;
-{f32 inputScale=M2C_FIELD(arg0, f32 *, 0x1BC); f32 gain=lbl_8057313C; factor.value=inputScale*gain+lbl_80573138;}
-fn_803A0ED0(&rot, &lbl_803C4968, &lbl_803C4958);
+{f32 inputScale=M2C_FIELD(arg0, f32 *, 0x1BC); f32 gain=lbl_8057313C; factor.value=inputScale*gain+lbl_80573138;
+fn_803A0ED0(&rot, &lbl_803C4968, &lbl_803C4958, inputScale);}
 data = lbl_8056FFBC;
 idx = M2C_FIELD(arg0, s32 *, 0x1C8);
 data = M2C_FIELD(data, void **, 0x50);

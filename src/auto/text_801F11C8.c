@@ -685,11 +685,11 @@ s32 fn_801F1B68(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus off
-void fn_801F1B7C(void *arg0);
+void fn_801F1B7C(void *arg0, void * arg1);
 #pragma cplusplus reset
-void fn_801F1B7C(void *arg0) {
-    M2C_UNK fn_801E42BC(s32);
-    fn_801E42BC(M2C_FIELD(arg0, s32 *, 0x6C));
+void fn_801F1B7C(void *arg0, void * arg1) {
+    M2C_UNK fn_801E42BC(s32, void *);
+    fn_801E42BC(M2C_FIELD(arg0, s32 *, 0x6C), arg1);
 }
 
 #pragma cplusplus off

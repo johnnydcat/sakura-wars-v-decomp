@@ -315,7 +315,7 @@ static inline void BindTex_800AC6A4(void *obj, s32 *last, s32 *tex) {
     M2C_UNK fn_8036E4D0();
     M2C_UNK fn_8036E664(s32);
     if (*last != *tex) {
-        fn_8036E4D0(M2C_FIELD(obj, void **, 0x114));
+        fn_8036E4D0(M2C_FIELD(obj, void **, 0x114), *tex);
         fn_8036E664(M2C_FIELD(obj, s32 *, 0x98));
         *last = *tex;
     }
@@ -1930,7 +1930,7 @@ void fn_800AC6A4(void *arg0) {
     typedef struct { u32 c[4]; } C16;
     void *fn_8000D760(s32);
     void fn_800AC630(void *);
-    s32 fn_800AD814(f32, f32);
+    s32 fn_800AD814(void *, f32, f32, u16, u16);
     void fn_800AD88C(s32, s32, s32, s32, void *, void *, s32);
     void fn_800B3E2C(void *, s32);
     M2C_UNK fn_8036E2B0();
@@ -2089,7 +2089,7 @@ void fn_800AC6A4(void *arg0) {
                 continue;
             }
             if (lastTex != M2C_FIELD(strip, s32 *, 0)) {
-                fn_8036E4D0(M2C_FIELD(arg0, void **, 0x114));
+                fn_8036E4D0(M2C_FIELD(arg0, void **, 0x114), M2C_FIELD(strip, s32 *, 0));
                 fn_8036E664(M2C_FIELD(arg0, s32 *, 0x98));
                 lastTex = M2C_FIELD(strip, s32 *, 0);
             }
@@ -2118,8 +2118,8 @@ void fn_800AC6A4(void *arg0) {
             j = 0;
             if (M2C_FIELD(arg0, s32 *, 0x124) == 1) {
                 tex = M2C_FIELD(M2C_FIELD(arg0, void **, 0x114), void ***, 0x44)[M2C_FIELD(strip, s32 *, 0)];
-                a = ((s32 (*)(f32, f32, void *, u16, u16))fn_800AD814)(M2C_FIELD(strip, f32 *, 0x28), M2C_FIELD(strip, f32 *, 0x2C), arg0, M2C_FIELD(tex, u16 *, 0x6C), M2C_FIELD(tex, u16 *, 0x6E));
-                b = ((s32 (*)(f32, f32, void *, u16, u16))fn_800AD814)(M2C_FIELD(strip, f32 *, 0x48), M2C_FIELD(strip, f32 *, 0x4C), arg0, M2C_FIELD(tex, u16 *, 0x6C), M2C_FIELD(tex, u16 *, 0x6E));
+                a = fn_800AD814(arg0, M2C_FIELD(strip, f32 *, 0x28), M2C_FIELD(strip, f32 *, 0x2C), M2C_FIELD(tex, u16 *, 0x6C), M2C_FIELD(tex, u16 *, 0x6E));
+                b = fn_800AD814(arg0, M2C_FIELD(strip, f32 *, 0x48), M2C_FIELD(strip, f32 *, 0x4C), M2C_FIELD(tex, u16 *, 0x6C), M2C_FIELD(tex, u16 *, 0x6E));
                 j = 1;
             }
             v = verts;
@@ -2410,9 +2410,9 @@ void fn_800AD508(void *arg0, void *data)
 }
 #pragma pop
 #pragma cplusplus off
-s32 fn_800AD814(f32 arg0, f32 arg1);
+s32 fn_800AD814(void *obj, f32 arg0, f32 arg1, u16 w, u16 h);
 #pragma cplusplus reset
-s32 fn_800AD814(f32 arg0, f32 arg1) {
+s32 fn_800AD814(void *obj, f32 arg0, f32 arg1, u16 w, u16 h) {
     s32 table[5][5] = {
         { 0, 1, 2, 3, 4 },
         { 4, 5, 6, 7, 8 },

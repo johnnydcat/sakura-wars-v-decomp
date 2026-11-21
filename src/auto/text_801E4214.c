@@ -623,7 +623,7 @@ extern "C" void fn_801F07CC(void*);
 extern "C" s32 fn_801E6648(void*,s32,s32);
 extern "C" void fn_801ECFA4(s32);
 extern "C" void fn_801EC6F0(void*);
-extern "C" M2C_UNK fn_801F0420(s32);
+extern "C" M2C_UNK fn_801F0420(s32, s32);
 extern "C" s32 fn_801F0328(void*);
 extern "C" void fn_801EB238(void*);
 extern "C" void fn_801EB0B4(void*);
@@ -1219,11 +1219,11 @@ s32 fn_801E6178(void *arg0) {
 }
 
 #pragma cplusplus off
-void fn_801E6180(void *arg0);
+void fn_801E6180(void *arg0, s32 arg1);
 #pragma cplusplus reset
-void fn_801E6180(void *arg0) {
-    M2C_UNK fn_801F0420(s32);
-    fn_801F0420(M2C_FIELD(arg0, s32 *, 0xB4));
+void fn_801E6180(void *arg0, s32 arg1) {
+    M2C_UNK fn_801F0420(s32, s32);
+    fn_801F0420(M2C_FIELD(arg0, s32 *, 0xB4), arg1);
 }
 
 #pragma cplusplus off

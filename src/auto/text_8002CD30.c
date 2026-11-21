@@ -4231,11 +4231,10 @@ node=M2C_FIELD(node,void**,4);M2C_FIELD(arg0,s32*,0x84)++;
 }
 }
 #pragma cplusplus off
-void fn_8002DAFC(void);
+void fn_8002DAFC(void *);
 #pragma cplusplus reset
-void fn_8002DAFC(void) {
-    M2C_UNK fn_8002D2E4();
-    fn_8002D2E4();
+void fn_8002DAFC(void *arg0) {
+    fn_8002D2E4(arg0);
 }
 
 #pragma global_optimizer off

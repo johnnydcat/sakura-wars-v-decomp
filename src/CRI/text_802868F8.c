@@ -7759,14 +7759,14 @@ void fn_802869A4(void *arg0, s32 *arg1, s32 *arg2) {
 }
 
 #pragma cplusplus off
-void fn_802869D4(void *arg0, void *arg1);
+void fn_802869D4(void *arg0, void *arg1, void * arg2, void * arg3);
 #pragma cplusplus reset
 #pragma cplusplus off
-void fn_802869D4(void *arg0, void *arg1);
+void fn_802869D4(void *arg0, void *arg1, void * arg2, void * arg3);
 #pragma cplusplus reset
-void fn_802869D4(void *arg0, void *arg1) {
+void fn_802869D4(void *arg0, void *arg1, void * arg2, void * arg3) {
     void fn_80287FF4();
-    fn_80287FF4(M2C_FIELD(arg0, s32 *, 0x24), M2C_FIELD(arg1, s32 *, 0x4C));
+    fn_80287FF4(M2C_FIELD(arg0, s32 *, 0x24), M2C_FIELD(arg1, s32 *, 0x4C), arg2, arg3);
 }
 
 #pragma cplusplus off

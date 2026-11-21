@@ -1483,12 +1483,11 @@ void fn_800F5680(s32 arg0) {
 }
 
 #pragma cplusplus off
-void fn_800F56C4(void);
+void fn_800F56C4(void *);
 #pragma cplusplus reset
-void fn_800F56C4(void) {
-    M2C_UNK fn_801A5778();
-
-    fn_801A5778();
+void fn_800F56C4(void *arg0) {
+    void fn_801A5778(void *);
+    fn_801A5778(arg0);
 }
 
 #pragma dont_inline on
@@ -2423,11 +2422,11 @@ void fn_800F6E4C(s32 arg0, s32 arg1) {
 }
 
 #pragma cplusplus off
-void fn_800F6E54(s32 arg0);
+void fn_800F6E54(s32 arg0, s32 arg1);
 #pragma cplusplus reset
-void fn_800F6E54(s32 arg0) {
+void fn_800F6E54(s32 arg0, s32 arg1) {
     void fn_800F5770();
-    fn_800F5770(arg0 - 0x34);
+    fn_800F5770(arg0 - 0x34, arg1);
 }
 
 #pragma cplusplus off
@@ -2471,11 +2470,11 @@ void fn_800F6E7C(s32 arg0, s32 arg1) {
 }
 
 #pragma cplusplus off
-void fn_800F6E84(s32 arg0);
+void fn_800F6E84(s32 arg0, s32 arg1);
 #pragma cplusplus reset
-void fn_800F6E84(s32 arg0) {
+void fn_800F6E84(s32 arg0, s32 arg1) {
     M2C_UNK fn_800F6D68();
-    fn_800F6D68(arg0 - 0x34);
+    fn_800F6D68(arg0 - 0x34, arg1);
 }
 
 #pragma cplusplus off

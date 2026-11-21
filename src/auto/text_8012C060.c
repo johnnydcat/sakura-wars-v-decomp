@@ -4978,11 +4978,11 @@ void fn_8012C16C(void *arg0)
 }
 
 #pragma cplusplus off
-void fn_8012C3A0(void);
+void fn_8012C3A0(void *);
 #pragma cplusplus reset
-void fn_8012C3A0(void) {
-    M2C_UNK fn_801A5778();
-    fn_801A5778();
+void fn_8012C3A0(void *arg0) {
+    void fn_801A5778(void *);
+    fn_801A5778(arg0);
 }
 
 #pragma cplusplus off

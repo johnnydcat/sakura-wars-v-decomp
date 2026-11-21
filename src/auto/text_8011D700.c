@@ -4159,11 +4159,10 @@ void *fn_8011D700(void *arg0) {
 }
 
 #pragma cplusplus off
-void fn_8011D744(void);
+void fn_8011D744(s32);
 #pragma cplusplus reset
-void fn_8011D744(void) {
-    M2C_UNK fn_801A47CC();
-    fn_801A47CC();
+void fn_8011D744(s32 arg0) {
+    fn_801A47CC(arg0);
 }
 
 #pragma cplusplus off
@@ -4175,11 +4174,11 @@ void fn_8011D748(void) {
 }
 
 #pragma cplusplus off
-void fn_8011D74C(void);
+void fn_8011D74C(void *);
 #pragma cplusplus reset
-void fn_8011D74C(void) {
-    M2C_UNK fn_801A5778();
-    fn_801A5778();
+void fn_8011D74C(void *arg0) {
+    void fn_801A5778(void *);
+    fn_801A5778(arg0);
 }
 
 #pragma cplusplus off
@@ -4373,11 +4372,10 @@ void *fn_8011DB48(void *arg0) {
 }
 
 #pragma cplusplus off
-void fn_8011DB8C(void);
+void fn_8011DB8C(void *);
 #pragma cplusplus reset
-void fn_8011DB8C(void) {
-    M2C_UNK fn_8018CC3C();
-    fn_8018CC3C();
+void fn_8011DB8C(void *arg0) {
+    fn_8018CC3C(arg0);
 }
 
 #pragma global_optimizer off
@@ -4829,11 +4827,10 @@ void *fn_8011EEE8(void *arg0) {
 }
 #pragma pool_data reset
 #pragma cplusplus off
-void fn_8011EF9C(void);
+void fn_8011EF9C(void *);
 #pragma cplusplus reset
-void fn_8011EF9C(void) {
-    M2C_UNK fn_8018DBE0();
-    fn_8018DBE0();
+void fn_8011EF9C(void *arg0) {
+    fn_8018DBE0(arg0);
 }
 
 #pragma cplusplus on
@@ -5144,11 +5141,11 @@ void fn_8011F78C(s32 arg0, s32 arg1) {
 }
 
 #pragma cplusplus off
-void fn_8011F794(s32 arg0);
+void fn_8011F794(s32 arg0, s32 arg1);
 #pragma cplusplus reset
-void fn_8011F794(s32 arg0) {
+void fn_8011F794(s32 arg0, s32 arg1) {
     M2C_UNK fn_8011F55C();
-    fn_8011F55C(arg0 - 0x34);
+    fn_8011F55C(arg0 - 0x34, arg1);
 }
 
 #pragma cplusplus off
@@ -5168,19 +5165,19 @@ void fn_8011F7A4(s32 arg0, s32 arg1) {
 }
 
 #pragma cplusplus off
-void fn_8011F7AC(s32 arg0);
+void fn_8011F7AC(s32 arg0, s32 arg1);
 #pragma cplusplus reset
-void fn_8011F7AC(s32 arg0) {
+void fn_8011F7AC(s32 arg0, s32 arg1) {
     void fn_8011DB90();
-    fn_8011DB90(arg0 - 0x34);
+    fn_8011DB90(arg0 - 0x34, arg1);
 }
 
 #pragma cplusplus off
-void fn_8011F7B4(s32 arg0);
+void fn_8011F7B4(s32 arg0, s32 arg1);
 #pragma cplusplus reset
-void fn_8011F7B4(s32 arg0) {
+void fn_8011F7B4(s32 arg0, s32 arg1) {
     M2C_UNK fn_8011F6AC();
-    fn_8011F6AC(arg0 - 0x34);
+    fn_8011F6AC(arg0 - 0x34, arg1);
 }
 
 #pragma cplusplus off
@@ -5191,11 +5188,11 @@ void fn_8011F7BC(s32 arg0, s32 arg1) {
 }
 
 #pragma cplusplus off
-void fn_8011F7C4(s32 arg0);
+void fn_8011F7C4(s32 arg0, s32 arg1);
 #pragma cplusplus reset
-void fn_8011F7C4(s32 arg0) {
+void fn_8011F7C4(s32 arg0, s32 arg1) {
     M2C_UNK fn_8011F71C();
-    fn_8011F71C(arg0 - 0x34);
+    fn_8011F71C(arg0 - 0x34, arg1);
 }
 
 #pragma cplusplus off

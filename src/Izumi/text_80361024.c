@@ -2373,11 +2373,11 @@ s32 fn_80362980(void *arg0) {
 }
 
 #pragma cplusplus off
-void fn_8036298C(void *arg0);
+void fn_8036298C(void *arg0, u32 arg1);
 #pragma cplusplus reset
-void fn_8036298C(void *arg0) {
-    M2C_UNK fn_8039E270(s32);
-    fn_8039E270(M2C_FIELD(M2C_FIELD(arg0, void **, 0x190), s32 *, 0x1C));
+void fn_8036298C(void *arg0, u32 arg1) {
+    M2C_UNK fn_8039E270(s32, u32);
+    fn_8039E270(M2C_FIELD(M2C_FIELD(arg0, void **, 0x190), s32 *, 0x1C), arg1);
 }
 
 #pragma cplusplus off

@@ -3562,7 +3562,7 @@ void fn_800CD034(s32 arg0);
 #pragma push
 #pragma common_subs off
 extern "C" M2C_UNK fn_800CD074(void *arg0, s32 arg1) {
-    s32 fn_800D7E74(void *);
+    void *fn_800D7E74(void *, s32);
     s32 fn_800160C0(void);
     void fn_8000FC58(s32, s32);
     void *fn_800D8B90(s32, s32, s32, s32);
@@ -3586,7 +3586,7 @@ extern "C" M2C_UNK fn_800CD074(void *arg0, s32 arg1) {
     void *obj;
     VDeleteC4224 *p;
 
-    fn_800D7E74(arg0);
+    fn_800D7E74(arg0, arg1);
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, u8 **, 0x10) = lbl_803ECF08;
     M2C_FIELD(arg0, s32 *, 0) = 0x45535953;
@@ -4418,9 +4418,8 @@ extern "C" void fn_800CF050(void *arg0) {
 }
 #pragma cplusplus reset
 
-void fn_800CF0F4(void) {
-    void fn_800CE95C();
-    fn_800CE95C();
+void fn_800CF0F4(void *arg0) {
+    fn_800CE95C(arg0);
 }
 
 void fn_800CF0F8(void *arg0) {

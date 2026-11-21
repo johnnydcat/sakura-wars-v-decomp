@@ -2239,11 +2239,11 @@ void fn_800F9240(s32 arg0, s32 arg1) {
 }
 
 #pragma cplusplus off
-void fn_800F9248(s32 arg0);
+void fn_800F9248(s32 arg0, s32 arg1);
 #pragma cplusplus reset
-void fn_800F9248(s32 arg0) {
+void fn_800F9248(s32 arg0, s32 arg1) {
     M2C_UNK fn_800F9070();
-    fn_800F9070(arg0 - 0x34);
+    fn_800F9070(arg0 - 0x34, arg1);
 }
 
 #pragma cplusplus off

@@ -8,9 +8,9 @@ static inline void *GetOtherActor57160(void *other) {
     return fn_8019F284((u8 *)lbl_8056FFBC + 0x64, M2C_FIELD(other, s32 *, 0xD8));
 }
 
-void fn_80156ED0(s32 arg0) {
-    M2C_UNK fn_8015598C(s32);
-    fn_8015598C(arg0 - 0x34);
+void fn_80156ED0(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8015598C(s32, s32);
+    fn_8015598C(arg0 - 0x34, arg1);
 }
 
 #pragma global_optimizer off

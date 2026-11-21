@@ -5448,11 +5448,11 @@ void fn_80122810(s32 arg0, s32 arg1) {
 }
 
 #pragma cplusplus off
-void fn_80122818(s32 arg0);
+void fn_80122818(s32 arg0, s32 arg1);
 #pragma cplusplus reset
-void fn_80122818(s32 arg0) {
+void fn_80122818(s32 arg0, s32 arg1) {
     M2C_UNK fn_80122650();
-    fn_80122650(arg0 - 0x34);
+    fn_80122650(arg0 - 0x34, arg1);
 }
 
 #pragma cplusplus off
@@ -5464,11 +5464,11 @@ void fn_80122820(s32 arg0, s32 arg1) {
 }
 
 #pragma cplusplus off
-void fn_80122828(s32 arg0);
+void fn_80122828(s32 arg0, s32 arg1);
 #pragma cplusplus reset
-void fn_80122828(s32 arg0) {
+void fn_80122828(s32 arg0, s32 arg1) {
     M2C_UNK fn_801226C0();
-    fn_801226C0(arg0 - 0x34);
+    fn_801226C0(arg0 - 0x34, arg1);
 }
 
 #pragma cplusplus off
@@ -5480,11 +5480,11 @@ void fn_80122830(s32 arg0) {
 }
 
 #pragma cplusplus off
-void fn_80122838(s32 arg0);
+void fn_80122838(s32 arg0, s32 arg1);
 #pragma cplusplus reset
-void fn_80122838(s32 arg0) {
+void fn_80122838(s32 arg0, s32 arg1) {
     M2C_UNK fn_80122730();
-    fn_80122730(arg0 - 0x34);
+    fn_80122730(arg0 - 0x34, arg1);
 }
 
 #pragma cplusplus off
@@ -5496,11 +5496,11 @@ void fn_80122840(s32 arg0) {
 }
 
 #pragma cplusplus off
-void fn_80122848(s32 arg0);
+void fn_80122848(s32 arg0, s32 arg1);
 #pragma cplusplus reset
-void fn_80122848(s32 arg0) {
+void fn_80122848(s32 arg0, s32 arg1) {
     M2C_UNK fn_801227A0();
-    fn_801227A0(arg0 - 0x34);
+    fn_801227A0(arg0 - 0x34, arg1);
 }
 
 #pragma cplusplus off

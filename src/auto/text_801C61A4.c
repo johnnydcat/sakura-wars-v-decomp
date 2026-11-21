@@ -7345,14 +7345,14 @@ s32 fn_801C8C84(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus off
-void fn_801C8D20(s32 arg0);
+void fn_801C8D20(s32 arg0, s32 arg1);
 #pragma cplusplus reset
 #pragma cplusplus off
-void fn_801C8D20(s32 arg0);
+void fn_801C8D20(s32 arg0, s32 arg1);
 #pragma cplusplus reset
-void fn_801C8D20(s32 arg0) {
-    M2C_UNK fn_800EF798(s32);
-    fn_800EF798(arg0 - 0x34);
+void fn_801C8D20(s32 arg0, s32 arg1) {
+    M2C_UNK fn_800EF798(s32, s32);
+    fn_800EF798(arg0 - 0x34, arg1);
 }
 
 #pragma push

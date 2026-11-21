@@ -2426,19 +2426,12 @@ extern "C" void fn_801974BC(void *arg0);
 
 #pragma cplusplus reset
 
-static void fn_80197728(void *arg0);
+void fn_80197728(void *arg0);
 
 #pragma global_optimizer on
 void fn_80197718(void *arg0, s32 arg1);
 #pragma global_optimizer reset
 
-#pragma dont_inline on
-static void fn_80197728(void *arg0) {
-    M2C_UNK fn_801B3A84(s32, M2C_UNK);
-    M2C_FIELD(arg0, s32 *, 0x60) = 1;
-    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x2A94);
-}
-#pragma dont_inline off
 
 s32 fn_8019773C(void *arg0);
 
@@ -2941,7 +2934,7 @@ s32 fn_801C2B50(void*);
 #pragma dont_inline off
 #pragma dont_inline off
 extern "C" s32 fn_8019C804(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7);
-#pragma exceptions on
+#pragma exceptions off
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
@@ -3604,7 +3597,7 @@ s32 fn_8019DFF8(void) {
         fn_8000ED4C((char *) lbl_803C2668 + 0x1DE);
         return 0;
     }
-    fn_8008F54C();
+    fn_8008F54C(&lbl_804060D0);
     return 1;
 }
 #pragma pop
@@ -3686,7 +3679,7 @@ extern "C" void fn_8019E1B0(void *arg0) {
 
 #pragma global_optimizer off
 extern "C" void fn_8019E22C(void *arg0) {
-extern f32 lbl_80573508;
+extern const f32 lbl_80573508;
 extern const char lbl_803C2878[];
 extern void *lbl_8056FFC8;
 void *fn_80094540(void*,u32,s32*,s32*,s32*,s32*);
@@ -3855,11 +3848,12 @@ void fn_8019E710(void *arg0, s32 arg1, s32 arg2);
 void fn_8019E710(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8000ECA8(const char *, ...);
     extern const char lbl_803C2878[];
+    extern const f32 lbl_80573508;
 
     M2C_FIELD(arg0, s32 *, 0x64) = arg1;
     M2C_FIELD(arg0, s32 *, 0x68) = arg2;
     M2C_FIELD(arg0, s32 *, 0x60) = 0;
-    M2C_FIELD(arg0, f32 *, 0x6C) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x6C) = lbl_80573508;
     M2C_FIELD(arg0, s32 *, 4) |= 2;
     fn_8000ECA8(lbl_803C2878 + 0x92, arg2);
 }
