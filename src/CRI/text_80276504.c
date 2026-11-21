@@ -5112,6 +5112,9 @@ void fn_80276F54();
 #pragma global_optimizer on
 #pragma cplusplus off
 #pragma cplusplus reset
+#define KEEP(T, x) x = (T)(u32)x
+#define KEEPP(T, x) x = (T)(u32)x
+#define RI ((RingEnt *)((u8 *)ring + o4))
 void fn_80276F54(u8 *arg0, u8 *arg1, s32 arg2) {
     typedef struct { s16 a; s16 b; } RingEnt;
     typedef struct { s32 w[11]; } Blk44;
@@ -5122,10 +5125,11 @@ void fn_80276F54(u8 *arg0, u8 *arg1, s32 arg2) {
     u8 *mgr;
     u8 *p;
     s32 i;
+    s32 ti; s32 o4; RingEnt *e; s32 pa;
     s32 j;
     s32 k;
     s16 v;
-    RingEnt *e; RingEnt *previous;
+    RingEnt *previous;
     s32 t;
     s32 spC;
     s32 sp8;
@@ -5159,29 +5163,30 @@ void fn_80276F54(u8 *arg0, u8 *arg1, s32 arg2) {
             }
         }
     }
-    i = M2C_FIELD(arg1, s32 *, 0x14) % 64;
-    ring[i].a = M2C_FIELD(arg0, s16 *, 0xDD0);
-    e = &ring[i];
+    ti = M2C_FIELD(arg1, s32 *, 0x14) % 64; KEEP(s32, ti);
+    o4 = ti * 4; KEEP(s32, o4);
+    *(s16 *)((u32)ring + (u32)o4) = M2C_FIELD(arg0, s16 *, 0xDD0);
+    e = RI; KEEPP(RingEnt *, e);
     if (arg2 != 0) {
         e->b = 0;
     } else if (M2C_FIELD(arg1, s32 *, 0x14) == 0 && ring[0].b == -1) {
         ring[0].b = 0;
     } else {
         for (j = 0; j < 64; j++) {
-            k = (i - j + 63) % 64;
+            k = (ti - j + 63) % 64;
             previous=&ring[k];
-            if (previous->a != -1) {
-                ring[i].b = previous->a + previous->b;
+            pa = previous->a; KEEP(s32, pa);
+            if (pa != -1) {
+                ((RingEnt *)((s32)ring + o4))->b = pa + previous->b;
                 break;
             }
         }
     }
-    M2C_FIELD(arg0, s16 *, 0xDD2) = ring[i].b;
+    M2C_FIELD(arg0, s16 *, 0xDD2) = ((RingEnt *)((s32)ring + o4))->b;
     if (M2C_FIELD(arg1, s32 *, 0x18) == 3 && e->a != 0) {
         p = M2C_FIELD(mgr, u8 **, 0xEC);
         if (p != NULL) {
-            v = e->a + ring[i].b;
-            ring[M2C_FIELD(p, s32 *, 0x7C) % 64].b = v;
+            { RingEnt *q = &ring[M2C_FIELD(p, s32 *, 0x7C) % 64]; q = (RingEnt *)(u32)q; v = e->a + ((RingEnt *)((s32)ring + o4))->b; q->b = v; }
             M2C_FIELD(M2C_FIELD(mgr, u8 **, 0xEC), s16 *, 0x3A) = v;
             p = M2C_FIELD(mgr, u8 **, 0xEC);
             fn_8027F824((s32 *)(p + 0x1C), &sp8, &spC);
@@ -5205,6 +5210,9 @@ void fn_80276F54(u8 *arg0, u8 *arg1, s32 arg2) {
         }
     }
 }
+#undef KEEP
+#undef KEEPP
+#undef RI
 
 
 

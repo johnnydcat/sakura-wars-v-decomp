@@ -2219,11 +2219,11 @@ extern "C" void fn_801974BC(void *arg0);
 
 #pragma cplusplus reset
 
-static void fn_80197728(void *arg0);
+static inline void fn_80197728(void *arg0);
 
 void fn_80197718(void *arg0, s32 arg1);
 
-static void fn_80197728(void *arg0) {
+static inline void fn_80197728(void *arg0) {
     M2C_UNK fn_801B3A84(s32, M2C_UNK);
     M2C_FIELD(arg0, s32 *, 0x60) = 1;
     fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x2A94);
@@ -2660,7 +2660,7 @@ void fn_8019C7D0(void *arg0, s32 arg1, s32 arg2);
 s32 fn_801C2B50(void*);
 #pragma cplusplus on
 extern "C" s32 fn_8019C804(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7);
-#pragma exceptions on
+#pragma exceptions off
 #pragma cplusplus reset
 
 #pragma cplusplus off
@@ -6504,14 +6504,17 @@ extern "C" void fn_801C6F0C(void *arg0) {
     s32 fn_801C0B18(const void *);
     s32 fn_8039E1C8(s32);
     typedef struct { u32 id; f32 dist; s32 score; s32 kind; } Sel;
+    u32 d1, d2, d3, d4;
     void *config;
+    struct { s32 v; } mS; struct { u32 v; } lcS; struct { void **p; } listS; struct { Sel *p; } tableS; struct { s32 v; } nS; struct { u8 *p; } chS;
     
-    void *obj;
     void *found;
+    void *obj;
     void *res;
     s32 value;
     
 
+    mS.v = 0; lcS.v = 0; listS.p = 0; tableS.p = 0; nS.v = 0; chS.p = 0;
     {
         s16 unit, limit;
         s32 rem, pad;
@@ -6529,7 +6532,7 @@ extern "C" void fn_801C6F0C(void *arg0) {
         s32 *ids = (s32 *)((u8 *)res + 0x28);
         u32 cost, k;
         if (((VtActionSelector*)arg0)->CanSelect(1) != 0) {
-            cost = ((VtActionSelector*)arg0)->SelectCost(1);
+            cost = ((VtActionSelector*)arg0)->SelectCost(1); cost = (u32)(s32)cost;
             if ((u32)value >= cost) {
                 fn_801478F4(M2C_FIELD(arg0, void **, 0x50), 1);
                 value -= cost;
@@ -6540,7 +6543,7 @@ extern "C" void fn_801C6F0C(void *arg0) {
             u32 id = (u32)ids[k];
             if (id == 0) break;
             if (((VtActionSelector*)arg0)->CanSelect((s32)id) != 0) {
-                cost = ((VtActionSelector*)arg0)->SelectCost((s32)id);
+                cost = ((VtActionSelector*)arg0)->SelectCost((s32)id); cost = (u32)(s32)cost;
                 if ((u32)value >= cost) {
                     fn_801478F4(M2C_FIELD(arg0, void **, 0x50), (s32)id);
                     value -= cost;
@@ -6549,7 +6552,7 @@ extern "C" void fn_801C6F0C(void *arg0) {
             }
         }
         if (((VtActionSelector*)arg0)->CanSelect(9) != 0) {
-            cost = ((VtActionSelector*)arg0)->SelectCost(9);
+            cost = ((VtActionSelector*)arg0)->SelectCost(9); cost = (u32)(s32)cost;
             if ((u32)value >= cost) {
                 fn_801478F4(M2C_FIELD(arg0, void **, 0x50), 9);
                 value -= cost;
@@ -6563,16 +6566,14 @@ extern "C" void fn_801C6F0C(void *arg0) {
         count = M2C_FIELD(arg0, u32 *, 0x280);
         found = NULL;
         if (count != 0 && M2C_FIELD(arg0, s32 *, 0x54) != 0 && fn_801BFF68(M2C_FIELD(arg0, void **, 0x4C), 1) != 0) {
-            u32 listCount;
-            void **list;
             M2C_FIELD(arg0,ActorVt**,0x4C)->v49();
             obj = M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x46C);
             if (obj == NULL) obj = M2C_FIELD(arg0, void **, 0x4C);
-            list = (void **)((u8 *)lbl_8056FFBC + 0x228);
-            listCount = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
-            for (u32 i = 0; i < listCount; i++) {
-                if (M2C_FIELD(list[i], void **, 0x46C) == obj && fn_801BFF68(list[i], 1) != 0) {
-                    ((ActorVt*)list[i])->v49();
+            listS.p = (void **)((u8 *)lbl_8056FFBC + 0x228);
+            lcS.v = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
+            for (u32 i = 0; i < lcS.v; i++) {
+                if (M2C_FIELD(listS.p[i], void **, 0x46C) == obj && fn_801BFF68(listS.p[i], 1) != 0) {
+                    ((ActorVt*)listS.p[i])->v49();
                 }
             }
             for (u32 i = 0; count > i; i++) {
@@ -6586,10 +6587,10 @@ extern "C" void fn_801C6F0C(void *arg0) {
                 case 1:
                 case 2: {
                     u32 save = 1;
-                    if (M2C_FIELD(arg0, u32 *, 0x284) == M2C_FIELD(entry, u32 *, 0)) save = 0;
-                    else if (M2C_FIELD(arg0, u32 *, 0x288) == M2C_FIELD(entry, u32 *, 0)) save = 0;
-                    else if (M2C_FIELD(arg0, u32 *, 0x28C) == M2C_FIELD(entry, u32 *, 0)) save = 0;
-                    else if (M2C_FIELD(arg0, u32 *, 0x290) == M2C_FIELD(entry, u32 *, 0)) save = 0;
+                    if ((d1 = M2C_FIELD(arg0, u32 *, 0x284), d1 = (u32)(s32)d1, d1 == M2C_FIELD(entry, u32 *, 0))) save = 0;
+                    else if ((d2 = M2C_FIELD(arg0, u32 *, 0x288), d2 = (u32)(s32)d2, d2 == M2C_FIELD(entry, u32 *, 0))) save = 0;
+                    else if ((d3 = M2C_FIELD(arg0, u32 *, 0x28C), d3 = (u32)(s32)d3, d3 == M2C_FIELD(entry, u32 *, 0))) save = 0;
+                    else if ((d4 = M2C_FIELD(arg0, u32 *, 0x290), d4 = (u32)(s32)d4, d4 == M2C_FIELD(entry, u32 *, 0))) save = 0;
                     if (save != 0) result = fn_801C835C(arg0, (void *)M2C_FIELD(entry, s32 *, 0), (s32)M2C_FIELD(entry, s32 *, 0xC));
                     break;
                 }
@@ -6606,15 +6607,14 @@ extern "C" void fn_801C6F0C(void *arg0) {
             }
             if (fn_801BFF68(M2C_FIELD(arg0, void **, 0x4C), 1) != 0) {
                 M2C_FIELD(arg0,ActorVt**,0x4C)->v48();
-                for (u32 i = 0; i < listCount; i++) {
-                    if (M2C_FIELD(list[i], void **, 0x46C) == obj && fn_801BFF68(list[i], 1) != 0) {
-                        ((ActorVt*)list[i])->v48();
+                for (u32 i = 0; i < lcS.v; i++) {
+                    if (M2C_FIELD(listS.p[i], void **, 0x46C) == obj && fn_801BFF68(listS.p[i], 1) != 0) {
+                        ((ActorVt*)listS.p[i])->v48();
                     }
                 }
             }
         }
         if (found != NULL) {
-            s32 n;
             if (M2C_FIELD(found, s32 *, 0xC) == 3) {
                 if (((VtActionSelector*)arg0)->CanSelect(2) != 0 &&
                     value != 0 && M2C_FIELD(arg0, s32 *, 0x54) != 0) {
@@ -6649,16 +6649,16 @@ extern "C" void fn_801C6F0C(void *arg0) {
             }
             if (M2C_FIELD(found, s32 *, 0xC) == 1) {
                 if (((VtActionSelector*)arg0)->CanSelect(3) != 0) {
-                    n = value;
+                    nS.v = value;
                     if (M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x238), u32 *, 0x328) < (u32)value) {
-                        n = (s32)M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x238), u32 *, 0x328);
+                        nS.v = (s32)M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x238), u32 *, 0x328);
                     }
                     {
-                        u32 cost = (u32)n * ((VtActionSelector*)arg0)->SelectCost(3);
-                        if (n != 0 && (u32)value >= cost) {
+                        u32 cost = (u32)nS.v * ((VtActionSelector*)arg0)->SelectCost(3);
+                        if (nS.v != 0 && (u32)value >= cost) {
                             void *o = fn_801478F4(M2C_FIELD(arg0, void **, 0x50), 3);
                             M2C_FIELD(o, s32 *, 0x54) = 0;
-                            M2C_FIELD(o, s32 *, 0x38) = n;
+                            M2C_FIELD(o, s32 *, 0x38) = nS.v;
                             M2C_FIELD(o, s32 *, 0x3C) = M2C_FIELD(found, s32 *, 0);
                             M2C_FIELD(arg0, s32 *, 0x6C)++;
                             M2C_FIELD(arg0, s32 *, 0x288) = M2C_FIELD(found, s32 *, 0);
@@ -6671,25 +6671,28 @@ extern "C" void fn_801C6F0C(void *arg0) {
         goto block_123;
     }
     {
-        Sel *table = (Sel *)lbl_8044AF00;
+        u32 i;
+        tableS.p = (Sel *)lbl_8044AF00;
         u32 count = M2C_FIELD(lbl_8044AF00, u32 *, 0x630);
-        for (u32 i = 0; count > i; i++) {
+        for (i = 0; count > i; i++) {
+            u32 id;
+            u32 c1, c2, c3, c4;
             u32 sel = 0;
-            u32 id = table[i].id;
-            if (id == M2C_FIELD(arg0, u32 *, 0x284)) sel = 1;
-            else if (id == M2C_FIELD(arg0, u32 *, 0x288)) sel = 1;
-            else if (id == M2C_FIELD(arg0, u32 *, 0x28C)) sel = 1;
-            else if (id == M2C_FIELD(arg0, u32 *, 0x290)) sel = 1;
+            id = tableS.p[i].id;
+            if ((c1 = M2C_FIELD(arg0, u32 *, 0x284), c1 = (u32)(s32)c1, c1 == id)) sel = 1;
+            else if ((c2 = M2C_FIELD(arg0, u32 *, 0x288), c2 = (u32)(s32)c2, c2 == id)) sel = 1;
+            else if ((c3 = M2C_FIELD(arg0, u32 *, 0x28C), c3 = (u32)(s32)c3, c3 == id)) sel = 1;
+            else if ((c4 = M2C_FIELD(arg0, u32 *, 0x290), c4 = (u32)(s32)c4, c4 == id)) sel = 1;
             if (sel != 0) {
                 for (s32 j = i; (u32)j < count - 1; j++) {
-                    table[j].id = table[j + 1].id;
-                    table[j].dist = table[j + 1].dist;
-                    table[j].score = table[j + 1].score;
-                    table[j].kind = table[j + 1].kind;
+                    tableS.p[j].id = tableS.p[j + 1].id;
+                    tableS.p[j].dist = tableS.p[j + 1].dist;
+                    tableS.p[j].score = tableS.p[j + 1].score;
+                    tableS.p[j].kind = tableS.p[j + 1].kind;
                 }
                 count--;
             } else {
-                table[i].score = ((VtActionSelector*)arg0)->SelectScore(table[i].id, table[i].kind);
+                tableS.p[i].score = ((VtActionSelector*)arg0)->SelectScore(tableS.p[i].id, tableS.p[i].kind);
             }
         }
         while (count != 0) {
@@ -6729,16 +6732,16 @@ extern "C" void fn_801C6F0C(void *arg0) {
                 return;
             }
             if (((VtActionSelector*)arg0)->CanSelect(3) != 0) {
-                s32 m = value;
+                mS.v = value;
                 if (M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x238), u32 *, 0x328) < (u32)value) {
-                    m = (s32)M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x238), u32 *, 0x328);
+                    mS.v = (s32)M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x238), u32 *, 0x328);
                 }
                 {
-                    u32 cost = (u32)m * ((VtActionSelector*)arg0)->SelectCost(3);
-                    if (m != 0 && (u32)value >= cost) {
+                    u32 cost = (u32)mS.v * ((VtActionSelector*)arg0)->SelectCost(3);
+                    if (mS.v != 0 && (u32)value >= cost) {
                         void *o = fn_801478F4(M2C_FIELD(arg0, void **, 0x50), 3);
                         M2C_FIELD(o, s32 *, 0x54) = 0;
-                        M2C_FIELD(o, s32 *, 0x38) = m;
+                        M2C_FIELD(o, s32 *, 0x38) = mS.v;
                         M2C_FIELD(o, s32 *, 0x3C) = (s32)bestId;
                         M2C_FIELD(arg0, s32 *, 0x288) = (s32)bestId;
                         M2C_FIELD(arg0, s32 *, 0x6C)++;
@@ -6747,21 +6750,21 @@ extern "C" void fn_801C6F0C(void *arg0) {
                 }
             }
             for (s32 j = bestIndex; (u32)j < count - 1; j++) {
-                table[j].id = table[j + 1].id;
-                table[j].dist = table[j + 1].dist;
-                table[j].score = table[j + 1].score;
-                table[j].kind = table[j + 1].kind;
+                ((Sel *)lbl_8044AF00)[j].id = ((Sel *)lbl_8044AF00)[j + 1].id;
+                ((Sel *)lbl_8044AF00)[j].dist = ((Sel *)lbl_8044AF00)[j + 1].dist;
+                ((Sel *)lbl_8044AF00)[j].score = ((Sel *)lbl_8044AF00)[j + 1].score;
+                ((Sel *)lbl_8044AF00)[j].kind = ((Sel *)lbl_8044AF00)[j + 1].kind;
             }
             count--;
         }
     }
 block_123:
     {
-        u8 *chance = M2C_FIELD(res, u8 **, 0x1C);
+        chS.p = M2C_FIELD(res, u8 **, 0x1C);
         u32 cost;
         if (((VtActionSelector*)arg0)->CanSelect(7) != 0) {
             cost = ((VtActionSelector*)arg0)->SelectCost(7);
-            if ((u32)value >= cost && (u32)fn_8039E1C8(0x64) < (u32)chance[0]) {
+            if ((u32)value >= cost && (u32)fn_8039E1C8(0x64) < (u32)chS.p[0]) {
                 fn_801478F4(M2C_FIELD(arg0, void **, 0x50), 7);
                 value -= cost;
                 M2C_FIELD(arg0, s32 *, 0x7C)++;
@@ -6769,7 +6772,7 @@ block_123:
         }
         if (((VtActionSelector*)arg0)->CanSelect(5) != 0 &&
             (u32)value >= ((VtActionSelector*)arg0)->SelectCost(5) &&
-            (u32)fn_8039E1C8(0x64) < (u32)chance[1]) {
+            (u32)fn_8039E1C8(0x64) < (u32)chS.p[1]) {
             fn_801478F4(M2C_FIELD(arg0, void **, 0x50), 5);
             fn_801C0B18(M2C_FIELD(arg0, void **, 0x4C));
             M2C_FIELD(arg0, s32 *, 0x74)++;

@@ -5696,6 +5696,11 @@ extern "C" void fn_80126034(void *arg0) {
     }
 }
 
+static inline void *MakeLast6108(void *arg0, s32 resId, void **list, u32 count) {
+    void *owner; void *p;
+    p=fn_8001787C(0x124);if(p){owner=M2C_FIELD(arg0, void **, 0x4C);p=fn_8011A4D4(p,(s32)owner,list[4%count],0x4E24,GetActorEffectId17888(owner,resId,9),4);}
+    return p;
+}
 extern "C" void fn_80127E7C(s32 arg0, s32 arg1);
 #pragma push
 extern "C" void fn_80126108(void *arg0, s32 arg1) {
@@ -5709,6 +5714,8 @@ extern "C" void fn_80126108(void *arg0, s32 arg1) {
     u8 mtx[0x30];
     EffectStep232D4 desc2;
     Vec4 dir,dir2,pos;
+    u32 k2,next2;u8 *slot2;
+    u32 count3;void **list3;u32 k3;u8 *slot3;void *owner3;
     u32 n,pick,k,next;struct{u32 v;} count;
     s32 isThree;
     struct{void **v;} list;
@@ -5716,10 +5723,11 @@ extern "C" void fn_80126108(void *arg0, s32 arg1) {
     void *owner,*obj,*node;
     void *p;
 
+    s32 alt;
     s32 eff;
     struct{s32 v;} animId;
     struct{s32 v;} resId;
-    s32 alt;
+    u32 i2;
 
 #define OWN M2C_FIELD(arg0, void **, 0x4C)
 #define OWNI M2C_FIELD(arg0, s32 *, 0x4C)
@@ -5827,7 +5835,7 @@ extern "C" void fn_80126108(void *arg0, s32 arg1) {
         owner=OWN;M2C_FIELD(owner,u32*,0xA4)|=0x02000000;M2C_FIELD(owner,u32*,0xB0)|=0x40;
         pick=fn_8039E1C8(5);
         count.v=M2C_FIELD(lbl_8056FFBC,u32*,0xBB0);list.v=(void**)(lbl_8056FFBC+0xBB4);
-if(alt){for(k=0,i=0,slot=(u8*)arg0;i<4;i++,k+=2,slot+=4){next=k+1;if(i<2){
+if(alt){for(i=0,k=0,slot=(u8*)arg0;i<4;i++,k+=2,slot+=4){next=k+1;if(i<2){
 desc[0].animation=GetActorAnimationA9B8(OWN,animId.v,k);desc[0].effect=GetActorEffectId17888(OWN,resId.v,6);desc[0].time=lbl_80572A90;desc[0].rate=lbl_80572A90;desc[0].mode=0;desc[0].scale=lbl_80572AB4;desc[0].flags=-1;
 desc[1].animation=GetActorAnimationA9B8(OWN,animId.v,next);desc[1].effect=GetActorEffectId17888(OWN,resId.v,7);desc[1].time=i==pick?lbl_80572A90:fn_8039E128(lbl_80572AA4);desc[1].rate=lbl_80572A90;desc[1].mode=1;desc[1].scale=lbl_80572AB8;desc[1].flags=0;
 p=fn_8001787C(0x124);if(p){owner=OWN;p=fn_8011A4D4(p,(s32)owner,list.v[i%count.v],i+0x4E20,GetActorEffectId17888(owner,resId.v,9),i);}
@@ -5838,16 +5846,16 @@ desc[0].animation=GetActorAnimationA9B8(OWN,animId.v,next);desc[0].effect=GetAct
 p=fn_8001787C(0x124);if(p){owner=OWN;p=fn_8011A4D4(p,(s32)owner,list.v[i%count.v],i+0x4E20,GetActorEffectId17888(owner,resId.v,9),i);}
 M2C_FIELD(slot,void**,0x88)=p;fn_8011A72C(p,desc,1);M2C_FIELD(M2C_FIELD(slot,void**,0x88),s32*,0xF8)=0xC350;
 p=M2C_FIELD(slot,void**,0x88);M2C_FIELD(p,s32*,0x100)=0x13;M2C_FIELD(p,s32*,0x108)=0;fn_8011AFD0(M2C_FIELD(slot,void**,0x88),lbl_80572ABC);
-}}}else{for(k=0,i=0,slot=(u8*)arg0;i<4;i++,k+=2,slot+=4){next=k+1;
-desc[0].animation=GetActorAnimationA9B8(OWN,animId.v,k);desc[0].effect=GetActorEffectId17888(OWN,resId.v,6);desc[0].time=lbl_80572A90;desc[0].rate=lbl_80572A90;desc[0].mode=0;desc[0].scale=lbl_80572AC0;desc[0].flags=-1;
-desc[1].animation=GetActorAnimationA9B8(OWN,animId.v,next);desc[1].effect=GetActorEffectId17888(OWN,resId.v,7);desc[1].time=i==pick?lbl_80572A90:fn_8039E128(lbl_80572AA4);desc[1].rate=lbl_80572A90;desc[1].mode=1;desc[1].scale=lbl_80572AC4;desc[1].flags=0;
-p=fn_8001787C(0x124);if(p){owner=OWN;p=fn_8011A4D4(p,(s32)owner,list.v[i%count.v],i+0x4E20,GetActorEffectId17888(owner,resId.v,9),i);}
-M2C_FIELD(slot,void**,0x88)=p;fn_8011A72C(p,desc,2);M2C_FIELD(M2C_FIELD(slot,void**,0x88),s32*,0xF8)=0xC350;
-p=M2C_FIELD(slot,void**,0x88);M2C_FIELD(p,s32*,0x100)=0x13;M2C_FIELD(p,s32*,0x108)=0;fn_8011AFD0(M2C_FIELD(slot,void**,0x88),lbl_80572ABC);
+}}}else{for(i2=0,k2=0,slot2=(u8*)arg0;i2<4;i2++,k2+=2,slot2+=4){next2=k2+1;
+desc[0].animation=GetActorAnimationA9B8(OWN,animId.v,k2);desc[0].effect=GetActorEffectId17888(OWN,resId.v,6);desc[0].time=lbl_80572A90;desc[0].rate=lbl_80572A90;desc[0].mode=0;desc[0].scale=lbl_80572AC0;desc[0].flags=-1;
+desc[1].animation=GetActorAnimationA9B8(OWN,animId.v,next2);desc[1].effect=GetActorEffectId17888(OWN,resId.v,7);desc[1].time=i2==pick?lbl_80572A90:fn_8039E128(lbl_80572AA4);desc[1].rate=lbl_80572A90;desc[1].mode=1;desc[1].scale=lbl_80572AC4;desc[1].flags=0;
+p=fn_8001787C(0x124);if(p){owner=OWN;p=fn_8011A4D4(p,(s32)owner,list.v[i2%count.v],i2+0x4E20,GetActorEffectId17888(owner,resId.v,9),i2);}
+M2C_FIELD(slot2,void**,0x88)=p;fn_8011A72C(p,desc,2);M2C_FIELD(M2C_FIELD(slot2,void**,0x88),s32*,0xF8)=0xC350;
+p=M2C_FIELD(slot2,void**,0x88);M2C_FIELD(p,s32*,0x100)=0x13;M2C_FIELD(p,s32*,0x108)=0;fn_8011AFD0(M2C_FIELD(slot2,void**,0x88),lbl_80572ABC);
 }}
 desc[0].animation=GetActorAnimationA9B8(OWN,animId.v,9);desc[0].effect=GetActorEffectId17888(OWN,resId.v,7);desc[0].time=alt?lbl_80572AB4:lbl_80572AC8;desc[0].rate=lbl_80572A90;desc[0].mode=1;desc[0].scale=alt?lbl_80572ACC:lbl_80572AC4;desc[0].flags=0;
 
-        p=fn_8001787C(0x124);if(p){owner=OWN;p=fn_8011A4D4(p,(s32)owner,list.v[4%count.v],0x4E24,GetActorEffectId17888(owner,resId.v,9),4);}
+        p=MakeLast6108(arg0,resId.v,list.v,count.v);
         M2C_FIELD(arg0,void**,0x98)=p;fn_8011A72C(p,desc,1);M2C_FIELD(M2C_FIELD(arg0,void**,0x98),s32*,0xF8)=0xC350;
         p=M2C_FIELD(arg0,void**,0x98);M2C_FIELD(p,s32*,0x100)=0x13;M2C_FIELD(p,s32*,0x108)=0;fn_8011AFD0(M2C_FIELD(arg0,void**,0x98),lbl_80572ABC);
         M2C_FIELD(M2C_FIELD(arg0,void**,0x98),s32*,0x104)=14;
@@ -5860,17 +5868,17 @@ desc[0].animation=GetActorAnimationA9B8(OWN,animId.v,9);desc[0].effect=GetActorE
         fn_80127D18((s32)arg0,&dir2);M2C_FIELD(OWN,s32*,0xF0)=fn_8039E0C4(-dir2.x,-dir2.z);
         owner=OWN;M2C_FIELD(owner,u32*,0xA4)|=0x02000000;M2C_FIELD(owner,u32*,0xB0)|=0x40;
         n=M2C_FIELD(arg0,s32*,0x60)+1;pick=fn_8039E1C8(n);
-        count.v=M2C_FIELD(lbl_8056FFBC,u32*,0xBB0);list.v=(void**)(lbl_8056FFBC+0xBB4);
-        for(i=0,k=1,slot=(u8*)arg0;i<n;k+=2,slot+=4,i++){
-            desc2.animation=GetActorAnimationA9B8(OWN,animId.v,k);
+        count3=M2C_FIELD(lbl_8056FFBC,u32*,0xBB0);list3=(void**)(lbl_8056FFBC+0xBB4);
+        for(i=0,k3=1,slot3=(u8*)arg0;i<n;k3+=2,slot3+=4,i++){
+            desc2.animation=GetActorAnimationA9B8(OWN,animId.v,k3);
             if(alt)desc2.effect=GetActorEffectId17888(OWN,resId.v,6);else desc2.effect=GetActorEffectId17888(OWN,resId.v,5);
             desc2.time=i==pick?lbl_80572A90:fn_8039E128(lbl_80572AA4);desc2.rate=lbl_80572A90;desc2.mode=1;desc2.scale=lbl_80572AD0;desc2.flags=0;
-            p=fn_8001787C(0x124);if(p){owner=OWN;p=fn_8011A4D4(p,(s32)owner,list.v[i%count.v],i+0x4E20,GetActorEffectId17888(owner,resId.v,8),M2C_FIELD(arg0,s32*,0x60));}
-            M2C_FIELD(slot,void**,0x88)=p;fn_8011A72C(p,&desc2,1);
-            M2C_FIELD(M2C_FIELD(slot,void**,0x88),s32*,0xF8)=0xC350;
-            p=M2C_FIELD(slot,void**,0x88);M2C_FIELD(p,s32*,0x100)=i+15;M2C_FIELD(p,s32*,0x108)=0;
-            M2C_FIELD(M2C_FIELD(slot,void**,0x88),s32*,0xFC)=GetActorEffectId17888(OWN,0x47,2);
-            fn_8011AFD0(M2C_FIELD(slot,void**,0x88),lbl_80572ABC);
+            p=fn_8001787C(0x124);if(p){owner3=OWN;p=fn_8011A4D4(p,(s32)owner3,list3[i%count3],i+0x4E20,GetActorEffectId17888(owner3,resId.v,8),M2C_FIELD(arg0,s32*,0x60));}
+            M2C_FIELD(slot3,void**,0x88)=p;fn_8011A72C(p,&desc2,1);
+            M2C_FIELD(M2C_FIELD(slot3,void**,0x88),s32*,0xF8)=0xC350;
+            p=M2C_FIELD(slot3,void**,0x88);M2C_FIELD(p,s32*,0x100)=i+15;M2C_FIELD(p,s32*,0x108)=0;
+            M2C_FIELD(M2C_FIELD(slot3,void**,0x88),s32*,0xFC)=GetActorEffectId17888(OWN,0x47,2);
+            fn_8011AFD0(M2C_FIELD(slot3,void**,0x88),lbl_80572ABC);
         }
         M2C_FIELD(M2C_FIELD(arg0,void**,0x88),s32*,0x104)=n+9;
         fn_801B4100(OWNI,eff,0x190);fn_801B4100(OWNI,eff,0x1A4);fn_801B4074(OWNI,eff,0x1C2,1);

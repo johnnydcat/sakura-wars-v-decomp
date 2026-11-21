@@ -1928,20 +1928,7 @@ s32 fn_8036DAF8(const s32 *arg0, s32 arg1) {
     return ret;
 }
 
-#pragma cplusplus on
-#pragma cplusplus on
-#pragma cplusplus on
-#pragma cplusplus on
-#pragma cplusplus on
-#pragma cplusplus on
-#pragma cplusplus on
-#pragma cplusplus on
-#pragma cplusplus on
-#pragma cplusplus on
-#pragma cplusplus on
-#pragma cplusplus on
-extern "C" s32 fn_8036DB68(const s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0) {
-#pragma cplusplus off
+s32 fn_8036DB68(const s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0) {
 s32 fn_80372F34(s32);
 s32 fn_80362438(void*,s32,s32,s32);
 s32 fn_80362468(void*,s32,s32,s32);
@@ -1953,12 +1940,12 @@ extern const f32 lbl_80575718,lbl_8057571C;
 s32 nv;
 V4_8036DB68 *base,*buf,*tmprow,*src;
 s32 n1,n2,rows,pstep,pos,inner,i,idx,angle,j,r14,r3,tmp,astep;
-f32 one,x,y,sinv,cosv,zc,fy,fx;
-struct { f32 value; } sz,sy,sx;
-f32 zero;
+struct { f32 v; } x; struct { f32 v; } zc;
+f32 sinv,cosv,fx,y,fy,zc2;
 void *ctx=(void*)lbl_805709A0;
 V4_8036DB68 *dstrow,*dst;
 s32 sp8=arg4;
+f32 sx,sy,sz;
 
 if(M2C_FIELD(arg0,s32*,0x14)<1)return 0;
 if(M2C_FIELD(arg0,s32*,0x18)<1)return 0;
@@ -1973,9 +1960,9 @@ n2=M2C_FIELD(arg0,s32*,0x18)+1;
 astep=0x10000/n2;
 pstep=0x8000/(n1-1);
 rows=arg3-arg2;
-sx.value=M2C_FIELD(arg0,f32*,0);
-sy.value=M2C_FIELD(arg0,f32*,4);
-sz.value=M2C_FIELD(arg0,f32*,8);
+sx=M2C_FIELD(arg0,f32*,0);
+sy=M2C_FIELD(arg0,f32*,4);
+sz=M2C_FIELD(arg0,f32*,8);
 nv=rows*n2;
 base=(V4_8036DB68*)(s32)fn_80372F34(nv*16);
 if(base==NULL)return 0;
@@ -1998,37 +1985,35 @@ dst++;
 }
 }
 pos=pstep*arg2;
-one=lbl_8057571C;
-zero=lbl_80575718;
 tmprow=buf;
 for(i=arg2;i<arg3;i++){
 idx=i-arg2;
 if(i==0||i==n1-1){
 tmp=(i==0)?1:-1;
-zc=sz.value*(f32)tmp+farg0;
+zc.v=sz*(f32)tmp+farg0;
 for(j=0;j<n2;j++){
 dst=(V4_8036DB68*)((u8*)base+idx*16);
-dst->x=zero;
-dst->y=zero;
-dst->z=zc;
-dst->w=one;
+dst->x=lbl_80575718;
+dst->y=lbl_80575718;
+dst->z=zc.v;
+dst->w=lbl_8057571C;
 idx+=rows;
 }
 }else{
 sinv=fn_8039DFA8(pos);
 cosv=fn_8039DFF4(pos);
-zc=sz.value*cosv+farg0;
-fy=sy.value*sinv;
-fx=sx.value*sinv;
+zc2=sz*cosv+farg0;
+fy=sy*sinv;
+fx=sx*sinv;
 dstrow=tmprow;
 dst=src;
 for(j=0;j<n2;j++){
-x=dst->x; y=dst->y;
-x*=fx; y*=fy;
-tmprow->x=x;
+x.v=dst->x; y=dst->y;
+x.v*=sx*sinv; y*=fy;
+tmprow->x=x.v;
 tmprow->y=y;
-tmprow->z=zc;
-tmprow->w=one;
+tmprow->z=zc2;
+tmprow->w=lbl_8057571C;
 base[idx].x=tmprow->x;
 base[idx].y=tmprow->y;
 base[idx].z=tmprow->z;

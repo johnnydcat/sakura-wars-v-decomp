@@ -23,13 +23,13 @@ typedef struct CriSub80272890 { u8 pad0[0x14]; s32 check; s32 value; } CriSub802
 #pragma push
 #pragma sdata_threshold 0
 #pragma sbss_threshold 0
-static u32 s_savedInfo[9];
-static u8 s_saved28[8];
-static u8 s_saved30[0x40];
-static s32 s_saved70[1];
-static s32 s_saved74;
-static s32 s_saved78;
-static s32 s_saved7C;
+extern u32 s_savedInfo[9];
+extern u8 s_saved28[8];
+extern u8 s_saved30[0x40];
+extern s32 s_saved70[1];
+extern s32 s_saved74;
+extern s32 s_saved78;
+extern s32 s_saved7C;
 #pragma pop
 typedef struct Cb80249188 { void (*fn)(s32); s32 arg; } Cb80249188;
 
@@ -156,11 +156,11 @@ typedef union CriDoubleWords { f64 value; u32 words[2]; } CriDoubleWords;
 #pragma push
 #pragma pool_data on
 #pragma force_active on
-u8 lbl_80471E28[0x28];
-static u8 table802580C8B[0x50];
-static u8 table802580C8C[0x28];
-static u8 table802580C8D[0x28];
-static u8 table802580C8E[0x28];
+extern u8 lbl_80471E28[0x28];
+extern u8 table802580C8B[0x50];
+extern u8 table802580C8C[0x28];
+extern u8 table802580C8D[0x28];
+extern u8 table802580C8E[0x28];
 #pragma pop
 
 
@@ -1029,7 +1029,7 @@ typedef struct { u8 padC[0xC]; void *unkC; u8 pad10[0x18]; } Unk802580C8E;
 typedef struct { Unk802580C8A a; Unk802580C8B b; Unk802580C8C c; Unk802580C8D d; Unk802580C8E e; } Unk802580C8;
 typedef struct { u8 pad4[4]; void *unk4, *unk8, *unkC, *unk10; u8 pad14[0x14]; } Unk802580C8Entry;
 typedef struct { u32 a[2][5]; u32 b[2][2][5]; u32 c[2][5]; u32 d[2][5]; u32 e[2][5]; } Unk80471E28;
-static void ReleaseSlot_8026FE60(s32 type, void **slot) {
+static inline void ReleaseSlot_8026FE60(s32 type, void **slot) {
 void *obj;
 if(type==5) {
 obj=*slot;
@@ -1189,7 +1189,7 @@ typedef struct HookCallback {
 static inline void HookCallback_Invoke(HookCallback *cb) {
     cb->fn(cb->arg);
 }
-static s32 HookCallback_GetArg(HookCallback *cb) {
+static inline s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
 #pragma cplusplus on
@@ -1220,11 +1220,11 @@ typedef struct HookState {
     /* 0x3F8 */ s32 unk3F8;
 } HookState;
 extern HookState lbl_80460E38;
-static s32 lbl_80460E48[0x46];
-static struct HookSlot s_slots[8][6];
-static HookCallback lbl_804611A0[8];
-static s32 s_running[8];
-static s32 s_counts[8];
+extern s32 lbl_80460E48[0x46];
+extern struct HookSlot s_slots[8][6];
+extern HookCallback lbl_804611A0[8];
+extern s32 s_running[8];
+extern s32 s_counts[8];
 static inline void HookReportInvoke(void *report, void *message) {
     ((void (*)(s32, void *))M2C_FIELD(report, s32 *, 0))(M2C_FIELD(report, s32 *, 4), message);
 }
@@ -1315,7 +1315,7 @@ typedef struct SavedState {
     /* 0x78 */ s32 unk78;
     /* 0x7C */ u32 pad7C;
   } SavedState;
-  SavedState lbl_80489F58;
+  extern SavedState lbl_80489F58;
 
 typedef struct IsoDirEntry {
     /* 0x00 */ s32 unk0;
@@ -3144,7 +3144,7 @@ typedef struct UnkCallback {
     /* 0xC */ s32 unkC;
 } UnkCallback;
 
-UnkCallback lbl_8045AB88;
+extern UnkCallback lbl_8045AB88;
 
 #pragma push
 #pragma peephole off
@@ -4998,17 +4998,9 @@ void fn_8025D9C8(void);
 extern const u32 lbl_803D1550[8];
 extern const u32 lbl_803D1570[8];
 extern const u32 lbl_803D1590[8];
-static const u32 lbl_803D15B0[8] = {
-    0x020A0209, 0x03050403, 0x05020701, 0x06010F00,
-    0x0E000D00, 0x0C00011A, 0x01190118, 0x01170116,
-};
-static const u32 lbl_803D15D0[8] = {
-    0x0B000208, 0x03040A00, 0x04020207, 0x01150114,
-    0x09000113, 0x01120501, 0x03030800, 0x02060111,
-};
-static const u32 lbl_803D15F0[4] = {
-    0x01100205, 0x07000302, 0x0401010F, 0x010E0204,
-};
+extern const u32 lbl_803D15B0[8];
+extern const u32 lbl_803D15D0[8];
+extern const u32 lbl_803D15F0[4];
 #pragma pop
 
 #pragma use_lmw_stmw on
@@ -7630,9 +7622,9 @@ typedef struct CriTimer64 {
     volatile u32 lo;
 } CriTimer64;
 
-volatile s32 lbl_8048A028[1];
-s32 lbl_8048A02C;
-u64 lbl_8048A030[1];
+extern volatile s32 lbl_8048A028[1];
+extern s32 lbl_8048A02C;
+extern u64 lbl_8048A030[1];
 
 #pragma opt_strength_reduction reset
 #pragma push
@@ -7807,44 +7799,83 @@ static inline s32 CriRoundEven937F8(s32 v) {
 #pragma pop
 
 #pragma opt_propagation off
-#pragma cplusplus off
-void fn_802869F8(void *arg0, s32 arg1, s32 arg2);
-#pragma cplusplus reset
-#pragma opt_propagation off
-#pragma cplusplus off
-#pragma cplusplus reset
-#pragma opt_lifetimes on
-#pragma opt_lifetimes on
-#pragma opt_lifetimes on
-#pragma cplusplus off
-void fn_802869F8(void *arg0, s32 arg1, s32 arg2);
-#pragma cplusplus reset
 void fn_802869F8(void *arg0, s32 arg1, s32 arg2) {
-    s32 vh, v, uh, u, yh, y;
+    s32 *p = (s32 *)arg0;
+    u32 sa;
+    u32 sb;
+    s32 tb;
+    s32 f8;
+    u32 sb2;
+    s32 f18;
+    s32 hb;
+    s32 f28;
+    u32 sa2;
+    s32 f4;
+    s32 m1;
+    s32 ta;
+    s32 fC;
     s32 b;
     s32 a;
+    s32 f1C;
+    s32 s1;
+    s32 ha;
+    s32 yh;
+    s32 f2C;
     s32 b2;
+    s32 uh;
+    s32 vh;
+    s32 f24;
+    s32 f14;
+    s32 m2;
+    s32 y;
     s32 a2;
-
-    b = CriRoundEven937F8(arg2);
-    a = CriRoundEven937F8(arg1);
-    b2 = b / 2;
-    a2 = a / 2;
-    y = (s32) ((b * M2C_FIELD(arg0, s32 *, 8)) + (a + M2C_FIELD(arg0, s32 *, 4)));
-    yh = (s32) (M2C_FIELD(arg0, s32 *, 0xC) - b);
-    u = (s32) ((b2 * M2C_FIELD(arg0, s32 *, 0x18)) + (a2 + M2C_FIELD(arg0, s32 *, 0x14)));
-    uh = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) - b2);
-    v = (s32) ((b2 * M2C_FIELD(arg0, s32 *, 0x28)) + (a2 + M2C_FIELD(arg0, s32 *, 0x24)));
-    vh = (s32) (M2C_FIELD(arg0, s32 *, 0x2C) - b2);
-    M2C_FIELD(arg0, s32 *, 4) = y;
-    M2C_FIELD(arg0, s32 *, 0xC) = yh;
-    M2C_FIELD(arg0, s32 *, 0x14) = u;
-    M2C_FIELD(arg0, s32 *, 0x1C) = uh;
-    M2C_FIELD(arg0, s32 *, 0x24) = v;
-    M2C_FIELD(arg0, s32 *, 0x2C) = vh;
+    s32 s2;
+    s32 u;
+    s32 s3;
+    s32 m3;
+    s32 v;
+    sb = (u32)arg2 >> 31;
+    sa = (u32)arg1 >> 31;
+    tb = sb + arg2;
+    ta = sa + arg1;
+    f8 = p[2];
+    b = tb & ~1;
+    sb2 = (u32)tb >> 31;
+    f18 = p[6];
+    hb = sb2 + b;
+    f28 = p[10];
+    b2 = hb >> 1;
+    fC = p[3];
+    m1 = b * f8;
+    a = ta & ~1;
+    sa2 = (u32)ta >> 31;
+    f4 = p[1];
+    yh = fC - b;
+    f1C = p[7];
+    ha = sa2 + a;
+    s1 = a + f4;
+    uh = f1C - b2;
+    f2C = p[11];
+    y = m1 + s1;
+    f14 = p[5];
+    m2 = b2 * f18;
+    a2 = ha >> 1;
+    f24 = p[9];
+    vh = f2C - b2;
+    s2 = a2 + f14;
+    p[1] = y;
+    u = m2 + s2;
+    s3 = a2 + f24;
+    m3 = b2 * f28;
+    p[3] = yh;
+    p[5] = u;
+    p[7] = uh;
+    v = m3 + s3;
+    p[9] = v;
+    p[11] = vh;
 }
 #pragma opt_propagation reset
-#pragma opt_propagation reset
+
 
 #pragma push
 #pragma dont_inline on

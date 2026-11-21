@@ -5304,7 +5304,9 @@ M2C_UNK fn_8035D820(s32, s32);
 M2C_UNK fn_8035D890(s32, u16 *);
 extern const u8 lbl_803CE2E0[];
 u16 cmd[8];
-u32 current, end, addr;
+u32 current;
+s32 size;
+u32 raw, end, addr;
 s32 h;
 u16 ten, one;
 u8 *p;
@@ -5322,9 +5324,11 @@ p = (u8 *)arg0;
 for (i = 0, one = 1, ten = 10; i < (s8)((u8 *)arg0)[3]; i++) {
 h = M2C_FIELD(p, s32 *, 8);
 if (h != 0) {
-end = M2C_FIELD(arg0, s32 *, 0x18) * 2;
-addr = M2C_FIELD(p, u32 *, 0x10) + 0x80000000;
-end = end + addr - 2;
+size = M2C_FIELD(arg0, s32 *, 0x18) * 2;
+raw = M2C_FIELD(p, u32 *, 0x10);
+addr = raw + 0x80000000;
+size = addr + size;
+end = size - 2;
 current = addr + arg1;
 cmd[0] = one;
 cmd[1] = ten;
