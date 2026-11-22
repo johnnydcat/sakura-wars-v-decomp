@@ -191,6 +191,7 @@ struct TileSphere {
     TileVec c;
     f32 r;
 };
+/* the object at actor+0x468 (class not identified): only slot 20 is called */
 struct TileActor {
     u8 pad[0x10];
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -198,13 +199,7 @@ struct TileActor {
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
     virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual s32 v20(void *obj, s32 kind); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29(); virtual s32 v30(s32 a, s32 b); virtual void v31();
-    virtual s32 v32(s32 a, s32 b); virtual s32 v33(s32 a, s32 b, s32 c); virtual void v34(); virtual void v35();
-    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
-    virtual void v40(); virtual void v41(); virtual void v42(); virtual s32 v43(void *obj);
-    virtual void v44(); virtual void v45(); virtual void v46(); virtual s32 v47(s32 a, s32 b);
+    virtual s32 v20(void *obj, s32 kind);
 };
 extern "C" {
 M2C_UNK fn_803A11D0(f32 *, f32 *, s32);
@@ -300,7 +295,7 @@ u8 dir;
 void *link;
 TileSphere v;
 TileVec o;
-TileActor *p;
+Obj80406E20V *p;
 TileCapsule box;
 TileCapsule seg;
 s32 nx;
@@ -378,9 +373,9 @@ if(fn_8039DF18(M2C_FIELD(cell.ptr,f32*,8)-arg0->f38->fD0)>0.001f)
 M2C_FIELD(cell.ptr,u32*,4)|=0x0C000000;
 }
 }
-p=((TileActor*)arg0->f38);
+p=((Obj80406E20V*)arg0->f38);
 ctl.v=((TileActor*)((Obj80406E20 *)p)->f468);
-if(((Obj80406E20 *)p)->f94==0x74&&(tflags&0x10)&&!p->v47(0,0)){
+if(((Obj80406E20 *)p)->f94==0x74&&(tflags&0x10)&&!p->m800F02EC(0,0)){
 for(n1=*(void***)cell.ptr;n1;n1=(void**)n1[1]){
 ob1=(u8*)n1[0];
 if(!M2C_FIELD(ob1,s8*,0x84)&&M2C_FIELD(ob1,s16*,0x82)>=0){
@@ -389,7 +384,7 @@ if(r&&M2C_FIELD(r,s32*,0x94)==0x4E23){fn_801C7A68(ctl.v,r,1,5000-depth);break;}
 }
 }
 }
-if((M2C_FIELD(arg0->f50,s32*,0)>0||(M2C_FIELD(((TileActor*)arg0->f38),s32*,0x94)==0x74&&((TileActor*)arg0->f38)->v47(0,0)==1))&&(tflags&0x80)&&M2C_FIELD(arg0->f50,s32*,4)>0){
+if((M2C_FIELD(arg0->f50,s32*,0)>0||(M2C_FIELD(((Obj80406E20V*)arg0->f38),s32*,0x94)==0x74&&((Obj80406E20V*)arg0->f38)->m800F02EC(0,0)==1))&&(tflags&0x80)&&M2C_FIELD(arg0->f50,s32*,4)>0){
 mask=1<<(M2C_FIELD(arg0->f50,s32*,4)-1);
 for(n2=*(void***)cell.ptr;n2;n2=(void**)n2[1]){
 ob2=(u8*)n2[0];
@@ -405,11 +400,11 @@ if(fn_803767F0(&box,(s32)&seg)){fn_801C7B98(ctl.v,x,y,10000);break;}
 }
 }
 if(tflags&0x10){
-p=((TileActor*)arg0->f38);
+p=((Obj80406E20V*)arg0->f38);
 saved.v=((Obj80406E20 *)p)->f3B4;
-linkedFlags.value=p->v30(0,0);
-vc=((TileActor*)arg0->f38)->v32(0,0);
-vb=0;if(One80144624().v)vb=((TileActor*)arg0->f38)->v33(0,0,1); /* hack: opaque constant keeps the frontend from folding this; no natural form found */
+linkedFlags.value=p->m801A7B10(0,0);
+vc=((Obj80406E20V*)arg0->f38)->m801A8000(0,0);
+vb=0;if(One80144624().v)vb=((Obj80406E20V*)arg0->f38)->m801A80F4(0,0,1); /* hack: opaque constant keeps the frontend from folding this; no natural form found */
 for(n3=*(void***)cell.ptr;n3;n3=(void**)n3[1]){
 ob3=(u8*)n3[0];
 if(M2C_FIELD(ob3,s8*,0x84))continue;
@@ -418,19 +413,19 @@ r3.v=(void*)fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(ob3,s16*,0x82));
 if(!r3.v)continue;
 if(linkedFlags.value){
 if(arg0->f38->f3B4!=2)fn_801C06D0(arg0->f38,2);
-if(((TileActor*)arg0->f38)->v43(r3.v)&&(k=ctl.v->v20(r3.v,0))>0){
+if(((Obj80406E20V*)arg0->f38)->m801A7E28(r3.v)&&(k=ctl.v->v20(r3.v,0))>0){
 fn_801C7A68(ctl.v,r3.v,0,k);continue;
 }
 }
 if(vb){
 if(arg0->f38->f3B4!=3)fn_801C06D0(arg0->f38,3);
-if(((TileActor*)arg0->f38)->v43(r3.v)&&(k=ctl.v->v20(r3.v,2))>0){
+if(((Obj80406E20V*)arg0->f38)->m801A7E28(r3.v)&&(k=ctl.v->v20(r3.v,2))>0){
 fn_801C7A68(ctl.v,r3.v,2,k);continue;
 }
 }
 if(vc){
 if(arg0->f38->f3B4!=0)fn_801C06D0(arg0->f38,0);
-if(((TileActor*)arg0->f38)->v43(r3.v)&&(k=ctl.v->v20(r3.v,1))>0){
+if(((Obj80406E20V*)arg0->f38)->m801A7E28(r3.v)&&(k=ctl.v->v20(r3.v,1))>0){
 fn_801C7A68(ctl.v,r3.v,1,k);
 }
 }

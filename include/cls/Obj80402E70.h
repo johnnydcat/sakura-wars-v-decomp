@@ -34,7 +34,7 @@
     f32 f1CC; \
     void *f1D0;
 typedef struct Obj80402E70 { Obj80402E70_MEMBERS } Obj80402E70;
-/* Obj80401D18: vtable lbl_80401D18 (auto/text_8014EA08.c); ctor/dtor fn_8014EA08; alloc size 0x1D4; base Obj80402E70 */
+/* Obj80401D18: vtable lbl_80401D18 (auto/text_8014EA08.cpp); ctor/dtor fn_8014EA08; alloc size 0x1D4; base Obj80402E70 */
 #define Obj80401D18_MEMBERS \
     Obj80402E70_MEMBERS
 typedef struct Obj80401D18 { Obj80401D18_MEMBERS } Obj80401D18;

@@ -1,5 +1,6 @@
 /* Functions from 0x801A789C to 0x801A9248, a part of text_801A789C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cpp/Obj80406E20.hpp"
 
 extern "C" {
 s32 fn_801C113C(void *);
@@ -84,30 +85,6 @@ Ret801C8D28 fn_801C8D28(void *);
 
 s32 fn_801C0B18(const void *);
 
-struct ActorVt;
-
-struct ActorVt {
-    u8 pad[0x10];
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(s32 arg); virtual s32 v17();
-    virtual void v18(s32 arg);
-    virtual void v19(); virtual s32 v20(); virtual s32 v21();
-    virtual void v22();
-    virtual void v23(); virtual s32 v24(); virtual s32 v25(); virtual void v26();
-    virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30();
-    virtual s32 v31(); virtual void v32(); virtual s32 v33(); virtual s32 v34(s32, s32, s32);
-    virtual s32 v35(s32, s32); virtual s32 v36(); virtual s32 v37(s32, s32, s32); virtual s32 v38(s32, s32, s32);
-    virtual s32 v39(); virtual void v40(); virtual void *v41();
-    virtual void v42();
-    virtual s32 v43(void *arg); virtual void v44(s32, s32, s32);
-    virtual void v45(s32 arg);
-    virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49();
-    virtual void v50(); virtual s32 v51(void *arg);
-    virtual s32 v52(void *arg); virtual s32 v53(void *arg); virtual s32 v54(void *arg);
-};
 
 static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,offset):0; } 
 
@@ -394,7 +371,7 @@ s32 fn_801A80F4(void *arg0,s32 arg1,s32 arg2,s32 arg3) {
  extern s32 lbl_8056FF68;
  s32 adjust;
  s16 rem,count,step;
- if(M2C_FIELD(arg0,s32*,0x94)==1 && M2C_FIELD(lbl_8056FF68,s32*,0x30)==7 && fn_8019F8C0((u8*)arg0+0x34)>20 && !fn_801C128C(arg0)) return ((ActorVt*)arg0)->v38(arg1,arg2,arg3);
+ if(M2C_FIELD(arg0,s32*,0x94)==1 && M2C_FIELD(lbl_8056FF68,s32*,0x30)==7 && fn_8019F8C0((u8*)arg0+0x34)>20 && !fn_801C128C(arg0)) return ((Obj80406E20V*)arg0)->m801A8AB8(arg1,arg2,arg3);
  if(arg2) {
  if(!(M2C_FIELD(arg0,u32*,0xA8)&1)) return 0;
  if(M2C_FIELD(lbl_8056FFBC,s32*,0x10)) return 0;
@@ -416,13 +393,13 @@ s32 fn_801A80F4(void *arg0,s32 arg1,s32 arg2,s32 arg3) {
 }
 
 s32 fn_801699B4(s32);
-s32 fn_801A82DC(void *arg0) {
+s32 fn_801A82DC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern void *lbl_8056FFBC;
 
     if (M2C_FIELD(arg0, s32 *, 0x94) != 1) {
         return 0;
     }
-    if (((ActorVt *) arg0)->v33() == 0) {
+    if (((Obj80406E20V *) arg0)->m801A80F4(arg1, arg2, arg3) == 0) {
         return 0;
     }
     if (fn_801C128C(arg0) != 0) {
@@ -545,7 +522,7 @@ if(fn_801C0B18(actor)==2) return 0;
 id=M2C_FIELD(lbl_8056FF68,s32*,0x30);
 if(id==7) {
 if(fn_8019F8C0((u8*)actor+0x34)==20) {
-return ((ActorVt*)actor)->v38(paired,arg2,checkPartner);
+return ((Obj80406E20V*)actor)->m801A8AB8(paired,arg2,checkPartner);
 }
 return 0;
 }

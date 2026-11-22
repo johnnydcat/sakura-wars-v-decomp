@@ -1,7 +1,7 @@
 #ifndef CLS_OBJ803EC888_H
 #define CLS_OBJ803EC888_H
 #include "cls/Obj803DFE00.h"
-/* Obj803EC888: vtable lbl_803EC888 (auto/text_800BF080.c); ctor/dtor fn_800BF080, fn_800BF1D8; alloc size 0x74; base Obj803DFE00 */
+/* Obj803EC888: vtable lbl_803EC888 (auto/text_800BF080.cpp); ctor/dtor fn_800BF080, fn_800BF1D8; alloc size 0x74; base Obj803DFE00 */
 #define Obj803EC888_MEMBERS \
     Obj803DFE00_MEMBERS \
     s32 f34; \
@@ -21,7 +21,7 @@
     s32 f6C; \
     s32 f70;
 typedef struct Obj803EC888 { Obj803EC888_MEMBERS } Obj803EC888;
-/* Obj803EC840: vtable lbl_803EC840 (auto/text_800BE6E0.c); ctor/dtor fn_800BE6E0, fn_800BE734; alloc size 0x694; base Obj803EC888 */
+/* Obj803EC840: vtable lbl_803EC840 (auto/text_800BE6E0.cpp); ctor/dtor fn_800BE6E0, fn_800BE734; alloc size 0x694; base Obj803EC888 */
 #define Obj803EC840_MEMBERS \
     Obj803EC888_MEMBERS \
     u8 p74[0x600]; \

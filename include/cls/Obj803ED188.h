@@ -1,6 +1,6 @@
 #ifndef CLS_OBJ803ED188_H
 #define CLS_OBJ803ED188_H
-/* Obj803ED188: vtable lbl_803ED188 (auto/text_800D4234.c); ctor/dtor fn_800D4234; alloc size 0x7C */
+/* Obj803ED188: vtable lbl_803ED188 (auto/text_800D4234.cpp); ctor/dtor fn_800D4234; alloc size 0x7C */
 #define Obj803ED188_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \

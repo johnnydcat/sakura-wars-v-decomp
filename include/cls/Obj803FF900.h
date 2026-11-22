@@ -1,6 +1,6 @@
 #ifndef CLS_OBJ803FF900_H
 #define CLS_OBJ803FF900_H
-/* Obj803FF900: vtable lbl_803FF900 (auto/text_801341DC.c); ctor/dtor fn_801345D8; alloc size 0x84 */
+/* Obj803FF900: vtable lbl_803FF900 (auto/text_801341DC.cpp); ctor/dtor fn_801345D8; alloc size 0x84 */
 #define Obj803FF900_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \

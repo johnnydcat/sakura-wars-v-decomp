@@ -1,6 +1,6 @@
 #ifndef CLS_OBJ803FFCDC_H
 #define CLS_OBJ803FFCDC_H
-/* Obj803FFCDC: vtable lbl_803FFCDC (auto/text_8013743C.c) */
+/* Obj803FFCDC: vtable lbl_803FFCDC (auto/text_8013743C.cpp) */
 #define Obj803FFCDC_MEMBERS \
     u8 p0[0x94]; \
     s32 f94; \

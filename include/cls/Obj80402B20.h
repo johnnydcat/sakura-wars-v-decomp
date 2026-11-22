@@ -1,6 +1,6 @@
 #ifndef CLS_OBJ80402B20_H
 #define CLS_OBJ80402B20_H
-/* Obj80402B20: vtable lbl_80402B20 (auto/text_80156ED0.c); ctor/dtor fn_80156ED8; alloc size 0x228 */
+/* Obj80402B20: vtable lbl_80402B20 (auto/text_80156ED0.cpp); ctor/dtor fn_80156ED8; alloc size 0x228 */
 #define Obj80402B20_MEMBERS \
     u32 f0; \
     u32 f4; \

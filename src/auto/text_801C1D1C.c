@@ -1877,7 +1877,7 @@ extern "C" s32 fn_801C42F8(void *arg0, u8 *arg1) {
             *arg1 += 1;
         }
         pos += (obj->m801BD9DC(arg1 + pos) + 0xF) & ~0xF;
-        pos += (obj->m800F02E4((s32)(arg1 + pos)) + 0xF) & ~0xF;
+        pos += (obj->m800F02E4(arg1 + pos) + 0xF) & ~0xF;
         offset += 4;
     }
     return pos;
@@ -1989,7 +1989,7 @@ u8 *arg1=(u8*)data;
                 ((Obj80406E20 *)var_r26)->f4 = (s32) (((s32)((Obj80406E20 *)var_r26)->f4) | 0x08000000);
             }
             var_r29 = var_r29 + ((((Obj80406E20V*)var_r26)->m801BDD0C(temp_r30) + 0xF) & 0xFFFFFFF0);
-            var_r29 = var_r29 + ((((Obj80406E20V*)var_r26)->m800F054C((s32)(arg1 + var_r29)) + 0xF) & 0xFFFFFFF0);
+            var_r29 = var_r29 + ((((Obj80406E20V*)var_r26)->m800F054C(arg1 + var_r29) + 0xF) & 0xFFFFFFF0);
             if (((Obj80406E20 *)var_r26)->fAC & 1) {
                 fn_801B3BDC(var_r26);
                 temp_r4_2 = ((S_Body801C4808_801C1D1C *)arg0)->f48;
@@ -2007,7 +2007,7 @@ u8 *arg1=(u8*)data;
         temp_r3_6 = fn_801C39F0((void*)arg0, ((T_fn_801C43D8_temp_r23_2 *)temp_r23_2)->f104, ((T_fn_801C43D8_temp_r23_2 *)temp_r23_2)->f108, ((T_fn_801C43D8_temp_r23_2 *)temp_r23_2)->fF8, (Vec4Copy*)temp_r23_2, (Vec4Copy*)((u8*)temp_r23_2 + 0x40), ((T_fn_801C43D8_temp_r23_2 *)temp_r23_2)->fC4);
         if (temp_r3_6 != 0) {
             var_r29 = var_r29 + ((((Obj80406E20V*)temp_r3_6)->m801BDD0C(temp_r23_2) + 0xF) & 0xFFFFFFF0);
-            var_r29 = var_r29 + ((((Obj80406E20V*)temp_r3_6)->m800F054C((s32)(arg1 + var_r29)) + 0xF) & 0xFFFFFFF0);
+            var_r29 = var_r29 + ((((Obj80406E20V*)temp_r3_6)->m800F054C(arg1 + var_r29) + 0xF) & 0xFFFFFFF0);
             fn_801CAC58(temp_r3_6);
         }
         var_r22 += 1;

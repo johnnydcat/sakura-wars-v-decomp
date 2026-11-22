@@ -8,6 +8,9 @@
 #include "cls/Obj80407188.h"
 #include "cls/S801B444C.h"
 #include "cls/S800F4BA8.h"
+#include "cpp/Obj80406E20.hpp"
+
+extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* S801BD8C8: first parameter of fn_801BD8C8 */
 #define S801BD8C8_MEMBERS \
@@ -57,14 +60,9 @@ struct V4 {
 
 struct V4 fn_803A11D0(const struct V4 *, s32);
 
-#pragma cplusplus on
-#include "cpp/Obj80406E20.hpp"
+static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,offset):0; } 
 
-extern "C" { static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,offset):0; } }
-
-extern "C" void *fn_8019F2E8(void *, s32, s32);
-
-#pragma cplusplus reset
+void *fn_8019F2E8(void *, s32, s32);
 
 static void fn_80197728(Obj80406E20 *arg0) {
     M2C_UNK fn_801B3A84(s32, M2C_UNK);
@@ -72,17 +70,12 @@ static void fn_80197728(Obj80406E20 *arg0) {
     fn_801B3A84(arg0->f4C, 0x2A94);
 }
 
-#pragma cplusplus on
-
-#pragma cplusplus off
 s32 fn_8019F648(void *arg0, u32 arg1);
-#pragma cplusplus reset
 
-extern "C" const char lbl_803C2BB0[];
+extern const char lbl_803C2BB0[];
 
 #pragma push
 
-#pragma cplusplus off
 void fn_801A0F9C(s32 arg0, s32 arg1, f32 farg0);
 
 void fn_801A1038(s32 arg0, s32 arg1, f32 farg0, f32 farg1);
@@ -91,121 +84,84 @@ void fn_801A1038(s32 arg0, s32 arg1, f32 farg0, f32 farg1);
 
 #pragma push
 
-#pragma cplusplus off
 void fn_801A21C8(void);
-#pragma cplusplus reset
 
-extern "C" void fn_801A47CC(void *);
+void fn_801A47CC(void *);
 
-extern "C" void fn_801B2E58(void*);
-extern "C" void fn_801B2D40(void*);
+void fn_801B2E58(void*);
+void fn_801B2D40(void*);
 
-#pragma cplusplus off
 void fn_801A54E8(void);
-#pragma cplusplus reset
 
-extern "C" void fn_801A54EC(void *arg0);
+void fn_801A54EC(void *arg0);
 
 #pragma push
-#pragma cplusplus off
 void fn_801A5624(void *arg0);
 
 #pragma pop
 
-#pragma cplusplus off
 void fn_801A5778(void *arg0);
-#pragma cplusplus reset
 
-#pragma cplusplus off
 void fn_801A57C0(void);
-#pragma cplusplus reset
 
 #pragma push
-#pragma cplusplus off
 void fn_801A57C4(void *arg0);
 
 #pragma pop
 
-#pragma cplusplus off
 s32 fn_801A789C(void *arg0);
-#pragma cplusplus reset
 
-#pragma cplusplus off
 s32 fn_801A78F0(void *arg0);
-#pragma cplusplus reset
 
 #pragma push
-#pragma cplusplus off
 s32 fn_801A7A0C(void *arg0);
 
 s32 fn_801A7B10(void *arg0, s32 arg1, s32 arg2);
 
 #pragma pop
 
-extern "C" s32 fn_801A7C78(void *arg0);
+s32 fn_801A7C78(void *arg0);
 
-#pragma cplusplus off
 s32 fn_801A7E28(void *arg0, void *arg1);
-#pragma cplusplus reset
 
-#pragma cplusplus off
 s32 fn_801A8000(void *arg0, s32 arg1, s32 arg2);
-#pragma cplusplus reset
 
-extern "C" s32 fn_801A80F4(void *arg0,s32 arg1,s32 arg2,s32 arg3);
+s32 fn_801A80F4(void *arg0,s32 arg1,s32 arg2,s32 arg3);
 
-extern "C" s32 fn_801A82DC(void *arg0);
+s32 fn_801A82DC(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-extern "C" s32 fn_801A8368(void *arg0,s32 arg1,s32 arg2);
+s32 fn_801A8368(void *arg0,s32 arg1,s32 arg2);
 
-extern "C" s32 fn_801A8578(void *arg0);
+s32 fn_801A8578(void *arg0);
 
-#pragma cplusplus off
 s32 fn_801A86D4(void *arg0,s32 arg1,s32 arg2,s32 arg3);
 
 s32 fn_801A8AB8(void *arg0,s32 arg1,s32 arg2,s32 arg3);
 
 #pragma pop
 
-#pragma cplusplus off
 s32 fn_801A8D50(void *arg0);
-#pragma cplusplus reset
 
-#pragma cplusplus off
 s32 fn_801A8DE0(void *arg0, s32 arg1);
-#pragma cplusplus reset
 
-#pragma cplusplus off
 void * fn_801A8EBC(s32 selfArg);
-#pragma cplusplus reset
 
-#pragma cplusplus off
 f32 fn_801AFD10(s32 arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5);
-#pragma cplusplus reset
 
-#pragma cplusplus off
 void fn_801B2B30(void *arg0);
-#pragma cplusplus reset
 
-#pragma cplusplus off
 s32 fn_801B2C3C(void *arg0, s32 arg1, s32 arg2);
-#pragma cplusplus reset
 
-#pragma cplusplus off
 s32 fn_801B2D98(void *arg0, u32 arg1, s32 arg2);
-#pragma cplusplus reset
 
-extern "C" void fn_801B3A84(void *arg0, s32 arg1);
+void fn_801B3A84(void *arg0, s32 arg1);
 
-extern "C" void fn_801B3B30(void *arg0, void *arg1);
+void fn_801B3B30(void *arg0, void *arg1);
 
-#pragma cplusplus off
 void fn_801B7410(void *arg0);
-#pragma cplusplus reset
 
-extern "C" s32 fn_801B9138(void *arg0, void *arg1, struct V4 *arg2, f32 *arg3);
+s32 fn_801B9138(void *arg0, void *arg1, struct V4 *arg2, f32 *arg3);
 
-#pragma cplusplus off
 Ret801BC2B8 fn_801BC2B8(void *arg0, s32 arg1);
 
 void fn_801BC388(void *arg0, s32 arg1);
@@ -239,9 +195,7 @@ s32 fn_801BD224(Obj80406E20 *arg0) {
     return 1;
 }
 
-#pragma cplusplus on
-
-extern "C" void fn_801BD2D4(Obj80406E20 *arg0) {
+void fn_801BD2D4(Obj80406E20 *arg0) {
     void *info;
     void *owner;
     void *mode;
@@ -266,7 +220,6 @@ extern "C" void fn_801BD2D4(Obj80406E20 *arg0) {
         arg0->fB4 &= 0xFFFFFFEF;
     }
 }
-#pragma cplusplus reset
 
 s32 fn_801BD37C(Obj80406E20 *arg0) {
     Obj80407188 *temp_r3;
@@ -274,7 +227,7 @@ s32 fn_801BD37C(Obj80406E20 *arg0) {
     if (!(arg0->fB4 & 0x10)) {
         return 0;
     }
-    temp_r3 = arg0->f4BC;
+    temp_r3 = (Obj80407188 *)arg0->f4BC;
     if (temp_r3 != NULL) {
         return ((u32) temp_r3->f4 >> 0x1FU) ^ 1;
     }
@@ -298,9 +251,9 @@ void fn_801BD3B4(Obj80406E20 *arg0, s32 arg1) {
  if(!lbl_8056FF6C) M2C_FIELD(lbl_8056FF68,s32*,0x288)=0;
  if(!(arg0->fA4&0x08000000)) return;
  if(!fn_801C128C(arg0)) return;
- first=fn_8019F2E8((u8*)lbl_8056FFBC+0x64,1,0);
+ first=(S801B444C *)fn_8019F2E8((u8*)lbl_8056FFBC+0x64,1,0);
  selected=first;
- other=fn_8019F2E8((u8*)lbl_8056FFBC+0x64,M2C_FIELD(lbl_8056FF68,s32*,0x34),0);
+ other=(Obj80406E20 *)fn_8019F2E8((u8*)lbl_8056FFBC+0x64,M2C_FIELD(lbl_8056FF68,s32*,0x34),0);
  otherValid=0;firstValid=0;
  if(other && fn_8019F648((u8*)lbl_8056FFBC+0x64,(u32)other->f90)>=0) otherValid=1;
  if(first && fn_8019F648((u8*)lbl_8056FFBC+0x64,(u32)first->f90)>=0) firstValid=1;
@@ -331,7 +284,7 @@ void fn_801BD3B4(Obj80406E20 *arg0, s32 arg1) {
  if(total+(f32)M2C_FIELD(first,s16*,0x6E)<=0.0f){
  selected=fn_8019F2E8((u8*)lbl_8056FFBC+0x64,M2C_FIELD(lbl_8056FF68,s32*,0x30),0);
  if(selected && !((u32)((Obj80406E20 *)selected)->fAC&0x190D)){
- arg0=M2C_FIELD(lbl_8056FFBC,void**,0x50);
+ arg0=(Obj80406E20 *)M2C_FIELD(lbl_8056FFBC,void**,0x50);
  if(((s32(*)(s32))fn_801A21C8)(((Obj80406E20 *)selected)->f94)>=arg0->f38 ||
  (((Obj80406E20 *)selected)->f94==7 && M2C_FIELD(lbl_8056FF68,s32*,0)==10)){
  value=((Obj80406E20 *)selected)->f94;
@@ -343,7 +296,7 @@ void fn_801BD3B4(Obj80406E20 *arg0, s32 arg1) {
  }
  }
  finish:
- if(M2C_FIELD(lbl_8056FF68,s32*,0x284))fn_801BD224(selected);
+ if(M2C_FIELD(lbl_8056FF68,s32*,0x284))fn_801BD224((Obj80406E20 *)selected);
 }
 #pragma pop
 
@@ -443,14 +396,15 @@ void fn_801BD908(void *arg0, s32 arg1) {
     struct Owner *owner;
     struct V4 *ent;
     struct V4 t;
-    struct V4 ret;
+    struct V4Words { u32 w[sizeof(struct V4) / 4]; }; /* struct V4 as words: C++ would copy it member by member */
+    struct V4Words ret;
     s32 i;
 
     for (i = 0; i < 15; i++) {
         owner = M2C_FIELD(arg0, struct Owner **, 0x8C);
         ent = &owner->arr[i];
-        ret = fn_803A11D0(&lbl_803C3628[owner->n - 1][i], arg1);
-        t = ret;
+        ret = ((struct V4Words (*)(const struct V4 *, s32))fn_803A11D0)(&lbl_803C3628[owner->n - 1][i], arg1);
+        *(struct V4Words *)&t = ret;
         ent->x = t.x;
         ent->y = t.y;
         ent->z = t.z;
@@ -585,9 +539,7 @@ M2C_UNK fn_8037EDD0(s32,s32,s32);
 u8 *p;
 s32 size,a,b;
 u32 i;
-#pragma cplusplus on
 ((Obj80406E20V*)arg0)->m801C01AC();
-#pragma cplusplus reset
 M2C_FIELD(arg0,s32 *,0x48)=M2C_FIELD(arg1,s32 *,0x80);
 M2C_FIELD(arg0,s32 *,0x4C)=M2C_FIELD(arg1,s32 *,0x84);
 M2C_FIELD(arg0,s32 *,0x50)=M2C_FIELD(arg1,s32 *,0x88);
@@ -679,9 +631,7 @@ for(i=0;i<M2C_FIELD(arg1,u32*,0xf0);i++){
 a=M2C_FIELD(p,s32*,0);b=M2C_FIELD(p,s32*,4);p+=8;size+=8;
 fn_801B2D98(arg0,a,b);
 }
-#pragma cplusplus on
 ((Obj80406E20V*)arg0)->m801BFFF8();
-#pragma cplusplus reset
 ((S800F4BA8 *)arg0)->fA4|=0x02000000;
 ((S800F4BA8 *)arg0)->fB0|=0x40;
 return (size+15)&~15;
@@ -762,21 +712,16 @@ void fn_801BFB38(void *arg0);
 void fn_801BFFF8(void *arg0);
 
 void fn_801C01AC(void *arg0);
-#pragma cplusplus reset
 
-#pragma cplusplus off
 void fn_801C0258(void *arg0);
-#pragma cplusplus reset
 
-extern "C" s32 fn_801C03C4(void *arg0);
+s32 fn_801C03C4(void *arg0);
 
 s32 fn_801C0458(void *arg0, void *arg1);
 
-extern "C" s32 lbl_8056FF6C;
+extern s32 lbl_8056FF6C;
 
-s32 fn_801C113C();
-
-#pragma cplusplus off
+s32 fn_801C113C(void *);
 
 extern void fn_800EF6C0();
 extern void fn_800F02E4();
@@ -809,6 +754,8 @@ void *lbl_80406E20[58] = {
     &fn_800F054C, 0
 };  /* 0x80406E20 size 0xE8 */
 
-const char lbl_803C3618[13] = "def+SLG/UNIT";
-const struct V4 lbl_803C3628[15][15] = { { { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, { { -24.0f, 0.0f, 0.0f, 0.0f }, { 24.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, { { -24.0f, 0.0f, 0.0f, 0.0f }, { 24.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 24.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, { { -24.0f, 0.0f, -24.0f, 0.0f }, { 24.0f, 0.0f, -24.0f, 0.0f }, { -24.0f, 0.0f, 24.0f, 0.0f }, { 24.0f, 0.0f, 24.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, { { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, -24.0f, 0.0f }, { 0.0f, 0.0f, -24.0f, 0.0f }, { -24.0f, 0.0f, 0.0f, 0.0f }, { 24.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, { { 0.0f, 0.0f, 0.0f, 0.0f }, { -24.0f, 0.0f, -24.0f, 0.0f }, { 24.0f, 0.0f, -24.0f, 0.0f }, { -38.0f, 0.0f, 0.0f, 0.0f }, { 38.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 38.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, { { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, { { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0., 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, { { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, { { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, { { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, { { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, { { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, { { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, { { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } } };
-const u8 lbl_803C4438[240] = { 0, 0, 0, 0, 0, 0, 0, 0, 67, 62, 0, 0, 0, 0, 0, 0, 193, 112, 0, 0, 0, 0, 0, 0, 67, 22, 0, 0, 0, 0, 0, 0, 65, 200, 0, 0, 0, 0, 0, 0, 67, 22, 0, 0, 0, 0, 0, 0, 65, 32, 0, 0, 0, 0, 0, 0, 66, 220, 0, 0, 0, 0, 0, 0, 193, 240, 0, 0, 0, 0, 0, 0, 66, 220, 0, 0, 0, 0, 0, 0, 66, 72, 0, 0, 0, 0, 0, 0, 66, 220, 0, 0, 0, 0, 0, 0, 192, 160, 0, 0, 0, 0, 0, 0, 66, 140, 0, 0, 0, 0, 0, 0, 66, 12, 0, 0, 0, 0, 0, 0, 66, 140, 0, 0, 0, 0, 0, 0, 194, 52, 0, 0, 0, 0, 0, 0, 66, 140, 0, 0, 0, 0, 0, 0, 66, 150, 0, 0, 0, 0, 0, 0, 66, 140, 0, 0, 0, 0, 0, 0, 65, 160, 0, 0, 0, 0, 0, 0, 65, 240, 0, 0, 0, 0, 0, 0, 193, 160, 0, 0, 0, 0, 0, 0, 65, 240, 0, 0, 0, 0, 0, 0, 66, 112, 0, 0, 0, 0, 0, 0, 65, 240, 0, 0, 0, 0, 0, 0, 194, 112, 0, 0, 0, 0, 0, 0, 65, 240, 0, 0, 0, 0, 0, 0, 66, 200, 0, 0, 0, 0, 0, 0, 65, 240, 0, 0, 0, 0, 0, 0 };
+extern const char lbl_803C3618[13] = "def+SLG/UNIT";
+extern const struct V4 lbl_803C3628[15][15] = { { { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, { { -24.0f, 0.0f, 0.0f, 0.0f }, { 24.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, { { -24.0f, 0.0f, 0.0f, 0.0f }, { 24.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 24.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, { { -24.0f, 0.0f, -24.0f, 0.0f }, { 24.0f, 0.0f, -24.0f, 0.0f }, { -24.0f, 0.0f, 24.0f, 0.0f }, { 24.0f, 0.0f, 24.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, { { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, -24.0f, 0.0f }, { 0.0f, 0.0f, -24.0f, 0.0f }, { -24.0f, 0.0f, 0.0f, 0.0f }, { 24.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, { { 0.0f, 0.0f, 0.0f, 0.0f }, { -24.0f, 0.0f, -24.0f, 0.0f }, { 24.0f, 0.0f, -24.0f, 0.0f }, { -38.0f, 0.0f, 0.0f, 0.0f }, { 38.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 38.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, { { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, { { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0., 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, { { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, { { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, { { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, { { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, { { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, { { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, { { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } } };
+extern const u8 lbl_803C4438[240] = { 0, 0, 0, 0, 0, 0, 0, 0, 67, 62, 0, 0, 0, 0, 0, 0, 193, 112, 0, 0, 0, 0, 0, 0, 67, 22, 0, 0, 0, 0, 0, 0, 65, 200, 0, 0, 0, 0, 0, 0, 67, 22, 0, 0, 0, 0, 0, 0, 65, 32, 0, 0, 0, 0, 0, 0, 66, 220, 0, 0, 0, 0, 0, 0, 193, 240, 0, 0, 0, 0, 0, 0, 66, 220, 0, 0, 0, 0, 0, 0, 66, 72, 0, 0, 0, 0, 0, 0, 66, 220, 0, 0, 0, 0, 0, 0, 192, 160, 0, 0, 0, 0, 0, 0, 66, 140, 0, 0, 0, 0, 0, 0, 66, 12, 0, 0, 0, 0, 0, 0, 66, 140, 0, 0, 0, 0, 0, 0, 194, 52, 0, 0, 0, 0, 0, 0, 66, 140, 0, 0, 0, 0, 0, 0, 66, 150, 0, 0, 0, 0, 0, 0, 66, 140, 0, 0, 0, 0, 0, 0, 65, 160, 0, 0, 0, 0, 0, 0, 65, 240, 0, 0, 0, 0, 0, 0, 193, 160, 0, 0, 0, 0, 0, 0, 65, 240, 0, 0, 0, 0, 0, 0, 66, 112, 0, 0, 0, 0, 0, 0, 65, 240, 0, 0, 0, 0, 0, 0, 194, 112, 0, 0, 0, 0, 0, 0, 65, 240, 0, 0, 0, 0, 0, 0, 66, 200, 0, 0, 0, 0, 0, 0, 65, 240, 0, 0, 0, 0, 0, 0 };
+
+} /* extern "C" */

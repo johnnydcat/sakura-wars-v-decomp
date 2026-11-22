@@ -78,14 +78,6 @@ void *fn_801B4334(void *, s32);
 #pragma cplusplus on
 #include "cpp/Obj803DFE00.hpp"
 #include "cpp/Obj80406E20.hpp"
-/* Obj80406E20V slot 34 (m801A82DC) is called with 3 arguments here; the shared view declares it without
- * arguments (fn_801A82DC ignores them). Local view for that one slot until cpp/Obj80406E20.hpp gets the signature. */
-struct ActorSlot34 {
-    u8 pad[0x10];
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33();
-    virtual s32 m801A82DC(s32, s32, s32);
-};
-
 extern "C" Ret801C8D28 fn_801C8D28(void *);
 
 extern s32 lbl_805709A0;
@@ -919,7 +911,7 @@ t2:
     }
     return;
 t3:
-    if (((ActorSlot34 *)arg0)->m801A82DC(1, 1, 1) != 0) {
+    if (((Obj80406E20V *)arg0)->m801A82DC(1, 1, 1) != 0) {
         fn_801A5B18(arg0, 0xF, 0, 0, 1, 0.0f);
     }
     return;

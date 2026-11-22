@@ -1,6 +1,9 @@
 /* Functions from 0x8011F83C to 0x8011FEEC, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj80406E20.h"
+#include "cpp/Obj80406E20.hpp"
+
+extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803FD970: vtable lbl_803FD970 (auto/text_8011F83C.c) */
 #define Obj803FD970_MEMBERS \
@@ -95,21 +98,17 @@ extern const u32 lbl_803BD4B0[];extern const u32 lbl_803BD4C0[];
 
 M2C_UNK fn_801978CC();
 
-#pragma cplusplus on
-#include "cpp/Obj80406E20.hpp"
+s32 fn_8000D760(s32);
 
-extern "C" s32 fn_8000D760(s32);
+void *fn_8001787C(s32);
 
-extern "C" void *fn_8001787C(s32);
-
-extern "C" M2C_UNK fn_801A47CC(s32);
-
-#pragma cplusplus reset
+M2C_UNK fn_801A47CC(s32);
 
 M2C_UNK fn_801A3E10(void *a);
 
-const s32 lbl_803BCA40[];
+extern const s32 lbl_803BCA40[];
 
+typedef struct UnkVec4_1045Words { u32 w[sizeof(UnkVec4_1045) / 4]; } UnkVec4_1045Words; /* UnkVec4_1045 as words: C++ would copy it member by member */
 M2C_UNK fn_8011F83C(Obj803FD9C8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_801A3E10(void *);
     s32 fn_8000D760(s32);
@@ -144,14 +143,13 @@ M2C_UNK fn_8011F83C(Obj803FD9C8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     obj = fn_8000D760(0x98);
     if (obj != 0) obj = fn_803696A4(obj);
     M2C_FIELD(arg0,s32 *,0x4D8) = obj;
-    a = (*(const UnkVec4_1045 *)lbl_803BD4B0);
-    b = (*(const UnkVec4_1045 *)lbl_803BD4C0);
+    *(UnkVec4_1045Words *)&a = *(UnkVec4_1045Words *)((const UnkVec4_1045 *)lbl_803BD4B0);
+    *(UnkVec4_1045Words *)&b = *(UnkVec4_1045Words *)((const UnkVec4_1045 *)lbl_803BD4C0);
     fn_80369938(obj,&b,&a);
     return (M2C_UNK)arg0;
 }
 
-#pragma cplusplus on
-extern "C" void fn_8011F980(Obj803FD9C8 *arg0) {
+void fn_8011F980(Obj803FD9C8 *arg0) {
     Obj80406E20V *obj;
 
     fn_801A47CC((s32) arg0);
@@ -168,11 +166,10 @@ extern "C" void fn_8011F980(Obj803FD9C8 *arg0) {
         M2C_FIELD(arg0, void **, 0x4D4) = NULL;
     }
 }
-#pragma cplusplus reset
 
 void *fn_8011FA04(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_8001787C(s32);
-    void *fn_8011FCE4();
+    void *fn_8011FCE4(void *arg0, s32 unused1, s32 unused2, s32 unused3, s32 unused4);
     void *obj;
 
     if (arg1 == 7) {
@@ -254,8 +251,7 @@ void fn_8011FA84(Obj803FD9C8 *arg0) {
  }
 }
 
-void * fn_8011FCE4(void *arg0);
-void *fn_8011FCE4(void *arg0) {
+void *fn_8011FCE4(void *arg0, s32 unused1, s32 unused2, s32 unused3, s32 unused4) {
     M2C_UNK fn_801978CC();
     fn_801978CC();
     *(void **)((char *)arg0 + 0x10) = ((u8 *)lbl_803FD970);
@@ -263,8 +259,7 @@ void *fn_8011FCE4(void *arg0) {
     return arg0;
 }
 
-#pragma cplusplus on
-extern "C" void fn_8011FD28(Obj803FD970 *arg0, s32 arg1) {
+void fn_8011FD28(Obj803FD970 *arg0, s32 arg1) {
     switch (arg1) {
     case 0x2A:
         arg0->f48 &= ~0x10;
@@ -277,7 +272,6 @@ extern "C" void fn_8011FD28(Obj803FD970 *arg0, s32 arg1) {
         return;
     }
 }
-#pragma cplusplus reset
 
 s32 fn_8011FD7C(void *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
@@ -321,34 +315,36 @@ void fn_8011FE64(s32 arg0, s32 arg1) {
 }
 
 void fn_8011FE6C(s32 arg0) {
-    M2C_UNK fn_8011FDF4();
-    fn_8011FDF4(arg0 - 0x34);
+    M2C_UNK fn_8011FDF4(void *arg0, s32 arg1);
+    ((M2C_UNK (*)(s32))fn_8011FDF4)(arg0 - 0x34);
 }
 
 void fn_8011FE74(s32 arg0, s32 arg1) {
-    fn_8011FD28((void *) (arg0 - 0x34), arg1);
+    fn_8011FD28((Obj803FD970 *)(arg0 - 0x34), arg1);
 }
 
 void fn_8011FE7C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void *fn_8011FEEC();
+    void *fn_8011FEEC(void *arg0);
     void *fn_8001787C(s32);
     void *temp_r3;
 
     temp_r3 = fn_8001787C(0x4CC);
     if (temp_r3 != NULL) {
-        fn_8011FEEC(temp_r3, arg0, arg1, arg2, arg3);
+        ((void * (*)(void *, void *, s32, s32, s32))fn_8011FEEC)(temp_r3, arg0, arg1, arg2, arg3);
     }
 }
 
 void * fn_8011FEEC(void *arg0);
 
 /* data (moved from auto_data/rodata_803BD4A0.c) */
-const u32 lbl_803BD4B0[4] = {
+extern const u32 lbl_803BD4B0[4] = {
     0x3D072B02, 0x3D072B02, 0x3D072B02, 0x3F800000
 };
-const u32 lbl_803BD4C0[4] = {
+extern const u32 lbl_803BD4C0[4] = {
     0, 0xC1200000, 0xC1200000, 0
 };
-const u32 lbl_803BD4D0[4] = {
+extern const u32 lbl_803BD4D0[4] = {
     0x3F800000, 0x3F800000, 0x3F800000, 0x3F800000
 };
+
+} /* extern "C" */

@@ -1,9 +1,9 @@
 #ifndef CLS_OBJ80439724_H
 #define CLS_OBJ80439724_H
-/* Obj80439724: vtable lbl_80439724 (auto/text_80381C84.c) */
+/* Obj80439724: vtable lbl_80439724 (auto/text_80381C84.cpp) */
 #define Obj80439724_MEMBERS
 typedef struct Obj80439724 { u8 unused; } Obj80439724;
-/* Obj8043978C: vtable lbl_8043978C (auto/text_80381C84.c); ctor/dtor fn_8038215C, fn_8038224C; alloc size 0xB8; base Obj80439724 */
+/* Obj8043978C: vtable lbl_8043978C (auto/text_80381C84.cpp); ctor/dtor fn_8038215C, fn_8038224C; alloc size 0xB8; base Obj80439724 */
 #define Obj8043978C_MEMBERS \
     Obj80439724_MEMBERS \
     u32 f0; \

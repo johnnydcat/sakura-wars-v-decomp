@@ -1,11 +1,11 @@
 #ifndef CLS_OBJ80439FB0_H
 #define CLS_OBJ80439FB0_H
 #include "cls/Obj803DF4E0.h"
-/* Obj80439FB0: vtable lbl_80439FB0 (auto/text_803AF7D8.c); ctor/dtor fn_803AFF10, fn_803AFFB8; base Obj803DF4E0 */
+/* Obj80439FB0: vtable lbl_80439FB0 (auto/text_803AF7D8.cpp); ctor/dtor fn_803AFF10, fn_803AFFB8; base Obj803DF4E0 */
 #define Obj80439FB0_MEMBERS \
     Obj803DF4E0_MEMBERS
 typedef struct Obj80439FB0 { Obj80439FB0_MEMBERS } Obj80439FB0;
-/* Obj8043A0E0: vtable lbl_8043A0E0 (auto/text_803B1DF0.c); ctor/dtor fn_803B1ECC, fn_803B1F90; base Obj80439FB0 */
+/* Obj8043A0E0: vtable lbl_8043A0E0 (auto/text_803B1DF0.cpp); ctor/dtor fn_803B1ECC, fn_803B1F90; base Obj80439FB0 */
 #define Obj8043A0E0_MEMBERS \
     Obj80439FB0_MEMBERS \
     u8 p80[0xA8]; \

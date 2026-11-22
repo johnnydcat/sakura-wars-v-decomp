@@ -1,6 +1,7 @@
 /* Functions from 0x801A27D4 to 0x801A31F0, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803DFE00.h"
+#include "cpp/Obj803DFE00.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -85,30 +86,6 @@ void *fn_8001787C(s32);
 
 M2C_UNK fn_803ABC60();
 
-struct ActorVt;
-
-struct ActorVt {
-    u8 pad[0x10];
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(s32 arg); virtual s32 v17();
-    virtual void v18(s32 arg);
-    virtual void v19(); virtual s32 v20(); virtual s32 v21();
-    virtual void v22();
-    virtual void v23(); virtual s32 v24(); virtual s32 v25(); virtual void v26();
-    virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30();
-    virtual s32 v31(); virtual void v32(); virtual s32 v33(); virtual s32 v34(s32, s32, s32);
-    virtual s32 v35(s32, s32); virtual s32 v36(); virtual s32 v37(s32, s32, s32); virtual s32 v38(s32, s32, s32);
-    virtual s32 v39(); virtual void v40(); virtual void *v41();
-    virtual void v42();
-    virtual s32 v43(void *arg); virtual void v44(s32, s32, s32);
-    virtual void v45(s32 arg);
-    virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49();
-    virtual void v50(); virtual s32 v51(void *arg);
-    virtual s32 v52(void *arg); virtual s32 v53(void *arg); virtual s32 v54(void *arg);
-};
 
 static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,offset):0; } 
 
@@ -304,18 +281,18 @@ void fn_801A2C18(Obj80406338 *arg0) {
 
 void fn_801A2C50(Obj80406338 *arg0) {
     u32 i;
-    ActorVt *p;
+    Obj803DFE00V *p;
     s32 flags;
 
     if (!(arg0->f4 & 0x40000000)) {
         for (i = 0; i < 2; i++) {
-            p = ((ActorVt **) arg0)[i + 0x34 / 4];
+            p = ((Obj803DFE00V **) arg0)[i + 0x34 / 4];
             if (p != NULL) {
                 flags = M2C_FIELD(p, s32 *, 4);
                 if ((!(flags & 0x80000000) && !(flags & 0x10000000)) || (flags & 0x40000000)) {
                     if (p != NULL) {
-                        p->v11();
-                        ((ActorVt **) arg0)[i + 0x34 / 4] = 0;
+                        p->m800074F8();
+                        ((Obj803DFE00V **) arg0)[i + 0x34 / 4] = 0;
                     }
                 }
             }
@@ -398,14 +375,14 @@ s32 fn_801A2E48(void *arg0, const char *arg1, s32 arg2, f32 farg0) {
 
 void fn_801A2FA0(void *arg0, s32 arg1) {
     u32 i;
-    ActorVt *p;
+    Obj803DFE00V *p;
 
     for (i = 0; i < 2; i++) {
-        p = ((ActorVt **) arg0)[i + 0x34 / 4];
+        p = ((Obj803DFE00V **) arg0)[i + 0x34 / 4];
         if (p != NULL && arg1 == M2C_FIELD(p, s32 *, 0x40)) {
             if (p != NULL) {
-                p->v11();
-                ((ActorVt **) arg0)[i + 0x34 / 4] = 0;
+                p->m800074F8();
+                ((Obj803DFE00V **) arg0)[i + 0x34 / 4] = 0;
             }
         }
     }
@@ -414,16 +391,16 @@ void fn_801A2FA0(void *arg0, s32 arg1) {
 void fn_801A302C(void *arg0, s32 arg1) {
     s32 fn_80381448(void *, s32);
     u32 i;
-    ActorVt *p;
+    Obj803DFE00V *p;
 
     if (arg1 != 0) {
         for (i = 0; i < 2; i++) {
-            p = ((ActorVt **) arg0)[i + 0x34 / 4];
+            p = ((Obj803DFE00V **) arg0)[i + 0x34 / 4];
             if (p != NULL && fn_80381448((u8 *) p + 0x44, arg1) == 0) {
-                p = ((ActorVt **) arg0)[i + 0x34 / 4];
+                p = ((Obj803DFE00V **) arg0)[i + 0x34 / 4];
                 if (p != NULL) {
-                    p->v11();
-                    ((ActorVt **) arg0)[i + 0x34 / 4] = 0;
+                    p->m800074F8();
+                    ((Obj803DFE00V **) arg0)[i + 0x34 / 4] = 0;
                 }
             }
         }
@@ -438,8 +415,8 @@ void fn_801A30D0(void *arg0) {
     zero = 0;
     p = (u8 *) arg0;
     for (i = 0; i < 2; i++) {
-        if (M2C_FIELD(p, ActorVt **, 0x34) != NULL) {
-            M2C_FIELD(p, ActorVt **, 0x34)->v11();
+        if (M2C_FIELD(p, Obj803DFE00V **, 0x34) != NULL) {
+            M2C_FIELD(p, Obj803DFE00V **, 0x34)->m800074F8();
             M2C_FIELD(p, s32 *, 0x34) = zero;
         }
         p += 4;

@@ -1,6 +1,7 @@
 /* Functions from 0x801E40BC to 0x801E4380, a part of text_801E234C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/S801E40BC.h"
+#include "cpp/Obj803DF4E0.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -19,22 +20,6 @@ typedef struct S801E4214 { S801E4214_MEMBERS } S801E4214;
     s32 f0; \
     s32 f4;
 typedef struct S801E4294 { S801E4294_MEMBERS } S801E4294;
-
-struct VChild {
-    u8 pad[0x10];
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void destroy();
-};
 
 M2C_UNK fn_8000D810(void *);
 
@@ -66,17 +51,17 @@ void *fn_801E40BC(S801E40BC *arg0, s32 arg1) {
 }
 
 void *fn_801E417C(S801E417C *arg0, s32 arg1) {
-    VChild *child;
+    Obj80438A40V *child;
 
     if (arg0 != NULL) {
-        child = ((VChild*)arg0->f4);
+        child = ((Obj80438A40V*)arg0->f4);
         if (child != NULL) {
-            child->v3();
+            child->m8035F48C();
             arg0->f4 = NULL;
         }
-        child = ((VChild*)arg0->f0);
+        child = ((Obj80438A40V*)arg0->f0);
         if (child != NULL) {
-            child->v3();
+            child->m8035F48C();
             arg0->f0 = NULL;
         }
         if (arg1 > 0) {

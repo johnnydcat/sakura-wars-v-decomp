@@ -566,7 +566,7 @@ s32 fn_801A8000(void *arg0, s32 arg1, s32 arg2);
 
 s32 fn_801A80F4(void *arg0,s32 arg1,s32 arg2,s32 arg3);
 
-s32 fn_801A82DC(void *arg0);
+s32 fn_801A82DC(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
 s32 fn_801A8368(void *arg0,s32 arg1,s32 arg2);
 

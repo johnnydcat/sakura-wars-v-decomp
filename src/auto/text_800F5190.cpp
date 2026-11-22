@@ -12,6 +12,7 @@
 #include "cls/Obj80405D28.h"
 #include "cls/S800F4EEC.h"
 #include "cls/S801B3630.h"
+#include "cpp/Obj80406E20.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -82,26 +83,8 @@ void *fn_801B3700(void *, s32, s32, s32);
 
 s32 fn_8000D760(s32);
 
-struct ActorVt {
-    u8 pad[0x10];
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual s32 v18(s32 arg); virtual void v19();
-    virtual s32 v20(); virtual s32 v21(); virtual void v22(); virtual void v23();
-    virtual s32 v24(); virtual s32 v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
-    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
-    virtual s32 v40(s32 arg); virtual void v41(); virtual void v42(); virtual void v43();
-    virtual s32 v44(s32 arg0, s32 arg1, s32 arg2);
-    virtual s32 v45(s32 arg);
-    virtual void v46(); virtual void v47(s32 arg0, s32 arg1); virtual void v48(); virtual void v49();
-    virtual void v50();
-};
-static inline void ActorVt_v44_19(void *obj) { ((ActorVt *) obj)->v44(0x19, 1, -1); }
-static inline void ActorVt_v44(void *obj, s32 a, s32 b) { ((ActorVt *) obj)->v44(a, b, -1); }
+static inline void ActorVt_v44_19(void *obj) { ((Obj80406E20V *) obj)->m801BE074(0x19, 1, -1); }
+static inline void ActorVt_v44(void *obj, s32 a, s32 b) { ((Obj80406E20V *) obj)->m801BE074(a, b, -1); }
 
 M2C_UNK fn_801A47CC(s32);
 M2C_UNK fn_8000ECA8(void *, ...);
@@ -807,7 +790,7 @@ void *fn_800F64F4(void *arg0, s32 arg1) {
                 fn_801B28A4((s32)((Obj80406E20 *)((Obj803F89F4 *)arg0)->f2C)->f46C);
             }
             fn_801B3A84((s32)((Obj803F89F4 *)arg0)->f2C, 0x55F0);
-            ((ActorVt *) ((Obj803F89F4 *)arg0)->f2C)->v45(0x19);
+            ((Obj80406E20V *) ((Obj803F89F4 *)arg0)->f2C)->m801BE0F0(0x19);
             g = (void *) lbl_8056FF88;
             if ((g != NULL ? M2C_FIELD(g, s32 *, 0xA8) : 0) != 0) {
                 fn_801A2FA0((g != NULL ? M2C_FIELD((void *) *(void * const *)&lbl_8056FF88, s32 *, 0xA8) : 0),
@@ -819,7 +802,7 @@ void *fn_800F64F4(void *arg0, s32 arg1) {
             fn_800F4ACC();
             fn_800F47DC();
             fn_801B3A84((s32)((Obj80406E20 *)((Obj803F89F4 *)arg0)->f2C)->f46C, 0x4E20);
-            ((ActorVt *) ((Obj803F89F4 *)arg0)->f2C)->v45(0xA);
+            ((Obj80406E20V *) ((Obj803F89F4 *)arg0)->f2C)->m801BE0F0(0xA);
         }
         fn_8000ECA8((char *)lbl_803BC430 + 0x2C);
         fn_80147574(arg0, 0);
@@ -949,12 +932,12 @@ s32 fn_800F6AA4(void *) {
 }
 
 void fn_800F6AAC(void *arg0) {
-    ActorVt *temp_r3;
+    Obj80406E20V *temp_r3;
 
     if (((Obj803F89F4 *)arg0)->f44 == 0) {
-        temp_r3 = (ActorVt *) FindObject(0x1388);
+        temp_r3 = (Obj80406E20V *) FindObject(0x1388);
         if (temp_r3 != NULL) {
-            temp_r3->v47(0x64, 0);
+            temp_r3->m800F02EC(0x64, 0);
             ((Obj803F89F4 *)arg0)->f44 = 1;
         }
     }

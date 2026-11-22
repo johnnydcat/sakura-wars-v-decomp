@@ -1,6 +1,6 @@
 #ifndef CLS_OBJ803EAD80_H
 #define CLS_OBJ803EAD80_H
-/* Obj803EAD80: vtable lbl_803EAD80 (auto/text_80096514.c); ctor/dtor fn_80096928 */
+/* Obj803EAD80: vtable lbl_803EAD80 (auto/text_80096514.cpp); ctor/dtor fn_80096928 */
 #define Obj803EAD80_MEMBERS \
     s32 f0; \
     s32 f4; \

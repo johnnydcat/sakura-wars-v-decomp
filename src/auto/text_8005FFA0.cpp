@@ -1,6 +1,9 @@
 /* Functions from 0x8005FFA0 to 0x8006063C, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803E70C4.h"
+#include "cpp/Obj803E5180.hpp"
+
+extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803E7038: vtable lbl_803E7038 (auto/text_8005FFA0.c); ctor/dtor fn_8005FFA0; alloc size 0x40 */
 #define Obj803E7038_MEMBERS \
@@ -37,12 +40,8 @@ typedef struct Vec4_8003EB0C { f32 x, y, z, w; } Vec4_8003EB0C;
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
-#pragma cplusplus on
-#include "cpp/Obj803E5180.hpp"
-
-#pragma cplusplus reset
 typedef void *Ret80022978;
-Ret80022978 fn_80022978();
+Ret80022978 fn_80022978(void *, void *, s32, s32);
 
 s32 fn_8000D810(void *arg0);
 
@@ -50,7 +49,7 @@ s32 fn_8001BA80(void);
 
 M2C_UNK fn_8001BB14(s32 arg0);
 
-void fn_8001BB1C(void);
+void fn_8001BB1C(void *);
 
 void fn_80021C54(void);
 
@@ -95,19 +94,17 @@ static f32 fn_80059F90(f32 arg0) {
     return *(f32 *) &u;
 }
 
-#pragma cplusplus on
-extern "C" M2C_UNK fn_8005FFA0(Obj803E7038 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+M2C_UNK fn_8005FFA0(Obj803E7038 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
 
-    fn_80022978(arg0);
+    fn_80022978(arg0, arg1, arg2, arg3);
     arg0->f4 = lbl_803E7038;
     ((Obj803E5180V *) arg0)->m80021C54();
     return (M2C_UNK) arg0;
 }
-#pragma cplusplus reset
 
 void *fn_8005FFF0(void *arg0, s32 arg1) {
     M2C_UNK fn_80022A28(void *, s32);
-    void fn_8001BB1C();
+    void fn_8001BB1C(void *);
 
     if (arg0 != NULL) {
         fn_80022A28(arg0, 0);
@@ -124,7 +121,7 @@ void fn_80060048(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
 
     ptr = (void *) fn_8001BB14(0x40);
     if (ptr != NULL) {
-        fn_8005FFA0(ptr, arg0, arg1, arg2);
+        fn_8005FFA0((Obj803E7038 *)ptr, arg0, arg1, arg2);
     }
 }
 
@@ -194,9 +191,9 @@ void fn_80060240(Obj803E7038 *arg0) {
     arg0->f3C = (f32) 0.0f;
 }
 void *fn_80060258(Obj803E7078 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void *fn_80022978();
+    void *fn_80022978(void *, void *, s32, s32);
 
-    fn_80022978(arg0);
+    fn_80022978(arg0, arg1, arg2, arg3);
     arg0->f4 = lbl_803E7078;
     arg0->f14 = (s32) (arg0->f14 | 0x40);
     return arg0;
@@ -204,7 +201,7 @@ void *fn_80060258(Obj803E7078 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
 
 void *fn_800602A0(void *arg0, s32 arg1) {
     M2C_UNK fn_80022A28(void *, s32);
-    void fn_8001BB1C();
+    void fn_8001BB1C(void *);
 
     if (arg0 != NULL) {
         fn_80022A28(arg0, 0);
@@ -221,7 +218,7 @@ void fn_800602F8(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
 
     ptr = (void *) fn_8001BB14(0x30);
     if (ptr != NULL) {
-        fn_80060258(ptr, arg0, arg1, arg2);
+        fn_80060258((Obj803E7078 *)ptr, arg0, arg1, arg2);
     }
 }
 
@@ -229,6 +226,7 @@ s32 fn_80060358(void) {
     return 0x26D;
 }
 
+typedef struct Vec4_8003EB0CWords { u32 w[sizeof(Vec4_8003EB0C) / 4]; } Vec4_8003EB0CWords; /* Vec4_8003EB0C as words: C++ would copy it member by member */
 void fn_80060360(Obj803E7078 *arg0) {
 s32 fn_8001BA80(void);
 void fn_8002359C(void *);
@@ -244,7 +242,7 @@ base=(void *)lbl_805709A0;
 switch ((s32)ABDA_SWAP32(M2C_FIELD(arg0->f2C,u32 *,0x0))) {
 case 0:
 obj=arg0->f28;
-v=M2C_FIELD(obj,Vec4_8003EB0C *,0x10);
+*(Vec4_8003EB0CWords *)&v = *(Vec4_8003EB0CWords *)&(M2C_FIELD(obj,Vec4_8003EB0C *,0x10));
 fn_8002359C(&v);
 raw8=M2C_FIELD(arg0->f2C,u32 *,0x8);
 raw4=M2C_FIELD(arg0->f2C,u32 *,0x4);
@@ -266,10 +264,10 @@ void fn_80060480(void *arg0) {
 }
 
 void *fn_8006049C(void *arg0, s32 arg1) {
-    M2C_UNK fn_8000D810();
+    M2C_UNK fn_8000D810(void *arg0);
 
     if ((arg0 != NULL) && (arg1 > 0)) {
-        fn_8000D810();
+        fn_8000D810(arg0);
     }
     return arg0;
 }
@@ -356,3 +354,5 @@ void *lbl_803E70B8[3] = {
 void *lbl_803E70C4[3] = {
     0, 0, &fn_80060628
 };
+
+} /* extern "C" */

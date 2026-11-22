@@ -12,7 +12,7 @@ typedef struct T_Obj803DFC78_44 { T_Obj803DFC78_44_MEMBERS } T_Obj803DFC78_44;
 #define T_Obj803DFC78_6C_MEMBERS \
     void *f0;
 typedef struct T_Obj803DFC78_6C { T_Obj803DFC78_6C_MEMBERS } T_Obj803DFC78_6C;
-/* Obj803DFC78: vtable lbl_803DFC78 (auto/text_80011DF4.c); ctor/dtor fn_80012208, fn_80012554; alloc size 0x7A0; base Obj803DFE00 */
+/* Obj803DFC78: vtable lbl_803DFC78 (auto/text_80011DF4.cpp); ctor/dtor fn_80012208, fn_80012554; alloc size 0x7A0; base Obj803DFE00 */
 #define Obj803DFC78_MEMBERS \
     Obj803DFE00_MEMBERS \
     u32 f34; \

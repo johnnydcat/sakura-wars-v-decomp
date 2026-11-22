@@ -12,6 +12,7 @@
  * C++ only - call sites cast the cls struct pointer to the view: ((Obj803DF4E0V *)p). */
 #include "cls/Obj803DF4E0.h"
 #include "cls/Obj804395E4.h"
+#include "cls/Obj80438A40.h"
 #ifdef __cplusplus
 /* Obj803DF4E0: vtable lbl_803DF4E0 (auto/text_8000B5C4.c), vptr at 0x10 */
 struct Obj803DF4E0V {
@@ -24,7 +25,7 @@ struct Obj803DF4E0V {
 };
 /* Obj804395E4: vtable lbl_804395E4 (auto/text_8037A490.c), vptr at 0x10; derived from Obj803DF4E0 (cls). The
  * abstract stream class of the 8036xxxx-803Bxxxx library: slots 1-18 are pure (implemented e.g. by Obj804393A0,
- * auto/text_803750B8.c). */
+ * auto/text_803750B8.cpp). */
 struct Obj804395E4V {
     s32 f0;
     u32 f4;
@@ -49,6 +50,20 @@ struct Obj804395E4V {
     virtual void slot16();                                  /* 16 */
     virtual void slot17();                                  /* 17 */
     virtual void slot18();                                  /* 18 */
+};
+/* Obj80438A40: vtable lbl_80438A40 (Izumi/text_8035F2E4.c), vptr at 0x10; derived from Obj803DF4E0 (cls).
+ * Slots 1 and 2 are pure (implemented e.g. by Obj80438A20, fn_8035F4FC, and Obj80439240, fn_8036A7EC). */
+struct Obj80438A40V {
+    s32 f0;
+    u32 f4;
+    s32 f8;
+    s32 fC;
+    virtual ~Obj80438A40V();                                /*  0: deleting dtor fn_8035F3D4 (this, s32 flag) */
+    virtual void slot1();                                   /*  1: pure */
+    virtual void slot2(s32, s32);                           /*  2: pure */
+    virtual void m8035F48C();                               /*  3 */
+    virtual s32 m8035DF74();                                /*  4 */
+    virtual s32 m8035DF6C();                                /*  5 */
 };
 #endif
 #endif

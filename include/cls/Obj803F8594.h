@@ -1,6 +1,6 @@
 #ifndef CLS_OBJ803F8594_H
 #define CLS_OBJ803F8594_H
-/* Obj803F8594: vtable lbl_803F8594 (auto/text_800F2020.c) */
+/* Obj803F8594: vtable lbl_803F8594 (auto/text_800F2020.cpp) */
 #define Obj803F8594_MEMBERS \
     u8 p0[0x60]; \
     s32 f60; \

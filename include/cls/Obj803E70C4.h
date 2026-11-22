@@ -1,6 +1,6 @@
 #ifndef CLS_OBJ803E70C4_H
 #define CLS_OBJ803E70C4_H
-/* Obj803E70C4: vtable lbl_803E70C4 (auto/text_8005FFA0.c); ctor/dtor fn_80060480 */
+/* Obj803E70C4: vtable lbl_803E70C4 (auto/text_8005FFA0.cpp); ctor/dtor fn_80060480 */
 #define Obj803E70C4_MEMBERS \
     u8 p0[0x10]; \
     f32 f10; \
@@ -13,7 +13,7 @@
     u8 p4C[0x20]; \
     void *f6C;
 typedef struct Obj803E70C4 { Obj803E70C4_MEMBERS } Obj803E70C4;
-/* Obj803E70B8: vtable lbl_803E70B8 (auto/text_8005FFA0.c); ctor/dtor fn_800604DC; alloc size 0xE4; base Obj803E70C4 */
+/* Obj803E70B8: vtable lbl_803E70B8 (auto/text_8005FFA0.cpp); ctor/dtor fn_800604DC; alloc size 0xE4; base Obj803E70C4 */
 #define Obj803E70B8_MEMBERS \
     Obj803E70C4_MEMBERS \
     s32 f70; \

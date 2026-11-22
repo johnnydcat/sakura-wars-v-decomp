@@ -24,7 +24,7 @@
     u8 p3E0[0x8C]; \
     void *f46C;
 typedef struct T_Obj80405CD0_4C { T_Obj80405CD0_4C_MEMBERS } T_Obj80405CD0_4C;
-/* Obj80405CD0: vtable lbl_80405CD0 (auto/text_80199648.c); ctor/dtor fn_80199648 */
+/* Obj80405CD0: vtable lbl_80405CD0 (auto/text_80199648.cpp); ctor/dtor fn_80199648 */
 #define Obj80405CD0_MEMBERS \
     s32 f0; \
     u8 p4[0xC]; \
@@ -40,7 +40,7 @@ typedef struct T_Obj80405CD0_4C { T_Obj80405CD0_4C_MEMBERS } T_Obj80405CD0_4C;
     f32 f68; \
     u32 f6C;
 typedef struct Obj80405CD0 { Obj80405CD0_MEMBERS } Obj80405CD0;
-/* Obj803F926C: vtable lbl_803F926C (auto/text_800F92E0.c); ctor/dtor fn_800F9CD0; alloc size 0x7C; base Obj80405CD0 */
+/* Obj803F926C: vtable lbl_803F926C (auto/text_800F92E0.cpp); ctor/dtor fn_800F9CD0; alloc size 0x7C; base Obj80405CD0 */
 #define Obj803F926C_MEMBERS \
     Obj80405CD0_MEMBERS \
     s32 f70; \

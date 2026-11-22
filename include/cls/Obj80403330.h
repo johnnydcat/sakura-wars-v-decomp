@@ -1,6 +1,6 @@
 #ifndef CLS_OBJ80403330_H
 #define CLS_OBJ80403330_H
-/* Obj80403330: vtable lbl_80403330 (auto/text_8015EFD8.c); ctor/dtor fn_8015FB5C; alloc size 0x1A8 */
+/* Obj80403330: vtable lbl_80403330 (auto/text_8015EFD8.cpp); ctor/dtor fn_8015FB5C; alloc size 0x1A8 */
 #define Obj80403330_MEMBERS \
     s32 f0; \
     s32 f4; \

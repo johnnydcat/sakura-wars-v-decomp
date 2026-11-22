@@ -18,7 +18,7 @@ typedef struct Obj803F8B8C_f21C { Obj803F8B8C_f21C_MEMBERS } Obj803F8B8C_f21C;
     u8 p8[0x4E8]; \
     f32 f4F0;
 typedef struct Obj803F8B8C_f8C { Obj803F8B8C_f8C_MEMBERS } Obj803F8B8C_f8C;
-/* Obj803F8B8C: vtable lbl_803F8B8C (auto/text_800F5190.c); ctor/dtor fn_800F5190; alloc size 0x4FC */
+/* Obj803F8B8C: vtable lbl_803F8B8C (auto/text_800F5190.cpp); ctor/dtor fn_800F5190; alloc size 0x4FC */
 #define Obj803F8B8C_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \

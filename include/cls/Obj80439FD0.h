@@ -1,6 +1,6 @@
 #ifndef CLS_OBJ80439FD0_H
 #define CLS_OBJ80439FD0_H
-/* Obj80439FD0: vtable lbl_80439FD0 (auto/text_803B0058.c); ctor/dtor fn_803B00E4, fn_803B01F0 */
+/* Obj80439FD0: vtable lbl_80439FD0 (auto/text_803B0058.cpp); ctor/dtor fn_803B00E4, fn_803B01F0 */
 #define Obj80439FD0_MEMBERS \
     void *f0; \
     s32 f4; \
@@ -22,7 +22,7 @@
     s32 f44; \
     void *f48;
 typedef struct Obj80439FD0 { Obj80439FD0_MEMBERS } Obj80439FD0;
-/* Obj8043A020: vtable lbl_8043A020 (auto/text_803B0BC0.c); ctor/dtor fn_803B0BC0, fn_803B0CB4; alloc size 0x1D0; base Obj80439FD0 */
+/* Obj8043A020: vtable lbl_8043A020 (auto/text_803B0BC0.cpp); ctor/dtor fn_803B0BC0, fn_803B0CB4; alloc size 0x1D0; base Obj80439FD0 */
 #define Obj8043A020_MEMBERS \
     Obj80439FD0_MEMBERS \
     u8 p4C[0x4]; \

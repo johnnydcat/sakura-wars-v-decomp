@@ -33,14 +33,6 @@ typedef struct UpdateState80022AC8 { u8 pad[0xC]; void *data; u32 unk10; s32 fla
 
 f32 fn_8039DFA8(s32);
 
-struct VBase4Update {
-    u8 pad[4];
-    virtual void v00(); virtual void v01(s32, f32); virtual void v02(s32, f32); virtual void v03(s32, f32);
-    virtual void v04(s32, f32); virtual void v05(s32, f32); virtual void v06(); virtual void v07(s32, f32);
-    virtual void v08(); virtual void v09(s32, f32); virtual void v10(s32, f32);
-    virtual void v11(); virtual void v12(u32, f32);
-};
-
 typedef void *Ret80022978;
 Ret80022978 fn_80022978(void *arg0, void *arg1, s32 arg2, s32 arg3);
 
@@ -101,20 +93,20 @@ void fn_80022AC4(void) {
 
 void fn_80022AC8(void *arg0, s32 arg1, f32 farg0) {
 
-VBase4Update *obj=(VBase4Update*)arg0;
+Obj803E5180V *obj=(Obj803E5180V*)arg0;
 UpdateState80022AC8 *state=(UpdateState80022AC8*)arg0;
 void *data=state->data;
 f32 time=state->time;
 if(M2C_FIELD(data,f32 *,0xC)<=time && (M2C_FIELD(data,f32 *,0x10)<0.0f || M2C_FIELD(data,f32 *,0x10)>=time)) {
-if(!(state->flags&1)) { obj->v01(arg1,farg0); state->flags|=0x11; }
-obj->v02(arg1,farg0);
+if(!(state->flags&1)) { obj->m80022C3C(arg1,farg0); state->flags|=0x11; }
+obj->m80022C40(arg1,farg0);
 } else {
 s32 flags=state->flags;
 if(flags&1) {
-if(!(flags&4)) { obj->v03(arg1,farg0); state->flags=(state->flags&~0x10)|4; }
-if(*(s32*)state->data&1) obj->v04(arg1,farg0);
+if(!(flags&4)) { obj->m80022C44(arg1,farg0); state->flags=(state->flags&~0x10)|4; }
+if(*(s32*)state->data&1) obj->m80022C48(arg1,farg0);
 }}
-if((state->flags&0x10)||(*(s32*)state->data&1)) obj->v05(arg1,farg0);
+if((state->flags&0x10)||(*(s32*)state->data&1)) obj->m80022C4C(arg1,farg0);
 }
 
 void fn_80022C3C(void) {
@@ -139,22 +131,22 @@ void fn_80022C4C(void) {
 
 void fn_80022C50(S80022C50 *arg0, s32 arg1, f32 farg0) {
     s32 flags=arg0->f14;
-    VBase4Update *obj=(VBase4Update*)arg0;
+    Obj803E5180V *obj=(Obj803E5180V*)arg0;
     if(flags&0x10) {
         if(!(flags&2)) {
-            obj->v06();
+            obj->m80022D70();
             arg0->f14|=2;
         }
-        obj->v07(arg1,farg0);
+        obj->m80022D74(arg1,farg0);
     } else if(flags&2) {
         if(!(flags&8)) {
-            obj->v08();
+            obj->m80022D78();
             arg0->f14|=8;
         }
-        if(*arg0->fC&1) obj->v09(arg1,farg0);
+        if(*arg0->fC&1) obj->m80022D7C(arg1,farg0);
     }
     if((arg0->f14&0x10)||(*arg0->fC&1))
-        obj->v10(arg1,farg0);
+        obj->m80022D80(arg1,farg0);
 }
 
 void fn_80022D70(void) {

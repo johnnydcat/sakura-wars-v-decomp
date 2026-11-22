@@ -13,7 +13,7 @@
     f32 f98; \
     f32 f9C;
 typedef struct Obj803EC724 { Obj803EC724_MEMBERS } Obj803EC724;
-/* Obj80403520: vtable lbl_80403520 (auto/text_801682DC.c); ctor/dtor fn_801682DC; alloc size 0xE0; base Obj803EC724 */
+/* Obj80403520: vtable lbl_80403520 (auto/text_801682DC.cpp); ctor/dtor fn_801682DC; alloc size 0xE0; base Obj803EC724 */
 #define Obj80403520_MEMBERS \
     Obj803EC724_MEMBERS \
     void *fA0; \

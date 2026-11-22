@@ -1,6 +1,6 @@
 #ifndef CLS_OBJ80439668_H
 #define CLS_OBJ80439668_H
-/* Obj80439668: vtable lbl_80439668 (auto/text_8037EDD0.c); ctor/dtor fn_8037EF38 */
+/* Obj80439668: vtable lbl_80439668 (auto/text_8037EDD0.cpp); ctor/dtor fn_8037EF38 */
 #define Obj80439668_MEMBERS \
     u32 f0; \
     s32 f4; \

@@ -1,7 +1,7 @@
 #ifndef CLS_OBJ803ECDB8_H
 #define CLS_OBJ803ECDB8_H
 #include "cls/Obj803DFE00.h"
-/* Obj803ECDB8: vtable lbl_803ECDB8 (auto/text_800CC838.c); ctor/dtor fn_800CC838, fn_800CC898; alloc size 0x8C; base Obj803DFE00 */
+/* Obj803ECDB8: vtable lbl_803ECDB8 (auto/text_800CC838.cpp); ctor/dtor fn_800CC838, fn_800CC898; alloc size 0x8C; base Obj803DFE00 */
 #define Obj803ECDB8_MEMBERS \
     Obj803DFE00_MEMBERS \
     s32 f34; \

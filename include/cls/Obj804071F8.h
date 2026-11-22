@@ -28,7 +28,7 @@ typedef struct Obj80401190 { Obj80401190_MEMBERS } Obj80401190;
     s32 f2C; \
     u32 f30;
 typedef struct Obj804011A0 { Obj804011A0_MEMBERS } Obj804011A0;
-/* Obj80403590: vtable lbl_80403590 (auto/text_8016C240.c); ctor/dtor fn_8016C240, fn_8016C2FC; alloc size 0x8C; base Obj804071F8 */
+/* Obj80403590: vtable lbl_80403590 (auto/text_8016C240.cpp); ctor/dtor fn_8016C240, fn_8016C2FC; alloc size 0x8C; base Obj804071F8 */
 #define Obj80403590_MEMBERS \
     Obj804071F8_MEMBERS \
     u8 p18[0x4]; \

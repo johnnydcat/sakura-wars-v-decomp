@@ -1,5 +1,6 @@
 /* Functions from 0x800145BC to 0x800147A0, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cpp/Obj80439668.hpp"
 
 extern "C" {
 
@@ -7,12 +8,7 @@ s32 fn_8000D760(s32);
 
 extern s32 lbl_8056FDA0;
 
-struct DelObj10 {
-    u8 pad[0x10];
-    virtual ~DelObj10();
-};
-
-static inline void DeleteObj10(void *p) { delete (DelObj10 *) p; } 
+/* lbl_8043B948[] holds Obj803DFCB0 objects (ctor fn_8001480C, base Obj80439668) */
 
 #pragma push
 
@@ -59,7 +55,7 @@ s32 fn_8001463C(void) {
     return 1;
 fail:
     for (j = 0; j < 4 && lbl_8043B948[j] != NULL; j++) {
-        DeleteObj10(lbl_8043B948[j]);
+        delete (Obj80439668V *) lbl_8043B948[j];
         lbl_8043B948[j] = NULL;
     }
     return 0;
@@ -71,7 +67,7 @@ void fn_80014718(void) {
     s32 i;
 
     for (i = 0; i < 4 && lbl_8043B948[i] != NULL; i++) {
-        DeleteObj10(lbl_8043B948[i]);
+        delete (Obj80439668V *) lbl_8043B948[i];
         lbl_8043B948[i] = NULL;
     }
     fn_8037FA3C();

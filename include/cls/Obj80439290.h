@@ -1,6 +1,6 @@
 #ifndef CLS_OBJ80439290_H
 #define CLS_OBJ80439290_H
-/* Obj80439290: vtable lbl_80439290 (auto/text_8036C1D8.c); ctor/dtor fn_8036CB48; alloc size 0x54 */
+/* Obj80439290: vtable lbl_80439290 (auto/text_8036C1D8.cpp); ctor/dtor fn_8036CB48; alloc size 0x54 */
 #define Obj80439290_MEMBERS \
     s32 f0; \
     u32 f4; \

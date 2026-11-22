@@ -225,14 +225,6 @@ extern "C" M2C_UNK fn_801A0C20(s32,s32,s32,s32,s32,f32);
 
 typedef void ActorDeltaReturn;
 
-/* Obj80406E20V slot 34 (m801A82DC) is called with 3 arguments here; the shared view declares it without
- * arguments (fn_801A82DC ignores them). Local view for that one slot until cpp/Obj80406E20.hpp gets the signature. */
-struct ActorSlot34 {
-    u8 pad[0x10];
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33();
-    virtual s32 m801A82DC(s32, s32, s32);
-};
-
 extern "C" { static inline void ActorUpdate22(void *p) { ((Obj80406E20V*)p)->m801BF250(); } }
 extern "C" { static inline void ActorUpdate23(void *p) { ((Obj80406E20V*)p)->m801BFB38(); } }
 
@@ -658,7 +650,7 @@ extern "C" void fn_801BF250(void *arg0) {
     case 3:
         if (((Obj80406E20V*)arg0)->m801A86D4(1,1,0) != 0) {
             ((Obj803FBC00 *)arg0)->f3B8 = 2;
-        } else if (((ActorSlot34*)arg0)->m801A82DC(1,1,0) != 0) {
+        } else if (((Obj80406E20V*)arg0)->m801A82DC(1,1,0) != 0) {
             ((Obj803FBC00 *)arg0)->f3B8 = 3;
         } else if (((Obj80406E20V*)arg0)->m801A8AB8(1,1,0) != 0) {
             ((Obj803FBC00 *)arg0)->f3B8 = 2;
