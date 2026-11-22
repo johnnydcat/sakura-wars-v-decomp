@@ -5535,11 +5535,11 @@ void fn_80249E5C(s32 arg0, s32 arg1, s32 *arg2);
 void fn_80249E5C(s32 arg0, s32 arg1, s32 *arg2);
 #pragma cplusplus reset
 void fn_80249E5C(s32 arg0, s32 arg1, s32 *arg2) {
-    void fn_80249E70(s32, s32, s32 *);
+    void fn_80249E70(u32 *, u32 *, s32 *);
     void fn_8024A2D8(s32, s32, s32 *);
 
     if (*arg2 == 0) {
-        fn_80249E70(arg0, arg1, arg2);
+        fn_80249E70((u32 *)arg0, (u32 *)arg1, arg2);
         return;
     }
     fn_8024A2D8(arg0, arg1, arg2);
@@ -5553,303 +5553,328 @@ const f32 lbl_803CE960[1] = { 255.0f };
 void _savegpr_14(void);
 void _restgpr_14(void);
 #pragma cplusplus off
-void fn_80249E70(s32 arg0, s32 arg1, s32* arg2);
+void fn_80249E70(u32 *arg0, u32 *arg1, s32* arg2);
 #pragma cplusplus reset
 #pragma cplusplus off
-void fn_80249E70(s32 arg0, s32 arg1, s32* arg2);
+void fn_80249E70(u32 *arg0, u32 *arg1, s32* arg2);
 #pragma cplusplus reset
 #pragma cplusplus off
-void fn_80249E70(s32 arg0, s32 arg1, s32* arg2);
+void fn_80249E70(u32 *arg0, u32 *arg1, s32* arg2);
 #pragma cplusplus reset
-asm void fn_80249E70(s32 arg0, s32 arg1, s32* arg2) {
-    nofralloc
-    stwu r1, -0x70(r1)
-    mflr r0
-    stw r0, 0x74(r1)
-    addi r11, r1, 0x70
-    bl _savegpr_14
-    lis r5, lbl_8046C500@ha
-    lis r6, lbl_803CE960@ha
-    addi r5, r5, lbl_8046C500@l
-    stw r5, 0x10(r1)
-    lfs f12, lbl_803CE960@l(r6)
-    mfspr r0, 916
-    li r6, 0x4
-    stw r0, 0x1400(r5)
-    oris r6, r6, 0x4
-    mtspr 916, r6
-    lwz r7, 0x10(r3)
-    lwz r10, 0x8(r3)
-    li r0, 0x10
-    lwz r8, 0x8(r4)
-    addi r18, r5, 0x0
-    lwz r6, 0x10(r4)
-    srawi r12, r10, 2
-    lwz r11, 0xc(r4)
-    clrrwi r30, r7, 2
-    subf r5, r8, r6
-    slwi r8, r7, 2
-    mullw r0, r5, r0
-    lwz r5, 0x4(r4)
-    addze r4, r12
-    lwz r6, 0x20(r3)
-    subf r9, r7, r8
-    stw r4, 0xc(r1)
-    subf r8, r10, r7
-    clrrwi r0, r0, 2
-    add r10, r9, r8
-    extlwi r31, r7, 29, 1
-    srawi r11, r11, 2
-    lwz r4, 0x4(r3)
-    lwz r8, 0x14(r3)
-    addi r16, r5, 0x20
-    lwz r9, 0x24(r3)
-    addze r3, r11
-    stw r3, 0x8(r1)
-    clrrwi r12, r6, 1
-    lwz r3, 0x10(r1)
-    extlwi r14, r6, 30, 1
-    stw r0, 0x18(r1)
-    li r15, 0x0
-    addi r20, r3, 0xc00
-    addi r22, r3, 0x800
-    addi r23, r3, 0x1000
-    addi r24, r3, 0x400
-    clrrwi r3, r10, 2
-    stw r3, 0x14(r1)
-    li r7, 0x0
-    b L_8024A2A8
-L_80249F50:
-    lwz r0, 0xc(r1)
-    mr r3, r8
-    mr r6, r9
-    add r11, r12, r9
-    add r10, r12, r8
-    mtctr r0
-    cmpwi r0, 0x0
-    ble L_8024A288
-L_80249F70:
-    lwz r29, 0x0(r4)
-    lhz r25, 0x0(r6)
-    lhz r0, 0x0(r3)
-    dcbz r5, r15
-    dcbz r16, r15
-    rlwinm r19, r25, 26, 22, 29
-    rlwinm r21, r0, 26, 22, 29
-    clrlslwi r27, r25, 24, 2
-    rlwinm r17, r29, 10, 22, 29
-    rlwinm r25, r29, 18, 22, 29
-    rlwinm r26, r29, 26, 22, 29
-    lfsx f0, r18, r17
-    lfsx f3, r18, r25
-    clrlslwi r28, r0, 24, 2
-    lfsx f6, r23, r19
-    clrlslwi r29, r29, 24, 2
-    ps_merge11 f1, f0, f3
-    lfsx f7, r24, r21
-    lfsx f5, r20, r19
-    ps_add f6, f6, f7
-    lfsx f4, r22, r21
-    ps_add f8, f1, f5
-    lfsx f0, r18, r26
-    ps_add f9, f1, f4
-    lfsx f3, r18, r29
-    lfsx f5, r23, r27
-    ps_add f6, f1, f6
-    ps_merge11 f2, f0, f3
-    lfsx f7, r24, r28
-    lfsx f3, r20, r27
-    ps_merge10 f10, f12, f8
-    ps_add f5, f5, f7
-    lfsx f0, r22, r28
-    ps_add f3, f2, f3
-    ps_add f4, f2, f5
-    ps_merge00 f5, f6, f9
-    ps_merge10 f11, f12, f3
-    ps_add f0, f2, f0
-    ps_merge11 f7, f12, f8
-    ps_merge11 f3, f12, f3
-    ps_merge00 f8, f4, f0
-    ps_merge11 f6, f6, f9
-    ps_merge11 f0, f4, f0
-    psq_st f10, 0x0(r5), 0, 4
-    psq_st f7, 0x2(r5), 0, 4
-    psq_st f11, 0x4(r5), 0, 4
-    psq_st f3, 0x6(r5), 0, 4
-    psq_st f5, 0x0(r16), 0, 4
-    psq_st f6, 0x2(r16), 0, 4
-    psq_st f8, 0x4(r16), 0, 4
-    psq_st f0, 0x6(r16), 0, 4
-    clrlwi r26, r0, 24
-    lwzx r29, r4, r30
-    lfsx f5, r20, r19
-    rlwinm r17, r29, 10, 22, 29
-    rlwinm r0, r29, 18, 22, 29
-    lfsx f0, r18, r17
-    extrwi r25, r29, 8, 16
-    lfsx f4, r22, r21
-    lfsx f6, r23, r19
-    lfsx f7, r24, r21
-    lfsx f3, r18, r0
-    ps_merge11 f1, f0, f3
-    slwi r19, r25, 2
-    clrlslwi r0, r29, 24, 2
-    ps_add f6, f6, f7
-    slwi r17, r26, 2
-    lfsx f0, r18, r19
-    ps_add f8, f1, f5
-    lfsx f3, r18, r0
-    lfsx f5, r23, r27
-    ps_add f6, f1, f6
-    ps_merge11 f2, f0, f3
-    lfsx f7, r24, r17
-    ps_add f5, f5, f7
-    lfsx f3, r20, r27
-    lfsx f0, r22, r17
-    ps_add f9, f1, f4
-    ps_add f3, f2, f3
-    ps_add f4, f2, f5
-    ps_merge00 f5, f6, f9
-    ps_merge10 f11, f12, f3
-    ps_add f0, f2, f0
-    ps_merge10 f10, f12, f8
-    ps_merge11 f7, f12, f8
-    ps_merge00 f8, f4, f0
-    ps_merge11 f3, f12, f3
-    ps_merge11 f6, f6, f9
-    ps_merge11 f0, f4, f0
-    psq_st f10, 0x8(r5), 0, 4
-    psq_st f7, 0xa(r5), 0, 4
-    psq_st f11, 0xc(r5), 0, 4
-    psq_st f3, 0xe(r5), 0, 4
-    psq_st f5, 0x8(r16), 0, 4
-    psq_st f6, 0xa(r16), 0, 4
-    psq_st f8, 0xc(r16), 0, 4
-    psq_st f0, 0xe(r16), 0, 4
-    lwzux r29, r4, r31
-    lhz r0, 0x0(r10)
-    rlwinm r19, r29, 10, 22, 29
-    rlwinm r27, r29, 18, 22, 29
-    rlwinm r17, r0, 26, 22, 29
-    lhz r25, 0x0(r11)
-    clrlslwi r21, r0, 24, 2
-    lfsx f0, r18, r19
-    rlwinm r0, r25, 26, 22, 29
-    lfsx f3, r18, r27
-    lfsx f6, r23, r0
-    clrlslwi r25, r25, 24, 2
-    lfsx f7, r24, r17
-    ps_merge11 f1, f0, f3
-    lfsx f5, r20, r0
-    rlwinm r26, r29, 26, 22, 29
-    ps_add f6, f6, f7
-    clrlslwi r28, r29, 24, 2
-    ps_add f8, f1, f5
-    lfsx f4, r22, r17
-    lfsx f0, r18, r26
-    ps_add f6, f1, f6
-    lfsx f3, r18, r28
-    ps_add f9, f1, f4
-    lfsx f5, r23, r25
-    ps_merge10 f10, f12, f8
-    ps_merge11 f2, f0, f3
-    lfsx f7, r24, r21
-    lfsx f3, r20, r25
-    ps_add f5, f5, f7
-    lfsx f0, r22, r21
-    ps_add f3, f2, f3
-    ps_add f0, f2, f0
-    ps_add f4, f2, f5
-    ps_merge10 f11, f12, f3
-    ps_merge11 f7, f12, f8
-    ps_merge00 f5, f6, f9
-    ps_merge00 f8, f4, f0
-    ps_merge11 f3, f12, f3
-    ps_merge11 f6, f6, f9
-    ps_merge11 f0, f4, f0
-    psq_st f10, 0x10(r5), 0, 4
-    psq_st f7, 0x12(r5), 0, 4
-    psq_st f11, 0x14(r5), 0, 4
-    psq_st f3, 0x16(r5), 0, 4
-    psq_st f5, 0x10(r16), 0, 4
-    psq_st f6, 0x12(r16), 0, 4
-    psq_st f8, 0x14(r16), 0, 4
-    psq_st f0, 0x16(r16), 0, 4
-    lwzx r29, r4, r30
-    lfsx f6, r23, r0
-    rlwinm r26, r29, 10, 22, 29
-    rlwinm r19, r29, 18, 22, 29
-    lfsx f0, r18, r26
-    rlwinm r26, r29, 26, 22, 29
-    lfsx f3, r18, r19
-    clrlslwi r19, r29, 24, 2
-    lfsx f7, r24, r17
-    ps_merge11 f1, f0, f3
-    lfsx f5, r20, r0
-    ps_add f6, f6, f7
-    lfsx f4, r22, r17
-    lfsx f0, r18, r26
-    ps_add f8, f1, f5
-    lfsx f3, r18, r19
-    ps_add f6, f1, f6
-    lfsx f5, r23, r25
-    ps_add f9, f1, f4
-    ps_merge11 f2, f0, f3
-    lfsx f7, r24, r21
-    ps_merge10 f10, f12, f8
-    lfsx f3, r20, r25
-    ps_add f5, f5, f7
-    lfsx f0, r22, r21
-    ps_add f3, f2, f3
-    ps_add f0, f2, f0
-    ps_add f4, f2, f5
-    ps_merge10 f11, f12, f3
-    ps_merge11 f7, f12, f8
-    ps_merge00 f5, f6, f9
-    ps_merge00 f8, f4, f0
-    ps_merge11 f3, f12, f3
-    ps_merge11 f6, f6, f9
-    ps_merge11 f0, f4, f0
-    psq_st f10, 0x18(r5), 0, 4
-    psq_st f7, 0x1a(r5), 0, 4
-    psq_st f11, 0x1c(r5), 0, 4
-    psq_st f3, 0x1e(r5), 0, 4
-    psq_st f5, 0x18(r16), 0, 4
-    psq_st f6, 0x1a(r16), 0, 4
-    psq_st f8, 0x1c(r16), 0, 4
-    psq_st f0, 0x1e(r16), 0, 4
-    addi r4, r4, 0x4
-    subf r4, r31, r4
-    addi r5, r5, 0x40
-    addi r16, r16, 0x40
-    addi r3, r3, 0x2
-    addi r10, r10, 0x2
-    addi r6, r6, 0x2
-    addi r11, r11, 0x2
-    bdnz L_80249F70
-L_8024A288:
-    lwz r0, 0x14(r1)
-    add r8, r8, r14
-    add r9, r9, r14
-    addi r7, r7, 0x1
-    add r4, r4, r0
-    lwz r0, 0x18(r1)
-    add r5, r5, r0
-    add r16, r16, r0
-L_8024A2A8:
-    lwz r0, 0x8(r1)
-    cmpw r7, r0
-    blt L_80249F50
-    lwz r3, 0x10(r1)
-    lwz r0, 0x1400(r3)
-    mtspr 916, r0
-    addi r11, r1, 0x70
-    bl _restgpr_14
-    lwz r0, 0x74(r1)
-    mtlr r0
-    addi r1, r1, 0x70
-    blr
+/* fn_80249E70: YUV -> RGBA8 4x4-tile converter (paired-single tables lbl_8046C500..; GQR4 saved in lbl_8046D900).
+   Recipe (rf5/rf6): peephole + scheduling on, opt_propagation off, opt_lifetimes off; one named register variable per
+   target register, declared in colour order (v14 before v12); ps ops as one asm statement each on register variables
+   (ps_merge10 results on physical f10/f11); hidden 100-instruction block splits placed with dead `fpad = x0;` stores
+   (33 at the loop top, 2 before `v19 = v25 << 2`). The source/destination descriptors are `__restrict` pointer
+   parameters: their loads then carry no alias edge from the GQR-save store, so mtgqr precedes the first load.
+   ny is computed before the table pointers (its addze issues before the anchor reload); yadv/dadv are plain
+   expressions with `x = *(s32 *)&x` keepers (yadv's keeper last: vreg numbering gives the 20/24 spill slots). */
+#pragma push
+#pragma peephole on
+#pragma scheduling on
+#pragma opt_propagation off
+#pragma opt_lifetimes off
+void fn_80249E70(u32 * __restrict arg0, u32 * __restrict arg1, s32* arg2) {
+    register u32 v0, v3, v4, v5, v6, v7, v8, v9, v10, v11, v14, v12, v31, v30, v29, v28, v27, v26, v25, v24, v23, v22, v21,
+        v20, v19, v18, v17, v16, v15;
+    register s32 j;
+    f32 fpad;
+    register f32 x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12;
+    s32 nx, ny, yadv, dadv;
+    v3 = (u32)arg0;
+    v4 = (u32)arg1;
+    x12 = lbl_803CE960[0];
+    asm { mfspr v0, 916 }
+    lbl_8046D900[0] = v0;
+    v6 = 4;
+    v6 = v6 | 0x40000;
+    asm { mtspr 916, v6 }
+    v7 = arg0[4];
+    v0 = 16;
+    v8 = arg1[2];
+    v6 = arg1[4];
+    v5 = v6 - v8;
+    v18 = (u32)lbl_8046C500;
+    v10 = arg0[2];
+    v30 = v7 & ~3;
+    v0 = (s32)v5 * (s32)v0;
+    v5 = arg1[1];
+    v31 = (v7 << 1) & ~7;
+    v8 = v7 << 2;
+    v11 = arg1[3];
+    v9 = v8 - v7;
+    v8 = v7 - v10;
+    v4 = (s32)v10 / 4;
+    v10 = v9 + v8;
+    v6 = arg0[8];
+    v16 = v5 + 32;
+    nx = v4;
+    v4 = arg0[1];
+    v8 = arg0[5];
+    v12 = v6 & ~1;
+    v9 = arg0[9];
+    v3 = (s32)v11 / 4;
+    ny = v3;
+    v20 = (u32)lbl_8046D100;
+    v22 = (u32)lbl_8046CD00;
+    v23 = (u32)lbl_8046D500;
+    v15 = 0;
+    v14 = (v6 << 1) & ~3;
+    v24 = (u32)lbl_8046C900;
+    yadv = v10 & ~3;
+    dadv = v0 & ~3;
+    dadv = *(s32 *)&dadv;
+    yadv = *(s32 *)&yadv;
+    for (v7 = 0; (s32)v7 < ny; v7++) {
+        v3 = v8;
+        v6 = v9;
+        v11 = v12 + v9;
+        v10 = v12 + v8;
+        for (j = 0; j < nx; j++) {
+            v29 = *(u32 *)(v4);
+            fpad = x0;
+            fpad = x0;
+            fpad = x0;
+            fpad = x0;
+            fpad = x0;
+            fpad = x0;
+            fpad = x0;
+            fpad = x0;
+            fpad = x0;
+            fpad = x0;
+            fpad = x0;
+            fpad = x0;
+            fpad = x0;
+            fpad = x0;
+            fpad = x0;
+            fpad = x0;
+            fpad = x0;
+            fpad = x0;
+            fpad = x0;
+            fpad = x0;
+            fpad = x0;
+            fpad = x0;
+            fpad = x0;
+            fpad = x0;
+            fpad = x0;
+            fpad = x0;
+            fpad = x0;
+            fpad = x0;
+            fpad = x0;
+            fpad = x0;
+            fpad = x0;
+            fpad = x0;
+            fpad = x0;
+            v25 = *(u16 *)(v6);
+            v0 = *(u16 *)(v3);
+            __dcbz((void *)v5, v15);
+            __dcbz((void *)v16, v15);
+            v19 = (v25 >> 6) & 0x3FC;
+            v21 = (v0 >> 6) & 0x3FC;
+            v27 = (v25 << 2) & 0x3FC;
+            v17 = (v29 >> 22) & 0x3FC;
+            v25 = (v29 >> 14) & 0x3FC;
+            v26 = (v29 >> 6) & 0x3FC;
+            x0 = *(f32 *)(v18 + v17);
+            x3 = *(f32 *)(v18 + v25);
+            v28 = (v0 << 2) & 0x3FC;
+            x6 = *(f32 *)(v23 + v19);
+            v29 = (v29 << 2) & 0x3FC;
+            asm { ps_merge11 x1, x0, x3 }
+            x7 = *(f32 *)(v24 + v21);
+            x5 = *(f32 *)(v20 + v19);
+            asm { ps_add x6, x6, x7 }
+            x4 = *(f32 *)(v22 + v21);
+            asm { ps_add x8, x1, x5 }
+            x0 = *(f32 *)(v18 + v26);
+            asm { ps_add x9, x1, x4 }
+            x3 = *(f32 *)(v18 + v29);
+            x5 = *(f32 *)(v23 + v27);
+            asm { ps_add x6, x1, x6 }
+            asm { ps_merge11 x2, x0, x3 }
+            x7 = *(f32 *)(v24 + v28);
+            x3 = *(f32 *)(v20 + v27);
+            asm { ps_merge10 f10, x12, x8 }
+            asm { ps_add x5, x5, x7 }
+            x0 = *(f32 *)(v22 + v28);
+            asm { ps_add x3, x2, x3 }
+            asm { ps_add x4, x2, x5 }
+            asm { ps_merge00 x5, x6, x9 }
+            asm { ps_merge10 f11, x12, x3 }
+            asm { ps_add x0, x2, x0 }
+            asm { ps_merge11 x7, x12, x8 }
+            asm { ps_merge11 x3, x12, x3 }
+            asm { ps_merge00 x8, x4, x0 }
+            asm { ps_merge11 x6, x6, x9 }
+            asm { ps_merge11 x0, x4, x0 }
+            asm { psq_st f10, 0(v5), 0, 4 }
+            asm { psq_st x7, 2(v5), 0, 4 }
+            asm { psq_st f11, 4(v5), 0, 4 }
+            asm { psq_st x3, 6(v5), 0, 4 }
+            asm { psq_st x5, 0(v16), 0, 4 }
+            asm { psq_st x6, 2(v16), 0, 4 }
+            asm { psq_st x8, 4(v16), 0, 4 }
+            asm { psq_st x0, 6(v16), 0, 4 }
+            v26 = v0 & 0xFF;
+            v29 = *(u32 *)(v4 + v30);
+            x5 = *(f32 *)(v20 + v19);
+            v17 = (v29 >> 22) & 0x3FC;
+            v0 = (v29 >> 14) & 0x3FC;
+            x0 = *(f32 *)(v18 + v17);
+            v25 = (v29 >> 8) & 0xFF;
+            x4 = *(f32 *)(v22 + v21);
+            x6 = *(f32 *)(v23 + v19);
+            x7 = *(f32 *)(v24 + v21);
+            x3 = *(f32 *)(v18 + v0);
+            fpad = x0;
+            fpad = x0;
+            v19 = v25 << 2;
+            asm { ps_merge11 x1, x0, x3 }
+            v0 = (v29 << 2) & 0x3FC;
+            asm { ps_add x6, x6, x7 }
+            v17 = v26 << 2;
+            x0 = *(f32 *)(v18 + v19);
+            asm { ps_add x8, x1, x5 }
+            x3 = *(f32 *)(v18 + v0);
+            x5 = *(f32 *)(v23 + v27);
+            asm { ps_add x6, x1, x6 }
+            asm { ps_merge11 x2, x0, x3 }
+            x7 = *(f32 *)(v24 + v17);
+            asm { ps_add x5, x5, x7 }
+            x3 = *(f32 *)(v20 + v27);
+            x0 = *(f32 *)(v22 + v17);
+            asm { ps_add x9, x1, x4 }
+            asm { ps_add x3, x2, x3 }
+            asm { ps_add x4, x2, x5 }
+            asm { ps_merge00 x5, x6, x9 }
+            asm { ps_merge10 f11, x12, x3 }
+            asm { ps_add x0, x2, x0 }
+            asm { ps_merge10 f10, x12, x8 }
+            asm { ps_merge11 x7, x12, x8 }
+            asm { ps_merge00 x8, x4, x0 }
+            asm { ps_merge11 x3, x12, x3 }
+            asm { ps_merge11 x6, x6, x9 }
+            asm { ps_merge11 x0, x4, x0 }
+            asm { psq_st f10, 8(v5), 0, 4 }
+            asm { psq_st x7, 10(v5), 0, 4 }
+            asm { psq_st f11, 12(v5), 0, 4 }
+            asm { psq_st x3, 14(v5), 0, 4 }
+            asm { psq_st x5, 8(v16), 0, 4 }
+            asm { psq_st x6, 10(v16), 0, 4 }
+            asm { psq_st x8, 12(v16), 0, 4 }
+            asm { psq_st x0, 14(v16), 0, 4 }
+            v4 += v31;
+            v29 = *(u32 *)v4;
+            v0 = *(u16 *)(v10);
+            v19 = (v29 >> 22) & 0x3FC;
+            v27 = (v29 >> 14) & 0x3FC;
+            v17 = (v0 >> 6) & 0x3FC;
+            v25 = *(u16 *)(v11);
+            v21 = (v0 << 2) & 0x3FC;
+            x0 = *(f32 *)(v18 + v19);
+            v0 = (v25 >> 6) & 0x3FC;
+            x3 = *(f32 *)(v18 + v27);
+            x6 = *(f32 *)(v23 + v0);
+            v25 = (v25 << 2) & 0x3FC;
+            x7 = *(f32 *)(v24 + v17);
+            asm { ps_merge11 x1, x0, x3 }
+            x5 = *(f32 *)(v20 + v0);
+            v26 = (v29 >> 6) & 0x3FC;
+            asm { ps_add x6, x6, x7 }
+            v28 = (v29 << 2) & 0x3FC;
+            asm { ps_add x8, x1, x5 }
+            x4 = *(f32 *)(v22 + v17);
+            x0 = *(f32 *)(v18 + v26);
+            asm { ps_add x6, x1, x6 }
+            x3 = *(f32 *)(v18 + v28);
+            asm { ps_add x9, x1, x4 }
+            x5 = *(f32 *)(v23 + v25);
+            asm { ps_merge10 f10, x12, x8 }
+            asm { ps_merge11 x2, x0, x3 }
+            x7 = *(f32 *)(v24 + v21);
+            x3 = *(f32 *)(v20 + v25);
+            asm { ps_add x5, x5, x7 }
+            x0 = *(f32 *)(v22 + v21);
+            asm { ps_add x3, x2, x3 }
+            asm { ps_add x0, x2, x0 }
+            asm { ps_add x4, x2, x5 }
+            asm { ps_merge10 f11, x12, x3 }
+            asm { ps_merge11 x7, x12, x8 }
+            asm { ps_merge00 x5, x6, x9 }
+            asm { ps_merge00 x8, x4, x0 }
+            asm { ps_merge11 x3, x12, x3 }
+            asm { ps_merge11 x6, x6, x9 }
+            asm { ps_merge11 x0, x4, x0 }
+            asm { psq_st f10, 16(v5), 0, 4 }
+            asm { psq_st x7, 18(v5), 0, 4 }
+            asm { psq_st f11, 20(v5), 0, 4 }
+            asm { psq_st x3, 22(v5), 0, 4 }
+            asm { psq_st x5, 16(v16), 0, 4 }
+            asm { psq_st x6, 18(v16), 0, 4 }
+            asm { psq_st x8, 20(v16), 0, 4 }
+            asm { psq_st x0, 22(v16), 0, 4 }
+            v29 = *(u32 *)(v4 + v30);
+            x6 = *(f32 *)(v23 + v0);
+            v26 = (v29 >> 22) & 0x3FC;
+            v19 = (v29 >> 14) & 0x3FC;
+            x0 = *(f32 *)(v18 + v26);
+            v26 = (v29 >> 6) & 0x3FC;
+            x3 = *(f32 *)(v18 + v19);
+            v19 = (v29 << 2) & 0x3FC;
+            x7 = *(f32 *)(v24 + v17);
+            asm { ps_merge11 x1, x0, x3 }
+            x5 = *(f32 *)(v20 + v0);
+            asm { ps_add x6, x6, x7 }
+            x4 = *(f32 *)(v22 + v17);
+            x0 = *(f32 *)(v18 + v26);
+            asm { ps_add x8, x1, x5 }
+            x3 = *(f32 *)(v18 + v19);
+            asm { ps_add x6, x1, x6 }
+            x5 = *(f32 *)(v23 + v25);
+            asm { ps_add x9, x1, x4 }
+            asm { ps_merge11 x2, x0, x3 }
+            x7 = *(f32 *)(v24 + v21);
+            asm { ps_merge10 f10, x12, x8 }
+            x3 = *(f32 *)(v20 + v25);
+            asm { ps_add x5, x5, x7 }
+            x0 = *(f32 *)(v22 + v21);
+            asm { ps_add x3, x2, x3 }
+            asm { ps_add x0, x2, x0 }
+            asm { ps_add x4, x2, x5 }
+            asm { ps_merge10 f11, x12, x3 }
+            asm { ps_merge11 x7, x12, x8 }
+            asm { ps_merge00 x5, x6, x9 }
+            asm { ps_merge00 x8, x4, x0 }
+            asm { ps_merge11 x3, x12, x3 }
+            asm { ps_merge11 x6, x6, x9 }
+            asm { ps_merge11 x0, x4, x0 }
+            asm { psq_st f10, 24(v5), 0, 4 }
+            asm { psq_st x7, 26(v5), 0, 4 }
+            asm { psq_st f11, 28(v5), 0, 4 }
+            asm { psq_st x3, 30(v5), 0, 4 }
+            asm { psq_st x5, 24(v16), 0, 4 }
+            asm { psq_st x6, 26(v16), 0, 4 }
+            asm { psq_st x8, 28(v16), 0, 4 }
+            asm { psq_st x0, 30(v16), 0, 4 }
+            v4 = v4 + 4;
+            v4 = v4 - v31;
+            v5 = v5 + 64;
+            v16 = v16 + 64;
+            v3 = v3 + 2;
+            v10 = v10 + 2;
+            v6 = v6 + 2;
+            v11 = v11 + 2;
+        }
+        v8 = v8 + v14;
+        v9 = v9 + v14;
+        v4 = v4 + yadv;
+        v5 = v5 + dadv;
+        v16 = v16 + dadv;
+    }
+    v0 = lbl_8046D900[0];
+    asm { mtspr 916, v0 }
 }
+#pragma pop
 
 void _savegpr_14(void);
 void _restgpr_14(void);
