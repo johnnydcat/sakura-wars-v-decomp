@@ -1,8 +1,6 @@
 /* Functions from 0x80187CF0 to 0x80188938, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "ActorSpawnVt.h"
-
 void *fn_8000D760(s32);
 
 extern void *lbl_8056FFBC;
@@ -12,7 +10,9 @@ extern s32 lbl_8056FF68;
 extern void *lbl_8056FF88;
 
 extern void *lbl_80405310[];
-extern const f32 lbl_80573310; extern const f32 lbl_80573314; extern const f32 lbl_80573318;
+extern const f32 lbl_80573310;
+extern const f32 lbl_80573314;
+extern const f32 lbl_80573318;
 extern void *lbl_8056FF40;
 extern const char lbl_803C21B0[];
 s32 fn_801C128C(void *);
@@ -430,9 +430,12 @@ void fn_801880A0(void *arg0, u32 arg1) {
 }
 
 void fn_80188148(void *arg0) {
- extern void *lbl_8056FFBC,*lbl_8056FF30,*lbl_8056FFE8;
+ extern void *lbl_8056FFBC;
+ extern void *lbl_8056FF30;
+ extern void *lbl_8056FFE8;
  extern s32 lbl_8056FF68;
- extern const f32 lbl_80573310; extern const f32 lbl_80573314;
+ extern const f32 lbl_80573310;
+ extern const f32 lbl_80573314;
  M2C_UNK fn_8039E28C(s32);
  M2C_UNK fn_8039E9C0(s32,s32,s32);
  M2C_UNK fn_8039E750(void *,void *,void *);
@@ -478,9 +481,12 @@ M2C_UNK fn_8039E750(void *,void *,void *);
 f32 fn_803A10FC(f32 *,void *);
 M2C_UNK fn_803A1100(struct Quat *,struct Quat *);
 f32 fn_803A1194(struct Quat *);
-extern s32 lbl_8056FF68,lbl_805709A0;
+extern s32 lbl_8056FF68;
+extern s32 lbl_805709A0;
 extern void *lbl_8056FFBC;
-extern const f32 lbl_80573310; extern const f32 lbl_80573314; extern const f32 lbl_8057331C;
+extern const f32 lbl_80573310;
+extern const f32 lbl_80573314;
+extern const f32 lbl_8057331C;
 
     f32 sp8[12];
     f32 temp_f1;
@@ -749,8 +755,6 @@ M2C_UNK fn_8019A2F0(void *arg0, s32 arg1);
 void fn_8019A3D0(void *arg0, s32 arg1);
 
 const char lbl_803C2BB0[];
-
-#include "ActorSpawnVt.h"
 
 M2C_UNK fn_8000ED4C(char *, ...);
 

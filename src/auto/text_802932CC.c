@@ -25,25 +25,10 @@ inline void *operator new(unsigned long, Big80293760 &p) { return &p; }
 
 #pragma cplusplus reset
 
-/* nw4r::math (math_arithmetic.cpp, math_triangular.cpp, math_types.cpp) in the source form of the CC0 nw4r decomps:
-   FrSqrt / MTX44Identity as in doldecomp_ogws, SinFIdx / CosFIdx / SinCosFIdx as in doldecomp_mkw (this nw4r loops
-   while > 65536), AtanFIdx as in ogws/mkw. MTX34RotXYZFIdx is this nw4r version's paired-single form (no decomp has
-   it); it is written the same way as ogws's MTX44Identity: a C function whose body is one asm block on register
-   variables (the compiler allocates them and schedules the block together with the frame set-up). */
-#include "nw4r_math_inl.h"
-
- /* nw4r::math::detail::gSinCosTbl */
- /* sArcTanTbl */
+/* nw4r::math::FrSqrt (math_arithmetic.cpp), in the source form of the CC0 nw4r decomps (as in doldecomp_ogws). */
 extern const f32 lbl_80574F78; /* 0.5f */
 extern const f32 lbl_80574F7C; /* 3.0f */
- /* 65536.0f */
- /* 0.0f */
 
- /* 0.0f */
- /* 1.0f */
- /* {65536.0f, 65536.0f} */
-
-/* nw4r::math::FrSqrt */
 f32 fn_802932D0(register f32 x) {
     register f32 rsqrt;
     register f32 c_half = lbl_80574F78, c_three = lbl_80574F7C;
@@ -59,18 +44,6 @@ f32 fn_802932D0(register f32 x) {
 
     return work1;
 }
-
-/* nw4r::math::SinFIdx */
-
-/* nw4r::math::CosFIdx */
-
-/* nw4r::math::SinCosFIdx (paired-single asm block in nw4r itself) */
-
-/* nw4r::math::AtanFIdx with its inline AtanFIdx_ */
-
-/* nw4r::math::MTX34RotXYZFIdx (paired-single version: three table lookups, then the rotation matrix) */
-
-/* nw4r::math::MTX44Identity */
 
 const f32 lbl_80574F78 = 0.5f;  /* 0x80574F78 */
 const f32 lbl_80574F7C = 3.0f;  /* 0x80574F7C */

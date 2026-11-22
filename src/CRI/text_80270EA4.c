@@ -16,7 +16,8 @@ return 1;
 }
 
 typedef struct CriAudioHeader7169C { u8 version, protection, bitrate, rate, padding, privateBit, mode, modeExt, copyrightBit, originalBit, emphasis; } CriAudioHeader7169C;
-extern const s32 lbl_803D1850[],lbl_803D1860[];
+extern const s32 lbl_803D1850[];
+extern const s32 lbl_803D1860[];
 extern u8 lbl_804761B8[];
 extern CriAudioHeader7169C lbl_804769B8;
 extern void *const lbl_803D1778[];
@@ -128,26 +129,11 @@ typedef struct { u8 data[0x894]; } Unk802720B4Copy;
 
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 
-#include "stdarg.h"
-
 s32 fn_80230D1C(void *arg0);
 
 void fn_802316D0(void *arg0,s32 arg1);
 
 s32 fn_80257470(s32 arg0, s32 arg1, s32 arg2);
-
-/* CRI Sofdec, MPEG video: the 8x8 block decoders (fn_802609C4 and fn_80264004 intra, fn_80267624 non-intra). The coefficient
-   VLCs are MPEG-2 tabost cases decode one or two whole codes, the
-   EOB ("10") after a coefficient included. mpv (r3): bit reader at 0x980..0x98C, VLC tables 0x990..0x9A8, scan
-   order 0x9AC, IDCT prescale 0x9B4. prm (r4): run/level/sign/length of the last code (0x0..0xC), first and last
-   scan position (0x10, 0x14), coefficients (0x1C), quantiser matrix (0x20) and scale (0x24). Returns the last
-   position, negated when the block has more than one coefficient. */
-
-/* the dequantised (forced odd) coefficient of a constant level factor f = 2 * level + 1 at prm->last */
-
-/* the same for the decoded run/level/sign in prm */
-
-/* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
 
 void fn_8026C298(void *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *arg4);
 
@@ -158,7 +144,7 @@ s32 fn_8026D4B4(s32 arg0,s32 size,s32 mask);
 s32 fn_8026DE10(void);
 
 s32 fn_8026DFA8(s32 *arg0);
-/* sfadxt's .rodata: its handler table (the pool ls) and an 18-byte zero header */
+/* sfadxt's .rodata: its handler table (the pool base of the file's literals) and an 18-byte zero header */
 
 s32 fn_8026E334(const void *input);
 
@@ -552,7 +538,8 @@ s32 fn_80271B58(s32 arg0, s32 arg1, void *arg2) {
 
 s32 fn_80271C88(s32 arg0,s32 arg1,void *arg2);
 s32 fn_80271C88(s32 arg0,s32 arg1,void *arg2) {
-extern const s32 lbl_803D1828[10]; extern u8 lbl_803D1C28[];
+extern const s32 lbl_803D1828[10];
+extern u8 lbl_803D1C28[];
 u8 *p; u8 b7,b4,b5,b6,b8,b9,b10,b11,type; s32 size,offset;
 while(arg1>0) {
 p=(u8*)fn_8026D4B4(arg0,arg1,0x40000);

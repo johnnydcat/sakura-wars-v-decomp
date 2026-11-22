@@ -1,7 +1,6 @@
 /* Functions from 0x801B9B68 to 0x801B9E38, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "ActorSpawnVt.h"
 /* first declared in a C region of the file this was cut from: keeps C linkage */
 
 void *fn_8000D760(s32);
@@ -230,7 +229,6 @@ s32 fn_8019F1A4(void *arg0, u32 arg1);
 
 extern "C" const char lbl_803C2BB0[];
 
-#include "ActorSpawnVt.h"
 extern "C" void fn_801A5B68(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
 extern "C" void fn_801B3A84(void *arg0, s32 arg1);

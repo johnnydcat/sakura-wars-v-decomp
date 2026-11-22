@@ -14,7 +14,13 @@ char lbl_80471C88[0x100] = {0};  /* +0x3558: message */
 extern const u8 lbl_803CFFB0[];
 /* .rodata of this file (0x803CFC88-0x803D0370) */
 const u8 lbl_803CFC88[0x54] = {0x0A,0x4D,0x57,0x53,0x46,0x44,0x2F,0x57,0x49,0x49,0x20,0x56,0x65,0x72,0x2E,0x34,0x2E,0x39,0x35,0x20,0x42,0x75,0x69,0x6C,0x64,0x3A,0x4F,0x63,0x74,0x20,0x32,0x38,0x20,0x32,0x30,0x30,0x39,0x20,0x32,0x31,0x3A,0x31,0x33,0x3A,0x33,0x31,0x0A,0x00,0x41,0x70,0x70,0x65,0x6E,0x64,0x3A,0x20,0x4D,0x57,0x34,0x33,0x30,0x32,0x20,0x57,0x49,0x49,0x33,0x30,0x4A,0x75,0x6C,0x32,0x30,0x30,0x38,0x50,0x61,0x74,0x63,0x68,0x30,0x34,0x0A,0x00};
-extern const u8 lbl_803D1B98[], lbl_803D1BD8[], lbl_803D1C28[], lbl_803D1FC0[], lbl_803D1778[], lbl_803D17E8[], lbl_803D1F80[];
+extern const u8 lbl_803D1B98[];
+extern const u8 lbl_803D1BD8[];
+extern const u8 lbl_803D1C28[];
+extern const u8 lbl_803D1FC0[];
+extern const u8 lbl_803D1778[];
+extern const u8 lbl_803D17E8[];
+extern const u8 lbl_803D1F80[];
 const void *const lbl_803CFCDC[15] = {lbl_803D1B98, lbl_803D1BD8, lbl_803D1C28, lbl_803D1FC0, lbl_803D1778, lbl_803D17E8, lbl_803D1F80, 0, 0, 0, 0, 0, 0, 0, 0};
 const struct { const void *const *table; s32 a, b; } lbl_803CFD18 = { lbl_803CFCDC, 0xEA24, 0x690 };
 const u8 lbl_803CFD24[0xF] = {0x6D,0x77,0x50,0x6C,0x79,0x49,0x6E,0x69,0x74,0x53,0x66,0x64,0x46,0x78,0x00};
@@ -70,8 +76,6 @@ M2C_FIELD(*(void **)obj,void (**)(void *),0xC)(obj);
 }
 }
 }
-
-#include "stdarg.h"
 
 typedef struct HookCallback {
     /* 0x00 */ void (*fn)(s32);
@@ -357,19 +361,6 @@ s32 fn_80253E64(s32 arg0);
 void fn_8025446C(s32 arg0);
 
 void fn_80254510(void *arg0, s32 arg1);
-
-/* CRI Sofdec, MPEG video: the 8x8 block decoders (fn_802609C4 and fn_80264004 intra, fn_80267624 non-intra). The coefficient
-   VLCs are MPEG-2 table B.14; the switch takes the next 8 bits, so most cases decode one or two whole codes, the
-   EOB ("10") after a coefficient included. mpv (r3): bit reader at 0x980..0x98C, VLC tables 0x990..0x9A8, scan
-   order 0x9AC, IDCT prescale 0x9B4. prm (r4): run/level/sign/length of the last code (0x0..0xC), first and last
-   scan position (0x10, 0x14), coefficients (0x1C), quantiser matrix (0x20) and scale (0x24). Returns the last
-   position, negated when the block has more than one coefficient. */
-
-/* the dequantised (forced odd) coefficient of a constant level factor f = 2 * level + 1 at prm->last */
-
-/* the same for the decoded run/level/sign in prm */
-
-/* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
 
 #pragma cplusplus on
 extern "C" {

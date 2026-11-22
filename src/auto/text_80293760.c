@@ -1,4 +1,4 @@
-/* Functions from 0x80293760 to 0x802948D8, a part of text_802932CC.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x80293760 to 0x80294920, a part of text_802932CC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* ---- data moved from dtk auto units (datagen.py) ---- */
 /* ===== .bss : 0x8048BAA0-0x8048BEB0 (auto/text_80293760.c) ===== */
@@ -68,7 +68,7 @@ static inline f32 fn_lerpCurrent3C(const u8 *arg0) {
     return *(const f32 *)(arg0 + 0x3C) + ((f32)cur * (*(const f32 *)(arg0 + 0x40) - *(const f32 *)(arg0 + 0x3C))) / (f32)max;
 }
 
-/* nw4rpe). fn_80293760 is an
+/* nw4r::snd::detail::AxManager::AxManager() (zeldaret ss shape, without the newer mSrcType). fn_80293760 is an
    ldscript.tpl alias of this constructor; the FxList element ctor/dtor are this file's fn_80293970/fn_80293990. */
 struct AxNonCopyable80293760 {
     AxNonCopyable80293760() {}

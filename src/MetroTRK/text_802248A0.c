@@ -2,8 +2,6 @@
 /* Functions from 0x802248A0 to 0x80224B18, a part of text_80224880.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "stdarg.h"
-
 /* .bss 0x8044C030-0x8044C550: the receive buffer and its circle buffer */
 u8 lbl_8044C030[0x500] = {0};
 u8 lbl_8044C530[0x20] = {0};
@@ -36,7 +34,6 @@ s32 gdev_cc_close(void) {
     return 0;
 }
 
-#pragma use_lmw_stmw on
 s32 gdev_cc_read(void *arg0, s32 arg1) {
     s32 fn_80214964(void);
     s32 fn_80214A08(void *, s32);

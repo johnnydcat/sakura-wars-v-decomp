@@ -1,4 +1,4 @@
-/* Functions from 0x80255570 to 0x802559F8, a part of text_80252228.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x80255570 to 0x802560E0, a part of text_80252228.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* .bss of this file (0x80471DA8-0x80471E28), the ROM's objects in its order */
 typedef struct Ptr80255570 { u8 pad[8]; u8 *p; } Ptr80255570;
@@ -29,8 +29,6 @@ M2C_FIELD(*(void **)obj,void (**)(void *),0xC)(obj);
 }
 }
 
-#include "stdarg.h"
-
 typedef struct HookCallback {
     /* 0x00 */ void (*fn)(s32);
     /* 0x04 */ s32 arg;
@@ -44,7 +42,6 @@ s32 fn_80230D1C(void *arg0);
 
 void fn_802316D0(void *arg0,s32 arg1);
 
-#pragma use_lmw_stmw on
 const u8 lbl_803D1258[32] = {
     0xFF, 0xFF, 0x7F, 0xFF, 0x3F, 0xFF, 0x1F, 0xFF, 0x0F, 0xFF, 0x07, 0xFF, 0x03, 0xFF, 0x01, 0xFF,
     0x00, 0xFF, 0x00, 0x7F, 0x00, 0x3F, 0x00, 0x1F, 0x00, 0x0F, 0x00, 0x07, 0x00, 0x03, 0x00, 0x01,
@@ -67,7 +64,12 @@ const u8 lbl_803D12F8[32] = {
 };
 
 void fn_80255570(s32 arg0) {
-extern s32 lbl_804739E4,lbl_804739E8,lbl_804739EC,lbl_804739F0,lbl_804739F4,lbl_804739F8;
+extern s32 lbl_804739E4;
+extern s32 lbl_804739E8;
+extern s32 lbl_804739EC;
+extern s32 lbl_804739F0;
+extern s32 lbl_804739F4;
+extern s32 lbl_804739F8;
 M2C_UNK memcpy(void*,const void*,u32);
 void fn_802864A0(s32*,s32*,u32);
 void fn_802609AC(s32,s32,s32,s32,s32,s32,s32,s32);
@@ -184,19 +186,6 @@ void fn_8025A3C4(s32 *arg0);
 M2C_UNK fn_8025F7F0(s32 *arg0);
 
 void fn_802609AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
-
-/* CRI Sofdec, MPEG video: the 8x8 block decoders (fn_802609C4 and fn_80264004 intra, fn_80267624 non-intra). The coefficient
-   VLCs are MPEG-2 table B.14; the switch takes the next 8 bits, so most cases decode one or two whole codes, the
-   EOB ("10") after a coefficient included. mpv (r3): bit reader at 0x980..0x98C, VLC tables 0x990..0x9A8, scan
-   order 0x9AC, IDCT prescale 0x9B4. prm (r4): run/level/sign/length of the last code (0x0..0xC), first and last
-   scan position (0x10, 0x14), coefficients (0x1C), quantiser matrix (0x20) and scale (0x24). Returns the last
-   position, negated when the block has more than one coefficient. */
-
-/* the dequantised (forced odd) coefficient of a constant level factor f = 2 * level + 1 at prm->last */
-
-/* the same for the decoded run/level/sign in prm */
-
-/* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
 
 void fn_8026B7B4(void);
 void fn_8026B920(void *arg0);

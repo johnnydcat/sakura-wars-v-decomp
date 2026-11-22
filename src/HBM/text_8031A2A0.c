@@ -1,7 +1,8 @@
 /* Functions from 0x8031A2A0 to 0x8031ABBC, a part of text_8031A2A0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-extern u8 lbl_80422AD8[],lbl_80422920[],lbl_804E73C8[],lbl_804E73D8[];
+extern u8 lbl_80422AD8[];
+extern u8 lbl_80422920[];
 #pragma cplusplus on
 struct HBMLayoutD5F0 {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
@@ -424,6 +425,4 @@ s32 fn_8031ABA0(s32 arg0, s32 arg1) {
 M2C_UNK OSCancelAlarm(void *);
 void OSSetAlarmUserData(void *, s32);
 void OSSetAlarm(void *, s64, void (*)(void *, void *));
-
-/* The SDK's fast float-to-u8 cast through the paired-single quantiser (GQR2), as in the SS decomp's OSFastCast.h (CC0). */
 

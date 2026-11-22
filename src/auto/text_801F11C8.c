@@ -8,9 +8,6 @@ static inline void SetEffectPosition(void *p, f32 x, f32 y, f32 z, f32 w) {
     M2C_FIELD(p, f32 *, 12) = w;
 }
 
-/* lbl_803C7708[0..0x35F], kept only so the colours below stay at their original
-   offsets (0x370/0x380) from lbl_803C76F8; nothing reads this. */
-
 typedef struct { s32 x, y, z, w; } MoveVector3848;
 
 #pragma cplusplus on
@@ -1433,7 +1430,6 @@ M2C_UNK fn_8039E28C(f32*);
 void fn_8039E338(void*,void*,void*);
 M2C_UNK fn_8039E9C0(f32*,f32*,s32);
 void fn_8039EA04(void*,void*,s32);
-extern f32 lbl_80574478,lbl_80574480,lbl_8057447C,lbl_80574484;
 f32 v[4];
 f32 x;
 u8 *p=arg0,*m=(u8*)arg0+0x204,*pos=(u8*)arg0+0x1E4;

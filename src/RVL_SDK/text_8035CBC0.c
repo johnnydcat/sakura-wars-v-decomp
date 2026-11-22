@@ -6,15 +6,14 @@
 
 #endif
 
-extern u32 lbl_80435928[32], lbl_804359A8[6];
+extern u32 lbl_80435928[32];
+extern u32 lbl_804359A8[6];
 
 f64 fn_802247DC(f32);
 
 s32 OSDisableInterrupts(void);
 
 M2C_UNK OSRestoreInterrupts(s32 arg0);
-
-#include "stdarg.h"
 
 volatile u32 __IPCRegs[8] : 0xCD000000;
 volatile u32 __SIRegs[64] : 0xCD006400;
@@ -51,8 +50,6 @@ typedef struct
 
 s32 __OSReadROM(void *arg0, s32 arg1, s32 arg2);
 
-/* SI transfer compilation settings. */
-
 s32 fn_8035A580(s32 arg0);
 
 void fn_8035A7D0(AxVoice *arg0);
@@ -68,7 +65,8 @@ s32 fn_8035CBC0(void) {
 
 void fn_8035CBD0(void *arg0) {
 M2C_UNK memcpy(void *,void *,s32);
-extern s32 lbl_80570948,lbl_80570958;
+extern s32 lbl_80570948;
+extern s32 lbl_80570958;
 u8 *dst,*src; u32 flags; u32 *p;
 src=(u8*)arg0+0x28;
 lbl_80570958++;
@@ -193,7 +191,12 @@ M2C_FIELD(dst,u16*,294)=M2C_FIELD(src,u16*,294); }
 #pragma global_optimizer off
 
 void fn_8035D120(s32 arg0) {
-extern s32 lbl_80570948,lbl_8057094C,lbl_80570954,lbl_80570958,lbl_8057095C,lbl_80570960;
+extern s32 lbl_80570948;
+extern s32 lbl_8057094C;
+extern s32 lbl_80570954;
+extern s32 lbl_80570958;
+extern s32 lbl_8057095C;
+extern s32 lbl_80570960;
 void fn_8035CBD0(void*);
 M2C_UNK DCFlushRange(void*,s32);
 void DCInvalidateRange(void*,u32);
@@ -300,7 +303,12 @@ void fn_8035D480(void) {
 void fn_8035D4B0(void);
 
 void fn_8035D4B0(void) {
-extern s32 lbl_80570948,lbl_8057094C,lbl_80570950,lbl_80570954,lbl_8057095C,lbl_80570960;
+extern s32 lbl_80570948;
+extern s32 lbl_8057094C;
+extern s32 lbl_80570950;
+extern s32 lbl_80570954;
+extern s32 lbl_8057095C;
+extern s32 lbl_80570960;
 M2C_UNK DCFlushRange(void *,s32);
 u32 n;
 u32 *p;
@@ -513,29 +521,10 @@ s32 fn_8035DB30(void) {
 }
 
 #pragma force_active on
-  /* 0x804FB680 */
 u8 lbl_804FB700[0x7800] = {0};  /* 0x804FB700 */
 u8 lbl_80502F00[0x1800] = {0};  /* 0x80502F00 */
 u8 lbl_80504700[0x8700] = {0};  /* 0x80504700 */
 
-  /* 0x805708F8 */
-  /* 0x805708FC */
-  /* 0x80570900 */
-  /* 0x80570904 */
-   /* 0x8057090C */
-  /* 0x80570910 */
-  /* 0x80570914 */
-  /* 0x80570918 */
-  /* 0x8057091C */
-  /* 0x8057  /* 0x80570924 */
-  /* 0x80570928 */
-  /* 0x8057092C */
-  /* 0x80570930 */
-  /* 0x80570934 */
-  /* 0x80570938 */
-  /* 0x8057093C */
-  /* 0x80570940 */
-  /* 0x80570944 */
 s32 lbl_80570948 = 0;  /* 0x80570948 */
 s32 lbl_8057094C = 0;  /* 0x8057094C */
 s32 lbl_80570950 = 0;  /* 0x80570950 */
@@ -543,7 +532,3 @@ s32 lbl_80570954 = 0;  /* 0x80570954 */
 s32 lbl_80570958 = 0;  /* 0x80570958 */
 s32 lbl_8057095C = 0;  /* 0x8057095C */
 s32 lbl_80570960 = 0;  /* 0x80570960 */
-  /* 0x80570968 */
-  /* 0x8057096C */
-  /* 0x80570970 */
-  /* 0x80570974 */

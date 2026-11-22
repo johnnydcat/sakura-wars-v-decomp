@@ -7,17 +7,11 @@ void fn_803A2F60(s32,s32,s32,s32); void fn_803A2F74(s32,s32,s32,s32); void fn_80
 void fn_803A2F9C(s32,s32,s32,s32); void fn_803A2FB0(s32,s32,s32,s32); void fn_803A2FC4(s32,s32,s32,s32);
 void fn_803A2FD8(s32,s32,s32,s32);
 
-#include "stdarg.h"
-
-/* .rodata 0x803DB588-0x803DB7D0 in ROM order (the lightDefault tables of fn_8039... follow) */
-
 static u8 b1[0x80];
 
 s32 fn_803A4F18(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
 #pragma use_lmw_stmw on
-
- /* 0x4330000080000000: signed int->double bias, the game's bytes */
 
 #pragma auto_inline off
 

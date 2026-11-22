@@ -30,8 +30,6 @@ extern const u8 lbl_803BBF94[];
 extern const u32 lbl_803BBFBC[];
 extern const M2C_UNK lbl_803BC040[];
 
-/* 0x803ED5F8..0x803ED61C: what this file's .data starts with in the game (objects the code here only declares) */
-
 #pragma cplusplus on
 class MenuCFB4C;
 typedef void (MenuCFB4C::*MenuActionCFB4C)();
@@ -112,7 +110,6 @@ extern Triple lbl_803ECFAC;
 
 #pragma cplusplus on
 extern "C" {
-extern const f32 lbl_80571F90,lbl_80571F94;
 extern const char lbl_803B9B58[];
 extern Triple lbl_803C9750;
 void *fn_8000D760(s32);
@@ -430,7 +427,13 @@ const M2C_UNK lbl_803BC040[18] = {
     39, 0
 };
 
-extern const u8 lbl_80572330[], lbl_80572334[], lbl_80572338[], lbl_8057233C[], lbl_80572340[], lbl_80572348[], lbl_80572350[];
+extern const u8 lbl_80572330[];
+extern const u8 lbl_80572334[];
+extern const u8 lbl_80572338[];
+extern const u8 lbl_8057233C[];
+extern const u8 lbl_80572340[];
+extern const u8 lbl_80572348[];
+extern const u8 lbl_80572350[];
 /* .data 803F77F0-803F7878 */
 
 u8 *lbl_803F77F0[34] = {

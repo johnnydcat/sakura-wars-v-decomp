@@ -1,4 +1,4 @@
-/* Functions from 0x80062138 to 0x80062D14, a part of text_80061188.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x80062138 to 0x80062F30, a part of text_80061188.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
 void fn_803A1100(s32,s32);
@@ -12,13 +12,10 @@ void fn_803A12B0(void*,void*,f32);
 
 extern s32 lbl_8056FDA0;
 
-#include "stdarg.h"
-
 typedef struct Vec4_8003EB0C { f32 x, y, z, w; } Vec4_8003EB0C;
 
 #pragma cplusplus on
 
-extern "C" const f32 lbl_80571500, lbl_80571504;
 
 extern "C" u8 lbl_803E7960[];
 
@@ -53,26 +50,6 @@ extern "C" char lbl_803B72F0[];
 
 extern "C" u8 lbl_803DFDC8[];
 extern "C" void *lbl_8056FD50;
-
-/* Constructor uses the offset loop form. */
-
-/* Restore the surrounding C compilation state. */
-
-/* vtable setup for lbl_803E5A20 */
-
-/* vtable setup for lbl_803E5D18 */
-
-/* vtable setup for lbl
-
-typedef void Ret80046DF0;
-
-f32 fn_8 farg1);
-
-f32 fn_80053ED4(void *arg0
-
-typedef cons3EB0C Arg8005B4CC;
-
-/* vtable setup for lbl_803E6F38 */
 
 #pragma cplusplus off
 
@@ -446,16 +423,7 @@ s32 fn_80062B5C(void *arg0, void *arg1, s32 arg2, void *arg3) {
 
 s32 fn_80062F30(void *arg0, void *arg1, void *arg2, void *arg3);
 
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
-
 /* ---- functions from auto/text_80062D14.c (same original file: merged) ---- */
-#include "common.h"
-
-#include "stdarg.h"
-
-/* vtable setup for lbl_803E5D18 */
-
-/* vtable setup for lbl_803E5F78 */
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
@@ -532,8 +500,4 @@ s32 fn_80062E30(void *arg0, s32 arg1, M2C_UNK arg2, void *arg3) {
     }
     return 1;
 }
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
-
-/* .data 0x803E70E0-0x803E70F0 */
 

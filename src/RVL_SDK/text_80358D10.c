@@ -8,8 +8,6 @@ extern M2C_UNK Control_804EF140[100];
 typedef struct GXColor { u8 r, g, b, a; } GXColor;
 #endif
 
-#include "stdarg.h"
-
 volatile u32 __IPCRegs[8] : 0xCD000000;
 volatile u32 __SIRegs[64] : 0xCD006400;
 
@@ -50,6 +48,4 @@ void fn_80358D90(M2C_UNK arg0) {
     M2C_UNK SCFindByteArrayItem(M2C_UNK, M2C_UNK, M2C_UNK);
     SCFindByteArrayItem(arg0, 2, 9);
 }
-
-/* SI transfer compilation settings. */
 

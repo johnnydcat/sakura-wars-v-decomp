@@ -26,8 +26,6 @@ void *lbl_804E7AE8[1] = {0};
 s32 lbl_804E7AEC[0x4C4/4] = {0};
 s32 lbl_804E7FB0[2] = {0};
 
-#include "stdarg.h"
-
 typedef struct EnvelopeState { u8 pad0[8]; u8 *owner; u8 channel, voice; u8 padE[0x22]; u32 state; s32 value, position, step, decay, sustain, release; } EnvelopeState;
 
 volatile u32 __IPCRegs[8] : 0xCD000000;

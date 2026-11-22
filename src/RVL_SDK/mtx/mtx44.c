@@ -5,7 +5,12 @@
    instead of compiler literals. */
 #include "revolution/mtx.h"
 
-extern const f32 lbl_80575538, lbl_8057553C, lbl_80575540, lbl_80575544, lbl_80575548, lbl_8057554C;
+extern const f32 lbl_80575538;
+extern const f32 lbl_8057553C;
+extern const f32 lbl_80575540;
+extern const f32 lbl_80575544;
+extern const f32 lbl_80575548;
+extern const f32 lbl_8057554C;
 
 /* the game's libm tan (0x80224500) */
 f64 fn_80224500(f64);

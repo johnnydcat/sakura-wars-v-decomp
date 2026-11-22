@@ -1,7 +1,5 @@
-/* Functions from 0x8029F370 to 0x8029F3BC, a part of text_8029D120.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x8029F370 to 0x802A0888, a part of text_8029D120.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
- /* C linkage for the C++ code below too */
- /* C linkage: the game calls these symbols by these names */
 
 extern s8 lbl_80570188;
 
@@ -189,9 +187,6 @@ M2C_UNK OSLockMutex(s32);
 M2C_UNK OSUnlockMutex(s32);
 
 /* ---- functions from auto/text_8029F3C0.c (same original file: merged) ---- */
-#include "common.h"
- /* C linkage for the C++ code below too */
- /* C linkage: the game calls these symbols by these names */
 
 M2C_UNK fn_8029F3C0(void *arg0) {
     M2C_UNK fn_80298840(void *);
@@ -834,7 +829,7 @@ void fn_802A0880(s32 arg0, s32 arg1) {
     fn_8029F510(arg0 - 0xC0, arg1);
 }
 
-/* __vt__Q44nw4r3snd6detail9SeqPlthe data-only auto_data/data_80415C24.c) */
+/* __vt__Q44nw4r3snd6detail9SeqPlayer (.data, moved from the data-only auto_data/data_80415C24.c) */
 void *lbl_80415C70[26] = {
     0, 0, (void *)&fn_8029F510, (void *)&fn_8029FAE0,
     (void *)&fn_8029FB50, (void *)&fn_8029FCA0, (void *)&fn_8029D180, (void *)&fn_8029D170,

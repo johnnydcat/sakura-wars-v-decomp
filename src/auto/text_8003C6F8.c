@@ -61,9 +61,8 @@ extern s32 lbl_805709A0;
 
 extern s32 lbl_8056FDA0;
 
-extern const char lbl_803E5C48[], lbl_803E5C20[];
-
-#include "stdarg.h"
+extern const char lbl_803E5C48[];
+extern const char lbl_803E5C20[];
 
 typedef struct Vec4_8003EB0C { f32 x, y, z, w; } Vec4_8003EB0C;
 
@@ -75,7 +74,6 @@ static inline s32 abda_swap32s(u32 x) { return ABDA_SWAP32(x); }
 
 #pragma cplusplus on
 
-extern "C" const f32 lbl_80571500, lbl_80571504;
 struct ObjBase {
     u8 pad[0x10];
 };
@@ -269,18 +267,6 @@ void fn_800233D8(void);
 f32 fn_80023428(void);
 
 s32 fn_800241D8(void *arg0);
-
-/* Constru. */
-
-/* Restore thion st
-
-void fn_8002CD4C(void *arg0, s32 arg1, s32 arg2, void **arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, f3;
-
-struct Obj_8002D3C4_Base {
-    u32 flags;
-};
-
-/* vtable setup for lbl_803E5A20 */
 
 void *fn_8003C6F8(void *arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
 
@@ -1027,7 +1013,8 @@ s32 fn_8003F26C(void *arg0, f32 *arg1) {
     f64 fn_80224578(f32);
     void fn_802930B4(const char *, s32, const char *, ...);
     
-    extern const char lbl_803E5C48[], lbl_803E5C20[];
+    extern const char lbl_803E5C48[];
+    extern const char lbl_803E5C20[];
     f32 vec[4];
     f32 a;
     f32 b;
@@ -1198,10 +1185,6 @@ p = M2C_FIELD(*M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 0x40
 SetVec4_80046DF0(arg1, M2C_FIELD(arg0,f32 *,0x70)*farg0+SwapF32p_8004747C(&p[1]), M2C_FIELD(arg0,f32 *,0x74)*farg0+SwapF32p_8004747C(&p[2]),lbl_80571230[0],lbl_80571234[0]);
 }
 
-/* vtable setup for lbl_803E5D18 */
-
-/* vtable setup for lbl_803E5F78 */
-
 s32 fn_8039E1C8(s32 n);
 
 static f32 fn_80059F90(f32 arg0) {
@@ -1213,11 +1196,7 @@ static f32 fn_80059F90(f32 arg0) {
     return *(f32 *) &u;
 }
 
-/* vtable setup for lbl_803E6F38 */
-
 void fn_800643CC(void *arg0);
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 /* .data 0x803E5C58-0x803E5C98 */
 void *lbl_803E5C58[16] = {

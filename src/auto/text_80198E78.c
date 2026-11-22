@@ -1,8 +1,6 @@
 /* Functions from 0x80198E78 to 0x80199648, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "ActorSpawnVt.h"
-
 void *fn_800AF588(void *, void *, void *);
 s32 fn_8001BB14(s32);
 void *fn_8001E1F0(void *, void *);
@@ -523,8 +521,6 @@ void fn_80199640(s32 arg0, s32 arg1) {
 M2C_UNK fn_8019A2F0(void *arg0, s32 arg1);
 
 const char lbl_803C2BB0[];
-
-#include "ActorSpawnVt.h"
 
 #pragma cplusplus on
 

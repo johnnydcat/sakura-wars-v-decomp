@@ -3,8 +3,13 @@
 
 const union { u32 u[4]; f32 f[4]; } lbl_803D8050 = {{0, 0xFF0000FF, 0x3F000000, 0x3F800000}};
 
-extern void *lbl_804228D8[4], *lbl_80422920[26], *lbl_804229C8[25], *lbl_80422A68[16], *lbl_80422AD8[24];
-extern u8 lbl_804E73C8[],lbl_804E73D8[];
+extern void *lbl_804228D8[4];
+extern void *lbl_80422920[26];
+extern void *lbl_804229C8[25];
+extern void *lbl_80422A68[16];
+extern void *lbl_80422AD8[24];
+extern u8 lbl_804E73C8[];
+extern u8 lbl_804E73D8[];
 s32 lbl_804E71A8;
 #pragma cplusplus on
 struct HBMLayoutD5F0 {
@@ -807,21 +812,14 @@ void fn_80319680(void *arg0, s32 arg1) {
 
 void *MEMAllocFromAllocator(s32, s32);
 
-/* The SDK's fast float-to-u8 cast through the paired-single quantiser (GQR2), as in the SS decomp's OSFastCast.h (CC0). */
-
-/* .data: RTTrtual tables */
+/* .data: RTTI and virtual tables */
 
 extern void *lbl_804229C0[2];
 extern void *lbl_80422A60[2];
 extern void *lbl_80422AD0[2];
 extern void *lbl_80422B60[2];
 extern void *lbl_80422B88[2];
-  /* 0x804228B0 */
-  /* 0x804228D0 size 0x8 */
 extern void *lbl_804228D8[4];  /* 0x804228D8 size 0x10 */
-  /* 0x804228E8 */
-  /* 0x80422908 size 0x10 */
-  /* 0x80422918 size 0x8 */
 void *lbl_80422920[26] = {
     &lbl_804229C0, 0, &fn_803195E0, &fn_80318420,
     &fn_80318860, &fn_803195D0, &fn_80319240, &fn_80318AE0,

@@ -27,7 +27,6 @@ extern void fn_803ABC80();
 extern void fn_803ABC88();
 void *lbl_80407390[0x28] = { (void *)0x00000001, (void *)"start", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000002, (void *)"stop", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10091000, (void *)"exec", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10091001, (void *)"addinfo", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10091002, (void *)"begin", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10091003, (void *)"lens", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10091004, (void *)"bgid", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
 
-#include "ActorSpawnVt.h"
 /* first declared in a C region of the file this was cut from: keeps C linkage */
 
 extern void *lbl_8056FF88;
@@ -268,8 +267,6 @@ extern "C" M2C_UNK fn_800121FC(void *);
 
 extern "C" const char lbl_803C2BB0[];
 
-#include "ActorSpawnVt.h"
-
 extern "C" f32 fn_8039E128(f32);
 
 extern "C" s32 lbl_8056FF6C;
@@ -379,7 +376,8 @@ extern "C" M2C_UNK fn_801D0244(void *arg0) {
 #pragma global_optimizer off
 
 s32 fn_801D0330(void *arg0, void *arg1, void *arg2, f32 *arg3, f32 *arg4) {
-extern f32 lbl_8056F54C;extern f32 lbl_8056F550;
+extern f32 lbl_8056F54C;
+extern f32 lbl_8056F550;
 
 s32 fn_801D0C5C(void *);
 void fn_801CFFB0(void *,s32,f32);
@@ -496,7 +494,10 @@ s32 fn_801D082C(void *arg0);
 s32 fn_801D082C(void *arg0) {
     extern void *lbl_8043B948[4];
         
-    extern f32 lbl_8056F538;    extern f32 lbl_8056F53C;    extern f32 lbl_8056F540;    extern f32 lbl_8056F544;
+    extern f32 lbl_8056F538;
+    extern f32 lbl_8056F53C;
+    extern f32 lbl_8056F540;
+    extern f32 lbl_8056F544;
     f32 fn_8037F7C4(void *, s32);
     typedef struct {
         u8 pad0[0x94];

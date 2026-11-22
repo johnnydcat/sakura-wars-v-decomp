@@ -131,7 +131,6 @@ void *fn_803AF8BC(void *arg0, s32 arg1, s32 arg2) {
     return arg0;
 }
 
-#pragma dont_inline on
 void *fn_803AF980(void *arg0, s32 arg1, u32 arg2) {
     u32 fn_8037EF34(u32);
     void fn_803AFB14(void *);

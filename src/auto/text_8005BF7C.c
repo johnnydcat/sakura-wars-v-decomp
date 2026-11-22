@@ -8,11 +8,8 @@ void fn_803A12B0(void*,void*,f32);
 
 extern s32 lbl_8056FDA0;
 
-#include "stdarg.h"
-
 #pragma cplusplus on
 
-extern "C" const f32 lbl_80571500, lbl_80571504;
 
 extern "C" u8 lbl_803E7960[];
 
@@ -106,15 +103,6 @@ void fn_800230DC(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4);
 void fn_800233D8(void);
 
 f32 fn_800233F0(s32 arg0);
-
-/* Constructor uses the off
-/* Restore the surrounding C compilation state. */
-
-/* vtable setup for lbl_803E5A20 */
-
-/* vtable setup for lbl_803E5D18 */
-
-/* vtable setup for lbl_803E5F78 */
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
@@ -321,10 +309,6 @@ f32 fn_8005C4BC(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
         return farg0 + fn_8039E128(diff);
     }
 }
-
-/* vtable setup for lbl_803E6F38 */
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 /* .data 0x803E6DB8-0x803E6DF8 */
 void *lbl_803E6DB8[16] = {

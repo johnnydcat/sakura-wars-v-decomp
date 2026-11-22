@@ -35,11 +35,9 @@ return lbl_8057071C;
 typedef struct GXColor { u8 r, g, b, a; } GXColor;
 #endif
 
-extern s32 AreWeInitialized_805706C4, __DVDLongFileNameFlag, __PADSpec, __OSInIPL, __OSInNandBoot, __OSInReboot, __OSIsGcam;
+extern s32 __OSInReboot;
 
 s32 OSDisableInterrupts(void);
-
-#include "stdarg.h"
 
 volatile u32 __IPCRegs[8] : 0xCD000000;
 volatile u32 __SIRegs[64] : 0xCD006400;
@@ -187,7 +185,7 @@ asm void fn_8034D6E0(register void (*entry)(void)) {
 }
 
 void fn_8034D720(void) {
-    extern s32 lbl_80570728;
+    extern volatile s32 lbl_80570728;
     lbl_80570728 = 1;
 }
 
@@ -202,7 +200,7 @@ void __OSGetExecParams(s32 *params) {
 }
 
 void fn_8034D760(s32 arg0) {
-    extern s32 lbl_80570720;
+    extern volatile s32 lbl_80570720;
     lbl_80570720 = arg0;
 }
 
@@ -216,7 +214,8 @@ void DVDLowOpenPartitionWithTmdAndTicketView(u32,void *,s32,void *,s32,s32,void 
 void DVDLowOpenPartition(u32,s32,s32,s32,void *,void (*)(s32));
 s32 ESP_GetTicketViews(u64,void *,u32 *); s32 ESP_LaunchTitle(u64,void *);
 void DVDLowReadDiskID(void *,void (*)(s32)); void DCStoreRange(void *,s32);
-extern s32 lbl_80570718; extern s32 lbl_80570720;
+extern s32 lbl_80570718;
+extern volatile s32 lbl_80570720;
 u32 count; s32 size,type,remain;
 u32 *views; s32 rc; u32 *ticket,*table,*header,*part,*tmd;
 u64 title; u32 arena,mem; u8 i; u32 *p;
@@ -236,16 +235,16 @@ if(OSPlayTimeIsLimited()) {type=0;remain=-1;__OSGetPlayTime(ticket,&type,&remain
 if(rc==0){part=table;table[1]=*(u32 *)0x80003194;table[0]=*(u32 *)0x80003198;}
 else {
 lbl_80570720=0;DVDLowClosePartition(fn_8034D760);
-while (*(volatile s32 *)&lbl_80570720 == 0) {}
-if ((u32)*(volatile s32 *)&lbl_80570720 != 1) { OSReport("\nOSExec(): Failed to exec %d in %d\n",*(volatile s32 *)&lbl_80570720,0x398); fn_80352510(); }
+while (lbl_80570720 == 0) {}
+if ((u32)lbl_80570720 != 1) { OSReport("\nOSExec(): Failed to exec %d in %d\n",lbl_80570720,0x398); fn_80352510(); }
 
 lbl_80570720=0;DVDLowUnencryptedRead(header,0x20,0x10000,fn_8034D760);
-while (*(volatile s32 *)&lbl_80570720 == 0) {}
-if ((u32)*(volatile s32 *)&lbl_80570720 != 1) { OSReport("\nOSExec(): Failed to exec %d in %d\n",*(volatile s32 *)&lbl_80570720,0x3A2); fn_80352510(); }
+while (lbl_80570720 == 0) {}
+if ((u32)lbl_80570720 != 1) { OSReport("\nOSExec(): Failed to exec %d in %d\n",lbl_80570720,0x3A2); fn_80352510(); }
 
 lbl_80570720=0;DVDLowUnencryptedRead(table,0x800,header[1],fn_8034D760);
-while (*(volatile s32 *)&lbl_80570720 == 0) {}
-if ((u32)*(volatile s32 *)&lbl_80570720 != 1) { OSReport("\nOSExec(): Failed to exec %d in %d\n",*(volatile s32 *)&lbl_80570720,0x3AE); fn_80352510(); }
+while (lbl_80570720 == 0) {}
+if ((u32)lbl_80570720 != 1) { OSReport("\nOSExec(): Failed to exec %d in %d\n",lbl_80570720,0x3AE); fn_80352510(); }
 
 p=table;part=0;
 for(i=0;i<header[0];p+=2,i++) {if(p[1]==(u32)lbl_80570718)part=p;}
@@ -255,12 +254,12 @@ if(!part){OSReport("\nOSExec(): The specified game doesn't exist in the disc\n")
 lbl_80570720=0;
 if (*(u8 *)0x80003187==0x80) DVDLowOpenPartitionWithTmdAndTicketView(part[0],ticket,size,tmd,0,0,fn_8034D760);
 else DVDLowOpenPartition(part[0],0,0,0,tmd,fn_8034D760);
-while (*(volatile s32 *)&lbl_80570720 == 0) {}
-if ((u32)*(volatile s32 *)&lbl_80570720 != 1) { OSReport("\nOSExec(): Failed to exec %d in %d\n",*(volatile s32 *)&lbl_80570720,0x3EB); fn_80352510(); }
+while (lbl_80570720 == 0) {}
+if ((u32)lbl_80570720 != 1) { OSReport("\nOSExec(): Failed to exec %d in %d\n",lbl_80570720,0x3EB); fn_80352510(); }
 
 lbl_80570720=0;DVDLowClosePartition(fn_8034D760);
-while (*(volatile s32 *)&lbl_80570720 == 0) {}
-if ((u32)*(volatile s32 *)&lbl_80570720 != 1) { OSReport("\nOSExec(): Failed to exec %d in %d\n",*(volatile s32 *)&lbl_80570720,0x3F5); fn_80352510(); }
+while (lbl_80570720 == 0) {}
+if ((u32)lbl_80570720 != 1) { OSReport("\nOSExec(): Failed to exec %d in %d\n",lbl_80570720,0x3F5); fn_80352510(); }
 
 }
 title=*(u64 *)((u8 *)tmd+0x184);
@@ -283,14 +282,14 @@ if(mem<*(u32 *)0x8000311C){
 if(arena<*(u32 *)0x80003120)__OSInitMemoryProtection();
 __OSInitIPCBuffer();IPCReInit();IPCCltReInit();DVDLowInit();
 lbl_80570720=0;DVDLowReadDiskID(lbl_804EE000,fn_8034D760);
-while (*(volatile s32 *)&lbl_80570720 == 0) {}
-if ((u32)*(volatile s32 *)&lbl_80570720 != 1) { OSReport("\nOSExec(): Failed to exec %d in %d\n",*(volatile s32 *)&lbl_80570720,0x44E); fn_80352510(); }
+while (lbl_80570720 == 0) {}
+if ((u32)lbl_80570720 != 1) { OSReport("\nOSExec(): Failed to exec %d in %d\n",lbl_80570720,0x44E); fn_80352510(); }
 
 lbl_80570720=0;
 if (*(u8 *)0x80003187==0x80) DVDLowOpenPartitionWithTmdAndTicketView(part[0],ticket,size,tmd,0,0,fn_8034D760);
 else DVDLowOpenPartition(part[0],0,0,0,tmd,fn_8034D760);
-while (*(volatile s32 *)&lbl_80570720 == 0) {}
-if ((u32)*(volatile s32 *)&lbl_80570720 != 1) { OSReport("\nOSExec(): Failed to exec %d in %d\n",*(volatile s32 *)&lbl_80570720,0x465); fn_80352510(); }
+while (lbl_80570720 == 0) {}
+if ((u32)lbl_80570720 != 1) { OSReport("\nOSExec(): Failed to exec %d in %d\n",lbl_80570720,0x465); fn_80352510(); }
 
 }
 
@@ -337,7 +336,10 @@ void fn_80308500(void*,void*,u32,s32,s32,s32);s32 fn_803086D0(void*);void fn_803
 s32 ESP_InitLib(void);s32 ESP_GetTitleId(void*);void ESP_CloseLib(void);
 s32 fn_8021AD08(char*,u32,const char*,...);s32 strncmp(const char*,const char*,s32);
 M2C_UNK memcpy(void*,void*,s32);
-extern s32 lbl_80570718,lbl_8057071C,lbl_80570728,__DVDLayoutFormat;
+extern s32 lbl_80570718;
+extern s32 lbl_8057071C;
+extern volatile s32 lbl_80570728;
+extern s32 __DVDLayoutFormat;
 u8 b1b0[48],b180[48],b150[48],b120[48],bf0[48],bc0[48],b90[48],b60[48];
 u64 title[4] __attribute__((aligned(32)));
 u32 fileOffset,size;void *dest;
@@ -351,7 +353,7 @@ params[0]=1;params[1]=arg1;params[3]=arg2;params[4]=arg3;params[5]=arg4;
 if(!arg4){params[6]=(s32)((void*(*)(s32,s32))OSAllocFromMEM1ArenaLo)(0x2000,1);if((u32)lbl_80570718==2&&!__OSInReboot)fn_8034D510((void*)params[6],argc,argv);else fn_8034D230((void*)params[6],argc,argv);}
 DVDInit();fn_80308840(1);fn_80308850();lbl_80570728=0;__DVDPrepareResetAsync(fn_8034D720);
 __OSMaskInterrupts(-16);__OSUnmaskInterrupts(16);OSEnableInterrupts();
-while(*(volatile s32*)&lbl_80570728!=1){}
+while(lbl_80570728!=1){}
 fn_8034D770();
 if((u32)arg1==0xA0000000&&!__OSInReboot){
 if(ESP_InitLib()!=0)return;if(ESP_GetTitleId(title)!=0)return;if(((s32(*)(void))ESP_CloseLib)()!=0)return;
@@ -436,13 +438,11 @@ M2C_UNK __OSGetPlayTime(void *arg0, s32 *arg1, s32 *arg2);
 
 static u8 *const ControlPtr_587B0 = (u8 *)Control_804EF140;
 
-/* SI transfer compilation settings. */
-
 # 
 
 #pragma force_active on
 s32 __OSNextPartitionType = 0;  /* 0x80570718 */
 s32 lbl_8057071C = 0;  /* 0x8057071C */
-s32 lbl_80570720 = 0;  /* 0x80570720 */
+volatile s32 lbl_80570720 = 0;  /* 0x80570720 */
 s32 __OSInReboot = 0;  /* 0x80570724 */
-s32 lbl_80570728 = 0;  /* 0x80570728 */
+volatile s32 lbl_80570728 = 0;  /* 0x80570728 */

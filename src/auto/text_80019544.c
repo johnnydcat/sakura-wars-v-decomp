@@ -11,11 +11,8 @@ extern const char lbl_803B77F0[];
 
 extern const s16 lbl_803B77E0[4][2];
 
-#include "stdarg.h"
-
 #pragma cplusplus on
 
-extern "C" const f32 lbl_80571500, lbl_80571504;
 
 extern "C" u8 lbl_803E7960[];
 
@@ -165,7 +162,6 @@ M2C_FIELD(arg0,u32*,0x24)=0;
 M2C_FIELD(arg0,void**,0x28)=0;
 }
 
-#pragma fp_contract off
 void fn_80019774(u32 *arg0);
 
 void fn_80019774(u32 *arg0) {
@@ -420,19 +416,9 @@ s32 fn_8001A008(void) {
     return -1;
 }
 
-/* Constructor uses the offset loop form. */
-
-/* Restore the surrounding C compilation state. */
-
-/* vtable setup for lbl_803E5A20 */
-
 #define U(o) M2C_FIELD(arg0,u32*,o)
 
 #undef U
-
-/* vtable setup for lbl_803E5D18 */
-
-/* vtable setup for lbl_803E5F78 */
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
@@ -442,10 +428,6 @@ static f32 fn_80059F90(f32 arg0) {
     u = __lwbrx(&v, 0);
     return *(f32 *) &u;
 }
-
-/* vtable setup for lbl_803E6F38 */
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 /* .data 0x803DFE60-0x803E50A0 */
 u8 lbl_803DFE60[0x2D80] = {

@@ -184,7 +184,6 @@ extern Triple lbl_803ECFAC;
 
 #pragma cplusplus on
 extern "C" {
-extern const f32 lbl_80571F90,lbl_80571F94;
 extern const char lbl_803B9B58[];
 extern Triple lbl_803C9750;
 void *fn_8000D760(s32);
@@ -3121,7 +3120,8 @@ void *lbl_803EC0C0[4] = {
 
 /* .rodata 803B8BF8-803B8E98 */
 const u32 lbl_803B8BF8[4] = { 1, 4, 2, 0 };
-extern const u32 lbl_80571C78[], lbl_80571C80[];
+extern const u32 lbl_80571C78[];
+extern const u32 lbl_80571C80[];
 __declspec(section ".rodata") s32 lbl_803B8C08[12] = { (s32)lbl_803B8BF8, 3, 1, 0, (s32)lbl_80571C78, 2, 0, 1, (s32)lbl_80571C80, 1, 0, 0 };
 const s32 lbl_803B8C38[10] = { 0, 0, 1, 0, 4, 0, 2, 0, 3, 0 };
 const char lbl_803B8C60[0x228] = "script:flag type invalid\0script:illigal flag type\0work not enough\0script:module name invalid\0script:fail alloc\0script:process invalid\0%s\0script:binary error\0Poor Memory Save Work\0ScrBinary\0script:script binary changed. Fail resume.\0ScrProcess\0script:ptr invalid\0script:bad script data.\0" "binaryId\0moduleId\0" "argNum\0" "codeIp\0result\0" "argStack\0" "callStack\0ScrInst\0" "flagId\0script:module\"%s\" not found.\0 = %s\n\0Temp flag %d:invalid\0Result flag %d:invalid\0script:instruction'%d' invalid\0script:fail create handle\0processId\0" "aheadCount\0logoff\0status\0ScrHandle\0ScrFlag";

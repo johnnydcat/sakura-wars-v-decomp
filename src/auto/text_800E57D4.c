@@ -27,8 +27,6 @@ extern const char lbl_803BB618[];
 extern const u8 lbl_803BB628[];
 extern M2C_UNK lbl_803F7328[];
 
-/* 0x803ED5F8..0x803ED61C: what this file's .data starts with in the game (objects the code here only declares) */
-
 #pragma cplusplus on
 class MenuCFB4C;
 typedef void (MenuCFB4C::*MenuActionCFB4C)();
@@ -127,7 +125,6 @@ extern Triple lbl_803ECFAC;
 
 #pragma cplusplus on
 extern "C" {
-extern const f32 lbl_80571F90,lbl_80571F94;
 extern const char lbl_803B9B58[];
 extern Triple lbl_803C9750;
 void *fn_8000D760(s32);
@@ -445,7 +442,14 @@ void fn_803ABC7C();
 void fn_803ABC80();
 void fn_803ABC88();
 /* .data 803F7308-803F7328 (moved from auto_data/data_803F7308.c) */
-extern const char lbl_80572234[], lbl_80572238[], lbl_80572240[], lbl_80572248[], lbl_80572250[], lbl_80572258[], lbl_80572260[], lbl_80572268[];
+extern const char lbl_80572234[];
+extern const char lbl_80572238[];
+extern const char lbl_80572240[];
+extern const char lbl_80572248[];
+extern const char lbl_80572250[];
+extern const char lbl_80572258[];
+extern const char lbl_80572260[];
+extern const char lbl_80572268[];
 __declspec(section ".data") char *const lbl_803F7308[8] = {
     (char *)lbl_80572234, (char *)lbl_80572238, (char *)lbl_80572240, (char *)lbl_80572248,
     (char *)lbl_80572250, (char *)lbl_80572258, (char *)lbl_80572260, (char *)lbl_80572268

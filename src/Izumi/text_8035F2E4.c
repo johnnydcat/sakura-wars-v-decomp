@@ -1,8 +1,6 @@
 /* Functions from 0x8035F2E4 to 0x8035FB58, a part of text_8035DB80.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "stdarg.h"
-
 volatile u32 __IPCRegs[8] : 0xCD000000;
 
 #pragma cplusplus on
@@ -53,8 +51,6 @@ M2C_UNK fn_8035F2E4(void *arg0, s32 arg1) {
     }
     return (s32) arg0;
 }
-
-#pragma auto_inline off
 
 M2C_UNK fn_8035F3D4(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);

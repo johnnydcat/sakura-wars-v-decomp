@@ -23,13 +23,10 @@ M2C_UNK fn_8039E28C(void*);
 
 extern s32 lbl_805709A0;
 
-#include "stdarg.h"
-
 typedef struct ColorVertex { f32 x,y,z; u32 color; } ColorVertex;
 
 #pragma cplusplus on
 
-extern "C" const f32 lbl_80571500, lbl_80571504;
 struct ObjBase {
     u8 pad[0x10];
 };
@@ -103,20 +100,6 @@ M2C_UNK fn_80360EA0();
 extern "C" u8 lbl_803DFDC8[];
 extern "C" void *lbl_8056FD50;
 
-/* Constructor uses the offset loop form. */
-
-/* Re
-
-void fn_8002CD4C(void *arg0, s32 arg1, s32 arg2, void **arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, f32 farg0, f32 farg1, f32 farg2);
-
-struct Obj_8002D3C4_Base {
-    u32 flags;
-};
-
-/* vtable setup for lbl_803E5A20 */
-
-/* v for lbl_803E5F78 */
-
 #pragma cplusplus off
 
 static f32 fn_80059F90(f32 arg0) {
@@ -127,8 +110,6 @@ static f32 fn_80059F90(f32 arg0) {
     u = __lwbrx(&v, 0);
     return *(f32 *) &u;
 }
-
-/* vtable setup for lbl_803E6F38 */
 
 #pragma cplusplus on
 struct CollisionNode80060E50 { u8 pad[0x6C]; virtual s32 test(void *,s32)=0; };
@@ -388,8 +369,6 @@ void fn_800642FC(void *arg0);
 s32 fn_80064378(void *arg0);
 
 void fn_800643CC(void *arg0);
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 /* .data 0x803E70F0-0x803E7140 */
 void *lbl_803E70F0[20] = {

@@ -2,8 +2,6 @@
 /* Functions from 0x80224D90 to 0x80224DC8, a part of text_80224880.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "stdarg.h"
-
 /* TRK_flush_cache: asm in MetroTRK (Petari Processor/ppc/Generic/flush_cache.c, CC0) */
 asm M2C_UNK fn_80224D90(void *, M2C_UNK) {
     nofralloc

@@ -1,12 +1,6 @@
 /* Functions from 0x80388B9C to 0x80388D7C, a part of text_803866D0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-/* .rodata 0x803DB500-0x803DB588 of fn_803942C4's file */
-
-#include "stdarg.h"
-
-/* .rodata 0x803DB588-0x803DB7D0 in ROM order (the lightDeollow) */
-
 void fn_80388B9C(s32 arg0) {
     extern s32 lbl_80570AE8;
     lbl_80570AE8 = arg0;
@@ -62,8 +56,6 @@ void fn_80388C98(void) {
     lbl_8056D5F0[0] = lbl_8056D5F0[1];
 }
 
-#pragma auto_inline off
-
 s32 fn_80388CAC(s32 arg0) {
     extern s32 lbl_8056D5F0[];
     s32 old;
@@ -105,8 +97,6 @@ void fn_80388D3C(s32 arg0) {
     M2C_UNK fn_803AA760(s32, s32, M2C_UNK);
     fn_803AA760(arg0, fn_80388CAC(0), 0x100000);
 }
-
- /* 0x4330000080000000: signed int->double bias, the game's bytes */
 
 s32 fn_803AA760(s32 arg0, s32 arg1, s32 arg2);
 

@@ -2,8 +2,6 @@
 /* Functions from 0x80229938 to 0x80229948, a part of text_80224880.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "stdarg.h"
-
 void fn_80229938(s8 arg0) {
     extern u8 lbl_805700E0;
     lbl_805700E0 = arg0;

@@ -1,9 +1,6 @@
-/* Functions from 0x80140A2C to 0x80141A98, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x80140A2C to 0x80140C68, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 M2C_UNK fn_801C19C8(void *, s32);
-
-/* One row of the actor placement tables pooled in .rodata (0x1C bytes); the
-   tables of fn_8012233C and fn_80128778 are built of these. */
 
 extern s32 lbl_8056FFBC;
 

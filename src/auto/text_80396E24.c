@@ -1,13 +1,9 @@
 /* Functions from 0x80396E24 to 0x8039759C, a part of text_80396AC8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "stdarg.h"
-
 s32 fn_8039AE3C(f32 farg0);
 f32 fn_8039AE58(s32 arg0);
 f32 fn_8039AE80(u32 arg0);
-
-/* .rodata 0x803DB588-0x803DB7D0 in ROM order (the lightDeollow) */
 
 void fn_80396C7C(void *arg0);
 
@@ -26,7 +22,10 @@ void fn_80396D90(void *arg0);
 u32 fn_80396DC8(u16 *arg0, u32 arg1, u32 arg2, u32 arg3);
 
 f32 fn_80396E24(void *arg0,u32 arg1,f32 time) {
-extern f32 lbl_805759F8,lbl_805759FC,lbl_80575A00,lbl_80575A04;
+extern f32 lbl_805759F8;
+extern f32 lbl_805759FC;
+extern f32 lbl_80575A00;
+extern f32 lbl_80575A04;
 u32 fn_80396DC8(u16*,u32,u32,u32);
 f32 fn_8039AE80(u32);
 void *p;
@@ -254,12 +253,10 @@ s32 fn_803A0DFC(const f32 *arg0);
 
 u32 fn_803A0E70(u32 arg0, u32 arg1);
 
- /* 0x4330000080000000: signed int->double bias, the game's bytes */
-
 u8 lbl_80439F68[];
 u8 lbl_803DF4E0[];
 
-/* .sdata2 tail 0x805759EC-0x80literal pool).
+/* .sdata2 tail 0x805759EC-0x80575A20 (defined after every function = after the literal pool).
    0x805759F8-0x80575A08 are declared non-const by the code (section forced). 0x805759F4 and 0x80575A0C hold a zero word nothing references (kept with force_active). */
 #pragma explicit_zero_data on
 #pragma force_active on

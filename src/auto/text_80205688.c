@@ -1258,8 +1258,13 @@ s32 fn_80208E28(void *arg0,s32 arg1) {
  void fn_803AD26C(Pair*); void fn_803AD31C(Pair*,s32);
  s32 fn_803AD36C(Word*); u64 fn_803AD6E0(Pair*,const void*,s32);
  u64 fn_803AD888(Word*,const void*); u64 fn_803ADAB8(Word*,const void*);
- extern const u8 lbl_803C92E8[176]; extern const s32 lbl_803C92D8[4];
- extern const char *lbl_8056F568; extern const char *lbl_8056F56C; extern const char *lbl_8056F570; extern const char *lbl_8056F574; extern const char *lbl_8056F578;
+ extern const u8 lbl_803C92E8[176];
+ extern const s32 lbl_803C92D8[4];
+ extern const char *lbl_8056F568;
+ extern const char *lbl_8056F56C;
+ extern const char *lbl_8056F570;
+ extern const char *lbl_8056F574;
+ extern const char *lbl_8056F578;
  u32 kind;
  s32 zero;
  void *self;

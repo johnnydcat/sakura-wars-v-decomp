@@ -1,7 +1,5 @@
-/* Functions from 0x80214310 to 0x80214964, a part of text_80214310.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x80214310 to 0x8021486C, a part of text_80214310.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#pragma readonly_strings on
-#pragma pool_strings on
 
 s32 strlen(u8 *);
 s32 fn_803ACD98(void *, const char *, s32, M2C_UNK);

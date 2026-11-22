@@ -13,13 +13,10 @@ s32 fn_8000D760(s32);
 
 extern s32 lbl_8056FDA0;
 
-#include "stdarg.h"
-
 typedef struct Vec4_8003EB0C { f32 x, y, z, w; } Vec4_8003EB0C;
 
 #pragma cplusplus on
 
-extern "C" const f32 lbl_80571500, lbl_80571504;
 
 extern "C" u8 lbl_803E7960[];
 
@@ -55,26 +52,6 @@ extern "C" char lbl_803B72F0[];
 
 extern "C" u8 lbl_803DFDC8[];
 extern "C" void *lbl_8056FD50;
-
-/* Constructor uses the offset loop form. */
-
-/* Restore the surrounding C compilation state. */
-
-/* vtable setup for lbl_803E5A20 */
-
-/* vtable setup for lbl_803E5D18 */
-
-/* vtable setup for lbl_803
-
-typedef void Ret80046DF0;
-
-f32 fn_80047g1);
-
-f32 fn_80053ED4(void *arg0, f3
-
-typedef const V0C Arg8005B4CC;
-
-/* vtable setup for lbl_803E6F38 */
 
 #pragma cplusplus off
 
@@ -652,8 +629,6 @@ s32 fn_80062D1C(void);
 
 s32 fn_80062D24(void *arg0,void *arg1,void *arg2,void *arg3);
 s32 fn_80062E30(void *arg0, s32 arg1, M2C_UNK arg2, void *arg3);
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 /* the file's .sbss, in address order (folded from the data-only unit auto_data/sbss_8056FD40.c) */
 void * lbl_8056FDD0 = 0;

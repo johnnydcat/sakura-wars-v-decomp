@@ -2,8 +2,6 @@
 /* Functions from 0x802259C4 to 0x80225B60, a part of text_80224880.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "stdarg.h"
-
 #pragma pool_strings on
 
 M2C_UNK fn_80224EF0(void *dest, const void *source, M2C_UNK n);

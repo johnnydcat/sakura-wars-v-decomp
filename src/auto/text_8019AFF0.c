@@ -1,7 +1,6 @@
 /* Functions from 0x8019AFF0 to 0x8019B438, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "ActorSpawnVt.h"
 /* first declared in a C region of the file this was cut from: keeps C linkage */
 
 M2C_UNK fn_803ABC68();
@@ -432,8 +431,6 @@ void fn_8019B430(s32 arg0, s32 arg1) {
 #pragma cplusplus on
 
 extern "C" const char lbl_803C2BB0[];
-
-#include "ActorSpawnVt.h"
 
 extern "C" void fn_801B3A84(void *arg0, s32 arg1);
 

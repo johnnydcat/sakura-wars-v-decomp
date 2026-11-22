@@ -8,15 +8,12 @@ M2C_UNK fn_8039E338(s32,s32,s32);
 
 extern s32 lbl_8056FDA0;
 
-#include "stdarg.h"
-
 typedef struct Vec4_8003EB0C { f32 x, y, z, w; } Vec4_8003EB0C;
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
 #pragma cplusplus on
 
-extern "C" const f32 lbl_80571500, lbl_80571504;
 
 extern "C" u8 lbl_803E7960[];
 
@@ -102,32 +99,6 @@ f32 fn_80022DB8(void *arg0, u32 arg1);
 f32 fn_800232F0(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2);
 
 void fn_800233D8(void);
-
-/* Con/
-
-/* Restore the surrounding C compilation state. */
-
-/* vtable setup f
-
-#define SWF(o) SwapF32Pair_8005F35C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, (o)))
-
-#undef SWF
-
-f32 fn_8003FB24(const f32 *arg0);
-
-u32 fn_8003FD4C(u32 *arg0);
-
-#define DEF(o) ((u8 *) M2C_FIELD(arg0, void **, 0x2C) + (o))
-
-#undef DEF
-
-f32 fn_800415F4(f32 farg0, f32 farg1);
-
-s32 fn_80041670(void *arg0, s32 arg1, s32 arg2);
-
-/* vtable setup for lbl_803E5D18 */
-
-/* vtable setup for lbl_803E5F78 */
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
@@ -464,18 +435,6 @@ void fn_8005B4CC(void *arg0, Vec4_8003EB0C *arg1, s32 arg2, Arg8005B4CC *arg3) {
  }
  }
 }
-
-/* vtable 
-
-struct CollisionNode80060E50 { u8 pad[0x6C]; virtual s32 test(void *,s32)=0; };
-
-typedef struct Quat_61D18 { f32 x, y, z, w; } Quat_61D18;
-
-void fn_800643CC(void *arg0);
-
-s32 fn_80369D44(void *);
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 /* .data 0x803E6CF8-0x803E6D38 */
 void *lbl_803E6CF8[16] = {

@@ -1,4 +1,4 @@
-/* Functions from 0x80156ED0 to 0x80157B44, found by decomp-toolkit. */
+/* Functions from 0x80156ED8 to 0x80157C7C, found by decomp-toolkit. */
 #include "common.h"
 extern void *lbl_80402800[];
 extern void *lbl_80402B20[];
@@ -453,7 +453,8 @@ void fn_8014BE10(void *, s32);
 void fn_800B7980(void *, Pair *, Pair *, Pair *, Pair *);
 void fn_8015A8C0(void *);
 void fn_8015CEE0(void *, s32);
-extern const Quad lbl_803C02D0;extern const Quad lbl_803C02F0;
+extern const Quad lbl_803C02D0;
+extern const Quad lbl_803C02F0;
 extern u8 lbl_80402718[];
 extern void *lbl_8056FF88;
 

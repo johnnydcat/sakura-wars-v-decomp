@@ -10,8 +10,6 @@ static inline void CriOffsets8025E2F8(s32 *offsets, s32 x, s32 y, s16 *size) {
  offsets[1]=y16+x16*size[1];
 }
 
-#include "stdarg.h"
-
 s32 fn_80230D1C(void *arg0);
 
 void fn_802316D0(void *arg0,s32 arg1);
@@ -881,27 +879,6 @@ void fn_8025FE6C(void *arg0);
 void fn_80260324(void *arg0);
 
 void fn_8026077C(void *arg0);
-/* b11x: Wz8026077C(0).v folds away but adds pre-optimisation instructions, so mwcc's hidden 100-instruction
-   block split in fn_8026077C falls right after the out[1] store (as in the target). */
-
-/* CRI Sofdec, MPEG video: the 8x8 block decoders (fn_802609C4 and fn_80264004 intra, fn_80267624 non-intra). The coefficient
-   VLCs are MPEG-2 table B.14; the switch takes the next 8 bits, so most cases decode one or two whole codes, the
-   EOB ("10") after a coefficient included. mpv (r3): bit reader at 0x980..0x98C, VLC tables 0x990..0x9A8, scan
-   order 0x9AC, IDCT prescale 0x9B4. prm (r4): run/level/sign/length of the last code (0x0..0xC), first and last
-   scan position (0x10, 0x14), coefficients (0x1C), quantiser matrix (0x20) and scale (0x24). Returns the last
-   position, negated when the block has more than one coefficient. */
-
-/* the dequantised (forced odd) coefficient of a constant level factor f = 2 * level + 1 at prm->last */
-
-/* the same for the decoded run/level/sign in prm */
-
-/* non-intra: the dequantised (forced odd) coefficient of a factor f = 2 * level + 1 at prm->last */
-
-/* non-intra: quant is materialised in its own register, the forced-odd level lives in val */
-
-/* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
-
-/* The forward DCT: the worker below with the file's coefficient table (lbl_80473A58). */
 
 #pragma cplusplus on
 extern "C" {

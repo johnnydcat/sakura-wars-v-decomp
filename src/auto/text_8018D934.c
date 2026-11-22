@@ -3,8 +3,6 @@
 
 typedef void Ret801C8D28;
 
-#include "ActorSpawnVt.h"
-
 void fn_801B3040(void *, s32, s32);
 
 M2C_UNK fn_801B1148(s32, s32, s32, s32);
@@ -1198,8 +1196,6 @@ void fn_801A0EB0(s32);
 const char lbl_803C2BB0[];
 
 void fn_801A302C(void *arg0, s32 arg1);
-
-#include "ActorSpawnVt.h"
 
 void * fn_801AF724(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0, f32 farg1, f32 farg2);
 
