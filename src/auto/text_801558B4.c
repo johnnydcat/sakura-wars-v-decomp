@@ -746,3 +746,8 @@ extern "C" s32 fn_80156D7C(void *arg0, s32 arg1) {
 
 #pragma cplusplus reset
 
+
+/* .rodata tail 0x803C01DC-0x803C0250 (the unit's message strings) */
+#pragma cplusplus off
+extern const char lbl_803C01DC[0x74] = "[SLG][SlgArmsInfoCoop] Initialized.\000[SLG][SlgArmsInfoCoop] Released.\000[SlgArmsInfoCoop][Main] m_uUnitNum error.(%d)\000";
+#pragma cplusplus reset

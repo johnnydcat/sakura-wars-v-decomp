@@ -5574,3 +5574,23 @@ void * fn_803AF4B4(void *arg0, s32 arg1);
 #pragma use_lmw_stmw on
 void fn_803AF53C(void *arg0, const char *arg1, s32 *arg2);
 #pragma use_lmw_stmw reset
+/* .sdata2 tail 0x805759EC-0x80575A20 (defined after every function = after the literal pool).
+   0x805759F8-0x80575A08 are declared non-const by the code (section forced). 0x805759F4 and 0x80575A0C hold a zero word nothing references (kept with force_active). */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+#pragma force_active on
+const f32 lbl_805759EC = 1.0f;
+const f32 lbl_805759F0 = 0.0f;
+const f32 lbl_805759F4 = 0.0f;
+__declspec(section ".sdata2") f32 lbl_805759F8 = 1.0f;
+__declspec(section ".sdata2") f32 lbl_805759FC = 2.0f;
+__declspec(section ".sdata2") f32 lbl_80575A00 = 3.0f;
+__declspec(section ".sdata2") f32 lbl_80575A04 = -2.0f;
+__declspec(section ".sdata2") f32 lbl_80575A08 = 0.0f;
+const f32 lbl_80575A0C = 0.0f;
+const f32 lbl_80575A10 = 0.0f;
+const f32 lbl_80575A14 = 1.0f;
+const f32 lbl_80575A18 = 0.0f;
+#pragma force_active reset
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

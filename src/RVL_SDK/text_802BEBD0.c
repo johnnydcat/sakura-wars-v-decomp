@@ -2840,3 +2840,6 @@ s32 fn_802C7040(void *arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(s32, s32)
 #pragma global_optimizer reset
 #pragma dont_inline off
 
+
+/* .sdata tail 0x8056F634-0x8056F638: hook called by WUD.c (set to this unit's fn_802BF300) */
+void (*lbl_8056F634)(void) = fn_802BF300;

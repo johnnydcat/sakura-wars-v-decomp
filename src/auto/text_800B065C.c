@@ -6049,3 +6049,9 @@ void fn_800CFB4C(void *arg0);
 #pragma cplusplus reset
 #pragma pop
 extern const s32 lbl_803BA698[5];
+
+/* .sdata2 tail 0x80571DAC-0x80571DB8 (fn_800B0CB4's constants; defined after every function = after the literal pool) */
+#pragma cplusplus off
+const f32 lbl_80571DAC = 200.0f;
+const f32 lbl_80571DB0 = 0.2f;
+#pragma cplusplus reset

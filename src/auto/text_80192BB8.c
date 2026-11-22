@@ -2100,14 +2100,14 @@ void fn_80192BB0(s32 arg0);
 #pragma cplusplus on
 #pragma opt_common_subs off
 extern "C" void *fn_80192BB8(void *arg0) {
-extern u8 lbl_80405854[];
+extern void *lbl_80405854[];
 extern s32 lbl_8056FF48;
 extern const f32 lbl_80573420;
 void *obj;
 ActorVt *child;
 fn_801BE204(arg0);
-M2C_FIELD(arg0,u8**,0x10)=lbl_80405854;
-M2C_FIELD(arg0,u8**,0x34)=lbl_80405854+0x38;
+M2C_FIELD(arg0,u8**,0x10)=(u8 *)lbl_80405854;
+M2C_FIELD(arg0,u8**,0x34)=(u8 *)lbl_80405854+0x38;
 M2C_FIELD(arg0,s32*,0)=0x59525344;
 M2C_FIELD(arg0,s32*,4)|=0x80000000;
 lbl_8056FF48=(s32)arg0;
@@ -6250,3 +6250,35 @@ extern const f32 lbl_80573430 = 0.3f;
 #ifdef __cplusplus
 }
 #endif
+
+/* dm2-tail-begin */
+/* .data tail 0x80405854-0x804058A8 (fn_80192BB8's vtable) */
+#pragma cplusplus off
+extern void fn_800F0240();
+extern void fn_800F02DC();
+extern void fn_80192CA0();
+extern void fn_80192CDC();
+extern void fn_80192DD4();
+extern void fn_8019379C();
+extern void fn_801937C8();
+extern void fn_80193AE8();
+extern void fn_8019A3D0();
+extern void fn_803ABC64();
+extern void fn_803ABC6C();
+extern void fn_803ABC74();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+M2C_UNK fn_800F0030(s32);  /* as declared above */
+#pragma explicit_zero_data on
+void *lbl_80405854[21] = {
+    0, 0, &fn_800F0030, &fn_80192DD4,
+    &fn_803ABC64, &fn_803ABC68, &fn_803ABC6C, &fn_8019379C,
+    &fn_803ABC74, &fn_801937C8, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_80192CA0, 0, 0,
+    &fn_80193AE8, &fn_8019A3D0, &fn_800F0240, &fn_80192CDC,
+    &fn_800F02DC
+};  /* 0x80405854 size 0x54 */
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
+/* dm2-tail-end */

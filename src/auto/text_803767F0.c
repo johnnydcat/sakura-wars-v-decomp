@@ -4551,3 +4551,11 @@ void fn_80386590(Color4f *arg0);
 
 void fn_803865B8(void);
 
+
+/* .sdata2 tail 0x805757BC-0x805757D0 (defined after every function = after the literal pool) */
+#pragma cplusplus off
+const f32 lbl_805757BC = 0.0001f;
+const f32 lbl_805757C0 = -1.0f;
+const f32 lbl_805757C4 = 0.01f;
+const f32 lbl_805757C8 = 3.0f;
+#pragma cplusplus reset

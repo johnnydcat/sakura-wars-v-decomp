@@ -330,3 +330,7 @@ void fn_800A253C(void) {
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B310C)(void) = (void (*)(void))fn_800A253C;
 #pragma force_active reset
+
+/* .data tail 0x803EBF7C-0x803EBFB0: script VM error messages (used by text_8009ED18.c / text_800A2FC0.c) */
+char lbl_803EBF7C[23] = "script: Stack Overflow";
+char lbl_803EBF94[25] = "script: Stack Under Flow";

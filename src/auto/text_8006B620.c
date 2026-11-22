@@ -8436,7 +8436,8 @@ static SelOpt8006EDB4 sMode8006EDB4[8] = {
     SelOpt8006EDB4("Mono-Alpha", 6),
 };
 #pragma pop
-s32 lbl_8056FDF8;
+s32 lbl_8056FDF8 = 0;
+s32 lbl_8056FDFC = 0;  /* .sbss tail 0x8056FDFC (counter used by text_80076DB4.c) */
 
 #pragma push
 #pragma optimization_level 4

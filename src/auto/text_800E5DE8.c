@@ -6234,3 +6234,9 @@ void fn_800CFB4C(void *arg0);
 #pragma pop
 extern const s32 lbl_803BA698[5];
 
+
+/* .sdata2 tail 0x80572284-0x80572290 (fn_800E63AC's screen size; defined after every function = after the literal pool) */
+#pragma cplusplus off
+const f32 lbl_80572284 = 640.0f;
+const f32 lbl_80572288 = 480.0f;
+#pragma cplusplus reset

@@ -4351,9 +4351,11 @@ void *fn_80120054(void *arg0) {
 #pragma cplusplus off
 void fn_801200A4(s32 arg0, s32 arg1);
 #pragma cplusplus reset
+typedef struct { f32 v[5]; } F5_801200A4;
+typedef struct { f32 v[6]; } F6_801200A4;
 void fn_801200A4(s32 arg0, s32 arg1) {
-    typedef struct { f32 v[5]; } F5;
-    typedef struct { f32 v[6]; } F6;
+    typedef F5_801200A4 F5;
+    typedef F6_801200A4 F6;
     M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
     M2C_UNK fn_801AF97C(void *, s32);
     u32 fn_801B2D10(void *, s32);
@@ -8066,3 +8068,9 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma pop
 #pragma opt_common_subs reset
 extern u8 lbl_803F9958[];
+
+/* .rodata tail 0x803BDA74-0x803BDAA0 (fn_801200A4's tables; after fn_8012233C's local statics) */
+#pragma cplusplus off
+extern const F5_801200A4 lbl_803BDA74 = {{ 2.0f, 5.0f, 6.0f, 5.0f, 79.0f }};
+extern const F6_801200A4 lbl_803BDA88 = {{ 79.0f, 81.0f, 83.0f, 85.0f, 87.0f, 89.0f }};
+#pragma cplusplus reset
