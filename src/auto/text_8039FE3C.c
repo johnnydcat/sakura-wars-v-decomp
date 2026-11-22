@@ -56,7 +56,7 @@ void GXInitLightAttn(void *,f32,f32,f32,f32,f32,f32);
 void GXInitLightDistAttn(void *,s32,f32,f32);
 void GXLoadLightObjImm(void *,u32);
 f32 fn_8039DF20(f32);
-M2C_UNK fn_803A1100(f32 *,f32 *);
+M2C_UNK fn_803A1100(f32 *, const f32 *);
 #pragma push
 #pragma dont_inline off
 static inline u32 StrNodeDifferent(u8 *a, s32 b) { s32 fn_8021C530(u8 *,s32); return fn_8021C530(a,b)!=0; }
@@ -4071,7 +4071,7 @@ void fn_803A0768(void *arg0, void *arg1) {
     void fn_8039E28C();
     void fn_803A1018(f32 *, f32 *, f32 *);
     f32 fn_803A10FC(const f32 *, const f32 *);
-    M2C_UNK fn_803A1100(f32 *, f32 *);
+    M2C_UNK fn_803A1100(f32 *, const f32 *);
     extern f32 lbl_803DB8B8[], lbl_803DB8E8[];
     extern const f32 lbl_80575BF0, lbl_80575BF4, lbl_80575BF8, lbl_80575BFC, lbl_80575C00;
     f32 m[12], rot[12], a[4], b[4], trans[4], neg[4], q[4], cross[4];
@@ -4116,7 +4116,7 @@ void fn_803A091C(s32 arg0, s32 arg1) {
     void fn_8039E28C();
     void fn_803A1018(f32 *, f32 *, f32 *);
     f32 fn_803A10FC(const f32 *, const f32 *);
-    M2C_UNK fn_803A1100(f32 *, f32 *);
+    M2C_UNK fn_803A1100(f32 *, const f32 *);
     extern f32 lbl_803DB8D8[], lbl_803DB918[];
     extern const f32 lbl_80575BF0;
     extern const f32 lbl_80575BF4, lbl_80575BF8, lbl_80575BFC, lbl_80575C00;
@@ -4162,7 +4162,7 @@ void fn_803A0AD0(void *arg0, void *arg1) {
     void fn_8039E28C();
     void fn_803A1018(f32 *, f32 *, f32 *);
     f32 fn_803A10FC(const f32 *, const f32 *);
-    M2C_UNK fn_803A1100(f32 *, f32 *);
+    M2C_UNK fn_803A1100(f32 *, const f32 *);
     extern f32 lbl_803DB8C8[];
     extern const f32 lbl_80575BF4, lbl_80575BF8, lbl_80575BFC, lbl_80575C00;
     f32 m[12], rot[12], a[4], b[4], trans[4], neg[4], q[4], cross[4];
@@ -4389,52 +4389,48 @@ f32 fn_803A10FC(const f32 *arg0, const f32 *arg1) {
 void PSVECNormalize(f32 *, f32 *);
 extern f32 lbl_80575C10;
 #pragma cplusplus off
-M2C_UNK fn_803A1100(f32 *arg0, f32 *arg1);
+M2C_UNK fn_803A1100(f32 *arg0, const f32 *arg1);
 #pragma cplusplus reset
 #pragma cplusplus off
-M2C_UNK fn_803A1100(f32 *arg0, f32 *arg1);
+M2C_UNK fn_803A1100(f32 *arg0, const f32 *arg1);
 #pragma cplusplus reset
-asm M2C_UNK fn_803A1100(f32 *arg0, f32 *arg1) {
-    nofralloc
-    stwu r1, -0x30(r1)
-    mflr r0
-    lfs f3, 0x0(r4)
-    stw r0, 0x34(r1)
-    addi r5, r1, 0x14
-    lfs f2, 0x4(r4)
-    stw r31, 0x2c(r1)
-    mr r31, r3
-    lfs f1, 0x8(r4)
-    stfs f3, 0x14(r1)
-    lfs f0, lbl_80575C10(r0)
-    stfs f2, 0x18(r1)
-    psq_l f5, 0x0(r5), 0, 0
-    stfs f1, 0x1c(r1)
-    ps_mul f5, f5, f5
-    ps_madd f4, f1, f1, f5
-    ps_sum0 f4, f4, f5, f5
-    fcmpo cr0, f4, f0
-    ble L_803A1174
-    mr r3, r5
-    addi r4, r1, 0x8
-    bl PSVECNormalize
-    lfs f0, 0x8(r1)
-    stfs f0, 0x0(r31)
-    lfs f0, 0xc(r1)
-    stfs f0, 0x4(r31)
-    lfs f0, 0x10(r1)
-    stfs f0, 0x8(r31)
-    b L_803A1180
-L_803A1174:
-    stfs f3, 0x0(r3)
-    stfs f2, 0x4(r3)
-    stfs f1, 0x8(r3)
-L_803A1180:
-    lwz r0, 0x34(r1)
-    lwz r31, 0x2c(r1)
-    mtlr r0
-    addi r1, r1, 0x30
-    blr
+/* VEC3 normalise: copy, then PSVECNormalize only when the squared length is above the epsilon. The squared length
+   is nw4r's VEC3LenSq paired-single asm block (math_types.h), here taking z from its register */
+M2C_UNK fn_803A1100(f32 *arg0, const f32 *arg1) {
+    Vec8039318C *dst = (Vec8039318C *)arg0;
+    const Vec8039318C *src = (const Vec8039318C *)arg1;
+    Vec8039318C tmp;
+    f32 z, y, x;
+
+    x = src->x;
+    y = src->y;
+    z = src->z;
+    tmp.x = x;
+    tmp.y = y;
+    tmp.z = z;
+    {
+        register Vec8039318C *p = &tmp;
+        register f32 work2, work0;
+        register f32 rz = z;
+
+        asm {
+            psq_l work0, 0(p), 0, 0
+            ps_mul work0, work0, work0
+            ps_madd work2, rz, rz, work0
+            ps_sum0 work2, work2, work0, work0
+        }
+        if (work2 > lbl_80575C10) {
+            Vec8039318C out;
+            PSVECNormalize((f32 *)&tmp, (f32 *)&out);
+            dst->x = out.x;
+            dst->y = out.y;
+            dst->z = out.z;
+        } else {
+            dst->x = x;
+            dst->y = y;
+            dst->z = z;
+        }
+    }
 }
 
 #pragma cplusplus off
@@ -4651,7 +4647,7 @@ void fn_803A1458(f32 *arg0, const f32 *arg1);
 void fn_803A1458(f32 *arg0, const f32 *arg1);
 #pragma cplusplus reset
 void fn_803A1458(f32 *arg0, const f32 *arg1) {
-    M2C_UNK fn_803A1100(f32 *,f32 *);
+    M2C_UNK fn_803A1100(f32 *, const f32 *);
     void fn_8039E28C();
     f32 m[12];
     f32 *y;

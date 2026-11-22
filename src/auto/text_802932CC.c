@@ -86,178 +86,139 @@ static inline f32 fn_lerpCurrent3C(const u8 *arg0) {
 }
 
 
-extern f32 lbl_80574F78;
-extern f32 lbl_80574F7C;
-asm f32 fn_802932D0(f32 farg0) {
-    nofralloc
-    frsqrte f0, f1
-    lfs f2, lbl_80574F78(r0)
-    lfs f3, lbl_80574F7C(r0)
-    fmuls f4, f0, f0
-    fmuls f0, f0, f2
-    fnmsubs f4, f4, f1, f3
-    fmuls f0, f4, f0
-    fmr f1, f0
-    blr
-}
+/* nw4r::math (math_arithmetic.cpp, math_triangular.cpp, math_types.cpp) in the source form of the CC0 nw4r decomps:
+   FrSqrt / MTX44Identity as in doldecomp_ogws, SinFIdx / CosFIdx / SinCosFIdx as in doldecomp_mkw (this nw4r loops
+   while > 65536), AtanFIdx as in ogws/mkw. MTX34RotXYZFIdx is this nw4r version's paired-single form (no decomp has
+   it); it is written the same way as ogws's MTX44Identity: a C function whose body is one asm block on register
+   variables (the compiler allocates them and schedules the block together with the frame set-up). */
+#include "nw4r_math_inl.h"
 
-extern f32 lbl_803D2EC8[];
-extern f32 lbl_80574F80;
-extern const f32 lbl_80574F84;
-asm f32 fn_80293300(f32 farg0) {
-    nofralloc
-    fabs f3, f1
-    stwu r1, -0x10(r1)
-    lfs f0, lbl_80574F80(r0)
-    b L_80293314
-L_80293310:
-    fsubs f3, f3, f0
-L_80293314:
-    fcmpo cr0, f3, f0
-    bgt L_80293310
-    addi r3, r1, 0xc
-    psq_st f3, 0x0(r3), 1, 3
-    addi r3, r1, 0x8
-    lhz r0, 0xc(r1)
-    sth r0, 0x8(r1)
-    psq_l f2, 0x0(r3), 1, 3
-    lis r4, lbl_803D2EC8@ha
-    clrlslwi r0, r0, 24, 4
-    lfs f0, lbl_80574F84(r0)
-    addi r4, r4, lbl_803D2EC8@l
-    fsubs f4, f3, f2
-    add r3, r4, r0
-    fcmpo cr0, f1, f0
-    lfs f3, 0x8(r3)
-    lfsx f2, r4, r0
-    fmuls f0, f4, f3
-    fadds f1, f2, f0
-    bge L_80293368
-    fneg f1, f1
-L_80293368:
-    addi r1, r1, 0x10
-    blr
-}
-
-asm f32 fn_80293370(f32 x) {
-    nofralloc
-    fabs f1, f1
-    stwu r1, -0x10(r1)
-    lfs f0, lbl_80574F80(r0)
-    b L_80293384
-L_80293380:
-    fsubs f1, f1, f0
-L_80293384:
-    fcmpo cr0, f1, f0
-    bgt L_80293380
-    addi r3, r1, 0xc
-    psq_st f1, 0x0(r3), 1, 3
-    addi r3, r1, 0x8
-    lhz r0, 0xc(r1)
-    sth r0, 0x8(r1)
-    psq_l f0, 0x0(r3), 1, 3
-    lis r3, lbl_803D2EC8@ha
-    clrlslwi r0, r0, 24, 4
-    addi r3, r3, lbl_803D2EC8@l
-    fsubs f2, f1, f0
-    add r3, r3, r0
-    lfs f1, 0xc(r3)
-    lfs f0, 0x4(r3)
-    fmuls f1, f2, f1
-    fadds f1, f0, f1
-    addi r1, r1, 0x10
-    blr
-}
-
-extern f32 lbl_803D2EC8[];
-extern f32 lbl_80574F80;
-asm void fn_802933D0(f32 *arg0, f32 *arg1, f32 angle) {
-    nofralloc
-    fabs f0, f1
-    lis r5, lbl_803D2EC8@ha
-    lfs f2, lbl_80574F80(r0)
-    addi r5, r5, lbl_803D2EC8@l
-    psq_st f0, 0x0(r3), 1, 3
-    fcmpu cr0, f0, f2
-    ble L_80293400
-    nop
-L_802933F0:
-    fsubs f0, f0, f2
-    fcmpu cr0, f0, f2
-    bgt L_802933F0
-    psq_st f0, 0x0(r3), 1, 3
-L_80293400:
-    lhz r0, 0x0(r3)
-    fsubs f4, f2, f2
-    clrlslwi r0, r0, 24, 4
-    add r5, r5, r0
-    psq_l f2, 0x0(r3), 1, 3
-    psq_l f3, 0x0(r5), 0, 0
-    fcmpu cr0, f1, f4
-    fsubs f2, f0, f2
-    psq_l f0, 0x8(r5), 0, 0
-    ps_madds0 f0, f0, f2, f3
-    ps_merge10 f2, f0, f0
-    psq_st f2, 0x0(r4), 1, 0
-    bge L_80293438
-    ps_neg f0, f0
-L_80293438:
-    psq_st f0, 0x0(r3), 1, 0
-    blr
-}
-
-#pragma fp_contract off
-extern f32 lbl_804157C8[][2];
+typedef struct { f32 sin_val, cos_val, sin_delta, cos_delta; } SinCosSample802932CC;
+typedef struct { f32 atan_val, atan_delta; } ArcTanSample802932CC;
+extern SinCosSample802932CC lbl_803D2EC8[]; /* nw4r::math::detail::gSinCosTbl */
+extern ArcTanSample802932CC lbl_804157C8[]; /* sArcTanTbl */
+extern const f32 lbl_80574F78; /* 0.5f */
+extern const f32 lbl_80574F7C; /* 3.0f */
+extern const f32 lbl_80574F80; /* 65536.0f */
+extern const f32 lbl_80574F84; /* 0.0f */
 extern const f32 lbl_80574F88;
 extern const f32 lbl_80574F8C;
 extern const f32 lbl_80574F90;
 extern const f32 lbl_80574F94;
 extern const f32 lbl_80574F98;
-/* The SDK's fast float/u16 casts through the paired-single quantiser (GQR3), as in the SS decomp's OSFastCast.h (CC0):
-   psq_st/psq_l have no C form, the SDK writes them as inline asm. nw4r::math's F32ToU16/U16ToF32 use them. */
+extern const f32 lbl_80574FA0; /* 0.0f */
+extern const f32 lbl_80574FA4; /* 1.0f */
+extern const f32 lbl_80574FA8[2]; /* {65536.0f, 65536.0f} */
+
 #pragma push
 #pragma dont_inline off
-static inline u16 __OSf32tou16(register f32 arg) {
-    f32 a;
-    register f32 *ptr = &a;
-    u16 r;
+#pragma fp_contract off
+
+/* nw4r::math::FrSqrt */
+f32 fn_802932D0(register f32 x) {
+    register f32 rsqrt;
+    register f32 c_half = lbl_80574F78, c_three = lbl_80574F7C;
+    register f32 work0, work1;
 
     asm {
-        psq_st arg, 0(ptr), 1, 3
+        frsqrte rsqrt, x
+        fmuls work0, rsqrt, rsqrt
+        fmuls work1, rsqrt, c_half
+        fnmsubs work0, work0, x, c_three
+        fmuls work1, work0, work1
     }
 
-    r = *(u16 *)ptr;
-    return r;
+    return work1;
 }
-static inline void OSf32tou16(f32 *in, volatile u16 *out) {
-    *out = __OSf32tou16(*in);
+
+/* nw4r::math::SinFIdx */
+f32 fn_80293300(f32 fidx) {
+    f32 abs_fidx;
+    f32 val;
+    f32 r;
+    u16 idx;
+
+    abs_fidx = nw4r_FAbs(fidx);
+    while (abs_fidx > lbl_80574F80) {
+        abs_fidx -= lbl_80574F80;
+    }
+
+    idx = nw4r_F32ToU16(abs_fidx);
+    r = abs_fidx - nw4r_U16ToF32(idx);
+    idx &= 0xff;
+
+    val = lbl_803D2EC8[idx].sin_val + r * lbl_803D2EC8[idx].sin_delta;
+
+    return (fidx < lbl_80574F84) ? -val : val;
 }
-static inline f32 __OSu16tof32(register u16 *arg) {
-    register f32 ret;
+
+/* nw4r::math::CosFIdx */
+f32 fn_80293370(f32 fidx) {
+    u16 idx;
+    f32 r;
+
+    fidx = nw4r_FAbs(fidx);
+    while (fidx > lbl_80574F80) {
+        fidx -= lbl_80574F80;
+    }
+
+    idx = nw4r_F32ToU16(fidx);
+    r = fidx - nw4r_U16ToF32(idx);
+    idx &= 0xff;
+
+    return lbl_803D2EC8[idx].cos_val + r * lbl_803D2EC8[idx].cos_delta;
+}
+
+/* nw4r::math::SinCosFIdx (paired-single asm block in nw4r itself) */
+void fn_802933D0(register f32 *pSin, register f32 *pCos, register f32 fidx) {
+    register u32 idx;
+    register f32 abs_fidx;
+    register f32 r;
+    register f32 idxmax = lbl_80574F80;
+    register f32 scval, scdel;
+    register f32 result;
+    register f32 c_zero;
+    register const f32 *pTbl = (const f32 *)&lbl_803D2EC8[0];
 
     asm {
-        psq_l ret, 0(arg), 1, 3
+        fabs abs_fidx, fidx
+        psq_st abs_fidx, 0(pSin), 1, 3
+        fcmpu cr0, abs_fidx, idxmax
+        ble loc2
+    loc1:
+        fsubs abs_fidx, abs_fidx, idxmax
+        fcmpu cr0, abs_fidx, idxmax
+        bgt loc1
+        psq_st abs_fidx, 0(pSin), 1, 3
+    loc2:
+        lhz idx, 0(pSin)
+        fsubs c_zero, idxmax, idxmax
+        rlwinm idx, idx, 4, 20, 27
+        add pTbl, pTbl, idx
+        psq_l r, 0(pSin), 1, 3
+        fsubs r, abs_fidx, r
+        psq_l scval, 0(pTbl), 0, 0
+        psq_l scdel, 8(pTbl), 0, 0
+        ps_madds0 result, scdel, r, scval
+        ps_merge10 r, result, result
+        psq_st r, 0(pCos), 1, 0
+        fcmpu cr0, fidx, c_zero
+        bge loc3
+        ps_neg result, result
+    loc3:
+        psq_st result, 0(pSin), 1, 0
     }
-
-    return ret;
 }
-static inline void OSu16tof32(u16 *in, volatile f32 *out) {
-    *out = __OSu16tof32(in);
-}
-#pragma pop
 
-/* nw4r::math::AtanFIdx with its inline AtanFIdx_ (math_triangular.cpp) */
-typedef struct { f32 atan_val, atan_delta; } ArcTanSample802932CC;
-#pragma push
-#pragma dont_inline off
+/* nw4r::math::AtanFIdx with its inline AtanFIdx_ */
 static inline f32 AtanFIdx_802932CC(f32 x) {
     u16 idx;
-    f32 fi;
+    f32 r;
 
     x *= lbl_80574F8C;
-    OSf32tou16(&x, &idx);
-    OSu16tof32(&idx, &fi);
-    return ((ArcTanSample802932CC *)lbl_804157C8)[idx].atan_val + (x - fi) * ((ArcTanSample802932CC *)lbl_804157C8)[idx].atan_delta;
+    idx = nw4r_F32ToU16(x);
+    r = x - nw4r_U16ToF32(idx);
+    return lbl_804157C8[idx].atan_val + r * lbl_804157C8[idx].atan_delta;
 }
 f32 fn_80293440(f32 x) {
     if (x >= lbl_80574F84) {
@@ -274,131 +235,137 @@ f32 fn_80293440(f32 x) {
         }
     }
 }
+
+/* nw4r::math::MTX34RotXYZFIdx (paired-single version: three table lookups, then the rotation matrix) */
+f32 *fn_802935B0(register f32 *pMtx, register f32 fx, register f32 fy, register f32 fz) {
+    register f32 c_max, sc_x, c_negmax, sc_y, c_zero, sc_z, m0, abs_xy, tval, m4, abs_z, m1, fxy, m3, frac, m2, tdel,
+        tneg;
+    register const f32 *pConst = lbl_80574FA8;
+    register u32 idx;
+    register const f32 *pTbl = (const f32 *)lbl_803D2EC8;
+    register u32 pt0, pt1;
+    u32 buf;
+    register u16 *pBuf = (u16 *)&buf;
+
+    asm {
+        ps_merge00 fxy, fx, fy
+        psq_lx c_max, 0, pConst, 0, 0
+        ps_merge00 c_max, c_max, c_max
+        ps_abs abs_xy, fxy
+        ps_neg c_negmax, c_max
+        ps_cmpu0 cr0, abs_xy, c_max
+        ps_sub c_zero, c_max, c_max
+        ble lx
+    loopx:
+        ps_sum0 abs_xy, abs_xy, abs_xy, c_negmax
+        ps_cmpu0 cr0, abs_xy, c_max
+        bgt loopx
+    lx:
+        ps_cmpu1 cr0, abs_xy, c_max
+        ble ly
+        ps_merge10 abs_xy, abs_xy, abs_xy
+    loopy:
+        ps_sum0 abs_xy, abs_xy, abs_xy, c_negmax
+        ps_cmpu0 cr0, abs_xy, c_max
+        bgt loopy
+        ps_merge10 abs_xy, abs_xy, abs_xy
+    ly:
+        psq_st abs_xy, 0(pBuf), 0, 3
+        psq_l frac, 0(pBuf), 0, 3
+        fabs abs_z, fz
+        lwz idx, 0(pBuf)
+        fcmpu cr0, abs_z, c_max
+        ble lz
+    loopz:
+        fsubs abs_z, abs_z, c_max
+        fcmpu cr0, abs_z, c_max
+        bgt loopz
+    lz:
+        psq_st abs_z, 0(pBuf), 1, 3
+        rlwinm pt0, idx, 20, 20, 27
+        add pt0, pTbl, pt0
+        ps_sub frac, abs_xy, frac
+        psq_l tval, 0(pt0), 0, 0
+        clrlslwi pt1, idx, 24, 4
+        psq_l tdel, 8(pt0), 0, 0
+        ps_cmpu0 cr0, fxy, c_zero
+        add pt1, pTbl, pt1
+        ps_madds0 sc_x, tdel, frac, tval
+        psq_l tval, 0(pt1), 0, 0
+        psq_l tdel, 8(pt1), 0, 0
+        lhz idx, 0(pBuf)
+        bge sx
+        ps_neg tneg, sc_x
+        ps_merge01 sc_x, tneg, sc_x
+    sx:
+        ps_madds1 sc_y, tdel, frac, tval
+        psq_l frac, 0(pBuf), 1, 3
+        clrlslwi idx, idx, 24, 4
+        ps_cmpu1 cr0, fxy, c_zero
+        add pt0, pTbl, idx
+        fsubs frac, abs_z, frac
+        psq_l tval, 0(pt0), 0, 0
+        psq_l tdel, 8(pt0), 0, 0
+        bge sy
+        ps_neg tneg, sc_y
+        ps_merge01 sc_y, tneg, sc_y
+    sy:
+        fcmpu cr0, fz, c_zero
+        ps_madds0 sc_z, tdel, frac, tval
+        bge sz
+        ps_neg tneg, sc_z
+        ps_merge01 sc_z, tneg, sc_z
+    sz:
+        ps_neg m0, sc_x
+        ps_muls1 m1, sc_z, sc_y
+        ps_sub m2, sc_x, sc_x
+        ps_merge10 m0, m0, sc_x
+        ps_merge10 m3, m1, m1
+        psq_st m2, 0x2c(pMtx), 1, 0
+        ps_muls0 m4, sc_x, sc_z
+        psq_st m3, 0x0(pMtx), 1, 0
+        ps_muls1 m3, sc_x, sc_z
+        ps_muls0 tdel, m0, sc_z
+        ps_muls1 sc_z, m0, sc_z
+        ps_madds0 m3, m3, sc_y, tdel
+        ps_neg sc_z, sc_z
+        psq_st m3, 0x4(pMtx), 0, 0
+        ps_merge00 m3, m2, m1
+        psq_st m3, 0xc(pMtx), 0, 0
+        ps_madds0 m3, m4, sc_y, sc_z
+        psq_st m3, 0x14(pMtx), 0, 0
+        ps_neg m3, sc_y
+        ps_merge00 m3, m2, m3
+        psq_st m3, 0x1c(pMtx), 0, 0
+        ps_muls1 m3, sc_x, sc_y
+        psq_st m3, 0x24(pMtx), 0, 0
+    }
+
+    return pMtx;
+}
+
+/* nw4r::math::MTX44Identity */
+f32 *fn_80293720(register f32 *pMtx) {
+    register f32 c_zero = lbl_80574FA0, c_one = lbl_80574FA4;
+    register f32 c_01, c_10;
+
+    asm {
+        ps_merge01 c_01, c_zero, c_one
+        ps_merge10 c_10, c_one, c_zero
+
+        psq_st c_zero, 0x08(pMtx), 0, 0
+        psq_st c_zero, 0x18(pMtx), 0, 0
+        psq_st c_zero, 0x20(pMtx), 0, 0
+        psq_st c_01,   0x10(pMtx), 0, 0
+        psq_st c_10,   0x00(pMtx), 0, 0
+        psq_st c_10,   0x28(pMtx), 0, 0
+        psq_st c_zero, 0x30(pMtx), 0, 0
+        psq_st c_01,   0x38(pMtx), 0, 0
+    }
+
+    return pMtx;
+}
 #pragma pop
-#pragma fp_contract reset
-
-extern u8 lbl_80574FA8[8];
-asm f32 fn_802935B0(f32 farg2) {
-    nofralloc
-    ps_merge00 f6, f1, f2
-    la r0, lbl_80574FA8(r0)
-    psq_lx f0, r0, r0, 0, 0
-    lis r4, lbl_803D2EC8@ha
-    stwu r1, -0x10(r1)
-    addi r4, r4, lbl_803D2EC8@l
-    ps_merge00 f0, f0, f0
-    addi r7, r1, 0x8
-    ps_abs f4, f6
-    ps_neg f1, f0
-    ps_cmpu0 cr0, f4, f0
-    ps_sub f2, f0, f0
-    ble L_802935F4
-    nop
-L_802935E8:
-    ps_sum0 f4, f4, f4, f1
-    ps_cmpu0 cr0, f4, f0
-    bgt L_802935E8
-L_802935F4:
-    ps_cmpu1 cr0, f4, f0
-    ble L_80293610
-    ps_merge10 f4, f4, f4
-L_80293600:
-    ps_sum0 f4, f4, f4, f1
-    ps_cmpu0 cr0, f4, f0
-    bgt L_80293600
-    ps_merge10 f4, f4, f4
-L_80293610:
-    psq_st f4, 0x0(r7), 0, 3
-    psq_l f7, 0x0(r7), 0, 3
-    fabs f5, f3
-    lwz r0, 0x8(r1)
-    fcmpu cr0, f5, f0
-    ble L_80293634
-L_80293628:
-    fsubs f5, f5, f0
-    fcmpu cr0, f5, f0
-    bgt L_80293628
-L_80293634:
-    psq_st f5, 0x0(r7), 1, 3
-    rlwinm r5, r0, 20, 20, 27
-    add r5, r4, r5
-    ps_sub f7, f4, f7
-    psq_l f4, 0x0(r5), 0, 0
-    clrlslwi r6, r0, 24, 4
-    psq_l f8, 0x8(r5), 0, 0
-    ps_cmpu0 cr0, f6, f2
-    add r6, r4, r6
-    ps_madds0 f0, f8, f7, f4
-    psq_l f4, 0x0(r6), 0, 0
-    psq_l f8, 0x8(r6), 0, 0
-    lhz r0, 0x8(r1)
-    bge L_80293674
-    ps_neg f9, f0
-    ps_merge01 f0, f9, f0
-L_80293674:
-    ps_madds1 f1, f8, f7, f4
-    psq_l f7, 0x0(r7), 1, 3
-    clrlslwi r0, r0, 24, 4
-    ps_cmpu1 cr0, f6, f2
-    add r5, r4, r0
-    fsubs f7, f5, f7
-    psq_l f4, 0x0(r5), 0, 0
-    psq_l f8, 0x8(r5), 0, 0
-    bge L_802936A0
-    ps_neg f9, f1
-    ps_merge01 f1, f9, f1
-L_802936A0:
-    fcmpu cr0, f3, f2
-    ps_madds0 f2, f8, f7, f4
-    bge L_802936B4
-    ps_neg f9, f2
-    ps_merge01 f2, f9, f2
-L_802936B4:
-    ps_neg f3, f0
-    ps_muls1 f5, f2, f1
-    ps_sub f7, f0, f0
-    ps_merge10 f3, f3, f0
-    ps_merge10 f6, f5, f5
-    psq_st f7, 0x2c(r3), 1, 0
-    ps_muls0 f4, f0, f2
-    psq_st f6, 0x0(r3), 1, 0
-    ps_muls1 f6, f0, f2
-    ps_muls0 f8, f3, f2
-    ps_muls1 f2, f3, f2
-    ps_madds0 f6, f6, f1, f8
-    ps_neg f2, f2
-    psq_st f6, 0x4(r3), 0, 0
-    ps_merge00 f6, f7, f5
-    psq_st f6, 0xc(r3), 0, 0
-    ps_madds0 f6, f4, f1, f2
-    psq_st f6, 0x14(r3), 0, 0
-    ps_neg f6, f1
-    ps_merge00 f6, f7, f6
-    psq_st f6, 0x1c(r3), 0, 0
-    ps_muls1 f6, f0, f1
-    psq_st f6, 0x24(r3), 0, 0
-    addi r1, r1, 0x10
-    blr
-}
-
-extern f32 lbl_80574FA0;
-extern f32 lbl_80574FA4;
-asm f32 fn_80293720(void) {
-    nofralloc
-    lfs f0, lbl_80574FA0(r0)
-    lfs f1, lbl_80574FA4(r0)
-    psq_st f0, 0x8(r3), 0, 0
-    ps_merge01 f2, f0, f1
-    ps_merge10 f1, f1, f0
-    psq_st f0, 0x18(r3), 0, 0
-    psq_st f0, 0x20(r3), 0, 0
-    psq_st f2, 0x10(r3), 0, 0
-    psq_st f1, 0x0(r3), 0, 0
-    psq_st f1, 0x28(r3), 0, 0
-    psq_st f0, 0x30(r3), 0, 0
-    psq_st f2, 0x38(r3), 0, 0
-    blr
-}
 
 #pragma global_optimizer on
 #pragma cplusplus on
