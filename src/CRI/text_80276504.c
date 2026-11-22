@@ -5434,16 +5434,6 @@ void fn_80277B28(void *arg0, s32 arg1, s32 arg2raw) {
  }
 }
 
-static inline s32 FrameSizeRaw_80277C5C(s32 rw, s32 rh) {
-    s32 w = (rw + 15) / 16 * 16;
-    s32 h = (rh + 15) / 16 * 16;
-    return h * ((w + 31) / 32 * 32) + (h / 2) * ((w / 2 + 31) / 32 * 32) * 2 + 32;
-}
-
-static inline s32 FrameSize_80277C5C(s32 w, s32 h) {
-    return h * ((w + 31) / 32 * 32) + (h / 2) * ((w / 2 + 31) / 32 * 32) * 2 + 32;
-}
-
 static inline void SetPlanes_80277C5C(void *out, s32 *cur, s32 w, s32 h) {
     M2C_FIELD(out, s16 *, 0xD6) = (w + 31) / 32 * 32;
     M2C_FIELD(out, s16 *, 0xD4) = (w / 2 + 31) / 32 * 32;
@@ -5461,6 +5451,7 @@ static inline void SetPlanes_80277C5C(void *out, s32 *cur, s32 w, s32 h) {
 #pragma cplusplus off
 s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset
+#define FRAME_SIZE_80277C5C(W, H) (((H * (((W + 31) / 32) * 32)) + (((H / 2) * ((((W / 2) + 31) / 32) * 32)) * 2)) + 32)
 s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3)
 {
   typedef struct 
@@ -5485,53 +5476,62 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3)
   s32 fn_80272BE8(s32, s32);
   void fn_80279650(u8 *, s32 *, s32);
   s32 *dim = arg1;
+  struct { void *p; } outs;
   s32 sizeA;
+  s32 cA;
+  s32 lA;
+  s32 yq;
+  s32 hq;
   s32 W;
   s32 H;
   s32 oldW;
   s32 oldH;
-  s32 rawW = dim[0];
-  s32 rawH = dim[1];
-  struct DimValue
-  {
-    s32 v;
-  } width;
-  struct DimValue height;
+  s32 rawW;
+  s32 rawH;
+  s32 count;
+  s32 frame;
   u8 *buf;
+  s32 W2;
+  s32 H2;
+  s32 n;
+  s32 i;
+  s32 total;
   s32 used;
   s32 m;
-  s32 i;
-  s32 n;
-  s32 total;
-  s32 count;
   void *out;
   u8 *ctx;
   Dec *self;
   self = arg0;
   ctx = ((u8 *) arg0) + 0x27f8;
+  rawW = dim[0]; rawW = (s32)(u32)rawW;
+  rawH = dim[1]; rawH = (s32)(u32)rawH;
   oldW = ((self->w + 15) / 16) * 16;
   oldH = ((self->h + 15) / 16) * 16;
-  sizeA = ((oldH * (((oldW + 31) / 32) * 32)) + (((oldH / 2) * ((((oldW / 2) + 31) / 32) * 32)) * 2)) + 32;
+  cA = (((oldH / 2) * ((((oldW / 2) + 31) / 32) * 32)) * 2); cA = (s32)(u32)cA;
+  yq = (oldW + 31) / 32; yq = *(s32 *)&yq;
   W = ((rawW + 15) / 16) * 16;
-  H = ((rawH + 15) / 16) * 16;
-  arg2 = FrameSizeRaw_80277C5C(rawW, rawH);
+  hq = (rawH + 15) / 16; hq = (s32)(u32)hq;
+  H = hq * 16;
+  lA = (oldH * (yq * 32)); lA = (s32)(u32)lA; sizeA = (lA + cA) + 32;
+  /* the `x = (s32)(u32)x` / `*(s32 *)&x` self-assignments pin evaluation order and register numbering; W2/H2 (assigned on
+     both paths) keep the plane setup from sharing subexpressions with the size computation */
+  frame = FRAME_SIZE_80277C5C(W, H);
   count = self->count;
-  out = self->out;
-  width = *((struct DimValue *) (&W));
-  height = *((struct DimValue *) (&H));
-  if ((arg2 * 2) > (sizeA * 2))
+  outs.p = self->out;
+  if ((FRAME_SIZE_80277C5C(W, H) * 2) > (sizeA * 2))
   {
     return fn_80272BE8((s32) self, 0xFF000F17);
   }
   buf = (u8 *) self->buf;
-  if (buf == 0)
+  if (self->buf == 0)
   {
     n = count;
+    W2 = W; H2 = H;
   }
   else
   {
     total = count * sizeA;
-    for (n = 1, used = arg2; n <= 16; n++, used += arg2)
+    for (n = 1, used = frame; n <= 16; n++, used += frame)
     {
       if (used > total)
       {
@@ -5544,22 +5544,19 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3)
     {
       return fn_80272BE8((s32) self, 0xFF000F17);
     }
+    W2 = W; H2 = H;
     self->cur[0] = self->base;
-    self->cur[1] = self->base + arg2;
+    self->cur[1] = self->base + frame;
     for (i = 0; i < n; i++)
     {
-      self->bufs[i] = (s32) (buf + (i * arg2));
+      self->bufs[i] = (s32) (buf + (i * frame));
     }
 
   }
-  SetPlanes_80277C5C(out, self->cur, width.v, height.v);
+  SetPlanes_80277C5C(outs.p, self->cur, W2, H2);
   if (self->mode == 3)
   {
-    m = 14;
-    if (n < 14)
-    {
-      m = n;
-    }
+    m = (n < 14) ? n : 14;
     self->nbuf = m + 2;
     fn_80279650(ctx, self->cur, 2);
     fn_80279650(ctx + 0x220, self->bufs, m);
@@ -5576,6 +5573,7 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3)
   }
   return 0;
 }
+#undef FRAME_SIZE_80277C5C
 
 typedef struct Fn80278088View { u8 pad0[0xE58]; s32 tm[11]; u8 pad1[0x2C]; s32 busy[1]; } Fn80278088View;
 #pragma push

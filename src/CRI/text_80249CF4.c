@@ -6409,54 +6409,27 @@ void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut);
 #pragma cplusplus off
 #pragma cplusplus reset
 void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 * __restrict lut) {
-    struct P8024 { u8 *p; };
-    struct {u8 *p;} src;
-    s32 extra;
-    struct {s32 v;} rowSkip;
-    s32 j;
-    s32 i;
-    s32 inner;
-    struct {s32 v;} outer;
-    s32 stride;
-    u32 * __restrict dest;
-    s32 rowBytes;
+    u8 *src; u8 *p3; u8 *p2; s32 j; s32 inner; s32 outer; s32 stride; u32 *dest; s32 i; s32 extra; u32 m, n; u8 *p1, *p4;
 
-    rowBytes=arg1[1];
+    inner = arg1[1] / 4; outer = arg1[2] / 4; extra = (arg1[3] - arg1[1]) / 4;
     stride = arg0[3];
-    rowSkip.v = stride*3;
-    inner = rowBytes / 4;
-    outer.v = arg1[2] / 4;
-    extra = (arg1[3] - rowBytes) / 4;
-    src.p = (u8 *) arg0[0];
-    dest = (u32 *) arg1[0];
-    for (j = 0; j < outer.v; j++) {
+    src = (u8 *) arg0[0]; dest = (u32 *) arg1[0];
+    for (j = 0; j < outer; j++) {
         for (i = 0; i < inner; i++) {
-            struct P8024 r1,r2,r3;u8 *r4;
-            u32 value, mask, d, c, b, a;
-            a=lut[*src.p++]; b=lut[*src.p++]; c=lut[*src.p++]; d=lut[*src.p++];
-            value = dest[0]; mask = __rlwimi(b<<8,a,24,0,7) | 0x00FF00FF; dest[0] = value & mask;
-            value = dest[1]; mask = __rlwimi(d<<8,c,24,0,7) | 0x00FF00FF; dest[1] = value & mask;
-            r1.p = src.p + stride;
-            r2.p = r1.p + stride;
-            r3.p = r2.p + stride;
-            r4 = r3.p + stride;
-            a=lut[r1.p[-4]]; b=lut[r1.p[-3]]; c=lut[r1.p[-2]]; d=lut[r1.p[-1]];
-            value = dest[2]; mask = __rlwimi(b<<8,a,24,0,7) | 0x00FF00FF; dest[2] = value & mask;
-            value = dest[3]; mask = __rlwimi(d<<8,c,24,0,7) | 0x00FF00FF; dest[3] = value & mask;
-            a=lut[r2.p[-4]]; b=lut[r2.p[-3]]; c=lut[r2.p[-2]]; d=lut[r2.p[-1]];
-            value = dest[4]; mask = __rlwimi(b<<8,a,24,0,7) | 0x00FF00FF; dest[4] = value & mask;
-            value = dest[5]; mask = __rlwimi(d<<8,c,24,0,7) | 0x00FF00FF; dest[5] = value & mask;
-            a=lut[r3.p[-4]]; b=lut[r3.p[-3]]; c=lut[r3.p[-2]]; d=lut[r3.p[-1]];
-            value = dest[6]; mask = __rlwimi(b<<8,a,24,0,7) | 0x00FF00FF; dest[6] = value & mask;
-            value = dest[7]; mask = __rlwimi(d<<8,c,24,0,7) | 0x00FF00FF; dest[7] = value & mask;
-            r4 -= 4;
-            src.p = r4 - stride * 4;
-            src.p += 4;
+            /* `m = (u32)m;` keeps m a variable web (not forwarded into its use) */
+            m = (lut[*src++] << 24) | (lut[*src++] << 8); m = (u32)m; n = (lut[*src++] << 24) | (lut[*src++] << 8);
+            dest[0] &= m | 0x00ff00ff; dest[1] &= n | 0x00ff00ff;
+            p1 = src + stride; p2 = p1 + stride; p3 = p2 + stride; p4 = p3 + stride; p4 -= 4; src = p4 - stride * 4; src += 4;
+            m = (lut[p1[-4]] << 24) | (lut[p1[-3]] << 8); m = (u32)m; n = (lut[p1[-2]] << 24) | (lut[p1[-1]] << 8);
+            dest[2] &= m | 0x00ff00ff; dest[3] &= n | 0x00ff00ff;
+            m = (lut[p2[-4]] << 24) | (lut[p2[-3]] << 8); m = (u32)m; n = (lut[p2[-2]] << 24) | (lut[p2[-1]] << 8);
+            dest[4] &= m | 0x00ff00ff; dest[5] &= n | 0x00ff00ff;
+            m = (lut[p3[-4]] << 24) | (lut[p3[-3]] << 8); m = (u32)m; n = (lut[p3[-2]] << 24) | (lut[p3[-1]] << 8);
+            dest[6] &= m | 0x00ff00ff; dest[7] &= n | 0x00ff00ff;
             dest += 16;
         }
-        src.p += rowSkip.v;
-        dest += extra * 16;
-        src.p += arg0[3] - arg1[1];
+        src += stride * 3; dest += extra * 16;
+        src = (u8 *)(arg0[3] - arg1[1]) + (s32)src;
     }
 }
 #pragma pop

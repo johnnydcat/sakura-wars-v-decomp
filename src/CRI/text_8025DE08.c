@@ -4470,103 +4470,333 @@ void fn_8025E67C(void *arg0,void *arg,s32 flags) {
 void fn_8025E83C(void *arg0, void *arg1, s32 arg2);
 #pragma cplusplus reset
 void fn_8025E83C(void *arg0, void *arg1, s32 arg2) {
-    s32 pitch;
-    u32 *blk;
-    s32 n;
+    /* optimizer-off code: statements are in the original's (hand-scheduled) instruction order */
+    u32 a0;
     u8 *clip;
-    s16 *dc;
     u32 *src0;
     u32 *src1;
     u32 *dst;
+    s16 *dc;
+    s32 pitch;
+    u32 *blk;
+    s32 n;
     s32 i;
-    u32 a0, b0;
-    s32 ah, bh, am, bm; u32 h, m, l;
-    u32 b1;
-    s32 ah1, bh1, am1, bm1; u32 h1, m1, l1;
-    u32 b2;
-    s32 ah2, bh2, am2, bm2; u32 h2, m2, l2;
-    u32 b3;
-    s32 ah3, bh3, am3, bm3; u32 h3, m3, l3;
+    u32 b0; u32 h, m, l; s32 ah, bh, am, bm;
+    u32 b1; s32 dA1, dB1; u32 h1, m1, l1; s32 ah1, bh1, am1, bm1;
+    u32 b2; u32 h2, m2, l2; s32 ah2, bh2, am2, bm2;
+    u32 b3; s32 dA3, dB3; u32 h3, m3, l3; s32 ah3, bh3, am3, bm3;
 
-#define AVG_WORD(b0, ah, am, bh, bm, h, m, l, k) \
-ah = a0 >> 24; am = (a0 >> 16) & 255; bh = b0 >> 24; bm = (b0 >> 16) & 255; \
-h = ah + 1; m = am + 1; h += bh; m += bm; \
-ah = (a0 >> 8) & 255; am = a0 & 255; bh = (b0 >> 8) & 255; bm = b0 & 255; \
-if (k == 0) { a0 = src0[1]; b0 = src1[1]; } \
-l = am + 1; l += bm; \
-h = (h << 23) & 0xFF000000; m = (m << 15) & 0xFF0000; m |= h; h = ah + 1; h += bh; h = (h << 7) & 0xFF00; h |= m; l = (l >> 1) & 255; \
-l |= h; dst[k] = l;
-#define CLIP_WORD(b0, ah, am, bh, bm, h, m, l, k) \
-ah = a0 >> 24; am = (a0 >> 16) & 255; bh = b0 >> 24; bm = (b0 >> 16) & 255; \
-h = ah + 1; m = am + 1; h += bh; m += bm; \
-h = (h >> 1) + dc[k * 4 + 0]; m = (m >> 1) + dc[k * 4 + 1]; h = clip[h]; m = clip[m]; \
-ah = (a0 >> 8) & 255; am = a0 & 255; bh = (b0 >> 8) & 255; bm = b0 & 255; \
-if (k == 0) { a0 = src0[1]; b0 = src1[1]; } \
-l = am + 1; l += bm; \
-h <<= 24; m = (m << 16) & 0xFF0000; m |= h; h = ah + 1; h += bh; h = (h >> 1) + dc[k * 4 + 2]; l = (l >> 1) + dc[k * 4 + 3]; h = clip[h]; l = clip[l]; h = (h << 8) & 0xFF00; h |= m; \
-l |= h; dst[k] = l;
-
+    dc = M2C_FIELD(arg0, s16 **, 0x4);
+    src0 = M2C_FIELD(arg0, u32 **, 0x8);
+    src1 = M2C_FIELD(arg0, u32 **, 0xC);
+    clip = M2C_FIELD(arg0, u8 **, 0x0);
     blk = (u32 *)((u8 *)arg1 + 4);
     for (n = 0; n < 6; n++, arg2 <<= 1) {
         dst = (u32 *)blk[0];
         pitch = blk[1];
         blk += 2;
-        clip = M2C_FIELD(arg0, u8 **, 0x0);
-        dc = M2C_FIELD(arg0, s16 **, 0x4);
-        src0 = M2C_FIELD(arg0, u32 **, 0x8);
-        src1 = M2C_FIELD(arg0, u32 **, 0xC);
         if (((u32)dst & 0x1F) == 0) {
             if (arg2 >= 0) {
-                dc += 0x40;
+                dc += 64;
                 for (i = 0; i < 8; i++) {
                     a0 = src0[0];
                     b0 = src1[0];
                     __dcbz(dst, 0);
-                    AVG_WORD(b0, ah, am, bh, bm, h, m, l, 0)
-                    AVG_WORD(b0, ah, am, bh, bm, h, m, l, 1)
+                    ah = a0 >> 24;
+                    am = (a0 >> 16) & 255;
+                    bh = b0 >> 24;
+                    h = ah + 1;
+                    bm = (b0 >> 16) & 255;
+                    m = am + 1;
+                    h += bh;
+                    m += bm;
+                    am = a0 & 255;
+                    ah = (a0 >> 8) & 255;
+                    a0 = src0[1];
+                    l = am + 1;
+                    bm = b0 & 255;
+                    bh = (b0 >> 8) & 255;
+                    b0 = src1[1];
+                    l += bm;
+                    h = (h << 23) & 0xFF000000;
+                    m = (m << 15) & 0xFF0000;
+                    am = (a0 >> 16) & 255;
+                    m |= h;
+                    h = ah + 1;
+                    h += bh;
+                    l = (l >> 1) & 255;
+                    h = (h << 7) & 0xFF00;
+                    ah = a0 >> 24;
+                    h |= m;
+                    m = am + 1;
+                    l |= h;
+                    bm = (b0 >> 16) & 255;
+                    m += bm;
+                    h = ah + 1;
+                    bh = b0 >> 24;
+                    ah = (a0 >> 8) & 255;
+                    h += bh;
+                    m = (m << 15) & 0xFF0000;
+                    h = (h << 23) & 0xFF000000;
+                    am = a0 & 255;
+                    m |= h;
+                    dst[0] = l;
+                    bh = (b0 >> 8) & 255;
+                    h = ah + 1;
+                    h += bh;
+                    bm = b0 & 255;
+                    l = am + 1;
                     src0 += 2;
+                    l += bm;
+                    h = (h << 7) & 0xFF00;
+                    l = (l >> 1) & 255;
                     src1 += 2;
+                    h |= m;
+                    l |= h;
+                    dst[1] = l;
                     dst = (u32 *)((u8 *)dst + pitch);
                 }
             } else {
                 for (i = 0; i < 8; i++) {
                     a0 = src0[0];
                     b1 = src1[0];
+                    ah1 = a0 >> 24;
+                    am1 = (a0 >> 16) & 255;
+                    dA1 = dc[0];
+                    dB1 = dc[1];
                     __dcbz(dst, 0);
-                    CLIP_WORD(b1, ah1, am1, bh1, bm1, h1, m1, l1, 0)
-                    CLIP_WORD(b1, ah1, am1, bh1, bm1, h1, m1, l1, 1)
+                    h1 = ah1 + 1;
+                    bh1 = b1 >> 24;
+                    m1 = am1 + 1;
+                    h1 += bh1;
+                    bm1 = (b1 >> 16) & 255;
+                    m1 += bm1;
+                    h1 >>= 1;
+                    h1 += dA1;
+                    ah1 = (a0 >> 8) & 255;
+                    am1 = a0 & 255;
+                    m1 >>= 1;
+                    m1 += dB1;
+                    h1 = clip[h1];
+                    m1 = clip[m1];
+                    bh1 = (b1 >> 8) & 255;
+                    bm1 = b1 & 255;
+                    l1 = am1 + 1;
+                    a0 = src0[1];
+                    l1 += bm1;
+                    b1 = src1[1];
+                    h1 <<= 24;
+                    m1 = (m1 << 16) & 0xFF0000;
+                    dA1 = dc[2];
+                    m1 |= h1;
+                    h1 = ah1 + 1;
+                    h1 += bh1;
+                    dB1 = dc[3];
+                    h1 >>= 1;
+                    l1 >>= 1;
+                    h1 += dA1;
+                    ah1 = a0 >> 24;
+                    l1 += dB1;
+                    h1 = clip[h1];
+                    l1 = clip[l1];
+                    am1 = (a0 >> 16) & 255;
+                    h1 = (h1 << 8) & 0xFF00;
+                    bh1 = b1 >> 24;
+                    h1 |= m1;
+                    m1 = am1 + 1;
+                    l1 |= h1;
+                    bm1 = (b1 >> 16) & 255;
+                    h1 = ah1 + 1;
+                    dA1 = dc[4];
+                    h1 += bh1;
+                    m1 += bm1;
+                    dB1 = dc[5];
+                    h1 >>= 1;
+                    m1 >>= 1;
+                    ah1 = (a0 >> 8) & 255;
+                    dst[0] = l1;
+                    h1 += dA1;
+                    m1 += dB1;
+                    am1 = a0 & 255;
+                    h1 = clip[h1];
+                    bh1 = (b1 >> 8) & 255;
+                    m1 = clip[m1];
+                    bm1 = b1 & 255;
+                    l1 = am1 + 1;
+                    h1 <<= 24;
+                    m1 = (m1 << 16) & 0xFF0000;
+                    dA1 = dc[6];
+                    m1 |= h1;
+                    h1 = ah1 + 1;
+                    h1 += bh1;
+                    l1 += bm1;
+                    h1 >>= 1;
+                    dB1 = dc[7];
+                    h1 += dA1;
+                    l1 >>= 1;
+                    h1 = clip[h1];
+                    l1 += dB1;
+                    l1 = clip[l1];
                     src0 += 2;
+                    h1 = (h1 << 8) & 0xFF00;
                     src1 += 2;
+                    h1 |= m1;
                     dc += 8;
+                    l1 |= h1;
+                    dst[1] = l1;
                     dst = (u32 *)((u8 *)dst + pitch);
                 }
             }
         } else if (arg2 >= 0) {
-            dc += 0x40;
+            dc += 64;
             for (i = 0; i < 8; i++) {
-                a0 = src0[0];
-                b2 = src1[0];
-                AVG_WORD(b2, ah2, am2, bh2, bm2, h2, m2, l2, 0)
-                AVG_WORD(b2, ah2, am2, bh2, bm2, h2, m2, l2, 1)
-                src0 += 2;
-                src1 += 2;
-                dst = (u32 *)((u8 *)dst + pitch);
+                    a0 = src0[0];
+                    b2 = src1[0];
+                    ah2 = a0 >> 24;
+                    am2 = (a0 >> 16) & 255;
+                    h2 = ah2 + 1;
+                    bh2 = b2 >> 24;
+                    h2 += bh2;
+                    m2 = am2 + 1;
+                    bm2 = (b2 >> 16) & 255;
+                    ah2 = (a0 >> 8) & 255;
+                    m2 += bm2;
+                    am2 = a0 & 255;
+                    a0 = src0[1];
+                    l2 = am2 + 1;
+                    bm2 = b2 & 255;
+                    bh2 = (b2 >> 8) & 255;
+                    l2 += bm2;
+                    b2 = src1[1];
+                    h2 = (h2 << 23) & 0xFF000000;
+                    m2 = (m2 << 15) & 0xFF0000;
+                    m2 |= h2;
+                    l2 = (l2 >> 1) & 255;
+                    h2 = ah2 + 1;
+                    ah2 = a0 >> 24;
+                    h2 += bh2;
+                    am2 = (a0 >> 16) & 255;
+                    h2 = (h2 << 7) & 0xFF00;
+                    bh2 = b2 >> 24;
+                    h2 |= m2;
+                    m2 = am2 + 1;
+                    l2 |= h2;
+                    bm2 = (b2 >> 16) & 255;
+                    h2 = ah2 + 1;
+                    ah2 = (a0 >> 8) & 255;
+                    h2 += bh2;
+                    m2 += bm2;
+                    h2 = (h2 << 23) & 0xFF000000;
+                    am2 = a0 & 255;
+                    m2 = (m2 << 15) & 0xFF0000;
+                    dst[0] = l2;
+                    m2 |= h2;
+                    bh2 = (b2 >> 8) & 255;
+                    h2 = ah2 + 1;
+                    bm2 = b2 & 255;
+                    l2 = am2 + 1;
+                    src0 += 2;
+                    h2 += bh2;
+                    src1 += 2;
+                    l2 += bm2;
+                    h2 = (h2 << 7) & 0xFF00;
+                    l2 = (l2 >> 1) & 255;
+                    h2 |= m2;
+                    l2 |= h2;
+                    dst[1] = l2;
+                    dst = (u32 *)((u8 *)dst + pitch);
             }
         } else {
             for (i = 0; i < 8; i++) {
-                a0 = src0[0];
-                b3 = src1[0];
-                CLIP_WORD(b3, ah3, am3, bh3, bm3, h3, m3, l3, 0)
-                CLIP_WORD(b3, ah3, am3, bh3, bm3, h3, m3, l3, 1)
-                src0 += 2;
-                src1 += 2;
-                dc += 8;
-                dst = (u32 *)((u8 *)dst + pitch);
+                    a0 = src0[0];
+                    b3 = src1[0];
+                    ah3 = a0 >> 24;
+                    am3 = (a0 >> 16) & 255;
+                    h3 = ah3 + 1;
+                    bh3 = b3 >> 24;
+                    h3 += bh3;
+                    m3 = am3 + 1;
+                    bm3 = (b3 >> 16) & 255;
+                    dA3 = dc[0];
+                    m3 += bm3;
+                    h3 >>= 1;
+                    h3 += dA3;
+                    dB3 = dc[1];
+                    m3 >>= 1;
+                    h3 = clip[h3];
+                    m3 += dB3;
+                    ah3 = (a0 >> 8) & 255;
+                    m3 = clip[m3];
+                    h3 <<= 24;
+                    am3 = a0 & 255;
+                    bh3 = (b3 >> 8) & 255;
+                    m3 = (m3 << 16) & 0xFF0000;
+                    bm3 = b3 & 255;
+                    m3 |= h3;
+                    h3 = ah3 + 1;
+                    h3 += bh3;
+                    l3 = am3 + 1;
+                    a0 = src0[1];
+                    l3 += bm3;
+                    b3 = src1[1];
+                    h3 >>= 1;
+                    dA3 = dc[2];
+                    l3 >>= 1;
+                    dB3 = dc[3];
+                    ah3 = a0 >> 24;
+                    h3 += dA3;
+                    am3 = (a0 >> 16) & 255;
+                    l3 += dB3;
+                    h3 = clip[h3];
+                    l3 = clip[l3];
+                    bh3 = b3 >> 24;
+                    h3 = (h3 << 8) & 0xFF00;
+                    bm3 = (b3 >> 16) & 255;
+                    h3 |= m3;
+                    m3 = am3 + 1;
+                    m3 += bm3;
+                    dA3 = dc[4];
+                    l3 |= h3;
+                    h3 = ah3 + 1;
+                    h3 += bh3;
+                    dB3 = dc[5];
+                    h3 >>= 1;
+                    m3 >>= 1;
+                    dst[0] = l3;
+                    h3 += dA3;
+                    m3 += dB3;
+                    am3 = a0 & 255;
+                    h3 = clip[h3];
+                    ah3 = (a0 >> 8) & 255;
+                    m3 = clip[m3];
+                    bh3 = (b3 >> 8) & 255;
+                    h3 <<= 24;
+                    dA3 = dc[6];
+                    m3 = (m3 << 16) & 0xFF0000;
+                    dB3 = dc[7];
+                    m3 |= h3;
+                    h3 = ah3 + 1;
+                    h3 += bh3;
+                    bm3 = b3 & 255;
+                    l3 = am3 + 1;
+                    src0 += 2;
+                    h3 >>= 1;
+                    src1 += 2;
+                    l3 += bm3;
+                    dc += 8;
+                    h3 += dA3;
+                    l3 >>= 1;
+                    h3 = clip[h3];
+                    l3 += dB3;
+                    h3 = (h3 << 8) & 0xFF00;
+                    l3 = clip[l3];
+                    h3 |= m3;
+                    l3 |= h3;
+                    dst[1] = l3;
+                    dst = (u32 *)((u8 *)dst + pitch);
             }
         }
     }
-#undef AVG_WORD
-#undef CLIP_WORD
 }
 
 #pragma global_optimizer reset
