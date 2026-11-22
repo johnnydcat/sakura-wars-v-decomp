@@ -16,6 +16,6 @@
     s32 f58; \
     s32 f5C; \
     u8 p60[0x68]; \
-    s32 fC8;
+    struct Obj80407208 *fC8;
 typedef struct Obj80407208 { Obj80407208_MEMBERS } Obj80407208;
 #endif

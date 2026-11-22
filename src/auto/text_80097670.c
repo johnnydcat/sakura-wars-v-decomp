@@ -1,21 +1,25 @@
 /* Functions from 0x80097670 to 0x80097850, a part of text_80096048.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803EAD80.h"
+#include "cls/Obj803EC450.h"
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803EAE28: vtable lbl_803EAE28 (auto/text_80097670.c) */
 #define Obj803EAE28_MEMBERS \
     u8 p0[0x114]; \
     s32 f114;
 typedef struct Obj803EAE28 { Obj803EAE28_MEMBERS } Obj803EAE28;
-/* Obj803EAE44: vtable lbl_803EAE44 (auto/text_80097670.c) */
-#define Obj803EAE44_MEMBERS
-typedef struct Obj803EAE44 { u8 unused; } Obj803EAE44;
 /* Obj803EAE50: vtable lbl_803EAE50 (auto/text_80097670.c) */
 #define Obj803EAE50_MEMBERS \
     u8 p0[0x12C]; \
     s32 f12C; \
     s32 f130;
 typedef struct Obj803EAE50 { Obj803EAE50_MEMBERS } Obj803EAE50;
+/* S800977B0_p1: pointer type inferred from use (tinf): fn_800977B0:arg1 */
+#define S800977B0_p1_MEMBERS \
+    u8 p0[0x8]; \
+    s32 f8; \
+    s32 fC;
+typedef struct S800977B0_p1 { S800977B0_p1_MEMBERS } S800977B0_p1;
 extern const u8 lbl_80571AA8[];
 extern void * lbl_803EADD8[];
 extern void * lbl_803EAE18[];
@@ -39,7 +43,7 @@ M2C_UNK fn_80097670(Obj803EAE18 *arg0, s32 arg1) {
     p = (u8 *) arg0 + 0x1C;
     fn_800B694C(p);
     M2C_FIELD(p, s32 *, 0x114) = 0;
-    M2C_FIELD(p, void **, 0x10) = lbl_803EAE28;
+    ((Obj803EC450 *)p)->f10 = lbl_803EAE28;
     M2C_FIELD(p, s32 *, 0x110) = 0;
     arg0->f18 = lbl_803EADD8;
     return (M2C_UNK) arg0;
@@ -79,9 +83,9 @@ s32 fn_800977A8(void) {
     return 1;
 }
 
-s32 fn_800977B0(Obj803EAE50 *arg0, void *arg1) {
-    s32 a = M2C_FIELD(arg1, s32 *, 0xC);
-    s32 b = M2C_FIELD(arg1, s32 *, 0x8);
+s32 fn_800977B0(Obj803EAE50 *arg0, S800977B0_p1 *arg1) {
+    s32 a = arg1->fC;
+    s32 b = arg1->f8;
 
     arg0->f12C = b;
     arg0->f130 = a;

@@ -12,10 +12,21 @@ typedef struct S_LoadVec3_8005F2E4_8005F184 { S_LoadVec3_8005F2E4_8005F184_MEMBE
     f32 f8; \
     f32 fC; \
     u8 p10[0x1C]; \
-    void *f2C; \
+    struct S8005F184_data *f2C; \
     f32 f30; \
     f32 f34;
 typedef struct Obj803E6F78 { Obj803E6F78_MEMBERS } Obj803E6F78;
+/* S8005F184_data: pointer type inferred from use (tinf): fn_8005F184:data */
+#define S8005F184_data_MEMBERS \
+    u8 p0[0x10]; \
+    u32 *f10; \
+    u32 *f14;
+typedef struct S8005F184_data { S8005F184_data_MEMBERS } S8005F184_data;
+/* S8005F35C_node: pointer type inferred from use (tinf): fn_8005F35C:node */
+#define S8005F35C_node_MEMBERS \
+    u32 f0; \
+    u8 **f4;
+typedef struct S8005F35C_node { S8005F35C_node_MEMBERS } S8005F35C_node;
 extern void *lbl_803E6F78[16];
 
     M2C_UNK fn_8035EB38();
@@ -146,19 +157,19 @@ M2C_UNK fn_8005F184(Obj803E6F78 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     
     u32 raw;
     u32 raw2;
-    void *data;
+    S8005F184_data *data;
 
     fn_80022978(arg0);
     data = arg0->f2C;
     M2C_FIELD(arg0, void **, 4) = lbl_803E6F78;
-    raw = *M2C_FIELD(data, u32 **, 0x10);
+    raw = *data->f10;
     if ((((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 0) {
         goto fail;
     }
-    raw2 = *M2C_FIELD(data, u32 **, 0x14);
+    raw2 = *data->f14;
     if ((((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000))) == 0) {
 fail:
-        M2C_FIELD(arg0, s32 *, 0) |= 0x40000000;
+        arg0->f0 |= 0x40000000;
         return (M2C_UNK) arg0;
     }
     arg0->f30 = 0.0f;
@@ -244,14 +255,14 @@ void fn_8005F35C(void *arg0) {
         u32 j;
         found = 0;
         total = 0.0f;
-        node = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x2C) + off, u8 **, 0x10);
+        node = M2C_FIELD((u8 *)((Obj803E6F78 *)arg0)->f2C + off, u8 **, 0x10);
         key = fn_8039DF18(*pa);
-        for (j = 0; j < SwapU32_80048E44(M2C_FIELD(node, u32 *, 0)); j++) {
-            f32 *k = M2C_FIELD(M2C_FIELD(node, u8 ***, 4)[j], f32 **, 4);
+        for (j = 0; j < SwapU32_80048E44(((S8005F35C_node *)node)->f0); j++) {
+            f32 *k = M2C_FIELD(((S8005F35C_node *)node)->f4[j], f32 **, 4);
             if (SwapF32Pair_8005F35C(&k[0]) <= key && key <= SwapF32Pair_8005F35C(&k[1])) {
-                M2C_FIELD(out, f32 *, 0x30) = (key - SwapF32Pair_8005F35C(&k[0])) * SwapF32Pair_8005F35C(&k[2]) + total;
+                ((Obj803E6F78 *)out)->f30 = (key - SwapF32Pair_8005F35C(&k[0])) * SwapF32Pair_8005F35C(&k[2]) + total;
                 if (*pa < zero) {
-                    M2C_FIELD(out, f32 *, 0x30) = -M2C_FIELD(out, f32 *, 0x30);
+                    ((Obj803E6F78 *)out)->f30 = -((Obj803E6F78 *)out)->f30;
                 }
                 found = 1;
                 break;
@@ -259,11 +270,11 @@ void fn_8005F35C(void *arg0) {
             total += SwapF32Pair_8005F35C(&k[2]) * (SwapF32Pair_8005F35C(&k[1]) - SwapF32Pair_8005F35C(&k[0]));
         }
         if (!found) {
-            M2C_FIELD(out, f32 *, 0x30) = zero;
-        } else if (M2C_FIELD(out, f32 *, 0x30) < zero) {
-            M2C_FIELD(out, f32 *, 0x30) += range;
-        } else if (M2C_FIELD(out, f32 *, 0x30) > range) {
-            M2C_FIELD(out, f32 *, 0x30) -= range;
+            ((Obj803E6F78 *)out)->f30 = zero;
+        } else if (((Obj803E6F78 *)out)->f30 < zero) {
+            ((Obj803E6F78 *)out)->f30 += range;
+        } else if (((Obj803E6F78 *)out)->f30 > range) {
+            ((Obj803E6F78 *)out)->f30 -= range;
         }
     }
 }

@@ -109,7 +109,7 @@ M2C_UNK fn_8000EF54(Obj803DFB20 *arg0, s32 arg1) {
     void *var_r3;
 
     fn_800177E8(arg0);
-    M2C_FIELD(arg0, u8 **, 0x10) = (u8 *)lbl_803DFB20;
+    arg0->f10 = (u8 *)lbl_803DFB20;
     arg0->f34 = 0;
     arg0->f38 = 0x3C;
     arg0->f3C = 0;
@@ -120,7 +120,7 @@ M2C_UNK fn_8000EF54(Obj803DFB20 *arg0, s32 arg1) {
     }
     arg0->f40 = var_r3;
     arg0->f0 = 0x44504453;
-    M2C_FIELD(arg0, s32 *, 4) = (M2C_FIELD(arg0, s32 *, 4) & 0x7FFFFFFF) | 0x20000000;
+    arg0->f4 = ((s32)arg0->f4 & 0x7FFFFFFF) | 0x20000000;
     lbl_8056FC78 = arg0;
     return (M2C_UNK) arg0;
 }
@@ -132,7 +132,7 @@ extern "C" void *fn_8000EFE0(Obj803DFB20 *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         child = M2C_FIELD(arg0, DelObj10 **, 0x40);
-        M2C_FIELD(arg0, u8 **, 0x10) = (u8 *)lbl_803DFB20;
+        arg0->f10 = (u8 *)lbl_803DFB20;
         delete child;
         arg0->f40 = NULL;
         if (lbl_8056FC78 == arg0) {
@@ -164,7 +164,7 @@ u32 y;
 u32 i;
 fn_80360E3C();
 fn_80360E18(12);
-switch(M2C_FIELD(arg0,u32 *,0x34)) {
+switch((u32)arg0->f34) {
 case 3:
 for(i=0,offset=0,y=0;i<(u32)lbl_8056FC74;offset+=4,y+=12,i++) {
 fn_8039F0F0(36.0f,(f32)(y+36),*(const char **)(lbl_8056FC70+offset));

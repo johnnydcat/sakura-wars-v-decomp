@@ -138,11 +138,11 @@ M2C_UNK fn_800174FC(void *arg0, s32 arg1) {
 
     fn_800177E8(arg0);
     ((Obj803DFDC8 *)arg0)->f10 = lbl_803DFDC8;
-    M2C_FIELD(arg0, s32 *, 0x34) = 0;
+    ((Obj803DFDC8 *)arg0)->f34 = 0;
     ((Obj803DFDC8 *)arg0)->f38 = 0x3C;
     ((Obj803DFDC8 *)arg0)->f3C = 0;
     ((Obj803DFDC8 *)arg0)->f40 = 0;
-    M2C_FIELD(arg0, s32 *, 0x44) = 0;
+    ((Obj803DFDC8 *)arg0)->f44 = 0;
     temp_r3 = fn_8000D760(0x218);
     var_r3 = (void *) temp_r3;
     if (temp_r3 != 0) {
@@ -155,7 +155,7 @@ M2C_UNK fn_800174FC(void *arg0, s32 arg1) {
     fn_80367794(-1);
     fn_803677B4((void *)0x80202020);
     ((Obj803DFDC8 *)arg0)->f0 = 0x4D534E47;
-    M2C_FIELD(arg0, s32 *, 4) = (M2C_FIELD(arg0, s32 *, 4) & 0x7FFFFFFF) | 0x20000000;
+    ((Obj803DFDC8 *)arg0)->f4 = ((s32)((Obj803DFDC8 *)arg0)->f4 & 0x7FFFFFFF) | 0x20000000;
     lbl_8056FD50 = arg0;
     return (M2C_UNK) arg0;
 }
@@ -189,7 +189,7 @@ M2C_UNK fn_80367690(M2C_UNK);
 u32 state=arg0->f34;
 switch(state) {
 case 0:
-if(--M2C_FIELD(arg0,u32 *,0x38)==0) arg0->f34=1;
+if(--arg0->f38==0) arg0->f34=1;
 break;
 case 1:
 if(arg0->f3C) arg0->f34=2;

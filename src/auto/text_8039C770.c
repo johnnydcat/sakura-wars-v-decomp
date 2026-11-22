@@ -1,5 +1,43 @@
 /* Functions from 0x8039C770 to 0x8039CDAC, a part of text_8039B950.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S8039CC68_p: pointer type inferred from use (tinf): fn_8039CC68:p */
+#define S8039CC68_p_MEMBERS \
+    u8 p0[0x8]; \
+    f32 f8; \
+    f32 fC;
+typedef struct S8039CC68_p { S8039CC68_p_MEMBERS } S8039CC68_p;
+/* S8039CC7C_p: pointer type inferred from use (tinf): fn_8039CC7C:p */
+#define S8039CC7C_p_MEMBERS \
+    u8 p0[0x10]; \
+    f32 f10; \
+    f32 f14;
+typedef struct S8039CC7C_p { S8039CC7C_p_MEMBERS } S8039CC7C_p;
+/* S8039CC90_p: pointer type inferred from use (tinf): fn_8039CC90:p */
+#define S8039CC90_p_MEMBERS \
+    u8 p0[0x18]; \
+    f32 f18; \
+    f32 f1C; \
+    f32 f20; \
+    f32 f24;
+typedef struct S8039CC90_p { S8039CC90_p_MEMBERS } S8039CC90_p;
+/* S8039CD40_p: pointer type inferred from use (tinf): fn_8039CD40:p */
+#define S8039CD40_p_MEMBERS \
+    u8 p0[0x28]; \
+    f32 f28; \
+    f32 f2C; \
+    f32 f30; \
+    f32 f34; \
+    f32 f38;
+typedef struct S8039CD40_p { S8039CD40_p_MEMBERS } S8039CD40_p;
+/* S8039CD70_p: pointer type inferred from use (tinf): fn_8039CD70:p */
+#define S8039CD70_p_MEMBERS \
+    u8 p0[0x44]; \
+    f32 f44; \
+    f32 f48; \
+    f32 f4C; \
+    f32 f50;
+typedef struct S8039CD70_p { S8039CD70_p_MEMBERS } S8039CD70_p;
 
 extern s32 lbl_8056E020[];
 
@@ -191,32 +229,32 @@ void fn_8039CC68(f32 farg0, f32 farg1);
 
 void fn_8039CC68(f32 farg0, f32 farg1) {
     extern s32 lbl_8056E500[];
-    s32 *p = lbl_8056E500;
+    S8039CC68_p *p = (S8039CC68_p *)lbl_8056E500;
 
-    M2C_FIELD(p, f32 *, 8) = farg0;
-    M2C_FIELD(p, f32 *, 0xC) = farg1;
+    p->f8 = farg0;
+    p->fC = farg1;
 }
 
 void fn_8039CC7C(f32 farg0, f32 farg1);
 
 void fn_8039CC7C(f32 farg0, f32 farg1) {
     extern s32 lbl_8056E500[];
-    s32 *p = lbl_8056E500;
+    S8039CC7C_p *p = (S8039CC7C_p *)lbl_8056E500;
 
-    M2C_FIELD(p, f32 *, 0x10) = farg0;
-    M2C_FIELD(p, f32 *, 0x14) = farg1;
+    p->f10 = farg0;
+    p->f14 = farg1;
 }
 
 void fn_8039CC90(f32 farg0, f32 farg1, f32 farg2, f32 farg3);
 
 void fn_8039CC90(f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
     extern s32 lbl_8056E500[];
-    s32 *p = lbl_8056E500;
+    S8039CC90_p *p = (S8039CC90_p *)lbl_8056E500;
 
-    M2C_FIELD(p, f32 *, 0x18) = farg0;
-    M2C_FIELD(p, f32 *, 0x1C) = farg1;
-    M2C_FIELD(p, f32 *, 0x20) = farg2;
-    M2C_FIELD(p, f32 *, 0x24) = farg3;
+    p->f18 = farg0;
+    p->f1C = farg1;
+    p->f20 = farg2;
+    p->f24 = farg3;
 }
 
 void fn_8039CCAC(f32 farg0);
@@ -258,13 +296,13 @@ void fn_8039CD40(f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4);
 
 void fn_8039CD40(f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4) {
     extern s32 lbl_8056E500[];
-    s32 *p = lbl_8056E500;
+    S8039CD40_p *p = (S8039CD40_p *)lbl_8056E500;
 
-    M2C_FIELD(p, f32 *, 0x28) = farg0;
-    M2C_FIELD(p, f32 *, 0x2C) = farg1;
-    M2C_FIELD(p, f32 *, 0x30) = farg2;
-    M2C_FIELD(p, f32 *, 0x34) = farg3;
-    M2C_FIELD(p, f32 *, 0x38) = farg4;
+    p->f28 = farg0;
+    p->f2C = farg1;
+    p->f30 = farg2;
+    p->f34 = farg3;
+    p->f38 = farg4;
 }
 
 f32 fn_8039CD60(void) {
@@ -278,12 +316,12 @@ void fn_8039CD70(f32 farg0, f32 farg1, f32 farg2, f32 farg3);
 
 void fn_8039CD70(f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
     extern s32 lbl_8056E500[];
-    s32 *p = lbl_8056E500;
+    S8039CD70_p *p = (S8039CD70_p *)lbl_8056E500;
 
-    M2C_FIELD(p, f32 *, 0x44) = farg0;
-    M2C_FIELD(p, f32 *, 0x48) = farg1;
-    M2C_FIELD(p, f32 *, 0x4C) = farg2;
-    M2C_FIELD(p, f32 *, 0x50) = farg3;
+    p->f44 = farg0;
+    p->f48 = farg1;
+    p->f4C = farg2;
+    p->f50 = farg3;
 }
 
 void fn_8039CD8C(s32 arg0) {

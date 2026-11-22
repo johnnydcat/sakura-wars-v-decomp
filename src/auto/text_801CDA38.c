@@ -32,6 +32,20 @@ typedef struct S_Actor_SetRotFrom_801CDA38 { S_Actor_SetRotFrom_801CDA38_MEMBERS
     u8 p50[0x10]; \
     s32 f60;
 typedef struct S_fn_80197728_801CDA38 { S_fn_80197728_801CDA38_MEMBERS } S_fn_80197728_801CDA38;
+/* S_Actor_SetPosFrom_p1: pointer type inferred from use (tinf): Actor_SetPosFrom:src */
+#define S_Actor_SetPosFrom_p1_MEMBERS \
+    s32 f0; \
+    s32 f4; \
+    s32 f8; \
+    s32 fC;
+typedef struct S_Actor_SetPosFrom_p1 { S_Actor_SetPosFrom_p1_MEMBERS } S_Actor_SetPosFrom_p1;
+/* S_Actor_SetRotFrom_p1: pointer type inferred from use (tinf): Actor_SetRotFrom:src */
+#define S_Actor_SetRotFrom_p1_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8; \
+    f32 fC;
+typedef struct S_Actor_SetRotFrom_p1 { S_Actor_SetRotFrom_p1_MEMBERS } S_Actor_SetRotFrom_p1;
 
 /* first declared in a C region of the file this was cut from: keeps C linkage */
 
@@ -136,19 +150,19 @@ extern "C" { static inline void Actor_v18(void *p, s32 arg) { ((ActorVt *) p)->v
 extern "C" { static inline s32 Actor_v39(void *p) { return ((ActorVt *) p)->v39(); } }
 extern "C" { static inline s32 Actor_v36(void *p) { return ((ActorVt *) p)->v36(); } }
 
-extern "C" { static inline void Actor_SetRotFrom(S_Actor_SetRotFrom_801CDA38 *actor, const void *src) {
-    actor->fBC = M2C_FIELD(src, f32 *, 0);
-    actor->fC0 = M2C_FIELD(src, f32 *, 4);
-    actor->fC4 = M2C_FIELD(src, f32 *, 8);
-    actor->fC8 = M2C_FIELD(src, f32 *, 0xC);
+extern "C" { static inline void Actor_SetRotFrom(S_Actor_SetRotFrom_801CDA38 *actor, S_Actor_SetRotFrom_p1 *src) {
+    actor->fBC = src->f0;
+    actor->fC0 = src->f4;
+    actor->fC4 = src->f8;
+    actor->fC8 = src->fC;
     actor->fA4 |= 0x02000000;
     actor->fB0 |= 0x40;
 }
-static inline void Actor_SetPosFrom(S_Actor_SetPosFrom_801CDA38 *actor, const void *src) {
-    actor->fEC = M2C_FIELD(src, s32 *, 0);
-    actor->fF0 = M2C_FIELD(src, s32 *, 4);
-    actor->fF4 = M2C_FIELD(src, s32 *, 8);
-    actor->fF8 = M2C_FIELD(src, s32 *, 0xC);
+static inline void Actor_SetPosFrom(S_Actor_SetPosFrom_801CDA38 *actor, S_Actor_SetPosFrom_p1 *src) {
+    actor->fEC = src->f0;
+    actor->fF0 = src->f4;
+    actor->fF4 = src->f8;
+    actor->fF8 = src->fC;
     actor->fA4 |= 0x02000000;
     actor->fB0 |= 0x40;
 } }

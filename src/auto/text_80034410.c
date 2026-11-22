@@ -8,8 +8,8 @@
     f32 f8; \
     f32 fC; \
     u8 p10[0x18]; \
-    void *f28; \
-    void *f2C; \
+    struct S800345B4_parent *f28; \
+    struct S800345B4_data *f2C; \
     f32 f30; \
     f32 f34;
 typedef struct Obj803E5AA0 { Obj803E5AA0_MEMBERS } Obj803E5AA0;
@@ -19,12 +19,57 @@ typedef struct Obj803E5AA0 { Obj803E5AA0_MEMBERS } Obj803E5AA0;
     void *f4; \
     void *f8; \
     u8 pC[0x1C]; \
-    void *f28; \
+    struct S80034A10_data *f28; \
     u32 *f2C; \
     s32 f30; \
     s32 f34; \
     s32 f38;
 typedef struct Obj803E5AE0 { Obj803E5AE0_MEMBERS } Obj803E5AE0;
+/* S800345B4_data: pointer type inferred from use (tinf): fn_800345B4:data */
+#define S800345B4_data_MEMBERS \
+    u32 f0; \
+    u32 f4; \
+    f32 f8; \
+    f32 fC; \
+    f32 f10; \
+    f32 f14; \
+    f32 f18; \
+    f32 f1C; \
+    f32 f20; \
+    u32 f24; \
+    f32 f28;
+typedef struct S800345B4_data { S800345B4_data_MEMBERS } S800345B4_data;
+/* S800345B4_object: pointer type inferred from use (tinf): fn_800345B4:object */
+#define S800345B4_object_MEMBERS \
+    u8 p0[0x9C]; \
+    f32 f9C; \
+    f32 fA0; \
+    u8 pA4[0x24]; \
+    s32 fC8;
+typedef struct S800345B4_object { S800345B4_object_MEMBERS } S800345B4_object;
+/* S800345B4_parent: pointer type inferred from use (tinf): fn_800345B4:parent */
+#define S800345B4_parent_MEMBERS \
+    u8 p0[0x20]; \
+    struct S800345B4_object *f20; \
+    s32 f24; \
+    u8 p28[0x4]; \
+    s32 f2C; \
+    struct S800345B4_table *f30;
+typedef struct S800345B4_parent { S800345B4_parent_MEMBERS } S800345B4_parent;
+/* S800345B4_table: pointer type inferred from use (tinf): fn_800345B4:table */
+#define S800345B4_table_MEMBERS \
+    u8 p0[0x18]; \
+    u32 f18; \
+    u32 **f1C;
+typedef struct S800345B4_table { S800345B4_table_MEMBERS } S800345B4_table;
+/* S80034A10_data: pointer type inferred from use (tinf): fn_80034A10:data, fn_80034A90:data */
+#define S80034A10_data_MEMBERS \
+    u8 p0[0x20]; \
+    s32 f20; \
+    u8 p24[0x8]; \
+    s32 f2C; \
+    void *f30;
+typedef struct S80034A10_data { S80034A10_data_MEMBERS } S80034A10_data;
 extern const f32 lbl_803B7B28[];
 extern void *lbl_803E5AA0[16];
 extern void *lbl_803E5AE0[16];
@@ -135,7 +180,7 @@ void *fn_80034410(Obj803E5AA0 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
 
     fn_80022978(arg0);
     M2C_FIELD(arg0, void **, 4) = lbl_803E5AA0;
-    if (M2C_FIELD(arg0->f28, s32 *, 0x2C) == 0) {
+    if (arg0->f28->f2C == 0) {
         arg0->f30 = 0.0f;
         arg0->f34 = 0.0f;
         return arg0;
@@ -172,7 +217,7 @@ s32 fn_80034534(void) {
 }
 
 void fn_8003453C(Obj803E5AA0 *arg0) {
-    arg0->f30 = SwapF32p_8004747C(&M2C_FIELD(arg0->f2C, f32 *, 0x20));
+    arg0->f30 = SwapF32p_8004747C(&arg0->f2C->f20);
     arg0->f0 |= 0x10000000;
 }
 
@@ -189,43 +234,43 @@ void fn_800345B4(Obj803E5AA0 *arg0, f32 dt) {
     void fn_8036AFA8(void *,u32,void *,u32);
 
     u32 count,index;
-    void *table,*found,*parent,*object;
+    S800345B4_table *table; void *found; S800345B4_parent *parent; S800345B4_object *object;
     u32 raw;
     f32 phase,rate;
     u32 flags=arg0->f0;
     if((flags&0x40000000) || !(flags&0x10000000)) return;
     parent=arg0->f28;
-    {void *data=arg0->f2C;
-    table=M2C_FIELD(parent,void**,0x30);
-    index=M2C_FIELD(data,u32*,0);}
-    count=M2C_FIELD(table,u32*,0x18);
+    {S800345B4_data *data =arg0->f2C;
+    table=parent->f30;
+    index=data->f0;}
+    count=table->f18;
     if(ABDA_SWAP32(index)>=ABDA_SWAP32(count)) return;
-    {u32 id=*M2C_FIELD(table,u32***,0x1C)[ABDA_SWAP32(index)];
+    {u32 id=*table->f1C[ABDA_SWAP32(index)];
     found=fn_8001FE80(M2C_FIELD(arg0,void**,8),ABDA_SWAP32(id));}
     if(!found) return;
-    {u32 frame=M2C_FIELD(arg0->f2C,u32*,4);
+    {u32 frame=arg0->f2C->f4;
     if((s32)ABDA_SWAP32(frame)>=M2C_FIELD(found,s32*,0x3C)) return;}
     parent=arg0->f28;
-    object=M2C_FIELD(parent,void**,0x20);
+    object=parent->f20;
     if(!object) return;
-    M2C_FIELD(parent,s32*,0x24)=10;
-    M2C_FIELD(object,s32*,0xC8)=10;
-    raw=M2C_FIELD(arg0->f2C,u32*,4);
+    parent->f24=10;
+    object->fC8=10;
+    raw=arg0->f2C->f4;
     fn_8036AFA8(object,1,found,ABDA_SWAP32(raw));
-    raw=M2C_FIELD(arg0->f2C,u32*,0x24);
+    raw=arg0->f2C->f24;
     phase=arg0->f34;
-    M2C_FIELD(object,f32*,0x9C)=lbl_803B7B28[ABDA_SWAP32(raw)];
-    M2C_FIELD(object,f32*,0xA0)=phase;
+    object->f9C=lbl_803B7B28[ABDA_SWAP32(raw)];
+    object->fA0=phase;
     SetVec4_80031B38((u8*)object+0xAC,
-        SwapF32p_8004747C(&M2C_FIELD(arg0->f2C,f32*,0xC)),
-        SwapF32p_8004747C(&M2C_FIELD(arg0->f2C,f32*,0x10)),
-        SwapF32p_8004747C(&M2C_FIELD(arg0->f2C,f32*,0x28)),
-        SwapF32p_8004747C(&M2C_FIELD(arg0->f2C,f32*,8)));
+        SwapF32p_8004747C(&arg0->f2C->fC),
+        SwapF32p_8004747C(&arg0->f2C->f10),
+        SwapF32p_8004747C(&arg0->f2C->f28),
+        SwapF32p_8004747C(&arg0->f2C->f8));
     SetVec3((u8*)object+0x7C,
-        SwapF32p_8004747C(&M2C_FIELD(arg0->f2C,f32*,0x14)),
-        SwapF32p_8004747C(&M2C_FIELD(arg0->f2C,f32*,0x18)),
-        SwapF32p_8004747C(&M2C_FIELD(arg0->f2C,f32*,0x1C)));
-    rate=SwapF32p_8004747C(&M2C_FIELD(arg0->f2C,f32*,0x20));
+        SwapF32p_8004747C(&arg0->f2C->f14),
+        SwapF32p_8004747C(&arg0->f2C->f18),
+        SwapF32p_8004747C(&arg0->f2C->f1C));
+    rate=SwapF32p_8004747C(&arg0->f2C->f20);
     if(0.0f!=rate) {
         if(arg0->f30<=0.0f) {
             arg0->f30+=rate;
@@ -294,10 +339,10 @@ M2C_UNK fn_80034978(Obj803E5AE0 *arg0) {
     }
 }
 
-void fn_800349FC(void *arg0) {
+void fn_800349FC(Obj803E5AE0 *arg0) {
     M2C_UNK fn_80034AD8(Obj803E5AE0 *);
 
-    if (M2C_FIELD(arg0, s32 *, 0) & 0x40000000) {
+    if ((s32)arg0->f0 & 0x40000000) {
         return;
     }
     fn_80034AD8(arg0);
@@ -306,12 +351,12 @@ void fn_800349FC(void *arg0) {
 M2C_UNK fn_80034A10(Obj803E5AE0 *arg0);
 M2C_UNK fn_80034A10(Obj803E5AE0 *arg0) {
     void *fn_8001FE80(void *, s32);
-    void *data;
+    S80034A10_data *data;
     u32 raw;
 
     data = arg0->f28;
-    if (M2C_FIELD(data, s32 *, 0x2C) == 0) {
-        raw = *M2C_FIELD(M2C_FIELD(data, void **, 0x30), u32 ***, 4)[arg0->f38];
+    if (data->f2C == 0) {
+        raw = *M2C_FIELD(data->f30, u32 ***, 4)[arg0->f38];
         M2C_FIELD(arg0, void **, 0x30) = fn_8001FE80(arg0->f8, (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
     } else {
         arg0->f0 |= 0x40000000;
@@ -340,7 +385,7 @@ M2C_UNK fn_80034AD8(Obj803E5AE0 *arg0) {
     M2C_UNK fn_8036AE90(s32, s32);
     s32 temp;
 
-    temp = M2C_FIELD(arg0->f28, s32 *, 0x20);
+    temp = arg0->f28->f20;
     if (temp != 0) {
         fn_8036AE90(temp, arg0->f30);
         return;

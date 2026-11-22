@@ -8,13 +8,32 @@
     u8 p8[0x14]; \
     void *f1C; \
     u8 p20[0xC]; \
-    void *f2C; \
+    struct Obj803E6778_f2C *f2C; \
     void *f30; \
     f32 f34; \
     f32 f38; \
     f32 f3C; \
     f32 f40;
 typedef struct Obj803E6778 { Obj803E6778_MEMBERS } Obj803E6778;
+/* Obj803E6778_f2C: pointer type inferred from use (tinf): pointee of Obj803E6778.f2C */
+#define Obj803E6778_f2C_MEMBERS \
+    struct Obj803E6778_f2C_f0 *f0; \
+    f32 f4; \
+    f32 f8; \
+    f32 fC; \
+    f32 f10; \
+    u32 f14;
+typedef struct Obj803E6778_f2C { Obj803E6778_f2C_MEMBERS } Obj803E6778_f2C;
+/* Obj803E6778_f2C_f0: pointer type inferred from use (tinf): pointee of Obj803E6778_f2C.f0 */
+#define Obj803E6778_f2C_f0_MEMBERS \
+    u32 f0; \
+    u32 f4;
+typedef struct Obj803E6778_f2C_f0 { Obj803E6778_f2C_f0_MEMBERS } Obj803E6778_f2C_f0;
+/* S8004F828_p: pointer type inferred from use (tinf): fn_8004F828:p */
+#define S8004F828_p_MEMBERS \
+    u32 f0; \
+    struct S8004F828_p *f4;
+typedef struct S8004F828_p { S8004F828_p_MEMBERS } S8004F828_p;
 extern void *lbl_803E6778[16];
 
 s32 fn_80381544(f32);
@@ -127,9 +146,9 @@ void *fn_8004F4C8(Obj803E6778 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     fn_80022978(arg0);
     arg0->f4 = lbl_803E6778;
     fn_80022E60(arg0);
-    raw = *M2C_FIELD(M2C_FIELD(arg0, u32 **, 0x2C), u32 **, 0);
+    raw = *(u32 *)arg0->f2C->f0;
     if (ABDA_SWAP32(raw) < 1) {
-        M2C_FIELD(arg0, s32 *, 0) |= 0x40000000;
+        arg0->f0 |= 0x40000000;
         return arg0;
     }
     M2C_FIELD(arg0, s32 *, 0x30) = 0;
@@ -174,9 +193,9 @@ void fn_8004F624(Obj803E6778 *arg0) {
  arg0->f30=M2C_FIELD(arg0->f30,void **,0x1C);
  }
  if(arg0->f30) {
- arg0->f38=360.0f/SwapF32p_8004747C(&M2C_FIELD(arg0->f2C,f32 *,4));
- arg0->f40=0.5f*fn_8039DF18(SwapF32p_8004747C(&M2C_FIELD(arg0->f2C,f32 *,8))-SwapF32p_8004747C(&M2C_FIELD(arg0->f2C,f32 *,0xC)));
- arg0->f3C=0.5f*(SwapF32p_8004747C(&M2C_FIELD(arg0->f2C,f32 *,8))+SwapF32p_8004747C(&M2C_FIELD(arg0->f2C,f32 *,0xC)));
+ arg0->f38=360.0f/SwapF32p_8004747C(&arg0->f2C->f4);
+ arg0->f40=0.5f*fn_8039DF18(SwapF32p_8004747C(&arg0->f2C->f8)-SwapF32p_8004747C(&arg0->f2C->fC));
+ arg0->f3C=0.5f*(SwapF32p_8004747C(&arg0->f2C->f8)+SwapF32p_8004747C(&arg0->f2C->fC));
  arg0->f0|=0x10000000;
  } else arg0->f0|=0x40000000;
 }
@@ -192,10 +211,10 @@ void fn_8004F750(Obj803E6778 *arg0) {
     f32 temp_f2;
     f32 temp_f3;
 
-    if (!(M2C_FIELD(arg0, s32 *, 0) & 0x40000000)) {
-        raw = M2C_FIELD(arg0->f2C, u32 *, 0x14);
+    if (!((s32)arg0->f0 & 0x40000000)) {
+        raw = arg0->f2C->f14;
         temp_f1 = fn_80022DB8(arg0, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
-        sp8 = M2C_FIELD(arg0->f2C, f32 *, 0x10);
+        sp8 = arg0->f2C->f10;
         spC = __lwbrx(&sp8, 0);
         temp_f2 = arg0->f38;
         temp_f3 = *(f32 *) &spC;
@@ -220,7 +239,7 @@ extern "C" void fn_8004F828(Obj803E6778 *arg0) {
     u32 count;
     u32 i;
     u32 val;
-    void *p;
+    S8004F828_p *p;
     void *obj;
 
     flags = arg0->f0;
@@ -229,12 +248,12 @@ extern "C" void fn_8004F828(Obj803E6778 *arg0) {
     }
     i = 0;
     off = 0;
-    raw = M2C_FIELD(M2C_FIELD(arg0->f2C, u32 **, 0), u32 *, 0);
+    raw = M2C_FIELD((u32 *)arg0->f2C->f0, u32 *, 0);
     count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
     while (i < count) {
-        p = *(void **)((u8 *) M2C_FIELD(M2C_FIELD(arg0->f2C, u32 **, 0), u32 *, 4) + off);
-        p = M2C_FIELD(p, void **, 4);
-        val = M2C_FIELD(p, u32 *, 0);
+        p = (S8004F828_p *)(*(void **)((u8 *) M2C_FIELD((u32 *)arg0->f2C->f0, u32 *, 4) + off));
+        p = p->f4;
+        val = p->f0;
         obj = arg0->f30;
         ((VBase4Update *)obj)->v12( ((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF), arg0->f34);
         off += 4;

@@ -1,5 +1,45 @@
 /* Functions from 0x802AFB70 to 0x802AFF20, a part of text_802AF000.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S802AFCE0_out: pointer type inferred from use (tinf): fn_802AFCE0:out */
+#define S802AFCE0_out_MEMBERS \
+    u8 p0[0x24]; \
+    u16 f24; \
+    u16 f26; \
+    u16 f28; \
+    u16 f2A; \
+    u16 f2C; \
+    u16 f2E; \
+    u16 f30;
+typedef struct S802AFCE0_out { S802AFCE0_out_MEMBERS } S802AFCE0_out;
+/* S802AFCE0_p1: pointer type inferred from use (tinf): fn_802AFCE0:arg1 */
+#define S802AFCE0_p1_MEMBERS \
+    s32 f0; \
+    u8 f4; \
+    u8 p5[0x3]; \
+    s32 f8; \
+    s32 fC; \
+    s32 f10; \
+    s32 f14;
+typedef struct S802AFCE0_p1 { S802AFCE0_p1_MEMBERS } S802AFCE0_p1;
+/* S802AFCE0_src: pointer type inferred from use (tinf): fn_802AFCE0:src */
+#define S802AFCE0_src_MEMBERS \
+    u8 p0[0x20]; \
+    u16 f20; \
+    u16 f22; \
+    u16 f24; \
+    u16 f26; \
+    u16 f28; \
+    u16 f2A; \
+    u16 f2C;
+typedef struct S802AFCE0_src { S802AFCE0_src_MEMBERS } S802AFCE0_src;
+/* S802AFEB0_hdr: pointer type inferred from use (tinf): fn_802AFEB0:hdr */
+#define S802AFEB0_hdr_MEMBERS \
+    u8 p0[0x6]; \
+    u8 f6; \
+    u8 p7[0xD]; \
+    s32 f14;
+typedef struct S802AFEB0_hdr { S802AFEB0_hdr_MEMBERS } S802AFEB0_hdr;
 
 typedef struct ArchivePair { u32 a; u32 b; } ArchivePair;
 
@@ -128,12 +168,12 @@ s32 fn_802AFCE0(void **arg0, void *arg1, s32 arg2) {
  case 0: mode=2; break;
  default: mode=3; break;
  }
- M2C_FIELD(arg1,s32*,0)=mode;
- M2C_FIELD(arg1,s32*,8)=M2C_FIELD(*arg0,u8*,2);
- M2C_FIELD(arg1,s32*,12)=(M2C_FIELD(*arg0,u8*,3)<<16)+M2C_FIELD(*arg0,u16*,4);
- M2C_FIELD(arg1,u8*,4)=M2C_FIELD(*arg0,u8*,1)!=0;
- M2C_FIELD(arg1,s32*,16)=GetSampleByDspAddress__Q44nw4r3snd6detail7AxVoiceFPCvUlQ34nw4r3snd12SampleFormat(0,M2C_FIELD(*arg0,s32*,8),mode);
- M2C_FIELD(arg1,s32*,20)=GetSampleByDspAddress__Q44nw4r3snd6detail7AxVoiceFPCvUlQ34nw4r3snd12SampleFormat(0,M2C_FIELD(*arg0,s32*,12),mode)+1;
+ ((S802AFCE0_p1 *)arg1)->f0=mode;
+ ((S802AFCE0_p1 *)arg1)->f8=M2C_FIELD(*arg0,u8*,2);
+ ((S802AFCE0_p1 *)arg1)->fC=(M2C_FIELD(*arg0,u8*,3)<<16)+M2C_FIELD(*arg0,u16*,4);
+ ((S802AFCE0_p1 *)arg1)->f4=M2C_FIELD(*arg0,u8*,1)!=0;
+ ((S802AFCE0_p1 *)arg1)->f10=GetSampleByDspAddress__Q44nw4r3snd6detail7AxVoiceFPCvUlQ34nw4r3snd12SampleFormat(0,M2C_FIELD(*arg0,s32*,8),mode);
+ ((S802AFCE0_p1 *)arg1)->f14=GetSampleByDspAddress__Q44nw4r3snd6detail7AxVoiceFPCvUlQ34nw4r3snd12SampleFormat(0,M2C_FIELD(*arg0,s32*,12),mode)+1;
  out=(u8*)arg1+24;
  i=0;
  base=*arg0;
@@ -148,13 +188,13 @@ s32 fn_802AFCE0(void **arg0, void *arg1, s32 arg2) {
 M2C_FIELD(out,ArchivePair*,12)=M2C_FIELD(src,ArchivePair*,8);
 M2C_FIELD(out,ArchivePair*,20)=M2C_FIELD(src,ArchivePair*,16);
 M2C_FIELD(out,ArchivePair*,28)=M2C_FIELD(src,ArchivePair*,24);
-M2C_FIELD(out,u16*,36)=M2C_FIELD(src,u16*,32);
-M2C_FIELD(out,u16*,38)=M2C_FIELD(src,u16*,34);
-M2C_FIELD(out,u16*,40)=M2C_FIELD(src,u16*,36);
-M2C_FIELD(out,u16*,42)=M2C_FIELD(src,u16*,38);
-M2C_FIELD(out,u16*,44)=M2C_FIELD(src,u16*,40);
-M2C_FIELD(out,u16*,46)=M2C_FIELD(src,u16*,42);
-M2C_FIELD(out,u16*,48)=M2C_FIELD(src,u16*,44);
+((S802AFCE0_out *)out)->f24=((S802AFCE0_src *)src)->f20;
+((S802AFCE0_out *)out)->f26=((S802AFCE0_src *)src)->f22;
+((S802AFCE0_out *)out)->f28=((S802AFCE0_src *)src)->f24;
+((S802AFCE0_out *)out)->f2A=((S802AFCE0_src *)src)->f26;
+((S802AFCE0_out *)out)->f2C=((S802AFCE0_src *)src)->f28;
+((S802AFCE0_out *)out)->f2E=((S802AFCE0_src *)src)->f2A;
+((S802AFCE0_out *)out)->f30=((S802AFCE0_src *)src)->f2C;
 
  }
  *(s32*)out=fn_802AFEB0((s32*)arg0,(s32*)entry,arg2);
@@ -166,22 +206,22 @@ M2C_FIELD(out,u16*,48)=M2C_FIELD(src,u16*,44);
 s32 fn_802AFEB0(s32 *arg0, s32 *arg1, s32 arg2) {
     s32 flag;
     s32 base;
-    s32 hdr;
+    S802AFEB0_hdr *hdr;
 
     flag = arg2 == 0;
     if (arg2 == 0) {
         arg2 = *arg0;
     }
-    hdr = *arg0;
-    switch (M2C_FIELD(hdr, u8 *, 6)) {
+    hdr = (S802AFEB0_hdr *)(*arg0);
+    switch (hdr->f6) {
     case 0:
-        base = M2C_FIELD(hdr, s32 *, 0x14) + arg2;
+        base = hdr->f14 + arg2;
         if (flag) {
             base += 8;
         }
         break;
     case 1:
-        base = M2C_FIELD(hdr, s32 *, 0x14);
+        base = hdr->f14;
         break;
     default:
         return 0;

@@ -1,6 +1,7 @@
 /* Functions from 0x8021213C to 0x802127A8, a part of text_8021213C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803DFE00.h"
+#include "cls/Obj803EAB08.h"
 /* structs of this unit (struct conversion, hgen) */
 /* Obj8040B2D0: vtable lbl_8040B2D0 (auto/text_8021213C.c); ctor/dtor fn_8021213C, fn_80212198; alloc size 0x3C; base Obj803DFE00 */
 #define Obj8040B2D0_MEMBERS \
@@ -8,6 +9,23 @@
     s32 f34; \
     void *f38;
 typedef struct Obj8040B2D0 { Obj8040B2D0_MEMBERS } Obj8040B2D0;
+/* S80212198_child: pointer type inferred from use (tinf): fn_80212198:child, fn_80212240:p */
+#define S80212198_child_MEMBERS \
+    u8 p0[0x4]; \
+    u32 f4;
+typedef struct S80212198_child { S80212198_child_MEMBERS } S80212198_child;
+/* S80212240_a: pointer type inferred from use (tinf): fn_80212240:a */
+#define S80212240_a_MEMBERS \
+    u8 p0[0x4]; \
+    u32 f4;
+typedef struct S80212240_a { S80212240_a_MEMBERS } S80212240_a;
+/* S80212240_b: pointer type inferred from use (tinf): fn_80212240:b */
+#define S80212240_b_MEMBERS \
+    u8 p0[0x4]; \
+    u32 f4; \
+    u8 p8[0x78]; \
+    s32 f80;
+typedef struct S80212240_b { S80212240_b_MEMBERS } S80212240_b;
 
 #pragma cplusplus on
 extern "C" void fn_8037D0E8(void *,s32);
@@ -42,7 +60,7 @@ M2C_UNK fn_8021213C(Obj8040B2D0 *arg0, s32 arg1) {
     extern u8 lbl_8044AE00[];
 
     fn_800177E8(arg0, arg1);
-    M2C_FIELD(arg0, u8 **, 0x10) = (u8 *)lbl_8040B2D0;
+    arg0->f10 = (u8 *)lbl_8040B2D0;
     arg0->f34 = 0;
     M2C_FIELD(arg0, s32 *, 0x38) = 0;
     M2C_FIELD(lbl_8044AE00, s32 *, 0xC) = 0;
@@ -65,7 +83,7 @@ extern "C" void *fn_80212198(Obj8040B2D0 *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         child = M2C_FIELD(arg0, DelObj **, 0x38);
-        M2C_FIELD(arg0, u8 **, 0x10) = (u8 *)lbl_8040B2D0;
+        arg0->f10 = (u8 *)lbl_8040B2D0;
         if (child != NULL) {
             delete child;
             arg0->f38 = NULL;
@@ -90,10 +108,10 @@ void fn_800943B0(void*,s32,void*);void fn_80094348(void*,s32);
 void fn_8007655C(void*,f32);void fn_80076590(void*,f32,f32);
 void fn_8001595C(void);M2C_UNK fn_800160A8(s32,void*);
 s32 setup[7];ScriptValue12240 v1,v2,v3,v4,v5;
-void *a;
+S80212240_a *a;
 s32 id,flag,test,active,out;
-void *c,*b,*p;
-a=fn_80095D1C(0x115);b=fn_80095D1C(0x100B);c=fn_80095D1C(0x11B);
+void *c; S80212240_b *b; S80212198_child *p;
+a=(S80212240_a *)(fn_80095D1C(0x115));b=(S80212240_b *)(fn_80095D1C(0x100B));c=fn_80095D1C(0x11B);
 switch(arg0->f34){
 case 0:
 setup[0]=fn_8000F660(1);setup[1]=fn_8000F530();
@@ -101,7 +119,7 @@ setup[2]=0x80000;setup[3]=0x10000;setup[4]=0x4000;setup[5]=0x40000;setup[6]=0x48
 fn_8008F54C(setup);arg0->f34++;
 case 1:
 if(fn_8008F638()!=0)return;
-p=fn_8001787C(0x54);if(p)p=fn_800E15CC(p,arg0,0);
+p=(S80212198_child *)(fn_8001787C(0x54));if(p)p=(S80212198_child *)(fn_800E15CC(p,arg0,0));
 arg0->f38=p;M2C_FIELD(lbl_8044AE00,void**,0xC)=p;
 if(fn_800160C8()==0x76C)goto state10;
 case 5:
@@ -121,26 +139,26 @@ out=id;fn_800943B0(a,0x1151000,&out);fn_80094348(a,0x1151001);
 M2C_FIELD(arg0->f38,u32*,4)|=0x10000000;
 arg0->f34++;break;
 case 6:
-if(M2C_FIELD(a,u32*,4)&0x80000000)return;
+if(a->f4&0x80000000)return;
 goto state20;
 case 10:
 state10:arg0->f34=10;
 fn_80094348(b,0x100B1001);arg0->f34++;break;
 case 11:
-if(M2C_FIELD(b,u32*,4)&0x80000000)return;
-if(M2C_FIELD(b,s32*,0x80)<0)goto state20;
+if(b->f4&0x80000000)return;
+if(b->f80<0)goto state20;
 fn_80094348(a,0x1151001);
 M2C_FIELD(arg0->f38,u32*,4)|=0x10000000;
 arg0->f34++;break;
 case 12:
-if(M2C_FIELD(a,u32*,4)&0x80000000)return;
+if(a->f4&0x80000000)return;
 case 20:
 state20:arg0->f34=20;
-M2C_FIELD(c,s32*,0xB0)=0;fn_8007655C(c,0.0f);
+((Obj803E8538 *)c)->fB0=0;fn_8007655C(c,0.0f);
 fn_800A6B68(&v4,2,0);fn_80076590(c,255.0f,ScriptFloat12240(&v4));ReleaseValue12E34((PlainValue12E34*)&v4.obj);
 arg0->f34++;break;
 case 21:{
-if(M2C_FIELD(c,u32*,4)&0x8000)return;
+if(((Obj803E8538 *)c)->f4&0x8000)return;
 if(fn_800160C8()==0x3EF){((void(*)(s32))fn_800160A8)(200);}
 else{
 fn_800A6B68(&v5,1,0);bool finalTest=ScriptInt12240(&v5)>0;ReleaseValue12E34((PlainValue12E34*)&v5.obj);

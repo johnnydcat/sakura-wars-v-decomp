@@ -8,7 +8,7 @@
     u8 p81[0x1F]; \
     u8 fA0; \
     u8 pA1[0x1F]; \
-    void *fC0; \
+    struct Obj80439418 *fC0; \
     void *fC4; \
     s32 fC8; \
     s32 fCC; \

@@ -17,14 +17,6 @@ typedef struct S_WpadPeek0AB0_802BFA30 { S_WpadPeek0AB0_802BFA30_MEMBERS } S_Wpa
     u8 *f4; \
     s32 f8;
 typedef struct S_WpadPop0AB0_802BFA30 { S_WpadPop0AB0_802BFA30_MEMBERS } S_WpadPop0AB0_802BFA30;
-/* S_WudPush6E80_802BFA30: first parameter of WudPush6E80 */
-#define S_WudPush6E80_802BFA30_MEMBERS \
-    u8 f0; \
-    u8 f1; \
-    u8 p2[0x2]; \
-    void *f4; \
-    s32 f8;
-typedef struct S_WudPush6E80_802BFA30 { S_WudPush6E80_802BFA30_MEMBERS } S_WudPush6E80_802BFA30;
 /* S802BFF50: first parameter of fn_802BFF50 */
 #define S802BFF50_MEMBERS \
     u8 p0[0x8B8]; \
@@ -39,7 +31,7 @@ typedef struct S802BFF50 { S802BFF50_MEMBERS } S802BFF50;
     u8 p0[0x56]; \
     u8 f56;
 typedef struct S802C25B0 { S802C25B0_MEMBERS } S802C25B0;
-/* S802C6E80: first parameter of fn_802C6E80 */
+/* S802C6E80: first parameter of fn_802C6E80, fn_802C7200 */
 #define S802C6E80_MEMBERS \
     u8 f0; \
     s8 f1; \
@@ -47,15 +39,7 @@ typedef struct S802C25B0 { S802C25B0_MEMBERS } S802C25B0;
     void *f4; \
     s32 f8;
 typedef struct S802C6E80 { S802C6E80_MEMBERS } S802C6E80;
-/* S802C7200: first parameter of fn_802C7200 */
-#define S802C7200_MEMBERS \
-    u8 f0; \
-    s8 f1; \
-    u8 p2[0x2]; \
-    void *f4; \
-    s32 f8;
-typedef struct S802C7200 { S802C7200_MEMBERS } S802C7200;
-/* S802C73B0: first parameter of fn_802C73B0 */
+/* S802C73B0: first parameter of fn_802C73B0, WudPush6E80 */
 #define S802C73B0_MEMBERS \
     u8 f0; \
     u8 f1; \
@@ -63,9 +47,329 @@ typedef struct S802C7200 { S802C7200_MEMBERS } S802C7200;
     void *f4; \
     s32 f8;
 typedef struct S802C73B0 { S802C73B0_MEMBERS } S802C73B0;
-/* Obj80417548: vtable lbl_80417548 (RVL_SDK/text_802BFA30.c) */
-#define Obj80417548_MEMBERS
-typedef struct Obj80417548 { u8 unused; } Obj80417548;
+/* S802BFC60_p: pointer type inferred from use (tinf): fn_802BFC60:p */
+#define S802BFC60_p_MEMBERS \
+    u8 p0[0x850]; \
+    s32 f850; \
+    u8 p854[0x48]; \
+    s32 f89C; \
+    u8 p8A0[0x1C]; \
+    s32 f8BC; \
+    u8 f8C0; \
+    u8 p8C1[0x2]; \
+    u8 f8C3; \
+    u8 p8C4[0xB]; \
+    u8 f8CF; \
+    u8 p8D0[0x4]; \
+    u32 f8D4; \
+    u8 p8D8[0x30]; \
+    s64 f908; \
+    u8 f910; \
+    u8 p911[0x63]; \
+    s32 f974; \
+    s32 f978; \
+    s32 f97C; \
+    u16 f980; \
+    u8 p982[0x5]; \
+    u8 f987;
+typedef struct S802BFC60_p { S802BFC60_p_MEMBERS } S802BFC60_p;
+/* S802BFC60_p1: pointer type inferred from use (tinf): fn_802BFC60:arg1 */
+#define S802BFC60_p1_MEMBERS \
+    u32 f0; \
+    u8 p4[0x16]; \
+    u16 f1A; \
+    s32 f1C; \
+    u16 f20; \
+    u8 p22[0x2]; \
+    s32 f24; \
+    s32 f28; \
+    s32 f2C;
+typedef struct S802BFC60_p1 { S802BFC60_p1_MEMBERS } S802BFC60_p1;
+/* S802BFE40_p: pointer type inferred from use (tinf): fn_802BFE40:p */
+#define S802BFE40_p_MEMBERS \
+    u8 p0[0x984]; \
+    u16 f984;
+typedef struct S802BFE40_p { S802BFE40_p_MEMBERS } S802BFE40_p;
+/* S802BFF50_p1: pointer type inferred from use (tinf): fn_802BFF50:current, fn_802C0850:arg1, fn_802C0910:buf */
+#define S802BFF50_p1_MEMBERS \
+    u16 f0; \
+    u8 p2[0x27]; \
+    s8 f29; \
+    u16 f2A; \
+    s16 f2C; \
+    s16 f2E; \
+    s8 f30; \
+    s8 f31; \
+    s16 f32; \
+    u8 f34; \
+    u8 f35; \
+    u16 f36; \
+    u8 p38[0xC]; \
+    u16 f44; \
+    u8 f46;
+typedef struct S802BFF50_p1 { S802BFF50_p1_MEMBERS } S802BFF50_p1;
+/* S802C0850_p: pointer type inferred from use (tinf): fn_802C0850:p */
+#define S802C0850_p_MEMBERS \
+    u8 p0[0x8B8]; \
+    s32 f8B8; \
+    u8 p8BC[0x56]; \
+    u16 f912;
+typedef struct S802C0850_p { S802C0850_p_MEMBERS } S802C0850_p;
+/* S802C0850_q: pointer type inferred from use (tinf): fn_802C0850:q */
+#define S802C0850_q_MEMBERS \
+    u8 p0[0x911]; \
+    u8 f911; \
+    u16 f912;
+typedef struct S802C0850_q { S802C0850_q_MEMBERS } S802C0850_q;
+/* S802C0AB0_p: pointer type inferred from use (tinf): fn_802C0AB0:p */
+#define S802C0AB0_p_MEMBERS \
+    u8 p0[0x840]; \
+    s32 f840; \
+    u8 p844[0x94]; \
+    s32 f8D8;
+typedef struct S802C0AB0_p { S802C0AB0_p_MEMBERS } S802C0AB0_p;
+/* S802C0AB0_q: pointer type inferred from use (tinf): fn_802C0AB0:q */
+#define S802C0AB0_q_MEMBERS \
+    u8 p0[0x8BC]; \
+    s32 f8BC;
+typedef struct S802C0AB0_q { S802C0AB0_q_MEMBERS } S802C0AB0_q;
+/* S802C0AB0_timer: pointer type inferred from use (tinf): fn_802C0AB0:timer */
+#define S802C0AB0_timer_MEMBERS \
+    u8 p0[0x992]; \
+    s16 f992;
+typedef struct S802C0AB0_timer { S802C0AB0_timer_MEMBERS } S802C0AB0_timer;
+/* S802C14B0_p: pointer type inferred from use (tinf): fn_802C14B0:p */
+#define S802C14B0_p_MEMBERS \
+    u8 p0[0x38]; \
+    s32 f38; \
+    s32 f3C; \
+    u8 p40[0x89]; \
+    s8 fC9; \
+    u8 pCA[0x5F]; \
+    s8 f129; \
+    u8 p12A[0x36]; \
+    u8 f160; \
+    u8 f161; \
+    u8 p162[0x2]; \
+    void *f164; \
+    s32 f168; \
+    u8 p16C[0x480]; \
+    u8 f5EC; \
+    u8 f5ED; \
+    u8 p5EE[0x2]; \
+    void *f5F0; \
+    s32 f5F4; \
+    u8 p5F8[0x258]; \
+    s32 f850; \
+    u8 p854[0x48]; \
+    s32 f89C; \
+    s32 f8A0; \
+    u8 p8A4[0x4]; \
+    s32 f8A8; \
+    s32 f8AC; \
+    s32 f8B0; \
+    s32 f8B4; \
+    s32 f8B8; \
+    s32 f8BC; \
+    u8 f8C0; \
+    u8 f8C1; \
+    u8 f8C2; \
+    s8 f8C3; \
+    u32 f8C4; \
+    u8 f8C8; \
+    u8 f8C9; \
+    u8 f8CA; \
+    u8 f8CB; \
+    u8 f8CC; \
+    u8 f8CD; \
+    u8 f8CE; \
+    u8 f8CF; \
+    u8 p8D0[0x4]; \
+    s32 f8D4; \
+    s32 f8D8; \
+    s32 f8DC; \
+    s32 f8E0; \
+    u8 p8E4[0xC]; \
+    u64 f8F0; \
+    u16 f8F8; \
+    u16 f8FA; \
+    u16 f8FC; \
+    u16 f8FE; \
+    u16 f900; \
+    u16 f902; \
+    u8 p904[0x4]; \
+    u64 f908; \
+    u8 f910; \
+    u8 f911; \
+    u16 f912; \
+    u8 p914[0x60]; \
+    s32 f974; \
+    s32 f978; \
+    s32 f97C; \
+    u16 f980; \
+    u8 f982; \
+    u8 f983; \
+    u16 f984; \
+    u8 f986; \
+    u8 p987[0x1]; \
+    s32 f988; \
+    u8 f98C; \
+    u8 p98D[0x1]; \
+    u8 f98E; \
+    u8 f98F; \
+    u8 f990; \
+    u8 f991; \
+    u16 f992;
+typedef struct S802C14B0_p { S802C14B0_p_MEMBERS } S802C14B0_p;
+/* S802C1AF0_p: pointer type inferred from use (tinf): fn_802C1AF0:p */
+#define S802C1AF0_p_MEMBERS \
+    u8 p0[0x8BC]; \
+    s32 f8BC; \
+    u8 p8C0[0x3]; \
+    u8 f8C3; \
+    u8 p8C4[0x18]; \
+    s32 f8DC;
+typedef struct S802C1AF0_p { S802C1AF0_p_MEMBERS } S802C1AF0_p;
+/* S802C1BC0_p: pointer type inferred from use (tinf): fn_802C1BC0:p */
+#define S802C1BC0_p_MEMBERS \
+    u8 p0[0x160]; \
+    u8 f160; \
+    u8 f161; \
+    u8 p162[0x2]; \
+    void *f164; \
+    s32 f168;
+typedef struct S802C1BC0_p { S802C1BC0_p_MEMBERS } S802C1BC0_p;
+/* S802C1CB0_p: pointer type inferred from use (tinf): fn_802C1CB0:p */
+#define S802C1CB0_p_MEMBERS \
+    u8 p0[0x8BC]; \
+    s32 f8BC; \
+    u8 p8C0[0x20]; \
+    s32 f8E0;
+typedef struct S802C1CB0_p { S802C1CB0_p_MEMBERS } S802C1CB0_p;
+/* S802C26D0_p: pointer type inferred from use (tinf): fn_802C26D0:p */
+#define S802C26D0_p_MEMBERS \
+    u8 p0[0x164]; \
+    u8 *f164; \
+    s32 f168; \
+    u8 p16C[0x740]; \
+    void *f8AC; \
+    u8 p8B0[0x4]; \
+    u32 f8B4; \
+    s32 f8B8; \
+    s32 f8BC; \
+    u8 p8C0[0x18]; \
+    s32 f8D8;
+typedef struct S802C26D0_p { S802C26D0_p_MEMBERS } S802C26D0_p;
+/* S802C2BE0_p: pointer type inferred from use (tinf): fn_802C2BE0:p */
+#define S802C2BE0_p_MEMBERS \
+    u8 p0[0x874]; \
+    s16 f874; \
+    s16 f876; \
+    s16 f878; \
+    s16 f87A; \
+    s16 f87C; \
+    s16 f87E; \
+    u8 p880[0xE]; \
+    s16 f88E; \
+    s16 f890; \
+    s16 f892; \
+    s16 f894; \
+    s16 f896; \
+    s16 f898;
+typedef struct S802C2BE0_p { S802C2BE0_p_MEMBERS } S802C2BE0_p;
+/* S802C2CF0_p2: pointer type inferred from use (tinf): fn_802C2CF0:p2 */
+#define S802C2CF0_p2_MEMBERS \
+    u8 p0[0x8BC]; \
+    s32 f8BC; \
+    u8 p8C0[0xC6]; \
+    u8 f986;
+typedef struct S802C2CF0_p2 { S802C2CF0_p2_MEMBERS } S802C2CF0_p2;
+/* S802C3010_p: pointer type inferred from use (tinf): fn_802C3010:p */
+#define S802C3010_p_MEMBERS \
+    u8 p0[0x8B8]; \
+    u32 f8B8; \
+    s32 f8BC; \
+    u8 p8C0[0x1C]; \
+    s32 f8DC;
+typedef struct S802C3010_p { S802C3010_p_MEMBERS } S802C3010_p;
+/* S802C30D0_p: pointer type inferred from use (tinf): fn_802C30D0:p */
+#define S802C30D0_p_MEMBERS \
+    u8 p0[0x988]; \
+    void *f988; \
+    u8 f98C;
+typedef struct S802C30D0_p { S802C30D0_p_MEMBERS } S802C30D0_p;
+/* S802C3130_p: first parameter of pointer type inferred from use (tinf): fn_802C3130:p, pointer type inferred from use (tinf): fn_802C34A0:p, pointer type inferred from use (tinf): fn_802C54F0:p */
+#define S802C3130_p_MEMBERS \
+    u8 p0[0x164]; \
+    u8 *f164; \
+    s32 f168; \
+    u8 p16C[0x750]; \
+    s32 f8BC; \
+    u8 p8C0[0x1C]; \
+    s32 f8DC;
+typedef struct S802C3130_p { S802C3130_p_MEMBERS } S802C3130_p;
+/* S802C3350_p: pointer type inferred from use (tinf): fn_802C3350:p */
+#define S802C3350_p_MEMBERS \
+    u8 p0[0x8BC]; \
+    s32 f8BC; \
+    u8 p8C0[0x10]; \
+    s32 f8D0; \
+    s32 f8D4;
+typedef struct S802C3350_p { S802C3350_p_MEMBERS } S802C3350_p;
+/* S802C3830_state: pointer type inferred from use (tinf): fn_802C3830:state */
+#define S802C3830_state_MEMBERS \
+    u8 p0[0x8AC]; \
+    void *f8AC; \
+    s32 f8B0; \
+    u32 f8B4; \
+    u32 f8B8; \
+    s32 f8BC;
+typedef struct S802C3830_state { S802C3830_state_MEMBERS } S802C3830_state;
+/* S802C39E0_p: pointer type inferred from use (tinf): fn_802C39E0:p */
+#define S802C39E0_p_MEMBERS \
+    u8 p0[0x8B8]; \
+    u32 f8B8;
+typedef struct S802C39E0_p { S802C39E0_p_MEMBERS } S802C39E0_p;
+/* S802C39E0_q: pointer type inferred from use (tinf): fn_802C39E0:q */
+#define S802C39E0_q_MEMBERS \
+    u8 p0[0xA0]; \
+    u16 fA0; \
+    u8 pA2[0x28]; \
+    u16 fCA;
+typedef struct S802C39E0_q { S802C39E0_q_MEMBERS } S802C39E0_q;
+/* S802C3B00_p: pointer type inferred from use (tinf): fn_802C3B00:p */
+#define S802C3B00_p_MEMBERS \
+    u8 p0[0x8AC]; \
+    void *f8AC; \
+    u32 f8B0; \
+    u32 f8B4; \
+    u32 f8B8; \
+    u8 p8BC[0xC8]; \
+    u16 f984;
+typedef struct S802C3B00_p { S802C3B00_p_MEMBERS } S802C3B00_p;
+/* S802C5460_p: pointer type inferred from use (tinf): fn_802C5460:p */
+#define S802C5460_p_MEMBERS \
+    u8 p0[0x8BC]; \
+    s32 f8BC; \
+    u8 p8C0[0x1C]; \
+    s32 f8DC;
+typedef struct S802C5460_p { S802C5460_p_MEMBERS } S802C5460_p;
+/* S802C5790_p: pointer type inferred from use (tinf): fn_802C5790:p */
+#define S802C5790_p_MEMBERS \
+    u8 p0[0x838]; \
+    s32 f838; \
+    u8 p83C[0x8F]; \
+    u8 f8CB;
+typedef struct S802C5790_p { S802C5790_p_MEMBERS } S802C5790_p;
+/* S802C68B0_p: pointer type inferred from use (tinf): fn_802C68B0:p */
+#define S802C68B0_p_MEMBERS \
+    u8 p0[0x168]; \
+    s32 f168; \
+    u8 p16C[0x750]; \
+    s32 f8BC; \
+    u8 p8C0[0x1C]; \
+    s32 f8DC;
+typedef struct S802C68B0_p { S802C68B0_p_MEMBERS } S802C68B0_p;
 /* WPAD's .sdata, in definition order (moved from the data-only auto_data/sdata_8056F638.c): __WPADVersion, then the
    file's small variables (its short strings are literals) */
 extern u8 lbl_80417498[];
@@ -149,14 +453,14 @@ M2C_UNK memcpy(void*,void*,s32); M2C_UNK memset(void*,s32,s32);
 s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
 s32 level,inner; s8 count; s32 end,pos;
 level=OSDisableInterrupts();inner=OSDisableInterrupts();
-count=((S_WudPush6E80_802BFA30 *)queue)->f1-((S_WudPush6E80_802BFA30 *)queue)->f0;
-if(count<0) count=count+((S_WudPush6E80_802BFA30 *)queue)->f8;
+count=((S802C73B0 *)queue)->f1-((S802C73B0 *)queue)->f0;
+if(count<0) count=count+((S802C73B0 *)queue)->f8;
 OSRestoreInterrupts(inner);
-if((u32)(((S_WudPush6E80_802BFA30 *)queue)->f8-1)==(u32)count){OSRestoreInterrupts(level);return 0;}
-memset((u8*)((S_WudPush6E80_802BFA30 *)queue)->f4+(s8)((S_WudPush6E80_802BFA30 *)queue)->f1*0x30,0,0x30);
-memcpy((u8*)((S_WudPush6E80_802BFA30 *)queue)->f4+(s8)((S_WudPush6E80_802BFA30 *)queue)->f1*0x30,&copy,0x30);
-pos=(s8)((S_WudPush6E80_802BFA30 *)queue)->f1;end=((S_WudPush6E80_802BFA30 *)queue)->f8-1;
-((S_WudPush6E80_802BFA30 *)queue)->f1=pos==end ? 0 : pos+1;
+if((u32)(((S802C73B0 *)queue)->f8-1)==(u32)count){OSRestoreInterrupts(level);return 0;}
+memset((u8*)((S802C73B0 *)queue)->f4+(s8)((S802C73B0 *)queue)->f1*0x30,0,0x30);
+memcpy((u8*)((S802C73B0 *)queue)->f4+(s8)((S802C73B0 *)queue)->f1*0x30,&copy,0x30);
+pos=(s8)((S802C73B0 *)queue)->f1;end=((S802C73B0 *)queue)->f8-1;
+((S802C73B0 *)queue)->f1=pos==end ? 0 : pos+1;
 OSRestoreInterrupts(level);return 1;
 }
 
@@ -504,48 +808,48 @@ void fn_802BFC60(s32 arg0, void *arg1) {
     u8 *body;
 
     p = lbl_804A6CD0[arg0];
-    type = M2C_FIELD(arg1, u32 *, 0) & 0xFF;
-    len = M2C_FIELD(arg1, u16 *, 0x1A);
+    type = ((S802BFC60_p1 *)arg1)->f0 & 0xFF;
+    len = ((S802BFC60_p1 *)arg1)->f1A;
     data = (u8 *) arg1 + 4;
     level = OSDisableInterrupts();
-    handle = M2C_FIELD(p, u8 *, 0x8C3);
-    saved = M2C_FIELD(p, s32 *, 0x8BC);
+    handle = ((S802BFC60_p *)p)->f8C3;
+    saved = ((S802BFC60_p *)p)->f8BC;
     if ((s8) handle < 0) {
         OSRestoreInterrupts(level);
         return;
     }
-    M2C_FIELD(p, s32 *, 0x8BC) = -2;
-    masked = M2C_FIELD(p, u32 *, 0x8D4) & lbl_80570378;
+    ((S802BFC60_p *)p)->f8BC = -2;
+    masked = ((S802BFC60_p *)p)->f8D4 & lbl_80570378;
     if (type == 0x10) {
-        M2C_FIELD(p, s32 *, 0x8BC) = saved;
+        ((S802BFC60_p *)p)->f8BC = saved;
     } else if (type == 0x18) {
-        M2C_FIELD(p, s32 *, 0x8BC) = saved;
-        M2C_FIELD(p, u8 *, 0x8CF) = M2C_FIELD(p, u8 *, 0x8CF) - 1;
+        ((S802BFC60_p *)p)->f8BC = saved;
+        ((S802BFC60_p *)p)->f8CF = ((S802BFC60_p *)p)->f8CF - 1;
     } else {
         switch ((s32) type) {
         case 0x16:
             break;
         case 0x17:
-            M2C_FIELD(p, s32 *, 0x97C) = 0;
-            M2C_FIELD(p, s32 *, 0x978) = M2C_FIELD(arg1, s32 *, 0x24);
-            M2C_FIELD(p, u16 *, 0x980) = M2C_FIELD(arg1, u16 *, 0x20);
-            M2C_FIELD(p, s32 *, 0x974) = M2C_FIELD(arg1, s32 *, 0x1C);
+            ((S802BFC60_p *)p)->f97C = 0;
+            ((S802BFC60_p *)p)->f978 = ((S802BFC60_p1 *)arg1)->f24;
+            ((S802BFC60_p *)p)->f980 = ((S802BFC60_p1 *)arg1)->f20;
+            ((S802BFC60_p *)p)->f974 = ((S802BFC60_p1 *)arg1)->f1C;
             break;
         case 0x15:
-            M2C_FIELD(p, s32 *, 0x8BC) = saved;
-            M2C_FIELD(p, s32 *, 0x850) = M2C_FIELD(arg1, s32 *, 0x28);
-            M2C_FIELD(p, u8 *, 0x8C0) = 1;
+            ((S802BFC60_p *)p)->f8BC = saved;
+            ((S802BFC60_p *)p)->f850 = ((S802BFC60_p1 *)arg1)->f28;
+            ((S802BFC60_p *)p)->f8C0 = 1;
             break;
         default:
             data[0] = data[0] | 2;
             break;
         }
-        M2C_FIELD(p, s32 *, 0x89C) = M2C_FIELD(arg1, s32 *, 0x2C);
-        M2C_FIELD(p, u8 *, 0x987) = type;
+        ((S802BFC60_p *)p)->f89C = ((S802BFC60_p1 *)arg1)->f2C;
+        ((S802BFC60_p *)p)->f987 = type;
         now = (s64) __OSGetSystemTime();
         delay = (s64) ((*(u32 *) 0x800000F8 / 4) * 2);
-        M2C_FIELD(p, s64 *, 0x908) = delay + now;
-        M2C_FIELD(p, u8 *, 0x910) = 0;
+        ((S802BFC60_p *)p)->f908 = delay + now;
+        ((S802BFC60_p *)p)->f910 = 0;
     }
     OSRestoreInterrupts(level);
     fn_802CC980((s32) lbl_80417558, (s8) handle, type);
@@ -573,13 +877,13 @@ u16 sample;
 u16 avg;
 u16 value;
 old=p[0x983]*9;
-sample=(u32)(M2C_FIELD(p,u16 *,0x984)*100)>>1;
+sample=(u32)(((S802BFE40_p *)p)->f984*100)>>1;
 avg=old;
 avg+=sample;
 avg/=10;
 value = avg > 100U ? 100 : avg;
 p[0x983]=value;
-M2C_FIELD(p,u16 *,0x984)=0;
+((S802BFE40_p *)p)->f984=0;
 {
 u32 level=value;
 if(p[0x8CD]) {
@@ -673,21 +977,21 @@ void fn_802C0850(u32 arg0, void *arg1) {
     slot = (void **)((u8 *)lbl_804A6CD0 + offset);
     inc = 0;
     p = *slot;
-    type = M2C_FIELD(p, s32 *, 0x8B8);
-    if ((u32) (type - 3) <= 2 && M2C_FIELD(arg1, u16 *, 0) == 0x1C10) {
+    type = ((S802C0850_p *)p)->f8B8;
+    if ((u32) (type - 3) <= 2 && ((S802BFF50_p1 *)arg1)->f0 == 0x1C10) {
         inc = 1;
     }
-    if ((u32) (type - 6) <= 2 && (M2C_FIELD(arg1, u16 *, 0) == 0x1C10 || (M2C_FIELD(arg1, u16 *, 0x2A) == 0x1450 && M2C_FIELD(arg1, s8 *, 0x29) == 0))) {
+    if ((u32) (type - 6) <= 2 && (((S802BFF50_p1 *)arg1)->f0 == 0x1C10 || (((S802BFF50_p1 *)arg1)->f2A == 0x1450 && ((S802BFF50_p1 *)arg1)->f29 == 0))) {
         inc = 1;
     }
-    if ((M2C_FIELD(p, u16 *, 0x912) += inc) > 0x258) {
+    if ((((S802C0850_p *)p)->f912 += inc) > 0x258) {
         void *q = *slot;
         M2C_UNK OSDisableInterrupts(void);
         M2C_UNK OSRestoreInterrupts(M2C_UNK);
         M2C_UNK level = OSDisableInterrupts();
 
-        M2C_FIELD(q, u8 *, 0x911) = 0;
-        M2C_FIELD(q, u16 *, 0x912) = 0;
+        ((S802C0850_q *)q)->f911 = 0;
+        ((S802C0850_q *)q)->f912 = 0;
         OSRestoreInterrupts(level);
     }
 }
@@ -704,9 +1008,9 @@ u8 address[6];u8 *p=lbl_804A6CD0[arg0];s32 changed=0;u8 *buf;s32 result;s32 leve
 if(lbl_80570334==5){
 level=OSDisableInterrupts();buf=p+0xA0+(u8)(p[0x8C8]==0)*0x60;OSRestoreInterrupts(level);
 result=fn_802BFF50(p,buf,p+0x40);fn_802C0850(arg0,buf);
-if(result){changed=1;M2C_FIELD(p,u64*,0x8F0)=__OSGetSystemTime();memcpy(p+0x40,buf,0x60);}
+if(result){changed=1;((S802BFF50 *)p)->f8F0=__OSGetSystemTime();memcpy(p+0x40,buf,0x60);}
 else if(lbl_8057037E){
-if((s32)((s64)(__OSGetSystemTime()-M2C_FIELD(p,u64*,0x8F0))/(u32)(*(u32*)0x800000F8>>2))>lbl_8057037E*60){
+if((s32)((s64)(__OSGetSystemTime()-((S802BFF50 *)p)->f8F0)/(u32)(*(u32*)0x800000F8>>2))>lbl_8057037E*60){
 q=lbl_804A6CD0[arg0];level=OSDisableInterrupts();result=M2C_FIELD(q,s32*,0x8BC);OSRestoreInterrupts(level);
 if(result!=-1){q=lbl_804A6CD0[arg0];level=OSDisableInterrupts();result=q[0x8C3];OSRestoreInterrupts(level);src=(void*)fn_802D2AD0((u8)result);if(src)memcpy(address,src,6);else memset(address,0,6);btm_remove_acl(address);}
 }
@@ -751,21 +1055,21 @@ s32 dispatchStatus; struct { u8 *p; } dev; struct { s32 value; } sent; u8 *p; s3
 chan=0;slot=lbl_804A6CD0;tick=lbl_80570338;idle=lbl_8057033C;
 do{
 p=*slot;
-if(M2C_FIELD(p,s32*,0x8D8)){
+if(((S802C0AB0_p *)p)->f8D8){
 s32 sent2;sent.value=0;
-if(*tick==5){WudCommand7200 sendCopy,copy,cmd;u8 address[6];if(WpadPeek0AB0(p+0x5EC,&cmd) && (cmd.command==0x12 || M2C_FIELD(p,s32*,0x840))){copy=cmd;{s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);
+if(*tick==5){WudCommand7200 sendCopy,copy,cmd;u8 address[6];if(WpadPeek0AB0(p+0x5EC,&cmd) && (cmd.command==0x12 || ((S802C0AB0_p *)p)->f840)){copy=cmd;{s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);
 u64 __OSGetSystemTime(void);s32 fn_802D2AD0(u32);void btm_remove_acl(void*);
 M2C_UNK memcpy(void*,void*,s32);M2C_UNK memset(void*,s32,s32);
 s32 level;dev.p=*slot;level=OSDisableInterrupts();
 if(dev.p[0x8C0])dispatchStatus=-2;
-else{u8 *q=*slot;s32 inner=OSDisableInterrupts();dispatchStatus=M2C_FIELD(q,s32*,0x8BC);OSRestoreInterrupts(inner);}
+else{u8 *q=*slot;s32 inner=OSDisableInterrupts();dispatchStatus=((S802C0AB0_q *)q)->f8BC;OSRestoreInterrupts(inner);}
 OSRestoreInterrupts(level);
 if(dispatchStatus==0){void fn_802BFC60(s32,void*);sendCopy=copy;fn_802BFC60(chan,&sendCopy);}
 if(dispatchStatus==-2){
 if((s32)((s64)(__OSGetSystemTime()-M2C_FIELD(dev.p,u64*,0x908))/(u32)(*(u32*)0x800000F8>>2))>1 && lbl_8057037E){
 u8 *q;s32 h;u8 id;void *src;
 M2C_FIELD(dev.p,u64*,0x908)=__OSGetSystemTime();
-q=*slot;level=OSDisableInterrupts();h=M2C_FIELD(q,s32*,0x8BC);OSRestoreInterrupts(level);
+q=*slot;level=OSDisableInterrupts();h=((S802C0AB0_q *)q)->f8BC;OSRestoreInterrupts(level);
 if(h!=-1){q=*slot;level=OSDisableInterrupts();id=q[0x8C3];OSRestoreInterrupts(level);src=(void*)fn_802D2AD0(id);if(src)memcpy(address,src,6);else memset(address,0,6);btm_remove_acl(address);}
 }}
 if(dispatchStatus==0){WpadPop0AB0(p+0x5EC);sent.value=1;*tick=0;}}}}
@@ -777,14 +1081,14 @@ u64 __OSGetSystemTime(void);s32 fn_802D2AD0(u32);void btm_remove_acl(void*);
 M2C_UNK memcpy(void*,void*,s32);M2C_UNK memset(void*,s32,s32);
 s32 level;dev.p=*slot;level=OSDisableInterrupts();
 if(dev.p[0x8C0])dispatchStatus2=-2;
-else{u8 *q=*slot;s32 inner=OSDisableInterrupts();dispatchStatus2=M2C_FIELD(q,s32*,0x8BC);OSRestoreInterrupts(inner);}
+else{u8 *q=*slot;s32 inner=OSDisableInterrupts();dispatchStatus2=((S802C0AB0_q *)q)->f8BC;OSRestoreInterrupts(inner);}
 OSRestoreInterrupts(level);
 if(dispatchStatus2==0){void fn_802BFC60(s32,void*);sendCopy=copy;fn_802BFC60(chan,&sendCopy);}
 if(dispatchStatus2==-2){
 if((s32)((s64)(__OSGetSystemTime()-M2C_FIELD(dev.p,u64*,0x908))/(u32)(*(u32*)0x800000F8>>2))>1 && lbl_8057037E){
 u8 *q;s32 h;u8 id;void *src;
 M2C_FIELD(dev.p,u64*,0x908)=__OSGetSystemTime();
-q=*slot;level=OSDisableInterrupts();h=M2C_FIELD(q,s32*,0x8BC);OSRestoreInterrupts(level);
+q=*slot;level=OSDisableInterrupts();h=((S802C0AB0_q *)q)->f8BC;OSRestoreInterrupts(level);
 if(h!=-1){q=*slot;level=OSDisableInterrupts();id=q[0x8C3];OSRestoreInterrupts(level);src=(void*)fn_802D2AD0(id);if(src)memcpy(address,src,6);else memset(address,0,6);btm_remove_acl(address);}
 }}
 if(dispatchStatus2==0){WpadPop0AB0(q+0x160);sent2=1;}else goto normal_fail;}}
@@ -795,7 +1099,7 @@ else if(*idle==5){void fn_802BFC60(s32,void*);WudCommand7200 copy,cmd;cmd.comman
 *idle=M2C_FIELD(*slot,s32*,0x8D0)?*idle+1:0;
 fn_802C0910(chan);fn_802BFE40(chan);
 }
-{s16 n;u8 *timer=*slot;if(timer[0x991]){n=M2C_FIELD(timer,s16*,0x992);M2C_FIELD(timer,s16*,0x992)=n-1;if(n<0)((u8*)*slot)[0x991]=0;}}
+{s16 n;u8 *timer=*slot;if(timer[0x991]){n=((S802C0AB0_timer *)timer)->f992;((S802C0AB0_timer *)timer)->f992=n-1;if(n<0)((u8*)*slot)[0x991]=0;}}
 chan++;slot++;tick++;idle++;
 }while(chan<4);
 }
@@ -826,57 +1130,57 @@ extern u8 lbl_80570338[4];
 extern u8 lbl_8057033C[4];
 u8 *p = lbl_804A6CD0[chan];
 M2C_UNK level;
-M2C_FIELD(p,s32*,0x850)=0;
-M2C_FIELD(p,s32*,0x8d4)=0;
-M2C_FIELD(p,s32*,0x89c)=0;
-M2C_FIELD(p,s32*,0x8a0)=0;
-M2C_FIELD(p,s32*,0x8a8)=0;
-M2C_FIELD(p,s32*,0x8ac)=0;
-M2C_FIELD(p,s32*,0x8b0)=0;
-M2C_FIELD(p,s32*,0x8b4)=0;
-M2C_FIELD(p,s32*,0x8b8)=0;
-M2C_FIELD(p,s32*,0x8bc)=-1;
-M2C_FIELD(p,u8*,0x8c1)=0xfd;
-M2C_FIELD(p,u8*,0x8c2)=0;
-M2C_FIELD(p,u8*,0x911)=0;
-M2C_FIELD(p,u16*,0x912)=0;
-M2C_FIELD(p,u8*,0x8c0)=0;
-M2C_FIELD(p,u8*,0x8ca)=0xc;
-M2C_FIELD(p,u8*,0x8cb)=0;
-M2C_FIELD(p,u8*,0x8cc)=0;
-M2C_FIELD(p,u16*,0x8f8)=0;
-M2C_FIELD(p,u16*,0x8fe)=0;
-M2C_FIELD(p,u16*,0x8fa)=0;
-M2C_FIELD(p,u16*,0x900)=0;
-M2C_FIELD(p,u16*,0x8fc)=0;
-M2C_FIELD(p,u16*,0x902)=0;
-M2C_FIELD(p,u64*,0x8f0)=__OSGetSystemTime();
-M2C_FIELD(p,u64*,0x908)=__OSGetSystemTime();
-M2C_FIELD(p,u8*,0x910)=0;
-M2C_FIELD(p,u8*,0x8c9)=0;
-M2C_FIELD(p,u32*,0x8c4)=0;
-M2C_FIELD(p,s32*,0x974)=0;
-M2C_FIELD(p,s32*,0x978)=0;
-M2C_FIELD(p,u16*,0x980)=0;
-M2C_FIELD(p,s32*,0x97c)=0;
-M2C_FIELD(p,s8*,0x8c3)=-1;
-M2C_FIELD(p,s32*,0x8d8)=0;
-M2C_FIELD(p,s32*,0x8dc)=0;
-M2C_FIELD(p,s32*,0x8e0)=0;
-M2C_FIELD(p,u8*,0x8cd)=1;
-M2C_FIELD(p,u8*,0x8ce)=0;
-M2C_FIELD(p,u8*,0x8cf)=0;
-M2C_FIELD(p,u8*,0x982)=0;
-M2C_FIELD(p,u8*,0x983)=0;
-M2C_FIELD(p,u16*,0x984)=0;
-M2C_FIELD(p,u8*,0x986)=1;
-M2C_FIELD(p,u8*,0x98c)=0;
-M2C_FIELD(p,s32*,0x988)=0;
-M2C_FIELD(p,u8*,0x98e)=0;
-M2C_FIELD(p,u8*,0x98f)=4;
-M2C_FIELD(p,u8*,0x990)=0xfd;
-M2C_FIELD(p,u8*,0x991)=0;
-M2C_FIELD(p,u16*,0x992)=0;
+((S802C14B0_p *)p)->f850=0;
+((S802C14B0_p *)p)->f8D4=0;
+((S802C14B0_p *)p)->f89C=0;
+((S802C14B0_p *)p)->f8A0=0;
+((S802C14B0_p *)p)->f8A8=0;
+((S802C14B0_p *)p)->f8AC=0;
+((S802C14B0_p *)p)->f8B0=0;
+((S802C14B0_p *)p)->f8B4=0;
+((S802C14B0_p *)p)->f8B8=0;
+((S802C14B0_p *)p)->f8BC=-1;
+((S802C14B0_p *)p)->f8C1=0xfd;
+((S802C14B0_p *)p)->f8C2=0;
+((S802C14B0_p *)p)->f911=0;
+((S802C14B0_p *)p)->f912=0;
+((S802C14B0_p *)p)->f8C0=0;
+((S802C14B0_p *)p)->f8CA=0xc;
+((S802C14B0_p *)p)->f8CB=0;
+((S802C14B0_p *)p)->f8CC=0;
+((S802C14B0_p *)p)->f8F8=0;
+((S802C14B0_p *)p)->f8FE=0;
+((S802C14B0_p *)p)->f8FA=0;
+((S802C14B0_p *)p)->f900=0;
+((S802C14B0_p *)p)->f8FC=0;
+((S802C14B0_p *)p)->f902=0;
+((S802C14B0_p *)p)->f8F0=__OSGetSystemTime();
+((S802C14B0_p *)p)->f908=__OSGetSystemTime();
+((S802C14B0_p *)p)->f910=0;
+((S802C14B0_p *)p)->f8C9=0;
+((S802C14B0_p *)p)->f8C4=0;
+((S802C14B0_p *)p)->f974=0;
+((S802C14B0_p *)p)->f978=0;
+((S802C14B0_p *)p)->f980=0;
+((S802C14B0_p *)p)->f97C=0;
+((S802C14B0_p *)p)->f8C3=-1;
+((S802C14B0_p *)p)->f8D8=0;
+((S802C14B0_p *)p)->f8DC=0;
+((S802C14B0_p *)p)->f8E0=0;
+((S802C14B0_p *)p)->f8CD=1;
+((S802C14B0_p *)p)->f8CE=0;
+((S802C14B0_p *)p)->f8CF=0;
+((S802C14B0_p *)p)->f982=0;
+((S802C14B0_p *)p)->f983=0;
+((S802C14B0_p *)p)->f984=0;
+((S802C14B0_p *)p)->f986=1;
+((S802C14B0_p *)p)->f98C=0;
+((S802C14B0_p *)p)->f988=0;
+((S802C14B0_p *)p)->f98E=0;
+((S802C14B0_p *)p)->f98F=4;
+((S802C14B0_p *)p)->f990=0xfd;
+((S802C14B0_p *)p)->f991=0;
+((S802C14B0_p *)p)->f992=0;
 memset(p+0x838,0,0x18);
 memset(p+0x934,0,0x40);
 memset(p+0x854,0,0x2e);
@@ -885,26 +1189,26 @@ memset(p+0x914,0,0x10);
 memset(p+0x924,0,8);
 memset(p+0x92c,0,8);
 memset(p,0,0x38);
-M2C_FIELD(p,u8*,0x8c8)=0;
+((S802C14B0_p *)p)->f8C8=0;
 memset(p+0xa0,0,0xc0);
-M2C_FIELD(p,s8*,0xc9)=-1;
-M2C_FIELD(p,s8*,0x129)=-1;
+((S802C14B0_p *)p)->fC9=-1;
+((S802C14B0_p *)p)->f129=-1;
 memcpy(p+0x40,p+0xa0,0x60);
-M2C_FIELD(p,s32*,0x38)=-1;
-M2C_FIELD(p,s32*,0x3c)=-1;
-M2C_FIELD(p,void**,0x164)=p+0x16c;
-M2C_FIELD(p,s32*,0x168)=0x18;
-M2C_FIELD(p,void**,0x5f0)=p+0x5f8;
-M2C_FIELD(p,s32*,0x5f4)=0xc;
+((S802C14B0_p *)p)->f38=-1;
+((S802C14B0_p *)p)->f3C=-1;
+((S802C14B0_p *)p)->f164=p+0x16c;
+((S802C14B0_p *)p)->f168=0x18;
+((S802C14B0_p *)p)->f5F0=p+0x5f8;
+((S802C14B0_p *)p)->f5F4=0xc;
 level = OSDisableInterrupts();
-M2C_FIELD(p,u8*,0x160)=0;
-M2C_FIELD(p,u8*,0x161)=0;
-memset(M2C_FIELD(p,void**,0x164),0,M2C_FIELD(p,s32*,0x168)*0x30);
+((S802C14B0_p *)p)->f160=0;
+((S802C14B0_p *)p)->f161=0;
+memset(((S802C14B0_p *)p)->f164,0,((S802C14B0_p *)p)->f168*0x30);
 OSRestoreInterrupts(level);
 level = OSDisableInterrupts();
-M2C_FIELD(p,u8*,0x5ec)=0;
-M2C_FIELD(p,u8*,0x5ed)=0;
-memset(M2C_FIELD(p,void**,0x5f0),0,M2C_FIELD(p,s32*,0x5f4)*0x30);
+((S802C14B0_p *)p)->f5EC=0;
+((S802C14B0_p *)p)->f5ED=0;
+memset(((S802C14B0_p *)p)->f5F0,0,((S802C14B0_p *)p)->f5F4*0x30);
 OSRestoreInterrupts(level);
 fn_802CC7B0(chan);
 lbl_80570338[chan]=0;
@@ -1052,17 +1356,17 @@ void fn_802C1AF0(s32 arg0,s32 arg1){
  M2C_UNK memcpy(void*,void*,s32);M2C_UNK memset(void*,s32,s32);
  s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
  s32 fn_802D2AD0(u32); void btm_remove_acl(void*);
- u8 address[6];void *p=lbl_804A6CD0[arg0];s32 level,status;u8 id;void *src;
- if(arg1==0){M2C_FIELD(p,s32*,0x8dc)=1;if(M2C_FIELD(p,void(**)(s32),0x8a4))M2C_FIELD(p,void(**)(s32),0x8a4)(arg0);}
- else{level=OSDisableInterrupts();status=M2C_FIELD(p,s32*,0x8bc);OSRestoreInterrupts(level);
- if(status!=-1){p=lbl_804A6CD0[arg0];level=OSDisableInterrupts();p=(void*)(u32)M2C_FIELD(p,u8*,0x8c3);OSRestoreInterrupts(level);src=(void*)fn_802D2AD0((u32)p);if(src)memcpy(address,src,6);else memset(address,0,6);btm_remove_acl(address);}}
+ u8 address[6];S802C1AF0_p *p =lbl_804A6CD0[arg0];s32 level,status;u8 id;void *src;
+ if(arg1==0){p->f8DC=1;if(M2C_FIELD(p,void(**)(s32),0x8a4))M2C_FIELD(p,void(**)(s32),0x8a4)(arg0);}
+ else{level=OSDisableInterrupts();status=p->f8BC;OSRestoreInterrupts(level);
+ if(status!=-1){p=lbl_804A6CD0[arg0];level=OSDisableInterrupts();p=(void*)(u32)p->f8C3;OSRestoreInterrupts(level);src=(void*)fn_802D2AD0((u32)p);if(src)memcpy(address,src,6);else memset(address,0,6);btm_remove_acl(address);}}
 }
 
 void fn_802C1BC0(s32 arg0,s32 arg1) {
 M2C_UNK memcpy(void*,void*,s32);M2C_UNK memset(void*,s32,s32);s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);s32 fn_802D2AD0(u32);void btm_remove_acl(void*);
-u8 address[6];s32 level,status;u8 id;void *q;void *q2;void *src;void *p=lbl_804A6CD0[arg0];
+u8 address[6];s32 level,status;u8 id;void *q;void *q2;void *src;S802C1BC0_p *p =lbl_804A6CD0[arg0];
 if(arg1){
-level=OSDisableInterrupts();M2C_FIELD(p,u8*,0x160)=0;M2C_FIELD(p,u8*,0x161)=0;memset(M2C_FIELD(p,void**,0x164),0,M2C_FIELD(p,s32*,0x168)*48);OSRestoreInterrupts(level);
+level=OSDisableInterrupts();p->f160=0;p->f161=0;memset(p->f164,0,p->f168*48);OSRestoreInterrupts(level);
 q=lbl_804A6CD0[arg0];level=OSDisableInterrupts();status=M2C_FIELD(q,s32*,0x8BC);OSRestoreInterrupts(level);
 if(status!=-1){q2=lbl_804A6CD0[arg0];level=OSDisableInterrupts();id=M2C_FIELD(q2,u8*,0x8C3);OSRestoreInterrupts(level);src=(void*)fn_802D2AD0(id);if(src)memcpy(address,src,6);else memset(address,0,6);btm_remove_acl(address);}
 }}
@@ -1137,12 +1441,12 @@ u8 mask;
 s32 level;
 if(arg1==-1)return;
 level=OSDisableInterrupts();
-M2C_FIELD(p,s32*,0x8E0)=arg1==0;
-M2C_FIELD(p,s32*,0x8BC)=0;
+((S802C1CB0_p *)p)->f8E0=arg1==0;
+((S802C1CB0_p *)p)->f8BC=0;
 OSRestoreInterrupts(level);
 size=(u16)(arg1==0?20:42);
 address=(u32)(arg1==0?0x176C:0);
-fn_802CC980((s32)" ==>this error means that the firmware is for NDEV %s\n",M2C_FIELD(p,s32*,0x8E0)?"2.0":"2.1 or later");
+fn_802CC980((s32)" ==>this error means that the firmware is for NDEV %s\n",((S802C1CB0_p *)p)->f8E0?"2.0":"2.1 or later");
 mask=(u8)((p[0x8C1]==3)?1:(1<<arg0));
 fn_802C6C10(p+0x160,0,p[0x98E],(s32)fn_802C1BC0);
 WSendDPD(p,fn_802C1BC0);
@@ -1202,20 +1506,20 @@ fn_802CC980((s32)(base+0x1d0),arg1?"opened":"closed");
 if(arg1){u8 *p;
 arg1=fn_802C25B0(arg0);if(arg1<0)return;
 lbl_804A7CE0[id]=arg1;fn_802C14B0(arg1);p=lbl_804A6CD0[arg1];
-if(memcmp(arg0,base+0x1e4,16)==0){p[0x8c1]=0;M2C_FIELD(p,s32*,0x8b8)=0;}
-else if(memcmp(arg0,base+0x1bc,16)==0&&fn_802CC9D0()){p[0x8c1]=3;M2C_FIELD(p,s32*,0x8b8)=12;}
-else{p[0x8c1]=251;M2C_FIELD(p,s32*,0x8b8)=0;}
-p[0x8c3]=id;M2C_FIELD(p,s32*,0x8d8)=1;M2C_FIELD(p,s32*,0x8bc)=0;p[0x983]=100;p[0x986]=0;p[0x98d]=0;p[0x990]=p[0x8c1];
+if(memcmp(arg0,base+0x1e4,16)==0){p[0x8c1]=0;((S802C26D0_p *)p)->f8B8=0;}
+else if(memcmp(arg0,base+0x1bc,16)==0&&fn_802CC9D0()){p[0x8c1]=3;((S802C26D0_p *)p)->f8B8=12;}
+else{p[0x8c1]=251;((S802C26D0_p *)p)->f8B8=0;}
+p[0x8c3]=id;((S802C26D0_p *)p)->f8D8=1;((S802C26D0_p *)p)->f8BC=0;p[0x983]=100;p[0x986]=0;p[0x98d]=0;p[0x990]=p[0x8c1];
 address=0x1770;size=1;cmd.command=0x17;cmd.length=6;cmd.callback=fn_802C1CB0;
 memcpy(cmd.data,&address,4);memcpy(cmd.data+4,&size,2);
 cmd.size=size;cmd.buffer=(s32)(p+0x934);cmd.address=address;copy=cmd;
 level=OSDisableInterrupts();inner=OSDisableInterrupts();
-count.v=p[0x161]-p[0x160];if(count.v<0)count.v=count.v+M2C_FIELD(p,s32*,0x168);OSRestoreInterrupts(inner);
-if((u32)(M2C_FIELD(p,s32*,0x168)-1)==(u32)count.v)OSRestoreInterrupts(level);
+count.v=p[0x161]-p[0x160];if(count.v<0)count.v=count.v+((S802C26D0_p *)p)->f168;OSRestoreInterrupts(inner);
+if((u32)(((S802C26D0_p *)p)->f168-1)==(u32)count.v)OSRestoreInterrupts(level);
 else{
-memset(M2C_FIELD(p,u8**,0x164)+(s8)p[0x161]*0x30,0,0x30);
-memcpy(M2C_FIELD(p,u8**,0x164)+(s8)p[0x161]*0x30,&copy,0x30);
-pos=(s8)p[0x161];end=M2C_FIELD(p,s32*,0x168)-1;p[0x161]=pos==end?0:pos+1;
+memset(((S802C26D0_p *)p)->f164+(s8)p[0x161]*0x30,0,0x30);
+memcpy(((S802C26D0_p *)p)->f164+(s8)p[0x161]*0x30,&copy,0x30);
+pos=(s8)p[0x161];end=((S802C26D0_p *)p)->f168-1;p[0x161]=pos==end?0:pos+1;
 OSRestoreInterrupts(level);
 }
 fn_802BCB70();
@@ -1223,25 +1527,25 @@ fn_802BCB70();
 chan=((s8*)lbl_804A7CE0)[id];((s8*)lbl_804A7CE0)[id]=-1;
 if(chan!=-1){
 void (*callback)(s32,s32);
-p=lbl_804A6CD0[chan];M2C_FIELD(p,s32*,0x8bc)=-1;
+p=lbl_804A6CD0[chan];((S802C26D0_p *)p)->f8BC=-1;
 callback=M2C_FIELD(p,void(**)(s32,s32),0x89c);
 if(callback)callback(chan,-1);else{callback=M2C_FIELD(p,void(**)(s32,s32),0x9a8);if(callback)callback(chan,-1);}
 {s32 available;goto queue_test;
 queue_body:
 if(peek.callback)peek.callback(chan,-1);
 level=OSDisableInterrupts();inner=OSDisableInterrupts();
-count2.v=p[0x161]-p[0x160];if(count2.v<0)count2.v=count2.v+M2C_FIELD(p,s32*,0x168);OSRestoreInterrupts(inner);
+count2.v=p[0x161]-p[0x160];if(count2.v<0)count2.v=count2.v+((S802C26D0_p *)p)->f168;OSRestoreInterrupts(inner);
 if(count2.v==0)OSRestoreInterrupts(level);
-else{memset(M2C_FIELD(p,u8**,0x164)+(s8)p[0x160]*0x30,0,0x30);
-pos=(s8)p[0x160];end=M2C_FIELD(p,s32*,0x168)-1;p[0x160]=pos==end?0:pos+1;OSRestoreInterrupts(level);}
+else{memset(((S802C26D0_p *)p)->f164+(s8)p[0x160]*0x30,0,0x30);
+pos=(s8)p[0x160];end=((S802C26D0_p *)p)->f168-1;p[0x160]=pos==end?0:pos+1;OSRestoreInterrupts(level);}
 queue_test:
 level=OSDisableInterrupts();
-count.v=p[0x161]-p[0x160];if(count.v<0)count.v=count.v+M2C_FIELD(p,s32*,0x168);OSRestoreInterrupts(level);
-if(count.v==0)available=0;else{pos=OSDisableInterrupts();memcpy(&peek,M2C_FIELD(p,u8**,0x164)+(s8)p[0x160]*0x30,0x30);OSRestoreInterrupts(pos);available=1;}
+count.v=p[0x161]-p[0x160];if(count.v<0)count.v=count.v+((S802C26D0_p *)p)->f168;OSRestoreInterrupts(level);
+if(count.v==0)available=0;else{pos=OSDisableInterrupts();memcpy(&peek,((S802C26D0_p *)p)->f164+(s8)p[0x160]*0x30,0x30);OSRestoreInterrupts(pos);available=1;}
 if(available)goto queue_body;
 }
 fn_802CC980((s32)(base+0x1f8));
-if(M2C_FIELD(p,void**,0x8ac))fn_802C3830(chan,M2C_FIELD(p,void**,0x8ac),M2C_FIELD(p,u32*,0x8b4));
+if(((S802C26D0_p *)p)->f8AC)fn_802C3830(chan,((S802C26D0_p *)p)->f8AC,((S802C26D0_p *)p)->f8B4);
 fn_802C14B0(chan);*(lbl_80570370+chan)=0;
 callback=M2C_FIELD(p,void(**)(s32,s32),0x8a4);if(callback)callback(chan,-1);
 }else fn_802CC980((s32)(base+0x210));
@@ -1265,19 +1569,19 @@ void fn_802C2B90(s32 arg0, s32 arg1) {
 void fn_802C2BE0(s32 arg0,u32 arg1,s16 *arg2) {
 s32 OSDisableInterrupts(void);
 M2C_UNK OSRestoreInterrupts(s32);
-void *p=lbl_804A6CD0[arg0];
+S802C2BE0_p *p =lbl_804A6CD0[arg0];
 s32 level=OSDisableInterrupts();
 if(arg2) {
 switch(arg1) {
 case 0:
-arg2[0]=M2C_FIELD(p,s16 *,0x87A)-M2C_FIELD(p,s16 *,0x874);
-arg2[1]=M2C_FIELD(p,s16 *,0x87C)-M2C_FIELD(p,s16 *,0x876);
-arg2[2]=M2C_FIELD(p,s16 *,0x87E)-M2C_FIELD(p,s16 *,0x878);
+arg2[0]=p->f87A-p->f874;
+arg2[1]=p->f87C-p->f876;
+arg2[2]=p->f87E-p->f878;
 break;
 case 1:
-arg2[0]=M2C_FIELD(p,s16 *,0x894)-M2C_FIELD(p,s16 *,0x88E);
-arg2[1]=M2C_FIELD(p,s16 *,0x896)-M2C_FIELD(p,s16 *,0x890);
-arg2[2]=M2C_FIELD(p,s16 *,0x898)-M2C_FIELD(p,s16 *,0x892);
+arg2[0]=p->f894-p->f88E;
+arg2[1]=p->f896-p->f890;
+arg2[2]=p->f898-p->f892;
 break;
 }
 }
@@ -1303,7 +1607,7 @@ void fn_802C2CF0(s32 arg0) {
     void fn_802D2C40(s32, s32);
     M2C_UNK fn_802C34A0(s32, s32, void (*)(s32, s32));
     M2C_UNK level;
-    void *p2 = lbl_804A6CD0;
+    S802C2CF0_p2 *p2 = (S802C2CF0_p2 *)lbl_804A6CD0;
     void *p1;
     s32 status;
     s32 status2;
@@ -1318,19 +1622,19 @@ void fn_802C2CF0(s32 arg0) {
         return;
     }
     fn_802D2C40(arg0, 0);
-    p2 = *(void **)((u8 *)p2 + offset);
+    p2 = (S802C2CF0_p2 *)(*(void **)((u8 *)p2 + offset));
     level = OSDisableInterrupts();
-    status2 = M2C_FIELD(p2, s32 *, 0x8BC);
+    status2 = p2->f8BC;
     OSRestoreInterrupts(level);
     if (status2 == -1) {
         return;
     }
     level = OSDisableInterrupts();
-    if (M2C_FIELD(p2, u8 *, 0x986) != 0) {
+    if (p2->f986 != 0) {
         OSRestoreInterrupts(level);
         return;
     }
-    M2C_FIELD(p2, u8 *, 0x986) = 1;
+    p2->f986 = 1;
     OSRestoreInterrupts(level);
     fn_802C34A0(arg0, 0, fn_802C2CC0);
 }
@@ -1448,26 +1752,26 @@ s32 status,ready,level;
 u32 current;
 p=lbl_804A6CD0[arg0];
 level=OSDisableInterrupts();
-ready=M2C_FIELD(p,s32 *,0x8DC);
-status=M2C_FIELD(p,s32 *,0x8BC);
-current=M2C_FIELD(p,u32 *,0x8B8);
+ready=((S802C3010_p *)p)->f8DC;
+status=((S802C3010_p *)p)->f8BC;
+current=((S802C3010_p *)p)->f8B8;
 OSRestoreInterrupts(level);
 if(status==-1) return -1;
 if(ready==0) return -2;
 if(current==arg1) return 0;
 if(fn_802C6C10(p+0x160,arg1,p[0x98E],0)!=0) {
-level=OSDisableInterrupts();M2C_FIELD(p,u32 *,0x8B8)=arg1;OSRestoreInterrupts(level);return 0;
+level=OSDisableInterrupts();((S802C3010_p *)p)->f8B8=arg1;OSRestoreInterrupts(level);return 0;
 }
 return -2;
 }
 
 void fn_802C30D0(s32 arg0,s32 arg1) {
 extern void *lbl_804A6CD0[];
-void *p=lbl_804A6CD0[arg0];
+S802C30D0_p *p =lbl_804A6CD0[arg0];
 void (*callback)(s32,s32)=M2C_FIELD(p,void (**)(s32,s32),0x988);
 if(callback) callback(arg0,arg1);
-M2C_FIELD(p,void **,0x988)=0;
-M2C_FIELD(p,u8 *,0x98C)=0;
+p->f988=0;
+p->f98C=0;
 }
 
 s32 fn_802C3130(s32 chan,s32 value,void (*cb)(s32,s32)) {
@@ -1476,7 +1780,7 @@ M2C_UNK memcpy(void*,void*,s32);M2C_UNK memset(void*,s32,s32);
 WudCommand7200 copy,cmd;
 s8 count; s32 ready,result,level,inner,ok; u8 busy;
 u8 *p=lbl_804A6CD0[chan];
-inner=OSDisableInterrupts();ready=M2C_FIELD(p,s32*,0x8DC);result=M2C_FIELD(p,s32*,0x8BC);busy=p[0x98C];OSRestoreInterrupts(inner);
+inner=OSDisableInterrupts();ready=((S802C3130_p *)p)->f8DC;result=((S802C3130_p *)p)->f8BC;busy=p[0x98C];OSRestoreInterrupts(inner);
 if(result!=-1) {
 if(!ready || busy) result=-2;
 else {
@@ -1484,13 +1788,13 @@ inner=OSDisableInterrupts();p[0x98C]=1;M2C_FIELD(p,void (**)(s32,s32),0x988)=cb;
 cmd.length=1;cmd.data[0]=0;cmd.command=0x15;cmd.callback=fn_802C30D0;cmd.unk28=value;
 copy=cmd;
 level=OSDisableInterrupts();inner=OSDisableInterrupts();
-count=p[0x161]-p[0x160];if(count<0)count=count+M2C_FIELD(p,s32*,0x168);
+count=p[0x161]-p[0x160];if(count<0)count=count+((S802C3130_p *)p)->f168;
 OSRestoreInterrupts(inner);
-if((u32)(M2C_FIELD(p,s32*,0x168)-1)==count){OSRestoreInterrupts(level);ok=0;}
+if((u32)(((S802C3130_p *)p)->f168-1)==count){OSRestoreInterrupts(level);ok=0;}
 else {
-memset(M2C_FIELD(p,u8**,0x164)+(s8)p[0x161]*0x30,0,0x30);
-memcpy(M2C_FIELD(p,u8**,0x164)+(s8)p[0x161]*0x30,&copy,0x30);
-p[0x161]=(s8)p[0x161]==M2C_FIELD(p,s32*,0x168)-1?0:(s8)p[0x161]+1;
+memset(((S802C3130_p *)p)->f164+(s8)p[0x161]*0x30,0,0x30);
+memcpy(((S802C3130_p *)p)->f164+(s8)p[0x161]*0x30,&copy,0x30);
+p[0x161]=(s8)p[0x161]==((S802C3130_p *)p)->f168-1?0:(s8)p[0x161]+1;
 OSRestoreInterrupts(level);ok=1;
 }
 if(ok)result=0;else {result=-2;inner=OSDisableInterrupts();p[0x98C]=0;M2C_FIELD(p,void (**)(s32,s32),0x988)=0;OSRestoreInterrupts(inner);}
@@ -1502,11 +1806,11 @@ return result;
 
 void fn_802C3350(s32 arg0,s32 arg1) {
 M2C_UNK OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(M2C_UNK);extern s32 lbl_80570378;
-void *p=lbl_804A6CD0[arg0];s32 level=OSDisableInterrupts();
-if(M2C_FIELD(p,s32*,0x8BC)==-1){OSRestoreInterrupts(level);return;}
-if(lbl_80570378==0 && (arg1!=0 || M2C_FIELD(p,s32*,0x8D4)!=1)){OSRestoreInterrupts(level);return;}
-if((arg1==0 && M2C_FIELD(p,s32*,0x8D4)==0) || ((u32)arg1==1 && M2C_FIELD(p,s32*,0x8D4)==1)){OSRestoreInterrupts(level);return;}
-M2C_FIELD(p,s32*,0x8D4)=arg1!=0;M2C_FIELD(p,s32*,0x8D0)=1;OSRestoreInterrupts(level);
+S802C3350_p *p =lbl_804A6CD0[arg0];s32 level=OSDisableInterrupts();
+if(p->f8BC==-1){OSRestoreInterrupts(level);return;}
+if(lbl_80570378==0 && (arg1!=0 || p->f8D4!=1)){OSRestoreInterrupts(level);return;}
+if((arg1==0 && p->f8D4==0) || ((u32)arg1==1 && p->f8D4==1)){OSRestoreInterrupts(level);return;}
+p->f8D4=arg1!=0;p->f8D0=1;OSRestoreInterrupts(level);
 }
 
 void fn_802C3420(s32 arg0) {
@@ -1533,20 +1837,20 @@ M2C_UNK memcpy(void*,void*,s32);M2C_UNK memset(void*,s32,s32);
 WudCommand7200 copy,cmd;
 s32 result,ready,level,inner,ok; s8 count;
 u8 *p=lbl_804A6CD0[chan];
-inner=OSDisableInterrupts();result=M2C_FIELD(p,s32*,0x8BC);ready=M2C_FIELD(p,s32*,0x8DC);OSRestoreInterrupts(inner);
+inner=OSDisableInterrupts();result=((S802C3130_p *)p)->f8BC;ready=((S802C3130_p *)p)->f8DC;OSRestoreInterrupts(inner);
 if(result!=-1) {
 if(!ready) result=-2;
 else {
 cmd.data[0]=(value<<4)&0xF0;cmd.length=1;cmd.command=0x11;cmd.callback=cb;
 copy=cmd;
 level=OSDisableInterrupts();inner=OSDisableInterrupts();
-count=p[0x161]-p[0x160];if(count<0)count=count+M2C_FIELD(p,s32*,0x168);
+count=p[0x161]-p[0x160];if(count<0)count=count+((S802C3130_p *)p)->f168;
 OSRestoreInterrupts(inner);
-if((u32)(M2C_FIELD(p,s32*,0x168)-1)==count){OSRestoreInterrupts(level);ok=0;}
+if((u32)(((S802C3130_p *)p)->f168-1)==count){OSRestoreInterrupts(level);ok=0;}
 else {
-memset(M2C_FIELD(p,u8**,0x164)+(s8)p[0x161]*0x30,0,0x30);
-memcpy(M2C_FIELD(p,u8**,0x164)+(s8)p[0x161]*0x30,&copy,0x30);
-p[0x161]=(s8)p[0x161]==M2C_FIELD(p,s32*,0x168)-1?0:(s8)p[0x161]+1;
+memset(((S802C3130_p *)p)->f164+(s8)p[0x161]*0x30,0,0x30);
+memcpy(((S802C3130_p *)p)->f164+(s8)p[0x161]*0x30,&copy,0x30);
+p[0x161]=(s8)p[0x161]==((S802C3130_p *)p)->f168-1?0:(s8)p[0x161]+1;
 OSRestoreInterrupts(level);ok=1;
 }
 result=ok?0:-2;
@@ -1603,14 +1907,14 @@ void fn_802C3830(s32 chan,void *buffer,u32 count) {
  M2C_UNK memset(void*,s32,s32);
  s32 status;
  s32 size;
- u8 *state;
+ S802C3830_state *state;
  s32 level;
  u32 i;
  state=lbl_804A6CD0[chan];
  level=OSDisableInterrupts();
  status=-4;
- if(M2C_FIELD(state,s32*,0x8BC)==-1)status=-1;
- switch(M2C_FIELD(state,u32*,0x8B8)) {
+ if(state->f8BC==-1)status=-1;
+ switch(state->f8B8) {
  case 3:case 4:case 5:size=0x32;break;
  case 6:case 7:case 8:case 11:case 15:size=0x36;break;
  case 10:size=0x2E;break;
@@ -1622,10 +1926,10 @@ void fn_802C3830(s32 chan,void *buffer,u32 count) {
  if(buffer) {
  memset(buffer,0,size*count);
  for(i=0;i<count;i++) ((u8*)buffer+i*size)[0x29]=status;
- M2C_FIELD(state,s32*,0x8B0)=-1;
- M2C_FIELD(state,u32*,0x8B4)=count;
+ state->f8B0=-1;
+ state->f8B4=count;
  }
- M2C_FIELD(state,void**,0x8AC)=buffer;
+ state->f8AC=buffer;
  OSRestoreInterrupts(level);
 }
 #pragma global_optimizer reset
@@ -1635,22 +1939,22 @@ void fn_802C39E0(s32 arg0) {
  u8 *p=lbl_804A6CD0[arg0]; s32 level=OSDisableInterrupts();
  u8 *q=p+(u8)(p[0x8C8]==0)*0x60;
  u16 v; u32 type;
- v=M2C_FIELD(q,u16*,0xA0);
- if((v&3)==3) M2C_FIELD(q,u16*,0xA0)=v&~2;
- v=M2C_FIELD(q,u16*,0xA0);
- if((v&12)==12) M2C_FIELD(q,u16*,0xA0)=v&~4;
- type=M2C_FIELD(p,u32*,0x8B8);
+ v=((S802C39E0_q *)q)->fA0;
+ if((v&3)==3) ((S802C39E0_q *)q)->fA0=v&~2;
+ v=((S802C39E0_q *)q)->fA0;
+ if((v&12)==12) ((S802C39E0_q *)q)->fA0=v&~4;
+ type=((S802C39E0_p *)p)->f8B8;
  if(type-6<=2 || type==11 || type==15) {
- v=M2C_FIELD(q,u16*,0xCA);
- if((v&0x8002)==0x8002) M2C_FIELD(q,u16*,0xCA)=v&0x7FFF;
- v=M2C_FIELD(q,u16*,0xCA);
- if((v&0x4001)==0x4001) M2C_FIELD(q,u16*,0xCA)=v&~0x4000;
+ v=((S802C39E0_q *)q)->fCA;
+ if((v&0x8002)==0x8002) ((S802C39E0_q *)q)->fCA=v&0x7FFF;
+ v=((S802C39E0_q *)q)->fCA;
+ if((v&0x4001)==0x4001) ((S802C39E0_q *)q)->fCA=v&~0x4000;
  }
- if(M2C_FIELD(p,u32*,0x8B8)==10) {
- v=M2C_FIELD(q,u16*,0xCA);
- if((v&0x8002)==0x8002) M2C_FIELD(q,u16*,0xCA)=v&0x7FFF;
- v=M2C_FIELD(q,u16*,0xCA);
- if((v&0x4001)==0x4001) M2C_FIELD(q,u16*,0xCA)=v&~0x4000;
+ if(((S802C39E0_p *)p)->f8B8==10) {
+ v=((S802C39E0_q *)q)->fCA;
+ if((v&0x8002)==0x8002) ((S802C39E0_q *)q)->fCA=v&0x7FFF;
+ v=((S802C39E0_q *)q)->fCA;
+ if((v&0x4001)==0x4001) ((S802C39E0_q *)q)->fCA=v&~0x4000;
  }
  OSRestoreInterrupts(level);
 }
@@ -1663,7 +1967,7 @@ u8 *p=lbl_804A6CD0[arg0];
 s32 level=OSDisableInterrupts();
 u8 *src=p+0xA0+(u8)(p[0x8C8]==0)*0x60;
 s32 len;
-switch(M2C_FIELD(p,u32 *,0x8B8)) {
+switch(((S802C3B00_p *)p)->f8B8) {
 case 3: case 4: case 5: len=0x32; break;
 case 6: case 7: case 8: case 11: case 15: len=0x36; break;
 case 10: len=0x2E; break;
@@ -1672,16 +1976,16 @@ case 13: case 14: len=0x4A; break;
 case 9: len=0x5A; break;
 default: len=0x2A; break;
 }
-if(M2C_FIELD(p,void**,0x8AC)) {
+if(((S802C3B00_p *)p)->f8AC) {
 void *dst;
-M2C_FIELD(p,u32*,0x8B0)++;
-if(M2C_FIELD(p,u32*,0x8B0)>=M2C_FIELD(p,u32*,0x8B4)) M2C_FIELD(p,u32*,0x8B0)=0;
-dst=(u8*)M2C_FIELD(p,void**,0x8AC)+M2C_FIELD(p,u32*,0x8B0)*len;
+((S802C3B00_p *)p)->f8B0++;
+if(((S802C3B00_p *)p)->f8B0>=((S802C3B00_p *)p)->f8B4) ((S802C3B00_p *)p)->f8B0=0;
+dst=(u8*)((S802C3B00_p *)p)->f8AC+((S802C3B00_p *)p)->f8B0*len;
 if((s8)src[0x29]!=0) len=0x2A;
 memcpy(dst,src,len);
 }
 if(M2C_FIELD(p,void (**)(s32),0x8A8)) M2C_FIELD(p,void (**)(s32),0x8A8)(arg0);
-M2C_FIELD(p,u16*,0x984)++;
+((S802C3B00_p *)p)->f984++;
 OSRestoreInterrupts(level);
 }
 
@@ -1846,13 +2150,13 @@ s32 fn_802C5460(s32 chan) {
     M2C_UNK OSRestoreInterrupts();
     s32 fn_802C5320(s32);
     extern void *lbl_804A6CD0[];
-    void *p = lbl_804A6CD0[chan];
+    S802C5460_p *p = lbl_804A6CD0[chan];
     s32 a;
     s32 b;
 
     OSDisableInterrupts();
-    a = M2C_FIELD(p, s32 *, 0x8BC);
-    b = M2C_FIELD(p, s32 *, 0x8DC);
+    a = p->f8BC;
+    b = p->f8DC;
     OSRestoreInterrupts();
     if (a == -1 || b == 0 || fn_802C5320(chan) != 0) {
         return 0;
@@ -1877,8 +2181,8 @@ s32 fn_802C54F0(s32 chan, void *data, s32 size)
   s32 ok;
   s8 count;
   inner = OSDisableInterrupts();
-  result = M2C_FIELD(p, s32 *, 0x8bc);
-  ready = M2C_FIELD(p, s32 *, 0x8dc);
+  result = ((S802C3130_p *)p)->f8BC;
+  ready = ((S802C3130_p *)p)->f8DC;
   OSRestoreInterrupts(inner);
   if (result == (-1))
   {
@@ -1903,19 +2207,19 @@ s32 fn_802C54F0(s32 chan, void *data, s32 size)
   count = p[0x161] - p[0x160];
   if (count < 0)
   {
-    count = count + (M2C_FIELD(p, s32 *, 0x168));
+    count = count + (((S802C3130_p *)p)->f168);
   }
   OSRestoreInterrupts(inner);
-  if (((u32) ((M2C_FIELD(p, s32 *, 0x168)) - 1)) == count)
+  if (((u32) ((((S802C3130_p *)p)->f168) - 1)) == count)
   {
     OSRestoreInterrupts(level);
     ok = 0;
   }
   else
   {
-    memset((M2C_FIELD(p, u8 **, 0x164)) + (((s8) p[0x161]) * 0x30), 0, 0x30);
-    memcpy((M2C_FIELD(p, u8 **, 0x164)) + (((s8) p[0x161]) * 0x30), &copy, 0x30);
-    p[0x161] = (((s8) p[0x161]) == ((M2C_FIELD(p, s32 *, 0x168)) - 1)) ? (0) : (((s8) p[0x161]) + 1);
+    memset((((S802C3130_p *)p)->f164) + (((s8) p[0x161]) * 0x30), 0, 0x30);
+    memcpy((((S802C3130_p *)p)->f164) + (((s8) p[0x161]) * 0x30), &copy, 0x30);
+    p[0x161] = (((s8) p[0x161]) == ((((S802C3130_p *)p)->f168) - 1)) ? (0) : (((s8) p[0x161]) + 1);
     OSRestoreInterrupts(level);
     ok = 1;
   }
@@ -1958,12 +2262,12 @@ u8 fn_802C5790(s32 chan) {
     M2C_UNK OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts();
     extern void *lbl_804A6CD0[];
-    void *p = lbl_804A6CD0[chan];
+    S802C5790_p *p = lbl_804A6CD0[chan];
     u8 ret;
 
     OSDisableInterrupts();
-    if (M2C_FIELD(p, s32 *, 0x838) != 0) {
-        ret = M2C_FIELD(p, u8 *, 0x8CB);
+    if (p->f838 != 0) {
+        ret = p->f8CB;
     } else {
         ret = 0;
     }
@@ -2050,8 +2354,8 @@ s32 connected, ret;
 u8 buf[7];
 s8 n;
 level = OSDisableInterrupts();
-ret = M2C_FIELD(p, s32 *, 0x8bc);
-connected = M2C_FIELD(p, s32 *, 0x8dc);
+ret = ((S802C68B0_p *)p)->f8BC;
+connected = ((S802C68B0_p *)p)->f8DC;
 OSRestoreInterrupts(level);
 if (ret == -1) goto done;
 if (connected == 0 || fn_802CC9D0() == 0) { ret = -2; goto done; }
@@ -2061,7 +2365,7 @@ level = OSDisableInterrupts();
 switch (arg1) {
 case 0xaa:
 n = WudQueueCount802C(p);
-if ((u32)(n + 4) <= (u32)(M2C_FIELD(p, s32 *, 0x168) - 1)) {
+if ((u32)(n + 4) <= (u32)(((S802C68B0_p *)p)->f168 - 1)) {
 fn_802CC7E0(chan, (s32)buf, 7, 0xf1, 0);
 fn_802CC7E0(chan, (s32)buf, 1, 0xf1, 0);
 fn_802CC7E0(chan, (s32)buf, 1, 0xf1, 0);
@@ -2150,7 +2454,7 @@ cmd.command=0x16;cmd.length=0x15;cmd.callback=arg3;
 memcpy(cmd.data,&address,4);memcpy(cmd.data+4,&one,1);memcpy(cmd.data+5,&value,1);
 copy=cmd;
 level=OSDisableInterrupts();inner=OSDisableInterrupts();
-count=M2C_FIELD(arg0,u8*,1)-arg0->f0;
+count=(u8)arg0->f1-arg0->f0;
 if(count<0) count=count+arg0->f8;
 OSRestoreInterrupts(inner);
 if((u32)(arg0->f8-1)==(u32)count){OSRestoreInterrupts(level);return 0;}
@@ -2177,7 +2481,7 @@ s32 fn_802C7040(void *arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(s32, s32)
   return WudPush6E80(arg0, cmd);
 }
 
-s32 fn_802C7200(S802C7200 *arg0,s32 arg1,s32 arg2,s32 arg3,void (*cb)(s32,s32)) {
+s32 fn_802C7200(S802C6E80 *arg0,s32 arg1,s32 arg2,s32 arg3,void (*cb)(s32,s32)) {
 M2C_UNK memcpy(void *,void *,s32);
 M2C_UNK memset(void *,s32,s32);
 s32 OSDisableInterrupts(void);
@@ -2200,7 +2504,7 @@ command.address=address;
 copy=command;
 level=OSDisableInterrupts();
 inner=OSDisableInterrupts();
-count=(s8)(M2C_FIELD(arg0,u8*,1)-arg0->f0);
+count=(s8)((u8)arg0->f1-arg0->f0);
 if(count<0)count=(s8)(count+arg0->f8);
 OSRestoreInterrupts(inner);
 if((u32)(arg0->f8-1)==count) {OSRestoreInterrupts(level);return 0;}

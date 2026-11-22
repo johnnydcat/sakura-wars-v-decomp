@@ -1,5 +1,28 @@
 /* Functions from 0x80312ED0 to 0x80313764, split off text_80312ED0.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S80313160_gx: pointer type inferred from use (tinf): fn_80313160:gx */
+#define S80313160_gx_MEMBERS \
+    u8 p0[0x5FA]; \
+    u8 f5FA; \
+    u8 p5FB[0x1]; \
+    u32 f5FC;
+typedef struct S80313160_gx { S80313160_gx_MEMBERS } S80313160_gx;
+/* S803133F0_gx: pointer type inferred from use (tinf): fn_803133F0:gx */
+#define S803133F0_gx_MEMBERS \
+    u8 p0[0x2]; \
+    u16 f2; \
+    u8 p4[0x228]; \
+    u32 f22C;
+typedef struct S803133F0_gx { S803133F0_gx_MEMBERS } S803133F0_gx;
+/* S_GXSetMisc_gx: pointer type inferred from use (tinf): GXSetMisc:gx */
+#define S_GXSetMisc_gx_MEMBERS \
+    u16 f0; \
+    u16 f2; \
+    u16 f4; \
+    u8 p6[0x5F6]; \
+    u32 f5FC;
+typedef struct S_GXSetMisc_gx { S_GXSetMisc_gx_MEMBERS } S_GXSetMisc_gx;
 typedef void *GXDataPointer;
 typedef struct GXFinishQueue { void *head; void *tail; } GXFinishQueue;
 s32 lbl_80570618;
@@ -48,16 +71,16 @@ void fn_803121E0(void);
 
 void GXSetMisc(s32 arg0, u32 arg1) {
     extern GXDataPointer const __GXData;
-    void *gx;
+    S_GXSetMisc_gx *gx;
 
     switch (arg0) {
     case 1:
         gx = __GXData;
-        M2C_FIELD(gx, u16 *, 4) = arg1;
-        M2C_FIELD(gx, u16 *, 0) = (u16) arg1 == 0;
-        M2C_FIELD(gx, u16 *, 2) = 1;
+        gx->f4 = arg1;
+        gx->f0 = (u16) arg1 == 0;
+        gx->f2 = 1;
         if ((u16) arg1 != 0) {
-            M2C_FIELD(gx, u32 *, 0x5FC) |= 8;
+            gx->f5FC |= 8;
         }
         break;
     case 2:
@@ -145,12 +168,12 @@ u8 __GXIsGPFifoReady(void);
 u32 last,now;
 u32 check;
 s64 start;
-void *gx=__GXData;
+S80313160_gx *gx =__GXData;
 void fn_803121E0(void);
 void __GXInitRevisionBits(void);
 void PPCSync(void);
 void __GXSetDirtyState(void);
-if(M2C_FIELD(gx,u8*,0x5FA) && __GXIsGPFifoReady()){
+if(gx->f5FA && __GXIsGPFifoReady()){
 {
 u32 prev,hi,lo;
 u32 mem;
@@ -184,8 +207,8 @@ while((s64)OSGetTime()-start<=5){}
 if(__GXIsGPFifoReady()) {
 fn_803121E0();
 __GXInitRevisionBits();
-M2C_FIELD(gx,u32*,0x5FC)=0;
-if(M2C_FIELD(gx,u32*,0x5FC)) __GXSetDirtyState();
+gx->f5FC=0;
+if(gx->f5FC) __GXSetDirtyState();
 *(volatile u32*)0xCC008000=0;
 *(volatile u32*)0xCC008000=0;
 *(volatile u32*)0xCC008000=0;
@@ -247,12 +270,12 @@ void fn_80313320(void) {
 
 void fn_803133F0(void) {
     extern GXDataPointer const __GXData;
-    void *gx;
+    S803133F0_gx *gx;
 
     *(volatile u8 *) 0xCC008000 = 0x61;
     gx = __GXData;
-    *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x22C);
-    M2C_FIELD(gx, u16 *, 2) = 0;
+    *(volatile u32 *) 0xCC008000 = gx->f22C;
+    gx->f2 = 0;
 }
 
 void fn_80313420(u32 arg0, u8 arg1) {

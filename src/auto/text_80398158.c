@@ -337,10 +337,10 @@ s32 fn_803984B8(S803984B8 *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg
     return 1;
 }
 
-s32 fn_80398588(void *arg0, s32 arg1) {
+s32 fn_80398588(S80398588 *arg0, s32 arg1) {
     M2C_UNK fn_80398D20();
 
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    arg0->f8 = 0;
     fn_80398D20(arg0, arg1 & 0xF);
     return 1;
 }

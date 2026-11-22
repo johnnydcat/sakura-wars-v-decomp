@@ -1,12 +1,6 @@
 /* Functions from 0x8006063C to 0x80061018, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S_SavedNode80060E50_8006063C: first parameter of SavedNode80060E50 */
-#define S_SavedNode80060E50_8006063C_MEMBERS \
-    u8 p0[0x10]; \
-    u32 f10; \
-    void *f14;
-typedef struct S_SavedNode80060E50_8006063C { S_SavedNode80060E50_8006063C_MEMBERS } S_SavedNode80060E50_8006063C;
 /* S80060674: first parameter of fn_80060674 */
 #define S80060674_MEMBERS \
     u8 p0[0x10]; \
@@ -52,22 +46,46 @@ typedef struct S80060A94 { S80060A94_MEMBERS } S80060A94;
     s32 f10; \
     s32 f14;
 typedef struct S80060E00 { S80060E00_MEMBERS } S80060E00;
-/* Obj803E70D0: vtable lbl_803E70D0 (auto/text_8006063C.c); ctor/dtor fn_80060BCC, fn_80060C78 */
+/* Obj803E70D0: first parameter of vtable lbl_803E70D0 (auto/text_8006063C.c); ctor/dtor fn_80060BCC, fn_80060C78, SavedNode80060E50 */
 #define Obj803E70D0_MEMBERS \
     s32 f0; \
     void *f4; \
-    void *f8; \
+    struct Obj803E70D0_f8 *f8; \
     s32 fC; \
     u32 f10; \
-    void *f14; \
+    struct S_SavedNode80060E50_node *f14; \
     u8 p18[0x88]; \
     void *fA0; \
-    void *fA4; \
+    struct S80060D60_var_r31 *fA4; \
     s32 fA8; \
     u32 fAC; \
     u8 pB0[0x8]; \
     void *fB8;
 typedef struct Obj803E70D0 { Obj803E70D0_MEMBERS } Obj803E70D0;
+/* Obj803E70D0_f8: pointer type inferred from use (tinf): pointee of Obj803E70D0.f8 */
+#define Obj803E70D0_f8_MEMBERS \
+    u32 f0; \
+    void *f4;
+typedef struct Obj803E70D0_f8 { Obj803E70D0_f8_MEMBERS } Obj803E70D0_f8;
+/* S80060674_p1: pointer type inferred from use (tinf): fn_80060674:arg1 */
+#define S80060674_p1_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8; \
+    u8 pC[0x4]; \
+    f32 f10;
+typedef struct S80060674_p1 { S80060674_p1_MEMBERS } S80060674_p1;
+/* S80060D60_var_r31: pointer type inferred from use (tinf): fn_80060D60:var_r31, fn_80060E50:old, fn_80060E50:result */
+#define S80060D60_var_r31_MEMBERS \
+    u8 p0[0x84]; \
+    s32 f84; \
+    struct S80060D60_var_r31 *f88;
+typedef struct S80060D60_var_r31 { S80060D60_var_r31_MEMBERS } S80060D60_var_r31;
+/* S_SavedNode80060E50_node: pointer type inferred from use (tinf): SavedNode80060E50:node, fn_80060E50:node */
+#define S_SavedNode80060E50_node_MEMBERS \
+    u8 p0[0x48]; \
+    struct S_SavedNode80060E50_node *f48;
+typedef struct S_SavedNode80060E50_node { S_SavedNode80060E50_node_MEMBERS } S_SavedNode80060E50_node;
 extern void *lbl_803E70D0[4];
 
 M2C_UNK fn_803A1240(void*,void*,void*);
@@ -145,9 +163,9 @@ void fn_80060674(S80060674 *arg0, const void *arg1) {
     
     f32 r;
 
-    r = M2C_FIELD(arg1, f32 *, 0x10);
-    SetVec4_80046DF0((f32 *) arg0, M2C_FIELD(arg1, f32 *, 0) - r, M2C_FIELD(arg1, f32 *, 4) - r, M2C_FIELD(arg1, f32 *, 8) - r, 1.0f);
-    SetVec4_80046DF0(&arg0->f10, M2C_FIELD(arg1, f32 *, 0) + r, M2C_FIELD(arg1, f32 *, 4) + r, M2C_FIELD(arg1, f32 *, 8) + r, 1.0f);
+    r = ((S80060674_p1 *)arg1)->f10;
+    SetVec4_80046DF0((f32 *) arg0, ((S80060674_p1 *)arg1)->f0 - r, ((S80060674_p1 *)arg1)->f4 - r, ((S80060674_p1 *)arg1)->f8 - r, 1.0f);
+    SetVec4_80046DF0(&arg0->f10, ((S80060674_p1 *)arg1)->f0 + r, ((S80060674_p1 *)arg1)->f4 + r, ((S80060674_p1 *)arg1)->f8 + r, 1.0f);
 }
 
 void fn_800606C4(S800606C4 *arg0,void *arg1) {
@@ -282,7 +300,7 @@ void *fn_80060BCC(Obj803E70D0 *arg0) {
     M2C_FIELD(arg0, s32 *, 0xA0) = 0;
     M2C_FIELD(arg0, s32 *, 0xA4) = 0;
     arg0->fA8 = 0;
-    M2C_FIELD(arg0, s32 *, 0xAC) = 0;
+    arg0->fAC = 0;
     return arg0;
 }
 
@@ -343,23 +361,23 @@ M2C_UNK fn_80060CE8(Obj803E70D0 *arg0) {
 void *fn_80060D60(Obj803E70D0 *arg0) {
     s32 fn_8000D760(s32);
     M2C_UNK fn_80061720(void *);
-    void *var_r31;
+    S80060D60_var_r31 *var_r31;
 
-    if ((M2C_FIELD(arg0, s32 *, 0xAC) & 4) && arg0->fA4 != NULL) {
-        var_r31 = (void *) fn_8000D760(0x8C);
+    if (((s32)arg0->fAC & 4) && arg0->fA4 != NULL) {
+        var_r31 = (S80060D60_var_r31 *)((void *) fn_8000D760(0x8C));
         if (var_r31 != NULL) {
             fn_80061720(var_r31);
         }
         if (var_r31 == NULL) {
             return NULL;
         }
-        M2C_FIELD(arg0->fA4, void **, 0x88) = var_r31;
-        arg0->fA4 = M2C_FIELD(arg0->fA4, void **, 0x88);
+        arg0->fA4->f88 = var_r31;
+        arg0->fA4 = arg0->fA4->f88;
     } else {
-        var_r31 = (u8 *) arg0 + 0x18;
+        var_r31 = (S80060D60_var_r31 *)((u8 *) arg0 + 0x18);
         arg0->fA4 = var_r31;
     }
-    M2C_FIELD(var_r31, s32 *, 0x84) = 0;
+    var_r31->f84 = 0;
     M2C_FIELD(var_r31, s32 *, 0x88) = 0;
     return var_r31;
 }
@@ -377,7 +395,7 @@ void fn_80060E00(S80060E00 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     fn_80060E50(arg0);
 }
 
-static inline void *SavedNode80060E50(S_SavedNode80060E50_8006063C *self, void *group, u32 i) {
+static inline void *SavedNode80060E50(Obj803E70D0 *self, void *group, u32 i) {
     void *node;
     if (i == self->f10) {
         node = self->f14;
@@ -395,24 +413,24 @@ void *fn_80060E50(void *arg0) {
  u32 count; s32 sel; u32 offset; void *node; void *self;
  s32 old1; s32 old2; void *old; void *result; u32 i; void *group;
  self=arg0;
- old1=fn_8035F198(); fn_8035F194(M2C_FIELD(self,u32*,0xAC)&8);
- old2=fn_8035F190(); fn_8035F18C(M2C_FIELD(self,u32*,0xAC)&16);
- old=M2C_FIELD(self,void**,0xA4); result=fn_80060D60(self);
- i=M2C_FIELD(self,u32*,0x10); count=M2C_FIELD(M2C_FIELD(self,void**,8),u32*,0);
+ old1=fn_8035F198(); fn_8035F194(((Obj803E70D0 *)self)->fAC&8);
+ old2=fn_8035F190(); fn_8035F18C(((Obj803E70D0 *)self)->fAC&16);
+ old=((Obj803E70D0 *)self)->fA4; result=fn_80060D60(self);
+ i=((Obj803E70D0 *)self)->f10; count=((Obj803E70D0 *)self)->f8->f0;
  offset=i*4;
  for(;i<count;offset+=4,i++) {
- sel=M2C_FIELD(self,s32*,0);
+ sel=((Obj803E70D0 *)self)->f0;
  if(sel<0||i==(u32)sel) {
- group=*(void**)((u8*)M2C_FIELD(M2C_FIELD(self,void**,8),void**,4)+offset);
+ group=*(void**)((u8*)((Obj803E70D0 *)self)->f8->f4+offset);
  node=SavedNode80060E50(self,group,i);
- for(;node!=(void*)((u8*)group+0x70);node=M2C_FIELD(node,void**,0x48)) {
- if(node!=M2C_FIELD(self,void**,4)&&TestCollision80060E50(M2C_FIELD(self,void**,4),node,M2C_FIELD(self,s32*,0xC))&&
- ((M2C_FIELD(self,u32*,0xAC)&2)||fn_80060A8C((u8*)M2C_FIELD(self,void**,4)+0x4C,(u8*)node+0x4C))) {
- if(!(M2C_FIELD(self,u32*,0xAC)&1)) {
- if(!fn_80061D94(M2C_FIELD(self,void**,4),node,M2C_FIELD(self,s32*,0xC),(s32)result)) continue;
- M2C_FIELD(result,s32*,0x84)=1;
+ for(;node!=(void*)((u8*)group+0x70);node=((S_SavedNode80060E50_node *)node)->f48) {
+ if(node!=((Obj803E70D0 *)self)->f4&&TestCollision80060E50(((Obj803E70D0 *)self)->f4,node,((Obj803E70D0 *)self)->fC)&&
+ ((((Obj803E70D0 *)self)->fAC&2)||fn_80060A8C((u8*)((Obj803E70D0 *)self)->f4+0x4C,(u8*)node+0x4C))) {
+ if(!(((Obj803E70D0 *)self)->fAC&1)) {
+ if(!fn_80061D94(((Obj803E70D0 *)self)->f4,node,((Obj803E70D0 *)self)->fC,(s32)result)) continue;
+ ((S80060D60_var_r31 *)result)->f84=1;
  }
- M2C_FIELD(self,u32*,0x10)=i; M2C_FIELD(self,void**,0x14)=M2C_FIELD(node,void**,0x48);
+ ((Obj803E70D0 *)self)->f10=i; ((Obj803E70D0 *)self)->f14=((S_SavedNode80060E50_node *)node)->f48;
  fn_8035F194(old1);fn_8035F18C(old2);return result;
  }
  }

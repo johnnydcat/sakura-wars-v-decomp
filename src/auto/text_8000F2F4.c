@@ -20,6 +20,21 @@
     u32 f38; \
     u32 f3C;
 typedef struct S8000F540 { S8000F540_MEMBERS } S8000F540;
+/* S8000F540_p1: pointer type inferred from use (tinf): fn_8000F540:arg1 */
+#define S8000F540_p1_MEMBERS \
+    u32 f0; \
+    u16 f4; \
+    u16 f6; \
+    u8 p8[0x14]; \
+    u32 f1C; \
+    u32 f20; \
+    u32 f24; \
+    u8 p28[0x4]; \
+    u32 f2C; \
+    u32 f30; \
+    u32 f34; \
+    u32 f38;
+typedef struct S8000F540_p1 { S8000F540_p1_MEMBERS } S8000F540_p1;
 
 extern s32 lbl_8056FDA0;
 
@@ -148,27 +163,27 @@ s32 fn_8000F530(void) {
     return M2C_FIELD(lbl_8043B210, s32 *, 0x54);
 }
 
-s32 fn_8000F540(S8000F540 *arg0, void *arg1) {
+s32 fn_8000F540(S8000F540 *arg0, S8000F540_p1 *arg1) {
     s32 fn_8000F60C(u32);
     s32 fn_8000F660(u32);
     s32 fn_80372650(void *);
     s32 ret;
 
     arg0->fC = 59.94f;
-    arg0->f4 = M2C_FIELD(arg1, u16 *, 4);
-    arg0->f8 = M2C_FIELD(arg1, u16 *, 6);
-    arg0->f10 = M2C_FIELD(arg1, u32 *, 0);
+    arg0->f4 = arg1->f4;
+    arg0->f8 = arg1->f6;
+    arg0->f10 = arg1->f0;
     arg0->f14 = 1;
-    arg0->f18 = M2C_FIELD(arg1, u32 *, 0x1C);
-    arg0->f1C = M2C_FIELD(arg1, u32 *, 0x20);
-    arg0->f20 = M2C_FIELD(arg1, u32 *, 0x24);
+    arg0->f18 = arg1->f1C;
+    arg0->f1C = arg1->f20;
+    arg0->f20 = arg1->f24;
     arg0->f24 = fn_8000F60C(0xF);
     arg0->f28 = fn_8000F660(0xF);
     arg0->f2C = 0x100000;
-    arg0->f34 = M2C_FIELD(arg1, u32 *, 0x34);
-    arg0->f38 = M2C_FIELD(arg1, u32 *, 0x38);
-    arg0->f3C = M2C_FIELD(arg1, u32 *, 0x2C);
-    arg0->f30 = M2C_FIELD(arg1, u32 *, 0x30);
+    arg0->f34 = arg1->f34;
+    arg0->f38 = arg1->f38;
+    arg0->f3C = arg1->f2C;
+    arg0->f30 = arg1->f30;
     ret = fn_80372650(arg0);
     if ((ret & 0x1F) != 0) {
         ret = ret - (ret & 0x1F) + 0x20;

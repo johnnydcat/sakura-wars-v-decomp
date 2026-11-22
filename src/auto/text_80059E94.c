@@ -14,12 +14,19 @@ typedef struct S_LoadVec3_8005A324_80059E94 { S_LoadVec3_8005A324_80059E94_MEMBE
     u8 p10[0x4]; \
     s32 f14; \
     u8 p18[0x14]; \
-    void *f2C; \
+    struct S80059E94_obj *f2C; \
     f32 f30; \
     f32 f34; \
     f32 f38; \
     f32 f3C;
 typedef struct Obj803E6C38 { Obj803E6C38_MEMBERS } Obj803E6C38;
+/* S80059E94_obj: pointer type inferred from use (tinf): fn_80059E94:obj, fn_8005A060:obj, fn_8005A184:obj */
+#define S80059E94_obj_MEMBERS \
+    u8 p0[0xC]; \
+    u32 fC; \
+    u32 f10; \
+    u32 f14;
+typedef struct S80059E94_obj { S80059E94_obj_MEMBERS } S80059E94_obj;
 extern void *lbl_803E6C38[16];
 
 void fn_803A12B0(void*,void*,f32);
@@ -122,7 +129,7 @@ void fn_800233D8(void);
 M2C_UNK fn_80059E94(Obj803E6C38 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *fn_80022978();
 
-    void *obj;
+    S80059E94_obj *obj;
     u32 raw;
     u32 type;
     f32 f0;
@@ -137,12 +144,12 @@ M2C_UNK fn_80059E94(Obj803E6C38 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     arg0->f30 = f1;
     arg0->f3C = f0;
     obj = arg0->f2C;
-    raw = M2C_FIELD(obj, u32 *, 0x10);
+    raw = obj->f10;
     type = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
     switch (type) {
     case 5:
     case 6:
-        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) | 1);
+        arg0->f0 = (s32) ((s32)arg0->f0 | 1);
         arg0->f14 = (s32) (arg0->f14 | 0x40);
         break;
     }
@@ -201,12 +208,12 @@ void fn_8005A060(Obj803E6C38 *arg0) {
     } Vec4;
     Vec4 sp18;
     Vec4 sp8;
-    void *obj;
+    S80059E94_obj *obj;
     u32 raw;
     f32 temp_f1;
 
     obj = arg0->f2C;
-    raw = M2C_FIELD(obj, u32 *, 0xC);
+    raw = obj->fC;
     temp_f1 = fn_80022DB8(arg0, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
     fn_803A12B0(&sp8, (char *) arg0 + 0x40, 0.5f * (temp_f1 * temp_f1));
     sp18 = sp8;
@@ -232,14 +239,14 @@ void fn_8005A140(Obj803E6C38 *arg0, void *arg1) {
     if (((arg0->f0 & 0x10000000) == 0) || ((arg0->f0 & 1) != 0)) {
         return;
     }
-    raw = M2C_FIELD(arg0->f2C, u32 *, 0x10);
+    raw = arg0->f2C->f10;
     type = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
     fn_80022F6C(arg0, arg1, type, (void *) ((char *) arg0 + 0x30), 0);
 }
 
 void fn_8005A184(Obj803E6C38 *arg0, void *arg1) {
     void fn_800230DC(void *, void *, s32, void *, s32);
-    void *obj;
+    S80059E94_obj *obj;
     u32 raw;
     u32 raw2;
     s32 type;
@@ -249,9 +256,9 @@ void fn_8005A184(Obj803E6C38 *arg0, void *arg1) {
         return;
     }
     obj = arg0->f2C;
-    raw = M2C_FIELD(obj, u32 *, 0x10);
+    raw = obj->f10;
     type = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
-    raw2 = M2C_FIELD(obj, u32 *, 0x14);
+    raw2 = obj->f14;
     type2 = ((raw2 << 24) & 0xFF000000) | ((raw2 << 8) & 0xFF0000) | ((raw2 >> 8) & 0xFF00) | ((raw2 >> 24) & 0xFF);
     fn_800230DC(arg0, arg1, type, (void *) ((char *) arg0 + 0x30), type2);
 }

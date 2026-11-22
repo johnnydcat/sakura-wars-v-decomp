@@ -1,5 +1,12 @@
 /* Functions from 0x80370188 to 0x8037059C, a part of text_8036E288.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S80370348_node: pointer type inferred from use (tinf): fn_80370348:node, fn_80370348:result, fn_8037047C:temp_r3 */
+#define S80370348_node_MEMBERS \
+    u16 f0; \
+    u8 p2[0x2]; \
+    s32 f4;
+typedef struct S80370348_node { S80370348_node_MEMBERS } S80370348_node;
 
 ;
 ;
@@ -174,13 +181,13 @@ void fn_803703D0(PoolNode *node) {
 u16 fn_8037047C(s32 arg0) {
     PoolNode *fn_80370348(u32);
     u16 var_r31;
-    void *temp_r3;
+    S80370348_node *temp_r3;
 
     var_r31 = 0;
-    temp_r3 = fn_80370348(1);
+    temp_r3 = (S80370348_node *)(fn_80370348(1));
     if (temp_r3 != NULL) {
-        var_r31 = M2C_FIELD(temp_r3, u16 *, 0);
-        M2C_FIELD(temp_r3, s32 *, 4) = arg0;
+        var_r31 = temp_r3->f0;
+        temp_r3->f4 = arg0;
     }
     return var_r31;
 }

@@ -8,13 +8,25 @@
     f32 f8; \
     f32 fC; \
     u8 p10[0x1C]; \
-    void *f2C; \
+    struct Obj803E6438_f2C *f2C; \
     f32 f30; \
     f32 f34; \
     f32 f38; \
     f32 f3C; \
     f32 f40;
 typedef struct Obj803E6438 { Obj803E6438_MEMBERS } Obj803E6438;
+/* Obj803E6438_f2C: pointer type inferred from use (tinf): pointee of Obj803E6438.f2C */
+#define Obj803E6438_f2C_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8; \
+    f32 fC; \
+    f32 f10; \
+    f32 f14; \
+    f32 f18; \
+    f32 f1C; \
+    u32 f20;
+typedef struct Obj803E6438_f2C { Obj803E6438_f2C_MEMBERS } Obj803E6438_f2C;
 extern void *lbl_803E6438[16];
 
 void fn_803A12B0(void*,void*,f32);
@@ -154,16 +166,16 @@ s32 fn_8004B148(void) {
 void fn_8004B150(Obj803E6438 *arg0) {
 f32 fn_8039DF18(f32);
 
-arg0->f40=360.0f/SwapF32Pair_8005F35C(&M2C_FIELD(arg0->f2C,f32*,0));
+arg0->f40=360.0f/SwapF32Pair_8005F35C(&arg0->f2C->f0);
 SetVec4_80031B38((u8*)arg0+0x54,
- 0.5f*fn_8039DF18(SwapF32Pair_8005F35C(&M2C_FIELD(arg0->f2C,f32*,0x4))-SwapF32Pair_8005F35C(&M2C_FIELD(arg0->f2C,f32*,0x8))),
- 0.5f*fn_8039DF18(SwapF32Pair_8005F35C(&M2C_FIELD(arg0->f2C,f32*,0xC))-SwapF32Pair_8005F35C(&M2C_FIELD(arg0->f2C,f32*,0x10))),
- 0.5f*fn_8039DF18(SwapF32Pair_8005F35C(&M2C_FIELD(arg0->f2C,f32*,0x14))-SwapF32Pair_8005F35C(&M2C_FIELD(arg0->f2C,f32*,0x18))),
+ 0.5f*fn_8039DF18(SwapF32Pair_8005F35C(&arg0->f2C->f4)-SwapF32Pair_8005F35C(&arg0->f2C->f8)),
+ 0.5f*fn_8039DF18(SwapF32Pair_8005F35C(&arg0->f2C->fC)-SwapF32Pair_8005F35C(&arg0->f2C->f10)),
+ 0.5f*fn_8039DF18(SwapF32Pair_8005F35C(&arg0->f2C->f14)-SwapF32Pair_8005F35C(&arg0->f2C->f18)),
  1.0f);
 SetVec4_80031B38((u8*)arg0+0x44,
- 0.5f*(SwapF32Pair_8005F35C(&M2C_FIELD(arg0->f2C,f32*,0x4))+SwapF32Pair_8005F35C(&M2C_FIELD(arg0->f2C,f32*,0x8))),
- 0.5f*(SwapF32Pair_8005F35C(&M2C_FIELD(arg0->f2C,f32*,0xC))+SwapF32Pair_8005F35C(&M2C_FIELD(arg0->f2C,f32*,0x10))),
- 0.5f*(SwapF32Pair_8005F35C(&M2C_FIELD(arg0->f2C,f32*,0x14))+SwapF32Pair_8005F35C(&M2C_FIELD(arg0->f2C,f32*,0x18))),
+ 0.5f*(SwapF32Pair_8005F35C(&arg0->f2C->f4)+SwapF32Pair_8005F35C(&arg0->f2C->f8)),
+ 0.5f*(SwapF32Pair_8005F35C(&arg0->f2C->fC)+SwapF32Pair_8005F35C(&arg0->f2C->f10)),
+ 0.5f*(SwapF32Pair_8005F35C(&arg0->f2C->f14)+SwapF32Pair_8005F35C(&arg0->f2C->f18)),
  1.0f);
 arg0->f0|=0x10000000;
 }
@@ -191,9 +203,9 @@ void fn_8004B364(Obj803E6438 *arg0) {
     f32 temp_f2;
     f32 temp_f3;
 
-    raw = M2C_FIELD(arg0->f2C, u32 *, 0x20);
+    raw = arg0->f2C->f20;
     temp_f1 = fn_80022DB8(arg0, ((raw & 0xFF) << 24) | ((raw & 0xFF00) << 8) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
-    sp8 = M2C_FIELD(arg0->f2C, f32 *, 0x1C);
+    sp8 = arg0->f2C->f1C;
     spC = __lwbrx(&sp8, 0);
     temp_f2 = arg0->f40;
     temp_f3 = *(f32 *) &spC;

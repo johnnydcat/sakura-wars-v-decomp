@@ -12,7 +12,7 @@
     s32 f64; \
     u8 p68[0x4]; \
     s32 f6C; \
-    void *f70; \
+    struct Obj803ECB10 *f70; \
     void *f74; \
     s32 f78;
 typedef struct Obj803ED188 { Obj803ED188_MEMBERS } Obj803ED188;

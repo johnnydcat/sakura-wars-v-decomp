@@ -7,12 +7,63 @@
     f32 f4; \
     f32 f8; \
     f32 fC; \
-    void *f10; \
+    struct S803265A0_first *f10; \
     s32 f14; \
     f32 f18; \
     f32 f1C; \
     u8 f20;
 typedef struct Obj80423E90 { Obj80423E90_MEMBERS } Obj80423E90;
+/* S803263C0_obj: pointer type inferred from use (tinf): fn_803263C0:obj */
+#define S803263C0_obj_MEMBERS \
+    u8 p0[0x14]; \
+    void *f14;
+typedef struct S803263C0_obj { S803263C0_obj_MEMBERS } S803263C0_obj;
+/* S803265A0_first: pointer type inferred from use (tinf): fn_803265A0:first, fn_803266D0:last, fn_803266D0:node, fn_803266D0:parent */
+#define S803265A0_first_MEMBERS \
+    u8 p0[0xC]; \
+    struct S803265A0_first *fC; \
+    u8 p10[0xC0]; \
+    u8 fD0;
+typedef struct S803265A0_first { S803265A0_first_MEMBERS } S803265A0_first;
+/* S803266D0_block: pointer type inferred from use (tinf): fn_803266D0:block */
+#define S803266D0_block_MEMBERS \
+    u8 p0[0x4]; \
+    u32 f4; \
+    u8 f8; \
+    u8 p9[0x3]; \
+    f32 fC; \
+    f32 f10;
+typedef struct S803266D0_block { S803266D0_block_MEMBERS } S803266D0_block;
+/* S803266D0_p1: pointer type inferred from use (tinf): fn_803266D0:arg1, fn_803266D0:hdr */
+#define S803266D0_p1_MEMBERS \
+    u8 p0[0xC]; \
+    u16 fC; \
+    u16 fE;
+typedef struct S803266D0_p1 { S803266D0_p1_MEMBERS } S803266D0_p1;
+/* S803269E0_block: pointer type inferred from use (tinf): fn_803269E0:block */
+#define S803269E0_block_MEMBERS \
+    u32 f0; \
+    u32 f4;
+typedef struct S803269E0_block { S803269E0_block_MEMBERS } S803269E0_block;
+/* S803269E0_p1: pointer type inferred from use (tinf): fn_803269E0:arg1, fn_803269E0:header */
+#define S803269E0_p1_MEMBERS \
+    u32 f0; \
+    u8 p4[0x8]; \
+    u16 fC; \
+    u16 fE;
+typedef struct S803269E0_p1 { S803269E0_p1_MEMBERS } S803269E0_p1;
+/* S80326C40_p1: pointer type inferred from use (tinf): fn_80326C40:arg1 */
+#define S80326C40_p1_MEMBERS \
+    u8 p0[0x18]; \
+    f32 f18; \
+    f32 f1C; \
+    u8 f20;
+typedef struct S80326C40_p1 { S80326C40_p1_MEMBERS } S80326C40_p1;
+/* S80326CB0_obj: pointer type inferred from use (tinf): fn_80326CB0:obj */
+#define S80326CB0_obj_MEMBERS \
+    u8 p0[0x14]; \
+    u8 *f14;
+typedef struct S80326CB0_obj { S80326CB0_obj_MEMBERS } S80326CB0_obj;
 
 typedef struct LayoutGroupNode8032 { struct LayoutGroupNode8032 *next, *prev; } LayoutGroupNode8032;
 typedef struct LayoutGroupHead8032 { u32 count; LayoutGroupNode8032 node; } LayoutGroupHead8032;
@@ -164,11 +215,11 @@ extern "C" void fn_803263C0(void *arg0,s32 arg1) {
  obj=(u8*)a.node-4;
  SetTree80326(obj,value,wanted2);
  end2=obj+0x14;
- for(b=ListIter8032(M2C_FIELD(obj,void**,0x14));b!=ListIter8032(end2);b++) {
+ for(b=ListIter8032(((S803263C0_obj *)obj)->f14);b!=ListIter8032(end2);b++) {
  obj=(u8*)b.node-4;
  SetTree80326(obj,value,wanted2);
  end3=obj+0x14;
- for(c=ListIter8032(M2C_FIELD(obj,void**,0x14));c!=ListIter8032(end3);c++) fn_803263C0((u8*)c.node-4,value);
+ for(c=ListIter8032(((S803263C0_obj *)obj)->f14);c!=ListIter8032(end3);c++) fn_803263C0((u8*)c.node-4,value);
  }
  }
 }
@@ -203,13 +254,13 @@ extern "C" void *fn_803265A0(Obj80423E90 *arg0, s32 arg1) {
     if ((s32)arg0 != 0) {
         M2C_FIELD(arg0,void **,0) = lbl_80423E90;
         if (arg0->f14 != 0) {
-            fn_80326230(M2C_FIELD(arg0,void **,0x14), -1);
+            fn_80326230((void *)arg0->f14, -1);
             MEMFreeToAllocator(lbl_804E73B8[0], arg0->f14);
         }
-        first = M2C_FIELD(arg0,DtorObj8032 **,0x10);
-        if ((s32)first != 0 && M2C_FIELD(first,u8 *,0xD0) == 0) {
+        first = (DtorObj8032 *)arg0->f10;
+        if ((s32)first != 0 && ((S803265A0_first *)first)->fD0 == 0) {
             first->~DtorObj8032();
-            MEMFreeToAllocator(lbl_804E73B8[0], M2C_FIELD(arg0,s32 *,0x10));
+            MEMFreeToAllocator(lbl_804E73B8[0], (s32)arg0->f10);
         }
         it.p = M2C_FIELD(arg0,void **,8);
         end.p = (char *)arg0 + 8;
@@ -245,14 +296,14 @@ s32 fn_803266D0(Obj80423E90 *arg0, void * __restrict arg1, s32 arg2) {
  if(!fn_803251B0(hdr,0x524C5954))return 0;
  res.a=0;res.b=0;res.c=0;res.d=arg2;
  parent=0;last=0;group=0;depth=0;i=0;
- block=(u8*)arg1+M2C_FIELD(hdr,u16*,0xC);
- for(;i<M2C_FIELD(hdr,u16*,0xE);i++,block+=M2C_FIELD(block,u32*,4)){
+ block=(u8*)arg1+((S803266D0_p1 *)hdr)->fC;
+ for(;i<((S803266D0_p1 *)hdr)->fE;i++,block+=((S803266D0_block *)block)->f4){
  tag=*(s32*)block;
  switch(tag){
  case 'lyt1':
- arg0->f20=M2C_FIELD(block,u8*,8)!=0;
- arg0->f18=M2C_FIELD(block,f32*,0xC);
- arg0->f1C=M2C_FIELD(block,f32*,0x10);break;
+ arg0->f20=((S803266D0_block *)block)->f8!=0;
+ arg0->f18=((S803266D0_block *)block)->fC;
+ arg0->f1C=((S803266D0_block *)block)->f10;break;
  case 'txl1':res.a=(u32)block;break;
  case 'fnl1':res.b=(u32)block;break;
  case 'mat1':res.c=(u32)block;break;
@@ -261,7 +312,7 @@ s32 fn_803266D0(Obj80423E90 *arg0, void * __restrict arg1, s32 arg2) {
  if(node){if(!arg0->f10)arg0->f10=node;
  if(parent)fn_8032A530((u8*)parent,(u8*)node);last=node;}break;
  case 'pas1':parent=last;break;
- case 'pae1':last=parent;parent=M2C_FIELD(parent,void**,0xC);break;
+ case 'pae1':last=parent;parent=((S803265A0_first *)parent)->fC;break;
  case 'grp1':
  if(!group){
  group=1;p=(void*)MEMAllocFromAllocator(lbl_804E73B8[0],12);
@@ -272,7 +323,7 @@ s32 fn_803266D0(Obj80423E90 *arg0, void * __restrict arg1, s32 arg2) {
  h->node.next=n;h->node.prev=n;
  }}else p=0;
  M2C_FIELD(arg0,void**,0x14)=p;
- }else if(M2C_FIELD(arg0,void**,0x14)&&depth==1){
+ }else if((void *)arg0->f14&&depth==1){
  void *allocated;
  node=arg0->f10;allocated=(void*)MEMAllocFromAllocator(lbl_804E73B8[0],44);
  if(allocated){p=allocated;if(p)p=fn_80326070(p,block,node);}else p=0;
@@ -292,10 +343,10 @@ extern "C" void *fn_803269E0(s32 arg0, void *arg1, s32 arg2) {
 
  s32 pos; void *obj; u8 *header=(u8*)arg1; void *block; void *result; s32 i; void *mem; u32 magic;
  if(!fn_80325180(header)) return NULL;
- result=NULL; i=0; block=header+M2C_FIELD(header,u16*,12);
- for(;i<M2C_FIELD(header,u16*,14);i++) {
- if(M2C_FIELD(block,u32*,0)==0x70616931) {
- magic=M2C_FIELD(header,u32*,0);
+ result=NULL; i=0; block=header+((S803269E0_p1 *)header)->fC;
+ for(;i<((S803269E0_p1 *)header)->fE;i++) {
+ if(((S803269E0_block *)block)->f0==0x70616931) {
+ magic=((S803269E0_p1 *)header)->f0;
  if(magic==0x524C414E || magic==0x524C5041 || magic==0x524C5649 || magic==0x524C5643 || magic==0x524C4D43 || magic==0x524C5453 || magic==0x524C5450) {
  mem=(void*)MEMAllocFromAllocator(lbl_804E73B8[0],32);
  if((s32)mem!=0) { obj=mem; if((s32)obj!=0) obj=fn_80324320(obj); } else obj=NULL;
@@ -306,7 +357,7 @@ extern "C" void *fn_803269E0(s32 arg0, void *arg1, s32 arg2) {
  }
  if((s32)result!=0) { pos=arg0+8; ((int(*)(s32,s32*,void*))fn_803311B0)(arg0+4,&pos,(u8*)result+4); }
  }
- block=(u8*)block+M2C_FIELD(block,u32*,4);
+ block=(u8*)block+((S803269E0_block *)block)->f4;
  }
  return result;
 }
@@ -373,7 +424,7 @@ extern "C" void fn_80326C40(Obj80423E90 *arg0, const void *arg1) {
     extern const f32 lbl_803D8440[];
     extern const f32 lbl_803D8444[];
 
-    if (M2C_FIELD(arg1, u8 *, 0x20) == 1) {
+    if (((S80326C40_p1 *)arg1)->f20 == 1) {
         f32 nw;
         f32 y0;
         f32 w;
@@ -382,8 +433,8 @@ extern "C" void fn_80326C40(Obj80423E90 *arg0, const void *arg1) {
         f32 h;
         f32 x1;
 
-        h = M2C_FIELD(arg1, f32 *, 0x1C);
-        w = M2C_FIELD(arg1, f32 *, 0x18);
+        h = ((S80326C40_p1 *)arg1)->f1C;
+        w = ((S80326C40_p1 *)arg1)->f18;
         k = lbl_803D8444[0];
         nh = -h;
         nw = -w;
@@ -401,8 +452,8 @@ extern "C" void fn_80326C40(Obj80423E90 *arg0, const void *arg1) {
         f32 h;
 
         zero = lbl_803D8440[0];
-        h = M2C_FIELD(arg1, f32 *, 0x1C);
-        w = M2C_FIELD(arg1, f32 *, 0x18);
+        h = ((S80326C40_p1 *)arg1)->f1C;
+        w = ((S80326C40_p1 *)arg1)->f18;
         arg0->f0 = zero;
         arg0->f4 = zero;
         arg0->f8 = w;
@@ -420,15 +471,15 @@ extern "C" void fn_80326CB0(void *arg0, s32 arg1) {
  SetTree80326(obj,value,wanted);
  end1=obj+0x14;
  wanted=lbl_804E73D0;
- for (a=M2C_FIELD(obj,u8 **,0x14); a!=end1; a=*(u8 **)a) {
+ for (a=((S80326CB0_obj *)obj)->f14; a!=end1; a=*(u8 **)a) {
   obj=a-4;
   SetTree80326(obj,value,wanted);
   end2=obj+0x14;
-  for (b=M2C_FIELD(obj,u8 **,0x14); b!=end2; b=*(u8 **)b) {
+  for (b=((S80326CB0_obj *)obj)->f14; b!=end2; b=*(u8 **)b) {
    obj=b-4;
    SetTree80326(obj,value,wanted);
    end3=obj+0x14;
-   for(c=M2C_FIELD(obj,u8 **,0x14); c!=end3; c=*(u8 **)c)
+   for(c=((S80326CB0_obj *)obj)->f14; c!=end3; c=*(u8 **)c)
     fn_803263C0(c-4,value);
   }
  }

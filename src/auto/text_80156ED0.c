@@ -1,6 +1,36 @@
 /* Functions from 0x80156ED8 to 0x80157C7C, found by decomp-toolkit. */
 #include "common.h"
 #include "cls/Obj80402B20.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S80156ED8_table: pointer type inferred from use (tinf): fn_80156ED8:table */
+#define S80156ED8_table_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8; \
+    u8 pC[0x8]; \
+    s32 f14; \
+    s32 f18; \
+    s32 f1C;
+typedef struct S80156ED8_table { S80156ED8_table_MEMBERS } S80156ED8_table;
+/* S80157160_obj: pointer type inferred from use (tinf): fn_80157160:obj */
+#define S80157160_obj_MEMBERS \
+    u8 p0[0x54]; \
+    u32 f54; \
+    u8 p58[0x148]; \
+    f32 f1A0;
+typedef struct S80157160_obj { S80157160_obj_MEMBERS } S80157160_obj;
+/* S80157160_world: pointer type inferred from use (tinf): fn_80157160:world */
+#define S80157160_world_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4; \
+    s32 f8; \
+    u8 pC[0x44]; \
+    f32 f50; \
+    u8 p54[0x8]; \
+    void *f5C; \
+    u8 p60[0x24]; \
+    s32 f84;
+typedef struct S80157160_world { S80157160_world_MEMBERS } S80157160_world;
 extern void *lbl_80402800[];
 extern void *lbl_80402B20[];
 
@@ -91,9 +121,9 @@ void *fn_80156ED8(Obj80402B20 *arg0, s32 arg1, s32 arg2)
   table = lbl_80402718;
     for (i = zero; i < 5; i++, table += 32)
     {
-      M2C_FIELD(table, s32 *, 0x14) = 0;
-      M2C_FIELD(table, s32 *, 0x18) = 0;
-      M2C_FIELD(table, s32 *, 0x1c) = 0;
+      ((S80156ED8_table *)table)->f14 = 0;
+      ((S80156ED8_table *)table)->f18 = 0;
+      ((S80156ED8_table *)table)->f1C = 0;
     }
 
     clear.p = lbl_804027B8;
@@ -109,9 +139,9 @@ void *fn_80156ED8(Obj80402B20 *arg0, s32 arg1, s32 arg2)
     table = ((u8 *) arg0) + 0x1a0;
     for (i = 0; i < 9; i++, table += 12)
     {
-      M2C_FIELD(table, f32 *, 0) = 0.0f;
-      M2C_FIELD(table, f32 *, 4) = 0.0f;
-      M2C_FIELD(table, f32 *, 8) = 0.0f;
+      ((S80156ED8_table *)table)->f0 = 0.0f;
+      ((S80156ED8_table *)table)->f4 = 0.0f;
+      ((S80156ED8_table *)table)->f8 = 0.0f;
     }
 
     arg0->f20C = -1.0f;
@@ -168,7 +198,7 @@ extern "C" void fn_801570F4(Obj80402B20 *arg0) {
         obj->v11();
         arg0->f224 = NULL;
     }
-    M2C_FIELD(arg0, u32 *, 0x18) |= 0x80000000;
+    arg0->f18 |= 0x80000000;
 }
 #pragma pop
 
@@ -204,8 +234,8 @@ void fn_80157160(Obj80402B20 *arg0) {
     s32 flag;
     s32 i;
     void *actor;
-    void *world;
-    void *obj;
+    S80157160_world *world;
+    S80157160_obj *obj;
     void *other;
 
     if (arg0->f4 & 0x40000000) {
@@ -261,19 +291,19 @@ void fn_80157160(Obj80402B20 *arg0) {
             }
             world = lbl_8056FFBC;
             flag = 0;
-            if (M2C_FIELD(world, s32 *, 4) != 0 || M2C_FIELD(world, s32 *, 8) != 0) {
+            if (world->f4 != 0 || world->f8 != 0) {
                 flag = 1;
             }
             if (flag != 0) {
                 break;
             }
-            if (M2C_FIELD(world, s32 *, 0x84) != 0) {
+            if (world->f84 != 0) {
                 break;
             }
             fn_8000ECA8(((u8 *)lbl_803C0310) + 0x11C);
             fn_801581B0(arg0);
             obj = fn_8019F284((u8 *) lbl_8056FFBC + 0x64, arg0->f198);
-            if (M2C_FIELD(obj, u32 *, 0x54) & 1) {
+            if (obj->f54 & 1) {
                 arg0->f4C = 9;
                 arg0->f54 = 4.0f;
             } else {
@@ -316,10 +346,10 @@ void fn_80157160(Obj80402B20 *arg0) {
                 world = lbl_8056FFC8;
                 {
                     f32 speed;
-                    if ((M2C_FIELD(M2C_FIELD(world, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000) {
+                    if ((M2C_FIELD(world->f5C, u32 *, 0x18) & 0x0ED00000) == 0x0ED00000) {
                         speed = 0.0f;
                     } else {
-                        speed = M2C_FIELD(world, f32 *, 0x50);
+                        speed = world->f50;
                     }
                     arg0->f20C = arg0->f20C - speed;
                 }
@@ -367,7 +397,7 @@ void fn_80157160(Obj80402B20 *arg0) {
             break;
         case 2:
             obj = arg0->f60[12];
-            if (M2C_FIELD(obj, f32 *, 0x1A0) >= 1.0f || M2C_FIELD(obj, f32 *, 0x1A0) <= -1.0f) {
+            if (obj->f1A0 >= 1.0f || obj->f1A0 <= -1.0f) {
                 flag = 1;
             } else { flag = 0; }
             if (flag != 0) {
@@ -377,7 +407,7 @@ void fn_80157160(Obj80402B20 *arg0) {
             break;
         case 3:
             obj = arg0->f60[12];
-            if (M2C_FIELD(obj, f32 *, 0x1A0) >= 1.0f || M2C_FIELD(obj, f32 *, 0x1A0) <= -1.0f) {
+            if (obj->f1A0 >= 1.0f || obj->f1A0 <= -1.0f) {
                 flag = 1;
             } else { flag = 0; }
             if (flag != 0) {

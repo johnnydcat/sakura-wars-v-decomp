@@ -23,7 +23,7 @@
     s32 f74; \
     s32 f78; \
     void *f7C; \
-    void *f80; \
+    struct Obj80439350 *f80; \
     u8 f84; \
     u8 p85[0x3]; \
     f32 f88; \

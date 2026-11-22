@@ -38,13 +38,34 @@ typedef struct S_fn_80197728_801CDD3C { S_fn_80197728_801CDD3C_MEMBERS } S_fn_80
 /* S801CDF04: first parameter of fn_801CDF04 */
 #define S801CDF04_MEMBERS \
     u8 p0[0x120]; \
-    void *f120;
+    struct S801CDF04_f120 *f120;
 typedef struct S801CDF04 { S801CDF04_MEMBERS } S801CDF04;
 /* S801CE010: first parameter of fn_801CE010 */
 #define S801CE010_MEMBERS \
     u8 p0[0x10]; \
     s32 f10;
 typedef struct S801CE010 { S801CE010_MEMBERS } S801CE010;
+/* S801CDD3C_p10: first parameter of pointer type inferred from use (tinf): fn_801CDD3C:p10, pointer type inferred from use (tinf): fn_801CDD3C:p20, pointer type inferred from use (tinf): Actor_SetRotFrom:src */
+#define S801CDD3C_p10_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8; \
+    f32 fC;
+typedef struct S801CDD3C_p10 { S801CDD3C_p10_MEMBERS } S801CDD3C_p10;
+/* S801CDF04_f120: pointer type inferred from use (tinf): pointee of S801CDF04.f120 */
+#define S801CDF04_f120_MEMBERS \
+    u8 p0[0x34]; \
+    u32 f34; \
+    u8 p38[0x4]; \
+    f32 f3C;
+typedef struct S801CDF04_f120 { S801CDF04_f120_MEMBERS } S801CDF04_f120;
+/* S_Actor_SetPosFrom_p1: pointer type inferred from use (tinf): Actor_SetPosFrom:src */
+#define S_Actor_SetPosFrom_p1_MEMBERS \
+    s32 f0; \
+    s32 f4; \
+    s32 f8; \
+    s32 fC;
+typedef struct S_Actor_SetPosFrom_p1 { S_Actor_SetPosFrom_p1_MEMBERS } S_Actor_SetPosFrom_p1;
 
 extern void *lbl_8056FF88;
 
@@ -169,19 +190,19 @@ extern "C" { static inline void Actor_v18(void *p, s32 arg) { ((ActorVt *) p)->v
 extern "C" { static inline s32 Actor_v39(void *p) { return ((ActorVt *) p)->v39(); } }
 extern "C" { static inline s32 Actor_v36(void *p) { return ((ActorVt *) p)->v36(); } }
 
-extern "C" { static inline void Actor_SetRotFrom(S_Actor_SetRotFrom_801CDD3C *actor, const void *src) {
-    actor->fBC = M2C_FIELD(src, f32 *, 0);
-    actor->fC0 = M2C_FIELD(src, f32 *, 4);
-    actor->fC4 = M2C_FIELD(src, f32 *, 8);
-    actor->fC8 = M2C_FIELD(src, f32 *, 0xC);
+extern "C" { static inline void Actor_SetRotFrom(S_Actor_SetRotFrom_801CDD3C *actor, S801CDD3C_p10 *src) {
+    actor->fBC = src->f0;
+    actor->fC0 = src->f4;
+    actor->fC4 = src->f8;
+    actor->fC8 = src->fC;
     actor->fA4 |= 0x02000000;
     actor->fB0 |= 0x40;
 }
-static inline void Actor_SetPosFrom(S_Actor_SetPosFrom_801CDD3C *actor, const void *src) {
-    actor->fEC = M2C_FIELD(src, s32 *, 0);
-    actor->fF0 = M2C_FIELD(src, s32 *, 4);
-    actor->fF4 = M2C_FIELD(src, s32 *, 8);
-    actor->fF8 = M2C_FIELD(src, s32 *, 0xC);
+static inline void Actor_SetPosFrom(S_Actor_SetPosFrom_801CDD3C *actor, S_Actor_SetPosFrom_p1 *src) {
+    actor->fEC = src->f0;
+    actor->fF0 = src->f4;
+    actor->fF4 = src->f8;
+    actor->fF8 = src->fC;
     actor->fA4 |= 0x02000000;
     actor->fB0 |= 0x40;
 } }
@@ -305,8 +326,8 @@ void fn_801CDD3C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     void fn_8039EA04(void *, void *, s32);
     extern const struct Quat lbl_803C4928;
     extern const f32 lbl_80573928;
-    u8 *p10;
-    u8 *p20;
+    S801CDD3C_p10 *p10;
+    S801CDD3C_p10 *p20;
     struct V4 out;
     struct Quat cp1;
     struct Quat cp2;
@@ -315,23 +336,23 @@ void fn_801CDD3C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     struct Quat tmp2;
     struct Quat tmp3;
 
-    p10 = (u8 *) arg0 + 0x10;
-    p20 = (u8 *) arg0 + 0x20;
+    p10 = (S801CDD3C_p10 *)((u8 *) arg0 + 0x10);
+    p20 = (S801CDD3C_p10 *)((u8 *) arg0 + 0x20);
     fn_803A1240(&tmp1, (s32) arg1, arg2);
     cp1 = tmp1;
-    M2C_FIELD(p20, f32 *, 0x0) = ((struct V4 *) &cp1)->x;
-    M2C_FIELD(p20, f32 *, 0x4) = ((struct V4 *) &cp1)->y;
-    M2C_FIELD(p20, f32 *, 0x8) = ((struct V4 *) &cp1)->z;
-    M2C_FIELD(p20, f32 *, 0xC) = ((struct V4 *) &cp1)->w;
+    p20->f0 = ((struct V4 *) &cp1)->x;
+    p20->f4 = ((struct V4 *) &cp1)->y;
+    p20->f8 = ((struct V4 *) &cp1)->z;
+    p20->fC = ((struct V4 *) &cp1)->w;
     fn_803A1100((struct Quat *) p20, (struct Quat *) p20);
     fn_803A12B0(&tmp2, (struct Quat *) p20, fn_803A10FC((f32 *) p20, (void *) &lbl_803C4928));
     cp0 = tmp2;
     fn_803A1240(&tmp3, (s32) &lbl_803C4928, (s32) &cp0);
     cp2 = tmp3;
-    M2C_FIELD(p10, f32 *, 0x0) = ((struct V4 *) &cp2)->x;
-    M2C_FIELD(p10, f32 *, 0x4) = ((struct V4 *) &cp2)->y;
-    M2C_FIELD(p10, f32 *, 0x8) = ((struct V4 *) &cp2)->z;
-    M2C_FIELD(p10, f32 *, 0xC) = ((struct V4 *) &cp2)->w;
+    p10->f0 = ((struct V4 *) &cp2)->x;
+    p10->f4 = ((struct V4 *) &cp2)->y;
+    p10->f8 = ((struct V4 *) &cp2)->z;
+    p10->fC = ((struct V4 *) &cp2)->w;
     fn_803A1100((struct Quat *) p10, (struct Quat *) p10);
     fn_803A1018((f32 *) arg0, p10, p20);
     Vec4Copy_Set((Vec4Copy *) &out,
@@ -349,12 +370,12 @@ void fn_801CDF04(s32 arg0, f32 arg1) {
     u32 fn_803A0C8C(f32, s32, u32);
     u32 temp;
 
-    if (arg1 != M2C_FIELD(((S801CDF04 *)arg0)->f120, f32 *, 0x3C)) {
+    if (arg1 != ((S801CDF04 *)arg0)->f120->f3C) {
         fn_80362BB0(arg0);
-        M2C_FIELD(((S801CDF04 *)arg0)->f120, f32 *, 0x3C) = arg1;
-        temp = fn_803A0C8C(arg1, 0, M2C_FIELD(((S801CDF04 *)arg0)->f120, u32 *, 0x34));
+        ((S801CDF04 *)arg0)->f120->f3C = arg1;
+        temp = fn_803A0C8C(arg1, 0, ((S801CDF04 *)arg0)->f120->f34);
         fn_80362BB0(arg0);
-        M2C_FIELD(((S801CDF04 *)arg0)->f120, u32 *, 0x34) = temp;
+        ((S801CDF04 *)arg0)->f120->f34 = temp;
     }
 }
 

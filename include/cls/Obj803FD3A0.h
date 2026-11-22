@@ -7,7 +7,7 @@
     u8 *f34; \
     u8 p38[0x10]; \
     void *f48; \
-    void *f4C; \
+    struct Obj803F8594 *f4C; \
     u32 f50; \
     u8 p54[0x30]; \
     s32 f84; \
