@@ -19,12 +19,6 @@ typedef struct CameraVec4 { f32 x, y, z, w; } CameraVec4;
 
 volatile u32 __IPCRegs[8] : 0xCD000000;
 
-#pragma cplusplus on
-
-extern "C" s32 Si_80435820[];
-extern "C" const char *__SIVersion;
-#pragma cplusplus reset
-
 M2C_UNK fn_8035F3D4(void *, s32);
 M2C_UNK fn_8000D810(void *);
 

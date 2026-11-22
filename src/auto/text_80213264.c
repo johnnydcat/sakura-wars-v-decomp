@@ -71,6 +71,7 @@ extern void fn_803ABC80();
 extern void fn_803ABC88();
 void *lbl_8040B3C0[0x19] = { (void *)0x00000001, (void *)"start", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000002, (void *)"stop", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x100B1000, (void *)"memsave", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x100B1001, (void *)"load", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
 #pragma cplusplus on
+#include "cpp/Obj803DFE00.hpp"
 struct VSaveManager { u8 pad[0x10]; virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(void *, const char *); };
 extern "C" static inline void SaveManagerPath(void *self, void *path, const char *name) { ((VSaveManager *)self)->v12(path,name); }
 
@@ -82,21 +83,6 @@ static inline u32 swapSaveWord(u32 v) {
  return a | b;
 }
 
-struct VChild {
-    u8 pad[0x10];
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void destroy();
-};
 #pragma cplusplus off
 
 /* .rodata 0x803C96B0: the file's strings (one string-table object, read by offset) */
@@ -145,11 +131,11 @@ void fn_80213328(S80213264 *arg0) {
 
 #pragma cplusplus on
 extern "C" void fn_80213334(S802132BC *arg0, void *) {
-    VChild *child;
+    Obj803DFE00V *child;
 
-    child = (VChild *)arg0->fA0;
+    child = (Obj803DFE00V *)arg0->fA0;
     if (child != NULL) {
-        child->destroy();
+        child->m800074F8();
         arg0->fA0 = NULL;
     }
 }
@@ -303,7 +289,7 @@ fn_800BF4E8(arg0->fA0);arg0->f58++;break;
 case 4:
 if(fn_800BF544(arg0->fA0))break;
 {void *child=arg0->fA0;if(child){
-((VChild*)child)->destroy();
+((Obj803DFE00V*)child)->m800074F8();
 arg0->fA0=0;}}
 arg0->f58++;
 case 5:
@@ -312,7 +298,7 @@ case 10:
 recover:
 arg0->f58=10;
 {void *child=arg0->fA0;if(child){
-((VChild*)child)->destroy();
+((Obj803DFE00V*)child)->m800074F8();
 arg0->fA0=0;}}
 {u8 *sys=(u8*)fn_80095D1C(0x1000);void *name;p=lbl_803C96B0+0x1c;
 owner=M2C_FIELD(sys,void**,0xbc);if(owner&&--M2C_FIELD(owner,s32*,8)==0)fn_8037D0E8(owner,0);

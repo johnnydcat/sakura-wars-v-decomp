@@ -57,6 +57,7 @@ typedef struct S80373240_p { S80373240_p_MEMBERS } S80373240_p;
 #pragma pool_strings on
 
 #pragma cplusplus on
+#include "cpp/Obj803DF4E0.hpp"
 struct InitHeap726DC { u8 pad[16]; virtual void destroy(s32); };
 
 #pragma cplusplus reset
@@ -67,12 +68,6 @@ extern s32 lbl_80570A64;
 extern s32 lbl_80570A68;
 extern s32 lbl_8056FAC0;
 extern void *lbl_80570A60;
-
-#pragma cplusplus on
-extern class StreamTarget;;
-typedef s32 (StreamTarget::*StreamMethod)();
-class StreamTarget { public: u8 pad[0x3C]; StreamMethod method; };
-#pragma cplusplus reset
 
 /* This file's .bss from 0x8050D480. The game is C++, where mwcc lays .bss out in declaration order (in C it
    uses the order the code first names each object). */
@@ -104,23 +99,7 @@ typedef struct Color4f {
     f32 a;
 } Color4f;
 
-#pragma cplusplus on
-struct ObjBase { u8 pad[0x10]; };
-struct DelObj10 : ObjBase { virtual ~DelObj10(); };
-
-extern "C" M2C_UNK fn_8036A57C(s32, s32);
-
-extern "C" void fn_8037D0E8(s32, s32);
-extern "C" void *fn_8000D760(s32);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-struct V2Base68 { virtual void a0(); virtual void a1(); virtual void a2(); u32 p0, p1, p2; };
-struct V2Sub68 { virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3(); virtual void b4(); virtual void b5(); virtual void b6(); virtual void b7(); virtual void b8(); virtual void b9(); virtual void b10(); };
-struct V2Derived68 : V2Base68, V2Sub68 {};
-extern "C" { static inline void CallV2Sub68b10(void *p) { ((V2Derived68 *) p)->b10(); } }
-#pragma cplusplus reset
+M2C_UNK fn_8036A57C(s32, s32);
 
 s32 fn_80369678(void);
 
@@ -290,11 +269,11 @@ if(M2C_FIELD(state,s32*,176)) {fn_80360FF8();M2C_FIELD(state,s32*,176)=0;}
 fn_8036E29C();
 if(M2C_FIELD(state,s32*,172)) {fn_8036969C();M2C_FIELD(state,s32*,172)=0;}
 if(M2C_FIELD(state,s32*,168)) {fn_80362484();M2C_FIELD(state,s32*,168)=0;}
-if(M2C_FIELD(state,s32*,136)) {fn_8036C2AC(); DelObj10 *p=M2C_FIELD(state,DelObj10**,148);if(p){delete p;M2C_FIELD(state,void**,148)=0;}fn_8036C1E8();M2C_FIELD(state,s32*,136)=0;}
-if(M2C_FIELD(state,s32*,120)) {fn_80373838(); DelObj10 *p=M2C_FIELD(state,DelObj10**,132);if(p){delete p;M2C_FIELD(state,void**,132)=0;}fn_80370F30();M2C_FIELD(state,s32*,120)=0;}
+if(M2C_FIELD(state,s32*,136)) {fn_8036C2AC(); Obj803DF4E0V *p=M2C_FIELD(state,Obj803DF4E0V**,148);if(p){delete p;M2C_FIELD(state,void**,148)=0;}fn_8036C1E8();M2C_FIELD(state,s32*,136)=0;}
+if(M2C_FIELD(state,s32*,120)) {fn_80373838(); Obj803DF4E0V *p=M2C_FIELD(state,Obj803DF4E0V**,132);if(p){delete p;M2C_FIELD(state,void**,132)=0;}fn_80370F30();M2C_FIELD(state,s32*,120)=0;}
 if(M2C_FIELD(state,s32*,0xB4)) M2C_FIELD(state,s32*,0xB4)=0;
 if(M2C_FIELD(state,s32*,0x68)){fn_8039AA18(M2C_FIELD(state,s32*,0x74));M2C_FIELD(state,s32*,0x68)=0;}
-if(M2C_FIELD(state,s32*,0x98)){DelObj10 *p=M2C_FIELD(state,DelObj10**,0xA4);if(p){delete p;M2C_FIELD(state,void**,0xA4)=0;}M2C_FIELD(state,s32*,0x98)=0;}
+if(M2C_FIELD(state,s32*,0x98)){Obj803DF4E0V *p=M2C_FIELD(state,Obj803DF4E0V**,0xA4);if(p){delete p;M2C_FIELD(state,void**,0xA4)=0;}M2C_FIELD(state,s32*,0x98)=0;}
 fn_803A0504(0);fn_803A0514(0);fn_803A04C8();fn_803A04C4();fn_8037027C();fn_8036A4F0();return 1;
 }
 #pragma cplusplus reset
@@ -677,26 +656,11 @@ s32 fn_80373770(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 
 s32 fn_803738AC(void);
 
-#pragma cplusplus on
-
-extern "C" s32 lbl_80570A58;
-extern "C" s32 lbl_8056FAC0;
-extern "C" s32 lbl_80570A5C;
-extern "C" void *lbl_80570A60;
-
 void * fn_8037D1B4(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-
-M2C_UNK fn_8037EDD0(void *arg0, void *arg1, s32 n);
 
 M2C_UNK fn_8037EEDC(void *arg0, s32 arg1, s32 arg2);
 
-f32 fn_80381588(u32 arg0);
-
 M2C_UNK OSCreateThread(s32, void *, s32, void *, s32, s32, s32);
-
-extern "C" u8 lbl_80439724[];
-extern "C" u8 lbl_80439778[];
-extern "C" s32 lbl_80570AAC;
 
 u64 fn_80382C50(void);
 

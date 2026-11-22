@@ -13,12 +13,6 @@ typedef struct S8035F6C8 { S8035F6C8_MEMBERS } S8035F6C8;
 
 volatile u32 __IPCRegs[8] : 0xCD000000;
 
-#pragma cplusplus on
-
-extern "C" s32 Si_80435820[];
-extern "C" const char *__SIVersion;
-#pragma cplusplus reset
-
 s32 fn_8035DF6C(void);
 
 s32 fn_8035DF74(void *arg0);

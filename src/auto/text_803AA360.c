@@ -1379,8 +1379,6 @@ extern "C" s32 fn_803ABD60(void *arg0) {
     return 1;
 }
 
-void fn_803ABDD8(s32 arg0);
-
 void fn_803ABDD8(s32 arg0) {
     void *node;
     s32 visible;
@@ -2095,8 +2093,6 @@ extern "C" s32 fn_803AD0C0(void *arg0) {
     }
     return reader->read(data + reader->unk8);
 }
-#pragma cplusplus reset
-#pragma cplusplus on
 extern "C" s32 fn_803AD110(void *arg0, s32 arg1) {
     extern u8 *lbl_8056FC10;
     VReader *reader = (VReader *) arg0;

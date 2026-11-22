@@ -393,11 +393,10 @@ extern s32 lbl_8056FAC0;
 extern void *lbl_80570A60;
 
 #pragma cplusplus on
+#include "cpp/Obj803DF4E0.hpp"
 
 class LinkNode { public: u8 pad[16]; virtual void v0(); virtual s32 check(); };
 static inline s32 LinkNodeCheck(void *node) { return ((LinkNode*)node)->check(); }
-#pragma cplusplus reset
-#pragma cplusplus on
 extern class StreamTarget;
 typedef s32 (StreamTarget::*StreamMethod)();
 class StreamTarget { public: u8 pad[0x3C]; StreamMethod method; };
@@ -421,36 +420,14 @@ typedef struct ChainObj {
     u32 unk40;
 } ChainObj;
 
-#pragma cplusplus on
-struct ObjBase { u8 pad[0x10]; };
-struct DelObj10 : ObjBase { virtual ~DelObj10(); };
+void fn_8037D0E8(s32, s32);
+void *fn_8000D760(s32);
 
-extern "C" void fn_8037D0E8(s32, s32);
-extern "C" void *fn_8000D760(s32);
-
-extern "C" M2C_UNK fn_8000D810(void *);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-struct V2Base68 { virtual void a0(); virtual void a1(); virtual void a2(); u32 p0, p1, p2; };
-struct V2Sub68 { virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3(); virtual void b4(); virtual void b5(); virtual void b6(); virtual void b7(); virtual void b8(); virtual void b9(); virtual void b10(); };
-struct V2Derived68 : V2Base68, V2Sub68 {};
-extern "C" { static inline void CallV2Sub68b10(void *p) { ((V2Derived68 *) p)->b10(); } }
-#pragma cplusplus reset
+M2C_UNK fn_8000D810(void *);
 
 u8 lbl_80439320[];
 
 void *fn_8037CF7C(s32,s32);
-
-#pragma cplusplus on
-
-extern "C" s32 lbl_80570A58;
-extern "C" s32 lbl_8056FAC0;
-extern "C" s32 lbl_80570A5C;
-extern "C" void *lbl_80570A60;
-
-#pragma cplusplus reset
 
 M2C_UNK fn_80379C6C(void *fmt, ...);
 
@@ -493,7 +470,7 @@ extern "C" s32 fn_8037FA3C(void) {
  extern s32 lbl_80570A98;
  extern const u8 lbl_803DA708[];
  if (lbl_80570A98 != 0) {
- delete (DelObj10 *)lbl_80570A98;
+ delete (Obj803DF4E0V *)lbl_80570A98;
  lbl_80570A98=0;
  return 1;
  }
@@ -1066,14 +1043,6 @@ void fn_80380F88(S8038059C *arg0, s32 arg1, s32 arg2) {
         arg0->f10C = 0;
     }
 }
-
-#pragma cplusplus on
-
-extern "C" u8 lbl_80439724[];
-extern "C" u8 lbl_80439778[];
-extern "C" s32 lbl_80570AAC;
-
-#pragma cplusplus off
 
 const u8 lbl_803DA708[0x180] = "pad server already exists.\0pad server does not exist.\0IzPadSetDefaultSupportRequireLevel() is not supported.\0[IZUMI]_KPadAlloc:PAD     :0x%08x-,0x%08x,MAX:0x%08x\n\0pad port processing error.\0pad client processing error.\0Device not found.\0TRAIN not supported.\0GUITAR not supported.\0BALANCE_CHECKER not supported.\0Device future not supported.\0Device not supported.\0Device unknown.";
 

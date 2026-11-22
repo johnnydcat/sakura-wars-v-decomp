@@ -47,26 +47,6 @@ extern s32 lbl_8056FDA0;
 
 f32 fn_8039DFA8(s32);
 
-#pragma cplusplus on
-
-extern "C" const f32 lbl_80571500;
-extern "C" const f32 lbl_80571504;
-
-extern "C" u8 lbl_803E7960[];
-
-struct PmfObj {
-    u8 pad[0x40];
-    s32 id;
-};
-typedef void (PmfObj::*PmfFn)(void *);
-typedef s32 (PmfObj::*PmfFn3)(void *, s32, s32);
-
-extern "C" s32 lbl_8056FDA0;
-struct PmfObj_8006063C;
-typedef void (PmfObj_8006063C::*PmfFn_8006063C)(void *);
-extern "C" const PmfFn_8006063C lbl_803B7BB8[];
-
-#pragma cplusplus reset
 typedef void *Ret80022978;
 Ret80022978 fn_80022978();
 
@@ -109,26 +89,6 @@ static inline void CenterBounds_8005E058(S_CenterBounds_8005E058_8005DF04 *arg0,
  arg0->f48=y+arg0->f58;
  arg0->f4C=z+arg0->f5C;
 }
-
-#pragma cplusplus on
-
-extern "C" u8 lbl_803DFB20[];
-extern "C" void *lbl_8056FC78;
-
-extern "C" s32 lbl_8056FCA8;
-
-extern "C" s32 lbl_8056FD14;
-extern "C" s32 lbl_8056FD10;
-extern "C" char lbl_803B72F0[];
-
-#pragma cplusplus off
-
-#pragma cplusplus on
-
-extern "C" u8 lbl_803DFDC8[];
-extern "C" void *lbl_8056FD50;
-
-#pragma cplusplus reset
 
 M2C_UNK fn_8001BB14(s32 arg0);
 

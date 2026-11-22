@@ -92,12 +92,6 @@ extern s32 lbl_80570A5C;
 extern s32 lbl_8056FAC0;
 extern void *lbl_80570A60;
 
-#pragma cplusplus on
-extern class StreamTarget;;
-typedef s32 (StreamTarget::*StreamMethod)();
-class StreamTarget { public: u8 pad[0x3C]; StreamMethod method; };
-#pragma cplusplus reset
-
 typedef struct {
     u8 pad[0xC];
     void *objs[4][2];
@@ -162,13 +156,6 @@ typedef struct CollVec4 {
 } CollVec4;
 
 M2C_UNK fn_8000D810(void *);
-
-#pragma cplusplus on
-struct V2Base68 { virtual void a0(); virtual void a1(); virtual void a2(); u32 p0, p1, p2; };
-struct V2Sub68 { virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3(); virtual void b4(); virtual void b5(); virtual void b6(); virtual void b7(); virtual void b8(); virtual void b9(); virtual void b10(); };
-struct V2Derived68 : V2Base68, V2Sub68 {};
-extern "C" { static inline void CallV2Sub68b10(void *p) { ((V2Derived68 *) p)->b10(); } }
-#pragma cplusplus reset
 
 void fn_80369F88(Struct80369F88 *arg0);
 
@@ -1328,25 +1315,11 @@ void fn_80372F2C(s32 arg0);
 
 s32 fn_80372F34(s32 arg0);
 
-#pragma cplusplus on
-
-extern "C" s32 lbl_80570A58;
-extern "C" s32 lbl_8056FAC0;
-extern "C" s32 lbl_80570A5C;
-extern "C" void *lbl_80570A60;
-
-#pragma cplusplus reset
-
 M2C_UNK fn_8037EDD0(void *arg0, void *arg1, s32 n);
 
 M2C_UNK fn_8037EEDC(void *arg0, s32 arg1, s32 arg2);
 
 #pragma push
-#pragma cplusplus on
-
-extern "C" u8 lbl_80439724[];
-extern "C" u8 lbl_80439778[];
-extern "C" s32 lbl_80570AAC;
 
 #pragma pop
 

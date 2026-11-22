@@ -320,16 +320,6 @@ extern char lbl_803EC038[];
 extern void *lbl_803EC050[];
 extern void *lbl_803EC088[];
 extern void *lbl_803EC0C0[];
-#pragma cplusplus on
-class MenuCFB4C;
-typedef void (MenuCFB4C::*MenuActionCFB4C)();
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-struct StateOwnerDD498;
-typedef void (StateOwnerDD498::*StateFnDD498)();
-#pragma cplusplus reset
 
 void *fn_803AF448();
 void *fn_803ACD98();
@@ -355,21 +345,10 @@ return node;
 }
 
 #pragma cplusplus on
-struct VNodeB6D98 { u8 pad[0x10]; virtual void v00(); virtual void v01(); virtual void v02(s32,s32); virtual s32 v03(s32); virtual void v04(); virtual s32 v05(); virtual void v06(); };
-extern "C" { static inline void NodeCallB6D98_v01(void *p) { ((VNodeB6D98 *)p)->v01(); } }
-extern "C" { static inline void NodeCallB6D98_v02(void *p, s32 a) { ((VNodeB6D98 *)p)->v02(a,0); } }
-extern "C" { static inline s32 NodeCallB6D98_v03(void *p) { return ((VNodeB6D98 *)p)->v03(0); } }
-extern "C" { static inline void NodeCallB6D98_v04(void *p) { ((VNodeB6D98 *)p)->v04(); } }
-extern "C" { static inline void NodeCallB6D98_v02Args(void *p, s32 a, s32 b) { ((VNodeB6D98 *)p)->v02(a,b); } }
-extern "C" { static inline s32 NodeCallB6D98_v03Arg(void *p, s32 a) { return ((VNodeB6D98 *)p)->v03(a); } }
-#pragma cplusplus reset
-
-#pragma cplusplus on
+#include "cpp/Obj803DF4E0.hpp"
+#include "cpp/Obj803DFE00.hpp"
 struct VAt10 { u8 pad[0x10]; virtual void v01(s32); };
 
-#pragma cplusplus reset
-
-#pragma cplusplus on
 struct ScriptCommand5720 {
     virtual void destroy(s32);
     virtual void v0C();
@@ -382,9 +361,6 @@ extern "C" u16 fn_80098F94(void *);
 extern "C" void *fn_8009D604(s32, u16, void *, s32);
 extern "C" M2C_UNK fn_8000ED4C(char *, ...);
 
-#pragma cplusplus reset
-
-#pragma cplusplus on
 extern "C" M2C_UNK fn_80007508();
 extern "C" M2C_UNK fn_800735AC();
 #pragma cplusplus reset
@@ -398,25 +374,9 @@ extern const char lbl_803B8C60[];
 
 #pragma cplusplus on
 
-struct VSlot10Arg {
-    u8 pad[0x10];
-    virtual void v00(s32);
-};
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
 extern "C" void fn_800A3A90(Obj803EBFC8 *);
 extern "C" void fn_800A3FE8(void *);
 extern "C" void *fn_8009D308(void *, s32);
-
-struct VTask {
-    u8 pad[0x10];
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14();
-};
 
 extern "C" M2C_UNK fn_8000D810(void *);
 
@@ -426,39 +386,9 @@ extern "C" void *fn_8001787C(s32);
 extern "C" M2C_UNK fn_80017824(void *, s32);
 extern "C" M2C_UNK fn_80017884(void *);
 
-struct VMotion {
-    u8 pad[4];
-    virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03(s32 arg1, s32 arg2);
-    virtual void v04();
-    virtual void v05();
-    virtual void v06(s32 arg1);
-};
-
-extern "C" { static inline void MotionCall03(void *p, s32 a, s32 b) { ((VMotion *)p)->v03(a,b); } }
-extern "C" { static inline void MotionCall06(void *p, s32 a) { ((VMotion *)p)->v06(a); } }
-struct VSwitch {
-    u8 pad[4];
-    virtual void v00();
-    virtual void v01(s32 arg);
-    virtual void v02(s32 arg);
-    virtual void v03();
-    virtual void v04(s32 arg);
-    virtual void v05(s32 arg);
-};
-
 struct DelObj0 { virtual ~DelObj0(); };
 
-struct DelObj10 {
-    u8 pad[0x10];
-    virtual ~DelObj10();
-};
-
 extern "C" M2C_UNK fn_800179FC(s32, void *, ...);
-
-extern "C" s32 fn_8000B214(s32, s32);
 
 extern "C" M2C_UNK fn_80215728(void *, void *, s32, s32);
 #pragma cplusplus reset
@@ -494,27 +424,11 @@ typedef struct Triple {
 
 extern Triple lbl_803ECFAC;
 
-#pragma cplusplus on
-extern "C" {
-extern const char lbl_803B9B58[];
-extern Triple lbl_803C9750;
+            
+
 void *fn_8000D760(s32);
-void *fn_8001480C(void *,s32);
-void *fn_8037A0D0(void *,const char *,s32,s32);
-s32 fn_8037A394(void *);
-void fn_8037A3D8(void *);
-void fn_8037A3FC(void *,s32,s32,s32);
-s32 fn_8037A468(void *);
-s32 fn_8037D2CC(s32,s32,s32);
-M2C_UNK fn_8037D388(s32,s32,s32);
-M2C_UNK fn_8000D810(void *);
-M2C_UNK fn_800B071C(void *,void *);
-void *fn_8001787C(s32);
-void *fn_8000A7C0(void *,void *,s32,const char *,const char *,s32);
-void fn_8000B440(void *,s32);
-s32 fn_8000B214(s32,s32);
-}
-#pragma cplusplus reset
+
+ 
 
 typedef struct Sub20 {
     s32 unk0;
@@ -919,7 +833,7 @@ extern "C" void *fn_800A399C(Obj803EBFC8 *arg0, s32 arg1) {
         arg0->f10 = lbl_803EBFC8;
         fn_800A3A90(arg0);
         if (arg0->f48 != NULL) {
-            ((VTask *)arg0->f48)->v11();
+            ((Obj803DFE00V *)arg0->f48)->m800074F8();
             arg0->f48 = NULL;
         }
         if (arg0->f34 != NULL) {
@@ -941,17 +855,14 @@ extern "C" void *fn_800A399C(Obj803EBFC8 *arg0, s32 arg1) {
     }
     return arg0;
 }
-#pragma cplusplus reset
-
-#pragma cplusplus on
 extern "C" M2C_UNK fn_8009A20C(s32);
 extern "C" void fn_800A3A90(Obj803EBFC8 *arg0) {
-    DelObj10 *node;
-    DelObj10 *next;
+    Obj803DFE00V *node;
+    Obj803DFE00V *next;
 
-    node = ((DelObj10 *)arg0->f38);
+    node = ((Obj803DFE00V *)arg0->f38);
     while (node != NULL) {
-        next = ((DelObj10 *)((Obj803EBFBC *)node)->f44);
+        next = ((Obj803DFE00V *)((Obj803EBFBC *)node)->f44);
         if (node != NULL) {
             delete node;
         }
@@ -1039,42 +950,42 @@ void *fn_800A3CB4(S800A3B68 *arg0, u32 arg1) {
 #pragma cplusplus on
 extern "C" M2C_UNK fn_800A3CDC(void *arg0, s32 arg1) {
     void fn_800A3DA0(void *, void *);
-    DelObj10 *prev;
-    DelObj10 *node;
+    Obj803DFE00V *prev;
+    Obj803DFE00V *node;
 
     prev = 0;
-    node = ((DelObj10 *)((Obj803EBFC8 *)arg0)->f38);
+    node = ((Obj803DFE00V *)((Obj803EBFC8 *)arg0)->f38);
     while (node != NULL) {
         if (arg1 == ((u32)((Obj803EBFBC *)node)->f14)) {
             if (prev == 0) {
-                ((Obj803EBFC8 *)arg0)->f38 = ((DelObj10 *)((Obj803EBFBC *)node)->f44);
+                ((Obj803EBFC8 *)arg0)->f38 = ((Obj803DFE00V *)((Obj803EBFBC *)node)->f44);
                 delete node;
             } else {
-                M2C_FIELD(prev, DelObj10 **, 0x44) = ((DelObj10 *)((Obj803EBFBC *)node)->f44);
+                M2C_FIELD(prev, Obj803DFE00V **, 0x44) = ((Obj803DFE00V *)((Obj803EBFBC *)node)->f44);
                 delete node;
             }
             fn_800A3DA0(arg0, node);
             break;
         }
         prev = node;
-        node = ((DelObj10 *)((Obj803EBFBC *)node)->f44);
+        node = ((Obj803DFE00V *)((Obj803EBFBC *)node)->f44);
     }
 }
 
 extern "C" void fn_800A3DA0(void *arg0, void *arg1) {
     void fn_800A3DA0(void *, void *);
-    DelObj10 *prev;
-    DelObj10 *node;
+    Obj803DFE00V *prev;
+    Obj803DFE00V *node;
 
     prev = 0;
-    node = ((DelObj10 *)((Obj803EBFC8 *)arg0)->f38);
+    node = ((Obj803DFE00V *)((Obj803EBFC8 *)arg0)->f38);
     while (node != NULL) {
         if (((u32)((Obj803EBFBC *)node)->f40) == (u32) arg1) {
             if (prev == 0) {
-                ((Obj803EBFC8 *)arg0)->f38 = ((DelObj10 *)((Obj803EBFBC *)node)->f44);
+                ((Obj803EBFC8 *)arg0)->f38 = ((Obj803DFE00V *)((Obj803EBFBC *)node)->f44);
                 delete node;
             } else {
-                M2C_FIELD(prev, DelObj10 **, 0x44) = ((DelObj10 *)((Obj803EBFBC *)node)->f44);
+                M2C_FIELD(prev, Obj803DFE00V **, 0x44) = ((Obj803DFE00V *)((Obj803EBFBC *)node)->f44);
                 delete node;
             }
             fn_800A3DA0(arg0, node);
@@ -1082,7 +993,7 @@ extern "C" void fn_800A3DA0(void *arg0, void *arg1) {
             return;
         }
         prev = node;
-        node = ((DelObj10 *)((Obj803EBFBC *)node)->f44);
+        node = ((Obj803DFE00V *)((Obj803EBFBC *)node)->f44);
     }
 }
 
@@ -1351,9 +1262,7 @@ extern "C" s32 fn_800A440C(Obj803EBFC8 *arg0, void *arg1) {
     while (p != NULL) {
         obj = ((void *)((Obj803EBFBC *)p)->f44);
         if (p != NULL) {
-            if (p != NULL) {
-                ((VSlot10Arg *) p)->v00(1);
-            }
+            delete (Obj803DF4E0V *)p;
         }
         p = obj;
     }
@@ -1608,12 +1517,12 @@ extern "C" M2C_UNK fn_802157A0(s32, void *);
 extern "C" void *fn_800A5030(Obj803EBFB0 *arg0,s32 arg1) {
 extern u8 lbl_803DF4E0[];
 s32 offset,i;
-DelObj10 *p;
+Obj803DFE00V *p;
 DelObj0 *q;
 u8 *member;
 void *ref;
 if(arg0) {
-p=((DelObj10 *)arg0->f654);
+p=((Obj803DFE00V *)arg0->f654);
 arg0->f10=lbl_803EBFB0;
 if(p) {delete p; arg0->f654=0;}
 q=((DelObj0*)arg0->f1C);
@@ -1694,7 +1603,7 @@ if(child && --((Obj803EBFB0 *)child)->f8==0) fn_8037D0E8(child,0);
 text=str?(u8*)str+12:lbl_8056FC10;
 fn_800A40B4((void*)fn_800A6B60(),(s32)text);
 if(((Obj803EBFB0 *)arg0)->f654) {
-delete ((DelObj10 *)((Obj803EBFB0 *)arg0)->f654);
+delete ((Obj803DFE00V *)((Obj803EBFB0 *)arg0)->f654);
 ((Obj803EBFB0 *)arg0)->f654=0;
 }
 child=str;
@@ -1846,7 +1755,7 @@ struct {s32 unk0; void *unk4; s32 pad8[2]; s32 unk10;} entry;
 p=fn_8000D760(0x6A8);
 if(p) p=fn_800A4924(p,((s32)arg0->f14),arg1,((s32)arg0->f650));
 if(!p) {fn_8000ED4C((char *)lbl_803B8C60+0x5D); arg0->f4|=0x40000000; return NULL;}
-if(((Obj803EBFB0 *)p)->f4&0x40000000) {if(p) delete (DelObj10 *)p; return NULL;}
+if(((Obj803EBFB0 *)p)->f4&0x40000000) {if(p) delete (Obj803DFE00V *)p; return NULL;}
 count=fn_800A31C0(fn_800A6B18(),5);
 i=0;
 if(count>0) {
@@ -1922,7 +1831,7 @@ fn_8000ED4C((char *)lbl_803B8C60+0x1D6);
 p=arg0->f18;
 if(p) {
 #pragma cplusplus on
-delete (DelObj10 *)p;
+delete (Obj803DFE00V *)p;
 #pragma cplusplus reset
 arg0->f18=0;
 }
@@ -2425,7 +2334,7 @@ arg0->f44=NULL;
 #pragma cplusplus on
 extern "C" s32 fn_800A6FDC(T_fn_800A6FDC_arg0 *arg0) {
     if (arg0->f44 != 0) {
-        ((VTask *) arg0)->v03();
+        ((Obj803DFE00V *) arg0)->m803ABC68();
     }
     if (arg0->f44 != 0) {
         return 0;
@@ -2492,11 +2401,11 @@ p=((Obj803EC050 *)arg1)->f150;
 if(p && (((Obj803EC3E8 *)p)->f4&0x80000000))return;
 if(((Obj803EC050 *)arg1)->f154 && (((Obj803EC050 *)arg1)->f154->f4&0x80000000))return;
 if(p){
-delete (DelObj10*)p;
+delete (Obj803DFE00V*)p;
 ((Obj803EC050 *)arg1)->f150=0;}
 p=((Obj803EC050 *)arg1)->f154;
 if(p){
-delete (DelObj10*)p;
+delete (Obj803DFE00V*)p;
 ((Obj803EC050 *)arg1)->f154=0;}
 ((M2C_UNK(*)(s32,void*))fn_800A8084)((s32)arg0,arg1);return;
 }
@@ -2599,11 +2508,11 @@ p=((Obj803EC050 *)arg1)->f150;
 if(p && (((Obj803EC3E8 *)p)->f4&0x80000000))return;
 if(((Obj803EC050 *)arg1)->f154 && (((Obj803EC050 *)arg1)->f154->f4&0x80000000))return;
 if(p){
-delete (DelObj10*)p;
+delete (Obj803DFE00V*)p;
 ((Obj803EC050 *)arg1)->f150=0;}
 p=((Obj803EC050 *)arg1)->f154;
 if(p){
-delete (DelObj10*)p;
+delete (Obj803DFE00V*)p;
 ((Obj803EC050 *)arg1)->f154=0;}
 ((M2C_UNK(*)(s32,void*))fn_800A8084)((s32)arg0,arg1);return;
 #pragma cplusplus reset
@@ -2622,7 +2531,7 @@ extern "C" void fn_800A78AC(s32 arg0, void *arg1) {
     s32 n;
     s32 base;
     u8 *src;
-    DelObj10 *o;
+    Obj803DFE00V *o;
 
     switch (((Obj803EC050 *)arg1)->f140) {
     case 0:
@@ -2650,18 +2559,18 @@ extern "C" void fn_800A78AC(s32 arg0, void *arg1) {
         ((Obj803EC050 *)arg1)->f140++;
         break;
     case 1:
-        o = ((DelObj10 *)((Obj803EC050 *)arg1)->f150);
+        o = ((Obj803DFE00V *)((Obj803EC050 *)arg1)->f150);
         if (o != 0 && (((Obj803EC3E8 *)o)->f4 & 0x80000000)) {
             break;
         }
-        if (((DelObj10 *)((Obj803EC050 *)arg1)->f154) != 0 && (((Obj803EC3E8 *)((DelObj10 *)((Obj803EC050 *)arg1)->f154))->f4 & 0x80000000)) {
+        if (((Obj803DFE00V *)((Obj803EC050 *)arg1)->f154) != 0 && (((Obj803EC3E8 *)((Obj803DFE00V *)((Obj803EC050 *)arg1)->f154))->f4 & 0x80000000)) {
             break;
         }
         if (o != 0) {
             delete o;
             ((Obj803EC050 *)arg1)->f150 = 0;
         }
-        o = ((DelObj10 *)((Obj803EC050 *)arg1)->f154);
+        o = ((Obj803DFE00V *)((Obj803EC050 *)arg1)->f154);
         if (o != 0) {
             delete o;
             ((Obj803EC050 *)arg1)->f154 = 0;
@@ -2681,7 +2590,7 @@ u8 *prev,*next,*end;
 s32 delta;
 u32 newBase,newSize;
 void *p;
-DelObj10 *obj;
+Obj803DFE00V *obj;
 switch(((Obj803EC050 *)arg1)->f140){
 case 0:
 newSize=((u32)((Obj803EC050 *)arg1)->f14C);
@@ -2708,7 +2617,7 @@ if(((Obj803EC088 *)arg0)->f3C)((Obj803EC088 *)arg0)->f3C+=((Obj803EC050 *)arg1)-
 ((Obj803EC088 *)arg0)->f38=((Obj803EC050 *)arg1)->f14C;
 ((Obj803EC050 *)arg1)->f140++;
 case 2:
-obj=((DelObj10*)((Obj803EC050 *)arg1)->f150);
+obj=((Obj803DFE00V*)((Obj803EC050 *)arg1)->f150);
 if(!obj || !(((Obj803EC3E8 *)obj)->f4&0x80000000)){
 if(obj){delete obj;((Obj803EC050 *)arg1)->f150=0;}
 ((M2C_UNK (*)(s32,void*))fn_800A8084)(arg0,arg1);
@@ -2743,7 +2652,7 @@ if(((Obj803EC088 *)arg0)->f3C)((Obj803EC088 *)arg0)->f3C+=((Obj803EC050 *)arg1)-
 ((Obj803EC088 *)arg0)->f38=((Obj803EC050 *)arg1)->f14C;
 ((Obj803EC050 *)arg1)->f140++;
 case 11:
-obj=((DelObj10*)((Obj803EC050 *)arg1)->f150);
+obj=((Obj803DFE00V*)((Obj803EC050 *)arg1)->f150);
 if(!obj || !(((Obj803EC3E8 *)obj)->f4&0x80000000)){
 if(obj){delete obj;((Obj803EC050 *)arg1)->f150=0;}
 ((M2C_UNK (*)(s32,void*))fn_800A8084)(arg0,arg1);
@@ -2931,12 +2840,12 @@ void *fn_800A81E0(Obj803EC050 *arg0, s32 arg1) {
 extern "C" void *fn_800A824C(Obj803EC050 *arg0, s32 arg1) {
 
 extern void *lbl_8056FE40;
-DelObj10 *p;
+Obj803DFE00V *p;
 if(arg0) {
-p=((DelObj10 *)arg0->f150);
+p=((Obj803DFE00V *)arg0->f150);
 arg0->f10=lbl_803EC050;
 if(p) {delete p;arg0->f150=0;}
-p=((DelObj10 *)arg0->f154);
+p=((Obj803DFE00V *)arg0->f154);
 if(p) {delete p;arg0->f154=0;}
 if(lbl_8056FE40) fn_800A80CC(lbl_8056FE40,arg0);
 fn_80017824(arg0,0);
@@ -3063,7 +2972,7 @@ extern "C" s32 fn_800A86A4(T_fn_800A86A4_arg0 *arg0) {
     extern void *lbl_8056FE40;
 
     if (arg0->f4 & 0x8000) {
-        ((VTask *) lbl_8056FE40)->v03();
+        ((Obj803DFE00V *) lbl_8056FE40)->m803ABC68();
     }
     if (arg0->f4 & 0x8000) {
         return 0;
@@ -3347,41 +3256,6 @@ M2C_UNK fn_800B071C(void *arg0, void *arg1);
 void * fn_800B3900(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
 u8 lbl_803EC7C0[];
-
-#pragma cplusplus on
-
-extern u8 lbl_803B9758[];
-
-extern "C" u8 lbl_803B9758[];
-
-extern const char lbl_803B9A80[];
-
-extern "C" const char lbl_803B9A80[];
-
-extern "C" const f32 lbl_80571F98;
-extern "C" const f32 lbl_80571F9C;
-
-extern "C" const f32 lbl_80571FA4;
-
-extern "C" void *fn_8000A7C0(void *, void *, s32, const char *, const char *, s32);
-extern "C" const char lbl_803B9C90[];
-extern "C" Triple lbl_803ECB9C;
-
-void *fn_8037A0D0(void *, const char *, s32, s32);
-s32 fn_8037A394(void *);
-void fn_8037A3D8(void *);
-void fn_8037A3FC(void *, s32, s32, s32);
-s32 fn_8037A468(void *);
-
-extern "C" void fn_8000B440(void *, s32);
-extern "C" const char lbl_803B9F90[];
-extern "C" Triple lbl_803ECFAC;
-
-extern "C" void *fn_8001480C(void*,s32);
-
-extern "C" u8 lbl_803ED120[];
-
-#pragma cplusplus off
 
 /* .data 803EBFB0-803EC0D0 */
 void fn_800074F8();

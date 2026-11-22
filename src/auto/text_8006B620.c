@@ -111,47 +111,17 @@ extern const Params8006C694 lbl_803B8460;
 extern const Params8006C694 lbl_803B8480;
 extern const Params8006C694 lbl_803B84A0;
 
-struct PmfObj {
-    u8 pad[0x40];
-    s32 id;
-};
-typedef void (PmfObj::*PmfFn)(void *);
-typedef s32 (PmfObj::*PmfFn3)(void *, s32, s32);
-
-extern "C" s32 lbl_8056FDA0;
-struct PmfObj_8006063C;
-typedef void (PmfObj_8006063C::*PmfFn_8006063C)(void *);
-extern "C" const PmfFn_8006063C lbl_803B7BB8[];
-
 #pragma cplusplus reset
 
 void *fn_8001787C(s32);
 
 s32 fn_8000D810(void *arg0);
 
-#pragma cplusplus on
-extern "C" u8 lbl_803DFB20[];
-extern "C" void *lbl_8056FC78;
-
-#pragma cplusplus reset
-
 s32 fn_8000FC28(void);
 
 s32 fn_8000FC40(void);
 
 void fn_8000FCF8(void);
-
-#pragma cplusplus on
-extern "C" s32 lbl_8056FCA8;
-
-extern "C" s32 lbl_8056FD14;
-extern "C" s32 lbl_8056FD10;
-extern "C" char lbl_803B72F0[];
-
-extern "C" u8 lbl_803DFDC8[];
-extern "C" void *lbl_8056FD50;
-
-#pragma cplusplus off
 
 void * fn_800636FC(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
@@ -543,7 +513,7 @@ break;
 extern "C" s32 fn_80095D1C(s32);
 extern "C" s32 fn_8006CA80(void *, s32);
 extern "C" s32 fn_803AF2B4(s32, s32);
-extern "C" f32 fn_803AED40(s32);
+
 extern "C" s32 fn_803AF3A8(s32);
 
 extern "C" void fn_8006C4A4(void *arg0, s32 arg1) {

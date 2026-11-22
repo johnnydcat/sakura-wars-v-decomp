@@ -49,12 +49,6 @@ typedef struct S8035E3D8 { S8035E3D8_MEMBERS } S8035E3D8;
 volatile u32 __IPCRegs[8] : 0xCD000000;
 
 #pragma cplusplus on
-
-extern "C" s32 Si_80435820[];
-extern "C" const char *__SIVersion;
-#pragma cplusplus reset
-
-#pragma cplusplus on
 struct ObjBase {
     u8 pad[0x10];
 };
@@ -320,7 +314,7 @@ fn_8039B674((arg0->f10>>2)&1,lbl_803D8738[i],idx);
 }
 
 void fn_803926FC(s32, s32);
-void fn_8039B674(s32, s32, s32);
+
 void fn_8039B610(s32, s32);
 void fn_8039D30C(f32);
 void fn_80392710(s32);

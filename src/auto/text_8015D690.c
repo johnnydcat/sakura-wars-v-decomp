@@ -20,18 +20,13 @@ typedef struct Motion8015 {
  f32 a,b,c,x,y;
 } Motion8015;
 
-#pragma cplusplus on
-extern "C" {
-s32 fn_8019F284(s32,s32);
+            
+
 f32 fn_80381560(s32);
 M2C_UNK fn_8037EDD0(void*,void*,u32);
-void fn_80158A6C(void*,s32);
-void fn_8015A98C(void*,s32);
-M2C_UNK fn_8015AAB8(void*,s32);
-s32 fn_801A18C8(s32);
+
 M2C_UNK fn_801A1818(s32,s32,s32,s32,f32);
-}
-#pragma cplusplus reset
+ 
 extern s32 lbl_8056FFBC;
 
 typedef struct CycleList {
@@ -45,13 +40,10 @@ s32 fn_80188764();
 extern void *lbl_8056FF40;
 
 #pragma cplusplus on
+#include "cpp/Obj803DFE00.hpp"
 struct EventSink8015 {
  virtual void slot0();
  virtual void send(s32);
-};
-struct DelObj8015 {
-    u8 pad[0x10];
-    virtual ~DelObj8015();
 };
 extern "C" M2C_UNK fn_8000D82C(void *);
 
@@ -104,13 +96,7 @@ struct Model : ModelBase {
 };
 
 extern "C" M2C_UNK fn_80164F2C(Model *, void *, s32);
-extern "C" {
-void fn_8014BEA0(void *);
-void fn_8014B938(void *,void *);
-M2C_UNK fn_801652EC(void *,void *,s32);
-void fn_80148020(void *,s32);
-void *fn_80148070(void *);
-}
+
 #pragma cplusplus off
 
 M2C_UNK fn_80165394(void*,s32,s32,s32,f32,f32);
@@ -151,14 +137,11 @@ struct Actor : ActorBase {
     virtual void slot20();
 };
 
-extern "C" M2C_UNK fn_801A1818(s32, s32, s32, s32, f32);
 extern "C" {
 static inline void Actor_Slot19(void *actor) {
     ((Actor *) actor)->slot19();
 }
 }
-
-void fn_8015C388(void);
 
 #pragma cplusplus off
 
@@ -233,13 +216,11 @@ void fn_8015D788(Obj80402E70 *arg0) {
     arg0->f18 |= 0x80000000;
 }
 
-#pragma cplusplus on
-extern "C" void fn_8015E89C(void *);
-extern "C" void fn_8015E938(CycleList *,s32);
+void fn_8015E89C(void *);
+void fn_8015E938(CycleList *,s32);
 
 #pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma optimize_for_size on
-#pragma cplusplus off
 void fn_8015D824(void *arg0);
 #pragma cplusplus reset
 void fn_8015D824(void *arg0) {
@@ -376,10 +357,10 @@ extern "C" void fn_8015DCDC(Obj80402E70 *arg0) {
     u32 i;
 
     zero = 0;
-    if ((DelObj8015 **)arg0->f1A4 != NULL) {
+    if ((Obj803DFE00V **)arg0->f1A4 != NULL) {
         for (i = 0; i < (u32)arg0->f1C4; i++) {
-            if (((DelObj8015 **)arg0->f1A4)[i] != NULL) {
-                delete ((DelObj8015 **)arg0->f1A4)[i];
+            if (((Obj803DFE00V **)arg0->f1A4)[i] != NULL) {
+                delete ((Obj803DFE00V **)arg0->f1A4)[i];
                 arg0->f1A4[i] = zero;
             }
         }
