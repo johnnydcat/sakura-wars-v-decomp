@@ -1262,6 +1262,7 @@ auto/text_8011B450.c:
 auto/text_8011D700.c:
 	.text       start:0x8011D700 end:0x8011F83C
 	.rodata     start:0x803BD190 end:0x803BD4A0
+	.sdata2     start:0x80572940 end:0x80572984
 
 auto/text_8011F83C.c:
 	.text       start:0x8011F83C end:0x8011FEEC
