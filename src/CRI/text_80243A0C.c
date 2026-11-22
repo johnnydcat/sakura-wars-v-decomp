@@ -1,4 +1,4 @@
-/* Functions from 0x80243A0C to 0x80244C38, a part of text_8023FBB4.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x80243A0C to 0x802449D0, a part of text_80243A0C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* .bss of this file (0x80460220-0x80460E28), in ROM order */
 #pragma push
@@ -5844,19 +5844,7 @@ void fn_802449D0(BufRange *src, s32 max, BufRange *out, BufRange *rest);
 #pragma cplusplus off
 void fn_802449D0(BufRange *src, s32 max, BufRange *out, BufRange *rest);
 #pragma cplusplus reset
-void fn_802449D0(BufRange *src, s32 max, BufRange *out, BufRange *rest) {
-    *out = *src;
-    rest->size = out->size;
-    if (out->size > max) {
-        out->size = max;
-    }
-    rest->size -= out->size;
-    if (rest->size == 0) {
-        rest->start = 0;
-    } else {
-        rest->start = out->start + out->size;
-    }
-}
+void fn_802449D0(BufRange *src, s32 max, BufRange *out, BufRange *rest);
 
 #pragma push
 #pragma use_lmw_stmw on
@@ -5873,39 +5861,7 @@ s32 fn_80244A28(s32 *arg0, const u8 *arg1, const u8 *arg2, s32 *arg3);
 #pragma cplusplus off
 s32 fn_80244A28(s32 *arg0, const u8 *arg1, const u8 *arg2, s32 *arg3);
 #pragma cplusplus reset
-s32 fn_80244A28(s32 *arg0, const u8 *arg1, const u8 *arg2, s32 *arg3) {
-s8 *p,*end;
-s32 value;
-M2C_FIELD(arg3,void **,0)=0;
-M2C_FIELD(arg3,s32 *,4)=0;
-p=M2C_FIELD(arg0,s8 **,0);
-end=p+M2C_FIELD(arg0,s32 *,4);
-while(p<end) {
-if(strncmp(p,(s8*)arg1,7)==0) {
-M2C_FIELD(arg3,void **,0)=p+16;
-value=lbl_80412048[p[8]];
-value=value*16+lbl_80412048[p[9]];
-value=value*16+lbl_80412048[p[10]];
-value=value*16+lbl_80412048[p[11]];
-value=value*16+lbl_80412048[p[12]];
-value=value*16+lbl_80412048[p[13]];
-value=value*16+lbl_80412048[p[14]];
-M2C_FIELD(arg3,s32 *,4)=value;
-break;
-}
-if(arg2 && strncmp(p,(s8*)arg2,7)==0) return 0;
-value=lbl_80412048[p[8]];
-value=value*16+lbl_80412048[p[9]];
-value=value*16+lbl_80412048[p[10]];
-value=value*16+lbl_80412048[p[11]];
-value=value*16+lbl_80412048[p[12]];
-value=value*16+lbl_80412048[p[13]];
-value=value*16+lbl_80412048[p[14]];
-p=&p[value+16];
-}
-if(p<end) return (s32)p;
-return 0;
-}
+s32 fn_80244A28(s32 *arg0, const u8 *arg1, const u8 *arg2, s32 *arg3);
 #pragma pop
 
 #pragma cplusplus off

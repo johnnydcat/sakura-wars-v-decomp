@@ -1,4 +1,4 @@
-/* Functions from 0x80272868 to 0x80272F0C, a part of text_8026E0E8.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x80272868 to 0x80272DD4, a part of text_80272868.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
 
@@ -6160,125 +6160,78 @@ M2C_UNK fn_80272DD0(M2C_UNK *arg0) {
 #pragma cplusplus off
 s32 fn_80272DD4(void);
 #pragma cplusplus reset
-s32 fn_80272DD4(void) {
-    return 0;
-}
+s32 fn_80272DD4(void);
 
 #pragma cplusplus off
 s32 fn_80272DDC(void);
 #pragma cplusplus reset
-s32 fn_80272DDC(void) {
-    return 0;
-}
+s32 fn_80272DDC(void);
 
 #pragma cplusplus off
 s32 fn_80272DE4(s32 arg0);
 #pragma cplusplus reset
-s32 fn_80272DE4(s32 arg0) {
-    fn_80270988(arg0, M2C_FIELD(arg0, s32 *, 0x1FEC), 1);
-    return 0;
-}
+s32 fn_80272DE4(s32 arg0);
 
 #pragma cplusplus off
 s32 fn_80272E10(void);
 #pragma cplusplus reset
-s32 fn_80272E10(void) {
-    return 0;
-}
+s32 fn_80272E10(void);
 
 #pragma cplusplus off
 s32 fn_80272E18(void);
 #pragma cplusplus reset
-s32 fn_80272E18(void) {
-    return 0;
-}
+s32 fn_80272E18(void);
 
 #pragma cplusplus off
 s32 fn_80272E20(void);
 #pragma cplusplus reset
-s32 fn_80272E20(void) {
-    return 0;
-}
+s32 fn_80272E20(void);
 
 #pragma cplusplus off
 s32 fn_80272E28(void);
 #pragma cplusplus reset
-s32 fn_80272E28(void) {
-    return 0;
-}
+s32 fn_80272E28(void);
 
 #pragma cplusplus off
 s32 fn_80272E30(void);
 #pragma cplusplus reset
-s32 fn_80272E30(void) {
-    return 0;
-}
+s32 fn_80272E30(void);
 
 #pragma cplusplus off
 s32 fn_80272E38(void);
 #pragma cplusplus reset
-s32 fn_80272E38(void) {
-    return 0;
-}
+s32 fn_80272E38(void);
 
 #pragma cplusplus off
 void fn_80272E40(s32 arg0, s32 arg1);
 #pragma cplusplus reset
-void fn_80272E40(s32 arg0, s32 arg1) {
-    fn_80270348(arg0, M2C_FIELD(arg0, s32 *, 0x1FEC), arg1);
-}
+void fn_80272E40(s32 arg0, s32 arg1);
 
 #pragma cplusplus off
 void fn_80272E4C(s32 arg0, s32 *arg1, s32 *arg2);
 #pragma cplusplus reset
-void fn_80272E4C(s32 arg0, s32 *arg1, s32 *arg2) {
-    fn_802704A0(arg0, M2C_FIELD(arg0, s32 *, 0x1FEC), *arg1, *arg2);
-}
+void fn_80272E4C(s32 arg0, s32 *arg1, s32 *arg2);
 
 #pragma cplusplus off
 void fn_80272E64(s32 arg0);
 #pragma cplusplus reset
-void fn_80272E64(s32 arg0) {
-    M2C_UNK fn_80272BE8();
-    fn_80272BE8(arg0, 0xFF000501);
-}
+void fn_80272E64(s32 arg0);
 
 #pragma cplusplus off
 void fn_80272E70(s32 arg0);
 #pragma cplusplus reset
-void fn_80272E70(s32 arg0) {
-    M2C_UNK fn_80272BE8();
-    fn_80272BE8(arg0, 0xFF000501);
-}
+void fn_80272E70(s32 arg0);
 
 #pragma cplusplus off
 s32 fn_80272E7C(void);
 #pragma cplusplus reset
-s32 fn_80272E7C(void) {
-    return 0;
-}
+s32 fn_80272E7C(void);
 
 #pragma use_lmw_stmw on
 #pragma cplusplus off
 s32 fn_80272E84(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4);
 #pragma cplusplus reset
-s32 fn_80272E84(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s32 fn_80272BE8(M2C_UNK, M2C_UNK);
-    s32 fn_80272D98();
-    u8 *temp_r5;
-
-    if (fn_80272D98() != 0) {
-        return fn_80272BE8(0, 0xFF000171);
-    }
-    if (arg1 - 0xBC > 0x43U) {
-        return 0;
-    }
-    temp_r5 = M2C_FIELD(arg0, u8 **, 0x2024);
-    M2C_FIELD(temp_r5, s32 *, 0x150) = arg3;
-    M2C_FIELD(temp_r5, s32 *, 0x154) = arg4;
-    ((s32 *) (temp_r5 + 0x40))[arg1 - 0xBC] = arg2;
-    return 0;
-}
+s32 fn_80272E84(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 #pragma push
 #pragma dont_inline on
@@ -8518,12 +8471,7 @@ const char lbl_803D1B5C[0x12] = "concat_framecount";
 const char lbl_803D1B70[0x11] = "sftim_UpdateTime";
 __declspec(section ".rodata") const char lbl_803D1B84[6] = "vtime";
 __declspec(section ".rodata") const char lbl_803D1B8C[7] = "vtunit";
-const void *const lbl_803D1B98[16] = {
-    (const void *)fn_80272DD4, (const void *)fn_80272DDC, (const void *)fn_80272DE4, (const void *)fn_80272E10,
-    (const void *)fn_80272E18, (const void *)fn_80272E20, (const void *)fn_80272E28, (const void *)fn_80272E30,
-    (const void *)fn_80272E38, (const void *)fn_80272E40, (const void *)fn_80272E4C, (const void *)fn_80272E64,
-    (const void *)fn_80272E70, (const void *)fn_80272E7C, 0, 0
-};
+extern const void *const lbl_803D1B98[16];
 
 /* .data of this file (0x80414498-0x804155A0): the trace records of the SFD modules (text_80272868.c .. text_8027DE08.c
    use them; they point at this file's trace labels, and records start at 4 mod 8, so they are one file's data) */

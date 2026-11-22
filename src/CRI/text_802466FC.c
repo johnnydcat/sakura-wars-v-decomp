@@ -5493,6 +5493,68 @@ s32 fn_802466FC(void *arg0);
 #pragma cplusplus off
 s32 fn_802466FC(void *arg0);
 #pragma cplusplus reset
+
+/* ---- moved from CRI/text_802464B0.c ---- */
+#pragma cplusplus off
+s32 fn_802464E4(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5, s32 *arg6);
+#pragma cplusplus reset
+s32 fn_802464E4(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5, s32 *arg6) {
+    u8 *p = (u8 *) arg0;
+    u32 raw;
+    u32 magic;
+    s32 size;
+    s32 value8;
+    u32 code;
+    s32 blockSize;
+
+    magic = (u32) p[0] | ((u32) p[1] << 8) | ((u32) p[2] << 16) | ((u32) p[3] << 24);
+    if (magic != 0x0064732E && magic != 0x646E732E) {
+        return 0;
+    }
+    raw = (u32) p[4] | ((u32) p[5] << 8) | ((u32) p[6] << 16) | ((u32) p[7] << 24);
+    size = (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 8) & 0xFF0000) | (raw << 24);
+    if (size > arg1) {
+        return 0;
+    }
+    raw = (u32) p[8] | ((u32) p[9] << 8) | ((u32) p[10] << 16) | ((u32) p[11] << 24);
+    value8 = (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 8) & 0xFF0000) | (raw << 24);
+    raw = (u32) p[12] | ((u32) p[13] << 8) | ((u32) p[14] << 16) | ((u32) p[15] << 24);
+    code = (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 8) & 0xFF0000) | (raw << 24);
+    switch (code) {
+    case 1:
+        *arg6 = 2;
+        *arg4 = 8;
+        break;
+    case 2:
+        *arg6 = 1;
+        *arg4 = 8;
+        break;
+    case 3:
+        *arg6 = 0;
+        *arg4 = 0x10;
+        break;
+    default:
+        return 0;
+    }
+    raw = (u32) p[16] | ((u32) p[17] << 8) | ((u32) p[18] << 16) | ((u32) p[19] << 24);
+    *arg2 = (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 8) & 0xFF0000) | (raw << 24);
+    raw = (u32) p[20] | ((u32) p[21] << 8) | ((u32) p[22] << 16) | ((u32) p[23] << 24);
+    blockSize = (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 8) & 0xFF0000) | (raw << 24);
+    *arg3 = blockSize;
+    if (*arg6 == 2) {
+        *arg5 = value8 / blockSize;
+    } else if (*arg6 == 1) {
+        *arg5 = value8 / blockSize;
+    } else if (*arg6 == 0) {
+        *arg5 = ((s32) ((u32) value8 >> 31) + value8) >> 1;
+        *arg5 = *arg5 / blockSize;
+    } else {
+        *arg5 = 0x7FFF0000;
+    }
+    return (s32) (p + size);
+}
+/* ---- end of moved functions ---- */
+
 s32 fn_802466FC(void *arg0) {
     M2C_UNK memcmp(void *, void *, s32);
     extern u8 lbl_803CE2A0[16];

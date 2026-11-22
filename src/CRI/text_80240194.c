@@ -7,6 +7,30 @@ typedef struct CriMode56080 { s32 value; } CriMode56080;
 
 #pragma push
 #pragma dont_inline off
+
+/* ---- moved from CRI/text_8023FDC0.c ---- */
+#pragma push
+#pragma scheduling reset
+#pragma cplusplus off
+s32 fn_80240154(s32 arg0);
+s32 fn_80240194(s32 arg0p);
+void fn_80240C08(void);
+void fn_80240C0C(void);
+#pragma cplusplus reset
+s32 fn_80240154(s32 arg0) {
+    void fn_80240C08(void);
+    void fn_80240C0C(void);
+    M2C_UNK fn_80240194(s32);
+    s32 temp_r31;
+
+    fn_80240C08();
+    temp_r31 = fn_80240194(arg0);
+    fn_80240C0C();
+    return temp_r31;
+}
+#pragma pop
+/* ---- end of moved functions ---- */
+
 static inline void CriResetBlockE92C(void *p) {
     s32 *words = (s32*)p;
     words[0]=0; words[1]=0; words[2]=0; words[3]=0;

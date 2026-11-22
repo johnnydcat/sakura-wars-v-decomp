@@ -1,4 +1,4 @@
-/* Functions from 0x8023ED88 to 0x8023FBB4, a part of text_8023D288.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x8023ED88 to 0x8023FBA8, a part of text_8023ED88.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* .bss of this file (0x804552B8-0x80456378), the ROM's objects in its order */
 s32 lbl_804552B8[1] = {0};
@@ -4601,11 +4601,7 @@ void fn_8023FBA8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma cplusplus off
 void fn_8023FBA8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset
-void fn_8023FBA8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    
-
-    lbl_80456270[0] = arg3;
-}
+void fn_8023FBA8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 
 #pragma push
 #pragma auto_inline off

@@ -1,4 +1,4 @@
-/* Functions from 0x8024BC74 to 0x8024F6C8, a part of text_8024BC74.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x8024BC74 to 0x8024EB04, a part of text_8024BC74.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* .bss of this file (0x8046E568-0x8046E678), in ROM order */
 #pragma push
@@ -5968,274 +5968,64 @@ void fn_8024EAFC(void *arg0) {
 #pragma cplusplus off
 s32 fn_8024EB04(s32 arg0);
 #pragma cplusplus reset
-s32 fn_8024EB04(s32 arg0) {
-    M2C_UNK fn_8024E658(s32, ...);
-    s32 fn_80253358(s32 *);
-    extern s8 lbl_803CF0A8[];
-
-    if (fn_80253358((s32 *) arg0) != 1) {
-        fn_8024E658((s32) (lbl_803CF0A8 + 0x201));
-        return 0;
-    }
-    return M2C_FIELD(arg0, s32 *, 0x68);
-}
+s32 fn_8024EB04(s32 arg0);
 
 #pragma cplusplus off
 void fn_8024EB58(s32 arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
-void fn_8024EB58(s32 arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_8024E658(s32, ...);
-    s32 fn_80253358(s32 *);
-    void fn_80286900(void *, s32, s32);
-    void fn_8028690C(void *, s32);
-    extern s8 lbl_803CF0A8[];
-    void *temp_r31;
-
-    if (fn_80253358((s32 *) arg0) != 1) {
-        fn_8024E658((s32) (lbl_803CF0A8 + 0x232));
-        return;
-    }
-    temp_r31 = M2C_FIELD(arg0, void **, 0xC8);
-    fn_80286900(temp_r31, arg1, arg2);
-    fn_8028690C(temp_r31, 0);
-}
+void fn_8024EB58(s32 arg0, s32 arg1, s32 arg2);
 
 #pragma cplusplus off
 s32 fn_8024EBDC(void *arg0);
 #pragma cplusplus reset
-s32 fn_8024EBDC(void *arg0) {
-    s32 temp_r0;
-
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0x20);
-    if ((temp_r0 == 0) || (temp_r0 == 0x101)) {
-        return 1;
-    }
-    return 0;
-}
+s32 fn_8024EBDC(void *arg0);
 
 #pragma cplusplus off
 s32 fn_8024EC00(void *arg0);
 #pragma cplusplus reset
-s32 fn_8024EC00(void *arg0) {
-    extern s8 lbl_803CF0A8[];
-    M2C_UNK fn_8024E658(s32, ...);
-    M2C_UNK fn_80251514(void *);
-    s32 temp_r0;
-    s32 var_r0;
-    s32 var_r3;
-
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0x28);
-    if (temp_r0 == 0 || temp_r0 == 0x101) {
-        var_r0 = 1;
-    } else {
-        var_r0 = 0;
-    }
-    if (var_r0 != 1) {
-        return 0;
-    }
-    var_r3 = fn_80242770(M2C_FIELD(arg0, s32 *, 0x4C4), M2C_FIELD(arg0, s32 *, 0x4C8), 0);
-    if (var_r3 == 0) {
-        fn_8024E658((s32)(lbl_803CF0A8 + 0x362));
-        fn_80251514(arg0);
-        var_r3 = 0;
-    }
-    return var_r3;
-}
+s32 fn_8024EC00(void *arg0);
 
 #pragma cplusplus off
 void fn_8024EC90(void *arg0);
 #pragma cplusplus reset
-void fn_8024EC90(void *arg0) {
-    void *child = M2C_FIELD(arg0, void **, 0x4C0);
-
-    if (child != NULL) {
-        M2C_FIELD(M2C_FIELD(child, void **, 0), void (**)(void *), 0xC)(child);
-    }
-}
+void fn_8024EC90(void *arg0);
 
 #pragma cplusplus off
 s32 fn_8024ECB0(void *arg0);
 #pragma cplusplus reset
-s32 fn_8024ECB0(void *arg0) {
-    extern s32 fn_80280D10(s32, s32, s32, s32);
-    s32 temp_r0;
-    s32 temp_r5;
-    s32 temp_r3;
-    s32 var_r0;
-
-    temp_r0 = M2C_FIELD(arg0, s32 *, 8);
-    if (temp_r0 == 2 || temp_r0 == 6 || temp_r0 == 8 || temp_r0 == 0xA) {
-        var_r0 = 1;
-    } else {
-        var_r0 = 0;
-    }
-    if (var_r0 == 1) {
-        return 0;
-    }
-    temp_r5 = M2C_FIELD(arg0, s32 *, 0x4C0);
-    if (temp_r5 == 0) {
-        return 0;
-    }
-    temp_r3 = fn_80280D10(M2C_FIELD(arg0, s32 *, 0x58), 2, temp_r5, 0);
-    return (-temp_r3 | temp_r3) >> 0x1F;
-}
+s32 fn_8024ECB0(void *arg0);
 
 #pragma cplusplus off
 void fn_8024ED3C(void *arg0);
 #pragma cplusplus reset
-void fn_8024ED3C(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x4D8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4DC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4E0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4D4) = -1;
-}
+void fn_8024ED3C(void *arg0);
 
 #pragma cplusplus off
 void fn_8024ED58(void *arg0);
 #pragma cplusplus reset
-void fn_8024ED58(void *arg0) {
-    void *child = M2C_FIELD(arg0, void **, 0x4C0);
-
-    if (child != NULL) {
-        M2C_FIELD(M2C_FIELD(child, void **, 0), void (**)(void *), 0x14)(child);
-    }
-}
+void fn_8024ED58(void *arg0);
 
 #pragma cplusplus off
 void fn_8024ED78(void *arg0);
 #pragma cplusplus reset
-void fn_8024ED78(void *arg0) {
-    void fn_8024EE30(void *);
-    void fn_80286914(void *, s32, s32);
-    s32 fn_80244A28(s32 *, const u8 *, const u8 *, s32 *);
-    extern s8 lbl_803CF0A8[];
-    s32 sp10[2];
-    s32 sp8[2];
-    s32 temp_r0;
-    void *temp_r31;
-
-    if (M2C_FIELD(arg0, s32 *, 0x4C0) != 0) {
-        fn_8024EE30(arg0);
-        temp_r0 = M2C_FIELD(arg0, s32 *, 0x4DC);
-        temp_r31 = M2C_FIELD(arg0, void **, 0xC8);
-        if (temp_r0 == 0) {
-            fn_80286914(temp_r31, 0, 0);
-            return;
-        }
-        sp8[0] = temp_r0;
-        sp8[1] = M2C_FIELD(arg0, s32 *, 0x4E0);
-        if (fn_80244A28(sp8, (const u8 *) (lbl_803CF0A8 + 0x38D), (const u8 *) (lbl_803CF0A8 + 0x395), sp10) == 0) {
-            fn_80286914(temp_r31, 0, 0);
-            return;
-        }
-        fn_80286914(temp_r31, sp10[0], sp10[1]);
-    }
-}
+void fn_8024ED78(void *arg0);
 
 #pragma cplusplus off
 void fn_8024EE30(void *arg0);
 #pragma cplusplus reset
-void fn_8024EE30(void *arg0) {
-M2C_UNK memcpy();
-s32 fn_80244A28(s32 *, const u8 *, const u8 *, s32 *);
-extern s8 lbl_803CF0A8[];
-s32 fn_80280D10(s32,s32,s32,s32);
-
- s32 in[2], out[2], buf[2];
- s32 n, mode, flag;
- void *obj=M2C_FIELD(arg0,void**,0x4C0);
- n=M2C_FIELD(*(void**)obj,s32 (**)(void*,s32),0x24)(obj,1);
- if(n==0) { M2C_FIELD(arg0,s32*,0x4DC)=0; M2C_FIELD(arg0,s32*,0x4E0)=0; M2C_FIELD(arg0,s32*,0x4D8)=1; return; }
- in[0]=M2C_FIELD(arg0,s32*,0x4C4); in[1]=n;
- if(fn_80244A28(in,(const u8*)lbl_803CF0A8+0x39D,(const u8*)lbl_803CF0A8+0x3A5,out)==0) { M2C_FIELD(arg0,s32*,0x4DC)=0; M2C_FIELD(arg0,s32*,0x4E0)=0; M2C_FIELD(arg0,s32*,0x4D8)=1; return; }
- if(M2C_FIELD(arg0,void**,0x4CC)!=0) {
- memcpy(M2C_FIELD(arg0,void**,0x4CC),(void*)out[0],out[1]);
- M2C_FIELD(arg0,s32*,0x4DC)=M2C_FIELD(arg0,s32*,0x4CC);
- M2C_FIELD(arg0,s32*,0x4E0)=out[1]; M2C_FIELD(arg0,s32*,0x4D8)=1;
- M2C_FIELD(*(void**)obj,void (**)(void*,s32,s32,s32*),0x18)(obj,1,0x7FFFFFFF,buf);
- M2C_FIELD(*(void**)obj,void (**)(void*,s32,s32*),0x20)(obj,0,buf);
- M2C_FIELD(*(void**)obj,void (**)(void*),0x14)(obj);
- return;
- }
- M2C_FIELD(arg0,s32*,0x4DC)=out[0]; mode=M2C_FIELD(arg0,s32*,8);
- M2C_FIELD(arg0,s32*,0x4E0)=out[1]; M2C_FIELD(arg0,s32*,0x4D8)=1;
- if(mode==2 || mode==6 || mode==8 || mode==10) flag=1; else flag=0;
- if(flag!=1 && M2C_FIELD(arg0,void**,0x4C0)!=0) fn_80280D10(M2C_FIELD(arg0,s32*,0x58),2,0,0);
-}
+void fn_8024EE30(void *arg0);
 
 #pragma use_lmw_stmw on
 #pragma cplusplus off
 void fn_8024EFDC(void *arg0,void *arg1,s32 *arg2,s32 *arg3);
 #pragma cplusplus reset
-void fn_8024EFDC(void *arg0,void *arg1,s32 *arg2,s32 *arg3) {
-extern s8 lbl_803CF0A8[];
-M2C_UNK fn_802868F8();
-void fn_802869A4(void*,s32*,s32*); void fn_802869D4(); s32 fn_8028910C(void*,s32);
-s32 *a=arg1; s32 data[38],x,y; s32 v; s32 *q; u8 *p; void *handle=M2C_FIELD(arg0,void**,0xC8);
-memset(data,0,0x98);
-switch(a[2]){case 1:v=1;break;case 2:v=2;break;case 3:v=3;break;default:fn_8024E658((s32)lbl_803CF0A8);v=3;break;}
-data[0]=v;fn_8024EA40(arg0,arg1,data);data[19]=a[15];
-fn_802869A4(M2C_FIELD(arg0,void**,0xC8),&x,&y);
-data[20]=x;data[21]=y;data[22]=0;data[23]=0;
-v=3;switch(M2C_FIELD(arg0,s32*,0xA8)){case 1:v=1;break;case 2:v=2;break;case 3:v=3;break;default:fn_8024E658((s32)(lbl_803CF0A8+0x26));break;}data[24]=v;
-v=1;switch(M2C_FIELD(arg0,s32*,0xAC)){case 1:v=1;break;case 2:v=2;break;case 3:v=3;break;default:fn_8024E658((s32)(lbl_803CF0A8+0x4C));break;}data[25]=v;
-data[26]=M2C_FIELD(arg0,s32*,0xB0);data[27]=M2C_FIELD(arg0,s32*,0xB4);data[28]=M2C_FIELD(arg0,s32*,0xB8);
-v=1;switch(M2C_FIELD(arg0,s32*,0xBC)){case 0:v=0;break;case 1:v=1;break;default:fn_8024E658((s32)(lbl_803CF0A8+0x6E));break;}data[29]=v;
-v=1;switch(M2C_FIELD(arg0,s32*,0xC0)){case 0:v=0;break;case 1:v=1;break;default:fn_8024E658((s32)(lbl_803CF0A8+0x6E));break;}data[30]=v;
-data[34]=a[40];data[35]=a[41];
-p=(u8*)arg0+(a[14]%8)*56;
-if(M2C_FIELD(p,s32*,0xE0)!=1)v=0;else v=M2C_FIELD(p,s32*,0xF8);
-v=v==1;if(a[40])v=fn_8028910C((void*)a[40],a[41])==1;data[36]=v;
-p=(u8*)arg0+(a[14]%8)*56;
-if(M2C_FIELD(p,s32*,0xE0)!=1)v=17;else v=M2C_FIELD(p,s32*,0x104);data[37]=v;
-v=M2C_FIELD(arg0,s32*,0x68);
-if(v==0){p=(u8*)arg0+(a[14]%8)*56;
-if(M2C_FIELD(p,s32*,0xE0)!=1)v=17;else v=M2C_FIELD(p,s32*,0x104);
-if(v!=-1){M2C_FIELD(arg0,s32*,0x6C)=v;q=(s32*)((u8*)arg0+0x6C);}else{M2C_FIELD(arg0,s32*,0x6C)=17;q=(s32*)((u8*)arg0+0x6C);}v=*q;
-}
-fn_802868F8(M2C_FIELD(arg0,s32*,0xC8),v);
-fn_802869D4(handle,data,arg2,arg3);
-}
+void fn_8024EFDC(void *arg0,void *arg1,s32 *arg2,s32 *arg3);
 
 #pragma use_lmw_stmw on
 #pragma cplusplus off
 void fn_8024F338(void *arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma cplusplus reset
-void fn_8024F338(void *arg0,s32 arg1,s32 arg2,s32 arg3) {
-extern s8 lbl_803CF0A8[];
-void fn_80287620(s32,void*,s32,s32*,u32,u32,s32,s32);
-void fn_80286FCC(void*,s32);
-void fn_80287008(void*,void*,void*);
-M2C_UNK fn_802868F8();
-void fn_802869A4(void*,s32*,s32*); void fn_802869D4(); s32 fn_8028910C(void*,s32);
-s32 *a=(s32*)arg1; s32 data[38],output[26],y,x; s32 v; s32 *q; u8 *p; s32 start,size; void *handle;
-size=a[4]; start=a[3]; handle=M2C_FIELD(arg0,void**,0xC8);
-memset(data,0,0x98);
-switch(a[2]){case 1:v=1;break;case 2:v=2;break;case 3:v=3;break;default:fn_8024E658((s32)lbl_803CF0A8);v=3;break;}
-data[0]=v;fn_8024EA40(arg0,(void*)arg1,data);data[19]=a[15];
-fn_802869A4(M2C_FIELD(arg0,void**,0xC8),&x,&y);
-data[20]=x;data[21]=y;data[22]=0;data[23]=0;
-v=3;switch(M2C_FIELD(arg0,s32*,0xA8)){case 1:v=1;break;case 2:v=2;break;case 3:v=3;break;default:fn_8024E658((s32)(lbl_803CF0A8+0x26));break;}data[24]=v;
-v=1;switch(M2C_FIELD(arg0,s32*,0xAC)){case 1:v=1;break;case 2:v=2;break;case 3:v=3;break;default:fn_8024E658((s32)(lbl_803CF0A8+0x4C));break;}data[25]=v;
-data[26]=M2C_FIELD(arg0,s32*,0xB0);data[27]=M2C_FIELD(arg0,s32*,0xB4);data[28]=M2C_FIELD(arg0,s32*,0xB8);
-v=1;switch(M2C_FIELD(arg0,s32*,0xBC)){case 0:v=0;break;case 1:v=1;break;default:fn_8024E658((s32)(lbl_803CF0A8+0x6E));break;}data[29]=v;
-v=1;switch(M2C_FIELD(arg0,s32*,0xC0)){case 0:v=0;break;case 1:v=1;break;default:fn_8024E658((s32)(lbl_803CF0A8+0x6E));break;}data[30]=v;
-data[34]=a[40];data[35]=a[41];
-p=(u8*)arg0+(a[14]%8)*56;
-if(M2C_FIELD(p,s32*,0xE0)!=1)v=0;else v=M2C_FIELD(p,s32*,0xF8);
-v=v==1;if(a[40])v=fn_8028910C((void*)a[40],a[41])==1;data[36]=v;
-p=(u8*)arg0+(a[14]%8)*56;
-if(M2C_FIELD(p,s32*,0xE0)!=1)v=17;else v=M2C_FIELD(p,s32*,0x104);data[37]=v;
-v=M2C_FIELD(arg0,s32*,0x68);
-if(v==0){p=(u8*)arg0+(a[14]%8)*56;
-if(M2C_FIELD(p,s32*,0xE0)!=1)v=17;else v=M2C_FIELD(p,s32*,0x104);
-if(v!=-1){M2C_FIELD(arg0,s32*,0x6C)=v;q=(s32*)((u8*)arg0+0x6C);}else{M2C_FIELD(arg0,s32*,0x6C)=17;q=(s32*)((u8*)arg0+0x6C);}v=*q;
-}
-fn_802868F8(M2C_FIELD(arg0,s32*,0xC8),v);
-fn_80287620((s32)handle,data,arg2,output,0,0,start,size);
-fn_80286FCC(handle,arg3);
-fn_80287008(handle,data,output);
-}
+void fn_8024F338(void *arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
@@ -10783,4 +10573,4 @@ s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 /* .rodata of this file (0x803CEA50-0x803CF5A0), in ROM order; after the code so that the functions see only their extern declarations */
 const char lbl_803CEA50[0x320] = "E1122629 mwPlySetFrmSync: handle is invalid.\0E2010801 mwPlyGetFrmSync: handle is invalid.\0E410131 mwPlyGetFrm: handle is invalid.\0E4110902 Don't use another type get/rel frame API together.\0E1122614 mwPlyGetCurFrm: handle is invalid.\0E1122618 mwPlyIsNextFrmReady: handle is invalid.\0E05111910 mwl_convPtypeFromSFD : Invalid Ptype\0E201301 MWSFD: GetFps failed.\0E301271 mwsffrm_DecideFrmType() : Invalid Pstruct\0E05111911 mwl_convPtypeToSFD : Invalid Ptype\0E410132 mwPlyRelFrm: handle is invalid.\0E1122615 mwPlyRelCurFrm: handle is invalid.\0E3122201 mwPlyGetNextPicUsr: handle is invalid.\0E202231 mwPlyGetNumSkipDisp: handle is invalid.\0E7060504 SFH_Create return NULL.\0E7060505 SFH_Create return NULL.\0E409171 mwPlyGetNumRemainFrm: handle is invalid.\0E602201 mwPlyGetPlayingHdrInf: handle is invalid.";
 const char lbl_803CED70[0x338] = "E1122633 mwPlyEntryFname: handle is invalid.\0E10915B mwPlyEntryFname: fname is NULL.\0E204021: mwPlyEntryFname: Can't entry file'%s'\0E1122634 mwPlyStartSeamless: handle is invalid.\0E1122642 mwPlyLinkStm: handle is invalid.\0E1122641 mwPlySetLpFlg: handle is invalid.\0E1122630 mwPlyStartFnameLp: handle is invalid.\0E10915A mwPlyStartFnameLp: fname is NULL.\0E1122631 mwPlyReleaseLp: handle is invalid.\0E1122635 mwPlyReleaseSeamless: handle is invalid.\0E1122636 mwPlyEntryAfs: handle is invalid.\0E008311 mwPlyEntryAfs: can't entry pid=%d fid=%d\0E1122632 mwPlyStartAfsLp: handle is invalid.\0E407023 mwPlyEntryFnameRange: handle is invalid.\0E407024 mwPlyStartFnameRangeLp: handle is invalid.\0E1122637 mwPlyGetSlFname: handle is invalid.\0E10821B : Invalid value of stm_no : %d\0%08x.%08x\0E05080801 framerate of movie is invalid.\0\0\0\0";
-__declspec(section ".rodata") s8 lbl_803CF0A8[0x4F8] = "E201184 MwsfdBufFmt value is invalid.\0E301272 picture_structure is invalid.\0E301273 chroma_format is invalid.\0E301274 chromapos is invalid.\0E2011911 mwPlyFxCnvFrmZ16: handle is invalid.\0E2011912 mwPlyFxCnvFrmZ16: getfrm is failed.\0E2011913 mwPlyFxCnvFrmZ32: handle is invalid.\0E2011914 mwPlyFxCnvFrmZ32: getfrm is failed.\0E201214 mwPlyFxSetCompoMode: handle is invalid.\0E204011 mwPlyFxSetCompoMode: COMPO_Z needs setting in MWPLY Creation.\0E204012 mwPlyFxSetCompoMode: COMPO_AUTO needs setting in MWPLY Creation.\0E2011915 mwPlyFxGetCompoMode: handle is invalid.\0E306091 MWSFSFX_SetOutBufSize: handle is invalid.\0E307092 mwPlyFxGetOutBufPitchHeight: handle is invalid.\0E2011918 mwPlyFxSetOutZscale: handle is invalid.\0E2011919 mwPlyFxGetOutZscale: handle is invalid.\0E2011920 mwPlyFxSetOutZoffset: handle is invalid.\0E2011921 mwPlyFxGetOutZoffset: handle is invalid.\0E201211 mwPlyCreate: can't create AddInfSJ\0SFXINFS\0SFXINFE\0CRITAGS\0CRITAGE\0W2121001 mwPlyAttachAddInfBuf(): bufsize is short.\0E202283 MWSFD_MakeTblZ16: handle is invalid.\0E202284 MWSFD_MakeTblZ16: getfrm is failed.\0E202285 MWSFD_MakeTblZ32: handle is invalid.\0E202286 MWSFD_MakeTblZ32: getfrm is failed.\0E404010 mwPlySetCnvBottomUp: handle is invalid.\0E404011 mwPlyGetCnvBottomUp: handle is invalid.\0\0\0\0\0\0";
+extern s8 lbl_803CF0A8[0x4F8];

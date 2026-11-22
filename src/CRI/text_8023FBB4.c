@@ -1,15 +1,15 @@
-/* Functions from 0x8023FBB4 to 0x80240194, a part of text_8023FBB4.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x8023FBB4 to 0x8023FCAC, a part of text_8023FBB4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* .bss of this file (0x80456270-0x8045AB88), in ROM order; the first two are used only by text_8023ED88.c, whose code
    shows they are not its own (defining them there changes its code) */
 #pragma push
 #pragma sdata_threshold 0
-s32 lbl_80456270[2] = {0};
-u8 lbl_80456278[0x100] = {0};
+extern s32 lbl_80456270[2];
+extern u8 lbl_80456278[0x100];
 s32 lbl_80456378[1] = {0};
 s32 lbl_8045637C[0x41] = {0};
-s32 lbl_80456480[2] = {0};
-u8 lbl_80456488[0x4700] = {0};
+extern s32 lbl_80456480[2];
+extern u8 lbl_80456488[0x4700];
 #pragma pop
 
 
@@ -1245,9 +1245,9 @@ typedef struct HookState {
 } HookState;
 extern HookState lbl_80460E38;
 extern HookState lbl_80460E38Def;
-static s32 lbl_80460E48[0x46];
+extern s32 lbl_80460E48[0x46];
 static struct HookSlot s_slots[8][6];
-static HookCallback lbl_804611A0[8];
+extern HookCallback lbl_804611A0[8];
 static s32 s_running[8];
 static s32 s_counts[8];
 static inline void HookReportInvoke(void *report, void *message) {
@@ -4076,18 +4076,7 @@ void fn_8023FCAC(void);
 #pragma cplusplus off
 void fn_8023FCAC(void);
 #pragma cplusplus reset
-void fn_8023FCAC(void) {
-void fn_80240C10(void *);
-void fn_80240C14(void *);
-M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-extern const s32 lbl_803CD5A8[];
-s32 lock;
-s32 version = *(volatile s32 *)lbl_803CD5A8;
-fn_80240C10(&lock);
-if(lbl_80456480[0]==0) { memset(lbl_80456488,0,0x4700); fn_8023FBB4(0,0); }
-lbl_80456480[0]++;
-fn_80240C14(&lock);
-}
+void fn_8023FCAC(void);
 #pragma optimization_level reset
 
 #pragma cplusplus off
@@ -4099,97 +4088,19 @@ void fn_8023FD20(void);
 #pragma cplusplus off
 void fn_8023FD20(void);
 #pragma cplusplus reset
-void fn_8023FD20(void) {
-    void fn_80240C10(void *);
-    void fn_80240C14(void *);
-    M2C_UNK fn_80240328(u8 *);
-    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    s32 lock[4];
-    u8 *p;
-    s32 i;
-
-    fn_80240C10(lock);
-    if (--lbl_80456480[0] == 0) {
-        p = lbl_80456488;
-        for (i = 0; i < 0x20; i++) {
-            if ((s32) *p == 1) {
-                fn_80240328(p);
-            }
-            p += 0x238;
-        }
-        memset(lbl_80456488, 0, 0x4700);
-        fn_8023FBB4(0, 0);
-    }
-    fn_80240C14(lock);
-}
+void fn_8023FD20(void);
 
 #pragma cplusplus on
 struct W8023FDC0 { s32 v; };
 static inline W8023FDC0 One8023FDC0() { W8023FDC0 w; w.v = 1; return w; }
-extern "C" void fn_8023FDC0(void *arg) {
-    extern u8 lbl_803CD5B0[88];
-    u32 strlen(s8 *);
-    u8 *arg0 = (u8 *)arg;
-    u8 *e;
-    s8 *name;
-    u32 len;
-    u32 sum;
-    u32 i;
-
-    e = arg0 + (M2C_FIELD(arg0, s32 *, 0x20) << 5);
-    if (M2C_FIELD(arg0, s32 *, 0x24) > 0) {
-        fn_8022F270(M2C_FIELD(arg0, void **, 0x28));
-        fn_8022EDE4(M2C_FIELD(arg0, s32 *, 0x28));
-        name = M2C_FIELD(e, s8 **, 0x3C);
-        len = strlen(name);
-        sum = 0;
-        for (i = 0; i < len; i++) {
-            sum += (u8)name[i];
-        }
-        if (sum != M2C_FIELD(e, u32 *, 0x40)) {
-            fn_8023FBE8((const char *)lbl_803CD5B0, name);
-            return;
-        }
-        fn_8022ECA4(M2C_FIELD(arg0, void **, 0x28), (s32)name, M2C_FIELD(e, s32 *, 0x44), M2C_FIELD(e, s32 *, 0x48), (s64)M2C_FIELD(e, s32 *, 0x4C) << 11);
-        fn_8022F418(M2C_FIELD(arg0, s32 *, 0x28), M2C_FIELD(e, s32 *, 0x4C));
-        M2C_FIELD(arg0, s32 *, 0x2C) = M2C_FIELD(e, s32 *, 0x4C);
-        M2C_FIELD(e, s32 *, 0x54) = 0;
-        M2C_FIELD(arg0, u8 *, 2) = 0;
-        fn_8022FCC0(M2C_FIELD(arg0, void **, 0x28), M2C_FIELD(arg0, s32 *, 0x14), M2C_FIELD(arg0, s32 *, 0x18));
-        fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
-        fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
-        if (One8023FDC0().v) { M2C_FIELD(arg0, s8 *, 2) = 1; }
-        M2C_FIELD(e, u32 *, 0x50) = 1;
-    }
-}
+extern "C" void fn_8023FDC0(void *arg);
 #pragma cplusplus reset
 s32 fn_802404C0(s32,s32,s32,s32,s32);
 Ret80240B80 fn_80240B80();
 #pragma use_lmw_stmw on
 typedef struct CriEnt8023FF6C { u8 pad[0x3c]; s32 a; s32 x40; s32 b; s32 c; s32 d; } CriEnt8023FF6C;
 typedef struct CriHn8023FF6C { u8 x0; u8 busy; u8 x2; s8 mode; u8 pad[0x1c]; s32 idx; s32 cnt; s32 hn; } CriHn8023FF6C;
-void fn_8023FF6C(void *arg) {
-    s32 a, b, c, d;
-    CriHn8023FF6C *h;
-    CriEnt8023FF6C *e;
-    a = 0; b = 0; c = 0; d = 0;
-    h = arg;
-    if (h->hn) {
-        if (h->mode == 1) {
-            e = (CriEnt8023FF6C *)((u8 *)h + (h->idx << 5));
-            a = e->a; b = e->b; c = e->c; d = e->d;
-        }
-        h->cnt--;
-        h->idx = (h->idx + 1) % 16;
-        if (h->cnt <= 0) {
-            fn_80240B80();
-            h->busy = 1;
-        }
-        if (h->mode == 1) {
-            fn_802404C0((s32)h, a, b, c, d);
-        }
-    }
-}
+void fn_8023FF6C(void *arg);
 #pragma use_lmw_stmw reset
 #pragma cplusplus off
 void fn_80240038(u8 *arg0);
@@ -4200,34 +4111,7 @@ void fn_80240038(u8 *arg0);
 #pragma cplusplus off
 void fn_80240038(u8 *arg0);
 #pragma cplusplus reset
-void fn_80240038(u8 *arg0) {
-void fn_8023FDC0(void *);
-extern u8 lbl_803CD5B0[88];
-u8 *ent;
-if ((s32)M2C_FIELD(arg0,u8*,4) != 1 && (s32)M2C_FIELD(arg0,u8*,1) == 2 && M2C_FIELD(arg0,s32*,0x24) > 0) {
-ent = arg0 + (M2C_FIELD(arg0,s32*,0x20) << 5);
-if (M2C_FIELD(ent,s32*,0x50) == 1) {
-if (M2C_FIELD(arg0,void**,0x28) == 0) {
-fn_8023FBE8((const char *)(lbl_803CD5B0 + 0x40));
-} else {
-switch (fn_8022F074(M2C_FIELD(arg0,void**,0x28))) {
-case 4:
-M2C_FIELD(arg0,u8*,1) = 3;
-break;
-case 2:
-M2C_FIELD(ent,s32*,0x54) = fn_8022F108(M2C_FIELD(arg0,void**,0x28));
-break;
-case 3:
-M2C_FIELD(ent,s32*,0x54) = M2C_FIELD(arg0,s32*,0x2C);
-M2C_FIELD(ent,s32*,0x50) = 2;
-break;
-}
-}
-}
-if (M2C_FIELD(arg0 + (M2C_FIELD(arg0,s32*,0x20) << 5),s32*,0x50) == 2) fn_8023FF6C(arg0);
-if (M2C_FIELD(arg0 + (M2C_FIELD(arg0,s32*,0x20) << 5),s32*,0x50) == 0) fn_8023FDC0(arg0);
-}
-}
+void fn_80240038(u8 *arg0);
 
 #pragma use_lmw_stmw reset
 
@@ -4240,17 +4124,7 @@ s32 fn_80240154(s32 arg0);
 #pragma cplusplus off
 s32 fn_80240154(s32 arg0);
 #pragma cplusplus reset
-s32 fn_80240154(s32 arg0) {
-    void fn_80240C08(void);
-    void fn_80240C0C(void);
-    M2C_UNK fn_80240194(s32);
-    s32 temp_r31;
-
-    fn_80240C08();
-    temp_r31 = fn_80240194(arg0);
-    fn_80240C0C();
-    return temp_r31;
-}
+s32 fn_80240154(s32 arg0);
 
 #pragma cplusplus on
 extern "C" void fn_80240C10(void *);
@@ -10974,10 +10848,10 @@ s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma cplusplus reset
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
-static u8 lbl_804552B8[12];
+extern u8 lbl_804552B8[12];
 static u8 lbl_804552C4s[12];
 
 /* .rodata of this file (0x803CD578-0x803CD608), in ROM order; after the code so that the functions see only their extern declarations */
-const char lbl_803CD578[0x2E] = "\nLSC/WII Ver.2.30 Build:Oct 28 2009 21:11:24\n";
-__declspec(section ".rodata") const s32 lbl_803CD5A8[2] = { (s32)lbl_803CD578, 0 };
-__declspec(section ".rodata") u8 lbl_803CD5B0[0x58] = "E0013: '%s' is different from entry file name.(LSC_ExecServer)\n\0E0007: lsc->fp=NULL\n\0\0\0";
+extern const char lbl_803CD578[0x2E];
+extern const s32 lbl_803CD5A8[2];
+extern u8 lbl_803CD5B0[0x58];

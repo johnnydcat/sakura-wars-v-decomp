@@ -7,7 +7,7 @@ Ptr80255570 lbl_80471DE8 = {0};
 Ptr80255570 lbl_80471DF4 = {0};
 s32 lbl_80471E00[1] = {0};
 s32 *lbl_80471E04[3] = {0};
-void *lbl_80471E10[6] = {0};  /* used by text_802559F8.c, whose pool_data .bss starts after it */
+extern void *lbl_80471E10[6];  /* used by text_802559F8.c, whose pool_data .bss starts after it */
 
 extern u8 lbl_8046E730[];
 extern u8 lbl_8046E740[];
@@ -9746,4 +9746,257 @@ extern s32 lbl_8048A02C;
 #pragma fp_relaxed on
 #pragma fp_contract on
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
+#pragma pop
+
+/* ---- moved from CRI/text_802559F8.c ---- */
+#pragma push
+#pragma use_lmw_stmw on
+#pragma dont_inline reset
+#pragma always_inline reset
+#pragma optimization_level reset
+#pragma cplusplus off
+s32 fn_802559F8(void *arg0);
+s32 fn_80255EA0(void *arg0);
+void fn_80255FE8(s32 arg0);
+void fn_80256028();
+void fn_80256028(void *arg0);
+void fn_80256080(void *arg0);
+void fn_802560C0(void *arg0);
+void fn_8025A3C4(s32 *arg0);
+M2C_UNK fn_8025F7F0(s32 *arg0);
+#pragma cplusplus reset
+s32 fn_802559F8(void *arg0) {
+    typedef s32 (*CreateFn)(void *, void *);
+    typedef void (*BindFn)(s32, s32);
+    s32 h0, h1, h2, h3, h4, h5;
+    CriZeroSub559F8 *b;
+    u8 *desc;
+    s32 i;
+
+    b = &((CriZeroObj559F8 *) arg0)->sub;
+    /* dead store (overwritten by the first loop): keeps b in a register with a known
+       offset, so the loads below are scheduled above the last zero stores */
+    *(void **) arg0 = b;
+    for (i = 0; i < 17; i++) {
+        ((CriZeroObj559F8 *) arg0)->first[i] = 0;
+    }
+    for (i = 0; i < 17; i++) {
+        ((CriZeroObj559F8 *) arg0)->sub.pre[i] = 0;
+    }
+    for (i = 0; i < 18; i++) {
+        b->arr[i] = 0;
+    }
+    for (i = 0; i < 16; i++) {
+        b->arr[18 + i] = 0;
+    }
+    for (i = 0; i < 8; i++) {
+        b->arr[34 + i] = 0;
+    }
+    for (i = 0; i < 8; i++) {
+        b->arr[42 + i] = 0;
+    }
+    for (i = 0; i < 8; i++) {
+        b->arr[50 + i] = 0;
+    }
+    for (i = 0; i < 4; i++) {
+        b->arr[58 + i] = 0;
+    }
+    desc = (u8 *) arg0 + 0x9C4;
+    M2C_FIELD(desc, s32 *, 0x24) = M2C_FIELD(arg0, s32 *, 0xC8C);
+    M2C_FIELD(desc, void **, 0x20) = (u8 *) arg0 + 0x300;
+    M2C_FIELD(desc, s32 *, 0x30) = 0;
+    M2C_FIELD(desc, s32 *, 0x2C) = M2C_FIELD(arg0, s32 *, 0xD4C);
+    M2C_FIELD(desc, void **, 0x28) = (u8 *) arg0 + 0xCF0;
+    M2C_FIELD(desc, s32 *, 0x1C) = M2C_FIELD(arg0, s32 *, 0xD0C);
+    h0 = M2C_FIELD(arg0, CreateFn *, 0xD3C)(arg0, desc);
+    M2C_FIELD(desc, s32 *, 0x1C) = M2C_FIELD(arg0, s32 *, 0xD10);
+    h1 = M2C_FIELD(arg0, CreateFn *, 0xD3C)(arg0, desc);
+    M2C_FIELD(desc, s32 *, 0x1C) = M2C_FIELD(arg0, s32 *, 0xD14);
+    h2 = M2C_FIELD(arg0, CreateFn *, 0xD3C)(arg0, desc);
+    M2C_FIELD(desc, s32 *, 0x1C) = M2C_FIELD(arg0, s32 *, 0xD18);
+    h3 = M2C_FIELD(arg0, CreateFn *, 0xD3C)(arg0, desc);
+    M2C_FIELD(desc, s32 *, 0x2C) = M2C_FIELD(arg0, s32 *, 0xD50);
+    M2C_FIELD(desc, void **, 0x28) = (u8 *) arg0 + 0xCF4;
+    M2C_FIELD(desc, s32 *, 0x1C) = M2C_FIELD(arg0, s32 *, 0xD1C);
+    h4 = M2C_FIELD(arg0, CreateFn *, 0xD3C)(arg0, desc);
+    M2C_FIELD(desc, void **, 0x28) = (u8 *) arg0 + 0xCF8;
+    M2C_FIELD(desc, s32 *, 0x1C) = M2C_FIELD(arg0, s32 *, 0xD20);
+    h5 = M2C_FIELD(arg0, CreateFn *, 0xD3C)(arg0, desc);
+    M2C_FIELD(arg0, BindFn *, 0xC84)(M2C_FIELD(arg0, s32 *, 0xD0C), h0);
+    M2C_FIELD(arg0, BindFn *, 0xC84)(M2C_FIELD(arg0, s32 *, 0xD10), h1);
+    M2C_FIELD(arg0, BindFn *, 0xC84)(M2C_FIELD(arg0, s32 *, 0xD14), h2);
+    M2C_FIELD(arg0, BindFn *, 0xC84)(M2C_FIELD(arg0, s32 *, 0xD18), h3);
+    M2C_FIELD(arg0, BindFn *, 0xC84)(M2C_FIELD(arg0, s32 *, 0xD1C), h4);
+    M2C_FIELD(arg0, BindFn *, 0xC84)(M2C_FIELD(arg0, s32 *, 0xD20), h5);
+    return 0;
+}
+
+#pragma cplusplus off
+s32 fn_80255EA0(void *arg0);
+#pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_80255EA0(void *arg0);
+#pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_80255EA0(void *arg0);
+#pragma cplusplus reset
+s32 fn_80255EA0(void *arg0) {
+    u8 *p;
+    s32 *r;
+    s32 mask2;
+    u8 *ctx;
+    s32 mask;
+    s32 i;
+    s32 res[6];
+
+    ctx = (u8 *)arg0 + 0x9C4;
+    r = res;
+    p = arg0;
+    i = 0;
+    M2C_FIELD(ctx, s32 *, 0x24) = M2C_FIELD(arg0, s32 *, 0xC8C);
+    M2C_FIELD(ctx, void **, 0x20) = (u8 *)arg0 + 0x340;
+    M2C_FIELD(ctx, s32 *, 0x30) = 1;
+    for (mask = M2C_FIELD(arg0, s32 *, 0xCEC) << 2; i < 6; i++) {
+        if (mask < 0) {
+            M2C_FIELD(ctx, s32 *, 0x1C) = M2C_FIELD(p, s32 *, 0xD0C);
+            *r = M2C_FIELD(arg0, s32 (**)(void *, void *), 0xD40)(arg0, ctx);
+        }
+        mask <<= 1;
+        p += 4;
+        r++;
+    }
+    if ((mask2 = M2C_FIELD(arg0, s32 *, 0xCEC) << 2) < 0) M2C_FIELD(arg0, void (**)(s32, s32), 0xC84)(M2C_FIELD(arg0, s32 *, 0xD0C), res[0]);
+    if ((mask2 <<= 1) < 0) M2C_FIELD(arg0, void (**)(s32, s32), 0xC84)(M2C_FIELD(arg0, s32 *, 0xD10), res[1]);
+    if ((mask2 <<= 1) < 0) M2C_FIELD(arg0, void (**)(s32, s32), 0xC84)(M2C_FIELD(arg0, s32 *, 0xD14), res[2]);
+    if ((mask2 <<= 1) < 0) M2C_FIELD(arg0, void (**)(s32, s32), 0xC84)(M2C_FIELD(arg0, s32 *, 0xD18), res[3]);
+    if ((mask2 <<= 1) < 0) M2C_FIELD(arg0, void (**)(s32, s32), 0xC84)(M2C_FIELD(arg0, s32 *, 0xD1C), res[4]);
+    if ((mask2 <<= 1) < 0) M2C_FIELD(arg0, void (**)(s32, s32), 0xC84)(M2C_FIELD(arg0, s32 *, 0xD20), res[5]);
+    return 0;
+}
+
+#pragma cplusplus off
+void fn_80255FE8(s32 arg0);
+#pragma cplusplus reset
+#pragma cplusplus off
+void fn_80255FE8(s32 arg0);
+#pragma cplusplus reset
+#pragma cplusplus off
+void fn_80255FE8(s32 arg0);
+#pragma cplusplus reset
+void fn_80255FE8(s32 arg0) {
+    void fn_80256028();
+    void fn_8025A3C4();
+    M2C_UNK fn_8025F7F0();
+    fn_8025A3C4(arg0 + 0xA4C);
+    fn_8025F7F0(arg0 + 0xA4C);
+    fn_80256028(arg0);
+}
+
+#pragma push
+#pragma cplusplus off
+void fn_80256028();
+#pragma cplusplus reset
+#pragma cplusplus off
+void fn_80256028(void *arg0);
+#pragma cplusplus reset
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma cplusplus off
+void fn_80256028(void *arg0);
+#pragma cplusplus reset
+#pragma cplusplus off
+void fn_80256028(void *arg0);
+#pragma cplusplus reset
+void fn_80256028(void *arg0) {
+    s32 mode;
+    s32 *base;
+    s32 *p;
+    s32 buffer;
+
+    mode = 4;
+    base = (s32 *)((u8 *)arg0 + 0xAD4);
+    p = base + 1;
+    buffer = (s32)((u8 *)arg0 + 0x380);
+    if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) {
+        mode = -1;
+    }
+    *base = mode;
+    p[0] = buffer;
+    p[2] = buffer;
+    p[4] = buffer;
+    p[6] = buffer;
+    p[8] = buffer;
+    p[10] = buffer;
+    p[1] = 8;
+    p[3] = 8;
+    p[5] = 8;
+    p[7] = 8;
+    p[9] = 8;
+    p[11] = 8;
+}
+#pragma pop
+#pragma global_optimizer off
+#pragma push
+#pragma cplusplus off
+void fn_80256080(void *arg0);
+#pragma cplusplus reset
+#pragma cplusplus off
+void fn_80256080(void *arg0);
+#pragma cplusplus reset
+#pragma cplusplus off
+void fn_80256080(void *arg0);
+#pragma cplusplus reset
+void fn_80256080(void *arg0) {
+    s32 mode;
+    s32 *base;
+    s32 *p;
+    s32 height;
+    s32 width;
+
+    mode = 4;
+    base = (s32 *)((u8 *)arg0 + 0xAA0);
+    p = base + 1;
+    if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) {
+        mode = -1;
+    }
+    height = M2C_FIELD(arg0, s16 *, 0xC0E);
+    width = M2C_FIELD(arg0, s16 *, 0xC0C);
+    *base = mode;
+    p[1] = width;
+    p[3] = width;
+    p[5] = height;
+    p[7] = height;
+    p[9] = height;
+    p[11] = height;
+}
+#pragma pop
+
+#pragma cplusplus off
+void fn_802560C0(void *arg0);
+#pragma cplusplus reset
+#pragma cplusplus off
+void fn_802560C0(void *arg0);
+#pragma cplusplus reset
+#pragma cplusplus off
+void fn_802560C0(void *arg0);
+#pragma cplusplus reset
+void fn_802560C0(void *arg0) {
+    s32 var_r4;
+
+    var_r4 = 4;
+    if ((s32) M2C_FIELD(arg0, s32 *, 0xB24) == 0) {
+        var_r4 = -1;
+    }
+    M2C_FIELD(arg0, s32 *, 0xAD4) = var_r4;
+    M2C_FIELD(arg0, s32 *, 0xAA0) = var_r4;
+}
+#pragma pop
+/* ---- end of moved functions ---- */
+/* ---- data moved from CRI/text_802559F8.c ---- */
+#pragma push
+#pragma sdata_threshold 0
+#pragma sbss_threshold 0
+__declspec(section ".rodata") s32 lbl_803D1318[2] = { (s32) fn_802559F8, (s32) fn_80255EA0 };
 #pragma pop

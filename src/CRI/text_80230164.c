@@ -7,6 +7,27 @@ typedef struct CriMode56080 { s32 value; } CriMode56080;
 
 #pragma push
 #pragma dont_inline off
+
+/* ---- moved from CRI/text_8022FF4C.c ---- */
+#pragma cplusplus off
+s32 fn_80230104(s32 arg0, s32 arg1, s32 arg2);
+s32 fn_80230164(s32 arg0, s32 arg1, s32 arg2);
+void fn_802371E4(void);
+void fn_802371E8(void);
+#pragma cplusplus reset
+s32 fn_80230104(s32 arg0, s32 arg1, s32 arg2) {
+    void fn_802371E4(void);
+    void fn_802371E8(void);
+    s32 fn_80230164(s32, s32, s32);
+    s32 temp_r31;
+
+    fn_802371E4();
+    temp_r31 = fn_80230164(arg0, arg1, arg2);
+    fn_802371E8();
+    return temp_r31;
+}
+/* ---- end of moved functions ---- */
+
 static inline void CriResetBlockE92C(void *p) {
     s32 *words = (s32*)p;
     words[0]=0; words[1]=0; words[2]=0; words[3]=0;
@@ -3473,28 +3494,7 @@ void fn_80232418(void *arg0, s32 arg1) {
 #pragma cplusplus off
 void fn_80232460(void *arg0);
 #pragma cplusplus reset
-void fn_80232460(void *arg0) {
-    extern void fn_80232500(void *);
-    s32 temp_r31;
-    s32 self;
-    void *temp_r29;
-    s32 temp_r28;
-    s32 temp_r27;
-
-    self = (s32) arg0;
-    temp_r29 = M2C_FIELD(self, void **, 4);
-    temp_r28 = fn_8022E66C(temp_r29);
-    temp_r27 = fn_8022E674(temp_r29);
-    temp_r31 = fn_8022E690(temp_r29);
-    fn_8022E770(temp_r29);
-    fn_8022E624(temp_r29, 0);
-    temp_r31 -= temp_r28;
-    M2C_FIELD(self, s32 *, 0x90) = temp_r31;
-    fn_8022E61C(temp_r29, temp_r31);
-    fn_8022E62C(temp_r29, temp_r27);
-    fn_8022E5E8(temp_r29, temp_r28);
-    fn_8022E610(temp_r29, (s32) fn_80232500, self);
-}
+void fn_80232460(void *arg0);
 
 #pragma use_lmw_stmw on
 void fn_80232500(void *arg0);

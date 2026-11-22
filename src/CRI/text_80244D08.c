@@ -1,4 +1,4 @@
-/* Functions from 0x80244D08 to 0x802464B0, a part of text_8023D288.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x80244D08 to 0x80245F84, a part of text_80244D08.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
 
@@ -5859,37 +5859,7 @@ s32 fn_80245F84(s32 arg0, s32 arg1, s16 *arg2, void *a3, void *a4, void *a5, voi
 #pragma cplusplus off
 s32 fn_80245F84(s32 arg0, s32 arg1, s16 *arg2, void *a3, void *a4, void *a5, void *a6, void *a7, void *a8, void *aC, void *a10);
 #pragma cplusplus reset
-s32 fn_80245F84(s32 arg0, s32 arg1, s16 *arg2, void *a3, void *a4, void *a5, void *a6, void *a7, void *a8, void *aC, void *a10) {
- s8 *arg3=a3, *arg4=a4;
- s8 *arg5=a5,*arg6=a6;
- s32 *arg7=a7,*arg_sp8=a8,*arg_spC=aC;
- s16 *arg_sp10=a10;
- u8 type;
- *arg2=M2C_FIELD(arg0,u8 *,7)*16;
- *arg6=(M2C_FIELD(arg0,u8 *,9)&3)+1;
- *arg7=M2C_FIELD(arg0,u16 *,0x2A);
- type=M2C_FIELD(arg0,u8 *,8);
- if((u32)(type-2)>1) {
- switch(type) {
- case 0:
- *arg4=16; *arg5=(s8)*arg6*2; *arg_spC=1;
- *arg_sp8=M2C_FIELD(arg0,s32 *,0xC)/2;
- *arg_sp10=0; break;
- case 1:
- *arg4=8; *arg5=*arg6; *arg_spC=1;
- *arg_sp8=M2C_FIELD(arg0,s32 *,0xC);
- *arg_sp10=1; break;
- }
- } else {
- *arg4=4; *arg5=*arg6; *arg_spC=2;
- *arg_sp8=M2C_FIELD(arg0,s32 *,0xC)*2;
- *arg_sp10=2;
- }
- *arg5=2; *arg_spC=1;
- *arg_sp8=M2C_FIELD(arg0,s32 *,0xC)/2;
- *arg4=16; *arg3=-1;
- return 0;
-}
+s32 fn_80245F84(s32 arg0, s32 arg1, s16 *arg2, void *a3, void *a4, void *a5, void *a6, void *a7, void *a8, void *aC, void *a10);
 #pragma pop
 
 #pragma push
@@ -5905,29 +5875,7 @@ s32 fn_802460A4(Unk80236408 *arg0,s32 arg1,s32 arg2);
 #pragma cplusplus off
 s32 fn_802460A4(Unk80236408 *arg0,s32 arg1,s32 arg2);
 #pragma cplusplus reset
-s32 fn_802460A4(Unk80236408 *arg0,s32 arg1,s32 arg2) {
-s16 value;
-arg0->unk2=1;
-if(fn_80245F84(arg1,arg2,&value,&arg0->unkC,&arg0->unkD,&arg0->unkF,&arg0->unkE,&arg0->unk14,&arg0->unk18,&arg0->unk10,&arg0->unk9C)<0) return 0;
-arg0->unk1C=0;
-arg0->unk26=0;
-arg0->unk24=0;
-arg0->unk34=0;
-arg0->unk30=0;
-arg0->unk2C=0;
-arg0->unk28=0;
-arg0->unk20=0;
-arg0->unk50=arg0->unkE;
-arg0->unk54=arg0->unkF;
-arg0->unk58=arg0->unk10;
-arg0->unk5C=arg0->unk3C;
-arg0->unk60=arg0->unk40;
-arg0->unk64=arg0->unk44;
-arg0->unk8C=0;
-arg0->unk88=0;
-arg0->unk98=2;
-return value;
-}
+s32 fn_802460A4(Unk80236408 *arg0,s32 arg1,s32 arg2);
 #pragma pop
 
 #pragma pop
@@ -5952,34 +5900,7 @@ void fn_80246190(void *arg0);
 #pragma cplusplus off
 void fn_80246190(void *arg0);
 #pragma cplusplus reset
-void fn_80246190(void *arg0) {
- s32 fn_802335FC();
- u16 *src=M2C_FIELD(arg0,u16 **,0x48);
- u16 *left,*right;
- s32 offset;
- u16 *base;
- s32 i,n;
- if(M2C_FIELD(arg0,s32 *,4)==1 && fn_802335FC(M2C_FIELD(arg0,s32 *,8))==0){
- ((void (*)(s32,void *,void *,void *))M2C_FIELD(arg0,void **,0x78))(M2C_FIELD(arg0,s32 *,0x7C),&((s32 *)arg0)[26],&((s32 *)arg0)[27],&((s32 *)arg0)[28]);
- offset=M2C_FIELD(arg0,s32 *,0x68);
- n=M2C_FIELD(arg0,s32 *,0x60)-offset;
- if(n>M2C_FIELD(arg0,s32 *,0x6C)) n=M2C_FIELD(arg0,s32 *,0x6C);
- if(n>M2C_FIELD(arg0,s32 *,0x4C)) n=M2C_FIELD(arg0,s32 *,0x4C);
- base=M2C_FIELD(arg0,u16 **,0x5C);
- left=base+offset;
- if(M2C_FIELD(arg0,s8 *,0xE)==2){
- right=base+(M2C_FIELD(arg0,s32 *,0x64)+offset);
- for(i=0;i<n;i++){left[i]=src[i*2];right[i]=src[i*2+1];}
- }else{
- for(i=0;i<n;i++) left[i]=src[i];
- }
- { s32 bytes=n*2; s32 channels=M2C_FIELD(arg0,s8 *,0xE); M2C_FIELD(arg0,s32 *,0x90)=n; bytes = (u32)channels * (u32)bytes; M2C_FIELD(arg0,s32 *,4)=2; M2C_FIELD(arg0,s32 *,0x94)=bytes; }
- }
- if(M2C_FIELD(arg0,s32 *,4)==2){
- ((void (*)(s32,s32,s32))M2C_FIELD(arg0,void **,0x80))(M2C_FIELD(arg0,s32 *,0x84),M2C_FIELD(arg0,s32 *,0x94),M2C_FIELD(arg0,s32 *,0x90));
- M2C_FIELD(arg0,s32 *,4)=3;
- }
-}
+void fn_80246190(void *arg0);
 
 #pragma cplusplus off
 s32 fn_802464B0(void *arg0);

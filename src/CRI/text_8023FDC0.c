@@ -1,5 +1,16 @@
-/* Functions from 0x802464B0 to 0x802466FC, a part of text_802464B0.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x8023FDC0 to 0x80240194, a part of text_8023FBB4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* .bss of this file (0x80456270-0x8045AB88), in ROM order; the first two are used only by text_8023ED88.c, whose code
+   shows they are not its own (defining them there changes its code) */
+#pragma push
+#pragma sdata_threshold 0
+extern s32 lbl_80456270[2];
+extern u8 lbl_80456278[0x100];
+extern s32 lbl_80456378[1];
+extern s32 lbl_8045637C[0x41];
+extern s32 lbl_80456480[2];
+extern u8 lbl_80456488[0x4700];
+#pragma pop
 
 
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
@@ -1234,11 +1245,11 @@ typedef struct HookState {
 } HookState;
 extern HookState lbl_80460E38;
 extern HookState lbl_80460E38Def;
-
-
-
-
-
+extern s32 lbl_80460E48[0x46];
+static struct HookSlot s_slots[8][6];
+extern HookCallback lbl_804611A0[8];
+static s32 s_running[8];
+static s32 s_counts[8];
 static inline void HookReportInvoke(void *report, void *message) {
     ((void (*)(s32, void *))M2C_FIELD(report, s32 *, 0))(M2C_FIELD(report, s32 *, 4), message);
 }
@@ -4019,9 +4030,15 @@ void fn_8023FBB4(s32 arg0, s32 arg1);
 #pragma cplusplus off
 void fn_8023FBB4(s32 arg0, s32 arg1);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_8023FBB4(s32 arg0, s32 arg1);
+#pragma cplusplus reset
 void fn_8023FBB4(s32 arg0, s32 arg1);
 
 #pragma global_optimizer off
+#pragma cplusplus off
+void fn_8023FBE8(const char *fmt, ...);
+#pragma cplusplus reset
 #pragma cplusplus off
 void fn_8023FBE8(const char *fmt, ...);
 #pragma cplusplus reset
@@ -4038,6 +4055,9 @@ void fn_8023FCAC(void);
 #pragma cplusplus off
 void fn_8023FCAC(void);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_8023FCAC(void);
+#pragma cplusplus reset
 void fn_8023FCAC(void);
 #pragma optimization_level reset
 
@@ -4047,26 +4067,81 @@ void fn_8023FD20(void);
 #pragma cplusplus off
 void fn_8023FD20(void);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_8023FD20(void);
+#pragma cplusplus reset
 void fn_8023FD20(void);
 
 #pragma cplusplus on
-extern "C" void fn_8023FDC0(void *arg);
+struct W8023FDC0 { s32 v; };
+static inline W8023FDC0 One8023FDC0() { W8023FDC0 w; w.v = 1; return w; }
+extern "C" void fn_8023FDC0(void *arg) {
+    extern u8 lbl_803CD5B0[88];
+    u32 strlen(s8 *);
+    u8 *arg0 = (u8 *)arg;
+    u8 *e;
+    s8 *name;
+    u32 len;
+    u32 sum;
+    u32 i;
+
+    e = arg0 + (M2C_FIELD(arg0, s32 *, 0x20) << 5);
+    if (M2C_FIELD(arg0, s32 *, 0x24) > 0) {
+        fn_8022F270(M2C_FIELD(arg0, void **, 0x28));
+        fn_8022EDE4(M2C_FIELD(arg0, s32 *, 0x28));
+        name = M2C_FIELD(e, s8 **, 0x3C);
+        len = strlen(name);
+        sum = 0;
+        for (i = 0; i < len; i++) {
+            sum += (u8)name[i];
+        }
+        if (sum != M2C_FIELD(e, u32 *, 0x40)) {
+            fn_8023FBE8((const char *)lbl_803CD5B0, name);
+            return;
+        }
+        fn_8022ECA4(M2C_FIELD(arg0, void **, 0x28), (s32)name, M2C_FIELD(e, s32 *, 0x44), M2C_FIELD(e, s32 *, 0x48), (s64)M2C_FIELD(e, s32 *, 0x4C) << 11);
+        fn_8022F418(M2C_FIELD(arg0, s32 *, 0x28), M2C_FIELD(e, s32 *, 0x4C));
+        M2C_FIELD(arg0, s32 *, 0x2C) = M2C_FIELD(e, s32 *, 0x4C);
+        M2C_FIELD(e, s32 *, 0x54) = 0;
+        M2C_FIELD(arg0, u8 *, 2) = 0;
+        fn_8022FCC0(M2C_FIELD(arg0, void **, 0x28), M2C_FIELD(arg0, s32 *, 0x14), M2C_FIELD(arg0, s32 *, 0x18));
+        fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
+        fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
+        if (One8023FDC0().v) { M2C_FIELD(arg0, s8 *, 2) = 1; }
+        M2C_FIELD(e, u32 *, 0x50) = 1;
+    }
+}
 #pragma cplusplus reset
 s32 fn_802404C0(s32,s32,s32,s32,s32);
 Ret80240B80 fn_80240B80();
 #pragma use_lmw_stmw on
+typedef struct CriEnt8023FF6C { u8 pad[0x3c]; s32 a; s32 x40; s32 b; s32 c; s32 d; } CriEnt8023FF6C;
+typedef struct CriHn8023FF6C { u8 x0; u8 busy; u8 x2; s8 mode; u8 pad[0x1c]; s32 idx; s32 cnt; s32 hn; } CriHn8023FF6C;
 #pragma cplusplus off
-void fn_8023FF6C(void *arg0);
+void fn_8023FF6C(void *arg);
 #pragma cplusplus reset
-#pragma cplusplus off
-void fn_8023FF6C(void *arg0);
-#pragma cplusplus reset
-#pragma cplusplus off
-#pragma push
-#pragma scheduling 750
-void fn_8023FF6C(void *arg0);
-#pragma pop
-#pragma cplusplus reset
+void fn_8023FF6C(void *arg) {
+    s32 a, b, c, d;
+    CriHn8023FF6C *h;
+    CriEnt8023FF6C *e;
+    a = 0; b = 0; c = 0; d = 0;
+    h = arg;
+    if (h->hn) {
+        if (h->mode == 1) {
+            e = (CriEnt8023FF6C *)((u8 *)h + (h->idx << 5));
+            a = e->a; b = e->b; c = e->c; d = e->d;
+        }
+        h->cnt--;
+        h->idx = (h->idx + 1) % 16;
+        if (h->cnt <= 0) {
+            fn_80240B80();
+            h->busy = 1;
+        }
+        if (h->mode == 1) {
+            fn_802404C0((s32)h, a, b, c, d);
+        }
+    }
+}
 #pragma use_lmw_stmw reset
 #pragma cplusplus off
 void fn_80240038(u8 *arg0);
@@ -4074,10 +4149,49 @@ void fn_80240038(u8 *arg0);
 #pragma cplusplus off
 void fn_80240038(u8 *arg0);
 #pragma cplusplus reset
+#pragma cplusplus off
 void fn_80240038(u8 *arg0);
+#pragma cplusplus reset
+#pragma cplusplus off
+void fn_80240038(u8 *arg0);
+#pragma cplusplus reset
+void fn_80240038(u8 *arg0) {
+void fn_8023FDC0(void *);
+extern u8 lbl_803CD5B0[88];
+u8 *ent;
+if ((s32)M2C_FIELD(arg0,u8*,4) != 1 && (s32)M2C_FIELD(arg0,u8*,1) == 2 && M2C_FIELD(arg0,s32*,0x24) > 0) {
+ent = arg0 + (M2C_FIELD(arg0,s32*,0x20) << 5);
+if (M2C_FIELD(ent,s32*,0x50) == 1) {
+if (M2C_FIELD(arg0,void**,0x28) == 0) {
+fn_8023FBE8((const char *)(lbl_803CD5B0 + 0x40));
+} else {
+switch (fn_8022F074(M2C_FIELD(arg0,void**,0x28))) {
+case 4:
+M2C_FIELD(arg0,u8*,1) = 3;
+break;
+case 2:
+M2C_FIELD(ent,s32*,0x54) = fn_8022F108(M2C_FIELD(arg0,void**,0x28));
+break;
+case 3:
+M2C_FIELD(ent,s32*,0x54) = M2C_FIELD(arg0,s32*,0x2C);
+M2C_FIELD(ent,s32*,0x50) = 2;
+break;
+}
+}
+}
+if (M2C_FIELD(arg0 + (M2C_FIELD(arg0,s32*,0x20) << 5),s32*,0x50) == 2) fn_8023FF6C(arg0);
+if (M2C_FIELD(arg0 + (M2C_FIELD(arg0,s32*,0x20) << 5),s32*,0x50) == 0) fn_8023FDC0(arg0);
+}
+}
 
 #pragma use_lmw_stmw reset
 
+#pragma cplusplus off
+s32 fn_80240154(s32 arg0);
+#pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_80240154(s32 arg0);
+#pragma cplusplus reset
 #pragma cplusplus off
 s32 fn_80240154(s32 arg0);
 #pragma cplusplus reset
@@ -4101,6 +4215,9 @@ M2C_UNK fn_80240328(u8 *arg0);
 #pragma cplusplus off
 M2C_UNK fn_80240328(u8 *arg0);
 #pragma cplusplus reset
+#pragma cplusplus off
+M2C_UNK fn_80240328(u8 *arg0);
+#pragma cplusplus reset
 M2C_UNK fn_80240328(u8 *arg0);
 #pragma global_optimizer reset
 
@@ -4110,8 +4227,14 @@ void fn_80240420(void *arg0, s32 arg1);
 #pragma cplusplus off
 void fn_80240420(void *arg0, s32 arg1);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_80240420(void *arg0, s32 arg1);
+#pragma cplusplus reset
 void fn_80240420(void *arg0, s32 arg1);
 
+#pragma cplusplus off
+s32 fn_80240460(s32 arg0, s32 arg1);
+#pragma cplusplus reset
 #pragma cplusplus off
 s32 fn_80240460(s32 arg0, s32 arg1);
 #pragma cplusplus reset
@@ -4127,6 +4250,9 @@ s32 fn_802404C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 #pragma cplusplus off
 s32 fn_802404C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 #pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_802404C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+#pragma cplusplus reset
 s32 fn_802404C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 #pragma global_optimizer off
@@ -4136,6 +4262,9 @@ void fn_80240744(s32 arg);
 #pragma cplusplus off
 void fn_80240744(s32 arg);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_80240744(s32 arg);
+#pragma cplusplus reset
 void fn_80240744(s32 arg);
 #pragma global_optimizer reset
 
@@ -4148,8 +4277,14 @@ M2C_UNK fn_80240878(s32 arg0);
 #pragma cplusplus off
 M2C_UNK fn_80240878(s32 arg0);
 #pragma cplusplus reset
+#pragma cplusplus off
+M2C_UNK fn_80240878(s32 arg0);
+#pragma cplusplus reset
 M2C_UNK fn_80240878(s32 arg0);
 #pragma global_optimizer reset
+#pragma cplusplus off
+M2C_UNK fn_80240948(void *arg0, s32 arg1);
+#pragma cplusplus reset
 #pragma cplusplus off
 M2C_UNK fn_80240948(void *arg0, s32 arg1);
 #pragma cplusplus reset
@@ -4166,6 +4301,9 @@ void fn_802409C0(void);
 #pragma cplusplus off
 void fn_802409C0(void);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_802409C0(void);
+#pragma cplusplus reset
 void fn_802409C0(void);
 
 #pragma cplusplus off
@@ -4174,6 +4312,9 @@ s32 fn_80240A34(void *arg0);
 #pragma cplusplus off
 s32 fn_80240A34(void *arg0);
 #pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_80240A34(void *arg0);
+#pragma cplusplus reset
 s32 fn_80240A34(void *arg0);
 
 #pragma cplusplus off
@@ -4182,8 +4323,14 @@ s32 fn_80240A94(void *arg0);
 #pragma cplusplus off
 s32 fn_80240A94(void *arg0);
 #pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_80240A94(void *arg0);
+#pragma cplusplus reset
 s32 fn_80240A94(void *arg0);
 
+#pragma cplusplus off
+M2C_UNK fn_80240AF0(void *arg0, s32 arg1);
+#pragma cplusplus reset
 #pragma cplusplus off
 M2C_UNK fn_80240AF0(void *arg0, s32 arg1);
 #pragma cplusplus reset
@@ -4210,6 +4357,9 @@ Ret80240B80 fn_80240B80(s32 unused);
 #pragma cplusplus off
 Ret80240B80 fn_80240B80(s32 unused);
 #pragma cplusplus reset
+#pragma cplusplus off
+Ret80240B80 fn_80240B80(s32 unused);
+#pragma cplusplus reset
 Ret80240B80 fn_80240B80(s32 unused);
 #pragma pop
 #pragma cplusplus off
@@ -4218,6 +4368,9 @@ void fn_80240BA8(u8 *arg0, s32 arg1);
 #pragma cplusplus off
 void fn_80240BA8(u8 *arg0, s32 arg1);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_80240BA8(u8 *arg0, s32 arg1);
+#pragma cplusplus reset
 void fn_80240BA8(u8 *arg0, s32 arg1);
 
 #pragma cplusplus off
@@ -4226,6 +4379,9 @@ void fn_80240C08(void);
 #pragma cplusplus off
 void fn_80240C08(void);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_80240C08(void);
+#pragma cplusplus reset
 void fn_80240C08(void);
 
 #pragma cplusplus off
@@ -4234,6 +4390,9 @@ void fn_80240C0C(void);
 #pragma cplusplus off
 void fn_80240C0C(void);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_80240C0C(void);
+#pragma cplusplus reset
 void fn_80240C0C(void);
 
 #pragma cplusplus off
@@ -4242,8 +4401,14 @@ void fn_80240C10(void *arg0);
 #pragma cplusplus off
 void fn_80240C10(void *arg0);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_80240C10(void *arg0);
+#pragma cplusplus reset
 void fn_80240C10(void *arg0);
 
+#pragma cplusplus off
+void fn_80240C14(void *arg0);
+#pragma cplusplus reset
 #pragma cplusplus off
 void fn_80240C14(void *arg0);
 #pragma cplusplus reset
@@ -4259,6 +4424,9 @@ u8 * fn_80240C18(void);
 #pragma cplusplus off
 u8 * fn_80240C18(void);
 #pragma cplusplus reset
+#pragma cplusplus off
+u8 * fn_80240C18(void);
+#pragma cplusplus reset
 u8 * fn_80240C18(void);
 #pragma cplusplus off
 s32 fn_80240C2C(u8 *arg0, u8 **arg1, s32 arg2);
@@ -4266,6 +4434,9 @@ s32 fn_80240C2C(u8 *arg0, u8 **arg1, s32 arg2);
 #pragma cplusplus off
 s32 fn_80240C2C(u8 *arg0, u8 **arg1, s32 arg2);
 #pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_80240C2C(u8 *arg0, u8 **arg1, s32 arg2);
+#pragma cplusplus reset
 s32 fn_80240C2C(u8 *arg0, u8 **arg1, s32 arg2);
 
 #pragma cplusplus off
@@ -4274,6 +4445,9 @@ void fn_80240CA0(void);
 #pragma cplusplus off
 void fn_80240CA0(void);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_80240CA0(void);
+#pragma cplusplus reset
 void fn_80240CA0(void);
 
 #pragma cplusplus off
@@ -4282,8 +4456,14 @@ void fn_80240CA4(s32 arg0, s32 arg1);
 #pragma cplusplus off
 void fn_80240CA4(s32 arg0, s32 arg1);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_80240CA4(s32 arg0, s32 arg1);
+#pragma cplusplus reset
 void fn_80240CA4(s32 arg0, s32 arg1);
 
+#pragma cplusplus off
+s32 fn_80240CB8(u8 *arg0);
+#pragma cplusplus reset
 #pragma cplusplus off
 s32 fn_80240CB8(u8 *arg0);
 #pragma cplusplus reset
@@ -4299,7 +4479,13 @@ void * fn_80240D88(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus off
 void * fn_80240D88(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
+#pragma cplusplus off
 void * fn_80240D88(void *arg0, s32 arg1, s32 arg2);
+#pragma cplusplus reset
+void * fn_80240D88(void *arg0, s32 arg1, s32 arg2);
+#pragma cplusplus off
+void fn_80240F8C(void *arg0);
+#pragma cplusplus reset
 #pragma cplusplus off
 void fn_80240F8C(void *arg0);
 #pragma cplusplus reset
@@ -4315,8 +4501,14 @@ s32 fn_80241028(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus off
 s32 fn_80241028(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_80241028(void *arg0, s32 arg1, s32 arg2);
+#pragma cplusplus reset
 s32 fn_80241028(void *arg0, s32 arg1, s32 arg2);
 
+#pragma cplusplus off
+s32 fn_80241118(void *arg0);
+#pragma cplusplus reset
 #pragma cplusplus off
 s32 fn_80241118(void *arg0);
 #pragma cplusplus reset
@@ -4332,7 +4524,13 @@ s32 fn_80241178(void *a0,s32 arg1,s32 a2);
 #pragma cplusplus off
 s32 fn_80241178(void *a0,s32 arg1,s32 a2);
 #pragma cplusplus reset
+#pragma cplusplus off
 s32 fn_80241178(void *a0,s32 arg1,s32 a2);
+#pragma cplusplus reset
+s32 fn_80241178(void *a0,s32 arg1,s32 a2);
+#pragma cplusplus off
+void fn_80241410(void *arg0);
+#pragma cplusplus reset
 #pragma cplusplus off
 void fn_80241410(void *arg0);
 #pragma cplusplus reset
@@ -4348,6 +4546,9 @@ s32 fn_80241484(void *arg0);
 #pragma cplusplus off
 s32 fn_80241484(void *arg0);
 #pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_80241484(void *arg0);
+#pragma cplusplus reset
 s32 fn_80241484(void *arg0);
 
 #pragma cplusplus off
@@ -4356,6 +4557,9 @@ s32 fn_802414E8(void *arg0);
 #pragma cplusplus off
 s32 fn_802414E8(void *arg0);
 #pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_802414E8(void *arg0);
+#pragma cplusplus reset
 s32 fn_802414E8(void *arg0);
 
 #pragma cplusplus off
@@ -4364,8 +4568,14 @@ void fn_80241548(void *arg0, s32 arg1);
 #pragma cplusplus off
 void fn_80241548(void *arg0, s32 arg1);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_80241548(void *arg0, s32 arg1);
+#pragma cplusplus reset
 void fn_80241548(void *arg0, s32 arg1);
 
+#pragma cplusplus off
+s32 fn_802415C0(void *arg0);
+#pragma cplusplus reset
 #pragma cplusplus off
 s32 fn_802415C0(void *arg0);
 #pragma cplusplus reset
@@ -4420,6 +4630,9 @@ s32 fn_80241620(void *arg0, s32 arg1);
 #pragma cplusplus off
 s32 fn_80241620(void *arg0, s32 arg1);
 #pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_80241620(void *arg0, s32 arg1);
+#pragma cplusplus reset
 s32 fn_80241620(void *arg0, s32 arg1);
 
 #pragma cplusplus off
@@ -4428,6 +4641,9 @@ void fn_80241898(void);
 #pragma cplusplus off
 void fn_80241898(void);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_80241898(void);
+#pragma cplusplus reset
 void fn_80241898(void);
 
 #pragma cplusplus off
@@ -4436,6 +4652,9 @@ void fn_802418A4(void);
 #pragma cplusplus off
 void fn_802418A4(void);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_802418A4(void);
+#pragma cplusplus reset
 void fn_802418A4(void);
 
 #pragma cplusplus off
@@ -4444,8 +4663,14 @@ void fn_80241900(void);
 #pragma cplusplus off
 void fn_80241900(void);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_80241900(void);
+#pragma cplusplus reset
 void fn_80241900(void);
 
+#pragma cplusplus off
+s32 fn_80241950(s32 arg0, s32 arg1);
+#pragma cplusplus reset
 #pragma cplusplus off
 s32 fn_80241950(s32 arg0, s32 arg1);
 #pragma cplusplus reset
@@ -4455,6 +4680,9 @@ s32 fn_80241950(s32 arg0, s32 arg1);
 s32 fn_80241950(s32 arg0, s32 arg1);
 
 #pragma global_optimizer off
+#pragma cplusplus off
+s32 fn_802419A0(s32 arg0,s32 arg1);
+#pragma cplusplus reset
 #pragma cplusplus off
 s32 fn_802419A0(s32 arg0,s32 arg1);
 #pragma cplusplus reset
@@ -4466,6 +4694,9 @@ s32 fn_802419A0(s32 arg0,s32 arg1);
 
 #pragma dont_inline on
 #pragma global_optimizer off
+#pragma cplusplus off
+void fn_80241B54(void *arg0);
+#pragma cplusplus reset
 #pragma cplusplus off
 void fn_80241B54(void *arg0);
 #pragma cplusplus reset
@@ -4484,8 +4715,14 @@ s32 fn_80241C20(void *arg0);
 #pragma cplusplus off
 s32 fn_80241C20(void *arg0);
 #pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_80241C20(void *arg0);
+#pragma cplusplus reset
 s32 fn_80241C20(void *arg0);
 
+#pragma cplusplus off
+void fn_80241CE4(void *arg0, s32 arg1, s32 arg2);
+#pragma cplusplus reset
 #pragma cplusplus off
 void fn_80241CE4(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
@@ -4504,6 +4741,9 @@ void fn_80241DB8(void *arg0);
 #pragma cplusplus off
 void fn_80241DB8(void *arg0);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_80241DB8(void *arg0);
+#pragma cplusplus reset
 void fn_80241DB8(void *arg0);
 #pragma global_optimizer reset
 #pragma global_optimizer off
@@ -4513,8 +4753,14 @@ s32 fn_80241E7C(void *arg0,s32 arg1);
 #pragma cplusplus off
 s32 fn_80241E7C(void *arg0,s32 arg1);
 #pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_80241E7C(void *arg0,s32 arg1);
+#pragma cplusplus reset
 s32 fn_80241E7C(void *arg0,s32 arg1);
 #pragma global_optimizer reset
+#pragma cplusplus off
+void fn_80241F88(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+#pragma cplusplus reset
 #pragma cplusplus off
 void fn_80241F88(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset
@@ -4532,6 +4778,9 @@ void fn_80241FF0();
 #pragma cplusplus reset
 #pragma push
 #pragma opt_propagation off
+#pragma cplusplus off
+void fn_80241FF0(void *arg0, s32 arg1, s32 arg2, void *arg3);
+#pragma cplusplus reset
 void fn_80241FF0(void *arg0, s32 arg1, s32 arg2, void *arg3);
 #pragma pop
  #pragma global_optimizer reset
@@ -4542,6 +4791,9 @@ void fn_80242124(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus off
 void fn_80242124(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_80242124(void *arg0, s32 arg1, s32 arg2);
+#pragma cplusplus reset
 void fn_80242124(void *arg0, s32 arg1, s32 arg2);
 
 #pragma global_optimizer off
@@ -4551,9 +4803,15 @@ void fn_8024217C(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus off
 void fn_8024217C(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_8024217C(void *arg0, s32 arg1, s32 arg2);
+#pragma cplusplus reset
 void fn_8024217C(void *arg0, s32 arg1, s32 arg2);
 #pragma global_optimizer reset
 
+#pragma cplusplus off
+void fn_80242278(void *arg0, s32 arg1, s32 arg2);
+#pragma cplusplus reset
 #pragma cplusplus off
 void fn_80242278(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
@@ -4569,8 +4827,14 @@ M2C_UNK fn_802422D0(void *arg0,s32 arg1,s32 arg2);
 #pragma cplusplus off
 M2C_UNK fn_802422D0(void *arg0,s32 arg1,s32 arg2);
 #pragma cplusplus reset
+#pragma cplusplus off
+M2C_UNK fn_802422D0(void *arg0,s32 arg1,s32 arg2);
+#pragma cplusplus reset
 M2C_UNK fn_802422D0(void *arg0,s32 arg1,s32 arg2);
 #pragma global_optimizer reset
+#pragma cplusplus off
+s32 fn_8024245C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+#pragma cplusplus reset
 #pragma cplusplus off
 s32 fn_8024245C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset
@@ -4588,6 +4852,9 @@ s32 fn_802424CC(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma cplusplus off
 s32 fn_802424CC(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_802424CC(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
+#pragma cplusplus reset
 s32 fn_802424CC(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
 
@@ -4599,6 +4866,9 @@ s32 fn_802425F4(void *arg0);
 #pragma cplusplus off
 s32 fn_802425F4(void *arg0);
 #pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_802425F4(void *arg0);
+#pragma cplusplus reset
 s32 fn_802425F4(void *arg0);
 #pragma global_optimizer reset
 #pragma dont_inline reset
@@ -4609,6 +4879,9 @@ void fn_802426B8(void);
 #pragma cplusplus off
 void fn_802426B8(void);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_802426B8(void);
+#pragma cplusplus reset
 void fn_802426B8(void);
 
 #pragma cplusplus off
@@ -4617,6 +4890,9 @@ void fn_802426C4(void);
 #pragma cplusplus off
 void fn_802426C4(void);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_802426C4(void);
+#pragma cplusplus reset
 void fn_802426C4(void);
 
 #pragma cplusplus off
@@ -4625,6 +4901,9 @@ M2C_UNK fn_80242720(void);
 #pragma cplusplus off
 M2C_UNK fn_80242720(void);
 #pragma cplusplus reset
+#pragma cplusplus off
+M2C_UNK fn_80242720(void);
+#pragma cplusplus reset
 M2C_UNK fn_80242720(void);
 
 #pragma cplusplus off
@@ -4633,6 +4912,9 @@ s32 fn_80242770(s32 arg0, s32 arg1, s32 arg2);
 #pragma cplusplus off
 s32 fn_80242770(s32 arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_80242770(s32 arg0, s32 arg1, s32 arg2);
+#pragma cplusplus reset
 s32 fn_80242770(s32 arg0, s32 arg1, s32 arg2);
 
 #pragma cplusplus off
@@ -4641,6 +4923,9 @@ s32 fn_802427D0(s32 arg0, s32 arg1, s32 arg2);
 #pragma cplusplus off
 s32 fn_802427D0(s32 arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_802427D0(s32 arg0, s32 arg1, s32 arg2);
+#pragma cplusplus reset
 s32 fn_802427D0(s32 arg0, s32 arg1, s32 arg2);
 
 #pragma dont_inline on
@@ -4651,6 +4936,9 @@ void fn_80242904(void *arg0);
 #pragma cplusplus off
 void fn_80242904(void *arg0);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_80242904(void *arg0);
+#pragma cplusplus reset
 void fn_80242904(void *arg0);
 #pragma global_optimizer reset
 #pragma dont_inline reset
@@ -4663,6 +4951,9 @@ s32 fn_802429D0(void *arg0);
 #pragma cplusplus off
 s32 fn_802429D0(void *arg0);
 #pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_802429D0(void *arg0);
+#pragma cplusplus reset
 s32 fn_802429D0(void *arg0);
 #pragma global_optimizer reset
 #pragma dont_inline reset
@@ -4675,10 +4966,16 @@ void fn_80242A94(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus off
 void fn_80242A94(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_80242A94(void *arg0, s32 arg1, s32 arg2);
+#pragma cplusplus reset
 void fn_80242A94(void *arg0, s32 arg1, s32 arg2);
 #pragma global_optimizer reset
 #pragma dont_inline reset
 
+#pragma cplusplus off
+M2C_UNK fn_80242B68(s32 arg0);
+#pragma cplusplus reset
 #pragma cplusplus off
 M2C_UNK fn_80242B68(s32 arg0);
 #pragma cplusplus reset
@@ -4694,8 +4991,14 @@ void fn_80242BA0(s32 arg0);
 #pragma cplusplus off
 void fn_80242BA0(s32 arg0);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_80242BA0(s32 arg0);
+#pragma cplusplus reset
 void fn_80242BA0(s32 arg0);
 
+#pragma cplusplus off
+s32 fn_80242C70(void *arg0, s32 arg1);
+#pragma cplusplus reset
 #pragma cplusplus off
 s32 fn_80242C70(void *arg0, s32 arg1);
 #pragma cplusplus reset
@@ -4705,6 +5008,9 @@ s32 fn_80242C70(void *arg0, s32 arg1);
 s32 fn_80242C70(void *arg0, s32 arg1);
 
 #pragma global_optimizer reset
+#pragma cplusplus off
+void fn_80242D7C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+#pragma cplusplus reset
 #pragma cplusplus off
 void fn_80242D7C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset
@@ -4721,10 +5027,16 @@ void fn_80242DE4(void *arg0,s32 arg1,s32 arg2,void *arg3);
 #pragma cplusplus off
 void fn_80242DE4(void *arg0,s32 arg1,s32 arg2,void *arg3);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_80242DE4(void *arg0,s32 arg1,s32 arg2,void *arg3);
+#pragma cplusplus reset
 void fn_80242DE4(void *arg0,s32 arg1,s32 arg2,void *arg3);
 #pragma opt_lifetimes reset
 #pragma global_optimizer reset
 
+#pragma cplusplus off
+void fn_80243010(void *arg0, s32 arg1, s32 arg2);
+#pragma cplusplus reset
 #pragma cplusplus off
 void fn_80243010(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
@@ -4742,6 +5054,9 @@ void fn_80243068(void *arg0,s32 mode,void *arg2);
 #pragma cplusplus off
 void fn_80243068(void *arg0,s32 mode,void *arg2);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_80243068(void *arg0,s32 mode,void *arg2);
+#pragma cplusplus reset
 void fn_80243068(void *arg0,s32 mode,void *arg2);
 #pragma opt_propagation reset
 #pragma opt_common_subs reset
@@ -4752,9 +5067,15 @@ void fn_8024324C(s32 arg0, s32 arg1, s32 arg2);
 #pragma cplusplus off
 void fn_8024324C(s32 arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_8024324C(s32 arg0, s32 arg1, s32 arg2);
+#pragma cplusplus reset
 void fn_8024324C(s32 arg0, s32 arg1, s32 arg2);
 
 #pragma global_optimizer off
+#pragma cplusplus off
+void fn_802432A4(s32 arg0, s32 arg1, s32 arg2);
+#pragma cplusplus reset
 #pragma cplusplus off
 void fn_802432A4(s32 arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
@@ -4770,9 +5091,15 @@ s32 fn_802434EC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma cplusplus off
 s32 fn_802434EC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_802434EC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+#pragma cplusplus reset
 s32 fn_802434EC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 
 #pragma global_optimizer off
+#pragma cplusplus off
+s32 fn_8024355C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+#pragma cplusplus reset
 #pragma cplusplus off
 s32 fn_8024355C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset
@@ -4789,6 +5116,9 @@ s32 fn_802436D4(void *arg0);
 #pragma cplusplus off
 s32 fn_802436D4(void *arg0);
 #pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_802436D4(void *arg0);
+#pragma cplusplus reset
 s32 fn_802436D4(void *arg0);
 #pragma pop
 
@@ -4801,7 +5131,13 @@ s32 fn_80243798(void *arg0);
 #pragma cplusplus off
 s32 fn_80243798(void *arg0);
 #pragma cplusplus reset
+#pragma cplusplus off
 s32 fn_80243798(void *arg0);
+#pragma cplusplus reset
+s32 fn_80243798(void *arg0);
+#pragma cplusplus off
+s32 fn_8024385C(void *arg0);
+#pragma cplusplus reset
 #pragma cplusplus off
 s32 fn_8024385C(void *arg0);
 #pragma cplusplus reset
@@ -4818,6 +5154,9 @@ s32 fn_80243920(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus off
 s32 fn_80243920(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_80243920(void *arg0, s32 arg1, s32 arg2);
+#pragma cplusplus reset
 s32 fn_80243920(void *arg0, s32 arg1, s32 arg2);
 #pragma global_optimizer reset
 
@@ -4827,6 +5166,9 @@ void fn_80243A0C(void);
 #pragma cplusplus off
 void fn_80243A0C(void);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_80243A0C(void);
+#pragma cplusplus reset
 void fn_80243A0C(void);
 
 #pragma cplusplus off
@@ -4835,6 +5177,9 @@ void fn_80243A18(void);
 #pragma cplusplus off
 void fn_80243A18(void);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_80243A18(void);
+#pragma cplusplus reset
 void fn_80243A18(void);
 
 #pragma cplusplus off
@@ -4843,6 +5188,9 @@ void fn_80243A74(void);
 #pragma cplusplus off
 void fn_80243A74(void);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_80243A74(void);
+#pragma cplusplus reset
 void fn_80243A74(void);
 
 #pragma cplusplus off
@@ -4851,6 +5199,9 @@ s32 fn_80243AC4(s32 arg0, s32 arg1, s32 arg2);
 #pragma cplusplus off
 s32 fn_80243AC4(s32 arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_80243AC4(s32 arg0, s32 arg1, s32 arg2);
+#pragma cplusplus reset
 s32 fn_80243AC4(s32 arg0, s32 arg1, s32 arg2);
 
 #pragma cplusplus off
@@ -4859,6 +5210,9 @@ s32 fn_80243B24(s32 arg0, s32 arg1, s32 arg2);
 #pragma cplusplus off
 s32 fn_80243B24(s32 arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_80243B24(s32 arg0, s32 arg1, s32 arg2);
+#pragma cplusplus reset
 s32 fn_80243B24(s32 arg0, s32 arg1, s32 arg2);
 
 #pragma dont_inline on
@@ -4869,6 +5223,9 @@ void fn_80243C54(void *arg0);
 #pragma cplusplus off
 void fn_80243C54(void *arg0);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_80243C54(void *arg0);
+#pragma cplusplus reset
 void fn_80243C54(void *arg0);
 #pragma global_optimizer reset
 #pragma dont_inline reset
@@ -4881,8 +5238,14 @@ s32 fn_80243D20(void *arg0);
 #pragma cplusplus off
 s32 fn_80243D20(void *arg0);
 #pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_80243D20(void *arg0);
+#pragma cplusplus reset
 s32 fn_80243D20(void *arg0);
 
+#pragma cplusplus off
+void fn_80243DE4(void *arg0,s32 arg1,s32 arg2);
+#pragma cplusplus reset
 #pragma cplusplus off
 void fn_80243DE4(void *arg0,s32 arg1,s32 arg2);
 #pragma cplusplus reset
@@ -4900,6 +5263,9 @@ M2C_UNK fn_80243EB8(s32 arg0);
 #pragma cplusplus off
 M2C_UNK fn_80243EB8(s32 arg0);
 #pragma cplusplus reset
+#pragma cplusplus off
+M2C_UNK fn_80243EB8(s32 arg0);
+#pragma cplusplus reset
 M2C_UNK fn_80243EB8(s32 arg0);
 
 #pragma global_optimizer off
@@ -4909,6 +5275,9 @@ void fn_80243EF0(s32 arg0);
 #pragma cplusplus off
 void fn_80243EF0(s32 arg0);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_80243EF0(s32 arg0);
+#pragma cplusplus reset
 void fn_80243EF0(s32 arg0);
 #pragma global_optimizer reset
 
@@ -4918,6 +5287,9 @@ s32 fn_80244008(s32 arg0, s32 arg1);
 #pragma cplusplus off
 s32 fn_80244008(s32 arg0, s32 arg1);
 #pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_80244008(s32 arg0, s32 arg1);
+#pragma cplusplus reset
 s32 fn_80244008(s32 arg0, s32 arg1);
 
 #pragma global_optimizer off
@@ -4927,6 +5299,9 @@ M2C_UNK fn_80244058(s32 arg0, s32 arg1);
 #pragma cplusplus off
 M2C_UNK fn_80244058(s32 arg0, s32 arg1);
 #pragma cplusplus reset
+#pragma cplusplus off
+M2C_UNK fn_80244058(s32 arg0, s32 arg1);
+#pragma cplusplus reset
 M2C_UNK fn_80244058(s32 arg0, s32 arg1);
 #pragma global_optimizer reset
 
@@ -4936,6 +5311,9 @@ void fn_80244160(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma cplusplus off
 void fn_80244160(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_80244160(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+#pragma cplusplus reset
 void fn_80244160(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 
 #pragma global_optimizer off
@@ -4945,6 +5323,9 @@ void fn_802441C8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma cplusplus off
 void fn_802441C8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_802441C8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+#pragma cplusplus reset
 void fn_802441C8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma global_optimizer reset
 
@@ -4954,6 +5335,9 @@ void fn_8024435C(s32 arg0, s32 arg1, s32 arg2);
 #pragma cplusplus off
 void fn_8024435C(s32 arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_8024435C(s32 arg0, s32 arg1, s32 arg2);
+#pragma cplusplus reset
 void fn_8024435C(s32 arg0, s32 arg1, s32 arg2);
 
 #pragma global_optimizer off
@@ -4963,9 +5347,15 @@ void fn_802443B4(s32 arg0,s32 arg1,s32 arg2);
 #pragma cplusplus off
 void fn_802443B4(s32 arg0,s32 arg1,s32 arg2);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_802443B4(s32 arg0,s32 arg1,s32 arg2);
+#pragma cplusplus reset
 void fn_802443B4(s32 arg0,s32 arg1,s32 arg2);
 #pragma global_optimizer reset
 
+#pragma cplusplus off
+void fn_8024454C(s32 arg0, s32 arg1, s32 arg2);
+#pragma cplusplus reset
 #pragma cplusplus off
 void fn_8024454C(s32 arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
@@ -4981,8 +5371,14 @@ void fn_802445A4(s32 arg0,s32 arg1,s32 arg2);
 #pragma cplusplus off
 void fn_802445A4(s32 arg0,s32 arg1,s32 arg2);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_802445A4(s32 arg0,s32 arg1,s32 arg2);
+#pragma cplusplus reset
 void fn_802445A4(s32 arg0,s32 arg1,s32 arg2);
 #pragma global_optimizer reset
+#pragma cplusplus off
+s32 fn_80244730(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+#pragma cplusplus reset
 #pragma cplusplus off
 s32 fn_80244730(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset
@@ -4999,6 +5395,9 @@ s32 fn_802447A0(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma cplusplus off
 s32 fn_802447A0(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_802447A0(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
+#pragma cplusplus reset
 s32 fn_802447A0(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
 
@@ -5009,8 +5408,14 @@ s32 fn_802448E0(void *arg0, s32 arg1);
 #pragma cplusplus off
 s32 fn_802448E0(void *arg0, s32 arg1);
 #pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_802448E0(void *arg0, s32 arg1);
+#pragma cplusplus reset
 s32 fn_802448E0(void *arg0, s32 arg1);
 #pragma global_optimizer reset
+#pragma cplusplus off
+void fn_802449D0(BufRange *src, s32 max, BufRange *out, BufRange *rest);
+#pragma cplusplus reset
 #pragma cplusplus off
 void fn_802449D0(BufRange *src, s32 max, BufRange *out, BufRange *rest);
 #pragma cplusplus reset
@@ -5028,9 +5433,15 @@ s32 fn_80244A28(s32 *arg0, const u8 *arg1, const u8 *arg2, s32 *arg3);
 #pragma cplusplus off
 s32 fn_80244A28(s32 *arg0, const u8 *arg1, const u8 *arg2, s32 *arg3);
 #pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_80244A28(s32 *arg0, const u8 *arg1, const u8 *arg2, s32 *arg3);
+#pragma cplusplus reset
 s32 fn_80244A28(s32 *arg0, const u8 *arg1, const u8 *arg2, s32 *arg3);
 #pragma pop
 
+#pragma cplusplus off
+void fn_80244C38(void);
+#pragma cplusplus reset
 #pragma cplusplus off
 void fn_80244C38(void);
 #pragma cplusplus reset
@@ -5047,6 +5458,9 @@ void fn_80244C64(void);
 #pragma cplusplus off
 void fn_80244C64(void);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_80244C64(void);
+#pragma cplusplus reset
 void fn_80244C64(void);
 
 #pragma cplusplus off
@@ -5055,6 +5469,9 @@ void fn_80244C90(void);
 #pragma cplusplus off
 void fn_80244C90(void);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_80244C90(void);
+#pragma cplusplus reset
 void fn_80244C90(void);
 
 #pragma cplusplus off
@@ -5063,8 +5480,14 @@ void fn_80244CD8(void);
 #pragma cplusplus off
 void fn_80244CD8(void);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_80244CD8(void);
+#pragma cplusplus reset
 void fn_80244CD8(void);
 
+#pragma cplusplus off
+void fn_80244D04(void *arg0);
+#pragma cplusplus reset
 #pragma cplusplus off
 void fn_80244D04(void *arg0);
 #pragma cplusplus reset
@@ -5465,15 +5888,7 @@ s32 fn_802464B0(void *arg0);
 #pragma cplusplus off
 s32 fn_802464B0(void *arg0);
 #pragma cplusplus reset
-#pragma cplusplus off
 s32 fn_802464B0(void *arg0);
-#pragma cplusplus reset
-s32 fn_802464B0(void *arg0) {
-    M2C_UNK memcmp(void *, void *, s32);
-    extern u8 lbl_803CE298[];
-
-    return memcmp(arg0, lbl_803CE298, 4) == 0;
-}
 
 #pragma cplusplus off
 s32 fn_802464E4(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5, s32 *arg6);
@@ -5481,68 +5896,8 @@ s32 fn_802464E4(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5, 
 #pragma cplusplus off
 s32 fn_802464E4(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5, s32 *arg6);
 #pragma cplusplus reset
-#pragma cplusplus off
 s32 fn_802464E4(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5, s32 *arg6);
-#pragma cplusplus reset
-s32 fn_802464E4(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5, s32 *arg6) {
-    u8 *p = (u8 *) arg0;
-    u32 raw;
-    u32 magic;
-    s32 size;
-    s32 value8;
-    u32 code;
-    s32 blockSize;
 
-    magic = (u32) p[0] | ((u32) p[1] << 8) | ((u32) p[2] << 16) | ((u32) p[3] << 24);
-    if (magic != 0x0064732E && magic != 0x646E732E) {
-        return 0;
-    }
-    raw = (u32) p[4] | ((u32) p[5] << 8) | ((u32) p[6] << 16) | ((u32) p[7] << 24);
-    size = (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 8) & 0xFF0000) | (raw << 24);
-    if (size > arg1) {
-        return 0;
-    }
-    raw = (u32) p[8] | ((u32) p[9] << 8) | ((u32) p[10] << 16) | ((u32) p[11] << 24);
-    value8 = (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 8) & 0xFF0000) | (raw << 24);
-    raw = (u32) p[12] | ((u32) p[13] << 8) | ((u32) p[14] << 16) | ((u32) p[15] << 24);
-    code = (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 8) & 0xFF0000) | (raw << 24);
-    switch (code) {
-    case 1:
-        *arg6 = 2;
-        *arg4 = 8;
-        break;
-    case 2:
-        *arg6 = 1;
-        *arg4 = 8;
-        break;
-    case 3:
-        *arg6 = 0;
-        *arg4 = 0x10;
-        break;
-    default:
-        return 0;
-    }
-    raw = (u32) p[16] | ((u32) p[17] << 8) | ((u32) p[18] << 16) | ((u32) p[19] << 24);
-    *arg2 = (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 8) & 0xFF0000) | (raw << 24);
-    raw = (u32) p[20] | ((u32) p[21] << 8) | ((u32) p[22] << 16) | ((u32) p[23] << 24);
-    blockSize = (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 8) & 0xFF0000) | (raw << 24);
-    *arg3 = blockSize;
-    if (*arg6 == 2) {
-        *arg5 = value8 / blockSize;
-    } else if (*arg6 == 1) {
-        *arg5 = value8 / blockSize;
-    } else if (*arg6 == 0) {
-        *arg5 = ((s32) ((u32) value8 >> 31) + value8) >> 1;
-        *arg5 = *arg5 / blockSize;
-    } else {
-        *arg5 = 0x7FFF0000;
-    }
-    return (s32) (p + size);
-}
-
-#pragma cplusplus off
-s32 fn_802466FC(void *arg0);
-#pragma cplusplus reset
 #pragma cplusplus off
 s32 fn_802466FC(void *arg0);
 #pragma cplusplus reset
@@ -5558,9 +5913,6 @@ s32 fn_8024676C(s32 arg0, s32 arg1, s16 *arg2, s8 *arg3, s8 *arg4, s8 *arg5, s8 
 #pragma cplusplus off
 s32 fn_8024676C(s32 arg0, s32 arg1, s16 *arg2, s8 *arg3, s8 *arg4, s8 *arg5, s8 *arg6, s32 *arg7, s32 *arg_sp8, s32 *arg_spC, s32 *arg_sp10);
 #pragma cplusplus reset
-#pragma cplusplus off
-s32 fn_8024676C(s32 arg0, s32 arg1, s16 *arg2, s8 *arg3, s8 *arg4, s8 *arg5, s8 *arg6, s32 *arg7, s32 *arg_sp8, s32 *arg_spC, s32 *arg_sp10);
-#pragma cplusplus reset
 s32 fn_8024676C(s32 arg0, s32 arg1, s16 *arg2, s8 *arg3, s8 *arg4, s8 *arg5, s8 *arg6, s32 *arg7, s32 *arg_sp8, s32 *arg_spC, s32 *arg_sp10);
 #pragma use_lmw_stmw reset
 
@@ -5570,9 +5922,6 @@ s16 fn_80246874(Unk80236408 *arg0,s32 arg1,s32 arg2);
 #pragma cplusplus off
 s16 fn_80246874(Unk80236408 *arg0,s32 arg1,s32 arg2);
 #pragma cplusplus reset
-#pragma cplusplus off
-s16 fn_80246874(Unk80236408 *arg0,s32 arg1,s32 arg2);
-#pragma cplusplus reset
 s16 fn_80246874(Unk80236408 *arg0,s32 arg1,s32 arg2);
 
 #pragma dont_inline on
@@ -5582,9 +5931,6 @@ void fn_80246968(void *arg0);
 #pragma cplusplus off
 void fn_80246968(void *arg0);
 #pragma cplusplus reset
-#pragma cplusplus off
-void fn_80246968(void *arg0);
-#pragma cplusplus reset
 void fn_80246968(void *arg0);
 #pragma dont_inline reset
 
@@ -5595,9 +5941,6 @@ void fn_80246D60(void *arg0);
 #pragma cplusplus off
 void fn_80246D60(void *arg0);
 #pragma cplusplus reset
-#pragma cplusplus off
-void fn_80246D60(void *arg0);
-#pragma cplusplus reset
 void fn_80246D60(void *arg0);
 
 #pragma cplusplus off
@@ -5606,14 +5949,8 @@ void fn_802470E0(void *arg0);
 #pragma cplusplus off
 void fn_802470E0(void *arg0);
 #pragma cplusplus reset
-#pragma cplusplus off
-void fn_802470E0(void *arg0);
-#pragma cplusplus reset
 void fn_802470E0(void *arg0);
 
-#pragma cplusplus off
-void fn_802474EC(void *arg0);
-#pragma cplusplus reset
 #pragma cplusplus off
 void fn_802474EC(void *arg0);
 #pragma cplusplus reset
@@ -5631,9 +5968,6 @@ void fn_8024750C(void);
 #pragma cplusplus off
 void fn_8024750C(void);
 #pragma cplusplus reset
-#pragma cplusplus off
-void fn_8024750C(void);
-#pragma cplusplus reset
 void fn_8024750C(void);
 
 #pragma cplusplus off
@@ -5642,9 +5976,6 @@ void fn_80247510(void);
 #pragma cplusplus off
 void fn_80247510(void);
 #pragma cplusplus reset
-#pragma cplusplus off
-void fn_80247510(void);
-#pragma cplusplus reset
 void fn_80247510(void);
 
 #pragma cplusplus off
@@ -5653,14 +5984,8 @@ s32 fn_80247514();
 #pragma cplusplus off
 s32 fn_80247514();
 #pragma cplusplus reset
-#pragma cplusplus off
-s32 fn_80247514();
-#pragma cplusplus reset
 s32 fn_80247514();
 
-#pragma cplusplus off
-void fn_80247528(s32 arg0);
-#pragma cplusplus reset
 #pragma cplusplus off
 void fn_80247528(s32 arg0);
 #pragma cplusplus reset
@@ -5670,9 +5995,6 @@ void fn_80247528(s32 arg0);
 void fn_80247528(s32 arg0);
 
 #pragma dont_inline on
-#pragma cplusplus off
-void fn_80247580(void);
-#pragma cplusplus reset
 #pragma cplusplus off
 void fn_80247580(void);
 #pragma cplusplus reset
@@ -5699,15 +6021,9 @@ void fn_80247584(void);
 #pragma cplusplus off
 void fn_80247584(void);
 #pragma cplusplus reset
-#pragma cplusplus off
-void fn_80247584(void);
-#pragma cplusplus reset
 void fn_80247584(void);
 #pragma pop
 #pragma pop
-#pragma cplusplus off
-void fn_802475DC(void);
-#pragma cplusplus reset
 #pragma cplusplus off
 void fn_802475DC(void);
 #pragma cplusplus reset
@@ -5724,16 +6040,10 @@ void fn_80247660(u32 arg0);
 #pragma cplusplus off
 void fn_80247660(u32 arg0);
 #pragma cplusplus reset
-#pragma cplusplus off
-void fn_80247660(u32 arg0);
-#pragma cplusplus reset
 void fn_80247660(u32 arg0);
 #pragma opt_lifetimes reset
 
 #pragma use_lmw_stmw on
-#pragma cplusplus off
-s32 fn_802476F4(s32 *arg0, s32 arg1, s32 arg2);
-#pragma cplusplus reset
 #pragma cplusplus off
 s32 fn_802476F4(s32 *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
@@ -5749,17 +6059,11 @@ M2C_UNK fn_80247B38(s32 arg0);
 #pragma cplusplus off
 M2C_UNK fn_80247B38(s32 arg0);
 #pragma cplusplus reset
-#pragma cplusplus off
-M2C_UNK fn_80247B38(s32 arg0);
-#pragma cplusplus reset
 M2C_UNK fn_80247B38(s32 arg0);
 
 #pragma use_lmw_stmw on
 #pragma push
 #pragma opt_common_subs off
-#pragma cplusplus off
-void fn_80247BFC(s32 arg0,s32 arg1);
-#pragma cplusplus reset
 #pragma cplusplus off
 void fn_80247BFC(s32 arg0,s32 arg1);
 #pragma cplusplus reset
@@ -5799,9 +6103,6 @@ Ret80247EFC fn_80247EFC();
 #pragma cplusplus off
 #pragma cplusplus reset
 #pragma opt_propagation off
-#pragma cplusplus off
-Ret80247EFC fn_80247EFC(s32 arg0, s32 arg1);
-#pragma cplusplus reset
 Ret80247EFC fn_80247EFC(s32 arg0, s32 arg1);
 #pragma opt_propagation reset
 #pragma use_lmw_stmw reset
@@ -5813,9 +6114,6 @@ s32 fn_8024808C(u8 *arg0);
 #pragma cplusplus off
 s32 fn_8024808C(u8 *arg0);
 #pragma cplusplus reset
-#pragma cplusplus off
-s32 fn_8024808C(u8 *arg0);
-#pragma cplusplus reset
 s32 fn_8024808C(u8 *arg0);
 
 #pragma cplusplus off
@@ -5824,9 +6122,6 @@ s32 fn_80248100(u8 *arg0);
 #pragma cplusplus off
 s32 fn_80248100(u8 *arg0);
 #pragma cplusplus reset
-#pragma cplusplus off
-s32 fn_80248100(u8 *arg0);
-#pragma cplusplus reset
 s32 fn_80248100(u8 *arg0);
 
 #pragma use_lmw_stmw on
@@ -5836,9 +6131,6 @@ void fn_8024815C(void *arg0);
 #pragma cplusplus off
 void fn_8024815C(void *arg0);
 #pragma cplusplus reset
-#pragma cplusplus off
-void fn_8024815C(void *arg0);
-#pragma cplusplus reset
 void fn_8024815C(void *arg0);
 
 #pragma use_lmw_stmw on
@@ -5848,9 +6140,6 @@ void fn_802482AC(void *arg0_);
 #pragma cplusplus off
 void fn_802482AC(void *arg0_);
 #pragma cplusplus reset
-#pragma cplusplus off
-void fn_802482AC(void *arg0_);
-#pragma cplusplus reset
 void fn_802482AC(void *arg0_);
 
 #pragma use_lmw_stmw on
@@ -5860,9 +6149,6 @@ void fn_802484B8(void *arg0_);
 #pragma cplusplus off
 void fn_802484B8(void *arg0_);
 #pragma cplusplus reset
-#pragma cplusplus off
-void fn_802484B8(void *arg0_);
-#pragma cplusplus reset
 void fn_802484B8(void *arg0_);
 #pragma use_lmw_stmw reset
 
@@ -5875,9 +6161,6 @@ void fn_80248894(void *arg0_);
 #pragma cplusplus off
 void fn_80248894(void *arg0_);
 #pragma cplusplus reset
-#pragma cplusplus off
-void fn_80248894(void *arg0_);
-#pragma cplusplus reset
 void fn_80248894(void *arg0_);
 #pragma use_lmw_stmw reset
 
@@ -5889,14 +6172,8 @@ void fn_802489F4(void);
 #pragma cplusplus off
 void fn_802489F4(void);
 #pragma cplusplus reset
-#pragma cplusplus off
-void fn_802489F4(void);
-#pragma cplusplus reset
 void fn_802489F4(void);
 
-#pragma cplusplus off
-void fn_80248AF8(void *arg0, s32 arg1);
-#pragma cplusplus reset
 #pragma cplusplus off
 void fn_80248AF8(void *arg0, s32 arg1);
 #pragma cplusplus reset
@@ -5912,9 +6189,6 @@ void fn_80248B08(void *arg0,s32 arg1);
 #pragma cplusplus off
 void fn_80248B08(void *arg0,s32 arg1);
 #pragma cplusplus reset
-#pragma cplusplus off
-void fn_80248B08(void *arg0,s32 arg1);
-#pragma cplusplus reset
 void fn_80248B08(void *arg0,s32 arg1);
 #pragma use_lmw_stmw reset
 
@@ -5924,9 +6198,6 @@ void fn_80248BF4(void *arg0, s32 arg1);
 #pragma cplusplus off
 void fn_80248BF4(void *arg0, s32 arg1);
 #pragma cplusplus reset
-#pragma cplusplus off
-void fn_80248BF4(void *arg0, s32 arg1);
-#pragma cplusplus reset
 void fn_80248BF4(void *arg0, s32 arg1);
 
 #pragma cplusplus off
@@ -5935,14 +6206,8 @@ void fn_80248CA4(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus off
 void fn_80248CA4(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
-#pragma cplusplus off
-void fn_80248CA4(void *arg0, s32 arg1, s32 arg2);
-#pragma cplusplus reset
 void fn_80248CA4(void *arg0, s32 arg1, s32 arg2);
 
-#pragma cplusplus off
-void fn_80248D5C(void *arg0, s32 arg1);
-#pragma cplusplus reset
 #pragma cplusplus off
 void fn_80248D5C(void *arg0, s32 arg1);
 #pragma cplusplus reset
@@ -5960,9 +6225,6 @@ s32 fn_80248D6C(void);
 #pragma cplusplus off
 s32 fn_80248D6C(void);
 #pragma cplusplus reset
-#pragma cplusplus off
-s32 fn_80248D6C(void);
-#pragma cplusplus reset
 s32 fn_80248D6C(void);
 #pragma dont_inline off
 
@@ -5972,15 +6234,9 @@ s32 fn_80248D74(void);
 #pragma cplusplus off
 s32 fn_80248D74(void);
 #pragma cplusplus reset
-#pragma cplusplus off
-s32 fn_80248D74(void);
-#pragma cplusplus reset
 s32 fn_80248D74(void);
 
 #pragma use_lmw_stmw on
-#pragma cplusplus off
-void fn_80248D7C(void *arg0, u32 arg1, s32 arg2);
-#pragma cplusplus reset
 #pragma cplusplus off
 void fn_80248D7C(void *arg0, u32 arg1, s32 arg2);
 #pragma cplusplus reset
@@ -6020,9 +6276,6 @@ void fn_80248E40(void *arg0, s32 arg1);
 #pragma peephole on
 #pragma push
 #pragma optimization_level 3
-#pragma cplusplus off
-void fn_80248E40(void *arg0, s32 arg1);
-#pragma cplusplus reset
 void fn_80248E40(void *arg0, s32 arg1);
 #pragma scheduling reset
 #pragma opt_propagation reset
@@ -6052,9 +6305,6 @@ void fn_80248F78(void);
 #pragma cplusplus off
 void fn_80248F78(void);
 #pragma cplusplus reset
-#pragma cplusplus off
-void fn_80248F78(void);
-#pragma cplusplus reset
 void fn_80248F78(void);
 
 #pragma cplusplus off
@@ -6063,9 +6313,6 @@ void fn_80248F7C(void);
 #pragma cplusplus off
 void fn_80248F7C(void);
 #pragma cplusplus reset
-#pragma cplusplus off
-void fn_80248F7C(void);
-#pragma cplusplus reset
 void fn_80248F7C(void);
 
 #pragma cplusplus off
@@ -6074,9 +6321,6 @@ void fn_80248F80(void);
 #pragma cplusplus off
 void fn_80248F80(void);
 #pragma cplusplus reset
-#pragma cplusplus off
-void fn_80248F80(void);
-#pragma cplusplus reset
 void fn_80248F80(void);
 
 #pragma cplusplus off
@@ -6085,9 +6329,6 @@ void fn_80248F84(void);
 #pragma cplusplus off
 void fn_80248F84(void);
 #pragma cplusplus reset
-#pragma cplusplus off
-void fn_80248F84(void);
-#pragma cplusplus reset
 void fn_80248F84(void);
 
 #pragma cplusplus off
@@ -6096,14 +6337,8 @@ void fn_80248F88(void);
 #pragma cplusplus off
 void fn_80248F88(void);
 #pragma cplusplus reset
-#pragma cplusplus off
-void fn_80248F88(void);
-#pragma cplusplus reset
 void fn_80248F88(void);
 
-#pragma cplusplus off
-void fn_80249034(void);
-#pragma cplusplus reset
 #pragma cplusplus off
 void fn_80249034(void);
 #pragma cplusplus reset
@@ -6122,15 +6357,9 @@ void fn_8024909C(void);
 void fn_8024909C(void);
 #pragma cplusplus reset
 #pragma opt_common_subs off
-#pragma cplusplus off
-void fn_8024909C(void);
-#pragma cplusplus reset
 void fn_8024909C(void);
 #pragma opt_common_subs reset
 #pragma pop
-#pragma cplusplus off
-void fn_80249158(void);
-#pragma cplusplus reset
 #pragma cplusplus off
 void fn_80249158(void);
 #pragma cplusplus reset
@@ -6147,15 +6376,9 @@ void fn_80249188(void);
 #pragma cplusplus reset
 #pragma push
 #pragma global_optimizer off
-#pragma cplusplus off
-void fn_80249188(void);
-#pragma cplusplus reset
 void fn_80249188(void);
 #pragma pop
 #pragma opt_propagation reset
-#pragma cplusplus off
-void fn_80249230(void);
-#pragma cplusplus reset
 #pragma cplusplus off
 void fn_80249230(void);
 #pragma cplusplus reset
@@ -6206,17 +6429,11 @@ void fn_80249288(void);
 #pragma optimization_level 1
 #pragma optimization_level 1
 #pragma optimization_level 1
-#pragma cplusplus off
-void fn_80249288(void);
-#pragma cplusplus reset
 void fn_80249288(void);
 #pragma pop
 #pragma use_lmw_stmw reset
 #pragma pop
 
-#pragma cplusplus off
-void fn_80249358(void);
-#pragma cplusplus reset
 #pragma cplusplus off
 void fn_80249358(void);
 #pragma cplusplus reset
@@ -6230,9 +6447,6 @@ static inline void CriCreateThread4935C(void *th, void *fn, u8 *stackEnd, s32 si
     OSCreateThread(th, fn, 0, stackEnd, size, prio, 1);
 }
 #pragma global_optimizer off
-#pragma cplusplus off
-void fn_8024935C(void);
-#pragma cplusplus reset
 #pragma cplusplus off
 void fn_8024935C(void);
 #pragma cplusplus reset
@@ -6278,14 +6492,8 @@ void fn_802494A4(s32 arg0);
 #pragma cplusplus reset
 #pragma push
 #pragma opt_lifetimes off
-#pragma cplusplus off
-void fn_802494A4(s32 arg0);
-#pragma cplusplus reset
 void fn_802494A4(s32 arg0);
 #pragma pop
-#pragma cplusplus off
-s32 fn_802495F0(void);
-#pragma cplusplus reset
 #pragma cplusplus off
 s32 fn_802495F0(void);
 #pragma cplusplus reset
@@ -6317,9 +6525,6 @@ void fn_80249608(void);
 #pragma cplusplus off
 void fn_80249608(void);
 #pragma cplusplus reset
-#pragma cplusplus off
-void fn_80249608(void);
-#pragma cplusplus reset
 void fn_80249608(void);
 #pragma opt_propagation reset
 #pragma global_optimizer reset
@@ -6329,14 +6534,8 @@ s32 fn_80249700(s32 arg0, s32 arg1);
 #pragma cplusplus off
 s32 fn_80249700(s32 arg0, s32 arg1);
 #pragma cplusplus reset
-#pragma cplusplus off
-s32 fn_80249700(s32 arg0, s32 arg1);
-#pragma cplusplus reset
 s32 fn_80249700(s32 arg0, s32 arg1);
 
-#pragma cplusplus off
-void fn_8024978C(s32 arg0, s32 arg1);
-#pragma cplusplus reset
 #pragma cplusplus off
 void fn_8024978C(s32 arg0, s32 arg1);
 #pragma cplusplus reset
@@ -6353,9 +6552,6 @@ void fn_80249794(s32 *arg0);
 #pragma cplusplus off
 void fn_80249794(s32 *arg0);
 #pragma cplusplus reset
-#pragma cplusplus off
-void fn_80249794(s32 *arg0);
-#pragma cplusplus reset
 void fn_80249794(s32 *arg0);
 #pragma pop
 #pragma cplusplus off
@@ -6364,9 +6560,6 @@ void fn_8024985C(void);
 #pragma cplusplus off
 void fn_8024985C(void);
 #pragma cplusplus reset
-#pragma cplusplus off
-void fn_8024985C(void);
-#pragma cplusplus reset
 void fn_8024985C(void);
 
 #pragma cplusplus off
@@ -6375,9 +6568,6 @@ void fn_80249860(void);
 #pragma cplusplus off
 void fn_80249860(void);
 #pragma cplusplus reset
-#pragma cplusplus off
-void fn_80249860(void);
-#pragma cplusplus reset
 void fn_80249860(void);
 
 #pragma cplusplus off
@@ -6386,9 +6576,6 @@ void fn_80249864(void);
 #pragma cplusplus off
 void fn_80249864(void);
 #pragma cplusplus reset
-#pragma cplusplus off
-void fn_80249864(void);
-#pragma cplusplus reset
 void fn_80249864(void);
 
 #pragma cplusplus off
@@ -6397,9 +6584,6 @@ void fn_80249868(void);
 #pragma cplusplus off
 void fn_80249868(void);
 #pragma cplusplus reset
-#pragma cplusplus off
-void fn_80249868(void);
-#pragma cplusplus reset
 void fn_80249868(void);
 
 #pragma cplusplus off
@@ -6408,9 +6592,6 @@ void fn_8024986C(s32 arg0);
 #pragma cplusplus off
 void fn_8024986C(s32 arg0);
 #pragma cplusplus reset
-#pragma cplusplus off
-void fn_8024986C(s32 arg0);
-#pragma cplusplus reset
 void fn_8024986C(s32 arg0);
 
 #pragma cplusplus off
@@ -6419,9 +6600,6 @@ void fn_802498B0(void);
 #pragma cplusplus off
 void fn_802498B0(void);
 #pragma cplusplus reset
-#pragma cplusplus off
-void fn_802498B0(void);
-#pragma cplusplus reset
 void fn_802498B0(void);
 
 #pragma cplusplus off
@@ -6430,9 +6608,6 @@ void fn_802498B4(void);
 #pragma cplusplus off
 void fn_802498B4(void);
 #pragma cplusplus reset
-#pragma cplusplus off
-void fn_802498B4(void);
-#pragma cplusplus reset
 void fn_802498B4(void);
 
 #pragma cplusplus off
@@ -6441,9 +6616,6 @@ void fn_802498B8(void);
 #pragma cplusplus off
 void fn_802498B8(void);
 #pragma cplusplus reset
-#pragma cplusplus off
-void fn_802498B8(void);
-#pragma cplusplus reset
 void fn_802498B8(void);
 
 #pragma cplusplus off
@@ -6452,9 +6624,6 @@ void fn_802498BC(void);
 #pragma cplusplus off
 void fn_802498BC(void);
 #pragma cplusplus reset
-#pragma cplusplus off
-void fn_802498BC(void);
-#pragma cplusplus reset
 void fn_802498BC(void);
 
 #pragma cplusplus off
@@ -6463,9 +6632,6 @@ void fn_802498C0(void);
 #pragma cplusplus off
 void fn_802498C0(void);
 #pragma cplusplus reset
-#pragma cplusplus off
-void fn_802498C0(void);
-#pragma cplusplus reset
 void fn_802498C0(void);
 
 #pragma cplusplus off
@@ -6474,9 +6640,6 @@ void fn_802498C4(void);
 #pragma cplusplus off
 void fn_802498C4(void);
 #pragma cplusplus reset
-#pragma cplusplus off
-void fn_802498C4(void);
-#pragma cplusplus reset
 void fn_802498C4(void);
 
 #pragma cplusplus off
@@ -6485,9 +6648,6 @@ void fn_802498C8(void);
 #pragma cplusplus off
 void fn_802498C8(void);
 #pragma cplusplus reset
-#pragma cplusplus off
-void fn_802498C8(void);
-#pragma cplusplus reset
 void fn_802498C8(void);
 
 #pragma cplusplus off
@@ -6496,9 +6656,6 @@ void fn_802498CC(s32 arg0, s32 arg1);
 #pragma cplusplus off
 void fn_802498CC(s32 arg0, s32 arg1);
 #pragma cplusplus reset
-#pragma cplusplus off
-void fn_802498CC(s32 arg0, s32 arg1);
-#pragma cplusplus reset
 void fn_802498CC(s32 arg0, s32 arg1);
 
 #pragma cplusplus off
@@ -6507,14 +6664,8 @@ void fn_802498D0(void);
 #pragma cplusplus off
 void fn_802498D0(void);
 #pragma cplusplus reset
-#pragma cplusplus off
-void fn_802498D0(void);
-#pragma cplusplus reset
 void fn_802498D0(void);
 
-#pragma cplusplus off
-void fn_802498D4(void);
-#pragma cplusplus reset
 #pragma cplusplus off
 void fn_802498D4(void);
 #pragma cplusplus reset
@@ -6530,9 +6681,6 @@ s32 fn_802498D8(s32 arg0, s32 arg1);
 #pragma cplusplus off
 s32 fn_802498D8(s32 arg0, s32 arg1);
 #pragma cplusplus reset
-#pragma cplusplus off
-s32 fn_802498D8(s32 arg0, s32 arg1);
-#pragma cplusplus reset
 s32 fn_802498D8(s32 arg0, s32 arg1);
 #pragma dont_inline off
 
@@ -6542,9 +6690,6 @@ void fn_802498DC(void);
 #pragma cplusplus off
 void fn_802498DC(void);
 #pragma cplusplus reset
-#pragma cplusplus off
-void fn_802498DC(void);
-#pragma cplusplus reset
 void fn_802498DC(void);
 
 #pragma cplusplus off
@@ -6553,9 +6698,6 @@ s32 fn_802498E0(void);
 #pragma cplusplus off
 s32 fn_802498E0(void);
 #pragma cplusplus reset
-#pragma cplusplus off
-s32 fn_802498E0(void);
-#pragma cplusplus reset
 s32 fn_802498E0(void);
 
 #pragma cplusplus off
@@ -6564,9 +6706,6 @@ s32 fn_80249904(void);
 #pragma cplusplus off
 s32 fn_80249904(void);
 #pragma cplusplus reset
-#pragma cplusplus off
-s32 fn_80249904(void);
-#pragma cplusplus reset
 s32 fn_80249904(void);
 
 #pragma cplusplus off
@@ -6575,9 +6714,6 @@ void fn_80249918(void *arg0, s32 arg1, void *arg2);
 #pragma cplusplus off
 void fn_80249918(void *arg0, s32 arg1, void *arg2);
 #pragma cplusplus reset
-#pragma cplusplus off
-void fn_80249918(void *arg0, s32 arg1, void *arg2);
-#pragma cplusplus reset
 void fn_80249918(void *arg0, s32 arg1, void *arg2);
 
 #pragma cplusplus off
@@ -6586,9 +6722,6 @@ void fn_80249920(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3);
 #pragma cplusplus off
 void fn_80249920(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset
-#pragma cplusplus off
-void fn_80249920(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3);
-#pragma cplusplus reset
 void fn_80249920(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3);
 
 #pragma cplusplus off
@@ -6597,9 +6730,6 @@ void fn_8024992C(void *arg0, s32 arg1, void *arg2);
 #pragma cplusplus off
 void fn_8024992C(void *arg0, s32 arg1, void *arg2);
 #pragma cplusplus reset
-#pragma cplusplus off
-void fn_8024992C(void *arg0, s32 arg1, void *arg2);
-#pragma cplusplus reset
 void fn_8024992C(void *arg0, s32 arg1, void *arg2);
 
 #pragma cplusplus off
@@ -6608,9 +6738,6 @@ void fn_80249934(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3);
 #pragma cplusplus off
 void fn_80249934(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset
-#pragma cplusplus off
-void fn_80249934(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3);
-#pragma cplusplus reset
 void fn_80249934(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3);
 
 #pragma cplusplus off
@@ -6619,9 +6746,6 @@ void fn_80249940(s32 buf, s32 size, s32 fmt, ...);
 #pragma cplusplus off
 void fn_80249940(s32 buf, s32 size, s32 fmt, ...);
 #pragma cplusplus reset
-#pragma cplusplus off
-void fn_80249940(s32 buf, s32 size, s32 fmt, ...);
-#pragma cplusplus reset
 void fn_80249940(s32 buf, s32 size, s32 fmt, ...);
 
 #pragma cplusplus off
@@ -6630,14 +6754,8 @@ void fn_802499D0(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3);
 #pragma cplusplus off
 void fn_802499D0(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset
-#pragma cplusplus off
-void fn_802499D0(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3);
-#pragma cplusplus reset
 void fn_802499D0(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3);
 
-#pragma cplusplus off
-void fn_802499DC(s16 *arg0,s32 arg1,s16 *arg2,s32 arg3);
-#pragma cplusplus reset
 #pragma cplusplus off
 void fn_802499DC(s16 *arg0,s32 arg1,s16 *arg2,s32 arg3);
 #pragma cplusplus reset
@@ -10788,6 +10906,9 @@ s32 fn_80240520(void *, s32, s32, s32, s32);
 #pragma cplusplus off
 s32 fn_80240520(void *, s32, s32, s32, s32);
 #pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_80240520(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+#pragma cplusplus reset
 s32 fn_80240520(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 #pragma pop
 extern volatile s32 lbl_8048A028[];
@@ -10801,6 +10922,10 @@ s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma cplusplus reset
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
+extern u8 lbl_804552B8[12];
+static u8 lbl_804552C4s[12];
 
-/* .rodata of this file (0x803CE298-0x803CE2A0), in ROM order; after the code so that the functions see only their extern declarations */
-__declspec(section ".rodata") u8 lbl_803CE298[5] = "SPSD";
+/* .rodata of this file (0x803CD578-0x803CD608), in ROM order; after the code so that the functions see only their extern declarations */
+extern const char lbl_803CD578[0x2E];
+extern const s32 lbl_803CD5A8[2];
+__declspec(section ".rodata") u8 lbl_803CD5B0[0x58] = "E0013: '%s' is different from entry file name.(LSC_ExecServer)\n\0E0007: lsc->fp=NULL\n\0\0\0";
