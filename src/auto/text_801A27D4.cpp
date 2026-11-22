@@ -1,6 +1,8 @@
 /* Functions from 0x801A27D4 to 0x801A31F0, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803DFE00.h"
+
+extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* T801A2E48_p: object behind fn_801A2CF0:p, fn_801A2E48:p (inferred from its accesses, s51) */
 #define T801A2E48_p_MEMBERS \
@@ -83,17 +85,6 @@ void *fn_8001787C(s32);
 
 M2C_UNK fn_803ABC60();
 
-#pragma cplusplus on
-
-struct ReadyActor {
-    u8 pad[0x10];
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual s32 IsReady();
-};
-extern "C" { static inline s32 ReadyActor_IsReady(void *p) { return ((ReadyActor *)p)->IsReady(); } }
 struct ActorVt;
 
 struct ActorVt {
@@ -119,175 +110,9 @@ struct ActorVt {
     virtual s32 v52(void *arg); virtual s32 v53(void *arg); virtual s32 v54(void *arg);
 };
 
-extern "C" { static inline void ActorCommand951B4(void *p,s32 command) { ((ActorVt*)p)->v18(command); } }
-extern "C" { static inline void ActorFinish951B4(void *p) { ((ActorVt*)p)->v42(); } }
-extern "C" { static inline void ActorUpdate22(void *p) { ((ActorVt*)p)->v22(); } }
-extern "C" { static inline void ActorUpdate23(void *p) { ((ActorVt*)p)->v23(); } }
-extern "C" { static inline s32 ActorCheck25(void *p) { return ((ActorVt*)p)->v25(); } }
-extern "C" { static inline s32 ActorCheck31(void *p) { return ((ActorVt*)p)->v31(); } }
-extern "C" { static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,offset):0; } }
-struct SelectVt {
-    u8 pad[0x10];
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual s32 v17();
-    virtual void v18(s32 arg);
-    virtual void v19(); virtual s32 v20(); virtual s32 v21();
-    virtual void v22();
-    virtual void v23(); virtual s32 v24(); virtual s32 v25(); virtual void v26();
-    virtual s32 v27(); virtual s32 v28(); virtual s32 v29(); virtual s32 v30(s32 arg0, s32 arg1);
-    virtual s32 v31(); virtual s32 v32(s32 arg0, s32 arg1);
-    virtual s32 v33(s32 arg0, s32 arg1, s32 arg2);
-virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37();
-virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41();
-virtual void v42(); virtual s32 v43(void *);
-};
+static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,offset):0; } 
 
-struct PartnerVt {
-    u8 pad[0x10];
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual s32 CanPair(void *other, s32 a, s32 b);
-};
-extern "C" { static inline s32 Actor_CanPair(void *p, void *other) { return ((PartnerVt *) p)->CanPair(other, 0, 0); } }
-struct PairVt548C {
-    u8 pad[0x10];
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
-    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
-    virtual void v40(); virtual void v41(); virtual void v42(); virtual s32 v43(void *other);
-    virtual void v44(); virtual s32 v45(void *other);
-};
-extern "C" { static inline s32 PairCheck548C(void *p, void *other) { return ((PairVt548C *)p)->v43(other); } }
-
-extern "C" { static inline void Actor_v44(void *p, s32 a, s32 b, s32 c) { ((ActorVt *) p)->v44(a, b, c); }
-static inline void Actor_v50(void *p) { ((ActorVt *) p)->v50(); }
-static inline void Actor_v45(void *p, s32 arg) { ((ActorVt *) p)->v45(arg); }
-static inline s32 Actor_v20(void *p) { return ((ActorVt *)p)->v20(); }
-static inline void Actor_v19(void *p) { ((ActorVt *)p)->v19(); } }
-extern "C" { static inline void Actor_v18(void *p, s32 arg) { ((ActorVt *) p)->v18(arg); } }
-extern "C" { static inline s32 Actor_v39(void *p) { return ((ActorVt *) p)->v39(); } }
-extern "C" { static inline s32 Actor_v36(void *p) { return ((ActorVt *) p)->v36(); } }
-
-extern "C" { static inline void Actor_SetRotFrom(S_Actor_SetPosFrom_801A27D4 *actor, TActor_SetRotFrom_src *src) {
-    actor->fBC = src->f0;
-    actor->fC0 = src->f4;
-    actor->fC4 = src->f8;
-    actor->fC8 = src->fC;
-    actor->fA4 |= 0x02000000;
-    actor->fB0 |= 0x40;
-}
-static inline void Actor_SetPosFrom(S_Actor_SetPosFrom_801A27D4 *actor, TActor_SetPosFrom_src *src) {
-    actor->fEC = src->f0;
-    actor->fF0 = src->f4;
-    actor->fF4 = src->f8;
-    actor->fF8 = src->fC;
-    actor->fA4 |= 0x02000000;
-    actor->fB0 |= 0x40;
-} }
-struct FrameActor : ActorVt {
-    u8 pad14[0x7A - 0x14];
-    s16 unk7A;
-    s16 unk7C;
-    s16 unk7E;
-};
-
-struct StateObj {
-    virtual void v00();
-    virtual void SetState(s32 state);
-};
-
-struct StateHolder {
-    u8 pad[0x34];
-    StateObj state;
-};
-
-extern "C" M2C_UNK fn_8000ECA8(const char *, ...);
-
-struct Vt10Obj {
-    u8 pad[0x10];
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B();
-};
-
-struct VtStageUnit {
-    u8 pad[0x10];
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B();
-    virtual void v0C(); virtual void v0D(); virtual void v0E(); virtual void v0F();
-    virtual void v10(); virtual void v11();
-    virtual void v12(s32 arg0);
-    virtual void v13();
-    virtual void v14();
-    virtual void v15(); virtual void v16(); virtual void v17();
-    virtual void v18(); virtual void v19(); virtual void v1A(); virtual void v1B();
-    virtual void v1C(); virtual void v1D(); virtual void v1E(); virtual void v1F();
-    virtual s32 v20(s32 arg0, s32 arg1);
-    virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29(); virtual void v2A(); virtual void v2B();
-    virtual void v2C(s32 arg0, s32 arg1, s32 arg2);
-    virtual void v2D(s32 arg0);
-};
-
-struct LoaderStageActor : VtStageUnit { virtual void *v2E(); };
-extern "C" {
-static inline void LoaderSetState191A08(void *p,s32 state) { ((StateHolder*)p)->state.SetState(state); }
-static inline void LoaderDestroy191A08(void *p) { ((Vt10Obj*)p)->v0B(); }
-static inline void LoaderNotify191A08(void *p,s32 state) { ((VtStageUnit*)p)->v12(state); }
-static inline void LoaderStart191A08(void *p) { ((VtStageUnit*)p)->v2A(); }
-static inline u32 &ActorTargetCountRef96AF4(void *p) { return M2C_FIELD(p,u32*,0xBB0); }
-static inline void ActorBegin96AF4(void *p) { ((VtStageUnit*)p)->v16(); }
-static inline void ActorDelete96AF4(void *p) { ((Vt10Obj*)p)->v03(); }
-static inline void *LoaderChild191A08(void *p) { return ((LoaderStageActor*)p)->v2E(); }
-}
-struct VtHitActor {
-    u8 pad[0x10];
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B();
-    virtual void v0C(); virtual void v0D(); virtual void v0E(); virtual void v0F();
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
-    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-    virtual void v18(); virtual void v19(); virtual void v1A(); virtual void v1B();
-    virtual void v1C(); virtual void v1D(); virtual void v1E(); virtual void v1F();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29(); virtual void v2A();
-    virtual s32 CanHit(void *other);
-};
-
-extern "C" { static inline s32 Actor_CanHit(void *self, void *other) { return ((VtHitActor *)self)->CanHit(other); } }
-
-struct FlagObj {
-    u8 pad[4];
-    u32 flag31 : 1;
-    u32 flag30 : 1;
-    u32 flag29 : 1;
-};
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void *lbl_8056FF88;
-extern "C" s32 lbl_8056FFD0;
-
-#pragma cplusplus reset
+M2C_UNK fn_8000ECA8(const char *, ...);
 
 s32 fn_80011CD0(s32);
 M2C_UNK fn_80011CAC(s32, s32);
@@ -298,7 +123,7 @@ static void fn_80197728(S_fn_80197728_801A27D4 *arg0) {
     fn_801B3A84(arg0->f4C, 0x2A94);
 }
 
-const char lbl_803C2BB0[];
+extern const char lbl_803C2BB0[];
 
 void fn_801A2834(Obj80406370 *arg0);
 void fn_801A286C(Obj80406370 *arg0);
@@ -342,8 +167,8 @@ void *fn_801A27D4(void *arg0, s32 arg1) {
 }
 
 void fn_801A2834(Obj80406370 *arg0) {
-    void fn_801A2B74();
-    fn_801A2B74();
+    void fn_801A2B74(Obj80406370 *arg0);
+    fn_801A2B74(arg0);
     arg0->f18 = (s32) (arg0->f18 | 0x80000000);
 }
 
@@ -356,7 +181,7 @@ void fn_801A286C(Obj80406370 *arg0) {
     M2C_UNK fn_80011CAC(s32, s32);
     s32 fn_80011CD0(s32);
     s32 fn_80011CDC(s32);
-    void fn_801A2B74();
+    void fn_801A2B74(Obj80406370 *arg0);
     f32 dt;
 
     if ((arg0->f4 & 0x40000000) == 0) {
@@ -399,14 +224,14 @@ void fn_801A286C(Obj80406370 *arg0) {
 s32 fn_801A29C0(void *arg0, s32 arg1, s32 arg2, f32 farg0) {
     extern const u8 lbl_803C2D68[];
     s32 fn_80011C84(s32, s32, s32);
-    void fn_801A2B74();
+    void fn_801A2B74(Obj80406370 *arg0);
     M2C_UNK fn_8000ECA8(const char *, ...);
 
     if (arg1 < 0) {
         ((Obj80406370 *)arg0)->f4 |= 0x40000000;
         return -1;
     }
-    fn_801A2B74(arg0);
+    fn_801A2B74((Obj80406370 *)arg0);
     ((Obj80406370 *)arg0)->f148 = arg2;
     ((Obj80406370 *)arg0)->f144 = fn_80011C84(arg1, 1, 0);
     ((Obj80406370 *)arg0)->f3C = farg0;
@@ -423,14 +248,14 @@ s32 fn_801A2A88(void *arg0, const char *arg1, s32 arg2, f32 farg0) {
     u32 fn_80381440(const char *);
     void fn_80381444(void *, const char *);
     s32 fn_80011C60(const void *, void *, s32, s32);
-    void fn_801A2B74();
+    void fn_801A2B74(Obj80406370 *arg0);
     M2C_UNK fn_8000ECA8(const char *, ...);
 
     if (arg1 == NULL || fn_80381440(arg1) >= 0x100) {
         ((Obj80406370 *)arg0)->f4 |= 0x40000000;
         return -1;
     }
-    fn_801A2B74(arg0);
+    fn_801A2B74((Obj80406370 *)arg0);
     ((Obj80406370 *)arg0)->f148 = arg2;
     ((Obj80406370 *)arg0)->f144 = fn_80011C60(lbl_803C2D68, (void *) arg1, 1, 0);
     ((Obj80406370 *)arg0)->f3C = farg0;
@@ -462,9 +287,9 @@ void fn_801A2B74(Obj80406370 *arg0) {
 }
 
 void *fn_801A2BD0(Obj80406338 *arg0) {
-    M2C_UNK fn_800177E8();
+    M2C_UNK fn_800177E8(void *, s32);
 
-    fn_800177E8(arg0);
+    ((M2C_UNK (*)(void *))fn_800177E8)(arg0);
     arg0->f10 = lbl_80406338;
     arg0->f34 = 0;
     arg0->f38 = 0;
@@ -477,8 +302,7 @@ void fn_801A2C18(Obj80406338 *arg0) {
     arg0->f18 = (s32) (arg0->f18 | 0x80000000);
 }
 
-#pragma cplusplus on
-extern "C" void fn_801A2C50(Obj80406338 *arg0) {
+void fn_801A2C50(Obj80406338 *arg0) {
     u32 i;
     ActorVt *p;
     s32 flags;
@@ -500,7 +324,7 @@ extern "C" void fn_801A2C50(Obj80406338 *arg0) {
 }
 
 #pragma opt_strength_reduction off /* hack: needed for the target's code (pmin-verified); no natural form found */
-extern "C" s32 fn_801A2CF0(void *arg0,s32 arg1,s32 arg2,f32 farg0) {
+s32 fn_801A2CF0(void *arg0,s32 arg1,s32 arg2,f32 farg0) {
 void *fn_8001787C(s32);
 M2C_UNK fn_8000ED4C(char *,...);
 extern const u8 lbl_803C2D68[];
@@ -534,7 +358,7 @@ return -1;
 }
 #pragma opt_strength_reduction reset
 #pragma opt_strength_reduction off /* hack: needed for the target's code (pmin-verified); no natural form found */
-extern "C" s32 fn_801A2E48(void *arg0, const char *arg1, s32 arg2, f32 farg0) {
+s32 fn_801A2E48(void *arg0, const char *arg1, s32 arg2, f32 farg0) {
     void fn_801A302C(void *, s32);
     void *fn_8001787C(s32);
     M2C_UNK fn_8000ED4C(char *, ...);
@@ -572,7 +396,7 @@ extern "C" s32 fn_801A2E48(void *arg0, const char *arg1, s32 arg2, f32 farg0) {
 }
 #pragma opt_strength_reduction reset
 
-extern "C" void fn_801A2FA0(void *arg0, s32 arg1) {
+void fn_801A2FA0(void *arg0, s32 arg1) {
     u32 i;
     ActorVt *p;
 
@@ -587,7 +411,7 @@ extern "C" void fn_801A2FA0(void *arg0, s32 arg1) {
     }
 }
 
-extern "C" void fn_801A302C(void *arg0, s32 arg1) {
+void fn_801A302C(void *arg0, s32 arg1) {
     s32 fn_80381448(void *, s32);
     u32 i;
     ActorVt *p;
@@ -606,7 +430,7 @@ extern "C" void fn_801A302C(void *arg0, s32 arg1) {
     }
 }
 
-extern "C" void fn_801A30D0(void *arg0) {
+void fn_801A30D0(void *arg0) {
     s32 zero;
     u8 *p;
     u32 i;
@@ -621,8 +445,6 @@ extern "C" void fn_801A30D0(void *arg0) {
         p += 4;
     }
 }
-
-#pragma cplusplus reset
 
 void *fn_801A3140(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
@@ -652,14 +474,9 @@ void *fn_801A3198(void *arg0, s32 arg1) {
 
 M2C_UNK fn_8000ED4C(char *, ...);
 
-#pragma cplusplus on
+void fn_801B3A84(void *arg0, s32 arg1);
 
-extern "C" void fn_801B3A84(void *arg0, s32 arg1);
-
-extern "C" s32 lbl_8056FF6C;
-
-#pragma cplusplus off
-const u8 lbl_803C2D68[256] = 
+extern const u8 lbl_803C2D68[256] = 
     "DISK1/SOUND/ADXARMS\0"
     "[SLG][Voice] PlayId:%d, StartTime:%f\0"
     "[SLG][Voice] FileName:%s, StartTime:%f\0"
@@ -667,3 +484,5 @@ const u8 lbl_803C2D68[256] =
     "[SLG][VoiceMan] Buf%d, VoiceId=%d\0"
     "[SLG][VoiceMan] Buf%d, FileName=%s\0"
     "[SLG][VoiceMan] Play() error.(FileName=%s)\0\0\0\0\0\0";
+
+} /* extern "C" */

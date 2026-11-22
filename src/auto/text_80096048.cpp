@@ -2,6 +2,8 @@
 #include "common.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj803EAD30.h"
+
+extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* S80096314: first parameter of fn_80096314 */
 #define S80096314_MEMBERS \
@@ -33,7 +35,6 @@ struct T_fn_8009625C_arg2 { T_fn_8009625C_arg2_MEMBERS };
     struct T_fn_80096314_p *fC;
 struct T_fn_80096314_p { T_fn_80096314_p_MEMBERS };
 
-#pragma cplusplus on
 struct ObjBase {
     u8 pad[0x10];
 };
@@ -54,30 +55,26 @@ struct Obj : ObjBase {
     virtual s32 accepts(s32);
 };
 
-#pragma cplusplus reset
 typedef struct RefHolder {
     u8 pad[0x34];
     void *ref;
 } RefHolder;
-#pragma cplusplus on
 
-extern "C" M2C_UNK fn_800179FC(void *, const char *, ...);
-extern "C" void fn_800975D4(void *, s32);
-extern "C" const char lbl_803B8838[];
+M2C_UNK fn_800179FC(void *, const char *, ...);
+void fn_800975D4(void *, s32);
+extern const char lbl_803B8838[];
 struct AttachEntry {
     Obj *obj;
     s32 unk4;
     s32 id;
     AttachEntry *next;
 };
-extern "C" M2C_UNK fn_8000D810(void *);
+M2C_UNK fn_8000D810(void *);
 
-extern "C" void fn_8009753C(void *, s32);
-extern "C" void fn_80096344(Obj803EACF8 *arg0, s32 arg1);
-extern "C" void fn_800963D8(Obj803EACF8 *arg0);
-extern "C" void *fn_8000D760(s32);
-
-#pragma cplusplus reset
+void fn_8009753C(void *, s32);
+void fn_80096344(Obj803EACF8 *arg0, s32 arg1);
+void fn_800963D8(Obj803EACF8 *arg0);
+void *fn_8000D760(s32);
 
 void *fn_80096048(Obj803EAD30 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_800177E8(void *, s32);
@@ -116,7 +113,7 @@ void *fn_800960FC(RefHolder *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         if (&arg0->ref != NULL) {
-            obj = arg0->ref;
+            obj = (T_fn_800960FC_obj *)arg0->ref;
             if (obj != NULL) {
                 if (--obj->f8 == 0) {
                     fn_8037D0E8(obj, 0);
@@ -164,10 +161,10 @@ void fn_8009625C(Obj803EACF8 *arg0, s32 arg1, T_fn_8009625C_arg2 *arg2, s32 arg3
     void *fn_8000D760(s32);
     M2C_UNK fn_800179FC(void *, const char *, ...);
     extern const char lbl_803B8838[];
-    struct { void *a; s32 b; s32 c; void *d; } *e;
+    struct E8009625C { void *a; s32 b; s32 c; void *d; } *e;
 
     fn_80096344(arg0, arg1);
-    e = fn_8000D760(0x10);
+    e = (E8009625C *)fn_8000D760(0x10);
     e->a = arg2;
     e->b = arg3;
     e->c = arg1;
@@ -185,7 +182,7 @@ void fn_8009625C(Obj803EACF8 *arg0, s32 arg1, T_fn_8009625C_arg2 *arg2, s32 arg3
 s32 fn_80096314(S80096314 *arg0, s32 arg1) {
     T_fn_80096314_p *p;
 
-    p = arg0->f34;
+    p = (T_fn_80096314_p *)arg0->f34;
     while (p != NULL) {
         if (p->f8 == arg1) {
             return p->f0;
@@ -195,7 +192,6 @@ s32 fn_80096314(S80096314 *arg0, s32 arg1) {
     return 0;
 }
 
-#pragma cplusplus on
 void fn_80096344(Obj803EACF8 *arg0, s32 arg1) {
     AttachEntry *prev = 0;
     AttachEntry *e = ((AttachEntry *)arg0->f34);
@@ -232,7 +228,7 @@ void fn_800963D8(Obj803EACF8 *arg0) {
     arg0->f34 = 0;
 }
 
-extern "C" void fn_80096458(Obj803EACF8 *arg0) {
+void fn_80096458(Obj803EACF8 *arg0) {
     AttachEntry *e;
     AttachEntry *next;
     u32 flags;
@@ -256,8 +252,6 @@ extern "C" void fn_80096458(Obj803EACF8 *arg0) {
         arg0->f4 = (arg0->f4 & 0x7FFFFFFF) | 0x20000000;
     }
 }
-
-#pragma cplusplus reset
 
 /* .data 803EACF8-803EAD70 (moved from auto_data/data_803EACF8.c) */
 void fn_803ABC60();
@@ -285,4 +279,6 @@ void *lbl_803EAD30[16] = {
 };
 
 /* .rodata 803B8838-803B8850 (moved from auto_data/rodata_803B86E8.c) */
-const char lbl_803B8838[20] = "Error Init Resource";
+extern const char lbl_803B8838[20] = "Error Init Resource";
+
+} /* extern "C" */

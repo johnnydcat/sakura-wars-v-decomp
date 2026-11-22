@@ -59,11 +59,6 @@ extern const f32 lbl_80572750;
 
 extern s32 lbl_8056FFBC;
 
-#pragma cplusplus on
-struct UiNode48220 { u8 pad[0x10]; virtual void v00(); virtual void v01(); virtual void v02(); virtual s32 v03(s32); };
-extern "C" { static inline s32 ResolveNode48220(void *p,s32 id) { return ((UiNode48220*)p)->v03(id); } }
-#pragma cplusplus reset
-
 M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
 f32 fn_801AFD10(void *,void *,void *,s32,s32,s32);
 M2C_UNK fn_801AF97C(void *,s32);
@@ -80,6 +75,7 @@ M2C_UNK fn_8018CC3C();
 void fn_8018CEA4();
 
 #pragma cplusplus on
+#include "cpp/Obj80406E20.hpp"
 
 extern "C" void *fn_801B3700(void *, s32, s32, s32);
 extern "C" M2C_UNK fn_801C8D28(void *);
@@ -87,38 +83,15 @@ extern "C" M2C_UNK fn_801C8D28(void *);
 extern "C" M2C_UNK fn_8039E270(void *, void *);
 
 extern "C" s32 fn_801B4334(s32, s32);
-extern "C" s32 lbl_8056FFBC;
+
 extern "C" void *fn_8001787C(s32);
 struct V4 { s32 pad; virtual void v00() = 0; virtual void v01() = 0; virtual void v02() = 0; virtual void v03(s32, s32) = 0; };
-struct ActorVt {
-    u8 pad[0x10];
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual s32 v18(s32 arg); virtual void v19();
-    virtual s32 v20(); virtual s32 v21(); virtual void v22(); virtual void v23();
-    virtual s32 v24(); virtual s32 v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
-    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
-    virtual s32 v40(s32 arg); virtual void v41(); virtual void v42(); virtual void v43();
-    virtual s32 v44(s32 arg0, s32 arg1, s32 arg2);
-    virtual s32 v45(s32 arg);
-    virtual void v46(); virtual void v47(s32 arg0, s32 arg1); virtual void v48(); virtual void v49();
-    virtual void v50();
-};
-
 extern "C" M2C_UNK fn_801A47CC(s32);
 
 extern "C" M2C_UNK fn_8018CD3C(void *);
 
 extern "C" M2C_UNK fn_801B3A84(s32, s32);
 extern "C" M2C_UNK fn_803ABC68(void *);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
 
 static inline void *GetActorAnimationA9B8(void *owner,s32 id,s32 variant) {
 if(!((S_GetActorAnimationA9B8_8010A540 *)owner)->f21C) return 0;
@@ -300,7 +273,7 @@ extern "C" void fn_8010A8F8(Obj803FB6F0 *arg0) {
     var_r31 = lbl_803BCA40;
     var_r30 = 0;
     do {
-        ((ActorVt *)arg0->f4C)->v45(*var_r31);
+        ((Obj80406E20V *)arg0->f4C)->m801BE0F0(*var_r31);
         var_r30++;
         var_r31 += 2;
     } while (var_r30 < 10);
@@ -369,7 +342,7 @@ fn_8039E270((u8*)effect+0x114,mat); ((S801CBC9C *)effect)->fE8|=2;
 }
 variant=arg0->f88;
 if(variant>=0 && (u32)variant<10) {
-((ActorVt *)arg0->f4C)->v44(lbl_803BCA40[variant*2],1,-1);
+((Obj80406E20V *)arg0->f4C)->m801BE074(lbl_803BCA40[variant*2],1,-1);
 fn_801C19C8(arg0->f4C,lbl_803BCA40[arg0->f88*2+1]);
 }
 }

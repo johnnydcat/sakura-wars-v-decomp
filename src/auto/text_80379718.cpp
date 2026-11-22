@@ -1,6 +1,8 @@
 /* Functions from 0x80379718 to 0x8037A0D0, a part of text_80379718.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
+extern "C" {
+
 /* This file's .bss from 0x80510450. The game is C++, where mwcc lays .bss out in declaration order (in C it
    uses the order the code first names each object). */
 
@@ -11,11 +13,9 @@ extern s32 lbl_80570A68;
 extern s32 lbl_8056FAC0;
 extern void *lbl_80570A60;
 
-#pragma cplusplus on
 extern class StreamTarget;;
 typedef s32 (StreamTarget::*StreamMethod)();
 class StreamTarget { public: u8 pad[0x3C]; StreamMethod method; };
-#pragma cplusplus reset
 
 ;
 ;
@@ -91,26 +91,9 @@ typedef struct ChainObj {
 
 M2C_UNK fn_8000D810(void *);
 
-#pragma cplusplus on
-struct V2Base68 { virtual void a0(); virtual void a1(); virtual void a2(); u32 p0, p1, p2; };
-struct V2Sub68 { virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3(); virtual void b4(); virtual void b5(); virtual void b6(); virtual void b7(); virtual void b8(); virtual void b9(); virtual void b10(); };
-struct V2Derived68 : V2Base68, V2Sub68 {};
-extern "C" { static inline void CallV2Sub68b10(void *p) { ((V2Derived68 *) p)->b10(); } }
-#pragma cplusplus reset
-
 typedef struct { s32 id; const char *name; } ErrName80379;
 
-u8 lbl_80439320[];
-
-#pragma cplusplus on
-
-extern "C" s32 lbl_80570A58;
-extern "C" s32 lbl_8056FAC0;
-extern "C" s32 lbl_80570A5C;
-extern "C" void *lbl_80570A60;
-
-#pragma cplusplus reset
-
+extern u8 lbl_80439320[];
 
 void *fn_80379718(void *arg0, void *arg1) {
     void fn_80379AF8(void *);
@@ -130,8 +113,8 @@ void *fn_80379718(void *arg0, void *arg1) {
     struct Outer {
         s32 unk0;
         struct Inner inner;
-    } *self = arg0;
-    struct Inner *src = arg1;
+    } *self = (Outer *)arg0;
+    struct Inner *src = (Inner *)arg1;
     s32 v11, v10, v9, v8, v7, v6, v5, v4, v3, v2, v1, v0, eight, zero;
 
     fn_80379AF8(&self->inner);
@@ -218,7 +201,6 @@ void fn_803798E0(s32 *arg0) {
     *arg0 = 1;
 }
 
-
 u32 fn_803798EC(u8 *arg0) {
     s32 fn_80379B5C(void *);
     s32 fn_80379B54(void *);
@@ -234,7 +216,7 @@ u32 fn_803798EC(u8 *arg0) {
 }
 
 s32 fn_80379958(S80379958 *arg0) {
-    u32 fn_803798EC();
+    u32 fn_803798EC(u8 *arg0);
     s32 temp_r4;
     u32 temp_r3;
 
@@ -244,7 +226,7 @@ s32 fn_80379958(S80379958 *arg0) {
         return ((u32) arg0->f44 >> temp_r4) & 1;
     }
     arg0->f3C = 7;
-    temp_r3 = fn_803798EC();
+    temp_r3 = fn_803798EC((unsigned char *)arg0);
     arg0->f44 = temp_r3;
     return (temp_r3 >> 7U) & 1;
 }
@@ -256,7 +238,7 @@ s32 fn_803799B4(void *arg0) {
 
     var_r31 = 0;
     for (var_r30 = 0; var_r30 < 32; var_r30++) {
-        var_r31 |= fn_80379958(arg0) << var_r30;
+        var_r31 |= fn_80379958((S80379958 *)arg0) << var_r30;
     }
     return var_r31;
 }
@@ -298,7 +280,6 @@ void fn_80379A38(s32 *arg0, s32 arg1) {
     }
 }
 
-void fn_80379AF8(void *arg0);
 void fn_80379AF8(void *arg0) {
     extern void *lbl_80439408[4];
     ((Obj80439408 *)arg0)->f0 = 0x45534142;
@@ -315,27 +296,22 @@ void fn_80379AF8(void *arg0) {
     ((Obj80439408 *)arg0)->f28 = 0;
 }
 
-void fn_80379B44(void *arg0, s32 arg1);
 void fn_80379B44(void *arg0, s32 arg1) {
     ((S80379B44 *)arg0)->f18 = arg1;
 }
 
-void fn_80379B4C(void *arg0, s32 arg1);
 void fn_80379B4C(void *arg0, s32 arg1) {
     ((S80379B4C *)arg0)->f20 = arg1;
 }
 
-s32 fn_80379B54(void *arg0);
 s32 fn_80379B54(void *arg0) {
     return ((S80379B44 *)arg0)->f18;
 }
 
-s32 fn_80379B5C(void *arg0);
 s32 fn_80379B5C(void *arg0) {
     return ((S80379B4C *)arg0)->f20;
 }
 
-s32 fn_80379B64(void *arg0);
 s32 fn_80379B64(void *arg0) {
     return ((S80379B64 *)arg0)->f24;
 }
@@ -513,26 +489,17 @@ s32 fn_8037A088(Obj80439408 *arg0) {
 M2C_UNK fn_8037EDD0(void *arg0, void *arg1, s32 n);
 
 #pragma push
-#pragma cplusplus on
-
-extern "C" u8 lbl_80439724[];
-extern "C" u8 lbl_80439778[];
-extern "C" s32 lbl_80570AAC;
 
 #pragma pop
 
-extern const char lbl_803DA058[18];
-extern const char lbl_803DA06C[10];
-extern const char lbl_803DA078[10];
-extern const char lbl_803DA084[11];
-const char lbl_803DA058[18] = "Memory Allocation";
-const char lbl_803DA06C[10] = "File Open";
-const char lbl_803DA078[10] = "File Read";
-const char lbl_803DA084[11] = "File Write";
-const ErrName80379 lbl_803DA090[5] = {
+extern const char lbl_803DA058[18] = "Memory Allocation";
+extern const char lbl_803DA06C[10] = "File Open";
+extern const char lbl_803DA078[10] = "File Read";
+extern const char lbl_803DA084[11] = "File Write";
+extern const ErrName80379 lbl_803DA090[5] = {
     { 1, lbl_803DA058 }, { 2, lbl_803DA06C }, { 3, lbl_803DA078 }, { 4, lbl_803DA084 }, { 5, 0 }
 };
-const char lbl_803DA0B8[0x20] = ": \0Code %d: \0\n\0" "00000000%x/";
+extern const char lbl_803DA0B8[0x20] = ": \0Code %d: \0\n\0" "00000000%x/";
 
 #pragma force_active on
 void *lbl_80439408[4] = {
@@ -540,3 +507,5 @@ void *lbl_80439408[4] = {
 };  /* 0x80439408 size 0x10 */
 
 s32 lbl_80510670[4] = {0};  /* 0x80510670 */
+
+} /* extern "C" */

@@ -823,8 +823,7 @@ s32 fn_802609C4(Obj803D1610 *mpv, MpvBlkPrm *prm) {
     return prm->last;
 }
 
-#pragma cplusplus on
-extern "C" s32 fn_80264004(Obj803D1610 *arg0,u8 *arg1){
+s32 fn_80264004(Obj803D1610 *arg0,u8 *arg1){
  u32 current=arg0->f980;
  u32 next=arg0->f984;
  s32 count=arg0->f988;
@@ -836,7 +835,7 @@ extern "C" s32 fn_80264004(Obj803D1610 *arg0,u8 *arg1){
  if(count)bits|=next>>(32-count);
  size=M2C_FIELD(arg1,u8**,0x2c)[bits>>22];
  dcValue=size>>4;len=size&15;
- if(dcValue){bits<<=len;s32 v=(s32)bits>>1;v^=0x80000000;len+=dcValue;dcValue=((u32)v>>31)+(v>>(31-dcValue));}
+ if(dcValue){s32 v;bits<<=len;v=(s32)bits>>1;v^=0x80000000;len+=dcValue;dcValue=((u32)v>>31)+(v>>(31-dcValue));}
  count+=len;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}
  else current<<=len;
@@ -2194,7 +2193,6 @@ finish:
   arg0->f98C=stream;
   return M2C_FIELD(arg1,s32*,0x14);
 }
-#pragma cplusplus reset
 
 #define NI_S7(f, neg) { s32 lq, sh; lq = (f) * prm->qscale; sh = (lq * prm->qmat[prm->last]) >> 4; sh = (s32)(u32)sh; if (neg) { prm->coef[prm->last] = ((-((sh - 1) | 1)) * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last] + 0x400) >> 11; } else { prm->coef[prm->last] = ((((sh - 1) | 1)) * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last] + 0x400) >> 11; } } /* sh=(s32)(u32)sh: second definition needed by the colouring; no natural form found */
 s32 fn_80267624(Obj803D1610 *mpv, MpvBlkPrm *prm) {
@@ -2773,9 +2771,7 @@ void fn_8026B214(S80256B18 *arg0, void **arg1, void *arg2, s16 arg3) {
     M2C_FIELD(arg2,s32*,8)=arg0->fDA4;
 }
 
-#pragma cplusplus on
-extern "C" {
-static inline s32 criProcess8026E334(const void *arg0, s32 &ofs) {
+static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
     s32 fn_8027E748(s32, s32);
     s32 fn_80270350(s32, s32, s32);
     s32 fn_802704A8(s32, s32, s32);
@@ -2802,7 +2798,7 @@ static inline s32 criProcess8026E334(const void *arg0, s32 &ofs) {
     void *vt;
     struct { s32 value; } result;
     vt = ((S_criProcess8026E334_802609AC *)arg0)->f20AC;
-    ofs = 0;
+    *ofs = 0;
     r = fn_80270350((s32)arg0, ((S_criProcess8026E334_802609AC *)arg0)->f20B4, (s32)pos);
     a = pos[0];
     b = pos[1];
@@ -2810,7 +2806,7 @@ static inline s32 criProcess8026E334(const void *arg0, s32 &ofs) {
         result.value = r;
         return result.value;
     }
-    ofs = b;
+    *ofs = b;
     M2C_FIELD(vt, void (**)(void *, s32, s32, s32 *), 0x3C)((void *)arg0, a, b, &len);
     r = fn_802704A8((s32)arg0, ((S_criProcess8026E334_802609AC *)arg0)->f20B4, len);
     result.value = 0;
@@ -2832,9 +2828,7 @@ static inline s32 criProcess8026E334(const void *arg0, s32 &ofs) {
     }
     return result.value;
 }
-}
 
-extern "C" {
 static inline s32 criIsReady8026E334(void *arg0) {
     s32 fn_80230D1C(void *);
     return fn_80230D1C(arg0) == 3;
@@ -2882,7 +2876,7 @@ static inline s32 criUpdate8026E334(const void *input) {
         result.value = 0;
         return result.value;
     }
-    result.value = criProcess8026E334(arg0, ofs);
+    result.value = criProcess8026E334(arg0, &ofs);
 mid:
     next = M2C_FIELD(arg0, s32 *, 0x20B8);
     cur = M2C_FIELD(arg0, s32 *, 0x20B4);
@@ -2903,9 +2897,6 @@ mid:
     }
     return result.value;
 }
-}
-
-extern "C" s32 fn_8026E334(const void *input);
 
 void fn_8026ED68(void *arg0);
 

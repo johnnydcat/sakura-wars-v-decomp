@@ -133,37 +133,30 @@ void *lbl_803FB2B8[0x3A] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_
 
 extern s32 lbl_8056FFBC;
 
-#pragma cplusplus on
-struct UiNode48220 { u8 pad[0x10]; virtual void v00(); virtual void v01(); virtual void v02(); virtual s32 v03(s32); };
-extern "C" { static inline s32 ResolveNode48220(void *p,s32 id) { return ((UiNode48220*)p)->v03(id); } }
-#pragma cplusplus reset
-
 M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
 
 M2C_UNK fn_801AF97C(void *,s32);
 
 u32 fn_801B2D10(void *, s32);
 
-#pragma cplusplus on
 
-extern "C" void *fn_801B3700(void *, s32, s32, s32);
+void *fn_801B3700(void *, s32, s32, s32);
 
-extern "C" s32 fn_801B4334(s32, s32);
-extern "C" s32 lbl_8056FFBC;
-extern "C" void *fn_8001787C(s32);
+s32 fn_801B4334(s32, s32);
+
+void *fn_8001787C(s32);
 
 /* The small notifier embedded at +0x14 of an actor: its vtable sits at the
    start of the object and slot 1 takes the event id. */
 
-extern "C" s32 fn_801C113C(void *);
+s32 fn_801C113C(void *);
 
-static inline bool SelectionStateIs(void *obj, s32 state) {
+static inline BOOL SelectionStateIs(void *obj, s32 state) {
     return fn_801C113C(obj) == state;
 }
 
-extern "C" M2C_UNK fn_801B3A84(s32, s32);
+M2C_UNK fn_801B3A84(s32, s32);
 
-#pragma cplusplus reset
 
 extern M2C_UNK lbl_8056FF88;
 

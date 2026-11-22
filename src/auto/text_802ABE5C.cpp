@@ -1,6 +1,8 @@
 /* Functions from 0x802ABE60 to 0x802AC768, split off text_802ABE5C.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
 #include "cls/Obj80415D10.h"
+
+extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* S802AC250: first parameter of fn_802AC250 */
 #define S802AC250_MEMBERS \
@@ -36,7 +38,6 @@ typedef struct S802AC5A0 { S802AC5A0_MEMBERS } S802AC5A0;
     u8 f31D;
 typedef struct S802AC640 { S802AC640_MEMBERS } S802AC640;
 
-#pragma cplusplus on
 struct VJob {
     virtual void slot0();
     virtual void run();
@@ -45,12 +46,9 @@ struct VJob {
     u8 pad4[8];
     u8 unkC;
 };
-extern "C" {
-VJob *fn_802AC0F0(void *);
+
 M2C_UNK OSWakeupThread(void *);
 M2C_UNK fn_802AC360(void *);
-}
-#pragma cplusplus reset
 
 M2C_UNK OSInitThreadQueue(void *);
 s32 OSDisableInterrupts();
@@ -178,7 +176,7 @@ level=OSDisableInterrupts();
 if(M2C_FIELD(arg0,s32 *,0)==0){OSRestoreInterrupts(level);obj=0;}
 else{c=M2C_FIELD(arg0,void **,4);obj=(s32)c-4;fn_802B1890((char *)arg0+0,&c);OSRestoreInterrupts(level);}
 if(obj!=0){OSRestoreInterrupts(irq);return (struct VJob *)obj;}
-OSRestoreInterrupts(irq);return NULL;
+OSRestoreInterrupts(irq);return (VJob *) NULL;
 }
 #pragma global_optimizer reset
 s32 fn_802AC250(void *arg0) {
@@ -227,7 +225,6 @@ s32 fn_802AC250(void *arg0) {
     OSRestoreInterrupts(level);
     return 0;
 }
-#pragma cplusplus on
 s32 fn_802AC360(void *arg0) {
     VJob *temp_r3;
 
@@ -243,10 +240,10 @@ s32 fn_802AC360(void *arg0) {
     return (s32) temp_r3;
 }
 
-extern "C" M2C_UNK fn_802B1890(void *, void **);
-extern "C" M2C_UNK OSSleepThread(void *);
+M2C_UNK fn_802B1890(void *, void **);
+M2C_UNK OSSleepThread(void *);
 
-extern "C" void fn_802AC3E0(void *arg0, VJob *arg1) {
+void fn_802AC3E0(void *arg0, VJob *arg1) {
     typedef struct { u32 count; ListNode head; } JobList;
     typedef struct { JobList lists[3]; VJob *current; u8 unk28; u8 pad29[3]; u8 unk2C[8]; u8 unk34[8]; } Self;
     Self *self = (Self *)arg0;
@@ -280,7 +277,6 @@ extern "C" void fn_802AC3E0(void *arg0, VJob *arg1) {
     }
     OSRestoreInterrupts(level);
 }
-#pragma cplusplus reset
 
 void fn_802AC4E0(void *arg0) {
     typedef struct {
@@ -294,7 +290,7 @@ void fn_802AC4E0(void *arg0) {
     M2C_UNK OSSleepThread(void *);
     s32 fn_802AC250(void *);
     s32 level;
-    Self *self = arg0;
+    Self *self = (Self *)arg0;
 
     level = OSDisableInterrupts();
     self->unk28 = 0;
@@ -331,7 +327,7 @@ void *fn_802AC5C0(S802AC640 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         if (arg0->f31D != 0) {
             arg0->f31C = 1;
-            fn_802AC550(fn_802ABEE0());
+            fn_802AC550((S802AC550 *)(fn_802ABEE0()));
             OSJoinThread(arg0, 0);
             arg0->f31D = 0;
         }
@@ -351,7 +347,7 @@ s32 fn_802AC640(S802AC640 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     if (arg0->f31D != 0) {
         arg0->f31C = 1;
-        fn_802AC550(fn_802ABEE0());
+        fn_802AC550((S802AC550 *)(fn_802ABEE0()));
         OSJoinThread(arg0, 0);
         arg0->f31D = 0;
     }
@@ -379,3 +375,4 @@ s32 fn_802AC710(S802AC640 *arg0) {
     return 0;
 }
 
+} /* extern "C" */

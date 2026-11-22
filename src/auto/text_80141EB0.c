@@ -17,53 +17,21 @@ void *lbl_804011A0[0x4] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_8
 
 extern s32 lbl_8056FFBC;
 
-#pragma cplusplus on
-struct UiNode48220 { u8 pad[0x10]; virtual void v00(); virtual void v01(); virtual void v02(); virtual s32 v03(s32); };
-extern "C" { static inline s32 ResolveNode48220(void *p,s32 id) { return ((UiNode48220*)p)->v03(id); } }
-#pragma cplusplus reset
-
 M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
 
 void fn_801BFED8(void *, s16);
 
 u32 fn_801B2D10(void *, s32);
 
-#pragma cplusplus on
 
-extern "C" void *fn_801B3700(void *, s32, s32, s32);
+void *fn_8000D7B8(s32);
 
-extern "C" void *fn_8000D7B8(s32);
+M2C_UNK fn_8000D82C(s32);
 
-extern "C" M2C_UNK fn_8000D82C(s32);
+M2C_UNK fn_8000ECA8(void *, ...);
 
-extern "C" s32 lbl_8056FFBC;
+M2C_UNK fn_8000D810(void *);
 
-struct V4 { s32 pad; virtual void v00() = 0; virtual void v01() = 0; virtual void v02() = 0; virtual void v03(s32, s32) = 0; };
-
-extern "C" M2C_UNK fn_8000ECA8(void *, ...);
-
-extern "C" M2C_UNK fn_8000D810(void *);
-
-extern "C" const s32 lbl_803BCA40[];
-
-extern "C" M2C_UNK fn_801A5B18(void *, s32, s32, s32, s32, f32);
-
-extern "C" f32 fn_800B4758(s32);
-
-extern "C" {
-u32 fn_801B2D10(void *, s32);
-void *fn_801B3700(void *, s32, s32, s32);
-M2C_UNK fn_8019C7D0(void *, u32, s32);
-M2C_UNK fn_801A5B18(void *, s32, s32, s32, s32, f32);
-void fn_801BFED8(void *, s16);
-void fn_801C16CC(void *, s32);
-M2C_UNK fn_80186504(void *, s32);
-s32 fn_801B3688(void *, s32);
-M2C_UNK fn_801C19C8(void *, s32);
-f32 fn_800B4758(s32);
-M2C_UNK fn_801CE010(void *, void *);
-M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
-}
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_80141EB0 *owner, s32 id, s32 variant) {
     void *entry;
     u32 index;
@@ -83,30 +51,6 @@ static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_80141EB0 *owner, s32 id, s
     return M2C_FIELD(entry, s32 *, 4);
 }
 
-static inline s32 SeVolume8013AC4C(s32 mode) {
-    s32 vol;
-    switch (mode) {
-    case 0:
-        vol = 100;
-        break;
-    case 1:
-        vol = 200;
-        break;
-    case 2:
-        vol = 300;
-        break;
-    }
-    return vol;
-}
-static inline void SetSeVol8013AC4C(void *se, s32 vol) {
-    if (se) {
-        ((V4 *)((u8 *)se + 0x14))->v03(vol, 1);
-    }
-}
-
-extern "C" void fn_8013AC4C(void *arg0);
-
-#pragma cplusplus off
 
 void *fn_80141EB0(Obj804011A0 *arg0) {
     M2C_UNK fn_801CD6E4(void *);
@@ -151,7 +95,7 @@ void *fn_80141F08(Obj804011A0 *arg0, s32 arg1) {
 
 s32 fn_80141FBC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_8000ED4C(char *, ...);
-    s32 fn_80142058(s32, void *, s32, s32, s32);
+    s32 fn_80142058(Obj804011A0 *, void *, s32, s32, s32);
     M2C_UNK fn_803AD26C(void *);
     M2C_UNK fn_803AD27C(void *, s32);
     s32 fn_803AD31C(void *, s32);
@@ -159,17 +103,16 @@ s32 fn_80141FBC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
     fn_803AD26C(sp8);
     fn_803AD27C(sp8, arg1);
-    if (fn_803AD31C(sp8, arg1) != 0 && fn_80142058(arg0, sp8, arg2, arg3, arg4) != 0) {
+    if (fn_803AD31C(sp8, arg1) != 0 && fn_80142058((Obj804011A0 *)arg0, sp8, arg2, arg3, arg4) != 0) {
         return 1;
     }
     fn_8000ED4C("[Error}[SLG][ACIF] return fail: Create");
     return 0;
 }
 
-#pragma cplusplus on
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-extern "C" s32 fn_80142058(Obj804011A0 *arg0, void *arg1, s32 a2, s32 a3, s32 a4) {
+s32 fn_80142058(Obj804011A0 *arg0, void *arg1, s32 a2, s32 a3, s32 a4) {
     typedef union { u64 v; u32 w[2]; } Word;
     u64 fn_803AD5E0(void *, s32);
     u32 fn_803AD4A0(void *);

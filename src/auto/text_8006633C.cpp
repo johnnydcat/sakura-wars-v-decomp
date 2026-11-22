@@ -2,6 +2,9 @@
 #include "common.h"
 #include "cls/Obj803E71D0.h"
 #include "cls/S80015350.h"
+#include "cpp/Obj803E71D0.hpp"
+
+extern "C" {
 extern u8 lbl_803B7F48[];
 extern const f32 lbl_803B80B8[][4];
 extern const f32 lbl_803B80D8[][4];
@@ -38,67 +41,17 @@ typedef struct ConfigTable_8006633C { u32 words[84]; } ConfigTable_8006633C;
 
 #
 
-#pragma cplusplus on
+M2C_UNK fn_80063E80(void *, s32);
 
-extern "C" const f32 lbl_80571500, lbl_80571504;
-
-extern "C" M2C_UNK fn_80063E80(void *, s32);
-extern "C" u8 lbl_803E7960[];
-
-struct VValue {
-    u8 pad[0x10];
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual u64 v13();
-    virtual void v14(void *); virtual void v15(); virtual void v16(void *);
-};
-
-extern "C" void fn_80063770(void *);
-
-extern "C" s32 fn_800B4718(void *);
-
-extern "C" M2C_UNK fn_80017884(void *);
-
-struct PmfObj {
-    u8 pad[0x40];
-    s32 id;
-};
-typedef void (PmfObj::*PmfFn)(void *);
-typedef s32 (PmfObj::*PmfFn3)(void *, s32, s32);
-
-extern "C" s32 lbl_8056FDA0;
-struct PmfObj_8006063C;
-typedef void (PmfObj_8006063C::*PmfFn_8006063C)(void *);
-extern "C" const PmfFn_8006063C lbl_803B7BB8[];
-
-#pragma cplusplus reset
+M2C_UNK fn_80017884(void *);
 
 void *fn_8001787C(s32);
 
-#pragma cplusplus on
-extern "C" u8 lbl_803DFB20[];
-extern "C" void *lbl_8056FC78;
-
-#pragma cplusplus reset
-
 s32 fn_8000F1B8(void);
 
-#pragma cplusplus on
-extern "C" s32 lbl_8056FCA8;
-
-extern "C" f32 fn_80015350(void *arg0, s32 arg1);
-
-extern "C" s32 lbl_8056FD14;
-extern "C" s32 lbl_8056FD10;
-extern "C" char lbl_803B72F0[];
+f32 fn_80015350(void *arg0, s32 arg1);
 
 extern s32 lbl_8043B210[24];
-
-extern "C" u8 lbl_803DFDC8[];
-extern "C" void *lbl_8056FD50;
-
-#pragma cplusplus off
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
@@ -108,11 +61,6 @@ static f32 fn_80059F90(f32 arg0) {
     u = __lwbrx(&v, 0);
     return *(f32 *) &u;
 }
-
-#pragma cplusplus on
-struct CollisionNode80060E50 { u8 pad[0x6C]; virtual s32 test(void *,s32)=0; };
-extern "C" { static inline s32 TestCollision80060E50(CollisionNode80060E50 *a,void *b,s32 c) { return a->test(b,c); } }
-#pragma cplusplus reset
 
 void * fn_800636FC(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
@@ -219,16 +167,14 @@ M2C_UNK fn_8035E8BC(s32,s32); M2C_UNK fn_8035E8CC(s32,void *); s32 fn_8035E8D8(s
 M2C_UNK fn_8035E924(s32,void *); M2C_UNK fn_8035E954(s32,void *); M2C_UNK fn_8035E93C(s32,void *);
 M2C_UNK fn_8035EA8C(s32,s32); M2C_UNK fn_8035EAC0(s32,s32);
 M2C_UNK fn_80371F68(void *,void *,void *); s32 fn_80381544(f32);
-M2C_UNK fn_8039E750(); M2C_UNK fn_8039EA48(s32,s32,s32,s32,s32);
+M2C_UNK fn_8039E750(void *, void *, void *); M2C_UNK fn_8039EA48(s32,s32,s32,s32,s32);
 f32 matrix[12],delta[4],position[4],target[4]; s32 angles[4]; f32 transformed[4],zoom[4];
 u64 value; void *pad; void *manager; s32 mode,active,amount; f32 scale;
 fn_80063770(arg0);
 if(fn_8000F1B8()) {
 mode=arg0->f2A8;
 if(mode==0 && M2C_FIELD(arg0->f38,void **,8)!=arg0) {
-#pragma cplusplus on
-value=((VValue*)arg0->f118)->v13();
-#pragma cplusplus reset
+value=((Obj803E71D0V*)arg0->f118)->m80063C40();
 if(fn_800B4718(&value)) fn_80066F48(arg0);
 } else {
 if(mode) pad=NULL; else pad=M2C_FIELD(arg0->f38,void **,0x28);
@@ -279,7 +225,7 @@ fn_8035E8CC(arg0->f124,(u8*)arg0+0x12C);
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_80066A10(Obj803E7460 *arg0) {
-    void fn_80063884();
+    void fn_80063884(void *arg0);
     s32 fn_8000F1B8(void);
     M2C_UNK fn_8035E844(s32, f32 *);
     M2C_UNK fn_8035E898(s32, void *);
@@ -307,7 +253,7 @@ void fn_80066A10(Obj803E7460 *arg0) {
     void *obj;
     s32 t, m;
 
-    fn_80063884();
+    fn_80063884(arg0);
     if (fn_8000F1B8() == 0) {
         return;
     }
@@ -363,7 +309,7 @@ M2C_FIELD(arg0,f32 *,0xF4)=p[0];
 M2C_FIELD(arg0,f32 *,0xF8)=p[1];
 M2C_FIELD(arg0,f32 *,0xFC)=p[2];
 M2C_FIELD(arg0,f32 *,0x100)=p[3];
-if(arg0->f124) fn_8035E834(arg0->f124,(void *)p);
+if(arg0->f124) fn_8035E834(arg0->f124, (float *)p);
 p=lbl_803B80D8[arg1];
 M2C_FIELD(arg0,f32 *,0x104)=p[0];
 M2C_FIELD(arg0,f32 *,0x108)=p[1];
@@ -422,9 +368,7 @@ void fn_80066F48(Obj803E7460 *arg0) {
     fn_8035E8BC(arg0->f124, ((s32)arg0->f12C));
 }
 
-#pragma cplusplus on
-
-extern "C" M2C_UNK fn_8036D658(void*,void*,s32);
+M2C_UNK fn_8036D658(void*,void*,s32);
 
 /* .data 0x803E7460-0x803E74B0 */
 void *lbl_803E7460[20] = {
@@ -448,8 +392,10 @@ const f32 lbl_803B80B8[2][4] = {
 const f32 lbl_803B80D8[2][4] = {
     0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f
 };
-const u8 lbl_803B80F8[0x10] =
+extern const u8 lbl_803B80F8[0x10] =
     "\0\0\0\0?\200";
 __declspec(section ".rodata") u8 lbl_803B8108[0x68] =
     "Operate Camera\0Force Set\0Init(Z=200)\0Init(Z=500)\0Pos(%.2f, %.2f, %.2f)\0Int(%.2f, %.2f, %.2f)\0"
     "Roll(%.2f)";
+
+} /* extern "C" */

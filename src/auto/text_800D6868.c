@@ -19,81 +19,14 @@ extern const char lbl_803BA128[];
 
 extern void *lbl_803ED348[];
 
-#pragma cplusplus on
-class MenuCFB4C;
-typedef void (MenuCFB4C::*MenuActionCFB4C)();
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-struct StateOwnerDD498;
-typedef void (StateOwnerDD498::*StateFnDD498)();
-#pragma cplusplus reset
-
 M2C_UNK fn_8001788C(s32,void*,...);
-
-#pragma cplusplus on
-struct VNodeB6D98 { u8 pad[0x10]; virtual void v00(); virtual void v01(); virtual void v02(s32,s32); virtual s32 v03(s32); virtual void v04(); virtual s32 v05(); virtual void v06(); };
-extern "C" { static inline void NodeCallB6D98_v01(VNodeB6D98 *p) { p->v01(); } }
-extern "C" { static inline void NodeCallB6D98_v02(VNodeB6D98 *p, s32 a) { p->v02(a,0); } }
-extern "C" { static inline s32 NodeCallB6D98_v03(VNodeB6D98 *p) { return p->v03(0); } }
-extern "C" { static inline void NodeCallB6D98_v04(VNodeB6D98 *p) { p->v04(); } }
-extern "C" { static inline void NodeCallB6D98_v02Args(VNodeB6D98 *p, s32 a, s32 b) { p->v02(a,b); } }
-extern "C" { static inline s32 NodeCallB6D98_v03Arg(VNodeB6D98 *p, s32 a) { return p->v03(a); } }
-#pragma cplusplus reset
 
 s32 fn_8000C10C(void);
 
 M2C_UNK fn_8037D388(s32, s32, s32);
 
-#pragma cplusplus on
-
-struct StateObj34 {
-    u8 pad[0x34];
-    void (StateObj34::*state)();
-    void StateA();
-    void StateB();
-    void StateC();
-    void StateD();
-    s32 unk40;
-    f32 unk44;
-    s32 unk48;
-    s32 unk4C;
-};
-
-extern "C" M2C_UNK fn_8000D810(void *);
-
-extern "C" void *fn_8001787C(s32);
-
-extern "C" M2C_UNK fn_80017824(void *, s32);
-extern "C" M2C_UNK fn_80017884(void *);
-
-struct VMotion {
-    u8 pad[4];
-    virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03(s32 arg1, s32 arg2);
-    virtual void v04();
-    virtual void v05();
-    virtual void v06(s32 arg1);
-};
-
-extern "C" { static inline void MotionCall03(VMotion *p, s32 a, s32 b) { p->v03(a,b); } }
-extern "C" { static inline void MotionCall06(VMotion *p, s32 a) { p->v06(a); } }
-struct VSwitch {
-    u8 pad[4];
-    virtual void v00();
-    virtual void v01(s32 arg);
-    virtual void v02(s32 arg);
-    virtual void v03();
-    virtual void v04(s32 arg);
-    virtual void v05(s32 arg);
-};
-
-extern "C" s32 fn_8000B214(s32, s32);
-
-#pragma cplusplus reset
+M2C_UNK fn_80017824(void *, s32);
+M2C_UNK fn_80017884(void *);
 
 typedef struct Triple {
     s32 unk0;
@@ -115,45 +48,6 @@ static Triple menuStateD6918_5={0,-1,(s32)fn_800D7B60};
 static Triple menuStateD6918_6={0,-1,(s32)fn_800D6918};
 static Triple menuStateD6918_7={0,-1,(s32)fn_800D6918};
 
-#pragma cplusplus on
-extern "C" {
-extern const char lbl_803B9B58[];
-extern Triple lbl_803C9750;
-void *fn_8000D760(s32);
-void *fn_8001480C(void *,s32);
-void *fn_8037A0D0(void *,const char *,s32,s32);
-s32 fn_8037A394(void *);
-void fn_8037A3D8(void *);
-void fn_8037A3FC(void *,s32,s32,s32);
-s32 fn_8037A468(void *);
-s32 fn_8037D2CC(s32,s32,s32);
-M2C_UNK fn_8037D388(s32,s32,s32);
-M2C_UNK fn_8000D810(void *);
-M2C_UNK fn_800B071C(void *,void *);
-void *fn_8001787C(s32);
-void *fn_8000A7C0(void *,void *,s32,const char *,const char *,s32);
-void fn_8000B440(void *,s32);
-s32 fn_8000B214(s32,s32);
-}
-extern "C" static inline void SetStateDA7B8(StateObj34 *obj, const Triple *state) {
- typedef void (StateObj34::*State)();
- obj->state=*(const State*)state;
- obj->unk4C=0;
-}
-
-typedef struct Sub20 {
-    s32 unk0;
-    void *unk4;
-} Sub20;
-
-void *fn_8000D760(s32);
-
-extern "C" u8 lbl_803EC1D8[];
-
-M2C_UNK fn_800B071C(void *arg0, void *arg1);
-
-#pragma cplusplus reset
-
 u8 lbl_803EC7C0[];
 
 extern u8 lbl_803B9758[];
@@ -162,45 +56,11 @@ u8 lbl_803B9758[];
 
 const char lbl_803B9A80[];
 
-#pragma cplusplus on
-
-extern "C" const f32 lbl_80571F98;
-extern "C" const f32 lbl_80571F9C;
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-extern "C" const f32 lbl_80571FA4;
-
-#pragma cplusplus reset
-
 void fn_800C9F20(void *arg0, s32 arg1, s32 arg2);
 
 M2C_UNK fn_800C9F70(s32 arg0);
 
 s32 fn_800C9FA4(void *arg0);
-
-#pragma cplusplus on
-extern "C" void *fn_8000A7C0(void *, void *, s32, const char *, const char *, s32);
-extern "C" const char lbl_803B9C90[];
-extern "C" Triple lbl_803ECB9C;
-
-void *fn_8037A0D0(void *, const char *, s32, s32);
-s32 fn_8037A394(void *);
-void fn_8037A3D8(void *);
-void fn_8037A3FC(void *, s32, s32, s32);
-s32 fn_8037A468(void *);
-
-extern "C" void fn_8000B440(void *, s32);
-extern "C" const char lbl_803B9F90[];
-extern "C" Triple lbl_803ECFAC;
-
-extern "C" void *fn_8001480C(void*,s32);
-
-extern "C" u8 lbl_803ED120[];
-
-#pragma cplusplus off
 
 s32 fn_800D62DC(void);
 

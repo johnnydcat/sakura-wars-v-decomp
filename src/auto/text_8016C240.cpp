@@ -2,6 +2,8 @@
 #include "common.h"
 #include "cls/Obj804071F8.h"
 #include "cls/Obj803EC830.h"
+
+extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* S8016CFC0: first parameter of fn_8016CFC0, fn_8016F07C */
 #define S8016CFC0_MEMBERS \
@@ -29,8 +31,7 @@ typedef struct S8016EF98 { u8 unused; } S8016EF98;
 typedef union ScriptWord16D1F8 { u64 v; struct { s32 hi, lo; } i; } ScriptWord16D1F8;
 typedef struct ScriptPair16D1F8 { s32 hi, lo; } ScriptPair16D1F8;
 
-#pragma cplusplus on
-extern "C" M2C_UNK fn_8000D82C(s32);
+M2C_UNK fn_8000D82C(s32);
 struct DelBase4 { u8 pad[4]; };
 struct DelObj4 : DelBase4 { virtual ~DelObj4(); };
 struct DelBase10 { u8 pad[0x10]; };
@@ -38,14 +39,14 @@ struct DelObj10 : DelBase10 { virtual ~DelObj10(); };
 struct VObj10 : DelBase10 {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void destroy();
 };
-extern "C" M2C_UNK fn_8000ED4C(const char *, ...);
-extern "C" void *fn_8001BB14(s32);
-extern "C" DelObj4 *fn_8001E1F0(void *, void *);
-extern "C" M2C_UNK fn_8001FB40(void *, void *, s32);
-extern "C" s32 fn_800AF6DC(void *, void *, s32);
-extern "C" void *fn_8000D760(s32);
-extern "C" void *fn_800AF588(void *, s32, s32);
-extern "C" M2C_UNK fn_8000ECA8(const char *, ...);
+M2C_UNK fn_8000ED4C(const char *, ...);
+void *fn_8001BB14(s32);
+DelObj4 *fn_8001E1F0(void *, void *);
+M2C_UNK fn_8001FB40(void *, void *, s32);
+s32 fn_800AF6DC(void *, void *, s32);
+void *fn_8000D760(s32);
+void *fn_800AF588(void *, s32, s32);
+M2C_UNK fn_8000ECA8(const char *, ...);
 
 struct VChild : DelBase10 {
     virtual void slot0(); virtual void slot1(); virtual void slot2(); virtual void slot3();
@@ -58,8 +59,6 @@ struct VChild : DelBase10 {
     virtual void slot24();
     virtual s32 slot25();
 };
-
-#pragma cplusplus reset
 
 M2C_UNK fn_8037D0E8(void *,M2C_UNK);
 
@@ -106,7 +105,7 @@ void *fn_8016C240(Obj80403590 *arg0) {
 void *fn_8016C2FC(Obj80403590 *arg0, s32 arg1) {
     M2C_UNK fn_801CD74C(void *, s32);
     M2C_UNK fn_8000D810(void *);
-    void fn_8016C368();
+    void fn_8016C368(Obj80403590 *arg0, void *unused1);
     extern void *lbl_80403590[];
 
     if (arg0 != NULL) {
@@ -120,25 +119,21 @@ void *fn_8016C2FC(Obj80403590 *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_8016C368(Obj80403590 *arg0);
-void fn_8016C368(Obj80403590 *arg0) {
+void fn_8016C368(Obj80403590 *arg0, void *unused1);
+void fn_8016C368(Obj80403590 *arg0, void *unused1) {
     M2C_UNK fn_8000D810(void *);
     M2C_UNK fn_8000D82C(s32);
     u32 k, i, n, j;
     u8 *row;
 
     if (arg0->f40) {
-#pragma cplusplus on
         delete (DelObj10 *) arg0->f40;
-#pragma cplusplus reset
         arg0->f40 = 0;
     }
     if (arg0->f44) {
         for (k = 0; k < arg0->f48; k++) {
             if (arg0->f44[k]) {
-#pragma cplusplus on
                 delete (DelObj10 *) arg0->f44[k];
-#pragma cplusplus reset
                 arg0->f44[k] = 0;
             }
         }
@@ -151,9 +146,7 @@ void fn_8016C368(Obj80403590 *arg0) {
     if (arg0->f38) {
         for (k = 0; k < arg0->f3C; k++) {
             if (((void **)arg0->f38)[k]) {
-#pragma cplusplus on
                 delete (DelObj10 *) ((void **)arg0->f38)[k];
-#pragma cplusplus reset
                 ((void **)arg0->f38)[k] = 0;
             }
         }
@@ -210,9 +203,7 @@ void fn_8016C368(Obj80403590 *arg0) {
         u32 m;
         for (m = 0; m < ((u32)arg0->f34); m++) {
             if (((void **)arg0->f24)[m]) {
-#pragma cplusplus on
                 delete (DelObj10 *) ((void **)arg0->f24)[m];
-#pragma cplusplus reset
                 ((void **)arg0->f24)[m] = 0;
             }
         }
@@ -238,9 +229,7 @@ void fn_8016C368(Obj80403590 *arg0) {
         u32 m;
         for (m = 0; m < ((u32)arg0->f34); m++) {
             if (((void **)arg0->f2C)[m]) {
-#pragma cplusplus on
                 delete (DelObj4 *) ((void **)arg0->f2C)[m];
-#pragma cplusplus reset
                 ((void **)arg0->f2C)[m] = 0;
             }
         }
@@ -280,21 +269,15 @@ void fn_8016C368(Obj80403590 *arg0) {
         arg0->f88 = 0;
     }
     if (arg0->f74) {
-#pragma cplusplus on
         delete (DelObj4 *) arg0->f74;
-#pragma cplusplus reset
         arg0->f74 = 0;
     }
     if (arg0->f70) {
-#pragma cplusplus on
         delete (DelObj4 *) arg0->f70;
-#pragma cplusplus reset
         arg0->f70 = 0;
     }
     if (arg0->f6C) {
-#pragma cplusplus on
         delete (DelObj10 *) arg0->f6C;
-#pragma cplusplus reset
         arg0->f6C = 0;
     }
     if (arg0->f68) {
@@ -302,9 +285,7 @@ void fn_8016C368(Obj80403590 *arg0) {
         arg0->f68 = 0;
     }
     if (arg0->f78) {
-#pragma cplusplus on
         delete (DelObj10 *) arg0->f78;
-#pragma cplusplus reset
         arg0->f78 = 0;
     }
     if (arg0->f64) {
@@ -315,8 +296,7 @@ void fn_8016C368(Obj80403590 *arg0) {
     arg0->f4 &= ~0x20000000;
 }
 
-#pragma cplusplus on
-extern "C" s32 fn_8016C93C(Obj80403590 *arg0, s32 arg1, void *arg2, void *arg3, void *arg4, s32 *arg5, s32 *arg6) {
+s32 fn_8016C93C(Obj80403590 *arg0, s32 arg1, void *arg2, void *arg3, void *arg4, s32 *arg5, s32 *arg6) {
 M2C_UNK fn_8000D810(void *);
 void *fn_8037D2CC(s32,s32,s32);
 M2C_UNK fn_8037EDD0(s32,s32,s32);
@@ -392,7 +372,6 @@ if(arg6) *arg6=(s32)((DelObj4 **)arg0->f2C)[arg1];
 }
 return 1;
 }
-#pragma cplusplus reset
 
 void *fn_8016CD18(Obj80403590 *arg0, s32 arg1) {
     u32 i;
@@ -444,7 +423,7 @@ s32 fn_8016CD64(Obj80403590 *arg0, void *arg1) {
     arg1 = (s32 *) fn_800BE474((s32) arg1, 0);
     if (fn_8016E8D0(arg0, handle) != 0) {
         handle = fn_800BE5A4(handle);
-        buf = fn_800BE5A4(arg1);
+        buf = fn_800BE5A4((long *)arg1);
         if (fn_8016EA70(arg0, handle) != 0) {
             handle = fn_800BE5A4(handle);
             buf = fn_800BE5A4(buf);
@@ -964,9 +943,7 @@ if(((Obj80403590 *)arg0)->f44){
 for(j=0;j<((Obj80403590 *)arg0)->f48;j++){
 obj=((Obj80403590 *)arg0)->f44[j];
 if(obj){
-#pragma cplusplus on
 delete (DelObj10*)obj;
-#pragma cplusplus reset
 ((Obj80403590 *)arg0)->f44[j]=0;
 }
 }
@@ -975,9 +952,7 @@ if(((Obj80403590 *)arg0)->f44){fn_8000D82C((s32)((Obj80403590 *)arg0)->f44);((Ob
 obj=((Obj80403590 *)arg0)->f40;
 ((Obj80403590 *)arg0)->f48=0;
 if(obj){
-#pragma cplusplus on
 delete (DelObj10*)obj;
-#pragma cplusplus reset
 ((Obj80403590 *)arg0)->f40=0;
 }
 if(buf)fn_8037D0E8(buf,0);
@@ -1038,9 +1013,7 @@ if(((Obj80403590 *)arg0)->f38) {
 for(j=0;j<((Obj80403590 *)arg0)->f3C;j++) {
 obj=((void **)((Obj80403590 *)arg0)->f38)[j];
 if(obj) {
-#pragma cplusplus on
 delete (DelObj10*)obj;
-#pragma cplusplus reset
 ((void **)((Obj80403590 *)arg0)->f38)[j]=0;
 }
 }
@@ -1051,8 +1024,7 @@ if(buf) fn_8037D0E8(buf,0);
 return 0;
 }
 
-#pragma cplusplus on
-extern "C" s32 fn_8016E150(Obj80403590 *arg0, void *arg1) {
+s32 fn_8016E150(Obj80403590 *arg0, void *arg1) {
 s32 fn_8000D7B8(s32);
 s32 *fn_800BE5A4(s32 *);
 void *fn_8037D2CC(s32,s32,s32);
@@ -1106,10 +1078,7 @@ if(arg0->f24) {fn_8000D82C(arg0->f24);arg0->f24=0;}
 }
 return 0;
 }
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" s32 fn_8016E3B4(Obj80403590 *arg0, void *arg1) {
+s32 fn_8016E3B4(Obj80403590 *arg0, void *arg1) {
 s32 *fn_800BE5A4(s32 *);
 extern const u8 lbl_803C0D70[];
 s32 offset;
@@ -1147,7 +1116,7 @@ if(arg0->f24){fn_8000D82C(arg0->f24); arg0->f24=0;}
 }
 return 0;
 }
-extern "C" s32 fn_8016E520(Obj80403590 *arg0, void *arg1) {
+s32 fn_8016E520(Obj80403590 *arg0, void *arg1) {
 s32 fn_8000D7B8(s32);
 s32 *fn_800BE5A4(s32 *);
 void *fn_8037D2CC(s32,s32,s32);
@@ -1200,11 +1169,7 @@ if(arg0->f2C) {fn_8000D82C(arg0->f2C);arg0->f2C=0;}
 return 0;
 }
 
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" s32 *fn_800BE5A4(s32 *);
-extern "C" s32 fn_8016E764(Obj80403590 *arg0, void *arg1) {
+s32 fn_8016E764(Obj80403590 *arg0, void *arg1) {
 s32 *fn_800BE5A4(s32 *);
 extern const u8 lbl_803C0D70[];
 s32 offset;
@@ -1242,10 +1207,7 @@ if(arg0->f2C){fn_8000D82C(arg0->f2C); arg0->f2C=0;}
 }
 return 0;
 }
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" s32 fn_8016E8D0(Obj80403590 *arg0, void *arg1) {
+s32 fn_8016E8D0(Obj80403590 *arg0, void *arg1) {
     extern const u8 lbl_803C0D70[];
     u32 raw;
     void *mem;
@@ -1270,10 +1232,7 @@ extern "C" s32 fn_8016E8D0(Obj80403590 *arg0, void *arg1) {
     }
     return 0;
 }
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" s32 fn_8016E9B4(void *arg0, void *arg1) {
+s32 fn_8016E9B4(void *arg0, void *arg1) {
     extern const u8 lbl_803C0D70[];
     u32 raw;
 
@@ -1291,7 +1250,7 @@ extern "C" s32 fn_8016E9B4(void *arg0, void *arg1) {
     return 0;
 }
 
-extern "C" s32 fn_8016EA70(Obj80403590 *arg0, void *arg1) {
+s32 fn_8016EA70(Obj80403590 *arg0, void *arg1) {
     extern const u8 lbl_803C0D70[];
     u32 raw;
     void *mem;
@@ -1315,10 +1274,7 @@ extern "C" s32 fn_8016EA70(Obj80403590 *arg0, void *arg1) {
     return 0;
 }
 
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" s32 fn_8016EB3C(void *arg0, void *arg1) {
+s32 fn_8016EB3C(void *arg0, void *arg1) {
     extern const u8 lbl_803C0D70[];
     u32 raw;
 
@@ -1335,7 +1291,7 @@ extern "C" s32 fn_8016EB3C(void *arg0, void *arg1) {
     return 0;
 }
 
-extern "C" s32 fn_8016EBF0(Obj80403590 *arg0, void *arg1) {
+s32 fn_8016EBF0(Obj80403590 *arg0, void *arg1) {
     extern const u8 lbl_803C0D70[];
     u32 raw;
     void *mem;
@@ -1359,7 +1315,7 @@ extern "C" s32 fn_8016EBF0(Obj80403590 *arg0, void *arg1) {
     return 0;
 }
 
-extern "C" s32 fn_8016ECBC(void *arg0, void *arg1) {
+s32 fn_8016ECBC(void *arg0, void *arg1) {
     extern const u8 lbl_803C0D70[];
     u32 raw;
 
@@ -1376,7 +1332,7 @@ extern "C" s32 fn_8016ECBC(void *arg0, void *arg1) {
     return 0;
 }
 
-extern "C" s32 fn_8016ED70(void *arg0, void *arg1) {
+s32 fn_8016ED70(void *arg0, void *arg1) {
     extern const u8 lbl_803C0D70[];
     void *fn_80370FFC(void *, void *, s32);
     void *fn_8036FC04(void *, void *, void *);
@@ -1444,7 +1400,7 @@ extern "C" s32 fn_8016ED70(void *arg0, void *arg1) {
     return 0;
 }
 
-extern "C" s32 fn_8016EF98(Obj80403590 *arg0, void *arg1) {
+s32 fn_8016EF98(Obj80403590 *arg0, void *arg1) {
     extern const u8 lbl_803C0D70[];
     u32 raw;
     void *mem;
@@ -1470,7 +1426,7 @@ extern "C" s32 fn_8016EF98(Obj80403590 *arg0, void *arg1) {
     return 0;
 }
 
-extern "C" s32 fn_8016F07C(S8016CFC0 *arg0, void *arg1) {
+s32 fn_8016F07C(S8016CFC0 *arg0, void *arg1) {
     extern const u8 lbl_803C0D70[];
     u32 raw;
 
@@ -1492,17 +1448,17 @@ extern "C" s32 fn_8016F07C(S8016CFC0 *arg0, void *arg1) {
     return 0;
 }
 
-#pragma cplusplus reset
-
 /* data (moved from auto_data/data_804034CC.c) */
 void *lbl_80403590[4] = {
     0, 0, &fn_8016C2FC, 0
 };
 
 /* data (moved from auto_data/sdata2_805731C8.c) */
-const f32 lbl_805731E0 = 182.04445f;
-const f32 lbl_805731E4 = 0.0f;
-const f32 lbl_805731E8 = 1.0f;
+extern const f32 lbl_805731E0 = 182.04445f;
+extern const f32 lbl_805731E4 = 0.0f;
+extern const f32 lbl_805731E8 = 1.0f;
 
 /* data (moved from auto_data/rodata_803C0250.c) */
-const u8 lbl_803C0D70[1096] = "[Error][SLG][Garden] Fail resident memcpy.(max_size=%d, now_size=%d)\000[SLG][Garden] Success resident memcpy.(max_size=%d, now_size=%d)\000NonResident2\000Unit\000MassUnit\000[SLG][GDEN] Load garden information completed.\000[Error][SLG][Garden] Fail _solveGardenScript()\000[Error][SLG][Garden] Fail _solveUnitMdl()\000[Error][SLG][Garden] Fail _solveAiInformation()\000[Error][SLG][Garden] Fail _solveUnitInformation()\000[Error][SLG][Garden] Fail _solveUnitGro3R()\000[Error][SLG][Garden] Fail _solveUnitGro3N()\000[Error][SLG][Garden] Fail _solveUnitAcrobataR()\000[Error][SLG][Garden] Fail _solveUnitAcrobataN()\000[Error][SLG][Garden] Fail _solveUnitCommonGro3R()\000[Error][SLG][Garden] Fail _solveUnitCommonGro3N()\000[Error][SLG][Garden] Fail _solveUnitCommonAcrobataR()\000[Error][SLG][Garden] Fail _solveUnitCommonAcrobataN()\000[Error][SLG][Garden] Fail _solveUnitCursorR()\000[Error][SLG][Garden] Fail _solveUnitCursorN()\000[Error][SLG][Garden] Fail _solveUnitSimpleGauge()\000[Error][SLG][Garden] Fail _solveArmsR()\000[Error][SLG][Garden] Fail _solveArmsN() resource is insufficient.(Res=%d, Num=%d)\000[Error][SLG][Garden] Fail _solveArmsN()";
+extern const u8 lbl_803C0D70[1096] = "[Error][SLG][Garden] Fail resident memcpy.(max_size=%d, now_size=%d)\000[SLG][Garden] Success resident memcpy.(max_size=%d, now_size=%d)\000NonResident2\000Unit\000MassUnit\000[SLG][GDEN] Load garden information completed.\000[Error][SLG][Garden] Fail _solveGardenScript()\000[Error][SLG][Garden] Fail _solveUnitMdl()\000[Error][SLG][Garden] Fail _solveAiInformation()\000[Error][SLG][Garden] Fail _solveUnitInformation()\000[Error][SLG][Garden] Fail _solveUnitGro3R()\000[Error][SLG][Garden] Fail _solveUnitGro3N()\000[Error][SLG][Garden] Fail _solveUnitAcrobataR()\000[Error][SLG][Garden] Fail _solveUnitAcrobataN()\000[Error][SLG][Garden] Fail _solveUnitCommonGro3R()\000[Error][SLG][Garden] Fail _solveUnitCommonGro3N()\000[Error][SLG][Garden] Fail _solveUnitCommonAcrobataR()\000[Error][SLG][Garden] Fail _solveUnitCommonAcrobataN()\000[Error][SLG][Garden] Fail _solveUnitCursorR()\000[Error][SLG][Garden] Fail _solveUnitCursorN()\000[Error][SLG][Garden] Fail _solveUnitSimpleGauge()\000[Error][SLG][Garden] Fail _solveArmsR()\000[Error][SLG][Garden] Fail _solveArmsN() resource is insufficient.(Res=%d, Num=%d)\000[Error][SLG][Garden] Fail _solveArmsN()";
+
+} /* extern "C" */

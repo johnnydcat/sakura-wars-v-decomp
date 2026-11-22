@@ -40,28 +40,10 @@ extern s32 lbl_8056EC78;
 extern s32 lbl_8056FD40;
 
 #pragma cplusplus on
-
-extern "C" u8 lbl_803E7960[];
-
-struct DelObj10 {
-    u8 pad[0x10];
-    virtual ~DelObj10();
-};
+#include "cpp/Obj803DFE00.hpp"
 
 extern "C" M2C_UNK fn_80017824(void *, s32);
 extern "C" M2C_UNK fn_80017884(void *);
-
-struct PmfObj {
-    u8 pad[0x40];
-    s32 id;
-};
-typedef void (PmfObj::*PmfFn)(void *);
-typedef s32 (PmfObj::*PmfFn3)(void *, s32, s32);
-
-extern "C" s32 lbl_8056FDA0;
-struct PmfObj_8006063C;
-typedef void (PmfObj_8006063C::*PmfFn_8006063C)(void *);
-extern "C" const PmfFn_8006063C lbl_803B7BB8[];
 
 #pragma cplusplus reset
 
@@ -69,20 +51,9 @@ void *fn_8001787C(s32);
 
 M2C_UNK fn_8000EC04(M2C_UNK arg0, s32 arg1);
 
-#pragma cplusplus on
-extern "C" u8 lbl_803DFB20[];
-extern "C" void *lbl_8056FC78;
-
-#pragma cplusplus reset
-
 void fn_8000F1C0(s32 arg0);
 
 s32 fn_8000F1C8(void);
-
-#pragma cplusplus on
-extern "C" s32 lbl_8056FCA8;
-
-#pragma cplusplus reset
 
 s32 fn_80010E2C(s32 arg0, s32 arg1);
 
@@ -165,10 +136,10 @@ extern "C" M2C_UNK fn_80367624();
 
 extern "C" void *lbl_8056FD50;
 extern "C" void *fn_800175B8(Obj803DFDC8 *arg0, s32 arg1) {
-    DelObj10 *child;
+    Obj803DFE00V *child;
 
     if (arg0 != NULL) {
-        child = ((DelObj10 *)arg0->f48);
+        child = ((Obj803DFE00V *)arg0->f48);
         arg0->f10 = lbl_803DFDC8;
         delete child;
         arg0->f48 = NULL;

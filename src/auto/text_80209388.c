@@ -1156,21 +1156,7 @@ static inline const char *VariantStr80209388(void *self) {
 }
 
 #pragma cplusplus on
-struct VChild {
-    u8 pad[0x10];
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void destroy();
-};
+#include "cpp/Obj803DFE00.hpp"
 struct VInit {
     virtual void v0();
     virtual void init();
@@ -4268,22 +4254,22 @@ void fn_802112E8(S802112E8 *arg0) {
 #pragma cplusplus on
 extern "C" void fn_80211448(Obj8040AF4C *arg0) {
     Variant v;
-    VChild *p;
+    Obj803DFE00V *p;
     void *obj;
     s32 count;
 
     switch (arg0->f2C0) {
     case 0:
-        p = (VChild *) fn_8001787C(0x7C);
+        p = (Obj803DFE00V *) fn_8001787C(0x7C);
         if (p != NULL) {
-            p = (VChild *) fn_800D4234(p, fn_800A6B60());
+            p = (Obj803DFE00V *) fn_800D4234(p, fn_800A6B60());
         }
         arg0->f2DC = p;
         arg0->f2C0++;
     case 1:
-        p = ((VChild *)arg0->f2DC);
+        p = ((Obj803DFE00V *)arg0->f2DC);
         if (!(((Obj803ED188 *)p)->f4 & 0x80000000)) {
-            p->destroy();
+            p->m800074F8();
             v.obj = NULL;
             v.value.i = 0;
             v.type = 0;
@@ -4322,7 +4308,7 @@ extern "C" void fn_8021153C(Obj8040AF4C *arg0) {
         arg0->f2C0++;
     case 1:
         if (!(M2C_FIELD(arg0->f2DC, u32 *, 4) & 0x80000000)) {
-            ((VChild *)arg0->f2DC)->destroy();
+            ((Obj803DFE00V *)arg0->f2DC)->m800074F8();
             v.obj = NULL;
             v.value.i = 0;
             v.type = 0;
@@ -4379,11 +4365,11 @@ void fn_802116D8(Obj8040AF4C *arg0) {
 
 #pragma cplusplus on
 extern "C" void fn_802116E8(Obj8040AF4C *arg0) {
-    VChild *child;
+    Obj803DFE00V *child;
 
-    child = ((VChild *)arg0->f2DC);
+    child = ((Obj803DFE00V *)arg0->f2DC);
     if (child != NULL) {
-        child->destroy();
+        child->m800074F8();
         arg0->f2DC = NULL;
     }
 }
@@ -4581,11 +4567,6 @@ static PtmfConst jumptable_8040A7C8_ptmfA7C = { 0x00000000, 0xFFFFFFFF, (u32)fn_
 static PtmfConst jumptable_8040A7C8_ptmfA88 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8020E964 };
 static PtmfConst jumptable_8040A7C8_ptmfA94 = { 0x00000000, 0xFFFFFFFF, (u32)fn_802111F0 };
 static PtmfConst jumptable_8040A7C8_ptmfAA0 = { 0x00000000, 0xFFFFFFFF, (u32)fn_802112E8 };
-
-#pragma cplusplus on
-struct MethodOwner11860;
-typedef void (MethodOwner11860::*MethodPointer11860)();
-#pragma cplusplus reset
 
 void fn_80211860(void) {
     *(PtmfConst *)(((u8 *)lbl_8040A800) + 0x8) = jumptable_8040A7C8_ptmf7A0;

@@ -1,6 +1,9 @@
 /* Functions from 0x80065FB4 to 0x8006633C, a part of text_80064BD8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803E71D0.h"
+#include "cpp/Obj803E71D0.hpp"
+
+extern "C" {
 
 extern const u8 lbl_803B7E90[];
 extern void fn_803ABC60();
@@ -17,62 +20,17 @@ extern void *lbl_803E7410[20];
 
 extern s32 lbl_8056FDA0;
 
-#pragma cplusplus on
+M2C_UNK fn_80063E80(void *, s32);
 
-extern "C" const f32 lbl_80571500;
-extern "C" const f32 lbl_80571504;
+void fn_80063770(void *);
 
-extern "C" M2C_UNK fn_80063E80(void *, s32);
-extern "C" u8 lbl_803E7960[];
+f32 fn_800B4758(void *);
 
-struct VValue {
-    u8 pad[0x10];
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual u64 v13();
-    virtual void v14(void *); virtual void v15(); virtual void v16(void *);
-};
-
-extern "C" void fn_80063770(void *);
-
-extern "C" f32 fn_800B4758(void *);
-
-extern "C" M2C_UNK fn_80017884(void *);
-
-struct PmfObj {
-    u8 pad[0x40];
-    s32 id;
-};
-typedef void (PmfObj::*PmfFn)(void *);
-typedef s32 (PmfObj::*PmfFn3)(void *, s32, s32);
-
-extern "C" s32 lbl_8056FDA0;
-struct PmfObj_8006063C;
-typedef void (PmfObj_8006063C::*PmfFn_8006063C)(void *);
-extern "C" const PmfFn_8006063C lbl_803B7BB8[];
-
-#pragma cplusplus reset
+M2C_UNK fn_80017884(void *);
 
 void *fn_8001787C(s32);
 
 void fn_8000E950(f32 farg0, f32 farg1, f32 farg2, f32 farg3);
-
-#pragma cplusplus on
-
-extern "C" u8 lbl_803DFB20[];
-extern "C" void *lbl_8056FC78;
-
-extern "C" s32 lbl_8056FCA8;
-
-extern "C" s32 lbl_8056FD14;
-extern "C" s32 lbl_8056FD10;
-extern "C" char lbl_803B72F0[];
-
-extern "C" u8 lbl_803DFDC8[];
-extern "C" void *lbl_8056FD50;
-
-#pragma cplusplus off
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
@@ -82,11 +40,6 @@ static f32 fn_80059F90(f32 arg0) {
     u = __lwbrx(&v, 0);
     return *(f32 *) &u;
 }
-
-#pragma cplusplus on
-struct CollisionNode80060E50 { u8 pad[0x6C]; virtual s32 test(void *,s32)=0; };
-extern "C" { static inline s32 TestCollision80060E50(CollisionNode80060E50 *a,void *b,s32 c) { return a->test(b,c); } }
-#pragma cplusplus reset
 
 void * fn_800636FC(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
@@ -141,25 +94,22 @@ void fn_80066108(Obj803E7410 *arg0) {
     }
 }
 
-#pragma cplusplus on
-extern "C" void fn_80372EEC(void *);
-extern "C" M2C_UNK fn_8006614C(void *arg0) {
+void fn_80372EEC(void *);
+M2C_UNK fn_8006614C(void *arg0) {
 f32 values[4];
 u64 a,b,c,d,e,f,g,h;
 f32 z,y,x;
-a=((VValue*)((Obj803E7410 *)arg0)->fF4)->v13();values[0]=fn_800B4758(&a);
-b=((VValue*)((Obj803E7410 *)arg0)->fF8)->v13();values[1]=fn_800B4758(&b);
-c=((VValue*)((Obj803E7410 *)arg0)->fFC)->v13();values[2]=fn_800B4758(&c);
-d=((VValue*)((Obj803E7410 *)arg0)->f100)->v13();values[3]=fn_800B4758(&d);
+a=((Obj803E71D0V*)((Obj803E7410 *)arg0)->fF4)->m80063C40();values[0]=fn_800B4758(&a);
+b=((Obj803E71D0V*)((Obj803E7410 *)arg0)->fF8)->m80063C40();values[1]=fn_800B4758(&b);
+c=((Obj803E71D0V*)((Obj803E7410 *)arg0)->fFC)->m80063C40();values[2]=fn_800B4758(&c);
+d=((Obj803E71D0V*)((Obj803E7410 *)arg0)->f100)->m80063C40();values[3]=fn_800B4758(&d);
 fn_80372EEC(values);
-h=((VValue*)((Obj803E7410 *)arg0)->fFC)->v13();z=fn_800B4758(&h);
-g=((VValue*)((Obj803E7410 *)arg0)->fF8)->v13();y=fn_800B4758(&g);
-f=((VValue*)((Obj803E7410 *)arg0)->fF4)->v13();x=fn_800B4758(&f);
-e=((VValue*)((Obj803E7410 *)arg0)->f100)->v13();
+h=((Obj803E71D0V*)((Obj803E7410 *)arg0)->fFC)->m80063C40();z=fn_800B4758(&h);
+g=((Obj803E71D0V*)((Obj803E7410 *)arg0)->fF8)->m80063C40();y=fn_800B4758(&g);
+f=((Obj803E71D0V*)((Obj803E7410 *)arg0)->fF4)->m80063C40();x=fn_800B4758(&f);
+e=((Obj803E71D0V*)((Obj803E7410 *)arg0)->f100)->m80063C40();
 fn_8000E950(fn_800B4758(&e),x,y,z);
 }
-
-#pragma cplusplus off
 
 void *fn_800662E0(void *arg0, s32 arg1) {
     M2C_UNK fn_80063E80(void *, s32);
@@ -188,7 +138,9 @@ void *lbl_803E7410[20] = {
 
 /* .rodata 0x803B7E90-0x803B7F48 */
 
-const u8 lbl_803B7E90[0xB8] =
+extern const u8 lbl_803B7E90[0xB8] =
     "R\0%3.2f\0G\0B\0A\0DEF/ON/OFF\0Near\0%5.2f\0Far\0Min\0Max\0Frame Num\0%d\0Line Filter\0"
     "Line Filter Rate\0%2.3f\0Texture Sampling Mode\0Axis\0Grid Size\0%.1f\0Grid Num for Axis\0CenterX\0"
     "CenterY\0CenterZ";
+
+} /* extern "C" */

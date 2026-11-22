@@ -211,12 +211,9 @@ static const RouteNode7ADC sRoute5_801F7ADC[19] = {
     { -60.0f, 6.0f, 20.0f, 18, { 14, 17, -1, -1, -1, -1 } }
 };
 
-#pragma cplusplus on
 
-extern "C" M2C_UNK fn_80017824(void *, s32);
-extern "C" M2C_UNK fn_80017884(void *);
-extern "C" M2C_UNK lbl_80408AB8[14];
-extern "C" M2C_UNK lbl_80408A00[14];
+M2C_UNK fn_80017824(void *, s32);
+M2C_UNK fn_80017884(void *);
 
 typedef struct {
     union {
@@ -241,7 +238,6 @@ static inline s32 VariantIntOfType93E8(const Variant *v, s32 type) {
     return 0;
 }
 
-#pragma cplusplus off
 
 void fn_801F4F70(void *arg0, s32 arg1, s32 arg2);
 

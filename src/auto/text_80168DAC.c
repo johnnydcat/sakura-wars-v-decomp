@@ -249,15 +249,7 @@ M2C_UNK fn_8037D0E8(void *,M2C_UNK);
 
 extern "C" s32 fn_801CC084(s32);
 
-extern "C" M2C_UNK fn_8039E28C(void *);
-extern "C" M2C_UNK fn_8039E338(void *, void *, void *);
-
-extern "C" M2C_UNK fn_8039E544(void *, void *);
-
-extern "C" void fn_803A11D0(void *, void *, void *);
 extern "C" void fn_803A1100(void *, void *);
-extern "C" void fn_803A12B0(void *, void *, f32);
-extern "C" M2C_UNK fn_803A1240(void *, void *, void *);
 
 #include "Actor801CD6E4.h"
 struct Owner80168DAC : Base801CD6E4 {

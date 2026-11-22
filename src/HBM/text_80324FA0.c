@@ -14,26 +14,7 @@ extern u8 lbl_80422920[];
 extern u8 lbl_804E73C8[];
 extern u8 lbl_804E73D8[];
 #pragma cplusplus on
-struct HBMLayoutD5F0 {
-    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
-    virtual void s4(); virtual void s5(); virtual void s6();
-    virtual void Update(void *); virtual void s8(); virtual void Animate(s32);
-    virtual void s10(); virtual void s11(); virtual void s12();
-    virtual void *FindPane(void *,s32);
-};
-extern "C" { static inline void HBMUpdatePos(void *pane, void *owner) { ((HBMLayoutD5F0*)pane)->Update((u8*)owner + 0x258); } }
-struct HBMNodeRegistrar { virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void AddNode(void*); };
-
-struct HBMAnimatedPane {
-    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
-    virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
-    virtual void s8(); virtual void s9();
-    virtual void SetColorElement(u32, u8);
-};
-extern "C" { static inline void SetHBMPaneColor(void *pane,u32 index,u8 value) {
-    ((HBMAnimatedPane*)pane)->SetColorElement(index,value);
-} }
-typedef struct HBMVoice { u8 pad[0x2E1C]; u8 active; u8 pad2[3]; struct HBMVoice *next,*prev; s32 type; } HBMVoice;
+#include "cpp/Obj80422AD8.hpp"
 
 struct VNode80325 {
     virtual void s0();
@@ -61,16 +42,8 @@ struct VNode80325 {
     virtual void s22(void *);
 };
 
-struct VNode {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(s32); virtual s32 v06(); virtual void v07(void *);
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11(s32,s32,s32);
-    virtual void v12(); virtual void v13(s32,void *); virtual void v14(); virtual void v15();
-    virtual s32 v16(s32,s32,s32,s32,s32,f32,f32); virtual s32 v17(); virtual void v18(s32); virtual void v19();
-    virtual void v20(); virtual void v21(u8 *); virtual void v22(u8 *);
-};
 extern "C" {
-static inline void HBMInitializeNode(void *node) { ((VNode*)node)->v01(); }
+
 static inline void HBMConstructNode(Obj80422920 *node) {
 extern s32 lbl_804E71A8[];
 node->f0=lbl_80422AD8;
@@ -79,39 +52,13 @@ node->f1C=0;
 node->f20=lbl_804E71A8[0];
 node->f24=0;
 node->f28=0;
-((VNode*)node)->v01();
+((Obj80422AD8V*)node)->m80318420();
 node->f0=lbl_80422920;
 node->f2C=0;
 }
-static inline void HBMBindNode(void *node,void *obj) { ((VNode*)node)->v22((u8*)obj); }
-static inline void HBMEnableNode(void *node) { ((VNode*)node)->v18(1); }
-static inline void HBMRegisterNode(void *owner,void *node) { ((HBMNodeRegistrar*)owner)->AddNode(node); }
-static inline void HBMVisitChildren(void *owner,void *obj) { ((VNode*)owner)->v21((u8*)obj+0x10); }
+
 static inline void HBMDecrementNodeCount(void) { extern s32 lbl_804E71A8[]; lbl_804E71A8[0]--; }
 }
-struct VLookupEntry { void *key; VNode *value; };
-
-struct VValue {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual s32 getValue();
-};
-struct VTyped {
-    virtual void v00(); virtual void **getTypeInfo(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v20(s32);
-};
-extern "C" { static inline void **HBMGetNodeType(void *obj) { return ((VTyped*)obj)->getTypeInfo(); } }
-struct VHolder {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual VValue *getValue();
-};
 
 #pragma cplusplus off
 

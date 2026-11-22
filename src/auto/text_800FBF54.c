@@ -25,11 +25,6 @@ extern void *lbl_803F9958[];
 
 extern s32 lbl_8056FFBC;
 
-#pragma cplusplus on
-struct UiNode48220 { u8 pad[0x10]; virtual void v00(); virtual void v01(); virtual void v02(); virtual s32 v03(s32); };
-extern "C" { static inline s32 ResolveNode48220(void *p,s32 id) { return ((UiNode48220*)p)->v03(id); } }
-#pragma cplusplus reset
-
 static inline s32 *SelectedCount37EB4(s32 manager) { return (s32 *)(manager+0xBB0); }
 
 typedef struct { f32 v[4]; } Vec4f_ED64;
@@ -42,24 +37,20 @@ M2C_UNK fn_8018CC3C();
 
 void fn_8018CEA4();
 
-#pragma cplusplus on
+void *fn_801B3700(void *, s32, s32, s32);
 
-extern "C" void *fn_801B3700(void *, s32, s32, s32);
+s32 fn_801B4334(s32, s32);
 
-extern "C" s32 fn_801B4334(s32, s32);
-extern "C" s32 lbl_8056FFBC;
-extern "C" void *fn_8001787C(s32);
+void *fn_8001787C(s32);
 
-extern "C" M2C_UNK fn_801A47CC(s32);
+M2C_UNK fn_801A47CC(s32);
 
-extern "C" M2C_UNK fn_8018CD3C(void *);
+M2C_UNK fn_8018CD3C(void *);
 
-extern "C" M2C_UNK fn_801B3A84(s32, s32);
-extern "C" M2C_UNK fn_803ABC68(void *);
+M2C_UNK fn_801B3A84(s32, s32);
+M2C_UNK fn_803ABC68(void *);
 
-extern "C" M2C_UNK fn_801C19FC(s32);
-
-#pragma cplusplus reset
+M2C_UNK fn_801C19FC(s32);
 
 extern M2C_UNK lbl_8056FF88;
 

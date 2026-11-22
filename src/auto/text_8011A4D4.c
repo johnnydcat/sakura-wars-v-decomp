@@ -55,11 +55,6 @@ void *lbl_803FD3A0[0x14] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_
 
 extern s32 lbl_8056FFBC;
 
-#pragma cplusplus on
-struct UiNode48220 { u8 pad[0x10]; virtual void v00(); virtual void v01(); virtual void v02(); virtual s32 v03(s32); };
-extern "C" { static inline s32 ResolveNode48220(void *p,s32 id) { return ((UiNode48220*)p)->v03(id); } }
-#pragma cplusplus reset
-
 f32 fn_8039E128(f32);
 
 typedef struct { s32 v[4]; } Vec4i_ED64;
@@ -74,6 +69,7 @@ f32 fn_8036AF70(void *);
 typedef struct { f32 x, y, z, w; } UnkVec4_1045;
 
 #pragma cplusplus on
+#include "cpp/Obj80406E20.hpp"
 
 extern "C" void *fn_801B3700(void *, s32, s32, s32);
 extern "C" M2C_UNK fn_801C8D28(void *);
@@ -88,30 +84,11 @@ extern "C" s32 fn_8000D760(s32);
 extern "C" M2C_UNK fn_8000D82C(s32);
 extern "C" void fn_8011A8CC(Obj803FD3A0 *);
 extern "C" s32 fn_801B4334(s32, s32);
-extern "C" s32 lbl_8056FFBC;
+
 extern "C" void *fn_8001787C(s32);
 
-struct ActorVt {
-    u8 pad[0x10];
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual s32 v18(s32 arg); virtual void v19();
-    virtual s32 v20(); virtual s32 v21(); virtual void v22(); virtual void v23();
-    virtual s32 v24(); virtual s32 v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
-    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
-    virtual s32 v40(s32 arg); virtual void v41(); virtual void v42(); virtual void v43();
-    virtual s32 v44(s32 arg0, s32 arg1, s32 arg2);
-    virtual s32 v45(s32 arg);
-    virtual void v46(); virtual void v47(s32 arg0, s32 arg1); virtual void v48(); virtual void v49();
-    virtual void v50();
-};
-
 extern "C" static inline void ActorVt_ApplyEffect(Obj803FD3A0 *effect) {
-    ((ActorVt *)effect->f48)->v44(effect->f100, effect->f108, -1);
+    ((Obj80406E20V *)effect->f48)->m801BE074(effect->f100, effect->f108, -1);
 }
 
 extern "C" M2C_UNK fn_8000D810(void *);
@@ -201,7 +178,7 @@ void *fn_8011A4D4(Obj803FD3A0 *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4, s
 #pragma cplusplus on
 extern "C" void fn_8011A698(Obj803FD3A0 *arg0) {
     void *p;
-    ActorVt *obj;
+    Obj80406E20V *obj;
 
     fn_801B3A84((s32)arg0->f48, arg0->fF0);
     p = arg0->f10C;
@@ -209,9 +186,9 @@ extern "C" void fn_8011A698(Obj803FD3A0 *arg0) {
         fn_8000D810(p);
         arg0->f10C = NULL;
     }
-    obj = ((ActorVt *)arg0->f110);
+    obj = ((Obj80406E20V *)arg0->f110);
     if (obj != NULL) {
-        obj->v03();
+        obj->m803ABC68();
         arg0->f110 = NULL;
     }
     p = arg0->f120;
@@ -229,7 +206,7 @@ extern "C" void fn_8011A72C(Obj803FD3A0 *arg0, void *arg1, s32 arg2) {
     void *cfg;
     void *item;
     void *buf;
-    ActorVt *child;
+    Obj80406E20V *child;
     f32 one;
     f32 zero;
 
@@ -287,9 +264,9 @@ extern "C" void fn_8011A72C(Obj803FD3A0 *arg0, void *arg1, s32 arg2) {
         fn_8000D82C((s32)arg0->f10C);
         arg0->f10C = NULL;
     }
-    child = ((ActorVt *)arg0->f110);
+    child = ((Obj80406E20V *)arg0->f110);
     if (child != NULL) {
-        child->v03();
+        child->m803ABC68();
         arg0->f110 = NULL;
     }
 }

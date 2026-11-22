@@ -162,21 +162,7 @@ void *lbl_804086A8[0x14] = { (void *)0x00000001, (void *)"start", (void *)0x0000
 #pragma pop
 
 #pragma cplusplus on
-struct VChild {
-    u8 pad[0x10];
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void destroy();
-};
+#include "cpp/Obj803DFE00.hpp"
 #pragma cplusplus off
 
 void *fn_801DF408(Obj80408758 *arg0, M2C_UNK arg1) {
@@ -228,21 +214,21 @@ M2C_UNK fn_801DF4EC(void *arg0) {
 extern "C" void fn_801DF810(s32);
 extern "C" void fn_800121FC(void *);
 extern "C" void fn_801DF508(void *arg0) {
-    VChild *child;
+    Obj803DFE00V *child;
 
-    child = ((VChild *)((Obj804087B0 *)arg0)->f94);
+    child = ((Obj803DFE00V *)((Obj804087B0 *)arg0)->f94);
     if (child != NULL) {
-        child->destroy();
+        child->m800074F8();
         ((Obj804087B0 *)arg0)->f94 = NULL;
     }
-    child = ((VChild *)((Obj804087B0 *)arg0)->fA0);
+    child = ((Obj803DFE00V *)((Obj804087B0 *)arg0)->fA0);
     if (child != NULL) {
-        child->destroy();
+        child->m800074F8();
         ((Obj804087B0 *)arg0)->fA0 = NULL;
     }
-    child = M2C_FIELD(arg0, VChild **, 0xA4);
+    child = M2C_FIELD(arg0, Obj803DFE00V **, 0xA4);
     if (child != NULL) {
-        child->destroy();
+        child->m800074F8();
         M2C_FIELD(arg0, void **, 0xA4) = NULL;
     }
     fn_801DF810((s32)arg0);

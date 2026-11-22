@@ -24,11 +24,6 @@ extern void *lbl_803FC8AC[];
 
 extern s32 lbl_8056FFBC;
 
-#pragma cplusplus on
-struct UiNode48220 { u8 pad[0x10]; virtual void v00(); virtual void v01(); virtual void v02(); virtual s32 v03(s32); };
-extern "C" { static inline s32 ResolveNode48220(void *p,s32 id) { return ((UiNode48220*)p)->v03(id); } }
-#pragma cplusplus reset
-
 typedef struct { s32 v[4]; } Vec4i_ED64;
 
 typedef struct { s32 v[15]; } DirectionTable15860;
@@ -39,19 +34,13 @@ extern s32 lbl_8056FF6C;
 
 extern void *lbl_8056FFC8;
 
-#pragma cplusplus on
+M2C_UNK fn_8039E270(void *, void *);
 
-extern "C" M2C_UNK fn_8039E270(void *, void *);
+void *fn_8001787C(s32);
 
-extern "C" s32 fn_801B4334(s32, s32);
-extern "C" s32 lbl_8056FFBC;
-extern "C" void *fn_8001787C(s32);
+M2C_UNK fn_801A47CC(s32);
 
-extern "C" M2C_UNK fn_801A47CC(s32);
-
-extern "C" M2C_UNK fn_803ABC68(void *);
-
-#pragma cplusplus reset
+M2C_UNK fn_803ABC68(void *);
 
 void fn_800F0240(void);
 
