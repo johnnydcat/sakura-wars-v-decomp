@@ -2,7 +2,6 @@
    are identical to the game's. */
 // Ported From https://github.com/kiwi515/ogws/blob/master/src/nw4r/ut/ut_DvdFileStream.cpp
 
-#define SAKENS_FN 1
 #include "nw4r/ut.h"
 #include "nw4r/sakens_fn.h"
 

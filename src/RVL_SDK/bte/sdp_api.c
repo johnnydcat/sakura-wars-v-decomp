@@ -46,8 +46,6 @@
  * local function declarations
  */
 
-static BOOLEAN sdp_fill_proto_elem(tSDP_DISC_ATTR* p_attr, UINT16 layer_uuid, tSDP_PROTOCOL_ELEM* p_elem);
-
 /*******************************************************************************
  * functions
  */

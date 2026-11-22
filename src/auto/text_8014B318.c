@@ -27,7 +27,6 @@ void fn_8014B318(void) {
     M2C_FIELD(base, u32 *, 0x74) = value;
 }
 /* ---- moved from auto/text_8014B3A8.c (functions 0x8014B3A8-0x8014B3B8: same original file) ---- */
-#pragma cplusplus off
 void fn_8014B3A8(s32 arg0) {
     M2C_UNK fn_8014B2C0(s32);
     fn_8014B2C0(arg0 - 0x34);
@@ -37,9 +36,7 @@ void fn_8014B3B0(s32 arg0) {
     M2C_UNK fn_8014A114(s32);
     fn_8014A114(arg0 - 0x34);
 }
-#pragma cplusplus reset
 /* ---- end of moved functions (pragma state balanced) ---- */
 
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B3118)(void) = fn_8014B318;
-#pragma force_active reset

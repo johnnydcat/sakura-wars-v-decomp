@@ -40,8 +40,6 @@ extern u32 lbl_803E8E68[0x10];
 
 #pragma cplusplus reset
 
-
-#pragma dont_inline on
 void *fn_8007F45C(void *arg0, void *arg1) {
     M2C_UNK fn_80093C3C(void *, void *, s32);
     M2C_UNK fn_80092DF0(void *);
@@ -88,7 +86,6 @@ void *fn_8007F510(void *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma cplusplus on
 void fn_8007F5A8(void *arg0) {
     Obj *node;
     Obj *cur;
@@ -101,11 +98,8 @@ void fn_8007F5A8(void *arg0) {
     }
     M2C_FIELD(arg0, void **, 0x94) = NULL;
 }
-#pragma cplusplus reset
 
 #pragma cplusplus reset
-
-#pragma dont_inline off
 
 void fn_8007F608(void *arg0) {
     M2C_UNK fn_8000FB90(s32);
@@ -122,7 +116,6 @@ void fn_8007F608(void *arg0) {
     }
 }
 
-#pragma use_lmw_stmw on
 s32 fn_8007F658(void *arg0) {
     void *fn_8007F9D4(void *, s32);
     void *fn_8007FA0C(void *, void *, s32);
@@ -162,9 +155,7 @@ s32 fn_8007F658(void *arg0) {
         n--;
     }
 }
-#pragma use_lmw_stmw reset
 
-#pragma use_lmw_stmw on
 s32 fn_8007F764(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_8001787C(s32);
     void *fn_80079480(void *, void *, s32, s32, s32, s32);
@@ -209,8 +200,6 @@ extern "C" void fn_8007F7F8(void *arg0, u32 arg1) {
 }
 #pragma cplusplus reset
 
-#pragma use_lmw_stmw reset
-
 void *fn_8007F8AC(void *arg0, u32 arg1) {
     void *fn_8007F9D4(void *, s32);
     void *fn_8007FA0C(void *, void *, s32);
@@ -240,9 +229,6 @@ void *fn_8007F920(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return NULL;
 }
 
-#pragma push
-#pragma function_align 4
-#pragma dont_inline on
 void *fn_8007F9D4(void *arg0, s32 arg1) {
 void *node=M2C_FIELD(arg0,void**,0x94);
 while(node != NULL) {
@@ -251,11 +237,7 @@ node=M2C_FIELD(node,void**,0x21C);
 }
 return NULL;
 }
-#pragma pop
 
-#pragma push
-#pragma function_align 4
-#pragma dont_inline on
 void *fn_8007FA0C(void *arg0, void *arg1, s32 arg2) {
 void *node=M2C_FIELD(arg1,void**,0x21C);
 while(node != NULL) {
@@ -264,8 +246,6 @@ node=M2C_FIELD(node,void**,0x21C);
 }
 return NULL;
 }
-#pragma pop
-#pragma dont_inline on
 s32 fn_8007FA44(void *arg0) {
     void *fn_8007F9D4(void *, s32);
     void *fn_8007FA0C(void *, void *, s32);
@@ -295,8 +275,6 @@ s32 fn_8007FAB4(void *arg0) {
 }
 
 #pragma push
-#pragma function_align 4
-#pragma dont_inline on
 #pragma global_optimizer off
 void fn_8007FB18(void *arg0,s32 arg1) {
 void *fn_8007F9D4(void *,s32); void *fn_8007FA0C(void *,void *,s32);
@@ -321,8 +299,6 @@ fn_8007FCE8(self,data);
 fn_8007FCF0(self);
 }
 #pragma pop
-#pragma global_optimizer reset
-#pragma dont_inline off
 
 void fn_8007FCE8(void *arg0, void *arg1) {
     M2C_UNK fn_80092E80(void *, void *);
@@ -340,25 +316,13 @@ void fn_8007FCF0(void *arg0) {
     }
 }
 
-#pragma use_lmw_stmw on
-#pragma dont_inline on
 #pragma cplusplus on
 extern "C" void *fn_803AF448(void *);
 extern "C" void *fn_803ACD98(void *,s8 *,s32,s32);
 extern "C" void fn_8037D0E8(void *,s32);
 extern "C" void fn_80093760(void *,void *);
 extern "C" s32 strlen(const s8 *);
-extern "C" s32 fn_8007FAB4(void *);
-extern "C" void *fn_8007F9D4(void *,s32);
-extern "C" void *fn_8007FA0C(void *,void *,s32);
-static inline void PushIntArg7FD54(void *list, s32 v) {
-    ScriptEvent *q = (ScriptEvent *)fn_803AF448(list);
-    void *str;
-    q->unk4 = 0; q->unk10 = 0; q->unkC = v;
-    str = q->str;
-    if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
-    q->str = NULL;
-}
+
 static inline ScriptEvent *PushStrArg7FD54(void *list, s8 *s) {
     ScriptEvent *p = (ScriptEvent *)fn_803AF448(list);
     void *str;
@@ -382,10 +346,6 @@ static inline void PushIntArgOld(void *list, s32 v) {
     if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
     M2C_FIELD(q, void **, 8) = NULL;
 }
-#pragma use_lmw_stmw on
-#pragma dont_inline off
-#pragma global_optimizer on
-#pragma cplusplus on
 extern "C" void fn_8007FD54(void *arg0,void *arg1,s8 *arg2) {
 ScriptEvent *p;
 s32 count,i;
@@ -403,9 +363,6 @@ for(i=0;i<count;i++) { (list+(count-i))[-1]=(Obj*)node; node=fn_8007FA0C(arg0,no
 for(i=0;i<count;i++) { (*list)->dispatch(p,lbl_8056F1AC); list++; }
 }
 #pragma cplusplus off
-#pragma global_optimizer reset
-#pragma dont_inline reset
-#pragma use_lmw_stmw reset
 
 void fn_8007FFAC(void *arg0, s32 arg1, s32 arg2) {
     void *fn_8007F9D4(void *, s32);
@@ -452,7 +409,6 @@ void fn_800800E0(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
-#pragma dont_inline on
 void fn_80080128(void *arg0) {
  u64 fn_803AD5E0(ScriptPair*,s32);u64 fn_803AD394(ScriptWord*);u64 fn_803AD7F8(ScriptWord*);
  u64 fn_803AD6E0(ScriptPair*,void*,s32);u64 fn_803AD888(ScriptWord*,void*);
@@ -485,7 +441,6 @@ void fn_80080128(void *arg0) {
  case 1:zero=0;fn_8009429C(arg0,&zero);break;
  }
 }
-#pragma dont_inline reset
 
 void fn_8008032C(void *arg0) {
 void fn_8009429C(void *,s32 *);
@@ -540,7 +495,6 @@ case 1:f=0;fn_8009429C(arg0,&f);break;
 }
 }
 
-#pragma global_optimizer on
 void fn_800805CC(void *arg0) {
  void *fn_8007F9D4(void*,s32);void *fn_8007FA0C(void*,void*,s32);void fn_8007F7F8(void*,u32);
  void fn_8009429C(void*,s32*);void fn_80094904(void*,void*,s32);void fn_8009497C(void*,void*,s32,s32*);
@@ -579,9 +533,7 @@ void fn_800805CC(void *arg0) {
  zero=0;fn_8009429C(arg0,&zero);break;
  }
 }
-#pragma global_optimizer reset
 
-#pragma dont_inline on
 void fn_80080854(void *arg0) {
  void fn_8009429C(void *, s32 *);
  void fn_80094904(void *, void *, s32);
@@ -605,7 +557,6 @@ void fn_80080854(void *arg0) {
  case 1: sp8=0; fn_8009429C(arg0,&sp8); break;
  }
 }
-#pragma dont_inline reset
 void fn_8008095C(void *arg0) {
     void *fn_8007F9D4(void *, s32);
     void *fn_8007FA0C(void *, void *, s32);
@@ -708,7 +659,6 @@ extern void fn_803ABC80();
 extern void fn_803ABC88();
 extern void fn_800074F8();
 extern void fn_80093DC0();
-#pragma cplusplus on
 __declspec(section ".data") extern const u32 lbl_803E8D78[0x37] = { 0x1, (u32)&lbl_8056F160, 0x0, 0x0, 0x0, 0x2, (u32)&lbl_8056F168, 0x0, 0x0, 0x0, 0x3, (u32)&lbl_8056F170, 0x0, 0x0, 0x0, 0x1051000, (u32)&lbl_8056F178, 0x0, 0x0, 0x0, 0x1051001, (u32)&lbl_8056F180, 0x0, 0x0, 0x0, 0x1051002, (u32)&lbl_8056F188, 0x0, 0x0, 0x0, 0x1051003, (u32)&lbl_8056F170, 0x0, 0x0, 0x0, 0x1051004, (u32)&lbl_8056F190, 0x0, 0x0, 0x0, 0x1051005, (u32)&lbl_8056F198, 0x0, 0x0, 0x0, 0x1051006, (u32)&lbl_8056F1A0, 0x0, 0x0, 0x0, 0x0, (u32)&lbl_8056F1A8, 0x0, 0x0, 0x0 };
 u32 lbl_803E8E54[0x5] = { 0x546F6F20, 0x4D616E79, 0x20506C61, 0x6E657321, 0x00000000 };
 u32 lbl_803E8E68[0x10] = { 0x0, 0x0, (u32)fn_8007F510, (u32)fn_80093E54, (u32)fn_803ABC64, (u32)fn_803ABC68, (u32)fn_803ABC6C, (u32)fn_8007F608, (u32)fn_803ABC74, (u32)fn_803ABC78, (u32)fn_803ABC7C, (u32)fn_803ABC80, (u32)fn_803ABC88, (u32)fn_800074F8, (u32)fn_8007FD54, (u32)fn_80093DC0 };
@@ -722,37 +672,12 @@ static PtmfConst lbl_803E8D78_ptmf178 = { 0x00000000, 0xFFFFFFFF, (u32)fn_800808
 static PtmfConst lbl_803E8D78_ptmf184 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8008095C };
 static PtmfConst lbl_803E8D78_ptmf190 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80080A48 };
 static PtmfConst lbl_803E8D78_ptmf19C = { 0x00000000, 0xFFFFFFFF, (u32)fn_80080AE8 };
-#pragma cplusplus reset
-extern char lbl_8056F160[];
-extern char lbl_8056F168[];
-extern char lbl_8056F170[];
-extern char lbl_8056F178[];
-extern char lbl_8056F180[];
-extern char lbl_8056F188[];
-extern char lbl_8056F190[];
-extern char lbl_8056F198[];
-extern char lbl_8056F1A0[];
-extern char lbl_8056F1A8[];
-extern void fn_80093E54();
-extern void fn_803ABC64();
-extern void fn_803ABC68();
-extern void fn_803ABC6C();
-extern void fn_803ABC74();
-extern void fn_803ABC78();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
-extern void fn_800074F8();
-extern void fn_80093DC0();
+
 #pragma cplusplus on
 struct InitOwner80080BA4 {};
 typedef void (InitOwner80080BA4::*InitMethod80080BA4)();
 extern "C" void fn_80080BA4(void);
-#pragma cplusplus reset
-typedef struct InitMember80080BA4 { s32 a, b, c; } InitMember80080BA4;
-static inline void CopyInitMember80080BA4(InitMember80080BA4 *dst, const InitMember80080BA4 *src) { *dst=*src; }
 
-#pragma use_lmw_stmw on
 void fn_80080BA4(void) {
     extern const PtmfConst lbl_803C9750;
     *(PtmfConst *)((u8 *)lbl_803E8D78 + 0x8) = lbl_803E8D78_ptmf130;
@@ -767,14 +692,11 @@ void fn_80080BA4(void) {
     *(PtmfConst *)((u8 *)lbl_803E8D78 + 0xBC) = lbl_803E8D78_ptmf19C;
     *(PtmfConst *)((u8 *)lbl_803E8D78 + 0xD0) = lbl_803C9750;
 }
-#pragma use_lmw_stmw reset
 
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B30BC)(void) = fn_80080BA4;
 #pragma force_active reset
 
-#pragma push
-#pragma cplusplus off
 #pragma explicit_zero_data on
 char lbl_8056F160[6] = "start";
 char lbl_8056F168[5] = "stop";
@@ -788,4 +710,3 @@ char lbl_8056F1A0[5] = "lock";
 char lbl_8056F1A8[4] = "\0\0\0";
 u8 lbl_8056F1AC[6] = "Plane";
 u8 lbl_8056F1B8[8] = "Palette";
-#pragma pop

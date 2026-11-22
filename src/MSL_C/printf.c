@@ -5,7 +5,7 @@
 #define vsprintf fn_8021AC84
 #define snprintf fn_8021AD08
 #define __num2dec fn_802171F8
-#define __fpclassifyd fn_80218980
+
 #define __lconv lbl_8040B7C0
 
 #include "printf.h"
@@ -24,8 +24,7 @@
 #define LDBL_MANT_DIG 53
 
 #define TARGET_FLOAT_BITS 64
-#define TARGET_FLOAT_BYTES (TARGET_FLOAT_BITS / 8)
-#define TARGET_FLOAT_MAX_EXP LDBL_MAX_EXP
+
 #define TARGET_FLOAT_MANT_DIG LDBL_MANT_DIG
 #define TARGET_FLOAT_IMPLICIT_J_BIT 1
 #define TARGET_FLOAT_MANT_BITS (TARGET_FLOAT_MANT_DIG - TARGET_FLOAT_IMPLICIT_J_BIT)

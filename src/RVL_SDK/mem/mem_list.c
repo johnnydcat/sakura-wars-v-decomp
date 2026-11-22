@@ -2,7 +2,6 @@
    identical code here (every function in it matches). */
 #include "revolution/mem/list.h"
 
-
 // I've tried inlines but only a macro seems to work
 #define GetLink(parent_list, obj) ((MEMLink*)(((u32)(obj))+(parent_list)->offs))
 

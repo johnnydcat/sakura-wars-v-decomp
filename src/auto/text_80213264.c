@@ -6,19 +6,9 @@ extern void *lbl_8040B4A4[];
 extern void *lbl_8040B4B0[];
 extern void *lbl_8040B4BC[];
 extern void *lbl_8040B4C8[];
-#pragma push /* the file's pragma state at its start, restored for the initialiser */
 typedef union SaveWord137F0 { u64 value; struct { u32 hi, lo; } words; } SaveWord137F0;
-#pragma push
 #pragma readonly_strings on
-#pragma cplusplus off
-void *fn_802132BC(void *arg0, s32 arg1);
-void fn_80213384(void);
-void fn_80213388(void *arg0);
-void fn_802133B4(void *arg0);
-void fn_802133E0(void *arg0);
-void fn_802137F0(void *arg0);
-#pragma cplusplus reset
-#pragma cplusplus off
+
 extern void fn_800074F8();
 extern void fn_8006B61C();
 extern void fn_80093DC0();
@@ -31,16 +21,11 @@ extern void fn_803ABC78();
 extern void fn_803ABC7C();
 extern void fn_803ABC80();
 extern void fn_803ABC88();
-#pragma cplusplus reset
 void *lbl_8040B3C0[0x19] = { (void *)0x00000001, (void *)"start", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000002, (void *)"stop", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x100B1000, (void *)"memsave", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x100B1001, (void *)"load", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
-#pragma pop
 #pragma cplusplus on
 struct VSaveManager { u8 pad[0x10]; virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(void *, const char *); };
 extern "C" static inline void SaveManagerPath(void *self, void *path, const char *name) { ((VSaveManager *)self)->v12(path,name); }
-#pragma cplusplus reset
-static inline SaveWord137F0 AssignSaveWord137F0(SaveWord137F0 *dest, SaveWord137F0 value) {
- *dest=value;return *dest;
-}
+
 static inline u32 swapSaveWord(u32 v) {
  u32 a = (v >> 8) & 0xff00;
  u32 b = (v << 8) & 0xff0000;
@@ -49,23 +34,6 @@ static inline u32 swapSaveWord(u32 v) {
  return a | b;
 }
 
-static inline u8 *ScriptDataBase802133E0(void *a) { return M2C_FIELD(a, u8 **, 0x94); }
-static inline u8 *SaveChunkBase(void *a) {
-    u32 offset;
-    u8 *data;
-
-    data = M2C_FIELD(a, u8 **, 0x94);
-    offset = M2C_FIELD(data, u32 *, 8);
-    return data + swapSaveWord(offset);
-}
-
-static inline u8 *findSpeChunk(u8 *data) {
-    u8 *fn_800A8C9C(u8 *, s32, s32);
-
-    return fn_800A8C9C(data, 0x53504552, 0);
-}
-
-#pragma cplusplus on
 struct VChild {
     u8 pad[0x10];
     virtual void v0();
@@ -99,8 +67,6 @@ void *fn_80213264(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
     void fn_80213328(void *);
     M2C_UNK fn_8009518C(void *, void *);
-    
-    
 
     fn_80093C3C(arg0, arg1, 0x100B);
     M2C_FIELD(arg0, void **, 0x10) = ((M2C_UNK *)lbl_8040B458);
@@ -113,7 +79,6 @@ void *fn_802132BC(void *arg0, s32 arg1) {
     M2C_UNK fn_80093D04(void *, s32);
     M2C_UNK fn_80017884(void *);
     void fn_80213334(void *, void *);
-    
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 0x10) = ((M2C_UNK *)lbl_8040B458);
@@ -241,11 +206,9 @@ success=0;fn_8009429C(arg0,&success);return;
 
 #pragma cplusplus on
 #pragma opt_dead_assignments off
-#pragma opt_dead_code off
 #pragma opt_propagation off
 #pragma opt_common_subs off
 #pragma opt_lifetimes off
-#pragma always_inline on
 extern "C" void fn_802137F0(void *arg0) {
 void *fn_800D9724(void);s32 fn_800D9760(void);void *fn_8001787C(s32);
 s32 fn_8000FD20(void);void *fn_800C015C(void*,void*,s32,s32);
@@ -324,11 +287,6 @@ void *lbl_8040B4BC[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)fn_8
 void *lbl_8040B4C8[0x4] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)fn_802137F0, (void *)0x00000000 };
 
 #pragma opt_propagation reset
-#pragma opt_dead_code reset
-#pragma opt_dead_assignments reset
-#pragma opt_common_subs reset
-#pragma opt_lifetimes reset
-#pragma always_inline reset
 #pragma cplusplus off
 
 #pragma global_optimizer off
@@ -469,8 +427,6 @@ s32 fn_80214144(const s32 *arg0) {
     return fn_800A34C0(fn_800A6B18(), (u8 *)(arg0 + 4)) != 0;
 }
 
-#pragma opt_prologue on
-#pragma optimization_level 3
 s32 fn_8021419C(const s32 *arg0) {
     s32 fn_800A34C0(s32, u8 *);
     s32 fn_800A6B18();
@@ -480,8 +436,6 @@ s32 fn_8021419C(const s32 *arg0) {
     }
     return fn_800A34C0(fn_800A6B18(), (u8 *)(arg0 + 4)) != 0;
 }
-#pragma optimization_level 4
-#pragma opt_prologue reset
 s32 fn_802141F4(const u32 *arg0) {
     u8 *fn_800A8C9C(u8 *, s32, s32);
     s32 fn_800A6B18();
@@ -498,8 +452,6 @@ s32 fn_802141F4(const u32 *arg0) {
     return fn_800A34C0(fn_800A6B18(), temp_r31) != 0;
 }
 
-
-#pragma pop
 /* ---- the file's static initialiser (was auto/text_80214264.c) ---- */
 
 typedef struct S3 {
@@ -508,13 +460,6 @@ typedef struct S3 {
     u32 c;
 } S3;
 
-#pragma push
-#pragma sdata_threshold 0
-#pragma pop
-
-#pragma optimization_level 2
-#pragma optimization_level 2
-#pragma use_lmw_stmw on
 void fn_80214264(void) {
     extern const S3 lbl_803C9750;
     S3 *d = (S3 *)((s32 *)((M2C_UNK *)lbl_8040B3C0));
@@ -525,8 +470,6 @@ void fn_80214264(void) {
     *(S3 *)((u8 *)d + 0x44) = *(S3 *)((u8 *)lbl_8040B4C8);
     *(S3 *)((u8 *)d + 0x58) = lbl_803C9750;
 }
-#pragma use_lmw_stmw reset
 
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B3198)(void) = (void (*)(void))fn_80214264;
-#pragma force_active reset

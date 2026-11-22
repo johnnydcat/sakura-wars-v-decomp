@@ -410,8 +410,6 @@ void GXDisableBreakPt(void) {
     OSRestoreInterrupts(enabled);
 }
 
-void __GXFifoInit();
-
 void __GXCleanGPFifo (void)
 {
     BOOL enabled;

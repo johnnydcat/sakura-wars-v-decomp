@@ -27,7 +27,6 @@ typedef struct Pair82114 { s32 hi, lo; } Pair82114;
 
 void *fn_80081C60(void *arg0, void *arg1) {
     void fn_80093C3C();
-    
 
     fn_80093C3C(arg0, arg1, 0x124);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803E9070;
@@ -53,8 +52,7 @@ void *fn_80081CB8(void *arg0, s32 arg1) {
 }
 
 void fn_80081D10(void *arg0, f32 farg0, f32 farg1) {
-    
-    
+
     f64 d = farg1;
     M2C_FIELD(arg0, f32 *, 0x98) = M2C_FIELD(arg0, f32 *, 0x94);
     M2C_FIELD(arg0, f32 *, 0x9C) = farg0;
@@ -102,8 +100,7 @@ void fn_80081DEC(void *arg0) {
     void *fn_80095D1C(M2C_UNK);
     void fn_803629D4();
     extern s32 lbl_805709A0;
-    
-    
+
     struct { f32 x; f32 y; } sp10;
     struct { f32 x; f32 y; } sp8;
     f32 temp_f1;
@@ -242,9 +239,6 @@ void *lbl_803E9070[16] = {
 };
 S3 lbl_803E90B0 = { 0, -1, &fn_80082114 };
 
-#pragma push
-#pragma cplusplus off
 #pragma explicit_zero_data on
 u8 lbl_8056F1E8[5] = "load";
 u8 lbl_8056F1F0[8] = "\0\0\0\0\0\0\0";
-#pragma pop

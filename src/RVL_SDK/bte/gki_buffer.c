@@ -43,12 +43,6 @@
  * local function declarations
  */
 
-static void gki_init_free_queue(UINT8 id, UINT16 size, UINT16 total,
-                                void *p_mem);
-
-static void gki_add_to_pool_list(UINT8 pool_id);
-static void gki_remove_from_pool_list(UINT8 pool_id);
-
 /*******************************************************************************
  * functions
  */

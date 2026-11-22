@@ -46,7 +46,6 @@
 #include "revolution/os.h"
 #include "revolution/types.h"
 
-#define IS_BTE
 #include "context_rvl.h"
 
 /*******************************************************************************

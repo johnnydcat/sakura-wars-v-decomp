@@ -71,11 +71,8 @@
  * local function declarations
  */
 
-static void btm_db_reset(void);
-
 static void btm_dev_reset(void);
 
-static void btm_continue_reset(void);
 static void btm_after_reset_hold_complete(void);
 
 /*******************************************************************************

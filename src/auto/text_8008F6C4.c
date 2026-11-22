@@ -39,27 +39,6 @@ M2C_FIELD(p,void **,8)=str;
 }
 typedef struct { union { s32 i; f32 f; } value; void *obj; s32 unk8, unkC, type; } Variant;
 
-static inline s32 Variant_GetInt(Variant *v) {
-    if (v->type == 0) return v->value.i;
-    if (v->type == 1) return (s32)v->value.f;
-    return 0;
-}
-
-static inline f32 Variant_GetFloat(Variant *v) {
-    
-    if (v->type == 0) return (f32)v->value.i;
-    if (v->type == 1) return v->value.f;
-    return 0.0f;
-}
-
-static inline const char *Variant_GetString(Variant *v) {
-    extern char lbl_8056ED60[8];
-    extern char *lbl_8056FC10;
-    if (v->type != 2) return lbl_8056ED60;
-    if (v->obj != NULL) return (const char *)v->obj + 0xC;
-    return lbl_8056FC10;
-}
-
 static inline s32 String_AppendBuffer(s32 *str, s32 cur, const char *s, s32 len) {
     s32 fn_803ACD98(s32 *, s32, s32, M2C_UNK);
     s32 fn_803ACF1C(s32 *, s32, const char *);
@@ -68,59 +47,11 @@ static inline s32 String_AppendBuffer(s32 *str, s32 cur, const char *s, s32 len)
     return ((s32 (*)(s32 *, s32, const char *, s32))fn_803ACF1C)(str, cur, s, len);
 }
 
-static inline void String_AppendCStr(s32 *str, const char *s) {
-    s32 fn_803ACD98(s32 *, s32, s32, M2C_UNK);
-    s32 fn_803ACF1C(s32 *, s32, const char *);
-    s32 strlen(s32);
-    s32 len;
-    s32 cur;
-    if (s != NULL && *s != 0) {
-        len = strlen((s32) s);
-        cur = *str;
-        if (s != NULL && len > 0) {
-            if (cur == 0) {
-                cur = fn_803ACD98(str, (s32) s, len, 0);
-            } else {
-                cur = fn_803ACF1C(str, cur, s);
-            }
-        }
-        *str = cur;
-    }
-}
-
-static inline void String_AppendN(s32 *str, const char *s, s32 len) {
-    s32 fn_803ACD98(s32 *, s32, s32, M2C_UNK);
-    s32 fn_803ACF1C(s32 *, s32, const char *);
-    s32 cur = *str;
-    if (s != NULL && len > 0) {
-        if (cur == 0) {
-            cur = fn_803ACD98(str, (s32) s, len, 0);
-        } else {
-            cur = fn_803ACF1C(str, cur, s);
-        }
-    }
-    *str = cur;
-}
-
-static inline void String_Release(s32 *str) {
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-    void *obj = (void *) *str;
-    s32 count;
-    if (obj != NULL) {
-        count = M2C_FIELD(obj, s32 *, 8) - 1;
-        M2C_FIELD(obj, s32 *, 8) = count;
-        if (count == 0) {
-            fn_8037D0E8(obj, 0);
-        }
-    }
-}
 typedef struct Entry {
         u8 c;
         s32 value;
     } Entry;
 
-#pragma push
-#pragma dont_inline on
 s32 fn_8008F6C4(const void *arg0) {
     M2C_UNK fn_803AD110(void *, s32);
     extern const Entry lbl_803B8640[7];
@@ -137,7 +68,6 @@ s32 fn_8008F6C4(const void *arg0) {
     return -1;
 }
 
-#pragma pop
 void fn_8008F73C(s32 *arg0, const Variant *arg1) {
     M2C_UNK fn_803AC664(s32 *, const char *, ...);
     M2C_UNK fn_803ACA8C(s32 *);
@@ -203,48 +133,6 @@ void fn_8008F73C(s32 *arg0, const Variant *arg1) {
 }
 
 #pragma push
-#pragma dont_inline off
-#pragma use_lmw_stmw on
-#pragma opt_propagation off
-#pragma push
-#pragma dont_inline off
-#pragma use_lmw_stmw on
-#pragma opt_propagation off
-#pragma push
-#pragma dont_inline off
-#pragma use_lmw_stmw on
-#pragma opt_propagation off
-#pragma push
-#pragma dont_inline off
-#pragma use_lmw_stmw on
-#pragma opt_propagation off
-#pragma push
-#pragma dont_inline off
-#pragma use_lmw_stmw on
-#pragma opt_propagation off
-#pragma push
-#pragma dont_inline off
-#pragma use_lmw_stmw on
-#pragma opt_propagation off
-#pragma push
-#pragma dont_inline off
-#pragma use_lmw_stmw on
-#pragma opt_propagation off
-#pragma push
-#pragma dont_inline off
-#pragma use_lmw_stmw on
-#pragma opt_propagation off
-#pragma push
-#pragma dont_inline off
-#pragma use_lmw_stmw on
-#pragma opt_propagation off
-#pragma push
-#pragma dont_inline off
-#pragma use_lmw_stmw on
-#pragma opt_propagation off
-#pragma push
-#pragma dont_inline off
-#pragma use_lmw_stmw on
 #pragma opt_propagation off
 #pragma opt_lifetimes off
 void fn_8008F8D0(s32 *arg0, s32 arg1, s32 arg2) {
@@ -433,57 +321,8 @@ void fn_8008F8D0(s32 *arg0, s32 arg1, s32 arg2) {
 #undef APPEND_NUM
 #undef RELEASE
 }
-#pragma opt_lifetimes reset
-#pragma use_lmw_stmw reset
-#pragma pop
-#pragma use_lmw_stmw reset
-#pragma pop
-#pragma use_lmw_stmw reset
-#pragma pop
-#pragma use_lmw_stmw reset
-#pragma pop
-#pragma use_lmw_stmw reset
-#pragma pop
-#pragma use_lmw_stmw reset
-#pragma pop
-#pragma use_lmw_stmw reset
-#pragma pop
-#pragma use_lmw_stmw reset
-#pragma pop
-#pragma use_lmw_stmw reset
-#pragma pop
-#pragma use_lmw_stmw reset
-#pragma pop
-#pragma use_lmw_stmw reset
 #pragma pop
 
-#pragma push
-#pragma dont_inline on
-#pragma use_lmw_stmw on
-#pragma opt_propagation off
-#pragma push
-#pragma dont_inline off
-#pragma use_lmw_stmw on
-#pragma opt_propagation off
-#pragma push
-#pragma dont_inline off
-#pragma use_lmw_stmw on
-#pragma opt_propagation off
-#pragma push
-#pragma dont_inline off
-#pragma use_lmw_stmw on
-#pragma opt_propagation off
-#pragma push
-#pragma dont_inline off
-#pragma use_lmw_stmw on
-#pragma opt_propagation off
-#pragma push
-#pragma dont_inline off
-#pragma use_lmw_stmw on
-#pragma opt_propagation off
-#pragma push
-#pragma dont_inline off
-#pragma use_lmw_stmw on
 #pragma opt_propagation off
 void fn_8009008C(s32 *arg0, s32 arg1, s32 arg2) {
     typedef struct {
@@ -672,23 +511,7 @@ void fn_8009008C(s32 *arg0, s32 arg1, s32 arg2) {
     }
     fn_803AD01C(&it, 0);
 }
-#pragma use_lmw_stmw reset
-#pragma pop
-#pragma use_lmw_stmw reset
-#pragma pop
-#pragma use_lmw_stmw reset
-#pragma pop
-#pragma use_lmw_stmw reset
-#pragma pop
-#pragma use_lmw_stmw reset
-#pragma pop
-#pragma use_lmw_stmw reset
-#pragma pop
-#pragma use_lmw_stmw reset
-#pragma pop
 
-#pragma push
-#pragma dont_inline on
 s32 fn_80090578(s32 arg0) {
     typedef struct {
         void *vtable;
@@ -724,7 +547,6 @@ s32 fn_80090578(s32 arg0) {
     fn_803AD01C(&it, 0);
     return 0;
 }
-#pragma pop
 s32 fn_80090650(s32 arg0) {
     s32 fn_803ACD98(s32 *, s32, s32, M2C_UNK);
     s32 fn_803AC458(s32 *, u8 *, s32);
@@ -821,12 +643,10 @@ s32 fn_8009094C(void *arg0) {
     return n;
 }
 
-#pragma fp_contract off
 f32 fn_800909CC(void *arg0) {
  M2C_UNK fn_8000ED4C(const char *,...);
  M2C_UNK fn_803AD110(void *,s32);
 
- 
  f32 result=0.0f;
  f32 scale=10.0f;
  f32 decimal=0.0f;
@@ -852,7 +672,6 @@ f32 fn_800909CC(void *arg0) {
  return result;
 }
 
-#pragma global_optimizer off
 void fn_80090B48(void *arg0, void *arg1) {
 u16 flags;
 u8 *p = (u8 *)fn_803AF448(arg0);
@@ -876,7 +695,6 @@ PushIntArg80078F1C(p,M2C_FIELD(arg1,s32 *,0x94));
 flags=M2C_FIELD(arg1,s32 *,0xF0);
 PushIntArg80078F1C(p,flags);
 }
-#pragma global_optimizer reset
 
 void fn_8009110C(void *arg0, void *arg1) {
     typedef union { u64 v; struct { s32 hi, lo; } i; struct { s32 hi; f32 lo; } f; } Val;
@@ -1136,8 +954,6 @@ f32 fn_8009195C(void) {
     return result;
 }
 
-#pragma fp_contract reset
-
 s32 fn_80091B58(void) {
     typedef struct {
         union {
@@ -1301,41 +1117,13 @@ s32 fn_80091F34(void) {
     return lbl_8056FE10;
 }
 
-void * fn_80091F3C(void *arg0, M2C_UNK arg1);
-
-void * fn_80091F94(void *arg0, s32 arg1);
-
-void fn_80092000(void *arg0);
-
-void fn_80092018(void *arg0);
-
-#pragma dont_inline on
-#pragma opt_common_subs off
-void fn_8009202C(void *arg0);
-
-#pragma fp_contract off
-void fn_80092178(void *arg0);
-#pragma fp_contract reset
-
 /* .data 803EA938-803EA948 */
-#pragma explicit_zero_data on
 char lbl_803EA938[15] = "Too many dots!";
-#pragma explicit_zero_data reset
 
-#pragma push
-#pragma cplusplus off
-#pragma explicit_zero_data on
 const Entry lbl_803B8640[7] = { { 115, 0 }, { 103, 1 }, { 109, 2 }, { 100, 3 }, { 119, 4 }, { 116, 5 }, { 114, 6 } };
-#pragma pop
 
-#pragma push
-#pragma cplusplus off
 s32 lbl_8056FE10 = 0;
-#pragma pop
 
-#pragma push
-#pragma cplusplus off
-#pragma explicit_zero_data on
 char lbl_8056F3D8[3] = "%d";
 char lbl_8056F3DC[3] = "%f";
 char lbl_8056F3E0[3] = "!!";
@@ -1349,4 +1137,3 @@ char lbl_8056F400[1] = ">";
 char lbl_8056F404[3] = "@@";
 u8 lbl_8056F408[3] = "<!";
 s8 lbl_8056F40C[6] = "Parts";
-#pragma pop

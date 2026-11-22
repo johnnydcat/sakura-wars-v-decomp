@@ -13,8 +13,6 @@ extern void *lbl_8040A0DC[];
 extern void *lbl_8040A0E8[];
 extern void *lbl_8040A0F4[];
 extern void *lbl_8040A100[];
-#pragma push /* the file's pragma state at its start, restored for the initialiser */
-
 
 extern s32 lbl_805709A0;
 
@@ -47,21 +45,12 @@ extern "C" const char lbl_803C9024[];
 
 void fn_801FF910(void *);
 
-#pragma push
 #pragma readonly_strings on
-#pragma cplusplus off
-void *fn_801FF86C(void *arg0, s32 arg1);
-void fn_801FF9C4(void *arg0);
-void fn_801FFAA0(void *arg0);
-void fn_801FFAFC(void *arg0);
-void fn_801FFB84(void *arg0);
-void fn_801FFBC4(void *arg0);
+
 void fn_801FFFA8(void *arg0);
 void fn_802000BC(void *arg0);
 void fn_802002D8(void *arg0);
 void fn_80200400(void *arg0);
-#pragma cplusplus reset
-#pragma cplusplus off
 extern void fn_800074F8();
 extern void fn_8006B61C();
 extern void fn_80093E54();
@@ -76,15 +65,11 @@ extern void fn_803ABC88();
 extern u8 lbl_803C9000[];
 extern u8 lbl_803C900C[];
 extern u8 lbl_803C9018[];
-#pragma cplusplus reset
 void *lbl_80409FA0[0x28] = { (void *)0x00000001, (void *)"start", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000002, (void *)"stop", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10021000, (void *)"face", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10021001, (void *)"faceoff", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10021002, (void *)&lbl_803C9000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10021003, (void *)&lbl_803C900C, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10021004, (void *)&lbl_803C9018, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
-#pragma pop
 void *fn_801FF814(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
     void fn_801FF8D8(void *);
     M2C_UNK fn_8009518C(void *, void *);
-    
-    
 
     fn_80093C3C(arg0, arg1, 0x1002);
     M2C_FIELD(arg0, void **, 0x10) = ((M2C_UNK *)lbl_8040A078);
@@ -96,7 +81,6 @@ void *fn_801FF814(void *arg0, M2C_UNK arg1) {
 void *fn_801FF86C(void *arg0, s32 arg1) {
     M2C_UNK fn_80093D04(void *, s32);
     M2C_UNK fn_80017884(void *);
-    
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 0x10) = ((M2C_UNK *)lbl_8040A078);
@@ -110,7 +94,6 @@ void *fn_801FF86C(void *arg0, s32 arg1) {
 }
 
 void fn_801FF8D8(void *arg0) {
-    
 
     M2C_FIELD(arg0, f32 *, 0x94) = 0.0f;
     M2C_FIELD(arg0, s32 *, 0x98) = 0;
@@ -124,7 +107,6 @@ void fn_801FF8D8(void *arg0) {
 }
 
 #pragma cplusplus on
-#pragma dont_inline on
 extern "C" void fn_801FF910(void *arg0) {
     Obj *child;
     DelObj *owned;
@@ -146,7 +128,6 @@ extern "C" void fn_801FF910(void *arg0) {
     }
     M2C_FIELD(arg0, u32 *, 4) &= 0xFFFF0000;
 }
-#pragma dont_inline reset
 #pragma cplusplus reset
 
 void fn_801FF9C4(void *arg0) {
@@ -190,7 +171,6 @@ extern "C" void fn_801FFA1C(void *arg0) {
     }
 }
 
-#pragma cplusplus on
 extern "C" void fn_801FFAA0(void *arg0) {
     void *p;
     Obj *child;
@@ -204,7 +184,6 @@ extern "C" void fn_801FFAA0(void *arg0) {
         }
     }
 }
-#pragma cplusplus reset
 
 #pragma cplusplus reset
 
@@ -239,7 +218,6 @@ void fn_801FFB84(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
-#pragma dont_inline on
 void fn_801FFBC4(void *arg0) {
     void *fn_8000D760(u32);
     f32 fn_80091DE0(void);
@@ -253,10 +231,7 @@ void fn_801FFBC4(void *arg0) {
     void *fn_80370B34(void *, s32, s32, u32, s32, s32, s32);
     void *fn_800A6B60(void);
     void *fn_800A3CB4(void *, void *);
-    
-    
-    
-    
+
     extern u8 lbl_8043B210[];
     void *sp1C;
     void *sp18;
@@ -377,7 +352,6 @@ void *lbl_8040A0E8[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)fn_8
 void *lbl_8040A0F4[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)fn_80200400 };
 void *lbl_8040A100[0x4] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)fn_802002D8, (void *)0x00000000 };
 
-#pragma dont_inline reset
 void fn_801FFFA8(void *arg0) {
     M2C_UNK fn_8009429C(void *, s32 *);
     M2C_UNK fn_80094BAC(void *, s32, s32, s32 *, s32 *, s32 *, s32 *, s32 *);
@@ -433,7 +407,6 @@ extern "C" const f64 lbl_80574700;
 extern "C" const f32 lbl_805746F4;
 extern "C" const f32 lbl_805746F8;
 extern "C" u8 lbl_8043B210[];
-#pragma dont_inline on
 extern "C" void fn_802000BC(void *arg0) {
 s32 init,done;
 f32 step,duration;
@@ -484,10 +457,8 @@ fn_8009429C(arg0,&done);
 break;
 }
 }
-#pragma dont_inline reset
 #pragma cplusplus off
 
-#pragma dont_inline on
 void fn_802002D8(void *arg0) {
     M2C_UNK fn_800179FC(void *, const char *, ...);
     M2C_UNK fn_8009429C(void *, s32 *);
@@ -534,7 +505,6 @@ void fn_802002D8(void *arg0) {
         break;
     }
 }
-#pragma dont_inline reset
 
 void fn_80200400(void *arg0) {
     M2C_UNK fn_8009429C(void *, s32 *);
@@ -561,9 +531,6 @@ f32 fn_8039DFA8(s32);
 f32 fn_8039DFF4(s32);
 void fn_80362998(s32, s32);
 void fn_80362420(void *, s32, s32, s32);
-#pragma global_optimizer reset
-#pragma scheduling reset
-#pragma push
 #pragma opt_propagation off
 void fn_80200490(s32 arg0, s32 arg1)
 {
@@ -637,14 +604,11 @@ void fn_80200490(s32 arg0, s32 arg1)
     }
   }
 }
-#pragma pop
 void fn_802006A8(s32 arg0, s32 arg1) {
     void fn_80200490(s32, s32);
     fn_80200490(arg1, arg0);
 }
 
-
-#pragma pop
 /* ---- the file's static initialiser (was auto/text_802006B8.c) ---- */
 
 typedef struct UnkVec3 {
@@ -658,19 +622,8 @@ typedef struct UnkEntry80409FA0 {
     UnkVec3 v;
 } UnkEntry80409FA0;
 
-typedef struct Unk80409FA0 {
-    UnkEntry80409FA0 entries[8];
-    u8 padA0[0x78];
-    UnkVec3 init[7];
-} Unk80409FA0;
-
 extern UnkVec3 lbl_803C9750;
 
-static inline void UnkVec3_Copy(UnkVec3 *dst, const UnkVec3 *src) {
-    *dst = *src;
-}
-
-#pragma use_lmw_stmw on
 void fn_802006B8(void) {
 ((UnkEntry80409FA0 *)((M2C_UNK *)lbl_80409FA0))[0].v = (*(UnkVec3 *)((u8 *)lbl_8040A0B8));
 ((UnkEntry80409FA0 *)((M2C_UNK *)lbl_80409FA0))[1].v = (*(UnkVec3 *)((u8 *)lbl_8040A0C4));
@@ -681,19 +634,14 @@ void fn_802006B8(void) {
 ((UnkEntry80409FA0 *)((M2C_UNK *)lbl_80409FA0))[6].v = (*(UnkVec3 *)((u8 *)lbl_8040A100));
 ((UnkEntry80409FA0 *)((M2C_UNK *)lbl_80409FA0))[7].v = lbl_803C9750;
 }
-#pragma use_lmw_stmw reset
 
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B3180)(void) = (void (*)(void))fn_802006B8;
 #pragma force_active reset
 
-#pragma push
-#pragma cplusplus off
-#pragma explicit_zero_data on
 __declspec(section ".rodata") u8 lbl_803C9000[9] = "faceload";
 __declspec(section ".rodata") u8 lbl_803C900C[10] = "facepurge";
 __declspec(section ".rodata") u8 lbl_803C9018[9] = "lipsface";
 const char lbl_803C9024[44] = 
     "FaceResource\0"
     "LipsFace not Initialized\0\0\0\0\0\0";
-#pragma pop

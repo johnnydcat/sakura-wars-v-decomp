@@ -19,20 +19,11 @@ typedef struct {
 } Msg800988B0;
 typedef const Msg800988B0 *MsgArg988BE0;
 
-
-#pragma push
-#pragma inline all
-#pragma inline_max_size 1000
-static inline s32 GetUnk8_988BE0(Msg800988B0 *m) { return m->unk8; }
-#pragma pop
-
 Obj800988B0 *fn_800988B0(Obj800988B0 *arg0) {
     M2C_UNK fn_80096928(void *);
     M2C_UNK fn_800BBE38(s32);
     M2C_UNK fn_800B9868(s32, M2C_UNK, M2C_UNK);
     M2C_UNK fn_800BC1CC(s32, s32);
-
-
 
     fn_80096928(arg0);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803EB228;
@@ -88,7 +79,6 @@ s32 fn_80098A1C(Obj800988B0 *arg0, const Msg800988B0 *arg1) {
 }
 
 /* .sdata2 80571B10-80571B48 */
-#pragma explicit_zero_data on
 const u8 lbl_80571B10[5] = {
     0x69, 0x6E, 0x69, 0x74, 0
 };
@@ -110,9 +100,7 @@ const u8 lbl_80571B34[6] = {
 const u8 lbl_80571B3C[6] = {
     0x73, 0x70, 0x65, 0x65, 0x64, 0
 };
-#pragma explicit_zero_data reset
 s32 fn_80098A74(void *arg0, void *arg1) {
-
 
     switch (M2C_FIELD(arg1, s32 *, 8)) {
     case 0:
@@ -142,7 +130,6 @@ s32 fn_80098AE0(void *arg0) {
 s32 fn_80098AF4(Obj800988B0 *arg0, const Msg800988B0 *arg1) {
     M2C_UNK fn_800BB240(void *, s32);
 
-
     fn_800BB240(arg0->sub, arg1->unk8);
     M2C_FIELD(arg0, f32 *, 0x1C4) = 0.0f;
     M2C_FIELD(arg0, s32 *, 0x134) = M2C_FIELD(arg0, s32 *, 0x134) | 0x1000;
@@ -168,15 +155,12 @@ f32 y=(f32)M2C_FIELD(arg1,const s32*,12);
 fn_800BB284((u8*)arg0+0x130,1,x,y);
 return 1;
 }
-extern "C" s32 fn_80098BE0(Obj800988B0 *arg0, MsgArg988BE0 arg1);
-#pragma push
-#pragma opt_propagation off
+
 extern "C" s32 fn_80098BE0(Obj800988B0 *arg0, MsgArg988BE0 arg1) {
     M2C_UNK fn_800BC29C(void *, s32, s32);
     fn_800BC29C(&arg0->sub, arg0->unk1D0, arg1->unk8);
     return 1;
 }
-#pragma pop
 
 #pragma cplusplus reset
 
@@ -238,7 +222,6 @@ void *fn_80098CFC(void *arg0, s32 arg1) {
     return arg0;
 }
 
-
 s32 fn_80098D98(M2C_UNK arg0, s32 arg1) {
     return arg1 == 3;
 }
@@ -248,13 +231,6 @@ s32 fn_80098DA8(s32 arg0) {
 }
 
 /* ---- text_80098DB0.c: the static initialiser (.ctors) at the end of this file, which fills its tables. */
-
-
-
-
-
-
-
 
 typedef struct { u32 a, b, c; } Ptmf_80098DB0;
 typedef struct { u32 id; u32 name; Ptmf_80098DB0 fn; } Ent_80098DB0;
@@ -274,18 +250,6 @@ extern void fn_803ABC80();
 extern void fn_803ABC88();
 extern void fn_800074F8();
 
-
-
-
-
-
-
-
-
-
-
-
-
 // The file's .data as the game has it. The original is a C++ table {id, name, pointer-to-member} filled at
 // start-up from the PTMF constants after it; the table is const, so mwcc lets the epilogue restores pass its stores.
 __declspec(section ".data") const u32 lbl_803EB120[0x32] = { 0x1, (u32)&lbl_80571B10, 0x0, 0x0, 0x0, 0x2, (u32)&lbl_80571B18, 0x0, 0x0, 0x0, 0x3, (u32)&lbl_80571B1C, 0x0, 0x0, 0x0, 0x100, (u32)&lbl_803B8930, 0x0, 0x0, 0x0, 0x101, (u32)&lbl_80571B24, 0x0, 0x0, 0x0, 0x102, (u32)&lbl_80571B2C, 0x0, 0x0, 0x0, 0x103, (u32)&lbl_80571B34, 0x0, 0x0, 0x0, 0x104, (u32)&lbl_80571B3C, 0x0, 0x0, 0x0, 0x105, (u32)&lbl_803B893C, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0 };
@@ -303,7 +267,6 @@ static Ptmf_80098DB0 lbl_803EB298 = { 0x0, 0xFFFFFFFF, (u32)fn_80098BE0 };
 
 extern const Ptmf_80098DB0 lbl_803C9750;
 
-#pragma use_lmw_stmw on
 void fn_80098DB0(void) {
     ((Ent_80098DB0 *)lbl_803EB120)[0].fn = lbl_803EB238;
     ((Ent_80098DB0 *)lbl_803EB120)[1].fn = lbl_803EB244;
@@ -316,17 +279,12 @@ void fn_80098DB0(void) {
     ((Ent_80098DB0 *)lbl_803EB120)[8].fn = lbl_803EB298;
     ((Ent_80098DB0 *)lbl_803EB120)[9].fn = lbl_803C9750;
 }
-#pragma use_lmw_stmw reset
 
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B3108)(void) = fn_80098DB0;
 #pragma force_active reset
 
 /* .rodata 803B8930-803B8960 */
-#pragma push
-#pragma cplusplus off
-#pragma explicit_zero_data on
 __declspec(section ".rodata") char lbl_803B8930[0x9] = "checkend";
 __declspec(section ".rodata") char lbl_803B893C[0xA] = "initparam";
 const char lbl_803B8948[0x14] = "[Sprite]No Resource";
-#pragma pop

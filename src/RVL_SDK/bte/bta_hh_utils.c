@@ -53,7 +53,6 @@
 #define BTA_HH_KB_ALT_MASK 0x44
 
 #define BTA_HH_KB_CAPS_LOCK 0x39
-#define BTA_HH_KB_NUM_LOCK 0x53
 
 /*******************************************************************************
  * variables

@@ -54,9 +54,9 @@
  */
 
 static void btm_clr_inq_result_flt(void);
-static BOOLEAN btm_inq_find_bdaddr(BD_ADDR p_bda);
+
 static tINQ_DB_ENT* btm_inq_db_find(BD_ADDR p_bda);
-static tINQ_DB_ENT* btm_inq_db_new(BD_ADDR p_bda);
+
 static tBTM_STATUS btm_set_inq_event_filter(UINT8 filter_cond_type, tBTM_INQ_FILT_COND* p_filt_cond);
 
 static void btm_initiate_inquiry(tBTM_INQUIRY_VAR_ST* p_inq);
