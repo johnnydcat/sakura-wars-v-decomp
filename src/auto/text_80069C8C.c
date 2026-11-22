@@ -1,5 +1,6 @@
 /* Functions from 0x80069C8C to 0x8006A228, a part of text_800635A4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern void *lbl_803E7560[4];
 extern const f32 lbl_805717E4[1];
 extern const f32 lbl_805717E8[1];
 extern f32 lbl_80570FC8;
@@ -7743,12 +7744,12 @@ void fn_80069C8C(void *arg0);
 void fn_80069C8C(void *arg0);
 #pragma cplusplus reset
 void fn_80069C8C(void *arg0) {
-    extern u8 lbl_803E7560[];
+    
 
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803E7560;
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803E7560;
     M2C_FIELD(arg0, s32 *, 0) = 0x53564447;
     M2C_FIELD(arg0, f32 *, 0x1C) = 0.0f;
     M2C_FIELD(arg0, f32 *, 0x18) = 0.0f;
@@ -8212,4 +8213,10 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 
 #pragma pop
 
-
+/* .data 0x803E7560-0x803E7570 */
+#pragma push
+#pragma cplusplus off
+void *lbl_803E7560[4] = {
+    0, 0, &fn_8006723C, &fn_8006A028
+};
+#pragma pop

@@ -3,15 +3,8 @@ typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; ty
 typedef unsigned long u32; typedef long s32; typedef float f32; typedef double f64;
 #pragma force_active on   /* objects nothing references by name must survive the linker's dead-stripping */
 
-/* ===== .sdata2 : 0x80571638-0x80571668 (auto_data/sdata2_80571638.c) ===== */
+/* ===== .sdata2 : 0x80571650-0x80571668 (auto_data/sdata2_80571650.c) ===== */
 #pragma explicit_zero_data on
-const f32 lbl_80571638 = 0.0f;  /* 0x80571638 */
-const f32 lbl_8057163C = 1.0f;  /* 0x8057163C */
-const f32 lbl_80571640 = 360.0f;  /* 0x80571640 */
-const f32 lbl_80571644 = 0.5f;  /* 0x80571644 */
-const u32 lbl_80571648[2] = {
-    0x43360B61, 0
-};  /* 0x80571648 size 0x8 */
 const f32 lbl_80571650 = 0.0f;  /* 0x80571650 */
 const f32 lbl_80571654 = 1.0f;  /* 0x80571654 */
 const f32 lbl_80571658 = 360.0f;  /* 0x80571658 */
@@ -19,4 +12,3 @@ const f32 lbl_8057165C = 0.5f;  /* 0x8057165C */
 const u32 lbl_80571660[2] = {
     0x43360B61, 0
 };  /* 0x80571660 size 0x8 */
-

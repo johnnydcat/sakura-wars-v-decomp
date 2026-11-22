@@ -1,5 +1,18 @@
 /* Functions from 0x8006633C to 0x80066FA4, a part of text_800635A4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern u8 lbl_803B7F48[];
+extern const f32 lbl_803B80B8[][4];
+extern const f32 lbl_803B80D8[][4];
+extern const u8 lbl_803B80F8[];
+extern u8 lbl_803B8108[];
+extern void fn_803ABC60();
+extern void fn_803ABC64();
+extern void fn_803ABC6C();
+extern void fn_803ABC78();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+extern void *lbl_803E7460[20];
 extern f32 lbl_80570FC8;
 
 void fn_8039F0F0(f32, f32, const char *, ...);
@@ -335,8 +348,8 @@ static inline void CopyVec4_80014FB4(Vec4_8003EB0C *dst, const Vec4_8003EB0C *sr
 typedef struct Unk8003EB0C { Vec4_8003EB0C pos, vel, acc; f32 unk30, unk34; u8 pad38[0x18]; s32 unk50; } Unk8003EB0C;
 extern u8 lbl_803DFC78[56];
 extern u8 lbl_803E5148[24];
-extern const f32 lbl_803B80B8[2][4];
-extern const f32 lbl_803B80D8[2][4];
+
+
 
 void *memset(void *, int, unsigned long);
 s32 fn_800160C8(void);
@@ -7434,7 +7447,7 @@ void * fn_8006633C(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4);
 void * fn_8006633C(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4);
 #pragma cplusplus reset
 void *fn_8006633C(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
-extern u8 lbl_803E7460[],lbl_803B7F48[],lbl_803B8108[];
+
 extern s32 lbl_805709A0;
 extern const f32 lbl_80571738,lbl_8057173C,lbl_80571740;
 M2C_UNK fn_8035E844(s32,f32 *);
@@ -7603,7 +7616,7 @@ void fn_80066A10(void *arg0) {
     void fn_8039F0F0(f32, f32, const char *, ...);
     extern s32 lbl_805709A0;
     extern const f32 lbl_80571738, lbl_8057173C, lbl_80571740, lbl_8057174C;
-    extern u8 lbl_803B8108[];
+    
     struct { s32 x, y; } pos;
     f32 sp58[4];
     f32 sp48[4];
@@ -7742,7 +7755,7 @@ void fn_80066F48(void *arg0) {
     M2C_UNK fn_8035E888(s32, void *);
     M2C_UNK fn_8035E8BC(s32, s32);
     M2C_UNK fn_8035E8EC(s32, const void *);
-    extern const u8 lbl_803B80F8[];
+    
 
     fn_8035E8EC(M2C_FIELD(arg0, s32 *, 0x124), lbl_803B80F8);
     fn_8035E834(M2C_FIELD(arg0, s32 *, 0x124), (f32 *) ((char *) arg0 + 0xF4));
@@ -8304,4 +8317,36 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 
 #pragma pop
 
+/* .data 0x803E7460-0x803E74B0 */
+#pragma push
+#pragma cplusplus off
+void *lbl_803E7460[20] = {
+    0, 0, &fn_8006652C, &fn_803ABC60,
+    &fn_803ABC64, &fn_80066588, &fn_803ABC6C, &fn_80066A10,
+    &fn_800639E0, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_800641FC, &fn_80063B44, &fn_80063C40,
+    &fn_80063C2C, &fn_80063C24, &fn_80063A90, 0
+};
+#pragma pop
 
+/* .rodata 0x803B7F48-0x803B8170 */
+#pragma push
+#pragma cplusplus off
+__declspec(section ".rodata") u8 lbl_803B7F48[0x170] =
+    "\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0 \0 \0\0\0\0\0\020\0\020\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
+    "\004\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\005\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
+    "\0\011\0\0\0\001\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\002\0\0\0\001\0\0\0\0\0\0\0\0\0\0\0\200\0\0"
+    "\0\0\0\0\0\013\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
+    "\0\0\0\0\0\n";
+const f32 lbl_803B80B8[2][4] = {
+    0.0f, 0.0f, 200.0f, 0.0f, 0.0f, 0.0f, 500.0f, 0.0f
+};
+const f32 lbl_803B80D8[2][4] = {
+    0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f
+};
+const u8 lbl_803B80F8[0x10] =
+    "\0\0\0\0?\200";
+__declspec(section ".rodata") u8 lbl_803B8108[0x68] =
+    "Operate Camera\0Force Set\0Init(Z=200)\0Init(Z=500)\0Pos(%.2f, %.2f, %.2f)\0Int(%.2f, %.2f, %.2f)\0"
+    "Roll(%.2f)";
+#pragma pop

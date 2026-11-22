@@ -1,5 +1,17 @@
 /* Functions from 0x800147A0 to 0x800160D8, a part of text_800147A0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern void fn_800074F8();
+extern void fn_803ABC60();
+extern void fn_803ABC64();
+extern void fn_803ABC6C();
+extern void fn_803ABC70();
+extern void fn_803ABC74();
+extern void fn_803ABC78();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+extern void *lbl_803DFCF0[14];
+extern void *lbl_803DFD28[14];
 extern f32 lbl_80570FC8;
 
 void fn_8039F0F0(f32, f32, const char *, ...);
@@ -2760,7 +2772,7 @@ void * fn_80015480(void *arg0);
 #pragma cplusplus reset
 void *fn_80015480(void *arg0) {
     M2C_UNK fn_800177E8(void *);
-    extern M2C_UNK lbl_803DFCF0[14];
+    
 
     fn_800177E8(arg0);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803DFCF0;
@@ -2788,7 +2800,7 @@ void *fn_80015504(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
     void fn_80015570();
-    extern M2C_UNK lbl_803DFCF0[14];
+    
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 0x10) = lbl_803DFCF0;
@@ -3132,7 +3144,7 @@ void * fn_80015DA8(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 void *fn_80015DA8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_800177AC(void *);
     M2C_UNK fn_8000ECA8(const void *, ...);
-    extern u8 lbl_803DFD28[];
+    
     extern char lbl_803B72F0[];
 
     fn_800177AC(arg0);
@@ -3150,12 +3162,12 @@ void *fn_80015DA8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 #pragma cplusplus on
 extern "C" void *fn_80015E3C(void *arg0, s32 arg1) {
-    extern u8 lbl_803DFD28[];
+    
     VTask *obj;
 
     if (arg0 != NULL) {
         obj = M2C_FIELD(arg0, VTask **, 0x44);
-        M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DFD28;
+        M2C_FIELD(arg0, void **, 0x10) = lbl_803DFD28;
         if (obj != NULL) {
             obj->v11();
             M2C_FIELD(arg0, void **, 0x44) = NULL;
@@ -8692,4 +8704,19 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 
 #pragma pop
 
-
+/* .data 0x803DFCC8-0x803DFD60 */
+#pragma push
+#pragma cplusplus off
+void *lbl_803DFCF0[14] = {
+    0, 0, &fn_80015504, &fn_803ABC60,
+    &fn_803ABC64, &fn_80015574, &fn_803ABC6C, &fn_803ABC70,
+    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_800074F8
+};
+void *lbl_803DFD28[14] = {
+    0, 0, &fn_80015E3C, &fn_803ABC60,
+    &fn_803ABC64, &fn_80015F04, &fn_803ABC6C, &fn_803ABC70,
+    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_800074F8
+};
+#pragma pop

@@ -1,5 +1,6 @@
 /* Functions from 0x8004A2A4 to 0x8004A7BC, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern void *lbl_803E63B8[16];
 extern f32 lbl_80570FC8;
 
 void fn_8039F0F0(f32, f32, const char *, ...);
@@ -5416,15 +5417,15 @@ M2C_UNK fn_8004A2A4(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3);
 #pragma cplusplus reset
 M2C_UNK fn_8004A2A4(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *fn_80022978();
-    extern M2C_UNK lbl_803E63B8[16];
-    extern const f32 lbl_80571418;
+    
+    
 
     fn_80022978(arg0);
     M2C_FIELD(arg0, void **, 4) = lbl_803E63B8;
-    M2C_FIELD(arg0, f32 *, 0x30) = lbl_80571418;
-    M2C_FIELD(arg0, f32 *, 0x34) = lbl_80571418;
-    M2C_FIELD(arg0, f32 *, 0x38) = lbl_80571418;
-    M2C_FIELD(arg0, f32 *, 0x3C) = lbl_80571418;
+    M2C_FIELD(arg0, f32 *, 0x30) = 1.0f;
+    M2C_FIELD(arg0, f32 *, 0x34) = 1.0f;
+    M2C_FIELD(arg0, f32 *, 0x38) = 1.0f;
+    M2C_FIELD(arg0, f32 *, 0x3C) = 1.0f;
     return (M2C_UNK) arg0;
 }
 
@@ -5481,7 +5482,7 @@ void fn_8004A3EC(void *arg0, f32 farg0);
 void fn_8004A3EC(void *arg0, f32 farg0) {
     void fn_8004A524(void *);
     void fn_803A12B0(void *, void *, f32);
-    extern f32 lbl_8057141C;
+    
     typedef struct {
         f32 x;
         f32 y;
@@ -5493,7 +5494,7 @@ void fn_8004A3EC(void *arg0, f32 farg0) {
     u32 raw;
 
     raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x18);
-    if (((s32) (((raw & 0xFF) << 24) | ((raw & 0xFF00) << 8) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF)) == 3) && (lbl_8057141C != farg0) && ((M2C_FIELD(arg0, u32 *, 0) & 1) != 0)) {
+    if (((s32) (((raw & 0xFF) << 24) | ((raw & 0xFF00) << 8) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF)) == 3) && (0.0f != farg0) && ((M2C_FIELD(arg0, u32 *, 0) & 1) != 0)) {
         fn_8004A524(arg0);
     }
     fn_803A12B0(&sp8, (char *) arg0 + 0x40, farg0);
@@ -5534,7 +5535,7 @@ void fn_8004A524(void *arg0);
 void fn_8004A524(void *arg0) {
 f32 fn_8004A720(void *,s32,f32,f32);
 s32 fn_8038155C();
-extern const f32 lbl_80571418;
+
 s32 off=0,result; u16 base; void *obj,*other; f32 t;
 switch((s32)SwapU32_80048E44(M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0x18))) {
 case 0: base=M2C_FIELD(M2C_FIELD(arg0,void **,0x28),u16 *,0x56); fn_80022D94(arg0); result=fn_8038155C(); off=result+base; break;
@@ -5542,8 +5543,8 @@ case 1: other=M2C_FIELD(arg0,void **,0x24); obj=M2C_FIELD(arg0,void **,0x28); ba
 }
 if(SwapU32_80048E44(M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0x1C))) {
 t=fn_8004A720(arg0,off,SwapF32p_8004747C(M2C_FIELD(arg0,f32 **,0x2C)+0),SwapF32p_8004747C(M2C_FIELD(arg0,f32 **,0x2C)+3));
-SetVec4_80031B38((u8*)arg0+0x40,t,t,t,lbl_80571418);
-} else SetVec4_80031B38((u8*)arg0+0x40,fn_8004A720(arg0,off,SwapF32p_8004747C(M2C_FIELD(arg0,f32 **,0x2C)+0),SwapF32p_8004747C(M2C_FIELD(arg0,f32 **,0x2C)+3)),fn_8004A720(arg0,off+1,SwapF32p_8004747C(M2C_FIELD(arg0,f32 **,0x2C)+1),SwapF32p_8004747C(M2C_FIELD(arg0,f32 **,0x2C)+4)),fn_8004A720(arg0,off+2,SwapF32p_8004747C(M2C_FIELD(arg0,f32 **,0x2C)+2),SwapF32p_8004747C(M2C_FIELD(arg0,f32 **,0x2C)+5)),lbl_80571418);
+SetVec4_80031B38((u8*)arg0+0x40,t,t,t,1.0f);
+} else SetVec4_80031B38((u8*)arg0+0x40,fn_8004A720(arg0,off,SwapF32p_8004747C(M2C_FIELD(arg0,f32 **,0x2C)+0),SwapF32p_8004747C(M2C_FIELD(arg0,f32 **,0x2C)+3)),fn_8004A720(arg0,off+1,SwapF32p_8004747C(M2C_FIELD(arg0,f32 **,0x2C)+1),SwapF32p_8004747C(M2C_FIELD(arg0,f32 **,0x2C)+4)),fn_8004A720(arg0,off+2,SwapF32p_8004747C(M2C_FIELD(arg0,f32 **,0x2C)+2),SwapF32p_8004747C(M2C_FIELD(arg0,f32 **,0x2C)+5)),1.0f);
 }
 #pragma dont_inline reset
 
@@ -7895,4 +7896,13 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 
 #pragma pop
 
-
+/* .data 0x803E63B8-0x803E63F8 */
+#pragma push
+#pragma cplusplus off
+void *lbl_803E63B8[16] = {
+    0, 0, &fn_8004A2F4, &fn_8004A3B4,
+    &fn_8004A3EC, &fn_80022C44, &fn_8004A4C4, &fn_8004A504,
+    &fn_80022D70, &fn_80022D74, &fn_80022D78, &fn_80022D7C,
+    &fn_80022D80, &fn_80022AC4, &fn_800233D8, &fn_80021C54
+};
+#pragma pop

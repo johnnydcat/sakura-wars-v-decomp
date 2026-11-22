@@ -1,5 +1,21 @@
 /* Functions from 0x80070DA4 to 0x800746D4, found by decomp-toolkit. */
 #include "common.h"
+extern void fn_800074F8();
+extern void fn_8006B61C();
+extern void fn_80093DC0();
+extern void fn_80093E54();
+extern void fn_803ABC64();
+extern void fn_803ABC68();
+extern void fn_803ABC6C();
+extern void fn_803ABC70();
+extern void fn_803ABC74();
+extern void fn_803ABC78();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+extern char lbl_803E7F58[10];
+extern char lbl_803E7F68[24];
+extern void *lbl_803E7F80[16];
 
 typedef struct MlogIndex { s32 value; } MlogIndex;
 typedef struct MlogSlot { u8 *value; } MlogSlot;
@@ -107,7 +123,7 @@ static inline void ReleaseString738BC(void *p) {
 void *fn_80070DA4(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
     void fn_80070E64(void *);
-    extern M2C_UNK lbl_803E7F80[14];
+    
 
     fn_80093C3C(arg0, arg1, 0x114);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803E7F80;
@@ -120,7 +136,7 @@ void *fn_80070DF8(void *arg0, s32 arg1) {
     M2C_UNK fn_80093D04(void *, s32);
     M2C_UNK fn_80017884(void *);
     void fn_80070E88();
-    extern M2C_UNK lbl_803E7F80[14];
+    
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 0x10) = lbl_803E7F80;
@@ -286,7 +302,7 @@ s32 fn_800711FC(void *arg0) {
 #pragma dont_inline off
 
 u8 *fn_80071224(void *arg0, s32 arg1) {
-    extern char lbl_803E7F58[];
+    
     M2C_UNK fn_800179FC(void *, char *, ...);
     s32 index;
     s32 size;
@@ -384,7 +400,7 @@ s32 fn_80071328(void *arg0, u32 *arg1) {
 #pragma push
 #pragma dont_inline on
 s32 fn_8007160C(void *arg0, u32 *arg1) {
-    extern char lbl_803E7F68[];
+    
     M2C_UNK fn_800179FC(void *, char *, ...);
     s32 fn_8007100C(void *, void *);
     u32 v;
@@ -1703,3 +1719,15 @@ void fn_80074690(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
+/* .data 0x803E7F10-0x803E7FC0 */
+#pragma push
+#pragma cplusplus off
+char lbl_803E7F58[10] = "Error Num";
+char lbl_803E7F68[24] = "MessageLog Binary Error";
+void *lbl_803E7F80[16] = {
+    0, 0, &fn_80070DF8, &fn_80093E54,
+    &fn_803ABC64, &fn_803ABC68, &fn_803ABC6C, &fn_803ABC70,
+    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_800074F8, &fn_8006B61C, &fn_80093DC0
+};
+#pragma pop

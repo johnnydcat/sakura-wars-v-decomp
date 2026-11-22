@@ -1,5 +1,6 @@
 /* Functions from 0x8002CD30 to 0x8002EFBC, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern void *lbl_803E56E0[16];
 
 
 void fn_8039F0F0(f32, f32, const char *, ...);
@@ -4013,7 +4014,7 @@ M2C_UNK fn_8002D208(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3);
 #pragma cplusplus reset
 M2C_UNK fn_8002D208(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *fn_80022978();
-    extern M2C_UNK lbl_803E56E0[16];
+    
 
     fn_80022978(arg0);
     M2C_FIELD(arg0, void **, 4) = lbl_803E56E0;
@@ -4035,7 +4036,7 @@ void *fn_8002D278(void *arg0, s32 arg1) {
     M2C_UNK fn_80022A28(void *, s32);
     M2C_UNK fn_8002D2E4();
     void fn_8001BB1C();
-    extern M2C_UNK lbl_803E56E0[16];
+    
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 4) = lbl_803E56E0;
@@ -8382,4 +8383,15 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 #pragma use_lmw_stmw on
 #pragma opt_lifetimes off
 
+#pragma pop
+
+/* .data 0x803E56E0-0x803E5720 */
+#pragma push
+#pragma cplusplus off
+void *lbl_803E56E0[16] = {
+    0, 0, &fn_8002D278, &fn_8002D3C4,
+    &fn_8002D8C0, &fn_8002DAFC, &fn_80022C48, &fn_80022C4C,
+    &fn_80022D70, &fn_8002DB00, &fn_80022D78, &fn_80022D7C,
+    &fn_80022D80, &fn_80022AC4, &fn_800233D8, &fn_80021C54
+};
 #pragma pop

@@ -1,5 +1,6 @@
 /* Functions from 0x80023EB4 to 0x80024224, a part of text_8001E134.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern void *lbl_803E51D0[4];
 extern f32 lbl_80570FC8;
 
 void fn_8039F0F0(f32, f32, const char *, ...);
@@ -3672,10 +3673,10 @@ void * fn_80023EB4(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 void *fn_80023EB4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void fn_8001BAB4(void *);
     void fn_80024060(void *, s32, s32);
-    extern u8 lbl_803E51D0[];
+    
 
     fn_8001BAB4(arg0);
-    M2C_FIELD(arg0, u8 **, 4) = lbl_803E51D0;
+    M2C_FIELD(arg0, void **, 4) = lbl_803E51D0;
     M2C_FIELD(arg0, s32 *, 0xC) = arg3;
     M2C_FIELD(arg0, s32 *, 0x10) = 1;
     M2C_FIELD(arg0, f32 *, 0x24) = 0.0f;
@@ -8329,4 +8330,10 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 
 #pragma pop
 
-
+/* .data 0x803E51D0-0x803E51E0 */
+#pragma push
+#pragma cplusplus off
+void *lbl_803E51D0[4] = {
+    0, 0, &fn_80023F54, 0
+};
+#pragma pop

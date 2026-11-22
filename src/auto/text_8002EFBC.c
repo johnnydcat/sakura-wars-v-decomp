@@ -1,5 +1,6 @@
 /* Functions from 0x8002EFBC to 0x8002F87C, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern void *lbl_803E5720[16];
 extern f32 lbl_80570FC8;
 
 void fn_8039F0F0(f32, f32, const char *, ...);
@@ -208,8 +209,8 @@ extern void *lbl_8056FDA8, *lbl_8056FDAC, *lbl_8056FDB0;
 typedef struct UpdateState80022AC8 { u8 pad[0xC]; void *data; u32 unk10; s32 flags; f32 time; } UpdateState80022AC8;
 #include "stdarg.h"
 typedef struct Unk800142F0 { u8 pad[0x3F8]; s32 *slots[8]; u8 pad418[0x24]; s32 index; } Unk800142F0;
-extern u8 lbl_803E5720[64];
-extern const f32 lbl_80571100, lbl_80571104;
+
+
 extern u8 lbl_803E57A0[64];
 extern const f32 lbl_80571108, lbl_8057110C;
 typedef struct ColorVertex { f32 x,y,z; u32 color; } ColorVertex;
@@ -3946,7 +3947,7 @@ M2C_UNK fn_8002EFBC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
  M2C_FIELD(arg0,u32 *,0)|=0x40000000;
  return (M2C_UNK)arg0;
  }
- zero=lbl_80571100; one=lbl_80571104;
+ zero=1.0f; one=0.0f;
  i=0; off=0;
  do {
  void *e=(u8*)arg0+off;
@@ -3957,10 +3958,10 @@ M2C_UNK fn_8002EFBC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
  fn_8002F684(arg0,i);
  i++;off+=0x1C;
  } while(i<4);
- M2C_FIELD(arg0,f32*,0x3C)=lbl_80571100;
- M2C_FIELD(arg0,f32*,0x30)=lbl_80571100;
- M2C_FIELD(arg0,f32*,0x34)=lbl_80571100;
- M2C_FIELD(arg0,f32*,0x38)=lbl_80571100;
+ M2C_FIELD(arg0,f32*,0x3C)=1.0f;
+ M2C_FIELD(arg0,f32*,0x30)=1.0f;
+ M2C_FIELD(arg0,f32*,0x34)=1.0f;
+ M2C_FIELD(arg0,f32*,0x38)=1.0f;
  return (M2C_UNK)arg0;
 }
 #pragma opt_strength_reduction reset
@@ -4006,7 +4007,7 @@ void fn_8002F1E0(void *arg0);
 void fn_8002F1E0(void *arg0) {
 f32 fn_80022DB8(void*,u32);
 f64 fn_80224580(f32,f32);
-extern const f32 lbl_80571104;
+
 u32 u0; f32 v0;
 f32 sum;
 void *dst;
@@ -4022,7 +4023,7 @@ q=M2C_FIELD(arg0,void**,0x2C);
 raw=M2C_FIELD(q,u32*,0x10);
 p=M2C_FIELD(q,void**,offset);
 M2C_FIELD(dst,f32*,0x18)=fn_80022DB8(arg0,ABDA_SWAP32(raw));
-ok=1; sum=lbl_80571104;
+ok=1; sum=0.0f;
 raw=M2C_FIELD(p,u32*,0); count=ABDA_SWAP32(raw);
 off=0;
 for(j=0;j<count;j++) {
@@ -4056,7 +4057,7 @@ extern "C" void fn_8002F328(void *arg0, f32 dt) {
  u32 u2; f32 v2;
  u32 u3; f32 v3;
  s32 index;
- extern const f32 lbl_80571104;
+ 
  if(!(M2C_FIELD(arg0,u32*,0)&0x40000000)) {
  state=(u8*)arg0+0x40;
  i=0;off=0;
@@ -4082,7 +4083,7 @@ extern "C" void fn_8002F328(void *arg0, f32 dt) {
  data=M2C_FIELD(state,void**,0);
  rawf=M2C_FIELD(data,f32*,8);
  v0=rawf; u0=__lwbrx(&v0,0); key=*(f32*)&u0;
- if(lbl_80571104==key) M2C_FIELD(state,f32*,4)=M2C_FIELD(state,f32*,0xC);
+ if(0.0f==key) M2C_FIELD(state,f32*,4)=M2C_FIELD(state,f32*,0xC);
  else {
  raw_curve=M2C_FIELD(data,f32*,0xC); v3=raw_curve; index=__lwbrx(&v3,0); u3=index; curve=*(f32*)&u3;
  shape=M2C_FIELD(data,u32*,0x10);
@@ -4140,7 +4141,7 @@ fn_80022E7C(arg0,M2C_FIELD(arg0,s32 *,0x28)+0x10,((raw2>>24)|((raw2>>8)&0xFF00))
 s32 fn_8002F684(void *arg0, s32 arg1);
 #pragma cplusplus reset
 s32 fn_8002F684(void *arg0, s32 arg1) {
-    extern const f32 lbl_80571104;
+    
     void *list;
     void *entry;
 
@@ -4150,7 +4151,7 @@ s32 fn_8002F684(void *arg0, s32 arg1) {
     M2C_FIELD(entry, void **, 0x40) = M2C_FIELD(M2C_FIELD(list, void ***, 4)[M2C_FIELD(entry, s32 *, 0x50)], void **, 4);
     M2C_FIELD(entry, f32 *, 0x54) = SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(entry, void **, 0x40), f32 *, 8));
     M2C_FIELD(entry, f32 *, 0x4C) = SwapF32p_8004747C(M2C_FIELD(entry, f32 **, 0x40));
-    if (lbl_80571104 == M2C_FIELD(entry, f32 *, 0x54)) {
+    if (0.0f == M2C_FIELD(entry, f32 *, 0x54)) {
         M2C_FIELD(entry, f32 *, 0x44) = M2C_FIELD(entry, f32 *, 0x4C);
         return 0;
     }
@@ -7995,4 +7996,13 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 
 #pragma pop
 
-
+/* .data 0x803E5720-0x803E5760 */
+#pragma push
+#pragma cplusplus off
+void *lbl_803E5720[16] = {
+    0, 0, &fn_8002F120, &fn_8002F1E0,
+    &fn_8002F328, &fn_80022C44, &fn_8002F57C, &fn_8002F5BC,
+    &fn_80022D70, &fn_80022D74, &fn_80022D78, &fn_80022D7C,
+    &fn_80022D80, &fn_8002F724, &fn_800233D8, &fn_80021C54
+};
+#pragma pop

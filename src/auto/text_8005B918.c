@@ -1,5 +1,6 @@
 /* Functions from 0x8005B918 to 0x8005BF7C, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern void *lbl_803E6D78[16];
 extern f32 lbl_80570FC8;
 
 void fn_8039F0F0(f32, f32, const char *, ...);
@@ -6469,12 +6470,12 @@ M2C_UNK fn_8005B918(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3);
 #pragma cplusplus reset
 M2C_UNK fn_8005B918(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *fn_80022978();
-    extern u8 lbl_803E6D78[];
+    
     u32 raw;
     u32 type;
 
     fn_80022978(arg0, arg1, arg2, arg3);
-    M2C_FIELD(arg0, u8 **, 4) = lbl_803E6D78;
+    M2C_FIELD(arg0, void **, 4) = lbl_803E6D78;
     M2C_FIELD(arg0, f32 *, 0x38) = 0.0f;
     M2C_FIELD(arg0, f32 *, 0x34) = 0.0f;
     M2C_FIELD(arg0, f32 *, 0x30) = 0.0f;
@@ -6538,7 +6539,7 @@ void fn_8005BA7C(void *arg0) {
 void fn_8005BD54(void *);
 void fn_803A12B0(void *,void *,f32);
 f32 fn_80022DB8(void *,u32);
-extern f32 lbl_80571618;
+
 Vec4_80048EF0 sp18,sp8;
 u32 raw;
 f32 t;
@@ -6547,7 +6548,7 @@ fn_8005BD54(arg0);
 raw=M2C_FIELD(M2C_FIELD(arg0,void **,0x2c),u32 *,0x1c);
 if((((raw >> 24) | ((raw >> 8) & 0xff00)) | ((raw << 24) | ((raw << 8) & 0xff0000)))!=0) {
 t=fn_80022DB8(arg0,(((raw >> 24) | ((raw >> 8) & 0xff00)) | ((raw << 24) | ((raw << 8) & 0xff0000))));
-scaled=lbl_80571618*t;
+scaled=0.5f*t;
 fn_803A12B0(&sp8,(char *)arg0+0x50,scaled*t);
 sp18=sp8;
 M2C_FIELD(arg0,f32 *,0x30)=sp18.x;
@@ -6565,7 +6566,7 @@ void fn_8005BB48(void *arg0, f32 farg0) {
 f32 fn_80022DB8(void *, u32);
 void fn_8005BD54(void *);
 void fn_803A12B0(void *, void *, f32);
-extern f32 lbl_80571610, lbl_80571618;
+extern f32 lbl_80571610;
 Vec4_80048EF0 sp18;
 Vec4_80048EF0 sp8;
 u32 raw;
@@ -6580,7 +6581,7 @@ M2C_FIELD(arg0,f32 *,56) += M2C_FIELD(arg0,f32 *,72);
 raw = M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0x1C);
 t = fn_80022DB8(arg0, ((raw & 0xFF) << 24) | ((raw & 0xFF00) << 8) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
 t2 = t + farg0;
-fn_803A12B0(&sp8, (char *)arg0+0x50, lbl_80571618 * (t2*t2 - t*t));
+fn_803A12B0(&sp8, (char *)arg0+0x50, 0.5f * (t2*t2 - t*t));
 sp18 = sp8;
 M2C_FIELD(arg0,f32 *,64) = sp18.x;
 M2C_FIELD(arg0,f32 *,68) = sp18.y;
@@ -7968,4 +7969,13 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 
 #pragma pop
 
-
+/* .data 0x803E6D78-0x803E6DB8 */
+#pragma push
+#pragma cplusplus off
+void *lbl_803E6D78[16] = {
+    0, 0, &fn_8005B9BC, &fn_8005BA7C,
+    &fn_8005BB48, &fn_80022C44, &fn_8005BC84, &fn_8005BCC4,
+    &fn_80022D70, &fn_80022D74, &fn_80022D78, &fn_80022D7C,
+    &fn_8005BD08, &fn_80022AC4, &fn_800233D8, &fn_80021C54
+};
+#pragma pop

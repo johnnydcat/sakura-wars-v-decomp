@@ -1,5 +1,16 @@
 /* Functions from 0x800160D8 to 0x80016F70, a part of text_800147A0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern void fn_800074F8();
+extern void fn_803ABC60();
+extern void fn_803ABC64();
+extern void fn_803ABC6C();
+extern void fn_803ABC70();
+extern void fn_803ABC74();
+extern void fn_803ABC78();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+extern void *lbl_803DFD90[14];
 extern f32 lbl_80570FC8;
 
 void fn_8039F0F0(f32, f32, const char *, ...);
@@ -2559,7 +2570,7 @@ void *fn_800160D8(void *arg0, s32 arg1, s32 arg2) {
 #pragma dont_inline on
  M2C_UNK fn_800177E8(void*);
  void *fn_80010EB8(void*);
- extern u8 lbl_803DFD90[];
+ 
  extern const char lbl_803B7400[];
  extern s32 lbl_8056EC70,lbl_8056FD30;
  s32 p;
@@ -2614,7 +2625,7 @@ void *fn_80016240(void *arg0, s32 arg1) {
     M2C_UNK fn_80010EF4(s32, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
-    extern u8 lbl_803DFD90[];
+    
     s32 temp_r0;
 
     if (arg0 != NULL) {
@@ -8483,4 +8494,13 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 
 #pragma pop
 
-
+/* .data 0x803DFD60-0x803DFDC8 */
+#pragma push
+#pragma cplusplus off
+void *lbl_803DFD90[14] = {
+    0, 0, &fn_80016240, &fn_803ABC60,
+    &fn_803ABC64, &fn_80016A00, &fn_803ABC6C, &fn_803ABC70,
+    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_800074F8
+};
+#pragma pop

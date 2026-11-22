@@ -1,5 +1,6 @@
 /* Functions from 0x8006063C to 0x80061018, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern void *lbl_803E70D0[4];
 extern f32 lbl_80570FC8;
 
 void fn_8039F0F0(f32, f32, const char *, ...);
@@ -6807,12 +6808,12 @@ extern "C" void fn_8006063C(PmfObj_8006063C *arg0, void *arg1) {
 void fn_80060674(void *arg0, const void *arg1);
 #pragma cplusplus reset
 void fn_80060674(void *arg0, const void *arg1) {
-    extern const f32 lbl_805716D0;
+    
     f32 r;
 
     r = M2C_FIELD(arg1, f32 *, 0x10);
-    SetVec4_80046DF0((f32 *) arg0, M2C_FIELD(arg1, f32 *, 0) - r, M2C_FIELD(arg1, f32 *, 4) - r, M2C_FIELD(arg1, f32 *, 8) - r, lbl_805716D0);
-    SetVec4_80046DF0(&M2C_FIELD(arg0, f32 *, 0x10), M2C_FIELD(arg1, f32 *, 0) + r, M2C_FIELD(arg1, f32 *, 4) + r, M2C_FIELD(arg1, f32 *, 8) + r, lbl_805716D0);
+    SetVec4_80046DF0((f32 *) arg0, M2C_FIELD(arg1, f32 *, 0) - r, M2C_FIELD(arg1, f32 *, 4) - r, M2C_FIELD(arg1, f32 *, 8) - r, 1.0f);
+    SetVec4_80046DF0(&M2C_FIELD(arg0, f32 *, 0x10), M2C_FIELD(arg1, f32 *, 0) + r, M2C_FIELD(arg1, f32 *, 4) + r, M2C_FIELD(arg1, f32 *, 8) + r, 1.0f);
 }
 
 #pragma cplusplus off
@@ -6822,16 +6823,16 @@ void fn_800606C4(void *arg0,void *arg1) {
 M2C_UNK fn_803A11D0();
 void fn_803A12B0(void *,void *,f32);
 f32 fn_80377728(void *,void *);
-extern const f32 lbl_805716D0,lbl_805716D4;
+
 Vec4_80048EF0 sp38,sp28,sp18,sp8;
 f32 r;
 fn_803A11D0(&sp18,arg1,(char *)arg1+0x10);
 sp28=sp18;
-fn_803A12B0(&sp8,&sp28,lbl_805716D4);
+fn_803A12B0(&sp8,&sp28,0.5f);
 sp38=sp8;
 r=M2C_FIELD(arg1,f32 *,0x20)+fn_80377728(arg1,&sp38);
-SetVec4_80046DF0((f32 *)arg0,sp38.x-r,sp38.y-r,sp38.z-r,lbl_805716D0);
-SetVec4_80046DF0(&M2C_FIELD(arg0,f32 *,0x10),sp38.x+r,sp38.y+r,sp38.z+r,lbl_805716D0);
+SetVec4_80046DF0((f32 *)arg0,sp38.x-r,sp38.y-r,sp38.z-r,1.0f);
+SetVec4_80046DF0(&M2C_FIELD(arg0,f32 *,0x10),sp38.x+r,sp38.y+r,sp38.z+r,1.0f);
 }
 
 #pragma cplusplus off
@@ -6840,7 +6841,7 @@ void fn_800607BC(void *arg0, void *arg1);
 void fn_800607BC(void *arg0, void *arg1) {
     M2C_UNK fn_8039E528(f32 *, void *);
     f32 fn_8035F70C(s32);
-    extern const f32 lbl_805716D0;
+    
     f32 v[3];
     s32 obj;
     f32 r;
@@ -6849,8 +6850,8 @@ void fn_800607BC(void *arg0, void *arg1) {
     if (obj != 0) {
         fn_8039E528(v, arg1);
         r = fn_8035F70C(obj);
-        SetVec4_80046DF0((f32 *) arg0, v[0] - r, v[1] - r, v[2] - r, lbl_805716D0);
-        SetVec4_80046DF0(&M2C_FIELD(arg0, f32 *, 0x10), v[0] + r, v[1] + r, v[2] + r, lbl_805716D0);
+        SetVec4_80046DF0((f32 *) arg0, v[0] - r, v[1] - r, v[2] - r, 1.0f);
+        SetVec4_80046DF0(&M2C_FIELD(arg0, f32 *, 0x10), v[0] + r, v[1] + r, v[2] + r, 1.0f);
     }
 }
 
@@ -6861,7 +6862,7 @@ void fn_8006085C(void *arg0, void *arg1) {
     M2C_UNK fn_803A11D0();
     f32 fn_803A1194(void *);
     void fn_803A12B0(void *, void *, f32);
-    extern const f32 lbl_805716D0, lbl_805716D4;
+    
     Vec4_80048EF0 sp78, sp68, sp58, sp48, sp38, sp28, sp18, sp8;
     f32 r;
     f32 xmin, ymin, zmin, zmax, ymax, xmax;
@@ -6870,7 +6871,7 @@ void fn_8006085C(void *arg0, void *arg1) {
     sp48 = sp38;
     fn_803A11D0(&sp28, &sp48, (char *) arg1 + 0x30);
     sp58 = sp28;
-    fn_803A12B0(&sp18, &sp58, lbl_805716D4);
+    fn_803A12B0(&sp18, &sp58, 0.5f);
     sp78 = sp18;
     fn_803A11D0(&sp8, arg1, &sp78);
     sp68 = sp8;
@@ -6884,37 +6885,37 @@ void fn_8006085C(void *arg0, void *arg1) {
     M2C_FIELD(arg0, f32 *, 8) = zmin;
     M2C_FIELD(arg0, f32 *, 0) = xmin;
     M2C_FIELD(arg0, f32 *, 4) = ymin;
-    M2C_FIELD(arg0, f32 *, 0xC) = lbl_805716D0;
+    M2C_FIELD(arg0, f32 *, 0xC) = 1.0f;
     M2C_FIELD(arg0, f32 *, 0x10) = xmax;
     M2C_FIELD(arg0, f32 *, 0x14) = ymax;
     M2C_FIELD(arg0, f32 *, 0x18) = zmax;
-    M2C_FIELD(arg0, f32 *, 0x1C) = lbl_805716D0;
+    M2C_FIELD(arg0, f32 *, 0x1C) = 1.0f;
 }
 
 #pragma cplusplus off
 void fn_800609A0(void *arg0, void *arg1);
 #pragma cplusplus reset
 void fn_800609A0(void *arg0, void *arg1) {
-extern const f32 lbl_805716D0;
-extern const f32 lbl_805716D8;
+
+
 f32 *p=(f32*)arg1;
 f32 d,w,z,y,x;
-if (p[6]>lbl_805716D8) z=p[2]; else z=p[2]+p[6];
-if (p[5]>lbl_805716D8) y=p[1]; else y=p[1]+p[5];
-if (p[4]>lbl_805716D8) x=p[0]; else x=p[0]+p[4];
+if (p[6]>0.0f) z=p[2]; else z=p[2]+p[6];
+if (p[5]>0.0f) y=p[1]; else y=p[1]+p[5];
+if (p[4]>0.0f) x=p[0]; else x=p[0]+p[4];
 d=p[6];
-w=lbl_805716D0;
+w=1.0f;
 ((f32*)arg0)[0]=x;
 ((f32*)arg0)[1]=y;
 ((f32*)arg0)[2]=z;
 ((f32*)arg0)[3]=w;
-if (d>lbl_805716D8) z=p[2]+d; else z=p[2];
-if (p[5]>lbl_805716D8) y=p[1]+p[5]; else y=p[1];
-if (p[4]>lbl_805716D8) x=p[0]+p[4]; else x=p[0];
+if (d>0.0f) z=p[2]+d; else z=p[2];
+if (p[5]>0.0f) y=p[1]+p[5]; else y=p[1];
+if (p[4]>0.0f) x=p[0]+p[4]; else x=p[0];
 ((f32*)arg0)[4]=x;
 ((f32*)arg0)[5]=y;
 ((f32*)arg0)[6]=z;
-((f32*)arg0)[7]=lbl_805716D0;
+((f32*)arg0)[7]=1.0f;
 }
 
 #pragma cplusplus on
@@ -6935,11 +6936,11 @@ void fn_80060A94(void *arg0, void *arg1);
 void fn_80060A94(void *arg0, void *arg1) {
 M2C_UNK fn_803A11D0();
 void fn_803A12B0(void *,void *,f32);
-extern const f32 lbl_805716D4;
+
 Vec4_80048EF0 sp68, sp58, sp48, sp38, sp28, sp18, sp8;
 fn_803A11D0(&sp38,(char *)arg0+0x10,arg0);
 sp28=sp38;
-fn_803A12B0(&sp48,&sp28,lbl_805716D4);
+fn_803A12B0(&sp48,&sp28,0.5f);
 sp18=sp48;
 sp68.x=sp18.x;
 sp68.y=sp18.y;
@@ -6960,9 +6961,9 @@ void * fn_80060BCC(void *arg0);
 #pragma cplusplus reset
 void *fn_80060BCC(void *arg0) {
     M2C_UNK fn_80061720(void *);
-    extern M2C_UNK lbl_803E70D0[4];
+    
 
-    M2C_FIELD(arg0, M2C_UNK **, 0xB8) = lbl_803E70D0;
+    M2C_FIELD(arg0, void **, 0xB8) = lbl_803E70D0;
     fn_80061720((char *) arg0 + 0x18);
     M2C_FIELD(arg0, s32 *, 0xA0) = 0;
     M2C_FIELD(arg0, s32 *, 0xA4) = 0;
@@ -6994,7 +6995,7 @@ void *fn_80060C78(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     M2C_UNK fn_800617C8(void *, s32);
     M2C_UNK fn_80060CE8();
-    extern M2C_UNK lbl_803E70D0[4];
+    
     void *temp_r3;
 
     if (arg0 != NULL) {
@@ -8041,4 +8042,10 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 
 #pragma pop
 
-
+/* .data 0x803E70D0-0x803E70E0 */
+#pragma push
+#pragma cplusplus off
+void *lbl_803E70D0[4] = {
+    0, 0, &fn_80060C78, 0
+};
+#pragma pop

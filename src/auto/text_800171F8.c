@@ -2658,7 +2658,7 @@ s32 fn_800171F8(s32 arg0) {
 #pragma dont_inline on
     extern s32 lbl_8043B210[24];
     extern char lbl_803B74D0[];
-    extern const f32 lbl_80570EF0, lbl_80570EF4, lbl_80570EF8;
+    
     u64 fn_80382C50(void);
     void fn_8039E10C(u64);
     void fn_8039E0FC(u32);
@@ -2684,9 +2684,9 @@ s32 fn_800171F8(s32 arg0) {
         fn_8000FAB4();
         fn_8035FB58(0);
         fn_8035FDDC(0x11, 0x30);
-        fn_8035FDD0(lbl_80570EF0);
+        fn_8035FDD0(0.8f);
         fn_8035FDF0(4);
-        fn_80360E1C(p->unk4 / lbl_80570EF4, p->unk6 / lbl_80570EF8);
+        fn_80360E1C(p->unk4 / 6.4e+02f, p->unk6 / 4.8e+02f);
         fn_8000ECA8(lbl_803B74D0+0x5A, p->unk50, p->unk54);
         fn_8000ECA8(lbl_803B74D0+0x84);
         return 1;

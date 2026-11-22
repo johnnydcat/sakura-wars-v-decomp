@@ -1,6 +1,7 @@
 /* Functions from 0x80022978 to 0x800233DC, a part of text_8001E134.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-extern const f32 lbl_80570FC8;
+extern void *lbl_803E5180[16];
+
 
 void fn_8039F0F0(f32, f32, const char *, ...);
 #pragma push
@@ -3384,13 +3385,13 @@ s32 arg2;
 s32 arg3;
 {
     void fn_8001BAB4(void *);
-    extern M2C_UNK lbl_803E5180[16];
+    
     f32 f;
 
     fn_8001BAB4(arg0);
     M2C_FIELD(arg0, void **, 4) = lbl_803E5180;
     M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    f = lbl_80570FC8;
+    f = 0.0f;
     M2C_FIELD(arg0, void **, 0x20) = arg1;
     M2C_FIELD(arg0, s32 *, 0x24) = arg2;
     M2C_FIELD(arg0, s32 *, 0x28) = arg3;
@@ -3419,7 +3420,7 @@ M2C_UNK fn_80022A28(void *arg0, s32 arg1);
 M2C_UNK fn_80022A28(void *arg0, s32 arg1) {
     void *fn_8001BAD4(void *, s32);
     void fn_8001BB1C();
-    extern M2C_UNK lbl_803E5180[16];
+    
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 0x4) = lbl_803E5180;
@@ -3452,12 +3453,12 @@ void fn_80022AC4(void) {
 
 #pragma cplusplus on
 extern "C" void fn_80022AC8(void *arg0, s32 arg1, f32 farg0) {
-extern const f32 lbl_80570FC8;
+
 VBase4Update *obj=(VBase4Update*)arg0;
 UpdateState80022AC8 *state=(UpdateState80022AC8*)arg0;
 void *data=state->data;
 f32 time=state->time;
-if(M2C_FIELD(data,f32 *,0xC)<=time && (M2C_FIELD(data,f32 *,0x10)<lbl_80570FC8 || M2C_FIELD(data,f32 *,0x10)>=time)) {
+if(M2C_FIELD(data,f32 *,0xC)<=time && (M2C_FIELD(data,f32 *,0x10)<0.0f || M2C_FIELD(data,f32 *,0x10)>=time)) {
 if(!(state->flags&1)) { obj->v01(arg1,farg0); state->flags|=0x11; }
 obj->v02(arg1,farg0);
 } else {
@@ -3612,12 +3613,12 @@ f32 fn_80022D94(void *arg0);
 f32 fn_80022D94(void *arg0);
 #pragma cplusplus reset
 f32 fn_80022D94(void *arg0) {
-    extern const f32 lbl_80570FC8;
+    
     f32 var_f1;
 
     var_f1 = M2C_FIELD(M2C_FIELD(arg0, void **, 0xC), f32 *, 0xC);
-    if (var_f1 < lbl_80570FC8) {
-        var_f1 = lbl_80570FC8;
+    if (var_f1 < 0.0f) {
+        var_f1 = 0.0f;
     }
     return M2C_FIELD(arg0, f32 *, 0x18) - var_f1;
 }
@@ -3863,9 +3864,9 @@ f32 fn_800232F0(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2)
     f64 pow(f32, f32);
     s32 fn_80381544(f32);
     f32 fn_8039DFF4(s32);
-    extern const f32 lbl_80570FCC;
-    extern const f32 lbl_80570FD0;
-    extern const f32 lbl_80570FD4;
+    
+    
+    
     f32 temp_f2;
 
     if (arg1 == 0) {
@@ -3874,14 +3875,15 @@ f32 fn_800232F0(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2)
     if (arg1 == 1) {
         temp_f2 = farg0 / farg1;
         if (arg2 != 0) {
-            return lbl_80570FD4 - fn_8039DFF4(fn_80381544(lbl_80570FCC * (lbl_80570FD0 * temp_f2)));
+            f32 c = fn_8039DFF4(fn_80381544(182.04445f * (90.0f * temp_f2)));
+            return 1.0f - c;
         }
-        return fn_8039DFA8(fn_80381544(lbl_80570FCC * (lbl_80570FD0 * temp_f2)));
+        return fn_8039DFA8(fn_80381544(182.04445f * (90.0f * temp_f2)));
     }
     if (arg2 != 0) {
         return (f32) pow(farg0 / farg1, farg2);
     }
-    return lbl_80570FD4 - (f32) pow((farg1 - farg0) / farg1, farg2);
+    return 1.0f - (f32) pow((farg1 - farg0) / farg1, farg2);
 }
 
 #pragma dont_inline off
@@ -8579,4 +8581,13 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 
 #pragma pop
 
-
+/* .data 0x803E5180-0x803E51C0 */
+#pragma push
+#pragma cplusplus off
+void *lbl_803E5180[16] = {
+    0, 0, &fn_80022A28, &fn_80022C3C,
+    &fn_80022C40, &fn_80022C44, &fn_80022C48, &fn_80022C4C,
+    &fn_80022D70, &fn_80022D74, &fn_80022D78, &fn_80022D7C,
+    &fn_80022D80, &fn_80022AC4, &fn_800233D8, &fn_80021C54
+};
+#pragma pop

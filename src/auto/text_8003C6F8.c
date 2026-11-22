@@ -1,5 +1,8 @@
 /* Functions from 0x8003C6F8 to 0x8003FA48, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern f32 lbl_803B7B78[];
+extern const f32 lbl_803B7B88[];
+extern void *lbl_803E5C58[16];
 extern const f32 lbl_80571230[1];
 extern const f32 lbl_80571234[1];
 extern const f32 lbl_80571238[1];
@@ -4643,7 +4646,7 @@ void fn_8003C680(void *arg0, void *arg1, f32 farg0);
 void * fn_8003C6F8(void *arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3);
 #pragma cplusplus reset
 void *fn_8003C6F8(void *arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
-extern M2C_UNK lbl_803E5C58[16];
+
 void *data; u32 raw;
 fn_80022978(arg0);
 M2C_FIELD(arg0,void **,4)=lbl_803E5C58;
@@ -4677,7 +4680,7 @@ void *fn_8003C7E4(void *arg0, s32 arg1) {
     M2C_UNK fn_80022A28(void *, s32);
     M2C_UNK fn_8003C850();
     void fn_8001BB1C();
-    extern M2C_UNK lbl_803E5C58[16];
+    
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 4) = lbl_803E5C58;
@@ -4976,7 +4979,7 @@ s32 fn_8003D2D0(void *arg0, void *arg1, s32 arg2) {
     M2C_UNK fn_803A1240(void *, void *, void *);
     void fn_803A12B0(void *, void *, f32);
     extern s32 lbl_805709A0;
-    extern f32 lbl_803B7B78[];
+    
     f32 pos[4];
     f32 dir[4];
     f32 up[4];
@@ -5434,7 +5437,7 @@ s32 fn_8003F26C(void *arg0, f32 *arg1) {
     f32 fn_8039DF18(f32);
     f64 fn_80224578(f32);
     void fn_802930B4(const char *, s32, const char *, ...);
-    extern const f32 lbl_803B7B88[4];
+    
     extern const char lbl_803E5C48[], lbl_803E5C20[];
     f32 vec[4];
     f32 a;
@@ -8682,4 +8685,24 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 
 #pragma pop
 
+/* .data 0x803E5C58-0x803E5C98 */
+#pragma push
+#pragma cplusplus off
+void *lbl_803E5C58[16] = {
+    0, 0, &fn_8003C7E4, &fn_8003C930,
+    &fn_8003CF78, &fn_8003D178, &fn_80022C48, &fn_80022C4C,
+    &fn_80022D70, &fn_8003D17C, &fn_80022D78, &fn_80022D7C,
+    &fn_80022D80, &fn_80022AC4, &fn_800233D8, &fn_80021C54
+};
+#pragma pop
 
+/* .rodata 0x803B7B78-0x803B7B98 */
+#pragma push
+#pragma cplusplus off
+__declspec(section ".rodata") f32 lbl_803B7B78[4] = {
+    0.0f, 1.0f, 0.0f, 0.0f
+};
+const f32 lbl_803B7B88[4] = {
+    0.0f, 1.0f, 0.0f, 0.0f
+};
+#pragma pop

@@ -1,5 +1,14 @@
 /* Functions from 0x80068988 to 0x80069C8C, a part of text_800635A4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern char lbl_803B8218[];
+extern void fn_803ABC60();
+extern void fn_803ABC64();
+extern void fn_803ABC6C();
+extern void fn_803ABC78();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+extern void *lbl_803E7510[20];
 extern f32 lbl_80570FC8;
 
 void fn_8039F0F0(f32, f32, const char *, ...);
@@ -99,7 +108,7 @@ f32 fn_80381588(u32);
 s32 fn_80381544(f32);
 typedef struct Flags8001AC78 { unsigned high:3; unsigned loading:1; unsigned low:28; } Flags8001AC78;
 typedef struct Obj13520 { u8 pad0[0x6C]; void *object; u8 pad70[0x40]; void *buffer; s32 id, active, valueBC, valueC0, valueC4, valueC8; } Obj13520;
-extern u8 lbl_803E7510[];
+
 extern void *lbl_8056FD70;
 #pragma push
 #pragma pool_data on
@@ -108,7 +117,7 @@ extern u8 lbl_8043BB28[0x18];
 
 
 #pragma pop
-extern char lbl_803B8218[];
+
 extern s32 lbl_805709A0;
 M2C_UNK fn_80069D28(void *, s32, s32);
 static inline void inline_80069CFC(void *arg0, s32 temp5) {
@@ -8461,4 +8470,23 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 
 #pragma pop
 
+/* .data 0x803E7510-0x803E7560 */
+#pragma push
+#pragma cplusplus off
+void *lbl_803E7510[20] = {
+    0, 0, &fn_80068F00, &fn_803ABC60,
+    &fn_803ABC64, &fn_80068F5C, &fn_803ABC6C, &fn_80069018,
+    &fn_800639E0, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_800641FC, &fn_80063B44, &fn_80063C40,
+    &fn_80063C2C, &fn_80063C24, &fn_80063A90, 0
+};
+#pragma pop
 
+/* .rodata 0x803B8218-0x803B82F8 */
+#pragma push
+#pragma cplusplus off
+__declspec(section ".rodata") char lbl_803B8218[0xE0] =
+    "Force Set\0Display Width\0%d\0Display Height\0Perspective\0%.1f\0Center3D X\0Center3D Y\0"
+    "Center2D X\0Center2D Y\0Rect Start X\0Rect Start Y\0Rect End X\0Rect End Y\0Aspect3D X\0%f\0"
+    "Aspect3D Y\0Aspect2D X\0Aspect2D Y\0Clip Near\0Clip Far\0Init";
+#pragma pop

@@ -1,5 +1,7 @@
 /* Functions from 0x80050EF0 to 0x80051248, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern void *lbl_803E68F8[16];
+extern void *lbl_803E6938[16];
 extern f32 lbl_80570FC8;
 
 void fn_8039F0F0(f32, f32, const char *, ...);
@@ -5960,10 +5962,10 @@ void fn_80050C8C(void *arg0, void *arg1, void *arg2);
 M2C_UNK fn_80050EF0(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3);
 #pragma cplusplus reset
 M2C_UNK fn_80050EF0(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    extern u8 lbl_803E68F8[];
+    
 
     fn_80022978(arg0);
-    M2C_FIELD(arg0, u8 **, 4) = lbl_803E68F8;
+    M2C_FIELD(arg0, void **, 4) = lbl_803E68F8;
     M2C_FIELD(arg0, s32 *, 0x14) |= 0x40;
 #pragma cplusplus on
     ((VBase4 *) arg0)->v13();
@@ -6037,11 +6039,11 @@ void fn_80051060(void *arg0, u32 arg1, f32 farg0) {
 void fn_80051080(void *arg0);
 #pragma cplusplus reset
 void fn_80051080(void *arg0) {
-    extern const f32 lbl_805714E0;
-    M2C_FIELD(arg0, f32 *, 0x30) = (f32) lbl_805714E0;
-    M2C_FIELD(arg0, f32 *, 0x34) = (f32) lbl_805714E0;
-    M2C_FIELD(arg0, f32 *, 0x38) = (f32) lbl_805714E0;
-    M2C_FIELD(arg0, f32 *, 0x3C) = (f32) lbl_805714E0;
+    
+    M2C_FIELD(arg0, f32 *, 0x30) = (f32) 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x34) = (f32) 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x38) = (f32) 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x3C) = (f32) 0.0f;
 }
 
 #pragma dont_inline on
@@ -6050,7 +6052,7 @@ void * fn_80051098(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3);
 #pragma cplusplus reset
 void *fn_80051098(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *fn_80022978();
-    extern M2C_UNK lbl_803E6938[16];
+    
 
     fn_80022978(arg0);
     M2C_FIELD(arg0, void **, 4) = lbl_803E6938;
@@ -7880,4 +7882,19 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 
 #pragma pop
 
-
+/* .data 0x803E68F8-0x803E6978 */
+#pragma push
+#pragma cplusplus off
+void *lbl_803E68F8[16] = {
+    0, 0, &fn_80050F4C, &fn_80022C3C,
+    &fn_80022C40, &fn_80022C44, &fn_80022C48, &fn_80022C4C,
+    &fn_80022D70, &fn_8005100C, &fn_80022D78, &fn_80022D7C,
+    &fn_80022D80, &fn_80022AC4, &fn_80051060, &fn_80051080
+};
+void *lbl_803E6938[16] = {
+    0, 0, &fn_800510E0, &fn_80022C3C,
+    &fn_80022C40, &fn_80022C44, &fn_80022C48, &fn_80022C4C,
+    &fn_80022D70, &fn_800511A0, &fn_80022D78, &fn_80022D7C,
+    &fn_80022D80, &fn_80022AC4, &fn_800233D8, &fn_80021C54
+};
+#pragma pop

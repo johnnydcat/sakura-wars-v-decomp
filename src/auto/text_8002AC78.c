@@ -1,5 +1,6 @@
 /* Functions from 0x8002AC78 to 0x8002AEFC, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern void *lbl_803E5560[16];
 extern f32 lbl_80570FC8;
 
 void fn_8039F0F0(f32, f32, const char *, ...);
@@ -3739,7 +3740,7 @@ void * fn_8002AC78(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3);
 #pragma cplusplus reset
 void *fn_8002AC78(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *fn_80022978();
-    extern M2C_UNK lbl_803E5560[16];
+    
 
     fn_80022978(arg0);
     M2C_FIELD(arg0, void **, 4) = lbl_803E5560;
@@ -3792,7 +3793,7 @@ void fn_8002AD80(void *arg0) {
 s32 fn_8001BAA0(s32);
 void fn_803629D0(s32,s32,s32,s32,void *);
 extern s32 lbl_805709A0;
-extern const f32 lbl_805710A0;
+
 s32 a,b,c,ctx;
 s32 sp8[8];
 void *p;
@@ -3808,7 +3809,7 @@ M2C_FIELD(sp8,f32 *,8)=ReadSwapF32((f32*)p+2);
 M2C_FIELD(sp8,f32 *,12)=ReadSwapF32((f32*)p+3);
 M2C_FIELD(sp8,f32 *,16)=ReadSwapF32((f32*)p+4);
 if(ABDA_SWAP32(M2C_FIELD(p,u32 *,20)) != 0 && !(M2C_FIELD(arg0,u32 *,0)&1)) sp8[5]=1; else sp8[5]=0;
-fn_803629D0(ctx,a,b,lbl_805710A0==M2C_FIELD(sp8,f32 *,16)?0:c,sp8);
+fn_803629D0(ctx,a,b,0.0f==M2C_FIELD(sp8,f32 *,16)?0:c,sp8);
 M2C_FIELD(arg0,u32 *,0)|=1;
 }
 }
@@ -7825,4 +7826,13 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 
 #pragma pop
 
-
+/* .data 0x803E5560-0x803E55A0 */
+#pragma push
+#pragma cplusplus off
+void *lbl_803E5560[16] = {
+    0, 0, &fn_8002ACC0, &fn_80022C3C,
+    &fn_80022C40, &fn_80022C44, &fn_80022C48, &fn_80022C4C,
+    &fn_80022D70, &fn_8002AD80, &fn_80022D78, &fn_80022D7C,
+    &fn_80022D80, &fn_80022AC4, &fn_800233D8, &fn_80021C54
+};
+#pragma pop

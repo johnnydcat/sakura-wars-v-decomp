@@ -1,5 +1,6 @@
 /* Functions from 0x80042AF4 to 0x80043004, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern void *lbl_803E5DB8[16];
 extern f32 lbl_80570FC8;
 
 void fn_8039F0F0(f32, f32, const char *, ...);
@@ -779,9 +780,9 @@ static inline s32 Angle_80047690(f32 v) {
 }
 
 
-extern const f32 lbl_80571324;
+
 static inline s32 SwapAngle_80042D48(f32 v) {
-    return fn_80381544(lbl_80571324 * v);
+    return fn_80381544(182.04445f * v);
 }
 
 extern const f32 lbl_80571158;
@@ -4860,7 +4861,7 @@ void fn_800429C0(void *arg0, void *arg1, f32 *axis, s32 angle);
 M2C_UNK fn_80042AF4(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3);
 #pragma cplusplus reset
 M2C_UNK fn_80042AF4(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    extern M2C_UNK lbl_803E5DB8[16];
+    
     u32 raw;
 
     fn_80022978(arg0);
@@ -4926,7 +4927,7 @@ void fn_80042C6C(void *arg0, f32 farg0);
 #pragma cplusplus reset
 void fn_80042C6C(void *arg0, f32 farg0) {
     void fn_80042D48(void *);
-    extern const f32 lbl_80571320;
+    
     s32 flags;
     u32 raw;
 
@@ -4934,7 +4935,7 @@ void fn_80042C6C(void *arg0, f32 farg0) {
     if (!(flags & 0x40000000)) {
         if (flags & 1) {
             raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 4);
-            if ((s32) (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 4 && lbl_80571320 != farg0) {
+            if ((s32) (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 4 && 0.0f != farg0) {
                 fn_80042D48(arg0);
             }
         }
@@ -4980,7 +4981,7 @@ void fn_80042D48(void *arg0) {
     M2C_UNK fn_8039E338(s32, s32, s32);
     M2C_UNK fn_8039E3D0(s32, s32, void *);
     M2C_UNK fn_8039EA48(s32, s32, s32, s32, s32);
-    extern const f32 lbl_80571324;
+    
     Vec4W_80050C8C va, vb;
     void *table;
     void *obj;
@@ -5034,9 +5035,9 @@ selected:
     SetVec4W_80050C8C(&va, (x=SwapF32p_8004747C(&entry[0])), (y=SwapF32p_8004747C(&entry[1])), (z=SwapF32p_8004747C(&entry[2])));
     fn_8039E338((s32) arg0 + 0x30, (s32) arg0 + 0x30, (s32) &va);
     fn_8039EA48((s32) arg0 + 0x30, (s32) arg0 + 0x30,
-        (rx = fn_80381544(lbl_80571324 * SwapF32p_8004747C(entry + 3))),
-        (ry = fn_80381544(lbl_80571324 * SwapF32p_8004747C(entry + 4))),
-        (rz = fn_80381544(lbl_80571324 * SwapF32p_8004747C(entry + 5))));
+        (rx = fn_80381544(182.04445f * SwapF32p_8004747C(entry + 3))),
+        (ry = fn_80381544(182.04445f * SwapF32p_8004747C(entry + 4))),
+        (rz = fn_80381544(182.04445f * SwapF32p_8004747C(entry + 5))));
     SetVec4W_80050C8C(&vb, (x=SwapF32p_8004747C(&entry[6])), (y=SwapF32p_8004747C(&entry[7])), (z=SwapF32p_8004747C(&entry[8])));
     fn_8039E3D0((s32) arg0 + 0x30, (s32) arg0 + 0x30, &vb);
 }
@@ -7921,4 +7922,13 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 
 #pragma pop
 
-
+/* .data 0x803E5DB8-0x803E5DF8 */
+#pragma push
+#pragma cplusplus off
+void *lbl_803E5DB8[16] = {
+    0, 0, &fn_80042B68, &fn_80042C28,
+    &fn_80042C6C, &fn_80022C44, &fn_80042CE8, &fn_80042D28,
+    &fn_80022D70, &fn_80022D74, &fn_80022D78, &fn_80022D7C,
+    &fn_80022D80, &fn_80022AC4, &fn_800233D8, &fn_80021C54
+};
+#pragma pop

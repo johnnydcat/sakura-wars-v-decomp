@@ -1,5 +1,11 @@
 /* Functions from 0x80028CB8 to 0x800299FC, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern u8 lbl_803B7AF8[];
+extern u8 lbl_803B7B08[];
+extern void *lbl_803E5320[16];
+extern void *lbl_803E5360[16];
+extern void *lbl_803E53A0[16];
+extern void *lbl_803E53E0[16];
 extern f32 lbl_80570FC8;
 
 void fn_8039F0F0(f32, f32, const char *, ...);
@@ -3561,10 +3567,10 @@ void fn_80028C20(Unk80028C20 *arg0, void *arg1);
 
 #pragma cplusplus on
 extern "C" M2C_UNK fn_80028CB8(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    extern u8 lbl_803E5320[];
+    
 
     fn_80022978(arg0);
-    M2C_FIELD(arg0, u8 **, 4) = lbl_803E5320;
+    M2C_FIELD(arg0, void **, 4) = lbl_803E5320;
     ((VBase4 *) arg0)->v13();
     return (M2C_UNK) arg0;
 }
@@ -3662,7 +3668,7 @@ M2C_UNK fn_80028E8C(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3);
 #pragma cplusplus reset
 M2C_UNK fn_80028E8C(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *fn_80022978();
-    extern M2C_UNK lbl_803E5360[16];
+    
 
     fn_80022978(arg0);
     M2C_FIELD(arg0, void **, 4) = lbl_803E5360;
@@ -3734,7 +3740,7 @@ void * fn_80029020(void *arg0);
 #pragma cplusplus reset
 void *fn_80029020(void *arg0) {
     void *fn_80022978();
-    extern M2C_UNK lbl_803E53A0[16];
+    
 
     fn_80022978(arg0);
     M2C_FIELD(arg0, void **, 4) = lbl_803E53A0;
@@ -3801,7 +3807,7 @@ M2C_UNK fn_80029178(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3);
 M2C_UNK fn_80029178(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *fn_80022978();
     M2C_UNK fn_8039E28C();
-    extern M2C_UNK lbl_803E53E0[16];
+    
     extern const f32 lbl_80571060;
     extern const f32 lbl_80571064;
 
@@ -3919,7 +3925,7 @@ void fn_800293D0(void *arg0) {
  void fn_803A1100(s32,s32);
  M2C_UNK fn_803A11D0();
  M2C_UNK fn_8039E28C();
- extern u8 lbl_803B7AF8[];
+ 
  f32 sp30[4], sp20[4], sp10[4];
  u32 u;
  f32 v;
@@ -3949,7 +3955,7 @@ void fn_800294B4(void *arg0) {
  void fn_803A1100(s32,s32);
  M2C_UNK fn_803A11D0();
  M2C_UNK fn_8039E28C();
- extern u8 lbl_803B7B08[];
+ 
  extern const f32 lbl_80571064;
  f32 sp48[4], sp38[4], sp28[4];
  f32 *p;
@@ -8201,4 +8207,40 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 
 #pragma pop
 
+/* .data 0x803E5320-0x803E5420 */
+#pragma push
+#pragma cplusplus off
+void *lbl_803E5320[16] = {
+    0, 0, &fn_80028D08, &fn_80022C3C,
+    &fn_80028DC8, &fn_80022C44, &fn_80022C48, &fn_80022C4C,
+    &fn_80022D70, &fn_80022D74, &fn_80022D78, &fn_80022D7C,
+    &fn_80022D80, &fn_80022AC4, &fn_80028E60, &fn_80028E80
+};
+void *lbl_803E5360[16] = {
+    0, 0, &fn_80028EC8, &fn_80022C3C,
+    &fn_80028F88, &fn_80022C44, &fn_80022C48, &fn_80022C4C,
+    &fn_80022D70, &fn_80022D74, &fn_80022D78, &fn_80022D7C,
+    &fn_80022D80, &fn_80022AC4, &fn_800233D8, &fn_80021C54
+};
+void *lbl_803E53A0[16] = {
+    0, 0, &fn_80029068, &fn_80022C3C,
+    &fn_80022C40, &fn_80022C44, &fn_80022C48, &fn_80022C4C,
+    &fn_80022D70, &fn_80029128, &fn_80022D78, &fn_80022D7C,
+    &fn_80022D80, &fn_80022AC4, &fn_800233D8, &fn_80021C54
+};
+void *lbl_803E53E0[16] = {
+    0, 0, &fn_800291D4, &fn_80029294,
+    &fn_800292A4, &fn_80022C44, &fn_80029390, &fn_80022C4C,
+    &fn_80022D70, &fn_80022D74, &fn_80022D78, &fn_80022D7C,
+    &fn_80022D80, &fn_80022AC4, &fn_800233D8, &fn_80021C54
+};
+#pragma pop
 
+/* .rodata 0x803B7AF8-0x803B7B18 */
+#pragma push
+#pragma cplusplus off
+__declspec(section ".rodata") u8 lbl_803B7AF8[0x10] =
+    "\0\0\0\0\0\0\0\0?\200";
+__declspec(section ".rodata") u8 lbl_803B7B08[0x10] =
+    "\0\0\0\0\0\0\0\0?\200";
+#pragma pop

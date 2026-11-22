@@ -1,5 +1,7 @@
 /* Functions from 0x80019544 to 0x8001A024, a part of text_80017464.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern u8 lbl_803DFE60[0x2D80];
+extern u8 lbl_803E2BE0[0x24C0];
 extern f32 lbl_80570FC8;
 
 void fn_8039F0F0(f32, f32, const char *, ...);
@@ -175,7 +177,7 @@ extern const char lbl_803E5C48[], lbl_803E5C20[];
 extern f32 lbl_803B7B98[];
 extern const char lbl_803B7268[];
 typedef struct Entry80015574 { const char *name; void *(*create)(void *); } Entry80015574;
-extern const f32 lbl_80570F64, lbl_80570F68;
+
 extern const char lbl_803B77F0[];
 extern const u32 lbl_803B3E58[4];
 extern const f32 lbl_80570CD0, lbl_80570CD4;
@@ -2829,11 +2831,11 @@ void * fn_80019544(void *arg0);
 #pragma cplusplus reset
 void *fn_80019544(void *arg0) {
     s8 SCGetLanguage();
-    extern M2C_UNK lbl_803DFE60[];
-    extern M2C_UNK lbl_803E2BE0[];
+    
+    
     extern M2C_UNK *lbl_8056FD78[2];
     extern s32 lbl_8056FD80[2];
-    extern const f32 lbl_80570F60;
+    
 
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
@@ -2841,7 +2843,7 @@ void *fn_80019544(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0xC) = SCGetLanguage();
     M2C_FIELD(arg0, s8 *, 0xD) = 0;
     M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, f32 *, 0x14) = lbl_80570F60;
+    M2C_FIELD(arg0, f32 *, 0x14) = 0.0f;
     M2C_FIELD(arg0, s32 *, 0x18) = 0;
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     M2C_FIELD(arg0, s32 *, 0x20) = 0;
@@ -2849,8 +2851,8 @@ void *fn_80019544(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x28) = 0;
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
     M2C_FIELD(arg0, s32 *, 0x38) = 0;
-    lbl_8056FD78[0] = lbl_803DFE60;
-    lbl_8056FD78[1] = lbl_803E2BE0;
+    lbl_8056FD78[0] = (void *)lbl_803DFE60;
+    lbl_8056FD78[1] = (void *)lbl_803E2BE0;
     lbl_8056FD80[0] = 0x3000;
     lbl_8056FD80[1] = 0x2800;
     return arg0;
@@ -2943,7 +2945,7 @@ void fn_80019774(u32 *arg0);
 void fn_80019774(u32 *arg0);
 #pragma cplusplus reset
 void fn_80019774(u32 *arg0) {
-extern const f32 lbl_80570F60, lbl_80570F6C;
+
 extern s32 lbl_8043B210[24];
 void fn_80019A58(void *);
 s32 fn_803087A0(void);
@@ -2971,26 +2973,26 @@ if(fn_80011EF0(0)) M2C_FIELD(arg0,s32*,0x34)=1;
 else { fn_80011ED4(0); M2C_FIELD(arg0,s32*,0x34)=0; }
 fn_80011CAC(0,1); fn_80011CAC(1,1); fn_80011F84(1);
 if(fn_800BDBBC()) { M2C_FIELD(arg0,s32*,0x38)=1; fn_800BDBA0(1); }
-M2C_FIELD(arg0,u32*,0x10)=1; M2C_FIELD(arg0,f32*,0x14)=lbl_80570F64;
+M2C_FIELD(arg0,u32*,0x10)=1; M2C_FIELD(arg0,f32*,0x14)=15.0f;
 case 1:
 time=M2C_FIELD(arg0,f32*,0x14)-(f32)(u32)lbl_8043B210[0]*M2C_FIELD(lbl_8043B210,f32*,0x44);
 M2C_FIELD(arg0,f32*,0x14)=time;
-if(time<lbl_80570F60) { M2C_FIELD(arg0,u32*,0x10)=2; M2C_FIELD(arg0,u8*,0xD)=255; }
-else M2C_FIELD(arg0,u8*,0xD)=(s32)(lbl_80570F68*(lbl_80570F6C-time/lbl_80570F64));
+if(time<0.0f) { M2C_FIELD(arg0,u32*,0x10)=2; M2C_FIELD(arg0,u8*,0xD)=255; }
+else M2C_FIELD(arg0,u8*,0xD)=(s32)(255.9f*(1.0f-time/15.0f));
 break;
 case 2:
 if(state!=0 && state!=1) break;
-M2C_FIELD(arg0,u32*,0x10)=3; M2C_FIELD(arg0,f32*,0x14)=lbl_80570F64;
+M2C_FIELD(arg0,u32*,0x10)=3; M2C_FIELD(arg0,f32*,0x14)=15.0f;
 case 3:
 time=M2C_FIELD(arg0,f32*,0x14)-(f32)(u32)lbl_8043B210[0]*M2C_FIELD(lbl_8043B210,f32*,0x44);
 M2C_FIELD(arg0,f32*,0x14)=time;
-if(time<lbl_80570F60) {
-M2C_FIELD(arg0,s32*,4)=0; M2C_FIELD(arg0,u32*,0x10)=0; M2C_FIELD(arg0,f32*,0x14)=lbl_80570F60; M2C_FIELD(arg0,u8*,0xD)=0;
+if(time<0.0f) {
+M2C_FIELD(arg0,s32*,4)=0; M2C_FIELD(arg0,u32*,0x10)=0; M2C_FIELD(arg0,f32*,0x14)=0.0f; M2C_FIELD(arg0,u8*,0xD)=0;
 if(!M2C_FIELD(arg0,s32*,0x34)) fn_80011EB8(0);
 M2C_FIELD(arg0,s32*,0x34)=0;
 fn_80011CAC(0,0); fn_80011CAC(1,0); fn_80011F84(0);
 if(M2C_FIELD(arg0,s32*,0x38)) { M2C_FIELD(arg0,s32*,0x38)=0; fn_800BDBA0(0); }
-} else M2C_FIELD(arg0,u8*,0xD)=(s32)(lbl_80570F68*(time/lbl_80570F64));
+} else M2C_FIELD(arg0,u8*,0xD)=(s32)(255.9f*(time/15.0f));
 break;
 default: OSReport(lbl_803B77F0); break;
 }
@@ -3139,18 +3141,18 @@ void fn_80019D98(f32 farg0, f32 farg1) {
     M2C_UNK fn_80345F00(void *);
     M2C_UNK fn_80346350(void *, f32, f32, f32);
     M2C_UNK fn_80346660(void *, f32, f32, f32, f32, f32, f32);
-    extern const f32 lbl_80570F60;
-    extern const f32 lbl_80570F6C;
-    extern const f32 lbl_80570F80;
-    extern const f32 lbl_80570F84;
-    extern const f32 lbl_80570F88;
+    
+    
+    
+    
+    
     u8 sp68[0x40];
     u8 sp38[0x30];
     u8 sp8[0x30];
 
     GXSetTevSwapModeTable(0, 0, 1, 2, 3);
     GXSetTevSwapMode(0, 0, 0);
-    fn_80346660(sp68, lbl_80570F60, lbl_80570F80, lbl_80570F60, lbl_80570F84, lbl_80570F60, lbl_80570F88);
+    fn_80346660(sp68, 0.0f, 4.8e+02f, 0.0f, 6.4e+02f, 0.0f, -1e+02f);
     GXSetProjection(sp68, 1);
     fn_80345F00(sp38);
     GXLoadPosMtxImm(sp38, 0);
@@ -3169,7 +3171,7 @@ void fn_80019D98(f32 farg0, f32 farg1) {
     GXSetVtxAttrFmt(0, 9, 1, 3, 0);
     GXSetVtxAttrFmt(0, 0xB, 1, 5, 0);
     GXSetVtxAttrFmt(0, 0xD, 1, 3, 0);
-    fn_80346350(sp8, lbl_80570F6C / farg0, lbl_80570F6C / farg1, lbl_80570F6C);
+    fn_80346350(sp8, 1.0f / farg0, 1.0f / farg1, 1.0f);
     GXLoadTexMtxImm(sp8, 0x1E, 1);
     GXSetNumTexGens(1);
     GXSetTexCoordGen2(0, 1, 4, 0x1E, 0, 0x7D);
@@ -8437,4 +8439,13 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 
 #pragma pop
 
-
+/* .data 0x803DFE60-0x803E50A0 */
+#pragma push
+#pragma cplusplus off
+u8 lbl_803DFE60[0x2D80] = {
+#include "assets/lbl_803DFE60.inc"
+};
+u8 lbl_803E2BE0[0x24C0] = {
+#include "assets/lbl_803E2BE0.inc"
+};
+#pragma pop

@@ -1,5 +1,6 @@
 /* Functions from 0x80048B28 to 0x80048D20, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern void *lbl_803E62B8[16];
 extern f32 lbl_80570FC8;
 
 void fn_8039F0F0(f32, f32, const char *, ...);
@@ -5319,15 +5320,15 @@ M2C_UNK fn_80048B28(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3);
 #pragma cplusplus reset
 M2C_UNK fn_80048B28(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *fn_80022978();
-    extern M2C_UNK lbl_803E62B8[16];
-    extern const f32 lbl_805713F0;
+    
+    
 
     fn_80022978(arg0);
     M2C_FIELD(arg0, void **, 4) = lbl_803E62B8;
-    M2C_FIELD(arg0, f32 *, 0x30) = lbl_805713F0;
-    M2C_FIELD(arg0, f32 *, 0x34) = lbl_805713F0;
-    M2C_FIELD(arg0, f32 *, 0x38) = lbl_805713F0;
-    M2C_FIELD(arg0, f32 *, 0x3C) = lbl_805713F0;
+    M2C_FIELD(arg0, f32 *, 0x30) = 1.0f;
+    M2C_FIELD(arg0, f32 *, 0x34) = 1.0f;
+    M2C_FIELD(arg0, f32 *, 0x38) = 1.0f;
+    M2C_FIELD(arg0, f32 *, 0x3C) = 1.0f;
     return (M2C_UNK) arg0;
 }
 
@@ -5382,9 +5383,9 @@ void fn_80048C38(s32 *arg0) {
 void fn_80048C48(void *arg0, f32 farg0);
 #pragma cplusplus reset
 void fn_80048C48(void *arg0, f32 farg0) {
-    extern const f32 lbl_805713F0;
+    
 
-    SetVec4_80031B38((char *) arg0 + 0x30, farg0 * SwapF32p_8004747C(&M2C_FIELD(arg0, f32 **, 0x2C)[0]), farg0 * SwapF32p_8004747C(&M2C_FIELD(arg0, f32 **, 0x2C)[1]), farg0 * SwapF32p_8004747C(&M2C_FIELD(arg0, f32 **, 0x2C)[2]), lbl_805713F0);
+    SetVec4_80031B38((char *) arg0 + 0x30, farg0 * SwapF32p_8004747C(&M2C_FIELD(arg0, f32 **, 0x2C)[0]), farg0 * SwapF32p_8004747C(&M2C_FIELD(arg0, f32 **, 0x2C)[1]), farg0 * SwapF32p_8004747C(&M2C_FIELD(arg0, f32 **, 0x2C)[2]), 1.0f);
 }
 
 #pragma dont_inline on
@@ -7833,4 +7834,13 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 
 #pragma pop
 
-
+/* .data 0x803E62B8-0x803E62F8 */
+#pragma push
+#pragma cplusplus off
+void *lbl_803E62B8[16] = {
+    0, 0, &fn_80048B78, &fn_80048C38,
+    &fn_80048C48, &fn_80022C44, &fn_80048CC0, &fn_80048D00,
+    &fn_80022D70, &fn_80022D74, &fn_80022D78, &fn_80022D7C,
+    &fn_80022D80, &fn_80022AC4, &fn_800233D8, &fn_80021C54
+};
+#pragma pop

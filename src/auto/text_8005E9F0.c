@@ -1,5 +1,7 @@
 /* Functions from 0x8005E9F0 to 0x8005F184, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern u8 lbl_803B7BA8[];
+extern void *lbl_803E6F38[16];
 extern f32 lbl_80570FC8;
 
 void fn_8039F0F0(f32, f32, const char *, ...);
@@ -6666,7 +6668,7 @@ void * fn_8005E9F0(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3);
 #pragma cplusplus reset
 void *fn_8005E9F0(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *fn_80022978();
-    extern M2C_UNK lbl_803E6F38[16];
+    
 
     fn_80022978(arg0);
     M2C_FIELD(arg0, void **, 4) = (void *) lbl_803E6F38;
@@ -6748,9 +6750,9 @@ void fn_8039E9C0(void*,void*,s32);
 void fn_803A1100(s32,s32);
 void fn_803A12B0(void *,void *,f32);
 s32 fn_8005ECE4(void *, void *, void *, void *);
-extern u8 lbl_803B7BA8[16];
+
 extern s32 lbl_805709A0;
-extern const f32 lbl_80571670;
+
 u8 spB0[0x30];
 u8 sp80[0x30];
 Vec4_80048EF0 sp70, sp60, sp50, sp40, sp30, sp20, sp10;
@@ -6770,7 +6772,7 @@ fn_8039E9C0(sp80, sp80, 0x8000);
 }
 fn_8039E2A8(arg1, arg1, sp80);
 scale = SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 4));
-if (lbl_80571670 != scale) {
+if (0.0f != scale) {
 fn_803A1100((s32)&sp60, (s32)&sp60);
 fn_803A12B0(&sp10, &sp60, scale);
 sp30 = sp10;
@@ -6790,21 +6792,21 @@ s32 fn_8005ECE4(void *arg0, void *arg1, void *arg2, void *arg3) {
     f32 fn_8039DF20(f32);
     M2C_UNK fn_8039E28C();
     M2C_UNK fn_8039F828();
-    extern const f32 lbl_80571674, lbl_80571678, lbl_8057167C, lbl_80571680;
+    
     f32 v[3];
     f32 q[4];
     f32 scale;
 
     fn_803A1018(v, arg2, arg3);
-    scale = fn_8039DF20(lbl_80571674 * (lbl_80571678 + fn_803A10FC(arg2, arg3)));
-    if (scale < lbl_8057167C) {
+    scale = fn_8039DF20(2.0f * (1.0f + fn_803A10FC(arg2, arg3)));
+    if (scale < 0.01f) {
         fn_8039E28C(arg1);
         return 0;
     }
     q[0] = v[0] / scale;
     q[1] = v[1] / scale;
     q[2] = v[2] / scale;
-    q[3] = lbl_80571680 * scale;
+    q[3] = 0.5f * scale;
     fn_8039F828(arg1, q);
     return 1;
 }
@@ -6823,7 +6825,7 @@ M2C_UNK fn_803A1018();
 void fn_803A1100(s32,s32);
 void fn_803A12B0(void *,void *,f32);
 extern s32 lbl_805709A0;
-extern const f32 lbl_80571670;
+
 u8 sp90[0x30];
 Vec4_80048EF0 sp80,sp70,sp60,sp50,sp40,sp30,sp20,sp10;
 f32 scale;
@@ -6843,7 +6845,7 @@ fn_8039EBD0(arg1,1,&sp60);
 fn_8039EBD0(arg1,2,&sp70);
 fn_8039E544(arg1,&sp80);
 scale=SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,4));
-if(lbl_80571670!=scale) {
+if(0.0f!=scale) {
 fn_803A12B0(&sp10,&sp70,scale);
 sp30=sp10;
 sp80.x+=sp30.x;sp80.y+=sp30.y;sp80.z+=sp30.z;
@@ -6867,7 +6869,7 @@ void fn_803A12B0(void *,void *,f32);
 f64 fn_8022457C(f32,f32);
 s32 fn_80381544(f32);
 extern s32 lbl_805709A0;
-extern const f32 lbl_80571670, lbl_80571684;
+
 u8 sp80[0x30];
 Vec4_80048EF0 sp70,sp60,sp50,sp40,sp30,sp20,sp10;
 f32 scale;
@@ -6885,10 +6887,10 @@ p=M2C_FIELD(arg0,void **,0x2C);
 scale=SwapF32p_8004747C(&M2C_FIELD(p,f32 *,4));
 n=M2C_FIELD(p,u32 *,8);
 axis=__rlwimi((n>>8)&0xFF00,n,8,24,31)|__rlwimi((n<<8)&0xFF0000,n,24,0,7);
-if(axis==0) { y=sp60.z; x=sp60.y; angle=fn_80381544(lbl_80571684*(f32)fn_8022457C(x,y)); fn_8039E97C(arg1,arg1,-angle); }
-else if(axis==1) { y=sp60.z; x=sp60.x; fn_8039E9C0(arg1,arg1,fn_80381544(lbl_80571684*(f32)fn_8022457C(x,y))); }
-else { y=sp60.x; x=sp60.y; fn_8039EA04(arg1,arg1,fn_80381544(lbl_80571684*(f32)fn_8022457C(x,y))); }
-if(lbl_80571670!=scale) {
+if(axis==0) { y=sp60.z; x=sp60.y; angle=fn_80381544(10430.378f*(f32)fn_8022457C(x,y)); fn_8039E97C(arg1,arg1,-angle); }
+else if(axis==1) { y=sp60.z; x=sp60.x; fn_8039E9C0(arg1,arg1,fn_80381544(10430.378f*(f32)fn_8022457C(x,y))); }
+else { y=sp60.x; x=sp60.y; fn_8039EA04(arg1,arg1,fn_80381544(10430.378f*(f32)fn_8022457C(x,y))); }
+if(0.0f!=scale) {
 fn_803A1100((s32)&sp70,(s32)&sp70);
 fn_803A12B0(&sp10,&sp70,scale);
 sp30=sp10;
@@ -7974,4 +7976,20 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 
 #pragma pop
 
+/* .data 0x803E6F38-0x803E6F78 */
+#pragma push
+#pragma cplusplus off
+void *lbl_803E6F38[16] = {
+    0, 0, &fn_8005EA2C, &fn_80022C3C,
+    &fn_8005EAEC, &fn_80022C44, &fn_80022C48, &fn_80022C4C,
+    &fn_80022D70, &fn_80022D74, &fn_80022D78, &fn_80022D7C,
+    &fn_80022D80, &fn_80022AC4, &fn_800233D8, &fn_80021C54
+};
+#pragma pop
 
+/* .rodata 0x803B7BA8-0x803B7BB8 */
+#pragma push
+#pragma cplusplus off
+__declspec(section ".rodata") u8 lbl_803B7BA8[0x10] =
+    "\0\0\0\0\0\0\0\0?\200";
+#pragma pop

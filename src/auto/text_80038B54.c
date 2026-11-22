@@ -1,5 +1,12 @@
 /* Functions from 0x80038B54 to 0x8003C6F8, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern f32 lbl_803B7B38[];
+extern f32 lbl_803B7B48[];
+extern u8 lbl_803B7B58[];
+extern f32 lbl_803B7B68[];
+extern void *lbl_803E5BE0[16];
+extern char lbl_803E5C20[37];
+extern char lbl_803E5C48[13];
 extern const f32 lbl_805711C0[1];
 extern const f32 lbl_805711C4[1];
 extern const f32 lbl_805711C8[1];
@@ -94,7 +101,7 @@ static inline u32 PackColor8002B424(f32 scale, const f32 *c) {
 typedef struct DistanceBounds8002B424 { f32 distance; f32 bounds[4]; } DistanceBounds8002B424;
 M2C_UNK fn_803A1010();
 typedef struct Vec80036E70 { f32 x,y,z,w; } Vec80036E70;
-extern f32 lbl_803B7B68[];
+
 void fn_8003C680(void*,void*,f32);
 void fn_8039EA04(void*,void*,s32);
 void fn_8036E95C(s32,void*,f32,f32,f32,f32,f32);
@@ -203,7 +210,7 @@ extern char lbl_8056ED20[7],lbl_8056ED28[7],lbl_8056ED30[7],lbl_8056ED38[5],lbl_
 extern const f32 lbl_80571800;
 extern u8 lbl_8043BA18[16];
 extern const f32 lbl_805714E8, lbl_805714EC, lbl_8057150C, lbl_80571510, lbl_80571514, lbl_80571518, lbl_8057151C, lbl_80571520, lbl_80571524, lbl_80571528, lbl_8057152C, lbl_80571530, lbl_80571534, lbl_80571538, lbl_8057153C, lbl_80571540, lbl_80571544;
-extern const char lbl_803E5C48[], lbl_803E5C20[];
+
 extern f32 lbl_803B7B98[];
 extern const char lbl_803B7268[];
 typedef struct Entry80015574 { const char *name; void *(*create)(void *); } Entry80015574;
@@ -4568,13 +4575,13 @@ void * fn_80038B54(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3);
 #pragma cplusplus reset
 void *fn_80038B54(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *fn_80022978();
-    extern M2C_UNK lbl_803E5BE0[16];
+    
     u32 raw;
     u32 raw2;
     void *obj;
 
     fn_80022978(arg0, arg1, arg2, arg3);
-    M2C_FIELD(arg0, M2C_UNK **, 4) = lbl_803E5BE0;
+    M2C_FIELD(arg0, void **, 4) = lbl_803E5BE0;
     obj = M2C_FIELD(arg0, void **, 0x2C);
     M2C_FIELD(arg0, s32 *, 0x14) |= 0x40;
     M2C_FIELD(arg0, s32 *, 0xC8) = 0;
@@ -4611,7 +4618,7 @@ void *fn_80038C3C(void *arg0, s32 arg1) {
     M2C_UNK fn_80022A28(void *, s32);
     void fn_80038CA8(void *, void *);
     void fn_8001BB1C();
-    extern M2C_UNK lbl_803E5BE0[16];
+    
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 4) = lbl_803E5BE0;
@@ -4928,12 +4935,12 @@ s32 fn_800398CC(void *arg0, void *arg1, s32 arg2) {
     void fn_8003AAA0(void *,f32 *,f32 *,f32 *);
     void fn_803A1100(s32,s32);
     M2C_UNK fn_8039F828();
-    extern f32 lbl_803B7B38[];
+    
     M2C_UNK fn_803A1018(), fn_803A11D0(), fn_8039EBFC();
     M2C_UNK fn_8039E5C8(f32 *,void *,f32 *);
     f32 fn_803A1194(void *), fn_8039E128(f32), fn_8039DFA8(s32), fn_8039DFF4(s32);
     s32 fn_8039E1C8(s32), fn_8003B680(void *);
-    extern f32 lbl_803B7B48[];
+    
     f32 position[4], offset[4], direction[4], rotation[4], forward[4], side[4], origin[4];
     f32 x,y,z,radius,width,height,sine,cosine;
     f32 hw, hh;
@@ -5389,8 +5396,8 @@ s32 fn_8003B87C(void *arg0, f32 *arg1) {
  f64 fn_80224578(f32);
  void fn_802930B4(const char*,s32,const char*,...);
  s32 fn_80381544(f32);
- extern const char lbl_803E5C48[],lbl_803E5C20[];
- extern u8 lbl_803B7B58[];
+ 
+ 
  f32 sp8[4];
  f32 f29,f30,f31,f1,f2;
  s32 ok;
@@ -8806,4 +8813,31 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 
 #pragma pop
 
+/* .data 0x803E5BE0-0x803E5C58 */
+#pragma push
+#pragma cplusplus off
+void *lbl_803E5BE0[16] = {
+    0, 0, &fn_80038C3C, &fn_80038DA4,
+    &fn_80039524, &fn_80039774, &fn_80022C48, &fn_80022C4C,
+    &fn_80022D70, &fn_80039778, &fn_80022D78, &fn_80022D7C,
+    &fn_80022D80, &fn_80022AC4, &fn_800233D8, &fn_80021C54
+};
+char lbl_803E5C20[37] = "AcosRad: Input is out of the domain.";
+char lbl_803E5C48[13] = "triangular.h";
+#pragma pop
 
+/* .rodata 0x803B7B38-0x803B7B78 */
+#pragma push
+#pragma cplusplus off
+__declspec(section ".rodata") f32 lbl_803B7B38[4] = {
+    0.0f, 0.0f, 1.0f, 0.0f
+};
+__declspec(section ".rodata") f32 lbl_803B7B48[4] = {
+    0.0f, 1.0f, 0.0f, 0.0f
+};
+__declspec(section ".rodata") u8 lbl_803B7B58[0x10] =
+    "\0\0\0\0?\200";
+__declspec(section ".rodata") f32 lbl_803B7B68[4] = {
+    0.0f, 1.0f, 0.0f, 0.0f
+};
+#pragma pop

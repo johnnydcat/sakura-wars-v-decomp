@@ -1,5 +1,6 @@
 /* Functions from 0x80046BC0 to 0x80047370, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern void *lbl_803E6138[16];
 extern f32 lbl_80570FC8;
 
 void fn_8039F0F0(f32, f32, const char *, ...);
@@ -1075,15 +1076,14 @@ static inline void CenterBounds_8005E058(void *arg0, f32 x, f32 y, f32 z) {
  M2C_FIELD(arg0,f32 *,0x48)=y+M2C_FIELD(arg0,f32 *,0x58);
  M2C_FIELD(arg0,f32 *,0x4C)=z+M2C_FIELD(arg0,f32 *,0x5C);
 }
-typedef const f32 Const13B0;
 static inline void SetExtent_80046DF0(void *arg0, Vec4_80048EF0 *lo, Vec4_80048EF0 *hi) {
     f32 fn_8039DF18(f32);
-    extern Const13B0 lbl_805713B0;
-    extern Const13B0 lbl_805713B4;
-    f32 z = lbl_805713B0 * fn_8039DF18(hi->z - lo->z);
-    f32 y = lbl_805713B0 * fn_8039DF18(hi->y - lo->y);
-    f32 x = lbl_805713B0 * fn_8039DF18(hi->x - lo->x);
-    SetVec4_80046DF0(&M2C_FIELD(arg0, f32 *, 0x54), x, y, z, lbl_805713B4);
+    
+    
+    f32 z = 0.5f * fn_8039DF18(hi->z - lo->z);
+    f32 y = 0.5f * fn_8039DF18(hi->y - lo->y);
+    f32 x = 0.5f * fn_8039DF18(hi->x - lo->x);
+    SetVec4_80046DF0(&M2C_FIELD(arg0, f32 *, 0x54), x, y, z, 1.0f);
 }
 
 static inline f32 EvalKey_80046DF0(void *arg0, s32 idx, s32 ofs) {
@@ -5170,10 +5170,10 @@ M2C_UNK fn_80046BC0(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3);
 #pragma cplusplus reset
 M2C_UNK fn_80046BC0(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *fn_80022978();
-    extern u8 lbl_803E6138[];
+    
 
     fn_80022978(arg0);
-    M2C_FIELD(arg0, u8 **, 4) = lbl_803E6138;
+    M2C_FIELD(arg0, void **, 4) = lbl_803E6138;
     M2C_FIELD(arg0, s32 *, 0x38) = 0;
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
     M2C_FIELD(arg0, s32 *, 0x30) = 0;
@@ -5235,11 +5235,11 @@ void fn_80046D0C(void *arg0, f32 farg0);
 void fn_80046D0C(void *arg0, f32 farg0) {
 Ret80046DF0 fn_80046DF0();
 M2C_UNK fn_8004726C(s32 *);
-extern f32 lbl_805713A8;
+
 u32 raw;
 if(M2C_FIELD(arg0,u32*,0)&1) {
 raw=M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),u32*,0x40);
-if((s32)((raw<<24)|((raw<<8)&0xFF0000)|((raw>>8)&0xFF00)|(raw>>24))==3 && lbl_805713A8!=farg0) fn_80046DF0(arg0);
+if((s32)((raw<<24)|((raw<<8)&0xFF0000)|((raw>>8)&0xFF00)|(raw>>24))==3 && 0.0f!=farg0) fn_80046DF0(arg0);
 fn_8004726C(arg0);
 }
 M2C_FIELD(arg0,u32*,0)|=1;
@@ -5279,9 +5279,9 @@ Ret80046DF0 fn_80046DF0(void *arg0) {
     f32 fn_8039DF18(f32);
     M2C_UNK fn_803A11D0();
     void fn_803A12B0(void *, void *, f32);
-    extern Const13B0 lbl_805713AC;
-    extern Const13B0 lbl_805713B0;
-    extern Const13B0 lbl_805713B4;
+    
+    
+    
     Vec4_80048EF0 spD8;
     Vec4_80048EF0 spC8;
     Vec4_80048EF0 spB8;
@@ -5311,7 +5311,7 @@ Ret80046DF0 fn_80046DF0(void *arg0) {
         off = r + tmp;
         break;
     }
-    M2C_FIELD(arg0, f32 *, 0x40) = lbl_805713AC / fn_800471D0(arg0, off, SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x0)), SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x4)));
+    M2C_FIELD(arg0, f32 *, 0x40) = 360.0f / fn_800471D0(arg0, off, SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x0)), SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x4)));
     tmp = 0;
     M2C_FIELD(&spD8, s32 *, 0) = tmp;
     M2C_FIELD(&spD8, s32 *, 4) = tmp;
@@ -5327,13 +5327,13 @@ Ret80046DF0 fn_80046DF0(void *arg0) {
     spC8.x = fn_800471D0(arg0, off + 4, SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x8)), SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0xC)));
     spC8.y = fn_800471D0(arg0, off + 5, SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x18)), SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x1C)));
     spC8.z = fn_800471D0(arg0, off + 6, SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x28)), SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x2C)));
-    z = lbl_805713B0 * fn_8039DF18(spC8.z - spD8.z);
-    y = lbl_805713B0 * fn_8039DF18(spC8.y - spD8.y);
-    x = lbl_805713B0 * fn_8039DF18(spC8.x - spD8.x);
-    SetVec4_80046DF0(&M2C_FIELD(arg0, f32 *, 0x54), x, y, z, lbl_805713B4);
+    z = 0.5f * fn_8039DF18(spC8.z - spD8.z);
+    y = 0.5f * fn_8039DF18(spC8.y - spD8.y);
+    x = 0.5f * fn_8039DF18(spC8.x - spD8.x);
+    SetVec4_80046DF0(&M2C_FIELD(arg0, f32 *, 0x54), x, y, z, 1.0f);
     fn_803A11D0(&sp98, &spC8, &spD8);
     spA8 = sp98;
-    fn_803A12B0(&sp88, &spA8, lbl_805713B0);
+    fn_803A12B0(&sp88, &spA8, 0.5f);
     spB8 = sp88;
     M2C_FIELD(arg0, f32 *, 0x44) = spB8.x;
     M2C_FIELD(arg0, f32 *, 0x48) = spB8.y;
@@ -5375,8 +5375,8 @@ M2C_UNK fn_8004726C(s32 *arg0) {
     M2C_UNK fn_803A11D0(void *, void *, void *, s32, s32, s32);
     void fn_803A12B0(void *, void *, f32);
     f32 fn_80022DB8(void *, u32);
-    extern f32 lbl_805713B8;
-    extern f32 lbl_805713BC;
+    
+    
     typedef struct {
         f32 x;
         f32 y;
@@ -5396,17 +5396,17 @@ M2C_UNK fn_8004726C(s32 *arg0) {
     obj = M2C_FIELD(arg0, void **, 0x2C);
     raw = M2C_FIELD(obj, u32 *, 0x44);
     fn_80022DB8(arg0, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
-    fn_8039DFA8(fn_80381544(lbl_805713B8));
+    fn_8039DFA8(fn_80381544(65536.0f));
     ((void (*)(void *, void *)) fn_803A12B0)(&sp18, (char *) arg0 + 0x54);
     sp28 = sp18;
     fn_803A11D0(&sp8, (char *) arg0 + 0x44, &sp28, M2C_FIELD(&sp28, s32 *, 8), M2C_FIELD(&sp28, s32 *, 4), M2C_FIELD(&sp28, s32 *, 0));
     sp38 = sp8;
     t = sp38.z;
-    z = fn_80381544(lbl_805713BC * t);
+    z = fn_80381544(182.04445f * t);
     t = sp38.y;
-    y = fn_80381544(lbl_805713BC * t);
+    y = fn_80381544(182.04445f * t);
     t = sp38.x;
-    M2C_FIELD(arg0, s32 *, 0x30) = fn_80381544(lbl_805713BC * t);
+    M2C_FIELD(arg0, s32 *, 0x30) = fn_80381544(182.04445f * t);
     M2C_FIELD(arg0, s32 *, 0x34) = y;
     M2C_FIELD(arg0, s32 *, 0x38) = z;
 }
@@ -7978,4 +7978,13 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 
 #pragma pop
 
-
+/* .data 0x803E6138-0x803E6178 */
+#pragma push
+#pragma cplusplus off
+void *lbl_803E6138[16] = {
+    0, 0, &fn_80046C0C, &fn_80046CCC,
+    &fn_80046D0C, &fn_80022C44, &fn_80046D88, &fn_80046DC8,
+    &fn_80022D70, &fn_80022D74, &fn_80022D78, &fn_80022D7C,
+    &fn_80022D80, &fn_80022AC4, &fn_800233D8, &fn_80021C54
+};
+#pragma pop

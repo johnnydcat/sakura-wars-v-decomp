@@ -1,5 +1,6 @@
 /* Functions from 0x800564BC to 0x80057188, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern void *lbl_803E6AB8[16];
 extern f32 lbl_80570FC8;
 
 void fn_8039F0F0(f32, f32, const char *, ...);
@@ -6167,7 +6168,7 @@ void *fn_800564BC(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3)
   s32 fn_80056F8C(void *);
   void fn_80056E44(void *);
   void *new_var;
-  extern void *lbl_803E6AB8[];
+  
 
   s32 count;
   u32 end;
@@ -8079,4 +8080,13 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 
 #pragma pop
 
-
+/* .data 0x803E6AB8-0x803E6AF8 */
+#pragma push
+#pragma cplusplus off
+void *lbl_803E6AB8[16] = {
+    0, 0, &fn_800567D4, &fn_80056894,
+    &fn_800568E0, &fn_80022C44, &fn_80056BC8, &fn_80056C4C,
+    &fn_80022D70, &fn_80022D74, &fn_80022D78, &fn_80022D7C,
+    &fn_80022D80, &fn_80022AC4, &fn_800233D8, &fn_80021C54
+};
+#pragma pop

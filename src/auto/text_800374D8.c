@@ -1,5 +1,6 @@
 /* Functions from 0x800374D8 to 0x80038B54, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern void *lbl_803E5BA0[16];
 
 
 void fn_8039F0F0(f32, f32, const char *, ...);
@@ -4504,7 +4505,7 @@ void * fn_800374D8(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3);
 #pragma cplusplus reset
 void *fn_800374D8(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     M2C_UNK fn_80038728(void *, s32);
-    extern M2C_UNK lbl_803E5BA0[16];
+    
     
     u32 raw;
     u32 data;
@@ -4555,7 +4556,7 @@ void *fn_800375F0(void *arg0, s32 arg1) {
     M2C_UNK fn_80022A28(void *, s32);
     M2C_UNK fn_80038290();
     void fn_8001BB1C();
-    extern M2C_UNK lbl_803E5BA0[16];
+    
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 4) = lbl_803E5BA0;
@@ -8292,4 +8293,13 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 
 #pragma pop
 
-
+/* .data 0x803E5BA0-0x803E5BE0 */
+#pragma push
+#pragma cplusplus off
+void *lbl_803E5BA0[16] = {
+    0, 0, &fn_800375F0, &fn_800376C4,
+    &fn_800380B4, &fn_8003828C, &fn_80022C48, &fn_80022C4C,
+    &fn_80022D70, &fn_800382F8, &fn_80022D78, &fn_80022D7C,
+    &fn_80022D80, &fn_80022AC4, &fn_800233D8, &fn_80021C54
+};
+#pragma pop

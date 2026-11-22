@@ -1,5 +1,14 @@
 /* Functions from 0x800635A4 to 0x80063CA8, a part of text_800635A4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern char lbl_803B7D60[];
+extern void fn_803ABC60();
+extern void fn_803ABC64();
+extern void fn_803ABC6C();
+extern void fn_803ABC78();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+extern void *lbl_803E70F0[20];
 extern f32 lbl_80570FC8;
 
 void fn_8039F0F0(f32, f32, const char *, ...);
@@ -7077,7 +7086,7 @@ s32 fn_80362980(void *);
 M2C_UNK fn_8039E28C();
 M2C_UNK fn_80362410(void *,s32,s32);
 extern s32 lbl_805709A0;
-extern const f32 lbl_80571700;
+
 ColorVertex v[4];
 f32 w,h,sw,sh;
 f32 sx,sy;
@@ -7085,7 +7094,7 @@ void *ctx;
 fn_8036ED10(M2C_FIELD(lbl_805709A0,s32 *,0x28),&w,&h);
 fn_80360E28(&sw,&sh);
 sx=sw/w; sy=sh/h;
-v[0].z=lbl_80571700; v[1].z=lbl_80571700; v[2].z=lbl_80571700; v[3].z=lbl_80571700;
+v[0].z=-1.0f; v[1].z=-1.0f; v[2].z=-1.0f; v[3].z=-1.0f;
 v[0].color=arg0; v[1].color=arg0; v[2].color=arg0; v[3].color=arg0;
 v[0].x=farg0*sx; v[0].y=farg1*sy;
 v[1].x=farg0*sx; v[1].y=farg3*sy;
@@ -7113,11 +7122,11 @@ void * fn_800636FC(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 void *fn_800636FC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_80063CA8(void *, s32, s32, s32, char *);
     void fn_80063A78(struct VTask *);
-    extern char lbl_803B7D60[];
-    extern u8 lbl_803E70F0[];
+    
+    
 
     fn_80063CA8(arg0, arg1, arg2, arg3, lbl_803B7D60);
-    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803E70F0;
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803E70F0;
     M2C_FIELD(arg0, s32 *, 0) = 0x4E4D4447;
     M2C_FIELD(arg0, s32 *, 0xF0) = 0;
     if (arg2 == 0) {
@@ -7182,7 +7191,7 @@ void fn_80063884(void *arg0) {
  void fn_800642FC(void *);
  void fn_80063FF4(void *, const char *);
  void fn_8039F0F0(f32,f32,const char *,...);
- extern char lbl_803B7D60[];
+ 
  void *o;
  if (M2C_FIELD(arg0, s32*, 0x34) == 0) {
   o = M2C_FIELD(arg0, void**, 0x38);
@@ -8232,4 +8241,21 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 
 #pragma pop
 
+/* .data 0x803E70F0-0x803E7140 */
+#pragma push
+#pragma cplusplus off
+void *lbl_803E70F0[20] = {
+    0, 0, &fn_80063C50, &fn_803ABC60,
+    &fn_803ABC64, &fn_80063770, &fn_803ABC6C, &fn_80063884,
+    &fn_800639E0, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_800641FC, &fn_80063B44, &fn_80063C40,
+    &fn_80063C2C, &fn_80063C24, &fn_80063A90, 0
+};
+#pragma pop
 
+/* .rodata 0x803B7D60-0x803B7D70 */
+#pragma push
+#pragma cplusplus off
+__declspec(section ".rodata") char lbl_803B7D60[0x10] =
+    "\0----------\0>";
+#pragma pop

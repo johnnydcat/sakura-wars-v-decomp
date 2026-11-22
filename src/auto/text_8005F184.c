@@ -1,5 +1,6 @@
 /* Functions from 0x8005F184 to 0x8005F7B0, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern void *lbl_803E6F78[16];
 
 
 void fn_8039F0F0(f32, f32, const char *, ...);
@@ -6685,7 +6686,7 @@ void fn_8005EF70(void *arg0, void *arg1);
 M2C_UNK fn_8005F184(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3);
 #pragma cplusplus reset
 M2C_UNK fn_8005F184(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    extern M2C_UNK lbl_803E6F78[16];
+    
     u32 raw;
     u32 raw2;
     void *data;
@@ -7946,4 +7947,13 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 
 #pragma pop
 
-
+/* .data 0x803E6F78-0x803E6FB8 */
+#pragma push
+#pragma cplusplus off
+void *lbl_803E6F78[16] = {
+    0, 0, &fn_8005F224, &fn_8005F2E4,
+    &fn_8005F35C, &fn_80022C44, &fn_8005F664, &fn_8005F6A4,
+    &fn_80022D70, &fn_80022D74, &fn_80022D78, &fn_80022D7C,
+    &fn_80022D80, &fn_80022AC4, &fn_800233D8, &fn_80021C54
+};
+#pragma pop

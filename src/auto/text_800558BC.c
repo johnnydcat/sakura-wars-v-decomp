@@ -1,5 +1,6 @@
 /* Functions from 0x800558BC to 0x80055D68, a part of text_80054184.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern void *lbl_803E6A38[16];
 extern f32 lbl_80570FC8;
 
 void fn_8039F0F0(f32, f32, const char *, ...);
@@ -199,7 +200,7 @@ extern const f32 lbl_80571808;
 typedef struct Unk80025458 { u32 flags; u8 pad4[0x20]; void *owner; u32 unk28; void *data; u8 pad30[0x1C]; f32 time; } Unk80025458;
 extern const s16 lbl_803B77E0[4][2];
 typedef struct ConfigTable_8006633C { u32 words[84]; } ConfigTable_8006633C;
-extern const f32 lbl_80571590;
+
 extern const char lbl_803B7D90[256];
 static inline void SetFlags8001AC78(void *p, u32 mask) { M2C_FIELD(p,u32*,0) |= mask; }
 M2C_UNK fn_8039E28C(void *);
@@ -6164,7 +6165,7 @@ void fn_80055828(void *arg0);
 extern "C" void fn_8005583C(void *arg0);
 
 extern "C" M2C_UNK fn_800558BC(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    extern M2C_UNK lbl_803E6A38[16];
+    
     u32 raw;
 
     fn_80022978(arg0);
@@ -6309,7 +6310,7 @@ s32 fn_80055B7C(void *arg0) {
  fn_8036AF20(M2C_FIELD(M2C_FIELD(arg0,void**,0x28),s32*,0x20),(s32)result); }
  }
  M2C_FIELD(arg0,u32*,0)&=0xBFFFFFFF;
- return lbl_80571590!=M2C_FIELD(arg0,f32*,0x38);
+ return 0.0f!=M2C_FIELD(arg0,f32*,0x38);
 }
 #pragma opt_common_subs reset
 M2C_UNK fn_80055D68(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3);
@@ -7935,4 +7936,13 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 
 #pragma pop
 
-
+/* .data 0x803E6A38-0x803E6A78 */
+#pragma push
+#pragma cplusplus off
+void *lbl_803E6A38[16] = {
+    0, 0, &fn_8005593C, &fn_800559FC,
+    &fn_80055A34, &fn_80022C44, &fn_80022C48, &fn_80022C4C,
+    &fn_80022D70, &fn_80022D74, &fn_80022D78, &fn_80022D7C,
+    &fn_80022D80, &fn_80022AC4, &fn_800233D8, &fn_80021C54
+};
+#pragma pop

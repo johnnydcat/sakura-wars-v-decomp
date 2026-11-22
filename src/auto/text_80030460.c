@@ -1,5 +1,6 @@
 /* Functions from 0x80030460 to 0x80030978, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern void *lbl_803E57E0[16];
 extern f32 lbl_80570FC8;
 
 void fn_8039F0F0(f32, f32, const char *, ...);
@@ -4015,15 +4016,15 @@ M2C_UNK fn_80030460(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3);
 #pragma cplusplus reset
 M2C_UNK fn_80030460(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *fn_80022978();
-    extern M2C_UNK lbl_803E57E0[16];
-    extern const f32 lbl_80571110;
+    
+    
 
     fn_80022978(arg0);
     M2C_FIELD(arg0, void **, 4) = lbl_803E57E0;
-    M2C_FIELD(arg0, f32 *, 0x3C) = lbl_80571110;
-    M2C_FIELD(arg0, f32 *, 0x30) = lbl_80571110;
-    M2C_FIELD(arg0, f32 *, 0x34) = lbl_80571110;
-    M2C_FIELD(arg0, f32 *, 0x38) = lbl_80571110;
+    M2C_FIELD(arg0, f32 *, 0x3C) = 1.0f;
+    M2C_FIELD(arg0, f32 *, 0x30) = 1.0f;
+    M2C_FIELD(arg0, f32 *, 0x34) = 1.0f;
+    M2C_FIELD(arg0, f32 *, 0x38) = 1.0f;
     return (M2C_UNK) arg0;
 }
 
@@ -4084,11 +4085,11 @@ void fn_800305CC(void *arg0, f32 farg0);
 #pragma cplusplus reset
 void fn_800305CC(void *arg0, f32 farg0) {
     void fn_80030700(void *);
-    extern const f32 lbl_80571114;
+    
     u32 raw;
 
     raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x20);
-    if ((s32) (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 3 && lbl_80571114 != farg0) {
+    if ((s32) (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 3 && 0.0f != farg0) {
         fn_80030700(arg0);
     }
 }
@@ -7918,4 +7919,13 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 
 #pragma pop
 
-
+/* .data 0x803E57E0-0x803E5820 */
+#pragma push
+#pragma cplusplus off
+void *lbl_803E57E0[16] = {
+    0, 0, &fn_800304B0, &fn_80030570,
+    &fn_800305CC, &fn_80022C44, &fn_80030604, &fn_80030644,
+    &fn_80022D70, &fn_80022D74, &fn_80022D78, &fn_80022D7C,
+    &fn_80022D80, &fn_80022AC4, &fn_800233D8, &fn_80021C54
+};
+#pragma pop

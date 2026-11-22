@@ -1,5 +1,6 @@
 /* Functions from 0x8004F900 to 0x8004FE04, a part of text_8004F900.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern void *lbl_803E67B8[16];
 extern const f32 lbl_805714C0[1];
 extern const f32 lbl_805714C8;
 
@@ -5898,7 +5899,7 @@ void * fn_8004F900(void *arg0, void *arg1, s32 arg2, s32 arg3);
 void *fn_8004F900(void *arg0, void *arg1, s32 arg2, s32 arg3) {
  void *fn_80022978();
  void fn_8037E2BC(void *);
- extern u8 lbl_803E67B8[];
+ 
  
  u32 x;
  u32 **p;
@@ -7938,4 +7939,13 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 
 #pragma pop
 
-
+/* .data 0x803E67B8-0x803E67F8 */
+#pragma push
+#pragma cplusplus off
+void *lbl_803E67B8[16] = {
+    0, 0, &fn_8004F9D0, &fn_8004FAA0,
+    &fn_8004FC84, &fn_80022C44, &fn_8004FCEC, &fn_8004FD2C,
+    &fn_80022D70, &fn_80022D74, &fn_80022D78, &fn_80022D7C,
+    &fn_80022D80, &fn_80022AC4, &fn_800233D8, &fn_80021C54
+};
+#pragma pop

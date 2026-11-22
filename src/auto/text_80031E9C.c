@@ -1,5 +1,6 @@
 /* Functions from 0x80031E9C to 0x8003242C, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern void *lbl_803E5920[16];
 extern f32 lbl_80570FC8;
 
 void fn_8039F0F0(f32, f32, const char *, ...);
@@ -784,14 +785,14 @@ static inline s32 SwapAngle_80042D48(f32 v) {
     return fn_80381544(lbl_80571324 * v);
 }
 
-extern const f32 lbl_80571158;
+
 extern const f32 lbl_80571160;
 static inline s32 SwapAngle_80032560(f32 v) {
 return fn_80381544(lbl_80571160 * v);
 }
 
 static inline s32 SwapAngle_80031FD4(f32 v) {
-    return fn_80381544(lbl_80571158 * v);
+    return fn_80381544(182.04445f * v);
 }
 
 static inline u32 PackClampedColor8005268C(void *obj,f32 r,f32 g,f32 a,f32 b) {
@@ -4161,7 +4162,7 @@ void fn_80031E88(void *arg0);
 M2C_UNK fn_80031E9C(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3);
 #pragma cplusplus reset
 M2C_UNK fn_80031E9C(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    extern M2C_UNK lbl_803E5920[16];
+    
 
     fn_80022978(arg0);
     M2C_FIELD(arg0, void **, 4) = lbl_803E5920;
@@ -4180,7 +4181,7 @@ void *fn_80031EF4(void *arg0, s32 arg1) {
     void fn_80032318(void *);
     M2C_UNK fn_80022A28(void *, s32);
     void fn_8001BB1C();
-    extern M2C_UNK lbl_803E5920[16];
+    
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 4) = lbl_803E5920;
@@ -4229,7 +4230,7 @@ M2C_UNK fn_8039E338(s32,s32,s32);
 M2C_UNK fn_8039E3D0(s32,s32,void*);
 M2C_UNK fn_8039EA48(s32,s32,s32,s32,s32);
 extern s32 lbl_8056FDA0;
-extern const f32 lbl_80571158;
+
 Vec4W_80050C8C va,vb;
 u32 count;
 s32 rz,ry;
@@ -7922,4 +7923,13 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 
 #pragma pop
 
-
+/* .data 0x803E5920-0x803E5960 */
+#pragma push
+#pragma cplusplus off
+void *lbl_803E5920[16] = {
+    0, 0, &fn_80031EF4, &fn_80031FD4,
+    &fn_80022C40, &fn_80022C44, &fn_80032304, &fn_800323B0,
+    &fn_80022D70, &fn_80022D74, &fn_80022D78, &fn_80022D7C,
+    &fn_8003240C, &fn_80022AC4, &fn_800233D8, &fn_80021C54
+};
+#pragma pop

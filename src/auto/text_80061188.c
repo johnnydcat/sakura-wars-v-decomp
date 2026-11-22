@@ -7199,11 +7199,11 @@ void fn_800616FC(void *arg0, const void *arg1) {
 M2C_UNK fn_80061720(void *arg0);
 #pragma cplusplus reset
 M2C_UNK fn_80061720(void *arg0) {
-    extern const f32 lbl_805716E0;
-    extern const f32 lbl_805716E4;
-    M2C_FIELD(arg0, f32 *, 0x60) = M2C_FIELD(arg0, f32 *, 0x64) = M2C_FIELD(arg0, f32 *, 0x68) = lbl_805716E0;
-    M2C_FIELD(arg0, f32 *, 0x6C) = lbl_805716E4;
-    M2C_FIELD(arg0, f32 *, 0x70) = lbl_805716E0;
+    
+    
+    M2C_FIELD(arg0, f32 *, 0x60) = M2C_FIELD(arg0, f32 *, 0x64) = M2C_FIELD(arg0, f32 *, 0x68) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x6C) = 1.0f;
+    M2C_FIELD(arg0, f32 *, 0x70) = 0.0f;
     M2C_FIELD(arg0, s32 *, 0x78) = 0;
     M2C_FIELD(arg0, s32 *, 0x7C) = 0;
     M2C_FIELD(arg0, s32 *, 0x80) = 0;
@@ -7333,14 +7333,14 @@ void fn_800619A4(void *arg0) {
  void fn_80061C28(void *,void *,void *);
  f32 fn_8039DF18(f32);
  f32 fn_803A10FC(void *,void *);
- extern const f32 lbl_805716E4,lbl_805716E8;
+ 
  void *cur,*vec,*candidate,*previous,*next,*othervec;
  void *candidate2,*previous2,*next2;
  f32 epsilon;
  f32 one;
  f32 height,height2;
- one=lbl_805716E4;
- epsilon=lbl_805716E8;
+ one=1.0f;
+ epsilon=0.01f;
  cur=arg0;
  while(cur && (candidate=M2C_FIELD(cur,void**,0x80))!=0) {
  height=M2C_FIELD(cur,f32*,0x70); previous=cur; vec=(u8*)cur+0x60;
@@ -7356,7 +7356,7 @@ void fn_800619A4(void *arg0) {
  }
  cur=M2C_FIELD(cur,void**,0x80);
  }
- epsilon=lbl_805716E8; cur=arg0;
+ epsilon=0.01f; cur=arg0;
  while(cur && (candidate2=M2C_FIELD(cur,void**,0x80))!=0) {
  height2=M2C_FIELD(cur,f32*,0x70); previous2=cur;
  while(candidate2) {
@@ -7379,12 +7379,12 @@ void fn_80061B38(void *arg0);
 void fn_80061B38(void *arg0) {
     void fn_80061C28(void *,void *,void *);
    f32 fn_8039DF18(f32);
-   extern const f32 lbl_805716E8;
+   
    f32 threshold;
    void *end,*cur,*next;
    end=arg0;
    while(M2C_FIELD(end,void**,0x80)) end=M2C_FIELD(end,void**,0x80);
-   threshold=lbl_805716E8;
+   threshold=0.01f;
    while(arg0!=end) {
    cur=arg0;
    while(cur!=end) {

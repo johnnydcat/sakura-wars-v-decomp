@@ -3319,7 +3319,7 @@ M2C_UNK fn_80362C34(void *);
 M2C_UNK fn_80369EA0(s32,s32,s32);
 M2C_UNK fn_80369E98(s32,s32);
 M2C_UNK fn_80369B04(void *,M2C_UNK);
-extern const f32 lbl_80570FC0,lbl_80570FC4;
+
 f32 v[4];
 s32 value;
 s32 off;
@@ -3333,10 +3333,10 @@ fn_80369EA0(M2C_FIELD(arg1,s32 *,0x180),arg2,0);
 ((s32 *)(entry+0x2C))[arg2]=0; }
 } else {
 off=arg3*0x6C;
-v[3]=lbl_80570FC0;
-v[0]=lbl_80570FC4;
-v[1]=lbl_80570FC4;
-v[2]=lbl_80570FC4;
+v[3]=1.0f;
+v[0]=0.0f;
+v[1]=0.0f;
+v[2]=0.0f;
 fn_80369B04(*(void **)(M2C_FIELD(arg0,u8 **,8)+off),(s32)v);
 value=*M2C_FIELD(arg0,s32 **,0xC);
 fn_80362C34((void *)arg1);

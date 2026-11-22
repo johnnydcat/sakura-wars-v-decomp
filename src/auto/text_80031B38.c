@@ -1,5 +1,6 @@
 /* Functions from 0x80031B38 to 0x80031E9C, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern void *lbl_803E58E0[16];
 extern f32 lbl_80570FC8;
 
 void fn_8039F0F0(f32, f32, const char *, ...);
@@ -4120,8 +4121,8 @@ void fn_80031A7C(void *arg0);
 #pragma auto_inline off
 #pragma cplusplus on
 extern "C" M2C_UNK fn_80031B38(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    extern M2C_UNK lbl_803E58E0[16];
-    extern const f32 lbl_80571148;
+    
+    
 
     fn_80022978(arg0);
     M2C_FIELD(arg0, void **, 4) = lbl_803E58E0;
@@ -4130,7 +4131,7 @@ extern "C" M2C_UNK fn_80031B38(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg
                      SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 8)),
                      SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0xC)),
                      SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x10)),
-                     lbl_80571148);
+                     1.0f);
     return (M2C_UNK) arg0;
 }
 #pragma cplusplus reset
@@ -4209,7 +4210,7 @@ extern "C" void fn_80031CF8(void *arg0) {
  s32 fn_80381544(f32);
  f32 fn_8039DFA8(s32);
  f32 fn_8039DFF4(s32);
- extern const f32 lbl_8057114C;
+ 
  f32 c;
  u32 x, y;
  s32 mode;
@@ -4222,7 +4223,7 @@ extern "C" void fn_80031CF8(void *arg0) {
   return;
  }
   r = M2C_FIELD(arg0, f32*, 0x34);
-  ang = fn_80381544(lbl_8057114C * r);
+  ang = fn_80381544(182.04445f * r);
   obj = NULL;
   x = M2C_FIELD(M2C_FIELD(arg0, void**, 0x2C), u32*, 0x18);
   mode = ABDA_SWAP32(x);
@@ -4260,11 +4261,11 @@ void fn_80031E68(void *arg0, u32 arg1, f32 farg0) {
 void fn_80031E88(void *arg0);
 #pragma cplusplus reset
 void fn_80031E88(void *arg0) {
-    extern const f32 lbl_80571150;
+    
 
-    M2C_FIELD(arg0, f32 *, 0x30) = lbl_80571150;
-    M2C_FIELD(arg0, f32 *, 0x34) = lbl_80571150;
-    M2C_FIELD(arg0, f32 *, 0x38) = lbl_80571150;
+    M2C_FIELD(arg0, f32 *, 0x30) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x34) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x38) = 0.0f;
 }
 
 #pragma push
@@ -7870,4 +7871,13 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 
 #pragma pop
 
-
+/* .data 0x803E58E0-0x803E5920 */
+#pragma push
+#pragma cplusplus off
+void *lbl_803E58E0[16] = {
+    0, 0, &fn_80031BE8, &fn_80031CA8,
+    &fn_80022C40, &fn_80022C44, &fn_80031CB8, &fn_80031CF8,
+    &fn_80022D70, &fn_80022D74, &fn_80022D78, &fn_80022D7C,
+    &fn_80022D80, &fn_80022AC4, &fn_80031E68, &fn_80031E88
+};
+#pragma pop

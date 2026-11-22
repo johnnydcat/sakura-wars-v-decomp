@@ -1,5 +1,6 @@
 /* Functions from 0x80059D2C to 0x80059E94, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern void *lbl_803E6BF8[16];
 extern f32 lbl_80570FC8;
 
 void fn_8039F0F0(f32, f32, const char *, ...);
@@ -6300,7 +6301,7 @@ void fn_80059C58(void *arg0, f32 *a, f32 *b);
 #pragma cplusplus on
 #pragma dont_inline on
 extern "C" M2C_UNK fn_80059D2C(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    extern M2C_UNK lbl_803E6BF8[16];
+    
 
     fn_80022978(arg0);
     M2C_FIELD(arg0, void **, 4) = lbl_803E6BF8;
@@ -6317,7 +6318,7 @@ void *fn_80059D7C(void *arg0, s32 arg1) {
     M2C_UNK fn_80022A28(void *, s32);
     void fn_800233C4();
     void fn_8001BB1C();
-    extern M2C_UNK lbl_803E6BF8[16];
+    
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 4) = lbl_803E6BF8;
@@ -6356,11 +6357,11 @@ s32 fn_80059E48(void) {
 void fn_80059E50(void *arg0);
 #pragma cplusplus reset
 void fn_80059E50(void *arg0) {
-    extern f32 lbl_805715D8;
+    
     f32 temp_f1;
 
     temp_f1 = M2C_FIELD(arg0, f32 *, 0x30);
-    if (temp_f1 < lbl_805715D8) {
+    if (temp_f1 < 0.0f) {
         return;
     }
     fn_800233A8(arg0, temp_f1);
@@ -6384,8 +6385,8 @@ void fn_80059E68(s32 arg0, u32 arg1, f32 farg0) {
 void fn_80059E88(void *arg0);
 #pragma cplusplus reset
 void fn_80059E88(void *arg0) {
-    extern f32 lbl_805715D8;
-    M2C_FIELD(arg0, f32 *, 0x30) = (f32) lbl_805715D8;
+    
+    M2C_FIELD(arg0, f32 *, 0x30) = (f32) 0.0f;
 }
 
 #pragma push
@@ -7829,4 +7830,13 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 
 #pragma pop
 
-
+/* .data 0x803E6BF8-0x803E6C38 */
+#pragma push
+#pragma cplusplus off
+void *lbl_803E6BF8[16] = {
+    0, 0, &fn_80059D7C, &fn_80022C3C,
+    &fn_80059E50, &fn_80022C44, &fn_80022C48, &fn_80022C4C,
+    &fn_80022D70, &fn_80022D74, &fn_80022D78, &fn_80022D7C,
+    &fn_80022D80, &fn_80022AC4, &fn_80059E68, &fn_80059E88
+};
+#pragma pop

@@ -1,5 +1,6 @@
 /* Functions from 0x80047824 to 0x80047A64, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern void *lbl_803E61B8[16];
 extern f32 lbl_80570FC8;
 
 void fn_8039F0F0(f32, f32, const char *, ...);
@@ -5224,15 +5225,15 @@ void * fn_80047824(void *arg0);
 #pragma cplusplus reset
 void *fn_80047824(void *arg0) {
     void *fn_80022978();
-    extern M2C_UNK lbl_803E61B8[16];
-    extern const f32 lbl_805713D0;
+    
+    
 
     fn_80022978(arg0);
     M2C_FIELD(arg0, void **, 4) = lbl_803E61B8;
-    M2C_FIELD(arg0, f32 *, 0x30) = lbl_805713D0;
-    M2C_FIELD(arg0, f32 *, 0x34) = lbl_805713D0;
-    M2C_FIELD(arg0, f32 *, 0x38) = lbl_805713D0;
-    M2C_FIELD(arg0, f32 *, 0x3C) = lbl_805713D0;
+    M2C_FIELD(arg0, f32 *, 0x30) = 1.0f;
+    M2C_FIELD(arg0, f32 *, 0x34) = 1.0f;
+    M2C_FIELD(arg0, f32 *, 0x38) = 1.0f;
+    M2C_FIELD(arg0, f32 *, 0x3C) = 1.0f;
     return arg0;
 }
 #pragma dont_inline off
@@ -5285,15 +5286,15 @@ void fn_80047944(void *arg0);
 #pragma cplusplus reset
 void fn_80047944(void *arg0) {
     f32 fn_80022DB8(void *, u32);
-    extern const f32 lbl_805713D0;
-    extern const f32 lbl_805713D4;
+    
+    
     u32 raw;
     f32 scale;
     f32 t;
     raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0xC);
     t = fn_80022DB8(arg0, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
-    scale = lbl_805713D4 * (t * t);
-    SetVec4_80046DF0(&M2C_FIELD(arg0, f32 *, 0x30), scale * SwapF32Pair_8005F35C(M2C_FIELD(arg0, f32 **, 0x2C) + 0) + lbl_805713D0, scale * SwapF32Pair_8005F35C(M2C_FIELD(arg0, f32 **, 0x2C) + 1) + lbl_805713D0, scale * SwapF32Pair_8005F35C(M2C_FIELD(arg0, f32 **, 0x2C) + 2) + lbl_805713D0, lbl_805713D0);
+    scale = 0.5f * (t * t);
+    SetVec4_80046DF0(&M2C_FIELD(arg0, f32 *, 0x30), scale * SwapF32Pair_8005F35C(M2C_FIELD(arg0, f32 **, 0x2C) + 0) + 1.0f, scale * SwapF32Pair_8005F35C(M2C_FIELD(arg0, f32 **, 0x2C) + 1) + 1.0f, scale * SwapF32Pair_8005F35C(M2C_FIELD(arg0, f32 **, 0x2C) + 2) + 1.0f, 1.0f);
 }
 #pragma cplusplus off
 void fn_80047A04(void *arg0);
@@ -7840,4 +7841,13 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 
 #pragma pop
 
-
+/* .data 0x803E61B8-0x803E61F8 */
+#pragma push
+#pragma cplusplus off
+void *lbl_803E61B8[16] = {
+    0, 0, &fn_80047874, &fn_80047934,
+    &fn_80047944, &fn_80022C44, &fn_80047A04, &fn_80047A44,
+    &fn_80022D70, &fn_80022D74, &fn_80022D78, &fn_80022D7C,
+    &fn_80022D80, &fn_80022AC4, &fn_800233D8, &fn_80021C54
+};
+#pragma pop
