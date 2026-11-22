@@ -1,5 +1,21 @@
 /* Functions from 0x80293760 to 0x802948D8, a part of text_802932CC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* ---- data moved from dtk auto units (datagen.py) ---- */
+/* ===== .bss : 0x8048BAA0-0x8048BEB0 (auto/text_80293760.c) ===== */
+u8 lbl_8048BAA0[256] = {0};  /* 0x8048BAA0 size 0x100 */
+u8 sBiquadFilterCallbackTable__Q44nw4r3snd6detail9AxManager[512] = {0};  /* 0x8048BBA0 size 0x200 */
+u8 lbl_8048BDA0[16] = {0};  /* 0x8048BDA0 size 0x10 */
+u8 lbl_8048BDB0[256] = {0};  /* 0x8048BDB0 size 0x100 */
+
+/* ===== .sbss : 0x80570158-0x8057016E (auto/text_80293760.c) ===== */
+void *lbl_80570158 = 0;  /* 0x80570158 size 0x4 */
+void *lbl_8057015C = 0;  /* 0x8057015C size 0x4 */
+void *lbl_80570160 = 0;  /* 0x80570160 size 0x4 */
+void *lbl_80570164 = 0;  /* 0x80570164 size 0x4 */
+void *lbl_80570168 = 0;  /* 0x80570168 size 0x4 */
+s8 lbl_8057016C = 0;  /* 0x8057016C size 0x1 */
+u8 lbl_8057016D = 0;  /* 0x8057016D size 0x1 */
+/* ---- end of generated data ---- */
 
 #pragma cplusplus on
 struct ListObj802945 {
@@ -239,9 +255,6 @@ u8 *fn_802939F0(void) {
     M2C_UNK __register_global_object(void *, void *, void *);
     M2C_UNK fn_80293760(void *);
     M2C_UNK fn_80293A60();
-    extern u8 lbl_8048BDA0[16];
-    extern u8 lbl_8048BDB0[256];
-    extern s8 lbl_8057016C;
     if (lbl_8057016C == 0) {
         fn_80293760(lbl_8048BDB0);
         __register_global_object(lbl_8048BDB0, fn_80293A60, lbl_8048BDA0);
@@ -288,13 +301,6 @@ void fn_80293AE0(void *arg0) {
     void AXRegisterAuxCCallback(s32, s32);
     s32 fn_8035C5D0(s32);
     void fn_80294320(void);
-    extern u8 lbl_8048BAA0[];
-    extern u8 sBiquadFilterCallbackTable__Q44nw4r3snd6detail9AxManager[];
-    extern void *lbl_80570158;
-    extern void *lbl_8057015C;
-    extern void *lbl_80570160;
-    extern void *lbl_80570164;
-    extern void *lbl_80570168;
     s32 sp8;
     s32 *p;
 
@@ -584,10 +590,6 @@ void fn_802947B0(void) {
     M2C_UNK fn_80293760(void *);
     M2C_UNK fn_80293A60();
     M2C_UNK fn_8035DAD0(M2C_UNK);
-    extern u8 lbl_8048BDA0[16];
-    extern u8 lbl_8048BDB0[256];
-    extern s8 lbl_8057016C;
-    extern u8 lbl_8057016D;
     register f32 var_f1;
     
     u8 *p;

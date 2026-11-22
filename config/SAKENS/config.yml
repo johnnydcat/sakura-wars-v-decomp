@@ -11,6 +11,8 @@ detect_strings: true
 write_asm: true
 # fn_800174FC passes the constant 0x80202020 (inside fn_80201FF8's prologue): not an address
 block_relocations:
+# words inside embedded textures that look like addresses
+- source: 0x803E35E0
 # OSInit's low-memory constants 0x80000000 (lwz 0x310c) and 0x80004000: not memcpy
 - source: 0x8034A388
 - source: 0x8034A3FC
@@ -23,3 +25,41 @@ block_relocations:
 - source: 0x80366B5C
 - source: 0x80366118
 - source: 0x8036611C
+# embedded assets kept as binary blobs (written to build/SAKENS/bin + include at split time)
+extract:
+- symbol: lbl_803DFE60
+  binary: assets/lbl_803DFE60.tpl
+  header: assets/lbl_803DFE60.inc
+  header_type: raw
+- symbol: lbl_803E2BE0
+  binary: assets/lbl_803E2BE0.tpl
+  header: assets/lbl_803E2BE0.inc
+  header_type: raw
+- symbol: lbl_803EDCE0
+  binary: assets/lbl_803EDCE0.tpl
+  header: assets/lbl_803EDCE0.inc
+  header_type: raw
+- symbol: lbl_803EF1E0
+  binary: assets/lbl_803EF1E0.tpl
+  header: assets/lbl_803EF1E0.inc
+  header_type: raw
+- symbol: lbl_803F06E0
+  binary: assets/lbl_803F06E0.tpl
+  header: assets/lbl_803F06E0.inc
+  header_type: raw
+- symbol: lbl_803F1BE0
+  binary: assets/lbl_803F1BE0.tpl
+  header: assets/lbl_803F1BE0.inc
+  header_type: raw
+- symbol: lbl_803F30E0
+  binary: assets/lbl_803F30E0.tpl
+  header: assets/lbl_803F30E0.inc
+  header_type: raw
+- symbol: lbl_803F4600
+  binary: assets/lbl_803F4600.tpl
+  header: assets/lbl_803F4600.inc
+  header_type: raw
+- symbol: lbl_803F5AE0
+  binary: assets/lbl_803F5AE0.tpl
+  header: assets/lbl_803F5AE0.inc
+  header_type: raw
