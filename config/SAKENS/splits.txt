@@ -794,6 +794,7 @@ auto/text_800AA45C.c:
 auto/text_800AC25C.c:
 	.text       start:0x800AC25C end:0x800ADB50
 	.rodata     start:0x803B9098 end:0x803B9100
+	.sdata2     start:0x80571D28 end:0x80571D50
 
 auto/text_800ADB50.c:
 	.text       start:0x800ADB50 end:0x800ADEE0
