@@ -80,11 +80,6 @@ typedef struct Obj80409B3C { Obj80409B3C_MEMBERS } Obj80409B3C;
 extern void *lbl_80409770[0xEE];  /* defined below with the file's .data */
 extern void *lbl_80409B3C[0x7];
 
-#pragma cplusplus on
-
-extern "C" M2C_UNK lbl_80408AB8[14];
-extern "C" M2C_UNK lbl_80408A00[14];
-
 typedef struct {
     u8 unk00[0x14];
     u8 unk14[0x288];
@@ -104,8 +99,6 @@ typedef struct {
     s32 unkC;
     s32 type;
 } Variant;
-
-#pragma cplusplus off
 
 s32 fn_801F1CEC(void *arg0, s32 arg1);
 
@@ -874,9 +867,7 @@ static PtmfConst lbl_80409770_ptmf55C = { 0x00000000, 0xFFFFFFFF, (u32)fn_801FA8
 static PtmfConst lbl_80409770_ptmf568 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801FA914 };
 
 #pragma push
-#pragma cplusplus on
-class InitOwner801FABD8;
-typedef void (InitOwner801FABD8::*InitMember801FABD8)();
+
 #pragma pop
 
 void fn_801FABD8(void) {

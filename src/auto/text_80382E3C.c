@@ -66,9 +66,6 @@ typedef struct { u8 pad0[0x28]; s32 unk28, unk2C; u8 data[0x30]; } Entry60;
 typedef struct { u32 words[9]; f32 distance; u32 id, tag; u32 triangle[12]; } HitRecord60;
 #pragma cplusplus on
 class HitTest { public: virtual s32 test(void *); };
-#pragma cplusplus reset
-
-#pragma cplusplus on
 extern class StreamTarget;;
 typedef s32 (StreamTarget::*StreamMethod)();
 class StreamTarget { public: u8 pad[0x3C]; StreamMethod method; };
@@ -99,13 +96,6 @@ typedef struct CollVec4 {
     f32 w;
 } CollVec4;
 
-#pragma cplusplus on
-struct V2Base68 { virtual void a0(); virtual void a1(); virtual void a2(); u32 p0, p1, p2; };
-struct V2Sub68 { virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3(); virtual void b4(); virtual void b5(); virtual void b6(); virtual void b7(); virtual void b8(); virtual void b9(); virtual void b10(); };
-struct V2Derived68 : V2Base68, V2Sub68 {};
-extern "C" { static inline void CallV2Sub68b10(void *p) { ((V2Derived68 *) p)->b10(); } }
-#pragma cplusplus reset
-
 f32 fn_8039DF20(f32 farg0);
 
 typedef struct {
@@ -125,21 +115,7 @@ typedef struct {
 
 u8 lbl_80439320[];
 
-#pragma cplusplus on
-
-extern "C" s32 lbl_80570A58;
-extern "C" s32 lbl_8056FAC0;
-extern "C" s32 lbl_80570A5C;
-extern "C" void *lbl_80570A60;
-
-#pragma cplusplus reset
-
 #pragma push
-#pragma cplusplus on
-
-extern "C" u8 lbl_80439724[];
-extern "C" u8 lbl_80439778[];
-extern "C" s32 lbl_80570AAC;
 
 #pragma pop
 
@@ -374,7 +350,7 @@ s32 fn_80383AD8(S80383AD8 *arg0) {
 static inline s32 *fn_80383AF0_next(s32 *entry) {
     s32 next = entry[5];
 
-    return (next != 0) ? entry + next * 4 : NULL;
+    return (next != 0) ? entry + next * 4 : 0;
 }
 
 s32 fn_80383AF0(void *arg0, void *arg1, s32 *arg2) {
@@ -586,10 +562,6 @@ void fn_80383FCC(S80383AD8 *arg0) {
     arg0->f20 = lbl_80570AC0;
     lbl_80570AC4(arg0);
 }
-
-s32 fn_803846C0(s32 *arg0, void **arg1, void *arg2, s32 *arg3, s32 *arg4, s32 arg5, s32 arg6, s32 arg7);
-
-s32 fn_80384784(void *obj,CollVec4 *a,CollVec4 *b,CollVec4 *c,CollVec4 *d,f32 radius);
 
 s32 fn_803855D0(void *arg0,CollVec4 * arg1,CollVec4 * arg2,f32 *__restrict arg3);
 

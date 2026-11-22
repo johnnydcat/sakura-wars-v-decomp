@@ -75,11 +75,6 @@ M2C_UNK fn_801C19C8(void *, s32);
 
 extern s32 lbl_8056FFBC;
 
-#pragma cplusplus on
-struct UiNode48220 { u8 pad[0x10]; virtual void v00(); virtual void v01(); virtual void v02(); virtual s32 v03(s32); };
-extern "C" { static inline s32 ResolveNode48220(void *p,s32 id) { return ((UiNode48220*)p)->v03(id); } }
-#pragma cplusplus reset
-
 typedef struct MapCellVisit4342C { u32 value; u32 highFlags:13; u32 visited:1; u32 lowFlags:18; } MapCellVisit4342C;
 M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
 
@@ -96,17 +91,9 @@ u32 fn_801B2D10(void *, s32);
 
 #pragma cplusplus on
 
-extern "C" void *fn_801B3700(void *, s32, s32, s32);
-
-extern "C" s32 lbl_8056FFBC;
-
-struct V4 { s32 pad; virtual void v00() = 0; virtual void v01() = 0; virtual void v02() = 0; virtual void v03(s32, s32) = 0; };
-
 struct DelObj0 {
     virtual ~DelObj0();
 };
-
-extern "C" M2C_UNK fn_8000ECA8(void *, ...);
 
 extern "C" M2C_UNK fn_803ABC68(void *);
 
@@ -129,22 +116,6 @@ M2C_UNK fn_801A5B18(void *, s32, s32, s32, s32, f32);
 
 f32 fn_800B4758(s32);
 
-#pragma cplusplus on
-
-extern "C" {
-u32 fn_801B2D10(void *, s32);
-void *fn_801B3700(void *, s32, s32, s32);
-M2C_UNK fn_8019C7D0(void *, u32, s32);
-M2C_UNK fn_801A5B18(void *, s32, s32, s32, s32, f32);
-void fn_801BFED8(void *, s16);
-void fn_801C16CC(void *, s32);
-M2C_UNK fn_80186504(void *, s32);
-s32 fn_801B3688(void *, s32);
-M2C_UNK fn_801C19C8(void *, s32);
-f32 fn_800B4758(s32);
-M2C_UNK fn_801CE010(void *, void *);
-M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
-}
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8014233C *owner, s32 id, s32 variant) {
     void *entry;
     u32 index;
@@ -164,35 +135,10 @@ static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8014233C *owner, s32 id, s
     return M2C_FIELD(entry, s32 *, 4);
 }
 
-static inline s32 SeVolume8013AC4C(s32 mode) {
-    s32 vol;
-    switch (mode) {
-    case 0:
-        vol = 100;
-        break;
-    case 1:
-        vol = 200;
-        break;
-    case 2:
-        vol = 300;
-        break;
-    }
-    return vol;
-}
-static inline void SetSeVol8013AC4C(void *se, s32 vol) {
-    if (se) {
-        ((V4 *)((u8 *)se + 0x14))->v03(vol, 1);
-    }
-}
-
-extern "C" void fn_8013AC4C(void *arg0);
-
-#pragma cplusplus off
-
 void *fn_8014233C(Obj804011B0 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_800177E8(void *);
     M2C_UNK fn_8019A248(s32, s32);
-    M2C_UNK fn_8000ECA8(void *, ...);
+    M2C_UNK fn_8000ECA8(const void *, ...);
     extern void *lbl_804011B0[];
 
     fn_800177E8(arg0);
@@ -223,7 +169,7 @@ void *fn_801423C4(void *arg0, s32 arg1) {
 }
 
 void fn_8014242C(Obj804011B0 *arg0) {
-    M2C_UNK fn_8000ECA8(void *, ...);
+    M2C_UNK fn_8000ECA8(const void *, ...);
     void fn_801424EC(Obj804011B0 *);
 
     fn_801424EC(arg0);
@@ -280,7 +226,7 @@ extern s32 lbl_8056FFBC;
 s32 fn_80010EB0(void);
 void fn_80145648(void *);
 void *fn_8037D2CC(s32,s32,s32);
-M2C_UNK fn_8000ECA8(void *,...);
+M2C_UNK fn_8000ECA8(const void *, ...);
 M2C_UNK fn_8000ED4C(char *,...);
 f32 a,b,c,d,e;
 u32 f;
@@ -930,17 +876,6 @@ void fn_8014425C(s32 arg0, s32 arg1) {
     fn_801423C4((void *) (arg0 - 0x34), arg1);
 }
 
-#pragma cplusplus on
-extern "C" s32 fn_80144264(void *arg0, void *arg1);
-
-void fn_801443A0(s32 arg0);
-
-void fn_801455D0(void **arg0);
-
-void fn_80145648(void *arg0);
-
-/* data (moved from auto_data/data_804011B0.c) */
-#pragma cplusplus off
 extern void fn_803ABC60();
 extern void fn_803ABC64();
 extern void fn_803ABC6C();

@@ -228,21 +228,8 @@ static inline void StrRef_release(void **self) {
 }
 
 #pragma cplusplus on
-struct CleanupBase { u8 pad[0x10]; };
-struct CleanupObj : CleanupBase {
-virtual void slot0();
-virtual void slot1();
-virtual void slot2();
-virtual void slot3();
-virtual void slot4();
-virtual void slot5();
-virtual void slot6();
-virtual void slot7();
-virtual void slot8();
-virtual void slot9();
-virtual void slot10();
-virtual void destroy();
-};
+#include "cpp/Obj803DFE00.hpp"
+
 extern "C" M2C_UNK fn_80011F78(s32);
 extern "C" M2C_UNK fn_800121FC(s32);
 #pragma cplusplus reset
@@ -323,17 +310,17 @@ void fn_801D4290(void *arg0) {
 
 #pragma cplusplus on
 extern "C" M2C_UNK fn_801D42DC(void *arg0) {
-CleanupObj *a,*b,*c,*d,*e;
-a=((CleanupObj *)((T801D42DC_arg0 *)arg0)->f94);
-if(a) { a->destroy(); ((T801D42DC_arg0 *)arg0)->f94=0; }
-b=((CleanupObj *)((T801D42DC_arg0 *)arg0)->f98);
-if(b) { b->destroy(); ((T801D42DC_arg0 *)arg0)->f98=0; }
-c=((CleanupObj *)((T801D42DC_arg0 *)arg0)->f9C);
-if(c) { c->destroy(); ((T801D42DC_arg0 *)arg0)->f9C=0; }
-d=((CleanupObj *)((T801D42DC_arg0 *)arg0)->f1E0);
-if(d) { d->destroy(); ((T801D42DC_arg0 *)arg0)->f1E0=0; }
-e=((CleanupObj *)((T801D42DC_arg0 *)arg0)->f1E4);
-if(e) { e->destroy(); ((T801D42DC_arg0 *)arg0)->f1E4=0; }
+Obj803DFE00V *a,*b,*c,*d,*e;
+a=((Obj803DFE00V *)((T801D42DC_arg0 *)arg0)->f94);
+if(a) { a->m800074F8(); ((T801D42DC_arg0 *)arg0)->f94=0; }
+b=((Obj803DFE00V *)((T801D42DC_arg0 *)arg0)->f98);
+if(b) { b->m800074F8(); ((T801D42DC_arg0 *)arg0)->f98=0; }
+c=((Obj803DFE00V *)((T801D42DC_arg0 *)arg0)->f9C);
+if(c) { c->m800074F8(); ((T801D42DC_arg0 *)arg0)->f9C=0; }
+d=((Obj803DFE00V *)((T801D42DC_arg0 *)arg0)->f1E0);
+if(d) { d->m800074F8(); ((T801D42DC_arg0 *)arg0)->f1E0=0; }
+e=((Obj803DFE00V *)((T801D42DC_arg0 *)arg0)->f1E4);
+if(e) { e->m800074F8(); ((T801D42DC_arg0 *)arg0)->f1E4=0; }
 fn_80011F78((s32)((u8 *)arg0+0x1F0));
 fn_800121FC((s32)arg0+0x1F0);
 fn_80011F78((s32)((u8 *)arg0+0x1F4));
@@ -757,7 +744,7 @@ fn_801D6F6C(arg0->f1E0,((s32)arg0->f1E4),fn_80095D1C(0x1000));
 p=arg0->f98;
 if(p) {
 #pragma cplusplus on
-((CleanupObj*)p)->destroy();
+((Obj803DFE00V*)p)->m800074F8();
 arg0->f98=0;
 }
 fn_800972B8(arg0->f94,12,((u8 *)lbl_80407778),0x50,3);

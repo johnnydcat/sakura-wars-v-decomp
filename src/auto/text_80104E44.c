@@ -168,11 +168,6 @@ void *lbl_803FAD10[0x3A] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_
 
 extern s32 lbl_8056FFBC;
 
-#pragma cplusplus on
-struct UiNode48220 { u8 pad[0x10]; virtual void v00(); virtual void v01(); virtual void v02(); virtual s32 v03(s32); };
-extern "C" { static inline s32 ResolveNode48220(void *p,s32 id) { return ((UiNode48220*)p)->v03(id); } }
-#pragma cplusplus reset
-
 f32 fn_8039E128(f32);
 
 s32 fn_801CC084(s32);
@@ -187,44 +182,39 @@ void fn_801BFED8(void *, s16);
 
 u32 fn_801B2D10(void *, s32);
 
-#pragma cplusplus on
 
-extern "C" void *fn_801B3700(void *, s32, s32, s32);
-extern "C" M2C_UNK fn_801C8D28(void *);
+void *fn_801B3700(void *, s32, s32, s32);
+M2C_UNK fn_801C8D28(void *);
 
-extern "C" s32 fn_8000D760(s32);
+s32 fn_8000D760(s32);
 
-extern "C" s32 fn_801B4334(s32, s32);
-extern "C" s32 lbl_8056FFBC;
-extern "C" void *fn_8001787C(s32);
+void *fn_8001787C(s32);
 
-extern "C" s32 fn_801C113C(void *);
-static inline bool SelectionIsInactive(S_SelectionIsInactive_80104E44 *obj) {
+s32 fn_801C113C(void *);
+static inline BOOL SelectionIsInactive(S_SelectionIsInactive_80104E44 *obj) {
     return fn_801CC084(obj->f94) == 0;
 }
-static inline bool SelectionStateIs(void *obj, s32 state) {
+static inline BOOL SelectionStateIs(void *obj, s32 state) {
     return fn_801C113C(obj) == state;
 }
 
-extern "C" M2C_UNK fn_8000ECA8(void *, ...);
-extern "C" M2C_UNK fn_80147574(void *, s32);
-extern "C" M2C_UNK fn_8000D810(void *);
+M2C_UNK fn_8000ECA8(const void *, ...);
+M2C_UNK fn_80147574(void *, s32);
+M2C_UNK fn_8000D810(void *);
 
-extern "C" M2C_UNK fn_801B28A4(s32);
+M2C_UNK fn_801B28A4(s32);
 
-extern "C" M2C_UNK fn_801B3A84(s32, s32);
-extern "C" M2C_UNK fn_803ABC68(void *);
-extern "C" M2C_UNK fn_8018DBE0(void *);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
+M2C_UNK fn_801B3A84(s32, s32);
+M2C_UNK fn_803ABC68(void *);
+M2C_UNK fn_8018DBE0(void *);
 
 static inline void *GetActorAnimationA9B8(S_GetActorAnimationA9B8_80104E44 *owner,s32 id,s32 variant) {
-if(!owner->f21C) return 0;
-u32 index=fn_801B2D10(owner,id);
-void *data=owner->f21C;
+u32 index;
+void *data;
 void *entry;
+if(!owner->f21C) return 0;
+index=fn_801B2D10(owner,id);
+data=owner->f21C;
 if(index>=M2C_FIELD(M2C_FIELD(data,void**,0x18),u32*,8)) entry=0;
 else entry=(u8*)M2C_FIELD(data,void**,0x1C)+index*12;
 if(entry) {
@@ -233,7 +223,6 @@ return (u8*)M2C_FIELD(entry,void**,0)+(u8)variant*40;
 }
 return 0;
 }
-#pragma cplusplus reset
 
 static inline s32 GetActorEffectId17888(S_GetActorAnimationA9B8_80104E44 *owner, s32 id, u32 n) {
     u32 index;
@@ -629,7 +618,7 @@ return (s32)arg0;
 void *fn_80105A74(void *arg0, s32 arg1) {
     M2C_UNK fn_801B3A84(s32, s32);
     void *fn_800A6B60();
-    M2C_UNK fn_8000ECA8(void *, ...);
+    M2C_UNK fn_8000ECA8(const void *, ...);
     M2C_UNK fn_80147574();
     M2C_UNK fn_8000D810(void *);
     

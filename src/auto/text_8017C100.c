@@ -107,6 +107,7 @@ static inline s32 VariantInt(const Variant *v) {
 }
 
 #pragma cplusplus on
+#include "cpp/Obj803DFE00.hpp"
 
 extern "C" void *fn_8001787C(s32);
 extern "C" void *fn_801C1D1C(void *,s32,void *);
@@ -115,21 +116,6 @@ extern "C" void fn_800A6BDC(s32,s32,Variant *);
 struct VSlotObj {
     virtual void v08();
     virtual void v0C(s32);
-};
-struct VDtorObj {
-    u8 pad[0x10];
-    virtual void s0();
-    virtual void s1();
-    virtual void s2();
-    virtual void s3();
-    virtual void s4();
-    virtual void s5();
-    virtual void s6();
-    virtual void s7();
-    virtual void s8();
-    virtual void s9();
-    virtual void s10();
-    virtual void destroy();
 };
 #pragma cplusplus reset
 
@@ -352,9 +338,6 @@ skip:
         }
     }
 }
-#pragma cplusplus reset
-
-#pragma cplusplus on
 extern "C" void fn_8017C554(S8017C2BC *arg0) {
     M2C_UNK fn_8009AE54(s32, Variant *);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
@@ -1389,7 +1372,7 @@ if(arg0->f2DC>0.0f){
 if((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5C),u32*,0x18)&0x0ED00000)==0x0ED00000){dt=0.0f;}else dt=M2C_FIELD(lbl_8056FFC8,f32*,0x50);
 arg0->f2DC-=dt;return;
 }
-if(p){((VDtorObj*)p)->destroy();arg0->f2E0=0;}
+if(p){((Obj803DFE00V*)p)->m800074F8();arg0->f2E0=0;}
 if(M2C_FIELD(lbl_8056FFBC,s32*,0x3C)!=-1){fn_80011E6C(M2C_FIELD(lbl_8056FFBC,s32*,0x3C));fn_80011F40(1.0f);}
 if(fn_800D98EC()==0){fn_8000ED4C(lbl_803C1AC0+0x28,lbl_803C1AC0+0x3A,0x4F1);*(s32*)0=-1;}
 if(arg0->f2D4==0){
@@ -1463,7 +1446,7 @@ a.obj=NULL; a.value.i=1; a.type=0;
 fn_800A6BDC(1,5,&a);
 if(&a.obj!=NULL) {obj=a.obj; if(obj) {count=M2C_FIELD(obj,s32*,8)-1;M2C_FIELD(obj,s32*,8)=count;if(count==0)fn_8037D0E8(obj,0);}}
 p=M2C_FIELD(lbl_8056FF88,void**,0x88);
-if(p) {((VDtorObj*)p)->destroy();M2C_FIELD(lbl_8056FF88,void**,0x88)=NULL;}
+if(p) {((Obj803DFE00V*)p)->m800074F8();M2C_FIELD(lbl_8056FF88,void**,0x88)=NULL;}
 p=fn_8001787C(0xB4);
 if(p) {sub=(void*)lbl_8056FF88; if(sub)sub=(u8*)sub+0x34; p=fn_801C1D1C(p,M2C_FIELD(lbl_8056FF88,s32*,0x84),sub);}
 M2C_FIELD(lbl_8056FF88,void**,0x88)=p;
@@ -1524,17 +1507,17 @@ extern "C" M2C_UNK fn_80215728(void *, void *, s32, s32);
 extern "C" M2C_UNK fn_80007508();
 extern "C" void *fn_8017E8B0(Obj80404750 *arg0, s32 arg1) {
     Obj_8017E8B0 *p = (Obj_8017E8B0 *) arg0;
-    VDtorObj *child;
+    Obj803DFE00V *child;
     void *obj;
     s32 count;
     Inner_80178FB4 *temp;
 
     if (arg0 != NULL) {
-        child = (VDtorObj *) p->child;
+        child = (Obj803DFE00V *) p->child;
         p->vt = lbl_80404750;
         p->subVt = (char *) lbl_80404750 + 0x1C;
         if (child != NULL) {
-            child->destroy();
+            child->m800074F8();
             p->child = NULL;
         }
         fn_8019A2F0(&p->subVt, 0);
@@ -1601,8 +1584,8 @@ extern void fn_8009C750();
 extern void fn_8009CB30();
 extern void fn_800F0240();
 
-extern void fn_8017EEB0();
-extern void fn_8017EEB8();
+extern void fn_8017EEB0(s32);
+extern void fn_8017EEB8(s32);
 extern void fn_8019A3D0();
 /* fn_8017EA44 is the static initialiser (.ctors) of its file: it fills the pointer-to-member fields of the table lbl_80404398
    from the constants after it, each {this offset, vtable slot (-1: not virtual), function}. The file's .data from
@@ -1681,12 +1664,6 @@ static PtmfConst lbl_80404398_ptmf56C = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017E0
 static PtmfConst lbl_80404398_ptmf578 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017E4C8 };
 static PtmfConst lbl_80404398_ptmf584 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017E66C };
 static PtmfConst lbl_80404398_ptmf590 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017E810 };
-
-#pragma cplusplus on
-class TableOwner17EA44 {};
-typedef void (TableOwner17EA44::*Member17EA44)();
-
-#pragma cplusplus reset
 
 void fn_8017EA44(void) {
     *(PtmfConst *)((u8 *)lbl_80404398 + 0x8) = lbl_80404398_ptmf410;

@@ -27,26 +27,10 @@ extern s32 lbl_8056FDA0;
 
 #pragma cplusplus on
 
-extern "C" const f32 lbl_80571500;
-extern "C" const f32 lbl_80571504;
-
-extern "C" u8 lbl_803E7960[];
 struct DelObjE0 {
     u8 pad[0xE0];
     virtual ~DelObjE0();
 };
-
-struct PmfObj {
-    u8 pad[0x40];
-    s32 id;
-};
-typedef void (PmfObj::*PmfFn)(void *);
-typedef s32 (PmfObj::*PmfFn3)(void *, s32, s32);
-
-extern "C" s32 lbl_8056FDA0;
-struct PmfObj_8006063C;
-typedef void (PmfObj_8006063C::*PmfFn_8006063C)(void *);
-extern "C" const PmfFn_8006063C lbl_803B7BB8[];
 
 #pragma cplusplus reset
 
@@ -60,22 +44,6 @@ s32 fn_8000D810(void *arg0);
 
 void fn_8000D82C(s32 arg0);
 
-#pragma cplusplus on
-
-extern "C" u8 lbl_803DFB20[];
-extern "C" void *lbl_8056FC78;
-
-extern "C" s32 lbl_8056FCA8;
-
-extern "C" s32 lbl_8056FD14;
-extern "C" s32 lbl_8056FD10;
-extern "C" char lbl_803B72F0[];
-
-extern "C" u8 lbl_803DFDC8[];
-extern "C" void *lbl_8056FD50;
-
-#pragma cplusplus off
-
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
     f32 v;
@@ -86,11 +54,6 @@ static f32 fn_80059F90(f32 arg0) {
 }
 
 void * fn_800604DC(void *arg0);
-
-#pragma cplusplus on
-struct CollisionNode80060E50 { u8 pad[0x6C]; virtual s32 test(void *,s32)=0; };
-extern "C" { static inline s32 TestCollision80060E50(void *a,void *b,s32 c) { return ((CollisionNode80060E50*)a)->test(b,c); } }
-#pragma cplusplus reset
 
 s32 fn_80062F30(S80062F30 *arg0, void *arg1, void *arg2, void *arg3){
 

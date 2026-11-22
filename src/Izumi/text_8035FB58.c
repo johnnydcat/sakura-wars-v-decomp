@@ -81,12 +81,6 @@ typedef struct ColorVertex { f32 x, y, z; s32 color; } ColorVertex;
 volatile u32 __IPCRegs[8] : 0xCD000000;
 
 #pragma cplusplus on
-
-extern "C" s32 Si_80435820[];
-extern "C" const char *__SIVersion;
-#pragma cplusplus reset
-
-#pragma cplusplus on
 struct ObjBase {
     u8 pad[0x10];
 };
@@ -183,9 +177,6 @@ extern "C" s32 fn_8035FB58(s32 arg0) {
     M2C_FIELD(lbl_80570978, void **, 0x28) = p;
     return (M2C_FIELD(lbl_80570978, s32 *, 4) & 0x40000000) ? 0 : 1;
 }
-#pragma cplusplus reset
-
-#pragma cplusplus on
 extern "C" s32 fn_8035FC3C(void) {
     extern void *lbl_80570978;
     extern void *lbl_8057097C;

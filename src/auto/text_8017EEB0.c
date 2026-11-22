@@ -80,8 +80,6 @@ return r;
 }
 #pragma cplusplus on
 struct VSub80182CB0 { virtual void v00() = 0; virtual void v01(s32) = 0; virtual void v02() = 0; virtual void v03(s32) = 0; };
-#pragma cplusplus reset
-#pragma cplusplus on
 struct VActor8018119C {
  u8 pad[0x10];
  virtual void v00();
@@ -1526,8 +1524,8 @@ extern void fn_8009C750();
 extern void fn_8009CB30();
 extern void fn_800F0240();
 
-extern void fn_801836DC();
-extern void fn_801836E4();
+extern void fn_801836DC(s32);
+extern void fn_801836E4(s32);
 extern void fn_8019A3D0();
 /* fn_80183204 is the static initialiser (.ctors) of its file: it fills the pointer-to-member fields of the table ((u8 *)lbl_80404938)
    from the constants after it, each {this offset, vtable slot (-1: not virtual), function}. The file's .data from

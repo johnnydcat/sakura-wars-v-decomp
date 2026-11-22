@@ -128,11 +128,6 @@ extern void *lbl_803FA4C0[];
 
 extern s32 lbl_8056FFBC;
 
-#pragma cplusplus on
-struct UiNode48220 { u8 pad[0x10]; virtual void v00(); virtual void v01(); virtual void v02(); virtual s32 v03(s32); };
-extern "C" { static inline s32 ResolveNode48220(void *p,s32 id) { return ((UiNode48220*)p)->v03(id); } }
-#pragma cplusplus reset
-
 extern s32 lbl_8056FF6C;
 
 void fn_801BFED8(void *, s16);
@@ -140,30 +135,11 @@ void fn_801BFED8(void *, s16);
 u32 fn_801B2D10(void *, s32);
 
 #pragma cplusplus on
+#include "cpp/Obj80406E20.hpp"
 
 extern "C" void *fn_801B3700(void *, s32, s32, s32);
 
-extern "C" s32 lbl_8056FFBC;
 extern "C" void *fn_8001787C(s32);
-
-struct ActorVt {
-    u8 pad[0x10];
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual s32 v18(s32 arg); virtual void v19();
-    virtual s32 v20(); virtual s32 v21(); virtual void v22(); virtual void v23();
-    virtual s32 v24(); virtual s32 v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
-    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
-    virtual s32 v40(s32 arg); virtual void v41(); virtual void v42(); virtual void v43();
-    virtual s32 v44(s32 arg0, s32 arg1, s32 arg2);
-    virtual s32 v45(s32 arg);
-    virtual void v46(); virtual void v47(s32 arg0, s32 arg1); virtual void v48(); virtual void v49();
-    virtual void v50();
-};
 
 extern "C" M2C_UNK fn_801A47CC(s32);
 
@@ -583,7 +559,7 @@ extern void *lbl_8056FF68;
                     temp_r3_10 = arg0->f4C;
                     
 #pragma cplusplus on
-((ActorVt*)temp_r3_10)->v18(0x23);
+((Obj80406E20V*)temp_r3_10)->m8019A3D0(0x23);
 #pragma cplusplus reset
 
                 case 3:
@@ -598,7 +574,7 @@ block_43:
                         temp_r3_12 = arg0->f4C;
                         
 #pragma cplusplus on
-((ActorVt*)temp_r3_12)->v18(0x24);
+((Obj80406E20V*)temp_r3_12)->m8019A3D0(0x24);
 #pragma cplusplus reset
 
                         temp_r0 = M2C_FIELD(arg0->f4C,s32 *,0x3B8);

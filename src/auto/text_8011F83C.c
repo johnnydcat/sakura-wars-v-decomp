@@ -85,11 +85,6 @@ void *lbl_803FD9C8[0x3A] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_
 
 extern s32 lbl_8056FFBC;
 
-#pragma cplusplus on
-struct UiNode48220 { u8 pad[0x10]; virtual void v00(); virtual void v01(); virtual void v02(); virtual s32 v03(s32); };
-extern "C" { static inline s32 ResolveNode48220(void *p,s32 id) { return ((UiNode48220*)p)->v03(id); } }
-#pragma cplusplus reset
-
 typedef struct { f32 v[4]; } Vec4f_ED64;
 
 extern const u32 lbl_803BD4D0[];
@@ -101,30 +96,11 @@ extern const u32 lbl_803BD4B0[];extern const u32 lbl_803BD4C0[];
 M2C_UNK fn_801978CC();
 
 #pragma cplusplus on
+#include "cpp/Obj80406E20.hpp"
 
 extern "C" s32 fn_8000D760(s32);
 
-extern "C" s32 lbl_8056FFBC;
 extern "C" void *fn_8001787C(s32);
-
-struct ActorVt {
-    u8 pad[0x10];
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual s32 v18(s32 arg); virtual void v19();
-    virtual s32 v20(); virtual s32 v21(); virtual void v22(); virtual void v23();
-    virtual s32 v24(); virtual s32 v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
-    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
-    virtual s32 v40(s32 arg); virtual void v41(); virtual void v42(); virtual void v43();
-    virtual s32 v44(s32 arg0, s32 arg1, s32 arg2);
-    virtual s32 v45(s32 arg);
-    virtual void v46(); virtual void v47(s32 arg0, s32 arg1); virtual void v48(); virtual void v49();
-    virtual void v50();
-};
 
 extern "C" M2C_UNK fn_801A47CC(s32);
 
@@ -176,19 +152,19 @@ M2C_UNK fn_8011F83C(Obj803FD9C8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
 #pragma cplusplus on
 extern "C" void fn_8011F980(Obj803FD9C8 *arg0) {
-    ActorVt *obj;
+    Obj80406E20V *obj;
 
     fn_801A47CC((s32) arg0);
     arg0->f4CC = 0;
     arg0->f4D0 = 0;
-    obj = M2C_FIELD(arg0, ActorVt **, 0x4D8);
+    obj = M2C_FIELD(arg0, Obj80406E20V **, 0x4D8);
     if (obj != NULL) {
-        obj->v03();
+        obj->m803ABC68();
         M2C_FIELD(arg0, void **, 0x4D8) = NULL;
     }
-    obj = M2C_FIELD(arg0, ActorVt **, 0x4D4);
+    obj = M2C_FIELD(arg0, Obj80406E20V **, 0x4D4);
     if (obj != NULL) {
-        obj->v03();
+        obj->m803ABC68();
         M2C_FIELD(arg0, void **, 0x4D4) = NULL;
     }
 }
@@ -295,7 +271,7 @@ extern "C" void fn_8011FD28(Obj803FD970 *arg0, s32 arg1) {
         return;
     case 0x2B:
         arg0->f48 |= 0x10;
-        M2C_FIELD(arg0, ActorVt **, 0x4C)->v44(3, 1, -1);
+        M2C_FIELD(arg0, Obj80406E20V **, 0x4C)->m801BE074(3, 1, -1);
         return;
     default:
         return;

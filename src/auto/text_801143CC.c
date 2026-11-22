@@ -61,11 +61,6 @@ extern void *lbl_803FC734[];
 
 extern s32 lbl_8056FFBC;
 
-#pragma cplusplus on
-struct UiNode48220 { u8 pad[0x10]; virtual void v00(); virtual void v01(); virtual void v02(); virtual s32 v03(s32); };
-extern "C" { static inline s32 ResolveNode48220(void *p,s32 id) { return ((UiNode48220*)p)->v03(id); } }
-#pragma cplusplus reset
-
 extern s32 lbl_8056FF6C;
 
 extern void *lbl_8056FF40;
@@ -82,32 +77,28 @@ extern const UnkVec4_1045 lbl_803BCF60;
 
 typedef struct { u8 pad[0x4D4]; u32 kind; } KindView80114908;
 
-#pragma cplusplus on
+void *fn_801B3700(void *, s32, s32, s32);
 
-extern "C" void *fn_801B3700(void *, s32, s32, s32);
+M2C_UNK fn_8039E270(void *, void *);
 
-extern "C" M2C_UNK fn_8039E270(void *, void *);
+M2C_UNK fn_8037EDD0(s32, s32, s32);
+s32 fn_8000D760(s32);
 
-extern "C" M2C_UNK fn_8037EDD0(s32, s32, s32);
-extern "C" s32 fn_8000D760(s32);
+s32 fn_801B4334(s32, s32);
 
-extern "C" s32 fn_801B4334(s32, s32);
-extern "C" s32 lbl_8056FFBC;
-extern "C" void *fn_8001787C(s32);
+void *fn_8001787C(s32);
 
-extern "C" M2C_UNK fn_801A47CC(s32);
-extern "C" M2C_UNK fn_8000ECA8(void *, ...);
-extern "C" M2C_UNK fn_80147574(void *, s32);
-extern "C" M2C_UNK fn_8000D810(void *);
+M2C_UNK fn_801A47CC(s32);
+M2C_UNK fn_8000ECA8(const void *, ...);
+M2C_UNK fn_80147574(void *, s32);
+M2C_UNK fn_8000D810(void *);
 
-extern "C" M2C_UNK fn_801B28A4(s32);
+M2C_UNK fn_801B28A4(s32);
 
-extern "C" M2C_UNK fn_801B3A84(s32, s32);
-extern "C" M2C_UNK fn_803ABC68(void *);
+M2C_UNK fn_801B3A84(s32, s32);
+M2C_UNK fn_803ABC68(void *);
 
-extern "C" M2C_UNK fn_8036BD48(s32, s32, s32);
-
-#pragma cplusplus reset
+M2C_UNK fn_8036BD48(s32, s32, s32);
 
 void fn_800F0240(void);
 
@@ -522,7 +513,7 @@ void fn_80114BB8(Obj803FC6E0 *arg0) {
 
 void *fn_80114F28(Obj803FC6B4 *arg0, void *arg1, s32 arg2) {
     M2C_UNK fn_801474CC(void *, s32, s32, s32);
-    M2C_UNK fn_8000ECA8(void *, ...);
+    M2C_UNK fn_8000ECA8(const void *, ...);
     void *fn_800A6B60();
     
     extern const u8 lbl_803BCF70[];
@@ -544,7 +535,7 @@ void *fn_80114FB4(Obj803FC6B4 *arg0, s32 arg1) {
     u32 fn_801B2D10(void *, s32);
     void *fn_801B3700(void *, s32, s32, s32);
     void *fn_800A6B60();
-    M2C_UNK fn_8000ECA8(void *, ...);
+    M2C_UNK fn_8000ECA8(const void *, ...);
     M2C_UNK fn_80147574();
     M2C_UNK fn_8000D810(void *);
     M2C_UNK fn_8039E270(void *, void *);
@@ -605,22 +596,8 @@ void *fn_80114FB4(Obj803FC6B4 *arg0, s32 arg1) {
 
 #pragma push
 #pragma cplusplus on
+#include "cpp/Obj80406E20.hpp"
 extern "C" void fn_80115128(Obj803FC6B4 *arg0) {
- struct Obj80115128 {
-  u8 pad[0x10];
-  virtual void v00() = 0; virtual void v01() = 0; virtual void v02() = 0; virtual void v03() = 0;
-  virtual void v04() = 0; virtual void v05() = 0; virtual void v06() = 0; virtual void v07() = 0;
-  virtual void v08() = 0; virtual void v09() = 0; virtual void v10() = 0; virtual void v11() = 0;
-  virtual void v12() = 0; virtual void v13() = 0; virtual void v14() = 0; virtual void v15() = 0;
-  virtual void v16() = 0; virtual void v17() = 0; virtual void v18() = 0; virtual void v19() = 0;
-  virtual void v20() = 0; virtual void v21() = 0; virtual void v22() = 0; virtual void v23() = 0;
-  virtual void v24() = 0; virtual void v25() = 0; virtual void v26() = 0; virtual void v27() = 0;
-  virtual void v28() = 0; virtual void v29() = 0; virtual void v30() = 0; virtual void v31() = 0;
-  virtual void v32() = 0; virtual void v33() = 0; virtual void v34() = 0; virtual void v35() = 0;
-  virtual void v36() = 0; virtual void v37() = 0; virtual void v38() = 0; virtual void v39() = 0;
-  virtual void v40() = 0; virtual void v41() = 0; virtual void v42() = 0; virtual void v43() = 0;
-  virtual void v44(s32,s32,s32) = 0;
- };
  u32 fn_801B2D10(void *,s32);
  void *fn_801B3700(void *,s32,s32,s32);
  M2C_UNK fn_801B27DC(void *,s32);
@@ -681,7 +658,7 @@ extern "C" void fn_80115128(Obj803FC6B4 *arg0) {
   count=arg0->f38+1;
   arg0->f38=count;
   if(count==0x3A) {
-   ((Obj80115128*)arg0->f2C)->v44(0x19,1,-1);
+   ((Obj80406E20V*)arg0->f2C)->m801BE074(0x19,1,-1);
   }
   if(arg0->f38==0x96) {
    fn_801153D8(arg0);
@@ -703,7 +680,7 @@ extern "C" void fn_80115128(Obj803FC6B4 *arg0) {
  }
 }
 #pragma pop
-void fn_801153D8(Obj803FC6B4 *arg0);
+
 void fn_801153D8(Obj803FC6B4 *arg0) {
     M2C_UNK fn_8036B1F4();
     M2C_UNK fn_8039E28C();

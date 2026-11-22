@@ -115,6 +115,7 @@ extern void * lbl_803EB074[];
 extern void * lbl_803EB0B0[];
 
 #pragma cplusplus on
+#include "cpp/Obj803DFE00.hpp"
 struct ObjBase {
     u8 pad[0x10];
 };
@@ -131,9 +132,6 @@ struct Obj : ObjBase {
     virtual void slot9();
     virtual void slot10();
     virtual void destroy();
-};
-struct DelObj : ObjBase {
-    virtual ~DelObj();
 };
 extern "C" void *fn_8009807C(Obj803EB0B0 *arg0, s32 arg1);
 extern "C" M2C_UNK fn_8000D810(void *);
@@ -157,10 +155,10 @@ void *fn_8009802C(Obj803EB0B0 *arg0) {
 #pragma cplusplus on
 void *fn_8009807C(Obj803EB0B0 *arg0, s32 arg1) {
 
-    DelObj *child;
+    Obj803DFE00V *child;
 
     if (arg0 != NULL) {
-        child = ((DelObj *)arg0->f1C);
+        child = ((Obj803DFE00V *)arg0->f1C);
         arg0->f10 = lbl_803EB0B0;
         if (child != NULL) {
             delete child;
@@ -180,7 +178,7 @@ extern "C" s32 fn_800B8A9C(void *, s32);
 extern "C" void fn_8000ED4C(const char *, ...);
 extern "C" s32 fn_80098114(S80098114 *arg0, void *arg1) {
     extern const char lbl_803B88D8[];
-    DelObj *child = ((DelObj *)arg0->f1C);
+    Obj803DFE00V *child = ((Obj803DFE00V *)arg0->f1C);
     s32 res;
     void *obj;
     if (child != NULL) {

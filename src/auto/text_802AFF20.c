@@ -40,22 +40,6 @@ extern "C" s32 Prepare__Q44nw4r3snd6detail9WsdPlayerFPCviQ54nw4r3snd6detail9WsdP
 
 extern void *lbl_80415EF8[];
 
-#pragma cplusplus on
-struct VJob {
-    virtual void slot0();
-    virtual void run();
-    virtual void slot2();
-    virtual void slot3();
-    u8 pad4[8];
-    u8 unkC;
-};
-extern "C" {
-VJob *fn_802AC0F0(void *);
-M2C_UNK OSWakeupThread(void *);
-M2C_UNK fn_802AC360(void *);
-}
-#pragma cplusplus reset
-
 static inline s32 ClampIndex(s32 x) {
     if (x > 0x7F) {
         return 0x7F;
