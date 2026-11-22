@@ -11,8 +11,6 @@ s32 OSDisableInterrupts(void);
 
 M2C_UNK OSRestoreInterrupts(s32 arg0);
 
-#include "stdarg.h"
-
 volatile u32 __IPCRegs[8] : 0xCD000000;
 volatile u32 __SIRegs[64] : 0xCD006400;
 
@@ -76,9 +74,9 @@ void MEMIntrruptHandler(s16 exception, void *context) {
     __OSUnhandledException(15, context, cause, addr);
 }
 
-/* OSMemory.c BAT setup: asm in the SDK (Pe
-
-7; mtspr IBATnL,r7` here. */
+/* OSMemory.c BAT setup: asm in the SDK (Petari os/OSMemory.c, CC0: ConfigMEM1_24MB, ConfigMEM2_52MB/56MB/64MB/112MB/
+   128MB, RealMode). This SDK no longer maps MEM2 for instruction fetch: each IBAT4-7 triple of the older SDK is
+   `mtspr IBATnU,r7; mtspr IBATnL,r7` here. */
 asm void fn_803512B0(void) {
     nofralloc
     addi r7, r0, 0
@@ -569,6 +567,3 @@ void __OSInitMemoryProtection(void) {
 }
 
 void OSRegisterShutdownFunction(void *arg0);
-
-/* SI transfer compilation settings. */
-

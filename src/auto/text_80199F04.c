@@ -319,11 +319,8 @@ extern "C" void *fn_80199F04(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 
 const char lbl_803C2BB0[];
 
-#include "ActorSpawnVt.h"
-
 #pragma cplusplus on
 
 extern "C" void fn_801B3A84(void *arg0, s32 arg1);
 
 extern "C" s32 lbl_8056FF6C;
-

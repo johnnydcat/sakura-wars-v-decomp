@@ -7,13 +7,12 @@ s32 fn_8000D760(s32);
 
 extern s32 lbl_8056FDA0;
 
-#include "stdarg.h"
-
 void *memset(void *, int, unsigned long);
 
 #pragma cplusplus on
 
-extern "C" const f32 lbl_80571500, lbl_80571504;
+extern "C" const f32 lbl_80571500;
+extern "C" const f32 lbl_80571504;
 
 struct DelObjC { u8 pad[0xC]; virtual ~DelObjC(); };
 
@@ -278,8 +277,6 @@ void fn_80017DB8(void *arg0) {
  }
 }
 
-/* .data 0x803DFDC8-0x803DFE60 */
-
 void fn_800180E4(void *arg0,char *arg1,s32 arg2);
 
 void fn_800180E4(void *arg0,char *arg1,s32 arg2) {
@@ -311,12 +308,12 @@ case 5: strcpy(arg1,(char *)lbl_803B7618+361); break;
 }
 }
 
-#pragma fp_contract off
 void fn_800182E4(void *arg0);
 
 void fn_800182E4(void *arg0) {
     extern void *lbl_8043B948[4]; extern u8 lbl_803B7618[]; extern s32 lbl_8043B210[24];
-    extern s32 lbl_8056FCD8,lbl_8056FCE0;
+    extern s32 lbl_8056FCD8;
+    extern s32 lbl_8056FCE0;
     
     s32 fn_80019FEC(void); void fn_800189D0(void*); void fn_80018B60(void*); void fn_800192D8(void*);
     s32 fn_800BDBBC(void); void fn_800BDB70(void);
@@ -891,19 +888,9 @@ void fn_80019320(void *arg0, s32 arg1) {
 
 s32 fn_80019FEC(void);
 
-/* Constructor uses the offset loop form. */
-
-/* Restore the surrounding C compilation state. */
-
-/* vtable setup for lbl_803E5A20 */
-
 #define U(o) M2C_FIELD(arg0,u32*,o)
 
 #undef U
-
-/* vtable setup for lbl_803E5D18 */
-
-/* vtable setup for lbl_803E5F78 */
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
@@ -913,8 +900,6 @@ static f32 fn_80059F90(f32 arg0) {
     u = __lwbrx(&v, 0);
     return *(f32 *) &u;
 }
-
-/* vtable setup for lbl_803E6F38 */
 
 /* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 

@@ -1,18 +1,13 @@
 /* Functions from 0x8039099C to 0x80390EEC, a part of text_8038E1F4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-/* .rodata 0x803DB500-0x803DB588 of fn_803942C4's file */
-
-#include "stdarg.h"
-
-/* .rodata 0x803DB588-0x803DB7D0 in ROM order (the lightDeollow) */
-
 s32 fn_8039099C(void *arg0, void *const *arg1, void *arg2, f32 t) {
     void fn_8039EBFC();
     void fn_8039FBA4(f32 *, f32 *);
     s32 fn_80382DEC(u32);
     void fn_80382E20(s32);
-    extern const f32 lbl_80575970, lbl_80575974;
+    extern const f32 lbl_80575970;
+    extern const f32 lbl_80575974;
     f32 m[12];
     s32 count;
     u8 *mat;
@@ -162,9 +157,6 @@ s32 fn_80390CDC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
 fail:
     return 0;
 }
-
-;
-;
 
 M2C_UNK fn_8039E5C8(f32 *arg0, s32 mtx, f32 *arg2);
 

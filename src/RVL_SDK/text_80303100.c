@@ -60,7 +60,10 @@ void fn_80303100(s32 interrupt, void *arg1) {
     M2C_UNK OSSetCurrentContext(void *);
     void fn_80303530(void *,void *);
     void fn_80303910(DSPTask *);
-    extern void *lbl_80570474,*lbl_80570464,*lbl_80570470,*lbl_8057046C;
+    extern void *lbl_80570474;
+    extern void *lbl_80570464;
+    extern void *lbl_80570470;
+    extern void *lbl_8057046C;
     extern s32 lbl_80570460;
     u8 sp8[0x2c8];
     void (*temp_r12)();

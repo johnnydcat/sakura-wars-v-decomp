@@ -4,7 +4,6 @@
 typedef const void *Arg801A1444;
 
 #include "ActorSpawnVt.h"
-/* first declared in a C region of the file this was cut from: keeps C linkage */
 
 M2C_UNK fn_8037EDD0(s32, s32, s32);
 
@@ -1087,8 +1086,6 @@ void fn_801A1A10(s32 arg0, s32 arg1) {
     M2C_UNK fn_801A1998(s32, s32);
     fn_801A1998(arg0 - 0x34, arg1);
 }
-
-#include "ActorSpawnVt.h"
 
 M2C_UNK fn_8000ED4C(char *, ...);
 

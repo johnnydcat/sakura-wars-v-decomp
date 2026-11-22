@@ -3,13 +3,11 @@
 
 s32 fn_8027E748(s32, s32);
 
-#include "stdarg.h"
-
 s32 fn_80230D1C(void *arg0);
 
 void fn_802316D0(void *arg0,s32 arg1);
 
-/* This file's data (.rodata 0x803D1600-0x803D1648, .bss 0x80473A00-0x80473E58). */
+/* This file's data (.rodata 0x803D1620-0x803D1648, .bss 0x80473A50-0x80473E58). */
 typedef struct DctTable_ {s32 handle; s32 pad; f64 fwd[8][8]; f64 inv[8][8];} DctTable;
 
 extern const f64 lbl_803D1620[4];
@@ -18,28 +16,10 @@ extern const f64 lbl_803D1640[1];
 s32 lbl_80473A50;
 f64 lbl_80473A58[2][8][8]; /* forward, inverse */
 
-/* permuter-derived source (register colouring of the block-address set-up); fn_8025E06C does the lookups */
-
 #pragma use_lmw_stmw on
-
-/* b11x: Wz8026077C(0).v folds away but adds pre-optimisation instructions, so mwcc's hidden 100-instruction
-   block split in fn_8026077C falls right after the out[1] store (as in the target). */
-
-/* CRI Sofdec, MPEG video: the 8x8 block decoders (fn_802609C4 and fn_80264004 intra, fn_80267624 non-intra). The coefficient
-   VLCs are MPEG-2 table B.14; the switch takes the next 8 bits, so most cases decode one or two whole codes, the
-   EOB ("10") after a coefficient included. mpv (r3): bit reader at order 0x9AC, x0..0x
-0x14), coefficients (0x1C), quantiser matrix (0x20) and scale (0position, neg */
 
 const f64 lbl_803D1620[4] = { 0.3535533905932738, 0.5, 0.39269908169872414, 4503601774854144.0 };
 const f64 lbl_803D1640[1] = { 0.0 };
-
-/* the dequantised (forced odd) coefficient of a constant level factor f = 2 * level + 1 at prm->last */
-
-/* the same for the decoded run/level/sign in prm */
-
-/* non-intra: quant is materialised in its o d level lives in val */
-
-/* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
 
 #pragma global_optimizer off
 
@@ -250,4 +230,3 @@ void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2);
 s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2);
 
 void fn_8026EC24(s32 arg0, s32 arg1);
-

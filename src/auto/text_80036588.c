@@ -26,8 +26,6 @@ extern s32 lbl_805709A0;
 
 extern s32 lbl_8056FDA0;
 
-#include "stdarg.h"
-
 static inline void SetSlot_800373F4(void *ctx, s32 slot) {
  M2C_UNK fn_80362BB0(void *);
  fn_80362BB0(ctx);
@@ -38,7 +36,8 @@ static inline void SetSlot_800373F4(void *ctx, s32 slot) {
 
 #pragma cplusplus on
 
-extern "C" const f32 lbl_80571500, lbl_80571504;
+extern "C" const f32 lbl_80571500;
+extern "C" const f32 lbl_80571504;
 
 extern "C" u8 lbl_803E7960[];
 
@@ -124,11 +123,6 @@ void fn_80022D80(void);
 void fn_800233D8(void);
 
 s32 fn_800241D8(void *arg0);
-
-/* Constructor uses the offset loo
-/* Restore the surrounding C compilation state. */
-
-/* vtable setup for lbl_803E5A20 */
 
 void fn_80036588(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 *arg4) {
     M2C_UNK fn_8036B194();
@@ -416,10 +410,6 @@ void fn_800373F4(void *arg0) {
  }
 }
 
-/* vtable setup for lbl_803E5D18 */
-
-/* vtable setup for lbl_803E5F78 */
-
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
     f32 v;
@@ -428,8 +418,6 @@ static f32 fn_80059F90(f32 arg0) {
     u = __lwbrx(&v, 0);
     return *(f32 *) &u;
 }
-
-/* vtable setup for lbl_803E6F38 */
 
 /* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 

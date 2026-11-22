@@ -113,7 +113,6 @@ M2C_FIELD(arg1,s32*,60)=M2C_FIELD(r,s32*,48);
 return 1;
 }
 
-#pragma opt_strength_reduction off
 s32 fn_802A8430(const void *arg0,void *arg1,s32 arg2){
 u8 *fn_802AFB70(u8,s32,void*);
 u8 *base=M2C_FIELD(arg0,u8**,4);

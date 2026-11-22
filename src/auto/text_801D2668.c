@@ -1,4 +1,4 @@
-/* Functions from 0x801D2668 to 0x801D406C, found by decomp-toolkit. */
+/* Functions from 0x801D2668 to 0x801D4150, found by decomp-toolkit. */
 #include "common.h"
 const char lbl_80573AA0[6] = "start";  /* 0x80573AA0 */
 const char lbl_80573AA8[5] = "stop";  /* 0x80573AA8 */

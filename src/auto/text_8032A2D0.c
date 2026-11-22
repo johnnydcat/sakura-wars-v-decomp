@@ -1,4 +1,4 @@
-/* Functions from 0x8032A2D0 to 0x8032B2A8, a part of text_80325114.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x8032A2D0 to 0x8032B2C0, a part of text_80325114.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 typedef struct Vec2_8032B1C0 { f32 x, y; } Vec2_8032B1C0;
 typedef struct Pane8032B1C0 { u8 pad[0x4C]; f32 w, h; u8 pad2[0xCC-0x54]; u8 basePos; } Pane8032B1C0;

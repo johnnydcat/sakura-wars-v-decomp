@@ -1,13 +1,7 @@
 /* Functions from 0x802222B8 to 0x80223970, a part of texttext_80221E24.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "stdarg.h"
-
 f64 scalbn(f64 x, s32 arg0);
-
-#pragma fp_contract off
-
-#pragma use_lmw_stmw on
 
 /* init_jk, PIo2 */
 extern const s32 lbl_803CA590[4];

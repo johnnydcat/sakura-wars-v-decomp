@@ -1,4 +1,4 @@
-/* Functions from 0x8032CCC4 to 0x8032F1B0, found by decomp-toolkit. */
+/* Functions from 0x8032CCD0 to 0x8032F1C4, found by decomp-toolkit. */
 #include "common.h"
 
 #pragma cplusplus on

@@ -1,4 +1,4 @@
-/* Functions from 0x80091F3C to 0x800924D8, a part of text_8008F6C4.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x80091F3C to 0x8009253C, a part of text_8008F6C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 void fn_8009202C(void *arg0);
 void fn_80092178(void *arg0);
@@ -79,7 +79,6 @@ void fn_80092018(void *arg0) {
     fn_80011D80();
 }
 
-#pragma opt_common_subs off
 
 void fn_8009202C(void *arg0) {
 s32 fn_80011D50(s32,s32,s32); s32 fn_80011D6C(s32); s32 fn_80011D9C(void);
@@ -114,7 +113,6 @@ break;
 }
 }
 
-#pragma fp_contract off
 
 void fn_80092178(void *arg0) {
 M2C_UNK fn_800179FC(void *, char *, ...);

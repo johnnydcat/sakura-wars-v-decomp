@@ -4,7 +4,6 @@
 typedef void Ret801C8D28;
 
 #include "ActorSpawnVt.h"
-/* first declared in a C region of the file this was cut from: keeps C linkage */
 
 typedef const void *Arg801CD344;
 
@@ -325,8 +324,6 @@ const char lbl_803C2BB0[];
 
 M2C_UNK fn_80174E6C(void *, s32);
 
-#include "ActorSpawnVt.h"
-
 M2C_UNK fn_8000ED4C(char *, ...);
 
 M2C_UNK fn_800B3EF0(s32*,f32,f32,f32);
@@ -500,7 +497,8 @@ void *fn_80060E00(void*,void*,void*,void*,s32);
 M2C_UNK fn_80061DD8(void*,void*);M2C_UNK fn_80060A94(void*,void*);
 
 M2C_UNK fn_803A1100(struct Quat*,struct Quat*);
-extern f32 lbl_805738BC,lbl_805738C0;
+extern f32 lbl_805738BC;
+extern f32 lbl_805738C0;
 u8 first[0x88],second[0x88];
 u32 flags[5];
 SphereC92AC low,high;
@@ -589,7 +587,13 @@ void *fn_80060E00(void*,void*,void*,void*,s32);
 f32 fn_803A10FC(f32*,void*);f64 fn_80224578(f64);
 M2C_UNK fn_803A1100(struct Quat*,struct Quat*);
 s32 fn_801CC084(s32);s32 fn_801CA40C(const void*,const f32*);
-extern f32 lbl_805738BC,lbl_805738C0,lbl_805738C4,lbl_805738C8,lbl_805738CC,lbl_805738D0,lbl_805738D4;
+extern f32 lbl_805738BC;
+extern f32 lbl_805738C0;
+extern f32 lbl_805738C4;
+extern f32 lbl_805738C8;
+extern f32 lbl_805738CC;
+extern f32 lbl_805738D0;
+extern f32 lbl_805738D4;
 extern const struct Quat lbl_803C4928;
 u8 query[0x88],ray[0x88],capsule[0x88];CapsuleCA56C shape;f32 pos[5];u32 flags[5];RayCA56C first,second;
 struct V4 delta;struct Quat dir,a,b;
@@ -717,7 +721,13 @@ void *fn_80060E00(void*,void*,void*,void*,s32);
 f32 fn_80377728(void*,void*);f32 fn_803A10FC(f32*,void*);
 M2C_UNK fn_803A1100(struct Quat*,struct Quat*);M2C_UNK fn_803A12B0(struct Quat*,struct Quat*,f32);
 s32 fn_801CC084(s32);
-extern f32 lbl_805738BC,lbl_805738C0,lbl_805738D4,lbl_805738D8,lbl_805738DC,lbl_805738E0,lbl_805738E4;
+extern f32 lbl_805738BC;
+extern f32 lbl_805738C0;
+extern f32 lbl_805738D4;
+extern f32 lbl_805738D8;
+extern f32 lbl_805738DC;
+extern f32 lbl_805738E0;
+extern f32 lbl_805738E4;
 extern const struct Quat lbl_803C4928;
 u8 query[0x88],capsule[0x88];CapsuleCA56C shape;u32 flags[5];RayCA56C first,second;
 struct Quat dir,delta,normal;
@@ -824,7 +834,10 @@ M2C_UNK fn_803787CC(void*,void*,void*);M2C_UNK fn_803A1018(f32*,void*,void*);M2C
 M2C_UNK fn_800B3EF0(s32*,f32,f32,f32);M2C_UNK fn_8039E28C(s32);M2C_UNK fn_8039E544(s32,void*);M2C_UNK fn_8039EA48(s32,s32,s32,s32,s32);
 void fn_801CDF8C(s32,s32,s32,s32,void*);
 s32 fn_801BFF68(void*,s32);f32 fn_8039DF9C(f32,f32);
-extern f32 lbl_805738BC,lbl_805738C0,lbl_805738C8,lbl_805738E8;
+extern f32 lbl_805738BC;
+extern f32 lbl_805738C0;
+extern f32 lbl_805738C8;
+extern f32 lbl_805738E8;
 extern const f32 lbl_805738B8;
 typedef struct { struct Quat p; f32 h; } Box0;
 typedef struct { struct Quat p; struct Quat q; f32 h; } Box1;
@@ -940,7 +953,10 @@ s32 fn_80175AB8(void*,s32,void*,void*,void*,s32);
 M2C_UNK fn_803787CC(void*,void*,void*);M2C_UNK fn_803A1018(f32*,void*,void*);M2C_UNK fn_803A1100(struct Quat*,struct Quat*);
 M2C_UNK fn_800B3EF0(s32*,f32,f32,f32);M2C_UNK fn_8039E28C(s32);M2C_UNK fn_8039E544(s32,void*);M2C_UNK fn_8039EA48(s32,s32,s32,s32,s32);
 void fn_801CDF8C(s32,s32,s32,s32,void*);
-extern f32 lbl_805738BC,lbl_805738C0,lbl_805738C8,lbl_805738E8;
+extern f32 lbl_805738BC;
+extern f32 lbl_805738C0;
+extern f32 lbl_805738C8;
+extern f32 lbl_805738E8;
 
 u8 obj[0x88];u32 flags[5];
 struct V4 step,pos,center,dir;

@@ -582,8 +582,6 @@ M2C_UNK fn_8019A2F0(void *arg0, s32 arg1);
 
 const char lbl_803C2BB0[];
 
-#include "ActorSpawnVt.h"
-
 void fn_801B3068(void *arg0, s32 arg1);
 
 void * fn_801B3700(void *arg0, void *arg1, s32 arg2, s32 arg3);

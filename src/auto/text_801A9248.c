@@ -1,11 +1,10 @@
-/* Functions from 0x801A9248 to 0x801A9A14, a part of text_801A789C.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x801A9248 to 0x801AB1EC, a part of text_801A789C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 extern void *lbl_80406718[20];  /* defined below with the file's .data */
 
 typedef void Ret801C8D28;
 
 #include "ActorSpawnVt.h"
-/* first declared in a C region of the file this was cut from: keeps C linkage */
 
 s32 fn_8019F284(void *, s32);
 
@@ -244,8 +243,6 @@ void * fn_8019F630(void *arg0, s32 arg1);
 
 extern "C" const char lbl_803C2BB0[];
 
-#include "ActorSpawnVt.h"
-
 extern "C" M2C_UNK fn_8000ED4C(char *, ...);
 
 #pragma cplusplus reset
@@ -318,7 +315,8 @@ void fn_801A94AC(void *arg0, s32 arg1) {
 void fn_801A9504(void *arg0, void *arg1);
 
 void fn_801A9504(void *arg0, void *arg1) {
-extern void *lbl_8056FFBC,*lbl_8056FF88;
+extern void *lbl_8056FFBC;
+extern void *lbl_8056FF88;
 s32 fn_8019F284(void*,s32);
 void fn_801A9A14(void*,s32,s32);
 void fn_801606E4(s32,void**,s32);
@@ -502,12 +500,6 @@ extern "C" s32 lbl_8056FF6C;
 s32 fn_801C113C();
 
 /* ---- functions from auto/text_801A9A14.c (same original file: merged) ---- */
-/* pragma state as at the start of a file: the first half leaves pragma stacks set, and this half resets more than it sets */
-
-#include "ActorSpawnVt.h"
-/* first declared in a C region of the file this was cut from: keeps C linkage */
-
-#include "ActorSpawnVt.h"
 
 #pragma push
 
@@ -982,7 +974,8 @@ void *fn_801AAA24(void *arg0) {
 
 void fn_801AAA58(void *arg0,void *arg1) {
 void fn_801A9764(void*,void*);
-extern void *lbl_8056FFBC,*lbl_8056FFE8;
+extern void *lbl_8056FFBC;
+extern void *lbl_8056FFE8;
 void *v;
 if(M2C_FIELD(arg0,s32*,4)&0x08000000) return;
 if(M2C_FIELD(lbl_8056FFBC,s32*,0x90)!=0) {

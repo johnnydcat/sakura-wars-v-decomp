@@ -1,17 +1,11 @@
 /* Functions from 0x80399ADC to 0x80399D0C, a part of text_80395B64.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "stdarg.h"
-
-/* .rodata 0x803DB588-0x803DB7D0 in ROM order (the lightDeollow) */
-
 typedef struct TextureInfo8F60 { u8 pad0[4];u16 width,height;u8 pad8[12];u32 format;u32 pad18;u32 flags;u8 bits,mips,logw,logh;u8 sizes[7];u8 pad2b;u8 *levels[7];u16 total,offsets[7];u32 unk58; } TextureInfo8F60;
 
 s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2);
 
 M2C_UNK fn_80398F60(TextureInfo8F60 *tex,u32 format,s32 dataArg,s32 widthArg,u32 height,s32 mip);
-
-#pragma use_lmw_stmw on
 
 s32 fn_80399ADC(void *arg0, s32 arg1, void *arg2) {
     M2C_UNK fn_80398D20();
@@ -82,4 +76,3 @@ void fn_80399D08(void) {
 
 u8 lbl_80439F68[];
 u8 lbl_803DF4E0[];
-

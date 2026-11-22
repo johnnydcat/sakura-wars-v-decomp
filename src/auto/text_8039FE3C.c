@@ -8,13 +8,9 @@ M2C_UNK fn_803A1100(f32 *, const f32 *);
 
 typedef struct Texture05B4 { u32 unk0; u16 width, height; u8 pad8[0x24]; void *data; u8 pad30[0x1A]; u16 format; } Texture05B4;
 
-#include "stdarg.h"
-
 f32 fn_8039AE80(u32 arg0);
 
 extern u8 lbl_80570B6C;
-
-/* .rodata 0x803DB588-0x803DB7Dault tables of fn_8039... follow) */
 
 extern const s32 lbl_803DB7A0[12];
 
@@ -242,7 +238,10 @@ void fn_803A0088(void) {
     void fn_803503F0(), fn_8039C770();
     extern const u32 lbl_803DB890[10];
     extern void *lbl_80570BEC;
-    extern s32 lbl_80570C10, lbl_80570C14, lbl_80570C18, lbl_80570C1C;
+    extern s32 lbl_80570C10;
+    extern s32 lbl_80570C14;
+    extern s32 lbl_80570C18;
+    extern s32 lbl_80570C1C;
     u8 sp18[16], sp8[16];
     u32 size;
     s32 lo, hi;
@@ -504,7 +503,8 @@ void fn_803A0768(void *arg0, void *arg1) {
     void fn_803A1018(f32 *, f32 *, f32 *);
     f32 fn_803A10FC(const f32 *, const f32 *);
     M2C_UNK fn_803A1100(f32 *, const f32 *);
-    extern f32 lbl_803DB8B8[], lbl_803DB8E8[];
+    extern f32 lbl_803DB8B8[];
+    extern f32 lbl_803DB8E8[];
     
     f32 m[12], rot[12], a[4], b[4], trans[4], neg[4], q[4], cross[4];
     f32 s, inv;
@@ -544,7 +544,8 @@ void fn_803A091C(s32 arg0, s32 arg1) {
     void fn_803A1018(f32 *, f32 *, f32 *);
     f32 fn_803A10FC(const f32 *, const f32 *);
     M2C_UNK fn_803A1100(f32 *, const f32 *);
-    extern f32 lbl_803DB8D8[], lbl_803DB918[];
+    extern f32 lbl_803DB8D8[];
+    extern f32 lbl_803DB918[];
 
     f32 m[12], rot[12], a[4], b[4], trans[4], neg[4], q[4], cross[4];
     f32 s, inv;
@@ -741,9 +742,6 @@ f32 fn_803A10FC(const f32 *arg0, const f32 *arg1) {
     f32 PSVECDotProduct(const f32 *, const f32 *);
     return PSVECDotProduct(arg0, arg1);
 }
-
-/* VEC3 normalise: copy, then PSVECNormalize only when the squared length is above the epsilon. The squared length
-   is nw4r's VEC3LenSq paired-single asm block (math_types.h), here taking z from its register */
 
 void fn_803A1350(void);
 

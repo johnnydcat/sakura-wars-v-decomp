@@ -15,8 +15,6 @@ s32 OSDisableInterrupts(void);
 
 M2C_UNK OSRestoreInterrupts(s32 arg0);
 
-#include "stdarg.h"
-
 volatile u32 __IPCRegs[8] : 0xCD000000;
 volatile u32 __SIRegs[64] : 0xCD006400;
 
@@ -469,6 +467,3 @@ typedef struct GXColor { u8 r, g, b, a; } GXColor;
 void OSRegisterShutdownFunction(void *arg0);
 
 u64 OSGetTime(void);
-
-/* SI transfer compilation settings. */
-

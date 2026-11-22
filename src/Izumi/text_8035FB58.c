@@ -2,7 +2,6 @@
 #include "common.h"
 
 extern u32 lbl_80438A60[26];
-#include "stdarg.h"
 
 typedef struct ColorVertex { f32 x, y, z; s32 color; } ColorVertex;
 

@@ -47,7 +47,8 @@ extern "C" M2C_UNK OSUnlockMutex(s32);
 
 #pragma cplusplus on
 
-extern "C" const f32 lbl_80575100, lbl_80575104;
+extern "C" const f32 lbl_80575100;
+extern "C" const f32 lbl_80575104;
 
 #pragma cplusplus reset
 

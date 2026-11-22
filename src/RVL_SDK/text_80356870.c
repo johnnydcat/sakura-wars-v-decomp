@@ -10,7 +10,6 @@ s32 OSDisableInterrupts(void);
 
 M2C_UNK OSRestoreInterrupts(s32 arg0);
 
-#include "stdarg.h"
 static inline u64 PlayTimeWithGrace(u64 seconds, u64 grace) { return seconds + grace; }
 static inline s32 PlayTimeQuery(void *ticket, s32 *type, s32 *remain) {
     s32 ESP_DiGetTicketView(s32, void *);
@@ -379,6 +378,3 @@ void exit(s32 status) {
     }
     PPCHalt();
 }
-
-/* SI transfer compilation settings. */
-

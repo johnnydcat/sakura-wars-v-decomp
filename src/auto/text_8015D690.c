@@ -1,4 +1,4 @@
-/* Functions from 0x8015D690 to 0x8015EF98, a part of text_80157C6C.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x8015D690 to 0x8015EFE8, a part of text_80157C6C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
 typedef struct GaugeRect8015 { s32 v[8]; } GaugeRect8015;
@@ -112,8 +112,6 @@ void fn_80158A6C(void *arg0, s32 arg1);
 void fn_8015A98C(void *arg0, s32 arg1);
 
 M2C_UNK fn_8015AAB8(void *arg0, s32 arg1);
-
-/* fn_8015B674 is built with dont_inline on (its callees stay calls), so these are macros. */
 
 #pragma cplusplus on
 struct ActorBase {

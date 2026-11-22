@@ -1,7 +1,11 @@
 /* Functions from 0x80317D60 to 0x80317E70, a part of text_80317BB0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-extern void *lbl_804228D8[4], *lbl_80422920[26], *lbl_804229C8[25], *lbl_80422A68[16], *lbl_80422AD8[24];
+extern void *lbl_804228D8[4];
+extern void *lbl_80422920[26];
+extern void *lbl_804229C8[25];
+extern void *lbl_80422A68[16];
+extern void *lbl_80422AD8[24];
 
 extern s32 lbl_804E71A8;
 #pragma cplusplus on
@@ -163,7 +167,6 @@ void *fn_80317D80(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-#pragma opt_common_subs off
 extern "C" void fn_80317DC0(void *arg0) {
     struct It { void *p; } it, end;
     s32 flag;
@@ -181,8 +184,6 @@ extern "C" void fn_80317DC0(void *arg0) {
         it.p = M2C_FIELD(it.p, void **, 0);
     }
 }
-
-/* The SDK's faser (GQR2), as in the SS decomp's OSFh
 
 /* .data: RTTI and virtual tables */
 extern void *lbl_80422918[2];

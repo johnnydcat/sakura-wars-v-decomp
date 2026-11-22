@@ -1,8 +1,6 @@
 /* Functions from 0x800E21C8 to 0x800E22D4, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-/* 0x803ED5F8..0x803ED61C: what this file's .data starts with in the game (objects the code here only declares) */
-
 #pragma cplusplus on
 class MenuCFB4C;
 typedef void (MenuCFB4C::*MenuActionCFB4C)();
@@ -82,7 +80,8 @@ extern Triple lbl_803ECFAC;
 
 #pragma cplusplus on
 extern "C" {
-extern const f32 lbl_80571F90,lbl_80571F94;
+extern const f32 lbl_80571F90;
+extern const f32 lbl_80571F94;
 extern const char lbl_803B9B58[];
 extern Triple lbl_803C9750;
 void *fn_8000D760(s32);

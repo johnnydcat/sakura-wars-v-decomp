@@ -1,4 +1,4 @@
-/* Functions from 0x801D1C10 to 0x801D25BC, found by decomp-toolkit. */
+/* Functions from 0x801D1C10 to 0x801D2668, found by decomp-toolkit. */
 #include "common.h"
 extern void *lbl_80407520[];
 extern void *lbl_80407608[];

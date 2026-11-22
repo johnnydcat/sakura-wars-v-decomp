@@ -3,10 +3,6 @@
 
 typedef struct AnimTrack8039EF84 { u64 bits; s32 *curves; f32 *values; } AnimTrack8039EF84;
 
-#include "stdarg.h"
-
-/* .rodata 0x803DB588-0x803DB7D0 in ROM order (the lig.. follow) */
-
 void fn_8039ADDC(s32 *arg0, const f32 *arg1);
 
 void fn_8039AE10(f32 *arg0, const u32 *arg1);
@@ -69,7 +65,6 @@ typedef struct Curve8039EDB4 { u16 f0; u16 f2; u32 f4; u32 f8; } Curve8039EDB4;
 typedef const Curve8039EDB4 *CurveArg8039EDB4;
 
 f32 fn_8039EDB4(CurveArg8039EDB4 arg0,s32 input,f32 time,f32 end) {
-#pragma dont_inline on
  f32 startTime, duration;
  u32 frame;
  u32 raw0,raw1,raw2;
@@ -162,4 +157,3 @@ void fn_8039EF84(f32 *dst, const AnimTrack8039EF84 *track, f32 time, f32 scale) 
 
 u8 lbl_80439F68[];
 u8 lbl_803DF4E0[];
-

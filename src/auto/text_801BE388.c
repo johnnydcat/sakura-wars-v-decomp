@@ -10,12 +10,12 @@ void fn_801C4808(void *);
 void fn_801C2FA8(void *, s32, s32);
 
 static inline void ResetSlot_801C4808(s32 slot) {
- extern s32 lbl_8056FF6C, lbl_8056FF68;
+ extern s32 lbl_8056FF6C;
+ extern s32 lbl_8056FF68;
  if (!lbl_8056FF6C) M2C_FIELD(lbl_8056FF68,s32*,slot*4)=0;
 }
 
 #include "ActorSpawnVt.h"
-/* first declared in a C region of the file this was cut from: keeps C linkage */
 
 s32 fn_8019F284(void *, s32);
 
@@ -250,8 +250,6 @@ extern "C" s32 fn_800B4718(void *);
 extern "C" M2C_UNK fn_801A64EC(Arg801A64EC, s32);
 
 extern "C" const char lbl_803C2BB0[];
-
-#include "ActorSpawnVt.h"
 
 #pragma cplusplus off
 s32 fn_801B2C3C(void *arg0, s32 arg1, s32 arg2);
@@ -505,4 +503,3 @@ extern "C" { static inline void Body801C4808(void *arg0) {
 }
 }
 extern "C" void fn_801C4808(void *arg0);
-

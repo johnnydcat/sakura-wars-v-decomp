@@ -8,11 +8,11 @@ struct InitHeap726DC { u8 pad[16]; virtual void destroy(s32); };
 
 #pragma cplusplus reset
 
-;
-;
-;
-
-extern s32 lbl_80570A58,lbl_80570A5C,lbl_80570A64,lbl_80570A68,lbl_8056FAC0;
+extern s32 lbl_80570A58;
+extern s32 lbl_80570A5C;
+extern s32 lbl_80570A64;
+extern s32 lbl_80570A68;
+extern s32 lbl_8056FAC0;
 extern void *lbl_80570A60;
 
 #pragma cplusplus on
@@ -21,7 +21,7 @@ typedef s32 (StreamTarget::*StreamMethod)();
 class StreamTarget { public: u8 pad[0x3C]; StreamMethod method; };
 #pragma cplusplus reset
 
-/* This file's .bss flaration order (in C it
+/* This file's .bss from 0x8050D480. The game is C++, where mwcc lays .bss out in declaration order (in C it
    uses the order the code first names each object). */
 #pragma cplusplus on
 static u8 lbl_8050D480[0xB0];
@@ -31,8 +31,6 @@ static u8 lbl_8050D8B0[40];
 static u8 lbl_8050D8D8[32];
 u8 lbl_8050D8F8[0x28];
 #pragma cplusplus reset
-
-#include "stdarg.h"
 
 typedef struct {
     s32 active;
@@ -433,8 +431,11 @@ void fn_803730B8(s32 arg0) {
 #pragma dont_inline on
 
 s32 fn_803730C8(void *arg0,void *arg1,s32 arg2,s32 arg3){
-extern void *lbl_80570A44,*lbl_80570A48;
-extern f32 lbl_80570A38,lbl_80570A3C,lbl_8050D920[6];
+extern void *lbl_80570A44;
+extern void *lbl_80570A48;
+extern f32 lbl_80570A38;
+extern f32 lbl_80570A3C;
+extern f32 lbl_8050D920[6];
 extern s32 lbl_80570A40;
 
 s32 fn_8039FE3C(s32,void*,void*,s32);
@@ -470,7 +471,9 @@ return 1;
 void fn_80373240(void){
 extern void *lbl_80570A44;
 extern s32 lbl_80570A40;
-extern f32 lbl_80570A38,lbl_80570A3C,lbl_8050D920[6];
+extern f32 lbl_80570A38;
+extern f32 lbl_80570A3C;
+extern f32 lbl_8050D920[6];
 M2C_UNK __cvt_fp2unsigned();
 M2C_UNK GXSetTexCopySrc(s32,u16,u16,u16);
 M2C_UNK GXSetTexCopyDst(u16,u16,s32,s32);

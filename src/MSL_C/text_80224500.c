@@ -1,8 +1,6 @@
 /* Functions from 0x80224500 to 0x80224578, a part of text_80224500.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "stdarg.h"
-
 s32 fn_80221E24(f64 x,f64 *y);
 
 f64 fn_80224500(f64 x) {
@@ -23,4 +21,3 @@ f64 fn_80224500(f64 x) {
         return fn_80223A30(y[0], y[1], 1 - ((n & 1) << 1));
     }
 }
-

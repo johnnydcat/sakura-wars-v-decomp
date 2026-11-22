@@ -454,7 +454,8 @@ extern "C" void fn_800CA67C(void *arg0) {
             u32 rest : 28;
         } bits;
     } Flags;
-    extern Triple lbl_803ECBF0, lbl_803ECBFC;
+    extern Triple lbl_803ECBF0;
+    extern Triple lbl_803ECBFC;
     Flags f;
 
     switch (M2C_FIELD(arg0, s32 *, 0x4C)) {
@@ -515,7 +516,8 @@ void fn_800CA81C(void *arg0) {
     M2C_UNK fn_800C9F70(s32);
     void fn_800D66FC(void);
     void fn_800D63C0(s32);
-    extern Triple lbl_803ECC08, lbl_803ECC14;
+    extern Triple lbl_803ECC08;
+    extern Triple lbl_803ECC14;
 
     switch (M2C_FIELD(arg0, s32 *, 0x4C)) {
     case 0:

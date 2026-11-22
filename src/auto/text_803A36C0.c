@@ -104,10 +104,6 @@ static inline s32 StreamNext87C8(Stream87C8 *s){
  return 1;
 }
 
-#include "stdarg.h"
-
-/* .rodata 0x803DB588-0x803DB7D0 in ROM order (the lightDefault tables of fn_8039... follow) */
-
 static inline u16 SwapU16(u16 v) {
     return __lhbrx(&v, 0);
 }

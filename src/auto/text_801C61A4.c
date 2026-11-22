@@ -6,7 +6,6 @@ typedef void Ret801C8D28;
 static inline u32 CellFlags801C8958(const void *p) { return *(const u32 *)((const u8 *)p + 4); }
 
 #include "ActorSpawnVt.h"
-/* first declared in a C region of the file this was cut from: keeps C linkage */
 
 M2C_UNK fn_8037EDD0(s32, s32, s32);
 
@@ -284,8 +283,6 @@ u8 fn_8019AD50(u32 arg0);
 
 const char lbl_803C2BB0[];
 
-#include "ActorSpawnVt.h"
-
 f32 fn_8039E128(f32);
 
 #pragma cplusplus on
@@ -547,7 +544,9 @@ return M2C_FIELD(lbl_8044AF00,s32*,0x630)!=0;
 #pragma opt_common_subs off
 #pragma cplusplus on
 extern "C" s32 fn_801C6B74(void *arg0) {
-extern const f32 lbl_80573884,lbl_80573888,lbl_8057388C;
+extern const f32 lbl_80573884;
+extern const f32 lbl_80573888;
+extern const f32 lbl_8057388C;
 s32 fn_800A8A70(void*,u32);
 s32 fn_800A8AD0(void*,ReqB*,u32,void*);
 s32 fn_803767F0(void*,void*);
@@ -1027,7 +1026,8 @@ f32 fn_8039DF9C(f32,f32);
 s32 fn_8039E1C8(s32);
 extern void *lbl_8056FFBC;
 extern s32 lbl_8056FF68;
-extern const f32 lbl_80573888,lbl_80573890;
+extern const f32 lbl_80573888;
+extern const f32 lbl_80573890;
 s32 total=0;
 void *weights,*p;
 s32 bonus,base,sum;
@@ -1254,8 +1254,10 @@ extern "C" M2C_UNK fn_80142AF8(s32,s32,s16,s16,M2C_UNK);
 #pragma opt_propagation off
 
 extern "C" s32 fn_801C835C(TileSearchC835C *arg0, void *arg1, s32 arg2) {
-extern const f32 lbl_8057388C,lbl_80573888;
-extern const s16 lbl_80573898[4],lbl_805738A0[4];
+extern const f32 lbl_8057388C;
+extern const f32 lbl_80573888;
+extern const s16 lbl_80573898[4];
+extern const s16 lbl_805738A0[4];
 extern const char lbl_803C48B8[];
 f32 rect[4],left[4],right[4],pos[4];
 s16 cx,cy,lx,ly,rx,ry,bx,by;
@@ -1367,7 +1369,8 @@ fn_801C8B90(arg0);return 0;
 }
 
 extern "C" s32 fn_801C8958(void *arg0, s16 arg1, s16 arg2) {
-extern const s16 lbl_805738A8[4], lbl_805738B0[4];
+extern const s16 lbl_805738A8[4];
+extern const s16 lbl_805738B0[4];
 extern const char lbl_803C48B8[];
 void *map,*m,*obj,*entry;
 s32 idx;

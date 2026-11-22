@@ -1,4 +1,4 @@
-/* Functions from 0x8007513C to 0x800763E4, found by decomp-toolkit. */
+/* Functions from 0x8007513C to 0x80076490, found by decomp-toolkit. */
 #include "common.h"
 void *fn_803AF448(void *);
 void fn_8037D0E8(void *,s32);
@@ -41,7 +41,9 @@ M2C_FIELD(q,void**,8)=str;
 return q;
 }
 typedef union { u64 v; struct { s32 hi, lo; } i; } ScriptWord75;
-extern u8 lbl_803E8478[12], lbl_8056F028[8], lbl_8056F030[6];
+extern u8 lbl_803E8478[12];
+extern u8 lbl_8056F028[8];
+extern u8 lbl_8056F030[6];
 
 #pragma cplusplus on
 struct ObjBase {

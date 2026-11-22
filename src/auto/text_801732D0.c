@@ -1,6 +1,5 @@
 /* Functions from 0x801732D0 to 0x801746AC, a part of text_80161938.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "stdarg.h"
 
 extern void *lbl_805709A0;
 
@@ -57,7 +56,8 @@ M2C_UNK fn_80173150(void *arg0);
 
 void fn_801732D0(void *arg0) {
 
-extern void *lbl_8056FFC8,*lbl_8056FF30;
+extern void *lbl_8056FFC8;
+extern void *lbl_8056FF30;
 s32 fn_80381544(f32); M2C_UNK fn_800B167C(s32,void*); M2C_UNK fn_800B15F8(s32,void*); void fn_80171F90(void*,void*,void*,void*);
 s32 fn_8037F970(s32); s32 fn_801887C4(void);
 f32 pos[4],rot[4];
@@ -623,4 +623,3 @@ void fn_80174CD8(void *arg0);
 void fn_80174CE8(void *arg0);
 
 void fn_80174D80(void);
-

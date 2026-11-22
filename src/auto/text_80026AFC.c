@@ -38,8 +38,6 @@ extern s32 lbl_805709A0;
 
 extern s32 lbl_8056FDA0;
 
-#include "stdarg.h"
-
 typedef struct ColorVertex { f32 x,y,z; u32 color; } ColorVertex;
 
 static inline void SetSlot_800373F4(void *ctx, s32 slot) {
@@ -80,7 +78,8 @@ static inline s32 abda_swap32s(u32 x) { return ABDA_SWAP32(x); }
 
 #pragma cplusplus on
 
-extern "C" const f32 lbl_80571500, lbl_80571504;
+extern "C" const f32 lbl_80571500;
+extern "C" const f32 lbl_80571504;
 struct ObjBase {
     u8 pad[0x10];
 };
@@ -228,10 +227,6 @@ void fn_800233D8(void);
 void fn_80023640(s32 arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1);
 
 s32 fn_800241D8(void *arg0);
-
-/* Constructor uses the offset loop form. */
-
-/* Restore the surrounding C compilation state. */
 
 M2C_UNK fn_80026AFC(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
 
@@ -791,12 +786,6 @@ void fn_80028ACC(void *arg0, s32 arg1, s32 arg2) {
     fn_8039E28C(arg1);
 }
 
-/* vtable setup for lbl_803E5A20 */
-
-/* vtable setup for lbl_803E5D18 */
-
-/* vtable setup for lbl_803E5F78 */
-
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
     f32 v;
@@ -805,8 +794,6 @@ static f32 fn_80059F90(f32 arg0) {
     u = __lwbrx(&v, 0);
     return *(f32 *) &u;
 }
-
-/* vtable setup for lbl_803E6F38 */
 
 void fn_800643CC(void *arg0);
 

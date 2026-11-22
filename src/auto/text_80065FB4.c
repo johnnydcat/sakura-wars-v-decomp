@@ -16,11 +16,10 @@ extern void *lbl_803E7410[20];
 
 extern s32 lbl_8056FDA0;
 
-#include "stdarg.h"
-
 #pragma cplusplus on
 
-extern "C" const f32 lbl_80571500, lbl_80571504;
+extern "C" const f32 lbl_80571500;
+extern "C" const f32 lbl_80571504;
 
 extern "C" M2C_UNK fn_80063E80(void *, s32);
 extern "C" u8 lbl_803E7960[];
@@ -72,16 +71,6 @@ extern "C" char lbl_803B72F0[];
 extern "C" u8 lbl_803DFDC8[];
 extern "C" void *lbl_8056FD50;
 
-/* Constructor uses the offset loop form. */
-
-/* Restore the surrounding C compilation state. */
-
-/* vtable setup for lbl_803E5A20 */
-
-/* vtable setup for lbl_803E5D18 */
-
-/* vtable setup for lbl_803E5F78 */
-
 #pragma cplusplus off
 
 static f32 fn_80059F90(f32 arg0) {
@@ -92,8 +81,6 @@ static f32 fn_80059F90(f32 arg0) {
     u = __lwbrx(&v, 0);
     return *(f32 *) &u;
 }
-
-/* vtable setup for lbl_803E6F38 */
 
 #pragma cplusplus on
 struct CollisionNode80060E50 { u8 pad[0x6C]; virtual s32 test(void *,s32)=0; };
@@ -188,9 +175,7 @@ void *fn_800662E0(void *arg0, s32 arg1) {
     return arg0;
 }
 
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
-
-/* .data 0x803E7218-0x803E7460 */
+/* .data 0x803E7410-0x803E7460 */
 
 void *lbl_803E7410[20] = {
     0, 0, &fn_800662E0, &fn_803ABC60,
@@ -200,7 +185,7 @@ void *lbl_803E7410[20] = {
     &fn_80063C2C, &fn_80063C24, &fn_80063A90, 0
 };
 
-/* .rodata 0x803B7D78-0x803B7F48 */
+/* .rodata 0x803B7E90-0x803B7F48 */
 
 const u8 lbl_803B7E90[0xB8] =
     "R\0%3.2f\0G\0B\0A\0DEF/ON/OFF\0Near\0%5.2f\0Far\0Min\0Max\0Frame Num\0%d\0Line Filter\0"

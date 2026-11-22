@@ -1,4 +1,4 @@
-/* Functions from 0x80153758 to 0x801550FC, a part of text_80153758.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x80153768 to 0x801550FC, a part of text_80153758.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #pragma readonly_strings on
 #pragma pool_strings on
@@ -237,7 +237,8 @@ void fn_80165394(void*,s32,s32,s32,f32,f32);
 void fn_801654C8(void*,s32,s32,f32,f32,f32);
 void fn_80165530(void*,s32*,s32);
 f32 fn_80372FDC(void);f32 fn_80381588(s32);M2C_UNK fn_8037EDD0(void*,void*,s32);
-extern s32 lbl_8056F4E0,lbl_8056F4E4;
+extern s32 lbl_8056F4E0;
+extern s32 lbl_8056F4E4;
 extern const f32 lbl_80572F98; extern const f32 lbl_80572FA0; extern const f32 lbl_80572FA4; extern const f32 lbl_80572FA8; extern const f32 lbl_80572FAC; extern const f32 lbl_80572FB0; extern const f32 lbl_80572FB4; extern const f32 lbl_80572FB8; extern const f32 lbl_80572FBC; extern const f32 lbl_80572FC0; extern const f32 lbl_80572FD4;
 Motion80156A84 first,second,third;s32 commands[2];
 u32 next,current,old,flags;void *obj;f32 y,x,t,position,offset,x3;
@@ -330,7 +331,12 @@ void fn_801541F8(void *arg0, s32 arg1) {
     extern void *lbl_8056FFBC;
     extern const f32 lbl_80572F98; extern const f32 lbl_80572FA8; extern const f32 lbl_80572FAC; extern const f32 lbl_80572FB0; extern const f32 lbl_80572FB4; extern const f32 lbl_80572FBC;
     extern const f32 lbl_80572FD8; extern const f32 lbl_80572FDC; extern const f32 lbl_80572FE0; extern const f32 lbl_80572FE4;
-    extern s32 lbl_8056F4E8, lbl_8056F4EC, lbl_8056F4F0, lbl_8056F4F4, lbl_8056F4F8, lbl_8056F4FC;
+    extern s32 lbl_8056F4E8;
+    extern s32 lbl_8056F4EC;
+    extern s32 lbl_8056F4F0;
+    extern s32 lbl_8056F4F4;
+    extern s32 lbl_8056F4F8;
+    extern s32 lbl_8056F4FC;
     f32 fB, fA, fC, fD;
     f32 y, x;
     u32 idx;

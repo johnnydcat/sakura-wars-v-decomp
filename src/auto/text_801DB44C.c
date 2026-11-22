@@ -1,4 +1,4 @@
-/* Functions from 0x801DB44C to 0x801DED7C, found by decomp-toolkit. */
+/* Functions from 0x801DB44C to 0x801DEE7C, found by decomp-toolkit. */
 #include "common.h"
 extern void *lbl_80408070[];
 extern void *lbl_80408288[];
@@ -917,8 +917,8 @@ s32 fn_801DD798(void *arg0) {
         if ((v + 0x7FFF) / 0x10000 > 8) { \
             ok3 = 0; ok2 = 0; ok1 = 0; \
             if (v >= 0x8000) ok1 = 1; \
-            if (ok1) { okA = 1; s24 = M2C_FIELD(o,s32*,0x24); s24 = (s32)(u32)s24; s20 = M2C_FIELD(o,s32*,0x20); s20 = (s32)(u32)s20; t = s20 - s24; t = (s32)(u32)t; sg = t & SGN7E4; sg = (s32)(u32)sg; if (sg == SGN7E4) { u = t - 0x8000; u = (s32)(u32)u; ug = u & SGN7E4; ug = (s32)(u32)ug; if (sg != ug) okA = 0; } if (okA) ok2 = 1; } \
-            if (ok2) { okB = 1; r24 = M2C_FIELD(o,s32*,0x24); r24 = (s32)(u32)r24; r20 = M2C_FIELD(o,s32*,0x20); r20 = (s32)(u32)r20; t2 = r20 - r24; t2 = (s32)(u32)t2; u2 = t2 - 0x8000; u2 = (s32)(u32)u2; g2 = u2 & SGN7E4; g2 = (s32)(u32)g2; if (g2 == 0) { w2 = t2 + 0x7FFF; w2 = (s32)(u32)w2; h2 = w2 & SGN7E4; h2 = (s32)(u32)h2; if (h2 != 0) okB = 0; } if (okB) ok3 = 1; } \
+            if (ok1) { okA = 1; s24 = M2C_FIELD(o,s32*,0x24); s20 = M2C_FIELD(o,s32*,0x20); t = s20 - s24; sg = t & SGN7E4; if (sg == SGN7E4) { u = t - 0x8000; ug = u & SGN7E4; if (sg != ug) okA = 0; } if (okA) ok2 = 1; } \
+            if (ok2) { okB = 1; r24 = M2C_FIELD(o,s32*,0x24); r20 = M2C_FIELD(o,s32*,0x20); t2 = r20 - r24; u2 = t2 - 0x8000; g2 = u2 & SGN7E4; if (g2 == 0) { w2 = t2 + 0x7FFF; h2 = w2 & SGN7E4; if (h2 != 0) okB = 0; } if (okB) ok3 = 1; } \
             if (ok3) { while (v > 0x88000) v -= 0x80000; } \
         } \
         while (v > 0x8000) v -= 0x10000; \
@@ -977,7 +977,7 @@ void fn_801DD7E4(void *arg0, void *o, u32 arg2, f32 x, f32 y) {
             fB = M2C_FIELD(o, u32 *, 0x54); fB = (u32)(s32)fB;
             M2C_FIELD(o, u32 *, 0x54) = fB & ~0x80000;
             hiB = (u16)(hiA+0x8000);
-            curB = M2C_FIELD(o, s32 *, 0x20); curB = (s32)(u32)curB;
+            curB = M2C_FIELD(o, s32 *, 0x20);
             if ((curB >= loB && curB <= loB + 0x4000) || (curB >= hiB - 0x4000 && curB <= hiB)) {
                 if (!(M2C_FIELD(o, u32 *, 0x54) & 0x100000)) {
                     M2C_FIELD(o, u32 *, 0x54) = (M2C_FIELD(o, u32 *, 0x54) | 0x40500000) & ~0x200000;

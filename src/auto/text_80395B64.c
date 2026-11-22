@@ -1,9 +1,7 @@
 /* Functions from 0x80395B64 to 0x80396AC8, a part of text_80395B64.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "stdarg.h"
-
-/* .rodata 0x803DB588-0x803DB7D0 in ROM order (the lightDeollow) */
+/* .rodata 0x803DB588-0x803DB5C8 in ROM order */
 const s32 lbl_803DB588[4] = {0x0, 0x0, 0x1, 0x2};
 const s32 lbl_803DB598[8] = {0x1, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7};
 const s32 lbl_803DB5B8[4] = {0x0, 0x1, 0x2, 0x3};
@@ -26,8 +24,6 @@ void fn_80395B20(f32 *arg0, f32 *arg1);
 
 typedef union { u32 u; f32 f; } SwapWord5B64;
 static inline f32 SwapF32_5B64(f32 v) { SwapWord5B64 cv; f32 in; u32 out; in = v; out = __lwbrx(&in, 0); cv.u = out; return cv.f; }
-
-#pragma opt_common_subs off
 
 void fn_80395B64(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 count, f32 z) {
     typedef struct { s32 dst[4]; s32 src[8]; s32 op[4]; } BlendTbl;
@@ -184,7 +180,6 @@ void fn_80395B64(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
     }
 }
 
-#pragma opt_propagation off
 void fn_80396190(void *p0, void **arg1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, f32 z) {
     struct { f32 x, y, z, u, v; u32 c; } vt[4];
     f32 r[4];
@@ -339,8 +334,6 @@ void fn_80396190(void *p0, void **arg1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, 
     }
 }
 
-#pragma use_lmw_stmw on
-
 void fn_803967D4(void *arg0, void *const *arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1) {
     s32 fn_80382DEC(u32);
     void fn_80382E20(s32);
@@ -438,4 +431,3 @@ extern u8 b6[0x378];
 
 u8 lbl_80439F68[];
 u8 lbl_803DF4E0[];
-

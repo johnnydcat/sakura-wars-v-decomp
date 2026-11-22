@@ -154,7 +154,6 @@ s32 fn_800810A8(void *arg0) {
 }
 
 void fn_800810D0(void *arg0) {
-#pragma fp_contract off
  s32 fn_80095D1C(s32);
  void *fn_8007F9D4(s32,s32);
  void *fn_8007FA0C(s32,void*,s32);

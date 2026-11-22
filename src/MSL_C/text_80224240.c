@@ -1,8 +1,6 @@
 /* Functions from 0x80224240 to 0x802242C8, a part of texttext_80221E24.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "stdarg.h"
-
 f64 fn_80224240(f64 x, s32 *eptr) {
     
     s32 hx, ix, lx;
@@ -25,4 +23,3 @@ f64 fn_80224240(f64 x, s32 *eptr) {
     *(s32 *)&x = hx;
     return x;
 }
-

@@ -7,9 +7,6 @@ extern void *lbl_803FF900[];
 extern void *lbl_803FF960[];
 M2C_UNK fn_801C19C8(void *, s32);
 
-/* One row of the actor placement tables pooled in .rodata (0x1C bytes); the
-   tables of fn_8012233C and fn_80128778 are built of these. */
-
 void fn_800F0240(void);
 s32 fn_800F02DC(void);
 s32 fn_800F02E4(void);
@@ -516,7 +513,6 @@ extern "C" void fn_80134BDC(void *arg0, s32 arg1) {
     }
 }
 
-#pragma opt_propagation off
 extern "C" void fn_80134CB0(void *arg0)
 {
   u32 fn_801B2D10(void *, s32);

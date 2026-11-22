@@ -4,7 +4,6 @@
 typedef void Ret801C8D28;
 
 #include "ActorSpawnVt.h"
-/* first declared in a C region of the file this was cut from: keeps C linkage */
 
 s32 fn_8019F284(void *, s32);
 
@@ -308,8 +307,6 @@ void fn_801A21C8(void);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
-#include "ActorSpawnVt.h"
 
 f32 fn_8039E128(f32);
 
@@ -1005,4 +1002,3 @@ s32 fn_801C1074(void *arg0, void *arg1);
 s32 fn_801C113C();
 
 M2C_UNK fn_800A6B68(void *,s32,s32);
-

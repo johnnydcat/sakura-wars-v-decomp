@@ -24,8 +24,6 @@ extern const s32 lbl_803B7130[6];
 extern const char lbl_803B7268[];
 typedef struct Entry80015574 { const char *name; void *(*create)(void *); } Entry80015574;
 
-#include "stdarg.h"
-
 typedef struct Unk80015350Entry { s32 unk0, unk4; u64 unk8, unk10; } Unk80015350Entry;
 extern const Unk80015350Entry lbl_803B7148[];
 f32 fn_8037F7C4(void *);
@@ -39,7 +37,8 @@ void *memset(void *, int, unsigned long);
 
 #pragma cplusplus on
 
-extern "C" const f32 lbl_80571500, lbl_80571504;
+extern "C" const f32 lbl_80571500;
+extern "C" const f32 lbl_80571504;
 
 extern "C" u8 lbl_803E7960[];
 
@@ -669,7 +668,15 @@ s32 fn_803AB584(s32);
 void *fn_8001787C(s32);
 void *fn_80015DA8(void *,s32,s32,s32);
 extern f32 lbl_8056EC60;
-extern s32 lbl_8056EC64,lbl_8056FD10,lbl_8056FD14,lbl_8056FD18,lbl_8056FD1C,lbl_8056FD20,lbl_8056FD24,lbl_8056FD28,lbl_8056FD2C;
+extern s32 lbl_8056EC64;
+extern s32 lbl_8056FD10;
+extern s32 lbl_8056FD14;
+extern s32 lbl_8056FD18;
+extern s32 lbl_8056FD1C;
+extern s32 lbl_8056FD20;
+extern s32 lbl_8056FD24;
+extern s32 lbl_8056FD28;
+extern s32 lbl_8056FD2C;
 extern char lbl_803B72F0[];
 s32 p; void *q;
 lbl_8056FD10=0;lbl_8056FD14=0;
@@ -1021,16 +1028,6 @@ void * fn_800177AC(void *arg0);
 
 M2C_UNK fn_800177E8(void *arg0);
 
-/* Constructor uses the offset loop form. */
-
-/* Restore the surrounding C compilation state. */
-
-/* vtable setup for lbl_803E5A20 */
-
-/* vtable setup for lbl_803E5D18 */
-
-/* vtable setup for lbl_803E5F78 */
-
 #pragma cplusplus off
 
 static f32 fn_80059F90(f32 arg0) {
@@ -1041,18 +1038,6 @@ static f32 fn_80059F90(f32 arg0) {
     u = __lwbrx(&v, 0);
     return *(f32 *) &u;
 }
-
-/* vtable setup for lbl_803
-
-structNode80060E50 { u8 pad[0x6C]; 
-
-typedef struct Quat_61D18 { f32 x, y, z, w; } Quat_61D18;
-
-void fn_800643CC(void *arg0);
-
-s32 fn_80369D44(void *);
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 /* .data 0x803DFCC8-0x803DFD60 */
 void *lbl_803DFCF0[14] = {

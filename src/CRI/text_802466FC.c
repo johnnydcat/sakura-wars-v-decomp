@@ -1,19 +1,5 @@
-/* Functions from 0x802466FC to 0x80247514, a part of text_802464B0.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x802464E4 to 0x80247514, a part of text_802464B0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-
-;
-;
-;
-;
-;
-;
-;
-
-;
-;
-;
-;
-;
 
 extern u16 lbl_80412208[];
 
@@ -46,10 +32,6 @@ M2C_FIELD(*(void **)obj,void (**)(void *),0xC)(obj);
 }
 }
 }
-
-#include "stdarg.h"
-
-  ;
 
 M2C_UNK memcmp(void *arg0, void *arg1, s32 arg2);
 
@@ -131,8 +113,6 @@ s32 fn_802466FC(void *arg0) {
     }
     return 0;
 }
-
-#pragma use_lmw_stmw on
 
 s32 fn_8024676C(s32 arg0, s32 arg1, s16 *arg2, s8 *arg3, s8 *arg4, s8 *arg5, s8 *arg6, s32 *arg7, s32 *arg_sp8, s32 *arg_spC, s32 *arg_sp10) {
 s32 fn_802464E4(s32, s32, s32 *,s32 *,s32 *,s32 *,s32 *);
@@ -290,19 +270,6 @@ void fn_80247510(void) {
     void fn_80244CD8();
     fn_80244CD8();
 }
-
-/* CRI Sofdec, MPEG video: the 8x8 block decoders (fn_802609C4 and fn_80264004 intra, fn_80267624 non-intra). The coefficient
-   VLCs are MPEG-2 table B.14; the switch takes the next 8 bits, so most cases decode one or two whole codes, the
-   EOB ("10") after a coefficient included. mpv (r3): bit reader at 0x980..0x98C, VLC tables 0x990..0x9A8, scan
-   order 0x9AC, IDCT prescale 0x9B4. prm (r4): run/level/sign/length of the last code (0x0..0xC), first and last
-   scan position (0x10, 0x14), coefficients (0x1C), quantiser matrix (0x20) and scale (0x24). Returns the last
-   position, negated when the block has more than one coefficient. */
-
-/* the dequantised (forced odd) coefficient of a constant level factor f = 2 * level + 1 at prm->last */
-
-/* the same for the decoded run/level/sign in prm */
-
-/* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
 
 #pragma cplusplus on
 extern "C" {

@@ -1,12 +1,6 @@
 /* Functions from 0x80387FCC to 0x80388290, a part of text_80387FCC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-/* .rodata 0x803DB500-0x803DB588 of fn_803942C4's file */
-
-#include "stdarg.h"
-
-/* .rodata 0x803DB588-0x803DB7D0 in ROM order (the lightDeollow) */
-
 s32 fn_80387FCC(void *arg0, u8 *arg1) {
     M2C_UNK fn_8039EBF0(M2C_UNK, M2C_UNK);
     void fn_8039EBFC();
@@ -178,4 +172,3 @@ void fn_8039EBFC(void);
 
 u8 lbl_80439F68[];
 u8 lbl_803DF4E0[];
-

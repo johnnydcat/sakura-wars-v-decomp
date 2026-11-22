@@ -7,7 +7,10 @@ extern u8 lbl_8056E4A0[];
 extern u8 lbl_8056E558[];
 
 extern u8 lbl_8056D638[];
-extern f32 lbl_8056FB18,lbl_8056FB20,lbl_805758E8,lbl_805758F4;
+extern f32 lbl_8056FB18;
+extern f32 lbl_8056FB20;
+extern f32 lbl_805758E8;
+extern f32 lbl_805758F4;
 extern s32 lbl_80570AFC;
 
 extern u8 lbl_8056FB1C[4];
@@ -33,26 +36,42 @@ static inline V4M V4M_AddV(V4M a, const void *b) { V4M r; fn_803A11D0(&r.x, &a.x
 static inline void V4M_Set(V4M *d, V4M s) { f32 x = s.x, y = s.y, z = s.z, w = s.w; d->x = x; d->y = y; d->z = z; d->w = w; }
 static inline void V4M_AddTo(V4M *d, V4M s) { d->x += s.x; d->y += s.y; d->z += s.z; }
 
-/* .rodata 0x803DB500-0x803DB588 of fn_803942C4's file */
-
-extern u8 lbl_8056D570[],lbl_8056D8B8[],lbl_8056E678[];
+extern u8 lbl_8056D570[];
+extern u8 lbl_8056D8B8[];
+extern u8 lbl_8056E678[];
 f32 lbl_80439BB8[4] = { 0.5f, 0.5f, 0.5f, 1.0f };
 f32 lbl_80439BC8[4] = { 0.0f, -0.5f, 0.0f, 0.0f };
 f32 lbl_80439BD8[4] = { 0.0f, -1.0f, 0.0f, 0.0f };
 f32 lbl_80439BE8[4] = { 0.0f, 0.0f, 1.0f, 0.0f };
-extern s32 lbl_8056FB24,lbl_8056FB28,lbl_8056FB2C,lbl_8056FB30,lbl_80570AF8,lbl_80570B08,lbl_80570B0C;
+extern s32 lbl_8056FB24;
+extern s32 lbl_8056FB28;
+extern s32 lbl_8056FB2C;
+extern s32 lbl_8056FB30;
+extern s32 lbl_80570AF8;
+extern s32 lbl_80570B08;
+extern s32 lbl_80570B0C;
 
 typedef struct MeshBlock89A68 { u32 words[7]; } MeshBlock89A68;
 typedef struct MeshPart89A68 { u8 pad[7]; u8 enabled; u32 unk8, unkC, count; } MeshPart89A68;
 typedef struct AttributeEmitters8038B8B4 { s32 count; void (*emit[12])(s32,s16); } AttributeEmitters8038B8B4;
-extern s32 lbl_8056FB14, lbl_8056FB60;
+extern s32 lbl_8056FB14;
+extern s32 lbl_8056FB60;
 
 typedef struct Mesh803898D0 { u32 count, unk4; void *vertices, *colors, *texcoords, *unk14, *unk18; u32 unk1c, unk20, count24; void *items; u32 unk2c, unk30, unk34; } Mesh803898D0;
 
 extern s32 lbl_8056E500[];
 
 extern u32 lbl_8056D620[6];
-extern f32 lbl_8056FB34, lbl_8056FB38, lbl_8056FB3C, lbl_8056FB40, lbl_8056FB44, lbl_8056FB48, lbl_8056FB4C, lbl_8056FB50, lbl_8056FB58, lbl_8056FB5C;
+extern f32 lbl_8056FB34;
+extern f32 lbl_8056FB38;
+extern f32 lbl_8056FB3C;
+extern f32 lbl_8056FB40;
+extern f32 lbl_8056FB44;
+extern f32 lbl_8056FB48;
+extern f32 lbl_8056FB4C;
+extern f32 lbl_8056FB50;
+extern f32 lbl_8056FB58;
+extern f32 lbl_8056FB5C;
 extern const s32 lbl_8056FB54;
 
 extern u8 lbl_8056E420[128];
@@ -70,7 +89,6 @@ typedef struct Color4f {
     f32 b;
     f32 a;
 } Color4f;
-/* .rod ROM order) */
 
 static inline Color4f ScaleColor893C8(const Color4f *c, f32 w) { Color4f r; r.r=c->r*w; r.g=c->g*w; r.b=c->b*w; r.a=c->a*w; return r; }
 
@@ -82,7 +100,8 @@ typedef struct Color4b {
 } Color4b;
 typedef struct MaterialState89E04 { u8 unk_0[0x18]; u32 modeHi,modeLo; u8 unk_20[0x13]; u8 blend,cull; u8 unk_35[0xB]; Color4f ambient,diffuse,specular,emission; } MaterialState89E04;
 
-extern Color4b lbl_80570B04,lbl_80570B00;
+extern Color4b lbl_80570B04;
+extern Color4b lbl_80570B00;
 
 #pragma dont_inline on
 
@@ -1149,7 +1168,10 @@ void fn_8038BE18(s32 arg0,s32 arg1,s32 arg2,s32 arg3){
  void fn_80389A68(void*,s32);void fn_8038A7F0(void*,void*);
  int GXLoadPosMtxImm();int GXLoadNrmMtxImm();int GXLoadTexMtxImm();int GXSetCurrentMtx();void GXInvalidateVtxCache(void);
  void fn_80388CC8(void);void fn_80388CDC(void);void fn_8038B8B4();
- extern s32 lbl_80570AF4,lbl_80570B14,lbl_80570B18,lbl_80570B1C;
+ extern s32 lbl_80570AF4;
+ extern s32 lbl_80570B14;
+ extern s32 lbl_80570B18;
+ extern s32 lbl_80570B1C;
  extern u8 lbl_8056D8B8[];
  Mesh803898D0 mesh;
  f32 world[12],normal[12],texture[12];
@@ -1414,8 +1436,10 @@ void fn_8038C7AC(const void *arg0, const void *arg1) {
  extern f32 lbl_8056DC08[14];
  extern u8 lbl_8056E558[96];
  extern s32 lbl_8056E500[];
- extern f32 lbl_80439BD8[4],lbl_80439BE8[4];
- extern f32 lbl_8056FB64,lbl_8056FB68;
+ extern f32 lbl_80439BD8[4];
+ extern f32 lbl_80439BE8[4];
+ extern f32 lbl_8056FB64;
+ extern f32 lbl_8056FB68;
  f32 scale,limit,angle,one,value,neg,ratio,length,dot;
  fn_8039E528(lbl_8056DC08,arg1);
  fn_803A1100(lbl_8056DC08+4,(f32*)(lbl_8056E558+0x50));
@@ -1450,7 +1474,8 @@ void fn_8038C8B4(void *arg0, void *arg1, u8 *arg2) {
  f32 fn_803A10FC(const f32*,const f32*);
  extern Color4b lbl_8056FB6C;
  extern u32 lbl_8056FB70;
- extern s32 lbl_8056FB78[2],lbl_8056FB80[2];
+ extern s32 lbl_8056FB78[2];
+ extern s32 lbl_8056FB80[2];
  extern u32 lbl_80570AF0;
  extern u8 lbl_8056D8B8[];
  extern f32 lbl_8056DC08[14];
@@ -1687,7 +1712,10 @@ void fn_8038E4B0(u8*,const u8*,u8*);
 void fn_8038C8B4();
 
 extern u32 lbl_80570AF0;
-extern s32 lbl_8056FB10, lbl_80570B34, lbl_80570B2C, lbl_80570B30;
+extern s32 lbl_8056FB10;
+extern s32 lbl_80570B34;
+extern s32 lbl_80570B2C;
+extern s32 lbl_80570B30;
 s32 mode=0;
 u32 type;
 lbl_80570AF0=type=*arg0>>28;

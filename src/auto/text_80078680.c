@@ -1,4 +1,4 @@
-/* Functions from 0x80078680 to 0x80078960, a part of text_80076DB4.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x80078680 to 0x80078A28, a part of text_80076DB4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 void *fn_80078824(void *arg0, s32 arg1);
 extern void *lbl_803E86D0[];

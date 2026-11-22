@@ -5,21 +5,9 @@ s32 fn_80272BE8();
 
 s32 fn_8027E748(s32, s32);
 
-#include "stdarg.h"
-
 s32 fn_80230D1C(void *arg0);
 
 void fn_802316D0(void *arg0,s32 arg1);
-
-/* CRI Sofdec, MPEG video: the 8x8 block decoders (fn_802609C4 and fn_80264004 intra, fn_80267624 non-intr
-
-/* the dequantised (forced odd) coefficient of a const */
-
-/* the same for the decoded run/level/sign in prm */
-
-/* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
-
-/* sfadxt's .rodata: its handler table (the pool base of the file's literals) er */
 
 s32 fn_8026E334(const void *input);
 
@@ -341,7 +329,7 @@ void fn_80280CD4(s32 arg0, s32 arg1, s32 arg2);
 
 s32 fn_80280CE4(s32 arg0, s32 arg1);
 
-/* .rodata of this file (0x803D17E0-0x803D1870),eir extern declarations */
+/* .rodata of this file (0x803D17E8-0x803D1828), in ROM order; after the code so that the functions see only their extern declarations */
 
 const void *const lbl_803D17E8[16] = {
     (const void *)fn_8026F7C4, (const void *)fn_8026F7CC, (const void *)fn_8026F7D4, (const void *)fn_8026F888,
@@ -349,4 +337,3 @@ const void *const lbl_803D17E8[16] = {
     (const void *)fn_8026F9DC, (const void *)fn_8026FA54, (const void *)fn_8026FA60, (const void *)fn_8026FA6C,
     (const void *)fn_8026FA78, (const void *)fn_8026FA84, 0, 0
 };
-

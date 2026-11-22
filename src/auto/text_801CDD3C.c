@@ -2,7 +2,6 @@
 #include "common.h"
 
 #include "ActorSpawnVt.h"
-/* first declared in a C region of the file this was cut from: keeps C linkage */
 
 extern void *lbl_8056FF88;
 
@@ -245,8 +244,6 @@ static void fn_80197728(void *arg0) {
 #pragma cplusplus on
 
 extern "C" const char lbl_803C2BB0[];
-
-#include "ActorSpawnVt.h"
 
 extern "C" void fn_801B3A84(void *arg0, s32 arg1);
 

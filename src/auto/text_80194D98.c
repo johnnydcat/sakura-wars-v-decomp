@@ -367,8 +367,6 @@ M2C_UNK fn_8019A2F0(void *arg0, s32 arg1);
 
 const char lbl_803C2BB0[];
 
-#include "ActorSpawnVt.h"
-
 #pragma cplusplus on
 
 extern "C" void fn_801B3A84(void *arg0, s32 arg1);
@@ -376,4 +374,3 @@ extern "C" void fn_801B3A84(void *arg0, s32 arg1);
 extern "C" s32 lbl_8056FF6C;
 
 s32 fn_801C113C(void *);
-

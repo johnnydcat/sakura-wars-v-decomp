@@ -2,10 +2,6 @@
 /* Functions from 0x80227004 to 0x80227F88, a part of text_80224880.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "stdarg.h"
-
-#pragma pool_strings on
-
 typedef struct TRKMessageBuffer {
     /* 0x000 */ s32 isInUse;
     /* 0x004 */ u8 data[0x888];

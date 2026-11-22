@@ -114,7 +114,8 @@ extern Triple lbl_803ECFAC;
 
 #pragma cplusplus on
 extern "C" {
-extern const f32 lbl_80571F90,lbl_80571F94;
+extern const f32 lbl_80571F90;
+extern const f32 lbl_80571F94;
 extern const char lbl_803B9B58[];
 extern Triple lbl_803C9750;
 void *fn_8000D760(s32);
@@ -231,14 +232,14 @@ void fn_800C05D8(void *arg0, s32 arg1, s32 arg2, u32 arg3) {
     M2C_FIELD(arg0, s32 *, 0x74) = (arg1 << 0x10) / 360;
 }
 
-#pragma opt_strength_reduction off
 
 void fn_800C0658(void *arg0) {
 s32 fn_8000D7B8(s32);
 M2C_UNK fn_800BF56C(void*);
 s32 fn_800C0DF0(void*,f32*,f32*,f32*);
 f32 fn_8039DFA8(s32); f32 fn_8039DFF4(s32);
-extern const f32 lbl_80571F48,lbl_80571F4C;
+extern const f32 lbl_80571F48;
+extern const f32 lbl_80571F4C;
 extern const f64 lbl_80571F50;
 QuadVertex v[2];
 PointC0658 corners[4];
@@ -301,7 +302,10 @@ M2C_FIELD(arg0,f32*,0x84)=0.0f;fn_800BF56C(arg0);
 void fn_800C0A58(void *arg0) {
  
     extern const f32 lbl_80571F4C;
-    extern const f32 lbl_80571F58, lbl_80571F5C, lbl_80571F60, lbl_80571F64;
+    extern const f32 lbl_80571F58;
+    extern const f32 lbl_80571F5C;
+    extern const f32 lbl_80571F60;
+    extern const f32 lbl_80571F64;
     f32 f2;
     f32 f24;
     s32 off;
@@ -381,7 +385,8 @@ s32 fn_800C0DF0(void *arg0, f32 *p, f32 *d, f32 *out);
 
 s32 fn_800C0DF0(void *arg0, f32 *p, f32 *d, f32 *out) {
     M2C_UNK fn_800179FC(s32, void *, ...);
-    extern const f32 lbl_80571F48, lbl_80571F4C;
+    extern const f32 lbl_80571F48;
+    extern const f32 lbl_80571F4C;
 
     typedef struct { f32 x, y; } Pt;
     Pt tmp;

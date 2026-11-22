@@ -1,4 +1,4 @@
-/* Functions from 0x80081320 to 0x80081BB4, a part of text_80080D2C.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x80081320 to 0x80081C60, a part of text_80080D2C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 void fn_800814D8(void *arg0);
 void fn_80081504(void *arg0);

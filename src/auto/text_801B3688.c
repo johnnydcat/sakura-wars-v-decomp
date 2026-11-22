@@ -2,7 +2,6 @@
 #include "common.h"
 
 #include "ActorSpawnVt.h"
-/* first declared in a C region of the file this was cut from: keeps C linkage */
 
 s32 fn_8001BB14(s32);
 
@@ -272,8 +271,6 @@ extern "C" s32 lbl_8056FFD0;
 
 const char lbl_803C2BB0[];
 
-#include "ActorSpawnVt.h"
-
 EmbeddedAt14 * fn_801B2EB4(EmbeddedAt14 *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
 
 void fn_801B3080(void *arg0, f32 delta);
@@ -521,7 +518,6 @@ M2C_FIELD(M2C_FIELD(mgr,void**,0x120),u16*,0x42)=(u64)state&0xFFFF;
 }
 }
 }
-#pragma opt_lifetimes off
 extern "C" M2C_UNK fn_801B3DF0(void *arg0) {
 u32 fn_8000FCE0(void);
 void fn_8000FB90(u32);
@@ -715,8 +711,6 @@ void fn_801B444C(void *arg0, s32 arg1, f32 farg0) {
 
 #include "Actor801CD6E4.h"
 
-/* fn_801B49EC (ldscript.tpl alias) is defined by text_801B447C.c */
-
 M2C_UNK fn_8001B480(void *, s32, s32, s32);
 
 #pragma cplusplus on
@@ -726,4 +720,3 @@ f32 fn_80381588(u32);
 extern "C" s32 lbl_8056FF6C;
 
   /* 0x80406AE0: defined by text_801B447C.c */
-

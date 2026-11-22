@@ -1,4 +1,4 @@
-/* Functions from 0x80202280 to 0x802055AC, a part of text_80200D74.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x80202280 to 0x80205688, a part of text_80200D74.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 extern void *lbl_8040A260[];
 extern void *lbl_8040A394[];
