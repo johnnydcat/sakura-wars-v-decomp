@@ -4,6 +4,7 @@
 #include "cls/Obj80403330.h"
 #include "cls/Obj803EC724.h"
 #include "cpp/Obj803DF4E0.hpp"
+#include "cls/S801C8D28.h"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -168,6 +169,8 @@ struct T_8015EFD8_17 { T_8015EFD8_17_MEMBERS };
     void *f0; \
     void *f4;
 struct T_8015EFD8_18 { T_8015EFD8_18_MEMBERS };
+#include "cls/Obj80402D58.h"
+#include "cls/Obj80407188.h"
 
 typedef struct { u32 v[4]; } UIInitVec;
 typedef struct { u32 v[8]; } UIInitColors;
@@ -369,8 +372,8 @@ void fn_8015F3C8(Obj80402ED0 *arg0) {
         switch(arg0->f34) {
         case 0:
             p=arg0->f38;
-            if(M2C_FIELD(p,u32 *,4)&0x80000000) break;
-            if(!fn_8015F510(arg0,M2C_FIELD(p,void **,0x3C))) {
+            if(((Obj80407188 *)p)->f4&0x80000000) break;
+            if(!fn_8015F510(arg0,((void *)((Obj80407188 *)p)->f3C))) {
                 arg0->f4|=0x40000000;
                 return;
             }
@@ -802,6 +805,24 @@ void fn_801606E4(Obj80403330 *arg0) {
 }
 #pragma pop
 
+typedef struct T80160744_e {
+    u8 p0[0x74];
+    s16 f74;
+    u8 p76[0x2E];
+    s32 fA4;
+} T80160744_e;
+typedef struct T80160744_p {
+    u8 p0[0x6C];
+    s16 f6C;
+    s16 f6E;
+    u8 p70[0x2];
+    s16 f72;
+    s16 f74;
+} T80160744_p;
+typedef struct T80160744_e_2 {
+    u8 p0[0x28];
+    void *f28;
+} T80160744_e_2;
 void fn_80160744(Obj80403330 *arg0) {
 UIInitColors colors;
 UIInitVec vec;
@@ -840,15 +861,15 @@ fn_8014B938(arg0,lbl_80403020);
 bool valid=fn_801CC084(((T_lbl_8056FFBC_f68 *)current)->f94)==0;
 if(valid) {
 n=fn_80161574(arg0,arg0->f198);
-if(n<0) {s32 off,i; for(i=0,off=0;i<5;i++,off+=4) {fn_80165394(M2C_FIELD((u8*)arg0->f60+off, void **, 0x28), 0x1C, 0, -1, 0.0f, 0.0f);}}
-else {s32 off,i; for(i=0,off=0;i<5;i++,off+=4) {fn_80165394(M2C_FIELD((u8*)arg0->f60+off, void **, 0x28), (i <= n ? 0x1D : 0x1E), 0, -1, 0.0f, 0.0f);}}
-} else {s32 off,i; for(i=0,off=0;i<5;i++,off+=4) {fn_80165394(M2C_FIELD((u8*)arg0->f60+off, void **, 0x28), 0x1C, 0, -1, 0.0f, 0.0f);}}
+if(n<0) {s32 off,i; for(i=0,off=0;i<5;i++,off+=4) {fn_80165394(((T80160744_e_2 *)((u8*)arg0->f60+off))->f28, 0x1C, 0, -1, 0.0f, 0.0f);}}
+else {s32 off,i; for(i=0,off=0;i<5;i++,off+=4) {fn_80165394(((T80160744_e_2 *)((u8*)arg0->f60+off))->f28, (i <= n ? 0x1D : 0x1E), 0, -1, 0.0f, 0.0f);}}
+} else {s32 off,i; for(i=0,off=0;i<5;i++,off+=4) {fn_80165394(((T80160744_e_2 *)((u8*)arg0->f60+off))->f28, 0x1C, 0, -1, 0.0f, 0.0f);}}
 break;
 case 1:fn_8000ECA8(lbl_803C0628+0xB2);fn_8014B938(arg0,lbl_804030C8);break;
 case 2:fn_8000ECA8(lbl_803C0628+0xDE);fn_8014B938(arg0,lbl_804030C8);break;
 case 3:fn_8000ECA8(lbl_803C0628+0x107);fn_8014B938(arg0,lbl_80403138);break;
 }
-if(M2C_FIELD(((void *)arg0->f198), s32 *, 0xA4) &4) {fn_80165394(((T_8015EFD8_12 *)arg0->f60)->f14, 0x1F, 0, -1, 0.0f, 0.0f);}
+if(((T80160744_e *)arg0->f198)->fA4 &4) {fn_80165394(((T_8015EFD8_12 *)arg0->f60)->f14, 0x1F, 0, -1, 0.0f, 0.0f);}
 else {p=((T_8015EFD8_12 *)arg0->f60)->f14;((Obj80403420 *)p)->fF0&=~0x8000;}
 fn_8016119C(arg0);fn_80161108(arg0);
 n=fn_8019F464((u8*)lbl_8056FFBC+0x64,((s32)((Obj80403420 *)((void *)arg0->f198))->f90));
@@ -885,20 +906,20 @@ fn_80164F2C(((T_8015EFD8_12 *)arg0->f60)->f0,arg0->f194,index);
 fn_8014BD84(arg0,2);fn_8014BE10(arg0,1);
 colors=*(const UIInitColors*)lbl_803C0608;
 fn_800B7980(((void *)((T_8015EFD8_17 *)arg0->f70)->f0),colors.v,colors.v+2,colors.v+4,colors.v+6);
-M2C_FIELD(((T_8015EFD8_18 *)arg0->f68)->f0, s32 *, 0x1C)=((T_8015EFD8_17 *)arg0->f70)->f0;
-M2C_FIELD(((T_8015EFD8_18 *)arg0->f68)->f4, s32 *, 0x1C)=((T_8015EFD8_17 *)arg0->f70)->f0;
+((Obj80402D58 *)((T_8015EFD8_18 *)arg0->f68)->f0)->f1C=((T_8015EFD8_17 *)arg0->f70)->f0;
+((Obj80402D58 *)((T_8015EFD8_18 *)arg0->f68)->f4)->f1C=((T_8015EFD8_17 *)arg0->f70)->f0;
 p=((void *)arg0->f198);
-n=M2C_FIELD(p, s16 *, 0x6C);
+n=((T80160744_p *)p)->f6C;
 if(n<=0) ratio=0.0f;
-else { s32 total=M2C_FIELD(p, s16 *, 0x6E);denom=fn_80381560(n);ratio=fn_80381560(total)/denom;
+else { s32 total=((T80160744_p *)p)->f6E;denom=fn_80381560(n);ratio=fn_80381560(total)/denom;
 if(ratio>1.0f)ratio=1.0f;
 if(ratio<0.0f)ratio=0.0f;
 }
 fn_8015D1F0(((T_8015EFD8_18 *)arg0->f68)->f0,0xC9,((void *)arg0->f198),ratio);
 p=((void *)arg0->f198);
-n=M2C_FIELD(p, s16 *, 0x72);
+n=((T80160744_p *)p)->f72;
 if(n<=0) ratio=0.0f;
-else { s32 total=M2C_FIELD(p, s16 *, 0x74);denom=fn_80381560(n);ratio=fn_80381560(total)/denom;
+else { s32 total=((T80160744_p *)p)->f74;denom=fn_80381560(n);ratio=fn_80381560(total)/denom;
 if(ratio>1.0f)ratio=1.0f;
 if(ratio<0.0f)ratio=0.0f;
 }
@@ -914,7 +935,7 @@ fn_801652EC(((T_8015EFD8_12 *)arg0->f60)->f0,((T_8015EFD8_18 *)arg0->f68)->f4,in
 if(arg0->f48==2) {
 color=0xFF646464;
 if(((T_lbl_8056FFBC *)lbl_8056FFBC)->f2F84!=0)color=-1;
-if(M2C_FIELD(((void *)arg0->f198), s16 *, 0x74)<((T_lbl_8056FFBC *)lbl_8056FFBC)->f50->fBE) {
+if(((T80160744_e *)arg0->f198)->f74<((T_lbl_8056FFBC *)lbl_8056FFBC)->f50->fBE) {
 color=0xFF646464;p=((T_8015EFD8_12 *)arg0->f60)->f44;((Obj80403420 *)p)->f128|=0x4000;
 } else {
 arg0->f4|=2;p=((T_8015EFD8_12 *)arg0->f60)->f44;((Obj80403420 *)p)->f128&=0xBFFF;

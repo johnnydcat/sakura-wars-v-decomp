@@ -1,6 +1,21 @@
 /* Functions from 0x800BF600 to 0x800BFEDC, a part of text_800BC65C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803EC888.h"
+/* structs of this unit (struct conversion, hgen) */
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_8043B210 T_lbl_8043B210;
+typedef struct T_fn_800BFCB8_p T_fn_800BFCB8_p;
+#define T_lbl_8043B210_MEMBERS \
+    u8 p0[0x44]; \
+    f32 f44;
+struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
+#define T_fn_800BFCB8_p_MEMBERS \
+    u8 p0[0x5A0]; \
+    s32 f5A0; \
+    s32 f5A4; \
+    s32 f5A8; \
+    s32 f5AC;
+struct T_fn_800BFCB8_p { T_fn_800BFCB8_p_MEMBERS };
 extern const char lbl_803B9770[];
 extern void *lbl_803EC8D0[];
 
@@ -120,6 +135,13 @@ void fn_800BF724(Obj803EC8D0 *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f3
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
+typedef struct T800BF750_e {
+    u8 p0[0x5A0];
+    s32 f5A0;
+    s32 f5A4;
+    s32 f5A8;
+    s32 f5AC;
+} T800BF750_e;
 void fn_800BF750(void *arg0) {
  s32 fn_8000D7B8(s32);
  M2C_UNK fn_800179FC(s32,void *,...);
@@ -184,22 +206,33 @@ s32 next;
  vertex->v=(vmax-v)*((y-top)/(self->f48-top))+v;
  vertex->color=0xffffffff;
  }
- M2C_FIELD(((u8 *)((Obj803EC8D0 *)self)->f8C)+offset,s32*,0x5a0)=255;
- M2C_FIELD(((u8 *)((Obj803EC8D0 *)self)->f8C)+offset,s32*,0x5a4)=255;
- M2C_FIELD(((u8 *)((Obj803EC8D0 *)self)->f8C)+offset,s32*,0x5a8)=255;
- M2C_FIELD(((u8 *)((Obj803EC8D0 *)self)->f8C)+offset,s32*,0x5ac)=255;
+ ((T800BF750_e *)(((u8 *)((Obj803EC8D0 *)self)->f8C)+offset))->f5A0=255;
+ ((T800BF750_e *)(((u8 *)((Obj803EC8D0 *)self)->f8C)+offset))->f5A4=255;
+ ((T800BF750_e *)(((u8 *)((Obj803EC8D0 *)self)->f8C)+offset))->f5A8=255;
+ ((T800BF750_e *)(((u8 *)((Obj803EC8D0 *)self)->f8C)+offset))->f5AC=255;
  }
  fn_800BF56C(self);
 }
 #pragma global_optimizer reset
 
+typedef struct T800BFA74_a_elem {
+    u8 p0[0x5A0];
+    s32 f5A0;
+    s32 f5A4;
+    u8 p5A8[0x8];
+} T800BFA74_a_elem;
+typedef struct T800BFA74_e {
+    u8 p0[0x5A0];
+    s32 f5A0;
+    s32 f5A4;
+} T800BFA74_e;
 void fn_800BFA74(Obj803EC8D0 *arg0) {
 u32 __cvt_fp2unsigned(f32);
 f32 fn_80381588(s32);
 s32 a,b,offset,done,i;
 f32 x,y,denom;
 done=0; i=0; offset=0;
-arg0->f90=arg0->f60*((f32)(u32)lbl_8043B210[0]*M2C_FIELD(lbl_8043B210,f32*,0x44))+arg0->f90;
+arg0->f90=arg0->f60*((f32)(u32)lbl_8043B210[0]*((T_lbl_8043B210 *)lbl_8043B210)->f44)+arg0->f90;
 while(i<arg0->f88) {
 denom=fn_80381588(arg0->f80);
 x=1.0f-(arg0->f90-fn_80381588(i))/denom;
@@ -213,11 +246,11 @@ if(1.0f<y) y=1.0f;
 a=__cvt_fp2unsigned(255.0f*((3.0f-2.0f*x)*(x*x)));
 b=__cvt_fp2unsigned(255.0f*((3.0f-2.0f*y)*(y*y)));
 if(arg0->f84==0) {
-M2C_FIELD(((u8 *)arg0->f8C)+offset,s32*,0x5A0)=a;
-M2C_FIELD(((u8 *)arg0->f8C)+offset,s32*,0x5A4)=b;
+((T800BFA74_e *)(((u8 *)arg0->f8C)+offset))->f5A0=a;
+((T800BFA74_e *)(((u8 *)arg0->f8C)+offset))->f5A4=b;
 } else {
-M2C_FIELD(((u8 *)arg0->f8C)+(arg0->f88-1-i)*0x5B0,s32*,0x5A0)=b;
-M2C_FIELD(((u8 *)arg0->f8C)+(arg0->f88-1-i)*0x5B0,s32*,0x5A4)=a;
+((T800BFA74_a_elem *)arg0->f8C)[(arg0->f88-1-i)].f5A0=b;
+((T800BFA74_a_elem *)arg0->f8C)[(arg0->f88-1-i)].f5A4=a;
 }
 offset+=0x5B0; i++;
 }
@@ -241,13 +274,13 @@ fn_8036E4CC(3,1);
 fn_8036E564(arg0->f34);
 for(i=0,offset=0;i<arg0->f88;offset+=0x5B0,i++){
 p=(u8*)arg0->f8C+offset;
-a=fn_800BF5A0(arg0,M2C_FIELD(p,s32*,0x5A8),M2C_FIELD(p,s32*,0x5A0),255);
+a=fn_800BF5A0(arg0,((T_fn_800BFCB8_p *)p)->f5A8,((T_fn_800BFCB8_p *)p)->f5A0,255);
 p=(u8*)arg0->f8C+offset;
-b=fn_800BF5A0(arg0,M2C_FIELD(p,s32*,0x5AC),M2C_FIELD(p,s32*,0x5A4),255);
+b=fn_800BF5A0(arg0,((T_fn_800BFCB8_p *)p)->f5AC,((T_fn_800BFCB8_p *)p)->f5A4,255);
 p=(u8*)arg0->f8C+offset;
-M2C_FIELD(p,s32*,0x5A8)=M2C_FIELD(p,s32*,0x5A0);
+((T_fn_800BFCB8_p *)p)->f5A8=((T_fn_800BFCB8_p *)p)->f5A0;
 p=(u8*)arg0->f8C+offset;
-M2C_FIELD(p,s32*,0x5AC)=M2C_FIELD(p,s32*,0x5A4);
+((T_fn_800BFCB8_p *)p)->f5AC=((T_fn_800BFCB8_p *)p)->f5A4;
 if(a || b){
 base=(VoiceEntry18*)((u8*)arg0->f8C+offset);
 for(n=0;n<30;n++){

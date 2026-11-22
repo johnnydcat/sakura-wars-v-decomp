@@ -1,14 +1,6 @@
 /* Functions from 0x801DEE7C to 0x801DF408 (incl. its static initialiser fn_801DF368, was text_801DF368.c). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S801DEE7C: first parameter of fn_801DEE7C */
-#define S801DEE7C_MEMBERS \
-    u8 p0[0xBC]; \
-    f32 fBC; \
-    f32 fC0; \
-    f32 fC4; \
-    f32 fC8;
-typedef struct S801DEE7C { S801DEE7C_MEMBERS } S801DEE7C;
 /* S801DF114: first parameter of fn_801DF114 */
 #define S801DF114_MEMBERS \
     u8 p0[0x4]; \
@@ -30,6 +22,7 @@ typedef struct S801DF164 { S801DF164_MEMBERS } S801DF164;
     u8 p0[0x4]; \
     u32 f4;
 typedef struct Obj80408440 { Obj80408440_MEMBERS } Obj80408440;
+#include "cls/Obj803EAB08.h"
 /* .sdata2 names of the command table lbl_804083F0 */
 const char lbl_80573E30[6] = "start";
 const char lbl_80573E38[5] = "stop";
@@ -84,10 +77,10 @@ void *fn_801DEE7C(Obj801DEE7C *arg0, s32 arg1) {
     b = lbl_80573E50;
     c = lbl_80573E54;
     d = lbl_80573E58;
-    M2C_FIELD(arg0, f32 *, 0xBC) = a;
-    M2C_FIELD(arg0, f32 *, 0xC0) = b;
-    M2C_FIELD(arg0, f32 *, 0xC4) = c;
-    M2C_FIELD(arg0, f32 *, 0xC8) = d;
+    arg0->bc = a;
+    arg0->c0 = b;
+    arg0->c4 = c;
+    arg0->c8 = d;
     fn_800BB240(arg0->sub, "@fs25:@fs24:@fm0:@fa1:@dc0:@lm3:@la1:", c, b, a);
     fn_8009518C(arg0, (void *)lbl_804083F0);
     return arg0;

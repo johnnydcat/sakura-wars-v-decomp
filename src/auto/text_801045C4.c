@@ -69,8 +69,28 @@ typedef struct Obj803FAA60 { Obj803FAA60_MEMBERS } Obj803FAA60;
     f32 fC4; \
     f32 fC8; \
     u8 pCC[0x3A0]; \
-    struct Obj803FAA60_f4C_f46C *f46C;
+    Obj803FAA60_f4C_f46C *f46C;
 typedef struct Obj803FAAC0 { Obj803FAAC0_MEMBERS } Obj803FAAC0;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
+typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
+typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
+#define T_lbl_8056FFBC_MEMBERS \
+    u8 p0[0x68]; \
+    void *f68; \
+    u8 p6C[0xB48]; \
+    s32 fBB4;
+struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
+#define T_lbl_8056FFC8_MEMBERS \
+    u8 p0[0x50]; \
+    f32 f50; \
+    u8 p54[0x8]; \
+    struct T_lbl_8056FFC8_f5C *f5C;
+struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
+#define T_lbl_8056FFC8_f5C_MEMBERS \
+    u8 p0[0x18]; \
+    u32 f18;
+struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
 extern const f32 lbl_80572618;
 extern const f32 lbl_8057261C;
 extern const f32 lbl_80572620;
@@ -275,7 +295,7 @@ M2C_UNK fn_801047E0(Obj803FAAC0 *arg0, s32 arg1) {
             p->fC8 = arg0->fC8;
             p->fA4 |= 0x02000000;
             p->fB0 |= 0x40;
-            fn_803A1240((void *) sp8, (void *) ((s32) M2C_FIELD(lbl_8056FFBC, void **, 0x68) + 0xBC), (void *) ((s32) arg0 + 0xBC));
+            fn_803A1240((void *) sp8, (void *) ((s32) ((T_lbl_8056FFBC *)lbl_8056FFBC)->f68 + 0xBC), (void *) ((s32) arg0 + 0xBC));
             sp8[1] = lbl_80572624;
             fn_803A1100(sp8, sp8);
             temp_r3 = fn_801045C4(sp8);
@@ -313,7 +333,7 @@ void fn_80104918(Obj803FAA60 *arg0) {
     s32 r;
 
     fn_8019667C();
-    q = M2C_FIELD(lbl_8056FFBC, s32 *, 0xBB4);
+    q = ((T_lbl_8056FFBC *)lbl_8056FFBC)->fBB4;
     r = arg0->f4C->f46C;
     if (q == 0 || r == 0) {
         return;
@@ -394,10 +414,10 @@ void fn_80104B28(Obj803FA9A8 *arg0) {
     Obj80406808 *temp_r3;
 
     fn_803ABC68(arg0);
-    if ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000) {
+    if ((((T_lbl_8056FFC8 *)lbl_8056FFC8)->f5C->f18 & 0x0ED00000) == 0x0ED00000) {
         var_f1 = lbl_80572624;
     } else {
-        var_f1 = M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
+        var_f1 = ((T_lbl_8056FFC8 *)lbl_8056FFC8)->f50;
     }
     arg0->f74 += var_f1;
     if (arg0->f78 == 0 && arg0->f74 > lbl_80572628) {

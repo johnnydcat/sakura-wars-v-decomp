@@ -6,10 +6,25 @@
     u8 p0[0x4]; \
     void *f4; \
     u8 p8[0x20]; \
-    void *f28; \
-    void *f2C; \
+    struct Obj803E5CD8_f28 *f28; \
+    struct Obj803E5CD8_f2C *f2C; \
     s32 f30;
 typedef struct Obj803E5CD8 { Obj803E5CD8_MEMBERS } Obj803E5CD8;
+/* pointee structs (pointer analysis, s58) */
+typedef struct Obj803E5CD8_f28 Obj803E5CD8_f28;
+typedef struct Obj803E5CD8_f2C Obj803E5CD8_f2C;
+#define Obj803E5CD8_f28_MEMBERS \
+    u8 p0[0x54]; \
+    u16 f54; \
+    u16 f56;
+struct Obj803E5CD8_f28 { Obj803E5CD8_f28_MEMBERS };
+#define Obj803E5CD8_f2C_MEMBERS \
+    u32 f0; \
+    u32 f4; \
+    u32 f8; \
+    f32 fC; \
+    u32 f10;
+struct Obj803E5CD8_f2C { Obj803E5CD8_f2C_MEMBERS };
 extern void *lbl_803E5CD8[16];
 
 M2C_UNK fn_8039E338(s32,s32,s32);
@@ -111,21 +126,21 @@ s32 fn_800417C0(void) {
 
 void fn_800417C8(Obj803E5CD8 *arg0){
  s32 divisor;
- void *header=arg0->f28;
- s32 count=M2C_FIELD(header,u16 *,0x54);
+ Obj803E5CD8_f28 *header=arg0->f28;
+ s32 count=header->f54;
  s32 equal, delta;
  u32 a,b;
- void *p;
+ Obj803E5CD8_f2C *p;
  if(count>1U){
  p=arg0->f2C;
  divisor=count-1;
- a=M2C_FIELD(p,u32 *,4);
- b=M2C_FIELD(p,u32 *,8);
+ a=p->f4;
+ b=p->f8;
  equal=ABDA_SWAP32(a)==ABDA_SWAP32(b);
  if(equal) divisor=count;
  if(equal) delta=0x10000;
  else delta=ABDA_SWAP32(b)-ABDA_SWAP32(a);
- arg0->f30=ABDA_SWAP32(a)+delta*M2C_FIELD(header,u16 *,0x56)/divisor;
+ arg0->f30=ABDA_SWAP32(a)+delta*header->f56/divisor;
  }
 }
 
@@ -139,9 +154,9 @@ void fn_8039E9C0(void *,void *,s32);
 void fn_8039EA04(void *,void *,s32);
 Vec4_8003EB0C v, a,b,c;
 f32 scale,sine,cosine;
-scale=farg0*SwapF32p_8004747C(&M2C_FIELD(arg0->f2C,f32*,0xC));
-if(abda_swap32s(M2C_FIELD(arg0->f2C,u32*,0x10))) {
-switch(abda_swap32s(M2C_FIELD(arg0->f2C,u32*,0))) {
+scale=farg0*SwapF32p_8004747C(&((Obj803E5CD8_f2C *)arg0->f2C)->fC);
+if(abda_swap32s(((Obj803E5CD8_f2C *)arg0->f2C)->f10)) {
+switch(abda_swap32s(((Obj803E5CD8_f2C *)arg0->f2C)->f0)) {
 case 0:
 fn_8039E97C(arg1,arg1,arg0->f30);
 ((u32*)&a)[2]=0; ((u32*)&a)[0]=0; ((u32*)&a)[1]=0; ((u32*)&a)[3]=0; a.z=scale;
@@ -158,7 +173,7 @@ fn_8039E338((s32)arg1,(s32)arg1,(s32)&c); break;
 } else {
 sine=scale*fn_8039DFA8(arg0->f30);
 cosine=scale*fn_8039DFF4(arg0->f30);
-switch(abda_swap32s(M2C_FIELD(arg0->f2C,u32*,0))) {
+switch(abda_swap32s(((Obj803E5CD8_f2C *)arg0->f2C)->f0)) {
 case 0: v.x=0.0f; v.y=sine; v.z=cosine; v.w=1.0f; break;
 case 1: v.x=sine; v.y=0.0f; v.z=cosine; v.w=1.0f; break;
 case 2: v.x=cosine; v.y=sine; v.z=0.0f; v.w=1.0f; break;

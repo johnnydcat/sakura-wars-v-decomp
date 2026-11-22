@@ -1,6 +1,43 @@
 /* Functions from 0x80078A28 to 0x80079480, found by decomp-toolkit. */
 #include "common.h"
 #include "cls/Obj803EAB08.h"
+#include "cls/S80362BB0.h"
+/* structs of this unit (struct conversion, hgen) */
+/* pointee structs (pointer analysis, s58) */
+typedef struct S80362BB0_f120 S80362BB0_f120;
+typedef struct T_lbl_803E87C8 T_lbl_803E87C8;
+#define S80362BB0_f120_MEMBERS \
+    u8 p0[0x4D]; \
+    u8 f4D;
+struct S80362BB0_f120 { S80362BB0_f120_MEMBERS };
+#define T_lbl_803E87C8_MEMBERS \
+    u8 unused;
+struct T_lbl_803E87C8 { T_lbl_803E87C8_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_803E87C8_2 T_lbl_803E87C8_2;
+#define T_lbl_803E87C8_2_MEMBERS \
+    u8 unused;
+struct T_lbl_803E87C8_2 { T_lbl_803E87C8_2_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_803E87C8_3 T_lbl_803E87C8_3;
+#define T_lbl_803E87C8_3_MEMBERS \
+    u8 unused;
+struct T_lbl_803E87C8_3 { T_lbl_803E87C8_3_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_803E87C8_4 T_lbl_803E87C8_4;
+#define T_lbl_803E87C8_4_MEMBERS \
+    u8 unused;
+struct T_lbl_803E87C8_4 { T_lbl_803E87C8_4_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_803E87C8_5 T_lbl_803E87C8_5;
+#define T_lbl_803E87C8_5_MEMBERS \
+    u8 unused;
+struct T_lbl_803E87C8_5 { T_lbl_803E87C8_5_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_803E87C8_6 T_lbl_803E87C8_6;
+#define T_lbl_803E87C8_6_MEMBERS \
+    u8 unused;
+struct T_lbl_803E87C8_6 { T_lbl_803E87C8_6_MEMBERS };
 extern void *lbl_803E87C8[];
 extern void *lbl_803E87F0[];
 void *fn_803AF448(void *);
@@ -125,6 +162,10 @@ arg0->fAC=0.0f;
 arg0->f4|=0x8000;
 }
 
+typedef struct T80078C94_e {
+    u8 p0[0x44];
+    f32 f44;
+} T80078C94_e;
 void fn_80078C94(Obj803E87F0 *arg0) {
     void fn_80078B00(Obj803E87F0 *, f32);
     extern M2C_UNK lbl_8043B210[24];
@@ -134,7 +175,7 @@ void fn_80078C94(Obj803E87F0 *arg0) {
     f32 temp_f3;
 
     if (arg0->f4 & 0x8000) {
-        temp_f2 = (f32) (u32) lbl_8043B210[0] * M2C_FIELD(&lbl_8043B210, f32 *, 0x44);
+        temp_f2 = (f32) (u32) lbl_8043B210[0] * ((T80078C94_e *)(&lbl_8043B210))->f44;
         arg0->fAC = arg0->fAC + temp_f2;
         if (arg0->fAC > arg0->fA8) {
             arg0->fAC = arg0->fA8;
@@ -168,7 +209,7 @@ void fn_80078D50(Obj803E87F0 *arg0) {
     u8 obj[0x14];
     Quad78D50 quad;
     Screen80078D50 *p;
-    void *gfx;
+    S80362BB0 *gfx;
     s32 tex;
     f32 scale;
     f32 u;
@@ -189,7 +230,7 @@ void fn_80078D50(Obj803E87F0 *arg0) {
         gfx = lbl_805709A0;
         fn_80362998(gfx, tex);
         fn_80362BB0(gfx);
-        M2C_FIELD(M2C_FIELD(gfx, void **, 0x120), u8 *, 0x4D) &= 0xF8;
+        ((S80362BB0_f120 *)gfx->f120)->f4D &= 0xF8;
         fn_80362980(lbl_805709A0);
         fn_8039E28C();
         quad = *(const Quad78D50 *)lbl_803B8558;
@@ -307,11 +348,17 @@ typedef struct {
 } S3;
 extern S3 lbl_803E8830;
 
+typedef struct T8007943C_lbl_803E87C8 {
+    u8 p0[0x8];
+    S3 f8;
+    u8 p14[0x8];
+    S3 f1C;
+} T8007943C_lbl_803E87C8;
 void fn_8007943C(void) {
     extern S3 lbl_803C9750;
 
-    M2C_FIELD(lbl_803E87C8, S3 *, 8) = lbl_803E8830;
-    M2C_FIELD(lbl_803E87C8, S3 *, 0x1C) = lbl_803C9750;
+    ((T8007943C_lbl_803E87C8 *)lbl_803E87C8)->f8 = lbl_803E8830;
+    ((T8007943C_lbl_803E87C8 *)lbl_803E87C8)->f1C = lbl_803C9750;
 }
 
 #pragma force_active on

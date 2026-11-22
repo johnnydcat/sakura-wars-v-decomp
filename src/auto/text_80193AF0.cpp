@@ -6,30 +6,13 @@
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* S_Actor_SetPosFrom_80193AF0: first parameter of Actor_SetPosFrom */
-#define S_Actor_SetPosFrom_80193AF0_MEMBERS \
-    u8 p0[0xA4]; \
-    u32 fA4; \
-    u8 pA8[0x8]; \
-    u32 fB0; \
-    u8 pB4[0x38]; \
-    s32 fEC; \
-    s32 fF0; \
-    s32 fF4; \
-    s32 fF8;
-typedef struct S_Actor_SetPosFrom_80193AF0 { S_Actor_SetPosFrom_80193AF0_MEMBERS } S_Actor_SetPosFrom_80193AF0;
-/* S_Actor_SetRotFrom_80193AF0: first parameter of Actor_SetRotFrom */
-#define S_Actor_SetRotFrom_80193AF0_MEMBERS \
-    u8 p0[0xA4]; \
-    u32 fA4; \
-    u8 pA8[0x8]; \
-    u32 fB0; \
-    u8 pB4[0x8]; \
-    f32 fBC; \
-    f32 fC0; \
-    f32 fC4; \
-    f32 fC8;
-typedef struct S_Actor_SetRotFrom_80193AF0 { S_Actor_SetRotFrom_80193AF0_MEMBERS } S_Actor_SetRotFrom_80193AF0;
+/* T80193BB0_obj: object behind fn_80193BB0:obj (inferred from its accesses, s51) */
+#define T80193BB0_obj_MEMBERS \
+    u8 p0[0x94]; \
+    s32 f94; \
+    u8 p98[0x14]; \
+    u32 fAC;
+typedef struct T80193BB0_obj { T80193BB0_obj_MEMBERS } T80193BB0_obj;
 /* S_StageHasPending193BB0_80193AF0: first parameter of StageHasPending193BB0 */
 #define S_StageHasPending193BB0_80193AF0_MEMBERS \
     u8 p0[0x4]; \
@@ -194,6 +177,20 @@ void fn_80193BA8(T_fn_80193BA8_arg0 *arg0) {
     fn_801C19FC(arg0->f4C);
 }
 
+typedef struct T80193BB0_e {
+    u8 p0[0x94];
+    s32 f94;
+    u8 p98[0x14];
+    u32 fAC;
+    u8 pB0[0x34C];
+    s32 f3FC;
+} T80193BB0_e;
+typedef struct T80193BB0_p {
+    u8 p0[0xB0];
+    u32 fB0;
+    u8 pB4[0xF4];
+    void *f1A8;
+} T80193BB0_p;
 void fn_80193BB0(Obj804058A8 *arg0) {
     M2C_UNK fn_803ABC60(void *);
     M2C_UNK fn_801B1148(s32, s32, s32, s32);
@@ -219,7 +216,7 @@ void fn_80193BB0(Obj804058A8 *arg0) {
     }
     switch (arg0->f60) {
     case 0:
-        if (M2C_FIELD(arg0->f4C, u32 *, 0xAC) & 9) {
+        if (((T80193BB0_e *)arg0->f4C)->fAC & 9) {
             arg0->f60 = 3;
             break;
         }
@@ -227,8 +224,8 @@ void fn_80193BB0(Obj804058A8 *arg0) {
         /* fallthrough */
     case 1:
         fn_801B1148(((s32)arg0->f4C), 8, 0, -1);
-        if (M2C_FIELD(arg0->f4C, s32 *, 0x3FC) != 0x18
-            && M2C_FIELD(arg0->f4C, s32 *, 0x3FC) != 4) {
+        if (((T80193BB0_e *)arg0->f4C)->f3FC != 0x18
+            && ((T80193BB0_e *)arg0->f4C)->f3FC != 4) {
             fn_801C02F0(arg0->f4C, 5);
         }
         if ((arg0->f48 & 0x11) == 0) {
@@ -244,12 +241,12 @@ void fn_80193BB0(Obj804058A8 *arg0) {
     case 2:
         obj = arg0->f4C;
         flag = 0;
-        if (M2C_FIELD(obj, u32 *, 0xAC) & 0x100) {
+        if (((T80193BB0_obj *)obj)->fAC & 0x100) {
             flag = 1;
         } else {
             kind = 0;
-            if (fn_801CC084(M2C_FIELD(obj, s32 *, 0x94)) == 1
-                || fn_801CC084(M2C_FIELD(obj, s32 *, 0x94)) == 2) {
+            if (fn_801CC084(((T80193BB0_obj *)obj)->f94) == 1
+                || fn_801CC084(((T80193BB0_obj *)obj)->f94) == 2) {
                 kind = 1;
             }
             if (kind != 0) {
@@ -259,10 +256,10 @@ void fn_80193BB0(Obj804058A8 *arg0) {
                 }
             } else {
                 p = arg0->f4C;
-                if (((T_80193AF0_8 *)M2C_FIELD(p, void **, 0x1A8))->f48 == 0) {
+                if (((T_80193AF0_8 *)((T80193BB0_p *)p)->f1A8)->f48 == 0) {
                     value = 1;
                 } else {
-                    value = M2C_FIELD(p, u32 *, 0xB0) & 0x80000000;
+                    value = ((T80193BB0_p *)p)->fB0 & 0x80000000;
                 }
                 if (value != 0 && fn_801B3688(arg0->f4C, 8) != 0) {
                     flag = 1;
@@ -276,8 +273,8 @@ void fn_80193BB0(Obj804058A8 *arg0) {
         /* fallthrough */
     case 3:
         fn_801BE980(arg0->f4C);
-        if (M2C_FIELD(arg0->f4C, s32 *, 0x94) != 0xBBC
-            && M2C_FIELD(arg0->f4C, s32 *, 0x94) != 0x2718) {
+        if (((T80193BB0_e *)arg0->f4C)->f94 != 0xBBC
+            && ((T80193BB0_e *)arg0->f4C)->f94 != 0x2718) {
             arg0->f60 = arg0->f60 + 1;
             break;
         }

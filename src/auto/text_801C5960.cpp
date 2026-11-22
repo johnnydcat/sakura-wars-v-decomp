@@ -5,38 +5,9 @@
 #include "cpp/Obj80406E20.hpp"
 
 extern "C" {
-/* structs of this unit (struct conversion, hgen) */
-/* S_Actor_SetPosFrom_801C5960: first parameter of Actor_SetPosFrom */
-#define S_Actor_SetPosFrom_801C5960_MEMBERS \
-    u8 p0[0xA4]; \
-    u32 fA4; \
-    u8 pA8[0x8]; \
-    u32 fB0; \
-    u8 pB4[0x38]; \
-    s32 fEC; \
-    s32 fF0; \
-    s32 fF4; \
-    s32 fF8;
-typedef struct S_Actor_SetPosFrom_801C5960 { S_Actor_SetPosFrom_801C5960_MEMBERS } S_Actor_SetPosFrom_801C5960;
-/* S_Actor_SetRotFrom_801C5960: first parameter of Actor_SetRotFrom */
-#define S_Actor_SetRotFrom_801C5960_MEMBERS \
-    u8 p0[0xA4]; \
-    u32 fA4; \
-    u8 pA8[0x8]; \
-    u32 fB0; \
-    u8 pB4[0x8]; \
-    f32 fBC; \
-    f32 fC0; \
-    f32 fC4; \
-    f32 fC8;
-typedef struct S_Actor_SetRotFrom_801C5960 { S_Actor_SetRotFrom_801C5960_MEMBERS } S_Actor_SetRotFrom_801C5960;
-/* S_Body801C4808_801C5960: first parameter of Body801C4808 */
-#define S_Body801C4808_801C5960_MEMBERS \
-    u8 p0[0x48]; \
-    void *f48;
-typedef struct S_Body801C4808_801C5960 { S_Body801C4808_801C5960_MEMBERS } S_Body801C4808_801C5960;
 #include "cls/Obj80406E20.h"
 #include "cls/Obj80406F80.h"
+/* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
@@ -160,10 +131,13 @@ void fn_801C319C(void *);
 void fn_801C4808(void *);
 void fn_801C2FA8(void *, s32, s32);
 
+typedef struct TResetSlot_801C4808_a {
+    s32 f0[1];
+} TResetSlot_801C4808_a;
 static inline void ResetSlot_801C4808(s32 slot) {
  extern s32 lbl_8056FF6C;
  extern s32 lbl_8056FF68;
- if (!lbl_8056FF6C) M2C_FIELD(lbl_8056FF68,s32*,slot*4)=0;
+ if (!lbl_8056FF6C) ((TResetSlot_801C4808_a *)lbl_8056FF68)->f0[slot]=0;
 }
 
 s32 fn_8019F284(void *, s32);
@@ -238,7 +212,7 @@ M2C_UNK fn_801C6614(void *);
 
 M2C_UNK fn_801C3858(void *arg0);
 
-static inline void Body801C4808(S_Body801C4808_801C5960 *arg0) {
+static inline void Body801C4808(Obj80406FD8 *arg0) {
     extern s32 lbl_8056FF6C;
     extern s32 lbl_8056FF68;
     extern void *lbl_8056FFBC;
@@ -344,6 +318,10 @@ static inline void Body801C4808(S_Body801C4808_801C5960 *arg0) {
     }
 }
 
+typedef struct T801C5960_a_elem {
+    s32 f0;
+    u8 p4[0x178];
+} T801C5960_a_elem;
 s32 fn_801C5960(void *arg0) {
 void *fn_80140C68(void*,void*,s32,void*,void*,s32);
 M2C_UNK fn_800A6B68(void*,s32,s32); M2C_UNK fn_8037D0E8(void*,s32);
@@ -361,7 +339,7 @@ state=((Obj80406E20 *)old)->f3F8;saved=((Obj80406E20 *)old)->f3D4;
 hp=((Obj80406E20 *)old)->f6E;mp=((Obj80406E20 *)old)->f74;a=((Obj80406E20 *)old)->f7A;b=((Obj80406E20 *)old)->f7C;
 flags=((s32)((Obj80406E20 *)old)->fA4);status=((Obj80406E20 *)old)->fAC;team=((Obj80406E20 *)old)->f3B4;
 fn_801B3BDC(old);
-enabled=M2C_FIELD(((T_lbl_8056FFBC *)lbl_8056FFBC)->f50->f20,s32*,((Obj80406FD8 *)self)->fA0*0x17C)!=0;
+enabled=((T801C5960_a_elem *)((T_lbl_8056FFBC *)lbl_8056FFBC)->f50->f20)[((Obj80406FD8 *)self)->fA0].f0!=0;
 fn_801A5D48(old,((Obj80406FD8_f60 *)((Obj80406FD8 *)self)->f60)->f3C,enabled,1,1);
 p=((Obj80406FD8 *)self)->f60;
 if(p){
@@ -398,15 +376,15 @@ if(v.type==0)value=v.value.i;else if(v.type==1)value=(s32)v.value.f;else value=0
 if(&v.obj!=NULL){p=v.obj;if(p){s32 n=((Obj80406FD8_f60 *)p)->f8-1;((Obj80406FD8_f60 *)p)->f8=n;if(!n)fn_8037D0E8(p,0);}}
 if(value==0 && ((s32)((Obj80406FD8_f60 *)((Obj80406FD8 *)self)->f48)->f4)==0){
 fn_801C2FA8(self,((Obj80406FD8 *)self)->f9C,0);
-if(state==24 && team!=M2C_FIELD(actor,s32*,0x3B4))fn_801C04AC(actor,team,0);
+if(state==24 && team!=((Obj804053F0 *)actor)->f3B4)fn_801C04AC(actor,team,0);
 }
 if(fn_801BFF68(actor,1)){
 ((Obj80406E20V*)actor)->m801BFFF8();
 }
-M2C_FIELD(actor,void**,0x240)=info;
-M2C_FIELD(actor,s16*,0x6E)=hp;M2C_FIELD(actor,s16*,0x74)=mp;M2C_FIELD(actor,s16*,0x7A)=a;M2C_FIELD(actor,s16*,0x7C)=b;
-newflags=(u16)flags|M2C_FIELD(actor,u32*,0xA4);M2C_FIELD(actor,u32*,0xA4)=newflags;M2C_FIELD(actor,u32*,0xAC)=status;
-if(state==24){M2C_FIELD(actor,u32*,0xAC)|=0x20;M2C_FIELD(actor,s32*,0x3D4)=saved;}
+((Obj804053F0 *)actor)->f240=info;
+((Obj803FB980 *)actor)->f6E=hp;((Obj803FB980 *)actor)->f74=mp;((Obj803FB980 *)actor)->f7A=a;((Obj804053F0 *)actor)->f7C=b;
+newflags=(u16)flags|((Obj804053F0 *)actor)->fA4;((Obj804053F0 *)actor)->fA4=newflags;((Obj804053F0 *)actor)->fAC=status;
+if(state==24){((Obj804053F0 *)actor)->fAC|=0x20;((Obj804053F0 *)actor)->f3D4=saved;}
 ((Obj80406FD8 *)self)->f4&=~2;
 return 1;
 }
@@ -590,6 +568,10 @@ void fn_801C6060(void *arg0) {
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_801C6070(Obj80406FD8 *arg0);
 
+typedef struct T801C6070_e {
+    u8 p0[0x4C];
+    s32 f4C;
+} T801C6070_e;
 void fn_801C6070(Obj80406FD8 *arg0) {
     M2C_UNK fn_8000CD34(s32, s32, s32);
     M2C_UNK fn_801A0730(s32);
@@ -600,7 +582,7 @@ void fn_801C6070(Obj80406FD8 *arg0) {
 
     mgr = (T_lbl_8056FF88 *)lbl_8056FF88;
     if ((mgr != NULL ? mgr->f9C : NULL) != NULL) {
-        fn_801A0730(M2C_FIELD(mgr != NULL ? ((T_lbl_8056FF88 *)lbl_8056FF88)->f9C : NULL, s32 *, 0x4C));
+        fn_801A0730(((T801C6070_e *)(mgr != NULL ? ((T_lbl_8056FF88 *)lbl_8056FF88)->f9C : NULL))->f4C);
     }
     if (arg0->f70 != 0) {
         temp_r4 = (Obj80406FD8_f60 *)arg0->f48;

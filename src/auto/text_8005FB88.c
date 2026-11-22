@@ -16,7 +16,7 @@ typedef struct T_Obj803E6FF8_2C { T_Obj803E6FF8_2C_MEMBERS } T_Obj803E6FF8_2C;
     u32 f0; \
     void *f4; \
     u8 p8[0x20]; \
-    void *f28; \
+    struct Obj803E6FF8_f28 *f28; \
     struct T_Obj803E6FF8_2C *f2C; \
     f32 f30; \
     f32 f34; \
@@ -26,6 +26,19 @@ typedef struct T_Obj803E6FF8_2C { T_Obj803E6FF8_2C_MEMBERS } T_Obj803E6FF8_2C;
     f32 f44; \
     f32 f48;
 typedef struct Obj803E6FF8 { Obj803E6FF8_MEMBERS } Obj803E6FF8;
+/* pointee structs (pointer analysis, s58) */
+typedef struct Obj803E6FF8_f28 Obj803E6FF8_f28;
+#define Obj803E6FF8_f28_MEMBERS \
+    u8 p0[0x20]; \
+    s32 f20; \
+    u8 p24[0x8]; \
+    s32 f2C; \
+    u8 p30[0xC]; \
+    f32 f3C; \
+    f32 f40; \
+    f32 f44; \
+    f32 f48;
+struct Obj803E6FF8_f28 { Obj803E6FF8_f28_MEMBERS };
 extern void *lbl_803E6FF8[16];
 
 s32 fn_80381544(f32);
@@ -166,20 +179,20 @@ void fn_8005FE90(Obj803E6FF8 *arg0) {
 
 void fn_8005FED0(Obj803E6FF8 *arg0) {
 void fn_8036B2A0(s32,f32,f32); void fn_8036B2D8(s32,f32 *,f32 *);
-f32 spC; f32 sp8; void *p;
+f32 spC; f32 sp8; Obj803E6FF8_f28 *p;
 if((s32)arg0->f0&0x10000000) {
 p=arg0->f28;
-if(M2C_FIELD(p,s32 *,0x2C)==8) {
-M2C_FIELD(p,f32 *,0x3C)+=arg0->f30;
+if(p->f2C==8) {
+p->f3C+=arg0->f30;
 p=arg0->f28;
-M2C_FIELD(p,f32 *,0x40)+=arg0->f34;
+p->f40+=arg0->f34;
 p=arg0->f28;
-M2C_FIELD(p,f32 *,0x44)+=arg0->f30;
+p->f44+=arg0->f30;
 p=arg0->f28;
-M2C_FIELD(p,f32 *,0x48)+=arg0->f34;
-} else if(M2C_FIELD(p,s32 *,0x20)!=0) {
-fn_8036B2D8(M2C_FIELD(p,s32 *,0x20),&spC,&sp8);
-fn_8036B2A0(M2C_FIELD(arg0->f28,s32 *,0x20),spC+arg0->f30,sp8+arg0->f34);
+p->f48+=arg0->f34;
+} else if(p->f20!=0) {
+fn_8036B2D8(p->f20,&spC,&sp8);
+fn_8036B2A0(((Obj803E6FF8_f28 *)arg0->f28)->f20,spC+arg0->f30,sp8+arg0->f34);
 }
 }
 }

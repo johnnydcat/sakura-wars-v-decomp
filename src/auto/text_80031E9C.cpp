@@ -2,6 +2,35 @@
 #include "common.h"
 #include "cls/Obj803E5180.h"
 #include "cpp/Obj803DFE00.hpp"
+/* structs of this unit (struct conversion, hgen) */
+/* pointee structs (pointer analysis, s58) */
+typedef struct Obj803E5920_f30 Obj803E5920_f30;
+typedef struct T_fn_80031FD4_node T_fn_80031FD4_node;
+typedef struct T_fn_80031FD4_node_f4 T_fn_80031FD4_node_f4;
+#define Obj803E5920_f30_MEMBERS \
+    s32 f0; \
+    void *f4; \
+    s32 f8; \
+    s32 fC; \
+    s32 f10; \
+    s32 f14; \
+    f32 f18; \
+    u32 f1C;
+struct Obj803E5920_f30 { Obj803E5920_f30_MEMBERS };
+#define T_fn_80031FD4_node_MEMBERS \
+    u8 p0[0x4]; \
+    struct T_fn_80031FD4_node_f4 *f4;
+struct T_fn_80031FD4_node { T_fn_80031FD4_node_MEMBERS };
+#define T_fn_80031FD4_node_f4_MEMBERS \
+    u8 p0[0x28]; \
+    u32 f28; \
+    u32 f2C;
+struct T_fn_80031FD4_node_f4 { T_fn_80031FD4_node_f4_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct Obj803E5920_f30_2 Obj803E5920_f30_2;
+#define Obj803E5920_f30_2_MEMBERS \
+    u32 f0;
+struct Obj803E5920_f30_2 { Obj803E5920_f30_2_MEMBERS };
 
 extern "C" {
 extern void *lbl_803E5920[16];
@@ -118,6 +147,9 @@ s32 fn_80031FCC(void) {
     return 0x268;
 }
 
+typedef struct T80031FD4_e {
+    void* f0;
+} T80031FD4_e;
 void fn_80031FD4(Obj803E5920 *arg0) {
 s32 fn_8000D760(s32);
 s32 fn_8036A790(s32);
@@ -155,24 +187,24 @@ link=(u8*)arg0->f30;
 out=buf; i=0; offset=0;
 while(i<count) {
 table=arg0->f2C->f0;
-node=M2C_FIELD((u8*)((T_T_Obj803E5920_2C_0 *)table)->f4+offset,void**,0);
-entry=M2C_FIELD(node,f32**,4);
+node=((T80031FD4_e *)((u8*)((T_T_Obj803E5920_2C_0 *)table)->f4+offset))->f0;
+entry=((f32*)((T_fn_80031FD4_node *)node)->f4);
 next = i==count-1 ? (void*)0 : (void*)(link+0x20);
-M2C_FIELD(link,void**,4)=next;
-M2C_FIELD(link,s32*,8)=out;
-M2C_FIELD(link,s32*,0)=0;
-M2C_FIELD(link,s32*,0xC)=0;
-M2C_FIELD(link,s32*,0x10)=0;
-M2C_FIELD(link,s32*,0x14)=0;
-M2C_FIELD(link,f32*,0x18)=SwapF32p_8004747C(entry+9);
-M2C_FIELD(link,u32*,0x1C)=ABDA_SWAP32(M2C_FIELD(entry,u32*,0x2C));
+((Obj803E5920_f30 *)link)->f4=next;
+((Obj803E5920_f30 *)link)->f8=out;
+((Obj803E5920_f30 *)link)->f0=0;
+((Obj803E5920_f30 *)link)->fC=0;
+((Obj803E5920_f30 *)link)->f10=0;
+((Obj803E5920_f30 *)link)->f14=0;
+((Obj803E5920_f30 *)link)->f18=SwapF32p_8004747C(entry+9);
+((Obj803E5920_f30 *)link)->f1C=ABDA_SWAP32(((T_fn_80031FD4_node_f4 *)entry)->f2C);
 fn_8039E28C((void*)out);
 SetVec4W_80050C8C(&va,SwapF32p_8004747C(entry),SwapF32p_8004747C(entry+1),SwapF32p_8004747C(entry+2));
 fn_8039E338(out,out,(s32)&va);
 fn_8039EA48(out,out,SwapAngle_80031FD4(SwapF32p_8004747C(entry+3)),SwapAngle_80031FD4(SwapF32p_8004747C(entry+4)),SwapAngle_80031FD4(SwapF32p_8004747C(entry+5)));
 SetVec4W_80050C8C(&vb,SwapF32p_8004747C(entry+6),SwapF32p_8004747C(entry+7),SwapF32p_8004747C(entry+8));
 fn_8039E3D0(out,out,&vb);
-if(SwapU32_80048E44(M2C_FIELD(entry,u32*,0x28)) != 0) M2C_FIELD(link,u32*,0)|=0x80000000;
+if(SwapU32_80048E44(((T_fn_80031FD4_node_f4 *)entry)->f28) != 0) ((Obj803E5920_f30_2 *)link)->f0|=0x80000000;
 offset+=4;i++;link+=0x20;out+=0x30;
 }
 return;

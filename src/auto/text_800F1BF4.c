@@ -19,6 +19,20 @@
     u8 p10C[0x3C0]; \
     s32 f4CC;
 typedef struct Obj803F82C8 { Obj803F82C8_MEMBERS } Obj803F82C8;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
+typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
+#define T_lbl_8056FF68_MEMBERS \
+    s32 f0; \
+    u8 p4[0x8]; \
+    s32 fC;
+struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
+#define T_lbl_8056FFBC_MEMBERS \
+    u8 p0[0x68]; \
+    s32 f68; \
+    u8 p6C[0xB48]; \
+    s32 fBB4;
+struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 
 extern void *lbl_803F82C8[];
 
@@ -98,8 +112,8 @@ void fn_800F1C40(Obj803F82C8 *arg0, s32 arg1) {
     fn_801BC2B8((s32) arg0);
     switch (arg1) {
     case 12:
-        if (M2C_FIELD(lbl_8056FF68, s32 *, 0x0) == 1 && M2C_FIELD(lbl_8056FF68, s32 *, 0xC) == 1) {
-            if ((u32) M2C_FIELD(lbl_8056FFBC, s32 *, 0x68) == (u32) arg0) {
+        if (((T_lbl_8056FF68 *)lbl_8056FF68)->f0 == 1 && ((T_lbl_8056FF68 *)lbl_8056FF68)->fC == 1) {
+            if ((u32) ((T_lbl_8056FFBC *)lbl_8056FFBC)->f68 == (u32) arg0) {
                 arg0->fFC = arg0->fEC;
                 arg0->f100 = arg0->fF0;
                 arg0->f104 = arg0->fF4;
@@ -112,7 +126,7 @@ void fn_800F1C40(Obj803F82C8 *arg0, s32 arg1) {
                 arg0->f4CC = 1;
                 break;
             }
-            if ((u32) M2C_FIELD(lbl_8056FFBC, s32 *, 0xBB4) == (u32) arg0) {
+            if ((u32) ((T_lbl_8056FFBC *)lbl_8056FFBC)->fBB4 == (u32) arg0) {
                 arg0->fFC = arg0->fEC;
                 arg0->f100 = arg0->fF0;
                 arg0->f104 = arg0->fF4;

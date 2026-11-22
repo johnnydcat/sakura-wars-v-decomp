@@ -3,6 +3,7 @@
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj803EC450.h"
 #include "cpp/Obj803DFE00.hpp"
+#include "cls/Obj803E50C8.h"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -18,8 +19,8 @@ typedef struct S800AECB8 { S800AECB8_MEMBERS } S800AECB8;
     s32 f38; \
     s32 f3C; \
     struct S800AE3C4_p2 *f40; \
-    struct S800AE3C4_p2 *f44; \
-    struct S800AE3C4_p2 *f48; \
+    S800AE3C4_p2 *f44; \
+    S800AE3C4_p2 *f48; \
     s32 f4C; \
     struct S800AE5E8_next *f50;
 typedef struct Obj803EC258 { Obj803EC258_MEMBERS } Obj803EC258;
@@ -56,14 +57,30 @@ typedef struct S800AE3C4_p2 { S800AE3C4_p2_MEMBERS } S800AE3C4_p2;
 #define S800AE5E8_next_MEMBERS \
     void *f0; \
     s32 f4; \
-    struct S800AE5E8_next *f8;
+    S800AE5E8_next *f8;
 typedef struct S800AE5E8_next { S800AE5E8_next_MEMBERS } S800AE5E8_next;
 /* S800AECB8_var_r5: pointer type inferred from use (tinf): fn_800AECB8:var_r5, fn_800AECB8:var_r6 */
 #define S800AECB8_var_r5_MEMBERS \
     u32 f0; \
     u8 p4[0x4]; \
-    struct S800AECB8_var_r5 *f8;
+    S800AECB8_var_r5 *f8;
 typedef struct S800AECB8_var_r5 { S800AECB8_var_r5_MEMBERS } S800AECB8_var_r5;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_8043B210 T_lbl_8043B210;
+typedef struct T_fn_800AE768_temp_r3 T_fn_800AE768_temp_r3;
+typedef struct T_fn_800ADEE0_arg1 T_fn_800ADEE0_arg1;
+#define T_lbl_8043B210_MEMBERS \
+    u8 p0[0x44]; \
+    f32 f44;
+struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
+#define T_fn_800AE768_temp_r3_MEMBERS \
+    u8 p0[0x110]; \
+    s32 f110;
+struct T_fn_800AE768_temp_r3 { T_fn_800AE768_temp_r3_MEMBERS };
+#define T_fn_800ADEE0_arg1_MEMBERS \
+    u8 p0[0x34]; \
+    s32 f34;
+struct T_fn_800ADEE0_arg1 { T_fn_800ADEE0_arg1_MEMBERS };
 extern const char lbl_803B9120[];
 extern void *lbl_803EC258[];
 extern void *lbl_803EC290[];
@@ -163,14 +180,14 @@ void *fn_8001A024(f32);
 M2C_UNK fn_8001AC78(void *,s32,s32,M2C_UNK,M2C_UNK,M2C_UNK);
 void *fn_8001BB14(M2C_UNK);
 DelObj4 *owned=((DelObj4 *)arg0->f120);
-void *p;
+Obj803E50A0 *p;
 if(owned) {delete owned;arg0->f120=NULL;}
-p=fn_8001BB14(0xD0);
-if(p) p=fn_8001A024(1.0f);
+p=(Obj803E50A0 *)(fn_8001BB14(0xD0));
+if(p) p=(Obj803E50A0 *)(fn_8001A024(1.0f));
 arg0->f120=p;
 arg0->f124=arg1;
-M2C_FIELD(p,s32 *,0xA4)=1;
-fn_8001AC78(arg0->f120,M2C_FIELD(arg0->f110,s32 *,0x34),arg0->f124,0,0,0);
+p->fA4=1;
+fn_8001AC78(arg0->f120,((T_fn_800ADEE0_arg1 *)arg0->f110)->f34,arg0->f124,0,0,0);
 }
 void fn_800AE0E4(Obj803EC290 *arg0) {
     DelObj4 *owned = ((DelObj4 *)arg0->f120);
@@ -184,6 +201,11 @@ void fn_800AE0E4(Obj803EC290 *arg0) {
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
+typedef struct T800AE144_lbl_805709A0 {
+    u8 p0[0x24];
+    s32 f24;
+    s32 f28;
+} T800AE144_lbl_805709A0;
 void fn_800AE144(Obj803EC290 *arg0) {
 M2C_UNK fn_8039E28C(void *);
 void fn_800B3CA0(void*,s32,s32,void*,void*);
@@ -218,7 +240,7 @@ color.w=0.003921568859368563f*((s32)(c>>24)-255);color.z=0.003921568859368563f*(
 sa=1.0f+color.w;p->fA0=sa;sb=1.0f+color.x;p->f94=sb;sg=1.0f+color.y;p->f98=sg;sr=1.0f+color.z;p->f9C=sr;
 }
 fn_8039E28C(matrix);
-fn_800B3CA0(result,M2C_FIELD(lbl_805709A0,s32*,0x28),M2C_FIELD(lbl_805709A0,s32*,0x24),matrix,(u8*)arg0+0x14);
+fn_800B3CA0(result,((T800AE144_lbl_805709A0 *)lbl_805709A0)->f28,((T800AE144_lbl_805709A0 *)lbl_805709A0)->f24,matrix,(u8*)arg0+0x14);
 mgr=(S800AE144_mgr *)lbl_805709A0;
 fn_80362950(mgr);
 flags=mgr->f120->f10;
@@ -227,7 +249,7 @@ fn_8035E06C(mgr->f120,-1,8);
 fn_8036298C(mgr,result);
 enabled=(mgr->f120->f10>>11)&1;
 if(enabled) { fn_80362BB0(mgr); fn_8035E06C(mgr->f120,-0x801,0); }
-fn_8001A7F8((s32)arg0->f120,arg0->f114*((f32)(u32)lbl_8043B210[0]*M2C_FIELD(lbl_8043B210,f32*,0x44)));
+fn_8001A7F8((s32)arg0->f120,arg0->f114*((f32)(u32)lbl_8043B210[0]*((T_lbl_8043B210 *)lbl_8043B210)->f44));
 fn_8001A974((s32)arg0->f120);
 fn_8001AAF0((s32)arg0->f120);
 if(enabled) { fn_80362BB0(mgr); fn_8035E06C(mgr->f120,-1,0x800); }
@@ -355,7 +377,7 @@ void fn_800AE768(void *arg0, void **arg1) {
 
     temp_r3 = *arg1;
     if (temp_r3 != NULL) {
-        M2C_FIELD(temp_r3, s32 *, 0x110) = 0;
+        ((T_fn_800AE768_temp_r3 *)temp_r3)->f110 = 0;
     }
 }
 

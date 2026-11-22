@@ -14,11 +14,6 @@ typedef struct S801F0300 { S801F0300_MEMBERS } S801F0300;
     u8 p0[0x3C]; \
     void *f3C;
 typedef struct S801F0328 { S801F0328_MEMBERS } S801F0328;
-/* S801F03B8: first parameter of fn_801F03B8 */
-#define S801F03B8_MEMBERS \
-    u8 p0[0x38]; \
-    s32 f38;
-typedef struct S801F03B8 { S801F03B8_MEMBERS } S801F03B8;
 /* S801F06B8: first parameter of fn_801F06B8 */
 #define S801F06B8_MEMBERS \
     u8 p0[0x4]; \
@@ -119,6 +114,10 @@ void *fn_801F0194(Obj80408AB8 *arg0, s32 arg1) {
 }
 
 #pragma opt_strength_reduction off /* hack: needed for the target's code (pmin-verified); no natural form found */
+typedef struct T801F0210_e {
+    u8 p0[0x40];
+    Obj803DFE00V *f40;
+} T801F0210_e;
 void *fn_801F0210(Obj80408AB8 *arg0, s32 arg1) {
     Obj803DFE00V *obj;
     s32 offset;
@@ -136,10 +135,10 @@ void *fn_801F0210(Obj80408AB8 *arg0, s32 arg1) {
             arg0->f3C = 0;
         }
         for (i = 0, offset = 0; i < 3; i++, offset += 4) {
-            obj = M2C_FIELD((u8 *)arg0 + offset, Obj803DFE00V **, 0x40);
+            obj = ((T801F0210_e *)((u8 *)arg0 + offset))->f40;
             if (obj != NULL) {
                 obj->m800074F8();
-                M2C_FIELD((u8 *)arg0 + offset, Obj803DFE00V **, 0x40) = 0;
+                ((T801F0210_e *)((u8 *)arg0 + offset))->f40 = 0;
             }
         }
         fn_80017824(arg0, 0);
@@ -169,6 +168,10 @@ s32 fn_801F0328(S801F0328 *arg0) {
     return 1;
 }
 
+typedef struct T801F0350_e {
+    u8 p0[0x4];
+    s32 f4;
+} T801F0350_e;
 s32 fn_801F0350(void *arg0) {
     typedef struct {
         u8 pad[0x40];
@@ -178,14 +181,14 @@ s32 fn_801F0350(void *arg0) {
     s32 i;
 
     for (i = 0; i < 3; i++) {
-        if ((self->child[i] != NULL) && (M2C_FIELD(self->child[i], s32 *, 4) & 0x80000000)) {
+        if ((self->child[i] != NULL) && (((T801F0350_e *)self->child[i])->f4 & 0x80000000)) {
             return 0;
         }
     }
     return 1;
 }
 
-void fn_801F03B8(S801F03B8 *arg0) {
+void fn_801F03B8(Obj80408AB8 *arg0) {
     s32 fn_8001787C(s32);
     s32 fn_800AEEC0(s32, void *, void *, s32, s32, s32, s32);
     extern u8 lbl_803C6EC8[];
@@ -268,12 +271,16 @@ void *fn_801F0698(S801F0328 *arg0) {
     return temp_r3;
 }
 
+typedef struct T801F06B8_a {
+    u8 p0[0x40];
+    void *f40[1];
+} T801F06B8_a;
 void *fn_801F06B8(S801F06B8 *arg0, s32 arg1) {
     M2C_UNK fn_800179FC(void *, void *, ...);
     extern u8 lbl_803C6EC8[];
     T_fn_801F06B8_temp_r3 *temp_r3;
 
-    temp_r3 = (T_fn_801F06B8_temp_r3 *)M2C_FIELD((u8 *) arg0 + arg1 * 4, void **, 0x40);
+    temp_r3 = (T_fn_801F06B8_temp_r3 *)((T801F06B8_a *)arg0)->f40[arg1];
     if (temp_r3 != NULL && (temp_r3->f4 & 0x20000000)) {
         return temp_r3;
     }
@@ -302,15 +309,23 @@ void fn_801F077C(S801F0328 *arg0) {
     }
 }
 
+typedef struct T801F06B8_a_2 {
+    u8 p0[0x40];
+    Obj803DFE00V *f40[1];
+} T801F06B8_a_2;
+typedef struct T801F06B8_a_3 {
+    u8 p0[0x40];
+    s32 f40[1];
+} T801F06B8_a_3;
 void fn_801F07CC(void *arg0) {
     s32 zero;
     s32 i;
 
     zero = 0;
     for (i = 0; i < 3; i++) {
-        if (M2C_FIELD((u8 *) arg0 + i * 4, Obj803DFE00V **, 0x40) != NULL) {
-            M2C_FIELD((u8 *) arg0 + i * 4, Obj803DFE00V **, 0x40)->m800074F8();
-            M2C_FIELD((u8 *) arg0 + i * 4, s32 *, 0x40) = zero;
+        if (((T801F06B8_a_2 *)arg0)->f40[i] != NULL) {
+            ((T801F06B8_a_2 *)arg0)->f40[i]->m800074F8();
+            ((T801F06B8_a_3 *)arg0)->f40[i] = zero;
         }
     }
 }

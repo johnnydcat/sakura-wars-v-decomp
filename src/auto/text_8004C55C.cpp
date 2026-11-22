@@ -11,11 +11,34 @@ extern "C" {
     u8 p8[0x14]; \
     void *f1C; \
     u8 p20[0x8]; \
-    void *f28; \
+    struct Obj803E6578_f28 *f28; \
     void *f2C; \
     struct S80022E70 *f30; \
     f32 f34;
 typedef struct Obj803E6578 { Obj803E6578_MEMBERS } Obj803E6578;
+/* pointee structs (pointer analysis, s58) */
+typedef struct Obj803E6578_f30 Obj803E6578_f30;
+typedef struct Obj803E6578_f28 Obj803E6578_f28;
+typedef struct Obj803E6578_f2C Obj803E6578_f2C;
+typedef struct Obj803E6578_f2C_f0 Obj803E6578_f2C_f0;
+#define Obj803E6578_f30_MEMBERS \
+    u8 p0[0x1C]; \
+    struct Obj803E6578_f30 *f1C;
+struct Obj803E6578_f30 { Obj803E6578_f30_MEMBERS };
+#define Obj803E6578_f28_MEMBERS \
+    u8 p0[0x54]; \
+    u16 f54; \
+    u16 f56;
+struct Obj803E6578_f28 { Obj803E6578_f28_MEMBERS };
+#define Obj803E6578_f2C_MEMBERS \
+    struct Obj803E6578_f2C_f0 *f0; \
+    f32 f4; \
+    f32 f8;
+struct Obj803E6578_f2C { Obj803E6578_f2C_MEMBERS };
+#define Obj803E6578_f2C_f0_MEMBERS \
+    u32 f0; \
+    u32 f4;
+struct Obj803E6578_f2C_f0 { Obj803E6578_f2C_f0_MEMBERS };
 extern void *lbl_803E6578[16];
 
 f32 fn_80381588(u32);
@@ -126,17 +149,17 @@ void fn_8004C6AC(Obj803E6578 *arg0) {
  void *o; u16 m;
  arg0->f30=(S80022E70 *)arg0->f1C;
  while(arg0->f30 && fn_80022E70(arg0->f30))
-  arg0->f30=(S80022E70 *)M2C_FIELD(arg0->f30,void **,0x1C);
+  arg0->f30=(S80022E70 *)((Obj803E6578_f30 *)arg0->f30)->f1C;
  if(arg0->f30) {
-  diff=SwapF32p_8004747C(&M2C_FIELD(arg0->f2C,f32 *,8))-SwapF32p_8004747C(&M2C_FIELD(arg0->f2C,f32 *,4));
-  v=SwapF32p_8004747C(&M2C_FIELD(arg0->f2C,f32 *,4));
+  diff=SwapF32p_8004747C(&((Obj803E6578_f2C *)arg0->f2C)->f8)-SwapF32p_8004747C(&((Obj803E6578_f2C *)arg0->f2C)->f4);
+  v=SwapF32p_8004747C(&((Obj803E6578_f2C *)arg0->f2C)->f4);
   arg0->f34=v;
   o=arg0->f28;
-  if(M2C_FIELD(o,u16 *,0x54)<=1) {
+  if(((Obj803E6578_f28 *)o)->f54<=1) {
    arg0->f34=0.5f*diff+v;
   } else {
-   m=M2C_FIELD(o,u16 *,0x56);
-   d=fn_80381588(M2C_FIELD(o,u16 *,0x54)-1);
+   m=((Obj803E6578_f28 *)o)->f56;
+   d=fn_80381588(((Obj803E6578_f28 *)o)->f54-1);
    arg0->f34+=diff*fn_80381588(m)/d;
   }
   arg0->f0|=0x10000000;
@@ -153,6 +176,12 @@ void fn_8004C7F0(Obj803E6578 *arg0) {
     }
 }
 
+typedef struct T8004C830_e {
+    u32 f0;
+} T8004C830_e;
+typedef struct T8004C830_e_2 {
+    u32 f0;
+} T8004C830_e_2;
 void fn_8004C830(Obj803E6578 *arg0, f32 farg0) {
     u32 raw;
     u32 flags;
@@ -171,11 +200,11 @@ void fn_8004C830(Obj803E6578 *arg0, f32 farg0) {
     i = 0;
     off = 0;
     scaled = arg0->f34 * farg0;
-    raw = M2C_FIELD(M2C_FIELD(arg0->f2C, u32 **, 0), u32 *, 0);
+    raw = ((Obj803E6578_f2C_f0 *)((u32 *)((Obj803E6578_f2C *)arg0->f2C)->f0))->f0;
     count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
     while (i < count) {
-        val = M2C_FIELD((u8 *) M2C_FIELD(M2C_FIELD(arg0->f2C, u32 **, 0), u32 *, 4) + off, u32 *, 0);
-        val = M2C_FIELD((u8 *) M2C_FIELD((u8 *) val + 4, u32 *, 0), u32 *, 0);
+        val = ((T8004C830_e *)((u8 *) ((Obj803E6578_f2C_f0 *)((u32 *)((Obj803E6578_f2C *)arg0->f2C)->f0))->f4 + off))->f0;
+        val = M2C_FIELD((u8 *) ((T8004C830_e_2 *)((u8 *) val + 4))->f0, u32 *, 0);
         obj = arg0->f30;
         ((Obj803E5180V *)obj)->m800233D8( ((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF), scaled);
         off += 4;

@@ -34,6 +34,10 @@ u32 fn_8039EC84(u16 *arg0, u32 arg1, u32 arg2, u32 arg3) {
     return arg1;
 }
 
+typedef struct const_void_8039EC84 {
+    u8 p0[0xC];
+    u8 *fC;
+} const_void_8039EC84;
 f32 fn_8039ECE0(const void *arg0, s32 arg1) {
     u16 raw;
     f32 fv;
@@ -58,7 +62,7 @@ f32 fn_8039ECE0(const void *arg0, s32 arg1) {
         out.i = __lwbrx(&fv, 0);
         return out.f;
     case 3:
-        v = M2C_FIELD(arg0, u8 **, 0xC)[arg1];
+        v = ((const_void_8039EC84 *)arg0)->fC[arg1];
         if (v & 0x80) {
             v |= 0xFFFFFF80;
         }

@@ -22,6 +22,7 @@ typedef struct Obj803EDB08_f4C Obj803EDB08_f4C;
     u8 p0[0x4]; \
     u32 f4;
 struct Obj803EDB08_f4C { Obj803EDB08_f4C_MEMBERS };
+#include "cls/Obj80439668.h"
 extern const char lbl_803BA678[];
 
 extern u8 lbl_803B9758[];
@@ -91,8 +92,8 @@ void *fn_800DF564(Obj803EDB08 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     arg0->f44 = arg2;
     arg0->f48 = arg3;
     arg0->f4C = zero;
-    M2C_FIELD(var_r6, f32 *, 0x30) = 26.0f;
-    M2C_FIELD(var_r6, f32 *, 0x34) = 12.0f;
+    ((Obj803DFCB0 *)var_r6)->f30 = 26.0f;
+    ((Obj803DFCB0 *)var_r6)->f34 = 12.0f;
     *(u32 *) &flags = zero;
     flags.hi = 1;
     arg0->f4 = *(u32 *) &flags;
@@ -119,6 +120,10 @@ void *fn_800DF618(Obj803EDB08 *arg0, s32 arg1) {
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
+typedef struct T800DF6A4_e {
+    u8 p0[0x54];
+    s32 f54;
+} T800DF6A4_e;
 void fn_800DF6A4(Obj803EDB08 *arg0) {
  M2C_UNK fn_80011D50(s32,s32,s32); M2C_UNK fn_8001941C(M2C_UNK);
  void *fn_8001787C(s32); void *fn_8000A7C0(void *,void *,s32,const char *,const char *,s32);
@@ -155,7 +160,7 @@ void fn_800DF6A4(Obj803EDB08 *arg0) {
  if(arg0->f40) arg0->f40=0; else arg0->f40=1;
  arg0->f34=4;
  case 4:
- inputFlags=M2C_FIELD(arg0->f3C,s32 *,0x54);
+ inputFlags=((T800DF6A4_e *)arg0->f3C)->f54;
  if(inputFlags&0x1000000) goto cancel;
  inputMask=0x41000;
  if(!(inputFlags&inputMask)) goto normal;

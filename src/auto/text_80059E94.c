@@ -3,7 +3,9 @@
 /* structs of this unit (struct conversion, hgen) */
 /* S_LoadVec3_8005A324_80059E94: first parameter of LoadVec3_8005A324 */
 #define S_LoadVec3_8005A324_80059E94_MEMBERS \
-    s32 f0;
+    s32 f0; \
+    u8 p4[0x28]; \
+    f32 *f2C;
 typedef struct S_LoadVec3_8005A324_80059E94 { S_LoadVec3_8005A324_80059E94_MEMBERS } S_LoadVec3_8005A324_80059E94;
 /* Obj803E6C38: vtable lbl_803E6C38 (auto/text_80059E94.c); ctor/dtor fn_80059E94; alloc size 0x50 */
 #define Obj803E6C38_MEMBERS \
@@ -27,6 +29,11 @@ typedef struct Obj803E6C38 { Obj803E6C38_MEMBERS } Obj803E6C38;
     u32 f10; \
     u32 f14;
 typedef struct S80059E94_obj { S80059E94_obj_MEMBERS } S80059E94_obj;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_SetVec4_80031B38_p T_SetVec4_80031B38_p;
+#define T_SetVec4_80031B38_p_MEMBERS \
+    f32 f0;
+struct T_SetVec4_80031B38_p { T_SetVec4_80031B38_p_MEMBERS };
 extern void *lbl_803E6C38[16];
 
 void fn_803A12B0(void*,void*,f32);
@@ -37,7 +44,7 @@ typedef void *Ret80022978;
 Ret80022978 fn_80022978();
 
 static inline void SetVec4_80031B38(void *p, f32 x, f32 y, f32 z, f32 w) {
-    M2C_FIELD(p, f32 *, 0) = x;
+    ((T_SetVec4_80031B38_p *)p)->f0 = x;
     ((Obj803E6C38 *)p)->f4 = y;
     ((Obj803E6C38 *)p)->f8 = z;
     ((Obj803E6C38 *)p)->fC = w;
@@ -90,6 +97,10 @@ void fn_800230DC(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4);
 
 void fn_800233D8(void);
 
+typedef struct Obj803E6C38_80059E94 {
+    u8 p0[0x4];
+    void *f4;
+} Obj803E6C38_80059E94;
 M2C_UNK fn_80059E94(Obj803E6C38 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *fn_80022978();
 
@@ -102,7 +113,7 @@ M2C_UNK fn_80059E94(Obj803E6C38 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     fn_80022978(arg0);
     f1 = 0.0f;
     f0 = 1.0f;
-    M2C_FIELD(arg0, void **, 4) = lbl_803E6C38;
+    ((Obj803E6C38_80059E94 *)arg0)->f4 = lbl_803E6C38;
     arg0->f38 = f1;
     arg0->f34 = f1;
     arg0->f30 = f1;
@@ -156,8 +167,8 @@ static f32 fn_80059F90(f32 arg0) {
     return *(f32 *) &u;
 }
 
-void fn_80059FE8(void *arg0) {
-LoadVec3_8005A324(arg0,M2C_FIELD(arg0,f32**,0x2C));
+void fn_80059FE8(S_LoadVec3_8005A324_80059E94 *arg0) {
+LoadVec3_8005A324(arg0,arg0->f2C);
 }
 
 void fn_8005A060(Obj803E6C38 *arg0) {

@@ -3,7 +3,7 @@
 #include "cls/S8035D440.h"
 #include "cls/S8035CA60.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S8035CBD0: first parameter of fn_8035CBD0 */
+/* S8035CBD0: first parameter of fn_8035CBD0, fn_8035D760, fn_8035D820, fn_8035D980 */
 #define S8035CBD0_MEMBERS \
     struct S8035CBD0 *f0; \
     u8 p4[0x14]; \
@@ -13,7 +13,7 @@
     u32 *f24; \
     u8 p28[0x8]; \
     u16 f30; \
-    u8 p32[0x2]; \
+    u16 f32; \
     u32 f34; \
     u16 f38; \
     u8 p3A[0x32]; \
@@ -21,7 +21,12 @@
     u8 p6E[0x60]; \
     u16 fCE; \
     u16 fD0; \
-    u8 pD2[0x10]; \
+    u16 fD2; \
+    u16 fD4; \
+    u16 fD6; \
+    u16 fD8; \
+    u16 fDA; \
+    u8 pDC[0x6]; \
     u16 fE2; \
     u8 pE4[0x6]; \
     u16 fEA; \
@@ -31,55 +36,6 @@
     u8 p102[0x3A]; \
     u16 f13C;
 typedef struct S8035CBD0 { S8035CBD0_MEMBERS } S8035CBD0;
-/* S8035D760: first parameter of fn_8035D760 */
-#define S8035D760_MEMBERS \
-    u8 p0[0x1C]; \
-    u32 f1C; \
-    u8 p20[0x10]; \
-    u16 f30; \
-    u16 f32;
-typedef struct S8035D760 { S8035D760_MEMBERS } S8035D760;
-/* S8035D820: first parameter of fn_8035D820 */
-#define S8035D820_MEMBERS \
-    u8 p0[0x1C]; \
-    u32 f1C; \
-    s32 f20; \
-    u8 p24[0x14]; \
-    u16 f38;
-typedef struct S8035D820 { S8035D820_MEMBERS } S8035D820;
-/* S8035D890: first parameter of fn_8035D890 */
-#define S8035D890_MEMBERS \
-    u8 p0[0x1C]; \
-    u32 f1C; \
-    u8 p20[0x76]; \
-    u32 f96; \
-    u32 f9A; \
-    u32 f9E; \
-    u32 fA2; \
-    u32 fA6; \
-    u32 fAA; \
-    u32 fAE; \
-    u32 fB2; \
-    u32 fB6; \
-    u32 fBA; \
-    u32 fBE; \
-    u32 fC2; \
-    u32 fC6; \
-    u32 fCA;
-typedef struct S8035D890 { S8035D890_MEMBERS } S8035D890;
-/* S8035D980: first parameter of fn_8035D980 */
-#define S8035D980_MEMBERS \
-    u8 p0[0x1C]; \
-    u32 f1C; \
-    u8 p20[0xAE]; \
-    u16 fCE; \
-    u16 fD0; \
-    u16 fD2; \
-    u16 fD4; \
-    u16 fD6; \
-    u16 fD8; \
-    u16 fDA;
-typedef struct S8035D980 { S8035D980_MEMBERS } S8035D980;
 /* S8035DAE0: first parameter of fn_8035DAE0 */
 #define S8035DAE0_MEMBERS \
     u8 p0[0x1C]; \
@@ -309,6 +265,60 @@ struct T_fn_8035CBD0_src_5 { T_fn_8035CBD0_src_5_MEMBERS };
 #define T_fn_8035CBD0_dst_5_MEMBERS \
     u8 unused;
 struct T_fn_8035CBD0_dst_5 { T_fn_8035CBD0_dst_5_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_8035CBD0_src_6 T_fn_8035CBD0_src_6;
+typedef struct T_fn_8035CBD0_dst_6 T_fn_8035CBD0_dst_6;
+#define T_fn_8035CBD0_src_6_MEMBERS \
+    u8 unused;
+struct T_fn_8035CBD0_src_6 { T_fn_8035CBD0_src_6_MEMBERS };
+#define T_fn_8035CBD0_dst_6_MEMBERS \
+    u8 unused;
+struct T_fn_8035CBD0_dst_6 { T_fn_8035CBD0_dst_6_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_8035CBD0_src_7 T_fn_8035CBD0_src_7;
+typedef struct T_fn_8035CBD0_dst_7 T_fn_8035CBD0_dst_7;
+#define T_fn_8035CBD0_src_7_MEMBERS \
+    u8 unused;
+struct T_fn_8035CBD0_src_7 { T_fn_8035CBD0_src_7_MEMBERS };
+#define T_fn_8035CBD0_dst_7_MEMBERS \
+    u8 unused;
+struct T_fn_8035CBD0_dst_7 { T_fn_8035CBD0_dst_7_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_8035CBD0_src_8 T_fn_8035CBD0_src_8;
+typedef struct T_fn_8035CBD0_dst_8 T_fn_8035CBD0_dst_8;
+#define T_fn_8035CBD0_src_8_MEMBERS \
+    u8 unused;
+struct T_fn_8035CBD0_src_8 { T_fn_8035CBD0_src_8_MEMBERS };
+#define T_fn_8035CBD0_dst_8_MEMBERS \
+    u8 unused;
+struct T_fn_8035CBD0_dst_8 { T_fn_8035CBD0_dst_8_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_8035CBD0_src_9 T_fn_8035CBD0_src_9;
+typedef struct T_fn_8035CBD0_dst_9 T_fn_8035CBD0_dst_9;
+#define T_fn_8035CBD0_src_9_MEMBERS \
+    u8 unused;
+struct T_fn_8035CBD0_src_9 { T_fn_8035CBD0_src_9_MEMBERS };
+#define T_fn_8035CBD0_dst_9_MEMBERS \
+    u8 unused;
+struct T_fn_8035CBD0_dst_9 { T_fn_8035CBD0_dst_9_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_8035CBD0_src_10 T_fn_8035CBD0_src_10;
+typedef struct T_fn_8035CBD0_dst_10 T_fn_8035CBD0_dst_10;
+#define T_fn_8035CBD0_src_10_MEMBERS \
+    u8 unused;
+struct T_fn_8035CBD0_src_10 { T_fn_8035CBD0_src_10_MEMBERS };
+#define T_fn_8035CBD0_dst_10_MEMBERS \
+    u8 unused;
+struct T_fn_8035CBD0_dst_10 { T_fn_8035CBD0_dst_10_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_8035CBD0_src_11 T_fn_8035CBD0_src_11;
+typedef struct T_fn_8035CBD0_dst_11 T_fn_8035CBD0_dst_11;
+#define T_fn_8035CBD0_src_11_MEMBERS \
+    u8 unused;
+struct T_fn_8035CBD0_src_11 { T_fn_8035CBD0_src_11_MEMBERS };
+#define T_fn_8035CBD0_dst_11_MEMBERS \
+    u8 unused;
+struct T_fn_8035CBD0_dst_11 { T_fn_8035CBD0_dst_11_MEMBERS };
 
 #ifndef GXCOLOR_DEFINED
 #define GXCOLOR_DEFINED
@@ -366,6 +376,52 @@ s32 fn_8035CBC0(void) {
     return lbl_80570958;
 }
 
+typedef struct T8035CBD0_src {
+    u8 p0[0x7A];
+    u16 f7A;
+} T8035CBD0_src;
+typedef struct T8035CBD0_dst {
+    u8 p0[0x7A];
+    u16 f7A;
+} T8035CBD0_dst;
+#pragma pack(push, 2)
+typedef struct T8035CBD0_dst_2 {
+    u8 p0[0x6E];
+    u32 f6E;
+    u32 f72;
+    u32 f76;
+    u32 f7A;
+    u32 f7E;
+    u32 f82;
+    u32 f86;
+    u32 f8A;
+    u32 f8E;
+    u32 f92;
+    u32 f96;
+    u32 f9A;
+    u32 f9E;
+    u32 fA2;
+} T8035CBD0_dst_2;
+#pragma pack(pop)
+#pragma pack(push, 2)
+typedef struct T8035CBD0_src_2 {
+    u8 p0[0x6E];
+    u32 f6E;
+    u32 f72;
+    u32 f76;
+    u32 f7A;
+    u32 f7E;
+    u32 f82;
+    u32 f86;
+    u32 f8A;
+    u32 f8E;
+    u32 f92;
+    u32 f96;
+    u32 f9A;
+    u32 f9E;
+    u32 fA2;
+} T8035CBD0_src_2;
+#pragma pack(pop)
 void fn_8035CBD0(S8035CBD0 *arg0) {
 M2C_UNK memcpy(void *,void *,s32);
 extern s32 lbl_80570948;
@@ -377,7 +433,7 @@ flags=arg0->f1C;
 dst=(u8*)(lbl_80570948+arg0->f18*0x140);
 if(flags==0) { ((T_fn_8035CBD0_src *)src)->f10=((T_fn_8035CBD0_dst *)dst)->f10;
 ((T_fn_8035CBD0_src *)src)->f6A=((T_fn_8035CBD0_dst *)dst)->f6A;
-M2C_FIELD(src,u16*,122)=M2C_FIELD(dst,u16*,122);
+((T8035CBD0_src *)src)->f7A=((T8035CBD0_dst *)dst)->f7A;
 ((T_fn_8035CBD0_src *)src)->f7C=((T_fn_8035CBD0_dst *)dst)->f7C; return; }
 if(flags&0x80000000) { memcpy(dst,src,0x140); return; }
 if(flags&1) { ((T_fn_8035CBD0_dst *)dst)->f8=((T_fn_8035CBD0_src *)src)->f8;
@@ -418,25 +474,25 @@ if(flags&0x200) { ((T_fn_8035CBD0_src *)src)->f6A=((T_fn_8035CBD0_dst *)dst)->f6
 else if(flags&0x100) { ((T_fn_8035CBD0_dst *)dst)->f6A=((T_fn_8035CBD0_src *)src)->f6A; ((T_fn_8035CBD0_dst *)dst)->f6C=((T_fn_8035CBD0_src *)src)->f6C; }
 if(flags&0x7800) {
 if(flags&0x800) { ((T_fn_8035CBD0_dst *)dst)->f6E=((T_fn_8035CBD0_src *)src)->f6E; }
-if(flags&0x1000) { M2C_FIELD(dst,u32*,114)=M2C_FIELD(src,u32*,114); }
-if(flags&0x2000) { M2C_FIELD(dst,u32*,118)=M2C_FIELD(src,u32*,118); }
-if(flags&0x4000) { M2C_FIELD(dst,u32*,122)=M2C_FIELD(src,u32*,122); } else { M2C_FIELD(src,u32*,122)=M2C_FIELD(dst,u32*,122); }
-} else if(flags&0x400) { M2C_FIELD(dst,u32*,110)=M2C_FIELD(src,u32*,110);
-M2C_FIELD(dst,u32*,114)=M2C_FIELD(src,u32*,114);
-M2C_FIELD(dst,u32*,118)=M2C_FIELD(src,u32*,118);
-M2C_FIELD(dst,u32*,122)=M2C_FIELD(src,u32*,122); }
-else { M2C_FIELD(src,u16*,122)=M2C_FIELD(dst,u16*,122);
+if(flags&0x1000) { ((T8035CBD0_dst_2 *)dst)->f72=((T8035CBD0_src_2 *)src)->f72; }
+if(flags&0x2000) { ((T8035CBD0_dst_2 *)dst)->f76=((T8035CBD0_src_2 *)src)->f76; }
+if(flags&0x4000) { ((T8035CBD0_dst_2 *)dst)->f7A=((T8035CBD0_src_2 *)src)->f7A; } else { ((T8035CBD0_src_2 *)src)->f7A=((T8035CBD0_dst_2 *)dst)->f7A; }
+} else if(flags&0x400) { ((T8035CBD0_dst_2 *)dst)->f6E=((T8035CBD0_src_2 *)src)->f6E;
+((T8035CBD0_dst_2 *)dst)->f72=((T8035CBD0_src_2 *)src)->f72;
+((T8035CBD0_dst_2 *)dst)->f76=((T8035CBD0_src_2 *)src)->f76;
+((T8035CBD0_dst_2 *)dst)->f7A=((T8035CBD0_src_2 *)src)->f7A; }
+else { ((T8035CBD0_src *)src)->f7A=((T8035CBD0_dst *)dst)->f7A;
 ((T_fn_8035CBD0_src *)src)->f7C=((T_fn_8035CBD0_dst *)dst)->f7C; }
-if(flags&0x8000) { M2C_FIELD(dst,u32*,126)=M2C_FIELD(src,u32*,126);
-M2C_FIELD(dst,u32*,130)=M2C_FIELD(src,u32*,130);
-M2C_FIELD(dst,u32*,134)=M2C_FIELD(src,u32*,134);
-M2C_FIELD(dst,u32*,138)=M2C_FIELD(src,u32*,138);
-M2C_FIELD(dst,u32*,142)=M2C_FIELD(src,u32*,142);
-M2C_FIELD(dst,u32*,146)=M2C_FIELD(src,u32*,146);
-M2C_FIELD(dst,u32*,150)=M2C_FIELD(src,u32*,150);
-M2C_FIELD(dst,u32*,154)=M2C_FIELD(src,u32*,154);
-M2C_FIELD(dst,u32*,158)=M2C_FIELD(src,u32*,158);
-M2C_FIELD(dst,u32*,162)=M2C_FIELD(src,u32*,162); }
+if(flags&0x8000) { ((T8035CBD0_dst_2 *)dst)->f7E=((T8035CBD0_src_2 *)src)->f7E;
+((T8035CBD0_dst_2 *)dst)->f82=((T8035CBD0_src_2 *)src)->f82;
+((T8035CBD0_dst_2 *)dst)->f86=((T8035CBD0_src_2 *)src)->f86;
+((T8035CBD0_dst_2 *)dst)->f8A=((T8035CBD0_src_2 *)src)->f8A;
+((T8035CBD0_dst_2 *)dst)->f8E=((T8035CBD0_src_2 *)src)->f8E;
+((T8035CBD0_dst_2 *)dst)->f92=((T8035CBD0_src_2 *)src)->f92;
+((T8035CBD0_dst_2 *)dst)->f96=((T8035CBD0_src_2 *)src)->f96;
+((T8035CBD0_dst_2 *)dst)->f9A=((T8035CBD0_src_2 *)src)->f9A;
+((T8035CBD0_dst_2 *)dst)->f9E=((T8035CBD0_src_2 *)src)->f9E;
+((T8035CBD0_dst_2 *)dst)->fA2=((T8035CBD0_src_2 *)src)->fA2; }
 if(flags&0x20000) { ((T_fn_8035CBD0_dst *)dst)->fA6=((T_fn_8035CBD0_src *)src)->fA6;
 ((T_fn_8035CBD0_dst *)dst)->fA8=((T_fn_8035CBD0_src *)src)->fA8; } else if(flags&0x10000) { ((T_fn_8035CBD0_dst *)dst)->fA6=((T_fn_8035CBD0_src *)src)->fA6;
 ((T_fn_8035CBD0_dst *)dst)->fA8=((T_fn_8035CBD0_src *)src)->fA8;
@@ -493,6 +549,11 @@ if(flags&0x10000000) { ((T_fn_8035CBD0_dst *)dst)->f114=((T_fn_8035CBD0_src *)sr
 
 #pragma global_optimizer off
 
+typedef struct T8035D120_a_elem {
+    u8 p0[0x10];
+    u16 f10;
+    u8 p12[0x12E];
+} T8035D120_a_elem;
 void fn_8035D120(s32 arg0) {
 extern s32 lbl_80570948;
 extern s32 lbl_8057094C;
@@ -558,7 +619,7 @@ p=(void*)fn_8035A580(0);
 while(p){
 if(((T_fn_8035D120_p *)p)->f20)fn_8035CA60((void*)(lbl_80570948+((T_fn_8035D120_p *)p)->f18*0x140));
 ((T_fn_8035D120_p *)p)->f20=0;
-M2C_FIELD(lbl_80570948+((T_fn_8035D120_p *)p)->f18*0x140,u16*,0x10)=0;
+((T8035D120_a_elem *)lbl_80570948)[((T_fn_8035D120_p *)p)->f18].f10=0;
 p=((T_fn_8035D120_p *)p)->f0;
 }
 DCFlushRange((void*)lbl_80570948,lbl_80570954*0x140);
@@ -680,7 +741,7 @@ void fn_8035D740(void) {
     lbl_80570954 = 0;
 }
 
-void fn_8035D760(S8035D760 *arg0, u32 arg1) {
+void fn_8035D760(S8035CBD0 *arg0, u32 arg1) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
     M2C_UNK level;
@@ -710,7 +771,7 @@ void fn_8035D760(S8035D760 *arg0, u32 arg1) {
     OSRestoreInterrupts(level);
 }
 
-void fn_8035D820(S8035D820 *arg0, u16 arg1) {
+void fn_8035D820(S8035CBD0 *arg0, u16 arg1) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
     M2C_UNK level;
@@ -728,47 +789,70 @@ void fn_8035D820(S8035D820 *arg0, u16 arg1) {
     OSRestoreInterrupts(level);
 }
 
+typedef struct T_fn_8035D890_arg1_8035CBC0 {
+    u8 p0[0x2];
+    u16 f2;
+} T_fn_8035D890_arg1_8035CBC0;
+#pragma pack(push, 2)
+typedef struct T_fn_8035D890_arg0_8035CBC0 {
+    u8 p0[0x96];
+    u32 f96;
+    u32 f9A;
+    u32 f9E;
+    u32 fA2;
+    u32 fA6;
+    u32 fAA;
+    u32 fAE;
+    u32 fB2;
+    u32 fB6;
+    u32 fBA;
+    u32 fBE;
+    u32 fC2;
+    u32 fC6;
+    u32 fCA;
+} T_fn_8035D890_arg0_8035CBC0;
+#pragma pack(pop)
 void fn_8035D890(T_fn_8035D890_arg0 *arg0, T_fn_8035D890_arg1 *arg1) {
     s32 OSDisableInterrupts(void);
     s32 OSRestoreInterrupts(s32);
     s32 enabled;
 
     enabled = OSDisableInterrupts();
-    M2C_FIELD(arg0, u32 *, 0x96) = arg1->f0;
-    M2C_FIELD(arg0, u32 *, 0x9A) = arg1->f4;
-    M2C_FIELD(arg0, u32 *, 0x9E) = arg1->f8;
-    M2C_FIELD(arg0, u32 *, 0xA2) = arg1->fC;
-    switch (M2C_FIELD(arg1, u16 *, 2)) {
+    ((T_fn_8035D890_arg0_8035CBC0 *)arg0)->f96 = arg1->f0;
+    ((T_fn_8035D890_arg0_8035CBC0 *)arg0)->f9A = arg1->f4;
+    ((T_fn_8035D890_arg0_8035CBC0 *)arg0)->f9E = arg1->f8;
+    ((T_fn_8035D890_arg0_8035CBC0 *)arg0)->fA2 = arg1->fC;
+    switch (((T_fn_8035D890_arg1_8035CBC0 *)arg1)->f2) {
     case 10:
-        M2C_FIELD(arg0, u32 *, 0xA6) = 0;
-        M2C_FIELD(arg0, u32 *, 0xAA) = 0;
-        M2C_FIELD(arg0, u32 *, 0xAE) = 0;
-        M2C_FIELD(arg0, u32 *, 0xB2) = 0;
-        M2C_FIELD(arg0, u32 *, 0xB6) = 0;
-        M2C_FIELD(arg0, u32 *, 0xBA) = 0;
-        M2C_FIELD(arg0, u32 *, 0xBE) = 0;
-        M2C_FIELD(arg0, u32 *, 0xC2) = 0;
-        M2C_FIELD(arg0, u32 *, 0xC6) = 0x08000000;
-        M2C_FIELD(arg0, u32 *, 0xCA) = 0;
+        ((T_fn_8035D890_arg0_8035CBC0 *)arg0)->fA6 = 0;
+        ((T_fn_8035D890_arg0_8035CBC0 *)arg0)->fAA = 0;
+        ((T_fn_8035D890_arg0_8035CBC0 *)arg0)->fAE = 0;
+        ((T_fn_8035D890_arg0_8035CBC0 *)arg0)->fB2 = 0;
+        ((T_fn_8035D890_arg0_8035CBC0 *)arg0)->fB6 = 0;
+        ((T_fn_8035D890_arg0_8035CBC0 *)arg0)->fBA = 0;
+        ((T_fn_8035D890_arg0_8035CBC0 *)arg0)->fBE = 0;
+        ((T_fn_8035D890_arg0_8035CBC0 *)arg0)->fC2 = 0;
+        ((T_fn_8035D890_arg0_8035CBC0 *)arg0)->fC6 = 0x08000000;
+        ((T_fn_8035D890_arg0_8035CBC0 *)arg0)->fCA = 0;
         break;
     case 25:
-        M2C_FIELD(arg0, u32 *, 0xA6) = 0;
-        M2C_FIELD(arg0, u32 *, 0xAA) = 0;
-        M2C_FIELD(arg0, u32 *, 0xAE) = 0;
-        M2C_FIELD(arg0, u32 *, 0xB2) = 0;
-        M2C_FIELD(arg0, u32 *, 0xB6) = 0;
-        M2C_FIELD(arg0, u32 *, 0xBA) = 0;
-        M2C_FIELD(arg0, u32 *, 0xBE) = 0;
-        M2C_FIELD(arg0, u32 *, 0xC2) = 0;
-        M2C_FIELD(arg0, u32 *, 0xC6) = 0x01000000;
-        M2C_FIELD(arg0, u32 *, 0xCA) = 0;
+        ((T_fn_8035D890_arg0_8035CBC0 *)arg0)->fA6 = 0;
+        ((T_fn_8035D890_arg0_8035CBC0 *)arg0)->fAA = 0;
+        ((T_fn_8035D890_arg0_8035CBC0 *)arg0)->fAE = 0;
+        ((T_fn_8035D890_arg0_8035CBC0 *)arg0)->fB2 = 0;
+        ((T_fn_8035D890_arg0_8035CBC0 *)arg0)->fB6 = 0;
+        ((T_fn_8035D890_arg0_8035CBC0 *)arg0)->fBA = 0;
+        ((T_fn_8035D890_arg0_8035CBC0 *)arg0)->fBE = 0;
+        ((T_fn_8035D890_arg0_8035CBC0 *)arg0)->fC2 = 0;
+        ((T_fn_8035D890_arg0_8035CBC0 *)arg0)->fC6 = 0x01000000;
+        ((T_fn_8035D890_arg0_8035CBC0 *)arg0)->fCA = 0;
         break;
     }
     arg0->f1C = (arg0->f1C & ~0x7800) | 0x8400;
     OSRestoreInterrupts(enabled);
 }
 
-void fn_8035D980(S8035D980 *arg0, u16 *arg1) {
+void fn_8035D980(S8035CBD0 *arg0, u16 *arg1) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
     M2C_UNK level;

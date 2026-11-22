@@ -13,9 +13,10 @@
     u32 f1C; \
     u32 f20; \
     u16 f24; \
-    u8 p26[0x12]; \
-    void *f38; \
-    void *f3C;
+    u16 f26; \
+    u8 p28[0x10]; \
+    struct S80302F40 *f38; \
+    struct S80302F40 *f3C;
 typedef struct S80302F40 { S80302F40_MEMBERS } S80302F40;
 #define lbl_80570474 __DSP_curr_task
 #define lbl_80570470 __DSP_first_task
@@ -53,6 +54,13 @@ void DSPSendMailToDSP(u32 arg0);
 
 void __DSP_debug_printf(s32 arg0, ...);
 
+typedef struct T80303100_lbl_80570474 {
+    u8 p0[0x28];
+    void (*f28)(void *);
+    void (*f2C)(void *);
+    void (*f30)(void *);
+    void (*f34)(void *);
+} T80303100_lbl_80570474;
 void fn_80303100(s32 interrupt, void *arg1) {
     M2C_UNK OSClearContext(void *);
     M2C_UNK OSSetCurrentContext(void *);
@@ -93,14 +101,14 @@ void fn_80303100(s32 interrupt, void *arg1) {
     switch ((u32)var_r3) {                              /* irregular */
     case 0xDCD10000U:
         ((S80302F40 *)lbl_80570474)->f0 = 1;
-        temp_r12 = M2C_FIELD(lbl_80570474, void (**)(void *), 0x28);
+        temp_r12 = ((T80303100_lbl_80570474 *)lbl_80570474)->f28;
         if (temp_r12 != NULL) {
             temp_r12(lbl_80570474);
         }
         break;
     case 0xDCD10001U:
         ((S80302F40 *)lbl_80570474)->f0 = 1;
-        temp_r12_2 = M2C_FIELD(lbl_80570474, void (**)(void *), 0x2C);
+        temp_r12_2 = ((T80303100_lbl_80570474 *)lbl_80570474)->f2C;
         if (temp_r12_2 != NULL) {
             temp_r12_2(lbl_80570474);
         }
@@ -114,7 +122,7 @@ void fn_80303100(s32 interrupt, void *arg1) {
                 } while (DSPCheckMailToDSP() != 0);
                 lbl_80570464 = NULL;
                 lbl_80570460 = 0;
-                temp_r12_3 = M2C_FIELD(lbl_80570474, void (**)(void *), 0x2C);
+                temp_r12_3 = ((T80303100_lbl_80570474 *)lbl_80570474)->f2C;
                 if (temp_r12_3 != NULL) {
                     temp_r12_3(lbl_80570474);
                 }
@@ -135,7 +143,7 @@ void fn_80303100(s32 interrupt, void *arg1) {
                 do {
 
                 } while (DSPCheckMailToDSP() != 0);
-                temp_r12_4 = M2C_FIELD(lbl_80570474, void (**)(void *), 0x2C);
+                temp_r12_4 = ((T80303100_lbl_80570474 *)lbl_80570474)->f2C;
                 if (temp_r12_4 != NULL) {
                     temp_r12_4(lbl_80570474);
                 }
@@ -161,7 +169,7 @@ void fn_80303100(s32 interrupt, void *arg1) {
     case 0xDCD10003U:
         if ((s32) lbl_80570460 != 0) {
             if ((void *) lbl_80570474 != (void *) lbl_80570464) {
-                temp_r12_5 = M2C_FIELD(lbl_80570474, void (**)(void *), 0x30);
+                temp_r12_5 = ((T80303100_lbl_80570474 *)lbl_80570474)->f30;
                 if (temp_r12_5 != NULL) {
                     temp_r12_5(lbl_80570474);
                 }
@@ -183,7 +191,7 @@ void fn_80303100(s32 interrupt, void *arg1) {
 block_44:
             if ((void *) ((S80302F40 *)lbl_80570474)->f38 == NULL) {
                 if ((void *) lbl_80570474 == (void *) lbl_80570470) {
-                    temp_r12_6 = M2C_FIELD(lbl_80570474, void (**)(void *), 0x30);
+                    temp_r12_6 = ((T80303100_lbl_80570474 *)lbl_80570474)->f30;
                     if (temp_r12_6 != NULL) {
                         temp_r12_6(lbl_80570474);
                     }
@@ -194,7 +202,7 @@ block_44:
                     ((S80302F40 *)lbl_80570474)->f0 = 3;
                     fn_80303910(lbl_80570474);
                 } else {
-                    temp_r12_7 = M2C_FIELD(lbl_80570474, void (**)(void *), 0x30);
+                    temp_r12_7 = ((T80303100_lbl_80570474 *)lbl_80570474)->f30;
                     if (temp_r12_7 != NULL) {
                         temp_r12_7(lbl_80570474);
                     }
@@ -208,7 +216,7 @@ block_44:
                     fn_80303910(lbl_8057046C);
                 }
             } else {
-                temp_r12_8 = M2C_FIELD(lbl_80570474, void (**)(void *), 0x30);
+                temp_r12_8 = ((T80303100_lbl_80570474 *)lbl_80570474)->f30;
                 if (temp_r12_8 != NULL) {
                     temp_r12_8(lbl_80570474);
                 }
@@ -220,12 +228,12 @@ block_44:
                 fn_80303530(NULL, (void *) ((S80302F40 *)lbl_80570474)->f38);
                 temp_r3 = ((S80302F40 *)lbl_80570474)->f38;
                 lbl_80570474 = (void *) temp_r3;
-                fn_80303910(M2C_FIELD(temp_r3, void **, 0x3C));
+                fn_80303910(((void *)((S80302F40 *)temp_r3)->f3C));
             }
         }
         break;
     case 0xDCD10004U:
-        temp_r12_9 = M2C_FIELD(lbl_80570474, void (**)(void *), 0x34);
+        temp_r12_9 = ((T80303100_lbl_80570474 *)lbl_80570474)->f34;
         if (temp_r12_9 != NULL) {
             temp_r12_9(lbl_80570474);
         }
@@ -240,14 +248,14 @@ DSPSendMailToDSP(arg0->f1C); while(DSPCheckMailToDSP()!=0){}
 DSPSendMailToDSP(arg0->f20); while(DSPCheckMailToDSP()!=0){}} else {DSPSendMailToDSP(0); while(DSPCheckMailToDSP()!=0){}
 DSPSendMailToDSP(0); while(DSPCheckMailToDSP()!=0){}
 DSPSendMailToDSP(0); while(DSPCheckMailToDSP()!=0){}}
-DSPSendMailToDSP(M2C_FIELD(arg1,u32*,12)); while(DSPCheckMailToDSP()!=0){}
-DSPSendMailToDSP(M2C_FIELD(arg1,u32*,16)); while(DSPCheckMailToDSP()!=0){}
-DSPSendMailToDSP(M2C_FIELD(arg1,u32*,20)); while(DSPCheckMailToDSP()!=0){}
-if(M2C_FIELD(arg1,s32*,0)==0) {DSPSendMailToDSP(M2C_FIELD(arg1,u16*,36)); while(DSPCheckMailToDSP()!=0){}DSPSendMailToDSP(0); while(DSPCheckMailToDSP()!=0){}
+DSPSendMailToDSP(((S80302F40 *)arg1)->fC); while(DSPCheckMailToDSP()!=0){}
+DSPSendMailToDSP(((S80302F40 *)arg1)->f10); while(DSPCheckMailToDSP()!=0){}
+DSPSendMailToDSP(((S80302F40 *)arg1)->f14); while(DSPCheckMailToDSP()!=0){}
+if(((s32)((S80302F40 *)arg1)->f0)==0) {DSPSendMailToDSP(((S80302F40 *)arg1)->f24); while(DSPCheckMailToDSP()!=0){}DSPSendMailToDSP(0); while(DSPCheckMailToDSP()!=0){}
 DSPSendMailToDSP(0); while(DSPCheckMailToDSP()!=0){}
-DSPSendMailToDSP(0); while(DSPCheckMailToDSP()!=0){}} else {DSPSendMailToDSP(M2C_FIELD(arg1,u16*,38)); while(DSPCheckMailToDSP()!=0){}DSPSendMailToDSP(M2C_FIELD(arg1,u32*,24)); while(DSPCheckMailToDSP()!=0){}
-DSPSendMailToDSP(M2C_FIELD(arg1,u32*,28)); while(DSPCheckMailToDSP()!=0){}
-DSPSendMailToDSP(M2C_FIELD(arg1,u32*,32)); while(DSPCheckMailToDSP()!=0){}}
+DSPSendMailToDSP(0); while(DSPCheckMailToDSP()!=0){}} else {DSPSendMailToDSP(((S80302F40 *)arg1)->f26); while(DSPCheckMailToDSP()!=0){}DSPSendMailToDSP(((S80302F40 *)arg1)->f18); while(DSPCheckMailToDSP()!=0){}
+DSPSendMailToDSP(((S80302F40 *)arg1)->f1C); while(DSPCheckMailToDSP()!=0){}
+DSPSendMailToDSP(((S80302F40 *)arg1)->f20); while(DSPCheckMailToDSP()!=0){}}
 }
 
 void fn_803036E0(S80302F40 *arg0) {
@@ -297,7 +305,7 @@ void fn_80303870(S80302F40 *arg0) {
     extern void *lbl_8057046C;
     extern void *lbl_80570470;
     extern void *lbl_80570474;
-    void *var_r5 = lbl_80570470;
+    S80302F40 *var_r5 = lbl_80570470;
 
     if (var_r5 == NULL) {
         lbl_80570474 = arg0;
@@ -308,21 +316,21 @@ void fn_80303870(S80302F40 *arg0) {
         return;
     }
     while (var_r5 != NULL) {
-        if (arg0->f4 < M2C_FIELD(var_r5, u32 *, 4)) {
-            arg0->f3C = M2C_FIELD(var_r5, void **, 0x3C);
-            M2C_FIELD(var_r5, void **, 0x3C) = arg0;
+        if (arg0->f4 < var_r5->f4) {
+            arg0->f3C = var_r5->f3C;
+            var_r5->f3C = arg0;
             arg0->f38 = var_r5;
             if (arg0->f3C == NULL) {
                 lbl_80570470 = arg0;
             } else {
-                M2C_FIELD(arg0->f3C, void **, 0x38) = arg0;
+                arg0->f3C->f38 = arg0;
             }
             break;
         }
-        var_r5 = M2C_FIELD(var_r5, void **, 0x38);
+        var_r5 = var_r5->f38;
     }
     if (var_r5 == NULL) {
-        M2C_FIELD(lbl_8057046C, void **, 0x38) = arg0;
+        ((S80302F40 *)lbl_8057046C)->f38 = arg0;
         arg0->f38 = NULL;
         arg0->f3C = lbl_8057046C;
         lbl_8057046C = arg0;
@@ -335,7 +343,7 @@ void __DSP_add_task(S80302F40 *task) {
         lbl_80570470 = lbl_8057046C = lbl_80570474 = task;
         task->f38 = task->f3C = NULL;
     } else {
-        M2C_FIELD(lbl_8057046C, void **, 0x38) = task;
+        ((S80302F40 *)lbl_8057046C)->f38 = task;
         task->f38 = NULL;
         task->f3C = lbl_8057046C;
         lbl_8057046C = task;

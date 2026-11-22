@@ -3,29 +3,6 @@
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj803B34A0.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S8009920C: first parameter of fn_8009920C */
-#define S8009920C_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4;
-typedef struct S8009920C { S8009920C_MEMBERS } S8009920C;
-/* S80099F74: first parameter of fn_80099F74 */
-#define S80099F74_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-typedef struct S80099F74 { S80099F74_MEMBERS } S80099F74;
-/* S8009A2A0: first parameter of fn_8009A2A0 */
-#define S8009A2A0_MEMBERS \
-    u8 p0[0x34]; \
-    s32 f34;
-typedef struct S8009A2A0 { S8009A2A0_MEMBERS } S8009A2A0;
-/* S8009A3D0: first parameter of fn_8009A3D0; merged: S8009A400, S8009A570 */
-#define S8009A3D0_MEMBERS \
-    u8 p0[0x34]; \
-    void *f34;
-typedef struct S8009A3D0 { S8009A3D0_MEMBERS } S8009A3D0;
-/* S8009A498: first parameter of fn_8009A498 */
-#define S8009A498_MEMBERS
-typedef struct S8009A498 { u8 unused; } S8009A498;
 /* S8009A554: first parameter of fn_8009A554 */
 #define S8009A554_MEMBERS \
     u8 p0[0x34]; \
@@ -407,17 +384,17 @@ void * fn_8009A1A0(Obj803EB2A8 *arg0, s32 arg1);
 
 void fn_8009A20C(Obj803EB2A8 *arg0);
 
-M2C_UNK fn_8009A2A0(S8009A2A0 *arg0, s32 arg1, s32 arg2, u8 *arg3);
+M2C_UNK fn_8009A2A0(Obj803EB2E0 *arg0, s32 arg1, s32 arg2, u8 *arg3);
 
-void * fn_8009A3D0(S8009A3D0 *arg0, u32 arg1);
+void * fn_8009A3D0(Obj803EB2A8 *arg0, u32 arg1);
 
 #pragma opt_propagation off
-void ** fn_8009A400(S8009A3D0 *arg0, u32 arg1);
+void ** fn_8009A400(Obj803EB2A8 *arg0, u32 arg1);
 void fn_8009A498(T_fn_8009A498_arg0 *arg0, u32 arg1);
 
 s32 fn_8009A554(S8009A554 *arg0);
 
-u32 fn_8009A570(S8009A3D0 *arg0, u32 arg1);
+u32 fn_8009A570(Obj803EB2A8 *arg0, u32 arg1);
 
 s32 fn_8009A5AC(void);
 
@@ -634,7 +611,7 @@ void fn_8009AB0C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
         fn_8000ED4C(lbl_803B8A70);
         ((Obj803EBFB0 *)arg0)->f4 = 0;
         ((Obj803EB2E0 *)arg0)->f0 = 0;
-        M2C_FIELD(arg0, s32 *, 0x10) = 0;
+        ((Obj803EB2E0 *)arg0)->f10 = 0;
     }
 }
 

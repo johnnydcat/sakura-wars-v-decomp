@@ -2,6 +2,13 @@
 #include "common.h"
 #include "cls/Obj803E71D0.h"
 #include "cpp/Obj803E71D0.hpp"
+/* structs of this unit (struct conversion, hgen) */
+/* pointee structs (pointer analysis, s58) */
+typedef struct Obj803E7410_f38 Obj803E7410_f38;
+#define Obj803E7410_f38_MEMBERS \
+    u8 p0[0x8]; \
+    void *f8;
+struct Obj803E7410_f38 { Obj803E7410_f38_MEMBERS };
 
 extern "C" {
 
@@ -89,7 +96,7 @@ void fn_80066108(Obj803E7410 *arg0) {
     M2C_UNK fn_8006614C(void *);
 
     fn_80063770(arg0);
-    if (M2C_FIELD(arg0->f38, void **, 8) == arg0) {
+    if (((Obj803E7410_f38 *)arg0->f38)->f8 == arg0) {
         fn_8006614C(arg0);
     }
 }

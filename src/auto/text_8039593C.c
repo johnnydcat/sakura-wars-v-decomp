@@ -60,6 +60,7 @@ typedef struct T_fn_803959E0_data_2 T_fn_803959E0_data_2;
     u8 p0[0x4]; \
     u32 f4;
 struct T_fn_803959E0_data_2 { T_fn_803959E0_data_2_MEMBERS };
+#include "cls/S8038F81C.h"
 
 extern s32 lbl_8056E020[];
 
@@ -121,6 +122,10 @@ void fn_803959D4(s32 *arg0) {
     *arg0 = 0;
 }
 
+typedef struct T803959E0_header {
+    u8 p0[0xC];
+    u16 fC;
+} T803959E0_header;
 s32 fn_803959E0(u32 *arg0, u8 *arg1) {
     s32 fn_8039B1D0(s32 *);
     u8 *fn_8039B1D8(u8 *);
@@ -135,7 +140,7 @@ s32 fn_803959E0(u32 *arg0, u8 *arg1) {
         header = fn_8039B1D8(arg1);
         if (fn_8039B1D0((s32 *)header) == 0x4B46534D) {
             data = fn_8039B1D8(header);
-            if (!(M2C_FIELD(header,u16 *,12) & 0x100)) fn_8039AFEC(header,1);
+            if (!(((T803959E0_header *)header)->fC & 0x100)) fn_8039AFEC(header,1);
             x = ((T_fn_803959E0_data *)data)->f0;
             ((T_fn_803959E0_data *)data)->f0 = __lwbrx(&x,0);
             y = ((T_fn_803959E0_data *)data)->f4;

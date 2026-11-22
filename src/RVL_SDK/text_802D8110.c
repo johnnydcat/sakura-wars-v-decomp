@@ -4,6 +4,33 @@
 #define lbl_8056F6A0 wait4hci
 #define lbl_80570419 uusb_g_trace_state_initialized
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_804D5140 T_lbl_804D5140;
+typedef struct T_fn_802D8110_packet1 T_fn_802D8110_packet1;
+typedef struct T_fn_802D8110_packet2 T_fn_802D8110_packet2;
+#define T_lbl_804D5140_MEMBERS \
+    s32 f0; \
+    u8 p4[0x1C]; \
+    s32 f20; \
+    u8 p24[0x4]; \
+    u8 f28; \
+    u8 f29; \
+    u8 p2A[0xA]; \
+    u16 f34; \
+    u8 p36[0xE]; \
+    u16 f44;
+struct T_lbl_804D5140 { T_lbl_804D5140_MEMBERS };
+#define T_fn_802D8110_packet1_MEMBERS \
+    u16 f0; \
+    u16 f2; \
+    u16 f4;
+struct T_fn_802D8110_packet1 { T_fn_802D8110_packet1_MEMBERS };
+#define T_fn_802D8110_packet2_MEMBERS \
+    u16 f0; \
+    u16 f2; \
+    u16 f4;
+struct T_fn_802D8110_packet2 { T_fn_802D8110_packet2_MEMBERS };
 
 void fn_802B9A60(s32,s32,u32,s32,s32,s32);
 void fn_802B99E0(s32,s32,s32,s32,s32,s32,M2C_UNK);
@@ -53,18 +80,18 @@ void fn_802D8110(void *arg0,void (*arg1)(s32,s8)) {
  u8 *buffer2;
  u8 *packet2;
  if(lbl_804D5140[0x29]!=4 || lbl_804D5140[0x1c]==255 || lbl_804D5140[0x1d]==255)return;
- GKI_disable();M2C_FIELD(lbl_804D5140,s32*,0x20)=(s32)arg1;lbl_804D5140[0x29]=2;GKI_enable();
+ GKI_disable();((T_lbl_804D5140 *)lbl_804D5140)->f20=(s32)arg1;lbl_804D5140[0x29]=2;GKI_enable();
  do {packet1=GKI_getpoolbuf(lbl_804D5140[0x1c]);}while(!packet1);
- M2C_FIELD(packet1,u16*,0)=0x1000;M2C_FIELD(packet1,u16*,2)=0;
+ ((T_fn_802D8110_packet1 *)packet1)->f0=0x1000;((T_fn_802D8110_packet1 *)packet1)->f2=0;
  buffer1=(u8*)(((u32)packet1+0x27)&~31);
- M2C_FIELD(packet1,u16*,4)=buffer1-(packet1+8);
- if(((s32 (*)(s32,s32,s32,s32,s32,s32))fn_802B99E0)(M2C_FIELD(lbl_804D5140,s32*,0),lbl_804D5140[0x12],GKI_get_buf_size((s32)packet1)-0x28-M2C_FIELD(packet1,u16*,4),(s32)buffer1,(s32)fn_802D79E0,(s32)packet1)!=0)GKI_freebuf(packet1);
+ ((T_fn_802D8110_packet1 *)packet1)->f4=buffer1-(packet1+8);
+ if(((s32 (*)(s32,s32,s32,s32,s32,s32))fn_802B99E0)(((T_lbl_804D5140 *)lbl_804D5140)->f0,lbl_804D5140[0x12],GKI_get_buf_size((s32)packet1)-0x28-((T_fn_802D8110_packet1 *)packet1)->f4,(s32)buffer1,(s32)fn_802D79E0,(s32)packet1)!=0)GKI_freebuf(packet1);
  lbl_804D5140[0x2b]=1;
  do {packet2=GKI_getpoolbuf(lbl_804D5140[0x1d]);}while(!packet2);
- M2C_FIELD(packet2,u16*,0)=0x1100;M2C_FIELD(packet2,u16*,2)=0;
+ ((T_fn_802D8110_packet2 *)packet2)->f0=0x1100;((T_fn_802D8110_packet2 *)packet2)->f2=0;
  buffer2=(u8*)(((u32)packet2+0x27)&~31);
- M2C_FIELD(packet2,u16*,4)=buffer2-(packet2+8);
- if(((s32 (*)(s32,s32,u32,s32,s32,s32))fn_802B9A60)(M2C_FIELD(lbl_804D5140,s32*,0),lbl_804D5140[0x11],GKI_get_buf_size((s32)packet2)-0x28-M2C_FIELD(packet2,u16*,4),(s32)buffer2,(s32)uusb_ReadBulkDataCB,(s32)packet2)!=0)GKI_freebuf(packet2);
+ ((T_fn_802D8110_packet2 *)packet2)->f4=buffer2-(packet2+8);
+ if(((s32 (*)(s32,s32,u32,s32,s32,s32))fn_802B9A60)(((T_lbl_804D5140 *)lbl_804D5140)->f0,lbl_804D5140[0x11],GKI_get_buf_size((s32)packet2)-0x28-((T_fn_802D8110_packet2 *)packet2)->f4,(s32)buffer2,(s32)uusb_ReadBulkDataCB,(s32)packet2)!=0)GKI_freebuf(packet2);
  lbl_8056F6A0=0;
 }
 
@@ -114,21 +141,21 @@ void fn_802D84C0(void) {
     void fn_802D7940(s8);
 
     GKI_disable();
-    M2C_FIELD(lbl_804D5140, u8 *, 0x29) = 0;
+    ((T_lbl_804D5140 *)lbl_804D5140)->f29 = 0;
     GKI_enable();
-    if (M2C_FIELD(lbl_804D5140, u16 *, 0x34) != 0) {
-        while (M2C_FIELD(lbl_804D5140, u16 *, 0x34) != 0) {
+    if (((T_lbl_804D5140 *)lbl_804D5140)->f34 != 0) {
+        while (((T_lbl_804D5140 *)lbl_804D5140)->f34 != 0) {
             GKI_dequeue(lbl_804D5140 + 0x2C);
             GKI_freebuf();
         }
     }
-    if (M2C_FIELD(lbl_804D5140, u16 *, 0x44) != 0) {
-        while (M2C_FIELD(lbl_804D5140, u16 *, 0x44) != 0) {
+    if (((T_lbl_804D5140 *)lbl_804D5140)->f44 != 0) {
+        while (((T_lbl_804D5140 *)lbl_804D5140)->f44 != 0) {
             GKI_dequeue(lbl_804D5140 + 0x3C);
             GKI_freebuf();
         }
     }
-    fn_802B91F0(M2C_FIELD(lbl_804D5140, s32 *, 0), (s32) fn_802D7940, 0);
+    fn_802B91F0(((T_lbl_804D5140 *)lbl_804D5140)->f0, (s32) fn_802D7940, 0);
 }
 
 void fn_802D8570(void) {
@@ -137,8 +164,8 @@ void fn_802D8570(void) {
 
     IUSB_CloseLib();
     GKI_disable();
-    M2C_FIELD(lbl_804D5140, u8 *, 0x29) = 5;
-    M2C_FIELD(lbl_804D5140, u8 *, 0x28) = 0;
+    ((T_lbl_804D5140 *)lbl_804D5140)->f29 = 5;
+    ((T_lbl_804D5140 *)lbl_804D5140)->f28 = 0;
     lbl_80570419 = 0;
     GKI_enable();
 }

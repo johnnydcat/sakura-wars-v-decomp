@@ -116,9 +116,13 @@ void fn_8002A8B0(u8 *arg0) {
     *(f32 *)(p + 0x30) = a;
 }
 
+typedef struct T8002A9C0_a {
+    u8 p0[0x30];
+    f32 f30[1];
+} T8002A9C0_a;
 void fn_8002A9C0(void *arg0, u32 arg1, f32 farg0) {
     if (arg1 < 4U) {
-        M2C_FIELD((s8 *) arg0 + arg1 * 4, f32 *, 0x30) += farg0;
+        ((T8002A9C0_a *)arg0)->f30[arg1] += farg0;
     }
 }
 

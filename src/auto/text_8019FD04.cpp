@@ -6,23 +6,6 @@
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* S_Actor_SetPosFrom_8019FD04: first parameter of Actor_SetPosFrom, Actor_SetRotFrom */
-#define S_Actor_SetPosFrom_8019FD04_MEMBERS \
-    u8 p0[0xA4]; \
-    u32 fA4; \
-    u8 pA8[0x8]; \
-    u32 fB0; \
-    u8 pB4[0x8]; \
-    f32 fBC; \
-    f32 fC0; \
-    f32 fC4; \
-    f32 fC8; \
-    u8 pCC[0x20]; \
-    s32 fEC; \
-    s32 fF0; \
-    s32 fF4; \
-    s32 fF8;
-typedef struct S_Actor_SetPosFrom_8019FD04 { S_Actor_SetPosFrom_8019FD04_MEMBERS } S_Actor_SetPosFrom_8019FD04;
 /* T_Obj804061C0_78: what Obj804061C0.f78 points to (struct conversion, step 5) */
 #define T_Obj804061C0_78_MEMBERS \
     u8 p0[0x4]; \
@@ -49,12 +32,18 @@ typedef struct T_Obj804061C0_68 { T_Obj804061C0_68_MEMBERS } T_Obj804061C0_68;
     void *f5C; \
     s32 f60; \
     void *f64; \
-    struct T_Obj804061C0_68 *f68; \
+    T_Obj804061C0_68 *f68; \
     void *f6C; \
     void *f70; \
     s32 f74; \
-    struct T_Obj804061C0_78 *f78;
+    T_Obj804061C0_78 *f78;
 typedef struct Obj804061C0 { Obj804061C0_MEMBERS } Obj804061C0;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_801A0048_temp_r31 T_fn_801A0048_temp_r31;
+#define T_fn_801A0048_temp_r31_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4;
+struct T_fn_801A0048_temp_r31 { T_fn_801A0048_temp_r31_MEMBERS };
 
 /* first declared in a C region of the file this was cut from: keeps C linkage */
 
@@ -286,7 +275,7 @@ void fn_801A0048(void *arg0) {
     fn_80360E18(0xC);
     temp_r31 = fn_80095D1C(0x1003);
     temp_r3 = fn_80095D1C(0x1000);
-    if (((temp_r31 != NULL) && (M2C_FIELD(temp_r31, s32 *, 4) & 0x1000)) || ((temp_r3 != NULL) && (fn_802065C0() != 0))) {
+    if (((temp_r31 != NULL) && (((T_fn_801A0048_temp_r31 *)temp_r31)->f4 & 0x1000)) || ((temp_r3 != NULL) && (fn_802065C0() != 0))) {
         ((Obj804061C0 *)arg0)->f18 = (s32) (((s32)((Obj804061C0 *)arg0)->f18) | 0xF00000);
         return;
     }
@@ -301,6 +290,10 @@ void fn_801A00E8(void) {
     fn_8000FC40();
 }
 
+typedef struct T801A010C_e {
+    u8 p0[0x4];
+    u32 f4;
+} T801A010C_e;
 void fn_801A010C(Obj804061C0 *arg0) {
 M2C_UNK fn_8000FB90(s32);
 M2C_UNK fn_8000FC28(void);
@@ -338,7 +331,7 @@ if(obj)obj=((void * (*)(void *, void *))fn_8019E8AC)(obj,arg0);
 arg0->f64=obj;
 arg0->f54++;
 case 4:
-if(!(M2C_FIELD(arg0->f5C,u32*,4)&0x20000000))return;
+if(!(((T801A010C_e *)arg0->f5C)->f4&0x20000000))return;
 child=arg0->f78;
 ((T_Obj804061C0_78 *)child)->f4|=0x10000000;
 arg0->f54++;

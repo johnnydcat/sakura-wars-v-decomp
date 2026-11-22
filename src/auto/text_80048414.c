@@ -8,7 +8,7 @@
 typedef struct T_T_Obj803E6278_2C_0 { T_T_Obj803E6278_2C_0_MEMBERS } T_T_Obj803E6278_2C_0;
 /* T_Obj803E6278_2C: what Obj803E6278.f2C points to (struct conversion, step 5) */
 #define T_Obj803E6278_2C_MEMBERS \
-    struct T_T_Obj803E6278_2C_0 *f0; \
+    T_T_Obj803E6278_2C_0 *f0; \
     u32 f4;
 typedef struct T_Obj803E6278_2C { T_Obj803E6278_2C_MEMBERS } T_Obj803E6278_2C;
 /* T_Obj803E6278_64: what Obj803E6278.f64 points to (struct conversion, step 5) */
@@ -30,7 +30,7 @@ typedef struct T_Obj803E6278_64 { T_Obj803E6278_64_MEMBERS } T_Obj803E6278_64;
     f32 f8; \
     f32 fC; \
     u8 p10[0x1C]; \
-    struct T_Obj803E6278_2C *f2C; \
+    T_Obj803E6278_2C *f2C; \
     f32 f30; \
     f32 f34; \
     f32 f38; \
@@ -48,6 +48,23 @@ typedef struct T_Obj803E6278_64 { T_Obj803E6278_64_MEMBERS } T_Obj803E6278_64;
     f32 f68; \
     f32 f6C;
 typedef struct Obj803E6278 { Obj803E6278_MEMBERS } Obj803E6278;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_SetVec4_80031B38_p T_SetVec4_80031B38_p;
+typedef struct T_fn_80048578_obj T_fn_80048578_obj;
+typedef struct T_80048414_2 T_80048414_2;
+#define T_SetVec4_80031B38_p_MEMBERS \
+    f32 f0;
+struct T_SetVec4_80031B38_p { T_SetVec4_80031B38_p_MEMBERS };
+#define T_fn_80048578_obj_MEMBERS \
+    u8 p0[0x10]; \
+    f32 f10; \
+    u8 p14[0x8]; \
+    u32 f1C;
+struct T_fn_80048578_obj { T_fn_80048578_obj_MEMBERS };
+#define T_80048414_2_MEMBERS \
+    u8 p0[0x4]; \
+    struct T_Obj803E6278_64 *f4;
+struct T_80048414_2 { T_80048414_2_MEMBERS };
 extern void *lbl_803E6278[16];
 
 extern s32 lbl_8056FDA0;
@@ -58,7 +75,7 @@ typedef void *Ret80022978;
 Ret80022978 fn_80022978();
 
 static inline void SetVec4_80031B38(void *p, f32 x, f32 y, f32 z, f32 w) {
-    M2C_FIELD(p, f32 *, 0) = x;
+    ((T_SetVec4_80031B38_p *)p)->f0 = x;
     ((Obj803E6278 *)p)->f4 = y;
     ((Obj803E6278 *)p)->f8 = z;
     ((Obj803E6278 *)p)->fC = w;
@@ -104,13 +121,17 @@ f32 fn_800232F0(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2)
 
 void fn_800233D8(void);
 
+typedef struct Obj803E6278_80048414 {
+    u8 p0[0x4];
+    void *f4;
+} Obj803E6278_80048414;
 M2C_UNK fn_80048414(Obj803E6278 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     s32 fn_80048934(Obj803E6278 *);
 
     u32 raw;
 
     fn_80022978(arg0);
-    M2C_FIELD(arg0, void **, 4) = lbl_803E6278;
+    ((Obj803E6278_80048414 *)arg0)->f4 = lbl_803E6278;
     raw = **(u32 **)arg0->f2C;
     if (ABDA_SWAP32(raw) == 0) {
         arg0->f0 |= 0x40000000;
@@ -154,6 +175,10 @@ s32 fn_80048570(void) {
     return 0x30;
 }
 
+typedef struct T80048578_e {
+    u8 p0[0x4];
+    void *f4;
+} T80048578_e;
 void fn_80048578(Obj803E6278 *arg0) {
     f32 fn_80022DB8(void *, u32);
     f64 fn_80224580(f32, f32);
@@ -167,7 +192,7 @@ void fn_80048578(Obj803E6278 *arg0) {
     u32 u0;
     f32 v0;
     s32 ok;
-    void *obj;
+    T_fn_80048578_obj *obj;
 
     q = arg0->f2C;
     raw = q->f4;
@@ -179,13 +204,13 @@ void fn_80048578(Obj803E6278 *arg0) {
     raw = p->f0;
     count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
     for (i = 0; i < count; i++) {
-        obj = M2C_FIELD(((void **) (void *)p->f4)[i], void **, 4);
-        u0 = M2C_FIELD(obj, u32 *, 0x1C);
+        obj = ((T80048578_e *)((void **) (void *)p->f4)[i])->f4;
+        u0 = obj->f1C;
         if ((((u0 << 24) & 0xFF000000) | ((u0 << 8) & 0xFF0000) | ((u0 >> 8) & 0xFF00) | ((u0 >> 24) & 0xFF)) == 0) {
             ok = 0;
             break;
         }
-        v0 = M2C_FIELD(obj, f32 *, 0x10);
+        v0 = obj->f10;
         u0 = __lwbrx(&v0, 0);
         sum += *(f32 *) &u0;
     }
@@ -287,7 +312,7 @@ s32 fn_80048934(Obj803E6278 *arg0) {
     arg0->f48 = arg0->f58;
     arg0->f4C = arg0->f5C;
     arr = header->f4;
-    arg0->f64 = M2C_FIELD(arr[(s32)arg0->f60], void **, 4);
+    arg0->f64 = ((T_80048414_2 *)arr[(s32)arg0->f60])->f4;
     arg0->f68 = SwapF32p_8004747C(&arg0->f64->f10);
     SetVec4_80031B38((char *) arg0 + 0x50,
                      SwapF32p_8004747C(&arg0->f64->f0),

@@ -15,6 +15,12 @@ typedef struct S803725D0 { S803725D0_MEMBERS } S803725D0;
 #define Obj80439370_MEMBERS \
     Obj803DF4E0_MEMBERS
 typedef struct Obj80439370 { Obj80439370_MEMBERS } Obj80439370;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_803725FC_arg0 T_fn_803725FC_arg0;
+#define T_fn_803725FC_arg0_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4;
+struct T_fn_803725FC_arg0 { T_fn_803725FC_arg0_MEMBERS };
 
 extern s32 lbl_80570A58;
 extern s32 lbl_80570A5C;
@@ -159,7 +165,7 @@ void fn_803725F0(s32 arg0, s32 arg1) {
 }
 
 s32 fn_803725FC(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xDFFFFFFF);
+    ((T_fn_803725FC_arg0 *)arg0)->f4 = (s32) (((T_fn_803725FC_arg0 *)arg0)->f4 & 0xDFFFFFFF);
     return 1;
 }
 

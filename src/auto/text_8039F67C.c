@@ -1,6 +1,14 @@
 /* Functions from 0x8039F67C to 0x8039FE3C, a part of text_8039B950.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/S8039F67C.h"
+/* structs of this unit (struct conversion, hgen) */
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_8039F67C_arg1 T_fn_8039F67C_arg1;
+#define T_fn_8039F67C_arg1_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8;
+struct T_fn_8039F67C_arg1 { T_fn_8039F67C_arg1_MEMBERS };
 
 f32 fn_8039DF20(f32);
 
@@ -20,9 +28,9 @@ void fn_8039F67C(S8039F67C *arg0, const void *arg1, s32 arg2) {
     f32 z;
     f32 t;
 
-    x = M2C_FIELD(arg1, f32 *, 0);
-    y = M2C_FIELD(arg1, f32 *, 4);
-    z = M2C_FIELD(arg1, f32 *, 8);
+    x = ((T_fn_8039F67C_arg1 *)arg1)->f0;
+    y = ((T_fn_8039F67C_arg1 *)arg1)->f4;
+    z = ((T_fn_8039F67C_arg1 *)arg1)->f8;
     fn_8039E040(&s, &c, arg2 >> 1);
     t = s / fn_8039DF20(x * x + y * y + z * z);
     arg0->f0 = x * t;

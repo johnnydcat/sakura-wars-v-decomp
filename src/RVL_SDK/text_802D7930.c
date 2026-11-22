@@ -3,6 +3,32 @@
 #define lbl_804D5140 usb
 #define lbl_80570419 uusb_g_trace_state_initialized
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_804D5140 T_lbl_804D5140;
+typedef struct T_fn_802D79E0_arg1 T_fn_802D79E0_arg1;
+typedef struct T_fn_802D79E0_next T_fn_802D79E0_next;
+#define T_lbl_804D5140_MEMBERS \
+    s32 f0; \
+    u8 p4[0xC]; \
+    u8 f10; \
+    u8 f11; \
+    u8 f12; \
+    u8 f13; \
+    u8 p14[0x14]; \
+    u8 f28; \
+    u8 f29;
+struct T_lbl_804D5140 { T_lbl_804D5140_MEMBERS };
+#define T_fn_802D79E0_arg1_MEMBERS \
+    u16 f0; \
+    u16 f2; \
+    u16 f4;
+struct T_fn_802D79E0_arg1 { T_fn_802D79E0_arg1_MEMBERS };
+#define T_fn_802D79E0_next_MEMBERS \
+    u16 f0; \
+    u16 f2; \
+    u16 f4;
+struct T_fn_802D79E0_next { T_fn_802D79E0_next_MEMBERS };
 
 void fn_802B99E0(s32,s32,s32,s32,s32,s32,M2C_UNK);
 
@@ -28,25 +54,29 @@ s32 fn_802D7930(void) {
     return 0x14A78;
 }
 
+typedef struct T802D7940_lbl_804D5140 {
+    u8 p0[0x20];
+    void (*f20)(s32, s8);
+} T802D7940_lbl_804D5140;
 void fn_802D7940(s8 arg0) {
     extern u8 lbl_804D5140[];
     extern u8 lbl_80570418;
     extern u8 lbl_80570419;
     void (*func)(s32, s8);
 
-    M2C_FIELD(lbl_804D5140, s32 *, 0) = 0;
-    M2C_FIELD(lbl_804D5140, u8 *, 0x10) = 0;
-    M2C_FIELD(lbl_804D5140, u8 *, 0x11) = 0;
-    M2C_FIELD(lbl_804D5140, u8 *, 0x12) = 0;
-    M2C_FIELD(lbl_804D5140, u8 *, 0x13) = 0;
+    ((T_lbl_804D5140 *)lbl_804D5140)->f0 = 0;
+    ((T_lbl_804D5140 *)lbl_804D5140)->f10 = 0;
+    ((T_lbl_804D5140 *)lbl_804D5140)->f11 = 0;
+    ((T_lbl_804D5140 *)lbl_804D5140)->f12 = 0;
+    ((T_lbl_804D5140 *)lbl_804D5140)->f13 = 0;
     lbl_80570418 = 0;
     IUSB_CloseLib();
     GKI_disable();
-    M2C_FIELD(lbl_804D5140, u8 *, 0x29) = 5;
-    M2C_FIELD(lbl_804D5140, u8 *, 0x28) = 0;
+    ((T_lbl_804D5140 *)lbl_804D5140)->f29 = 5;
+    ((T_lbl_804D5140 *)lbl_804D5140)->f28 = 0;
     lbl_80570419 = 0;
     GKI_enable();
-    func = M2C_FIELD(lbl_804D5140, void (**)(s32, s8), 0x20);
+    func = ((T802D7940_lbl_804D5140 *)lbl_804D5140)->f20;
     if (func != NULL) {
         func(4, arg0);
     }
@@ -74,9 +104,9 @@ void fn_802D79E0(s32 arg0, void *arg1) {
  packet=GKI_getpoolbuf(2);
  if(!packet) GKI_freebuf(arg1);
  else {
- M2C_FIELD(arg1,u16*,0)=0x1000;
- length = (u16)arg0 + M2C_FIELD(arg1,u16*,4);
- M2C_FIELD(arg1,u16*,2)=arg0;
+ ((T_fn_802D79E0_arg1 *)arg1)->f0=0x1000;
+ length = (u16)arg0 + ((T_fn_802D79E0_arg1 *)arg1)->f4;
+ ((T_fn_802D79E0_arg1 *)arg1)->f2=arg0;
  memcpy(packet,arg1,((length+8)&~3)+4);
  OSSwitchFiberEx((s32)packet,0,0,0,bta_ci_hci_msg_handler,lbl_804D51A0+0x1000);
  GKI_freebuf(arg1);
@@ -84,10 +114,10 @@ void fn_802D79E0(s32 arg0, void *arg1) {
  }
  }
  do {next=GKI_getpoolbuf(lbl_804D5140[0x1c]);}while(!next);
- M2C_FIELD(next,u16*,0)=0x1000; M2C_FIELD(next,u16*,2)=0;
+ ((T_fn_802D79E0_next *)next)->f0=0x1000; ((T_fn_802D79E0_next *)next)->f2=0;
  buffer=(((u32)next+0x27)&~31);
- M2C_FIELD(next,u16*,4)=buffer-(u32)(next+8);
- if(((s32 (*)(s32,s32,s32,s32,s32,s32))fn_802B99E0)(M2C_FIELD(lbl_804D5140,s32*,0),lbl_804D5140[0x12],GKI_get_buf_size((s32)next)-0x28-M2C_FIELD(next,u16*,4),(s32)buffer,(s32)fn_802D79E0,(s32)next)!=0) GKI_freebuf(next);
+ ((T_fn_802D79E0_next *)next)->f4=buffer-(u32)(next+8);
+ if(((s32 (*)(s32,s32,s32,s32,s32,s32))fn_802B99E0)(((T_lbl_804D5140 *)lbl_804D5140)->f0,lbl_804D5140[0x12],GKI_get_buf_size((s32)next)-0x28-((T_fn_802D79E0_next *)next)->f4,(s32)buffer,(s32)fn_802D79E0,(s32)next)!=0) GKI_freebuf(next);
  lbl_804D5140[0x2b]=1;
 }
 

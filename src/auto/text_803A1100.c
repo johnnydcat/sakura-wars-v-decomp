@@ -22,19 +22,14 @@ typedef struct S803A1360 { S803A1360_MEMBERS } S803A1360;
     u8 p0[0x50]; \
     u8 *f50;
 typedef struct S803A13A4 { S803A13A4_MEMBERS } S803A13A4;
-/* S803A15F8: first parameter of fn_803A15F8; merged: S803A1734 */
+/* S803A15F8: first parameter of fn_803A15F8; merged: S803A1734, fn_803A1B84 */
 #define S803A15F8_MEMBERS \
-    s32 f0; \
-    s32 f4;
-typedef struct S803A15F8 { S803A15F8_MEMBERS } S803A15F8;
-/* S803A1B84: first parameter of fn_803A1B84 */
-#define S803A1B84_MEMBERS \
     s32 f0; \
     s32 f4; \
     u8 p8[0x4]; \
     s16 fC; \
     s16 fE;
-typedef struct S803A1B84 { S803A1B84_MEMBERS } S803A1B84;
+typedef struct S803A15F8 { S803A15F8_MEMBERS } S803A15F8;
 /* S803A1BFC: first parameter of fn_803A1BFC */
 #define S803A1BFC_MEMBERS \
     u32 f0;
@@ -217,6 +212,7 @@ struct T_fn_803A1B84_p_2 { T_fn_803A1B84_p_2_MEMBERS };
     u8 p0[0x3C]; \
     u32 f3C;
 struct T_fn_803A25A0_p_2 { T_fn_803A25A0_p_2_MEMBERS };
+#include "cls/S8038F81C.h"
 
 static inline u32 SwapU32(u32);
 
@@ -528,6 +524,10 @@ void fn_803A15F8(S803A15F8 *arg0) {
     arg0->f4 = 0;
 }
 
+typedef struct T803A1608_header {
+    u8 p0[0xC];
+    u16 fC;
+} T803A1608_header;
 s32 fn_803A1608(u32 *arg0, u8 *arg1) {
  s32 fn_8039B1D0(s32 *); u8 *fn_8039B1D8(u8 *); void fn_8039AFEC(u8 *, s32); void fn_80382D68(s32,s32);
  u8 *header; u8 *data; u32 x; f32 y; u64 *p;
@@ -536,7 +536,7 @@ s32 fn_803A1608(u32 *arg0, u8 *arg1) {
  header=fn_8039B1D8(arg1);
  if(fn_8039B1D0((s32 *)header)==0x4B46434D) {
  data=fn_8039B1D8(header);
- if(!(M2C_FIELD(header,u16 *,12)&0x100)) fn_8039AFEC(header,1);
+ if(!(((T803A1608_header *)header)->fC&0x100)) fn_8039AFEC(header,1);
  x=((T_fn_803A1608_data *)data)->f0; ((T_fn_803A1608_data *)data)->f0=__lwbrx(&x,0);
  y=((T_fn_803A1608_data *)data)->f4; ((T_fn_803A1608_data_2 *)data)->f4=__lwbrx(&y,0);
  p=((T_fn_803A1608_data *)data)->f8; if(p) { union {u64 q; u32 w[2];} value; value.q=*p; *p=SwapU64LocalA(value.q); }
@@ -603,6 +603,12 @@ void fn_803A1824(void) {void fn_8039EBFC();
     }
 }
 
+typedef struct T803A1888_a {
+    u8 p0[0x18];
+    u32 f18[1];
+    u8 p1C[0x8];
+    u32 f24[1];
+} T803A1888_a;
 void *fn_803A1888(s32 arg0, s32 arg1) {
     void *fn_803A1818(void);
     u32 *heap;
@@ -630,9 +636,9 @@ void *fn_803A1888(s32 arg0, s32 arg1) {
         return NULL;
     }
     ret = ptr;
-    M2C_FIELD((u8 *) heap + i * 4, u32 *, 0x24) -= size;
+    ((T803A1888_a *)heap)->f24[i] -= size;
     ptr += size / 4;
-    M2C_FIELD((u8 *) heap + i * 4, u32 *, 0x18) = (u32) ptr;
+    ((T803A1888_a *)heap)->f18[i] = (u32) ptr;
     return ret;
 }
 
@@ -646,12 +652,12 @@ void fn_803A1938(void) {
 }
 
 s32 fn_803A193C(S8039828C *arg0, s32 arg1, T_fn_803A193C_arg2 *arg2) {
-    arg0->f0 = M2C_FIELD(arg2, s32 *, -8);
+    arg0->f0 = ((s32 *)arg2)[-2];
     arg0->f4 = arg2->fC;
     arg0->f6 = arg2->fE;
     arg0->f8 = (u8 *) arg2 + 0x10;
     arg0->f10 = arg2->f8;
-    arg0->f18 = M2C_FIELD(arg2, s32 *, -4);
+    arg0->f18 = ((s32 *)arg2)[-1];
     return 1;
 }
 
@@ -670,6 +676,10 @@ void *fn_803A1974(void *arg0) {
     return arg0;
 }
 
+typedef struct T803A19DC_p {
+    u8 p0[0xC];
+    u16 fC;
+} T803A19DC_p;
 s32 fn_803A19DC(s32 arg0, s32 arg1) {
     void fn_80382D68(s32, s32);
     void fn_8039AFEC(u8 *, s32);
@@ -684,7 +694,7 @@ s32 fn_803A19DC(s32 arg0, s32 arg1) {
         ((S8038DA18 *)arg0)->f4 = (u8 *)arg1;
         end = (u8 *)(((((a & 0xFF) << 24) | ((a & 0xFF00) << 8) | ((a & 0xFF0000) >> 8) | ((a & 0xFF000000) >> 24)) + (u32)arg1) + (((b & 0xFF) << 24) | ((b & 0xFF00) << 8) | ((b & 0xFF0000) >> 8) | ((b & 0xFF000000) >> 24)));
         while (p < end && fn_8039B1D0((s32 *)p) == 0x4B464D44 && ((S8038DA18 *)arg0)->fC < 4) {
-            if (!(M2C_FIELD(p,u16 *,12) & 0x100)) fn_8039AFEC(p,1);
+            if (!(((T803A19DC_p *)p)->fC & 0x100)) fn_8039AFEC(p,1);
             ((void **)arg0)[4 + ((S8038DA18 *)arg0)->fC] = fn_803A1974(fn_8039B1D8(p));
             ((S8038DA18 *)arg0)->fC++;
             do {
@@ -716,10 +726,10 @@ void fn_803A1B84(void *arg0) {
  s32 i;
  zero=0;
  p=arg0;
- ((S803A1B84 *)arg0)->f0=zero;
- ((S803A1B84 *)arg0)->f4=zero;
- ((S803A1B84 *)arg0)->fC=zero;
- ((S803A1B84 *)arg0)->fE=zero;
+ ((S803A15F8 *)arg0)->f0=zero;
+ ((S803A15F8 *)arg0)->f4=zero;
+ ((S803A15F8 *)arg0)->fC=zero;
+ ((S803A15F8 *)arg0)->fE=zero;
  for(i=0;i<4;i++) {
  q=((T_fn_803A1B84_p *)p)->f10;
  if((u32)q > 0) {
@@ -948,6 +958,14 @@ void fn_803A219C(s16 *arg0, u32 arg1) {
 
 M2C_UNK fn_803A21D0(void *arg0, s32 arg1);
 
+typedef struct T803A21D0_p {
+    u8 p0[0x3C];
+    f32 f3C;
+} T803A21D0_p;
+typedef struct T803A21D0_p_2 {
+    u8 p0[0x3C];
+    u32 f3C;
+} T803A21D0_p_2;
 M2C_UNK fn_803A21D0(void *arg0, s32 arg1) {
  void fn_803A1F94();
  void fn_803A2124(s32, u32);
@@ -981,7 +999,7 @@ n=((S8038D90C *)p)->f1C; sp=((S8038D90C *)p)->f28; for(j=0;j<n;j++,sp++){t2=*sp;
 b=((S8038D90C *)p)->f30; ((S8038D90C *)p)->f30=__lwbrx(&b,0);
 c=((S8038D90C *)p)->f34; ((S8038D90C *)p)->f34=__lwbrx(&c,0);
 fn_803A219C(((S8038D90C *)p)->f38,((S8038D90C *)p)->f6);
-f=M2C_FIELD(p,f32 *,0x3C); M2C_FIELD(p,u32 *,0x3C)=__lwbrx(&f,0);
+f=((T803A21D0_p *)p)->f3C; ((T803A21D0_p_2 *)p)->f3C=__lwbrx(&f,0);
 }
 }
 
@@ -1083,6 +1101,12 @@ void fn_803A27D4(s32 arg0) {
     fn_8037D0E8(arg0, 0);
 }
 
+typedef struct T803A27DC_a {
+    u8 p0[0x2C];
+    s32 f2C[1];
+    u8 p30[0x10];
+    s32 f40[1];
+} T803A27DC_a;
 void fn_803A27DC(s32 *arg0, u8 *arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     s32 mode;
 
@@ -1098,7 +1122,7 @@ void fn_803A27DC(s32 *arg0, u8 *arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5, s3
     case 0:
         switch (mode) {
         case 1:
-            arg6 += M2C_FIELD(arg1 + arg5 * 4, s32 *, 0x2C);
+            arg6 += ((T803A27DC_a *)arg1)->f2C[arg5];
             break;
         case 2:
             arg1 += arg5 * 4;
@@ -1109,10 +1133,10 @@ void fn_803A27DC(s32 *arg0, u8 *arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5, s3
         *arg0 = arg6;
         break;
     case 1:
-        *arg0 = M2C_FIELD(arg1 + arg5 * 4, s32 *, 0x2C);
+        *arg0 = ((T803A27DC_a *)arg1)->f2C[arg5];
         break;
     case 2:
-        *arg0 = M2C_FIELD(arg1 + arg4 * 4, s32 *, 0x40);
+        *arg0 = ((T803A27DC_a *)arg1)->f40[arg4];
         break;
     }
 }

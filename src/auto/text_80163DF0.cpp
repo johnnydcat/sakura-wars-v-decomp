@@ -20,6 +20,18 @@ extern "C" {
     u32 f54; \
     s32 f58;
 typedef struct Obj804033D0 { Obj804033D0_MEMBERS } Obj804033D0;
+/* pointee structs (pointer analysis, s58) */
+typedef struct S80163DF0_f238 S80163DF0_f238;
+typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
+#define S80163DF0_f238_MEMBERS \
+    u8 p0[0x20]; \
+    u32 f20;
+struct S80163DF0_f238 { S80163DF0_f238_MEMBERS };
+#define T_lbl_8056FF68_MEMBERS \
+    s32 f0; \
+    u8 p4[0x204]; \
+    s32 f208;
+struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 
 typedef struct ResourceUpdate64154 { u32 unk0, flags; u8 pad8[0x40]; s32 state; void *child; void **items; u32 count; s32 *keys; } ResourceUpdate64154;
 
@@ -52,7 +64,7 @@ void *fn_80163DF0(S80163DF0 *arg0, s32 arg1) {
     s32 idx;
     Obj80403420 *obj;
     s32 res;
-    u32 key = M2C_FIELD(arg0->f238, u32 *, 0x20);
+    u32 key = ((S80163DF0_f238 *)arg0->f238)->f20;
 
     if (lbl_8056FF28 != 0) {
         res = fn_801644F4((Obj804033D0 *)lbl_8056FF28, key);
@@ -143,6 +155,10 @@ flags=((Obj804033D0 *)arg0)->f4;
 ((Obj804033D0 *)arg0)->f4=flags&0xDFFFFFFF;
 }
 
+typedef struct T80164154_e {
+    u8 p0[0x4];
+    u32 f4;
+} T80164154_e;
 void fn_80164154(ResourceUpdate64154 *arg0) {
  s32 fn_8000D7B8(s32);
  s32 fn_800116AC(void);
@@ -183,8 +199,8 @@ void fn_80164154(ResourceUpdate64154 *arg0) {
  case 1:
  child=fn_8001787C(0x58);
  if(child){
- manager=M2C_FIELD(lbl_8056FF68,s32*,0);
- second=fn_801CD534(manager,M2C_FIELD(lbl_8056FF68,s32*,0x208));
+ manager=((T_lbl_8056FF68 *)lbl_8056FF68)->f0;
+ second=fn_801CD534(manager,((T_lbl_8056FF68 *)lbl_8056FF68)->f208);
  child=fn_801CC8E8(child,arg0,fn_801CD08C(manager),second);
  }
  arg0->child=child;
@@ -219,7 +235,7 @@ void fn_80164154(ResourceUpdate64154 *arg0) {
  for(j=0;j<arg0->count;j++){
  child=arg0->items[j];
  if(child && !(((Obj80407188 *)child)->f4&0x20000000)){
- if(M2C_FIELD(arg0->items[j],u32*,4)&0x40000000){
+ if(((T80164154_e *)arg0->items[j])->f4&0x40000000){
  fn_8000ED4C(lbl_803C0808+0x49);fn_80164050(arg0);
  }
  ready=0;break;
@@ -259,6 +275,10 @@ void fn_801644C4(Obj804033D0 *arg0, s32 arg1) {
     arg0->f4 = (s32) ((s32)arg0->f4 & 0xEFFFFFFF);
 }
 
+typedef struct Obj804033D0_80163DF0 {
+    u8 p0[0x58];
+    u32 *f58;
+} Obj804033D0_80163DF0;
 s32 fn_801644F4(Obj804033D0 *arg0, u32 arg1) {
     s32 *values;
     s32 empty;
@@ -276,7 +296,7 @@ s32 fn_801644F4(Obj804033D0 *arg0, u32 arg1) {
     empty = -1;
     found = -1;
     for (i = 0; i < arg0->f54; i++) {
-        key = M2C_FIELD(arg0, u32 **, 0x58)[i];
+        key = ((Obj804033D0_80163DF0 *)arg0)->f58[i];
         if (key == 0) {
             empty = i;
         } else if (arg1 == key) {

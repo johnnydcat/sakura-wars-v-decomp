@@ -1,5 +1,14 @@
 /* Functions from 0x803AE7C4 to 0x803AEA3C, a part of text_8039B950.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/S803AF2B4.h"
+#include "cls/S803AF3A8.h"
+/* structs of this unit (struct conversion, hgen) */
+/* pointee structs (pointer analysis, s58) */
+typedef struct S803AF2B4_f8 S803AF2B4_f8;
+#define S803AF2B4_f8_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4;
+struct S803AF2B4_f8 { S803AF2B4_f8_MEMBERS };
 
 u8 lbl_80439F68[];
 u8 lbl_803DF4E0[];
@@ -33,9 +42,9 @@ struct {s32 value;} totalsize;
 struct {s32 value;} totallen; struct {s32 value;} id; s32 shift2;
 u8 *p;
 struct {s32 value;} attrsize;
-p=M2C_FIELD(arg2,u8**,8);
-if((p?M2C_FIELD(p,s32*,4):0)==0) fn_803AEDE8(arg2+8);
-p=M2C_FIELD(arg2,u8**,8);
+p=((S803AF2B4 *)arg2)->f8;
+if((p?((S803AF2B4_f8 *)p)->f4:0)==0) fn_803AEDE8(arg2+8);
+p=((S803AF2B4 *)arg2)->f8;
 id.value=fn_803AE4B4((void*)arg0,p?p+12:lbl_8056FC10);
 len=fn_803AEB8C((void*)arg0,id.value);
 tag.value=(len-1)<<4;
@@ -47,11 +56,11 @@ fn_803AEBE8((void*)arg0,out,0,4);
 endpos=out+4;
 fn_803AEBE8((void*)arg0,endpos,0,4);
 out+=8;attrs=out;
-node=M2C_FIELD(arg2,u8**,0x2C);
+node=((S803AF2B4 *)arg2)->f2C;
 while(node) {
-p=M2C_FIELD(node,u8**,0);
+p=((S803AF3A8 *)node)->f0;
 out+=fn_803AEA3C(arg0,out,node+4,p?p+12:lbl_8056FC10);
-node=M2C_FIELD(node,u8**,0x14);
+node=((S803AF3A8 *)node)->f14;
 }
 attrsize.value=out-(u8*)arg1;
 attrlen=fn_803AEB8C((void*)arg0,attrsize.value);

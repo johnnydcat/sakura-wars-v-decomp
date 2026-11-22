@@ -2,6 +2,30 @@
 /* data the game's other units name by address */
 #define lbl_80570718 __OSNextPartitionType
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_BootOffsetDED0_buffer T_BootOffsetDED0_buffer;
+typedef struct T_fn_8034DED0_header T_fn_8034DED0_header;
+typedef struct T_fn_8034DED0_lowmem T_fn_8034DED0_lowmem;
+typedef struct T_fn_8034D510_base T_fn_8034D510_base;
+#define T_BootOffsetDED0_buffer_MEMBERS \
+    u8 p0[0x38]; \
+    s32 f38;
+struct T_BootOffsetDED0_buffer { T_BootOffsetDED0_buffer_MEMBERS };
+#define T_fn_8034DED0_header_MEMBERS \
+    u8 p0[0x14]; \
+    u32 f14; \
+    u32 f18;
+struct T_fn_8034DED0_header { T_fn_8034DED0_header_MEMBERS };
+#define T_fn_8034DED0_lowmem_MEMBERS \
+    s32 f0; \
+    u8 p4[0x317C]; \
+    s32 f3180;
+struct T_fn_8034DED0_lowmem { T_fn_8034DED0_lowmem_MEMBERS };
+#define T_fn_8034D510_base_MEMBERS \
+    u8 p0[0x8]; \
+    s32 f8;
+struct T_fn_8034D510_base { T_fn_8034D510_base_MEMBERS };
 
 extern M2C_UNK Control_804EF140[100];
 
@@ -17,14 +41,14 @@ extern s32 lbl_8057071C;
 void *OSAllocFromMEM1ArenaLo(u32,u32);
 void fn_80308500(void*,void*,u32,s32,s32,s32);
 s32 fn_803086D0(void*);void fn_80352510(void);
-u8 *buffer; s32 size,offset;
+T_BootOffsetDED0_buffer *buffer; s32 size,offset;
 if(lbl_8057071C) return lbl_8057071C;
 if(*(s32*)0x800030F4) {
 buffer=((void*(*)(s32,s32))OSAllocFromMEM1ArenaLo)(64,32);
 offset=*(s32*)0x800030F4>>2;
 fn_80308500(command,buffer,64,offset,0,0);
 while(fn_803086D0(command)!=0){if(fn_803086D0(command)>2||fn_803086D0(command)<0)fn_80352510();}
-size=M2C_FIELD(buffer,s32*,56);
+size=buffer->f38;
 lbl_8057071C=(*(s32*)0x800030F4+size)>>2;
 } else lbl_8057071C=0x910;
 return lbl_8057071C;
@@ -81,7 +105,7 @@ s32 fn_8034D230(void *arg0, s32 arg1, s32 *arg2) {
     base = arg0;
     memset(base, 0, 0x2000);
     if (arg1 == 0) {
-        M2C_FIELD(base, s32 *, 8) = 0;
+        ((T_fn_8034D510_base *)base)->f8 = 0;
     } else {
         top = base + 0x2000;
         n = arg1;
@@ -98,7 +122,7 @@ s32 fn_8034D230(void *arg0, s32 arg1, s32 *arg2) {
             dst[j] = arg2[j];
         }
         dst[-1] = n;
-        M2C_FIELD(base, s32 *, 8) = (u8 *)(dst - 1) - base;
+        ((T_fn_8034D510_base *)base)->f8 = (u8 *)(dst - 1) - base;
     }
     return 1;
 }
@@ -139,7 +163,7 @@ s32 fn_8034D510(void *arg0,s32 arg1,s32 *arg2) {
  u8 *top;
  base=arg0;
  memset(base,0,0x2000);
- if(arg1==0) M2C_FIELD(base,s32*,8)=0;
+ if(arg1==0) ((T_fn_8034D510_base *)base)->f8=0;
  else {
  top=base+0x2000;
  n=arg1;
@@ -161,7 +185,7 @@ s32 fn_8034D510(void *arg0,s32 arg1,s32 *arg2) {
  dst-=n+1;
  for(j=0;j<(u32)(n+1);j++) dst[j]=arg2[j];
  dst[-1]=n;
- M2C_FIELD(base,s32*,8)=(u8*)(dst-1)-base;
+ ((T_fn_8034D510_base *)base)->f8=(u8*)(dst-1)-base;
  }
  return 1;
 }
@@ -324,6 +348,10 @@ end:
 }
 #pragma global_optimizer reset
 
+typedef struct T8034DED0_header {
+    u8 p0[0x10];
+    void (*f10)(void*,void*,void*);
+} T8034DED0_header;
 void fn_8034DED0(s32 entry,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 argc,s32 *argv){
 s32 OSDisableInterrupts(void);s32 OSEnableInterrupts(void);M2C_UNK __OSMaskInterrupts(s32);M2C_UNK __OSUnmaskInterrupts(s32);void OSReport(const char*,...);void ICInvalidateRange(void*,u32);void fn_80351870(u32);void fn_80308840(s32);void fn_80308850(void);void __DVDPrepareResetAsync(void(*)(void));
 void fn_80308500(void*,void*,u32,s32,s32,s32);s32 fn_803086D0(void*);void fn_80352510(void);
@@ -338,7 +366,7 @@ u8 b1b0[48],b180[48],b150[48],b120[48],bf0[48],bc0[48],b90[48],b60[48];
 u64 title[4] __attribute__((aligned(32)));
 u32 fileOffset,size;void *dest;
 void (*finish)(void);s32 (*mainfn)(void**,u32*,u32*);void (*init)(void*);
-u8 *header; s32 *params,*copy; u8 *lowmem;u8 *buffer;s32 offset,newFormat;u32 loadOffset,loadSize; void *loadDest;
+T8034DED0_header *header; s32 *params,*copy; u8 *lowmem;u8 *buffer;s32 offset,newFormat;u32 loadOffset,loadSize; void *loadDest;
 OSDisableInterrupts();
 if(__OSInReboot)lbl_80570718=*(s32*)0x80003194;
 fn_80351870(0xBA2CF);
@@ -357,30 +385,30 @@ header=((void*(*)(s32,s32))OSAllocFromMEM1ArenaLo)(32,32);
 offset=BootOffsetDED0(b120);
 fn_80308500(b150,header,32,offset,0,0);while(fn_803086D0(b150)!=0){if(fn_803086D0(b150)>2||fn_803086D0(b150)<0)fn_80352510();}
 offset=BootOffsetDED0(b180);
-fn_80308500(b1b0,(void*)0x81200000,(M2C_FIELD(header,u32*,20)+31)&~31,offset+8,0,0);while(fn_803086D0(b1b0)!=0){if(fn_803086D0(b1b0)>2||fn_803086D0(b1b0)<0)fn_80352510();}
-ICInvalidateRange((void*)0x81200000,(M2C_FIELD(header,u32*,20)+31)&~31);
+fn_80308500(b1b0,(void*)0x81200000,(((T_fn_8034DED0_header *)header)->f14+31)&~31,offset+8,0,0);while(fn_803086D0(b1b0)!=0){if(fn_803086D0(b1b0)>2||fn_803086D0(b1b0)<0)fn_80352510();}
+ICInvalidateRange((void*)0x81200000,(((T_fn_8034DED0_header *)header)->f14+31)&~31);
 if(strncmp((char*)header,"2004/02/01",10)>0)newFormat=1;else newFormat=0;
 if(newFormat){
 if((u32)entry==0xFFFFFFFF){
 offset=BootOffsetDED0(bf0);
-entry=((M2C_FIELD(header,u32*,20)+32)>>2)+offset;
+entry=((((T_fn_8034DED0_header *)header)->f14+32)>>2)+offset;
 }
 params[2]=entry;
-M2C_FIELD(header,void(**)(void*,void*,void*),16)(&init,&mainfn,&finish);
+header->f10(&init,&mainfn,&finish);
 copy=SaveExecParamsDED0(params);
 init((void*)OSReport);((void(*)(void*))OSSetArenaLo)(copy);
 while(mainfn(&dest,&size,&fileOffset)){
 loadOffset=fileOffset>>__DVDLayoutFormat;loadSize=size;loadDest=dest;fn_80308500(bc0,loadDest,loadSize,loadOffset,0,0);while(fn_803086D0(bc0)!=0){if(fn_803086D0(bc0)>2||fn_803086D0(bc0)<0)fn_80352510();}
 }
 entry=((s32(*)(void))finish)();
-lowmem=(u8*)0x80000000; M2C_FIELD(lowmem,s32*,0x3180)=M2C_FIELD(lowmem,s32*,0);lowmem[0x3184]=0x80;
+lowmem=(u8*)0x80000000; ((T_fn_8034DED0_lowmem *)lowmem)->f3180=((T_fn_8034DED0_lowmem *)lowmem)->f0;lowmem[0x3184]=0x80;
 copy=SaveExecParamsDED0(params);
 *(volatile u32*)0xCC003024=7;OSDisableInterrupts();((void(*)(u32))fn_8034D6E0)(entry);
 }else{
 *(s32*)0x812FDFF0=arg2;*(s32*)0x812FDFEC=arg3;*(u8*)0x800030E2=1;
 offset=BootOffsetDED0(b90);
-loadOffset=((M2C_FIELD(header,u32*,20)+32)>>2)+offset;loadSize=(M2C_FIELD(header,u32*,24)+31)&~31;fn_80308500(b60,(void*)0x81330000,loadSize,loadOffset,0,0);while(fn_803086D0(b60)!=0){if(fn_803086D0(b60)>2||fn_803086D0(b60)<0)fn_80352510();}
-ICInvalidateRange((void*)0x81330000,(M2C_FIELD(header,u32*,24)+31)&~31);
+loadOffset=((((T_fn_8034DED0_header *)header)->f14+32)>>2)+offset;loadSize=(((T_fn_8034DED0_header *)header)->f18+31)&~31;fn_80308500(b60,(void*)0x81330000,loadSize,loadOffset,0,0);while(fn_803086D0(b60)!=0){if(fn_803086D0(b60)>2||fn_803086D0(b60)<0)fn_80352510();}
+ICInvalidateRange((void*)0x81330000,(((T_fn_8034DED0_header *)header)->f18+31)&~31);
 OSDisableInterrupts();((s32(*)(void))ICFlashInvalidate)();((void(*)(u32))fn_8034D6E0)(0x81330000);
 }
 }

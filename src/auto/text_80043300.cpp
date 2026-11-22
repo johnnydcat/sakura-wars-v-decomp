@@ -1,6 +1,7 @@
 /* Functions from 0x80043300 to 0x80043650, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cpp/Obj803E5180.hpp"
+#include "cls/Obj803E50C8.h"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -33,7 +34,7 @@ typedef struct Obj803E5E38_f28_f20 { Obj803E5E38_f28_f20_MEMBERS } Obj803E5E38_f
     s32 f24; \
     u8 p28[0x4]; \
     s32 f2C; \
-    struct Obj803E5E38_f28_f30 *f30; \
+    Obj803E5E38_f28_f30 *f30; \
     u8 p34[0x24]; \
     u16 f58;
 typedef struct Obj803E5E38_f28 { Obj803E5E38_f28_MEMBERS } Obj803E5E38_f28;
@@ -48,12 +49,18 @@ typedef struct Obj803E5E38_f2C { Obj803E5E38_f2C_MEMBERS } Obj803E5E38_f2C;
 #define Obj803E5E38_MEMBERS \
     u32 f0; \
     void *f4; \
-    void *f8; \
+    Obj803E5148 *f8; \
     u8 pC[0x1C]; \
-    struct Obj803E5E38_f28 *f28; \
+    Obj803E5E38_f28 *f28; \
     struct Obj803E5E38_f2C *f2C; \
     f32 f30;
 typedef struct Obj803E5E38 { Obj803E5E38_MEMBERS } Obj803E5E38;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_80043624_p T_fn_80043624_p;
+#define T_fn_80043624_p_MEMBERS \
+    u8 p0[0x30]; \
+    f32 f30;
+struct T_fn_80043624_p { T_fn_80043624_p_MEMBERS };
 extern void *lbl_803E5E38[16];
 
 extern s32 lbl_8056FDA0;
@@ -188,8 +195,8 @@ void fn_80043624(s32 arg0, u32 arg1, f32 farg0) {
 
     if (arg1 < 1U) {
         p = arg0 + (arg1 * 4);
-        f = (f32) M2C_FIELD(p, f32 *, 0x30);
-        M2C_FIELD(p, f32 *, 0x30) = (f32) (f + farg0);
+        f = (f32) ((T_fn_80043624_p *)p)->f30;
+        ((T_fn_80043624_p *)p)->f30 = (f32) (f + farg0);
     }
 }
 

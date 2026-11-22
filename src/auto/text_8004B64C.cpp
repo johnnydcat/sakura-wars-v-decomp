@@ -25,10 +25,20 @@ typedef struct T_Obj803E64B8_2C { T_Obj803E64B8_2C_MEMBERS } T_Obj803E64B8_2C;
     u8 p8[0x14]; \
     void *f1C; \
     u8 p20[0xC]; \
-    struct T_Obj803E64B8_2C *f2C; \
+    T_Obj803E64B8_2C *f2C; \
     void *f30; \
     f32 f34;
 typedef struct Obj803E64B8 { Obj803E64B8_MEMBERS } Obj803E64B8;
+/* pointee structs (pointer analysis, s58) */
+typedef struct Obj803E64B8_f30 Obj803E64B8_f30;
+typedef struct T_fn_8004B8A0_arg0 T_fn_8004B8A0_arg0;
+#define Obj803E64B8_f30_MEMBERS \
+    u8 p0[0x1C]; \
+    struct Obj803E64B8_f30 *f1C;
+struct Obj803E64B8_f30 { Obj803E64B8_f30_MEMBERS };
+#define T_fn_8004B8A0_arg0_MEMBERS \
+    u32 f0;
+struct T_fn_8004B8A0_arg0 { T_fn_8004B8A0_arg0_MEMBERS };
 extern void *lbl_803E64B8[16];
 
 extern s32 lbl_8056FDA0;
@@ -124,7 +134,7 @@ void fn_8004B79C(Obj803E64B8 *arg0) {
 
     arg0->f30 = arg0->f1C;
     while (arg0->f30 != NULL && fn_80022E70(arg0->f30) != 0) {
-        arg0->f30 = M2C_FIELD(arg0->f30, void **, 0x1C);
+        arg0->f30 = ((Obj803E64B8_f30 *)arg0->f30)->f1C;
     }
     if (arg0->f30 != NULL) {
         arg0->f0 = (s32) (arg0->f0 | 0x10000000);
@@ -155,10 +165,16 @@ void fn_8004B8A0(void *arg0) {
     M2C_UNK fn_80022D84(void *);
 
     if (fn_80022D84(arg0) == 0) {
-        M2C_FIELD(arg0, u32 *, 0) &= 0xEFFFFFFF;
+        ((T_fn_8004B8A0_arg0 *)arg0)->f0 &= 0xEFFFFFFF;
     }
 }
 
+typedef struct T8004B8E0_e {
+    u32 f0;
+} T8004B8E0_e;
+typedef struct T8004B8E0_e_2 {
+    u32 f0;
+} T8004B8E0_e_2;
 void fn_8004B8E0(Obj803E64B8 *arg0) {
  u32 ub;
  f32 vb;
@@ -189,8 +205,8 @@ void fn_8004B8E0(Obj803E64B8 *arg0) {
  val = arg0->f2C->f0->f0;
  count = ABDA_SWAP32(val);
  while (i < count) {
-  val = M2C_FIELD((u8 *) arg0->f2C->f0->f4 + off, u32 *, 0);
-  val = M2C_FIELD((u8 *) M2C_FIELD((u8 *) val + 4, u32 *, 0), u32 *, 0);
+  val = ((T8004B8E0_e *)((u8 *) arg0->f2C->f0->f4 + off))->f0;
+  val = M2C_FIELD((u8 *) ((T8004B8E0_e_2 *)((u8 *) val + 4))->f0, u32 *, 0);
   obj = arg0->f30;
   ((Obj803E5180V *)obj)->m800233D8(ABDA_SWAP32(val), value);
   off += 4;

@@ -6,8 +6,20 @@
     u8 p0[0x4]; \
     void *f4; \
     u8 p8[0x24]; \
-    void *f2C;
+    struct Obj803E6F38_f2C *f2C;
 typedef struct Obj803E6F38 { Obj803E6F38_MEMBERS } Obj803E6F38;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_805709A0 T_lbl_805709A0;
+typedef struct Obj803E6F38_f2C Obj803E6F38_f2C;
+#define T_lbl_805709A0_MEMBERS \
+    u8 p0[0x24]; \
+    u8 *f24;
+struct T_lbl_805709A0 { T_lbl_805709A0_MEMBERS };
+#define Obj803E6F38_f2C_MEMBERS \
+    u32 f0; \
+    f32 f4; \
+    u32 f8;
+struct Obj803E6F38_f2C { Obj803E6F38_f2C_MEMBERS };
 extern u8 lbl_803B7BA8[];
 extern void *lbl_803E6F38[16];
 
@@ -127,8 +139,8 @@ void fn_8005EAEC(Obj803E6F38 *arg0, void *arg1) {
     u32 raw;
     s32 type;
 
-    if (M2C_FIELD(lbl_805709A0, s32 *, 0x24) != 0) {
-        raw = M2C_FIELD(arg0->f2C, u32 *, 0);
+    if (((s32)((T_lbl_805709A0 *)lbl_805709A0)->f24) != 0) {
+        raw = ((Obj803E6F38_f2C *)arg0->f2C)->f0;
         type = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
         if (type == 0) {
             fn_8005EB34(arg0, arg1);
@@ -159,7 +171,7 @@ u8 sp80[0x30];
 Vec4_80048EF0 sp70, sp60, sp50, sp40, sp30, sp20, sp10;
 f32 scale;
 fn_8039E528((f32 *)&sp70, arg1);
-fn_803A1240(&sp20, M2C_FIELD((void *)lbl_805709A0, u8 **, 0x24) + 0xC0, &sp70);
+fn_803A1240(&sp20, ((T_lbl_805709A0 *)((void *)lbl_805709A0))->f24 + 0xC0, &sp70);
 sp40 = sp20;
 sp60.x = sp40.x;
 sp60.y = sp40.y;
@@ -172,7 +184,7 @@ if (fn_8005ECE4(arg0, sp80, lbl_803B7BA8, &sp50) == 0) {
 fn_8039E9C0(sp80, sp80, 0x8000);
 }
 fn_8039E2A8(arg1, arg1, sp80);
-scale = SwapF32p_8004747C(&M2C_FIELD(arg0->f2C, f32 *, 4));
+scale = SwapF32p_8004747C(&((Obj803E6F38_f2C *)arg0->f2C)->f4);
 if (0.0f != scale) {
 fn_803A1100((s32)&sp60, (s32)&sp60);
 fn_803A12B0(&sp10, &sp60, scale);
@@ -227,11 +239,11 @@ u8 sp90[0x30];
 Vec4_80048EF0 sp80,sp70,sp60,sp50,sp40,sp30,sp20,sp10;
 f32 scale;
 fn_8039E528((f32 *)&sp80,arg1);
-fn_8035EAF4(M2C_FIELD((void *)lbl_805709A0,void **,0x24),sp90);
+fn_8035EAF4(((T_lbl_805709A0 *)((void *)lbl_805709A0))->f24,sp90);
 fn_8039E508(sp90,sp90);
 fn_8039EBA8(&sp60,sp90,1);
 fn_803A1100((s32)&sp60,(s32)&sp60);
-fn_803A1240(&sp20,M2C_FIELD((void *)lbl_805709A0,u8 **,0x24)+0xC0,&sp80);
+fn_803A1240(&sp20,((T_lbl_805709A0 *)((void *)lbl_805709A0))->f24+0xC0,&sp80);
 sp40=sp20;
 sp70.x=sp40.x;sp70.y=sp40.y;sp70.z=sp40.z;sp70.w=sp40.w;
 fn_803A1100((s32)&sp70,(s32)&sp70);
@@ -241,7 +253,7 @@ fn_8039EBD0(arg1,0,&sp50);
 fn_8039EBD0(arg1,1,&sp60);
 fn_8039EBD0(arg1,2,&sp70);
 fn_8039E544(arg1,&sp80);
-scale=SwapF32p_8004747C(&M2C_FIELD(arg0->f2C,f32 *,4));
+scale=SwapF32p_8004747C(&((Obj803E6F38_f2C *)arg0->f2C)->f4);
 if(0.0f!=scale) {
 fn_803A12B0(&sp10,&sp70,scale);
 sp30=sp10;
@@ -271,16 +283,16 @@ f32 scale;
 u32 n;
 s32 axis,angle;
 f32 x,y;
-void *p;
+Obj803E6F38_f2C *p;
 fn_8039E414(sp80);
 fn_8039E528((f32 *)&sp50,arg1);
-fn_803A1240(&sp20,M2C_FIELD((void *)lbl_805709A0,u8 **,0x24)+0xC0,&sp50);
+fn_803A1240(&sp20,((T_lbl_805709A0 *)((void *)lbl_805709A0))->f24+0xC0,&sp50);
 sp40=sp20;
 sp70.x=sp40.x; sp70.y=sp40.y; sp70.z=sp40.z; sp70.w=sp40.w;
 fn_8039E750(&sp60,sp80,&sp70);
 p=arg0->f2C;
-scale=SwapF32p_8004747C(&M2C_FIELD(p,f32 *,4));
-n=M2C_FIELD(p,u32 *,8);
+scale=SwapF32p_8004747C(&p->f4);
+n=p->f8;
 axis=__rlwimi((n>>8)&0xFF00,n,8,24,31)|__rlwimi((n<<8)&0xFF0000,n,24,0,7);
 if(axis==0) { y=sp60.z; x=sp60.y; angle=fn_80381544(10430.378f*(f32)fn_8022457C(x,y)); fn_8039E97C(arg1,arg1,-angle); }
 else if(axis==1) { y=sp60.z; x=sp60.x; fn_8039E9C0(arg1,arg1,fn_80381544(10430.378f*(f32)fn_8022457C(x,y))); }

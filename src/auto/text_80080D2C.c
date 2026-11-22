@@ -25,7 +25,7 @@ typedef struct T80081260_obj { T80081260_obj_MEMBERS } T80081260_obj;
     f32 f20; \
     s32 f24; \
     s32 f28; \
-    void *f2C;
+    struct S8008101C *f2C;
 typedef struct S8008101C { S8008101C_MEMBERS } S8008101C;
 /* S800810A8: first parameter of fn_800810A8, fn_800810D0 */
 #define S800810A8_MEMBERS \
@@ -40,8 +40,25 @@ typedef struct S8008101C { S8008101C_MEMBERS } S8008101C;
     f32 f20; \
     s32 f24; \
     u32 f28; \
-    void *f2C;
+    struct S800810A8 *f2C;
 typedef struct S800810A8 { S800810A8_MEMBERS } S800810A8;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_8043B210 T_lbl_8043B210;
+typedef struct T_fn_800810D0_p T_fn_800810D0_p;
+typedef struct T_fn_80081260_p T_fn_80081260_p;
+#define T_lbl_8043B210_MEMBERS \
+    u32 f0; \
+    u8 p4[0x40]; \
+    f32 f44;
+struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
+#define T_fn_800810D0_p_MEMBERS \
+    u8 p0[0xBC]; \
+    void *fBC;
+struct T_fn_800810D0_p { T_fn_800810D0_p_MEMBERS };
+#define T_fn_80081260_p_MEMBERS \
+    u8 p0[0xBC]; \
+    struct T80081260_obj *fBC;
+struct T_fn_80081260_p { T_fn_80081260_p_MEMBERS };
 extern void fn_800074F8();
 extern void fn_8006B61C();
 extern void fn_80093DC0();
@@ -201,7 +218,7 @@ void fn_800810D0(S800810A8 *arg0) {
  void *fn_8007FA0C(s32,void*,s32);
  f32 scale,first,last,hold,time,sum;
  s32 mgr; void *p,*obj; u32 flags;
- arg0->f18+=(f32)M2C_FIELD(lbl_8043B210,u32*,0)*M2C_FIELD(lbl_8043B210,f32*,0x44);
+ arg0->f18+=(f32)((T_lbl_8043B210 *)lbl_8043B210)->f0*((T_lbl_8043B210 *)lbl_8043B210)->f44;
  if(fn_800810A8(arg0)) {
  time=arg0->f18; first=arg0->f4;
  if(time<first) scale=time/first;
@@ -213,7 +230,7 @@ void fn_800810D0(S800810A8 *arg0) {
  arg0->f20=scale*(fn_8039E128(2.0f*arg0->f14)-arg0->f14);
  mgr=fn_80095D1C(0x105);
  for(p=fn_8007F9D4(mgr,arg0->f0);p;p=fn_8007FA0C(mgr,p,arg0->f0)) {
- obj=M2C_FIELD(p,void**,0xBC);
+ obj=((T_fn_800810D0_p *)p)->fBC;
  { f32 old=((T80081260_obj *)obj)->f9C; ((T80081260_obj *)obj)->f9C=arg0->f1C+old; }
  flags=((T80081260_obj *)obj)->fF0|0x80000000;
  ((T80081260_obj *)obj)->fF0=flags;
@@ -230,7 +247,7 @@ M2C_UNK fn_80081260(S8008101C *arg0) {
     void *fn_8007FA0C(s32, void *, s32);
     
     s32 mgr;
-    void *p;
+    T_fn_80081260_p *p;
     T80081260_obj *obj;
     u32 flags;
 
@@ -238,7 +255,7 @@ M2C_UNK fn_80081260(S8008101C *arg0) {
         mgr = fn_80095D1C(0x105);
         if (mgr != 0) {
             for (p = fn_8007F9D4(mgr, arg0->f0); p != NULL; p = fn_8007FA0C(mgr, p, arg0->f0)) {
-                obj = M2C_FIELD(p, void **, 0xBC);
+                obj = p->fBC;
                 obj->f9C -= arg0->f1C;
                 flags = obj->fF0 | 0x80000000;
                 obj->fF0 = flags;

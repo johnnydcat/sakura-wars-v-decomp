@@ -14,8 +14,17 @@ typedef struct Obj803E5560_f2C { Obj803E5560_f2C_MEMBERS } Obj803E5560_f2C;
     u8 p8[0xC]; \
     s32 f14; \
     u8 p18[0x14]; \
-    struct Obj803E5560_f2C *f2C;
+    Obj803E5560_f2C *f2C;
 typedef struct Obj803E5560 { Obj803E5560_MEMBERS } Obj803E5560;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_8002AD80_sp8 T_fn_8002AD80_sp8;
+#define T_fn_8002AD80_sp8_MEMBERS \
+    u8 p0[0x4]; \
+    f32 f4; \
+    f32 f8; \
+    f32 fC; \
+    f32 f10;
+struct T_fn_8002AD80_sp8 { T_fn_8002AD80_sp8_MEMBERS };
 extern void *lbl_803E5560[16];
 
 extern s32 lbl_805709A0;
@@ -116,12 +125,12 @@ if(a==0 || b==0) return;
 p=arg0->f2C; ctx=lbl_805709A0;
 raw=p->f0;
 sp8[0]=ABDA_SWAP32(raw);
-M2C_FIELD(sp8,f32 *,4)=ReadSwapF32((f32*)p+1);
-M2C_FIELD(sp8,f32 *,8)=ReadSwapF32((f32*)p+2);
-M2C_FIELD(sp8,f32 *,12)=ReadSwapF32((f32*)p+3);
-M2C_FIELD(sp8,f32 *,16)=ReadSwapF32((f32*)p+4);
+((T_fn_8002AD80_sp8 *)sp8)->f4=ReadSwapF32((f32*)p+1);
+((T_fn_8002AD80_sp8 *)sp8)->f8=ReadSwapF32((f32*)p+2);
+((T_fn_8002AD80_sp8 *)sp8)->fC=ReadSwapF32((f32*)p+3);
+((T_fn_8002AD80_sp8 *)sp8)->f10=ReadSwapF32((f32*)p+4);
 if(ABDA_SWAP32(p->f14) != 0 && !(arg0->f0&1)) sp8[5]=1; else sp8[5]=0;
-fn_803629D0(ctx,a,b,0.0f==M2C_FIELD(sp8,f32 *,16)?0:c,sp8);
+fn_803629D0(ctx,a,b,0.0f==((T_fn_8002AD80_sp8 *)sp8)->f10?0:c,sp8);
 arg0->f0|=1;
 }
 }

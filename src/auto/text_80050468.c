@@ -1,6 +1,23 @@
 /* Functions from 0x80050468 to 0x80050900, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803E5180.h"
+/* structs of this unit (struct conversion, hgen) */
+/* pointee structs (pointer analysis, s58) */
+typedef struct Obj803E6878_f24 Obj803E6878_f24;
+typedef struct Obj803E6878_f24_f40 Obj803E6878_f24_f40;
+typedef struct T_fn_80050628_node T_fn_80050628_node;
+#define Obj803E6878_f24_MEMBERS \
+    u8 p0[0x40]; \
+    struct Obj803E6878_f24_f40 *f40;
+struct Obj803E6878_f24 { Obj803E6878_f24_MEMBERS };
+#define Obj803E6878_f24_f40_MEMBERS \
+    u8 p0[0x4C]; \
+    f32 f4C;
+struct Obj803E6878_f24_f40 { Obj803E6878_f24_f40_MEMBERS };
+#define T_fn_80050628_node_MEMBERS \
+    u8 p0[0x4]; \
+    f32 *f4;
+struct T_fn_80050628_node { T_fn_80050628_node_MEMBERS };
 extern void *lbl_803E6878[16];
 
 extern s32 lbl_8056FDA0;
@@ -113,13 +130,19 @@ s32 fn_80050620(void) {
     return 0x25B;
 }
 
+typedef struct T80050628_a {
+    void *f0[1];
+} T80050628_a;
+typedef struct T80050628_a_2 {
+    s32 f0[1];
+} T80050628_a_2;
 void fn_80050628(Obj803E6878 *arg0) {
     f32 fn_8036AF70(void *);
     
-    void *motion;
-    void *track;
+    Obj803E6878_f24 *motion;
+    Obj803E6878_f24_f40 *track;
     T_T_Obj803E6878_2C_0 *table;
-    void *node;
+    T_fn_80050628_node *node;
     f32 *entry;
     f32 t;
     f32 base;
@@ -128,17 +151,17 @@ void fn_80050628(Obj803E6878 *arg0) {
     void (*cb)(s32, s32, s32, f32);
 
     if ((arg0->f0 & 0x40000000) ||
-        (motion = arg0->f24, track = M2C_FIELD(motion, void **, 0x40)) == NULL) {
+        (motion = arg0->f24, track = motion->f40) == NULL) {
         return;
     }
     {
-        arg0->f38 = M2C_FIELD(track, f32 *, 0x4C);
-        base = fn_8036AF70(M2C_FIELD(motion, void **, 0x40)) - 1.0f;
+        arg0->f38 = track->f4C;
+        base = fn_8036AF70(motion->f40) - 1.0f;
         if (arg0->f38 < arg0->f3C) {
             for (i = 0; i < arg0->f30; i++) {
                 table = arg0->f2C->f0;
-                node = M2C_FIELD((u8 *) table->f4 + i * 4, void **, 0);
-                entry = M2C_FIELD(node, f32 **, 4);
+                node = ((T80050628_a *)table->f4)->f0[i];
+                entry = node->f4;
                 if (SwapF32p_8004747C(entry) < 0.0f) {
                     t = base + SwapF32p_8004747C(entry);
                     if (t < 0.0f) {
@@ -147,19 +170,19 @@ void fn_80050628(Obj803E6878 *arg0) {
                 } else {
                     t = SwapF32p_8004747C(entry);
                 }
-                if (!M2C_FIELD((u8 *) (void *)arg0->f40 + i * 4, s32 *, 0)) {
+                if (!((T80050628_a_2 *)((void *)arg0->f40))->f0[i]) {
                     cb = (void (*)(s32, s32, s32, f32)) arg0->f20->f74;
                     if (cb) {
                         cb(3, (s32) SwapF32p_8004747C(entry + 1), (s32) SwapF32p_8004747C(entry + 2), t);
                     }
                 }
-                M2C_FIELD((u8 *) (void *)arg0->f40 + i * 4, s32 *, 0) = 0;
+                ((T80050628_a_2 *)((void *)arg0->f40))->f0[i] = 0;
             }
         }
         for (j = 0; j < arg0->f30; j++) {
             table = arg0->f2C->f0;
-            node = M2C_FIELD((u8 *) table->f4 + j * 4, void **, 0);
-            entry = M2C_FIELD(node, f32 **, 4);
+            node = ((T80050628_a *)table->f4)->f0[j];
+            entry = node->f4;
             if (SwapF32p_8004747C(entry) < 0.0f) {
                 t = base + SwapF32p_8004747C(entry);
                 if (t < 0.0f) {
@@ -168,13 +191,13 @@ void fn_80050628(Obj803E6878 *arg0) {
             } else {
                 t = SwapF32p_8004747C(entry);
             }
-            if (!M2C_FIELD((u8 *) (void *)arg0->f40 + j * 4, s32 *, 0)
+            if (!((T80050628_a_2 *)((void *)arg0->f40))->f0[j]
                 && arg0->f38 >= t) {
                 cb = (void (*)(s32, s32, s32, f32)) arg0->f20->f74;
                 if (cb) {
                     cb(3, (s32) SwapF32p_8004747C(entry + 1), (s32) SwapF32p_8004747C(entry + 2), t);
                 }
-                M2C_FIELD((u8 *) (void *)arg0->f40 + j * 4, s32 *, 0) = 1;
+                ((T80050628_a_2 *)((void *)arg0->f40))->f0[j] = 1;
             }
         }
         arg0->f3C = arg0->f38;

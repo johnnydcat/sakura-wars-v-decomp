@@ -42,6 +42,7 @@ struct Obj803F76B0_f50 { Obj803F76B0_f50_MEMBERS };
     u8 p0[0x48]; \
     s32 f48;
 struct Obj803F76B0_f54 { Obj803F76B0_f54_MEMBERS };
+#include "cls/Obj80439668.h"
 extern const char lbl_803BB9F8[];
 
 extern u8 lbl_803B9758[];
@@ -171,8 +172,8 @@ void *fn_800E8938(Obj803F76B0 *arg0, s32 arg1, s32 arg2) {
     arg0->f50 = 0;
     arg0->f54 = 0;
     arg0->f58 = 0;
-    M2C_FIELD(var_r4, f32 *, 0x30) = 26.0f;
-    M2C_FIELD(var_r4, f32 *, 0x34) = 12.0f;
+    ((Obj803DFCB0 *)var_r4)->f30 = 26.0f;
+    ((Obj803DFCB0 *)var_r4)->f34 = 12.0f;
     return arg0;
 }
 
@@ -213,6 +214,23 @@ void fn_800E8A3C(Obj803F76B0 *arg0) {
     arg0->f18 |= 0x80000000;
 }
 
+typedef struct T800E8B40_e {
+    u8 p0[0x44];
+    void *f44;
+    u32 f48;
+} T800E8B40_e;
+typedef struct T800E8B40_e_2 {
+    u8 p0[0xC];
+    s32 fC;
+} T800E8B40_e_2;
+typedef struct T800E8B40_e_3 {
+    u8 p0[0x64];
+    s32 f64;
+} T800E8B40_e_3;
+typedef struct T800E8B40_e_4 {
+    u8 p0[0x4];
+    s32 f4;
+} T800E8B40_e_4;
 void fn_800E8B40(PotPage *arg0)
 {
   void *fn_8001BB14(s32);
@@ -246,13 +264,13 @@ void fn_800E8B40(PotPage *arg0)
         p = fn_8001A024(1.0f);
       }
       arg0->unk3C = p;
-      if ((!(M2C_FIELD(arg0->unk38, void **, 0x44))) || ((M2C_FIELD(arg0->unk38, u32 *, 0x48)) <= 3))
+      if ((!(((T800E8B40_e *)arg0->unk38)->f44)) || ((((T800E8B40_e *)arg0->unk38)->f48) <= 3))
       {
         value = 0;
       }
       else
       {
-        value = M2C_FIELD(M2C_FIELD(arg0->unk38, void **, 0x44), s32 *, 0xC);
+        value = ((T800E8B40_e_2 *)((T800E8B40_e *)arg0->unk38)->f44)->fC;
       }
       fn_8001AC78(arg0->unk3C, value, 0, 0, 0, 0);
       arg0->sub = 1;
@@ -270,7 +288,7 @@ void fn_800E8B40(PotPage *arg0)
         break;
       if (arg0->sub != 0)
         break;
-      bits = M2C_FIELD(arg0->unk44, s32 *, 0x64);
+      bits = ((T800E8B40_e_3 *)arg0->unk44)->f64;
       if (((u64) bits) & 0x200020)
       {
         fn_8000CD34(2, 0, 0);
@@ -280,7 +298,7 @@ void fn_800E8B40(PotPage *arg0)
       if ((bits & 0x40000000) && (((u64) bits) & 0x80000000))
         break;
       fn_8000CD34(9, 0, 0);
-      bits = M2C_FIELD(arg0->unk44, s32 *, 0x64);
+      bits = ((T800E8B40_e_3 *)arg0->unk44)->f64;
       if (bits & 0x40000000)
       {
         arg0->sub = 1;
@@ -335,7 +353,7 @@ void fn_800E8B40(PotPage *arg0)
       arg0->sub++;
       break;
     case 2:
-      bits = M2C_FIELD(arg0->cur, s32 *, 4);
+      bits = ((T800E8B40_e_4 *)arg0->cur)->f4;
       if (bits & 0x40000000)
       {
         fn_8000ED4C((char *)lbl_803BB9F8 + 0x5F);

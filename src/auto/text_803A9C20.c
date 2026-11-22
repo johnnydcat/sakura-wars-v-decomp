@@ -1,5 +1,14 @@
 /* Functions from 0x803A9C20 to 0x803AA360, a part of text_803A2D3C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_803A9C20_state T_fn_803A9C20_state;
+#define T_fn_803A9C20_state_MEMBERS \
+    u8 p0[0x2C]; \
+    u32 f2C; \
+    u8 p30[0x10]; \
+    u32 f40;
+struct T_fn_803A9C20_state { T_fn_803A9C20_state_MEMBERS };
 
 static inline s32 VifBufA9C20(s32 state) { return state+0x70; }
 
@@ -94,11 +103,11 @@ state->b[15]=mask;
 state->f28=1; p+=8;goto success;
 case 0x30000000:
 src=p;dst=(u8*)state;values=rowv;
-for(i=0;i<4;i++){ src+=4; rowWord=*(u32*)src; M2C_FIELD(dst,u32*,0x2C)=rowWord;dst+=4; *values++=__lwbrx(&rowWord,0); }
+for(i=0;i<4;i++){ src+=4; rowWord=*(u32*)src; ((T_fn_803A9C20_state *)dst)->f2C=rowWord;dst+=4; *values++=__lwbrx(&rowWord,0); }
 state->f3C=1;p+=20;goto success;
 case 0x31000000:
 src=p;dst=(u8*)state;values=colv;
-for(i=0;i<4;i++){ src+=4; colWord=*(u32*)src; M2C_FIELD(dst,u32*,0x40)=colWord;dst+=4; *values++=__lwbrx(&colWord,0); }
+for(i=0;i<4;i++){ src+=4; colWord=*(u32*)src; ((T_fn_803A9C20_state *)dst)->f40=colWord;dst+=4; *values++=__lwbrx(&colWord,0); }
 state->f50=1;p+=20;goto success;
 case 0x4A000000:p+=4; p+=num*8;goto success;
 case 0x50000000:

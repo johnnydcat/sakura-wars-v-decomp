@@ -6,6 +6,17 @@
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
+/* T800EBC44_p: object behind fn_800EBC44:p (inferred from its accesses, s51) */
+#define T800EBC44_p_MEMBERS \
+    u8 p0[0x4]; \
+    u32 f4; \
+    u8 p8[0x40]; \
+    s32 f48; \
+    u8 p4C[0x8]; \
+    u32 f54; \
+    u8 p58[0xC]; \
+    u32 f64;
+typedef struct T800EBC44_p { T800EBC44_p_MEMBERS } T800EBC44_p;
 /* S800EB9F4_p2: pointer type inferred from use (tinf): fn_800EB9F4:arg2, fn_800EB9F4:obj, fn_800EB9F4:p, fn_800EBB1C:p0, fn_800EBB1C:q0, fn_800EBB1C:q1, fn_800EBB1C:q2, fn_800EBC44:child, fn_800EBC44:p */
 #define S800EB9F4_p2_MEMBERS \
     u8 p0[0x4]; \
@@ -41,6 +52,23 @@ typedef struct S800EC114_temp_r31 { S800EC114_temp_r31_MEMBERS } S800EC114_temp_
     u8 p0[0x42]; \
     u16 f42;
 typedef struct S800EC114_temp_r4 { S800EC114_temp_r4_MEMBERS } S800EC114_temp_r4;
+#include "cls/Obj80439668.h"
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_8043B210 T_lbl_8043B210;
+typedef struct S80362BB0_f120 S80362BB0_f120;
+typedef struct T_fn_800EC114_sp8 T_fn_800EC114_sp8;
+#define T_lbl_8043B210_MEMBERS \
+    u8 p0[0x44]; \
+    f32 f44;
+struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
+#define S80362BB0_f120_MEMBERS \
+    u8 p0[0x42]; \
+    u16 f42;
+struct S80362BB0_f120 { S80362BB0_f120_MEMBERS };
+#define T_fn_800EC114_sp8_MEMBERS \
+    u8 p0[0x8]; \
+    f32 f8;
+struct T_fn_800EC114_sp8 { T_fn_800EC114_sp8_MEMBERS };
 
 extern u8 lbl_803B9758[];
 
@@ -187,8 +215,8 @@ fn_800EAB58();
 p=fn_8001BB14(0xD0); if(p) p=fn_8001A024(1.0f);
 arg0->f44= (s32)(p);
 p=(void *)arg0->f40;
-q=M2C_FIELD(p,void **,0x44);
-if(!q || !M2C_FIELD(p,s32*,0x48)) v=0; else v=*(s32*)q;
+q=((void *)((Obj803DFCB0 *)p)->f44);
+if(!q || !((T800EBC44_p *)p)->f48) v=0; else v=*(s32*)q;
 fn_8001AC78((void *)arg0->f44,v,0,0,0,0);
 ((VSwitch *)arg0->f44)->v04(2);
 ((VSwitch *)arg0->f44)->v04(10);
@@ -201,7 +229,7 @@ if(arg0->f4C>0) {
 if(--arg0->f4C==0) {
 arg0->f34=6;
 p=arg0->f54;
-M2C_FIELD(p,u32*,4)|=0x10000000;
+((T800EBC44_p *)p)->f4|=0x10000000;
 fn_8001B480(arg0->f44,1,1,4);
 fn_8001B480(arg0->f44,11,1,5);
 }
@@ -215,10 +243,10 @@ if(--arg0->f4C==0) {
 { Obj803DFE00V *child=((Obj803DFE00V *)arg0->f5C); if(child) { child->m800074F8(); arg0->f5C=NULL; } }
 }
 } else {
-p=arg0->f48; flags=M2C_FIELD(p,u32*,0x54);
+p=arg0->f48; flags=((T800EBC44_p *)p)->f54;
 if(flags&0x1000000) { fn_8000CD34(1,0,0); fn_800EC310(arg0); }
 else if(flags&0x2000000) fn_800EC334(arg0);
-else {u32 input=M2C_FIELD(p,u32*,0x64); u32 left=input&0x20000000;
+else {u32 input=((T800EBC44_p *)p)->f64; u32 left=input&0x20000000;
 if(!left || !(input&0x10000000)) {
 if(left) fn_800EC28C(arg0,fn_800EC200(arg0,0));
 else if(input&0x10000000) fn_800EC28C(arg0,fn_800EC200(arg0,1));
@@ -252,10 +280,10 @@ arg0->f34=6;
 break;
 case 6:
 p=arg0->f54;
-if((!p || (M2C_FIELD(p,u32*,4)&0x8000000)) &&
-((q=arg0->f58)==NULL || (M2C_FIELD(q,u32*,4)&0x8000000)) &&
-((q=arg0->f5C)==NULL || (M2C_FIELD(q,u32*,4)&0x8000000))) {
-if(p && (M2C_FIELD(p,u32*,4)&0x20000000)) {
+if((!p || (((u32)((Obj803DFCB0 *)p)->f4)&0x8000000)) &&
+((q=arg0->f58)==NULL || (((u32)((Obj803DFCB0 *)q)->f4)&0x8000000)) &&
+((q=arg0->f5C)==NULL || (((u32)((Obj803DFCB0 *)q)->f4)&0x8000000))) {
+if(p && (((u32)((Obj803DFCB0 *)p)->f4)&0x20000000)) {
 fn_8001B480(arg0->f44,99,1,1);
 arg0->f4C=60; arg0->f34=4;
 } else fn_800EC334(arg0);
@@ -264,7 +292,7 @@ break;
 }
 if((void *)arg0->f44) {
 fn_8000FC28(); fn_8000FCF8();
-fn_8001A7F8(arg0->f44,(f32)(u32)lbl_8043B210[0]*M2C_FIELD(lbl_8043B210,f32*,0x44));
+fn_8001A7F8(arg0->f44,(f32)(u32)lbl_8043B210[0]*((T_lbl_8043B210 *)lbl_8043B210)->f44);
 fn_8000FC40();
 }
 }
@@ -308,12 +336,12 @@ void fn_800EC114(Obj803F7780 *arg0) {
         sp8[0] = 0;
         sp8[1] = 0;
         sp8[3] = 0;
-        M2C_FIELD(sp8, f32 *, 8) = 2.0f;
+        ((T_fn_800EC114_sp8 *)sp8)->f8 = 2.0f;
         fn_8039E338(m, m, sp8);
         fn_80362968(lbl_805709A0);
         temp_r29 = (S80362BB0 *)lbl_805709A0;
         ((M2C_UNK (*)(void *))fn_80362BB0)(temp_r29);
-        M2C_FIELD(temp_r29->f120, u16 *, 0x42) = saved.value & 0xFFFF;
+        ((S80362BB0_f120 *)temp_r29->f120)->f42 = saved.value & 0xFFFF;
         fn_8000FC40();
     }
 }

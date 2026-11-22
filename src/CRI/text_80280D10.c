@@ -12,21 +12,50 @@
     s64 f9E0; \
     s64 f9E8; \
     u8 p9F0[0x16BC]; \
-    void *f20AC; \
+    struct Obj803D1C28_f20AC *f20AC; \
     u8 p20B0[0x4]; \
     s32 f20B4;
 typedef struct S_criProcess8026E334_80280D10 { S_criProcess8026E334_80280D10_MEMBERS } S_criProcess8026E334_80280D10;
+#include "cls/Obj803D1C28.h"
+/* pointee structs (pointer analysis, s58) */
+typedef struct Obj803D1C28_f20AC Obj803D1C28_f20AC;
+typedef struct Obj803D1F80_f2200 Obj803D1F80_f2200;
+typedef struct T_fn_80280D10_entry T_fn_80280D10_entry;
+#define Obj803D1C28_f20AC_MEMBERS \
+    void *f0; \
+    void *f4; \
+    u8 p8[0x3C]; \
+    s32 f44;
+struct Obj803D1C28_f20AC { Obj803D1C28_f20AC_MEMBERS };
+#define Obj803D1F80_f2200_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4; \
+    s32 f8; \
+    s32 fC; \
+    s32 f10;
+struct Obj803D1F80_f2200 { Obj803D1F80_f2200_MEMBERS };
+#define T_fn_80280D10_entry_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4; \
+    s32 f8; \
+    s32 fC; \
+    s32 f10;
+struct T_fn_80280D10_entry { T_fn_80280D10_entry_MEMBERS };
 
 s32 fn_80272BE8();
 
 s32 fn_8027E748(s32, s32);
 
+typedef struct TReleaseSlot_8026FE60_vt {
+    u8 p0[0xC];
+    void (*fC)(void *);
+} TReleaseSlot_8026FE60_vt;
 static void ReleaseSlot_8026FE60(s32 type, void **slot) {
 void *obj;
 if(type==5) {
 obj=*slot;
 if(obj) {
-M2C_FIELD(*(void **)obj,void (**)(void *),0xC)(obj);
+((TReleaseSlot_8026FE60_vt *)(*(void **)obj))->fC(obj);
 *slot=0;
 }
 }
@@ -45,6 +74,10 @@ s32 fn_80230D1C(void *arg0);
 
 void fn_802316D0(void *arg0,s32 arg1);
 
+typedef struct TcriProcess8026E334_vt {
+    u8 p0[0x3C];
+    void (*f3C)(void *, s32, s32, s32 *);
+} TcriProcess8026E334_vt;
 static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
     s32 fn_8027E748(s32, s32);
     s32 fn_80270350(s32, s32, s32);
@@ -81,7 +114,7 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
         return result.value;
     }
     *ofs = b;
-    M2C_FIELD(vt, void (**)(void *, s32, s32, s32 *), 0x3C)((void *)arg0, a, b, &len);
+    ((TcriProcess8026E334_vt *)vt)->f3C((void *)arg0, a, b, &len);
     r = fn_802704A8((s32)arg0, ((S_criProcess8026E334_80280D10 *)arg0)->f20B4, len);
     result.value = 0;
     if (r != 0) {
@@ -94,11 +127,11 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
         void *vt2 = ((S_criProcess8026E334_80280D10 *)arg0)->f20AC;
         fn_8027089C((void *)arg0, ((S_criProcess8026E334_80280D10 *)arg0)->f20B4, &info);
         fn_80270A2C((void *)info, &lo, &hi);
-        ((S_criProcess8026E334_80280D10 *)arg0)->f9C8 = fn_80270B2C(M2C_FIELD(arg0, s32 *, 0x9C8), M2C_FIELD(arg0, u32 *, 0x9CC), lo);
-        ((S_criProcess8026E334_80280D10 *)arg0)->f9D0 = fn_80270B2C(M2C_FIELD(arg0, s32 *, 0x9D0), M2C_FIELD(arg0, u32 *, 0x9D4), hi);
-        fn_80270A2C(M2C_FIELD(vt2, void **, 4), &lo, &hi);
-        ((S_criProcess8026E334_80280D10 *)arg0)->f9E0 = fn_80270B2C(M2C_FIELD(arg0, s32 *, 0x9E0), M2C_FIELD(arg0, u32 *, 0x9E4), lo);
-        ((S_criProcess8026E334_80280D10 *)arg0)->f9E8 = fn_80270B2C(M2C_FIELD(arg0, s32 *, 0x9E8), M2C_FIELD(arg0, u32 *, 0x9EC), hi);
+        ((S_criProcess8026E334_80280D10 *)arg0)->f9C8 = fn_80270B2C(((Obj803D1C28 *)arg0)->f9C8, ((Obj803D1C28 *)arg0)->f9CC, lo);
+        ((S_criProcess8026E334_80280D10 *)arg0)->f9D0 = fn_80270B2C(((Obj803D1C28 *)arg0)->f9D0, ((Obj803D1C28 *)arg0)->f9D4, hi);
+        fn_80270A2C(((Obj803D1C28_f20AC *)vt2)->f4, &lo, &hi);
+        ((S_criProcess8026E334_80280D10 *)arg0)->f9E0 = fn_80270B2C(((Obj803D1C28 *)arg0)->f9E0, ((Obj803D1C28 *)arg0)->f9E4, lo);
+        ((S_criProcess8026E334_80280D10 *)arg0)->f9E8 = fn_80270B2C(((Obj803D1C28 *)arg0)->f9E8, ((Obj803D1C28 *)arg0)->f9EC, hi);
     }
     return result.value;
 }
@@ -163,10 +196,10 @@ mid:
     fn_8026EC24((s32)arg0, ofs);
     fn_8026ED68((void *)arg0);
     vt = ((S8026EC24 *)arg0)->f20AC;
-    h = M2C_FIELD(vt, void **, 0);
+    h = ((Obj803D1C28_f20AC *)vt)->f0;
     r = fn_8027E748((s32)arg0, 0x1B);
-    if (M2C_FIELD(vt, s32 *, 0x44) != r) {
-        M2C_FIELD(vt, s32 *, 0x44) = r;
+    if (((Obj803D1C28_f20AC *)vt)->f44 != r) {
+        ((Obj803D1C28_f20AC *)vt)->f44 = r;
         fn_802316D0(h, r);
     }
     return result.value;
@@ -220,10 +253,10 @@ s32 fn_80280D10(Obj803D1F80 *arg0, s32 arg1, s32 arg2, s32 arg3) {
         return fn_80272BE8(arg0, 0xFF000602);
     }
     entry = base + arg1 * 0x10;
-    M2C_FIELD(entry, s32 *, 4) = arg2;
-    M2C_FIELD(entry, s32 *, 8) = arg3;
-    M2C_FIELD(entry, s32 *, 0xC) = 0;
-    M2C_FIELD(entry, s32 *, 0x10) = 0;
+    ((T_fn_80280D10_entry *)entry)->f4 = arg2;
+    ((T_fn_80280D10_entry *)entry)->f8 = arg3;
+    ((T_fn_80280D10_entry *)entry)->fC = 0;
+    ((T_fn_80280D10_entry *)entry)->f10 = 0;
     fn_802702E0((void *)arg0, count, arg1, entry + 4);
     return 0;
 }
@@ -261,10 +294,10 @@ s32 fn_80280E78(Obj803D1F80 *arg0) {
     arg0->f2638 = zero;
     q = p + 4;
     for (i = 0; i < 3; i++) {
-        M2C_FIELD(p, s32 *, 4) = zero;
-        M2C_FIELD(p, s32 *, 8) = zero;
-        M2C_FIELD(p, s32 *, 0xC) = zero;
-        M2C_FIELD(p, s32 *, 0x10) = zero;
+        ((Obj803D1F80_f2200 *)p)->f4 = zero;
+        ((Obj803D1F80_f2200 *)p)->f8 = zero;
+        ((Obj803D1F80_f2200 *)p)->fC = zero;
+        ((Obj803D1F80_f2200 *)p)->f10 = zero;
         fn_802702E0(arg0, temp_r27, i, q);
         p += 0x10;
         q += 0x10;

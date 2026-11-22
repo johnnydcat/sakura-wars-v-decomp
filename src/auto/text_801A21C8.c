@@ -17,37 +17,6 @@ typedef struct T801A23DC_obj { T801A23DC_obj_MEMBERS } T801A23DC_obj;
     u8 p0[0x8]; \
     s32 f8;
 typedef struct T801A24E0_obj { T801A24E0_obj_MEMBERS } T801A24E0_obj;
-/* TActor_SetPosFrom_src: object behind Actor_SetPosFrom:src (inferred from its accesses, s51) */
-#define TActor_SetPosFrom_src_MEMBERS \
-    s32 f0; \
-    s32 f4; \
-    s32 f8; \
-    s32 fC;
-typedef struct TActor_SetPosFrom_src { TActor_SetPosFrom_src_MEMBERS } TActor_SetPosFrom_src;
-/* TActor_SetRotFrom_src: object behind Actor_SetRotFrom:src (inferred from its accesses, s51) */
-#define TActor_SetRotFrom_src_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8; \
-    f32 fC;
-typedef struct TActor_SetRotFrom_src { TActor_SetRotFrom_src_MEMBERS } TActor_SetRotFrom_src;
-/* S_Actor_SetPosFrom_801A21C8: first parameter of Actor_SetPosFrom, Actor_SetRotFrom */
-#define S_Actor_SetPosFrom_801A21C8_MEMBERS \
-    u8 p0[0xA4]; \
-    u32 fA4; \
-    u8 pA8[0x8]; \
-    u32 fB0; \
-    u8 pB4[0x8]; \
-    f32 fBC; \
-    f32 fC0; \
-    f32 fC4; \
-    f32 fC8; \
-    u8 pCC[0x20]; \
-    s32 fEC; \
-    s32 fF0; \
-    s32 fF4; \
-    s32 fF8;
-typedef struct S_Actor_SetPosFrom_801A21C8 { S_Actor_SetPosFrom_801A21C8_MEMBERS } S_Actor_SetPosFrom_801A21C8;
 /* S_fn_80197728_801A21C8: first parameter of fn_80197728 */
 #define S_fn_80197728_801A21C8_MEMBERS \
     u8 p0[0x4C]; \
@@ -62,6 +31,24 @@ typedef struct S_fn_80197728_801A21C8 { S_fn_80197728_801A21C8_MEMBERS } S_fn_80
     s32 f38; \
     f32 f3C;
 typedef struct Obj80406300 { Obj80406300_MEMBERS } Obj80406300;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
+typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
+typedef struct T_fn_801A21D0_obj T_fn_801A21D0_obj;
+#define T_lbl_8056FFC8_MEMBERS \
+    u8 p0[0x50]; \
+    f32 f50; \
+    u8 p54[0x8]; \
+    struct T_lbl_8056FFC8_f5C *f5C;
+struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
+#define T_lbl_8056FFC8_f5C_MEMBERS \
+    u8 p0[0x18]; \
+    u32 f18;
+struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
+#define T_fn_801A21D0_obj_MEMBERS \
+    u8 p0[0x8]; \
+    s32 f8;
+struct T_fn_801A21D0_obj { T_fn_801A21D0_obj_MEMBERS };
 
 /* first declared in a C region of the file this was cut from: keeps C linkage */
 
@@ -104,7 +91,7 @@ s32 fn_801A21D0(s32 arg0) {
     M2C_UNK fn_800A6B68(void *, s32, s32);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     Variant v;
-    void *obj;
+    T_fn_801A21D0_obj *obj;
     s32 result;
     s32 count;
 
@@ -119,8 +106,8 @@ s32 fn_801A21D0(s32 arg0) {
     if (&v.obj != NULL) {
         obj = v.obj;
         if (obj != NULL) {
-            count = M2C_FIELD(obj, s32 *, 8) - 1;
-            M2C_FIELD(obj, s32 *, 8) = count;
+            count = obj->f8 - 1;
+            obj->f8 = count;
             if (count == 0) {
                 fn_8037D0E8(obj, 0);
             }
@@ -290,10 +277,10 @@ void fn_801A26E4(Obj80406300 *arg0) {
 
     if (!(arg0->f4 & 0x40000000)) {
         if (arg0->f3C > 0.0f) {
-            if ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000) {
+            if ((((T_lbl_8056FFC8 *)lbl_8056FFC8)->f5C->f18 & 0x0ED00000) == 0x0ED00000) {
                 step = 0.0f;
             } else {
-                step = M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
+                step = ((T_lbl_8056FFC8 *)lbl_8056FFC8)->f50;
             }
             arg0->f3C -= step;
         }

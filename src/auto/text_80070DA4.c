@@ -1,6 +1,25 @@
 /* Functions from 0x80070DA4 to 0x80071708, a part of text_80070DA4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803EAB08.h"
+/* structs of this unit (struct conversion, hgen) */
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_8007100C_str T_fn_8007100C_str;
+typedef struct T_fn_8007160C_hdr T_fn_8007160C_hdr;
+typedef struct T_80070DA4_2 T_80070DA4_2;
+#define T_fn_8007100C_str_MEMBERS \
+    u8 p0[0x8]; \
+    s32 f8;
+struct T_fn_8007100C_str { T_fn_8007100C_str_MEMBERS };
+#define T_fn_8007160C_hdr_MEMBERS \
+    s32 f0; \
+    s32 f4; \
+    s32 f8; \
+    s32 fC;
+struct T_fn_8007160C_hdr { T_fn_8007160C_hdr_MEMBERS };
+#define T_80070DA4_2_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4;
+struct T_80070DA4_2 { T_80070DA4_2_MEMBERS };
 extern void fn_800074F8();
 extern void fn_8006B61C();
 extern void fn_80093DC0();
@@ -106,6 +125,10 @@ void fn_80070F78(Obj803E7F80 *arg0, void *arg1) {
     }
 }
 
+typedef struct Obj803E7F80_80070DA4 {
+    u8 p0[0xA4];
+    void **fA4;
+} Obj803E7F80_80070DA4;
 s32 fn_8007100C(Obj803E7F80 *arg0, void *arg1) {
     s32 fn_8000D7B8(s32);
     void **fn_80215470(s32, void *, void *, s32, s32);
@@ -119,7 +142,7 @@ s32 fn_8007100C(Obj803E7F80 *arg0, void *arg1) {
     s32 n;
     void **p;
     void **arr;
-    void *str;
+    T_fn_8007100C_str *str;
     s32 offset;
     void **dst;
     s32 len;
@@ -133,9 +156,9 @@ s32 fn_8007100C(Obj803E7F80 *arg0, void *arg1) {
         for (i = 0, offset = 0; i < arg0->fA8; offset += 4, dst++, i++) {
             str = *dst;
             p = ((void **)arg0->fA4);
-            if (str != NULL && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
+            if (str != NULL && --str->f8 == 0) fn_8037D0E8(str, 0);
             str = M2C_FIELD(p, void **, offset);
-            if (str != NULL) M2C_FIELD(str, s32 *, 8)++;
+            if (str != NULL) str->f8++;
             *dst = str;
         }
         if (arg0->fA4 != 0) {
@@ -145,9 +168,9 @@ s32 fn_8007100C(Obj803E7F80 *arg0, void *arg1) {
         arg0->fA4 = (s32)arr;
         arg0->fAC += 10;
     }
-    p = &M2C_FIELD(arg0, void ***, 0xA4)[arg0->fA8];
+    p = &((Obj803E7F80_80070DA4 *)arg0)->fA4[arg0->fA8];
     str = *p;
-    if (str != NULL && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
+    if (str != NULL && --str->f8 == 0) fn_8037D0E8(str, 0);
     if (arg1 != NULL && *(s8 *)arg1 != 0) {
         len = strlen(arg1);
         if (arg1 == NULL || len <= 0) str = NULL;
@@ -226,6 +249,10 @@ void fn_800712C0(Obj803E7F80 *arg0) {
     arg0->fA8 = 0;
 }
 
+typedef struct Obj803E7F80_80070DA4_2 {
+    u8 p0[0xA4];
+    u8 **fA4;
+} Obj803E7F80_80070DA4_2;
 s32 fn_80071328(Obj803E7F80 *arg0, u32 *arg1) {
     extern char *lbl_8056FC10;
     M2C_UNK fn_8037EDD0(void *, void *, s32);
@@ -261,11 +288,11 @@ s32 fn_80071328(Obj803E7F80 *arg0, u32 *arg1) {
     off += hdr[1] * 4;
     for (j = 0; j < hdr[1]; j++) {
         ((s32 *)(ent + n))[j] = off;
-        len = M2C_FIELD(arg0, u8 ***, 0xA4)[j] != NULL ? M2C_FIELD(M2C_FIELD(arg0, u8 ***, 0xA4)[j], s32 *, 4) : 0;
-        src = ((u8 * *)M2C_FIELD(arg0, u8 ***, 0xA4))[j];
+        len = ((Obj803E7F80_80070DA4_2 *)arg0)->fA4[j] != NULL ? ((T_80070DA4_2 *)((Obj803E7F80_80070DA4_2 *)arg0)->fA4[j])->f4 : 0;
+        src = ((u8 * *)((Obj803E7F80_80070DA4_2 *)arg0)->fA4)[j];
         src = src != NULL ? src + 0xC : (u8 *)lbl_8056FC10;
         fn_8037EDD0((u8 *)hdr + off, src, len + 1);
-        off += (((u8 **)arg0->fA4)[j] != NULL ? M2C_FIELD(((u8 **)arg0->fA4)[j], s32 *, 4) : 0) + 1;
+        off += (((u8 **)arg0->fA4)[j] != NULL ? ((T_80070DA4_2 *)((u8 **)arg0->fA4)[j])->f4 : 0) + 1;
     }
     end = (off + 15) & ~15;
     for (i = off; i < end; i++) {
@@ -298,13 +325,13 @@ s32 fn_8007160C(void *arg0, u32 *arg1) {
     v = arg1[2];
     hdr = (u8 *)arg1 + (((v >> 24) & 0xFF) | ((v >> 8) & 0xFF00) | ((v << 24) | ((v << 8) & 0xFF0000)));
     fn_800712C0(arg0);
-    p = hdr + M2C_FIELD(hdr, s32 *, 8);
-    for (i = 0; i < M2C_FIELD(hdr, s32 *, 0); i++) {
+    p = hdr + ((T_fn_8007160C_hdr *)hdr)->f8;
+    for (i = 0; i < ((T_fn_8007160C_hdr *)hdr)->f0; i++) {
         fn_80070F78(arg0, p);
         p += 0x10;
     }
-    p = hdr + M2C_FIELD(hdr, s32 *, 0xC);
-    for (i = 0; i < M2C_FIELD(hdr, s32 *, 4); i++) {
+    p = hdr + ((T_fn_8007160C_hdr *)hdr)->fC;
+    for (i = 0; i < ((T_fn_8007160C_hdr *)hdr)->f4; i++) {
         fn_8007100C(arg0, hdr + *(s32 *)p);
         p += 4;
     }

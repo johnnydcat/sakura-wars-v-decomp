@@ -312,6 +312,9 @@ s32 fn_800F21A4(Obj803F8594 *arg0, s32 *arg1) {
     return 4;
 }
 
+typedef struct T800F21D8_e {
+    s32 f0;
+} T800F21D8_e;
 void fn_800F21D8(Obj803F8594 *arg0) {
 M2C_UNK fn_803ABC68(void *); s32 fn_8019F284(s32,s32);
 M2C_UNK fn_801C8D28(void *); M2C_UNK fn_8036AF3C(s32,f32);
@@ -337,7 +340,7 @@ obj->fA4=flagsA;
 obj->fB0=flagsB;
 fn_801C8D28(obj);
 for(i=0,offset=0;i<arg0->f1B0;offset+=12,i++)
-fn_8036AF3C(M2C_FIELD(arg0->f1AC+offset,s32 *,0),arg0->f1C8);
+fn_8036AF3C(((T800F21D8_e *)(arg0->f1AC+offset))->f0,arg0->f1C8);
 }
 }
 }

@@ -35,8 +35,14 @@ typedef struct Obj803E6778_f2C_f0 { Obj803E6778_f2C_f0_MEMBERS } Obj803E6778_f2C
 /* S8004F828_p: pointer type inferred from use (tinf): fn_8004F828:p */
 #define S8004F828_p_MEMBERS \
     u32 f0; \
-    struct S8004F828_p *f4;
+    S8004F828_p *f4;
 typedef struct S8004F828_p { S8004F828_p_MEMBERS } S8004F828_p;
+/* pointee structs (pointer analysis, s58) */
+typedef struct Obj803E6778_f30 Obj803E6778_f30;
+#define Obj803E6778_f30_MEMBERS \
+    u8 p0[0x1C]; \
+    struct Obj803E6778_f30 *f1C;
+struct Obj803E6778_f30 { Obj803E6778_f30_MEMBERS };
 extern void *lbl_803E6778[16];
 
 s32 fn_80381544(f32);
@@ -107,7 +113,7 @@ void *fn_8004F4C8(Obj803E6778 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
         arg0->f0 |= 0x40000000;
         return arg0;
     }
-    M2C_FIELD(arg0, s32 *, 0x30) = 0;
+    arg0->f30 = 0;
     arg0->f34 = 0.0f;
     arg0->f38 = 0.0f;
     arg0->f3C = 0.0f;
@@ -146,7 +152,7 @@ void fn_8004F624(Obj803E6778 *arg0) {
  f32 fn_8039DF18(f32);
  arg0->f30=arg0->f1C;
  while(arg0->f30 && fn_80022E70(arg0->f30)) {
- arg0->f30=M2C_FIELD(arg0->f30,void **,0x1C);
+ arg0->f30=((Obj803E6778_f30 *)arg0->f30)->f1C;
  }
  if(arg0->f30) {
  arg0->f38=360.0f/SwapF32p_8004747C(&arg0->f2C->f4);
@@ -203,10 +209,10 @@ void fn_8004F828(Obj803E6778 *arg0) {
     }
     i = 0;
     off = 0;
-    raw = M2C_FIELD((u32 *)arg0->f2C->f0, u32 *, 0);
+    raw = ((Obj803E6778_f2C_f0 *)((u32 *)arg0->f2C->f0))->f0;
     count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
     while (i < count) {
-        p = (S8004F828_p *)(*(void **)((u8 *) M2C_FIELD((u32 *)arg0->f2C->f0, u32 *, 4) + off));
+        p = (S8004F828_p *)(*(void **)((u8 *) ((Obj803E6778_f2C_f0 *)((u32 *)arg0->f2C->f0))->f4 + off));
         p = p->f4;
         val = p->f0;
         obj = arg0->f30;

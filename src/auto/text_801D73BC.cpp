@@ -28,6 +28,12 @@ typedef struct S801D74F8 { S801D74F8_MEMBERS } S801D74F8;
     s32 *f58; \
     f32 f5C;
 typedef struct Obj80407A48 { Obj80407A48_MEMBERS } Obj80407A48;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_8043B210 T_lbl_8043B210;
+#define T_lbl_8043B210_MEMBERS \
+    u8 p0[0x44]; \
+    f32 f44;
+struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 extern const u32 lbl_803C50B0[48];
 
 void * fn_801D7408(Obj80407A48 *arg0, s32 arg1);
@@ -49,7 +55,7 @@ static inline s32 GetEntry_801D77C4(s32 obj, s32 off, s32 i) { return M2C_FIELD(
 static inline f32 FrameStep_801D7708(void) {
     extern u32 lbl_8043B210[];
 
-    return (f32) lbl_8043B210[0] * M2C_FIELD(lbl_8043B210, f32 *, 0x44);
+    return (f32) lbl_8043B210[0] * ((T_lbl_8043B210 *)lbl_8043B210)->f44;
 }
 
 typedef struct Config801D76C8 {

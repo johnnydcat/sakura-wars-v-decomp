@@ -1,15 +1,100 @@
 /* Functions from 0x802B1990 to 0x802B22F0, a part of text_802B1800.c cut where an original source file begins (its data is first in its sections). */
 #pragma ipa file
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
 
 extern "C" {
-/* structs of this unit (struct conversion, hgen) */
-/* Obj80415F90: vtable lbl_80415F90 (auto/text_802B1990.c) */
-#define Obj80415F90_MEMBERS
-typedef struct Obj80415F90 { u8 unused; } Obj80415F90;
-/* Obj80415FA4: vtable lbl_80415FA4 (auto/text_802B1990.c) */
-#define Obj80415FA4_MEMBERS
-typedef struct Obj80415FA4 { u8 unused; } Obj80415FA4;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_802B19E0_arg2 T_fn_802B19E0_arg2;
+typedef struct T_fn_802B19E0_arg2_f0 T_fn_802B19E0_arg2_f0;
+typedef struct T_fn_802B1D00_arg1 T_fn_802B1D00_arg1;
+typedef struct T_fn_802B1D00_arg1_f0 T_fn_802B1D00_arg1_f0;
+typedef struct T_fn_802B1D70_arg1 T_fn_802B1D70_arg1;
+typedef struct T_fn_802B1D70_arg1_f0 T_fn_802B1D70_arg1_f0;
+typedef struct T_fn_802B1E90_arg2 T_fn_802B1E90_arg2;
+typedef struct T_fn_802B1E90_arg2_f0 T_fn_802B1E90_arg2_f0;
+typedef struct T_fn_802B21B0_arg1 T_fn_802B21B0_arg1;
+typedef struct T_fn_802B21B0_arg1_f0 T_fn_802B21B0_arg1_f0;
+typedef struct T_fn_802B2220_arg1 T_fn_802B2220_arg1;
+typedef struct T_fn_802B2220_arg1_f0 T_fn_802B2220_arg1_f0;
+#define T_fn_802B19E0_arg2_MEMBERS \
+    struct T_fn_802B19E0_arg2_f0 *f0; \
+    u8 p4[0x4]; \
+    f32 f8;
+struct T_fn_802B19E0_arg2 { T_fn_802B19E0_arg2_MEMBERS };
+#define T_fn_802B19E0_arg2_f0_MEMBERS \
+    u8 p0[0x2C]; \
+    f32 f2C; \
+    f32 f30; \
+    u8 p34[0xF]; \
+    u8 f43; \
+    f32 f44; \
+    u8 p48[0x10]; \
+    s32 f58;
+struct T_fn_802B19E0_arg2_f0 { T_fn_802B19E0_arg2_f0_MEMBERS };
+#define T_fn_802B1D00_arg1_MEMBERS \
+    struct T_fn_802B1D00_arg1_f0 *f0; \
+    u8 p4[0x4]; \
+    f32 f8;
+struct T_fn_802B1D00_arg1 { T_fn_802B1D00_arg1_MEMBERS };
+#define T_fn_802B1D00_arg1_f0_MEMBERS \
+    u8 p0[0x2C]; \
+    f32 f2C; \
+    f32 f30;
+struct T_fn_802B1D00_arg1_f0 { T_fn_802B1D00_arg1_f0_MEMBERS };
+#define T_fn_802B1D70_arg1_MEMBERS \
+    struct T_fn_802B1D70_arg1_f0 *f0; \
+    u8 p4[0x4]; \
+    f32 f8;
+struct T_fn_802B1D70_arg1 { T_fn_802B1D70_arg1_MEMBERS };
+#define T_fn_802B1D70_arg1_f0_MEMBERS \
+    u8 p0[0x2C]; \
+    f32 f2C; \
+    u8 p30[0x13]; \
+    u8 f43; \
+    f32 f44; \
+    u8 p48[0x10]; \
+    s32 f58;
+struct T_fn_802B1D70_arg1_f0 { T_fn_802B1D70_arg1_f0_MEMBERS };
+#define T_fn_802B1E90_arg2_MEMBERS \
+    struct T_fn_802B1E90_arg2_f0 *f0; \
+    u8 p4[0x4]; \
+    f32 f8;
+struct T_fn_802B1E90_arg2 { T_fn_802B1E90_arg2_MEMBERS };
+#define T_fn_802B1E90_arg2_f0_MEMBERS \
+    u8 p0[0x2C]; \
+    f32 f2C; \
+    f32 f30; \
+    u8 p34[0xF]; \
+    u8 f43; \
+    f32 f44; \
+    u8 p48[0x10]; \
+    s32 f58;
+struct T_fn_802B1E90_arg2_f0 { T_fn_802B1E90_arg2_f0_MEMBERS };
+#define T_fn_802B21B0_arg1_MEMBERS \
+    struct T_fn_802B21B0_arg1_f0 *f0; \
+    u8 p4[0x4]; \
+    f32 f8;
+struct T_fn_802B21B0_arg1 { T_fn_802B21B0_arg1_MEMBERS };
+#define T_fn_802B21B0_arg1_f0_MEMBERS \
+    u8 p0[0x2C]; \
+    f32 f2C; \
+    f32 f30;
+struct T_fn_802B21B0_arg1_f0 { T_fn_802B21B0_arg1_f0_MEMBERS };
+#define T_fn_802B2220_arg1_MEMBERS \
+    struct T_fn_802B2220_arg1_f0 *f0; \
+    u8 p4[0x4]; \
+    f32 f8;
+struct T_fn_802B2220_arg1 { T_fn_802B2220_arg1_MEMBERS };
+#define T_fn_802B2220_arg1_f0_MEMBERS \
+    u8 p0[0x2C]; \
+    f32 f2C; \
+    u8 p30[0x13]; \
+    u8 f43; \
+    f32 f44; \
+    u8 p48[0x10]; \
+    s32 f58;
+struct T_fn_802B2220_arg1_f0 { T_fn_802B2220_arg1_f0_MEMBERS };
 /* nw4r::math::FSelect, as in the ogws decomp's math_arithmetic.h (CC0): fsel as inline asm, no rounding after it */
 
 /* nw4r::ut::TagProcessorBase<T>::CalcRect (as in the ss decomp, CC0): writer = TextWriterBase<T>, ctx = PrintContext<T> */
@@ -143,24 +228,24 @@ s32 fn_802B19E0(M2C_UNK arg0, s32 arg1, void *arg2) {
     f32 temp_f31;
     f32 temp_f30;
     f32 var_f1;
-    void *temp_r31;
+    T_fn_802B19E0_arg2_f0 *temp_r31;
     s32 temp_r30;
 
     switch (arg1) {
     case 10:
-        temp_r31 = M2C_FIELD(arg2, void **, 0);
-        temp_f31 = M2C_FIELD(arg2, f32 *, 8);
-        temp_f30 = M2C_FIELD(temp_r31, f32 *, 0x30);
+        temp_r31 = ((T_fn_802B19E0_arg2 *)arg2)->f0;
+        temp_f31 = ((T_fn_802B19E0_arg2 *)arg2)->f8;
+        temp_f30 = temp_r31->f30;
         temp_f1 = fn_802B3840(temp_r31);
-        M2C_FIELD(temp_r31, f32 *, 0x2C) = temp_f31;
-        M2C_FIELD(temp_r31, f32 *, 0x30) = (f32) (temp_f30 + temp_f1);
+        temp_r31->f2C = temp_f31;
+        temp_r31->f30 = (f32) (temp_f30 + temp_f1);
         return 3;
     case 9:
-        temp_r31 = M2C_FIELD(arg2, void **, 0);
-        temp_r30 = M2C_FIELD(temp_r31, s32 *, 0x58);
+        temp_r31 = ((T_fn_802B19E0_arg2 *)arg2)->f0;
+        temp_r30 = temp_r31->f58;
         if (temp_r30 > 0) {
-            if ((s32) M2C_FIELD(temp_r31, u8 *, 0x43) != 0) {
-                var_f1 = M2C_FIELD(temp_r31, f32 *, 0x44);
+            if ((s32) temp_r31->f43 != 0) {
+                var_f1 = temp_r31->f44;
             } else {
                 var_f1 = GetFontWidth__Q34nw4r2ut10CharWriterCFv(temp_r31);
             }
@@ -169,11 +254,11 @@ s32 fn_802B19E0(M2C_UNK arg0, s32 arg1, void *arg2) {
                 f32 base;
                 f32 pos;
                 f32 add;
-                pos = M2C_FIELD(temp_r31, f32 *, 0x2C);
-                base = M2C_FIELD(arg2, f32 *, 8);
+                pos = temp_r31->f2C;
+                base = ((T_fn_802B19E0_arg2 *)arg2)->f8;
                 pos -= base;
                 add = period * (f32) ((s32) (pos / period) + 1);
-                M2C_FIELD(temp_r31, f32 *, 0x2C) = base + add;
+                temp_r31->f2C = base + add;
             }
         }
         return 1;
@@ -216,27 +301,27 @@ void fn_802B1D00(M2C_UNK arg0, void *arg1) {
     f32 temp_f1;
     f32 temp_f31;
     f32 temp_f30;
-    void *temp_r31;
+    T_fn_802B1D00_arg1_f0 *temp_r31;
 
-    temp_r31 = M2C_FIELD(arg1, void **, 0);
-    temp_f30 = M2C_FIELD(arg1, f32 *, 8);
-    temp_f31 = M2C_FIELD(temp_r31, f32 *, 0x30);
+    temp_r31 = ((T_fn_802B1D00_arg1 *)arg1)->f0;
+    temp_f30 = ((T_fn_802B1D00_arg1 *)arg1)->f8;
+    temp_f31 = temp_r31->f30;
     temp_f1 = fn_802B3840(temp_r31);
-    M2C_FIELD(temp_r31, f32 *, 0x2C) = temp_f30;
-    M2C_FIELD(temp_r31, f32 *, 0x30) = (f32) (temp_f31 + temp_f1);
+    temp_r31->f2C = temp_f30;
+    temp_r31->f30 = (f32) (temp_f31 + temp_f1);
 }
 
 void fn_802B1D70(void *arg0, void *arg1) {
     f32 GetFontWidth__Q34nw4r2ut10CharWriterCFv(void *);
     f32 step;
     s32 n;
-    void *obj;
+    T_fn_802B1D70_arg1_f0 *obj;
 
-    obj = M2C_FIELD(arg1, void **, 0);
-    n = M2C_FIELD(obj, s32 *, 0x58);
+    obj = ((T_fn_802B1D70_arg1 *)arg1)->f0;
+    n = obj->f58;
     if (n > 0) {
-        if ((s32) M2C_FIELD(obj, u8 *, 0x43) != 0) {
-            step = M2C_FIELD(obj, f32 *, 0x44);
+        if ((s32) obj->f43 != 0) {
+            step = obj->f44;
         } else {
             step = GetFontWidth__Q34nw4r2ut10CharWriterCFv(obj);
         }
@@ -245,11 +330,11 @@ void fn_802B1D70(void *arg0, void *arg1) {
             f32 base;
             f32 pos;
             f32 add;
-            pos = M2C_FIELD(obj, f32 *, 0x2C);
-            base = M2C_FIELD(arg1, f32 *, 8);
+            pos = obj->f2C;
+            base = ((T_fn_802B1D70_arg1 *)arg1)->f8;
             pos -= base;
             add = period * (f32) ((s32) (pos / period) + 1);
-            M2C_FIELD(obj, f32 *, 0x2C) = base + add;
+            obj->f2C = base + add;
         }
     }
 }
@@ -277,24 +362,24 @@ s32 fn_802B1E90(M2C_UNK arg0, s32 arg1, void *arg2) {
     f32 temp_f31;
     f32 temp_f30;
     f32 var_f1;
-    void *temp_r31;
+    T_fn_802B1E90_arg2_f0 *temp_r31;
     s32 temp_r30;
 
     switch (arg1) {
     case 10:
-        temp_r31 = M2C_FIELD(arg2, void **, 0);
-        temp_f31 = M2C_FIELD(arg2, f32 *, 8);
-        temp_f30 = M2C_FIELD(temp_r31, f32 *, 0x30);
+        temp_r31 = ((T_fn_802B1E90_arg2 *)arg2)->f0;
+        temp_f31 = ((T_fn_802B1E90_arg2 *)arg2)->f8;
+        temp_f30 = temp_r31->f30;
         temp_f1 = fn_802B61A0(temp_r31);
-        M2C_FIELD(temp_r31, f32 *, 0x2C) = temp_f31;
-        M2C_FIELD(temp_r31, f32 *, 0x30) = (f32) (temp_f30 + temp_f1);
+        temp_r31->f2C = temp_f31;
+        temp_r31->f30 = (f32) (temp_f30 + temp_f1);
         return 3;
     case 9:
-        temp_r31 = M2C_FIELD(arg2, void **, 0);
-        temp_r30 = M2C_FIELD(temp_r31, s32 *, 0x58);
+        temp_r31 = ((T_fn_802B1E90_arg2 *)arg2)->f0;
+        temp_r30 = temp_r31->f58;
         if (temp_r30 > 0) {
-            if ((s32) M2C_FIELD(temp_r31, u8 *, 0x43) != 0) {
-                var_f1 = M2C_FIELD(temp_r31, f32 *, 0x44);
+            if ((s32) temp_r31->f43 != 0) {
+                var_f1 = temp_r31->f44;
             } else {
                 var_f1 = GetFontWidth__Q34nw4r2ut10CharWriterCFv(temp_r31);
             }
@@ -303,11 +388,11 @@ s32 fn_802B1E90(M2C_UNK arg0, s32 arg1, void *arg2) {
                 f32 base;
                 f32 pos;
                 f32 add;
-                pos = M2C_FIELD(temp_r31, f32 *, 0x2C);
-                base = M2C_FIELD(arg2, f32 *, 8);
+                pos = temp_r31->f2C;
+                base = ((T_fn_802B1E90_arg2 *)arg2)->f8;
                 pos -= base;
                 add = period * (f32) ((s32) (pos / period) + 1);
-                M2C_FIELD(temp_r31, f32 *, 0x2C) = base + add;
+                temp_r31->f2C = base + add;
             }
         }
         return 1;
@@ -350,27 +435,27 @@ void fn_802B21B0(M2C_UNK arg0, void *arg1) {
     f32 temp_f1;
     f32 temp_f31;
     f32 temp_f30;
-    void *temp_r31;
+    T_fn_802B21B0_arg1_f0 *temp_r31;
 
-    temp_r31 = M2C_FIELD(arg1, void **, 0);
-    temp_f30 = M2C_FIELD(arg1, f32 *, 8);
-    temp_f31 = M2C_FIELD(temp_r31, f32 *, 0x30);
+    temp_r31 = ((T_fn_802B21B0_arg1 *)arg1)->f0;
+    temp_f30 = ((T_fn_802B21B0_arg1 *)arg1)->f8;
+    temp_f31 = temp_r31->f30;
     temp_f1 = fn_802B61A0(temp_r31);
-    M2C_FIELD(temp_r31, f32 *, 0x2C) = temp_f30;
-    M2C_FIELD(temp_r31, f32 *, 0x30) = (f32) (temp_f31 + temp_f1);
+    temp_r31->f2C = temp_f30;
+    temp_r31->f30 = (f32) (temp_f31 + temp_f1);
 }
 
 void fn_802B2220(void *arg0, void *arg1) {
     f32 GetFontWidth__Q34nw4r2ut10CharWriterCFv(void *);
     f32 step;
     s32 n;
-    void *obj;
+    T_fn_802B2220_arg1_f0 *obj;
 
-    obj = M2C_FIELD(arg1, void **, 0);
-    n = M2C_FIELD(obj, s32 *, 0x58);
+    obj = ((T_fn_802B2220_arg1 *)arg1)->f0;
+    n = obj->f58;
     if (n > 0) {
-        if ((s32) M2C_FIELD(obj, u8 *, 0x43) != 0) {
-            step = M2C_FIELD(obj, f32 *, 0x44);
+        if ((s32) obj->f43 != 0) {
+            step = obj->f44;
         } else {
             step = GetFontWidth__Q34nw4r2ut10CharWriterCFv(obj);
         }
@@ -379,11 +464,11 @@ void fn_802B2220(void *arg0, void *arg1) {
             f32 base;
             f32 pos;
             f32 add;
-            pos = M2C_FIELD(obj, f32 *, 0x2C);
-            base = M2C_FIELD(arg1, f32 *, 8);
+            pos = obj->f2C;
+            base = ((T_fn_802B2220_arg1 *)arg1)->f8;
             pos -= base;
             add = period * (f32) ((s32) (pos / period) + 1);
-            M2C_FIELD(obj, f32 *, 0x2C) = base + add;
+            obj->f2C = base + add;
         }
     }
 }

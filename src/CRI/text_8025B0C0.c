@@ -1,10 +1,11 @@
 /* Functions from 0x8025B0C0 to 0x8025DE08, a part of text_802559F8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/S80243920.h"
 /* structs of this unit (struct conversion, hgen) */
 /* T_S_criProcess8026E334_8025B0C0_20AC: what S_criProcess8026E334_8025B0C0.f20AC points to (struct conversion, step 5) */
 #define T_S_criProcess8026E334_8025B0C0_20AC_MEMBERS \
     void *f0; \
-    void *f4; \
+    S80243920 *f4; \
     u8 p8[0x34]; \
     void *f3C; \
     u8 p40[0x4]; \
@@ -19,11 +20,25 @@ typedef struct T_S_criProcess8026E334_8025B0C0_20AC { T_S_criProcess8026E334_802
     s64 f9E0; \
     s64 f9E8; \
     u8 p9F0[0x16BC]; \
-    struct T_S_criProcess8026E334_8025B0C0_20AC *f20AC; \
+    T_S_criProcess8026E334_8025B0C0_20AC *f20AC; \
     u8 p20B0[0x4]; \
     s32 f20B4; \
     s32 f20B8;
 typedef struct S_criProcess8026E334_8025B0C0 { S_criProcess8026E334_8025B0C0_MEMBERS } S_criProcess8026E334_8025B0C0;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_criUpdate8026E334_arg0 T_criUpdate8026E334_arg0;
+#define T_criUpdate8026E334_arg0_MEMBERS \
+    u8 p0[0x9C8]; \
+    s32 f9C8; \
+    u32 f9CC; \
+    s32 f9D0; \
+    u32 f9D4; \
+    u8 p9D8[0x8]; \
+    s32 f9E0; \
+    u32 f9E4; \
+    s32 f9E8; \
+    u32 f9EC;
+struct T_criUpdate8026E334_arg0 { T_criUpdate8026E334_arg0_MEMBERS };
 /* .bss of this file (0x80472390-0x804739C0), the ROM's objects in its order */
 u8 lbl_80472390[0x400] = {0};
 s32 *lbl_80472790 = 0;
@@ -77,12 +92,16 @@ s32 fn_8027E748(s32, s32);
 
 extern const u32 lbl_803D1550[8];
 
+typedef struct TReleaseSlot_8026FE60_vt {
+    u8 p0[0xC];
+    void (*fC)(void *);
+} TReleaseSlot_8026FE60_vt;
 static void ReleaseSlot_8026FE60(s32 type, void **slot) {
 void *obj;
 if(type==5) {
 obj=*slot;
 if(obj) {
-M2C_FIELD(*(void **)obj,void (**)(void *),0xC)(obj);
+((TReleaseSlot_8026FE60_vt *)(*(void **)obj))->fC(obj);
 *slot=0;
 }
 }
@@ -791,11 +810,11 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
     {
         T_S_criProcess8026E334_8025B0C0_20AC *vt2 = ((S_criProcess8026E334_8025B0C0 *)arg0)->f20AC;
       fn_80270A2C((void *)info, &lo, &hi);
-        ((S_criProcess8026E334_8025B0C0 *)arg0)->f9C8 = fn_80270B2C(M2C_FIELD(arg0, s32 *, 0x9C8), M2C_FIELD(arg0, u32 *, 0x9CC), lo);
-        ((S_criProcess8026E334_8025B0C0 *)arg0)->f9D0 = fn_80270B2C(M2C_FIELD(arg0, s32 *, 0x9D0), M2C_FIELD(arg0, u32 *, 0x9D4), hi);
+        ((S_criProcess8026E334_8025B0C0 *)arg0)->f9C8 = fn_80270B2C(((T_criUpdate8026E334_arg0 *)arg0)->f9C8, ((T_criUpdate8026E334_arg0 *)arg0)->f9CC, lo);
+        ((S_criProcess8026E334_8025B0C0 *)arg0)->f9D0 = fn_80270B2C(((T_criUpdate8026E334_arg0 *)arg0)->f9D0, ((T_criUpdate8026E334_arg0 *)arg0)->f9D4, hi);
         fn_80270A2C(vt2->f4, &lo, &hi);
-        ((S_criProcess8026E334_8025B0C0 *)arg0)->f9E0 = fn_80270B2C(M2C_FIELD(arg0, s32 *, 0x9E0), M2C_FIELD(arg0, u32 *, 0x9E4), lo);
-        ((S_criProcess8026E334_8025B0C0 *)arg0)->f9E8 = fn_80270B2C(M2C_FIELD(arg0, s32 *, 0x9E8), M2C_FIELD(arg0, u32 *, 0x9EC), hi);
+        ((S_criProcess8026E334_8025B0C0 *)arg0)->f9E0 = fn_80270B2C(((T_criUpdate8026E334_arg0 *)arg0)->f9E0, ((T_criUpdate8026E334_arg0 *)arg0)->f9E4, lo);
+        ((S_criProcess8026E334_8025B0C0 *)arg0)->f9E8 = fn_80270B2C(((T_criUpdate8026E334_arg0 *)arg0)->f9E8, ((T_criUpdate8026E334_arg0 *)arg0)->f9EC, hi);
     }
     return result.value;
 }
