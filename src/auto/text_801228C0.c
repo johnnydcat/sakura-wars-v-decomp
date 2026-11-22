@@ -1,4 +1,4 @@
-/* Functions from 0x801228C0 to 0x80122C74, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x801228C0 to 0x80125000, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 extern void *lbl_803FDD68[34];
 extern void *lbl_803FDDF0[24];
@@ -19,21 +19,23 @@ typedef struct ActorPreset {
     s32 unk14;
     s32 unk18;
 } ActorPreset;
-/* The pooled .rodata blob fn_8011EEE8 points four actor tables into. */
 
 extern s32 lbl_8056FFBC;
 
 typedef struct EffectStep232D4 { void *animation; s32 effect; f32 time, rate; s32 mode; f32 scale; s32 flags; } EffectStep232D4;
 
-extern const s32 lbl_80572A5C,lbl_80572A60;
+extern const s32 lbl_80572A5C;
+extern const s32 lbl_80572A60;
 
 #pragma cplusplus on
 struct UiNode48220 { u8 pad[0x10]; virtual void v00(); virtual void v01(); virtual void v02(); virtual s32 v03(s32); };
 extern "C" { static inline s32 ResolveNode48220(void *p,s32 id) { return ((UiNode48220*)p)->v03(id); } }
 #pragma cplusplus reset
 
-extern f32 lbl_8056FF00,lbl_8056FF08;
-extern u8 lbl_8056FF04,lbl_8056FF0C;
+extern f32 lbl_8056FF00;
+extern f32 lbl_8056FF08;
+extern u8 lbl_8056FF04;
+extern u8 lbl_8056FF0C;
 
 M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
 f32 fn_801AFD10(void *,void *,void *,s32,s32,s32);
@@ -82,9 +84,6 @@ struct ActorVt {
 };
 
 extern "C" static inline void ActorVt_v44(void *obj, s32 a, s32 b) { ((ActorVt *) obj)->v44(a, b, -1); }
-
-/* The small notifier embedded at +0x14 of an actor: its vtable sits at the
-   start of the object and slot 1 takes the event id. */
 
 extern "C" s32 fn_801C113C(void *);
 
@@ -209,11 +208,6 @@ void fn_8010421C(void);
 void fn_80104220(void);
 
 void fn_80104224(void);
-
-/* The actor's placement tail: keep the previous rotation, zero the offset and
-   mark the transform dirty. */
-
-/* Slide the actor along +X and re-centre its Y/Z, then mark it dirty. */
 
 const s32 lbl_803BCA40[];
 
@@ -368,9 +362,6 @@ M2C_UNK fn_801B7410(void *);
 /* pragma state of the code above reset to the defaults */
 /* ---- functions from auto/text_80122C74.c (same original file: merged) ---- */
 
-/* One row of the actor placement tables pooled in .rodata (0x1C bytes); the
-   tables of fn_801223built of these. */
-
 typedef struct ActorPresetTable5 {
     ActorPreset t[5];
     s32 pad;
@@ -463,7 +454,8 @@ u32 fn_801B2D10(void*,s32); void *fn_801B3700(void*,s32,s32,s32);
 M2C_UNK fn_801B3040(void*,s32,s32); M2C_UNK fn_801B444C(void*,s32,f32);
 f32 fn_80377728(void*,void*);
 M2C_UNK fn_8039EBA4(void*); M2C_UNK fn_8039E338(void*,void*,void*); M2C_UNK fn_8039E270(void*,void*);
-extern s32 lbl_8056FFBC,lbl_8056FF88;
+extern s32 lbl_8056FFBC;
+extern s32 lbl_8056FF88;
 f32 mat[12]; union {f32 f[4]; s32 i[4];} v;
 const u8 *points,*weights,*base=(const u8*)lbl_803BDAA0;
 void **list; u32 count; void *manager; s32 resource; u32 i; void *actor;
@@ -1218,10 +1210,6 @@ void fn_80124F90(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         fn_80125000(temp_r3, arg0, arg1, arg2, arg3);
     }
 }
-
-/* fn_801255DC: the virtual call's argument 3 and the actor pointer loaded after it share one variable (the target
- * keeps the pointer in r4); the One55dc guard gives the constant a second reaching definition so the backend's
- * constant propagation does not dissolve the variable's first use. It folds away. */
 
 #pragma push
 

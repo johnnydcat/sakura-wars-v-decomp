@@ -14,12 +14,10 @@ void fn_801C4808(void *);
 void fn_801C2FA8(void *, s32, s32);
 
 static inline void ResetSlot_801C4808(s32 slot) {
- extern s32 lbl_8056FF6C, lbl_8056FF68;
+ extern s32 lbl_8056FF6C;
+ extern s32 lbl_8056FF68;
  if (!lbl_8056FF6C) M2C_FIELD(lbl_8056FF68,s32*,slot*4)=0;
 }
-
-#include "ActorSpawnVt.h"
-/* first declared in a C region of the file this was cut from: keeps C linkage */
 
 typedef const void *Arg801CD344;
 s32 fn_801CD344(Arg801CD344, s32);
@@ -422,10 +420,6 @@ void fn_801A5B18(void *, s32, s32, s32, s32, f32);
 
 #pragma cplusplus on
 
-#define U(p,o) M2C_FIELD(p,u32*,o)
-
-#undef U
-
 extern "C" void fn_801BD2D4(void *);
 
 extern "C" s32 fn_800B4718(void *);
@@ -458,8 +452,6 @@ void fn_801A2734(void *arg0, s32 arg1, f32 farg0);
 #pragma cplusplus reset
 
 extern "C" Ret801C3E70 fn_801C3E70(void *);
-
-#include "ActorSpawnVt.h"
 
 extern "C" M2C_UNK fn_8000ED4C(char *, ...);
 
@@ -554,7 +546,8 @@ extern "C" void fn_801BE824(void *arg0, s32 arg1) {
 
 extern "C" s32 fn_801BEBE8(void *);
 extern "C" void fn_801BE980(void *arg0) {
-extern s32 lbl_8056FF68,lbl_8056FF6C;
+extern s32 lbl_8056FF68;
+extern s32 lbl_8056FF6C;
 void *p,*table,*data,*header; void *value; s32 id;
 p=M2C_FIELD(arg0,void**,0x460);
 if(p) { M2C_FIELD(p,u32*,4)&=~1; fn_801BAA1C(M2C_FIELD(arg0,void**,0x460)); }

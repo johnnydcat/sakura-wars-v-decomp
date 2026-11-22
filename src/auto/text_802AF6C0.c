@@ -1,4 +1,4 @@
-/* Functions from 0x802AF6C0 to 0x802AFB64, a part of text_802AF000.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x802AF6C0 to 0x802AFB70, a part of text_802AF000.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
 typedef struct {

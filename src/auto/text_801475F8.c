@@ -4,9 +4,6 @@
 extern void *lbl_804013E8[];
 M2C_UNK fn_801C19C8(void *, s32);
 
-/* One row of the actor placement tables pooled in .rodata (0x1C bytes); the
-   tables of fn_8012233C and fn_80128778 are built of these. */
-
 void fn_800F0240(void);
 M2C_UNK fn_801476A0(s32 arg0, s32 arg1);
 void fn_80147964(s32 arg0);
@@ -155,7 +152,6 @@ M2C_UNK fn_801476A0(s32 arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-#pragma opt_strength_reduction off
 extern "C" void fn_80147734(void *arg0) {
     ListTask *task;
     ListTask *next;

@@ -6,8 +6,6 @@ typedef void Ret801C3E70;
 
 void fn_801C2FA8(void *, s32, s32);
 
-#include "ActorSpawnVt.h"
-
 void *fn_800AF588(void *, void *, void *);
 s32 fn_8001BB14(s32);
 void *fn_8001E1F0(void *, void *);
@@ -832,7 +830,8 @@ void fn_8019FC44(s32, s32, f32);
 extern void *lbl_8056FF88;
 extern void *lbl_8056FFBC;
 extern const s32 lbl_805738F0;
-extern const f32 lbl_80573320; extern const f32 lbl_80573338;
+extern const f32 lbl_80573320;
+extern const f32 lbl_80573338;
 u8 mtx[0x30];
 void *obj;
 void *data;
@@ -961,8 +960,6 @@ void fn_8019FC44(s32 arg0, s32 arg1, f32 farg0);
 const char lbl_803C2BB0[];
 
 Ret801C3E70 fn_801C3E70(void *);
-
-#include "ActorSpawnVt.h"
 
 s32 fn_801A62EC(void *__restrict arg0, void *__restrict arg1);
 

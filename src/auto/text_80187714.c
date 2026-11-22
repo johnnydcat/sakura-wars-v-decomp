@@ -3,8 +3,6 @@
 
 typedef void VOID;
 
-#include "ActorSpawnVt.h"
-
 void *fn_8000D760(s32);
 
 extern void *lbl_8056FFBC;
@@ -455,8 +453,6 @@ const char lbl_803C2BB0[];
 M2C_UNK fn_80174E6C(void *, s32);
 
 M2C_UNK fn_8000D82C(void *);
-
-#include "ActorSpawnVt.h"
 
 #pragma cplusplus on
 

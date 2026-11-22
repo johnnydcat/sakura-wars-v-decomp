@@ -1,4 +1,4 @@
-/* Functions from 0x8014B3A8 to 0x8014C320, a part of text_8014B3A8.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x8014B3B8 to 0x8014C320, a part of text_8014B3A8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #pragma readonly_strings on
 #pragma pool_strings on

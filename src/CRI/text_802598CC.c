@@ -49,13 +49,12 @@ static inline void CriLCAlloc(u32 hid2, u8 *p, s32 n) {
 void fn_8026C190(void *, const void *, u32);
 
 extern s32 lbl_80471F18;
-extern const u8 lbl_803D1498[], lbl_803D14F0[];
+extern const u8 lbl_803D1498[];
+extern const u8 lbl_803D14F0[];
 
 s32 fn_8027E748(s32, s32);
 
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-
-#include "stdarg.h"
 
 static inline void *inline_80259F3C(void) {
 extern s32 lbl_80471F20[];
@@ -286,7 +285,14 @@ s32 fn_80259F3C(void) {
 s32 fn_80259FBC(u8 *arg0) {
 extern s32 lbl_80471F20[];
 #pragma sdata_threshold 0
-extern s32 lbl_80472380,lbl_804739E4,lbl_804739E8,lbl_804739EC,lbl_804739F0,lbl_804739F4,lbl_804739F8,lbl_804739FC;
+extern s32 lbl_80472380;
+extern s32 lbl_804739E4;
+extern s32 lbl_804739E8;
+extern s32 lbl_804739EC;
+extern s32 lbl_804739F0;
+extern s32 lbl_804739F4;
+extern s32 lbl_804739F8;
+extern s32 lbl_804739FC;
 void fn_8026B0AC();
 s32 fn_80260984();
 void fn_8026C190(void *,const void *,u32);
@@ -446,7 +452,13 @@ void fn_8025A3C4(s32 *arg0) {
 
 #pragma push
 
-/* fn_8025A3F0: byte-exacis what puts the pointer in r8) second reaching definition ( the stride load and the dead `dst = c` branch reuses it from a later block. All guards fold away. */
+/* fn_8025A3F0: byte-exact construction (d8x). The target behaves like optimizer-off code: every variable is ONE
+ * allocator node (global_optimizer off), one variable per role declared in the target's colouring order (c is shared
+ * by case 0's row pointer and case 4's third word: that is what puts the pointer in r8). The original very likely had
+ * inline `asm { lfdux v1, c, stride }` / `asm { lwzux c, q, stride }` statements in cases 0 and 4 (with them plain
+ * `c = p;` matches); in C the surviving `mr` needs a second reaching definition (One_a3 guard, folded by the backend)
+ * and the seventh lfdux needs the pointer live at the post-RA peephole: the outer Zero_a3 guard computes the compare
+ * before the stride load and the dead `dst = c` branch reuses it from a later block. All guards fold away. */
 typedef struct { s32 v; } W1a3; static inline W1a3 Zero_a3(void) { W1a3 w; w.v = 0; return w; }
 static inline W1a3 One_a3(void) { W1a3 w; w.v = 1; return w; }
 #pragma global_optimizer off
@@ -515,7 +527,7 @@ case 3: case 7: stride=M2C_FIELD(arg0,u32*,0x20); dst=M2C_FIELD(arg0,u32**,0x18)
 #pragma pop
 
 void fn_8025A8D0(void *arg0) {
-/* case 3's values and case pe locaolouring order */
+/* the variables are declared in the target's register colouring order */
 u32 x0; u32 y0; u32 a0; u32 b0; u32 a1; u32 b1; u32 b2; u32 x1; u32 a2; u32 y1; u32 c1; u32 d1;
 u32 *out; u8 *a,*b; s32 stride,i;
 a=M2C_FIELD(arg0,u8**,0x24); b=M2C_FIELD(arg0,u8**,0x28);
@@ -783,19 +795,6 @@ s32 fn_80260984(void);
 void fn_80260990(void);
 
 void fn_80260994(void);
-
-/* CRI Sofdec, MPEG video: the 8x8 block decoders (fn_802609C4 and fn_80264004 intra, fn_80267624 non-intra). The coefficient
-   VLCs are MPEG-2 table B.14; the switch takes the next 8 bits, so most cases decode one or two whole codes, the
-   EOB ("10") after a coefficient included. mpv (r3): bit reader at 0x980..0x98C, VLC tables 0x990..0x9A8, scan
-   order 0x9AC, IDCT prescale 0x9B4. prm (r4): run/level/sign/length of the last code (0x0..0xC), first and last
-   scan position (0x10, 0x14), coefficients (0x1C), quantiser matrix (0x20) and scale (0x24). Returns the last
-   position, negated when the block has more than one coefficient. */
-
-/* the dequantised (forced odd) coefficient of a constant level factor f = 2 * level + 1 at prm->last */
-
-/* the same for the decoded run/level/sign in prm */
-
-/* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
 
 void fn_8026B0AC(void);
 

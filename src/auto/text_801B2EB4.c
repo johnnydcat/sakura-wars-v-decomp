@@ -3,9 +3,6 @@
 
 typedef void Ret801C8D28;
 
-#include "ActorSpawnVt.h"
-/* first declared in a C region of the file this was cut from: keeps C linkage */
-
 extern void *lbl_8056FFBC;
 
 extern void *lbl_8056FF88;
@@ -255,8 +252,6 @@ void fn_8019A3D0(void *arg0, s32 arg1);
 s32 fn_8019F1A4(void *arg0, u32 arg1);
 
 const char lbl_803C2BB0[];
-
-#include "ActorSpawnVt.h"
 
 s32 fn_8001A024(void*,f32);
 void fn_8001AC78(void*,s32,s32,s32,s32,s32);

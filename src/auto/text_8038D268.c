@@ -5,13 +5,7 @@ typedef u16 *E594Arg;
 
 void fn_8038E6EC(s32, s32, s32, s32, s32);
 
-/* .rodata 0x803DB500-0x803DB588 of fn_803942C4's file */
-
-#include "stdarg.h"
-
 typedef void *const *ObjRef;
-
-/* .rodata 0x803DB588-0x803DB7D0 in ROM order (the lightDefault tables of fn_8039... follow) */
 
 void fn_80388C98(void);
 
@@ -42,8 +36,6 @@ void fn_8038D268(s32 arg0) {
     ((void (*)(void *)) fn_8038D0F4)(buf + M2C_FIELD(p, s16 *, 0x16) * 0x30);
     fn_8038D124(p, buf, buf + n * 0x30, idx);
 }
-
-#pragma use_lmw_stmw on
 
 M2C_UNK fn_8038D328(ObjRef arg0, ObjRef arg1, f32 farg0) {
     M2C_UNK fn_8038DE88(s32, void *const *, void *const *, s32, f32);
@@ -374,8 +366,6 @@ M2C_UNK fn_8039EBF0(M2C_UNK arg0, M2C_UNK arg1);
 s32 fn_803A19DC(s32 arg0, s32 arg1);
 
 void fn_803A1B84(void *arg0);
-
- /* 0x4330000080000000: signed int->double bias, the game's bytes */
 
 u8 lbl_80439F68[];
 u8 lbl_803DF4E0[];

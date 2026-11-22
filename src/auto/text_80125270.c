@@ -1,4 +1,4 @@
-/* Functions from 0x80125270 to 0x80128778, a part of text_80122C74.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x80125000 to 0x80128CFC, a part of text_80122C74.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 extern void *lbl_803FE050[34];
 extern void *lbl_803FE0D8[34];
@@ -287,8 +287,6 @@ extern "C" void fn_80120950(void *arg0);
 #pragma cplusplus reset
 
 void fn_80121D7C(void);
-
-/* fn_801232D4 (d8x): every role has its own variar any of this. */
 
 /* ---- moved from auto/text_801228C0.c (functions 0x80125000-0x80125270: same original file) ---- */
 void *fn_80125000(void *arg0) {

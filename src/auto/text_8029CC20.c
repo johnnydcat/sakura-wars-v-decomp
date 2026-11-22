@@ -1,7 +1,5 @@
 /* Functions from 0x8029CC20 to 0x8029D118, a part of text_8029CC20.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
- /* C linkage for the C++ code below too */
- /* C linkage: the game calls these symbols by these names */
 
 typedef const void *Arg8029D000;
 

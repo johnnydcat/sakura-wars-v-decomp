@@ -1,7 +1,5 @@
-/* Functions from 0x80299FD0 to 0x8029A484, a part of text_80299FCC.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x80299FD0 to 0x8029A410, a part of text_80299FCC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
- /* C linkage for the C++ code below too */
- /* C linkage: the game calls these symbols by these names */
 
 extern s8 lbl_80570188;
 

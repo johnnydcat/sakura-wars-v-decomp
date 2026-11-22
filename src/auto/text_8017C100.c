@@ -1,4 +1,4 @@
-/* Functions from 0x8017C100 to 0x8017EA44, found by decomp-toolkit. */
+/* Functions from 0x8017C110 to 0x8017EEC0, found by decomp-toolkit. */
 #include "common.h"
 extern u32 lbl_80404398[0xEE];
 extern void *lbl_80404750[0xC];
@@ -1277,7 +1277,10 @@ void fn_800C9F20(void*,s32,s32); s32 fn_800C9FA4(void*); void fn_800C9F70(void*)
 void fn_80011F34(s32,f32,f32); void fn_80011E6C(s32); void fn_80011F40(f32);
 s32 fn_800D98EC(); void fn_8000ED4C(const char*,...);
 s32 fn_800160C8(); M2C_UNK fn_800160A8(s32); M2C_UNK fn_8001595C(); void *fn_800A6B60();
-extern void *lbl_8044AE00[4], *lbl_8056FFC8,*lbl_8056FFBC; extern s32 lbl_8056F520;
+extern void *lbl_8044AE00[4];
+extern void *lbl_8056FFC8;
+extern void *lbl_8056FFBC;
+extern s32 lbl_8056F520;
  extern const char lbl_803C1AC0[];
 void **slots; Variant b,a;void *p,*obj; s32 count,busy; f32 dt;
 switch(M2C_FIELD(arg0,s32*,0x2D8)){

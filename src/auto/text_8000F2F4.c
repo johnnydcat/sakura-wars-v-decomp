@@ -3,8 +3,6 @@
 
 extern s32 lbl_8056FDA0;
 
-#include "stdarg.h"
-
 typedef struct Unk8000F39C {
     u32 unk0;
     u16 unk4, unk6;
@@ -15,8 +13,6 @@ typedef struct Unk8000F39C {
 } Unk8000F39C;
 
 #pragma cplusplus on
-
-extern "C" const f32 lbl_80571500, lbl_80571504;
 
 extern "C" u8 lbl_803E7960[];
 
@@ -182,22 +178,6 @@ extern s32 lbl_8043B210[24];
 extern "C" u8 lbl_803DFDC8[];
 extern "C" void *lbl_8056FD50;
 
-/* Constructor uses the offset loop form. */
-
-/* Restore the surrounding C compilation sta
-
-void fn_8002CD4C(void *arg0, s32 arg1, s32 arg2, void **arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, f32 farg0, f32 farg1, f32 farg2);
-
-struct Obj_8002D3C4_Base {
-    u32 flags;
-};
-
-/* vtable setup for lbl_803E5A20 */
-
-/* vtable setup for lbl_803E5D18 */
-
-/* vtable setup for lbl_803E5F78 */
-
 #pragma cplusplus off
 
 static f32 fn_80059F90(f32 arg0) {
@@ -208,9 +188,5 @@ static f32 fn_80059F90(f32 arg0) {
     u = __lwbrx(&v, 0);
     return *(f32 *) &u;
 }
-
-/* vtable setup for lbl_803E6F38 */
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 __declspec(section ".rodata") u8 lbl_803B3AE8[36] = "[Gnk][Err]Cannot find system param.";

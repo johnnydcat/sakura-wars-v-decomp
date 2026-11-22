@@ -5,20 +5,6 @@
 s32 lbl_80460220[2] = {0};
 u8 lbl_80460228[0xC00] = {0};
 
-;
-;
-;
-;
-;
-;
-;
-
-;
-;
-;
-;
-;
-
 s32 fn_8027E748(s32, s32);
 
 typedef struct { s32 unk0; s32 unk4; } Unk8027E224Sub;
@@ -35,8 +21,6 @@ M2C_FIELD(*(void **)obj,void (**)(void *),0xC)(obj);
 }
 }
 }
-
-#include "stdarg.h"
 
 typedef struct {
     s32 start;
@@ -564,15 +548,6 @@ void fn_80244D04(void *arg0);
 void fn_80249918(void *arg0, s32 arg1, void *arg2);
 
 void fn_8024992C(void *arg0, s32 arg1, void *arg2);
-
-/* CRI Sofdec, MPEG video: the 8x8 block decoders (fn_802609C4 and fn_80264004 intra,fficient
-   m
-
-/* the dequantised (forced odd) coefficient of a constant level factor f = 2 *
-/* the same for the decoded run                                                          s32 val;                                                      }
-#define IN_STORE_RL() {                                       mat[prm->last] * (lv * prm->qscale)) >> 4)                                      
-
-/* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
 
 #pragma cplusplus on
 extern "C" {

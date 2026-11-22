@@ -1,4 +1,4 @@
-/* Functions from 0x800843A8 to 0x80085004, found by decomp-toolkit. */
+/* Functions from 0x800843A8 to 0x800850CC, found by decomp-toolkit. */
 #include "common.h"
 void fn_8008477C(void *arg0);
 void fn_800847A8(void *arg0);

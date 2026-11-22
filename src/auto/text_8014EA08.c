@@ -35,7 +35,6 @@ struct SoundIface {
 
 extern "C" M2C_UNK fn_8000ED4C(void *, ...);
 #pragma cplusplus off
-#include "stdarg.h"
 
 void fn_8014B5B4(void *arg0);
 

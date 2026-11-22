@@ -1,7 +1,5 @@
 /* Functions from 0x8027B0F4 to 0x8027DE08, a part of text_80276504.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-/* This file's .rodata from 0x803D1EE0: the frame rates (x1000) by stream kind, the timecode converters by kind and
-   field mode, then the functions' literal constants. */
 
 static inline s32 CriResetStateB220(void *p) {
 s32 fn_80280C78(void*,s32,s32,s32*,s32);
@@ -60,8 +58,6 @@ M2C_FIELD(*(void **)obj,void (**)(void *),0xC)(obj);
 }
 }
 
-#include "stdarg.h"
-
 typedef struct {
     s32 unk0;
     s32 unk4;
@@ -99,19 +95,6 @@ void fn_802316D0(void *arg0,s32 arg1);
 s32 fn_80272D28(void *,s32,s32);
 
 void fn_80286564(void *, s32, u32);
-
-/* CRI Sofdec, MPEG video: the 8x8 block decoders (fn_8026ra). The coefficient
-   VLCs are MPEG-2 table B.14; the switch takes the next 8 bits, so most cases decode one or two whole codes, the
-   EOB ("10") after a coefficient included. mpv (r3): bit reader at 0x980..0x98C, VLC tables 0x990..0x9A8, scan
-   order 0x9AC, IDCT prescale 0x9B4. prm (r4): run/level/sign/length of the last code (0x0..0xC), first and last
-   scan position (0x10, 0x14), coefficients (0x1C), quantiser matrix (0x20) and scale (0x24). Returns the last
-   position, negated when the block has more than one coefficient. */
-
-/* the dequantised (forced odd) coefficient of a constant level factor f = 2 * le
-/* the same for the decoded run/level/signSTORE_RL() {                                                                                   s32 lv = prm->level * 2 + 1;                s32 val;                                l = ((prm->qmat[prm->last] * (lv * prm->qscale)) >> 4) - 1;                                        val |= 1;                                          rm->last] = (val * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last] + 0x400) >> 11;           }
-#define IN_STORE_RL() {                                                                                   s32 lv = prm->level * 2;                                               s32 val;                                                             val = ((prm->qmat[prm->last] * (lv * prm->qscal                                                                                    if (prm->sign) val = -val;                                                                           prm->coef[prm->last] = (val * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last] + 0x400) >> 11;           }
-
-/* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
 
 #pragma cplusplus on
 extern "C" {

@@ -22,11 +22,6 @@ extern void *lbl_803FC4C8[];
 extern void *lbl_803FC524[];
 extern void *lbl_803FC550[];
 
-/* One row of the actor placement tables pooled in .rodata (0x1C bytes); the
-   tables of fn_8012233C and fn_80128778 are built of these. */
-
-/* The pooled .rodata blob fn_8011EEE8 points four actor tables into. */
-
 void fn_800F0240(void);
 void fn_800F02D4(void);
 void fn_800F02D8(void);
@@ -208,9 +203,6 @@ struct ActorVt {
 };
 extern "C" static inline void ActorVt_v44_19(void *obj) { ((ActorVt *) obj)->v44(0x19, 1, -1); }
 
-/* The small notifier embedded at +0x14 of an actor: its vtable sits at the
-   start of the object and slot 1 takes the event id. */
-
 extern "C" M2C_UNK fn_801A47CC(s32);
 extern "C" M2C_UNK fn_8000ECA8(void *, ...);
 extern "C" M2C_UNK fn_80147574(void *, s32);
@@ -250,11 +242,6 @@ M2C_UNK fn_801A3E10(void *a);
 void fn_8039E9C0(void *a, void *b, s32 c);
 
 s32 fn_801045C4(f32 *arg0);
-
-/* The actor's placement tail: keep the previous rotation, zero the offset and
-   mark the transform dirty. */
-
-/* Slide the actor along +X and re-centre its Y/Z, then mark it dirty. */
 
 s32 fn_8039E1C8(s32);
 
@@ -1294,8 +1281,6 @@ void * fn_801143CC(void *arg0);
 M2C_UNK fn_8036AEF4(s32, s32);
 
 M2C_UNK fn_8036AF3C(s32, f32);
-
-#pragma 
 
 /* data (moved from auto_data/sdata2_805725B0.c) */
 const f32 lbl_805727E8 = 1.0f;  /* 0x805727E8 */

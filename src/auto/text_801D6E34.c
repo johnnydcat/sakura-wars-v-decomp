@@ -114,7 +114,6 @@ void fn_801D6F6C(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, u32 *, 4) |= 0x8000;
 }
 
-#pragma fp_contract off
 void fn_801D7060(void *arg0) {
     s32 fn_80095D1C(s32); void fn_800943B0(s32,s32,void*);
     void fn_800B8A9C(void*,s32); f32 fn_8039DFF4(s32); s32 fn_803A0C8C(s32,u32,f32);

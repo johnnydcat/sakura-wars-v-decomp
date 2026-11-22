@@ -1,7 +1,5 @@
-/* Functions from 0x801836DC to 0x8018507C, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x801836EC to 0x8018507C, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-
-#include "ActorSpawnVt.h"
 
 void *fn_801CC8E8(void *, void *, const char *, s32);
 s32 fn_800116AC(void);
@@ -255,7 +253,6 @@ typedef struct {
     s32 type;
 } Variant;
 
-#pragma opt_common_subs off
 void *fn_801836EC(void *arg0, s32 arg1, void *arg2) {
     M2C_UNK fn_800177E8(void *, s32);
     M2C_UNK fn_8019A248(s32, s32);
@@ -692,7 +689,8 @@ void fn_80184358(void *arg0) {
 
 void fn_80184408(void *arg0, u32 arg1) {
     extern void *lbl_8056FFBC;
-    extern s32 lbl_8056FF68, lbl_8056FF6C;
+    extern s32 lbl_8056FF68;
+    extern s32 lbl_8056FF6C;
     void fn_80184BB8(void *);
     void *p, *q;
     switch (arg1) {
@@ -1107,8 +1105,6 @@ void fn_8019A3D0(void *arg0, s32 arg1);
 void fn_8019EEBC(void *arg0);
 
 const char lbl_803C2BB0[];
-
-#include "ActorSpawnVt.h"
 
 M2C_UNK fn_8000ED4C(char *, ...);
 

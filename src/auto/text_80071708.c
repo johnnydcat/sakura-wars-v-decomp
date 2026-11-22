@@ -1,4 +1,4 @@
-/* Functions from 0x80071708 to 0x800746D4, a part of text_80070DA4.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x80071708 to 0x800747B8, a part of text_80070DA4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 extern void fn_800074F8();
 extern void fn_8006B61C();
@@ -421,8 +421,15 @@ s32 fn_80071CB4(void *arg0, char *arg1, void **arg2, s32 arg3) {
     void fn_80007508();
     extern char *lbl_8056FC10;
     
-    extern const char lbl_8056EFC4[6], lbl_8056EFCC[2], lbl_8056EFD0[2], lbl_8056EFD4[3];
-    extern const char lbl_8056EFD8[4], lbl_8056EFDC[4], lbl_8056EFE0[2], lbl_8056EFE4[2], lbl_8056EFE8[3];
+    extern const char lbl_8056EFC4[6];
+    extern const char lbl_8056EFCC[2];
+    extern const char lbl_8056EFD0[2];
+    extern const char lbl_8056EFD4[3];
+    extern const char lbl_8056EFD8[4];
+    extern const char lbl_8056EFDC[4];
+    extern const char lbl_8056EFE0[2];
+    extern const char lbl_8056EFE4[2];
+    extern const char lbl_8056EFE8[3];
     u8 table[0x280];
     Iter80073 it;
     u8 list[0x14];
@@ -1387,8 +1394,6 @@ void fn_80074690(void *arg0) {
     sp8 = 0;
     fn_8009429C(arg0, &sp8);
 }
-
-/* .data 0x803E7F10-0x803E7FC0 */
 
 /* ---- the file's data and static initialiser (merged from auto/text_800746D4.c) ---- */
 extern char lbl_8056EF78[];

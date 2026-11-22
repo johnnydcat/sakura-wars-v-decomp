@@ -3,9 +3,6 @@
 
 typedef void Ret801C8D28;
 
-#include "ActorSpawnVt.h"
-/* first declared in a C region of the file this was cut from: keeps C linkage */
-
 typedef struct Obj4C0C { u8 pad[0x14]; s32 hi; s32 lo; } Obj4C0C;
 typedef union Word801CE { s64 v; struct { s32 hi, lo; } i; } Word801CE;
 
@@ -235,8 +232,6 @@ M2C_UNK fn_8000D810(void *);
 void fn_8019C7D0(void *arg0, s32 arg1, s32 arg2);
 
 const char lbl_803C2BB0[];
-
-#include "ActorSpawnVt.h"
 
 M2C_UNK fn_8000ED4C(char *, ...);
 s32 fn_80142D94(void *, void *, void *, void *, s32, s32, f32);

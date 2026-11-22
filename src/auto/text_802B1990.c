@@ -1,6 +1,5 @@
-/* Functions from 0x802B1990 to 0x802B22E4, a part of text_802B1800.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x802B1990 to 0x802B22F0, a part of text_802B1800.c cut where an original source file begins (its data is first in its sections). */
 #pragma ipa file
-/* Functions from 0x802B1800 to 0x802B2308, split off text_802B02DC.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
 /* nw4r::math::FSelect, as in the ogws decomp's math_arithmetic.h (CC0): fsel as inline asm, no rounding after it */
 
@@ -114,8 +113,6 @@ inline void TpbProcessLinefeedW(TpbCtxW_802B1800 *ctx) {
     writer.SetCursorY(y);
 }
 #pragma cplusplus reset
-
-#include "adpcm_state.h"
 
 void fn_802B1990(void **arg0) {
     extern void * lbl_80415FA4[];

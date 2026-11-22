@@ -1,4 +1,4 @@
-/* Functions from 0x8032F620 to 0x8033101C, a part of text_8032F1C4.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x8032F620 to 0x80331020, a part of text_8032F1C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 static inline f32 FSelect8032F1C4(register f32 value, register f32 ge_zero, register f32 lt_zero) {
     register f32 ret;
@@ -109,8 +109,6 @@ struct CharIter {
 };
 
 #pragma cplusplus reset
-
-/* The SDK's fast float/u16 casts through the paired-single quantiser (GQR3), as in the SS decomp's OSFastCast.h (CC0). */
 
 M2C_UNK fn_8032F620(TextState32F *s) {
  extern TexKeyFields lbl_804E73E8;
@@ -385,7 +383,6 @@ f32 fn_803308D0(void *arg0) {
 
 #pragma push
 #pragma cplusplus on
-#pragma fp_contract off
 extern "C" f32 fn_803308E0(void *arg0,s32 arg1) {
 void fn_80330A90(void *,void *,f32,f32,f32);
 u8 glyph[24]; f32 centered; f32 offset; f32 width; VObj80331 *font;
@@ -434,7 +431,6 @@ f32 fn_80330A80(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x30);
 }
 
-#pragma fp_contract off
 void fn_80330A90(void *arg0, void *arg1, f32 x, f32 y, f32 z);
 void fn_80330A90(void *arg0, void *arg1, f32 x, f32 y, f32 z) {
     void GXBegin(s32, s32, u16);

@@ -23,7 +23,10 @@ extern void *lbl_803B34F0[];
 extern void *lbl_803B34A0[];
 extern char lbl_8056EBC4[], lbl_8056EBCC[], lbl_8056EBD4[], lbl_8056EBDC[], lbl_8056EBE4[], lbl_8056EBEC[], lbl_8056EBF4[],
     lbl_8056EBFC[], lbl_8056EC04[], lbl_8056EC0C[], lbl_8056EC14[], lbl_8056EC1C[], lbl_8056EC24[], lbl_8056EC2C[];
-extern char lbl_8056EC38[], lbl_8056EC40[], lbl_8056EC48[], lbl_8056EC50[];
+extern char lbl_8056EC38[];
+extern char lbl_8056EC40[];
+extern char lbl_8056EC48[];
+extern char lbl_8056EC50[];
 extern s32 lbl_8043A1C8[];
 
 typedef struct {

@@ -3,9 +3,6 @@
 
 typedef void Ret801C8D28;
 
-#include "ActorSpawnVt.h"
-/* first declared in a C region of the file this was cut from: keeps C linkage */
-
 s32 fn_8001BB14(s32);
 
 s32 fn_8019F284(void *, s32);
@@ -305,8 +302,6 @@ void fn_8019A3D0(void *arg0, s32 arg1);
 
 const char lbl_803C2BB0[];
 
-#include "ActorSpawnVt.h"
-
 M2C_UNK fn_8000ED4C(char *, ...);
 
 s32 fn_8001A024(void*,f32);
@@ -452,7 +447,9 @@ void fn_801AB478(void *arg0){
  f32 fn_80377728(void*,void*);
  M2C_UNK fn_8039E28C(s32);void fn_8039E338(void*,void*,void*);M2C_UNK fn_8039E3D0(s32,s32,void*);
  M2C_UNK fn_8039EA48(s32,s32,s32,s32,s32);M2C_UNK fn_8039E270(void*,s32);
- extern void *lbl_8056FFBC,*lbl_8056FFC8,*lbl_8056FFE8;
+ extern void *lbl_8056FFBC;
+ extern void *lbl_8056FFC8;
+ extern void *lbl_8056FFE8;
  
  u8 state[0x18];
  struct V4 direction,step,copy,delta,result;

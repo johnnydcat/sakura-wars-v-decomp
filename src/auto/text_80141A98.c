@@ -6,9 +6,6 @@
 extern void *lbl_80401190[];
 M2C_UNK fn_801C19C8(void *, s32);
 
-/* One row of the actor placement tables pooled in .rodata (0x1C bytes); the
-   tables of fn_8012233C and fn_80128778 are built of these. */
-
 void * fn_80141AE4(void *arg0, s32 arg1);
 void *lbl_80401190[0x4] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_80141AE4, (void *)0x00000000 };
 

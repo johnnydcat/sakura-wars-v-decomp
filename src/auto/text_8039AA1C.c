@@ -1,10 +1,6 @@
 /* Functions from 0x8039AA1C to 0x8039ADDC, a part of text_8039AA1C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "stdarg.h"
-
-/* .rodata 0x803DB588-0x803DB7D0 in ROM order (the lightDefault tables of fn_8039... follow) */
-
 s32 fn_8039AA1C(const s32 *arg0) {
 void *fn_8039C840(void);
 f32 fn_8039C84C(void);
@@ -190,8 +186,6 @@ void fn_803A1824(void);
 s32 fn_803A1930(void);
 
 void fn_803A1938(void);
-
- /* 0x4330000080000000: signed int->double bias, the game's bytes */
 
 u8 lbl_80439F68[];
 u8 lbl_803DF4E0[];

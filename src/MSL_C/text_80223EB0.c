@@ -1,8 +1,6 @@
 /* Functions from 0x80223EB0 to 0x80223FFC, a part of text_80223EB0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "stdarg.h"
-
 f64 fn_80223EB0(f64 x) {
 
 s32 hi; u32 lo; s32 j; u32 mask,tmp;

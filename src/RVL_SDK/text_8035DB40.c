@@ -6,8 +6,6 @@
 
 #endif
 
-#include "stdarg.h"
-
 volatile u32 __IPCRegs[8] : 0xCD000000;
 volatile u32 __SIRegs[64] : 0xCD006400;
 
@@ -24,14 +22,11 @@ void (*OSSetErrorHandler(u16 error, void (*handler)(u16,void*,...)))(u16,void*,.
 
 #endif
 
-/* SI transfer compilation settings. */
-
-#pragma opt_common_subs off
-
 void *fn_8035DB40(void) {
 typedef struct { u8 pad[0x38]; } Entry;
 extern s32 lbl_80570968;
-extern u32 lbl_8057096C, lbl_80570970;
+extern u32 lbl_8057096C;
+extern u32 lbl_80570970;
 extern void *lbl_80570974;
 Entry *entry;
 s32 index;

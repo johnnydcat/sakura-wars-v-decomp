@@ -1,4 +1,4 @@
-/* Functions from 0x801DF408 to 0x801E0300, found by decomp-toolkit. */
+/* Functions from 0x801DF408 to 0x801E0474, found by decomp-toolkit. */
 #include "common.h"
 #pragma readonly_strings on
 #pragma pool_strings on

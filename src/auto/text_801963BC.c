@@ -3,8 +3,6 @@
 
 typedef void Ret801C8D28;
 
-#include "ActorSpawnVt.h"
-
 void *fn_801B3780(void *, s32, s32, s32, s32);
 
 void *fn_8000D760(s32);
@@ -797,10 +795,6 @@ void fn_801978C4(s32 arg0) {
     fn_800F5A4C(arg0 - 0x34);
 }
 
-#define U(p,o) M2C_FIELD(p,u32*,o)
-
-#undef U
-
 void fn_801B8538(s32);
 
 #pragma cplusplus on
@@ -809,8 +803,6 @@ extern "C" const char lbl_803C2BB0[];
 
 extern "C" void *fn_8036A790(void *);
 extern "C" M2C_UNK fn_8036AE90(void *, s32);
-
-#include "ActorSpawnVt.h"
 
 extern "C" s32 fn_801699B4(s32);
 

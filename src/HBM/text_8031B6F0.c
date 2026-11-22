@@ -1,4 +1,4 @@
-/* Functions from 0x8031B6F0 to 0x8031C14C, a part of text_8031A2A0.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x8031B6F0 to 0x8031C150, a part of text_8031A2A0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* HBMBase.cpp's data (the file continues in the NonMatching text_8031C150) */
 u8 lbl_804E7358[0x10];            /* the MEMAllocator */
@@ -10,7 +10,8 @@ void *lbl_80422F5C = lbl_804E7358;
    lbl_804E7370 (whose first user, the HomeButton constructor, comes first in this part of the file) */
 void *sakens_8031B6F0_bss(void) { return lbl_804E7358 + *(s32 *) lbl_804E7368; }
 
-extern u8 lbl_80422AD8[],lbl_80422920[],lbl_804E73C8[],lbl_804E73D8[];
+extern u8 lbl_80422AD8[];
+extern u8 lbl_80422920[];
 #pragma cplusplus on
 struct HBMLayoutD5F0 {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
@@ -623,6 +624,4 @@ extern "C" void fn_80323E10(void *arg0);
 M2C_UNK fn_80324000(void *arg0);
 
 void *MEMAllocFromAllocator(s32, s32);
-
-/* The SDK's fast float-to-u8 cast through the paired-single quantiser (GQR2), as in the SS decomp's OSFastCast.h (CC0). */
 

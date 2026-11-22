@@ -3,8 +3,6 @@
 
 extern s32 lbl_8056FDA0;
 
-#include "stdarg.h"
-
 extern void *lbl_8056FC40;
 extern u8 lbl_8043A210[4096];
 
@@ -35,7 +33,6 @@ typedef struct Unk8000D224 {
 #pragma cplusplus on
 extern "C" M2C_UNK fn_8038283C(void *);
 
-extern "C" const f32 lbl_80571500, lbl_80571504;
 struct ObjBase {
     u8 pad[0x10];
 };
@@ -2445,7 +2442,8 @@ void fn_8000E97C(void) {
 
 void fn_8000E998(void) {
  extern void *lbl_8043B948[4];
- extern s32 lbl_8056FC58, lbl_8056FC64;
+ extern s32 lbl_8056FC58;
+ extern s32 lbl_8056FC64;
  s32 fn_8000F1B8(void);
  void fn_8000EA84(s32);
  void fn_8000EA88(void);
@@ -2650,20 +2648,6 @@ M2C_UNK fn_800177E8(void *arg0);
 
 extern "C" s32 fn_8037D2CC(s32, s32, s32);
 
-/* Constructor uses the offset loop form. */
-
-/* Restore the surrounding C compilation state. */
-
-/* vtable setup for lbl_803E5A20 */
-
-#define U(o) M2C_FIELD(arg0,u32*,o)
-
-#undef U
-
-/* vtable setup for lbl_803E5D18 */
-
-/* vtable setup for lbl_803E5F78 */
-
 s32 fn_8039E1C8(s32 n);
 
 #pragma cplusplus off
@@ -2677,15 +2661,11 @@ static f32 fn_80059F90(f32 arg0) {
     return *(f32 *) &u;
 }
 
-/* vtable setup for lbl_803E6F38 */
-
 #pragma cplusplus on
 
 void fn_800643CC(void *arg0);
 
 void fn_80372EEC(void *);
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 u8 lbl_8043A210[4096] = {0};
 s32 lbl_8043B210[24] = {0};

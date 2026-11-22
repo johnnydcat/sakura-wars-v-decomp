@@ -25,25 +25,16 @@ typedef struct BlockHead8037 {
     u32 unk20, unk24, unk28, unk2C;
 } BlockHead8037;
 
-/* This file's .bss from 0x80510450. The game is C++, where mwcc lays .bss out in declaration order (in C it
-   uses the order the code first names each object). */
-
-extern s32 lbl_80570A58,lbl_80570A5C,lbl_80570A64,lbl_80570A68,lbl_8056FAC0;
+extern s32 lbl_80570A58;
+extern s32 lbl_80570A5C;
+extern s32 lbl_8056FAC0;
 extern void *lbl_80570A60;
 
 #pragma cplusplus on
-extern class StreamTarget;;
+extern class StreamTarget;
 typedef s32 (StreamTarget::*StreamMethod)();
 class StreamTarget { public: u8 pad[0x3C]; StreamMethod method; };
 #pragma cplusplus reset
-
-;
-;
-;
-;
-;
-
-#include "stdarg.h"
 
 typedef struct ChainOwner {
     u8 pad0[0x1C];
@@ -84,8 +75,6 @@ extern "C" void *lbl_80570A60;
 M2C_UNK fn_80379D08(void *fmt, ...);
 
 M2C_UNK fn_80379DBC(void *fmt, ...);
-
-#pragma dont_inline on
 
 void *fn_8037D4C8(s32 *arg0, s32 arg1) {
     M2C_UNK fn_80379EB8(void *, ...);
@@ -438,8 +427,6 @@ ok:
     }
     return 0;
 }
-
-#pragma use_lmw_stmw on
 
 void *fn_8037DF48(s32 arg0, s32 arg1, s32 arg2) {
     s32 fn_8000D6E4(s32);

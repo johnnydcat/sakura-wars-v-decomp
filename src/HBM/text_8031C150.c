@@ -615,7 +615,8 @@ struct HomeButton {
 }
 #pragma cplusplus reset
 
-extern u8 lbl_80422AD8[],lbl_80422920[],lbl_804E73C8[],lbl_804E73D8[];
+extern u8 lbl_80422AD8[];
+extern u8 lbl_80422920[];
 #pragma cplusplus on
 struct HBMLayoutD5F0 {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
@@ -3114,8 +3115,6 @@ M2C_UNK fn_80324000(void *arg0) {
 }
 
 u16 fn_80324310(void *arg0);
-
-/* The SDK's fast float-to-u8 cast through the paired-single quantiser (GQR2), as in the SS decomp's OSFastCast.h (CC0). */
 
 s32 fn_80324E90(void *arg0, s32 arg1, void *arg2);
 

@@ -2,8 +2,6 @@
 /* Functions from 0x80226794 to 0x802267F8, a part of text_80224880.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "stdarg.h"
-
 s32 fn_80225864(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3);
 
 s32 fn_80226794(void *arg0) {

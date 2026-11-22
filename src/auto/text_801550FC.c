@@ -102,7 +102,8 @@ void fn_801552D0(void *arg0) {
  void fn_8036E4CC(s32,s32);void fn_8036E4D0(s32,s32);void fn_8036E664(s32);void fn_8036E93C(s32);void fn_8036E950(void);
  u32 fn_803A0C8C(u32,u32,f32);
  void fn_8036E95C(u32,void *,f32,f32,f32,f32,f32);
- extern void *lbl_8056FFBC,*lbl_8056FF68;
+ extern void *lbl_8056FFBC;
+ extern void *lbl_8056FF68;
  extern s32 lbl_805709A0;
  
  f32 matrix[12];

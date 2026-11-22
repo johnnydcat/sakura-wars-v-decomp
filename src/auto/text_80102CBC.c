@@ -4,11 +4,6 @@ extern void *lbl_803FA6F0[];
 extern void *lbl_803FA778[];
 extern void *lbl_803FA7D8[];
 
-/* One row of the actor placement tables pooled in .rodata (0x1C bytes); the
-   tables of fn_8012233C and fn_80128778 are built of these. */
-
-/* The pooled .rodata blob fn_8011EEE8 points four actor tables into. */
-
 extern s32 lbl_8056FFBC;
 
 #pragma cplusplus on
@@ -52,9 +47,6 @@ struct ActorVt {
     virtual void v46(); virtual void v47(s32 arg0, s32 arg1); virtual void v48(); virtual void v49();
     virtual void v50();
 };
-
-/* The small notifier embedded at +0x14 of an actor: its vtable sits at the
-   start of the object and slot 1 takes the event id. */
 
 extern "C" M2C_UNK fn_801A47CC(s32);
 
@@ -162,7 +154,8 @@ void *fn_80103B7C();
 void *fn_80103E00();
 void fn_80103B20(void *,void *);
 s32 fn_8019F2E8();
-extern s32 lbl_8056FFBC,lbl_8056FF6C;
+extern s32 lbl_8056FFBC;
+extern s32 lbl_8056FF6C;
 extern void *lbl_8056FF68;
 void *obj;
 s32 offset;
@@ -211,10 +204,20 @@ void fn_80102EAC(u8 *arg0) {
     void fn_80103ABC();
     M2C_UNK fn_8016FB80(s32);
     M2C_UNK fn_800B167C(s32, f32 *);
-    extern M2C_UNK lbl_8056FFBC, lbl_8056FF88;
+    extern M2C_UNK lbl_8056FFBC;
+    extern M2C_UNK lbl_8056FF88;
     extern void *lbl_8056FF68;
     extern s32 lbl_8056FF6C;
-    extern const f32 lbl_805725E0, lbl_805725E4, lbl_805725E8, lbl_805725EC, lbl_805725F0, lbl_805725F4, lbl_805725F8, lbl_805725FC, lbl_80572600, lbl_80572604;
+    extern const f32 lbl_805725E0;
+    extern const f32 lbl_805725E4;
+    extern const f32 lbl_805725E8;
+    extern const f32 lbl_805725EC;
+    extern const f32 lbl_805725F0;
+    extern const f32 lbl_805725F4;
+    extern const f32 lbl_805725F8;
+    extern const f32 lbl_805725FC;
+    extern const f32 lbl_80572600;
+    extern const f32 lbl_80572604;
     extern const f32 lbl_803BC960[];
     f32 dir[3];
     f32 pos[4];
@@ -1014,16 +1017,9 @@ void * fn_80104418(void *arg0);
 
 #pragma cplusplus on
 
-/* The actor's placement tail: keep the previous rotation, zero the offset and
-   mark the transform dirty. */
-
-/* Slide the actor along +X and re-centre its Y/Z, then mark it dirty. */
-
 extern "C" const s32 lbl_803BCA40[];
 
 extern "C" s32 fn_8019F2E8(s32, s32, s32);
-
-#
 
 void *fn_801B437C(s32 a);
 

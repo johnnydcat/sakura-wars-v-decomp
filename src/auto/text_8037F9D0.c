@@ -166,10 +166,9 @@ static inline void ResetCopyPadSample(u8 *dst,const u8 *src){
 
 M2C_UNK fn_80379EB8(void *, ...);
 
-/* This file's .bss from 0x80510450. The game is C++, where mwcc lays .bss out in declaration order (in C it
-   uses the order the code first names each object). */
-
-extern s32 lbl_80570A58,lbl_80570A5C,lbl_80570A64,lbl_80570A68,lbl_8056FAC0;
+extern s32 lbl_80570A58;
+extern s32 lbl_80570A5C;
+extern s32 lbl_8056FAC0;
 extern void *lbl_80570A60;
 
 #pragma cplusplus on
@@ -178,18 +177,10 @@ class LinkNode { public: u8 pad[16]; virtual void v0(); virtual s32 check(); };
 static inline s32 LinkNodeCheck(void *node) { return ((LinkNode*)node)->check(); }
 #pragma cplusplus reset
 #pragma cplusplus on
-extern class StreamTarget;;
+extern class StreamTarget;
 typedef s32 (StreamTarget::*StreamMethod)();
 class StreamTarget { public: u8 pad[0x3C]; StreamMethod method; };
 #pragma cplusplus reset
-
-;
-;
-;
-;
-;
-
-#include "stdarg.h"
 
 typedef struct ChainOwner {
     u8 pad0[0x1C];
@@ -444,7 +435,8 @@ s32 fn_8037FF10(void *arg0) {
  M2C_UNK fn_802C2CF0(s32);
  s32 fn_80340080(s32,void*,s32,void*);
  s32 fn_8038068C(void*);
- extern u8 lbl_805106A0[0x4B000]; extern const u8 lbl_803DA708[];
+ extern u8 lbl_805106A0[0x4B000];
+ extern const u8 lbl_803DA708[];
  
  s32 result,i;
  u32 all;

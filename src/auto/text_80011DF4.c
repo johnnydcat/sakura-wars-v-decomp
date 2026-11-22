@@ -33,7 +33,6 @@ extern s32 lbl_805709A0;
 
 extern s32 lbl_8056FDA0;
 
-#include "stdarg.h"
 typedef struct Unk800142F0 { u8 pad[0x3F8]; s32 *slots[8]; u8 pad418[0x24]; s32 index; } Unk800142F0;
 
 f32 fn_80372FDC(void);
@@ -439,7 +438,6 @@ const Unk803B5D08 lbl_803B5D08[0x180] = {
 
 #pragma cplusplus on
 
-extern "C" const f32 lbl_80571500, lbl_80571504;
 struct ObjBase {
     u8 pad[0x10];
 };
@@ -775,8 +773,10 @@ s32 fn_80012208(void *arg0, s32 arg1) {
  void fn_8035C5D0(void *); void fn_802A7840(s32,s32);
  s32 fn_802939F0(void); s32 fn_80294240(s32); M2C_UNK fn_80294130(s32,s32);
  s32 fn_80230104(s32,s32,u32);
- extern const f32 lbl_80570E5C,lbl_80570E4C;
- extern const Unk803B5D08 lbl_803B5D08[0x180]; extern u32 lbl_8043B348[];
+ extern const f32 lbl_80570E5C;
+ extern const f32 lbl_80570E4C;
+ extern const Unk803B5D08 lbl_803B5D08[0x180];
+ extern u32 lbl_8043B348[];
  s32 base, base2; const Unk803B5D08 *table; u32 *out; s32 off; u8 *p,*buf; u32 size, size2; s32 i,k; u32 j;
  u8 *buf2; f32 zero;
  fn_800177E8(arg0);
@@ -919,7 +919,6 @@ return 0;
 #pragma cplusplus reset
 
 void fn_80012738(void *arg0) {
-    extern const f32 lbl_80570E60, lbl_80570E64;
     void *o;
     s32 r;
     u32 v, w;
@@ -1185,7 +1184,8 @@ M2C_UNK fn_80230050(s32,void *);
 M2C_UNK fn_8023137C(s32,s32,s32);
 M2C_UNK fn_80013D00(s32,s32,f32);
 extern char lbl_803B6F6C[];
-extern const f32 lbl_80570E4C,lbl_80570E5C;
+extern const f32 lbl_80570E4C;
+extern const f32 lbl_80570E5C;
 char *p=(char *)arg0;
 char *dest;
 s32 result=-1;
@@ -1275,7 +1275,8 @@ M2C_UNK fn_8022FEF4(s32,s32,s32);
 M2C_UNK fn_8023137C(s32,s32,s32);
 M2C_UNK fn_80013D00(s32,s32,f32);
 s32 fn_803763C0(void *);
-extern const f32 lbl_80570E4C,lbl_80570E5C;
+extern const f32 lbl_80570E4C;
+extern const f32 lbl_80570E5C;
 char *p;
 s32 result=-1;
 s32 index;
@@ -1634,7 +1635,8 @@ s32 fn_80013A44(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
     M2C_UNK fn_80013D00(s32,s32,f32);
     s32 sprintf(char *,const char *,...);
     extern char lbl_803B6F6C[];
-    extern const f32 lbl_80570E4C,lbl_80570E5C;
+    extern const f32 lbl_80570E4C;
+    extern const f32 lbl_80570E5C;
     if(fn_80230D1C(M2C_FIELD(arg0,s32*,0x680))==5 || fn_80230D1C(M2C_FIELD(arg0,s32*,0x680))==0)
         fn_80013BF8((void*)arg0,0);
     sprintf(((Msg80013A44 *)arg0)->text,(char*)lbl_803B6F6C+0x61,arg1,arg2);
@@ -1783,7 +1785,9 @@ f32 fn_80013D24(s32 arg0, s32 arg1) {
 #pragma push
 #pragma global_optimizer off
 void fn_80013DC4(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
-extern const f32 lbl_80570E4C, lbl_80570E5C, lbl_80570E78;
+extern const f32 lbl_80570E4C;
+extern const f32 lbl_80570E5C;
+extern const f32 lbl_80570E78;
 extern s32 lbl_8043B210[24];
 f32 prev;
 void *p;
@@ -2018,25 +2022,7 @@ extern "C" void *lbl_8056FD50;
 
 M2C_UNK fn_800177E8(void *arg0);
 
-/* Constructor uses the offset loop form. */
-
-/* Restore the surrounding C compilation state. */
-
-/* vtable setup for lbl_803E5A20 */
-
-#define U(o) M2C_FIELD(arg0,u32*,o)
-
-#undef U
-
-/* vtable setu
-
-/* vtable setup for lbl_803E5F78 */
-
-/* vtable setup for lbl_803E6F38 */
-
 void fn_800643CC(void *arg0);
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 /* this file's last .sdata2 constants (named; defined at the end so references stay named) */
 extern const f32 lbl_80570E78 = 60.0f;

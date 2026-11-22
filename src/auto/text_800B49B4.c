@@ -52,8 +52,6 @@ M2C_UNK fn_8037D388(s32, s32, s32);
 
 typedef union ScriptValue { u64 value; u32 words[2]; } ScriptValue;
 
-#pragma
-
 extern M2C_UNK lbl_8043B210[24];
 
 #pragma cplusplus on
@@ -114,7 +112,6 @@ extern Triple lbl_803ECFAC;
 
 #pragma cplusplus on
 extern "C" {
-extern const f32 lbl_80571F90,lbl_80571F94;
 extern const char lbl_803B9B58[];
 extern Triple lbl_803C9750;
 void *fn_8000D760(s32);

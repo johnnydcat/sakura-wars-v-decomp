@@ -1,4 +1,4 @@
-/* Functions from 0x80111190 to 0x80111B10, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x801110B4 to 0x80111B10, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 extern const f32 lbl_805727D0;
 extern const f32 lbl_805727D4;
@@ -6,11 +6,6 @@ extern const f32 lbl_805727D8;
 
 extern void *lbl_803FC0A8[];
 extern void *lbl_803FC0FC[];
-
-/* One row of the actor placement tables pooled in .rodata (0x1C bytes); the
-   tables of fn_8012233C and fn_80128778 are built of these. */
-
-/* The pooled .rodata blob fn_8011EEE8 points four actor tables into. */
 
 void fn_800F0240(void);
 s32 fn_800F02DC(void);
@@ -105,9 +100,6 @@ extern "C" s32 lbl_8056FFBC;
 extern "C" void *fn_8001787C(s32);
 struct V4 { s32 pad; virtual void v00() = 0; virtual void v01() = 0; virtual void v02() = 0; virtual void v03(s32, s32) = 0; };
 
-/* The small notifier embedded at +0x14 of an actor: its vtable sits at the
-   start of the object and slot 1 takes the event id. */
-
 struct UnkSelection {
     u8 pad[4];
     virtual void v00(); virtual void v01(); virtual void v02();
@@ -129,11 +121,6 @@ extern "C" M2C_UNK fn_8036BD48(s32, s32, s32);
 
 M2C_UNK fn_801A3E10(void *a);
 
-/* The actor's placement tail: keep the previous rotation, zero the offset and
-   mark the transform dirty. */
-
-/* Slide the actor along +X and re-centre its Y/Z, then mark it dirty. */
-
 s32 fn_8019F2E8(s32, s32, s32);
 
 #pragma cplusplus on
@@ -142,7 +129,8 @@ s32 fn_8019F2E8(s32, s32, s32);
 
 extern "C" void fn_801110B4(s32 arg0) {
 s32 fn_801B4334(s32,s32);
-extern s32 lbl_8056FFBC; extern const s32 lbl_803BCD68[];
+extern s32 lbl_8056FFBC;
+extern const s32 lbl_803BCD68[];
 const s32 *p; u32 i; UnkSelectionOwner *obj; s32 found;
 found = fn_8019F2E8(lbl_8056FFBC + 0x64,0x1B58,0);
 if (found != 0) {

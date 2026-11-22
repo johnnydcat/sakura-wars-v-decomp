@@ -1,4 +1,4 @@
-/* Functions from 0x80209388 to 0x80211860, found by decomp-toolkit. */
+/* Functions from 0x80209388 to 0x8021213C, found by decomp-toolkit. */
 #include "common.h"
 extern void *lbl_8040A800[0x1CE];
 extern void *lbl_8040AF4C[0x7];
@@ -528,7 +528,8 @@ void fn_8020A370(void *arg0) {
  M2C_UNK fn_80209200(s32,s32);
  M2C_UNK fn_8009AE54(s32,Variant*);
  M2C_UNK fn_8037D0E8(void*,M2C_UNK);
- extern u32 lbl_8056ED60[2]; extern void *lbl_8056FC10;
+ extern u32 lbl_8056ED60[2];
+ extern void *lbl_8056FC10;
  Variant a,b;
  s32 x,y,z,w; void *name;
  void *obj,*p,*str; s32 ref,t;
@@ -587,7 +588,8 @@ M2C_UNK fn_8009466C(s32,s32,s32*,s32*,s32*,s32*,s32*,s32*);
 M2C_UNK fn_800947C8(s32,s32,s32*,s32*,s32*,s32*,s32*,s32*,s32*,s32*);
 Variant fn_800A6B68(s32,s32);
 
-extern u32 lbl_8056ED60[2];extern void *lbl_8056FC10;
+extern u32 lbl_8056ED60[2];
+extern void *lbl_8056FC10;
 s32 v0,v1,v2;
 s32 p,q,r;
 s32 v4;f32 fv;
@@ -1007,7 +1009,8 @@ M2C_UNK fn_800944BC(s32,s32,s32*,s32*,s32*);
 M2C_UNK fn_80094540(s32,s32,s32*,s32*,s32*,s32*);
 Variant fn_800A6B68(s32,s32);
 
-extern u32 lbl_8056ED60[2];extern void *lbl_8056FC10;
+extern u32 lbl_8056ED60[2];
+extern void *lbl_8056FC10;
 Variant t,b;
 s32 n;f32 f,converted;
 s32 z1;void *a1;
@@ -1053,7 +1056,8 @@ M2C_UNK fn_80094540(s32,s32,s32*,s32*,s32*,s32*);
 M2C_UNK fn_800947C8(s32,s32,s32*,s32*,s32*,s32*,s32*,s32*,s32*,s32*);
 Variant fn_800A6B68(s32,s32);
 
-extern u32 lbl_8056ED60[2];extern void *lbl_8056FC10;
+extern u32 lbl_8056ED60[2];
+extern void *lbl_8056FC10;
 Variant t,b,u,c;
 s32 n; f32 f;
 void *a1,*b1; s32 i1; f32 f1,f2,f3,f4,f5;

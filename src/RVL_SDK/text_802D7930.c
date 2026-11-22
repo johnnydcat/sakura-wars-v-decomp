@@ -6,8 +6,6 @@
 
 void fn_802B99E0(s32,s32,s32,s32,s32,s32,M2C_UNK);
 
-#include "stdarg.h"
-
 #pragma cplusplus on
 struct VSlotsArg {
     virtual void s00();
@@ -51,7 +49,8 @@ s32 fn_802D7930(void) {
 
 void fn_802D7940(s8 arg0) {
     extern u8 lbl_804D5140[];
-    extern u8 lbl_80570418, lbl_80570419;
+    extern u8 lbl_80570418;
+    extern u8 lbl_80570419;
     void (*func)(s32, s8);
 
     M2C_FIELD(lbl_804D5140, s32 *, 0) = 0;
@@ -72,9 +71,9 @@ void fn_802D7940(s8 arg0) {
     }
 }
 
-#pragma opt_propagation off
 void fn_802D79E0(s32 arg0, void *arg1) {
- extern u8 lbl_804D5140[], lbl_804D51A0[];
+ extern u8 lbl_804D5140[];
+ extern u8 lbl_804D51A0[];
  void bta_ci_hci_msg_handler(s32);
  M2C_UNK memcpy(void *,void *,s32);
  M2C_UNK OSSwitchFiberEx(s32,s32,M2C_UNK,M2C_UNK,void (*)(),void *);

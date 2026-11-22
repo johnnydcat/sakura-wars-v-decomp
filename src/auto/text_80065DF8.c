@@ -5,11 +5,7 @@ extern const char lbl_803B7D90[];
 
 extern s32 lbl_8056FDA0;
 
-#include "stdarg.h"
-
 #pragma cplusplus on
-
-extern "C" const f32 lbl_80571500, lbl_80571504;
 
 extern "C" u8 lbl_803E7960[];
 
@@ -43,16 +39,6 @@ extern "C" char lbl_803B72F0[];
 extern "C" u8 lbl_803DFDC8[];
 extern "C" void *lbl_8056FD50;
 
-/* Constructor uses the offset loop form. */
-
-/* Restore the surrounding C compilation state. */
-
-/* vtable setup for lbl_803E5A20 */
-
-/* vtable setup for lbl_803E5D18 */
-
-/* vtable setup for lbl_803E5F78 */
-
 #pragma cplusplus off
 
 static f32 fn_80059F90(f32 arg0) {
@@ -63,8 +49,6 @@ static f32 fn_80059F90(f32 arg0) {
     u = __lwbrx(&v, 0);
     return *(f32 *) &u;
 }
-
-/* vtable setup for lbl_803E6F38 */
 
 void fn_80065DF8(s32 arg0, s32 arg1, s32 arg2) {
  s32 fn_8037D184(s32,s32);
@@ -95,10 +79,6 @@ void fn_80065DF8(s32 arg0, s32 arg1, s32 arg2) {
  fn_8000ECA8(lbl_803B7D90+0xD);
  }
 }
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
-
-/* .data 0x803E7218-0x803E7460 */
 
 /* .rodata 0x803B7D78-0x803B7F48 */
 

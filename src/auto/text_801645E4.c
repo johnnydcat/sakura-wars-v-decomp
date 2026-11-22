@@ -1,6 +1,5 @@
 /* Functions from 0x801645E4 to 0x80165764, a part of text_80161938.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "stdarg.h"
 
 extern void *lbl_8056FFC8;
 

@@ -1,9 +1,6 @@
 /* Functions from 0x801A1A18 to 0x801A21C8, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "ActorSpawnVt.h"
-/* first declared in a C region of the file this was cut from: keeps C linkage */
-
 s32 fn_800116AC(void);
 
 extern void *lbl_8056FFBC;
@@ -325,7 +322,8 @@ s32 fn_800116AC(void);
 void *fn_800DA24C(void *,void *,s32,s32,s32);
 M2C_UNK fn_8000ED4C(char *,...);
 extern const char lbl_803C2CC0[];
-extern void *lbl_8056FF40,*lbl_8056FFC8;
+extern void *lbl_8056FF40;
+extern void *lbl_8056FFC8;
 
 void *p; u32 size; s32 active;
 if(M2C_FIELD(arg0,u32 *,4)&0x40000000) return;
@@ -536,8 +534,6 @@ void fn_801A21C0(s32 arg0, s32 arg1) {
     void *fn_801A1A9C(void *, s32);
     fn_801A1A9C((void *) (arg0 - 0x34), arg1);
 }
-
-#include "ActorSpawnVt.h"
 
 M2C_UNK fn_8000ED4C(char *, ...);
 

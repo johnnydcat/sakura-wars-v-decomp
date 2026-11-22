@@ -1,4 +1,4 @@
-/* Functions from 0x802AFB70 to 0x802AFF14, a part of text_802AF000.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x802AFB70 to 0x802AFF20, a part of text_802AF000.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
 typedef struct ArchivePair { u32 a; u32 b; } ArchivePair;
