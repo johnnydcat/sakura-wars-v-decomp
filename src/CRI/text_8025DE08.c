@@ -21,13 +21,6 @@ typedef void Ret80247EFC;
 typedef struct CriSub80272890 { u8 pad0[0x14]; s32 check; s32 value; } CriSub80272890;
 #pragma push
 #pragma sdata_threshold 0
-static u32 s_savedInfo[9];
-static u8 s_saved28[8];
-static u8 s_saved30[0x40];
-static s32 s_saved70[1];
-static s32 s_saved74;
-static s32 s_saved78;
-static s32 s_saved7C;
 #pragma pop
 typedef struct Cb80249188 { void (*fn)(s32); s32 arg; } Cb80249188;
 
@@ -147,11 +140,6 @@ typedef union CriDoubleWords { f64 value; u32 words[2]; } CriDoubleWords;
 #pragma push
 #pragma pool_data on
 #pragma force_active on
-u8 lbl_80471E28[0x28];
-static u8 table802580C8B[0x50];
-static u8 table802580C8C[0x28];
-static u8 table802580C8D[0x28];
-static u8 table802580C8E[0x28];
 #pragma pop
 
 
@@ -989,7 +977,7 @@ typedef struct { u8 padC[0xC]; void *unkC; u8 pad10[0x18]; } Unk802580C8E;
 typedef struct { Unk802580C8A a; Unk802580C8B b; Unk802580C8C c; Unk802580C8D d; Unk802580C8E e; } Unk802580C8;
 typedef struct { u8 pad4[4]; void *unk4, *unk8, *unkC, *unk10; u8 pad14[0x14]; } Unk802580C8Entry;
 typedef struct { u32 a[2][5]; u32 b[2][2][5]; u32 c[2][5]; u32 d[2][5]; u32 e[2][5]; } Unk80471E28;
-static void ReleaseSlot_8026FE60(s32 type, void **slot) {
+static inline void ReleaseSlot_8026FE60(s32 type, void **slot) {
 void *obj;
 if(type==5) {
 obj=*slot;
@@ -1145,7 +1133,7 @@ typedef struct HookCallback {
 static inline void HookCallback_Invoke(HookCallback *cb) {
     cb->fn(cb->arg);
 }
-static s32 HookCallback_GetArg(HookCallback *cb) {
+static inline s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
 #pragma cplusplus on
@@ -1176,11 +1164,6 @@ typedef struct HookState {
     /* 0x3F8 */ s32 unk3F8;
 } HookState;
 extern HookState lbl_80460E38;
-static s32 lbl_80460E48[0x46];
-static struct HookSlot s_slots[8][6];
-static HookCallback lbl_804611A0[8];
-static s32 s_running[8];
-static s32 s_counts[8];
 static inline void HookReportInvoke(void *report, void *message) {
     ((void (*)(s32, void *))M2C_FIELD(report, s32 *, 0))(M2C_FIELD(report, s32 *, 4), message);
 }
@@ -1271,7 +1254,6 @@ typedef struct SavedState {
     /* 0x78 */ s32 unk78;
     /* 0x7C */ u32 pad7C;
   } SavedState;
-  SavedState lbl_80489F58;
 
 typedef struct IsoDirEntry {
     /* 0x00 */ s32 unk0;
@@ -2701,7 +2683,6 @@ typedef struct UnkCallback {
     /* 0xC */ s32 unkC;
 } UnkCallback;
 
-UnkCallback lbl_8045AB88;
 
 Ret80240B80 fn_80240B80(s32 unused);
 void fn_80240BA8(u8 *arg0, s32 arg1);
@@ -4006,29 +3987,6 @@ void fn_8025D9C8(void);
 
 #pragma push
 #pragma pool_data on
-const u32 lbl_803D1550[8] = {
-    0x12011101, 0x10010F01, 0x03060210, 0x020F020E,
-    0x020D020C, 0x020B011F, 0x011E011D, 0x011C011B,
-};
-static const u32 lbl_803D1570[8] = {
-    0x28002700, 0x26002500, 0x24002300, 0x22002100,
-    0x20000E01, 0x0D010C01, 0x0B010A01, 0x09010801,
-};
-static const u32 lbl_803D1590[8] = {
-    0x1F001E00, 0x1D001C00, 0x1B001A00, 0x19001800,
-    0x17001600, 0x15001400, 0x13001200, 0x11001000,
-};
-static const u32 lbl_803D15B0[8] = {
-    0x020A0209, 0x03050403, 0x05020701, 0x06010F00,
-    0x0E000D00, 0x0C00011A, 0x01190118, 0x01170116,
-};
-static const u32 lbl_803D15D0[8] = {
-    0x0B000208, 0x03040A00, 0x04020207, 0x01150114,
-    0x09000113, 0x01120501, 0x03030800, 0x02060111,
-};
-static const u32 lbl_803D15F0[4] = {
-    0x01100205, 0x07000302, 0x0401010F, 0x010E0204,
-};
 #pragma pop
 
 #pragma use_lmw_stmw on
@@ -4037,6 +3995,20 @@ void fn_8025DC58(void);
 #pragma push
 #pragma pool_data on
 s32 * fn_8025DD2C(s32 *arg0);
+#pragma pop
+/* This file's data (.rodata 0x803D1600-0x803D1648, .bss 0x80473A00-0x80473E58). */
+#pragma push
+#pragma cplusplus off
+typedef struct DctTable_ {s32 handle; s32 pad; f64 fwd[8][8]; f64 inv[8][8];} DctTable;
+const s32 lbl_803D1600[4] = { 0, 0, 0, 0 };
+extern void *const lbl_803D1610[4];
+extern const f64 lbl_803D1620[4];
+extern const f64 lbl_803D1640[1];
+void *lbl_80473A00[8];
+void *lbl_80473A20[8];
+void *lbl_80473A40[4];
+s32 lbl_80473A50;
+f64 lbl_80473A58[2][8][8]; /* forward, inverse */
 #pragma pop
 void fn_8025DE0C(void);
 #pragma push
@@ -4060,8 +4032,8 @@ void fn_8025DE0C(void) {
     extern void fn_8025FE6C();
     extern void fn_80260324();
     extern void fn_8026077C();
-    extern void *lbl_80473A00[8];
-    extern void *lbl_80473A20[8];
+    
+    
 
     lbl_80473A00[0] = fn_8025A3F0;
     lbl_80473A00[1] = fn_8025AD5C;
@@ -4385,7 +4357,7 @@ fn_8025E83C((u8*)arg0+0xA90,dst,M2C_FIELD(arg0,s32*,0xCEC));
 void fn_8025E518(void *arg0,s32 arg1,s32 *arg2,void *arg3,void *arg4);
 #pragma cplusplus reset
 void fn_8025E518(void *arg0,s32 arg1,s32 *arg2,void *arg3,void *arg4) {
-extern void *lbl_80473A00[8]; extern void *lbl_80473A20[8];
+
 typedef void (*McFn)(void *);
 u8 *tf;
 u8 *tg;
@@ -4999,7 +4971,7 @@ void fn_8025F704(void *arg0, s32 arg1)
 M2C_UNK fn_8025F7F0(s32 *arg0);
 #pragma cplusplus reset
 M2C_UNK fn_8025F7F0(s32 *arg0) {
-    extern const s32 lbl_803D1600[];
+    
     s32 a = lbl_803D1600[0];
     s32 b = lbl_803D1600[1];
     s32 c = lbl_803D1600[2];
@@ -5574,8 +5546,8 @@ void fn_802609A8(void) {
 void fn_802609AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 #pragma cplusplus reset
 void fn_802609AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    extern void *lbl_80473A40[4];
-    extern const u8 lbl_803D1610[16];
+    
+    
 
     lbl_80473A40[2] = (void *) lbl_803D1610;
 }
@@ -5600,6 +5572,15 @@ typedef struct MpvBlkPrm {
     s32 *dcpred;  /* 0x28: intra blocks, the DC predictor */
     u8 *dcsize;   /* 0x2C: intra blocks, DC size VLC table */
 } MpvBlkPrm;
+#pragma push
+#pragma cplusplus off
+s32 fn_802609C4(void *mpv, MpvBlkPrm *prm);
+s32 fn_80264004(void *arg0, u8 *arg1);
+s32 fn_80267624(void *mpv, MpvBlkPrm *prm);
+void *const lbl_803D1610[4] = { (void *)fn_802609C4, (void *)fn_80264004, (void *)fn_80267624, 0 };
+const f64 lbl_803D1620[4] = { 0.3535533905932738, 0.5, 0.39269908169872414, 4503601774854144.0 };
+const f64 lbl_803D1640[1] = { 0.0 };
+#pragma pop
 #define NI_ADVANCE(n) if (count >= 32) { count -= 32; current = next << count; next = *stream++; } else current <<= (n)
 /* the dequantised (forced odd) coefficient of a constant level factor f = 2 * level + 1 at prm->last */
 #define NI_STORE(f, neg) {                                                                                s32 lq, val;                                                                                         lq = (f) * prm->qscale;                                                                              val = ((lq * prm->qmat[prm->last]) >> 4) - 1;                                                        val |= 1;                                                                                            if (neg) val = -val;                                                                                 prm->coef[prm->last] = (val * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last] + 0x400) >> 11;           }
@@ -8323,12 +8304,11 @@ void fn_8026B490(void);
 void fn_8026B490(void) {
 s32 fn_8026C168(void);
 f64 fn_80224028(f64);
-typedef struct {s32 handle; s32 pad; f64 fwd[8][8]; f64 inv[8][8];} DctTable;
-extern DctTable lbl_80473A50;
-extern const f64 lbl_803D1620[];
+
+
 f64 *inverse;
 const f64 *k=lbl_803D1620;
-DctTable *t=&lbl_80473A50;
+DctTable *t=(DctTable *)&lbl_80473A50;
 f64 *forward;
 s32 offset;
 f64 *row;
@@ -8363,15 +8343,15 @@ void fn_8026B594(f64 *arg0, f64 *arg1, f64 mtx[8][8]);
 void fn_8026B588(f64 *arg0, f64 *arg1);
 #pragma cplusplus reset
 void fn_8026B588(f64 *arg0, f64 *arg1) {
-    extern f64 lbl_80473A58[8][8];
-    fn_8026B594(arg0, arg1, lbl_80473A58);
+    
+    fn_8026B594(arg0, arg1, lbl_80473A58[0]);
 }
 
 #pragma cplusplus off
 void fn_8026B594(f64 *arg0, f64 *arg1, f64 mtx[8][8]);
 #pragma cplusplus reset
 void fn_8026B594(f64 *arg0, f64 *arg1, f64 mtx[8][8]) {
-extern const f64 lbl_803D1640[];
+
 f64 sum;
 f64 tmp[64];
 s32 i,j,k;
