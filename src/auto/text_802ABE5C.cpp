@@ -15,9 +15,6 @@ extern "C" {
     u32 f18; \
     s32 f1C;
 typedef struct S802AC250 { S802AC250_MEMBERS } S802AC250;
-/* S802AC360: first parameter of fn_802AC360 */
-#define S802AC360_MEMBERS
-typedef struct S802AC360 { u8 unused; } S802AC360;
 /* S802AC550: first parameter of fn_802AC550 */
 #define S802AC550_MEMBERS \
     u8 p0[0x28]; \
@@ -37,6 +34,28 @@ typedef struct S802AC5A0 { S802AC5A0_MEMBERS } S802AC5A0;
     u8 f31C; \
     u8 f31D;
 typedef struct S802AC640 { S802AC640_MEMBERS } S802AC640;
+/* S802ABEE0_self: pointer type inferred from use (tinf): fn_802ABEE0:self */
+#define S802ABEE0_self_MEMBERS \
+    u8 p0[0x24]; \
+    s32 f24; \
+    u8 f28;
+typedef struct S802ABEE0_self { S802ABEE0_self_MEMBERS } S802ABEE0_self;
+/* S802AC360_2: pointer type inferred from use (tinf): fn_802AC360:arg0 */
+#define S802AC360_2_MEMBERS \
+    u8 p0[0x24]; \
+    void *f24;
+typedef struct S802AC360_2 { S802AC360_2_MEMBERS } S802AC360_2;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_802ABE60_temp_r4 T_fn_802ABE60_temp_r4;
+typedef struct T_fn_802AC070_arg1 T_fn_802AC070_arg1;
+#define T_fn_802ABE60_temp_r4_MEMBERS \
+    u8 p0[0xE28]; \
+    void *fE28;
+struct T_fn_802ABE60_temp_r4 { T_fn_802ABE60_temp_r4_MEMBERS };
+#define T_fn_802AC070_arg1_MEMBERS \
+    u8 p0[0xC]; \
+    u8 fC;
+struct T_fn_802AC070_arg1 { T_fn_802AC070_arg1_MEMBERS };
 
 struct VJob {
     virtual void slot0();
@@ -48,7 +67,7 @@ struct VJob {
 };
 
 M2C_UNK OSWakeupThread(void *);
-M2C_UNK fn_802AC360(void *);
+M2C_UNK fn_802AC360(S802AC360_2 *);
 
 M2C_UNK OSInitThreadQueue(void *);
 s32 OSDisableInterrupts();
@@ -66,8 +85,8 @@ void fn_802ABE60(void **arg0) {
     void *temp_r4;
 
     temp_r4 = *arg0;
-    if ((temp_r4 != NULL) && (M2C_FIELD(temp_r4, void **, 0xE28) == arg0)) {
-        M2C_FIELD(temp_r4, void **, 0xE28) = NULL;
+    if ((temp_r4 != NULL) && (((T_fn_802ABE60_temp_r4 *)temp_r4)->fE28 == arg0)) {
+        ((T_fn_802ABE60_temp_r4 *)temp_r4)->fE28 = NULL;
     }
     if (*arg0 != NULL) {
         *arg0 = NULL;
@@ -98,8 +117,8 @@ void *fn_802ABEE0(void) {
     if (lbl_805701D0 == 0) {
         self = lbl_804A6544;
         fn_80215630(self, fn_802AC050, fn_802ABFF0, 0xC, 3);
-        M2C_FIELD(self, s32 *, 0x24) = 0;
-        M2C_FIELD(self, u8 *, 0x28) = 0;
+        ((S802ABEE0_self *)self)->f24 = 0;
+        ((S802ABEE0_self *)self)->f28 = 0;
         OSInitThreadQueue(self + 0x2C);
         OSInitThreadQueue(self + 0x34);
         __register_global_object(self, fn_802ABF80, lbl_804A6538);
@@ -151,7 +170,7 @@ void fn_802AC070(void *arg0, void *arg1, s32 arg2) {
     u8 *temp;
 
     level = OSDisableInterrupts();
-    M2C_FIELD(arg1, u8 *, 0xC) = 1;
+    ((T_fn_802AC070_arg1 *)arg1)->fC = 1;
     temp = (u8 *) arg0 + arg2 * 0xC;
     sp8 = temp + 4;
     fn_802B1930(temp, &sp8, (u8 *) arg1 + 4);
@@ -159,22 +178,25 @@ void fn_802AC070(void *arg0, void *arg1, s32 arg2) {
     OSRestoreInterrupts(level);
 }
 
+/* fn_802AC0F0: three job queues (count, head) of 12 bytes each */
+typedef struct VJobQueue_802AC0F0 { s32 count; void *head; u8 p8[4]; } VJobQueue_802AC0F0;
+typedef struct VJobQueues_802AC0F0 { VJobQueue_802AC0F0 q[3]; } VJobQueues_802AC0F0;
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 struct VJob *fn_802AC0F0(void *arg0) {
 s32 OSDisableInterrupts(); M2C_UNK OSRestoreInterrupts(s32); M2C_UNK fn_802B1890(void *,void **);
 void *a;void *b;void *c; s32 irq; s32 level; s32 obj;
 irq=OSDisableInterrupts();
 level=OSDisableInterrupts();
-if(M2C_FIELD(arg0,s32 *,24)==0){OSRestoreInterrupts(level);obj=0;}
-else{a=M2C_FIELD(arg0,void **,28);obj=(s32)a-4;fn_802B1890((char *)arg0+24,&a);OSRestoreInterrupts(level);}
+if(((VJobQueues_802AC0F0 *)arg0)->q[2].count==0){OSRestoreInterrupts(level);obj=0;}
+else{a=((VJobQueues_802AC0F0 *)arg0)->q[2].head;obj=(s32)a-4;fn_802B1890((char *)arg0+24,&a);OSRestoreInterrupts(level);}
 if(obj!=0){OSRestoreInterrupts(irq);return (struct VJob *)obj;}
 level=OSDisableInterrupts();
-if(M2C_FIELD(arg0,s32 *,12)==0){OSRestoreInterrupts(level);obj=0;}
-else{b=M2C_FIELD(arg0,void **,16);obj=(s32)b-4;fn_802B1890((char *)arg0+12,&b);OSRestoreInterrupts(level);}
+if(((VJobQueues_802AC0F0 *)arg0)->q[1].count==0){OSRestoreInterrupts(level);obj=0;}
+else{b=((VJobQueues_802AC0F0 *)arg0)->q[1].head;obj=(s32)b-4;fn_802B1890((char *)arg0+12,&b);OSRestoreInterrupts(level);}
 if(obj!=0){OSRestoreInterrupts(irq);return (struct VJob *)obj;}
 level=OSDisableInterrupts();
-if(M2C_FIELD(arg0,s32 *,0)==0){OSRestoreInterrupts(level);obj=0;}
-else{c=M2C_FIELD(arg0,void **,4);obj=(s32)c-4;fn_802B1890((char *)arg0+0,&c);OSRestoreInterrupts(level);}
+if(((VJobQueues_802AC0F0 *)arg0)->q[0].count==0){OSRestoreInterrupts(level);obj=0;}
+else{c=((VJobQueues_802AC0F0 *)arg0)->q[0].head;obj=(s32)c-4;fn_802B1890((char *)arg0+0,&c);OSRestoreInterrupts(level);}
 if(obj!=0){OSRestoreInterrupts(irq);return (struct VJob *)obj;}
 OSRestoreInterrupts(irq);return (VJob *) NULL;
 }
@@ -225,17 +247,17 @@ s32 fn_802AC250(void *arg0) {
     OSRestoreInterrupts(level);
     return 0;
 }
-s32 fn_802AC360(void *arg0) {
+s32 fn_802AC360(S802AC360_2 *arg0) {
     VJob *temp_r3;
 
     temp_r3 = fn_802AC0F0(arg0);
     if (temp_r3 == NULL) {
         return 0;
     }
-    M2C_FIELD(arg0, VJob **, 0x24) = temp_r3;
+    arg0->f24 = temp_r3;
     temp_r3->unkC = 0;
     temp_r3->run();
-    M2C_FIELD(arg0, VJob **, 0x24) = 0;
+    arg0->f24 = 0;
     OSWakeupThread((u8 *) arg0 + 0x34);
     return (s32) temp_r3;
 }

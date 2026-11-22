@@ -9,10 +9,39 @@ extern "C" {
     u8 p0[0x4]; \
     void *f4; \
     u8 p8[0x20]; \
-    void *f28; \
+    struct Obj803E5E78_f28 *f28; \
     u32 *f2C; \
     f32 f30;
 typedef struct Obj803E5E78 { Obj803E5E78_MEMBERS } Obj803E5E78;
+/* pointee structs (pointer analysis, s58) */
+typedef struct Obj803E5E78_f28 Obj803E5E78_f28;
+typedef struct Obj803E5E78_f28_f20 Obj803E5E78_f28_f20;
+typedef struct T_fn_800437E0_p T_fn_800437E0_p;
+#define Obj803E5E78_f28_MEMBERS \
+    u8 p0[0x10]; \
+    f32 f10; \
+    f32 f14; \
+    f32 f18; \
+    f32 f1C; \
+    struct Obj803E5E78_f28_f20 *f20; \
+    s32 f24; \
+    u8 p28[0x30]; \
+    u16 f58;
+struct Obj803E5E78_f28 { Obj803E5E78_f28_MEMBERS };
+#define Obj803E5E78_f28_f20_MEMBERS \
+    u8 p0[0x9C]; \
+    f32 f9C; \
+    f32 fA0; \
+    u8 pA4[0x8]; \
+    f32 fAC; \
+    f32 fB0; \
+    f32 fB4; \
+    f32 fB8;
+struct Obj803E5E78_f28_f20 { Obj803E5E78_f28_f20_MEMBERS };
+#define T_fn_800437E0_p_MEMBERS \
+    u8 p0[0x30]; \
+    f32 f30;
+struct T_fn_800437E0_p { T_fn_800437E0_p_MEMBERS };
 extern void *lbl_803E5E78[16];
 
 extern s32 lbl_8056FDA0;
@@ -46,9 +75,7 @@ void fn_80022D7C(void);
 
 void fn_80022D80(void);
 
-#define U(o) M2C_FIELD(arg0,u32*,o)
 
-#undef U
 
 M2C_UNK fn_80043650(Obj803E5E78 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
 
@@ -101,25 +128,25 @@ void fn_80043760(Obj803E5E78 *arg0) {
 
     p0 = arg0->f28;
     w = 0.0f;
-    M2C_FIELD(p0, s32 *, 0x24) = 4;
+    ((Obj803E5E78_f28 *)p0)->f24 = 4;
     p = arg0->f28;
     b = arg0->f30;
-    q = M2C_FIELD(p, void **, 0x20);
-    a = M2C_FIELD(p, f32 *, 0x1C);
-    M2C_FIELD(q, f32 *, 0x9C) = a;
-    M2C_FIELD(q, f32 *, 0xA0) = b;
+    q = ((Obj803E5E78_f28 *)p)->f20;
+    a = ((Obj803E5E78_f28 *)p)->f1C;
+    ((Obj803E5E78_f28_f20 *)q)->f9C = a;
+    ((Obj803E5E78_f28_f20 *)q)->fA0 = b;
     p2 = arg0->f28;
-    z = M2C_FIELD(p2, f32 *, 0x18);
-    y = M2C_FIELD(p2, f32 *, 0x14);
-    q2 = M2C_FIELD(p2, void **, 0x20);
-    x = M2C_FIELD(p2, f32 *, 0x10);
-    M2C_FIELD(q2, f32 *, 0xAC) = x;
-    M2C_FIELD(q2, f32 *, 0xB0) = y;
-    M2C_FIELD(q2, f32 *, 0xB4) = z;
-    M2C_FIELD(q2, f32 *, 0xB8) = w;
+    z = ((Obj803E5E78_f28 *)p2)->f18;
+    y = ((Obj803E5E78_f28 *)p2)->f14;
+    q2 = ((Obj803E5E78_f28 *)p2)->f20;
+    x = ((Obj803E5E78_f28 *)p2)->f10;
+    ((Obj803E5E78_f28_f20 *)q2)->fAC = x;
+    ((Obj803E5E78_f28_f20 *)q2)->fB0 = y;
+    ((Obj803E5E78_f28_f20 *)q2)->fB4 = z;
+    ((Obj803E5E78_f28_f20 *)q2)->fB8 = w;
     raw = *arg0->f2C;
     if (((raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 24) | ((raw << 8) & 0xFF0000))) != 0) {
-        M2C_FIELD(arg0->f28, u16 *, 0x58) |= 1;
+        ((Obj803E5E78_f28 *)arg0->f28)->f58 |= 1;
     }
 }
 
@@ -129,8 +156,8 @@ void fn_800437E0(s32 arg0, u32 arg1, f32 farg0) {
 
     if (arg1 < 1U) {
         p = arg0 + (arg1 * 4);
-        f = (f32) M2C_FIELD(p, f32 *, 0x30);
-        M2C_FIELD(p, f32 *, 0x30) = (f32) (f + farg0);
+        f = (f32) ((T_fn_800437E0_p *)p)->f30;
+        ((T_fn_800437E0_p *)p)->f30 = (f32) (f + farg0);
     }
 }
 

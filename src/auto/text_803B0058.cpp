@@ -6,10 +6,21 @@
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
+/* view structs (m2: per-function views of raw-offset accesses) */
+typedef struct Vfn_803B09DC_0 { u8 p0[0x20]; s32 f20; s32 f24; } Vfn_803B09DC_0;
+typedef struct Vfn_803B0354_0 { u8 p0[0x10]; u32 f10; } Vfn_803B0354_0;
+typedef struct Vfn_803B0354_1 { u8 p0[0x20]; s32 f20; } Vfn_803B0354_1;
+typedef struct Vfn_803B02B4_0 { u8 p0[0xC]; s32 fC; u8 p10[0x10]; s32 f20; } Vfn_803B02B4_0;
+typedef struct Vfn_803B028C_0 { u8 p0[0x8]; s32 f8; } Vfn_803B028C_0;
 /* S803B00B0: first parameter of fn_803B00B0 */
 #define S803B00B0_MEMBERS \
-    u8 p0[0x14]; \
-    s32 f14;
+    u32 f0; \
+    u32 f4; \
+    u8 p8[0x8]; \
+    void *f10; \
+    s32 f14; \
+    u8 p18[0x148]; \
+    s32 f160;
 typedef struct S803B00B0 { S803B00B0_MEMBERS } S803B00B0;
 /* S803B00DC: first parameter of fn_803B00DC */
 #define S803B00DC_MEMBERS \
@@ -36,6 +47,27 @@ typedef struct S803B033C { S803B033C_MEMBERS } S803B033C;
     u8 p0[0x40]; \
     s32 f40;
 typedef struct S803B0344 { S803B0344_MEMBERS } S803B0344;
+/* pointee structs (pointer analysis, s58) */
+typedef struct S80362BB0_f120 S80362BB0_f120;
+typedef struct T_fn_803B0058_arg0 T_fn_803B0058_arg0;
+typedef struct T_803B0058_2 T_803B0058_2;
+#define S80362BB0_f120_MEMBERS \
+    u8 p0[0x42]; \
+    u16 f42; \
+    u8 p44[0x8]; \
+    u8 f4C; \
+    u8 f4D;
+struct S80362BB0_f120 { S80362BB0_f120_MEMBERS };
+#define T_fn_803B0058_arg0_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4;
+struct T_fn_803B0058_arg0 { T_fn_803B0058_arg0_MEMBERS };
+#define T_803B0058_2_MEMBERS \
+    u8 p0[0x10]; \
+    u8 *f10; \
+    u8 p14[0x14C]; \
+    s32 f160;
+struct T_803B0058_2 { T_803B0058_2_MEMBERS };
 
 typedef struct {
     u32 unk0;
@@ -62,7 +94,7 @@ M2C_UNK fn_803B1F90(void *, s32);
 void fn_803B0058(Obj803DFE00V *arg0) {
     arg0->m803ABC6C();
     arg0->m803ABC64();
-    M2C_FIELD(arg0, s32 *, 4) |= 0x8000;
+    ((T_fn_803B0058_arg0 *)arg0)->f4 |= 0x8000;
 }
 
 void fn_803B00B0(S803B00B0 *arg0, s32 arg1) {
@@ -80,6 +112,11 @@ void fn_803B00DC(S803B00DC *arg0, s32 arg1) {
     arg0->f18 = arg1;
 }
 
+/* unit-local structs (m2 fork A) */
+#define N_fn_803B00E4_arg0_MEMBERS \
+    u8 p0[0x14]; \
+    f32 f14;
+typedef struct N_fn_803B00E4_arg0 { N_fn_803B00E4_arg0_MEMBERS } N_fn_803B00E4_arg0;
 M2C_UNK fn_803B00E4(Obj80439FD0 *arg0, s32 arg1) {
     extern void *lbl_80439FD0[20];
 
@@ -94,15 +131,15 @@ M2C_UNK fn_803B00E4(Obj80439FD0 *arg0, s32 arg1) {
         fn_803B1ECC((u8 *) arg0 + 0x50);
     }
     arg0->f48 = ((u8 *)lbl_80439FD0);
-    M2C_FIELD(arg0->f0, void **, 0x10) = ((u8 *)lbl_80439FD0) + 0x1C;
-    M2C_FIELD(arg0->f0, s32 *, 0x160) = (u8 *) arg0 + 0x50 - ((u8 *)arg0->f0);
+    ((S803B00B0 *)arg0->f0)->f10 = ((u8 *)lbl_80439FD0) + 0x1C;
+    ((S803B00B0 *)arg0->f0)->f160 = (u8 *) arg0 + 0x50 - ((u8 *)arg0->f0);
     x = fn_8037EF34(0x53464444);
-    M2C_FIELD(arg0->f0, u32 *, 0) = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
+    ((S803B00B0 *)arg0->f0)->f0 = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
     arg0->f4 = 0;
     arg0->f8 = 0.0f;
     arg0->fC = 0.0f;
     arg0->f10 = fn_80372FDC();
-    M2C_FIELD(arg0, f32 *, 0x14) = fn_80372FEC();
+    ((N_fn_803B00E4_arg0 *)arg0)->f14 = fn_80372FEC();
     arg0->f18 = 0.0f;
     arg0->f1C = 0.0f;
     arg0->f20 = -10.1000004f;
@@ -123,8 +160,8 @@ void *fn_803B01F0(VInit *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         ((Obj80439FD0 *)arg0)->f48 = ((u8 *)lbl_80439FD0);
-        M2C_FIELD(((Obj80439FD0 *)arg0)->f0, u8 **, 0x10) = ((u8 *)lbl_80439FD0) + 0x1C;
-        M2C_FIELD(((Obj80439FD0 *)arg0)->f0, s32 *, 0x160) = (s32) arg0 + 0x50 - (s32) ((Obj80439FD0 *)arg0)->f0;
+        ((T_803B0058_2 *)((Obj80439FD0 *)arg0)->f0)->f10 = ((u8 *)lbl_80439FD0) + 0x1C;
+        ((T_803B0058_2 *)((Obj80439FD0 *)arg0)->f0)->f160 = (s32) arg0 + 0x50 - (s32) ((Obj80439FD0 *)arg0)->f0;
         arg0->init();
         if (arg1 != 0) {
             fn_803B1F90((char *) arg0 + 0x50, 0);
@@ -138,15 +175,15 @@ void *fn_803B01F0(VInit *arg0, s32 arg1) {
 
 s32 fn_803B028C(const s32 *arg0) {
     s32 fn_803B27B0(s32);
-    return M2C_FIELD(fn_803B27B0(*arg0), s32 *, 8);
+    return ((Vfn_803B028C_0 *)(fn_803B27B0(*arg0)))->f8;
 }
 
 s32 fn_803B02B4(s32 *arg0) {
     s32 fn_803B27B0(s32);
-    if (M2C_FIELD(fn_803B27B0(*arg0), s32 *, 0x20) == 0x21) {
-        return M2C_FIELD(fn_803B27B0(*arg0), s32 *, 0xC) / 2;
+    if (((Vfn_803B02B4_0 *)(fn_803B27B0(*arg0)))->f20 == 0x21) {
+        return ((Vfn_803B02B4_0 *)(fn_803B27B0(*arg0)))->fC / 2;
     }
-    return M2C_FIELD(fn_803B27B0(*arg0), s32 *, 0xC);
+    return ((Vfn_803B02B4_0 *)(fn_803B27B0(*arg0)))->fC;
 }
 
 void fn_803B0318(S803B0318 *arg0, f32 farg0) {
@@ -180,6 +217,11 @@ s32 fn_803B034C(Obj80439FD0 *arg0) {
 #pragma push
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
+/* unit-local structs (m2 fork A) */
+#define N_fn_803B0354_arg0_MEMBERS \
+    u8 p0[0x14]; \
+    f32 f14;
+typedef struct N_fn_803B0354_arg0 { N_fn_803B0354_arg0_MEMBERS } N_fn_803B0354_arg0;
 void fn_803B0354(void *arg0) {
     extern void *lbl_805709A0;
 
@@ -224,7 +266,7 @@ void fn_803B0354(void *arg0) {
     f32 *q;
     s32 value;
 
-    flags = M2C_FIELD(((Obj80439FD0 *)arg0)->f0, u32 *, 4);
+    flags = ((S803B00B0 *)((Obj80439FD0 *)arg0)->f0)->f4;
     if (!(flags & 0x40000000) && (flags & 0x20000000)) {
         x0v = ((u32)((Obj80439FD0 *)arg0)->f28);
         x1v = ((u32)((Obj80439FD0 *)arg0)->f2C);
@@ -242,7 +284,7 @@ void fn_803B0354(void *arg0) {
         d0[1] = 0.00392156886f * (f32)((x2v >> 8) & 0xFF);
         d0[0] = 0.00392156886f * (f32)(x2v & 0xFF);
         w = ((Obj80439FD0 *)arg0)->f10;
-        h = M2C_FIELD(arg0, f32 *, 0x14);
+        h = ((N_fn_803B0354_arg0 *)arg0)->f14;
         x3v = ((u32)((Obj80439FD0 *)arg0)->f34);
         d1[3] = 0.00392156886f * (f32)(x3v >> 24);
         d1[2] = 0.00392156886f * (f32)((x3v >> 16) & 0xFF);
@@ -312,20 +354,20 @@ void fn_803B0354(void *arg0) {
         fn_8035E06C(cur->f120, -1, 0x800);
         fn_80362BB0(cur);
         obj.value = cur->f120;
-        M2C_FIELD(obj.value, u32 *, 0x10) &= ~0x40;
+        ((Vfn_803B0354_0 *)(obj.value))->f10 &= ~0x40;
         value = ((Obj80439FD0 *)arg0)->f44;
         fn_80362BB0(cur);
-        M2C_FIELD(cur->f120, u8 *, 0x4C) = value;
+        ((S80362BB0_f120 *)cur->f120)->f4C = value;
         value = ((Obj80439FD0 *)arg0)->f40;
         fn_80362BB0(cur);
-        M2C_FIELD(cur->f120, u16 *, 0x42) = (u64)value & 0xFFFFULL;
+        ((S80362BB0_f120 *)cur->f120)->f42 = (u64)value & 0xFFFFULL;
         value = ((Obj80439FD0 *)arg0)->f3C;
         fn_80362BB0(cur);
         obj.value = cur->f120;
-        M2C_FIELD(obj.value, u8 *, 0x4D) = (value & 7) | (M2C_FIELD(obj.value, u8 *, 0x4D) & 0xF8);
+        ((S80362BB0_f120 *)obj.value)->f4D = (value & 7) | (((S80362BB0_f120 *)obj.value)->f4D & 0xF8);
         fn_80362BB0(cur);
         obj.value = cur->f120;
-        M2C_FIELD(obj.value, u8 *, 0x4D) = (M2C_FIELD(obj.value, u8 *, 0x4D) & 0xC7) | 0x18;
+        ((S80362BB0_f120 *)obj.value)->f4D = (((S80362BB0_f120 *)obj.value)->f4D & 0xC7) | 0x18;
         fn_80362950(cur);
         fn_8039E28C(fn_80362980(lbl_805709A0));
         vz = ((Obj80439FD0 *)arg0)->f20;
@@ -341,7 +383,7 @@ void fn_803B0354(void *arg0) {
         vec.value[2] = vz;
         fn_8039E338(value, value, vec.value);
         flag = 0;
-        if (M2C_FIELD(fn_803B27B0(*(s32 *)arg0), s32 *, 0x20) == 0x11) {
+        if (((Vfn_803B0354_1 *)(fn_803B27B0(*(s32 *)arg0)))->f20 == 0x11) {
             if ((((u32)((Obj80439FD0 *)arg0)->f28) >> 24) != 0xFF || (((u32)((Obj80439FD0 *)arg0)->f2C) >> 24) != 0xFF ||
                 (((u32)((Obj80439FD0 *)arg0)->f30) >> 24) != 0xFF || (((u32)((Obj80439FD0 *)arg0)->f34) >> 24) != 0xFF) {
                 flag = 1;
@@ -373,9 +415,9 @@ s32 fn_803B09DC(void *arg0) {
     u32 size;
     width=fn_803B028C((const long *)arg0);
     height=fn_803B02B4((long *)arg0);
-    if(M2C_FIELD(fn_803B27B0(((s32)((Obj80439FD0 *)arg0)->f0)),s32 *,0x20)==0x21)
+    if(((Vfn_803B09DC_0 *)(fn_803B27B0(((s32)((Obj80439FD0 *)arg0)->f0))))->f20==0x21)
         fn_803B27B0(((s32)((Obj80439FD0 *)arg0)->f0));
-    switch(M2C_FIELD(fn_803B27B0(((s32)((Obj80439FD0 *)arg0)->f0)),s32 *,0x24)) {
+    switch(((Vfn_803B09DC_0 *)(fn_803B27B0(((s32)((Obj80439FD0 *)arg0)->f0))))->f24) {
     case 2:
     case 0:
         obj=fn_8000D760(0x40);

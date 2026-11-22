@@ -12,6 +12,18 @@ void fn_8036EBB0(void *, s32);
     u8 p8[0x28]; \
     f32 f30;
 typedef struct Obj803E6478 { Obj803E6478_MEMBERS } Obj803E6478;
+#include "cls/Obj80438A40.h"
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_805709A0 T_lbl_805709A0;
+typedef struct T_fn_8004B620_p T_fn_8004B620_p;
+#define T_lbl_805709A0_MEMBERS \
+    u8 p0[0x28]; \
+    struct Obj804392A0 *f28;
+struct T_lbl_805709A0 { T_lbl_805709A0_MEMBERS };
+#define T_fn_8004B620_p_MEMBERS \
+    u8 p0[0x30]; \
+    f32 f30;
+struct T_fn_8004B620_p { T_fn_8004B620_p_MEMBERS };
 extern void *lbl_803E6478[16];
 
 s32 fn_80381544(f32);
@@ -93,7 +105,7 @@ void fn_8004B5CC(Obj803E6478 *arg0) {
 
     if (!(arg0->f0 & 0x40000000)) {
         x = arg0->f30;
-        p = M2C_FIELD(lbl_805709A0, void **, 0x28);
+        p = ((T_lbl_805709A0 *)lbl_805709A0)->f28;
         fn_8036EBB0(p, fn_80381544(182.04445f * x));
     }
 }
@@ -104,8 +116,8 @@ void fn_8004B620(s32 arg0, u32 arg1, f32 farg0) {
 
     if (arg1 < 1U) {
         p = arg0 + (arg1 * 4);
-        f = (f32) M2C_FIELD(p, f32 *, 0x30);
-        M2C_FIELD(p, f32 *, 0x30) = (f32) (f + farg0);
+        f = (f32) ((T_fn_8004B620_p *)p)->f30;
+        ((T_fn_8004B620_p *)p)->f30 = (f32) (f + farg0);
     }
 }
 

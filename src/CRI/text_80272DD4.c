@@ -1,11 +1,14 @@
 /* Functions from 0x80272DD4 to 0x80272F0C, a part of text_80272868.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803D1B98.h"
+#include "cls/S80243920.h"
 /* structs of this unit (struct conversion, hgen) */
+/* view structs (m2: per-function views of raw-offset accesses) */
+typedef struct VReleaseSlot_8026FE60_0 { u8 p0[0xC]; void (*fC)(void *); } VReleaseSlot_8026FE60_0;
 /* T_S_criProcess8026E334_80272DD4_20AC: what S_criProcess8026E334_80272DD4.f20AC points to (struct conversion, step 5) */
 #define T_S_criProcess8026E334_80272DD4_20AC_MEMBERS \
     void *f0; \
-    void *f4; \
+    struct S80243920 *f4; \
     u8 p8[0x34]; \
     void *f3C; \
     u8 p40[0x4]; \
@@ -30,6 +33,13 @@ typedef struct S_criProcess8026E334_80272DD4 { S_criProcess8026E334_80272DD4_MEM
     u8 p0[0x2024]; \
     u8 *f2024;
 typedef struct S80272E84 { S80272E84_MEMBERS } S80272E84;
+/* pointee structs (pointer analysis, s58) */
+typedef struct S80272E84_f2024 S80272E84_f2024;
+#define S80272E84_f2024_MEMBERS \
+    u8 p0[0x150]; \
+    s32 f150; \
+    s32 f154;
+struct S80272E84_f2024 { S80272E84_f2024_MEMBERS };
 
 s32 fn_80272BE8();
 
@@ -40,7 +50,7 @@ void *obj;
 if(type==5) {
 obj=*slot;
 if(obj) {
-M2C_FIELD(*(void **)obj,void (**)(void *),0xC)(obj);
+((VReleaseSlot_8026FE60_0 *)(*(void **)obj))->fC(obj);
 *slot=0;
 }
 }
@@ -281,8 +291,8 @@ s32 fn_80272E84(S80272E84 *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         return 0;
     }
     temp_r5 = arg0->f2024;
-    M2C_FIELD(temp_r5, s32 *, 0x150) = arg3;
-    M2C_FIELD(temp_r5, s32 *, 0x154) = arg4;
+    ((S80272E84_f2024 *)temp_r5)->f150 = arg3;
+    ((S80272E84_f2024 *)temp_r5)->f154 = arg4;
     ((s32 *) (temp_r5 + 0x40))[arg1 - 0xBC] = arg2;
     return 0;
 }

@@ -1,6 +1,8 @@
 /* Functions from 0x800500B0 to 0x80050468, a part of text_8004F900.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
+/* view structs (m2: per-function views of raw-offset accesses) */
+typedef struct Vfn_8005021C_0 { u8 p0[0x4]; void *f4; } Vfn_8005021C_0;
 /* Obj803E6838: vtable lbl_803E6838 (auto/text_800500B0.c); ctor/dtor fn_800500B0; alloc size 0x48 */
 #define Obj803E6838_MEMBERS \
     u32 f0; \
@@ -24,7 +26,7 @@ typedef struct Obj803E6838_f2C { Obj803E6838_f2C_MEMBERS } Obj803E6838_f2C;
 /* Obj803E6838_f2C_f4: pointer type inferred from use (tinf): pointee of Obj803E6838_f2C.f4 */
 #define Obj803E6838_f2C_f4_MEMBERS \
     u8 p0[0x4]; \
-    void **f4;
+    struct T_800500B0_1 **f4;
 typedef struct Obj803E6838_f2C_f4 { Obj803E6838_f2C_f4_MEMBERS } Obj803E6838_f2C_f4;
 /* S8005021C_key: pointer type inferred from use (tinf): fn_8005021C:key */
 #define S8005021C_key_MEMBERS \
@@ -39,6 +41,17 @@ typedef struct S8005021C_key { S8005021C_key_MEMBERS } S8005021C_key;
     f32 f8; \
     u32 fC;
 typedef struct S800502AC_obj { S800502AC_obj_MEMBERS } S800502AC_obj;
+/* pointee structs (pointer analysis, s58) */
+typedef struct Obj803E6838_f20 Obj803E6838_f20;
+typedef struct T_800500B0_1 T_800500B0_1;
+#define Obj803E6838_f20_MEMBERS \
+    u8 p0[0x74]; \
+    void *f74;
+struct Obj803E6838_f20 { Obj803E6838_f20_MEMBERS };
+#define T_800500B0_1_MEMBERS \
+    u8 p0[0x4]; \
+    struct S800502AC_obj *f4;
+struct T_800500B0_1 { T_800500B0_1_MEMBERS };
 extern void *lbl_803E6838[16];
 extern const f32 lbl_805714C8[1];
 
@@ -151,7 +164,7 @@ void fn_8005021C(Obj803E6838 *arg0) {
     if ((flags & 0x40000000) || (flags & 0x08000000)) {
         return;
     }
-    key = M2C_FIELD(*arg0->f2C->f4->f4, void **, 4);
+    key = ((Vfn_8005021C_0 *)(*arg0->f2C->f4->f4))->f4;
     arg0->f3C = ReadSwapF32(&key->f0);
     raw = key->fC;
     arg0->f44 = fn_80022DB8(arg0, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
@@ -171,12 +184,12 @@ void fn_800502AC(Obj803E6838 *arg0) {
     if (arg0->f30 < -1) {
         return;
     }
-    obj = M2C_FIELD(M2C_FIELD((void * *)arg0->f2C->f4, void ***, 4)[arg0->f34], void **, 4);
+    obj = ((Obj803E6838_f2C_f4 *)((void * *)arg0->f2C->f4))->f4[arg0->f34]->f4;
     val = fn_80022DB8(arg0, ABDA_SWAP32(obj->fC));
     arg0->f40 = val;
     if (arg0->f44 <= arg0->f3C
         && (f32) (f64) val >= arg0->f3C) {
-        cb = M2C_FIELD(arg0->f20, void **, 0x74);
+        cb = ((Obj803E6838_f20 *)arg0->f20)->f74;
         if (cb != NULL) {
             cb(ReadSwapF32(&obj->f0), 3,
                (s32) ReadSwapF32(&obj->f4),
@@ -190,7 +203,7 @@ void fn_800502AC(Obj803E6838 *arg0) {
             }
             arg0->f34 = 0;
         }
-        obj = M2C_FIELD(M2C_FIELD((void * *)arg0->f2C->f4, void ***, 4)[arg0->f34], void **, 4);
+        obj = ((Obj803E6838_f2C_f4 *)((void * *)arg0->f2C->f4))->f4[arg0->f34]->f4;
         arg0->f3C += ReadSwapF32(&obj->f0);
     }
     arg0->f44 = arg0->f40;

@@ -2,23 +2,6 @@
 #include "common.h"
 #include "cls/Obj80406F80.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S_Actor_SetPosFrom_8018C8FC: first parameter of Actor_SetPosFrom; merged with 1 other struct of this unit with a compatible layout (s52) */
-#define S_Actor_SetPosFrom_8018C8FC_MEMBERS \
-    u8 p0[0xA4]; \
-    u32 fA4; \
-    u8 pA8[0x8]; \
-    u32 fB0; \
-    u8 pB4[0x8]; \
-    f32 fBC; \
-    f32 fC0; \
-    f32 fC4; \
-    f32 fC8; \
-    u8 pCC[0x20]; \
-    s32 fEC; \
-    s32 fF0; \
-    s32 fF4; \
-    s32 fF8;
-typedef struct S_Actor_SetPosFrom_8018C8FC { S_Actor_SetPosFrom_8018C8FC_MEMBERS } S_Actor_SetPosFrom_8018C8FC;
 /* S_fn_80197728_8018C8FC: first parameter of fn_80197728 */
 #define S_fn_80197728_8018C8FC_MEMBERS \
     u8 p0[0x4C]; \
@@ -38,7 +21,7 @@ M2C_UNK fn_803ABC60();
 M2C_UNK fn_801BE2D0();
 M2C_UNK fn_801BE340();
 
-static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,offset):0; }
+static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? ((void **)lbl_8056FF88)[offset / 4]:0; }
 
 void fn_801BE33C();
 

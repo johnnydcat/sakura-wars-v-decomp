@@ -2,16 +2,25 @@
 #include "common.h"
 #include "cls/Obj80439FD0.h"
 #include "cpp/Obj803DFE00.hpp"
+/* structs of this unit (struct conversion, hgen) */
 
 extern "C" {
-/* structs of this unit (struct conversion, hgen) */
-/* S_FlagObjReady_803B0BC0: first parameter of FlagObjReady */
-#define S_FlagObjReady_803B0BC0_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4; \
-    u8 p8[0x24]; \
-    void *f2C;
-typedef struct S_FlagObjReady_803B0BC0 { S_FlagObjReady_803B0BC0_MEMBERS } S_FlagObjReady_803B0BC0;
+/* pointee structs (pointer analysis, s58) */
+typedef struct Obj80439FD0_f0 Obj80439FD0_f0;
+typedef struct T_fn_803B0CB4_base T_fn_803B0CB4_base;
+#define Obj80439FD0_f0_MEMBERS \
+    u32 f0; \
+    u8 p4[0xC]; \
+    void *f10; \
+    u8 p14[0x8]; \
+    s32 f1C; \
+    u8 p20[0x140]; \
+    s32 f160;
+struct Obj80439FD0_f0 { Obj80439FD0_f0_MEMBERS };
+#define T_fn_803B0CB4_base_MEMBERS \
+    u8 p0[0x160]; \
+    s32 f160;
+struct T_fn_803B0CB4_base { T_fn_803B0CB4_base_MEMBERS };
 
 struct VStreamBase {
     u8 pad[0x10];
@@ -86,13 +95,13 @@ void *fn_803B0BC0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     fn_803B00E4(arg0, 0);
     fn_803B1438((u8 *) arg0 + 0x50, 0);
     ((Obj8043A020 *)arg0)->f48 = ((u8 *)lbl_8043A020);
-    M2C_FIELD(((Obj8043A020 *)arg0)->f0, void **, 0x10) = ((u8 *)lbl_8043A020) + 0x34;
+    ((Obj80439FD0_f0 *)((Obj8043A020 *)arg0)->f0)->f10 = ((u8 *)lbl_8043A020) + 0x34;
     ((Obj8043A020 *)arg0)->f60 = ((u8 *)lbl_8043A020) + 0x1C;
-    M2C_FIELD(((Obj8043A020 *)arg0)->f0, s32 *, 0x160) = (u8 *) arg0 + 0x68 - ((u8 *)((Obj80439FD0 *)arg0)->f0);
+    ((Obj80439FD0_f0 *)((Obj8043A020 *)arg0)->f0)->f160 = (u8 *) arg0 + 0x68 - ((u8 *)((Obj80439FD0 *)arg0)->f0);
     x = fn_8037EF34(0x53464457);
-    M2C_FIELD(((Obj8043A020 *)arg0)->f0, u32 *, 0) = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
+    ((Obj80439FD0_f0 *)((Obj8043A020 *)arg0)->f0)->f0 = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
     if (fn_803B20BC(((Obj8043A020 *)arg0)->f0, arg2, arg3) == 0) {
-        M2C_FIELD(((Obj8043A020 *)arg0)->f0, s32 *, 0x1C) = 1;
+        ((Obj80439FD0_f0 *)((Obj8043A020 *)arg0)->f0)->f1C = 1;
     }
     return arg0;
 }
@@ -105,10 +114,10 @@ void *fn_803B0CB4(Obj8043A020 *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         arg0->f48 = ((u8 *)lbl_8043A020);
-        M2C_FIELD(arg0->f0, u8 **, 0x10) = ((u8 *)lbl_8043A020) + 0x34;
+        ((Obj80439FD0_f0 *)arg0->f0)->f10 = ((u8 *)lbl_8043A020) + 0x34;
         arg0->f60 = ((u8 *)lbl_8043A020) + 0x1C;
         base = ((s32)arg0->f0);
-        M2C_FIELD(base, s32 *, 0x160) = (s32) arg0 + 0x68 - base;
+        ((T_fn_803B0CB4_base *)base)->f160 = (s32) arg0 + 0x68 - base;
         fn_803B27B8(((s32)arg0->f0));
         fn_803B14DC((char *) arg0 + 0x50, 0);
         fn_803B01F0((struct VInit *) arg0, 0);

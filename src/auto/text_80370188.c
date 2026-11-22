@@ -5,7 +5,9 @@
 #define S80370348_node_MEMBERS \
     u16 f0; \
     u8 p2[0x2]; \
-    s32 f4;
+    union { s32 f4; void (*f4_fn)(); }; \
+    u8 p8[0x4]; \
+    struct S80370348_node *fC;
 typedef struct S80370348_node { S80370348_node_MEMBERS } S80370348_node;
 
 ;
@@ -193,11 +195,11 @@ void fn_80370504(void) {
 
     p = lbl_80570A10;
     while (p != NULL) {
-        fn = M2C_FIELD(p, void (**)(), 4);
+        fn = ((S80370348_node *)p)->f4_fn;
         if (fn != NULL) {
             fn();
         }
-        p = M2C_FIELD(p, void **, 0xC);
+        p = ((S80370348_node *)p)->fC;
     }
 }
 
@@ -208,11 +210,11 @@ M2C_UNK fn_80370550(void) {
 
     p = lbl_80570A0C;
     while (p != NULL) {
-        fn = M2C_FIELD(p, void (**)(), 4);
+        fn = ((S80370348_node *)p)->f4_fn;
         if (fn != NULL) {
             fn();
         }
-        p = M2C_FIELD(p, void **, 0xC);
+        p = ((S80370348_node *)p)->fC;
     }
 }
 

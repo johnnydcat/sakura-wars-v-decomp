@@ -14,14 +14,24 @@ typedef struct T_S_SelValue8013AC4C_8013DED0_21C { T_S_SelValue8013AC4C_8013DED0
     u8 p0[0x21C]; \
     struct T_S_SelValue8013AC4C_8013DED0_21C *f21C;
 typedef struct S_SelValue8013AC4C_8013DED0 { S_SelValue8013AC4C_8013DED0_MEMBERS } S_SelValue8013AC4C_8013DED0;
-/* Obj80400A50: vtable lbl_80400A50 (auto/text_8013DED0.c) */
-#define Obj80400A50_MEMBERS
-typedef struct Obj80400A50 { u8 unused; } Obj80400A50;
 /* Obj80400AA4: vtable lbl_80400AA4 (auto/text_8013DED0.c) */
 #define Obj80400AA4_MEMBERS \
     u8 p0[0x4]; \
     u32 f4;
 typedef struct Obj80400AA4 { Obj80400AA4_MEMBERS } Obj80400AA4;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_S_SelValue8013AC4C_8013DED0_21C_f18 T_S_SelValue8013AC4C_8013DED0_21C_f18;
+typedef struct T_SelValue8013AC4C_entry T_SelValue8013AC4C_entry;
+#define T_S_SelValue8013AC4C_8013DED0_21C_f18_MEMBERS \
+    u8 p0[0x8]; \
+    u32 f8;
+struct T_S_SelValue8013AC4C_8013DED0_21C_f18 { T_S_SelValue8013AC4C_8013DED0_21C_f18_MEMBERS };
+#define T_SelValue8013AC4C_entry_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4; \
+    u8 p8[0x1]; \
+    u8 f9;
+struct T_SelValue8013AC4C_entry { T_SelValue8013AC4C_entry_MEMBERS };
 
 extern void *lbl_80400A50[];
 extern void *lbl_80400AA4[];
@@ -123,15 +133,15 @@ static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8013DED0 *owner, s32 id, s
     if (owner->f21C == NULL) return 0;
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
-    if (index >= M2C_FIELD(table->f18, u32 *, 8)) entry = NULL;
+    if (index >= ((T_S_SelValue8013AC4C_8013DED0_21C_f18 *)table->f18)->f8) entry = NULL;
     else entry = (u8 *)table->f1C + index * 12;
     if (entry == NULL) return 0;
     if (variant != 0) {
-        if (M2C_FIELD(entry, u8 *, 9) <= 1) return 0;
-        return M2C_FIELD(entry, s32 *, 4) + 12;
+        if (((T_SelValue8013AC4C_entry *)entry)->f9 <= 1) return 0;
+        return ((T_SelValue8013AC4C_entry *)entry)->f4 + 12;
     }
-    if (M2C_FIELD(entry, u8 *, 9) == 0) return 0;
-    return M2C_FIELD(entry, s32 *, 4);
+    if (((T_SelValue8013AC4C_entry *)entry)->f9 == 0) return 0;
+    return ((T_SelValue8013AC4C_entry *)entry)->f4;
 }
 
 void *fn_8013DED0(void *arg0) {

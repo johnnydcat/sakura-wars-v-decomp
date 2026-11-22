@@ -1,5 +1,29 @@
 /* Functions from 0x80386300 to 0x803866D0, a part of text_80375B94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_8056D580 T_lbl_8056D580;
+typedef struct T_fn_80386300_p T_fn_80386300_p;
+#define T_lbl_8056D580_MEMBERS \
+    u8 p0[0x4]; \
+    s16 f4; \
+    s16 f6; \
+    u8 p8[0xC]; \
+    s32 f14; \
+    u8 p18[0x14]; \
+    s32 f2C;
+struct T_lbl_8056D580 { T_lbl_8056D580_MEMBERS };
+#define T_fn_80386300_p_MEMBERS \
+    u8 p0[0x4]; \
+    u16 f4; \
+    u8 p6[0x2]; \
+    u16 f8; \
+    u8 pA[0x6]; \
+    u16 f10; \
+    u8 p12[0x6]; \
+    u8 f18; \
+    u8 f19;
+struct T_fn_80386300_p { T_fn_80386300_p_MEMBERS };
 
 /* This file's .bss from 0x80510450. The game is C++, where mwcc lays .bss out in declaration order (in C it
    uses the order the code first names each object). */
@@ -78,23 +102,23 @@ extern f32 lbl_8056FAD0;
 extern f32 lbl_80570AC8;
 
 f32 height,x,y;
-void *p;
+T_fn_80386300_p *p;
 s32 h,w;
 p=fn_8039C840();
 x=0.0f;
 y=lbl_8056FAD0;
 if(VIGetTvFormat()==1) {x=lbl_80570AC8; y=448.0f;}
-if(!M2C_FIELD(p,u8*,0x18)){
+if(!p->f18){
 height=fn_8039C854();
 GXSetViewport(0.0f,lbl_80570AC8,fn_8039C84C(),height,0.0f,1.0f);
 GXSetScissor(0,__cvt_fp2unsigned(lbl_80570AC8),__cvt_fp2unsigned(fn_8039C84C()),__cvt_fp2unsigned(fn_8039C854()));
 }
-GXSetDispCopySrc(0,(u16)x,M2C_FIELD(p,u16*,4),(u16)y);
-GXSetDispCopyDst(M2C_FIELD(p,u16*,4),M2C_FIELD(p,u16*,8));
-GXSetDispCopyYScale((f32)M2C_FIELD(p,u16*,8)/y);
-GXSetCopyFilter(M2C_FIELD(p,u8*,0x19),(u8*)p+0x1A,1,(u8*)p+0x32);
-if(M2C_FIELD(p,u8*,0x19))fn_80316AC0(2,0);else fn_80316AC0(1,0);
-if(M2C_FIELD(p,u16*,8)<M2C_FIELD(p,u16*,0x10))fn_80316C30(M2C_FIELD(p,u8*,0x18),1);else fn_80316C30(M2C_FIELD(p,u8*,0x18),0);
+GXSetDispCopySrc(0,(u16)x,p->f4,(u16)y);
+GXSetDispCopyDst(p->f4,p->f8);
+GXSetDispCopyYScale((f32)p->f8/y);
+GXSetCopyFilter(p->f19,(u8*)p+0x1A,1,(u8*)p+0x32);
+if(p->f19)fn_80316AC0(2,0);else fn_80316AC0(1,0);
+if(p->f8<p->f10)fn_80316C30(p->f18,1);else fn_80316C30(p->f18,0);
 fn_803169A0(1,4,5,0);fn_80316A50(1,3,1);fn_803169F0(1);
 }
 
@@ -154,10 +178,10 @@ void fn_803865B8(void) {
     fn_803133F0();
     fn_8039EBF0(lbl_8056D580, 0x5C);
     fn_8039EBF0(lbl_8056D570, 0x10);
-    M2C_FIELD(lbl_8056D580, s16 *, 4) = width;
-    M2C_FIELD(lbl_8056D580, s16 *, 6) = height;
-    M2C_FIELD(lbl_8056D580, s32 *, 0x14) = lbl_8056EAF0[2];
-    M2C_FIELD(lbl_8056D580, s32 *, 0x2C) = lbl_8056EAF0[5];
+    ((T_lbl_8056D580 *)lbl_8056D580)->f4 = width;
+    ((T_lbl_8056D580 *)lbl_8056D580)->f6 = height;
+    ((T_lbl_8056D580 *)lbl_8056D580)->f14 = lbl_8056EAF0[2];
+    ((T_lbl_8056D580 *)lbl_8056D580)->f2C = lbl_8056EAF0[5];
     lbl_8056D570[0] = lbl_8056D580;
 }
 

@@ -5,8 +5,44 @@
 /* S_SelValue8013AC4C_80141EB0: first parameter of SelValue8013AC4C */
 #define S_SelValue8013AC4C_80141EB0_MEMBERS \
     u8 p0[0x21C]; \
-    void *f21C;
+    struct S_SelValue8013AC4C_80141EB0_f21C *f21C;
 typedef struct S_SelValue8013AC4C_80141EB0 { S_SelValue8013AC4C_80141EB0_MEMBERS } S_SelValue8013AC4C_80141EB0;
+/* pointee structs (pointer analysis, s58) */
+typedef struct S_SelValue8013AC4C_80141EB0_f21C S_SelValue8013AC4C_80141EB0_f21C;
+typedef struct S_SelValue8013AC4C_80141EB0_f21C_f18 S_SelValue8013AC4C_80141EB0_f21C_f18;
+typedef struct T_SelValue8013AC4C_entry T_SelValue8013AC4C_entry;
+typedef struct T_fn_80142058_q T_fn_80142058_q;
+#define S_SelValue8013AC4C_80141EB0_f21C_MEMBERS \
+    u8 p0[0x18]; \
+    struct S_SelValue8013AC4C_80141EB0_f21C_f18 *f18; \
+    void *f1C;
+struct S_SelValue8013AC4C_80141EB0_f21C { S_SelValue8013AC4C_80141EB0_f21C_MEMBERS };
+#define S_SelValue8013AC4C_80141EB0_f21C_f18_MEMBERS \
+    u8 p0[0x8]; \
+    u32 f8;
+struct S_SelValue8013AC4C_80141EB0_f21C_f18 { S_SelValue8013AC4C_80141EB0_f21C_f18_MEMBERS };
+#define T_SelValue8013AC4C_entry_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4; \
+    u8 p8[0x1]; \
+    u8 f9;
+struct T_SelValue8013AC4C_entry { T_SelValue8013AC4C_entry_MEMBERS };
+#define T_fn_80142058_q_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8; \
+    f32 fC; \
+    f32 f10; \
+    s32 f14; \
+    s32 f18; \
+    s32 f1C;
+struct T_fn_80142058_q { T_fn_80142058_q_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_80142058_q_2 T_fn_80142058_q_2;
+#define T_fn_80142058_q_2_MEMBERS \
+    s32 f0; \
+    s32 f4;
+struct T_fn_80142058_q_2 { T_fn_80142058_q_2_MEMBERS };
 u64 fn_803AD5E0(void *, s32);
 
 extern void *lbl_804011A0[];
@@ -40,15 +76,15 @@ static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_80141EB0 *owner, s32 id, s
     if (owner->f21C == NULL) return 0;
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
-    if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) entry = NULL;
-    else entry = (u8 *)M2C_FIELD(table, void **, 0x1C) + index * 12;
+    if (index >= ((S_SelValue8013AC4C_80141EB0_f21C *)table)->f18->f8) entry = NULL;
+    else entry = (u8 *)((S_SelValue8013AC4C_80141EB0_f21C *)table)->f1C + index * 12;
     if (entry == NULL) return 0;
     if (variant != 0) {
-        if (M2C_FIELD(entry, u8 *, 9) <= 1) return 0;
-        return M2C_FIELD(entry, s32 *, 4) + 12;
+        if (((T_SelValue8013AC4C_entry *)entry)->f9 <= 1) return 0;
+        return ((T_SelValue8013AC4C_entry *)entry)->f4 + 12;
     }
-    if (M2C_FIELD(entry, u8 *, 9) == 0) return 0;
-    return M2C_FIELD(entry, s32 *, 4);
+    if (((T_SelValue8013AC4C_entry *)entry)->f9 == 0) return 0;
+    return ((T_SelValue8013AC4C_entry *)entry)->f4;
 }
 
 
@@ -175,14 +211,14 @@ s32 fn_80142058(Obj804011A0 *arg0, void *arg1, s32 a2, s32 a3, s32 a4) {
         w6.v = fn_803AD5E0((u8 *) arg0 + 0x14, 0);
         arg0->f14 = w6.w[0];
         arg0->f18 = w6.w[1];
-        M2C_FIELD(q, f32 *, 0x0) = fn_801CD9C0((void *) arg0);
-        M2C_FIELD(q, f32 *, 0x4) = fn_801CD9C0((void *) arg0);
-        M2C_FIELD(q, f32 *, 0x8) = fn_801CD9C0((void *) arg0);
-        M2C_FIELD(q, f32 *, 0xC) = fn_801CD9C0((void *) arg0);
-        M2C_FIELD(q, f32 *, 0x10) = fn_801CD9C0((void *) arg0);
-        M2C_FIELD(q, s32 *, 0x14) = ((ReadInt)fn_801CD99C)((void *) arg0);
-        M2C_FIELD(q, s32 *, 0x18) = ((ReadInt)fn_801CD99C)((void *) arg0);
-        M2C_FIELD(q, s32 *, 0x1C) = ((ReadInt)fn_801CD99C)((void *) arg0);
+        ((T_fn_80142058_q *)q)->f0 = fn_801CD9C0((void *) arg0);
+        ((T_fn_80142058_q *)q)->f4 = fn_801CD9C0((void *) arg0);
+        ((T_fn_80142058_q *)q)->f8 = fn_801CD9C0((void *) arg0);
+        ((T_fn_80142058_q *)q)->fC = fn_801CD9C0((void *) arg0);
+        ((T_fn_80142058_q *)q)->f10 = fn_801CD9C0((void *) arg0);
+        ((T_fn_80142058_q *)q)->f14 = ((ReadInt)fn_801CD99C)((void *) arg0);
+        ((T_fn_80142058_q *)q)->f18 = ((ReadInt)fn_801CD99C)((void *) arg0);
+        ((T_fn_80142058_q *)q)->f1C = ((ReadInt)fn_801CD99C)((void *) arg0);
     }
     arg4[0] = arg0->f14;
     arg4[1] = arg0->f18;
@@ -201,8 +237,8 @@ s32 fn_80142058(Obj804011A0 *arg0, void *arg1, s32 a2, s32 a3, s32 a4) {
         w8.v = fn_803AD5E0((u8 *) arg0 + 0x14, 0);
         arg0->f14 = w8.w[0];
         arg0->f18 = w8.w[1];
-        M2C_FIELD(q, s32 *, 0x0) = ((ReadInt)fn_801CD99C)((void *) arg0);
-        M2C_FIELD(q, s32 *, 0x4) = ((ReadInt)fn_801CD99C)((void *) arg0);
+        ((T_fn_80142058_q_2 *)q)->f0 = ((ReadInt)fn_801CD99C)((void *) arg0);
+        ((T_fn_80142058_q_2 *)q)->f4 = ((ReadInt)fn_801CD99C)((void *) arg0);
     }
     fn_8000ECA8("[SLG][ACIF] Load AI common information completed.");
     return 1;

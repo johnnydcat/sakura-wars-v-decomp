@@ -4,6 +4,8 @@
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
+/* view structs (m2: per-function views of raw-offset accesses) */
+typedef struct Vfn_8002AC40_0 { u8 p0[0x30]; f32 f30; } Vfn_8002AC40_0;
 /* Obj803E5520: vtable lbl_803E5520 (auto/text_8002A9F8.c); ctor/dtor fn_8002A9F8; alloc size 0x40 */
 #define Obj803E5520_MEMBERS \
     u32 f0; \
@@ -17,6 +19,20 @@ extern "C" {
     f32 f38; \
     f32 f3C;
 typedef struct Obj803E5520 { Obj803E5520_MEMBERS } Obj803E5520;
+/* pointee structs (pointer analysis, s58) */
+typedef struct Obj803E5520_f2C Obj803E5520_f2C;
+typedef struct T_fn_8002AB14_sp8 T_fn_8002AB14_sp8;
+#define Obj803E5520_f2C_MEMBERS \
+    u32 f0; \
+    u32 f4;
+struct Obj803E5520_f2C { Obj803E5520_f2C_MEMBERS };
+#define T_fn_8002AB14_sp8_MEMBERS \
+    u8 p0[0x4]; \
+    f32 f4; \
+    f32 f8; \
+    f32 fC; \
+    f32 f10;
+struct T_fn_8002AB14_sp8 { T_fn_8002AB14_sp8_MEMBERS };
 extern void *lbl_803E5520[16];
 
 extern s32 lbl_805709A0;
@@ -106,24 +122,24 @@ b=fn_8001BAA0(1);
 c=fn_8001BAA0(2);
 if (a==0 || b==0) return;
 ctx=lbl_805709A0;
-sp8[0]=(s32)ABDA_SWAP32(M2C_FIELD(arg0->f2C,u32 *,0x0));
-M2C_FIELD(sp8,f32 *,4)=arg0->f30;
-M2C_FIELD(sp8,f32 *,8)=arg0->f34;
-M2C_FIELD(sp8,f32 *,0xC)=arg0->f38;
-M2C_FIELD(sp8,f32 *,0x10)=arg0->f3C;
-if (ABDA_SWAP32(M2C_FIELD(arg0->f2C,u32 *,0x4))!=0 && !(arg0->f0&1)) {
+sp8[0]=(s32)ABDA_SWAP32(((Obj803E5520_f2C *)arg0->f2C)->f0);
+((T_fn_8002AB14_sp8 *)sp8)->f4=arg0->f30;
+((T_fn_8002AB14_sp8 *)sp8)->f8=arg0->f34;
+((T_fn_8002AB14_sp8 *)sp8)->fC=arg0->f38;
+((T_fn_8002AB14_sp8 *)sp8)->f10=arg0->f3C;
+if (ABDA_SWAP32(((Obj803E5520_f2C *)arg0->f2C)->f4)!=0 && !(arg0->f0&1)) {
 sp8[5]=1;
 } else {
 sp8[5]=0;
 }
-fn_803629D0(ctx,a,b,0.0f==M2C_FIELD(sp8,f32 *,0x10)?0:c,sp8);
+fn_803629D0(ctx,a,b,0.0f==((T_fn_8002AB14_sp8 *)sp8)->f10?0:c,sp8);
 arg0->f0|=1;
 }
 }
 
 void fn_8002AC40(void *arg0, u32 arg1, f32 farg0) {
     if (arg1 < 4U) {
-        M2C_FIELD((s8 *) arg0 + arg1 * 4, f32 *, 0x30) += farg0;
+        ((Vfn_8002AC40_0 *)((s8 *) arg0 + arg1 * 4))->f30 += farg0;
     }
 }
 
@@ -135,9 +151,7 @@ void fn_8002AC60(Obj803E5520 *arg0) {
     arg0->f3C = (f32) 0.0f;
 }
 
-#define U(o) M2C_FIELD(arg0,u32*,o)
 
-#undef U
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;

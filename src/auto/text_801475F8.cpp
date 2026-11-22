@@ -26,6 +26,29 @@ typedef struct S80147848 { S80147848_MEMBERS } S80147848;
 #define Obj804013E8_MEMBERS \
     Obj803DF4E0_MEMBERS
 typedef struct Obj804013E8 { Obj804013E8_MEMBERS } Obj804013E8;
+/* pointee structs (pointer analysis, s58) */
+typedef struct S_SelValue8013AC4C_801475F8_f21C_f18 S_SelValue8013AC4C_801475F8_f21C_f18;
+typedef struct Obj804013E8_f28 Obj804013E8_f28;
+typedef struct T_SelValue8013AC4C_entry T_SelValue8013AC4C_entry;
+typedef struct T_fn_80147880_node T_fn_80147880_node;
+#define S_SelValue8013AC4C_801475F8_f21C_f18_MEMBERS \
+    u8 p0[0x8]; \
+    u32 f8;
+struct S_SelValue8013AC4C_801475F8_f21C_f18 { S_SelValue8013AC4C_801475F8_f21C_f18_MEMBERS };
+#define Obj804013E8_f28_MEMBERS \
+    u8 p0[0x468]; \
+    s32 f468;
+struct Obj804013E8_f28 { Obj804013E8_f28_MEMBERS };
+#define T_SelValue8013AC4C_entry_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4; \
+    u8 p8[0x1]; \
+    u8 f9;
+struct T_SelValue8013AC4C_entry { T_SelValue8013AC4C_entry_MEMBERS };
+#define T_fn_80147880_node_MEMBERS \
+    u8 p0[0x28]; \
+    struct T_fn_80147880_node *f28;
+struct T_fn_80147880_node { T_fn_80147880_node_MEMBERS };
 
 extern void *lbl_804013E8[];
 M2C_UNK fn_801C19C8(void *, s32);
@@ -54,15 +77,15 @@ static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_801475F8 *owner, s32 id, s
     if (owner->f21C == NULL) return 0;
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
-    if (index >= M2C_FIELD(table->f18, u32 *, 8)) entry = NULL;
+    if (index >= ((S_SelValue8013AC4C_801475F8_f21C_f18 *)table->f18)->f8) entry = NULL;
     else entry = (u8 *)table->f1C + index * 12;
     if (entry == NULL) return 0;
     if (variant != 0) {
-        if (M2C_FIELD(entry, u8 *, 9) <= 1) return 0;
-        return M2C_FIELD(entry, s32 *, 4) + 12;
+        if (((T_SelValue8013AC4C_entry *)entry)->f9 <= 1) return 0;
+        return ((T_SelValue8013AC4C_entry *)entry)->f4 + 12;
     }
-    if (M2C_FIELD(entry, u8 *, 9) == 0) return 0;
-    return M2C_FIELD(entry, s32 *, 4);
+    if (((T_SelValue8013AC4C_entry *)entry)->f9 == 0) return 0;
+    return ((T_SelValue8013AC4C_entry *)entry)->f4;
 }
 
 void *fn_801475F8(Obj804013E8 *arg0, s32 arg1) {
@@ -171,7 +194,7 @@ void fn_80147880(void *arg0) {
 
     node = (Obj803DFE00V *)((Obj804013E8 *)arg0)->f2C;
     while (node != NULL) {
-        next = M2C_FIELD(node, Obj803DFE00V **, 0x28);
+        next = ((Obj803DFE00V *)((T_fn_80147880_node *)node)->f28);
         if (node != NULL) {
             delete node;
         }
@@ -187,7 +210,7 @@ void *fn_801478F4(Obj804013E8 *arg0, s32 arg1) {
     Obj80406E20 *cur;
     void *next;
 
-    node = fn_801C7EB0(M2C_FIELD(p, s32 *, 0x468), arg1, p);
+    node = fn_801C7EB0(((Obj804013E8_f28 *)p)->f468, arg1, p);
     if (node == NULL) {
         return NULL;
     }

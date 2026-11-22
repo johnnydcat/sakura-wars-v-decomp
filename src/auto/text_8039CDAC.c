@@ -1,6 +1,16 @@
 /* Functions from 0x8039CDAC to 0x8039DF18, a part of text_8039B950.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
+/* view structs (m2: per-function views of raw-offset accesses) */
+typedef struct Vfn_8039D3AC_lbl_8056E4A0 { u8 p0[0x58]; s32 f58; } Vfn_8039D3AC_lbl_8056E4A0;
+typedef struct Vfn_8039D3AC_lbl_8056E020 { u8 p0[0xA8]; s32 fA8; } Vfn_8039D3AC_lbl_8056E020;
+typedef struct Vfn_8039D398_lbl_8056E4A0 { u8 p0[0x5C]; f32 f5C; } Vfn_8039D398_lbl_8056E4A0;
+typedef struct Vfn_8039D374_lbl_8056E4A0 { u8 p0[0x4C]; f32 f4C; } Vfn_8039D374_lbl_8056E4A0;
+typedef struct Vfn_8039D30C_lbl_8056E020 { u8 p0[0x54]; u8 f54; } Vfn_8039D30C_lbl_8056E020;
+typedef struct Vfn_8039D0D4_state { u8 p0[0x8]; s32 f8; } Vfn_8039D0D4_state;
+typedef struct Vfn_8039D024_lbl_8056E020 { u8 p0[0xA4]; u32 fA4; } Vfn_8039D024_lbl_8056E020;
+typedef struct Vfn_8039CDAC_lbl_8056E020 { u8 p0[0x4]; s32 f4; s32 f8; s32 fC; u8 p10[0x1C]; s32 f2C; u8 p30[0xC]; s32 f3C; s32 f40; s32 f44; s32 f48; u8 p4C[0x8]; u8 f54; u8 p55[0x3]; s32 f58; s32 f5C; u8 p60[0x8]; s32 f68; s32 f6C; s32 f70; s32 f74; u8 p78[0x30]; s32 fA8; u8 pAC[0x38]; s32 fE4; u8 pE8[0x300]; s32 f3E8; s32 f3EC; } Vfn_8039CDAC_lbl_8056E020;
+typedef struct Vfn_8039CDAC_lbl_8056E4A0 { s32 f0; s32 f4; s32 f8; s32 fC; u8 p10[0x10]; f32 f20; f32 f24; s32 f28; u8 p2C[0x4]; f32 f30; f32 f34; u8 p38[0x8]; f32 f40; f32 f44; u8 p48[0x4]; f32 f4C; s32 f50; s32 f54; s32 f58; f32 f5C; } Vfn_8039CDAC_lbl_8056E4A0;
 /* S8039CEF4_p: first parameter of pointer type inferred from use (tinf): fn_8039CEF4:p, pointer type inferred from use (tinf): fn_8039DEFC:p */
 #define S8039CEF4_p_MEMBERS \
     u8 p0[0x20]; \
@@ -49,6 +59,12 @@ typedef struct S8039D2CC_p { S8039D2CC_p_MEMBERS } S8039D2CC_p;
     f32 f24; \
     f32 f28;
 typedef struct S8039D42C_state { S8039D42C_state_MEMBERS } S8039D42C_state;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_8056E420 T_lbl_8056E420;
+#define T_lbl_8056E420_MEMBERS \
+    u8 p0[0x20]; \
+    f32 f20;
+struct T_lbl_8056E420 { T_lbl_8056E420_MEMBERS };
 
 extern s32 lbl_8056E020[];
 extern u8 lbl_8056E4A0[];
@@ -178,44 +194,44 @@ void fn_8039D024(const f32 *);
 
 void fn_8039CDAC(void) {
  M2C_UNK fn_8039B2D0(M2C_UNK);
-M2C_FIELD(lbl_8056E020,u8*,0x54)=0x40;
-M2C_FIELD(lbl_8056E020,s32*,0x2c)=0;
-M2C_FIELD(lbl_8056E020,s32*,0x3c)=0;
-M2C_FIELD(lbl_8056E020,s32*,0x40)=3952;
-M2C_FIELD(lbl_8056E020,s32*,0x4)=0;
-M2C_FIELD(lbl_8056E020,s32*,0x8)=0;
-M2C_FIELD(lbl_8056E020,s32*,0xc)=1;
-M2C_FIELD(lbl_8056E020,s32*,0x68)=1;
-M2C_FIELD(lbl_8056E020,s32*,0x6c)=1;
-M2C_FIELD(lbl_8056E020,s32*,0x70)=1;
-M2C_FIELD(lbl_8056E020,s32*,0x74)=0;
-M2C_FIELD(lbl_8056E020,s32*,0xa8)=0;
-M2C_FIELD(lbl_8056E020,s32*,0x58)=0;
-M2C_FIELD(lbl_8056E020,s32*,0x5c)=0;
-M2C_FIELD(lbl_8056E020,s32*,0x44)=0;
-M2C_FIELD(lbl_8056E020,s32*,0x48)=0;
-M2C_FIELD(lbl_8056E020,s32*,0x3e8)=0;
-M2C_FIELD(lbl_8056E020,s32*,0x3ec)=0;
-M2C_FIELD(lbl_8056E020,s32*,0xe4)=1;
-M2C_FIELD(lbl_8056E4A0,s32*,0x28)=0;
-M2C_FIELD(lbl_8056E4A0,s32*,0x0)=0;
-M2C_FIELD(lbl_8056E4A0,s32*,0x4)=0;
-M2C_FIELD(lbl_8056E4A0,s32*,0x8)=0;
-M2C_FIELD(lbl_8056E4A0,s32*,0xc)=0;
-M2C_FIELD(lbl_8056E4A0,s32*,0x50)=1;
-M2C_FIELD(lbl_8056E4A0,f32*,0x20)=0.0f;
-M2C_FIELD(lbl_8056E4A0,f32*,0x24)=0.0f;
-M2C_FIELD(lbl_8056E4A0,f32*,0x30)=0.0f;
-M2C_FIELD(lbl_8056E4A0,f32*,0x34)=0.0f;
-M2C_FIELD(lbl_8056E4A0,f32*,0x40)=0.0f;
-M2C_FIELD(lbl_8056E4A0,f32*,0x44)=0.0f;
-M2C_FIELD(lbl_8056E4A0,s32*,0x54)=0xF70;
-M2C_FIELD(lbl_8056E4A0,f32*,0x4C)=0.5f;
-M2C_FIELD(lbl_8056E4A0,s32*,0x58)=0;
+((Vfn_8039CDAC_lbl_8056E020 *)lbl_8056E020)->f54=0x40;
+((Vfn_8039CDAC_lbl_8056E020 *)lbl_8056E020)->f2C=0;
+((Vfn_8039CDAC_lbl_8056E020 *)lbl_8056E020)->f3C=0;
+((Vfn_8039CDAC_lbl_8056E020 *)lbl_8056E020)->f40=3952;
+((Vfn_8039CDAC_lbl_8056E020 *)lbl_8056E020)->f4=0;
+((Vfn_8039CDAC_lbl_8056E020 *)lbl_8056E020)->f8=0;
+((Vfn_8039CDAC_lbl_8056E020 *)lbl_8056E020)->fC=1;
+((Vfn_8039CDAC_lbl_8056E020 *)lbl_8056E020)->f68=1;
+((Vfn_8039CDAC_lbl_8056E020 *)lbl_8056E020)->f6C=1;
+((Vfn_8039CDAC_lbl_8056E020 *)lbl_8056E020)->f70=1;
+((Vfn_8039CDAC_lbl_8056E020 *)lbl_8056E020)->f74=0;
+((Vfn_8039CDAC_lbl_8056E020 *)lbl_8056E020)->fA8=0;
+((Vfn_8039CDAC_lbl_8056E020 *)lbl_8056E020)->f58=0;
+((Vfn_8039CDAC_lbl_8056E020 *)lbl_8056E020)->f5C=0;
+((Vfn_8039CDAC_lbl_8056E020 *)lbl_8056E020)->f44=0;
+((Vfn_8039CDAC_lbl_8056E020 *)lbl_8056E020)->f48=0;
+((Vfn_8039CDAC_lbl_8056E020 *)lbl_8056E020)->f3E8=0;
+((Vfn_8039CDAC_lbl_8056E020 *)lbl_8056E020)->f3EC=0;
+((Vfn_8039CDAC_lbl_8056E020 *)lbl_8056E020)->fE4=1;
+((Vfn_8039CDAC_lbl_8056E4A0 *)lbl_8056E4A0)->f28=0;
+((Vfn_8039CDAC_lbl_8056E4A0 *)lbl_8056E4A0)->f0=0;
+((Vfn_8039CDAC_lbl_8056E4A0 *)lbl_8056E4A0)->f4=0;
+((Vfn_8039CDAC_lbl_8056E4A0 *)lbl_8056E4A0)->f8=0;
+((Vfn_8039CDAC_lbl_8056E4A0 *)lbl_8056E4A0)->fC=0;
+((Vfn_8039CDAC_lbl_8056E4A0 *)lbl_8056E4A0)->f50=1;
+((Vfn_8039CDAC_lbl_8056E4A0 *)lbl_8056E4A0)->f20=0.0f;
+((Vfn_8039CDAC_lbl_8056E4A0 *)lbl_8056E4A0)->f24=0.0f;
+((Vfn_8039CDAC_lbl_8056E4A0 *)lbl_8056E4A0)->f30=0.0f;
+((Vfn_8039CDAC_lbl_8056E4A0 *)lbl_8056E4A0)->f34=0.0f;
+((Vfn_8039CDAC_lbl_8056E4A0 *)lbl_8056E4A0)->f40=0.0f;
+((Vfn_8039CDAC_lbl_8056E4A0 *)lbl_8056E4A0)->f44=0.0f;
+((Vfn_8039CDAC_lbl_8056E4A0 *)lbl_8056E4A0)->f54=0xF70;
+((Vfn_8039CDAC_lbl_8056E4A0 *)lbl_8056E4A0)->f4C=0.5f;
+((Vfn_8039CDAC_lbl_8056E4A0 *)lbl_8056E4A0)->f58=0;
 fn_8039CEF4(-100.0f,-10000.0f,0.0f,1.0f);
 fn_8039D024(lbl_803DB860);
-M2C_FIELD(lbl_8056E4A0,f32*,0x5C)=1.0f;
-M2C_FIELD(lbl_8056E420,f32*,0x20)=-1.0f;
+((Vfn_8039CDAC_lbl_8056E4A0 *)lbl_8056E4A0)->f5C=1.0f;
+((T_lbl_8056E420 *)lbl_8056E420)->f20=-1.0f;
 fn_8039B2D0(1);
 }
 
@@ -228,7 +244,7 @@ void fn_8039CEC4(void) {
     M2C_UNK fn_8039B2D0(M2C_UNK);
     extern u8 lbl_8056E4A0[720];
 
-    M2C_FIELD(lbl_8056E4A0, s32 *, 8) = 1;
+    ((Vfn_8039D0D4_state *)lbl_8056E4A0)->f8 = 1;
     fn_8039B2D0(1);
 }
 
@@ -236,7 +252,7 @@ void fn_8039CEDC(void) {
     M2C_UNK fn_8039B2D0(M2C_UNK);
     extern u8 lbl_8056E4A0[720];
 
-    M2C_FIELD(lbl_8056E4A0, s32 *, 8) = 0;
+    ((Vfn_8039D0D4_state *)lbl_8056E4A0)->f8 = 0;
     fn_8039B2D0(1);
 }
 
@@ -286,7 +302,7 @@ void fn_8039D024(const f32 *arg0) {
     r = __cvt_fp2unsigned(255.0f * arg0[0]);
     g = __cvt_fp2unsigned(255.0f * arg0[1]);
     b = __cvt_fp2unsigned(255.0f * arg0[2]);
-    M2C_FIELD(lbl_8056E020, u32 *, 0xA4) = (r & 0xFF) | ((g & 0xFF) << 8) | ((b & 0xFF) << 16);
+    ((Vfn_8039D024_lbl_8056E020 *)lbl_8056E020)->fA4 = (r & 0xFF) | ((g & 0xFF) << 8) | ((b & 0xFF) << 16);
     fn_8039B2D0(1);
 }
 
@@ -310,7 +326,7 @@ u8 *state=lbl_8056E4A0;
 if(lbl_8056FC00) {
 Color4b color;
 S8039D0D4_view *view =(S8039D0D4_view *)lbl_8056E500;
-if(M2C_FIELD(state,s32*,8)) {
+if(((Vfn_8039D0D4_state *)state)->f8) {
 packed=base->fA4;
 color.r=packed;
 color.g=packed>>8;
@@ -396,7 +412,7 @@ void fn_8039D30C(f64 farg0) {
     sp8 = (f32) farg0;
     sp8 *= 128.0f;
     fn_8039ADDC(&spC, &sp8);
-    M2C_FIELD(lbl_8056E020, u8 *, 0x54) = spC;
+    ((Vfn_8039D30C_lbl_8056E020 *)lbl_8056E020)->f54 = spC;
 }
 
 void fn_8039D354(s32 arg0) {
@@ -412,7 +428,7 @@ void fn_8039D364(s32 arg0) {
 void fn_8039D374(f32 farg0) {
     extern u8 lbl_8056E4A0[720];
     M2C_UNK fn_8039B2D0(M2C_UNK);
-    M2C_FIELD(lbl_8056E4A0, f32 *, 0x4C) = farg0;
+    ((Vfn_8039D374_lbl_8056E4A0 *)lbl_8056E4A0)->f4C = farg0;
     fn_8039B2D0(1);
 }
 
@@ -424,7 +440,7 @@ void fn_8039D388(s32 arg0) {
 void fn_8039D398(f32 farg0) {
     extern u8 lbl_8056E4A0[720];
     M2C_UNK fn_8039B2D0(M2C_UNK);
-    M2C_FIELD(lbl_8056E4A0, f32 *, 0x5C) = farg0;
+    ((Vfn_8039D398_lbl_8056E4A0 *)lbl_8056E4A0)->f5C = farg0;
     fn_8039B2D0(1);
 }
 
@@ -432,8 +448,8 @@ void fn_8039D3AC(s32 arg0) {
     extern u8 lbl_8056E4A0[720];
     extern s32 lbl_8056E020[];
     M2C_UNK fn_8039B2D0(M2C_UNK);
-    M2C_FIELD(lbl_8056E4A0, s32 *, 0x58) = arg0;
-    M2C_FIELD(lbl_8056E020, s32 *, 0xA8) = arg0;
+    ((Vfn_8039D3AC_lbl_8056E4A0 *)lbl_8056E4A0)->f58 = arg0;
+    ((Vfn_8039D3AC_lbl_8056E020 *)lbl_8056E020)->fA8 = arg0;
     fn_8039B2D0(1);
 }
 

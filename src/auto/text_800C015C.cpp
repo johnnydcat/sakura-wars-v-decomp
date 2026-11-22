@@ -31,6 +31,12 @@ extern "C" {
     f32 f8C; \
     u32 f90;
 typedef struct Obj803EC960 { Obj803EC960_MEMBERS } Obj803EC960;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_8043B210 T_lbl_8043B210;
+#define T_lbl_8043B210_MEMBERS \
+    u8 p0[0x44]; \
+    f32 f44;
+struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 extern void *lbl_803EC960[];
 
 M2C_UNK fn_8037D388(s32, s32, s32);
@@ -121,7 +127,7 @@ arg0->f7C=0;
 arg0->f8C=0.0f;
 arg0->f38=state+1;
 case 1:
-time=arg0->f8C+arg0->f60*((f32)(u32)lbl_8043B210[0]*M2C_FIELD(lbl_8043B210,f32*,0x44));
+time=arg0->f8C+arg0->f60*((f32)(u32)lbl_8043B210[0]*((T_lbl_8043B210 *)lbl_8043B210)->f44);
 arg0->f8C=time;
 if(time<arg0->f80) {
 value=__cvt_fp2unsigned(255.0f*(time/arg0->f80));

@@ -6,30 +6,10 @@
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* S_Actor_SetPosFrom_801CE104: first parameter of Actor_SetPosFrom */
-#define S_Actor_SetPosFrom_801CE104_MEMBERS \
-    u8 p0[0xA4]; \
-    u32 fA4; \
-    u8 pA8[0x8]; \
-    u32 fB0; \
-    u8 pB4[0x38]; \
-    s32 fEC; \
-    s32 fF0; \
-    s32 fF4; \
-    s32 fF8;
-typedef struct S_Actor_SetPosFrom_801CE104 { S_Actor_SetPosFrom_801CE104_MEMBERS } S_Actor_SetPosFrom_801CE104;
-/* S_Actor_SetRotFrom_801CE104: first parameter of Actor_SetRotFrom */
-#define S_Actor_SetRotFrom_801CE104_MEMBERS \
-    u8 p0[0xA4]; \
-    u32 fA4; \
-    u8 pA8[0x8]; \
-    u32 fB0; \
-    u8 pB4[0x8]; \
-    f32 fBC; \
-    f32 fC0; \
-    f32 fC4; \
-    f32 fC8;
-typedef struct S_Actor_SetRotFrom_801CE104 { S_Actor_SetRotFrom_801CE104_MEMBERS } S_Actor_SetRotFrom_801CE104;
+/* view structs (m2: per-function views of raw-offset accesses) */
+typedef struct Vfn_801CED8C_0 { f32 f0; f32 f4; f32 f8; u8 pC[0x4]; f32 f10; f32 f14; f32 f18; u8 p1C[0x4]; f32 f20; f32 f24; f32 f28; u8 p2C[0x4]; f32 f30; f32 f34; f32 f38; } Vfn_801CED8C_0;
+typedef struct Vfn_801CE60C_0 { f32 f0; } Vfn_801CE60C_0;
+typedef struct Vfn_801CE2F8_obj { u8 p0[0x158]; void *f158; } Vfn_801CE2F8_obj;
 /* S_fn_80197728_801CE104: first parameter of fn_80197728 */
 #define S_fn_80197728_801CE104_MEMBERS \
     u8 p0[0x4C]; \
@@ -50,20 +30,37 @@ typedef struct S_fn_80197728_801CE104 { S_fn_80197728_801CE104_MEMBERS } S_fn_80
     s32 f154; \
     struct S801CE254_next *f158;
 typedef struct S801CE254_next { S801CE254_next_MEMBERS } S801CE254_next;
-/* S_Actor_SetPosFrom_p1: pointer type inferred from use (tinf): Actor_SetPosFrom:src */
-#define S_Actor_SetPosFrom_p1_MEMBERS \
-    s32 f0; \
-    s32 f4; \
-    s32 f8; \
-    s32 fC;
-typedef struct S_Actor_SetPosFrom_p1 { S_Actor_SetPosFrom_p1_MEMBERS } S_Actor_SetPosFrom_p1;
-/* S_Actor_SetRotFrom_p1: pointer type inferred from use (tinf): Actor_SetRotFrom:src */
-#define S_Actor_SetRotFrom_p1_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8; \
-    f32 fC;
-typedef struct S_Actor_SetRotFrom_p1 { S_Actor_SetRotFrom_p1_MEMBERS } S_Actor_SetRotFrom_p1;
+#include "cls/Obj803EC0E0.h"
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_8043B210 T_lbl_8043B210;
+typedef struct T_fn_801CE2F8_node T_fn_801CE2F8_node;
+typedef struct T_fn_801CE4DC_temp_r3 T_fn_801CE4DC_temp_r3;
+typedef struct T_fn_801CEF94_obj T_fn_801CEF94_obj;
+typedef struct T_fn_801CF128_selected T_fn_801CF128_selected;
+#define T_lbl_8043B210_MEMBERS \
+    u32 f0; \
+    u8 p4[0x40]; \
+    f32 f44;
+struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
+#define T_fn_801CE2F8_node_MEMBERS \
+    u8 p0[0x94]; \
+    s32 f94; \
+    s32 f98; \
+    s32 f9C; \
+    u32 fA0;
+struct T_fn_801CE2F8_node { T_fn_801CE2F8_node_MEMBERS };
+#define T_fn_801CE4DC_temp_r3_MEMBERS \
+    u8 p0[0x94]; \
+    s32 f94;
+struct T_fn_801CE4DC_temp_r3 { T_fn_801CE4DC_temp_r3_MEMBERS };
+#define T_fn_801CEF94_obj_MEMBERS \
+    u8 p0[0xB8]; \
+    struct T_fn_801CEF94_obj *fB8;
+struct T_fn_801CEF94_obj { T_fn_801CEF94_obj_MEMBERS };
+#define T_fn_801CF128_selected_MEMBERS \
+    u8 p0[0x24]; \
+    s32 f24;
+struct T_fn_801CF128_selected { T_fn_801CF128_selected_MEMBERS };
 
 /* first declared in a C region of the file this was cut from: keeps C linkage */
 
@@ -119,7 +116,7 @@ void fn_8039E2A8(s32,s32,void *);
 void fn_8039E6D0(void *,void *,void *,s32);
 extern s32 lbl_805709A0;
 
-static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,offset):0; } 
+static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? ((void **)lbl_8056FF88)[offset / 4]:0; } 
 
 M2C_UNK fn_8000D810(void *);
 
@@ -219,7 +216,7 @@ void fn_801CE254(Obj80407208 *arg0) {
     p = arg0->f34;
     arg0->f34 = NULL;
     while (p != NULL) {
-        next = M2C_FIELD(p, void **, 0x158);
+        next = ((S801CE254_next *)p)->f158;
         fn_8000D810(p);
         p = next;
     }
@@ -246,31 +243,31 @@ u8 *current;
 mgr=fn_80095D1C(0x105);
 node=fn_8007F9D4(mgr,-1);
 while(node){
-if(!fn_801CE4B4(arg0,M2C_FIELD(node,u32*,0xA0))){
-obj=fn_8000D760(0x15C); M2C_FIELD(obj,s32*,0)=M2C_FIELD(node,s32*,0xA0);
-fn_801CE60C(arg0,M2C_FIELD(node,s32*,0x94),M2C_FIELD(node,s32*,0x98),(u8 *)obj+0x14);
-src=fn_801CE4DC(arg0,M2C_FIELD(node,s32*,0x94));
+if(!fn_801CE4B4(arg0,((T_fn_801CE2F8_node *)node)->fA0)){
+obj=fn_8000D760(0x15C); ((S801CE254_next *)obj)->f0=((s32)((T_fn_801CE2F8_node *)node)->fA0);
+fn_801CE60C(arg0,((T_fn_801CE2F8_node *)node)->f94,((T_fn_801CE2F8_node *)node)->f98,(u8 *)obj+0x14);
+src=fn_801CE4DC(arg0,((T_fn_801CE2F8_node *)node)->f94);
 if(src){
-M2C_FIELD(obj,f32*,4)=M2C_FIELD(src,f32*,4);
-M2C_FIELD(obj,f32*,8)=M2C_FIELD(src,f32*,8);
-M2C_FIELD(obj,f32*,12)=M2C_FIELD(src,f32*,12);
-M2C_FIELD(obj,f32*,16)=M2C_FIELD(src,f32*,16);
-M2C_FIELD(obj,s32*,0x154)=M2C_FIELD(src,s32*,0x154);
+((S801CE254_next *)obj)->f4=((S801CE254_next *)src)->f4;
+((S801CE254_next *)obj)->f8=((S801CE254_next *)src)->f8;
+((S801CE254_next *)obj)->fC=((S801CE254_next *)src)->fC;
+((S801CE254_next *)obj)->f10=((S801CE254_next *)src)->f10;
+((S801CE254_next *)obj)->f154=((S801CE254_next *)src)->f154;
 }else{
-M2C_FIELD(obj,f32*,4)=0.0f;M2C_FIELD(obj,f32*,8)=0.0f;M2C_FIELD(obj,f32*,16)=1.0f;
-if(M2C_FIELD(node,s32*,0x9C)==0){M2C_FIELD(obj,f32*,12)=lbl_8056F530;M2C_FIELD(obj,s32*,0x154)=0xF0;}
-else{M2C_FIELD(obj,f32*,12)=lbl_8056F534;M2C_FIELD(obj,s32*,0x154)=0x40;}
+((S801CE254_next *)obj)->f4=0.0f;((S801CE254_next *)obj)->f8=0.0f;((S801CE254_next *)obj)->f10=1.0f;
+if(((T_fn_801CE2F8_node *)node)->f9C==0){((S801CE254_next *)obj)->fC=lbl_8056F530;((S801CE254_next *)obj)->f154=0xF0;}
+else{((S801CE254_next *)obj)->fC=lbl_8056F534;((S801CE254_next *)obj)->f154=0x40;}
 }
-M2C_FIELD(obj,void **,0x158)=arg0->f34; arg0->f34=obj;
+((Vfn_801CE2F8_obj *)obj)->f158=arg0->f34; arg0->f34=obj;
 }
 node=fn_8007FA0C(mgr,node,-1);
 }
 current=(u8 *)arg0->f34;prev=0;
 while(current){
-if(!fn_8007F8AC(mgr,M2C_FIELD(current,s32*,0))){
-if(prev){M2C_FIELD(prev,void **,0x158)=M2C_FIELD(current,void **,0x158);fn_8000D810(current);current=(u8 *)M2C_FIELD(prev,void **,0x158);}
-else{arg0->f34=M2C_FIELD(current,void **,0x158);fn_8000D810(current);current=(u8 *)arg0->f34;}
-}else{prev=current;current=(u8 *)M2C_FIELD(current,void **,0x158);}
+if(!fn_8007F8AC(mgr,((S801CE254_next *)current)->f0)){
+if(prev){((S801CE254_next *)prev)->f158=((S801CE254_next *)current)->f158;fn_8000D810(current);current=(u8 *)((S801CE254_next *)prev)->f158;}
+else{arg0->f34=((S801CE254_next *)current)->f158;fn_8000D810(current);current=(u8 *)arg0->f34;}
+}else{prev=current;current=(u8 *)((S801CE254_next *)current)->f158;}
 }
 }
 
@@ -298,7 +295,7 @@ void *fn_801CE4DC(Obj80407208 *arg0, s32 arg1) {
     p = (S801CE254_next *)arg0->f34;
     while (p != NULL) {
         temp_r3 = fn_8007F8AC(id, p->f0);
-        if (temp_r3 != NULL && arg1 == M2C_FIELD(temp_r3, s32 *, 0x94)) {
+        if (temp_r3 != NULL && arg1 == ((T_fn_801CE4DC_temp_r3 *)temp_r3)->f94) {
             return p;
         }
         p = p->f158;
@@ -423,7 +420,7 @@ s32 fn_801CE60C(Obj80407208 *arg0, s32 arg1, s32 arg2, void *arg3) {
                     y = t7;
                     t8.v = fn_803ADAB8((void *)&x, (s32)(lbl_803C4D3C + 0x49));
                     t9.v = (s64)fn_803AD394((void *)&y);
-                    M2C_FIELD((u8 *)arg3 + t8.i.lo * 0x14, f32 *, 0) = (f32)t9.i.lo;
+                    ((Vfn_801CE60C_0 *)((u8 *)arg3 + t8.i.lo * 0x14))->f0 = (f32)t9.i.lo;
                     pose = (Pose801CE *)((u8 *)arg3 + t8.i.lo * 0x14);
                     t10.v = (s64)fn_803AD7F8((void *)&y);
                     y = t10;
@@ -484,7 +481,7 @@ void fn_801CEC60(Obj80407208 *arg0) {
     f32 step;
 
     if (arg0->f4 & 0x80000000) {
-        if (M2C_FIELD(arg0->f4C, u32 *, 4) & 0x80000000) {
+        if (((Obj803EC0E0 *)arg0->f4C)->f4 & 0x80000000) {
             return;
         }
         size = fn_800AC080();
@@ -500,7 +497,7 @@ void fn_801CEC60(Obj80407208 *arg0) {
         arg0->f4 = (arg0->f4 & 0x7FFFFFFF) | 0x20000000;
     }
     if (arg0->f4 & 0x8000) {
-        step = M2C_FIELD(lbl_8043B210, u32 *, 0) * M2C_FIELD(lbl_8043B210, f32 *, 0x44);
+        step = ((T_lbl_8043B210 *)lbl_8043B210)->f0 * ((T_lbl_8043B210 *)lbl_8043B210)->f44;
         arg0->f50 += step;
         while (arg0->f50 > 60.0f) {
             arg0->f50 -= 60.0f;
@@ -548,10 +545,10 @@ fn_801CEF94(arg0,rect,bounds,node->f0);
 color=*colors;
 if((u32)node->f0==(u32)arg0->f54 && i==arg0->f58) color=(color&0xFFFFFF)|alpha;
 y0=rect[1]; x0=rect[0]; y1=rect[3]; x1=rect[2];
-M2C_FIELD(&quad,f32*,0)=x0; M2C_FIELD(&quad,f32*,4)=y0; M2C_FIELD(&quad,f32*,8)=z; quad.words[3]=color;
-M2C_FIELD(&quad,f32*,16)=x0; M2C_FIELD(&quad,f32*,20)=y1; M2C_FIELD(&quad,f32*,24)=z; quad.words[7]=color;
-M2C_FIELD(&quad,f32*,32)=x1; M2C_FIELD(&quad,f32*,36)=y0; M2C_FIELD(&quad,f32*,40)=z; quad.words[11]=color;
-M2C_FIELD(&quad,f32*,48)=x1; M2C_FIELD(&quad,f32*,52)=y1; M2C_FIELD(&quad,f32*,56)=z; quad.words[15]=color;
+((Vfn_801CED8C_0 *)(&quad))->f0=x0; ((Vfn_801CED8C_0 *)(&quad))->f4=y0; ((Vfn_801CED8C_0 *)(&quad))->f8=z; quad.words[3]=color;
+((Vfn_801CED8C_0 *)(&quad))->f10=x0; ((Vfn_801CED8C_0 *)(&quad))->f14=y1; ((Vfn_801CED8C_0 *)(&quad))->f18=z; quad.words[7]=color;
+((Vfn_801CED8C_0 *)(&quad))->f20=x1; ((Vfn_801CED8C_0 *)(&quad))->f24=y0; ((Vfn_801CED8C_0 *)(&quad))->f28=z; quad.words[11]=color;
+((Vfn_801CED8C_0 *)(&quad))->f30=x1; ((Vfn_801CED8C_0 *)(&quad))->f34=y1; ((Vfn_801CED8C_0 *)(&quad))->f38=z; quad.words[15]=color;
 fn_80362410(&quad,4,1);
 value=fn_801CF128(arg0,(u32)node->f0,i);
 fn_80360E3C(); fn_80360E18(12);
@@ -576,7 +573,7 @@ Vec4Copy_Init(&trans,arg0->f3C,arg0->f40,0.0f);
 fn_8039E338(mat,mat,&trans);
 Vec4Copy_Init(&scale,(arg0->f44-arg0->f3C)/640.0f,(arg0->f48-arg0->f40)/480.0f,0.0f);
 fn_8039E3D0((s32)mat,(s32)mat,&scale);
-obj=M2C_FIELD(obj,void **,0xB8);
+obj=((T_fn_801CEF94_obj *)obj)->fB8;
 ((Obj803DFE00V *)obj)->m803ABC6C();
 fn_8039E2A8((s32)mat,(s32)mat,(u8 *)obj+0x44);
 z=0.0f;w=1.0f;y0=arg2[1];x0=arg2[0];y1=arg2[3];x1=arg2[2];
@@ -608,7 +605,7 @@ found=found->f158;
 }
 if(!found)return 0.0f;
 selected=(u8*)found+arg2*0x14;
-if(!M2C_FIELD(selected,s32*,0x24))return 0.0f;
+if(!((T_fn_801CF128_selected *)selected)->f24)return 0.0f;
 fn_801CEF94(arg0,rect,(f32*)((u8*)selected+0x14),found->f0);
 node=(S801CE254_next *)arg0->f34;
 out=others[0];

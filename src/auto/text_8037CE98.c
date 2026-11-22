@@ -5,16 +5,29 @@
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj80439648.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S80065DF8: first parameter of fn_8037D40C, fn_8037D4B4 */
+/* S80065DF8: first parameter of fn_8037D40C, fn_8037D4B4; merged: S8037D4A0 */
 #define S80065DF8_MEMBERS \
     u8 p0[0x14]; \
     s32 f14;
 typedef struct S80065DF8 { S80065DF8_MEMBERS } S80065DF8;
-/* S8037D4A0: first parameter of fn_8037D4A0 */
-#define S8037D4A0_MEMBERS \
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_8037D2CC_obj T_fn_8037D2CC_obj;
+typedef struct T_fn_8037D388_obj T_fn_8037D388_obj;
+#define T_fn_8037D2CC_obj_MEMBERS \
     u8 p0[0x14]; \
-    s32 f14;
-typedef struct S8037D4A0 { S8037D4A0_MEMBERS } S8037D4A0;
+    s32 f14; \
+    s32 f18; \
+    u32 f1C; \
+    u8 f20; \
+    u8 f21;
+struct T_fn_8037D2CC_obj { T_fn_8037D2CC_obj_MEMBERS };
+#define T_fn_8037D388_obj_MEMBERS \
+    u8 p0[0x18]; \
+    s32 f18; \
+    u32 f1C; \
+    u8 f20; \
+    u8 f21;
+struct T_fn_8037D388_obj { T_fn_8037D388_obj_MEMBERS };
 
 typedef void Fn_8037D88C_t(void *, s32);
 
@@ -298,7 +311,7 @@ M2C_UNK fn_8037D2CC(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80379D08(void *, ...);
     void *fn_8037D63C(s32, s32, s32);
     extern const char lbl_803DA3D0[];
-    void *obj = (void *) arg0;
+    T_fn_8037D2CC_obj *obj = (void *) arg0;
     void *result;
     s32 var_r30;
 
@@ -307,14 +320,14 @@ M2C_UNK fn_8037D2CC(s32 arg0, s32 arg1, s32 arg2) {
         var_r30 = 0;
     }
     fn_8037CEA4();
-    if (M2C_FIELD(obj, s32 *, 0x14) == 0) {
+    if (obj->f14 == 0) {
         return 0;
     }
-    result = fn_8037D63C(M2C_FIELD(obj, s32 *, 0x14), arg1, var_r30);
+    result = fn_8037D63C(obj->f14, arg1, var_r30);
     if (result == NULL) {
         fn_80379D08((u8 *)lbl_803DA3D0, var_r30);
-    } else if (M2C_FIELD(obj, s32 *, 0x18) & 1) {
-        M2C_FIELD(obj, u32 *, 0x1C) = fn_8037CEBC(result, M2C_FIELD(obj, u32 *, 0x1C), M2C_FIELD(obj, u8 *, 0x20), M2C_FIELD(obj, u8 *, 0x21));
+    } else if (obj->f18 & 1) {
+        obj->f1C = fn_8037CEBC(result, obj->f1C, obj->f20, obj->f21);
     }
     fn_8037CEB0();
     return (s32) result;
@@ -322,7 +335,7 @@ M2C_UNK fn_8037D2CC(s32 arg0, s32 arg1, s32 arg2) {
 
 M2C_UNK fn_8037D388(s32 arg0, s32 arg1, s32 arg2) {
     Fn_8037D88C_t fn_8037D88C;
-    void *obj = (void *) arg0;
+    T_fn_8037D388_obj *obj = (void *) arg0;
     s32 var_r31;
 
     var_r31 = arg2;
@@ -330,8 +343,8 @@ M2C_UNK fn_8037D388(s32 arg0, s32 arg1, s32 arg2) {
         var_r31 = 0;
     }
     fn_8037CEA4();
-    if (M2C_FIELD(obj, s32 *, 0x18) & 2) {
-        M2C_FIELD(obj, u32 *, 0x1C) = fn_8037CEBC((u8 *) arg1, M2C_FIELD(obj, u32 *, 0x1C), M2C_FIELD(obj, u8 *, 0x20), M2C_FIELD(obj, u8 *, 0x21));
+    if (obj->f18 & 2) {
+        obj->f1C = fn_8037CEBC((u8 *) arg1, obj->f1C, obj->f20, obj->f21);
     }
     fn_8037D88C((void *)arg1, var_r31);
     fn_8037CEB0();
@@ -366,7 +379,7 @@ void fn_8037D48C(S8037D48C *arg0, s32 arg1) {
     fn_8037DDEC(arg0->f14, var_r4);
 }
 
-void fn_8037D4A0(S8037D4A0 *arg0, s32 arg1) {
+void fn_8037D4A0(S80065DF8 *arg0, s32 arg1) {
     M2C_UNK fn_8037DE20(s32, s32);
     s32 var_r4;
 

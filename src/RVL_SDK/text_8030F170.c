@@ -1,5 +1,125 @@
 /* Functions from 0x8030F170 to 0x80310660, split off text_80302D10.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* pointee structs (pointer analysis, s58) */
+typedef struct T__isfsFuncCb_ctx T__isfsFuncCb_ctx;
+typedef struct T_fn_8030F420_buf T_fn_8030F420_buf;
+typedef struct T_fn_8030F7D0_out T_fn_8030F7D0_out;
+typedef struct T_fn_8030F930_buf T_fn_8030F930_buf;
+typedef struct T_fn_8030FB50_buf T_fn_8030FB50_buf;
+typedef struct T_fn_8030FD30_buf T_fn_8030FD30_buf;
+typedef struct T_fn_80310070_buf T_fn_80310070_buf;
+typedef struct T_ISFS_OpenAsync_buf T_ISFS_OpenAsync_buf;
+typedef struct T_fn_80310300_temp_r3 T_fn_80310300_temp_r3;
+typedef struct T_fn_803103B0_temp_r3 T_fn_803103B0_temp_r3;
+typedef struct T_fn_80310480_temp_r3 T_fn_80310480_temp_r3;
+typedef struct T_fn_80310540_temp_r3 T_fn_80310540_temp_r3;
+typedef struct T_fn_803105D0_temp_r3 T_fn_803105D0_temp_r3;
+typedef struct T_fn_8030F680_vec T_fn_8030F680_vec;
+typedef struct T_fn_8030FE40_vec T_fn_8030FE40_vec;
+#define T__isfsFuncCb_ctx_MEMBERS \
+    u8 p0[0x100]; \
+    s32 (*f100)(s32, s32); \
+    s32 f104; \
+    u32 f108; \
+    void *f10C; \
+    void *f110; \
+    void *f114; \
+    void *f118; \
+    void *f11C; \
+    void *f120;
+struct T__isfsFuncCb_ctx { T__isfsFuncCb_ctx_MEMBERS };
+#define T_fn_8030F420_buf_MEMBERS \
+    u8 p0[0x100]; \
+    s32 f100; \
+    s32 f104; \
+    s32 f108;
+struct T_fn_8030F420_buf { T_fn_8030F420_buf_MEMBERS };
+#define T_fn_8030F7D0_out_MEMBERS \
+    s32 f0; \
+    u16 f4;
+struct T_fn_8030F7D0_out { T_fn_8030F7D0_out_MEMBERS };
+#define T_fn_8030F930_buf_MEMBERS \
+    u8 p0[0x100]; \
+    s32 f100; \
+    s32 f104; \
+    s32 f108; \
+    s32 f10C; \
+    s32 f110; \
+    s32 f114; \
+    s32 f118; \
+    s32 f11C; \
+    s32 f120;
+struct T_fn_8030F930_buf { T_fn_8030F930_buf_MEMBERS };
+#define T_fn_8030FB50_buf_MEMBERS \
+    u8 p0[0x100]; \
+    s32 f100; \
+    s32 f104; \
+    s32 f108;
+struct T_fn_8030FB50_buf { T_fn_8030FB50_buf_MEMBERS };
+#define T_fn_8030FD30_buf_MEMBERS \
+    u8 p0[0x100]; \
+    s32 f100; \
+    s32 f104; \
+    s32 f108;
+struct T_fn_8030FD30_buf { T_fn_8030FD30_buf_MEMBERS };
+#define T_fn_80310070_buf_MEMBERS \
+    u8 p0[0x100]; \
+    s32 f100; \
+    s32 f104; \
+    s32 f108;
+struct T_fn_80310070_buf { T_fn_80310070_buf_MEMBERS };
+#define T_ISFS_OpenAsync_buf_MEMBERS \
+    u8 p0[0x100]; \
+    s32 f100; \
+    s32 f104; \
+    s32 f108;
+struct T_ISFS_OpenAsync_buf { T_ISFS_OpenAsync_buf_MEMBERS };
+#define T_fn_80310300_temp_r3_MEMBERS \
+    u8 p0[0x100]; \
+    s32 f100; \
+    s32 f104; \
+    s32 f108;
+struct T_fn_80310300_temp_r3 { T_fn_80310300_temp_r3_MEMBERS };
+#define T_fn_803103B0_temp_r3_MEMBERS \
+    u8 p0[0x100]; \
+    s32 f100; \
+    s32 f104; \
+    s32 f108;
+struct T_fn_803103B0_temp_r3 { T_fn_803103B0_temp_r3_MEMBERS };
+#define T_fn_80310480_temp_r3_MEMBERS \
+    u8 p0[0x100]; \
+    s32 f100; \
+    s32 f104; \
+    s32 f108;
+struct T_fn_80310480_temp_r3 { T_fn_80310480_temp_r3_MEMBERS };
+#define T_fn_80310540_temp_r3_MEMBERS \
+    u8 p0[0x100]; \
+    s32 f100; \
+    s32 f104; \
+    s32 f108;
+struct T_fn_80310540_temp_r3 { T_fn_80310540_temp_r3_MEMBERS };
+#define T_fn_803105D0_temp_r3_MEMBERS \
+    u8 p0[0x100]; \
+    s32 f100; \
+    s32 f104; \
+    s32 f108;
+struct T_fn_803105D0_temp_r3 { T_fn_803105D0_temp_r3_MEMBERS };
+#define T_fn_8030F680_vec_MEMBERS \
+    u8 p0[0x100]; \
+    s32 f100; \
+    s32 f104; \
+    s32 f108; \
+    u32 *f10C;
+struct T_fn_8030F680_vec { T_fn_8030F680_vec_MEMBERS };
+#define T_fn_8030FE40_vec_MEMBERS \
+    u8 p0[0x100]; \
+    s32 f100; \
+    s32 f104; \
+    s32 f108; \
+    void *f10C; \
+    u32 *f110;
+struct T_fn_8030FE40_vec { T_fn_8030FE40_vec_MEMBERS };
 
 volatile u32 __EXIRegsTC[0x1A10] : 0xCD000000;
 
@@ -65,44 +185,44 @@ s32 _isfsFuncCb(s32 ret, void *ctx) {
     u8 *q;
 
     if (ret >= 0) {
-        switch (M2C_FIELD(ctx, u32 *, 0x108)) {
+        switch (((T__isfsFuncCb_ctx *)ctx)->f108) {
         case 1:
-            if (ret == 0) memcpy(M2C_FIELD(ctx, void **, 0x10C), ctx, 0x1C);
+            if (ret == 0) memcpy(((T__isfsFuncCb_ctx *)ctx)->f10C, ctx, 0x1C);
             break;
         case 2:
             if (ret == 0) {
                 p = (u8 *)(((((u32)ctx + 0x3F) & ~0x1F) + 0x5F) & ~0x1F);
-                *(u32 *)M2C_FIELD(ctx, void **, 0x10C) = *(u32 *)p;
+                *(u32 *)((T__isfsFuncCb_ctx *)ctx)->f10C = *(u32 *)p;
             }
             break;
         case 3:
             if (ret == 0) {
                 p = (u8 *)(((u32)ctx + 0x5F) & ~0x1F);
-                *(u32 *)M2C_FIELD(ctx, void **, 0x10C) = *(u32 *)p;
-                *(u16 *)M2C_FIELD(ctx, void **, 0x110) = *(u16 *)(p + 4);
-                *(u32 *)M2C_FIELD(ctx, void **, 0x114) = p[0x49];
-                *(u32 *)M2C_FIELD(ctx, void **, 0x118) = p[0x46];
-                *(u32 *)M2C_FIELD(ctx, void **, 0x11C) = p[0x47];
-                *(u32 *)M2C_FIELD(ctx, void **, 0x120) = p[0x48];
+                *(u32 *)((T__isfsFuncCb_ctx *)ctx)->f10C = *(u32 *)p;
+                *(u16 *)((T__isfsFuncCb_ctx *)ctx)->f110 = *(u16 *)(p + 4);
+                *(u32 *)((T__isfsFuncCb_ctx *)ctx)->f114 = p[0x49];
+                *(u32 *)((T__isfsFuncCb_ctx *)ctx)->f118 = p[0x46];
+                *(u32 *)((T__isfsFuncCb_ctx *)ctx)->f11C = p[0x47];
+                *(u32 *)((T__isfsFuncCb_ctx *)ctx)->f120 = p[0x48];
             }
             break;
         case 4:
             if (ret == 0) {
                 p = (u8 *)(((((u32)ctx + 0x3F) & ~0x1F) + 0x5F) & ~0x1F);
                 q = (u8 *)(((u32)p + 0x23) & ~0x1F);
-                *(u32 *)M2C_FIELD(ctx, void **, 0x10C) = *(u32 *)p;
-                *(u32 *)M2C_FIELD(ctx, void **, 0x110) = *(u32 *)q;
+                *(u32 *)((T__isfsFuncCb_ctx *)ctx)->f10C = *(u32 *)p;
+                *(u32 *)((T__isfsFuncCb_ctx *)ctx)->f110 = *(u32 *)q;
             }
             break;
         case 5:
-            if (ret == 0) memcpy(M2C_FIELD(ctx, void **, 0x10C), ctx, 8);
+            if (ret == 0) memcpy(((T__isfsFuncCb_ctx *)ctx)->f10C, ctx, 8);
             break;
         }
     }
     lbl_805705B0 = 0;
-    cb = M2C_FIELD(ctx, s32 (**)(s32, s32), 0x100);
+    cb = ((T__isfsFuncCb_ctx *)ctx)->f100;
     if (cb != NULL) {
-        cb(ret, M2C_FIELD(ctx, s32 *, 0x104));
+        cb(ret, ((T__isfsFuncCb_ctx *)ctx)->f104);
     }
     if (ctx != NULL) {
         iosFree(hId_805705BC, ctx);
@@ -128,9 +248,9 @@ s32 fn_8030F420(const char *fname, u8 attr, u8 ownerPerm, u8 groupPerm, u8 other
     if (buf == NULL) {
         return -0x76;
     }
-    M2C_FIELD(buf, s32 *, 0x100) = cb;
-    M2C_FIELD(buf, s32 *, 0x104) = ctx;
-    M2C_FIELD(buf, s32 *, 0x108) = 0;
+    ((T_fn_8030F420_buf *)buf)->f100 = cb;
+    ((T_fn_8030F420_buf *)buf)->f104 = ctx;
+    ((T_fn_8030F420_buf *)buf)->f108 = 0;
     memcpy(buf + 6, fname, len + 1);
     buf[0x49] = attr;
     buf[0x46] = ownerPerm;
@@ -177,15 +297,15 @@ u32 strnlen(const char *, u32);
 void *iosAllocAligned(s32, s32, s32);
 s32 IOS_IoctlvAsync(s32,s32,s32,s32,void *,M2C_UNK *,void *);
 void *memcpy(void *,const void *,u32);
-u32 len; u8 *buf; u32 *vec; u8 *path; u32 *p2; s32 in,out;
+u32 len; T_fn_8030F680_vec *buf; u32 *vec; u8 *path; u32 *p2; s32 in,out;
 if(dname==NULL || num==NULL || __fsFd_8056F7A8<0 || ((u32)names&0x1F) || (len=strnlen(dname,0x40))==0x40) return -0x65;
 buf=iosAllocAligned(hId_805705BC,0x140,0x20);
 if(buf==NULL)return -0x76;
 vec=(u32 *)buf;
-M2C_FIELD(buf,s32 *,0x100)=cb;
-M2C_FIELD(buf,s32 *,0x104)=ctx;
-M2C_FIELD(buf,s32 *,0x108)=2;
-M2C_FIELD(buf,u32 **,0x10C)=num;
+buf->f100=cb;
+buf->f104=ctx;
+buf->f108=2;
+buf->f10C=num;
 path=(u8 *)(((u32)buf+0x3F)&~0x1F);
 memcpy(path,dname,len+1);
 vec[0]=(u32)path; vec[1]=0x40;
@@ -219,8 +339,8 @@ memcpy(buf,src,len+1);
 out=(u8*)(((u32)buf+0x5F)&~31U);
 result=IOS_Ioctl(__fsFd_8056F7A8,6,buf,0x40,out,0x4C);
 if(result==0) {
-*a=M2C_FIELD(out,s32*,0);
-*b=M2C_FIELD(out,u16*,4);
+*a=((T_fn_8030F7D0_out *)out)->f0;
+*b=((T_fn_8030F7D0_out *)out)->f4;
 *c=out[0x49]; *d=out[0x46]; *e=out[0x47]; *f=out[0x48];
 }
 }
@@ -242,15 +362,15 @@ u8 *buf;
 if(!src || __fsFd_8056F7A8<0 || (len=strnlen(src,0x40))==0x40 || !a || !b || !c || !d || !e || !f) return -101;
 buf=iosAllocAligned(hId_805705BC,0x140,0x20);
 if(!buf) return -118;
-M2C_FIELD(buf,s32*,0x10C)=a;
-M2C_FIELD(buf,s32*,0x110)=b;
-M2C_FIELD(buf,s32*,0x114)=c;
-M2C_FIELD(buf,s32*,0x118)=d;
-M2C_FIELD(buf,s32*,0x11C)=e;
-M2C_FIELD(buf,s32*,0x120)=f;
-M2C_FIELD(buf,s32*,0x100)=cb;
-M2C_FIELD(buf,s32*,0x104)=arg;
-M2C_FIELD(buf,s32*,0x108)=3;
+((T_fn_8030F930_buf *)buf)->f10C=a;
+((T_fn_8030F930_buf *)buf)->f110=b;
+((T_fn_8030F930_buf *)buf)->f114=c;
+((T_fn_8030F930_buf *)buf)->f118=d;
+((T_fn_8030F930_buf *)buf)->f11C=e;
+((T_fn_8030F930_buf *)buf)->f120=f;
+((T_fn_8030F930_buf *)buf)->f100=cb;
+((T_fn_8030F930_buf *)buf)->f104=arg;
+((T_fn_8030F930_buf *)buf)->f108=3;
 memcpy(buf,src,len+1);
 return IOS_IoctlAsync(__fsFd_8056F7A8,6,(M2C_UNK)buf,0x40,((u32)(buf+0x5F))&~31U,0x4C,(M2C_UNK *)_isfsFuncCb,buf);
 }
@@ -298,7 +418,7 @@ s32 fn_8030FB50(const char *fname, s32 cb, s32 ctx) {
     s32 IOS_IoctlAsync(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *, void *);
     void *memcpy(void *, const void *, u32);
     u32 len;
-    u8 *buf;
+    T_fn_8030FB50_buf *buf;
 
     if (fname == NULL || __fsFd_8056F7A8 < 0 || (len = strnlen(fname, 0x40)) == 0x40) {
         return -0x65;
@@ -308,9 +428,9 @@ s32 fn_8030FB50(const char *fname, s32 cb, s32 ctx) {
         return -0x76;
     }
     memcpy(buf, fname, len + 1);
-    M2C_FIELD(buf, s32 *, 0x100) = cb;
-    M2C_FIELD(buf, s32 *, 0x104) = ctx;
-    M2C_FIELD(buf, s32 *, 0x108) = 0;
+    buf->f100 = cb;
+    buf->f104 = ctx;
+    buf->f108 = 0;
     return IOS_IoctlAsync(__fsFd_8056F7A8, 7, (M2C_UNK)buf, 0x40, 0, 0, (M2C_UNK *)_isfsFuncCb, buf);
 }
 
@@ -352,9 +472,9 @@ u8 *buf;
 if(src==NULL || dst==NULL || __fsFd_8056F7A8<0 || (len=strnlen(src,0x40))==0x40 || (len2=strnlen(dst,0x40))==0x40) return -0x65;
 buf=iosAllocAligned(hId_805705BC,0x140,0x20);
 if(buf==NULL) return -0x76;
-M2C_FIELD(buf,s32*,0x100)=cb;
-M2C_FIELD(buf,s32*,0x104)=arg;
-M2C_FIELD(buf,s32*,0x108)=0;
+((T_fn_8030FD30_buf *)buf)->f100=cb;
+((T_fn_8030FD30_buf *)buf)->f104=arg;
+((T_fn_8030FD30_buf *)buf)->f108=0;
 memcpy(buf,src,len+1);
 memcpy(buf+0x40,dst,len2+1);
 return IOS_IoctlAsync(__fsFd_8056F7A8,8,(M2C_UNK)buf,0x80,0,0,(M2C_UNK *)_isfsFuncCb,buf);
@@ -369,7 +489,7 @@ s32 fn_8030FE40(const char *dname, void *names, u32 *num, s32 cb, s32 ctx) {
     s32 IOS_IoctlvAsync(s32, s32, s32, s32, void *, M2C_UNK *, void *);
     void *memcpy(void *, const void *, u32);
     u32 len;
-    u8 *buf;
+    T_fn_8030FE40_vec *buf;
     u32 *vec;
     u8 *path;
     u8 *p2;
@@ -383,12 +503,12 @@ s32 fn_8030FE40(const char *dname, void *names, u32 *num, s32 cb, s32 ctx) {
         return -0x76;
     }
     vec = (u32 *)buf;
-    M2C_FIELD(buf, s32 *, 0x100) = cb;
-    M2C_FIELD(buf, s32 *, 0x104) = ctx;
+    buf->f100 = cb;
+    buf->f104 = ctx;
     path = (u8 *)(((u32)buf + 0x37) & ~0x1F);
-    M2C_FIELD(buf, s32 *, 0x108) = 4;
-    M2C_FIELD(buf, void **, 0x10C) = names;
-    M2C_FIELD(buf, u32 **, 0x110) = num;
+    buf->f108 = 4;
+    buf->f10C = names;
+    buf->f110 = num;
     memcpy(path, dname, len + 1);
     vec[0] = (u32)path;
     vec[1] = 0x40;
@@ -455,9 +575,9 @@ s32 fn_80310070(const char *fname, u8 attr, u8 ownerPerm, u8 groupPerm, u8 other
     if (buf == NULL) {
         return -0x76;
     }
-    M2C_FIELD(buf, s32 *, 0x100) = cb;
-    M2C_FIELD(buf, s32 *, 0x104) = ctx;
-    M2C_FIELD(buf, s32 *, 0x108) = 0;
+    ((T_fn_80310070_buf *)buf)->f100 = cb;
+    ((T_fn_80310070_buf *)buf)->f104 = ctx;
+    ((T_fn_80310070_buf *)buf)->f108 = 0;
     memcpy(buf + 6, fname, len + 1);
     buf[0x49] = attr;
     buf[0x46] = ownerPerm;
@@ -508,7 +628,7 @@ s32 ISFS_OpenAsync(const char *fname, s32 mode, s32 cb, s32 ctx)
     s32 IOS_OpenAsync(void *, s32, void *, void *);
     void *memcpy(void *, const void *, u32);
     u32 len;
-    u8 *buf;
+    T_ISFS_OpenAsync_buf *buf;
 
     if (fname == NULL || (len = strnlen(fname, 0x40)) == 0x40) {
         return -0x65;
@@ -517,9 +637,9 @@ s32 ISFS_OpenAsync(const char *fname, s32 mode, s32 cb, s32 ctx)
     if (buf == NULL) {
         return -0x76;
     }
-    M2C_FIELD(buf, s32 *, 0x100) = cb;
-    M2C_FIELD(buf, s32 *, 0x104) = ctx;
-    M2C_FIELD(buf, s32 *, 0x108) = 0;
+    buf->f100 = cb;
+    buf->f104 = ctx;
+    buf->f108 = 0;
     memcpy(buf, fname, len + 1);
     return IOS_OpenAsync(buf, mode, (M2C_UNK *)_isfsFuncCb, buf);
 }
@@ -529,15 +649,15 @@ s32 fn_80310300(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     void *iosAllocAligned(s32, M2C_UNK, M2C_UNK);
     extern M2C_UNK _isfsFuncCb(s32, void *);
     extern s32 hId_805705BC;
-    void *temp_r3;
+    T_fn_80310300_temp_r3 *temp_r3;
 
     temp_r3 = iosAllocAligned(hId_805705BC, 0x140, 0x20);
     if (temp_r3 == NULL) {
         return -0x76;
     }
-    M2C_FIELD(temp_r3, s32 *, 0x100) = arg3;
-    M2C_FIELD(temp_r3, s32 *, 0x104) = arg4;
-    M2C_FIELD(temp_r3, s32 *, 0x108) = 0;
+    temp_r3->f100 = arg3;
+    temp_r3->f104 = arg4;
+    temp_r3->f108 = 0;
     return IOS_SeekAsync(arg0, arg1, arg2, (M2C_UNK *)_isfsFuncCb, temp_r3);
 }
 
@@ -554,7 +674,7 @@ s32 fn_803103B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     void *iosAllocAligned(s32, M2C_UNK, M2C_UNK);
     extern M2C_UNK _isfsFuncCb(s32, void *);
     extern s32 hId_805705BC;
-    void *temp_r3;
+    T_fn_803103B0_temp_r3 *temp_r3;
 
     if ((arg1 == 0) || (arg1 & 0x1F)) {
         return -0x65;
@@ -563,9 +683,9 @@ s32 fn_803103B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     if (temp_r3 == NULL) {
         return -0x76;
     }
-    M2C_FIELD(temp_r3, s32 *, 0x100) = arg3;
-    M2C_FIELD(temp_r3, s32 *, 0x104) = arg4;
-    M2C_FIELD(temp_r3, s32 *, 0x108) = 0;
+    temp_r3->f100 = arg3;
+    temp_r3->f104 = arg4;
+    temp_r3->f108 = 0;
     return IOS_ReadAsync(arg0, arg1, arg2, (M2C_UNK *)_isfsFuncCb, temp_r3);
 }
 
@@ -582,7 +702,7 @@ s32 fn_80310480(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     void *iosAllocAligned(s32, M2C_UNK, M2C_UNK);
     extern M2C_UNK _isfsFuncCb(s32, void *);
     extern s32 hId_805705BC;
-    void *temp_r3;
+    T_fn_80310480_temp_r3 *temp_r3;
 
     if ((arg1 == 0) || (arg1 & 0x1F)) {
         return -0x65;
@@ -591,9 +711,9 @@ s32 fn_80310480(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     if (temp_r3 == NULL) {
         return -0x76;
     }
-    M2C_FIELD(temp_r3, s32 *, 0x100) = arg3;
-    M2C_FIELD(temp_r3, s32 *, 0x104) = arg4;
-    M2C_FIELD(temp_r3, s32 *, 0x108) = 0;
+    temp_r3->f100 = arg3;
+    temp_r3->f104 = arg4;
+    temp_r3->f108 = 0;
     return IOS_WriteAsync(arg0, arg1, arg2, (M2C_UNK *)_isfsFuncCb, temp_r3);
 }
 void fn_80310530(void) {
@@ -606,15 +726,15 @@ s32 fn_80310540(s32 arg0, s32 arg1, s32 arg2) {
     void *iosAllocAligned(s32, M2C_UNK, M2C_UNK);
     extern M2C_UNK _isfsFuncCb(s32, void *);
     extern s32 hId_805705BC;
-    void *temp_r3;
+    T_fn_80310540_temp_r3 *temp_r3;
 
     temp_r3 = iosAllocAligned(hId_805705BC, 0x140, 0x20);
     if (temp_r3 == NULL) {
         return -0x76;
     }
-    M2C_FIELD(temp_r3, s32 *, 0x100) = arg1;
-    M2C_FIELD(temp_r3, s32 *, 0x104) = arg2;
-    M2C_FIELD(temp_r3, s32 *, 0x108) = 0;
+    temp_r3->f100 = arg1;
+    temp_r3->f104 = arg2;
+    temp_r3->f108 = 0;
     return IOS_CloseAsync(arg0, (M2C_UNK *)_isfsFuncCb, temp_r3);
 }
 
@@ -624,15 +744,15 @@ s32 fn_803105D0(s32 arg0, s32 arg1) {
     extern s32 __fsFd_8056F7A8;
     extern M2C_UNK _isfsFuncCb(s32, void *);
     extern s32 hId_805705BC;
-    void *temp_r3;
+    T_fn_803105D0_temp_r3 *temp_r3;
 
     temp_r3 = iosAllocAligned(hId_805705BC, 0x140, 0x20);
     if (__fsFd_8056F7A8 < 0) {
         return -0x65;
     }
-    M2C_FIELD(temp_r3, s32 *, 0x100) = arg0;
-    M2C_FIELD(temp_r3, s32 *, 0x104) = arg1;
-    M2C_FIELD(temp_r3, s32 *, 0x108) = 0;
+    temp_r3->f100 = arg0;
+    temp_r3->f104 = arg1;
+    temp_r3->f108 = 0;
     return IOS_IoctlAsync(__fsFd_8056F7A8, 0xD, 0, 0, 0, 0, (M2C_UNK *)_isfsFuncCb, temp_r3);
 }
 

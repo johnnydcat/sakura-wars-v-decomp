@@ -4,6 +4,11 @@
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
+/* view structs (m2: per-function views of raw-offset accesses) */
+typedef struct Vfn_80023DD8_0 { u8 p0[0x20]; s32 f20; } Vfn_80023DD8_0;
+typedef struct Vfn_80023D54_0 { u8 p0[0x1C]; s32 f1C; } Vfn_80023D54_0;
+typedef struct Vfn_800238DC_arg0 { u8 p0[0x8]; s32 f8; s32 fC; } Vfn_800238DC_arg0;
+typedef struct Vfn_8002359C_arg0 { f32 f0; f32 f4; } Vfn_8002359C_arg0;
 /* S80023640: first parameter of fn_80023640 */
 #define S80023640_MEMBERS \
     u8 p0[0x3C]; \
@@ -200,17 +205,17 @@ void fn_8002359C(Obj803E51C0 *arg0) {
     f32 temp_f1_3;
     f32 temp_f1_4;
 
-    temp_f1 = M2C_FIELD(arg0, f32 *, 0);
+    temp_f1 = ((Vfn_8002359C_arg0 *)arg0)->f0;
     if (temp_f1 > 1.0f) {
-        M2C_FIELD(arg0, f32 *, 0) = (f32) 1.0f;
+        ((Vfn_8002359C_arg0 *)arg0)->f0 = (f32) 1.0f;
     } else if (temp_f1 < 0.0f) {
-        M2C_FIELD(arg0, f32 *, 0) = (f32) 0.0f;
+        ((Vfn_8002359C_arg0 *)arg0)->f0 = (f32) 0.0f;
     }
-    temp_f1_2 = M2C_FIELD(arg0, f32 *, 4);
+    temp_f1_2 = ((Vfn_8002359C_arg0 *)arg0)->f4;
     if (temp_f1_2 > 1.0f) {
-        M2C_FIELD(arg0, f32 *, 4) = (f32) 1.0f;
+        ((Vfn_8002359C_arg0 *)arg0)->f4 = (f32) 1.0f;
     } else if (temp_f1_2 < 0.0f) {
-        M2C_FIELD(arg0, f32 *, 4) = (f32) 0.0f;
+        ((Vfn_8002359C_arg0 *)arg0)->f4 = (f32) 0.0f;
     }
     temp_f1_3 = arg0->f8;
     if (temp_f1_3 > 1.0f) {
@@ -288,9 +293,9 @@ void *fn_800238DC(Obj803E51C0 *arg0) {
     void fn_8001BAB4(void *);
 
     fn_8001BAB4(arg0);
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((Vfn_800238DC_arg0 *)arg0)->f8 = 0;
     arg0->f4 = lbl_803E51C0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    ((Vfn_800238DC_arg0 *)arg0)->fC = 0;
     arg0->f10 = 0;
     arg0->f14 = 0;
     arg0->f18 = 0;
@@ -464,7 +469,7 @@ s32 fn_80023D54(S80023D54 *arg0, u32 arg1) {
     if (arg1 >= (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)))) {
         return 0;
     }
-    return M2C_FIELD((u8 *) arg0 + arg1 * 8, s32 *, 0x1C);
+    return ((Vfn_80023D54_0 *)((u8 *) arg0 + arg1 * 8))->f1C;
 }
 
 s32 fn_80023DD8(S80023D54 *arg0, u32 arg1) {
@@ -484,7 +489,7 @@ s32 fn_80023DD8(S80023D54 *arg0, u32 arg1) {
     if (arg1 >= (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)))) {
         return 0;
     }
-    val = M2C_FIELD((u8 *) arg0 + arg1 * 8, s32 *, 0x20);
+    val = ((Vfn_80023DD8_0 *)((u8 *) arg0 + arg1 * 8))->f20;
     return __lwbrx(&val, 0);
 }
 

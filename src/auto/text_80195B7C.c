@@ -4,23 +4,6 @@
 #include "cls/Obj80406808.h"
 #include "cls/Obj80406E20.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S_Actor_SetPosFrom_80195B7C: first parameter of Actor_SetPosFrom; merged with 1 other struct of this unit with a compatible layout (s52) */
-#define S_Actor_SetPosFrom_80195B7C_MEMBERS \
-    u8 p0[0xA4]; \
-    u32 fA4; \
-    u8 pA8[0x8]; \
-    u32 fB0; \
-    u8 pB4[0x8]; \
-    f32 fBC; \
-    f32 fC0; \
-    f32 fC4; \
-    f32 fC8; \
-    u8 pCC[0x20]; \
-    s32 fEC; \
-    s32 fF0; \
-    s32 fF4; \
-    s32 fF8;
-typedef struct S_Actor_SetPosFrom_80195B7C { S_Actor_SetPosFrom_80195B7C_MEMBERS } S_Actor_SetPosFrom_80195B7C;
 /* S_fn_80197728_80195B7C: first parameter of fn_80197728 */
 #define S_fn_80197728_80195B7C_MEMBERS \
     u8 p0[0x4C]; \
@@ -28,6 +11,17 @@ typedef struct S_Actor_SetPosFrom_80195B7C { S_Actor_SetPosFrom_80195B7C_MEMBERS
     u8 p50[0x10]; \
     s32 f60;
 typedef struct S_fn_80197728_80195B7C { S_fn_80197728_80195B7C_MEMBERS } S_fn_80197728_80195B7C;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_80195C2C_obj T_fn_80195C2C_obj;
+typedef struct T_80195B7C_1 T_80195B7C_1;
+#define T_fn_80195C2C_obj_MEMBERS \
+    u8 p0[0x8]; \
+    s32 f8;
+struct T_fn_80195C2C_obj { T_fn_80195C2C_obj_MEMBERS };
+#define T_80195B7C_1_MEMBERS \
+    u8 p0[0x794]; \
+    f32 f794;
+struct T_80195B7C_1 { T_80195B7C_1_MEMBERS };
 
 M2C_UNK fn_801B1148(s32, s32, s32, s32);
 
@@ -42,7 +36,7 @@ M2C_UNK fn_801BE340();
 
 #include "cpp/Obj80406E20.hpp"
 
- static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,offset):0; } 
+ static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? ((void **)lbl_8056FF88)[offset / 4]:0; } 
 
 typedef struct {
     union {
@@ -98,7 +92,7 @@ void *fn_80195B7C(Obj80405AB8 *arg0) {
     arg0->f34 = &lbl_80405AB8[14];
     arg0->f0 = 0x59415453;
     fn_801B1148((s32)arg0->f4C, 0, 0, -1);
-    if (1.0f == M2C_FIELD((void *)((Obj80406808 *)arg0->f4C)->f238, f32 *, 0x794)) {
+    if (1.0f == ((T_80195B7C_1 *)(void *)((Obj80406808 *)arg0->f4C)->f238)->f794) {
         ((Obj80406E20 *)arg0->f4C)->f1C8 = fn_8039E128(fn_8036AF70(((Obj80406E20 *)arg0->f4C)->f1A8));
         ((Obj80406E20 *)arg0->f4C)->f1D0 = fn_8039E128(fn_8036AF8C(((Obj80406E20 *)arg0->f4C)->f1A8));
     }
@@ -122,7 +116,7 @@ void fn_80195C2C(Obj80405AB8 *arg0) {
     void fn_801BE378(void *arg0);
     
     Variant v;
-    void *obj;
+    T_fn_80195C2C_obj *obj;
     s32 result;
     s32 count;
 
@@ -139,8 +133,8 @@ void fn_80195C2C(Obj80405AB8 *arg0) {
         if (&v.obj != NULL) {
             obj = v.obj;
             if (obj != NULL) {
-                count = M2C_FIELD(obj, s32 *, 8) - 1;
-                M2C_FIELD(obj, s32 *, 8) = count;
+                count = obj->f8 - 1;
+                obj->f8 = count;
                 if (count == 0) {
                     fn_8037D0E8(obj, 0);
                 }

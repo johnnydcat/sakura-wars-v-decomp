@@ -13,6 +13,19 @@ typedef struct Obj80406E20_f398 { Obj80406E20_f398_MEMBERS } Obj80406E20_f398;
     u8 p0[0x4]; \
     u32 f4;
 typedef struct Obj803FB3F4 { Obj803FB3F4_MEMBERS } Obj803FB3F4;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
+typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
+#define T_lbl_8056FFC8_MEMBERS \
+    u8 p0[0x50]; \
+    f32 f50; \
+    u8 p54[0x8]; \
+    struct T_lbl_8056FFC8_f5C *f5C;
+struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
+#define T_lbl_8056FFC8_f5C_MEMBERS \
+    u8 p0[0x18]; \
+    u32 f18;
+struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
 extern const f32 lbl_805726C8;
 extern const f32 lbl_805726CC;
 
@@ -157,10 +170,10 @@ void fn_80108470(Obj803FB3A0 *arg0) {
     void *q;
 
     fn_803ABC68(arg0);
-    if ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000) {
+    if ((((T_lbl_8056FFC8 *)lbl_8056FFC8)->f5C->f18 & 0x0ED00000) == 0x0ED00000) {
         var_f1 = lbl_805726C8;
     } else {
-        var_f1 = M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
+        var_f1 = ((T_lbl_8056FFC8 *)lbl_8056FFC8)->f50;
     }
     arg0->f74 = arg0->f74 + var_f1;
     t = (void *)((Obj80406808 *)arg0->f4C)->f46C;

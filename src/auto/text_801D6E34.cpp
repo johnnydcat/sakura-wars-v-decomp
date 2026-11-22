@@ -26,6 +26,12 @@ typedef struct Obj80407A10 { Obj80407A10_MEMBERS } Obj80407A10;
     u8 p8[0x30]; \
     s32 f38;
 typedef struct S801D73A4 { S801D73A4_MEMBERS } S801D73A4;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_8043B210 T_lbl_8043B210;
+#define T_lbl_8043B210_MEMBERS \
+    u8 p0[0x44]; \
+    f32 f44;
+struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 
 void *fn_801D6E78(Obj80407A10 *arg0, s32 arg1);
 void fn_801D7060(Obj80407A10 *arg0);
@@ -156,7 +162,7 @@ void fn_801D7060(Obj80407A10 *arg0) {
     Obj803EC4D8 *var_r29;
 
     if (arg0->f4 & 0x4000) {
-        temp_f1 = arg0->f44 + ((f32) lbl_8043B210[0] * M2C_FIELD(lbl_8043B210,f32*,0x44));
+        temp_f1 = arg0->f44 + ((f32) lbl_8043B210[0] * ((T_lbl_8043B210 *)lbl_8043B210)->f44);
         arg0->f44 = temp_f1;
         
         if (temp_f1 >= 40.0f) {

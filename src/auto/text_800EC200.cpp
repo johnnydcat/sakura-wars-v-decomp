@@ -19,7 +19,7 @@ extern "C" {
     s32 f4C; \
     s32 f50; \
     void *f54; \
-    s32 *f58;
+    union { s32 *f58; u32 f58_u; };
 typedef struct Obj803F77B8 { Obj803F77B8_MEMBERS } Obj803F77B8;
 /* S800EC740_sp8: pointer type inferred from use (tinf): fn_800EC740:sp8, fn_800ED670:arg2, fn_800ED740:arg2, fn_800ED7C0:arg2 */
 #define S800EC740_sp8_MEMBERS \
@@ -32,6 +32,12 @@ typedef struct S800EC740_sp8 { S800EC740_sp8_MEMBERS } S800EC740_sp8;
     u32 f24; \
     u8 **f28;
 typedef struct S800ECD8C_obj { S800ECD8C_obj_MEMBERS } S800ECD8C_obj;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_800EC200_0 T_800EC200_0;
+#define T_800EC200_0_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4;
+struct T_800EC200_0 { T_800EC200_0_MEMBERS };
 extern const u8 lbl_803BBA80[];
 extern const u8 lbl_803BBBD0[];
 extern const u8 lbl_803BBC80[];
@@ -403,7 +409,7 @@ arg0->f38=p;
 if(!p) { fn_8000ED4C((char*)lbl_803BBC90); arg0->f34=0; return; }
 arg0->f34++;
 case 1:
-flags=M2C_FIELD(arg0->f38,u32*,4);
+flags=((Obj803EC2F0 *)arg0->f38)->f4;
 if(flags&0x40000000) { fn_8000ED4C((char*)lbl_803BBC90+0x31); arg0->f34=0; return; }
 if(flags&0x80000000) return;
 arg0->f34++;
@@ -426,9 +432,9 @@ if(flags&0x80000000) return;
 arg0->f58=((s32 *)((Obj803EC2F0 *)p)->f48);
 while((chunk=arg0->f58)!=0) {
 if((u32)*chunk==0x47545041) break;
-arg0->f58=fn_800BE5A4((s32*)M2C_FIELD(arg0,u32*,0x58));
+arg0->f58=fn_800BE5A4((s32*)arg0->f58_u);
 }
-if(!fn_800ECD8C(arg0,M2C_FIELD(arg0->f38,s32*,0x48))) {
+if(!fn_800ECD8C(arg0,((Obj803EC2F0 *)arg0->f38)->f48)) {
 arg0->f4|=0x40000000;
 return;
 }
@@ -490,7 +496,7 @@ p=fn_800BE5A4(p);
 while(!fn_800ECFC8(arg0,(s32*)arg1)) fn_80354900((u64)((*(u32*)0x800000F8/4)/1000000));
 obj=(S800ECD8C_obj *)(fn_8001E0A4(fn_8001DF18((s32*)arg1),0));
 for(k=0;k<obj->f24;k++) {
-if(k==1||k==2||(u32)(k-9)<=1) M2C_FIELD(obj->f28[k],s32*,4)=0xD;
+if(k==1||k==2||(u32)(k-9)<=1) ((T_800EC200_0 *)obj->f28[k])->f4=0xD;
 }
 return 1;
 fail:

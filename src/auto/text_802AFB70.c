@@ -40,6 +40,66 @@ typedef struct S802AFCE0_src { S802AFCE0_src_MEMBERS } S802AFCE0_src;
     u8 p7[0xD]; \
     s32 f14;
 typedef struct S802AFEB0_hdr { S802AFEB0_hdr_MEMBERS } S802AFEB0_hdr;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_802AFC20_p T_fn_802AFC20_p;
+typedef struct T_fn_802AFCE0_base T_fn_802AFCE0_base;
+typedef struct T_fn_802AFCE0_entry T_fn_802AFCE0_entry;
+typedef struct T_fn_802AFCE0_out T_fn_802AFCE0_out;
+typedef struct T_fn_802AFCE0_src T_fn_802AFCE0_src;
+#define T_fn_802AFC20_p_MEMBERS \
+    u8 p0[0x8]; \
+    u32 f8;
+struct T_fn_802AFC20_p { T_fn_802AFC20_p_MEMBERS };
+#define T_fn_802AFCE0_base_MEMBERS \
+    u8 p0[0x10]; \
+    s32 f10;
+struct T_fn_802AFCE0_base { T_fn_802AFCE0_base_MEMBERS };
+#define T_fn_802AFCE0_entry_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4;
+struct T_fn_802AFCE0_entry { T_fn_802AFCE0_entry_MEMBERS };
+#define T_fn_802AFCE0_out_MEMBERS \
+    u8 unused;
+struct T_fn_802AFCE0_out { T_fn_802AFCE0_out_MEMBERS };
+#define T_fn_802AFCE0_src_MEMBERS \
+    u8 unused;
+struct T_fn_802AFCE0_src { T_fn_802AFCE0_src_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_802AFCE0_out_2 T_fn_802AFCE0_out_2;
+typedef struct T_fn_802AFCE0_src_2 T_fn_802AFCE0_src_2;
+#define T_fn_802AFCE0_out_2_MEMBERS \
+    u8 unused;
+struct T_fn_802AFCE0_out_2 { T_fn_802AFCE0_out_2_MEMBERS };
+#define T_fn_802AFCE0_src_2_MEMBERS \
+    u8 unused;
+struct T_fn_802AFCE0_src_2 { T_fn_802AFCE0_src_2_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_802AFCE0_out_3 T_fn_802AFCE0_out_3;
+typedef struct T_fn_802AFCE0_src_3 T_fn_802AFCE0_src_3;
+#define T_fn_802AFCE0_out_3_MEMBERS \
+    u8 unused;
+struct T_fn_802AFCE0_out_3 { T_fn_802AFCE0_out_3_MEMBERS };
+#define T_fn_802AFCE0_src_3_MEMBERS \
+    u8 unused;
+struct T_fn_802AFCE0_src_3 { T_fn_802AFCE0_src_3_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_802AFCE0_out_4 T_fn_802AFCE0_out_4;
+typedef struct T_fn_802AFCE0_src_4 T_fn_802AFCE0_src_4;
+#define T_fn_802AFCE0_out_4_MEMBERS \
+    u8 unused;
+struct T_fn_802AFCE0_out_4 { T_fn_802AFCE0_out_4_MEMBERS };
+#define T_fn_802AFCE0_src_4_MEMBERS \
+    u8 unused;
+struct T_fn_802AFCE0_src_4 { T_fn_802AFCE0_src_4_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_802AFCE0_out_5 T_fn_802AFCE0_out_5;
+typedef struct T_fn_802AFCE0_src_5 T_fn_802AFCE0_src_5;
+#define T_fn_802AFCE0_out_5_MEMBERS \
+    u8 unused;
+struct T_fn_802AFCE0_out_5 { T_fn_802AFCE0_out_5_MEMBERS };
+#define T_fn_802AFCE0_src_5_MEMBERS \
+    u8 unused;
+struct T_fn_802AFCE0_src_5 { T_fn_802AFCE0_src_5_MEMBERS };
 
 typedef struct ArchivePair { u32 a; u32 b; } ArchivePair;
 
@@ -119,7 +179,7 @@ s32 fn_802AFC20(const void *arg0, s32 arg1) {
     if (arg1 < 0) {
         return 0;
     }
-    if ((u32) arg1 >= M2C_FIELD(p, u32 *, 8)) {
+    if ((u32) arg1 >= ((T_fn_802AFC20_p *)p)->f8) {
         return 0;
     }
     e = *(struct Entry *) (p + arg1 * 0xC + 0xC);
@@ -140,6 +200,15 @@ void fn_802AFCD0(s32 *arg0, s32 arg1) {
 s32 GetSampleByDspAddress__Q44nw4r3snd6detail7AxVoiceFPCvUlQ34nw4r3snd12SampleFormat(s32, s32, s32);
 s32 fn_802AFEB0(s32 *, s32 *, s32);
 
+typedef struct Vfn_802AFCE0_0 { u8 f0; u8 f1; u8 f2; u8 f3; u16 f4; u8 p6[0x2]; s32 f8; s32 fC; } Vfn_802AFCE0_0;
+typedef struct Vfn_802AFCE0_out { u8 p0[0x4]; ArchivePair f4; u8 p8[0x4]; ArchivePair fC; u8 p10[0x4]; ArchivePair f14; u8 p18[0x4]; ArchivePair f1C; } Vfn_802AFCE0_out;
+typedef struct Vfn_802AFCE0_src { ArchivePair f0; u8 p4[0x4]; ArchivePair f8; u8 pC[0x4]; ArchivePair f10; u8 p14[0x4]; ArchivePair f18; } Vfn_802AFCE0_src;
+typedef struct Vfn_802AFCE0_1_out { u8 p0[0xC]; ArchivePair fC; u8 p10[0x4]; ArchivePair f14; u8 p18[0x4]; ArchivePair f1C; } Vfn_802AFCE0_1_out;
+typedef struct Vfn_802AFCE0_1_src { u8 p0[0x8]; ArchivePair f8; u8 pC[0x4]; ArchivePair f10; u8 p14[0x4]; ArchivePair f18; } Vfn_802AFCE0_1_src;
+typedef struct Vfn_802AFCE0_2_out { u8 p0[0x14]; ArchivePair f14; u8 p18[0x4]; ArchivePair f1C; } Vfn_802AFCE0_2_out;
+typedef struct Vfn_802AFCE0_2_src { u8 p0[0x10]; ArchivePair f10; u8 p14[0x4]; ArchivePair f18; } Vfn_802AFCE0_2_src;
+typedef struct Vfn_802AFCE0_3_out { u8 p0[0x1C]; ArchivePair f1C; } Vfn_802AFCE0_3_out;
+typedef struct Vfn_802AFCE0_3_src { u8 p0[0x18]; ArchivePair f18; } Vfn_802AFCE0_3_src;
 s32 fn_802AFCE0(void **arg0, void *arg1, s32 arg2) {
  s32 mode;
  u8 *out;
@@ -153,25 +222,25 @@ s32 fn_802AFCE0(void **arg0, void *arg1, s32 arg2) {
  default: mode=3; break;
  }
  ((S802AFCE0_p1 *)arg1)->f0=mode;
- ((S802AFCE0_p1 *)arg1)->f8=M2C_FIELD(*arg0,u8*,2);
- ((S802AFCE0_p1 *)arg1)->fC=(M2C_FIELD(*arg0,u8*,3)<<16)+M2C_FIELD(*arg0,u16*,4);
- ((S802AFCE0_p1 *)arg1)->f4=M2C_FIELD(*arg0,u8*,1)!=0;
- ((S802AFCE0_p1 *)arg1)->f10=GetSampleByDspAddress__Q44nw4r3snd6detail7AxVoiceFPCvUlQ34nw4r3snd12SampleFormat(0,M2C_FIELD(*arg0,s32*,8),mode);
- ((S802AFCE0_p1 *)arg1)->f14=GetSampleByDspAddress__Q44nw4r3snd6detail7AxVoiceFPCvUlQ34nw4r3snd12SampleFormat(0,M2C_FIELD(*arg0,s32*,12),mode)+1;
+ ((S802AFCE0_p1 *)arg1)->f8=((Vfn_802AFCE0_0 *)(*arg0))->f2;
+ ((S802AFCE0_p1 *)arg1)->fC=(((Vfn_802AFCE0_0 *)(*arg0))->f3<<16)+((Vfn_802AFCE0_0 *)(*arg0))->f4;
+ ((S802AFCE0_p1 *)arg1)->f4=((Vfn_802AFCE0_0 *)(*arg0))->f1!=0;
+ ((S802AFCE0_p1 *)arg1)->f10=GetSampleByDspAddress__Q44nw4r3snd6detail7AxVoiceFPCvUlQ34nw4r3snd12SampleFormat(0,((Vfn_802AFCE0_0 *)(*arg0))->f8,mode);
+ ((S802AFCE0_p1 *)arg1)->f14=GetSampleByDspAddress__Q44nw4r3snd6detail7AxVoiceFPCvUlQ34nw4r3snd12SampleFormat(0,((Vfn_802AFCE0_0 *)(*arg0))->fC,mode)+1;
  out=(u8*)arg1+24;
  i=0;
  base=*arg0;
- entries=(s32*)(M2C_FIELD(base,s32*,16)+(u32)base);
- for (;i<M2C_FIELD(*arg0,u8*,2);out+=0x34,entries++,i++) {
+ entries=(s32*)(((T_fn_802AFCE0_base *)base)->f10+(u32)base);
+ for (;i<((Vfn_802AFCE0_0 *)(*arg0))->f2;out+=0x34,entries++,i++) {
  if(i<2) {
  u8 *entry=(u8*)(*entries+(u32)*arg0);
- s32 offset=M2C_FIELD(entry,s32*,4);
+ s32 offset=((T_fn_802AFCE0_entry *)entry)->f4;
  if(offset) {
  u8 *src=(u8*)(offset+(u32)*arg0);
- M2C_FIELD(out,ArchivePair*,4)=M2C_FIELD(src,ArchivePair*,0);
-M2C_FIELD(out,ArchivePair*,12)=M2C_FIELD(src,ArchivePair*,8);
-M2C_FIELD(out,ArchivePair*,20)=M2C_FIELD(src,ArchivePair*,16);
-M2C_FIELD(out,ArchivePair*,28)=M2C_FIELD(src,ArchivePair*,24);
+ ((Vfn_802AFCE0_out *)out)->f4=((Vfn_802AFCE0_src *)src)->f0;
+((Vfn_802AFCE0_1_out *)out)->fC=((Vfn_802AFCE0_1_src *)src)->f8;
+((Vfn_802AFCE0_2_out *)out)->f14=((Vfn_802AFCE0_2_src *)src)->f10;
+((Vfn_802AFCE0_3_out *)out)->f1C=((Vfn_802AFCE0_3_src *)src)->f18;
 ((S802AFCE0_out *)out)->f24=((S802AFCE0_src *)src)->f20;
 ((S802AFCE0_out *)out)->f26=((S802AFCE0_src *)src)->f22;
 ((S802AFCE0_out *)out)->f28=((S802AFCE0_src *)src)->f24;

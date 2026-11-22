@@ -1,6 +1,8 @@
 /* Functions from 0x80047CB0 to 0x80048414, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
+/* view structs (m2: per-function views of raw-offset accesses) */
+typedef struct Vfn_80047CB0_arg0 { u8 p0[0x4]; void *f4; u8 p8[0x6C]; s32 f74; } Vfn_80047CB0_arg0;
 /* Obj803E6238: vtable lbl_803E6238 (auto/text_80047CB0.c); ctor/dtor fn_80047CB0; alloc size 0x80 */
 #define Obj803E6238_MEMBERS \
     u32 f0; \
@@ -59,6 +61,16 @@ typedef struct S80047E24_p { S80047E24_p_MEMBERS } S80047E24_p;
     struct S80047E24_p *f0; \
     u32 f4;
 typedef struct S80047E24_q { S80047E24_q_MEMBERS } S80047E24_q;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_SetVec4_80031B38_p T_SetVec4_80031B38_p;
+typedef struct T_80047CB0_1 T_80047CB0_1;
+#define T_SetVec4_80031B38_p_MEMBERS \
+    f32 f0;
+struct T_SetVec4_80031B38_p { T_SetVec4_80031B38_p_MEMBERS };
+#define T_80047CB0_1_MEMBERS \
+    u8 p0[0x4]; \
+    void *f4;
+struct T_80047CB0_1 { T_80047CB0_1_MEMBERS };
 extern void *lbl_803E6238[16];
 
 void fn_803A12B0(void*,void*,f32);
@@ -73,7 +85,7 @@ Ret80022978 fn_80022978();
 typedef struct { f32 x, y, z, w; } Vec4_80048EF0;
 
 static inline void SetVec4_80031B38(void *p, f32 x, f32 y, f32 z, f32 w) {
-    M2C_FIELD(p, f32 *, 0) = x;
+    ((T_SetVec4_80031B38_p *)p)->f0 = x;
     ((Obj803E6238 *)p)->f4 = y;
     ((Obj803E6238 *)p)->f8 = z;
     ((Obj803E6238 *)p)->fC = w;
@@ -124,7 +136,7 @@ void *fn_80022978(); M2C_UNK fn_8004822C();
   
 u32 raw;
 fn_80022978(arg0,arg1,arg2,arg3);
-M2C_FIELD(arg0,void **,4)=lbl_803E6238;
+((Vfn_80047CB0_arg0 *)arg0)->f4=lbl_803E6238;
 raw=**arg0->f2C;
 if((((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)))==0) { arg0->f0|=0x40000000; return arg0; }
 arg0->f60=1.0f;
@@ -135,7 +147,7 @@ arg0->f30=arg0->f34=arg0->f38=0.0f;
 arg0->f3C=1.0f;
 arg0->f70=0;
 arg0->f7C=0.0f;
-M2C_FIELD(arg0,s32 *,0x74)=0;
+((Vfn_80047CB0_arg0 *)arg0)->f74=0;
 ((M2C_UNK (*)(void *, f32))fn_8004822C)(arg0,1.0f); return arg0;
 }
 
@@ -182,7 +194,7 @@ void fn_80047E24(Obj803E6238 *arg0) {
     raw = p->f0;
     count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
     for (i = 0; i < count; i++) {
-        obj = (S80047E24_obj *)(M2C_FIELD(((void **) p->f4)[i], void **, 4));
+        obj = (S80047E24_obj *)(((T_80047CB0_1 *)((void **) p->f4)[i])->f4);
         u0 = obj->f1C;
         if ((((u0 << 24) & 0xFF000000) | ((u0 << 8) & 0xFF0000) | ((u0 >> 8) & 0xFF00) | ((u0 >> 24) & 0xFF)) == 0) { ok = 0; break; }
         v0 = obj->f10;
@@ -290,7 +302,7 @@ s32 fn_8004822C(Obj803E6238 *arg0) {
     arg0->f58 = arg0->f68;
     arg0->f5C = arg0->f6C;
     arr = header->f4;
-    arg0->f74 = M2C_FIELD(arr[(s32)arg0->f70], void **, 4);
+    arg0->f74 = ((T_80047CB0_1 *)arr[(s32)arg0->f70])->f4;
     arg0->f78 = SwapF32p_8004747C(&arg0->f74->f10);
     SetVec4_80031B38((char *) arg0 + 0x60,
                      SwapF32p_8004747C(&arg0->f74->f0),

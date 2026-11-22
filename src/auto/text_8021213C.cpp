@@ -6,6 +6,8 @@
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
+/* view structs (m2: per-function views of raw-offset accesses) */
+typedef struct Vfn_80212198_lbl_8044AE00 { u8 p0[0xC]; s32 fC; } Vfn_80212198_lbl_8044AE00;
 /* Obj8040B2D0: vtable lbl_8040B2D0 (auto/text_8021213C.c); ctor/dtor fn_8021213C, fn_80212198; alloc size 0x3C; base Obj803DFE00 */
 #define Obj8040B2D0_MEMBERS \
     Obj803DFE00_MEMBERS \
@@ -29,11 +31,46 @@ typedef struct S80212240_a { S80212240_a_MEMBERS } S80212240_a;
     u8 p8[0x78]; \
     s32 f80;
 typedef struct S80212240_b { S80212240_b_MEMBERS } S80212240_b;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_8044AE00 T_lbl_8044AE00;
+typedef struct T_ReleaseValue12E34_p T_ReleaseValue12E34_p;
+#define T_lbl_8044AE00_MEMBERS \
+    u8 p0[0xC]; \
+    struct S80212198_child *fC;
+struct T_lbl_8044AE00 { T_lbl_8044AE00_MEMBERS };
+#define T_ReleaseValue12E34_p_MEMBERS \
+    u8 p0[0x8]; \
+    s32 f8;
+struct T_ReleaseValue12E34_p { T_ReleaseValue12E34_p_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_8044AE00_2 T_lbl_8044AE00_2;
+#define T_lbl_8044AE00_2_MEMBERS \
+    u8 p0[0xC]; \
+    struct S80212198_child *fC;
+struct T_lbl_8044AE00_2 { T_lbl_8044AE00_2_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_8044AE00_3 T_lbl_8044AE00_3;
+#define T_lbl_8044AE00_3_MEMBERS \
+    u8 p0[0xC]; \
+    struct S80212198_child *fC;
+struct T_lbl_8044AE00_3 { T_lbl_8044AE00_3_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_8044AE00_4 T_lbl_8044AE00_4;
+#define T_lbl_8044AE00_4_MEMBERS \
+    u8 p0[0xC]; \
+    struct S80212198_child *fC;
+struct T_lbl_8044AE00_4 { T_lbl_8044AE00_4_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_8044AE00_5 T_lbl_8044AE00_5;
+#define T_lbl_8044AE00_5_MEMBERS \
+    u8 p0[0xC]; \
+    struct S80212198_child *fC;
+struct T_lbl_8044AE00_5 { T_lbl_8044AE00_5_MEMBERS };
 
 void fn_8037D0E8(void *,s32);
 
 struct PlainValue12E34 { void *str; s32 value,flags; };
-static inline void ReleaseValue12E34(PlainValue12E34 *self) { if(self) { void *p=self->str; if(p && --M2C_FIELD(p,s32 *,8)==0) fn_8037D0E8(p,0); } }
+static inline void ReleaseValue12E34(PlainValue12E34 *self) { if(self) { void *p=self->str; if(p && --((T_ReleaseValue12E34_p *)p)->f8==0) fn_8037D0E8(p,0); } }
 
 typedef struct ScriptValue12240 {
     union { s32 i; f32 f; } value;
@@ -63,7 +100,7 @@ M2C_UNK fn_8021213C(Obj8040B2D0 *arg0, s32 arg1) {
     arg0->f10 = (u8 *)lbl_8040B2D0;
     arg0->f34 = 0;
     arg0->f38 = 0;
-    M2C_FIELD(lbl_8044AE00, s32 *, 0xC) = 0;
+    ((Vfn_80212198_lbl_8044AE00 *)lbl_8044AE00)->fC = 0;
     fn_800160A8(1, lbl_8044AE00);
     return (s32) arg0;
 }
@@ -83,7 +120,7 @@ void *fn_80212198(Obj8040B2D0 *arg0, s32 arg1) {
             delete child;
             arg0->f38 = NULL;
         }
-        M2C_FIELD(lbl_8044AE00, s32 *, 0xC) = 0;
+        ((Vfn_80212198_lbl_8044AE00 *)lbl_8044AE00)->fC = 0;
         fn_80017824(arg0, 0);
         if (arg1 > 0) {
             fn_80017884(arg0);
@@ -115,7 +152,7 @@ fn_8008F54C(setup);arg0->f34++;
 case 1:
 if(fn_8008F638()!=0)return;
 p=(S80212198_child *)(fn_8001787C(0x54));if(p)p=(S80212198_child *)(fn_800E15CC(p,arg0,0));
-arg0->f38=p;M2C_FIELD(lbl_8044AE00,void**,0xC)=p;
+arg0->f38=p;((T_lbl_8044AE00 *)lbl_8044AE00)->fC=p;
 if(fn_800160C8()==0x76C)goto state10; /* goto ladder: a switch compiles to a different compare sequence */
 case 5:
 arg0->f34=5;
@@ -131,7 +168,7 @@ if(test)flag=1;
 }
 v3.obj=0;v3.value.i=flag;v3.type=0;fn_800A6BDC(3,0x12,&v3);ReleaseValue12E34((PlainValue12E34*)&v3.obj);
 out=id;fn_800943B0(a,0x1151000,&out);fn_80094348(a,0x1151001);
-M2C_FIELD(arg0->f38,u32*,4)|=0x10000000;
+((S80212198_child *)arg0->f38)->f4|=0x10000000;
 arg0->f34++;break;
 case 6:
 if(a->f4&0x80000000)return;
@@ -143,7 +180,7 @@ case 11:
 if(b->f4&0x80000000)return;
 if(b->f80<0)goto state20;
 fn_80094348(a,0x1151001);
-M2C_FIELD(arg0->f38,u32*,4)|=0x10000000;
+((S80212198_child *)arg0->f38)->f4|=0x10000000;
 arg0->f34++;break;
 case 12:
 if(a->f4&0x80000000)return;

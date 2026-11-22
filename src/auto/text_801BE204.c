@@ -3,23 +3,6 @@
 #include "cls/Obj80406F80.h"
 #include "cls/Obj80406808.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S_Actor_SetPosFrom_801BE204: first parameter of Actor_SetPosFrom; merged with 1 other struct of this unit with a compatible layout (s52) */
-#define S_Actor_SetPosFrom_801BE204_MEMBERS \
-    u8 p0[0xA4]; \
-    u32 fA4; \
-    u8 pA8[0x8]; \
-    u32 fB0; \
-    u8 pB4[0x8]; \
-    f32 fBC; \
-    f32 fC0; \
-    f32 fC4; \
-    f32 fC8; \
-    u8 pCC[0x20]; \
-    s32 fEC; \
-    s32 fF0; \
-    s32 fF4; \
-    s32 fF8;
-typedef struct S_Actor_SetPosFrom_801BE204 { S_Actor_SetPosFrom_801BE204_MEMBERS } S_Actor_SetPosFrom_801BE204;
 /* S_fn_80197728_801BE204: first parameter of fn_80197728 */
 #define S_fn_80197728_801BE204_MEMBERS \
     u8 p0[0x4C]; \
@@ -27,6 +10,24 @@ typedef struct S_Actor_SetPosFrom_801BE204 { S_Actor_SetPosFrom_801BE204_MEMBERS
     u8 p50[0x10]; \
     s32 f60;
 typedef struct S_fn_80197728_801BE204 { S_fn_80197728_801BE204_MEMBERS } S_fn_80197728_801BE204;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
+typedef struct Obj80406F80_f4C Obj80406F80_f4C;
+typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
+#define T_lbl_8056FFC8_MEMBERS \
+    u8 p0[0x50]; \
+    f32 f50; \
+    u8 p54[0x8]; \
+    struct T_lbl_8056FFC8_f5C *f5C;
+struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
+#define Obj80406F80_f4C_MEMBERS \
+    u8 p0[0x90]; \
+    s32 f90;
+struct Obj80406F80_f4C { Obj80406F80_f4C_MEMBERS };
+#define T_lbl_8056FFC8_f5C_MEMBERS \
+    u8 p0[0x18]; \
+    u32 f18;
+struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
 
 /* first declared in a C region of the file this was cut from: keeps C linkage */
 
@@ -39,7 +40,7 @@ M2C_UNK fn_803ABC60();
 M2C_UNK fn_801BE2D0();
 M2C_UNK fn_801BE340();
 
-static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,offset):0; }
+static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? ((void **)lbl_8056FF88)[offset / 4]:0; }
 
 void fn_801BE33C();
 
@@ -141,7 +142,7 @@ M2C_UNK fn_801BE204(Obj80406F80 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     arg0->f5C = 0.0f;
     temp = (s32)lbl_80406F08[arg2];
     if (temp != 0) {
-        fn_8000ECA8(lbl_803C45E8, M2C_FIELD(arg1, s32 *, 0x90), temp);
+        fn_8000ECA8(lbl_803C45E8, ((Obj80406F80_f4C *)arg1)->f90, temp);
     }
     return (s32) arg0;
 }
@@ -169,8 +170,8 @@ M2C_UNK fn_801BE340(Obj80406F80 *arg0) {
     u32 masked;
     f32 v;
 
-    masked = M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000;
-    v = masked == 0x0ED00000 ? 0.0f : M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
+    masked = ((T_lbl_8056FFC8 *)lbl_8056FFC8)->f5C->f18 & 0x0ED00000;
+    v = masked == 0x0ED00000 ? 0.0f : ((T_lbl_8056FFC8 *)lbl_8056FFC8)->f50;
     arg0->f5C = arg0->f5C + v;
 }
 

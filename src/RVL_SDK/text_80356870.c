@@ -1,12 +1,35 @@
 /* Functions from 0x80356870 to 0x8035731C, split off text_8033B550.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
+/* view structs (m2: per-function views of raw-offset accesses) */
+typedef struct V__OSInitPlayTime___OSExpireAlarm { u8 p0[0x8]; s64 f8; } V__OSInitPlayTime___OSExpireAlarm;
+typedef struct V__OSGetPlayTime_0 { u8 p0[0x98]; u32 f98; u32 f9C; } V__OSGetPlayTime_0;
+typedef struct Vfn_80356890_lbl_805707E8 { u8 p0[0x490]; void (*f490)(void); } Vfn_80356890_lbl_805707E8;
 /* S___OSGetPlayTime: first parameter of __OSGetPlayTime */
 #define S___OSGetPlayTime_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u32 f8;
 typedef struct S___OSGetPlayTime { S___OSGetPlayTime_MEMBERS } S___OSGetPlayTime;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_805707E8 T_lbl_805707E8;
+typedef struct T_fn_80357050_params T_fn_80357050_params;
+#define T_lbl_805707E8_MEMBERS \
+    u8 p0[0x480]; \
+    s32 f480; \
+    s16 *f484; \
+    s32 f488; \
+    s16 f48C; \
+    s16 f48E;
+struct T_lbl_805707E8 { T_lbl_805707E8_MEMBERS };
+#define T_fn_80357050_params_MEMBERS \
+    u8 p0[0xA]; \
+    u8 fA; \
+    u8 fB; \
+    u32 fC; \
+    u8 p10[0x8]; \
+    u64 f18;
+struct T_fn_80357050_params { T_fn_80357050_params_MEMBERS };
 
 #ifndef GXCOLOR_DEFINED
 #define GXCOLOR_DEFINED
@@ -107,33 +130,33 @@ void fn_80356890(void) {
  s16 *cursor;
  s32 size,remaining;
  f32 decay;
- callback=M2C_FIELD(lbl_805707E8,void (**)(void),0x490);
+ callback=((Vfn_80356890_lbl_805707E8 *)lbl_805707E8)->f490;
  if(callback) callback();
- if(M2C_FIELD(lbl_805707E8,s32 *,0x488)==0) M2C_FIELD(lbl_805707E8,s16 **,0x484)=(s16 *)(fn_802D3550()+0x80000000);
- if(M2C_FIELD(lbl_805707E8,u32 *,0x488)==1) {
- DCInvalidateRange(M2C_FIELD(lbl_805707E8,s16 **,0x484),4);
- M2C_FIELD(lbl_805707E8,s16 *,0x48c)=*M2C_FIELD(lbl_805707E8,s16 **,0x484)++;
- M2C_FIELD(lbl_805707E8,s16 *,0x48e)=*M2C_FIELD(lbl_805707E8,s16 **,0x484);
+ if(((T_lbl_805707E8 *)lbl_805707E8)->f488==0) ((T_lbl_805707E8 *)lbl_805707E8)->f484=(s16 *)(fn_802D3550()+0x80000000);
+ if(((u32)((T_lbl_805707E8 *)lbl_805707E8)->f488)==1) {
+ DCInvalidateRange(((T_lbl_805707E8 *)lbl_805707E8)->f484,4);
+ ((T_lbl_805707E8 *)lbl_805707E8)->f48C=*((T_lbl_805707E8 *)lbl_805707E8)->f484++;
+ ((T_lbl_805707E8 *)lbl_805707E8)->f48E=*((T_lbl_805707E8 *)lbl_805707E8)->f484;
  }
- if(M2C_FIELD(lbl_805707E8,u32 *,0x488)>=1) {
- buffer=(u8 *)lbl_805707E8+M2C_FIELD(lbl_805707E8,s32 *,0x480)*0x240;
+ if(((u32)((T_lbl_805707E8 *)lbl_805707E8)->f488)>=1) {
+ buffer=(u8 *)lbl_805707E8+((T_lbl_805707E8 *)lbl_805707E8)->f480*0x240;
  cursor=(s16 *)buffer;
  size=fn_802D3570();
  decay=0.995f;
  remaining=size;
  while(remaining!=0) {
  remaining-=4;
- cursor[0]=M2C_FIELD(lbl_805707E8,s16 *,0x48c);
- cursor[1]=M2C_FIELD(lbl_805707E8,s16 *,0x48e);
+ cursor[0]=((T_lbl_805707E8 *)lbl_805707E8)->f48C;
+ cursor[1]=((T_lbl_805707E8 *)lbl_805707E8)->f48E;
  cursor+=2;
- M2C_FIELD(lbl_805707E8,s16 *,0x48c)=(f32)M2C_FIELD(lbl_805707E8,s16 *,0x48c)*decay;
- M2C_FIELD(lbl_805707E8,s16 *,0x48e)=(f32)M2C_FIELD(lbl_805707E8,s16 *,0x48e)*decay;
+ ((T_lbl_805707E8 *)lbl_805707E8)->f48C=(f32)((T_lbl_805707E8 *)lbl_805707E8)->f48C*decay;
+ ((T_lbl_805707E8 *)lbl_805707E8)->f48E=(f32)((T_lbl_805707E8 *)lbl_805707E8)->f48E*decay;
  }
  DCFlushRange(buffer,size); fn_802D3480(buffer,size);
- M2C_FIELD(lbl_805707E8,s32 *,0x480)++;
- M2C_FIELD(lbl_805707E8,s32 *,0x480)&=1;
+ ((T_lbl_805707E8 *)lbl_805707E8)->f480++;
+ ((T_lbl_805707E8 *)lbl_805707E8)->f480&=1;
  }
- M2C_FIELD(lbl_805707E8,s32 *,0x488)++;
+ ((T_lbl_805707E8 *)lbl_805707E8)->f488++;
 }
 
 s32 fn_80356A50(void) {
@@ -248,20 +271,20 @@ M2C_UNK __OSGetPlayTime(void *arg0, s32 *arg1, s32 *arg2) {
 checked:
     if(result==0) {
         for(i=0;i<8;i++) {
-            u32 type=M2C_FIELD((u8*)arg0+i*8,u32*,0x98);
+            u32 type=((V__OSGetPlayTime_0 *)((u8*)arg0+i*8))->f98;
             if(type==1) {
                 *arg1=1;
-                if(!count) { *arg2=M2C_FIELD((u8*)arg0+i*8,u32*,0x9c); return result; }
-                if(usage[i][1]>=M2C_FIELD((u8*)arg0+i*8,u32*,0x9c)) *arg2=0;
-                else *arg2=M2C_FIELD((u8*)arg0+i*8,u32*,0x9c)-usage[i][1];
+                if(!count) { *arg2=((V__OSGetPlayTime_0 *)((u8*)arg0+i*8))->f9C; return result; }
+                if(usage[i][1]>=((V__OSGetPlayTime_0 *)((u8*)arg0+i*8))->f9C) *arg2=0;
+                else *arg2=((V__OSGetPlayTime_0 *)((u8*)arg0+i*8))->f9C-usage[i][1];
                 return result;
             }
             if(type) last=i+1;
         }
         if(last==0) { *arg1=0; *arg2=-1; return result; }
         last--;
-        if(M2C_FIELD((u8*)arg0+last*8,u32*,0x98)==4) {
-            *arg1=4; *arg2=M2C_FIELD((u8*)arg0+last*8,u32*,0x9c);
+        if(((V__OSGetPlayTime_0 *)((u8*)arg0+last*8))->f98==4) {
+            *arg1=4; *arg2=((V__OSGetPlayTime_0 *)((u8*)arg0+last*8))->f9C;
             if(count) *arg2-=usage[last][1];
         } else *arg1=9;
     }
@@ -299,7 +322,7 @@ success:
  duration=PlayTimeWithGrace((u32)remain,20);
  rate=*(u32 *)0x800000F8>>2;
  OSSetAlarm(__OSExpireAlarm,duration*rate,__OSPlayTimeAlarmExpired);
- __OSExpireTime=M2C_FIELD(__OSExpireAlarm,s64 *,8);
+ __OSExpireTime=((V__OSInitPlayTime___OSExpireAlarm *)__OSExpireAlarm)->f8;
  OSReport("PlayTime: %d seconds left\n",remain);
  }
  }
@@ -341,10 +364,10 @@ void fn_80357050(s32 arg0) {
  }
  buffer=OSAllocFromMEM1ArenaLo(0x2000,64);params=(u8*)buffer+0xFE0;
  memset(buffer,0,0x2000);
- M2C_FIELD(params,u64*,0x18)=title[0];
- M2C_FIELD(params,u8*,0xA)=fn_8034ACE0();
- M2C_FIELD(params,u8*,0xB)=1;
- M2C_FIELD(params,u32*,0xC)=arg0|0x80000000;
+ ((T_fn_80357050_params *)params)->f18=title[0];
+ ((T_fn_80357050_params *)params)->fA=fn_8034ACE0();
+ ((T_fn_80357050_params *)params)->fB=1;
+ ((T_fn_80357050_params *)params)->fC=arg0|0x80000000;
  __OSCreateNandbootInfo();__OSWriteNandbootInfo((s32*)params);
  __OSReadStateFlags(flags);flags[5]=3;__OSWriteStateFlags(flags);
  if(ESP_LaunchTitle(title[0],ticket)!=0)fn_80352510();

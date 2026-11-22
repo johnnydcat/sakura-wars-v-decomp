@@ -4,9 +4,11 @@
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
+/* view structs (m2: per-function views of raw-offset accesses) */
+typedef struct Vfn_8004D754_1_0 { u32 f0; } Vfn_8004D754_1_0;
 /* Obj803E6638_f2C: object pointed to by Obj803E6638.f2C (pointee struct, s52) */
 #define Obj803E6638_f2C_MEMBERS \
-    u32 *f0; \
+    struct Obj803E6638_f2C_f0 *f0; \
     f32 f4; \
     f32 f8; \
     u32 fC; \
@@ -35,6 +37,22 @@ typedef struct Obj803E6638_f28 { Obj803E6638_f28_MEMBERS } Obj803E6638_f28;
     f32 f38; \
     f32 f3C;
 typedef struct Obj803E6638 { Obj803E6638_MEMBERS } Obj803E6638;
+/* pointee structs (pointer analysis, s58) */
+typedef struct Obj803E6638_f30 Obj803E6638_f30;
+typedef struct Obj803E6638_f2C_f0 Obj803E6638_f2C_f0;
+typedef struct Obj803E6638_f24 Obj803E6638_f24;
+#define Obj803E6638_f30_MEMBERS \
+    u8 p0[0x1C]; \
+    struct Obj803E6638_f30 *f1C;
+struct Obj803E6638_f30 { Obj803E6638_f30_MEMBERS };
+#define Obj803E6638_f2C_f0_MEMBERS \
+    u32 f0; \
+    u32 f4;
+struct Obj803E6638_f2C_f0 { Obj803E6638_f2C_f0_MEMBERS };
+#define Obj803E6638_f24_MEMBERS \
+    u8 p0[0x30]; \
+    f32 f30;
+struct Obj803E6638_f24 { Obj803E6638_f24_MEMBERS };
 extern void *lbl_803E6638[16];
 
 s32 fn_8038155C(f64);
@@ -110,7 +128,7 @@ M2C_UNK fn_8004D408(Obj803E6638 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     fn_80022978(arg0, arg1, arg2, arg3);
     arg0->f4 = lbl_803E6638;
     fn_80022E60(arg0);
-    raw = *M2C_FIELD((u32 *)arg0->f2C, u32 **, 0);
+    raw = *((u32 *)((Obj803E6638_f2C *)((u32 *)arg0->f2C))->f0);
     if (ABDA_SWAP32(raw) < 1) {
         arg0->f0 |= 0x40000000;
         return (M2C_UNK) arg0;
@@ -159,7 +177,7 @@ u32 raw;
 f32 t,scaled;
 arg0->f30=arg0->f1C;
 while(arg0->f30!=0 && fn_80022E70(arg0->f30)!=0) {
-arg0->f30=M2C_FIELD(arg0->f30,void **,0x1c);
+arg0->f30=((Obj803E6638_f30 *)arg0->f30)->f1C;
 }
 if(arg0->f30!=0) {
 fn_8004D894(arg0);
@@ -229,11 +247,11 @@ void fn_8004D754(Obj803E6638 *arg0) {
  value=fn_80023768(arg0->f34,((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF),vb,va);
  i = 0;
  off = 0;
- val = M2C_FIELD(arg0->f2C->f0, u32 *, 0);
+ val = arg0->f2C->f0->f0;
  count = ((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF);
  while (i < count) {
-  val = M2C_FIELD((u8 *) M2C_FIELD(arg0->f2C->f0, u32 *, 4) + off, u32 *, 0);
-  val = M2C_FIELD((u8 *) M2C_FIELD((u8 *) val + 4, u32 *, 0), u32 *, 0);
+  val = ((Vfn_8004D754_1_0 *)((u8 *) arg0->f2C->f0->f4 + off))->f0;
+  val = ((Vfn_8004D754_1_0 *)((u8 *) ((Vfn_8004D754_1_0 *)((u8 *) val + 4))->f0))->f0;
   obj = arg0->f30;
   ((Obj803E5180V *)obj)->m800233D8(((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF), value);
   off += 4;
@@ -258,7 +276,7 @@ void fn_8004D894(Obj803E6638 *arg0) {
  arg0->f3C=range*fn_800233F0(index)+base;
  break;
  case 1:
- low=M2C_FIELD(arg0->f24,f32*,0x30);
+ low=((Obj803E6638_f24 *)arg0->f24)->f30;
  seed=arg0->f28->f56;
  index=fn_8038155C(low);
  index+=seed;

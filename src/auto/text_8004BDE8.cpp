@@ -21,12 +21,13 @@ typedef struct T_T_Obj803E6538_2C_4 { T_T_Obj803E6538_2C_4_MEMBERS } T_T_Obj803E
 /* T_T_Obj803E6538_2C_0: what T_Obj803E6538_2C.f0 points to (struct conversion, step 5) */
 #define T_T_Obj803E6538_2C_0_MEMBERS \
     u32 f0; \
-    u32 f4;
+    struct T_8004BDE8_3 **f4;
 typedef struct T_T_Obj803E6538_2C_0 { T_T_Obj803E6538_2C_0_MEMBERS } T_T_Obj803E6538_2C_0;
 /* T_Obj803E6538_2C: what Obj803E6538.f2C points to (struct conversion, step 5) */
 #define T_Obj803E6538_2C_MEMBERS \
     struct T_T_Obj803E6538_2C_0 *f0; \
-    struct T_T_Obj803E6538_2C_4 *f4;
+    struct T_T_Obj803E6538_2C_4 *f4; \
+    u32 f8;
 typedef struct T_Obj803E6538_2C { T_Obj803E6538_2C_MEMBERS } T_Obj803E6538_2C;
 /* Obj803E6538: vtable lbl_803E6538 (auto/text_8004BDE8.c); ctor/dtor fn_8004BDE8; alloc size 0x54 */
 #define Obj803E6538_MEMBERS \
@@ -46,6 +47,34 @@ typedef struct T_Obj803E6538_2C { T_Obj803E6538_2C_MEMBERS } T_Obj803E6538_2C;
     f32 f4C; \
     f32 f50;
 typedef struct Obj803E6538 { Obj803E6538_MEMBERS } Obj803E6538;
+/* pointee structs (pointer analysis, s58) */
+typedef struct Obj803E6538_f30 Obj803E6538_f30;
+typedef struct T_fn_8004BF84_obj T_fn_8004BF84_obj;
+typedef struct T_fn_8004C330_p T_fn_8004C330_p;
+typedef struct T_8004BDE8_3 T_8004BDE8_3;
+typedef struct T_8004BDE8_4 T_8004BDE8_4;
+#define Obj803E6538_f30_MEMBERS \
+    u8 p0[0x1C]; \
+    struct Obj803E6538_f30 *f1C;
+struct Obj803E6538_f30 { Obj803E6538_f30_MEMBERS };
+#define T_fn_8004BF84_obj_MEMBERS \
+    u8 p0[0x8]; \
+    f32 f8; \
+    u8 pC[0x8]; \
+    u32 f14;
+struct T_fn_8004BF84_obj { T_fn_8004BF84_obj_MEMBERS };
+#define T_fn_8004C330_p_MEMBERS \
+    u32 f0; \
+    struct T_fn_8004C330_p *f4;
+struct T_fn_8004C330_p { T_fn_8004C330_p_MEMBERS };
+#define T_8004BDE8_3_MEMBERS \
+    u8 p0[0x4]; \
+    struct T_fn_8004BF84_obj *f4;
+struct T_8004BDE8_3 { T_8004BDE8_3_MEMBERS };
+#define T_8004BDE8_4_MEMBERS \
+    u8 p0[0x4]; \
+    struct T_Obj803E6538_48 *f4;
+struct T_8004BDE8_4 { T_8004BDE8_4_MEMBERS };
 extern void *lbl_803E6538[16];
 
 extern s32 lbl_8056FDA0;
@@ -168,27 +197,27 @@ s32 fn_80022E70(void *);
 f32 fn_80022DB8(void *, u32);
 f64 fn_80224580(f32, f32);
 
-void *p; void *q;
+T_T_Obj803E6538_2C_0 *p; T_Obj803E6538_2C *q;
 u32 i; u32 raw; u32 count;
-f32 sum; u32 u0; f32 v0; s32 ok; void *obj;
+f32 sum; u32 u0; f32 v0; s32 ok; T_fn_8004BF84_obj *obj;
 arg0->f30 = arg0->f1C;
 while (arg0->f30 != NULL && fn_80022E70(arg0->f30) != 0) {
-arg0->f30 = M2C_FIELD(arg0->f30, void **, 0x1C);
+arg0->f30 = ((Obj803E6538_f30 *)arg0->f30)->f1C;
 }
 if (arg0->f30 != NULL) {
 q = arg0->f2C;
-raw = M2C_FIELD(q, u32 *, 8);
-p = M2C_FIELD(q, void **, 0);
+raw = q->f8;
+p = q->f0;
 count = ABDA_SWAP32(raw);
 arg0->f50 = fn_80022DB8(arg0, count);
 sum = 0.0f; ok = 1;
-raw = M2C_FIELD(p, u32 *, 0);
+raw = p->f0;
 count = ABDA_SWAP32(raw);
 for (i = 0; i < count; i++) {
-obj = M2C_FIELD(((void **) M2C_FIELD(p, void **, 4))[i], void **, 4);
-u0 = M2C_FIELD(obj, u32 *, 0x14);
+obj = ((T_8004BDE8_3 *)((void **) p->f4)[i])->f4;
+u0 = obj->f14;
 if (ABDA_SWAP32(u0) == 0) { ok = 0; break; }
-v0 = M2C_FIELD(obj, f32 *, 8);
+v0 = obj->f8;
 u0 = __lwbrx(&v0, 0);
 sum += *(f32 *) &u0;
 }
@@ -279,8 +308,8 @@ void fn_8004C330(Obj803E6538 *arg0) {
     count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
     while (i < count) {
         p = *(void **)((u8 *) arg0->f2C->f0->f4 + off);
-        p = M2C_FIELD(p, void **, 4);
-        val = M2C_FIELD(p, u32 *, 0);
+        p = ((T_fn_8004C330_p *)p)->f4;
+        val = ((T_fn_8004C330_p *)p)->f0;
         obj = arg0->f30;
         ((VBase4Update *)obj)->v12( ((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF), arg0->f34);
         off += 4;
@@ -294,7 +323,7 @@ void fn_8004C408(Obj803E6538 *arg0) {
 
     list = arg0->f2C->f4;
     arg0->f3C = arg0->f40;
-    arg0->f48 = (T_Obj803E6538_48 *)M2C_FIELD(list->f4[(s32)arg0->f44], void **, 4);
+    arg0->f48 = (T_Obj803E6538_48 *)((T_8004BDE8_4 *)list->f4[(s32)arg0->f44])->f4;
     arg0->f4C = SwapF32p_8004747C(&arg0->f48->f8);
     arg0->f40 = SwapF32p_8004747C((f32 *)arg0->f48);
     if (0.0f == arg0->f4C) {

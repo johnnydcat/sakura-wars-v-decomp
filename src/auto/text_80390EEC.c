@@ -1,5 +1,13 @@
 /* Functions from 0x80390EEC to 0x803914D0, a part of text_80390EEC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_803914A0_arg1 T_fn_803914A0_arg1;
+#define T_fn_803914A0_arg1_MEMBERS \
+    u8 p0[0x8]; \
+    s32 f8; \
+    s32 fC;
+struct T_fn_803914A0_arg1 { T_fn_803914A0_arg1_MEMBERS };
 
 typedef struct { s32 m[12]; } Mtx34_EEC;
 typedef struct {
@@ -141,8 +149,8 @@ clipped:
 
 void fn_8039317C(s32 arg0, s32 arg1, s32 arg2);
 
-void fn_803914A0(s32 arg0, void *arg1) {
-    fn_8039317C(arg0, M2C_FIELD(arg1, s32 *, 8), M2C_FIELD(arg1, s32 *, 0xC));
+void fn_803914A0(s32 arg0, T_fn_803914A0_arg1 *arg1) {
+    fn_8039317C(arg0, arg1->f8, arg1->fC);
 }
 
 s32 fn_803914B0(s32 *arg0) {

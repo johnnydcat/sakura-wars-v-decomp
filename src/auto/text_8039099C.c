@@ -7,6 +7,24 @@
     f32 *f4; \
     u16 *f8;
 typedef struct S8036FA80 { S8036FA80_MEMBERS } S8036FA80;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_8039099C_data T_fn_8039099C_data;
+typedef struct T_fn_8039099C_data_f14 T_fn_8039099C_data_f14;
+#define T_fn_8039099C_data_MEMBERS \
+    u8 p0[0x4]; \
+    s16 f4; \
+    u8 p6[0x2]; \
+    f32 f8; \
+    u8 *fC; \
+    u16 *f10; \
+    struct T_fn_8039099C_data_f14 *f14;
+struct T_fn_8039099C_data { T_fn_8039099C_data_MEMBERS };
+#define T_fn_8039099C_data_f14_MEMBERS \
+    u8 p0[0x4]; \
+    u32 f4; \
+    u8 p8[0x4]; \
+    u32 fC;
+struct T_fn_8039099C_data_f14 { T_fn_8039099C_data_f14_MEMBERS };
 
 s32 fn_8039099C(S8036FA80 *arg0, void *const *arg1, S8036FA80 *arg2, f32 t) {
     void fn_8039EBFC();
@@ -40,19 +58,19 @@ s32 fn_8039099C(S8036FA80 *arg0, void *const *arg1, S8036FA80 *arg2, f32 t) {
     buf = (f32 *)fn_80382DEC(0x10);
     data = *arg1;
     mask = 0;
-    sw = M2C_FIELD(data, u8 **, 0x14);
+    sw = ((u8 *)((T_fn_8039099C_data *)data)->f14);
     word = 0;
-    scale = M2C_FIELD(data, f32 *, 8);
-    a = M2C_FIELD(sw, u32 *, 4);
-    count = M2C_FIELD(data, s16 *, 4);
+    scale = ((T_fn_8039099C_data *)data)->f8;
+    a = ((T_fn_8039099C_data_f14 *)sw)->f4;
+    count = ((T_fn_8039099C_data *)data)->f4;
     bits = (u32 *)__lwbrx(&a, 0);
-    b = M2C_FIELD(sw, u32 *, 0xC);
+    b = ((T_fn_8039099C_data_f14 *)sw)->fC;
     keys = (u8 *)__lwbrx(&b, 0);
     idx = 0x40;
     out = arg0->f4;
     src = arg2->f4;
-    mat = M2C_FIELD(data, u8 **, 0xC);
-    flag = M2C_FIELD(data, u16 **, 0x10);
+    mat = ((T_fn_8039099C_data *)data)->fC;
+    flag = ((T_fn_8039099C_data *)data)->f10;
     outFlag = arg0->f8;
     srcFlag = arg2->f8;
     zero = lbl_80575970;

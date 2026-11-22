@@ -8,7 +8,7 @@
     void *f8; \
     s32 fC; \
     u32 f10; \
-    void *f14; \
+    struct T_SavedNode8006103C_group_f48 *f14; \
     u8 p18[0x94]; \
     u32 fAC; \
     s32 fB0; \
@@ -26,6 +26,26 @@ typedef struct S_SavedNode8006103C_80061018 { S_SavedNode8006103C_80061018_MEMBE
     s32 fB0; \
     s32 fB4;
 typedef struct S80061018 { S80061018_MEMBERS } S80061018;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_SavedNode8006103C_group T_SavedNode8006103C_group;
+typedef struct T_SavedNode8006103C_group_f48 T_SavedNode8006103C_group_f48;
+typedef struct T_80061018_2 T_80061018_2;
+#define T_SavedNode8006103C_group_MEMBERS \
+    u8 p0[0x48]; \
+    struct T_SavedNode8006103C_group_f48 *f48;
+struct T_SavedNode8006103C_group { T_SavedNode8006103C_group_MEMBERS };
+#define T_SavedNode8006103C_group_f48_MEMBERS \
+    u8 p0[0x30]; \
+    s32 f30; \
+    u8 p34[0xC]; \
+    s32 f40; \
+    u8 p44[0x4]; \
+    struct T_SavedNode8006103C_group_f48 *f48;
+struct T_SavedNode8006103C_group_f48 { T_SavedNode8006103C_group_f48_MEMBERS };
+#define T_80061018_2_MEMBERS \
+    u32 f0; \
+    void *f4;
+struct T_80061018_2 { T_80061018_2_MEMBERS };
 
 extern s32 lbl_8056FDA0;
 
@@ -51,13 +71,13 @@ void fn_80061018(S80061018 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
     fn_8006103C(arg0, arg1);
 }
 
-static inline void *SavedNode8006103C(S_SavedNode8006103C_80061018 *self, void *group, u32 i) {
+static inline void *SavedNode8006103C(S_SavedNode8006103C_80061018 *self, T_SavedNode8006103C_group *group, u32 i) {
     void *node;
     if (i == self->f10) {
         node = self->f14;
         if (node) return node;
     }
-    return M2C_FIELD(group,void**,0x48);
+    return group->f48;
 }
 s32 fn_8006103C(void *arg0,s32 arg1);
 s32 fn_8006103C(void *arg0,s32 arg1) {
@@ -68,7 +88,7 @@ s32 fn_8006103C(void *arg0,s32 arg1) {
     s32 fn_8035DE9C(s32,s32,void *,s32,s32,s32);
     void *end;
     u32 count,offset;
-    void *node;
+    T_SavedNode8006103C_group_f48 *node;
     S_SavedNode8006103C_80061018 *self;
     s32 old1;
     s32 old2;
@@ -81,18 +101,18 @@ s32 fn_8006103C(void *arg0,s32 arg1) {
     old2=fn_8035F190();
     fn_8035F18C(self->fAC&16);
     i=self->f10;
-    count=M2C_FIELD(self->f8,u32 *,0);
+    count=((T_80061018_2 *)self->f8)->f0;
     offset=i*4;
     for(;i<count;offset+=4,i++) {
         if(self->f0<0 || i==((u32)self->f0)) {
-            group=*(void **)((u8 *)M2C_FIELD(self->f8,void **,4)+offset);
+            group=*(void **)((u8 *)((T_80061018_2 *)self->f8)->f4+offset);
             node=SavedNode8006103C(self,group,i);
             end=(u8 *)group+0x70;
-            for(;node!=end;node=M2C_FIELD(node,void **,0x48)) {
-                if(node!=self->f4 && M2C_FIELD(node,s32 *,0x40)==2 &&
-                  ((self->fAC&1) || fn_8035DE9C(context,M2C_FIELD(node,s32 *,0x30),node,self->fB0,self->fC,self->fB4))) {
+            for(;node!=end;node=node->f48) {
+                if(node!=self->f4 && node->f40==2 &&
+                  ((self->fAC&1) || fn_8035DE9C(context,node->f30,node,self->fB0,self->fC,self->fB4))) {
                     self->f10=i;
-                    self->f14=M2C_FIELD(node,void **,0x48);
+                    self->f14=node->f48;
                     fn_8035F194(old1);
                     fn_8035F18C(old2);
                     return 1;

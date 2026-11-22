@@ -5,7 +5,8 @@
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803EAE28: vtable lbl_803EAE28 (auto/text_80097670.c) */
 #define Obj803EAE28_MEMBERS \
-    u8 p0[0x114]; \
+    u8 p0[0x110]; \
+    void (*f110)(void *, s32); \
     s32 f114;
 typedef struct Obj803EAE28 { Obj803EAE28_MEMBERS } Obj803EAE28;
 /* Obj803EAE50: vtable lbl_803EAE50 (auto/text_80097670.c) */
@@ -33,6 +34,12 @@ void fn_80096928(void *arg0, s32 arg1);
 
 void * fn_8009695C(void *arg0, s32 arg1);
 
+/* unit-local structs (m2 fork A) */
+#define N_fn_80097670_p_MEMBERS \
+    u8 p0[0x110]; \
+    s32 f110; \
+    s32 f114;
+typedef struct N_fn_80097670_p { N_fn_80097670_p_MEMBERS } N_fn_80097670_p;
 M2C_UNK fn_80097670(Obj803EAE18 *arg0, s32 arg1) {
     M2C_UNK fn_800B694C(void *);
 
@@ -42,9 +49,9 @@ M2C_UNK fn_80097670(Obj803EAE18 *arg0, s32 arg1) {
     arg0->f10 = lbl_803EAE18;
     p = (u8 *) arg0 + 0x1C;
     fn_800B694C(p);
-    M2C_FIELD(p, s32 *, 0x114) = 0;
+    ((N_fn_80097670_p *)p)->f114 = 0;
     ((Obj803EC450 *)p)->f10 = lbl_803EAE28;
-    M2C_FIELD(p, s32 *, 0x110) = 0;
+    ((N_fn_80097670_p *)p)->f110 = 0;
     arg0->f18 = lbl_803EADD8;
     return (M2C_UNK) arg0;
 }
@@ -93,7 +100,7 @@ s32 fn_800977B0(Obj803EAE50 *arg0, S800977B0_p1 *arg1) {
 }
 
 void fn_800977C8(Obj803EAE28 *arg0) {
-    void (*cb)(void *, s32) = M2C_FIELD(arg0, void (**)(void *, s32), 0x110);
+    void (*cb)(void *, s32) = arg0->f110;
 
     if (cb != NULL) {
         cb(arg0, arg0->f114);

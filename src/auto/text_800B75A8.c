@@ -2,6 +2,11 @@
 #include "common.h"
 #include "cls/Obj803DF4E0.h"
 /* structs of this unit (struct conversion, hgen) */
+/* view structs (m2: per-function views of raw-offset accesses) */
+typedef struct Row19_s32 { s32 a[19]; } Row19_s32;
+typedef struct Vfn_800B7CC8_0 { u8 p0[0x4]; f32 f4; } Vfn_800B7CC8_0;
+typedef struct Vfn_800B7AC0_0 { u8 p0[0x4]; f32 f4; u8 p8[0x3C]; s32 f44; s32 f48; } Vfn_800B7AC0_0;
+typedef struct Vfn_800B7980_0 { s32 f0; f32 f4; } Vfn_800B7980_0;
 /* S_DrawRange800B7CC8_800B75A8: first parameter of DrawRange800B7CC8 */
 #define S_DrawRange800B7CC8_800B75A8_MEMBERS \
     s32 f0; \
@@ -38,6 +43,35 @@ typedef struct S800B7AC0 { S800B7AC0_MEMBERS } S800B7AC0;
 #define Obj803EC4A8_MEMBERS \
     Obj803DF4E0_MEMBERS
 typedef struct Obj803EC4A8 { Obj803EC4A8_MEMBERS } Obj803EC4A8;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_800B7980_arg3 T_fn_800B7980_arg3;
+typedef struct T_fn_800B7980_arg1 T_fn_800B7980_arg1;
+typedef struct T_fn_800B7980_arg2 T_fn_800B7980_arg2;
+typedef struct T_fn_800B7980_arg4 T_fn_800B7980_arg4;
+typedef struct T_fn_800B7CC8_arg4 T_fn_800B7CC8_arg4;
+#define T_fn_800B7980_arg3_MEMBERS \
+    f32 f0; \
+    f32 f4;
+struct T_fn_800B7980_arg3 { T_fn_800B7980_arg3_MEMBERS };
+#define T_fn_800B7980_arg1_MEMBERS \
+    f32 f0; \
+    f32 f4;
+struct T_fn_800B7980_arg1 { T_fn_800B7980_arg1_MEMBERS };
+#define T_fn_800B7980_arg2_MEMBERS \
+    f32 f0; \
+    f32 f4;
+struct T_fn_800B7980_arg2 { T_fn_800B7980_arg2_MEMBERS };
+#define T_fn_800B7980_arg4_MEMBERS \
+    f32 f0; \
+    f32 f4;
+struct T_fn_800B7980_arg4 { T_fn_800B7980_arg4_MEMBERS };
+#define T_fn_800B7CC8_arg4_MEMBERS \
+    s32 f0; \
+    f32 f4; \
+    f32 f8; \
+    f32 fC; \
+    f32 f10;
+struct T_fn_800B7CC8_arg4 { T_fn_800B7CC8_arg4_MEMBERS };
 extern const u8 lbl_803B9500[];
 extern void *lbl_803EC4A8[];
 
@@ -221,22 +255,22 @@ void fn_800B7980(S800B7980 *arg0, const void *arg1, const void *arg2, const void
     f32 d;
 
     if (arg0->f1C < arg0->f18) {
-        M2C_FIELD((u8 *) arg0->f14 + arg0->f1C * 0x4C, s32 *, 0) = 0;
-        d = fn_8039DF20((M2C_FIELD(arg3, f32 *, 0) - M2C_FIELD(arg1, f32 *, 0)) * (M2C_FIELD(arg3, f32 *, 0) - M2C_FIELD(arg1, f32 *, 0)) + (M2C_FIELD(arg3, f32 *, 4) - M2C_FIELD(arg1, f32 *, 4)) * (M2C_FIELD(arg3, f32 *, 4) - M2C_FIELD(arg1, f32 *, 4)));
-        x1 = M2C_FIELD(arg1, f32 *, 0);
-        y1 = M2C_FIELD(arg1, f32 *, 4);
-        x2 = M2C_FIELD(arg2, f32 *, 0);
-        y2 = M2C_FIELD(arg2, f32 *, 4);
-        M2C_FIELD((u8 *) arg0->f14 + arg0->f1C * 0x4C, f32 *, 4) = d;
-        x3 = M2C_FIELD(arg3, f32 *, 0);
-        y3 = M2C_FIELD(arg3, f32 *, 4);
-        x4 = M2C_FIELD(arg4, f32 *, 0);
-        y4 = M2C_FIELD(arg4, f32 *, 4);
+        ((Vfn_800B7980_0 *)((u8 *) arg0->f14 + arg0->f1C * 0x4C))->f0 = 0;
+        d = fn_8039DF20((((T_fn_800B7980_arg3 *)arg3)->f0 - ((T_fn_800B7980_arg1 *)arg1)->f0) * (((T_fn_800B7980_arg3 *)arg3)->f0 - ((T_fn_800B7980_arg1 *)arg1)->f0) + (((T_fn_800B7980_arg3 *)arg3)->f4 - ((T_fn_800B7980_arg1 *)arg1)->f4) * (((T_fn_800B7980_arg3 *)arg3)->f4 - ((T_fn_800B7980_arg1 *)arg1)->f4));
+        x1 = ((T_fn_800B7980_arg1 *)arg1)->f0;
+        y1 = ((T_fn_800B7980_arg1 *)arg1)->f4;
+        x2 = ((T_fn_800B7980_arg2 *)arg2)->f0;
+        y2 = ((T_fn_800B7980_arg2 *)arg2)->f4;
+        ((Vfn_800B7980_0 *)((u8 *) arg0->f14 + arg0->f1C * 0x4C))->f4 = d;
+        x3 = ((T_fn_800B7980_arg3 *)arg3)->f0;
+        y3 = ((T_fn_800B7980_arg3 *)arg3)->f4;
+        x4 = ((T_fn_800B7980_arg4 *)arg4)->f0;
+        y4 = ((T_fn_800B7980_arg4 *)arg4)->f4;
         Vec2_Set((f32 *) ((u8 *) arg0->f14 + arg0->f1C * 0x4C + 8), x1, y1);
         Vec2_Set((f32 *) ((u8 *) arg0->f14 + arg0->f1C * 0x4C + 0x10), x2, y2);
         Vec2_Set((f32 *) ((u8 *) arg0->f14 + arg0->f1C * 0x4C + 0x18), x3, y3);
         Vec2_Set((f32 *) ((u8 *) arg0->f14 + arg0->f1C * 0x4C + 0x20), x4, y4);
-        arg0->f20 = arg0->f20 + M2C_FIELD((u8 *) arg0->f14 + arg0->f1C * 0x4C, f32 *, 4);
+        arg0->f20 = arg0->f20 + ((Vfn_800B7980_0 *)((u8 *) arg0->f14 + arg0->f1C * 0x4C))->f4;
         arg0->f1C = arg0->f1C + 1;
     }
 }
@@ -249,12 +283,12 @@ if(arg0->f1C<arg0->f18) {
 sum=farg4+farg5;
 scale=3.14f*sum;
 angle=scale*(f32)(arg3-arg2)/63536.0f;
-M2C_FIELD(arg0->f14,s32*,arg0->f1C*0x4c)=1;
-M2C_FIELD(arg0->f14+arg0->f1C*0x4c,f32*,4)=fn_8039DF18(angle);
+((Row19_s32 *)(arg0->f14))[arg0->f1C].a[0]=1;
+((Vfn_800B7AC0_0 *)(arg0->f14+arg0->f1C*0x4c))->f4=fn_8039DF18(angle);
 fn_800B7588(arg0->f14+arg0->f1C*0x4c+0x28,arg1,farg0,farg1,farg2,farg3,farg4,farg5);
-M2C_FIELD(arg0->f14+arg0->f1C*0x4c,s32*,0x44)=arg2;
-M2C_FIELD(arg0->f14+arg0->f1C*0x4c,s32*,0x48)=arg3;
-arg0->f20+=M2C_FIELD(arg0->f14+arg0->f1C*0x4c,f32*,4);
+((Vfn_800B7AC0_0 *)(arg0->f14+arg0->f1C*0x4c))->f44=arg2;
+((Vfn_800B7AC0_0 *)(arg0->f14+arg0->f1C*0x4c))->f48=arg3;
+arg0->f20+=((Vfn_800B7AC0_0 *)(arg0->f14+arg0->f1C*0x4c))->f4;
 arg0->f1C++;
 }
 }
@@ -285,7 +319,7 @@ static inline void DrawRange800B7CC8(u8 *record,s32 c0,s32 c1,s32 mode,f32 z,f32
  c0,c1,mode,z);
 }
 
-void fn_800B7CC8(S800B7AC0 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4, f32 farg0, f32 farg1, f32 farg2) {
+void fn_800B7CC8(S800B7AC0 *arg0, s32 arg1, s32 arg2, s32 arg3, T_fn_800B7CC8_arg4 *arg4, f32 farg0, f32 farg1, f32 farg2) {
     M2C_UNK fn_80362950(void *);
     M2C_UNK fn_80362968(void *);
     M2C_UNK fn_803629A8(void *,s32,s32);
@@ -364,11 +398,11 @@ textured[0].z=textured[1].z=textured[2].z=textured[3].z=0.0f;
 textured[0].color=textured[1].color=c0;
 textured[2].color=textured[3].color=c1;
 
-                    textured[0].u=textured[1].u=M2C_FIELD(arg4,f32*,4);
-                    textured[2].u=textured[3].u=M2C_FIELD(arg4,f32*,8);
-                    textured[0].v=textured[2].v=M2C_FIELD(arg4,f32*,12);
-                    textured[1].v=textured[3].v=M2C_FIELD(arg4,f32*,16);
-                    fn_803629A8(lbl_805709A0,M2C_FIELD(arg4,s32*,0),0);
+                    textured[0].u=textured[1].u=arg4->f4;
+                    textured[2].u=textured[3].u=arg4->f8;
+                    textured[0].v=textured[2].v=arg4->fC;
+                    textured[1].v=textured[3].v=arg4->f10;
+                    fn_803629A8(lbl_805709A0,arg4->f0,0);
                     fn_80362950(lbl_805709A0);
                     matrix=(void*)fn_80362980(lbl_805709A0);
                     vt[0]=0;vt[1]=0;vt[2]=0;vt[3]=0;
@@ -383,7 +417,7 @@ textured[2].color=textured[3].color=c1;
 DrawRange800B7CC8(record,c0,c1,arg3,farg2,t0,one-t1,t1,u0.v);
                 }
             }
-            distance+=M2C_FIELD(arg0->f14+off,f32*,4);
+            distance+=((Vfn_800B7CC8_0 *)(arg0->f14+off))->f4;
         }
         i++;
     }

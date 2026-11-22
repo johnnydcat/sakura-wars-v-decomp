@@ -6,6 +6,12 @@
 #define lbl_805705FC __GXCurrentThread
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
+/* view structs (m2: per-function views of raw-offset accesses) */
+typedef struct Vfn_803121E0_3___cpReg { u8 p0[0x38]; volatile u16 f38; } Vfn_803121E0_3___cpReg;
+typedef struct Vfn_803121E0_2___cpReg { u8 p0[0x34]; volatile u16 f34; u8 p36[0x2]; volatile u16 f38; } Vfn_803121E0_2___cpReg;
+typedef struct Vfn_803121E0_1___cpReg { u8 p0[0x30]; volatile u16 f30; u8 p32[0x2]; volatile u16 f34; u8 p36[0x2]; volatile u16 f38; } Vfn_803121E0_1___cpReg;
+typedef struct Vfn_803121E0___cpReg { u8 p0[0x4]; volatile u16 f4; u8 p6[0x2A]; volatile u16 f30; u8 p32[0x2]; volatile u16 f34; u8 p36[0x2]; volatile u16 f38; } Vfn_803121E0___cpReg;
+typedef struct Vfn_803121E0___piReg { u8 p0[0x14]; volatile u32 f14; } Vfn_803121E0___piReg;
 /* S803120F0: first parameter of fn_803120F0 */
 #define S803120F0_MEMBERS \
     u8 p0[0x1C]; \
@@ -16,6 +22,31 @@ typedef struct S803120F0 { S803120F0_MEMBERS } S803120F0;
     u8 p0[0x20]; \
     u8 f20;
 typedef struct S80312100 { S80312100_MEMBERS } S80312100;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_804E6A60 T_lbl_804E6A60;
+typedef struct T_lbl_804E6A84 T_lbl_804E6A84;
+typedef struct T_fn_803121E0_gx T_fn_803121E0_gx;
+typedef struct T_fn_803121E0_data T_fn_803121E0_data;
+#define T_lbl_804E6A60_MEMBERS \
+    u8 p0[0x14]; \
+    u32 f14; \
+    u32 f18; \
+    s32 f1C;
+struct T_lbl_804E6A60 { T_lbl_804E6A60_MEMBERS };
+#define T_lbl_804E6A84_MEMBERS \
+    u8 p0[0x14]; \
+    u32 f14; \
+    u32 f18; \
+    s32 f1C;
+struct T_lbl_804E6A84 { T_lbl_804E6A84_MEMBERS };
+#define T_fn_803121E0_gx_MEMBERS \
+    u8 p0[0x8]; \
+    u32 f8;
+struct T_fn_803121E0_gx { T_fn_803121E0_gx_MEMBERS };
+#define T_fn_803121E0_data_MEMBERS \
+    u8 p0[0x10]; \
+    u32 f10;
+struct T_fn_803121E0_data { T_fn_803121E0_data_MEMBERS };
 typedef void *GXDataPointer;
 
 volatile u32 __EXIRegsTC[0x1A10] : 0xCD000000;
@@ -113,38 +144,38 @@ void fn_803121E0(void) {
  if (lbl_805705E9) {
  enabled=OSDisableInterrupts();
  gx=__GXData;
- M2C_FIELD(gx,u32*,8)&=~1;
- M2C_FIELD(__cpReg,volatile u16*,2)=M2C_FIELD(gx,u32*,8);
- M2C_FIELD(gx,u32*,8)&=~12;
- M2C_FIELD(__cpReg,volatile u16*,2)=M2C_FIELD(gx,u32*,8);
- M2C_FIELD(lbl_804E6A60,u32*,0x14)=M2C_FIELD(lbl_804E6A60,u32*,0x18);
- M2C_FIELD(lbl_804E6A60,s32*,0x1C)=0;
- M2C_FIELD(__cpReg,volatile u16*,0x30)=0;
- M2C_FIELD(__cpReg,volatile u16*,0x34)=M2C_FIELD(lbl_804E6A60,u32*,0x18);
- M2C_FIELD(__cpReg,volatile u16*,0x38)=M2C_FIELD(lbl_804E6A60,u32*,0x14);
- M2C_FIELD(__cpReg,volatile u16*,0x32)=M2C_FIELD(lbl_804E6A60,s32*,0x1C)>>16;
- M2C_FIELD(__cpReg,volatile u16*,0x36)=(M2C_FIELD(lbl_804E6A60,u32*,0x18)>>16)&0x3FFF;
- M2C_FIELD(__cpReg,volatile u16*,0x3A)=(M2C_FIELD(lbl_804E6A60,u32*,0x14)>>16)&0x3FFF;
+ ((T_fn_803121E0_gx *)gx)->f8&=~1;
+ ((volatile u16 *)__cpReg)[1]=((T_fn_803121E0_gx *)gx)->f8;
+ ((T_fn_803121E0_gx *)gx)->f8&=~12;
+ ((volatile u16 *)__cpReg)[1]=((T_fn_803121E0_gx *)gx)->f8;
+ ((T_lbl_804E6A60 *)lbl_804E6A60)->f14=((T_lbl_804E6A60 *)lbl_804E6A60)->f18;
+ ((T_lbl_804E6A60 *)lbl_804E6A60)->f1C=0;
+ ((Vfn_803121E0_1___cpReg *)__cpReg)->f30=0;
+ ((Vfn_803121E0_2___cpReg *)__cpReg)->f34=((T_lbl_804E6A60 *)lbl_804E6A60)->f18;
+ ((Vfn_803121E0_3___cpReg *)__cpReg)->f38=((T_lbl_804E6A60 *)lbl_804E6A60)->f14;
+ ((volatile u16 *)__cpReg)[0x19]=((T_lbl_804E6A60 *)lbl_804E6A60)->f1C>>16;
+ ((volatile u16 *)__cpReg)[0x1B]=(((T_lbl_804E6A60 *)lbl_804E6A60)->f18>>16)&0x3FFF;
+ ((volatile u16 *)__cpReg)[0x1D]=(((T_lbl_804E6A60 *)lbl_804E6A60)->f14>>16)&0x3FFF;
  PPCSync();
  if(lbl_80570600) {
- M2C_FIELD(lbl_804E6A84,u32*,0x14)=M2C_FIELD(lbl_804E6A60,u32*,0x14);
- M2C_FIELD(lbl_804E6A84,u32*,0x18)=M2C_FIELD(lbl_804E6A60,u32*,0x18);
- M2C_FIELD(lbl_804E6A84,s32*,0x1C)=M2C_FIELD(lbl_804E6A60,s32*,0x1C);
- pi=__rlwimi(pi,M2C_FIELD(lbl_804E6A60,u32*,0x18),0,3,26);
- M2C_FIELD(__piReg,volatile u32*,0x14)=pi;
- M2C_FIELD(gx,u32*,8)=(M2C_FIELD(gx,u32*,8)|4)&~8;
- M2C_FIELD(__cpReg,volatile u16*,2)=M2C_FIELD(gx,u32*,8);
- M2C_FIELD(gx,u32*,8)|=16;
- M2C_FIELD(__cpReg,volatile u16*,2)=M2C_FIELD(gx,u32*,8);
+ ((T_lbl_804E6A84 *)lbl_804E6A84)->f14=((T_lbl_804E6A60 *)lbl_804E6A60)->f14;
+ ((T_lbl_804E6A84 *)lbl_804E6A84)->f18=((T_lbl_804E6A60 *)lbl_804E6A60)->f18;
+ ((T_lbl_804E6A84 *)lbl_804E6A84)->f1C=((T_lbl_804E6A60 *)lbl_804E6A60)->f1C;
+ pi=__rlwimi(pi,((T_lbl_804E6A60 *)lbl_804E6A60)->f18,0,3,26);
+ ((Vfn_803121E0___piReg *)__piReg)->f14=pi;
+ ((T_fn_803121E0_gx *)gx)->f8=(((T_fn_803121E0_gx *)gx)->f8|4)&~8;
+ ((volatile u16 *)__cpReg)[1]=((T_fn_803121E0_gx *)gx)->f8;
+ ((T_fn_803121E0_gx *)gx)->f8|=16;
+ ((volatile u16 *)__cpReg)[1]=((T_fn_803121E0_gx *)gx)->f8;
  }
  data=__GXData;
- M2C_FIELD(gx,u32*,8)=__rlwinm(M2C_FIELD(gx,u32*,8)&~2,0,27,25);
- M2C_FIELD(__cpReg,volatile u16*,2)=M2C_FIELD(gx,u32*,8);
+ ((T_fn_803121E0_gx *)gx)->f8=__rlwinm(((T_fn_803121E0_gx *)gx)->f8&~2,0,27,25);
+ ((volatile u16 *)__cpReg)[1]=((T_fn_803121E0_gx *)gx)->f8;
  lbl_805705F0=0;
- M2C_FIELD(data,u32*,0x10)|=3;
- M2C_FIELD(__cpReg,volatile u16*,4)=M2C_FIELD(data,u32*,0x10);
- M2C_FIELD(gx,u32*,8)|=1;
- M2C_FIELD(__cpReg,volatile u16*,2)=M2C_FIELD(gx,u32*,8);
+ ((T_fn_803121E0_data *)data)->f10|=3;
+ ((Vfn_803121E0___cpReg *)__cpReg)->f4=((T_fn_803121E0_data *)data)->f10;
+ ((T_fn_803121E0_gx *)gx)->f8|=1;
+ ((volatile u16 *)__cpReg)[1]=((T_fn_803121E0_gx *)gx)->f8;
  OSRestoreInterrupts(enabled);
  }
 }

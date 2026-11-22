@@ -2,12 +2,33 @@
 #include "common.h"
 #include "cls/Obj80406E20.h"
 #include "cls/Obj80406F80.h"
+/* structs of this unit (struct conversion, hgen) */
 
 extern "C" {
-/* structs of this unit (struct conversion, hgen) */
-/* Obj803F9450: vtable lbl_803F9450 (auto/text_800FAAD8.c) */
-#define Obj803F9450_MEMBERS
-typedef struct Obj803F9450 { u8 unused; } Obj803F9450;
+/* pointee structs (pointer analysis, s58) */
+typedef struct Obj803F94A4_f21C Obj803F94A4_f21C;
+typedef struct Obj803F94A4_f46C Obj803F94A4_f46C;
+typedef struct Obj803F94A4_f21C_f18 Obj803F94A4_f21C_f18;
+typedef struct T_fn_800FAAD8_var_r3 T_fn_800FAAD8_var_r3;
+#define Obj803F94A4_f21C_MEMBERS \
+    u8 p0[0x18]; \
+    struct Obj803F94A4_f21C_f18 *f18; \
+    void *f1C;
+struct Obj803F94A4_f21C { Obj803F94A4_f21C_MEMBERS };
+#define Obj803F94A4_f46C_MEMBERS \
+    u8 p0[0x90]; \
+    s32 f90;
+struct Obj803F94A4_f46C { Obj803F94A4_f46C_MEMBERS };
+#define Obj803F94A4_f21C_f18_MEMBERS \
+    u8 p0[0x8]; \
+    u32 f8;
+struct Obj803F94A4_f21C_f18 { Obj803F94A4_f21C_f18_MEMBERS };
+#define T_fn_800FAAD8_var_r3_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4; \
+    u8 p8[0x1]; \
+    u8 f9;
+struct T_fn_800FAAD8_var_r3 { T_fn_800FAAD8_var_r3_MEMBERS };
 
 extern void *lbl_803F9450[];
 extern void *lbl_803F94A4[];
@@ -133,23 +154,23 @@ void *fn_800FAAD8(Obj803F94A4 *arg0) {
     } else {
         temp_r3 = fn_801B2D10(arg0, 0x43);
         temp_r5 = arg0->f21C;
-        if (temp_r3 >= M2C_FIELD(M2C_FIELD(temp_r5, void **, 0x18), u32 *, 8)) {
+        if (temp_r3 >= ((Obj803F94A4_f21C *)temp_r5)->f18->f8) {
             var_r3 = NULL;
         } else {
-            var_r3 = (u8 *) M2C_FIELD(temp_r5, void **, 0x1C) + temp_r3 * 0xC;
+            var_r3 = (u8 *) ((Obj803F94A4_f21C *)temp_r5)->f1C + temp_r3 * 0xC;
         }
         if (var_r3 != NULL) {
-            if (M2C_FIELD(var_r3, u8 *, 9) == 0) {
+            if (((T_fn_800FAAD8_var_r3 *)var_r3)->f9 == 0) {
                 var_r4 = 0;
             } else {
-                var_r4 = M2C_FIELD(var_r3, s32 *, 4);
+                var_r4 = ((T_fn_800FAAD8_var_r3 *)var_r3)->f4;
             }
         } else {
             var_r4 = 0;
         }
     }
     p = fn_801B3700(arg0, var_r4, 0xEA60, 0);
-    fn_801B3040(p, M2C_FIELD(arg0->f46C,s32 *,0x90), -1);
+    fn_801B3040(p, ((Obj803F94A4_f46C *)arg0->f46C)->f90, -1);
     return arg0;
 }
 
@@ -175,7 +196,7 @@ void *fn_800FABF4(Obj803F94A4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
             fn_80192BB8(obj, arg0, arg1, arg2, arg3);
             ((Obj80405854 *)obj)->f10 = ((u8 *)lbl_803F9450);
             ((Obj80405854 *)obj)->f34 = ((u8 *)lbl_803F9450) + 0x38;
-            M2C_FIELD(obj, s32 *, 0x48) |= 8;
+            ((Obj80405854 *)obj)->f48 |= 8;
         }
         return obj;
     }

@@ -5,6 +5,8 @@
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
+/* view structs (m2: per-function views of raw-offset accesses) */
+typedef struct Vfn_80096458_0 { u8 p0[0x4]; u32 f4; } Vfn_80096458_0;
 /* S80096314: first parameter of fn_80096314 */
 #define S80096314_MEMBERS \
     u8 p0[0x34]; \
@@ -237,7 +239,7 @@ void fn_80096458(Obj803EACF8 *arg0) {
         e = ((AttachEntry *)arg0->f34);
         while (e != 0) {
             next = e->next;
-            flags = M2C_FIELD(e->obj, u32 *, 4);
+            flags = ((Vfn_80096458_0 *)(e->obj))->f4;
             if (flags & 0x80000000) {
                 return;
             }

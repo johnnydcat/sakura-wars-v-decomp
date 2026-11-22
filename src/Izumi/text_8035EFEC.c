@@ -3,6 +3,8 @@
 #include "cls/S8035F118.h"
 #include "cls/Obj80438A40.h"
 /* structs of this unit (struct conversion, hgen) */
+/* view structs (m2: per-function views of raw-offset accesses) */
+typedef struct Vfn_8035F13C_arg0 { u8 p0[0x44]; f32 f44; } Vfn_8035F13C_arg0;
 /* S8035F110: first parameter of fn_8035F110 */
 #define S8035F110_MEMBERS \
     u8 p0[0x44]; \
@@ -15,6 +17,12 @@ typedef struct S8035F110 { S8035F110_MEMBERS } S8035F110;
     u8 p8[0x34]; \
     void *f3C;
 typedef struct S8035F120 { S8035F120_MEMBERS } S8035F120;
+/* pointee structs (pointer analysis, s58) */
+typedef struct S8035F120_f3C S8035F120_f3C;
+#define S8035F120_f3C_MEMBERS \
+    u8 p0[0x4]; \
+    f32 f4;
+struct S8035F120_f3C { S8035F120_f3C_MEMBERS };
 
 volatile u32 __IPCRegs[8] : 0xCD000000;
 
@@ -87,7 +95,7 @@ f32 fn_8035F120(S8035F120 *arg0) {
 
     temp_f1 = 0.0f;
     if (arg0->f4 & 0x20000000) {
-        temp_f1 = M2C_FIELD(arg0->f3C, f32 *, 4);
+        temp_f1 = ((S8035F120_f3C *)arg0->f3C)->f4;
     }
     return temp_f1;
 }
@@ -99,7 +107,7 @@ void fn_8035F13C(Obj804389E0 *arg0) {
     arg0->f0 = 0x544D4348;
     fn_803A15F8((u8 *) arg0 + 0x3C);
     arg0->f4 &= ~0x20000000;
-    M2C_FIELD(arg0, f32 *, 0x44) = 0.0f;
+    ((Vfn_8035F13C_arg0 *)arg0)->f44 = 0.0f;
 }
 
 void fn_8035F18C(void) {

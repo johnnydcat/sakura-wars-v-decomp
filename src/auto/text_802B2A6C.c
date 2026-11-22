@@ -3,6 +3,9 @@
    static initialiser (the former auto/text_802B2E50.c, merged: a static initialiser is the last function of its file). */
 #include "common.h"
 #include "cls/Obj80416020.h"
+/* structs of this unit (struct conversion, hgen) */
+/* view structs (m2: per-function views of raw-offset accesses) */
+typedef struct Vfn_802B2B00_arg0 { void *f0; } Vfn_802B2B00_arg0;
 
 M2C_UNK lbl_804A65A8[6] = { 0 }; /* sMutex (OSMutex) */
 void *lbl_80570200 = 0;           /* DvdLockedFileStream::typeInfo, = RuntimeTypeInfo(&DvdFileStream::typeInfo) */
@@ -20,7 +23,7 @@ void *fn_802B2A70(Obj80416020 *arg0) {
     s32 temp_r31;
 
     __ct__Q34nw4r2ut13DvdFileStreamFl();
-    M2C_FIELD(arg0, void **, 0) = lbl_80416020;
+    ((Vfn_802B2B00_arg0 *)arg0)->f0 = lbl_80416020;
     arg0->f6F = 0;
     temp_r31 = OSDisableInterrupts();
     if (lbl_80570210 == 0) {
@@ -42,7 +45,7 @@ void *fn_802B2B00(Obj80416020 *arg0) {
     s32 temp_r31;
 
     __ct__Q34nw4r2ut13DvdFileStreamFPC11DVDFileInfob();
-    M2C_FIELD(arg0, void **, 0) = lbl_80416020;
+    ((Vfn_802B2B00_arg0 *)arg0)->f0 = lbl_80416020;
     arg0->f6F = 0;
     temp_r31 = OSDisableInterrupts();
     if (lbl_80570210 == 0) {

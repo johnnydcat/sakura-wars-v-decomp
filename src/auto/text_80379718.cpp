@@ -26,6 +26,8 @@ class StreamTarget { public: u8 pad[0x3C]; StreamMethod method; };
 #include "stdarg.h"
 #include "cls/Obj803DF4E0.h"
 /* structs of this unit (struct conversion, hgen) */
+/* view structs (m2: per-function views of raw-offset accesses) */
+typedef struct Vfn_80379718_self { u8 p0[0x34]; volatile s32 f34; volatile s32 f38; } Vfn_80379718_self;
 /* S80379844: first parameter of fn_80379844 */
 #define S80379844_MEMBERS \
     u8 p0[0x48]; \
@@ -70,6 +72,12 @@ typedef struct S80379B64 { S80379B64_MEMBERS } S80379B64;
     s32 f28; \
     s32 f2C;
 typedef struct Obj80439408 { Obj80439408_MEMBERS } Obj80439408;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_80510670 T_lbl_80510670;
+#define T_lbl_80510670_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4;
+struct T_lbl_80510670 { T_lbl_80510670_MEMBERS };
 
 typedef struct ChainOwner {
     u8 pad0[0x1C];
@@ -132,7 +140,7 @@ void *fn_80379718(void *arg0, void *arg1) {
     v11 = src->unk14[7];
     zero = 0;
     eight = 8;
-    M2C_FIELD(self, volatile s32 *, 0x38) = zero; /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
+    ((Vfn_80379718_self *)self)->f38 = zero; /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
     self->inner.unk38 = zero;
     self->inner.unk3C = eight;
     self->inner.unk40 = zero;
@@ -148,7 +156,7 @@ void *fn_80379718(void *arg0, void *arg1) {
     self->inner.unk14[4] = v8;
     self->inner.unk14[5] = v9;
     self->inner.unk14[6] = v10;
-    M2C_FIELD(self, volatile s32 *, 0x34) = v11;
+    ((Vfn_80379718_self *)self)->f34 = v11;
     self->inner.unk50 = zero;
     self->inner.pad44[1] = fn_80379B64(&self->inner);
     self->inner.pad44[0] = zero;
@@ -333,7 +341,7 @@ void fn_80379B84(s32 arg0) {
 void fn_80379B90(s32 arg0) {
     extern s32 lbl_80510670[];
 
-    M2C_FIELD(lbl_80510670, s32 *, 4) = arg0;
+    ((T_lbl_80510670 *)lbl_80510670)->f4 = arg0;
 }
 
 void fn_80379BA0(s32 arg0) {

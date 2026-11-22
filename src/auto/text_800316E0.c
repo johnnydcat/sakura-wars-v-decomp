@@ -34,6 +34,12 @@ typedef struct Obj803E58A0_f2C { Obj803E58A0_f2C_MEMBERS } Obj803E58A0_f2C;
     f32 f4C; \
     f32 f50;
 typedef struct Obj803E58A0 { Obj803E58A0_MEMBERS } Obj803E58A0;
+/* pointee structs (pointer analysis, s58) */
+typedef struct Obj803E58A0_f28 Obj803E58A0_f28;
+#define Obj803E58A0_f28_MEMBERS \
+    u8 p0[0x58]; \
+    u16 f58;
+struct Obj803E58A0_f28 { Obj803E58A0_f28_MEMBERS };
 
 extern void *lbl_803E58A0[16];
 
@@ -205,7 +211,7 @@ void fn_80031A7C(Obj803E58A0 *arg0) {
         if ((s32) (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 0) {
             raw2 = obj->f30;
             fn_80022E7C(arg0, arg0->f28, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), (u8 *) arg0 + 0x30, 0);
-            M2C_FIELD((void *)arg0->f28, u16 *, 0x58) |= 2;
+            ((Obj803E58A0_f28 *)((void *)arg0->f28))->f58 |= 2;
         } else {
             raw2 = obj->f30;
             fn_80022E7C(arg0, arg0->f28 + 0x10, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), (u8 *) arg0 + 0x30, 0);

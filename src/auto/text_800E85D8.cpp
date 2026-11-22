@@ -2,6 +2,8 @@
 #include "common.h"
 #include "cls/Obj803EAB08.h"
 #include "cpp/Obj803DFE00.hpp"
+#include "cls/Obj803F7780.h"
+/* structs of this unit (struct conversion, hgen) */
 
 extern "C" {
 extern const u8 lbl_803BB9D8[];
@@ -117,7 +119,7 @@ if(p) p=fn_800EC924(p,(s32)arg0,(s32)lbl_803BB9D8,(s32)(lbl_803BB9D8+0x10));
 arg0->f94=p;
 arg0->f58++;
 case 1:
-flags=M2C_FIELD(arg0->f94,u32 *,4);
+flags=((Obj803F7780 *)arg0->f94)->f4;
 if(flags&0x40000000) goto cancel;
 if(flags&0x20000000) { sp8=0;fn_8009429C(arg0,&sp8); }
 break;
@@ -153,7 +155,7 @@ case 2:
 if(!fn_800C11D4((void *)fn_800C136C())) arg0->f58++;
 return;
 case 3:
-if(M2C_FIELD(arg0->f98,u32 *,4)&0x08000000) arg0->f58++;
+if(((Obj803F7780 *)arg0->f98)->f4&0x08000000) arg0->f58++;
 return;
 case 4:
 fn_800C1188((void *)fn_800C136C(),1);

@@ -2,23 +2,8 @@
 #include "common.h"
 #include "cls/Obj804057D8.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S_Actor_SetPosFrom_801929E8: first parameter of Actor_SetPosFrom, Actor_SetRotFrom */
-#define S_Actor_SetPosFrom_801929E8_MEMBERS \
-    u8 p0[0xA4]; \
-    u32 fA4; \
-    u8 pA8[0x8]; \
-    u32 fB0; \
-    u8 pB4[0x8]; \
-    f32 fBC; \
-    f32 fC0; \
-    f32 fC4; \
-    f32 fC8; \
-    u8 pCC[0x20]; \
-    s32 fEC; \
-    s32 fF0; \
-    s32 fF4; \
-    s32 fF8;
-typedef struct S_Actor_SetPosFrom_801929E8 { S_Actor_SetPosFrom_801929E8_MEMBERS } S_Actor_SetPosFrom_801929E8;
+/* view structs (m2: per-function views of raw-offset accesses) */
+typedef struct Vfn_80192A78_0 { u8 p0[0x8C]; void *f8C; u8 p90[0x124]; s32 f1B4; } Vfn_80192A78_0;
 /* S_fn_80197728_801929E8: first parameter of fn_80197728 */
 #define S_fn_80197728_801929E8_MEMBERS \
     u8 p0[0x4C]; \
@@ -26,6 +11,18 @@ typedef struct S_Actor_SetPosFrom_801929E8 { S_Actor_SetPosFrom_801929E8_MEMBERS
     u8 p50[0x10]; \
     s32 f60;
 typedef struct S_fn_80197728_801929E8 { S_fn_80197728_801929E8_MEMBERS } S_fn_80197728_801929E8;
+#include "cls/S801C0370.h"
+/* pointee structs (pointer analysis, s58) */
+typedef struct S801C0370_f1A8 S801C0370_f1A8;
+typedef struct S801C0370_f8C S801C0370_f8C;
+#define S801C0370_f1A8_MEMBERS \
+    u8 p0[0x48]; \
+    s32 f48;
+struct S801C0370_f1A8 { S801C0370_f1A8_MEMBERS };
+#define S801C0370_f8C_MEMBERS \
+    u8 p0[0x4]; \
+    u32 f4;
+struct S801C0370_f8C { S801C0370_f8C_MEMBERS };
 
 M2C_UNK fn_801B1148(s32, s32, s32, s32);
 
@@ -87,16 +84,16 @@ void fn_80192A78(Obj804057D8 *arg0) {
             fn_801C02F0(arg0->f4C, 5);
             fn_801C0370(arg0->f4C);
             fn_801B3A84((s32)arg0->f4C,
-                        M2C_FIELD(arg0->f4C, s32 *, 0x1B4));
+                        ((Vfn_80192A78_0 *)(arg0->f4C))->f1B4);
             arg0->f58 = 1;
         }
-        if (M2C_FIELD(M2C_FIELD(arg0->f4C, void **, 0x1A8), s32 *, 0x48) == 0) {
+        if (((S801C0370_f1A8 *)((void *)((S801C0370 *)arg0->f4C)->f1A8))->f48 == 0) {
             flags = 1;
         } else {
-            flags = M2C_FIELD(arg0->f4C, u32 *, 0xB0) & 0x80000000;
+            flags = ((S801C0370 *)arg0->f4C)->fB0 & 0x80000000;
         }
         if (flags != 0 && fn_801B3688(arg0->f4C, 3) != 0) {
-            if (M2C_FIELD(M2C_FIELD(arg0->f4C, void **, 0x8C), u32 *, 4)
+            if (((S801C0370_f8C *)((Vfn_80192A78_0 *)(arg0->f4C))->f8C)->f4
                 == (u32)arg0->f4C) {
                 ((void (*)(void *, s32, s32, s32, s32, f32)) fn_801BE378)(arg0, 6, 0, 0, 0, 0.0f);
             } else {

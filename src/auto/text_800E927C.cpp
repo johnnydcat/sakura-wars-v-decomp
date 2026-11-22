@@ -5,6 +5,8 @@
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
+/* view structs (m2: per-function views of raw-offset accesses) */
+typedef struct Vfn_800E9D58_0 { u8 p0[0x57]; u8 f57; } Vfn_800E9D58_0;
 /* S_TaskIsActive_800E927C: first parameter of TaskIsActive */
 #define S_TaskIsActive_800E927C_MEMBERS \
     u8 p0[0x4]; \
@@ -269,20 +271,20 @@ arg0->f50=30;
 case 3:
 if(arg0->f50>0) { arg0->f50--; break; }
 pad=arg0->f4C;
-pressed=M2C_FIELD(pad,u64*,0x50);
+pressed=((Obj803DFCB0 *)pad)->f50;
 if(pressed&0x100010) {fn_800E9D58(arg0,arg0->f3C,0);break;}
 if(pressed&0x200020) {
 if(arg0->f54==1) fn_800E9D58(arg0,11,1);
 else fn_800E9D58(arg0,5,1);
 break;
 }
-bits=M2C_FIELD(pad,u64*,0x60); v=-1;
+bits=((Obj803DFCB0 *)pad)->f60; v=-1;
 horizontal=bits&0x20000000;
 if(!horizontal || !(bits&0x10000000)) {
 if(horizontal) v=fn_800E9B18(arg0);
 else if(bits&0x10000000) v=fn_800E9A74(arg0);
 }
-bits=M2C_FIELD(arg0->f4C,u64*,0x60);
+bits=((Obj803DFCB0 *)arg0->f4C)->f60;
 vertical=bits&0x80000000;
 if(!vertical || !(bits&0x40000000)) {
 if(vertical) v=fn_800E9C28(arg0);
@@ -551,7 +553,7 @@ default: return;
 add: {
 if(arg0->f54>12){fn_8000CD34(3,0,0);return;}
 fn_8000CD34(1,0,0);
-M2C_FIELD(arg0->f54+(s32)arg0,u8*,0x57)=fn_800E9A48((s32)arg0,arg0->f3C);
+((Vfn_800E9D58_0 *)(arg0->f54+(s32)arg0))->f57=fn_800E9A48((s32)arg0,arg0->f3C);
 fn_8001B480(arg0->f48,3,fn_800E9A48((s32)arg0,arg0->f3C),2);
 fn_8001B8D0(arg0->f48,4,arg0->f54,(s8)fn_800E9A48((s32)arg0,arg0->f3C));
 
@@ -768,7 +770,7 @@ fn_800A6BDC(4,55,&f);
 if(&f.obj != NULL) { void *ref=f.obj; if(ref && --((T_fn_800EAB58_ref *)ref)->f8==0) fn_8037D0E8(ref,0); }
 }
 
-#define FREE_VAR(v) if (&v.obj != NULL) { obj = (T_fn_800EA2E0_obj *)v.obj; if (obj != NULL && --M2C_FIELD(obj, s32 *, 8) == 0) fn_8037D0E8(obj, 0); }
+#define FREE_VAR(v) if (&v.obj != NULL) { obj = (T_fn_800EA2E0_obj *)v.obj; if (obj != NULL && --((T_fn_800EA2E0_obj *)obj)->f8 == 0) fn_8037D0E8(obj, 0); }
 
 #undef FREE_VAR
 
