@@ -8190,46 +8190,72 @@ void fn_8025AF9C(void *arg0);
 #pragma cplusplus off
 void fn_8025AF9C(void *arg0);
 #pragma cplusplus reset
+#pragma push
+#pragma opt_propagation off
 void fn_8025AF9C(void *arg0) {
-    u32 *out; u8 *a; u8 *b; s32 stride; s32 count;
-    u32 prev,cur; u32 p7,p6,p5,p4,p3,p2,p1,p0; u32 x,y;
+    s32 count;
+    u32 x0;
+u32 y0;
+u32 t0;
+u32 y1;
+u32 x1;
+u32 t1;
+u32 t2;
+u32 x3;
+u32 y3;
+u32 x2;
+u32 y2;
+u32 t3;
+u32 x4;
+u32 y4;
+u32 t4;
+u32 x7;
+u32 y7;
+u32 t6;
+u32 t7;
+u32 t5;
+u32 x8;
+u32 x5;
+u32 y5;
+u32 p1;
+u32 p2;
+u32 p3;
+u32 p7;
+u32 u7;
+u32 y8;
+u32 x6;
+u32 y6;
+u32 p4;
+s32 stride;
+u32 p0;
+u32 *out;
+u8 *a;
+u8 *b;
     a=M2C_FIELD(arg0,u8**,0x24);
     b=M2C_FIELD(arg0,u8**,0x28);
     out=M2C_FIELD(arg0,u32**,0x18);
     stride=M2C_FIELD(arg0,s32*,0x20);
     for(count=0;count<8;count++) {
-        x=a[0]; y=b[0]; prev=y+x;
-        __dcbt(b,stride);
-        x=a[1]; y=b[1]; cur=y+x;
-        p0=cur+prev+2;
-        prev=cur;
-        x=a[2]; y=b[2]; cur=y+x;
-        p1=cur+prev+2;
-        prev=cur;
-        x=a[3]; y=b[3]; cur=y+x;
-        p2=cur+prev+2;
-        prev=cur;
-        x=a[4]; y=b[4]; cur=y+x;
-        p3=cur+prev+2;
-        prev=cur;
-        x=a[5]; y=b[5]; cur=y+x;
-        p4=cur+prev+2;
-        prev=cur;
-        x=a[6]; y=b[6]; cur=y+x;
-        p5=cur+prev+2;
-        prev=cur;
-        x=a[7]; y=b[7]; cur=y+x;
-        p6=cur+prev+2;
-        prev=cur;
-        x=a[8]; y=b[8]; cur=y+x;
-        p7=cur+prev+2;
-        out[0]=__rlwimi(((p2)<<6)&0xFF00,p3,30,24,31)
+        x0=a[0]; y0=b[0];
+__dcbt(b,stride);
+t0=y0+x0;
+x1=a[1]; y1=b[1]; t1=y1+x1; p0=t1+t0+2;
+x2=a[2]; y2=b[2]; t2=y2+x2; p1=t2+t1+2;
+x3=a[3]; y3=b[3]; t3=y3+x3; p2=t3+t2+2;
+x4=a[4]; y4=b[4]; t4=y4+x4; p3=t4+t3+2;
+x5=a[5]; y5=b[5]; t5=y5+x5; p4=t5+t4+2;
+x6=a[6]; y6=b[6]; t6=y6+x6; 
+x7=a[7]; y7=b[7]; t7=y7+x7; 
+x8=a[8]; y8=b[8]; u7=x8+t7; p7=u7+y8+2;
+out[0]=__rlwimi(((p2)<<6)&0xFF00,p3,30,24,31)
              | __rlwimi(((p1)<<14)&0xFF0000,p0,22,0,7);
-        out[1]=__rlwimi(((p6)<<6)&0xFF00,p7,30,24,31)
-             | __rlwimi(((p5)<<14)&0xFF0000,p4,22,0,7);
+out[1]=__rlwimi((((t7+t6+2))<<6)&0xFF00,p7,30,24,31)
+             | __rlwimi((((t6+t5+2))<<14)&0xFF0000,p4,22,0,7);
         a+=stride; b+=stride; out+=2;
     }
 }
+#pragma pop
+
 #pragma pop
 
 #pragma cplusplus off
