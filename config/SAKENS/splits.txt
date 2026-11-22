@@ -190,6 +190,7 @@ auto/text_80036588.c:
 
 auto/text_800374D8.c:
 	.text       start:0x800374D8 end:0x80038B54
+	.sdata2     start:0x805711B0 end:0x805711C0
 
 auto/text_80038B54.c:
 	.text       start:0x80038B54 end:0x8003C6F8
