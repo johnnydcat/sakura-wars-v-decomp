@@ -331,7 +331,7 @@ void fn_80114900(S80114900 *arg0, s32 arg1) {
     arg0->f4CC = arg1;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 M2C_UNK fn_80114908(Obj803FC734 *arg0);
 M2C_UNK fn_80114908(Obj803FC734 *arg0) {
 M2C_UNK fn_8036B1F4();

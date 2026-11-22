@@ -346,10 +346,8 @@ void fn_8004C484(Obj803E6538 *arg0,s32 arg1,s32 arg2) {
 void fn_8004C408(Obj803E6538 *);
 u32 count;
 u32 raw;
-if(arg1 == 0) goto from_data;
-if(arg1 == 1) goto from_argument;
-return;
-from_data:
+switch (arg1) {
+case 0:
 raw=arg0->f48->f18;
 if((s32)ABDA_SWAP32(raw)<0) return;
 count=arg0->f2C->f4->f0;
@@ -358,7 +356,7 @@ arg0->f40=arg0->f38;
 arg0->f44=ABDA_SWAP32(raw);
 fn_8004C408(arg0);
 return;
-from_argument:
+case 1:
 if(arg2<0) return;
 count=arg0->f2C->f4->f0;
 if((u32)arg2>=ABDA_SWAP32(count)) return;
@@ -366,6 +364,7 @@ arg0->f44=arg2;
 arg0->f40=arg0->f38;
 fn_8004C408(arg0);
 return;
+}
 }
 
 static f32 fn_80059F90(f32 arg0) {

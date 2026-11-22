@@ -237,7 +237,7 @@ void fn_8015D788(Obj80402E70 *arg0) {
 extern "C" void fn_8015E89C(void *);
 extern "C" void fn_8015E938(CycleList *,s32);
 
-#pragma opt_propagation off
+#pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma optimize_for_size on
 #pragma cplusplus off
 void fn_8015D824(void *arg0);

@@ -757,7 +757,7 @@ void fn_801907C8(Obj804055F0 *arg0) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_801909B8(Obj804055F0 *arg0) {
     void *fn_801AF724(s32,s32,s32,s32,s32,f32,f32,f32);

@@ -319,7 +319,7 @@ s32 fn_8006F794(u8 **arg0) {
     return (*p >> 5) & 7;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 s32 fn_8006F7E4(s32 *arg0, s32 arg1) {
     void fn_8000ED4C(void *, ...);
     

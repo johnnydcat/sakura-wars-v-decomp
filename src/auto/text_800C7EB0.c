@@ -726,7 +726,7 @@ if(arg0->f50==0 && arg0->f54==-1){SetStateDA7B8(arg0,&lbl_803C9750);break;}
 arg0->f4C++;break;
 case 2:
 if(arg0->f58){
-fn_800C9264(arg0,&a,0);{s32 av=*(volatile s32*)&a;if(arg0->f5C!=av){fn_800C9520(arg0);arg0->f44=15.0f;}
+fn_800C9264(arg0,&a,0);{s32 av=*(volatile s32*)&a;if(arg0->f5C!=av){fn_800C9520(arg0);arg0->f44=15.0f;} /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 else{fn_800C9264(arg0,0,&b);{s32 bv=*(volatile s32*)&b;if(arg0->f60!=bv){fn_800C95B0(arg0);arg0->f44=15.0f;}}}}}
 arg0->f4C++;break;
 case 3:if(!arg0->f58){fn_800C93A0(arg0);arg0->f44=15.0f;}arg0->f4C++;break;

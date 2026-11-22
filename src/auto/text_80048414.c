@@ -345,7 +345,7 @@ s32 fn_80048934(Obj803E6278 *arg0) {
 void fn_80048A20(Obj803E6278 *arg0,s32 arg1,s32 arg2) {
  u32 count;
  u32 raw;
- if(arg1==0) goto from_data;
+ if(arg1==0) goto from_data; /* goto ladder: a switch compiles to a different compare sequence */
 if(arg1==1) goto from_argument;
 return;
 {

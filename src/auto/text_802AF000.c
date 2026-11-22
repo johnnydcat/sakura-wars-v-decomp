@@ -141,7 +141,7 @@ void fn_802AF100(u8 *arg0, u8 *arg1, u32 arg2) {
     }
 }
 
-#pragma opt_lifetimes off
+#pragma opt_lifetimes off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void *fn_802AF1B0(u8 *self, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 s32 Acquire__Q44nw4r3snd6detail5VoiceFiiiPFPQ44nw4r3snd6detail5VoiceQ54nw4r3snd6detail5Voice19VoiceCallbackStatusPv_vPv(void *, s32,s32,s32,s32,s32);
 s32 fn_8029B430(void);
@@ -320,7 +320,7 @@ void fn_802AF530(u8 *arg0, u8 *arg1) {
     }
     OSRestoreInterrupts(outer);
 }
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_802AF640(S802AF640 *arg0, u32 arg1) {
  s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
  u8 *next; u32 f; u8 *cur; s32 level;

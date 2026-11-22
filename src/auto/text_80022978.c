@@ -328,7 +328,7 @@ M2C_UNK fn_80022F6C(void *arg0, void *arg1, s32 type, const f32 *arg3, s32 arg4)
  if(type==2) {return fn_8039E544(arg1,(void*)arg3);}
  if(type==4) {
  obj=M2C_FIELD((void*)lbl_805709A0,s32*,0x24);
- if(obj==0) goto end;
+ if(obj==0) goto end; /* goto ladder: a switch compiles to a different compare sequence */
  fn_8039E508(m4,fn_8035EB38(obj));
  fn_8039E750(v4,m4,(void*)arg3);
  return fn_8039E544(arg1,v4);
@@ -337,7 +337,7 @@ M2C_UNK fn_80022F6C(void *arg0, void *arg1, s32 type, const f32 *arg3, s32 arg4)
  if(type==1) {f32 x=v[0]+src[0], y=v[1]+src[1], z=v[2]+src[2];v[0]=x;v[1]=y;v[2]=z;}
  else if(type==3) {
  obj=M2C_FIELD((void*)lbl_805709A0,s32*,0x24);
- if(obj==0) goto end;
+ if(obj==0) goto end; /* goto ladder: a switch compiles to a different compare sequence */
  fn_8039E508(m3,fn_8035EB38(obj));
  fn_8039E750(v3,m3,(void*)arg3);
  {f32 x=v[0]+v3[0], y=v[1]+v3[1], z=v[2]+v3[2];v[0]=x;v[1]=y;v[2]=z;}

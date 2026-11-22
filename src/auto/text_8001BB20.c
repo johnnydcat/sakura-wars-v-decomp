@@ -609,7 +609,7 @@ extern "C" void fn_8001BFA0(void *arg0, DelObj4 *arg1, s32 arg2) {
     }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 #pragma cplusplus off
 
 void fn_8001C034(Obj803E5138 *arg0) {
@@ -804,7 +804,7 @@ done:
 return result;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_8001C848(Obj803E5138 *arg0,s32 arg1,s32 arg2,s32 arg3){
 u32 fn_8001C524(void*,void*);s32 fn_80020070(void*,void*);
@@ -944,7 +944,7 @@ void fn_8001CDC8(Obj803E5138 *arg0, void *arg1, void *arg2, u32 arg3) {
     }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_8001CE78(Obj803E5138 *arg0, void **arg1) {
  M2C_UNK fn_8036C18C();
@@ -1009,7 +1009,7 @@ void fn_8001D034(void *arg0) {
     }
     if (!(((Obj803E5138 *)arg0)->f0 & 0x10000000)) {
         if (((Obj803E5138 *)arg0)->fA0 >= ((T_fn_8001C034_p *)((Obj803E5138 *)arg0)->f90)->f10) {
-            ((volatile Obj803E5138 *)arg0)->f0 |= 0x10000000;
+            ((volatile Obj803E5138 *)arg0)->f0 |= 0x10000000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         } else {
             ((Obj803E5138 *)arg0)->fA0 = ((Obj803E5138 *)arg0)->fA0 + ((T_fn_8001C034_q *)((Obj803E5138 *)arg0)->f88)->f7C;
         }
@@ -1046,7 +1046,7 @@ void fn_8001D034(void *arg0) {
         }
     }
 }
-#pragma global_optimizer on
+#pragma global_optimizer on /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_8001D20C(void *arg0, Unk8001D20CEntry *arr, s32 lo, s32 hi) {
     s32 i;
@@ -1093,7 +1093,7 @@ top--; lo=lows[top]; hi=highs[top];
 }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_8001D424(Obj803E5138 *arg0)
 {
   extern s32 lbl_805709A0;
@@ -1283,7 +1283,7 @@ void fn_8001D424(Obj803E5138 *arg0)
   }
 }
 #pragma global_optimizer reset
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_8001D834(Obj803E5138 *arg0) {
 

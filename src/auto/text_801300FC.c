@@ -237,7 +237,7 @@ arg0->f88=lbl_80572C20*(d/(M2C_FIELD(p,f32 *,0x3A4)-base))+lbl_80572C1C;
 return arg0;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_80130404(Obj803FF070 *arg0, s32 arg1) {
  extern s32 lbl_8056FF88;

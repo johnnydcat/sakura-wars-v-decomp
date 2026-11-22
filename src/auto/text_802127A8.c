@@ -114,9 +114,9 @@ void *fn_80212850(u8 *arg0, s32 arg1) {
     M2C_UNK fn_80093D04(void *, s32);
     M2C_UNK fn_80017884(void *);
     s32 off;
-    register s32 zero;
+    s32 zero;
     void *p;
-    register s32 i;
+    s32 i;
 
     if (arg0 != NULL) {
         ((Obj8040B358 *)arg0)->f10 = lbl_8040B358;

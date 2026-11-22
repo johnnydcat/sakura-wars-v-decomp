@@ -441,7 +441,7 @@ void fn_80084C48(Obj803E94F0 *arg0) {
     }
 }
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_80084CEC(Obj803E94F0 *arg0) {
     void fn_8009429C(void *, s32 *);
     M2C_UNK fn_8007711C(s32, s32);

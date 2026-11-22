@@ -684,7 +684,7 @@ if(arg0->fF0&0x2000) { fn_80362968(lbl_805709A0); fn_8000FC40(); }
 fn_80362968(lbl_805709A0);
 }
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma opt_loop_invariants off
 void fn_800B6D98(s32 arg0, s32 arg1, s32 arg2, const void *arg3, s32 arg4, s32 arg5);
 
@@ -859,7 +859,7 @@ f32 v[4]; f32 x,y,z;
 fn_8039E28C(&arg0->matrix);
 fn_8039E338(&arg0->matrix,&arg0->matrix,&arg0->position);
 fn_8039E338(&arg0->matrix,&arg0->matrix,&arg0->pivot);
-if(arg0->rotation[2]) fn_8039EA48(&arg0->matrix,&arg0->matrix,arg0->rotation[0],arg0->rotation[1],*(volatile s32 *)((u8 *)arg0+0xD4));
+if(arg0->rotation[2]) fn_8039EA48(&arg0->matrix,&arg0->matrix,arg0->rotation[0],arg0->rotation[1],*(volatile s32 *)((u8 *)arg0+0xD4)); /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 fn_8039E3D0(&arg0->matrix,&arg0->matrix,&arg0->scale);
 z=-((S800B7230 *)arg0)->fB4; y=-((S800B7230 *)arg0)->fB0; x=-((S800B7230 *)arg0)->fAC;
 ((u32 *)v)[1]=0; ((u32 *)v)[0]=0; ((u32 *)v)[2]=0; ((u32 *)v)[3]=0;

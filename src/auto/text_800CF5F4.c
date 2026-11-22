@@ -414,7 +414,7 @@ void fn_800CF910(Obj803ED028 *arg0) {
  arg0->f4 = (u32)(flags&0x7FFFFFFF&0xEFFFFFFF);
  return;
  case 1:
- if(((volatile Obj803ED028 *)arg0)->f4&0x10000000) {
+ if(((volatile Obj803ED028 *)arg0)->f4&0x10000000) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
  arg0->f4|=0x80000000;
  M2C_FIELD(arg0,Triple*,0x34)=lbl_803ECFB8;
  arg0->f4C=0;
@@ -462,7 +462,7 @@ M2C_UNK fn_8000905C(M2C_UNK);
 s32 fn_80009B38(s32);
 
 #pragma push
-#pragma opt_propagation off
+#pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_800CFB4C(void *arg0) {
     s32 fn_800160C8(void);
     s32 fn_8000C10C(void);

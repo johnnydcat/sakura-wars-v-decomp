@@ -446,7 +446,7 @@ typedef struct ActorPresetTable5 {
 
 extern const ActorPresetTable5 lbl_803BDAA0[];
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 #pragma cplusplus on
 
@@ -522,7 +522,7 @@ static const struct {
 static const f32 lbl_803BE158[4] = {30.0f,0.0f,100.0f,0.0f};
 static const f32 lbl_803BE168[3][4] = {{0.0f,0.0f,77.0f,0.0f},{0.0f,0.0f,122.0f,0.0f},{0.0f,0.0f,168.0f,0.0f}};
 
-#pragma fp_contract off
+#pragma fp_contract off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma global_optimizer off
 extern "C" void fn_80122C74(Obj803FDE50 *arg0) {
 M2C_UNK fn_801AF97C(void*,s32); f32 fn_801AFD10(void*,void*,void*,s32,s32,s32);
@@ -702,14 +702,8 @@ UnkVec4_1045 position;
 s32 variant49; s32 special; Obj803FD3A0 *effect49; void *owner48; s32 nextVariant; void *owner48b; s32 anim48; u8 *slot49; void *owner49b; s32 kind49; void *manager; s32 check; s32 anim49; u32 total; s32 kind; s32 action; s32 kind48; void *owner49d; s32 variant48; u32 n49; void *lead; u32 i; void *owner49; void **actors49; s32 action49; u32 j; void *owner49c; void *actor48; void *actor49; s32 action48; struct {void **v;} actors48; struct {u8 *v;} slot48; struct {u32 v;} n48; void *self=arg0; u32 actorIndex; s32 res49; void *effect48; s32 res48; s32 resource; S801B3040 *effect; u32 cnt; 
 f32 value;
 special=fn_801C1A10(M2C_FIELD(self,void**,0x4c))==1;
-if(event==44)goto case44;
-if(event==45)goto case45;
-if(event==46)goto case46;
-if(event==47)goto case47;
-if(event==48)goto case48;
-if(event==49)goto case49;
-return;
-case44:
+switch (event) {
+case 44:
 kind=0x45;if(special)kind=0x43;
 resource=ActorSubResFDC48(M2C_FIELD(self,void**,0x4c),kind);
 effect=fn_801B3700(M2C_FIELD(self,void**,0x4c),resource,0x2710,0);
@@ -720,14 +714,14 @@ if(effect){fn_801B3040(effect,M2C_FIELD(M2C_FIELD(self,void**,0x4c),s32*,0x90),-
 check=fn_801CC084(M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0xbb4),s32*,0x94))==3;
 if(!check)fn_80124588((s32)self,special);
 fn_801B417C(M2C_FIELD(self,s32*,0x4c),0x29cc);return;
-case45:
+case 45:
 effect=(void*)fn_801B4334(M2C_FIELD(self,s32*,0x4c),0x271a);
 if(effect){
 effect->fE8&=~16;
 if(special)fn_8001B6A0((u8*)effect+0x14,-1,0,2,lbl_80572A5C);
 fn_801B4074(M2C_FIELD(self,s32*,0x4c),0x271a,0x19a,1);
 }return;
-case46:
+case 46:
 kind=0x45;if(special)kind=0x43;
 if(special){fn_801B3A84(M2C_FIELD(self,s32*,0x4c),0x2710);fn_801B3A84(M2C_FIELD(self,s32*,0x4c),0x271a);}
 resource=GetActorEffectId17888(M2C_FIELD(self,void**,0x4c),kind,2);
@@ -740,14 +734,14 @@ action=0x3d;if(special)action=0x16;
 fn_801B4100(M2C_FIELD(self,s32*,0x4c),action,0x190);
 fn_801B4074(M2C_FIELD(self,s32*,0x4c),action,0x1a4,1);
 fn_801B417C(M2C_FIELD(self,s32*,0x4c),0x29cc);return;
-case47:
+case 47:
 effect=(void*)fn_801B4334(M2C_FIELD(self,s32*,0x4c),0x272e);
 if(effect){
 effect->fE8&=~16;
 if(special)fn_8001B6A0((u8*)effect+0x14,-1,0,2,lbl_80572A60);
 fn_801B4074(M2C_FIELD(self,s32*,0x4c),0x272e,0x1ae,1);
 }return;
-case48:
+case 48:
 M2C_FIELD(self,s32*,0x9c)=0;
 kind48=0x45;if(special)kind48=0x43;
 anim48=0x46;if(special)anim48=0x44;
@@ -799,7 +793,7 @@ fn_801B4100(M2C_FIELD(self,s32*,0x4c),action48,0x190);
 fn_801B4100(M2C_FIELD(self,s32*,0x4c),action48,0x1a4);
 fn_801B4074(M2C_FIELD(self,s32*,0x4c),action48,0x1b8,1);
 fn_801B417C(M2C_FIELD(self,s32*,0x4c),0x29cc);return;
-case49:
+case 49:
 kind49=0x45;if(special)kind49=0x43;
 anim49=0x46;if(special)anim49=0x44;
 fn_801B3A84(M2C_FIELD(self,s32*,0x4c),0x2710);
@@ -808,7 +802,7 @@ fn_801B3A84(M2C_FIELD(self,s32*,0x4c),0x2724);
 fn_801B3A84(M2C_FIELD(self,s32*,0x4c),0x272e);
 if(special){fn_80124424((s32)self,&directionB);M2C_FIELD(M2C_FIELD(self,void**,0x4c),s32*,0xf0)=fn_8039E0C4(-directionB.x,-directionB.z);}
 owner49=M2C_FIELD(self,void**,0x4c);M2C_FIELD(owner49,u32*,0xa4)|=0x2000000;M2C_FIELD(owner49,u32*,0xb0)|=0x40;
-n49=M2C_FIELD(lbl_8056FFBC,u32*,0xbb0);actors49=(void**)(lbl_8056FFBC+0xbb4);cnt=M2C_FIELD(self,u32*,0x60);cnt=(u32)(s32)cnt;total=cnt+1;
+n49=M2C_FIELD(lbl_8056FFBC,u32*,0xbb0);actors49=(void**)(lbl_8056FFBC+0xbb4);cnt=M2C_FIELD(self,u32*,0x60);cnt=(u32)(s32)cnt;total=cnt+1; /* hack: the second definition keeps this value its own variable web (register allocation); no natural form found */
 slot49=(u8*)self;j=0;variant49=1;
 for(;j<total;variant49+=2,slot49+=4,j++){
 actorIndex=(j%n49)*4;actor49=M2C_FIELD(actors49,void**,actorIndex);
@@ -847,6 +841,7 @@ fn_8039EBA4(matrix);fn_8039E338(matrix,matrix,&position);
 effect49->f144 = 0;fn_8039E270((u8*)effect49+0x114,matrix);M2C_FIELD(effect49,u32*,0xe8)|=2;
 }
 fn_801B417C(M2C_FIELD(self,s32*,0x4c),0x29cc);
+}
 }
 #pragma pop
 

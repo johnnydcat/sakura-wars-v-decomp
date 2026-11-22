@@ -178,7 +178,7 @@ void fn_80083E58(void *arg0) {
     void *temp_r3;
     u32 hi;
     u8 b;
-    register u8 a;
+    u8 a;
 
     if (((S80083E58 *)arg0)->f58 == 0) {
         fn_80083D58(arg0);

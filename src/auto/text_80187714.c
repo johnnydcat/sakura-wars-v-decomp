@@ -287,7 +287,7 @@ void *fn_80187768(Obj80405118 *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 s32 fn_801877E8(Obj80405118 *arg0) {
 s32 fn_800A8804(void*);
@@ -424,7 +424,7 @@ void fn_80187B08(Obj80405118 *arg0) {
     }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_80187BE0(Obj80405118 *arg0) {
 s32 fn_800A8AD0(void*,ReqB*,u32,void*);
 void fn_8006063C(void*,void*);

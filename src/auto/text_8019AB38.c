@@ -474,7 +474,7 @@ void fn_8019AEBC(s32 arg0) {
     lbl_8056FF74 = arg0;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_8019AEC4(void) {
     M2C_UNK fn_8001A974(s32);

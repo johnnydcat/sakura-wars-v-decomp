@@ -327,7 +327,7 @@ void fn_8017F330(S_GetIntValue_8017EEB0 *arg0) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_8017F518(S8017EF74 *arg0) {
 M2C_UNK fn_8009AE54(void *, void *);
 M2C_UNK fn_8037D0E8(void *, M2C_UNK);
@@ -767,7 +767,7 @@ if (&a.obj != NULL) { obj=a.obj; if (obj != NULL) { count=M2C_FIELD(obj,s32 *,8)
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_80180CB0(S8017EF74 *arg0) {
 M2C_UNK fn_8009AE54(void *, void *);
 M2C_UNK fn_8037D0E8(void *, M2C_UNK);
@@ -916,7 +916,7 @@ void fn_80181490(S8017EF74 *arg0) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_80181534(S8017EF74 *arg0){
 M2C_UNK fn_8009AE54(void*,void*);M2C_UNK fn_8037D0E8(void*,M2C_UNK);
 void *fn_8019F284(void*,s32);void *fn_8018667C(void*,s32);
@@ -980,7 +980,7 @@ if((char*)&a+4!=0){obj=a.obj;if(obj){count=M2C_FIELD(obj,s32*,8)-1;M2C_FIELD(obj
 }
 #pragma pop
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_8018191C(S8017EF74 *arg0) {
  M2C_UNK fn_8009AE54(void *, void *);
  M2C_UNK fn_8037D0E8(void *, M2C_UNK);

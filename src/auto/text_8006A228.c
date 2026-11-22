@@ -490,7 +490,7 @@ void fn_8006A878(S8006A878 *arg0) {
     s32 fn_80095D08();
 
     if (!(arg0->f4 & 0x8000)) {
-        ((volatile S8006A878 *)arg0)->f4 |= 0x8000;
+        ((volatile S8006A878 *)arg0)->f4 |= 0x8000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         if (fn_80095D08() != 0) {
             fn_80095BD4(fn_80095D08(), lbl_803B83F4, 0x13);
         }
@@ -500,7 +500,7 @@ void fn_8006A878(S8006A878 *arg0) {
 void fn_8006A8CC(S8006A8CC *arg0) {
 M2C_UNK fn_80095C58(s32,const void*,s32);
 s32 fn_80095D08();
-if (((volatile S8006A8CC *)arg0)->f4&0x8000) {
+if (((volatile S8006A8CC *)arg0)->f4&0x8000) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 arg0->f4&=~0x8000;
 if(fn_80095D08()!=0) fn_80095C58(fn_80095D08(),lbl_803B83F4,0x13);
 }
@@ -850,12 +850,12 @@ void *fn_8006B250(Obj803E7690 *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_8006B308(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4);
 void fn_8006B308(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4){
 void fn_803AC664(void**,const char*,...);void fn_803AC8AC(void**,const char*,...);M2C_UNK fn_8037D0E8(void*,s32);
 void *text=0; s32 iv; f32 fv; char *str;T8006B308_ref *ref;
-if(arg1==0)goto format0;
+if(arg1==0)goto format0; /* goto ladder: a switch compiles to a different compare sequence */
 if(arg1==1)goto format1;
 if(arg1==4)goto format4;
 goto formatDefault;
@@ -864,7 +864,7 @@ format1:fn_803AC664(&text,lbl_8056ED28,arg2);goto leftValue;
 format4:fn_803AC664(&text,lbl_8056ED30,arg2);goto leftValue;
 formatDefault:ref=text;if(ref && --ref->f8==0)fn_8037D0E8(ref,0);return;
 leftValue:
-if(((T8006AB8C_arg2 *)arg3)->f10==0)goto left0;
+if(((T8006AB8C_arg2 *)arg3)->f10==0)goto left0; /* goto ladder: a switch compiles to a different compare sequence */
 if(((T8006AB8C_arg2 *)arg3)->f10==1)goto left1;
 if(((T8006AB8C_arg2 *)arg3)->f10==2)goto left2;
 goto leftDefault;
@@ -884,7 +884,7 @@ fn_803AC8AC(&text,lbl_8056ED48,str);goto rightValue;
 leftDefault:ref=text;if(ref && --ref->f8==0)fn_8037D0E8(ref,0);return;
 rightValue:
 
-if(((T8006AB8C_arg3 *)arg4)->f10==0)goto right0;
+if(((T8006AB8C_arg3 *)arg4)->f10==0)goto right0; /* goto ladder: a switch compiles to a different compare sequence */
 if(((T8006AB8C_arg3 *)arg4)->f10==1)goto right1;
 if(((T8006AB8C_arg3 *)arg4)->f10==2)goto right2;
 goto rightDefault;

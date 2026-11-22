@@ -1267,7 +1267,7 @@ void fn_800F4BA8(S800F4BA8 *arg0) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 s32 fn_800F4C0C(void *arg0);
 s32 fn_800F4C0C(void *arg0) {
     extern void *lbl_8056FF68;

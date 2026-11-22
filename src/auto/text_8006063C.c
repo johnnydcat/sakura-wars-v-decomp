@@ -266,7 +266,7 @@ s32 fn_80060A8C(void *a, void *b) {
     return 1;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_80060A94(S80060A94 *arg0, void *arg1) {
 M2C_UNK fn_803A11D0();

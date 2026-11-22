@@ -433,7 +433,7 @@ void *fn_801AE04C(Obj80406A30 *arg0) {
     return arg0;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_801AE0DC(Obj80406A30 *arg0) {
     extern void *lbl_8056FFBC;
@@ -715,7 +715,7 @@ void fn_801AE8A8(Obj80406990 *arg0) {
     fn_801AB3E8((s32) arg0);
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_801AE8E8(Obj80406990 *arg0) {
 M2C_UNK fn_800B3EF0(s32*,f32,f32,f32);
@@ -730,7 +730,7 @@ f32 x,y,z,h,w;
 u32 flags=arg0->f4;
 if (!(flags&0x20000000) || (flags&0x08000000)) return;
 if (!fn_8019F284((u8*)lbl_8056FFBC+0x64,arg0->fD8)) return;
-if(arg0->f48==2) goto case2;
+if(arg0->f48==2) goto case2; /* goto ladder: a switch compiles to a different compare sequence */
 if(arg0->f48==3) goto case3;
 goto done;
 case2: {
@@ -883,7 +883,7 @@ void fn_801AEE68(s32 arg0) {
     fn_801AB3E8(arg0);
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_801AEE9C(Obj804068F0 *arg0) {
 extern void *lbl_8056FFBC;

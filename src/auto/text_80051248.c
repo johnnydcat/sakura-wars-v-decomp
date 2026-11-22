@@ -290,7 +290,7 @@ s32 fn_80051528(void) {
     return 0x69;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_80051530(Obj803E6978 *arg0) {
 void fn_800537EC(Obj803E6978 *); s32 fn_80053948(Obj803E6978 *); s32 fn_800539CC(Obj803E6978 *);
@@ -318,7 +318,7 @@ if((s32)SwapU32_80048E44(startFrame)<0 || (s32)SwapU32_80048E44(startFrame)>=arg
 endFrame=M2C_FIELD(data,u32*,0xCC);
 if((s32)SwapU32_80048E44(endFrame)<0 || (s32)SwapU32_80048E44(endFrame)>=arg0->f80)goto fail;
 kind=(s32)SwapU32_80048E44(M2C_FIELD(data,u32*,0xD0));
-if(kind==0)goto mode0;
+if(kind==0)goto mode0; /* goto ladder: a switch compiles to a different compare sequence */
 if(kind==1)goto mode1;
 goto modeEnd;
 mode0:
@@ -339,7 +339,7 @@ if(!arg0->f30)goto fail;
 typeData.p=arg0->f2C;
 arg0->f7C=SwapU32_80048E44(M2C_FIELD(typeData.p,u32*,0x44));
 kind=(s32)SwapU32_80048E44(M2C_FIELD(typeData.p,u32*,0));
-if(kind==0)goto type0;
+if(kind==0)goto type0; /* goto ladder: a switch compiles to a different compare sequence */
 if(kind==1)goto type1;
 if(kind==2)goto type2;
 goto typeEnd;
@@ -550,7 +550,7 @@ void fn_80052010(void) {
     fn_800513B0();
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_80052014(Obj803E6978 *arg0, void *arg1) {
 void fn_80052E50(Obj803E6978 *,void *,void *,f32);
@@ -765,7 +765,7 @@ else M2C_FIELD(arg1,s32*,0x48)=M2C_FIELD(arg1,s32*,0x48) + 1;
 }
 
 #pragma push
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_80052E50(Obj803E6978 *arg0,void *arg1,void *unused,f32 dt) {
  void fn_80053D44(Obj803E6978 *,void*,f32);
  void fn_80053218(Obj803E6978 *,void*,f32);
@@ -846,7 +846,7 @@ void fn_80053218(Obj803E6978 *arg0, void *arg1, f32 farg0) {
     }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 s32 fn_800532E0(Obj803E6978 *arg0) {
 s32 fn_8039E1C8(s32);
@@ -858,7 +858,7 @@ s32 limit;
 s32 result;
 void *data,*data0,*data3;
 Obj803E6978 *self=arg0;
-if(mode==0) goto case0;
+if(mode==0) goto case0; /* goto ladder: a switch compiles to a different compare sequence */
 if(mode==1) goto case1;
 if(mode==2) goto case2;
 if(mode==3) goto case3;
@@ -944,7 +944,7 @@ return fn_80381544(lbl_80571518[0]*(angle-lbl_805714EC[0]));
 
 #pragma global_optimizer reset
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_800537EC(Obj803E6978 *arg0);
 void fn_800537EC(Obj803E6978 *arg0) {
 s32 off; u32 raw; u8 *base; s32 i;

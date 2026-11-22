@@ -256,7 +256,7 @@ static void fn_80197728(S_fn_80197728_8019A698 *arg0) {
 M2C_UNK fn_8019A2F0(void *arg0, s32 arg1);
 
 #pragma push
-#pragma opt_propagation off
+#pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void fn_8019A698(Obj80405DF0 *arg0) {
  M2C_UNK fn_800BE000(s32);

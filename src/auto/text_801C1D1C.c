@@ -459,7 +459,7 @@ typedef struct T_801C1D1C_2 T_801C1D1C_2;
 struct T_lbl_8056FFBC_2 { T_lbl_8056FFBC_2_MEMBERS };
 #define T_fn_801C355C_q_MEMBERS \
     u8 p0[0xB0]; \
-    volatile u32 fB0;
+    volatile u32 fB0; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 struct T_fn_801C355C_q { T_fn_801C355C_q_MEMBERS };
 #define T_801C1D1C_2_MEMBERS \
     u8 p0[0x42]; \
@@ -937,7 +937,7 @@ s32 fn_801C0C48(void *arg0);
 
 s32 fn_801C113C();
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_801C1F98(Obj80406FD8 *arg0);
 void fn_801C20F4(Obj80406FD8 *arg0);
@@ -1141,7 +1141,7 @@ void fn_801C220C(T_fn_801C220C_arg0 *arg0) {
     }
 }
 
-#pragma opt_lifetimes off
+#pragma opt_lifetimes off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void fn_801C2254(Obj80406FD8 *arg0) {
     extern void *lbl_8056FFBC;
@@ -1201,7 +1201,7 @@ void fn_801C2348(Obj80406FD8 *arg0) {
 }
 
 #pragma push
-#pragma opt_propagation off
+#pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void fn_801C23DC(Obj80406FD8 *arg0) {
 void fn_80175364(void *,s32);
@@ -1293,7 +1293,7 @@ void fn_801C2630(Obj80406FD8 *arg0) {
     f32 max;
     f32 speed;
     f32 t;
-    register f32 v;
+    f32 v;
     T_lbl_8056FFC8 *p;
     if (arg0->f4 & 0x20000000) {
         fn_801B9C84(((void *)arg0->f7C));
@@ -1490,7 +1490,7 @@ void fn_801C2AEC(void *arg0, const void *arg1) {
     fn_8015FF18(((T_fn_801C2AEC_arg0 *)arg0)->f90, ((T_fn_801C2AEC_arg1 *)arg1)->f50);
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 s32 fn_801C2B50(Obj80406FD8 *arg0) {
 void *fn_80140C68(void*,void*,s32,void*,void*,s32);
@@ -1663,7 +1663,7 @@ M2C_FIELD(((Obj80406FD8 *)arg0)->f48,u32*,0x4E0)++;
 
 extern "C" M2C_UNK fn_801C6614(void *);
 #pragma push
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma opt_loop_invariants off
 extern "C" void fn_801C3378(Obj80406FD8 *arg0) {
 
@@ -1779,7 +1779,7 @@ void fn_801C3994(Obj80406FD8 *arg0, f32 farg0, f32 farg1) {
     arg0->fA8 = 1.0f / farg1;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void *fn_801C39F0(void *arg0, s32 arg1, u32 arg2, s32 arg3, const Vec4Copy *arg4, const Vec4Copy *arg5, s32 arg6) {
 
@@ -2070,7 +2070,7 @@ extern "C" s32 fn_801C42F8(void *arg0, u8 *arg1) {
 }
 
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_lifetimes off /* hack: needed for the target's code (pmin-verified); no natural form found */
 extern "C" s32 fn_801C43D8(s32 arg0, void *data) {
 
 void fn_801CAC58(void*);
@@ -2218,7 +2218,7 @@ u8 *arg1=(u8*)data;
 }
 #pragma pop
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 extern "C" { static inline void Body801C4808(void *arg0) {
     extern s32 lbl_8056FF6C;
     extern s32 lbl_8056FF68;
@@ -2328,7 +2328,7 @@ extern "C" { static inline void Body801C4808(void *arg0) {
 extern "C" void fn_801C4808(void *arg0) { Body801C4808(arg0); }
 
 extern "C" void *fn_801CE0D8(void);
-#pragma global_optimizer on
+#pragma global_optimizer on /* hack: the target is optimizer-off code here; no natural form found */
 extern "C" void fn_801C4BD0(Obj80406FD8 *arg0, u32 arg1) {
 extern const char lbl_803C4670[];
 

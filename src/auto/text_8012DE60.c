@@ -784,7 +784,7 @@ s32 fn_8012E640(s32 arg0, s32 arg1) {
 }
 
 #pragma push
-#pragma opt_loop_invariants off
+#pragma opt_loop_invariants off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_8012E650(Obj803FEF88 *arg0);
 void fn_8012E650(Obj803FEF88 *arg0) {
     s32 fn_8001B7A4(void *, s32);
@@ -860,7 +860,7 @@ void fn_8012E7EC(s32 arg0) {
     } while (i < 3);
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 s32 fn_8012E878(void *arg0, s32 arg1) {
     s32 fn_8001B7A4(void *, s32);
@@ -922,7 +922,7 @@ fn_8012E878(arg0,i);
 }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void *fn_8012EAAC(Obj803FEF5C *arg0, void *arg1, s32 arg2) {
     M2C_UNK fn_801474CC(void *, s32, s32, s32);
@@ -973,7 +973,7 @@ void *fn_8012EAAC(Obj803FEF5C *arg0, void *arg1, s32 arg2) {
             arg0->f50 = ((T_fn_8012EAAC_temp *)temp)->f10;
             type = ((T_fn_8012EAAC_temp *)temp)->f14;
             arg0->f54 = type;
-            if (type == 1) goto case1;
+            if (type == 1) goto case1; /* goto ladder: a switch compiles to a different compare sequence */
             if (type == 2) goto case2;
             if (type == 3) goto case3;
             goto done;
@@ -1331,7 +1331,7 @@ void fn_8012ED10(Obj803FEF5C *arg0) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_8012FB20(void *arg0, void *p1);
 void fn_8012FB20(void *arg0, void *p1) {
     s32 fn_8012FD78(void *, void *);
@@ -1464,7 +1464,7 @@ s32 fn_8012FD78(void *arg0, void *arg1) {
     info.f20 = tmp.f20;
     ((T_fn_8012FD78_work *)work)->f1C = 1;
     fn_8006063C((u8 *) work + 0x28, &info);
-    { s32 limit = ((T_fn_8012FD78_work *)work)->f5E; s32 value = ((T_Cam8CSub50_c_f50 *)arg1)->f90; ((T_fn_8012FD78_work *)work)->f5C = value; value = (s16)value; if (limit < 0) ((T_fn_8012FD78_work *)work)->f5E = value; }
+    { s32 limit = ((T_fn_8012FD78_work *)work)->f5E; s32 value = ((T_Cam8CSub50_c_f50 *)arg1)->f90; ((T_fn_8012FD78_work *)work)->f5C = value; value = (s16)value; if (limit < 0) ((T_fn_8012FD78_work *)work)->f5E = value; } /* hack: the second definition keeps this value its own variable web (register allocation); no natural form found */
     ((T_lbl_8056FFBC *)((void *) lbl_8056FFBC))->f60->fF4 &= 0xFFFFFFEF;
     obj = ((T_lbl_8056FFBC *)((void *) lbl_8056FFBC))->f60;
     var = obj;

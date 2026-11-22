@@ -152,7 +152,7 @@ void fn_80161940(s32 arg0, u32 arg1) {
     fn_80160178(arg0 - 0x34, arg1);
 }
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void *fn_80161948(Obj80403380 *arg0) {
  void fn_8014B41C(void*);M2C_UNK fn_8037EEDC(s32,s32,s32);
  void *fn_8001787C(s32);void *fn_80147DFC(void*,void*,void*);
@@ -223,7 +223,7 @@ void *fn_80161BC0(void *arg0, s32 arg1) {
 }
 
 s32 fn_80162DF4(void*);
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_80161C18(Obj80403380 *arg0) {
  void fn_80186400(void*,f32,f32); void fn_801C3994(void*,f32,f32); void fn_8019CE94(void*,f32,f32);
  void fn_801CBFB4(void*); s32 fn_801CC724(s32); s32 fn_801CC6C0(s32);
@@ -267,7 +267,7 @@ void fn_80161C18(Obj80403380 *arg0) {
 }
 
 #pragma push
-#pragma global_optimizer on
+#pragma global_optimizer on /* hack: the target is optimizer-off code here; no natural form found */
 #pragma opt_common_subs off
 void fn_80161E40(Obj80403380 *arg0){
 void fn_803ABC60(void*);
@@ -285,14 +285,8 @@ extern const f32 lbl_80573120; extern const f32 lbl_80573124; extern const f32 l
 fn_803ABC60(arg0);
 if(arg0->f4&0x40000000)return;
 {s32 state=arg0->f4C;
-if(state==0)goto state0;
-if(state==2)goto state2;
-if(state==3)goto state3;
-if(state==4)goto state4;
-if(state==5)goto state5;
-if(state==6)goto state6;
-return;
-state0:
+switch (state) {
+case 0:
 if(fn_801661D0(1)){
 void *a,*b,*mgr;
 arg0->f200=lbl_80573120;
@@ -306,7 +300,7 @@ a=mgr?M2C_FIELD(lbl_8056FF88,void**,0x98):NULL;
 b=mgr?M2C_FIELD(lbl_8056FF88,void**,0x7c):NULL;
 fn_80184268(a,fn_80168D1C(b),0);
 }return;
-state2:
+case 2:
 if(!fn_8016281C(arg0))goto failed;
 #pragma cplusplus on
 ((VSlot1*)((u8*)arg0+0x34))->slot1(0x57);
@@ -329,10 +323,10 @@ fn_8019CE94(lbl_8056FF88,lbl_80573120,lbl_80573120);
 fn_8019CE94(lbl_8056FF88,lbl_80573128,lbl_80573124);
 arg0->f200=lbl_80573120;
 arg0->f4C++;
-state3:
+case 3:
 if(arg0->f200<lbl_80573124)return;
 arg0->f4C++;
-state4:
+case 4:
 if(!(arg0->f4&2)){
 void *p=lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void**,0x98):NULL;
 if(M2C_FIELD(p,s32*,0x64)==0)arg0->f4|=2;
@@ -343,12 +337,12 @@ arg0->f4C=5;return;
 if(PadHeld61E40(4)){fn_801635C0(arg0,-1,0);return;}
 if(PadHeld61E40(8)){fn_801635C0(arg0,1,0);}
 return;
-state5:
+case 5:
 fn_801625E8(arg0);
 fn_8019CE94(lbl_8056FF88,lbl_80573120,lbl_80573124);
 arg0->f200=lbl_80573120;
 arg0->f4C++;
-state6:
+case 6:
 if(arg0->f200<lbl_80573124)return;
 M2C_FIELD(lbl_8056FFBC,s32*,0x94)=0;
 ((VSlot1*)((u8*)arg0+0x34))->slot1(0x5b);
@@ -358,7 +352,8 @@ failed:
 arg0->f4|=0x40000000;
 }
 }
-#pragma global_optimizer off
+}
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 #pragma pop
 
 void fn_801621D8(Obj80403380 *arg0) {
@@ -586,7 +581,7 @@ s32 fn_8016281C(void *arg0) {
         s32 koff;
         u32 k;
         ((S_GetResource2816_80161938 *)arg0)->f1A8 = fn_8000D7B8(((Obj80403380 *)arg0)->f1AC << 2);
-        if (((S_GetResource2816_80161938 *)arg0)->f1A8 == 0) goto fail;
+        if (((S_GetResource2816_80161938 *)arg0)->f1A8 == 0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
         fn_8037EEDC(((S_GetResource2816_80161938 *)arg0)->f1A8, 0, ((Obj80403380 *)arg0)->f1AC << 2);
         for (k = 0, koff = 0; k < ((S_GetResource2816_80161938 *)arg0)->f1AC; koff += 4, k++) {
             if (fn_8001ED08(res, k)) {
@@ -603,7 +598,7 @@ s32 fn_8016281C(void *arg0) {
     res0 = GetResource2816(arg0, 0);
     ((Obj80403380 *)arg0)->f1B8 = M2C_FIELD(lbl_8056FFBC, s32 *, 0x224);
     ((S_GetResource2816_80161938 *)arg0)->f1B0 = fn_8000D7B8(((Obj80403380 *)arg0)->f1B8 << 2);
-    if (((S_GetResource2816_80161938 *)arg0)->f1B0 == 0) goto fail;
+    if (((S_GetResource2816_80161938 *)arg0)->f1B0 == 0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
     fn_8037EEDC(((S_GetResource2816_80161938 *)arg0)->f1B0, 0, ((Obj80403380 *)arg0)->f1B8 << 2);
     ((S_GetResource2816_80161938 *)arg0)->f1B4 = fn_8000D7B8(((Obj80403380 *)arg0)->f1B8 << 2);
     if (((S_GetResource2816_80161938 *)arg0)->f1B4 == 0) goto fail;
@@ -774,7 +769,7 @@ extern "C" void fn_803A12B0(void *, void *, f32);
 extern "C" M2C_UNK fn_803A1240(void *, void *, void *);
 
 #pragma push
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma opt_propagation off
 #pragma opt_strength_reduction off
 extern "C" void fn_80162FC8(void *arg0) {
@@ -805,7 +800,7 @@ s32 off;
 u32 one;
 u32 z8;
 s32 tt;
-self = 0; if (!Zero80162FC8().v) self = arg0;
+self = 0; if (!Zero80162FC8().v) self = arg0; /* hack: opaque constant keeps the frontend from folding this; no natural form found */
 {f32 inputScale=((Obj80403380 *)self)->f1BC; f32 gain=lbl_8057313C; factor.value=inputScale*gain+lbl_80573138;
 fn_803A0ED0(&rot, &lbl_803C4968, &lbl_803C4958, inputScale);}
 data = lbl_8056FFBC;
@@ -831,7 +826,7 @@ if (((Obj80403380 *)self)->f1A8 != NULL) {
 }
 cam = M2C_FIELD(fn_8000FBB0(1), void **, 0x24);
 count = M2C_FIELD(lbl_8056FFBC, u32 *, 0x224);
-i = 1; if (!Zero80162FC8().v) i = 0; z18 = i; z48 = i; z8 = i;
+i = 1; if (!Zero80162FC8().v) i = 0; z18 = i; z48 = i; z8 = i; /* hack: opaque constant keeps the frontend from folding this; no natural form found */
 for (off = 0, one = 1; i < count; i++, off += 4) {
     if (*(void **)(((Obj80403380 *)self)->f1B0 + off) == NULL) continue;
     {
@@ -840,7 +835,7 @@ for (off = 0, one = 1; i < count; i++, off += 4) {
     }
     if (actor == NULL) continue;
     model = M2C_FIELD(actor, s32 *, 0x94);
-    tt = fn_801CC724(model); type = 0; if (!Zero80162FC8().v) type = tt;
+    tt = fn_801CC724(model); type = 0; if (!Zero80162FC8().v) type = tt; /* hack: opaque constant keeps the frontend from folding this; no natural form found */
     if ((M2C_FIELD(actor, u32 *, 0xAC) & 1) && !(M2C_FIELD(actor, u32 *, 0x54) & 0x800)) continue;
     if (((Obj80403380 *)self)->f1C8 != M2C_FIELD(actor, u32 *, 0x454) && tt != 1 && tt != 6) continue;
     b = M2C_FIELD(*(void **)(((Obj80403380 *)self)->f1B0 + off), QuatA040 **, 0x34);

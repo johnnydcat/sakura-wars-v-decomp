@@ -431,7 +431,7 @@ extern "C" void *fn_8032A2D0(void *arg0, void *arg1) {
     return arg0;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 extern "C" void *fn_8032A3F0(Obj80423F68 *arg0, s32 arg1) {
     extern void * lbl_80423F68[];
     struct It { void *p; } it, end, pos;
@@ -509,7 +509,7 @@ void fn_8032A660(void) {
 
 #pragma push
 #pragma cplusplus on
-#pragma optimize_for_size on
+#pragma optimize_for_size on /* hack: needed for the target's code (pmin-verified); no natural form found */
 extern "C" s32 fn_8032A670(VObj80326 *arg0, u32 arg1) {
     return arg1 == 0x10 ? M2C_FIELD(arg0, u8 *, 0xCD) : arg0->s11(arg1);
 }
@@ -536,7 +536,7 @@ void fn_8032A6E0(void) {
 #pragma cplusplus on
 
 #pragma push
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 extern "C" void *fn_8032A6F0(void *arg0, s32 arg1, s32 arg2) {
     void **p;
     void **head;
@@ -585,7 +585,7 @@ extern "C" void *fn_8032A7A0(void *arg0, s32 arg1, s32 arg2) {
     return NULL;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 #pragma cplusplus off
 void fn_8032A860(void *arg0, Flags8032 *arg1) {
 void fn_80346350(void*,f32,f32,f32);

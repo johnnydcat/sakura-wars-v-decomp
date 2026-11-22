@@ -728,7 +728,7 @@ void fn_801132F0(Obj803FC3E0 *arg0) {
     extern s32 lbl_8056FFBC;
     extern s32 lbl_8056FF88;
     extern void *lbl_8056FF68;
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
     u8 sp8[0x38];
     void **p;
     s32 count;

@@ -499,7 +499,7 @@ extern "C" void fn_801A2C50(Obj80406338 *arg0) {
     }
 }
 
-#pragma opt_strength_reduction off
+#pragma opt_strength_reduction off /* hack: needed for the target's code (pmin-verified); no natural form found */
 extern "C" s32 fn_801A2CF0(void *arg0,s32 arg1,s32 arg2,f32 farg0) {
 void *fn_8001787C(s32);
 M2C_UNK fn_8000ED4C(char *,...);
@@ -533,7 +533,7 @@ case 1: fn_8000ED4C((char*)lbl_803C2D68+0xAC,i,(u8*)p+0x44); break;
 return -1;
 }
 #pragma opt_strength_reduction reset
-#pragma opt_strength_reduction off
+#pragma opt_strength_reduction off /* hack: needed for the target's code (pmin-verified); no natural form found */
 extern "C" s32 fn_801A2E48(void *arg0, const char *arg1, s32 arg2, f32 farg0) {
     void fn_801A302C(void *, s32);
     void *fn_8001787C(s32);

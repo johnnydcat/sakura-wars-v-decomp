@@ -167,7 +167,7 @@ void *fn_800BE6E0(Obj803EC840 *arg0) {
 #pragma cplusplus on
 extern "C" M2C_UNK fn_800BF1D8(void *, s32);
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 extern "C" void *fn_800BE734(Obj803EC840 *arg0, s32 arg1) {
  VTask *p;
 
@@ -194,7 +194,7 @@ extern "C" void *fn_800BE734(Obj803EC840 *arg0, s32 arg1) {
 #pragma opt_common_subs reset
 
 #pragma cplusplus off
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_800BE8E4(Obj803EC840 *arg0, char *arg1, char *arg2, f32 a, f32 b) {
     struct Str { u8 pad[8]; s32 ref; };
@@ -243,7 +243,7 @@ void fn_800BE8E4(Obj803EC840 *arg0, char *arg1, char *arg2, f32 a, f32 b) {
 }
 
 #pragma cplusplus on
-#pragma global_optimizer on
+#pragma global_optimizer on /* hack: the target is optimizer-off code here; no natural form found */
 extern "C" void fn_800BEA34(Obj803EC840 *arg0) {
     M2C_UNK fn_800179FC(s32, void *, ...);
     M2C_UNK fn_800BF56C(void *);
@@ -329,7 +329,7 @@ extern "C" void fn_800BEA34(Obj803EC840 *arg0) {
 }
 #pragma cplusplus reset
 
-#pragma opt_strength_reduction off
+#pragma opt_strength_reduction off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void fn_800BED00(Obj803EC840 *arg0) {
     u32 fn_800BF5A0(void *, u32, u32, u32);

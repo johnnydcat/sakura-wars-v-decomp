@@ -679,7 +679,7 @@ s32 fn_8013F3E0(void *arg0, void *arg1) {
     info.f20 = tmp.f20;
     ((T_fn_8013F3E0_work *)work)->f1C = 1;
     fn_8006063C((u8 *) work + 0x28, &info);
-    { s32 limit = ((T_fn_8013F3E0_work *)work)->f5E; s32 value = ((Obj80406808 *)arg1)->f90; ((T_fn_8013F3E0_work *)work)->f5C = value; value = (s16)value; if (limit < 0) ((T_fn_8013F3E0_work *)work)->f5E = value; }
+    { s32 limit = ((T_fn_8013F3E0_work *)work)->f5E; s32 value = ((Obj80406808 *)arg1)->f90; ((T_fn_8013F3E0_work *)work)->f5C = value; value = (s16)value; if (limit < 0) ((T_fn_8013F3E0_work *)work)->f5E = value; } /* hack: the second definition keeps this value its own variable web (register allocation); no natural form found */
     ((T_lbl_8056FFBC *)((void *) lbl_8056FFBC))->f60->fF4 &= 0xFFFFFFEF;
     obj = ((T_lbl_8056FFBC *)((void *) lbl_8056FFBC))->f60;
     var = obj;

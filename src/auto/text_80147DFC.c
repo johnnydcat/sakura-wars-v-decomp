@@ -534,7 +534,7 @@ break;
 }
 }
 
-#pragma opt_loop_invariants off
+#pragma opt_loop_invariants off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_80148220(Obj804018F0 *self) {
 s32 fn_8019F8C0(s32); M2C_UNK fn_8014BEA0(void*);M2C_UNK fn_8014B810(void*,s32,s32,s32);
 void fn_80165394(void*,s32,s32,s32,f32,f32);M2C_UNK fn_80165224(void*);M2C_UNK fn_80164F2C(void*,void*,s32);M2C_UNK fn_80149684(Obj804018F0 *);
@@ -755,7 +755,7 @@ void fn_80148CE8(Obj804018F0 *arg0) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 extern "C" void fn_80148D34(Obj804018F0 *arg0) {
 s32 fn_8014924C(void*,s32,s32);
 void fn_80165394(void*,s32,s32,s32,f32,f32);
@@ -823,7 +823,7 @@ mark7=M2C_FIELD(arg0->f60,void**,ob3); ((T_fn_80148D34_mark7 *)mark7)->f128|=0x4
 }
 }
 #pragma pop
-#pragma opt_propagation off
+#pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 extern "C" void fn_801490C0(Obj804018F0 *arg0, s32 arg1) {
     s32 fn_80148A1C(void *, s32);
     M2C_UNK fn_80164F2C(void *, void *, s32);
@@ -964,7 +964,7 @@ extern "C" void fn_80149350(void *arg0) {
                 fn_8000ECA8("[SLG][SlgArmsAreaCorDiagram] Area in.(no=%d)", k);
             }
         }
-    } else if (M2C_FIELD(self, volatile s32 *, 4) & 2) {
+    } else if (M2C_FIELD(self, volatile s32 *, 4) & 2) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         ((Obj804018F0 *)self)->f1A0 = 0;
         ((Obj804018F0 *)self)->f4 &= ~2;
         fn_8014807C(self, (void *)fn_8019F284(lbl_8056FFBC + 0x64, ((Obj804018F0 *)self)->f194));

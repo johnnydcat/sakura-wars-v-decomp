@@ -197,7 +197,7 @@ if (!(((Obj804037E8 *)self)->f4 & 0x1000)) {
 if (((Obj804037E8 *)self)->f60 == 1) {
 actor = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
 if (actor == NULL) {
-((Obj804037E8 *)self)->f4 = *(volatile u32 *)((u8 *)self + 4) & ~0x10;
+((Obj804037E8 *)self)->f4 = *(volatile u32 *)((u8 *)self + 4) & ~0x10; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 } else if (((u32)((Obj804037E8 *)self)->f68) != M2C_FIELD(actor, u32 *, 0x90)) {
 ((Obj804037E8 *)self)->f4 = *(volatile u32 *)((u8 *)self + 4) & ~0x10;
 fn_8016F954(M2C_FIELD(actor, s32 *, 0x90));
@@ -359,7 +359,7 @@ fn_800B15F8(((s32)((Obj804037E8 *)arg0)->f50),pos);
 }}
 }
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_80170570(S80170570 *arg0, void *arg1);
 void fn_80170570(S80170570 *arg0, void *arg1) {
     typedef struct { QuatA040 p, n; } Hit8;
@@ -1216,7 +1216,7 @@ void fn_801720E0(S80170570 *arg0, void *arg1, void *arg2, void *arg3) {
  fn_8039E28C(mat);fn_8039E544(mat,arg3);fn_8039E9C0(mat,mat,arg0->f70);fn_8039E5C8(arg2,mat,b);
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_801723EC(S80170BC4 *arg0,void *arg1,void *arg2,void *arg3);
 void fn_801723EC(S80170BC4 *arg0,void *arg1,void *arg2,void *arg3){
 void fn_801718B8(S80170BC4 *,void*,void*,void*);

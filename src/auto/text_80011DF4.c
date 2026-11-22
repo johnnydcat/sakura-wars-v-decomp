@@ -808,7 +808,7 @@ void fn_800121FC(s32 arg0) {
     fn_80014264(lbl_8056FCF0, arg0);
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 s32 fn_80012208(void *arg0, s32 arg1) {
  u32 fn_800145BC(char *);
@@ -1051,7 +1051,7 @@ void fn_80012738(Obj803DFC78 *arg0) {
         arg0->fCC = (f32)arg0->f79C;
         arg0->fD0 = 0;
         arg0->fD4 = (f32)arg0->f79C;
-        ((void (*)(s32, s32))fn_803B269C)((s32)arg0->f6C->f0, ((volatile Obj803DFC78 *)arg0)->f79C);
+        ((void (*)(s32, s32))fn_803B269C)((s32)arg0->f6C->f0, ((volatile Obj803DFC78 *)arg0)->f79C); /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         fn_800194D0();
     case 4:
         if (M2C_FIELD(arg0->f6C->f0, s32 *, 0x15C) != 0) {
@@ -1221,7 +1221,7 @@ void fn_80012F2C(S80012F2C *arg0, s32 arg1) {
     arg0->f4C = arg1;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 s32 fn_80012F34(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
 s32 sprintf(char *,const char *,...);
@@ -1313,7 +1313,7 @@ s32 fn_80013128(void *arg0, u32 *table, s32 base, s32 count, u32 key) {
     return mid;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 s32 fn_800131D8(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
 void fn_80013384(void *,s32,s32);
@@ -1395,7 +1395,7 @@ void fn_80013384(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 M2C_UNK fn_800133BC(s32 arg0, s32 arg1) {
     s32 fn_80230D1C(s32);
     if (arg1 < 0) goto done;
@@ -1408,7 +1408,7 @@ done:
 #pragma global_optimizer reset
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 M2C_UNK fn_8001340C(s32 arg0, s32 arg1) {
     s32 fn_80230D1C(s32);
     if (arg1 < 0) goto done;
@@ -1445,7 +1445,7 @@ f32 fn_80013480(s32 arg0, s32 arg1) {
     return (0.0f);
 }
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 s32 fn_80013520(Obj803DFC78 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     void *fn_803B0BC0(void *, s32, s32, s32);
     void *fn_8001787C(s32);
@@ -1576,7 +1576,7 @@ M2C_UNK fn_800137A0(s32 arg0) {
 }
 
 #pragma push
-#pragma scheduling off
+#pragma scheduling off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void fn_8001382C(Obj803DFC78 *arg0, s32 arg1) {
     M2C_UNK fn_803B25D8(s32, s32);
@@ -1830,7 +1830,7 @@ f32 fn_80013D24(s32 arg0, s32 arg1) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_80013DC4(S80013DC4 *arg0, s32 arg1, f32 farg0, f32 farg1) {
 extern const f32 lbl_80570E4C;
 extern const f32 lbl_80570E5C;
@@ -2011,7 +2011,7 @@ for(i=0;i<8;i++) if(!self->slots[i]) { self->index=i; return; }
 }
 
 #pragma cplusplus on
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 extern "C" void fn_80014458(Obj803DFC78 *arg0) {
     void OSPanic(void *, s32, void *, ...);
     s32 fn_8000D7B8(s32);

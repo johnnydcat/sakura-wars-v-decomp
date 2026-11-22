@@ -381,12 +381,12 @@ arg0->f14=0;
 arg0->f18=0;
 arg0->f1C = 0;
 arg0->f20 = 0;
-if(fn_800C4AEC((void*)src)==0) goto fail;
+if(fn_800C4AEC((void*)src)==0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
 arg0->f14 = src;
 if((u32)((Obj803ECAB0 *)src)->f10!=0) {
 u32 i;
 arg0->f18=(void*)fn_8000D7B8((u32)((Obj803ECAB0 *)src)->f10*4);
-if(arg0->f18==0) goto fail;
+if(arg0->f18==0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
 fn_8037EEDC((s32)arg0->f18,0,(u32)((Obj803ECAB0 *)arg0->f14)->f10*4);
 for(i=0,off=0;src=(u8 *)arg0->f14,i<(u32)((Obj803ECAB0 *)src)->f10;off+=4,i++){
 obj=fn_8000D760(0x30);
@@ -397,7 +397,7 @@ if(*(void**)((u8 *)arg0->f18+off)==0) goto fail;
 }
 if((u32)((Obj803ECAB0 *)src)->f18!=0) {
 arg0->f1C = (s32)((void*)fn_8000D7B8((u32)((Obj803ECAB0 *)src)->f18*4));
-if((void *)arg0->f1C==0) goto fail;
+if((void *)arg0->f1C==0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
 fn_8037EEDC(arg0->f1C,0,(u32)((Obj803ECAB0 *)arg0->f14)->f18*4);
 for(arg1=0,off=0;(u32)arg1<(u32)((Obj803ECAB0 *)arg0->f14)->f18;off+=4,arg1++){
 obj=fn_8000D760(0x24);
@@ -478,19 +478,19 @@ s32 p;
 if(M2C_FIELD(arg1,u32*,0x30)!=0) {
 p=fn_8000D7B8(M2C_FIELD(arg1,u32*,0x30)*8);
 ((Obj803ECA68 *)arg0)->f1C=p;
-if(p==0) goto fail;
+if(p==0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
 fn_8037EEDC(p,0,M2C_FIELD(arg1,u32*,0x30)*8);
 p=fn_8000D7B8(M2C_FIELD(arg1,u32*,0x30)*4);
 ((Obj803ECA68 *)arg0)->f20=p;
-if(p==0) goto fail;
+if(p==0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
 fn_8037EEDC(p,0,M2C_FIELD(arg1,u32*,0x30)*4);
 p=fn_8000D7B8(M2C_FIELD(arg1,u32*,0x30)*4);
 ((Obj803ECA68 *)arg0)->f24=p;
-if(p==0) goto fail;
+if(p==0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
 fn_8037EEDC(p,0,M2C_FIELD(arg1,u32*,0x30)*4);
 p=fn_8000D7B8(M2C_FIELD(arg1,u32*,0x30)*8);
 ((Obj803ECA68 *)arg0)->f2C = (void *)p;
-if(p==0) goto fail;
+if(p==0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
 fn_8037EEDC(p,0,M2C_FIELD(arg1,u32*,0x30)*8);
 }
 return arg0;
@@ -973,7 +973,7 @@ void *obj;
 ((Obj803ECA5C *)arg0)->f20=-1;
 if((u32)((Obj803ECAB0 *)arg1)->f14!=0) {
 ((Obj803ECA5C *)arg0)->f18=(void*)fn_8000D7B8((u32)((Obj803ECAB0 *)arg1)->f14*4);
-if(((Obj803ECA5C *)arg0)->f18==0) goto fail;
+if(((Obj803ECA5C *)arg0)->f18==0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
 fn_8037EEDC((s32)((Obj803ECA5C *)arg0)->f18,0,(u32)((Obj803ECAB0 *)((Obj803ECA5C *)arg0)->f14)->f14*4);
 for(i=0,off=0;arg1=((Obj803ECA5C *)arg0)->f14,i<(u32)((Obj803ECAB0 *)arg1)->f14;off+=4,i++){
 obj=fn_8000D760(0x18);
@@ -986,7 +986,7 @@ if((u32)((Obj803ECAB0 *)arg1)->f1C!=0) {
 u32 j;
 s32 offset;
 ((Obj803ECA5C *)arg0)->f1C = (s32)((void*)fn_8000D7B8((u32)((Obj803ECAB0 *)arg1)->f1C*4));
-if((void *)((Obj803ECA5C *)arg0)->f1C==0) goto fail;
+if((void *)((Obj803ECA5C *)arg0)->f1C==0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
 fn_8037EEDC(((Obj803ECA5C *)arg0)->f1C,0,(u32)((Obj803ECAB0 *)((Obj803ECA5C *)arg0)->f14)->f1C*4);
 for(j=0,offset=0;j<(u32)((Obj803ECAB0 *)((Obj803ECA5C *)arg0)->f14)->f1C;offset+=4,j++){
 obj=fn_8000D760(0x1c);
@@ -1093,7 +1093,7 @@ arg0->f14=arg1;
 arg0->f18=0;
 if(M2C_FIELD(arg1,u32*,0x20)!=0) {
 arg0->f18=(void*)fn_8000D7B8(M2C_FIELD(arg1,u32*,0x20)*4);
-if(arg0->f18==0) goto fail;
+if(arg0->f18==0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
 fn_8037EEDC((s32)arg0->f18,0,(u32)((Obj803ECAB0 *)arg0->f14)->f20*4);
 for(i=0,off=0;i<(u32)((Obj803ECAB0 *)arg0->f14)->f20;off+=4,i++){
 obj=fn_8000D760(0x18);

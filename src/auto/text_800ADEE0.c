@@ -284,7 +284,7 @@ extern "C" void fn_800AE0E4(Obj803EC290 *arg0) {
 }
 
 #pragma cplusplus off
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_800AE144(Obj803EC290 *arg0) {
 M2C_UNK fn_8039E28C();

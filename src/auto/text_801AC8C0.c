@@ -524,7 +524,7 @@ void fn_801ACBC8(void *arg0) {
 }
 
 #pragma push
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void fn_801ACBDC(void *arg0) {
  s32 fn_801887C4(void);
@@ -645,7 +645,7 @@ void fn_801ACEB4(Obj80406808 *arg0, void *arg1) {
 }
 
 #pragma push
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 s32 fn_801ACF80(Obj80406808 *arg0);
 
 s32 fn_801ACF80(Obj80406808 *arg0) {
@@ -878,7 +878,7 @@ static inline s32 StageListIndexOf_801AD3F0(u32 *list, u32 n, u32 key) {
 
     return -1;
 }
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 extern "C" void fn_801AD3F0(Obj804067B8 *arg0, s32 arg1) {
     typedef struct { f32 x, y, z, w; } V4b;
     M2C_UNK fn_801AB88C(void *, s32);

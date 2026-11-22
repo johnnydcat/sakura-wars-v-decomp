@@ -220,14 +220,14 @@ extern "C" void fn_801FED8C(void *arg0) {
     if ((M2C_FIELD(M2C_FIELD(lbl_8043B948, void **, 4), u32 *, 0x4C) & 0x200)
         && (M2C_FIELD(M2C_FIELD(lbl_8043B948, void **, 4), u32 *, 0x54) & 0x400)) {
         M2C_FIELD(M2C_FIELD(((Obj80409E90 *)self)->f88, CriSub801FED8C**, 0x38), s32 *, 0x48) =
-            (s32) ((u32) __cntlzw(M2C_FIELD(M2C_FIELD(((Obj80409E90 *)self)->f88, CriSub801FED8C* volatile *, 0x38), s32 *, 0x48)) >> 5);
+            (s32) ((u32) __cntlzw(M2C_FIELD(M2C_FIELD(((Obj80409E90 *)self)->f88, CriSub801FED8C* volatile *, 0x38), s32 *, 0x48)) >> 5); /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         M2C_FIELD(M2C_FIELD(((Obj80409E90 *)self)->f88, CriSub801FED8C**, 0x38), s32 *, 0x4C) =
             M2C_FIELD(M2C_FIELD(((Obj80409E90 *)self)->f88, CriSub801FED8C* volatile *, 0x38), s32 *, 0x48);
     }
     if ((M2C_FIELD(((Obj80409E90 *)self)->f88, u32 *, 0x18) & 0xEF08000) == 0xEF08000) {
         return;
     }
-    if (M2C_FIELD(M2C_FIELD(((Obj80409E90 *)self)->f88, CriSub801FED8C* volatile *, 0x38), u32 *, 0x48) == 0) {
+    if (M2C_FIELD(M2C_FIELD(((Obj80409E90 *)self)->f88, CriSub801FED8C* volatile *, 0x38), u32 *, 0x48) == 0) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         return;
     }
     M2C_FIELD(M2C_FIELD(((Obj80409E90 *)self)->f88, CriSub801FED8C**, 0x38), s32 *, 0x28) = (s32) M2C_FIELD(lbl_8043B948, void **, 4);

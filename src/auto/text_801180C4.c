@@ -546,7 +546,7 @@ case 148: Actor_Call19C8(p,6); break;
  }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_801188CC(Obj803FCF20 *arg0, s32 arg1) {
 M2C_UNK fn_801C0370(s32);
@@ -727,7 +727,7 @@ inline s32 GetParam_80118D18(S_GetParamStr_80118D18_801180C4 *obj, s32 id) {
     return 0;
 }
 
-#pragma opt_lifetimes off
+#pragma opt_lifetimes off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void fn_80118D18(Obj803FCDF4 *arg0) {
     extern void *lbl_8056FF40;

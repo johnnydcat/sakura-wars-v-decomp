@@ -799,7 +799,7 @@ arg0->f80=(s32)fn_80189F14(arg0,0xBBC,5,0);
 }
 
 #pragma cplusplus on
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 extern "C" void fn_80189900(Obj80405360 *arg0) {
 void *fn_801B3780(void*,s32,s32,s32,s32);
 M2C_UNK fn_8039EA48(s32,s32,s32,s32,s32);
@@ -867,7 +867,7 @@ extern "C" void fn_80189BD0(Obj80405360 *arg0) {
     Actor_fn_801B3A84(arg0->f4C, arg0->f6C);
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 extern "C" void fn_80189C38(Obj80405360 *arg0) {
 struct Sub14Vt { u8 pad[4]; virtual void v00()=0; virtual void v01()=0; virtual void v02()=0; virtual void v03(s32,s32)=0; };
 void fn_8019C7D0(void *, s32, s32);

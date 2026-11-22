@@ -333,7 +333,7 @@ typedef struct T_fn_8001F974_p_2 T_fn_8001F974_p_2;
 struct T_fn_8001F974_q_2 { T_fn_8001F974_q_2_MEMBERS };
 #define T_fn_8001F974_p_2_MEMBERS \
     u8 p0[0x14]; \
-    volatile u32 f14;
+    volatile u32 f14; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 struct T_fn_8001F974_p_2 { T_fn_8001F974_p_2_MEMBERS };
 const f32 lbl_803B78E8[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
 
@@ -1595,7 +1595,7 @@ void fn_80020FC8(Obj803E5160 *arg0,s8 arg1) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_800210EC(Obj803E5160 *arg0);
 void fn_800210EC(Obj803E5160 *arg0) {
  void fn_800211C4(Obj803E5160 *);
@@ -1648,7 +1648,7 @@ s32 fn_80021234(Obj803E5160 *arg0) {
     return arg0->fCC;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_8002128C(Obj803E5160 *arg0, void *arg1) {
     extern s32 lbl_805709A0;
@@ -1751,7 +1751,7 @@ void fn_8002128C(Obj803E5160 *arg0, void *arg1) {
     if (((T_fn_8001F808_obj *)((Obj803E5160 *)arg0)->f94)->f80 == 8) ((T_fn_80020754_arg2 *)((Obj803E5160 *)arg0)->fBC)->f48++;
 }
 
-#pragma global_optimizer on
+#pragma global_optimizer on /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_80021654(Obj803E5160 *arg0, void *arg1) {
 extern s32 lbl_805709A0;

@@ -1256,7 +1256,7 @@ void fn_8006E780(Obj803E79AC *arg0) {
  if(p) o=M2C_FIELD(p,void**,0xb8);
  p=arg0->f38;
  if(M2C_FIELD(p,void**,8)!=arg0) return;
- q=arg0; if(Zero6E780().v) q=arg0;
+ q=arg0; if(Zero6E780().v) q=arg0; /* hack: opaque constant keeps the frontend from folding this; no natural form found */
  { void *win=q->f38;
  s32 x=M2C_FIELD(win,s32*,0x18)+M2C_FIELD(win,s32*,0xc)*0x14;
  ps->y=M2C_FIELD(win,s32*,0x1c); ps->x=x; }

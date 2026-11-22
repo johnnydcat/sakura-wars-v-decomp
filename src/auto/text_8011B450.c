@@ -619,7 +619,7 @@ EffectMatrix34 matrix;EffectStep232D4 desc2; Vec4 directionA,directionB; UnkVec4
 void *effect; S8011BAE4_lead *lead; S8011BAE4_node *node; u32 n; void **actors; u8 *slot; void *owner; u32 i; u32 total;
 void *effect2; S_ActorSubResFDC48_8011B450 *owner2; u32 n2; u8 *slot2; void **actors2; u32 i2;
 s32 resource,check; f32 b2,c2,d2,f2,e2,a2; f32 c,d,e,f,g,h,b,a;
-if(event==44)goto case44;if(event==45)goto case45;if(event==46)goto case46;if(event==47)goto case47;if(event==48)goto case48;if(event==49)goto case49;return;
+if(event==44)goto case44;if(event==45)goto case45;if(event==46)goto case46;if(event==47)goto case47;if(event==48)goto case48;if(event==49)goto case49;return; /* goto ladder: a switch compiles to a different compare sequence */
 case44:
 resource=ActorSubResFDC48(self->f4C,0x43);
 fn_801B3700(self->f4C,resource,0x2710,0);

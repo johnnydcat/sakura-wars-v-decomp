@@ -1006,7 +1006,7 @@ fn_8001788C(arg0,(void *)(lbl_803BA020+0x94));
 #pragma cplusplus on
 extern "C" M2C_UNK __ptmf_test(s32);
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 extern "C" void fn_800D6068(s32 arg0) {
 
     extern Triple lbl_803ED228;

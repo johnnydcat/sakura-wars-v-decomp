@@ -317,7 +317,7 @@ s32 v;
 s32 i;
 u32 bits;
 DelObj4 *owned;
-if(!(((volatile Obj803F7748 *)arg0)->f4&0x40000000)) {
+if(!(((volatile Obj803F7748 *)arg0)->f4&0x40000000)) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 switch(arg0->f34) {
 case 1:
 p=fn_8001BB14(0xD0);
@@ -384,7 +384,7 @@ fn_8000FC40();
 
 #pragma cplusplus reset
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_800EB1A4(void *arg0) {
     extern void *lbl_805709A0;

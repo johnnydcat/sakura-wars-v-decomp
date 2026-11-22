@@ -385,7 +385,7 @@ void fn_8011DB8C(void *arg0) {
     fn_8018CC3C(arg0);
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_8011DB90(Obj803FD780 *arg0,s32 arg1) {
 M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
@@ -490,7 +490,7 @@ static inline s32 GetRes_8011DEB4(void *owner,s32 id,u32 k) {
     return 0;
 }
 
-#pragma opt_lifetimes off
+#pragma opt_lifetimes off /* hack: needed for the target's code (pmin-verified); no natural form found */
 extern "C" M2C_UNK fn_8011DEB4(s32 arg0,s32 event) {
 void *fn_8001787C(s32);
 s32 fn_8001B6A0(void*,s32,s32,s32,s32);
@@ -872,7 +872,7 @@ extern "C" void fn_8011EFA0(void *arg0) {
 }
 
 #pragma cplusplus reset
-#pragma fp_contract off
+#pragma fp_contract off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void fn_8011F04C(Obj803FD698 *arg0) {
 s32 fn_801C113C(void *);

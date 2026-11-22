@@ -494,7 +494,7 @@ void fn_802947B0(void) {
     M2C_UNK fn_80293760(void *);
     M2C_UNK fn_80293A60();
     M2C_UNK fn_8035DAD0(M2C_UNK);
-    register f32 var_f1;
+    f32 var_f1;
     
     u8 *p;
 
@@ -517,7 +517,7 @@ void fn_802947B0(void) {
         }
     }
     if (M2C_FIELD(p, s32 *, 0x50) > 0) {
-        M2C_FIELD(p, s32 *, 0x50) = M2C_FIELD(p, volatile s32 *, 0x50) - 1;
+        M2C_FIELD(p, s32 *, 0x50) = M2C_FIELD(p, volatile s32 *, 0x50) - 1; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
     }
 }
 

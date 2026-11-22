@@ -233,7 +233,7 @@ s32 fn_8014B7F0(Obj80401BF0 *arg0) {
     return fn_8000FC40(v);
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 s32 fn_8014B810(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 fn_8000D760(s32);
     s32 fn_8000D7B8(s32);

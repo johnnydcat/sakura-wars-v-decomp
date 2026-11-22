@@ -253,7 +253,7 @@ success=0;fn_8009429C(arg0,&success);return;
 }
 
 #pragma cplusplus on
-#pragma opt_propagation off
+#pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma opt_lifetimes off
 extern "C" void fn_802137F0(Obj8040B4C8 *arg0) {
 void *fn_800D9724(void);s32 fn_800D9760(void);void *fn_8001787C(s32);
@@ -335,7 +335,7 @@ void *lbl_8040B4C8[0x4] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)fn_8
 #pragma opt_propagation reset
 #pragma cplusplus off
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 s32 fn_80213CA4(S80213CA4 *arg0, s32 arg1) {
 s32 fn_800A6B18();
 s32 fn_800A3494(s32,void*,s32);
@@ -399,7 +399,7 @@ s32 fn_80213EA0(void) {
     return temp_r31 + fn_801D3580(temp_r30, 2);
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 s32 fn_80213EF4(S80213CA4 *arg0, s32 arg1) {
 s32 fn_800A6B18();
 s32 fn_800A3458(s32,void*,s32);

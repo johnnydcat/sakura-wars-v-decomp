@@ -10,7 +10,7 @@
 typedef struct S80293280 { S80293280_MEMBERS } S80293280;
 
 void fn_80293280(S80293280 *arg0, void *arg1) {
-volatile s32 sp10,spC,sp8;
+volatile s32 sp10,spC,sp8; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 s32 b,a,c;
 a=M2C_FIELD(arg1,s32 *,4);
 b=M2C_FIELD(arg1,s32 *,8);

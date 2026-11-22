@@ -394,7 +394,7 @@ void fn_80129258(void) {
     fn_8018CC3C();
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 M2C_UNK fn_8012925C(Obj803FE4A0 *arg0, s32 arg1) {
     M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
     extern M2C_UNK lbl_8056FF88;

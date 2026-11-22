@@ -562,11 +562,11 @@ void fn_800BCF58(S800BCF58 *arg0) {
 }
 
 M2C_UNK fn_800BCF68(Obj803EC7C0 *arg0) {
-if (((volatile Obj803EC7C0 *)arg0)->f4 & 0x4000) {
+if (((volatile Obj803EC7C0 *)arg0)->f4 & 0x4000) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 arg0->f4 &= ~0x4000;
 fn_800BDB70();
 }
-if (((volatile Obj803EC7C0 *)arg0)->f4 & 0x2000) {
+if (((volatile Obj803EC7C0 *)arg0)->f4 & 0x2000) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 void *p = arg0->f108;
 arg0->f4 &= ~0x2000;
 fn_800B9C4C(p);

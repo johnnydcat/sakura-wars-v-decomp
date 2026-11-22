@@ -156,7 +156,7 @@ void fn_801539C8(Obj80402370 *arg0) {
     s32 v;
     s32 idx;
 
-    if ((arg0->f4 & 0x40000000) || M2C_FIELD(arg0, volatile s32 *, 0x4C) == 8) {
+    if ((arg0->f4 & 0x40000000) || M2C_FIELD(arg0, volatile s32 *, 0x4C) == 8) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         return;
     }
     switch (flag = 0, arg0->f4C) {
@@ -258,7 +258,7 @@ fn_8014B5B4(arg0);
 void fn_80153D84(Obj80402370 *arg0) {
     s32 off;
     u32 i;
-    if ((arg0->f4 & 0x40000000) || arg0->f4C == 8 || M2C_FIELD(arg0, volatile s32 *, 0x4C) == 0) return;
+    if ((arg0->f4 & 0x40000000) || arg0->f4C == 8 || M2C_FIELD(arg0, volatile s32 *, 0x4C) == 0) return; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
     fn_8014B6A0();
     for (i = 0, off = 0; i < arg0->f1A0; off += 4, i++) {
         if (M2C_FIELD((u8 *)arg0->f334 + off, s32 *, 0) != 0) {
@@ -269,11 +269,11 @@ void fn_80153D84(Obj80402370 *arg0) {
 
 void fn_80153E1C(Obj80402370 *arg0) {
 M2C_UNK fn_8014B7F0();
-if ((arg0->f4&0x40000000) || arg0->f4C==8 || M2C_FIELD(arg0,volatile s32 *,0x4c)==0) return;
+if ((arg0->f4&0x40000000) || arg0->f4C==8 || M2C_FIELD(arg0,volatile s32 *,0x4c)==0) return; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 fn_8014B7F0();
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_80153E4C(Obj80402370 *arg0,s32 arg1){
 void fn_80154E14(Obj80402370 *);void fn_80155084(Obj80402370 *);
 void fn_80165394(void*,s32,s32,s32,f32,f32);
@@ -330,7 +330,7 @@ arg0->f338=next;arg0->f33C=fn_80381588(next);
 }
 #pragma global_optimizer reset
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_801541F8(void *arg0, s32 arg1) {
     typedef struct Motion801541F8 {
         s32 type;

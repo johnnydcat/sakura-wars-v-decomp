@@ -371,7 +371,7 @@ void *temp_r3_2;
         }
         manager=lbl_8056FFBC;
 temp_r3_2 = ((S_ManagerBusyFB44C_800FAF68 *)manager)->f68;
-        if (temp_r3_2 == NULL || M2C_FIELD(temp_r3_2,s32 *,0x94) >= 0x3E8 || ((S_ManagerBusyFB44C_800FAF68 *)manager)->f10 == 3) goto reset;
+        if (temp_r3_2 == NULL || M2C_FIELD(temp_r3_2,s32 *,0x94) >= 0x3E8 || ((S_ManagerBusyFB44C_800FAF68 *)manager)->f10 == 3) goto reset; /* goto ladder: a switch compiles to a different compare sequence */
 {
             var_r3_2 = ManagerBusyFB44C(manager);
             if (var_r3_2 == 0) goto animate;

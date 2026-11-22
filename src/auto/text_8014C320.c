@@ -289,7 +289,7 @@ switch (arg1) {
 case 0x16:
 if (arg0->f4C != 1) {
 flag = 0;
-temp = M2C_FIELD(arg0, volatile u32 *, 0x4C);
+temp = M2C_FIELD(arg0, volatile u32 *, 0x4C); /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 if (temp >= 1 && temp <= 15) flag = 1;
 if (flag) {
 arg0->f4 |= 8;
@@ -299,7 +299,7 @@ fn_8014DAE0(arg0);
 break;
 case 0x19:
 if (arg0->f4 & 8) {
-((volatile Obj80401CA0 *)arg0)->f4 &= ~8u;
+((volatile Obj80401CA0 *)arg0)->f4 &= ~8u; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 arg0->f1E8 = -1;
 arg0->f4C = 2;
 arg0->f54 = 0.0f;
@@ -831,7 +831,7 @@ static inline Rec8014 *findRecOwner8014(void *owner, s32 key) {
 }
 static inline u32 countRecOwner8014(void *owner,s32 key) { Rec8014 *r=findRecOwner8014(owner,key); return r ? r->count : 0; }
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 extern "C" void fn_8014D63C(Obj80401CA0 *arg0, s32 arg1) {
     extern void *lbl_8056FFBC;
     extern void *lbl_8056FF68;
@@ -1058,7 +1058,7 @@ cursor+=4;
 }while(i<8);
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 s32 fn_8014DD94(Obj80401CA0 *arg0,s32 arg1);
 s32 fn_8014DD94(Obj80401CA0 *arg0,s32 arg1) {
 s32 fn_8014E7C0(Obj80401CA0 *); M2C_UNK fn_800B8A9C(void*,s32); M2C_UNK fn_80165600(void*,s32,f32); M2C_UNK fn_801A1818(s32,s32,s32,s32,f32);
@@ -1085,7 +1085,7 @@ fn_801A1818(5,0,1,-1,0.0f);return arg0->f50;
 }
 
 #pragma push
-#pragma global_optimizer on
+#pragma global_optimizer on /* hack: the target is optimizer-off code here; no natural form found */
 s32 fn_8014DF38(void *arg0);
 s32 fn_8014DF38(void *arg0) {
 M2C_UNK fn_801654C8(void*,s32,s32,f32,f32,f32);
@@ -1155,7 +1155,7 @@ return 1;
 }
 #pragma pop
 
-#pragma global_optimizer on
+#pragma global_optimizer on /* hack: the target is optimizer-off code here; no natural form found */
 void fn_8014E30C(void *arg0);
 void fn_8014E30C(void *arg0) {
  s32 fn_8014E7C0(Obj80401CA0 *);
@@ -1172,14 +1172,14 @@ void fn_8014E30C(void *arg0) {
  s32 i;
  f32 zero, duration;
 
- if ((u32)(state - 3) <= 4U) goto body;
+ if ((u32)(state - 3) > 4U) {
  if ((u32)(state - 1) > 1U) {
   if (state != 0) return;
  } else {
   fn_8014BF38(arg0, (s32)(lbl_803BFDF0 + 0x141));
   return;
  }
-body:
+}
  count = fn_8014E7C0(arg0);
  duration = 1.0f;
  zero = 0.0f;

@@ -325,7 +325,7 @@ extern "C" s32 fn_8001A024(void*,f32);
 extern "C" void fn_8001AC78(void*,s32,s32,s32,s32,s32);
 
 extern "C" void fn_801A6D88(Obj80406490 *);
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 extern "C" void fn_801A6BC8(Obj80406490 *arg0,s32 arg1) {
 extern void *lbl_8056FFBC;
 

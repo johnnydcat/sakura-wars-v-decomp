@@ -250,7 +250,7 @@ void fn_8013E3C8(void) {
     fn_80192CA0();
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_8013E3CC(Obj80400BA8 *arg0) {
 M2C_UNK fn_8039EBA4(void *); M2C_UNK fn_8039E270(void *,void *); M2C_UNK fn_801B2D98(s32,s32,s32);

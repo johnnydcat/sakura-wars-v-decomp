@@ -570,7 +570,7 @@ if(distance<best) { best=distance; arg0->f68=index; }
 }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_801F7FE8(Obj80409738 *arg0){
  s32 fn_801E7ABC(s32);
@@ -579,10 +579,10 @@ void fn_801F7FE8(Obj80409738 *arg0){
  f32 fn_803A10FC(f32*,f32*);
  extern const f32 lbl_803C7AF8[];
  
- f32 a[4],b[4],c[4]; f32 dist,best; s32 mode; const f32 *table=lbl_803C7AF8; s32 n; const f32 *p; s32 i; const f32 *entry; s32 offset; f32 w,y,x,z; f32 px,pz; volatile f32 *cp;
+ f32 a[4],b[4],c[4]; f32 dist,best; s32 mode; const f32 *table=lbl_803C7AF8; s32 n; const f32 *p; s32 i; const f32 *entry; s32 offset; f32 w,y,x,z; f32 px,pz; f32 *cp;
  mode=fn_801E7ABC(M2C_FIELD(arg0->f34,s32*,0x34));
  best=10000.0f;
- if(mode==0)goto stage0;
+ if(mode==0)goto stage0; /* goto ladder: a switch compiles to a different compare sequence */
  if(mode==1)goto stage1;
  if(mode==2)goto stage2;
  if(mode==3)goto stage3;
@@ -609,7 +609,7 @@ void fn_801F7FE8(Obj80409738 *arg0){
  dist=fn_80377728((u8*)arg0+0x3C,b);
  if(fn_803A10FC(a,c)>=-0.9f && dist<best){best=dist;arg0->f68=i;}
  }
- if(mode==3)goto adjust3;
+ if(mode==3)goto adjust3; /* goto ladder: a switch compiles to a different compare sequence */
  if(mode==5)goto adjust5;
  goto adjusted;
  adjust3: {if(arg0->f60!=7 && arg0->f68==13)arg0->f68=11;}

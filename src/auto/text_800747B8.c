@@ -182,8 +182,8 @@ extern "C" void fn_80074A1C(Obj803E83A8 *arg0) {
     struct Vtx { f32 x, y, z, u, v; u32 color; };
     u8 state[0x18];
     f32 w, h, sw, sh, x, y;
-    register void *screen;
-    register void *p;
+    void *screen;
+    void *p;
     VChild *child;
     if (arg0->fA0 <= 0.0f) {
         child = ((VChild *)arg0->f94);
@@ -213,7 +213,7 @@ extern "C" void fn_80074A1C(Obj803E83A8 *arg0) {
         tv = h / h;
         bottom = py + h / sh;
         zero = 0.0f;
-        register unsigned color = ((s32)arg0->fA0 << 24) | 0xFFFFFF;
+        unsigned color = ((s32)arg0->fA0 << 24) | 0xFFFFFF;
         vtx[0].x = px;
         vtx[0].y = py;
         vtx[0].z = zero;

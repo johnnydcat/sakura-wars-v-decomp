@@ -353,7 +353,7 @@ void fn_8019B1C4(void);
 
 void fn_8019B20C(void);
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 extern void *lbl_80405F50[20];
 
@@ -458,7 +458,7 @@ void fn_8019B844(void *arg0) {
 }
 
 #pragma push
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void fn_8019B858(Obj80405F50 *arg0) {
     void fn_800E2288(void);

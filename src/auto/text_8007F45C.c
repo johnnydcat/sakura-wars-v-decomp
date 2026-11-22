@@ -344,7 +344,7 @@ s32 fn_8007FAB4(void *arg0) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_8007FB18(void *arg0,s32 arg1) {
 void *fn_8007F9D4(void *,s32); void *fn_8007FA0C(void *,void *,s32);
 void fn_8007FCE8(void *,void *); void fn_8007FCF0(void *); void *memcpy(void *,const void *,u32);
@@ -579,7 +579,7 @@ void fn_800805CC(S8007F7F8 *arg0) {
  if(node->f4&0x80000000)return;
  fn_8007FB18(arg0,arg0->f3C!=0);
  for(node=fn_8007F9D4(arg0,arg0->f44);node;node=fn_8007FA0C(arg0,node,arg0->f44)){
- if(((volatile T8007F8AC_node *)node)->f4&0x8000){
+ if(((volatile T8007F8AC_node *)node)->f4&0x8000){ /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
  node->f4|=0x4000;
  switch(arg0->f34){
  case 0:fn_80094904(arg0,node,0x1061005);break;

@@ -266,7 +266,7 @@ break;
 }
 }
 
-#pragma opt_unroll_loops off
+#pragma opt_unroll_loops off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma push
 #pragma opt_propagation off
 
@@ -626,7 +626,7 @@ void fn_80093DC0(Obj8040A078 *arg0, s32 arg1) {
     }
 }
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void fn_80093E54(void *self) {
 s32 fn_80094D18(void*);
@@ -648,11 +648,8 @@ s32 len;
 T80095428_prev *obj;
 u8 flags;
 if(fn_80094D18(arg0))return;
-if(((Obj8040A078 *)arg0)->f5C==0)goto idle;
-if(((Obj8040A078 *)arg0)->f5C==1)goto next;
-if(((Obj8040A078 *)arg0)->f5C==2)goto run;
-return;
-idle:
+switch (((Obj8040A078 *)arg0)->f5C) {
+case 0: idle:
 for(;;){
 stateFlags=((Obj8040A078 *)arg0)->f4&0xdfffffff;
 node=((Obj8040A078 *)arg0)->f60;
@@ -670,7 +667,7 @@ node=(u8*)fn_800952A0((s32)self);
 ((Obj8040A078 *)arg0)->f60=node;
 }
 goto lookup;
-next:
+case 1: next:
 for(;;){
 stateFlags=((Obj8040A078 *)arg0)->f4|0x20000000;
 node=((Obj8040A078 *)arg0)->f60;
@@ -721,7 +718,7 @@ node=((Obj8040A078 *)arg0)->f60;
 ((Obj8040A078 *)arg0)->f54=((S80093BC4 *)node)->f24;
 ((Obj8040A078 *)arg0)->f58=((S80093BC4 *)node)->f28;
 ((S80093BC4 *)node)->f40|=0x10;
-run:
+case 2:
 ((Obj8040A078 *)arg0)->f5C=2;
 ((Obj8040A078 *)arg0)->f4|=0xa0000000;
 ((Obj8040A078 *)arg0)->f64=((Obj8040A078 *)arg0)->f60;
@@ -781,7 +778,8 @@ goto idle;
 }
 ((Obj8040A078 *)arg0)->f64=0;
 }
-#pragma opt_common_subs on
+}
+#pragma opt_common_subs on /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void fn_8009429C(T8009429C_arg0 *arg0, s32 *arg1) {
     arg0->f90 = (u8) (arg0->f90 | 0x80);

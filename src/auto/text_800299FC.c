@@ -147,7 +147,7 @@ f32 fn_80022DB8(void *arg0, u32 arg1);
 
 void fn_800233D8(void);
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void *fn_800299FC(Obj803E5420 *arg0,void *arg1,M2C_UNK arg2,M2C_UNK arg3) {
 void fn_8002A190(Obj803E5420 *,s32);
 s32 fn_8037D2CC(s32,s32,s32);
@@ -332,7 +332,7 @@ void fn_80029CDC(Obj803E5420 *arg0, void *arg1, f32 arg2) {
         t = fn_80377728(m78, m68);
         f = (f32)-(t - arg0->f44);
         arg0->f38 = f;
-        f = (f32)(f64)f;
+        f = (f32)(f64)f; /* hack: the second definition keeps this value its own variable web (register allocation); no natural form found */
         v = f - 2.0f * arg0->f44;
         arg0->f3C = v;
         if (ABDA_SWAP32(arg0->f2C->f4) == 0) {
@@ -394,7 +394,7 @@ void fn_80029CDC(Obj803E5420 *arg0, void *arg1, f32 arg2) {
     arg0->f0 |= 0x40000000;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_8002A190(Obj803E5420 *arg0, s32 arg1);
 void fn_8002A190(Obj803E5420 *arg0, s32 arg1) {
 
@@ -422,7 +422,7 @@ M2C_FIELD(state,f32 *,0x5c)=(M2C_FIELD(state,f32 *,0x58)-M2C_FIELD(state,f32 *,0
 }
 M2C_FIELD(state,f32 *,0x50)=M2C_FIELD(state,f32 *,0x54);
 }
-#pragma global_optimizer on
+#pragma global_optimizer on /* hack: the target is optimizer-off code here; no natural form found */
 
 M2C_UNK fn_8002A31C(Obj803E5460 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *fn_80022978();
@@ -474,7 +474,7 @@ void fn_8002A420(Obj803E5460 *arg0) {
     }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void *fn_8002A4B8(Obj803E54A0 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
  void *fn_8001FE80(void *,s32);
  

@@ -142,7 +142,7 @@ void *fn_80115808(Obj803FC858 *arg0) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_80115860(Obj803FC858 *arg0) {
 M2C_UNK fn_803ABC68(void *);

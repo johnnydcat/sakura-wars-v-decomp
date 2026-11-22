@@ -262,7 +262,7 @@ s32 fn_80071328(Obj803E7F80 *arg0, u32 *arg1) {
     for (j = 0; j < hdr[1]; j++) {
         ((s32 *)(ent + n))[j] = off;
         len = M2C_FIELD(arg0, u8 ***, 0xA4)[j] != NULL ? M2C_FIELD(M2C_FIELD(arg0, u8 ***, 0xA4)[j], s32 *, 4) : 0;
-        src = ((u8 * volatile *)M2C_FIELD(arg0, u8 ***, 0xA4))[j];
+        src = ((u8 * *)M2C_FIELD(arg0, u8 ***, 0xA4))[j];
         src = src != NULL ? src + 0xC : (u8 *)lbl_8056FC10;
         fn_8037EDD0((u8 *)hdr + off, src, len + 1);
         off += (((u8 **)arg0->fA4)[j] != NULL ? M2C_FIELD(((u8 **)arg0->fA4)[j], s32 *, 4) : 0) + 1;

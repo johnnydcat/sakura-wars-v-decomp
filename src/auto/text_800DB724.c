@@ -518,7 +518,7 @@ void fn_800DBD68(Obj803ED770 *arg0) {
         arg0->f4C++;
         break;
     case 1:
-        if (M2C_FIELD(arg0->f54, volatile u32 *, 4) & 0x20000000) {
+        if (M2C_FIELD(arg0->f54, volatile u32 *, 4) & 0x20000000) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
             M2C_FIELD(arg0->f54, u32 *, 4) |= 0x10000000;
             arg0->f4C = 10;
         }
@@ -818,7 +818,7 @@ break;
 case 1:
 p=arg0->f60;
 if((bool)(((Obj803EDC10 *)p)->f4&0x20000000)) {
-((volatile Obj803EDC10 *)p)->f4|=0x10000000;
+((volatile Obj803EDC10 *)p)->f4|=0x10000000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 arg0->f4C++;
 }
 break;

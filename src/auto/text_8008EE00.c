@@ -68,7 +68,7 @@ extern "C" M2C_UNK fn_80017884(void *);
 extern "C" M2C_UNK fn_80093D04(void *, s32);
 #pragma cplusplus reset
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_8008EE00(s32 *arg0,u32 arg1,...) {
 
 void *__va_arg(va_list,s32);
@@ -89,7 +89,7 @@ u32 flag;
 s32 len,result,index;
 void *ref,*copy;
 if(arg1<=3) goto small;
-if((s32)arg1==4) goto type4;
+if((s32)arg1==4) goto type4; /* goto ladder: a switch compiles to a different compare sequence */
 if((s32)arg1==6) goto type6;
 if((s32)arg1==7) goto type7;
 if((s32)arg1==8) goto type8;

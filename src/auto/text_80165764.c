@@ -433,7 +433,7 @@ void fn_8016615C(void) {
     }
 }
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 s32 fn_801661D0(s32 arg0) { void *mgr=lbl_8056FF88; void *sub; void *obj; u32 flags; sub=mgr?M2C_FIELD(mgr,void**,0x90):NULL; if(sub==NULL) return 0; sub=mgr?M2C_FIELD(lbl_8056FF88,void**,0x90):NULL; obj=*(void**)((u8*)sub+arg0*4+0x5C); if(obj==NULL) return 0; flags=M2C_FIELD(obj,u32*,4); return (flags & 0x40000000)?0:(flags & 0x20000000); }
 

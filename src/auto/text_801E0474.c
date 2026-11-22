@@ -267,7 +267,7 @@ case 0:break;
 }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_801E0874(void *arg0) {
 s32 fn_80095D1C(s32);
 s32 fn_802065C0(void *);
@@ -352,7 +352,7 @@ p->fF0|=0x80000000;
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_801E0C38(Obj804087E0 *arg0,s32 arg1){
 s32 fn_801E0EAC(Obj804087E0 *);
 void *p;
@@ -613,7 +613,7 @@ void fn_801E1488(Obj804087E0 *arg0, s32 arg1) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_801E14B0(Obj804087E0 *arg0) {
 s32 fn_80010D10(void);s32 fn_80095D1C(s32);
 s32 fn_801E2234(Obj804087E0 *);void fn_801E2260(Obj804087E0 *,f32);
@@ -674,7 +674,7 @@ block_8:
             fn_801E1F7C(arg0, 0, 0x16, 1);
         }
         temp_r0 = arg0->fBC;
-        if(temp_r0==0) goto hands;
+        if(temp_r0==0) goto hands; /* goto ladder: a switch compiles to a different compare sequence */
         if(temp_r0==3) goto hands;
         if(temp_r0==5) goto state5;
         if(temp_r0==6) goto state6;
@@ -769,7 +769,7 @@ tick:
 }
 #pragma pop
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_801E1954(Obj804087E0 *arg0) {
 s32 fn_80010D10(void);
 s32 fn_80095D1C(s32);
@@ -814,7 +814,7 @@ else fn_800179FC(arg0,"[AMV] Can't Get AmConductor");
 #pragma global_optimizer reset
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_801E1B4C(void *arg0) {
     s32 fn_80095D1C(s32); s32 fn_800DB500(void); s32 fn_801E0F40(Obj804087E0 *); s32 fn_801E7994(void*); s32 fn_801E2100(void);
     M2C_UNK fn_8000CD34(); M2C_UNK fn_800B8A9C(); M2C_UNK fn_800B8B6C();
@@ -848,7 +848,7 @@ void fn_801E1B4C(void *arg0) {
             } else {
                 temp_r0 = self->fBC;
 if ((u32)temp_r0 <= 1) goto idle;
- if(temp_r0==4) goto active;
+ if(temp_r0==4) goto active; /* goto ladder: a switch compiles to a different compare sequence */
  return;
  idle: {
                     temp_r4=temp_r31->f54; mask=0x10080; if ((temp_r4 & mask) && (self->fF4 > 63.0f)) {

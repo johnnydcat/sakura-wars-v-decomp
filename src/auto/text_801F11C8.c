@@ -192,7 +192,7 @@ if(arg2==0) { fn_800179FC(arg0,lbl_803C7628+0x17); arg0->f1C0=-1; arg0->f4|=0x40
 return arg0;
 }
 
-#pragma opt_strength_reduction off
+#pragma opt_strength_reduction off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma opt_common_subs off
 
 void *fn_801F1338(Obj804096C8 *arg0, s32 arg1) {
@@ -325,7 +325,7 @@ void fn_801F151C(void *arg0) {
                 r0 = fn_8001A024(r0, 1.0f);
             }
             M2C_FIELD(qa, s32 *, 0x5C) = r0;
-            if (r0 == 0) goto error;
+            if (r0 == 0) goto error; /* goto ladder: a switch compiles to a different compare sequence */
         }
         ((Obj804096C8 *)arg0)->f1CC = 0;
         ((Obj804096C8 *)arg0)->f1C0 = 1;
@@ -337,7 +337,7 @@ void fn_801F151C(void *arg0) {
         s32 k;
         s32 readyIndex;
         data = M2C_FIELD(((void*)((Obj804096C8 *)arg0)->f38), s32 *, 0x48);
-        if (data == 0) goto error;
+        if (data == 0) goto error; /* goto ladder: a switch compiles to a different compare sequence */
         if (((Obj804096C8 *)arg0)->f1CC == 0) {
             {
                 u32 size;
@@ -349,7 +349,7 @@ void fn_801F151C(void *arg0) {
                            (((size >> 24) | ((size >> 8) & 0xFF00)) | ((size << 24) | ((size << 8) & 0xFF0000)));
                     r = fn_80010E2C(size, 0);
                     M2C_FIELD(q, s32 *, 0x4C) = r;
-                    if (r == 0) goto error;
+                    if (r == 0) goto error; /* goto ladder: a switch compiles to a different compare sequence */
                     fn_8037EDD0(M2C_FIELD(q, s32 *, 0x4C), fn_800BE474(data, i), size);
                     r = fn_8001BB14(0x3C);
                     if (r != 0) {
@@ -363,7 +363,7 @@ void fn_801F151C(void *arg0) {
                 cursor = (u8 *)fn_801E40BC(cursor, fn_800BE474(data, 0));
             }
             ((Obj804096C8 *)arg0)->f6C = (s32)cursor;
-            if (cursor == 0) goto error;
+            if (cursor == 0) goto error; /* goto ladder: a switch compiles to a different compare sequence */
             for (cursor = arg0, k = 0; k < ((Obj804096C8 *)arg0)->f1B8; cursor += 4, k++) {
                 if (((S801E40BC *)cursor)->f3C == 0) goto error;
                 fn_8001FB40(((S801E40BC *)cursor)->f3C, fn_800BE474(data, k + 1), 0);
@@ -371,7 +371,7 @@ void fn_801F151C(void *arg0) {
             fn_801F32E8(arg0, data);
             r = fn_801E692C(((Obj804096C8 *)arg0)->f34);
             ((Obj804096C8 *)arg0)->f70 = (void *)r;
-            if (r == 0) goto error;
+            if (r == 0) goto error; /* goto ladder: a switch compiles to a different compare sequence */
             fn_801F1CEC(arg0, -1);
             ((Obj804096C8 *)arg0)->f1CC = 1;
             return;
@@ -577,7 +577,7 @@ void fn_801F1C40(void *arg0) {
     ((Obj804096C8 *)arg0)->f1BC = -1;
 }
 
-#pragma opt_strength_reduction off
+#pragma opt_strength_reduction off /* hack: needed for the target's code (pmin-verified); no natural form found */
 s32 fn_801F1CEC(Obj804096C8 *arg0, s32 arg1);
 s32 fn_801F1CEC(Obj804096C8 *arg0, s32 arg1) {
     s32 base;
@@ -1082,7 +1082,7 @@ state_done:
     fn_8035E06C(((s32)temp_r16_4->f120), -0x801, 0);
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_801F2CC0(void *arg0, void *arg1);
 void fn_801F2CC0(void *arg0, void *arg1) {
     s32 fn_801E7A80(s32);
@@ -1334,7 +1334,7 @@ void fn_801F37E4(Obj804096C8 *arg0) {
     }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_801F3848(void *arg0);
 void fn_801F3848(void *arg0) {
@@ -1369,7 +1369,7 @@ extern MoveVector3848 lbl_803C7618;
     for (var_r19 = 0; var_r19 < 2; var_r19++) {
         temp_r0 = M2C_FIELD(var_r24, s32 *, 0x248) - 1;
         M2C_FIELD(var_r24, s32 *, 0x248) = temp_r0;
-        if (temp_r0 >= 0) goto disp;
+        if (temp_r0 < 0) {
             temp_r0_2 = fn_80381544((f32)(u32)fn_8039E1C8(0x5A)) - 45;
             M2C_FIELD(var_r24,s32*,0x234) += (s32)(temp_r0_2 << 16) / 360;
             temp_r0_2 = M2C_FIELD(var_r24,s32*,0x234);
@@ -1401,9 +1401,9 @@ extern MoveVector3848 lbl_803C7618;
                 M2C_FIELD(var_r24, s32 *, 0x240) = 0;
             }
             M2C_FIELD(var_r24, s32 *, 0x248) = (s32) (fn_80381544((f32)(u32)fn_8039E1C8(0x28)) + 0x1E);
-        disp:
+        }
         temp_r0_3 = M2C_FIELD(var_r24, s32 *, 0x240);
-        if(temp_r0_3 == 0) goto moving;
+        if(temp_r0_3 == 0) goto moving; /* goto ladder: a switch compiles to a different compare sequence */
 if(temp_r0_3 == 1) goto idle;
 goto other;
 moving: {

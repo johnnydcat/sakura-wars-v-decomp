@@ -61,7 +61,7 @@ s32 fn_8000F660(u32 arg0) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_8000F6AC(s32 arg0) {
 extern s32 lbl_8043B270[];

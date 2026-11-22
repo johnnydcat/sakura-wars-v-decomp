@@ -461,7 +461,7 @@ extern "C" M2C_UNK fn_801D0244(void *arg0) {
 }
 #pragma cplusplus reset
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 s32 fn_801D0330(void *arg0, void *arg1, void *arg2, f32 *arg3, f32 *arg4) {
 extern f32 lbl_8056F54C;
@@ -1088,7 +1088,7 @@ void fn_801D1618(Obj804074F8 *arg0){
  fn_80095D1C(0x105);manager=fn_80095D1C(0x100D);
  switch(arg0->f58){
  case 0:
- if(((volatile Obj804074F8 *)arg0)->f4&0x200){fail=-1;fn_8009429C(arg0,&fail);return;}
+ if(((volatile Obj804074F8 *)arg0)->f4&0x200){fail=-1;fn_8009429C(arg0,&fail);return;} /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
  arg0->f4|=0x600;
  fn_801CFE44(arg0->fCC,1,0,0);
  p=fn_80096C94(M2C_FIELD(M2C_FIELD(((void *)arg0->fCC->f34),void**,0x38),void**,0));M2C_FIELD(p,f32*,0xAC)=320.0f;M2C_FIELD(p,u32*,0xF0)|=0x80000000;

@@ -253,7 +253,7 @@ f32 fn_802B3840(const void *arg0) {
 }
 
 #pragma push
-#pragma opt_propagation off
+#pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 f32 fn_802B38C0(const Obj802B42E0 *arg0, char *fmt, ...) {
 extern void *lbl_80570218;
 extern s32 lbl_8056F5D8;
@@ -364,7 +364,7 @@ return rect[2] - rect[0];
 #pragma pop
 
 #pragma push
-#pragma opt_propagation off
+#pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 f32 fn_802B3AD0(const Obj802B42E0 *arg0, char *fmt, ...) {
 extern void *lbl_80570218;
 extern s32 lbl_8056F5D8;
@@ -474,7 +474,7 @@ return rect[3] - rect[1];
 }
 #pragma pop
 
-#pragma opt_propagation off
+#pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_802B3CE0(const Obj802B42E0 *arg0, void *arg1, char *fmt, ...) {
 extern void *lbl_80570218;
 extern s32 lbl_8056F5D8;
@@ -620,7 +620,7 @@ void fn_802B3EC0(Obj802B42E0 *arg0, s32 arg1, char *fmt, void *ap) {
     }
     n = vsnprintf(buf, lbl_8056F5D8, fmt, ap);
     n = n > lbl_8056F5D8 - 1 ? lbl_8056F5D8 - 1 : n;
-    v0 = M2C_FIELD(arg0, volatile s32 *, 0);
+    v0 = M2C_FIELD(arg0, volatile s32 *, 0); /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
     v1 = M2C_FIELD(arg0, volatile s32 *, 4);
     v2 = M2C_FIELD(arg0, volatile s32 *, 8);
     v3 = M2C_FIELD(arg0, volatile s32 *, 12);
@@ -646,7 +646,7 @@ void fn_802B3EC0(Obj802B42E0 *arg0, s32 arg1, char *fmt, void *ap) {
     v54 = M2C_FIELD(arg0, volatile f32 *, 84);
     v58 = M2C_FIELD(arg0, volatile s32 *, 88);
     v5C = M2C_FIELD(arg0, volatile s32 *, 92);
-    v60 = M2C_FIELD(arg0, volatile s32 *, 96);
+    v60 = M2C_FIELD(arg0, s32 *, 96);
     M2C_FIELD(&obj, volatile s32 *, 0) = v0;
     M2C_FIELD(&obj, volatile s32 *, 4) = v1;
     M2C_FIELD(&obj, volatile s32 *, 8) = v2;
@@ -672,7 +672,7 @@ void fn_802B3EC0(Obj802B42E0 *arg0, s32 arg1, char *fmt, void *ap) {
     M2C_FIELD(&obj, volatile f32 *, 80) = v50;
     M2C_FIELD(&obj, volatile f32 *, 84) = v54;
     M2C_FIELD(&obj, volatile s32 *, 88) = v58;
-    M2C_FIELD(&obj, volatile s32 *, 92) = v5C;
+    M2C_FIELD(&obj, s32 *, 92) = v5C;
     M2C_FIELD(&obj, volatile s32 *, 96) = v60;
     ((M2C_UNK (*)(void *, s32, char *, s32))fn_802B5230)(&obj, arg1, buf, n);
     __dt__Q44nw4r2ut10CharWriter12ColorMappingFv(&obj, 0);
@@ -732,7 +732,7 @@ obj.tail.unk60 = arg0->tail.unk60;
 __dt__Q44nw4r2ut10CharWriter12ColorMappingFv(&obj, 0);
 return rect[3] - rect[1];
 }
-#pragma scheduling off
+#pragma scheduling off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma global_optimizer off
 void fn_802B42E0(Obj802B42E0 *arg0,f32 *out,s32 text,s32 count) {
 void fn_802B5230(void*,f32*,s32,s32);
@@ -1591,7 +1591,7 @@ f32 fn_802B61A0(const void *arg0) {
 }
 
 #pragma push
-#pragma opt_propagation off
+#pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 f32 fn_802B6220(const Obj802B42E0 *arg0, char *fmt, ...) {
 extern void *lbl_80570220;
 extern s32 lbl_8056F5DC;
@@ -1702,7 +1702,7 @@ return rect[2] - rect[0];
 #pragma pop
 
 #pragma push
-#pragma opt_propagation off
+#pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 f32 fn_802B6430(const Obj802B42E0 *arg0, char *fmt, ...) {
 extern void *lbl_80570220;
 extern s32 lbl_8056F5DC;
@@ -1813,7 +1813,7 @@ return rect[3] - rect[1];
 #pragma pop
 
 #pragma push
-#pragma opt_propagation off
+#pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_802B6640(const Obj802B42E0 *arg0, void *arg1, char *fmt, ...) {
 extern void *lbl_80570220;
 extern s32 lbl_8056F5DC;
@@ -1959,7 +1959,7 @@ void fn_802B6820(Obj802B42E0 *arg0, s32 arg1, char *fmt, void *ap) {
     }
     n = fn_80220694(buf, lbl_8056F5DC, fmt, ap);
     n = n > lbl_8056F5DC - 1 ? lbl_8056F5DC - 1 : n;
-    v0 = M2C_FIELD(arg0, volatile s32 *, 0);
+    v0 = M2C_FIELD(arg0, volatile s32 *, 0); /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
     v1 = M2C_FIELD(arg0, volatile s32 *, 4);
     v2 = M2C_FIELD(arg0, volatile s32 *, 8);
     v3 = M2C_FIELD(arg0, volatile s32 *, 12);
@@ -1985,7 +1985,7 @@ void fn_802B6820(Obj802B42E0 *arg0, s32 arg1, char *fmt, void *ap) {
     v54 = M2C_FIELD(arg0, volatile f32 *, 84);
     v58 = M2C_FIELD(arg0, volatile s32 *, 88);
     v5C = M2C_FIELD(arg0, volatile s32 *, 92);
-    v60 = M2C_FIELD(arg0, volatile s32 *, 96);
+    v60 = M2C_FIELD(arg0, s32 *, 96);
     M2C_FIELD(&obj, volatile s32 *, 0) = v0;
     M2C_FIELD(&obj, volatile s32 *, 4) = v1;
     M2C_FIELD(&obj, volatile s32 *, 8) = v2;
@@ -2011,7 +2011,7 @@ void fn_802B6820(Obj802B42E0 *arg0, s32 arg1, char *fmt, void *ap) {
     M2C_FIELD(&obj, volatile f32 *, 80) = v50;
     M2C_FIELD(&obj, volatile f32 *, 84) = v54;
     M2C_FIELD(&obj, volatile s32 *, 88) = v58;
-    M2C_FIELD(&obj, volatile s32 *, 92) = v5C;
+    M2C_FIELD(&obj, s32 *, 92) = v5C;
     M2C_FIELD(&obj, volatile s32 *, 96) = v60;
     ((M2C_UNK (*)(void *, s32, char *, s32))fn_802B7B90)(&obj, arg1, buf, n);
     __dt__Q44nw4r2ut10CharWriter12ColorMappingFv(&obj, 0);
@@ -2073,7 +2073,7 @@ __dt__Q44nw4r2ut10CharWriter12ColorMappingFv(&obj, 0);
 return rect[3] - rect[1];
 }
 
-#pragma scheduling off
+#pragma scheduling off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma global_optimizer off
 void fn_802B6C40(Obj802B42E0 *arg0,f32 *out,s32 text,s32 count) {
 void fn_802B7B90(void*,f32*,s32,s32);

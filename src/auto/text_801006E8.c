@@ -456,7 +456,7 @@ s32 fn_80100D98(void *arg0, void *arg1) {
     info.f20 = tmp.f20;
     M2C_FIELD(work, s32 *, 0x1C) = 1;
     fn_8006063C((u8 *) work + 0x28, &info);
-    { s32 limit = M2C_FIELD(work, s16 *, 0x5E); s32 value = ((Obj80406808 *)arg1)->f90; M2C_FIELD(work, s16 *, 0x5C) = value; value = (s16)value; if (limit < 0) M2C_FIELD(work, s16 *, 0x5E) = value; }
+    { s32 limit = M2C_FIELD(work, s16 *, 0x5E); s32 value = ((Obj80406808 *)arg1)->f90; M2C_FIELD(work, s16 *, 0x5C) = value; value = (s16)value; if (limit < 0) M2C_FIELD(work, s16 *, 0x5E) = value; } /* hack: the second definition keeps this value its own variable web (register allocation); no natural form found */
     M2C_FIELD(M2C_FIELD((void *) lbl_8056FFBC, void **, 0x60), u32 *, 0xF4) &= 0xFFFFFFEF;
     obj = M2C_FIELD((void *) lbl_8056FFBC, void **, 0x60);
     var = obj;

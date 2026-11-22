@@ -286,7 +286,7 @@ static inline u8 *GetSlot_8010C708(u32 n) {
 }
 
 #pragma push
-#pragma opt_propagation off
+#pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void fn_8010C708(void *arg0) {
     s32 fn_801CC49C(void *, void *);
@@ -355,7 +355,7 @@ void fn_8010C708(void *arg0) {
 }
 #pragma pop
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_8010C890(S8010C890 *arg0);
 void fn_8010C890(S8010C890 *arg0) {
     s32 fn_801866F0(void *, s32);
@@ -1178,7 +1178,7 @@ void fn_8010DFFC(Obj803FBB1C *arg0) {
 
     if (!(arg0->f4 & 1)) {
         q = arg0->f4C;
-        ((volatile Obj803FBB1C *)arg0)->f4 |= 1;
+        ((volatile Obj803FBB1C *)arg0)->f4 |= 1; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         q->fB0 |= 4;
         q = arg0->f4C;
         q->fB0 |= 0x80000000;
@@ -1448,7 +1448,7 @@ extern "C" s32 fn_8010E650(Obj803FBAC4 *self, void *arg1, s32 arg2) {
 
 #pragma cplusplus on
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 extern "C" M2C_UNK fn_8010E7F8(Obj803FBAC4 *arg0, s32 arg1) {
     extern void *lbl_803FBAC4[];
     extern const u8 lbl_803BCBA0[];
@@ -1515,7 +1515,7 @@ M2C_FIELD(arg0,f32 *,0x38)+=dt;
 }
 void fn_8010EA5C(Obj803FBAC4 *arg0);
 void fn_8010EA5C(Obj803FBAC4 *arg0) {
-    if (*(volatile u32 *)((u8 *)arg0 + 4) & 1) {
+    if (*(volatile u32 *)((u8 *)arg0 + 4) & 1) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         return;
     }
     arg0->f4 |= 1;

@@ -502,7 +502,7 @@ extern "C" void fn_80079CF0(void *arg0) {
     }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 extern "C" void fn_80079D74(Obj803E8960 *arg0,void *arg1,const char *arg2) {
 void fn_80090B48(void *,s32); void fn_80093760(void *,void *);
 const char *name2,*name3; void *group,*node,*item;
@@ -522,7 +522,7 @@ fn_80090B48(group,((s32)arg0->fC0));
 if(arg0->fB4) fn_80093760(arg0->fB4,group);
 item=(void*)fn_80079A30(arg0,-1); name2=lbl_8056F0E0; name3=lbl_803E891C;
 for(;item;item=(void*)fn_80079A64(arg0,(s32)item,-1)) {
-if(((T80079A64_arg1 *)item)->fA0==2) goto type2;
+if(((T80079A64_arg1 *)item)->fA0==2) goto type2; /* goto ladder: a switch compiles to a different compare sequence */
 if(((T80079A64_arg1 *)item)->fA0==3) goto type3;
 goto next;
 type2: {
@@ -1135,7 +1135,7 @@ p->f78=(p->f78&0xFFFFFF)|0xFF000000;
 p->f7C=(void *)((((u32)p->f7C)&0xFFFFFF)|0xFF000000);
 p->f80=(p->f80&0xFFFFFF)|0xFF000000;
 }
-if(((volatile Obj803E8960 *)arg0)->f4&0x40){
+if(((volatile Obj803E8960 *)arg0)->f4&0x40){ /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 arg0->f4&=~0x40;
 M2C_FIELD(arg0->fBC,u32*,0xF0)|=0x8000;
 }else{

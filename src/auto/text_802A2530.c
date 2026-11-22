@@ -291,7 +291,7 @@ s32 fn_802A26F0(S802A25B0 *arg0, u32 index, u32 entry, void *out) {
     return fn_802A3800(arg0->f4, index, entry, out);
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 #pragma cplusplus on
 extern "C" s32 fn_802A2700(s32 self,s32 arg1,s32 arg2,s32 arg3) {
  char buf1[256],buf2[256];

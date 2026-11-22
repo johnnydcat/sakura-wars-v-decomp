@@ -227,7 +227,7 @@ s32 fn_801F0F54(s32 arg0);
 
 s32 fn_801F0FB4(f32 *arg0);
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 extern void fn_800074F8();
 void *fn_801F40D8(Obj80409700 *arg0,s32 arg1);
@@ -335,7 +335,7 @@ return arg0;
 extern "C" void fn_800121FC(void*);
 extern "C" void fn_802A6B00(void*);
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 extern "C" void *fn_801F40D8(Obj80409700 *arg0,s32 arg1) {
  
  VChild *p;
@@ -403,7 +403,7 @@ M2C_UNK fn_803A1100(f32*,f32*);extern const f32 lbl_80574488,lbl_80574490;
 
     fn_801F5564(arg0);
     temp_r0 = arg0->f70;
-    if(temp_r0==0)goto state0;if(temp_r0==1)goto state1;if(temp_r0==2)goto state2;if(temp_r0==3)goto state3;if(temp_r0==4)goto state4;
+    if(temp_r0==0)goto state0;if(temp_r0==1)goto state1;if(temp_r0==2)goto state2;if(temp_r0==3)goto state3;if(temp_r0==4)goto state4; /* goto ladder: a switch compiles to a different compare sequence */
 {
         arg0->f4 = (s32) (((s32)arg0->f4) | 0x40000000);
         return;
@@ -958,7 +958,7 @@ void fn_801F5328(Obj80409700 *arg0, s32 arg1) {
     }
 }
 
-#pragma scheduling 601
+#pragma scheduling 601 /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 M2C_UNK fn_801F53B0(s32 arg0, M2C_UNK arg1) {
     fn_801F5328((void *) arg0, arg1);
@@ -1154,17 +1154,13 @@ void fn_801F5948(Obj80409700 *arg0, f32 *arg1) {
 
     state = arg0->f74;
     if ((u32) (state - 2) <= 1) goto state23;
-    if (state == 0) goto state0;
-    if (state == 1) goto state1;
-    if (state == 4) goto state4;
-    if (state == 5) goto state5;
-    return;
+    switch (state) {
 
-state0:
+case 0: state0:
     fn_801F6F5C(arg0, (s32) arg1);
     return;
 
-state1:
+case 1: state1:
     if (fn_801F4FE8(arg0, 6) == 0 || fn_801F4FE8(arg0, 4) != 0) {
         arg0->fAC = lbl_80574488;
         arg0->fB0 = lbl_80574488;
@@ -1199,7 +1195,7 @@ state23:
     }
     fn_803A1100(arg1, arg1);
     mode = arg0->f80;
-    if (mode == 2) goto mode2;
+    if (mode == 2) goto mode2; /* goto ladder: a switch compiles to a different compare sequence */
     if (mode == 1) goto mode1;
     if (mode == 0) goto mode03;
     if (mode == 3) goto mode03;
@@ -1237,7 +1233,7 @@ mode03:
     fn_801F6F5C(arg0, (s32) arg1);
     return;
 
-state4:
+case 4: state4:
     v28 = fn_801F7A94((void *) arg0->f60);
     v29 = fn_801E7ABC(arg0->f34);
     if (fn_801E9438(arg0->f34, 9) != 0 && v29 != 4) {
@@ -1283,7 +1279,7 @@ state4:
     fn_801F6DBC(arg0, arg1);
     return;
 
-state5:
+case 5:
     v29 = fn_801E7ABC(arg0->f34);
     fn_801F5FDC(arg0);
     if (v29 == 5) {
@@ -1323,6 +1319,7 @@ state5:
     fn_801F50B4(arg0);
     fn_801F6F5C(arg0, (s32) arg1);
     return;
+    }
 }
 void fn_801F5FDC(Obj80409700 *arg0);
 void fn_801F5FDC(Obj80409700 *arg0) {
@@ -1374,7 +1371,7 @@ void fn_801F60A8(void *arg0, f32 *arg1, f32 *arg2) {
     fn_803A1100(arg2, arg2);
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 s32 fn_801F616C(Obj80409700 *arg0, f32 *arg1) {
     M2C_UNK fn_803A1010();
@@ -1792,7 +1789,7 @@ void fn_801F6F5C(Obj80409700 *arg0, s32 arg1) {
     }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 #pragma fp_contract off
 void fn_801F7020(Obj80409700 *arg0, void *arg1);
 void fn_801F7020(Obj80409700 *arg0, void *arg1) {

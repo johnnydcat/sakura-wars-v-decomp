@@ -148,7 +148,7 @@ void *fn_80102CBC(Obj803FA7D8 *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     return arg0;
 }
 
-#pragma opt_strength_reduction off
+#pragma opt_strength_reduction off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 s32 fn_80102D5C(Obj803FA7D8 *arg0,s32 arg1,s32 arg2,s32 arg3) {
 void *fn_8001787C(s32);
@@ -399,7 +399,7 @@ void fn_80102EAC(u8 *arg0) {
     }
 }
 
-#pragma opt_propagation off
+#pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void fn_8010351C(Obj803FA7D8 *arg0, s32 arg1) {
     M2C_UNK fn_801BC2B8(void *, s32);
@@ -575,7 +575,7 @@ s32 fn_80103810(s32 self, s32 arg1, s32 arg2) {
     info.f20 = tmp.f20;
     M2C_FIELD(work, s32 *, 0x1C) = 1;
     fn_8006063C((u8 *) work + 0x28, &info);
-    { s32 limit = M2C_FIELD(work, s16 *, 0x5E); s32 value = M2C_FIELD(arg1, s32 *, 0x90); M2C_FIELD(work, s16 *, 0x5C) = value; value = (s16)value; if (limit < 0) M2C_FIELD(work, s16 *, 0x5E) = value; }
+    { s32 limit = M2C_FIELD(work, s16 *, 0x5E); s32 value = M2C_FIELD(arg1, s32 *, 0x90); M2C_FIELD(work, s16 *, 0x5C) = value; value = (s16)value; if (limit < 0) M2C_FIELD(work, s16 *, 0x5E) = value; } /* hack: the second definition keeps this value its own variable web (register allocation); no natural form found */
     M2C_FIELD(M2C_FIELD((void *) lbl_8056FFBC, void **, 0x60), u32 *, 0xF4) &= 0xFFFFFFEF;
     obj = M2C_FIELD((void *) lbl_8056FFBC, void **, 0x60);
     var = obj;

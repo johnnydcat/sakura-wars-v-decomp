@@ -108,7 +108,7 @@ struct Iterator { T *p; } node;
 node=*(struct Iterator *)&GetRangeList()->next;
 while(node.p!=(T*)&GetRangeList()->next) {
 T *cur=node.p;
-node=*(struct Iterator *)&node.p->next;
+node=node.p->next;
 cur->notify(begin,end);
 }
 }
@@ -201,7 +201,7 @@ M2C_UNK OSUnlockMutex(s32);
 M2C_UNK fn_8029F3C0(Obj80415C70 *arg0) {
     M2C_UNK fn_80298840(void *);
     extern void *lbl_80415C70[];
-    volatile s16 *p;
+    volatile s16 *p; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
     s32 *q;
     s32 i;
     s32 j;
@@ -231,7 +231,7 @@ M2C_UNK fn_8029F3C0(Obj80415C70 *arg0) {
     arg0->fE8 = 0x7F;
     arg0->fE9 = 0x40;
     arg0->fF0 = 0;
-    p = (volatile s16 *)((u8 *)arg0 + 0x140);
+    p = (s16 *)((u8 *)arg0 + 0x140);
     for (i = 0; i < 16; i++) {
         p[i] = -1;
     }
@@ -242,7 +242,7 @@ M2C_UNK fn_8029F3C0(Obj80415C70 *arg0) {
 }
 
 #pragma cplusplus on
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 #pragma scheduling 604
 extern "C" M2C_UNK fn_8029F510(s32 arg0,s32 arg1) {
 s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
@@ -312,7 +312,7 @@ void fn_8029F6A0(Obj80415C70 *arg0, s32 arg1, s32 arg2) {
     arg0->fF0 = arg2;
     arg0->fD8 = 0.0f;
     for (i = 0; i < 16; i++) {
-        ((volatile s16 *)((u8 *)arg0 + 0x140))[i] = -1;
+        ((volatile s16 *)((u8 *)arg0 + 0x140))[i] = -1; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
     }
     for (i = 0; i < 16; i++) {
         ((void **)((u8 *)arg0 + 0x100))[i] = NULL;
@@ -320,7 +320,7 @@ void fn_8029F6A0(Obj80415C70 *arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma cplusplus on
-#pragma opt_lifetimes off
+#pragma opt_lifetimes off /* hack: needed for the target's code (pmin-verified); no natural form found */
 extern "C" s32 fn_8029F7C0(Obj80415C70 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
 
@@ -553,7 +553,7 @@ void fn_8029FE20(Obj80415C70 *arg0, s32 arg1, void *arg2) {
 
 #pragma cplusplus on
 #pragma push
-#pragma opt_propagation off
+#pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 extern "C" void fn_8029FEC0(s32 arg0, u32 arg1, u32 arg2) {
  s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
 
@@ -762,7 +762,7 @@ extern "C" void fn_802A0320(Obj80415C70 *arg0, s32 arg1) {
  arg0->fD8 = t * rate;
 }
 
-#pragma opt_strength_reduction off
+#pragma opt_strength_reduction off /* hack: needed for the target's code (pmin-verified); no natural form found */
 extern "C" void fn_802A0590(Obj80415C70 *arg0) {
 s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
 

@@ -382,11 +382,11 @@ f32 fn_8004A0F8(Obj803E6378 *arg0, s32 arg1, f32 farg0, f32 farg1) {
 }
 
 void fn_8004A194(Obj803E6378 *arg0,s32 arg1,s32 arg2) {
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
  s32 fn_80049DC0(Obj803E6378 *,s32,f32);
  u32 count;
  u32 raw;
- if(arg1==0) goto from_data;
+ if(arg1==0) goto from_data; /* goto ladder: a switch compiles to a different compare sequence */
 if(arg1==1) goto from_argument;
 return;
 {

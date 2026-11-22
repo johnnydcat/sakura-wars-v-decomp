@@ -508,7 +508,7 @@ void fn_80188148(void *arg0) {
  }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_801882C0(Obj80405310 *arg0) {
 f64 fn_80224578(f64);
@@ -607,7 +607,7 @@ extern const f32 lbl_8057331C;
     temp_r4 = arg0->f48;
     temp_r30 = (u8 *)temp_r4 + 0x10;
     temp_r3_2 = fn_8037F970(arg0->f4C, temp_r4);
-    if (temp_r3_2 == 0) goto mode0;
+    if (temp_r3_2 == 0) goto mode0; /* goto ladder: a switch compiles to a different compare sequence */
  if ((s32)temp_r3_2 == 1) goto mode1;
  if ((s32)temp_r3_2 == 2) goto mode2;
  goto mode_done;

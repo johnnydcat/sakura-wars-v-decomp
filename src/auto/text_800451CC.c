@@ -185,7 +185,7 @@ s32 fn_800452E8(void) {
     return 0x19;
 }
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void fn_800452F0(Obj803E6038 *arg0) {
 void fn_800455E8(Obj803E6038 *); f32 fn_80022DB8(void *,u32); s32 fn_80381544(f32);

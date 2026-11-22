@@ -722,7 +722,7 @@ void fn_801C5EE0(void) {
 
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_801C5EE4(Obj80406FD8 *arg0);
 
 void fn_801C5EE4(Obj80406FD8 *arg0) {
@@ -805,7 +805,7 @@ void fn_801C6060(void *arg0) {
     fn_801C3858();
 }
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_801C6070(Obj80406FD8 *arg0);
 
 void fn_801C6070(Obj80406FD8 *arg0) {

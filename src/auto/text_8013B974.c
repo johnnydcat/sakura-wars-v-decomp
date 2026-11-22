@@ -448,7 +448,7 @@ extern "C" void fn_8013BD84(Obj80400748 *arg0) {
     }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 extern "C" void fn_8013BEE8(Obj80400748 *arg0) {
     M2C_UNK fn_8000FC28();
     M2C_UNK fn_8000FC40();
@@ -666,7 +666,7 @@ s32 sp38[4] = {0, 0xC000, 0, 0};
 if(*(s32*)&lbl_8056FF88!=0)val=M2C_FIELD(lbl_8056FF88,s32*,0x88); else val=0;
 owner=arg0->f2C;
 effect=fn_801C39F0(val,M2C_FIELD(owner,s32*,0x90),0,M2C_FIELD(owner,s32*,0x454),sp48,sp38,-1);
-M2C_FIELD(arg0,void*volatile*,0x3C)=effect;
+M2C_FIELD(arg0,void*volatile*,0x3C)=effect; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 ((volatile Obj8040071C *)arg0)->f34=2;
 }
 case 2:

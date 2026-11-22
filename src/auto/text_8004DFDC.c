@@ -358,14 +358,14 @@ f32 fn_8004E7C4(Obj803E66B8 *arg0, s32 arg1, f32 farg0, f32 farg1) {
     }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_8004E860(Obj803E66B8 *arg0, s32 arg1, s32 arg2) {
     s32 fn_8004E604(Obj803E66B8 *, s32);
     u32 count;
     u32 raw;
 
-    if (arg1 == 0) goto from_data;
+    if (arg1 == 0) goto from_data; /* goto ladder: a switch compiles to a different compare sequence */
     if (arg1 == 1) goto from_argument;
     return;
 from_data:

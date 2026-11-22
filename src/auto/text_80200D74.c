@@ -736,7 +736,7 @@ void fn_802020D4(Obj8040A1F0 *arg0) {
     void *child;
     s32 fn_80095D08(void);
 
-    if (!(((volatile Obj8040A1F0 *)arg0)->f4 & 0x8000)) {
+    if (!(((volatile Obj8040A1F0 *)arg0)->f4 & 0x8000)) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         arg0->f4 |= 0x8000;
         if (fn_80095D08() != 0) {
             fn_80095BD4(fn_80095D08(), (const char *)lbl_803C91C8, 0x13);
@@ -754,7 +754,7 @@ void fn_8006AAF0(void);
 void fn_80095C58(s32, const char *, s32);
 s32 fn_80095D08(void);
 void *child;
-if (((volatile Obj8040A1F0 *)arg0)->f4 & 0x8000) {
+if (((volatile Obj8040A1F0 *)arg0)->f4 & 0x8000) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 ((Obj8040A1F0 *)arg0)->f4 &= ~0x8000;
 if (fn_80095D08() != 0) fn_80095C58(fn_80095D08(), (const char *)lbl_803C91C8, 0x13);
 fn_8006AAF0();

@@ -543,7 +543,7 @@ s32 fn_801253E4(S801253E4 *arg0) {
     info.f20 = tmp.f20;
     M2C_FIELD(work, s32 *, 0x1C) = 1;
     fn_8006063C((u8 *) work + 0x28, &info);
-    { s32 limit = M2C_FIELD(work, s16 *, 0x5E); s32 value = arg0->f90; M2C_FIELD(work, s16 *, 0x5C) = value; value = (s16)value; if (limit < 0) M2C_FIELD(work, s16 *, 0x5E) = value; }
+    { s32 limit = M2C_FIELD(work, s16 *, 0x5E); s32 value = arg0->f90; M2C_FIELD(work, s16 *, 0x5C) = value; value = (s16)value; if (limit < 0) M2C_FIELD(work, s16 *, 0x5E) = value; } /* hack: the second definition keeps this value its own variable web (register allocation); no natural form found */
     M2C_FIELD(M2C_FIELD((void *) lbl_8056FFBC, void **, 0x60), u32 *, 0xF4) &= 0xFFFFFFEF;
     obj = M2C_FIELD((void *) lbl_8056FFBC, void **, 0x60);
     var = obj;
@@ -608,14 +608,14 @@ void fn_801255DC(Obj803FE278 *arg0) {
  else actor->f1A4 = height;
  if(arg0->f64>=360) arg0->f64=0;
  actor=arg0->f4C;
- if(M2C_FIELD(actor,volatile u32 *,0xAC)&4) {M2C_FIELD(actor,volatile u32 *,0xAC)&=~0x400;return;}
+ if(M2C_FIELD(actor,u32 *,0xAC)&4) {M2C_FIELD(actor,volatile u32 *,0xAC)&=~0x400;return;} /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
  actor->f358&=~2;
  if(fn_801253E4(arg0->f4C)) {
  actor=arg0->f4C; actor->fAC|=0x400;
  if(fn_801887C4(actor)==0 || arg0->f70) {
  fn_801B41DC((s32)arg0->f4C,10);
  fn_801B4214((s32)arg0->f4C,0x283C);
- a2=(void*)0; if (One55dc().v) a2=(void*)3; ActorVt_v45(arg0->f4C,(s32)a2);
+ a2=(void*)0; if (One55dc().v) a2=(void*)3; ActorVt_v45(arg0->f4C,(s32)a2); /* hack: opaque constant keeps the frontend from folding this; no natural form found */
  a2=arg0->f4C;
  arg0->f6C=1;
  M2C_FIELD(a2,s32 *,0xF0)=arg0->f68;
@@ -737,7 +737,7 @@ void fn_80125AD4(void) {
     fn_803ABC68();
 }
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void fn_80125AD8(Obj803FE1C0 *arg0,s32 arg1) {
  M2C_UNK fn_801B3040(void*,s32,s32); M2C_UNK fn_801C8D28(void*);
@@ -1312,7 +1312,7 @@ void fn_80128244(Obj803FE0D8 *arg0) {
                 M2C_FIELD(arg0->fA4[i], f32 *, 0x1C8) = arg0->fAC - 1.0f;
                 e = arg0->fA4[i];
                 type = M2C_FIELD(e, s32 *, 0x94);
-                if (type == 0x74) goto set_flag;
+                if (type == 0x74) goto set_flag; /* goto ladder: a switch compiles to a different compare sequence */
                 if (type != 0x75) goto flag_done;
 set_flag:
                 M2C_FIELD(e, u32 *, 0xB0) |= 4;

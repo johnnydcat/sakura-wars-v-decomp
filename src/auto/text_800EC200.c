@@ -737,7 +737,7 @@ s32 fn_800ED1C8(u8 *arg0, u32 arg1, const u32 *arg2) {
     return mask & (value >> shift);
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 s32 fn_800ED274(s32 base,s32 size,const void *info,u32 arg3) {
 s32 fn_800ED0C0(u32);

@@ -250,7 +250,7 @@ extern "C" void *fn_800DF618(Obj803EDB08 *arg0, s32 arg1) {
 }
 #pragma pop
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_800DF6A4(Obj803EDB08 *arg0) {
  M2C_UNK fn_80011D50(s32,s32,s32); M2C_UNK fn_8001941C(M2C_UNK);
@@ -262,7 +262,7 @@ void fn_800DF6A4(Obj803EDB08 *arg0) {
  switch(arg0->f34) {
  case 0:
  if(!(arg0->f4&0x10000000)) return;
- startFlags=*(volatile u32 *)((u8 *)arg0+4);
+ startFlags=*(volatile u32 *)((u8 *)arg0+4); /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
  arg0->f34=1;
  arg0->f4=(startFlags|0x80000000)&~0x30000000;
  arg0->f38=0;

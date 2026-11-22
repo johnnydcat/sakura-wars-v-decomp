@@ -341,7 +341,7 @@ fn_800121FC((s32)arg0+0x1F4);
 ((T801D42DC_arg0 *)arg0)->f4&=0xFFFF0000;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 #pragma cplusplus off
 f32 fn_801D43E8(Obj80407A00 *arg0) {
  s32 fn_80092B34(u64);
@@ -360,7 +360,7 @@ f32 fn_801D43E8(Obj80407A00 *arg0) {
  current=fn_801D6A84((Obj801D4150*)arg0);
  a=fn_80092B34(1); b=fn_80092B34(2);
  mode=fn_80092D70(0);
- if(mode==1)goto input1;
+ if(mode==1)goto input1; /* goto ladder: a switch compiles to a different compare sequence */
  if(mode==2)goto input2;
  goto inputDefault;
 input1: target=fn_80092C14(0);goto inputDone;
@@ -784,7 +784,7 @@ void fn_801D57D8(void *arg0) {
 
 void fn_801D6A14(Obj801D4150 *arg0, f32 arg1);
 #pragma push
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_801D5818(void *arg0) {
     M2C_UNK fn_80095D1C(s32);
     M2C_UNK fn_800943B0(s32, s32, s32 *);

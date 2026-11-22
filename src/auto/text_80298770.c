@@ -93,7 +93,7 @@ M2C_UNK fn_80298770(PlayerParamSetC *self) {
     }
 }
 
-#pragma optimize_for_size on
+#pragma optimize_for_size on /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void *fn_80298840(Obj804158D0 *arg0) {
 M2C_UNK fn_80298770();

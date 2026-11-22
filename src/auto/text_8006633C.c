@@ -136,7 +136,7 @@ void * fn_80064BD8(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
 void * fn_800659C0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void *fn_8006633C(Obj803E7460 *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
 
@@ -276,7 +276,7 @@ fn_8035E8CC(arg0->f124,(u8*)arg0+0x12C);
 }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_80066A10(Obj803E7460 *arg0) {
     void fn_80063884();

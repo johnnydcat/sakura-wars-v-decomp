@@ -366,7 +366,7 @@ extern "C" M2C_UNK fn_8037D0E8(void *, M2C_UNK);
 M2C_UNK fn_801BE204();
 
 #pragma cplusplus on
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 extern "C" void *fn_80192BB8(Obj80405854 *arg0) {
 extern void *lbl_80405854[];
 extern s32 lbl_8056FF48;
@@ -520,19 +520,12 @@ extern "C" void fn_80192DD4(Obj80406F80 *arg0) {
         return;
     }
     v = M2C_FIELD(arg0, s32 *, 0x60);
-    if (v == 0) goto c0;
-    if (v == 1) goto c1;
-    if (v == 2) goto c2;
-    if (v == 3) goto c3;
-    if (v == 4) goto c4;
-    if (v == 5) goto c5;
-    if (v == 6) goto c6;
-    return;
-c0:
+    switch (v) {
+case 0:
     M2C_FIELD(arg0, s32 *, 0x60) = v + 1;
-c1:
+case 1:
     p = (void *)fn_801CD344((Arg801CD344)(s32)((Obj80406808 *)arg0->f4C)->f21C, 5);
-    if (p == 0 || *(s8 *)p == 0) goto c3;
+    if (p == 0 || *(s8 *)p == 0) goto c3; /* goto ladder: a switch compiles to a different compare sequence */
     e = fn_8001787C(0x58);
     if (e != 0) {
         e = fn_801CC8E8(e, arg0, lbl_803C24A0, (s32)p);
@@ -543,7 +536,7 @@ c1:
     }
     fn_801CCE20(M2C_FIELD(arg0, void **, 0x64), fn_800116AC(), 0);
     M2C_FIELD(arg0, s32 *, 0x60)++;
-c2:
+case 2:
     e = M2C_FIELD(arg0, void **, 0x64);
     if (M2C_FIELD(e, u32 *, 4) & 0x80000000) {
         return;
@@ -583,14 +576,14 @@ close2:
         M2C_FIELD(arg0, void **, 0x64) = 0;
     }
     M2C_FIELD(arg0, s32 *, 0x60)++;
-c3:
+case 3: c3:
     M2C_FIELD(arg0, s32 *, 0x60) = 3;
     e = (void *)fn_801C1A50(arg0->f4C, 0);
     M2C_FIELD(arg0, void **, 0x64) = e;
-    if (e == 0) goto c5;
+    if (e == 0) goto c5; /* goto ladder: a switch compiles to a different compare sequence */
     arg0->f4 |= 2;
     M2C_FIELD(arg0, s32 *, 0x60)++;
-c4:
+case 4:
     e = M2C_FIELD(arg0, void **, 0x64);
     if (M2C_FIELD(e, u32 *, 4) & 0x80000000) {
         return;
@@ -602,7 +595,7 @@ c4:
         M2C_FIELD(arg0, void **, 0x64) = 0;
     }
     M2C_FIELD(arg0, s32 *, 0x60)++;
-c5:
+case 5: c5:
     M2C_FIELD(arg0, s32 *, 0x60) = 5;
     arg0->f4 = (arg0->f4 & 0x7FFFFFFF) | 0x20000000;
     M2C_FIELD(arg0, f32 *, 0x70) = lbl_80573420;
@@ -651,10 +644,10 @@ c5:
             } else {
                 t = fn_801CC084(((Obj80406808 *)arg0->f4C)->f94);
                 if ((u32)(t - 1) <= 1) goto s12;
-                if (t == 0) goto s0;
-                if (t == 3) goto s3;
+                switch (t) {
+                default:
                 switch(t) { case 7: goto sdone; default: goto sdef; }
-            s0:
+            case 0:
                 snd = lbl_80573428;
                 k = 0x21;
                 goto sdone;
@@ -663,9 +656,9 @@ c5:
                 snd = lbl_80573428;
                 k = 0x1F;
                 goto sdone;
-            s3:
+            case 3:
                 t = ((Obj80406808 *)arg0->f4C)->f94;
-                if (t == 0xBB8) goto sdone;
+                if (t == 0xBB8) goto sdone; /* goto ladder: a switch compiles to a different compare sequence */
                 if (fn_801CC724(t) == 5) {
                     k = 0x1F;
                 } else {
@@ -674,6 +667,7 @@ c5:
                 goto sdone;
             sdef:
                 k = 0x1F;
+                }
             }
         sdone:
             if (k >= 0) {
@@ -695,7 +689,7 @@ c5:
     arg0->f4 |= 1;
     M2C_FIELD(arg0, s32 *, 0x60)++;
     return;
-c6:
+case 6:
     if ((arg0->f4 & 1) && fn_801B3688(arg0->f4C, 4) == 0) {
         return;
     }
@@ -753,6 +747,7 @@ done6:
     fn_801BE51C(arg0->f4C);
     ((Obj80406E20 *)arg0->f4C)->f4 |= 0x08000000;
     M2C_FIELD(arg0, s32 *, 0x60)++;
+    }
 }
 
 #pragma cplusplus off

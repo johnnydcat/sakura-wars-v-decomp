@@ -423,7 +423,7 @@ s32 fn_801BD224(Obj80406E20 *arg0) {
     if ((u32)arg0->fB4 & 0x10) {
         return 1;
     }
-    arg0->fB4 = M2C_FIELD(arg0, volatile u32 *, 0xB4) | 0x10;
+    arg0->fB4 = M2C_FIELD(arg0, volatile u32 *, 0xB4) | 0x10; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
     temp_r31 = fn_801CD344((Arg801CD344)(s32)arg0->f21C, 4);
     var_r3 = fn_8001787C(0x58);
     if (var_r3 != NULL) {
@@ -480,7 +480,7 @@ s32 fn_801BD37C(Obj80406E20 *arg0) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_801BD3B4(Obj80406E20 *arg0, s32 arg1) {
  f32 fn_801AFD10(s32,void*,void*,s32,s32,s32);
@@ -517,7 +517,7 @@ void fn_801BD3B4(Obj80406E20 *arg0, s32 arg1) {
  if(first && firstValid){
  if(M2C_FIELD(state,s32*,0x298))return;
  total=0.0f;
- if(arg0->f3B8==0)goto mode0;
+ if(arg0->f3B8==0)goto mode0; /* goto ladder: a switch compiles to a different compare sequence */
  if(arg0->f3B8==1)goto mode1;
  goto modeDone;
  mode0:
@@ -569,7 +569,7 @@ void fn_801BD6F0(Obj80406E20 *arg0) {
     if (temp == arg0->f94) {
         if (fn_8019F2E8((u8 *) lbl_8056FFBC + 0x64, temp, 0) == arg0) {
             if (fn_801BD37C(arg0) != 0) {
-                if (!(((volatile Obj80406E20 *)arg0)->fA4 & 0x400000)) {
+                if (!(((volatile Obj80406E20 *)arg0)->fA4 & 0x400000)) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
                     arg0->fA4 |= 0x400000;
                     p = lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x9C) : NULL;
                     fn_801A0C20(M2C_FIELD(p, s32 *, 0x48), 0x1C, 0, 1, -1, 0.0f);
@@ -663,7 +663,7 @@ void fn_801BD9C4(Obj803FB980 *arg0) {
     fn_8037EDD0((s32)arg0->f8C + 0x4EC, (s32) lbl_803C4438, 0xF0);
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 s32 fn_801BD9DC(Obj804063A8 *arg0, u8 *arg1)
 {
@@ -901,7 +901,7 @@ if(id<0) return -1;
 mgr=lbl_8056FF88;
 if(mgr) a=M2C_FIELD(mgr,void**,0x9C); else a=0;
 if(!a) return -1;
-if(mgr) b=M2C_FIELD(*(void * volatile *)&lbl_8056FF88,void**,0x9C); else b=0;
+if(mgr) b=M2C_FIELD(*(void * volatile *)&lbl_8056FF88,void**,0x9C); else b=0; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 return ((s32 (*)(f32,s32,s32,s32,s32,s32))fn_801A0C20)(M2C_FIELD(temp_r8,f32*,0x3B4),M2C_FIELD(b,s32*,0x4C),id,M2C_FIELD(temp_r8,s32*,0x3B8),arg2,arg3);
 }
 

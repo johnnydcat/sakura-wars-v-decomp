@@ -347,13 +347,13 @@ s32 fn_8004CF88(Obj803E65B8 *arg0) {
     return 1;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 #pragma cplusplus off
 
 void fn_8004D010(Obj803E65B8 *arg0,s32 arg1,s32 arg2) {
 s32 fn_8004CF88(Obj803E65B8 *);
 u32 count, raw;
-if(arg1==0) goto first;
+if(arg1==0) goto first; /* goto ladder: a switch compiles to a different compare sequence */
 if(arg1==1) goto second;
 return;
 first:

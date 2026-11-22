@@ -612,7 +612,7 @@ p=((ChildA *)arg0->f360);if(p){p->destroy();arg0->f360=0;}
 
 void fn_8014F55C(Obj50E50 *arg0) {
 s32 fn_8014F5EC(void *); s32 fn_8014FE34(void *); M2C_UNK fn_80150158(void *); s32 fn_80150234(void *);
-if ((arg0->unk04 & 0x40000000) || ((volatile Obj50E50 *)arg0)->unk4C == 3 || (s32)((Obj80402300 *)arg0)->f4C == 1) return;
+if ((arg0->unk04 & 0x40000000) || ((volatile Obj50E50 *)arg0)->unk4C == 3 || (s32)((Obj80402300 *)arg0)->f4C == 1) return; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 switch (arg0->unk4C) {
 case 9: if (fn_8014F5EC(arg0) == 0 && fn_8014FE34(arg0) == 0) fn_80150158(arg0); break;
 case 5: fn_80150234(arg0); break;
@@ -1065,7 +1065,7 @@ extern "C" s32 fn_80150234(void *arg0) {
     u32 cur;
     int dir;
     s32 locked;
-    register u32 *list;
+    u32 *list;
     s32 var_r0;
     s32 mode;
     long next;
@@ -1073,7 +1073,7 @@ extern "C" s32 fn_80150234(void *arg0) {
     void *targetValue; void *&target=targetValue;
     s32 count;
     Rec8014 *r2;
-    register void *obj;
+    void *obj;
     struct { Rec8014 *p; } recS;
     u32 I1, I2, I3; RecTable8014 *T1, *T2; s32 O1, O2; long n; u8 *S_; s32 O3; u32 NUM;
     s32 key;
@@ -1189,7 +1189,7 @@ extern "C" s32 fn_80150234(void *arg0) {
     locked = 0;
     cur = M2C_FIELD(lbl_8056FF68, u32 *, 0x8);
     key = M2C_FIELD(lbl_8056FF68, s32 *, 0xC);
-    S_ = (u8 *)lbl_8056FFBC; S_ = (u8 *)(u32)S_;
+    S_ = (u8 *)lbl_8056FFBC; S_ = (u8 *)(u32)S_; /* hack: the second definition keeps this value its own variable web (register allocation); no natural form found */
     T1 = (RecTable8014 *)M2C_FIELD(S_, u32 *, 0x50); T1 = (RecTable8014 *)(u32)T1;
     for (I1 = 0, O1 = 0; I1 < T1->num; O1 += 16, I1++) {
         if (*(s32 *)((u8 *)T1->recs + O1) == key) { recS.p = &T1->recs[I1]; goto found1; }
@@ -1197,8 +1197,8 @@ extern "C" s32 fn_80150234(void *arg0) {
     recS.p = 0;
 found1:
     count = recS.p->count;
-    T2 = M2C_FIELD(S_, RecTable8014 **, 0x50); T2 = (RecTable8014 *)(u32)T2;
-    NUM = T2->num; NUM = (u32)(s32)NUM;
+    T2 = M2C_FIELD(S_, RecTable8014 **, 0x50); T2 = (RecTable8014 *)(u32)T2; /* hack: the second definition keeps this value its own variable web (register allocation); no natural form found */
+    NUM = T2->num;
     for (I2 = 0, O2 = 0; I2 < NUM; O2 += 16, I2++) {
         if (*(s32 *)((u8 *)T2->recs + O2) == key) { r2 = &T2->recs[I2]; goto found2; }
     }
@@ -1288,15 +1288,10 @@ void fn_80151C38(Obj80402300 *);
  Obj804026CC *child;
  f32 time;
  u32 flags;
- if((arg0->f4&0x40000000) || ((volatile Obj80402300 *)arg0)->f4C==3 || (state=((volatile Obj80402300 *)arg0)->f4C)==1)return;
- if(state==0)goto state0;
- if(state==6)goto state6;
- if(state==7)goto state7;
- if(state==8)goto state8;
- if(state==2)goto state2;
- if(state==4)goto state4;
- goto cleanup;
- state0: {
+ if((arg0->f4&0x40000000) || ((Obj80402300 *)arg0)->f4C==3 || (state=((volatile Obj80402300 *)arg0)->f4C)==1)return; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+ switch (state) {
+ default: goto cleanup;
+ case 0: {
  if(fn_801661D0(0)){
  mgr=fn_80166244(0);
  fn_8014B810(arg0,45,(s32)mgr,0);
@@ -1307,17 +1302,17 @@ void fn_80151C38(Obj80402300 *);
  if(alloc)alloc=fn_800B071C(alloc,arg0->f1B4);
  arg0->f1B0= (void *)(alloc);
  fn_80151C38(arg0);
- if(((volatile Obj80402300 *)arg0)->f4&1){flags=arg0->f4;arg0->f4C=6;arg0->f4=flags&~1U;}
+ if(((volatile Obj80402300 *)arg0)->f4&1){flags=arg0->f4;arg0->f4C=6;arg0->f4=flags&~1U;} /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
  else arg0->f4C=1;
  }
  }goto cleanup;
- state6: {
+ case 6: {
  fn_80150E80(arg0);arg0->f4C=8;arg0->f54=5.0f;
  }goto cleanup;
- state7: {
+ case 7: {
  fn_80150E80(arg0);arg0->f4C=8;arg0->f54=4.0f;
  }goto cleanup;
- state8: {
+ case 8: {
  if(fn_8014BFF0(arg0)==0)return;
  if(arg0->f48==2){
  valid=0;
@@ -1326,7 +1321,7 @@ void fn_80151C38(Obj80402300 *);
  }
  arg0->f4C=9;arg0->f54=0.0f;fn_801515D4(arg0);
  }goto cleanup;
- state2: {
+ case 2: {
  if(fn_8014BFF0(arg0)){
  child=arg0->f350;
  arg0->f4C=3;arg0->f54=0.0f;
@@ -1343,7 +1338,7 @@ arg0->f350=NULL;}
 arg0->f354=NULL;}
  }
  }goto cleanup;
- state4: {
+ case 4: {
  child=arg0->f350;if(child)child->f4C=3;
  child=arg0->f354;if(child)child->f4C=6;
  fn_80151718(arg0);arg0->f4C=5;arg0->f54=0.0f;
@@ -1370,6 +1365,7 @@ arg0->f354=NULL;}}
  }
  fn_8000FC40();
  }
+ }
 }
 
 void fn_80150C0C(Obj80402300 *arg0) {
@@ -1379,7 +1375,7 @@ void fn_801C8D28(void *); void fn_8039E3D0(void *,void *,Vec4_150C *); void fn_8
 Vec4_150C a,b;
 void *obj,*mgr,*child,*v;
 u32 saved;
-if ((arg0->f4&0x40000000) || *(volatile s32 *)((u8 *)arg0+0x4C)==3 || *(volatile s32 *)((u8 *)arg0+0x4C)==1 || !((s32)arg0->f60)) return;
+if ((arg0->f4&0x40000000) || *(s32 *)((u8 *)arg0+0x4C)==3 || *(volatile s32 *)((u8 *)arg0+0x4C)==1 || !((s32)arg0->f60)) return; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 {
 fn_8014B6A0(arg0);
 if (arg0->f198) fn_80164E5C(arg0->f198);
@@ -1432,13 +1428,13 @@ s32 fn_80150E50(Obj80402300 *arg0) {
     if (arg0->f4C == 3) {
         return (s32) arg0;
     }
-    if (((volatile Obj80402300 *)arg0)->f4C == 1) {
+    if (((volatile Obj80402300 *)arg0)->f4C == 1) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         return (s32) arg0;
     }
     return fn_8014B7F0(arg0);
 }
 
-#pragma opt_propagation off
+#pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_80150E80(Obj80402300 *arg0);
 void fn_80150E80(Obj80402300 *arg0) {
  void *fn_8001787C(s32);
@@ -1874,7 +1870,7 @@ for(i=0,offset=0;i<count;p++,offset+=4,i++) {
 }
 }
 #pragma push
-#pragma opt_propagation off
+#pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_80151B28(void *arg0, s16 *arg1, s32 arg2, s32 arg3);
 void fn_80151B28(void *arg0, s16 *arg1, s32 arg2, s32 arg3) {
     f32 fn_803819B8(s32, s32);
@@ -2085,7 +2081,7 @@ fn_80151CFC(arg0,10,8);
 fn_80151CFC(arg0,11,fn_801523E0(arg0,(s32)arg1,3));
 }
 
-#pragma opt_propagation off
+#pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_80152358(void *arg0, s32 arg1);
 void fn_80152358(void *arg0, s32 arg1) {
     void fn_80151CFC(Obj80402300 *, s32, s32);
@@ -2316,7 +2312,7 @@ if(child){fn_801C8D28(child);return (u8*)child+0x150;}
 fn_801C8D28(unit);return (u8*)unit+0x150;
 }
 #pragma push
-#pragma opt_propagation off
+#pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 extern "C" s32 fn_80152C04(s32 arg0) {
 extern void *lbl_8056FFBC; 
 void *mgr,*list; s32 done; void *item,*obj;
@@ -2366,7 +2362,7 @@ extern "C" void fn_80152EF0(void *arg0) {
     }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 extern "C" void fn_80152F54(s32 arg0,void *arg1,u32 arg2,u32 flags) {
  extern void *lbl_8056FF68;
  f32 matrix[12],rotated[12];

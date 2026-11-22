@@ -516,7 +516,7 @@ void fn_801B0EA0(u8 *arg0) {
     if (Actor_IsOne(arg0)) {
         return;
     }
-    if (*(volatile u32 *)(arg0 + 0xB0) & 0x20) {
+    if (*(volatile u32 *)(arg0 + 0xB0) & 0x20) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         return;
     }
     if (!(*(u32 *)(*(u8 **)((u8 *)lbl_8056FFBC + 0x60) + 4) & 0x20000000)) {
@@ -779,7 +779,7 @@ fn_80363074(mgr);
 }
 }
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void fn_801B1B48(S801B0EA0 *arg0,void *arg1,void *arg2,void *arg3,void *arg4) {
 void fn_80174E00(void*,s32);M2C_UNK fn_80174E6C(void*,s32);void fn_8006063C(void*,void*);
@@ -844,7 +844,7 @@ vertices[3]=0.0f;vertices[4]=0.0f;
 vertices[9]=0.0f;vertices[10]=1.0f;
 vertices[15]=1.0f;vertices[16]=0.0f;
 vertices[21]=1.0f;vertices[22]=1.0f;
-if((((volatile S801B0EA0 *)arg0)->fB0&0x40)&&!M2C_FIELD(lbl_8056FFBC,s32*,0x44)){
+if((((volatile S801B0EA0 *)arg0)->fB0&0x40)&&!M2C_FIELD(lbl_8056FFBC,s32*,0x44)){ /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
  stage=M2C_FIELD(lbl_8056FFBC,void**,0x60);
  if(!stage||!(((S80175A60 *)stage)->f4&0x20000000)){fn_80174E6C(query,-1);return;}
  sphere[0]=arg0->fBC;sphere[1]=arg0->fC0;sphere[2]=arg0->fC4;sphere[3]=arg0->fC8;sphere[4]=distance;
@@ -1008,7 +1008,7 @@ void fn_801B2934(Obj803FBC00 *arg0, void *arg1) {
  fn_80362BB0(vi);
  fn_8035E06C(((s32)((S80362BB0 *)vi)->f120),-1,0x800000);
  entry=M2C_FIELD(arg0->f8C,s32*,0x30);
- if(entry==0) goto clear;
+ if(entry==0) goto clear; /* goto ladder: a switch compiles to a different compare sequence */
  goto type1;
  }
  id=M2C_FIELD(fn_801C116C(arg0),u32*,0x13C);

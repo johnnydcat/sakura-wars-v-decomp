@@ -84,7 +84,7 @@ u8 lbl_804027B8[72] = {
 
 void *lbl_80402800[0xBD] = { (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000008, (void *)0x00000015, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000009, (void *)0x00000017, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000002, (void *)0x00000003, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000003, (void *)0xFFFFFFFF, (void *)0x00000001, (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000006, (void *)0xFFFFFFFF, (void *)0x00000001, (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000004, (void *)0x00000003, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000005, (void *)0xFFFFFFFF, (void *)0x00000001, (void *)0x00000004, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000007, (void *)0xFFFFFFFF, (void *)0x00000001, (void *)0x00000004, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x0000000A, (void *)0x00000022, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x0000000B, (void *)0x00000024, (void *)0x00000001, (void *)0x0000000A, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x0000000C, (void *)0x00000026, (void *)0x00000001, (void *)0x0000000A, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000017, (void *)0x00000038, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000018, (void *)0x0000000C, (void *)0x00000001, (void *)0x00000017, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x0000000D, (void *)0x00000031, (void *)0x00000001, (void *)0x0000000A, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x0000000E, (void *)0x0000002E, (void *)0x00000001, (void *)0x0000000A, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x0000000F, (void *)0x00000028, (void *)0x00000001, (void *)0x0000000A, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000010, (void *)0x0000002B, (void *)0x00000001, (void *)0x0000000A, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000011, (void *)0x00000031, (void *)0x00000001, (void *)0x0000000A, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000012, (void *)0x0000002E, (void *)0x00000001, (void *)0x0000000A, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000013, (void *)0x00000028, (void *)0x00000001, (void *)0x0000000A, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000014, (void *)0x0000002B, (void *)0x00000001, (void *)0x0000000A, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000015, (void *)0x00000033, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000016, (void *)0x00000035, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000019, (void *)0x0000003B, (void *)0x00000001, (void *)0x0000000A, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x0000001A, (void *)0x00000044, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void *fn_80156ED8(Obj80402B20 *arg0, s32 arg1, s32 arg2)
 {
   /* load-bearing (with global_optimizer off): the early dead `i = 0;`, the zero carried in `zero` for the first loop's init, and `clear` being a one-member struct */
@@ -202,7 +202,7 @@ extern "C" void fn_801570F4(Obj80402B20 *arg0) {
 }
 #pragma pop
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_80157160(Obj80402B20 *arg0) {
     void *fn_8019F284(void *, s32);
     M2C_UNK fn_8000ECA8(void *, ...);
@@ -321,18 +321,18 @@ void fn_80157160(Obj80402B20 *arg0) {
             break;
         case 10:
             if (arg0->f4 & 1) {
-                arg0->f4 = M2C_FIELD(arg0, volatile u32 *, 4) & ~1;
+                arg0->f4 = M2C_FIELD(arg0, volatile u32 *, 4) & ~1; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
                 fn_80159660(arg0, 1);
                 fn_8015AAB8(arg0, 1);
                 fn_8015A540(arg0, 0.0f);
             } else if (arg0->f4 & 2) {
-                arg0->f4 = M2C_FIELD(arg0, volatile u32 *, 4) & ~2;
+                arg0->f4 = M2C_FIELD(arg0, volatile u32 *, 4) & ~2; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
                 fn_80159660(arg0, 2);
                 fn_8015A98C(arg0, 1);
                 fn_8015AAB8(arg0, 1);
                 fn_8015A540(arg0, 0.0f);
             } else if (arg0->f4 & 4) {
-                arg0->f4 = M2C_FIELD(arg0, volatile u32 *, 4) & ~4;
+                arg0->f4 = M2C_FIELD(arg0, volatile u32 *, 4) & ~4; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
                 fn_80159660(arg0, 4);
                 fn_8015A540(arg0, 0.0f);
             }
@@ -535,7 +535,7 @@ static inline s32 SwapTag(s32 tag) {
     return __lwbrx(&v, 0);
 }
 
-#pragma opt_propagation off
+#pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_80157B44(void) {
 
     M2C_FIELD(((u8 *)lbl_80402800), u32 *, 0x80) = SwapTag(0x41474741);

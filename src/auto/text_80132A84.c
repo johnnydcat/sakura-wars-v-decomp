@@ -199,7 +199,7 @@ void *fn_80132BAC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return NULL;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_80132C2C(void *self) {
 void fn_8013381C(Obj803FF628 *); void fn_80133688(Obj803FF628 *);

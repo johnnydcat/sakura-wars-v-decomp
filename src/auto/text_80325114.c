@@ -239,7 +239,7 @@ void fn_80325260(void *arg0, u8 arg1) {
 }
 
 #pragma push
-#pragma optimize_for_size on
+#pragma optimize_for_size on /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_803252F0(QuadBuf *arg0, u8 arg1) {
     extern const f32 lbl_803D8428[];
     extern const f32 lbl_803D842C[];
@@ -281,7 +281,7 @@ void fn_803252F0(QuadBuf *arg0, u8 arg1) {
     }
 }
 #pragma pop
-#pragma optimize_for_size on
+#pragma optimize_for_size on /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_803253F0(QuadBuf *arg0, const Quad32 *arg1, s32 arg2) {
 s32 i;
 arg0->unk1=arg0->unk1<(u32)arg2?arg2:arg0->unk1;

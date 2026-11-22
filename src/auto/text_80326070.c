@@ -106,7 +106,7 @@ M2C_UNK fn_80325E70(u8 *arg0, s32 arg1, s32 arg2);
 extern "C" void *memcpy(void *, const void *, unsigned long);
 #pragma cplusplus off
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void *fn_80326070(Obj80423E68 *arg0, void *arg1, void *arg2) {
 s32 MEMAllocFromAllocator(s32,s32);

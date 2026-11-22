@@ -247,8 +247,8 @@ void fn_8007EBE0(Obj803E8D10 *arg0) {
 }
 #pragma cplusplus reset
 void fn_8007EC78(Obj803E8D10 *arg0) {
-    if (((volatile Obj803E8D10 *)arg0)->f4 & 0x4000) {
-        ((volatile Obj803E8D10 *)arg0)->f4 &= ~0x40;
+    if (((Obj803E8D10 *)arg0)->f4 & 0x4000) {
+        ((volatile Obj803E8D10 *)arg0)->f4 &= ~0x40; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
     }
     if (arg0->fA8 != 0) {
         arg0->fA8 -= 1;

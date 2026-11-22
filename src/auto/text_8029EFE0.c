@@ -108,7 +108,7 @@ struct Iterator { T *p; } node;
 node=*(struct Iterator *)&GetRangeList()->next;
 while(node.p!=(T*)&GetRangeList()->next) {
 T *cur=node.p;
-node=*(struct Iterator *)&node.p->next;
+node=node.p->next;
 cur->notify(begin,end);
 }
 }

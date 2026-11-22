@@ -559,7 +559,7 @@ extern "C" void fn_80061DD8(PmfObj *arg0, void *arg1) {
     (arg0->*((const PmfFn *)lbl_803B7D24)[arg0->id])(arg1);
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 #pragma cplusplus off
 s32 fn_80061E10(void *arg0, S80060C20 *arg1, void *arg2, void *arg3);
 s32 fn_80061E10(void *arg0, S80060C20 *arg1, void *arg2, void *arg3) {

@@ -324,7 +324,7 @@ arg0->f4D4=amount;
 }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_8013D074(Obj80400830 *arg0) {
 M2C_UNK fn_803ABC68(void *);
@@ -367,7 +367,7 @@ s32 sum;
     if (temp_r31 != 0) {
         temp_r0 = arg0->f4CC;
         if ((u32)temp_r0 <= 1) goto state01;
-if(temp_r0==3) goto state3;
+if(temp_r0==3) goto state3; /* goto ladder: a switch compiles to a different compare sequence */
 if(temp_r0==4) goto state4;
 if(temp_r0==5) goto state5;
 return;

@@ -264,7 +264,7 @@ static inline void StrRef_release(void **self) {
 M2C_UNK fn_8009AE54(s32 arg0, Variant *arg1);
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_8009AFF8(void **arg0,s32 value) {
 Variant *arg1=(Variant *)value;
@@ -297,7 +297,7 @@ void fn_8009B1B0(const Variant *arg0,void *arg1,const char *arg2) {
  p->f4=1;p->f10=2;
  obj=p->f8;if(obj && --obj->f8==0)fn_8037D0E8(obj,0);
  if(arg2 && *(s8*)arg2) {len=strlen(arg2);if(!arg2 || len<=0)obj=0;else obj=(void*)fn_803ACD98((u8*)p+8,arg2,len,0);p->f8=obj;}else p->f8=0;
- if(self->type==0)goto c0;
+ if(self->type==0)goto c0; /* goto ladder: a switch compiles to a different compare sequence */
  if(self->type==1)goto c1;
  if(self->type==2)goto c2;
  return;

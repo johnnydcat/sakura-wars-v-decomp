@@ -215,7 +215,7 @@ void fn_80140850(void *arg0, s32 arg1) {
     case 13:
         if (state->unk94 == 0x4E3F && (state->flags & 1)) {
             state->unkB0 |= 4;
-            state->flags = M2C_FIELD(state, volatile u32 *, 4) & ~1;
+            state->flags = M2C_FIELD(state, volatile u32 *, 4) & ~1; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         }
         break;
     }

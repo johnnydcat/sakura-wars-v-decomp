@@ -573,7 +573,7 @@ void fn_800D1FEC(Obj803ED0F0 *arg0) {
         arg0->f4 = flags & 0x7FFFFFFF & 0xEFFFFFFF | 0x20000000;
         return;
     case 1:
-        if (M2C_FIELD(arg0, volatile u32 *, 4) & 0x10000000) {
+        if (M2C_FIELD(arg0, volatile u32 *, 4) & 0x10000000) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
             arg0->f4 |= 0x80000000;
             *(Triple *) ((u8 *) arg0 + 0x34) = lbl_803ED078;
             arg0->f4C = 0;
@@ -621,7 +621,7 @@ void fn_800D2064(Obj803ED0F0 *arg0) {
     }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_800D2174(void *arg0) {
  void fn_800D3E4C(S800D3E4C *);
  void fn_800D3E9C(S800D3E9C *);
@@ -635,7 +635,7 @@ void fn_800D2174(void *arg0) {
  s32 state,delta,v,nz;
 
  state=((Obj803ED060 *)arg0)->f4C;
- if(state==0)goto state0;
+ if(state==0)goto state0; /* goto ladder: a switch compiles to a different compare sequence */
  if(state==0x64)goto state64;
  if(state==0x65)goto state65;
  if(state==0xC8)goto stateC8;
@@ -712,7 +712,7 @@ void fn_800D2174(void *arg0) {
   return;
  state65:
   v=fn_800C9FA4(((Obj803ED060 *)arg0)->f468);
-  if(v==1)goto result1;
+  if(v==1)goto result1; /* goto ladder: a switch compiles to a different compare sequence */
  if(v==3)goto result3;
  if(v==2)goto result2;
  goto defaultResult;
@@ -966,7 +966,7 @@ void fn_800D2C44(Obj803ED060 *arg0) {
 
 #pragma cplusplus on
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 extern "C" void fn_800D2D08(void *arg0) {
 u8 *row,*p; u32 k,i,j;
 ((Obj803ED060 *)arg0)->f54=0;
@@ -1030,7 +1030,7 @@ void fn_800D2E1C(void *arg0) {
     }
 }
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma opt_propagation off
 void fn_800D2ECC(void *arg0, s32 arg1, u32 arg2) {
 M2C_UNK fn_8001B7E4(s32,s32,s32,s8);
@@ -1271,7 +1271,7 @@ extern "C" void fn_800D3968(Obj803ED060 *arg0) {
 }
 
 #pragma cplusplus on
-#pragma opt_propagation off
+#pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 extern "C" void fn_800D3AC0(void *arg0, u32 arg1, s32 arg2) {
 
     void fn_800D2ECC(void *, s32, u32);

@@ -163,7 +163,7 @@ s32 fn_80041ED0(void) {
     return 0x3F;
 }
 
-#pragma opt_dead_assignments off
+#pragma opt_dead_assignments off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 /* b17x: the dead sum loop is the optimizer's guarded 8x unroll written out by hand so its remainder can reload cnt;
    lwbrx results in named locals and store-performing swap inlines put node below/above the right temps. */
@@ -251,7 +251,7 @@ if(sf){for(;si<se;si+=8){sum+=((PathPt_80041ED8*)self->f78)[si].time;sum+=((Path
 }
 for(;si<(cnt=self->f70)-1;si++)sum+=((PathPt_80041ED8*)self->f78)[si].time;
 }
-elapsed=0;hdr3=(u8*)self->f28;hdr3=(u8*)(u32)hdr3;
+elapsed=0;hdr3=(u8*)self->f28;hdr3=(u8*)(u32)hdr3; /* hack: the second definition keeps this value its own variable web (register allocation); no natural form found */
 for(i3=0,off3=0;i3<(s32)cnt-1;off3+=24,i3++){
 pts3=self->f78;
 elapsed+=M2C_FIELD(pts3+off3,s32*,0x10);
@@ -271,7 +271,7 @@ if(distance<0.0001f)distance=0.1f;
 fn_803A12B0(delta,delta,distance);
 fn_803A11D0((u8*)self+0x30,self->f78+offset,delta);
 total=SwapU32_80048E44(self->f2C->f8);
-if(total==0)goto axis0;if(total==1)goto axis1;if(total==2)goto axis2;if(total==3)goto axis3;if(total==4)goto axis4;if(total==5)goto axis5;goto axisEnd;{
+if(total==0)goto axis0;if(total==1)goto axis1;if(total==2)goto axis2;if(total==3)goto axis3;if(total==4)goto axis4;if(total==5)goto axis5;goto axisEnd;{ /* goto ladder: a switch compiles to a different compare sequence */
 axis0:SetVec4_80031B38(axis,10000.0f,0.0f,0.0f,1.0f);goto axisEnd;
 axis1:SetVec4_80031B38(axis,-10000.0f,0.0f,0.0f,1.0f);goto axisEnd;
 axis2:SetVec4_80031B38(axis,0.0f,10000.0f,0.0f,1.0f);goto axisEnd;
@@ -287,7 +287,7 @@ fn_80378670((u8*)self+0x60,lbl_8043BA58,(u8*)self+0x50,delta);
 fn_803A1100((s32)self+0x60,(s32)self+0x60);
 fn_803A12B0((u8*)self+0x60,(u8*)self+0x60,10.0f);
 total=M2C_FIELD(self->f78+offset,s32*,0x14);
-if(total==1)goto rotateEnd;if(total==2)goto rotatePlus;if(total==3)goto rotateMinus;
+if(total==1)goto rotateEnd;if(total==2)goto rotatePlus;if(total==3)goto rotateMinus; /* goto ladder: a switch compiles to a different compare sequence */
 self->f48=0;self->f44=0;self->f40=0;return;
 rotatePlus:fn_800429C0(self,delta,(f32*)((u8*)self+0x60),0x4000);goto rotateEnd;
 rotateMinus:fn_800429C0(self,delta,(f32*)((u8*)self+0x60),-0x4000);

@@ -160,7 +160,7 @@ void fn_8009C45C(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4) {
     } else {
         self[0x2B0 / 4] = 0;
     }
-    a = M2C_FIELD(arg1, volatile s32 *, 8);
+    a = M2C_FIELD(arg1, volatile s32 *, 8); /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
     b = M2C_FIELD(arg1, volatile s32 *, 0xC);
     c = M2C_FIELD(arg1, volatile s32 *, 0x10);
     d = M2C_FIELD(arg1, volatile u16 *, 2);
@@ -168,7 +168,7 @@ void fn_8009C45C(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4) {
     M2C_FIELD(self, volatile s32 *, 4) = a;
     M2C_FIELD(self, volatile s32 *, 8) = b;
     M2C_FIELD(self, volatile s32 *, 0xC) = c;
-    M2C_FIELD(self, volatile u16 *, 0x2BC) = d;
+    M2C_FIELD(self, u16 *, 0x2BC) = d;
     M2C_FIELD(self, volatile u16 *, 0x2B4) = e;
     self[0x29C / 4] = 0;
     self[0x2AC / 4] = 0;
@@ -230,7 +230,7 @@ void fn_8009C748(S8009C748 *arg0) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_8009C750(Obj803EBBD0 *arg0,s32 arg1,s32 arg2) {
 M2C_UNK fn_803AC664(void**,const char*,...);
@@ -372,7 +372,7 @@ const s32 lbl_80575CA8[2] = { 0, 0 };
 
 const u8 lbl_80571B80[8] = { 0, 0, 0, 0, 0, 0, 0, 0x20 };
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_8009CC28(S8009CC28 *arg0,void *arg1) {
 void *fn_803AF448(void*);M2C_UNK fn_803AF53C(void*,const char*,ScriptProperty*);
@@ -567,7 +567,7 @@ arg0->f4++;
 return M2C_FIELD(e,s32*,8);
 }
 
-#pragma opt_loop_invariants off
+#pragma opt_loop_invariants off /* hack: needed for the target's code (pmin-verified); no natural form found */
 extern "C" s32 fn_8009D604(Arg8009D604 arg0,s32 arg1,s32 arg2,s32 arg3) {
  extern const char lbl_803B8AD8[];
  s32 count=((S8009D308 *)arg0)->f4;

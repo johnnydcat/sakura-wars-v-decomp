@@ -440,7 +440,7 @@ arg0->f50=15;
 case 9:
 if(arg0->f50>0) {arg0->f50--;break;}
 owned=((DelObj4*)arg0->f48);
-arg0->f4=((volatile Obj803F7710 *)arg0)->f4|0x08000000;
+arg0->f4=((volatile Obj803F7710 *)arg0)->f4|0x08000000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 if(owned) {delete owned;arg0->f48=0;}
 arg0->f34=0;break;
 }

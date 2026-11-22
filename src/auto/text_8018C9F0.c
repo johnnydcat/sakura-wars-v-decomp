@@ -375,7 +375,7 @@ void fn_8018CC3C(Obj803FF070 *arg0) {
     fn_801BE2D0(arg0);
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_8018CD3C(Obj803FF070 *arg0) {
 
@@ -691,7 +691,7 @@ void fn_8018D7CC(Obj804054A0 *self) {
     data=(u8 *)obj->f238;
     if (!(obj->fAC&4)) {
         mode=(u32)self->f60;
-        if (mode==0) goto zero;
+        if (mode==0) goto zero; /* goto ladder: a switch compiles to a different compare sequence */
         if (mode==2) goto two;
         if (mode==4) goto four;
         goto chosen;

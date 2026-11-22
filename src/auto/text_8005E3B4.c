@@ -129,7 +129,7 @@ static f32 fn_80059F90(f32 arg0) {
     return *(f32 *) &u;
 }
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 s32 fn_8005E3B4(Obj803E6EF8 *arg0, void *arg1, s32 arg2, s32 arg3) {
 void *fn_80022978(void *);

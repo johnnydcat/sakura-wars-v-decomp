@@ -570,7 +570,7 @@ void fn_80033C74(Obj803E59E0 *arg0) {
     raw = arg0->f2C->fC;
     swapped = ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000));
     if (swapped != 0) {
-        if (M2C_FIELD(arg0, volatile u32 *, 0) & 1) {
+        if (M2C_FIELD(arg0, volatile u32 *, 0) & 1) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
             arg0->f54 = 0.0f;
             arg0->f0 |= 2;
         }

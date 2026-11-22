@@ -361,7 +361,7 @@ void *fn_8036A790(void *);
 M2C_UNK fn_8000D82C(void *);
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void *fn_801A3E10(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
 M2C_UNK fn_800177E8(void*,s32);M2C_UNK fn_8019A248(s32,s32);void fn_80174E00(void*,s32);
@@ -547,7 +547,7 @@ extern u8 lbl_80406E20[];extern const char lbl_803C2E68[];
         var_r0 = (void **)(M2C_FIELD(temp_r4_2,s32*,temp_r3*4));
     }
     ((Obj80406E20 *)arg0)->f238 = var_r0;
-    temp_r3_2 = (u32)(M2C_FIELD(arg4,volatile s32*,0x10));
+    temp_r3_2 = (u32)(M2C_FIELD(arg4,volatile s32*,0x10)); /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
     temp_r4_3 = (s32)(M2C_FIELD(temp_r30,s32* volatile*,0x44));
     if ((temp_r4_3 == 0) || (temp_r3_2 >= (u32) M2C_FIELD(temp_r30,s32**,0x48))) {
         var_r0_2 = (s32)(0);
@@ -592,7 +592,7 @@ extern u8 lbl_80406E20[];extern const char lbl_803C2E68[];
     ((Obj80406E20 *)arg0)->f1A0 = (f32) 1.0f;
     temp_r3_3 = (s32)(fn_801CC868(fn_801C113C(arg0),((Obj80406E20 *)arg0)->f94));
     ((Obj80406E20 *)arg0)->f45C = temp_r3_3;
-    if(temp_r3_3==0)goto mode0;
+    if(temp_r3_3==0)goto mode0; /* goto ladder: a switch compiles to a different compare sequence */
 if(temp_r3_3==1)goto mode1;
 if(temp_r3_3==2)goto mode2;
 goto modeDone;
@@ -761,7 +761,7 @@ block_77:
                         ((Obj80406E20 *)arg0)->f362 = (s16) temp_r3_10;
                     }
                 } else {
-                    temp_r3_11 = (s32)(((volatile Obj80406E20 *)arg0)->f90);
+                    temp_r3_11 = (s32)(((volatile Obj80406E20 *)arg0)->f90); /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
                     ((Obj80406E20 *)arg0)->f360 = (s16) temp_r3_11;
                     if ((s16) ((Obj80406E20 *)arg0)->f362 < 0) {
                         ((Obj80406E20 *)arg0)->f362 = (s16) temp_r3_11;
@@ -867,7 +867,7 @@ void fn_801A47CC(Obj80406E20 *arg0) {
 }
 
 #pragma cplusplus on
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 extern "C" void fn_801B3BDC(void*);
 extern "C" void fn_801B2E58(void*);
 extern "C" void fn_801B2D40(void*);
@@ -923,7 +923,7 @@ extern "C" void fn_801A4B90(Obj80406E20 *arg0) {
     }
     mode = 0;
     v = arg0->f3F8;
-    if (v == 6) goto m69;
+    if (v == 6) goto m69; /* goto ladder: a switch compiles to a different compare sequence */
     if (v == 9) goto m69;
     if (v == 7) goto m7;
     goto mdone;
@@ -989,7 +989,7 @@ mdone:
             found = 0;
             next = (s32)(cur + mode + 4) % 4;
             while (next != cur) {
-                if (next == 0) goto n0;
+                if (next == 0) goto n0; /* goto ladder: a switch compiles to a different compare sequence */
                 if (next == 3) goto n3;
                 if (next == 2) goto n2;
                 if (next == 1) goto n1;
@@ -1086,7 +1086,7 @@ check8:
         }
     }
     v = arg0->f3F8;
-    if (v == 4) goto s4;
+    if (v == 4) goto s4; /* goto ladder: a switch compiles to a different compare sequence */
     if (v == 9) goto s9;
     return;
 s4:
@@ -1116,7 +1116,7 @@ s9:
         return;
     }
     v = arg0->f3B8;
-    if (v == 0) goto t0;
+    if (v == 0) goto t0; /* goto ladder: a switch compiles to a different compare sequence */
     if (v == 1) goto t1;
     if (v == 2) goto t2;
     if (v == 3) goto t3;
@@ -1251,7 +1251,7 @@ s32 fn_8036AF70(s32);s32 fn_8036AF8C(s32);
 extern void *lbl_8056FFC8;
 
 u32 old,flags,update; u32 *current,*other; void *ref,*next,*model; f32 dt,length,limit;
-old=M2C_FIELD(arg0,volatile u32*,0xB0);update=old&0x800;
+old=M2C_FIELD(arg0,volatile u32*,0xB0);update=old&0x800; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 M2C_FIELD(arg0,u32*,0xB0)&=0xFEFFE07F;
 M2C_FIELD(arg0,u32*,0xAC)&=~0x80;
 if(old&0x400){
@@ -1278,7 +1278,7 @@ if(!(flags&0x04000000)&&(!(flags&0x20000000)||(flags&0x40000000))){
 if((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5C),u32*,0x18)&0x0ED00000)==0x0ED00000)dt=0.0f;else dt=M2C_FIELD(lbl_8056FFC8,f32*,0x50);
 M2C_FIELD(arg0,f32*,0x1C8)=M2C_FIELD(arg0,f32*,0x1C4)*dt+M2C_FIELD(arg0,f32*,0x1C8);
 length=((f32(*)(s32))fn_8036AF70)(M2C_FIELD(arg0,s32*,0x1A8));
-flags=M2C_FIELD(arg0,volatile u32*,0xB0);
+flags=M2C_FIELD(arg0,volatile u32*,0xB0); /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 if(flags&0x08000000){if(M2C_FIELD(arg0,f32*,0x1C8)>length){M2C_FIELD(arg0,f32*,0x1C8)-=length;M2C_FIELD(arg0,u32*,0xB0)|=0x80000000;}}
 else if(flags&0x20000000){if(M2C_FIELD(arg0,f32*,0x1C8)>length){M2C_FIELD(arg0,f32*,0x1C8)=0.0f;M2C_FIELD(arg0,u32*,0xB0)=(M2C_FIELD(arg0,u32*,0xB0)&~0x40000000)|0x80000000;}}
 else{if(M2C_FIELD(arg0,f32*,0x1C8)>length-1.0f){M2C_FIELD(arg0,f32*,0x1C8)=length-1.0f;M2C_FIELD(arg0,u32*,0xB0)|=0x80000000;}}
@@ -1291,7 +1291,7 @@ if(!(flags&0x04000000)&&(flags&0x20000000)&&!(flags&0x40000000)){
 if((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5C),u32*,0x18)&0x0ED00000)==0x0ED00000)dt=0.0f;else dt=M2C_FIELD(lbl_8056FFC8,f32*,0x50);
 M2C_FIELD(arg0,f32*,0x1D0)=M2C_FIELD(arg0,f32*,0x1CC)*dt+M2C_FIELD(arg0,f32*,0x1D0);
 length=((f32(*)(s32))fn_8036AF8C)(M2C_FIELD(arg0,s32*,0x1A8));
-flags=M2C_FIELD(arg0,volatile u32*,0xB0);
+flags=M2C_FIELD(arg0,volatile u32*,0xB0); /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 if(flags&0x08000000){if(M2C_FIELD(arg0,f32*,0x1D0)>length){M2C_FIELD(arg0,f32*,0x1D0)-=length;M2C_FIELD(arg0,u32*,0xB0)|=0x80000000;}}
 else if(flags&0x20000000){if(M2C_FIELD(arg0,f32*,0x1D0)>length){M2C_FIELD(arg0,f32*,0x1D0)=0.0f;M2C_FIELD(arg0,u32*,0xB0)=(M2C_FIELD(arg0,u32*,0xB0)&~0x40000000)|0x80000000;}}
 else{if(M2C_FIELD(arg0,f32*,0x1D0)>length-1.0f){M2C_FIELD(arg0,f32*,0x1D0)=length-1.0f;M2C_FIELD(arg0,u32*,0xB0)|=0x80000000;}}

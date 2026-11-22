@@ -666,7 +666,7 @@ void fn_801AF97C(S801AF86C *arg0, s32 arg1) {
 }
 
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_lifetimes off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 M2C_UNK fn_801AFA4C(Obj80406FD8 *arg0){
 M2C_UNK fn_8000D810(void*);void fn_801B4074(void*,s32,s32,s32);extern s32 lbl_8056FF68;
@@ -1081,7 +1081,7 @@ f32 fn_801AFD10(s32 arg0, S801A67E0 *arg1, S801A67E0 *arg2, s32 arg3, s32 arg4, 
 }
 
 #pragma cplusplus on
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 extern "C" void fn_801B05AC(Obj80406FD8 *arg0) {
 s32 fn_801CC084(s32); void fn_8016FB80(s32);void fn_8016F954(s32);
 void fn_8019C7D0(void*,s32,s32);M2C_UNK fn_8000CD34(s32,s32,s32);
@@ -1123,7 +1123,7 @@ for(i=0,offset=0;i<count;offset+=4,i++){
 actor=M2C_FIELD((u8*)arg0->f48+offset,void**,0x1C4);
 if(((S801A54EC *)actor)->fA4&0x8000){
 ok=0;
-if(pass==0)goto type0;
+if(pass==0)goto type0; /* goto ladder: a switch compiles to a different compare sequence */
 if(pass==1)goto type1;
 if(pass==2)goto type2;
 if(pass==3)goto type3;

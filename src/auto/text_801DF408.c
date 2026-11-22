@@ -408,7 +408,7 @@ void fn_801DFB6C(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
-#pragma opt_propagation off
+#pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma fp_contract off
 #pragma opt_common_subs off
 void fn_801DFBB4(Obj804087B0 *arg0) {

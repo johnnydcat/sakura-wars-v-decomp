@@ -1142,7 +1142,7 @@ void fn_80073830(void *arg0) {
     }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_800738BC(S_CellAt74134_80071708 *arg0,void * __restrict arg1) {
 M2C_UNK fn_8037D0E8(void*,s32);
@@ -1277,7 +1277,7 @@ void fn_80073DFC(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_80073FFC(s32 *);
 
 void fn_80073E44(S80073E44 *arg0) {
@@ -1386,7 +1386,7 @@ void fn_80074008(S_CellAt74134_80071708 *arg0) {
     }
 }
 
-#pragma fp_contract off
+#pragma fp_contract off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma opt_strength_reduction off
 
 void fn_80074134(S_CellAt74134_80071708 *arg0) {
@@ -1407,11 +1407,8 @@ void fn_80074134(S_CellAt74134_80071708 *arg0) {
     s32 skip;
     void *cell;
     v=arg0->f58;
-    if(v==0)goto state0;
-    if(v==1)goto state1;
-    if(v==2)goto state2;
-    return;
-    state0:
+    switch (v) {
+    case 0:
         arg0->f4=(arg0->f4&~0x5000)|0x2000;
         arg0->f374=0.0f;
         arg0->f378=0.0f;
@@ -1420,7 +1417,7 @@ void fn_80074134(S_CellAt74134_80071708 *arg0) {
         arg0->f358=0;
         fn_800B9C4C((u8*)arg0+0x98);
         arg0->f58++;
-    state1:
+    case 1:
         if(!(arg0->f4&0x1000)){
             active=0;
             skip=fn_800914AC()!=0;
@@ -1485,7 +1482,7 @@ void fn_80074134(S_CellAt74134_80071708 *arg0) {
         }
         arg0->f374+=(f32)M2C_FIELD(lbl_8043B210,u32*,0)*M2C_FIELD(lbl_8043B210,f32*,0x44);
         if(!done)return;
-    state2:
+    case 2:
         arg0->f58=2;
         if(fn_80073678(arg0)>0)return;
         flags=arg0->f4;
@@ -1494,6 +1491,7 @@ void fn_80074134(S_CellAt74134_80071708 *arg0) {
         arg0->f388=0;
         zero=0;
         fn_8009429C(arg0,&zero);
+    }
 }
 
 void fn_80074690(void *arg0) {

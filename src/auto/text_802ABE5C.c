@@ -161,7 +161,7 @@ void fn_802AC070(void *arg0, void *arg1, s32 arg2) {
     OSRestoreInterrupts(level);
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 struct VJob *fn_802AC0F0(void *arg0) {
 s32 OSDisableInterrupts(); M2C_UNK OSRestoreInterrupts(s32); M2C_UNK fn_802B1890(void *,void **);
 void *a;void *b;void *c; s32 irq; s32 level; s32 obj;

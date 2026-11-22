@@ -1951,7 +1951,7 @@ void fn_800871F8(S800871F8 *arg0) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_80087D74(S80087D74 *arg0) {
 s32 fn_80095D1C(s32);s32 fn_80075F44(s32,s32);
 s32 fn_8007523C(s32,s32,s32,s32,s32,s32);
@@ -1965,7 +1965,7 @@ s32 a,b,c,d,e;
 u32 ready;
 S80087D74_obj *obj;
 s32 p=fn_80095D1C(0x11F);
-if(arg0->f2C0==0) goto start;
+if(arg0->f2C0==0) goto start; /* goto ladder: a switch compiles to a different compare sequence */
 if(arg0->f2C0==1) goto next;
 return;
 start:
@@ -2192,7 +2192,7 @@ void fn_80088614(S80088614 *arg0) {
     }
 }
 
-#pragma opt_strength_reduction off
+#pragma opt_strength_reduction off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_80088704(S80088704 *arg0) {
 s32 fn_80095D1C(s32); void *fn_8007F9D4(s32,s32); void *fn_8007FA0C(s32,void*,s32);
 s32 fn_80079A30(void*,s32); s32 fn_80079A64(void*,s32,s32);
@@ -2312,7 +2312,7 @@ v3=arg0->f74;
  if(&v.obj!=NULL) {obj=v.obj;if(obj) {count=((S80088A6C_obj *)obj)->f8-1;((S80088A6C_obj *)obj)->f8=count;if(count==0) fn_8037D0E8(obj,0);}}
 }
 
-#pragma opt_strength_reduction off
+#pragma opt_strength_reduction off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_80088CD0(S80088CD0 *arg0) {
  s32 fn_80095D1C(s32);
  void *fn_8007F9D4(s32,s32);

@@ -368,7 +368,7 @@ static void fn_80197728_B(Obj804061C0 *arg0) {
     ((M2C_UNK (*)(s32, M2C_UNK))fn_801B3A84)((s32)arg0->f4C, 0x2A94);
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 extern void fn_800F0240();
 
@@ -529,20 +529,13 @@ void *obj,*sub,*child,*owner;
 u32 value;
 fn_8000FC28();fn_8000FB90(1);fn_80360E3C();fn_80360E18(12);
 state=arg0->f54;
-if(state==-1)goto idle;
-if(state==0)goto start;
-if(state==1)goto wait;
-if(state==2)goto advance;
-if(state==3)goto create;
-if(state==4)goto ready;
-if(state==5)goto update;
-return;
-idle:arg0->f54=-1;return;
-start:fn_8019DFF8();arg0->f54++;
-wait:if(fn_8008F638()!=0)return;
+switch (state) {
+case -1:arg0->f54=-1;return;
+case 0:fn_8019DFF8();arg0->f54++;
+case 1:if(fn_8008F638()!=0)return;
 arg0->f54++;
-advance:arg0->f54++;
-create:
+case 2:arg0->f54++;
+case 3:
 obj=fn_8001787C(0x50);
 if(obj){sub=arg0;if(arg0)sub=(u8*)arg0+0x34;obj=fn_801A1A18(obj,(s32)arg0,(s32)sub);}
 arg0->f68=obj;
@@ -556,12 +549,12 @@ obj=fn_8001787C(0x5C);
 if(obj)obj=fn_8019E8AC(obj,arg0);
 arg0->f64=obj;
 arg0->f54++;
-ready:
+case 4:
 if(!(M2C_FIELD(arg0->f5C,u32*,4)&0x20000000))return;
 child=arg0->f78;
 ((T_Obj804061C0_78 *)child)->f4|=0x10000000;
 arg0->f54++;
-update:
+case 5:
 child=arg0->f78;
 value=((T_Obj804061C0_78 *)child)->f3C;
 if(value==1 && ((T_Obj804061C0_78 *)child)->f40==0){
@@ -572,6 +565,7 @@ arg0->f78->f40=1;
 owner=arg0->f68;
 ((T_Obj804061C0_68 *)owner)->f18&=0xF10F7FFF;
 arg0->f78->f40=0;
+}
 }
 }
 

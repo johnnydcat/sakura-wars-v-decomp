@@ -1671,7 +1671,7 @@ void fn_8020A5E0(s32 arg0) {
     fn_8020A5E8(arg0, 1);
 }
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_8020A5E8(S8020A5D8 *arg0, s32 arg1) {
 s32 fn_80095D1C(s32);
 M2C_UNK fn_80094348(s32,s32);
@@ -2093,7 +2093,7 @@ void fn_8020B724(S8020B724 *arg0) {
 }
 
 #pragma push
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_8020B954(S8020B954 *arg0) {
 s32 fn_80095D1C(s32);
 M2C_UNK fn_80094348(s32,s32);
@@ -2741,7 +2741,7 @@ void fn_8020D4E8(S80209FC4 *arg0) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_8020D5B0(S8020D5B0 *arg0){
 s32 fn_80095D1C(s32);M2C_UNK fn_80094348(s32,s32);M2C_UNK fn_800943B0(s32,s32,s32*);M2C_UNK fn_8009442C(s32,s32,s32*,s32*);M2C_UNK fn_800944BC(s32,s32,s32*,s32*,s32*);M2C_UNK fn_80094540(s32,s32,s32*,s32*,s32*,s32*);
 Variant fn_800A6B68(s32,s32);s32 fn_800C136C(void);M2C_UNK fn_800C1188(s32,s32);
@@ -2753,7 +2753,7 @@ f32 x,y,z,w,tmp;void *obj;s32 count;
 s32 r,q,p,base,mode;
 r=fn_80095D1C(0x1009);q=fn_80095D1C(0x11A);p=fn_80095D1C(0x105);base=fn_80095D1C(0x1000);
 mode=arg0->f2C0;
-if(mode==0)goto stage0;if(mode==1)goto stage1;if(mode==2)goto stage2;if(mode==3)goto stage3;if(mode==4)goto stage4;if(mode==5)goto stage5;goto end;
+if(mode==0)goto stage0;if(mode==1)goto stage1;if(mode==2)goto stage2;if(mode==3)goto stage3;if(mode==4)goto stage4;if(mode==5)goto stage5;goto end; /* goto ladder: a switch compiles to a different compare sequence */
 stage0:
 if(arg0->f10<2)VariantClear09AF4((Variant*)((u8*)arg0+0x28));
 a=VariantInt((Variant*)((u8*)arg0+0x14));fn_800943B0(r,0x10091004,&a);
@@ -3901,8 +3901,8 @@ void fn_80210344(S80209FC4 *arg0) {
         fn_80094348(p, 1);
         arg0->f2C0++;
     case 1:
-        if (!(((volatile Obj8040A4D0 *)p)->f4 & 0x80000000)) {
-            ((volatile Obj8040A4D0 *)p)->f4 |= 0x8000;
+        if (!(((Obj8040A4D0 *)p)->f4 & 0x80000000)) {
+            ((volatile Obj8040A4D0 *)p)->f4 |= 0x8000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
             v.obj = NULL;
             v.value.i = 0;
             v.type = 0;

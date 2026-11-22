@@ -344,9 +344,9 @@ void *fn_8002393C(u8 *arg0, s32 arg1) {
     void fn_8001BB1C();
     extern s32 lbl_8056FDA0;
     
-    register s32 zero;
-    register s32 off;
-    register u32 i;
+    s32 zero;
+    s32 off;
+    u32 i;
     T_fn_8002393C_p *p;
     void *next;
 

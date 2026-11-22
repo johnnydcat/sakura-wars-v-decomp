@@ -313,7 +313,7 @@ s32 fn_80026DDC(void) {
 }
 
 #pragma push
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_80026DE4(Obj803E52A0 *arg0) {
 s32 fn_8037D2CC(s32,s32,s32); s32 fn_8037E314(s32,s32,s32);
 void fn_8036EB8C(s32,void*,void*); void fn_80027540(Obj803E52A0 *,f32);
@@ -351,7 +351,7 @@ arg0->f0|=0x40000000;
 }
 #pragma pop
 
-#pragma opt_lifetimes off
+#pragma opt_lifetimes off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_800271A4(Obj803E52A0 *arg0,s32 arg1,f32 dt) {
  void fn_80027540(Obj803E52A0 *, f32); void fn_80027A10(void *,s32,f32);
  void fn_800282CC(Obj803E52A0 *); f64 fn_802240F0(f64);
@@ -732,7 +732,7 @@ void fn_80028794(Obj803E52A0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
  fn_803A11D0(arg2,arg2,vec);
 }
 
-#pragma opt_strength_reduction off
+#pragma opt_strength_reduction off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_80028888(Obj803E52A0 *arg0) {
 s32 fn_8037D2CC(s32,s32,s32);
 M2C_UNK fn_8037D388(s32,s32,s32);

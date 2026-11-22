@@ -432,7 +432,7 @@ void fn_800B9538(Obj803EC750 *arg0) {
     S800BB284 *var_r31;
 
     var_r31 = ((void*)arg0->f1610);
-    if (((volatile Obj803EC750 *)arg0)->f4 & 0x8000) {
+    if (((volatile Obj803EC750 *)arg0)->f4 & 0x8000) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         arg0->f4 &= ~0x8000;
         while (var_r31 != NULL) {
             fn_800BB8A8(var_r31);
@@ -452,7 +452,7 @@ void fn_800B9538(Obj803EC750 *arg0) {
 void fn_800B95D0(S800B95D0 *arg0) {
     M2C_UNK fn_80363F2C();
 
-    if (((volatile S800B95D0 *)arg0)->f4 & 0x4000) {
+    if (((volatile S800B95D0 *)arg0)->f4 & 0x4000) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         arg0->f4 &= ~0x4000;
         fn_80363F2C();
     }
@@ -1732,7 +1732,7 @@ void *fn_800BBE84(void *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_800BBF10(void *arg0) {
     s32 fn_8000D7B8(s32);

@@ -185,7 +185,7 @@ s32 fn_800B065C(void *arg0) {
     return 1;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 M2C_UNK fn_800B071C(Obj803EC338 *arg0, void *arg1);
 M2C_UNK fn_800B071C(Obj803EC338 *arg0, void *arg1) {
 void *fn_800B09F4(void*,u32);
@@ -554,7 +554,7 @@ s32 fn_800B12AC(S800B111C *arg0,s32 *out,f32 *t,s32 mode,s32 start,s32 end,f32 d
  default:*out=end;done=1;*t=1.0f;break;
  case 1:{
  f32 f;
- start=(u16)start;b=end;
+ start=(u16)start;b=end; /* hack: the second definition keeps this value its own variable web (register allocation); no natural form found */
  f=*t;
  *out=(s16)((s16)start+(s16)fn_80381544(f*fn_80381560((s16)b-(s16)start)));
  break;
@@ -569,7 +569,7 @@ s32 fn_800B12AC(S800B111C *arg0,s32 *out,f32 *t,s32 mode,s32 start,s32 end,f32 d
  return done;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_800B13AC(Obj803EC338 *arg0);
 void fn_800B13AC(Obj803EC338 *arg0) {
     void fn_800B14F4(Obj803EC338 *);

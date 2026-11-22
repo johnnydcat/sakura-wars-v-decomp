@@ -308,7 +308,7 @@ extern "C" void fn_800641FC(Obj803E71D0 *arg0) {
             if (p != NULL) {
                 M2C_FIELD(((Obj803E71D0 *)p)->f38, void **, 4) = p;
             } else {
-                M2C_FIELD(*(void * volatile *)((u8 *) arg0 + 0x38), void **, 4) = NULL;
+                M2C_FIELD(*(void * volatile *)((u8 *) arg0 + 0x38), void **, 4) = NULL; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
             }
         }
     }

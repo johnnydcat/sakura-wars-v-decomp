@@ -699,7 +699,7 @@ extern "C" s32 fn_801A8578(void *arg0) {
 }
 
 #pragma cplusplus reset
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 s32 fn_801A86D4(void *arg0,s32 arg1,s32 arg2,s32 arg3) {
 s32 fn_8019F8C0(void *);
@@ -893,7 +893,7 @@ s32 fn_801A8DE0(void *arg0, s32 arg1) {
     return 1;
 }
 
-#pragma opt_propagation off
+#pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void *fn_801A8EBC(s32 selfArg) {
     s32 fn_801A9228(s32);
     s32 fn_8019F8C0(void *);

@@ -233,7 +233,7 @@ extern "C" void *fn_801ED4F0(Obj80408950 *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_801ED598(Obj80408950 *arg0) {
     extern void *lbl_8043B948[];
 
@@ -256,9 +256,9 @@ void fn_801ED598(Obj80408950 *arg0) {
     }
     if ((M2C_FIELD(lbl_8043B948[1], s32 *, 0x4C) & 0x400000) &&
         (M2C_FIELD(lbl_8043B948[1], s32 *, 0x54) & 0x400)) {
-        M2C_FIELD(M2C_FIELD(arg0->f34, void *volatile *, 0x38), s32 *, 0x48) =
-            !M2C_FIELD(M2C_FIELD(arg0->f34, void *volatile *, 0x38), s32 *, 0x48);
-        M2C_FIELD(M2C_FIELD(arg0->f34, void *volatile *, 0x38), s32 *, 0x4C) =
+        M2C_FIELD(M2C_FIELD(arg0->f34, void **, 0x38), s32 *, 0x48) =
+            !M2C_FIELD(M2C_FIELD(arg0->f34, void *volatile *, 0x38), s32 *, 0x48); /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+        M2C_FIELD(M2C_FIELD(arg0->f34, void **, 0x38), s32 *, 0x4C) =
             M2C_FIELD(M2C_FIELD(arg0->f34, void *volatile *, 0x38), s32 *, 0x48);
     }
     temp_r4 = arg0->f34;
@@ -266,11 +266,11 @@ void fn_801ED598(Obj80408950 *arg0) {
     if ((mask & ((T801EDD38_temp_r4 *)temp_r4)->f18) == 0x0EF08000) {
         return;
     }
-    if (M2C_FIELD(((volatile T801EDD38_temp_r4 *)temp_r4)->f38, s32 *, 0x48) == 0) {
+    if (M2C_FIELD(((volatile T801EDD38_temp_r4 *)temp_r4)->f38, s32 *, 0x48) == 0) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         return;
     }
     objs = lbl_8043B948;
-    temp_b = ((volatile T801EDD38_temp_r4 *)temp_r4)->f38;
+    temp_b = ((T801EDD38_temp_r4 *)temp_r4)->f38;
     M2C_FIELD(temp_b, void **, 0x28) = objs[1];
     if (M2C_FIELD(objs[1], s32 *, 0x4C) & 0x400000) {
         v0 = (s32) (-20.0f * fn_8037F78C(objs[1], 0));

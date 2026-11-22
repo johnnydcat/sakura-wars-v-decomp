@@ -542,7 +542,7 @@ static inline void fn_800A3FE8_release(void **ref) {
     }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void *fn_800A2FC0(Obj803EC000 *arg0, s32 arg1) {
     M2C_UNK fn_800177E8(void *, s32);
     M2C_UNK fn_800991B0(void *);
@@ -602,7 +602,7 @@ void *fn_800A3064(void *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_800A311C(Obj803EC000 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     M2C_UNK fn_800A9274(void *, s32 *, s32, s32);
     M2C_UNK fn_8009BBE4(void *);
@@ -1403,7 +1403,7 @@ extern "C" s32 fn_800A440C(Obj803EBFC8 *arg0, void *arg1) {
 }
 
 #pragma cplusplus off
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void *fn_800A4684(Obj803EC000 *arg0) {
 void fn_803AEEB8(void *);
 void fn_800A6188(s32, void *);
@@ -1527,7 +1527,7 @@ const s32 lbl_80571CA8[2] = {
 const s32 lbl_80571CB0[2] = {
     5, 0
 };
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void *fn_800A4B0C(Obj803EBFB0 *arg0, void *arg1, void *arg2) {
 M2C_UNK fn_80215630(void*,void*,void*,s32,s32);
 void fn_80098F00(void*); void fn_80098FC8(void*); void fn_80099060(void*);
@@ -1604,7 +1604,7 @@ arg0->f4|=0x20000000;return arg0;
 extern "C" M2C_UNK fn_802157A0(s32, void *);
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 extern "C" void *fn_800A5030(Obj803EBFB0 *arg0,s32 arg1) {
 extern u8 lbl_803DF4E0[];
 s32 offset,i;
@@ -1666,7 +1666,7 @@ extern "C" M2C_UNK fn_8009AE54(void *, Elem14 *);
 extern "C" M2C_UNK fn_8009AFF8(void *, void *);
 extern "C" M2C_UNK fn_803AC664(void *, ...);
 extern "C" void fn_800A5720(void *, s32);
-#pragma opt_strength_reduction off
+#pragma opt_strength_reduction off /* hack: needed for the target's code (pmin-verified); no natural form found */
 extern "C" void fn_800A5274(void *arg0, s32 arg1) {
 extern char lbl_803EB334[];
 extern void *lbl_8056FC10;
@@ -1785,7 +1785,7 @@ default: fn_8000ED4C((char *)lbl_803B8C60+0x19); return;
 }
 }
 
-#pragma opt_loop_invariants off
+#pragma opt_loop_invariants off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_800A5720(void *arg0, s32 arg1) {
 M2C_UNK fn_8009AE54(void *, Elem14 *);
 #pragma cplusplus on
@@ -1934,7 +1934,7 @@ return arg0;
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void *fn_800A5C9C(void *arg0,void *arg1){
  u64 fn_803ADAB8(void*,const char*);u64 fn_803AD6E0(void*,s32,s32);u64 fn_803AD888(void*,s32);s32 fn_803AD36C(void*);
  s32 fn_800A6B18(void);s32 fn_800A31C0(s32,s32);s32 fn_8000D7B8(s32);void *fn_8000D760(s32);
@@ -2433,7 +2433,7 @@ extern "C" s32 fn_800A6FDC(T_fn_800A6FDC_arg0 *arg0) {
     return 1;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 extern "C" void fn_800A7038(Obj803EC088 *arg0,void *arg1){
 M2C_UNK fn_800A806C(s32,void*);
 M2C_UNK fn_800A8084(s32,void*,s32);
@@ -2443,7 +2443,7 @@ void *fn_8000D760(s32);void *fn_800B3900(void*,s32,s32,s32);
 M2C_UNK fn_8037EDD0(void*,void*,s32);
 u32 hdr[0x46];s32 part;u8 *tail,*base,*dst,*src,*node,*buffer,*end;void *p; s32 n,overflow,offset,state,next,second;
 state=((Obj803EC050 *)arg1)->f140;
-if(state==0)goto state0;
+if(state==0)goto state0; /* goto ladder: a switch compiles to a different compare sequence */
 if(state==1)goto state1;
 if(state==2)goto state2;
 return;
@@ -2518,7 +2518,7 @@ void *fn_800A736C(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 extern "C" void fn_800A73C4(Obj803EC088 *arg0,void *arg1){
 s32 fn_8021C530(void*,void*);
 M2C_UNK fn_800A806C(s32,void*);
@@ -2529,7 +2529,7 @@ void *fn_8000D760(s32);void *fn_800B3900(void*,s32,s32,s32);
 M2C_UNK fn_8037EDD0(void*,void*,s32);
 u32 hdr[0x46];s32 part;u8 *tail,*buffer,*dst,*src,*node,*base,*end,*prev,*following;void *p; s32 n,overflow,offset,state,next,second,key0,key1;
 state=((Obj803EC050 *)arg1)->f140;
-if(state==0)goto state0;
+if(state==0)goto state0; /* goto ladder: a switch compiles to a different compare sequence */
 if(state==1)goto state1;
 if(state==2)goto state2;
 return;
@@ -2950,10 +2950,10 @@ s32 fn_800A8324(Obj803EC050 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
 void fn_800A809C(Obj803EC088 *, void *);
 M2C_UNK strncpy(void *, s32, s32);
 extern void *lbl_8056FE40;
-if (*(volatile u32 *)((u8 *)arg0+4) & 0x80000000) return 0;
-if (lbl_8056FE40 == 0) { *(volatile u32 *)((u8 *)arg0+4) |= 0x40000000; return 0; }
+if (*(u32 *)((u8 *)arg0+4) & 0x80000000) return 0;
+if (lbl_8056FE40 == 0) { *(volatile u32 *)((u8 *)arg0+4) |= 0x40000000; return 0; } /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 arg0->f34 = arg4;
-*(volatile u32 *)((u8 *)arg0+4) = (*(volatile u32 *)((u8 *)arg0+4) | 0x80000000) & 0x9FFFFFFF;
+*(u32 *)((u8 *)arg0+4) = (*(volatile u32 *)((u8 *)arg0+4) | 0x80000000) & 0x9FFFFFFF;
 arg0->f38 = arg5;
 arg0->f13B = 0;
 strncpy((u8 *)arg0+0x3C,arg3,0xFF);
@@ -2972,7 +2972,7 @@ s32 fn_800A8400(Obj803EC050 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK strncpy(void *, s32, s32);
     extern void *lbl_8056FE40;
 
-    if (*(volatile u32 *)((u8 *)arg0 + 4) & 0x80000000) {
+    if (*(u32 *)((u8 *)arg0 + 4) & 0x80000000) {
         return 0;
     }
     if (lbl_8056FE40 == NULL) {
@@ -2980,7 +2980,7 @@ s32 fn_800A8400(Obj803EC050 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         return 0;
     }
     arg0->f34 = arg3;
-    *(volatile u32 *)((u8 *)arg0 + 4) = (*(volatile u32 *)((u8 *)arg0 + 4) | 0x80000000) & 0x9FFFFFFF;
+    *(u32 *)((u8 *)arg0 + 4) = (*(volatile u32 *)((u8 *)arg0 + 4) | 0x80000000) & 0x9FFFFFFF;
     arg0->f38 = arg4;
     arg0->f13B = 0;
     strncpy((u8 *) arg0 + 0x3C, arg2, 0xFF);
@@ -2998,7 +2998,7 @@ s32 fn_800A84D0(Obj803EC050 *arg0, s32 arg1, s32 arg2) {
     void fn_800A809C(Obj803EC088 *, void *);
     extern void *lbl_8056FE40;
 
-    if (*(volatile u32 *)((u8 *)arg0 + 4) & 0x80000000) {
+    if (*(u32 *)((u8 *)arg0 + 4) & 0x80000000) {
         return 0;
     }
     if (lbl_8056FE40 == NULL) {
@@ -3006,7 +3006,7 @@ s32 fn_800A84D0(Obj803EC050 *arg0, s32 arg1, s32 arg2) {
         return 0;
     }
     arg0->f148 = arg1;
-    *(volatile u32 *)((u8 *)arg0 + 4) = (*(volatile u32 *)((u8 *)arg0 + 4) | 0x80000000) & 0x9FFFFFFF;
+    *(u32 *)((u8 *)arg0 + 4) = (*(volatile u32 *)((u8 *)arg0 + 4) | 0x80000000) & 0x9FFFFFFF;
     arg0->f14C = arg2;
     arg0->f13C = 3;
     arg0->f140 = 0;
@@ -3024,10 +3024,10 @@ s32 fn_800A8570(Obj803EC050 *arg0,s32 arg1,s32 arg2,s32 arg3) {
 M2C_UNK strncpy(void *,s32,s32);
 extern void *lbl_8056FE40;
 T_fn_800A8570_p *p;
-if(*(volatile u32 *)((u8 *)arg0 + 4)&0x80000000) return 0;
-if(!lbl_8056FE40) {*(volatile u32 *)((u8 *)arg0 + 4)|=0x40000000; return 0;}
+if(*(u32 *)((u8 *)arg0 + 4)&0x80000000) return 0;
+if(!lbl_8056FE40) {*(volatile u32 *)((u8 *)arg0 + 4)|=0x40000000; return 0;} /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 arg0->f34=arg2;
-*(volatile u32 *)((u8 *)arg0 + 4)=(*(volatile u32 *)((u8 *)arg0 + 4)|0x80000000)&0x9FFFFFFF;
+*(u32 *)((u8 *)arg0 + 4)=(*(volatile u32 *)((u8 *)arg0 + 4)|0x80000000)&0x9FFFFFFF;
 arg0->f38=arg3;
 arg0->f13B=0;
 strncpy((u8 *)arg0+0x3C,arg1,0xFF);
@@ -3041,11 +3041,11 @@ arg0->f154=0;
 if(((s32)((Obj803EC088 *)lbl_8056FE40)->f44)==0) {
 p=fn_800A812C(lbl_8056FE40,(ResKey *)arg0);
 if(p) {
-*(volatile u32 *)((u8 *)arg0 + 4)=(*(volatile u32 *)((u8 *)arg0 + 4)&0x7FFFFFFF)|0x20000000;
+*(u32 *)((u8 *)arg0 + 4)=(*(volatile u32 *)((u8 *)arg0 + 4)&0x7FFFFFFF)|0x20000000;
 arg0->f14C=p->f4+p->f8;
 } else {
 arg0->f14C=0;
-*(volatile u32 *)((u8 *)arg0 + 4)=(*(volatile u32 *)((u8 *)arg0 + 4)&0x7FFFFFFF)|0x40000000;
+*(u32 *)((u8 *)arg0 + 4)=(*(u32 *)((u8 *)arg0 + 4)&0x7FFFFFFF)|0x40000000;
 }
 } else fn_800A809C(lbl_8056FE40,arg0);
 return 1;

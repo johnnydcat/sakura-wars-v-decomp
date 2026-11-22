@@ -186,7 +186,7 @@ struct SelEntry80066FA4 { SelEntry80066FA4(const u8 *n, s32 v) : name(n), value(
 #pragma cplusplus reset
 static u8 lbl_8043BA68[108];
 #pragma cplusplus on
-#pragma opt_propagation off
+#pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 extern "C" void *fn_80066FA4(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
 static s8 lbl_8056FDD8;
 void *fn_8037EEDC(void*,s32,u32);
@@ -537,7 +537,7 @@ void fn_80067E64(void *arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma push
-#pragma opt_propagation off
+#pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_80067EE0(void *arg0,s32 arg1);
 
 #pragma cplusplus on

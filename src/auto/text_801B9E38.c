@@ -702,7 +702,7 @@ s32 fn_801BA994(S801BA994 *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 extern "C" M2C_UNK fn_801BAA1C(Obj80406BD0 *arg0) {
     void fn_801BAAD8(Obj80406BD0 *);
     extern const char lbl_803C3550[];

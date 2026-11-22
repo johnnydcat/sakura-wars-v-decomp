@@ -367,7 +367,7 @@ s32 *fn_801A0478(s32 arg0, s32 *arg1) {
     return NULL;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 extern void fn_800F0240();
 void fn_801A06E0(Obj80406260 *arg0);
@@ -625,7 +625,7 @@ const s32 lbl_803C2B10[0x16] = { 0x3c, 0x186a0, 0x3d, 0x186a0, 0x3e, 0x186a0, 0x
 const s32 lbl_803C2B68[0xE] = { 0x0, 0x2710, 0x1, 0x2710, 0x2, 0x2710, 0x3, 0x2710, 0x4, 0x2710, 0x5, 0x2710, -1, 0x0 };
 
 #pragma push
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void fn_801A0A58(Obj80406260 *arg0, s32 arg1) {
     extern const s32 lbl_803C2B10[];
@@ -679,7 +679,7 @@ extern "C" s32 fn_801A0B1C(S801A0B1C *arg0, s32 arg1) {
     void *obj;
 
     fn_801A0730((s32) arg0);
-    if (!(((volatile S801A0B1C *)arg0)->f4 & 1)) {
+    if (!(((volatile S801A0B1C *)arg0)->f4 & 1)) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         self->state = 0;
         Actor_MarkStarted(arg0);
         return 0;
@@ -989,7 +989,7 @@ s32 fn_801A1444(const void *arg0, s32 arg1) {
 }
 typedef struct { s32 a[3]; } Tbl3;
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void *fn_801A150C(Obj80406210 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_800177E8(void *, s32);

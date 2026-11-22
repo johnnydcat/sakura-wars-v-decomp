@@ -354,7 +354,7 @@ void *fn_80065364(Obj803E72A8 *arg0, s32 arg1, s32 arg2, s32 arg3, const Unk8006
 }
 
 #pragma cplusplus on
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 extern "C" M2C_UNK fn_8006540C(Obj803E72A8 *arg0) {
  Unk80064A44Value sp20,sp18,sp10,sp8;
  arg0->f0 = 0x53534447;
@@ -421,7 +421,7 @@ void fn_8006556C(Obj803E72A8 *arg0) {
 }
 
 #pragma cplusplus on
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 extern "C" void *strncpy(void *,const void *,u32);
 extern "C" s32 fn_8006560C(void *arg0, s32 index, char *name, void *value) {
 Unk80064A44Value sp10,sp8;
@@ -463,7 +463,7 @@ return 0;
 #pragma cplusplus reset
 
 #pragma cplusplus on
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 extern "C" M2C_UNK fn_8006574C(Obj803E72A8 *arg0) {
 Unk80064A44Value sp18,sp10,sp8;
 void *next;

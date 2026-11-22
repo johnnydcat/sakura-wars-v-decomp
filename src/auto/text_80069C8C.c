@@ -143,13 +143,13 @@ void fn_80069CFC(Obj803E7560 *arg0) {
     s32 temp4;
 
     temp5 = arg0->f40;
-    temp5 = temp5 != 0 ? temp5 : *(volatile s32 *)&lbl_805709A0;
+    temp5 = temp5 != 0 ? temp5 : *(s32 *)&lbl_805709A0;
     temp4 = arg0->f3C;
-    temp4 = temp4 != 0 ? temp4 : *(volatile s32 *)&lbl_805709A0;
+    temp4 = temp4 != 0 ? temp4 : *(s32 *)&lbl_805709A0;
     fn_80069D28(arg0, temp4, temp5);
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 M2C_UNK fn_80069D28(Obj803E7560 *arg0, s32 arg1, s32 arg2) {
  extern s32 lbl_805709A0;
@@ -231,7 +231,7 @@ void fn_8006A028(Obj803E7560 *arg0, s32 arg1) {
     M2C_UNK fn_8006A040(void *, s32, s32);
     s32 temp = arg0->f40;
 
-    temp = temp != 0 ? temp : *(volatile s32 *)&lbl_805709A0;
+    temp = temp != 0 ? temp : *(s32 *)&lbl_805709A0;
     fn_8006A040(arg0, arg1, temp);
 }
 

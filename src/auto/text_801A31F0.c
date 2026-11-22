@@ -354,7 +354,7 @@ void fn_8019B254(void);
 
 const char lbl_803C2BB0[];
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void *fn_801A31F0(void *arg0,void *arg1,void *arg2,void *arg3) {
 void fn_80174E00(void*,s32);

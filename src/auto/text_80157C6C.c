@@ -442,7 +442,7 @@ void fn_8015D2A8(void *, s32);
 
 #pragma cplusplus on
 #pragma push
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 static inline s32 AngleFixed8015(s32 degrees) {
     s32 fixed = degrees << 16;
     return fixed / 360;
@@ -629,8 +629,8 @@ extern "C" M2C_UNK fn_8000ECA8(const char*,...);
 extern "C" void fn_801583F8(Obj80402B20 *arg0){
 extern const char lbl_803C0480[];
 Motion8015 motion;void *obj; S80158268_data *data;f32 inv,x;s16 rem,pad,count,step;s32 start;
-if(((volatile Obj80402B20 *)arg0)->f4&8)return;
-((volatile Obj80402B20 *)arg0)->f4|=8;
+if(((Obj80402B20 *)arg0)->f4&8)return;
+((volatile Obj80402B20 *)arg0)->f4|=8; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 data=(S80158268_data *)((void*)fn_8019F284(lbl_8056FFBC+0x64,arg0->f198));
 step=data->f7E;count=data->f78;
 rem=count%step;pad=rem ? rem : step;
@@ -697,7 +697,7 @@ model->f128&=0xBFFF;
 }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_80158774(void *arg0,s32 arg1) {
 s32 fn_801C0B18(s32);
 extern struct Entry804027B8 lbl_804027B8[];
@@ -742,7 +742,7 @@ lastObj->fF0=flags|0x80000000;
 }
 #pragma global_optimizer reset
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_80158A6C(Obj80402B20 *arg0, s32 arg1) {
     s32 fn_8019F284(s32, s32);
     s32 fn_801C0B18(s32);
@@ -788,7 +788,7 @@ extern struct Entry804027B8 lbl_804027B8[];
 M2C_UNK fn_801654C8(void*,s32,s32,f32,f32,f32);
 f32 scale=(-1.0f);
 struct Entry804027B8 *e=&lbl_804027B8[arg1];
-Obj80403420 *obj =(*(void ** volatile *)((u8 *)arg0+0x60))[e->index];
+Obj80403420 *obj =(*(void ** volatile *)((u8 *)arg0+0x60))[e->index]; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 s32 fn_801C0B18(s32);
 s32 level;
 S80158268_data *data;
@@ -814,7 +814,7 @@ r=n%d; adjust=r ? r : d;
 total=(s16)(n+(d-adjust))/d;
 fn_801654C8(obj,5,0,fn_80381560(total-level),0.0f,0.0f);
 }
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_80158DF8(Obj80402B20 *arg0,s32 arg1,s32 arg2) {
 extern struct Entry804027B8 lbl_804027B8[];
 
@@ -834,7 +834,7 @@ positionObj->f9C=pos;flags=positionObj->fF0;positionObj->fA0=408.0f;positionObj-
 obj=arg0->f60[e->index];fn_800B8A9C(obj,3);
 frame=obj->f124;zero=0.0f;
 fn_80165394(arg0->f60[e->index],3,0,-1,frame,zero);
-if((u32)arg0->f19C!=M2C_FIELD(arg0,volatile u32*,0x198)) {
+if((u32)arg0->f19C!=M2C_FIELD(arg0,volatile u32*,0x198)) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 if(arg1==0) {level=M2C_FIELD(fn_8019F284(lbl_8056FFBC+0x64,arg0->f198),s16*,0x72);if(M2C_FIELD(fn_8019F284(lbl_8056FFBC+0x64,arg0->f198),s16*,0x74)>=level) {fn_80165394(arg0->f60[M2C_FIELD(e,s32*,8)],M2C_FIELD(e,s32*,16),0,-1,0.0f,0.0f);fn_80165394(arg0->f60[M2C_FIELD(e,s32*,20)],M2C_FIELD(e,s32*,32),0,-1,0.0f,0.0f);return;}}
 fn_80165394(arg0->f60[M2C_FIELD(e,s32*,8)],M2C_FIELD(e,s32*,12),0,-1,0.0f,0.0f);fn_80165394(arg0->f60[M2C_FIELD(e,s32*,20)],M2C_FIELD(e,s32*,24),0,-1,0.0f,0.0f);return;
 }
@@ -1095,7 +1095,7 @@ void fn_80159B94(Obj80402B20 *arg0, s32 arg1, f32 farg0) {
     s32 v;
 
     slot = &lbl_80402718[arg1];
-    if (arg1 == 0 || slot->flag != 0) goto done;
+    if (!(arg1 == 0 || slot->flag != 0)) {
     if ((u32)(arg1 - 1) <= 2) {
         s16 rem, count, step;
         s32 adjust;
@@ -1106,7 +1106,7 @@ void fn_80159B94(Obj80402B20 *arg0, s32 arg1, f32 farg0) {
         adjust = rem ? rem : step;
         ((S80159B94_slot *)slot)->f14 = (s16)((s16)(count + (step - adjust)) / step);
     }
-    v = M2C_FIELD(slot, volatile s32 *, 0x14);
+    v = M2C_FIELD(slot, s32 *, 0x14);
     if (0 > v || 0xA < v) {
         s32 clamped;
         fn_8000ED4C(((char *)lbl_803C0480) + 0x1F, v);
@@ -1156,7 +1156,7 @@ void fn_80159B94(Obj80402B20 *arg0, s32 arg1, f32 farg0) {
         }
         ((S80159B94_slot *)slot)->f18 = ((S80159B94_slot *)slot)->f14;
     }
-done:
+}
     ;
 }
 
@@ -1685,7 +1685,7 @@ void fn_8015B1E0(void *arg0, s32 arg1) {
     obj = M2C_FIELD(((Obj80402B20 *)arg0)->f60, void **, 0x24);
     M2C_FIELD(obj, f32 *, 0x9C) = scale;
     M2C_FIELD(obj, u32 *, 0xF0) |= 0x80000000;
-    if (M2C_FIELD(arg0, volatile u32 *, 0x198) != (u32)((Obj80402B20 *)arg0)->f19C) {
+    if (M2C_FIELD(arg0, volatile u32 *, 0x198) != (u32)((Obj80402B20 *)arg0)->f19C) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         {
             s16 rem, count, step;
             data = (void *)fn_8019F284(lbl_8056FFBC + 0x64, ((Obj80402B20 *)arg0)->f198);

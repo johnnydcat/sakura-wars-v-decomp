@@ -195,7 +195,7 @@ void *fn_800F5190(Obj803F8B8C *arg0) {
     return arg0;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void *fn_800F51E4(Obj803F8B8C *arg0,s32 arg1,s32 arg2,s32 arg3){
 void *fn_8001787C(s32);
@@ -251,7 +251,7 @@ fn_8039E270((u8*)eff+0x114,matrix);eff->fE8|=2;
 }
 }else {fn_801B3A84((s32)arg0,0x5208);fn_801B3A84((s32)arg0,0x5209);}
 }else {fn_801B3A84((s32)arg0,0x5208);fn_801B3A84((s32)arg0,0x5209);}
-if(arg1==2)goto case2;
+if(arg1==2)goto case2; /* goto ladder: a switch compiles to a different compare sequence */
 if(arg1==9)goto case9;
 if(arg1==14)goto case14;
 if(arg1==21)goto case21;
@@ -523,7 +523,7 @@ void *fn_800F5CA0(Obj803F8A78 *arg0, void *owner, s32 type, s32 arg2, s32 arg3) 
    loop pointer and n - 8 the other way round. Target order needs the per-copy values (e*, v*) numbered below
    p < n < list < m, and i lowest, so the declaration order below matters; the pragmas keep mwcc from
    unrolling these loops again. Source meaning: for (i = 0; i < n; i++) list[i]->flags(0xB0) |= 1; */
-#pragma ppc_unroll_instructions_limit 1
+#pragma ppc_unroll_instructions_limit 1 /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_800F5CFC(Obj803F8A78 *arg0) {
     extern s32 lbl_8056FFBC;
     extern const f32 lbl_8057241C;
@@ -1192,7 +1192,7 @@ void fn_800F6E9C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 s32 fn_800F6F0C(Obj803F8E34 *arg0) {
     extern void *lbl_8056FF68;

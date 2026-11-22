@@ -575,7 +575,7 @@ void fn_800F8774(void *arg0, s32 arg1) {
     }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 M2C_UNK fn_800F87CC(Obj803F9084 *arg0) {
  u32 fn_801B2D10(void *,s32);

@@ -140,7 +140,7 @@ void fn_80022D80(void);
 
 #undef U
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 M2C_UNK fn_80043300(Obj803E5E38 *arg0,void *arg1,M2C_UNK arg2,M2C_UNK arg3) {
  void *fn_80022978(void *);

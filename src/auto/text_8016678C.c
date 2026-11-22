@@ -224,7 +224,7 @@ extern "C" void fn_8016694C(Obj804034D0 *arg0) {
 }
 
 #pragma cplusplus off
-#pragma opt_propagation off
+#pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma optimize_for_size on
 
 void fn_80166A08(void *arg0) {
@@ -284,7 +284,7 @@ u32 flags;
         M2C_FIELD(M2C_FIELD(arg0->f60, void **, 8), s32 *, 0xE8) = 0x69;
         M2C_FIELD(M2C_FIELD(arg0->f60, void **, 0xC), u32 *, 0xF0) |= 0x1000;
         M2C_FIELD(M2C_FIELD(arg0->f60, void **, 0xC), s32 *, 0xE8) = 0x6A;
-        if (((volatile Obj804034D0 *)arg0)->f4 & 1) {
+        if (((volatile Obj804034D0 *)arg0)->f4 & 1) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
             flags=arg0->f4;
 arg0->f4C = 2;
 arg0->f4=flags&~1;
@@ -515,7 +515,7 @@ u32 tag;
 u32 id; s32 i;
 void *p; void *mgr; s32 result;
 fn_8014BD84(arg0,3); fn_8014BE10(arg0,1);
-params=(*(Params673B4 *)&lbl_803C0B18);
+params=lbl_803C0B18;
 fn_800B7980(arg0->f70[0],&params.v[0],&params.v[2],&params.v[4],&params.v[6]);
 for(i=0,id=0x534C5341;i<3;i++,id+=2){
 M2C_FIELD(arg0->f68[i],void**,0x1C)=arg0->f70[0];
@@ -748,7 +748,7 @@ extern "C" void fn_80167E58(Obj804034D0 *arg0) {
 
 extern "C" M2C_UNK fn_8019E710(void *, void *, s32);
 extern "C" M2C_UNK fn_801A1818(s32, s32, s32, s32, f32);
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 extern "C" void fn_80167F00(Obj804034D0 *arg0, s32 arg1) {
 
     s32 temp_r30;
@@ -778,7 +778,7 @@ extern "C" void fn_80167F00(Obj804034D0 *arg0, s32 arg1) {
     temp_r30 = fn_80167254(arg0);
     temp_r3_2 = fn_801C0B18(M2C_FIELD(lbl_8056FFBC, s32 *, 0x68));
     temp_r4 = (Obj80403420 *)(M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x64), void **, 0x64));
-    if (temp_r30 == 0) goto L0;
+    if (temp_r30 == 0) goto L0; /* goto ladder: a switch compiles to a different compare sequence */
     if (temp_r30 == 1) goto L1;
     if (temp_r30 == 2) goto L2;
     goto end;

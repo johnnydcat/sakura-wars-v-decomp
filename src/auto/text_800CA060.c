@@ -357,7 +357,7 @@ void fn_800CA2F0(Obj803ECCA0 *arg0) {
         arg0->f4 = (flags & 0x7FFFFFFF & 0xEFFFFFFF) | 0x20000000;
         return;
     case 1:
-        if (((volatile Obj803ECCA0 *)arg0)->f4 & 0x10000000) {
+        if (((volatile Obj803ECCA0 *)arg0)->f4 & 0x10000000) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
             arg0->f4 |= 0x80000000;
             *(Triple *) ((u8 *) arg0 + 0x34) = lbl_803ECBA8;
             arg0->f4C = 0;
@@ -645,7 +645,7 @@ void fn_800CAB0C(void *arg0) {
 }
 
 #pragma push
-#pragma opt_strength_reduction off
+#pragma opt_strength_reduction off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void *fn_800CAB6C(Obj803ECCA0 *arg0,void *arg1,s32 arg2,s32 arg3) {
  M2C_UNK fn_800177E8(void*,s32);
  s32 fn_800078C4(s32);
@@ -1062,43 +1062,40 @@ extern "C" void fn_800CBD38(void *arg0){
 ((VEntry*)((Obj803ECCA0 *)arg0)->f54)->v03(((Obj803ECCA0 *)arg0)->f68*4+41,1);
 ((VEntry*)((Obj803ECCA0 *)arg0)->f54)->v03(((Obj803ECCA0 *)arg0)->f68*4+42,1);
 ((VEntry*)((Obj803ECCA0 *)arg0)->f54)->v03(((Obj803ECCA0 *)arg0)->f68*4+43,1);
-if(((Obj803ECCA0 *)arg0)->f68==0)goto selection0;
-if(((Obj803ECCA0 *)arg0)->f68==1)goto selection1;
-if(((Obj803ECCA0 *)arg0)->f68==2)goto selection2;
-if(((Obj803ECCA0 *)arg0)->f68==3)goto selection3;
-if(((Obj803ECCA0 *)arg0)->f68==4)goto selection4;
-goto done;
-selection0:
+switch (((Obj803ECCA0 *)arg0)->f68) {
+default: goto done;
+case 0: selection0:
 fn_8001B480(((Obj803ECCA0 *)arg0)->f54,((Obj803ECCA0 *)arg0)->f68*4+40,1,((Obj803ECCA0 *)arg0)->f94*2);
 fn_8001B480(((Obj803ECCA0 *)arg0)->f54,((Obj803ECCA0 *)arg0)->f68*4+41,1,((Obj803ECCA0 *)arg0)->f98*2);
 fn_8001B480(((Obj803ECCA0 *)arg0)->f54,((Obj803ECCA0 *)arg0)->f68*4+42,1,((Obj803ECCA0 *)arg0)->f9C*2);
 fn_8001B480(((Obj803ECCA0 *)arg0)->f54,((Obj803ECCA0 *)arg0)->f68*4+43,1,((Obj803ECCA0 *)arg0)->fA0*2);
 goto done;
-selection1:
+case 1: selection1:
 fn_8001B480(((Obj803ECCA0 *)arg0)->f54,((Obj803ECCA0 *)arg0)->f68*4+40,1,((Obj803ECCA0 *)arg0)->fA4*2);
 fn_8001B480(((Obj803ECCA0 *)arg0)->f54,((Obj803ECCA0 *)arg0)->f68*4+41,1,((Obj803ECCA0 *)arg0)->fA8*2);
 fn_8001B480(((Obj803ECCA0 *)arg0)->f54,((Obj803ECCA0 *)arg0)->f68*4+42,1,((Obj803ECCA0 *)arg0)->fAC*2);
 fn_8001B480(((Obj803ECCA0 *)arg0)->f54,((Obj803ECCA0 *)arg0)->f68*4+43,1,((Obj803ECCA0 *)arg0)->f94*2);
 goto done;
-selection2:
+case 2: selection2:
 fn_8001B480(((Obj803ECCA0 *)arg0)->f54,((Obj803ECCA0 *)arg0)->f68*4+40,1,((Obj803ECCA0 *)arg0)->fB0*2);
 fn_8001B480(((Obj803ECCA0 *)arg0)->f54,((Obj803ECCA0 *)arg0)->f68*4+41,1,((Obj803ECCA0 *)arg0)->fB4*2);
 fn_8001B480(((Obj803ECCA0 *)arg0)->f54,((Obj803ECCA0 *)arg0)->f68*4+42,1,((Obj803ECCA0 *)arg0)->f98*2);
 fn_8001B480(((Obj803ECCA0 *)arg0)->f54,((Obj803ECCA0 *)arg0)->f68*4+43,1,((Obj803ECCA0 *)arg0)->fA4*2);
 goto done;
-selection3:
+case 3: selection3:
 fn_8001B480(((Obj803ECCA0 *)arg0)->f54,((Obj803ECCA0 *)arg0)->f68*4+40,1,((Obj803ECCA0 *)arg0)->fB8*2);
 fn_8001B480(((Obj803ECCA0 *)arg0)->f54,((Obj803ECCA0 *)arg0)->f68*4+41,1,((Obj803ECCA0 *)arg0)->f9C*2);
 fn_8001B480(((Obj803ECCA0 *)arg0)->f54,((Obj803ECCA0 *)arg0)->f68*4+42,1,((Obj803ECCA0 *)arg0)->fA8*2);
 fn_8001B480(((Obj803ECCA0 *)arg0)->f54,((Obj803ECCA0 *)arg0)->f68*4+43,1,((Obj803ECCA0 *)arg0)->fB0*2);
 goto done;
-selection4:
+case 4: selection4:
 fn_8001B480(((Obj803ECCA0 *)arg0)->f54,((Obj803ECCA0 *)arg0)->f68*4+40,1,((Obj803ECCA0 *)arg0)->fA0*2);
 fn_8001B480(((Obj803ECCA0 *)arg0)->f54,((Obj803ECCA0 *)arg0)->f68*4+41,1,((Obj803ECCA0 *)arg0)->fAC*2);
 fn_8001B480(((Obj803ECCA0 *)arg0)->f54,((Obj803ECCA0 *)arg0)->f68*4+42,1,((Obj803ECCA0 *)arg0)->fB4*2);
 fn_8001B480(((Obj803ECCA0 *)arg0)->f54,((Obj803ECCA0 *)arg0)->f68*4+43,1,((Obj803ECCA0 *)arg0)->fB8*2);
 done:
 return;
+}
 }
 
 extern "C" void fn_800CC09C(void *arg0, s32 arg1){
@@ -1114,37 +1111,33 @@ fn_8001B480(((Obj803ECCA0 *)arg0)->f54,36,1,((Obj803ECCA0 *)arg0)->fAC*2+1);
 fn_8001B480(((Obj803ECCA0 *)arg0)->f54,37,1,((Obj803ECCA0 *)arg0)->fB0*2+1);
 fn_8001B480(((Obj803ECCA0 *)arg0)->f54,38,1,((Obj803ECCA0 *)arg0)->fB4*2+1);
 fn_8001B480(((Obj803ECCA0 *)arg0)->f54,39,1,((Obj803ECCA0 *)arg0)->fB8*2+1);
-if(((Obj803ECCA0 *)arg0)->f68==0)goto selection0;
-if(((Obj803ECCA0 *)arg0)->f68==1)goto selection1;
-if(((Obj803ECCA0 *)arg0)->f68==2)goto selection2;
-if(((Obj803ECCA0 *)arg0)->f68==3)goto selection3;
-if(((Obj803ECCA0 *)arg0)->f68==4)goto selection4;
-goto done;
-selection0:
+switch (((Obj803ECCA0 *)arg0)->f68) {
+default: goto done;
+case 0: selection0:
 fn_8001B480(((Obj803ECCA0 *)arg0)->f54,((Obj803ECCA0 *)arg0)->f68*4+40,1,((Obj803ECCA0 *)arg0)->f94*2+1);
 fn_8001B480(((Obj803ECCA0 *)arg0)->f54,((Obj803ECCA0 *)arg0)->f68*4+41,1,((Obj803ECCA0 *)arg0)->f98*2+1);
 fn_8001B480(((Obj803ECCA0 *)arg0)->f54,((Obj803ECCA0 *)arg0)->f68*4+42,1,((Obj803ECCA0 *)arg0)->f9C*2+1);
 fn_8001B480(((Obj803ECCA0 *)arg0)->f54,((Obj803ECCA0 *)arg0)->f68*4+43,1,((Obj803ECCA0 *)arg0)->fA0*2+1);
 goto done;
-selection1:
+case 1: selection1:
 fn_8001B480(((Obj803ECCA0 *)arg0)->f54,((Obj803ECCA0 *)arg0)->f68*4+40,1,((Obj803ECCA0 *)arg0)->fA4*2+1);
 fn_8001B480(((Obj803ECCA0 *)arg0)->f54,((Obj803ECCA0 *)arg0)->f68*4+41,1,((Obj803ECCA0 *)arg0)->fA8*2+1);
 fn_8001B480(((Obj803ECCA0 *)arg0)->f54,((Obj803ECCA0 *)arg0)->f68*4+42,1,((Obj803ECCA0 *)arg0)->fAC*2+1);
 fn_8001B480(((Obj803ECCA0 *)arg0)->f54,((Obj803ECCA0 *)arg0)->f68*4+43,1,((Obj803ECCA0 *)arg0)->f94*2+1);
 goto done;
-selection2:
+case 2: selection2:
 fn_8001B480(((Obj803ECCA0 *)arg0)->f54,((Obj803ECCA0 *)arg0)->f68*4+40,1,((Obj803ECCA0 *)arg0)->fB0*2+1);
 fn_8001B480(((Obj803ECCA0 *)arg0)->f54,((Obj803ECCA0 *)arg0)->f68*4+41,1,((Obj803ECCA0 *)arg0)->fB4*2+1);
 fn_8001B480(((Obj803ECCA0 *)arg0)->f54,((Obj803ECCA0 *)arg0)->f68*4+42,1,((Obj803ECCA0 *)arg0)->f98*2+1);
 fn_8001B480(((Obj803ECCA0 *)arg0)->f54,((Obj803ECCA0 *)arg0)->f68*4+43,1,((Obj803ECCA0 *)arg0)->fA4*2+1);
 goto done;
-selection3:
+case 3: selection3:
 fn_8001B480(((Obj803ECCA0 *)arg0)->f54,((Obj803ECCA0 *)arg0)->f68*4+40,1,((Obj803ECCA0 *)arg0)->fB8*2+1);
 fn_8001B480(((Obj803ECCA0 *)arg0)->f54,((Obj803ECCA0 *)arg0)->f68*4+41,1,((Obj803ECCA0 *)arg0)->f9C*2+1);
 fn_8001B480(((Obj803ECCA0 *)arg0)->f54,((Obj803ECCA0 *)arg0)->f68*4+42,1,((Obj803ECCA0 *)arg0)->fA8*2+1);
 fn_8001B480(((Obj803ECCA0 *)arg0)->f54,((Obj803ECCA0 *)arg0)->f68*4+43,1,((Obj803ECCA0 *)arg0)->fB0*2+1);
 goto done;
-selection4:
+case 4: selection4:
 fn_8001B480(((Obj803ECCA0 *)arg0)->f54,((Obj803ECCA0 *)arg0)->f68*4+40,1,((Obj803ECCA0 *)arg0)->fA0*2+1);
 fn_8001B480(((Obj803ECCA0 *)arg0)->f54,((Obj803ECCA0 *)arg0)->f68*4+41,1,((Obj803ECCA0 *)arg0)->fAC*2+1);
 fn_8001B480(((Obj803ECCA0 *)arg0)->f54,((Obj803ECCA0 *)arg0)->f68*4+42,1,((Obj803ECCA0 *)arg0)->fB4*2+1);
@@ -1155,6 +1148,7 @@ done:
 ((VEntry*)((Obj803ECCA0 *)arg0)->f54)->v06(((Obj803ECCA0 *)arg0)->f68*4+42);
 ((VEntry*)((Obj803ECCA0 *)arg0)->f54)->v06(((Obj803ECCA0 *)arg0)->f68*4+43);
 return;
+}
 }
 
 void fn_800CC594(void *arg0) {

@@ -504,7 +504,7 @@ extern "C" void fn_801942DC(Obj80405958 *arg0) {
 
 #pragma push
 #pragma cplusplus reset
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_801943A4(Obj80405958 *arg0) {
 M2C_UNK fn_803ABC60();s32 fn_80188764(void);

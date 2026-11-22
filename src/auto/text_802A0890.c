@@ -211,7 +211,7 @@ struct Iterator { T *p; } node;
 node=*(struct Iterator *)&GetRangeList()->next;
 while(node.p!=(T*)&GetRangeList()->next) {
 T *cur=node.p;
-node=*(struct Iterator *)&node.p->next;
+node=node.p->next;
 cur->notify(begin,end);
 }
 }
@@ -259,7 +259,7 @@ void *fn_802A0890(Obj80415D10 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     __ct__Q44nw4r3snd6detail10BasicSoundFii(arg0, arg2, arg3);
     arg0->f0 = ((u8 *)lbl_80415CD8);
     fn_8029F3C0((u8 *) arg0 + 0x110);
-    M2C_FIELD(arg0, volatile u8 *, 0x288) = 0;
+    M2C_FIELD(arg0, volatile u8 *, 0x288) = 0; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
     arg0->f289 = 0;
     arg0->f274 = 0;
     arg0->f278 = arg1;
@@ -267,7 +267,7 @@ void *fn_802A0890(Obj80415D10 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     arg0->f28C = 0;
     arg0->f494 = 0;
     arg0->f498 = 0;
-    M2C_FIELD(arg0, volatile u8 *, 0x49C) = 0;
+    M2C_FIELD(arg0, volatile u8 *, 0x49C) = 0; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
     arg0->f490 = ((u8 *)lbl_80415D10);
     arg0->f4A0 = 0;
     arg0->f4A4 = 0;
@@ -313,7 +313,7 @@ extern "C" void fn_802A0A50(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) 
     if (arg4 > 0) {
         fn_8029FD30((void *) ((s32) arg0 + 0x110), arg3, arg4);
     }
-    M2C_FIELD(arg0, volatile u8 *, 0x289) = 1;
+    M2C_FIELD(arg0, volatile u8 *, 0x289) = 1; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 }
 extern "C" void fn_802A0AC0(FxObj *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     ((Obj80415CD8 *)arg0)->f28C = arg1;

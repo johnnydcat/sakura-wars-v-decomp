@@ -32,8 +32,6 @@ extern void *lbl_803FAE50[];
 extern void *lbl_803FAEB0[];
 extern void *lbl_803FAF10[];
 
-typedef const f32 F32_8057267C;
-typedef const f32 F32_80572680;
 
 void fn_800F0240(void);
 s32 fn_800F02DC(void);
@@ -293,7 +291,7 @@ s32 fn_801064E4(Obj803FAF10 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_801066FC(Obj803FAF10 *arg0, s32 arg1) {
 M2C_UNK fn_801BC2B8();
@@ -308,7 +306,7 @@ p=arg0->f46C;
 M2C_FIELD(p,f32 *,0xBC)=lbl_80572670;
 M2C_FIELD(p,f32 *,0xC0)=lbl_80572674;
 M2C_FIELD(p,f32 *,0xC4)=lbl_80572678;
-M2C_FIELD(p,f32 *,0xC8)=(*(F32_8057267C *)&lbl_8057267C);
+M2C_FIELD(p,f32 *,0xC8)=lbl_8057267C;
 M2C_FIELD(p,u32 *,0xA4)|=0x2000000;
 M2C_FIELD(p,u32 *,0xB0)|=0x40;
 q=arg0->f46C;
@@ -423,7 +421,7 @@ void fn_801069BC(Obj803FAE50 *arg0, s32 arg1, s32 arg2, s32 arg3) {
         M2C_FIELD(a, f32 *, 0xBC) = lbl_80572680;
         M2C_FIELD(a, f32 *, 0xC0) = lbl_80572680;
         M2C_FIELD(a, f32 *, 0xC4) = lbl_80572680;
-        M2C_FIELD(a, f32 *, 0xC8) = (*(F32_8057267C *)&lbl_8057267C);
+        M2C_FIELD(a, f32 *, 0xC8) = lbl_8057267C;
         M2C_FIELD(a, u32 *, 0xA4) |= 0x02000000;
         M2C_FIELD(a, u32 *, 0xB0) |= 0x40;
         b = M2C_FIELD(arg0->f4C, void **, 0x46C);
@@ -437,7 +435,7 @@ void fn_801069BC(Obj803FAE50 *arg0, s32 arg1, s32 arg2, s32 arg3) {
             q.x = lbl_80572684;
             q.y = lbl_80572688;
             q.z = lbl_80572680;
-            q.w = (*(F32_8057267C *)&lbl_8057267C);
+            q.w = lbl_8057267C;
             fn_803A11D0(&q.x, &q.x, M2C_FIELD(arg0->f4C, s32 *, 0x46C) + 0xBC);
             M2C_FIELD(p, f32 *, 0xBC) = q.x;
             M2C_FIELD(p, f32 *, 0xC0) = q.y;
@@ -480,7 +478,7 @@ void *fn_80106BA4(Obj803FADF8 *arg0) {
 
     fn_80192BB8(arg0);
     p = ((u8 *)lbl_803FADF8);
-    v = (*(F32_80572680 *)&lbl_80572680);
+    v = lbl_80572680;
     arg0->f10 = (void *)p;
     arg0->f34 = (void *)(p + 0x38);
     arg0->f74 = v;
@@ -497,7 +495,7 @@ void fn_80106C04(Obj803FADF8 *arg0) {
 
     fn_803ABC68(arg0);
     if ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000) {
-        var_f1 = (*(F32_80572680 *)&lbl_80572680);
+        var_f1 = lbl_80572680;
     } else {
         var_f1 = M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
     }

@@ -455,7 +455,7 @@ s32 fn_800FED50(Obj803F9E68 *arg0) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_800FED64(void *arg0, s32 arg1);
 void fn_800FED64(void *arg0, s32 arg1) {
     struct Tail64 { u8 pad0[0x4CC]; s32 a; u8 pad1[8]; s32 b; f32 c; };
@@ -588,7 +588,7 @@ else var_f1=M2C_FIELD(lbl_8056FFC8,f32 *,0x50);
 arg0->f90+=var_f1;
 temp_r4=arg0->f88;
 if (!(M2C_FIELD(temp_r4,s32 *,0xAC)&8) && M2C_FIELD(M2C_FIELD(arg0->f4C,void **,0x46C),f32 *,0x1C8)>105.0f) {
-M2C_FIELD(temp_r4,volatile s32 *,0xAC)|=8;
+M2C_FIELD(temp_r4,volatile s32 *,0xAC)|=8; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 if(lbl_8056FF88) var_r3=M2C_FIELD(lbl_8056FF88,s32 *,0x88); else var_r3=0;
 fn_801C319C(var_r3);
 }

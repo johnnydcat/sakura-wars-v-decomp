@@ -438,7 +438,7 @@ s32 fn_8010B9B8(Obj803FB980 *arg0, s32 *arg1) {
 
     if (*arg1 >= 0) {
         temp_r3 = fn_8019F284(lbl_8056FFBC + 0x64, *arg1);
-        if ((((volatile Obj803FB980 *)arg0)->fAC & 2) && temp_r3 != 0) {
+        if ((((volatile Obj803FB980 *)arg0)->fAC & 2) && temp_r3 != 0) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
             arg0->fAC &= ~2;
             fn_801BE438((s32) arg0, temp_r3);
         } else {
@@ -676,7 +676,7 @@ M2C_UNK fn_8010C0B4(Obj803FB8C0 *arg0) {
     M2C_UNK fn_801BE438(s32, s32);
     extern s32 lbl_8056FFBC;
     void *temp_r3;
-    if (!(((volatile u32 *)((u8 *)arg0 + 4))[0] & 1)) {
+    if (!(((volatile u32 *)((u8 *)arg0 + 4))[0] & 1)) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         arg0->f4 |= 1;
         fn_801B1148(arg0->f4C, 0x45, 0, -1);
         fn_801BE438(arg0->f4C, M2C_FIELD((void *) lbl_8056FFBC, s32 *, 0xBB4));

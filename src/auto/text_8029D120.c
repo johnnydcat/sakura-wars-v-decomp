@@ -194,7 +194,7 @@ struct Iterator { T *p; } node;
 node=*(struct Iterator *)&GetRangeList()->next;
 while(node.p!=(T*)&GetRangeList()->next) {
 T *cur=node.p;
-node=*(struct Iterator *)&node.p->next;
+node=node.p->next;
 cur->notify(begin,end);
 }
 }
@@ -294,7 +294,7 @@ void fn_8029D1C0(s32 arg0) {
 s32 fn_8029E1F0(s32, u8 **, void *, void *, s32);
 
 #pragma cplusplus on
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 extern "C" s32 fn_8029D1D0(s32 arg0, void *arg1, s32 arg2) {
  void *bank = ((T8029D1D0_arg1 *)arg1)->fC4;
  s32 mode=0, type, override=0, active=1;
@@ -320,7 +320,7 @@ s32 v81,vE; u32 last,w;
  } else {
  velocity=0;b=0;
  {
-if((u32)(cmd&0xF0)==0x80)goto case_3_0x80;
+if((u32)(cmd&0xF0)==0x80)goto case_3_0x80; /* goto ladder: a switch compiles to a different compare sequence */
 if((u32)(cmd&0xF0)==0xB0)goto case_3_0xB0;
 if((u32)(cmd&0xF0)==0xC0)goto case_3_0xC0;
 if((u32)(cmd&0xF0)==0xD0)goto case_3_0xD0;
@@ -331,37 +331,34 @@ goto end_3;
 
  case_3_0x80:
  {
-if((u32)(cmd)==0x80)goto case_0_0x80;
-if((u32)(cmd)==0x81)goto case_0_0x81;
-if((u32)(cmd)==0x88)goto case_0_0x88;
-if((u32)(cmd)==0x89)goto case_0_0x89;
-if((u32)(cmd)==0x8A)goto case_0_0x8A;
-goto end_0;
+switch ((u32)(cmd)) {
+default: goto end_0;
 
- case_0_0x80:
+ case 0x80:
  value=fn_8029E1F0(arg0,(u8**)((u8*)arg1+0x20),bank,arg1,override?type:3);
  if(active)((T8029D1D0_arg1 *)arg1)->f44=value;goto end_0;
- case_0_0x81:
+ case 0x81:
  v81=fn_8029E1F0(arg0,(u8**)((u8*)arg1+0x20),bank,arg1,override?type:3);
  if(active)((SeqCommandParser*)arg0)->command(arg1,cmd,v81,0);goto end_0;
- case_0_0x88:
+ case 0x88:
  velocity=*((T8029D1D0_arg1 *)arg1)->f20++;
  w=(*((T8029D1D0_arg1 *)arg1)->f20++<<8)|*((T8029D1D0_arg1 *)arg1)->f20++;
  last=*((T8029D1D0_arg1 *)arg1)->f20++;
  w<<=8; w|=last;
  if(active)((SeqCommandParser*)arg0)->command(arg1,cmd,velocity,w);goto end_0;
- case_0_0x89:
+ case 0x89:
  velocity=(*((T8029D1D0_arg1 *)arg1)->f20++<<8)|*((T8029D1D0_arg1 *)arg1)->f20++;
  last=*((T8029D1D0_arg1 *)arg1)->f20++;
  velocity<<=8; velocity|=last;
  if(active)((SeqCommandParser*)arg0)->command(arg1,cmd,velocity,0);goto end_0;
- case_0_0x8A:
+ case 0x8A:
  velocity=(*((T8029D1D0_arg1 *)arg1)->f20++<<8)|*((T8029D1D0_arg1 *)arg1)->f20++;
  last=*((T8029D1D0_arg1 *)arg1)->f20++;
  velocity<<=8; velocity|=last;
  if(active)((SeqCommandParser*)arg0)->command(arg1,cmd,velocity,0);goto end_0;
  
 end_0:;
+}
 }goto end_3;
  case_3_0xB0:case_3_0xC0:case_3_0xD0:
  a=fn_8029E1F0(arg0,(u8**)((u8*)arg1+0x20),bank,arg1,override?type:1);
@@ -374,17 +371,15 @@ end_0:;
  if(active)((SeqCommandParser*)arg0)->command(arg1,cmd,vE,0);goto end_3;
  case_3_0xF0:
  {
-if((u32)(cmd)==0xFE)goto case_2_0xFE;
-if((u32)(cmd)==0xFF)goto case_2_0xFF;
-if((u32)(cmd)==0xF0)goto case_2_0xF0;
-goto default_2;
+switch ((u32)(cmd)) {
+default: goto default_2;
 
- case_2_0xFE:((T8029D1D0_arg1 *)arg1)->f20+=2;goto end_2;
- case_2_0xFF:if(active)return 1;goto end_2;
- case_2_0xF0:
+ case 0xFE:((T8029D1D0_arg1 *)arg1)->f20+=2;goto end_2;
+ case 0xFF:if(active)return 1;goto end_2;
+ case 0xF0:
  a=*((T8029D1D0_arg1 *)arg1)->f20++;
  {
-if((u32)(a&0xF0)==0xE0)goto case_1_0xE0;
+if((u32)(a&0xF0)==0xE0)goto case_1_0xE0; /* goto ladder: a switch compiles to a different compare sequence */
 if((u32)(a&0xF0)==0x80)goto case_1_0x80;
 if((u32)(a&0xF0)==0x90)goto case_1_0x90;
 goto end_1;
@@ -402,6 +397,7 @@ end_1:;
  default_2:if(active)((SeqCommandParser*)arg0)->command(arg1,cmd,velocity,b);goto end_2;
 
 end_2:;
+}
 }goto end_3;
 
 end_3:;
@@ -502,7 +498,7 @@ void fn_8029E1D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 }
 
 #pragma push
-#pragma opt_propagation off
+#pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 s32 fn_8029E1F0(s32 arg0, u8 **arg1, void *arg2, void *arg3, s32 arg4) {
     u16 *fn_802A01D0(void *, s32);
@@ -860,7 +856,7 @@ static inline void AlarmOwner_StopAlarm1(AlarmOwner *owner) {
     owner->unk7 = 0;
 }
 
-#pragma opt_propagation off
+#pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_8029E920(AlarmOwner *arg0, void *arg1);
 
 void fn_8029E920(AlarmOwner *arg0, void *arg1) {

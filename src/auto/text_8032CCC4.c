@@ -87,7 +87,7 @@ struct Vec2f8032 {
 extern "C" Vec2f8032 fn_8032A1C0(void *arg0, s32 arg1);
 #pragma cplusplus reset
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void *fn_8032CCD0(Obj80424174 *arg0,void *arg1,void *arg2) {
  void fn_8032A2D0(void *,void *,void *);
  void fn_80327390(void *);void fn_803251F0(void *);

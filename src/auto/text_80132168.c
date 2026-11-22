@@ -383,7 +383,7 @@ void fn_8013263C(Obj803FF3A0 *arg0) {
     M2C_FIELD(temp_r4, s32 *, 0xAC) = 1;
 }
 
-#pragma opt_propagation off
+#pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void fn_8013273C(Obj803FF3A0 *arg0) {
     u32 fn_801B2D10(void *, s32);

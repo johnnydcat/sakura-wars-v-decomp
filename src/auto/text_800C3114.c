@@ -1219,7 +1219,7 @@ extern "C" s32 fn_800C3E94(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
     return 1;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 extern "C" s32 fn_800C4034(void *arg0, u32 arg1, s32 arg2, u32 arg3, s32 arg4) {
 void *fn_8000D760(s32);
 extern s32 lbl_803ECABC[3];
@@ -1336,7 +1336,7 @@ static inline s32 ScnPair2Co(void *o, u32 i, u32 off, s32 k) {
     return *(s32 *)((u8 *)M2C_FIELD(o, s32 **, 0x2C) + off + k * 4);
 }
 #define PAIRO(o, off) ((ScnPair *)((u8 *)M2C_FIELD(o, ScnPair **, 0x1C) + (off)))
-#pragma opt_propagation off
+#pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #define PAIR2Q(o,i,k) if ((i) >= M2C_FIELD(M2C_FIELD(o, void **, 0x14), u32 *, 0x30)) v = 0; else { qq = M2C_FIELD(o, s32 **, 0x2C); v = qq[(i)*2+(k)]; }
 extern "C" s32 fn_800C43FC(S800C43FC *arg0) {
     void *fn_8001BB14(s32);
@@ -1446,7 +1446,7 @@ extern "C" s32 fn_800C43FC(S800C43FC *arg0) {
                         if (M2C_FIELD(M2C_FIELD(elem, void **, 0x14), s32 *, 0x40) != 0) {
                             if (PAIRO(elem, jo8)[0].a == 0) {
                                 v = ScnPair2Co(elem,j3,jo8,0);
-                                if (v == 0) goto block_92;
+                                if (v == 0) goto block_92; /* goto ladder: a switch compiles to a different compare sequence */
                                 if (fn_800C1E3C(elem, j3) != 0) {
                                     fn_800C2438(elem, arg0->f20, j3);
                                 }
@@ -1459,7 +1459,7 @@ block_92:
                             }
                             if (PAIRO(elem, jo8)[0].b == 0) {
                                 v = ScnPair2Co(elem,j3,jo8,1);
-                                if (v == 0) goto block_105;
+                                if (v == 0) goto block_105; /* goto ladder: a switch compiles to a different compare sequence */
                                 if (fn_800C1F64(elem, j3) != 0) {
                                     fn_800C2588(elem, arg0->f20, j3);
                                 }
@@ -1473,7 +1473,7 @@ block_105:
                         } else {
                             if (PAIRO(elem, jo8)[0].a == 0) {
                                 v = ScnPair2Co(elem,j3,jo8,0);
-                                if (v == 0) goto block_118;
+                                if (v == 0) goto block_118; /* goto ladder: a switch compiles to a different compare sequence */
                                 if (fn_800C209C(elem, j3) != 0) {
                                     fn_800C26B8(elem, arg0->f20, j3);
                                 }
@@ -1521,7 +1521,7 @@ extern "C" s32 fn_800C4AEC(Obj803ECAB0 *arg0) {
             }
         }
     }
-    if (M2C_FIELD(arg0, void * volatile *, 0x1C) != NULL) {
+    if (M2C_FIELD(arg0, void * volatile *, 0x1C) != NULL) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         M2C_FIELD(arg0, void **, 0x1C) = (void *) SwapWordAD508((u32)arg0->f1C);
         M2C_FIELD(arg0, u32 *, 0x18) = SwapWordAD508((u32)arg0->f18);
         M2C_FIELD(arg0, void **, 0x1C) = (u8 *) ((void *)arg0->f1C) + (s32) arg0;
@@ -1563,7 +1563,7 @@ extern "C" s32 fn_800C4D7C(void *arg0) {
 #pragma cplusplus reset
 
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_lifetimes off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 s32 fn_800C4E24(void *arg0) {
     s32 fn_800C5074();
@@ -1905,7 +1905,7 @@ extern s32 lbl_8056FEA4;
 u32 flags; u32 i; S800C58A4_p *p;
 flags=((Obj803ECB00 *)arg0)->f4;
 if(!(flags&0x40000000) && (flags&2)) {
-flags=*(volatile u32 *)((u8 *)arg0 + 4);
+flags=*(volatile u32 *)((u8 *)arg0 + 4); /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 ((Obj803ECB00 *)arg0)->f4=flags&0xFFFFFF87;
 if(flags&0x10000000) {
 for(i=0;i<(u32)((Obj803ECB00 *)arg0)->f78;i++) {
@@ -2109,7 +2109,7 @@ void fn_800C6094(Obj803ECB00 *arg0) {
 }
 
 #pragma push
-#pragma opt_loop_invariants off
+#pragma opt_loop_invariants off /* hack: needed for the target's code (pmin-verified); no natural form found */
 s32 fn_800C6158(void *arg0);
 
 s32 fn_800C6158(void *arg0) {
@@ -2315,7 +2315,7 @@ s32 fn_800C6740(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void fn_800C7504(void *, s32, u32);
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
 extern "C" void fn_800C685C(void *arg0, u32 arg1, s32 arg2, s32 arg3) {
@@ -2440,7 +2440,7 @@ extern "C" void fn_800C685C(void *arg0, u32 arg1, s32 arg2, s32 arg3) {
         }
     }
 }
-#pragma opt_strength_reduction on
+#pragma opt_strength_reduction on /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma opt_loop_invariants reset
 #pragma opt_common_subs reset
 #pragma cplusplus reset
@@ -2685,7 +2685,7 @@ void fn_800C7504(void *arg0, s32 arg1, u32 arg2) {
  if(k) M2C_FIELD(t,s32 **,0x20)[k]++;
  }
  root=((Obj803ECB00 *)arg0)->f14;
- k=M2C_FIELD(root,volatile s32 **,0x20)[arg1];
+ k=M2C_FIELD(root,volatile s32 **,0x20)[arg1]; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
  if(k==0 || arg2<(u32)k) {
  M2C_FIELD(root,u32 **,0x20)[arg1]=arg2;
  for(i=0;i<M2C_FIELD(M2C_FIELD(group,void **,0x14),u32 *,0x14);i++) {

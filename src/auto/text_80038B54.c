@@ -350,7 +350,7 @@ s32 fn_80038D9C(void) {
     return 0x65;
 }
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void fn_80038DA4(f32 *arg0) {
     s32 fn_8037D2CC(s32, s32, s32);
@@ -391,7 +391,7 @@ void fn_80038DA4(f32 *arg0) {
         else ((Obj803E5BE0 *)arg0)->f98 = w;
         total = ((Obj803E5BE0 *)arg0)->f94 * (s32)((Obj803E5BE0 *)arg0)->f98;
         ((Obj803E5BE0 *)arg0)->f88 = total;
-        if (n == 0) goto fail;
+        if (n == 0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
         p = ((Obj803E5BE0 *)arg0)->f2C;
         raw = p->fE0;
         if ((s32) ABDA_SWAP32(raw) >= n) goto fail;
@@ -413,7 +413,7 @@ void fn_80038DA4(f32 *arg0) {
         }
     }
     raw = ((Obj803E5BE0 *)arg0)->f2C->f6C;
-    if ((((Obj803E5BE0 *)arg0)->fCC = fn_8037D2CC(lbl_8056FDA0, ABDA_SWAP32(raw) * 0x78, 0)) == 0) goto fail;
+    if ((((Obj803E5BE0 *)arg0)->fCC = fn_8037D2CC(lbl_8056FDA0, ABDA_SWAP32(raw) * 0x78, 0)) == 0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
     raw = ((Obj803E5BE0 *)arg0)->f2C->fE0;
     raw2 = *((Obj803E5BE0 *)arg0)->f28->f30->f4[ABDA_SWAP32(raw)];
     if ((((Obj803E5BE0 *)arg0)->fC8 = (s32) fn_8001FE80(M2C_FIELD(arg0, void **, 8), ABDA_SWAP32(raw2))) == 0) goto fail;
@@ -426,7 +426,7 @@ void fn_80038DA4(f32 *arg0) {
     raw = p->f0;
     if ((s32) ABDA_SWAP32(raw) == 2) {
         raw = p->f6C;
-        if ((((Obj803E5BE0 *)arg0)->fD8 = fn_8037D2CC(lbl_8056FDA0, ABDA_SWAP32(raw) * 0x30, 0)) == 0) goto fail;
+        if ((((Obj803E5BE0 *)arg0)->fD8 = fn_8037D2CC(lbl_8056FDA0, ABDA_SWAP32(raw) * 0x30, 0)) == 0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
     }
     fn_8003BE84(arg0);
     cfg = ((Obj803E5BE0 *)arg0)->f2C;
@@ -434,7 +434,7 @@ void fn_80038DA4(f32 *arg0) {
     ((Obj803E5BE0 *)arg0)->f84 = ABDA_SWAP32(raw);
     raw = cfg->f58;
     if (ABDA_SWAP32(raw) != 0) {
-        if (fn_8003BB8C(arg0) == 0) goto fail;
+        if (fn_8003BB8C(arg0) == 0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
     } else {
         ((Obj803E5BE0 *)arg0)->fDC = 0;
     }
@@ -487,7 +487,7 @@ const f32 lbl_805711EC[1] = {0.003921568859368563f};
 #pragma opt_common_subs reset
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_80039524(Obj803E5BE0 *arg0,s32 arg1,f32 dt) {
 void *fn_8003A98C(void *); void fn_8003A9C4(void *);
@@ -592,7 +592,7 @@ if((s32)ABDA_SWAP32(arg0->f2C->f20)==1 && arg1)
 fn_8039E270(arg1,matrix);
 }
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 s32 fn_800398CC(void *arg0, void *arg1, s32 arg2);
 s32 fn_800398CC(void *arg0, void *arg1, s32 arg2) {
     f32 fn_8003AA50(f32, f32);
@@ -867,7 +867,7 @@ void fn_8003ABE4(Obj803E5BE0 *arg0, void *arg1) {
 }
 
 #pragma push
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 u32 fn_8003AC5C(Obj803E5BE0 *arg0,f32 time) {
 ColF_8003E18C color,other;
@@ -995,7 +995,7 @@ break;
 } fn_8003B354(arg0,M2C_FIELD(arg1,s32*,0x64),arg2,arg3);
 }
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 s32 fn_8003B680(void *arg0);
 s32 fn_8003B680(void *arg0) {
     s32 fn_8039E1C8(s32);
@@ -1151,7 +1151,7 @@ void fn_8003BE84(void *arg0) {
     ((Obj803E5BE0 *)arg0)->fD0 = (void *)0;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_8003BF30(void *arg0, void *arg1, f32 dt);
 void fn_8003BF30(void *arg0, void *arg1, f32 dt) {
  s32 fn_8003C5A4(Obj803E5BE0 *,void *,f32);
@@ -1178,7 +1178,7 @@ void fn_8003BF30(void *arg0, void *arg1, f32 dt) {
 #pragma global_optimizer reset
 
 #pragma push
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_8003C028(Obj803E5BE0 *arg0, void *arg1, f32 dt);
 void fn_8003C028(Obj803E5BE0 *arg0, void *arg1, f32 dt) {
  M2C_UNK fn_803A1018(f32*,f32*,f32*);

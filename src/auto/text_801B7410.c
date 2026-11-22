@@ -327,7 +327,7 @@ void fn_801AAA58(void *arg0,void *arg1);
 
 typedef struct SortEntry801B7410 { u8 pad[0x38]; s32 order; } SortEntry801B7410;
 #pragma push
-#pragma opt_propagation off
+#pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_801B7410(void *arg0) {
     M2C_UNK fn_8016F50C(s32, s32, void *, void *, s32);
     void fn_801CDD3C(void *, void *, s32, s32);
@@ -549,7 +549,7 @@ return (s32)list[M2C_FIELD(arg0->f8C,s32*,0xce0)];
 
 static inline void Vec4Set_801B7C8C(f32 *v, f32 x, f32 y, f32 z, f32 w) { v[0]=x; v[1]=y; v[2]=z; v[3]=w; }
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void fn_801B7C8C(s32 arg) {
     typedef struct { f32 v[9]; } Sph;
@@ -684,7 +684,7 @@ void fn_801B7C8C(s32 arg) {
     M2C_FIELD(arg0->f8C, void **, 0xCDC) = found;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 s32 fn_801B8144(S801B7A40 *arg0, s32 arg1) {
     s32 fn_801B7A40();
@@ -1311,7 +1311,7 @@ extern "C" s32 fn_801B9138(void *arg0, void *arg1, struct V4 *arg2, f32 *arg3) {
     if (((Obj803FBC00 *)arg0)->f3B4 != 2) {
         if (arg0 == arg1) goto end;
     }
-    if (((VtHitActor*)arg0)->CanHit(arg1) == 0) goto end;
+    if (((VtHitActor*)arg0)->CanHit(arg1) == 0) goto end; /* goto ladder: a switch compiles to a different compare sequence */
     if (((Obj80406808 *)arg0)->f3B8 == 3) {
         result = 1;
         goto end;
@@ -1354,7 +1354,7 @@ extern "C" s32 fn_801B9138(void *arg0, void *arg1, struct V4 *arg2, f32 *arg3) {
         }
         fn_8039E270(sp1B8, (s32)m);
         fn_8039E544((s32)sp1B8, (u8 *)arg0 + 0x444);
-        if (fn_801B8264(arg1, *((s32 *)((Obj803FBC00 *)arg0)->f398), sp1B8) == 0) goto end;
+        if (fn_801B8264(arg1, *((s32 *)((Obj803FBC00 *)arg0)->f398), sp1B8) == 0) goto end; /* goto ladder: a switch compiles to a different compare sequence */
         goto ok;
     } else if ((((Obj80406808 *)arg0)->fA4 & 0x20000000) && !(((Obj80406808 *)arg0)->f54 & 4) && ((s32 *)((Obj803FBC00 *)arg0)->f398) && *((s32 *)((Obj803FBC00 *)arg0)->f398) != 0) {
         if (((s32)((Obj80406808 *)arg0)->f184) != 0 && ((Obj80406808 *)arg0)->f94 != 0x3F5) {
@@ -1378,7 +1378,7 @@ extern "C" s32 fn_801B9138(void *arg0, void *arg1, struct V4 *arg2, f32 *arg3) {
             }
             fn_8039E270(sp188, (s32)m);
         }
-        if (fn_801B8264(arg1, *((s32 *)((Obj803FBC00 *)arg0)->f398), sp188) == 0) goto end;
+        if (fn_801B8264(arg1, *((s32 *)((Obj803FBC00 *)arg0)->f398), sp188) == 0) goto end; /* goto ladder: a switch compiles to a different compare sequence */
         goto ok;
     }
     cond = fn_801C113C(arg0) == 0;

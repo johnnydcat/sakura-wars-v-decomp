@@ -146,7 +146,7 @@ s32 fn_800417C0(void) {
     return 0x3C;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_800417C8(Obj803E5CD8 *arg0){
  s32 divisor;
@@ -168,7 +168,7 @@ void fn_800417C8(Obj803E5CD8 *arg0){
  }
 }
 
-#pragma global_optimizer on
+#pragma global_optimizer on /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_8004188C(Obj803E5CD8 *arg0,void *arg1,f32 farg0) {
 f32 fn_8039DFF4(s32);

@@ -368,7 +368,7 @@ static void fn_800B1B44(void *arg0) {}
 
 static void fn_800B1B48(void *arg0) { fn_800B3584(arg0, 1); }
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_800B1B50(Obj803EC370 *arg0){
 
@@ -575,7 +575,7 @@ out:
 }
 #pragma pop
 
-#pragma opt_propagation off
+#pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void fn_800B24E8(Obj803EC370 *arg0){
 void fn_800B1898(void*);s32 fn_803489A0(void*);s32 fn_800B379C(Obj803EC370 *,s32);void fn_800B3568(Obj803EC370 *);void fn_800B3584(Obj803EC370 *,s32);M2C_UNK fn_8001788C(s32,void*,...);
@@ -605,7 +605,7 @@ if(fn_800B379C(arg0,fn_80346CB0(path,0x30,0,fn_800B36EC,(u8*)arg0+0xD0)))goto er
 arg0->f3C++;
 }
 case 21: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto error;
-if(lbl_8056FE64==-12)goto error;
+if(lbl_8056FE64==-12)goto error; /* goto ladder: a switch compiles to a different compare sequence */
 case 30: arg0->f3C=30;
 {s32 path[16];s32 result=-128;
 path[0]=0;path[1]=0;path[2]=0;path[3]=0;path[4]=0;path[5]=0;path[6]=0;path[7]=0;path[8]=0;path[9]=0;path[10]=0;path[11]=0;path[12]=0;path[13]=0;path[14]=0;path[15]=0;
@@ -638,7 +638,7 @@ if(fn_800B379C(arg0,fn_80347700(path,lbl_8043BD00,fn_800B378C,(u8*)arg0+0xD0)))g
 arg0->f3C++;
 }
 case 61: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto error;
-if(lbl_8056FE64==-12)goto error;
+if(lbl_8056FE64==-12)goto error; /* goto ladder: a switch compiles to a different compare sequence */
 case 120: arg0->f3C=120;
 if(arg0->f1EC)goto success;
 {s32 path[16];s32 result=-128;
@@ -650,7 +650,7 @@ if(fn_800B379C(arg0,fn_80346CB0(path,0x30,0,fn_800B36EC,(u8*)arg0+0xD0)))goto er
 arg0->f3C++;
 }
 case 121: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto error;
-if(lbl_8056FE64==-12)goto error;
+if(lbl_8056FE64==-12)goto error; /* goto ladder: a switch compiles to a different compare sequence */
 case 130: arg0->f3C=130;
 {s32 path[16];s32 result=-128;
 path[0]=0;path[1]=0;path[2]=0;path[3]=0;path[4]=0;path[5]=0;path[6]=0;path[7]=0;path[8]=0;path[9]=0;path[10]=0;path[11]=0;path[12]=0;path[13]=0;path[14]=0;path[15]=0;
@@ -684,7 +684,7 @@ if(fn_800B379C(arg0,fn_80347700(path,lbl_8043BD00,fn_800B378C,(u8*)arg0+0xD0)))g
 arg0->f3C++;
 }
 case 161: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto error;
-if(lbl_8056FE64==-12)goto error;
+if(lbl_8056FE64==-12)goto error; /* goto ladder: a switch compiles to a different compare sequence */
 case 200:success:
 arg0->f3C=200;arg0->f1E8=1;arg0->f1EC=1;arg0->f1F0=0;fn_800B3584(arg0,1);break;
 case 100:error:
@@ -827,7 +827,7 @@ void fn_800B351C(void) {
 
 s32 fn_800B3520(Obj803EC370 *arg0, s32 arg1);
 s32 fn_800B3520(Obj803EC370 *arg0, s32 arg1) {
-    if (((volatile Obj803EC370 *)arg0)->f4 & 0x80000000) {
+    if (((volatile Obj803EC370 *)arg0)->f4 & 0x80000000) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         return 0;
     }
     if (arg1 == 0) {

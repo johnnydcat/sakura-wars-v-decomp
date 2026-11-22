@@ -179,7 +179,7 @@ M2C_UNK fn_800AED0C(Obj803EC2B0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
     return (s32)arg0;
 }
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 s32 fn_800AEDE4(Obj803EC2B0 *arg0, s32 arg1) {
 extern u8 lbl_803DF4E0[];

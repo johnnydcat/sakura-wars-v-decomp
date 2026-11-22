@@ -158,22 +158,15 @@ void DCStoreRange(void *, u32);
 extern M2C_UNK *lbl_8056FD78[2];
 extern s32 lbl_8056FD80[2];
 u32 state=((S800195F0 *)arg0)->f1C;
-if(state==0) goto state0;
-if(state==1) goto state1;
-if(state==2) goto state2;
-if(state==3) goto state3;
-if(state==4) goto state4;
-if(state==5) goto state5;
-if(state==6) goto state6;
-return;
-state0: ((S800195F0 *)arg0)->f1C=1;
-state1: ((S800195F0 *)arg0)->f1C=2;
-state2:
+switch (state) {
+case 0: ((S800195F0 *)arg0)->f1C=1;
+case 1: ((S800195F0 *)arg0)->f1C=2;
+case 2:
 ((S800195F0 *)arg0)->f24 = (u32)lbl_8056FD80[((S800195F0 *)arg0)->f18];
 ((S800195F0 *)arg0)->f28=lbl_8056FD78[((S800195F0 *)arg0)->f18];
 ((S800195F0 *)arg0)->f1C=3;
-state3: ((S800195F0 *)arg0)->f1C=4;
-state4:
+case 3: ((S800195F0 *)arg0)->f1C=4;
+case 4:
 switch(((S800195F0 *)arg0)->f18) {
 case 0:
 DCFlushRange(((S800195F0 *)arg0)->f28,((S800195F0 *)arg0)->f24);
@@ -191,16 +184,17 @@ DCStoreRange(((S800195F0 *)arg0)->f28,((S800195F0 *)arg0)->f24);
 break;
 }
 return;
-state5:
+case 5:
 ((S800195F0 *)arg0)->f1C=0;
 ((S800195F0 *)arg0)->f18++;
 ((S800195F0 *)arg0)->f28=0;
 return;
-state6:
+case 6:
 ((S800195F0 *)arg0)->f0=1;
 ((S800195F0 *)arg0)->f1C=7;
 ((S800195F0 *)arg0)->f24=0;
 ((S800195F0 *)arg0)->f28=0;
+}
 }
 
 void fn_80019774(u32 *arg0);

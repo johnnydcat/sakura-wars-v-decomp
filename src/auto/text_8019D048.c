@@ -944,7 +944,7 @@ extern "C" void fn_8019E1B0(Obj804060F0 *arg0) {
     arg0->f18 |= 0x80000000;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 extern "C" void fn_8019E22C(Obj804060F0 *arg0) {
 
 extern const char lbl_803C2878[];
@@ -974,7 +974,7 @@ s32 list2,index2,mode;
 void *task;
 f32 rate;
 if(((s32)arg0->f4)&0x40000000) return;
-if(arg0->f58==1)goto start;
+if(arg0->f58==1)goto start; /* goto ladder: a switch compiles to a different compare sequence */
 if(arg0->f58==2)goto wait;
 goto update;
 start: {
@@ -995,7 +995,7 @@ arg0->f58=0;arg0->f4|=0x20000002;
 update:
 if(((s32)arg0->f4)&2) {
 mode=arg0->f60;
-arg0->f4 = M2C_FIELD(arg0,volatile s32*,4) & ~2;
+arg0->f4 = M2C_FIELD(arg0,volatile s32*,4) & ~2; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 if(mode==0)goto play;
 if(mode==1)goto show;
 goto finish;

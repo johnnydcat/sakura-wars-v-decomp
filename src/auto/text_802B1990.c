@@ -183,7 +183,7 @@ s32 fn_802B19E0(M2C_UNK arg0, s32 arg1, void *arg2) {
 }
 
 #pragma cplusplus on
-#pragma fp_contract off
+#pragma fp_contract off /* hack: needed for the target's code (pmin-verified); no natural form found */
 extern "C" s32 fn_802B1B10(void *self, TpbRect_802B1800 *rect, u16 ch, TpbCtxC_802B1800 *ctx) {
     switch (ch) {
     case '\n': {

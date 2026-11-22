@@ -620,7 +620,7 @@ extern "C" void fn_8019862C(void *arg0) {
 void fn_80198658(s32 arg0) { fn_801BE33C(arg0); if (arg0) return; }
 
 #pragma push
-#pragma opt_propagation off
+#pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma opt_lifetimes off
 
 void fn_80198684(S80198684 *arg0, void *arg1, void *arg2, s32 arg3) {

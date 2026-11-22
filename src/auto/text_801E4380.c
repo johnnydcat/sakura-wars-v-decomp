@@ -993,7 +993,7 @@ void *fn_801E61BC(void *arg0) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_801E61C4(void *arg0,void *arg1) {
 s32 fn_801EBE6C(Obj80408900 *);
@@ -1025,7 +1025,7 @@ if(!((Obj80408900 *)arg0)->fD4)fn_801EBE6C(arg0);
 if(((Obj80408900 *)arg0)->f98) {
 if(fn_801E7A80(arg0)==0) {
 type=M2C_FIELD(((Obj80408900 *)arg0)->f98,s32*,0x1b4);
-if(type==0)goto color0;
+if(type==0)goto color0; /* goto ladder: a switch compiles to a different compare sequence */
 if(type==1)goto color1;
 if(type==4)goto color4;
 if(type==5)goto color5;
@@ -1988,7 +1988,7 @@ s32 fn_801E8128(Obj80408900 *arg0, s32 arg1) {
 }
 
 extern s32 fn_801F1B7C();
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_801E8588(Obj80408900 *arg0,void *arg1){
 M2C_UNK fn_8001788C(void*,void*,...);
 M2C_UNK fn_803AC664(void*,void*,...);
@@ -2043,7 +2043,7 @@ s32 fn_801E8A34(s32 arg0, s32 arg1) {
     return M2C_FIELD((arg0 + (arg1 * 0x24)), s32 *, 0x490);
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 u32 fn_801E8A44(Obj80408900 *arg0) {
 M2C_UNK fn_800179FC(void *,void *,...);
@@ -2641,7 +2641,7 @@ void fn_801E9BBC(Obj80408900 *arg0) {
     fn_80011CDC(arg0->fF8);
 }
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void fn_801E9BC4(Obj80408900 *arg0,void *arg1,s8 *arg2) {
 void *fn_803AF448(void*);
@@ -2703,7 +2703,7 @@ for(j=0;j<count;j++){{s32 value=fn_801EF138(arg0->fB0,j);T801E9BC4_node *node=fn
 #pragma opt_common_subs reset
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_801EA510(void *arg0){
 u64 fn_803AD5E0(void*,s32);u64 fn_803AD394(void*);u64 fn_803AD7F8(void*);
@@ -2765,7 +2765,7 @@ ScriptPairEA510 *input=((ScriptPairEA510 *)((Obj80408900 *)arg0)->f38);
 src.hi=input->hi;src.lo=input->lo;
 t0.v=fn_803AD5E0(&src,0);x=t0;t1.v=fn_803AD394(&x);
 if(t1.i.lo){t2.v=fn_803AD7F8(&x);x=t2;}else{zero0=0;fn_8009429C(arg0,&zero0);return;}
-if(((Obj80408900 *)arg0)->f58==0)goto stage0;if(((Obj80408900 *)arg0)->f58==1)goto stage1;return;{
+if(((Obj80408900 *)arg0)->f58==0)goto stage0;if(((Obj80408900 *)arg0)->f58==1)goto stage1;return;{ /* goto ladder: a switch compiles to a different compare sequence */
 stage0:
 t3.v=fn_803AD394(&x);((Obj80408900 *)arg0)->f460=t3.i.lo;
 t4.v=fn_803AD7F8(&x);x=t4;
@@ -3101,7 +3101,7 @@ fn_801F54A4(M2C_FIELD(p,s32*,0xA0),sp8,0);
 }}}}
 }
 
-#pragma opt_lifetimes off
+#pragma opt_lifetimes off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void fn_801EB7A4(void *arg0) {
 s32 fn_800A6B60(void);
@@ -3707,7 +3707,7 @@ extern "C" s32 fn_801ECC70(Obj80408900 *arg0) {
     char ch;
 
     data = M2C_FIELD(fn_801F0678(arg0->fB4), s32 *, 0x48);
-    if (data == 0) goto fail;
+    if (data == 0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
     if (arg0->fE8 == NULL) {
         p = fn_8000D760(0x48);
         if (p != NULL) {

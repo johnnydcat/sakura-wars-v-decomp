@@ -292,7 +292,7 @@ value=0; if(first) value=2; return value;
 value=0; if(first) value=2; return value;
 }
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void fn_800E26B0(Obj803F7040 *arg0) {
     void fn_8009429C(void *, s32 *);
@@ -495,7 +495,7 @@ retry:
     arg0->f58 = 10;
     mode = -1;
     if ((arg0->f4 & 0x8000) && (arg0->f4 & 0x4000)) {
-        ((volatile Obj803F7040 *)arg0)->f4 &= ~0x4000;
+        ((volatile Obj803F7040 *)arg0)->f4 &= ~0x4000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         mode = 2;
         v.obj = NULL;
         v.value.i = 1;

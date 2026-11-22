@@ -440,7 +440,7 @@ break;
 }
 
 #pragma cplusplus on
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 extern "C" void fn_800E63AC(Obj803F7440 *arg0) {
 s32 fn_80092B6C(s32,s32); u8 fn_80092D70(s32); void fn_80092CA4(f32*,f32*,s32);
 void *fn_8007F8AC(s32,s32); M2C_UNK fn_80094A08(void*,s32,s32,s32*,s32*);
@@ -472,7 +472,7 @@ if(((s32 (*)(u64))fn_80092B6C)(((u64)0<<32)|0x100010)){
 q=((u8 *)arg0->f9C)+M2C_FIELD(arg0->fA4+arg0->fAC*16,s32*,0)*14;
 if(M2C_FIELD(q,s16*,12)>0){
 fn_8000CD34(1,0,0);
-if(!(((volatile Obj803F7440 *)arg0)->f4&0x4000)){
+if(!(((volatile Obj803F7440 *)arg0)->f4&0x4000)){ /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 arg0->f4|=0x4000;a=M2C_FIELD(q,s16*,12);b=-1;fn_80094A08(arg0,arg0->fA0,0x1051000,&b,&a);
 }else{
 arg0->f4&=~0x4000;c=M2C_FIELD(q,s16*,10);d=-1;fn_80094A08(arg0,arg0->fA0,0x1051000,&d,&c);

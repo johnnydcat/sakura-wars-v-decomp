@@ -137,7 +137,7 @@ void *fn_801F0194(Obj80408AB8 *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-#pragma opt_strength_reduction off
+#pragma opt_strength_reduction off /* hack: needed for the target's code (pmin-verified); no natural form found */
 extern "C" void *fn_801F0210(Obj80408AB8 *arg0, s32 arg1) {
     VChild *obj;
     s32 offset;

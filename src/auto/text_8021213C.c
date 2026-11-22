@@ -121,7 +121,7 @@ case 1:
 if(fn_8008F638()!=0)return;
 p=(S80212198_child *)(fn_8001787C(0x54));if(p)p=(S80212198_child *)(fn_800E15CC(p,arg0,0));
 arg0->f38=p;M2C_FIELD(lbl_8044AE00,void**,0xC)=p;
-if(fn_800160C8()==0x76C)goto state10;
+if(fn_800160C8()==0x76C)goto state10; /* goto ladder: a switch compiles to a different compare sequence */
 case 5:
 arg0->f34=5;
 id=fn_800160C8();fn_80099F50((u8*)fn_800A6B18()+0x4C);

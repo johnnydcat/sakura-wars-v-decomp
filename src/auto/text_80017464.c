@@ -259,7 +259,7 @@ M2C_UNK fn_80017884(void *arg0) {
     fn_80010E90((s32) arg0, 0);
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 M2C_UNK fn_8001788C(void *arg0, void *fmt, ...) {
 M2C_UNK vsnprintf(char*,M2C_UNK,const char*,void*);

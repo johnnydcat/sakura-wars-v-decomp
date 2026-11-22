@@ -169,7 +169,7 @@ s32 fn_80141B3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 }
 
 #pragma cplusplus on
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 typedef union { u64 v; struct { s32 hi, lo; } i; } Pos64_80141BE0;
 extern "C" s32 fn_80141BE0(S80141B3C *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     typedef s32 (*Fn99C)(void *);

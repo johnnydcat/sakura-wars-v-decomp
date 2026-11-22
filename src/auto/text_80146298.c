@@ -282,7 +282,7 @@ M2C_UNK fn_801464A0(Obj80401360 *arg0, s32 arg1) {
     return (s32) arg0;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_80146524(Obj80401360 *arg0) {
  M2C_UNK fn_801A5B18(void*,s32,s32,s32,s32,f32);
@@ -292,7 +292,7 @@ void fn_80146524(Obj80401360 *arg0) {
   
  s32 state=arg0->f34;
  Obj804053F0 *p; void *q; Obj804053F0 *r; Obj804053F0 *t; Obj804053F0 *u; f32 speed;
- if(state==0) goto case0;
+ if(state==0) goto case0; /* goto ladder: a switch compiles to a different compare sequence */
 if(state==1) goto case1;
 if(state==2) goto case2;
 if(state==3) goto case3;
@@ -368,7 +368,7 @@ void *fn_80146714(Obj80401334 *arg0, s32 arg1) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 #pragma cplusplus on
 extern "C" void fn_80146798(Obj80401334 *arg0) {
 void fn_801C04AC(void*,s32,s32);
@@ -427,7 +427,7 @@ case 3:
 action:
 arg0->f34=3;
 p6=arg0->f2C;
-if(M2C_FIELD(p6,volatile s16*,0x7C)<=0){arg0->f34=7;return;}
+if(M2C_FIELD(p6,volatile s16*,0x7C)<=0){arg0->f34=7;return;} /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 unit=M2C_FIELD(p6,s16*,0x7E);hp=M2C_FIELD(p6,s16*,0x7C);
 rem=(s16)(hp%unit);part=rem?rem:unit;rounded=(s16)((s16)(hp+(unit-part))/unit);
 n=((u32)arg0->f38);

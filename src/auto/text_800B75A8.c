@@ -149,7 +149,7 @@ M2C_UNK fn_80362980(void *);
 
 void fn_800B7588(void *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5);
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 struct Arc800B75A8;
 
 struct Arc800B75A8;

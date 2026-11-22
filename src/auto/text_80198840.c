@@ -354,7 +354,7 @@ extern "C" void fn_80198954(Obj80405C20 *arg0) {
 }
 
 #pragma cplusplus reset
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_801989B0(Obj80405C20 *arg0) {
     extern void *lbl_8056FFBC;

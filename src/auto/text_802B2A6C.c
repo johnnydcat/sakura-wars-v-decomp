@@ -67,7 +67,7 @@ void *fn_802B2B90(void *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma peephole off
+#pragma peephole off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_802B2BF0(Obj80416020 *arg0) {
     M2C_UNK Close__Q34nw4r2ut13DvdFileStreamFv();
     Close__Q34nw4r2ut13DvdFileStreamFv();

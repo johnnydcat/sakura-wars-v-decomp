@@ -418,7 +418,7 @@ M2C_UNK fn_80038290(Obj803E5BA0 *arg0) {
     }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_800382F8(Obj803E5BA0 *arg0) {
     s32 fn_803629A8(void *,s32,s32);
@@ -475,7 +475,7 @@ void fn_800382F8(Obj803E5BA0 *arg0) {
     M2C_FIELD(M2C_FIELD(manager3,void **,0x120),s8 *,0x4C)=saved;
 }
 #pragma global_optimizer reset
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_8003846C(Obj803E5BA0 *arg0, f32 farg0);
 void fn_8003846C(Obj803E5BA0 *arg0, f32 farg0) {
     typedef struct { f32 x, y, z, w; } Vec4;
@@ -496,7 +496,7 @@ void fn_8003846C(Obj803E5BA0 *arg0, f32 farg0) {
      && (arg0->f0 & 1)) {
         fn_80038728(arg0, 0);
     }
-    if (!(M2C_FIELD(arg0, volatile u32 *, 0) & 2)) {
+    if (!(M2C_FIELD(arg0, volatile u32 *, 0) & 2)) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         changed = 0;
         start = arg0->f84;
         zero = 0;

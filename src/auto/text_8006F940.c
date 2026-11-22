@@ -363,7 +363,7 @@ void fn_8006FF74(void *arg0) {
 
 #pragma push
 #pragma cplusplus on
-#pragma opt_propagation off
+#pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma opt_common_subs off
 extern "C" void fn_8006FFBC(S8006FFBC *arg0) {
     char *base = (char *)lbl_803E7C98;

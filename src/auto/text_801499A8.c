@@ -463,7 +463,7 @@ void fn_8014A244(Obj80401BA0 *arg0, s32 arg1) {
     arg0->f4C = 1;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_8014A2C4(Obj80401BA0 *arg0, f32 farg0) {
 extern void *lbl_8056FFBC;
 s32 flag, value, result;
@@ -481,7 +481,7 @@ void fn_8014A30C(Obj80401BA0 *arg0) {
     extern void *lbl_8056FFBC;
     s32 temp_r5;
 
-    if (M2C_FIELD(arg0, volatile s32 *, 4) & 1) {
+    if (M2C_FIELD(arg0, volatile s32 *, 4) & 1) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         temp_r5 = M2C_FIELD(lbl_8056FFBC, s32 *, 0x68);
         if (temp_r5 != 0) {
             arg0->f194 = (void *)temp_r5;
@@ -490,7 +490,7 @@ void fn_8014A30C(Obj80401BA0 *arg0) {
         }
     }
 }
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 s32 fn_8014A344(void *arg0, s32 input) {
 s32 fn_801C128C(void *);
 s32 fn_801CC084(s32);
@@ -634,7 +634,7 @@ extern "C" void fn_8014A8C8(Obj80401BA0 *arg0) {
  if(group_count_w(0,M2C_FIELD(lbl_8056FFBC,void **,0x50),M2C_FIELD(lbl_8056FF68,s32 *,0xC))<=1) return;
  if(fn_8019F8C0((u8 *)arg0+0x34)==4 && !M2C_FIELD(lbl_8056FF68,s32 *,0x248)) return;
  if(M2C_FIELD(lbl_8056FFBC,s32 *,0x90)) return;
- index=*(volatile s32 *)&lbl_80401940[0];
+ index=*(volatile s32 *)&lbl_80401940[0]; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
  obj=actor_items(arg0,lbl_80401940[0]);
  if(((Actor801499A8 *)arg0->f194)->test(1)) {
  if(!(arg0->f4&2) || !(M2C_FIELD(obj,u32 *,0xF0)&0x8000)) {
@@ -652,7 +652,7 @@ extern "C" void fn_8014A8C8(Obj80401BA0 *arg0) {
  if(!(M2C_FIELD(arg0->f60[lbl_80401940[20]],u32 *,0xF0)&0x8000)) M2C_FIELD(arg0->f58[2],u32 *,0xA4)|=1;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 extern "C" s32 fn_8014AAD4(void *self,s32 which,s32 actor) {
  
  void *items[8];

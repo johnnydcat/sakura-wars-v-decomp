@@ -57,7 +57,7 @@ void *fn_80095E84(void *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma fp_contract off
+#pragma fp_contract off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma opt_propagation off
 void fn_80095EDC(Obj803EACE8 *arg0) {
 s32 fn_80092B6C(s32,s32);

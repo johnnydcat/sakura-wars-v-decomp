@@ -169,7 +169,7 @@ void *fn_80164720(Obj80403420 *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma opt_lifetimes off
+#pragma opt_lifetimes off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void fn_801647BC(Obj80403420 *arg0) {
     s32 fn_8014B3B8(void *);
@@ -270,7 +270,7 @@ void fn_801647BC(Obj80403420 *arg0) {
         }
     }
     if ((arg0->f13C & 2) && same) {
-        ((volatile Obj80403420 *)arg0)->f13C &= ~2;
+        ((volatile Obj80403420 *)arg0)->f13C &= ~2; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         arg0->fF0 &= ~0x8000;
     }
     {
@@ -295,24 +295,24 @@ void fn_801647BC(Obj80403420 *arg0) {
             n = arg0->f1D4;
             if (f) {
                 while (n != NULL) {
-                    if (M2C_FIELD(n, u32 *, 0xA4) & 0x40) M2C_FIELD(n, volatile u32 *, 0xA4) &= ~1;
+                    if (M2C_FIELD(n, u32 *, 0xA4) & 0x40) M2C_FIELD(n, volatile u32 *, 0xA4) &= ~1; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
                     n = M2C_FIELD(n, void **, 0xA0);
                 }
             } else {
                 while (n != NULL) {
-                    if (M2C_FIELD(n, u32 *, 0xA4) & 0x40) M2C_FIELD(n, volatile u32 *, 0xA4) |= 1;
+                    if (M2C_FIELD(n, u32 *, 0xA4) & 0x40) M2C_FIELD(n, volatile u32 *, 0xA4) |= 1; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
                     n = M2C_FIELD(n, void **, 0xA0);
                 }
             }
             n2 = arg0->f1DC;
             if (f) {
                 while (n2 != NULL) {
-                    if (n2->f4 & 2) ((volatile Obj80403420 *)n2)->f4 &= ~1;
+                    if (n2->f4 & 2) ((volatile Obj80403420 *)n2)->f4 &= ~1; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
                     n2 = n2->f14;
                 }
             } else {
                 while (n2 != NULL) {
-                    if (n2->f4 & 2) ((volatile Obj80403420 *)n2)->f4 |= 1;
+                    if (n2->f4 & 2) ((volatile Obj80403420 *)n2)->f4 |= 1; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
                     n2 = n2->f14;
                 }
             }

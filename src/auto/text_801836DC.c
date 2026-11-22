@@ -341,7 +341,7 @@ void *fn_801836EC(Obj80405078 *arg0, s32 arg1, void *arg2) {
     M2C_FIELD(lbl_8056FFBC, s32 *, 0xC) = 0;
     M2C_FIELD(lbl_8056FFBC, s32 *, 0x18) = 0;
     mgr = fn_800A6B60();
-    if (!mgr) goto success;
+    if (mgr) {
 
     p = fn_8000D760(0x18);
     if (p) {
@@ -393,7 +393,7 @@ void *fn_801836EC(Obj80405078 *arg0, s32 arg1, void *arg2) {
     }
     if (!(arg0->f90 = fn_800A4098(mgr, p))) goto fail;
 
-success:
+}
     if (mgr) mgr->f40 = (void *)fn_80184C34;
     fn_8000ECA8(lbl_803C1FE0);
     return arg0;

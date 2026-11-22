@@ -685,7 +685,7 @@ void fn_800EFD40(Obj803F7B0C *arg0) {
     }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void *fn_800EFDBC(Obj803F7B0C *arg0) {
     s32 fn_800A8A70(void *,u32);
 s32 fn_800A8AD0(void *,void *,u32,s32);

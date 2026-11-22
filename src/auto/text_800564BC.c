@@ -120,7 +120,7 @@ f32 fn_80022D94(void *arg0);
 
 void fn_800233D8(void);
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void *fn_800564BC(Obj803E6AB8 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3)
 {
@@ -402,13 +402,13 @@ s32 fn_80056F2C(Obj803E6AB8 *arg0) {
 }
 
 s32 fn_8039E1C8(s32 n);
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 s32 fn_80056F8C(void *arg0);
 s32 fn_80056F8C(void *arg0) {
     u32 a0, b0, a1, b1, a2, b2, a3, b3;
     s32 r, m;
     s32 mode = *(s32 *)((u8 *)arg0 + 0x44);
-    if (mode == 0) goto case0;
+    if (mode == 0) goto case0; /* goto ladder: a switch compiles to a different compare sequence */
     if (mode == 1) goto case1;
     if (mode == 2) goto case2;
     if (mode == 3) goto case3;

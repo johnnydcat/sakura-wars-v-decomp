@@ -124,7 +124,7 @@ extern "C" M2C_UNK fn_800B9CC8(void *, s32, s32, s32, s32, s32, s32);
 extern "C" M2C_UNK fn_800BA014(void *);
 
 #pragma push
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 extern "C" void fn_801684B0(void *arg0) {
     extern void *lbl_805709A0;
     M2C_UNK fn_80362BB0(void *);
@@ -149,11 +149,11 @@ extern "C" void fn_801684B0(void *arg0) {
         M2C_FIELD(((S80362BB0 *)mgr)->f120, u16 *, 0x42) = val & (u64)0xFFFF;
     }
     if (((Obj80403520 *)self)->fA4 & 4) {
-        ((volatile Obj80403520 *)self)->fA4 &= ~4;
+        ((volatile Obj80403520 *)self)->fA4 &= ~4; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         fn_800B9CC8(self, 0, 0, ((Obj803EC724 *)self)->f1C, ((Obj803EC724 *)self)->f20, ((s32)((Obj80403520 *)self)->fB4), 0);
     }
     if (((Obj80403520 *)self)->fA4 & 8) {
-        ((volatile Obj80403520 *)self)->fA4 &= ~8;
+        ((volatile Obj80403520 *)self)->fA4 &= ~8; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         fn_800B9CC8(self, 0, 0, ((Obj803EC724 *)self)->f1C, ((Obj803EC724 *)self)->f20, ((s32)((Obj80403520 *)self)->fB8), 1);
     }
     fn_800BA014(self);
@@ -167,7 +167,7 @@ extern "C" void fn_801684B0(void *arg0) {
 
 #pragma cplusplus off
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 s32 fn_801685E8(void *arg0,s32 arg1,s32 arg2) {
 s32 fn_80168760(S80168760 *,void *,...);
@@ -294,7 +294,7 @@ s32 fn_801688D0(Obj80403530 *arg0, u32 *arg1) {
     lo = a[1];
     size = (((hi >> 24) | ((hi >> 8) & 0xFF00)) | ((hi << 24) | ((hi << 8) & 0xFF0000))) +
            (((lo >> 24) | ((lo >> 8) & 0xFF00)) | ((lo << 24) | ((lo << 8) & 0xFF0000)));
-    if (size == 0) goto fail;
+    if (size == 0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
     bufA = fn_8037CF7C(size, 0);
     if (bufA == NULL) goto fail;
     fn_8037EDD0((s32)bufA, (s32)a, size);
@@ -303,7 +303,7 @@ s32 fn_801688D0(Obj80403530 *arg0, u32 *arg1) {
     hi = b[2];
     sizeB = (((hi >> 24) | ((hi >> 8) & 0xFF00)) | ((hi << 24) | ((hi << 8) & 0xFF0000))) +
            (((lo >> 24) | ((lo >> 8) & 0xFF00)) | ((lo << 24) | ((lo << 8) & 0xFF0000)));
-    if (sizeB == 0) goto fail;
+    if (sizeB == 0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
     bufB = fn_8037CF7C(sizeB, 0);
     if (bufB == NULL) goto fail;
     fn_8037EDD0((s32)bufB, (s32)b, sizeB);

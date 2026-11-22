@@ -270,7 +270,7 @@ void fn_802A7210(void) {
 }
 
 #pragma cplusplus on
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 s32 fn_802A7230(s32 arg0, void *arg1) {
 M2C_UNK OSLockMutex(s32); M2C_UNK OSUnlockMutex(s32);

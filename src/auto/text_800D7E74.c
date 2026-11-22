@@ -557,7 +557,7 @@ void *fn_800D825C(Obj803ED3F0 *arg0, s32 arg1) {
 }
 
 #pragma push
-#pragma opt_propagation off
+#pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 s32 fn_800D82F8(void *arg0, s32 arg1) {
     void *fn_800D85C8(S800D85C8 *, s32);
@@ -745,7 +745,7 @@ s32 fn_800D8640(S800D8640 *arg0, s32 arg1) {
 void *fn_800D8670(void *arg0, void *arg1) {
     void *fn_800D85C8(S800D85C8 *, s32);
 
-    if (((volatile Obj803ED3F0 *)arg0)->f34 <= 0) {
+    if (((volatile Obj803ED3F0 *)arg0)->f34 <= 0) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         ((S800D85C8 *)arg0)->f30 = arg1;
     } else {
         M2C_FIELD(fn_800D85C8(arg0, ((Obj803ED3F0 *)arg0)->f34 - 1), void **, 0x3C) = arg1;
@@ -997,11 +997,11 @@ extern "C" void fn_800D8D14(Obj803ED3B8 *arg0) {
         if (!(M2C_FIELD(p, u32 *, 4) & 0x80000000)) {
             if (p != NULL) {
                 p->v11();
-                *(VTask * volatile *)((u8 *)arg0 + 0x38) = (VTask *) NULL;
+                *(VTask * *)((u8 *)arg0 + 0x38) = (VTask *) NULL;
             }
             flags = (((volatile Obj803ED3B8 *)arg0)->f4 & 0x7FFFFFFF) | 0x20000000;
             state = arg0->f34;
-            ((volatile Obj803ED3B8 *)arg0)->f4 = flags;
+            ((Obj803ED3B8 *)arg0)->f4 = flags;
             arg0->f34 = state + 1;
         }
         break;
@@ -1762,7 +1762,7 @@ arg0->f4C++;
 }
 break;
 } case 5: {
-((volatile Obj803ED5A4 *)arg0)->f4=(arg0->f4&0x7FFFFFFF)|0x20000000;
+((Obj803ED5A4 *)arg0)->f4=(arg0->f4&0x7FFFFFFF)|0x20000000;
 M2C_FIELD(arg0,Vec12*,0x34)=*(const Vec12*)&lbl_803C9750;
 arg0->f4C=0;
 break;

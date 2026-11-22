@@ -386,7 +386,7 @@ void fn_801B3068(S801B3068 *arg0, s32 arg1) {
     arg0->f14C = -1;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_801B3080(void *arg0, f32 delta) {
 M2C_UNK fn_8000FB90(s32);u32 fn_8000FCE0(void);
@@ -423,7 +423,7 @@ fn_80362BB0((s32)mgr);
 M2C_FIELD(mgr->f120,u16*,0x42)=(u64)current&0xFFFFULL;
 }
 mode=((Obj80406AA8 *)arg0)->f144;
-if(mode==0)goto mode0;
+if(mode==0)goto mode0; /* goto ladder: a switch compiles to a different compare sequence */
 if(mode==1)goto mode1;
 if(mode==2)goto mode2;
 if(mode==3)goto mode3;

@@ -195,7 +195,7 @@ high: fn_80173AAC(arg0);
 }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_8016F50C(void *unused,void *actor,S8037686C *out,void *pos,s32 index) {
  s32 *fn_801C116C(void*);

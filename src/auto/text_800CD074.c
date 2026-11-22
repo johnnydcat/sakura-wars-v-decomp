@@ -322,7 +322,7 @@ extern "C" M2C_UNK fn_800CD074(Obj803ECF08 *arg0, s32 arg1) {
     VDeleteC4224 *p;
 
     fn_800D7E74(arg0, arg1);
-    z = 1; if (!Zero800CD074().v) z = 0; arg0->f4 = (u32)z;
+    z = 1; if (!Zero800CD074().v) z = 0; arg0->f4 = (u32)z; /* hack: opaque constant keeps the frontend from folding this; no natural form found */
     arg0->f10 = lbl_803ECF08;
     arg0->f0 = 0x45535953;
     arg0->f50 = z;
@@ -420,7 +420,7 @@ if(arg1>0) fn_80017884(arg0);
 } return arg0;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 PtmfCD074 lbl_803ECDFC = { 0, -1, fn_800CD6B0 };
 extern "C" void fn_800CD42C(Obj803ECF08 *arg0) {
 s32 fn_800D62DC(void); s32 fn_800D6754(void);
@@ -631,7 +631,7 @@ case 201:if(!(arg0->f78->f4&0x80000000))arg0->f4C=300;break;
 case 300:fn_800CED80(arg0);arg0->f4C++;break;
 case 301:
 p=arg0->f80;
-if(p && !(((volatile Obj803ED400 *)p)->f4&0x80000000)){
+if(p && !(((volatile Obj803ED400 *)p)->f4&0x80000000)){ /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 ((Obj803ED400 *)p)->f4|=0x10000000;
 next=arg0->f4C+1;
 arg0->f44=30.0f;
@@ -660,7 +660,7 @@ case 0: {fn_800CED80(arg0); arg0->f4C++;} break;
 case 1: {
 p=arg0->f7C;
 if(p && !(M2C_FIELD(p,u32 *,4)&0x80000000)) {
-M2C_FIELD(p,u32 *,4)=M2C_FIELD(p,volatile u32 *,4)|0x10000000;
+M2C_FIELD(p,u32 *,4)=M2C_FIELD(p,volatile u32 *,4)|0x10000000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 next=arg0->f4C+1;
 arg0->f44=30.0f;
 arg0->f4C=next;
@@ -690,9 +690,9 @@ case 0: fn_800CED80(arg0); arg0->f4C++; break;
 case 1:
 p=arg0->f84;
 if(p==0) break;
-if(M2C_FIELD(p,volatile u32*,4)&0x80000000) break;
+if(M2C_FIELD(p,u32*,4)&0x80000000) break;
 {
-M2C_FIELD(p,volatile u32*,4)|=0x10000000;
+M2C_FIELD(p,volatile u32*,4)|=0x10000000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 next=arg0->f4C+1;
 arg0->f44=30.0f;
 arg0->f4C=next;
@@ -721,9 +721,9 @@ case 0: fn_800CED80(arg0); arg0->f4C++; break;
 case 1:
 p=arg0->f88;
 if(p==0) break;
-if(M2C_FIELD(p,volatile u32*,4)&0x80000000) break;
+if(M2C_FIELD(p,u32*,4)&0x80000000) break;
 {
-M2C_FIELD(p,volatile u32*,4)|=0x10000000;
+M2C_FIELD(p,volatile u32*,4)|=0x10000000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 next=arg0->f4C+1;
 arg0->f44=30.0f;
 arg0->f4C=next;
@@ -1169,9 +1169,9 @@ void *fn_800CF238(u8 *arg0, s32 arg1) {
     M2C_UNK fn_80017884(void *);
 
     s32 off;
-    register s32 zero;
+    s32 zero;
     s32 p;
-    register s32 i;
+    s32 i;
 
     if (arg0 != NULL) {
         i = 0;

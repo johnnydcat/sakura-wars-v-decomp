@@ -455,7 +455,7 @@ extern "C" void fn_80196AF4(Obj80405B68 *,s32);
 extern "C" void fn_801974BC(Obj80405B68 *);
 extern "C" void fn_801BD3B4(void *,s32);
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 extern "C" void *fn_801963BC(Obj80405B68 *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
 
 ActorVt *obj;
@@ -473,7 +473,7 @@ obj=(ActorVt *)arg0->f4C;
 ((Obj80406E20 *)obj)->fA4|=0x02000000;
 ((Obj80406E20 *)obj)->fB0|=0x40;
 state=((Obj80406E20 *)arg0->f4C)->f3B4;
-if((u32)(state-2)<=1 || state==0) goto normal;
+if((u32)(state-2)<=1 || state==0) goto normal; /* goto ladder: a switch compiles to a different compare sequence */
 if(state==1) goto special;
 goto after;
 normal: fn_80196AF4(arg0,arg4); goto after;
@@ -539,7 +539,7 @@ void *p,*q; s32 kind,type,valid; u32 flags;
 fn_803ABC68();
 flags=arg0->f48;
 if(!(flags&3)){
-if(!(((volatile Obj80405B68 *)arg0)->f4&0x20000000)){
+if(!(((volatile Obj80405B68 *)arg0)->f4&0x20000000)){ /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 Actor_MarkStarted(arg0);
 if(!(flags&0x11)){
 ((ActorVt *)arg0->f4C)->v44(6,1,-1);
@@ -550,14 +550,14 @@ fn_801A0C20(((Obj80406E20 *)p)->f48,8,0,1,-1,0.0f);
 p=lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void**,0x80):NULL;
 if(p){
 type=((Obj80406808 *)arg0->f4C)->f3B8;valid=1;
-if(type==0)goto k0;if(type==1)goto k1;if(type==2)goto k2;if(type==3)goto k3;if(type==4)goto k4;
+if(type==0)goto k0;if(type==1)goto k1;if(type==2)goto k2;if(type==3)goto k3;if(type==4)goto k4; /* goto ladder: a switch compiles to a different compare sequence */
 goto kinvalid;
 k0:kind=0;goto kdone;k1:kind=1;goto kdone;k2:kind=2;goto kdone;k3:kind=3;goto kdone;k4:kind=6;goto kdone;
 kinvalid:valid=0;
 kdone:if(valid){((Obj80406E20 *)p)->f4C|=4;((Obj80406E20 *)p)->f64=kind;}
 }
 type=((Obj80406E20 *)arg0->f4C)->f3B4;
-if((u32)(type-2)<=1 || type==0)goto normal;
+if((u32)(type-2)<=1 || type==0)goto normal; /* goto ladder: a switch compiles to a different compare sequence */
 if(type==1)goto special;
 goto after;
 normal:

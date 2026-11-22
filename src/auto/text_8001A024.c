@@ -578,7 +578,7 @@ u32 i;
 void *p;
 u32 flags=arg0->f0;
 if (!(flags&0x10000000) && !(flags&0x80000000) && !(flags&0x08000000) && arg1) {
-((volatile Obj803E50A0 *)arg0)->f0|=0x10000000;
+((volatile Obj803E50A0 *)arg0)->f0|=0x10000000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 fn_8001EA6C((void*)arg1,arg2);
 arg0->f70=(void*)arg1;
 arg0->f8=arg2;

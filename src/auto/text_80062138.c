@@ -72,7 +72,7 @@ void fn_800619A4(void *arg0);
 
 void fn_80061B38(void *arg0);
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 s32 fn_80062138(void *arg0, void *arg1, s32 arg2, void *arg3)
 {
@@ -182,7 +182,7 @@ s32 fn_8006234C(s32 arg0, s32 arg1) {
 s32 fn_80062384(void *arg0, s32 arg1, s32 arg2, void *arg3) {
 void fn_803A1100(s32,s32);
 Vec4_80048EF0 sp28, sp18, sp8;
-register f32 *self=(f32*)arg0;
+f32 *self=(f32*)arg0;
 f32 dist = fn_803787CC(&sp28,self,arg1);
 if (dist > ((S80060C20 *)self)->f10) return 0;
 if (arg3 != NULL) {
@@ -203,7 +203,7 @@ M2C_FIELD(arg3,s32 *,0x78)=arg1;
 return 1;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 s32 fn_80062494(void *arg0, S80060C20 *arg1, void *arg2, void *arg3) {
     f32 fn_80377D60(void *, void *, void *, s32);
@@ -250,9 +250,9 @@ s32 fn_80062494(void *arg0, S80060C20 *arg1, void *arg2, void *arg3) {
         fn_803A11D0(&sp[0], &sp[10], &sp[5]);
         sp[6] = sp[0];
         x = sp[6].x; y = sp[6].y; z = sp[6].z; w = sp[6].w;
-        M2C_FIELD(arg3, volatile f32 *, 0) = x;
+        M2C_FIELD(arg3, volatile f32 *, 0) = x; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         M2C_FIELD(arg3, volatile f32 *, 4) = y;
-        M2C_FIELD(arg3, volatile f32 *, 8) = z;
+        M2C_FIELD(arg3, f32 *, 8) = z;
         M2C_FIELD(arg3, volatile f32 *, 12) = w;
         radii = self->f20 + arg1->f20;
         M2C_FIELD(arg3, void **, 0x78) = arg1;
@@ -261,7 +261,7 @@ s32 fn_80062494(void *arg0, S80060C20 *arg1, void *arg2, void *arg3) {
     return 1;
 }
 #pragma global_optimizer reset
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma opt_propagation off
 
 s32 fn_800626D8(void *arg0,S80060C20 *arg1,s32 arg2,void *arg3) {
@@ -348,7 +348,7 @@ void fn_803A1100(s32,s32);
 Vec4_8003EB0C segment[2], sp58,sp48,sp38,sp28,sp18,sp8;
 f32 distance;
 f32 depth;
-register f32 *self=arg0;
+f32 *self=arg0;
 segment[0].x=((S80060C20 *)self)->f0;
 segment[0].y=((S80060C20 *)self)->f4;
 segment[0].z=((S80060C20 *)self)->f8;
@@ -480,8 +480,8 @@ s32 fn_80062E30(void *arg0, s32 arg1, M2C_UNK arg2, void *arg3) {
     f32 fn_80377D60(void *, void *, void *, s32);
     f32 fn_803A1194(void *);
     
-    register void *self = arg0;
-    register void *dst = arg3;
+    void *self = arg0;
+    void *dst = arg3;
     Vec4_80048EF0 sp38;
     Vec4_80048EF0 sp28;
     Vec4_80048EF0 sp18;

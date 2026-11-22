@@ -339,7 +339,7 @@ arg0->f4C=0;
 return arg0;
 }
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 extern "C" void *fn_800DA3B0(Obj803ED6F0 *arg0, s32 arg1) {
     extern u32 lbl_803ED6F0[];
     extern s32 lbl_8056FED8;
@@ -443,7 +443,7 @@ void fn_800DA9C4(Obj803ED658 *arg0);
 void fn_800DAAB4(void *arg0);
 void fn_800DACBC(void *arg0);
 static Triple stateDA7B8_0={0,-1,(s32)fn_800DAF28}, stateDA7B8_1={0,-1,(s32)fn_800DA9C4}, stateDA7B8_2={0,-1,(s32)fn_800DAAB4}, stateDA7B8_3={0,-1,(s32)fn_800DACBC}, stateDA7B8_4={0,-1,(s32)fn_800DAF28};
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_800DA7B8(void *input) {
     M2C_UNK fn_8000CD34(s32,s32,s32);
 void fn_800DB170(Obj803ED658 *);void fn_800DB208(Obj803ED658 *);
@@ -491,7 +491,7 @@ void fn_800DB170(Obj803ED658 *);void fn_800DB208(Obj803ED658 *);
             }
             fn_8000CD34(1, 0, 0);
             temp_r0 = arg0->f68;
-            if(temp_r0==0) goto state0;
+            if(temp_r0==0) goto state0; /* goto ladder: a switch compiles to a different compare sequence */
 if(temp_r0==1) goto state1;
 if(temp_r0==2) goto state2;
 goto stateDefault;
@@ -645,21 +645,16 @@ extern "C" void fn_800DACBC(void *arg0) {
  s32 type;
  f32 f;
  state = ((Obj803ED658 *)self)->f4C;
- if (state == 0) goto s0;
- if (state == 1) goto s1;
- if (state == 2) goto s2;
- if (state == 3) goto s3;
- if (state == 4) goto s4;
- return;
-s0:
+ switch (state) {
+case 0:
   fn_800DB2A4(self);
   next=((Obj803ED658 *)self)->f4C+1;
   ((Obj803ED658 *)self)->f44=30.0f;
   ((Obj803ED658 *)self)->f4C=next;
   return;
-s1:
+case 1:
   mode = ((Obj803ED658 *)self)->f54;
-  if (mode == 1) goto m1;
+  if (mode == 1) goto m1; /* goto ladder: a switch compiles to a different compare sequence */
   if (mode == 2) goto m2;
   if (mode == 3) goto m3;
   if (mode == 4) goto m4;
@@ -697,14 +692,14 @@ done:
   ((Obj803ED658 *)self)->f44=30.0f;
   ((Obj803ED658 *)self)->f4C+=1;
   return;
-s2:
+case 2:
   p=((Obj803ED658 *)self)->fC8;
   if(p && !(((Obj803ECDB8 *)p)->f4&0x80000000)) {
    fn_8000CD34(2,0,0);
    ((Obj803ED658 *)self)->f4C++;
   }
   return;
-s3:
+case 3:
   p=((Obj803ED658 *)self)->fC8;
   if(p) { ((VTask *)p)->v11(); ((Obj803ED658 *)self)->fC8=0; }
   fn_800DB414(self);
@@ -712,9 +707,10 @@ s3:
   ((Obj803ED658 *)self)->f44=30.0f;
   ((Obj803ED658 *)self)->f4C=next;
   return;
-s4:
+case 4:
   M2C_FIELD(self,Vec12 *,0x34)=*(Vec12 *)lbl_803ED6C8;
   ((Obj803ED658 *)self)->f4C=0;
+ }
 }
 #pragma cplusplus reset
 

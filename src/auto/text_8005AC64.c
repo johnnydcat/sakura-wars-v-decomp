@@ -374,7 +374,7 @@ s32 fn_8005B1CC(Obj803E6CF8 *arg0, f32 arg1) {
     return 1;
 }
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void fn_8005B2F4(Obj803E6CF8 *arg0, s32 arg1, s32 arg2) {
     s32 fn_8005B1CC(Obj803E6CF8 *, f32);
@@ -415,7 +415,7 @@ void fn_8005B2F4(Obj803E6CF8 *arg0, s32 arg1, s32 arg2) {
         return;
     }
 }
-#pragma opt_common_subs on
+#pragma opt_common_subs on /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_8005B3FC(Obj803E6CF8 *arg0, void *arg1, M2C_UNK *arg2, void *arg3);
 void fn_8005B3FC(Obj803E6CF8 *arg0, void *arg1, M2C_UNK *arg2, void *arg3) {
     M2C_UNK fn_8039E414(void *, void *);
@@ -442,9 +442,9 @@ void fn_8005B3FC(Obj803E6CF8 *arg0, void *arg1, M2C_UNK *arg2, void *arg3) {
         y = M2C_FIELD(arg3, f32 *, 4);
         z = M2C_FIELD(arg3, f32 *, 8);
         w = M2C_FIELD(arg3, f32 *, 12);
-        M2C_FIELD(arg1, volatile f32 *, 0) = x;
+        M2C_FIELD(arg1, volatile f32 *, 0) = x; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         M2C_FIELD(arg1, volatile f32 *, 4) = y;
-        M2C_FIELD(arg1, volatile f32 *, 8) = z;
+        M2C_FIELD(arg1, f32 *, 8) = z;
         M2C_FIELD(arg1, volatile f32 *, 12) = w;
     }
 }

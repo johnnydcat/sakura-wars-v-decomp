@@ -656,7 +656,7 @@ else delta=M2C_FIELD(lbl_8056FFC8,f32*,0x50);
 arg0->f68+=delta;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 s32 fn_80139E24(Obj804001A0 *arg0, void *arg1);
 s32 fn_80139E24(Obj804001A0 *arg0, void *arg1) {
     typedef struct Vec4f {

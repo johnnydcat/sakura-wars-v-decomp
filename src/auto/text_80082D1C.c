@@ -441,7 +441,7 @@ s32 fn_80083914(s32 arg0, s32 arg1, void *arg2) {
     return 0xFF;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 s32 fn_80083A9C(s32 arg0, s32 arg1, void **arg2) {
 s32 fn_80083914(s32,s32,void *);
 void fn_8039E414(void *,void *);

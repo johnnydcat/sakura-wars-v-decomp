@@ -309,7 +309,7 @@ void *fn_801048D4(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_80104918(Obj803FAA60 *arg0) {
     extern s32 lbl_8056FFBC;

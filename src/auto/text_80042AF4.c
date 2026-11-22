@@ -193,7 +193,7 @@ void fn_80042D28(Obj803E5DB8 *arg0, s32 arg1) {
     }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_80042D48(void *arg0);
 void fn_80042D48(void *arg0) {
     f32 fn_80022D94(void *);
@@ -225,7 +225,7 @@ void fn_80042D48(void *arg0) {
     table = M2C_FIELD(((Obj803E5DB8 *)arg0)->f2C, void **, 0);
     kind = ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000));
     if (kind >= 3 && kind <= 4) goto random_index;
-    if (kind == 0) goto sequential_index;
+    if (kind == 0) goto sequential_index; /* goto ladder: a switch compiles to a different compare sequence */
     if (kind == 1) goto time_index;
     if (kind == 2) goto object_index;
     goto selected;

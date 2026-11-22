@@ -346,7 +346,7 @@ void fn_801F9ED4(S801F99C4 *arg0) {
     }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_801F9F5C(S801F99C4 *arg0) {
     s32 fn_80095D1C(s32);

@@ -389,7 +389,7 @@ M2C_UNK fn_803ABC60(); void fn_801BE378(void*);
 s32 params[6];s32 value,cond,index;void *p,*other,*mgr;f32 frame,limit,step;
 fn_803ABC60();
 if(arg0->f48&3)return;
-if(arg0->f60==0)goto state0;
+if(arg0->f60==0)goto state0; /* goto ladder: a switch compiles to a different compare sequence */
 if(arg0->f60==1)goto state1;
 if(arg0->f60==2)goto state2;
 if(arg0->f60==3)goto state3;

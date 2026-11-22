@@ -496,7 +496,7 @@ static void fn_80197728(void *arg0) {
 
 
 #pragma push
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 s32 fn_801A62EC(void *__restrict arg0, void *__restrict arg1) {
     extern void *lbl_8056FF88;
     
@@ -630,7 +630,7 @@ s32 fn_801A672C(S801A672C *arg0) {
     s32 temp_r31;
     void *var_r3;
     if (arg0->fB4 & 8) return 1;
-    arg0->fB4 = ((volatile S801A672C *)arg0)->fB4 | 8;
+    arg0->fB4 = ((volatile S801A672C *)arg0)->fB4 | 8; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
     temp_r31 = fn_801CD344((Arg801CD344)arg0->f21C, 8);
     var_r3 = fn_8001787C(0x58);
     if (var_r3 != NULL) var_r3 = fn_801CC8E8(var_r3, arg0, lbl_803C2EF8 + 0x27, temp_r31);

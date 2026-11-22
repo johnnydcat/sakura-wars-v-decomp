@@ -139,7 +139,7 @@ s32 fn_8004391C(void) {
     return 0x16;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_80043924(Obj803E5EB8 *arg0) {
  s32 fn_80381544(f32);

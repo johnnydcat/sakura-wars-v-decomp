@@ -265,7 +265,7 @@ extern "C" void *fn_800E09F0(Obj803EDC10 *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 extern "C" void fn_800E0A94(Obj803EDC10 *arg0) {
     void *fn_8000D760(s32);
     M2C_UNK fn_800E1464(void *, s32);

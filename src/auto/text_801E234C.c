@@ -762,10 +762,9 @@ void fn_801E3710(Obj80408820 *arg0, M2C_UNK *arg1) {
 
  f32 x,z,d;
  s32 state=arg0->f9C;
- if(state==0) goto state0;
- if(state==1) goto state1;
- goto base;
-state0:
+ switch (state) {
+ default: goto base;
+case 0: state0:
  arg0->f9C=0;
 base:
  arg0->f50=lbl_80573F24; arg0->f54=lbl_80573F28; arg0->f58=lbl_80573F60; arg0->f5C=lbl_80573F0C; arg0->f60=lbl_80573F78; arg0->f64=lbl_80573F3C; arg0->f68=lbl_80573F6C; arg0->f6C=lbl_80573F0C;
@@ -788,7 +787,7 @@ base:
  }
  if(!(((S801E3710_p1 *)arg1)->f0<lbl_80574130))return;
  arg0->f8C=1;
-state1:
+case 1: state1:
  arg0->f9C=1;
  arg0->f50=lbl_80574134; arg0->f54=lbl_80574138; arg0->f58=lbl_8057413C; arg0->f5C=lbl_80573F0C; arg0->f60=lbl_80574098; arg0->f64=lbl_80574138; arg0->f68=lbl_80574140; arg0->f6C=lbl_80573F0C;
  x=((S801E3710_p1 *)arg1)->f0;
@@ -796,6 +795,7 @@ state1:
  d=lbl_805740F4+x;
  arg0->f50+=d; arg0->f60+=d;
  if(((S801E3710_p1 *)arg1)->f0>lbl_80574148) { arg0->f8C=1; goto state0; }
+ }
 }
 
 void fn_801E3944(Obj80408820 *arg0, M2C_UNK *arg1);
@@ -917,7 +917,7 @@ void fn_801E3BB4(Obj80408820 *arg0, s32 *arg1);
 void fn_801E3BB4(Obj80408820 *arg0, s32 *arg1) {
 
  f32 z, x;
- if (arg0->f9C==1) goto state1;
+ if (arg0->f9C==1) goto state1; /* goto ladder: a switch compiles to a different compare sequence */
 state0:
  arg0->f9C=0;
  if (((S801E3710_p1 *)arg1)->f0<lbl_80574194) {
@@ -966,7 +966,7 @@ void fn_801E3CD0(Obj80408820 *arg0, M2C_UNK *arg1) {
     f32 temp_f7;
     f32 var_f1;
     f32 temp_f4;
-    register f32 var_f2;
+    f32 var_f2;
     f32 var_f3;
 
     /* Flowgraph is not reducible, falling back to gotos-only mode. */

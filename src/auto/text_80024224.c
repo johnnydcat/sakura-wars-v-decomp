@@ -154,7 +154,7 @@ i++; off+=0x24;
 } while(i<4);
 {
 T_Obj803E51E0_2C *hdr=arg0->f2C;
-if (SwapU32_80048E44(*hdr->f14)==0) goto fail;
+if (SwapU32_80048E44(*hdr->f14)==0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
 if (SwapU32_80048E44(*hdr->f18)==0) goto fail;
 if (SwapU32_80048E44(*hdr->f1C)==0) goto fail;
 if (SwapU32_80048E44(*hdr->f20)==0) goto fail;
@@ -251,7 +251,7 @@ void fn_80024560(Obj803E51E0 *arg0, void *arg1, f32 arg2) {
     u8 *ch;
     f32 step, pos;
 
-    if (!(M2C_FIELD(arg0, volatile u32 *, 0) & 0x40000000)) {
+    if (!(M2C_FIELD(arg0, volatile u32 *, 0) & 0x40000000)) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         cam = M2C_FIELD(lbl_805709A0, s32 *, 0x24);
         if (cam != 0) {
             fn_8035E844(cam, d);
@@ -349,7 +349,7 @@ void fn_80024AA8(void *arg0, void *arg1, f32 farg0, f32 farg1, f32 farg2, f32 fa
     M2C_FIELD(arg1, f32 *, 0xC) = farg3;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_80024ABC(Obj803E51E0 *arg0, s32 arg1);
 
 void fn_80024ABC(Obj803E51E0 *arg0, s32 arg1) {

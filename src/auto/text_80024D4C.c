@@ -359,7 +359,7 @@ const f32 lbl_80571014[1] = {0.5f};
 const f32 lbl_80571018[1] = {2.0f};
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_80024FE0(Obj803E5260 *arg0) {
 s32 fn_8037D2CC(s32,s32,s32); s32 fn_8037E314(s32,s32,s32);
 void fn_8036EB8C(s32,void*,void*); void fn_8002576C(Obj803E5260 *,f32);
@@ -475,7 +475,7 @@ void fn_80025660(void) {
 
 }
 
-void fn_80025664(register void *arg0) {
+void fn_80025664(void *arg0) {
 M2C_UNK fn_803623F8(s32,s32,s32);
 M2C_UNK fn_80362950(void *);
 M2C_UNK fn_80362968(void *);
@@ -804,7 +804,7 @@ void fn_80025B28(void *arg0, s32 arg1, f32 arg2) {
 }
 
 #pragma push
-#pragma fp_contract off
+#pragma fp_contract off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma cplusplus on
 extern "C" void fn_800264C8(void *arg0) {
     s32 fn_80381544(f32);

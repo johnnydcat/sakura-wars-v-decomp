@@ -96,7 +96,7 @@ struct T_SetVec4_80031B38_p { T_SetVec4_80031B38_p_MEMBERS };
 #define T_fn_8005CF6C_arg1_MEMBERS \
     volatile f32 f0; \
     volatile f32 f4; \
-    volatile f32 f8; \
+    f32 f8; \
     volatile f32 fC;
 struct T_fn_8005CF6C_arg1 { T_fn_8005CF6C_arg1_MEMBERS };
 #define T_8005C558_8_MEMBERS \
@@ -423,13 +423,13 @@ f32 fn_8005CDC0(Obj803E6DF8 *arg0, s32 arg1, f32 farg0, f32 farg1) {
     }
 }
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void fn_8005CE5C(Obj803E6DF8 *arg0,s32 arg1,s32 arg2) {
  s32 fn_8005CAC4(Obj803E6DF8 *,s32);
  u32 count;
  u32 raw;
- if(arg1==0) goto from_data;
+ if(arg1==0) goto from_data; /* goto ladder: a switch compiles to a different compare sequence */
 if(arg1==1) goto from_argument;
 return;
 {

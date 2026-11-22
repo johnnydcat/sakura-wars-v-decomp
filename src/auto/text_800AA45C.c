@@ -642,7 +642,7 @@ void fn_800AB130(Obj803EC0E0 *arg0) {
     if ((s32)arg0->f4 & 0x2000) {
         pad = lbl_8043B948[1];
         if ((M2C_FIELD(pad, u64 *, 0x48) & 0x20800) || arg0->f54 > 0.0f) {
-            *(volatile s32 *)((u8 *)arg0 + 4) |= 0x8000;
+            *(s32 *)((u8 *)arg0 + 4) |= 0x8000;
         } else {
             *(volatile s32 *)((u8 *)arg0 + 4) &= ~0x8000;
         }

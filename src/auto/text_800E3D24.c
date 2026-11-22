@@ -293,7 +293,7 @@ extern "C" u8 lbl_803ED120[];
 
 #pragma cplusplus off
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void *fn_800E3D24(Obj803F72C0 *arg0, void *arg1, const char *arg2, s32 arg3, void *arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, s32 arg11) {
     M2C_UNK fn_800EF33C();
@@ -800,7 +800,7 @@ void fn_800E4A34(Obj803F72C0 *arg0) {
 }
 
 #pragma cplusplus on
-#pragma fp_contract off
+#pragma fp_contract off /* hack: needed for the target's code (pmin-verified); no natural form found */
 extern "C" void fn_800E4A6C(u8 *arg0) {
 
 void fn_800E486C(void*);void fn_800E476C(void*);void fn_800E47B8(void*);
@@ -814,7 +814,7 @@ M2C_UNK fn_800C11BC(void*);s32 fn_800C11D4(void*);void fn_800C1188(void*,s32);
 M2C_UNK fn_800C9F70(s32);
 void fn_8009429C(void*,s32*);
 
-if(!(((volatile Obj803F72C0 *)arg0)->f4&0x8000))return;
+if(!(((volatile Obj803F72C0 *)arg0)->f4&0x8000))return; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 switch(((T800E4A6C_arg0 *)arg0)->f58){
 case 0:
 ((Obj803F72C0 *)arg0)->f9C=((Obj803F72C0 *)arg0)->f38/9;

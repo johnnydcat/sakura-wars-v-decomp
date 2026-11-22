@@ -405,7 +405,7 @@ void *fn_8016CD18(Obj80403590 *arg0, s32 arg1) {
     return NULL;
 }
 
-#pragma scheduling 7450
+#pragma scheduling 7450 /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 s32 fn_8016CD64(Obj80403590 *arg0, void *arg1) {
     s32 fn_801CCFB4(void *, s32);
@@ -588,7 +588,7 @@ static inline void ReadEntryIndices16D1F8(void *arg0, s32 *e, ScriptWord16D1F8 *
     e[4] = fn_801CD8C4(arg0, c, fn_801CD7AC(arg0));
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 s32 fn_8016D1F8(void *obj, void *arg1) {
     M2C_UNK fn_803AD26C(void *);

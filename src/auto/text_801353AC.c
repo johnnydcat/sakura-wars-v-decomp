@@ -396,7 +396,7 @@ M2C_UNK fn_80135548(void *arg0) {
     return (M2C_UNK) arg0;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 s32 fn_8013560C(Obj803FFB4C *arg0, void *arg1);
 s32 fn_8013560C(Obj803FFB4C *arg0, void *arg1) {
 extern M2C_UNK lbl_8056FF88;
@@ -850,7 +850,7 @@ return 1;
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 s32 fn_80136CB0(S801361F0 *arg0, f32 *out, f32 *in) {
  M2C_UNK fn_801C8D28(void*);s32 fn_801CC084(s32);s32 fn_803767F0(void*,s32);
  M2C_UNK fn_803787CC(void*,void*,void*);
@@ -868,9 +868,9 @@ s32 fn_80136CB0(S801361F0 *arg0, f32 *out, f32 *in) {
  s32 type,slot;
  f32 w,z,y,x;
  x=in[0];y=in[1];z=in[2];w=in[3];
- M2C_FIELD(out,volatile f32*,0)=x;
+ M2C_FIELD(out,volatile f32*,0)=x; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
  M2C_FIELD(out,volatile f32*,4)=y;
- M2C_FIELD(out,volatile f32*,8)=z;
+ M2C_FIELD(out,f32*,8)=z;
  M2C_FIELD(out,volatile f32*,12)=w;
  if(actor->f4D8==1){
  row=(u8*)M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x50),void**,0x20)+kind*0x17c;
@@ -883,7 +883,7 @@ s32 fn_80136CB0(S801361F0 *arg0, f32 *out, f32 *in) {
  fn_803A1100(&normal,&normal);
  type=fn_801CC084(actor->f4CC);
  if((u32)(type-1)<=1)goto category_one;
- if(type==0 || type==8)goto category_two;
+ if(type==0 || type==8)goto category_two; /* goto ladder: a switch compiles to a different compare sequence */
  if(type==4)goto category_one;
  goto category_zero;
 category_two: slot=2;goto category_done;

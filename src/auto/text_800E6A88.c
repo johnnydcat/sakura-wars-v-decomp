@@ -335,7 +335,7 @@ case 1: b=0;fn_8009429C(arg0,&b);break;
 }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_800E6F10(Obj803F7508 *arg0) {
     s32 fn_80095D1C(s32);
@@ -430,7 +430,7 @@ void fn_800E6F10(Obj803F7508 *arg0) {
             arg0->f4 |= 0x8000;
             goto close;
         }
-        if (*(volatile u32 *)((u8 *)obj121 + 4) & 0x400) {
+        if (*(volatile u32 *)((u8 *)obj121 + 4) & 0x400) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
             ((T800E6F10_obj121 *)obj121)->f4 |= 0x1000;
             goto close;
         }

@@ -599,7 +599,7 @@ fail:
 return 0;
 }
 
-#pragma opt_lifetimes off
+#pragma opt_lifetimes off /* hack: needed for the target's code (pmin-verified); no natural form found */
 s32 fn_800B035C(Obj803EC328 *arg0,s32 *arg1);
 s32 fn_800B035C(Obj803EC328 *arg0,s32 *arg1) {
 s32 fn_800BE65C(s32 *);

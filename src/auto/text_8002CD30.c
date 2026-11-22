@@ -280,7 +280,7 @@ void fn_8002CFE4(S8002CE48 *arg0, void *arg1, s32 arg2) {
     }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_8002D068(S8002CE48 *arg0, void *arg1, s32 arg2, s32 arg3);
 void fn_8002D068(S8002CE48 *arg0, void *arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_8039E414();
@@ -417,7 +417,7 @@ extern "C" void fn_8002D3C4(void *arg0) {
     if (((Obj803E56E0 *)arg0)->f0 & 0x40000000) return;
     r = fn_800241D8(M2C_FIELD((*new_var), void **, 0x28));
     ((Obj803E56E0 *)arg0)->f30 = r;
-    if (r == 0) goto fail;
+    if (r == 0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
     node = (void *)((Obj803E56E0 *)arg0)->f2C;
     raw = M2C_FIELD(node, u32 *, 0x30);
     ((Obj803E56E0 *)arg0)->f88 = ABDA_SWAP32(raw);
@@ -429,7 +429,7 @@ extern "C" void fn_8002D3C4(void *arg0) {
     if (SwapU32_80048E44(M2C_FIELD(node, u32 *, 0x0)) == 0) {
         r = fn_8037D2CC(lbl_8056FDA0, total * 0x18, 0);
         ((Obj803E56E0 *)arg0)->f34 = r;
-        if (r == 0) goto fail;
+        if (r == 0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
         raw = M2C_FIELD((void *)((Obj803E56E0 *)arg0)->f2C, u32 *, 0x4);
         outer = total / (s32)SwapU32_80048E44(raw);
         step = 1.0f / (f32)(s32)(((((s32)raw >> 24) & 0xFF) | (((s32)raw >> 8) & 0xFF00)) | (((s32)raw << 24) | (((s32)raw << 8) & 0xFF0000)));
@@ -443,7 +443,7 @@ extern "C" void fn_8002D3C4(void *arg0) {
         total *= 2;
         r = fn_8037D2CC(lbl_8056FDA0, total * 0x18, 0);
         ((Obj803E56E0 *)arg0)->f34 = r;
-        if (r == 0) goto fail;
+        if (r == 0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
         raw = M2C_FIELD((void *)((Obj803E56E0 *)arg0)->f2C, u32 *, 0x4);
         outer = total / ((s32)SwapU32_80048E44(raw) * 2);
         step = 1.0f / (f32)((s32)(((((s32)raw >> 24) & 0xFF) | (((s32)raw >> 8) & 0xFF00)) | (((s32)raw << 24) | (((s32)raw << 8) & 0xFF0000))) - 1);
@@ -518,7 +518,7 @@ void fn_8002DAFC(void *arg0) {
     fn_8002D2E4(arg0);
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_8002DB00(Obj803E56E0 *arg0) {
     M2C_UNK fn_8036E2B0();
@@ -611,7 +611,7 @@ PutXY(pos,SwapF32PairDC58((f32*)(data+0xC)),PassY(SwapF32PairDC58((f32*)(data+0x
 }
 sw=arg0->f2C;
 mode=abda_swap32s(M2C_FIELD(sw,u32*,0x8));
-if(mode==1)goto case1;
+if(mode==1)goto case1; /* goto ladder: a switch compiles to a different compare sequence */
 if(mode==2)goto case2;
 if(mode==3)goto case3;
 s=fn_8039E128(SwapF32PairDC58((f32*)(sw+0x1C)));
@@ -642,7 +642,7 @@ RandAroundP_8002DC58(&pos[2],SwapF32PairDC58((f32*)(sw+0x28)),SwapF32PairDC58((f
 goto done;
 case3:
 pick=(u32)fn_8039E1C8(6);
-if(pick==1)goto inner1;
+if(pick==1)goto inner1; /* goto ladder: a switch compiles to a different compare sequence */
 if(pick==2)goto inner2;
 if(pick==3)goto inner3;
 if(pick==4)goto inner4;

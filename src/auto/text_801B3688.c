@@ -727,7 +727,7 @@ void fn_801B42C4(S801B42C4 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 
 void *fn_801B4334(void *arg0, s32 arg1) {
-    register void *p;
+    void *p;
 
     ((Obj80406E20 *)arg0)->f3E4 = arg1;
     for (p = ((void *)((Obj80406E20 *)arg0)->f3E0); p != NULL; p = M2C_FIELD(p, void **, 0xF4)) {

@@ -339,7 +339,7 @@ extern "C" void fn_8011A8CC(Obj803FD3A0 *arg0) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 extern "C" void fn_8011AA04(Obj803FD3A0 *arg0) {
  s32 fn_801B4334(s32,s32);
  M2C_UNK fn_8011AE58(Obj803FD3A0 *);
@@ -433,7 +433,7 @@ void fn_8011ABC0(Obj803FD3A0 *arg0) {
         }
         var_f1 = arg0->f8C * var_f2 + arg0->f88;
         arg0->f88 = var_f1;
-        if (((volatile Obj803FD3A0 *)arg0)->f50 & 2) {
+        if (((volatile Obj803FD3A0 *)arg0)->f50 & 2) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
             if (var_f1 >= arg0->f90) {
                 arg0->f8C = lbl_805728E0;
                 arg0->f50 &= ~2;
@@ -493,7 +493,7 @@ void fn_8011ABC0(Obj803FD3A0 *arg0) {
     }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 M2C_UNK fn_8011AE58(Obj803FD3A0 *arg0);
 M2C_UNK fn_8011AE58(Obj803FD3A0 *arg0) {
 M2C_UNK fn_803A1240(void *,void *,void *);

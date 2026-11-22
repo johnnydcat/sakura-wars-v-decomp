@@ -326,7 +326,7 @@ void fn_801D2020(Obj80407660 *arg0) {
     }
 }
 
-#pragma fp_contract off
+#pragma fp_contract off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_801D2100(Obj8040766C *arg0) {
 M2C_UNK fn_80095D1C(M2C_UNK);void fn_8009429C(void*,s32*);
 void fn_801D2F90(void*);void fn_8009497C(void*,void*,u32,s32*);

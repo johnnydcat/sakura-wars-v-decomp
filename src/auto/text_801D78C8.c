@@ -282,7 +282,7 @@ void fn_801D7AA0(void *arg0) {
 
 #pragma cplusplus on
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 extern "C" M2C_UNK fn_801D7ACC(void *arg0) {
     VObj *p;
 
@@ -537,7 +537,7 @@ void fn_801D8350(void *arg0) {
 
 typedef struct { s32 v; } W801D8390; static inline W801D8390 Zero801D8390(void) { W801D8390 w; w.v = 0; return w; }
 #pragma push
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void fn_801D8390(void *arg0) {
     s32 fn_80095D1C(s32);
@@ -628,7 +628,7 @@ void fn_801D8390(void *arg0) {
     case 0:
         {  s32 j;
         s32 count = 19;
-        j = 0; o1.v = 0; c3 = 0; if (!Zero801D8390().v) c3 = 3;
+        j = 0; o1.v = 0; c3 = 0; if (!Zero801D8390().v) c3 = 3; /* hack: opaque constant keeps the frontend from folding this; no natural form found */
         for (; j < count; j++, o1.v += 4) {
             s32 w = c3;
             fn_80096D40(M2C_FIELD((u8 *)M2C_FIELD(((Obj80407DD0 *)arg0)->f94, void **, 0x38) + o1.v, s32 *, 0), 3, &w);
@@ -724,7 +724,7 @@ void fn_801D8390(void *arg0) {
     case 3:
     case3:
         ((S801D7D4C *)self)->f58 = 3;
-        if (((S801D7D4C *)self)->f9C == 0) goto state10;
+        if (((S801D7D4C *)self)->f9C == 0) goto state10; /* goto ladder: a switch compiles to a different compare sequence */
         {
             s32 v;
             s32 z0 = 0;
@@ -1095,7 +1095,7 @@ void fn_801D974C(void *arg0, s32 arg1) {
     fn_80096DC8(M2C_FIELD(M2C_FIELD(((S801D7D4C *)arg0)->f94, void **, 0x38), s32 *, 0x10), 2, &spC, &sp8);
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_801D97B0(void *arg);
 void fn_801D97B0(void *arg) {
  M2C_UNK fn_80096DC8(s32,M2C_UNK,s32*,s32*);

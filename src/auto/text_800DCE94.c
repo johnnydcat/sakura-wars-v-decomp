@@ -895,7 +895,7 @@ break;
 case 1:
 if (arg0->f68 != NULL
     && !(M2C_FIELD(arg0->f68, u32 *, 4) & 0x80000000)) {
-M2C_FIELD(arg0->f68, volatile u32 *, 4) |= 0x10000000;
+M2C_FIELD(arg0->f68, volatile u32 *, 4) |= 0x10000000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 next=arg0->f4C+1;
 arg0->f44=30.0f;
 arg0->f4C=next;
@@ -936,7 +936,7 @@ switch(state) {
 case 0: fn_800DE768(arg0); arg0->f44=0.0f; arg0->f4C++; break;
 case 1: p=arg0->f6C;
 if(p && !(M2C_FIELD(p,u32*,4)&0x80000000)) {
-M2C_FIELD(p,u32*,4)=M2C_FIELD(p,volatile u32*,4)|0x10000000;
+M2C_FIELD(p,u32*,4)=M2C_FIELD(p,volatile u32*,4)|0x10000000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 arg0->f44=30.0f; arg0->f4C++;
 } break;
 case 2: fn_800DEBEC(arg0); arg0->f4C++; break;
@@ -970,7 +970,7 @@ void fn_800DE0C0(Obj803EDA58 *arg0) {
     case 1:
         if (arg0->f70 != NULL
             && !(M2C_FIELD(arg0->f70, u32 *, 4) & 0x80000000)) {
-            M2C_FIELD(arg0->f70, volatile u32 *, 4) |= 0x10000000;
+            M2C_FIELD(arg0->f70, volatile u32 *, 4) |= 0x10000000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
             arg0->f44 = 30.0f;
             arg0->f4C++;
         }
@@ -1254,7 +1254,7 @@ extern "C" void fn_800DE9AC(void *arg0) {
     M2C_FIELD(arg0, VEntry **, 0x58)->v02(0x29);
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 extern "C" void fn_800DEBEC(void *arg0) {
  s32 i, id;
  u32 shift;
@@ -1272,7 +1272,7 @@ extern "C" void fn_800DEBEC(void *arg0) {
 }
 #pragma global_optimizer reset
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 extern "C" void fn_800DECD8(void *arg0) {
  s32 i, id;
  u32 shift;

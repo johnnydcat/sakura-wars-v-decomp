@@ -716,9 +716,8 @@ t2.v=fn_803AD5E0((s32)&list,i);group=t2;
 bestPrio=-1;found=0;
 t3.v=fn_803ADAB8(&group.v,lbl_803C6B18+0x7E);
 id=fn_801F0184((s32)arg0,4,t3.i.lo);
-if(id==0x1F6)goto process;
-if(id!=0x1F7)continue;
-process: {
+if(id!=0x1F6 && id!=0x1F7)continue;
+{
 for(j=0;j<fn_803AD4A0(&group.v);j++){
 t4.v=fn_803AD5E0((s32)&group,j);item=t4;
 ok=0;better=0;inRange=0;

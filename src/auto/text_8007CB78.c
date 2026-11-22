@@ -372,7 +372,7 @@ case 10:
 dispatch:
 obj->f58=10;
 flags=M2C_FIELD(obj->f540,u32*,0);
-if(flags==0x4d504c4e)goto plane;
+if(flags==0x4d504c4e)goto plane; /* goto ladder: a switch compiles to a different compare sequence */
 if(flags==0x4d454646)goto effect;
 if(flags==0x4d434349)goto camera;
 if(flags==0x4d50414c)goto palette;
@@ -403,18 +403,18 @@ if(((TChunkSize_p *)header)->f2C){
 fn_8037EDD0((u8*)obj+0x128,header+((TChunkSize_p *)header)->f0,((TChunkSize_p *)header)->f2C);
 obj->f528=0;
 flags=((TChunkSize_p *)header)->f28&0xf00;
-if(flags==0x100||flags==0x800)goto pal16;
-if(flags==0x200)goto pal256;
-if(flags==0x900)goto pal256;
-goto palEnd;
+if(flags==0x100||flags==0x800)goto pal16; /* goto ladder: a switch compiles to a different compare sequence */
+switch (flags) {
+default: goto palEnd;
 pal16:obj->f528=16;goto palEnd;
-pal256:obj->f528=256;
+case 0x200: case 0x900:obj->f528=256;
 palEnd:;
+}
 }
 chunk=header+((TChunkSize_p *)header)->f4;{u8 *q=obj->f540;u32 s,o;o=M2C_FIELD(q,u32*,8);s=M2C_FIELD(q,u32*,4);o=ChunkSwap32(o);end=(u8*)(ChunkSwap32(s)+(o+(u32)q));}
 for(;chunk<end;chunk=ChunkNext(chunk)){
 flags=M2C_FIELD(chunk,u32*,0);
-if(flags==0x4d444347)goto graphic;
+if(flags==0x4d444347)goto graphic; /* goto ladder: a switch compiles to a different compare sequence */
 if(flags==0x4d4e4341)goto animation;
 if(flags==0x454f4643)break;
 goto unknown;

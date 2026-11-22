@@ -226,7 +226,7 @@ void fn_800BF724(Obj803EC8D0 *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f3
     arg0->f84 = arg2;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_800BF750(void *arg0) {
  s32 fn_8000D7B8(s32);

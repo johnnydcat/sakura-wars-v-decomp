@@ -496,7 +496,7 @@ void fn_8015C054(void *arg0) {
     extern const f32 lbl_805730A0;
     Obj80403420 *temp_r3;
 
-    fn_80165394(M2C_FIELD(((Obj80402B20 *)arg0)->f60, void **, 0x60), 0xC, 0, -1, *(const f32 *) &lbl_805730A0, *(const f32 *) &lbl_805730A0);
+    fn_80165394(M2C_FIELD(((Obj80402B20 *)arg0)->f60, void **, 0x60), 0xC, 0, -1, lbl_805730A0, *(const f32 *) &lbl_805730A0);
     temp_r3 = M2C_FIELD(((Obj80402B20 *)arg0)->f60, void **, 0x60);
     temp_r3->f128 &= 0xBFFF;
 }

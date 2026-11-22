@@ -258,7 +258,7 @@ void fn_80034CF8(Obj803E5B20 *arg0, void *arg1, f32 farg0) {
     T_Obj803E5B20_2C *temp_r5_4;
     T_Obj803E5B20_2C *temp_r5_5;
 
-    if (!(M2C_FIELD(arg0, volatile s32 *, 0) & 0x40000000)) {
+    if (!(M2C_FIELD(arg0, volatile s32 *, 0) & 0x40000000)) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         arg0->f0 = (s32) ((s32)arg0->f0 | 1);
         temp_r0 = arg0->f28->f2C;
         switch (temp_r0) {
@@ -473,7 +473,7 @@ void fn_800353C0(Obj803E5B20 *arg0) {
     ((M2C_UNK (*)(s32, f32)) fn_8036AF68)(arg0->f28->f20, arg0->f40);
 }
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_80035414(Obj803E5B20 *arg0);
 
 void fn_80035414(Obj803E5B20 *arg0) {
@@ -664,17 +664,15 @@ extern "C" void fn_80035AAC(Obj803E5B20 *arg0) {
     void *manager;
     s32 type,index;
     type=arg0->f28->f2C;
-    if(type==5) goto type5;
-    if(type==7) goto type7;
-    if(type==6) goto type6;
-    goto done;
-type5:
+    switch (type) {
+    default: goto done;
+case 5:
         if(M2C_FIELD(lbl_805709A0,void **,0x24)==arg0->f6C)
             M2C_FIELD(lbl_805709A0,void **,0x24)=0;
         if(arg0->f0&4) ((Obj *)arg0->f6C)->destroy();
         arg0->f6C=0;
     goto done;
-type7:
+case 7:
         index=arg0->f58;
         if(index>=0) {
             manager=(void *)lbl_805709A0;
@@ -686,7 +684,7 @@ type7:
         if(arg0->f0&4) ((Obj *)arg0->f6C)->destroy();
         arg0->f6C=0;
     goto done;
-type6:
+case 6:
         if(M2C_FIELD(lbl_805709A0,void **,0x28)==arg0->f6C)
             M2C_FIELD(lbl_805709A0,void **,0x28)=0;
         if(arg0->f0&4) ((Obj *)arg0->f6C)->destroy();
@@ -694,6 +692,7 @@ type6:
 done:
     arg0->f0&=~4;
 #pragma cplusplus off
+    }
 }
 
 void fn_80035C10(Obj803E5B20 *arg0, s32 arg1);
@@ -722,7 +721,7 @@ void fn_80035C10(Obj803E5B20 *arg0, s32 arg1) {
     if (arg1) {
         switch ((s32)SW(P(0x2C),0)) {
         case 0:
-            if (M2C_FIELD(arg0,volatile u32*,0)&1) {
+            if (M2C_FIELD(arg0,volatile u32*,0)&1) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
                 if (U(0x30)==U(0x34)-1) {
                     if (arg0->f38==0) { U(0)|=0x08000000; return; }
                     if (arg0->f38>0) --arg0->f38;
@@ -786,7 +785,7 @@ void fn_80035C10(Obj803E5B20 *arg0, s32 arg1) {
         end=SF(data,0xC);
         F(0x48)=end;
         if(end<0.0f) { F(0x48)=length;end=length-1.0f; }
-        else { end=end; }
+        else end=F(0x48);
     } else {
         F(0x40)=SF(P(0x3C),8);
         if(F(0x40)<0.0f) F(0x40)=length-1.0f;
@@ -839,7 +838,7 @@ void fn_8003649C(Obj803E5B20 *arg0) {
     raw = arg0->f2C->fC;
     swapped = ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000));
     if (swapped != 0) {
-        if (M2C_FIELD(arg0, volatile u32 *, 0) & 1) {
+        if (M2C_FIELD(arg0, volatile u32 *, 0) & 1) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
             arg0->f5C = 0.0f;
             arg0->f0 |= 2;
         }

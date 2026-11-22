@@ -175,7 +175,7 @@ s32 fn_80048E3C(void) {
 }
 
 #pragma push
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void fn_80048E44(Obj803E62F8 *arg0) {
     f32 fn_80022DB8(void *, u32);

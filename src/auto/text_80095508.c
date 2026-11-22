@@ -272,7 +272,7 @@ extern "C" void fn_8009598C(Obj803EAC18 *arg0, s32 arg1, s8 *arg2) {
 }
 #pragma cplusplus reset
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_80095AB4(Obj803EAC18 *arg0) {
  ScriptPair src;
  ScriptWord t1, t2;
@@ -282,7 +282,7 @@ void fn_80095AB4(Obj803EAC18 *arg0) {
  ScriptPair *p;
  void *obj;
  s32 state=arg0->f58;
- if(state==0) goto state0;
+ if(state==0) goto state0; /* goto ladder: a switch compiles to a different compare sequence */
  if(state==1) goto state1;
  if(state==2) goto state2;
  return;

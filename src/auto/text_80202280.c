@@ -674,7 +674,7 @@ void fn_802029FC(s32 arg0, s32 arg1) {
     RcStr_Release(&str);
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_802030EC(Obj8040A4DC *arg0, void *arg1) {
 void *fn_8000D760(s32);
@@ -717,7 +717,7 @@ q->f128|=0x4000;
 }
 #pragma global_optimizer reset
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_80203208(Obj8040A4DC *arg0,void *arg1) {
 void *fn_8000D760(s32);
@@ -839,7 +839,7 @@ f32 fn_80203544(void *arg0, void *arg1, void *arg2) {
     return 0.0f;
 }
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void fn_80203600(Obj8040A4DC *arg0, s32 arg1) {
     M2C_UNK fn_8037EDD0(void *, void *, s32);
@@ -888,7 +888,7 @@ extern "C" { static inline void CallObjV34(void *p) { ((ObjBase10 *) p)->v34(); 
 #pragma cplusplus reset
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_80203768(Obj8040A478 *arg0) {
     void *fn_8001787C(s32);
@@ -898,7 +898,7 @@ void fn_80203768(Obj8040A478 *arg0) {
     void *fn_800CC838(void *, void *, s32);
     s32 fn_803A0C8C(s32, s32, f32);
     extern u32 lbl_8043B210[];
-    register void *elem;
+    void *elem;
     T80203768_p *p;
         f32 v;
     f32 step;
@@ -1162,7 +1162,7 @@ reset:
     case 0:
         if (((Obj8040A4DC *)arg0)->f4&0x40000000)goto reset;
         {
-            ((Obj8040A4DC *)arg0)->f4 = ((volatile Obj8040A4DC *)arg0)->f4 | 0x8000;
+            ((Obj8040A4DC *)arg0)->f4 = ((volatile Obj8040A4DC *)arg0)->f4 | 0x8000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
             { s32 textId0,enabled0; enabled0=0; textId0=0;
             fn_80096DC8(M2C_FIELD(M2C_FIELD(((Obj8040A4DC *)arg0)->f98, void **, 0x38), s32 *, 4), 2, &textId0, &enabled0); }
             fn_8000CD34(4, 0, 0);
@@ -1285,7 +1285,7 @@ while (!fn_802027D4(arg0, ((Obj8040A4DC *)arg0)->f1174)) ((Obj8040A4DC *)arg0)->
 
         if(Menu_Repeat(arg0,0x10000000) && (((Obj8040A4DC *)arg0)->f1138!=((Obj8040A4DC *)arg0)->f1150||0.0f!=((Obj8040A4DC *)arg0)->f113C)){
             if(!(((Obj8040A4DC *)arg0)->f4&0x4000)){
-                ((Obj8040A4DC *)arg0)->f4=(((volatile Obj8040A4DC *)arg0)->f4&~0x2000)|0x4000;
+                ((Obj8040A4DC *)arg0)->f4=(((volatile Obj8040A4DC *)arg0)->f4&~0x2000)|0x4000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
                 fn_80203208(arg0,(u8*)arg0+0x16c);
                 { s32 textId,enabled; enabled=1; textId=0x14; fn_80096DC8(M2C_FIELD(M2C_FIELD(((Obj8040A4DC *)arg0)->f98,void**,0x38),s32*,0x24),2,&textId,&enabled); }
 { s32 textId,enabled; enabled=1; textId=0x19; fn_80096DC8(M2C_FIELD(M2C_FIELD(((Obj8040A4DC *)arg0)->f98,void**,0x38),s32*,0x28),2,&textId,&enabled); }
@@ -1295,7 +1295,7 @@ while (!fn_802027D4(arg0, ((Obj8040A4DC *)arg0)->f1174)) ((Obj8040A4DC *)arg0)->
             }
         }else if(Menu_Repeat(arg0,0x20000000) && (((Obj8040A4DC *)arg0)->f1138!=((Obj8040A4DC *)arg0)->f1154||0.0f!=((Obj8040A4DC *)arg0)->f113C)){
             if(!(((Obj8040A4DC *)arg0)->f4&0x2000)){
-                ((Obj8040A4DC *)arg0)->f4=(((volatile Obj8040A4DC *)arg0)->f4&~0x4000)|0x2000;
+                ((Obj8040A4DC *)arg0)->f4=(((volatile Obj8040A4DC *)arg0)->f4&~0x4000)|0x2000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
                 fn_80203208(arg0,(u8*)arg0+0x16c);
                 { s32 textId,enabled; enabled=1; textId=0x14; fn_80096DC8(M2C_FIELD(M2C_FIELD(((Obj8040A4DC *)arg0)->f98,void**,0x38),s32*,0x24),2,&textId,&enabled); }
 { s32 textId,enabled; enabled=1; textId=0x19; fn_80096DC8(M2C_FIELD(M2C_FIELD(((Obj8040A4DC *)arg0)->f98,void**,0x38),s32*,0x28),2,&textId,&enabled); }

@@ -705,7 +705,7 @@ s32 fn_801BECA8(S801BECA8 *arg0) {
 }
 
 #pragma push
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 s16 fn_801BEDF0(Obj80406808 *arg0, f32 *arg1) {
     s32 *fn_801C116C(void *);
@@ -771,7 +771,7 @@ s32 fn_801BF10C(S801BF10C *arg0) {
     return fn_801BEDF0() < arg0->f7A;
 }
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 M2C_UNK fn_801BF154(u8 *arg0) {
 s32 fn_801CC084(s32);
@@ -800,7 +800,7 @@ fn_801B8538((s32)arg0);
 ActorUpdate23(arg0);
 }
 #pragma opt_common_subs reset
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma cplusplus on
 extern "C" void fn_801BF250(void *arg0) {
     M2C_UNK fn_801B2D10(void *, s32);
@@ -920,7 +920,7 @@ extern "C" void fn_801BF250(void *arg0) {
     }
     e=((Obj803FBC00 *)arg0)->f8C;
     if(M2C_FIELD(e,void**,4)==arg0)
-        M2C_FIELD(((volatile Obj803FBC00 *)arg0)->f8C,u32*,0x4E4)=M2C_FIELD((u8*)((Obj803FBC00 *)arg0)->f238+((Obj803FBC00 *)arg0)->f3B8*4,u32*,0x70);
+        M2C_FIELD(((volatile Obj803FBC00 *)arg0)->f8C,u32*,0x4E4)=M2C_FIELD((u8*)((Obj803FBC00 *)arg0)->f238+((Obj803FBC00 *)arg0)->f3B8*4,u32*,0x70); /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 }
 #pragma cplusplus reset
 #pragma opt_common_subs reset
@@ -947,7 +947,7 @@ void fn_801BFB38(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x3CC) = fn_800B4758(fn_801A64EC(arg0, check == 0)) + M2C_FIELD(arg0, f32 *, 0x3D0) * (f32) M2C_FIELD(arg0, s16 *, 0x7A);
 }
 
-#pragma opt_propagation off
+#pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void fn_801BFC14(s32 arg0) {
     s32 fn_801C113C();
@@ -1249,7 +1249,7 @@ extern "C" s32 fn_801C03C4(void *arg0) {
 }
 #pragma cplusplus reset
 
-#pragma opt_lifetimes off
+#pragma opt_lifetimes off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 #pragma opt_propagation off
 
@@ -1736,16 +1736,14 @@ s32 value,index,check,count;
 s32 id=arg0->f94;
 void *obj;
 s32 mode=M2C_FIELD(lbl_8056FF68,s32*,0x3C);
-if(mode==3)goto mode3;
-if(mode==1)goto mode1;
-if(mode==2)goto mode2;
-goto fallback;
-mode3:
+switch (mode) {
+default: goto fallback;
+case 3:
 fn_800A6B68(&a,0,50);
 if(a.type==0) id=a.value.i; else if(a.type==1)id=(s32)a.value.f;else id=0;
 if((s32)&a.obj!=0){obj=a.obj;if(obj){count=M2C_FIELD(obj,s32*,8)-1;M2C_FIELD(obj,s32*,8)=count;if(!count)fn_8037D0E8(obj,0);}}
 return id&2;
-mode1:
+case 1:
 check=fn_801CC084(id)==0;
 if(check){
 check=((s32(*)(void*))fn_801C113C)(arg0)==0;
@@ -1761,13 +1759,14 @@ if(check){id=fn_801CC724(id);fn_800A6B68(&d,0,160);
 if(d.type==0) value=d.value.i; else if(d.type==1)value=(s32)d.value.f;else value=0;
 if((s32)&d.obj!=0){obj=d.obj;if(obj){count=M2C_FIELD(obj,s32*,8)-1;M2C_FIELD(obj,s32*,8)=count;if(!count)fn_8037D0E8(obj,0);}}return value&(1<<id);}
 goto fallback;
-mode2:
+case 2:
 index=M2C_FIELD(lbl_8056FF68,s32*,0x30);
 fn_800A6B68(&e,0,50);
 if(e.type==0) id=e.value.i; else if(e.type==1)id=(s32)e.value.f;else id=0;
 if((s32)&e.obj!=0){obj=e.obj;if(obj){count=M2C_FIELD(obj,s32*,8)-1;M2C_FIELD(obj,s32*,8)=count;if(!count)fn_8037D0E8(obj,0);}}
 return id&(1<<index);
 fallback:return 1;
+}
 }
 
 #pragma cplusplus on

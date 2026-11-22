@@ -84,7 +84,7 @@ void fn_80170FD4(void *self,s32 reset);
 #pragma push
 
 M2C_UNK fn_80173150(void *arg0);
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void fn_801732D0(S80170570 *arg0) {
 
@@ -204,7 +204,7 @@ if(arg0->f70>limit)arg0->f70=limit;
 else if(arg0->f70<-limit)arg0->f70=-limit;
 }
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void fn_80173AAC(S80173718 *arg0) {
 void fn_80170D1C(void*);

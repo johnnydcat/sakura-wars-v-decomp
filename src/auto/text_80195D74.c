@@ -300,7 +300,7 @@ extern "C" s32 lbl_8056FFD0;
 M2C_UNK fn_801BE204();
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 extern void fn_800F0240();
 extern void fn_800F02DC();
 M2C_UNK fn_801258A8(s32);
@@ -347,7 +347,7 @@ arg0->f10=lbl_80405B10;
 arg0->f34=&lbl_80405B10[14];
 fn_8037E2BC((u8*)arg0+0x60);
 arg0->f0 = 0x504D554A;
-if(arg4==0)goto type0;
+if(arg4==0)goto type0; /* goto ladder: a switch compiles to a different compare sequence */
 if(arg4==1u)goto type1;
 goto typeDone;
 type0:arg0->f8C=M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x50),f32*,0x1C4);goto typeDone;

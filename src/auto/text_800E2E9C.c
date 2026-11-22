@@ -256,7 +256,7 @@ return arg0;
 }
 
 #pragma cplusplus on
-#pragma opt_strength_reduction off
+#pragma opt_strength_reduction off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma opt_common_subs off
 extern "C" void *fn_800E2F84(Obj803F7158 *arg0, s32 arg1) {
  

@@ -1453,7 +1453,7 @@ if(&b.obj!=0 && b.obj!=0){void *obj=b.obj;s32 n=((S8009F50C_obj *)obj)->f8-1;((S
 }
 }
 
-#pragma opt_propagation off
+#pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void fn_8009F690(S8009ED18 *arg0) {
 M2C_UNK fn_8009AE54(s32,Variant *);
@@ -1713,7 +1713,7 @@ u32 y;
     }
 }
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void fn_800A07C0(S800A040C *arg0) {
     M2C_UNK fn_8009AE54(s32, Variant *);
@@ -1786,7 +1786,7 @@ void fn_800A0934(S8009E4AC *arg0) {
     }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_800A09F0(S8009E4AC *arg0) {
 
@@ -2254,7 +2254,7 @@ if((s32)&v2.obj!=0){obj=v2.obj;if(obj!=NULL){count=obj->f8-1;obj->f8=count;if(co
 }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_800A19D4(Obj803EBBD0 *arg0) {
     s32 fn_800A6B60(void);

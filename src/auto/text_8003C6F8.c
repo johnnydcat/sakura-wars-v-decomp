@@ -342,7 +342,7 @@ s32 fn_8003C928(void) {
 }
 
 #pragma push
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void fn_8003C930(Obj803E5C58 *arg0) {
     s32 fn_8037D2CC(s32, s32, s32);
@@ -417,7 +417,7 @@ void fn_8003C930(Obj803E5C58 *arg0) {
     raw = p2c->f4C;
     arg0->f80 = (s32)SwapU32_80048E44(raw);
     if ((s32)SwapU32_80048E44(p2c->f3C) != 0) {
-        if (fn_8003F6D8(arg0) == 0) goto fail;
+        if (fn_8003F6D8(arg0) == 0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
     } else {
         arg0->fA4 = 0;
     }
@@ -462,7 +462,7 @@ const f32 lbl_80571258[1] = {0.003921568859368563f};
 
 #pragma pop
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void fn_8003CF78(Obj803E5C58 *arg0,s32 arg1,f32 dt) {
  void *fn_8003F614(Obj803E5C58 *);
@@ -562,7 +562,7 @@ void fn_8003D17C(Obj803E5C58 *arg0, void *arg1) {
 }
 
 #pragma push
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 s32 fn_8003D2D0(Obj803E5C58 *arg0, void *arg1, s32 arg2);
 s32 fn_8003D2D0(Obj803E5C58 *arg0, void *arg1, s32 arg2) {
     f32 fn_8003E13C(void *, f32, f32);
@@ -729,7 +729,7 @@ f32 fn_8003E13C(void *self, f32 farg0, f32 farg1) {
 }
 
 #pragma push
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 s32 fn_8003E18C(Obj803E5C58 *arg0, f32 t) {
     ColF_8003E18C color;
     ColF_8003E18C tmpc;
@@ -897,7 +897,7 @@ fn_803A11D0(&arg1->acc, &arg1->acc, &b);
 }
 
 #pragma push
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_8003EC04(Obj803E5C58 *arg0,void *arg1,void *unused,f32 dt);
 void fn_8003EC04(Obj803E5C58 *arg0,void *arg1,void *unused,f32 dt) {
  s32 fn_8003E18C(Obj803E5C58 *,f32);
@@ -975,7 +975,7 @@ void fn_8003EFA8(Obj803E5C58 *arg0,void *arg1,f32 dt){
  }
 }
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 s32 fn_8003F070(Obj803E5C58 *arg0);
 s32 fn_8003F070(Obj803E5C58 *arg0) {
  s32 fn_8039E1C8(s32);

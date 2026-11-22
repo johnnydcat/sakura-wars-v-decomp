@@ -385,7 +385,7 @@ M2C_UNK fn_8016A040(void *, void *, void *);
 
 f32 fn_8039E128(f32);
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 s32 fn_801B447C(S801B447C *arg0,T801B447C_arg1 *arg1,Vec4Copy *out,const Vec4Copy *pos){
 s32 fn_801C113C(void*);s32 fn_801CB5FC(void*,s32,void*,s32,s32,s32);f32 fn_80377728(void*,void*);
@@ -527,7 +527,7 @@ void fn_801CD9E8(void *, f32 *);
 void fn_801CDA38(void *, f32 *);
 void fn_801CDB44(void *, f32 *);
 void fn_801CDB94(void *, f32 *);
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 s32 fn_801B4C0C(Obj4C0C * object, void *arg1);
 
 s32 fn_801B4C0C(Obj4C0C * object, void *arg1) {

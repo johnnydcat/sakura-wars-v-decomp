@@ -363,7 +363,7 @@ void fn_8002B340(Obj803E55A0 *arg0, void *arg1) {
         fn_8039E528((f32 *) ((u8 *) arg0 + 0x94), arg1);
     }
 }
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_8002B424(Obj803E55A0 *arg0, s32 arg1, f32 farg0) {
     M2C_UNK fn_8035EB38();
     f32 fn_8036ED2C(s32);

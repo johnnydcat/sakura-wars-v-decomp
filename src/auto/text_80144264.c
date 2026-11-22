@@ -200,7 +200,7 @@ void fn_801443A8(void *arg0) {
     fn_8001169C(arg0);
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_801443AC(Obj80401200 *arg0) {
  s32 fn_8000D760(s32); void *fn_8037D1B4(void *,void *,s32,s32);
@@ -395,7 +395,7 @@ u8 *ob3;
 s16 nd;
 field.v=0;saved.v=0;r3.v=0;
 y=M2C_FIELD(arg1,s16*,0xA);
-if(One80144624().v)field.v=arg0->f34;
+if(One80144624().v)field.v=arg0->f34; /* hack: opaque constant keeps the frontend from folding this; no natural form found */
 x=M2C_FIELD(arg1,s16*,8);
 depth=M2C_FIELD(arg1,s16*,0xC);
 dir=M2C_FIELD(arg1,u8*,0xE);
@@ -485,7 +485,7 @@ p=((TileActor*)arg0->f38);
 saved.v=((Obj80406E20 *)p)->f3B4;
 linkedFlags.value=p->v30(0,0);
 vc=((TileActor*)arg0->f38)->v32(0,0);
-vb=0;if(One80144624().v)vb=((TileActor*)arg0->f38)->v33(0,0,1);
+vb=0;if(One80144624().v)vb=((TileActor*)arg0->f38)->v33(0,0,1); /* hack: opaque constant keeps the frontend from folding this; no natural form found */
 for(n3=*(void***)cell.ptr;n3;n3=(void**)n3[1]){
 ob3=(u8*)n3[0];
 if(M2C_FIELD(ob3,s8*,0x84))continue;
@@ -540,7 +540,7 @@ if(!link)M2C_FIELD(cell.ptr,u32*,4)&=~0x0C000000;
 
 #pragma global_optimizer reset
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma cplusplus on
 #pragma push
 #pragma opt_propagation off
@@ -573,12 +573,12 @@ extern "C" s32 fn_80145118(const void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,
 #pragma pop
 #pragma cplusplus reset
 #pragma push
-#pragma opt_propagation off
+#pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 s32 fn_8014525C(Obj80401200 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
  s32 fn_80142D30(void *,s16,s32);
  s32 fn_80145B7C(void *const *,s32,s32,u32);
  extern s32 lbl_8056FF20;
- register void **map; void *cell; s32 n;
+ void **map; void *cell; s32 n;
  s16 ymax,y,x,xmin,xmax;
  if(++lbl_8056FF20==0) lbl_8056FF20++;
  map=((void**)arg0->f34);

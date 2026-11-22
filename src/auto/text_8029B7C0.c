@@ -159,7 +159,7 @@ struct Iterator { T *p; } node;
 node=*(struct Iterator *)&GetRangeList()->next;
 while(node.p!=(T*)&GetRangeList()->next) {
 T *cur=node.p;
-node=*(struct Iterator *)&node.p->next;
+node=node.p->next;
 cur->notify(begin,end);
 }
 }
@@ -213,7 +213,7 @@ void *fn_8029B810(Obj804159E8 *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 s32 fn_8029B8A0(S8029B8A0 *arg0, const char *arg1) {
  s32 DVDConvertPathToEntrynum(s32);
@@ -491,7 +491,7 @@ static inline void initVoice(S_initVoice_8029B7C0 *arg0, f32 arg1) {
 }
 
 void fn_8029BE10(void *arg0) {
-    extern const volatile f32 VOLUME_INIT__Q44nw4r3snd6detail12EnvGenerator;
+    extern const volatile f32 VOLUME_INIT__Q44nw4r3snd6detail12EnvGenerator; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 
     initVoice(arg0, VOLUME_INIT__Q44nw4r3snd6detail12EnvGenerator);
 }

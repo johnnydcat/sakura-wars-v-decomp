@@ -787,7 +787,7 @@ void fn_8018E600(Obj803FD698 *arg0) {
     }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_8018E66C(Obj803FDD68 *arg0){
 void *fn_801AF724(s32,s32,s32,s32,s32,f32,f32,f32);
@@ -883,7 +883,7 @@ void fn_8018E880(void *arg0, s32 arg1) {
     ((Obj80405540 *)arg0)->f60 = arg1;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 #pragma cplusplus on
 extern "C" void fn_8018EA3C(void *arg0) {
  void fn_80011F34(s32,f32,f32);
@@ -1092,7 +1092,7 @@ void fn_8018F1B4(S8018DF0C *arg0) {
 
 #pragma cplusplus on
 typedef struct { s32 v[4]; } Q4;
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 extern "C" void fn_8018F1C8(void *arg0) {
     s32 fn_801CC084(s32);
     s32 fn_801C113C(void *);

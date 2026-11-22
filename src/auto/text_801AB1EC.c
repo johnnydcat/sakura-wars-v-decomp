@@ -323,7 +323,7 @@ M2C_UNK fn_8000ED4C(char *, ...);
 s32 fn_8001A024(void*,f32);
 void fn_8001AC78(void*,s32,s32,s32,s32,s32);
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_801AB3E8(s32 arg0);
 void fn_801AB468(void *arg0);
@@ -398,7 +398,7 @@ arg0->fE4=0.5f;
 kind=arg0->f48;
 config=M2C_FIELD(lbl_8056FFBC,void **,0x50);
 if((u32)(kind-4)<=1) goto kind45;
-if(kind==0) goto kind0;
+if(kind==0) goto kind0; /* goto ladder: a switch compiles to a different compare sequence */
 if(kind==1) goto kind1;
 if(kind==8) goto kind8;
 if(kind==6) goto kind6;
@@ -440,8 +440,8 @@ extern "C" void fn_801AB3E8(s32 arg0) {
         delete owned;
         M2C_FIELD(arg0, void **, 0xD0) = NULL;
     }
-    a = M2C_FIELD(arg0, volatile u32 *, 4) | 0x08000000;
-    b = M2C_FIELD(arg0, volatile u32 *, 0x18) | 0x80000000;
+    a = M2C_FIELD(arg0, volatile u32 *, 4) | 0x08000000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+    b = M2C_FIELD(arg0, u32 *, 0x18) | 0x80000000;
     M2C_FIELD(arg0, u32 *, 4) = a;
     M2C_FIELD(arg0, u32 *, 0x18) = b;
 }
@@ -452,7 +452,7 @@ void fn_801AB468(void *arg0) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_801AB478(Obj80406768 *arg0){
  void fn_801AC5E4(Obj80406768 *);void fn_801ABF18(Obj80406768 *,void*);s32 fn_801AC0AC(Obj80406768 *,void*);
@@ -665,7 +665,7 @@ void fn_801AB8CC(Obj80406768 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_801ABB94(Obj804069E0 *arg0) {
     s32 fn_8019F284(void *, s32);
@@ -781,7 +781,7 @@ void fn_801ABB94(Obj804069E0 *arg0) {
 }
 #pragma global_optimizer reset
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_801ABF18(Obj80406768 *arg0, void *arg1);
 
 void fn_801ABF18(Obj80406768 *arg0, void *arg1) {
@@ -920,7 +920,7 @@ s32 fn_801AC0AC(Obj80406768 *arg0, void *arg1) {
     return result;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 s32 fn_801AC2D0(void *arg0, void *arg1, void *arg2, void *arg3);
 
 s32 fn_801AC2D0(void *arg0, void *arg1, void *arg2, void *arg3) {
@@ -965,7 +965,7 @@ s32 fn_801AC2D0(void *arg0, void *arg1, void *arg2, void *arg3) {
     b_g = b->g;
     b_h = b->h;
     b_i = b->i;
-    ((volatile Req *)&req)->a.a = a_a;
+    ((volatile Req *)&req)->a.a = a_a; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
     ((volatile Req *)&req)->a.b = a_b;
     ((volatile Req *)&req)->a.c = a_c;
     ((volatile Req *)&req)->a.d = a_d;
@@ -983,7 +983,7 @@ s32 fn_801AC2D0(void *arg0, void *arg1, void *arg2, void *arg3) {
     ((volatile Req *)&req)->b.g = b_g;
     ((volatile Req *)&req)->b.h = b_h;
     ((volatile Req *)&req)->b.i = b_i;
-    ((volatile Req *)&req)->one = 1;
+    ((Req *)&req)->one = 1;
     return ((s32 (*)(void *, void *, s32, void *))fn_800629C8)(&req.b, &req.a, 0, arg3);
 }
 #pragma global_optimizer reset

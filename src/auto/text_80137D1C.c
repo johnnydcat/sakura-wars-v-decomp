@@ -303,16 +303,12 @@ void *actor;
 f32 angle,delta;
 s32 pressed;
 s32 state=arg0->f34;
-if(state==0) goto state0;
-if(state==1) goto state1;
-if(state==2) goto state2;
-if(state==3) goto state3;
-if(state==4) goto state4;
-goto update;
-state0:
+switch (state) {
+default: goto update;
+case 0:
 fn_801A5B18(arg0->f2C,6,0,0,1,0.0f);
 arg0->f34++;
-state1:
+case 1:
 stage=(u8*)lbl_8056FFBC;
 count=(s32*)(stage+0xbb4);
 *--count=0;
@@ -345,7 +341,7 @@ fn_801AF724(owner,((Obj80406808 *)arg0->f2C)->f90,M2C_FIELD(*selected,s32*,0x90)
 ((ActorVt *)arg0->f2C)->v44(0x19,1,-1);
 M2C_FIELD(arg0,f32*,0x38)=0.0f;
 arg0->f34++;
-state2:
+case 2:
 if(!fn_801B3688(((s32)arg0->f2C),0x43)) {
 if(!(10.0f<=M2C_FIELD(arg0,f32*,0x38))) goto update;
 if(!lbl_8056FF40 || !fn_80188764()) pressed=0;
@@ -358,15 +354,16 @@ fn_801B3A84(((s32)arg0->f2C),0x43);
 ((ActorVt *)arg0->f2C)->v18(13);
 ((ActorVt *)arg0->f2C)->v18(14);
 arg0->f34++;
-state3:
-if(((T_lbl_8056FFBC *)((void*)lbl_8056FFBC))->f10==2) goto update;
+case 3:
+if(((T_lbl_8056FFBC *)((void*)lbl_8056FFBC))->f10==2) goto update; /* goto ladder: a switch compiles to a different compare sequence */
 arg0->f34++;
-state4:
+case 4:
 arg0->f4|=0x08000000;
 update:
 if((((T_lbl_8056FFC8 *)lbl_8056FFC8)->f5C->f18&0x0ed00000)==0x0ed00000) delta=0.0f;
 else delta=((T_lbl_8056FFC8 *)lbl_8056FFC8)->f50;
 M2C_FIELD(arg0,f32*,0x38)+=delta;
+}
 }
 #pragma pop
 

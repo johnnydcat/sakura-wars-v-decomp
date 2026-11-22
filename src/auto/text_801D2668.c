@@ -448,7 +448,7 @@ void fn_801D31A4(void *arg0, s32 *arg1, s32 arg2, s32 arg3) {
     }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 s32 fn_801D3280(void *arg0, T801D3280_arg1 *arg1, s32 arg2, s32 arg3) {
     s32 fn_801D3580(void *, s32);
     void *memset(void *, int, unsigned long);
@@ -502,7 +502,7 @@ s32 fn_801D3280(void *arg0, T801D3280_arg1 *arg1, s32 arg2, s32 arg3) {
 #pragma global_optimizer reset
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 s32 fn_801D3478(void *arg0, void *arg1, s32 arg2) {
  void fn_800943B0(void *,s32,s32 *);
  s32 i;
@@ -702,7 +702,7 @@ void fn_801D3A10(S801D3A10 *arg0) {
     flag = arg0->f40;
     switch (arg0->f58) {
     case 0:
-        if (!(((volatile S801D3A10 *)arg0)->f4 & 0x8000)) {
+        if (!(((volatile S801D3A10 *)arg0)->f4 & 0x8000)) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
             fn_800179FC(arg0, lbl_803C4F40 + 0x8B);
             spC = -1;
             fn_8009429C(arg0, &spC);

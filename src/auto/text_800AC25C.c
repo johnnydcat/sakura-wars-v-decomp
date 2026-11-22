@@ -737,7 +737,7 @@ s32 fn_800AD4D0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return arg1 - ((u32) ((temp * arg3) + 0xFF) >> 8U);
 }
 
-#pragma opt_lifetimes off
+#pragma opt_lifetimes off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void fn_800AD508(void *arg0, void *data)
 {

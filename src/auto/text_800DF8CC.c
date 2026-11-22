@@ -553,7 +553,7 @@ extern "C" void fn_800DFDFC(Obj803EDB70 *arg0) {
         arg0->f4 &= ~0x10000000;
         arg0->f4 |= 0x20000000;
     case 4:
-        if (!(((volatile Obj803EDB70 *)arg0)->f4 & 0x10000000)) break;
+        if (!(((volatile Obj803EDB70 *)arg0)->f4 & 0x10000000)) break; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         arg0->f4 |= 0x80000000;
         fn_800D8980(0x9C44, 0, 0);
         arg0->f5C = fn_8000B214(arg0->f54, 0);

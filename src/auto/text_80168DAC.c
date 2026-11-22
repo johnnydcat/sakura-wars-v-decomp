@@ -838,7 +838,7 @@ M2C_UNK fn_8016A040(const s32 *arg0, s32 *arg1, s32 arg2) {
  }
  }
 }
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 s32 fn_8016A260(void *address, void *arg1, void *input2);
 s32 fn_8016A260(void *address, void *arg1, void *input2) {
 M2C_UNK fn_803AD26C(void *);
@@ -1088,7 +1088,7 @@ goto block_12;
 }
 temp_r3_7 = fn_8000D7B8(temp_r3_5 * 0xE4);
 ((T8016A260_arg0 *)arg0)->f214 = temp_r3_7;
-if (temp_r3_7 == 0) goto block_197;
+if (temp_r3_7 == 0) goto block_197; /* goto ladder: a switch compiles to a different compare sequence */
 {
 temp_ret_6.v = fn_803AD5E0((ScriptPair16D1F8 *)((u8 *)arg0 + 0x14), 0);
 

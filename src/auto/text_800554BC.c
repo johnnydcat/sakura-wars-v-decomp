@@ -128,7 +128,7 @@ s32 fn_800555DC(void) {
     return 0xFC;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_800555E4(Obj803E69F8 *arg0) {
 void *fn_80370B34(void *,s32,s32,u32,s32,s32,s32);

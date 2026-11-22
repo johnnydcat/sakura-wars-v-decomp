@@ -223,7 +223,7 @@ extern "C" M2C_UNK fn_800121FC(void *);
 #pragma cplusplus reset
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_801DB44C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, T801DB44C_arg7 *arg7)
 {
   void fn_80096D40(s32, s32, f32 *);
@@ -560,7 +560,7 @@ void fn_801DBCE0(Obj804083E0 *arg0, f32 farg0, f32 farg1) {
     M2C_FIELD(temp_r3_2, f32 *, 0xFC) = farg1;
 }
 
-#pragma fp_contract off
+#pragma fp_contract off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_801DBD48(Obj80408388 *arg0) {
  void fn_801DBECC(void *);
     void fn_80096D40(s32,s32,f32 *);
@@ -605,7 +605,7 @@ void fn_801DBECC(void *arg0) {
     }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 s32 fn_801DBF30(Obj804083E0 *arg0,u32 *arg1,u32 *arg2){
  void fn_8037D0E8(void*,s32);
  void *fn_803ACD98(void*,const char*,s32,s32);
@@ -804,7 +804,7 @@ void fn_801DC870(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
-#pragma fp_contract off
+#pragma fp_contract off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma opt_common_subs off
 void fn_801DC8B0(Obj804083E0 *arg0) {
     s32 fn_80095D1C(s32);
@@ -1077,7 +1077,7 @@ s32 fn_801DD798(Obj804083E0 *arg0) {
 }
 
 #pragma push
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 #pragma opt_propagation off
 #define SGN7E4 (~0x7FFFFFFF)
@@ -1134,7 +1134,7 @@ void fn_801DD7E4(void *arg0, void *o, u32 arg2, f32 x, f32 y) {
         NW7E4(d, ok1a, ok2a, ok3a, okAa, okBa, s24a, s20a, ta, sga, ua, uga, r24a, r20a, t2a, u2a, g2a, w2a, h2a)
         fn_8037EDD0((u8 *)o + 0x2C, (u8 *)o + 0x30, 0x24);
         lo = (u16)(((T801DD7E4_o *)o)->f18 - 0x2000);
-        hiA = (u16)(((T801DD7E4_o *)o)->f18 + 0x2000); hiA = (s32)(u32)hiA;
+        hiA = (u16)(((T801DD7E4_o *)o)->f18 + 0x2000); hiA = (s32)(u32)hiA; /* hack: the second definition keeps this value its own variable web (register allocation); no natural form found */
         cur.value = ((T801DD7E4_o *)o)->f20;
         ((T801DD7E4_o *)o)->f50 = d;
         if ((cur.value >= lo && cur.value <= lo + 0x4000) || (cur.value >= hiA - 0x4000 && cur.value <= hiA)) {
@@ -1143,8 +1143,8 @@ void fn_801DD7E4(void *arg0, void *o, u32 arg2, f32 x, f32 y) {
             }
             ((T801DD7E4_o *)o)->f54 = (((T801DD7E4_o *)o)->f54 | 0x80000) & ~0x10000000;
         } else {
-            loB = (u16)(lo+0x8000); loB = (s32)(u32)loB;
-            fB = ((T801DD7E4_o *)o)->f54; fB = (u32)(s32)fB;
+            loB = (u16)(lo+0x8000); loB = (s32)(u32)loB; /* hack: the second definition keeps this value its own variable web (register allocation); no natural form found */
+            fB = ((T801DD7E4_o *)o)->f54;
             ((T801DD7E4_o *)o)->f54 = fB & ~0x80000;
             hiB = (u16)(hiA+0x8000);
             curB = ((T801DD7E4_o *)o)->f20;
@@ -1345,7 +1345,7 @@ void fn_801DE210(s32 arg0, s32 arg1) {
     fn_801DE220((void *)arg1, arg0);
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_801DE220(void *arg0, s32 arg1) {
     void fn_801DEAE8(Obj804083E0 *);
     void fn_801DE7F4(void *, s32, s32, s32, f32);

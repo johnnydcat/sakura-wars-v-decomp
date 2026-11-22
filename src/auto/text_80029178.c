@@ -224,7 +224,7 @@ void fn_80029390(Obj803E53E0 *arg0) {
     }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_800293D0(Obj803E53E0 *arg0);
 
 void fn_800293D0(Obj803E53E0 *arg0) {

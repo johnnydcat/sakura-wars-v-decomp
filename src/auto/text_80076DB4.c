@@ -155,7 +155,7 @@ arg0->f4|=0x8000;
 }
 }
 }
-if(M2C_FIELD(arg0,volatile u32*,4)&0x8000) {
+if(M2C_FIELD(arg0,u32*,4)&0x8000) {
 switch(arg0->f34) {
 case 3: case 0:
 arg0->f3C+=fn_800773EC(arg0);
@@ -185,11 +185,11 @@ arg0->f4&=~0x8000;
 }
 break;
 default:
-M2C_FIELD(arg0,volatile u32*,4)&=~0x8000;
+M2C_FIELD(arg0,volatile u32*,4)&=~0x8000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 }
 }
 flags=(s32)arg0->f4;
-if((flags&0x4000) && !(flags&0x8000)) M2C_FIELD(arg0,volatile u32*,4)|=0x2000;
+if((flags&0x4000) && !(flags&0x8000)) M2C_FIELD(arg0,volatile u32*,4)|=0x2000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 }
 
 s32 fn_80077060(Obj803E8698 *arg0) {
@@ -308,7 +308,7 @@ void *fn_80077424(void *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void *fn_8007747C(Obj803E8698 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     M2C_UNK fn_800177E8();
     
@@ -388,7 +388,7 @@ if (child != NULL) { child->destroy(); ((Obj803E8698 *)arg0)->f44 = NULL; }
 if (((Obj803E8698 *)arg0)->f48 != 0 && (((Obj803E8698 *)arg0)->f4&0x4000)) {
 fn_8001169C(((Obj803E8698 *)arg0)->f48); ((Obj803E8698 *)arg0)->f48=0;
 }
-if (M2C_FIELD(arg0,volatile u32*,4)&0x2000) {
+if (M2C_FIELD(arg0,volatile u32*,4)&0x2000) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 lbl_8056FDFC[0]-=1; ((Obj803E8698 *)arg0)->f4&=0xFFFFDFFF;
 }
 }
@@ -426,7 +426,7 @@ static inline void SetupChild776B4(Obj803E8698 *owner, u32 v, void **pt3, void *
     }
     owner->f44 = child;
 }
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 extern "C" void fn_800776B4(Obj803E8698 *arg0) {
     extern s32 lbl_8056FDF8;
     extern u8 lbl_8043BBF8[];
@@ -544,9 +544,9 @@ extern "C" void fn_800776B4(Obj803E8698 *arg0) {
         }
     case 30:
     state31:
-        M2C_FIELD(arg0, volatile s32 *, 0x34) = 31;
+        M2C_FIELD(arg0, s32 *, 0x34) = 31;
     case 31:
-        mode = M2C_FIELD(arg0, volatile s32 *, 0x40);
+        mode = M2C_FIELD(arg0, s32 *, 0x40);
         if ((u32)(mode - 1) > 1) {
             if (mode != 0) {
                 goto error;

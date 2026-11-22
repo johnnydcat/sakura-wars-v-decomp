@@ -863,7 +863,7 @@ void fn_801C6608(S801C65B4 *arg0) {
 }
 
 #pragma push
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma opt_loop_invariants off
 
 s32 fn_801C6614(Obj80406E20 *arg0) {
@@ -948,7 +948,7 @@ return ((T_lbl_8044AF00 *)lbl_8044AF00)->f630!=0;
 #pragma pop
 
 #pragma push
-#pragma opt_loop_invariants off
+#pragma opt_loop_invariants off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma opt_common_subs off
 #pragma cplusplus on
 extern "C" s32 fn_801C6B74(Obj80406E20 *arg0) {
@@ -1095,14 +1095,14 @@ extern "C" void fn_801C6F0C(void *arg0) {
         pad = (s16)(rem != 0 ? rem : unit);
         value = (s16)((s16)(limit + (unit - pad)) / unit);
     }
-    if (value == 0) goto block_131;
+    if (value == 0) goto block_131; /* goto ladder: a switch compiles to a different compare sequence */
 
     res = ((S801C6278_f4C *)config)->f23C;
     {
         s32 *ids = (s32 *)((u8 *)res + 0x28);
         u32 cost, k;
         if (((VtActionSelector*)arg0)->CanSelect(1) != 0) {
-            cost = ((VtActionSelector*)arg0)->SelectCost(1); cost = (u32)(s32)cost;
+            cost = ((VtActionSelector*)arg0)->SelectCost(1); cost = (u32)(s32)cost; /* hack: the second definition keeps this value its own variable web (register allocation); no natural form found */
             if ((u32)value >= cost) {
                 fn_801478F4(((S801C6308 *)arg0)->f50, 1);
                 value -= cost;
@@ -1113,7 +1113,7 @@ extern "C" void fn_801C6F0C(void *arg0) {
             u32 id = (u32)ids[k];
             if (id == 0) break;
             if (((VtActionSelector*)arg0)->CanSelect((s32)id) != 0) {
-                cost = ((VtActionSelector*)arg0)->SelectCost((s32)id); cost = (u32)(s32)cost;
+                cost = ((VtActionSelector*)arg0)->SelectCost((s32)id); cost = (u32)(s32)cost; /* hack: the second definition keeps this value its own variable web (register allocation); no natural form found */
                 if ((u32)value >= cost) {
                     fn_801478F4(((S801C6308 *)arg0)->f50, (s32)id);
                     value -= cost;
@@ -1122,7 +1122,7 @@ extern "C" void fn_801C6F0C(void *arg0) {
             }
         }
         if (((VtActionSelector*)arg0)->CanSelect(9) != 0) {
-            cost = ((VtActionSelector*)arg0)->SelectCost(9); cost = (u32)(s32)cost;
+            cost = ((VtActionSelector*)arg0)->SelectCost(9); cost = (u32)(s32)cost; /* hack: the second definition keeps this value its own variable web (register allocation); no natural form found */
             if ((u32)value >= cost) {
                 fn_801478F4(((S801C6308 *)arg0)->f50, 9);
                 value -= cost;
@@ -1157,8 +1157,8 @@ extern "C" void fn_801C6F0C(void *arg0) {
                 case 1:
                 case 2: {
                     u32 save = 1;
-                    if ((d1 = ((S801C6308 *)arg0)->f284, d1 = (u32)(s32)d1, d1 == ((u32)((T_fn_801C6F0C_found *)entry)->f0))) save = 0;
-                    else if ((d2 = ((S801C6308 *)arg0)->f288, d2 = (u32)(s32)d2, d2 == ((u32)((T_fn_801C6F0C_found *)entry)->f0))) save = 0;
+                    if ((d1 = ((S801C6308 *)arg0)->f284, d1 == ((u32)((T_fn_801C6F0C_found *)entry)->f0))) save = 0;
+                    else if ((d2 = ((S801C6308 *)arg0)->f288, d2 = (u32)(s32)d2, d2 == ((u32)((T_fn_801C6F0C_found *)entry)->f0))) save = 0; /* hack: the second definition keeps this value its own variable web (register allocation); no natural form found */
                     else if ((d3 = ((S801C6308 *)arg0)->f28C, d3 = (u32)(s32)d3, d3 == ((u32)((T_fn_801C6F0C_found *)entry)->f0))) save = 0;
                     else if ((d4 = ((S801C6308 *)arg0)->f290, d4 = (u32)(s32)d4, d4 == ((u32)((T_fn_801C6F0C_found *)entry)->f0))) save = 0;
                     if (save != 0) result = fn_801C835C(arg0, (void *)((s32)((T_fn_801C6F0C_found *)entry)->f0), (s32)((T_fn_801C6F0C_found *)entry)->fC);
@@ -1249,7 +1249,7 @@ extern "C" void fn_801C6F0C(void *arg0) {
             u32 c1, c2, c3, c4;
             u32 sel = 0;
             id = tableS.p[i].id;
-            if ((c1 = ((S801C6308 *)arg0)->f284, c1 = (u32)(s32)c1, c1 == id)) sel = 1;
+            if ((c1 = ((S801C6308 *)arg0)->f284, c1 = (u32)(s32)c1, c1 == id)) sel = 1; /* hack: the second definition keeps this value its own variable web (register allocation); no natural form found */
             else if ((c2 = ((S801C6308 *)arg0)->f288, c2 = (u32)(s32)c2, c2 == id)) sel = 1;
             else if ((c3 = ((S801C6308 *)arg0)->f28C, c3 = (u32)(s32)c3, c3 == id)) sel = 1;
             else if ((c4 = ((S801C6308 *)arg0)->f290, c4 = (u32)(s32)c4, c4 == id)) sel = 1;
@@ -1355,7 +1355,7 @@ block_131:
 
 #pragma pop
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 s32 fn_801C7A68(S801C7A68 *arg0,u32 arg1,u32 arg2,s32 arg3) {
 M2C_UNK fn_8037EDD0(s32,s32,s32);
@@ -1659,7 +1659,7 @@ extern "C" void fn_801428B4(void *,s16 *,s16 *,void *);
 extern "C" f64 fn_80223EB0(f64);
 extern "C" M2C_UNK fn_80142AF8(s32,s32,s16,s16,M2C_UNK);
 
-#pragma opt_propagation off
+#pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 extern "C" s32 fn_801C835C(TileSearchC835C *arg0, void *arg1, s32 arg2) {
 extern const f32 lbl_8057388C;
@@ -1763,7 +1763,7 @@ u32 flags=((T_fn_801C8958_cell *)cell)->f4;
 if(!(flags&0x02000000))continue;
 if(wnx.v!=cx || wny.v!=cy){if(flags&0x0C000000)continue;if(flags&4)continue;}
 e=((T_fn_801C8958_cell *)cell)->fE;
-if(e==0)goto success;
+if(e==0)goto success; /* goto ladder: a switch compiles to a different compare sequence */
 if((s16)best2>e){best2=e;bestx=wnx.v;besty=wny.v;((T_fn_801C8958_cell *)cell)->f4|=0x80000000;break;}
 }
 }while(i<4);
@@ -1824,7 +1824,7 @@ if(!(CellFlags801C8958(cell)&0x02000000))continue;
 if(CellFlags801C8958(cell)&0x0C000000)continue;
 if(CellFlags801C8958(cell)&4)continue;
 e=((T_fn_801C8958_cell *)cell)->fE;
-if(e==0)goto success;
+if(e==0)goto success; /* goto ladder: a switch compiles to a different compare sequence */
 if(best>e){
 best=e;x=nx;y=ny;
 ((T_fn_801C8958_cell *)cell)->f4|=0x80000000;

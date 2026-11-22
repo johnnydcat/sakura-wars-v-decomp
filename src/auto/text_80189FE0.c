@@ -456,7 +456,7 @@ if(obj && --M2C_FIELD(obj,s32*,8)==0) fn_8037D0E8(obj,0);
 void fn_801BE33C();
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void *fn_80189FE0(Obj804053F0 *arg0) {
     M2C_UNK fn_801BE204();
@@ -808,7 +808,7 @@ void fn_8018A8E0(void *arg0) {
         if (((Obj804053F0 *)arg0)->f70->f1C == 0)
             p = ((Obj804053F0 *)arg0)->f88->f238 + 0x5BC;
         else {
-            idx3 = ((Obj804053F0 *)arg0)->f8C->f94; idx3 = (s32)(u32)idx3;
+            idx3 = ((Obj804053F0 *)arg0)->f8C->f94; idx3 = (s32)(u32)idx3; /* hack: the second definition keeps this value its own variable web (register allocation); no natural form found */
             p = ((Obj804053F0 *)arg0)->f88->f238 + 0x6D4 + (idx3 - 1) * 8;
         }
         fn_801A2CF0(Manager951B4(0xA8), M2C_FIELD(p, s32 *, 0), 0, M2C_FIELD(p, f32 *, 4));
@@ -834,7 +834,7 @@ void fn_8018A8E0(void *arg0) {
         if (((Obj804053F0 *)arg0)->f70->f1C == 0)
             p = ((Obj804053F0 *)arg0)->f8C->f238 + 0x5C4;
         else {
-            idx3 = ((Obj804053F0 *)arg0)->f88->f94; idx3 = (s32)(u32)idx3;
+            idx3 = ((Obj804053F0 *)arg0)->f88->f94; idx3 = (s32)(u32)idx3; /* hack: the second definition keeps this value its own variable web (register allocation); no natural form found */
             p = ((Obj804053F0 *)arg0)->f8C->f238 + 0x704 + (idx3 - 1) * 8;
         }
         fn_801A2CF0(Manager951B4(0xA8), M2C_FIELD(p, s32 *, 0), 0, M2C_FIELD(p, f32 *, 4));
@@ -1078,7 +1078,7 @@ void fn_8018A8E0(void *arg0) {
         } else if(!(((Obj804053F0 *)arg0)->f48&0x11))
             fn_801A0C20(M2C_FIELD(Manager951B4(0x9C),s32*,0x48),0x27,0,1,-1,0.0f);
         mgr4=((Obj804053F0 *)arg0)->f4C;
-        effect2=(u8*)fn_801B3700(((Obj804053F0 *)arg0)->f4C,Actor_SubResource(mgr4,0x25),0x28A3,0); effect2 = (u8 *)(u32)effect2;
+        effect2=(u8*)fn_801B3700(((Obj804053F0 *)arg0)->f4C,Actor_SubResource(mgr4,0x25),0x28A3,0); effect2 = (u8 *)(u32)effect2; /* hack: the second definition keeps this value its own variable web (register allocation); no natural form found */
         p=(void*)Manager951B4(0xB4);
         ready2=M2C_FIELD(lbl_8056FFBC,s32*,0x2F74)==0;
         if(p && lbl_8056FFD0) fn_801A2734((void*)lbl_8056FFD0,0x5E,30.0f);
@@ -1168,7 +1168,7 @@ void fn_8018C038(void *arg0) {
 extern void *lbl_8056FFC8;
 
 s32 fn_8036AF70(s32);
-register f32 base;
+f32 base;
 f32 delta;
 f32 current;
 f32 value;
@@ -1262,7 +1262,7 @@ s32 fn_8018C2FC(Obj804053F0 *arg0, s32 arg1) {
     return 1;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 s32 fn_8018C398(Obj804053F0 *arg0, s32 arg1);
 s32 fn_8018C398(Obj804053F0 *arg0, s32 arg1) {
 s32 fn_801CCFB4(void *,u32);

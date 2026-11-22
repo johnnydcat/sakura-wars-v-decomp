@@ -50,7 +50,7 @@ struct DelObj801F4 {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-#pragma opt_strength_reduction off
+#pragma opt_strength_reduction off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma opt_common_subs off
 extern "C" s32 fn_801FC2E4(void *, s32);
 extern "C" void fn_800179FC(void *, const char *, ...);
@@ -178,7 +178,7 @@ extern "C" void *fn_801FB1C8(Obj80409D10 *arg0, s32 arg1) {
 #pragma cplusplus reset
 #pragma opt_common_subs reset
 #pragma cplusplus reset
-#pragma opt_propagation off
+#pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_801FB304(Obj80409D10 *arg0) {
 void *fn_8000D760(s32);void *fn_8001787C(s32);void *fn_80010E2C(s32,s32);
 void fn_800179FC(void*,const char*,...);
@@ -349,7 +349,7 @@ result=fn_80095D1C(0x1013);if(result){fn_801E1258(result,2);fn_801E1318(result,0
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_801FBC30(Obj80409D10 *arg0) {
  s32 fn_801E9438(s32,s32);
  void fn_8000CD34(s32,s32,s32);

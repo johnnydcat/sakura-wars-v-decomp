@@ -535,7 +535,7 @@ void fn_8015CCC0(Obj80402D58 *arg0) {
     }
 }
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void fn_8015CD40(void *arg0) {
 extern void *lbl_805709A0;

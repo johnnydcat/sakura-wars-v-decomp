@@ -195,7 +195,7 @@ if(zero!=M2C_FIELD(v,f32*,0x20)||zero!=M2C_FIELD(v,f32*,0x24)||zero!=M2C_FIELD(v
 else {M2C_FIELD(v,f32*,0)=M2C_FIELD(v,f32*,0x10);M2C_FIELD(v,f32*,4)=M2C_FIELD(v,f32*,0x14);M2C_FIELD(v,f32*,8)=M2C_FIELD(v,f32*,0x18);M2C_FIELD(v,f32*,12)=M2C_FIELD(v,f32*,0x1c);}
 i++;v+=0x30;
 dispatch:
-if(i==0)goto case0;
+if(i==0)goto case0; /* goto ladder: a switch compiles to a different compare sequence */
 if(i==1)goto case1;
 if(i==2)goto case2;
 break;
@@ -429,7 +429,7 @@ f32 fn_8039E128(f32);M2C_UNK fn_8039E528();M2C_UNK fn_8039E5C8(f32*,void*,f32*);
 f32 matrix[12];Vec4_8003EB0C position,offset,sum,temp;
 s32 tableOffset,vectorOffset,curveOffset;u32 i;f32 *data;f32 *point;void *handle;
 f32 one=1.0f;
-for(i=0,tableOffset=0,vectorOffset=0,curveOffset=0;i<M2C_FIELD(arg0,volatile u32*,0x64);tableOffset+=4,vectorOffset+=16,curveOffset+=0x58,i++){
+for(i=0,tableOffset=0,vectorOffset=0,curveOffset=0;i<M2C_FIELD(arg0,volatile u32*,0x64);tableOffset+=4,vectorOffset+=16,curveOffset+=0x58,i++){ /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 point=(f32*)((u8*)arg0->f68+vectorOffset);
 data=M2C_FIELD(M2C_FIELD(M2C_FIELD((void*)arg0->f2C->f30,u8**,4),void**,tableOffset),f32**,4);
 if(arg2){

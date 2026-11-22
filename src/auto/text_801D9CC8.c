@@ -474,7 +474,7 @@ void fn_801DA690(void *arg0) {
 }
 
 #pragma cplusplus on
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 extern "C" void fn_801DA6D0(Obj80408060 *obj) {
 s32 fn_80095D1C(s32);void fn_800943B0(s32,s32,void*);M2C_UNK fn_8009429C(void*,s32*);
 s32 fn_80096D40(s32,s32,void*);M2C_UNK fn_80096DC8(s32,s32,s32*,s32*);M2C_UNK fn_80096EF0(s32,s32,void*,void*,void*,void*);
@@ -550,7 +550,7 @@ void *lbl_80408060[0x4] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)fn_8
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 
-#pragma opt_propagation off
+#pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_801DB0DC(void *arg0, s32 arg1) {
     s32 fn_80096D40(s32,s32,void *);
     M2C_UNK fn_80096C94(s32);
