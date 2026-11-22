@@ -83,6 +83,18 @@ struct VChild {
 };
 #pragma cplusplus off
 
+/* .rodata 0x803C96B0: the file's strings (one string-table object, read by offset) */
+__declspec(section ".rodata") char lbl_803C96B0[0x78] =
+    "Fail Save to Memory" "\0"
+    "Suspend" "\0"
+    "\222\206\222f\203f\201[\203^\202\314\203o\201[\203W\203\207\203\223\202\252//\203X\203N\203\212\203v\203g\202\306\210\352\222v\202\265\202\334\202\271\202\361\201B//\215\304\212J\202\305\202\253\202\334\202\271\202\361\202\305\202\265\202\275\201B" "\0"
+    "Fail Save" "\0"
+    "" "\0"
+    "" "\0"
+    "" "\0"
+    "" "\0"
+    "";
+
 void *fn_80213264(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
     void fn_80213328(void *);

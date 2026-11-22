@@ -1,5 +1,17 @@
 /* Functions from 0x801FE5A8 to 0x801FF168, found by decomp-toolkit. */
 #include "common.h"
+/* the file's name table (.bss 0x8044BB58), defined with its static initialiser below */
+typedef struct {
+    char *name;
+    s32 id;
+    s32 flag;
+} NameEntry;
+
+typedef struct {
+    NameEntry e[7];
+    s32 unk54;
+} NameEntryTable;
+extern NameEntryTable lbl_8044BB58;
 extern void *lbl_80409E90[];
 extern void fn_800074F8();
 extern void fn_803ABC64();
@@ -70,7 +82,6 @@ extern "C" s32 fn_80010730(void);
 extern "C" M2C_UNK fn_8000ECA8(const char *, ...);
 extern "C" void *fn_801FE5A8(void *arg0) {
     
-    extern u8 lbl_8044BB58[];
     extern s32 lbl_80570020;
     extern s32 lbl_80570024;
     extern s32 lbl_80570028;
@@ -127,7 +138,7 @@ extern "C" void *fn_801FE5A8(void *arg0) {
     if (obj != NULL) obj = fn_80064CAC(obj, grp, 7, lbl_803C8DD8 + 0xB3, lbl_803C8DD8 + 0xBF, 0, 1, fn_80010730(), 1, 0);
     M2C_FIELD(arg0, void **, 0x50) = obj;
     p = fn_8001787C(0x140);
-    if (p != NULL) p = fn_80065364(p, grp, 8, lbl_803C8DD8 + 0xC2, lbl_8044BB58, 7, 1);
+    if (p != NULL) p = fn_80065364(p, grp, 8, lbl_803C8DD8 + 0xC2, (u8 *)&lbl_8044BB58, 7, 1);
     M2C_FIELD(arg0, void **, 0x54) = p;
     p = fn_8001787C(0x140);
     if (p != NULL) p = fn_800659C0(p, grp, 9, lbl_803C8DD8 + 0xCD, 0, 1);
@@ -326,3 +337,58 @@ void fn_801FF164(void) {
 
 }
 
+/* ---- functions from auto/text_801FF168.c (same original file: merged) ---- */
+/* pragma state as at the start of a file: the first half leaves pragma stacks set, and this half resets more than it sets */
+NameEntryTable lbl_8044BB58;
+#define lbl_8044BB58 lbl_8044BB58.e
+
+static inline void NameEntry_init(char *name, s32 id, s32 flag, NameEntry *e) {
+    e->name = name;
+    e->id = id;
+    e->flag = flag;
+}
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma opt_propagation off
+#pragma global_optimizer off
+#pragma global_optimizer on
+void fn_801FF168(void)
+{
+  extern char lbl_803C8DD8[];
+  char *s = lbl_803C8DD8;
+  char *n0 = s + 0x1b3;
+  char *n1 = s + 0x1bb;
+  char *n2 = s + 0x1c3;
+  char *n3 = s + 0x1cb;
+  char *n4 = s + 0x1d3;
+  char *n5 = s + 0x1db;
+  char *n6 = s + 0x1e3;
+
+  lbl_8044BB58[0].name = n0;
+  lbl_8044BB58[1].name = n1;
+  lbl_8044BB58[0].id = 1;
+  lbl_8044BB58[0].flag = 1;
+  lbl_8044BB58[1].name = n1;
+  lbl_8044BB58[1].id = 2;
+  lbl_8044BB58[1].flag = 1;
+  lbl_8044BB58[2].name = n2;
+  lbl_8044BB58[2].id = 3;
+  lbl_8044BB58[2].flag = 1;
+  lbl_8044BB58[3].name = n3;
+  lbl_8044BB58[3].id = 4;
+  lbl_8044BB58[3].flag = 1;
+  lbl_8044BB58[4].name = n4;
+  lbl_8044BB58[4].id = 5;
+  lbl_8044BB58[4].flag = 1;
+  lbl_8044BB58[5].name = n5;
+  lbl_8044BB58[5].id = 6;
+  lbl_8044BB58[5].flag = 1;
+  lbl_8044BB58[6].name = n6;
+  lbl_8044BB58[6].id = 7;
+  lbl_8044BB58[6].flag = 1;
+}
+#pragma global_optimizer off
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B3178)(void) = (void (*)(void))fn_801FF168;
+#pragma force_active reset

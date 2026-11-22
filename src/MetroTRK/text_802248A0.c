@@ -483,6 +483,10 @@ void fn_80224890(void);
 
 void fn_80224898(void);
 
+/* .bss 0x8044C030-0x8044C550: the receive buffer and its circle buffer */
+u8 lbl_8044C030[0x500] = {0};
+u8 lbl_8044C530[0x20] = {0};
+
 s32 gdev_cc_initialize(void) {
     void fn_802148B4(void);
     void fn_80224B5C(void *, s32, s32);

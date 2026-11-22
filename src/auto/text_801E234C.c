@@ -1,5 +1,6 @@
-/* Functions from 0x801E234C to 0x801E4214, a part of text_801E0474.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x801E234C to 0x801E40BC, a part of text_801E234C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern const f32 lbl_80573F08, lbl_80573F0C, lbl_80573F10, lbl_80573F14, lbl_80573F18, lbl_80573F1C, lbl_80573F20, lbl_80573F24, lbl_80573F28, lbl_80573F2C, lbl_80573F30, lbl_80573F34, lbl_80573F38, lbl_80573F3C, lbl_80573F40, lbl_80573F44, lbl_80573F48, lbl_80573F4C, lbl_80573F50, lbl_80573F54, lbl_80573F58, lbl_80573F5C, lbl_80573F60, lbl_80573F64, lbl_80573F68, lbl_80573F6C, lbl_80573F70, lbl_80573F74, lbl_80573F78, lbl_80573F7C, lbl_80573F80, lbl_80573F84, lbl_80573F88, lbl_80573F8C, lbl_80573F90, lbl_80573F94, lbl_80573F98, lbl_80573F9C, lbl_80573FA0, lbl_80573FA4, lbl_80573FA8, lbl_80573FAC, lbl_80573FB0, lbl_80573FB4, lbl_80573FB8, lbl_80573FBC, lbl_80573FC0, lbl_80573FC4, lbl_80573FC8, lbl_80573FCC, lbl_80573FD0, lbl_80573FD4, lbl_80573FD8, lbl_80573FDC, lbl_80573FE0, lbl_80573FE4, lbl_80573FE8, lbl_80573FEC, lbl_80573FF0, lbl_80573FF4, lbl_80573FF8, lbl_80573FFC, lbl_80574000, lbl_80574004, lbl_80574008, lbl_8057400C, lbl_80574010, lbl_80574014, lbl_80574018, lbl_8057401C, lbl_80574020, lbl_80574024, lbl_80574028, lbl_8057402C, lbl_80574030, lbl_80574034, lbl_80574038, lbl_8057403C, lbl_80574040, lbl_80574044, lbl_80574048, lbl_8057404C, lbl_80574050, lbl_80574054, lbl_80574058, lbl_8057405C, lbl_80574060, lbl_80574064, lbl_80574068, lbl_8057406C, lbl_80574070, lbl_80574074, lbl_80574078, lbl_8057407C, lbl_80574080, lbl_80574084, lbl_80574088, lbl_8057408C, lbl_80574090, lbl_80574094, lbl_80574098, lbl_8057409C, lbl_805740A0, lbl_805740A4, lbl_805740A8, lbl_805740AC, lbl_805740B0, lbl_805740B4, lbl_805740B8, lbl_805740BC, lbl_805740C0, lbl_805740C4, lbl_805740C8, lbl_805740CC, lbl_805740D0, lbl_805740D4, lbl_805740D8, lbl_805740DC, lbl_805740E0, lbl_805740E4, lbl_805740E8, lbl_805740EC, lbl_805740F0, lbl_805740F4, lbl_805740F8, lbl_805740FC, lbl_80574100, lbl_80574104, lbl_80574108, lbl_8057410C, lbl_80574110, lbl_80574114, lbl_80574118, lbl_8057411C, lbl_80574120, lbl_80574124, lbl_80574128, lbl_8057412C, lbl_80574130, lbl_80574134, lbl_80574138, lbl_8057413C, lbl_80574140, lbl_80574144, lbl_80574148, lbl_8057414C, lbl_80574150, lbl_80574154, lbl_80574158, lbl_8057415C, lbl_80574160, lbl_80574164, lbl_80574168, lbl_8057416C, lbl_80574170, lbl_80574174, lbl_80574178, lbl_8057417C, lbl_80574180, lbl_80574184, lbl_80574188, lbl_8057418C, lbl_80574190, lbl_80574194, lbl_80574198, lbl_8057419C, lbl_805741A0, lbl_805741A4, lbl_805741A8, lbl_805741AC, lbl_805741B0, lbl_805741B4, lbl_805741B8, lbl_805741BC, lbl_805741C0, lbl_805741C4, lbl_805741C8, lbl_805741CC, lbl_805741D0;
 #pragma readonly_strings on
 #pragma pool_strings on
 extern const f32 lbl_80573F24, lbl_80573F34, lbl_80573F54, lbl_80573F6C, lbl_8057411C, lbl_80574124, lbl_8057412C, lbl_805741A4, lbl_805741D8;
@@ -291,8 +292,8 @@ void * fn_801E234C(void *arg0, s32 arg1);
 void *fn_801E234C(void *arg0, s32 arg1) {
     M2C_UNK fn_800177E8(void *);
     
-    extern const f32 lbl_80573F08;
-    extern const f32 lbl_80573F0C;
+    
+    
 
     fn_800177E8(arg0);
     M2C_FIELD(arg0, void **, 0x10) = lbl_80408820;
@@ -377,7 +378,7 @@ void fn_801E2520(void *arg0) {
     void *fn_8037E314(void *, char *, s32);
     
     
-    extern const f32 lbl_80573F0C, lbl_80573F10, lbl_80573F14, lbl_80573F18, lbl_80573F1C;
+    
     M2C_UNK pos[4];
     void *p;
 
@@ -595,7 +596,7 @@ void fn_800B15F8(void *,void *);
 void fn_800B167C(void *,void *);
 void fn_800B0EC8(void *);
 f32 fn_80381588(s32);
-extern const f32 lbl_80573F0C;
+
 void fn_801E2B7C(void *);
 void *p;
 if(M2C_FIELD(arg0,s32*,0x78)==1){M2C_FIELD(arg0,s32*,0x9C)=-1;fn_801E2B7C(arg0);}
@@ -632,7 +633,7 @@ void fn_801E2B7C(void *arg0) {
     M2C_UNK fn_801E3FBC(void *, M2C_UNK *);
     void fn_801E68A0(s32, M2C_UNK *);
     void fn_801E7A54(s32);
-    extern const f32 lbl_80573F54;
+    
     M2C_UNK sp8;
     s32 temp_r0;
     void *temp_r3;
@@ -708,9 +709,9 @@ void fn_801E2CC8(void *arg0) {
     } Self;
     M2C_UNK fn_8037EB04(void *, void *, void *, void *, f32);
     void fn_801E80CC(void *);
-    extern const f32 lbl_80573F0C;
-    extern const f32 lbl_80573F54;
-    extern f32 lbl_80573F70;
+    
+    
+    
     Self *self = arg0;
 
     if (self->unk74 == -1 || self->unk74 == 6) {
@@ -739,23 +740,7 @@ void fn_801E2D8C(void *arg0, s32 arg1) {
     M2C_UNK fn_803A1240(void *, void *, void *);
     M2C_UNK fn_803A11D0(void *, void *, void *);
     M2C_UNK fn_803A12B0(void *, void *, f32);
-    extern const f32 lbl_80573F08, lbl_80573F0C, lbl_80573F10, lbl_80573F14, lbl_80573F1C, lbl_80573F24,
-        lbl_80573F30, lbl_80573F38, lbl_80573F40, lbl_80573F44, lbl_80573F48, lbl_80573F4C, lbl_80573F50,
-        lbl_80573F58, lbl_80573F5C, lbl_80573F6C, lbl_80573F74, lbl_80573F78, lbl_80573F7C, lbl_80573F80,
-        lbl_80573F84, lbl_80573F88, lbl_80573F8C, lbl_80573F90, lbl_80573F94, lbl_80573F98, lbl_80573F9C,
-        lbl_80573FA0, lbl_80573FA4, lbl_80573FA8, lbl_80573FAC, lbl_80573FB0, lbl_80573FB4, lbl_80573FB8,
-        lbl_80573FBC, lbl_80573FC0, lbl_80573FC4, lbl_80573FC8, lbl_80573FCC, lbl_80573FD0, lbl_80573FD4,
-        lbl_80573FD8, lbl_80573FDC, lbl_80573FE0, lbl_80573FE4, lbl_80573FE8, lbl_80573FEC, lbl_80573FF0,
-        lbl_80573FF4, lbl_80573FF8, lbl_80573FFC, lbl_80574000, lbl_80574004, lbl_80574008, lbl_8057400C,
-        lbl_80574010, lbl_80574014, lbl_80574018, lbl_8057401C, lbl_80574020, lbl_80574024, lbl_80574028,
-        lbl_8057402C, lbl_80574030, lbl_80574034, lbl_80574038, lbl_8057403C, lbl_80574040, lbl_80574044,
-        lbl_80574048, lbl_8057404C, lbl_80574050, lbl_80574054, lbl_80574058, lbl_8057405C, lbl_80574060,
-        lbl_80574064, lbl_80574068, lbl_8057406C, lbl_80574070, lbl_80574074, lbl_80574078, lbl_8057407C,
-        lbl_80574080, lbl_80574084, lbl_80574088, lbl_8057408C, lbl_80574090, lbl_80574094, lbl_80574098,
-        lbl_8057409C, lbl_805740A0, lbl_805740A4, lbl_805740A8, lbl_805740AC, lbl_805740B0, lbl_805740B4,
-        lbl_805740B8, lbl_805740BC, lbl_805740C0, lbl_805740C4, lbl_805740C8, lbl_805740CC, lbl_805740D0,
-        lbl_805740D4, lbl_805740D8, lbl_805740DC, lbl_805740E0, lbl_805740E4, lbl_805740E8, lbl_805740EC,
-        lbl_805740F0, lbl_805740F4, lbl_805740F8, lbl_805740FC, lbl_80574100, lbl_80574104;
+    
     f32 pos[4];
     f32 delta[4];
     void *p;
@@ -825,37 +810,37 @@ void fn_801E2D8C(void *arg0, s32 arg1) {
 void fn_801E3710(void *arg0, M2C_UNK *arg1);
 #pragma cplusplus reset
 void fn_801E3710(void *arg0, M2C_UNK *arg1) {
- extern const f32 lbl_80573F24;
- extern const f32 lbl_80573F28;
- extern const f32 lbl_80573F60;
- extern const f32 lbl_80573F0C;
- extern const f32 lbl_80573F78;
- extern const f32 lbl_80573F3C;
- extern const f32 lbl_80573F6C;
- extern const f32 lbl_80573F14;
- extern const f32 lbl_80574108;
- extern const f32 lbl_80573F68;
- extern const f32 lbl_8057410C;
- extern const f32 lbl_80574110;
- extern const f32 lbl_80573F40;
- extern const f32 lbl_80574114;
- extern const f32 lbl_80574118;
- extern const f32 lbl_805740EC;
- extern const f32 lbl_8057411C;
- extern const f32 lbl_80574120;
- extern const f32 lbl_80573FF8;
- extern const f32 lbl_80574124;
- extern const f32 lbl_80574128;
- extern const f32 lbl_8057412C;
- extern const f32 lbl_80574130;
- extern const f32 lbl_80574134;
- extern const f32 lbl_80574138;
- extern const f32 lbl_8057413C;
- extern const f32 lbl_80574098;
- extern const f32 lbl_80574140;
- extern const f32 lbl_80574144;
- extern const f32 lbl_805740F4;
- extern const f32 lbl_80574148;
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
  f32 x,z,d;
  s32 state=M2C_FIELD(arg0,s32*,0x9C);
  if(state==0) goto state0;
@@ -898,36 +883,36 @@ state1:
 void fn_801E3944(void *arg0, M2C_UNK *arg1);
 #pragma cplusplus reset
 void fn_801E3944(void *arg0, M2C_UNK *arg1) {
-extern const f32 lbl_80573F08;
-extern const f32 lbl_80573F0C;
-extern const f32 lbl_80573F24;
-extern const f32 lbl_80573F30;
-extern const f32 lbl_80573F40;
-extern const f32 lbl_80573F60;
-extern const f32 lbl_80573F64;
-extern const f32 lbl_80573FFC;
-extern const f32 lbl_805740F4;
-extern const f32 lbl_8057410C;
-extern const f32 lbl_80574124;
-extern const f32 lbl_80574130;
-extern const f32 lbl_8057414C;
-extern const f32 lbl_80574150;
-extern const f32 lbl_80574154;
-extern const f32 lbl_80574158;
-extern const f32 lbl_8057415C;
-extern const f32 lbl_80574160;
-extern const f32 lbl_80574164;
-extern const f32 lbl_80574168;
-extern const f32 lbl_8057416C;
-extern const f32 lbl_80574170;
-extern const f32 lbl_80574174;
-extern const f32 lbl_80574178;
-extern const f32 lbl_8057417C;
-extern const f32 lbl_80574180;
-extern const f32 lbl_80574184;
-extern const f32 lbl_80574188;
-extern const f32 lbl_8057418C;
-extern const f32 lbl_80574190;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     f32 x,d;
     s32 temp_r0;
 
@@ -1044,23 +1029,23 @@ block_22:
 void fn_801E3BB4(void *arg0, s32 *arg1);
 #pragma cplusplus reset
 void fn_801E3BB4(void *arg0, s32 *arg1) {
-extern const f32 lbl_80574194;
-extern const f32 lbl_80574198;
-extern const f32 lbl_80573F58;
-extern const f32 lbl_805740F4;
-extern const f32 lbl_80573F0C;
-extern const f32 lbl_80573F08;
-extern const f32 lbl_80573FFC;
-extern const f32 lbl_805740A0;
-extern const f32 lbl_8057418C;
-extern const f32 lbl_80574118;
-extern const f32 lbl_80573F40;
-extern const f32 lbl_80573F6C;
-extern const f32 lbl_80573F20;
-extern const f32 lbl_80574148;
-extern const f32 lbl_8057419C;
-extern const f32 lbl_80573F54;
-extern const f32 lbl_805741A0;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
  f32 z, x;
  if (M2C_FIELD(arg0,s32*,0x9C)==1) goto state1;
 state0:
@@ -1104,41 +1089,41 @@ x=lbl_80573F54+x;
 void fn_801E3CD0(void *arg0, M2C_UNK *arg1);
 #pragma cplusplus reset
 void fn_801E3CD0(void *arg0, M2C_UNK *arg1) {
-extern const f32 lbl_80573F0C;
-extern const f32 lbl_80573F14;
-extern const f32 lbl_80573F2C;
-extern const f32 lbl_80573F48;
-extern const f32 lbl_80573F50;
-extern const f32 lbl_80573F54;
-extern const f32 lbl_80573F58;
-extern const f32 lbl_80573F6C;
-extern f32 lbl_80573F70;
-extern const f32 lbl_80573FF4;
-extern const f32 lbl_80573FF8;
-extern const f32 lbl_80574010;
-extern const f32 lbl_805740EC;
-extern const f32 lbl_805740F4;
-extern const f32 lbl_80574110;
-extern const f32 lbl_80574118;
-extern const f32 lbl_8057411C;
-extern const f32 lbl_80574124;
-extern const f32 lbl_8057412C;
-extern const f32 lbl_80574148;
-extern const f32 lbl_80574154;
-extern const f32 lbl_8057415C;
-extern const f32 lbl_80574190;
-extern const f32 lbl_80574198;
-extern const f32 lbl_805741A4;
-extern const f32 lbl_805741A8;
-extern const f32 lbl_805741AC;
-extern const f32 lbl_805741B0;
-extern const f32 lbl_805741B4;
-extern const f32 lbl_805741B8;
-extern const f32 lbl_805741BC;
-extern const f32 lbl_805741C0;
-extern const f32 lbl_805741C4;
-extern const f32 lbl_805741C8;
-extern const f32 lbl_805741CC;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
     f32 zero, base, z, y;
@@ -1287,20 +1272,20 @@ void fn_801E3F30(void *arg0, M2C_UNK *arg1) {
 M2C_UNK fn_801E3FBC(void *arg0, M2C_UNK *arg1);
 #pragma cplusplus reset
 M2C_UNK fn_801E3FBC(void *arg0, M2C_UNK *arg1) {
-    extern const f32 lbl_80573F0C;
-    extern const f32 lbl_80573F14;
-    extern const f32 lbl_80573F1C;
-    extern const f32 lbl_80573F54;
-    extern const f32 lbl_80573F60;
-    extern const f32 lbl_80573FF8;
-    extern const f32 lbl_8057410C;
-    extern const f32 lbl_80574114;
-    extern const f32 lbl_80574118;
-    extern const f32 lbl_80574124;
-    extern const f32 lbl_80574148;
-    extern const f32 lbl_80574194;
-    extern const f32 lbl_805741A8;
-    extern const f32 lbl_805741D0;
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
     f32 temp_f3;
     f32 temp_f4;
     f32 temp_f4_2;
@@ -1344,54 +1329,10 @@ M2C_UNK fn_801E3FBC(void *arg0, M2C_UNK *arg1) {
 #pragma cplusplus off
 void * fn_801E40BC(void *arg0, s32 arg1);
 #pragma cplusplus reset
-void *fn_801E40BC(void *arg0, s32 arg1) {
-    void *fn_8000D760(s32);
-    void fn_80354900(u64);
-    void fn_8035F18C(s32);
-    void fn_8035F19C(f32);
-    void *fn_8035F4FC(void *, s32);
-    void *fn_8036A7EC(void *, void *);
-    void *obj;
-
-    obj = fn_8000D760(0x98);
-    if (obj != NULL) {
-        obj = fn_8035F4FC(obj, arg1);
-    }
-    M2C_FIELD(arg0, void **, 0) = obj;
-    while (M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32 *, 0x90) != 0) {
-        fn_80354900(*(u32 *) 0x800000F8 / 4 / 1000000);
-    }
-    obj = fn_8000D760(0x150);
-    if (obj != NULL) {
-        obj = fn_8036A7EC(obj, M2C_FIELD(arg0, void **, 0));
-    }
-    M2C_FIELD(arg0, void **, 4) = obj;
-    fn_8035F18C(1);
-    fn_8035F19C(lbl_805741D8);
-    return arg0;
-}
+void * fn_801E40BC(void *arg0, s32 arg1);
 
 #pragma cplusplus on
-extern "C" void *fn_801E417C(void *arg0, s32 arg1) {
-    VChild *child;
-
-    if (arg0 != NULL) {
-        child = M2C_FIELD(arg0, VChild **, 4);
-        if (child != NULL) {
-            child->v3();
-            M2C_FIELD(arg0, void **, 4) = NULL;
-        }
-        child = M2C_FIELD(arg0, VChild **, 0);
-        if (child != NULL) {
-            child->v3();
-            M2C_FIELD(arg0, void **, 0) = NULL;
-        }
-        if (arg1 > 0) {
-            fn_8000D810(arg0);
-        }
-    }
-    return arg0;
-}
+extern "C" void * fn_801E417C(void *arg0, s32 arg1);
 #pragma cplusplus off
 
 void fn_801E4214(void *arg0);

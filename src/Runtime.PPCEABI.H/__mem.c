@@ -254,3 +254,15 @@ __declspec(section ".init") void* memset(void* dst, int val, unsigned long n) {
     __fill_mem(dst, val, n);
     return dst;
 }
+
+/* .text part of __mem.c (0x8021532C): the string length helper the .init routines' callers share
+   (weak in this game's symbols, like the SS decomp's __mem.c). */
+__declspec(weak) unsigned long strlen(const char *str) {
+    const unsigned char *p = (const unsigned char *)str - 1;
+    unsigned long len = -1;
+
+    do {
+        len++;
+    } while (*++p != 0);
+    return len;
+}

@@ -18,7 +18,11 @@ extern u32 lbl_80408440[0x10];
 #pragma pool_strings on
 typedef struct DrawQuad { u32 words[16]; } DrawQuad;
 typedef struct DrawRotation { s32 x, y; f32 z; s32 w; } DrawRotation;
-extern const DrawQuad lbl_803C57E0;
+/* .rodata 0x803C57E0: the menu quad (the rotation menu's name table lbl_803C5820 follows it, defined after its user) */
+const DrawQuad lbl_803C57E0 = {{
+    0x42F00000, 0x43160000, 0, 0xFF602000, 0x42F00000, 0x43910000, 0, 0xFF602000,
+    0x44020000, 0x43160000, 0, 0xFF602000, 0x44020000, 0x43910000, 0, 0xFF602000
+}};
 extern void *lbl_805709A0;
 
 
@@ -133,7 +137,7 @@ void fn_801DF114(void *arg0) {
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
 void fn_801DF164(void *arg0) {
-    extern u8 lbl_803C5820[];
+    extern void *lbl_803C5820[];
     s32 fn_80092B6C(s32, s32);
     void fn_8009429C(void *, s32 *);
     M2C_UNK fn_800943B0(s32, s32, s32 *);
@@ -218,6 +222,10 @@ const char lbl_80573E70[8] =
 const char lbl_80573E78[8] =
     "\201@\220\254\214\367\012";
 const char lbl_80573E80[8] = "\x91\xE5\x90\xAC\x8C\xF7";
+/* .rodata 0x803C5820 */
+__declspec(section ".rodata") void *lbl_803C5820[4] = {
+    (void *)lbl_80573E68, (void *)lbl_80573E70, (void *)lbl_80573E78, (void *)lbl_80573E80
+};
 
 /* the file's command table, vtable and PTMF constants with their static initialiser (was text_801DF368.c) */
 typedef struct { u32 a, b, c; } Ptmf_801DF368;

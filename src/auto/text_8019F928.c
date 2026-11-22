@@ -1,4 +1,4 @@
-/* Functions from 0x8019FD64 to 0x801A0478, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x8019F928 to 0x8019FB7C, a part of text_8019E8AC.c cut where an original source file begins (its data is first in its sections). */
 #pragma function_align 4
 #include "common.h"
 
@@ -2426,18 +2426,14 @@ extern "C" void fn_801974BC(void *arg0);
 
 #pragma cplusplus reset
 
-static void fn_80197728(void *arg0);
+void fn_80197728(void *arg0);
 
 #pragma global_optimizer on
 void fn_80197718(void *arg0, s32 arg1);
 #pragma global_optimizer reset
 
 #pragma dont_inline on
-static void fn_80197728(void *arg0) {
-    M2C_UNK fn_801B3A84(s32, M2C_UNK);
-    M2C_FIELD(arg0, s32 *, 0x60) = 1;
-    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x2A94);
-}
+void fn_80197728(void *arg0);
 #pragma dont_inline off
 
 s32 fn_8019773C(void *arg0);
@@ -3139,28 +3135,80 @@ void fn_8019E8A4(s32 arg0, s32 arg1);
 #pragma cplusplus off
 void * fn_8019E8AC(void *arg0);
 #pragma cplusplus reset
+void fn_8019E91C(void *arg0);
+void fn_8019E960(void *arg0);
+void fn_8019EA28(void *arg0);
+void *fn_8019F038(void *arg0, s32 arg1);
+void *fn_8019F0FC(void *arg0, s32 arg1);
+void fn_8019F978(void *arg0);
+void fn_8019F990(void *arg0);
+void fn_8019F9F4(u8 *p);
+void fn_8019FB7C(void *arg0);
+void * fn_8019FCAC(void *arg0, s32 arg1);
+extern void fn_803ABC64();
+extern void fn_803ABC6C();
+extern void fn_803ABC70();
+extern void fn_803ABC74();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+extern void *lbl_80406140[14];  /* 0x80406140 size 0x38 */
+extern void *lbl_80406178[4];  /* 0x80406178 size 0x10 */
+void *lbl_80406188[14] = {
+    0, 0, &fn_8019FCAC, &fn_803ABC60,
+    &fn_803ABC64, &fn_8019F990, &fn_803ABC6C, &fn_8019F9F4,
+    &fn_803ABC74, &fn_8019FB7C, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_8019F978
+};  /* 0x80406188 size 0x38 */
+
+#pragma cplusplus off
+void * fn_8019E8AC(void *arg0);
+#pragma cplusplus reset
 void * fn_8019E8AC(void *arg0);
 
 #pragma cplusplus off
 void fn_8019E91C(void *arg0);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_8019E91C(void *arg0);
+#pragma cplusplus reset
 void fn_8019E91C(void *arg0);
 
 #pragma cplusplus off
 void fn_8019E960(void *arg0);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_8019E960(void *arg0);
+#pragma cplusplus reset
 void fn_8019E960(void *arg0);
 
 #pragma cplusplus off
 void fn_8019EA28(void *arg0);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_8019EA28(void *arg0);
+#pragma cplusplus reset
 void fn_8019EA28(void *arg0);
 
 #pragma cplusplus off
+void fn_8019ECE0(void *arg0, s32 arg1, s32 arg2, f32 farg0);
+#pragma cplusplus reset
+#pragma cplusplus off
+void fn_8019ECE0(void *arg0, s32 arg1, s32 arg2, f32 farg0);
+#pragma cplusplus reset
+void fn_8019ECE0(void *arg0, s32 arg1, s32 arg2, f32 farg0);
+
+#pragma cplusplus off
+void fn_8019EE44(void *arg0);
+#pragma cplusplus reset
+#pragma cplusplus off
 void fn_8019EE44(void *arg0);
 #pragma cplusplus reset
 void fn_8019EE44(void *arg0);
 
+#pragma cplusplus off
+void fn_8019EEA4(void *arg0);
+#pragma cplusplus reset
 #pragma cplusplus off
 void fn_8019EEA4(void *arg0);
 #pragma cplusplus reset
@@ -3169,137 +3217,254 @@ void fn_8019EEA4(void *arg0);
 #pragma cplusplus off
 void fn_8019EEBC(void *arg0);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_8019EEBC(void *arg0);
+#pragma cplusplus reset
 void fn_8019EEBC(void *arg0);
 
 #pragma cplusplus off
 void fn_8019EED4(void *arg0, f32 farg0);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_8019EED4(void *arg0, f32 farg0);
+#pragma cplusplus reset
 void fn_8019EED4(void *arg0, f32 farg0);
 
 #pragma cplusplus off
 void fn_8019EF2C(void *arg0, s32 arg1, f32 farg0);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_8019EF2C(void *arg0, s32 arg1, f32 farg0);
+#pragma cplusplus reset
 void fn_8019EF2C(void *arg0, s32 arg1, f32 farg0);
 
 #pragma cplusplus off
 void fn_8019EF7C(s32 arg0);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_8019EF7C(s32 arg0);
+#pragma cplusplus reset
 void fn_8019EF7C(s32 arg0);
 
 #pragma cplusplus off
 void fn_8019EF80(s32 arg0);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_8019EF80(s32 arg0);
+#pragma cplusplus reset
 void fn_8019EF80(s32 arg0);
 
 #pragma cplusplus off
 s32 fn_8019EF84(void *arg0);
 #pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_8019EF84(void *arg0);
+#pragma cplusplus reset
 s32 fn_8019EF84(void *arg0);
 
 #pragma cplusplus off
 s32 fn_8019EFE4(void *arg0);
 #pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_8019EFE4(void *arg0);
+#pragma cplusplus reset
 s32 fn_8019EFE4(void *arg0);
 
 #pragma cplusplus off
 void * fn_8019F038(void *arg0, s32 arg1);
 #pragma cplusplus reset
+#pragma cplusplus off
+void * fn_8019F038(void *arg0, s32 arg1);
+#pragma cplusplus reset
 void * fn_8019F038(void *arg0, s32 arg1);
 
 #pragma cplusplus off
 void * fn_8019F090(void *arg0);
 #pragma cplusplus reset
+#pragma cplusplus off
+void * fn_8019F090(void *arg0);
+#pragma cplusplus reset
 void * fn_8019F090(void *arg0);
 
 #pragma cplusplus off
 void * fn_8019F0FC(void *arg0, s32 arg1);
 #pragma cplusplus reset
+#pragma cplusplus off
+void * fn_8019F0FC(void *arg0, s32 arg1);
+#pragma cplusplus reset
 void * fn_8019F0FC(void *arg0, s32 arg1);
 
 #pragma cplusplus off
 s32 fn_8019F184(void);
 #pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_8019F184(void);
+#pragma cplusplus reset
 s32 fn_8019F184(void);
 
 #pragma cplusplus off
 s32 fn_8019F1A4(void *arg0, u32 arg1);
 #pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_8019F1A4(void *arg0, u32 arg1);
+#pragma cplusplus reset
 s32 fn_8019F1A4(void *arg0, u32 arg1);
 
 #pragma cplusplus off
 s32 fn_8019F208(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_8019F208(void *arg0, s32 arg1, s32 arg2);
+#pragma cplusplus reset
 s32 fn_8019F208(void *arg0, s32 arg1, s32 arg2);
 
 #pragma cplusplus off
 s32 fn_8019F284(void *arg0, s32 arg1);
 #pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_8019F284(void *arg0, s32 arg1);
+#pragma cplusplus reset
 s32 fn_8019F284(void *arg0, s32 arg1);
 
 #pragma cplusplus off
 void * fn_8019F2E8(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
+#pragma cplusplus off
+void * fn_8019F2E8(void *arg0, s32 arg1, s32 arg2);
+#pragma cplusplus reset
 void * fn_8019F2E8(void *arg0, s32 arg1, s32 arg2);
 
 #pragma cplusplus off
 s32 fn_8019F364(void *arg0, s32 arg1);
 #pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_8019F364(void *arg0, s32 arg1);
+#pragma cplusplus reset
 s32 fn_8019F364(void *arg0, s32 arg1);
 
 #pragma cplusplus off
 s32 fn_8019F3BC(void *arg0, s32 arg1);
 #pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_8019F3BC(void *arg0, s32 arg1);
+#pragma cplusplus reset
 s32 fn_8019F3BC(void *arg0, s32 arg1);
 
 #pragma cplusplus off
 s32 fn_8019F464(void *arg0, u32 arg1);
 #pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_8019F464(void *arg0, u32 arg1);
+#pragma cplusplus reset
 s32 fn_8019F464(void *arg0, u32 arg1);
 
 #pragma cplusplus off
 s32 fn_8019F4F0(void *arg0);
 #pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_8019F4F0(void *arg0);
+#pragma cplusplus reset
 s32 fn_8019F4F0(void *arg0);
 
 #pragma cplusplus off
 void fn_8019F588(s32 arg0, s32 arg1);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_8019F588(s32 arg0, s32 arg1);
+#pragma cplusplus reset
 void fn_8019F588(s32 arg0, s32 arg1);
 
 #pragma cplusplus off
 void * fn_8019F630(void *arg0, s32 arg1);
 #pragma cplusplus reset
+#pragma cplusplus off
+void * fn_8019F630(void *arg0, s32 arg1);
+#pragma cplusplus reset
 void * fn_8019F630(void *arg0, s32 arg1);
 
 #pragma cplusplus off
 s32 fn_8019F648(void *arg0, u32 arg1);
 #pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_8019F648(void *arg0, u32 arg1);
+#pragma cplusplus reset
 s32 fn_8019F648(void *arg0, u32 arg1);
 
 #pragma cplusplus off
 void fn_8019F690(s32 arg0, void *arg1, s32 *arg2);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_8019F690(s32 arg0, void *arg1, s32 *arg2);
+#pragma cplusplus reset
 void fn_8019F690(s32 arg0, void *arg1, s32 *arg2);
 
 #pragma cplusplus off
 s32 fn_8019F8C0(void *arg0);
 #pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_8019F8C0(void *arg0);
+#pragma cplusplus reset
 s32 fn_8019F8C0(void *arg0);
 
 #pragma cplusplus off
 void * fn_8019F928(void *arg0, s32 arg1);
 #pragma cplusplus reset
+#pragma cplusplus off
 void * fn_8019F928(void *arg0, s32 arg1);
+#pragma cplusplus reset
+#pragma cplusplus off
+void * fn_8019F928(void *arg0, s32 arg1);
+#pragma cplusplus reset
+void *fn_8019F928(void *arg0, s32 arg1) {
+    M2C_UNK fn_800177E8(void *, s32);
+    void fn_8037EEDC(void *, s32, s32);
+    
+    extern s32 lbl_8056FFC0;
+
+    fn_800177E8(arg0, arg1);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_80406188;
+    lbl_8056FFC0 = (s32) arg0;
+    fn_8037EEDC((u8 *) arg0 + 0x34, 0, 0x50);
+    return arg0;
+}
 
 #pragma cplusplus off
 void fn_8019F978(void *arg0);
 #pragma cplusplus reset
+#pragma cplusplus off
 void fn_8019F978(void *arg0);
+#pragma cplusplus reset
+#pragma cplusplus off
+void fn_8019F978(void *arg0);
+#pragma cplusplus reset
+void fn_8019F978(void *arg0) {
+    extern s32 lbl_8056FFC0;
+    lbl_8056FFC0 = 0;
+    M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) | 0x80000000);
+}
 
 #pragma cplusplus off
 void fn_8019F990(void *arg0);
 #pragma cplusplus reset
+#pragma cplusplus off
 void fn_8019F990(void *arg0);
+#pragma cplusplus reset
+#pragma cplusplus off
+void fn_8019F990(void *arg0);
+#pragma cplusplus reset
+void fn_8019F990(void *arg0) {
+    u32 fn_803A0C8C(f32, s32, u32);
+    u8 *p;
+    s32 i;
+
+    p = (u8 *) arg0 + 0x34;
+    for (i = 0; i < 4; i++) {
+        if (M2C_FIELD(p, u32 *, 0xC) != M2C_FIELD(p, u32 *, 0x10)) {
+            M2C_FIELD(p, u32 *, 0x10) = fn_803A0C8C(M2C_FIELD(p, f32 *, 0), M2C_FIELD(p, s32 *, 8), M2C_FIELD(p, u32 *, 0xC));
+        }
+        p += 0x14;
+    }
+}
 
 #pragma opt_propagation off
 static inline void DrawFade8019F9F4(u32 color, s32 i, f32 z)
@@ -3374,7 +3539,31 @@ static inline void DrawFade8019F9F4(u32 color, s32 i, f32 z)
 #pragma cplusplus off
 void fn_8019F9F4(u8 *p);
 #pragma cplusplus reset
+#pragma cplusplus off
 void fn_8019F9F4(u8 *p);
+#pragma cplusplus reset
+#pragma cplusplus off
+void fn_8019F9F4(u8 *p);
+#pragma cplusplus reset
+void fn_8019F9F4(u8 *p)
+{
+  M2C_UNK fn_8000FC28();
+  M2C_UNK fn_8000FC40();
+  
+  f32 z;
+  s32 i;
+  fn_8000FC28();
+  z = -1.0f;
+  for (i = 0; i < 4; i++, p += 0x14)
+  {
+    u32 color = M2C_FIELD(p, u32 *, 0x44);
+    if (color >> 24)
+    {
+      DrawFade8019F9F4(color, i, z);
+    }
+  }
+  fn_8000FC40();
+}
 #pragma opt_propagation reset
 #pragma cplusplus off
 void fn_8019FB7C(void *arg0);
@@ -3400,365 +3589,66 @@ M2C_UNK fn_8019FD04(s32 arg0);
 #pragma cplusplus off
 void * fn_8019FD64(void *arg0, s32 arg1);
 #pragma cplusplus reset
-extern void fn_800F0240();
-void fn_8019FE9C(void *arg0);
-void fn_801A0048(void *arg0);
-void fn_801A00E8(void);
-void fn_801A010C(void *arg0);
-void fn_801A030C(void);
-void fn_801A0330(void *arg0);
-void fn_801A03D4(void);
-void fn_801A0400(void);
-void fn_801A0404(void);
-M2C_UNK fn_801A0408(s32 arg0, s32 arg1);
-void fn_801A0470(s32 arg0, s32 arg1);
-extern void fn_803ABC80();
-extern void fn_803ABC88();
-void *lbl_804061C0[20] = {
-    0, 0, &fn_801A0408, &fn_801A0048,
-    &fn_801A00E8, &fn_801A010C, &fn_801A030C, &fn_801A0330,
-    &fn_801A03D4, &fn_801A0400, &fn_801A0404, &fn_803ABC80,
-    &fn_803ABC88, &fn_8019FE9C, 0, 0,
-    &fn_801A0470, &fn_8019A3D0, &fn_800F0240, 0
-};  /* 0x804061C0 size 0x50 */
-
-#pragma cplusplus off
 void * fn_8019FD64(void *arg0, s32 arg1);
-#pragma cplusplus reset
-void *fn_8019FD64(void *arg0, s32 arg1) {
-    M2C_UNK fn_800177E8(void *, s32);
-    void *fn_8001787C(s32);
-    M2C_UNK fn_8019A248(s32, s32);
-    M2C_UNK fn_8038C2A4(void);
-    void *fn_8019A444(void *, void *, void *);
-    void *fn_80187CF0(void *, void *, void *);
-    void *fn_800E15CC(void *, s32, s32);
-    M2C_UNK fn_8019AB38(void);
-    M2C_UNK fn_8019D96C(void);
-    
-    extern void *lbl_8044AE00[];
-    extern s32 lbl_8056FF6C;
-    
-    void *p;
-    u8 *base;
-
-    fn_800177E8(arg0, arg1);
-    fn_8019A248((s32)arg0 + 0x34, 0);
-    M2C_FIELD(arg0, void **, 0x10) = lbl_804061C0;
-    M2C_FIELD(arg0, void **, 0x34) = lbl_804061C0 + 14;
-    M2C_FIELD(arg0, s32 *, 0) = 0x544F5253;
-    fn_8038C2A4();
-    M2C_FIELD(arg0, s32 *, 0x48) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4C) = 0;
-    M2C_FIELD(arg0, f32 *, 0x50) = 1.0f;
-    M2C_FIELD(arg0, s32 *, 0x54) = 0;
-    M2C_FIELD(arg0, s32 *, 0x58) = 0;
-    M2C_FIELD(arg0, s32 *, 0x5C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x60) = 0;
-    M2C_FIELD(arg0, s32 *, 0x64) = 0;
-    M2C_FIELD(arg0, s32 *, 0x68) = 0;
-    M2C_FIELD(arg0, s32 *, 0x6C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x70) = 0;
-    M2C_FIELD(arg0, s32 *, 0x74) = 0;
-    M2C_FIELD(arg0, s32 *, 0x78) = 0;
-    p = fn_8001787C(0x80);
-    if (p) {
-        base = arg0;
-        if (arg0) base = (u8 *)arg0 + 0x34;
-        p = fn_8019A444(p, arg0, base);
-    }
-    M2C_FIELD(arg0, void **, 0x6C) = p;
-    p = fn_8001787C(0x98);
-    if (p) {
-        base = arg0;
-        if (arg0) base = (u8 *)arg0 + 0x34;
-        p = fn_80187CF0(p, arg0, base);
-    }
-    M2C_FIELD(arg0, void **, 0x70) = p;
-    p = fn_8001787C(0x54);
-    if (p) {
-        p = fn_800E15CC(p, arg1, 1);
-    }
-    M2C_FIELD(arg0, void **, 0x78) = p;
-    lbl_8044AE00[0] = p;
-    lbl_8056FF6C = 0;
-    fn_8019AB38();
-    fn_8019D96C();
-    return arg0;
-}
 #pragma global_optimizer reset
 #pragma cplusplus off
 void fn_8019FE9C(void *arg0);
 #pragma cplusplus reset
-#pragma cplusplus off
 void fn_8019FE9C(void *arg0);
-#pragma cplusplus reset
-void fn_8019FE9C(void *arg0) {
-    void fn_8019FEE4(void *);
-    M2C_UNK fn_80372EEC(const char *);
-    extern const char lbl_803C4968[];
-
-    fn_8019FEE4(arg0);
-    fn_8019AD44();
-    fn_80372EEC(lbl_803C4968);
-    M2C_FIELD(arg0, s32 *, 0x18) |= 0x80000000;
-}
 
 #pragma cplusplus on
-extern "C" void fn_8019FEE4(void *arg0) {
-extern void *lbl_8044AE00[];
-ActorVt *p;
-DelObj *owned;
-p=M2C_FIELD(arg0,ActorVt**,0x74);
-if(p) { p->v11(); M2C_FIELD(arg0,void**,0x74)=0; }
-p=M2C_FIELD(arg0,ActorVt**,0x70);
-if(p) { p->v11(); M2C_FIELD(arg0,void**,0x70)=0; }
-p=M2C_FIELD(arg0,ActorVt**,0x6c);
-if(p) { p->v11(); M2C_FIELD(arg0,void**,0x6c)=0; }
-p=M2C_FIELD(arg0,ActorVt**,0x5c);
-if(p) { p->v11(); M2C_FIELD(arg0,void**,0x5c)=0; }
-p=M2C_FIELD(arg0,ActorVt**,0x58);
-if(p) { p->v11(); M2C_FIELD(arg0,void**,0x58)=0; }
-p=M2C_FIELD(arg0,ActorVt**,0x64);
-if(p) { p->v11(); M2C_FIELD(arg0,void**,0x64)=0; }
-p=M2C_FIELD(arg0,ActorVt**,0x68);
-if(p) { p->v11(); M2C_FIELD(arg0,void**,0x68)=0; }
-owned=M2C_FIELD(arg0,DelObj**,0x78);
-if(owned) { delete owned; M2C_FIELD(arg0,void**,0x78)=0; }
-lbl_8044AE00[0]=0;
-fn_8019DB58();
-}
+extern "C" void fn_8019FEE4(void *arg0);
 #pragma cplusplus reset
 
 #pragma cplusplus off
 void fn_801A0048(void *arg0);
 #pragma cplusplus reset
-#pragma cplusplus off
 void fn_801A0048(void *arg0);
-#pragma cplusplus reset
-void fn_801A0048(void *arg0) {
-    M2C_UNK fn_8000FB90(M2C_UNK);
-    M2C_UNK fn_8000FC28();
-    void *fn_80095D1C(M2C_UNK);
-    s32 fn_802065C0();
-    M2C_UNK fn_80360E18(M2C_UNK);
-    M2C_UNK fn_80360E3C();
-    void *temp_r31;
-    void *temp_r3;
-
-    fn_8000FC28();
-    fn_8000FB90(1);
-    fn_80360E3C();
-    fn_80360E18(0xC);
-    temp_r31 = fn_80095D1C(0x1003);
-    temp_r3 = fn_80095D1C(0x1000);
-    if (((temp_r31 != NULL) && (M2C_FIELD(temp_r31, s32 *, 4) & 0x1000)) || ((temp_r3 != NULL) && (fn_802065C0() != 0))) {
-        M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) | 0xF00000);
-        return;
-    }
-    M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) & 0xFF0FFFFF);
-}
 
 #pragma cplusplus off
 void fn_801A00E8(void);
 #pragma cplusplus reset
-#pragma cplusplus off
 void fn_801A00E8(void);
-#pragma cplusplus reset
-void fn_801A00E8(void) {
-    M2C_UNK fn_80360EA0(void);
-    M2C_UNK fn_8000FC40(void);
-
-    fn_80360EA0();
-    fn_8000FC40();
-}
 
 #pragma cplusplus off
 void fn_801A010C(void *arg0);
 #pragma cplusplus reset
-#pragma cplusplus off
 void fn_801A010C(void *arg0);
-#pragma cplusplus reset
-void fn_801A010C(void *arg0) {
-M2C_UNK fn_8000FB90(s32);
-M2C_UNK fn_8000FC28(void);
-M2C_UNK fn_80360E3C(void);
-M2C_UNK fn_80360E18(s32);
-s32 fn_8008F638(void);
-void *fn_8001787C(s32);
-M2C_UNK fn_800177E8(void *,s32);
-void *fn_801A1A18(void *,s32,s32);
-void *fn_8019B438(void *,void *,void *);
-void *fn_8019E8AC();
-s32 state;
-void *obj,*sub,*child,*owner;
-u32 value;
-fn_8000FC28();fn_8000FB90(1);fn_80360E3C();fn_80360E18(12);
-state=M2C_FIELD(arg0,s32*,0x54);
-if(state==-1)goto idle;
-if(state==0)goto start;
-if(state==1)goto wait;
-if(state==2)goto advance;
-if(state==3)goto create;
-if(state==4)goto ready;
-if(state==5)goto update;
-return;
-idle:M2C_FIELD(arg0,s32*,0x54)=-1;return;
-start:fn_8019DFF8();M2C_FIELD(arg0,s32*,0x54)++;
-wait:if(fn_8008F638()!=0)return;
-M2C_FIELD(arg0,s32*,0x54)++;
-advance:M2C_FIELD(arg0,s32*,0x54)++;
-create:
-obj=fn_8001787C(0x50);
-if(obj){sub=arg0;if(arg0)sub=(u8*)arg0+0x34;obj=fn_801A1A18(obj,(s32)arg0,(s32)sub);}
-M2C_FIELD(arg0,void**,0x68)=obj;
-obj=fn_8001787C(0x34);
-if(obj)obj=(void*)fn_800177E8(obj,(s32)arg0);
-M2C_FIELD(arg0,void**,0x58)=obj;
-obj=fn_8001787C(0xBC);
-if(obj){sub=arg0;if(arg0)sub=(u8*)arg0+0x34;obj=fn_8019B438(obj,M2C_FIELD(arg0,void**,0x58),sub);}
-M2C_FIELD(arg0,void**,0x5C)=obj;
-obj=fn_8001787C(0x5C);
-if(obj)obj=fn_8019E8AC(obj,arg0);
-M2C_FIELD(arg0,void**,0x64)=obj;
-M2C_FIELD(arg0,s32*,0x54)++;
-ready:
-if(!(M2C_FIELD(M2C_FIELD(arg0,void**,0x5C),u32*,4)&0x20000000))return;
-child=M2C_FIELD(arg0,void**,0x78);
-M2C_FIELD(child,u32*,4)|=0x10000000;
-M2C_FIELD(arg0,s32*,0x54)++;
-update:
-child=M2C_FIELD(arg0,void**,0x78);
-value=M2C_FIELD(child,u32*,0x3C);
-if(value==1 && M2C_FIELD(child,s32*,0x40)==0){
-owner=M2C_FIELD(arg0,void**,0x68);
-M2C_FIELD(owner,u32*,0x18)|=0x0EF08000;
-M2C_FIELD(M2C_FIELD(arg0,void**,0x78),s32*,0x40)=1;
-}else if(value==0 && M2C_FIELD(child,u32*,0x40)==1){
-owner=M2C_FIELD(arg0,void**,0x68);
-M2C_FIELD(owner,u32*,0x18)&=0xF10F7FFF;
-M2C_FIELD(M2C_FIELD(arg0,void**,0x78),s32*,0x40)=0;
-}
-}
 
 #pragma cplusplus off
 void fn_801A030C(void);
 #pragma cplusplus reset
-#pragma cplusplus off
 void fn_801A030C(void);
-#pragma cplusplus reset
-void fn_801A030C(void) {
-    M2C_UNK fn_80360EA0(void);
-    M2C_UNK fn_8000FC40(void);
-
-    fn_80360EA0();
-    fn_8000FC40();
-}
 
 #pragma cplusplus off
 void fn_801A0330(void *arg0);
 #pragma cplusplus reset
-#pragma cplusplus off
 void fn_801A0330(void *arg0);
-#pragma cplusplus reset
-void fn_801A0330(void *arg0) {
-    s32 fn_8000F1B8();
-    M2C_UNK fn_8000FB90(M2C_UNK);
-    M2C_UNK fn_8000FC28();
-    M2C_UNK fn_80360E18(M2C_UNK);
-    M2C_UNK fn_80360E3C();
-    M2C_UNK fn_80363004(s32);
-    void fn_8039F0F0(f32, f32, const char *, ...);
-    extern const char lbl_803C2A58[];
-    extern s32 lbl_805709A0;
-    
-    
-    u32 temp_r0;
-
-    fn_8000FC28();
-    fn_8000FB90(1);
-    fn_80363004(lbl_805709A0);
-    fn_80360E3C();
-    fn_80360E18(0xC);
-    if ((fn_8000F1B8() != 0) && (M2C_FIELD(arg0, s32 *, 0x48) != 0)) {
-        temp_r0 = M2C_FIELD(arg0, u32 *, 0x4C) + 1;
-        M2C_FIELD(arg0, u32 *, 0x4C) = temp_r0;
-        if (temp_r0 < 0x1E) {
-            fn_8039F0F0(24.0f, 420.0f, lbl_803C2A58 + 0x2E);
-        } else if (temp_r0 > 0x3C) {
-            M2C_FIELD(arg0, u32 *, 0x4C) = 0;
-        }
-    }
-}
 
 #pragma cplusplus off
 void fn_801A03D4(void);
 #pragma cplusplus reset
-#pragma cplusplus off
 void fn_801A03D4(void);
-#pragma cplusplus reset
-void fn_801A03D4(void) {
-    M2C_UNK fn_8000FC40();
-    M2C_UNK fn_80360EA0();
-    M2C_UNK fn_80363074(s32);
-    extern s32 lbl_805709A0;
-
-    fn_80360EA0();
-    fn_80363074(lbl_805709A0);
-    fn_8000FC40();
-}
 
 #pragma cplusplus off
 void fn_801A0400(void);
 #pragma cplusplus reset
-#pragma cplusplus off
 void fn_801A0400(void);
-#pragma cplusplus reset
-void fn_801A0400(void) {
-
-}
 
 #pragma cplusplus off
 void fn_801A0404(void);
 #pragma cplusplus reset
-#pragma cplusplus off
 void fn_801A0404(void);
-#pragma cplusplus reset
-void fn_801A0404(void) {
-
-}
 
 #pragma cplusplus off
 M2C_UNK fn_801A0408(s32 arg0, s32 arg1);
 #pragma cplusplus reset
-#pragma cplusplus off
 M2C_UNK fn_801A0408(s32 arg0, s32 arg1);
-#pragma cplusplus reset
-M2C_UNK fn_801A0408(s32 arg0, s32 arg1) {
-    M2C_UNK fn_8019A2F0(void *, s32);
-    M2C_UNK fn_80017824(void *, s32);
-    M2C_UNK fn_80017884(void *);
-
-    if (arg0 != 0) {
-        fn_8019A2F0((char *) arg0 + 0x34, 0);
-        fn_80017824((void *) arg0, 0);
-        if (arg1 > 0) {
-            fn_80017884((void *) arg0);
-        }
-    }
-    return arg0;
-}
 
 #pragma cplusplus off
 void fn_801A0470(s32 arg0, s32 arg1);
 #pragma cplusplus reset
-#pragma cplusplus off
 void fn_801A0470(s32 arg0, s32 arg1);
-#pragma cplusplus reset
-void fn_801A0470(s32 arg0, s32 arg1) {
-    M2C_UNK fn_801A0408(s32, s32);
-    fn_801A0408(arg0 - 0x34, arg1);
-}
 
 #pragma cplusplus off
 s32 * fn_801A0478(s32 arg0, s32 *arg1);
@@ -7428,10 +7318,7 @@ M2C_UNK fn_801CC50C(void *arg0, s32 arg1, s32 *arg2);
 M2C_UNK fn_801CC50C(void *arg0, s32 arg1, s32 *arg2);
 #pragma use_lmw_stmw reset
 
-#pragma cplusplus off
-void fn_8019ECE0(void *arg0, s32 arg1, s32 arg2, f32 farg0);
-#pragma cplusplus reset
-void fn_8019ECE0(void *arg0, s32 arg1, s32 arg2, f32 farg0);
+
 
 #pragma cplusplus off
 s32 fn_801CC084(s32 arg0);
@@ -8005,5 +7892,5094 @@ extern "C" void fn_80188C68(void *arg0);
 typedef struct { s32 v[4]; } Q4;
 #pragma opt_common_subs off
 extern "C" void fn_8018F1C8(void *arg0);
+#pragma opt_common_subs reset
+#pragma cplusplus reset
+
+/* ---- functions from auto/text_8019FB7C.c (same original file: merged) ---- */
+/* pragma state as at the start of a file: the first half leaves pragma stacks set, and this half resets more than it sets */
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma opt_common_subs on
+#pragma opt_common_subs on
+#pragma scheduling on
+#pragma scheduling on
+#pragma scheduling on
+#pragma opt_dead_code on
+#pragma opt_dead_code on
+#pragma optimization_level 4
+#pragma optimization_level 4
+#pragma opt_propagation on
+#pragma opt_propagation on
+#pragma opt_propagation on
+#pragma opt_propagation on
+#pragma opt_propagation on
+#pragma opt_propagation on
+#pragma opt_propagation on
+#pragma opt_loop_invariants on
+#pragma opt_loop_invariants on
+#pragma opt_loop_invariants on
+#pragma opt_loop_invariants on
+#pragma opt_loop_invariants on
+#pragma opt_loop_invariants on
+#pragma opt_loop_invariants on
+#pragma opt_loop_invariants on
+#pragma opt_loop_invariants on
+#pragma peephole on
+#pragma peephole on
+
+
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+
+#pragma pop
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+
+#pragma pop
+
+#pragma push
+#pragma global_optimizer off
+#pragma dont_inline off
+
+#pragma pop
+
+#define SWCALL_801C9A28 fn_801C9A28
+
+#include "ActorSpawnVt.h"
+/* first declared in a C region of the file this was cut from: keeps C linkage */
+
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+
+#pragma pop
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma global_optimizer off
+
+#pragma global_optimizer reset
+
+#pragma cplusplus on
+
+#pragma push
+#pragma dont_inline off
+
+#pragma pop
+#pragma push
+#pragma dont_inline off
+#pragma global_optimizer off
+
+#pragma pop
+
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+
+#pragma pop
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma dont_inline off
+
+#pragma pop
+
+#pragma global_optimizer on
+#pragma opt_common_subs off
+
+#pragma opt_common_subs reset
+#pragma global_optimizer reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+
+#pragma push
+#pragma global_optimizer off
+
+#pragma pop
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma push
+#pragma auto_inline off
+
+#pragma pop
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma global_optimizer off
+
+#pragma global_optimizer reset
+
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma push
+#pragma opt_loop_invariants off
+
+#pragma pop
+
+#pragma scheduling 604
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma scheduling reset
+
+#pragma push
+#pragma auto_inline off
+
+#pragma pop
+
+#pragma cplusplus on
+
+#pragma cplusplus on
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma auto_inline off
+
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma dont_inline on
+
+#pragma cplusplus on
+
+#pragma dont_inline on
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+#pragma cplusplus reset
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma opt_lifetimes off
+
+#pragma opt_lifetimes reset
+
+#pragma pop
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma global_optimizer off
+
+#pragma global_optimizer reset
+#pragma use_lmw_stmw on
+#pragma cplusplus on
+
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw off
+#pragma global_optimizer off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer on
+#pragma dont_inline off
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma auto_inline off
+
+#pragma opt_strength_reduction off
+
+#pragma global_optimizer off
+
+#pragma global_optimizer reset
+
+#pragma push
+#pragma auto_inline off
+
+#pragma pop
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma cplusplus on
+
+#pragma global_optimizer off
+#pragma cplusplus on
+
+#pragma cplusplus reset
+#pragma global_optimizer reset
+
+#pragma cplusplus reset
+
+#pragma opt_dead_code off
+
+#pragma opt_dead_code reset
+
+#pragma use_lmw_stmw on
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma use_lmw_stmw reset
+
+#pragma optimization_level reset
+
+#pragma cplusplus on
+#pragma global_optimizer off
+
+#pragma global_optimizer reset
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus on
+#pragma global_optimizer off
+
+#pragma global_optimizer reset
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma exceptions off
+
+#pragma push
+#pragma global_optimizer off
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma pop
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw on
+#pragma cplusplus on
+
+#pragma cplusplus reset
+#pragma use_lmw_stmw reset
+
+#pragma push
+#pragma opt_common_subs off
+#pragma opt_pointer_aliasing off
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma pop
+
+#pragma global_optimizer off
+
+#pragma global_optimizer reset
+
+#pragma use_lmw_stmw on
+#pragma global_optimizer off
+
+#pragma global_optimizer reset
+#pragma use_lmw_stmw reset
+
+#pragma cplusplus on
+
+#pragma dont_inline on
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus reset
+
+#pragma global_optimizer off
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+
+#pragma global_optimizer reset
+
+#pragma global_optimizer off
+
+#pragma global_optimizer reset
+
+#pragma cplusplus reset
+#pragma cplusplus reset
+#pragma cplusplus reset
+#pragma cplusplus reset
+#pragma cplusplus reset
+#pragma global_optimizer off
+
+#pragma global_optimizer reset
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma dont_inline off
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+#pragma opt_dead_code off
+
+#pragma opt_dead_code reset
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma global_optimizer off
+
+#pragma global_optimizer reset
+
+#pragma global_optimizer off
+#pragma cplusplus on
+
+#pragma cplusplus reset
+#pragma global_optimizer reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma use_lmw_stmw on
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma use_lmw_stmw reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+#pragma opt_dead_code off
+
+#pragma opt_dead_code reset
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma push
+#pragma cplusplus off
+#pragma dont_inline off
+#pragma auto_inline on
+#pragma inline_depth 8
+
+#pragma pop
+
+#pragma push
+#pragma global_optimizer off
+
+#pragma pop
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma opt_propagation off
+
+#pragma pop
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma push
+#pragma global_optimizer off
+
+#pragma pop
+#pragma opt_common_subs off
+
+#pragma push
+#pragma cplusplus off
+
+#pragma pop
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+#pragma global_optimizer reset
+#pragma opt_common_subs reset
+#pragma opt_propagation reset
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
+#pragma push
+#pragma dont_inline off
+
+#pragma pop
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma cplusplus reset
+#pragma global_optimizer off
+#pragma opt_lifetimes off
+
+#pragma pop
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma cplusplus on
+#pragma opt_common_subs off
+
+#pragma opt_common_subs reset
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus on
+
+#pragma scheduling 750
+
+#pragma cplusplus reset
+#pragma cplusplus off
+#pragma opt_dead_code off
+
+#pragma opt_dead_code reset
+#pragma cplusplus reset
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma cplusplus reset
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw on
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma use_lmw_stmw reset
+
+#pragma cplusplus on
+
+#pragma push
+#pragma cplusplus reset
+#pragma dont_inline off
+#pragma global_optimizer off
+
+#pragma pop
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma dont_inline on
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma dont_inline off
+#pragma cplusplus off
+#pragma global_optimizer on
+
+#pragma global_optimizer reset
+#pragma cplusplus reset
+#pragma dont_inline reset
+
+#pragma cplusplus off
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma push
+#pragma global_optimizer off
+#pragma push
+#pragma opt_lifetimes off
+
+#pragma pop
+#pragma pop
+
+#pragma cplusplus on
+
+#pragma global_optimizer off
+
+#pragma global_optimizer reset
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus on
+
+#pragma global_optimizer off
+#pragma dont_inline off
+
+#pragma optimization_level 4
+#pragma global_optimizer off
+
+#pragma global_optimizer reset
+
+#pragma dont_inline off
+#pragma cplusplus reset
+#pragma dont_inline reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma push
+#pragma dont_inline off
+#pragma cplusplus off
+#pragma opt_propagation off
+#pragma opt_strength_reduction off
+
+#pragma cplusplus reset
+#pragma pop
+
+#pragma use_lmw_stmw on
+#pragma cplusplus on
+
+#pragma cplusplus reset
+#pragma use_lmw_stmw reset
+
+#pragma cplusplus reset
+
+#pragma global_optimizer on
+
+#pragma global_optimizer reset
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma push
+#pragma opt_common_subs off
+
+#pragma pop
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#define ACT M2C_FIELD(self, void **, 0x4C)
+#define F(p,o) M2C_FIELD(p,f32*,o)
+#define P(p,o) ((u8*)(p)+(o))
+#define DT (((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5C),u32*,0x18)&0x0ED00000)==0x0ED00000)?lbl_805734A4:F(lbl_8056FFC8,0x50))
+#define I(p,o) M2C_FIELD(p,s32*,o)
+#define U(p,o) M2C_FIELD(p,u32*,o)
+#define DIRTY(p) U(p,0xA4)|=0x02000000; U(p,0xB0)|=0x40;
+#undef DIRTY
+#undef I
+#undef U
+#undef ACT
+#undef F
+#undef P
+#undef DT
+
+#pragma global_optimizer off
+
+#pragma global_optimizer reset
+
+#pragma cplusplus reset
+#pragma opt_dead_code off
+
+#pragma opt_dead_code reset
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma opt_propagation reset
+#pragma opt_propagation reset
+#pragma opt_propagation reset
+#pragma opt_lifetimes on
+#pragma opt_propagation reset
+#pragma opt_propagation reset
+#pragma opt_propagation reset
+#pragma opt_lifetimes on
+#pragma push
+#pragma opt_propagation off
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma pop
+#pragma opt_propagation reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+#pragma global_optimizer off
+
+#pragma dont_inline on
+
+#pragma global_optimizer reset
+
+#pragma dont_inline off
+
+#pragma cplusplus reset
+#pragma global_optimizer off
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma global_optimizer reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma cplusplus on
+
+#pragma opt_common_subs off
+#pragma opt_lifetimes off
+
+#pragma opt_lifetimes reset
+#pragma opt_common_subs reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma opt_store_scheduling off
+
+#pragma opt_store_scheduling reset
+
+#pragma push
+#pragma auto_inline off
+
+#pragma pop
+
+#pragma cplusplus on
+#pragma push
+#pragma auto_inline off
+
+#pragma pop
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma opt_propagation off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+
+#pragma cplusplus on
+
+#pragma push
+#pragma auto_inline off
+
+#pragma dont_inline on
+#pragma pop
+#pragma push
+#pragma auto_inline off
+
+#pragma pop
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma dont_inline off
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma dont_inline off
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer reset
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma dont_inline off
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma auto_inline off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma dont_inline off
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma opt_common_subs off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma pop
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma dont_inline off
+
+#pragma push
+#pragma dont_inline on
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+#pragma use_lmw_stmw on
+#pragma global_optimizer off
+
+#pragma optimization_level reset
+#pragma dont_inline on
+#pragma use_lmw_stmw on
+#pragma global_optimizer on
+#pragma cplusplus on
+#pragma dont_inline off
+#pragma dont_inline off
+
+#pragma exceptions reset
+#pragma global_optimizer reset
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+#pragma dont_inline reset
+
+#pragma global_optimizer off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma opt_strength_reduction reset
+#pragma cplusplus reset
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+#pragma push
+#pragma dont_inline off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma opt_common_subs off
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma opt_common_subs reset
+#pragma global_optimizer on
+#pragma cplusplus on
+
+#pragma cplusplus reset
+#pragma global_optimizer reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma optimization_level 3
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma global_optimizer off
+
+#pragma global_optimizer reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma opt_propagation off
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma opt_propagation reset
+#pragma cplusplus off
+
+#pragma cplusplus reset
+#pragma cplusplus off
+
+#pragma cplusplus reset
+void fn_8019FB7C(void *arg0) {
+    extern void *lbl_8056FFC8;
+    
+    
+    u8 *e = (u8 *) arg0 + 0x34;
+    s32 i;
+    f32 v;
+    f32 var_f3;
+
+    for (i = 0; i < 4; e += 0x14, i++) {
+        var_f3 = ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000)
+                     ? 0.0f : M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
+        v = M2C_FIELD(e, f32 *, 4) * var_f3 + M2C_FIELD(e, f32 *, 0);
+        M2C_FIELD(e, f32 *, 0) = v;
+        if (v > 1.0f) {
+            M2C_FIELD(e, f32 *, 0) = 1.0f;
+            M2C_FIELD(e, f32 *, 4) = 0.0f;
+            M2C_FIELD(e, s32 *, 0x10) = M2C_FIELD(e, s32 *, 0xC);
+        }
+    }
+}
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+#pragma cplusplus off
+
+#pragma cplusplus reset
+void fn_8019FC44(s32 arg0, s32 arg1, f32 farg0) {
+    extern s32 lbl_8056FFC0;
+    
+    
+    
+    u8 *p;
+
+    if (lbl_8056FFC0 != 0) {
+        p = (u8 *) lbl_8056FFC0 + arg1 * 0x14;
+        if (farg0 <= 0.00100000005f) {
+            M2C_FIELD(p, f32 *, 0x34) = 1.0f;
+            M2C_FIELD(p, f32 *, 0x38) = 0.0f;
+            M2C_FIELD(p, s32 *, 0x3C) = arg0;
+            M2C_FIELD(p, s32 *, 0x40) = arg0;
+            M2C_FIELD(p, s32 *, 0x44) = arg0;
+            return;
+        }
+        M2C_FIELD(p, f32 *, 0x34) = 0.0f;
+        M2C_FIELD(p, f32 *, 0x38) = 1.0f / farg0;
+        M2C_FIELD(p, s32 *, 0x3C) = M2C_FIELD(p, s32 *, 0x44);
+        M2C_FIELD(p, s32 *, 0x40) = arg0;
+    }
+}
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+#pragma cplusplus off
+
+#pragma cplusplus reset
+void *fn_8019FCAC(void *arg0, s32 arg1) {
+    M2C_UNK fn_80017824(void *, s32);
+    M2C_UNK fn_80017884(void *);
+
+    if (arg0 != NULL) {
+        fn_80017824(arg0, 0);
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return arg0;
+}
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer reset
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer reset
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma dont_inline off
+#pragma auto_inline off
+
+#pragma push
+#pragma opt_common_subs off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+
+#pragma cplusplus on
+
+#pragma scheduling reset
+#pragma opt_lifetimes on
+#pragma push
+#pragma scheduling 750
+#pragma opt_common_subs off
+
+#pragma pop
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma dont_inline on
+#pragma use_lmw_stmw on
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw reset
+#pragma pop
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma dont_inline on
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma dont_inline on
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma dont_inline on
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma dont_inline on
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+
+#pragma pop
+
+#pragma pop
+
+#pragma pop
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma optimization_level 3
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+
+#pragma push
+#pragma dont_inline off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma scheduling 601
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma scheduling reset
+#pragma pop
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma dont_inline off
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+
+#pragma push
+#pragma dont_inline off
+
+#pragma pop
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma opt_common_subs off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus on
+
+#pragma global_optimizer on
+#pragma opt_strength_reduction off
+#pragma cplusplus on
+
+#pragma dont_inline on
+#pragma cplusplus reset
+#pragma opt_strength_reduction reset
+#pragma opt_strength_reduction off
+
+#pragma opt_strength_reduction reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma dont_inline off
+#pragma global_optimizer reset
+#pragma cplusplus on
+
+#pragma cplusplus on
+
+#pragma scheduling 750
+
+#pragma scheduling reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw on
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw reset
+
+#pragma dont_inline on
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma dont_inline off
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma dont_inline off
+#pragma global_optimizer off
+#pragma opt_common_subs off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma global_optimizer off
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma global_optimizer reset
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+#pragma push
+#pragma opt_propagation off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+
+#pragma cplusplus reset
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma opt_pointer_based_aliasing off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#include "ActorSpawnVt.h"
+
+#pragma use_lmw_stmw on
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw reset
+
+#pragma push
+#pragma dont_inline on
+#pragma opt_common_subs off
+
+#pragma pop
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma push
+#pragma opt_propagation off
+#pragma opt_common_subs off
+
+#pragma pop
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma opt_propagation off
+#pragma opt_common_subs off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma global_optimizer off
+
+#pragma global_optimizer reset
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma dont_inline off
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma global_optimizer off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer reset
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+
+#pragma global_optimizer off
+#pragma dont_inline off
+#pragma cplusplus reset
+#pragma global_optimizer off
+#pragma dont_inline off
+#pragma cplusplus reset
+#pragma opt_lifetimes off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma opt_lifetimes reset
+#pragma dont_inline reset
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw reset
+#pragma pop
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+
+#pragma pop
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw on
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma use_lmw_stmw reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma auto_inline off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw on
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw on
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw reset
+
+#pragma pop
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma auto_inline off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+
+#pragma pop
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma opt_loop_invariants reset
+#pragma opt_loop_invariants reset
+#pragma opt_loop_invariants reset
+#pragma opt_loop_invariants reset
+#pragma opt_loop_invariants reset
+#pragma opt_loop_invariants reset
+#pragma opt_loop_invariants reset
+#pragma opt_loop_invariants reset
+#pragma opt_loop_invariants off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma opt_loop_invariants reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma dont_inline off
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer reset
+#pragma cplusplus on
+
+#pragma push
+#pragma auto_inline off
+
+#pragma pop
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma global_optimizer off
+#pragma opt_propagation off
+#pragma auto_inline off
+#pragma opt_register_coloring off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+
+#pragma global_optimizer off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer reset
+
+#pragma global_optimizer off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer off
+#pragma scheduling on
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma scheduling reset
+#pragma global_optimizer reset
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer on
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer reset
+
+#pragma dont_inline on
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma dont_inline off
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma scheduling 604
+#pragma opt_lifetimes off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma opt_common_subs off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma opt_common_subs off
+#pragma opt_strength_reduction off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma opt_common_subs off
+
+#pragma opt_common_subs reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma dont_inline off
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma dont_inline off
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer reset
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma dont_inline on
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer reset
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer off
+#pragma dont_inline off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma opt_common_subs off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+
+#pragma push
+#pragma opt_common_subs off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw on
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw reset
+
+#pragma push
+#pragma scheduling 750
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma opt_lifetimes off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma opt_common_subs off
+#pragma global_optimizer on
+#pragma opt_common_subs off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma opt_common_subs reset
+#pragma global_optimizer reset
+
+#pragma cplusplus on
+#pragma global_optimizer off
+
+#pragma global_optimizer reset
+#pragma cplusplus reset
+
+#pragma opt_common_subs reset
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma cplusplus reset
+
+#pragma opt_strength_reduction off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma opt_strength_reduction reset
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma dont_inline off
+#pragma opt_common_subs off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer reset
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma auto_inline off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer reset
+
+#pragma global_optimizer off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer reset
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+#pragma global_optimizer on
+
+#pragma dont_inline on
+#pragma global_optimizer reset
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw on
+#pragma cplusplus on
+
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+
+#pragma cplusplus on
+
+#pragma cplusplus on
+#pragma opt_lifetimes off
+
+#pragma opt_lifetimes reset
+#pragma push
+#pragma opt_lifetimes off
+
+#pragma pop
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+#pragma use_lmw_stmw reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw on
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw on
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+#pragma global_optimizer off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer reset
+#pragma dont_inline on
+#pragma push
+#pragma opt_loop_invariants off
+#pragma opt_common_subs off
+#pragma opt_propagation off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+
+#define SEEKW801B4C0C(w, obj, src) { (w).v = fn_803AD5E0((src), 0); M2C_FIELD(obj, Word801CE *, 0x14).i.lo = (w).i.lo; M2C_FIELD(obj, Word801CE *, 0x14).i.hi = (w).i.hi; }
+
+#pragma pop
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+#pragma use_lmw_stmw on
+#pragma global_optimizer off
+#pragma dont_inline off
+#pragma scheduling 750
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma scheduling reset
+#pragma global_optimizer reset
+#pragma use_lmw_stmw reset
+
+#pragma global_optimizer on
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma opt_common_subs off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma opt_common_subs reset
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer reset
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+
+#pragma global_optimizer off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer reset
+#pragma push
+#pragma dont_inline off
+#pragma opt_common_subs off
+#pragma opt_propagation off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+#pragma opt_propagation reset
+#pragma opt_common_subs reset
+#pragma dont_inline on
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma dont_inline off
+#pragma opt_common_subs off
+#pragma opt_propagation on
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma opt_propagation reset
+#pragma opt_common_subs reset
+#pragma dont_inline reset
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma dont_inline off
+#pragma opt_common_subs off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+
+#pragma global_optimizer off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer on
+#pragma opt_common_subs off
+#pragma opt_propagation on
+#pragma dont_inline off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+#pragma opt_propagation reset
+#pragma opt_common_subs reset
+#pragma global_optimizer reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+#pragma global_optimizer reset
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma dont_inline on
+#pragma cplusplus reset
+#pragma cplusplus on
+
+#pragma cplusplus on
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma dont_inline off
+#pragma inline_depth 8
+
+#pragma dont_inline reset
+#pragma inline_depth reset
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma global_optimizer off
+
+#pragma global_optimizer reset
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma dont_inline off
+#pragma global_optimizer off
+#pragma scheduling on
+#pragma opt_propagation off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer off
+#pragma opt_strength_reduction off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma opt_strength_reduction reset
+#pragma global_optimizer reset
+#pragma push
+#pragma optimization_level 3
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma global_optimizer on
+#pragma dont_inline off
+#pragma opt_propagation off
+#pragma opt_common_subs off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+
+#pragma cplusplus off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer off
+#pragma cplusplus on
+
+#pragma global_optimizer reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+#pragma global_optimizer reset
+
+#pragma cplusplus on
+
+#pragma push
+#pragma dont_inline on
+#pragma cplusplus on
+
+#pragma cplusplus reset
+#pragma pop
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma opt_propagation off
+#pragma opt_common_subs off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma global_optimizer off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+
+#pragma opt_common_subs off
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma opt_common_subs reset
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+
+#pragma global_optimizer reset
+
+#pragma push
+#pragma opt_dead_code off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma opt_dead_code reset
+#pragma pop
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma cplusplus on
+#pragma dont_inline off
+
+#pragma cplusplus on
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma pop
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma dont_inline off
+#pragma opt_common_subs off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma dont_inline off
+#pragma opt_common_subs off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma opt_common_subs reset
+#pragma dont_inline reset
+#pragma global_optimizer on
+#pragma dont_inline off
+#pragma opt_common_subs off
+#pragma cplusplus on
+
+#pragma cplusplus reset
+#pragma opt_common_subs reset
+#pragma dont_inline reset
+#pragma global_optimizer reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma opt_propagation off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma opt_propagation reset
+
+#pragma push
+#pragma dont_inline off
+#pragma auto_inline off
+#pragma cplusplus on
+
+#pragma cplusplus reset
+#pragma pop
+
+#pragma cplusplus on
+
+#pragma dont_inline off
+#pragma auto_inline off
+#pragma dont_inline off
+#pragma auto_inline off
+#pragma dont_inline off
+#pragma auto_inline off
+
+#pragma cplusplus off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma opt_lifetimes off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma opt_lifetimes reset
+
+#pragma push
+#pragma dont_inline off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+
+#pragma pop
+#pragma cplusplus on
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma dont_inline off
+#pragma auto_inline off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+
+#pragma push
+#pragma dont_inline off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma dont_inline off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw reset
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma global_optimizer off
+
+#pragma cplusplus reset
+#pragma global_optimizer reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma dont_inline off
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer reset
+#pragma cplusplus reset
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma dont_inline off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer reset
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma opt_lifetimes off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma opt_lifetimes reset
+
+#pragma dont_inline on
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma opt_propagation off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+
+#pragma push
+#pragma dont_inline off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+
+#pragma dont_inline off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer reset
+
+#pragma global_optimizer reset
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus on
+
+#pragma opt_strength_reduction off
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw on
+#pragma global_optimizer reset
+#pragma cplusplus reset
+#pragma opt_strength_reduction reset
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+
+#pragma use_lmw_stmw on
+#pragma cplusplus on
+
+#pragma push
+#pragma opt_common_subs off
+#pragma opt_loop_invariants off
+#pragma opt_propagation off
+
+#pragma pop
+#pragma cplusplus off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma global_optimizer reset
+#pragma cplusplus reset
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma global_optimizer reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma opt_common_subs on
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+
+#pragma pop
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw on
+#pragma cplusplus on
+
+#pragma push
+#pragma opt_lifetimes off
+
+#pragma pop
+
+#pragma use_lmw_stmw on
+#pragma global_optimizer off
+#pragma opt_propagation off
+#pragma opt_lifetimes off
+
+#pragma opt_lifetimes on
+
+#pragma push
+#pragma cplusplus on
+
+#pragma push
+#pragma cplusplus on
+#pragma global_optimizer on
+#pragma opt_strength_reduction off
+#pragma opt_lifetimes on
+
+#pragma opt_lifetimes reset
+#pragma opt_strength_reduction reset
+#pragma global_optimizer reset
+#pragma cplusplus reset
+#pragma pop
+#pragma cplusplus reset
+
+#pragma global_optimizer reset
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw on
+#pragma opt_propagation reset
+#pragma push
+#pragma opt_lifetimes off
+#pragma always_inline on
+
+#pragma pop
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw reset
+
+#pragma cplusplus reset
+#pragma use_lmw_stmw reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus off
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus reset
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer reset
+#pragma opt_strength_reduction reset
+#pragma peephole reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma opt_common_subs off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma dont_inline off
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma push
+#pragma dont_inline on
+
+#pragma pop
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma dont_inline on
+#pragma optimization_level 4
+#pragma opt_common_subs off
+#pragma opt_loop_invariants off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma pop
+
+#pragma push
+#pragma opt_loop_invariants off
+#pragma opt_common_subs off
+#pragma dont_inline on
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma push
+#pragma opt_lifetimes off
+
+#pragma cplusplus off
+#pragma pop
+#pragma cplusplus off
+
+#pragma push
+#pragma cplusplus on
+
+#pragma pop
+
+#pragma pop
+
+#pragma use_lmw_stmw on
+#pragma global_optimizer off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+#pragma dont_inline reset
+#pragma global_optimizer reset
+
+#pragma use_lmw_stmw reset
+
+#pragma cplusplus on
+#pragma global_optimizer reset
+
+#pragma cplusplus on
+#pragma optimization_level 0
+
+#pragma optimization_level reset
+
+#pragma opt_propagation off
+#pragma dont_inline off
+#pragma opt_propagation off
+#pragma dont_inline off
+#pragma opt_propagation off
+#pragma dont_inline off
+#pragma opt_propagation off
+#pragma dont_inline off
+#pragma opt_propagation off
+#pragma dont_inline off
+#pragma opt_propagation off
+#pragma dont_inline off
+#pragma opt_propagation off
+#pragma dont_inline off
+#pragma opt_propagation off
+#pragma dont_inline off
+#pragma opt_propagation off
+#pragma dont_inline off
+#pragma opt_propagation off
+#pragma dont_inline off
+#pragma opt_propagation off
+#pragma dont_inline off
+#pragma opt_propagation off
+#pragma dont_inline off
+#pragma opt_propagation off
+#pragma dont_inline off
+#pragma opt_propagation off
+
+#pragma dont_inline off
+
+#pragma opt_propagation reset
+#pragma dont_inline reset
+#pragma opt_propagation reset
+#pragma dont_inline reset
+#pragma opt_propagation reset
+#pragma dont_inline reset
+#pragma opt_propagation reset
+#pragma dont_inline reset
+#pragma opt_propagation reset
+#pragma dont_inline reset
+#pragma opt_propagation reset
+#pragma dont_inline reset
+#pragma opt_propagation reset
+#pragma dont_inline reset
+#pragma opt_propagation reset
+#pragma dont_inline reset
+#pragma opt_propagation reset
+#pragma dont_inline reset
+#pragma opt_propagation reset
+#pragma dont_inline reset
+#pragma opt_propagation reset
+#pragma dont_inline reset
+#pragma opt_propagation reset
+#pragma dont_inline reset
+#pragma opt_propagation reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma opt_propagation reset
+
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma opt_common_subs off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma dont_inline off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+
+#pragma push
+#pragma cplusplus off
+#pragma dont_inline off
+#pragma global_optimizer off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+
+#pragma dont_inline reset
+
+#pragma pop
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma opt_reorder off
+
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma push
+#pragma opt_common_subs off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+
+#pragma push
+#pragma dont_inline off
+#pragma global_optimizer off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+
+#pragma push
+#pragma dont_inline off
+#pragma global_optimizer off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+
+#pragma global_optimizer reset
+
+#pragma opt_common_subs off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma opt_common_subs reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw on
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma opt_propagation off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma opt_propagation reset
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus on
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma opt_aliasing on
+
+#pragma dont_inline off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma opt_aliasing reset
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma auto_inline off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+
+#pragma auto_inline off
+#pragma global_optimizer off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer reset
+#pragma auto_inline reset
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma auto_inline off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma opt_lifetimes reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+#pragma opt_common_subs off
+#pragma opt_propagation off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma opt_propagation reset
+#pragma opt_common_subs reset
+#pragma cplusplus on
+
+#pragma cplusplus reset
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma global_optimizer off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma global_optimizer reset
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma optimization_level 2
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma optimization_level reset
+#pragma global_optimizer reset
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma auto_inline off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma pop
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma dont_inline on
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma scheduling 604
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma push
+#pragma cplusplus off
+#pragma dont_inline off
+#pragma always_inline on
+
+#pragma pop
+#pragma dont_inline off
+
+#pragma cplusplus off
+#pragma opt_lifetimes off
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma opt_lifetimes reset
+#pragma scheduling reset
+
+#pragma global_optimizer reset
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma pop
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma dont_inline off
+#pragma global_optimizer off
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma cplusplus reset
+ #pragma global_optimizer reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma opt_common_subs off
+
 #pragma opt_common_subs reset
 #pragma cplusplus reset

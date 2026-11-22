@@ -391,14 +391,14 @@ static inline void inline_set_period(volatile s32 *timer, s32 period) {
     timer[1] = period;
 }
 
-extern FragmentInfo fragmentinfo_8044BBB0[32];
+static FragmentInfo fragmentinfo[32];  /* .bss 0x8044BBB0 */
 
 #pragma scheduling 7450
 s32 __register_fragment(s32 exception_info, s32 toc) {
     FragmentInfo *info;
     s32 i;
 
-    for (i = 0, info = fragmentinfo_8044BBB0; i < 32; i++, info++) {
+    for (i = 0, info = fragmentinfo; i < 32; i++, info++) {
         if (info->active == 0) {
             info->exception_info = exception_info;
             info->toc = toc;
@@ -410,11 +410,10 @@ s32 __register_fragment(s32 exception_info, s32 toc) {
 }
 
 void __unregister_fragment(s32 id) {
-    extern FragmentInfo fragmentinfo_8044BBB0[32];
     FragmentInfo *info;
 
     if (id >= 0 && id < 32) {
-        info = &fragmentinfo_8044BBB0[id];
+        info = &fragmentinfo[id];
         info->exception_info = 0;
         info->toc = 0;
         info->active = 0;

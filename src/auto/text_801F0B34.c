@@ -511,27 +511,29 @@ s32 fn_801F0FB4(f32 *arg0) {
     f32 fn_803A10FC(f32 *, f32 *);
     f32 fn_8039DF20(f32);
     f32 fn_80293440(f32);
-    extern const f32 lbl_805743C8;
-    extern const f32 lbl_805743CC;
-    extern const f32 lbl_805743D0;
-    extern const f32 lbl_805743D4;
+    
+    
+    
+    
     f32 cross[4];
     f32 v[4];
     f32 dot;
     s32 angle;
 
-    v[0] = lbl_805743CC;
-    v[1] = lbl_805743CC;
-    v[2] = lbl_805743C8;
-    v[3] = lbl_805743C8;
+    (void)1.0f; /* the file's pool starts 1.0, 0.0 */
+    v[0] = 0.0f;
+    v[1] = 0.0f;
+    v[2] = 1.0f;
+    v[3] = 1.0f;
     fn_803A1018(cross, v, arg0);
     dot = fn_803A10FC(v, arg0);
-    if (dot < lbl_805743C8) {
-        angle = (s32) (lbl_805743D4 * (lbl_805743D0 * fn_80293440(-dot / fn_8039DF20(-dot * dot + lbl_805743C8)))) + 0x3FFF;
+    if (dot < 1.0f) {
+        (void)0.0245436933f; /* pooled before 10430.38 */
+        angle = (s32) (10430.3779f * (0.0245436933f * fn_80293440(-dot / fn_8039DF20(-dot * dot + 1.0f)))) + 0x3FFF;
     } else {
         return 0;
     }
-    if (cross[1] < lbl_805743CC) {
+    if (cross[1] < 0.0f) {
         angle = -angle;
     }
     return angle;
@@ -546,14 +548,14 @@ void fn_801F1088(void *arg0, s32 arg1) {
     M2C_UNK fn_8039E28C(f32 *);
     M2C_UNK fn_8039E750(void *, f32 *, void *);
     M2C_UNK fn_8039E9C0(f32 *, f32 *, s32);
-    extern const f32 lbl_805743C8;
-    extern const f32 lbl_805743CC;
+    
+    
     f32 mtx[12];
 
-    M2C_FIELD(arg0, f32 *, 0) = lbl_805743CC;
-    M2C_FIELD(arg0, f32 *, 4) = lbl_805743CC;
-    M2C_FIELD(arg0, f32 *, 8) = lbl_805743C8;
-    M2C_FIELD(arg0, f32 *, 0xC) = lbl_805743C8;
+    M2C_FIELD(arg0, f32 *, 0) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 4) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 8) = 1.0f;
+    M2C_FIELD(arg0, f32 *, 0xC) = 1.0f;
     fn_8039E28C(mtx);
     fn_8039E9C0(mtx, mtx, arg1);
     fn_8039E750(arg0, mtx, arg0);

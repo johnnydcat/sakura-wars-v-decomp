@@ -860,6 +860,14 @@ static inline void TRKWriteByteAligned(u32 addr, u8 b) {
 #pragma cplusplus off
 s32 fn_80228114(void);
 #pragma cplusplus reset
+/* .bss 0x8044DF48-0x8044E4F0 */
+u8 gTRKRestoreFlags[9] = {0};
+u8 lbl_8044DF58[24] = {0};
+u8 gTRKSaveState[148] = {0};
+M2C_UNK lbl_8044E008[4] = {0};
+u8 gTRKState[164] = {0};
+TRKCPUState gTRKCPUState = {0};
+
 asm s32 fn_80228114(void) {
     nofralloc
     mfmsr r3

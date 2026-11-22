@@ -5999,7 +5999,7 @@ s32 fn_801C113C(void*);s32 fn_8019F284(void*,s32);Ret801C8D28 fn_801C8D28(void*)
 void fn_801C92AC(void*,void*);f32 fn_80377790(void*,void*,f32*);
 f32 fn_803A1194(struct Quat*);f32 fn_803A10FC(f32*,void*);f32 fn_8039DF18(f32);
 M2C_UNK fn_803A1100(struct Quat*,struct Quat*);
-extern const f32 lbl_80573778,lbl_8057377C,lbl_80573780,lbl_80573784,lbl_80573788,lbl_8057378C;
+
 
     u8 query[0xBC];
     struct V4 v268[2];
@@ -6070,10 +6070,10 @@ extern const f32 lbl_80573778,lbl_8057377C,lbl_80573780,lbl_80573784,lbl_8057378
     v218.y = v198.y;
     v218.z = v198.z;
     v218.w = v198.w;
-    v258.z = lbl_80573778;
-    v258.y = lbl_80573778;
-    v258.x = lbl_80573778;
-    v258.w = lbl_8057377C;
+    v258.z = 0.0f;
+    v258.y = 0.0f;
+    v258.x = 0.0f;
+    v258.w = 1.0f;
     fn_80060BCC(query);
     if (arg5 != 0) {
         M2C_FIELD(query,u32*,0xAC) |= 8;
@@ -6081,11 +6081,12 @@ extern const f32 lbl_80573778,lbl_8057377C,lbl_80573780,lbl_80573784,lbl_8057378
         M2C_FIELD(query,u32*,0xAC) &= 0xFFFFFFF7;
     }
     var_r31 = 0U;
-    temp_f28 = lbl_80573778;
+    temp_f28 = 0.0f;
     M2C_FIELD(query,u32*,0xAC) &= 0xFFFFFFEF;
-    temp_f29 = lbl_8057377C;
-    temp_f30 = lbl_80573780;
-    temp_f31 = lbl_8057378C;
+    temp_f29 = 1.0f;
+    temp_f30 = 1.00100005f;
+    (void)0.5f; (void)0.25f; /* the pool has 0.5 and 0.25 before 0.01 */
+    temp_f31 = 0.00999999978f;
 loop_4:
     fn_80061DD8(arg1,&v218);
     fn_80060A94((u8*)arg1 + 0x4C, &v218);
@@ -6129,7 +6130,7 @@ block_19:
         v1F8.y = M2C_FIELD(var_r28,f32*,0x64);
         v1F8.z = M2C_FIELD(var_r28,f32*,0x68);
         v1F8.w = M2C_FIELD(var_r28,f32*,0x6C);
-    v188 = V4_Scale(&v248, lbl_80573784);
+    v188 = V4_Scale(&v248, 0.5f);
         v208.x = v188.x;
         v208.y = v188.y;
         v208.z = v188.z;
@@ -6151,12 +6152,12 @@ block_19:
             v1F8.y = M2C_FIELD(temp_r3_5,f32*,0x64);
             v1F8.z = M2C_FIELD(temp_r3_5,f32*,0x68);
             v1F8.w = M2C_FIELD(temp_r3_5,f32*,0x6C);
-    v168 = V4_Scale(&v248, lbl_80573788);
+    v168 = V4_Scale(&v248, 0.25f);
             v208.x -= v168.x;
             v208.y -= v168.y;
             v208.z -= v168.z;
         } else {
-    v158 = V4_Scale(&v248, lbl_80573788);
+    v158 = V4_Scale(&v248, 0.25f);
             var_r30 = 1;
             v208.x += v158.x;
             v208.y += v158.y;
@@ -6179,7 +6180,7 @@ block_19:
             v1F8.y = M2C_FIELD(temp_r3_6,f32*,0x64);
             v1F8.z = M2C_FIELD(temp_r3_6,f32*,0x68);
             v1F8.w = M2C_FIELD(temp_r3_6,f32*,0x6C);
-    v138 = V4_Scale(&v248, lbl_80573788);
+    v138 = V4_Scale(&v248, 0.25f);
             v208.x-=v138.x;v208.y-=v138.y;v208.z-=v138.z;
     v128 = V4_Add(&v228, &v208);
             v218.x = v128.x;
@@ -6244,10 +6245,10 @@ finish:
     fn_80061DD8(arg1, arg3);
     fn_80060A94((u8*)arg1 + 0x4C, arg3);
     if (var_r30 == 0) {
-        M2C_FIELD(arg2,f32*,0x8) = (f32) lbl_80573778;
-        M2C_FIELD(arg2,f32*,0x4) = (f32) lbl_80573778;
-        M2C_FIELD(arg2,f32*,0x0) = (f32) lbl_80573778;
-        M2C_FIELD(arg2,f32*,0xC) = (f32) lbl_8057377C;
+        M2C_FIELD(arg2,f32*,0x8) = (f32) 0.0f;
+        M2C_FIELD(arg2,f32*,0x4) = (f32) 0.0f;
+        M2C_FIELD(arg2,f32*,0x0) = (f32) 0.0f;
+        M2C_FIELD(arg2,f32*,0xC) = (f32) 1.0f;
         fn_80060C78(query,-1);
         return 0;
     }
@@ -6347,7 +6348,7 @@ f32 fn_801BC04C(const void *arg0);
 f32 fn_801BC04C(const void *arg0) {
     s32 fn_801CC084(s32);
     extern void *lbl_8056FFBC;
-    extern const f32 lbl_8057377C;
+    
     s32 flags;
     s32 check;
     f32 scale;
@@ -6355,7 +6356,7 @@ f32 fn_801BC04C(const void *arg0) {
 
     flags = M2C_FIELD(arg0, s32 *, 0xB4);
     if (flags & 2) {
-        return lbl_8057377C;
+        return 1.0f;
     }
     if (flags & 4) {
         return M2C_FIELD(lbl_8056FFBC, f32 *, 0x40);
@@ -6381,7 +6382,7 @@ void fn_801BC0DC(void *arg0);
 void fn_801BC0DC(void *arg0)
 {
   extern void *lbl_8056FF88;
-  extern const f32 lbl_80573790;
+  
   s32 fn_801B6A84(void *);
   void fn_801B6AAC(void *);
   s32 fn_801C113C(void *);
@@ -6438,7 +6439,7 @@ body:
         {
           if ((M2C_FIELD(arg0, s32 *, 0x94)) == 0x4E3F)
           {
-            range = lbl_80573790;
+            range = 50.0f;
           }
           else
           {

@@ -2324,28 +2324,26 @@ auto/text_8019D048.c:
 	.data       start:0x80405FA0 end:0x80406140
 	.sdata2     start:0x80573508 end:0x80573510
 
-auto_data/sdata2_80573510.c:
-	.sdata2     start:0x80573510 end:0x80573538
-
 auto/text_8019E8AC.c:
-	.text       start:0x8019E8AC end:0x8019FB7C
-	.data       start:0x80406140 end:0x804061C0
+	.text       start:0x8019E8AC end:0x8019F928
+	.data       start:0x80406140 end:0x80406188
+	.sdata2     start:0x80573510 end:0x80573528
 
-auto/text_8019FB7C.c:
-	.text       start:0x8019FB7C end:0x8019FD64
+auto/text_8019F928.c:
+	.text       start:0x8019F928 end:0x8019FD04
+	.data       start:0x80406188 end:0x804061C0
+	.sdata2     start:0x80573528 end:0x80573538
 
-auto/text_8019FD64.c:
-	.text       start:0x8019FD64 end:0x801A0478
+auto/text_8019FD04.c:
+	.text       start:0x8019FD04 end:0x801A0478
 	.data       start:0x804061C0 end:0x80406210
 	.sdata2     start:0x80573538 end:0x80573548
-
-auto_data/sdata2_80573548.c:
-	.sdata2     start:0x80573548 end:0x80573558
 
 auto/text_801A0478.c:
 	.text       start:0x801A0478 end:0x801A1A18
 	.rodata     start:0x803C2A90 end:0x803C2BA0
 	.data       start:0x80406210 end:0x804062B0
+	.sdata2     start:0x80573548 end:0x80573558
 
 auto_data/rodata_803C2BA0.c:
 	.rodata     start:0x803C2BA0 end:0x803C5058
@@ -2370,26 +2368,25 @@ auto/text_801A31F0.c:
 	.data       start:0x804063A8 end:0x80406490
 	.sdata2     start:0x80573570 end:0x80573580
 
-auto_data/sdata2_80573580.c:
-	.sdata2     start:0x80573580 end:0x805735A8
-
 auto/text_801A3E10.c:
-	.text       start:0x801A3E10 end:0x801A62EC
+	.text       start:0x801A3E10 end:0x801A60F4
+	.sdata2     start:0x80573580 end:0x80573590
 
-auto/text_801A62EC.c:
-	.text       start:0x801A62EC end:0x801A6BC8
+auto/text_801A60F4.c:
+	.text       start:0x801A60F4 end:0x801A6BC8
 	.data       start:0x80406490 end:0x804064E0
+	.sdata2     start:0x80573590 end:0x805735A8
 
 auto/text_801A6BC8.c:
 	.text       start:0x801A6BC8 end:0x801A789C
 	.sdata2     start:0x805735A8 end:0x805735C0
 
 auto/text_801A789C.c:
-	.text       start:0x801A789C end:0x801A9A14
+	.text       start:0x801A789C end:0x801A9248
 	.sdata2     start:0x805735C0 end:0x805735C8
 
-auto/text_801A9A14.c:
-	.text       start:0x801A9A14 end:0x801AB1EC
+auto/text_801A9248.c:
+	.text       start:0x801A9248 end:0x801AB1EC
 	.data       start:0x804064E0 end:0x80406768
 	.sdata2     start:0x805735C8 end:0x805735D8
 
@@ -2422,28 +2419,24 @@ auto/text_801B2EB4.c:
 	.data       start:0x80406AA4 end:0x80406AE0
 	.sdata2     start:0x80573690 end:0x805736A0
 
-auto_data/sdata2_805736A0.c:
-	.sdata2     start:0x805736A0 end:0x805736C0
-
 auto/text_801B3688.c:
-	.text       start:0x801B3688 end:0x801B5E54
+	.text       start:0x801B3688 end:0x801B447C
+	.sdata2     start:0x805736A0 end:0x805736A8
+
+auto/text_801B447C.c:
+	.text       start:0x801B447C end:0x801B5E54
 	.data       start:0x80406AE0 end:0x80406AF0
+	.sdata2     start:0x805736A8 end:0x805736C0
 
 auto/text_801B5E54.c:
 	.text       start:0x801B5E54 end:0x801B7410
 	.data       start:0x80406AF0 end:0x80406B90
 	.sdata2     start:0x805736C0 end:0x80573730
 
-auto_data/sdata2_80573730.c:
-	.sdata2     start:0x80573730 end:0x80573740
-
 auto/text_801B7410.c:
 	.text       start:0x801B7410 end:0x801B9B68
 	.data       start:0x80406B90 end:0x80406BB0
-	.sdata2     start:0x80573740 end:0x80573748
-
-auto_data/sdata2_80573748.c:
-	.sdata2     start:0x80573748 end:0x80573758
+	.sdata2     start:0x80573730 end:0x80573758
 
 auto/text_801B9B68.c:
 	.text       start:0x801B9B68 end:0x801B9E38
@@ -2454,12 +2447,10 @@ auto/text_801B9E38.c:
 	.data       start:0x80406BB0 end:0x80406C20
 	.sdata2     start:0x80573760 end:0x80573778
 
-auto_data/sdata2_80573778.c:
-	.sdata2     start:0x80573778 end:0x80573798
-
 auto/text_801BAF78.c:
 	.text       start:0x801BAF78 end:0x801BC2B8
 	.data       start:0x80406C20 end:0x80406C98
+	.sdata2     start:0x80573778 end:0x80573798
 
 auto/text_801BC2B8.c:
 	.text       start:0x801BC2B8 end:0x801BD224
@@ -2576,13 +2567,10 @@ auto/text_801DB44C.c:
 	.data       start:0x80408070 end:0x804083F0
 	.sdata2     start:0x80573CD8 end:0x80573E30
 
-auto_data/rodata_803C57E0.c:
-	.rodata     start:0x803C57E0 end:0x803C5830
-
 auto/text_801DEE7C.c:
 	.text       start:0x801DEE7C end:0x801DF408
 	.ctors      start:0x803B3160 end:0x803B3164
-	.rodata     start:0x803C5830 end:0x803C5870
+	.rodata     start:0x803C57E0 end:0x803C5870
 	.data       start:0x804083F0 end:0x804084A8
 	.sdata2     start:0x80573E30 end:0x80573E88
 
@@ -2600,15 +2588,16 @@ auto/text_801E0474.c:
 	.sdata2     start:0x80573ED0 end:0x80573F08
 
 auto_data/sdata2_80573F08.c:
-	.sdata2     start:0x80573F08 end:0x805741E8
+	.sdata2     start:0x80573F08 end:0x805741D8
 
 auto/text_801E234C.c:
-	.text       start:0x801E234C end:0x801E4214
+	.text       start:0x801E234C end:0x801E40BC
 	.rodata     start:0x803C5C50 end:0x803C5C98
 	.data       start:0x80408820 end:0x80408858
 
-auto/text_801E4214.c:
-	.text       start:0x801E4214 end:0x801E4380
+auto/text_801E40BC.c:
+	.text       start:0x801E40BC end:0x801E4380
+	.sdata2     start:0x805741D8 end:0x805741E8
 
 auto/text_801E4380.c:
 	.text       start:0x801E4380 end:0x801ED068
@@ -2617,15 +2606,13 @@ auto/text_801E4380.c:
 	.data       start:0x80408858 end:0x80408950
 	.sdata2     start:0x805741E8 end:0x80574390
 
-auto_data/sdata2_80574390.c:
-	.sdata2     start:0x80574390 end:0x805743D8
-
 auto/text_801ED068.c:
 	.text       start:0x801ED068 end:0x801EE264
 	.ctors      start:0x803B316C end:0x803B3170
 	.rodata     start:0x803C66C8 end:0x803C69B8
 	.data       start:0x80408950 end:0x80408988
 	.bss        start:0x8044B898 end:0x8044BB58
+	.sdata2     start:0x80574390 end:0x805743C8
 
 auto_data/rodata_803C69B8.c:
 	.rodata     start:0x803C69B8 end:0x803C76F8
@@ -2641,6 +2628,7 @@ auto/text_801F0194.c:
 auto/text_801F0B34.c:
 	.text       start:0x801F0B34 end:0x801F11C8
 	.data       start:0x80408AF0 end:0x804096A0
+	.sdata2     start:0x805743C8 end:0x805743D8
 
 auto/text_801F11C8.c:
 	.text       start:0x801F11C8 end:0x801F3EF4
@@ -2663,14 +2651,10 @@ auto_data/rodata_803C8AF8.c:
 	.rodata     start:0x803C8AF8 end:0x803C9668
 
 auto/text_801F99C4.c:
-	.text       start:0x801F99C4 end:0x801FABD8
-	.sdata2     start:0x805745A8 end:0x805745B8
-
-auto/text_801FABD8.c:
-	.text       start:0x801FABD8 end:0x801FB044
+	.text       start:0x801F99C4 end:0x801FB044
 	.ctors      start:0x803B3170 end:0x803B3174
 	.data       start:0x80409770 end:0x80409CE8
-	.sdata2     start:0x805745B8 end:0x805745C8
+	.sdata2     start:0x805745A8 end:0x805745C8
 
 auto/text_801FB044.c:
 	.text       start:0x801FB044 end:0x801FC3FC
@@ -2684,17 +2668,11 @@ auto/text_801FC3FC.c:
 	.sdata2     start:0x805745F0 end:0x80574680
 
 auto/text_801FE5A8.c:
-	.text       start:0x801FE5A8 end:0x801FF168
-	.data       start:0x80409E58 end:0x80409EC8
-	.sdata2     start:0x80574680 end:0x80574698
-
-auto/text_801FF168.c:
-	.text       start:0x801FF168 end:0x801FF218
+	.text       start:0x801FE5A8 end:0x801FF218
 	.ctors      start:0x803B3178 end:0x803B317C
+	.data       start:0x80409E58 end:0x80409EC8
 	.bss        start:0x8044BB58 end:0x8044BBB0
-
-auto_data/bss_8044BBB0.c:
-	.bss        start:0x8044BBB0 end:0x8044BD30
+	.sdata2     start:0x80574680 end:0x80574698
 
 auto/text_801FF218.c:
 	.text       start:0x801FF218 end:0x801FF814
@@ -2755,12 +2733,10 @@ auto/text_802127A8.c:
 	.sdata      start:0x8056F580 end:0x8056F588
 	.sdata2     start:0x80574A18 end:0x80574A38
 
-auto_data/rodata_803C96B0.c:
-	.rodata     start:0x803C96B0 end:0x803C9728
-
 auto/text_80213264.c:
 	.text       start:0x80213264 end:0x80214310
 	.ctors      start:0x803B3198 end:0x803B319C
+	.rodata     start:0x803C96B0 end:0x803C9728
 	.data       start:0x8040B3C0 end:0x8040B4D8
 	.sdata2     start:0x80574A38 end:0x80574A64
 
@@ -2774,23 +2750,35 @@ RVL_SDK/NDEV/DebuggerDriver.c:
 	.sdata      start:0x8056F588 end:0x8056F590
 	.sbss       start:0x80570048 end:0x80570060
 
-auto_data/sbss_80570060.c:
-	.sbss       start:0x80570060 end:0x80570070
-
 RVL_SDK/NDEV/exi2.c:
 	.text       start:0x80214BA0 end:0x8021532C
 
-auto/text_8021532C.c:
-	.text       start:0x8021532C end:0x80215470
+Runtime.PPCEABI.H/__mem.c:
+	.init       start:0x80004000 end:0x80004380
+	.text       start:0x8021532C end:0x80215348
+
+Runtime.PPCEABI.H/__va_arg.c:
+	.text       start:0x80215348 end:0x80215410
+
+Runtime.PPCEABI.H/global_destructor_chain.c:
+	.text       start:0x80215410 end:0x80215470
+	.sbss       start:0x80570060 end:0x80570068
+
+MSL_C/errno.c:
+	.sbss       start:0x80570068 end:0x80570070
 
 Runtime.PPCEABI.H/NMWException.cpp:
 	extab       start:0x800066E0 end:0x80006728
 	extabindex  start:0x80006740 end:0x8000677C
 	.text       start:0x80215470 end:0x80215820
 
-auto/text_80215820.c:
-	.text       start:0x80215820 end:0x80216074
-	.rodata     start:0x803C9750 end:0x803C9778
+Runtime.PPCEABI.H/ptmf.c:
+	.text       start:0x80215820 end:0x802158B4
+	.rodata     start:0x803C9750 end:0x803C9760
+
+Runtime.PPCEABI.H/runtime.c:
+	.text       start:0x802158B4 end:0x80216074
+	.rodata     start:0x803C9760 end:0x803C9778
 
 Runtime.PPCEABI.H/__init_cpp_exceptions.cpp:
 	.text       start:0x80216074 end:0x802160E4
@@ -2801,14 +2789,12 @@ Runtime.PPCEABI.H/__init_cpp_exceptions.cpp:
 
 Runtime.PPCEABI.H/text_802160E4.c:
 	.text       start:0x802160E4 end:0x80216158
+	.bss        start:0x8044BBB0 end:0x8044BD30
 
 MSL_C/ansi_files.c:
 	.text       start:0x80216158 end:0x80216268
 	.data       start:0x8040B518 end:0x8040B658
 	.bss        start:0x8044BD30 end:0x8044C030
-
-auto_data/bss_8044C030.c:
-	.bss        start:0x8044C030 end:0x8044E4F0
 
 MSL_C/ansi_fp.c:
 	.text       start:0x80216268 end:0x80217AE8
@@ -2816,14 +2802,13 @@ MSL_C/ansi_fp.c:
 	.data       start:0x8040B658 end:0x8040B7C0
 	.sdata2     start:0x80574A68 end:0x80574AA0
 
-auto_data/sdata2_80574AA0.c:
-	.sdata2     start:0x80574AA0 end:0x80574AB8
+MSL_C/ctype.c:
+	.rodata     start:0x803C9858 end:0x803C9C58
 
-auto_data/data_8040B7C0.c:
+MSL_C/locale.c:
+	.rodata     start:0x803C9C58 end:0x803C9D60
 	.data       start:0x8040B7C0 end:0x8040B9B8
-
-auto_data/rodata_803C9858.c:
-	.rodata     start:0x803C9858 end:0x803C9D60
+	.sdata2     start:0x80574AA0 end:0x80574AB8
 
 MSL_C/buffer_io.c:
 	.text       start:0x80217AE8 end:0x80217BC8
@@ -2875,7 +2860,7 @@ MSL_C/strtold.c:
 	.rodata     start:0x803C9DB0 end:0x803C9DC0
 	.sdata2     start:0x80574AC0 end:0x80574AE0
 
-auto_data/rodata_803C9DC0.c:
+MSL_C/wctype.c:
 	.rodata     start:0x803C9DC0 end:0x803CA3C0
 
 MSL_C/strtoul.c:
@@ -2900,7 +2885,7 @@ MSL_C/uart_console_io_gcn.c:
 	.text       start:0x80220874 end:0x8022094C
 	.sbss       start:0x80570070 end:0x80570078
 
-auto_data/sbss_80570078.c:
+MSL_C/abort_exit_ppc_eabi.c:
 	.sbss       start:0x80570078 end:0x80570080
 
 MSL_C/secure_error.c:
@@ -2972,8 +2957,11 @@ auto_data/rodata_803CA6E0.c:
 	.rodata     start:0x803CA6E0 end:0x803CB460
 
 MSL_C/text_80223EB0.c:
-	.text       start:0x80223EB0 end:0x80224028
+	.text       start:0x80223EB0 end:0x80223FFC
 	.sdata2     start:0x80574F00 end:0x80574F10
+
+MSL_C/text_80223FFC.c:
+	.text       start:0x80223FFC end:0x80224028
 
 MSL_C/text_80224028.c:
 	.text       start:0x80224028 end:0x802240F0
@@ -2996,21 +2984,49 @@ MSL_C/text_80224434.c:
 	.sdata2     start:0x80574F58 end:0x80574F60
 
 MSL_C/text_80224500.c:
-	.text       start:0x80224500 end:0x80224590
+	.text       start:0x80224500 end:0x80224578
 	.sdata2     start:0x80574F60 end:0x80574F68
 
+MSL_C/text_80224578.c:
+	.text       start:0x80224578 end:0x8022457C
+
+MSL_C/text_8022457C.c:
+	.text       start:0x8022457C end:0x80224580
+
+MSL_C/text_80224580.c:
+	.text       start:0x80224580 end:0x80224584
+
+MSL_C/text_80224584.c:
+	.text       start:0x80224584 end:0x80224588
+
+MSL_C/text_80224588.c:
+	.text       start:0x80224588 end:0x8022458C
+
+MSL_C/text_8022458C.c:
+	.text       start:0x8022458C end:0x80224590
+
 MSL_C/text_80224590.c:
-	.text       start:0x80224590 end:0x80224880
+	.text       start:0x80224590 end:0x802247D8
 	.sdata2     start:0x80574F68 end:0x80574F70
 
 auto_data/sdata2_80574F70.c:
 	.sdata2     start:0x80574F70 end:0x80574FB0
+
+MSL_C/text_802247D8.c:
+	.text       start:0x802247D8 end:0x802247DC
+
+MSL_C/text_802247DC.c:
+	.text       start:0x802247DC end:0x802247E0
+
+MSL_C/text_802247E0.c:
+	.text       start:0x802247E0 end:0x80224880
 
 MetroTRK/text_80224880.c:
 	.text       start:0x80224880 end:0x802248A0
 
 MetroTRK/text_802248A0.c:
 	.text       start:0x802248A0 end:0x80224B18
+	.bss        start:0x8044C030 end:0x8044C550
 
 MetroTRK/text_80224B18.c:
 	.text       start:0x80224B18 end:0x80224B54
@@ -3041,6 +3057,7 @@ MetroTRK/text_80225274.c:
 MetroTRK/text_80225598.c:
 	.text       start:0x80225598 end:0x80225934
 	.data       start:0x8040C1A8 end:0x8040C290
+	.bss        start:0x8044C550 end:0x8044C578
 
 MetroTRK/text_80225934.c:
 	.text       start:0x80225934 end:0x802259C4
@@ -3048,6 +3065,7 @@ MetroTRK/text_80225934.c:
 MetroTRK/text_802259C4.c:
 	.text       start:0x802259C4 end:0x80225B60
 	.data       start:0x8040C290 end:0x8040C2B0
+	.bss        start:0x8044C578 end:0x8044C5A0
 
 MetroTRK/text_80225B60.c:
 	.text       start:0x80225B60 end:0x80225CB0
@@ -3076,6 +3094,7 @@ MetroTRK/text_80226794.c:
 MetroTRK/text_802267F8.c:
 	.text       start:0x802267F8 end:0x80227004
 	.data       start:0x8040C340 end:0x8040C368
+	.bss        start:0x8044C5A0 end:0x8044DF48
 
 MetroTRK/text_80227004.c:
 	.text       start:0x80227004 end:0x80227F88
@@ -3089,6 +3108,7 @@ MetroTRK/text_80227F88.c:
 
 MetroTRK/text_80228114.c:
 	.text       start:0x80228114 end:0x80229938
+	.bss        start:0x8044DF48 end:0x8044E4F0
 
 MetroTRK/text_80229938.c:
 	.text       start:0x80229938 end:0x80229948
@@ -4844,9 +4864,6 @@ RVL_SDK/text_80355070.c:
 	.data       start:0x80435298 end:0x80435360
 	.bss        start:0x804EED50 end:0x804EEE20
 	.sbss       start:0x8057078C end:0x805707B0
-
-Runtime.PPCEABI.H/__mem.c:
-	.init       start:0x80004000 end:0x80004380
 
 MetroTRK/__exception.c:
 	.init       start:0x80004380 end:0x800062C0

@@ -1,4 +1,4 @@
-/* Functions from 0x80224590 to 0x80224880, a part of texttext_80221E24.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x80224590 to 0x802247D8, a part of text_80224590.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 typedef struct PowData21610 { f64 bp[2], dp_h[2], dp_l[2]; } PowData21610;
 
@@ -996,30 +996,14 @@ f64 fn_80224590(f64 x) {
 #pragma cplusplus off
 void fn_802247D8(void);
 #pragma cplusplus reset
-void fn_802247D8(void) {
-
-}
+void fn_802247D8(void);
 
 #pragma cplusplus off
 f64 fn_802247DC(f64 x);
 #pragma cplusplus reset
-f64 fn_802247DC(f64 x) {
-    f64 fn_80224590(f64);
-    return fn_80224590(x);
-}
+f64 fn_802247DC(f64 x);
 
 #pragma cplusplus off
 s32 fn_802247E0(s8 *arg0, s8 *arg1);
 #pragma cplusplus reset
-s32 fn_802247E0(s8 *arg0, s8 *arg1) {
-    u8 *table = M2C_FIELD(_current_locale, u8 **, 0x38);
-    for (;;) {
-        s8 a;
-        s8 b;
-        a = ctypeLower2(*arg0++, table);
-        b = ctypeLower2(*arg1++, table);
-        if (a < b) return -1;
-        if (a > b) return 1;
-        if (a == 0) return 0;
-    }
-}
+s32 fn_802247E0(s8 *arg0, s8 *arg1);

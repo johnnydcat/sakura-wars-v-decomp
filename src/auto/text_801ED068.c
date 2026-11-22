@@ -83,9 +83,9 @@ static SelOpt801EDDF0 debugChoicesFifth[9] = {
 };
 #pragma cplusplus reset
 
-extern const f32 lbl_80574390,lbl_80574394;
+
 typedef struct { f32 x,y,z; u32 color; } DebugVertexED;
-extern const f32 lbl_805743A8,lbl_80574398,lbl_805743AC,lbl_805743B0,lbl_805743B4,lbl_805743B8,lbl_8057439C,lbl_805743BC,lbl_805743C0;
+
 
 
 typedef struct VTable {
@@ -190,10 +190,10 @@ M2C_FIELD(arg0,void**,0x34)=0;
 M2C_FIELD(arg0,s32*,0x38)=arg1;
 if(!fn_8000F1B8())return arg0;
 M2C_FIELD(arg0,s32*,0x3c)=0;
-M2C_FIELD(arg0,f32*,0x40)=lbl_80574390;
-M2C_FIELD(arg0,f32*,0x44)=lbl_80574394;
-M2C_FIELD(arg0,f32*,0x48)=lbl_80574398;
-M2C_FIELD(arg0,f32*,0x4c)=lbl_8057439C;
+M2C_FIELD(arg0,f32*,0x40)=300.0f;
+M2C_FIELD(arg0,f32*,0x44)=350.0f;
+M2C_FIELD(arg0,f32*,0x48)=100.0f;
+M2C_FIELD(arg0,f32*,0x4c)=1.0f;
 group=fn_8001787C(0xf4);if(group)group=fn_800636FC(group,arg0,0,"Adv Move Debug Main Menu");
 M2C_FIELD(arg0,void**,0x34)=group;
 group=fn_8001787C(0xf4);if(group)group=fn_800636FC(group,M2C_FIELD(arg0,void**,0x34),-1,"Debug Package");
@@ -251,8 +251,8 @@ static inline void *getChild38(void *obj) {
 #pragma opt_common_subs off
 void fn_801ED598(void *arg0) {
     extern void *lbl_8043B948[];
-    extern const f32 lbl_805743A0;
-    extern const f32 lbl_805743A4;
+    
+    
     void **objs;
     void *temp_r4;
     void *temp_b;
@@ -289,8 +289,8 @@ void fn_801ED598(void *arg0) {
     temp_b = M2C_FIELD(temp_r4, void *volatile *, 0x38);
     M2C_FIELD(temp_b, void **, 0x28) = objs[1];
     if (M2C_FIELD(objs[1], s32 *, 0x4C) & 0x400000) {
-        v0 = (s32) (lbl_805743A0 * fn_8037F78C(objs[1], 0));
-        v1 = (s32) (lbl_805743A4 * fn_8037F78C(objs[1], 1));
+        v0 = (s32) (-20.0f * fn_8037F78C(objs[1], 0));
+        v1 = (s32) (20.0f * fn_8037F78C(objs[1], 1));
         a2 = M2C_FIELD(arg0, void **, 0x34);
         M2C_FIELD(M2C_FIELD(a2, void **, 0x38), s32 *, 0x10) += v1;
         M2C_FIELD(M2C_FIELD(a2, void **, 0x38), s32 *, 0x14) += v0;
@@ -386,26 +386,26 @@ void fn_801EDB18(s32 arg0) {
  fn_8000FC28();fn_8000FB90(1);
  v[0].x=M2C_FIELD(arg0,f32*,0x40);
  v[0].y=M2C_FIELD(arg0,f32*,0x44);
- v[1].x=v[0].x;v[1].y=lbl_80574398+v[0].y;
- v[2].x=lbl_805743A8+v[0].x;v[2].y=v[0].y;
+ v[1].x=v[0].x;v[1].y=100.0f+v[0].y;
+ v[2].x=320.0f+v[0].x;v[2].y=v[0].y;
  v[3].x=v[2].x;v[3].y=v[1].y;
  v[0].z=M2C_FIELD(arg0,f32*,0x48);v[0].color=0xC832281E;
  v[1].z=v[0].z;v[1].color=0xC832281E;
  v[2].z=v[0].z;v[2].color=0xC832281E;
  v[3].z=v[0].z;v[3].color=0xC832281E;
  fn_80362410(v,4,1);fn_80360E3C();fn_80360E18(12);
- x=lbl_805743AC+M2C_FIELD(arg0,f32*,0x40);y=lbl_805743AC+M2C_FIELD(arg0,f32*,0x44);
+ x=10.0f+M2C_FIELD(arg0,f32*,0x40);y=10.0f+M2C_FIELD(arg0,f32*,0x44);
  fn_801E68A0(M2C_FIELD(arg0,void**,0x38),pos);
  fn_8039F0F0("HPos (%.1f, %.1f, %.1f)",x,y,pos[0],pos[1],pos[2]);
  fn_801E69EC(M2C_FIELD(arg0,void**,0x38));
  obj=fn_801E69EC(M2C_FIELD(arg0,void**,0x38));fn_801E2998(obj,vec);
- fn_8039F0F0("CPos (%.1f, %.1f, %.1f)",x,lbl_805743B0+y,vec[0],vec[1],vec[2]);
+ fn_8039F0F0("CPos (%.1f, %.1f, %.1f)",x,12.0f+y,vec[0],vec[1],vec[2]);
  obj=fn_801E69EC(M2C_FIELD(arg0,void**,0x38));fn_801E29F0(obj,vec);
- fn_8039F0F0("CTgt (%.1f, %.1f, %.1f)",x,lbl_805743B4+y,vec[0],vec[1],vec[2]);
+ fn_8039F0F0("CTgt (%.1f, %.1f, %.1f)",x,24.0f+y,vec[0],vec[1],vec[2]);
  obj=fn_801E69F4(M2C_FIELD(arg0,void**,0x38));
- if(obj)fn_801F7578(obj,vec);else {vec[0]=lbl_805743B8;vec[1]=lbl_805743B8;vec[2]=lbl_805743B8;vec[3]=lbl_8057439C;}
- fn_8039F0F0("RPos (%.1f, %.1f, %.1f)",x,lbl_805743BC+y,vec[0],vec[1],vec[2]);
- fn_8039F0F0("Collision No. %d",x,lbl_805743C0+y,fn_801E7A78(M2C_FIELD(arg0,void**,0x38)));
+ if(obj)fn_801F7578(obj,vec);else {vec[0]=0.0f;vec[1]=0.0f;vec[2]=0.0f;vec[3]=1.0f;}
+ fn_8039F0F0("RPos (%.1f, %.1f, %.1f)",x,36.0f+y,vec[0],vec[1],vec[2]);
+ fn_8039F0F0("Collision No. %d",x,48.0f+y,fn_801E7A78(M2C_FIELD(arg0,void**,0x38)));
  fn_80360EA0();fn_8000FC40();
 }
 

@@ -599,6 +599,9 @@ s32 TRKInitializeTarget(void);
 void fn_80225588(void);
 
 void TRKInterruptHandler(void);
+/* .bss 0x8044C550 */
+DBCommTable gDBCommTable = {0};
+
 asm void TRKLoadContext(void *context, s32 arg1) {
     nofralloc
     lwz r0, 0x0(r3)

@@ -644,6 +644,9 @@ void InitializeProgramEndTrap(void);
 
 s32 fn_80225934(s32 arg0);
 
+/* .bss 0x8044C578: the event queue */
+s32 lbl_8044C578[10] = {0};
+
 s32 TRKInitializeEventQueue(void) {
     extern s32 lbl_8044C578[];
 

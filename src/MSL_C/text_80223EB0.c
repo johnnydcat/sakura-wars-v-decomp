@@ -1,4 +1,4 @@
-/* Functions from 0x80223EB0 to 0x80224028, a part of texttext_80221E24.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x80223EB0 to 0x80223FFC, a part of text_80223EB0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 typedef struct PowData21610 { f64 bp[2], dp_h[2], dp_l[2]; } PowData21610;
 
@@ -943,10 +943,7 @@ return x;
 #pragma cplusplus off
 f64 fn_80223FFC(f64 x, f64 y);
 #pragma cplusplus reset
-f64 fn_80223FFC(f64 x, f64 y) {
-    *(s32 *)&x = (*(s32 *)&x & 0x7FFFFFFF) | (*(s32 *)&y & 0x80000000);
-    return x;
-}
+f64 fn_80223FFC(f64 x, f64 y);
 
 #pragma push
 #pragma dont_inline on

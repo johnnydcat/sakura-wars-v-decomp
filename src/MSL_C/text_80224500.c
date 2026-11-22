@@ -1,4 +1,4 @@
-/* Functions from 0x80224500 to 0x80224590, a part of texttext_80221E24.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x80224500 to 0x80224578, a part of text_80224500.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 typedef struct PowData21610 { f64 bp[2], dp_h[2], dp_l[2]; } PowData21610;
 
@@ -943,47 +943,29 @@ f64 fn_80224500(f64 x) {
 #pragma cplusplus off
 void fn_80224578(void);
 #pragma cplusplus reset
-void fn_80224578(void) {
-    f64 fn_802209A4();
-    fn_802209A4();
-}
+void fn_80224578(void);
 
 #pragma cplusplus off
 void fn_8022457C(void);
 #pragma cplusplus reset
-void fn_8022457C(void) {
-    f64 fn_80220C70();
-    fn_80220C70();
-}
+void fn_8022457C(void);
 
 #pragma cplusplus off
 void fn_80224580(void);
 #pragma cplusplus reset
-void fn_80224580(void) {
-    f64 fn_80220EC8();
-    fn_80220EC8();
-}
+void fn_80224580(void);
 
 #pragma cplusplus off
 void fn_80224584(void);
 #pragma cplusplus reset
-void fn_80224584(void) {
-    f64 fn_80221248();
-    fn_80221248();
-}
+void fn_80224584(void);
 
 #pragma cplusplus off
 void fn_80224588(void);
 #pragma cplusplus reset
-void fn_80224588(void) {
-    f64 fn_802214FC();
-    fn_802214FC();
-}
+void fn_80224588(void);
 
-f64 pow(f64 x, f64 y) {
-    f64 __ieee754_pow(f64, f64);
-    return __ieee754_pow(x, y);
-}
+f64 pow(f64 x, f64 y);
 
 #pragma fp_contract off
 #pragma global_optimizer reset

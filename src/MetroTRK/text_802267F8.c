@@ -703,6 +703,9 @@ void TRKRestoreExtended1Block(void);
 
 s32 fn_80226794(void *arg0);
 
+/* .bss 0x8044C5A0: the message buffers */
+TRKMessageBuffer lbl_8044C5A0[3] = {0};
+
 s32 TRKInitializeMessageBuffers(void) {
     extern TRKMessageBuffer lbl_8044C5A0[3];
 
