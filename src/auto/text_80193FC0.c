@@ -2219,9 +2219,33 @@ void * fn_80193F4C(void *arg0, s32 arg1);
 
 void fn_80193FB8(s32 arg0, s32 arg1);
 
+extern void fn_800F0240();
+extern void fn_800F02DC();
+void fn_80194068(void *arg0);
+void fn_801942DC(void *arg0);
+void fn_801943A4(void *arg0);
+void fn_80194A90(void *arg0);
+M2C_UNK fn_80194AFC(s32 arg0, s32 arg1);
+void fn_80194B68(s32 arg0, s32 arg1);
+void fn_8019A3D0(void *arg0, s32 arg1);
+extern void fn_803ABC64();
+extern void fn_803ABC6C();
+extern void fn_803ABC74();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+void *lbl_80405958[22] = {
+    0, 0, &fn_80194AFC, &fn_801943A4,
+    &fn_803ABC64, &fn_803ABC68, &fn_803ABC6C, &fn_801BE33C,
+    &fn_803ABC74, &fn_80194A90, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_80194068, 0, 0,
+    &fn_80194B68, &fn_8019A3D0, &fn_800F0240, &fn_801942DC,
+    &fn_800F02DC, 0
+};  /* 0x80405958 size 0x58 */
+
 #pragma cplusplus on
 extern "C" void *fn_80193FC0(void *arg0) {
-    extern u8 lbl_80405958[88];
+    
     extern void *lbl_8056FFBC;
     void *obj;
     s32 val;
@@ -2229,7 +2253,7 @@ extern "C" void *fn_80193FC0(void *arg0) {
     f32 f;
 
     fn_801BE204(arg0);
-    vt = lbl_80405958;
+    vt = (u8 *)lbl_80405958;
     f = 0.0f;
     M2C_FIELD(arg0, u8 **, 0x10) = vt;
     vt += 0x38;

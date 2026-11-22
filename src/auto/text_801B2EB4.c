@@ -5224,6 +5224,22 @@ void fn_801B2E58(void *arg0);
 #pragma cplusplus off
 EmbeddedAt14 * fn_801B2EB4(EmbeddedAt14 *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
 #pragma cplusplus reset
+extern void fn_8001AEB4();
+extern void fn_8001AF68();
+extern void fn_8001B01C();
+extern void fn_8001B110();
+extern void fn_8001B1D0();
+extern void fn_8001B290();
+extern void fn_800F0240();
+void *fn_801B2FA4(void *arg0, s32 arg1);
+void fn_801B3680(void *arg0, s32 arg1);
+void *lbl_80406AA8[14] = {
+    0, 0, &fn_801B2FA4, &fn_8019A3D0,
+    &fn_800F0240, 0, 0, &fn_801B3680,
+    &fn_8001AEB4, &fn_8001AF68, &fn_8001B01C, &fn_8001B110,
+    &fn_8001B1D0, &fn_8001B290
+};  /* 0x80406AA8 size 0x38 */
+
 #pragma cplusplus off
 EmbeddedAt14 * fn_801B2EB4(EmbeddedAt14 *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
 #pragma cplusplus reset
@@ -5232,7 +5248,7 @@ EmbeddedAt14 *fn_801B2EB4(EmbeddedAt14 *arg0, void *arg1, s32 arg2, s32 arg3, s3
           M2C_UNK fn_8001A024(void *, f32);
     M2C_UNK fn_8039E28C(s32);
     void fn_8001AC78(void *, s32, s32, s32, s32, s32);
-    extern u8 lbl_80406AA8[];
+    
 
     
     
@@ -5245,7 +5261,7 @@ EmbeddedAt14 *fn_801B2EB4(EmbeddedAt14 *arg0, void *arg1, s32 arg2, s32 arg3, s3
     fn_8019A248((s32) arg0, base);
     fn_8001A024(&arg0->sub, 1.0f);
     M2C_FIELD(arg0, void **, 0) = lbl_80406AA8;
-    M2C_FIELD(arg0, void **, 0x18) = lbl_80406AA8 + 0x14;
+    M2C_FIELD(arg0, void **, 0x18) = lbl_80406AA8 + 5;
     M2C_FIELD(arg0, s32 *, 0xE8) = 0;
     M2C_FIELD(arg0, s32 *, 0xE4) = arg2;
     M2C_FIELD(arg0, s32 *, 0xEC) = arg4;
@@ -5278,13 +5294,13 @@ void *fn_801B2FA4(void *arg0, s32 arg1) {
     M2C_UNK fn_8001A104(void *, s32);
     M2C_UNK fn_8001BB1C(void *);
     M2C_UNK fn_8019A2F0(void *, s32);
-    extern u8 lbl_80406AA8[];
+    
     u32 level;
 
     if (arg0 != NULL) {
         level = M2C_FIELD(arg0, u32 *, 0x10C);
         M2C_FIELD(arg0, void **, 0) = lbl_80406AA8;
-        M2C_FIELD(arg0, void **, 0x18) = lbl_80406AA8 + 0x14;
+        M2C_FIELD(arg0, void **, 0x18) = lbl_80406AA8 + 5;
         if (level != fn_8000FCE0()) {
             fn_8000FB90(level);
         }

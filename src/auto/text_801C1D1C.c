@@ -6506,6 +6506,29 @@ void * fn_801C1D1C(void *arg0,s32 arg1,void *arg2);
 #pragma cplusplus off
 void * fn_801C1D1C(void *arg0,s32 arg1,void *arg2);
 #pragma cplusplus reset
+void fn_801C1F98(void *arg0);
+void fn_801C20F4(void *arg0);
+void fn_801C21A0(void *arg0);
+void fn_801C220C(void *arg0);
+void fn_801C2254(void *arg0);
+void fn_801C2348(void *arg0);
+void fn_801C23DC(void *arg0);
+void fn_801C2630(void *arg0);
+void fn_801C5D5C(void *arg0, s32 arg1);
+M2C_UNK fn_801C612C(s32 arg0, s32 arg1);
+void fn_801C6194(s32 arg0, s32 arg1);
+void fn_801C619C(s32 arg0, s32 arg1);
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+void *lbl_80406FD8[20] = {
+    0, 0, &fn_801C612C, &fn_801C20F4,
+    &fn_801C21A0, &fn_801C220C, &fn_801C2254, &fn_801C2348,
+    &fn_801C23DC, &fn_801C2630, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_801C1F98, 0, 0,
+    &fn_801C6194, &fn_8019A3D0, &fn_801C619C, &fn_801C5D5C
+};  /* 0x80406FD8 size 0x50 */
+
 #pragma cplusplus off
 void * fn_801C1D1C(void *arg0,s32 arg1,void *arg2);
 #pragma cplusplus reset
@@ -6518,7 +6541,7 @@ void *fn_80163F20(void *,s32,s32);
 void fn_801C577C(void *);
 M2C_UNK fn_8000ECA8(const char *,...);
 M2C_UNK fn_8000ED4C(char *,...);
-extern u8 lbl_80406FD8[];
+
 extern const char lbl_803C4670[];
 
 extern void *lbl_80570010;
@@ -6526,7 +6549,7 @@ void *p; s32 parent; s32 parent4;
 fn_800177E8(arg0,arg1);
 fn_8019A248((s32)arg0+0x34,(s32)arg2);
 M2C_FIELD(arg0,void**,0x10)=lbl_80406FD8;
-M2C_FIELD(arg0,void**,0x34)=lbl_80406FD8+0x38;
+M2C_FIELD(arg0,void**,0x34)=lbl_80406FD8 + 14;
 M2C_FIELD(arg0,u32*,0)=0x534E5553;
 lbl_80570010=arg0;
 M2C_FIELD(arg0,void**,0x48)=(u8*)lbl_8056FFBC+0x64;

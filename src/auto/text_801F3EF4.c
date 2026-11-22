@@ -438,6 +438,25 @@ void fn_801F3848(void *arg0);
 M2C_UNK fn_801F3D18(void *arg0);
 #pragma global_optimizer reset
 #pragma global_optimizer off
+extern void fn_800074F8();
+void *fn_801F40D8(void *arg0,s32 arg1);
+void fn_801F42B4(void *arg0);
+void fn_801F4A54(void *arg0);
+extern void fn_803ABC60();
+extern void fn_803ABC64();
+extern void fn_803ABC6C();
+extern void fn_803ABC74();
+extern void fn_803ABC78();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+void *lbl_80409700[14] = {
+    0, 0, &fn_801F40D8, &fn_803ABC60,
+    &fn_803ABC64, &fn_801F42B4, &fn_803ABC6C, &fn_801F4A54,
+    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_800074F8
+};  /* 0x80409700 size 0x38 */
+
 #pragma cplusplus off
 void * fn_801F3EF4(void *arg0, s32 arg1, s32 arg2, void *arg3, s32 arg4);
 #pragma cplusplus reset
@@ -449,7 +468,7 @@ s32 fn_801F0F54(s32);
 void fn_801F4F70(void *,s32,s32);
 void fn_801F65D0(void *);
 void *fn_801F72B8(void *,s32);
-extern u8 lbl_80409700[];
+
 extern const f32 lbl_80574488, lbl_8057448C;
 void *p;
 s32 temp;
@@ -535,7 +554,7 @@ extern "C" void fn_802A6B00(void*);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" void *fn_801F40D8(void *arg0,s32 arg1) {
- extern u8 lbl_80409700[];
+ 
  VChild *p;
  s32 offset,i;
  VChild *child;

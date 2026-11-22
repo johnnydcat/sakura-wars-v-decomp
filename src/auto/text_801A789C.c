@@ -4645,7 +4645,7 @@ extern "C" f32 fn_803A1194(struct Quat *);
 extern "C" f32 fn_8039E128(f32);
 extern "C" s32 fn_801A8578(void *arg0) {
     extern void *lbl_8056FFBC;
-    extern f32 lbl_805735C0;
+    
     struct Quat b;
     struct Quat a;
     void *mgr;
@@ -4677,7 +4677,7 @@ extern "C" s32 fn_801A8578(void *arg0) {
     if (fn_803A1194(&b) > limit) {
         return 0;
     }
-    return (fn_8039E128(lbl_805735C0) > M2C_FIELD(entry, f32 *, 0xE8)) == 0;
+    return (fn_8039E128(1.0f) > M2C_FIELD(entry, f32 *, 0xE8)) == 0;
 }
 
 #pragma global_optimizer off

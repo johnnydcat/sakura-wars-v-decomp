@@ -2348,6 +2348,31 @@ void fn_80195D6C(s32 arg0);
 #pragma global_optimizer off
 #pragma push
 #pragma opt_lifetimes off
+extern void fn_800F0240();
+extern void fn_800F02DC();
+M2C_UNK fn_801258A8(s32);
+void fn_8019623C(void);
+void fn_80196240(void *arg0);
+void fn_801962B4(void *arg0);
+void fn_80196304(void *arg0);
+void fn_80196388(void *arg0);
+void fn_801963B4(s32 arg0);
+void fn_8019A3D0(void *arg0, s32 arg1);
+extern void fn_803ABC64();
+extern void fn_803ABC6C();
+extern void fn_803ABC74();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+void *lbl_80405B10[22] = {
+    0, 0, &fn_801258A8, &fn_801962B4,
+    &fn_803ABC64, &fn_80196304, &fn_803ABC6C, &fn_80196388,
+    &fn_803ABC74, &fn_801BE340, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_8019623C, 0, 0,
+    &fn_801963B4, &fn_8019A3D0, &fn_800F0240, &fn_80196240,
+    &fn_800F02DC, 0
+};  /* 0x80405B10 size 0x58 */
+
 #pragma cplusplus off
 void * fn_80195D74(void *arg0,s32 arg1,s32 arg2,s32 arg3,u32 arg4);
 #pragma cplusplus reset
@@ -2356,7 +2381,7 @@ void fn_8037E2BC(void*); void fn_8037E458(void*,void*,u32);
 void fn_8037ED84(void*,f32,f32,f32,f32,f32,f32,f32,f32,f32);
 f32 fn_8039DF18(f32); void fn_801CBC9C(void*,const void*);
 void *fn_801B3700(void*,void*,s32,s32); void fn_801B3040(void*,s32,s32);
-extern u8 lbl_80405B10[];
+
 extern const f32 lbl_80573470,lbl_80573474,lbl_80573478,lbl_8057347C,lbl_80573480;
 u8 points[4][0x58];
 struct V4 delta;
@@ -2365,7 +2390,7 @@ void *target;
 void *actor,*effect,*resource;
 fn_801BE204(arg0,arg1,arg2,arg3,arg4);
 M2C_FIELD(arg0,void**,0x10)=lbl_80405B10;
-M2C_FIELD(arg0,void**,0x34)=lbl_80405B10+0x38;
+M2C_FIELD(arg0,void**,0x34)=&lbl_80405B10[14];
 fn_8037E2BC((u8*)arg0+0x60);
 M2C_FIELD(arg0,u32*,0)=0x504D554A;
 if(arg4==0)goto type0;

@@ -1,5 +1,7 @@
-/* Functions from 0x801E4380 to 0x801ED024, a part of text_801E4214.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x801E4380 to 0x801ED068 (incl. its static initialiser fn_801ED024, was text_801ED024.c), a part of text_801E4214.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#pragma readonly_strings on
+#pragma pool_strings on
 
 
 #pragma push
@@ -44,7 +46,7 @@ static inline s32 StringEquals8588(void *ref, void *str) {
 
 
 typedef struct Block6648 { s32 a,b,c,d; } Block6648;
-extern const Block6648 lbl_803C6300, lbl_803C6310;
+
 
 typedef struct String6010 { s32 length; s32 capacity; s32 refs; } String6010;
 
@@ -369,13 +371,22 @@ const u32 lbl_805741F0 = 0;
 #pragma cplusplus off
 void * fn_801E4380(void *arg0,s32 arg1);
 #pragma cplusplus reset
+/* command table: {id, name, pointer to member function (patched by the static initializer fn_801ED024)} */
+typedef struct Cmd801E4380 { s32 id; const char *name; s32 ptmf[3]; } Cmd801E4380;
+Cmd801E4380 lbl_80408858[2] = {
+    { 3, lbl_805741E8, { 0, 0, 0 } },
+    { 0, (const char *)&lbl_805741F0, { 0, 0, 0 } }
+};  /* 0x80408858 size 0x28 */
+
+extern void *lbl_80408900[16];
+
 #pragma cplusplus off
 void * fn_801E4380(void *arg0,s32 arg1);
 #pragma cplusplus reset
 void *fn_801E4380(void *arg0,s32 arg1) {
 M2C_UNK fn_80093C3C(void *,s32,s32);
 void fn_801EB34C(void *); void fn_801ECFA4(s32); void fn_801EAC8C(void *); void fn_8009518C(void *,void *);
-extern u8 lbl_80408900[],lbl_80408858[];
+
 s32 i;
 fn_80093C3C(arg0,arg1,0x1014);
 M2C_FIELD(arg0,void **,0x10)=lbl_80408900;
@@ -427,7 +438,7 @@ void * fn_801E45C4(void *arg0, s32 arg1);
 void * fn_801E45C4(void *arg0, s32 arg1);
 #pragma cplusplus reset
 void *fn_801E45C4(void *arg0, s32 arg1) {
-extern u8 lbl_80408900[];
+
 M2C_UNK fn_80010E90(void*,s32);
 M2C_UNK fn_80017884(void*);
 M2C_UNK fn_80093D04(void*,s32);
@@ -528,6 +539,10 @@ return arg0;
 #pragma cplusplus on
 }
 
+extern const Block6648 lbl_803C6300;
+extern const Block6648 lbl_803C6310;
+
+
 extern "C" void fn_801ECAA8(void *);
 extern "C" void fn_801EACFC(void *);
 extern "C" void *fn_801ED068(void *, void *);
@@ -605,7 +620,7 @@ extern "C" void fn_801EBCCC(void*);
    (clone webs of p colour before those of obj). */
 #pragma opt_common_subs off
 extern "C" void fn_801E4890(void *arg0) {
-    extern u8 lbl_803C6320[];
+    
     
     void *ctx;
     void *p;
@@ -636,7 +651,7 @@ extern "C" void fn_801E4890(void *arg0) {
         if (p) p = fn_803696A4(p);
         M2C_FIELD(arg0, void **, 0xF0) = p;
         if (!M2C_FIELD(arg0, void **, 0x560) || !M2C_FIELD(arg0, void **, 0xB4) || !M2C_FIELD(arg0, void **, 0xAC) || !M2C_FIELD(arg0, void **, 0xEC) || !p) {
-            fn_800179FC(arg0, lbl_803C6320);
+            fn_800179FC(arg0, "[AMV] AMConductor Error (_PHASE_INIT)");
             goto failure;
         }
         M2C_FIELD(arg0, s32 *, 0x55C) = 0;
@@ -663,8 +678,8 @@ extern "C" void fn_801E4890(void *arg0) {
             fn_801E0A14(ctx,fn_801EEBE0(M2C_FIELD(arg0,void**,0xB0)),(s32)p);
             M2C_FIELD(arg0,s32*,0x538)=fn_801EEE80(M2C_FIELD(arg0,void**,0xB0));
             if(fn_801EED40(M2C_FIELD(arg0,void**,0xB0))==0x7A90F)
-                fn_8001788C(arg0,lbl_803C6320+0x26,0x7A90F);
-            else fn_800179FC(arg0,lbl_803C6320+0x44,0x7A90F,fn_801EED40(M2C_FIELD(arg0,void**,0xB0)));
+                fn_8001788C(arg0,"[AMV] EVE Version Agree. [%d]",0x7A90F);
+            else fn_800179FC(arg0,"[AMV] EVE Version Disagree. K[%d] D[%d]",0x7A90F,fn_801EED40(M2C_FIELD(arg0,void**,0xB0)));
         }
         fn_801F03B8(M2C_FIELD(arg0,void**,0xB4));
         fn_801EAEB8(arg0);
@@ -673,7 +688,7 @@ extern "C" void fn_801E4890(void *arg0) {
 
 case 4:
  if(!fn_801F0300(M2C_FIELD(arg0,void**,0xB4))) break;
- fn_8001788C(arg0,lbl_803C6320+0x6C);
+ fn_8001788C(arg0,"[AMV] Init File Read.");
  if(!fn_801ECC70(arg0)) break;
  for(slot=(u8*)arg0,rec=(u8*)arg0,i=0;i<3;i++,slot+=4,rec+=36) if(!M2C_FIELD(slot,void**,0xA0)&&M2C_FIELD(rec,s32*,0x48C)!=-1) fn_801F05E8(M2C_FIELD(arg0,void**,0xB4),M2C_FIELD(rec,s32*,0x48C),i);
  M2C_FIELD(arg0,s32*,0x500)=5;
@@ -682,7 +697,7 @@ case 5:
  fn_801EB190(arg0); M2C_FIELD(arg0,s32*,0x500)=6;
 case 6: { u8 *slot; s32 i;
  for(slot=(u8*)arg0,i=0;i<3;i++,slot+=4) if(M2C_FIELD(slot,void**,0xA0)&&!fn_801F4FE8(M2C_FIELD(slot,void**,0xA0),0)) return;
- fn_801F07CC(M2C_FIELD(arg0,void**,0xB4)); fn_801E6648(arg0,M2C_FIELD(arg0,s32*,0x468),1); fn_8001788C(arg0,lbl_803C6320+0x82); break;
+ fn_801F07CC(M2C_FIELD(arg0,void**,0xB4)); fn_801E6648(arg0,M2C_FIELD(arg0,s32*,0x468),1); fn_8001788C(arg0,"[AMV] Default Puppet Ready."); break;
 }
 case 7: { s32 i;
  fn_801ECFA4((s32)arg0); fn_801EC6F0(arg0);
@@ -706,7 +721,7 @@ case 9: { s32 n;
  }
  if(M2C_FIELD(arg0,void**,0x9C)) {if(!fn_801F1B68(M2C_FIELD(arg0,void**,0x9C),0)) break;if(fn_801E9438(arg0,21)) break;fn_801ECFD0(arg0);}
  else if(!fn_801F1B68(M2C_FIELD(arg0,void**,0x98),0)) break;
- if(fn_801EBEFC(arg0)==1U) fn_8001788C(arg0,lbl_803C6320+0x9E);else fn_800179FC(arg0,lbl_803C6320+0xB7);
+ if(fn_801EBEFC(arg0)==1U) fn_8001788C(arg0,"[AMV] Create Glare Work.");else fn_800179FC(arg0,"[AMV] Create Glare Work Failed.");
  for(slot=(u8*)arg0,rec=(u8*)arg0,n=0;n<3;n++,slot+=4,rec+=36) if(!M2C_FIELD(slot,void**,0xA0)&&M2C_FIELD(rec,s32*,0x48C)!=-1) fn_801F05E8(M2C_FIELD(arg0,void**,0xB4),M2C_FIELD(rec,s32*,0x48C),n);
  if(!M2C_FIELD(arg0,void**,0x94)) {if(fn_801E9438(arg0,17)) fn_801E7A54((s32)arg0);else fn_801EB238(arg0);}
  M2C_FIELD(arg0,s32*,0x500)=11;break; }
@@ -744,7 +759,7 @@ case 13:
  M2C_FIELD(arg0,s32*,0x500)=18;
  } else {fn_801EC150(arg0);M2C_FIELD(arg0,s32*,0x500)=15;}
  fn_801E9400(arg0,17,0);fn_801E9400(arg0,18,0);fn_801E9400(arg0,13,0);fn_801E9400(arg0,0,1);
- fn_8001788C(arg0,lbl_803C6320+0xD7);break;
+ fn_8001788C(arg0,"[AMV] AMConductor Ready.");break;
 case 14: { s32 i; 
  for(rec=(u8*)arg0,i=0;i<3;i++,rec+=4) if(M2C_FIELD(rec,void**,0xA0)&&fn_801F53F0(M2C_FIELD(rec,void**,0xA0))==4) break;
  if(M2C_FIELD(arg0,s32*,0x468)==6&&!fn_801FB884(M2C_FIELD(arg0,void**,0x94))) break;
@@ -885,11 +900,11 @@ void fn_801E59C8(void *arg0);
 void fn_801E59C8(void *arg0);
 #pragma cplusplus reset
 void fn_801E59C8(void *arg0) {
-    extern u8 lbl_803C6320[];
+    
     M2C_UNK fn_8001788C(void *, void *, ...);
 
     fn_801E9400(arg0, 4, 0);
-    fn_8001788C(arg0, lbl_803C6320 + 0xF0);
+    fn_8001788C(arg0, "[AMV] MvStart() Called.");
 }
 
 #pragma cplusplus off
@@ -932,7 +947,7 @@ s32 fn_801E5A6C(void *arg0) {
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" s32 fn_801E5A74(SlotOwner *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    extern u8 lbl_803C6320[];
+    
     M2C_UNK fn_800179FC(void *, void *, ...);
     s32 fn_801E7AD8(void *);
     s32 fn_801F10FC(s32);
@@ -957,7 +972,7 @@ extern "C" s32 fn_801E5A74(SlotOwner *arg0, s32 arg1, s32 arg2, s32 arg3, s32 ar
             if (i == 2) {
                 arg5 = fn_801E7AD8(arg0);
                 if (arg5 < 0) {
-                    fn_800179FC(arg0, lbl_803C6320 + 0x108);
+                    fn_800179FC(arg0, "[AMV] Can't Get PuppetID");
                     return 0;
                 }
                 if (arg7 < 0) {
@@ -971,13 +986,13 @@ extern "C" s32 fn_801E5A74(SlotOwner *arg0, s32 arg1, s32 arg2, s32 arg3, s32 ar
             if (arg4 == arg0->recs[i].unk0) {
                 arg4 = i;
                 if (arg1 == arg0->recs[i].unk0) {
-                    fn_800179FC(arg0, lbl_803C6320 + 0x121);
+                    fn_800179FC(arg0, "[AMV] Can't Set Companion MySelf");
                     return 0;
                 }
                 break;
             }
             if (i == 2) {
-                fn_800179FC(arg0, lbl_803C6320 + 0x142, fn_801F10FC(arg4));
+                fn_800179FC(arg0, "[AMV] Can't Find %s", fn_801F10FC(arg4));
                 M2C_FIELD(arg0, u32 *, 4) |= 0x40000000;
                 return 0;
             }
@@ -988,11 +1003,11 @@ extern "C" s32 fn_801E5A74(SlotOwner *arg0, s32 arg1, s32 arg2, s32 arg3, s32 ar
     }
     if (arg2 == 1) {
         if (arg7 == 0) {
-            fn_800179FC(arg0, lbl_803C6320 + 0x156);
+            fn_800179FC(arg0, "[AMV] Host Puppet is Not Control Mode [0]");
             arg7 = 1;
         }
     } else if (arg7 != 0 && (arg2 == 6 || arg2 == 2 || arg2 == 3)) {
-        fn_800179FC(arg0, lbl_803C6320 + 0x180);
+        fn_800179FC(arg0, "[AMV] Host Puppet is Not Control Mode [1]");
         arg7 = 0;
     }
     arg0->recs[arg5].unk0 = arg1;
@@ -2453,7 +2468,7 @@ s32 fn_801E8128(void *arg0, s32 arg1) {
  void fn_803AC2D4(void**,void**,s32);
  s32 fn_8021C530(void*,void*);
  void fn_801ECF10(void*,s32);
- extern u8 lbl_803C6320[];
+ 
  extern void *lbl_8056FC10;
  void *sp10; void *spC; void *sp8;
  void *manager; void *str; s32 equal; s32 rem; s32 i;
@@ -2482,12 +2497,12 @@ s32 fn_801E8128(void *arg0, s32 arg1) {
  if(M2C_FIELD(p,s32*,0x48C)!=-1&&(u32)(M2C_FIELD(p,s32*,0x490)-1)<=4)M2C_FIELD(p,s32*,0x494)=arg1;
  }
  fn_803AC2D4(&sp8,&sp10,2);
- str=lbl_803C6320+0x1AA;
+ str="NW";
  equal=fn_8021C530(sp8?(u8*)sp8+12:lbl_8056FC10,str)==0;
  {void *ref=sp8;if(ref && --M2C_FIELD(ref,s32*,8)==0)fn_8037D0E8(ref,0);}
  if(equal){fn_801E9400(arg0,20,1);M2C_FIELD(arg0,s32*,0x534)=2;M2C_FIELD(arg0,s32*,0x500)=18;}
  else{fn_801E9400(arg0,20,0);if(M2C_FIELD(arg0,s32*,0x98))fn_801ECF10(arg0,arg1);M2C_FIELD(arg0,s32*,0x500)=14;}
- fn_8001788C(arg0,lbl_803C6320+0x1AD,sp10?(u8*)sp10+12:lbl_8056FC10);
+ fn_8001788C(arg0,"[AMV] AMConductor : Run Module [%s]",sp10?(u8*)sp10+12:lbl_8056FC10);
  {void *ref=sp10;if(ref && --M2C_FIELD(ref,s32*,8)==0)fn_8037D0E8(ref,0);}return 1;
 }
 
@@ -2504,7 +2519,7 @@ void fn_801EF154(s32,void**);
 s32 fn_8021C530(void*,void*);
 s32 fn_800A6B60(void);
 s32 fn_800A3B68(s32,s32,s32,s32,s32);
-extern u8 lbl_803C6320[];
+
 extern void *lbl_8056FC10;
 s32 pos[4];
 void *text;
@@ -2515,28 +2530,28 @@ s32 value;
 void *name;
 text=0;
 fn_803AC664(&text,arg1);
-if(fn_801E9438(arg0,2)){fn_8001788C(arg0,lbl_803C6320+0x1D1,arg1);{void *ref=text;if(ref && --M2C_FIELD(ref,s32*,8)==0)fn_8037D0E8(ref,0);}return;}
+if(fn_801E9438(arg0,2)){fn_8001788C(arg0,"[AMV] SetModuleName(%s) Failed.",arg1);{void *ref=text;if(ref && --M2C_FIELD(ref,s32*,8)==0)fn_8037D0E8(ref,0);}return;}
 ref=text;
 length=ref?M2C_FIELD(ref,s32*,4):0;
-if(!length){fn_8001788C(arg0,lbl_803C6320+0x1F1);{void *ref=text;if(ref && --M2C_FIELD(ref,s32*,8)==0)fn_8037D0E8(ref,0);}return;}
-if((name=lbl_803C6320+0x206, ((u32)__cntlzw((u32)fn_8021C530((ref?(u8*)ref+12:lbl_8056FC10),name))>>5))||(name=lbl_803C6320+0x210, ((u32)__cntlzw((u32)fn_8021C530((ref?(u8*)ref+12:lbl_8056FC10),name))>>5))||(name=lbl_803C6320+0x21E, ((u32)__cntlzw((u32)fn_8021C530((ref?(u8*)ref+12:lbl_8056FC10),name))>>5))||((u32)__cntlzw((u32)fn_8021C530((ref?(u8*)ref+12:lbl_8056FC10),(M2C_FIELD(arg0,void**,0x4F8)?(u8*)M2C_FIELD(arg0,void**,0x4F8)+12:lbl_8056FC10)))>>5)){
-if(((u32)__cntlzw((u32)fn_8021C530((ref?(u8*)ref+12:lbl_8056FC10),(M2C_FIELD(arg0,void**,0x4F8)?(u8*)M2C_FIELD(arg0,void**,0x4F8)+12:lbl_8056FC10)))>>5))fn_803AC664((void**)((u8*)arg0+0x4F8),lbl_803C6320+0x22B);
+if(!length){fn_8001788C(arg0,"[AMV] Auto Move End.");{void *ref=text;if(ref && --M2C_FIELD(ref,s32*,8)==0)fn_8037D0E8(ref,0);}return;}
+if((name="RadioShow", ((u32)__cntlzw((u32)fn_8021C530((ref?(u8*)ref+12:lbl_8056FC10),name))>>5))||(name="CameraTheater", ((u32)__cntlzw((u32)fn_8021C530((ref?(u8*)ref+12:lbl_8056FC10),name))>>5))||(name="CameraFinish", ((u32)__cntlzw((u32)fn_8021C530((ref?(u8*)ref+12:lbl_8056FC10),name))>>5))||((u32)__cntlzw((u32)fn_8021C530((ref?(u8*)ref+12:lbl_8056FC10),(M2C_FIELD(arg0,void**,0x4F8)?(u8*)M2C_FIELD(arg0,void**,0x4F8)+12:lbl_8056FC10)))>>5)){
+if(((u32)__cntlzw((u32)fn_8021C530((ref?(u8*)ref+12:lbl_8056FC10),(M2C_FIELD(arg0,void**,0x4F8)?(u8*)M2C_FIELD(arg0,void**,0x4F8)+12:lbl_8056FC10)))>>5))fn_803AC664((void**)((u8*)arg0+0x4F8),"");
 else{void *p=text;if(p)++M2C_FIELD(p,s32*,8);copy=p;fn_801EF154(M2C_FIELD(arg0,s32*,0xB0),&copy);{void *ref=copy;if(ref && --M2C_FIELD(ref,s32*,8)==0)fn_8037D0E8(ref,0);}}
 M2C_FIELD(arg0,s32*,0x47C)=6;M2C_FIELD(arg0,s32*,0x500)=18;
 value=fn_801E7A9C(arg0);{s32 i;for(i=0;i<3;i++){void *p=(u8*)arg0+i*0x24;if(M2C_FIELD(p,s32*,0x48C)!=-1 && M2C_FIELD(p,s32*,0x490)!=6)M2C_FIELD(p,s32*,0x494)=value;}}
-}else if((name=lbl_803C6320+0x22C, ((u32)__cntlzw((u32)fn_8021C530((ref?(u8*)ref+12:lbl_8056FC10),name))>>5))){
+}else if((name="CameraTron", ((u32)__cntlzw((u32)fn_8021C530((ref?(u8*)ref+12:lbl_8056FC10),name))>>5))){
 M2C_FIELD(arg0,s32*,0x47C)=7;
 fn_801E68A0((s32)arg0,pos);
 value=fn_801F1B7C(M2C_FIELD(arg0,s32*,0x98),pos)/10;
 {s32 i;for(i=0;i<3;i++){void *p=(u8*)arg0+i*0x24;if(M2C_FIELD(p,s32*,0x48C)!=-1 && M2C_FIELD(p,s32*,0x490)!=6)M2C_FIELD(p,s32*,0x494)=value;}}
 M2C_FIELD(arg0,s32*,0x500)=14;
 }else{
-if(((u32)__cntlzw((u32)fn_8021C530((ref?(u8*)ref+12:lbl_8056FC10),(M2C_FIELD(arg0,void**,0x4FC)?(u8*)M2C_FIELD(arg0,void**,0x4FC)+12:lbl_8056FC10)))>>5))fn_803AC664((void**)((u8*)arg0+0x4FC),lbl_803C6320+0x22B);
+if(((u32)__cntlzw((u32)fn_8021C530((ref?(u8*)ref+12:lbl_8056FC10),(M2C_FIELD(arg0,void**,0x4FC)?(u8*)M2C_FIELD(arg0,void**,0x4FC)+12:lbl_8056FC10)))>>5))fn_803AC664((void**)((u8*)arg0+0x4FC),"");
 M2C_FIELD(arg0,s32*,0x47C)=1;M2C_FIELD(arg0,s32*,0x500)=14;
 }
 length=(s32)(text?(u8*)text+12:lbl_8056FC10);
 M2C_FIELD(arg0,s32*,0x464)=fn_800A3B68(fn_800A6B60(),M2C_FIELD(arg0,s32*,0x460),length,1,0);
-fn_8001788C(arg0,lbl_803C6320+0x237,(text?(u8*)text+12:lbl_8056FC10));
+fn_8001788C(arg0,"[AMV] Run Module [%s]",(text?(u8*)text+12:lbl_8056FC10));
 {void *ref=text;if(ref && --M2C_FIELD(ref,s32*,8)==0)fn_8037D0E8(ref,0);}
 }
 #pragma opt_common_subs reset
@@ -2584,7 +2599,7 @@ s32 fn_801EEAF0(s32,void **);
 s32 fn_801F50F0(void *);
 M2C_UNK fn_801F5328(void *,s32);
 M2C_UNK fn_8037D0E8(void *,s32);
-extern u8 lbl_803C6320[];
+
 extern void *lbl_8056FC10;
     void *spC;
     void *sp8;
@@ -2676,7 +2691,7 @@ extern void *lbl_8056FC10;
     if (fn_801EE7A8(M2C_FIELD(arg0, s32 *, 0xB0), &spC, temp_r31, fn_801E0B18(temp_r27)) < 0) {
         if (temp_r28 != 0x32) {
             temp_r27 = fn_801E61BC(arg0);
-            fn_800179FC(arg0, lbl_803C6320 + 0x24D, temp_r31, fn_801E0B18(temp_r27));
+            fn_800179FC(arg0, "[AMV] Eve Error AT %d : TM = %d. ", temp_r31, fn_801E0B18(temp_r27));
             M2C_FIELD(arg0, s32 *, 0x4) = (s32) (M2C_FIELD(arg0, s32 *, 0x4) | 0x40000000);
         }
         obj=spC;
@@ -3160,7 +3175,7 @@ s32 fn_801E98FC(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 fn_801E98FC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_800179FC(void *, void *, ...);
     s32 fn_801F50F0(void *);
-    extern u8 lbl_803C6320[];
+    
     s32 found;
     s32 i;
     void *p;
@@ -3173,7 +3188,7 @@ s32 fn_801E98FC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         }
     }
     if (found < 0) {
-        fn_800179FC(arg0, lbl_803C6320 + 0x26F);
+        fn_800179FC(arg0, "[AMV] SetPuppetParam Error : Bad CharID");
         return 0;
     }
     M2C_FIELD((u8 *) arg0 + found * 0x24, s32 *, 0x490) = arg2;
@@ -3251,11 +3266,11 @@ void fn_801E9B14(void *arg0, s32 arg1) {
     void fn_801E9B78(void *);
     s32 fn_80011C84(s32, s32, s32);
     M2C_UNK fn_8001788C(void *, void *, ...);
-    extern u8 lbl_803C6320[];
+    
 
     fn_801E9B78(arg0);
     M2C_FIELD(arg0, s32 *, 0xF8) = fn_80011C84(arg1, 0, 0);
-    fn_8001788C(arg0, lbl_803C6320 + 0x297);
+    fn_8001788C(arg0, "[AMV] PlayCTronCatch");
 }
 
 #pragma use_lmw_stmw reset
@@ -3368,7 +3383,7 @@ void fn_801EA510(void *arg0);
 void fn_801EA510(void *arg0){
 u64 fn_803AD5E0(void*,s32);u64 fn_803AD394(void*);u64 fn_803AD7F8(void*);
 void fn_8009429C(void*,s32*);char *fn_80010E2C(s32,s32);M2C_UNK fn_8001788C(void*,void*,...);M2C_UNK fn_800179FC(void*,void*,...);void *fn_803ACD98(void*,s8*,s32,s32);s32 strlen(s8*);
-extern u8 lbl_803C6320[];
+
 ScriptPairEA510 src;ScriptWordEA510 x;
 ScriptWordEA510 t0;
 ScriptWordEA510 t1;
@@ -3484,10 +3499,10 @@ if(M2C_FIELD(arg0,s32*,0x45C)>=0)fn_801E5770(arg0,M2C_FIELD(arg0,s32*,0x460),M2C
 M2C_FIELD(arg0,s32*,0x55C)=1;M2C_FIELD(arg0,s32*,0x58)++;
 stage1:
 if(M2C_FIELD(arg0,s32*,0x45C)<0 && !fn_801E9438(arg0,4)){
-fn_801E9400(arg0,0x11,0);fn_801E9400(arg0,0x12,0);fn_8001788C(arg0,lbl_803C6320+0x2AC);zero1=0;fn_8009429C(arg0,&zero1);}
-if(!fn_801E9438(arg0,0x11)){fn_8001788C(arg0,lbl_803C6320+0x2AC);zero2=0;fn_8009429C(arg0,&zero2);}return;
+fn_801E9400(arg0,0x11,0);fn_801E9400(arg0,0x12,0);fn_8001788C(arg0,"[AMV] Resume Success.");zero1=0;fn_8009429C(arg0,&zero1);}
+if(!fn_801E9438(arg0,0x11)){fn_8001788C(arg0,"[AMV] Resume Success.");zero2=0;fn_8009429C(arg0,&zero2);}return;
 }return;
-fail:fn_800179FC(arg0,lbl_803C6320+0x2C2);M2C_FIELD(arg0,s32*,0x500)=-1;M2C_FIELD(arg0,u32*,4)|=0x40000000;zero3=0;fn_8009429C(arg0,&zero3);
+fail:fn_800179FC(arg0,"[AMV] Resume Failed");M2C_FIELD(arg0,s32*,0x500)=-1;M2C_FIELD(arg0,u32*,4)|=0x40000000;zero3=0;fn_8009429C(arg0,&zero3);
 }
 #pragma pop
 
@@ -3524,7 +3539,7 @@ void fn_801EACFC(void *arg0) {
     void fn_801E0EF8(void *, s32);
     s32 fn_801E13CC(void *);
     s32 fn_801F50DC(s32);
-    extern u8 lbl_803C6320[];
+    
     void *mgr;
     void *obj;
     s32 state;
@@ -3533,13 +3548,13 @@ void fn_801EACFC(void *arg0) {
 
     mgr = fn_801E61BC(arg0);
     if (mgr == NULL) {
-        fn_800179FC(arg0, lbl_803C6320 + 0x2D6);
+        fn_800179FC(arg0, "[AMV] AMConductor Error (Can't Get CTron)");
         M2C_FIELD(arg0, s32 *, 0x500) = -1;
         M2C_FIELD(arg0, u32 *, 4) |= 0x40000000;
     }
     obj = (void *) fn_80095D1C(0x1003);
     if (obj == NULL) {
-        fn_800179FC(arg0, lbl_803C6320 + 0x300);
+        fn_800179FC(arg0, "[AMV] AMConductor Error (Can't Get ADV Log.)");
         M2C_FIELD(arg0, s32 *, 0x500) = -1;
         return;
     }
@@ -3727,15 +3742,15 @@ void fn_801EB34C(void *arg0);
 #pragma cplusplus reset
 void fn_801EB34C(void *arg0) {
     M2C_UNK fn_803AC664(void *, void *, ...);
-    extern u8 lbl_803C6320[];
+    
 
     M2C_FIELD(arg0, s32 *, 0x460) = 0;
     M2C_FIELD(arg0, s32 *, 0x45C) = -1;
     M2C_FIELD(arg0, s32 *, 0x478) = 0;
     M2C_FIELD(arg0, s32 *, 0x47C) = 0;
     fn_801EC764(arg0, -1);
-    fn_803AC664((u8 *) arg0 + 0x4FC, &lbl_803C6320[0x22B]);
-    fn_803AC664((u8 *) arg0 + 0x4F8, &lbl_803C6320[0x22B]);
+    fn_803AC664((u8 *) arg0 + 0x4FC, "");
+    fn_803AC664((u8 *) arg0 + 0x4F8, "");
 }
 
 #pragma use_lmw_stmw on
@@ -3841,7 +3856,7 @@ void fn_801F1C40(void*);
 void fn_801F53F8(void*,s32);
 void fn_801ECA0C(void*);
 M2C_UNK fn_801EC764(void*,s32);
-extern u8 lbl_803C6320[];
+
 Variant v;
 s32 command;
 f32 value;
@@ -3867,8 +3882,8 @@ id=fn_801EEC90(M2C_FIELD(arg0,s32*,0xB0));
 if(id) {
 M2C_FIELD(arg0,s32*,0x464)=fn_800A3B68(fn_800A6B60(),M2C_FIELD(arg0,s32*,0x460),id,1,0);
 M2C_FIELD(arg0,s32*,0x47C)=2;
-fn_8001788C(arg0,lbl_803C6320+0x1AD,id);
-} else {fn_800179FC(arg0,lbl_803C6320+0x32D);M2C_FIELD(arg0,s32*,0x500)=-1;}
+fn_8001788C(arg0,"[AMV] AMConductor : Run Module [%s]",id);
+} else {fn_800179FC(arg0,"[AMV] AMConductor : TimeUpModule Error");M2C_FIELD(arg0,s32*,0x500)=-1;}
 return;
 }
 }
@@ -4443,7 +4458,7 @@ s32 fn_80010D10(void);
 s32 fn_80095D1C(s32);
 s32 fn_800DB500(void);
 s32 fn_802065C0(void*);
-extern u8 lbl_803C6320[];
+
 s32 state,mode,kind,timer;
 void *a,*b;
 mode=fn_80010D10();
@@ -4452,11 +4467,11 @@ if(timer>0) {M2C_FIELD(arg0,s32*,0x534)=timer-1;return;}
 state=M2C_FIELD(arg0,s32*,0x500);
 if(state==16 || state==22 || state==27 || state==30 || state==31 || ((kind=M2C_FIELD(arg0,s32*,0x47C))>0 && kind!=6)) {
 if(state==14 && fn_801E9438(arg0,28)==0) {
-if(mode!=2) {fn_80010CC0(2);fn_8001788C(arg0,lbl_803C6320+0x354);}
-} else if(mode!=1) {fn_80010CC0(1);fn_8001788C(arg0,lbl_803C6320+0x36F);}
+if(mode!=2) {fn_80010CC0(2);fn_8001788C(arg0,"[AMV] _gnkSetFrameCount(2)");}
+} else if(mode!=1) {fn_80010CC0(1);fn_8001788C(arg0,"[AMV] _gnkSetFrameCount(1)");}
 } else if(kind==6 && (((a=(void*)fn_80095D1C(0x1000),b=(void*)fn_80095D1C(0x1003),a!=0) && fn_802065C0(a)!=0) || (b!=0 && (M2C_FIELD(b,u32*,4)&0x1000)) || fn_800DB500()!=0)) {
-if(mode!=1) {fn_80010CC0(1);fn_8001788C(arg0,lbl_803C6320+0x36F);}
-} else if(mode!=2) {fn_80010CC0(2);fn_8001788C(arg0,lbl_803C6320+0x354);}
+if(mode!=1) {fn_80010CC0(1);fn_8001788C(arg0,"[AMV] _gnkSetFrameCount(1)");}
+} else if(mode!=2) {fn_80010CC0(2);fn_8001788C(arg0,"[AMV] _gnkSetFrameCount(2)");}
 }
 
 #pragma dont_inline reset
@@ -4492,7 +4507,7 @@ extern "C" s32 fn_801ECC70(void *arg0) {
     void *fn_80370FFC(void *, s32, s32);
     s32 fn_803718D8(void *);
     s32 fn_80381440(char *);
-    extern u8 lbl_803C6320[];
+    
     s32 data;
     void *p;
     u8 *slot;
@@ -4576,7 +4591,7 @@ fail:
     if (reader != NULL) {
         fn_8000D810(reader);
     }
-    fn_800179FC(arg0, lbl_803C6320 + 0x38A);
+    fn_800179FC(arg0, "[AMV] Create Tag Failed");
     M2C_FIELD(arg0, u32 *, 4) |= 0x40000000;
     return 0;
 }
@@ -4653,3 +4668,51 @@ void fn_801ECFD0(void *arg0) {
     }
 }
 
+extern void fn_800074F8();
+extern void fn_80093DC0();
+extern void fn_80093E54();
+extern void fn_803ABC64();
+extern void fn_803ABC6C();
+extern void fn_803ABC70();
+extern void fn_803ABC74();
+extern void fn_803ABC78();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+void *lbl_80408900[16] = {
+    0, 0, &fn_801E45C4, &fn_80093E54,
+    &fn_803ABC64, &fn_801E4890, &fn_803ABC6C, &fn_803ABC70,
+    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_800074F8, &fn_801E9BC4, &fn_80093DC0
+};  /* 0x80408900 size 0x40 */
+
+const Block6648 lbl_803C6300 = {
+    0x4313999A, 0x418E6666, 0x42333333, 0
+};  /* 0x803C6300 size 0x10 */
+const Block6648 lbl_803C6310 = {
+    0x42EF6666, 0x4190CCCD, 0xC2060000, 0
+};  /* 0x803C6310 size 0x10 */
+
+/* static initialiser of the command table (was text_801ED024.c) */
+#pragma cplusplus off
+/* pointer to member function: {this delta, vtable offset (-1: not virtual), function} */
+typedef struct {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+} S3;
+
+extern void fn_801EA510();
+S3 lbl_80408940 = { 0, -1, (s32)&fn_801EA510 };  /* 0x80408940 size 0x10 */
+
+void fn_801ED024(void) {
+    extern S3 lbl_803C9750;
+
+    M2C_FIELD(lbl_80408858, S3 *, 8) = lbl_80408940;
+    M2C_FIELD(lbl_80408858, S3 *, 0x1C) = lbl_803C9750;
+}
+
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B3168)(void) = (void (*)(void))fn_801ED024;
+#pragma force_active reset
+#pragma cplusplus reset

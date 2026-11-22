@@ -6090,6 +6090,8 @@ void fn_801C619C(s32 arg0, s32 arg1);
 #pragma cplusplus off
 void * fn_801C61A4(void *arg0, s32 arg1);
 #pragma cplusplus reset
+extern void *lbl_804070A8[24];
+
 #pragma cplusplus off
 void * fn_801C61A4(void *arg0, s32 arg1);
 #pragma cplusplus reset
@@ -6099,7 +6101,7 @@ void *fn_801C61A4(void *arg0, s32 arg1) {
     void fn_8037EEDC(void *, s32, s32);
     void *fn_8000D760(s32);
     void *fn_801475F8(void *, s32);
-    extern u8 lbl_804070A8[96];
+    
     void *obj;
     s32 base;
 
@@ -6110,7 +6112,7 @@ void *fn_801C61A4(void *arg0, s32 arg1) {
     }
     fn_8019A248((s32) arg0 + 0x34, base);
     M2C_FIELD(arg0, void **, 0x10) = lbl_804070A8;
-    M2C_FIELD(arg0, void **, 0x34) = lbl_804070A8 + 0x38;
+    M2C_FIELD(arg0, void **, 0x34) = lbl_804070A8 + 14;
     M2C_FIELD(arg0, s32 *, 0x4C) = arg1;
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
     M2C_FIELD(arg0, s32 *, 0x50) = 0;
@@ -8022,3 +8024,22 @@ extern "C" void fn_80188C68(void *arg0);
 typedef struct { s32 v[4]; } Q4;
 extern "C" void fn_8018F1C8(void *arg0);
 #pragma cplusplus reset
+
+M2C_UNK fn_800EF798(s32, s32);
+extern void fn_800F0240();
+extern void fn_800F453C();
+extern void fn_803ABC64();
+extern void fn_803ABC6C();
+extern void fn_803ABC74();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+void *lbl_804070A8[24] = {
+    0, 0, &fn_800EF798, &fn_803ABC60,
+    &fn_803ABC64, &fn_801C6308, &fn_803ABC6C, &fn_801C6584,
+    &fn_803ABC74, &fn_801C659C, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_801C6278, 0, 0,
+    &fn_801C8D20, &fn_8019A3D0, &fn_800F0240, &fn_800F453C,
+    &fn_801C8110, &fn_801C8284, &fn_801C7CC8, 0
+};  /* 0x804070A8 size 0x60 */
+

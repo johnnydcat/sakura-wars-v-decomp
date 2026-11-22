@@ -4445,7 +4445,7 @@ void fn_801A9A14(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_803A1010();
     s32 fn_801C113C();
     extern const char lbl_803C2F90[];
-    extern f32 lbl_805735C8, lbl_805735CC, lbl_805735D0;
+    
     struct { void *p; } camera;
     struct {
         void *owner;
@@ -4480,10 +4480,10 @@ void fn_801A9A14(void *arg0, s32 arg1, s32 arg2) {
     param.actor = (void *)arg1;
     param.kind = M2C_FIELD(arg0, s32 *, 0x48);
     param.type = arg2;
-    param.pos.x = lbl_805735C8;
-    param.pos.y = lbl_805735C8;
-    param.pos.z = lbl_805735C8;
-    param.pos.w = lbl_805735CC;
+    param.pos.x = 0.0f;
+    param.pos.y = 0.0f;
+    param.pos.z = 0.0f;
+    param.pos.w = 1.0f;
     camera.p = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
     if (camera.p == NULL || arg1 == 0) {
         return;
@@ -4686,15 +4686,15 @@ void fn_801A9A14(void *arg0, s32 arg1, s32 arg2) {
             break;
         }
         fn_801C8D28((void *)arg1);
-        z = lbl_805735D0 * (M2C_FIELD(arg1, f32 *, 0x280) + M2C_FIELD(arg1, f32 *, 0x290));
+        z = 0.5f * (M2C_FIELD(arg1, f32 *, 0x280) + M2C_FIELD(arg1, f32 *, 0x290));
         t = M2C_FIELD(arg1, f32 *, 0x27C);
         t = t > M2C_FIELD(arg1, f32 *, 0x28C) ? t : M2C_FIELD(arg1, f32 *, 0x28C);
         y = M2C_FIELD(arg1, f32 *, 0x298) + t;
-        x = lbl_805735D0 * (M2C_FIELD(arg1, f32 *, 0x278) + M2C_FIELD(arg1, f32 *, 0x288));
+        x = 0.5f * (M2C_FIELD(arg1, f32 *, 0x278) + M2C_FIELD(arg1, f32 *, 0x288));
         param.pos.z = z;
         param.pos.y = y;
         param.pos.x = x;
-        param.pos.w = lbl_805735CC;
+        param.pos.w = 1.0f;
         object.p = fn_8001787C(0xE8);
         if (object.p != NULL) {
             object.p = fn_801AEE0C(object.p, &param);
@@ -8506,3 +8506,20 @@ typedef struct { s32 v[4]; } Q4;
 extern "C" void fn_8018F1C8(void *arg0);
 #pragma opt_common_subs reset
 #pragma cplusplus reset
+
+extern void fn_803ABC64();
+extern void fn_803ABC6C();
+extern void fn_803ABC70();
+extern void fn_803ABC74();
+extern void fn_803ABC78();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+void *lbl_80406718[20] = {
+    0, 0, &fn_801AB174, &fn_803ABC60,
+    &fn_803ABC64, &fn_801A9494, &fn_803ABC6C, &fn_803ABC70,
+    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_801A9444, 0, 0,
+    &fn_801AB1DC, &fn_8019A3D0, &fn_801AB1E4, &fn_801AAAB8
+};  /* 0x80406718 size 0x50 */
+

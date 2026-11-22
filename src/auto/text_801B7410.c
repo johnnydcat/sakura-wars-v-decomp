@@ -6780,13 +6780,21 @@ end:
 #pragma cplusplus off
 void * fn_801B99F0(void *arg0, s32 arg1);
 #pragma cplusplus reset
+extern void fn_800F0240();
+void *fn_801B9A90(void *arg0, s32 arg1);
+void fn_801B9E30(s32 arg0, s32 arg1);
+void *lbl_80406B90[8] = {
+    0, 0, &fn_801B9A90, 0,
+    0, &fn_801B9E30, &fn_8019A3D0, &fn_800F0240
+};  /* 0x80406B90 size 0x20 */
+
 #pragma cplusplus off
 void * fn_801B99F0(void *arg0, s32 arg1);
 #pragma cplusplus reset
 void *fn_801B99F0(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A248(s32, s32);
     extern u8 lbl_803DF4E0[16];
-    extern u8 lbl_80406B90[32];
+    
     extern s32 lbl_80570008;
     extern const char lbl_803C3518[];
     M2C_UNK fn_8000ECA8(const char *, ...);
@@ -6797,8 +6805,8 @@ void *fn_801B99F0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     fn_8019A248((s32) arg0 + 0x14, arg1);
-    M2C_FIELD(arg0, u8 **, 0x10) = lbl_80406B90;
-    M2C_FIELD(arg0, u8 **, 0x14) = lbl_80406B90 + 0xC;
+    M2C_FIELD(arg0, void **, 0x10) = lbl_80406B90;
+    M2C_FIELD(arg0, void **, 0x14) = lbl_80406B90 + 3;
     M2C_FIELD(arg0, s32 *, 0) = 0x524D5553;
     lbl_80570008 = (s32) arg0;
     fn_8037EEDC((u8 *) arg0 + 0x28, 0, 0x20);
@@ -6818,15 +6826,15 @@ void *fn_801B9A90(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     extern s32 lbl_80570008;
     extern const char lbl_803C3518[];
-    extern u8 lbl_80406B90[];
+    
     extern u8 lbl_803DF4E0[];
     void *next;
     void *node;
 
     if (arg0 != NULL) {
         node = M2C_FIELD(arg0, void **, 0x44);
-        M2C_FIELD(arg0, u8 **, 0x10) = lbl_80406B90;
-        M2C_FIELD(arg0, u8 **, 0x14) = lbl_80406B90 + 0xC;
+        M2C_FIELD(arg0, void **, 0x10) = lbl_80406B90;
+        M2C_FIELD(arg0, void **, 0x14) = lbl_80406B90 + 3;
         while (node != NULL) {
             next = M2C_FIELD(node, void **, 0x1C);
             fn_8000D810(node);

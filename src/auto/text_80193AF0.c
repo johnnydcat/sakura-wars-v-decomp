@@ -2193,14 +2193,39 @@ extern "C" void fn_80193AB0(void *arg0);
 
 void fn_80193AE8(s32 arg0);
 
+extern void fn_800F0240();
+extern void fn_800F02DC();
+M2C_UNK fn_80134FBC(s32);
+void fn_80193B68(void *arg0);
+void fn_80193BA8(void *arg0);
+void fn_80193BB0(void *arg0);
+void fn_80193E5C(void *arg0);
+void fn_80193E88(void *arg0);
+void fn_80193EF4(s32 arg0);
+void fn_8019A3D0(void *arg0, s32 arg1);
+extern void fn_803ABC64();
+extern void fn_803ABC6C();
+extern void fn_803ABC74();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+void *lbl_804058A8[22] = {
+    0, 0, &fn_80134FBC, &fn_80193BB0,
+    &fn_803ABC64, &fn_803ABC68, &fn_803ABC6C, &fn_80193E5C,
+    &fn_803ABC74, &fn_80193E88, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_80193B68, 0, 0,
+    &fn_80193EF4, &fn_8019A3D0, &fn_800F0240, &fn_80193BA8,
+    &fn_800F02DC, 0
+};  /* 0x804058A8 size 0x58 */
+
 #pragma cplusplus on
 extern "C" void *fn_80193AF0(void *arg0) {
- extern u8 lbl_804058A8[];
+ 
  Obj80193AF0 *obj = (Obj80193AF0 *)arg0;
  u8 *p;
  f32 v;
  fn_801BE204(arg0);
- p=lbl_804058A8;
+ p=(u8 *)lbl_804058A8;
  v=0.0f;
  obj->vptr=p;
  obj->stateVptr=p+0x38;

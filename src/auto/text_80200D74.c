@@ -1,5 +1,28 @@
 /* Functions from 0x80200D74 to 0x80202280, a part of text_80200D74.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* .sdata2 names that nothing in the game references any more (they follow text_8020088C.c's data) */
+#pragma push
+#pragma force_active on
+const char lbl_805747A0[8] = "message";
+const char lbl_805747A8[7] = "logwin";
+const char lbl_805747B0[6] = "nlips";
+const char lbl_805747B8[6] = "alips";
+const char lbl_805747C0[8] = "suspend";
+const char lbl_805747C8[7] = "select";
+const char lbl_805747D0[6] = "stick";
+const char lbl_805747D8[6] = "wlips";
+const char lbl_805747E0[6] = "click";
+const char lbl_805747E8[6] = "slips";
+const char lbl_805747F0[5] = "face";
+const char lbl_805747F8[7] = "camera";
+const char lbl_80574800[8] = "cviewer";
+const char lbl_80574808[6] = "sound";
+const char lbl_80574810[6] = "extra";
+const char lbl_80574818[5] = "furo";
+const char lbl_80574820[6] = "ctron";
+const char lbl_80574828[5] = "move";
+#pragma pop
+const u16 lbl_80574830[4] = { 0x1000, 0x1002, 0x0, 0x0 };
 extern const f32 lbl_8057486C, lbl_80574870;
 typedef struct { s32 hi; s32 lo; } Pair;
 typedef union { u64 v; Pair i; } Word;
@@ -334,6 +357,32 @@ void fn_80201234(s32 arg0) {
     }
 }
 
+extern void fn_800074F8();
+void fn_80201F28(void *arg0);
+void *fn_80201FF8(u8 *arg0, s32 arg1);
+extern void fn_803ABC60();
+extern void fn_803ABC64();
+extern void fn_803ABC68();
+extern void fn_803ABC6C();
+extern void fn_803ABC70();
+extern void fn_803ABC74();
+extern void fn_803ABC78();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+void *lbl_8040A1F0[14] = {
+    0, 0, &fn_80201FF8, &fn_803ABC60,
+    &fn_803ABC64, &fn_80201F28, &fn_803ABC6C, &fn_803ABC70,
+    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_800074F8
+};  /* 0x8040A1F0 size 0x38 */
+void *lbl_8040A228[14] = {
+    0, 0, &fn_80201D34, &fn_803ABC60,
+    &fn_803ABC64, &fn_803ABC68, &fn_803ABC6C, &fn_803ABC70,
+    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_800074F8
+};  /* 0x8040A228 size 0x38 */
+
 M2C_UNK fn_80201274(void *arg0, s32 arg1){
 void fn_800177E8();
 void *fn_800A6B18();
@@ -351,7 +400,7 @@ void fn_801D400C();
 void fn_800BDB58();
 void fn_800BD3B0();
 void fn_80201CF4(s32);
-extern u8 lbl_8040A228[];
+
 extern void *lbl_8056FE00;
 s32 r;
 u32 x,z,lo,hi,b8,b4;
@@ -591,12 +640,12 @@ void fn_80201CF4(s32 arg0) {
 
 #pragma cplusplus on
 void *fn_80201D34(void *arg0, s32 arg1) {
-    extern u8 lbl_8040A228[];
+    
     VObj *child;
 
     if (arg0 != 0) {
         child = M2C_FIELD(arg0, VObj **, 0x34);
-        M2C_FIELD(arg0, u8 **, 0x10) = lbl_8040A228;
+        M2C_FIELD(arg0, void **, 0x10) = lbl_8040A228;
         if (child != 0) {
             delete child;
             M2C_FIELD(arg0, void **, 0x34) = 0;
@@ -616,7 +665,7 @@ void fn_800177E8(void*,s32); s32 fn_80095D08(void); void fn_800956C0(s32,void*,s
 void *fn_800A6B60(void); void *fn_8000D760(s32); void *fn_800A4098(void*,void*);
  s32 fn_8000A770(s32); void fn_8008D4A8(void*,s32);
 void fn_80372D98(s32); void *fn_8001787C(s32); void *fn_801FE5A8(void*,void*);
-extern M2C_UNK lbl_8040A1F0[14];
+
 extern u8 lbl_803C90D8[],lbl_8040AF38[],lbl_80409B28[];
 extern s32 lbl_80570040;
 void *manager; void *p; void *scene;
@@ -646,7 +695,6 @@ return (M2C_UNK)arg0;
 void fn_80201F28(void *arg0) {
     M2C_UNK fn_80094348(s32, s32);
     s32 fn_80095D1C(s32);
-    extern const u16 lbl_80574830[4];
     u32 i;
 
     switch (M2C_FIELD(arg0, s32 *, 0x40)) {
@@ -673,7 +721,7 @@ void fn_80201F28(void *arg0) {
 extern "C" void fn_80202154(void *);
 extern "C" M2C_UNK fn_800A40AC(void *, void *);
 extern "C" void *fn_800A6B60(void);
-extern "C" M2C_UNK lbl_8040A1F0[14];
+
 extern "C" s32 lbl_80570040;
 extern "C" void *fn_80201FF8(u8 *arg0, s32 arg1) {
     s32 off;

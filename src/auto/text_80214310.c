@@ -1,5 +1,7 @@
 /* Functions from 0x80214310 to 0x80214964, a part of text_80214310.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#pragma readonly_strings on
+#pragma pool_strings on
 typedef struct { s32 value; } TransferWord8021;
 
 typedef struct VaListStruct {
@@ -63,6 +65,27 @@ static inline void StrRef_release(void **self) {
     }
 }
 
+extern void fn_800074F8();
+extern void fn_8006B61C();
+extern void fn_80093DC0();
+extern void fn_80093E54();
+void *fn_80214384(void *arg0, s32 arg1);
+extern void fn_803ABC64();
+extern void fn_803ABC68();
+extern void fn_803ABC6C();
+extern void fn_803ABC70();
+extern void fn_803ABC74();
+extern void fn_803ABC78();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+void *lbl_8040B4D8[16] = {
+    0, 0, &fn_80214384, &fn_80093E54,
+    &fn_803ABC64, &fn_803ABC68, &fn_803ABC6C, &fn_803ABC70,
+    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_800074F8, &fn_8006B61C, &fn_80093DC0
+};  /* 0x8040B4D8 size 0x40 */
+
 s32 fn_80214BA0(void *arg0, s32 len, s32 dir);
 
 
@@ -71,11 +94,11 @@ void *fn_80214310(void *arg0, M2C_UNK arg1) {
     void *fn_8001787C(s32);
     void *fn_8006ABC0(void *, void *);
     M2C_UNK fn_8006AD34(void *, s32, s32, s32, s32, s32);
-    extern u8 lbl_8040B4D8[];
+    
     void *obj;
 
     fn_80093C3C(arg0, arg1, 0x1011);
-    M2C_FIELD(arg0, u8 **, 0x10) = lbl_8040B4D8;
+    M2C_FIELD(arg0, void **, 0x10) = lbl_8040B4D8;
     obj = fn_8001787C(0x54);
     if (obj != NULL) {
         obj = fn_8006ABC0(obj, arg0);
@@ -98,11 +121,12 @@ void *fn_80214384(void *arg0, s32 arg1) {
     return arg0;
 }
 
+
 void fn_802143DC(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8006AE00(void *, void **, s32);
     s32 fn_802007B8(s32);
     M2C_UNK fn_803AC664(void **, const char *, ...);
-    extern char lbl_803C9728[];
+    
     extern char *lbl_8056FC10;
     void *fmt;
     void *pos;
@@ -111,7 +135,7 @@ void fn_802143DC(void *arg0, s32 arg1, s32 arg2) {
 
     fmt = NULL;
     if (arg2 >= 0) {
-        fn_803AC664(&fmt, lbl_803C9728, fn_802007B8(arg1), arg2);
+        fn_803AC664(&fmt, "%s +%d", fn_802007B8(arg1), arg2);
         if (fmt != NULL) {
             s = (char *) fmt + 0xC;
         } else {
@@ -121,7 +145,7 @@ void fn_802143DC(void *arg0, s32 arg1, s32 arg2) {
         fn_8006AE00(M2C_FIELD(arg0, void **, 0x94), &pos, -1);
         StrRef_release(&pos);
     } else {
-        fn_803AC664(&fmt, lbl_803C9728 + 7, fn_802007B8(arg1), -arg2);
+        fn_803AC664(&fmt, "%s -%d", fn_802007B8(arg1), -arg2);
         if (fmt != NULL) {
             s = (char *) fmt + 0xC;
         } else {
@@ -138,7 +162,7 @@ void fn_80214608(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_8006AE00(void *, void **, s32);
     s32 fn_802007B8(s32);
     M2C_UNK fn_803AC664(void **, const char *, ...);
-    extern char lbl_803C9728[];
+    
     extern char *lbl_8056FC10;
     void *fmt;
     void *pos;
@@ -147,7 +171,7 @@ void fn_80214608(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     fmt = NULL;
     if (arg3 >= 0) {
-        fn_803AC664(&fmt, lbl_803C9728 + 0xE, fn_802007B8(arg1), fn_802007B8(arg2), arg3);
+        fn_803AC664(&fmt, "%s+%s +%d", fn_802007B8(arg1), fn_802007B8(arg2), arg3);
         if (fmt != NULL) {
             s = (char *) fmt + 0xC;
         } else {
@@ -157,7 +181,7 @@ void fn_80214608(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         fn_8006AE00(M2C_FIELD(arg0, void **, 0x94), &pos, -1);
         StrRef_release(&pos);
     } else {
-        fn_803AC664(&fmt, lbl_803C9728 + 0x18, fn_802007B8(arg1), fn_802007B8(arg2), -arg3);
+        fn_803AC664(&fmt, "%s+%s -%d", fn_802007B8(arg1), fn_802007B8(arg2), -arg3);
         if (fmt != NULL) {
             s = (char *) fmt + 0xC;
         } else {

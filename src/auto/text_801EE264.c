@@ -41,7 +41,7 @@ typedef struct RouteNode7ADC { f32 x,z,radius; s32 unkC; s32 links[6]; } RouteNo
 
 
 typedef struct { s32 x, y, z, w; } MoveVector3848;
-extern s32 lbl_80408988[];
+
 extern u8 lbl_803C6B18[];
 extern const f32 lbl_805743D8, lbl_805743FC, lbl_80574450;
 extern const f32 lbl_80574418, lbl_8057441C, lbl_80574420, lbl_80574424, lbl_80574428, lbl_8057442C, lbl_80574430, lbl_80574434, lbl_80574438, lbl_8057443C, lbl_80574440, lbl_80574444, lbl_80574448, lbl_8057444C;
@@ -139,7 +139,7 @@ extern "C" void fn_801E417C(void *, s32);
 extern "C" M2C_UNK fn_80017824(void *, s32);
 extern "C" M2C_UNK fn_80017884(void *);
 extern "C" M2C_UNK lbl_80408AB8[14];
-extern "C" M2C_UNK lbl_80408A00[14];
+
 extern "C" M2C_UNK fn_8001169C(s32);
 extern "C" M2C_UNK fn_80010E90(s32, s32);
 #pragma cplusplus off
@@ -180,10 +180,12 @@ static inline s32 VariantIntOfType93E8(const Variant *v, s32 type) {
 
 
 
+extern void *lbl_80408A00[14];
+
 void *fn_801EE264(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_800177E8();
     M2C_UNK fn_803AD26C(void *);
-    extern M2C_UNK lbl_80408A00[14];
+    
 
     fn_800177E8();
     M2C_FIELD(arg0, void **, 0x10) = lbl_80408A00;
@@ -212,7 +214,7 @@ extern "C" void *fn_801EE31C(void *arg0, s32 arg1) {
     VChild *child;
 
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, s32 **, 0x10) = lbl_80408A00;
+        M2C_FIELD(arg0, void **, 0x10) = lbl_80408A00;
         if (M2C_FIELD(arg0, s32 *, 0x64) != 0) {
             fn_8001169C(M2C_FIELD(arg0, s32 *, 0x64));
             M2C_FIELD(arg0, s32 *, 0x64) = 0;
@@ -239,6 +241,37 @@ extern "C" void *fn_801EE31C(void *arg0, s32 arg1) {
 }
 
 #pragma push
+extern unsigned char lbl_803C69B8[];
+extern unsigned char lbl_803C69C8[];
+extern unsigned char lbl_803C69D8[];
+extern unsigned char lbl_803C69E8[];
+extern unsigned char lbl_803C69F8[];
+extern unsigned char lbl_803C6A08[];
+extern unsigned char lbl_803C6A18[];
+extern unsigned char lbl_803C6A28[];
+extern unsigned char lbl_803C6A38[];
+extern unsigned char lbl_803C6A48[];
+extern unsigned char lbl_803C6A58[];
+extern unsigned char lbl_803C6A68[];
+extern unsigned char lbl_803C6A78[];
+extern unsigned char lbl_803C6A88[];
+extern unsigned char lbl_803C6A98[];
+extern unsigned char lbl_803C6AA8[];
+extern unsigned char lbl_803C6AB8[];
+extern unsigned char lbl_803C6AC8[];
+extern unsigned char lbl_803C6AD8[];
+extern unsigned char lbl_803C6AE8[];
+extern unsigned char lbl_803C6AF8[];
+extern unsigned char lbl_803C6B08[];
+void *lbl_80408988[22] = {
+    &lbl_803C69B8, &lbl_803C69C8, &lbl_803C69D8, &lbl_803C69E8,
+    &lbl_803C69F8, &lbl_803C6A08, &lbl_803C6A18, &lbl_803C6A28,
+    &lbl_803C6A38, &lbl_803C6A48, &lbl_803C6A58, &lbl_803C6A68,
+    &lbl_803C6A78, &lbl_803C6A88, &lbl_803C6A98, &lbl_803C6AA8,
+    &lbl_803C6AB8, &lbl_803C6AC8, &lbl_803C6AD8, &lbl_803C6AE8,
+    &lbl_803C6AF8, &lbl_803C6B08
+};  /* 0x80408988 size 0x58 */
+
 #pragma cplusplus off
 #pragma dont_inline on
 #pragma global_optimizer on
@@ -276,7 +309,7 @@ void fn_801EE3FC(void *arg0) {
  fn_8000D858(handle,p,size); fn_8000D850(handle);
  }else{
  p=fn_8001787C(0x168);
- if(p) p=fn_800AEEC0(p,arg0,lbl_803C6B18+2,lbl_80408988[M2C_FIELD(arg0,s32*,0x44)],1,0,0);
+ if(p) p=fn_800AEEC0(p,arg0,lbl_803C6B18+2,(s32)lbl_80408988[M2C_FIELD(arg0,s32*,0x44)],1,0,0);
  M2C_FIELD(arg0,s32*,0x38)=p;
  if(!p){fn_800179FC(arg0,lbl_803C6B18+0x15);M2C_FIELD(arg0,s32*,0x50)=-1;break;}
  }
@@ -1501,3 +1534,21 @@ void * fn_801FAB98(void *arg0, s32 arg1);
 #pragma dont_inline off
 
 #pragma dont_inline reset
+
+extern void fn_800074F8();
+extern void fn_803ABC60();
+extern void fn_803ABC64();
+extern void fn_803ABC6C();
+extern void fn_803ABC70();
+extern void fn_803ABC74();
+extern void fn_803ABC78();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+void *lbl_80408A00[14] = {
+    0, 0, &fn_801EE31C, &fn_803ABC60,
+    &fn_803ABC64, &fn_801EE3FC, &fn_803ABC6C, &fn_803ABC70,
+    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_800074F8
+};  /* 0x80408A00 size 0x38 */
+

@@ -82,7 +82,7 @@ static SelOpt801EDDF0 debugChoicesFifth[9] = {
     SelOpt801EDDF0("RATCHET", 9),
 };
 #pragma cplusplus reset
-extern u8 lbl_80408950[];
+
 extern const f32 lbl_80574390,lbl_80574394;
 typedef struct { f32 x,y,z; u32 color; } DebugVertexED;
 extern const f32 lbl_805743A8,lbl_80574398,lbl_805743AC,lbl_805743B0,lbl_805743B4,lbl_805743B8,lbl_8057439C,lbl_805743BC,lbl_805743C0;
@@ -149,6 +149,25 @@ static inline u64 VObject_get(VObject *obj) {
     return obj->vtable->get(obj);
 }
 
+extern void fn_800074F8();
+void *fn_801ED4F0(void *arg0, s32 arg1);
+void fn_801ED598(void *arg0);
+void fn_801ED748(void *arg0);
+void fn_801EDADC(s32 arg0);
+extern void fn_803ABC64();
+extern void fn_803ABC6C();
+extern void fn_803ABC74();
+extern void fn_803ABC78();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+void *lbl_80408950[14] = {
+    0, 0, &fn_801ED4F0, &fn_801ED598,
+    &fn_803ABC64, &fn_801ED748, &fn_803ABC6C, &fn_801EDADC,
+    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_800074F8
+};  /* 0x80408950 size 0x38 */
+
 #pragma cplusplus on
 extern "C" void *fn_801ED068(void *arg0,s32 arg1) {
 void fn_800177E8(void*,s32);
@@ -204,12 +223,12 @@ return arg0;
 }
 
 extern "C" void *fn_801ED4F0(void *arg0, s32 arg1) {
-    extern u8 lbl_80408950[];
+    
     VChild *child;
 
     if (arg0 != NULL) {
         child = M2C_FIELD(arg0, VChild **, 0x34);
-        M2C_FIELD(arg0, u8 **, 0x10) = lbl_80408950;
+        M2C_FIELD(arg0, void **, 0x10) = lbl_80408950;
         if (child != NULL) {
             child->destroy();
             M2C_FIELD(arg0, void **, 0x34) = NULL;

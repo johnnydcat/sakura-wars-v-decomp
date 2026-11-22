@@ -1,18 +1,32 @@
-/* Functions from 0x801DEE7C to 0x801DF368, found by decomp-toolkit. */
+/* Functions from 0x801DEE7C to 0x801DF408 (incl. its static initialiser fn_801DF368, was text_801DF368.c). */
 #include "common.h"
+/* .sdata2 names of the command table lbl_804083F0 */
+const char lbl_80573E30[6] = "start";
+const char lbl_80573E38[5] = "stop";
+const char lbl_80573E40[5] = "lips";
+#pragma explicit_zero_data on
+const char lbl_80573E48[4] = "";
+#pragma explicit_zero_data reset
+/* the window rectangle: named objects, read in this order */
+const volatile f32 lbl_80573E4C = 120.0f;
+const volatile f32 lbl_80573E50 = 150.0f;
+const volatile f32 lbl_80573E54 = 400.0f;
+const volatile f32 lbl_80573E58 = 140.0f;
+extern const u32 lbl_804083F0[0x14];
+extern u32 lbl_80408440[0x10];
+#pragma readonly_strings on
+#pragma pool_strings on
 typedef struct DrawQuad { u32 words[16]; } DrawQuad;
 typedef struct DrawRotation { s32 x, y; f32 z; s32 w; } DrawRotation;
 extern const DrawQuad lbl_803C57E0;
 extern void *lbl_805709A0;
-extern const f32 lbl_80573E5C, lbl_80573E60;
 
-extern u8 lbl_803C5830[];
-extern u8 lbl_804083F0[];
-extern u8 lbl_80408440[];
-extern f32 lbl_80573E4C;
-extern f32 lbl_80573E50;
-extern f32 lbl_80573E54;
-extern f32 lbl_80573E58;
+
+
+
+
+
+
 
 typedef struct Obj801DEE7C {
     u8 pad0[0x10];
@@ -24,6 +38,7 @@ typedef struct Obj801DEE7C {
     f32 c4;
     f32 c8;
 } Obj801DEE7C;
+
 
 
 void *fn_801DEE7C(Obj801DEE7C *arg0, s32 arg1) {
@@ -49,8 +64,8 @@ void *fn_801DEE7C(Obj801DEE7C *arg0, s32 arg1) {
     M2C_FIELD(arg0, volatile f32 *, 0xC0) = b;
     M2C_FIELD(arg0, volatile f32 *, 0xC4) = c;
     M2C_FIELD(arg0, volatile f32 *, 0xC8) = d;
-    fn_800BB240(arg0->sub, lbl_803C5830, c, b, a);
-    fn_8009518C(arg0, lbl_804083F0);
+    fn_800BB240(arg0->sub, "@fs25:@fs24:@fm0:@fa1:@dc0:@lm3:@la1:", c, b, a);
+    fn_8009518C(arg0, (void *)lbl_804083F0);
     return arg0;
 }
 
@@ -84,12 +99,12 @@ void fn_801DEF84(void *arg0) {
         fn_800AED0C(state, 3, 0x50, 1, 1);
         fn_8039E28C(fn_80362980(lbl_805709A0));
         m = fn_80362980(lbl_805709A0);
-        a[2] = 0; a[0] = 0; a[1] = 0; a[3] = 0; *(f32 *)&a[2] = lbl_80573E5C;
+        a[2] = 0; a[0] = 0; a[1] = 0; a[3] = 0; *(f32 *)&a[2] = -1.0f;
         fn_8039E338(m,m,&a);
         v = lbl_803C57E0;
         fn_80362410(&v,4,1);
         m = fn_80362980(lbl_805709A0);
-        b[2] = 0; b[0] = 0; b[1] = 0; b[3] = 0; *(f32 *)&b[2] = lbl_80573E60;
+        b[2] = 0; b[0] = 0; b[1] = 0; b[3] = 0; *(f32 *)&b[2] = 0.5f;
         fn_8039E338(m,m,&b);
         fn_800BA014((u8 *)arg0+0x98);
         fn_800AEDE4(state,-1);
@@ -173,7 +188,7 @@ L_one:
     fn_800943B0(t, 0x10021004, &spC);
     fn_800B9C4C((s32)arg0 + 0x98);
     M2C_FIELD(arg0, s32 *, 0xD8) = 0xFFC0C0C0;
-    ((void (*)(void *, void *))fn_800BB240)((u8 *)arg0 + 0x98, lbl_803C5830 + 0x26);
+    ((void (*)(void *, void *))fn_800BB240)((u8 *)arg0 + 0x98, "\203X\203e\203B\203b\203N\203\212\203b\203v\203X\012");
     p = (s32 *)&tab;
     for (i = 0; i < 4; i++) {
         tab = *(DrawRotation *)lbl_803C5820;
@@ -196,3 +211,48 @@ L_end:
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 
+/* .sdata2 names of the rotation menu lbl_803C5820 */
+const char lbl_80573E68[8] = "\x91\xE5\x8E\xB8\x94s\n";
+const char lbl_80573E70[8] =
+    "\201@\216\270\224s\012";
+const char lbl_80573E78[8] =
+    "\201@\220\254\214\367\012";
+const char lbl_80573E80[8] = "\x91\xE5\x90\xAC\x8C\xF7";
+
+/* the file's command table, vtable and PTMF constants with their static initialiser (was text_801DF368.c) */
+typedef struct { u32 a, b, c; } Ptmf_801DF368;
+typedef struct { u32 id; u32 name; Ptmf_801DF368 fn; } Ent_801DF368;
+
+extern void fn_80093E54();
+extern void fn_803ABC64();
+extern void fn_803ABC68();
+extern void fn_803ABC6C();
+extern void fn_803ABC74();
+extern void fn_803ABC78();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+extern void fn_800074F8();
+extern void fn_8006B61C();
+extern void fn_80093DC0();
+
+// The file's .data as the game has it. The original is a C++ table {id, name, pointer-to-member} filled at
+// start-up from the PTMF constants after it; the table is const, so mwcc lets the epilogue restores pass its stores.
+__declspec(section ".data") const u32 lbl_804083F0[0x14] = { 0x1, (u32)&lbl_80573E30, 0x0, 0x0, 0x0, 0x2, (u32)&lbl_80573E38, 0x0, 0x0, 0x0, 0x10081000, (u32)&lbl_80573E40, 0x0, 0x0, 0x0, 0x0, (u32)&lbl_80573E48, 0x0, 0x0, 0x0 };
+__declspec(section ".data") u32 lbl_80408440[0x10] = { 0x0, 0x0, (u32)fn_801DEF1C, (u32)fn_80093E54, (u32)fn_803ABC64, (u32)fn_803ABC68, (u32)fn_803ABC6C, (u32)fn_801DEF84, (u32)fn_803ABC74, (u32)fn_803ABC78, (u32)fn_803ABC7C, (u32)fn_803ABC80, (u32)fn_803ABC88, (u32)fn_800074F8, (u32)fn_8006B61C, (u32)fn_80093DC0 };
+static Ptmf_801DF368 lbl_80408480 = { 0x0, 0xFFFFFFFF, (u32)fn_801DF0E8 };
+static Ptmf_801DF368 lbl_8040848C = { 0x0, 0xFFFFFFFF, (u32)fn_801DF114 };
+static Ptmf_801DF368 lbl_80408498 = { 0x0, 0xFFFFFFFF, (u32)fn_801DF164 };
+
+extern const Ptmf_801DF368 lbl_803C9750;
+
+void fn_801DF368(void) {
+    ((Ent_801DF368 *)lbl_804083F0)[0].fn = lbl_80408480;
+    ((Ent_801DF368 *)lbl_804083F0)[1].fn = lbl_8040848C;
+    ((Ent_801DF368 *)lbl_804083F0)[2].fn = lbl_80408498;
+    ((Ent_801DF368 *)lbl_804083F0)[3].fn = lbl_803C9750;
+}
+
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B3160)(void) = fn_801DF368;
+#pragma force_active reset

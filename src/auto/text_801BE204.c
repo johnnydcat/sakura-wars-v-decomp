@@ -6039,9 +6039,82 @@ void fn_801BE1A8(void *arg0, s32 arg1, f32 farg0, f32 farg1);
 #pragma cplusplus reset
 void fn_801BE1A8(void *arg0, s32 arg1, f32 farg0, f32 farg1);
 
+const char lbl_805737B0[5] = "STAY";  /* 0x805737B0 */
+const char lbl_805737B8[5] = "BOOT";  /* 0x805737B8 */
+const char lbl_805737C0[5] = "MOVE";  /* 0x805737C0 */
+const char lbl_805737C8[5] = "JUMP";  /* 0x805737C8 */
+const char lbl_805737D0[7] = "LOCKON";  /* 0x805737D0 */
+const char lbl_805737D8[6] = "GUARD";  /* 0x805737D8 */
+const char lbl_805737E0[8] = "RECOVER";  /* 0x805737E0 */
+const char lbl_805737E8[5] = "YELL";  /* 0x805737E8 */
+const char lbl_805737F0[7] = "INVOKE";  /* 0x805737F0 */
+const char lbl_805737F8[7] = "DAMAGE";  /* 0x805737F8 */
+const char lbl_80573800[8] = "DESTROY";  /* 0x80573800 */
+const char lbl_80573808[8] = "PROTECT";  /* 0x80573808 */
+const char lbl_80573810[8] = "HELP ME";  /* 0x80573810 */
+const char lbl_80573818[7] = "CUSTOM";  /* 0x80573818 */
+
 #pragma cplusplus off
 M2C_UNK fn_801BE204(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 #pragma cplusplus reset
+M2C_UNK fn_800F009C(s32);
+extern void fn_800F0240();
+extern void fn_800F02DC();
+extern void fn_800F292C();
+void fn_801BE380(s32 arg0);
+extern void fn_803ABC64();
+extern void fn_803ABC6C();
+extern void fn_803ABC74();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+extern unsigned char lbl_803C4528[];
+extern unsigned char lbl_803C4534[];
+extern unsigned char lbl_803C4540[];
+extern unsigned char lbl_803C454C[];
+extern unsigned char lbl_803C4558[];
+extern unsigned char lbl_803C4564[];
+extern unsigned char lbl_803C4570[];
+extern unsigned char lbl_803C457C[];
+extern unsigned char lbl_803C4588[];
+extern unsigned char lbl_803C4598[];
+extern unsigned char lbl_803C45A8[];
+extern unsigned char lbl_803C45B4[];
+extern unsigned char lbl_803C45C8[];
+extern unsigned char lbl_803C45D8[];
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const void *lbl_80406F08[30] = {
+    0, 0, &lbl_805737B0, &lbl_805737B8,
+    &lbl_803C4528, &lbl_803C4534, &lbl_803C4540, &lbl_805737C0,
+    &lbl_805737C8, &lbl_805737D0, &lbl_805737D8, &lbl_805737E0,
+    &lbl_805737E8, &lbl_805737F0, &lbl_803C454C, &lbl_803C4558,
+    &lbl_803C4564, &lbl_803C4570, &lbl_803C457C, &lbl_803C4588,
+    &lbl_805737F8, &lbl_80573800, &lbl_803C4598, &lbl_80573808,
+    &lbl_803C45A8, &lbl_80573810, &lbl_803C45B4, &lbl_80573818,
+    &lbl_803C45C8, &lbl_803C45D8
+};  /* 0x80406F08 size 0x78 */
+void *lbl_80406F80[22] = {
+    0, 0, &fn_800F009C, &fn_803ABC60,
+    &fn_803ABC64, &fn_803ABC68, &fn_803ABC6C, &fn_801BE33C,
+    &fn_803ABC74, &fn_801BE340, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_801BE2D0, 0, 0,
+    &fn_801BE380, &fn_8019A3D0, &fn_800F0240, &fn_800F292C,
+    &fn_800F02DC, 0
+};  /* 0x80406F80 size 0x58 */
+
 #pragma cplusplus off
 M2C_UNK fn_801BE204(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 #pragma cplusplus reset
@@ -6049,9 +6122,9 @@ M2C_UNK fn_801BE204(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_8000ECA8(const char *, ...);
     M2C_UNK fn_800177E8(void *, s32);
     M2C_UNK fn_8019A248(s32, s32);
-    extern s32 lbl_80406F80[];
-    extern const f32 lbl_80573820;
-    extern s32 lbl_80406F08[];
+    
+    
+    
     extern const char lbl_803C45E8[];
     s32 src;
     s32 temp;
@@ -6070,8 +6143,8 @@ M2C_UNK fn_801BE204(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_FIELD(arg0, s32 *, 0x54) = arg3;
     M2C_FIELD(arg0, s32 *, 0x58) = arg4;
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
-    M2C_FIELD(arg0, f32 *, 0x5C) = lbl_80573820;
-    temp = lbl_80406F08[arg2];
+    M2C_FIELD(arg0, f32 *, 0x5C) = 0.0f;
+    temp = (s32)lbl_80406F08[arg2];
     if (temp != 0) {
         fn_8000ECA8(lbl_803C45E8, M2C_FIELD(arg1, s32 *, 0x90), temp);
     }
@@ -6086,11 +6159,11 @@ M2C_UNK fn_801BE2D0(void *arg0);
 #pragma cplusplus reset
 M2C_UNK fn_801BE2D0(void *arg0) {
     M2C_UNK fn_8000ECA8(const char *, ...);
-    extern s32 lbl_80406F08[];
+    
     extern const char lbl_803C45E8[];
     s32 temp;
 
-    temp = lbl_80406F08[M2C_FIELD(arg0, s32 *, 0x50)];
+    temp = (s32)lbl_80406F08[M2C_FIELD(arg0, s32 *, 0x50)];
     if (temp != 0) {
         fn_8000ECA8(lbl_803C45E8 + 0x25, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), temp);
     }
@@ -6115,12 +6188,12 @@ M2C_UNK fn_801BE340(void *arg0);
 #pragma cplusplus reset
 M2C_UNK fn_801BE340(void *arg0) {
     extern void *lbl_8056FFC8;
-    extern const f32 lbl_80573820;
+    
     u32 masked;
     f32 v;
 
     masked = M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000;
-    v = masked == 0x0ED00000 ? lbl_80573820 : M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
+    v = masked == 0x0ED00000 ? 0.0f : M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
     M2C_FIELD(arg0, f32 *, 0x5C) = M2C_FIELD(arg0, f32 *, 0x5C) + v;
 }
 

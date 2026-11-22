@@ -2270,17 +2270,41 @@ void fn_80194D64(void *arg0);
 
 void fn_80194D90(s32 arg0);
 
+extern void fn_800F0240();
+extern void fn_800F02DC();
+void fn_80194EE0(void);
+void fn_80194EE4(void *arg0);
+void fn_80194F2C(void *arg0);
+void fn_80194FC4(void *arg0);
+M2C_UNK fn_80194FF0(void *arg0, s32 arg1);
+void fn_8019505C(s32 arg0);
+void fn_8019A3D0(void *arg0, s32 arg1);
+extern void fn_803ABC64();
+extern void fn_803ABC6C();
+extern void fn_803ABC74();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+void *lbl_80405A08[22] = {
+    0, 0, &fn_80194FF0, &fn_80194F2C,
+    &fn_803ABC64, &fn_803ABC68, &fn_803ABC6C, &fn_80194FC4,
+    &fn_803ABC74, &fn_801BE340, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_80194EE0, 0, 0,
+    &fn_8019505C, &fn_8019A3D0, &fn_800F0240, &fn_80194EE4,
+    &fn_800F02DC, 0
+};  /* 0x80405A08 size 0x58 */
+
 #pragma cplusplus on
 extern "C" void *fn_80194D98(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
 #pragma dont_inline on
-extern u8 lbl_80405A08[];
+
 extern void *lbl_8056FFBC;
 extern void *lbl_8056FF88;
-extern const f32 lbl_80573450;
+
 s32 value; void *p; s32 index;
 fn_801BE204(arg0,arg1,arg2,arg3,arg4);
-M2C_FIELD(arg0,u8 **,0x10)=lbl_80405A08;
-M2C_FIELD(arg0,u8 **,0x34)=lbl_80405A08+0x38;
+M2C_FIELD(arg0, void **, 0x10) = lbl_80405A08;
+M2C_FIELD(arg0, void **, 0x34) = &lbl_80405A08[14];
 M2C_FIELD(arg0,s32 *,0)=0x44525547;
 p=M2C_FIELD(lbl_8056FFBC,void **,0x50);
 if(p==NULL) value=0; else value=M2C_FIELD(p,s32 *,0x1F8);
@@ -2294,7 +2318,7 @@ index=fn_801C0B18(M2C_FIELD(arg0,void **,0x4C));
 fn_801BFED8(M2C_FIELD(arg0,void **,0x4C),M2C_FIELD(M2C_FIELD(lbl_8056FFBC,u8 **,0x50)+index*16,s16 *,0x222));
 if(!(M2C_FIELD(arg0,u32 *,0x48)&0x11)) {
 if(lbl_8056FF88) p=M2C_FIELD(lbl_8056FF88,void **,0x9C); else p=NULL;
-fn_801A0C20(M2C_FIELD(p,s32 *,0x48),23,0,1,-1,lbl_80573450);
+fn_801A0C20(M2C_FIELD(p,s32 *,0x48),23,0,1,-1,0.0f);
 }
 if(!(M2C_FIELD(arg0,u32 *,0x48)&0x101)) fn_801C19C8(M2C_FIELD(arg0,void **,0x4C),3);
 fn_801CBE8C(M2C_FIELD(arg0,void **,0x4C));

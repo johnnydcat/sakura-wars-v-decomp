@@ -5668,9 +5668,9 @@ extern "C" void fn_801B9B68(s32 arg0) {
 #pragma dont_inline on
 void fn_801B9DB8(void *,void *);
 extern void *lbl_8056FFBC;
-extern const f32 lbl_80573758;
+
 f32 limit; s32 take; void *obj; void *p; void *q;
-limit=lbl_80573758;
+limit=0.0f;
 p=M2C_FIELD(arg0,void **,0x44);
 while(p) {
 if(M2C_FIELD(p,f32 *,0)<=limit && M2C_FIELD(p,s32 *,0x18)==0) {
@@ -5696,7 +5696,7 @@ p=M2C_FIELD(p,void **,0x1C);
 extern "C" void fn_801B9C84(void *arg0) {
     M2C_UNK fn_8000D810(void *);
     extern void *lbl_8056FFC8;
-    extern const f32 lbl_80573758;
+    
     void *p;
     void *next;
     void *q;
@@ -5712,7 +5712,7 @@ extern "C" void fn_801B9C84(void *arg0) {
         } else {
             q = lbl_8056FFC8;
             if ((M2C_FIELD(M2C_FIELD(q, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000) {
-                v = lbl_80573758;
+                v = 0.0f;
             } else {
                 v = M2C_FIELD(q, f32 *, 0x50);
             }

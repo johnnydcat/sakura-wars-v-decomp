@@ -8396,6 +8396,48 @@ s32 fn_801CC868(s32 arg0, s32 arg1) {
 #pragma cplusplus off
 void * fn_801CC8E8(void *arg0, void *arg1, const char *arg2, s32 arg3);
 #pragma cplusplus reset
+void fn_801CC9F0(void *arg0);
+s32 fn_801CCA8C(void *arg0);
+void fn_801CCB74(void *arg0);
+void *fn_801CCF5C(void *arg0, s32 arg1);
+M2C_UNK fn_801CD74C(void *arg0, s32 arg1);
+extern void fn_803ABC64();
+extern void fn_803ABC6C();
+extern void fn_803ABC70();
+extern void fn_803ABC74();
+extern void fn_803ABC78();
+extern void fn_803ABC7C();
+extern void fn_803ABC88();
+extern unsigned char lbl_803C4AB0[];
+extern unsigned char lbl_803C4AC8[];
+extern unsigned char lbl_803C4AD8[];
+extern unsigned char lbl_803C4AF0[];
+extern unsigned char lbl_80573900[];
+extern unsigned char lbl_80573904[];
+extern unsigned char lbl_80573908[];
+extern unsigned char lbl_8057390C[];
+extern unsigned char lbl_80573910[];
+extern unsigned char lbl_80573914[];
+extern unsigned char lbl_80573918[];
+extern unsigned char lbl_8057391C[];
+void *lbl_80407188[14] = {
+    0, 0, &fn_801CCF5C, &fn_803ABC60,
+    &fn_803ABC64, &fn_801CCB74, &fn_803ABC6C, &fn_803ABC70,
+    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_801CCA8C,
+    &fn_803ABC88, &fn_801CC9F0
+};  /* 0x80407188 size 0x38 */
+void *lbl_804071C0[6] = {
+    0, 0, &lbl_803C4AB0, &lbl_803C4AC8,
+    &lbl_803C4AD8, &lbl_803C4AF0
+};  /* 0x804071C0 size 0x18 */
+void *lbl_804071D8[8] = {
+    &lbl_80573900, &lbl_80573904, &lbl_80573908, &lbl_8057390C,
+    &lbl_80573910, &lbl_80573914, &lbl_80573918, &lbl_8057391C
+};  /* 0x804071D8 size 0x20 */
+void *lbl_804071F8[4] = {
+    0, 0, &fn_801CD74C, 0
+};  /* 0x804071F8 size 0x10 */
+
 #pragma cplusplus off
 void * fn_801CC8E8(void *arg0, void *arg1, const char *arg2, s32 arg3);
 #pragma cplusplus reset
@@ -8407,7 +8449,7 @@ M2C_UNK fn_800177E8(void *, s32);
 void *fn_8037A0D0(void *, const char *, s32, s32);
 s32 fn_8037A394(void *);
 extern char lbl_803C4978[];
-extern u8 lbl_80407188[];
+
 extern s32 lbl_80570018;
 s32 temp; void *obj;
 fn_800177E8(arg0,(s32)arg1);
@@ -8849,7 +8891,7 @@ char *fn_801CD488(s32 arg0) {
     M2C_UNK fn_8021AD08(char *, s32, const char *, ...);
     extern const char lbl_803C4B0C[];
     extern char lbl_8044B638[256];
-    extern char *lbl_804071C0[];
+    
     extern s32 lbl_8056FF68;
 
     switch (arg0) {
@@ -8916,7 +8958,7 @@ char *fn_801CD5DC(s32 arg0, s32 arg1) {
     s32 fn_801CC084(s32);
     extern const char lbl_803C4B0C[];
     extern char lbl_8044B638[256];
-    extern char *lbl_804071D8[];
+    
     extern s32 lbl_8056FF68;
 
     if (fn_801CC084(arg0) != 0) {
@@ -8940,13 +8982,13 @@ void * fn_801CD6E4(void *arg0);
 #pragma cplusplus reset
 void *fn_801CD6E4(void *arg0) {
     M2C_UNK fn_803AD26C(void *);
-    extern u8 lbl_804071F8[16];
+    
 
     M2C_FIELD(arg0, s32 *, 0) = 0x45534142;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, u8 **, 0x10) = lbl_804071F8;
+    M2C_FIELD(arg0, void **, 0x10) = lbl_804071F8;
     fn_803AD26C((u8 *)arg0 + 0x14);
     M2C_FIELD(arg0, s32 *, 0) = 0x4C534853;
     return arg0;

@@ -51,7 +51,7 @@ extern "C" void fn_80065DF8(s32, s32, s32);
 extern "C" void fn_801FF160(void *);
 extern "C" u32 fn_8000EF38(void);
 extern "C" s32 fn_8000F1B8(void);
-extern "C" f32 lbl_8057468C, lbl_80574690, lbl_80574694;
+
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -78,7 +78,7 @@ extern "C" void *fn_801FE5A8(void *arg0) {
     extern s32 lbl_80570030;
     extern s32 lbl_80570038;
     extern s32 lbl_80570034;
-    extern const f32 lbl_80574680, lbl_80574684, lbl_80574688;
+    
     void *p;
     void *grp;
     void *obj;
@@ -162,7 +162,7 @@ extern "C" void *fn_801FE5A8(void *arg0) {
     if (p != NULL) p = fn_800659C0(p, grp5, 0x13, lbl_803C8DD8 + 0x150, 0, 1);
     M2C_FIELD(arg0, void **, 0x80) = p;
     p = fn_8001787C(0xF0);
-    if (p != NULL) p = fn_80064E18(p, grp5, 0x14, lbl_803C8DD8 + 0x157, lbl_803C8DD8 + 0x15D, 0, lbl_80574680, lbl_80574684, lbl_80574680, lbl_80574688);
+    if (p != NULL) p = fn_80064E18(p, grp5, 0x14, lbl_803C8DD8 + 0x157, lbl_803C8DD8 + 0x15D, 0, 0.0f, 4.0f, 0.0f, 0.1f);
     M2C_FIELD(arg0, void **, 0x84) = p;
     M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x88), void **, 0x38), s32 *, 0x48) = 0;
     M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x88), void **, 0x38), s32 *, 0x4C) = 0;
@@ -231,8 +231,8 @@ extern "C" void fn_801FED8C(void *arg0) {
     }
     M2C_FIELD(M2C_FIELD(M2C_FIELD(self, CriWork801FED8C**, 0x88), CriSub801FED8C**, 0x38), s32 *, 0x28) = (s32) M2C_FIELD(lbl_8043B948, void **, 4);
     if (M2C_FIELD(M2C_FIELD(lbl_8043B948, void **, 4), u32 *, 0x4C) & 0x200) {
-        a = (s32) (lbl_8057468C * fn_8037F78C(M2C_FIELD(lbl_8043B948, void **, 4), 0));
-        b = (s32) (lbl_80574690 * fn_8037F78C(M2C_FIELD(lbl_8043B948, void **, 4), 1));
+        a = (s32) (-20.0f * fn_8037F78C(M2C_FIELD(lbl_8043B948, void **, 4), 0));
+        b = (s32) (20.0f * fn_8037F78C(M2C_FIELD(lbl_8043B948, void **, 4), 1));
         w = M2C_FIELD(self, CriWork801FED8C**, 0x88);
         M2C_FIELD(M2C_FIELD(w, CriSub801FED8C**, 0x38), s32 *, 0x10) += b;
         M2C_FIELD(M2C_FIELD(w, CriSub801FED8C**, 0x38), s32 *, 0x14) += a;
@@ -244,7 +244,7 @@ extern "C" void fn_801FED8C(void *arg0) {
         u64 v;
         v = M2C_FIELD(self, VChild**, 0x58)->get();
         if (fn_800B4718(&v) != 0) {
-            fn_8039F0F0(lbl_80574694, lbl_80574694, lbl_803C8DD8 + 0x17c, fn_80367514((void *) fn_80363EEC()));
+            fn_8039F0F0(320.0f, 320.0f, lbl_803C8DD8 + 0x17c, fn_80367514((void *) fn_80363EEC()));
         }
     }
     fn_80360EA0();

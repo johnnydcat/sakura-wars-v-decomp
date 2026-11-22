@@ -1,5 +1,7 @@
 /* Functions from 0x801E0474 to 0x801E234C, a part of text_801E0474.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#pragma readonly_strings on
+#pragma pool_strings on
 
 
 #pragma push
@@ -142,9 +144,11 @@ typedef struct SlotOwner {
     SlotRec recs[3];
 } SlotOwner;
 
+extern void *lbl_804087E0[16];
+
 void *fn_801E0474(void *arg0, s32 arg1) {
     M2C_UNK fn_80093C3C(void *, s32, s32);
-    extern M2C_UNK lbl_804087E0[14];
+    
     
     
     
@@ -205,7 +209,7 @@ void fn_801E2010(void *);
 void *fn_801E0550(void *arg0, s32 arg1) {
     M2C_UNK fn_80093D04(void *, s32);
     M2C_UNK fn_80017884(void *);
-    extern M2C_UNK lbl_804087E0[14];
+    
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 0x10) = lbl_804087E0;
@@ -217,6 +221,7 @@ void *fn_801E0550(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+
 
 void fn_801E05BC(void *arg0) {
 s32 fn_801E0EEC(void *);
@@ -232,7 +237,7 @@ M2C_UNK fn_801E1018(void*);
 void fn_801E1B4C(void*);
 void fn_801E1954(void*);
 void fn_801E14B0(void*);
-extern u8 lbl_803C5B50[];
+
 void *second,*resource,*p,*data;
 s32 i;
 u8 *slot;
@@ -243,14 +248,14 @@ default:
 M2C_FIELD(arg0,u32*,4)|=0x40000000;break;
 case 1:
 p=(void*)fn_8001787C(0x168);
-if(p)p=fn_800AEEC0(p,arg0,lbl_803C5B50,lbl_803C5B50+0xD,1,0,0);
+if(p)p=fn_800AEEC0(p,arg0,"def+ADV/MOVE","AM_CTRON.AMF",1,0,0);
 M2C_FIELD(arg0,void**,0xB0)=p;M2C_FIELD(arg0,s32*,0xB4)=2;break;
 case 2:
 flags=M2C_FIELD(M2C_FIELD(arg0,void**,0xB0),u32*,4);
 if(flags&0x80000000)break;
-if(flags&0x40000000) {fn_800179FC(arg0,lbl_803C5B50+0x1A);M2C_FIELD(arg0,s32*,0xB4)=-1;break;}
-if(!(flags&0x20000000)){fn_800179FC(arg0,lbl_803C5B50+0x35);break;}
-fn_8001788C(arg0,lbl_803C5B50+0x54);M2C_FIELD(arg0,s32*,0xB4)=3;break;
+if(flags&0x40000000) {fn_800179FC(arg0,"[AMV] CTRON  ...FILE ERROR");M2C_FIELD(arg0,s32*,0xB4)=-1;break;}
+if(!(flags&0x20000000)){fn_800179FC(arg0,"[AMV] CTRON  ...FILE NOT READY");break;}
+fn_8001788C(arg0,"[AMV] CTRON  ...FILE OK");M2C_FIELD(arg0,s32*,0xB4)=3;break;
 case 3:
 data=M2C_FIELD(M2C_FIELD(arg0,void**,0xB0),void**,0x48);
 if(!data)goto fail;
@@ -279,7 +284,7 @@ M2C_FIELD(arg0,void**,0xB0)=NULL;
 }
 M2C_FIELD(arg0,s32*,0xB4)=6;break;
 fail:
-fn_800179FC(arg0,lbl_803C5B50+0x6C);M2C_FIELD(arg0,s32*,0xB4)=-1;break;
+fn_800179FC(arg0,"[AMV] AMCTron Error (_PHASE_CREATE_OBJECT)");M2C_FIELD(arg0,s32*,0xB4)=-1;break;
 case 6:
 M2C_FIELD(arg0,u32*,0xE8)|=1;fn_801E1018(arg0);M2C_FIELD(arg0,s32*,0xB4)=7;break;
 case 7:
@@ -668,7 +673,7 @@ void fn_801E8588(void*,void*);M2C_UNK fn_800A6B68(void*,s32,s32);
 
 
 
-extern u8 lbl_803C5B50[];
+
 
     Variant v;
     f32 temp_f0;
@@ -774,7 +779,7 @@ state7:
                 if (temp_r3 != 0) {
                     temp_r0_3 = M2C_FIELD(arg0,s32*,0xB8);
                     if (temp_r0_3 == 2) {
-                        fn_801E8588(temp_r3,lbl_803C5B50 + 0x97);
+                        fn_801E8588(temp_r3,"RadioShow");
                     } else if (temp_r0_3 == 1) {
                         fn_800A6B68(&v, 1, 0xB2);
                         if (v.type == 0) {
@@ -785,11 +790,11 @@ state7:
                             var_r0 = 0;
                         }
                         if (var_r0 == 1) {
-                            fn_801E8588(temp_r3, lbl_803C5B50 + 0xA1);
+                            fn_801E8588(temp_r3, "CameraFinish");
                         } else if ((u32) (fn_801E7ABC(temp_r3) - 4) <= 1U) {
-                            fn_801E8588(temp_r3, lbl_803C5B50 + 0xAE);
+                            fn_801E8588(temp_r3, "CameraTheater");
                         } else {
-                            fn_801E8588(temp_r3, lbl_803C5B50 + 0xBC);
+                            fn_801E8588(temp_r3, "CameraTron");
                         }
                         if ((s32)&v.obj != 0) {
                         obj=v.obj;
@@ -828,7 +833,7 @@ s32 fn_801E0F40(void*);
 void fn_801E2260(void*,f32);
 void fn_801E8588(void*,void*);
 M2C_UNK fn_800179FC(void*,void*,...);
-extern u8 lbl_803C5B50[];
+
 
 void *p;
 s32 flags;
@@ -858,8 +863,8 @@ if(M2C_FIELD(M2C_FIELD(arg0,void**,0x98),s32*,0x114)!=0x15)fn_801E1F7C(arg0,0,0x
 if(M2C_FIELD(arg0,s32*,0xBC)==1){
 fn_801E2260(arg0,64.0f);
 p=(void*)fn_80095D1C(0x1014);
-if(p){fn_801E8588(p,lbl_803C5B50+0x97);M2C_FIELD(arg0,s32*,0xBC)=2;}
-else fn_800179FC(arg0,lbl_803C5B50+0xC7);
+if(p){fn_801E8588(p,"RadioShow");M2C_FIELD(arg0,s32*,0xBC)=2;}
+else fn_800179FC(arg0,"[AMV] Can't Get AmConductor");
 }
 }
 #pragma global_optimizer reset
@@ -1006,7 +1011,7 @@ void fn_801E1F7C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma cplusplus on
 extern "C" M2C_UNK fn_8001788C(void *, void *, ...);
 extern "C" void fn_801E2010(void *arg0) {
-    extern u8 lbl_803C5B50[];
+    
     VDel **slots;
     s32 i;
     VChild *child;
@@ -1028,7 +1033,7 @@ extern "C" void fn_801E2010(void *arg0) {
         child->destroy();
         M2C_FIELD(arg0, void **, 0x94) = NULL;
     }
-    fn_8001788C(arg0, lbl_803C5B50 + 0xE3);
+    fn_8001788C(arg0, "[AMV] AMCTron Released.");
 }
 
 #pragma cplusplus off
@@ -1686,4 +1691,22 @@ void fn_801ECFA4(s32 arg0);
 #pragma dont_inline off
 
 void fn_801ECFD0(void *arg0);
+
+extern void fn_800074F8();
+extern void fn_8006B61C();
+extern void fn_80093DC0();
+extern void fn_80093E54();
+extern void fn_803ABC64();
+extern void fn_803ABC6C();
+extern void fn_803ABC74();
+extern void fn_803ABC78();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+void *lbl_804087E0[16] = {
+    0, 0, &fn_801E0550, &fn_80093E54,
+    &fn_803ABC64, &fn_801E05BC, &fn_803ABC6C, &fn_801E0874,
+    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_800074F8, &fn_8006B61C, &fn_80093DC0
+};  /* 0x804087E0 size 0x40 */
 

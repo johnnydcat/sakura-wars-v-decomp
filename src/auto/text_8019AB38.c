@@ -2851,6 +2851,27 @@ void fn_8019ADEC(void) {
 #pragma cplusplus off
 void * fn_8019ADFC(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
+extern void fn_800074F8();
+void fn_8019AE68(s32 arg0, s32 arg1);
+M2C_UNK fn_8019AF78(s32 arg0, s32 arg1);
+void fn_8019AFE0(s32 arg0, s32 arg1);
+void fn_8019AFE8(s32 arg0, s32 arg1);
+extern void fn_803ABC64();
+extern void fn_803ABC6C();
+extern void fn_803ABC70();
+extern void fn_803ABC74();
+extern void fn_803ABC78();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+void *lbl_80405E40[20] = {
+    0, 0, &fn_8019AF78, &fn_803ABC60,
+    &fn_803ABC64, &fn_803ABC68, &fn_803ABC6C, &fn_803ABC70,
+    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_800074F8, 0, 0,
+    &fn_8019AFE0, &fn_8019A3D0, &fn_8019AFE8, &fn_8019AE68
+};  /* 0x80405E40 size 0x50 */
+
 #pragma cplusplus off
 void * fn_8019ADFC(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
@@ -2858,13 +2879,13 @@ void *fn_8019ADFC(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_800177E8(void *, s32);
     M2C_UNK fn_8019A248(s32, s32);
     void fn_8019AEBC(s32);
-    extern u8 lbl_80405E40[80];
+    
     extern s32 lbl_8056FF70;
 
     fn_800177E8(arg0, arg1);
     fn_8019A248((s32) arg0 + 0x34, arg2);
     M2C_FIELD(arg0, void **, 0x10) = lbl_80405E40;
-    M2C_FIELD(arg0, void **, 0x34) = lbl_80405E40 + 0x38;
+    M2C_FIELD(arg0, void **, 0x34) = &lbl_80405E40[14];
     lbl_8056FF70 = 0;
     fn_8019AEBC(0);
     return arg0;

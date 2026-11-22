@@ -1,5 +1,9 @@
 /* Functions from 0x801FF814 to 0x802006B8, found by decomp-toolkit. */
 #include "common.h"
+const f32 lbl_805746C8[2] = {
+    103.0f, 391.0f
+};  /* 0x805746C8 size 0x8 */
+
 extern void *lbl_80409FA0[];
 extern void *lbl_8040A078[];
 extern void *lbl_8040A0B8[];
@@ -10,7 +14,7 @@ extern void *lbl_8040A0E8[];
 extern void *lbl_8040A0F4[];
 extern void *lbl_8040A100[];
 #pragma push /* the file's pragma state at its start, restored for the initialiser */
-extern const f32 lbl_805746C8[2];
+
 
 extern s32 lbl_805709A0;
 

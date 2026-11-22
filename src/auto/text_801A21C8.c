@@ -3971,21 +3971,39 @@ void fn_801A25E4(void) {
 #pragma cplusplus off
 void * fn_801A25E8(void *arg0, s32 arg1);
 #pragma cplusplus reset
+void fn_801A263C(void *arg0);
+void fn_801A267C(void *arg0);
+void fn_801A26E4(void *arg0);
+void *fn_801A277C(void *arg0, s32 arg1);
+extern void fn_803ABC64();
+extern void fn_803ABC6C();
+extern void fn_803ABC70();
+extern void fn_803ABC74();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+void *lbl_80406300[14] = {
+    0, 0, &fn_801A277C, &fn_803ABC60,
+    &fn_803ABC64, &fn_801A267C, &fn_803ABC6C, &fn_803ABC70,
+    &fn_803ABC74, &fn_801A26E4, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_801A263C
+};  /* 0x80406300 size 0x38 */
+
 #pragma cplusplus off
 void * fn_801A25E8(void *arg0, s32 arg1);
 #pragma cplusplus reset
 void *fn_801A25E8(void *arg0, s32 arg1) {
     M2C_UNK fn_800177E8(void *, s32);
-    extern u8 lbl_80406300[];
+    
     extern s32 lbl_8056FFD0;
-    extern const f32 lbl_80573560;
+    
 
     fn_800177E8(arg0, arg1);
-    M2C_FIELD(arg0, u8 **, 0x10) = lbl_80406300;
+    M2C_FIELD(arg0, void **, 0x10) = lbl_80406300;
     lbl_8056FFD0 = (s32) arg0;
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
     M2C_FIELD(arg0, s32 *, 0x38) = 0;
-    M2C_FIELD(arg0, f32 *, 0x3C) = lbl_80573560;
+    M2C_FIELD(arg0, f32 *, 0x3C) = 0.0f;
     return arg0;
 }
 
@@ -4013,10 +4031,10 @@ void fn_801A267C(void *arg0);
 void fn_801A267C(void *arg0) {
     M2C_UNK fn_800BDB70();
     M2C_UNK fn_800BDB64(s32);
-    extern const f32 lbl_80573560;
+    
 
     if (!(M2C_FIELD(arg0, s32 *, 4) & 0x40000000) && M2C_FIELD(arg0, s32 *, 0x34) == 1
-        && !(M2C_FIELD(arg0, f32 *, 0x3C) > lbl_80573560)) {
+        && !(M2C_FIELD(arg0, f32 *, 0x3C) > 0.0f)) {
         fn_800BDB70();
         fn_800BDB64(M2C_FIELD(arg0, s32 *, 0x38));
         M2C_FIELD(arg0, s32 *, 0x34) += 1;
@@ -4031,13 +4049,13 @@ void fn_801A26E4(void *arg0);
 #pragma cplusplus reset
 void fn_801A26E4(void *arg0) {
     extern void *lbl_8056FFC8;
-    extern const f32 lbl_80573560;
+    
     f32 step;
 
     if (!(M2C_FIELD(arg0, s32 *, 4) & 0x40000000)) {
-        if (M2C_FIELD(arg0, f32 *, 0x3C) > lbl_80573560) {
+        if (M2C_FIELD(arg0, f32 *, 0x3C) > 0.0f) {
             if ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000) {
-                step = lbl_80573560;
+                step = 0.0f;
             } else {
                 step = M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
             }

@@ -2623,6 +2623,30 @@ void fn_80199ED0(void *arg0);
 
 void fn_80199EFC(s32 arg0);
 
+extern void fn_800F0240();
+extern void fn_800F02DC();
+extern void fn_800FA2E8();
+void fn_8019A0C4(void *arg0);
+void fn_8019A0FC(void *arg0);
+void fn_8019A17C(void *arg0);
+void fn_8019A214(void *arg0);
+void fn_8019A240(s32 arg0);
+void fn_8019A3D0(void *arg0, s32 arg1);
+extern void fn_803ABC64();
+extern void fn_803ABC6C();
+extern void fn_803ABC74();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+void *lbl_80405D80[22] = {
+    0, 0, &fn_800FA2E8, &fn_8019A17C,
+    &fn_803ABC64, &fn_803ABC68, &fn_803ABC6C, &fn_8019A214,
+    &fn_803ABC74, &fn_801BE340, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_8019A0C4, 0, 0,
+    &fn_8019A240, &fn_8019A3D0, &fn_800F0240, &fn_8019A0FC,
+    &fn_800F02DC, 0
+};  /* 0x80405D80 size 0x58 */
+
 #pragma cplusplus on
 extern "C" s32 fn_800B4718(void *);
 extern "C" M2C_UNK fn_801A64EC(Arg801A64EC, s32);
@@ -2630,7 +2654,7 @@ extern "C" ActorDeltaReturn fn_801C0774(ActorVt *);
 extern "C" s32 fn_801C11E8(void *);
 extern "C" void fn_801B6AC4(void *);
 extern "C" void *fn_80199F04(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    extern u8 lbl_80405D80[];
+    
     extern void *lbl_8056FF88;
     
     s32 value;
@@ -2640,8 +2664,8 @@ extern "C" void *fn_80199F04(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     void *actor;
 
     fn_801BE204(arg0, arg1, arg2, arg3, arg4);
-    M2C_FIELD(arg0, u8 **, 0x10) = lbl_80405D80;
-    M2C_FIELD(arg0, u8 **, 0x34) = lbl_80405D80 + 0x38;
+    M2C_FIELD(arg0, void **, 0x10) = lbl_80405D80;
+    M2C_FIELD(arg0, void **, 0x34) = &lbl_80405D80[14];
     M2C_FIELD(arg0, s32 *, 0) = 0x4C4C4559;
     fn_801C11E8(M2C_FIELD(arg0, void **, 0x4C));
     actor = M2C_FIELD(arg0, void **, 0x4C);

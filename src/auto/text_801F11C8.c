@@ -287,6 +287,8 @@ void fn_801F1088(void *arg0, s32 arg1);
 
 char * fn_801F10FC(u32 arg0);
 
+extern void *lbl_804096C8[14];
+
 #pragma cplusplus off
 void * fn_801F11C8(void *arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma cplusplus reset
@@ -295,7 +297,7 @@ M2C_UNK fn_800177E8();
 M2C_UNK fn_800179FC(void *, void *, ...);
 s32 fn_801E7A80(s32);
 void fn_801F1B30(void *,s32,s32);
-extern s32 lbl_804096C8[];
+
 extern s32 lbl_803C7360[];
 extern char lbl_803C7628[];
 s32 value;
@@ -348,7 +350,7 @@ void * fn_801F1338(void *arg0, s32 arg1);
 #pragma cplusplus reset
 void *fn_801F1338(void *arg0, s32 arg1) {
     void fn_801E417C(void *, s32);
-    extern s32 lbl_804096C8[];
+    
     void *p;
     s32 off3;
     s32 k;
@@ -1938,4 +1940,20 @@ void fn_801FAAC0(void *arg0);
 void * fn_801FAACC(Obj *arg0, s32 arg1);
 
 void * fn_801FAB98(void *arg0, s32 arg1);
+
+extern void fn_800074F8();
+extern void fn_803ABC60();
+extern void fn_803ABC64();
+extern void fn_803ABC6C();
+extern void fn_803ABC74();
+extern void fn_803ABC78();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+void *lbl_804096C8[14] = {
+    0, 0, &fn_801F1338, &fn_803ABC60,
+    &fn_803ABC64, &fn_801F151C, &fn_803ABC6C, &fn_801F1A94,
+    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_800074F8
+};  /* 0x804096C8 size 0x38 */
 

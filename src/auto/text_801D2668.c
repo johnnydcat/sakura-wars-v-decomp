@@ -1,5 +1,13 @@
 /* Functions from 0x801D2668 to 0x801D406C, found by decomp-toolkit. */
 #include "common.h"
+const char lbl_80573AA0[6] = "start";  /* 0x80573AA0 */
+const char lbl_80573AA8[5] = "stop";  /* 0x80573AA8 */
+const char lbl_80573AB0[8] = "capture";  /* 0x80573AB0 */
+const char lbl_80573AB8[8] = "restore";  /* 0x80573AB8 */
+#pragma explicit_zero_data on
+const char lbl_80573AC0[8] = "";
+#pragma explicit_zero_data reset  /* 0x80573AC0 */
+
 #pragma push /* the file's pragma state at its start, restored for the initialiser */
 typedef struct { s32 value; } ManagerHandle801D;
 typedef struct { void *value; } ContextHandle801D;
@@ -867,7 +875,7 @@ typedef struct Entry801D406C {
     Ptmf801D406C fn;
 } Entry801D406C;
 
-extern char lbl_80573AA0[], lbl_80573AA8[], lbl_80573AB0[], lbl_80573AB8[], lbl_80573AC0[], lbl_803C4F34[];
+extern char lbl_803C4F34[];
 void fn_80093E54(), fn_803ABC64(), fn_803ABC68(), fn_803ABC6C(), fn_803ABC70(), fn_803ABC74(),
     fn_803ABC78(), fn_803ABC7C(), fn_803ABC80(), fn_803ABC88(), fn_800074F8(), fn_8006B61C(), fn_80093DC0();
 

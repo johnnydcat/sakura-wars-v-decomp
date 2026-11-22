@@ -8246,3 +8246,35 @@ typedef struct { s32 v[4]; } Q4;
 extern "C" void fn_8018F1C8(void *arg0);
 #pragma opt_common_subs reset
 #pragma cplusplus reset
+
+extern void fn_800EF6C0();
+extern void fn_800F02E4();
+extern void fn_800F02EC();
+extern void fn_800F02F4();
+extern void fn_800F0310();
+extern void fn_800F0470();
+extern void fn_800F0478();
+extern void fn_800F054C();
+extern void fn_800F0554();
+extern void fn_800F055C();
+extern void fn_803ABC78();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+void *lbl_80406E20[58] = {
+    0, 0, &fn_800EF6C0, &fn_801A54E8,
+    &fn_801A54EC, &fn_803ABC68, &fn_801A5624, &fn_801A5778,
+    &fn_801A57C0, &fn_803ABC78, &fn_801A57C4, &fn_803ABC80,
+    &fn_803ABC88, &fn_801A47CC, 0, 0,
+    &fn_801BD21C, &fn_800F0478, &fn_800F0470, &fn_801BC2B8,
+    &fn_801BC388, &fn_801B2B30, &fn_800F0310, &fn_800F055C,
+    &fn_801BF250, &fn_801BFB38, &fn_800F02F4, &fn_801C03C4,
+    &fn_801B9138, &fn_801A789C, &fn_801A78F0, &fn_801A7A0C,
+    &fn_801A7B10, &fn_801A7C78, &fn_801A8000, &fn_801A80F4,
+    &fn_801A82DC, &fn_801A8368, &fn_801A8578, &fn_801A86D4,
+    &fn_801A8AB8, &fn_801A8D50, &fn_801A8DE0, &fn_801A8EBC,
+    &fn_801B7410, &fn_801A7E28, &fn_801BE074, &fn_801BE0F0,
+    &fn_800F0554, &fn_800F02EC, &fn_801BFFF8, &fn_801C01AC,
+    &fn_801C0258, &fn_801BD9DC, &fn_801BDD0C, &fn_800F02E4,
+    &fn_800F054C, 0
+};  /* 0x80406E20 size 0xE8 */
+

@@ -1,5 +1,7 @@
 /* Functions from 0x801E234C to 0x801E4214, a part of text_801E0474.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#pragma readonly_strings on
+#pragma pool_strings on
 extern const f32 lbl_80573F24, lbl_80573F34, lbl_80573F54, lbl_80573F6C, lbl_8057411C, lbl_80574124, lbl_8057412C, lbl_805741A4, lbl_805741D8;
 
 
@@ -264,12 +266,31 @@ void fn_801E22B4(void *arg0, f32 farg0);
 #pragma dont_inline on
 void fn_801E2308(void *arg0, f32 farg0, f32 farg1);
 
+extern void fn_800074F8();
+void *fn_801E241C(void *arg0, s32 arg1);
+void fn_801E2520(void *arg0);
+void fn_801E2960(void *arg0);
+extern void fn_803ABC60();
+extern void fn_803ABC64();
+extern void fn_803ABC6C();
+extern void fn_803ABC74();
+extern void fn_803ABC78();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+void *lbl_80408820[14] = {
+    0, 0, &fn_801E241C, &fn_803ABC60,
+    &fn_803ABC64, &fn_801E2520, &fn_803ABC6C, &fn_801E2960,
+    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_800074F8
+};  /* 0x80408820 size 0x38 */
+
 #pragma cplusplus off
 void * fn_801E234C(void *arg0, s32 arg1);
 #pragma cplusplus reset
 void *fn_801E234C(void *arg0, s32 arg1) {
     M2C_UNK fn_800177E8(void *);
-    extern M2C_UNK lbl_80408820[14];
+    
     extern const f32 lbl_80573F08;
     extern const f32 lbl_80573F0C;
 
@@ -317,7 +338,7 @@ extern "C" M2C_UNK fn_80010E90(void *, s32);
 extern "C" M2C_UNK fn_80017824(void *, s32);
 extern "C" M2C_UNK fn_80017884(void *);
 extern "C" void *fn_801E241C(void *arg0, s32 arg1) {
-extern M2C_UNK lbl_80408820[14];
+
 VDel *p;
 if(arg0) {
 M2C_FIELD(arg0,void**,0x10)=lbl_80408820;
@@ -333,6 +354,13 @@ if(arg1>0) fn_80017884(arg0);
 
 #pragma cplusplus off
 #pragma opt_common_subs off
+const Block6648 lbl_803C5C50 = {
+    0x42A00000, 0, 0xC1A00000, 0
+};  /* 0x803C5C50 size 0x10 */
+const Block6648 lbl_803C5C60 = {
+    0xC2A40000, 0, 0xC1700000, 0
+};  /* 0x803C5C60 size 0x10 */
+
 #pragma cplusplus off
 void fn_801E2520(void *arg0);
 #pragma cplusplus reset
@@ -347,8 +375,8 @@ void fn_801E2520(void *arg0) {
     void fn_800B167C(void *, void *);
     f32 fn_80377728(void *, s32);
     void *fn_8037E314(void *, char *, s32);
-    extern const Block6648 lbl_803C5C50, lbl_803C5C60;
-    extern const char lbl_803C5C70[];
+    
+    
     extern const f32 lbl_80573F0C, lbl_80573F10, lbl_80573F14, lbl_80573F18, lbl_80573F1C;
     M2C_UNK pos[4];
     void *p;
@@ -372,7 +400,7 @@ void fn_801E2520(void *arg0) {
         M2C_FIELD(arg0, char **, 0x48) = fn_80010E2C(0x108, 0);
         M2C_FIELD(arg0, char **, 0x4C) = fn_80010E2C(0x108, 0);
         if (M2C_FIELD(arg0, char **, 0x48) == NULL || M2C_FIELD(arg0, char **, 0x4C) == NULL) {
-            fn_800179FC(arg0, (void *)lbl_803C5C70);
+            fn_800179FC(arg0, (void *)"[AMV] AMCamera Error (_PHASE_INIT)");
             M2C_FIELD(arg0, s32 *, 0x70) = -1;
             return;
         }
@@ -387,7 +415,7 @@ void fn_801E2520(void *arg0) {
         }
         M2C_FIELD(arg0, void **, 0x44) = p;
         if (M2C_FIELD(arg0, void **, 0x38) == NULL || M2C_FIELD(arg0, void **, 0x40) == NULL || M2C_FIELD(arg0, void **, 0x44) == NULL) {
-            fn_800179FC(arg0, (void *)lbl_803C5C70);
+            fn_800179FC(arg0, (void *)"[AMV] AMCamera Error (_PHASE_INIT)");
             M2C_FIELD(arg0, s32 *, 0x70) = -1;
             return;
         }
