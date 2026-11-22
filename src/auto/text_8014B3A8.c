@@ -181,15 +181,9 @@ typedef struct {
     s32 unk4C;
 } Obj50E50;
 
-void fn_8014B3A8(s32 arg0) {
-    M2C_UNK fn_8014B2C0(s32);
-    fn_8014B2C0(arg0 - 0x34);
-}
+void fn_8014B3A8(s32 arg0);
 
-void fn_8014B3B0(s32 arg0) {
-    M2C_UNK fn_8014A114(s32);
-    fn_8014A114(arg0 - 0x34);
-}
+void fn_8014B3B0(s32 arg0);
 
 s32 fn_8014B3B8(void *arg0) {
     extern void *lbl_8056FFC8;

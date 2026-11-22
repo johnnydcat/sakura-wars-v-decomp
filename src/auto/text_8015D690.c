@@ -1,5 +1,7 @@
 /* Functions from 0x8015D690 to 0x8015EF98, a part of text_80157C6C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#pragma cplusplus off
+#pragma cplusplus reset
 static inline s16 MotionRemainder(s16 count, s16 step) { return count % step; }
 typedef struct GaugeRect8015 { s32 v[8]; } GaugeRect8015;
 typedef struct { s32 a,b,c,d; } Table8015;
@@ -1717,5 +1719,68 @@ void *lbl_80402ED0[14] = {
     &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
     &fn_803ABC88, &fn_8015F1BC
 };
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
+
+/* pragma state of the code above reset to the defaults */
+#pragma always_inline reset
+#pragma opt_propagation reset
+#pragma opt_propagation reset
+#pragma opt_propagation reset
+#pragma opt_propagation reset
+#pragma opt_propagation reset
+#pragma opt_pointer_aliasing reset
+#pragma scheduling reset
+#pragma global_optimizer reset
+#pragma opt_common_subs reset
+#pragma optimization_level reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma opt_lifetimes reset
+#pragma function_align reset
+/* ---- text_8015EF98.c: the static initialiser (.ctors) at the end of this file, which fills its tables. */
+
+void fn_8015EF98(void) {
+s32 spC;
+s32 sp8;
+u32 value;
+spC=0x534C4B48;
+value=__lwbrx(&spC,0);
+sp8=0x534C4B49;
+M2C_FIELD(&lbl_80402D70,u32 *,0x1C)=value;
+M2C_FIELD(&lbl_80402D70,u32 *,0x2C)=__lwbrx(&sp8,0);
+}
+/* ---- moved from auto/text_8015EFD8.c (functions 0x8015EFD8-0x8015EFE8: same original file) ---- */
+#pragma cplusplus off
+void fn_8015EFD8(s32 arg0) {
+    ((M2C_UNK (*)(s32))fn_8015D730)(arg0 - 0x34);
+}
+
+void fn_8015EFE0(s32 arg0) {
+    ((M2C_UNK (*)(s32))fn_8015EB88)(arg0 - 0x34);
+}
+#pragma cplusplus reset
+/* ---- end of moved functions (pragma state balanced) ---- */
+
+#pragma force_active on
+__declspec(section ".ctors") void (*const lbl_803B3128)(void) = fn_8015EF98;
+#pragma force_active reset
+
+/* data (moved from auto_data/rodata_803C0250.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const GaugeRect8015 lbl_803C0520 = { { 0, 0, 0, 1093664768, 1114374144, 0, 1114374144, 1093664768 } };
+const char lbl_803C0540[96] = "[SLG][SlgArmsProtectsHelpMeBase] Initialized.\000[SLG][SlgArmsProtectsHelpMeBase] Released.";
 #pragma explicit_zero_data reset
 #pragma cplusplus reset

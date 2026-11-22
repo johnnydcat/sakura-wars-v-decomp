@@ -1,5 +1,7 @@
 /* Functions from 0x8016678C to 0x801682DC, a part of text_80161938.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#pragma cplusplus off
+#pragma cplusplus reset
 #include "stdarg.h"
 
 extern const char lbl_803C0CA8[];
@@ -43,7 +45,7 @@ typedef struct { u32 pad : 25; u32 b6 : 1; u32 pad2 : 5; u32 b0 : 1; } Flags647B
 static inline void SetStyle673B4(void *p, s32 id, f32 a, f32 b, u32 c, u32 d) {
 M2C_FIELD(p,s32*,0x14)=id; M2C_FIELD(p,f32*,0x18)=a; M2C_FIELD(p,f32*,0x1C)=b; M2C_FIELD(p,u32*,0x38)=c; M2C_FIELD(p,u32*,0x3C)=d;
 }
-extern Params673B4 lbl_803C0B18;
+extern const Params673B4 lbl_803C0B18;
 
 typedef struct QuatA040 { f32 x,y,z,w; } QuatA040;
 static inline void MoveClamp80173AAC(void *pos, const QuatA040 *src, void *bounds) {
@@ -164,7 +166,7 @@ return M2C_FIELD(list,void***,0x1C)[index];
 
 typedef struct { s32 zero, owner, id; f32 value; s32 enabled, tail; } Event6678C;
 extern void *lbl_804034D0[];
-extern char lbl_803C0B38[];
+extern const char lbl_803C0B38[];
 extern void *lbl_8056FFBC;
 extern void *lbl_8056FFB0;
 
@@ -675,7 +677,7 @@ if(lbl_8056FFB0) { b.zero=0; b.owner=owner; b.id=0x115; b.value=20.0f; b.enabled
 case 2:
 if(lbl_8056FFB0) { c.zero=0; c.owner=owner; c.id=0x116; c.value=20.0f; c.enabled=1; c.tail=0; fn_8019E74C(lbl_8056FFB0,&c); } break;
 }
-fn_8000ECA8(lbl_803C0B38);
+fn_8000ECA8(((char *)lbl_803C0B38));
 return arg0;
 }
 
@@ -698,10 +700,10 @@ void *fn_801668F4(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" void fn_8016694C(void *arg0) {
-    extern char lbl_803C0B38[];
+    extern const char lbl_803C0B38[];
     VChild *child;
 
-    fn_8000ECA8(lbl_803C0B38 + 0x23);
+    fn_8000ECA8(((char *)((char *)lbl_803C0B38)) + 0x23);
     child = M2C_FIELD(arg0, VChild **, 0x194);
     if (child != NULL) {
         child->destroy();
@@ -1056,7 +1058,7 @@ u32 tag;
 u32 id; s32 i;
 void *p; void *mgr; s32 result;
 fn_8014BD84(arg0,3); fn_8014BE10(arg0,1);
-params=lbl_803C0B18;
+params=(*(Params673B4 *)&lbl_803C0B18);
 fn_800B7980(M2C_FIELD(arg0,void***,0x70)[0],&params.v[0],&params.v[2],&params.v[4],&params.v[6]);
 for(i=0,id=0x534C5341;i<3;i++,id+=2){
 M2C_FIELD(M2C_FIELD(arg0,void***,0x68)[i],void**,0x1C)=M2C_FIELD(arg0,void***,0x70)[0];
@@ -2173,5 +2175,13 @@ void *lbl_804034D0[20] = {
     &fn_803ABC88, &fn_8016694C, 0, 0,
     &fn_801682CC, &fn_8019A3D0, &fn_801682D4, &fn_80167220
 };
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/rodata_803C0250.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const Params673B4 lbl_803C0B18 = { { 0, 0, 0, 0x41E80000, 0x43DD0000, 0, 0x43DD0000, 0x41E80000 } };
+const char lbl_803C0B38[72] = "[SLG][SlgArmsTactics] Initialized.\000[SLG][SlgArmsTactics] Released.";
 #pragma explicit_zero_data reset
 #pragma cplusplus reset

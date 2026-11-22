@@ -1,6 +1,8 @@
 /* Functions from 0x8018507C to 0x80187714, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #pragma function_align 4
 #include "common.h"
+#pragma cplusplus off
+#pragma cplusplus reset
 
 typedef struct A801A3494 { u32 tag; u32 flags; u8 pad08[8]; void *vt; u8 pad14[0x20]; void *sub; u8 pad38[0x200]; s32 unk238; u8 pad23C[0x290]; void **table; u32 count; } A801A3494;
 typedef struct B801A3494 { u8 pad[0x4C]; u32 count; u8 *entries; } B801A3494;
@@ -7180,5 +7182,12 @@ const f32 lbl_80573300 = 182.04445f;
 const f32 lbl_80573304 = 0.001f;
 const f32 lbl_80573308 = 1.0f;
 const f32 lbl_8057330C = 0.0f;
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/rodata_803C0250.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const char lbl_803C20B8[248] = "[SLG][Map] Initialized.\000[SLG][Map] Release.\000[Error][SLG][Map] Can't alloc prim col memory.\000[Error][SLG][MapSys] Fail in loading map resident data.\000[SLG][MapSys] Load map data complete.\000[Error][SLG][MapSys] Fail in loading map non-resident data.";
 #pragma explicit_zero_data reset
 #pragma cplusplus reset

@@ -1,6 +1,8 @@
 /* Functions from 0x80192BB8 to 0x80193AF0, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #pragma function_align 4
 #include "common.h"
+#pragma cplusplus off
+#pragma cplusplus reset
 
 
 typedef struct A801A3494 { u32 tag; u32 flags; u8 pad08[8]; void *vt; u8 pad14[0x20]; void *sub; u8 pad38[0x200]; s32 unk238; u8 pad23C[0x290]; void **table; u32 count; } A801A3494;
@@ -6282,3 +6284,10 @@ void *lbl_80405854[21] = {
 #pragma explicit_zero_data reset
 #pragma cplusplus reset
 /* dm2-tail-end */
+
+/* data (moved from auto_data/rodata_803C0250.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const char lbl_803C24A0[16] = "def+SLG/UNIT";
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

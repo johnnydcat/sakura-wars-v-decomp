@@ -1,6 +1,13 @@
 /* Functions from 0x80111190 to 0x80111B10, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #pragma function_align 4
 #include "common.h"
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma cplusplus off
+extern const f32 lbl_805727D0;
+extern const f32 lbl_805727D4;
+extern const f32 lbl_805727D8;
+#pragma cplusplus reset
 extern u8 lbl_803BCBA0[];
 extern u8 lbl_803BF418[];
 extern u8 lbl_803BF690[];
@@ -3507,6 +3514,27 @@ void fn_80111044(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma dont_inline on
 extern "C" s32 fn_8019F2E8(s32,s32,s32);
 extern "C" void fn_801110B4(s32 arg0);
+/* ---- moved from auto/text_8010F954.c (functions 0x801110B4-0x80111190: same original file) ---- */
+#pragma cplusplus on
+#pragma dont_inline on
+
+extern "C" void fn_801110B4(s32 arg0) {
+s32 fn_801B4334(s32,s32);
+extern s32 lbl_8056FFBC; extern const s32 lbl_803BCD68[];
+const s32 *p; u32 i; UnkSelectionOwner *obj; s32 found;
+found = fn_8019F2E8(lbl_8056FFBC + 0x64,0x1B58,0);
+if (found != 0) {
+obj = (UnkSelectionOwner *)fn_801B4334(found,0x186A0);
+if (obj != NULL) {
+p = lbl_803BCD68;
+for(i=0;i<6;i++,p++) { obj->selection.v06(*p); }
+if(arg0 != 0) { obj->selection.v03(lbl_803BCD68[(u32)(arg0-1)],1); }
+}
+}
+}
+#pragma cplusplus reset
+#pragma dont_inline reset
+/* ---- end of moved functions (pragma state balanced) ---- */
 #pragma dont_inline off
 #pragma cplusplus reset
 #pragma cplusplus off
@@ -3670,7 +3698,6 @@ void *fn_80111540(void *arg0) {
     s32 fn_8019F2E8(s32, s32, s32);
     
     extern s32 lbl_8056FFBC;
-    extern const f32 lbl_805727D0;
 
     fn_80192BB8(arg0);
     M2C_FIELD(arg0, void **, 0x10) = ((u8 *)lbl_803FC0A8);
@@ -3717,7 +3744,6 @@ void fn_80111698(void *arg0) {
     M2C_UNK fn_801B3A84(s32, s32);
     u32 fn_800B4718(void *);
     extern s32 lbl_8056FFBC;
-    extern const f32 lbl_805727D0;    extern const f32 lbl_805727D4;    extern const f32 lbl_805727D8;
     void *owner;
     void *obj;
     void *table;
@@ -7324,3 +7350,18 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma opt_common_subs reset
 extern f32 lbl_805724C0;
 
+/* data (moved from auto_data/sdata2_805725B0.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_805727D0 = 0.0f;  /* 0x805727D0 */
+const f32 lbl_805727D4 = 30.0f;  /* 0x805727D4 */
+const f32 lbl_805727D8 = 70.0f;
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/rodata_803BC810.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const s32 lbl_803BCD68[6] = { 1100, 1200, 1300, 1400, 1500, 1600 };
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

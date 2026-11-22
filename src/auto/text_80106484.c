@@ -1,6 +1,18 @@
 /* Functions from 0x80106484 to 0x80106F00, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #pragma function_align 4
 #include "common.h"
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma cplusplus off
+extern const f32 lbl_80572670;
+extern const f32 lbl_80572674;
+extern const f32 lbl_80572678;
+extern const f32 lbl_8057267C;
+extern const f32 lbl_80572680;
+extern const f32 lbl_80572684;
+extern const f32 lbl_80572688;
+extern const f32 lbl_8057268C;
+#pragma cplusplus reset
 extern u8 lbl_803BCBA0[];
 extern u8 lbl_803BF418[];
 extern u8 lbl_803BF690[];
@@ -2862,8 +2874,6 @@ void fn_801066FC(void *arg0, s32 arg1) {
 M2C_UNK fn_801BC2B8();
 s32 fn_801C113C(void *);
 extern s32 lbl_8056FFBC;
-extern const f32 lbl_80572670;extern const f32 lbl_80572674;extern const f32 lbl_80572678;
-    extern F32_8057267C lbl_8057267C;
 void *p; void *q; u32 idle;
 fn_801BC2B8(arg0,arg1);
 if (arg1 == 0x10) {
@@ -2873,7 +2883,7 @@ p=M2C_FIELD(arg0,void **,0x46C);
 M2C_FIELD(p,f32 *,0xBC)=lbl_80572670;
 M2C_FIELD(p,f32 *,0xC0)=lbl_80572674;
 M2C_FIELD(p,f32 *,0xC4)=lbl_80572678;
-M2C_FIELD(p,f32 *,0xC8)=lbl_8057267C;
+M2C_FIELD(p,f32 *,0xC8)=(*(F32_8057267C *)&lbl_8057267C);
 M2C_FIELD(p,u32 *,0xA4)|=0x2000000;
 M2C_FIELD(p,u32 *,0xB0)|=0x40;
 q=M2C_FIELD(arg0,void **,0x46C);
@@ -3020,8 +3030,6 @@ void fn_801069BC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
     extern s32 lbl_8056FFBC;
     extern const UnkVec3 lbl_803BC9D8;
-    extern F32_8057267C lbl_8057267C;
-    extern const f32 lbl_80572680;    extern const f32 lbl_80572684;    extern const f32 lbl_80572688;
     Vec4 q;
     UnkVec3 v;
     void *obj;
@@ -3038,7 +3046,7 @@ void fn_801069BC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         M2C_FIELD(a, f32 *, 0xBC) = lbl_80572680;
         M2C_FIELD(a, f32 *, 0xC0) = lbl_80572680;
         M2C_FIELD(a, f32 *, 0xC4) = lbl_80572680;
-        M2C_FIELD(a, f32 *, 0xC8) = lbl_8057267C;
+        M2C_FIELD(a, f32 *, 0xC8) = (*(F32_8057267C *)&lbl_8057267C);
         M2C_FIELD(a, u32 *, 0xA4) |= 0x02000000;
         M2C_FIELD(a, u32 *, 0xB0) |= 0x40;
         b = M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x46C);
@@ -3052,7 +3060,7 @@ void fn_801069BC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
             q.x = lbl_80572684;
             q.y = lbl_80572688;
             q.z = lbl_80572680;
-            q.w = lbl_8057267C;
+            q.w = (*(F32_8057267C *)&lbl_8057267C);
             fn_803A11D0(&q.x, &q.x, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x46C) + 0xBC);
             M2C_FIELD(p, f32 *, 0xBC) = q.x;
             M2C_FIELD(p, f32 *, 0xC0) = q.y;
@@ -3093,14 +3101,13 @@ void *fn_80106BA4(void *arg0) {
     M2C_UNK fn_80192BB8(void *);
     M2C_UNK fn_801C19C8(s32, s32, void *);
     
-    extern F32_80572680 lbl_80572680;
 
     f32 v;
     u8 *p;
 
     fn_80192BB8(arg0);
     p = ((u8 *)lbl_803FADF8);
-    v = lbl_80572680;
+    v = (*(F32_80572680 *)&lbl_80572680);
     M2C_FIELD(arg0, u8 **, 0x10) = p;
     M2C_FIELD(arg0, u8 **, 0x34) = p + 0x38;
     M2C_FIELD(arg0, f32 *, 0x74) = v;
@@ -3116,13 +3123,11 @@ void fn_80106C04(void *arg0) {
     M2C_UNK fn_801B2D98(s32, s32, s32);
     M2C_UNK fn_803ABC68(void *);
     extern void *lbl_8056FFC8;
-    extern F32_80572680 lbl_80572680;
-    extern const f32 lbl_8057268C;
     f32 var_f1;
 
     fn_803ABC68(arg0);
     if ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000) {
-        var_f1 = lbl_80572680;
+        var_f1 = (*(F32_80572680 *)&lbl_80572680);
     } else {
         var_f1 = M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
     }
@@ -7454,3 +7459,23 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma opt_common_subs reset
 extern f32 lbl_805724C0;
 
+/* data (moved from auto_data/sdata2_805725B0.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_80572670 = 65.0f;  /* 0x80572670 */
+const f32 lbl_80572674 = -120.0f;  /* 0x80572674 */
+const f32 lbl_80572678 = 200.0f;  /* 0x80572678 */
+const f32 lbl_8057267C = 1.0f;  /* 0x8057267C */
+const f32 lbl_80572680 = 0.0f;  /* 0x80572680 */
+const f32 lbl_80572684 = -110.0f;  /* 0x80572684 */
+const f32 lbl_80572688 = 79.0f;  /* 0x80572688 */
+const f32 lbl_8057268C = 90.0f;  /* 0x8057268C */
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/rodata_803BC810.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const UnkVec3 lbl_803BC9D8 = { 27.0f, 44.0f, 103.0f };
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

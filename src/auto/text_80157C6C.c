@@ -1,5 +1,7 @@
 /* Functions from 0x80157C6C to 0x8015B674, a part of text_80157C6C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#pragma cplusplus off
+#pragma cplusplus reset
 static inline s16 MotionRemainder(s16 count, s16 step) { return count % step; }
 typedef struct GaugeRect8015 { s32 v[8]; } GaugeRect8015;
 typedef struct { s32 a,b,c,d; } Table8015;
@@ -410,15 +412,9 @@ extern const f32 lbl_805730C8;
 extern const f32 lbl_805730D8;
 extern const f32 lbl_80573100;
 
-void fn_80157C6C(s32 arg0) {
-    M2C_UNK fn_8015709C(s32);
-    fn_8015709C(arg0 - 0x34);
-}
+void fn_80157C6C(s32 arg0);
 
-void fn_80157C74(s32 arg0, s32 arg1) {
-    void fn_8015B674(void *, s32);
-    fn_8015B674((void *)(arg0 - 0x34), arg1);
-}
+void fn_80157C74(s32 arg0, s32 arg1);
 
 #pragma cplusplus on
 #pragma push
@@ -615,7 +611,7 @@ extern "C" M2C_UNK fn_8000ECA8(const char*,...);
 #pragma global_optimizer reset
 #pragma opt_common_subs off
 extern "C" void fn_801583F8(void *arg0){
-extern char lbl_803C0480[];
+extern const char lbl_803C0480[];
 Motion8015 motion;void *obj,*data;f32 inv,x;s16 rem,pad,count,step;s32 start;
 if(M2C_FIELD(arg0,volatile u32*,4)&8)return;
 M2C_FIELD(arg0,volatile u32*,4)|=8;
@@ -653,7 +649,7 @@ if((M2C_FIELD(fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0x198)),u32*,0x5
 obj=M2C_FIELD(arg0,void**,0x224);
 M2C_FIELD(arg0,u32*,4)|=0x200;
 M2C_FIELD(obj,u32*,4)|=4;
-fn_8000ECA8(lbl_803C0480);
+fn_8000ECA8(((char *)lbl_803C0480));
 }
 #pragma opt_common_subs reset
 #pragma global_optimizer reset
@@ -1086,7 +1082,7 @@ void fn_80159B94(void *arg0, s32 arg1, f32 farg0) {
     M2C_UNK fn_8000ED4C(const char *,...);
     extern struct Entry804027B8 lbl_804027B8[];
     
-    extern char lbl_803C0480[];
+    extern const char lbl_803C0480[];
     struct Entry804027B8 *e;
     FlagSlot *slot;
     void *data;
@@ -1110,7 +1106,7 @@ void fn_80159B94(void *arg0, s32 arg1, f32 farg0) {
     v = M2C_FIELD(slot, volatile s32 *, 0x14);
     if (0 > v || 0xA < v) {
         s32 clamped;
-        fn_8000ED4C(lbl_803C0480 + 0x1F, v);
+        fn_8000ED4C(((char *)lbl_803C0480) + 0x1F, v);
         clamped = M2C_FIELD(slot, s32 *, 0x14);
         if (clamped > 0xA) clamped = 0xA;
         if (clamped < 0) clamped = 0;
@@ -2153,3 +2149,9 @@ extern "C" M2C_UNK fn_8015E5FC(void *arg0);
 #pragma function_align reset
 #pragma cplusplus reset
 
+/* data (moved from auto_data/rodata_803C0250.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const char lbl_803C0480[88] = "[SLG][SlgArmsMainGauge] Close.\000[SLG][SlgArmsMainGauge] nTargetGaugeNum error.(%d)";
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

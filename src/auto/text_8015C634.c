@@ -1,5 +1,7 @@
 /* Functions from 0x8015C634 to 0x8015D690, a part of text_80157C6C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#pragma cplusplus off
+#pragma cplusplus reset
 static inline s16 MotionRemainder(s16 count, s16 step) { return count % step; }
 typedef struct GaugeRect8015 { s32 v[8]; } GaugeRect8015;
 typedef struct { s32 a,b,c,d; } Table8015;
@@ -1351,5 +1353,12 @@ void *lbl_80402D58[3] = {
 void *lbl_80402D64[3] = {
     0, 0, &fn_8015D190
 };
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/rodata_803C0250.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const char lbl_803C04D8[69] = "[SLG][SlgArmsPrimitiveGauge] _createRect() A memory is insufficient.";
 #pragma explicit_zero_data reset
 #pragma cplusplus reset

@@ -1,5 +1,9 @@
 /* Functions from 0x80175DA4 to 0x80179104, a part of text_80161938.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#pragma cplusplus off
+#pragma cplusplus reset
+extern void *lbl_804038D0[0xEE];
+extern void *lbl_80403C88[0xC];
 #include "stdarg.h"
 
 extern const char lbl_803C0CA8[];
@@ -1401,7 +1405,6 @@ void *fn_80175E0C(s32 arg0) {
     extern M2C_UNK fn_800735AC[];
     extern M2C_UNK fn_80007508[];
     extern M2C_UNK lbl_803EB318[7];
-    extern M2C_UNK lbl_80403C88[12];
     void *temp_r3;
 
     temp_r3 = fn_8000D760(0x2D8);
@@ -4031,7 +4034,6 @@ void fn_80179090(void *arg0) {
 void * fn_8017909C(void);
 #pragma cplusplus reset
 void *fn_8017909C(void) {
-    extern u8 lbl_804038D0[720];
 
     return &lbl_804038D0;
 }
@@ -4096,3 +4098,256 @@ s32 fn_8016D1F8(void *obj, void *arg1);
 #pragma global_optimizer reset
 #pragma global_optimizer reset
 #pragma global_optimizer reset
+
+/* pragma state of the code above reset to the defaults */
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma inline reset
+#pragma inline_max_size reset
+#pragma function_align reset
+#pragma opt_common_subs reset
+#pragma opt_common_subs reset
+#pragma opt_common_subs reset
+#pragma opt_common_subs reset
+#pragma opt_common_subs reset
+#pragma opt_common_subs reset
+#pragma opt_common_subs reset
+#pragma opt_common_subs reset
+#pragma opt_common_subs reset
+#pragma opt_common_subs reset
+#pragma opt_common_subs reset
+#pragma opt_common_subs reset
+#pragma global_optimizer reset
+#pragma global_optimizer reset
+#pragma global_optimizer reset
+#pragma global_optimizer reset
+#pragma global_optimizer reset
+#pragma global_optimizer reset
+#pragma use_lmw_stmw reset
+#pragma use_lmw_stmw reset
+#pragma use_lmw_stmw reset
+#pragma use_lmw_stmw reset
+#pragma use_lmw_stmw reset
+#pragma opt_lifetimes reset
+#pragma opt_lifetimes reset
+#pragma opt_lifetimes reset
+#pragma opt_lifetimes reset
+#pragma scheduling reset
+#pragma opt_propagation reset
+#pragma opt_propagation reset
+#pragma opt_propagation reset
+#pragma opt_propagation reset
+#pragma opt_strength_reduction reset
+#pragma opt_strength_reduction reset
+#pragma opt_strength_reduction reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma inline_depth reset
+#pragma optimization_level reset
+#pragma optimization_level reset
+#pragma optimization_level reset
+#pragma optimization_level reset
+#pragma optimization_level reset
+#pragma opt_unsigned_compare reset
+/* ---- text_80179104.c: the static initialiser (.ctors) at the end of this file, which fills its tables. */
+#pragma cplusplus off
+extern void fn_80175EC0();
+extern void fn_80176154();
+extern void fn_80176210();
+extern void fn_801762CC();
+extern void fn_801763D4();
+extern void fn_801764B4();
+extern void fn_80176628();
+extern void fn_801767A0();
+extern void fn_801768EC();
+extern void fn_80176A30();
+extern void fn_80176B74();
+extern void fn_80176D08();
+extern void fn_80176E9C();
+extern void fn_8017705C();
+extern void fn_8017721C();
+extern void fn_801773C8();
+extern void fn_80177540();
+extern void fn_80177680();
+extern void fn_80177800();
+extern void fn_80177908();
+extern void fn_80177A80();
+extern void fn_80177BF8();
+extern void fn_80177DB4();
+extern void fn_80177F2C();
+extern void fn_801780A4();
+extern void fn_8017821C();
+extern void fn_801783FC();
+extern void fn_80178610();
+extern void fn_801787F4();
+extern void fn_801789D4();
+extern void fn_80178B70();
+extern void fn_80178CB0();
+extern void fn_80178DF4();
+#pragma cplusplus reset
+#pragma cplusplus off
+extern void fn_8008CA08();
+extern void fn_8009C750();
+extern void fn_8009CB30();
+extern void fn_800F0240();
+
+
+extern void fn_80179090();
+
+
+extern void fn_80179570();
+extern void fn_80179578();
+extern void fn_8019A3D0();
+#pragma cplusplus reset
+/* fn_80179104 is the static initialiser (.ctors) of its file: it fills the pointer-to-member fields of the table ((u8 *)lbl_804038D0)
+   from the constants after it, each {this offset, vtable slot (-1: not virtual), function}. The file's .data from
+   0x804038D0, as the game has it; mwcc reaches it all from one base, so it is defined here. */
+typedef struct PtmfConst { u32 a, b, c; } PtmfConst;
+#pragma cplusplus on
+#pragma readonly_strings on
+void *lbl_804038D0[0xEE] = { (void *)0x42000800, (void *)0x00000004, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgAbsPlayStart", (void *)0x00000000, (void *)0x42010000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgAbsPlayEnd", (void *)0x00000000, (void *)0x42020000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgAbsIsPlayEnd", (void *)0x00000000, (void *)0x42030000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgAbsPause", (void *)0x00000000, (void *)0x42040000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgAbsIsLoaded", (void *)0x00000000, (void *)0x42050000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgAbsSetPreLoadLevel", (void *)0x00000000, (void *)0x42060000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgAbsSendSignal", (void *)0x00000000, (void *)0x42070000, (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgAbsWaitSimpleNotice", (void *)0x00000000, (void *)0x42080000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgAbsStopLoadResource", (void *)0x00000000, (void *)0x42090000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgAbsResumeLoadResource", (void *)0x00000000, (void *)0x420A0000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgAbsGetSceneId", (void *)0x00000000, (void *)0x420B0000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgAbsGetNextSceneId", (void *)0x00000000, (void *)0x420C0000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgAbsWaitStartScene", (void *)0x00000000, (void *)0x420D0000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgAbsWaitEndScene", (void *)0x00000000, (void *)0x420E0000, (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgAbsDecideSceneLink", (void *)0x00000000, (void *)0x420F0000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgAbsResetSceneLink", (void *)0x00000000, (void *)0x42100000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgAbsReleasePreLoadResource", (void *)0x00000000, (void *)0x42110000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgAbsSynch", (void *)0x00000000, (void *)0x42120000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgAbsStopDraw", (void *)0x00000000, (void *)0x42130000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgAbsTrunkStopCreation", (void *)0x00000000, (void *)0x42140000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgAbsTrunkResumeCreation", (void *)0x00000000, (void *)0x42150800, (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgAbsTrunkStartBranch", (void *)0x00000000, (void *)0x42160000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgAbsTrunkFinishBranch", (void *)0x00000000, (void *)0x42170000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgAbsTrunkSleepBranch", (void *)0x00000000, (void *)0x42180000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgAbsTrunkAwakeBranch", (void *)0x00000000, (void *)0x42190000, (void *)0x00000003, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgAbsTrunkSetCurrentMomlistId", (void *)0x00000000, (void *)0x421A0000, (void *)0x00000004, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgAbsTrunkSetMomentumControlId", (void *)0x00000000, (void *)0x421B0000, (void *)0x00000003, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgAbsTrunkChangeCurrentModel", (void *)0x00000000, (void *)0x421C0000, (void *)0x00000003, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgAbsTrunkChangeCurrentTexture", (void *)0x00000000, (void *)0x421D0000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgAbsForcePlayScene", (void *)0x00000000, (void *)0x421E0000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgAbsReleaseResource", (void *)0x00000000, (void *)0x421F0000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgAbsGarbageCollection", (void *)0x00000000, (void *)0x42200000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgAbsWaitLoadScene", (void *)0x00000000, (void *)0x7FFF0000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
+#pragma readonly_strings reset
+void *lbl_80403C88[0xC] = { (void *)0x00000000, (void *)0x00000000, (void *)((void (*)())fn_80178FB4), (void *)fn_80179090, (void *)fn_8008CA08, (void *)fn_8009C750, (void *)fn_8009CB30, (void *)0x00000000, (void *)0x00000000, (void *)fn_80179578, (void *)fn_8019A3D0, (void *)fn_800F0240 };
+void *lbl_80403CB8[0xA] = { (void *)0x00000000, (void *)0x00000000, (void *)((void (*)())fn_801790A8), (void *)((void (*)())fn_8017909C), (void *)((void (*)())fn_80175E0C), (void *)0x00000000, (void *)0x00000000, (void *)fn_80179570, (void *)fn_8019A3D0, (void *)fn_800F0240 };
+static PtmfConst lbl_804038D0_ptmf410 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80175EC0 };
+static PtmfConst lbl_804038D0_ptmf41C = { 0x00000000, 0xFFFFFFFF, (u32)fn_80176154 };
+static PtmfConst lbl_804038D0_ptmf428 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80176210 };
+static PtmfConst lbl_804038D0_ptmf434 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801762CC };
+static PtmfConst lbl_804038D0_ptmf440 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801763D4 };
+static PtmfConst lbl_804038D0_ptmf44C = { 0x00000000, 0xFFFFFFFF, (u32)fn_801764B4 };
+static PtmfConst lbl_804038D0_ptmf458 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80176628 };
+static PtmfConst lbl_804038D0_ptmf464 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801767A0 };
+static PtmfConst lbl_804038D0_ptmf470 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801768EC };
+static PtmfConst lbl_804038D0_ptmf47C = { 0x00000000, 0xFFFFFFFF, (u32)fn_80176A30 };
+static PtmfConst lbl_804038D0_ptmf488 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80176B74 };
+static PtmfConst lbl_804038D0_ptmf494 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80176D08 };
+static PtmfConst lbl_804038D0_ptmf4A0 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80176E9C };
+static PtmfConst lbl_804038D0_ptmf4AC = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017705C };
+static PtmfConst lbl_804038D0_ptmf4B8 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017721C };
+static PtmfConst lbl_804038D0_ptmf4C4 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801773C8 };
+static PtmfConst lbl_804038D0_ptmf4D0 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80177540 };
+static PtmfConst lbl_804038D0_ptmf4DC = { 0x00000000, 0xFFFFFFFF, (u32)fn_80177680 };
+static PtmfConst lbl_804038D0_ptmf4E8 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80177800 };
+static PtmfConst lbl_804038D0_ptmf4F4 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80177908 };
+static PtmfConst lbl_804038D0_ptmf500 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80177A80 };
+static PtmfConst lbl_804038D0_ptmf50C = { 0x00000000, 0xFFFFFFFF, (u32)fn_80177BF8 };
+static PtmfConst lbl_804038D0_ptmf518 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80177DB4 };
+static PtmfConst lbl_804038D0_ptmf524 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80177F2C };
+static PtmfConst lbl_804038D0_ptmf530 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801780A4 };
+static PtmfConst lbl_804038D0_ptmf53C = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017821C };
+static PtmfConst lbl_804038D0_ptmf548 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801783FC };
+static PtmfConst lbl_804038D0_ptmf554 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80178610 };
+static PtmfConst lbl_804038D0_ptmf560 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801787F4 };
+static PtmfConst lbl_804038D0_ptmf56C = { 0x00000000, 0xFFFFFFFF, (u32)fn_801789D4 };
+static PtmfConst lbl_804038D0_ptmf578 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80178B70 };
+static PtmfConst lbl_804038D0_ptmf584 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80178CB0 };
+static PtmfConst lbl_804038D0_ptmf590 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80178DF4 };
+#pragma cplusplus reset
+
+typedef struct { f32 x, y, z; } Vec3_80179104;
+typedef struct { f32 pad0[2]; Vec3_80179104 v; f32 pad1[2]; } Elem_80179104;
+typedef struct {
+    Elem_80179104 e[33];
+    u8 pad1[0x74];
+    Vec3_80179104 s[33];
+} Glob_80179104;
+static inline void CopyVec3_80179104(Vec3_80179104 *dst, const Vec3_80179104 *src) {
+    *dst = *src;
+}
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+void fn_80179104(void) {
+    *(PtmfConst *)(((u8 *)lbl_804038D0) + 0x8) = lbl_804038D0_ptmf410;
+    *(PtmfConst *)(((u8 *)lbl_804038D0) + 0x24) = lbl_804038D0_ptmf41C;
+    *(PtmfConst *)(((u8 *)lbl_804038D0) + 0x40) = lbl_804038D0_ptmf428;
+    *(PtmfConst *)(((u8 *)lbl_804038D0) + 0x5C) = lbl_804038D0_ptmf434;
+    *(PtmfConst *)(((u8 *)lbl_804038D0) + 0x78) = lbl_804038D0_ptmf440;
+    *(PtmfConst *)(((u8 *)lbl_804038D0) + 0x94) = lbl_804038D0_ptmf44C;
+    *(PtmfConst *)(((u8 *)lbl_804038D0) + 0xB0) = lbl_804038D0_ptmf458;
+    *(PtmfConst *)(((u8 *)lbl_804038D0) + 0xCC) = lbl_804038D0_ptmf464;
+    *(PtmfConst *)(((u8 *)lbl_804038D0) + 0xE8) = lbl_804038D0_ptmf470;
+    *(PtmfConst *)(((u8 *)lbl_804038D0) + 0x104) = lbl_804038D0_ptmf47C;
+    *(PtmfConst *)(((u8 *)lbl_804038D0) + 0x120) = lbl_804038D0_ptmf488;
+    *(PtmfConst *)(((u8 *)lbl_804038D0) + 0x13C) = lbl_804038D0_ptmf494;
+    *(PtmfConst *)(((u8 *)lbl_804038D0) + 0x158) = lbl_804038D0_ptmf4A0;
+    *(PtmfConst *)(((u8 *)lbl_804038D0) + 0x174) = lbl_804038D0_ptmf4AC;
+    *(PtmfConst *)(((u8 *)lbl_804038D0) + 0x190) = lbl_804038D0_ptmf4B8;
+    *(PtmfConst *)(((u8 *)lbl_804038D0) + 0x1AC) = lbl_804038D0_ptmf4C4;
+    *(PtmfConst *)(((u8 *)lbl_804038D0) + 0x1C8) = lbl_804038D0_ptmf4D0;
+    *(PtmfConst *)(((u8 *)lbl_804038D0) + 0x1E4) = lbl_804038D0_ptmf4DC;
+    *(PtmfConst *)(((u8 *)lbl_804038D0) + 0x200) = lbl_804038D0_ptmf4E8;
+    *(PtmfConst *)(((u8 *)lbl_804038D0) + 0x21C) = lbl_804038D0_ptmf4F4;
+    *(PtmfConst *)(((u8 *)lbl_804038D0) + 0x238) = lbl_804038D0_ptmf500;
+    *(PtmfConst *)(((u8 *)lbl_804038D0) + 0x254) = lbl_804038D0_ptmf50C;
+    *(PtmfConst *)(((u8 *)lbl_804038D0) + 0x270) = lbl_804038D0_ptmf518;
+    *(PtmfConst *)(((u8 *)lbl_804038D0) + 0x28C) = lbl_804038D0_ptmf524;
+    *(PtmfConst *)(((u8 *)lbl_804038D0) + 0x2A8) = lbl_804038D0_ptmf530;
+    *(PtmfConst *)(((u8 *)lbl_804038D0) + 0x2C4) = lbl_804038D0_ptmf53C;
+    *(PtmfConst *)(((u8 *)lbl_804038D0) + 0x2E0) = lbl_804038D0_ptmf548;
+    *(PtmfConst *)(((u8 *)lbl_804038D0) + 0x2FC) = lbl_804038D0_ptmf554;
+    *(PtmfConst *)(((u8 *)lbl_804038D0) + 0x318) = lbl_804038D0_ptmf560;
+    *(PtmfConst *)(((u8 *)lbl_804038D0) + 0x334) = lbl_804038D0_ptmf56C;
+    *(PtmfConst *)(((u8 *)lbl_804038D0) + 0x350) = lbl_804038D0_ptmf578;
+    *(PtmfConst *)(((u8 *)lbl_804038D0) + 0x36C) = lbl_804038D0_ptmf584;
+    *(PtmfConst *)(((u8 *)lbl_804038D0) + 0x388) = lbl_804038D0_ptmf590;
+}
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw reset
+/* ---- moved from auto/text_80179570.c (functions 0x80179570-0x80179580: same original file) ---- */
+#pragma cplusplus off
+void fn_80179570(s32 arg0) {
+    ((M2C_UNK (*)(s32))fn_801790A8)(arg0 - 4);
+}
+
+void fn_80179578(s32 arg0) {
+    ((M2C_UNK (*)(s32))fn_80178FB4)(arg0 - 0x2C0);
+}
+#pragma cplusplus reset
+/* ---- end of moved functions (pragma state balanced) ---- */
+
+
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B3130)(void) = (void (*)(void))fn_80179104;
+#pragma force_active reset

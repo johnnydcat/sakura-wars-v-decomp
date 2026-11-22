@@ -1,6 +1,13 @@
 /* Functions from 0x80125270 to 0x80128778, a part of text_80122C74.c cut where an original source file begins (its data is first in its sections). */
 #pragma function_align 4
 #include "common.h"
+extern void *lbl_803FE050[34];
+extern void *lbl_803FE0D8[34];
+extern void *lbl_803FE160[24];
+extern void *lbl_803FE1C0[24];
+extern void *lbl_803FE220[22];
+extern void *lbl_803FE278[22];
+extern void *lbl_803FE2D0[58];
 
 typedef struct Data803BCB88 {
     s32 v[6];
@@ -4346,7 +4353,6 @@ extern "C" void fn_80122C2C(void *arg0);
 
 #pragma cplusplus off
 extern const ActorPresetTable5 lbl_803BDAA0[1];
-#define tbl0 lbl_803BDAA0[0]
 
 
 
@@ -4484,6 +4490,84 @@ void * fn_80125000(void *arg0);
 
 s32 fn_801250D4(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
+/* ---- moved from auto/text_801228C0.c (functions 0x80125000-0x80125270: same original file) ---- */
+void *fn_80125000(void *arg0) {
+    M2C_UNK fn_800A6B68(void *, s32, s32);
+    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    Variant v;
+    void *obj;
+    s32 result;
+    s32 count;
+
+    ((M2C_UNK (*)())fn_801A3E10)();
+    M2C_FIELD(arg0, void **, 0x10) = ((u8 *)lbl_803FE2D0);
+    M2C_FIELD(arg0, void **, 0x34) = ((u8 *)lbl_803FE2D0) + 0x38;
+    fn_800A6B68(&v, 1, 9);
+    if (v.type == 0) {
+        result = v.value.i;
+    } else if (v.type == 1) {
+        result = (s32) v.value.f;
+    } else {
+        result = 0;
+    }
+    if (&v.obj != NULL) {
+        obj = v.obj;
+        if (obj != NULL) {
+            count = M2C_FIELD(obj, s32 *, 8) - 1;
+            M2C_FIELD(obj, s32 *, 8) = count;
+            if (count == 0) {
+                fn_8037D0E8(obj, 0);
+            }
+        }
+    }
+    if (result != 0) {
+        ((M2C_UNK (*)(s32, s32, s32))fn_801B2C3C)((s32) arg0, 0x36, 0x4C);
+    }
+    return arg0;
+}
+
+s32 fn_801250D4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_80125538(); void *fn_8012585C(); void *fn_80125A84(); void *fn_80125EF8();
+    void *fn_801280C8(); void *fn_80128778();
+    void *p;
+    s32 flag;
+
+    switch (arg1) {
+    case 2:
+        M2C_FIELD(arg0, u32 *, 0xAC) &= ~0x400;
+        break;
+    case 7:
+        p = ((void * (*)(s32))fn_8001787C)(0x74);
+        if (p != NULL) p = fn_80125538(p, arg0, arg1, arg2, arg3);
+        return (s32) p;
+    case 8:
+        p = ((void * (*)(s32))fn_8001787C)(0xA4);
+        if (p != NULL) p = fn_8012585C(p, arg0, arg1, arg2, arg3);
+        return (s32) p;
+    case 14:
+        flag = ((s32 (*)())fn_801C113C)(arg0) == 0;
+        if (flag) {
+            p = ((void * (*)(s32))fn_8001787C)(0x88);
+            if (p != NULL) p = fn_80125A84(p, arg0, arg1, arg2, arg3);
+        } else {
+            p = ((void * (*)(s32))fn_8001787C)(0xA0);
+            if (p != NULL) p = fn_80125EF8(p, arg0, arg1, arg2, arg3);
+        }
+        return (s32) p;
+    case 15:
+        flag = ((s32 (*)())fn_801C113C)(arg0) == 0;
+        if (flag) {
+            p = ((void * (*)(s32))fn_8001787C)(0xB0);
+            if (p != NULL) p = fn_801280C8(p, arg0, arg1, arg2, arg3);
+        } else {
+            p = ((void * (*)(s32))fn_8001787C)(0xAC);
+            if (p != NULL) p = fn_80128778(p, arg0, arg1, arg2, arg3);
+        }
+        return (s32) p;
+    }
+    return 0;
+}
+/* ---- end of moved functions (pragma state balanced) ---- */
 #pragma cplusplus off
 void fn_80125270(void *arg0);
 #pragma cplusplus reset
@@ -4597,11 +4681,10 @@ void * fn_80125538(void *arg0, void *arg1);
 #pragma cplusplus reset
 void *fn_80125538(void *arg0, void *arg1) {
     M2C_UNK fn_801978CC();
-    extern u8 lbl_803FE278[];
 
     fn_801978CC();
-    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803FE278;
-    M2C_FIELD(arg0, u8 **, 0x34) = lbl_803FE278 + 0x38;
+    M2C_FIELD(arg0, u8 **, 0x10) = ((u8 *)lbl_803FE278);
+    M2C_FIELD(arg0, u8 **, 0x34) = ((u8 *)lbl_803FE278) + 0x38;
     M2C_FIELD(arg0, s32 *, 0x64) = 0;
     M2C_FIELD(arg0, s32 *, 0x68) = M2C_FIELD(arg1, s32 *, 0xF0);
     M2C_FIELD(arg0, s32 *, 0x6C) = 0;
@@ -4697,11 +4780,10 @@ void * fn_8012585C(void *arg0);
 #pragma cplusplus reset
 void *fn_8012585C(void *arg0) {
     M2C_UNK fn_80195D74();
-    extern u8 lbl_803FE220[];
 
     fn_80195D74();
-    *(void **)((char *)arg0 + 0x10) = lbl_803FE220;
-    *(void **)((char *)arg0 + 0x34) = lbl_803FE220 + 0x38;
+    *(void **)((char *)arg0 + 0x10) = ((u8 *)lbl_803FE220);
+    *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_803FE220) + 0x38;
     *(s32 *)((char *)arg0 + 0xA0) = 0;
     return arg0;
 }
@@ -4789,10 +4871,9 @@ void * fn_80125A84(void *arg0);
 #pragma cplusplus reset
 void *fn_80125A84(void *arg0) {
     M2C_UNK fn_8018C9F0();
-    extern u8 lbl_803FE1C0[];
     fn_8018C9F0();
-    *(void **)((char *)arg0 + 0x10) = lbl_803FE1C0;
-    *(void **)((char *)arg0 + 0x34) = lbl_803FE1C0 + 0x38;
+    *(void **)((char *)arg0 + 0x10) = ((u8 *)lbl_803FE1C0);
+    *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_803FE1C0) + 0x38;
     *(s32 *)((char *)arg0 + 0x48) = *(s32 *)((char *)arg0 + 0x48) | 8;
     return arg0;
 }
@@ -4819,7 +4900,7 @@ void fn_80125AD8(void *arg0,s32 arg1) {
  M2C_UNK fn_8039EBA4(void*); M2C_UNK fn_8039E338(void*,void*,void*); M2C_UNK fn_8039E270(void*,void*);
  extern s32 lbl_8056FF88;
  extern s32 lbl_8056FFBC;
- extern f32 lbl_803BE900[];
+ extern const f32 lbl_803BE900[];
  
  f32 matrix[12]; UnkVec4_1045 v;
 
@@ -4898,11 +4979,10 @@ void * fn_80125EF8(void *arg0);
 void *fn_80125EF8(void *arg0) {
     M2C_UNK fn_8018C9F0(void *);
     M2C_UNK fn_8037EEDC(s32, s32, s32);
-    extern u8 lbl_803FE160[];
 
     fn_8018C9F0(arg0);
-    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803FE160;
-    M2C_FIELD(arg0, u8 **, 0x34) = lbl_803FE160 + 0x38;
+    M2C_FIELD(arg0, u8 **, 0x10) = ((u8 *)lbl_803FE160);
+    M2C_FIELD(arg0, u8 **, 0x34) = ((u8 *)lbl_803FE160) + 0x38;
     fn_8037EEDC((s32) arg0 + 0x88, 0, 0x14);
     return arg0;
 }
@@ -5330,12 +5410,11 @@ void * fn_801280C8(void *arg0);
 void *fn_801280C8(void *arg0) {
     M2C_UNK fn_8018D934();
     extern s32 lbl_8056FFBC;
-    extern u8 lbl_803FE0D8[];
     
 
     fn_8018D934(arg0);
-    M2C_FIELD(arg0, void **, 0x10) = lbl_803FE0D8;
-    M2C_FIELD(arg0, void **, 0x34) = lbl_803FE0D8 + 0x38;
+    M2C_FIELD(arg0, void **, 0x10) = ((u8 *)lbl_803FE0D8);
+    M2C_FIELD(arg0, void **, 0x34) = ((u8 *)lbl_803FE0D8) + 0x38;
     M2C_FIELD(arg0, s32 *, 0x48) |= 0x20;
     M2C_FIELD(arg0, f32 *, 0xAC) = 0.0f;
     M2C_FIELD(arg0, s32 *, 0xA8) = M2C_FIELD((void *) lbl_8056FFBC, s32 *, 0xBB0);
@@ -5525,6 +5604,779 @@ extern "C" void fn_801285CC(void *arg0) {
     }
 }
 #pragma cplusplus reset
+/* ---- moved from auto/text_80128778.c (functions 0x80128778-0x80128CFC: same original file) ---- */
+#pragma function_align reset
+#pragma inline reset
+#pragma inline reset
+#pragma inline reset
+#pragma inline_max_size reset
+#pragma inline_max_size reset
+#pragma inline_max_size reset
+#pragma global_optimizer reset
+#pragma global_optimizer reset
+#pragma global_optimizer reset
+#pragma global_optimizer reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma cats reset
+#pragma peephole reset
+#pragma peephole reset
+#pragma peephole reset
+#pragma peephole reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma use_lmw_stmw reset
+#pragma use_lmw_stmw reset
+#pragma opt_lifetimes reset
+#pragma opt_lifetimes reset
+#pragma opt_lifetimes reset
+#pragma opt_propagation reset
+#pragma opt_propagation reset
+#pragma opt_propagation reset
+#pragma opt_propagation reset
+#pragma opt_propagation reset
+#pragma opt_propagation reset
+#pragma opt_propagation reset
+#pragma opt_propagation reset
+#pragma opt_propagation reset
+#pragma inline_depth reset
+#pragma opt_common_subs reset
+#pragma opt_common_subs reset
+#pragma opt_common_subs reset
+#pragma opt_common_subs reset
+#pragma opt_common_subs reset
+#pragma opt_common_subs reset
+#pragma opt_common_subs reset
+#pragma opt_aliasing reset
+#pragma optimization_level reset
+#pragma optimization_level reset
+#pragma optimization_level reset
+#pragma optimize_for_size reset
+#pragma opt_dead_code reset
+#pragma opt_dead_code reset
+#pragma use_frame_pointer reset
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma push
+#pragma pool_data on
+void *fn_80128778(void *arg0) {
+    static const ActorPreset tbl0[5] = {
+        {1000, 0, 0.0f, 0.0f, 550.0f, 0, 0},
+        {2000, 0, 0.0f, 0.0f, 200.0f, 0, 0},
+        {4000, 0, 0.0f, 500.0f, 650.0f, 0, 0},
+        {5000, 0, 0.0f, 700.0f, 650.0f, 0, 0},
+        {7000, 0, 0.0f, -300.0f, 600.0f, 0, 0},
+    };
+    static const ActorPreset tbl1[57] = {
+        {1000, 0, 0.0f, 790.0f, 130.0f, 0, 0},
+        {1002, 0, -450.0f, 480.0f, 400.0f, 0, 0},
+        {1003, 0, 400.0f, 420.0f, 360.0f, 0, 0},
+        {1001, 0, 0.0f, 650.0f, 200.0f, 0, 0},
+        {1004, 0, 0.0f, 600.0f, -180.0f, 0, 0x8000},
+        {1008, 0, 0.0f, 790.0f, 130.0f, 0, 0},
+        {1005, 0, 0.0f, 255.0f, 0.0f, 0, 0},
+        {1006, 0, -50.0f, 100.0f, 50.0f, 0, -3640},
+        {1007, 0, 0.0f, 365.0f, 250.0f, 0, 0},
+        {1010, 0, -190.0f, 390.0f, 11.0f, 0, -2730},
+        {1009, 0, 190.0f, 390.0f, 11.0f, 0, 2730},
+        {1013, 0, 0.0f, 490.0f, -120.0f, 0, 0x8000},
+        {2000, 0, 0.0f, 170.0f, 8.0f, 0, 0},
+        {2002, 0, -15.0f, 230.0f, 15.0f, 0, 0},
+        {2001, 0, 40.0f, 196.0f, 10.0f, 0, 16384},
+        {2005, 0, 0.0f, 160.0f, -112.0f, 0, -16384},
+        {2006, 0, 0.0f, 170.0f, -183.0f, 0, -16384},
+        {2007, 0, 0.0f, 193.0f, -252.0f, 0, -16384},
+        {2008, 0, 0.0f, 205.0f, -324.0f, 0, -16384},
+        {2009, 0, 0.0f, 194.0f, -395.0f, 0, -16384},
+        {2003, 0, 0.0f, 167.0f, -443.0f, 0, -13653},
+        {4000, 0, 0.0f, 587.0f, 160.0f, 0, 0},
+        {4001, 0, 0.0f, 868.0f, 69.0f, 0, 0},
+        {4003, 0, 367.0f, 810.0f, -264.0f, 0, 4551},
+        {4004, 0, -367.0f, 810.0f, -264.0f, 0, 2730},
+        {4010, 0, 0.0f, 587.0f, 160.0f, 0, 3640},
+        {4011, 0, -125.0f, 587.0f, 125.0f, 0, -4551},
+        {4012, 0, -160.0f, 587.0f, 0.0f, 0, -12743},
+        {4013, 0, -125.0f, 587.0f, -125.0f, 0, -25486},
+        {4006, 0, 0.0f, 587.0f, -160.0f, 0, -29127},
+        {4007, 0, 125.0f, 587.0f, -135.0f, 0, 30947},
+        {4008, 0, 160.0f, 587.0f, 0.0f, 0, 20024},
+        {4009, 0, 130.0f, 587.0f, 135.0f, 0, 8192},
+        {4002, 0, -225.0f, 100.0f, 10.0f, 0, 0},
+        {5000, 0, 0.0f, 950.0f, 130.0f, 0, 0},
+        {5006, 0, 0.0f, 650.0f, -185.0f, 0, 0x8000},
+        {5007, 0, 0.0f, 550.0f, 100.0f, 0, 0},
+        {5001, 0, 0.0f, 950.0f, 130.0f, 0, 0},
+        {5003, 0, -400.0f, 200.0f, 81.0f, 0, -10922},
+        {5005, 0, -370.0f, 250.0f, -87.0f, 0, -21845},
+        {5002, 0, 400.0f, 200.0f, 81.0f, 0, 10922},
+        {5004, 0, 370.0f, 250.0f, -87.0f, 0, 21845},
+        {7004, 0, -224.0f, -420.0f, 148.0f, 0, 0},
+        {7005, 0, -418.0f, -200.0f, 54.0f, 0, 0},
+        {7006, 0, -20.0f, -350.0f, 168.0f, 0, 0},
+        {7001, 0, 224.0f, -420.0f, 148.0f, 0, 0},
+        {7002, 0, 418.0f, -200.0f, 54.0f, 0, 0},
+        {7003, 0, 20.0f, -350.0f, 168.0f, 0, 0},
+        {7008, 0, -198.0f, 544.0f, -40.0f, 0, 0},
+        {7007, 0, 198.0f, 544.0f, -40.0f, 0, 0},
+        {7010, 0, -454.0f, 52.0f, -67.0f, 0, 0},
+        {7009, 0, 454.0f, 52.0f, -67.0f, 0, 3640},
+        {7012, 0, -258.0f, -970.0f, 0.0f, 0, -6371},
+        {7011, 0, 300.0f, -970.0f, 40.0f, 0, 10922},
+        {7013, 0, 0.0f, -1100.0f, -70.0f, 0, 0},
+        {7014, 0, 0.0f, -2.0f, 36.0f, 0, 0},
+        {7000, 0, 100.0f, 0.0f, -400.0f, 0, 0},
+    };
+    static const ActorPreset tbl2[1] = {
+        {0, 0, 0.0f, 0.0f, 550.0f, 0, 0},
+    };
+    static const ActorPreset tbl3[1] = {
+        {0, 0, 0.0f, -10.0f, 0.0f, 0, 0},
+    };
+    M2C_UNK fn_8018D934();
+    u8 *vtable;
+
+    fn_8018D934(arg0);
+    vtable = ((u8 *)lbl_803FE050);
+    M2C_FIELD(arg0, void **, 0x10) = vtable;
+    M2C_FIELD(arg0, void **, 0x34) = vtable + 0x38;
+    M2C_FIELD(arg0, const void **, 0x68) = tbl0;
+    M2C_FIELD(arg0, s32 *, 0x6C) = 5;
+    M2C_FIELD(arg0, const void **, 0x70) = tbl1;
+    M2C_FIELD(arg0, s32 *, 0x74) = 0x39;
+    M2C_FIELD(arg0, const void **, 0x78) = tbl2;
+    M2C_FIELD(arg0, const void **, 0x7C) = tbl3;
+    M2C_FIELD(arg0, s32 *, 0xA4) = -1;
+    M2C_FIELD(arg0, s32 *, 0xA8) = -1;
+    return arg0;
+}
+#pragma pop
+
+#pragma cplusplus on
+extern "C" void fn_80128808(void *arg0) {
+    M2C_FIELD(arg0, ActorVt **, 0x4C)->v45(0x19);
+    if (M2C_FIELD(arg0, void **, 0x4C) != NULL) {
+        fn_801C19FC(M2C_FIELD(arg0, s32 *, 0x4C));
+    }
+    fn_8018DBE0(arg0);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_80128860(void *arg0) {
+    fn_803ABC68(arg0);
+    if (M2C_FIELD(arg0, s32 *, 0xA4) >= 0 && --M2C_FIELD(arg0, s32 *, 0xA4) < 0 &&
+        M2C_FIELD(arg0, ActorVt **, 0x4C) != NULL) {
+        M2C_FIELD(arg0, ActorVt **, 0x4C)->v44(0x19, 1, -1);
+    }
+    if (M2C_FIELD(arg0, s32 *, 0xA8) >= 0 && --M2C_FIELD(arg0, s32 *, 0xA8) < 0 &&
+        M2C_FIELD(arg0, void **, 0x4C) != NULL) {
+        Actor_Call19C8(M2C_FIELD(arg0, void **, 0x4C), 0x14);
+    }
+}
+#pragma cplusplus reset
+
+void fn_801288F8(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0xA4) = 0x39;
+    M2C_FIELD(arg0, s32 *, 0xA8) = 0x5A;
+}
+
+#pragma dont_inline on
+M2C_UNK fn_8012890C(void *arg0, s32 arg1) {
+    M2C_UNK fn_80174E6C(void *, s32);
+    M2C_UNK fn_8019A2F0(void *, s32);
+    M2C_UNK fn_80017824(void *, s32);
+    M2C_UNK fn_80017884(void *);
+    if (arg0 != NULL) {
+        if (arg0 != NULL) {
+            fn_80174E6C((char *)arg0 + 0x2E0, -1);
+            fn_8019A2F0((char *)arg0 + 0x34, 0);
+            fn_80017824(arg0, 0);
+        }
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return (M2C_UNK) arg0;
+}
+#pragma dont_inline off
+
+#pragma dont_inline on
+M2C_UNK fn_80128984(void *arg0, s32 arg1) {
+    M2C_UNK fn_8019A2F0(void *, s32);
+    M2C_UNK fn_80017824(void *, s32);
+    M2C_UNK fn_80017884(void *);
+    if (arg0 != NULL) {
+        if (arg0 != NULL) {
+            if (arg0 != NULL) {
+                fn_8019A2F0((char *)arg0 + 0x34, 0);
+                fn_80017824(arg0, 0);
+            }
+        }
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return (M2C_UNK) arg0;
+}
+
+M2C_UNK fn_801289F4(void *arg0, s32 arg1) {
+    M2C_UNK fn_8037E394(void *, s32);
+    M2C_UNK fn_8019A2F0(void *, s32);
+    M2C_UNK fn_80017824(void *, s32);
+    M2C_UNK fn_80017884(void *);
+
+    if (arg0 != NULL) {
+        if (arg0 != NULL) {
+            fn_8037E394((char *) arg0 + 0x60, -1);
+            if (arg0 != NULL) {
+                fn_8019A2F0((char *) arg0 + 0x34, 0);
+                fn_80017824(arg0, 0);
+            }
+        }
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return (M2C_UNK) arg0;
+}
+
+#pragma dont_inline on
+M2C_UNK fn_80128A74(void *arg0, s32 arg1) {
+    M2C_UNK fn_8019A2F0(void *, s32);
+    M2C_UNK fn_80017824(void *, s32);
+    M2C_UNK fn_80017884(void *);
+    if (arg0 != NULL) {
+        if (arg0 != NULL) {
+            if (arg0 != NULL) {
+                fn_8019A2F0((char *)arg0 + 0x34, 0);
+                fn_80017824(arg0, 0);
+            }
+        }
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return (M2C_UNK) arg0;
+}
+
+#pragma dont_inline on
+M2C_UNK fn_80128AE4(void *arg0, s32 arg1) {
+    M2C_UNK fn_8019A2F0(void *, s32);
+    M2C_UNK fn_80017824(void *, s32);
+    M2C_UNK fn_80017884(void *);
+    if (arg0 != NULL) {
+        if (arg0 != NULL) {
+            if (arg0 != NULL) {
+                fn_8019A2F0((char *)arg0 + 0x34, 0);
+                fn_80017824(arg0, 0);
+            }
+        }
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return (M2C_UNK) arg0;
+}
+
+#pragma dont_inline on
+M2C_UNK fn_80128B54(void *arg0, s32 arg1) {
+    M2C_UNK fn_8019A2F0(void *, s32);
+    M2C_UNK fn_80017824(void *, s32);
+    M2C_UNK fn_80017884(void *);
+    if (arg0 != NULL) {
+        if (arg0 != NULL) {
+            if (arg0 != NULL) {
+                fn_8019A2F0((char *)arg0 + 0x34, 0);
+                fn_80017824(arg0, 0);
+            }
+        }
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return (M2C_UNK) arg0;
+}
+
+#pragma dont_inline on
+M2C_UNK fn_80128BC4(void *arg0, s32 arg1) {
+    M2C_UNK fn_8019A2F0(void *, s32);
+    M2C_UNK fn_80017824(void *, s32);
+    M2C_UNK fn_80017884(void *);
+    if (arg0 != NULL) {
+        if (arg0 != NULL) {
+            if (arg0 != NULL) {
+                fn_8019A2F0((char *)arg0 + 0x34, 0);
+                fn_80017824(arg0, 0);
+            }
+        }
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return (M2C_UNK) arg0;
+}
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+void fn_80128C34(s32 arg0, s32 arg1) {
+    M2C_UNK fn_8012890C(void *, s32);
+    fn_8012890C((void *)(arg0 - 0x34), arg1);
+}
+
+void fn_80128C3C(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80128984(void *, s32);
+    fn_80128984((void *)(arg0 - 0x34), arg1);
+}
+
+void fn_80128C44(s32 arg0) {
+    ((M2C_UNK (*)())fn_80125830)(arg0 - 0x34);
+}
+
+void fn_80128C4C(s32 arg0) {
+    M2C_UNK fn_801289F4();
+    fn_801289F4(arg0 - 0x34);
+}
+
+void fn_80128C54(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80128A74(void *, s32);
+    fn_80128A74((void *)(arg0 - 0x34), arg1);
+}
+
+void fn_80128C5C(s32 arg0) {
+    ((void (*)())fn_80125AD8)(arg0 - 0x34);
+}
+
+void fn_80128C64(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80128AE4(void *, s32);
+    fn_80128AE4((void *)(arg0 - 0x34), arg1);
+}
+
+void fn_80128C6C(s32 arg0, s32 arg1) {
+    void fn_80126108();
+    fn_80126108(arg0 - 0x34, arg1);
+}
+
+void fn_80128C74(s32 arg0) {
+    M2C_UNK fn_80128B54();
+    fn_80128B54(arg0 - 0x34);
+}
+
+void fn_80128C7C(s32 arg0) {
+    ((void (*)())fn_8012841C)(arg0 - 0x34);
+}
+
+void fn_80128C84(s32 arg0) {
+    M2C_UNK fn_80128BC4();
+    fn_80128BC4(arg0 - 0x34);
+}
+
+void fn_80128C8C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_80128CFC();
+    void *temp_r3;
+
+    temp_r3 = ((void * (*)(s32))fn_8001787C)(0x4CC);
+    if (temp_r3 != NULL) {
+        fn_80128CFC(temp_r3, arg0, arg1, arg2, arg3);
+    }
+}
+#pragma cplusplus reset
+#pragma pool_data reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+/* ---- end of moved functions (pragma state balanced) ---- */
+
 
 #pragma push
 #pragma pool_data on
@@ -7772,3 +8624,146 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma pop
 #pragma opt_common_subs reset
 extern u8 lbl_803F9958[];
+
+/* data (moved from auto_data/rodata_803BE900.c): fn_80125AD8's [type][kind] table, after fn_80128778's tables */
+#pragma cplusplus off
+const f32 lbl_803BE900[15] = {
+    6.0f, 8.0f, 10.0f,
+    7.0f, 9.0f, 11.0f,
+    6.0f, 8.0f, 10.0f,
+    10.0f, 12.0f, 14.0f,
+    18.0f, 20.0f, 22.0f
+};
+#pragma cplusplus reset
+
+/* data (moved from auto_data/data_803FDAB0.c) */
+#pragma cplusplus off
+extern void fn_8018D4E0();
+extern void fn_8018D50C();
+extern void fn_8018D578();
+extern void fn_8018DF0C();
+extern void fn_8018E5D4();
+extern void fn_8018E66C();
+extern void fn_8019623C();
+extern void fn_80196304();
+extern void fn_80196388();
+extern void fn_80197A58();
+extern void fn_8019862C();
+extern void fn_80198658();
+extern void fn_8019A3D0();
+extern void fn_801A54E8();
+extern void fn_801A54EC();
+extern void fn_801A5624();
+extern void fn_801A5778();
+extern void fn_801A57C0();
+extern void fn_801A57C4();
+extern void fn_801A789C();
+extern void fn_801A78F0();
+extern void fn_801A7A0C();
+extern void fn_801A7B10();
+extern void fn_801A7C78();
+extern void fn_801A7E28();
+extern void fn_801A8000();
+extern void fn_801A80F4();
+extern void fn_801A82DC();
+extern void fn_801A8368();
+extern void fn_801A8578();
+extern void fn_801A86D4();
+extern void fn_801A8AB8();
+extern void fn_801A8D50();
+extern void fn_801A8DE0();
+extern void fn_801A8EBC();
+extern void fn_801B2B30();
+extern void fn_801B9138();
+extern void fn_801BC2B8();
+extern void fn_801BC388();
+extern void fn_801BD9DC();
+extern void fn_801BDD0C();
+extern void fn_801BE340();
+extern void fn_801BF250();
+extern void fn_801BFB38();
+extern void fn_801BFFF8();
+extern void fn_801C01AC();
+extern void fn_801C0258();
+extern void fn_801C03C4();
+extern void fn_803ABC64();
+extern void fn_803ABC6C();
+extern void fn_803ABC74();
+extern void fn_803ABC78();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+#pragma explicit_zero_data on
+void *lbl_803FE050[34] = {
+    0, 0, (void *)fn_80128BC4, (void *)fn_8018DF0C,
+    (void *)fn_803ABC64, (void *)fn_80128860, (void *)fn_803ABC6C, (void *)fn_8018E5D4,
+    (void *)fn_803ABC74, (void *)fn_8018E600, (void *)fn_803ABC7C, (void *)fn_803ABC80,
+    (void *)fn_803ABC88, (void *)fn_80128808, 0, 0,
+    (void *)fn_80128C84, (void *)fn_8019A3D0, (void *)fn_800F0240, (void *)fn_8018DC50,
+    (void *)fn_800F02DC, (void *)fn_80104224, (void *)fn_80104220, (void *)fn_8010421C,
+    (void *)fn_80104218, (void *)fn_80104214, (void *)fn_80104210, (void *)fn_8010420C,
+    (void *)fn_80104208, (void *)fn_80104204, (void *)fn_801288F8, (void *)fn_80104200,
+    (void *)fn_8018E66C, 0
+};  /* 0x803FE050 size 0x88 */
+void *lbl_803FE0D8[34] = {
+    0, 0, (void *)fn_80128B54, (void *)fn_8018DF0C,
+    (void *)fn_803ABC64, (void *)fn_80128244, (void *)fn_803ABC6C, (void *)fn_8018E5D4,
+    (void *)fn_803ABC74, (void *)fn_8018E600, (void *)fn_803ABC7C, (void *)fn_803ABC80,
+    (void *)fn_803ABC88, (void *)fn_80128138, 0, 0,
+    (void *)fn_80128C74, (void *)fn_8019A3D0, (void *)fn_80128C7C, (void *)fn_8018DC50,
+    (void *)fn_800F02DC, (void *)fn_80104224, (void *)fn_80104220, (void *)fn_8010421C,
+    (void *)fn_80104218, (void *)fn_80104214, (void *)fn_80104210, (void *)fn_8010420C,
+    (void *)fn_80104208, (void *)fn_80104204, (void *)fn_801285CC, (void *)fn_80104200,
+    (void *)fn_8018E66C, (void *)fn_8012841C
+};  /* 0x803FE0D8 size 0x88 */
+void *lbl_803FE160[24] = {
+    0, 0, (void *)fn_80128AE4, (void *)fn_80126034,
+    (void *)fn_803ABC64, (void *)fn_803ABC68, (void *)fn_803ABC6C, (void *)fn_8018D4E0,
+    (void *)fn_803ABC74, (void *)fn_8018D50C, (void *)fn_803ABC7C, (void *)fn_803ABC80,
+    (void *)fn_803ABC88, (void *)fn_80125F4C, 0, 0,
+    (void *)fn_80128C64, (void *)fn_8019A3D0, (void *)fn_80128C6C, (void *)fn_8018CD3C,
+    (void *)fn_800F02DC, (void *)fn_80127F6C, (void *)fn_8018D578, (void *)fn_80126108
+};  /* 0x803FE160 size 0x60 */
+void *lbl_803FE1C0[24] = {
+    0, 0, (void *)fn_80128A74, (void *)fn_8018CEA4,
+    (void *)fn_803ABC64, (void *)fn_80125AD4, (void *)fn_803ABC6C, (void *)fn_8018D4E0,
+    (void *)fn_803ABC74, (void *)fn_8018D50C, (void *)fn_803ABC7C, (void *)fn_803ABC80,
+    (void *)fn_803ABC88, (void *)fn_8018CC3C, 0, 0,
+    (void *)fn_80128C54, (void *)fn_8019A3D0, (void *)fn_80128C5C, (void *)fn_8018CD3C,
+    (void *)fn_800F02DC, (void *)fn_800F0D20, (void *)fn_8018D578, (void *)fn_80125AD8
+};  /* 0x803FE1C0 size 0x60 */
+void *lbl_803FE220[22] = {
+    0, 0, (void *)fn_801289F4, (void *)fn_80125924,
+    (void *)fn_803ABC64, (void *)fn_80196304, (void *)fn_803ABC6C, (void *)fn_80196388,
+    (void *)fn_803ABC74, (void *)fn_801BE340, (void *)fn_803ABC7C, (void *)fn_803ABC80,
+    (void *)fn_803ABC88, (void *)fn_8019623C, 0, 0,
+    (void *)fn_80128C4C, (void *)fn_8019A3D0, (void *)fn_800F0240, (void *)fn_801259E0,
+    (void *)fn_800F02DC, 0
+};  /* 0x803FE220 size 0x58 */
+void *lbl_803FE278[22] = {
+    0, 0, (void *)fn_80128984, (void *)fn_801255DC,
+    (void *)fn_803ABC64, (void *)fn_8019862C, (void *)fn_803ABC6C, (void *)fn_80198658,
+    (void *)fn_803ABC74, (void *)fn_801BE340, (void *)fn_803ABC7C, (void *)fn_803ABC80,
+    (void *)fn_803ABC88, (void *)fn_801255A0, 0, 0,
+    (void *)fn_80128C3C, (void *)fn_8019A3D0, (void *)fn_80128C44, (void *)fn_80197A58,
+    (void *)fn_800F02DC, (void *)fn_80125830
+};  /* 0x803FE278 size 0x58 */
+void *lbl_803FE2D0[58] = {
+    0, 0, (void *)fn_8012890C, (void *)fn_801A54E8,
+    (void *)fn_801A54EC, (void *)fn_80125270, (void *)fn_801A5624, (void *)fn_801A5778,
+    (void *)fn_801A57C0, (void *)fn_803ABC78, (void *)fn_801A57C4, (void *)fn_803ABC80,
+    (void *)fn_803ABC88, (void *)fn_801A47CC, 0, 0,
+    (void *)fn_80128C34, (void *)fn_800F0478, (void *)fn_800F0470, (void *)fn_801BC2B8,
+    (void *)fn_801BC388, (void *)fn_801B2B30, (void *)fn_800F0310, (void *)fn_801250D4,
+    (void *)fn_801BF250, (void *)fn_801BFB38, (void *)fn_800F02F4, (void *)fn_801C03C4,
+    (void *)fn_801B9138, (void *)fn_801A789C, (void *)fn_801A78F0, (void *)fn_801A7A0C,
+    (void *)fn_801A7B10, (void *)fn_801A7C78, (void *)fn_801A8000, (void *)fn_801A80F4,
+    (void *)fn_801A82DC, (void *)fn_801A8368, (void *)fn_801A8578, (void *)fn_801A86D4,
+    (void *)fn_801A8AB8, (void *)fn_801A8D50, (void *)fn_801A8DE0, (void *)fn_801A8EBC,
+    (void *)fn_801B7410, (void *)fn_801A7E28, (void *)fn_801252F4, (void *)fn_80125380,
+    (void *)fn_800F0554, (void *)fn_800F02EC, (void *)fn_801BFFF8, (void *)fn_801C01AC,
+    (void *)fn_801C0258, (void *)fn_801BD9DC, (void *)fn_801BDD0C, (void *)fn_800F02E4,
+    (void *)fn_800F054C, 0
+};  /* 0x803FE2D0 size 0xE8 */
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

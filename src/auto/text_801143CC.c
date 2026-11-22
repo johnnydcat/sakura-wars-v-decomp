@@ -1,6 +1,16 @@
 /* Functions from 0x801143CC to 0x801156CC, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #pragma function_align 4
 #include "common.h"
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma cplusplus off
+extern const f32 lbl_80572820;
+extern const f32 lbl_80572824;
+extern const f32 lbl_80572828;
+extern const f32 lbl_8057282C;
+extern const f32 lbl_80572830;
+extern const f32 lbl_80572834;
+#pragma cplusplus reset
 extern u8 lbl_803BCBA0[];
 extern u8 lbl_803BF418[];
 extern u8 lbl_803BF690[];
@@ -390,7 +400,6 @@ extern const UnkVec4_1045 lbl_803BCF60;
 extern const UnkVec4_1045 lbl_803BCA30;
 extern const f32 lbl_8057271C;
 typedef struct { u8 pad[0x4D4]; u32 kind; } KindView80114908;
-extern f32 lbl_80572820;extern f32 lbl_80572824;extern f32 lbl_80572828;extern f32 lbl_8057282C;
 M2C_UNK fn_801BE204(void *, void *);
 
 typedef struct UnkVec3 {
@@ -4020,7 +4029,6 @@ void * fn_80114B64(void *arg0);
 void *fn_80114B64(void *arg0) {
     M2C_UNK fn_80192BB8();
     
-    extern const f32 lbl_80572830;
 
     fn_80192BB8(arg0);
     M2C_FIELD(arg0, u8 **, 0x10) = ((u8 *)lbl_803FC6E0);
@@ -4036,7 +4044,6 @@ void fn_80114BB8(void *arg0);
 #pragma cplusplus reset
 void fn_80114BB8(void *arg0) {
  M2C_UNK fn_803ABC68(void*); M2C_UNK fn_801B4100(s32,s32,s32); M2C_UNK fn_801B2D98(s32,s32,s32); M2C_UNK fn_8019F2E8();
- extern const f32 lbl_80572830; extern const f32 lbl_80572834;
  f32 step,time;
  s32 active;
  fn_803ABC68(arg0);
@@ -4105,7 +4112,7 @@ void *fn_80114F28(void *arg0, void *arg1, s32 arg2) {
     M2C_UNK fn_8000ECA8(void *, ...);
     void *fn_800A6B60();
     
-    extern u8 lbl_803BCF70[];
+    extern const u8 lbl_803BCF70[];
 
     fn_801474CC(arg0, (s32) arg1, 0xA, arg2);
     M2C_FIELD(arg0, void **, 0x10) = ((u8 *)lbl_803FC6B4);
@@ -4115,7 +4122,7 @@ void *fn_80114F28(void *arg0, void *arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x38) = 0;
     M2C_FIELD(arg0, s32 *, 0x3C) = 0;
     M2C_FIELD(fn_800A6B60(), s32 *, 0x18) |= 0x0EF08000;
-    fn_8000ECA8(lbl_803BCF70);
+    fn_8000ECA8(((u8 *)lbl_803BCF70));
     return arg0;
 }
 
@@ -4134,7 +4141,7 @@ void *fn_80114FB4(void *arg0, s32 arg1) {
     M2C_UNK fn_8039E338(void *, void *, void *);
     M2C_UNK fn_8039EBA4(void *);
     
-    extern u8 lbl_803BCF70[];
+    extern const u8 lbl_803BCF70[];
     f32 mtx[3][4];
     void *table;
     u32 index;
@@ -4177,7 +4184,7 @@ void *fn_80114FB4(void *arg0, s32 arg1) {
         }
         temp_r3 = fn_800A6B60();
         M2C_FIELD(temp_r3, u32 *, 0x18) &= 0xF10F7FFF;
-        fn_8000ECA8(lbl_803BCF70 + 0x25);
+        fn_8000ECA8(((u8 *)lbl_803BCF70) + 0x25);
         fn_80147574(arg0, 0);
         if (arg1 > 0) {
             fn_8000D810(arg0);
@@ -7633,3 +7640,22 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma opt_common_subs reset
 extern f32 lbl_805724C0;
 
+/* data (moved from auto_data/sdata2_805725B0.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_80572820 = -0.899999976f;  /* 0x80572820 */
+const f32 lbl_80572824 = -0.100000001f;  /* 0x80572824 */
+const f32 lbl_80572828 = 0.100000001f;  /* 0x80572828 */
+const f32 lbl_8057282C = 0.899999976f;  /* 0x8057282C */
+const f32 lbl_80572830 = 0.0f;  /* 0x80572830 */
+const f32 lbl_80572834 = 180.0f;  /* 0x80572834 */
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/rodata_803BC810.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const UnkVec4_1045 lbl_803BCF60 = { -0.71f, 0.0f, -0.71f, 0.0f };
+const u8 lbl_803BCF70[72] = "[SLG][Think] Start Ukikumo Custom 1.\000[SLG][Think] End Ukikumo Custom 1.";
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

@@ -1,6 +1,8 @@
 /* Functions from 0x80192420 to 0x8019291C, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #pragma function_align 4
 #include "common.h"
+#pragma cplusplus off
+#pragma cplusplus reset
 
 typedef struct A801A3494 { u32 tag; u32 flags; u8 pad08[8]; void *vt; u8 pad14[0x20]; void *sub; u8 pad38[0x200]; s32 unk238; u8 pad23C[0x290]; void **table; u32 count; } A801A3494;
 typedef struct B801A3494 { u8 pad[0x4C]; u32 count; u8 *entries; } B801A3494;
@@ -5981,5 +5983,13 @@ void *lbl_80405728[22] = {
     &fn_80192914, &fn_8019A3D0, &fn_800F0240, &fn_801924D8,
     &fn_800F02DC, 0
 };
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/rodata_803C0250.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const s32 lbl_803C22B0[16][7] = { { 2, 0, 0, 0, 0, 1, 110401 }, { 2, 3, 0, 0, 0, 2, 110413 }, { 2, 4, 0, 0, 0, 2, 110414 }, { 2, 5, 0, 0, 0, 2, 110415 }, { 2, 6, 0, 0, 0, 2, 110416 }, { 2, 3, 4, 0, 0, 3, 110417 }, { 2, 3, 5, 0, 0, 3, 110418 }, { 2, 3, 6, 0, 0, 3, 110419 }, { 2, 4, 5, 0, 0, 3, 110420 }, { 2, 4, 6, 0, 0, 3, 110421 }, { 2, 5, 6, 0, 0, 3, 110422 }, { 2, 3, 4, 5, 0, 4, 110423 }, { 2, 3, 4, 6, 0, 4, 110424 }, { 2, 3, 5, 6, 0, 4, 110425 }, { 2, 4, 5, 6, 0, 4, 110426 }, { 2, 3, 4, 5, 6, 5, 110411 } };
+const char lbl_803C2470[44] = "[SLG][CaptainCommand] ConsentVoiceId=%d.";
 #pragma explicit_zero_data reset
 #pragma cplusplus reset

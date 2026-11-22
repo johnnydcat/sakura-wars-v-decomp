@@ -1,5 +1,7 @@
 /* Functions from 0x80156ED0 to 0x80157B44, found by decomp-toolkit. */
 #include "common.h"
+#pragma cplusplus off
+#pragma cplusplus reset
 extern void *lbl_80402800[];
 extern void *lbl_80402B20[];
 #pragma push /* the file's pragma state at its start, restored for the initialiser */
@@ -71,10 +73,7 @@ static inline void *GetOtherActor57160(void *other) {
     return fn_8019F284((u8 *)lbl_8056FFBC + 0x64, M2C_FIELD(other, s32 *, 0xD8));
 }
 
-void fn_80156ED0(s32 arg0, s32 arg1) {
-    M2C_UNK fn_8015598C(s32, s32);
-    fn_8015598C(arg0 - 0x34, arg1);
-}
+void fn_80156ED0(s32 arg0, s32 arg1);
 
 #pragma global_optimizer off
 void *fn_80156ED8(void *arg0, s32 arg1, s32 arg2)
@@ -89,7 +88,7 @@ void *fn_80156ED8(void *arg0, s32 arg1, s32 arg2)
   
   extern u8 lbl_80402718[];
   extern u8 lbl_804027B8[];
-  extern u8 lbl_803C0310[];
+  extern const u8 lbl_803C0310[];
   int zero;
   extern const s32 lbl_803C0250[][4];
   
@@ -154,7 +153,7 @@ void *fn_80156ED8(void *arg0, s32 arg1, s32 arg2)
   fn_8014BD4C(arg0);
   M2C_FIELD(arg0, u32 *, 4) |= 0x20;
   fn_8015B62C(arg0, 0.0f);
-  fn_8000ECA8(lbl_803C0310);
+  fn_8000ECA8(((u8 *)lbl_803C0310));
   return arg0;
 }
 
@@ -182,10 +181,10 @@ struct Obj570F4 {
 };
 extern "C" M2C_UNK fn_8000ECA8(void *, ...);
 extern "C" void fn_801570F4(void *arg0) {
-    extern u8 lbl_803C0310[];
+    extern const u8 lbl_803C0310[];
     Obj570F4 *obj;
 
-    fn_8000ECA8(lbl_803C0310 + 0x25, lbl_803C0310);
+    fn_8000ECA8(((u8 *)lbl_803C0310) + 0x25, ((u8 *)lbl_803C0310));
     obj = M2C_FIELD(arg0, Obj570F4 **, 0x224);
     if (obj != NULL) {
         obj->v11();
@@ -235,7 +234,7 @@ void fn_80157160(void *arg0) {
     extern void *lbl_8056FFBC;
     extern void *lbl_8056FFC8;
     extern void *lbl_8056FFE8;
-    extern u8 lbl_803C0310[];
+    extern const u8 lbl_803C0310[];
     
     s32 flag;
     s32 i;
@@ -258,13 +257,13 @@ void fn_80157160(void *arg0) {
     if (actor != NULL) {
         switch (M2C_FIELD(arg0, s32 *, 0x4C)) {
         case 2:
-            fn_8000ECA8(lbl_803C0310 + 0x46);
+            fn_8000ECA8(((u8 *)lbl_803C0310) + 0x46);
             fn_80157C7C(arg0);
             fn_8015B62C(arg0, 0.0f);
             M2C_FIELD(arg0, s32 *, 0x4C) = 3;
             break;
         case 3:
-            fn_8000ECA8(lbl_803C0310 + 0x6A);
+            fn_8000ECA8(((u8 *)lbl_803C0310) + 0x6A);
             fn_80158774(arg0, 0);
             fn_80158774(arg0, 1);
             for (i = 0; i < 27; i++) {
@@ -273,20 +272,20 @@ void fn_80157160(void *arg0) {
             M2C_FIELD(arg0, s32 *, 0x4C) = 4;
             break;
         case 4:
-            fn_8000ECA8(lbl_803C0310 + 0x8F);
+            fn_8000ECA8(((u8 *)lbl_803C0310) + 0x8F);
             M2C_FIELD(arg0, u32 *, 4) &= ~0x20;
             fn_80158774(arg0, 0);
             fn_80158774(arg0, 1);
             M2C_FIELD(arg0, s32 *, 0x4C) = 5;
             break;
         case 5:
-            fn_8000ECA8(lbl_803C0310 + 0xB1);
+            fn_8000ECA8(((u8 *)lbl_803C0310) + 0xB1);
             fn_80157FBC(arg0);
             M2C_FIELD(arg0, s32 *, 0x4C) = 6;
-            fn_8000ECA8(lbl_803C0310 + 0xD7);
+            fn_8000ECA8(((u8 *)lbl_803C0310) + 0xD7);
             break;
         case 7:
-            fn_8000ECA8(lbl_803C0310 + 0xF9);
+            fn_8000ECA8(((u8 *)lbl_803C0310) + 0xF9);
             fn_80158064(arg0);
             M2C_FIELD(arg0, s32 *, 0x4C) = 8;
             M2C_FIELD(arg0, f32 *, 0x54) = 0.0f;
@@ -306,7 +305,7 @@ void fn_80157160(void *arg0) {
             if (M2C_FIELD(world, s32 *, 0x84) != 0) {
                 break;
             }
-            fn_8000ECA8(lbl_803C0310 + 0x11C);
+            fn_8000ECA8(((u8 *)lbl_803C0310) + 0x11C);
             fn_801581B0(arg0);
             obj = fn_8019F284((u8 *) lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198));
             if (M2C_FIELD(obj, u32 *, 0x54) & 1) {
@@ -321,7 +320,7 @@ void fn_80157160(void *arg0) {
             if (fn_8014BFF0(arg0) == 0) {
                 break;
             }
-            fn_8000ECA8(lbl_803C0310 + 0x140);
+            fn_8000ECA8(((u8 *)lbl_803C0310) + 0x140);
             fn_80158268(arg0);
             M2C_FIELD(arg0, s32 *, 0x4C) = 10;
             break;
@@ -495,9 +494,10 @@ void fn_80157898(void *arg0) {
     fn_8014B7F0(arg0, flag);
 }
 
-s32 fn_801578CC(void *arg0, s32 arg1) {
+/* types of the tables defined at the end of this file */
 typedef struct { s32 v[2]; } Pair;
 typedef struct { Pair p[4]; } Quad;
+s32 fn_801578CC(void *arg0, s32 arg1) {
 void fn_8014B810(void *, s32, s32, s32);
 void fn_8014BD84(void *, s32);
 void fn_8014BE10(void *, s32);
@@ -578,6 +578,28 @@ void fn_80157B44(void) {
     M2C_FIELD(((u8 *)lbl_80402800), u32 *, 0x2B0) = SwapTag(0x41474252);
 }
 #pragma opt_propagation reset
+/* ---- moved from auto/text_80157C6C.c (functions 0x80157C6C-0x80157C7C: same original file) ---- */
+#pragma cplusplus off
+void fn_80157C6C(s32 arg0) {
+    ((M2C_UNK (*)(s32))fn_8015709C)(arg0 - 0x34);
+}
+
+void fn_80157C74(s32 arg0, s32 arg1) {
+    ((void (*)(void *, s32))fn_8015B674)((void *)(arg0 - 0x34), arg1);
+}
+#pragma cplusplus reset
+/* ---- end of moved functions (pragma state balanced) ---- */
+
 #pragma force_active on
 __declspec(section ".ctors") void (*const lbl_803B3124)(void) = fn_80157B44;
 #pragma force_active reset
+
+/* data (moved from auto_data/rodata_803C0250.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const s32 lbl_803C0250[8][4] = { { 270, 48, 49, 50 }, { 315, 45, 46, 47 }, { 0, 39, 40, 41 }, { 45, 42, 43, 44 }, { 90, 48, 49, 50 }, { 135, 45, 46, 47 }, { 180, 39, 40, 41 }, { 225, 42, 43, 44 } };
+const Quad lbl_803C02D0 = { { { { 0, 0 } }, { { 0, 1094713344 } }, { { 1128398848, 0 } }, { { 1128398848, 1094713344 } } } };
+const Quad lbl_803C02F0 = { { { { 0, 0 } }, { { 0, 1104150528 } }, { { 1138819072, 0 } }, { { 1138819072, 1104150528 } } } };
+const u8 lbl_803C0310[368] = "[SLG][SlgArmsMainGauge] Initialized.\000[SLG][SlgArmsMainGauge] Release.\000[SLG][SlgArmsMainGauge] 0 : Bootup.\000[SLG][SlgArmsMainGauge] 1 : Set Pos.\000[SLG][SlgArmsMainGauge] 2 : Init.\000[SLG][SlgArmsMainGauge] 3 : Set Down.\000[SLG][SlgArmsMainGauge] 4 : Wait.\000[SLG][SlgArmsMainGauge] 5 : Setup.\000[SLG][SlgArmsMainGauge] 6 : Moveup.\000[SLG][SlgArmsMainGauge] 7 : Expand...Go!";
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

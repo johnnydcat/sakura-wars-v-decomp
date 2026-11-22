@@ -1,6 +1,8 @@
 /* Functions from 0x80191708 to 0x80192420, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #pragma function_align 4
 #include "common.h"
+#pragma cplusplus off
+#pragma cplusplus reset
 
 typedef struct A801A3494 { u32 tag; u32 flags; u8 pad08[8]; void *vt; u8 pad14[0x20]; void *sub; u8 pad38[0x200]; s32 unk238; u8 pad23C[0x290]; void **table; u32 count; } A801A3494;
 typedef struct B801A3494 { u8 pad[0x4C]; u32 count; u8 *entries; } B801A3494;
@@ -6105,5 +6107,12 @@ void *lbl_804056D0[22] = {
     &fn_80192418, &fn_8019A3D0, &fn_800F0240, &fn_801919D8,
     &fn_80192398, 0
 };
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/rodata_803C0250.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const char lbl_803C2240[112] = "def+SLG/UNIT\000[Error][SLG][Boot] Resident file size so large.:0x%xbyte\000[SLG][Boot] Unit sound data is loaded.";
 #pragma explicit_zero_data reset
 #pragma cplusplus reset

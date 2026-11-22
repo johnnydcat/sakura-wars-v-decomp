@@ -1,6 +1,15 @@
 /* Functions from 0x801045C4 to 0x80104E44, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #pragma function_align 4
 #include "common.h"
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma cplusplus off
+extern const f32 lbl_80572618;
+extern const f32 lbl_8057261C;
+extern const f32 lbl_80572620;
+extern const f32 lbl_80572624;
+extern const f32 lbl_80572628;
+#pragma cplusplus reset
 extern u8 lbl_803BCBA0[];
 extern u8 lbl_803BF418[];
 extern u8 lbl_803BF690[];
@@ -2608,10 +2617,6 @@ s32 fn_801045C4(f32 *arg0) {
     f32 fn_803A10FC(f32 *, f32 *);
     f32 fn_8039DF20(f32);
     f32 fn_80293440(f32);
-    extern const f32 lbl_80572618;
-    extern const f32 lbl_80572624;
-    extern const f32 lbl_8057261C;
-    extern const f32 lbl_80572620;
     extern const UnkVec4_1045 lbl_803BC978;
     f32 cross[4];
     UnkVec4_1045 v;
@@ -2687,7 +2692,6 @@ M2C_UNK fn_801047E0(void *arg0, s32 arg1);
 #pragma cplusplus reset
 M2C_UNK fn_801047E0(void *arg0, s32 arg1) {
     extern s32 lbl_8056FFBC;
-    extern const f32 lbl_80572624;
     M2C_UNK fn_801BC2B8();
     M2C_UNK fn_803A1240(void *, void *, void *);
     M2C_UNK fn_803A1100(void *, void *);
@@ -2741,7 +2745,6 @@ void fn_80104918(void *arg0);
 #pragma cplusplus reset
 void fn_80104918(void *arg0) {
     extern s32 lbl_8056FFBC;
-    extern const f32 lbl_80572624;
     M2C_UNK fn_8019667C();
     M2C_UNK fn_803A1240(void *, void *, void *);
     M2C_UNK fn_803A1100(void *, void *);
@@ -2796,8 +2799,6 @@ void *fn_80104A1C(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
 void fn_80104A60(void *arg0, s32 arg1);
 #pragma cplusplus reset
 void fn_80104A60(void *arg0, s32 arg1) {
-    extern const f32 lbl_80572618;
-    extern const f32 lbl_80572624;
     void *temp_r5;
     void *temp_r3;
 
@@ -2825,7 +2826,6 @@ void * fn_80104AD4(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
 void *fn_80104AD4(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_80192BB8(void *);
     
-    extern const f32 lbl_80572624;
 
     f32 v;
     u8 *p;
@@ -2846,8 +2846,6 @@ void fn_80104B28(void *arg0);
 void fn_80104B28(void *arg0) {
     M2C_UNK fn_801B2D98(s32, s32, s32);
     extern void *lbl_8056FFC8;
-    extern const f32 lbl_80572624;
-    extern const f32 lbl_80572628;
     f32 var_f1;
     void *temp_r3;
 
@@ -7360,3 +7358,20 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma opt_common_subs reset
 extern f32 lbl_805724C0;
 
+/* data (moved from auto_data/sdata2_805725B0.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_80572618 = 1.0f;  /* 0x80572618 */
+const f32 lbl_8057261C = 0.0245436933f;  /* 0x8057261C */
+const f32 lbl_80572620 = 10430.3779f;  /* 0x80572620 */
+const f32 lbl_80572624 = 0.0f;  /* 0x80572624 */
+const f32 lbl_80572628 = 71.0f;
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/rodata_803BC810.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const UnkVec4_1045 lbl_803BC978 = { 0.0f, 0.0f, 1.0f, 0.0f };
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

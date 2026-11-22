@@ -1,6 +1,18 @@
 /* Functions from 0x80106F00 to 0x801078EC, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #pragma function_align 4
 #include "common.h"
+#pragma cplusplus off
+extern const f32 lbl_80572690;
+extern const f32 lbl_80572694;
+extern const f32 lbl_80572698;
+extern const f32 lbl_8057269C;
+extern const f32 lbl_805726A0;
+extern const f32 lbl_805726A4;
+extern const f32 lbl_805726A8;
+extern const f32 lbl_805726AC;
+extern const f32 lbl_805726B0;
+extern const f32 lbl_805726B4;
+#pragma cplusplus reset
 extern u8 lbl_803BCBA0[];
 extern u8 lbl_803BF418[];
 extern u8 lbl_803BF690[];
@@ -3046,8 +3058,6 @@ void fn_80107370(void *arg0, s32 arg1) {
     M2C_UNK fn_801B4074(s32, s32, s32, s32);
     s32 fn_8019F2E8(s32, s32, s32);
     extern s32 lbl_8056FFBC;
-    extern const f32 lbl_80572690;    extern const f32 lbl_80572694;    extern const f32 lbl_80572698;    extern const f32 lbl_8057269C;
-    extern const f32 lbl_805726A0;    extern const f32 lbl_805726A4;    extern const f32 lbl_805726A8;    extern const f32 lbl_805726AC;    extern const f32 lbl_805726B0;
     Vec4 q, tmp, b;
     void *obj;
     BOOL one;
@@ -3119,7 +3129,6 @@ void *fn_80107598(void *arg0) {
     M2C_UNK fn_80192BB8(void *);
     M2C_UNK fn_801C19C8(s32, s32, void *);
     
-    extern const f32 lbl_805726A8;
 
     f32 v;
     u8 *p;
@@ -3142,8 +3151,6 @@ void fn_801075F8(void *arg0) {
     M2C_UNK fn_801B2D98(s32, s32, s32);
     M2C_UNK fn_803ABC68(void *);
     extern void *lbl_8056FFC8;
-    extern const f32 lbl_805726A8;
-    extern const f32 lbl_805726B4;
     f32 var_f1;
 
     fn_803ABC68(arg0);
@@ -7417,3 +7424,18 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma opt_common_subs reset
 extern f32 lbl_805724C0;
 
+/* data (moved from auto_data/sdata2_805725B0.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_80572690 = -100.0f;  /* 0x80572690 */
+const f32 lbl_80572694 = 100.0f;  /* 0x80572694 */
+const f32 lbl_80572698 = -35.0f;  /* 0x80572698 */
+const f32 lbl_8057269C = 1.0f;  /* 0x8057269C */
+const f32 lbl_805726A0 = 25.0f;  /* 0x805726A0 */
+const f32 lbl_805726A4 = -15.0f;  /* 0x805726A4 */
+const f32 lbl_805726A8 = 0.0f;  /* 0x805726A8 */
+const f32 lbl_805726AC = -5.0f;  /* 0x805726AC */
+const f32 lbl_805726B0 = 79.0f;  /* 0x805726B0 */
+const f32 lbl_805726B4 = 90.0f;  /* 0x805726B4 */
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

@@ -1,5 +1,9 @@
 /* Functions from 0x8017EEB0 to 0x80183204, found by decomp-toolkit. */
 #include "common.h"
+#pragma cplusplus off
+#pragma cplusplus reset
+extern void *lbl_80404938[0xFC];
+extern void *lbl_80404D28[0xC];
 static inline f32 ActorRatio80180CB0(void *value) {
 f32 fn_80381560(s32);
 
@@ -103,15 +107,9 @@ static inline s32 GetIntValue(void *arg0) {
     return 0;
 }
 
-void fn_8017EEB0(s32 arg0) {
-    M2C_UNK fn_8017E9E8(s32);
-    fn_8017E9E8(arg0 - 4);
-}
+void fn_8017EEB0(s32 arg0);
 
-void fn_8017EEB8(s32 arg0) {
-    M2C_UNK fn_8017E8B0(s32);
-    fn_8017E8B0(arg0 - 0x2C0);
-}
+void fn_8017EEB8(s32 arg0);
 
 void *fn_8017EEC0(s32 arg0) {
     M2C_UNK fn_80215630(void *, void *, void *, s32, s32);
@@ -120,7 +118,6 @@ void *fn_8017EEC0(s32 arg0) {
     extern M2C_UNK fn_800735AC[];
     extern M2C_UNK fn_80007508[];
     extern M2C_UNK lbl_803EB318[7];
-    extern M2C_UNK lbl_80404D28[12];
     void *temp_r3;
 
     temp_r3 = fn_8000D760(0x2D8);
@@ -1450,7 +1447,6 @@ void fn_80183190(void *arg0) {
 }
 
 void *fn_8018319C(void) {
-    extern u8 lbl_80404938[720];
 
     return &lbl_80404938;
 }
@@ -1468,3 +1464,180 @@ void *fn_801831A8(void *arg0, s32 arg1) {
     return arg0;
 }
 
+/* pragma state of the code above reset to the defaults */
+#pragma global_optimizer reset
+#pragma global_optimizer reset
+#pragma global_optimizer reset
+/* ---- text_80183204.c: the static initialiser (.ctors) at the end of this file, which fills its tables. */
+#pragma cplusplus off
+extern void fn_8017EF74();
+extern void fn_8017F0A0();
+extern void fn_8017F1C8();
+extern void fn_8017F330();
+extern void fn_8017F518();
+extern void fn_8017F7EC();
+extern void fn_8017F958();
+extern void fn_8017FAC0();
+extern void fn_8017FCA8();
+extern void fn_8017FE10();
+extern void fn_8017FFF8();
+extern void fn_801800C4();
+extern void fn_801801B4();
+extern void fn_80180338();
+extern void fn_801808C4();
+extern void fn_801809A4();
+extern void fn_80180B44();
+extern void fn_80180CB0();
+extern void fn_80180EC4();
+extern void fn_80181030();
+extern void fn_8018119C();
+extern void fn_80181390();
+extern void fn_80181490();
+extern void fn_80181534();
+extern void fn_8018191C();
+extern void fn_80181B48();
+extern void fn_80181C74();
+extern void fn_80181E58();
+extern void fn_80182104();
+extern void fn_801821C0();
+extern void fn_80182328();
+extern void fn_80182490();
+extern void fn_801828A0();
+extern void fn_80182CB0();
+extern void fn_80182F4C();
+#pragma cplusplus reset
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma cplusplus off
+extern void fn_8008CA08();
+extern void fn_8009C750();
+extern void fn_8009CB30();
+extern void fn_800F0240();
+
+
+extern void fn_80183190();
+
+
+extern void fn_801836DC();
+extern void fn_801836E4();
+extern void fn_8019A3D0();
+#pragma cplusplus reset
+/* fn_80183204 is the static initialiser (.ctors) of its file: it fills the pointer-to-member fields of the table ((u8 *)lbl_80404938)
+   from the constants after it, each {this offset, vtable slot (-1: not virtual), function}. The file's .data from
+   0x80404938, as the game has it; mwcc reaches it all from one base, so it is defined here. */
+typedef struct PtmfConst { u32 a, b, c; } PtmfConst;
+#pragma cplusplus on
+#pragma readonly_strings on
+void *lbl_80404938[0xFC] = { (void *)0x41000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetActiveNo", (void *)0x00000000, (void *)0x41010000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetActiveCharId", (void *)0x00000000, (void *)0x41020000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetCharIdByUnitNo", (void *)0x00000000, (void *)0x41030000, (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitCheckTouchUnit", (void *)0x00000000, (void *)0x41040000, (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitCheckTouchChar", (void *)0x00000000, (void *)0x41050000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetTurnNum", (void *)0x00000000, (void *)0x41060000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetLife", (void *)0x00000000, (void *)0x41070000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetLifeRate", (void *)0x00000000, (void *)0x41080000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetSoul", (void *)0x00000000, (void *)0x41090000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetSoulRate", (void *)0x00000000, (void *)0x410A0000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetExistEnemyNum", (void *)0x00000000, (void *)0x410B0000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetCharType", (void *)0x00000000, (void *)0x410C0000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetBodyType", (void *)0x00000000, (void *)0x410D0000, (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetDestroyNum", (void *)0x00000000, (void *)0x410E0000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitSetHeroineChar", (void *)0x00000000, (void *)0x410F0000, (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetUnitNoByCharId", (void *)0x00000000, (void *)0x41100000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetAtkSeries", (void *)0x00000000, (void *)0x41110000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitIsLifeLittle", (void *)0x00000000, (void *)0x41120000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetFieldNo", (void *)0x00000000, (void *)0x41130000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetDamageAttacker", (void *)0x00000000, (void *)0x41140000, (void *)0x00000003, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitSendExternalParam", (void *)0x00000000, (void *)0x41150000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetExistCharNum", (void *)0x00000000, (void *)0x41160000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetLastAtkType", (void *)0x00000000, (void *)0x41170000, (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitCheckIntersectPrimCol", (void *)0x00000000, (void *)0x41180000, (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetCharNumIntersectPrimCol", (void *)0x00000000, (void *)0x41190000, (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetCoopLevel", (void *)0x00000000, (void *)0x411A0000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitIsStatusAbnormal", (void *)0x00000000, (void *)0x411B0800, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitActiveEndTurn", (void *)0x00000000, (void *)0x411C0000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitChangeNextTurn", (void *)0x00000000, (void *)0x411D0000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetLifeMax", (void *)0x00000000, (void *)0x411E0000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetSoulMax", (void *)0x00000000, (void *)0x411F0000, (void *)0x00000004, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitAddLife", (void *)0x00000000, (void *)0x41200000, (void *)0x00000004, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitAddSoul", (void *)0x00000000, (void *)0x41210000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitDamageInstantDeath", (void *)0x00000000, (void *)0x41220000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgUnitGetDamageAttackerCharId", (void *)0x00000000, (void *)0x7FFF0000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
+#pragma readonly_strings reset
+void *lbl_80404D28[0xC] = { (void *)0x00000000, (void *)0x00000000, (void *)((void (*)())fn_801830B4), (void *)fn_80183190, (void *)fn_8008CA08, (void *)fn_8009C750, (void *)fn_8009CB30, (void *)0x00000000, (void *)0x00000000, (void *)fn_801836E4, (void *)fn_8019A3D0, (void *)fn_800F0240 };
+void *lbl_80404D58[0xA] = { (void *)0x00000000, (void *)0x00000000, (void *)((void (*)())fn_801831A8), (void *)((void (*)())fn_8018319C), (void *)((void (*)())fn_8017EEC0), (void *)0x00000000, (void *)0x00000000, (void *)fn_801836DC, (void *)fn_8019A3D0, (void *)fn_800F0240 };
+static PtmfConst lbl_80404938_ptmf448 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017EF74 };
+static PtmfConst lbl_80404938_ptmf454 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017F0A0 };
+static PtmfConst lbl_80404938_ptmf460 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017F1C8 };
+static PtmfConst lbl_80404938_ptmf46C = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017F330 };
+static PtmfConst lbl_80404938_ptmf478 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017F518 };
+static PtmfConst lbl_80404938_ptmf484 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017F7EC };
+static PtmfConst lbl_80404938_ptmf490 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017F958 };
+static PtmfConst lbl_80404938_ptmf49C = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017FAC0 };
+static PtmfConst lbl_80404938_ptmf4A8 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017FCA8 };
+static PtmfConst lbl_80404938_ptmf4B4 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017FE10 };
+static PtmfConst lbl_80404938_ptmf4C0 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017FFF8 };
+static PtmfConst lbl_80404938_ptmf4CC = { 0x00000000, 0xFFFFFFFF, (u32)fn_801800C4 };
+static PtmfConst lbl_80404938_ptmf4D8 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801801B4 };
+static PtmfConst lbl_80404938_ptmf4E4 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80180338 };
+static PtmfConst lbl_80404938_ptmf4F0 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801808C4 };
+static PtmfConst lbl_80404938_ptmf4FC = { 0x00000000, 0xFFFFFFFF, (u32)fn_801809A4 };
+static PtmfConst lbl_80404938_ptmf508 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80180B44 };
+static PtmfConst lbl_80404938_ptmf514 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80180CB0 };
+static PtmfConst lbl_80404938_ptmf520 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80180EC4 };
+static PtmfConst lbl_80404938_ptmf52C = { 0x00000000, 0xFFFFFFFF, (u32)fn_80181030 };
+static PtmfConst lbl_80404938_ptmf538 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8018119C };
+static PtmfConst lbl_80404938_ptmf544 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80181390 };
+static PtmfConst lbl_80404938_ptmf550 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80181490 };
+static PtmfConst lbl_80404938_ptmf55C = { 0x00000000, 0xFFFFFFFF, (u32)fn_80181534 };
+static PtmfConst lbl_80404938_ptmf568 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8018191C };
+static PtmfConst lbl_80404938_ptmf574 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80181B48 };
+static PtmfConst lbl_80404938_ptmf580 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80181C74 };
+static PtmfConst lbl_80404938_ptmf58C = { 0x00000000, 0xFFFFFFFF, (u32)fn_80181E58 };
+static PtmfConst lbl_80404938_ptmf598 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80182104 };
+static PtmfConst lbl_80404938_ptmf5A4 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801821C0 };
+static PtmfConst lbl_80404938_ptmf5B0 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80182328 };
+static PtmfConst lbl_80404938_ptmf5BC = { 0x00000000, 0xFFFFFFFF, (u32)fn_80182490 };
+static PtmfConst lbl_80404938_ptmf5C8 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801828A0 };
+static PtmfConst lbl_80404938_ptmf5D4 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80182CB0 };
+static PtmfConst lbl_80404938_ptmf5E0 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80182F4C };
+#pragma cplusplus reset
+
+typedef struct Vec3i80183204 { s32 x, y, z; } Vec3i80183204;
+typedef struct Entry80183204 { u8 pad[8]; Vec3i80183204 pos; u8 pad2[8]; } Entry80183204;
+typedef struct Table80183204 {
+    Entry80183204 entries[35];
+    u8 pad[0x448 - 35 * 0x1C];
+    Vec3i80183204 src[35];
+} Table80183204;
+
+static inline void CopyVec3i80183204(Vec3i80183204 *dst, const Vec3i80183204 *src) {
+    dst->x = src->x;
+    dst->y = src->y;
+    dst->z = src->z;
+}
+
+#pragma use_lmw_stmw on
+#pragma scheduling reset
+#pragma use_lmw_stmw on
+void fn_80183204(void) {
+    *(PtmfConst *)(((u8 *)lbl_80404938) + 0x8) = lbl_80404938_ptmf448;
+    *(PtmfConst *)(((u8 *)lbl_80404938) + 0x24) = lbl_80404938_ptmf454;
+    *(PtmfConst *)(((u8 *)lbl_80404938) + 0x40) = lbl_80404938_ptmf460;
+    *(PtmfConst *)(((u8 *)lbl_80404938) + 0x5C) = lbl_80404938_ptmf46C;
+    *(PtmfConst *)(((u8 *)lbl_80404938) + 0x78) = lbl_80404938_ptmf478;
+    *(PtmfConst *)(((u8 *)lbl_80404938) + 0x94) = lbl_80404938_ptmf484;
+    *(PtmfConst *)(((u8 *)lbl_80404938) + 0xB0) = lbl_80404938_ptmf490;
+    *(PtmfConst *)(((u8 *)lbl_80404938) + 0xCC) = lbl_80404938_ptmf49C;
+    *(PtmfConst *)(((u8 *)lbl_80404938) + 0xE8) = lbl_80404938_ptmf4A8;
+    *(PtmfConst *)(((u8 *)lbl_80404938) + 0x104) = lbl_80404938_ptmf4B4;
+    *(PtmfConst *)(((u8 *)lbl_80404938) + 0x120) = lbl_80404938_ptmf4C0;
+    *(PtmfConst *)(((u8 *)lbl_80404938) + 0x13C) = lbl_80404938_ptmf4CC;
+    *(PtmfConst *)(((u8 *)lbl_80404938) + 0x158) = lbl_80404938_ptmf4D8;
+    *(PtmfConst *)(((u8 *)lbl_80404938) + 0x174) = lbl_80404938_ptmf4E4;
+    *(PtmfConst *)(((u8 *)lbl_80404938) + 0x190) = lbl_80404938_ptmf4F0;
+    *(PtmfConst *)(((u8 *)lbl_80404938) + 0x1AC) = lbl_80404938_ptmf4FC;
+    *(PtmfConst *)(((u8 *)lbl_80404938) + 0x1C8) = lbl_80404938_ptmf508;
+    *(PtmfConst *)(((u8 *)lbl_80404938) + 0x1E4) = lbl_80404938_ptmf514;
+    *(PtmfConst *)(((u8 *)lbl_80404938) + 0x200) = lbl_80404938_ptmf520;
+    *(PtmfConst *)(((u8 *)lbl_80404938) + 0x21C) = lbl_80404938_ptmf52C;
+    *(PtmfConst *)(((u8 *)lbl_80404938) + 0x238) = lbl_80404938_ptmf538;
+    *(PtmfConst *)(((u8 *)lbl_80404938) + 0x254) = lbl_80404938_ptmf544;
+    *(PtmfConst *)(((u8 *)lbl_80404938) + 0x270) = lbl_80404938_ptmf550;
+    *(PtmfConst *)(((u8 *)lbl_80404938) + 0x28C) = lbl_80404938_ptmf55C;
+    *(PtmfConst *)(((u8 *)lbl_80404938) + 0x2A8) = lbl_80404938_ptmf568;
+    *(PtmfConst *)(((u8 *)lbl_80404938) + 0x2C4) = lbl_80404938_ptmf574;
+    *(PtmfConst *)(((u8 *)lbl_80404938) + 0x2E0) = lbl_80404938_ptmf580;
+    *(PtmfConst *)(((u8 *)lbl_80404938) + 0x2FC) = lbl_80404938_ptmf58C;
+    *(PtmfConst *)(((u8 *)lbl_80404938) + 0x318) = lbl_80404938_ptmf598;
+    *(PtmfConst *)(((u8 *)lbl_80404938) + 0x334) = lbl_80404938_ptmf5A4;
+    *(PtmfConst *)(((u8 *)lbl_80404938) + 0x350) = lbl_80404938_ptmf5B0;
+    *(PtmfConst *)(((u8 *)lbl_80404938) + 0x36C) = lbl_80404938_ptmf5BC;
+    *(PtmfConst *)(((u8 *)lbl_80404938) + 0x388) = lbl_80404938_ptmf5C8;
+    *(PtmfConst *)(((u8 *)lbl_80404938) + 0x3A4) = lbl_80404938_ptmf5D4;
+    *(PtmfConst *)(((u8 *)lbl_80404938) + 0x3C0) = lbl_80404938_ptmf5E0;
+}
+#pragma use_lmw_stmw reset
+/* ---- moved from auto/text_801836DC.c (functions 0x801836DC-0x801836EC: same original file) ---- */
+#pragma use_lmw_stmw reset
+#pragma cplusplus off
+void fn_801836DC(s32 arg0) {
+    ((M2C_UNK (*)(s32))fn_801831A8)(arg0 - 4);
+}
+
+void fn_801836E4(s32 arg0) {
+    ((M2C_UNK (*)(s32))fn_801830B4)(arg0 - 0x2C0);
+}
+#pragma cplusplus reset
+/* ---- end of moved functions (pragma state balanced) ---- */
+
+
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B3140)(void) = (void (*)(void))fn_80183204;
+#pragma force_active reset

@@ -66,15 +66,9 @@ static inline f32 GaugeRatio801566A4(s16 *p, f32 hi, f32 lo) {
 }
 
 
-void fn_80153758(s32 arg0) {
-    M2C_UNK fn_8014F2FC(s32);
-    fn_8014F2FC(arg0 - 0x34);
-}
+void fn_80153758(s32 arg0);
 
-void fn_80153760(s32 arg0) {
-    M2C_UNK fn_80150858(s32);
-    fn_80150858(arg0 - 0x34);
-}
+void fn_80153760(s32 arg0);
 
 #pragma function_align 4
 void *fn_80153768(void *arg0, s32 arg1, s32 arg2, u32 *arg3, u32 arg4, u32 arg5) {

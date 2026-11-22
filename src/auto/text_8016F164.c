@@ -1,5 +1,7 @@
 /* Functions from 0x8016F164 to 0x8016FDC8, a part of text_80161938.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#pragma cplusplus off
+#pragma cplusplus reset
 #include "stdarg.h"
 
 extern const char lbl_803C0CA8[];
@@ -1880,5 +1882,12 @@ s32 fn_8016D1F8(void *obj, void *arg1);
 const f32 lbl_805731F0 = -1.0f;
 const f32 lbl_805731F4 = 0.0f;
 const f32 lbl_805731F8 = 1.0f;
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/rodata_803C0250.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const u8 lbl_803C11B8[104] = "[SLG][CameraSys] Initialized.\000[Error][SLG][CameraSys] Fail in initialization.\000[SLG][CameraSys] Release.";
 #pragma explicit_zero_data reset
 #pragma cplusplus reset

@@ -1,6 +1,15 @@
 /* Functions from 0x801228C0 to 0x80122C74, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #pragma function_align 4
 #include "common.h"
+extern void *lbl_803FDD68[34];
+extern void *lbl_803FDDF0[24];
+extern void *lbl_803FDE50[24];
+extern void *lbl_803FDEB0[22];
+extern void *lbl_803FDF08[24];
+extern void *lbl_803FDF68[58];
+#pragma cplusplus off
+M2C_UNK fn_803A1240(void *, void *, void *);
+#pragma cplusplus reset
 
 typedef struct Data803BCB88 {
     s32 v[6];
@@ -162,7 +171,6 @@ static inline s32 ManagerBusyFB44C(s32 manager) {
     return busy;
 }
 extern const f32 lbl_80572990,lbl_80572994,lbl_80572998,lbl_8057299C,lbl_805729A4,lbl_805729BC,lbl_805729D8,lbl_805729DC,lbl_805729E0,lbl_805729E4,lbl_805729E8,lbl_805729EC;
-extern const s32 lbl_803BDAA0[];
 extern f32 lbl_8056FF00,lbl_8056FF08;
 extern u8 lbl_8056FF04,lbl_8056FF0C;
 extern const f32 lbl_805729F8,lbl_805729FC,lbl_80572A00,lbl_80572A04,lbl_80572A08,lbl_80572A0C;
@@ -4412,15 +4420,14 @@ void fn_80122848(s32 arg0);
 
 void fn_80122850(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-extern u8 lbl_803FDF68[];
 #pragma cplusplus off
 void * fn_801228C0(void *arg0);
 #pragma cplusplus reset
 void *fn_801228C0(void *arg0) {
     M2C_UNK fn_801A3E10();
     fn_801A3E10();
-    *(void **)((char *)arg0 + 0x10) = lbl_803FDF68;
-    *(void **)((char *)arg0 + 0x34) = lbl_803FDF68 + 0x38;
+    *(void **)((char *)arg0 + 0x10) = ((u8 *)lbl_803FDF68);
+    *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_803FDF68) + 0x38;
     return arg0;
 }
 
@@ -4483,15 +4490,14 @@ void fn_80122AAC(void) {
     fn_801BC2B8();
 }
 
-extern u8 lbl_803FDEB0[];
 #pragma cplusplus off
 void * fn_80122AB0(void *arg0);
 #pragma cplusplus reset
 void *fn_80122AB0(void *arg0) {
     M2C_UNK fn_801978CC();
     fn_801978CC();
-    *(void **)((char *)arg0 + 0x10) = lbl_803FDEB0;
-    *(void **)((char *)arg0 + 0x34) = lbl_803FDEB0 + 0x38;
+    *(void **)((char *)arg0 + 0x10) = ((u8 *)lbl_803FDEB0);
+    *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_803FDEB0) + 0x38;
     return arg0;
 }
 
@@ -4511,15 +4517,14 @@ void fn_80122AF4(void *arg0) {
     }
 }
 
-extern u8 lbl_803FDF08[];
 #pragma cplusplus off
 void * fn_80122B4C(void *arg0);
 #pragma cplusplus reset
 void *fn_80122B4C(void *arg0) {
     M2C_UNK fn_801963BC();
     fn_801963BC();
-    *(void **)((char *)arg0 + 0x10) = lbl_803FDF08;
-    *(void **)((char *)arg0 + 0x34) = lbl_803FDF08 + 0x38;
+    *(void **)((char *)arg0 + 0x10) = ((u8 *)lbl_803FDF08);
+    *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_803FDF08) + 0x38;
     return arg0;
 }
 
@@ -4542,11 +4547,10 @@ void * fn_80122BE0(void *arg0);
 #pragma cplusplus reset
 void *fn_80122BE0(void *arg0) {
     M2C_UNK fn_8018C9F0();
-    extern u8 lbl_803FDE50[];
 
     fn_8018C9F0();
-    *(void **)((char *)arg0 + 0x10) = lbl_803FDE50;
-    *(void **)((char *)arg0 + 0x34) = lbl_803FDE50 + 0x38;
+    *(void **)((char *)arg0 + 0x10) = ((u8 *)lbl_803FDE50);
+    *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_803FDE50) + 0x38;
     *(s32 *)((char *)arg0 + 0x88) = 0;
     return arg0;
 }
@@ -4661,13 +4665,10 @@ void fn_80124F50(s32 arg0);
 
 void fn_80124F58(s32 arg0, s32 arg1);
 
-void fn_80124F60(s32 arg0);
 
-void fn_80124F68(s32 arg0);
 
 void fn_80124F70(s32 arg0, s32 arg1);
 
-void fn_80124F78(s32 arg0);
 
 void fn_80124F80(s32 arg0);
 
@@ -7018,3 +7019,4446 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma opt_common_subs reset
 extern u8 lbl_803F9958[];
 extern f32 lbl_805724C0;
+
+/* pragma state of the code above reset to the defaults */
+#pragma function_align reset
+#pragma inline reset
+#pragma inline reset
+#pragma inline reset
+#pragma inline reset
+#pragma inline reset
+#pragma inline_max_size reset
+#pragma inline_max_size reset
+#pragma inline_max_size reset
+#pragma inline_max_size reset
+#pragma inline_max_size reset
+#pragma cplusplus reset
+#pragma cplusplus reset
+#pragma cplusplus reset
+#pragma cplusplus reset
+#pragma cplusplus reset
+#pragma cplusplus reset
+#pragma cplusplus reset
+#pragma cplusplus reset
+#pragma cplusplus reset
+#pragma cplusplus reset
+#pragma cplusplus reset
+#pragma cplusplus reset
+#pragma cplusplus reset
+#pragma cplusplus reset
+#pragma cplusplus reset
+#pragma cplusplus reset
+#pragma global_optimizer reset
+#pragma global_optimizer reset
+#pragma global_optimizer reset
+#pragma global_optimizer reset
+#pragma global_optimizer reset
+#pragma global_optimizer reset
+#pragma global_optimizer reset
+#pragma global_optimizer reset
+#pragma global_optimizer reset
+#pragma global_optimizer reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma fp_contract reset
+#pragma cats reset
+#pragma cats reset
+#pragma opt_lifetimes reset
+#pragma opt_lifetimes reset
+#pragma opt_lifetimes reset
+#pragma opt_lifetimes reset
+#pragma opt_lifetimes reset
+#pragma opt_lifetimes reset
+#pragma opt_lifetimes reset
+#pragma opt_lifetimes reset
+#pragma opt_lifetimes reset
+#pragma opt_lifetimes reset
+#pragma opt_lifetimes reset
+#pragma opt_lifetimes reset
+#pragma opt_lifetimes reset
+#pragma opt_lifetimes reset
+#pragma opt_lifetimes reset
+#pragma opt_lifetimes reset
+#pragma opt_lifetimes reset
+#pragma peephole reset
+#pragma peephole reset
+#pragma peephole reset
+#pragma peephole reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma use_lmw_stmw reset
+#pragma use_lmw_stmw reset
+#pragma opt_strength_reduction reset
+#pragma optimization_level reset
+#pragma optimization_level reset
+#pragma optimization_level reset
+#pragma opt_propagation reset
+#pragma opt_propagation reset
+#pragma opt_propagation reset
+#pragma opt_propagation reset
+#pragma opt_propagation reset
+#pragma opt_propagation reset
+#pragma opt_propagation reset
+#pragma opt_propagation reset
+#pragma opt_propagation reset
+#pragma opt_propagation reset
+#pragma opt_propagation reset
+#pragma opt_propagation reset
+#pragma opt_propagation reset
+#pragma opt_propagation reset
+#pragma opt_propagation reset
+#pragma inline_depth reset
+#pragma opt_common_subs reset
+#pragma opt_common_subs reset
+#pragma opt_common_subs reset
+#pragma opt_common_subs reset
+#pragma opt_common_subs reset
+#pragma opt_common_subs reset
+#pragma opt_common_subs reset
+#pragma opt_common_subs reset
+#pragma opt_common_subs reset
+#pragma opt_common_subs reset
+#pragma scheduling reset
+#pragma scheduling reset
+#pragma scheduling reset
+#pragma scheduling reset
+#pragma scheduling reset
+#pragma opt_aliasing reset
+#pragma opt_loop_invariants reset
+#pragma opt_loop_invariants reset
+#pragma opt_dead_code reset
+#pragma opt_dead_code reset
+#pragma opt_dead_code reset
+#pragma opt_dead_code reset
+#pragma optimize_for_size reset
+#pragma use_frame_pointer reset
+#pragma pool_data reset
+#pragma ANSI_alias reset
+/* ---- functions from auto/text_80122C74.c (same original file: merged) ---- */
+
+
+/* One row of the actor placement tables pooled in .rodata (0x1C bytes); the
+   tables of fn_8012233C and fn_80128778 are built of these. */
+
+typedef struct ActorPresetTable5 {
+    ActorPreset t[5];
+    s32 pad;
+} ActorPresetTable5;
+
+#pragma push
+#pragma inline all
+#pragma inline_max_size 1000
+
+#pragma pop
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+extern const ActorPresetTable5 lbl_803BDAA0[];
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+static inline f32 ActorRatio40024_B(void *actor, f32 fallback) {
+f32 fn_80381560(s32);
+
+s32 max,current;
+f32 denom,ratio;
+max=M2C_FIELD(actor,s16*,0x6C);
+if(max<=0) return fallback;
+current=M2C_FIELD(actor,s16*,0x6E);
+denom=fn_80381560(max);
+ratio=fn_80381560(current)/denom;
+if(ratio>1.0f) ratio=1.0f;
+if(ratio<0.0f) ratio=0.0f;
+return ratio;
+}
+
+#define ClampPos80142D94(v) (lbl_80572EB8 > (v) ? lbl_80572EB8 : (v))
+#define RoundAway80142D94(v) ((v) < lbl_80572EB8 ? -(f32)fn_80223EB0(-(v)) : (f32)fn_80223EB0(v))
+
+#pragma cplusplus on
+
+extern "C" static inline void SelfApply255DC(void *self, void *actor) { M2C_FIELD(self, s32 *, 0x6C) = 1; M2C_FIELD(actor, s32 *, 0xF0) = M2C_FIELD(self, s32 *, 0x68); M2C_FIELD(actor, u32 *, 0xA4) |= 0x2000000; M2C_FIELD(actor, u32 *, 0xB0) |= 0x40; }
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+static inline void *FindObject_B(s32 id) {
+    extern s32 lbl_8056FFBC;
+    M2C_UNK fn_8019F2E8();
+    return (void *) fn_8019F2E8(lbl_8056FFBC + 0x64, id, 0);
+}
+
+static inline void Actor_Call19C8_B(void *arg0, s32 arg1) {
+    M2C_UNK fn_801C19C8();
+    fn_801C19C8(arg0, arg1);
+}
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma inline all
+#pragma inline_max_size 1000
+
+#pragma pop
+
+#pragma push
+#pragma inline all
+#pragma inline_max_size 1000
+
+#pragma pop
+
+    
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+
+#pragma global_optimizer off
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma global_optimizer reset
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma fp_contract off
+
+#pragma fp_contract reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma push
+#pragma cats on
+#pragma cplusplus on
+extern "C" void fn_800F0CA8(void *arg0, s32 arg1);
+#pragma cplusplus reset
+#pragma pop
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma fp_contract off
+
+#pragma fp_contract reset
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma fp_contract off
+
+#pragma fp_contract reset
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma push
+#pragma peephole off
+
+#pragma pop
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma push
+#pragma auto_inline off
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma pop
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma cplusplus on
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma cplusplus on
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+
+#pragma cplusplus reset
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma opt_strength_reduction off
+
+#pragma opt_strength_reduction reset
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma auto_inline off
+
+#pragma pop
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma push
+#pragma auto_inline off
+#pragma global_optimizer off
+
+#pragma global_optimizer reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma pop
+
+#pragma use_lmw_stmw on
+#pragma dont_inline on
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma dont_inline reset
+#pragma use_lmw_stmw reset
+
+#pragma dont_inline on
+#pragma global_optimizer off
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+#pragma global_optimizer reset
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma push
+#pragma auto_inline off
+
+#pragma pop
+
+#pragma dont_inline on
+
+#pragma push
+#pragma opt_lifetimes off
+
+#pragma pop
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma push
+#pragma auto_inline off
+
+#pragma pop
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+
+
+#pragma push
+#pragma dont_inline on
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma pop
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma global_optimizer off
+
+#pragma global_optimizer reset
+
+#pragma use_lmw_stmw on
+#pragma dont_inline on
+
+#pragma dont_inline reset
+#pragma use_lmw_stmw reset
+
+#pragma push
+#pragma opt_propagation off
+#pragma dont_inline off
+#pragma auto_inline on
+#pragma inline_depth 8
+
+#pragma pop
+
+#pragma push
+#pragma use_lmw_stmw on
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma pop
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma push
+#pragma auto_inline off
+
+#pragma pop
+
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+
+#pragma cplusplus on
+#pragma dont_inline on
+
+#pragma cplusplus reset
+
+#pragma global_optimizer off
+
+#pragma global_optimizer reset
+
+#pragma opt_lifetimes on
+#pragma scheduling 750
+
+#pragma scheduling reset
+#pragma opt_common_subs reset
+#pragma push
+#pragma dont_inline on
+
+#pragma pop
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+static inline f32 F92E0Ratio_B(void *actor, f32 fallback) {
+  f32 fn_80381560(s32);
+  
+  struct Cur800F92E0 { s32 value; } current;
+  s32 max;
+  f32 denom,ratio;
+  max=M2C_FIELD(actor,s16*,0x6C);
+  if(max<=0) return fallback;
+  current.value=M2C_FIELD(actor,s16*,0x6E);
+  denom=fn_80381560(max);
+  ratio=fn_80381560(current.value)/denom;
+ if(ratio>1.0f) ratio=1.0f;
+ if(ratio<0.0f) ratio=0.0f;
+ return ratio;
+}
+#pragma opt_propagation off
+
+#pragma opt_propagation reset
+
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+
+#pragma push
+#pragma dont_inline on
+
+#pragma pop
+
+#pragma cplusplus on
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma use_lmw_stmw on
+
+#pragma global_optimizer off
+
+#pragma global_optimizer reset
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma opt_lifetimes off
+
+#pragma opt_lifetimes reset
+
+#pragma push
+#pragma auto_inline off
+
+#pragma scheduling off
+#pragma global_optimizer off
+
+#pragma global_optimizer reset
+#pragma scheduling reset
+
+#pragma pop
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma push
+#pragma dont_inline off
+
+#pragma pop
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma push
+#pragma auto_inline off
+
+#pragma pop
+
+#pragma push
+#pragma opt_propagation off
+
+#pragma pop
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+#pragma dont_inline off
+
+#pragma push
+#pragma auto_inline off
+
+#pragma push
+#pragma global_optimizer off
+#pragma opt_aliasing on
+
+#pragma pop
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+
+#pragma push
+#pragma peephole on
+
+#pragma pop
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma push
+#pragma auto_inline off
+
+#pragma opt_common_subs off
+#pragma opt_strength_reduction off
+
+#pragma opt_strength_reduction reset
+#pragma opt_common_subs reset
+
+#pragma pop
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma opt_common_subs off
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma opt_common_subs reset
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma push
+#pragma cplusplus on
+#pragma opt_common_subs off
+
+#pragma pop
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma opt_strength_reduction off
+#pragma use_lmw_stmw on
+
+#pragma dont_inline on
+
+#pragma push
+#pragma dont_inline off
+
+#pragma pop
+#pragma global_optimizer on
+#pragma opt_propagation off
+#pragma opt_propagation off
+
+#pragma use_lmw_stmw reset
+#pragma opt_strength_reduction reset
+
+#pragma push
+#pragma scheduling 604
+
+#pragma scheduling 7455
+#pragma scheduling reset
+#pragma pop
+#pragma push
+#pragma dont_inline off
+#pragma auto_inline on
+#pragma global_optimizer on
+
+#pragma pop
+#pragma pop
+
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+
+#pragma push
+#pragma auto_inline off
+
+#pragma pop
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+#pragma cplusplus reset
+#pragma cplusplus reset
+
+#pragma opt_lifetimes reset
+#pragma opt_loop_invariants reset
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma push
+#pragma dont_inline on
+
+#pragma pop
+
+#pragma push
+#pragma dont_inline on
+#pragma global_optimizer off
+
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
+
+#pragma pop
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma cplusplus on
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma opt_propagation off
+
+#pragma pop
+
+#pragma global_optimizer reset
+
+#pragma push
+#pragma auto_inline off
+
+#pragma global_optimizer reset
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma global_optimizer off
+
+#pragma global_optimizer reset
+
+#pragma scheduling reset
+
+#pragma scheduling reset
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma global_optimizer on
+#pragma opt_common_subs off
+
+#pragma opt_common_subs reset
+#pragma global_optimizer reset
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma push
+#pragma dont_inline on
+
+#pragma pop
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma push
+#pragma dont_inline off
+#pragma opt_common_subs off
+
+#pragma opt_common_subs reset
+#pragma dont_inline reset
+#pragma pop
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma dont_inline off
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma global_optimizer off
+
+#pragma global_optimizer reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma auto_inline off
+#pragma cplusplus on
+
+#pragma cplusplus reset
+#pragma pop
+
+#pragma push
+#pragma global_optimizer off
+
+#pragma pop
+
+#pragma cplusplus on
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma push
+#pragma opt_propagation off
+
+#pragma pop
+
+#pragma global_optimizer off
+
+#pragma global_optimizer reset
+
+#pragma cplusplus on
+
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma opt_common_subs off
+
+#pragma opt_common_subs reset
+
+#pragma opt_common_subs off
+#pragma opt_propagation off
+
+#pragma opt_propagation reset
+#pragma opt_common_subs reset
+
+#pragma cplusplus on
+#pragma scheduling 7450
+#pragma opt_common_subs off
+
+#pragma opt_common_subs reset
+#pragma scheduling reset
+#pragma cplusplus reset
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma push
+#pragma opt_propagation off
+
+#pragma pop
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma opt_common_subs off
+
+#pragma opt_common_subs reset
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+#pragma opt_common_subs off
+
+#pragma opt_common_subs reset
+#pragma push
+#pragma optimization_level 4
+#pragma push
+#pragma optimization_level 4
+#pragma optimize_for_size on
+#pragma opt_dead_code on
+#pragma peephole on
+
+#pragma opt_dead_code on
+#pragma peephole on
+#pragma pop
+#pragma global_optimizer reset
+
+#pragma dont_inline on
+
+#pragma push
+#pragma auto_inline off
+
+#pragma pop
+
+#pragma use_lmw_stmw on
+
+#pragma push
+#pragma opt_lifetimes off
+
+#pragma pop
+
+#pragma use_lmw_stmw reset
+
+#pragma push
+#pragma dont_inline on
+
+#pragma pop
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma push
+#pragma opt_common_subs off
+
+#pragma pop
+#pragma cplusplus reset
+
+#pragma opt_common_subs off
+#pragma opt_propagation off
+
+#pragma opt_propagation reset
+#pragma opt_common_subs reset
+#pragma push
+#pragma opt_propagation off
+
+#pragma pop
+
+#pragma cplusplus on
+
+#pragma cplusplus on
+
+#pragma opt_common_subs off
+
+#pragma dont_inline on
+#pragma opt_common_subs reset
+
+#pragma push
+#pragma opt_common_subs off
+
+#pragma pop
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma cplusplus on
+#pragma dont_inline on
+
+#pragma dont_inline off
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw on
+#pragma global_optimizer off
+
+#pragma global_optimizer reset
+#pragma use_lmw_stmw reset
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+
+#pragma push
+#pragma auto_inline off
+
+#pragma pop
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma cplusplus on
+
+#pragma dont_inline off
+
+#pragma dont_inline reset
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma auto_inline off
+
+#pragma opt_lifetimes off
+
+#pragma opt_lifetimes reset
+
+#pragma global_optimizer off
+
+#pragma pop
+
+#pragma dont_inline on
+#pragma dont_inline off
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+
+#pragma push
+#pragma auto_inline off
+
+#pragma global_optimizer off
+
+#pragma global_optimizer reset
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma cplusplus on
+
+#pragma pop
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma push
+#pragma auto_inline off
+
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
+
+#pragma pop
+
+#pragma push
+#pragma dont_inline on
+#pragma global_optimizer off
+
+#pragma pop
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+
+#pragma push
+#pragma auto_inline off
+
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
+
+#pragma pop
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma cplusplus on
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+
+#pragma cplusplus reset
+
+#pragma global_optimizer off
+
+#pragma global_optimizer reset
+
+#pragma opt_common_subs off
+#pragma opt_propagation off
+#pragma push
+#pragma opt_lifetimes off
+
+#pragma pop
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma cplusplus on
+
+#pragma cplusplus on
+#pragma opt_propagation off
+
+#pragma opt_propagation reset
+#pragma cplusplus reset
+
+#pragma push
+#pragma global_optimizer off
+
+#pragma pop
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma global_optimizer off
+#pragma cplusplus reset
+
+#pragma global_optimizer reset
+
+#pragma global_optimizer on
+#pragma use_frame_pointer off
+#pragma opt_common_subs off
+
+#pragma global_optimizer reset
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma cplusplus on
+
+#pragma cplusplus on
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma global_optimizer off
+
+#pragma global_optimizer reset
+
+#pragma cplusplus on
+
+#pragma global_optimizer on
+#pragma opt_propagation off
+
+#pragma opt_propagation reset
+#pragma global_optimizer reset
+
+#pragma cplusplus reset
+
+#pragma opt_lifetimes off
+
+#pragma opt_lifetimes reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+#pragma fp_contract off
+
+#pragma fp_contract reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma auto_inline off
+#pragma peephole off
+
+#pragma peephole reset
+#pragma auto_inline reset
+#pragma cplusplus reset
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma fp_contract off
+
+#pragma fp_contract reset
+
+#pragma cplusplus on
+
+#pragma cplusplus on
+
+#pragma push
+#pragma opt_common_subs off
+
+#define OWN M2C_FIELD(arg0, void **, 0x4C)
+#define OWNI M2C_FIELD(arg0, s32 *, 0x4C)
+#undef OWN
+#undef OWNI
+#pragma pop
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma global_optimizer on
+#pragma opt_common_subs off
+
+#pragma pop
+
+#pragma cplusplus off
+#pragma global_optimizer off
+
+#pragma global_optimizer reset
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma cplusplus on
+extern "C" void fn_80122C2C(void *arg0);
+
+#pragma cplusplus off
+const ActorPresetTable5 lbl_803BDAA0[1] = {{
+    {{1000, 0, 0.0f, 0.0f, 550.0f, 0, 0},
+     {2000, 0, 0.0f, 0.0f, 75.0f, 0, 0},
+     {4000, 0, 0.0f, 500.0f, 650.0f, 0, 0},
+     {5000, 0, 0.0f, 700.0f, 650.0f, 0, 0},
+     {7000, 0, 0.0f, -300.0f, 600.0f, 0, 0}},
+    0,
+}};
+#define tbl0 lbl_803BDAA0[0]
+static const ActorPreset tbl1[52] = {
+    {1002, 1, -30.0f, -50.0f, 15.0f, 0, 0x4000},
+    {1003, 1, 40.0f, -30.0f, -15.0f, 0, 0x471C},
+    {1001, 1, 0.0f, 17.5f, 80.0f, 0, 8192},
+    {1004, 1, 0.0f, 0.0f, 10.0f, 0, 0x4000},
+    {1008, 1, 0.0f, 25.0f, -90.0f, 0, 0},
+    {1005, 1, -20.0f, -60.0f, -120.0f, 0, 3640},
+    {1007, 1, 40.0f, -15.0f, 70.0f, 0, 0x4000},
+    {1010, 1, 40.0f, -15.0f, 70.0f, 0, 0x4000},
+    {1009, 1, -30.0f, 5.0f, 0.0f, 0, -0x11C7},
+    {1013, 1, 0.0f, 105.0f, 36.0f, 0, 0x8000},
+    {2000, 1, 0.0f, 11.0f, -2.0f, 0, 0},
+    {2002, 1, -22.0f, 28.0f, -24.0f, 0, 0},
+    {2005, 1, 0.0f, -3.0f, 12.0f, 0, -0x238E},
+    {2006, 1, 0.0f, 10.0f, 16.0f, 0, -0x238E},
+    {2007, 1, 0.0f, 29.0f, 16.0f, 0, -0x238E},
+    {2008, 1, 0.0f, 42.0f, 15.0f, 0, -0x238E},
+    {2009, 1, 0.0f, 35.0f, 4.0f, 0, -0x238E},
+    {2003, 1, 0.0f, 8.0f, 12.0f, 0, -0x3555},
+    {4000, 1, 0.0f, 0.0f, 0.0f, 0, 0},
+    {4001, 1, 0.0f, -30.0f, -75.0f, 0, 0},
+    {4003, 1, -30.0f, -25.5f, 48.0f, 0, 0},
+    {4004, 1, 30.0f, -25.5f, 48.0f, 0, 0},
+    {4010, 1, 0.0f, -40.0f, -130.0f, 0, 0},
+    {4011, 1, 44.0f, -40.0f, -154.0f, 0, -0x2000},
+    {4012, 1, 70.0f, -40.0f, 0.0f, 0, -0x3555},
+    {4013, 1, 20.0f, -40.0f, 130.0f, 0, -0x7555},
+    {4006, 1, 0.0f, -40.0f, 130.0f, 0, 0x8000},
+    {4007, 1, -20.0f, -40.0f, 130.0f, 0, 0x871C},
+    {4008, 1, -70.0f, -40.0f, 0.0f, 0, 0x3555},
+    {4009, 1, -20.0f, -40.0f, -130.0f, 0, 8192},
+    {4002, 1, 0.0f, 0.0f, 0.0f, 0, 0},
+    {5000, 1, -10.0f, 610.0f, 50.0f, 0, 0},
+    {5006, 1, -100.0f, -60.0f, 22.0f, 0, -0x4000},
+    {5001, 1, 0.0f, -20.0f, 91.0f, 0, 0},
+    {5003, 1, -10.0f, 50.0f, -79.0f, 0, -0x18E3},
+    {5005, 1, -40.0f, 0.0f, 121.0f, 0, -0x18E3},
+    {5002, 1, 10.0f, 50.0f, -79.0f, 0, 6371},
+    {5004, 1, 40.0f, 0.0f, 121.0f, 0, 6371},
+    {7000, 1, 0.0f, -33.0f, 30.0f, 0, 0},
+    {7004, 1, -18.0f, -14.0f, -48.0f, 0, 8192},
+    {7005, 1, -19.0f, -47.0f, -5.0f, 0, 0},
+    {7006, 1, 50.0f, -15.0f, -20.0f, 0, -0x4000},
+    {7001, 1, 18.0f, -14.0f, -48.0f, 0, -0x2000},
+    {7002, 1, 19.0f, -47.0f, -6.0f, 0, 0},
+    {7003, 1, -50.0f, -15.0f, -20.0f, 0, 0x4000},
+    {7008, 1, 0.0f, -100.0f, 8.0f, 0, 0},
+    {7007, 1, 0.0f, -100.0f, 8.0f, 0, 1820},
+    {7010, 1, 60.0f, -30.0f, -18.0f, 0, 0},
+    {7009, 1, -60.0f, -30.0f, -18.0f, 0, 1820},
+    {7012, 1, 0.0f, 30.0f, 1.0f, 0, -0x2E38},
+    {7011, 1, 0.0f, 30.0f, 1.0f, 0, 0x2E38},
+    {7013, 1, 0.0f, 100.0f, 21.0f, 0, 0},
+};
+static const ActorPreset tbl2[1] = {{0, 0, 0.0f, 0.0f, 550.0f, 0, 0}};
+static const ActorPreset tbl3[1] = {{0, 0, 0.0f, -10.0f, 0.0f, 0, 0}};
+static const struct {
+    f32 w[5][3];
+    f32 pad;
+} lbl_803BE118 = {{{6.0f,7.0f,8.0f},{5.0f,5.0f,5.0f},{3.0f,4.0f,5.0f},{7.0f,8.0f,9.0f},{60.0f,68.0f,76.0f}}, 0.0f};
+static const f32 lbl_803BE158[4] = {30.0f,0.0f,100.0f,0.0f};
+static const f32 lbl_803BE168[3][4] = {{0.0f,0.0f,77.0f,0.0f},{0.0f,0.0f,122.0f,0.0f},{0.0f,0.0f,168.0f,0.0f}};
+#pragma cplusplus reset
+
+#pragma fp_contract off
+#pragma global_optimizer off
+#pragma fp_contract off
+#pragma global_optimizer off
+#pragma opt_lifetimes off
+#pragma opt_common_subs off
+extern "C" void fn_80122C74(void *arg0) {
+M2C_UNK fn_801AF97C(void*,s32); f32 fn_801AFD10(void*,void*,void*,s32,s32,s32);
+M2C_UNK fn_801AF724(void*,s32,s32,s32,s32,f32,f32,f32);
+u32 fn_801B2D10(void*,s32); void *fn_801B3700(void*,s32,s32,s32);
+M2C_UNK fn_801B3040(void*,s32,s32); M2C_UNK fn_801B444C(void*,s32,f32);
+f32 fn_80377728(void*,void*);
+M2C_UNK fn_8039EBA4(void*); M2C_UNK fn_8039E338(void*,void*,void*); M2C_UNK fn_8039E270(void*,void*);
+extern s32 lbl_8056FFBC,lbl_8056FF88;
+f32 mat[12]; union {f32 f[4]; s32 i[4];} v;
+const u8 *points,*weights,*base=(const u8*)lbl_803BDAA0;
+void **list; u32 count; void *manager; s32 resource; u32 i; void *actor;
+void *owner,*entry,*table,*effect; u32 index; s32 region,key;
+f32 c31,c30,c29,c28; f64 farLimit; f32 c26; f64 nearLimit; f32 c24,c23,c22,c21,value,height; f32 distance; f32 result;
+count=M2C_FIELD(lbl_8056FFBC,u32*,0xBB0); list=(void**)(lbl_8056FFBC+0xBB4);
+manager=lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,0x88):NULL;
+if(!manager) return;
+owner=M2C_FIELD(arg0,void**,0x4C); key=M2C_FIELD(arg0,s32*,0x60)+0x1B;
+if(!M2C_FIELD(owner,void**,0x21C))resource=0;
+else {
+index=fn_801B2D10(owner,key);
+table=M2C_FIELD(owner,void**,0x21C);
+if(index>=M2C_FIELD(M2C_FIELD(table,void**,0x18),u32*,8))entry=NULL;
+else entry=(u8*)M2C_FIELD(table,void**,0x1C)+index*12;
+if(entry) {if(!M2C_FIELD(entry,u8*,9))resource=0;else resource=M2C_FIELD(entry,s32*,4);} else resource=0;
+}
+fn_801AF97C(manager,0);
+points=base+0x6C8; weights=base+0x678;
+s32 p0=8,p1=0x18,p2=0x28;
+c21=0.0700000003f;c24=0.5f;c22=M2C_FIELD(points,f32*,p0);c23=M2C_FIELD(points,f32*,p1);c26=M2C_FIELD(points,f32*,p2);
+nearLimit=lbl_8056FF00;farLimit=lbl_8056FF08;c28=0.0500000007f;c21=0.0700000003f;c29=0.0f;c30=20.0f;c31=170.0f;
+for(i=0;i<count;list++,i++){
+actor=*list;
+if(M2C_FIELD(arg0,u32*,0x60)==1){
+fn_80377728((void*)(base+0x6B8),(u8*)actor+0xBC);
+value=M2C_FIELD(weights,f32*,M2C_FIELD(arg0,s32*,0x60)*12);
+value+=c21*fn_80377728((u8*)actor+0xBC,(void*)(base+0x6B8));
+}else{
+if((s8)lbl_8056FF04==0){lbl_8056FF04=1;lbl_8056FF00=nearLimit=c24*(c22+c23);}
+if((s8)lbl_8056FF0C==0){lbl_8056FF0C=1;lbl_8056FF08=farLimit=c24*(c23+c26);}
+height=M2C_FIELD(actor,f32*,0x264);
+distance=fn_80377728((u8*)M2C_FIELD(arg0,void**,0x4C)+0xBC,(u8*)actor+0xBC)-height;
+if(distance<(f32)nearLimit)region=0;else if(distance<(f32)farLimit)region=1;else region=2;
+value=M2C_FIELD(weights,f32*,M2C_FIELD(arg0,s32*,0x60)*12+region*4);
+value+=c28*fn_80377728((u8*)actor+0xBC,(void*)(points+region*16));
+}
+result=fn_801AFD10(manager,M2C_FIELD(arg0,void**,0x4C),actor,0,M2C_FIELD(arg0,s32*,0x60),1);
+fn_801AF724(manager,M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),s32*,0x90),M2C_FIELD(actor,s32*,0x90),0,1,value,result,0.0f);
+if(M2C_FIELD(arg0,s32*,0x60)) fn_801B444C(actor,M2C_FIELD(arg0,s32*,0x60)+0x2773,value);
+if(resource){
+effect=fn_801B3700(M2C_FIELD(arg0,void**,0x4C),resource,M2C_FIELD(arg0,s32*,0x60)+0x2774,0);
+if(effect){
+M2C_FIELD(effect,f32*,0xFC)=value;
+if(M2C_FIELD(actor,s32*,0x94)==2000 || M2C_FIELD(actor,s32*,0x94)==2001){
+fn_8039EBA4(mat);
+v.i[0]=0;v.i[1]=0;v.i[2]=0;v.i[3]=0;
+v.f[0]=c29;v.f[1]=c30;v.f[2]=c31;
+fn_8039E338(mat,mat,&v);fn_8039E270((u8*)effect+0x114,mat);
+M2C_FIELD(effect,u32*,0xE8)|=2;
+}else fn_801B3040(effect,M2C_FIELD(actor,s32*,0x90),-1);
+}
+}
+}
+}
+#pragma opt_common_subs reset
+#pragma opt_lifetimes reset
+#pragma fp_contract reset
+#pragma global_optimizer reset
+#pragma fp_contract reset
+#pragma global_optimizer reset
+#pragma cplusplus reset
+
+void fn_80123058(void) {
+    fn_8018CEA4();
+}
+
+#pragma cplusplus on
+#pragma dont_inline on
+extern "C" void fn_8012305C(void *arg0, s32 arg1) {
+    if (arg1 == 0x30) {
+        M2C_FIELD(arg0, ActorVt **, 0x4C)->v44(0x13, 1, -1);
+    }
+}
+#pragma dont_inline off
+#pragma cplusplus reset
+
+void *fn_80123088(void *arg0) {
+    M2C_UNK fn_8018C9F0(void *);
+    M2C_UNK fn_8037EEDC(s32, s32, s32);
+
+    fn_8018C9F0(arg0);
+    M2C_FIELD(arg0, u8 **, 0x10) = ((u8 *)lbl_803FDDF0);
+    M2C_FIELD(arg0, u8 **, 0x34) = ((u8 *)lbl_803FDDF0) + 0x38;
+    fn_8037EEDC((s32) arg0 + 0x88, 0, 0x14);
+    M2C_FIELD(arg0, s32 *, 0x9C) = 0;
+    return arg0;
+}
+
+#pragma cplusplus on
+extern "C" void fn_801230E4(void *arg0) {
+    u8 *p;
+    s32 i;
+
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x2710);
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x271A);
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x2724);
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x272E);
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x2738);
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0xC350);
+    p = (u8 *) arg0;
+    for (i = 0; i < 5; i++) {
+        if (M2C_FIELD(p, ActorVt **, 0x88) != 0) {
+            M2C_FIELD(p, ActorVt **, 0x88)->v11();
+            M2C_FIELD(p, ActorVt **, 0x88) = 0;
+        }
+        p += 4;
+    }
+    fn_8018CC3C(arg0);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_801231B4(void *arg0) {
+    M2C_FIELD(arg0, ActorVt **, 0x4C)->v45(0x1A);
+    fn_8018CD3C(arg0);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_801231FC(void *arg0) {
+    M2C_UNK fn_80124678(void *);
+    extern void *lbl_8056FF68;
+    ActorVt *obj;
+    void *p;
+    s32 i;
+    s32 n;
+
+    p = arg0;
+    for (i = 0; i < 5; i++) {
+        obj = M2C_FIELD(p, ActorVt **, 0x88);
+        if (obj != NULL && (M2C_FIELD(obj, u32 *, 4) & 0x08000000)) {
+            if (obj != NULL) {
+                obj->v11();
+                M2C_FIELD(p, void **, 0x88) = NULL;
+            }
+        }
+        p = (char *) p + 4;
+    }
+    if ((M2C_FIELD(lbl_8056FF68, s32 *, 0) == 1) && (M2C_FIELD(lbl_8056FF68, s32 *, 0xC) == 1) && (M2C_FIELD(arg0, u32 *, 0x60) == 4)) {
+        n = M2C_FIELD(arg0, s32 *, 0x9C) + 1;
+        M2C_FIELD(arg0, s32 *, 0x9C) = n;
+        if (n == 0x31) {
+            fn_80124678(arg0);
+        }
+    }
+    fn_8018CEA4(arg0);
+}
+#pragma cplusplus reset
+#pragma dont_inline off
+#pragma push
+#pragma optimization_level 4
+/* fn_801232D4 (d8x): every role has its own variable (case 48 / case 49 suffixes, one `owner` per assignment); the
+ * declaration order below was solved with the exact allocator simulator against the target's registers (first
+ * declared = coloured first among the named locals). n48/actors48/slot48 stay one-member structs (late-numbered
+ * webs), and `cnt=(u32)(s32)cnt;` keeps the self->0x60 load a named (low-numbered) node so the lbl_8056FFBC base is
+ * coloured before it. No code is generated for any of this. */
+void fn_801232D4(void *arg0,s32 event){
+s32 fn_801C1A10(void*);
+void fn_80124424(M2C_UNK,Vec4*);void fn_80124588(s32,s32);
+M2C_UNK fn_801B3040(void*,s32,s32);
+M2C_UNK fn_801B417C(s32,s32);
+M2C_UNK fn_801B4074(s32,s32,s32,s32);
+M2C_UNK fn_801B4100(s32,s32,s32);
+M2C_UNK fn_8001B6A0(void*,s32,s32,s32,s32);
+s32 fn_8039E0C4(f32,f32);
+M2C_UNK fn_8039EBA4(void*);
+M2C_UNK fn_8039E338(void*,void*,void*);
+EffectStep232D4 steps[2];
+f32 matrix[12];
+EffectStep232D4 step;
+Vec4 directionA,directionB;
+UnkVec4_1045 position;
+s32 variant49; s32 special; void *effect49; void *owner48; s32 nextVariant; void *owner48b; s32 anim48; u8 *slot49; void *owner49b; s32 kind49; void *manager; s32 check; s32 anim49; u32 total; s32 kind; s32 action; s32 kind48; void *owner49d; s32 variant48; u32 n49; void *lead; u32 i; void *owner49; void **actors49; s32 action49; u32 j; void *owner49c; void *actor48; void *actor49; s32 action48; struct {void **v;} actors48; struct {u8 *v;} slot48; struct {u32 v;} n48; void *self=arg0; u32 actorIndex; s32 res49; void *effect48; s32 res48; s32 resource; void *effect; u32 cnt; 
+f32 value;
+special=fn_801C1A10(M2C_FIELD(self,void**,0x4c))==1;
+if(event==44)goto case44;
+if(event==45)goto case45;
+if(event==46)goto case46;
+if(event==47)goto case47;
+if(event==48)goto case48;
+if(event==49)goto case49;
+return;
+case44:
+kind=0x45;if(special)kind=0x43;
+resource=ActorSubResFDC48(M2C_FIELD(self,void**,0x4c),kind);
+effect=fn_801B3700(M2C_FIELD(self,void**,0x4c),resource,0x2710,0);
+if(effect)fn_801B3040(effect,M2C_FIELD(M2C_FIELD(self,void**,0x4c),s32*,0x90),-1);
+resource=GetActorEffectId17888(M2C_FIELD(self,void**,0x4c),kind,1);
+effect=fn_801B3700(M2C_FIELD(self,void**,0x4c),resource,0x271a,0);
+if(effect){fn_801B3040(effect,M2C_FIELD(M2C_FIELD(self,void**,0x4c),s32*,0x90),-1);M2C_FIELD(effect,u32*,0xe8)|=16;}
+check=fn_801CC084(M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0xbb4),s32*,0x94))==3;
+if(!check)fn_80124588((s32)self,special);
+fn_801B417C(M2C_FIELD(self,s32*,0x4c),0x29cc);return;
+case45:
+effect=(void*)fn_801B4334(M2C_FIELD(self,s32*,0x4c),0x271a);
+if(effect){
+M2C_FIELD(effect,u32*,0xe8)&=~16;
+if(special)fn_8001B6A0((u8*)effect+0x14,-1,0,2,lbl_80572A5C);
+fn_801B4074(M2C_FIELD(self,s32*,0x4c),0x271a,0x19a,1);
+}return;
+case46:
+kind=0x45;if(special)kind=0x43;
+if(special){fn_801B3A84(M2C_FIELD(self,s32*,0x4c),0x2710);fn_801B3A84(M2C_FIELD(self,s32*,0x4c),0x271a);}
+resource=GetActorEffectId17888(M2C_FIELD(self,void**,0x4c),kind,2);
+effect=fn_801B3700(M2C_FIELD(self,void**,0x4c),resource,0x2724,0);
+if(effect)fn_801B3040(effect,M2C_FIELD(M2C_FIELD(self,void**,0x4c),s32*,0x90),-1);
+resource=GetActorEffectId17888(M2C_FIELD(self,void**,0x4c),kind,3);
+effect=fn_801B3700(M2C_FIELD(self,void**,0x4c),resource,0x272e,0);
+if(effect){fn_801B3040(effect,M2C_FIELD(M2C_FIELD(self,void**,0x4c),s32*,0x90),-1);M2C_FIELD(effect,u32*,0xe8)|=16;}
+action=0x3d;if(special)action=0x16;
+fn_801B4100(M2C_FIELD(self,s32*,0x4c),action,0x190);
+fn_801B4074(M2C_FIELD(self,s32*,0x4c),action,0x1a4,1);
+fn_801B417C(M2C_FIELD(self,s32*,0x4c),0x29cc);return;
+case47:
+effect=(void*)fn_801B4334(M2C_FIELD(self,s32*,0x4c),0x272e);
+if(effect){
+M2C_FIELD(effect,u32*,0xe8)&=~16;
+if(special)fn_8001B6A0((u8*)effect+0x14,-1,0,2,lbl_80572A60);
+fn_801B4074(M2C_FIELD(self,s32*,0x4c),0x272e,0x1ae,1);
+}return;
+case48:
+M2C_FIELD(self,s32*,0x9c)=0;
+kind48=0x45;if(special)kind48=0x43;
+anim48=0x46;if(special)anim48=0x44;
+fn_801B3A84(M2C_FIELD(self,s32*,0x4c),0x2710);
+fn_801B3A84(M2C_FIELD(self,s32*,0x4c),0x271a);
+fn_801B3A84(M2C_FIELD(self,s32*,0x4c),0x2724);
+fn_801B3A84(M2C_FIELD(self,s32*,0x4c),0x272e);
+res48=GetActorEffectId17888(M2C_FIELD(self,void**,0x4c),kind48,4);
+effect48=fn_801B3700(M2C_FIELD(self,void**,0x4c),res48,0x2738,0);
+if(effect48)fn_801B3040(effect48,M2C_FIELD(M2C_FIELD(self,void**,0x4c),s32*,0x90),-1);
+if(special){fn_80124424((s32)self,&directionA);M2C_FIELD(M2C_FIELD(self,void**,0x4c),s32*,0xf0)=fn_8039E0C4(M2C_FIELD(&directionA,f32*,0),M2C_FIELD(&directionA,f32*,8));}
+owner48=M2C_FIELD(self,void**,0x4c);M2C_FIELD(owner48,u32*,0xa4)|=0x2000000;M2C_FIELD(owner48,u32*,0xb0)|=0x40;
+n48.v=M2C_FIELD(lbl_8056FFBC,u32*,0xbb0);actors48.v=(void**)(lbl_8056FFBC+0xbb4);
+slot48.v=(u8*)self;i=0;variant48=0;
+do{
+nextVariant=variant48+1;actor48=actors48.v[i%n48.v];
+steps[0].animation=GetActorAnimationA9B8(M2C_FIELD(self,void**,0x4c),anim48,(u8)variant48);
+steps[0].effect=GetActorEffectId17888(M2C_FIELD(self,void**,0x4c),kind48,5);
+steps[0].time=0.0f;steps[0].rate=0.0f;steps[0].mode=0;steps[0].scale=50.0f;steps[0].flags=0;
+steps[1].animation=GetActorAnimationA9B8(M2C_FIELD(self,void**,0x4c),anim48,(u8)nextVariant);
+steps[1].effect=GetActorEffectId17888(M2C_FIELD(self,void**,0x4c),kind48,6);
+steps[1].time=10.0f;steps[1].rate=0.0f;steps[1].mode=1;
+if(special)value=32.0f;else value=40.0f;steps[1].scale=value;
+steps[1].flags=0;
+effect48=fn_8001787C(0x124);if(effect48)effect48=fn_8011A4D4(effect48,M2C_FIELD(self,s32*,0x4c),actor48,i+0x4e20,0,i);
+M2C_FIELD(slot48.v,void**,0x88)=effect48;
+fn_8011A72C(effect48,steps,2);
+M2C_FIELD(M2C_FIELD(slot48.v,void**,0x88),s32*,0xf8)=0xc350;
+value=M2C_FIELD(actor48,f32*,0x298);fn_8011AFD0(M2C_FIELD(slot48.v,void**,0x88),value);
+M2C_FIELD(M2C_FIELD(slot48.v,void**,0x88),u32*,0x50)|=4;
+i++;variant48+=2;slot48.v+=4;
+}while(i<4);
+steps[0].animation=GetActorAnimationA9B8(M2C_FIELD(self,void**,0x4c),anim48,9);
+steps[0].effect=GetActorEffectId17888(M2C_FIELD(self,void**,0x4c),kind48,6);
+steps[0].time=60.0f;steps[0].rate=0.0f;steps[0].mode=1;
+if(special)value=32.0f;else value=40.0f;steps[0].scale=value;
+steps[0].flags=0;
+effect48=fn_8001787C(0x124);
+if(effect48){owner48b=M2C_FIELD(self,void**,0x4c);res48=GetActorEffectId17888(owner48b,kind48,8);effect48=fn_8011A4D4(effect48,(s32)owner48b,actors48.v[4%n48.v],0x4e24,res48,4);}
+M2C_FIELD(self,void**,0x98)=effect48;fn_8011A72C(effect48,steps,1);
+M2C_FIELD(M2C_FIELD(self,void**,0x98),s32*,0xf8)=0xc350;
+fn_8011AFD0(M2C_FIELD(self,void**,0x98),M2C_FIELD(actors48.v[4%n48.v],f32*,0x298));
+effect48=M2C_FIELD(self,void**,0x98);M2C_FIELD(effect48,s32*,0x100)=0x1b;M2C_FIELD(effect48,s32*,0x108)=1;
+res48=GetActorEffectId17888(M2C_FIELD(self,void**,0x4c),kind48,9);M2C_FIELD(M2C_FIELD(self,void**,0x98),s32*,0xfc)=res48;
+ActorVt_v44(M2C_FIELD(self,void**,0x4c),0x1a,1);
+M2C_FIELD(M2C_FIELD(self,void**,0x98),s32*,0x104)=0xe;
+action48=0x3d;if(special)action48=0x16;
+fn_801B4100(M2C_FIELD(self,s32*,0x4c),action48,0x190);
+fn_801B4100(M2C_FIELD(self,s32*,0x4c),action48,0x1a4);
+fn_801B4074(M2C_FIELD(self,s32*,0x4c),action48,0x1b8,1);
+fn_801B417C(M2C_FIELD(self,s32*,0x4c),0x29cc);return;
+case49:
+kind49=0x45;if(special)kind49=0x43;
+anim49=0x46;if(special)anim49=0x44;
+fn_801B3A84(M2C_FIELD(self,s32*,0x4c),0x2710);
+fn_801B3A84(M2C_FIELD(self,s32*,0x4c),0x271a);
+fn_801B3A84(M2C_FIELD(self,s32*,0x4c),0x2724);
+fn_801B3A84(M2C_FIELD(self,s32*,0x4c),0x272e);
+if(special){fn_80124424((s32)self,&directionB);M2C_FIELD(M2C_FIELD(self,void**,0x4c),s32*,0xf0)=fn_8039E0C4(-M2C_FIELD(&directionB,f32*,0),-M2C_FIELD(&directionB,f32*,8));}
+owner49=M2C_FIELD(self,void**,0x4c);M2C_FIELD(owner49,u32*,0xa4)|=0x2000000;M2C_FIELD(owner49,u32*,0xb0)|=0x40;
+n49=M2C_FIELD(lbl_8056FFBC,u32*,0xbb0);actors49=(void**)(lbl_8056FFBC+0xbb4);cnt=M2C_FIELD(self,u32*,0x60);cnt=(u32)(s32)cnt;total=cnt+1;
+slot49=(u8*)self;j=0;variant49=1;
+for(;j<total;variant49+=2,slot49+=4,j++){
+actorIndex=(j%n49)*4;actor49=M2C_FIELD(actors49,void**,actorIndex);
+step.animation=GetActorAnimationA9B8(M2C_FIELD(self,void**,0x4c),anim49,(u8)variant49);
+step.effect=GetActorEffectId17888(M2C_FIELD(self,void**,0x4c),kind49,6);
+if(special)value=0.0f;else value=10.0f;step.time=value;
+step.rate=0.0f;step.mode=1;step.scale=32.0f;step.flags=0;
+effect49=fn_8001787C(0x124);
+if(effect49){owner49b=M2C_FIELD(self,void**,0x4c);if((s32)j==0)res49=GetActorEffectId17888(owner49b,kind49,7);else res49=0;
+effect49=fn_8011A4D4(effect49,(s32)owner49b,M2C_FIELD(actors49,void**,actorIndex),j+0x4e20,res49,M2C_FIELD(self,s32*,0x60));}
+M2C_FIELD(slot49,void**,0x88)=effect49;fn_8011A72C(effect49,&step,1);
+M2C_FIELD(M2C_FIELD(slot49,void**,0x88),s32*,0xf8)=0xc350;
+value=M2C_FIELD(actor49,f32*,0x298);fn_8011AFD0(M2C_FIELD(slot49,void**,0x88),value);
+M2C_FIELD(M2C_FIELD(slot49,void**,0x88),u32*,0x50)|=4;
+}
+effect49=M2C_FIELD(self,void**,0x88);M2C_FIELD(effect49,s32*,0x100)=0x19;M2C_FIELD(effect49,s32*,0x108)=1;
+res49=GetActorEffectId17888(M2C_FIELD(self,void**,0x4c),kind49,9);
+M2C_FIELD(M2C_FIELD(self,void**,0x88),s32*,0xfc)=res49;
+M2C_FIELD(M2C_FIELD(self,void**,0x88),s32*,0x104)=total+9;
+action49=0x3d;if(special)action49=0x16;
+fn_801B4100(M2C_FIELD(self,s32*,0x4c),action49,0x190);
+fn_801B4100(M2C_FIELD(self,s32*,0x4c),action49,0x1a4);
+fn_801B4074(M2C_FIELD(self,s32*,0x4c),action49,0x1c2,1);
+manager=M2C_FIELD(lbl_8056FFBC,void**,0xd40);if(manager)lead=M2C_FIELD(manager,void**,0);else lead=0;
+effect49=(void*)fn_801B4334(M2C_FIELD(self,s32*,0x4c),action49);
+if(lead&&effect49){
+fn_801C8D28(lead);
+position.x=M2C_FIELD(lead,f32*,0x29c);position.y=M2C_FIELD(lead,f32*,0x2a0);position.z=M2C_FIELD(lead,f32*,0x2a4);position.w=M2C_FIELD(lead,f32*,0x2a8);
+if(!special)position.y-=159.0f;
+owner49c=M2C_FIELD(self,void**,0x4c);
+M2C_FIELD(owner49c,f32*,0xbc)=position.x;M2C_FIELD(owner49c,f32*,0xc0)=position.y;M2C_FIELD(owner49c,f32*,0xc4)=position.z;M2C_FIELD(owner49c,f32*,0xc8)=position.w;
+M2C_FIELD(owner49c,u32*,0xa4)|=0x2000000;M2C_FIELD(owner49c,u32*,0xb0)|=0x40;
+owner49d=M2C_FIELD(self,void**,0x4c);M2C_FIELD(owner49d,s32*,0xec)=0;M2C_FIELD(owner49d,s32*,0xf0)=0;M2C_FIELD(owner49d,s32*,0xf4)=0;
+M2C_FIELD(owner49d,u32*,0xa4)|=0x2000000;M2C_FIELD(owner49d,u32*,0xb0)|=0x40;
+fn_8039EBA4(matrix);fn_8039E338(matrix,matrix,&position);
+M2C_FIELD(effect49,s32*,0x144)=0;fn_8039E270((u8*)effect49+0x114,matrix);M2C_FIELD(effect49,u32*,0xe8)|=2;
+}
+fn_801B417C(M2C_FIELD(self,s32*,0x4c),0x29cc);
+}
+#pragma pop
+
+void fn_80124424(M2C_UNK arg0, Vec4 *arg1) {
+    M2C_UNK fn_801C8D28(void *);
+    M2C_UNK fn_803787CC(void *, void *, void *);
+    M2C_UNK fn_803A1240(void *, void *, void *);
+    extern M2C_UNK lbl_8056FFBC;
+    
+    
+    
+    f32 v[8];
+    Vec4 m;
+    Vec4 w;
+    Vec4 x;
+    Vec4 t;
+    Vec4 o;
+    void *temp_r31;
+    void *temp_r30;
+
+    temp_r31 = M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4);
+    temp_r30 = M2C_FIELD(temp_r31, void **, 0x46C);
+    if (temp_r30 != NULL) {
+        fn_801C8D28(temp_r30);
+        v[0] = M2C_FIELD(temp_r30, f32 *, 0x278);
+        v[1] = M2C_FIELD(temp_r30, f32 *, 0x27C);
+        v[2] = M2C_FIELD(temp_r30, f32 *, 0x280);
+        v[3] = M2C_FIELD(temp_r30, f32 *, 0x284);
+        fn_801C8D28(temp_r30);
+        fn_801C8D28(temp_r30);
+        fn_803A1240(&t, (void *) ((u32) temp_r30 + 0x288), (void *) ((u32) temp_r30 + 0x278));
+        w = t;
+        v[4] = w.x;
+        v[5] = w.y;
+        v[6] = w.z;
+        v[7] = w.w;
+        fn_801C8D28(temp_r31);
+        fn_803787CC(&m, (char *) temp_r31 + 0x29C, v);
+        fn_801C8D28(temp_r31);
+        fn_803A1240(&o, &m, (void *) ((u32) temp_r31 + 0x29C));
+        x = o;
+        arg1->x = x.x;
+        arg1->y = x.y;
+        arg1->z = x.z;
+        arg1->w = x.w;
+    } else {
+        arg1->x = 0.0f;
+        arg1->y = 0.0f;
+        arg1->z = -1.0f;
+        arg1->w = 1.0f;
+    }
+}
+
+void fn_80124588(s32 arg0, s32 arg1) {
+    s32 fn_801CC084(s32);
+    extern s32 lbl_8056FFBC;
+    
+    
+    f32 temp_f31;
+    f32 temp_f30 = 530.0f;
+    void **var_r31;
+    s32 temp_r3;
+    u32 temp_r30;
+    u32 var_r29;
+    void *temp_r3_2;
+
+    temp_f31 = 300.0f;
+    var_r29 = 0U;
+    temp_r30 = M2C_FIELD((void *) lbl_8056FFBC, u32 *, 0xBB0);
+    var_r31 = (void **) ((u8 *) lbl_8056FFBC + 0xBB4);
+    while (var_r29 < temp_r30) {
+        temp_r3 = fn_801CC084(M2C_FIELD(*var_r31, s32 *, 0x94));
+        if ((temp_r3 != 0) && (temp_r3 != 3)) {
+            if (arg1 != 0) {
+                temp_r3_2 = *var_r31;
+                M2C_FIELD(temp_r3_2, f32 *, 0xC0) = (f32) (M2C_FIELD(temp_r3_2, f32 *, 0xC0) + temp_f30);
+            } else {
+                temp_r3_2 = *var_r31;
+                M2C_FIELD(temp_r3_2, f32 *, 0xC0) = (f32) (M2C_FIELD(temp_r3_2, f32 *, 0xC0) + temp_f31);
+            }
+            temp_r3_2 = *var_r31;
+            M2C_FIELD(temp_r3_2, u32 *, 0xA4) |= 0x02000000;
+            M2C_FIELD(temp_r3_2, u32 *, 0xB0) |= 0x40;
+        }
+        var_r31++;
+        var_r29++;
+    }
+}
+
+M2C_UNK fn_80124678(void *arg0) {
+s32 fn_801B4334(s32, s32);
+M2C_UNK fn_8039E28C();
+M2C_UNK fn_8039E338();
+M2C_UNK fn_8039E270();
+extern s32 lbl_8056FFBC;
+
+f32 mat[12];
+f32 a[4], b[4], c[4], d[4];
+void *obj;
+s32 type;
+obj = (void *)fn_801B4334(M2C_FIELD(arg0,s32 *,0x4C),0x3D);
+if (obj != NULL) {
+fn_8039E28C(mat);
+type = M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void **,0xBB4),s32 *,0x94);
+switch (type) {
+case 2000: case 2001: case 2002: break;
+case 2005: case 2006:
+M2C_FIELD(a, s32 *, 8) = 0;
+M2C_FIELD(a, s32 *, 0) = 0;
+M2C_FIELD(a, s32 *, 4) = 0;
+M2C_FIELD(a, s32 *, 12) = 0;
+a[2] = -180.0f;
+fn_8039E338(mat,mat,a);
+break;
+case 2007: case 2008:
+M2C_FIELD(b, s32 *, 8) = 0;
+M2C_FIELD(b, s32 *, 0) = 0;
+M2C_FIELD(b, s32 *, 4) = 0;
+M2C_FIELD(b, s32 *, 12) = 0;
+b[2] = -280.0f;
+fn_8039E338(mat,mat,b);
+break;
+case 2003: case 2009:
+M2C_FIELD(c, s32 *, 8) = 0;
+M2C_FIELD(c, s32 *, 0) = 0;
+M2C_FIELD(c, s32 *, 4) = 0;
+M2C_FIELD(c, s32 *, 12) = 0;
+c[2] = -380.0f;
+fn_8039E338(mat,mat,c);
+break;
+default:
+M2C_FIELD(d, s32 *, 4) = 0;
+M2C_FIELD(d, s32 *, 0) = 0;
+M2C_FIELD(d, s32 *, 8) = 0;
+M2C_FIELD(d, s32 *, 12) = 0;
+d[1] = 140.0f;
+fn_8039E338(mat,mat,d);
+break;
+}
+fn_8039E270((u8 *)obj+0x114,mat);
+M2C_FIELD(obj,s32 *,0xE8) |= 2;
+}
+}
+
+void fn_801247D0(void) {
+
+}
+
+void *fn_801247D4(void *arg0) {
+    M2C_UNK fn_8018D934();
+    s32 fn_801C113C(void *);
+    BOOL one;
+
+    fn_8018D934(arg0);
+    M2C_FIELD(arg0, void **, 0x10) = ((u8 *)lbl_803FDD68);
+    M2C_FIELD(arg0, void **, 0x34) = ((u8 *)lbl_803FDD68) + 0x38;
+    one = fn_801C113C(M2C_FIELD(arg0, void **, 0x4C)) == 1;
+    if (one) {
+        M2C_FIELD(arg0, const void **, 0x68) = tbl0.t;
+        M2C_FIELD(arg0, s32 *, 0x6C) = 5;
+        M2C_FIELD(arg0, const void **, 0x70) = tbl1;
+        M2C_FIELD(arg0, s32 *, 0x74) = 0x34;
+        M2C_FIELD(arg0, const void **, 0x78) = tbl2;
+        M2C_FIELD(arg0, const void **, 0x7C) = tbl3;
+    }
+    return arg0;
+}
+
+#pragma cplusplus on
+extern "C" void fn_80124870(void *arg0) {
+    if (Actor_IsKind(arg0, 1)) {
+        M2C_FIELD(arg0, ActorVt **, 0x4C)->v45(0x1C);
+    }
+    fn_8018DC50(arg0);
+}
+#pragma cplusplus reset
+
+#pragma push
+#pragma auto_inline off
+void fn_801248D0(void *arg0) {
+    s32 fn_801CC084(s32);
+    extern s32 lbl_8056FFBC;
+    u32 temp_r31;
+    void **var_r30;
+    u32 var_r29;
+    void *temp_r28;
+    s32 flag;
+
+    flag = (fn_801CC084(M2C_FIELD(M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4), s32 *, 0x94)) - 3) == 0;
+    if (flag) {
+        var_r29 = 0;
+        temp_r31 = M2C_FIELD((void *) lbl_8056FFBC, u32 *, 0xBB0);
+        var_r30 = (void **) ((u8 *) lbl_8056FFBC + 0xBB4);
+        while (var_r29 < temp_r31) {
+            temp_r28 = *var_r30;
+            flag = (fn_801CC084(M2C_FIELD(temp_r28, s32 *, 0x94)) - 3) == 0;
+            if (!flag) {
+                M2C_FIELD(temp_r28, s32 *, 0xB0) |= 1;
+            }
+            var_r30++;
+            var_r29++;
+        }
+    }
+}
+
+void fn_80124978(void *arg0) {
+    if (Actor_IsKind(arg0, 1)) {
+        fn_801248D0(arg0);
+    }
+}
+
+#pragma pop
+
+#pragma cplusplus on
+extern "C" void fn_801249C0(void *arg0) {
+    if (Actor_IsKind(arg0, 1)) {
+        M2C_FIELD(arg0, ActorVt **, 0x4C)->v44(0x1C, 1, -1);
+    }
+}
+
+extern "C" void fn_80124A20(void *arg0) {
+    M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
+    f32 fn_801AFD10(void *, void *, void *, s32, s32, s32);
+    s32 fn_801C113C(void *);
+    M2C_UNK fn_8018E66C(void *);
+    s32 fn_80381544(f32);
+    f32 fn_80381560(s32);
+    f32 fn_8039DF9C(f32, f32);
+    extern M2C_UNK lbl_8056FF88;
+    extern s32 lbl_8056FFBC;
+    extern const f32 lbl_803BE198[][5];
+    
+    s32 xi;
+    s32 zi;
+    void **list;
+    u32 count;
+    void *obj;
+    u32 i;
+    void *actor;
+    f32 distance;
+    f32 base;
+    f32 x;
+    f32 z;
+    f32 a;
+    BOOL c;
+
+    c = fn_801C113C(M2C_FIELD(arg0, void **, 0x4C)) == 0;
+    if (c) {
+        M2C_FIELD(arg0, u32 *, 0x48) |= 0x20;
+    }
+    fn_8018E66C(arg0);
+    c = fn_801C113C(M2C_FIELD(arg0, void **, 0x4C)) == 1;
+    if (c) return;
+    count = M2C_FIELD(lbl_8056FFBC, u32 *, 0xBB0);
+    list = (void **) (lbl_8056FFBC + 0xBB4);
+    if ((void *) lbl_8056FF88 != NULL) {
+        obj = M2C_FIELD((void *) lbl_8056FF88, void **, 0x88);
+    } else {
+        obj = NULL;
+    }
+    if (obj == NULL) return;
+    for (i = 0; i < count; list++, i++) {
+        actor = *list;
+        distance = fn_801AFD10(obj, M2C_FIELD(arg0, void **, 0x4C), actor, 1, 0, 1);
+        xi = fn_80381544((70.0f + M2C_FIELD(actor, f32 *, 0xBC)) / 28.0f);
+        if (xi > 4) xi = 4;
+        if (xi < 0) xi = 0;
+        zi = fn_80381544((70.0f + M2C_FIELD(actor, f32 *, 0xC4)) / 28.0f);
+        if (zi > 4) zi = 4;
+        if (zi < 0) zi = 0;
+        base = lbl_803BE198[xi][zi];
+        x = 28.0f * fn_80381560(xi) - 56.0f;
+        z = 28.0f * fn_80381560(zi) - 56.0f;
+        a = 0.0500000007f * fn_8039DF9C(x - M2C_FIELD(actor, f32 *, 0xBC), z - M2C_FIELD(actor, f32 *, 0xC4));
+        fn_801AF724(obj, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(actor, s32 *, 0x90), 1, 1,
+            base + a, distance, 0.0f);
+        a = 0.0199999996f * fn_8039DF9C(M2C_FIELD(actor, f32 *, 0xBC), M2C_FIELD(actor, f32 *, 0xC4));
+        fn_801AF724(obj, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(actor, s32 *, 0x90), 1, 1,
+            82.0f + a, 0.0f, 0.0f);
+    }
+}
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+M2C_UNK fn_80124CA0(void *arg0, s32 arg1) {
+    M2C_UNK fn_80174E6C(void *, s32);
+    M2C_UNK fn_8019A2F0(void *, s32);
+    M2C_UNK fn_80017824(void *, s32);
+    M2C_UNK fn_80017884(void *);
+    if (arg0 != NULL) {
+        if (arg0 != NULL) {
+            fn_80174E6C((char *)arg0 + 0x2E0, -1);
+            fn_8019A2F0((char *)arg0 + 0x34, 0);
+            fn_80017824(arg0, 0);
+        }
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return (M2C_UNK) arg0;
+}
+#pragma dont_inline off
+
+#pragma dont_inline on
+M2C_UNK fn_80124D18(void *arg0, s32 arg1) {
+    M2C_UNK fn_8019A2F0(void *, s32);
+    M2C_UNK fn_80017824(void *, s32);
+    M2C_UNK fn_80017884(void *);
+    if (arg0 != NULL) {
+        if (arg0 != NULL) {
+            if (arg0 != NULL) {
+                fn_8019A2F0((char *)arg0 + 0x34, 0);
+                fn_80017824(arg0, 0);
+            }
+        }
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return (M2C_UNK) arg0;
+}
+#pragma dont_inline off
+
+#pragma dont_inline on
+M2C_UNK fn_80124D88(void *arg0, s32 arg1) {
+    M2C_UNK fn_8019A2F0(void *, s32);
+    M2C_UNK fn_80017824(void *, s32);
+    M2C_UNK fn_80017884(void *);
+    if (arg0 != NULL) {
+        if (arg0 != NULL) {
+            if (arg0 != NULL) {
+                fn_8019A2F0((char *)arg0 + 0x34, 0);
+                fn_80017824(arg0, 0);
+            }
+        }
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return (M2C_UNK) arg0;
+}
+
+#pragma dont_inline on
+M2C_UNK fn_80124DF8(void *arg0, s32 arg1) {
+    M2C_UNK fn_8019A2F0(void *, s32);
+    M2C_UNK fn_80017824(void *, s32);
+    M2C_UNK fn_80017884(void *);
+    if (arg0 != NULL) {
+        if (arg0 != NULL) {
+            if (arg0 != NULL) {
+                fn_8019A2F0((char *)arg0 + 0x34, 0);
+                fn_80017824(arg0, 0);
+            }
+        }
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return (M2C_UNK) arg0;
+}
+
+#pragma dont_inline on
+M2C_UNK fn_80124E68(void *arg0, s32 arg1) {
+    M2C_UNK fn_8019A2F0(void *, s32);
+    M2C_UNK fn_80017824(void *, s32);
+    M2C_UNK fn_80017884(void *);
+    if (arg0 != NULL) {
+        if (arg0 != NULL) {
+            if (arg0 != NULL) {
+                fn_8019A2F0((char *)arg0 + 0x34, 0);
+                fn_80017824(arg0, 0);
+            }
+        }
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return (M2C_UNK) arg0;
+}
+
+#pragma dont_inline on
+M2C_UNK fn_80124ED8(void *arg0, s32 arg1) {
+    M2C_UNK fn_8019A2F0(void *, s32);
+    M2C_UNK fn_80017824(void *, s32);
+    M2C_UNK fn_80017884(void *);
+    if (arg0 != NULL) {
+        if (arg0 != NULL) {
+            if (arg0 != NULL) {
+                fn_8019A2F0((char *)arg0 + 0x34, 0);
+                fn_80017824(arg0, 0);
+            }
+        }
+        if (arg1 > 0) {
+            fn_80017884(arg0);
+        }
+    }
+    return (M2C_UNK) arg0;
+}
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+void fn_80124F48(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80124CA0(void *, s32);
+    fn_80124CA0((void *)(arg0 - 0x34), arg1);
+}
+
+#pragma dont_inline on
+void fn_80124F50(s32 arg0) {
+    void fn_80122AAC();
+    fn_80122AAC(arg0 - 0x34);
+}
+#pragma dont_inline off
+
+void fn_80124F58(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80124D18(void *, s32);
+    fn_80124D18((void *)(arg0 - 0x34), arg1);
+}
+
+void fn_80124F60(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80124D88();
+    fn_80124D88(arg0 - 0x34, arg1);
+}
+
+void fn_80124F68(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80124DF8();
+    fn_80124DF8(arg0 - 0x34, arg1);
+}
+
+void fn_80124F70(s32 arg0, s32 arg1) {
+    void fn_8012305C(void *, s32);
+    fn_8012305C((char *) arg0 - 0x34, arg1);
+}
+
+void fn_80124F78(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80124E68();
+    fn_80124E68(arg0 - 0x34, arg1);
+}
+
+void fn_80124F80(s32 arg0) {
+    void fn_801232D4();
+    fn_801232D4(arg0 - 0x34);
+}
+
+void fn_80124F88(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80124ED8(void *, s32);
+    fn_80124ED8((void *)(arg0 - 0x34), arg1);
+}
+
+void fn_80124F90(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_80125000();
+    void *fn_8001787C(s32);
+    void *temp_r3;
+
+    temp_r3 = fn_8001787C(0x4CC);
+    if (temp_r3 != NULL) {
+        fn_80125000(temp_r3, arg0, arg1, arg2, arg3);
+    }
+}
+
+void *fn_80125000(void *arg0);
+
+s32 fn_801250D4(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+
+#pragma global_optimizer off
+#pragma cplusplus on
+/* fn_801255DC: the virtual call's argument 3 and the actor pointer loaded after it share one variable (the target
+ * keeps the pointer in r4); the One55dc guard gives the constant a second reaching definition so the backend's
+ * constant propagation does not dissolve the variable's first use. It folds away. */
+typedef struct { s32 v; } W55dc; static inline W55dc One55dc(void) { W55dc w; w.v = 1; return w; }
+
+#pragma cplusplus reset
+
+#pragma global_optimizer reset
+#pragma pop
+
+#pragma global_optimizer reset
+
+#pragma global_optimizer reset
+
+#pragma opt_common_subs off
+
+#pragma opt_common_subs reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+static inline void *MakeLast6108(void *arg0, s32 resId, void **list, u32 count) {
+    void *owner; void *p;
+    p=fn_8001787C(0x124);if(p){owner=M2C_FIELD(arg0, void **, 0x4C);p=fn_8011A4D4(p,(s32)owner,list[4%count],0x4E24,GetActorEffectId17888(owner,resId,9),4);}
+    return p;
+}
+
+#pragma push
+
+#define OWN M2C_FIELD(arg0, void **, 0x4C)
+#define OWNI M2C_FIELD(arg0, s32 *, 0x4C)
+#undef OWN
+#undef OWNI
+#pragma pop
+
+#pragma cplusplus reset
+
+#pragma push
+
+#pragma pop
+
+#define E(i) (*(u8 **)(*(u8 **)((u8 *)arg0 + 0xA4) + off))
+#undef E
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma pool_data on
+
+#pragma pop
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma global_optimizer off
+
+#pragma global_optimizer reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma push
+#pragma global_optimizer on
+
+#pragma pop
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma opt_common_subs off
+
+#pragma opt_common_subs reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus on
+#pragma push
+#pragma opt_loop_invariants off
+
+#pragma pop
+#pragma cplusplus reset
+#pragma cplusplus reset
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma auto_inline off
+
+#pragma pop
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma push
+#pragma scheduling 750
+
+#pragma pop
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma push
+#pragma opt_propagation off
+#pragma ANSI_alias off
+
+#pragma pop
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma opt_dead_code off
+
+#pragma pop
+
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw on
+#pragma push
+#pragma opt_loop_invariants off
+
+#pragma pop
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw on
+
+#pragma global_optimizer off
+
+#pragma global_optimizer reset
+
+#pragma dont_inline on
+#pragma global_optimizer off
+
+#pragma dont_inline off
+#pragma global_optimizer reset
+
+#pragma push
+#pragma auto_inline off
+
+#pragma global_optimizer off
+
+#pragma global_optimizer reset
+
+#pragma use_lmw_stmw reset
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma global_optimizer off
+
+#pragma dont_inline on
+#pragma global_optimizer reset
+
+#pragma dont_inline on
+#pragma push
+#pragma opt_propagation off
+
+#pragma pop
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma push
+#pragma auto_inline off
+
+#pragma global_optimizer off
+
+#pragma global_optimizer reset
+
+#pragma cplusplus on
+
+#pragma push
+#pragma cplusplus on
+#pragma dont_inline off
+
+#pragma cplusplus reset
+#pragma pop
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma push
+#pragma opt_propagation off
+
+#pragma pop
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma global_optimizer off
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma global_optimizer reset
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma push
+#pragma auto_inline off
+
+#pragma pop
+
+#pragma cplusplus on
+#pragma push
+#pragma dont_inline on
+
+#pragma opt_propagation off
+
+#pragma opt_propagation reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma cplusplus on
+
+#pragma cplusplus off
+#pragma cplusplus off
+
+#pragma global_optimizer off
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma global_optimizer reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma dont_inline off
+
+#pragma cplusplus on
+
+#pragma cplusplus off
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma cplusplus on
+#pragma global_optimizer off
+
+#pragma pop
+#pragma push
+#pragma opt_common_subs off
+#pragma cplusplus on
+
+#pragma cplusplus reset
+#pragma pop
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma push
+#pragma cplusplus on
+#pragma dont_inline off
+#pragma global_optimizer on
+#pragma opt_common_subs off
+
+#pragma cplusplus off
+#pragma cplusplus on
+#pragma pop
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma push
+#pragma cplusplus on
+#pragma dont_inline off
+
+#pragma pop
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma push
+#pragma auto_inline off
+
+#pragma pop
+
+#pragma push
+
+#pragma pop
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma auto_inline off
+#pragma cplusplus on
+
+#pragma opt_common_subs off
+#pragma opt_strength_reduction off
+#pragma opt_propagation off
+
+#pragma opt_propagation reset
+#pragma opt_strength_reduction reset
+#pragma opt_common_subs reset
+
+#pragma cplusplus reset
+#pragma pop
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma global_optimizer off
+
+#pragma global_optimizer reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+
+#pragma global_optimizer off
+
+#pragma global_optimizer reset
+
+#pragma dont_inline off
+
+#pragma push
+#pragma scheduling 750
+
+#pragma pop
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma push
+#pragma auto_inline off
+
+#pragma pop
+
+#pragma push
+#pragma dont_inline on
+
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
+
+#pragma cplusplus on
+extern "C" {
+u32 fn_801B2D10(void *, s32);
+void *fn_801B3700(void *, s32, s32, s32);
+M2C_UNK fn_8019C7D0(void *, u32, s32);
+M2C_UNK fn_801A5B18(void *, s32, s32, s32, s32, f32);
+void fn_801BFED8(void *, s16);
+void fn_801C16CC(void *, s32);
+M2C_UNK fn_80186504(void *, s32);
+s32 fn_801B3688(void *, s32);
+f32 fn_800B4758(s32);
+M2C_UNK fn_801CE010(void *, void *);
+M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
+}
+#pragma push
+#pragma opt_common_subs off
+
+#pragma pop
+#pragma cplusplus reset
+
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+
+#pragma pop
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma cplusplus on
+
+#pragma push
+#pragma opt_propagation off
+
+#pragma pop
+
+#pragma global_optimizer off
+
+#pragma global_optimizer reset
+#pragma peephole reset
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma auto_inline off
+#pragma cplusplus on
+
+#pragma cplusplus reset
+#pragma dont_inline on
+#pragma cplusplus on
+
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus reset
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma global_optimizer on
+
+#pragma global_optimizer off
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+
+#pragma global_optimizer reset
+
+#pragma cplusplus on
+#pragma push
+#pragma dont_inline off
+#pragma auto_inline on
+
+#pragma pop
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma cplusplus on
+#pragma opt_lifetimes on
+#pragma cplusplus on
+#pragma opt_lifetimes on
+#pragma scheduling 750
+
+#pragma scheduling reset
+#pragma opt_lifetimes reset
+#pragma cplusplus reset
+#pragma cplusplus reset
+#pragma opt_lifetimes reset
+
+#pragma cplusplus on
+
+#pragma cplusplus off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma push
+#pragma auto_inline off
+
+#pragma pop
+
+#pragma global_optimizer off
+
+#pragma global_optimizer reset
+
+#pragma dont_inline off
+
+#pragma push
+#pragma cplusplus on
+#pragma fp_contract off
+
+#pragma pop
+
+#pragma dont_inline on
+#pragma cplusplus on
+
+#pragma push
+#pragma dont_inline off
+
+#pragma pop
+
+#pragma cplusplus reset
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma opt_common_subs reset
+
+#pragma dont_inline on
+
+#pragma cplusplus on
+
+#pragma dont_inline off
+
+#pragma cplusplus reset
+#pragma dont_inline reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma cplusplus on
+
+#define CALL(f) ((void (*)(void *, s32, s32, s32 *)) (f))(arg0, arg1, arg2, arg4); break
+#undef CALL
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw on
+
+#pragma cplusplus on
+#pragma global_optimizer off
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+#pragma global_optimizer reset
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw on
+
+#pragma push
+#pragma cplusplus on
+#pragma global_optimizer off
+#pragma push
+#pragma inline all
+#pragma inline_max_size 1000
+
+#pragma pop
+
+#pragma pop
+
+#pragma use_lmw_stmw reset
+
+#pragma dont_inline on
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw on
+#pragma global_optimizer on
+#pragma opt_common_subs off
+
+#pragma opt_common_subs reset
+#pragma global_optimizer reset
+#pragma use_lmw_stmw reset
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma dont_inline off
+
+#pragma cplusplus on
+#pragma scheduling 7400
+#pragma push
+#pragma scheduling 7400
+
+#pragma pop
+#pragma opt_lifetimes reset
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw on
+#pragma dont_inline on
+#pragma global_optimizer off
+
+#pragma cplusplus on
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma dont_inline off
+
+#pragma cplusplus on
+#pragma dont_inline off
+#pragma cplusplus on
+#pragma dont_inline off
+#pragma opt_lifetimes off
+
+#pragma opt_lifetimes reset
+
+#pragma cplusplus reset
+#pragma cplusplus reset
+#pragma cplusplus reset
+
+#pragma global_optimizer reset
+#pragma dont_inline reset
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw on
+#pragma opt_common_subs off
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+#pragma scheduling 750
+#pragma scheduling 7400
+
+#pragma scheduling reset
+#pragma cplusplus reset
+#pragma cplusplus reset
+#pragma cplusplus reset
+#pragma use_lmw_stmw reset
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw on
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw reset
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+
+#pragma push
+#pragma dont_inline off
+#pragma use_lmw_stmw on
+
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
+
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
+
+#pragma global_optimizer off
+
+#pragma global_optimizer reset
+
+#pragma push
+#pragma global_optimizer off
+#pragma cplusplus on
+
+#pragma cplusplus reset
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
+
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
+
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
+
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
+
+#pragma pop
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma push
+#pragma auto_inline off
+
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
+
+#pragma pop
+
+#pragma cplusplus on
+#pragma push
+#pragma opt_strength_reduction off
+
+#pragma pop
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma cplusplus on
+
+#pragma pop
+
+#pragma push
+#pragma cplusplus on
+
+#pragma pop
+
+#pragma push
+#pragma cplusplus on
+
+#pragma pop
+
+#pragma cplusplus on
+#pragma dont_inline off
+#pragma opt_loop_invariants off
+#pragma cplusplus on
+#pragma dont_inline off
+#pragma opt_loop_invariants off
+#pragma opt_common_subs off
+#pragma cplusplus on
+#pragma dont_inline off
+#pragma global_optimizer on
+#pragma opt_loop_invariants off
+#pragma cplusplus on
+#pragma dont_inline off
+#pragma opt_loop_invariants off
+#pragma cplusplus on
+#pragma dont_inline off
+#pragma opt_loop_invariants off
+#pragma cplusplus on
+#pragma dont_inline off
+#pragma opt_loop_invariants off
+#pragma cplusplus on
+#pragma dont_inline off
+#pragma opt_loop_invariants off
+#pragma cplusplus on
+#pragma dont_inline off
+#pragma opt_loop_invariants off
+#pragma cplusplus on
+#pragma dont_inline off
+#pragma opt_loop_invariants off
+#pragma cplusplus on
+#pragma dont_inline off
+#pragma opt_loop_invariants off
+#pragma cplusplus on
+#pragma dont_inline off
+#pragma opt_loop_invariants off
+
+#pragma cplusplus reset
+#pragma opt_loop_invariants reset
+#pragma dont_inline reset
+#pragma cplusplus reset
+#pragma opt_loop_invariants reset
+#pragma dont_inline reset
+#pragma cplusplus reset
+#pragma opt_loop_invariants reset
+#pragma dont_inline reset
+#pragma cplusplus reset
+#pragma opt_loop_invariants reset
+#pragma dont_inline reset
+#pragma cplusplus reset
+#pragma opt_loop_invariants reset
+#pragma dont_inline reset
+#pragma cplusplus reset
+#pragma opt_loop_invariants reset
+#pragma dont_inline reset
+#pragma cplusplus reset
+#pragma opt_loop_invariants reset
+#pragma dont_inline reset
+#pragma cplusplus reset
+#pragma opt_loop_invariants reset
+#pragma dont_inline reset
+#pragma cplusplus reset
+#pragma opt_loop_invariants reset
+#pragma dont_inline reset
+#pragma global_optimizer reset
+#pragma cplusplus reset
+#pragma opt_loop_invariants reset
+#pragma dont_inline reset
+#pragma opt_common_subs reset
+#pragma cplusplus reset
+#pragma opt_loop_invariants reset
+#pragma dont_inline reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma push
+#pragma cplusplus on
+#pragma global_optimizer off
+
+#pragma pop
+#pragma cplusplus on
+#pragma push
+#pragma opt_propagation off
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+#pragma opt_lifetimes off
+#pragma cplusplus on
+#pragma cplusplus on
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus reset
+#pragma opt_lifetimes reset
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw reset
+#pragma global_optimizer reset
+
+#pragma opt_common_subs off
+#pragma push
+#pragma cplusplus on
+
+#pragma pop
+#pragma opt_common_subs reset
+
+/* two one-word constants (1.7f as raw words, passed in a GPR) that end this file's .sdata2 pool */
+const s32 lbl_80572A5C = 0x3FD9999A;
+const s32 lbl_80572A60 = 0x3FD9999A;
+
+/* data (moved from auto_data/rodata_803BE198.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_803BE198[5][5] = {
+    { 28.0f, 28.0f, 28.0f, 28.0f, 28.0f },
+    { 20.0f, 12.0f, 4.0f, 12.0f, 16.0f },
+    { 20.0f, 8.0f, 4.0f, 8.0f, 16.0f },
+    { 20.0f, 12.0f, 4.0f, 12.0f, 16.0f },
+    { 24.0f, 24.0f, 24.0f, 24.0f, 24.0f }
+};
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/data_803FDAB0.c) */
+#pragma cplusplus off
+extern void fn_8018D4E0();
+extern void fn_8018D50C();
+extern void fn_8018D578();
+extern void fn_8018DF0C();
+extern void fn_8018E5D4();
+extern void fn_80196500();
+extern void fn_801965AC();
+extern void fn_80196964();
+extern void fn_80196A94();
+extern void fn_80197718();
+extern void fn_8019773C();
+extern void fn_80197A58();
+extern void fn_80197B48();
+extern void fn_80198658();
+extern void fn_8019A3D0();
+extern void fn_801A54E8();
+extern void fn_801A54EC();
+extern void fn_801A5624();
+extern void fn_801A5778();
+extern void fn_801A57C0();
+extern void fn_801A57C4();
+extern void fn_801A789C();
+extern void fn_801A78F0();
+extern void fn_801A7A0C();
+extern void fn_801A7B10();
+extern void fn_801A7C78();
+extern void fn_801A7E28();
+extern void fn_801A8000();
+extern void fn_801A80F4();
+extern void fn_801A82DC();
+extern void fn_801A8368();
+extern void fn_801A8578();
+extern void fn_801A86D4();
+extern void fn_801A8AB8();
+extern void fn_801A8D50();
+extern void fn_801A8DE0();
+extern void fn_801A8EBC();
+extern void fn_801B2B30();
+extern void fn_801B9138();
+extern void fn_801BC388();
+extern void fn_801BD9DC();
+extern void fn_801BDD0C();
+extern void fn_801BE074();
+extern void fn_801BE0F0();
+extern void fn_801BE340();
+extern void fn_801BF250();
+extern void fn_801BFB38();
+extern void fn_801BFFF8();
+extern void fn_801C01AC();
+extern void fn_801C0258();
+extern void fn_801C03C4();
+extern void fn_803ABC60();
+extern void fn_803ABC64();
+extern void fn_803ABC6C();
+extern void fn_803ABC74();
+extern void fn_803ABC78();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+#pragma explicit_zero_data on
+void *lbl_803FDD68[34] = {
+    0, 0, (void *)fn_80124ED8, (void *)fn_8018DF0C,
+    (void *)fn_803ABC64, (void *)fn_803ABC68, (void *)fn_803ABC6C, (void *)fn_8018E5D4,
+    (void *)fn_803ABC74, (void *)fn_8018E600, (void *)fn_803ABC7C, (void *)fn_803ABC80,
+    (void *)fn_803ABC88, (void *)fn_8018DBE0, 0, 0,
+    (void *)fn_80124F88, (void *)fn_8019A3D0, (void *)fn_800F0240, (void *)fn_80124870,
+    (void *)fn_800F02DC, (void *)fn_80104224, (void *)fn_80104220, (void *)fn_8010421C,
+    (void *)fn_80104218, (void *)fn_80104214, (void *)fn_80124978, (void *)fn_8010420C,
+    (void *)fn_80104208, (void *)fn_80104204, (void *)fn_801249C0, (void *)fn_80104200,
+    (void *)fn_80124A20, 0
+};  /* 0x803FDD68 size 0x88 */
+void *lbl_803FDDF0[24] = {
+    0, 0, (void *)fn_80124E68, (void *)fn_801231FC,
+    (void *)fn_803ABC64, (void *)fn_803ABC68, (void *)fn_803ABC6C, (void *)fn_8018D4E0,
+    (void *)fn_803ABC74, (void *)fn_8018D50C, (void *)fn_803ABC7C, (void *)fn_803ABC80,
+    (void *)fn_803ABC88, (void *)fn_801230E4, 0, 0,
+    (void *)fn_80124F78, (void *)fn_8019A3D0, (void *)fn_80124F80, (void *)fn_801231B4,
+    (void *)fn_800F02DC, (void *)fn_801247D0, (void *)fn_8018D578, (void *)fn_801232D4
+};  /* 0x803FDDF0 size 0x60 */
+void *lbl_803FDE50[24] = {
+    0, 0, (void *)fn_80124DF8, (void *)fn_80123058,
+    (void *)fn_803ABC64, (void *)fn_803ABC68, (void *)fn_803ABC6C, (void *)fn_8018D4E0,
+    (void *)fn_803ABC74, (void *)fn_8018D50C, (void *)fn_803ABC7C, (void *)fn_803ABC80,
+    (void *)fn_803ABC88, (void *)fn_80122C2C, 0, 0,
+    (void *)fn_80124F68, (void *)fn_8019A3D0, (void *)fn_80124F70, (void *)fn_8018CD3C,
+    (void *)fn_800F02DC, (void *)fn_800F0D20, (void *)fn_80122C74, (void *)fn_8012305C
+};  /* 0x803FDE50 size 0x60 */
+void *lbl_803FDEB0[22] = {
+    0, 0, (void *)fn_80124D88, (void *)fn_80197B48,
+    (void *)fn_803ABC64, (void *)fn_80122AF4, (void *)fn_803ABC6C, (void *)fn_80198658,
+    (void *)fn_803ABC74, (void *)fn_801BE340, (void *)fn_803ABC7C, (void *)fn_803ABC80,
+    (void *)fn_803ABC88, (void *)fn_80197A08, 0, 0,
+    (void *)fn_80124F60, (void *)fn_8019A3D0, (void *)fn_800F0240, (void *)fn_80197A58,
+    (void *)fn_800F02DC, 0
+};  /* 0x803FDEB0 size 0x58 */
+void *lbl_803FDF08[24] = {
+    0, 0, (void *)fn_80124D18, (void *)fn_803ABC60,
+    (void *)fn_803ABC64, (void *)fn_80122B90, (void *)fn_803ABC6C, (void *)fn_80196964,
+    (void *)fn_803ABC74, (void *)fn_80196A94, (void *)fn_803ABC7C, (void *)fn_803ABC80,
+    (void *)fn_803ABC88, (void *)fn_80196500, 0, 0,
+    (void *)fn_80124F58, (void *)fn_8019A3D0, (void *)fn_800F6E6C, (void *)fn_801965AC,
+    (void *)fn_800F02DC, (void *)fn_80197718, (void *)fn_800F6B98, (void *)fn_8019773C
+};  /* 0x803FDF08 size 0x60 */
+void *lbl_803FDF68[58] = {
+    0, 0, (void *)fn_80124CA0, (void *)fn_801A54E8,
+    (void *)fn_801A54EC, (void *)fn_803ABC68, (void *)fn_801A5624, (void *)fn_801A5778,
+    (void *)fn_801A57C0, (void *)fn_803ABC78, (void *)fn_801A57C4, (void *)fn_803ABC80,
+    (void *)fn_803ABC88, (void *)fn_801A47CC, 0, 0,
+    (void *)fn_80124F48, (void *)fn_800F0478, (void *)fn_80124F50, (void *)fn_80122AAC,
+    (void *)fn_801BC388, (void *)fn_801B2B30, (void *)fn_800F0310, (void *)fn_80122904,
+    (void *)fn_801BF250, (void *)fn_801BFB38, (void *)fn_800F02F4, (void *)fn_801C03C4,
+    (void *)fn_801B9138, (void *)fn_801A789C, (void *)fn_801A78F0, (void *)fn_801A7A0C,
+    (void *)fn_801A7B10, (void *)fn_801A7C78, (void *)fn_801A8000, (void *)fn_801A80F4,
+    (void *)fn_801A82DC, (void *)fn_801A8368, (void *)fn_801A8578, (void *)fn_801A86D4,
+    (void *)fn_801A8AB8, (void *)fn_801A8D50, (void *)fn_801A8DE0, (void *)fn_801A8EBC,
+    (void *)fn_801B7410, (void *)fn_801A7E28, (void *)fn_801BE074, (void *)fn_801BE0F0,
+    (void *)fn_800F0554, (void *)fn_800F02EC, (void *)fn_801BFFF8, (void *)fn_801C01AC,
+    (void *)fn_801C0258, (void *)fn_801BD9DC, (void *)fn_801BDD0C, (void *)fn_800F02E4,
+    (void *)fn_800F054C, 0
+};  /* 0x803FDF68 size 0xE8 */
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

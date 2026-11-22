@@ -1,5 +1,7 @@
 /* Functions from 0x80165764 to 0x8016678C, a part of text_80161938.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#pragma cplusplus off
+#pragma cplusplus reset
 #include "stdarg.h"
 
 extern const char lbl_803C0CA8[];
@@ -1932,5 +1934,12 @@ void *lbl_80403440[20] = {
     &fn_803ABC88, &fn_801658C8, 0, 0,
     &fn_80166784, &fn_8019A3D0, &fn_800F0240, 0
 };
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/rodata_803C0250.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const char lbl_803C0978[416] = "[SLG][SlgArmsSystem] Initialized.\000[SLG][SlgArmsSystem] Release.\000[SLG][SlgArmsSystem] CreateResourceInGarden() The number of resources is different.(Gro3=%d. Define=%d\000def+SLG/ARMS\000[SLG][SlgArmsSystem] CreateResourcePreLoad() filename=%s.\000[SLG][SlgArmsSystem] DeleteResourcePreLoad() type=%d.\000[SLG][SlgArmsSystem] ArmsSysSetScreenCenterTypeCoop() right.\000[SLG][SlgArmsSystem] ArmsSysSetScreenCenterTypeCoop() left.";
 #pragma explicit_zero_data reset
 #pragma cplusplus reset

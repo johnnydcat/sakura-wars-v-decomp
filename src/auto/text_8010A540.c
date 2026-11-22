@@ -1,6 +1,25 @@
 /* Functions from 0x8010A540 to 0x8010B43C, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #pragma function_align 4
 #include "common.h"
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma cplusplus off
+extern const f32 lbl_80572718;
+extern const f32 lbl_8057271C;
+extern const f32 lbl_80572720;
+extern const f32 lbl_80572724;
+extern const f32 lbl_80572728;
+extern const f32 lbl_8057272C;
+extern const f32 lbl_80572730;
+extern const f32 lbl_80572734;
+extern const f32 lbl_80572738;
+extern const f32 lbl_8057273C;
+extern const f32 lbl_80572740;
+extern const f32 lbl_80572744;
+extern const f32 lbl_80572748;
+extern const f32 lbl_8057274C;
+extern const f32 lbl_80572750;
+#pragma cplusplus reset
 
 typedef struct Data803BCB88 {
     s32 v[6];
@@ -333,7 +352,6 @@ static inline void SetPosV8013E914(void *p, const f32 *v) {
 extern const UnkVec4_1045 lbl_803BD4B0, lbl_803BD4C0;
 extern const UnkVec4_1045 lbl_803BCF60;
 extern const UnkVec4_1045 lbl_803BCA30;
-extern const f32 lbl_8057271C;
 typedef struct { u8 pad[0x4D4]; u32 kind; } KindView80114908;
 extern f32 lbl_80572820, lbl_80572824, lbl_80572828, lbl_8057282C;
 extern u8 lbl_803FD9C8[];
@@ -3006,7 +3024,6 @@ void fn_8010A780(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A3D0(void *, s32);
     M2C_UNK fn_801BC388(s32);
     extern s32 lbl_8056FFBC;
-    extern f32 lbl_80572718;
     f32 matrix[12];
     struct { s32 x; s32 y; s32 z; s32 w; } v;
     void *owner;
@@ -7345,5 +7362,34 @@ void *lbl_803FB750[58] = {
     &fn_801C0258, &fn_801BD9DC, &fn_801BDD0C, &fn_800F02E4,
     &fn_800F054C, 0
 };
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/sdata2_805725B0.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_80572718 = 150.0f;  /* 0x80572718 */
+const f32 lbl_8057271C = -1.0f;  /* 0x8057271C */
+const f32 lbl_80572720 = 0.0f;  /* 0x80572720 */
+const f32 lbl_80572724 = 10.0f;  /* 0x80572724 */
+const f32 lbl_80572728 = 40.0f;  /* 0x80572728 */
+const f32 lbl_8057272C = 3.0f;  /* 0x8057272C */
+const f32 lbl_80572730 = 25.0f;  /* 0x80572730 */
+const f32 lbl_80572734 = 30.0f;  /* 0x80572734 */
+const f32 lbl_80572738 = 45.0f;  /* 0x80572738 */
+const f32 lbl_8057273C = 0.125f;  /* 0x8057273C */
+const f32 lbl_80572740 = 90.0f;  /* 0x80572740 */
+const f32 lbl_80572744 = -35.0f;  /* 0x80572744 */
+const f32 lbl_80572748 = 35.0f;  /* 0x80572748 */
+const f32 lbl_8057274C = 125.0f;  /* 0x8057274C */
+const f32 lbl_80572750 = 20.0f;
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/rodata_803BC810.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const UnkVec4_1045 lbl_803BCA30 = { 0.0f, 1.0f, 1.0f, 0.0f };
+const s32 lbl_803BCA40[20] = { 25, 5, 26, 6, 27, 7, 29, 8, 28, 9, 30, 20, 31, 21, 32, 22, 34, 23, 33, 24 };
 #pragma explicit_zero_data reset
 #pragma cplusplus reset

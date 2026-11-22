@@ -1,6 +1,10 @@
 /* Functions from 0x80119E18 to 0x8011A4D4, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #pragma function_align 4
 #include "common.h"
+#pragma cplusplus off
+extern const f32 lbl_805728C8;
+extern const f32 lbl_805728CC;
+#pragma cplusplus reset
 extern u8 lbl_803BCBA0[];
 extern u8 lbl_803BF418[];
 extern u8 lbl_803BF690[];
@@ -4165,7 +4169,6 @@ void * fn_80119F74(void *arg0);
 void *fn_80119F74(void *arg0) {
     M2C_UNK fn_80192BB8(void *);
     
-    extern const f32 lbl_805728C8;
 
     f32 v;
     u8 *p;
@@ -4185,7 +4188,6 @@ void fn_80119FC8(void *arg0);
 #pragma cplusplus reset
 void fn_80119FC8(void *arg0) {
 M2C_UNK fn_8019F2E8();M2C_UNK fn_801B27DC(void*,s32);M2C_UNK fn_801B28A4(s32);M2C_UNK fn_801B2C3C(s32,s32,s32);u32 fn_801B2D10(void*,s32);M2C_UNK fn_801B2D98(s32,s32,s32);M2C_UNK fn_803ABC68(void*);
-extern const f32 lbl_805728C8;extern const f32 lbl_805728CC;
 
     f32 temp_f1;
     f32 var_f1;
@@ -7247,3 +7249,10 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma opt_common_subs reset
 extern f32 lbl_805724C0;
 
+/* data (moved from auto_data/sdata2_805725B0.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_805728C8 = 0.0f;  /* 0x805728C8 */
+const f32 lbl_805728CC = 82.0f;  /* 0x805728CC */
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

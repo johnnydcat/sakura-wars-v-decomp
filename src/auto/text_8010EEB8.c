@@ -1,6 +1,8 @@
 /* Functions from 0x8010EEB8 to 0x8010F954, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #pragma function_align 4
 #include "common.h"
+#pragma cplusplus off
+#pragma cplusplus reset
 extern u8 lbl_803BCBA0[];
 extern u8 lbl_803BF418[];
 extern u8 lbl_803BF690[];
@@ -3373,6 +3375,62 @@ const void * fn_8010EDAC(s32 arg0);
 #pragma push
 #pragma auto_inline off
 s32 fn_8010EE34(s32 arg0);
+/* ---- moved from auto/text_8010C708.c (functions 0x8010EDAC-0x8010EEB8: same original file) ---- */
+
+const void *fn_8010EDAC(s32 arg0) {
+    extern const Entry_803BCC20 lbl_803BCC20[6];
+    extern const u8 lbl_803C4918[];
+    const Entry_803BCC20 *p = (const void *) lbl_803BCC20;
+
+    if (p[0].id == arg0) {
+        return p[0].data;
+    }
+    if (p[1].id == arg0) {
+        return p[1].data;
+    }
+    if (p[2].id == arg0) {
+        return p[2].data;
+    }
+    if (p[3].id == arg0) {
+        return p[3].data;
+    }
+    if (p[4].id == arg0) {
+        return p[4].data;
+    }
+    if (p[5].id == arg0) {
+        return p[5].data;
+    }
+    return lbl_803C4918;
+}
+
+#pragma push
+#pragma auto_inline off
+s32 fn_8010EE34(s32 arg0) {
+    extern const Entry_803BCC20 lbl_803BCC20[6];
+    const Entry_803BCC20 *p = (const void *) lbl_803BCC20;
+
+    if (p[0].id == arg0) {
+        return p[0].val;
+    }
+    if (p[1].id == arg0) {
+        return p[1].val;
+    }
+    if (p[2].id == arg0) {
+        return p[2].val;
+    }
+    if (p[3].id == arg0) {
+        return p[3].val;
+    }
+    if (p[4].id == arg0) {
+        return p[4].val;
+    }
+    if (p[5].id == arg0) {
+        return p[5].val;
+    }
+    return -1;
+}
+#pragma pop
+/* ---- end of moved functions ---- */
 #pragma pop
 
 
@@ -7437,3 +7495,9 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma opt_common_subs reset
 extern f32 lbl_805724C0;
 
+/* data (moved from auto_data/rodata_803BC810.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const Entry_803BCC20 lbl_803BCC20[6] = { { 7004, { 195, 176, 163, 215, 195, 14, 76, 205, 67, 122, 179, 51, 0, 0, 0, 0 }, 92 }, { 7005, { 195, 225, 0, 0, 195, 47, 0, 0, 64, 64, 0, 0, 0, 0, 0, 0 }, 93 }, { 7006, { 194, 254, 143, 92, 195, 89, 40, 246, 67, 164, 192, 0, 0, 0, 0, 0 }, 94 }, { 7001, { 67, 177, 34, 143, 195, 14, 76, 205, 67, 122, 179, 51, 0, 0, 0, 0 }, 89 }, { 7002, { 67, 225, 0, 0, 195, 47, 0, 0, 190, 153, 153, 154, 0, 0, 0, 0 }, 90 }, { 7003, { 66, 239, 46, 20, 195, 89, 40, 246, 67, 166, 47, 92, 0, 0, 0, 0 }, 91 } };
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

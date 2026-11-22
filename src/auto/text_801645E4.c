@@ -2126,3 +2126,10 @@ void *lbl_80403420[8] = {
 };
 #pragma explicit_zero_data reset
 #pragma cplusplus reset
+
+/* data (moved from auto_data/rodata_803C0250.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".rodata") char lbl_803C0888[240] = "[SLG][SlgArmsSprite] CoordinateSprite() error.\000[SLG][SlgArmsSprite] SetupCoordinateText() Double coordinate.\000[SLG][SlgArmsSprite] SetupCoordinatePrim() Double coordinate.\000[SLG][SlgArmsSprite] SetupCoordinateSprite() Double coordinate.";
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

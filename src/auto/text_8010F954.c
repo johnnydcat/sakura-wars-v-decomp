@@ -1,6 +1,15 @@
 /* Functions from 0x8010F954 to 0x80111190, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #pragma function_align 4
 #include "common.h"
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma cplusplus off
+extern const f32 lbl_805727B8;
+extern const f32 lbl_805727BC;
+extern const f32 lbl_805727C0;
+extern const f32 lbl_805727C4;
+extern const f32 lbl_805727C8;
+#pragma cplusplus reset
 
 typedef struct Data803BCB88 {
     s32 v[6];
@@ -3530,8 +3539,6 @@ void fn_8010FE50(void *arg0) {
     extern s32 fn_80188764(void);
     extern void *lbl_8056FF40;
     extern void *lbl_8056FFC8;
-    extern const f32 lbl_805727B8;
-    extern const f32 lbl_805727BC;
     extern const f32 lbl_803BCCB0[];
     f32 v;
     s32 value;
@@ -3716,10 +3723,9 @@ s32 fn_801101E0(s32 arg0, s32 arg1) {
 extern "C" s32 fn_8019F2E8(s32, s32, s32);
 extern "C" void *fn_801102F8(void *arg0, void *arg1, s32 arg2) {
     extern void *lbl_803FBF44[];
-    extern u8 lbl_803BCD28[];
+    extern const u8 lbl_803BCD28[];
     extern s32 lbl_8056FFBC;
     extern M2C_UNK lbl_8056FF88;
-    extern const f32 lbl_805727B8;
     s32 p;
 
     fn_801474CC(arg0, (s32) arg1, 0xA, arg2);
@@ -3746,7 +3752,7 @@ extern "C" void *fn_801102F8(void *arg0, void *arg1, s32 arg2) {
                 M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 0x238), s32 *, 0x5EC),
                 0,
                 M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 0x238), f32 *, 0x5F0));
-    fn_8000ECA8(lbl_803BCD28);
+    fn_8000ECA8(((u8 *)lbl_803BCD28));
     return arg0;
 }
 
@@ -3755,7 +3761,7 @@ extern "C" M2C_UNK fn_801A2FA0(s32,s32);
 #pragma opt_common_subs off
 extern "C" void *fn_80110400(void *arg0,s32 arg1) {
 extern void *lbl_803FBF44[];
-    extern u8 lbl_803BCD28[];
+    extern const u8 lbl_803BCD28[];
     void *g;
     if (arg0!=NULL) {
         M2C_FIELD(arg0,void**,0x10)=((u8 *)lbl_803FBF44);
@@ -3769,7 +3775,7 @@ extern void *lbl_803FBF44[];
         if ((g != NULL ? M2C_FIELD(g,s32*,0xA8) : 0)!=0) {
             fn_801A2FA0((g != NULL ? M2C_FIELD((void *) lbl_8056FF88,s32*,0xA8) : 0),M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0x238),s32*,0x5EC));
         }
-        fn_8000ECA8(lbl_803BCD28+0x20);
+        fn_8000ECA8(((u8 *)lbl_803BCD28)+0x20);
         fn_80147574(arg0,0);
         if (arg1>0) fn_8000D810(arg0);
     }
@@ -4156,20 +4162,7 @@ void fn_80111044(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma cplusplus on
 #pragma dont_inline on
 extern "C" s32 fn_8019F2E8(s32,s32,s32);
-extern "C" void fn_801110B4(s32 arg0) {
-s32 fn_801B4334(s32,s32);
-extern s32 lbl_8056FFBC; extern const s32 lbl_803BCD68[];
-const s32 *p; u32 i; UnkSelectionOwner *obj; s32 found;
-found = fn_8019F2E8(lbl_8056FFBC + 0x64,0x1B58,0);
-if (found != 0) {
-obj = (UnkSelectionOwner *)fn_801B4334(found,0x186A0);
-if (obj != NULL) {
-p = lbl_803BCD68;
-for(i=0;i<6;i++,p++) { obj->selection.v06(*p); }
-if(arg0 != 0) { obj->selection.v03(lbl_803BCD68[(u32)(arg0-1)],1); }
-}
-}
-}
+extern "C" void fn_801110B4(s32 arg0);
 #pragma dont_inline off
 #pragma cplusplus reset
 void * fn_80111190(void *arg0);
@@ -7750,5 +7743,24 @@ void *lbl_803FBFC4[57] = {
     &fn_801C0258, &fn_801BD9DC, &fn_801BDD0C, &fn_800F02E4,
     &fn_800F054C
 };
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/sdata2_805725B0.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_805727B8 = 0.0f;  /* 0x805727B8 */
+const f32 lbl_805727BC = 60.0f;  /* 0x805727BC */
+const f32 lbl_805727C0 = 70.0f;  /* 0x805727C0 */
+const f32 lbl_805727C4 = 10.0f;  /* 0x805727C4 */
+const f32 lbl_805727C8 = 30.0f;
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/rodata_803BC810.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_803BCCB0[30] = { 40.0f, 210.476f, 0.0f, 508.134f, 0.0f, 8.0f, -210.476f, 0.0f, 508.134f, 0.0f, 10.0f, 508.134f, 0.0f, 210.476f, 0.0f, 10.0f, -508.134f, 0.0f, 210.476f, 0.0f, 10.0f, 508.134f, 0.0f, -210.476f, 0.0f, 13.0f, -508.134f, 0.0f, -210.476f, 0.0f };
+const u8 lbl_803BCD28[64] = "[SLG][Think] Start God explode.\000[SLG][Think] End God explode.";
 #pragma explicit_zero_data reset
 #pragma cplusplus reset

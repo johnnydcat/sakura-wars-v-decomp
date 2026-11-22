@@ -1,6 +1,14 @@
 /* Functions from 0x8011A4D4 to 0x8011B450, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #pragma function_align 4
 #include "common.h"
+#pragma cplusplus off
+extern const f32 lbl_805728D0;
+extern const f32 lbl_805728D4;
+extern const f32 lbl_805728D8;
+extern const f32 lbl_805728DC;
+extern const f32 lbl_805728E0;
+extern const f32 lbl_805728E4;
+#pragma cplusplus reset
 extern u8 lbl_803BCBA0[];
 extern u8 lbl_803BF418[];
 extern u8 lbl_803BF690[];
@@ -277,7 +285,6 @@ extern const f32 lbl_80572EB8;
 
 
 
-extern const f32 lbl_805728D0;
 
 s32 fn_801CC084(s32);
 static inline BOOL IsTypeCategory(s32 type, s32 category) {
@@ -4074,9 +4081,6 @@ void *fn_8011A4D4(void *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5
     M2C_UNK fn_803A11D0(f32 *, f32 *, s32);
     void fn_803A12B0(void *, void *, f32);
     
-    extern const f32 lbl_805728D4;
-    extern const f32 lbl_805728D8;
-    extern const f32 lbl_805728DC;
     Vec4f_ED64 sp38, sp28, sp18, sp8;
     s32 base;
 
@@ -4167,7 +4171,6 @@ extern "C" void fn_8011A698(void *arg0) {
 #pragma opt_propagation off
 extern "C" void fn_8011A72C(void *arg0, void *arg1, s32 arg2) {
     extern s32 lbl_8056FFBC;
-    extern const f32 lbl_805728D4;
     s32 size;
     void *p;
     void *cfg;
@@ -4248,7 +4251,6 @@ extern "C" M2C_UNK fn_8036AF20(s32, s32);
 extern "C" M2C_UNK fn_8036AF3C(s32, f32);
 extern "C" M2C_UNK fn_8011B0BC(void *);
 extern "C" void fn_8011A8CC(void *arg0) {
-    extern const f32 lbl_805728D4;
     u8 *entry;
     void *obj;
     void *p;
@@ -4289,7 +4291,6 @@ extern "C" void fn_8011A8CC(void *arg0) {
 #pragma push
 #pragma global_optimizer off
 extern "C" void fn_8011AA04(void *arg0) {
- extern const f32 lbl_805728D4;
  s32 fn_801B4334(s32,s32);
  M2C_UNK fn_8011AE58(void *);
  M2C_UNK fn_8011B0BC(void *);
@@ -4360,7 +4361,6 @@ void fn_8011ABC0(void *arg0) {
     M2C_UNK fn_8036AF3C(s32, f32);
     f32 fn_8036AF70(void *);
     extern void *lbl_8056FFC8;
-    extern const f32 lbl_805728D0;    extern const f32 lbl_805728D4;    extern const f32 lbl_805728E0;
     f32 var_f2;
     f32 var_f1;
     void *entry;
@@ -4466,7 +4466,6 @@ M2C_UNK fn_801B3A84(s32,s32);
 void *fn_801B3700(void *,s32,s32,s32);
 M2C_UNK fn_801C19C8();
 M2C_UNK fn_801A5B18(void *,s32,s32,s32,s32,f32);
-extern const f32 lbl_805728D4;
 f32 matrix[12];
 UnkVec4_1045 copy;
 s32 angles[4];
@@ -4499,7 +4498,6 @@ void fn_8011AFD0(void *arg0, f32 arg1);
 void fn_8011AFD0(void *arg0, f32 arg1) {
     M2C_UNK fn_801C8D28(void *);
     f32 fn_8039E128(f32);
-    extern f32 lbl_805728E4;
     void *p;
     f32 r;
     f32 y;
@@ -7443,3 +7441,14 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma opt_common_subs reset
 extern f32 lbl_805724C0;
 
+/* data (moved from auto_data/sdata2_805725B0.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_805728D0 = 1.0f;  /* 0x805728D0 */
+const f32 lbl_805728D4 = 0.0f;  /* 0x805728D4 */
+const f32 lbl_805728D8 = -1.0f;  /* 0x805728D8 */
+const f32 lbl_805728DC = 0.5f;  /* 0x805728DC */
+const f32 lbl_805728E0 = 1.5f;  /* 0x805728E0 */
+const f32 lbl_805728E4 = 2.0f;  /* 0x805728E4 */
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

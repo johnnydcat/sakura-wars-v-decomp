@@ -6723,100 +6723,13 @@ static inline void *GetFF88Field80(void) {
 #pragma cplusplus off
 void fn_8013F7CC(void);
 #pragma cplusplus reset
-void fn_8013F7CC(void) {
-    s32 fn_8019F2E8();
-    void fn_8039E528();
-    M2C_UNK fn_8039E544(void *, void *);
-    f32 fn_80381560(s32);
-    s32 fn_80381544(f32);
-    void fn_8013F95C(void);
-    extern void *lbl_8056FF68;
-    extern s32 lbl_8056FFBC;
-    extern s32 lbl_8056FF6C;
-    extern const f32 lbl_80572E98, lbl_80572E9C;
-    struct { s32 a; f32 b; } buf;
-    u32 index;
-    void *list;
-    void *p;
-    void *cur;
-    u32 slot;
-    s32 n;
-    s32 diff;
-    f32 value;
-    f32 temp_f31;
-    s32 result;
-
-    if (GetFF88Field80() != NULL) {
-        cur = GetFF88Field80();
-        index = M2C_FIELD(lbl_8056FF68, u32 *, (M2C_FIELD(lbl_8056FF68, s32 *, 8) + 0xB0) * 4) & 0xF;
-        if (index >= (u32) M2C_FIELD(cur, u32 *, 0x80)) {
-            slot = 0;
-        } else {
-            list = M2C_FIELD(cur, void **, 0x84);
-            if (list != NULL) {
-                slot = M2C_FIELD(list, s32 *, index * 4);
-            } else {
-                slot = 0;
-            }
-        }
-        if (slot != 0) {
-            p = (void *) fn_8019F2E8(lbl_8056FFBC + 0x64, 0x4E3A, 0);
-            if (p != NULL) {
-                diff = M2C_FIELD(lbl_8056FF68, s32 *, 0x244) - M2C_FIELD(p, s32 *, 0x9C);
-                n = diff + 1;
-                fn_8039E528(&buf.a, slot, diff, M2C_FIELD(p, s32 *, 0x9C));
-                if (n <= 0) {
-                    buf.b = lbl_80572E98;
-                } else {
-                    temp_f31 = fn_80381560(M2C_FIELD(lbl_8056FF68, s32 *, 0x240));
-                    value = temp_f31 + (lbl_80572E98 - temp_f31) / fn_80381560(n);
-                    buf.b = value;
-                    if (value > lbl_80572E9C) {
-                        value = lbl_80572E9C;
-                    }
-                    if (value < lbl_80572E98) {
-                        value = lbl_80572E98;
-                    }
-                    buf.b = value;
-                }
-                fn_8039E544((void *) slot, &buf.a);
-                result = fn_80381544(buf.b);
-                if (lbl_8056FF6C == 0) {
-                    M2C_FIELD(lbl_8056FF68, s32 *, 0x240) = result;
-                }
-                fn_8013F95C();
-            }
-        }
-    }
-}
+void fn_8013F7CC(void);
 #pragma opt_common_subs reset
 
 #pragma cplusplus off
 void fn_8013F95C(void);
 #pragma cplusplus reset
-void fn_8013F95C(void) {
-    M2C_UNK fn_8018645C(void *, s32);
-    M2C_UNK fn_80186504(void *, s32);
-    extern s32 lbl_8056FF88;
-    extern void *lbl_8056FF68;
-    void *p;
-    s32 v;
-
-    p = lbl_8056FF88 != 0 ? M2C_FIELD(lbl_8056FF88, void **, 0x80) : NULL;
-    if (p != NULL) {
-        v = M2C_FIELD(lbl_8056FF68, s32 *, 0x240);
-        fn_80186504(p, 0);
-        fn_80186504(p, 1);
-        fn_80186504(p, 2);
-        if (v > 0) {
-            fn_8018645C(p, 0);
-        } else if (v > -3000) {
-            fn_8018645C(p, 1);
-        } else {
-            fn_8018645C(p, 2);
-        }
-    }
-}
+void fn_8013F95C(void);
 
 void * fn_8013FA10(void *arg0);
 

@@ -1,6 +1,10 @@
 /* Functions from 0x80111B10 to 0x801125B8, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #pragma function_align 4
 #include "common.h"
+#pragma cplusplus off
+extern const f32 lbl_805727E0;
+extern const f32 lbl_805727E4;
+#pragma cplusplus reset
 extern u8 lbl_803BCBA0[];
 extern u8 lbl_803BF418[];
 extern u8 lbl_803BF690[];
@@ -3828,7 +3832,6 @@ void * fn_80112058(void *arg0);
 #pragma cplusplus reset
 void *fn_80112058(void *arg0) {
  M2C_UNK fn_8018C9F0(void *);
- extern const f32 lbl_805727E0;
  struct { void **p; } items;
  struct { s32 n; } count;
  u32 i;
@@ -3854,7 +3857,6 @@ void *fn_80112058(void *arg0) {
 void fn_8011225C(void *arg0);
 #pragma cplusplus reset
 void fn_8011225C(void *arg0) {
- extern const f32 lbl_805727E0; extern const f32 lbl_805727E4;
  u32 fn_801B2D10(void *, s32);
  M2C_UNK fn_801C0370(s32);
  M2C_UNK fn_8036AEF4(s32, s32);
@@ -3892,7 +3894,6 @@ M2C_UNK fn_80112374(void *arg0, s32 arg1) {
     M2C_UNK fn_801B3040(void *, s32, s32);
     s32 fn_801B4334(s32, s32);
     void *fn_801B437C(s32);
-    extern const f32 lbl_805727E0;
 
     if (arg1 == 0x2C) {
         fn_801B4334(M2C_FIELD(arg0, s32 *, 0x4C), 0x16);
@@ -7376,3 +7377,10 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma opt_common_subs reset
 extern f32 lbl_805724C0;
 
+/* data (moved from auto_data/sdata2_805725B0.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_805727E0 = 0.0f;  /* 0x805727E0 */
+const f32 lbl_805727E4 = 320.0f;  /* 0x805727E4 */
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

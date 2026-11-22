@@ -1,6 +1,12 @@
 /* Functions from 0x801195C4 to 0x80119E18, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #pragma function_align 4
 #include "common.h"
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma cplusplus off
+extern const f32 lbl_805728C0;
+extern const f32 lbl_805728C4;
+#pragma cplusplus reset
 extern u8 lbl_803BCBA0[];
 extern u8 lbl_803BF418[];
 extern u8 lbl_803BF690[];
@@ -4239,21 +4245,21 @@ void fn_8011988C(void *arg0) {
 #pragma cplusplus off
 void fn_80119944(void *arg0, s32 arg1);
 #pragma cplusplus reset
+/* fn_80119944's table types (file scope: its tables are defined at the end of the file) */
+typedef struct Vec4f {
+    f32 x, y, z, w;
+} Vec4f;
+typedef struct F5 {
+    f32 v[5];
+} F5;
+typedef struct V5 {
+    Vec4f v[5];
+} V5;
 void fn_80119944(void *arg0, s32 arg1) {
-    typedef struct Vec4f {
-        f32 x, y, z, w;
-    } Vec4f;
-    typedef struct F5 {
-        f32 v[5];
-    } F5;
-    typedef struct V5 {
-        Vec4f v[5];
-    } V5;
     extern const F5 lbl_803BD028;
     extern const V5 lbl_803BD040;
     extern M2C_UNK lbl_8056FF88;
     extern s32 lbl_8056FFBC;
-    extern const f32 lbl_805728C0;
     M2C_UNK fn_801AF97C(void *, s32);
     M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
     M2C_UNK fn_8039EBFC(void *, void *, s32);
@@ -4310,7 +4316,6 @@ void * fn_80119B14(void *arg0);
 void *fn_80119B14(void *arg0) {
     M2C_UNK fn_80192BB8(void *);
     
-    extern const f32 lbl_805728C0;
 
     f32 v;
     u8 *p;
@@ -4333,8 +4338,6 @@ void fn_80119B6C(void *arg0) {
     M2C_UNK fn_801B2D98(s32, s32, s32);
     M2C_UNK fn_803ABC68(void *);
     extern void *lbl_8056FFC8;
-    extern const f32 lbl_805728C0;
-    extern const f32 lbl_805728C4;
     f32 var_f1;
     void *obj;
 
@@ -7339,3 +7342,18 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma opt_common_subs reset
 extern f32 lbl_805724C0;
 
+/* data (moved from auto_data/sdata2_805725B0.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_805728C0 = 0.0f;  /* 0x805728C0 */
+const f32 lbl_805728C4 = 90.0f;  /* 0x805728C4 */
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/rodata_803BC810.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const F5 lbl_803BD028 = { { 60.0f, 116.0f, 158.0f, 219.0f, 315.0f } };
+const V5 lbl_803BD040 = { { { 0.0f, 560.0f, 770.0f, 0.0f }, { 280.0f, 540.0f, 640.0f, 0.0f }, { -225.0f, 550.0f, 690.0f, 0.0f }, { -85.0f, 575.0f, 650.0f, 0.0f }, { 135.0f, 580.0f, 700.0f, 0.0f } } };
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

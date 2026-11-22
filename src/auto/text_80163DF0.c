@@ -1,5 +1,7 @@
 /* Functions from 0x80163DF0 to 0x801645E4, a part of text_80161938.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#pragma cplusplus off
+#pragma cplusplus reset
 #include "stdarg.h"
 
 extern const char lbl_803C0CA8[];
@@ -1811,5 +1813,12 @@ void *lbl_804033D0[20] = {
 #pragma explicit_zero_data on
 const f32 lbl_80573150 = 100.0f;
 const f32 lbl_80573154 = 0.0f;
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/rodata_803C0250.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const char lbl_803C0808[128] = "[Slg] SlgArmsSmallNCCreateInst() There is no small nc material.(name=%s)\000[Error][SLG][SmallNC] Failed sprite resource load.";
 #pragma explicit_zero_data reset
 #pragma cplusplus reset

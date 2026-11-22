@@ -1,6 +1,24 @@
 /* Functions from 0x80116D8C to 0x801180C4, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #pragma function_align 4
 #include "common.h"
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma cplusplus off
+extern const f32 lbl_80572878;
+extern const f32 lbl_8057287C;
+extern const f32 lbl_80572880;
+extern const f32 lbl_80572884;
+extern const f32 lbl_80572888;
+extern const f32 lbl_8057288C;
+extern const f32 lbl_80572890;
+extern const f32 lbl_80572894;
+extern const f32 lbl_80572898;
+extern const f32 lbl_8057289C;
+extern const f32 lbl_805728A0;
+extern const f32 lbl_805728A4;
+extern const f32 lbl_805728A8;
+extern const f32 lbl_805728AC;
+#pragma cplusplus reset
 extern u8 lbl_803BCBA0[];
 extern u8 lbl_803BF418[];
 extern u8 lbl_803BF690[];
@@ -297,7 +315,6 @@ f32 fn_8036AF70(void *);
 s32 fn_80188764(void);
 void fn_801BFED8(void *, s16);
 
-extern const f32 lbl_80572878;extern const f32 lbl_8057287C;extern const f32 lbl_80572880;extern const f32 lbl_80572884;
 extern f32 lbl_805724C0;
 extern const f32 lbl_80572CCC;extern const f32 lbl_80572CDC;
 
@@ -3997,10 +4014,6 @@ M2C_UNK fn_80117164(void *arg0) {
     M2C_UNK fn_8039E28C();
     void fn_8039E9C0(void *, void *, s32);
     M2C_UNK fn_801CAC58();
-    extern f32 lbl_80572888;
-    extern f32 lbl_8057288C;
-    extern f32 lbl_80572890;
-    extern f32 lbl_80572894;
     f32 local[4];
     void *p;
     void *h;
@@ -4066,7 +4079,6 @@ void * fn_801173A0(void *arg0);
 void *fn_801173A0(void *arg0) {
     M2C_UNK fn_80192BB8(void *);
     
-    extern const f32 lbl_8057287C;
 
     f32 v;
     u8 *p;
@@ -4091,7 +4103,6 @@ void fn_801173F8(void *arg0) {
     M2C_UNK fn_8039E270(void *, void *);
     M2C_UNK fn_801B2D98(s32, s32, s32);
     extern void *lbl_8056FFC8;
-    extern const f32 lbl_80572898;
     void *p;
     void *obj;
     void *node;
@@ -4148,8 +4159,6 @@ void *fn_80117560(void *arg0) {
     extern const Vec4 lbl_803BD008;
     extern const Vec4 lbl_803BD018;
     extern M2C_UNK lbl_8056FF88;
-    extern f32 lbl_80572888;    extern f32 lbl_8057288C;    extern f32 lbl_80572890;    extern f32 lbl_80572894;
-    extern const f32 lbl_8057289C;    extern const f32 lbl_805728A0;    extern const f32 lbl_805728A4;    extern const f32 lbl_805728A8;
     f32 m[9];
     Vec4 q;
     Vec4 res;
@@ -4253,7 +4262,6 @@ void fn_80117888(void *arg0) {
     M2C_UNK fn_801B3040(void *, s32, s32);
     M2C_UNK fn_801B3A84(s32, s32);
     s32 fn_8019F284(s32, s32);
-    extern const f32 lbl_805728AC;
     void *a;
     void *b;
     s32 flag;
@@ -7604,3 +7612,30 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma opt_common_subs reset
 extern f32 lbl_805724C0;
 
+/* data (moved from auto_data/sdata2_805725B0.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_80572878 = -0.709999979f;  /* 0x80572878 */
+const f32 lbl_8057287C = 0.0f;  /* 0x8057287C */
+const f32 lbl_80572880 = 0.709999979f;  /* 0x80572880 */
+const f32 lbl_80572884 = 1.0f;  /* 0x80572884 */
+const f32 lbl_80572888 = -0.899999976f;  /* 0x80572888 */
+const f32 lbl_8057288C = -0.100000001f;  /* 0x8057288C */
+const f32 lbl_80572890 = 0.100000001f;  /* 0x80572890 */
+const f32 lbl_80572894 = 0.899999976f;  /* 0x80572894 */
+const f32 lbl_80572898 = 90.0f;  /* 0x80572898 */
+const f32 lbl_8057289C = 12.5f;  /* 0x8057289C */
+const f32 lbl_805728A0 = 28.0f;  /* 0x805728A0 */
+const f32 lbl_805728A4 = 40.0f;  /* 0x805728A4 */
+const f32 lbl_805728A8 = 3.0f;  /* 0x805728A8 */
+const f32 lbl_805728AC = 54.0f;  /* 0x805728AC */
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/rodata_803BC810.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const Vec4 lbl_803BD008 = { 0.0f, -700.0f, 440.0f, 0.0f };
+const Vec4 lbl_803BD018 = { 0.0f, 0.0f, 1.0f, 0.0f };
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

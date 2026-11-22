@@ -1,5 +1,7 @@
 /* Functions from 0x80161938 to 0x80163DF0, a part of text_80161938.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#pragma cplusplus off
+#pragma cplusplus reset
 typedef struct { s32 v; } W80162FC8; static inline W80162FC8 Zero80162FC8(void) { W80162FC8 w; w.v = 0; return w; }
 #include "stdarg.h"
 
@@ -390,7 +392,7 @@ void *fn_80161948(void *arg0) {
  void *fn_8001787C(s32);void *fn_80147DFC(void*,void*,void*);
  void fn_8014BD4C(void*);void fn_80186400(void*,f32,f32);void fn_801C3994(void*,f32,f32);
  void fn_801CBF44(void*);s32 fn_801CC6C0(s32);s32 fn_801CC724(s32);
- extern void *lbl_80403380[];extern char lbl_803C0790[];
+ extern void *lbl_80403380[];extern const char lbl_803C0790[];
  extern const f32 lbl_80573120; extern const f32 lbl_80573124;
  extern void *lbl_8056FF68;
  void *entry; s32 id,off; u32 count,i; s32 type,zero; void *obj,*p,*mgr;
@@ -433,10 +435,10 @@ void *fn_80161948(void *arg0) {
  if(p)fn_80186400(mgr?M2C_FIELD(lbl_8056FF88,void**,0x80):NULL,lbl_80573120,lbl_80573124);
  mgr=lbl_8056FF88;p=mgr?M2C_FIELD(mgr,void**,0x88):NULL;
  if(p)fn_801C3994(mgr?M2C_FIELD(lbl_8056FF88,void**,0x88):NULL,lbl_80573120,lbl_80573124);
- fn_8000ECA8(lbl_803C0790);return arg0;
+ fn_8000ECA8(((char *)lbl_803C0790));return arg0;
  }
  M2C_FIELD(arg0,u32*,4)|=0x40000000;
- fn_8000ED4C(lbl_803C0790+0x22);
+ fn_8000ED4C(((char *)lbl_803C0790)+0x22);
  return arg0;
 }
 #pragma opt_common_subs reset
@@ -461,7 +463,7 @@ void fn_80161C18(void *arg0) {
  void fn_80186400(void*,f32,f32); void fn_801C3994(void*,f32,f32); void fn_8019CE94(void*,f32,f32);
  void fn_801CBFB4(void*); s32 fn_801CC724(s32); s32 fn_801CC6C0(s32);
  extern const f32 lbl_80573120; extern const f32 lbl_80573128; extern const f32 lbl_8057312C;
- extern char lbl_803C0790[];
+ extern const char lbl_803C0790[];
  void *p; void *entry; s32 offset; u32 n,i; void *mgr,*mgr2; s32 sub80,sub88; s32 id,type;
  mgr=lbl_8056FF88;sub80=mgr?M2C_FIELD(mgr,s32*,0x80):0;
  if(sub80) fn_80186400(mgr?M2C_FIELD(lbl_8056FF88,void**,0x80):NULL,lbl_80573128,lbl_8057312C);
@@ -495,7 +497,7 @@ void fn_80161C18(void *arg0) {
  }
  if(id==0x4E21 && M2C_FIELD(arg0,u32*,0x1C8)==3) M2C_FIELD(entry,u32*,0xB4)&=~4;
  }}
- fn_8000ECA8(lbl_803C0790+0x56);
+ fn_8000ECA8(((char *)lbl_803C0790)+0x56);
  M2C_FIELD(arg0,u32*,0x18)|=0x80000000;
 }
 
@@ -783,7 +785,7 @@ s32 fn_8016281C(void *arg0) {
     s32 fn_801CC724(s32);
     s32 fn_801CC804(s32);
     s32 fn_8019F8C0(void *);
-    extern u32 lbl_803C0780[];
+    extern const u32 lbl_803C0780[];
     s32 res0;
     s32 i;
     s32 res;
@@ -809,7 +811,7 @@ s32 fn_8016281C(void *arg0) {
     {
         u8 *q;
         u32 *ids;
-        for (q = arg0, ids = lbl_803C0780, i = 0; i < 4; i++, q += 4, ids++) {
+        for (q = arg0, ids = ((u32 *)lbl_803C0780), i = 0; i < 4; i++, q += 4, ids++) {
             p = fn_8001787C(0x4C);
             if (p != NULL) {
                 p = fn_8014796C(p, arg0);
@@ -2409,5 +2411,13 @@ const f32 lbl_8057313C = 0.19999999f;
 const f32 lbl_80573140 = -0.5f;
 const f32 lbl_80573144 = 23.0f;
 const f32 lbl_80573148 = -22.0f;
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/rodata_803C0250.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const u32 lbl_803C0780[4] = { 0, 1, 2, 0xF };
+const char lbl_803C0790[120] = "[SLG][ArmsSituation] Initialized.\000[Error][SLG][ArmsSituation] Fail in initialization.\000[SLG][ArmsSituation] Release.";
 #pragma explicit_zero_data reset
 #pragma cplusplus reset

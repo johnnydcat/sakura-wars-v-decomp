@@ -1,6 +1,12 @@
 /* Functions from 0x801180C4 to 0x801195C4, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #pragma function_align 4
 #include "common.h"
+#pragma cplusplus off
+extern const f32 lbl_805728B0;
+extern const f32 lbl_805728B4;
+extern const f32 lbl_805728B8;
+extern const f32 lbl_805728BC;
+#pragma cplusplus reset
 extern u8 lbl_803BCBA0[];
 extern u8 lbl_803BF418[];
 extern u8 lbl_803BF690[];
@@ -4195,7 +4201,6 @@ void fn_801188CC(void *arg0, s32 arg1) {
 M2C_UNK fn_801C0370(s32);
 M2C_UNK fn_803A11D0(f32 *, f32 *, s32);
 extern s32 lbl_8056FFBC;
-extern const f32 lbl_805728B0;extern const f32 lbl_805728B4;extern const f32 lbl_805728B8;extern const f32 lbl_805728BC;
 f32 q[4]; void *self; s32 zero; void *p;
 self=arg0;
 if (arg1==0x2C) {
@@ -4301,7 +4306,6 @@ void *fn_80118B5C(void *arg0) {
     
     extern s32 lbl_8056FFBC;
     extern s32 lbl_8056FF88;
-    extern const f32 lbl_805728B0;    extern const f32 lbl_805728BC;
     s32 list[8];
     s32 sel[2];
     f32 vec[4];
@@ -7768,3 +7772,12 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma opt_common_subs reset
 extern f32 lbl_805724C0;
 
+/* data (moved from auto_data/sdata2_805725B0.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_805728B0 = 0.0f;  /* 0x805728B0 */
+const f32 lbl_805728B4 = 750.0f;  /* 0x805728B4 */
+const f32 lbl_805728B8 = 650.0f;  /* 0x805728B8 */
+const f32 lbl_805728BC = 1.0f;  /* 0x805728BC */
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

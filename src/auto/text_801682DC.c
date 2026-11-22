@@ -1,5 +1,7 @@
 /* Functions from 0x801682DC to 0x80168DAC, a part of text_80161938.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#pragma cplusplus off
+#pragma cplusplus reset
 #include "stdarg.h"
 
 extern const char lbl_803C0CA8[];
@@ -912,13 +914,13 @@ s32 fn_800BC29C(void *,s32,s32);
 s32 fn_800BC65C(void *,s32,s32);
 s32 fn_800B071C(void *,s32);
 s32 fn_800B0A58(void *,s32,s32,s32);
-extern char lbl_803C0B80[];
+extern const char lbl_803C0B80[];
 s32 tmp[2]; s32 result; s32 resource;
-if(arg1==0)return fn_80168760(arg0,lbl_803C0B80);
+if(arg1==0)return fn_80168760(arg0,((char *)lbl_803C0B80));
 resource=arg1;
 fn_800B9C4C(arg0);
-if(fn_800BC29C(arg0,resource,arg2)==0)return fn_80168760(arg0,lbl_803C0B80+0x21);
-if(fn_800BC65C(arg0,resource,arg2)==0)return fn_80168760(arg0,lbl_803C0B80+0x54);
+if(fn_800BC29C(arg0,resource,arg2)==0)return fn_80168760(arg0,((char *)lbl_803C0B80)+0x21);
+if(fn_800BC65C(arg0,resource,arg2)==0)return fn_80168760(arg0,((char *)lbl_803C0B80)+0x54);
 M2C_FIELD(arg0,s32*,0xCC)=arg2;
 M2C_FIELD(arg0,f32*,0xA8)=M2C_FIELD(arg0,f32*,0x24);
 M2C_FIELD(arg0,f32*,0xAC)=M2C_FIELD(arg0,f32*,0x28);
@@ -1865,5 +1867,13 @@ void *lbl_80403530[20] = {
     &fn_803ABC88, &fn_80168898, 0, 0,
     &fn_80168DA4, &fn_8019A3D0, &fn_800F0240, 0
 };
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/rodata_803C0250.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const char lbl_803C0B80[136] = "[SLG][SlgArmsText] pCnk is NULL.\000[SLG][SlgArmsText] GnuTextGtpaInitParam it failed.\000[SLG][SlgArmsText] GnuTextGtpaPrint it failed.";
+const char lbl_803C0C08[112] = "[Error][SLG][BS1] File size is over memory\000[SLG][BS1 ] Load BS1 completed.\000[Error][SLG][BS1 ] Load BS1 failed.";
 #pragma explicit_zero_data reset
 #pragma cplusplus reset

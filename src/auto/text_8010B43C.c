@@ -1,6 +1,19 @@
 /* Functions from 0x8010B43C to 0x8010C708, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #pragma function_align 4
 #include "common.h"
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma cplusplus off
+extern const f32 lbl_80572758;
+extern const f32 lbl_8057275C;
+extern const f32 lbl_80572760;
+extern const f32 lbl_80572764;
+extern const f32 lbl_80572768;
+extern const f32 lbl_8057276C;
+extern const f32 lbl_80572770;
+extern const f32 lbl_80572774;
+extern const f32 lbl_80572778;
+#pragma cplusplus reset
 extern u8 lbl_803BCBA0[];
 extern u8 lbl_803BF418[];
 extern u8 lbl_803BF690[];
@@ -3174,7 +3187,6 @@ void fn_8010B5F4(void *arg0, s32 arg1) {
     M2C_UNK fn_801AF86C(s32, s32, s32, f32);
     extern s32 lbl_8056FFBC;
     extern void *lbl_8056FF68;
-    extern const f32 lbl_80572758;
     void *obj;
     void *dst;
     void *src;
@@ -3470,7 +3482,6 @@ void fn_8010BD14(void *arg0) {
     M2C_UNK fn_801AF97C(void *, s32);
     M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
     extern s32 lbl_8056FFBC;
-    extern const f32 lbl_80572758;    extern const f32 lbl_8057275C;    extern const f32 lbl_80572760;    extern const f32 lbl_80572764;    extern const f32 lbl_80572768;    extern const f32 lbl_8057276C;    extern const f32 lbl_80572770;
     u32 count;
     s32 j;
     void *item;
@@ -3549,7 +3560,6 @@ void *fn_8010BEE0(void *arg0) {
 extern "C" M2C_UNK fn_8010C0B4(void *);
 extern "C" M2C_UNK fn_801A5B18(void *, s32, s32, s32, s32, f32);
 extern "C" void fn_8010BF38(void *arg0) {
-    extern const f32 lbl_80572758;
 
     fn_8010C0B4(arg0);
     M2C_FIELD(arg0, ActorVt **, 0x4C)->v45(0x19);
@@ -3563,7 +3573,6 @@ void fn_8010BFAC(void *arg0);
 #pragma cplusplus reset
 void fn_8010BFAC(void *arg0) {
     M2C_UNK fn_8010C0B4(void *);
-    extern const f32 lbl_80572774;
 
     fn_8018CEA4();
     if (!(M2C_FIELD(arg0, s32 *, 4) & 0x40000000) && !(M2C_FIELD(arg0, f32 *, 0x64) < lbl_80572774)) {
@@ -3578,7 +3587,6 @@ extern "C" M2C_UNK fn_801B3BDC(s32);
 extern "C" s32 fn_801B4334(s32, s32);
 extern "C" M2C_UNK fn_8039E270(void *, void *);
 extern "C" void fn_8010BFFC(void *arg0, s32 arg1) {
-    extern const f32 lbl_80572778;
     void *temp_r31;
     void *temp_r30;
 
@@ -3674,7 +3682,6 @@ extern "C" void fn_8010C2CC(void *arg0) {
     M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
     M2C_UNK fn_801B3688(s32,s32);
     extern s32 lbl_8056FF88;    extern s32 lbl_8056FFBC;
-    extern const f32 lbl_80572758;
     void *obj;
     void *owner;
     f32 angle;
@@ -7720,3 +7727,24 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma opt_common_subs reset
 extern f32 lbl_805724C0;
 
+/* data (moved from auto_data/sdata2_805725B0.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_80572758 = 0.0f;  /* 0x80572758 */
+const f32 lbl_8057275C = 8.0f;  /* 0x8057275C */
+const f32 lbl_80572760 = 20.0f;  /* 0x80572760 */
+const f32 lbl_80572764 = 4.0f;  /* 0x80572764 */
+const f32 lbl_80572768 = 16.0f;  /* 0x80572768 */
+const f32 lbl_8057276C = 0.125f;  /* 0x8057276C */
+const f32 lbl_80572770 = 40.0f;  /* 0x80572770 */
+const f32 lbl_80572774 = 108.0f;  /* 0x80572774 */
+const f32 lbl_80572778 = 150.0f;
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/rodata_803BC810.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const char lbl_803BCA90[152] = "[SLG][Unit] Yubirobo SuspendChar() Error. Unit:%d\000[SLG][Unit] Yubirobo ResumeChar() Unit Error. Unit:%d\000[SLG][Unit] Yubirobo ResumeChar() Flag Error.";
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

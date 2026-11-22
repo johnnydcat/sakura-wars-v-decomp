@@ -1,6 +1,8 @@
 /* Functions from 0x801836DC to 0x8018507C, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #pragma function_align 4
 #include "common.h"
+#pragma cplusplus off
+#pragma cplusplus reset
 
 typedef struct A801A3494 { u32 tag; u32 flags; u8 pad08[8]; void *vt; u8 pad14[0x20]; void *sub; u8 pad38[0x200]; s32 unk238; u8 pad23C[0x290]; void **table; u32 count; } A801A3494;
 typedef struct B801A3494 { u8 pad[0x4C]; u32 count; u8 *entries; } B801A3494;
@@ -1286,15 +1288,9 @@ void fn_801BE33C();
 void fn_8019EF7C();
 
 
-void fn_801836DC(s32 arg0) {
-    M2C_UNK fn_801831A8(s32);
-    fn_801831A8(arg0 - 4);
-}
+void fn_801836DC(s32 arg0);
 
-void fn_801836E4(s32 arg0) {
-    M2C_UNK fn_801830B4(s32);
-    fn_801830B4(arg0 - 0x2C0);
-}
+void fn_801836E4(s32 arg0);
 
 #pragma global_optimizer on
 #pragma opt_common_subs off
@@ -2038,13 +2034,13 @@ s32 fn_80184C40(void *arg0, s32 arg1) {
  s32 fn_8037D1B4(void *, s32, s32, s32);
  s32 fn_8037D2CC(s32, s32, s32);
  extern const char lbl_803C1FE0[];
- extern s32 lbl_803C1F40[];
+ extern const s32 lbl_803C1F40[];
  extern void *lbl_8056FF94;
  extern s32 lbl_8056FFA0;
  s32 *e;
  void *p;
  if (M2C_FIELD(arg0,void **,0x58) == 0) return 0;
- e = (s32 *)((u8 *)lbl_803C1F40 + arg1*0x28);
+ e = (s32 *)((u8 *)((s32 *)lbl_803C1F40) + arg1*0x28);
  if (e[0]) {
   s32 n = 0;
   if (e[0] == 2) n = e[1];
@@ -6599,5 +6595,13 @@ void *lbl_80405078[20] = {
 #pragma explicit_zero_data on
 const f32 lbl_805732F0 = 1.0f;
 const f32 lbl_805732F4 = 0.0f;
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/rodata_803C0250.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const s32 lbl_803C1F40[40] = { 2, 1048576, 1, -1, 2, 2097152, 2, 1048576, 3, -1, 2, 1048576, 1, -1, 2, 1048576, 2, 2097152, 3, -1, 2, 1048576, 1, -1, 2, 1048576, 2, 524288, 3, -1, 2, 1048576, 1, -1, 2, 2097152, 2, 524288, 3, -1 };
+const char lbl_803C1FE0[216] = "[SLG][Event] Initialized.\000[Error][SLG][Event] Fail in initialization.\000[SLG][Event] Release.\000main\000[SLG][Event] Cannot allocate HyObj large memory for abr.\000[SLG][Event] Cannot allocate HyTex large memory for abr.";
 #pragma explicit_zero_data reset
 #pragma cplusplus reset

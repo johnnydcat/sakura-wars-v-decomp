@@ -1,5 +1,7 @@
 /* Functions from 0x8015EFD8 to 0x801617AC, found by decomp-toolkit. */
 #include "common.h"
+#pragma cplusplus off
+#pragma cplusplus reset
 typedef struct { u8 v[616]; } UIInitTable;
 typedef struct { u8 v[0x118]; } UIInitPart0;
 typedef struct { u8 t0[0x118]; u8 t1[0xA8]; u8 t2[0x70]; u8 t3[0x38]; } UIInitTableParts;
@@ -99,15 +101,9 @@ extern "C" const char lbl_803C0628[];
 extern void *lbl_80403330[];
 
 
-void fn_8015EFD8(s32 arg0) {
-    M2C_UNK fn_8015D730(s32);
-    fn_8015D730(arg0 - 0x34);
-}
+void fn_8015EFD8(s32 arg0);
 
-void fn_8015EFE0(s32 arg0) {
-    M2C_UNK fn_8015EB88(s32);
-    fn_8015EB88(arg0 - 0x34);
-}
+void fn_8015EFE0(s32 arg0);
 
 void *fn_8015EFE8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_800177E8(void *, s32);
@@ -1105,5 +1101,14 @@ void *lbl_80403330[20] = {
     &fn_803ABC88, &fn_8015FC38, 0, 0,
     &fn_80161938, &fn_8019A3D0, &fn_80161940, &fn_80160178
 };
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/rodata_803C0250.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const char lbl_803C05A0[104] = "[Error][SLG][ArmsRes] Failed sprite resource load.\000[Error][SLG][ArmsRes] Resource create failed.";
+const u32 lbl_803C0608[8] = { 0, 0, 0, 0x41300000, 0x42B00000, 0, 0x42B00000, 0x41300000 };
+const char lbl_803C0628[344] = "[SLG][SlgArmsSimpleWindow] Initialized.\000[SLG][SlgArmsSimpleWindow] Released.\000[SLG][SlgArmsSimpleWindow] _open() error(m_eOpenType=%d).\000[SLG][SlgArmsSimpleWindow] _open() Normal.\000[SLG][SlgArmsSimpleWindow] _open() Special.\000[SLG][SlgArmsSimpleWindow] _open() Coop.\000[SLG][SlgArmsSimpleWindow] _open() Recover.\000[SLG][SlgArmsSimpleWindow] _close().";
 #pragma explicit_zero_data reset
 #pragma cplusplus reset

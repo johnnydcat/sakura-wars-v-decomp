@@ -1,6 +1,16 @@
 /* Functions from 0x801156CC to 0x80115F28, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #pragma function_align 4
 #include "common.h"
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma cplusplus off
+extern const f32 lbl_80572838;
+extern const f32 lbl_8057283C;
+extern const f32 lbl_80572840;
+extern const f32 lbl_80572844;
+extern const f32 lbl_80572848;
+extern const f32 lbl_8057284C;
+#pragma cplusplus reset
 extern u8 lbl_803BCBA0[];
 extern u8 lbl_803BF418[];
 extern u8 lbl_803BF690[];
@@ -3796,7 +3806,6 @@ void * fn_80115808(void *arg0);
 void *fn_80115808(void *arg0) {
     M2C_UNK fn_80192BB8(void *);
     
-    extern const f32 lbl_80572838;
 
     f32 v;
     u8 *p;
@@ -3824,7 +3833,6 @@ s32 fn_801B4334(s32,s32); M2C_UNK fn_8039E28C(void *);
 void fn_8039E9C0(void *,void *,s32); M2C_UNK fn_8039E270(void *,void *);
 M2C_UNK fn_801B3040(void *,s32,s32); M2C_UNK fn_801B2D98(s32,s32,s32);
 s32 fn_8036B1F4(s32,s32,s32,s32); M2C_UNK fn_8039E750(); M2C_UNK fn_8019F2E8();
-extern const f32 lbl_80572838;extern const f32 lbl_8057283C;extern const f32 lbl_80572840;extern const f32 lbl_80572844;extern const f32 lbl_80572848;extern const f32 lbl_8057284C;
 extern void *lbl_8056FF68;
 f32 matrix[12]; DirectionTable15860 table; Vec4i_ED64 input; f32 result[4];
 void *effect; s32 model; s32 *row; s32 chosen,created; f32 delta;
@@ -7177,3 +7185,22 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma opt_common_subs reset
 extern f32 lbl_805724C0;
 
+/* data (moved from auto_data/sdata2_805725B0.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_80572838 = 0.0f;  /* 0x80572838 */
+const f32 lbl_8057283C = 80.0f;  /* 0x8057283C */
+const f32 lbl_80572840 = -0.899999976f;  /* 0x80572840 */
+const f32 lbl_80572844 = -0.100000001f;  /* 0x80572844 */
+const f32 lbl_80572848 = 0.100000001f;  /* 0x80572848 */
+const f32 lbl_8057284C = 0.899999976f;  /* 0x8057284C */
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/rodata_803BC810.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const Vec4i_ED64 lbl_803BCFB8 = { { 0, 0, -1082130432, 0 } };
+const DirectionTable15860 lbl_803BCFC8 = { { 4019, 4016, 4018, 4015, 4017, 4014, 4020, 4000, 4019, 4016, 4018, 4015, 4017, 4014, 4020 } };
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

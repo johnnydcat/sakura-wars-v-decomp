@@ -1,6 +1,27 @@
 /* Functions from 0x80108880 to 0x8010A540, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #pragma function_align 4
 #include "common.h"
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma cplusplus off
+extern const f32 lbl_805726D0;
+extern const f32 lbl_805726D4;
+extern const f32 lbl_805726D8;
+extern const f32 lbl_805726DC;
+extern const f32 lbl_805726E0;
+extern const f32 lbl_805726E4;
+extern const f32 lbl_805726E8;
+extern const f32 lbl_805726EC;
+extern const f32 lbl_805726F0;
+extern const f32 lbl_805726F4;
+extern const f32 lbl_805726F8;
+extern const f32 lbl_805726FC;
+extern const f32 lbl_80572700;
+extern const f32 lbl_80572704;
+extern const f32 lbl_80572708;
+extern const f32 lbl_8057270C;
+extern const f32 lbl_80572710;
+#pragma cplusplus reset
 
 typedef struct Data803BCB88 {
     s32 v[6];
@@ -2950,7 +2971,6 @@ void *fn_80108B04(void *arg0) {
     M2C_UNK fn_80192BB8(void *);
     M2C_UNK fn_801C19C8(s32, s32, void *);
     extern void *lbl_803FB58C[];
-    extern const f32 lbl_805726D0;
 
     f32 v;
     u8 *p;
@@ -2973,8 +2993,6 @@ void fn_80108B64(void *arg0) {
     M2C_UNK fn_801B2D98(s32, s32, s32);
     M2C_UNK fn_803ABC68(void *);
     extern void *lbl_8056FFC8;
-    extern const f32 lbl_805726D0;
-    extern const f32 lbl_805726D4;
     f32 var_f1;
 
     fn_803ABC68(arg0);
@@ -2998,8 +3016,7 @@ s32 fn_80108C0C(void *arg0, void *arg1, s32 arg2) {
 M2C_UNK fn_801474CC(void *,s32,s32,s32);
 M2C_UNK fn_8019F2E8(s32, s32, s32);
 void *fn_800A6B60();
-extern void *lbl_803FB560[]; extern u8 lbl_803BC9E8[];
-extern const f32 lbl_805726D0;
+extern void *lbl_803FB560[]; extern const u8 lbl_803BC9E8[];
 extern s32 lbl_8056FFBC;
 void *obj; BOOL inactive;
 fn_801474CC((void*)arg0,(s32)arg1,10,arg2);
@@ -3017,7 +3034,7 @@ obj=(void*)fn_8019F2E8(lbl_8056FFBC+0x64,6,0);
 if(obj && SelectionStateIs(obj,0)) M2C_FIELD(arg0,s32*,248)=1; else M2C_FIELD(arg0,s32*,248)=0;
 obj=fn_800A6B60();
 M2C_FIELD(obj,u32*,0x18)|=0x0EF08000;
-fn_8000ECA8(lbl_803BC9E8);
+fn_8000ECA8(((u8 *)lbl_803BC9E8));
 return (s32)arg0;
 }
 
@@ -3032,7 +3049,7 @@ M2C_UNK fn_80108D5C(void *arg0, s32 arg1) {
     M2C_UNK fn_80147574();
     M2C_UNK fn_8000D810(void *);
     extern void *lbl_803FB560[];
-    extern u8 lbl_803BC9E8[];
+    extern const u8 lbl_803BC9E8[];
     void *temp_r3;
 
     if (arg0 != NULL) {
@@ -3041,7 +3058,7 @@ M2C_UNK fn_80108D5C(void *arg0, s32 arg1) {
         fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x2C), 0x2710);
         temp_r3 = fn_800A6B60();
         M2C_FIELD(temp_r3, u32 *, 0x18) &= 0xF10F7FFF;
-        fn_8000ECA8(lbl_803BC9E8 + 0x22);
+        fn_8000ECA8(((u8 *)lbl_803BC9E8) + 0x22);
         fn_80147574(arg0, 0);
         if (arg1 > 0) {
             fn_8000D810(arg0);
@@ -3053,7 +3070,6 @@ M2C_UNK fn_80108D5C(void *arg0, s32 arg1) {
 #pragma push
 #pragma dont_inline off
 #pragma opt_common_subs off
-extern const f32 lbl_80572710;
 extern const f32 lbl_805726D0, lbl_805726DC;
 /* The actor's placement tail: keep the previous rotation, zero the offset and
    mark the transform dirty. */
@@ -3123,7 +3139,6 @@ void fn_8039E9C0(void*,void*,s32);
 M2C_UNK fn_801A1880(s32);
 
 struct { Vec4_80108E04 v2,v,transformed; f32 matrix3[4]; Vec4_80108E04 position,offset; f32 matrix2[12],mtx[12]; } work;
-extern const f32 lbl_805726E0;
 M2C_UNK fn_801C19C8(s32,s32,void*);
 void *fn_8036B098();
 M2C_UNK fn_8039E2A8(void*,void*,void*);
@@ -7812,3 +7827,33 @@ void *lbl_803FB5E0[58] = {
 #pragma explicit_zero_data reset
 #pragma cplusplus reset
 /* dm2-tail-end */
+
+/* data (moved from auto_data/sdata2_805725B0.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_805726D0 = 0.0f;  /* 0x805726D0 */
+const f32 lbl_805726D4 = 90.0f;  /* 0x805726D4 */
+const f32 lbl_805726D8 = 80.0f;  /* 0x805726D8 */
+const f32 lbl_805726DC = 1.0f;  /* 0x805726DC */
+const f32 lbl_805726E0 = 420.0f;  /* 0x805726E0 */
+const f32 lbl_805726E4 = 267.0f;  /* 0x805726E4 */
+const f32 lbl_805726E8 = 251.0f;  /* 0x805726E8 */
+const f32 lbl_805726EC = -265.0f;  /* 0x805726EC */
+const f32 lbl_805726F0 = 1.10000002f;  /* 0x805726F0 */
+const f32 lbl_805726F4 = 300.0f;  /* 0x805726F4 */
+const f32 lbl_805726F8 = 457.0f;  /* 0x805726F8 */
+const f32 lbl_805726FC = 154.0f;  /* 0x805726FC */
+const f32 lbl_80572700 = -266.0f;  /* 0x80572700 */
+const f32 lbl_80572704 = 366.0f;  /* 0x80572704 */
+const f32 lbl_80572708 = 99.0f;  /* 0x80572708 */
+const f32 lbl_8057270C = -250.0f;  /* 0x8057270C */
+const f32 lbl_80572710 = -15.0f;
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/rodata_803BC810.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const u8 lbl_803BC9E8[72] = "[SLG][Think] Start Kusakage Tail.\000[SLG][Think] End Kusakage Tail.";
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

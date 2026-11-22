@@ -1,6 +1,34 @@
 /* Functions from 0x8011B450 to 0x8011D700, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #pragma function_align 4
 #include "common.h"
+#pragma cplusplus off
+extern const u8 lbl_803BD090[32];
+extern const u8 lbl_803BD0B0[176];
+extern const u8 lbl_803BD160[48];
+#pragma cplusplus reset
+#pragma cplusplus off
+extern const f32 lbl_805728E8;
+extern const f32 lbl_805728EC;
+extern const f32 lbl_805728F0;
+extern const f32 lbl_805728F4;
+extern const f32 lbl_805728F8;
+extern const f32 lbl_805728FC;
+extern const f32 lbl_80572900;
+extern const f32 lbl_80572904;
+extern const f32 lbl_80572908;
+extern const f32 lbl_8057290C;
+extern const f32 lbl_80572910;
+extern const f32 lbl_80572914;
+extern const f32 lbl_80572918;
+extern const f32 lbl_8057291C;
+extern const f32 lbl_80572920;
+extern const f32 lbl_80572924;
+extern const f32 lbl_80572928;
+extern const f32 lbl_8057292C;
+extern const f32 lbl_80572930;
+extern const f32 lbl_80572934;
+extern const f32 lbl_80572938;
+#pragma cplusplus reset
 extern u8 lbl_803BCBA0[];
 extern u8 lbl_803BF418[];
 extern u8 lbl_803BF690[];
@@ -4315,8 +4343,6 @@ void *fn_8011B6F0(void *arg0) {
     M2C_UNK fn_8018C9F0(void *);
     M2C_UNK fn_8037EEDC(s32, s32, s32);
     
-    extern const f32 lbl_805728E8;
-    extern const f32 lbl_805728EC;
 
     fn_8018C9F0(arg0);
     *(void **)((char *)arg0 + 0x10) = ((u8 *)lbl_803FD500);
@@ -4370,7 +4396,6 @@ M2C_UNK fn_8039E28C(void*);
 M2C_UNK fn_8039E338(void*,void*,void*);
 M2C_UNK fn_8039E5C8(void*,void*,void*);
 M2C_UNK fn_801B27DC(void*,s32);
-extern const f32 lbl_805728E8;extern const f32 lbl_805728F0;extern const f32 lbl_805728F4;
 u8 matrix[0x30]; f32 vec[4];
 void *bone,*owner,*obj,*table,*entry,*item;
 s32 id;
@@ -4437,7 +4462,6 @@ M2C_UNK fn_801B417C(s32,s32); M2C_UNK fn_801B4074(s32,s32,s32,s32); M2C_UNK fn_8
 
 M2C_UNK fn_8039E270(void*,void*); M2C_UNK fn_8039EBA4(void*); M2C_UNK fn_8039E338(void*,void*,void*);
 s32 fn_8039E0C4(f32,f32); s32 fn_8039E1C8(s32); s32 fn_801CC084(s32);
-extern const f32 lbl_805728E8;extern const f32 lbl_805728F4;extern const f32 lbl_805728F8;extern const f32 lbl_805728FC;extern const f32 lbl_80572900;extern const f32 lbl_80572904;extern const f32 lbl_80572908;extern const f32 lbl_8057290C;extern const f32 lbl_80572910;extern const f32 lbl_80572914;extern const f32 lbl_80572918;extern const f32 lbl_8057291C;extern const f32 lbl_80572920;extern const f32 lbl_80572924;extern const f32 lbl_80572928;extern const f32 lbl_8057292C;extern const f32 lbl_80572930;extern const f32 lbl_80572934;
 EffectStep232D4 descriptors[2];
 EffectMatrix34 matrix;EffectStep232D4 desc2; Vec4 directionA,directionB; UnkVec4_1045 position;
 void *effect,*lead,*node; u32 n; void **actors; u8 *slot; void *owner; u32 i; u32 total;
@@ -4579,9 +4603,6 @@ void fn_8011CFD4(M2C_UNK arg0, Vec4 *arg1) {
     M2C_UNK fn_803787CC(void *, void *, void *);
     M2C_UNK fn_803A1240(void *, void *, void *);
     extern M2C_UNK lbl_8056FFBC;
-    extern const f32 lbl_805728E8;
-    extern const f32 lbl_805728F0;
-    extern const f32 lbl_80572924;
     f32 v[8];
     Vec4 m;
     Vec4 w;
@@ -4630,7 +4651,6 @@ void fn_8011D138(void *arg0);
 void fn_8011D138(void *arg0) {
     s32 fn_801CC084(s32);
     extern s32 lbl_8056FFBC;
-    extern const f32 lbl_80572938;
     f32 temp_f31 = lbl_80572938;
     void **var_r31;
     s32 temp_r3;
@@ -4682,8 +4702,6 @@ void fn_8011D234(void *arg0, s32 arg1) {
     typedef struct { f32 v[44]; } Tbl803BD0B0;
     typedef struct { s32 v[11]; } Tbl803BD160;
     extern s32 lbl_8056FFBC;
-    extern const u8 lbl_803BD0B0[];
-    extern const u8 lbl_803BD160[];
     Tbl803BD160 b;
     Tbl803BD0B0 a;
     s32 mgr;
@@ -4731,7 +4749,6 @@ void * fn_8011D3D0(void *arg0);
 void *fn_8011D3D0(void *arg0) {
     M2C_UNK fn_8018D934();
     
-    extern const u8 lbl_803BD090[];
     fn_8018D934();
     M2C_FIELD(arg0, void **, 0x10) = ((u8 *)lbl_803FD3F0);
     M2C_FIELD(arg0, void **, 0x34) = ((u8 *)lbl_803FD3F0) + 0x38;
@@ -7648,3 +7665,38 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma opt_common_subs reset
 extern f32 lbl_805724C0;
 
+/* data (moved from auto_data/sdata2_805725B0.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_805728E8 = 0.0f;  /* 0x805728E8 */
+const f32 lbl_805728EC = 12.0f;  /* 0x805728EC */
+const f32 lbl_805728F0 = 1.0f;  /* 0x805728F0 */
+const f32 lbl_805728F4 = 5.0f;  /* 0x805728F4 */
+const f32 lbl_805728F8 = 81.0f;  /* 0x805728F8 */
+const f32 lbl_805728FC = 6.0f;  /* 0x805728FC */
+const f32 lbl_80572900 = 19.0f;  /* 0x80572900 */
+const f32 lbl_80572904 = 85.0f;  /* 0x80572904 */
+const f32 lbl_80572908 = 13.0f;  /* 0x80572908 */
+const f32 lbl_8057290C = 92.0f;  /* 0x8057290C */
+const f32 lbl_80572910 = 100.0f;  /* 0x80572910 */
+const f32 lbl_80572914 = 35.0f;  /* 0x80572914 */
+const f32 lbl_80572918 = 51.0f;  /* 0x80572918 */
+const f32 lbl_8057291C = 23.0f;  /* 0x8057291C */
+const f32 lbl_80572920 = 106.0f;  /* 0x80572920 */
+const f32 lbl_80572924 = -1.0f;  /* 0x80572924 */
+const f32 lbl_80572928 = 7.0f;  /* 0x80572928 */
+const f32 lbl_8057292C = 20.0f;  /* 0x8057292C */
+const f32 lbl_80572930 = 25.0f;  /* 0x80572930 */
+const f32 lbl_80572934 = 30.0f;  /* 0x80572934 */
+const f32 lbl_80572938 = 500.0f;
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/rodata_803BC810.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const u8 lbl_803BD090[32] = { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x44, 0x09, 0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+const u8 lbl_803BD0B0[176] = { 0xC2, 0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x41, 0xF0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x42, 0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x41, 0xF0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xC2, 0x70, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xC2, 0x40, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xC1, 0xE0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x42, 0x40, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xC1, 0xE0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xC2, 0x70, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x42, 0x70, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x41, 0xA0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xC2, 0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xC1, 0xA0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xC2, 0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xC1, 0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x42, 0x48, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x41, 0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x42, 0x48, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+const u8 lbl_803BD160[48] = { 0x00, 0x00, 0x5C, 0x71, 0xFF, 0xFF, 0xA3, 0x8F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x27, 0x1C, 0xFF, 0xFF, 0xD8, 0xE4, 0x00, 0x00, 0x40, 0x00, 0xFF, 0xFF, 0xC0, 0x00, 0xFF, 0xFF, 0xF1, 0xC8, 0x00, 0x00, 0x0E, 0x38, 0x00, 0x00, 0x75, 0x55, 0xFF, 0xFF, 0x8A, 0xAB, 0x00, 0x00, 0x00, 0x00 };
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

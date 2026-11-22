@@ -1,5 +1,7 @@
 /* Functions from 0x80174E00 to 0x80175DA4, a part of text_80161938.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#pragma cplusplus off
+#pragma cplusplus reset
 #include "stdarg.h"
 
 extern const char lbl_803C0CA8[];
@@ -2160,3 +2162,10 @@ extern void fn_803ABC88();
 extern void fn_8019A3D0();
 void * lbl_80403858[26] = { 0x0, 0x0, (void *)fn_80175D04, (void *)fn_803ABC60, (void *)fn_803ABC64, (void *)fn_8017593C, (void *)fn_803ABC6C, (void *)fn_80175A30, (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_801754C8, 0x0, 0x0, (void *)fn_80175D84, (void *)fn_8019A3D0, (void *)fn_80175D8C, 0x0, 0x0, (void *)fn_80175D94, 0x0, 0x0, (void *)fn_80175D9C, (void *)fn_80175A34 };
 void * lbl_804038C0[4] = { 0x0, 0x0, (void *)fn_80174ED8, 0x0 };
+
+/* data (moved from auto_data/rodata_803C0250.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const u8 lbl_803C1220[208] = "[SLG][Collision] Initialized.\000[SLG][Collision] Release.\000[SLG][Collision] Load collision model complete.\000[Error][SLG][Collision] Fail in loading collision model.\000[SLG][Collision] Release collision model.";
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
