@@ -1,6 +1,12 @@
 // Code of main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+extern u8 lbl_80571AB0[];
+extern u8 lbl_80571AB8[];
+extern u8 lbl_80571ABC[];
+extern u8 lbl_80571AC4[];
+extern u8 lbl_80571ACC[];
+extern u8 lbl_80571AD4[];
 
 typedef struct { u32 a, b, c; } Ptmf_80097F10;
 typedef struct { u32 id; u32 name; Ptmf_80097F10 fn; } Ent_80097F10;
@@ -33,7 +39,7 @@ extern void fn_80097D38();
 
 // The file's .data as the game has it. The original is a C++ table {id, name, pointer-to-member} filled at
 // start-up from the PTMF constants after it; the table is const, so mwcc lets the epilogue restores pass its stores.
-__declspec(section ".data") const u32 lbl_803EAE60[0x2D] = { 0x1, 0x80571AB0, 0x0, 0x0, 0x0, 0x2, 0x80571AB8, 0x0, 0x0, 0x0, 0x3, 0x80571ABC, 0x0, 0x0, 0x0, 0x100, 0x80571AC4, 0x0, 0x0, 0x0, 0x104, (u32)&lbl_803B8878, 0x0, 0x0, 0x0, 0x105, (u32)&lbl_803B8884, 0x0, 0x0, 0x0, 0x106, 0x80571ACC, 0x0, 0x0, 0x0, 0x107, 0x80571AD4, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0 };
+__declspec(section ".data") const u32 lbl_803EAE60[0x2D] = { 0x1, (u32)&lbl_80571AB0, 0x0, 0x0, 0x0, 0x2, (u32)&lbl_80571AB8, 0x0, 0x0, 0x0, 0x3, (u32)&lbl_80571ABC, 0x0, 0x0, 0x0, 0x100, (u32)&lbl_80571AC4, 0x0, 0x0, 0x0, 0x104, (u32)&lbl_803B8878, 0x0, 0x0, 0x0, 0x105, (u32)&lbl_803B8884, 0x0, 0x0, 0x0, 0x106, (u32)&lbl_80571ACC, 0x0, 0x0, 0x0, 0x107, (u32)&lbl_80571AD4, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0 };
 __declspec(section ".data") u32 lbl_803EAF14[0xF] = { 0x0, 0x0, (u32)fn_80097DE0, (u32)fn_803ABC60, (u32)fn_803ABC64, (u32)fn_80097E80, (u32)fn_803ABC6C, (u32)fn_803ABC70, (u32)fn_803ABC74, (u32)fn_803ABC78, (u32)fn_803ABC7C, (u32)fn_803ABC80, (u32)fn_803ABC88, (u32)fn_800074F8, (u32)fn_80097E70 };
 __declspec(section ".data") u32 lbl_803EAF50[0x4] = { 0x0, 0x0, (u32)fn_800978B4, (u32)fn_80097F08 };
 static Ptmf_80097F10 lbl_803EAF60 = { 0x0, 0xFFFFFFFF, (u32)fn_8009794C };

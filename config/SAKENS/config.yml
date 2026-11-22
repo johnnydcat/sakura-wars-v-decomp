@@ -25,6 +25,19 @@ block_relocations:
 - source: 0x80366B5C
 - source: 0x80366118
 - source: 0x8036611C
+# data words that only look like addresses (dtk false positives):
+# vi3in1 gamma table (u16 ramp ... 0x8000, 0xA000 ...)
+- source: 0x80416FB0
+# WPADEncrypt tb (encryption byte table: 82 01 8A 9A ... 80 1D 0E B0)
+- source: 0x80417F04
+# WUD lbl_80419240: Bluetooth controller patch, ARM Thumb code (movs r0,#0x7d; lsls r0,#6; subs r0,#1; bne)
+- source: 0x8041929C
+# fn_8032BB40 +0xAC `lfd f1,lbl_803D84A8@l(r3)` in unreachable code after `b`: the @ha half was dropped by the compiler,
+# so dtk sees no hi/lo pair; mwcc emits this lone ADDR16_LO (same bytes) for the int->double constant
+add_relocations:
+- source: 0x8032BBEC
+  type: l
+  target: lbl_803D84A8
 # embedded assets kept as binary blobs (written to build/SAKENS/bin + include at split time)
 extract:
 - symbol: lbl_803DFE60
