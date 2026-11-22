@@ -3,29 +3,6 @@
 #include "cls/S80212B20.h"
 #include "cls/Obj803EAB08.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S80212CD8: first parameter of fn_80212CD8, fn_8021302C */
-#define S80212CD8_MEMBERS \
-    u8 p0[0x34]; \
-    s32 f34; \
-    s32 f38; \
-    s32 f3C; \
-    u8 p40[0x94]; \
-    s32 fD4;
-typedef struct S80212CD8 { S80212CD8_MEMBERS } S80212CD8;
-/* S80212FB0: first parameter of fn_80212FB0 */
-#define S80212FB0_MEMBERS \
-    u8 p0[0x38]; \
-    s32 f38; \
-    u8 p3C[0x1C]; \
-    s32 f58; \
-    u8 p5C[0x7C]; \
-    s32 fD8;
-typedef struct S80212FB0 { S80212FB0_MEMBERS } S80212FB0;
-/* S802130A4: first parameter of fn_802130A4 */
-#define S802130A4_MEMBERS \
-    u8 p0[0x58]; \
-    s32 f58;
-typedef struct S802130A4 { S802130A4_MEMBERS } S802130A4;
 extern const char lbl_803C9674[];
 #pragma cplusplus on
 extern "C" void fn_8037D0E8(void *,s32);
@@ -63,9 +40,9 @@ extern "C" u8 lbl_8044AE00[];
 void *fn_80212850(u8 *arg0, s32 arg1);
 void fn_80212994(void *arg0);
 void fn_80212E34(Obj8040B358 *arg0, void *arg1, s8 *arg2);
-void fn_802130A4(S802130A4 *arg0);
-void fn_80212FB0(S80212FB0 *arg0);
-void fn_8021302C(S80212CD8 *arg0);
+void fn_802130A4(Obj8040B358 *arg0);
+void fn_80212FB0(Obj8040B358 *arg0);
+void fn_8021302C(Obj8040B358 *arg0);
 
 void fn_803ABC64(void);
 void fn_803ABC6C(void);
@@ -249,18 +226,18 @@ void fn_80212994(void *arg0)
     i++;
   }
 
-  if ((M2C_FIELD(owner, s32 *, 0xDC)) != (-1))
+  if ((((Obj8040B358 *)owner)->fDC) != (-1))
   {
-    if ((M2C_FIELD(owner, u32 *, 4)) & 0x8000)
+    if ((((Obj8040B358 *)owner)->f4) & 0x8000)
     {
-      if (fn_80011CD0(M2C_FIELD(owner, s32 *, 0xDC)) != 0)
+      if (fn_80011CD0(((Obj8040B358 *)owner)->fDC) != 0)
       {
-        fn_80011CAC(M2C_FIELD(owner, s32 *, 0xDC), 0);
-        M2C_FIELD(owner, u32 *, 4) &= ~0x8000;
+        fn_80011CAC(((Obj8040B358 *)owner)->fDC, 0);
+        ((Obj8040B358 *)owner)->f4 &= ~0x8000;
       }
     }
     else
-      if (fn_80011CDC(M2C_FIELD(owner, s32 *, 0xDC)) != 0)
+      if (fn_80011CDC(((Obj8040B358 *)owner)->fDC) != 0)
     {
       fn_80212DBC(owner);
     }
@@ -324,7 +301,7 @@ void fn_80212C0C(Owner80212C0C *obj, s32 arg1) {
     }
 }
 
-s32 fn_80212CD8(S80212CD8 *arg0, s32 arg1) {
+s32 fn_80212CD8(Obj8040B358 *arg0, s32 arg1) {
     s32 fn_80011FA0(s32);
     s32 i;
 
@@ -347,9 +324,9 @@ s32 fn_80212D44(Obj8040B358 *arg0, s32 arg1, s32 arg2) {
     arg0->fDC = id;
     if (id != -1) {
         fn_80011CE8(id, arg0->fE0);
-        M2C_FIELD(arg0, s32 *, 4) |= 0x8000;
+        arg0->f4 |= 0x8000;
     }
-    return M2C_FIELD(arg0, s32 *, 0xDC);
+    return arg0->fDC;
 }
 
 void fn_80212DBC(void *arg0);
@@ -362,7 +339,7 @@ void fn_80212DBC(void *arg0) {
         fn_80011CA0(temp_r0);
         ((Obj8040B358 *)arg0)->fDC = -1;
     }
-    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xFFFF7FFF);
+    ((Obj8040B358 *)arg0)->f4 = (s32) (((Obj8040B358 *)arg0)->f4 & 0xFFFF7FFF);
 }
 
 void fn_80212E0C(Obj8040B358 *arg0, f32 arg1) {
@@ -419,7 +396,7 @@ q->str=0;
 }
 #pragma cplusplus reset
 
-void fn_80212FB0(S80212FB0 *arg0) {
+void fn_80212FB0(Obj8040B358 *arg0) {
     s32 fn_8000CD24();
     M2C_UNK fn_8000CD50(s32);
     M2C_UNK fn_8009429C(void *, s32 *);
@@ -442,7 +419,7 @@ void fn_80212FB0(S80212FB0 *arg0) {
     }
 }
 
-void fn_8021302C(S80212CD8 *arg0) {
+void fn_8021302C(Obj8040B358 *arg0) {
     s32 fn_80212CD8();
     M2C_UNK fn_8009429C(void *, s32 *);
     void *fn_800A6B60(void);
@@ -462,7 +439,7 @@ void fn_8021302C(S80212CD8 *arg0) {
     }
 }
 
-void fn_802130A4(S802130A4 *arg0) {
+void fn_802130A4(Obj8040B358 *arg0) {
 u64 fn_803ADAB8(Pair130A4 *, s32);
 u64 fn_803AD5E0(Pair130A4 *, s32);
 u64 fn_803AD394(Pair130A4 *);
@@ -474,7 +451,7 @@ M2C_UNK fn_8009429C(void *, s32 *);
 Pair130A4 base, value;
 Wide130A4 a,b,c,d;
 s32 out,zero;
-Pair130A4 *src=M2C_FIELD(arg0,Pair130A4 **,0x38);
+Pair130A4 *src=((Pair130A4 *)arg0->f38);
 base.a=src->a; base.b=src->b;
 switch(arg0->f58){
 case 0:

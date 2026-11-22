@@ -209,7 +209,7 @@ void *fn_8008F27C(Obj803EA8E8 *arg0, s32 arg1) {
         if ((void *) lbl_8056FE08 == arg0) {
             lbl_8056FE08 = 0;
         }
-        child = M2C_FIELD(arg0, Obj **, 0xC4);
+        child = ((Obj *)arg0->fC4);
         if (child != NULL) {
             child->destroy();
             arg0->fC4 = NULL;

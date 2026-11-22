@@ -2,15 +2,27 @@
 #include "common.h"
 #include "cls/Obj803DF4E0.h"
 /* structs of this unit (struct conversion, hgen) */
+/* T80376020_temp_r3: object behind fn_80376020:temp_r3 (inferred from its accesses, s51) */
+#define T80376020_temp_r3_MEMBERS \
+    s32 f0; \
+    s32 f4; \
+    void *f8;
+typedef struct T80376020_temp_r3 { T80376020_temp_r3_MEMBERS } T80376020_temp_r3;
+/* T80376098_var_r5: object behind fn_80375FD8:p, fn_80376020:var_r3, fn_80376098:var_r5, fn_80376098:var_r6 (inferred from its accesses, s51) */
+#define T80376098_var_r5_MEMBERS \
+    void *f0; \
+    void *f4; \
+    void *f8;
+typedef struct T80376098_var_r5 { T80376098_var_r5_MEMBERS } T80376098_var_r5;
 /* S80375FD8: first parameter of fn_80375FD8 */
 #define S80375FD8_MEMBERS \
     u8 p0[0x18]; \
-    void *f18;
+    T80376098_var_r5 *f18;
 typedef struct S80375FD8 { S80375FD8_MEMBERS } S80375FD8;
 /* S80376098: first parameter of fn_80376098 */
 #define S80376098_MEMBERS \
     u8 p0[0x18]; \
-    void *f18;
+    T80376098_var_r5 *f18;
 typedef struct S80376098 { S80376098_MEMBERS } S80376098;
 /* Obj804393E8: vtable lbl_804393E8 (auto/text_80375B94.c); ctor/dtor fn_80375F08, fn_80375F40; alloc size 0x1C; base Obj803DF4E0 */
 #define Obj804393E8_MEMBERS \
@@ -205,12 +217,12 @@ void fn_80375EE8(void *arg0, s32 arg1) {
 void *fn_80375F08(Obj804393E8 *arg0) {
     extern void * lbl_804393E8[];
     arg0->f0 = 0x45534142;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    arg0->f4 = 0;
     arg0->f8 = 0;
     arg0->fC = 0;
     arg0->f10 = lbl_804393E8;
-    M2C_FIELD(arg0, s32 *, 0x14) = 1;
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    arg0->f14 = (void *)1;
+    arg0->f18 = 0;
     return arg0;
 }
 
@@ -227,7 +239,7 @@ void *fn_80375F40(Obj804393E8 *arg0, s32 arg1) {
             fn_8000D810(p);
         }
         if (arg0 != NULL) {
-            M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DF4E0;
+            arg0->f10 = lbl_803DF4E0;
             arg0->f0 = 0x44414544;
         }
         if (arg1 > 0) {
@@ -239,11 +251,11 @@ void *fn_80375F40(Obj804393E8 *arg0, s32 arg1) {
 
 void fn_80375FD8(S80375FD8 *arg0) {
     void fn_803763D4(void *);
-    void *p;
+    T80376098_var_r5 *p;
 
-    for (p = arg0->f18; p != NULL; p = M2C_FIELD(p, void **, 8)) {
-        if (M2C_FIELD(p, void **, 0) != NULL) {
-            fn_803763D4(M2C_FIELD(p, void **, 0));
+    for (p = arg0->f18; p != NULL; p = p->f8) {
+        if (p->f0 != NULL) {
+            fn_803763D4(p->f0);
         }
     }
 }
@@ -253,38 +265,38 @@ s32 fn_80376020(Obj804393E8 *arg0, s32 arg1) {
     s32 temp_r0;
     s32 temp_r0_2;
     s32 var_r3;
-    void *temp_r3;
+    T80376020_temp_r3 *temp_r3;
 
     var_r3 = 0;
     if (arg1 != 0) {
         temp_r3 = fn_8000D760(0xC);
-        M2C_FIELD(temp_r3, s32 *, 0) = arg1;
-        M2C_FIELD(temp_r3, void **, 8) = (void *) arg0->f18;
-        temp_r0 = M2C_FIELD(arg0, s32 *, 0x14);
-        M2C_FIELD(temp_r3, s32 *, 4) = temp_r0;
+        temp_r3->f0 = arg1;
+        temp_r3->f8 = (void *) arg0->f18;
+        temp_r0 = ((s32)arg0->f14);
+        temp_r3->f4 = temp_r0;
         temp_r0_2 = temp_r0 + 1;
         arg0->f18 = temp_r3;
-        M2C_FIELD(arg0, s32 *, 0x14) = temp_r0_2;
+        arg0->f14 = (void *)temp_r0_2;
         if (temp_r0_2 == 0) {
-            M2C_FIELD(arg0, s32 *, 0x14) = 1;
+            arg0->f14 = (void *)1;
         }
-        var_r3 = M2C_FIELD(temp_r3, s32 *, 4);
+        var_r3 = temp_r3->f4;
     }
     return var_r3;
 }
 
 void fn_80376098(S80376098 *arg0, void *arg1) {
     M2C_UNK fn_8000D810(void *);
-    void *var_r5;
-    void *var_r6;
+    T80376098_var_r5 *var_r5;
+    T80376098_var_r5 *var_r6;
 
     if (arg1 != NULL) {
         var_r6 = arg0->f18;
         var_r5 = NULL;
         while (var_r6 != NULL) {
-            if (M2C_FIELD(var_r6, void **, 4) == arg1) {
+            if (var_r6->f4 == arg1) {
                 if (var_r5 != NULL) {
-                    M2C_FIELD(var_r5, void **, 8) = M2C_FIELD(var_r6, void **, 8);
+                    var_r5->f8 = var_r6->f8;
                 } else {
                     arg0->f18 = NULL;
                 }
@@ -292,7 +304,7 @@ void fn_80376098(S80376098 *arg0, void *arg1) {
                 return;
             }
             var_r5 = var_r6;
-            var_r6 = M2C_FIELD(var_r6, void **, 8);
+            var_r6 = var_r6->f8;
         }
     }
 }

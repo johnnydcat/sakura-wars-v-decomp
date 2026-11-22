@@ -2,15 +2,10 @@
 #include "common.h"
 #include "cls/Obj803EAB08.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S8006F580: first parameter of fn_8006F580 */
-#define S8006F580_MEMBERS \
-    u8 p0[0x58]; \
-    s32 f58;
-typedef struct S8006F580 { S8006F580_MEMBERS } S8006F580;
 void fn_8006F010(void *arg0);
 void fn_8006F03C(Obj803E7C28 *arg0);
 void fn_8006F0B0(Obj803E7C28 *arg0);
-void fn_8006F580(S8006F580 *arg0);
+void fn_8006F580(Obj803E7C28 *arg0);
 void *fn_8006EF80(Obj803E7C28 *arg0, s32 arg1);
 void fn_8006F450(Obj803E7C28 *arg0, void *arg1, s8 *arg2);
 extern void *lbl_803E7AE8[];
@@ -74,7 +69,7 @@ void *fn_8006EF18(Obj803E7C28 *arg0, s32 arg1) {
     arg0->f0 = 0x50494C4D;
     fn_8009518C(arg0, ((u8 *)lbl_803E7AE8));
     arg0->f94 = 0;
-    M2C_FIELD(arg0, s32 *, 0x98) = 0;
+    arg0->f98 = 0;
     return arg0;
 }
 
@@ -86,7 +81,7 @@ extern "C" void *fn_8006EF80(Obj803E7C28 *arg0, s32 arg1) {
     ActorVt *child;
 
     if (arg0 != NULL) {
-        child = M2C_FIELD(arg0, ActorVt **, 0x98);
+        child = ((ActorVt *)arg0->f98);
         arg0->f10 = ((u8 *)lbl_803E7C28);
         if (child != NULL) {
             child->v11();
@@ -114,7 +109,7 @@ extern "C" void fn_8009429C(void *, s32 *);
 extern "C" void fn_8006F03C(Obj803E7C28 *arg0) {
     ActorVt *obj;
     s32 sp8;
-    obj = M2C_FIELD(arg0, ActorVt **, 0x98);
+    obj = ((ActorVt *)arg0->f98);
     if (obj != NULL) {
         obj->v11();
         arg0->f98 = NULL;
@@ -222,7 +217,7 @@ extern "C" void fn_8006F450(Obj803E7C28 *arg0, void *arg1, s8 *arg2) {
 }
 #pragma cplusplus reset
 
-void fn_8006F580(S8006F580 *arg0) {
+void fn_8006F580(Obj803E7C28 *arg0) {
     typedef struct Pair {
         s32 a;
         s32 b;
@@ -243,7 +238,7 @@ void fn_8006F580(S8006F580 *arg0) {
     s32 sp8;
     Pair *src;
 
-    src = M2C_FIELD(arg0, Pair **, 0x38);
+    src = ((Pair *)arg0->f38);
     sp20.a = src->a;
     sp20.b = src->b;
     switch (arg0->f58) {
@@ -279,8 +274,8 @@ s32 fn_8006F64C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
 
     if (arg1 == NULL || M2C_FIELD(arg1, u32 *, 0) != 0x474C4950) {
         fn_8000ED4C(&lbl_803E7BE0);
-        M2C_FIELD(arg0, void **, 0) = NULL;
-        M2C_FIELD(arg0, s32 *, 4) = 0;
+        ((Obj803E7C28 *)arg0)->f0 = (s32)NULL;
+        ((Obj803E7C28 *)arg0)->f4 = 0;
         return 0;
     }
     raw = M2C_FIELD(arg1, u32 *, 8);
@@ -300,12 +295,12 @@ s32 fn_8006F64C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     }
     if (hi < lo) {
         fn_8000ED4C(&lbl_803E7BF8, arg2);
-        M2C_FIELD(arg0, void **, 0) = NULL;
-        M2C_FIELD(arg0, s32 *, 4) = 0;
+        ((Obj803E7C28 *)arg0)->f0 = (s32)NULL;
+        ((Obj803E7C28 *)arg0)->f4 = 0;
         return 0;
     }
-    M2C_FIELD(arg0, void **, 0) = base + table[mid * 2 + 1];
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((Obj803E7C28 *)arg0)->f0 = (s32)(base + table[mid * 2 + 1]);
+    ((Obj803E7C28 *)arg0)->f4 = 0;
     if (arg3 > 0) {
         fn_8006F7E4(arg0, arg3);
     }

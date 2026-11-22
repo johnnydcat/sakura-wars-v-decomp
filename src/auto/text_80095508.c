@@ -2,21 +2,23 @@
 #include "common.h"
 #include "cls/Obj803EAB08.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S8009560C: first parameter of fn_8009560C */
-#define S8009560C_MEMBERS \
-    u8 p0[0x94]; \
-    void *f94;
-typedef struct S8009560C { S8009560C_MEMBERS } S8009560C;
+/* T800956C0_node: object behind fn_800956C0:node (inferred from its accesses, s51) */
+#define T800956C0_node_MEMBERS \
+    void *f0; \
+    s32 f4; \
+    void *f8; \
+    void *fC;
+typedef struct T800956C0_node { T800956C0_node_MEMBERS } T800956C0_node;
+/* T8009598C_node: object behind fn_8009560C:node, fn_800956C0:next, fn_800956C0:p, fn_800957B4:next (+4 more) (inferred from its accesses, s51) */
+#define T8009598C_node_MEMBERS \
+    u8 *f0; \
+    s32 f4; \
+    u8 *f8; \
+    void *fC;
+typedef struct T8009598C_node { T8009598C_node_MEMBERS } T8009598C_node;
 /* S80095848: first parameter of fn_80095848 */
 #define S80095848_MEMBERS
 typedef struct S80095848 { u8 unused; } S80095848;
-/* S800958D0: first parameter of fn_800958D0, fn_80095AB4 */
-#define S800958D0_MEMBERS \
-    u8 p0[0x58]; \
-    s32 f58; \
-    u8 p5C[0x38]; \
-    void *f94;
-typedef struct S800958D0 { S800958D0_MEMBERS } S800958D0;
 extern const u32 lbl_803EAB48[];
 extern u32 lbl_803EAB98[];
 extern u32 lbl_803EABAC[];
@@ -50,7 +52,7 @@ M2C_UNK fn_80095508(Obj803EAC18 *arg0, void *arg1) {
     if (lbl_8056FE20 == 0) {
         lbl_8056FE20 = (s32) arg0;
     }
-    M2C_FIELD(arg0, s32 *, 0x94) = 0;
+    arg0->f94 = 0;
     arg0->f98 = 0;
     arg0->f0 = 0x52474D4D;
     fn_8009518C(arg0, (void *)lbl_803EAB48);
@@ -107,7 +109,7 @@ extern "C" void *fn_8000D7B8(s32);
 extern "C" M2C_UNK fn_8000D82C(void *);
 extern "C" M2C_UNK fn_8000D810(void *);
 
-extern "C" void fn_8009560C(S8009560C *arg0) {
+extern "C" void fn_8009560C(Obj803EAC18 *arg0) {
     s32 ofs4;
     s32 ofs;
     void *node;
@@ -117,13 +119,13 @@ extern "C" void fn_8009560C(S8009560C *arg0) {
     node = arg0->f94;
     fn_8000ECA8((char *)lbl_803EAB98);
     while (node != NULL) {
-        for (i = 0, ofs4 = 0, ofs = 0; i < M2C_FIELD(node, s32 *, 0x4); ofs4 += 4, ofs += 0xC, i++) {
-            obj = *(Obj **) (M2C_FIELD(node, u8 **, 0x8) + ofs4);
+        for (i = 0, ofs4 = 0, ofs = 0; i < ((T8009598C_node *)node)->f4; ofs4 += 4, ofs += 0xC, i++) {
+            obj = *(Obj **) (((T8009598C_node *)node)->f8 + ofs4);
             if (obj != NULL) {
-                obj->bind(M2C_FIELD(M2C_FIELD(node, u8 **, 0x0) + ofs, s32 *, 0x8));
+                obj->bind(M2C_FIELD(((T8009598C_node *)node)->f0 + ofs, s32 *, 0x8));
             }
         }
-        node = M2C_FIELD(node, void **, 0xC);
+        node = ((T8009598C_node *)node)->fC;
     }
 }
 
@@ -138,22 +140,22 @@ extern "C" s32 fn_800956C0(Obj803EAC18 *arg0, void *arg1, s32 arg2) {
         return 0;
     }
     node = fn_8000D760(0x10);
-    M2C_FIELD(node, void **, 0) = arg1;
-    M2C_FIELD(node, s32 *, 4) = arg2;
-    M2C_FIELD(node, void **, 8) = fn_8000D7B8(arg2 * 4);
-    M2C_FIELD(node, void **, 0xC) = NULL;
+    ((T800956C0_node *)node)->f0 = arg1;
+    ((T800956C0_node *)node)->f4 = arg2;
+    ((T800956C0_node *)node)->f8 = fn_8000D7B8(arg2 * 4);
+    ((T800956C0_node *)node)->fC = NULL;
     for (i = 0; i < arg2; i++) {
-        M2C_FIELD(node, s32 **, 8)[i] = M2C_FIELD(arg1, s32 (**)(void *), 4)(arg0);
+        ((s32 *)((T800956C0_node *)node)->f8)[i] = M2C_FIELD(arg1, s32 (**)(void *), 4)(arg0);
         arg1 = (u8 *)arg1 + 0xC;
     }
     p = arg0->f94;
     if (p == NULL) {
         arg0->f94 = node;
     } else {
-        while ((next = M2C_FIELD(p, void **, 0xC)) != NULL) {
+        while ((next = ((T8009598C_node *)p)->fC) != NULL) {
             p = next;
         }
-        M2C_FIELD(p, void **, 0xC) = node;
+        ((T8009598C_node *)p)->fC = node;
     }
     arg0->f98 = arg0->f98 + arg2;
     return 1;
@@ -168,12 +170,12 @@ extern "C" M2C_UNK fn_800957B4(Obj803EAC18 *arg0) {
 
     node = arg0->f94;
     while (node != NULL) {
-        next = M2C_FIELD(node, void **, 0xC);
-        for (i = 0, ofs = 0; i < M2C_FIELD(node, s32 *, 0x4); ofs += 4, i++) {
-            obj = *(Obj **) (M2C_FIELD(node, u8 **, 0x8) + ofs);
+        next = ((T8009598C_node *)node)->fC;
+        for (i = 0, ofs = 0; i < ((T8009598C_node *)node)->f4; ofs += 4, i++) {
+            obj = *(Obj **) (((T8009598C_node *)node)->f8 + ofs);
             obj->destroy();
         }
-        fn_8000D82C(M2C_FIELD(node, void **, 0x8));
+        fn_8000D82C(((T8009598C_node *)node)->f8);
         fn_8000D810(node);
         node = next;
     }
@@ -208,24 +210,24 @@ extern "C" s32 fn_80095848(void *arg0, u32 arg1) {
 
 #pragma cplusplus reset
 
-s32 fn_800958D0(S800958D0 *arg0, s32 arg1) {
+s32 fn_800958D0(Obj803EAC18 *arg0, s32 arg1) {
     M2C_UNK fn_8000ED4C(char *, ...);
     s32 fn_8021C530(s32, s32);
 
     s32 ofs;
     s32 count;
-    void *node;
+    T8009598C_node *node;
     s32 i;
 
     if (arg1 == 0) {
         fn_8000ED4C((char *)lbl_803EABF8);
         return 0;
     }
-    for (node = arg0->f94; node != NULL; node = M2C_FIELD(node, void **, 0xC)) {
-        count = M2C_FIELD(node, s32 *, 0x4);
+    for (node = arg0->f94; node != NULL; node = node->fC) {
+        count = node->f4;
         for (i = 0, ofs = 0; i < count; ofs += 0xC, i++) {
-            if (fn_8021C530(M2C_FIELD(M2C_FIELD(node, u8 **, 0x0) + ofs, s32 *, 0x8), arg1) == 0) {
-                return M2C_FIELD(node, s32 **, 0x8)[i];
+            if (fn_8021C530(M2C_FIELD(node->f0 + ofs, s32 *, 0x8), arg1) == 0) {
+                return ((s32 *)node->f8)[i];
             }
         }
     }
@@ -261,17 +263,17 @@ extern "C" void fn_8009598C(Obj803EAC18 *arg0, s32 arg1, s8 *arg2) {
  } else data->str=NULL;
  node=arg0->f94;
  while(node != NULL) {
- for(i=0,ofs=0,ofs4=0;i<M2C_FIELD(node,s32 *,4);ofs+=12,ofs4+=4,i++) {
- obj=*(Obj **)(M2C_FIELD(node,u8 **,8)+ofs4);
- obj->slot12(data,M2C_FIELD(M2C_FIELD(node,u8 **,0)+ofs,s32 *,8));
+ for(i=0,ofs=0,ofs4=0;i<((T8009598C_node *)node)->f4;ofs+=12,ofs4+=4,i++) {
+ obj=*(Obj **)(((T8009598C_node *)node)->f8+ofs4);
+ obj->slot12(data,M2C_FIELD(((T8009598C_node *)node)->f0+ofs,s32 *,8));
  }
- node=M2C_FIELD(node,void **,12);
+ node=((T8009598C_node *)node)->fC;
  }
 }
 #pragma cplusplus reset
 
 #pragma global_optimizer off
-void fn_80095AB4(S800958D0 *arg0) {
+void fn_80095AB4(Obj803EAC18 *arg0) {
  ScriptPair src;
  ScriptWord t1, t2;
  ScriptWord copy;
@@ -285,7 +287,7 @@ void fn_80095AB4(S800958D0 *arg0) {
  if(state==2) goto state2;
  return;
  state0:
- p=M2C_FIELD(arg0,ScriptPair**,0x38);
+ p=((ScriptPair *)arg0->f38);
  src.hi=p->hi; src.lo=p->lo;
  t1.v=fn_803AD5E0(&src,0);
  ((ScriptOwner*)arg0)->value=t1.p;

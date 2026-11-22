@@ -200,8 +200,8 @@ void *fn_800E85D8(Obj803F7668 *arg0) {
 
     fn_800EF33C(arg0);
     arg0->f10 = ((M2C_UNK *)lbl_803F7668);
-    M2C_FIELD(arg0, s32 *, 0x94) = 0;
-    M2C_FIELD(arg0, s32 *, 0x98) = 0;
+    arg0->f94 = 0;
+    arg0->f98 = 0;
     return arg0;
 }
 
@@ -211,13 +211,13 @@ extern "C" void *fn_800E8620(Obj803F7668 *arg0, s32 arg1) {
     VTask *obj;
 
     if (arg0 != NULL) {
-        obj = M2C_FIELD(arg0, VTask **, 0x98);
+        obj = ((VTask *)arg0->f98);
         arg0->f10 = ((M2C_UNK *)lbl_803F7668);
         if (obj != NULL) {
             obj->v11();
             arg0->f98 = NULL;
         }
-        obj = M2C_FIELD(arg0, VTask **, 0x94);
+        obj = ((VTask *)arg0->f94);
         if (obj != NULL) {
             obj->v11();
             arg0->f94 = NULL;
@@ -275,11 +275,11 @@ spC=-1;
 fn_8009429C(arg0,&spC);
 return;
 case 0:
-if(!M2C_FIELD(arg0,s32 *,0x94)) goto cancel;
+if(!arg0->f94) goto cancel;
 p=arg0->f98;
 if(p) { ((VTask *)p)->v11(); arg0->f98=0; }
 p=fn_8001787C(0x60);
-if(p) p=fn_800EB9F4(p,(s32)arg0,M2C_FIELD(arg0,s32 *,0x94));
+if(p) p=fn_800EB9F4(p,(s32)arg0,((s32)arg0->f94));
 arg0->f98=p;
 arg0->f58++;
 return;

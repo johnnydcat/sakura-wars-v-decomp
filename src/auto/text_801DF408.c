@@ -2,6 +2,41 @@
 #include "common.h"
 #include "cls/Obj803EAB08.h"
 /* structs of this unit (struct conversion, hgen) */
+/* T801DF4EC_arg0: object behind fn_801DF4EC:arg0, fn_801DFB6C:arg0 (inferred from its accesses, s51) */
+#define T801DF4EC_arg0_MEMBERS \
+    u8 p0[0x94]; \
+    s32 f94; \
+    f32 f98; \
+    u8 p9C[0x4]; \
+    s32 fA0; \
+    s32 fA4;
+typedef struct T801DF4EC_arg0 { T801DF4EC_arg0_MEMBERS } T801DF4EC_arg0;
+/* T801DF5EC_temp_r31: object behind fn_801DF5EC:temp_r31 (inferred from its accesses, s51) */
+#define T801DF5EC_temp_r31_MEMBERS \
+    u8 p0[0x9C]; \
+    f32 f9C; \
+    f32 fA0; \
+    u8 pA4[0x4C]; \
+    s32 fF0;
+typedef struct T801DF5EC_temp_r31 { T801DF5EC_temp_r31_MEMBERS } T801DF5EC_temp_r31;
+/* T801DF6F8_p: object behind fn_801DF6F8:p, fn_801DF818:flags, fn_801DFBB4:index (inferred from its accesses, s51) */
+#define T801DF6F8_p_MEMBERS \
+    u8 p0[0x38]; \
+    f32 f38; \
+    f32 f3C;
+typedef struct T801DF6F8_p { T801DF6F8_p_MEMBERS } T801DF6F8_p;
+/* T801DF818_p: object behind fn_801DF818:p (inferred from its accesses, s51) */
+#define T801DF818_p_MEMBERS \
+    u8 p0[0x4]; \
+    u32 f4; \
+    u8 p8[0x30]; \
+    void *f38; \
+    u8 p3C[0x4]; \
+    void *f40; \
+    u8 p44[0x4]; \
+    s32 f48; \
+    s32 f4C;
+typedef struct T801DF818_p { T801DF818_p_MEMBERS } T801DF818_p;
 /* S801DF5B0: first parameter of fn_801DF5B0 */
 #define S801DF5B0_MEMBERS \
     u8 p0[0x4]; \
@@ -17,10 +52,10 @@ typedef struct S801DF5C4 { S801DF5C4_MEMBERS } S801DF5C4;
     u8 p0[0x58]; \
     s32 f58; \
     u8 p5C[0x38]; \
-    void *f94; \
+    T801DF818_p *f94; \
     u8 p98[0x8]; \
-    void *fA0; \
-    void *fA4;
+    T801DF818_p *fA0; \
+    T801DF818_p *fA4;
 typedef struct Obj80408798 { Obj80408798_MEMBERS } Obj80408798;
 /* Obj804087A4: vtable lbl_804087A4 (auto/text_801DF408.c) */
 #define Obj804087A4_MEMBERS
@@ -153,7 +188,7 @@ void *fn_801DF408(Obj80408758 *arg0, M2C_UNK arg1) {
     arg0->f10 = ((M2C_UNK *)lbl_80408758);
     arg0->fAC = 0;
     fn_801DF4EC(arg0);
-    M2C_FIELD(arg0, u32 *, 0) = 0x504C5741;
+    arg0->f0 = 0x504C5741;
     fn_8009518C(arg0, ((M2C_UNK *)lbl_804086A8));
     return arg0;
 }
@@ -183,10 +218,10 @@ void *fn_801DF474(Obj80408758 *arg0, s32 arg1) {
 
 M2C_UNK fn_801DF4EC(void *arg0) {
 
-    M2C_FIELD(arg0, s32 *, 0x94) = 0;
-    M2C_FIELD(arg0, f32 *, 0x98) = 0.0f;
-    M2C_FIELD(arg0, s32 *, 0xA0) = 0;
-    M2C_FIELD(arg0, s32 *, 0xA4) = 0;
+    ((T801DF4EC_arg0 *)arg0)->f94 = 0;
+    ((T801DF4EC_arg0 *)arg0)->f98 = 0.0f;
+    ((T801DF4EC_arg0 *)arg0)->fA0 = 0;
+    ((T801DF4EC_arg0 *)arg0)->fA4 = 0;
 }
 
 #pragma cplusplus on
@@ -195,15 +230,15 @@ extern "C" void fn_800121FC(void *);
 extern "C" void fn_801DF508(void *arg0) {
     VChild *child;
 
-    child = M2C_FIELD(arg0, VChild **, 0x94);
+    child = ((VChild *)((Obj804087B0 *)arg0)->f94);
     if (child != NULL) {
         child->destroy();
-        M2C_FIELD(arg0, void **, 0x94) = NULL;
+        ((Obj804087B0 *)arg0)->f94 = NULL;
     }
-    child = M2C_FIELD(arg0, VChild **, 0xA0);
+    child = ((VChild *)((Obj804087B0 *)arg0)->fA0);
     if (child != NULL) {
         child->destroy();
-        M2C_FIELD(arg0, void **, 0xA0) = NULL;
+        ((Obj804087B0 *)arg0)->fA0 = NULL;
     }
     child = M2C_FIELD(arg0, VChild **, 0xA4);
     if (child != NULL) {
@@ -234,13 +269,13 @@ void fn_801DF5EC(Obj804087B0 *arg0, f32 farg0) {
     void *fn_80096C94(s32);
     f32 fn_8039E128(f32);
     
-    void *temp_r31;
+    T801DF5EC_temp_r31 *temp_r31;
 
     temp_r31 = fn_80096C94(M2C_FIELD(M2C_FIELD(arg0->fA0, void **, 0x38), s32 *, 8));
-    M2C_FIELD(temp_r31, f32 *, 0x9C) = fn_8039E128(2.0f * farg0) - farg0;
-    M2C_FIELD(temp_r31, s32 *, 0xF0) = M2C_FIELD(temp_r31, s32 *, 0xF0) | 0x80000000;
-    M2C_FIELD(temp_r31, f32 *, 0xA0) = fn_8039E128(2.0f * farg0) - farg0;
-    M2C_FIELD(temp_r31, s32 *, 0xF0) = M2C_FIELD(temp_r31, s32 *, 0xF0) | 0x80000000;
+    temp_r31->f9C = fn_8039E128(2.0f * farg0) - farg0;
+    temp_r31->fF0 = temp_r31->fF0 | 0x80000000;
+    temp_r31->fA0 = fn_8039E128(2.0f * farg0) - farg0;
+    temp_r31->fF0 = temp_r31->fF0 | 0x80000000;
 }
 
 void fn_801DF678(void *arg0) {
@@ -265,16 +300,16 @@ void fn_801DF678(void *arg0) {
 
 s32 fn_801DF6F8(void *arg0) {
  void *fn_80095D1C(M2C_UNK);
- void *p;
+ T801DF6F8_p *p;
  s32 ready;
  p=M2C_FIELD(fn_80095D1C(4100),void **,228);
- if(p) ready=M2C_FIELD(p,f32 *,0x3C)>=M2C_FIELD(p,f32 *,0x38); else ready=1;
+ if(p) ready=p->f3C>=p->f38; else ready=1;
  if(!ready) return 0;
  p=M2C_FIELD(fn_80095D1C(4101),void **,156);
- if(p) ready=M2C_FIELD(p,f32 *,0x3C)>=M2C_FIELD(p,f32 *,0x38); else ready=1;
+ if(p) ready=p->f3C>=p->f38; else ready=1;
  if(!ready) return 0;
  p=M2C_FIELD(fn_80095D1C(4108),void **,156);
- if(p) ready=M2C_FIELD(p,f32 *,0x3C)>=M2C_FIELD(p,f32 *,0x38); else ready=1;
+ if(p) ready=p->f3C>=p->f38; else ready=1;
  if(!ready) return 0;
  if(M2C_FIELD(fn_80095D1C(0x100A),u32 *,4)&0x80000000) return 0;
  return (M2C_FIELD(fn_80095D1C(0x1009),u32 *,4)>>31)^1;
@@ -300,7 +335,7 @@ M2C_UNK fn_800179FC(void*,const char*,...);
 M2C_UNK fn_8009429C(void*,s32*);
 
 s32 fail,done;
-void *p;
+T801DF818_p *p;
 s32 spr,tex,data,res;
 void *item;
 const u8 *entry;
@@ -320,7 +355,7 @@ if(p)p=fn_800AEEC0(p,arg0,"def+ADV/LIPS","ADV_WLIPS.BFX",1,0,0);
 arg0->fA4=p;
 arg0->f58++;
 case 1:
-flags=M2C_FIELD(arg0->fA4,u32*,4);
+flags=arg0->fA4->f4;
 if(flags&0x80000000)break;
 if(!(flags&0x20000000)||(flags&0x40000000)) {
 fn_800179FC(arg0,"Fail Load File");goto reset;
@@ -331,30 +366,30 @@ p=fn_8001787C(0x164);
 if(p)p=fn_80097004(p,arg0,14);
 arg0->fA0=p;
 p=arg0->fA4;
-spr=fn_800A8C9C(M2C_FIELD(p,s32*,0x48),0x48535052,M2C_FIELD(p,s32*,0x4C));
+spr=fn_800A8C9C(p->f48,0x48535052,p->f4C);
 p=arg0->fA4;
-tex=fn_800A8C9C(M2C_FIELD(p,s32*,0x48),0x48544558,M2C_FIELD(p,s32*,0x4C));
+tex=fn_800A8C9C(p->f48,0x48544558,p->f4C);
 if(!spr || !tex) {fn_800179FC(arg0,"Chunk Error");goto reset;}
 p=fn_8001787C(0x3C);
 if(p)p=fn_800985C4(p,arg0,spr,tex,"");
-fn_8009625C(M2C_FIELD(arg0->fA0,void**,0x40),0,p,1);
+fn_8009625C(arg0->fA0->f40,0,p,1);
 p=arg0->fA4;
-data=fn_800A8C9C(M2C_FIELD(p,s32*,0x48),0x41424441,M2C_FIELD(p,s32*,0x4C));
+data=fn_800A8C9C(p->f48,0x41424441,p->f4C);
 p=arg0->fA4;
-res=fn_800A8C9C(M2C_FIELD(p,s32*,0x48),0x41425253,M2C_FIELD(p,s32*,0x4C));
+res=fn_800A8C9C(p->f48,0x41425253,p->f4C);
 if(!data || !res) {fn_800179FC(arg0,"Chunk Error");goto reset;}
 p=fn_8001787C(0x3C);
 if(p)p=fn_80097D50(p,arg0,data,res,"");
-fn_8009625C(M2C_FIELD(arg0->fA0,void**,0x40),1,p,1);
+fn_8009625C(arg0->fA0->f40,1,p,1);
 arg0->f58++;
 case 3:
 p=arg0->fA0;
-if(M2C_FIELD(M2C_FIELD(p,void**,0x40),u32*,4)&0x80000000)break;
+if(M2C_FIELD(p->f40,u32*,4)&0x80000000)break;
 fn_800972B8(p,14,((u8 *)lbl_804084A8),0x50,3);
 p=fn_8001787C(0x60);
 if(p)p=fn_801D73BC(p,arg0);
 arg0->f94=p;
-item=fn_801D7628(p,M2C_FIELD(M2C_FIELD(arg0->fA0,void**,0x38),s32*,4),((u8 *)lbl_80408630));
+item=fn_801D7628(p,M2C_FIELD(arg0->fA0->f38,s32*,4),((u8 *)lbl_80408630));
 entry=lbl_803C5908;
 for(i=0;i<12;i++,entry+=32) fn_800B7980(item,entry,entry+8,entry+16,entry+24);
 done=0;fn_8009429C(arg0,&done);

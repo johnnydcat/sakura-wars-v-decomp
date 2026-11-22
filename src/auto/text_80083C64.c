@@ -2,19 +2,22 @@
 #include "common.h"
 #include "cls/Obj803EAB08.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S80083E58: first parameter of fn_80083E58 */
+/* S80083E58: first parameter of fn_80083E58, fn_80083FDC, fn_8008405C */
 #define S80083E58_MEMBERS \
-    u8 p0[0x38]; \
+    u8 p0[0x34]; \
+    s32 f34; \
     void *f38; \
     s32 f3C; \
-    u8 p40[0x18]; \
+    s32 f40; \
+    s32 f44; \
+    u8 p48[0x10]; \
     s32 f58; \
     u8 p5C[0x38]; \
     s32 f94; \
     s32 f98; \
     u8 p9C[0x18]; \
     void *fB4; \
-    u8 pB8[0x4]; \
+    s32 fB8; \
     u8 fBC; \
     u8 fBD; \
     u8 fBE; \
@@ -22,31 +25,6 @@
     s32 fC0; \
     u32 fC4;
 typedef struct S80083E58 { S80083E58_MEMBERS } S80083E58;
-/* S80083F18: first parameter of fn_80083F18 */
-#define S80083F18_MEMBERS \
-    u8 p0[0x38]; \
-    s32 f38; \
-    s32 f3C;
-typedef struct S80083F18 { S80083F18_MEMBERS } S80083F18;
-/* S80083FDC: first parameter of fn_80083FDC */
-#define S80083FDC_MEMBERS \
-    u8 p0[0x34]; \
-    s32 f34; \
-    u8 p38[0x8]; \
-    s32 f40; \
-    s32 f44; \
-    u8 p48[0x70]; \
-    s32 fB8; \
-    u8 pBC[0x4]; \
-    s32 fC0;
-typedef struct S80083FDC { S80083FDC_MEMBERS } S80083FDC;
-/* S8008405C: first parameter of fn_8008405C */
-#define S8008405C_MEMBERS \
-    u8 p0[0x40]; \
-    s32 f40; \
-    u8 p44[0x7C]; \
-    s32 fC0;
-typedef struct S8008405C { S8008405C_MEMBERS } S8008405C;
 /* S800840B8: first parameter of fn_800840B8 */
 #define S800840B8_MEMBERS \
     u8 p0[0xB8]; \
@@ -54,7 +32,7 @@ typedef struct S8008405C { S8008405C_MEMBERS } S8008405C;
     u8 pBC[0x2]; \
     s8 fBE;
 typedef struct S800840B8 { S800840B8_MEMBERS } S800840B8;
-/* S80084110: first parameter of fn_80084110 */
+/* S80084110: first parameter of fn_80084110, fn_80084190 */
 #define S80084110_MEMBERS \
     u8 p0[0x40]; \
     s32 f40; \
@@ -66,20 +44,10 @@ typedef struct S800840B8 { S800840B8_MEMBERS } S800840B8;
     u8 pBC[0x4]; \
     s32 fC0;
 typedef struct S80084110 { S80084110_MEMBERS } S80084110;
-/* S80084190: first parameter of fn_80084190 */
-#define S80084190_MEMBERS \
-    u8 p0[0x40]; \
-    s32 f40; \
-    s32 f44; \
-    u8 p48[0x70]; \
-    void *fB8; \
-    u8 pBC[0x4]; \
-    s32 fC0;
-typedef struct S80084190 { S80084190_MEMBERS } S80084190;
 void fn_80083DE4(void *arg0);
 void fn_80083E10(void *arg0);
 void fn_80083E58(void *arg0);
-void fn_80083F18(S80083F18 *arg0);
+void fn_80083F18(Obj803E93D8 *arg0);
 void *fn_80083CEC(Obj803E93D8 *arg0, s32 arg1);
 void fn_80083DC4(Obj803E93D8 *arg0);
 extern void *lbl_803E9360[];
@@ -137,8 +105,8 @@ void *fn_80083C64(Obj803E93D8 *arg0, M2C_UNK arg1) {
 
 void fn_80083CD0(Obj803E93D8 *arg0) {
     arg0->fB4 = 0;
-    M2C_FIELD(arg0, s32 *, 0xB8) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xFFFF7FFF);
+    arg0->fB8 = 0;
+    arg0->f4 = (s32) (arg0->f4 & 0xFFFF7FFF);
 }
 
 void *fn_80083CEC(Obj803E93D8 *arg0, s32 arg1) {
@@ -239,7 +207,7 @@ void fn_80083E58(void *arg0) {
     }
 }
 
-void fn_80083F18(S80083F18 *arg0) {
+void fn_80083F18(Obj803E93D8 *arg0) {
     void fn_80083FDC();
     void fn_8008405C();
     void fn_800840B8();
@@ -280,7 +248,7 @@ void fn_80083F18(S80083F18 *arg0) {
     }
 }
 
-void fn_80083FDC(S80083FDC *arg0) {
+void fn_80083FDC(S80083E58 *arg0) {
     void fn_8009429C(void *, s32 *);
     M2C_UNK fn_80084218(void *);
     s32 sp8;
@@ -296,7 +264,7 @@ void fn_80083FDC(S80083FDC *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
-void fn_8008405C(S8008405C *arg0) {
+void fn_8008405C(S80083E58 *arg0) {
     M2C_UNK fn_800842A0(void *);
     void fn_8009429C(void *, s32 *);
     s32 sp8;
@@ -348,7 +316,7 @@ void fn_80084110(S80084110 *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
-void fn_80084190(S80084190 *arg0) {
+void fn_80084190(S80084110 *arg0) {
     void fn_8009429C(void *, s32 *);
     s32 sp8;
     s32 temp_r4;
@@ -376,7 +344,7 @@ void *fn_800AEC00(s32, s32, M2C_UNK);
 M2C_UNK fn_800B6BC4(void *, s32);
 void *obj;
 void *ret;
-if (!(M2C_FIELD(arg0,s32*,4)&0x8000)) return 0;
+if (!(((Obj803E93D8 *)arg0)->f4&0x8000)) return 0;
 obj=((Obj803E93D8 *)arg0)->fB8;
 if(obj != NULL) {
 DeleteChild83D58(obj);
@@ -384,14 +352,14 @@ DeleteChild83D58(obj);
 }
 ret=fn_800AEC00(((Obj803E93D8 *)arg0)->fB4,((Obj803E93D8 *)arg0)->fC0,0);
 ((Obj803E93D8 *)arg0)->fB8=ret;
-fn_800B6BC4(ret,M2C_FIELD(arg0,s32*,0xA8));
+fn_800B6BC4(ret,((s32)((Obj803E93D8 *)arg0)->fA8));
 return 1;
 }
 
 #pragma push
 #pragma cplusplus on
 extern "C" s32 fn_800842A0(void *arg0) {
-Child842A0 *child=M2C_FIELD(arg0,Child842A0**,0xB8);
+Child842A0 *child=((Child842A0 *)((Obj803E93D8 *)arg0)->fB8);
 if(child) { delete child; ((Obj803E93D8 *)arg0)->fB8=NULL; }
 return 1;
 }

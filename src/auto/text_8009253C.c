@@ -110,14 +110,14 @@ extern "C" void *fn_80092720(Obj803EAA08 *arg0, s32 arg1) {
         if (lbl_8056FE18 == arg0) {
             lbl_8056FE18 = NULL;
         }
-        p = M2C_FIELD(arg0, VObj80092720 **, 0x94);
+        p = ((VObj80092720 *)arg0->f94);
         if (p != NULL) {
             if (p != NULL) {
                 p->destroy(1);
             }
             arg0->f94 = NULL;
         }
-        p = M2C_FIELD(arg0, VObj80092720 **, 0xB0);
+        p = ((VObj80092720 *)arg0->fB0);
         if (p != NULL) {
             if (p != NULL) {
                 p->destroy(1);

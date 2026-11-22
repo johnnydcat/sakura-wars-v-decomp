@@ -1,6 +1,37 @@
 /* Functions from 0x8007E81C to 0x8007F45C, found by decomp-toolkit. */
 #include "common.h"
 #include "cls/Obj803EAB08.h"
+/* structs of this unit (struct conversion, hgen) */
+/* T8007EF44_p: object behind PushFloatArg8007EF44:list, PushIntArg8007EF44:list, PushIntArg8007EF44:q, fn_8007EF44:p (inferred from its accesses, s51) */
+#define T8007EF44_p_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4; \
+    void *f8; \
+    s32 fC; \
+    s32 f10;
+typedef struct T8007EF44_p { T8007EF44_p_MEMBERS } T8007EF44_p;
+/* T8007EF44_str: object behind PushFloatArg8007EF44:str, PushIntArg8007EF44:str, fn_8007ECAC:node, fn_8007EF44:str (inferred from its accesses, s51) */
+#define T8007EF44_str_MEMBERS \
+    u8 p0[0x8]; \
+    s32 f8; \
+    u8 pC[0xB0]; \
+    f32 fBC; \
+    f32 fC0; \
+    u8 pC4[0x2C]; \
+    u32 fF0; \
+    u8 pF4[0x2C]; \
+    void *f120; \
+    u8 p124[0x2B0]; \
+    void *f3D4;
+typedef struct T8007EF44_str { T8007EF44_str_MEMBERS } T8007EF44_str;
+/* TPushFloatArg8007EF44_q: object behind PushFloatArg8007EF44:q (inferred from its accesses, s51) */
+#define TPushFloatArg8007EF44_q_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4; \
+    T8007EF44_str *f8; \
+    f32 fC; \
+    s32 f10;
+typedef struct TPushFloatArg8007EF44_q { TPushFloatArg8007EF44_q_MEMBERS } TPushFloatArg8007EF44_q;
 typedef struct RenderQuad7ECAC { f32 v[4][4]; } RenderQuad7ECAC;
 extern const RenderQuad7ECAC lbl_803B85B8;
 extern void *lbl_805709A0;
@@ -14,20 +45,20 @@ extern const u32 lbl_803E8CC0[0x14];
 extern u32 lbl_803E8D10[0x10];
 
 static inline void PushIntArg8007EF44(void *list, s32 v) {
-    u8 *q = (u8 *)fn_803AF448(list);
-    void *str;
-    M2C_FIELD(q, s32 *, 4) = 0; M2C_FIELD(q, s32 *, 0x10) = 0; M2C_FIELD(q, s32 *, 0xC) = v;
-    str = M2C_FIELD(q, void **, 8);
-    if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
-    M2C_FIELD(q, void **, 8) = NULL;
+    T8007EF44_p *q = (T8007EF44_p *)fn_803AF448(list);
+    T8007EF44_str *str;
+    q->f4 = 0; q->f10 = 0; q->fC = v;
+    str = q->f8;
+    if (str && --str->f8 == 0) fn_8037D0E8(str, 0);
+    q->f8 = NULL;
 }
 static inline void PushFloatArg8007EF44(void *list, f32 v) {
-    u8 *q = (u8 *)fn_803AF448(list);
-    void *str;
-    M2C_FIELD(q, s32 *, 4) = 0; M2C_FIELD(q, s32 *, 0x10) = 1; M2C_FIELD(q, f32 *, 0xC) = v;
-    str = M2C_FIELD(q, void **, 8);
-    if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
-    M2C_FIELD(q, void **, 8) = NULL;
+    TPushFloatArg8007EF44_q *q = (TPushFloatArg8007EF44_q *)fn_803AF448(list);
+    T8007EF44_str *str;
+    q->f4 = 0; q->f10 = 1; q->fC = v;
+    str = q->f8;
+    if (str && --str->f8 == 0) fn_8037D0E8(str, 0);
+    q->f8 = NULL;
 }
 
 #pragma cplusplus on
@@ -51,7 +82,7 @@ extern "C" void fn_8001003C(void *);
 
 void *fn_8007E81C(Obj803E8D10 *arg0, void *arg1) {
     void fn_80093C3C();
-    void fn_8007E8AC(void *);
+    void fn_8007E8AC(Obj803E8D10 *);
     void fn_8009518C(void *, void *);
     extern const f32 lbl_80571918;
     extern const f32 lbl_8057191C;
@@ -71,9 +102,9 @@ void *fn_8007E81C(Obj803E8D10 *arg0, void *arg1) {
     return arg0;
 }
 
-void fn_8007E8AC(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0xC4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC8) = 0;
+void fn_8007E8AC(Obj803E8D10 *arg0) {
+    arg0->fC4 = 0;
+    arg0->fC8 = 0;
 }
 
 void *fn_8007E8BC(Obj803E8D10 *arg0, s32 arg1) {
@@ -105,12 +136,12 @@ void fn_8007E92C(Obj803E8D10 *arg0, s32 arg1, f32 farg0, f32 farg1) {
     u32 var_r3;
     u32 var_r3_2;
 
-    temp_r0 = (M2C_FIELD(arg0, s32 *, 4) | 0x8000) & 0xFFFFFF3F;
-    M2C_FIELD(arg0, s32 *, 4) = temp_r0;
+    temp_r0 = (arg0->f4 | 0x8000) & 0xFFFFFF3F;
+    arg0->f4 = temp_r0;
     if (arg1 != 0) {
-        M2C_FIELD(arg0, s32 *, 4) = (s32) (temp_r0 | 0x4000);
+        arg0->f4 = (s32) (temp_r0 | 0x4000);
     } else {
-        M2C_FIELD(arg0, s32 *, 4) = (s32) (temp_r0 & 0xFFFFBFFF);
+        arg0->f4 = (s32) (temp_r0 & 0xFFFFBFFF);
     }
     var_r30 = 0x1E;
 loop_4:
@@ -124,7 +155,7 @@ loop_4:
             goto loop_4;
         }
     }
-    M2C_FIELD(arg0, u32 *, 0x9C) = var_r3;
+    arg0->f9C = var_r3;
     var_r30_2 = 0x1E;
 loop_9:
     if (__cvt_fp2unsigned(farg1) > (u32) (1 << var_r30_2)) {
@@ -137,7 +168,7 @@ loop_9:
             goto loop_9;
         }
     }
-    M2C_FIELD(arg0, u32 *, 0xA0) = var_r3_2;
+    arg0->fA0 = var_r3_2;
     arg0->f94 = farg0;
     arg0->f98 = farg1;
 }
@@ -198,20 +229,20 @@ void fn_8007EB34(Obj803E8D10 *arg0) {
 void fn_8007EBE0(Obj803E8D10 *arg0) {
     Obj *obj;
 
-    if (M2C_FIELD(arg0, s32 *, 4) & 0x80) {
+    if (arg0->f4 & 0x80) {
         fn_8001003C((u8 *)arg0 + 0xAC);
-        obj = M2C_FIELD(arg0, Obj **, 0xC4);
+        obj = ((Obj *)arg0->fC4);
         if (obj != NULL) {
             obj->destroy();
             arg0->fC4 = NULL;
         }
-        obj = M2C_FIELD(arg0, Obj **, 0xC8);
+        obj = ((Obj *)arg0->fC8);
         if (obj != NULL) {
             obj->destroy();
             arg0->fC8 = NULL;
         }
         arg0->fA8 = 3;
-        M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 4) & 0xFFFF0000;
+        arg0->f4 = arg0->f4 & 0xFFFF0000;
     }
 }
 #pragma cplusplus reset
@@ -237,7 +268,7 @@ s32 fn_8007ECAC(Obj803E8D10 *arg0) {
  void *fn_80095D1C(s32);void fn_8007F658(void*);void fn_800B6C20(void*);
  f32 rect[4];
  RenderQuad7ECAC quad;
- void *node,*context,*drawContext;
+ T8007EF44_str *node,*context,*drawContext;
  u32 flags;
  f32 oldX,oldY;
  if(!(arg0->f4&0x8000)){fn_8007EBE0(arg0);return 0;}
@@ -252,58 +283,58 @@ s32 fn_8007ECAC(Obj803E8D10 *arg0) {
  quad.v[2][0]=rect[2];quad.v[2][1]=rect[1];
  quad.v[3][0]=rect[2];quad.v[3][1]=rect[3];
  context=lbl_805709A0;fn_80362BB0(context);
- M2C_FIELD(M2C_FIELD(context,void**,0x120),u16*,0x42)=0;
+ M2C_FIELD(context->f120,u16*,0x42)=0;
  fn_80362408(&quad,4,4,1);
  if(!(arg0->f4&0x2000)){
  node=fn_80095D1C(0x105);fn_8007F658(node);
- node=M2C_FIELD(node,void**,0x3D4);
- oldX=M2C_FIELD(node,f32*,0xBC);oldY=M2C_FIELD(node,f32*,0xC0);
- M2C_FIELD(node,f32*,0xBC)=arg0->fA4;
- flags=M2C_FIELD(node,u32*,0xF0)|0x80000000;
- M2C_FIELD(node,u32*,0xF0)=flags;
- M2C_FIELD(node,f32*,0xC0)=arg0->fA4;
- M2C_FIELD(node,u32*,0xF0)=flags;
+ node=node->f3D4;
+ oldX=node->fBC;oldY=node->fC0;
+ node->fBC=arg0->fA4;
+ flags=node->fF0|0x80000000;
+ node->fF0=flags;
+ node->fC0=arg0->fA4;
+ node->fF0=flags;
  fn_800B6C20(node);
- M2C_FIELD(node,f32*,0xBC)=oldX;
- M2C_FIELD(node,u32*,0xF0)|=0x80000000;
- M2C_FIELD(node,f32*,0xC0)=oldY;
- M2C_FIELD(node,u32*,0xF0)|=0x80000000;
+ node->fBC=oldX;
+ node->fF0|=0x80000000;
+ node->fC0=oldY;
+ node->fF0|=0x80000000;
  }
  drawContext=lbl_805709A0;fn_80362BB0(drawContext);
- M2C_FIELD(M2C_FIELD(drawContext,void**,0x120),u8*,0x4C)=4;
+ M2C_FIELD(drawContext->f120,u8*,0x4C)=4;
  drawContext=lbl_805709A0;fn_80362BB0(drawContext);
- M2C_FIELD(M2C_FIELD(drawContext,void**,0x120),u16*,0x42)=0xFFFF;
+ M2C_FIELD(drawContext->f120,u16*,0x42)=0xFFFF;
  fn_80362408(&quad,4,4,1);
  drawContext=lbl_805709A0;fn_80362BB0(drawContext);
- M2C_FIELD(M2C_FIELD(drawContext,void**,0x120),u8*,0x4C)=3;
+ M2C_FIELD(drawContext->f120,u8*,0x4C)=3;
 #pragma cplusplus on
- M2C_FIELD(arg0,RenderObj7ECAC**,0xAC)->render(arg0->fC4,arg0->fC8,1,0,1);
+ ((RenderObj7ECAC *)arg0->fAC)->render(arg0->fC4,arg0->fC8,1,0,1);
  fn_8000FC40();arg0->f4|=0x40;
  }
- return M2C_FIELD(arg0,s32*,0xC4);
+ return ((s32)arg0->fC4);
 }
 #pragma pop
 
 void fn_8007EF44(Obj803E8D10 *arg0, void *arg1, s8 *arg2) {
 u8 *p;
-void *str;
+T8007EF44_str *str;
 s32 len;
 p=fn_803AF448(arg1);
-M2C_FIELD(p,s32*,4)=1; M2C_FIELD(p,s32*,0x10)=2;
-str=M2C_FIELD(p,void**,8);
-if(str && --M2C_FIELD(str,s32*,8)==0) fn_8037D0E8(str,0);
+((T8007EF44_p *)p)->f4=1; ((T8007EF44_p *)p)->f10=2;
+str=((T8007EF44_p *)p)->f8;
+if(str && --str->f8==0) fn_8037D0E8(str,0);
 if(arg2 && *arg2) {
 len=strlen((s32)arg2);
 if(!arg2 || len<=0) str=NULL;
-else str=(void*)fn_803ACD98((s32*)(p+8),(s32)arg2,len,0);
-M2C_FIELD(p,void**,8)=str;
-} else M2C_FIELD(p,void**,8)=NULL;
+else str=(T8007EF44_str *)fn_803ACD98((s32*)(p+8),(s32)arg2,len,0);
+((T8007EF44_p *)p)->f8=str;
+} else ((T8007EF44_p *)p)->f8=NULL;
 PushFloatArg8007EF44(p,arg0->f94);
 PushFloatArg8007EF44(p,arg0->f98);
 PushIntArg8007EF44(p,arg0->f9C);
 PushIntArg8007EF44(p,arg0->fA0);
 PushFloatArg8007EF44(p,arg0->fA4);
-PushIntArg8007EF44(p,M2C_FIELD(arg0,s32*,4)&0xFF00);
+PushIntArg8007EF44(p,arg0->f4&0xFF00);
 }
 
 void fn_8007F1E4(void *arg0) {
@@ -351,7 +382,7 @@ void fn_8007F23C(Obj803E8D10 *arg0) {
 
     fn_8007E928();
     fn_8007E8AC(arg0);
-    p = M2C_FIELD(arg0, Pair **, 0x38);
+    p = ((Pair *)arg0->f38);
     src.hi = p->hi;
     src.lo = p->lo;
     t0.v = fn_803AD5E0(&src, 0);

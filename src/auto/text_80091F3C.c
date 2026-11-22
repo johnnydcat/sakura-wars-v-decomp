@@ -90,15 +90,15 @@ void *fn_80091F94(Obj803EA9B0 *arg0, s32 arg1) {
 void fn_80092000(void *arg0);
 void fn_80092000(void *arg0) {
     
-    s32 temp = M2C_FIELD(arg0, s32 *, 4);
+    s32 temp = ((Obj803EA9B0 *)arg0)->f4;
     ((Obj803EA9B0 *)arg0)->f94 = 0.0f;
-    M2C_FIELD(arg0, s32 *, 4) = temp & 0xFFFF0000;
+    ((Obj803EA9B0 *)arg0)->f4 = temp & 0xFFFF0000;
 }
 
 void fn_80092018(void *arg0);
 void fn_80092018(void *arg0) {
     M2C_UNK fn_80011D80();
-    if (!(M2C_FIELD(arg0, s32 *, 4) & 0x4000)) {
+    if (!(((Obj803EA9B0 *)arg0)->f4 & 0x4000)) {
         return;
     }
     fn_80011D80();

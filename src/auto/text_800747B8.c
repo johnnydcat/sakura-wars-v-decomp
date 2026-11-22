@@ -1,6 +1,23 @@
 /* Functions from 0x800747B8 to 0x8007513C, found by decomp-toolkit. */
 #include "common.h"
 #include "cls/Obj803EAB08.h"
+/* structs of this unit (struct conversion, hgen) */
+/* T80074BE0_p: object behind PushFloatArg80074BE0:list, PushIntArg80074BE0:list, PushIntArg80074BE0:q, fn_80074BE0:p (inferred from its accesses, s51) */
+#define T80074BE0_p_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4; \
+    void *f8; \
+    s32 fC; \
+    s32 f10;
+typedef struct T80074BE0_p { T80074BE0_p_MEMBERS } T80074BE0_p;
+/* TPushFloatArg80074BE0_q: object behind PushFloatArg80074BE0:q (inferred from its accesses, s51) */
+#define TPushFloatArg80074BE0_q_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4; \
+    void *f8; \
+    f32 fC; \
+    s32 f10;
+typedef struct TPushFloatArg80074BE0_q { TPushFloatArg80074BE0_q_MEMBERS } TPushFloatArg80074BE0_q;
 extern void *lbl_803E8380[];
 extern void *lbl_803E83A8[];
 void *fn_803AF448(void *);
@@ -8,20 +25,20 @@ void fn_8037D0E8(void *, s32);
 s32 fn_803ACD98(s32 *, s32, s32, M2C_UNK);
 s32 strlen(s32);
 static inline void PushIntArg80074BE0(void *list, s32 v) {
-    u8 *q = (u8 *)fn_803AF448(list);
+    T80074BE0_p *q = (T80074BE0_p *)fn_803AF448(list);
     void *str;
-    M2C_FIELD(q, s32 *, 4) = 0; M2C_FIELD(q, s32 *, 0x10) = 0; M2C_FIELD(q, s32 *, 0xC) = v;
-    str = M2C_FIELD(q, void **, 8);
+    q->f4 = 0; q->f10 = 0; q->fC = v;
+    str = q->f8;
     if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
-    M2C_FIELD(q, void **, 8) = NULL;
+    q->f8 = NULL;
 }
 static inline void PushFloatArg80074BE0(void *list, f32 v) {
-    u8 *q = (u8 *)fn_803AF448(list);
+    TPushFloatArg80074BE0_q *q = (TPushFloatArg80074BE0_q *)fn_803AF448(list);
     void *str;
-    M2C_FIELD(q, s32 *, 4) = 0; M2C_FIELD(q, s32 *, 0x10) = 1; M2C_FIELD(q, f32 *, 0xC) = v;
-    str = M2C_FIELD(q, void **, 8);
+    q->f4 = 0; q->f10 = 1; q->fC = v;
+    str = q->f8;
     if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
-    M2C_FIELD(q, void **, 8) = NULL;
+    q->f8 = NULL;
 }
 
 typedef union Value74F18 { u64 v; struct { s32 hi, lo; } i; } Value74F18;
@@ -48,7 +65,7 @@ void *fn_800747B8(Obj803E83A8 *arg0, M2C_UNK arg1) {
 
     fn_80093C3C(arg0, arg1, 0x118);
     arg0->f10 = lbl_803E83A8;
-    M2C_FIELD(arg0, s32 *, 0x94) = 0;
+    arg0->f94 = 0;
     arg0->fA0 = 0.0f;
     arg0->fA4 = 0.0f;
     arg0->fA8 = 0.0f;
@@ -68,7 +85,7 @@ extern "C" void *fn_80074848(Obj803E83A8 *arg0, s32 arg1) {
     VChild *child;
 
     if (arg0 != NULL) {
-        child = M2C_FIELD(arg0, VChild **, 0x94);
+        child = ((VChild *)arg0->f94);
         arg0->f10 = lbl_803E83A8;
         if (child != NULL) {
             child->destroy();
@@ -94,7 +111,7 @@ void fn_800748D8(Obj803E83A8 *arg0, f32 farg0) {
         var_f1 = 0.0f;
     }
     arg0->fA0 = var_f1;
-    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xFFFF7FFF);
+    arg0->f4 = (s32) (arg0->f4 & 0xFFFF7FFF);
 }
 
 void fn_8007490C(Obj803E83A8 *arg0, f32 arg1, f32 arg2) {
@@ -121,7 +138,7 @@ void fn_8007490C(Obj803E83A8 *arg0, f32 arg1, f32 arg2) {
         arg0->fAC = 1.0f;
     }
     arg0->fB0 = 0.0f;
-    M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 4) | 0x8000;
+    arg0->f4 = arg0->f4 | 0x8000;
 }
 
 void fn_80074988(Obj803E83A8 *arg0) {
@@ -132,7 +149,7 @@ void fn_80074988(Obj803E83A8 *arg0) {
     f32 temp_f3;
     f32 temp_f4;
 
-    if (M2C_FIELD(arg0, s32 *, 4) & 0x8000) {
+    if (arg0->f4 & 0x8000) {
         temp_f2 = (f32) (u32) lbl_8043B210[0] * M2C_FIELD(&lbl_8043B210, f32 *, 0x44);
         arg0->fB0 = arg0->fB0 + temp_f2;
         if (arg0->fB0 > arg0->fAC) {
@@ -145,7 +162,7 @@ void fn_80074988(Obj803E83A8 *arg0) {
         temp_f4 = temp_f1 / temp_f2;
         arg0->fA0 = temp_f4 * (temp_f0 - temp_f3) + temp_f3;
         if (temp_f1 == temp_f2) {
-            M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 4) & 0xFFFF7FFF;
+            arg0->f4 = arg0->f4 & 0xFFFF7FFF;
         }
     }
 }
@@ -169,7 +186,7 @@ extern "C" void fn_80074A1C(Obj803E83A8 *arg0) {
     register void *p;
     VChild *child;
     if (arg0->fA0 <= 0.0f) {
-        child = M2C_FIELD(arg0, VChild **, 0x94);
+        child = ((VChild *)arg0->f94);
         if (child != NULL) {
             child->destroy();
             arg0->f94 = NULL;
@@ -232,16 +249,16 @@ void fn_80074BE0(Obj803E83A8 *arg0, void *arg1, s8 *arg2) {
     void *str;
     s32 len;
     p = (u8 *)fn_803AF448(arg1);
-    M2C_FIELD(p, s32 *, 4) = 1; M2C_FIELD(p, s32 *, 0x10) = 2;
-    str = M2C_FIELD(p, void **, 8);
+    ((T80074BE0_p *)p)->f4 = 1; ((T80074BE0_p *)p)->f10 = 2;
+    str = ((T80074BE0_p *)p)->f8;
     if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
     if (arg2 && *arg2) {
         len = strlen((s32)arg2);
         if (!arg2 || len <= 0) str = NULL;
         else str = (void *)fn_803ACD98((s32 *)(p + 8), (s32)arg2, len, 0);
-        M2C_FIELD(p, void **, 8) = str;
-    } else M2C_FIELD(p, void **, 8) = NULL;
-    PushIntArg80074BE0(p, (u16)M2C_FIELD(arg0, s32 *, 4));
+        ((T80074BE0_p *)p)->f8 = str;
+    } else ((T80074BE0_p *)p)->f8 = NULL;
+    PushIntArg80074BE0(p, (u16)arg0->f4);
     PushIntArg80074BE0(p, arg0->f98);
     PushIntArg80074BE0(p, arg0->f9C);
     PushFloatArg80074BE0(p, arg0->fA0);
@@ -270,7 +287,7 @@ Value74F18 t13;
 Value74F18 t14;
 Value74F18 t15;
 s32 zero;
-Pair74F18 *p=M2C_FIELD(arg0,Pair74F18**,0x38);
+Pair74F18 *p=((Pair74F18 *)arg0->f38);
 src.hi=p->hi; src.lo=p->lo;
 t0.v=fn_803AD5E0(&src,0); x=t0;
 arg0->f4&=0xFFFF0000;

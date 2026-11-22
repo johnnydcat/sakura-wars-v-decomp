@@ -93,8 +93,8 @@ void fn_80070ED4(Obj803E7F80 *arg0, s32 arg1, u32 arg2) {
 void fn_80070F78(Obj803E7F80 *arg0, void *arg1) {
     M2C_UNK fn_8037EDD0(void *, void *, s32);
 
-    if (M2C_FIELD(arg0, u8 **, 0x94) != NULL) {
-        fn_8037EDD0(M2C_FIELD(arg0, u8 **, 0x94) + arg0->fA0 * 0x10, arg1, 0x10);
+    if (((u8 *)arg0->f94) != NULL) {
+        fn_8037EDD0(((u8 *)arg0->f94) + arg0->fA0 * 0x10, arg1, 0x10);
         if (++arg0->fA0 == arg0->f98) {
             arg0->fA0 = 0;
         }
@@ -132,7 +132,7 @@ s32 fn_8007100C(Obj803E7F80 *arg0, void *arg1) {
         dst = arr;
         for (i = 0, offset = 0; i < arg0->fA8; offset += 4, dst++, i++) {
             str = *dst;
-            p = M2C_FIELD(arg0, void ***, 0xA4);
+            p = ((void **)arg0->fA4);
             if (str != NULL && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
             str = M2C_FIELD(p, void **, offset);
             if (str != NULL) M2C_FIELD(str, s32 *, 8)++;
@@ -142,7 +142,7 @@ s32 fn_8007100C(Obj803E7F80 *arg0, void *arg1) {
             fn_802157A0(arg0->fA4, fn_80007584);
             arg0->fA4 = 0;
         }
-        M2C_FIELD(arg0, void ***, 0xA4) = arr;
+        arg0->fA4 = (s32)arr;
         arg0->fAC += 10;
     }
     p = &M2C_FIELD(arg0, void ***, 0xA4)[arg0->fA8];
@@ -171,7 +171,7 @@ char *fn_800711BC(Obj803E7F80 *arg0, s32 arg1) {
     if (arg1 < 0 || arg1 >= arg0->fA8) {
         return 0;
     }
-    entry = M2C_FIELD(arg0, char ***, 0xA4)[arg1];
+    entry = ((char **)arg0->fA4)[arg1];
     if (entry != NULL) {
         return entry + 0xC;
     }
@@ -208,7 +208,7 @@ u8 *fn_80071224(Obj803E7F80 *arg0, s32 arg1) {
     if (index >= size) {
         index -= size;
     }
-    return M2C_FIELD(arg0, u8 **, 0x94) + index * 0x10;
+    return ((u8 *)arg0->f94) + index * 0x10;
 }
 
 void fn_800712C0(Obj803E7F80 *arg0) {
@@ -265,7 +265,7 @@ s32 fn_80071328(Obj803E7F80 *arg0, u32 *arg1) {
         src = ((u8 * volatile *)M2C_FIELD(arg0, u8 ***, 0xA4))[j];
         src = src != NULL ? src + 0xC : (u8 *)lbl_8056FC10;
         fn_8037EDD0((u8 *)hdr + off, src, len + 1);
-        off += (M2C_FIELD(arg0, u8 ***, 0xA4)[j] != NULL ? M2C_FIELD(M2C_FIELD(arg0, u8 ***, 0xA4)[j], s32 *, 4) : 0) + 1;
+        off += (((u8 **)arg0->fA4)[j] != NULL ? M2C_FIELD(((u8 **)arg0->fA4)[j], s32 *, 4) : 0) + 1;
     }
     end = (off + 15) & ~15;
     for (i = off; i < end; i++) {

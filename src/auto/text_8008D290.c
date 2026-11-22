@@ -2,11 +2,6 @@
 #include "common.h"
 #include "cls/Obj803EAB08.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S8008D4A8: first parameter of fn_8008D4A8 */
-#define S8008D4A8_MEMBERS \
-    u8 p0[0xA0]; \
-    void *fA0;
-typedef struct S8008D4A8 { S8008D4A8_MEMBERS } S8008D4A8;
 /* S8008D7D4: first parameter of fn_8008D7D4 */
 #define S8008D7D4_MEMBERS \
     u8 p0[0x58]; \
@@ -54,22 +49,22 @@ void *fn_8008D290(Obj803EA408 *arg0, void *arg1) {
     M2C_UNK fn_8009518C(void *, M2C_UNK *);
 
     fn_80093C3C(arg0, arg1, 0x115);
-    M2C_FIELD(arg0, M2C_UNK **, 0x10) = ((M2C_UNK *)lbl_803EA408);
+    arg0->f10 = ((M2C_UNK *)lbl_803EA408);
     fn_803AD26C((u8 *) arg0 + 0xA4, ((M2C_UNK *)lbl_803EA408));
-    M2C_FIELD(arg0, s32 *, 0xB0) = 0;
+    arg0->fB0 = 0;
     fn_8008D310(arg0);
-    M2C_FIELD(arg0, s32 *, 0xA0) = 0;
+    arg0->fA0 = 0;
     arg0->f0 = 0x5243534D;
     fn_8009518C(arg0, ((M2C_UNK *)lbl_803EA230));
     return arg0;
 }
 
 void fn_8008D310(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x94) = 0;
+    ((Obj803EA408 *)arg0)->f94 = 0;
     ((Obj803EA408 *)arg0)->f98 = 0;
-    M2C_FIELD(arg0, s32 *, 0x9C) = 0;
-    M2C_FIELD(arg0, s32 *, 0xAC) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xFFFF0000);
+    ((Obj803EA408 *)arg0)->f9C = 0;
+    ((Obj803EA408 *)arg0)->fAC = 0;
+    ((Obj803EA408 *)arg0)->f4 = (s32) (((Obj803EA408 *)arg0)->f4 & 0xFFFF0000);
 }
 
 void *fn_8008D334(u8 *arg0, s32 arg1) {
@@ -83,11 +78,11 @@ void *fn_8008D334(u8 *arg0, s32 arg1) {
     void *temp_r3;
 
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, M2C_UNK **, 0x10) = ((M2C_UNK *)lbl_803EA408);
+        ((Obj803EA408 *)arg0)->f10 = ((M2C_UNK *)lbl_803EA408);
         fn_8008D3E8(arg0);
         if (((Obj803EA408 *)arg0)->fA0 != NULL) {
             fn_80010E90(((Obj803EA408 *)arg0)->fA0, 0);
-            M2C_FIELD(arg0, s32 *, 0xA0) = 0;
+            ((Obj803EA408 *)arg0)->fA0 = 0;
         }
         if ((arg0 + 0xB0 != NULL) && (((Obj803EA408 *)arg0)->fB0 != NULL)) {
             temp_r3 = ((Obj803EA408 *)arg0)->fB0;
@@ -114,22 +109,22 @@ extern "C" void fn_8008D3E8(void *arg0) {
     s32 v;
     s32 h;
 
-    child = M2C_FIELD(arg0, ActorVt **, 0x9C);
+    child = ((ActorVt *)((Obj803EA408 *)arg0)->f9C);
     if (child != NULL) {
         child->v11();
         ((Obj803EA408 *)arg0)->f9C = NULL;
     }
-    child = M2C_FIELD(arg0, ActorVt **, 0xAC);
+    child = ((ActorVt *)((Obj803EA408 *)arg0)->fAC);
     if (child != NULL) {
         child->v11();
         ((Obj803EA408 *)arg0)->fAC = NULL;
     }
     v = fn_800A6B60();
     if (v != 0) {
-        h = M2C_FIELD(arg0, s32 *, 0x94);
+        h = ((s32)((Obj803EA408 *)arg0)->f94);
         if (h != 0) {
             fn_800A3CDC(v, h);
-            M2C_FIELD(arg0, s32 *, 0x94) = 0;
+            ((Obj803EA408 *)arg0)->f94 = 0;
         }
         h = ((Obj803EA408 *)arg0)->f98;
         if (h != 0) {
@@ -141,7 +136,7 @@ extern "C" void fn_8008D3E8(void *arg0) {
 
 #pragma cplusplus reset
 
-s32 fn_8008D4A8(S8008D4A8 *arg0, void *arg1) {
+s32 fn_8008D4A8(Obj803EA408 *arg0, void *arg1) {
     M2C_UNK fn_80010E90(void *, s32);
     void *fn_80010E2C(u32, s32);
     void fn_800179FC(void *, const char *, ...);
@@ -193,7 +188,7 @@ void fn_8008D58C(Obj803EA408 *arg0, void *arg1, s8 *arg2) {
  else str=fn_803ACD98(&p->str,arg2,len,0);
  p->str=str;
  } else p->str=NULL;
- v=M2C_FIELD(arg0,s32 *,0x94);
+ v=((s32)arg0->f94);
  q=fn_803AF448(p);
  q->unk4=0; q->unk10=0; q->unkC=v;
  str=q->str;
@@ -219,7 +214,7 @@ s32 fn_8008D6FC(Obj803EA408 *arg0) {
     if ((arg0->f4 & 0x8000) == 0) {
         return 0;
     }
-    return fn_800A3CB4(v, M2C_FIELD(arg0, s32 *, 0x94)) != 0;
+    return fn_800A3CB4(v, ((s32)arg0->f94)) != 0;
 }
 void fn_8008D760(void *arg0) {
     void fn_8009429C(void *, s32 *);
@@ -457,13 +452,13 @@ void fn_8008D8F0(Obj803EA408 *arg0) {
         u32 off;
         s32 i;
         s32 res;
-        child = M2C_FIELD(arg0, struct ActorVt **, 0x9C);
+        child = arg0->f9C;
         arg0->f58 = 20;
         if (child) {
             child->v11();
             arg0->f9C = NULL;
         }
-        child = M2C_FIELD(arg0, struct ActorVt **, 0xAC);
+        child = arg0->fAC;
         if (child) {
             child->v11();
             arg0->fAC = NULL;

@@ -3,6 +3,32 @@
 #include "cls/Obj80407660.h"
 #include "cls/Obj803EAB08.h"
 /* structs of this unit (struct conversion, hgen) */
+/* T801D1CD4_arg0: object behind fn_801D1CD4:arg0, fn_801D1FD8:arg0 (inferred from its accesses, s51) */
+#define T801D1CD4_arg0_MEMBERS \
+    u8 p0[0x94]; \
+    s32 f94; \
+    s32 f98; \
+    s32 f9C; \
+    s32 fA0; \
+    s32 fA4; \
+    f32 fA8;
+typedef struct T801D1CD4_arg0 { T801D1CD4_arg0_MEMBERS } T801D1CD4_arg0;
+/* T801D2100_loaded: object behind fn_801D2100:child, fn_801D2100:loaded, fn_801D2100:p, fn_801D2100:status (inferred from its accesses, s51) */
+#define T801D2100_loaded_MEMBERS \
+    u8 p0[0x4]; \
+    u32 f4; \
+    u8 p8[0x2C]; \
+    void *f34; \
+    u8 p38[0x4]; \
+    void *f3C; \
+    u8 p40[0xA4]; \
+    s32 fE4; \
+    s32 fE8; \
+    u8 pEC[0x4]; \
+    u32 fF0; \
+    u8 pF4[0x2C]; \
+    void *f120;
+typedef struct T801D2100_loaded { T801D2100_loaded_MEMBERS } T801D2100_loaded;
 /* Obj80407648: vtable lbl_80407648 (auto/text_801D1C10.c) */
 #define Obj80407648_MEMBERS \
     u8 p0[0x58]; \
@@ -23,9 +49,9 @@ typedef struct Obj80407654 { u8 unused; } Obj80407654;
     u8 p40[0x18]; \
     s32 f58; \
     u8 p5C[0x38]; \
-    void *f94; \
-    void *f98; \
-    void *f9C; \
+    T801D2100_loaded *f94; \
+    T801D2100_loaded *f98; \
+    T801D2100_loaded *f9C; \
     void *fA0; \
     s32 fA4; \
     f32 fA8;
@@ -124,14 +150,14 @@ void *fn_801D1C68(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_801D1CD4(void *arg0) {
+void fn_801D1CD4(T801D1CD4_arg0 *arg0) {
     
-    M2C_FIELD(arg0, s32 *, 0x94) = 0;
-    M2C_FIELD(arg0, s32 *, 0x98) = 0;
-    M2C_FIELD(arg0, s32 *, 0x9C) = 0;
-    M2C_FIELD(arg0, s32 *, 0xA4) = 0;
-    M2C_FIELD(arg0, f32 *, 0xA8) = 0.0f;
-    M2C_FIELD(arg0, s32 *, 0xA0) = 0;
+    arg0->f94 = 0;
+    arg0->f98 = 0;
+    arg0->f9C = 0;
+    arg0->fA4 = 0;
+    arg0->fA8 = 0.0f;
+    arg0->fA0 = 0;
 }
 
 #pragma cplusplus on
@@ -247,7 +273,7 @@ void fn_801D1F3C(Obj80407648 *arg0) {
 }
 
 void fn_801D1FD8(void *arg0) {
-    void fn_801D1CD4(void *);
+    void fn_801D1CD4(T801D1CD4_arg0 *);
     void fn_8009429C(void *, s32 *);
     s32 sp8;
 
@@ -339,11 +365,11 @@ arg0->f9C=0;}}
 str=0;fn_803AC664(&str,lbl_803C4EE0+0x33,arg0->fA4);
 p=fn_8001787C(0x48);
 if(p)p=fn_800BC744(p,arg0,lbl_803C4EE0,str?(char*)str+12:lbl_8056FC10,1);
-arg0->f9C=p;arg0->f58++;
+arg0->f9C=(T801D2100_loaded *)p;arg0->f58++;
 {void *text=str;if(text && --M2C_FIELD(text,s32*,8)==0)fn_8037D0E8(text,0);}
 break;
 case 16:
-{void *loaded;u32 status;loaded=arg0->f9C;status=M2C_FIELD(loaded,u32*,4);
+{T801D2100_loaded *loaded;u32 status;loaded=arg0->f9C;status=loaded->f4;
 if(status&0x80000000)break;
 if((status&0x40000000)||!(status&0x20000000)){
 fn_800179FC(arg0,lbl_803C4EE0+0x1d,arg0->fA4);
@@ -352,19 +378,19 @@ fn_800179FC(arg0,lbl_803C4EE0+0x1d,arg0->fA4);
 arg0->f9C=0;}}
 error16=-1;fn_8009429C(arg0,&error16);break;
 }
-arg0->fA0=(M2C_FIELD(loaded,s32*,4)&0x20000000)?M2C_FIELD(loaded,void**,0x3c):0;
+arg0->fA0=(M2C_FIELD(loaded,s32*,4)&0x20000000)?loaded->f3C:0;
 }
 case 20:
 show:
 arg0->f58=20;fn_8000CD34(0x4e76,0,0);
-p=fn_800AEC00(arg0->f94,0,0);arg0->f98=p;
-M2C_FIELD(p,s32*,0xe4)=2;
-p=arg0->f98;M2C_FIELD(p,u32*,0xf0)|=0x2000;
-M2C_FIELD(arg0->f98,s32*,0xe8)=0xffff;
-p=arg0->f98;M2C_FIELD(p,u32*,0xf0)|=0x1000;
+p=fn_800AEC00(arg0->f94,0,0);arg0->f98=(T801D2100_loaded *)p;
+((T801D2100_loaded *)p)->fE4=2;
+p=arg0->f98;((T801D2100_loaded *)p)->fF0|=0x2000;
+arg0->f98->fE8=0xffff;
+p=arg0->f98;((T801D2100_loaded *)p)->fF0|=0x1000;
 p=arg0->f94;
-fn_8001FFA0((M2C_FIELD(p,u32*,4)&0x20000000)?M2C_FIELD(p,void**,0x34):0,arg0->fA0,0x48544558,1,0,0);
-p=M2C_FIELD(arg0->f98,void**,0x120);if(p)fn_8001B480(p,0,0,0);
+fn_8001FFA0((((T801D2100_loaded *)p)->f4&0x20000000)?((T801D2100_loaded *)p)->f34:0,arg0->fA0,0x48544558,1,0,0);
+p=arg0->f98->f120;if(p)fn_8001B480(p,0,0,0);
 arg0->fA8=60.0f;arg0->f58++;break;
 case 21:
 arg0->fA8-=(f32)M2C_FIELD(lbl_8043B210,u32*,0)*M2C_FIELD(lbl_8043B210,f32*,0x44);
@@ -372,7 +398,7 @@ if(!(arg0->fA8>0.0f)){arg0->f4|=0x8000;done21=0;fn_8009429C(arg0,&done21);}break
 case 30:
 hide:
 arg0->f58=30;fn_8000CD34(0x4e77,0,0);
-p=M2C_FIELD(arg0->f98,void**,0x120);if(p)fn_8001B480(p,0,0,1);
+p=arg0->f98->f120;if(p)fn_8001B480(p,0,0,1);
 arg0->fA8=60.0f;arg0->f58++;
 case 31:
 arg0->fA8-=(f32)M2C_FIELD(lbl_8043B210,u32*,0)*M2C_FIELD(lbl_8043B210,f32*,0x44);

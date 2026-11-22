@@ -1,18 +1,13 @@
 /* Functions from 0x801D73BC to 0x801D78C8, a part of text_801D6E34.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S801D74F8: first parameter of fn_801D74F8 */
+/* S801D74F8: first parameter of fn_801D74F8, fn_801D7628 */
 #define S801D74F8_MEMBERS \
     u8 p0[0x34]; \
     void *f34; \
     u8 p38[0x10]; \
     s32 f48;
 typedef struct S801D74F8 { S801D74F8_MEMBERS } S801D74F8;
-/* S801D7628: first parameter of fn_801D7628 */
-#define S801D7628_MEMBERS \
-    u8 p0[0x34]; \
-    void *f34;
-typedef struct S801D7628 { S801D7628_MEMBERS } S801D7628;
 /* Obj80407A48: vtable lbl_80407A48 (auto/text_801D73BC.c); ctor/dtor fn_801D73BC, fn_801D7408; alloc size 0x60 */
 #define Obj80407A48_MEMBERS \
     u8 p0[0x4]; \
@@ -119,11 +114,11 @@ void fn_801D7474(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void fn_801D74A0(void *arg0, void *arg1) {
-    DelObj *child = M2C_FIELD(arg0, DelObj **, 0x34);
+    DelObj *child = ((DelObj *)((Obj80407A48 *)arg0)->f34);
 
     if (child != NULL) {
         delete child;
-        M2C_FIELD(arg0, void **, 0x34) = NULL;
+        ((Obj80407A48 *)arg0)->f34 = (s32)NULL;
     }
 }
 #pragma cplusplus reset
@@ -156,7 +151,7 @@ void fn_801D74F8(S801D74F8 *arg0,s32 arg1) {
  fn_80096DC8(arg1,0x100,&spC,&sp8);
 }
 
-s32 fn_801D7628(S801D7628 *arg0, s32 arg1, void *arg2) {
+s32 fn_801D7628(S801D74F8 *arg0, s32 arg1, void *arg2) {
     void *fn_8000D760(s32);
     void *fn_800B784C(void *, s32);
     M2C_UNK fn_8037EDD0(void *, void *, s32);
@@ -177,7 +172,7 @@ s32 fn_801D7628(S801D7628 *arg0, s32 arg1, void *arg2) {
     sp8 = (s32) arg0;
     spC = (s32) fn_801D77B4;
     fn_80096DC8(arg1, 0x100, &spC, &sp8);
-    return M2C_FIELD(arg0, s32 *, 0x34);
+    return ((s32)arg0->f34);
 }
 
 void fn_801D76C8(void *arg0);

@@ -1,6 +1,23 @@
 /* Functions from 0x80081C60 to 0x800822E8, found by decomp-toolkit. */
 #include "common.h"
 #include "cls/Obj803EAB08.h"
+/* structs of this unit (struct conversion, hgen) */
+/* T80081E5C_p: object behind PushFloatArg80081E5C:list, PushIntArg80081E5C:list, PushIntArg80081E5C:q, fn_80081E5C:p (inferred from its accesses, s51) */
+#define T80081E5C_p_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4; \
+    void *f8; \
+    s32 fC; \
+    s32 f10;
+typedef struct T80081E5C_p { T80081E5C_p_MEMBERS } T80081E5C_p;
+/* TPushFloatArg80081E5C_q: object behind PushFloatArg80081E5C:q (inferred from its accesses, s51) */
+#define TPushFloatArg80081E5C_q_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4; \
+    void *f8; \
+    f32 fC; \
+    s32 f10;
+typedef struct TPushFloatArg80081E5C_q { TPushFloatArg80081E5C_q_MEMBERS } TPushFloatArg80081E5C_q;
 extern void *lbl_803E9048[];
 extern void *lbl_803E9070[];
 void *fn_803AF448(void *);
@@ -8,20 +25,20 @@ void fn_8037D0E8(void *, s32);
 s32 fn_803ACD98(s32 *, s32, s32, M2C_UNK);
 s32 strlen(s32);
 static inline void PushIntArg80081E5C(void *list, s32 v) {
-    u8 *q = (u8 *)fn_803AF448(list);
+    T80081E5C_p *q = (T80081E5C_p *)fn_803AF448(list);
     void *str;
-    M2C_FIELD(q, s32 *, 4) = 0; M2C_FIELD(q, s32 *, 0x10) = 0; M2C_FIELD(q, s32 *, 0xC) = v;
-    str = M2C_FIELD(q, void **, 8);
+    q->f4 = 0; q->f10 = 0; q->fC = v;
+    str = q->f8;
     if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
-    M2C_FIELD(q, void **, 8) = NULL;
+    q->f8 = NULL;
 }
 static inline void PushFloatArg80081E5C(void *list, f32 v) {
-    u8 *q = (u8 *)fn_803AF448(list);
+    TPushFloatArg80081E5C_q *q = (TPushFloatArg80081E5C_q *)fn_803AF448(list);
     void *str;
-    M2C_FIELD(q, s32 *, 4) = 0; M2C_FIELD(q, s32 *, 0x10) = 1; M2C_FIELD(q, f32 *, 0xC) = v;
-    str = M2C_FIELD(q, void **, 8);
+    q->f4 = 0; q->f10 = 1; q->fC = v;
+    str = q->f8;
     if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
-    M2C_FIELD(q, void **, 8) = NULL;
+    q->f8 = NULL;
 }
 typedef union Value82114 { u64 v; struct { s32 hi, lo; } i; } Value82114;
 typedef struct Pair82114 { s32 hi, lo; } Pair82114;
@@ -62,7 +79,7 @@ void fn_80081D10(Obj803E9070 *arg0, f32 farg0, f32 farg1) {
         arg0->fA0 = 1.0f;
     }
     arg0->fA4 = 0.0f;
-    M2C_FIELD(arg0, s32 *, 4) |= 0x8000;
+    arg0->f4 |= 0x8000;
 }
 
 void fn_80081D4C(Obj803E9070 *arg0) {
@@ -75,7 +92,7 @@ void fn_80081D4C(Obj803E9070 *arg0) {
     f32 end;
     f32 ratio;
 
-    if (M2C_FIELD(arg0, s32 *, 4) & 0x8000) {
+    if (arg0->f4 & 0x8000) {
         temp_f2 = (f32) (u32) lbl_8043B210[0] * M2C_FIELD(&lbl_8043B210, f32 *, 0x44);
         temp_f1 = arg0->fA4 + temp_f2;
         arg0->fA4 = temp_f1;
@@ -86,7 +103,7 @@ void fn_80081D4C(Obj803E9070 *arg0) {
         max = arg0->fA0;
         if (cur == max) {
             arg0->f94 = arg0->f9C;
-            M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 4) & 0xFFFF7FFF;
+            arg0->f4 = arg0->f4 & 0xFFFF7FFF;
         } else {
             ratio = cur / max;
             end = arg0->f9C;
@@ -124,16 +141,16 @@ void fn_80081E5C(Obj803E9070 *arg0, void *arg1, s8 *arg2) {
     s32 len;
 
     p = (u8 *)fn_803AF448(arg1);
-    M2C_FIELD(p, s32 *, 4) = 1; M2C_FIELD(p, s32 *, 0x10) = 2;
-    str = M2C_FIELD(p, void **, 8);
+    ((T80081E5C_p *)p)->f4 = 1; ((T80081E5C_p *)p)->f10 = 2;
+    str = ((T80081E5C_p *)p)->f8;
     if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
     if (arg2 && *arg2) {
         len = strlen((s32)arg2);
         if (!arg2 || len <= 0) str = NULL;
         else str = (void *)fn_803ACD98((s32 *)(p + 8), (s32)arg2, len, 0);
-        M2C_FIELD(p, void **, 8) = str;
-    } else M2C_FIELD(p, void **, 8) = NULL;
-    PushIntArg80081E5C(p, (u16)M2C_FIELD(arg0, s32 *, 4));
+        ((T80081E5C_p *)p)->f8 = str;
+    } else ((T80081E5C_p *)p)->f8 = NULL;
+    PushIntArg80081E5C(p, (u16)arg0->f4);
     PushFloatArg80081E5C(p, arg0->f94);
     PushFloatArg80081E5C(p, arg0->f98);
     PushFloatArg80081E5C(p, arg0->f9C);
@@ -162,7 +179,7 @@ void fn_80082114(Obj803E9070 *arg0) {
  Value82114 t10;
  Value82114 t11;
  s32 zero;
- Pair82114 *p=M2C_FIELD(arg0,Pair82114 **,0x38);
+ Pair82114 *p=((Pair82114 *)arg0->f38);
  src.hi=p->hi;
  src.lo=p->lo;
  fn_803AD26C(&x);

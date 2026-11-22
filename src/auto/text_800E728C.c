@@ -2,11 +2,15 @@
 #include "common.h"
 #include "cls/Obj803EAB08.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S_NotifyPageDone_800E728C: first parameter of NotifyPageDone */
-#define S_NotifyPageDone_800E728C_MEMBERS \
-    u8 p0[0x260]; \
-    s32 f260;
-typedef struct S_NotifyPageDone_800E728C { S_NotifyPageDone_800E728C_MEMBERS } S_NotifyPageDone_800E728C;
+/* T800E74D4_p: object behind fn_800E74D4:p (inferred from its accesses, s51) */
+#define T800E74D4_p_MEMBERS \
+    u8 p0[0x4]; \
+    u32 f4; \
+    u8 p8[0x2C]; \
+    s32 f34; \
+    u8 p38[0x4]; \
+    s32 f3C;
+typedef struct T800E74D4_p { T800E74D4_p_MEMBERS } T800E74D4_p;
 extern const char lbl_803BB998[];
 
 extern u8 lbl_803B9758[];
@@ -236,14 +240,14 @@ void *fn_800E728C(Obj803F7620 *arg0) {
     s32 zero;
 
     fn_800EF33C(arg0);
-    M2C_FIELD(arg0, u8 **, 0x10) = ((u8 *)lbl_803F7620);
+    arg0->f10 = ((u8 *)lbl_803F7620);
     fn_800BBE38((u8 *) arg0 + 0xA4);
     fn_800B9868((u8 *) arg0 + 0x1B8, 1, 1);
     zero = 0;
-    M2C_FIELD(arg0, s32 *, 0x98) = zero;
-    M2C_FIELD(arg0, s32 *, 0x9C) = zero;
-    M2C_FIELD(arg0, s32 *, 0x94) = zero;
-    M2C_FIELD(arg0, s32 *, 0x258) = zero;
+    arg0->f98 = (void *)zero;
+    arg0->f9C = (void *)zero;
+    arg0->f94 = (void *)zero;
+    arg0->f258 = (void *)zero;
     arg0->fA0 = zero;
     arg0->f25C = fn_80095D1C(0x100D);
     arg0->f260 = zero;
@@ -260,14 +264,14 @@ extern "C" void *fn_800E7324(Obj803F7620 *arg0, s32 arg1) {
 DelObj10 *p;
 VTask *q;
 if(arg0) {
-p=M2C_FIELD(arg0,DelObj10 **,0x9c);
+p=((DelObj10 *)arg0->f9C);
 arg0->f10=((u8 *)lbl_803F7620);
 if(p) {delete p; arg0->f9C=0;}
-q=M2C_FIELD(arg0,VTask **,0x98);
+q=((VTask *)arg0->f98);
 if(q) {q->v11(); arg0->f98=0;}
-q=M2C_FIELD(arg0,VTask **,0x94);
+q=((VTask *)arg0->f94);
 if(q) {q->v11(); arg0->f94=0;}
-q=M2C_FIELD(arg0,VTask **,0x258);
+q=((VTask *)arg0->f258);
 if(q) {q->v11(); arg0->f258=0;}
 if(arg0->fA0) {fn_80010E90(arg0->fA0,0); arg0->fA0=0;}
 fn_800B9988((u8 *)arg0+0x1b8,-1);
@@ -307,19 +311,19 @@ s32 handle;
 s32 i;
 s32 value;
 u32 index;
-void *p;
+T800E74D4_p *p;
 p=arg0->f98;
-if(M2C_FIELD(p,u32*,4)&0x20000000)handle=M2C_FIELD(p,s32*,0x34);else handle=0;
+if(p->f4&0x20000000)handle=p->f34;else handle=0;
 for(i=0;i<4;i++){
 value=0;
-index=M2C_FIELD(arg0,u32*,0x26C)+i;
+index=arg0->f26C+i;
 if(i+arg0->f260*4<arg0->f268){
-p=M2C_FIELD(arg0,void**,0x25C);
+p=((void *)arg0->f25C);
 if(index<=7)value=M2C_FIELD((u8*)p+index*4,s32*,0x98);else value=0;
 }
 if(value==0){
 p=arg0->f258;
-if(M2C_FIELD(p,u32*,4)&0x20000000)value=M2C_FIELD(p,s32*,0x3C);else value=0;
+if(p->f4&0x20000000)value=p->f3C;else value=0;
 }
 fn_8001FFA0(handle,value,0x48544558,i,0,0);
 }
@@ -459,7 +463,7 @@ void fn_800E773C(Obj803F7620 *arg0) {
         fn_800E76A0(arg0);
         if (arg0->f94 != NULL) {
 #pragma cplusplus on
-            M2C_FIELD(arg0, VTask **, 0x94)->v11();
+            ((VTask *)arg0->f94)->v11();
 #pragma cplusplus reset
             arg0->f94 = NULL;
         }
@@ -473,7 +477,7 @@ static inline void NotifyPageDone(void *self) {
     void fn_8009429C(void *, s32 *);
     s32 page;
 
-    page = ((S_NotifyPageDone_800E728C *)self)->f260;
+    page = ((Obj803F7620 *)self)->f260;
     fn_8009429C(self, &page);
 }
 

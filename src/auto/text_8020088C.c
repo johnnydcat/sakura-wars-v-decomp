@@ -1,6 +1,15 @@
 /* Functions from 0x8020088C to 0x80200D74 (a part of text_802007B8.c cut where an original source file begins, and its static initialiser fn_80200CD4, was text_80200CD4.c). */
 #include "common.h"
 #include "cls/Obj803EAB08.h"
+/* structs of this unit (struct conversion, hgen) */
+/* T80200C4C_obj: object behind fn_80200C4C:obj (inferred from its accesses, s51) */
+#define T80200C4C_obj_MEMBERS \
+    u8 p0[0x118]; \
+    f32 f118; \
+    u8 p11C[0x8]; \
+    f32 f124; \
+    u16 f128;
+typedef struct T80200C4C_obj { T80200C4C_obj_MEMBERS } T80200C4C_obj;
 /* .sdata2 names of the command table lbl_8040A138 */
 const char lbl_80574778[6] = "start";
 const char lbl_80574780[5] = "stop";
@@ -66,10 +75,10 @@ void *fn_802008E4(Obj8040A188 *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_80200950(void *arg0);
-void fn_80200950(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x94) = 0;
-    M2C_FIELD(arg0, s32 *, 0x98) = 0;
+void fn_80200950(Obj8040A188 *arg0);
+void fn_80200950(Obj8040A188 *arg0) {
+    arg0->f94 = 0;
+    arg0->f98 = 0;
 }
 
 #pragma cplusplus on
@@ -77,24 +86,24 @@ extern "C" void fn_80200960(Obj8040A188 *arg0, void *) {
     Obj *obj;
     DelObj *owned;
 
-    obj = M2C_FIELD(arg0, Obj **, 0x94);
+    obj = ((Obj *)arg0->f94);
     if (obj != NULL) {
         obj->destroy();
         arg0->f94 = NULL;
     }
-    owned = M2C_FIELD(arg0, DelObj **, 0x98);
+    owned = ((DelObj *)arg0->f98);
     if (owned != NULL) {
         delete owned;
         arg0->f98 = NULL;
     }
-    M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 4) & 0xFFFF0000;
+    arg0->f4 = arg0->f4 & 0xFFFF0000;
 }
 #pragma cplusplus reset
 
 void fn_802009E8(Obj8040A188 *arg0) {
 void *fn_80095D1C(s32); void fn_800B6C20(void *); void fn_800B8B6C(void *, f32); s32 fn_801D5200(void *, f32 *);
 f32 sp8; f32 temp; s32 flags;
-if (arg0->f98 == NULL || !((flags = M2C_FIELD(arg0, s32 *, 4)) & 0x8000)) return;
+if (arg0->f98 == NULL || !((flags = arg0->f4) & 0x8000)) return;
 if (!(flags & 0x4000)) {
 if (fn_801D5200(fn_80095D1C(0x1005), &sp8) != 0) {
 temp = lbl_80574798 - sp8;
@@ -163,7 +172,7 @@ void fn_80200A78(Obj8040A188 *arg0) {
         fn_801D5200(fn_80095D1C(0x1005), &sp10);
         temp = lbl_80574798 - sp10;
         fn_800B8B6C(arg0->f98, lbl_80574794 * (temp * lbl_8057479C));
-        M2C_FIELD(arg0, s32 *, 4) |= 0x2000;
+        arg0->f4 |= 0x2000;
         sp8 = 0;
         fn_8009429C(arg0, &sp8);
         break;
@@ -186,17 +195,17 @@ void fn_80200C4C(Obj8040A188 *arg0) {
     M2C_UNK fn_8009429C(void *, s32 *);
     s32 sp8;
     s32 done;
-    void *obj;
+    T80200C4C_obj *obj;
 
     switch (arg0->f58) {
     case 0:
         obj = arg0->f98;
-        M2C_FIELD(obj, u16 *, 0x128) |= 0x8000;
-        M2C_FIELD(arg0, s32 *, 4) |= 0x4000;
+        obj->f128 |= 0x8000;
+        arg0->f4 |= 0x4000;
         arg0->f58 += 1;
     case 1:
         obj = arg0->f98;
-        done = M2C_FIELD(obj, f32 *, 0x118) == M2C_FIELD(obj, f32 *, 0x124);
+        done = obj->f118 == obj->f124;
         if (done) {
             sp8 = 0;
             fn_8009429C(arg0, &sp8);

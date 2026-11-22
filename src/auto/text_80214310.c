@@ -2,16 +2,6 @@
 #include "common.h"
 #include "cls/Obj803EAB08.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S802143DC: first parameter of fn_802143DC */
-#define S802143DC_MEMBERS \
-    u8 p0[0x94]; \
-    void *f94;
-typedef struct S802143DC { S802143DC_MEMBERS } S802143DC;
-/* S80214608: first parameter of fn_80214608 */
-#define S80214608_MEMBERS \
-    u8 p0[0x94]; \
-    void *f94;
-typedef struct S80214608 { S80214608_MEMBERS } S80214608;
 
 s32 strlen(u8 *);
 s32 fn_803ACD98(void *, const char *, s32, M2C_UNK);
@@ -106,7 +96,7 @@ void *fn_80214384(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_802143DC(S802143DC *arg0, s32 arg1, s32 arg2) {
+void fn_802143DC(Obj8040B4D8 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8006AE00(void *, void **, s32);
     s32 fn_802007B8(s32);
     M2C_UNK fn_803AC664(void **, const char *, ...);
@@ -142,7 +132,7 @@ void fn_802143DC(S802143DC *arg0, s32 arg1, s32 arg2) {
     StrRef_release(&fmt);
 }
 
-void fn_80214608(S80214608 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void fn_80214608(Obj8040B4D8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_8006AE00(void *, void **, s32);
     s32 fn_802007B8(s32);
     M2C_UNK fn_803AC664(void **, const char *, ...);

@@ -1,6 +1,12 @@
 /* Functions from 0x800E6A88 to 0x800E728C, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803EAB08.h"
+/* structs of this unit (struct conversion, hgen) */
+/* T800E6F10_obj121: object behind fn_800E6F10:obj121 (inferred from its accesses, s51) */
+#define T800E6F10_obj121_MEMBERS \
+    u8 p0[0x4]; \
+    u32 f4;
+typedef struct T800E6F10_obj121 { T800E6F10_obj121_MEMBERS } T800E6F10_obj121;
 extern const u32 lbl_803BB6E8[];
 extern const u32 lbl_803BB828[];
 extern const u32 lbl_803BB948[];
@@ -180,10 +186,10 @@ void *fn_800E6A88(Obj803F7508 *arg0) {
     M2C_UNK fn_800EF33C();
 
     fn_800EF33C(arg0);
-    M2C_FIELD(arg0, u8 **, 0x10) = ((u8 *)lbl_803F7508);
+    arg0->f10 = ((u8 *)lbl_803F7508);
     arg0->f94 = 0;
     arg0->f320 = 0;
-    M2C_FIELD(arg0, s32 *, 0x31C) = 0;
+    arg0->f31C = 0;
     return arg0;
 }
 
@@ -194,7 +200,7 @@ extern "C" void *fn_800E6AD4(Obj803F7508 *arg0, s32 arg1) {
     VTask *child;
 
     if (arg0 != NULL) {
-        child = M2C_FIELD(arg0, VTask **, 0x31C);
+        child = ((VTask *)arg0->f31C);
         arg0->f10 = ((u8 *)lbl_803F7508);
         if (child != NULL) {
             child->v11();
@@ -371,7 +377,7 @@ void fn_800E6F10(Obj803F7508 *arg0) {
     restart:
         arg0->f58 = 10;
         sp24 = arg0->f32C;
-        fn_8009497C(arg0, M2C_FIELD(arg0, s32 *, 0x31C), 0x20001001, (f32 *)&sp24);
+        fn_8009497C(arg0, ((s32)arg0->f31C), 0x20001001, (f32 *)&sp24);
         arg0->f58++;
         break;
     case 11:
@@ -403,7 +409,7 @@ void fn_800E6F10(Obj803F7508 *arg0) {
         arg0->f58++;
         break;
     case 13:
-        if (M2C_FIELD(obj121, u32 *, 4) & 0x80000000) break;
+        if (((T800E6F10_obj121 *)obj121)->f4 & 0x80000000) break;
         if (((s32 (*)(void *))fn_800E6C2C)(arg0) != 0) break;
     case 20:
         arg0->f58 = 20;
@@ -414,25 +420,25 @@ void fn_800E6F10(Obj803F7508 *arg0) {
         arg0->f58++;
         break;
     case 21:
-        if (!(M2C_FIELD(obj121, u32 *, 4) & 0x2000)) break;
+        if (!(((T800E6F10_obj121 *)obj121)->f4 & 0x2000)) break;
         M2C_FIELD(arg0->f31C, u32 *, 0x18) |= 0x0EF08000;
         fn_80202258();
         arg0->f58++;
     case 22:
         if (fn_80092B6C(0, 0x41000) != 0) {
-            M2C_FIELD(obj121, u32 *, 4) |= 0x1000;
+            ((T800E6F10_obj121 *)obj121)->f4 |= 0x1000;
             arg0->f4 |= 0x8000;
             goto close;
         }
         if (*(volatile u32 *)((u8 *)obj121 + 4) & 0x400) {
-            M2C_FIELD(obj121, u32 *, 4) |= 0x1000;
+            ((T800E6F10_obj121 *)obj121)->f4 |= 0x1000;
             goto close;
         }
         return;
     case 25:
     close:
         arg0->f58 = 25;
-        if (M2C_FIELD(obj121, u32 *, 4) & 0x80000000) break;
+        if (((T800E6F10_obj121 *)obj121)->f4 & 0x80000000) break;
         M2C_FIELD(arg0->f31C, u32 *, 0x18) &= 0xF10F7FFF;
         fn_8020226C();
         if (arg0->f324 >= 0) {

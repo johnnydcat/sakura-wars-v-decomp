@@ -1,35 +1,21 @@
 /* Functions from 0x80071708 to 0x800747B8, a part of text_80070DA4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803EAB08.h"
+#include "cls/Obj80439F84.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S_CellAt74134_80071708: first parameter of CellAt74134 */
-#define S_CellAt74134_80071708_MEMBERS \
-    u8 p0[0x368]; \
-    u8 *f368; \
-    s32 f36C; \
-    s32 f370;
-typedef struct S_CellAt74134_80071708 { S_CellAt74134_80071708_MEMBERS } S_CellAt74134_80071708;
-/* S_GetCell74134_80071708: first parameter of GetCell74134 */
-#define S_GetCell74134_80071708_MEMBERS \
-    u8 p0[0x35C]; \
-    s32 f35C; \
-    s32 f360; \
-    u8 p364[0x4]; \
-    u8 *f368; \
-    s32 f36C; \
-    s32 f370;
-typedef struct S_GetCell74134_80071708 { S_GetCell74134_80071708_MEMBERS } S_GetCell74134_80071708;
-/* S_ReleaseString738BC_80071708: first parameter of ReleaseString738BC */
-#define S_ReleaseString738BC_80071708_MEMBERS \
+/* T800717A4_temp_r3: object behind fn_800717A4:temp_r3 (inferred from its accesses, s51) */
+#define T800717A4_temp_r3_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
-typedef struct S_ReleaseString738BC_80071708 { S_ReleaseString738BC_80071708_MEMBERS } S_ReleaseString738BC_80071708;
-/* S800719DC: first parameter of fn_800719DC */
-#define S800719DC_MEMBERS \
-    void *f0;
-typedef struct S800719DC { S800719DC_MEMBERS } S800719DC;
-/* S80071A54: first parameter of fn_80071A54, fn_80071CB4, fn_80074008 */
-#define S80071A54_MEMBERS \
+typedef struct T800717A4_temp_r3 { T800717A4_temp_r3_MEMBERS } T800717A4_temp_r3;
+/* T80074134_obj: object behind AppendCell74134:v, fn_80071880:ret, fn_80071CB4:menu, fn_80071CB4:str (+6 more) (inferred from its accesses, s51) */
+#define T80074134_obj_MEMBERS \
+    u8 p0[0x4]; \
+    u32 f4; \
+    s32 f8;
+typedef struct T80074134_obj { T80074134_obj_MEMBERS } T80074134_obj;
+/* S_CellAt74134_80071708: first parameter of CellAt74134, GetCell74134, fn_80071A54, fn_80071CB4, fn_80074008, fn_80073678, fn_800738BC, fn_80074134 */
+#define S_CellAt74134_80071708_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u8 p8[0x2C]; \
@@ -39,38 +25,14 @@ typedef struct S800719DC { S800719DC_MEMBERS } S800719DC;
     s32 f40; \
     s32 f44; \
     s32 f48; \
-    u8 p4C[0x8C]; \
+    u8 p4C[0xC]; \
+    s32 f58; \
+    u8 p5C[0x7C]; \
     s32 fD8; \
     u8 pDC[0x170]; \
     s32 f24C; \
     s32 f250; \
     u8 p254[0x100]; \
-    s32 f354; \
-    u8 p358[0x10]; \
-    u8 *f368; \
-    s32 f36C; \
-    s32 f370; \
-    u8 p374[0x8]; \
-    s32 f37C; \
-    u8 p380[0x4]; \
-    s32 f384;
-typedef struct S80071A54 { S80071A54_MEMBERS } S80071A54;
-/* S800735AC: first parameter of fn_800735AC */
-#define S800735AC_MEMBERS \
-    s32 f0; \
-    s32 f4; \
-    u8 p8[0x8]; \
-    s32 f10;
-typedef struct S800735AC { S800735AC_MEMBERS } S800735AC;
-/* S80073678: first parameter of fn_80073678, fn_800738BC, fn_80074134 */
-#define S80073678_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4; \
-    u8 p8[0x50]; \
-    s32 f58; \
-    u8 p5C[0x7C]; \
-    s32 fD8; \
-    u8 pDC[0x278]; \
     s32 f354; \
     s32 f358; \
     s32 f35C; \
@@ -81,12 +43,29 @@ typedef struct S800735AC { S800735AC_MEMBERS } S800735AC;
     s32 f370; \
     f32 f374; \
     f32 f378; \
-    u8 p37C[0x8]; \
+    s32 f37C; \
+    u8 p380[0x4]; \
     s32 f384; \
     s32 f388; \
     s32 f38C;
-typedef struct S80073678 { S80073678_MEMBERS } S80073678;
-/* S80073700: first parameter of fn_80073700 */
+typedef struct S_CellAt74134_80071708 { S_CellAt74134_80071708_MEMBERS } S_CellAt74134_80071708;
+/* S_ReleaseString738BC_80071708: first parameter of ReleaseString738BC */
+#define S_ReleaseString738BC_80071708_MEMBERS \
+    u8 p0[0x8]; \
+    s32 f8;
+typedef struct S_ReleaseString738BC_80071708 { S_ReleaseString738BC_80071708_MEMBERS } S_ReleaseString738BC_80071708;
+/* S800719DC: first parameter of fn_800719DC */
+#define S800719DC_MEMBERS \
+    void *f0;
+typedef struct S800719DC { S800719DC_MEMBERS } S800719DC;
+/* S800735AC: first parameter of fn_800735AC */
+#define S800735AC_MEMBERS \
+    s32 f0; \
+    s32 f4; \
+    u8 p8[0x8]; \
+    s32 f10;
+typedef struct S800735AC { S800735AC_MEMBERS } S800735AC;
+/* S80073700: first parameter of fn_80073700, fn_800737B8 */
 #define S80073700_MEMBERS \
     f32 f0; \
     f32 f4; \
@@ -99,12 +78,6 @@ typedef struct S80073700 { S80073700_MEMBERS } S80073700;
     u8 p0[0x10]; \
     s32 f10;
 typedef struct S80073750 { S80073750_MEMBERS } S80073750;
-/* S800737B8: first parameter of fn_800737B8 */
-#define S800737B8_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    s32 f8;
-typedef struct S800737B8 { S800737B8_MEMBERS } S800737B8;
 /* S800737CC: first parameter of fn_800737CC */
 #define S800737CC_MEMBERS \
     u8 p0[0x8]; \
@@ -131,7 +104,7 @@ typedef struct S80073830 { S80073830_MEMBERS } S80073830;
     s32 f44; \
     void *f48; \
     u8 p4C[0x318]; \
-    void *f364; \
+    T80074134_obj *f364; \
     void *f368; \
     s32 f36C; \
     s32 f370; \
@@ -203,12 +176,12 @@ static inline void *CellAt74134(void *p, s32 col, s32 row) {
     return result;
 }
 static inline void *GetCell74134(void *p) {
-    u8 *data=((S_GetCell74134_80071708 *)p)->f368;
-    s32 row=((S_GetCell74134_80071708 *)p)->f360;
-    s32 col=((S_GetCell74134_80071708 *)p)->f35C;
+    u8 *data=((S_CellAt74134_80071708 *)p)->f368;
+    s32 row=((S_CellAt74134_80071708 *)p)->f360;
+    s32 col=((S_CellAt74134_80071708 *)p)->f35C;
     s32 width;
     void *result;
-    if(!data || col>(width=((S_GetCell74134_80071708 *)p)->f36C+2) || row>((S_GetCell74134_80071708 *)p)->f370)result=0;
+    if(!data || col>(width=((S_CellAt74134_80071708 *)p)->f36C+2) || row>((S_CellAt74134_80071708 *)p)->f370)result=0;
     else result=data+(col+row*width)*12;
     return result;
 }
@@ -282,15 +255,15 @@ void *fn_800717A4(u8 *arg0, s32 arg1) {
     M2C_UNK fn_80093D04(void *, s32);
     M2C_UNK fn_80017884(void *);
     s32 temp_r0;
-    void *temp_r3;
+    T800717A4_temp_r3 *temp_r3;
 
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, M2C_UNK **, 0x10) = (void *)lbl_803E82F8;
+        ((Obj803E82F8 *)arg0)->f10 = (void *)lbl_803E82F8;
         fn_80071974(arg0);
         if ((arg0 + 0x364 != NULL) && (((Obj803E82F8 *)arg0)->f364 != NULL)) {
             temp_r3 = ((Obj803E82F8 *)arg0)->f364;
-            temp_r0 = M2C_FIELD(temp_r3, s32 *, 8) - 1;
-            M2C_FIELD(temp_r3, s32 *, 8) = temp_r0;
+            temp_r0 = temp_r3->f8 - 1;
+            temp_r3->f8 = temp_r0;
             if (temp_r0 == 0) {
                 fn_8037D0E8(temp_r3, 0);
             }
@@ -299,8 +272,8 @@ void *fn_800717A4(u8 *arg0, s32 arg1) {
         fn_800B9988(arg0 + 0x98, -1);
         if ((arg0 + 0x94 != NULL) && (((Obj803E82F8 *)arg0)->f94 != NULL)) {
             temp_r3 = ((Obj803E82F8 *)arg0)->f94;
-            temp_r0 = M2C_FIELD(temp_r3, s32 *, 8) - 1;
-            M2C_FIELD(temp_r3, s32 *, 8) = temp_r0;
+            temp_r0 = temp_r3->f8 - 1;
+            temp_r3->f8 = temp_r0;
             if (temp_r0 == 0) {
                 fn_8037D0E8(temp_r3, 0);
             }
@@ -348,18 +321,18 @@ void fn_80071880(void *arg0) {
         self->unk94 = 0;
     }
     zero = 0;
-    M2C_FIELD(self, s32 *, 0x24C) = zero;
-    M2C_FIELD(self, s32 *, 0x250) = zero;
-    M2C_FIELD(self, s32 *, 0x354) = zero;
-    M2C_FIELD(self, s32 *, 0x35C) = zero;
-    M2C_FIELD(self, s32 *, 0x360) = zero;
-    M2C_FIELD(self, s32 *, 0x368) = zero;
-    M2C_FIELD(self, s32 *, 0x36C) = zero;
-    M2C_FIELD(self, s32 *, 0x370) = zero;
-    M2C_FIELD(self, s32 *, 0x37C) = zero;
-    M2C_FIELD(self, s32 *, 0x384) = -1;
-    M2C_FIELD(self, s32 *, 0x38C) = zero;
-    M2C_FIELD(self, s32 *, 0x388) = zero;
+    ((Obj803E82F8 *)self)->f24C = zero;
+    ((Obj803E82F8 *)self)->f250 = zero;
+    ((Obj803E82F8 *)self)->f354 = zero;
+    ((Obj803E82F8 *)self)->f35C = zero;
+    ((Obj803E82F8 *)self)->f360 = zero;
+    ((Obj803E82F8 *)self)->f368 = zero;
+    ((Obj803E82F8 *)self)->f36C = zero;
+    ((Obj803E82F8 *)self)->f370 = zero;
+    ((Obj803E82F8 *)self)->f37C = zero;
+    ((Obj803E82F8 *)self)->f384 = -1;
+    ((Obj803E82F8 *)self)->f38C = zero;
+    ((Obj803E82F8 *)self)->f388 = zero;
     fn_80071B18(self);
 }
 
@@ -406,7 +379,7 @@ void *fn_800719DC(S800719DC *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_80071A54(S80071A54 *arg0) {
+void fn_80071A54(S_CellAt74134_80071708 *arg0) {
     M2C_UNK fn_8037D0E8(void *, s32);
     
     s32 zero;
@@ -416,7 +389,7 @@ void fn_80071A54(S80071A54 *arg0) {
     void *ref;
     f32 fz;
 
-    if (M2C_FIELD(arg0, void **, 0x368) != NULL) {
+    if (arg0->f368 != NULL) {
         fz = 0.0f;
         zero = 0;
         for (i = 0, off = 0; i < (arg0->f36C + 2) * arg0->f370; i++) {
@@ -534,7 +507,7 @@ void fn_80071CAC(s32 arg0) {
     fn_800B6C20(arg0 + 0x138);
 }
 
-s32 fn_80071CB4(S80071A54 *arg0, char *arg1, void **arg2, s32 arg3) {
+s32 fn_80071CB4(S_CellAt74134_80071708 *arg0, char *arg1, void **arg2, s32 arg3) {
     u32 strlen(const char *);
     s32 fn_803ACD98(void *, const char *, s32, M2C_UNK);
     void *fn_80073700(void *, s32);
@@ -675,7 +648,7 @@ s32 fn_80071CB4(S80071A54 *arg0, char *arg1, void **arg2, s32 arg3) {
         case 0:
             if (*text == 0x3C) {
                 fn_803AD000((Iter80073 *)attr);
-                M2C_FIELD(attr, void **, 0) = lbl_80439F78;
+                ((Obj80439F84 *)attr)->f0 = lbl_80439F78;
                 fn_803AD064(attr, &it);
                 if (fn_80090750(&it, (s32)&lbl_8056EFC4) != 0) {
                     fw = k1 * fn_800909CC(&it);
@@ -743,10 +716,10 @@ s32 fn_80071CB4(S80071A54 *arg0, char *arg1, void **arg2, s32 arg3) {
                     name = NULL;
                     fn_80215630(table, (void *)fn_800735AC, (void *)fn_80007508, 0x14, 0x20);
                     fn_803AD000((Iter80073 *)item);
-                    M2C_FIELD(item, void **, 0) = lbl_80439F78;
+                    ((Obj80439F84 *)item)->f0 = lbl_80439F78;
                     fn_803AD064(item, &it);
-                    while (M2C_FIELD(item, s8 *, 0xC) != 0x28) {
-                        if (M2C_FIELD(item, s32 *, 0x10) == 2) {
+                    while (((s8)((Obj80439F84 *)item)->fC) != 0x28) {
+                        if (((Obj80439F84 *)item)->f10 == 2) {
                             fn_800179FC(arg0, base + 0x258);
                             msg = base + 0x2B4;
                             ReleaseString738BC(*arg2);
@@ -768,8 +741,8 @@ s32 fn_80071CB4(S80071A54 *arg0, char *arg1, void **arg2, s32 arg3) {
                         }
                         fn_803AD110((Iter80073 *)item, 1);
                     }
-                    str = *M2C_FIELD(item, void ***, 4);
-                    pos = (str != NULL ? (char *)str + 0xC : lbl_8056FC10) + M2C_FIELD(item, s32 *, 8);
+                    str = *((void **)((Obj80439F84 *)item)->f4);
+                    pos = (str != NULL ? (char *)str + 0xC : lbl_8056FC10) + ((Obj80439F84 *)item)->f8;
                     str = *M2C_FIELD(&it, void ***, 4);
                     cstr = (str != NULL ? (char *)str + 0xC : lbl_8056FC10) + M2C_FIELD(&it, s32 *, 8);
                     ReleaseString738BC(name);
@@ -1084,7 +1057,7 @@ s32 fn_800735C0(void *arg0, void *arg1) {
     return 0;
 }
 
-s32 fn_80073678(S80073678 *arg0) {
+s32 fn_80073678(S_CellAt74134_80071708 *arg0) {
     void *fn_800A6B60(void);
     s32 fn_800A3CB4(void *, s32);
     u8 *entry;
@@ -1138,9 +1111,9 @@ void *fn_80073750(void *arg0, s32 arg1) {
 
 void fn_800737B8(void *arg0, f32 farg0, f32 farg1);
 void fn_800737B8(void *arg0, f32 farg0, f32 farg1) {
-    ((S800737B8 *)arg0)->f0 = farg0;
-    ((S800737B8 *)arg0)->f4 = farg1;
-    ((S800737B8 *)arg0)->f8 = 0;
+    ((S80073700 *)arg0)->f0 = farg0;
+    ((S80073700 *)arg0)->f4 = farg1;
+    ((S80073700 *)arg0)->f8 = 0;
 }
 
 s32 fn_800737CC(void *arg0, s32 arg1);
@@ -1171,7 +1144,7 @@ void fn_80073830(void *arg0) {
 
 #pragma global_optimizer off
 
-void fn_800738BC(S80073678 *arg0,void * __restrict arg1) {
+void fn_800738BC(S_CellAt74134_80071708 *arg0,void * __restrict arg1) {
 M2C_UNK fn_8037D0E8(void*,s32);
 s32 fn_803ACD98(void*,const char*,s32,M2C_UNK);
 u32 strlen(const char*);
@@ -1322,7 +1295,7 @@ void fn_80073E44(S80073E44 *arg0) {
  s8 *name;
  void *data;
  s32 count,size,len,width,height;
- void *old;
+ T80074134_obj *old;
  u32 a,b;
  fn_80071974(arg0);
  fn_80071880(arg0);
@@ -1332,11 +1305,11 @@ void fn_80073E44(S80073E44 *arg0) {
  arg0->f370=arg0->f3C;
  if(name) {
  old=arg0->f364;
- if(old && --M2C_FIELD(old,s32*,8)==0) fn_8037D0E8(old,0);
+ if(old && --old->f8==0) fn_8037D0E8(old,0);
  if(name && *name) {
  len=strlen((char*)name);
  if(!name || len<=0) old=0;
- else old=(void*)fn_803ACD98((u8*)arg0+0x364,(char*)name,len,0);
+ else old=(T80074134_obj *)fn_803ACD98((u8*)arg0+0x364,(char*)name,len,0);
  arg0->f364=old;
  } else arg0->f364=0;
  }
@@ -1364,9 +1337,9 @@ void fn_80073FFC(s32 *arg0) {
     *arg0 = 0;
 }
 
-void fn_80074008(S80071A54 *arg0) {
+void fn_80074008(S_CellAt74134_80071708 *arg0) {
     M2C_UNK fn_800179FC(void *, char *, ...);
-    s32 fn_80071CB4(S80071A54 *, char *, void **, s32);
+    s32 fn_80071CB4(S_CellAt74134_80071708 *, char *, void **, s32);
     void fn_8009429C(void *, s32 *);
     void fn_800BC29C(void *, s32, s32);
     M2C_UNK fn_8037D0E8(void *, s32);
@@ -1384,7 +1357,7 @@ void fn_80074008(S80071A54 *arg0) {
     } else {
         count = 1;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x368) == 0) {
+    if (arg0->f368 == 0) {
         fn_800179FC(arg0, (void *)lbl_803E82E8);
         spC = -1;
         fn_8009429C(arg0, &spC);
@@ -1416,7 +1389,7 @@ void fn_80074008(S80071A54 *arg0) {
 #pragma fp_contract off
 #pragma opt_strength_reduction off
 
-void fn_80074134(S80073678 *arg0) {
+void fn_80074134(S_CellAt74134_80071708 *arg0) {
     M2C_UNK fn_800B9C4C(void *);
     void *fn_800A6B60(void);
     s32 fn_800A3CB4(void *,s32);
@@ -1428,7 +1401,7 @@ void fn_80074134(S80073678 *arg0) {
     s32 done;
     u32 flags;
     void *entry;
-    void *obj;
+    T80074134_obj *obj;
     s32 v;
     s32 active;
     s32 skip;
@@ -1459,8 +1432,8 @@ void fn_80074134(S80073678 *arg0) {
                 skip=(u32)__cntlzw(v)>>5;
             }
             if(active && &value[1]!=0){
-                obj=(void*)value[1];
-                if(obj && --M2C_FIELD(obj,s32*,8)==0)fn_8037D0E8(obj,0);
+                obj=(T80074134_obj *)value[1];
+                if(obj && --obj->f8==0)fn_8037D0E8(obj,0);
             }
             if(skip) {
                 arg0->f4|=0x1000;
@@ -1489,9 +1462,9 @@ void fn_80074134(S80073678 *arg0) {
                 if(M2C_FIELD(entry,s32*,0x258)!=arg0->f35C ||
                    M2C_FIELD(entry,s32*,0x25C)!=arg0->f360)break;
                 if(M2C_FIELD(entry,u32*,0x260)==1){
-                    obj=(void*)fn_800A3CB4(fn_800A6B60(),M2C_FIELD(entry,s32*,0x254));
+                    obj=(T80074134_obj *)fn_800A3CB4(fn_800A6B60(),M2C_FIELD(entry,s32*,0x254));
                     if(!obj){M2C_FIELD(entry,u32*,0x260)=3;M2C_FIELD(entry,s32*,0x254)=0;}
-                    else {M2C_FIELD(obj,u32*,4)|=0x1000;M2C_FIELD(entry,u32*,0x260)=2;}
+                    else {obj->f4|=0x1000;M2C_FIELD(entry,u32*,0x260)=2;}
                     arg0->f358++;
                 } else if(M2C_FIELD(entry,u32*,0x260)==4){
                     if(fn_80073678(arg0)>0)return;

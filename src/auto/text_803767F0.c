@@ -2,45 +2,68 @@
 #include "common.h"
 #include "cls/S8037686C.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S803767F0: first parameter of fn_803767F0 */
+/* T80377728_arg1: object behind fn_80377728:arg1 (inferred from its accesses, s51) */
+#define T80377728_arg1_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8;
+typedef struct T80377728_arg1 { T80377728_arg1_MEMBERS } T80377728_arg1;
+/* T8037775C_arg1: object behind fn_8037775C:arg1 (inferred from its accesses, s51) */
+#define T8037775C_arg1_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8;
+typedef struct T8037775C_arg1 { T8037775C_arg1_MEMBERS } T8037775C_arg1;
+/* T8037860C_arg1: object behind fn_8037860C:arg1, fn_803788CC:p1, fn_80378D00:arg1 (inferred from its accesses, s51) */
+#define T8037860C_arg1_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8; \
+    u8 pC[0x4]; \
+    f32 f10; \
+    f32 f14; \
+    f32 f18; \
+    u8 p1C[0x4]; \
+    f32 f20; \
+    f32 f24; \
+    f32 f28;
+typedef struct T8037860C_arg1 { T8037860C_arg1_MEMBERS } T8037860C_arg1;
+/* T8037872C_arg1: object behind fn_8037872C:arg1, fn_803787CC:arg2 (inferred from its accesses, s51) */
+#define T8037872C_arg1_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8; \
+    u8 pC[0x4]; \
+    f32 f10; \
+    f32 f14; \
+    f32 f18;
+typedef struct T8037872C_arg1 { T8037872C_arg1_MEMBERS } T8037872C_arg1;
+/* T803793C8_arg1: object behind fn_803793C8:arg1 (inferred from its accesses, s51) */
+#define T803793C8_arg1_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8;
+typedef struct T803793C8_arg1 { T803793C8_arg1_MEMBERS } T803793C8_arg1;
+/* T803793C8_arg2: object behind fn_803793C8:arg2 (inferred from its accesses, s51) */
+#define T803793C8_arg2_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8;
+typedef struct T803793C8_arg2 { T803793C8_arg2_MEMBERS } T803793C8_arg2;
+/* T803793C8_arg3: object behind fn_803793C8:arg3 (inferred from its accesses, s51) */
+#define T803793C8_arg3_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8;
+typedef struct T803793C8_arg3 { T803793C8_arg3_MEMBERS } T803793C8_arg3;
+/* T803796EC_arg1: object behind fn_803796EC:arg1 (inferred from its accesses, s51) */
+#define T803796EC_arg1_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8;
+typedef struct T803796EC_arg1 { T803796EC_arg1_MEMBERS } T803796EC_arg1;
+/* S803767F0: first parameter of fn_803767F0, fn_803793C8, fn_803796EC, fn_8037775C, fn_80377A4C, fn_8037872C, fn_80378D00 */
 #define S803767F0_MEMBERS \
-    u8 p0[0x20]; \
-    f32 f20;
-typedef struct S803767F0 { S803767F0_MEMBERS } S803767F0;
-/* S8037775C: first parameter of fn_8037775C */
-#define S8037775C_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8;
-typedef struct S8037775C { S8037775C_MEMBERS } S8037775C;
-/* S80377A4C: first parameter of fn_80377A4C */
-#define S80377A4C_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8; \
-    u8 pC[0x4]; \
-    f32 f10; \
-    f32 f14; \
-    f32 f18;
-typedef struct S80377A4C { S80377A4C_MEMBERS } S80377A4C;
-/* S8037872C: first parameter of fn_8037872C */
-#define S8037872C_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8;
-typedef struct S8037872C { S8037872C_MEMBERS } S8037872C;
-/* S80378D00: first parameter of fn_80378D00 */
-#define S80378D00_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8; \
-    u8 pC[0x4]; \
-    f32 f10; \
-    f32 f14; \
-    f32 f18;
-typedef struct S80378D00 { S80378D00_MEMBERS } S80378D00;
-/* S803793C8: first parameter of fn_803793C8 */
-#define S803793C8_MEMBERS \
     f32 f0; \
     f32 f4; \
     f32 f8; \
@@ -53,13 +76,7 @@ typedef struct S80378D00 { S80378D00_MEMBERS } S80378D00;
     f32 f24; \
     f32 f28; \
     f32 f2C;
-typedef struct S803793C8 { S803793C8_MEMBERS } S803793C8;
-/* S803796EC: first parameter of fn_803796EC */
-#define S803796EC_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8;
-typedef struct S803796EC { S803796EC_MEMBERS } S803796EC;
+typedef struct S803767F0 { S803767F0_MEMBERS } S803767F0;
 
 extern s32 lbl_80570A58;
 extern s32 lbl_80570A5C;
@@ -416,18 +433,18 @@ f32 fn_80377728(const void *arg0, const void *arg1);
 f32 fn_80377728(const void *arg0, const void *arg1) {
     f32 dx, dy, dz;
 
-    dx = ((S8037686C *)arg0)->f0 - M2C_FIELD(arg1, f32 *, 0);
-    dy = ((S8037686C *)arg0)->f4 - M2C_FIELD(arg1, f32 *, 4);
-    dz = ((S8037686C *)arg0)->f8 - M2C_FIELD(arg1, f32 *, 8);
+    dx = ((S8037686C *)arg0)->f0 - ((T80377728_arg1 *)arg1)->f0;
+    dy = ((S8037686C *)arg0)->f4 - ((T80377728_arg1 *)arg1)->f4;
+    dz = ((S8037686C *)arg0)->f8 - ((T80377728_arg1 *)arg1)->f8;
     return fn_8039DF20(dx * dx + dy * dy + dz * dz);
 }
 
-f32 fn_8037775C(S8037775C *arg0, const void *arg1) {
+f32 fn_8037775C(S803767F0 *arg0, T8037775C_arg1 *arg1) {
     f32 dx, dy, dz;
 
-    dx = arg0->f0 - M2C_FIELD(arg1, f32 *, 0);
-    dy = arg0->f4 - M2C_FIELD(arg1, f32 *, 4);
-    dz = arg0->f8 - M2C_FIELD(arg1, f32 *, 8);
+    dx = arg0->f0 - arg1->f0;
+    dy = arg0->f4 - arg1->f4;
+    dz = arg0->f8 - arg1->f8;
     return dx * dx + dy * dy + dz * dz;
 }
 
@@ -513,9 +530,9 @@ f32 fn_80377A4C(const f32 *arg0, f32 *arg1, f32 *arg2) {
     }
     if (arg2 != NULL) {
         t = (d0 - d1) / d2;
-        x = ((S80377A4C *)arg0)->f18 * t + ((S80377A4C *)arg0)->f8;
-        z = ((S80377A4C *)arg0)->f14 * t + ((S80377A4C *)arg0)->f4;
-        y = ((S80377A4C *)arg0)->f10 * t + ((S80377A4C *)arg0)->f0;
+        x = ((S803767F0 *)arg0)->f18 * t + ((S803767F0 *)arg0)->f8;
+        z = ((S803767F0 *)arg0)->f14 * t + ((S803767F0 *)arg0)->f4;
+        y = ((S803767F0 *)arg0)->f10 * t + ((S803767F0 *)arg0)->f0;
         M2C_FIELD(arg2, f32 *, 0xC) = lbl_805757B4;
         M2C_FIELD(arg2, f32 *, 0x8) = x;
         M2C_FIELD(arg2, f32 *, 0x0) = y;
@@ -875,15 +892,15 @@ f32 fn_8037872C(const void *arg0, const void *arg1);
 f32 fn_8037872C(const void *arg0, const void *arg1) {
     f32 temp_f2;
 
-    temp_f2 = M2C_FIELD(arg1, f32 *, 0x10);
-    if (__fabsf(temp_f2) >= __fabsf(M2C_FIELD(arg1, f32 *, 0x14)) && __fabsf(temp_f2) >= __fabsf(M2C_FIELD(arg1, f32 *, 0x18))) {
-        return (((S8037872C *)arg0)->f0 - M2C_FIELD(arg1, f32 *, 0)) / temp_f2;
+    temp_f2 = ((T8037872C_arg1 *)arg1)->f10;
+    if (__fabsf(temp_f2) >= __fabsf(((T8037872C_arg1 *)arg1)->f14) && __fabsf(temp_f2) >= __fabsf(((T8037872C_arg1 *)arg1)->f18)) {
+        return (((S803767F0 *)arg0)->f0 - ((T8037872C_arg1 *)arg1)->f0) / temp_f2;
     }
-    temp_f2 = M2C_FIELD(arg1, f32 *, 0x14);
-    if (__fabsf(temp_f2) >= __fabsf(M2C_FIELD(arg1, f32 *, 0x10)) && __fabsf(temp_f2) >= __fabsf(M2C_FIELD(arg1, f32 *, 0x18))) {
-        return (((S8037872C *)arg0)->f4 - M2C_FIELD(arg1, f32 *, 4)) / temp_f2;
+    temp_f2 = ((T8037872C_arg1 *)arg1)->f14;
+    if (__fabsf(temp_f2) >= __fabsf(((T8037872C_arg1 *)arg1)->f10) && __fabsf(temp_f2) >= __fabsf(((T8037872C_arg1 *)arg1)->f18)) {
+        return (((S803767F0 *)arg0)->f4 - ((T8037872C_arg1 *)arg1)->f4) / temp_f2;
     }
-    return (((S8037872C *)arg0)->f8 - M2C_FIELD(arg1, f32 *, 8)) / M2C_FIELD(arg1, f32 *, 0x18);
+    return (((S803767F0 *)arg0)->f8 - ((T8037872C_arg1 *)arg1)->f8) / ((T8037872C_arg1 *)arg1)->f18;
 }
 
 f32 fn_803787CC(void *arg0, void *arg1, void *arg2);
@@ -1034,9 +1051,9 @@ M2C_UNK fn_803A1010(void *,void *);
     var_f31 = lbl_805757B0;
     fn_803786D4(&ray[0], (s32)(arg0), (s32)(arg0 + 0x10));
     fn_8037860C((s32)normal, (s32)arg1);
-    plane[0] = M2C_FIELD(arg1,f32 *,0x0);
-    plane[1] = M2C_FIELD(arg1,f32 *,0x4);
-    temp_f3 = M2C_FIELD(arg1,f32 *,0x8);
+    plane[0] = ((T8037860C_arg1 *)arg1)->f0;
+    plane[1] = ((T8037860C_arg1 *)arg1)->f4;
+    temp_f3 = ((T8037860C_arg1 *)arg1)->f8;
     plane[2] = temp_f3;
     plane[4] = normal[0];
     plane[5] = normal[1];
@@ -1087,8 +1104,8 @@ M2C_UNK fn_803A1010(void *,void *);
         var_r31 = 2;
         {
         f32 f, e, d, c, b, a;
-        a=((S80378D00 *)arg0)->f0; b=((S80378D00 *)arg0)->f4; c=((S80378D00 *)arg0)->f8;
-        d=((S80378D00 *)arg0)->f10; e=((S80378D00 *)arg0)->f14; f=((S80378D00 *)arg0)->f18;
+        a=((S803767F0 *)arg0)->f0; b=((S803767F0 *)arg0)->f4; c=((S803767F0 *)arg0)->f8;
+        d=((S803767F0 *)arg0)->f10; e=((S803767F0 *)arg0)->f14; f=((S803767F0 *)arg0)->f18;
         points[0]=a; points[1]=b; points[2]=c; points[4]=d; points[5]=e; points[6]=f;
         }
 block_25:
@@ -1132,9 +1149,9 @@ block_25:
                     var_r22 += 8;
                     var_r21_2 += 0x10;
                 } while (var_r20_2 < 3);
-                temp_f5 = ((S80378D00 *)arg0)->f0;
-                temp_f4 = ((S80378D00 *)arg0)->f4;
-                temp_f3_2 = ((S80378D00 *)arg0)->f8;
+                temp_f5 = ((S803767F0 *)arg0)->f0;
+                temp_f4 = ((S803767F0 *)arg0)->f4;
+                temp_f3_2 = ((S803767F0 *)arg0)->f8;
                 testRay[0] = temp_f5;
                 testRay[1] = temp_f4;
                 testRay[2] = temp_f3_2;
@@ -1147,9 +1164,9 @@ block_25:
                 } else {
                     distances[3] = invalid;
                 }
-                temp_f2 = ((S80378D00 *)arg0)->f10;
-                temp_f1 = ((S80378D00 *)arg0)->f14;
-                temp_f0=((S80378D00 *)arg0)->f18;
+                temp_f2 = ((S803767F0 *)arg0)->f10;
+                temp_f1 = ((S803767F0 *)arg0)->f14;
+                temp_f0=((S803767F0 *)arg0)->f18;
                 testRay[0] = temp_f2;
                 testRay[1] = temp_f1;
                 testRay[2] = temp_f0;
@@ -1179,9 +1196,9 @@ block_25:
         goto block_73;
     }
     if ((s32)arg2 != 0) {
-        temp_f5_2 = ((S80378D00 *)arg0)->f0;
-        temp_f4_2 = ((S80378D00 *)arg0)->f4;
-        temp_f3_3 = ((S80378D00 *)arg0)->f8;
+        temp_f5_2 = ((S803767F0 *)arg0)->f0;
+        temp_f4_2 = ((S803767F0 *)arg0)->f4;
+        temp_f3_3 = ((S803767F0 *)arg0)->f8;
         fallback[0] = temp_f5_2;
         fallback[1] = temp_f4_2;
         fallback[2] = temp_f3_3;
@@ -1195,9 +1212,9 @@ block_25:
         }
         {
         f32 z, y, x;
-        x = ((S80378D00 *)arg0)->f10;
-        y = ((S80378D00 *)arg0)->f14;
-        z = ((S80378D00 *)arg0)->f18;
+        x = ((S803767F0 *)arg0)->f10;
+        y = ((S803767F0 *)arg0)->f14;
+        z = ((S803767F0 *)arg0)->f18;
         fallback[0] = x;
         fallback[1] = y;
         fallback[2] = z;
@@ -1208,18 +1225,18 @@ block_25:
             return 0;
         }
         fn_803A1010(&edgeRay[0], arg1);
-        temp_f4_3 = M2C_FIELD(arg1,f32 *,0x18) - M2C_FIELD(arg1,f32 *,0x8);
-        temp_f3_4 = M2C_FIELD(arg1,f32 *,0x14) - M2C_FIELD(arg1,f32 *,0x4);
-        temp_f1_8 = M2C_FIELD(arg1,f32 *,0x10) - M2C_FIELD(arg1,f32 *,0x0);
+        temp_f4_3 = ((T8037860C_arg1 *)arg1)->f18 - ((T8037860C_arg1 *)arg1)->f8;
+        temp_f3_4 = ((T8037860C_arg1 *)arg1)->f14 - ((T8037860C_arg1 *)arg1)->f4;
+        temp_f1_8 = ((T8037860C_arg1 *)arg1)->f10 - ((T8037860C_arg1 *)arg1)->f0;
         edgeRay[5] = temp_f3_4;
         edgeRay[4] = temp_f1_8;
         edgeRay[6] = temp_f4_3;
         edgeRay[7] = lbl_805757B4;
         *arg2 = fn_80377D60(0, 0, ray, edgeRay);
         fn_803A1010(&edgeRay[0], arg1 + 0x10);
-        temp_f4_4 = M2C_FIELD(arg1,f32 *,0x28) - M2C_FIELD(arg1,f32 *,0x18);
-        temp_f3_5 = M2C_FIELD(arg1,f32 *,0x24) - M2C_FIELD(arg1,f32 *,0x14);
-        temp_f1_9 = M2C_FIELD(arg1,f32 *,0x20) - M2C_FIELD(arg1,f32 *,0x10);
+        temp_f4_4 = ((T8037860C_arg1 *)arg1)->f28 - ((T8037860C_arg1 *)arg1)->f18;
+        temp_f3_5 = ((T8037860C_arg1 *)arg1)->f24 - ((T8037860C_arg1 *)arg1)->f14;
+        temp_f1_9 = ((T8037860C_arg1 *)arg1)->f20 - ((T8037860C_arg1 *)arg1)->f10;
         edgeRay[5] = temp_f3_5;
         edgeRay[4] = temp_f1_9;
         edgeRay[6] = temp_f4_4;
@@ -1229,9 +1246,9 @@ block_25:
             *arg2 = temp_f1_10;
         }
         fn_803A1010(&edgeRay[0], arg1 + 0x20);
-        temp_f4_5 = M2C_FIELD(arg1,f32 *,0x8) - M2C_FIELD(arg1,f32 *,0x28);
-        temp_f3_6 = M2C_FIELD(arg1,f32 *,0x4) - M2C_FIELD(arg1,f32 *,0x24);
-        temp_f1_11 = M2C_FIELD(arg1,f32 *,0x0) - M2C_FIELD(arg1,f32 *,0x20);
+        temp_f4_5 = ((T8037860C_arg1 *)arg1)->f8 - ((T8037860C_arg1 *)arg1)->f28;
+        temp_f3_6 = ((T8037860C_arg1 *)arg1)->f4 - ((T8037860C_arg1 *)arg1)->f24;
+        temp_f1_11 = ((T8037860C_arg1 *)arg1)->f0 - ((T8037860C_arg1 *)arg1)->f20;
         edgeRay[5] = temp_f3_6;
         edgeRay[4] = temp_f1_11;
         edgeRay[6] = temp_f4_5;
@@ -1255,38 +1272,38 @@ void fn_803793C8(void *arg0, const void *arg1, const void *arg2, const void *arg
         f32 y;
         f32 z;
 
-        z = M2C_FIELD(arg1, f32 *, 8);
-        y = M2C_FIELD(arg1, f32 *, 4);
-        x = M2C_FIELD(arg1, f32 *, 0);
-        ((S803793C8 *)arg0)->f0 = x;
-        ((S803793C8 *)arg0)->f4 = y;
-        ((S803793C8 *)arg0)->f8 = z;
-        ((S803793C8 *)arg0)->fC = lbl_805757B4;
+        z = ((T803793C8_arg1 *)arg1)->f8;
+        y = ((T803793C8_arg1 *)arg1)->f4;
+        x = ((T803793C8_arg1 *)arg1)->f0;
+        ((S803767F0 *)arg0)->f0 = x;
+        ((S803767F0 *)arg0)->f4 = y;
+        ((S803767F0 *)arg0)->f8 = z;
+        ((S803767F0 *)arg0)->fC = lbl_805757B4;
     }
     if (arg2 != NULL) {
         f32 x;
         f32 y;
         f32 z;
 
-        z = M2C_FIELD(arg2, f32 *, 8);
-        y = M2C_FIELD(arg2, f32 *, 4);
-        x = M2C_FIELD(arg2, f32 *, 0);
-        ((S803793C8 *)arg0)->f10 = x;
-        ((S803793C8 *)arg0)->f14 = y;
-        ((S803793C8 *)arg0)->f18 = z;
-        ((S803793C8 *)arg0)->f1C = lbl_805757B4;
+        z = ((T803793C8_arg2 *)arg2)->f8;
+        y = ((T803793C8_arg2 *)arg2)->f4;
+        x = ((T803793C8_arg2 *)arg2)->f0;
+        ((S803767F0 *)arg0)->f10 = x;
+        ((S803767F0 *)arg0)->f14 = y;
+        ((S803767F0 *)arg0)->f18 = z;
+        ((S803767F0 *)arg0)->f1C = lbl_805757B4;
         if (arg3 != NULL) {
             f32 x2;
             f32 y2;
             f32 z2;
 
-            z2 = M2C_FIELD(arg3, f32 *, 8);
-            y2 = M2C_FIELD(arg3, f32 *, 4);
-            x2 = M2C_FIELD(arg3, f32 *, 0);
-            ((S803793C8 *)arg0)->f20 = x2;
-            ((S803793C8 *)arg0)->f24 = y2;
-            ((S803793C8 *)arg0)->f28 = z2;
-            ((S803793C8 *)arg0)->f2C = lbl_805757B4;
+            z2 = ((T803793C8_arg3 *)arg3)->f8;
+            y2 = ((T803793C8_arg3 *)arg3)->f4;
+            x2 = ((T803793C8_arg3 *)arg3)->f0;
+            ((S803767F0 *)arg0)->f20 = x2;
+            ((S803767F0 *)arg0)->f24 = y2;
+            ((S803767F0 *)arg0)->f28 = z2;
+            ((S803767F0 *)arg0)->f2C = lbl_805757B4;
         }
     }
 }
@@ -1356,7 +1373,7 @@ s32 fn_80379434(const f32 *arg0, const f32 *arg1) {
 }
 f32 fn_803796EC(const void *arg0, const void *arg1);
 f32 fn_803796EC(const void *arg0, const void *arg1) {
-    return __fabsf(((S803796EC *)arg0)->f0 * M2C_FIELD(arg1, f32 *, 0) + ((S803796EC *)arg0)->f4 * M2C_FIELD(arg1, f32 *, 4) + ((S803796EC *)arg0)->f8 * M2C_FIELD(arg1, f32 *, 8));
+    return __fabsf(((S803767F0 *)arg0)->f0 * ((T803796EC_arg1 *)arg1)->f0 + ((S803767F0 *)arg0)->f4 * ((T803796EC_arg1 *)arg1)->f4 + ((S803767F0 *)arg0)->f8 * ((T803796EC_arg1 *)arg1)->f8);
 }
 
 #pragma push

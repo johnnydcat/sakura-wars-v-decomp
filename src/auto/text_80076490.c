@@ -1,6 +1,23 @@
 /* Functions from 0x80076490 to 0x80076D70, found by decomp-toolkit. */
 #include "common.h"
 #include "cls/Obj803EAB08.h"
+/* structs of this unit (struct conversion, hgen) */
+/* T800767DC_p: object behind PushFloatArg80078F1C:list, PushIntArg80078F1C:list, PushIntArg80078F1C:q, fn_800767DC:p (inferred from its accesses, s51) */
+#define T800767DC_p_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4; \
+    void *f8; \
+    s32 fC; \
+    s32 f10;
+typedef struct T800767DC_p { T800767DC_p_MEMBERS } T800767DC_p;
+/* TPushFloatArg80078F1C_q: object behind PushFloatArg80078F1C:q (inferred from its accesses, s51) */
+#define TPushFloatArg80078F1C_q_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4; \
+    void *f8; \
+    f32 fC; \
+    s32 f10;
+typedef struct TPushFloatArg80078F1C_q { TPushFloatArg80078F1C_q_MEMBERS } TPushFloatArg80078F1C_q;
 extern void *lbl_803E8510[];
 extern void *lbl_803E8538[];
 void *fn_803AF448(void *);
@@ -8,20 +25,20 @@ void fn_8037D0E8(void *, s32);
 s32 fn_803ACD98(s32 *, s32, s32, M2C_UNK);
 s32 strlen(s32);
 static inline void PushIntArg80078F1C(void *list, s32 v) {
-    u8 *q = (u8 *)fn_803AF448(list);
+    T800767DC_p *q = (T800767DC_p *)fn_803AF448(list);
     void *str;
-    M2C_FIELD(q, s32 *, 4) = 0; M2C_FIELD(q, s32 *, 0x10) = 0; M2C_FIELD(q, s32 *, 0xC) = v;
-    str = M2C_FIELD(q, void **, 8);
+    q->f4 = 0; q->f10 = 0; q->fC = v;
+    str = q->f8;
     if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
-    M2C_FIELD(q, void **, 8) = NULL;
+    q->f8 = NULL;
 }
 static inline void PushFloatArg80078F1C(void *list, f32 v) {
-    u8 *q = (u8 *)fn_803AF448(list);
+    TPushFloatArg80078F1C_q *q = (TPushFloatArg80078F1C_q *)fn_803AF448(list);
     void *str;
-    M2C_FIELD(q, s32 *, 4) = 0; M2C_FIELD(q, s32 *, 0x10) = 1; M2C_FIELD(q, f32 *, 0xC) = v;
-    str = M2C_FIELD(q, void **, 8);
+    q->f4 = 0; q->f10 = 1; q->fC = v;
+    str = q->f8;
     if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
-    M2C_FIELD(q, void **, 8) = NULL;
+    q->f8 = NULL;
 }
 typedef struct { s32 hi,lo; } Pair76;
 typedef union { u64 v; Pair76 i; } Value76;
@@ -75,7 +92,7 @@ void fn_8007655C(Obj803E8538 *arg0, f32 farg0) {
         var_f1 = 0.0f;
     }
     arg0->f9C = var_f1;
-    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xFFFF7FFF);
+    arg0->f4 = (s32) (arg0->f4 & 0xFFFF7FFF);
 }
 
 void fn_80076590(Obj803E8538 *arg0, f32 value, f32 duration) {
@@ -101,7 +118,7 @@ void fn_8007660C(Obj803E8538 *arg0) {
     f32 temp_f3;
     f32 temp_f4;
 
-    if (M2C_FIELD(arg0, s32 *, 4) & 0x8000) {
+    if (arg0->f4 & 0x8000) {
         temp_f2 = (f32) (u32) lbl_8043B210[0] * M2C_FIELD(&lbl_8043B210, f32 *, 0x44);
         arg0->fAC = arg0->fAC + temp_f2;
         if (arg0->fAC > arg0->fA8) {
@@ -114,7 +131,7 @@ void fn_8007660C(Obj803E8538 *arg0) {
         temp_f4 = temp_f1 / temp_f2;
         arg0->f9C = temp_f4 * (temp_f0 - temp_f3) + temp_f3;
         if (temp_f1 == temp_f2) {
-            M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 4) & 0xFFFF7FFF;
+            arg0->f4 = arg0->f4 & 0xFFFF7FFF;
         }
     }
 }
@@ -187,16 +204,16 @@ void fn_800767DC(Obj803E8538 *arg0, void *arg1, s8 *arg2) {
     void *str;
     s32 len;
     p = (u8 *)fn_803AF448(arg1);
-    M2C_FIELD(p, s32 *, 4) = 1; M2C_FIELD(p, s32 *, 0x10) = 2;
-    str = M2C_FIELD(p, void **, 8);
+    ((T800767DC_p *)p)->f4 = 1; ((T800767DC_p *)p)->f10 = 2;
+    str = ((T800767DC_p *)p)->f8;
     if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
     if (arg2 && *arg2) {
         len = strlen((s32)arg2);
         if (!arg2 || len <= 0) str = NULL;
         else str = (void *)fn_803ACD98((s32 *)(p + 8), (s32)arg2, len, 0);
-        M2C_FIELD(p, void **, 8) = str;
-    } else M2C_FIELD(p, void **, 8) = NULL;
-    PushIntArg80078F1C(p, (u16)M2C_FIELD(arg0, s32 *, 4));
+        ((T800767DC_p *)p)->f8 = str;
+    } else ((T800767DC_p *)p)->f8 = NULL;
+    PushIntArg80078F1C(p, (u16)arg0->f4);
     PushIntArg80078F1C(p, arg0->f94);
     PushIntArg80078F1C(p, arg0->f98);
     PushFloatArg80078F1C(p, arg0->f9C);
@@ -231,7 +248,7 @@ Value76 t15;
 Value76 t16;
 Value76 t17;
  s32 zero;
- Pair76 *p=M2C_FIELD(arg0,Pair76 **,0x38);
+ Pair76 *p=((Pair76 *)arg0->f38);
  src.hi=p->hi;src.lo=p->lo;fn_803AD26C(&x);
  t0.v=fn_803AD5E0(&src,0);x=t0;
  arg0->f4&=0xFFFF0000;

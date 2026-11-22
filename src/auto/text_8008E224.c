@@ -2,23 +2,13 @@
 #include "common.h"
 #include "cls/Obj803EAB08.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S8008E634: first parameter of fn_8008E634 */
+/* T8008E31C_str: object behind fn_8008E31C:str (inferred from its accesses, s51) */
+#define T8008E31C_str_MEMBERS \
+    u8 p0[0x8]; \
+    s32 f8;
+typedef struct T8008E31C_str { T8008E31C_str_MEMBERS } T8008E31C_str;
+/* S8008E634: first parameter of fn_8008E634, fn_8008E838, fn_8008EC04 */
 #define S8008E634_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x2C]; \
-    s32 f34; \
-    f32 f38; \
-    u8 p3C[0x1C]; \
-    s32 f58; \
-    u8 p5C[0x38]; \
-    f32 f94; \
-    u8 p98[0x4]; \
-    f32 f9C; \
-    s32 fA0;
-typedef struct S8008E634 { S8008E634_MEMBERS } S8008E634;
-/* S8008E838: first parameter of fn_8008E838 */
-#define S8008E838_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
     u8 p8[0x2C]; \
@@ -32,14 +22,7 @@ typedef struct S8008E634 { S8008E634_MEMBERS } S8008E634;
     u8 p98[0x4]; \
     f32 f9C; \
     s32 fA0;
-typedef struct S8008E838 { S8008E838_MEMBERS } S8008E838;
-/* S8008EC04: first parameter of fn_8008EC04 */
-#define S8008EC04_MEMBERS \
-    u8 p0[0x58]; \
-    s32 f58; \
-    u8 p5C[0x40]; \
-    f32 f9C;
-typedef struct S8008EC04 { S8008EC04_MEMBERS } S8008EC04;
+typedef struct S8008E634 { S8008E634_MEMBERS } S8008E634;
 extern const u32 lbl_803EA4A0[];
 extern u32 lbl_803EA52C[];
 extern u32 lbl_803EA538[];
@@ -81,14 +64,14 @@ void *fn_8008E284(Obj803EA568 *arg0, s32 arg1) {
 }
 
 s32 fn_8008E300(Obj803EA568 *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 4) & 0x8000) {
+    if (arg0->f4 & 0x8000) {
         return arg0->f98;
     }
     return -1;
 }
 
 void fn_8008E31C(Obj803EA568 *arg0, void *arg1, s8 *arg2) {
-    typedef struct Event8E31C { s32 unk0, unk4; void *str; s32 unkC, unk10; } Event8E31C;
+    typedef struct Event8E31C { s32 unk0, unk4; T8008E31C_str *str; s32 unkC, unk10; } Event8E31C;
     Event8E31C *fn_803AF448(void *);
     M2C_UNK fn_8037D0E8(void *, s32);
     void *fn_803ACD98(void *, s8 *, s32, s32);
@@ -98,14 +81,14 @@ void fn_8008E31C(Obj803EA568 *arg0, void *arg1, s8 *arg2) {
     extern s32 lbl_8056F3A0;
     extern s32 lbl_8056F3AC;
     Event8E31C *p;
-    void *str;
+    T8008E31C_str *str;
     s32 len;
 
     p = fn_803AF448(arg1);
     p->unk4 = 1;
     p->unk10 = 2;
     str = p->str;
-    if (str != NULL && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
+    if (str != NULL && --str->f8 == 0) fn_8037D0E8(str, 0);
     if (arg2 != NULL && *arg2 != 0) {
         len = strlen(arg2);
         if (arg2 == NULL || len <= 0) str = NULL;
@@ -115,37 +98,37 @@ void fn_8008E31C(Obj803EA568 *arg0, void *arg1, s8 *arg2) {
         p->str = NULL;
     }
     {
-        struct { void *str; s32 value; s32 flags; } temp;
+        struct { T8008E31C_str *str; s32 value; s32 flags; } temp;
         temp.value = arg0->f98;
         temp.str = 0;
         temp.flags = 0;
         fn_803AF53C(p, lbl_8056F394, &temp);
         if ((u32)&temp != 0) {
             str = temp.str;
-            if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
+            if (str && --str->f8 == 0) fn_8037D0E8(str, 0);
         }
     }
     {
-        struct { void *str; f32 value; s32 flags; } temp;
+        struct { T8008E31C_str *str; f32 value; s32 flags; } temp;
         temp.value = arg0->f9C;
         temp.str = 0;
         temp.flags = 1;
         fn_803AF53C(p, lbl_8056F3A0, &temp);
         if ((u32)&temp != 0) {
             str = temp.str;
-            if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
+            if (str && --str->f8 == 0) fn_8037D0E8(str, 0);
         }
     }
     {
-        u16 v = M2C_FIELD(arg0, s32 *, 4);
-        struct { void *str; s32 value; s32 flags; } temp;
+        u16 v = arg0->f4;
+        struct { T8008E31C_str *str; s32 value; s32 flags; } temp;
         temp.str = 0;
         temp.value = v;
         temp.flags = 0;
         fn_803AF53C(p, lbl_8056F3AC, &temp);
         if ((u32)&temp != 0) {
             str = temp.str;
-            if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
+            if (str && --str->f8 == 0) fn_8037D0E8(str, 0);
         }
     }
 }
@@ -164,7 +147,7 @@ s32 state,result,flags;
 state=arg0->f58;
 switch(state) {
 case 0:
-flags=M2C_FIELD(arg0,s32*,4);
+flags=arg0->f4;
 if(flags&0x4000) {
 fn_800179FC(arg0,(char *)lbl_803EA52C);
 sp10=-1; fn_8009429C(arg0,&sp10); return;
@@ -187,7 +170,7 @@ if(fn_80011F10(arg0->fA0)) {
 fn_80011F1C(arg0->fA0,arg0->f9C);
 fn_80011EB8(arg0->fA0);
 arg0->f98=arg0->f38;
-M2C_FIELD(arg0,s32*,4)|=0x8000;
+arg0->f4|=0x8000;
 sp8=0; fn_8009429C(arg0,&sp8);
 }
 }
@@ -243,7 +226,7 @@ sp8=0; fn_8009429C(arg0,&sp8);
 break;
 }
 }
-void fn_8008E838(S8008E838 *arg0) {
+void fn_8008E838(S8008E634 *arg0) {
 M2C_UNK fn_80011F1C(s32,f32);
 void fn_8009429C(void *,s32 *);
 void fn_800A6B68(void *,s32,s32);
@@ -310,7 +293,7 @@ s32 state, result;
 state=arg0->f58;
 switch(state) {
 case 0:
-if(M2C_FIELD(arg0,s32 *,4)&0x8000) {
+if(arg0->f4&0x8000) {
 fn_80094DF4(arg0,0x1201001);
 arg0->f58++; return;
 }
@@ -323,7 +306,7 @@ fn_800179FC(arg0,(char *)lbl_803EA548);
 spC=-1; fn_8009429C(arg0,&spC); return;
 }
 arg0->f98=arg0->f38;
-M2C_FIELD(arg0,s32 *,4)|=0x4000;
+arg0->f4|=0x4000;
 arg0->f58++;
 case 2:
 if(fn_80011F10(arg0->fA0)) {
@@ -343,7 +326,7 @@ void fn_8008EB50(Obj803EA568 *arg0) {
 
     switch (arg0->f58) {
     case 0:
-        if (!(M2C_FIELD(arg0, s32 *, 4) & 0x4000)) {
+        if (!(arg0->f4 & 0x4000)) {
             fn_800179FC(arg0, (char *)lbl_803EA558);
             spC = -1;
             fn_8009429C(arg0, &spC);
@@ -353,14 +336,14 @@ void fn_8008EB50(Obj803EA568 *arg0) {
     case 1:
         fn_80011F1C(arg0->fA0, arg0->f9C);
         fn_80011EB8(arg0->fA0);
-        M2C_FIELD(arg0, s32 *, 4) = (M2C_FIELD(arg0, s32 *, 4) & 0xFFFFBFFF) | 0x8000;
+        arg0->f4 = (arg0->f4 & 0xFFFFBFFF) | 0x8000;
         sp8 = 0;
         fn_8009429C(arg0, &sp8);
         return;
     }
 }
 
-void fn_8008EC04(S8008EC04 *arg0) {
+void fn_8008EC04(S8008E634 *arg0) {
 typedef struct Pair { s32 hi,lo; } Pair;
 typedef union Word { u64 v; s32 i[2]; f32 f[2]; } Word;
 u64 fn_803ADAB8(Pair *,s32);

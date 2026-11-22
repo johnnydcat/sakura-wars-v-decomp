@@ -2,9 +2,10 @@
 #include "common.h"
 #include "cls/Obj803EAB08.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S80082434: first parameter of fn_80082434 */
+/* S80082434: first parameter of fn_80082434, fn_800827EC */
 #define S80082434_MEMBERS \
-    u8 p0[0x38]; \
+    u8 p0[0x34]; \
+    s32 f34; \
     s32 f38; \
     s32 f3C; \
     s32 f40; \
@@ -14,18 +15,10 @@
     u8 p50[0x8]; \
     s32 f58;
 typedef struct S80082434 { S80082434_MEMBERS } S80082434;
-/* S800827EC: first parameter of fn_800827EC */
-#define S800827EC_MEMBERS \
-    u8 p0[0x34]; \
-    s32 f34; \
-    s32 f38; \
-    u8 p3C[0x1C]; \
-    s32 f58;
-typedef struct S800827EC { S800827EC_MEMBERS } S800827EC;
 void fn_800823C0(void *arg0);
 void fn_800823EC(void *arg0);
 void fn_80082434(S80082434 *arg0);
-void fn_800827EC(S800827EC *arg0);
+void fn_800827EC(S80082434 *arg0);
 void *fn_8008234C(Obj803E9128 *arg0, s32 arg1);
 extern void *lbl_803E90C0[];
 extern void *lbl_803E9128[];
@@ -83,7 +76,7 @@ void *fn_800822E8(Obj803E9128 *arg0, M2C_UNK arg1) {
     fn_80093C3C(arg0, arg1, 0x11A);
     arg0->f10 = ((M2C_UNK *)lbl_803E9128);
     fn_800823B8(arg0);
-    M2C_FIELD(arg0, u32 *, 0) = 0x5049574D;
+    arg0->f0 = 0x5049574D;
     fn_8009518C(arg0, ((M2C_UNK *)lbl_803E90C0));
     return arg0;
 }
@@ -175,7 +168,7 @@ void fn_80082434(S80082434 *arg0) {
  }
 }
 
-void fn_800827EC(S800827EC *arg0) {
+void fn_800827EC(S80082434 *arg0) {
     s32 fn_800C136C(void);
     M2C_UNK fn_800C11BC(void);
     M2C_UNK fn_80091DE0(void);
