@@ -209,6 +209,7 @@ extern s32 lbl_8056F4D8;
 static inline u32 SwapId48220(u32 id) {return __lwbrx(&id,0);}
 
 #pragma cplusplus on
+#include "cpp/Obj80406E20.hpp"
 struct UiNode48220 { u8 pad[0x10]; virtual void v00(); virtual void v01(); virtual void v02(); virtual s32 v03(s32); };
 extern "C" { static inline s32 ResolveNode48220(void *p,s32 id) { return ((UiNode48220*)p)->v03(id); } }
 #pragma cplusplus reset
@@ -259,37 +260,7 @@ extern const Entry lbl_80401440[10] = {
 
 u32 fn_801B2D10(void *, s32);
 
-#pragma cplusplus on
-
-extern "C" void *fn_801B3700(void *, s32, s32, s32);
-
-extern "C" M2C_UNK fn_8037EDD0(s32, s32, s32);
-
-extern "C" s32 lbl_8056FFBC;
-
-struct V4 { s32 pad; virtual void v00() = 0; virtual void v01() = 0; virtual void v02() = 0; virtual void v03(s32, s32) = 0; };
-struct ActorVt {
-    u8 pad[0x10];
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual s32 v18(s32 arg); virtual void v19();
-    virtual s32 v20(); virtual s32 v21(); virtual void v22(); virtual void v23();
-    virtual s32 v24(); virtual s32 v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
-    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
-    virtual s32 v40(s32 arg); virtual void v41(); virtual void v42(); virtual void v43();
-    virtual s32 v44(s32 arg0, s32 arg1, s32 arg2);
-    virtual s32 v45(s32 arg);
-    virtual void v46(); virtual void v47(s32 arg0, s32 arg1); virtual void v48(); virtual void v49();
-    virtual void v50();
-};
-
-extern "C" M2C_UNK fn_8000ECA8(void *, ...);
-
-#pragma cplusplus reset
+M2C_UNK fn_8000ECA8(void *, ...);
 
 extern M2C_UNK lbl_8056FF88;
 
@@ -303,20 +274,6 @@ f32 fn_800B4758(s32);
 
 #pragma cplusplus on
 
-extern "C" {
-u32 fn_801B2D10(void *, s32);
-void *fn_801B3700(void *, s32, s32, s32);
-M2C_UNK fn_8019C7D0(void *, u32, s32);
-M2C_UNK fn_801A5B18(void *, s32, s32, s32, s32, f32);
-void fn_801BFED8(void *, s16);
-void fn_801C16CC(void *, s32);
-M2C_UNK fn_80186504(void *, s32);
-s32 fn_801B3688(void *, s32);
-M2C_UNK fn_801C19C8(void *, s32);
-f32 fn_800B4758(s32);
-M2C_UNK fn_801CE010(void *, void *);
-M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
-}
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_80147DFC *owner, s32 id, s32 variant) {
     void *entry;
     u32 index;
@@ -335,29 +292,6 @@ static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_80147DFC *owner, s32 id, s
     if (((T_SelValue8013AC4C_entry *)entry)->f9 == 0) return 0;
     return ((T_SelValue8013AC4C_entry *)entry)->f4;
 }
-
-static inline s32 SeVolume8013AC4C(s32 mode) {
-    s32 vol;
-    switch (mode) {
-    case 0:
-        vol = 100;
-        break;
-    case 1:
-        vol = 200;
-        break;
-    case 2:
-        vol = 300;
-        break;
-    }
-    return vol;
-}
-static inline void SetSeVol8013AC4C(void *se, s32 vol) {
-    if (se) {
-        ((V4 *)((u8 *)se + 0x14))->v03(vol, 1);
-    }
-}
-
-extern "C" void fn_8013AC4C(void *arg0);
 
 #pragma cplusplus off
 
@@ -739,7 +673,6 @@ arg0->f4&=~2;
 }
 }
 
-void fn_80148CE8(Obj804018F0 *arg0);
 void fn_80148CE8(Obj804018F0 *arg0) {
     void fn_80165394(void *, s32, s32, s32, f32, f32);
     extern void *lbl_8056FF68;
@@ -922,7 +855,7 @@ extern "C" void fn_80149350(void *arg0) {
     if (obj == NULL || arg0 == NULL) return;
     same = 1;
     if (obj != arg0) same = 0;
-    if (((ActorVt *)obj)->v40(same)) {
+    if (((Obj80406E20V *)obj)->m801A8DE0(same)) {
         sel = fn_801A60F4(obj);
         if (!sel) return;
         if (sel == ((void *)((Obj804018F0 *)self)->f1A0) && (((s32)((Obj804018F0 *)self)->f4) & 2)) return;
@@ -972,7 +905,6 @@ extern "C" void fn_80149350(void *arg0) {
     }
 }
 
-M2C_UNK fn_80149684(Obj804018F0 *arg0);
 M2C_UNK fn_80149684(Obj804018F0 *arg0) {
     s32 fn_8019F284(s32, s32);
     s32 fn_801CC084(s32);

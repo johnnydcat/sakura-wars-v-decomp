@@ -124,6 +124,7 @@ extern void *lbl_8040A100[];
 extern s32 lbl_805709A0;
 
 #pragma cplusplus on
+#include "cpp/Obj803DFE00.hpp"
 struct ObjBase {
     u8 pad[0x10];
 };
@@ -143,9 +144,7 @@ struct Obj : ObjBase {
     virtual void slot12();
     virtual void load(const char *);
 };
-struct DelObj : ObjBase {
-    virtual ~DelObj();
-};
+
 extern "C" void fn_80093DC0(void *);
 extern "C" const char lbl_803C9024[];
 #pragma cplusplus reset
@@ -216,19 +215,19 @@ void fn_801FF8D8(Obj8040A078 *arg0) {
 #pragma cplusplus on
 extern "C" void fn_801FF910(void *arg0) {
     Obj *child;
-    DelObj *owned;
+    Obj803DFE00V *owned;
 
     child = ((Obj *)((T801FF910_arg0 *)arg0)->fA8);
     if (child != NULL) {
         child->destroy();
         ((T801FF910_arg0 *)arg0)->fA8 = NULL;
     }
-    owned = ((DelObj *)((T801FF910_arg0 *)arg0)->fAC);
+    owned = ((Obj803DFE00V *)((T801FF910_arg0 *)arg0)->fAC);
     if (owned != NULL) {
         delete owned;
         ((T801FF910_arg0 *)arg0)->fAC = NULL;
     }
-    owned = ((DelObj *)((T801FF910_arg0 *)arg0)->fB0);
+    owned = ((Obj803DFE00V *)((T801FF910_arg0 *)arg0)->fB0);
     if (owned != NULL) {
         delete owned;
         ((T801FF910_arg0 *)arg0)->fB0 = NULL;
@@ -264,14 +263,14 @@ void fn_801FFA18(void *arg0, void **arg1) {
 
 #pragma cplusplus on
 extern "C" void fn_801FFA1C(void *arg0) {
-    DelObj *owned;
+    Obj803DFE00V *owned;
 
-    owned = M2C_FIELD(arg0, DelObj **, 0xAC);
+    owned = M2C_FIELD(arg0, Obj803DFE00V **, 0xAC);
     if (owned != NULL) {
         delete owned;
         M2C_FIELD(arg0, void **, 0xAC) = NULL;
     }
-    owned = M2C_FIELD(arg0, DelObj **, 0xB0);
+    owned = M2C_FIELD(arg0, Obj803DFE00V **, 0xB0);
     if (owned != NULL) {
         delete owned;
         M2C_FIELD(arg0, void **, 0xB0) = NULL;
@@ -510,9 +509,7 @@ extern "C" M2C_UNK fn_800943B0(void *,s32,s32 *);
 extern "C" M2C_UNK fn_80094904(void *,void *,s32);
 extern "C" void fn_80209170(void *);
 extern "C" void *fn_80370B34(void *,s32,s32,u32,s32,s32,s32);
-extern "C" const f64 lbl_80574700;
-extern "C" const f32 lbl_805746F4;
-extern "C" const f32 lbl_805746F8;
+
 extern "C" u8 lbl_8043B210[];
 extern "C" void fn_802000BC(Obj8040A0DC *arg0) {
 s32 init,done;

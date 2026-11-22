@@ -1,5 +1,8 @@
 /* Functions from 0x801D73BC to 0x801D78C8, a part of text_801D6E34.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cpp/Obj803DFE00.hpp"
+
+extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* S801D74F8: first parameter of fn_801D74F8, fn_801D7628 */
 #define S801D74F8_MEMBERS \
@@ -43,16 +46,6 @@ extern void fn_803ABC88();
 void *lbl_80407A48[0xE] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_801D7408, (void *)fn_803ABC60, (void *)fn_803ABC64, (void *)fn_801D7708, (void *)fn_803ABC6C, (void *)fn_803ABC70, (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_800074F8 };
 static inline s32 GetEntry_801D77C4(s32 obj, s32 off, s32 i) { return M2C_FIELD(obj, s32 **, off)[i]; }
 
-#pragma cplusplus on
-struct ObjBase {
-    u8 pad[0x10];
-};
-struct DelObj : ObjBase {
-    virtual ~DelObj();
-};
-
-#pragma cplusplus reset
-
 static inline f32 FrameStep_801D7708(void) {
     extern u32 lbl_8043B210[];
 
@@ -75,12 +68,12 @@ typedef struct {
 
 void *fn_801D73BC(Obj80407A48 *arg0, void *owner) {
     M2C_UNK fn_800177E8();
-    void fn_801D7474();
+    void fn_801D7474(void *arg0);
     void fn_801D76C8(void *);
 
     fn_800177E8();
     arg0->f10 = ((u8 *)lbl_80407A48);
-    fn_801D7474(arg0, ((u8 *)lbl_80407A48));
+    ((void (*)(void *, void *))fn_801D7474)(arg0, ((u8 *)lbl_80407A48));
     fn_801D76C8(arg0);
     return arg0;
 }
@@ -101,7 +94,6 @@ void *fn_801D7408(Obj80407A48 *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_801D7474(void *arg0);
 void fn_801D7474(void *arg0) {
 
     ((Obj80407A48 *)arg0)->f34 = 0;
@@ -112,16 +104,14 @@ void fn_801D7474(void *arg0) {
     ((Obj80407A48 *)arg0)->f4 = ((Obj80407A48 *)arg0)->f4 & 0xFFFF0000;
 }
 
-#pragma cplusplus on
-extern "C" void fn_801D74A0(void *arg0, void *arg1) {
-    DelObj *child = ((DelObj *)((Obj80407A48 *)arg0)->f34);
+void fn_801D74A0(void *arg0, void *arg1) {
+    Obj803DFE00V *child = ((Obj803DFE00V *)((Obj80407A48 *)arg0)->f34);
 
     if (child != NULL) {
         delete child;
         ((Obj80407A48 *)arg0)->f34 = (s32)NULL;
     }
 }
-#pragma cplusplus reset
 
 void fn_801D74F8(S801D74F8 *arg0,s32 arg1) {
  void fn_801D76C8(void *);
@@ -175,7 +165,6 @@ s32 fn_801D7628(S801D74F8 *arg0, s32 arg1, void *arg2) {
     return ((s32)arg0->f34);
 }
 
-void fn_801D76C8(void *arg0);
 void fn_801D76C8(void *arg0) {
     static const s32 colorsA[7] = {0xFFEEBA31, 0xFF71DF5E, 0xFF55E3E4, 0xFF55E3E4, 0xFF55E3E4, 0xFF4D96F9, 0xFF594FE1};
     static const s32 colorsB[7] = {0xFFFFFF9E, 0xFFC8FFDB, 0xFFE6FFFF, 0xFFE6FFFF, 0xFFE6FFFF, 0xFFCFFFFF, 0xFFDBEAFF};
@@ -189,7 +178,7 @@ void fn_801D76C8(void *arg0) {
     config->third = (void *)flags;
     config->scale = 16.0f;
 }
-const u32 lbl_803C50B0[48] = { 0x43270000, 0x43DF0000, 0x43270000, 0x43E58000, 0x43B30000, 0x43DF0000, 0x43B30000, 0x43E58000, 0x43B30000, 0x43DF0000, 0x43B30000, 0x43E58000, 0x44088000, 0x43DF0000, 0x44088000, 0x43E58000, 0x44088000, 0x43DF0000, 0x44088000, 0x43E58000, 0x440B0000, 0x43DF0000, 0x440B0000, 0x43E58000, 0x440B0000, 0x43A28000, 0x440B0000, 0x43A90000, 0x44088000, 0x43A28000, 0x44088000, 0x43A90000, 0x44088000, 0x43A28000, 0x44088000, 0x43A90000, 0x43B30000, 0x43A28000, 0x43B30000, 0x43A90000, 0x43B30000, 0x43A28000, 0x43B30000, 0x43A90000, 0x43270000, 0x43A28000, 0x43270000, 0x43A90000 };
+extern const u32 lbl_803C50B0[48] = { 0x43270000, 0x43DF0000, 0x43270000, 0x43E58000, 0x43B30000, 0x43DF0000, 0x43B30000, 0x43E58000, 0x43B30000, 0x43DF0000, 0x43B30000, 0x43E58000, 0x44088000, 0x43DF0000, 0x44088000, 0x43E58000, 0x44088000, 0x43DF0000, 0x44088000, 0x43E58000, 0x440B0000, 0x43DF0000, 0x440B0000, 0x43E58000, 0x440B0000, 0x43A28000, 0x440B0000, 0x43A90000, 0x44088000, 0x43A28000, 0x44088000, 0x43A90000, 0x44088000, 0x43A28000, 0x44088000, 0x43A90000, 0x43B30000, 0x43A28000, 0x43B30000, 0x43A90000, 0x43B30000, 0x43A28000, 0x43B30000, 0x43A90000, 0x43270000, 0x43A28000, 0x43270000, 0x43A90000 };
 
 void fn_801D7708(Obj80407A48 *arg0) {
     extern u32 lbl_8043B210[];
@@ -208,13 +197,11 @@ void fn_801D7708(Obj80407A48 *arg0) {
     }
 }
 
-void fn_801D77B4(s32 arg0, s32 arg1);
 void fn_801D77B4(s32 arg0, s32 arg1) {
     void fn_801D77C4(s32, s32);
     fn_801D77C4(arg1, arg0);
 }
 
-void fn_801D77C4(s32 arg0,s32 arg1);
 void fn_801D77C4(s32 arg0,s32 arg1){
 s32 fn_800B7C78(s32,f32);
 s32 fn_800B0B68(s32,s32,f32);
@@ -238,3 +225,4 @@ fn_800B7CC8(((Obj80407A48 *)arg0)->f34,value,value,1,0,t,1.0f,-0.1f);
 }
 }
 
+} /* extern "C" */

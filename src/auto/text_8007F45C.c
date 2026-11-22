@@ -75,6 +75,7 @@ extern u8 lbl_8056F1B8[8];
 extern u8 lbl_8056F1AC[6];
 
 #pragma cplusplus on
+#include "cpp/Obj803DFE00.hpp"
 struct ObjBase {
     u8 pad[0x10];
 };
@@ -93,9 +94,7 @@ struct Obj : ObjBase {
     virtual void destroy();
     virtual void dispatch(void *, u8 *);
 };
-struct DelObj : ObjBase {
-    virtual ~DelObj();
-};
+
 extern "C" void fn_8007F5A8(void *arg0);
 extern "C" void *fn_8007F510(Obj803E8E68 *arg0, s32 arg1);
 extern "C" M2C_UNK fn_80017884(void *);
@@ -145,7 +144,7 @@ void *fn_8007F510(Obj803E8E68 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->f10 = (u8 *)lbl_803E8E68;
         fn_8007F5A8(arg0);
-        delete ((DelObj *)arg0->f3D4);
+        delete ((Obj803DFE00V *)arg0->f3D4);
         fn_80092E20((u8 *) arg0 + 0x9C, -1);
         fn_80093D04(arg0, 0);
         if (arg1 > 0) {
@@ -743,8 +742,7 @@ static PtmfConst lbl_803E8D78_ptmf190 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80080A
 static PtmfConst lbl_803E8D78_ptmf19C = { 0x00000000, 0xFFFFFFFF, (u32)fn_80080AE8 };
 
 #pragma cplusplus on
-struct InitOwner80080BA4 {};
-typedef void (InitOwner80080BA4::*InitMethod80080BA4)();
+
 extern "C" void fn_80080BA4(void);
 
 void fn_80080BA4(void) {

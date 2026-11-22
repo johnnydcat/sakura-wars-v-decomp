@@ -114,11 +114,6 @@ void *lbl_8040096C[0x39] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_
 
 extern s32 lbl_8056FFBC;
 
-#pragma cplusplus on
-struct UiNode48220 { u8 pad[0x10]; virtual void v00(); virtual void v01(); virtual void v02(); virtual s32 v03(s32); };
-extern "C" { static inline s32 ResolveNode48220(void *p,s32 id) { return ((UiNode48220*)p)->v03(id); } }
-#pragma cplusplus reset
-
 M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
 
 extern s32 lbl_8056FF6C;
@@ -127,15 +122,7 @@ void fn_801BFED8(void *, s16);
 
 u32 fn_801B2D10(void *, s32);
 
-#pragma cplusplus on
-
-extern "C" void *fn_801B3700(void *, s32, s32, s32);
-
-extern "C" s32 lbl_8056FFBC;
-extern "C" void *fn_8001787C(s32);
-struct V4 { s32 pad; virtual void v00() = 0; virtual void v01() = 0; virtual void v02() = 0; virtual void v03(s32, s32) = 0; };
-
-#pragma cplusplus reset
+void *fn_8001787C(s32);
 
 M2C_UNK fn_801A3E10(void *a);
 
@@ -147,21 +134,6 @@ f32 fn_800B4758(s32);
 
 #pragma push
 
-#pragma cplusplus on
-extern "C" {
-u32 fn_801B2D10(void *, s32);
-void *fn_801B3700(void *, s32, s32, s32);
-M2C_UNK fn_8019C7D0(void *, u32, s32);
-M2C_UNK fn_801A5B18(void *, s32, s32, s32, s32, f32);
-void fn_801BFED8(void *, s16);
-void fn_801C16CC(void *, s32);
-M2C_UNK fn_80186504(void *, s32);
-s32 fn_801B3688(void *, s32);
-M2C_UNK fn_801C19C8(void *, s32);
-f32 fn_800B4758(s32);
-M2C_UNK fn_801CE010(void *, void *);
-M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
-}
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8013DA50 *owner, s32 id, s32 variant) {
     void *entry;
     u32 index;
@@ -180,29 +152,6 @@ static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8013DA50 *owner, s32 id, s
     if (M2C_FIELD(entry, u8 *, 9) == 0) return 0;
     return M2C_FIELD(entry, s32 *, 4);
 }
-
-static inline s32 SeVolume8013AC4C(s32 mode) {
-    s32 vol;
-    switch (mode) {
-    case 0:
-        vol = 100;
-        break;
-    case 1:
-        vol = 200;
-        break;
-    case 2:
-        vol = 300;
-        break;
-    }
-    return vol;
-}
-static inline void SetSeVol8013AC4C(void *se, s32 vol) {
-    if (se) {
-        ((V4 *)((u8 *)se + 0x14))->v03(vol, 1);
-    }
-}
-
-extern "C" void fn_8013AC4C(void *arg0);
 
 #pragma pop
 
@@ -353,7 +302,7 @@ void fn_8013DBF8(Obj8040096C *arg0, s32 arg1)
   }
 
 }
-void * fn_8013DD10(void *arg0);
+
 void *fn_8013DD10(void *arg0) {
     M2C_UNK fn_80192BB8();
     

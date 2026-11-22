@@ -127,21 +127,7 @@ typedef union { u64 v; struct { s32 hi, lo; } i; } ScriptWord7C;
 extern u8 lbl_8056F114[4];extern u8 lbl_8056F10C[6];
 
 #pragma cplusplus on
-struct VChild {
-    u8 pad[0x10];
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void destroy();
-};
+#include "cpp/Obj803DFE00.hpp"
 #pragma cplusplus off
 
 void *fn_8007BEA0(Obj803E8AA0 *arg0, s32 arg1) {
@@ -195,12 +181,12 @@ void fn_8007BF78(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void fn_8007BFE4(s32 arg0, T8007C374_node *arg1) {
-    VChild *child;
+    Obj803DFE00V *child;
 
     if (arg1 != NULL) {
-        child = ((VChild *)arg1->f8);
+        child = ((Obj803DFE00V *)arg1->f8);
         if (child != NULL) {
-            child->destroy();
+            child->m800074F8();
             arg1->f8 = NULL;
         }
     }

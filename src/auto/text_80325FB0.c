@@ -44,27 +44,12 @@ done:
 }
 int fn_803311B0();
 
-#pragma cplusplus off
-
-#pragma cplusplus on
-
 extern "C" {
 void fn_8000D810(void *);
-M2C_UNK MEMFreeToAllocator(s32, s32);
-M2C_UNK fn_80215728(void *, void *, s32, s32);
-M2C_UNK fn_803310D0(void *, s32);
-void fn_803250B0(void);
-M2C_UNK fn_80215630(void *, void *, void *, s32, s32);
-void strncpy(void *, void *, s32);
-void fn_80327390(s32 *);
-M2C_UNK fn_80325E70(u8 *, s32, s32);
-M2C_UNK fn_803150E0(u8 *, s32, s32);
-void fn_803285E0(void *, u32, u32, u32, u32, u32, u32, u32, u8, u8, u8, u8);
-M2C_UNK memset(void *, s32, s32);
-extern void (*lbl_80423F20[])(void *);
-}
 
-extern "C" M2C_UNK fn_80331160(void *, void **);
+M2C_UNK memset(void *, s32, s32);
+
+}
 
 #pragma cplusplus reset
 

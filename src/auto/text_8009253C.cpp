@@ -2,13 +2,9 @@
 #include "common.h"
 #include "cls/Obj803B82F8.h"
 #include "cls/Obj803EAB08.h"
+#include "cpp/Obj803DFE00.hpp"
 
-#pragma cplusplus on
-struct VObj80092720 {
-    u8 pad[0x10];
-    virtual void destroy(s32);
-};
-#pragma cplusplus reset
+extern "C" {
 
 typedef struct { s32 x, y; } Pair8009;
 typedef struct { s16 v[4]; Pair8009 a; Pair8009 b; } Elem8009;
@@ -28,8 +24,8 @@ static inline f32 Clamp80092(f32 v, f32 min, f32 max) {
     return v;
 }
 
-const s32 lbl_803B8678[5] = { -0x10000, -0x60, -0x30, 0x24, 0x54 };
-const s32 lbl_803B868C[5] = { -0x54, -0x24, 0x30, 0x60, 0x10000 };
+extern const s32 lbl_803B8678[5] = { -0x10000, -0x60, -0x30, 0x24, 0x54 };
+extern const s32 lbl_803B868C[5] = { -0x54, -0x24, 0x30, 0x60, 0x10000 };
 static const f32 lbl_803B86A0[6] = { -6.0f, -2.0f, 0.0f, 2.0f, 6.0f, 0.0f };
 static const f32 lbl_803B86B8[4] = { 0.0f, 2.0f, 6.0f, 12.0f };
 static const s8 lbl_803B86C8[5][5] = {
@@ -97,31 +93,26 @@ M2C_UNK fn_8009253C(Obj803EAA08 *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
-#pragma cplusplus on
-extern "C" M2C_UNK fn_80017884(void *);
-extern "C" void *fn_80093D04(u8 *, s32);
-extern "C" void *fn_80092720(Obj803EAA08 *arg0, s32 arg1) {
+M2C_UNK fn_80017884(void *);
+void *fn_80093D04(u8 *, s32);
+void *fn_80092720(Obj803EAA08 *arg0, s32 arg1) {
     extern void *lbl_8056FE18;
     extern void *lbl_803EAA08[];
-    VObj80092720 *p;
+    Obj803DFE00V *p;
 
     if (arg0 != NULL) {
         arg0->f10 = lbl_803EAA08;
         if (lbl_8056FE18 == arg0) {
             lbl_8056FE18 = NULL;
         }
-        p = ((VObj80092720 *)arg0->f94);
+        p = ((Obj803DFE00V *)arg0->f94);
         if (p != NULL) {
-            if (p != NULL) {
-                p->destroy(1);
-            }
+            delete p;
             arg0->f94 = NULL;
         }
-        p = ((VObj80092720 *)arg0->fB0);
+        p = ((Obj803DFE00V *)arg0->fB0);
         if (p != NULL) {
-            if (p != NULL) {
-                p->destroy(1);
-            }
+            delete p;
             arg0->fB0 = NULL;
         }
         fn_80093D04((u8 *) arg0, 0);
@@ -131,11 +122,10 @@ extern "C" void *fn_80092720(Obj803EAA08 *arg0, s32 arg1) {
     }
     return arg0;
 }
-#pragma cplusplus reset
 void fn_800927F4(s32 arg0) {
-    void fn_80092828();
+    void fn_80092828(void *arg0);
     void fn_80093E54(void *);
-    fn_80092828();
+    fn_80092828((void *)arg0);
     fn_80093E54((void *)arg0);
 }
 
@@ -361,7 +351,7 @@ void fn_80092DB0(s32 arg0) {
 
     temp_r3 = fn_8001787C(0xCC);
     if (temp_r3 != 0) {
-        fn_8009253C(temp_r3, arg0);
+        fn_8009253C((Obj803EAA08 *)temp_r3, arg0);
     }
 }
 
@@ -391,14 +381,14 @@ void *lbl_803EAA08[16] = {
 };
 
 /* .rodata 803B86E8-803B8838 (moved from auto_data/rodata_803B86E8.c) */
-const u32 lbl_803B86E8[36] = {
+extern const u32 lbl_803B86E8[36] = {
     0, 0x00100010, 0, 0x01000000, 0, 0x00200020, 0, 0x02000000,
     0, 0x00000400, 0, 0x04000000, 0, 0x00000800, 0, 0x08000000,
     1, 1, 0, 0x10000000, 2, 2, 0, 0x20000000,
     4, 4, 0, 0x40000000, 8, 8, 0, 0x80000000,
     0, 0, 0, 0
 };
-const Init8009 lbl_803B8778[6] = {
+extern const Init8009 lbl_803B8778[6] = {
     { { { 0, 0, 1, 0x40 }, { 8, 0 }, { 4, 0 } }, 1 },
     { { { 0, 0, 1, 0x40 }, { 1, 0 }, { 2, 0 } }, 0 },
     { { { 0, 0, 1, 0x40 }, { 8, 0 }, { 4, 0 } }, 3 },
@@ -408,3 +398,5 @@ const Init8009 lbl_803B8778[6] = {
 };
 
 void *lbl_8056FE18 = 0;
+
+} /* extern "C" */

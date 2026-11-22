@@ -81,9 +81,9 @@ static PtmfConst lbl_803E9360_ptmfC4 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80083E1
 static PtmfConst lbl_803E9360_ptmfD0 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80083E58 };
 static PtmfConst lbl_803E9360_ptmfDC = { 0x00000000, 0xFFFFFFFF, (u32)fn_80083F18 };
 #pragma cplusplus on
-struct ChildBase842A0 { u8 pad[0x10]; };
-struct Child842A0 : ChildBase842A0 { virtual ~Child842A0(); };
-extern "C" static inline void DeleteChild83D58(void *p) { delete (Child842A0 *)p; }
+#include "cpp/Obj803DFE00.hpp"
+
+extern "C" static inline void DeleteChild83D58(void *p) { delete (Obj803DFE00V *)p; }
 struct ObjBase84190 { u8 pad[4]; };
 struct Obj84190 : ObjBase84190 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(s32, s32); };
 extern "C" static inline void CallV3_84190(void *p, s32 a) { ((Obj84190 *)p)->v3(a, 1); }
@@ -359,7 +359,7 @@ return 1;
 #pragma push
 #pragma cplusplus on
 extern "C" s32 fn_800842A0(void *arg0) {
-Child842A0 *child=((Child842A0 *)((Obj803E93D8 *)arg0)->fB8);
+Obj803DFE00V *child=((Obj803DFE00V *)((Obj803E93D8 *)arg0)->fB8);
 if(child) { delete child; ((Obj803E93D8 *)arg0)->fB8=NULL; }
 return 1;
 }

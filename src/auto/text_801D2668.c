@@ -121,18 +121,11 @@ typedef union ScriptWord { u64 v; struct { u32 hi, lo; } i; struct { u32 hi; f32
 extern const s32 lbl_803C4F28[3];
 
 #pragma cplusplus on
+#include "cpp/Obj803DFE00.hpp"
 struct ObjBase {
     u8 pad[0x10];
 };
-struct Obj : ObjBase {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void destroy();
-};
-struct DelObj : ObjBase {
-    virtual ~DelObj();
-};
+
 struct DelObjAt0 {
     virtual ~DelObjAt0();
 };
@@ -208,10 +201,10 @@ void fn_801D2738(Obj804076F0 *arg0) {
 #pragma cplusplus on
 extern "C" void fn_801D27B4(Obj804076F0 *arg0) {
     s32 i;
-    DelObj *owned;
-    Obj *obj;
+    Obj803DFE00V *owned;
+    Obj803DFE00V *obj;
 
-    owned = ((DelObj *)arg0->f94);
+    owned = ((Obj803DFE00V *)arg0->f94);
     if (owned != NULL) {
         delete owned;
         arg0->f94 = (s32)NULL;
@@ -219,9 +212,9 @@ extern "C" void fn_801D27B4(Obj804076F0 *arg0) {
     for (i = 0; i < 8; i++) {
         fn_801D299C(arg0, 0, i);
     }
-    obj = ((Obj *)arg0->fB8);
+    obj = ((Obj803DFE00V *)arg0->fB8);
     if (obj != NULL) {
-        obj->destroy();
+        obj->m803ABC68();
         arg0->fB8 = (s32)NULL;
     }
     fn_801D3028(arg0);
@@ -273,16 +266,16 @@ s32 *fn_801D2958(void *arg0, u32 arg1, s32 arg2) {
 #pragma cplusplus on
 extern "C" void fn_801D299C(void *arg0, s32 arg1, s32 arg2) {
     s32 *chunk;
-    Obj *obj;
+    Obj803DFE00V *obj;
 
     chunk = fn_801D2A28(arg0, arg1, arg2);
     if (chunk != NULL) {
         *chunk = 0x53454741;
         if (arg1 == 0) {
-            obj = ((Obj **)((u8 *)arg0 + 0x98))[arg2];
+            obj = ((Obj803DFE00V **)((u8 *)arg0 + 0x98))[arg2];
             if (obj != NULL) {
-                obj->destroy();
-                ((Obj **)((u8 *)arg0 + 0x98))[arg2] = 0;
+                obj->m803ABC68();
+                ((Obj803DFE00V **)((u8 *)arg0 + 0x98))[arg2] = 0;
             }
         }
     }
@@ -781,7 +774,7 @@ void fn_801D3A10(S801D3A10 *arg0) {
         break;
     case 4:
         if (arg0->f94 != NULL) {
-            delete ((DelObj *)arg0->f94);
+            delete ((Obj803DFE00V *)arg0->f94);
             arg0->f94 = NULL;
         }
         ctx->f4 = (ctx->f4 | 0x2000) & ~0x4000;
@@ -804,7 +797,7 @@ void fn_801D3A10(S801D3A10 *arg0) {
         fn_801D2CA8(arg0, rect, w, h, scale);
         fn_8000FC40();
         if (arg0->fB8 != NULL) {
-            ((Obj *)arg0->fB8)->destroy();
+            ((Obj803DFE00V *)arg0->fB8)->m803ABC68();
             arg0->fB8 = (T801D2BC0_tex *)((void *)zero);
         }
         r = fn_8000D760(0x34);
@@ -822,7 +815,7 @@ void fn_801D3A10(S801D3A10 *arg0) {
         sp10 = r;
         obj = (u8 *)arg0 + idx * 4;
         if (((Obj80439F90 *)obj)->f98 != NULL) {
-            ((Obj *)((Obj80439F90 *)obj)->f98)->destroy();
+            ((Obj803DFE00V *)((Obj80439F90 *)obj)->f98)->m803ABC68();
             ((Obj80439F90 *)obj)->f98 = NULL;
         }
         r = fn_8000D760(0x48);
@@ -833,9 +826,9 @@ void fn_801D3A10(S801D3A10 *arg0) {
         while (!fn_803718D8(((Obj80439F90 *)obj)->f98)) {
             fn_80354900((s64)(*(u32 *)0x800000F8 / 4 / 125000) * 5 / 8);
         }
-        ((Obj *)sp10)->destroy();
+        ((Obj803DFE00V *)sp10)->m803ABC68();
         if (arg0->f94 != NULL) {
-            delete ((DelObj *)arg0->f94);
+            delete ((Obj803DFE00V *)arg0->f94);
             arg0->f94 = NULL;
         }
         ctx->f4 = ((ctx->f4 & ~0x2000) | 0x4000) & ~0x40;

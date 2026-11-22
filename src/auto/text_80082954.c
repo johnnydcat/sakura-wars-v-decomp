@@ -24,8 +24,8 @@ typedef struct T80082A98_temp_r3_2 { T80082A98_temp_r3_2_MEMBERS } T80082A98_tem
     u8 f120;
 typedef struct T80082A98_temp_r5 { T80082A98_temp_r5_MEMBERS } T80082A98_temp_r5;
 #pragma cplusplus on
-struct ChildBase82A40 { u8 pad[0x10]; };
-struct Child82A40 : ChildBase82A40 { virtual ~Child82A40(); };
+#include "cpp/Obj803DFE00.hpp"
+
 #pragma cplusplus reset
 
 void *fn_80082954(Obj803E91E8 *arg0, M2C_UNK arg1) {
@@ -70,7 +70,7 @@ void *fn_800829D4(Obj803E91E8 *arg0, s32 arg1) {
 #pragma push
 #pragma cplusplus on
 extern "C" void fn_80082A40(Obj803E91E8 *arg0) {
-Child82A40 *child=((Child82A40 *)arg0->fB8);
+Obj803DFE00V *child=((Obj803DFE00V *)arg0->fB8);
 if(child) { delete child; arg0->fB8=(s32)NULL; }
 }
 #pragma pop

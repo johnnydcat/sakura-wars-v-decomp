@@ -81,26 +81,7 @@ void *fn_80095588(Obj803EAC18 *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-struct ObjBase {
-    u8 pad[0x10];
-};
-struct Obj : ObjBase {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual void slot4();
-    virtual void slot5();
-    virtual void slot6();
-    virtual void slot7();
-    virtual void slot8();
-    virtual void slot9();
-    virtual void slot10();
-    virtual void destroy();
-    virtual void slot12(void *, s32);
-    virtual void bind(s32);
-    virtual void configure(void *, s32);
-};
+#include "cpp/Obj803EAB08.hpp"
 extern "C" M2C_UNK fn_8000ECA8(char *, ...);
 extern "C" M2C_UNK fn_8000ED4C(char *, ...);
 extern "C" void *fn_8000D760(s32);
@@ -114,15 +95,15 @@ extern "C" void fn_8009560C(Obj803EAC18 *arg0) {
     s32 ofs;
     void *node;
     s32 i;
-    Obj *obj;
+    Obj803EAB08V *obj;
 
     node = arg0->f94;
     fn_8000ECA8((char *)lbl_803EAB98);
     while (node != NULL) {
         for (i = 0, ofs4 = 0, ofs = 0; i < ((T8009598C_node *)node)->f4; ofs4 += 4, ofs += 0xC, i++) {
-            obj = *(Obj **) (((T8009598C_node *)node)->f8 + ofs4);
+            obj = *(Obj803EAB08V **) (((T8009598C_node *)node)->f8 + ofs4);
             if (obj != NULL) {
-                obj->bind(M2C_FIELD(((T8009598C_node *)node)->f0 + ofs, s32 *, 0x8));
+                obj->m80093DC0(M2C_FIELD(((T8009598C_node *)node)->f0 + ofs, s32 *, 0x8));
             }
         }
         node = ((T8009598C_node *)node)->fC;
@@ -166,14 +147,14 @@ extern "C" M2C_UNK fn_800957B4(Obj803EAC18 *arg0) {
     void *node;
     void *next;
     s32 i;
-    Obj *obj;
+    Obj803EAB08V *obj;
 
     node = arg0->f94;
     while (node != NULL) {
         next = ((T8009598C_node *)node)->fC;
         for (i = 0, ofs = 0; i < ((T8009598C_node *)node)->f4; ofs += 4, i++) {
-            obj = *(Obj **) (((T8009598C_node *)node)->f8 + ofs);
-            obj->destroy();
+            obj = *(Obj803EAB08V **) (((T8009598C_node *)node)->f8 + ofs);
+            obj->m800074F8();
         }
         fn_8000D82C(((T8009598C_node *)node)->f8);
         fn_8000D810(node);
@@ -249,7 +230,7 @@ extern "C" void fn_8009598C(Obj803EAC18 *arg0, s32 arg1, s8 *arg2) {
  void *str;
  void *res;
  s32 len;
- Obj *obj;
+ Obj803EAB08V *obj;
  data = (Event9598C *)fn_803AF448(arg1);
  data->unk4=1;
  data->unk10=2;
@@ -264,8 +245,8 @@ extern "C" void fn_8009598C(Obj803EAC18 *arg0, s32 arg1, s8 *arg2) {
  node=arg0->f94;
  while(node != NULL) {
  for(i=0,ofs=0,ofs4=0;i<((T8009598C_node *)node)->f4;ofs+=12,ofs4+=4,i++) {
- obj=*(Obj **)(((T8009598C_node *)node)->f8+ofs4);
- obj->slot12(data,M2C_FIELD(((T8009598C_node *)node)->f0+ofs,s32 *,8));
+ obj=*(Obj803EAB08V **)(((T8009598C_node *)node)->f8+ofs4);
+ obj->m8006B61C(data,(s8 *)M2C_FIELD(((T8009598C_node *)node)->f0+ofs,s32 *,8));
  }
  node=((T8009598C_node *)node)->fC;
  }

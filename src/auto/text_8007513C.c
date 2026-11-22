@@ -95,23 +95,8 @@ extern u8 lbl_8056F028[8];
 extern u8 lbl_8056F030[6];
 
 #pragma cplusplus on
-struct ObjBase {
-    u8 pad[0x10];
-};
-struct Obj : ObjBase {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual void slot4();
-    virtual void slot5();
-    virtual void slot6();
-    virtual void slot7();
-    virtual void slot8();
-    virtual void slot9();
-    virtual void slot10();
-    virtual void destroy();
-};
+#include "cpp/Obj803DFE00.hpp"
+
 struct Obj4Base {
     u8 pad[0x4];
 };
@@ -244,13 +229,6 @@ extern "C" void fn_800753F4(void *arg0, u32 arg1, s32 arg2) {
         p->set(arg2, 1);
     }
 }
-#pragma cplusplus reset
-
-#pragma cplusplus on
-struct VObj80076368 {
-    u8 pad[0x10];
-    virtual void destroy(s32);
-};
 
 #pragma cplusplus reset
 void fn_80075484(u8 *arg0, u32 arg1) {
@@ -575,14 +553,14 @@ void *fn_80076298(S80076298 *arg0) {
 
 #pragma cplusplus on
 extern "C" M2C_UNK fn_800762B4(S800762B4 *arg0, s32 arg1) {
-    Obj *child;
+    Obj803DFE00V *child;
     void *p;
     void *next;
 
     if (arg0 != NULL) {
-        child = ((Obj *)arg0->f4);
+        child = ((Obj803DFE00V *)arg0->f4);
         if (child != NULL) {
-            child->destroy();
+            child->m800074F8();
             arg0->f4 = NULL;
         }
         p = arg0->f8;
@@ -610,15 +588,13 @@ void *fn_80076350(S80076350 *arg0) {
 #pragma cplusplus on
 extern "C" void *fn_80076368(void *arg0, s32 arg1) {
     s32 temp_cr0_eq;
-    VObj80076368 *temp_r3;
+    Obj803DFE00V *temp_r3;
 
     if (arg0 != NULL) {
-        temp_r3 = *(VObj80076368 **)arg0;
+        temp_r3 = *(Obj803DFE00V **)arg0;
         temp_cr0_eq = temp_r3 == NULL;
         if (temp_cr0_eq == 0) {
-            if ((temp_r3 == NULL) == 0) {
-                temp_r3->destroy(1);
-            }
+            delete temp_r3;
             *(void **)arg0 = NULL;
         }
         if (arg1 > 0) {

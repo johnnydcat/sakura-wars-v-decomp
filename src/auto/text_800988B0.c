@@ -204,8 +204,7 @@ s32 fn_80098B54(s32 arg0) {
     return 1;
 }
 
-#pragma cplusplus on
-extern "C" s32 fn_80098B7C(void *arg0, const void *arg1) {
+s32 fn_80098B7C(void *arg0, const void *arg1) {
 M2C_UNK fn_800BB284(void *,s32,f32,f32);
 f32 x=(f32)((T_fn_80098B7C_arg1 *)arg1)->f8;
 f32 y=(f32)((T_fn_80098B7C_arg1 *)arg1)->fC;
@@ -213,13 +212,11 @@ fn_800BB284((u8*)arg0+0x130,1,x,y);
 return 1;
 }
 
-extern "C" s32 fn_80098BE0(Obj800988B0 *arg0, MsgArg988BE0 arg1) {
-    M2C_UNK fn_800BC29C(void *, s32, s32);
-    fn_800BC29C(&arg0->sub, arg0->unk1D0, arg1->unk8);
+s32 fn_80098BE0(Obj800988B0 *arg0, MsgArg988BE0 arg1) {
+    M2C_UNK fn_800BC29C(s32, s32, s32);
+    fn_800BC29C((s32)&arg0->sub, arg0->unk1D0, arg1->unk8);
     return 1;
 }
-
-#pragma cplusplus reset
 
 void fn_80096048(void *, void *, s32);
 void *fn_8000D7B8(u32);

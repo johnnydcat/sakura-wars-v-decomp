@@ -256,9 +256,6 @@ M2C_FIELD(slot,void**,0xE8)=0;
 }
 arg0->f4&=0xFFFF3FFF;
 }
-#pragma cplusplus reset
-
-#pragma cplusplus on
 extern "C" void fn_8007CEE4(void *arg0, void *arg1) {
     Node8007E *temp_r3;
 

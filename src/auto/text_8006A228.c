@@ -90,40 +90,15 @@ extern char lbl_8056ED54[3];
 extern char lbl_8056ED58[5];
 extern char lbl_8056ED60[8];
 
-
 typedef struct ColorVertex { f32 x,y,z; u32 color; } ColorVertex;
 
 extern char *lbl_8056FC10;
 
 #pragma cplusplus on
-
-extern "C" const f32 lbl_80571500, lbl_80571504;
-
-extern "C" u8 lbl_803E7960[];
-
-struct VTask {
-    u8 pad[0x10];
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(void *); virtual void v15();
-    virtual void v16();
-};
+#include "cpp/Obj803DFE00.hpp"
 
 extern "C" M2C_UNK fn_80017824(void *, s32);
 extern "C" M2C_UNK fn_80017884(void *);
-
-struct PmfObj {
-    u8 pad[0x40];
-    s32 id;
-};
-typedef void (PmfObj::*PmfFn)(void *);
-typedef s32 (PmfObj::*PmfFn3)(void *, s32, s32);
-
-extern "C" s32 lbl_8056FDA0;
-struct PmfObj_8006063C;
-typedef void (PmfObj_8006063C::*PmfFn_8006063C)(void *);
-extern "C" const PmfFn_8006063C lbl_803B7BB8[];
 
 #pragma cplusplus reset
 
@@ -135,36 +110,11 @@ s32 fn_8000D810(void *arg0);
 
 M2C_UNK fn_8000EC04(M2C_UNK arg0, s32 arg1);
 
-#pragma cplusplus on
-extern "C" u8 lbl_803DFB20[];
-extern "C" void *lbl_8056FC78;
-
-#pragma cplusplus reset
-
 s32 fn_8000FD20(void);
-
-#pragma cplusplus on
-extern "C" s32 lbl_8056FCA8;
-
-#pragma cplusplus off
-
-#pragma cplusplus on
-extern "C" s32 lbl_8056FD14;
-extern "C" s32 lbl_8056FD10;
-extern "C" char lbl_803B72F0[];
-
-#pragma cplusplus reset
 
 M2C_UNK fn_80360E3C();
 M2C_UNK fn_80360E18();
 M2C_UNK fn_80360EA0();
-
-#pragma cplusplus on
-
-extern "C" u8 lbl_803DFDC8[];
-extern "C" void *lbl_8056FD50;
-
-#pragma cplusplus reset
 
 M2C_UNK fn_800177E8(void *arg0);
 
@@ -464,16 +414,16 @@ void *fn_8006A734(Obj803E75E8 *arg0) {
 
 #pragma cplusplus on
 extern "C" void *fn_8006A7D8(Obj803E75E8 *arg0, s32 arg1) {
-    VTask *child;
+    Obj803DFE00V *child;
 
     if (arg0 != NULL) {
         arg0->f10 = (u8 *)lbl_803E75E8;
         if ((void *) lbl_8056FDE0 == arg0) {
             lbl_8056FDE0 = 0;
         }
-        child = ((VTask *)arg0->f34);
+        child = ((Obj803DFE00V *)arg0->f34);
         if (child != NULL) {
-            child->v11();
+            child->m800074F8();
             arg0->f34 = (s32)NULL;
         }
         fn_80017824(arg0, 0);

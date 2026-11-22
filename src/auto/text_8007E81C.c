@@ -62,15 +62,11 @@ static inline void PushFloatArg8007EF44(void *list, f32 v) {
 }
 
 #pragma cplusplus on
+#include "cpp/Obj803DFE00.hpp"
 struct ObjBase {
     u8 pad[0x10];
 };
-struct Obj : ObjBase {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void destroy();
-};
+
 struct RenderObj7ECAC : ObjBase {
  virtual void slot0() = 0;
  virtual void slot1() = 0;
@@ -227,18 +223,18 @@ void fn_8007EB34(Obj803E8D10 *arg0) {
 
 #pragma cplusplus on
 void fn_8007EBE0(Obj803E8D10 *arg0) {
-    Obj *obj;
+    Obj803DFE00V *obj;
 
     if (arg0->f4 & 0x80) {
         fn_8001003C((u8 *)arg0 + 0xAC);
-        obj = ((Obj *)arg0->fC4);
+        obj = ((Obj803DFE00V *)arg0->fC4);
         if (obj != NULL) {
-            obj->destroy();
+            obj->m803ABC68();
             arg0->fC4 = NULL;
         }
-        obj = ((Obj *)arg0->fC8);
+        obj = ((Obj803DFE00V *)arg0->fC8);
         if (obj != NULL) {
-            obj->destroy();
+            obj->m803ABC68();
             arg0->fC8 = NULL;
         }
         arg0->fA8 = 3;

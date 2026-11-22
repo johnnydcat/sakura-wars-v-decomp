@@ -1,6 +1,8 @@
 /* Functions from 0x801FE5A8 to 0x801FF218, found by decomp-toolkit. */
 #include "common.h"
 #include "cls/Obj80409E90.h"
+
+extern "C" {
 /* the file's name table (.bss 0x8044BB58), defined with its static initialiser below */
 typedef struct {
     char *name;
@@ -27,54 +29,50 @@ typedef struct CriSub801FED8C { u8 pad10[0x10]; s32 unk10; s32 unk14; u8 pad18[0
 typedef struct CriWork801FED8C { u8 pad18[0x18]; u32 unk18; u8 pad1C[0x1C]; CriSub801FED8C *unk38; } CriWork801FED8C;
 extern u8 lbl_8043B948[16];
 extern char lbl_803C8DD8[];
-#pragma cplusplus on
 struct VChild { u8 pad[0x10]; virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual u64 get(); };
 
-extern "C" M2C_UNK fn_80017824(void*,M2C_UNK);
-extern "C" M2C_UNK fn_80017884(void*);
-extern "C" s32 fn_800B4718(u64*);
-extern "C" void fn_80360E3C(void);
-extern "C" void fn_80360E18(s32);
-extern "C" void fn_80360EA0(void);
-extern "C" void fn_8039F0F0(f32, f32, const char *, ...);
-extern "C" void fn_80095D08(void);
-extern "C" void fn_8009560C(void);
-extern "C" s32 fn_80095D1C(s32);
-extern "C" void fn_801FE164(s32);
-extern "C" void fn_801FE188(s32);
-extern "C" void fn_800106B8(void);
-extern "C" void fn_800E5C68(void);
-extern "C" s32 fn_80010EB0(void);
-extern "C" s32 fn_800117C8(void);
-extern "C" s32 fn_8001142C(void);
-extern "C" s32 fn_800116AC(void);
-extern "C" s32 fn_8036C3A0(void);
-extern "C" s32 fn_803738B4(void);
-extern "C" f32 fn_8037F78C(void *, s32);
-extern "C" s32 fn_80363EEC(void);
-extern "C" s32 fn_80367514(void *);
-extern "C" void fn_80065DF8(s32, s32, s32);
-extern "C" void fn_801FF160(void *);
-extern "C" u32 fn_8000EF38(void);
-extern "C" s32 fn_8000F1B8(void);
+M2C_UNK fn_80017824(void*,M2C_UNK);
+M2C_UNK fn_80017884(void*);
+s32 fn_800B4718(u64*);
+void fn_80360E3C(void);
+void fn_80360E18(s32);
+void fn_80360EA0(void);
+void fn_8039F0F0(f32, f32, const char *, ...);
+void fn_80095D08(void);
+void fn_8009560C(void);
+s32 fn_80095D1C(s32);
+void fn_801FE164(s32);
+void fn_801FE188(s32);
+void fn_800106B8(void);
+void fn_800E5C68(void);
+s32 fn_80010EB0(void);
+s32 fn_800117C8(void);
+s32 fn_8001142C(void);
+s32 fn_800116AC(void);
+s32 fn_8036C3A0(void);
+s32 fn_803738B4(void);
+f32 fn_8037F78C(void *, s32);
+s32 fn_80363EEC(void);
+s32 fn_80367514(void *);
+void fn_80065DF8(s32, s32, s32);
+void fn_801FF160(void *);
+u32 fn_8000EF38(void);
+s32 fn_8000F1B8(void);
 
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" M2C_UNK fn_800177E8(void *);
-extern "C" void *fn_8001787C(u32);
-extern "C" void *fn_800636FC(void *, void *, s32, const char *);
-extern "C" void *fn_80065FB4(void *, void *, s32, const char *);
-extern "C" void *fn_80068988(void *, void *, s32, const char *);
-extern "C" void *fn_8006CD08(void *, void *, s32, const char *);
-extern "C" void *fn_800659C0(void *, void *, s32, const char *, s32, s32);
-extern "C" void *fn_80064BD8(void *, void *, s32, const char *);
-extern "C" void *fn_80064CAC(void *, void *, s32, const char *, const char *, s32, s32, s32, s32, s32);
-extern "C" void *fn_80065364(void *, void *, s32, const char *, void *, s32, s32);
-extern "C" void *fn_80064E18(void *, void *, s32, const char *, const char *, s32, f32, f32, f32, f32);
-extern "C" s32 fn_80010730(void);
-extern "C" M2C_UNK fn_8000ECA8(const char *, ...);
-extern "C" void *fn_801FE5A8(Obj80409E90 *arg0) {
+M2C_UNK fn_800177E8(void *);
+void *fn_8001787C(u32);
+void *fn_800636FC(void *, void *, s32, const char *);
+void *fn_80065FB4(void *, void *, s32, const char *);
+void *fn_80068988(void *, void *, s32, const char *);
+void *fn_8006CD08(void *, void *, s32, const char *);
+void *fn_800659C0(void *, void *, s32, const char *, s32, s32);
+void *fn_80064BD8(void *, void *, s32, const char *);
+void *fn_80064CAC(void *, void *, s32, const char *, const char *, s32, s32, s32, s32, s32);
+void *fn_80065364(void *, void *, s32, const char *, void *, s32, s32);
+void *fn_80064E18(void *, void *, s32, const char *, const char *, s32, f32, f32, f32, f32);
+s32 fn_80010730(void);
+M2C_UNK fn_8000ECA8(const char *, ...);
+void *fn_801FE5A8(Obj80409E90 *arg0) {
 
     extern s32 lbl_80570020;
     extern s32 lbl_80570024;
@@ -177,7 +175,7 @@ extern "C" void *fn_801FE5A8(Obj80409E90 *arg0) {
     return arg0;
 }
 
-extern "C" void *fn_801FEBB8(Obj80409E90 *arg0,s32 arg1) {
+void *fn_801FEBB8(Obj80409E90 *arg0,s32 arg1) {
 
 extern s32 lbl_80570020;
 extern s32 lbl_80570024;
@@ -198,7 +196,7 @@ obj=((VChild *)arg0->f64); g=obj->get(); lbl_80570034=fn_800B4718(&g)!=0;
 fn_80017824(arg0,0);if(arg1>0)fn_80017884(arg0);
 } return arg0; }
 
-extern "C" void fn_801FED8C(void *arg0) {
+void fn_801FED8C(void *arg0) {
     void *self = arg0;
     CriWork801FED8C *w;
     s32 a, b, h;
@@ -307,13 +305,10 @@ extern "C" void fn_801FED8C(void *arg0) {
         break;
     }
 }
-#pragma cplusplus off
 
 void fn_801FF164(void);
-#pragma cplusplus reset
 void *lbl_80409E90[0xE] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_801FEBB8, (void *)fn_801FED8C, (void *)fn_803ABC64, (void *)fn_803ABC68, (void *)fn_803ABC6C, (void *)fn_801FF164, (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_800074F8 };
 
-#pragma cplusplus reset
 void fn_801FF160(void *arg0) {
 
 }
@@ -416,3 +411,5 @@ s32 lbl_8057002C = 0;
 s32 lbl_80570030 = 0;
 s32 lbl_80570034 = 0;
 s32 lbl_80570038 = 0;
+
+} /* extern "C" */

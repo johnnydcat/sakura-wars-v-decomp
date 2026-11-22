@@ -85,16 +85,7 @@ static PtmfConst lbl_803E9448_ptmf10C = { 0x00000000, 0xFFFFFFFF, (u32)fn_800847
 static PtmfConst lbl_803E9448_ptmf118 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80084B64 };
 
 #pragma cplusplus on
-struct Unk800844D0_DC {
-    u8 pad0[0x10];
-    virtual void v00(s32);
-};
-struct Unk800844D0_E4 {
-    u8 pad0[0x10];
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-};
+#include "cpp/Obj803DFE00.hpp"
 #pragma cplusplus reset
 
 void *fn_800843A8(Obj803E94F0 *arg0, M2C_UNK arg1) {
@@ -151,21 +142,19 @@ extern "C" s32 fn_8007E744(s32, s32);
 extern "C" void fn_80095228(void *, void *);
 extern "C" s32 fn_80095D1C(s32);
 extern "C" void fn_800844D0(Obj803E94F0 *arg0) {
-    Unk800844D0_DC *a;
-    Unk800844D0_E4 *b;
+    Obj803DFE00V *a;
+    Obj803DFE00V *b;
     void *c;
     s32 mgr;
 
-    a = ((Unk800844D0_DC *)arg0->fDC);
+    a = ((Obj803DFE00V *)arg0->fDC);
     if (a != NULL) {
-        if (a != NULL) {
-            a->v00(1);
-        }
+        delete a;
         arg0->fDC = NULL;
     }
-    b = ((Unk800844D0_E4 *)arg0->fE4);
+    b = ((Obj803DFE00V *)arg0->fE4);
     if (b != NULL) {
-        b->v11();
+        b->m800074F8();
         arg0->fE4 = (s32)NULL;
     }
     c = arg0->fE8;
@@ -519,7 +508,7 @@ void fn_80084CEC(Obj803E94F0 *arg0) {
             p->f110 = res;
             if (p->f114 != 0) {
 #pragma cplusplus on
-                ((Unk800844D0_E4 *) p->f114)->v03();
+                ((Obj803DFE00V *) p->f114)->m803ABC68();
 #pragma cplusplus reset
                 p->f114 = 0;
             }

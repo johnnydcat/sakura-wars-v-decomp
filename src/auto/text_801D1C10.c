@@ -65,26 +65,8 @@ extern void *lbl_8040766C[];
 #pragma push /* the file's pragma state at its start, restored for the initialiser */
 
 #pragma cplusplus on
-struct ObjBase {
-    u8 pad[0x10];
-};
-struct Obj : ObjBase {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual void slot4();
-    virtual void slot5();
-    virtual void slot6();
-    virtual void slot7();
-    virtual void slot8();
-    virtual void slot9();
-    virtual void slot10();
-    virtual void destroy();
-};
-struct DelObj : ObjBase {
-    virtual ~DelObj();
-};
+#include "cpp/Obj803DFE00.hpp"
+
 #pragma cplusplus reset
 
 struct VOwner;
@@ -162,22 +144,22 @@ void fn_801D1CD4(T801D1CD4_arg0 *arg0) {
 
 #pragma cplusplus on
 extern "C" void fn_801D1CF8(VOwner *arg0) {
-    Obj *child;
-    DelObj *owned;
+    Obj803DFE00V *child;
+    Obj803DFE00V *owned;
 
-    child = ((Obj *)arg0->child);
+    child = ((Obj803DFE00V *)arg0->child);
     if (child != NULL) {
-        child->destroy();
+        child->m800074F8();
         M2C_FIELD(arg0, void **, 0x94) = NULL;
     }
-    owned = ((DelObj *)arg0->child2);
+    owned = ((Obj803DFE00V *)arg0->child2);
     if (owned != NULL) {
         delete owned;
         M2C_FIELD(arg0, void **, 0x98) = NULL;
     }
-    child = ((Obj *)arg0->child3);
+    child = ((Obj803DFE00V *)arg0->child3);
     if (child != NULL) {
-        child->destroy();
+        child->m800074F8();
         M2C_FIELD(arg0, void **, 0x9C) = NULL;
     }
     M2C_FIELD(arg0, u32 *, 4) &= 0xFFFF0000;
@@ -360,7 +342,7 @@ load:
 arg0->f58=15;
 {void *child=arg0->f9C;if(child){
 #pragma cplusplus on
-((Obj*)child)->destroy();
+((Obj803DFE00V*)child)->m800074F8();
 arg0->f9C=0;}}
 str=0;fn_803AC664(&str,lbl_803C4EE0+0x33,arg0->fA4);
 p=fn_8001787C(0x48);
@@ -374,7 +356,7 @@ if(status&0x80000000)break;
 if((status&0x40000000)||!(status&0x20000000)){
 fn_800179FC(arg0,lbl_803C4EE0+0x1d,arg0->fA4);
 {void *child=arg0->f9C;if(child){
-((Obj*)child)->destroy();
+((Obj803DFE00V*)child)->m800074F8();
 arg0->f9C=0;}}
 error16=-1;fn_8009429C(arg0,&error16);break;
 }

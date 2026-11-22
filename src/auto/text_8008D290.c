@@ -35,12 +35,7 @@ void *lbl_803EA230[0x1E] = { (void *)0x00000001, (void *)&lbl_8056F328, (void *)
 typedef struct { s32 unk0, unk4; void *str; s32 unkC, unk10; } Event8D58C;
 
 #pragma cplusplus on
-struct ActorVt {
-    u8 pad0[0x10];
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-};
+#include "cpp/Obj80406E20.hpp"
 #pragma cplusplus reset
 
 void *fn_8008D290(Obj803EA408 *arg0, void *arg1) {
@@ -106,18 +101,18 @@ extern "C" s32 fn_800A6B60(void);
 extern "C" void fn_800A3CDC(s32, s32);
 extern "C" void fn_800A3B60(s32, s32);
 extern "C" void fn_8008D3E8(void *arg0) {
-    ActorVt *child;
+    Obj80406E20V *child;
     s32 v;
     s32 h;
 
-    child = ((ActorVt *)((Obj803EA408 *)arg0)->f9C);
+    child = ((Obj80406E20V *)((Obj803EA408 *)arg0)->f9C);
     if (child != NULL) {
-        child->v11();
+        child->m800074F8();
         ((Obj803EA408 *)arg0)->f9C = NULL;
     }
-    child = ((ActorVt *)((Obj803EA408 *)arg0)->fAC);
+    child = ((Obj80406E20V *)((Obj803EA408 *)arg0)->fAC);
     if (child != NULL) {
-        child->v11();
+        child->m800074F8();
         ((Obj803EA408 *)arg0)->fAC = NULL;
     }
     v = fn_800A6B60();
@@ -445,7 +440,7 @@ void fn_8008D8F0(Obj803EA408 *arg0) {
     case 20:
     load: {
         void *name;
-        struct ActorVt *child;
+        struct Obj80406E20V *child;
         s32 v;
         u8 *hdr;
         u32 *h;
@@ -456,12 +451,12 @@ void fn_8008D8F0(Obj803EA408 *arg0) {
         child = arg0->f9C;
         arg0->f58 = 20;
         if (child) {
-            child->v11();
+            child->m800074F8();
             arg0->f9C = NULL;
         }
         child = arg0->fAC;
         if (child) {
-            child->v11();
+            child->m800074F8();
             arg0->fAC = NULL;
         }
         v = fn_800A6B60();

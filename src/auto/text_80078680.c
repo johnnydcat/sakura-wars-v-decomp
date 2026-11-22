@@ -28,11 +28,7 @@ void *lbl_803E86D0[0x1E] = { (void *)0x00000001, (void *)&lbl_8056F058, (void *)
 void *lbl_803E8748[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_80078824, (void *)fn_80093E54, (void *)fn_803ABC64, (void *)fn_803ABC68, (void *)fn_803ABC6C, (void *)fn_803ABC70, (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_800074F8, (void *)fn_8006B61C, (void *)fn_80093DC0 };
 
 #pragma cplusplus on
-
-struct DelObj {
-    u8 pad[0x10];
-    virtual ~DelObj();
-};
+#include "cpp/Obj803DFE00.hpp"
 
 #pragma cplusplus off
 
@@ -116,7 +112,7 @@ extern "C" void *fn_80078824(Obj803E8748 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->f10 = ((u8 *)lbl_803E8748);
         fn_800788BC();
-        delete ((DelObj *)arg0->fA8);
+        delete ((Obj803DFE00V *)arg0->fA8);
         fn_8007BB70(arg0->fA4, arg0);
         fn_80093D04(arg0, 0);
         if (arg1 > 0) {

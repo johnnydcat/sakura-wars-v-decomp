@@ -24,26 +24,7 @@ extern const u32 lbl_8040A138[0x14];
 extern u32 lbl_8040A188[0x10];
 
 #pragma cplusplus on
-struct ObjBase {
-    u8 pad[0x10];
-};
-struct Obj : ObjBase {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual void slot4();
-    virtual void slot5();
-    virtual void slot6();
-    virtual void slot7();
-    virtual void slot8();
-    virtual void slot9();
-    virtual void slot10();
-    virtual void destroy();
-};
-struct DelObj : ObjBase {
-    virtual ~DelObj();
-};
+#include "cpp/Obj803DFE00.hpp"
 
 #pragma cplusplus reset
 
@@ -83,15 +64,15 @@ void fn_80200950(Obj8040A188 *arg0) {
 
 #pragma cplusplus on
 extern "C" void fn_80200960(Obj8040A188 *arg0, void *) {
-    Obj *obj;
-    DelObj *owned;
+    Obj803DFE00V *obj;
+    Obj803DFE00V *owned;
 
-    obj = ((Obj *)arg0->f94);
+    obj = ((Obj803DFE00V *)arg0->f94);
     if (obj != NULL) {
-        obj->destroy();
+        obj->m800074F8();
         arg0->f94 = NULL;
     }
-    owned = ((DelObj *)arg0->f98);
+    owned = ((Obj803DFE00V *)arg0->f98);
     if (owned != NULL) {
         delete owned;
         arg0->f98 = NULL;

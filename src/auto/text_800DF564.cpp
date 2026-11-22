@@ -1,6 +1,9 @@
 /* Functions from 0x800DF564 to 0x800DF8CC, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803DFE00.h"
+#include "cpp/Obj803DFE00.hpp"
+
+extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803EDB08: vtable lbl_803EDB08 (auto/text_800DF564.c); ctor/dtor fn_800DF564, fn_800DF618; alloc size 0x50; base Obj803DFE00 */
 #define Obj803EDB08_MEMBERS \
@@ -25,82 +28,14 @@ extern u8 lbl_803B9758[];
 
 extern void *lbl_803EDB08[];
 
-#pragma cplusplus on
-class MenuCFB4C;
-typedef void (MenuCFB4C::*MenuActionCFB4C)();
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-struct StateOwnerDD498;
-typedef void (StateOwnerDD498::*StateFnDD498)();
-#pragma cplusplus reset
-
-#pragma cplusplus on
-struct VNodeB6D98 { u8 pad[0x10]; virtual void v00(); virtual void v01(); virtual void v02(s32,s32); virtual s32 v03(s32); virtual void v04(); virtual s32 v05(); virtual void v06(); };
-extern "C" { static inline void NodeCallB6D98_v01(void *p) { ((VNodeB6D98 *)p)->v01(); } }
-extern "C" { static inline void NodeCallB6D98_v02(void *p, s32 a) { ((VNodeB6D98 *)p)->v02(a,0); } }
-extern "C" { static inline s32 NodeCallB6D98_v03(void *p) { return ((VNodeB6D98 *)p)->v03(0); } }
-extern "C" { static inline void NodeCallB6D98_v04(void *p) { ((VNodeB6D98 *)p)->v04(); } }
-extern "C" { static inline void NodeCallB6D98_v02Args(void *p, s32 a, s32 b) { ((VNodeB6D98 *)p)->v02(a,b); } }
-extern "C" { static inline s32 NodeCallB6D98_v03Arg(void *p, s32 a) { return ((VNodeB6D98 *)p)->v03(a); } }
-#pragma cplusplus reset
-
-#pragma cplusplus on
-struct VAt10 { u8 pad[0x10]; virtual void v01(s32); };
-
-#pragma cplusplus reset
-
 M2C_UNK fn_8037D388(s32, s32, s32);
 
-#pragma cplusplus on
+void *fn_8001787C(s32);
 
-struct StateObj34 {
-    u8 pad[0x34];
-    void (StateObj34::*state)();
-    void StateA();
-    void StateB();
-    void StateC();
-    void StateD();
-    s32 unk40;
-    f32 unk44;
-    s32 unk48;
-    s32 unk4C;
-};
+M2C_UNK fn_80017824(void *, s32);
+M2C_UNK fn_80017884(void *);
 
-extern "C" M2C_UNK fn_8000D810(void *);
-
-extern "C" void *fn_8001787C(s32);
-
-extern "C" M2C_UNK fn_80017824(void *, s32);
-extern "C" M2C_UNK fn_80017884(void *);
-
-struct VMotion {
-    u8 pad[4];
-    virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03(s32 arg1, s32 arg2);
-    virtual void v04();
-    virtual void v05();
-    virtual void v06(s32 arg1);
-};
-
-extern "C" { static inline void MotionCall03(void *p, s32 a, s32 b) { ((VMotion *)p)->v03(a,b); } }
-extern "C" { static inline void MotionCall06(void *p, s32 a) { ((VMotion *)p)->v06(a); } }
-struct VSwitch {
-    u8 pad[4];
-    virtual void v00();
-    virtual void v01(s32 arg);
-    virtual void v02(s32 arg);
-    virtual void v03();
-    virtual void v04(s32 arg);
-    virtual void v05(s32 arg);
-};
-
-extern "C" s32 fn_8000B214(s32, s32);
-
-#pragma cplusplus reset
+s32 fn_8000B214(s32, s32);
 
 typedef struct Triple {
     s32 unk0;
@@ -110,70 +45,16 @@ typedef struct Triple {
 
 extern Triple lbl_803ECFAC;
 
-#pragma cplusplus on
-extern "C" {
-extern const char lbl_803B9B58[];
-extern Triple lbl_803C9750;
 void *fn_8000D760(s32);
 void *fn_8001480C(void *,s32);
-void *fn_8037A0D0(void *,const char *,s32,s32);
-s32 fn_8037A394(void *);
-void fn_8037A3D8(void *);
-void fn_8037A3FC(void *,s32,s32,s32);
-s32 fn_8037A468(void *);
-s32 fn_8037D2CC(s32,s32,s32);
-M2C_UNK fn_8037D388(s32,s32,s32);
-M2C_UNK fn_8000D810(void *);
-M2C_UNK fn_800B071C(void *,void *);
-void *fn_8001787C(s32);
+
 void *fn_8000A7C0(void *,void *,s32,const char *,const char *,s32);
-void fn_8000B440(void *,s32);
-s32 fn_8000B214(s32,s32);
-}
-extern "C" static inline void SetStateDA7B8(void *obj, const Triple *state) {
- typedef void (StateObj34::*State)();
- ((StateObj34*)obj)->state=*(const State*)state;
- ((StateObj34*)obj)->unk4C=0;
-}
 
-typedef struct Sub20 {
-    s32 unk0;
-    void *unk4;
-} Sub20;
+extern u8 lbl_803EC7C0[];
 
-void *fn_8000D760(s32);
+extern u8 lbl_803B9758[];
 
-extern "C" u8 lbl_803EC1D8[];
-
-M2C_UNK fn_800B071C(void *arg0, void *arg1);
-
-#pragma cplusplus reset
-
-u8 lbl_803EC7C0[];
-
-u8 lbl_803B9758[];
-
-const char lbl_803B9A80[];
-
-#pragma cplusplus on
-
-extern "C" const f32 lbl_80571F98;
-extern "C" const f32 lbl_80571F9C;
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-extern "C" const f32 lbl_80571FA4;
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void *fn_8000A7C0(void *, void *, s32, const char *, const char *, s32);
-extern "C" const char lbl_803B9C90[];
-extern "C" Triple lbl_803ECB9C;
-
-#pragma cplusplus reset
+extern const char lbl_803B9A80[];
 
 M2C_UNK fn_8000B2C0(s32, s32);
 
@@ -182,17 +63,6 @@ s32 fn_8037A394(void *);
 void fn_8037A3D8(void *);
 void fn_8037A3FC(void *, s32, s32, s32);
 s32 fn_8037A468(void *);
-
-#pragma cplusplus on
-extern "C" void fn_8000B440(void *, s32);
-extern "C" const char lbl_803B9F90[];
-extern "C" Triple lbl_803ECFAC;
-
-extern "C" void *fn_8001480C(void*,s32);
-
-extern "C" u8 lbl_803ED120[];
-
-#pragma cplusplus off
 
 s32 fn_8001941C(s32);
 
@@ -230,17 +100,14 @@ void *fn_800DF564(Obj803EDB08 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 #pragma push
-#pragma cplusplus on
-extern "C" void *fn_800DF618(Obj803EDB08 *arg0, s32 arg1) {
+void *fn_800DF618(Obj803EDB08 *arg0, s32 arg1) {
     
     void *temp_r0;
 
     if (arg0 != NULL) {
         temp_r0 = arg0->f3C;
         arg0->f10 = ((M2C_UNK *)lbl_803EDB08);
-        if (temp_r0 != NULL) {
-            ((VAt10 *) temp_r0)->v01(1);
-        }
+        delete ((Obj803DFE00V *) temp_r0);
         fn_80017824(arg0, 0);
         if (arg1 > 0) {
             fn_80017884(arg0);
@@ -324,4 +191,6 @@ extern void fn_803ABC88();
 void *lbl_803EDB08[0xE] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_800DF618, (void *)fn_803ABC60, (void *)fn_803ABC64, (void *)fn_800DF6A4, (void *)fn_803ABC6C, (void *)fn_803ABC70, (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_800074F8 };
 
 /* .rodata 803BA678-803BA698 */
-const char lbl_803BA678[32] = "def+IF/TITLE\0" "blackout.dia";
+extern const char lbl_803BA678[32] = "def+IF/TITLE\0" "blackout.dia";
+
+} /* extern "C" */

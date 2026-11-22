@@ -109,6 +109,7 @@ typedef struct {
 M2C_UNK fn_8037D0E8(void *, s32);
 
 #pragma cplusplus on
+#include "cpp/Obj803DFE00.hpp"
 struct VChild {
     u8 pad[0x10];
     virtual void v0();
@@ -125,12 +126,6 @@ struct VChild {
     virtual void destroy();
 };
 
-struct VDel {
-    u8 pad[0x10];
-    virtual ~VDel();
-};
-
-extern "C" { static inline void CallVChildV3(void *p) { ((VChild *) p)->v3(); } }
 extern "C" void fn_801E9400(void *arg0, s32 arg1, s32 arg2);
 extern "C" void fn_801EBB88(Obj80408900 *arg0);
 extern "C" M2C_UNK fn_8000D810(void *);
@@ -148,7 +143,7 @@ extern "C" void fn_801F1C08(void *, s32, s32);
 extern "C" M2C_UNK fn_801F1B84(void *, s32, s32, s32, s32);
 extern "C" void fn_801F5194(void *, void *);
 extern "C" s32 fn_801E9438(void *, s32);
-extern "C" s32 fn_801E7ABC(void *);
+
 extern "C" s32 fn_801EDA78(void *);
 extern "C" void fn_801E1258(void *, s32);
 extern "C" void *fn_801E61BC(void *);
@@ -3245,7 +3240,7 @@ u8 *iter;
 s32 i;
 u8 *base=(u8*)arg0;
 VChild *p;
-VDel *owned;
+Obj803DFE00V *owned;
 p=((VChild *)((Obj80408900 *)base)->fE4); if(p) {p->v3(); ((Obj80408900 *)base)->fE4=NULL;}
 p=((VChild *)((Obj80408900 *)base)->fE8); if(p) {p->v3(); ((Obj80408900 *)base)->fE8=NULL;}
 p=((VChild *)((Obj80408900 *)base)->f98); if(p) {p->destroy(); ((Obj80408900 *)base)->f98=NULL;}
@@ -3258,7 +3253,7 @@ p=M2C_FIELD(iter,VChild**,0xA0); if(p) {p->destroy(); M2C_FIELD(iter,void**,0xA0
 }
 fn_801EC764(base,-1);
 for(j=0;j<0x36;j++,base+=0x10) {
-owned=((VDel *)((Obj80408900 *)base)->fFC);
+owned=((Obj803DFE00V *)((Obj80408900 *)base)->fFC);
 if(owned) {delete owned; ((Obj80408900 *)base)->fFC=NULL;}
 if(((Obj80408900 *)base)->f100) {fn_80010E90(((Obj80408900 *)base)->f100,0); ((Obj80408900 *)base)->f100=NULL;}
 }
@@ -3783,8 +3778,6 @@ fail:
 }
 #pragma pop
 
-void fn_801ECF10(void *arg0, s32 arg1);
-
 void fn_801ECF10(void *arg0, s32 arg1) {
     s32 fn_801F0B34(s32, s32);
     M2C_UNK fn_802054BC(s32);
@@ -3801,8 +3794,6 @@ void fn_801ECF10(void *arg0, s32 arg1) {
         fn_802054BC(M2C_FIELD((u8 *) arg0 + idx * 0x10, s32 *, 0x100));
     }
 }
-
-s32 fn_801ECF74(void *arg0, s32 arg1);
 
 s32 fn_801ECF74(void *arg0, s32 arg1) {
     return (arg1 % 100) == 50;

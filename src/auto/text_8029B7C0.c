@@ -136,11 +136,6 @@ static inline void *MemStream_ctor(Obj80415980 *self, s32 handle, s32 base, s32 
 
 #pragma cplusplus on
 
-extern "C" s32 OSDisableInterrupts(void);
-extern "C" M2C_UNK OSRestoreInterrupts(s32);
-
-void * fn_8029B4C0(void *arg0, s32 arg1);
-
 template <class T> static inline void NotifyRangeNodesT(s32 begin, s32 end) {
 T *node=(T*)GetRangeList()->next;
 while(node!=(T*)&GetRangeList()->next) {
@@ -520,7 +515,6 @@ f32 fn_8029BEC0(Obj804159E8 *arg0) {
     }
     return 0.0f;
 }
-
 
 void fn_8029BEF0(S8029BEF0 *arg0,s32 arg1){
 

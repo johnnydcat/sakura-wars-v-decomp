@@ -1,5 +1,8 @@
 /* Functions from 0x801EE264 to 0x801F0194, a part of text_801EE264.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cpp/Obj803DFE00.hpp"
+
+extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* S801EE7A8: first parameter of fn_801EF350, fn_801EF58C, fn_801EFBF8, fn_801EF138, fn_801EF864 */
 #define S801EE7A8_MEMBERS \
@@ -39,30 +42,11 @@ static inline s32 StringEquals(s32 a, s32 b) {
     return fn_8021C530(a, b) == 0;
 }
 
-#pragma cplusplus on
-struct VChild {
-    u8 pad[0x10];
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void destroy();
-};
+M2C_UNK fn_80017824(void *, s32);
+M2C_UNK fn_80017884(void *);
 
-extern "C" M2C_UNK fn_80017824(void *, s32);
-extern "C" M2C_UNK fn_80017884(void *);
-extern "C" M2C_UNK lbl_80408AB8[14];
-
-extern "C" M2C_UNK fn_8001169C(s32);
-extern "C" M2C_UNK fn_80010E90(s32, s32);
-#pragma cplusplus off
+M2C_UNK fn_8001169C(s32);
+M2C_UNK fn_80010E90(s32, s32);
 
 typedef struct {
     union {
@@ -109,9 +93,8 @@ void *fn_801EE264(Obj80408A00 *arg0, s32 arg1, s32 arg2) {
     return arg0;
 }
 
-#pragma cplusplus on
-extern "C" void *fn_801EE31C(Obj80408A00 *arg0, s32 arg1) {
-    VChild *child;
+void *fn_801EE31C(Obj80408A00 *arg0, s32 arg1) {
+    Obj803DFE00V *child;
 
     if (arg0 != NULL) {
         arg0->f10 = lbl_80408A00;
@@ -119,9 +102,9 @@ extern "C" void *fn_801EE31C(Obj80408A00 *arg0, s32 arg1) {
             fn_8001169C(arg0->f64);
             arg0->f64 = 0;
         }
-        child = (VChild *)arg0->f38;
+        child = (Obj803DFE00V *)arg0->f38;
         if (child != NULL) {
-            child->destroy();
+            child->m800074F8();
             arg0->f38 = (s32)NULL;
         }
         if (arg0->f3C != 0) {
@@ -172,7 +155,6 @@ void *lbl_80408988[22] = {
     &lbl_803C6AF8, &lbl_803C6B08
 };  /* 0x80408988 size 0x58 */
 
-#pragma cplusplus off
 #pragma opt_common_subs off
 #pragma opt_propagation off
 void fn_801EE3FC(Obj80408A00 *arg0) {
@@ -230,8 +212,7 @@ void fn_801EE3FC(Obj80408A00 *arg0) {
  fn_8037EDD0(p,M2C_FIELD(arg0->f38,s32*,0x48),copySize2);
  p=arg0->f38;
  if(p){
-#pragma cplusplus on
- ((VChild*)p)->destroy();
+ ((Obj803DFE00V*)p)->m800074F8();
  arg0->f38=0;
  }
  }
@@ -249,7 +230,7 @@ void fn_801EE3FC(Obj80408A00 *arg0) {
 }
 #pragma pop
 
-extern "C" s32 fn_801EE7A8(void *arg0, void **arg1, s32 arg2, s32 arg3) {
+s32 fn_801EE7A8(void *arg0, void **arg1, s32 arg2, s32 arg3) {
 M2C_UNK fn_803AD26C(void *);
 u64 fn_803AD5E0(s32,s32);
 u64 fn_803AD7F8(u64 *);
@@ -315,7 +296,6 @@ if(y==0 || len<=0) q=NULL; else q=fn_803ACD98(arg1,(char *)y,len,0);
 return result;
 }
 
-#pragma cplusplus off
 u32 fn_801EEAF0(void *arg0, void **arg1) {
     typedef union {
         u64 v;
@@ -724,7 +704,7 @@ ok=0;better=0;inRange=0;
 t5.v=fn_803ADAB8(&item.v,lbl_803C6B18+0x85);
 if(t5.i.lo<=arg1){t6.v=fn_803ADAB8(&item.v,lbl_803C6B18+0x8C);if(t6.i.lo>=arg1)inRange=1;}
 if(inRange){t7.v=fn_803ADAB8(&item.v,lbl_803C6B18+0x91);if(t7.i.lo>bestPrio)better=1;}
-if(better){copy=item;if(fn_801EFBF8(arg0,(void *)&copy)==1)ok=1;}
+if(better){copy=item;if(fn_801EFBF8((void *)arg0, (Word *)&copy)==1)ok=1;}
 if(ok){t8.v=fn_803ADAB8(&item.v,lbl_803C6B18+0x91);bestPrio=t8.i.lo;found=1;best=item;}
 }
 if(found){t9.v=fn_803ADAB8(&best.v,lbl_803C6B18+0x139);
@@ -966,3 +946,5 @@ __declspec(section ".rodata") u8 lbl_803C6B18[328] =
     "CameraTheater\0"
     "nPup\0"
     "nCon\0\0\0\0\0";
+
+} /* extern "C" */

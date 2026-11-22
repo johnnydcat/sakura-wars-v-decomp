@@ -103,23 +103,8 @@ static PtmfConst lbl_803E8F60_ptmfD0 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8008154
 static PtmfConst lbl_803E8F60_ptmfDC = { 0x00000000, 0xFFFFFFFF, (u32)fn_800818E4 };
 
 #pragma cplusplus on
-struct ObjBase {
-    u8 pad[0x10];
-};
-struct Obj : ObjBase {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual void slot4();
-    virtual void slot5();
-    virtual void slot6();
-    virtual void slot7();
-    virtual void slot8();
-    virtual void slot9();
-    virtual void slot10();
-    virtual void destroy();
-};
+#include "cpp/Obj803DFE00.hpp"
+
 extern "C" void fn_80081468(void *arg0, void *arg1);
 #pragma cplusplus reset
 
@@ -176,16 +161,16 @@ void fn_800813F0(void *arg0) {
 #pragma cplusplus on
 
 void fn_80081468(void *arg0, void *arg1) {
-    Obj *obj;
+    Obj803DFE00V *obj;
 
-    obj = ((Obj *)((T800818E4_node *)arg1)->f8);
+    obj = ((Obj803DFE00V *)((T800818E4_node *)arg1)->f8);
     if (obj != NULL) {
-        obj->destroy();
+        obj->m800074F8();
         ((T800818E4_node *)arg1)->f8 = NULL;
     }
-    obj = ((Obj *)((T800818E4_node *)arg1)->fC);
+    obj = ((Obj803DFE00V *)((T800818E4_node *)arg1)->fC);
     if (obj != NULL) {
-        obj->destroy();
+        obj->m800074F8();
         ((T800818E4_node *)arg1)->fC = NULL;
     }
 }

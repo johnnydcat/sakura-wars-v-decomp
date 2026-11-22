@@ -44,19 +44,11 @@ static PtmfConst lbl_803E7AE8_ptmf1A4 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8006F0
 typedef struct { s32 unk0, unk4; void *str; s32 unkC, unk10; } Event6F450;
 extern s32 lbl_8056EF2C;
 #pragma cplusplus on
+#include "cpp/Obj80406E20.hpp"
 extern "C" void fn_8037D0E8(void *, s32);
 struct Value6F450 {
  void *str; s32 value, type;
  ~Value6F450() { if (this != NULL) { void *p = str; if (p && --M2C_FIELD(p,s32 *,8)==0) fn_8037D0E8(p,0); } }
-};
-#pragma cplusplus reset
-
-#pragma cplusplus on
-struct ActorVt {
-    u8 pad0[0x10];
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
 };
 #pragma cplusplus reset
 
@@ -78,13 +70,13 @@ extern "C" M2C_UNK fn_80093D04(void *, s32);
 extern "C" M2C_UNK fn_80017884(void *);
 extern "C" void *fn_8006EF80(Obj803E7C28 *arg0, s32 arg1) {
     
-    ActorVt *child;
+    Obj80406E20V *child;
 
     if (arg0 != NULL) {
-        child = ((ActorVt *)arg0->f98);
+        child = ((Obj80406E20V *)arg0->f98);
         arg0->f10 = ((u8 *)lbl_803E7C28);
         if (child != NULL) {
-            child->v11();
+            child->m800074F8();
             arg0->f98 = NULL;
         }
         fn_80093D04(arg0, 0);
@@ -107,11 +99,11 @@ void fn_8006F010(void *arg0) {
 #pragma cplusplus on
 extern "C" void fn_8009429C(void *, s32 *);
 extern "C" void fn_8006F03C(Obj803E7C28 *arg0) {
-    ActorVt *obj;
+    Obj80406E20V *obj;
     s32 sp8;
-    obj = ((ActorVt *)arg0->f98);
+    obj = ((Obj80406E20V *)arg0->f98);
     if (obj != NULL) {
-        obj->v11();
+        obj->m800074F8();
         arg0->f98 = NULL;
     }
     arg0->f94 = 0;
@@ -135,14 +127,14 @@ void fn_8006F0B0(Obj803E7C28 *arg0) {
  p=arg0->f98; arg0->f58=-1;
  if(p) { 
 #pragma cplusplus on
- ((ActorVt*)p)->v11();
+ ((Obj80406E20V*)p)->m800074F8();
 #pragma cplusplus reset
  arg0->f98=0; }
  sp28=-1;fn_8009429C(arg0,&sp28);break;
  case 0:
  p=arg0->f98;if(p) { 
 #pragma cplusplus on
- ((ActorVt*)p)->v11();
+ ((Obj80406E20V*)p)->m800074F8();
 #pragma cplusplus reset
  arg0->f98=0; }
  if((arg0->f4&0x8000) && arg0->f94==arg0->f38) {sp24=0;fn_8009429C(arg0,&sp24);break;}
@@ -180,7 +172,7 @@ void fn_8006F0B0(Obj803E7C28 *arg0) {
  copy=arg0->f98;fn_8037EDD0(fn_8008F528(1),M2C_FIELD(copy,void**,0x48),M2C_FIELD(copy,u32*,0x4C));
  p=arg0->f98;if(p) { 
 #pragma cplusplus on
- ((ActorVt*)p)->v11();
+ ((Obj80406E20V*)p)->m800074F8();
 #pragma cplusplus reset
  arg0->f98=0; }
  arg0->f94=arg0->f38; arg0->f4|=0x8000;

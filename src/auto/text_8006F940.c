@@ -127,23 +127,8 @@ static inline void PushIntArg6FBD4(void *list, s32 v) {
 }
 
 #pragma cplusplus on
-struct ObjBase {
-    u8 pad[0x10];
-};
-struct Obj : ObjBase {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual void slot4();
-    virtual void slot5();
-    virtual void slot6();
-    virtual void slot7();
-    virtual void slot8();
-    virtual void slot9();
-    virtual void slot10();
-    virtual void destroy();
-};
+#include "cpp/Obj803DFE00.hpp"
+
 extern "C" void fn_8006FB64(void *arg0, void *arg1);
 extern "C" void *fn_80070B48(Obj803E7E00 *arg0, s32 arg1);
 extern "C" M2C_UNK fn_800960FC(void *, s32);
@@ -211,7 +196,7 @@ M2C_UNK fn_8006FA7C(Obj803E7E70 *arg0) {
 extern "C" void fn_8006FA9C(Obj803E7E70 *arg0) {
     s32 ofs;
     s32 i;
-    Obj *obj;
+    Obj803DFE00V *obj;
 
     if (((u8 *)arg0->f94) != NULL) {
         for (i = 0, ofs = 0; i < arg0->f98; ofs += 0x14, i++) {
@@ -219,9 +204,9 @@ extern "C" void fn_8006FA9C(Obj803E7E70 *arg0) {
         }
     }
     fn_8006FB64(arg0, (u8 *)arg0 + 0x9C);
-    obj = ((Obj *)arg0->fB8);
+    obj = ((Obj803DFE00V *)arg0->fB8);
     if (obj != NULL) {
-        obj->destroy();
+        obj->m800074F8();
         arg0->fB8 = (s32)NULL;
     }
 }
@@ -239,16 +224,16 @@ void fn_8006FB40(s32 arg0, void *arg1) {
 
 #pragma cplusplus on
 void fn_8006FB64(void *arg0, void *arg1) {
-    Obj *obj;
+    Obj803DFE00V *obj;
 
-    obj = M2C_FIELD(arg1, Obj **, 0);
+    obj = M2C_FIELD(arg1, Obj803DFE00V **, 0);
     if (obj != NULL) {
-        obj->destroy();
+        obj->m800074F8();
         M2C_FIELD(arg1, void **, 0) = NULL;
     }
-    obj = M2C_FIELD(arg1, Obj **, 4);
+    obj = M2C_FIELD(arg1, Obj803DFE00V **, 4);
     if (obj != NULL) {
-        obj->destroy();
+        obj->m800074F8();
         M2C_FIELD(arg1, void **, 4) = NULL;
     }
 }
@@ -375,7 +360,7 @@ extern "C" void fn_8006FFBC(S8006FFBC *arg0) {
     s16 t16a;
     s16 t16b;
     u8 *chunk;
-    Obj *o;
+    Obj803DFE00V *o;
     void *p;
     s16 *py;
     s16 x;
@@ -413,10 +398,10 @@ extern "C" void fn_8006FFBC(S8006FFBC *arg0) {
         fn_8006FB40((s32)arg0, arg0->fB4);
         arg0->f58++;
     case 1:
-        o = ((Obj *)arg0->fB8);
+        o = ((Obj803DFE00V *)arg0->fB8);
         if (o != 0 && arg0->f38 == M2C_FIELD(o, s32 *, 0x38) &&
             arg0->f3C == M2C_FIELD(o, s32 *, 0x3C)) {
-            M2C_FIELD(arg0->fB4, Obj **, 4) = o;
+            M2C_FIELD(arg0->fB4, Obj803DFE00V **, 4) = o;
             arg0->fB8 = 0;
         } else {
             p = fn_8001787C(0x58);
@@ -499,9 +484,9 @@ extern "C" void fn_8006FFBC(S8006FFBC *arg0) {
         }
         arg0->f58++;
     case 5:
-        o = ((Obj *)arg0->fB8);
+        o = ((Obj803DFE00V *)arg0->fB8);
         if (o != 0) {
-            o->destroy();
+            o->m800074F8();
             arg0->fB8 = 0;
         }
         e = arg0->fB4;
@@ -567,12 +552,12 @@ extern "C" void fn_800704E4(void *arg0) {
         u8 inl[0x14];
         void *cur;
         u8 padB4[4];
-        Obj *obj;
+        Obj803DFE00V *obj;
     };
     s32 ofs;
     s32 i;
     Self *self;
-    Obj *obj;
+    Obj803DFE00V *obj;
     s32 sp8;
 
     self = (Self *) arg0;
@@ -588,7 +573,7 @@ extern "C" void fn_800704E4(void *arg0) {
     }
     obj = self->obj;
     if (obj != NULL) {
-        obj->destroy();
+        obj->m800074F8();
         self->obj = 0;
     }
     sp8 = 0;
@@ -804,13 +789,13 @@ void *fn_80070AD0(Obj803E7E00 *arg0, M2C_UNK arg1, s32 arg2) {
 
 #pragma cplusplus on
 void *fn_80070B48(Obj803E7E00 *arg0, s32 arg1) {
-    Obj *child;
+    Obj803DFE00V *child;
 
     if (arg0 != NULL) {
-        child = ((Obj *)arg0->f38);
+        child = ((Obj803DFE00V *)arg0->f38);
         arg0->f10 = lbl_803E7E00;
         if (child != NULL) {
-            child->destroy();
+            child->m800074F8();
             arg0->f38 = NULL;
         }
         fn_800960FC(arg0, 0);

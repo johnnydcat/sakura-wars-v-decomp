@@ -1,5 +1,8 @@
 /* Functions from 0x80104418 to 0x801045C4, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cpp/Obj80406E20.hpp"
+
+extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803FA8C0: vtable lbl_803FA8C0 (auto/text_80104418.c) */
 #define Obj803FA8C0_MEMBERS \
@@ -68,52 +71,22 @@ void *lbl_803FA8C0[0x3A] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_
 
 extern s32 lbl_8056FFBC;
 
-#pragma cplusplus on
-struct UiNode48220 { u8 pad[0x10]; virtual void v00(); virtual void v01(); virtual void v02(); virtual s32 v03(s32); };
-extern "C" { static inline s32 ResolveNode48220(void *p,s32 id) { return ((UiNode48220*)p)->v03(id); } }
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-extern "C" s32 lbl_8056FFBC;
-extern "C" void *fn_8001787C(s32);
-
-struct ActorVt {
-    u8 pad[0x10];
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual s32 v18(s32 arg); virtual void v19();
-    virtual s32 v20(); virtual s32 v21(); virtual void v22(); virtual void v23();
-    virtual s32 v24(); virtual s32 v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
-    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
-    virtual s32 v40(s32 arg); virtual void v41(); virtual void v42(); virtual void v43();
-    virtual s32 v44(s32 arg0, s32 arg1, s32 arg2);
-    virtual s32 v45(s32 arg);
-    virtual void v46(); virtual void v47(s32 arg0, s32 arg1); virtual void v48(); virtual void v49();
-    virtual void v50();
-};
+void *fn_8001787C(s32);
 
 /* The small notifier embedded at +0x14 of an actor: its vtable sits at the
    start of the object and slot 1 takes the event id. */
 
-#pragma cplusplus reset
-
 M2C_UNK fn_801A3E10(void *a);
 
 void *fn_80104418(void *arg0) {
-    M2C_UNK fn_801A3E10();
-    fn_801A3E10();
+    M2C_UNK fn_801A3E10(void *a);
+    fn_801A3E10(arg0);
     *(void **)((char *)arg0 + 0x10) = ((u8 *)lbl_803FA8C0);
     *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_803FA8C0) + 0x38;
     return arg0;
 }
 
-#pragma cplusplus on
-extern "C" s32 fn_8010445C(Obj803FA8C0 *arg0, s32 arg1) {
+s32 fn_8010445C(Obj803FA8C0 *arg0, s32 arg1) {
     void *temp_r3;
 
     if (arg0->f4 & 0x40000000) {
@@ -125,12 +98,11 @@ extern "C" s32 fn_8010445C(Obj803FA8C0 *arg0, s32 arg1) {
         M2C_FIELD(temp_r3, s32 *, 0xB0) &= 0xF7FFFFFF;
         break;
     case 14:
-        ((ActorVt *) arg0)->v44(0x19, 1, -1);
+        ((Obj80406E20V *) arg0)->m801BE074(0x19, 1, -1);
         break;
     }
     return 0;
 }
-#pragma cplusplus reset
 
 s32 fn_801044D4(void *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
@@ -156,17 +128,18 @@ void fn_8010454C(s32 arg0, s32 arg1) {
 }
 
 void fn_80104554(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void *fn_801046A4();
+    void *fn_801046A4(void *arg0);
     void *fn_8001787C(s32);
     void *temp_r3;
 
     temp_r3 = fn_8001787C(0x4CC);
     if (temp_r3 != NULL) {
-        fn_801046A4(temp_r3, arg0, arg1, arg2, arg3);
+        ((void * (*)(void *, void *, s32, s32, s32))fn_801046A4)(temp_r3, arg0, arg1, arg2, arg3);
     }
 }
 
 void * fn_801046A4(void *arg0);
 
-const s32 lbl_803BCA40[];
+extern const s32 lbl_803BCA40[];
 
+} /* extern "C" */

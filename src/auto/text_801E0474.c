@@ -91,33 +91,8 @@ static inline void releaseRef(void **slot) {
 }
 
 #pragma cplusplus on
-struct VChild {
-    u8 pad[0x10];
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void destroy();
-};
-
-struct VDel {
-    u8 pad[0x10];
-    virtual ~VDel();
-};
-
-extern "C" s32 fn_8001787C(s32);
-
+#include "cpp/Obj803DFE00.hpp"
 extern "C" s32 fn_801E9438(void *, s32);
-extern "C" s32 fn_801E7ABC(void *);
-
-extern "C" void fn_801E1258(Obj804087E0 *, s32);
 
 #pragma cplusplus off
 
@@ -249,7 +224,7 @@ M2C_FIELD(slot,void**,0x98)=p;
 p=arg0->fB0;
 if(p) {
 #pragma cplusplus on
-((VChild*)p)->destroy();
+((Obj803DFE00V*)p)->m800074F8();
 #pragma cplusplus off
 arg0->fB0=NULL;
 }
@@ -952,25 +927,25 @@ void fn_801E1F7C(Obj804087E0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern "C" M2C_UNK fn_8001788C(void *, void *, ...);
 extern "C" void fn_801E2010(Obj804087E0 *arg0) {
 
-    VDel **slots;
+    Obj803DFE00V **slots;
     s32 i;
-    VChild *child;
+    Obj803DFE00V *child;
 
     if (arg0->fB0 != NULL) {
-        delete ((VDel *)arg0->fB0);
+        delete ((Obj803DFE00V *)arg0->fB0);
         arg0->fB0 = NULL;
     }
-    slots = (VDel **)arg0;
+    slots = (Obj803DFE00V **)arg0;
     for (i = 0; i < 6; i++) {
-        if (M2C_FIELD(slots, VDel **, 0x98) != NULL) {
-            delete M2C_FIELD(slots, VDel **, 0x98);
+        if (M2C_FIELD(slots, Obj803DFE00V **, 0x98) != NULL) {
+            delete M2C_FIELD(slots, Obj803DFE00V **, 0x98);
             M2C_FIELD(slots, void **, 0x98) = NULL;
         }
         slots++;
     }
-    child = ((VChild *)arg0->f94);
+    child = ((Obj803DFE00V *)arg0->f94);
     if (child != NULL) {
-        child->destroy();
+        child->m800074F8();
         arg0->f94 = NULL;
     }
     fn_8001788C(arg0, "[AMV] AMCTron Released.");

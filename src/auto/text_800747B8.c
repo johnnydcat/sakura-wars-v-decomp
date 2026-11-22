@@ -49,13 +49,7 @@ u64 fn_803AD7F8(void *);
 void fn_8009429C(void *, s32 *);
 
 #pragma cplusplus on
-struct VChild {
-    u8 pad[0x10];
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void destroy();
-};
+#include "cpp/Obj803DFE00.hpp"
 #pragma cplusplus off
 
 void *fn_800747B8(Obj803E83A8 *arg0, M2C_UNK arg1) {
@@ -82,13 +76,13 @@ void *fn_800747B8(Obj803E83A8 *arg0, M2C_UNK arg1) {
 extern "C" void fn_80017884(void *);
 extern "C" void fn_80093D04(void *, M2C_UNK);
 extern "C" void *fn_80074848(Obj803E83A8 *arg0, s32 arg1) {
-    VChild *child;
+    Obj803DFE00V *child;
 
     if (arg0 != NULL) {
-        child = ((VChild *)arg0->f94);
+        child = ((Obj803DFE00V *)arg0->f94);
         arg0->f10 = lbl_803E83A8;
         if (child != NULL) {
-            child->destroy();
+            child->m803ABC68();
             arg0->f94 = NULL;
         }
         fn_80093D04(arg0, 0);
@@ -184,11 +178,11 @@ extern "C" void fn_80074A1C(Obj803E83A8 *arg0) {
     f32 w, h, sw, sh, x, y;
     void *screen;
     void *p;
-    VChild *child;
+    Obj803DFE00V *child;
     if (arg0->fA0 <= 0.0f) {
-        child = ((VChild *)arg0->f94);
+        child = ((Obj803DFE00V *)arg0->f94);
         if (child != NULL) {
-            child->destroy();
+            child->m803ABC68();
             arg0->f94 = NULL;
         }
         return;

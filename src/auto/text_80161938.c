@@ -102,32 +102,17 @@ static inline s32 PadHeld61E40(u32 mask) {
 M2C_UNK fn_801C8D28(void *);
 
 #pragma cplusplus on
+#include "cpp/Sub34.hpp"
+#include "cpp/Obj803DFE00.hpp"
 extern "C" M2C_UNK fn_8000D82C(s32);
 struct DelBase4 { u8 pad[4]; };
-
-struct DelBase10 { u8 pad[0x10]; };
 
 extern "C" M2C_UNK fn_8000ED4C(const char *, ...);
 
 extern "C" M2C_UNK fn_8000ECA8(const char *, ...);
 
-struct VChild : DelBase10 {
-    virtual void slot0(); virtual void slot1(); virtual void slot2(); virtual void slot3();
-    virtual void slot4(); virtual void slot5(); virtual void slot6(); virtual void slot7();
-    virtual void slot8(); virtual void slot9(); virtual void slot10();
-    virtual void destroy();
-    virtual void slot12(); virtual void slot13(); virtual void slot14(); virtual void slot15();
-    virtual void slot16(); virtual void slot17(); virtual void slot18(); virtual void slot19();
-    virtual void slot20(); virtual void slot21(); virtual void slot22(); virtual void slot23();
-    virtual void slot24();
-    virtual s32 slot25();
-};
 extern "C" M2C_UNK fn_8019C7D0(void *, s32, s32);
 
-struct VSlot1 {
-    virtual void slot0();
-    virtual void slot1(s32);
-};
 struct VMotion4 : DelBase4 {
     virtual void slot0(); virtual void slot1(); virtual void slot2();
     virtual void set(s32, s32);
@@ -238,7 +223,7 @@ void fn_80161C18(Obj80403380 *arg0) {
  p=((void *)arg0->f1FC);
  if(p){
  #pragma cplusplus on
- ((VChild*)p)->destroy();
+ ((Obj803DFE00V*)p)->m800074F8();
  #pragma cplusplus reset
  arg0->f1FC= 0;
  }
@@ -303,7 +288,7 @@ fn_80184268(a,fn_80168D1C(b),0);
 case 2:
 if(!fn_8016281C(arg0))goto failed;
 #pragma cplusplus on
-((VSlot1*)((u8*)arg0+0x34))->slot1(0x57);
+((Sub34V*)((u8*)arg0+0x34))->m8019A3D0(0x57);
 fn_8016233C(arg0);
 {
 void *p=((void *)arg0->f194);
@@ -345,7 +330,7 @@ arg0->f4C++;
 case 6:
 if(arg0->f200<lbl_80573124)return;
 M2C_FIELD(lbl_8056FFBC,s32*,0x94)=0;
-((VSlot1*)((u8*)arg0+0x34))->slot1(0x5b);
+((Sub34V*)((u8*)arg0+0x34))->m8019A3D0(0x5b);
 arg0->f4C++;
 return;
 failed:
@@ -727,28 +712,28 @@ fail:
 extern "C" s32 fn_80162DF4(void *arg0) {
 if(((Obj80403380 *)arg0)->f1B0) {
 for(u32 i=0;i<((u32)((Obj80403380 *)arg0)->f1B8);++i) {
-VChild *p=((VChild **)((Obj80403380 *)arg0)->f1B0)[i];
-if(p) {p->destroy(); ((VChild **)((Obj80403380 *)arg0)->f1B0)[i]=0;}
+Obj803DFE00V *p=((Obj803DFE00V **)((Obj80403380 *)arg0)->f1B0)[i];
+if(p) {p->m800074F8(); ((Obj803DFE00V **)((Obj80403380 *)arg0)->f1B0)[i]=0;}
 }
 if(((Obj80403380 *)arg0)->f1B0) {fn_8000D82C((s32)((Obj80403380 *)arg0)->f1B0); ((Obj80403380 *)arg0)->f1B0=0;}
 }
 if(((Obj80403380 *)arg0)->f1B4) {
 for(u32 i=0;i<((u32)((Obj80403380 *)arg0)->f1B8);++i) {
-VChild *p=((VChild **)((Obj80403380 *)arg0)->f1B4)[i];
-if(p) {p->destroy(); ((VChild **)((Obj80403380 *)arg0)->f1B4)[i]=0;}
+Obj803DFE00V *p=((Obj803DFE00V **)((Obj80403380 *)arg0)->f1B4)[i];
+if(p) {p->m800074F8(); ((Obj803DFE00V **)((Obj80403380 *)arg0)->f1B4)[i]=0;}
 }
 if(((Obj80403380 *)arg0)->f1B4) {fn_8000D82C((s32)((Obj80403380 *)arg0)->f1B4); ((Obj80403380 *)arg0)->f1B4=0;}
 }
 ((Obj80403380 *)arg0)->f1B8=0;
 if(((Obj80403380 *)arg0)->f1A8) {
 for(u32 i=0;i<((u32)((Obj80403380 *)arg0)->f1AC);++i) {
-VChild *p=((VChild **)((Obj80403380 *)arg0)->f1A8)[i];
-if(p) {p->destroy(); ((Obj80403380 *)arg0)->f1A8[i]=0;}
+Obj803DFE00V *p=((Obj803DFE00V **)((Obj80403380 *)arg0)->f1A8)[i];
+if(p) {p->m800074F8(); ((Obj80403380 *)arg0)->f1A8[i]=0;}
 }
 if(((Obj80403380 *)arg0)->f1A8) {fn_8000D82C((s32)((Obj80403380 *)arg0)->f1A8); ((Obj80403380 *)arg0)->f1A8=0;}
 }
 ((Obj80403380 *)arg0)->f1AC=0;
-for(s32 i=0;i<4;++i) { VChild *p=((VChild *)((Obj80403380 *)arg0)->f198); if(p) {p->destroy(); ((Obj80403380 *)arg0)->f198=0;} arg0=(u8*)arg0+4; }
+for(s32 i=0;i<4;++i) { Obj803DFE00V *p=((Obj803DFE00V *)((Obj80403380 *)arg0)->f198); if(p) {p->m800074F8(); ((Obj80403380 *)arg0)->f198=0;} arg0=(u8*)arg0+4; }
 return 1;
 }
 extern "C" void *fn_8000FBB0(s32);
@@ -1089,13 +1074,13 @@ extern "C" void fn_801635C0(Obj80403380 *self, s32 arg1, s32 arg2) {
     fn_801480E4(self->f1FC, self->f1C8);
     switch (self->f1D0) {
     case 0:
-        ((VSlot1 *)((u8 *)self + 0x34))->slot1(0x58);
+        ((Sub34V *)((u8 *)self + 0x34))->m8019A3D0(0x58);
         break;
     case 1:
-        ((VSlot1 *)((u8 *)self + 0x34))->slot1(0x59);
+        ((Sub34V *)((u8 *)self + 0x34))->m8019A3D0(0x59);
         break;
     case 2:
-        ((VSlot1 *)((u8 *)self + 0x34))->slot1(0x5A);
+        ((Sub34V *)((u8 *)self + 0x34))->m8019A3D0(0x5A);
         break;
     }
     }

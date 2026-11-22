@@ -4,19 +4,19 @@
 #include "cls/Obj803EAB08.h"
 /* structs of this unit (struct conversion, hgen) */
 extern const char lbl_803C9674[];
-#pragma cplusplus on
-extern "C" void fn_8037D0E8(void *,s32);
-extern "C" void *fn_803ACD98(void *,const s8 *,s32,s32);
-extern "C" s32 strlen(const s8 *);
+void fn_8037D0E8(void *,s32);
+void *fn_803ACD98(void *,const s8 *,s32,s32);
+s32 strlen(const s8 *);
+typedef struct Event12E34 Event12E34;
 struct Event12E34 { s32 unk0,unk4; void *str; s32 unkC,unk10; };
-extern "C" Event12E34 *fn_803AF448(void *);
-extern "C" void fn_803AF53C(void *,s32,void *);
+Event12E34 *fn_803AF448(void *);
+void fn_803AF53C(void *,s32,void *);
+typedef struct PlainValue12E34 PlainValue12E34;
 struct PlainValue12E34 { void *str; s32 value,flags; };
 
 typedef struct Pair130A4 { s32 a,b; } Pair130A4;
 typedef union Wide130A4 { u64 v; Pair130A4 p; } Wide130A4;
 typedef struct Key8056F580 { const char *name; s32 unk4; } Key8056F580;
-extern Key8056F580 lbl_8056F580;
 
 typedef struct Entry80212C0C {
     s32 id;
@@ -29,11 +29,7 @@ typedef struct Owner80212C0C {
     s32 count;
 } Owner80212C0C;
 
-extern "C" M2C_UNK fn_80017884(void *);
-extern "C" u32 lbl_8040B2D0[];
-extern "C" u8 lbl_8044AE00[];
-
-#pragma cplusplus off
+M2C_UNK fn_80017884(void *);
 
 /* This file's data (values from the DOL). Defined here, after fn_80212240, so its jump table comes first in .data
  * and the small strings land in .sdata2 between fn_80212240's float literals and fn_802128FC's 1.0f. */
@@ -356,8 +352,7 @@ s32 fn_80212E2C(void) {
     return 0;
 }
 
-#pragma cplusplus on
-extern "C" void fn_80212E34(Obj8040B358 *arg0,void *arg1,s8 *arg2) {
+void fn_80212E34(Obj8040B358 *arg0,void *arg1,s8 *arg2) {
 Event12E34 *p;
 Event12E34 *q;
 void *str;
@@ -394,7 +389,6 @@ if(str && --M2C_FIELD(str,s32 *,8)==0) fn_8037D0E8(str,0);
 q->str=0;
 }
 }
-#pragma cplusplus reset
 
 void fn_80212FB0(Obj8040B358 *arg0) {
     s32 fn_8000CD24();
