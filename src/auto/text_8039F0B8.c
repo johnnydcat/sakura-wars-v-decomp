@@ -3446,11 +3446,11 @@ void fn_8039F364(s32 arg0) {
     M2C_UNK fn_80314FD0(u8 *, M2C_UNK, M2C_UNK, f32, f32, f32, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK GXLoadTexObj(u8 *, M2C_UNK);
     extern void *lbl_80570BEC;
-    extern const f32 lbl_80575BB0;
+    
     u8 obj[0x20];
 
     fn_80314D70(obj, arg0, M2C_FIELD(lbl_80570BEC, u16 *, 0x1E), M2C_FIELD(lbl_80570BEC, u16 *, 0x20), M2C_FIELD(lbl_80570BEC, u16 *, 0x18), 0, 0, 0);
-    fn_80314FD0(obj, 1, 1, lbl_80575BB0, lbl_80575BB0, lbl_80575BB0, 0, 0, 0);
+    fn_80314FD0(obj, 1, 1, 0.0f, 0.0f, 0.0f, 0, 0, 0);
     GXLoadTexObj(obj, 0);
 }
 
@@ -3468,15 +3468,15 @@ void fn_8039F3DC(void) {
  M2C_UNK fn_80346350(void*,f32,f32,f32);
  f32 fn_8039C84C(); f32 fn_8039C854();
  extern void *lbl_80570BEC;
- extern const f32 lbl_80575BB0,lbl_80575BB4,lbl_80575BB8;
+ 
  u8 sp68[0x40],sp38[0x30],sp8[0x30];
  f32 y, x;
  f32 width=fn_8039C84C();
- fn_80346660(sp68,lbl_80575BB0,fn_8039C854(),lbl_80575BB0,width,lbl_80575BB0,lbl_80575BB4);
+ fn_80346660(sp68,0.0f,fn_8039C854(),0.0f,width,0.0f,-100.0f);
  GXSetProjection(sp68,1);fn_80345F00(sp38);GXLoadPosMtxImm(sp38,0);GXSetCurrentMtx(0);fn_80316A50(1,7,1);
- y=lbl_80575BB8/(f32)M2C_FIELD(lbl_80570BEC,u16*,0x20);
- x=lbl_80575BB8/(f32)M2C_FIELD(lbl_80570BEC,u16*,0x1E);
- fn_80346350(sp8,x,y,lbl_80575BB8);
+ y=1.0f/(f32)M2C_FIELD(lbl_80570BEC,u16*,0x20);
+ x=1.0f/(f32)M2C_FIELD(lbl_80570BEC,u16*,0x1E);
+ fn_80346350(sp8,x,y,1.0f);
  GXLoadTexMtxImm(sp8,30,1);GXSetNumTexGens(1);GXSetTexCoordGen2(0,1,4,30,0,125);
  GXSetNumChans(1);GXSetNumTevStages(1);GXSetTevOp(0,0);GXSetTevOrder(0,0,0,4);fn_803169A0(1,4,5,0);GXClearVtxDesc();
  GXSetVtxDesc(9,1);GXSetVtxDesc(11,1);GXSetVtxDesc(13,1);

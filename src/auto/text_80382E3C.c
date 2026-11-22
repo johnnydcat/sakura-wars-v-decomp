@@ -2688,7 +2688,7 @@ void * fn_80382E3C(const CollShape80382E3C *arg0,s32 arg1,void *arg2);
 #pragma cplusplus reset
 void *fn_80382E3C(const CollShape80382E3C *arg0,s32 arg1,void *arg2) {
 s32 fn_803846C0(s32 *,void **,void *,s32 *,s32 *,s32,s32,s32);
-extern s32 lbl_80439B38[];
+extern void * lbl_80439B38[];
 extern s32 lbl_8056B740[],lbl_8056B760[];
 Param80382E3C s;
 if(!arg1 || !arg0)return NULL;
@@ -2824,7 +2824,7 @@ void * fn_803837CC(const CollShape80382E3C *arg0,s32 arg1,void *arg2);
 #pragma cplusplus reset
 void *fn_803837CC(const CollShape80382E3C *arg0,s32 arg1,void *arg2) {
 s32 fn_803846C0(s32 *,void **,void *,s32 *,s32 *,s32,s32,s32);
-extern S32_80439B48 lbl_80439B48[];
+extern void * lbl_80439B48[];
 extern s32 lbl_8056B740[],lbl_8056B760[];
 Param80382E3C s;
 if(!arg1 || !arg0)return NULL;
@@ -2942,7 +2942,7 @@ s32 fn_80383AF0(void *arg0, void *arg1, s32 *arg2);
 #pragma cplusplus reset
 s32 fn_80383AF0(void *arg0, void *arg1, s32 *arg2) {
 
-    extern S32_80439B48 lbl_80439B48[];
+    extern void * lbl_80439B48[];
     extern s32 lbl_8056B740[];
     struct {
         void *a;
@@ -2994,7 +2994,7 @@ M2C_UNK fn_80383BFC(const CollShape80382E3C *arg0,s32 arg1,void *arg2);
 #pragma cplusplus reset
 M2C_UNK fn_80383BFC(const CollShape80382E3C *arg0,s32 arg1,void *arg2) {
 s32 fn_803846C0(s32 *,void **,void *,s32 *,s32 *,s32,s32,s32);
-extern s32 lbl_80439B58[];
+extern void * lbl_80439B58[];
 extern s32 lbl_8056B740[],lbl_8056B760[];
 Param80382E3C s;
 if(!arg1 || !arg0)return 0;
@@ -3028,10 +3028,10 @@ void fn_80383D20(void *arg0, s32 arg1);
 #pragma cplusplus reset
 void fn_80383D20(void *arg0, s32 arg1) {
     M2C_UNK fn_8039EBFC(void *, s32, s32);
-    extern const f32 lbl_80575868;
+    extern const f32 lbl_80575868[2];
 
     M2C_FIELD(arg0, s32 *, 0) = 3;
-    M2C_FIELD(arg0, f32 *, 0xC) = lbl_80575868;
+    M2C_FIELD(arg0, f32 *, 0xC) = lbl_80575868[0];
     M2C_FIELD(arg0, s32 *, 8) = 0;
     fn_8039EBFC((u8 *) arg0 + 0x10, arg1, 0x10);
     M2C_FIELD(arg0, s32 *, 0x24) = 0;
@@ -3759,3 +3759,30 @@ void fn_80386590(Color4f *arg0);
 
 void fn_803865B8(void);
 
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_80575858 = 1.0f;
+const f32 lbl_8057585C = 0.5f;
+const f32 lbl_80575860 = 0.333333343f;
+const f32 lbl_80575864 = 0.0f;
+const f32 lbl_80575868[2] = { 0.0f, 0.0f };
+const f32 lbl_80575870 = 3.40282347e+38f;
+const f32 lbl_80575874 = 1.00000001e-07f;
+const f32 lbl_80575878 = 0.0f;
+const f32 lbl_8057587C = 1.0f;
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+void *lbl_80439B38[4] = {
+    0, 0, &fn_80382F54, 0
+};
+void *lbl_80439B48[4] = {
+    0, 0, &fn_80383BF0, 0
+};
+void *lbl_80439B58[4] = {
+    0, 0, &fn_80383D14, 0
+};
+#pragma pop

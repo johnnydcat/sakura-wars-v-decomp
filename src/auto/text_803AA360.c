@@ -6003,7 +6003,7 @@ s32 fn_803AB520(void *arg0, const void *arg1);
 s32 fn_803AB520(void *arg0, const void *arg1);
 #pragma cplusplus reset
 s32 fn_803AB520(void *arg0, const void *arg1) {
-    extern const f32 lbl_80575C40;
+    extern const f32 lbl_80575C40[2];
     f32 one;
     f32 x;
     f32 y;
@@ -6015,7 +6015,7 @@ s32 fn_803AB520(void *arg0, const void *arg1) {
     if ((arg0 == NULL) || (arg1 == NULL)) {
         return 0;
     }
-    one = lbl_80575C40;
+    one = lbl_80575C40[0];
     z = M2C_FIELD(arg1, f32 *, 0x18);
     y = M2C_FIELD(arg1, f32 *, 0x14);
     x = M2C_FIELD(arg1, f32 *, 0x10);
@@ -8594,3 +8594,9 @@ void fn_803AF53C(void *arg0, const char *arg1, s32 *arg2);
 #pragma cplusplus reset
 void fn_803AF53C(void *arg0, const char *arg1, s32 *arg2);
 #pragma use_lmw_stmw reset
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_80575C40[2] = { 1.0f, 0.0f };
+#pragma pop

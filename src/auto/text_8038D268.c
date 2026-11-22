@@ -1653,7 +1653,7 @@ s32 fn_8038DB3C(void *arg0, f32 arg1);
 #pragma cplusplus reset
 s32 fn_8038DB3C(void *arg0, f32 arg1) {
     f32 fn_8039CD60();
-    extern const f32 lbl_80575950;
+    
     struct {
         u8 pad[0xC];
         s16 n;
@@ -1664,7 +1664,7 @@ s32 fn_8038DB3C(void *arg0, f32 arg1) {
     s32 var_r6;
     s32 i;
 
-    arg1 *= lbl_80575950 / fn_8039CD60();
+    arg1 *= 443.540009f / fn_8039CD60();
     for (var_r6 = 0; var_r6 < 3; var_r6++) {
         if (arg1 >= s->t[var_r6]) {
             break;

@@ -594,7 +594,7 @@ typedef struct RpshObj {
     s32 unk74;
     s32 unk78;
 } RpshObj;
-extern const f32 lbl_80575898;
+
 
 extern u8 lbl_804392E0[];
 extern f32 lbl_80575760;
@@ -3350,17 +3350,17 @@ void *fn_8039C840(void);
 f32 fn_8039C84C(void);
 f32 fn_8039C854(void);
 extern f32 lbl_8056FAD0,lbl_80570AC8;
-extern const f32 lbl_80575880,lbl_80575884,lbl_80575888;
+
 f32 height,x,y;
 void *p;
 s32 h,w;
 p=fn_8039C840();
-x=lbl_80575880;
+x=0.0f;
 y=lbl_8056FAD0;
-if(VIGetTvFormat()==1) {x=lbl_80570AC8; y=lbl_80575884;}
+if(VIGetTvFormat()==1) {x=lbl_80570AC8; y=448.0f;}
 if(!M2C_FIELD(p,u8*,0x18)){
 height=fn_8039C854();
-GXSetViewport(lbl_80575880,lbl_80570AC8,fn_8039C84C(),height,lbl_80575880,lbl_80575888);
+GXSetViewport(0.0f,lbl_80570AC8,fn_8039C84C(),height,0.0f,1.0f);
 GXSetScissor(0,__cvt_fp2unsigned(lbl_80570AC8),__cvt_fp2unsigned(fn_8039C84C()),__cvt_fp2unsigned(fn_8039C854()));
 }
 GXSetDispCopySrc(0,(u16)x,M2C_FIELD(p,u16*,4),(u16)y);
@@ -3392,10 +3392,10 @@ void fn_803864E0(const Color4f *arg0) {
     lbl_8056D5E0.g = temp_f6;
     lbl_8056D5E0.b = temp_f5;
     lbl_8056D5E0.a = temp_f4;
-    spC.a = lbl_80575898 * temp_f4;
-    spC.r = lbl_80575898 * temp_f7;
-    spC.g = lbl_80575898 * temp_f6;
-    spC.b = lbl_80575898 * temp_f5;
+    spC.a = 255.0f * temp_f4;
+    spC.r = 255.0f * temp_f7;
+    spC.g = 255.0f * temp_f6;
+    spC.b = 255.0f * temp_f5;
     sp8 = spC;
     GXSetCopyClear(sp8, 0xFFFFFF);
 }
@@ -3444,3 +3444,19 @@ void fn_803865B8(void) {
     lbl_8056D570[0] = lbl_8056D580;
 }
 
+/* ---- was auto/text_8038669C.c ---- */
+
+void fn_8038669C(void)
+{
+  f32 fn_8039C854();
+  extern f32 lbl_8056FAD0;
+  float new_var;
+  extern f32 lbl_80570AC8;
+  
+  new_var = lbl_8056FAD0 - fn_8039C854();
+  lbl_80570AC8 = new_var / 2.0f;
+}
+
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B31EC)(void) = (void (*)(void))fn_8038669C;
+#pragma force_active reset

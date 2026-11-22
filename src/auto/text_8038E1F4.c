@@ -2311,7 +2311,7 @@ s32 fn_8038FCA4(void *arg0, void *arg1, const void *arg2, f32 farg0) {
 s32 fn_8038FD28(s32 arg0, void *arg1, void *arg2, s32 *arg3, f32 farg0);
 #pragma cplusplus reset
 s32 fn_8038FD28(s32 arg0, void *arg1, void *arg2, s32 *arg3, f32 farg0) {
-extern f32 lbl_80575960,lbl_80575964,lbl_80575968,lbl_8057596C;
+extern const f32 lbl_80575960,lbl_80575964,lbl_80575968,lbl_8057596C;
 s32 fn_8039006C(s32*,s32);
 u32 flags=M2C_FIELD(arg2,u32*,0);
 f32 weights[2]={1.0f,0.0f}; u8 *curves[2]; s32 missing[2]; s32 indices[2];
@@ -5605,3 +5605,12 @@ void * fn_803AF4B4(void *arg0, s32 arg1);
 #pragma use_lmw_stmw on
 void fn_803AF53C(void *arg0, const char *arg1, s32 *arg2);
 #pragma use_lmw_stmw reset
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_80575968 = 1.0f;  /* 0x80575968 */
+const f32 lbl_8057596C = 0.0f;  /* 0x8057596C */
+const f32 lbl_80575970 = 0.0f;  /* 0x80575970 */
+const f32 lbl_80575974 = 1.0f;  /* 0x80575974 */
+#pragma pop

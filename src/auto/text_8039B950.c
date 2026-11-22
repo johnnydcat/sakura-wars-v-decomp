@@ -3041,7 +3041,7 @@ void fn_8039C9B0(void)
   extern const f32 lbl_80575A84;
   extern const f32 lbl_80575A80;
   extern const f32 lbl_80575A7C;
-  extern const f32 lbl_80575A90;
+  
   f32 fn_8039DF18(f32);
   f32 fn_8039DF20(f32);
   f32 *g = (f32 *) lbl_8056E020;
@@ -3088,7 +3088,7 @@ void fn_8039C9B0(void)
   o[0x0 / 4] = v[0x40 / 4];
   w = fn_8039DF18(x);
   y = fn_8039DF18(h);
-  o[0x2C / 4] = lbl_80575A90 - ((w >= y) ? (w) : (y));
+  o[0x2C / 4] = 2000.0f - ((w >= y) ? (w) : (y));
   c = fn_8039DF18(v[0x28 / 4] - v[0x18 / 4]);
   y = fn_8039DF18(v[0x2C / 4] - v[0x1C / 4]);
   a = fn_8039DF18(v[0x28 / 4] - v[0x20 / 4]);
@@ -3181,25 +3181,25 @@ void fn_8039CCBC(f32 farg0);
 #pragma cplusplus reset
 void fn_8039CCBC(f32 farg0) {
     extern s32 lbl_8056E500[];
-    extern f32 lbl_80575A94;
-    extern f32 lbl_80575A98;
-    extern f32 lbl_80575A9C;
-    extern f32 lbl_80575AA0;
+    
+    
+    
+    
     s32 fn_800160C8();
     s32 *p;
 
     switch (fn_800160C8() - 0x7D1) {
     case 5:
-        farg0 = lbl_80575A94;
+        farg0 = -370000.0f;
         break;
     case 6:
-        farg0 = lbl_80575A98;
+        farg0 = -95000.0f;
         break;
     case 12:
-        farg0 = lbl_80575A9C;
+        farg0 = -65000.0f;
         break;
     case 13:
-        farg0 = lbl_80575AA0;
+        farg0 = -280000.0f;
         break;
     }
     p = lbl_8056E500;

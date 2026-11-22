@@ -2989,13 +2989,13 @@ f32 fn_8039E128(f32 farg0);
 f32 fn_8039E128(f32 farg0);
 #pragma cplusplus reset
 f32 fn_8039E128(f32 farg0) {
-    extern const f32 lbl_80575B70;
+    extern const f32 lbl_80575B70[2];
     extern u64 lbl_80570BD0;
     s64 value;
 
     *(s64 *)&lbl_80570BD0 = *(s64 *)&lbl_80570BD0 * 0x5851F42D4C957F2DLL + 1;
     value = *(s64 *)&lbl_80570BD0;
-    return ((f32) (u32) (*(u32 *)&value & 0x7FFFFFFF) * farg0) / lbl_80575B70;
+    return ((f32) (u32) (*(u32 *)&value & 0x7FFFFFFF) * farg0) / lbl_80575B70[0];
 }
 
 #pragma cplusplus off
@@ -6060,3 +6060,16 @@ void fn_803AF53C(void *arg0, const char *arg1, s32 *arg2);
 #pragma cplusplus reset
 void fn_803AF53C(void *arg0, const char *arg1, s32 *arg2);
 #pragma use_lmw_stmw reset
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+char lbl_80439E80[35] = "FSqrt: Input is out of the domain.";
+char lbl_80439EA4[13] = "arithmetic.h";
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_80575B70[2] = { 2.14748365e+09f, 0.0f };
+#pragma pop

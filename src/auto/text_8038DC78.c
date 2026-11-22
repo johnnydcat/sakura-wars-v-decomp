@@ -1447,7 +1447,7 @@ M2C_UNK fn_8038DE88(s32 output, void *const *arg1, void *const *arg2, s32 inputC
  void fn_8039EBFC();
  
  void fn_8039FBA4(f32 *,f32 *);
- extern const f32 lbl_80575958, lbl_8057595C;
+ 
  f32 one, zero;
  s32 remaining;
  u8 *mat;
@@ -1464,7 +1464,7 @@ M2C_UNK fn_8038DE88(s32 output, void *const *arg1, void *const *arg2, s32 inputC
  flag=M2C_FIELD(data,u16 **,0x10);
  count=arg3;
  src=M2C_FIELD(base,u8 **,0x10);
- zero=lbl_80575958; one=lbl_8057595C;
+ zero=0.0f; one=1.0f;
  while(count>0) {
  arg0[0]=zero; arg0[1]=zero; arg0[2]=zero;
  arg0[4]=zero; arg0[5]=zero; arg0[6]=zero;
@@ -1488,16 +1488,16 @@ s32 fn_8038DFD4(f32 *arg0, void *arg1, u8 *const *arg2, s32 arg3, f32 arg4);
 s32 fn_8038DFD4(f32 *arg0, void *arg1, u8 *const *arg2, s32 arg3, f32 arg4) {
     
     void fn_8039FBA4(f32 *, f32 *);
-    extern const f32 lbl_80575958;
-    extern const f32 lbl_8057595C;
+    
+    
     f32 one;
     f32 zero;
     u8 *data = *arg2;
     u8 *mat = M2C_FIELD(data, u8 **, 0xC) + arg3 * 0x10;
     u16 *flag = M2C_FIELD(data, u16 **, 0x10) + arg3;
 
-    zero = lbl_80575958;
-    one = lbl_8057595C;
+    zero = 0.0f;
+    one = 1.0f;
     arg0[0] = zero;
     arg0[1] = zero;
     arg0[2] = zero;
@@ -1523,13 +1523,13 @@ s32 fn_8038DFD4(f32 *arg0, void *arg1, u8 *const *arg2, s32 arg3, f32 arg4) {
 void fn_8038E078(f32 * __restrict out, const f32 * __restrict a, const f32 * __restrict b, s32 count, f32 t);
 #pragma cplusplus reset
 void fn_8038E078(f32 * __restrict out, const f32 * __restrict a, const f32 * __restrict b, s32 count, f32 t) {
- extern const f32 lbl_80575958, lbl_8057595C;
+ 
  f32 s;
- if(t>lbl_8057595C) t=lbl_8057595C; else if(t<lbl_80575958) t=lbl_80575958;
- s=lbl_8057595C-t;
+ if(t>1.0f) t=1.0f; else if(t<0.0f) t=0.0f;
+ s=1.0f-t;
  for(;count>0;count--,out+=12,a+=12,b+=12) {
  out[0]=a[0]*s+b[0]*t; out[1]=a[1]*s+b[1]*t; out[2]=a[2]*s+b[2]*t;
- if(a[4]*b[4]+a[5]*b[5]+a[6]*b[6]+a[7]*b[7]>lbl_80575958) {
+ if(a[4]*b[4]+a[5]*b[5]+a[6]*b[6]+a[7]*b[7]>0.0f) {
  out[4]=a[4]*s+b[4]*t; out[5]=a[5]*s+b[5]*t; out[6]=a[6]*s+b[6]*t; out[7]=a[7]*s+b[7]*t;
  } else {
  out[4]=a[4]*s-b[4]*t; out[5]=a[5]*s-b[5]*t; out[6]=a[6]*s-b[6]*t; out[7]=a[7]*s-b[7]*t;

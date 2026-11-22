@@ -4073,27 +4073,27 @@ void fn_803A0768(void *arg0, void *arg1) {
     f32 fn_803A10FC(const f32 *, const f32 *);
     M2C_UNK fn_803A1100(f32 *, const f32 *);
     extern f32 lbl_803DB8B8[], lbl_803DB8E8[];
-    extern const f32 lbl_80575BF0, lbl_80575BF4, lbl_80575BF8, lbl_80575BFC, lbl_80575C00;
+    
     f32 m[12], rot[12], a[4], b[4], trans[4], neg[4], q[4], cross[4];
     f32 s, inv;
     fn_8039E28C(m);
     fn_8039E750(a, arg1, lbl_803DB8B8);
     fn_803A1100(a, a);
     fn_8039E528(b, arg1);
-    b[1] = lbl_80575BF0;
+    b[1] = 0.0f;
     fn_803A1100(b, b);
     fn_8039E750(b, lbl_803DB8E8, b);
-    s = fn_8039DF20(lbl_80575BF4 * (lbl_80575BF8 + fn_803A10FC(a, b)));
-    if (s < lbl_80575BFC) {
+    s = fn_8039DF20(2.0f * (1.0f + fn_803A10FC(a, b)));
+    if (s < 0.00999999978f) {
         fn_8039E9C0((s32)arg0, (s32)arg1, 0x8000);
         return;
     }
-    inv = lbl_80575BF8 / s;
+    inv = 1.0f / s;
     fn_803A1018(cross, a, b);
     q[0] = cross[0] * inv;
     q[1] = cross[1] * inv;
     q[2] = cross[2] * inv;
-    q[3] = lbl_80575C00 * s;
+    q[3] = 0.5f * s;
     fn_8039F828(rot, q);
     fn_8039E528(trans, arg1);
     neg[0] = -trans[0];
@@ -4118,28 +4118,28 @@ void fn_803A091C(s32 arg0, s32 arg1) {
     f32 fn_803A10FC(const f32 *, const f32 *);
     M2C_UNK fn_803A1100(f32 *, const f32 *);
     extern f32 lbl_803DB8D8[], lbl_803DB918[];
-    extern const f32 lbl_80575BF0;
-    extern const f32 lbl_80575BF4, lbl_80575BF8, lbl_80575BFC, lbl_80575C00;
+    
+    
     f32 m[12], rot[12], a[4], b[4], trans[4], neg[4], q[4], cross[4];
     f32 s, inv;
     fn_8039E28C(m);
     fn_8039E750(a, (f32 *)arg1, lbl_803DB8D8);
     fn_803A1100(a, a);
     fn_8039E528(b, (void *)arg1);
-    b[0] = lbl_80575BF0;
+    b[0] = 0.0f;
     fn_803A1100(b, b);
     fn_8039E750(b, lbl_803DB918, b);
-    s = fn_8039DF20(lbl_80575BF4 * (lbl_80575BF8 + fn_803A10FC(a, b)));
-    if (s < lbl_80575BFC) {
+    s = fn_8039DF20(2.0f * (1.0f + fn_803A10FC(a, b)));
+    if (s < 0.00999999978f) {
         fn_8039EA04((s32)arg0, (s32)arg1, 0x8000);
         return;
     }
-    inv = lbl_80575BF8 / s;
+    inv = 1.0f / s;
     fn_803A1018(cross, a, b);
     q[0] = cross[0] * inv;
     q[1] = cross[1] * inv;
     q[2] = cross[2] * inv;
-    q[3] = lbl_80575C00 * s;
+    q[3] = 0.5f * s;
     fn_8039F828(rot, q);
     fn_8039E528(trans, (void *)arg1);
     neg[0] = -trans[0];
@@ -4164,7 +4164,7 @@ void fn_803A0AD0(void *arg0, void *arg1) {
     f32 fn_803A10FC(const f32 *, const f32 *);
     M2C_UNK fn_803A1100(f32 *, const f32 *);
     extern f32 lbl_803DB8C8[];
-    extern const f32 lbl_80575BF4, lbl_80575BF8, lbl_80575BFC, lbl_80575C00;
+    
     f32 m[12], rot[12], a[4], b[4], trans[4], neg[4], q[4], cross[4];
     f32 s, inv;
     fn_8039E28C(m);
@@ -4172,17 +4172,17 @@ void fn_803A0AD0(void *arg0, void *arg1) {
     fn_803A1100(a, a);
     fn_8039E528(b, arg1);
     fn_803A1100(b, b);
-    s = fn_8039DF20(lbl_80575BF4 * (lbl_80575BF8 + fn_803A10FC(a, b)));
-    if (s < lbl_80575BFC) {
+    s = fn_8039DF20(2.0f * (1.0f + fn_803A10FC(a, b)));
+    if (s < 0.00999999978f) {
         fn_8039E97C((s32)arg0, (s32)arg1, 0x8000);
         return;
     }
-    inv = lbl_80575BF8 / s;
+    inv = 1.0f / s;
     fn_803A1018(cross, a, b);
     q[0] = cross[0] * inv;
     q[1] = cross[1] * inv;
     q[2] = cross[2] * inv;
-    q[3] = lbl_80575C00 * s;
+    q[3] = 0.5f * s;
     fn_8039F828(rot, q);
     fn_8039E528(trans, arg1);
     neg[0] = -trans[0];
@@ -4235,11 +4235,11 @@ s32 fn_803A0DFC(const f32 *arg0);
 s32 fn_803A0DFC(const f32 *arg0);
 #pragma cplusplus reset
 s32 fn_803A0DFC(const f32 *arg0) {
-extern const f32 lbl_80575C04;
-u8 r=(s32)(lbl_80575C04*arg0[0]);
-u8 g=(s32)(lbl_80575C04*arg0[1]);
-u8 a=(s32)(lbl_80575C04*arg0[3]);
-u8 b=(s32)(lbl_80575C04*arg0[2]);
+
+u8 r=(s32)(255.0f*arg0[0]);
+u8 g=(s32)(255.0f*arg0[1]);
+u8 a=(s32)(255.0f*arg0[3]);
+u8 b=(s32)(255.0f*arg0[2]);
 u32 high = (a << 24) | (b << 16);
 u32 low = r | (g << 8);
 return low | high;
@@ -4268,8 +4268,8 @@ void fn_803A0ED0(f32 *arg0, const f32 *arg1, const f32 *arg2, f32 t);
 void fn_803A0ED0(f32 *arg0, const f32 *arg1, const f32 *arg2, f32 t);
 #pragma cplusplus reset
 void fn_803A0ED0(f32 *arg0, const f32 *arg1, const f32 *arg2, f32 t) {
-    extern const f32 lbl_80575BF8;
-    f32 inv = lbl_80575BF8 - t;
+    
+    f32 inv = 1.0f - t;
     f32 x;
     f32 y;
     f32 z;
@@ -4305,13 +4305,13 @@ void fn_803A0F2C(void *arg0, const void *arg1, const void *arg2, f32 farg0);
 void fn_803A0F2C(void *arg0, const void *arg1, const void *arg2, f32 farg0);
 #pragma cplusplus reset
 void fn_803A0F2C(void *arg0, const void *arg1, const void *arg2, f32 farg0) {
-    extern const f32 lbl_80575BF8;
+    
     f32 temp_f8;
     s32 z;
     s32 y;
     s32 x;
 
-    temp_f8 = lbl_80575BF8 - farg0;
+    temp_f8 = 1.0f - farg0;
     x = (s32) (((f32) M2C_FIELD(arg1, s32 *, 0) * temp_f8) + ((f32) M2C_FIELD(arg2, s32 *, 0) * farg0));
     y = (s32) (((f32) M2C_FIELD(arg1, s32 *, 4) * temp_f8) + ((f32) M2C_FIELD(arg2, s32 *, 4) * farg0));
     z = (s32) (((f32) M2C_FIELD(arg1, s32 *, 8) * temp_f8) + ((f32) M2C_FIELD(arg2, s32 *, 8) * farg0));
@@ -4387,7 +4387,7 @@ f32 fn_803A10FC(const f32 *arg0, const f32 *arg1) {
 }
 
 void PSVECNormalize(f32 *, f32 *);
-extern f32 lbl_80575C10;
+extern const f32 lbl_80575C10;
 #pragma cplusplus off
 M2C_UNK fn_803A1100(f32 *arg0, const f32 *arg1);
 #pragma cplusplus reset
@@ -7727,3 +7727,10 @@ void fn_803AF53C(void *arg0, const char *arg1, s32 *arg2);
 #pragma cplusplus reset
 void fn_803AF53C(void *arg0, const char *arg1, s32 *arg2);
 #pragma use_lmw_stmw reset
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_80575C10 = 0.0f;  /* 0x80575C10 */
+const f32 lbl_80575C14 = 1.0f;  /* 0x80575C14 */
+#pragma pop

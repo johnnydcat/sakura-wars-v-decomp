@@ -1198,7 +1198,7 @@ f32 fn_802B5B50(Obj802B42E0 *, f32 *, f32 *, s32, s32);
 extern "C" f32 fn_802B5340(void *arg0, char *str, s32 len, s32 keepY) {
 extern const f32 lbl_80575240;
 extern const f32 lbl_80575244;
-extern f32 lbl_80575250;
+extern const f32 lbl_80575250;
 f32 half;
 f32 zero;
 f32 y0;
@@ -1404,7 +1404,7 @@ f32 fn_802B5B50(Obj802B42E0 *arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 arg4) {
 void fn_802B5230();
 M2C_UNK fn_802B4C60(void *, void *, void *, s32);
 extern const f32 lbl_80575244;
-extern f32 lbl_80575250;
+extern const f32 lbl_80575250;
 Obj802B42E0 objA, objB, objC;
 f32 rectA[4], rectB[4], rectC[4];
 s32 strB, strC;
@@ -2547,7 +2547,7 @@ f32 fn_802B84E0(Obj802B42E0 *, f32 *, f32 *, s32, s32);
 extern "C" f32 fn_802B7CB0(void *arg0, char *str, s32 len, s32 keepY) {
 extern const f32 lbl_80575240;
 extern const f32 lbl_80575244;
-extern f32 lbl_80575250;
+extern const f32 lbl_80575250;
 f32 half;
 f32 zero;
 f32 y0;
@@ -2752,7 +2752,7 @@ f32 fn_802B84E0(Obj802B42E0 *arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 arg4) {
 void fn_802B7B90();
 M2C_UNK fn_802B75C0();
 extern const f32 lbl_80575244;
-extern f32 lbl_80575250;
+extern const f32 lbl_80575250;
 Obj802B42E0 objA, objB, objC;
 f32 rectA[4], rectB[4], rectC[4];
 s32 strB, strC;
@@ -2875,3 +2875,42 @@ s32 fn_802B89C0(void *arg0, s32 arg1, s32 arg2) {
     return arg2 == (M2C_FIELD(arg0, s32 *, 0x5C) & arg1);
 }
 
+
+#pragma cplusplus off
+const f32 lbl_80575250 = 0.5f;
+#pragma cplusplus reset
+
+/* ---- 0x802B89E0: static initializer of this file (was auto/text_802B89E0.c) ---- */
+#pragma cplusplus off
+u8 lbl_804A65D0[0xC] = { 0 };
+u8 lbl_804A65DC[0xC] = { 0 };
+
+#pragma push
+#pragma pool_data off
+void fn_802B89E0(void) {
+    M2C_UNK __register_global_object(void *, void *, void *);
+    M2C_UNK fn_802B1990(void *);
+    M2C_UNK fn_802B1E40(void *);
+    M2C_UNK fn_802B19A0();
+    M2C_UNK fn_802B1E50();
+    extern u8 lbl_804A65D0[12];
+    extern u8 lbl_804A65DC[12];
+    extern M2C_UNK lbl_8057021C;
+    extern M2C_UNK lbl_80570224;
+    extern s8 lbl_80570228;
+    extern s8 lbl_80570229;
+    if (lbl_80570228 == 0) {
+        fn_802B1990(&lbl_8057021C);
+        __register_global_object(&lbl_8057021C, fn_802B19A0, lbl_804A65D0);
+        lbl_80570228 = 1;
+    }
+    if (lbl_80570229 == 0) {
+        fn_802B1E40(&lbl_80570224);
+        __register_global_object(&lbl_80570224, fn_802B1E50, lbl_804A65DC);
+        lbl_80570229 = 1;
+    }
+}
+#pragma pop
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B31CC)(void) = fn_802B89E0;
+#pragma force_active reset

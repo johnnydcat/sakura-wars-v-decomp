@@ -116,6 +116,11 @@ typedef struct {
     f32 d;
 } SinEntry;
 
+const f32 lbl_803D84D0[] = { 65536.0f };
+const f32 lbl_803D84D4[] = { 0.0f, 1.0f, 32.0f, 64.0f, -1.0f, -64.0f, 128.0f, -128.0f, 0.0f };
+
+extern SinEntry lbl_80424220[];
+
 typedef struct {
     s32 a;
     s32 b;
@@ -221,8 +226,8 @@ typedef struct {
 
 
 extern Triple80425448 lbl_80425448;
-extern u8 lbl_80425458[];
-extern u8 lbl_804254B0[];
+extern void *lbl_80425458[];
+extern void *lbl_804254B0[];
 
 typedef struct ListNode {
     s32 prev;
@@ -376,9 +381,6 @@ static inline void OSu16tof32(u16 *in, volatile f32 *out) {
 #pragma dont_inline on
 #pragma dont_inline on
 #pragma paired_single on
-extern const f32 lbl_803D84D0[];
-extern const f32 lbl_803D84D4[];
-extern SinEntry lbl_80424220[];
 #pragma push
 #pragma dont_inline off
 #pragma fp_contract off
@@ -400,8 +402,6 @@ f32 fn_8032F1D0(f32 fidx) {
 #pragma pop
 #pragma paired_single reset
 
-extern const f32 lbl_803D84D0[];
-extern SinEntry lbl_80424220[];
 #pragma push
 #pragma dont_inline off
 #pragma fp_contract off
@@ -429,7 +429,6 @@ f32 fn_8032F2C0(f32 farg0, f32 farg1) {
         f32 a;
         f32 b;
     } AtanEntry;
-    extern const f32 lbl_803D84D0[];
     extern const AtanEntry lbl_80425230[];
     const f32 *p;
     f32 den;
@@ -1237,10 +1236,10 @@ s32 fn_80331300(void *arg0, s32 arg1) {
 
 void *fn_80331350(void *arg0) {
     M2C_UNK fn_80331650();
-    extern u8 lbl_80425368[];
+    extern void *lbl_80425368[];
 
     fn_80331650();
-    M2C_FIELD(arg0, u8 **, 0) = lbl_80425368;
+    M2C_FIELD(arg0, void **, 0) = lbl_80425368;
     return arg0;
 }
 
@@ -1886,3 +1885,57 @@ f32 fn_80337610(Obj80333770 *arg0, f32 *x, f32 *y, s32 arg3, s32 arg4);
 
 s32 fn_80337B00(void *arg0, s32 arg1, s32 arg2);
 
+#pragma push
+#pragma cplusplus off
+extern void *lbl_804253D4[5];
+extern void *lbl_804253E8[2];
+extern void *lbl_80425410[4];
+extern void *lbl_80425420[2];
+extern void *lbl_80425440[2];
+extern void fn_8032CAF0();
+void *lbl_80425368[22] = {
+    &lbl_804253E8, 0, &fn_80331390, &fn_803316F0,
+    &fn_80331700, &fn_80331710, &fn_80331720, &fn_80331740,
+    &fn_80331760, &fn_80331770, &fn_80331780, &fn_80331790,
+    &fn_803317A0, &fn_803317B0, &fn_803317C0, &fn_803317E0,
+    &fn_80331800, &fn_803318A0, &fn_803318B0, &fn_80331900,
+    &fn_80331A00, &fn_80331AB0
+};
+char lbl_804253C0[20] = "nw4hbm::ut::ResFont";
+void *lbl_804253D4[5] = {
+    &lbl_80425440, 0, &lbl_80425420, 0,
+    0
+};
+void *lbl_804253E8[2] = {
+    &lbl_804253C0, &lbl_804253D4
+};
+char lbl_804253F0[32] = "nw4hbm::ut::detail::ResFontBase";
+void *lbl_80425410[4] = {
+    &lbl_80425440, 0, 0, 0
+};
+void *lbl_80425420[2] = {
+    &lbl_804253F0, &lbl_80425410
+};
+char lbl_80425428[17] = "nw4hbm::ut::Font";
+void *lbl_80425440[2] = {
+    &lbl_80425428, 0
+};
+Triple80425448 lbl_80425448 = { 0, -1, (s32) fn_8032F5A0 };
+void *lbl_80425458[22] = {
+    &lbl_80425420, 0, &fn_803316A0, &fn_803316F0,
+    &fn_80331700, &fn_80331710, &fn_80331720, &fn_80331740,
+    &fn_80331760, &fn_80331770, &fn_80331780, &fn_80331790,
+    &fn_803317A0, &fn_803317B0, &fn_803317C0, &fn_803317E0,
+    &fn_80331800, &fn_803318A0, &fn_803318B0, &fn_80331900,
+    &fn_80331A00, &fn_80331AB0
+};
+void *lbl_804254B0[22] = {
+    &lbl_80425440, 0, &fn_8032CAF0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0
+};
+
+#pragma pop

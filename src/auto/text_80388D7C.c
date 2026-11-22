@@ -83,7 +83,11 @@ extern const TexSetupTriple lbl_803DB53C;
 extern const TexSetupTriple lbl_803DB548;
 extern const s32 lbl_803DB554;
 extern const TexSetupTable lbl_803DB558;
-extern u8 lbl_80439BB8[],lbl_8056D570[],lbl_8056D8B8[],lbl_8056E678[];
+extern u8 lbl_8056D570[],lbl_8056D8B8[],lbl_8056E678[];
+f32 lbl_80439BB8[4] = { 0.5f, 0.5f, 0.5f, 1.0f };
+f32 lbl_80439BC8[4] = { 0.0f, -0.5f, 0.0f, 0.0f };
+f32 lbl_80439BD8[4] = { 0.0f, -1.0f, 0.0f, 0.0f };
+f32 lbl_80439BE8[4] = { 0.0f, 0.0f, 1.0f, 0.0f };
 extern s32 lbl_8056FB24,lbl_8056FB28,lbl_8056FB2C,lbl_8056FB30,lbl_80570AF8,lbl_80570B08,lbl_80570B0C;
 
 

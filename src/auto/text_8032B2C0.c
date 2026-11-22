@@ -71,7 +71,7 @@ extern "C" void fn_80325210(void *);
 extern "C" void fn_8032A3F0(void *, s32);
 extern "C" void MEMFreeToAllocator(void *, void *);
 extern "C" char fn_803250B0[];
-extern "C" char lbl_80423FD0[];
+extern "C" void * lbl_80423FD0[];
 extern "C" void *lbl_804E73B8[];
 extern "C" void fn_8032A2D0(void *, void *, void *);
 extern "C" void fn_80215630(void *, void *, void *, int, int);
@@ -229,3 +229,45 @@ void *fn_8032B7F0(void) {
     return &lbl_804E73C8;
 }
 
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+extern unsigned char __RTTI__Q36nw4hbm3lyt4Pane[];
+extern unsigned char __RTTI__Q46nw4hbm3lyt6detail8PaneBase[];
+extern void fn_8032A670();
+extern void fn_8032A6A0();
+extern void fn_8032A6F0();
+extern void fn_8032A7A0();
+extern void fn_8032A860();
+extern void fn_8032AB60();
+extern void fn_8032AC70();
+extern void fn_8032AD00();
+extern void fn_8032ADC0();
+extern void fn_8032ADE0();
+extern void fn_8032AE70();
+extern void fn_8032AE90();
+extern void fn_8032AF70();
+extern void fn_8032AFF0();
+extern void fn_8032B0B0();
+extern void fn_8032B2A0();
+extern char lbl_8042403C[21];
+extern void *lbl_80424054[5];
+extern void *lbl_80424068[2];
+void *lbl_80423FD0[27] = {
+    &lbl_80424068, 0, &fn_8032B3F0, &fn_8032B7F0,
+    &fn_8032A860, &fn_8032AB60, &fn_8032B710, &fn_8032AC70,
+    &fn_8032AD00, &fn_8032B680, &fn_8032B6A0, &fn_8032A670,
+    &fn_8032A6A0, &fn_8032B6D0, &fn_8032B6F0, &fn_8032A6F0,
+    &fn_8032A7A0, &fn_8032ADC0, &fn_8032ADE0, &fn_8032AE70,
+    &fn_8032AE90, &fn_8032AF70, &fn_8032AFF0, &fn_8032B2A0,
+    &fn_8032B0B0, &fn_8032B4C0, &fn_8032B510
+};
+char lbl_8042403C[21] = "nw4hbm::lyt::Picture";
+void *lbl_80424054[5] = {
+    &__RTTI__Q46nw4hbm3lyt6detail8PaneBase, 0, &__RTTI__Q36nw4hbm3lyt4Pane, 0,
+    0
+};
+void *lbl_80424068[2] = {
+    &lbl_8042403C, &lbl_80424054
+};
+#pragma pop

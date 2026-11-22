@@ -3355,8 +3355,8 @@ void fn_8039B7C8(s32 arg0, u32 arg1) {
     f64 pow(f64, f64);
     extern u8 lbl_8056E4A0[720];
     extern u8 lbl_8056E558[96];
-    extern f32 lbl_80575A58;
-    extern f64 lbl_80575A60;
+    extern const f32 lbl_80575A58;
+    extern const f64 lbl_80575A60;
     u8 *q = lbl_8056E4A0;
     u8 *r = lbl_8056E558;
 
@@ -5365,3 +5365,10 @@ void * fn_803AF4B4(void *arg0, s32 arg1);
 #pragma use_lmw_stmw on
 void fn_803AF53C(void *arg0, const char *arg1, s32 *arg2);
 #pragma use_lmw_stmw reset
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_80575A58 = 1.0f;
+const f64 lbl_80575A60 = 0.003921568859368563;
+#pragma pop

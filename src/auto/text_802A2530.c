@@ -304,7 +304,7 @@ typedef struct FileRefTable {
     FileRef refs[1];
 } FileRefTable;
 
-extern u8 lbl_80415D38[];
+extern void * lbl_80415D38[];
 
 void fn_8029B410(void *);
 
@@ -1621,3 +1621,11 @@ s32 fn_802A7A40(void);
 void fn_802A7A50(void);
 u32 OSGetTick();
 
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+void *lbl_80415D38[8] = {
+    0, 0, &fn_802A2570, 0,
+    0, 0, 0, 0
+};
+#pragma pop

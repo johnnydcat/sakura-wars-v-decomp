@@ -3136,7 +3136,7 @@ void * fn_803815B8(void *arg0);
 #pragma cplusplus reset
 void *fn_803815B8(void *arg0) {
     void *fn_8037A490();
-    extern M2C_UNK lbl_804396D0[14];
+    extern void * lbl_804396D0[];
 
     fn_8037A490(arg0);
     M2C_FIELD(arg0, void **, 0x10) = lbl_804396D0;
@@ -3154,7 +3154,7 @@ void *fn_803815FC(void *arg0, s32 arg1) {
     M2C_UNK fn_8037A5AC(void *, s32);
     M2C_UNK fn_8000D810(void *);
     s32 fn_80381668();
-    extern M2C_UNK lbl_804396D0[14];
+    extern void * lbl_804396D0[];
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 0x10) = lbl_804396D0;
@@ -3176,11 +3176,11 @@ s32 fn_80381668(void *arg0);
 s32 fn_80381668(void *arg0) {
     s32 DVDClose(void *);
     M2C_UNK fn_80379EB8(void *, ...);
-    extern u8 lbl_803DA8A8[];
+    extern const u8 lbl_803DA8A8[];
 
     if (M2C_FIELD(arg0, s32 *, 0xB8) != 0 && M2C_FIELD(arg0, s32 *, 0x2C) == 2) {
         if (DVDClose((u8 *)arg0 + 0x84) == 0) {
-            fn_80379EB8(lbl_803DA8A8);
+            fn_80379EB8((u8 *)lbl_803DA8A8);
             return 0;
         }
         M2C_FIELD(arg0, s32 *, 0xB8) = 0;
@@ -3200,7 +3200,7 @@ s32 fn_803816E8(void *arg0) {
     s32 fn_8037AA3C(void *, s32);
     M2C_UNK fn_80379D08(void *, ...);
     s32 DVDOpen(s32, void *);
-    extern u8 lbl_803DA8A8[];
+    extern const u8 lbl_803DA8A8[];
 
     switch (M2C_FIELD(arg0, s32 *, 0x38)) {
     default:
@@ -3211,9 +3211,9 @@ s32 fn_803816E8(void *arg0) {
         }
         M2C_FIELD(arg0, s32 *, 0x38)++;
     case 1:
-        fn_80379D08(lbl_803DA8A8 + 0x12, M2C_FIELD(arg0, s32 *, 0x20));
+        fn_80379D08((u8 *)lbl_803DA8A8 + 0x12, M2C_FIELD(arg0, s32 *, 0x20));
         if (DVDOpen(M2C_FIELD(arg0, s32 *, 0x20), (u8 *)arg0 + 0x84) == 0) {
-            fn_80379D08(lbl_803DA8A8 + 0x22, M2C_FIELD(arg0, s32 *, 0x20));
+            fn_80379D08((u8 *)lbl_803DA8A8 + 0x22, M2C_FIELD(arg0, s32 *, 0x20));
             return fn_8037AA3C(arg0, 0xA);
         }
         M2C_FIELD(arg0, s16 *, 0x16) = 1;
@@ -3240,7 +3240,7 @@ s32 fn_803817B4(void *arg0);
 #pragma cplusplus reset
 s32 fn_803817B4(void *arg0) {
     M2C_UNK fn_80379D08(void *, ...);
-    extern u8 lbl_803DA8A8[];
+    extern const u8 lbl_803DA8A8[];
     s32 stage;
     s32 size;
 
@@ -3261,7 +3261,7 @@ s32 fn_803817B4(void *arg0) {
         }
         stage = M2C_FIELD(arg0, s32 *, 0x38);
         M2C_FIELD(arg0, s32 *, 0x38) = stage + 1;
-        fn_80379D08(lbl_803DA8A8 + 0x42, M2C_FIELD(arg0, s32 *, 0x20), size, lbl_803DA8A8, stage);
+        fn_80379D08((u8 *)lbl_803DA8A8 + 0x42, M2C_FIELD(arg0, s32 *, 0x20), size, (u8 *)lbl_803DA8A8, stage);
         return 1;
     }
 }
@@ -3285,7 +3285,7 @@ s32 fn_80381858(void *arg0);
 #pragma cplusplus reset
 s32 fn_80381858(void *arg0) {
     extern s32 lbl_80570AA0;
-    extern u8 lbl_803DA8A8[];
+    extern const u8 lbl_803DA8A8[];
     s32 fn_8037AA3C(void *, s32);
     M2C_UNK fn_80379D08(void *, ...);
     M2C_UNK DVDReadAsyncPrio(void *, s32, s32, s32, void *, s32);
@@ -3305,7 +3305,7 @@ s32 fn_80381858(void *arg0) {
         if (lbl_80570AA0 != 2) {
             return 0;
         }
-        fn_80379D08(lbl_803DA8A8 + 0x59, M2C_FIELD(arg0, s32 *, 0x20), M2C_FIELD(arg0, s32 *, 0x54));
+        fn_80379D08((u8 *)lbl_803DA8A8 + 0x59, M2C_FIELD(arg0, s32 *, 0x20), M2C_FIELD(arg0, s32 *, 0x54));
         lbl_80570AA0 = 0;
         M2C_FIELD(arg0, s32 *, 0x38)++;
         return 1;
@@ -3432,13 +3432,13 @@ void fn_80381C84(void *arg0, s32 arg1);
 void fn_80381C84(void *arg0, s32 arg1);
 #pragma cplusplus reset
 void fn_80381C84(void *arg0, s32 arg1) {
-    extern u8 lbl_80439760[];
+    extern void * lbl_80439760[];
 
     M2C_FIELD(arg0, s32 *, 0) = 0x45534142;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, u8 **, 0x10) = lbl_80439760;
+    M2C_FIELD(arg0, void **, 0x10) = lbl_80439760;
     M2C_FIELD(arg0, s32 *, 0x14) = arg1;
 }
 
@@ -3485,7 +3485,7 @@ void * fn_80381D1C(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 void *fn_80381D1C(void *arg0, s32 arg1, s32 arg2) {
     void fn_80381D88(void *, s32, s32, s32);
-    extern M2C_UNK lbl_8043974C[14];
+    extern void * lbl_8043974C[];
 
     fn_80381C84(arg0, 0);
     M2C_FIELD(arg0, void **, 0x10) = lbl_8043974C;
@@ -3515,7 +3515,7 @@ void *fn_80381D8C(void *arg0, s32 arg1) {
     void *fn_80381CB4(void *, s32);
     M2C_UNK fn_8000D810(void *);
     void fn_80381DF8();
-    extern M2C_UNK lbl_8043974C[14];
+    extern void * lbl_8043974C[];
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 0x10) = lbl_8043974C;
@@ -3558,7 +3558,7 @@ void * fn_80381E04(void *arg0);
 #pragma cplusplus reset
 void *fn_80381E04(void *arg0) {
     void *fn_80381D1C(void *, s32, s32);
-    extern u8 lbl_80439738[];
+    extern void * lbl_80439738[];
 
     fn_80381C84(arg0, 1);
     M2C_FIELD(arg0, void **, 0x10) = lbl_80439738;
@@ -3614,13 +3614,13 @@ extern "C" void fn_80381EFC(void *arg0) {
 
 #pragma cplusplus on
 extern "C" StreamRef *fn_80381F10(StreamRef *arg0, Stream *arg1, s32 arg2) {
-    extern u8 lbl_80439718[];
+    extern void * lbl_80439718[];
 
     arg0->magic = 0x45534142;
     arg0->flags = 0;
     arg0->unk8 = 0;
     arg0->unkC = 0;
-    arg0->table = lbl_80439718;
+    arg0->table = (u8 *)lbl_80439718;
     arg0->stream = arg1;
     if (arg1 != NULL) {
         arg0->handle = arg1->open(arg2);
@@ -3634,13 +3634,13 @@ extern "C" StreamRef *fn_80381F10(StreamRef *arg0, Stream *arg1, s32 arg2) {
 }
 #pragma cplusplus on
 extern "C" StreamRef *fn_80381FAC(StreamRef *arg0, Stream *arg1) {
-    extern u8 lbl_80439718[];
+    extern void * lbl_80439718[];
 
     arg0->magic = 0x45534142;
     arg0->flags = 0;
     arg0->unk8 = 0;
     arg0->unkC = 0;
-    arg0->table = lbl_80439718;
+    arg0->table = (u8 *)lbl_80439718;
     arg0->stream = arg1;
     if (arg1 != NULL) {
         arg0->handle = arg1->open(-1);
@@ -3655,12 +3655,12 @@ extern "C" StreamRef *fn_80381FAC(StreamRef *arg0, Stream *arg1) {
 
 #pragma cplusplus on
 extern "C" s32 fn_80382048(StreamRef *arg0, s32 arg1) {
-    extern u8 lbl_80439718[];
+    extern void * lbl_80439718[];
     extern u8 lbl_803DF4E0[];
     M2C_UNK fn_8000D810(void *);
 
     if (arg0 != NULL) {
-        arg0->table = lbl_80439718;
+        arg0->table = (u8 *)lbl_80439718;
         if (arg0->handle != 0 && arg0->stream != NULL) {
             arg0->stream->close();
         }
@@ -3722,9 +3722,9 @@ void * fn_8038215C(void *arg0, void *arg1, s32 arg2, s32 arg3);
 void * fn_8038215C(void *arg0, void *arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset
 void *fn_8038215C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
-    extern u8 lbl_80439724[];
-    extern u8 lbl_8043978C[];
-    extern u8 lbl_804397B0[];
+    extern void * lbl_80439724[];
+    extern void * lbl_8043978C[];
+    extern char lbl_804397B0[];
     void *memset(void *, s32, u32);
     s32 fn_8000D6E4(s32);
     M2C_UNK fn_8021AAB4(void *, ...);
@@ -3734,9 +3734,9 @@ void *fn_8038215C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     s32 temp_r31;
 
     fn_80381C84(arg0, 2);
-    M2C_FIELD(arg0, u8 **, 0x10) = lbl_80439724;
+    M2C_FIELD(arg0, void **, 0x10) = lbl_80439724;
     fn_80381E04((u8 *) arg0 + 0x1C);
-    M2C_FIELD(arg0, u8 **, 0x10) = lbl_8043978C;
+    M2C_FIELD(arg0, void **, 0x10) = lbl_8043978C;
     fn_80381E04((u8 *) arg0 + 0x6C);
     fn_80382370(arg0);
     M2C_FIELD(arg0, void **, 0x58) = arg1;
@@ -3771,8 +3771,8 @@ void * fn_8038224C(void *arg0,s32 arg1);
 void * fn_8038224C(void *arg0,s32 arg1);
 #pragma cplusplus reset
 void *fn_8038224C(void *arg0,s32 arg1){
-extern u8 lbl_8043978C[];
-extern u8 lbl_804397BC[];
+extern void * lbl_8043978C[];
+extern char lbl_804397BC[];
 void fn_8038255C(void *);
 void fn_8038239C(void *);
 s32 fn_803827A4(void *);
@@ -4154,7 +4154,7 @@ void fn_803828B0(void *arg0);
 void fn_803828B0(void *arg0) {
     M2C_UNK fn_8000D744(s32);
     M2C_UNK fn_8021AAB4(void *, ...);
-    extern u8 lbl_804397BC[];
+    extern char lbl_804397BC[];
     s32 temp_r31;
 
     if (M2C_FIELD(arg0, s32 *, 0x5C) != 0) {
@@ -4209,8 +4209,8 @@ extern "C" void fn_80381C84(void *, s32);
 extern "C" void *fn_80381E04(void *);
 extern "C" void *fn_8037D1B4(void *, s32, s32, s32);
 extern "C" void fn_80382554(s32);
-extern "C" u8 lbl_80439724[];
-extern "C" u8 lbl_80439778[];
+extern "C" void * lbl_80439724[];
+extern "C" void * lbl_80439778[];
 extern "C" s32 lbl_80570AAC;
 extern "C" s32 fn_8038297C(const PadCopyPair *arg0) {
     Manager829 *mgr;
@@ -4349,7 +4349,7 @@ void fn_80382C88(void);
 void fn_80382C88(void);
 #pragma cplusplus reset
 void fn_80382C88(void) {
-    extern s32 lbl_804397C8[];
+    extern void * lbl_804397C8[];
     extern void *lbl_8056B6B0[32];
     extern s32 lbl_80570AB0;
     extern s32 lbl_80570AB4;
@@ -4358,10 +4358,10 @@ void fn_80382C88(void) {
     s32 idx;
 
     clearHashBuckets((s32 *) lbl_8056B6B0);
-    for (i = 0; lbl_804397C8[i * 3] != 0x49; i++) {
-        idx = lbl_804397C8[i * 3] % 32;
-        lbl_804397C8[i * 3 + 2] = (s32) lbl_8056B6B0[idx];
-        lbl_8056B6B0[idx] = &lbl_804397C8[i * 3];
+    for (i = 0; ((s32 *)lbl_804397C8)[i * 3] != 0x49; i++) {
+        idx = ((s32 *)lbl_804397C8)[i * 3] % 32;
+        ((s32 *)lbl_804397C8)[i * 3 + 2] = (s32) lbl_8056B6B0[idx];
+        lbl_8056B6B0[idx] = &((s32 *)lbl_804397C8)[i * 3];
     }
     lbl_80570AB0 = 3;
     lbl_80570AB4 = 0;
@@ -4578,3 +4578,180 @@ void fn_80386590(Color4f *arg0);
 
 void fn_803865B8(void);
 
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const u8 lbl_803DA8A8[0x78] = "File close error.\0IZFS: [%s] Open\0IZFS: [%s] **** Open error ****\0IZFS: [%s]   Size = %d\0IZFS: [%s]   Read (size = %d)";
+const char lbl_803DA920[22] = "Bad compiler setting.";
+const char lbl_803DA938[14] = "Bad data tag.";
+const char lbl_803DA948[16] = "Bad data align.";
+const char lbl_803DA958[18] = "Bad memory align.";
+const char lbl_803DA96C[12] = "Bad handle.";
+const char lbl_803DA978[16] = "Bad model data.";
+const char lbl_803DA988[17] = "Bad motion data.";
+const char lbl_803DA99C[18] = "Bad texture data.";
+const char lbl_803DA9B0[15] = "Bad CLUT data.";
+const char lbl_803DA9C0[17] = "Bad camera data.";
+const char lbl_803DA9D8[24] = "Bad camera-motion data.";
+const char lbl_803DA9F0[16] = "Bad light data.";
+const char lbl_803DAA00[23] = "Bad light-motion data.";
+const char lbl_803DAA18[17] = "Bad screen data.";
+const char lbl_803DAA30[24] = "Bad screen-motion data.";
+const char lbl_803DAA48[23] = "Bad motion blend data.";
+const char lbl_803DAA60[19] = "Bad stack release.";
+const char lbl_803DAA74[33] = "Stack overflowed.Bad texture id.";
+const char lbl_803DAA98[16] = "Bad texture id.";
+const char lbl_803DAAA8[19] = "Bad texture stage.";
+const char lbl_803DAABC[26] = "Bad texture scroll layer.";
+const char lbl_803DAAD8[24] = "Invalid texture handle.";
+const char lbl_803DAAF0[21] = "Invalid clut handle.";
+const char lbl_803DAB08[20] = "Bad motion version.";
+const char lbl_803DAB1C[17] = "Bad node number.";
+const char lbl_803DAB30[16] = "Bad node count.";
+const char lbl_803DAB40[22] = "Unknown texture type.";
+const char lbl_803DAB58[19] = "Unknown clut type.";
+const char lbl_803DAB6C[19] = "POF0 is not found.";
+const char lbl_803DAB80[25] = "POF0 is already applied.";
+const char lbl_803DAB9C[21] = "POF0 is not applied.";
+const char lbl_803DABB4[27] = "Doublebuffer memory short.";
+const char lbl_803DABD0[23] = "Doublebuffer re-enter.";
+const char lbl_803DABE8[24] = "Doublebuffer not begin.";
+const char lbl_803DAC00[22] = "Doublebuffer not end.";
+const char lbl_803DAC18[24] = "OP tag buffer overruns.";
+const char lbl_803DAC30[24] = "PT tag buffer overruns.";
+const char lbl_803DAC48[24] = "TR tag buffer overruns.";
+const char lbl_803DAC60[22] = "Data buffer overruns.";
+const char lbl_803DAC78[22] = "Doublebuffer clushed.";
+const char lbl_803DAC90[24] = "Plugin id is not found.";
+const char lbl_803DACA8[17] = "Bad store setup.";
+const char lbl_803DACBC[13] = "Null packet.";
+const char lbl_803DACCC[22] = "Bad primitive packet.";
+const char lbl_803DACE4[31] = "Primitive packet is too large.";
+const char lbl_803DAD04[25] = "Bad render texture size.";
+const char lbl_803DAD20[27] = "Bad render texture format.";
+const char lbl_803DAD3C[31] = "Bad MacroBlock texture format.";
+const char lbl_803DAD60[24] = "Bad glare texture size.";
+const char lbl_803DAD78[26] = "Bad glare texture format.";
+const char lbl_803DAD94[19] = "Bad matrix access.";
+const char lbl_803DADA8[29] = "Frame buffer capture failed.";
+const char lbl_803DADC8[24] = "Texture capture failed.";
+const char lbl_803DADE0[32] = "Unknown texture surface format.";
+const char lbl_803DAE00[26] = "Bad texture mipmap level.";
+const char lbl_803DAE1C[29] = "Function is not implemented.";
+const char lbl_803DAE3C[14] = "Bad Argument.";
+const char lbl_803DAE50[16] = "Bad shape data.";
+const char lbl_803DAE60[16] = "Bad morph data.";
+const char lbl_803DAE70[21] = "Bad morph list data.";
+const char lbl_803DAE88[23] = "Bad morph motion data.";
+const char lbl_803DAEA0[25] = "Bad particle birth type.";
+const char lbl_803DAEBC[29] = "Bad particle divishion type.";
+const char lbl_803DAEDC[42] = "Bad particle rotation pattern anime type.";
+const char lbl_803DAF08[17] = "Bad sprite data.";
+const char lbl_803DAF1C[26] = "Bad sprite action number.";
+const char lbl_803DAF38[22] = "Bad sprite shot data.";
+const char lbl_803DAF50[13] = "Bad Ik data.";
+const char lbl_803DAF60[20] = "Bad Ik data number.";
+const char lbl_803DAF74[15] = "Bad LOD level.";
+const char lbl_803DAF84[20] = "Bad Attach setting.";
+const char lbl_803DAF98[31] = "Kurofune Buffer is not enough.";
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+extern void fn_8000DFBC();
+void *lbl_804396D0[18] = {
+    0, 0, &fn_803815FC, &fn_80381668,
+    &fn_803816E8, &fn_803817AC, &fn_803817B4, &fn_80381858,
+    &fn_80381938, &fn_80381940, &fn_80381850, &fn_80381948,
+    &fn_80381958, &fn_80381968, &fn_80381988, &fn_80381998,
+    &fn_80381978, 0
+};
+void *lbl_80439718[3] = {
+    0, 0, &fn_80382048
+};
+void *lbl_80439724[5] = {
+    0, 0, &fn_803820F4, &fn_80381EE8,
+    &fn_80381EFC
+};
+void *lbl_80439738[5] = {
+    0, 0, &fn_80381E54, &fn_80381EBC,
+    &fn_80381ED4
+};
+void *lbl_8043974C[5] = {
+    0, 0, &fn_80381D8C, &fn_80381D14,
+    &fn_80381DFC
+};
+void *lbl_80439760[6] = {
+    0, 0, &fn_80381CB4, &fn_80381D14,
+    &fn_803820EC, 0
+};
+void *lbl_80439778[5] = {
+    0, 0, &fn_80382AAC, &fn_80381EE8,
+    &fn_80381EFC
+};
+void *lbl_8043978C[9] = {
+    0, 0, &fn_8038224C, &fn_80381EE8,
+    &fn_80381EFC, &fn_8038256C, &fn_803825F4, &fn_80382968,
+    &fn_8000DFBC
+};
+char lbl_804397B0[11] = "malloc=%p\n";
+char lbl_804397BC[9] = "free=%p\n";
+void *lbl_804397C8[220] = {
+    (void *)1, (void *)&lbl_803DA920, 0, (void *)2,
+    (void *)&lbl_803DA938, 0, (void *)3, (void *)&lbl_803DA948,
+    0, (void *)4, (void *)&lbl_803DA958, 0,
+    (void *)5, (void *)&lbl_803DA96C, 0, (void *)6,
+    (void *)&lbl_803DA978, 0, (void *)7, (void *)&lbl_803DA988,
+    0, (void *)8, (void *)&lbl_803DA99C, 0,
+    (void *)9, (void *)&lbl_803DA9B0, 0, (void *)0x0000000A,
+    (void *)&lbl_803DA9C0, 0, (void *)0x0000000B, (void *)&lbl_803DA9D8,
+    0, (void *)0x0000000C, (void *)&lbl_803DA9F0, 0,
+    (void *)0x0000000D, (void *)&lbl_803DAA00, 0, (void *)0x0000000E,
+    (void *)&lbl_803DAA18, 0, (void *)0x0000000F, (void *)&lbl_803DAA30,
+    0, (void *)0x00000010, (void *)&lbl_803DAA48, 0,
+    (void *)0x00000011, (void *)&lbl_803DAA60, 0, (void *)0x00000012,
+    (void *)&lbl_803DAA74, 0, (void *)0x00000013, (void *)&lbl_803DAA98,
+    0, (void *)0x00000014, (void *)&lbl_803DAAA8, 0,
+    (void *)0x00000015, (void *)&lbl_803DAABC, 0, (void *)0x00000016,
+    (void *)&lbl_803DAAD8, 0, (void *)0x00000017, (void *)&lbl_803DAAF0,
+    0, (void *)0x00000018, (void *)&lbl_803DAB08, 0,
+    (void *)0x00000019, (void *)&lbl_803DAB1C, 0, (void *)0x0000001A,
+    (void *)&lbl_803DAB30, 0, (void *)0x0000001B, (void *)&lbl_803DAB40,
+    0, (void *)0x0000001C, (void *)&lbl_803DAB58, 0,
+    (void *)0x0000001D, (void *)&lbl_803DAB6C, 0, (void *)0x0000001E,
+    (void *)&lbl_803DAB80, 0, (void *)0x0000001F, (void *)&lbl_803DAB9C,
+    0, (void *)0x00000020, (void *)&lbl_803DABB4, 0,
+    (void *)0x00000021, (void *)&lbl_803DABD0, 0, (void *)0x00000022,
+    (void *)&lbl_803DABE8, 0, (void *)0x00000023, (void *)&lbl_803DAC00,
+    0, (void *)0x00000024, (void *)&lbl_803DAC18, 0,
+    (void *)0x00000025, (void *)&lbl_803DAC30, 0, (void *)0x00000026,
+    (void *)&lbl_803DAC48, 0, (void *)0x00000027, (void *)&lbl_803DAC60,
+    0, (void *)0x00000028, (void *)&lbl_803DAC78, 0,
+    (void *)0x00000029, (void *)&lbl_803DAC90, 0, (void *)0x0000002A,
+    (void *)&lbl_803DACA8, 0, (void *)0x0000002B, (void *)&lbl_803DACBC,
+    0, (void *)0x0000002C, (void *)&lbl_803DACCC, 0,
+    (void *)0x0000002D, (void *)&lbl_803DACE4, 0, (void *)0x0000002E,
+    (void *)&lbl_803DAD04, 0, (void *)0x0000002F, (void *)&lbl_803DAD20,
+    0, (void *)0x00000030, (void *)&lbl_803DAD3C, 0,
+    (void *)0x00000031, (void *)&lbl_803DAD60, 0, (void *)0x00000032,
+    (void *)&lbl_803DAD78, 0, (void *)0x00000033, (void *)&lbl_803DAD94,
+    0, (void *)0x00000034, (void *)&lbl_803DADA8, 0,
+    (void *)0x00000035, (void *)&lbl_803DADC8, 0, (void *)0x00000036,
+    (void *)&lbl_803DADE0, 0, (void *)0x00000037, (void *)&lbl_803DAE00,
+    0, (void *)0x00000038, (void *)&lbl_803DAE1C, 0,
+    (void *)0x00000039, (void *)&lbl_803DAE3C, 0, (void *)0x0000003A,
+    (void *)&lbl_803DAE50, 0, (void *)0x0000003B, (void *)&lbl_803DAE60,
+    0, (void *)0x0000003C, (void *)&lbl_803DAE70, 0,
+    (void *)0x0000003D, (void *)&lbl_803DAE88, 0, (void *)0x0000003E,
+    (void *)&lbl_803DAEA0, 0, (void *)0x0000003F, (void *)&lbl_803DAEBC,
+    0, (void *)0x00000040, (void *)&lbl_803DAEDC, 0,
+    (void *)0x00000041, (void *)&lbl_803DAF08, 0, (void *)0x00000042,
+    (void *)&lbl_803DAF1C, 0, (void *)0x00000043, (void *)&lbl_803DAF38,
+    0, (void *)0x00000044, (void *)&lbl_803DAF50, 0,
+    (void *)0x00000045, (void *)&lbl_803DAF60, 0, (void *)0x00000046,
+    (void *)&lbl_803DAF74, 0, (void *)0x00000047, (void *)&lbl_803DAF84,
+    0, (void *)0x00000048, (void *)&lbl_803DAF98, 0,
+    (void *)0x00000049, 0, 0, 0
+};
+#pragma pop

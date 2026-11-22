@@ -1,5 +1,7 @@
 /* Functions from 0x80372610 to 0x80373770, a part of text_80372610.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#pragma readonly_strings on
+#pragma pool_strings on
 typedef struct { f32 value; } CurveScalar8037;
 typedef struct { s32 value; } Handle8036;
 typedef void *Arg8037E640;
@@ -445,6 +447,10 @@ typedef struct {
     s32 a;
     s32 b;
 } PendingEntry;
+
+f32 lbl_8050D920[6];
+PendingEntry lbl_8050D938[0x200];
+u8 lbl_80510138[792];
 
 typedef struct ChainOwner {
     u8 pad0[0x1C];
@@ -2270,7 +2276,6 @@ void fn_80373368(s32 arg0, s32 arg1);
 void fn_80373368(s32 arg0, s32 arg1) {
     void OSReport(const char *, ...);
     extern PendingEntry lbl_8050D938[0x200];
-    extern const char lbl_803D9DB8[];
     s32 i;
 
     for (i = 0; i < 0x200; i++) {
@@ -2281,7 +2286,7 @@ void fn_80373368(s32 arg0, s32 arg1) {
             return;
         }
     }
-    OSReport(lbl_803D9DB8, i);
+    OSReport("Buffer Over Model [%d]!!\n", i);
 }
 
 #pragma cplusplus off
@@ -2290,7 +2295,6 @@ void fn_803733D0(s32 arg0, s32 arg1);
 void fn_803733D0(s32 arg0, s32 arg1) {
     void OSReport(const char *, ...);
     extern PendingEntry lbl_8050D938[0x200];
-    extern const char lbl_803D9DB8[];
     s32 i;
 
     for (i = 0; i < 0x200; i++) {
@@ -2301,7 +2305,7 @@ void fn_803733D0(s32 arg0, s32 arg1) {
             return;
         }
     }
-    OSReport(lbl_803D9DB8 + 0x1A, i);
+    OSReport("Buffer Over Texture [%d]!!\n", i);
 }
 
 #pragma use_lmw_stmw on

@@ -573,7 +573,7 @@ extern "C" void fn_8032A1C0(Pair32 *out, BitObj *obj, u32 index);
 #pragma pop
 extern "C" const f32 lbl_803D8478[];
 extern "C" const f32 lbl_803D8490[];
-extern "C" u8 lbl_80423F68[];
+extern "C" void * lbl_80423F68[];
 extern "C" void strncpy(void *, void *, s32);
 #pragma cplusplus on
 extern "C" void *fn_8032A2D0(void *arg0, void *arg1) {
@@ -619,7 +619,7 @@ extern "C" void *fn_8032A2D0(void *arg0, void *arg1) {
 #pragma global_optimizer off
 #pragma opt_loop_invariants off
 extern "C" void *fn_8032A3F0(void *arg0, s32 arg1) {
-    extern u8 lbl_80423F68[];
+    extern void * lbl_80423F68[];
     struct It { void *p; } it, end, pos;
     void *cur;
     DtorObj8032 *child;
@@ -1121,3 +1121,19 @@ f32 fn_8032A2D0_stripped(f32 alpha) {
     static const f32 inv255 = 0.0039215688593685627f;
     return inv255 * alpha;
 }
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+extern unsigned char __RTTI__Q36nw4hbm3lyt4Pane[];
+extern void fn_80318E60();
+void *lbl_80423F68[26] = {
+    &__RTTI__Q36nw4hbm3lyt4Pane, 0, &fn_8032A3F0, &fn_80318E60,
+    &fn_8032A860, &fn_8032AB60, &fn_8032ABF0, &fn_8032AC70,
+    &fn_8032AD00, &fn_8032A650, &fn_8032A660, &fn_8032A670,
+    &fn_8032A6A0, &fn_8032A6D0, &fn_8032A6E0, &fn_8032A6F0,
+    &fn_8032A7A0, &fn_8032ADC0, &fn_8032ADE0, &fn_8032AE70,
+    &fn_8032AE90, &fn_8032AF70, &fn_8032AFF0, &fn_8032B2A0,
+    &fn_8032B0B0, 0
+};
+#pragma pop

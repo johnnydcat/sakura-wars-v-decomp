@@ -3312,14 +3312,14 @@ M2C_UNK fn_8039E820(s32 arg0, s32 arg1);
 M2C_UNK fn_8039E820(s32 arg0, s32 arg1) {
     M2C_UNK fn_802935B0(void *, f32, f32, f32, f32);
     M2C_UNK fn_80345F70(M2C_UNK, M2C_UNK, M2C_UNK);
-    extern const f32 lbl_80575B78;
-    extern const f32 lbl_80575B7C;
-    extern const f32 lbl_80575B80;
+    
+    
+    
     u8 sp8[0x30];
     f32 temp_f4;
 
     temp_f4 = (f32) arg1;
-    fn_802935B0(sp8, lbl_80575B78 * (lbl_80575B7C * temp_f4), lbl_80575B80, lbl_80575B80, temp_f4);
+    fn_802935B0(sp8, 40.7436638f * (9.58738019e-05f * temp_f4), 0.0f, 0.0f, temp_f4);
     fn_80345F70(arg0, (M2C_UNK) sp8, arg0);
 }
 
@@ -3332,14 +3332,14 @@ M2C_UNK fn_8039E894(s32 arg0, s32 arg1);
 M2C_UNK fn_8039E894(s32 arg0, s32 arg1) {
     M2C_UNK fn_802935B0(void *, f32, f32, f32, f32);
     M2C_UNK fn_80345F70(M2C_UNK, M2C_UNK, M2C_UNK);
-    extern const f32 lbl_80575B78;
-    extern const f32 lbl_80575B7C;
-    extern const f32 lbl_80575B80;
+    
+    
+    
     u8 sp8[0x30];
     f32 temp_f4;
 
     temp_f4 = (f32) arg1;
-    fn_802935B0(sp8, lbl_80575B80, lbl_80575B78 * (lbl_80575B7C * temp_f4), lbl_80575B80, temp_f4);
+    fn_802935B0(sp8, 0.0f, 40.7436638f * (9.58738019e-05f * temp_f4), 0.0f, temp_f4);
     fn_80345F70(arg0, (M2C_UNK) sp8, arg0);
 }
 
@@ -3352,14 +3352,14 @@ M2C_UNK fn_8039E908(s32 arg0, s32 arg1);
 M2C_UNK fn_8039E908(s32 arg0, s32 arg1) {
     M2C_UNK fn_802935B0(void *, f32, f32, f32, f32);
     M2C_UNK fn_80345F70(M2C_UNK, M2C_UNK, M2C_UNK);
-    extern const f32 lbl_80575B78;
-    extern const f32 lbl_80575B7C;
-    extern const f32 lbl_80575B80;
+    
+    
+    
     u8 sp8[0x30];
     f32 temp_f4;
 
     temp_f4 = (f32) arg1;
-    fn_802935B0(sp8, lbl_80575B80, lbl_80575B80, lbl_80575B78 * (lbl_80575B7C * temp_f4), temp_f4);
+    fn_802935B0(sp8, 0.0f, 0.0f, 40.7436638f * (9.58738019e-05f * temp_f4), temp_f4);
     fn_80345F70(arg0, (M2C_UNK) sp8, arg0);
 }
 
@@ -3433,15 +3433,15 @@ void fn_8039EAA8(s32 arg0, f32 arg1, f32 arg2, f32 arg3);
 void fn_8039EAA8(s32 arg0, f32 arg1, f32 arg2, f32 arg3);
 #pragma cplusplus reset
 void fn_8039EAA8(s32 arg0, f32 arg1, f32 arg2, f32 arg3) {
-    extern const f32 lbl_80575B90;
-    extern const f32 lbl_80575B94;
+    
+    
     s32 a;
     s32 b;
     s32 c;
 
-    a = (s32) (lbl_80575B90 * (arg1 / lbl_80575B94));
-    b = (s32) (lbl_80575B90 * (arg2 / lbl_80575B94));
-    c = (s32) (lbl_80575B90 * (arg3 / lbl_80575B94));
+    a = (s32) (65536.0f * (arg1 / 6.28318548f));
+    b = (s32) (65536.0f * (arg2 / 6.28318548f));
+    c = (s32) (65536.0f * (arg3 / 6.28318548f));
     fn_8039E908(arg0, c);
     fn_8039E894(arg0, b);
     fn_8039E820(arg0, a);
@@ -3485,10 +3485,10 @@ void fn_8039EBA8(f32 *arg0, const f32 *arg1, s32 arg2);
 void fn_8039EBA8(f32 *arg0, const f32 *arg1, s32 arg2);
 #pragma cplusplus reset
 void fn_8039EBA8(f32 *arg0, const f32 *arg1, s32 arg2) {
-    extern const f32 lbl_80575B80;
+    
 
     arg1 += arg2;
-    arg0[3] = lbl_80575B80;
+    arg0[3] = 0.0f;
     arg0[0] = arg1[0];
     arg0[1] = arg1[4];
     arg0[2] = arg1[8];

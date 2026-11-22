@@ -391,7 +391,7 @@ void *fn_802B1960(s32 *arg0, void *arg1) {
 }
 
 void fn_802B1990(void **arg0) {
-    extern u8 lbl_80415FA4[20];
+    extern void * lbl_80415FA4[];
 
     *arg0 = lbl_80415FA4;
 }
@@ -528,7 +528,7 @@ void fn_802B1D70(void *arg0, void *arg1) {
 #pragma force_active reset
 
 void fn_802B1E40(void **arg0) {
-    extern u8 lbl_80415F90[20];
+    extern void * lbl_80415F90[];
 
     *arg0 = lbl_80415F90;
 }
@@ -673,3 +673,15 @@ s32 fn_802B2300(void) {
     return 0;
 }
 
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+void *lbl_80415F90[5] = {
+    0, 0, &fn_802B1E50, &fn_802B1E90,
+    &fn_802B1FC0
+};
+void *lbl_80415FA4[5] = {
+    0, 0, &fn_802B19A0, &fn_802B19E0,
+    &fn_802B1B10
+};
+#pragma pop

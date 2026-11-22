@@ -31,7 +31,7 @@ if(index<48)return (s16*)GetVariablePtr__Q44nw4r3snd6detail8SeqTrackFi(obj,index
 return 0;
 }
 #pragma cplusplus reset
-extern f32 lbl_805750C8, lbl_805750CC, lbl_805750D0, lbl_805750D4;
+
 extern u8 lbl_80570190;
 extern char lbl_8056F5B8[2], lbl_8056F5BC[2], lbl_8056F5C0[8], lbl_80415A08[];
 #pragma cplusplus on
@@ -1236,12 +1236,12 @@ case 0xd7: { s8 v; if(M2C_FIELD(seq,s16*,0x64)>=M2C_FIELD(seq,s16*,0x62)) v=(s8)
 case 0xc6: seq[0x71]=a; break;
 case 0xc7: seq[0x9]=a!=0; break;
 case 0xcf: seq[0x73]=a; break;
-case 0xca: M2C_FIELD(seq,f32*,0x3c)=(u8)a*lbl_805750C8; break;
-case 0xcb: M2C_FIELD(seq,f32*,0x40)=lbl_805750CC*(u8)a; break;
+case 0xca: M2C_FIELD(seq,f32*,0x3c)=(u8)a/128.0f; break;
+case 0xcb: M2C_FIELD(seq,f32*,0x40)=0.390625f*(u8)a; break;
 case 0xcc: seq[0x4c]=a; break;
 case 0xcd: seq[0x48]=a; break;
 case 0xe0: M2C_FIELD(seq,s32*,0x44)=a*5; break;
-case 0xe3: M2C_FIELD(seq,f32*,0x50)=a*lbl_805750D0; break;
+case 0xe3: M2C_FIELD(seq,f32*,0x50)=a/64.0f; break;
 case 0xd0: seq[0x74]=a; break;
 case 0xd1: seq[0x75]=a; break;
 case 0xd2: seq[0x76]=a; break;
@@ -1253,9 +1253,9 @@ case 0xc8: seq[0xa]=a!=0;ReleaseAllChannel__Q44nw4r3snd6detail8SeqTrackFi(obj,-1
 case 0xb2: seq[0xb]=a!=0;if(seq[0xb]){ReleaseAllChannel__Q44nw4r3snd6detail8SeqTrackFi(obj,-1);FreeAllChannel__Q44nw4r3snd6detail8SeqTrackFv(obj);} break;
 case 0xc9: {s32 key=seq[0x70];seq[0x2f]=1;seq[0x72]=a+key;} break;
 case 0xce: seq[0x2f]=a!=0; break;
-case 0xd8: M2C_FIELD(seq,f32*,0x80)=(a-64)*lbl_805750D0; break;
+case 0xd8: M2C_FIELD(seq,f32*,0x80)=(a-64)/64.0f; break;
 case 0xb4: seq[0x7e]=a; break;
-case 0xb5: M2C_FIELD(seq,f32*,0x84)=a/lbl_805750D4; break;
+case 0xb5: M2C_FIELD(seq,f32*,0x84)=a/127.0f; break;
 case 0xd9: seq[0x7b]=a; break;
 case 0xda: seq[0x7c]=a; break;
 case 0xde: seq[0x7d]=a; break;
@@ -2056,12 +2056,15 @@ void * fn_8029EFE0(void);
 #pragma cplusplus off
 void * fn_8029EFE0(void);
 #pragma cplusplus reset
+struct Timers {
+    u8 unk0;
+    u8 pad1[0x37];
+    AlarmOwner entries[4];
+};
+struct Timers lbl_8048BF30 = { 0 };
+u16 lbl_8048C208[16] = { 0 };
+
 void *fn_8029EFE0(void) {
-    struct Timers {
-        u8 unk0;
-        u8 pad1[0x37];
-        AlarmOwner entries[4];
-    };
     extern struct Timers lbl_8048BF30;
     extern s8 lbl_80570198;
     AlarmOwner *entry;

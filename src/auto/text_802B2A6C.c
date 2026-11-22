@@ -1,6 +1,8 @@
 /* Functions from 0x802B2A6C to 0x802B2E50, found by decomp-toolkit. */
 #include "common.h"
 
+M2C_UNK lbl_804A65A8[6] = { 0 };
+
 
 void *fn_802B2A70(void *arg0) {
     s32 OSDisableInterrupts();

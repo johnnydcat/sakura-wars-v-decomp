@@ -1,6 +1,20 @@
 /* Functions from 0x80325120 to 0x80326334, a part of text_80325114.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
+const f32 lbl_803D8428[] = { 0.0f };
+const f32 lbl_803D842C[] = { 1.0f };
+
+extern void *lbl_80423E60[2];
+extern void *lbl_80423E88[2];
+void *fn_80326030(void *arg0, s32 arg1);
+void *fn_80326180();
+void *lbl_80423E38[3] = { &lbl_80423E60, 0, &fn_80326030 };
+char lbl_80423E44[] = "nw4hbm::lyt::DrawInfo";
+void *lbl_80423E60[2] = { &lbl_80423E44, 0 };
+void *lbl_80423E68[3] = { &lbl_80423E88, 0, &fn_80326180 };
+char lbl_80423E74[] = "nw4hbm::lyt::Group";
+void *lbl_80423E88[2] = { &lbl_80423E74, 0 };
+
 void fn_80325CD0(const u64 *, const void *, s32 *);
 #pragma push
 #pragma dont_inline off
@@ -405,8 +419,8 @@ void fn_80325260(void *arg0, u8 arg1) {
 void fn_803252F0(QuadBuf *arg0, u8 arg1) {
     extern const f32 lbl_803D8428[];
     extern const f32 lbl_803D842C[];
-    extern s8 lbl_804E7390[];
-    extern Quad32 lbl_804E7398[];
+    static s8 lbl_804E7390[1];
+    static Quad32 lbl_804E7398[1];
     Quad32 *def;
     f32 v0, v1, v2, v3, v4, v5, v6, v7;
     s32 i;
@@ -671,7 +685,7 @@ void *fn_80325FB0(void *arg0) {
     M2C_UNK fn_80345F00(void *);
     extern const f32 lbl_803D8438[];
     extern const f32 lbl_803D843C[];
-    extern s32 lbl_80423E38[];
+    extern void *lbl_80423E38[];
 
     M2C_FIELD(arg0, void **, 0) = lbl_80423E38;
     M2C_FIELD(arg0, f32 *, 0x34) = lbl_803D8438[0];
@@ -713,7 +727,7 @@ static inline void PushBack80326(s32 list, void *node) { s32 sp8; int fn_803311B
 void *fn_80326070(void *arg0, void *arg1, void *arg2) {
 s32 MEMAllocFromAllocator(s32,s32);
 int fn_803311B0();
-extern u8 lbl_80423E68[];
+extern void *lbl_80423E68[];
 void *end;
 void *list;
 s32 offset;
@@ -754,7 +768,7 @@ return arg0;
 #pragma cplusplus reset
 #pragma opt_lifetimes off
 void *fn_80326180(struct { void *vtbl; u8 pad[8]; u32 size; void *head; } *arg0, s32 arg1) {
-    extern u8 lbl_80423E68[];
+    extern void *lbl_80423E68[];
     void fn_8000D810();
     M2C_UNK fn_803310D0(void *, s32);
     M2C_UNK MEMFreeToAllocator(s32, s32);
@@ -1171,4 +1185,5 @@ u64 fn_8032B1C0(void *arg0);
 
 s32 fn_8032B2A0(void *arg0);
 
-
+const f32 lbl_803D8438[] = { 0.0f };
+const f32 lbl_803D843C[] = { 1.0f };

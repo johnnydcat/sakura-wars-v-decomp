@@ -2618,7 +2618,7 @@ void fn_8039AAF8(void);
 #pragma cplusplus reset
 void fn_8039AAF8(void) {
     M2C_UNK fn_8037CF7C(s32, M2C_UNK);
-    extern u8 lbl_8056E008[720];
+    extern u8 lbl_8056E008[];
     extern u8 lbl_8056EAF0[720];
     extern s32 lbl_80570BB0;
     extern s32 lbl_80570BB4;
@@ -2655,7 +2655,7 @@ void fn_8039AB64(void) {
     void GXInvalidateVtxCache(void);
     void GXInvalidateTexAll(void);
     void GXSetTevKColor(s32, s32 *);
-    extern u8 lbl_8056E008[720];
+    extern u8 lbl_8056E008[];
     extern s32 lbl_8056FBE8;
     extern s32 lbl_8056FBEC;
     extern s32 lbl_8056FBF0;
@@ -2686,7 +2686,7 @@ void fn_8039ABF8(void);
 void fn_8039ABF8(void);
 #pragma cplusplus reset
 void fn_8039ABF8(void) {
-    extern u8 lbl_8056E008[720];
+    extern u8 lbl_8056E008[];
     void fn_80382D68(s32, s32);
     s32 fn_803A1930(void);
     extern void fn_803A1938(void);
@@ -2743,7 +2743,7 @@ void fn_8039ACBC(s32 arg0) {
     void fn_803A1824(void);
     s32 fn_803A0520(void);
     s32 fn_803A0560(void);
-    extern u8 lbl_8056E008[720];
+    extern u8 lbl_8056E008[];
     extern u8 lbl_8056EAF0[720];
     extern s32 lbl_80570BB4;
     s32 *q;
@@ -2781,7 +2781,7 @@ void fn_8039AD90(void);
 void fn_8039AD90(void);
 #pragma cplusplus reset
 void fn_8039AD90(void) {
-    extern u8 lbl_8056E008[720];
+    extern u8 lbl_8056E008[];
     void fn_80382D68(s32, s32);
     s32 *p = (s32 *) lbl_8056E008;
 
@@ -2801,7 +2801,7 @@ void * fn_8039ADC0(void);
 void * fn_8039ADC0(void);
 #pragma cplusplus reset
 void *fn_8039ADC0(void) {
-    extern u8 lbl_8056E008[720];
+    extern u8 lbl_8056E008[];
 
     return &lbl_8056E008;
 }
@@ -5031,3 +5031,8 @@ void * fn_803AF4B4(void *arg0, s32 arg1);
 #pragma use_lmw_stmw on
 void fn_803AF53C(void *arg0, const char *arg1, s32 *arg2);
 #pragma use_lmw_stmw reset
+
+#pragma push
+#pragma cplusplus off
+u8 lbl_8056E008[0x18] = {0};
+#pragma pop

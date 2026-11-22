@@ -456,6 +456,13 @@ typedef struct {
     StackBlock *top;
 } StackHeap;
 #include "stdarg.h"
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_805757B0 = 0.0f;
+const f32 lbl_805757B4 = 1.0f;
+#pragma pop
 #pragma function_align 4
 
 typedef struct {

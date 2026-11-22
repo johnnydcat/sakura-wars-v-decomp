@@ -1,5 +1,11 @@
 /* Functions from 0x802A6A80 to 0x802A7AC4, split off text_802A108C.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
+
+u8 lbl_8048C228[0x10] = { 0 };
+u8 lbl_8048C238[0x608] = { 0 };
+u8 lbl_8048C840[0x10] = { 0 };
+u8 lbl_8048C850[816] = { 0 };
+u8 lbl_8048CB80[0x155E0] = { 0 };
 typedef struct VoicePointer5ED0 { void *value; } VoicePointer5ED0;
 typedef struct VoiceValue5ED0 { s32 value; } VoiceValue5ED0;
 typedef struct VoiceParams2120 { s32 data[9]; } VoiceParams2120;
@@ -800,7 +806,7 @@ void fn_802A6B00(void **arg0) {
 }
 
 void *fn_802A6B50(void *arg0) {
-    extern u8 lbl_80415DA8[];
+    extern void * lbl_80415DA8[];
     M2C_UNK fn_8029C4B0(void *);
     M2C_UNK OSInitMutex(void *);
 
@@ -811,7 +817,7 @@ void *fn_802A6B50(void *arg0) {
 }
 
 void *fn_802A6BA0(struct { void *unk0; u8 pad[0x18]; u8 unk1C; } *arg0, s32 arg1) {
-    extern u8 lbl_80415DA8[];
+    extern void * lbl_80415DA8[];
     M2C_UNK fn_8029C780(void *);
     M2C_UNK fn_8029C4D0(void *, s32);
     M2C_UNK fn_8000D810(void *);
@@ -886,8 +892,8 @@ void fn_802A6D70(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 void *fn_802A6DE0(struct { s32 unk0; void *unk4; void *unk8; s32 unkC; void *unk10; void *unk14; s32 unk18; void *unk1C; void *unk20; s32 unk24; s32 unk28; f32 unk2C; f32 unk30; s32 unk34; f32 unk38; s32 unk3C; f32 unk40; f32 unk44; f32 unk48; f32 unk4C; f32 unk50; f32 unk54; f32 unk58; f32 unk5C; f32 unk60; } *arg0) {
-    extern const f32 lbl_80575140;
-    extern const f32 lbl_80575144;
+    
+    
     void *p4;
     void *p10;
     void *p1C;
@@ -906,20 +912,20 @@ void *fn_802A6DE0(struct { s32 unk0; void *unk4; void *unk8; s32 unkC; void *unk
     arg0->unk20 = p1C;
     arg0->unk24 = 1;
     arg0->unk28 = 0x7FFFFFFF;
-    arg0->unk2C = lbl_80575140;
-    arg0->unk30 = lbl_80575144;
+    arg0->unk2C = 1.0f;
+    arg0->unk30 = 0.0f;
     arg0->unk34 = 1;
-    arg0->unk38 = lbl_80575140;
+    arg0->unk38 = 1.0f;
     arg0->unk3C = 0;
-    arg0->unk40 = lbl_80575144;
-    arg0->unk54 = lbl_80575144;
-    arg0->unk44 = lbl_80575140;
-    arg0->unk48 = lbl_80575140;
-    arg0->unk4C = lbl_80575140;
-    arg0->unk50 = lbl_80575140;
-    arg0->unk58 = lbl_80575144;
-    arg0->unk5C = lbl_80575144;
-    arg0->unk60 = lbl_80575144;
+    arg0->unk40 = 0.0f;
+    arg0->unk54 = 0.0f;
+    arg0->unk44 = 1.0f;
+    arg0->unk48 = 1.0f;
+    arg0->unk4C = 1.0f;
+    arg0->unk50 = 1.0f;
+    arg0->unk58 = 0.0f;
+    arg0->unk5C = 0.0f;
+    arg0->unk60 = 0.0f;
 }
 
 void fn_802A6E70(void *arg0) {
@@ -1325,3 +1331,29 @@ void fn_802A7A50(void) {
     }
 }
 
+/* ---- was auto/text_802A7AD0.c ---- */
+
+#pragma push
+#pragma pool_data off
+void fn_802A7AD0(void) {
+    M2C_UNK __register_global_object(void *, void *, void *);
+    M2C_UNK fn_802AC5A0(void *);
+    M2C_UNK fn_802AC5C0();
+    extern u8 lbl_8048C840[16];
+    extern u8 lbl_8048C850[816];
+    fn_802AC5A0(lbl_8048C850);
+    __register_global_object(lbl_8048C850, fn_802AC5C0, lbl_8048C840);
+}
+#pragma pop
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B31B0)(void) = fn_802A7AD0;
+#pragma force_active reset
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+void *lbl_80415DA8[4] = {
+    0, 0, &fn_802A6BA0, &fn_802A6C20
+};
+char lbl_80415DB8[70] = "<< NW4R    - SND \tfinal   build: Jun  9 2009 03:24:56 (0x4302_145) >>";
+#pragma pop

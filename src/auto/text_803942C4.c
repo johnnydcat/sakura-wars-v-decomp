@@ -619,14 +619,14 @@ extern f32 lbl_8056FBB4;
 extern f32 lbl_8056FBC0;
 extern f32 lbl_80570B84;
 extern f32 lbl_80570B88;
-extern f32 lbl_805759B0;
-extern f32 lbl_805759B4, lbl_805759B8, lbl_805759BC, lbl_805759C0, lbl_805759C4;
+extern const f32 lbl_805759B0;
+extern const f32 lbl_805759B4, lbl_805759B8, lbl_805759BC, lbl_805759C0, lbl_805759C4;
 extern f32 lbl_8056FBB8, lbl_8056FBBC, lbl_8056FBC4, lbl_8056FBC8;
 extern f32 lbl_8056DEF0[16], lbl_8056DF30[16];
 extern u8 lbl_80570B6C;
-extern f32 lbl_805759C8;
-extern f32 lbl_805759CC;
-extern f32 lbl_805759D0;
+extern const f32 lbl_805759C8;
+extern const f32 lbl_805759CC;
+extern const f32 lbl_805759D0[2];
 
 typedef struct {
     s32 a;
@@ -2152,11 +2152,12 @@ void fn_80394EDC(s32 count, s32 *values, u32 *flags) {
 
 #pragma dont_inline off
 
+s32 lbl_80439BF8[4] = { 1, 1, 1, 1 };
+
 #pragma cplusplus off
 void fn_80394FE8(s32 arg0, s32 arg1);
 #pragma cplusplus reset
 void fn_80394FE8(s32 arg0, s32 arg1) {
-    extern s32 lbl_80439BF8[128];
     lbl_80439BF8[arg0] = arg1;
 }
 
@@ -2201,7 +2202,7 @@ void fn_80395050(f32 *arg0, f32 *arg1) {
     f32 k;
 
     fn_8039E5C8(arg0, lbl_80570B74, arg1);
-    if (lbl_805759B0 == arg0[2] || lbl_805759C8 == arg0[2] || lbl_805759CC == arg0[2] || lbl_805759D0 == arg0[2]) {
+    if (lbl_805759B0 == arg0[2] || lbl_805759C8 == arg0[2] || lbl_805759CC == arg0[2] || lbl_805759D0[0] == arg0[2]) {
         arg0[2] = lbl_8056FBC0;
         return;
     }
@@ -4859,3 +4860,17 @@ void * fn_803AF4B4(void *arg0, s32 arg1);
 #pragma use_lmw_stmw on
 void fn_803AF53C(void *arg0, const char *arg1, s32 *arg2);
 #pragma use_lmw_stmw reset
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_805759B0 = 0.0f;
+const f32 lbl_805759B4 = 0.5f;
+const f32 lbl_805759B8 = 2.0f;
+const f32 lbl_805759BC = 57.2957764f;
+const f32 lbl_805759C0 = 47.0f;
+const f32 lbl_805759C4 = 1.0f;
+const f32 lbl_805759C8 = -10.1000004f;
+const f32 lbl_805759CC = -100.0f;
+const f32 lbl_805759D0[2] = { -200.0f, 0.0f };
+#pragma pop

@@ -5,7 +5,7 @@
 struct Pooled8032CCC4 { virtual ~Pooled8032CCC4(); };
 extern "C" void MEMFreeToAllocator(void *, void *);
 extern "C" void *lbl_804E73B8[];
-extern "C" u8 lbl_80424174[];
+extern "C" void * lbl_80424174[];
 extern "C" void fn_80325210(void *);
 extern "C" void fn_803250B0(void *);
 extern "C" void fn_80215728(void *, void (*)(void *), s32, s32);
@@ -407,7 +407,14 @@ struct TextureFlipInfo {
     u8 idx[2];
 };
 
-extern "C" TextureFlipInfo lbl_80424138[6];
+extern "C" TextureFlipInfo lbl_80424138[6] = {
+    { { { 0, 0 }, { 1, 0 }, { 0, 1 }, { 1, 1 } }, { 0, 1 } },
+    { { { 1, 0 }, { 0, 0 }, { 1, 1 }, { 0, 1 } }, { 0, 1 } },
+    { { { 0, 1 }, { 1, 1 }, { 0, 0 }, { 1, 0 } }, { 0, 1 } },
+    { { { 0, 1 }, { 0, 0 }, { 1, 1 }, { 1, 0 } }, { 1, 0 } },
+    { { { 1, 1 }, { 0, 1 }, { 1, 0 }, { 0, 0 } }, { 0, 1 } },
+    { { { 1, 0 }, { 1, 1 }, { 0, 0 }, { 0, 1 } }, { 1, 0 } }
+};
 namespace {
 
 TextureFlipInfo &GetTexutreFlipInfo(u8 flipType) {
@@ -670,3 +677,44 @@ void *fn_8032F1A0(void) {
     return &lbl_804E73D8;
 }
 
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+extern void fn_8032E330();
+extern void fn_8032DC60();
+extern void fn_8032D680();
+extern unsigned char __RTTI__Q36nw4hbm3lyt4Pane[];
+extern unsigned char __RTTI__Q46nw4hbm3lyt6detail8PaneBase[];
+extern void fn_8032A670();
+extern void fn_8032A6A0();
+extern void fn_8032A6F0();
+extern void fn_8032A860();
+extern void fn_8032AB60();
+extern void fn_8032AC70();
+extern void fn_8032ADC0();
+extern void fn_8032ADE0();
+extern void fn_8032AE70();
+extern void fn_8032B0B0();
+extern void fn_8032B2A0();
+extern char lbl_804241F0[20];
+extern void *lbl_80424204[5];
+extern void *lbl_80424218[2];
+void *lbl_80424174[31] = {
+    &lbl_80424218, 0, &fn_8032CEE0, &fn_8032F1A0,
+    &fn_8032A860, &fn_8032AB60, &fn_8032D310, &fn_8032AC70,
+    &fn_8032D450, &fn_8032D280, &fn_8032D2A0, &fn_8032A670,
+    &fn_8032A6A0, &fn_8032D2D0, &fn_8032D2F0, &fn_8032A6F0,
+    &fn_8032D030, &fn_8032ADC0, &fn_8032ADE0, &fn_8032AE70,
+    &fn_8032D4E0, &fn_8032D130, &fn_8032D1E0, &fn_8032B2A0,
+    &fn_8032B0B0, &fn_8032F190, &fn_8032F160, &fn_8032D570,
+    &fn_8032D680, &fn_8032DC60, &fn_8032E330
+};
+char lbl_804241F0[20] = "nw4hbm::lyt::Window";
+void *lbl_80424204[5] = {
+    &__RTTI__Q46nw4hbm3lyt6detail8PaneBase, 0, &__RTTI__Q36nw4hbm3lyt4Pane, 0,
+    0
+};
+void *lbl_80424218[2] = {
+    &lbl_804241F0, &lbl_80424204
+};
+#pragma pop

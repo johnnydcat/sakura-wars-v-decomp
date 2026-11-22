@@ -95,7 +95,7 @@ void fn_802B0320(void *arg0, void *arg1) {
 
 s32 fn_802B03B0(const WsdReader *arg0, u8 *arg1, s32 arg2) {
     void *fn_802AFB70(u8, s32, void *);
-    extern const f32 lbl_805751E8;
+    
     u8 *ref;
     u8 *info;
 
@@ -119,7 +119,7 @@ s32 fn_802B03B0(const WsdReader *arg0, u8 *arg1, s32 arg2) {
         arg1[8] = 0;
         arg1[9] = 0x7F;
     } else {
-        M2C_FIELD(arg1, f32 *, 0) = lbl_805751E8;
+        M2C_FIELD(arg1, f32 *, 0) = 1.0f;
         arg1[4] = 0x40;
         arg1[5] = 0;
         arg1[6] = 0;
@@ -133,7 +133,7 @@ s32 fn_802B03B0(const WsdReader *arg0, u8 *arg1, s32 arg2) {
 #pragma cplusplus on
 extern "C" s32 fn_802B04D0(const WsdReader *arg0,WsdNoteInfo *arg1,s32 arg2,s32 arg3) {
 void *fn_802AFB70(u8,s32,void *);
-extern const f32 lbl_805751E8;
+
 s32 index=arg3;
 const WsdReader *self=arg0;
 WsdHeader *header;
@@ -160,7 +160,7 @@ arg1->unk10=M2C_FIELD(c,f32 *,16);
 } else {
 arg1->unkA=0x40;
 arg1->unkB=0;
-arg1->unk10=lbl_805751E8;
+arg1->unk10=1.0f;
 }
 return 1;
 }

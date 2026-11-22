@@ -5965,7 +5965,7 @@ f32 fn_803AED40(void *arg0) {
     f64 fn_8021DA4C(u8 *);
     void fn_803AEE30(void *);
     extern u8 *lbl_8056FC10;
-    extern const f32 lbl_80575C50;
+    
     u8 *rep;
     u8 *str;
     u32 type;
@@ -5987,7 +5987,7 @@ f32 fn_803AED40(void *arg0) {
         }
         return fn_8021DA4C(str);
     }
-    return lbl_80575C50;
+    return 0.0f;
 }
 
 #pragma push
@@ -6423,3 +6423,44 @@ void fn_803AF53C(void *arg0, const char *arg1, s32 *arg2) {
     node[1] = (s32)rep;
 }
 #pragma use_lmw_stmw reset
+
+/* ---- was auto/text_803AF6FC.c ---- */
+
+void fn_803AF6FC(void) {
+    M2C_UNK __register_global_object(void *, void *, void *);
+    unsigned long strlen(const char *);
+    s32 fn_803ACD98(void *, const char *, s32, M2C_UNK);
+    void fn_8006CC90();
+    extern const char lbl_803DBE28[];
+    extern u8 lbl_8056EB90[];
+    extern u8 lbl_8056EB9C[];
+    s32 *self = (s32 *)lbl_8056EB9C;
+    const char *str = lbl_803DBE28 + 0xD;
+    u32 flag;
+    s32 len;
+    s32 res;
+    s32 ret;
+
+    flag = str != 0;
+    if (flag != 0) {
+        flag = *str != 0;
+    }
+    if (flag != 0) {
+        len = strlen(str);
+        if (str == 0 || len <= 0) {
+            res = 0;
+        } else {
+            res = fn_803ACD98(self, str, len, 0);
+        }
+        ret = res;
+    } else {
+        ret = 0;
+    }
+    self[0] = ret;
+    self[1] = 0;
+    self[2] = 2;
+    __register_global_object(lbl_8056EB9C, fn_8006CC90, lbl_8056EB90);
+}
+#pragma force_active on
+__declspec(section ".ctors") void (*const lbl_803B31F0)(void) = fn_803AF6FC;
+#pragma force_active reset
