@@ -1,4 +1,6 @@
-/* Functions from 0x802B231C to 0x802B2420, found by decomp-toolkit. */
+/* nw4r::ut::FileStream (ut_FileStream.cpp): FilePosition::Skip/Append and FileStream::typeInfo (derived from
+   IOStream::typeInfo, lbl_805701E8), set by the file's static initialiser (the former auto/text_802B2420.c, merged:
+   a static initialiser is the last function of its file). */
 #include "common.h"
 
 static inline s64 clamp64(s64 value, s64 min, s64 max) {
@@ -33,3 +35,13 @@ void fn_802B2390(void *arg0, s32 arg1, u32 arg2) {
     }
 }
 
+extern s32 lbl_805701E8; /* IOStream::typeInfo */
+void *typeInfo__Q34nw4r2ut10FileStream; /* FileStream::typeInfo (.sbss) */
+
+void fn_802B2420(void) {
+    typeInfo__Q34nw4r2ut10FileStream = &lbl_805701E8;
+}
+
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B31C0)(void) = (void (*)(void))fn_802B2420;
+#pragma force_active reset

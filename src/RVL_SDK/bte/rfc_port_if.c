@@ -46,7 +46,7 @@
  */
 
 // .bss
-extern tRFC_CB rfc_cb; /* the game's rfc_cb lies outside this file's split */
+tRFC_CB rfc_cb; /* the RFCOMM control block (.bss) */
 
 /*******************************************************************************
  * functions

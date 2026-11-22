@@ -671,9 +671,9 @@ extern "C" void fn_8032F190(VObj8032 *arg0) {
 }
 #pragma cplusplus reset
 
-void *fn_8032F1A0(void) {
-    extern u8 lbl_804E73D8[720];
+void *lbl_804E73D8[1]; /* Window::typeInfo (.bss), set by the static initialiser at the end of the file */
 
+void *fn_8032F1A0(void) {
     return &lbl_804E73D8;
 }
 
@@ -717,4 +717,17 @@ void *lbl_80424204[5] = {
 void *lbl_80424218[2] = {
     &lbl_804241F0, &lbl_80424204
 };
+#pragma pop
+
+/* ---- the former auto/text_8032F1B0.c: this file's static initialiser (.ctors), the last function of the file:
+   Window::typeInfo = RuntimeTypeInfo(&Pane::typeInfo). */
+#pragma push
+#pragma cplusplus off
+void fn_8032F1B0(void) {
+    extern void *lbl_804E73C0[1]; /* Pane::typeInfo */
+    lbl_804E73D8[0] = lbl_804E73C0;
+}
+
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B31E0)(void) = (void (*)(void))fn_8032F1B0;
 #pragma pop

@@ -1981,8 +1981,9 @@ s32 fn_802D33D0(void);
 
 void WUD_DEBUGPrint(s32 arg0, ...);
 
-/* ai.c data. The version string's pointer (__AIVersion, lbl_8056F688) is in auto_data/sdata_8056F638.c. */
+/* ai.c data: the version string and its pointer __AIVersion (lbl_8056F688, .sdata) */
 char lbl_8041A598[] = "<< RVL_SDK - AI \trelease build: Feb 27 2009 10:01:30 (0x4302_145) >>";
+char *lbl_8056F688 = lbl_8041A598;
 
 /* .sbss, tentative definitions: mwcc emits them in reverse order (0x805703D8 first); the OSTime values
    (0x805703E0-0x80570404) are read and written as two words each */
@@ -2052,7 +2053,6 @@ s32 fn_802D3580(void) {
 
 #pragma optimization_level 3
 void fn_802D3590(u32 arg0) {
-    extern s32 lbl_8056F688;
     M2C_UNK OSRegisterVersion(s32);
     M2C_UNK __OSSetInterruptHandler(M2C_UNK, void *);
     M2C_UNK __OSUnmaskInterrupts(M2C_UNK);
@@ -2064,7 +2064,7 @@ void fn_802D3590(u32 arg0) {
     s32 level;
 
     if (lbl_805703D8 != 1) {
-        OSRegisterVersion(lbl_8056F688);
+        OSRegisterVersion((s32)lbl_8056F688);
         ticks = *(u32 *)0x800000F8 / 4 / 125000;
         lbl_80570404 = ticks * 0x7B24 / 8000;
         lbl_80570400 = 0;

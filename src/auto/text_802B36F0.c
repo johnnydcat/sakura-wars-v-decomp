@@ -1,5 +1,13 @@
 /* Functions from 0x802B36F0 to 0x802B89D8, split off text_802B2E5C.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
+/* TextWriterBase<char>/<wchar_t> statics (.sbss, in definition order): mFormatBuffer, mDefaultTagProcessor (a
+   TagProcessorBase: its vtable pointer) for each character type, then the static initialiser's two guard flags. */
+void *lbl_80570218 = 0;
+s32 lbl_8057021C = 0;
+void *lbl_80570220 = 0;
+s32 lbl_80570224 = 0;
+s8 lbl_80570228 = 0;
+s8 lbl_80570229 = 0;
 /* nothing in the game calls most of these (nw4r::ut::TextWriterBase<char>/<wchar_t> instantiations), but the game
    kept them: keep them from being dead-stripped */
 #pragma force_active on

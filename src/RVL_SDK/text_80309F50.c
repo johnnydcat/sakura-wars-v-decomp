@@ -1014,9 +1014,8 @@ void __DVDShowFatalMessage(void) {
     M2C_UNK OSSetFontEncode(M2C_UNK);
     u8 SCGetLanguage();
     s8 fn_80359300();
-    extern const Color lbl_805753D8;
     Color bg = {0, 0, 0, 0};
-    Color fg = lbl_805753D8;
+    Color fg = {0xFF, 0xFF, 0xFF, 0}; /* its initialiser is the file's .sdata2 (lbl_805753D8) */
     const char *const *msgs;
     const char *msg;
 

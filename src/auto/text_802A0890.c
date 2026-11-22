@@ -12,11 +12,11 @@ static inline void ClearWords8029F3C0(s32 *p) {
  }
 }
 static inline void InitMemberA0890(void *p) {
- extern u8 lbl_80415D10[];
+ extern void *lbl_80415D10[];
  M2C_FIELD(p,s32 *,4)=0;
  M2C_FIELD(p,s32 *,8)=0;
  M2C_FIELD(p,u8 *,12)=0;
- M2C_FIELD(p,u8 **,0)=lbl_80415D10;
+ M2C_FIELD(p,u8 **,0)=((u8 *)lbl_80415D10);
  M2C_FIELD(p,s32 *,16)=0;
  M2C_FIELD(p,s32 *,20)=0;
  M2C_FIELD(p,s32 *,28)=0;
@@ -1232,12 +1232,12 @@ void * fn_802A0890(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset
 void *fn_802A0890(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK __ct__Q44nw4r3snd6detail10BasicSoundFii(void *, s32, s32);
-    extern u8 lbl_80415CD8[];
+    extern void *lbl_80415CD8[];
     M2C_UNK fn_8029F3C0(void *);
-    extern u8 lbl_80415D10[];
+    extern void *lbl_80415D10[];
 
     __ct__Q44nw4r3snd6detail10BasicSoundFii(arg0, arg2, arg3);
-    M2C_FIELD(arg0, u8 **, 0) = lbl_80415CD8;
+    M2C_FIELD(arg0, u8 **, 0) = ((u8 *)lbl_80415CD8);
     fn_8029F3C0((u8 *) arg0 + 0x110);
     M2C_FIELD(arg0, volatile u8 *, 0x288) = 0;
     M2C_FIELD(arg0, volatile u8 *, 0x289) = 0;
@@ -1248,7 +1248,7 @@ void *fn_802A0890(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(arg0, s32 *, 0x494) = 0;
     M2C_FIELD(arg0, s32 *, 0x498) = 0;
     M2C_FIELD(arg0, volatile u8 *, 0x49C) = 0;
-    M2C_FIELD(arg0, u8 **, 0x490) = lbl_80415D10;
+    M2C_FIELD(arg0, u8 **, 0x490) = ((u8 *)lbl_80415D10);
     M2C_FIELD(arg0, s32 *, 0x4A0) = 0;
     M2C_FIELD(arg0, s32 *, 0x4A4) = 0;
     M2C_FIELD(arg0, s32 *, 0x4AC) = 0;
@@ -1558,10 +1558,40 @@ u8 fn_802A1060(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x289);
 }
 
+/* SeqSound::typeInfo (.sbss), set by the static initialiser at the end of the file */
+void *lbl_805701A0;
+
 #pragma cplusplus off
-M2C_UNK * fn_802A1070(void);
+void * fn_802A1070(void);
 #pragma cplusplus reset
-M2C_UNK *fn_802A1070(void) {
-    extern M2C_UNK lbl_805701A0;
+void *fn_802A1070(void) {
     return &lbl_805701A0;
 }
+
+/* SeqSound's vtables (.data, moved from the data-only auto_data/data_80415C24.c) */
+#pragma push
+#pragma cplusplus off
+extern void UpdateMoveValue__Q44nw4r3snd6detail10BasicSoundFv();
+extern void UpdateParam__Q44nw4r3snd6detail10BasicSoundFv();
+void *lbl_80415CD8[14] = {
+    0, 0, (void *)&fn_802A1070, (void *)&fn_802A0D20,
+    (void *)&fn_802A0C40, (void *)&fn_802A1060, (void *)&fn_802A0EB0, (void *)&fn_802A0ED0,
+    (void *)&fn_802A0990, (void *)&fn_802A1040, (void *)&fn_802A1050, (void *)&fn_802A0DC0,
+    (void *)&UpdateMoveValue__Q44nw4r3snd6detail10BasicSoundFv, (void *)&UpdateParam__Q44nw4r3snd6detail10BasicSoundFv
+};
+void *lbl_80415D10[6] = {
+    0, 0, (void *)&fn_802A0930, (void *)&fn_802A0EE0,
+    (void *)&fn_802A0FE0, (void *)&fn_802A1010
+};
+#pragma pop
+
+/* ---- the former auto/text_802A1080.c: this file's static initialiser (.ctors), the last function of the file:
+   SeqSound::typeInfo = RuntimeTypeInfo(&BasicSound::typeInfo). */
+void fn_802A1080(void) {
+    extern s32 lbl_80570178; /* BasicSound::typeInfo */
+    lbl_805701A0 = &lbl_80570178;
+}
+
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B31AC)(void) = (void (*)(void))fn_802A1080;
+#pragma force_active reset

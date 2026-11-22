@@ -116,7 +116,7 @@ extern void hcisu_h2_send_msg(tHCISU_H2_CB *p_cb, HC_BT_HDR *p_msg);
  * variables
  */
 
-// .rodata
+// .rodata (defined after the functions, at the end of the file)
 extern const tHCI_IF hcisu_h2;
 
 // .bss
@@ -488,3 +488,12 @@ unk_t hcisu_h2_handle_event(UINT16 len)
 
 	return 0;
 }
+
+// .rodata
+const tHCI_IF hcisu_h2 = {
+	hcisu_h2_init,
+	hcisu_h2_open,
+	hcisu_h2_close,
+	hcisu_h2_send,
+	hcisu_h2_handle_event
+};

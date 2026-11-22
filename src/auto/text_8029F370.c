@@ -1,4 +1,4 @@
-/* Functions from 0x8029F3C0 to 0x802A0888, a part of text_80299FCC.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x8029F370 to 0x8029F3BC, a part of text_8029D120.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 M2C_UNK fn_802B1960(s32, s32); /* C linkage for the C++ code below too */
 M2C_UNK Stop__Q44nw4r3snd6detail5VoiceFv(s32); /* C linkage: the game calls these symbols by these names */
@@ -31,7 +31,7 @@ if(index<48)return (s16*)GetVariablePtr__Q44nw4r3snd6detail8SeqTrackFi(obj,index
 return 0;
 }
 #pragma cplusplus reset
-extern f32 lbl_805750C8, lbl_805750CC, lbl_805750D0, lbl_805750D4;
+
 extern u8 lbl_80570190;
 extern char lbl_8056F5B8[2], lbl_8056F5BC[2], lbl_8056F5C0[8], lbl_80415A08[];
 #pragma cplusplus on
@@ -922,50 +922,137 @@ extern "C" void fn_8029C9F0(GroupList *arg0,s32 arg1);
 #pragma cplusplus reset
 #pragma pop
 #pragma opt_loop_invariants reset
+#pragma cplusplus off
+s32 fn_8029CC20(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+#pragma cplusplus reset
 s32 fn_8029CC20(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma opt_strength_reduction reset
+#pragma cplusplus off
+void fn_8029CD70(void **arg0, u32 arg1, s32 arg2);
+#pragma cplusplus reset
 void fn_8029CD70(void **arg0, u32 arg1, s32 arg2);
 
+#pragma cplusplus off
+s32 fn_8029CE00(s32 arg0);
+#pragma cplusplus reset
 s32 fn_8029CE00(s32 arg0);
 
+#pragma cplusplus off
+void * fn_8029CE60(s32 arg0);
+#pragma cplusplus reset
 void * fn_8029CE60(s32 arg0);
 
+#pragma cplusplus off
+void fn_8029CEC0(s32 arg0, void *arg1);
+#pragma cplusplus reset
 void fn_8029CEC0(s32 arg0, void *arg1);
 
+#pragma cplusplus off
+void fn_8029CF10(void *arg0);
+#pragma cplusplus reset
 void fn_8029CF10(void *arg0);
 
+#pragma cplusplus off
+void fn_8029CF40(void *arg0);
+#pragma cplusplus reset
 void fn_8029CF40(void *arg0);
 
+#pragma cplusplus off
+void fn_8029CF60(void *arg0, s32 arg1);
+#pragma cplusplus reset
 void fn_8029CF60(void *arg0, s32 arg1);
 
 #pragma push
 #pragma global_optimizer on
+#pragma cplusplus off
+f32 fn_8029D000(Arg8029D000 arg0);
+#pragma cplusplus reset
 f32 fn_8029D000(Arg8029D000 arg0);
 #pragma pop
+#pragma cplusplus off
+void fn_8029D120(void);
+#pragma cplusplus reset
+#pragma cplusplus off
+void fn_8029D120(void);
+#pragma cplusplus reset
 void fn_8029D120(void);
 
 #pragma cplusplus on
 extern "C" M2C_UNK fn_8029D130(s32 arg0);
 #pragma cplusplus reset
+#pragma cplusplus off
+void fn_8029D140(s32 arg0);
+#pragma cplusplus reset
+#pragma cplusplus off
+void fn_8029D140(s32 arg0);
+#pragma cplusplus reset
 void fn_8029D140(s32 arg0);
 
+#pragma cplusplus off
+void fn_8029D150(void);
+#pragma cplusplus reset
+#pragma cplusplus off
+void fn_8029D150(void);
+#pragma cplusplus reset
 void fn_8029D150(void);
 
+#pragma cplusplus off
+u8 fn_8029D160(void *arg0);
+#pragma cplusplus reset
+#pragma cplusplus off
+u8 fn_8029D160(void *arg0);
+#pragma cplusplus reset
 u8 fn_8029D160(void *arg0);
 
+#pragma cplusplus off
+u8 fn_8029D170(void *arg0);
+#pragma cplusplus reset
+#pragma cplusplus off
+u8 fn_8029D170(void *arg0);
+#pragma cplusplus reset
 u8 fn_8029D170(void *arg0);
 
+#pragma cplusplus off
+u8 fn_8029D180(void *arg0);
+#pragma cplusplus reset
+#pragma cplusplus off
+u8 fn_8029D180(void *arg0);
+#pragma cplusplus reset
 u8 fn_8029D180(void *arg0);
 
 #pragma dont_inline on
+#pragma cplusplus off
+void fn_8029D190(s32 arg0);
+#pragma cplusplus reset
+#pragma cplusplus off
+void fn_8029D190(s32 arg0);
+#pragma cplusplus reset
 void fn_8029D190(s32 arg0);
 #pragma dont_inline off
 
+#pragma cplusplus off
+void fn_8029D1A0(s32 arg0);
+#pragma cplusplus reset
+#pragma cplusplus off
+void fn_8029D1A0(s32 arg0);
+#pragma cplusplus reset
 void fn_8029D1A0(s32 arg0);
 
 #pragma dont_inline on
+#pragma cplusplus off
+void fn_8029D1B0(s32 arg0);
+#pragma cplusplus reset
+#pragma cplusplus off
+void fn_8029D1B0(s32 arg0);
+#pragma cplusplus reset
 void fn_8029D1B0(s32 arg0);
 
+#pragma cplusplus off
+void fn_8029D1C0(s32 arg0);
+#pragma cplusplus reset
+#pragma cplusplus off
+void fn_8029D1C0(s32 arg0);
+#pragma cplusplus reset
 void fn_8029D1C0(s32 arg0);
 
 s32 fn_8029E1F0(s32, u8 **, void *, void *, s32);
@@ -994,61 +1081,187 @@ extern "C" void fn_8029D860(void *arg0, void *obj, u32 cmd, s32 a, s32 value);
 #pragma global_optimizer reset
 #pragma cplusplus reset
 #pragma dont_inline on
+#pragma cplusplus off
+void fn_8029E1D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+#pragma cplusplus reset
+#pragma cplusplus off
+void fn_8029E1D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+#pragma cplusplus reset
 void fn_8029E1D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 
 #pragma push
 #pragma opt_propagation off
+#pragma cplusplus off
+s32 fn_8029E1F0(s32 arg0, u8 **arg1, void *arg2, void *arg3, s32 arg4);
+#pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_8029E1F0(s32 arg0, u8 **arg1, void *arg2, void *arg3, s32 arg4);
+#pragma cplusplus reset
 s32 fn_8029E1F0(s32 arg0, u8 **arg1, void *arg2, void *arg3, s32 arg4);
 #pragma pop
 
+#pragma cplusplus off
+s32 fn_8029E360(s32 arg0, s32 arg1, s32 *arg2);
+#pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_8029E360(s32 arg0, s32 arg1, s32 *arg2);
+#pragma cplusplus reset
 s32 fn_8029E360(s32 arg0, s32 arg1, s32 *arg2);
 
+#pragma cplusplus off
+void * fn_8029E3A0(void *arg0);
+#pragma cplusplus reset
+#pragma cplusplus off
+void * fn_8029E3A0(void *arg0);
+#pragma cplusplus reset
 void * fn_8029E3A0(void *arg0);
 
 #pragma dont_inline off
 
+#pragma cplusplus off
+void fn_8029E3E0(void *arg0, s32 arg1);
+#pragma cplusplus reset
+#pragma cplusplus off
+void fn_8029E3E0(void *arg0, s32 arg1);
+#pragma cplusplus reset
 void fn_8029E3E0(void *arg0, s32 arg1);
 
+#pragma cplusplus off
+void * fn_8029E400(void *arg0, s32 arg1);
+#pragma cplusplus reset
+#pragma cplusplus off
+void * fn_8029E400(void *arg0, s32 arg1);
+#pragma cplusplus reset
 void * fn_8029E400(void *arg0, s32 arg1);
 
 #pragma dont_inline on
+#pragma cplusplus off
+void fn_8029E460(void *arg0, s32 arg1);
+#pragma cplusplus reset
+#pragma cplusplus off
+void fn_8029E460(void *arg0, s32 arg1);
+#pragma cplusplus reset
 void fn_8029E460(void *arg0, s32 arg1);
 
 #pragma cplusplus on
 extern "C" void fn_8029E4D0(s32 arg0, FxObj *arg1);
 #pragma cplusplus off
 
+#pragma cplusplus off
+void fn_8029E540(s32 arg0, s32 arg1, s32 arg2);
+#pragma cplusplus reset
+#pragma cplusplus off
+void fn_8029E540(s32 arg0, s32 arg1, s32 arg2);
+#pragma cplusplus reset
 void fn_8029E540(s32 arg0, s32 arg1, s32 arg2);
 
+#pragma cplusplus off
+void fn_8029E550(s32 arg0);
+#pragma cplusplus reset
+#pragma cplusplus off
+void fn_8029E550(s32 arg0);
+#pragma cplusplus reset
 void fn_8029E550(s32 arg0);
 
 #pragma dont_inline off
 
+#pragma cplusplus off
+void * fn_8029E560(void *arg0, s32 arg1);
+#pragma cplusplus reset
+#pragma cplusplus off
+void * fn_8029E560(void *arg0, s32 arg1);
+#pragma cplusplus reset
 void * fn_8029E560(void *arg0, s32 arg1);
 
+#pragma cplusplus off
+void fn_8029E5A0(void *arg0);
+#pragma cplusplus reset
+#pragma cplusplus off
+void fn_8029E5A0(void *arg0);
+#pragma cplusplus reset
 void fn_8029E5A0(void *arg0);
 
 #pragma push
 #pragma dont_inline on
+#pragma cplusplus off
+void * fn_8029E5D0(void *arg0, s32 arg1);
+#pragma cplusplus reset
+#pragma cplusplus off
+void * fn_8029E5D0(void *arg0, s32 arg1);
+#pragma cplusplus reset
 void * fn_8029E5D0(void *arg0, s32 arg1);
 #pragma pop
+#pragma cplusplus off
+s32 fn_8029E6A0(void *arg0, s32 arg1, s32 arg2);
+#pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_8029E6A0(void *arg0, s32 arg1, s32 arg2);
+#pragma cplusplus reset
 s32 fn_8029E6A0(void *arg0, s32 arg1, s32 arg2);
 
+#pragma cplusplus off
+s32 fn_8029E6D0(void *arg0, s32 arg1);
+#pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_8029E6D0(void *arg0, s32 arg1);
+#pragma cplusplus reset
 s32 fn_8029E6D0(void *arg0, s32 arg1);
 
 #pragma dont_inline on
+#pragma cplusplus off
+void fn_8029E700(void *arg0);
+#pragma cplusplus reset
+#pragma cplusplus off
+void fn_8029E700(void *arg0);
+#pragma cplusplus reset
 void fn_8029E700(void *arg0);
 
+#pragma cplusplus off
+s32 fn_8029E790(void *arg0);
+#pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_8029E790(void *arg0);
+#pragma cplusplus reset
 s32 fn_8029E790(void *arg0);
 
+#pragma cplusplus off
+void fn_8029E7A0(void *arg0, s32 arg1);
+#pragma cplusplus reset
+#pragma cplusplus off
+void fn_8029E7A0(void *arg0, s32 arg1);
+#pragma cplusplus reset
 void fn_8029E7A0(void *arg0, s32 arg1);
 
+#pragma cplusplus off
+void fn_8029E7B0(void *arg0);
+#pragma cplusplus reset
+#pragma cplusplus off
+void fn_8029E7B0(void *arg0);
+#pragma cplusplus reset
 void fn_8029E7B0(void *arg0);
 
+#pragma cplusplus off
+AlarmOwner * fn_8029E7C0(AlarmOwner *arg0);
+#pragma cplusplus reset
+#pragma cplusplus off
+AlarmOwner * fn_8029E7C0(AlarmOwner *arg0);
+#pragma cplusplus reset
 AlarmOwner * fn_8029E7C0(AlarmOwner *arg0);
 
+#pragma cplusplus off
+void fn_8029E840(void *arg0);
+#pragma cplusplus reset
+#pragma cplusplus off
+void fn_8029E840(void *arg0);
+#pragma cplusplus reset
 void fn_8029E840(void *arg0);
 
+#pragma cplusplus off
+void fn_8029E880(void *arg0, s32 arg1);
+#pragma cplusplus reset
+#pragma cplusplus off
+void fn_8029E880(void *arg0, s32 arg1);
+#pragma cplusplus reset
 void fn_8029E880(void *arg0, s32 arg1);
 
 void OSCancelAlarm(void *);
@@ -1080,47 +1293,623 @@ static inline void AlarmOwner_Finish(AlarmOwner *owner) {
 
 #pragma push
 #pragma opt_propagation off
+#pragma cplusplus off
+void fn_8029E920(AlarmOwner *arg0, void *arg1);
+#pragma cplusplus reset
+#pragma cplusplus off
+void fn_8029E920(AlarmOwner *arg0, void *arg1);
+#pragma cplusplus reset
 void fn_8029E920(AlarmOwner *arg0, void *arg1);
 #pragma pop
 #pragma pop
+#pragma cplusplus off
+void fn_8029EC30(s32 arg0, s32 arg1);
+#pragma cplusplus reset
+#pragma cplusplus off
+void fn_8029EC30(s32 arg0, s32 arg1);
+#pragma cplusplus reset
 void fn_8029EC30(s32 arg0, s32 arg1);
 
+#pragma cplusplus off
+void fn_8029ED40(s32 arg0, s32 arg1);
+#pragma cplusplus reset
+#pragma cplusplus off
+void fn_8029ED40(s32 arg0, s32 arg1);
+#pragma cplusplus reset
 void fn_8029ED40(s32 arg0, s32 arg1);
 
+#pragma cplusplus off
+void fn_8029EE30(s32 arg0, s32 arg1);
+#pragma cplusplus reset
+#pragma cplusplus off
+void fn_8029EE30(s32 arg0, s32 arg1);
+#pragma cplusplus reset
 void fn_8029EE30(s32 arg0, s32 arg1);
 
+#pragma cplusplus off
+void fn_8029EF20(s32 arg0);
+#pragma cplusplus reset
+#pragma cplusplus off
+void fn_8029EF20(s32 arg0);
+#pragma cplusplus reset
 void fn_8029EF20(s32 arg0);
 
 typedef struct Lvl8029EF70 { s32 value; } Lvl8029EF70;
+#pragma cplusplus off
+void fn_8029EF70(s32 arg0);
+#pragma cplusplus reset
+#pragma cplusplus off
+void fn_8029EF70(s32 arg0);
+#pragma cplusplus reset
 void fn_8029EF70(s32 arg0);
 
 #pragma dont_inline off
+#pragma cplusplus off
+void * fn_8029EFE0(void);
+#pragma cplusplus reset
+#pragma cplusplus off
+void * fn_8029EFE0(void);
+#pragma cplusplus reset
+struct Timers {
+    u8 unk0;
+    u8 pad1[0x37];
+    AlarmOwner entries[4];
+};
+extern struct Timers lbl_8048BF30;
+u16 lbl_8048C208[16] = { 0 };
+
 void * fn_8029EFE0(void);
 
+#pragma cplusplus off
+s32 fn_8029F080(s32 arg0, s32 arg1);
+#pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_8029F080(s32 arg0, s32 arg1);
+#pragma cplusplus reset
 s32 fn_8029F080(s32 arg0, s32 arg1);
 
+#pragma cplusplus off
+void fn_8029F090(u8 *arg0);
+#pragma cplusplus reset
+#pragma cplusplus off
+void fn_8029F090(u8 *arg0);
+#pragma cplusplus reset
 void fn_8029F090(u8 *arg0);
 
 #pragma dont_inline off
+#pragma cplusplus off
+void fn_8029F130(void);
+#pragma cplusplus reset
+#pragma cplusplus off
+void fn_8029F130(void);
+#pragma cplusplus reset
 void fn_8029F130(void);
 
 #pragma dont_inline off
+#pragma cplusplus off
+void fn_8029F230(SeqReader *arg0, SeqHeader *arg1);
+#pragma cplusplus reset
+#pragma cplusplus off
+void fn_8029F230(SeqReader *arg0, SeqHeader *arg1);
+#pragma cplusplus reset
 void fn_8029F230(SeqReader *arg0, SeqHeader *arg1);
 #pragma dont_inline on
+#pragma cplusplus off
+void * fn_8029F2A0(void *arg0);
+#pragma cplusplus reset
+#pragma cplusplus off
+void * fn_8029F2A0(void *arg0);
+#pragma cplusplus reset
 void * fn_8029F2A0(void *arg0);
 
+#pragma cplusplus off
+s32 fn_8029F2B0(void **arg0, const char *arg1, s32 *arg2);
+#pragma cplusplus reset
+#pragma cplusplus off
+s32 fn_8029F2B0(void **arg0, const char *arg1, s32 *arg2);
+#pragma cplusplus reset
 s32 fn_8029F2B0(void **arg0, const char *arg1, s32 *arg2);
 
+#pragma cplusplus off
 void fn_8029F370(void);
+#pragma cplusplus reset
+#pragma cplusplus off
+void fn_8029F370(void);
+#pragma cplusplus reset
+#pragma cplusplus off
+void fn_8029F370(void);
+#pragma cplusplus reset
+void fn_8029F370(void) {
+    s32 i;
+
+    for (i = 0; i < 16; i++) {
+        ((s16 *) lbl_8048C208)[i] = -1;
+    }
+}
+
+#pragma push
+#pragma dont_inline off
+M2C_UNK fn_8029F3C0(void *arg0);
+#pragma pop
+
+#pragma scheduling reset
+#pragma cplusplus on
+#pragma opt_strength_reduction off
+#pragma global_optimizer off
+#pragma scheduling 604
+extern "C" M2C_UNK fn_8029F510(s32 arg0,s32 arg1);
+#pragma cplusplus reset
+#pragma scheduling reset
+#pragma scheduling reset
+#pragma global_optimizer reset
+#pragma opt_strength_reduction reset
+#pragma global_optimizer reset
+#pragma opt_strength_reduction reset
+#pragma global_optimizer reset
+#pragma opt_strength_reduction reset
+#pragma cplusplus on
+extern "C" void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2);
+#pragma cplusplus reset
+#pragma opt_common_subs reset
+#pragma opt_common_subs reset
+#pragma opt_common_subs reset
+#pragma scheduling reset
+#pragma opt_common_subs reset
+#pragma global_optimizer reset
+#pragma opt_strength_reduction reset
+#pragma opt_common_subs reset
+#pragma opt_common_subs reset
+#pragma opt_common_subs reset
+#pragma scheduling reset
+#pragma opt_common_subs reset
+#pragma global_optimizer reset
+#pragma opt_strength_reduction reset
+#pragma opt_common_subs reset
+#pragma opt_common_subs reset
+#pragma opt_common_subs reset
+#pragma scheduling reset
+#pragma opt_common_subs reset
+#pragma global_optimizer reset
+#pragma opt_strength_reduction reset
+
+#pragma cplusplus on
+#pragma opt_lifetimes off
+extern "C" s32 fn_8029F7C0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+#pragma opt_lifetimes reset
+#pragma cplusplus reset
+
+void fn_8029FA60(void *arg0, s32 arg1, s32 arg2);
+
+s32 fn_8029FAE0(void *arg0);
+
+#pragma cplusplus on
+extern "C" void fn_8029FB50(void *arg0);
+#pragma cplusplus reset
+void fn_8029FCA0(void *arg0, u8 arg1);
+
+M2C_UNK fn_8029FD30(void *arg0, s32 arg1, s32 arg2);
+
+void fn_8029FDF0(void *arg0, s32 arg1);
+
+void fn_8029FE00(void *arg0, s32 arg1);
+
+#pragma dont_inline on
+M2C_UNK fn_8029FE10(void *arg0, s32 arg1, s32 arg2);
+
+void fn_8029FE20(void *arg0, s32 arg1, void *arg2);
+
+#pragma cplusplus on
+#pragma push
+#pragma opt_propagation off
+extern "C" void fn_8029FEC0(s32 arg0, u32 arg1, u32 arg2);
+#pragma pop
+
+#pragma global_optimizer reset
+#pragma cplusplus off
+s32 fn_802A0080(s32 arg0, s32 arg1);
+
+#pragma push
+#pragma cplusplus on
+#pragma opt_lifetimes off
+#pragma opt_propagation off
+#pragma opt_common_subs off
+#pragma opt_dead_assignments off
+#pragma pop
+u16 * fn_802A01D0(void *arg0, s32 arg1);
+
+void fn_802A0210(void *arg0);
+
+#pragma cplusplus on
+extern "C" void fn_802A0320(void *arg0, s32 arg1);
+
+#pragma opt_strength_reduction off
+#pragma cplusplus on
+extern "C" void fn_802A0590(void *arg0);
+#pragma cplusplus reset
+#pragma opt_strength_reduction reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_802A0830(void *arg0, s32 arg1, s32 arg2);
+#pragma cplusplus off
+
+void fn_802A0860(void);
+
+void fn_802A0870(s32 arg0, s32 arg1);
+
+void fn_802A0880(s32 arg0, s32 arg1);
+
+void * fn_802A0890(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+
+void * fn_802A0930(void *arg0, s32 arg1);
+
+void fn_802A0990(void *arg0);
+
+#pragma cplusplus on
+extern "C" s32 GetVoiceOutCount__Q44nw4r3snd6detail10BasicSoundCFv(FxObj *);
+extern "C" M2C_UNK fn_8029F7C0(void *, s32, s32, s32, s32);
+extern "C" void fn_802A09D0(FxObj *arg0, s32 arg1, s32 arg2, s32 arg3);
+
+#pragma dont_inline on
+#pragma opt_common_subs off
+#pragma global_optimizer on
+#pragma push
+#pragma optimization_level 3
+extern "C" void fn_802A0A50(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+#pragma pop
+#pragma opt_common_subs reset
+#pragma global_optimizer reset
+#pragma dont_inline off
+extern "C" void fn_802A0AC0(FxObj *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
+#pragma cplusplus off
+void fn_802A0BC0(s32 arg0, s32 arg1, void *arg2);
+
+#pragma cplusplus on
+extern "C" s32 fn_802ABEE0();
+extern "C" M2C_UNK fn_802AC3E0(s32, s32);
+extern "C" M2C_UNK Shutdown__Q44nw4r3snd6detail10BasicSoundFv(void *);
+extern "C" M2C_UNK OSLockMutex(s32);
+extern "C" M2C_UNK OSUnlockMutex(s32);
+extern "C" M2C_UNK fn_802B1960(s32, s32);
+#pragma cplusplus on
+#pragma push
+#pragma dont_inline on
+extern "C" void fn_802A0C40(LiveObj *arg0);
+#pragma pop
+#pragma cplusplus off
+
+#pragma dont_inline off
+
+void * fn_802A0D20(void *arg0, s32 arg1);
+
+#pragma dont_inline on
+void fn_802A0D90(void *arg0, s32 arg1);
+
+#pragma dont_inline on
+void fn_802A0DA0(void *arg0, s32 arg1);
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+void fn_802A0DB0(s32 arg0, s32 arg1, s32 arg2);
+
+void fn_802A0DC0(void *arg0);
+
+s32 fn_802A0EB0(void *arg0);
+
+void fn_802A0ED0(void *arg0);
+
+#pragma cplusplus on
+#pragma push
+#pragma dont_inline on
+extern "C" void fn_802A0EE0(void *arg0);
+#pragma pop
+#pragma cplusplus off
+
+void fn_802A0FE0(void *arg0);
+
+#pragma cplusplus on
+extern "C" void fn_802A1010(void *arg0);
+#pragma cplusplus off
+
+s32 fn_802A1040(s32 arg0);
+
+s32 fn_802A1050(s32 arg0);
+
+u8 fn_802A1060(void *arg0);
+
+M2C_UNK * fn_802A1070(void);
+
+/* ---- functions from auto/text_8029F3C0.c (same original file: merged) ---- */
+#include "common.h"
+ /* C linkage for the C++ code below too */
+ /* C linkage: the game calls these symbols by these names */
+
+#pragma cplusplus off
+
+#pragma cplusplus reset
+extern f32 lbl_805750C8, lbl_805750CC, lbl_805750D0, lbl_805750D4;
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma cplusplus on
+
+#pragma cplusplus off
+
+#pragma cplusplus on
+
+#pragma cplusplus off
+
+#pragma cplusplus on
+
+#pragma cplusplus off
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma opt_common_subs off
+#pragma cplusplus on
+
+#pragma opt_common_subs off
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma scheduling 750
+
+#pragma scheduling reset
+#pragma cplusplus off
+#pragma opt_common_subs reset
+
+#pragma cplusplus on
+
+#pragma cplusplus off
+
+#pragma cplusplus on
+
+#pragma cplusplus off
+
+#pragma cplusplus on
+#pragma optimization_level 3
+
+#pragma optimization_level reset
+#pragma cplusplus off
+
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+
+#pragma cplusplus on
+#pragma opt_propagation off
+#pragma global_optimizer on
+#pragma opt_propagation off
+#pragma global_optimizer on
+#pragma cplusplus on
+#pragma opt_propagation off
+#pragma global_optimizer on
+#pragma cplusplus on
+#pragma opt_propagation off
+#pragma global_optimizer on
+#pragma push
+#pragma opt_propagation reset
+#pragma global_optimizer reset
+#pragma push
+#pragma opt_propagation reset
+#pragma global_optimizer reset
+#pragma opt_propagation off
+#pragma global_optimizer on
+#pragma opt_common_subs off
+
+#pragma opt_common_subs reset
+#pragma opt_propagation reset
+#pragma opt_lifetimes reset
+#pragma opt_propagation reset
+#pragma opt_lifetimes reset
+#pragma opt_propagation reset
+#pragma opt_propagation off
+#pragma opt_lifetimes off
+
+#pragma opt_lifetimes on
+
+#pragma opt_lifetimes reset
+#pragma opt_propagation reset
+#pragma cplusplus off
+
+#pragma global_optimizer off
+
+#pragma global_optimizer reset
+
+#pragma fp_contract off
+
+#pragma fp_contract reset
+
+#pragma cplusplus off
+#pragma opt_common_subs off
+
+#pragma cplusplus reset
+#pragma opt_common_subs reset
+
+#pragma push
+#pragma opt_loop_invariants off
+
+#pragma pop
+
+#pragma global_optimizer off
+#pragma cplusplus off
+#pragma global_optimizer off
+#pragma cplusplus off
+#pragma global_optimizer off
+#pragma cplusplus off
+#pragma push
+#pragma opt_common_subs off
+
+ #pragma pop
+
+#pragma opt_strength_reduction on
+#pragma opt_strength_reduction on
+#pragma opt_strength_reduction on
+#pragma opt_strength_reduction on
+#pragma push
+#pragma opt_propagation off
+#pragma global_optimizer on
+#pragma opt_dead_code on
+
+#pragma pop
+#pragma cplusplus reset
+#pragma global_optimizer reset
+#pragma cplusplus reset
+#pragma global_optimizer reset
+
+#pragma cplusplus reset
+#pragma global_optimizer reset
+
+#pragma global_optimizer off
+#pragma push
+#pragma global_optimizer off
+#pragma opt_common_subs off
+
+#pragma pop
+#pragma optimization_level reset
+
+#pragma push
+#pragma opt_propagation off
+
+#pragma pop
+
+#pragma push
+#pragma cplusplus on
+#pragma opt_propagation off
+#pragma global_optimizer on
+#pragma push
+#pragma cplusplus on
+#pragma opt_propagation off
+#pragma global_optimizer on
+#pragma push
+#pragma cplusplus on
+#pragma opt_propagation off
+#pragma global_optimizer on
+#pragma push
+#pragma cplusplus on
+#pragma opt_propagation off
+#pragma global_optimizer on
+#pragma push
+#pragma cplusplus on
+#pragma opt_propagation off
+#pragma global_optimizer on
+#pragma push
+#pragma cplusplus on
+#pragma opt_propagation off
+#pragma global_optimizer on
+
+#pragma cplusplus reset
+#pragma pop
+#pragma cplusplus reset
+#pragma pop
+#pragma cplusplus reset
+#pragma pop
+#pragma cplusplus reset
+#pragma pop
+#pragma cplusplus reset
+#pragma pop
+#pragma cplusplus reset
+#pragma pop
+#pragma opt_loop_invariants reset
+
+#pragma opt_strength_reduction reset
+
+#pragma push
+#pragma global_optimizer on
+
+#pragma pop
+
+#pragma cplusplus on
+
+#pragma cplusplus reset
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma dont_inline off
+#pragma cplusplus on
+#pragma global_optimizer off
+#pragma global_optimizer on
+#pragma opt_common_subs off
+
+#pragma opt_common_subs reset
+#pragma global_optimizer reset
+
+#pragma dont_inline off
+#pragma global_optimizer on
+#pragma cplusplus on
+
+#pragma cplusplus reset
+#pragma global_optimizer reset
+#pragma dont_inline reset
+
+#pragma global_optimizer reset
+#pragma cplusplus reset
+#pragma dont_inline on
+
+#pragma push
+#pragma opt_propagation off
+
+#pragma pop
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma cplusplus on
+
+#pragma cplusplus off
+
+#pragma dont_inline off
+
+#pragma push
+#pragma dont_inline on
+
+#pragma pop
+
+#pragma dont_inline on
+
+#pragma push
+#pragma dont_inline off
+
+#pragma push
+#pragma opt_propagation off
+
+#pragma pop
+#pragma pop
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+#pragma dont_inline on
 
 #pragma push
 #pragma dont_inline off
 #pragma cplusplus off
-M2C_UNK fn_8029F3C0(void *arg0);
+
 #pragma cplusplus reset
 M2C_UNK fn_8029F3C0(void *arg0) {
     M2C_UNK fn_80298840(void *);
-    extern u8 lbl_80415C70[];
+    extern void *lbl_80415C70[];
     volatile s16 *p;
     s32 *q;
     s32 i;
@@ -1130,9 +1919,9 @@ M2C_UNK fn_8029F3C0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xB8) = 0;
     M2C_FIELD(arg0, s32 *, 0xC0) = 0;
     M2C_FIELD(arg0, s32 *, 0xC4) = 0;
-    M2C_FIELD(arg0, void **, 0) = lbl_80415C70;
-    M2C_FIELD(arg0, void **, 0xBC) = lbl_80415C70 + 0x24;
-    M2C_FIELD(arg0, void **, 0xC8) = lbl_80415C70 + 0x38;
+    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_80415C70);
+    M2C_FIELD(arg0, void **, 0xBC) = ((u8 *)lbl_80415C70) + 0x24;
+    M2C_FIELD(arg0, void **, 0xC8) = ((u8 *)lbl_80415C70) + 0x38;
     M2C_FIELD(arg0, s8 *, 0xCC) = 0;
     M2C_FIELD(arg0, s8 *, 0xCD) = 0;
     M2C_FIELD(arg0, s8 *, 0xCE) = 0;
@@ -1175,12 +1964,12 @@ M2C_UNK UnregisterPlayerCallback__Q44nw4r3snd6detail11SoundThreadFPQ54nw4r3snd6d
 void *fn_8029B430(void);
 M2C_UNK Close__Q44nw4r3snd6detail8SeqTrackFv(void*);
 M2C_UNK fn_8000D810(void*);
-extern u8 lbl_80415C70[];
+extern void *lbl_80415C70[];
 s32 i; void *part; void *part2; s32 offset; void *p; 
 if(arg0) {
-M2C_FIELD(arg0,void**,0)=lbl_80415C70;
-M2C_FIELD(arg0,u8**,0xBC)=lbl_80415C70+0x24;
-M2C_FIELD(arg0,u8**,0xC8)=lbl_80415C70+0x38;
+M2C_FIELD(arg0,void**,0)=((u8 *)lbl_80415C70);
+M2C_FIELD(arg0,u8**,0xBC)=((u8 *)lbl_80415C70)+0x24;
+M2C_FIELD(arg0,u8**,0xC8)=((u8 *)lbl_80415C70)+0x38;
 OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
 OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
 if(M2C_FIELD(arg0,u8*,0xCD)) {
@@ -1369,7 +2158,7 @@ extern "C" s32 fn_8029F7C0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 #pragma cplusplus reset
 
 #pragma cplusplus off
-void fn_8029FA60(void *arg0, s32 arg1, s32 arg2);
+
 #pragma cplusplus reset
 void fn_8029FA60(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK SetSeqData__Q44nw4r3snd6detail8SeqTrackFPCvl(s32, s32, s32);
@@ -1389,7 +2178,7 @@ void fn_8029FA60(void *arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma cplusplus off
-s32 fn_8029FAE0(void *arg0);
+
 #pragma cplusplus reset
 s32 fn_8029FAE0(void *arg0) {
 M2C_UNK RegisterPlayerCallback__Q44nw4r3snd6detail11SoundThreadFPQ54nw4r3snd6detail11SoundThread14PlayerCallback(void *,void *);
@@ -1450,7 +2239,7 @@ extern "C" void fn_8029FB50(void *arg0) {
 }
 #pragma cplusplus reset
 #pragma cplusplus off
-void fn_8029FCA0(void *arg0, u8 arg1);
+
 #pragma cplusplus reset
 void fn_8029FCA0(void *arg0, u8 arg1) {
     M2C_UNK PauseAllChannel__Q44nw4r3snd6detail8SeqTrackFb(s32, u8);
@@ -1470,7 +2259,7 @@ void fn_8029FCA0(void *arg0, u8 arg1) {
 }
 
 #pragma cplusplus off
-M2C_UNK fn_8029FD30(void *arg0, s32 arg1, s32 arg2);
+
 #pragma cplusplus reset
 M2C_UNK fn_8029FD30(void *arg0, s32 arg1, s32 arg2) {
     s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv();
@@ -1494,14 +2283,14 @@ M2C_UNK fn_8029FD30(void *arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma cplusplus off
-void fn_8029FDF0(void *arg0, s32 arg1);
+
 #pragma cplusplus reset
 void fn_8029FDF0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s8 *, 0xE9) = arg1;
 }
 
 #pragma cplusplus off
-void fn_8029FE00(void *arg0, s32 arg1);
+
 #pragma cplusplus reset
 void fn_8029FE00(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s8 *, 0xCF) = arg1;
@@ -1509,7 +2298,7 @@ void fn_8029FE00(void *arg0, s32 arg1) {
 
 #pragma dont_inline on
 #pragma cplusplus off
-M2C_UNK fn_8029FE10(void *arg0, s32 arg1, s32 arg2);
+
 #pragma cplusplus reset
 M2C_UNK fn_8029FE10(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0xF8) = arg1;
@@ -1517,7 +2306,7 @@ M2C_UNK fn_8029FE10(void *arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma cplusplus off
-void fn_8029FE20(void *arg0, s32 arg1, void *arg2);
+
 #pragma cplusplus reset
 void fn_8029FE20(void *arg0, s32 arg1, void *arg2) {
     s32 GetVariablePtr__Q44nw4r3snd6detail8SeqTrackFi(void *, s32);
@@ -1599,7 +2388,7 @@ break;
 #pragma global_optimizer reset
 #pragma cplusplus off
 #pragma cplusplus off
-s32 fn_802A0080(s32 arg0, s32 arg1);
+
 #pragma cplusplus reset
 s32 fn_802A0080(s32 arg0, s32 arg1) {
     if (arg1 > 0xF) {
@@ -1613,8 +2402,7 @@ s32 fn_802A0080(s32 arg0, s32 arg1) {
 #pragma dont_inline off
 #pragma auto_inline on
 extern "C" s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
-extern "C" M2C_UNK OSLockMutex(s32);
-extern "C" M2C_UNK OSUnlockMutex(s32);
+
 extern "C" M2C_UNK UpdateChannelLength__Q44nw4r3snd6detail8SeqTrackFv(void *);
 extern "C" s32 ParseNextTick__Q44nw4r3snd6detail8SeqTrackFb(void *, s32);
 extern "C" M2C_UNK Close__Q44nw4r3snd6detail8SeqTrackFv(void *);
@@ -1655,7 +2443,7 @@ extern "C" s32 fn_802A00A0(SeqPlayer802A *self, bool doNoteOn) {
 }
 #pragma pop
 #pragma cplusplus off
-u16 * fn_802A01D0(void *arg0, s32 arg1);
+
 #pragma cplusplus reset
 u16 *fn_802A01D0(void *arg0, s32 arg1) {
     if (arg1 < 0x10) {
@@ -1668,7 +2456,7 @@ u16 *fn_802A01D0(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus off
-void fn_802A0210(void *arg0);
+
 #pragma cplusplus reset
 void fn_802A0210(void *arg0) {
 s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv();
@@ -1836,14 +2624,14 @@ extern "C" void fn_802A0830(void *arg0, s32 arg1, s32 arg2) {
 #pragma cplusplus off
 
 #pragma cplusplus off
-void fn_802A0860(void);
+
 #pragma cplusplus reset
 void fn_802A0860(void) {
 
 }
 
 #pragma cplusplus off
-void fn_802A0870(s32 arg0, s32 arg1);
+
 #pragma cplusplus reset
 void fn_802A0870(s32 arg0, s32 arg1) {
     M2C_UNK fn_8029F510(s32, s32);
@@ -1851,90 +2639,68 @@ void fn_802A0870(s32 arg0, s32 arg1) {
 }
 
 #pragma cplusplus off
-void fn_802A0880(s32 arg0, s32 arg1);
+
 #pragma cplusplus reset
 void fn_802A0880(s32 arg0, s32 arg1) {
     M2C_UNK fn_8029F510(s32, s32);
     fn_8029F510(arg0 - 0xC0, arg1);
 }
 
-void * fn_802A0890(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-
-void * fn_802A0930(void *arg0, s32 arg1);
-
-void fn_802A0990(void *arg0);
-
 #pragma cplusplus on
-extern "C" s32 GetVoiceOutCount__Q44nw4r3snd6detail10BasicSoundCFv(FxObj *);
-extern "C" M2C_UNK fn_8029F7C0(void *, s32, s32, s32, s32);
-extern "C" void fn_802A09D0(FxObj *arg0, s32 arg1, s32 arg2, s32 arg3);
 
 #pragma dont_inline on
 #pragma opt_common_subs off
 #pragma global_optimizer on
 #pragma push
 #pragma optimization_level 3
-extern "C" void fn_802A0A50(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+
 #pragma pop
 #pragma opt_common_subs reset
 #pragma global_optimizer reset
 #pragma dont_inline off
-extern "C" void fn_802A0AC0(FxObj *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
+
 #pragma cplusplus off
-void fn_802A0BC0(s32 arg0, s32 arg1, void *arg2);
 
 #pragma cplusplus on
-extern "C" s32 fn_802ABEE0();
-extern "C" M2C_UNK fn_802AC3E0(s32, s32);
-extern "C" M2C_UNK Shutdown__Q44nw4r3snd6detail10BasicSoundFv(void *);
-extern "C" M2C_UNK OSLockMutex(s32);
-extern "C" M2C_UNK OSUnlockMutex(s32);
-extern "C" M2C_UNK fn_802B1960(s32, s32);
+
 #pragma cplusplus on
 #pragma push
 #pragma dont_inline on
-extern "C" void fn_802A0C40(LiveObj *arg0);
+
 #pragma pop
 #pragma cplusplus off
 
 #pragma dont_inline off
 
-void * fn_802A0D20(void *arg0, s32 arg1);
+#pragma dont_inline on
 
 #pragma dont_inline on
-void fn_802A0D90(void *arg0, s32 arg1);
 
-#pragma dont_inline on
-void fn_802A0DA0(void *arg0, s32 arg1);
 #pragma dont_inline off
 
 #pragma dont_inline off
-
-void fn_802A0DB0(s32 arg0, s32 arg1, s32 arg2);
-
-void fn_802A0DC0(void *arg0);
-
-s32 fn_802A0EB0(void *arg0);
-
-void fn_802A0ED0(void *arg0);
 
 #pragma cplusplus on
 #pragma push
 #pragma dont_inline on
-extern "C" void fn_802A0EE0(void *arg0);
+
 #pragma pop
 #pragma cplusplus off
 
-void fn_802A0FE0(void *arg0);
-
 #pragma cplusplus on
-extern "C" void fn_802A1010(void *arg0);
+
 #pragma cplusplus off
 
-s32 fn_802A1040(s32 arg0);
-
-s32 fn_802A1050(s32 arg0);
-
-u8 fn_802A1060(void *arg0);
-
-M2C_UNK * fn_802A1070(void);
+#pragma push
+#pragma cplusplus off
+/* __vt__Q44nw4r3snd6detail9SeqPlayer (.data, moved from the data-only auto_data/data_80415C24.c) */
+void *lbl_80415C70[26] = {
+    0, 0, (void *)&fn_8029F510, (void *)&fn_8029FAE0,
+    (void *)&fn_8029FB50, (void *)&fn_8029FCA0, (void *)&fn_8029D180, (void *)&fn_8029D170,
+    (void *)&fn_8029D160, 0, 0, (void *)&fn_802A0870,
+    (void *)&fn_8029D1A0, (void *)&fn_8029D190, 0, 0,
+    (void *)&fn_802A0880, (void *)&fn_8029D1C0, (void *)&fn_8029D150, (void *)&fn_8029D1B0,
+    (void *)&fn_8029FEC0, (void *)&fn_8029D140, (void *)&fn_802A0860, (void *)&fn_8029D120,
+    (void *)&fn_8029D130, 0
+};
+#pragma pop

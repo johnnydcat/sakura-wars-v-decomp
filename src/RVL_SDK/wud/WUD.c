@@ -228,7 +228,6 @@ extern u8 lbl_8041A300[];
 
 #pragma pop
 
-extern char lbl_8056F670[5],lbl_8056F678[5],lbl_8056F680[6];
 #pragma push
 #pragma dont_inline off
 static inline u32 RestoreChecksumCF140(void *data,u32 bytes,u32 initial) {
@@ -2538,7 +2537,7 @@ extern s32 lbl_8056F638;
             WUD_DEBUGPrint((s32)(str + 0x498), M2C_FIELD(state,u8*,0x6), M2C_FIELD(state,u8*,0x7), M2C_FIELD(state,u8*,0x8), M2C_FIELD(state,u8*,0x9), M2C_FIELD(state,u8*,0xA), M2C_FIELD(state,u8*,0xB), M2C_FIELD(state,u8*,0xC), sp8);
             sp8 = (s32) M2C_FIELD(state,u8*,0x15);
             WUD_DEBUGPrint((s32)(str + 0x498), M2C_FIELD(state,u8*,0xE), M2C_FIELD(state,u8*,0xF), M2C_FIELD(state,u8*,0x10), M2C_FIELD(state,u8*,0x11), M2C_FIELD(state,u8*,0x12), M2C_FIELD(state,u8*,0x13), M2C_FIELD(state,u8*,0x14), sp8);
-            WUD_DEBUGPrint((s32)(&lbl_8056F670), state + 0x16);
+            WUD_DEBUGPrint((s32)" %s\n", state + 0x16);
             WUD_DEBUGPrint((s32)(str + 0x4C4), M2C_FIELD(state,u8*,0x80), M2C_FIELD(state,u8*,0x81), M2C_FIELD(state,u8*,0x82), M2C_FIELD(state,u8*,0x83));
             lbl_805703C4 = 1;
             fn_80347320(lbl_804AB280, state, 0x84, &fn_802CD3A0, lbl_804AB30C);
@@ -2673,7 +2672,6 @@ void fn_802CE410(void) {
  void fn_80347320(void *,void *,s32,void (*)(s32),void *);
  void NANDCloseAsync(void *,void (*)(s32),void *);
  
- extern char lbl_8056F670[5];
  u8 *str=lbl_80419158;
  u8 *data;
  u8 *state=lbl_804AA480;
@@ -2714,7 +2712,7 @@ void fn_802CE410(void) {
  WUD_DEBUGPrint((s32)(str+0x478),data[0],data[1],data[2],data[3],data[4],data[5]);
  WUD_DEBUGPrint((s32)(str+0x498),data[6],data[7],data[8],data[9],data[10],data[11],data[12],data[13]);
  WUD_DEBUGPrint((s32)(str+0x498),data[14],data[15],data[16],data[17],data[18],data[19],data[20],data[21]);
- WUD_DEBUGPrint((s32)lbl_8056F670,data+22);
+ WUD_DEBUGPrint((s32)" %s\n",data+22);
  WUD_DEBUGPrint((s32)(str+0x4c4),data[128],data[129],data[130],data[131]);
  lbl_805703C4=1;fn_80347320(lbl_804AB280,data,0x84,fn_802CD3A0,lbl_804AB30C);
  }break;
@@ -3154,13 +3152,13 @@ u8 fn_802CF140(void) {
     u32 stored;
     u8 *str=lbl_80419158;
     u8 *path=str+0x428;
-    char *game=lbl_8056F678;
+    char *game="RFNJ";
     s32 status=2;
     s32 result,state;
     u32 checksum;
     u8 *config,*header;
     if(*(u8*)&lbl_805703C4)return 2;
-    if(!lbl_805703B8 || (lbl_805703B8&31))OSPanic(lbl_8056F680,0xA90,(char*)str+0x610);
+    if(!lbl_805703B8 || (lbl_805703B8&31))OSPanic("WUD.c",0xA90,(char*)str+0x610);
     switch(lbl_805703C0) {
     case 0:
         result=NANDInit();
@@ -3207,7 +3205,7 @@ u8 fn_802CF140(void) {
         WUD_DEBUGPrint((s32)(str+0x478),lbl_804AB1A0[0],header[1],header[2],header[3],header[4],header[5]);
         WUD_DEBUGPrint((s32)(str+0x498),header[6],header[7],header[8],header[9],header[10],header[11],header[12],header[13]);
         WUD_DEBUGPrint((s32)(str+0x498),header[14],header[15],header[16],header[17],header[18],header[19],header[20],header[21]);
-        WUD_DEBUGPrint((s32)lbl_8056F670,header+22);
+        WUD_DEBUGPrint((s32)" %s\n",header+22);
         SCSetBtDeviceInfoArray(config);
         lbl_805703C4=1;
         SCFlushAsync((s32)fn_802CF120);
@@ -6073,7 +6071,6 @@ s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);
 void WUD_DEBUGPrint(s32,...);s32 fn_802D0180(s8,s8,s8,s32);
 void OSCreateAlarm(void*);s64 OSGetTime(void);void OSSetPeriodicAlarm(void*,s64,s64,void(*)(void));
 void OSPanic(const char*,s32,const char*,...);
-extern char lbl_8056F680[6];
 void (*cb2)(s32,s32);
 s32 state; u8 *p;
 u8 *str=lbl_80419158;
@@ -6100,7 +6097,7 @@ inner=OSDisableInterrupts();p[13]=1;OSCreateAlarm(p+0x710);
 OSSetPeriodicAlarm(p+0x710,OSGetTime(),(u64)((*(u32*)0x800000F8/4)/1000*20),(void(*)(void))fn_802CE760);OSRestoreInterrupts(inner);
 }}break;
 case 10:base[0x709]=arg1[1];break;
-case 16:OSPanic(lbl_8056F680,0x14DE,(char*)str+0xE18);break;
+case 16:OSPanic("WUD.c",0x14DE,(char*)str+0xE18);break;
 }
 }
 #pragma pop
@@ -6129,7 +6126,6 @@ void fn_802D2640(u8 *arg0) {
  M2C_UNK memcpy(void*,void*,s32);
  s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
  void OSPanic(const char*,s32,const char*,...);
-   extern char lbl_8056F680[6];
  s32 j; s32 type;
  const u8 *str=lbl_80419158; u8 *p; u8 *base=lbl_804AA480;
  s32 i; s32 level; u8 *dev; u8 *q;
@@ -6184,7 +6180,7 @@ void fn_802D2640(u8 *arg0) {
   base[0xE]=0;
   break;
  default:
-  OSPanic(lbl_8056F680,0x157A,(char*)str+0x1044);
+  OSPanic("WUD.c",0x157A,(char*)str+0x1044);
   break;
  }
 }

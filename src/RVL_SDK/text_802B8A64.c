@@ -969,9 +969,9 @@ struct VHolder {
 
 void fn_802B8A70(void *arg0) {
 void OSPanic(const char*,s32,const char*,...);
-extern char lbl_8056F5E0[6],lbl_80416088[];
+extern char lbl_8056F5E0[6];
 u16 i; void **entry; void *p;
-if(M2C_FIELD(arg0,u32*,0)!=0x20AF30) OSPanic(lbl_8056F5E0,0x19,lbl_80416088);
+if(M2C_FIELD(arg0,u32*,0)!=0x20AF30) OSPanic(lbl_8056F5E0,0x19,"invalid version number for texture palette");
 M2C_FIELD(arg0,u8**,8) += (u32)arg0;
 for(i=0;i<M2C_FIELD(arg0,u32*,4);i++) {
 entry=M2C_FIELD(arg0,void***,8);

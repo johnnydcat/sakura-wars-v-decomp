@@ -3687,9 +3687,6 @@ nw4r/snd/snd_DisposeCallbackManager.cpp:
 	.bss        start:0x8048BF18 end:0x8048BF30
 	.sbss       start:0x80570188 end:0x80570190
 
-auto_data/sbss_80570190.c:
-	.sbss       start:0x80570190 end:0x805701B8
-
 auto/text_8029B7C0.c:
 	.text       start:0x8029B7C0 end:0x8029C4B0
 	.rodata     start:0x803D5310 end:0x803D5610
@@ -3707,24 +3704,27 @@ auto/text_8029CC20.c:
 	.sdata2     start:0x80575098 end:0x805750C8
 
 auto/text_8029D120.c:
-	.text       start:0x8029D120 end:0x8029F3BC align:16
-	.data       start:0x80415A30 end:0x80415C24
-	.bss        start:0x8048BF30 end:0x8048C228
+	.text       start:0x8029D120 end:0x8029EFE0 align:16
+	.data       start:0x80415A30 end:0x80415C70
+	.sbss       start:0x80570190 end:0x80570198
 	.sdata2     start:0x805750C8 end:0x805750E8
 
-auto_data/data_80415C24.c:
-	.data       start:0x80415C24 end:0x80415D28
+auto/text_8029EFE0.c:
+	.text       start:0x8029EFE0 end:0x8029F370 align:16
+	.bss        start:0x8048BF30 end:0x8048C208
+	.sbss       start:0x80570198 end:0x805701A0
 
-auto/text_8029F3C0.c:
-	.text       start:0x8029F3C0 end:0x802A0890 align:16
+auto/text_8029F370.c:
+	.text       start:0x8029F370 end:0x802A0890 align:16
+	.data       start:0x80415C70 end:0x80415CD8
+	.bss        start:0x8048C208 end:0x8048C228
 	.sdata2     start:0x805750E8 end:0x80575100
 
 auto/text_802A0890.c:
-	.text       start:0x802A0890 end:0x802A1080
-
-auto/text_802A1080.c:
-	.text       start:0x802A1080 end:0x802A108C
+	.text       start:0x802A0890 end:0x802A108C align:16
 	.ctors      start:0x803B31AC end:0x803B31B0
+	.data       start:0x80415CD8 end:0x80415D28
+	.sbss       start:0x805701A0 end:0x805701A8
 
 auto/text_802A108C.c:
 	.text       start:0x802A1090 end:0x802A10C8 align:16
@@ -3751,19 +3751,26 @@ nw4r/snd/snd_SoundArchivePlayer.cpp:
 	.sdata2     start:0x80575130 end:0x80575140
 
 auto/text_802A6A80.c:
-	.text       start:0x802A6A80 end:0x802A7B18 align:16
-	.ctors      start:0x803B31B0 end:0x803B31B4
-	.data       start:0x80415DA8 end:0x80415E00
-	.bss        start:0x8048C228 end:0x804A2160
+	.text       start:0x802A6A80 end:0x802A6DE0 align:16
+	.data       start:0x80415DA8 end:0x80415DB8
+
+auto/text_802A6DE0.c:
+	.text       start:0x802A6DE0 end:0x802A7840 align:16
+	.bss        start:0x8048C228 end:0x8048C840
+	.sbss       start:0x805701A8 end:0x805701B0
 	.sdata2     start:0x80575140 end:0x80575148
+
+auto/text_802A7840.c:
+	.text       start:0x802A7840 end:0x802A7B18 align:16
+	.ctors      start:0x803B31B0 end:0x803B31B4
+	.data       start:0x80415DB8 end:0x80415E00
+	.bss        start:0x8048C840 end:0x804A2160
+	.sbss       start:0x805701B0 end:0x805701B8
 
 nw4r/snd/snd_SoundThread.cpp:
 	.text       start:0x802A7B20 end:0x802A8120 align:16
-	.bss        start:0x804A2160 end:0x804A2508
+	.bss        start:0x804A2160 end:0x804A2520
 	.sbss       start:0x805701B8 end:0x805701C0
-
-auto_data/bss_804A2508.c:
-	.bss        start:0x804A2508 end:0x804A2520
 
 nw4r/snd/snd_StrmChannel.cpp:
 	.text       start:0x802A8120 end:0x802A8308
@@ -3778,24 +3785,20 @@ nw4r/snd/snd_StrmPlayer.cpp:
 	.sbss       start:0x805701C0 end:0x805701C8
 	.sdata2     start:0x80575148 end:0x80575170
 
-auto_data/sbss_805701C8.c:
-	.sbss       start:0x805701C8 end:0x805701F8
-
 auto/text_802AB770.c:
 	.text       start:0x802AB770 end:0x802AB7B0 align:16
 
 nw4r/snd/snd_StrmSound.cpp:
-	.text       start:0x802AB7B0 end:0x802ABE50 align:16
-	.data       start:0x80415E78 end:0x80415EB0
-	.sdata2     start:0x80575170 end:0x80575180
-
-auto/text_802ABE50.c:
-	.text       start:0x802ABE50 end:0x802ABE5C
+	.text       start:0x802AB7B0 end:0x802ABE5C align:16
 	.ctors      start:0x803B31B4 end:0x803B31B8
+	.data       start:0x80415E78 end:0x80415EB0
+	.sbss       start:0x805701C8 end:0x805701D0
+	.sdata2     start:0x80575170 end:0x80575180
 
 auto/text_802ABE5C.c:
 	.text       start:0x802ABE60 end:0x802AC768 align:16
 	.bss        start:0x804A6538 end:0x804A6580
+	.sbss       start:0x805701D0 end:0x805701D8
 
 nw4r/snd/snd_Voice.cpp:
 	.text       start:0x802AC770 end:0x802AEFF4 align:16
@@ -3803,15 +3806,24 @@ nw4r/snd/snd_Voice.cpp:
 	.sdata2     start:0x80575180 end:0x805751B8
 
 auto/text_802AF000.c:
-	.text       start:0x802AF000 end:0x802B02D0 align:16
-	.rodata     start:0x803D5660 end:0x803D7AE0
-	.data       start:0x80415EE8 end:0x80415F30
+	.text       start:0x802AF000 end:0x802AF6C0 align:16
 	.bss        start:0x804A6580 end:0x804A65A8
+	.sbss       start:0x805701D8 end:0x805701E0
+
+auto/text_802AF6C0.c:
+	.text       start:0x802AF6C0 end:0x802AFB70 align:16
+	.rodata     start:0x803D5660 end:0x803D7AE0
+	.data       start:0x80415EE8 end:0x80415EF8
 	.sdata2     start:0x805751B8 end:0x805751E8
 
-auto/text_802B02D0.c:
-	.text       start:0x802B02D0 end:0x802B02DC
+auto/text_802AFB70.c:
+	.text       start:0x802AFB70 end:0x802AFF20 align:16
+
+auto/text_802AFF20.c:
+	.text       start:0x802AFF20 end:0x802B02DC align:16
 	.ctors      start:0x803B31B8 end:0x803B31BC
+	.data       start:0x80415EF8 end:0x80415F30
+	.sbss       start:0x805701E0 end:0x805701E8
 
 auto/text_802B02DC.c:
 	.text       start:0x802B02E0 end:0x802B06E4 align:16
@@ -3826,20 +3838,22 @@ nw4r/snd/snd_adpcm.cpp:
 	.text       start:0x802B1770 end:0x802B17FC align:16
 
 auto/text_802B1800.c:
-	.text       start:0x802B1800 end:0x802B2310 align:16
+	.text       start:0x802B1800 end:0x802B1990 align:16
+
+auto/text_802B1990.c:
+	.text       start:0x802B1990 end:0x802B22F0 align:16
 	.data       start:0x80415F90 end:0x80415FB8
 	.sdata2     start:0x80575218 end:0x80575220
 
-auto/text_802B2310.c:
-	.text       start:0x802B2310 end:0x802B231C
+auto/text_802B22F0.c:
+	.text       start:0x802B22F0 end:0x802B231C align:16
 	.ctors      start:0x803B31BC end:0x803B31C0
+	.sbss       start:0x805701E8 end:0x805701F0
 
 auto/text_802B231C.c:
-	.text       start:0x802B2320 end:0x802B2420 align:16
-
-auto/text_802B2420.c:
-	.text       start:0x802B2420 end:0x802B242C
+	.text       start:0x802B2320 end:0x802B242C align:16
 	.ctors      start:0x803B31C0 end:0x803B31C4
+	.sbss       start:0x805701F0 end:0x805701F8
 
 nw4r/ut/ut_DvdFileStream.cpp:
 	.text       start:0x802B2430 end:0x802B2A6C align:16
@@ -3847,19 +3861,12 @@ nw4r/ut/ut_DvdFileStream.cpp:
 	.data       start:0x80415FB8 end:0x80416020
 	.sbss       start:0x805701F8 end:0x80570200
 
-auto_data/sbss_80570200.c:
-	.sbss       start:0x80570200 end:0x80570230
-
-auto_data/data_80416020.c:
-	.data       start:0x80416020 end:0x804160B8
-
 auto/text_802B2A6C.c:
-	.text       start:0x802B2A70 end:0x802B2E50 align:16
-	.bss        start:0x804A65A8 end:0x804A65C0
-
-auto/text_802B2E50.c:
-	.text       start:0x802B2E50 end:0x802B2E5C
+	.text       start:0x802B2A70 end:0x802B2E5C align:16
 	.ctors      start:0x803B31C8 end:0x803B31CC
+	.data       start:0x80416020 end:0x80416088
+	.bss        start:0x804A65A8 end:0x804A65C0
+	.sbss       start:0x80570200 end:0x80570218
 
 nw4r/ut/ut_CharWriter.cpp:
 	.text       start:0x802B2E60 end:0x802B36EC align:16
@@ -3873,10 +3880,12 @@ auto/text_802B36F0.c:
 	.text       start:0x802B36F0 end:0x802B8A64 align:16
 	.ctors      start:0x803B31CC end:0x803B31D0
 	.bss        start:0x804A65D0 end:0x804A65E8
+	.sbss       start:0x80570218 end:0x80570230
 	.sdata2     start:0x80575248 end:0x80575258
 
 RVL_SDK/text_802B8A64.c:
 	.text       start:0x802B8A70 end:0x802B8C90 align:16
+	.data       start:0x80416088 end:0x804160B8
 	.sdata2     start:0x80575258 end:0x80575260
 
 RVL_SDK/usb/usb.c:
@@ -3908,12 +3917,9 @@ RVL_SDK/text_802BEBD0.c:
 	.text       start:0x802BEBD0 end:0x802BF754 align:16
 	.data       start:0x80417450 end:0x80417498
 	.bss        start:0x804A6778 end:0x804A6CA0
-	.sdata      start:0x8056F630 end:0x8056F638
+	.sdata      start:0x8056F630 end:0x8056F640
 	.sbss       start:0x80570310 end:0x80570330
 	.sdata2     start:0x80575260 end:0x805752C0
-
-auto_data/sdata_8056F638.c:
-	.sdata      start:0x8056F638 end:0x8056F690
 
 RVL_SDK/wenc/wenc.c:
 	.text       start:0x802BF754 end:0x802BFA30
@@ -3925,6 +3931,7 @@ RVL_SDK/text_802BFA30.c:
 	.rodata     start:0x803D7B20 end:0x803D7B60
 	.data       start:0x80417498 end:0x804178C0
 	.bss        start:0x804A6CA0 end:0x804AA400
+	.sdata      start:0x8056F640 end:0x8056F670
 	.sbss       start:0x80570330 end:0x80570388
 	.sdata2     start:0x805752C8 end:0x805752D0
 
@@ -3935,9 +3942,6 @@ RVL_SDK/text_802C7420.c:
 	.bss        start:0x804AA400 end:0x804AA480
 	.sbss       start:0x80570388 end:0x805703A0
 	.sdata2     start:0x805752D0 end:0x80575330
-
-auto_data/rodata_803D7B78.c:
-	.rodata     start:0x803D7B78 end:0x803D7C30
 
 RVL_SDK/wpad/WPADEncrypt.c:
 	.text       start:0x802CB6F0 end:0x802CC7B0 align:16
@@ -3951,6 +3955,7 @@ RVL_SDK/wud/WUD.c:
 	.text       start:0x802CC9E0 end:0x802D2DF0
 	.data       start:0x80419158 end:0x8041A300
 	.bss        start:0x804AA480 end:0x804AC628
+	.sdata      start:0x8056F670 end:0x8056F688
 	.sbss       start:0x805703A8 end:0x805703D8
 	.sdata2     start:0x80575330 end:0x80575338
 
@@ -3967,6 +3972,7 @@ RVL_SDK/wud/debug_msg.c:
 RVL_SDK/text_802D3430.c:
 	.text       start:0x802D3430 end:0x802D39FC
 	.data       start:0x8041A598 end:0x8041A5E0
+	.sdata      start:0x8056F688 end:0x8056F690
 	.sbss       start:0x805703D8 end:0x80570418
 
 RVL_SDK/arc/arc.c:
@@ -4004,12 +4010,10 @@ RVL_SDK/bte/gki_ppc.c:
 
 RVL_SDK/bte/hcisu_h2.c:
 	.text       start:0x802D7270 end:0x802D792C align:16
+	.rodata     start:0x803D7B78 end:0x803D7B90
 	.data       start:0x8041A96C end:0x8041A9E0
 	.bss        start:0x804D5108 end:0x804D5140
 	.sdata2     start:0x80575380 end:0x80575390
-
-auto_data/sdata2_80575390.c:
-	.sdata2     start:0x80575390 end:0x80575398
 
 RVL_SDK/text_802D7930.c:
 	.text       start:0x802D7930 end:0x802D7B88 align:16
@@ -4020,8 +4024,17 @@ RVL_SDK/bte/uusb_ppc.c:
 	.sdata      start:0x8056F6A0 end:0x8056F6B0
 	.sbss       start:0x80570418 end:0x80570430
 
-auto_data/sdata_8056F6B0.c:
-	.sdata      start:0x8056F6B0 end:0x8056F6E0
+RVL_SDK/bte/bta_dm_cfg.c:
+	.rodata     start:0x803D7B90 end:0x803D7C20
+	.sdata      start:0x8056F6B0 end:0x8056F6C8
+
+RVL_SDK/bte/bta_hh_cfg.c:
+	.rodata     start:0x803D7C20 end:0x803D7C30
+	.sdata      start:0x8056F6C8 end:0x8056F6D8
+
+RVL_SDK/bte/bta_sys_cfg.c:
+	.sdata      start:0x8056F6D8 end:0x8056F6E0
+	.sdata2     start:0x80575390 end:0x80575398
 
 RVL_SDK/text_802D8110.c:
 	.text       start:0x802D8110 end:0x802D85B4 align:16
@@ -4150,15 +4163,13 @@ RVL_SDK/bte/btm_sec.c:
 	.data       start:0x8041C23C end:0x8041CC50
 	.sdata2     start:0x805753C8 end:0x805753D0
 
-auto_data/sdata2_805753D0.c:
-	.sdata2     start:0x805753D0 end:0x805753E0
-
 RVL_SDK/bte/btu_hcif.c:
 	.text       start:0x802E9130 end:0x802EA38C
 	.data       start:0x8041CC50 end:0x8041CCE0
 
 RVL_SDK/bte/btu_init.c:
 	.text       start:0x802EA38C end:0x802EA404
+	.sdata2     start:0x805753D0 end:0x805753D8
 
 RVL_SDK/bte/wbt_ext.c:
 	.text       start:0x802EA404 end:0x802EA4E4
@@ -4192,15 +4203,13 @@ RVL_SDK/bte/hidd_mgmt.c:
 	.data       start:0x8041D0D0 end:0x8041D0F0
 	.bss        start:0x804DBA50 end:0x804DBB98
 
-auto_data/bss_804DBB98.c:
-	.bss        start:0x804DBB98 end:0x804DBFA0
-
 RVL_SDK/bte/hidd_pm.c:
 	.text       start:0x802EDFA8 end:0x802EE324
 
 RVL_SDK/bte/hidh_api.c:
 	.text       start:0x802EE324 end:0x802EF0A4
 	.data       start:0x8041D0F0 end:0x8041D208
+	.bss        start:0x804DBB98 end:0x804DBFA0
 
 RVL_SDK/bte/hidh_conn.c:
 	.text       start:0x802EF0A4 end:0x802F10E4
@@ -4223,9 +4232,6 @@ RVL_SDK/bte/l2c_main.c:
 	.text       start:0x802F4318 end:0x802F5348
 	.data       start:0x8041E824 end:0x8041EB28
 	.bss        start:0x804DBFA0 end:0x804DC788
-
-auto_data/bss_804DC788.c:
-	.bss        start:0x804DC788 end:0x804DCBA0
 
 RVL_SDK/bte/l2c_utils.c:
 	.text       start:0x802F5348 end:0x802F720C
@@ -4257,6 +4263,7 @@ RVL_SDK/bte/rfc_port_fsm.c:
 
 RVL_SDK/bte/rfc_port_if.c:
 	.text       start:0x802FB348 end:0x802FB874
+	.bss        start:0x804DC788 end:0x804DCBA0
 
 RVL_SDK/bte/rfc_ts_frames.c:
 	.text       start:0x802FB874 end:0x802FCEBC
@@ -4317,10 +4324,7 @@ RVL_SDK/dvd/dvdfs.c:
 	.text       start:0x803039A0 end:0x80304438 align:16
 	.data       start:0x804201C8 end:0x80420330
 	.sdata      start:0x8056F748 end:0x8056F758
-	.sbss       start:0x80570478 end:0x80570498
-
-auto_data/sbss_80570498.c:
-	.sbss       start:0x80570498 end:0x805704A0
+	.sbss       start:0x80570478 end:0x805704A0
 
 RVL_SDK/dvd/dvd.c:
 	.text       start:0x80304440 end:0x803091B4 align:16
@@ -4351,6 +4355,7 @@ RVL_SDK/text_80309F50.c:
 	.data       start:0x80420770 end:0x80420F38
 	.sdata      start:0x8056F770 end:0x8056F778
 	.sbss       start:0x80570548 end:0x80570550
+	.sdata2     start:0x805753D8 end:0x805753E0
 
 RVL_SDK/dvd/dvdDeviceError.c:
 	.text       start:0x8030A0C0 end:0x8030A34C align:16
@@ -4466,9 +4471,18 @@ RVL_SDK/gx/GXPerf.c:
 	.data       start:0x804227C8 end:0x804228B0
 
 HBM/text_80317BB0.c:
-	.text       start:0x80317BB0 end:0x80319690
-	.rodata     start:0x803D8048 end:0x803D8060
-	.data       start:0x804228B0 end:0x80422B90
+	.text       start:0x80317BB0 end:0x80317D60
+	.rodata     start:0x803D8048 end:0x803D8050
+	.data       start:0x804228B0 end:0x804228D8
+
+HBM/text_80317D60.c:
+	.text       start:0x80317D60 end:0x80317E70
+	.data       start:0x804228D8 end:0x80422920
+
+HBM/text_80317E70.c:
+	.text       start:0x80317E70 end:0x80319690
+	.rodata     start:0x803D8050 end:0x803D8060
+	.data       start:0x80422920 end:0x80422B90
 	.bss        start:0x804E71A8 end:0x804E71B0
 
 HBM/text_80319690.c:
@@ -4513,10 +4527,18 @@ HBM/text_80324FA0.c:
 	.bss        start:0x804E7388 end:0x804E7390
 
 auto/text_80325114.c:
-	.text       start:0x80325120 end:0x80326334 align:16
-	.rodata     start:0x803D8428 end:0x803D8440
-	.data       start:0x80423E38 end:0x80423E90
+	.text       start:0x80325120 end:0x80325FB0 align:16
+	.rodata     start:0x803D8428 end:0x803D8438
 	.bss        start:0x804E7390 end:0x804E73B8
+
+auto/text_80325FB0.c:
+	.text       start:0x80325FB0 end:0x80326070 align:16
+	.rodata     start:0x803D8438 end:0x803D8440
+	.data       start:0x80423E38 end:0x80423E68
+
+auto/text_80326070.c:
+	.text       start:0x80326070 end:0x80326334 align:16
+	.data       start:0x80423E68 end:0x80423E90
 
 auto/text_80326340.c:
 	.text       start:0x80326340 end:0x80327060 align:16
@@ -4524,31 +4546,24 @@ auto/text_80326340.c:
 	.data       start:0x80423E90 end:0x80423EE0
 	.bss        start:0x804E73B8 end:0x804E73C0
 
-auto_data/bss_804E73C0.c:
-	.bss        start:0x804E73C0 end:0x804E73D0
-
 auto/text_80327060.cpp:
 	.text       start:0x80327060 end:0x8032A2D0
 	.rodata     start:0x803D8448 end:0x803D8478
 	.data       start:0x80423EE0 end:0x80423F68
 
 auto/text_8032A2D0.c:
-	.text       start:0x8032A2D0 end:0x8032B2B0
+	.text       start:0x8032A2D0 end:0x8032B2C0
+	.ctors      start:0x803B31D4 end:0x803B31D8
 	.rodata     start:0x803D8478 end:0x803D8498
 	.data       start:0x80423F68 end:0x80423FD0
-
-auto/text_8032B2B0.c:
-	.text       start:0x8032B2B0 end:0x8032B2C0
-	.ctors      start:0x803B31D4 end:0x803B31D8
+	.bss        start:0x804E73C0 end:0x804E73C8
 
 auto/text_8032B2C0.c:
-	.text       start:0x8032B2C0 end:0x8032B800
+	.text       start:0x8032B2C0 end:0x8032B814
+	.ctors      start:0x803B31D8 end:0x803B31DC
 	.rodata     start:0x803D8498 end:0x803D84A0
 	.data       start:0x80423FD0 end:0x80424070
-
-auto/text_8032B800.c:
-	.text       start:0x8032B800 end:0x8032B814
-	.ctors      start:0x803B31D8 end:0x803B31DC
+	.bss        start:0x804E73C8 end:0x804E73D0
 
 auto/text_8032B814.cpp:
 	.text       start:0x8032B820 end:0x8032B880 align:16
@@ -4561,26 +4576,32 @@ auto/text_8032B880.cpp:
 	.data       start:0x80424088 end:0x80424138
 	.bss        start:0x804E73D0 end:0x804E73D8
 
-auto_data/bss_804E73D8.c:
-	.bss        start:0x804E73D8 end:0x804E73E0
-
 auto/text_8032CCC4.c:
-	.text       start:0x8032CCD0 end:0x8032F1B0 align:16
+	.text       start:0x8032CCD0 end:0x8032F1C4 align:16
+	.ctors      start:0x803B31E0 end:0x803B31E4
 	.rodata     start:0x803D84B8 end:0x803D84D0
 	.data       start:0x80424138 end:0x80424220
-
-auto_data/data_80424220.c:
-	.data       start:0x80424220 end:0x80425338
-
-auto/text_8032F1B0.c:
-	.text       start:0x8032F1B0 end:0x8032F1C4
-	.ctors      start:0x803B31E0 end:0x803B31E4
+	.bss        start:0x804E73D8 end:0x804E73E0
 
 auto/text_8032F1C4.c:
-	.text       start:0x8032F1D0 end:0x80331C98 align:16
-	.rodata     start:0x803D84D0 end:0x803D8518
-	.data       start:0x80425338 end:0x80425508
+	.text       start:0x8032F1D0 end:0x8032F480 align:16
+	.rodata     start:0x803D84D0 end:0x803D84F8
+	.data       start:0x80424220 end:0x80425338
+
+auto/text_8032F480.c:
+	.text       start:0x8032F480 end:0x8032F500 align:16
+
+auto/text_8032F500.c:
+	.text       start:0x8032F500 end:0x8032F620 align:16
+
+auto/text_8032F620.c:
+	.text       start:0x8032F620 end:0x80331020 align:16
+	.rodata     start:0x803D84F8 end:0x803D8518
 	.bss        start:0x804E73E0 end:0x804E73F8
+
+auto/text_80331020.c:
+	.text       start:0x80331020 end:0x80331C98 align:16
+	.data       start:0x80425338 end:0x80425508
 
 auto/text_80331CA0.cpp:
 	.text       start:0x80331CA0 end:0x80332760 align:16

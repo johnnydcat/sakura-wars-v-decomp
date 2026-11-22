@@ -324,7 +324,7 @@ void *fn_802ABEE0(void) {
     void fn_802AC050(void *);
     static u8 lbl_804A6538[12];
     static u8 lbl_804A6544[60];
-    extern s8 lbl_805701D0;
+    static s8 lbl_805701D0; /* the guard of the function-local static object (.sbss) */
     u8 *self;
 
     if (lbl_805701D0 == 0) {

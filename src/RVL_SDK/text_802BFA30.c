@@ -1,5 +1,12 @@
 /* Functions from 0x802BFA30 to 0x802C7418, a part of text_802BE5A0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* WPAD's .sdata, in definition order (moved from the data-only auto_data/sdata_8056F638.c): __WPADVersion, then the
+   file's small variables (its short strings are literals) */
+extern u8 lbl_80417498[];
+char *lbl_8056F640 = (char *)lbl_80417498;
+s32 lbl_8056F644 = -1;
+u16 lbl_8056F648[4] = { 6, 4, 6, 0 };
+u16 lbl_8056F650[4] = { 30, 30, 30, 0 };
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
@@ -2228,7 +2235,6 @@ void fn_802C1CB0(s32 arg0,s32 arg1) {
 s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
 s32 fn_802C6C10(void*,u32,u8,s32);
 void fn_802CC980(s32,...);
-extern char lbl_8056F658[4];
 u8 *p=lbl_804A6CD0[arg0];
 u16 size;
 u32 address;
@@ -2241,7 +2247,7 @@ M2C_FIELD(p,s32*,0x8BC)=0;
 OSRestoreInterrupts(level);
 size=(u16)(arg1==0?20:42);
 address=(u32)(arg1==0?0x176C:0);
-fn_802CC980((s32)" ==>this error means that the firmware is for NDEV %s\n",M2C_FIELD(p,s32*,0x8E0)?lbl_8056F658:"2.1 or later");
+fn_802CC980((s32)" ==>this error means that the firmware is for NDEV %s\n",M2C_FIELD(p,s32*,0x8E0)?"2.0":"2.1 or later");
 mask=(u8)((p[0x8C1]==3)?1:(1<<arg0));
 fn_802C6C10(p+0x160,0,p[0x98E],(s32)fn_802C1BC0);
 WSendDPD(p,fn_802C1BC0);
@@ -2290,7 +2296,6 @@ void fn_802C26D0(void *arg0,s32 arg1);
 #pragma cplusplus reset
 void fn_802C26D0(void *arg0,s32 arg1) {
 extern u8 lbl_80417498[],lbl_804A7CE0[],lbl_80570370[4];
-extern char lbl_8056F664[7],lbl_8056F65C[7];
 void fn_802CC980(s32,...);s32 fn_802C25B0(void*);void fn_802C14B0(s32);s32 memcmp(void*,void*,s32);s32 fn_802CC9D0(void);
 void fn_802C1CB0(s32,s32);M2C_UNK fn_802BCB70(void);void fn_802C3830(s32,void*,u32);
 M2C_UNK memcpy(void*,void*,s32);M2C_UNK memset(void*,s32,s32);s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);
@@ -2300,7 +2305,7 @@ s32 level,inner;
 struct CB { s8 v; } count, count2;
 s32 pos,end;
 id=M2C_FIELD(arg0,u8*,0x56);
-fn_802CC980((s32)(base+0x1d0),arg1?lbl_8056F65C:lbl_8056F664);
+fn_802CC980((s32)(base+0x1d0),arg1?"opened":"closed");
 if(arg1){u8 *p;
 arg1=fn_802C25B0(arg0);if(arg1<0)return;
 lbl_804A7CE0[id]=arg1;fn_802C14B0(arg1);p=lbl_804A6CD0[arg1];

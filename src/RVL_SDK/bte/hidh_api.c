@@ -67,7 +67,7 @@ static void hidh_search_callback(UINT16 sdp_result);
  */
 
 // .bss
-extern tHID_HOST_CTB hh_cb;
+tHID_HOST_CTB hh_cb; /* the HID host control block (.bss) */
 
 /*******************************************************************************
  * functions

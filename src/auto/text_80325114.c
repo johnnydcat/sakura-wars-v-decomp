@@ -1,4 +1,4 @@
-/* Functions from 0x80325120 to 0x80326334, a part of text_80325114.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x80325120 to 0x80325FB0, a part of text_80325114.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
 const f32 lbl_803D8428[] = { 0.0f };
@@ -8,12 +8,12 @@ extern void *lbl_80423E60[2];
 extern void *lbl_80423E88[2];
 void *fn_80326030(void *arg0, s32 arg1);
 void *fn_80326180();
-void *lbl_80423E38[3] = { &lbl_80423E60, 0, &fn_80326030 };
-char lbl_80423E44[] = "nw4hbm::lyt::DrawInfo";
-void *lbl_80423E60[2] = { &lbl_80423E44, 0 };
-void *lbl_80423E68[3] = { &lbl_80423E88, 0, &fn_80326180 };
-char lbl_80423E74[] = "nw4hbm::lyt::Group";
-void *lbl_80423E88[2] = { &lbl_80423E74, 0 };
+extern void *lbl_80423E38[3];
+extern char lbl_80423E44[];
+extern void *lbl_80423E60[2];
+extern void *lbl_80423E68[3];
+extern char lbl_80423E74[];
+extern void *lbl_80423E88[2];
 
 void fn_80325CD0(const u64 *, const void *, s32 *);
 #pragma push
@@ -680,34 +680,9 @@ M2C_UNK fn_80325E70(u8 *arg0, s32 arg1, s32 arg2) {
     fn_80314FD0(arg0, M2C_FIELD(node, s32 *, 0x14), M2C_FIELD(node, s32 *, 0x18), 0, (f32) M2C_FIELD(node, u8 *, 0x21), (f32) M2C_FIELD(node, u8 *, 0x22), M2C_FIELD(node, f32 *, 0x1C), M2C_FIELD(node, u8 *, 0x20), 0);
 }
 
-void *fn_80325FB0(void *arg0) {
-    M2C_UNK memset(void *, s32, s32);
-    M2C_UNK fn_80345F00(void *);
-    extern const f32 lbl_803D8438[];
-    extern const f32 lbl_803D843C[];
-    extern void *lbl_80423E38[];
+void * fn_80325FB0(void *arg0);
 
-    M2C_FIELD(arg0, void **, 0) = lbl_80423E38;
-    M2C_FIELD(arg0, f32 *, 0x34) = lbl_803D8438[0];
-    M2C_FIELD(arg0, f32 *, 0x38) = lbl_803D8438[0];
-    M2C_FIELD(arg0, f32 *, 0x3C) = lbl_803D8438[0];
-    M2C_FIELD(arg0, f32 *, 0x40) = lbl_803D8438[0];
-    M2C_FIELD(arg0, f32 *, 0x44) = lbl_803D843C[0];
-    M2C_FIELD(arg0, f32 *, 0x48) = lbl_803D843C[0];
-    M2C_FIELD(arg0, f32 *, 0x4C) = lbl_803D843C[0];
-    memset((u8 *) arg0 + 0x50, 0, 1);
-    fn_80345F00((u8 *) arg0 + 4);
-    return arg0;
-}
-
-void *fn_80326030(void *arg0, s32 arg1) {
-    void fn_8000D810(void *);
-
-    if ((arg0 != NULL) && (arg1 > 0)) {
-        fn_8000D810(arg0);
-    }
-    return arg0;
-}
+void * fn_80326030(void *arg0, s32 arg1);
 
 #pragma cplusplus on
 struct It80326 { void *p; It80326(void *q) : p(q) {} };
@@ -724,122 +699,27 @@ static inline void PushBack80326(s32 list, void *node) { s32 sp8; int fn_803311B
 #pragma push
 #pragma opt_loop_invariants off
 #pragma opt_lifetimes off
-void *fn_80326070(void *arg0, void *arg1, void *arg2) {
-s32 MEMAllocFromAllocator(s32,s32);
-int fn_803311B0();
-extern void *lbl_80423E68[];
-void *end;
-void *list;
-s32 offset;
-u8 *entries;
-s32 i;
-void *value;
-void *node;
-void *insert;
-M2C_FIELD(arg0,s32*,4)=0;
-M2C_FIELD(arg0,void**,0)=lbl_80423E68;
-M2C_FIELD(arg0,s32*,8)=0;
-M2C_FIELD(arg0,s32*,0xC)=0;
-M2C_FIELD(arg0,void**,0x10)=(u8*)arg0+0x10;
-M2C_FIELD(arg0,void**,0x14)=(u8*)arg0+0x10;
-M2C_FIELD(arg0,u8*,0x28)=0;
-memcpy((u8*)arg0+0x18,(u8*)arg1+8,0x10);
-entries=(u8*)arg1+0x1C;
-for(i=0,offset=0;i<M2C_FIELD(arg1,u16*,0x18);offset+=0x10,i++) {
-value=Lookup80326(arg2,(s32)(entries+offset));
-if((s32)value!=0) {
-node=(void*)MEMAllocFromAllocator(lbl_804E73B8[0],0xC);
-if((s32)node!=0) {
-insert=node;
-if((s32)node!=0) { M2C_FIELD(node,s32*,0)=0; M2C_FIELD(node,s32*,4)=0; }
-M2C_FIELD(node,void**,8)=value;
-list=(u8*)arg0+0xC;
-end=(u8*)arg0+0x10;
-fn_803311B0(list,&end,insert);
-}
-}
-}
-return arg0;
-}
+void * fn_80326070(void *arg0, void *arg1, void *arg2);
 #pragma opt_lifetimes reset
 #pragma cplusplus off
 #pragma cplusplus off
 #pragma cplusplus reset
 #pragma cplusplus reset
 #pragma opt_lifetimes off
-void *fn_80326180(struct { void *vtbl; u8 pad[8]; u32 size; void *head; } *arg0, s32 arg1) {
-    extern void *lbl_80423E68[];
-    void fn_8000D810();
-    M2C_UNK fn_803310D0(void *, s32);
-    M2C_UNK MEMFreeToAllocator(s32, s32);
-    struct It { void *p; } it, end, pos;
-    void *cur;
-
-    if (arg0) {
-        arg0->vtbl = lbl_80423E68;
-        it.p = arg0->head;
-        end.p = &arg0->head;
-        while (it.p != end.p) {
-            cur = it.p;
-            it.p = M2C_FIELD(it.p, void **, 0);
-            pos.p = cur;
-            fn_80331160(&arg0->size, &pos.p);
-            MEMFreeToAllocator(lbl_804E73B8[0], (s32) cur);
-        }
-        if (&arg0->size) {
-            fn_803310D0(&arg0->size, 0);
-        }
-        if (arg1 > 0) {
-            fn_8000D810(arg0);
-        }
-    }
-    return arg0;
-}
+void * fn_80326180(struct { void *vtbl; u8 pad[8]; u32 size; void *head; } *arg0, s32 arg1);
 #pragma opt_lifetimes reset
 
 #pragma push
 #pragma opt_strength_reduction off
 #pragma cplusplus on
-extern "C" void *fn_80326230(void *arg0, s32 arg1) {
-    struct It { void *p; } it, end, pos;
-    u8 *cur;
-    DtorObj8032 *obj;
-
-    if (arg0) {
-        it.p = M2C_FIELD(arg0, void **, 4);
-        end.p = (u8 *) arg0 + 4;
-        while (it.p != end.p) {
-            cur = (u8 *) it.p;
-            it.p = M2C_FIELD(it.p, void **, 0);
-            pos.p = cur;
-            fn_80331160(arg0, &pos.p);
-            if (cur[0x24] == 0) {
-                obj = (DtorObj8032 *) (cur - 4);
-                obj->~DtorObj8032();
-                MEMFreeToAllocator(lbl_804E73B8[0], (s32) obj);
-            }
-        }
-        if (arg0) {
-            fn_803310D0(arg0, 0);
-        }
-        if (arg1 > 0) {
-            fn_8000D810(arg0);
-        }
-    }
-    return arg0;
-}
+extern "C" void * fn_80326230(void *arg0, s32 arg1);
 #pragma cplusplus reset
 #pragma pop
 
 #pragma cplusplus reset
 
 #pragma cplusplus off
-void fn_80326300(s32 arg0, s32 arg1) {
-    s32 sp8;
-
-    sp8 = arg0 + 4;
-    fn_803311B0(arg0, &sp8, arg1 + 4);
-}
+void fn_80326300(s32 arg0, s32 arg1);
 
 #pragma cplusplus off
 void * fn_80326340(struct { u32 size; void *head; } *arg0, s32 arg1);
@@ -1185,5 +1065,5 @@ u64 fn_8032B1C0(void *arg0);
 
 s32 fn_8032B2A0(void *arg0);
 
-const f32 lbl_803D8438[] = { 0.0f };
-const f32 lbl_803D843C[] = { 1.0f };
+extern const f32 lbl_803D8438[];
+extern const f32 lbl_803D843C[];

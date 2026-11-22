@@ -1,4 +1,4 @@
-/* Functions from 0x8032F1D0 to 0x80331C98, a part of text_8032F1C4.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x8032F1D0 to 0x8032F480, a part of text_8032F1C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #pragma push
 #pragma dont_inline off
@@ -23,16 +23,7 @@ static inline void RectNormalize8032F1C4(f32 *rect) {
 typedef struct TexKeyFields { s32 a; u32 b; s32 c; s32 d; } TexKeyFields;
 typedef struct TexKeyRef { TexKeyFields *p; } TexKeyRef;
 struct Col { u8 r, g, b, a; };
-static inline struct Col GetClearColor8032(void) {
-    static u8 guard;
-    static struct Col color;
-    if ((s8) guard == 0) {
-        *(s32 *) &color = 0;
-        guard = 1;
-    }
-    return color;
-}
-static TexKeyFields lbl_804E73E8;
+/* (CharWriter's static objects are text_8032F620.c's) */
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
@@ -119,7 +110,308 @@ typedef struct {
 const f32 lbl_803D84D0[] = { 65536.0f };
 const f32 lbl_803D84D4[] = { 0.0f, 1.0f, 32.0f, 64.0f, -1.0f, -64.0f, 128.0f, -128.0f, 0.0f };
 
-extern SinEntry lbl_80424220[];
+/* the sin/cos table (.data, 257 samples: sin, cos, sin delta, cos delta) and the atan table that follows it; moved
+   from the data-only auto_data/data_80424220.c */
+SinEntry lbl_80424220[257] = {
+    { 0.0f, 1.0f, 0.024541f, -0.000301f },
+    { 0.024541f, 0.999699f, 0.024526f, -0.000903f },
+    { 0.049068f, 0.998795f, 0.024497f, -0.001505f },
+    { 0.073565f, 0.99729f, 0.024453f, -0.002106f },
+    { 0.098017f, 0.995185f, 0.024394f, -0.002705f },
+    { 0.122411f, 0.99248f, 0.02432f, -0.003303f },
+    { 0.14673f, 0.989177f, 0.024231f, -0.003899f },
+    { 0.170962f, 0.985278f, 0.024128f, -0.004492f },
+    { 0.19509f, 0.980785f, 0.024011f, -0.005083f },
+    { 0.219101f, 0.975702f, 0.023879f, -0.005671f },
+    { 0.24298f, 0.970031f, 0.023733f, -0.006255f },
+    { 0.266713f, 0.963776f, 0.023572f, -0.006836f },
+    { 0.290285f, 0.95694f, 0.023397f, -0.007412f },
+    { 0.313682f, 0.949528f, 0.023208f, -0.007984f },
+    { 0.33689f, 0.941544f, 0.023005f, -0.008551f },
+    { 0.359895f, 0.932993f, 0.022788f, -0.009113f },
+    { 0.382683f, 0.92388f, 0.022558f, -0.00967f },
+    { 0.405241f, 0.91421f, 0.022314f, -0.01022f },
+    { 0.427555f, 0.903989f, 0.022056f, -0.010765f },
+    { 0.449611f, 0.893224f, 0.021785f, -0.011303f },
+    { 0.471397f, 0.881921f, 0.021501f, -0.011834f },
+    { 0.492898f, 0.870087f, 0.021205f, -0.012358f },
+    { 0.514103f, 0.857729f, 0.020895f, -0.012875f },
+    { 0.534998f, 0.844854f, 0.020573f, -0.013384f },
+    { 0.55557f, 0.83147f, 0.020238f, -0.013885f },
+    { 0.575808f, 0.817585f, 0.019891f, -0.014377f },
+    { 0.595699f, 0.803208f, 0.019532f, -0.014861f },
+    { 0.615232f, 0.788346f, 0.019162f, -0.015336f },
+    { 0.634393f, 0.77301f, 0.01878f, -0.015802f },
+    { 0.653173f, 0.757209f, 0.018386f, -0.016258f },
+    { 0.671559f, 0.740951f, 0.017982f, -0.016704f },
+    { 0.689541f, 0.724247f, 0.017566f, -0.01714f },
+    { 0.707107f, 0.707107f, 0.01714f, -0.017566f },
+    { 0.724247f, 0.689541f, 0.016704f, -0.017982f },
+    { 0.740951f, 0.671559f, 0.016258f, -0.018386f },
+    { 0.757209f, 0.653173f, 0.015802f, -0.01878f },
+    { 0.77301f, 0.634393f, 0.015336f, -0.019162f },
+    { 0.788346f, 0.615232f, 0.014861f, -0.019532f },
+    { 0.803208f, 0.595699f, 0.014377f, -0.019891f },
+    { 0.817585f, 0.575808f, 0.013885f, -0.020238f },
+    { 0.83147f, 0.55557f, 0.013384f, -0.020573f },
+    { 0.844854f, 0.534998f, 0.012875f, -0.020895f },
+    { 0.857729f, 0.514103f, 0.012358f, -0.021205f },
+    { 0.870087f, 0.492898f, 0.011834f, -0.021501f },
+    { 0.881921f, 0.471397f, 0.011303f, -0.021785f },
+    { 0.893224f, 0.449611f, 0.010765f, -0.022056f },
+    { 0.903989f, 0.427555f, 0.01022f, -0.022314f },
+    { 0.91421f, 0.405241f, 0.00967f, -0.022558f },
+    { 0.92388f, 0.382683f, 0.009113f, -0.022788f },
+    { 0.932993f, 0.359895f, 0.008551f, -0.023005f },
+    { 0.941544f, 0.33689f, 0.007984f, -0.023208f },
+    { 0.949528f, 0.313682f, 0.007412f, -0.023397f },
+    { 0.95694f, 0.290285f, 0.006836f, -0.023572f },
+    { 0.963776f, 0.266713f, 0.006255f, -0.023733f },
+    { 0.970031f, 0.24298f, 0.005671f, -0.023879f },
+    { 0.975702f, 0.219101f, 0.005083f, -0.024011f },
+    { 0.980785f, 0.19509f, 0.004492f, -0.024128f },
+    { 0.985278f, 0.170962f, 0.003899f, -0.024231f },
+    { 0.989177f, 0.14673f, 0.003303f, -0.02432f },
+    { 0.99248f, 0.122411f, 0.002705f, -0.024394f },
+    { 0.995185f, 0.098017f, 0.002106f, -0.024453f },
+    { 0.99729f, 0.073565f, 0.001505f, -0.024497f },
+    { 0.998795f, 0.049068f, 0.000903f, -0.024526f },
+    { 0.999699f, 0.024541f, 0.000301f, -0.024541f },
+    { 1.0f, 0.0f, -0.000301f, -0.024541f },
+    { 0.999699f, -0.024541f, -0.000903f, -0.024526f },
+    { 0.998795f, -0.049068f, -0.001505f, -0.024497f },
+    { 0.99729f, -0.073565f, -0.002106f, -0.024453f },
+    { 0.995185f, -0.098017f, -0.002705f, -0.024394f },
+    { 0.99248f, -0.122411f, -0.003303f, -0.02432f },
+    { 0.989177f, -0.14673f, -0.003899f, -0.024231f },
+    { 0.985278f, -0.170962f, -0.004492f, -0.024128f },
+    { 0.980785f, -0.19509f, -0.005083f, -0.024011f },
+    { 0.975702f, -0.219101f, -0.005671f, -0.023879f },
+    { 0.970031f, -0.24298f, -0.006255f, -0.023733f },
+    { 0.963776f, -0.266713f, -0.006836f, -0.023572f },
+    { 0.95694f, -0.290285f, -0.007412f, -0.023397f },
+    { 0.949528f, -0.313682f, -0.007984f, -0.023208f },
+    { 0.941544f, -0.33689f, -0.008551f, -0.023005f },
+    { 0.932993f, -0.359895f, -0.009113f, -0.022788f },
+    { 0.92388f, -0.382683f, -0.00967f, -0.022558f },
+    { 0.91421f, -0.405241f, -0.01022f, -0.022314f },
+    { 0.903989f, -0.427555f, -0.010765f, -0.022056f },
+    { 0.893224f, -0.449611f, -0.011303f, -0.021785f },
+    { 0.881921f, -0.471397f, -0.011834f, -0.021501f },
+    { 0.870087f, -0.492898f, -0.012358f, -0.021205f },
+    { 0.857729f, -0.514103f, -0.012875f, -0.020895f },
+    { 0.844854f, -0.534998f, -0.013384f, -0.020573f },
+    { 0.83147f, -0.55557f, -0.013885f, -0.020238f },
+    { 0.817585f, -0.575808f, -0.014377f, -0.019891f },
+    { 0.803208f, -0.595699f, -0.014861f, -0.019532f },
+    { 0.788346f, -0.615232f, -0.015336f, -0.019162f },
+    { 0.77301f, -0.634393f, -0.015802f, -0.01878f },
+    { 0.757209f, -0.653173f, -0.016258f, -0.018386f },
+    { 0.740951f, -0.671559f, -0.016704f, -0.017982f },
+    { 0.724247f, -0.689541f, -0.01714f, -0.017566f },
+    { 0.707107f, -0.707107f, -0.017566f, -0.01714f },
+    { 0.689541f, -0.724247f, -0.017982f, -0.016704f },
+    { 0.671559f, -0.740951f, -0.018386f, -0.016258f },
+    { 0.653173f, -0.757209f, -0.01878f, -0.015802f },
+    { 0.634393f, -0.77301f, -0.019162f, -0.015336f },
+    { 0.615232f, -0.788346f, -0.019532f, -0.014861f },
+    { 0.595699f, -0.803208f, -0.019891f, -0.014377f },
+    { 0.575808f, -0.817585f, -0.020238f, -0.013885f },
+    { 0.55557f, -0.83147f, -0.020573f, -0.013384f },
+    { 0.534998f, -0.844854f, -0.020895f, -0.012875f },
+    { 0.514103f, -0.857729f, -0.021205f, -0.012358f },
+    { 0.492898f, -0.870087f, -0.021501f, -0.011834f },
+    { 0.471397f, -0.881921f, -0.021785f, -0.011303f },
+    { 0.449611f, -0.893224f, -0.022056f, -0.010765f },
+    { 0.427555f, -0.903989f, -0.022314f, -0.01022f },
+    { 0.405241f, -0.91421f, -0.022558f, -0.00967f },
+    { 0.382683f, -0.92388f, -0.022788f, -0.009113f },
+    { 0.359895f, -0.932993f, -0.023005f, -0.008551f },
+    { 0.33689f, -0.941544f, -0.023208f, -0.007984f },
+    { 0.313682f, -0.949528f, -0.023397f, -0.007412f },
+    { 0.290285f, -0.95694f, -0.023572f, -0.006836f },
+    { 0.266713f, -0.963776f, -0.023733f, -0.006255f },
+    { 0.24298f, -0.970031f, -0.023879f, -0.005671f },
+    { 0.219101f, -0.975702f, -0.024011f, -0.005083f },
+    { 0.19509f, -0.980785f, -0.024128f, -0.004492f },
+    { 0.170962f, -0.985278f, -0.024231f, -0.003899f },
+    { 0.14673f, -0.989177f, -0.02432f, -0.003303f },
+    { 0.122411f, -0.99248f, -0.024394f, -0.002705f },
+    { 0.098017f, -0.995185f, -0.024453f, -0.002106f },
+    { 0.073565f, -0.99729f, -0.024497f, -0.001505f },
+    { 0.049068f, -0.998795f, -0.024526f, -0.000903f },
+    { 0.024541f, -0.999699f, -0.024541f, -0.000301f },
+    { 0.0f, -1.0f, -0.024541f, 0.000301f },
+    { -0.024541f, -0.999699f, -0.024526f, 0.000903f },
+    { -0.049068f, -0.998795f, -0.024497f, 0.001505f },
+    { -0.073565f, -0.99729f, -0.024453f, 0.002106f },
+    { -0.098017f, -0.995185f, -0.024394f, 0.002705f },
+    { -0.122411f, -0.99248f, -0.02432f, 0.003303f },
+    { -0.14673f, -0.989177f, -0.024231f, 0.003899f },
+    { -0.170962f, -0.985278f, -0.024128f, 0.004492f },
+    { -0.19509f, -0.980785f, -0.024011f, 0.005083f },
+    { -0.219101f, -0.975702f, -0.023879f, 0.005671f },
+    { -0.24298f, -0.970031f, -0.023733f, 0.006255f },
+    { -0.266713f, -0.963776f, -0.023572f, 0.006836f },
+    { -0.290285f, -0.95694f, -0.023397f, 0.007412f },
+    { -0.313682f, -0.949528f, -0.023208f, 0.007984f },
+    { -0.33689f, -0.941544f, -0.023005f, 0.008551f },
+    { -0.359895f, -0.932993f, -0.022788f, 0.009113f },
+    { -0.382683f, -0.92388f, -0.022558f, 0.00967f },
+    { -0.405241f, -0.91421f, -0.022314f, 0.01022f },
+    { -0.427555f, -0.903989f, -0.022056f, 0.010765f },
+    { -0.449611f, -0.893224f, -0.021785f, 0.011303f },
+    { -0.471397f, -0.881921f, -0.021501f, 0.011834f },
+    { -0.492898f, -0.870087f, -0.021205f, 0.012358f },
+    { -0.514103f, -0.857729f, -0.020895f, 0.012875f },
+    { -0.534998f, -0.844854f, -0.020573f, 0.013384f },
+    { -0.55557f, -0.83147f, -0.020238f, 0.013885f },
+    { -0.575808f, -0.817585f, -0.019891f, 0.014377f },
+    { -0.595699f, -0.803208f, -0.019532f, 0.014861f },
+    { -0.615232f, -0.788346f, -0.019162f, 0.015336f },
+    { -0.634393f, -0.77301f, -0.01878f, 0.015802f },
+    { -0.653173f, -0.757209f, -0.018386f, 0.016258f },
+    { -0.671559f, -0.740951f, -0.017982f, 0.016704f },
+    { -0.689541f, -0.724247f, -0.017566f, 0.01714f },
+    { -0.707107f, -0.707107f, -0.01714f, 0.017566f },
+    { -0.724247f, -0.689541f, -0.016704f, 0.017982f },
+    { -0.740951f, -0.671559f, -0.016258f, 0.018386f },
+    { -0.757209f, -0.653173f, -0.015802f, 0.01878f },
+    { -0.77301f, -0.634393f, -0.015336f, 0.019162f },
+    { -0.788346f, -0.615232f, -0.014861f, 0.019532f },
+    { -0.803208f, -0.595699f, -0.014377f, 0.019891f },
+    { -0.817585f, -0.575808f, -0.013885f, 0.020238f },
+    { -0.83147f, -0.55557f, -0.013384f, 0.020573f },
+    { -0.844854f, -0.534998f, -0.012875f, 0.020895f },
+    { -0.857729f, -0.514103f, -0.012358f, 0.021205f },
+    { -0.870087f, -0.492898f, -0.011834f, 0.021501f },
+    { -0.881921f, -0.471397f, -0.011303f, 0.021785f },
+    { -0.893224f, -0.449611f, -0.010765f, 0.022056f },
+    { -0.903989f, -0.427555f, -0.01022f, 0.022314f },
+    { -0.91421f, -0.405241f, -0.00967f, 0.022558f },
+    { -0.92388f, -0.382683f, -0.009113f, 0.022788f },
+    { -0.932993f, -0.359895f, -0.008551f, 0.023005f },
+    { -0.941544f, -0.33689f, -0.007984f, 0.023208f },
+    { -0.949528f, -0.313682f, -0.007412f, 0.023397f },
+    { -0.95694f, -0.290285f, -0.006836f, 0.023572f },
+    { -0.963776f, -0.266713f, -0.006255f, 0.023733f },
+    { -0.970031f, -0.24298f, -0.005671f, 0.023879f },
+    { -0.975702f, -0.219101f, -0.005083f, 0.024011f },
+    { -0.980785f, -0.19509f, -0.004492f, 0.024128f },
+    { -0.985278f, -0.170962f, -0.003899f, 0.024231f },
+    { -0.989177f, -0.14673f, -0.003303f, 0.02432f },
+    { -0.99248f, -0.122411f, -0.002705f, 0.024394f },
+    { -0.995185f, -0.098017f, -0.002106f, 0.024453f },
+    { -0.99729f, -0.073565f, -0.001505f, 0.024497f },
+    { -0.998795f, -0.049068f, -0.000903f, 0.024526f },
+    { -0.999699f, -0.024541f, -0.000301f, 0.024541f },
+    { -1.0f, -0.0f, 0.000301f, 0.024541f },
+    { -0.999699f, 0.024541f, 0.000903f, 0.024526f },
+    { -0.998795f, 0.049068f, 0.001505f, 0.024497f },
+    { -0.99729f, 0.073565f, 0.002106f, 0.024453f },
+    { -0.995185f, 0.098017f, 0.002705f, 0.024394f },
+    { -0.99248f, 0.122411f, 0.003303f, 0.02432f },
+    { -0.989177f, 0.14673f, 0.003899f, 0.024231f },
+    { -0.985278f, 0.170962f, 0.004492f, 0.024128f },
+    { -0.980785f, 0.19509f, 0.005083f, 0.024011f },
+    { -0.975702f, 0.219101f, 0.005671f, 0.023879f },
+    { -0.970031f, 0.24298f, 0.006255f, 0.023733f },
+    { -0.963776f, 0.266713f, 0.006836f, 0.023572f },
+    { -0.95694f, 0.290285f, 0.007412f, 0.023397f },
+    { -0.949528f, 0.313682f, 0.007984f, 0.023208f },
+    { -0.941544f, 0.33689f, 0.008551f, 0.023005f },
+    { -0.932993f, 0.359895f, 0.009113f, 0.022788f },
+    { -0.92388f, 0.382683f, 0.00967f, 0.022558f },
+    { -0.91421f, 0.405241f, 0.01022f, 0.022314f },
+    { -0.903989f, 0.427555f, 0.010765f, 0.022056f },
+    { -0.893224f, 0.449611f, 0.011303f, 0.021785f },
+    { -0.881921f, 0.471397f, 0.011834f, 0.021501f },
+    { -0.870087f, 0.492898f, 0.012358f, 0.021205f },
+    { -0.857729f, 0.514103f, 0.012875f, 0.020895f },
+    { -0.844854f, 0.534998f, 0.013384f, 0.020573f },
+    { -0.83147f, 0.55557f, 0.013885f, 0.020238f },
+    { -0.817585f, 0.575808f, 0.014377f, 0.019891f },
+    { -0.803208f, 0.595699f, 0.014861f, 0.019532f },
+    { -0.788346f, 0.615232f, 0.015336f, 0.019162f },
+    { -0.77301f, 0.634393f, 0.015802f, 0.01878f },
+    { -0.757209f, 0.653173f, 0.016258f, 0.018386f },
+    { -0.740951f, 0.671559f, 0.016704f, 0.017982f },
+    { -0.724247f, 0.689541f, 0.01714f, 0.017566f },
+    { -0.707107f, 0.707107f, 0.017566f, 0.01714f },
+    { -0.689541f, 0.724247f, 0.017982f, 0.016704f },
+    { -0.671559f, 0.740951f, 0.018386f, 0.016258f },
+    { -0.653173f, 0.757209f, 0.01878f, 0.015802f },
+    { -0.634393f, 0.77301f, 0.019162f, 0.015336f },
+    { -0.615232f, 0.788346f, 0.019532f, 0.014861f },
+    { -0.595699f, 0.803208f, 0.019891f, 0.014377f },
+    { -0.575808f, 0.817585f, 0.020238f, 0.013885f },
+    { -0.55557f, 0.83147f, 0.020573f, 0.013384f },
+    { -0.534998f, 0.844854f, 0.020895f, 0.012875f },
+    { -0.514103f, 0.857729f, 0.021205f, 0.012358f },
+    { -0.492898f, 0.870087f, 0.021501f, 0.011834f },
+    { -0.471397f, 0.881921f, 0.021785f, 0.011303f },
+    { -0.449611f, 0.893224f, 0.022056f, 0.010765f },
+    { -0.427555f, 0.903989f, 0.022314f, 0.01022f },
+    { -0.405241f, 0.91421f, 0.022558f, 0.00967f },
+    { -0.382683f, 0.92388f, 0.022788f, 0.009113f },
+    { -0.359895f, 0.932993f, 0.023005f, 0.008551f },
+    { -0.33689f, 0.941544f, 0.023208f, 0.007984f },
+    { -0.313682f, 0.949528f, 0.023397f, 0.007412f },
+    { -0.290285f, 0.95694f, 0.023572f, 0.006836f },
+    { -0.266713f, 0.963776f, 0.023733f, 0.006255f },
+    { -0.24298f, 0.970031f, 0.023879f, 0.005671f },
+    { -0.219101f, 0.975702f, 0.024011f, 0.005083f },
+    { -0.19509f, 0.980785f, 0.024128f, 0.004492f },
+    { -0.170962f, 0.985278f, 0.024231f, 0.003899f },
+    { -0.14673f, 0.989177f, 0.02432f, 0.003303f },
+    { -0.122411f, 0.99248f, 0.024394f, 0.002705f },
+    { -0.098017f, 0.995185f, 0.024453f, 0.002106f },
+    { -0.073565f, 0.99729f, 0.024497f, 0.001505f },
+    { -0.049068f, 0.998795f, 0.024526f, 0.000903f },
+    { -0.024541f, 0.999699f, 0.024541f, 0.000301f },
+    { -0.0f, 1.0f, 0.024541f, -0.000301f },
+};
+
+typedef struct {
+    f32 a;
+    f32 b;
+} AtanEntry;
+
+AtanEntry lbl_80425230[33] = {
+    { 0.0f, 1.2728254f },
+    { 1.2728254f, 1.2703458f },
+    { 2.5431712f, 1.2654155f },
+    { 3.8085866f, 1.2580916f },
+    { 5.0666785f, 1.2484571f },
+    { 6.3151355f, 1.2366195f },
+    { 7.551755f, 1.2227072f },
+    { 8.774462f, 1.2068666f },
+    { 9.981329f, 1.1892582f },
+    { 11.170587f, 1.1700529f },
+    { 12.34064f, 1.149428f },
+    { 13.4900675f, 1.1275644f },
+    { 14.617632f, 1.1046423f },
+    { 15.722275f, 1.0808387f },
+    { 16.803114f, 1.0563251f },
+    { 17.859438f, 1.0312649f },
+    { 18.890703f, 1.005812f },
+    { 19.896515f, 0.98010963f },
+    { 20.876625f, 0.9542891f },
+    { 21.830914f, 0.9284698f },
+    { 22.759384f, 0.90275896f },
+    { 23.662142f, 0.87725157f },
+    { 24.539394f, 0.8520309f },
+    { 25.391424f, 0.8271689f },
+    { 26.218594f, 0.802727f },
+    { 27.02132f, 0.77875656f },
+    { 27.800077f, 0.7553001f },
+    { 28.555378f, 0.7323915f },
+    { 29.28777f, 0.7100574f },
+    { 29.997826f, 0.6883175f },
+    { 30.686144f, 0.66718566f },
+    { 31.353329f, 0.6466705f },
+    { 32.0f, 0.62677616f },
+};
 
 typedef struct {
     s32 a;
@@ -425,11 +717,6 @@ f32 fn_8032F250(f32 fidx) {
 #pragma push
 #pragma fp_contract off
 f32 fn_8032F2C0(f32 farg0, f32 farg1) {
-    typedef struct {
-        f32 a;
-        f32 b;
-    } AtanEntry;
-    extern const AtanEntry lbl_80425230[];
     const f32 *p;
     f32 den;
     f32 bias;
@@ -523,120 +810,30 @@ f32 fn_8032F2C0(f32 farg0, f32 farg1) {
 #pragma pop
 #pragma pop
 
-s32 fn_8032F480(void *arg0, u32 arg1, u32 arg2, u32 arg3) {
-    if (M2C_FIELD(arg0, u32 *, 0) != arg1) {
-        return 0;
-    }
-    if (M2C_FIELD(arg0, u16 *, 4) != 0xFEFF) {
-        return 0;
-    }
-    if (M2C_FIELD(arg0, u16 *, 6) != arg2) {
-        return 0;
-    }
-    if (M2C_FIELD(arg0, u32 *, 8) < (u16) arg3 * 8 + 0x10) {
-        return 0;
-    }
-    return arg3 <= M2C_FIELD(arg0, u16 *, 0xE);
-}
+s32 fn_8032F480(void *arg0, u32 arg1, u32 arg2, u32 arg3);
 
 #pragma global_optimizer off
-u16 fn_8032F500(u8 *volatile *arg0) {
- u8 *s=*arg0;
- u16 c=*s;
- if (!(c&0x80)) { *arg0+=1; }
- else if ((c&0xE0)==0xC0) {
- c=((c&0x1F)<<6)|(s[1]&0x3F); *arg0+=2;
- } else {
- c=((c&0x1F)<<12)|((s[1]&0x3F)<<6)|(s[2]&0x3F); *arg0+=3;
- }
- return c;
-}
+u16 fn_8032F500(u8 *volatile *arg0);
 #pragma global_optimizer reset
-u16 fn_8032F580(u16 *volatile *arg0) {
-    u16 v = **arg0;
-
-    *arg0 = *arg0 + 1;
-    return v;
-}
+u16 fn_8032F580(u16 *volatile *arg0);
 
 #pragma opt_common_subs off
-u8 fn_8032F5A0(u8 *volatile *arg0) {
- u8 v = **arg0;
- *arg0 = *arg0 + 1;
- return v;
-}
+u8 fn_8032F5A0(u8 *volatile *arg0);
 #pragma opt_common_subs reset
-u16 fn_8032F5C0(u8 **arg0) {
-u8 *s=*arg0;
-BOOL lead=FALSE;
-u8 c=*s;
-u16 v;
-if(c<0x81)goto high;
-if(c<0xA0)goto yes;
-high: if(c<0xE0)goto done;
-yes: lead=TRUE;
-done:
-if(lead){v=(c<<8)|s[1];*arg0+=2;}
-else{v=c;*arg0+=1;}
-return v;
-}
+u16 fn_8032F5C0(u8 **arg0);
 #pragma opt_strength_reduction reset
 #pragma global_optimizer off
 #pragma dont_inline off
-M2C_UNK fn_8032F620(TextState32F *s) {
- extern TexKeyFields lbl_804E73E8;
- TextColor32F top,white,black;
- TextColorBytes32F *primary=&s->colors[6].c;
- s->colors[0].value=-1;
- s->colors[1].value=-1;
- s->colors[2].value=-1;
- s->colors[3].value=-1;
- s->colors[4].value=-1;
- s->colors[5].value=-1;
- s->colors[6].value=-1;
- s->colors[7].value=-1;
- s->alpha=255;s->flag=0;s->width=0.0f;s->font=0;
- lbl_804E73E8.a=255;
- lbl_804E73E8.b=0;
- black.value=0;white.value=-1;
- CopyTextColor32F(&s->colors[0].c,&black.c);CopyTextColor32F(&s->colors[1].c,&white.c);
- s->gradient=0;
- CopyTextColor32F(&s->colors[2].c,primary);
- CopyTextColor32F(&s->colors[3].c,s->gradient!=1?primary:&s->colors[7].c);
- CopyTextColor32F(&s->colors[4].c,s->gradient!=2?&s->colors[6].c:&s->colors[7].c);
- CopyTextColor32F(&s->colors[5].c,s->gradient==0?&s->colors[6].c:&s->colors[7].c);
- s->colors[2].c.a=(s->colors[2].c.a*s->alpha)/255;
- s->colors[3].c.a=(s->colors[3].c.a*s->alpha)/255;
- s->colors[4].c.a=(s->colors[4].c.a*s->alpha)/255;
- s->colors[5].c.a=(s->colors[5].c.a*s->alpha)/255;
- top.value=-1;
- CopyTextColor32F(&s->colors[6].c,&top.c);
- UpdateTextColors32F(s);
- s->scaleX=1.0f;s->scaleY=1.0f;
- s->x=0.0f;s->y=0.0f;s->z=0.0f;
- s->wrapS=1;s->wrapT=1;
- return (M2C_UNK)s;
-}
+M2C_UNK fn_8032F620(TextState32F *s);
 #pragma global_optimizer reset
 #pragma dont_inline on
 
-s32 fn_8032F9B0(void *arg0, s32 arg1) {
-    M2C_UNK fn_8000D810(void *);
-
-    if ((arg0 != NULL) && (arg1 > 0)) {
-        fn_8000D810(arg0);
-    }
-    return (s32) arg0;
-}
+s32 fn_8032F9B0(void *arg0, s32 arg1);
 #pragma dont_inline off
 
-void fn_8032F9F0(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x48) = arg1;
-}
+void fn_8032F9F0(void *arg0, s32 arg1);
 
-s32 fn_8032FA00(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x48);
-}
+s32 fn_8032FA00(void *arg0);
 
 #pragma cplusplus on
 struct VObj8032FA10 {
@@ -667,860 +864,177 @@ static inline void SetPair8032FA10(s32 *p) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_8032FA10(void *arg0) {
-    M2C_UNK GXSetVtxDesc(M2C_UNK, M2C_UNK);
-    M2C_UNK GXClearVtxDesc();
-    M2C_UNK GXSetVtxAttrFmt(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK GXSetTexCoordGen2(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK GXSetNumTexGens(M2C_UNK);
-    M2C_UNK GXSetNumChans(M2C_UNK);
-    M2C_UNK GXSetChanCtrl(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK GXSetNumIndStages(M2C_UNK);
-    M2C_UNK GXSetTevDirect(M2C_UNK);
-    M2C_UNK GXSetTevOp(M2C_UNK, M2C_UNK);
-    M2C_UNK GXSetTevColorIn(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK GXSetTevAlphaIn(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK GXSetTevColorOp(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK GXSetTevAlphaOp(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK GXSetTevSwapMode(M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK GXSetTevSwapModeTable(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK GXSetZTexture(M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK GXSetTevOrder(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK GXSetNumTevStages(M2C_UNK);
-    M2C_UNK fn_80316660(M2C_UNK, void *, f32, f32, f32, f32);
-    M2C_UNK fn_803169A0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    void fn_80330D20(s32 *, s32 *);
-    s32 sp20;
-    s32 sp1C;
-    struct Col sp18;
-    struct Col sp14;
-    struct Col sp10;
-    struct Col spC;
-    struct Col sp8;
-    void *o;
+extern "C" void fn_8032FA10(void *arg0);
 #define INIT(sp) \
-    sp = GetClearColor8032(); \
-    fn_80316660(0, &sp, 0.0f, 0.0f, 0.0f, 0.0f); \
-    GXSetTevSwapModeTable(0, 0, 1, 2, 3); \
-    GXSetZTexture(0, 0x11, 0); \
-    GXSetNumChans(1); \
-    GXSetChanCtrl(4, 0, 0, 1, 0, 0, 2); \
-    GXSetChanCtrl(5, 0, 0, 0, 0, 0, 2); \
-    GXSetNumTexGens(1); \
-    GXSetTexCoordGen2(0, 1, 4, 0x3C, 0, 0x7D); \
-    GXSetNumIndStages(0); \
-    fn_803169A0(1, 4, 5, 0xF); \
-    GXSetNumTevStages(1); \
-    GXSetTevDirect(0); \
-    GXSetTevSwapMode(0, 0, 0); \
-    GXSetTevOrder(0, 0, 0, 4);
 #define TAIL \
-    GXSetVtxAttrFmt(0, 9, 1, 4, 0); \
-    GXSetVtxAttrFmt(0, 0xB, 1, 5, 0); \
-    GXSetVtxAttrFmt(0, 0xD, 1, 2, 0xF); \
-    GXClearVtxDesc(); \
-    GXSetVtxDesc(9, 1); \
-    GXSetVtxDesc(0xB, 1); \
-    GXSetVtxDesc(0xD, 1);
-
-    lbl_804E73E8.a = 0xFF;
-    lbl_804E73E8.b = 0;
-    if (M2C_FIELD(arg0, s32 *, 0) != 0 || M2C_FIELD(arg0, u32 *, 4) != 0xFFFFFFFF) {
-        sp20 = M2C_FIELD(arg0, volatile s32 *, 0);
-        sp1C = M2C_FIELD(arg0, s32 *, 4);
-        fn_80330D20(&sp20, &sp1C);
-        return;
-    }
-    o = M2C_FIELD(arg0, void **, 0x48);
-    if (o != NULL) {
-        switch (((VObj8032FA10 *) o)->s10()) {
-        case 0:
-        case 1:
-            INIT(sp18)
-            GXSetTevColorIn(0, 0xF, 0xF, 0xF, 0xA);
-            GXSetTevAlphaIn(0, 7, 4, 5, 7);
-            GXSetTevColorOp(0, 0, 0, 0, 1, 0);
-            GXSetTevAlphaOp(0, 0, 0, 0, 1, 0);
-            TAIL
-            break;
-        case 2:
-        case 3:
-            INIT(sp14)
-            GXSetTevOp(0, 0);
-            TAIL
-            break;
-        case 4:
-        case 5:
-        case 6:
-            INIT(sp10)
-            GXSetTevOp(0, 0);
-            TAIL
-            break;
-        default:
-            INIT(spC)
-            GXSetTevOp(0, 0);
-            TAIL
-            break;
-        }
-        return;
-    }
-    INIT(sp8)
-    GXSetTevOp(0, 0);
-    TAIL
 #undef INIT
 #undef TAIL
-}
 #pragma cplusplus reset
 
-void fn_80330360(u8 *arg0, const u8 *arg1, const u8 *arg2) {
-    arg0[0] = arg1[0];
-    arg0[1] = arg1[1];
-    arg0[2] = arg1[2];
-    arg0[3] = arg1[3];
-    arg0[4] = arg2[0];
-    arg0[5] = arg2[1];
-    arg0[6] = arg2[2];
-    arg0[7] = arg2[3];
-}
+void fn_80330360(u8 *arg0, const u8 *arg1, const u8 *arg2);
 
-void fn_803303B0(void *arg0, s32 arg1) {
-u8 *p = arg0;
-u8 *c;
-u8 alpha;
-u8 a,b,d,e;
-M2C_FIELD(p,s32*,0x20)=arg1;
-p[8]=p[24]; p[9]=p[25]; p[10]=p[26]; p[11]=p[27];
-c = arg1 != 1 ? p+0x18 : p+0x1C;
-p[12]=c[0]; p[13]=c[1]; p[14]=c[2]; p[15]=c[3];
-c = M2C_FIELD(p,s32*,0x20)!=2 ? p+0x18 : p+0x1C;
-p[16]=c[0]; p[17]=c[1]; p[18]=c[2]; p[19]=c[3];
-c = M2C_FIELD(p,s32*,0x20)==0 ? p+0x18 : p+0x1C;
-p[20]=c[0]; p[21]=c[1]; p[22]=c[2]; p[23]=c[3];
-
-p[11]=p[11]*p[0x42]/255;
-p[15]=p[15]*p[0x42]/255;
-p[19]=p[19]*p[0x42]/255;
-p[23]=p[23]*p[0x42]/255;
-}
+void fn_803303B0(void *arg0, s32 arg1);
 
 #pragma opt_propagation off
-void fn_80330500(u8 *p, const u8 *s1, const u8 *s2) {
-u8 b3,b2,b1,b0,a3,a2,a1,a0;
-u8 *c;
-
-a0=s1[0]; a1=s1[1]; a2=s1[2]; a3=s1[3];
-b0=s2[0]; b1=s2[1]; b2=s2[2]; b3=s2[3];
-p[0x18]=a0; p[0x19]=a1; p[0x1A]=a2; p[0x1B]=a3;
-p[0x1C]=b0; p[0x1D]=b1; p[0x1E]=b2; p[0x1F]=b3;
-p[8]=a0; p[9]=a1; p[0xA]=a2; p[0xB]=a3;
-c = M2C_FIELD(p,s32*,0x20)!=1 ? p+0x18 : p+0x1C;
-p[12]=c[0]; p[13]=c[1]; p[14]=c[2]; p[15]=c[3];
-c = M2C_FIELD(p,s32*,0x20)!=2 ? p+0x18 : p+0x1C;
-p[16]=c[0]; p[17]=c[1]; p[18]=c[2]; p[19]=c[3];
-c = M2C_FIELD(p,s32*,0x20)==0 ? p+0x18 : p+0x1C;
-p[20]=c[0]; p[21]=c[1]; p[22]=c[2]; p[23]=c[3];
-
-p[11]=p[11]*p[0x42]/255;
-p[15]=p[15]*p[0x42]/255;
-p[19]=p[19]*p[0x42]/255;
-p[23]=p[23]*p[0x42]/255;
-}
+void fn_80330500(u8 *p, const u8 *s1, const u8 *s2);
 #pragma opt_propagation reset
 
-f32 fn_80330680(void *arg0) {
-    return M2C_FIELD(arg0, f32 *, 0x24);
-}
+f32 fn_80330680(void *arg0);
 
-f32 fn_80330690(void *arg0) {
-    return M2C_FIELD(arg0, f32 *, 0x28);
-}
+f32 fn_80330690(void *arg0);
 
 #pragma sdata2_threshold 0
 #pragma cplusplus on
-extern "C" void fn_803306A0(void *arg0, f32 farg0, f32 farg1) {
-    f32 y;
-    f32 x;
-
-    y = farg1 / (f32) M2C_FIELD(arg0, VObj **, 0x48)->slot2();
-    x = farg0 / (f32) M2C_FIELD(arg0, VObj **, 0x48)->slot1();
-    M2C_FIELD(arg0, f32 *, 0x28) = y;
-    M2C_FIELD(arg0, f32 *, 0x24) = x;
-}
+extern "C" void fn_803306A0(void *arg0, f32 farg0, f32 farg1);
 #pragma cplusplus reset
 
 #pragma sdata2_threshold 0
 #pragma cplusplus on
-extern "C" f32 fn_80330770(void *arg0) {
-    return M2C_FIELD(arg0, f32 *, 0x24) * (f32) M2C_FIELD(arg0, VObj **, 0x48)->slot1();
-}
+extern "C" f32 fn_80330770(void *arg0);
 
 #pragma sdata2_threshold 0
 #pragma cplusplus on
-extern "C" f32 fn_803307E0(void *arg0) {
-    return M2C_FIELD(arg0, f32 *, 0x28) * (f32) M2C_FIELD(arg0, VObj **, 0x48)->slot2();
-}
+extern "C" f32 fn_803307E0(void *arg0);
 
 #pragma sdata2_threshold 0
 #pragma cplusplus on
-extern "C" f32 fn_80330850(void *arg0) {
-    return M2C_FIELD(arg0, f32 *, 0x28) * (f32) M2C_FIELD(arg0, VObj **, 0x48)->slot3();
-}
+extern "C" f32 fn_80330850(void *arg0);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
 
 #pragma cplusplus reset
 
-s32 fn_803308C0(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x43);
-}
+s32 fn_803308C0(void *arg0);
 
-f32 fn_803308D0(void *arg0) {
-    return M2C_FIELD(arg0, f32 *, 0x44);
-}
+f32 fn_803308D0(void *arg0);
 
 #pragma push
 #pragma cplusplus on
 #pragma fp_contract off
-extern "C" f32 fn_803308E0(void *arg0,s32 arg1) {
-void fn_80330A90(void *,void *,f32,f32,f32);
-u8 glyph[24]; f32 centered; f32 offset; f32 width; VObj80331 *font;
-font=M2C_FIELD(arg0,VObj80331 **,0x48);
-font->slot18(glyph,arg1);
-if(M2C_FIELD(arg0,u8 *,0x43)) {
-centered=M2C_FIELD(arg0,f32 *,0x44)-(f32)(s8)glyph[6]*M2C_FIELD(arg0,f32 *,0x24);
-width=M2C_FIELD(arg0,f32 *,0x44);
-offset=centered/2.0f+(f32)(s8)glyph[4]*M2C_FIELD(arg0,f32 *,0x24);
-} else {
-width=(f32)(s8)glyph[6]*M2C_FIELD(arg0,f32 *,0x24);
-offset=(f32)(s8)glyph[4]*M2C_FIELD(arg0,f32 *,0x24);
-}
-fn_80330A90(arg0,glyph,M2C_FIELD(arg0,f32 *,0x2C)+offset,M2C_FIELD(arg0,f32 *,0x30),M2C_FIELD(arg0,f32 *,0x34));
-M2C_FIELD(arg0,f32 *,0x2C)+=width;
-return width;
-}
+extern "C" f32 fn_803308E0(void *arg0,s32 arg1);
 #pragma pop
 
 #pragma dont_inline on
-void fn_80330A20(void *arg0, f32 farg0, f32 farg1) {
-    M2C_FIELD(arg0, f32 *, 0x2C) = farg0;
-    M2C_FIELD(arg0, f32 *, 0x30) = farg1;
-}
+void fn_80330A20(void *arg0, f32 farg0, f32 farg1);
 #pragma dont_inline off
 
-void fn_80330A30(void *arg0, f32 farg0) {
-    M2C_FIELD(arg0, f32 *, 0x2C) = farg0;
-}
+void fn_80330A30(void *arg0, f32 farg0);
 
-void fn_80330A40(void *arg0, f32 farg0) {
-    M2C_FIELD(arg0, f32 *, 0x30) = farg0;
-}
+void fn_80330A40(void *arg0, f32 farg0);
 
-void fn_80330A50(void *arg0, f32 farg0) {
-    M2C_FIELD(arg0, f32 *, 0x2C) = (f32) (M2C_FIELD(arg0, f32 *, 0x2C) + farg0);
-}
+void fn_80330A50(void *arg0, f32 farg0);
 
-void fn_80330A60(void *arg0, f32 farg0) {
-    M2C_FIELD(arg0, f32 *, 0x30) = (f32) (M2C_FIELD(arg0, f32 *, 0x30) + farg0);
-}
+void fn_80330A60(void *arg0, f32 farg0);
 
 #pragma dont_inline on
-f32 fn_80330A70(void *arg0) {
-    return M2C_FIELD(arg0, f32 *, 0x2C);
-}
+f32 fn_80330A70(void *arg0);
 #pragma dont_inline off
 
 #pragma dont_inline on
-f32 fn_80330A80(void *arg0) {
-    return M2C_FIELD(arg0, f32 *, 0x30);
-}
+f32 fn_80330A80(void *arg0);
 
 #pragma push
 #pragma fp_contract off
 #pragma dont_inline off
-void fn_80330A90(void *arg0, void *arg1, f32 x, f32 y, f32 z) {
-    void GXBegin(s32, s32, u16);
-    M2C_UNK fn_80314D70(void *, u32, u16, u16, s32, s32, s32, s32);
-    M2C_UNK fn_80314FD0(void *, s32, s32, M2C_UNK, M2C_UNK, M2C_UNK, f32, f32, f32);
-    void GXLoadTexObj(void *, s32);
-    extern TexKeyFields lbl_804E73E8;
-    typedef struct { s32 atSmall, atLarge; } TexFilter;
-    typedef struct { s32 slot; u32 texture; TexFilter filter; } LoadingTex;
-    typedef volatile union { f32 f; u32 u; u16 h; } Fifo;
-    Fifo *fifo = (Fifo *)0xCC008000;
-    LoadingTex key;
-    u8 texobj[0x20];
-    u8 w, h;
-    u32 us0,ut0,us1,ut1;
-    u16 s0, t0, s1, t1;
-    f32 x2, y2;
-    s32 changed;
- u32 image;
-
-    w = M2C_FIELD(arg1, u8 *, 5);
-    h = M2C_FIELD(arg1, u8 *, 7);
-    us0 = (u32)(M2C_FIELD(arg1, u16 *, 0x10) << 15) / M2C_FIELD(arg1, u16 *, 0xC);
-    ut0 = (u32)(M2C_FIELD(arg1, u16 *, 0x12) << 15) / M2C_FIELD(arg1, u16 *, 0xE);
-    us1 = (u32)((M2C_FIELD(arg1, u16 *, 0x10) + w) << 15) / M2C_FIELD(arg1, u16 *, 0xC);
-    ut1 = (u32)((M2C_FIELD(arg1, u16 *, 0x12) + h) << 15) / M2C_FIELD(arg1, u16 *, 0xE);
-    x2 = x + w * M2C_FIELD(arg0, f32 *, 0x24);
-    y2 = y + h * M2C_FIELD(arg0, f32 *, 0x28);
-    s0=us0;t0=ut0;s1=us1;t1=ut1;
-    key.slot = 0;
-    image=M2C_FIELD(arg1, u32 *, 0); key.texture=image;
-    key.filter.atSmall = M2C_FIELD(arg0, s32 *, 0x38);
-    key.filter.atLarge = M2C_FIELD(arg0, s32 *, 0x3C);
-    changed = (key.slot != lbl_804E73E8.a || key.texture != lbl_804E73E8.b || key.filter.atSmall != lbl_804E73E8.c || key.filter.atLarge != lbl_804E73E8.d);
-    if (changed) {
-        fn_80314D70(texobj, image, M2C_FIELD(arg1,u16*,0xC), M2C_FIELD(arg1,u16*,0xE), M2C_FIELD(arg1, s32 *, 8), 0, 0, 0);
-        fn_80314FD0(texobj, M2C_FIELD(arg0, s32 *, 0x38), M2C_FIELD(arg0, s32 *, 0x3C), 0, 0, 0, 0.0f, 0.0f, 0.0f);
-        GXLoadTexObj(texobj, 0);
-        ((LoadingTex *)&lbl_804E73E8)->slot = key.slot;
-        ((LoadingTex *)&lbl_804E73E8)->texture = key.texture;
-        ((LoadingTex *)&lbl_804E73E8)->filter = key.filter;
-    }
-    GXBegin(0x80, 0, 4);
-    fifo->f = x; fifo->f = y; fifo->f = z;
-    fifo->u = M2C_FIELD(arg0, u32 *, 8);
-    fifo->h = s0; fifo->h = t0;
-    fifo->f = x2; fifo->f = y; fifo->f = z;
-    fifo->u = M2C_FIELD(arg0, u32 *, 0xC);
-    fifo->h = s1; fifo->h = t0;
-    fifo->f = x2; fifo->f = y2; fifo->f = z;
-    fifo->u = M2C_FIELD(arg0, u32 *, 0x14);
-    fifo->h = s1; fifo->h = t1;
-    fifo->f = x; fifo->f = y2; fifo->f = z;
-    fifo->u = M2C_FIELD(arg0, u32 *, 0x10);
-    fifo->h = s0; fifo->h = t1;
-}
+void fn_80330A90(void *arg0, void *arg1, f32 x, f32 y, f32 z);
 #pragma pop
 
 #pragma push
 #pragma dont_inline off
-void fn_80330D20(s32 *arg0, s32 *arg1) {
-    M2C_UNK GXSetVtxDesc(M2C_UNK, M2C_UNK);
-    M2C_UNK GXClearVtxDesc();
-    M2C_UNK GXSetVtxAttrFmt(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK GXSetTexCoordGen2(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK GXSetNumTexGens(M2C_UNK);
-    M2C_UNK GXSetNumChans(M2C_UNK);
-    M2C_UNK GXSetChanCtrl(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK GXSetNumIndStages(M2C_UNK);
-    M2C_UNK GXSetTevDirect(M2C_UNK);
-    M2C_UNK GXSetTevColorIn(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK GXSetTevAlphaIn(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK GXSetTevColorOp(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK GXSetTevAlphaOp(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK GXSetTevColor(M2C_UNK, void *);
-    M2C_UNK GXSetTevSwapMode(M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK GXSetTevSwapModeTable(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK GXSetZTexture(M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK GXSetTevOrder(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK GXSetNumTevStages(M2C_UNK);
-    M2C_UNK fn_80316660(M2C_UNK, void *, f32, f32, f32, f32);
-    M2C_UNK fn_803169A0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    s32 sp10;
-    s32 spC;
-    struct Col sp8;
-
-    sp8 = GetClearColor8032();
-    fn_80316660(0, &sp8, 0.0f, 0.0f, 0.0f, 0.0f);
-    GXSetTevSwapModeTable(0, 0, 1, 2, 3);
-    GXSetZTexture(0, 0x11, 0);
-    GXSetNumChans(1);
-    GXSetChanCtrl(4, 0, 0, 1, 0, 0, 2);
-    GXSetChanCtrl(5, 0, 0, 0, 0, 0, 2);
-    GXSetNumTexGens(1);
-    GXSetTexCoordGen2(0, 1, 4, 0x3C, 0, 0x7D);
-    GXSetNumIndStages(0);
-    fn_803169A0(1, 4, 5, 0xF);
-    GXSetNumTevStages(2);
-    GXSetTevDirect(0);
-    GXSetTevDirect(1);
-    GXSetTevSwapMode(0, 0, 0);
-    GXSetTevSwapMode(1, 0, 0);
-    GXSetTevOrder(0, 0, 0, 0xFF);
-    sp10 = *arg0;
-    GXSetTevColor(1, &sp10);
-    spC = *arg1;
-    GXSetTevColor(2, &spC);
-    GXSetTevColorIn(0, 2, 4, 8, 0xF);
-    GXSetTevAlphaIn(0, 1, 2, 4, 7);
-    GXSetTevColorOp(0, 0, 0, 0, 1, 0);
-    GXSetTevAlphaOp(0, 0, 0, 0, 1, 0);
-    GXSetTevOrder(1, 0xFF, 0xFF, 4);
-    GXSetTevColorIn(1, 0xF, 0, 0xA, 0xF);
-    GXSetTevAlphaIn(1, 7, 0, 5, 7);
-    GXSetTevColorOp(1, 0, 0, 0, 1, 0);
-    GXSetTevAlphaOp(1, 0, 0, 0, 1, 0);
-    GXSetVtxAttrFmt(0, 9, 1, 4, 0);
-    GXSetVtxAttrFmt(0, 0xB, 1, 5, 0);
-    GXSetVtxAttrFmt(0, 0xD, 1, 2, 0xF);
-    GXClearVtxDesc();
-    GXSetVtxDesc(9, 1);
-    GXSetVtxDesc(0xB, 1);
-    GXSetVtxDesc(0xD, 1);
-}
+void fn_80330D20(s32 *arg0, s32 *arg1);
 #pragma pop
 
 #pragma dont_inline off
 #pragma pool_data on
-void fn_80331020(void *arg0, s32 arg1) {
-    typedef struct {
-        s32 a;
-        s32 b;
-        void *c;
-    } Triple;
-
-    switch (arg1) {
-    case 0: {
-        static Triple k0 = { 0, -1, (void *) fn_8032F500 };
-        *(Triple *) ((u8 *) arg0 + 4) = k0;
-        return;
-    }
-    case 1: {
-        static Triple k1 = { 0, -1, (void *) fn_8032F580 };
-        *(Triple *) ((u8 *) arg0 + 4) = k1;
-        return;
-    }
-    case 2: {
-        static Triple k2 = { 0, -1, (void *) fn_8032F5C0 };
-        *(Triple *) ((u8 *) arg0 + 4) = k2;
-        return;
-    }
-    default: {
-        static Triple k3 = { 0, -1, (void *) fn_8032F5A0 };
-        *(Triple *) ((u8 *) arg0 + 4) = k3;
-        return;
-    }
-    }
-}
-void *fn_803310D0(void *arg0, s32 arg1) {
-    M2C_UNK fn_8000D810(void *);
-    void *var_r7;
-    void *temp_r8;
-    void *temp_r5;
-
-    if (arg0 != NULL) {
-        var_r7 = M2C_FIELD(arg0, void **, 4);
-        while (var_r7 != (void *) ((u8 *) arg0 + 4)) {
-            temp_r8 = M2C_FIELD(var_r7, void **, 0);
-            temp_r5 = M2C_FIELD(var_r7, void **, 4);
-            M2C_FIELD(temp_r8, void **, 4) = temp_r5;
-            M2C_FIELD(temp_r5, void **, 0) = temp_r8;
-            M2C_FIELD(arg0, s32 *, 0) = M2C_FIELD(arg0, s32 *, 0) - 1;
-            M2C_FIELD(var_r7, void **, 0) = NULL;
-            M2C_FIELD(var_r7, void **, 4) = NULL;
-            var_r7 = temp_r8;
-        }
-        if (arg1 > 0) {
-            fn_8000D810(arg0);
-        }
-    }
-    return arg0;
-}
+void fn_80331020(void *arg0, s32 arg1);
+void * fn_803310D0(void *arg0, s32 arg1);
 
 #pragma dont_inline off
 
-void *fn_80331160(s32 *arg0, void **arg1) {
-    void *temp_r4;
-    void *temp_r5;
-    void *var_r6;
-    void *temp_r7;
+void * fn_80331160(s32 *arg0, void **arg1);
 
-    var_r6 = *arg1;
-    temp_r5 = M2C_FIELD(var_r6, void **, 0);
-    while (var_r6 != temp_r5) {
-        temp_r7 = M2C_FIELD(var_r6, void **, 0);
-        temp_r4 = M2C_FIELD(var_r6, void **, 4);
-        M2C_FIELD(temp_r7, void **, 4) = temp_r4;
-        M2C_FIELD(temp_r4, void **, 0) = temp_r7;
-        *arg0 -= 1;
-        M2C_FIELD(var_r6, void **, 0) = NULL;
-        M2C_FIELD(var_r6, void **, 4) = NULL;
-        var_r6 = temp_r7;
-    }
-    return temp_r5;
-}
+void * fn_803311B0(s32 *arg0, void *arg1, void *arg2);
 
-void *fn_803311B0(s32 *arg0, void *arg1, void *arg2) {
-    void *temp_r4;
-    void *temp_r6;
+void fn_803311E0(void *arg0, s16 arg1);
 
-    temp_r4 = M2C_FIELD(arg1, void **, 0);
-    temp_r6 = M2C_FIELD(temp_r4, void **, 4);
-    M2C_FIELD(arg2, void **, 4) = temp_r6;
-    M2C_FIELD(arg2, void **, 0) = temp_r4;
-    M2C_FIELD(temp_r4, void **, 4) = arg2;
-    M2C_FIELD(temp_r6, void **, 0) = arg2;
-    *arg0 = *arg0 + 1;
-    return arg2;
-}
+void fn_80331200(void *arg0, s32 arg1);
 
-void fn_803311E0(void *arg0, s16 arg1) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s16 *, 8) = 0;
-    M2C_FIELD(arg0, s16 *, 0xA) = arg1;
-}
+void fn_80331270(void *arg0, s32 arg1);
 
-void fn_80331200(void *arg0, s32 arg1) {
-    u16 temp_r6;
-    s32 temp_r5;
+s32 fn_803312E0(void *arg0, s32 arg1);
 
-    if (M2C_FIELD(arg0, s32 *, 0) == 0) {
-        temp_r6 = M2C_FIELD(arg0, u16 *, 0xA);
-        M2C_FIELD((void *) (arg1 + temp_r6), s32 *, 4) = 0;
-        M2C_FIELD((void *) (arg1 + temp_r6), s32 *, 0) = 0;
-        M2C_FIELD(arg0, s32 *, 0) = arg1;
-        M2C_FIELD(arg0, s32 *, 4) = arg1;
-        M2C_FIELD(arg0, u16 *, 8) = M2C_FIELD(arg0, u16 *, 8) + 1;
-        return;
-    }
-    temp_r6 = M2C_FIELD(arg0, u16 *, 0xA);
-    temp_r5 = M2C_FIELD(arg0, s32 *, 4);
-    M2C_FIELD((void *) (temp_r6 + arg1), s32 *, 0) = temp_r5;
-    M2C_FIELD((void *) (temp_r6 + arg1), s32 *, 4) = 0;
-    temp_r5 = M2C_FIELD(arg0, s32 *, 4);
-    M2C_FIELD((void *) (temp_r5 + M2C_FIELD(arg0, u16 *, 0xA)), s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, u16 *, 8) = M2C_FIELD(arg0, u16 *, 8) + 1;
-}
+s32 fn_80331300(void *arg0, s32 arg1);
 
-void fn_80331270(void *arg0, s32 arg1) {
-    u16 offset;
-    s32 prev;
-    s32 next;
-    ListNode *node;
+void * fn_80331350(void *arg0);
 
-    offset = M2C_FIELD(arg0, u16 *, 0xA);
-    node = (ListNode *) ((s8 *) arg1 + offset);
-    prev = node->prev;
-    if (prev == 0) {
-        M2C_FIELD(arg0, s32 *, 0) = node->next;
-    } else {
-        ((ListNode *) ((s8 *) prev + offset))->next = node->next;
-    }
-    next = node->next;
-    if (next == 0) {
-        M2C_FIELD(arg0, s32 *, 4) = node->prev;
-    } else {
-        M2C_FIELD((void *) next, s32 *, M2C_FIELD(arg0, u16 *, 0xA)) = node->prev;
-    }
-    node->prev = 0;
-    node->next = 0;
-    M2C_FIELD(arg0, u16 *, 8) = M2C_FIELD(arg0, u16 *, 8) - 1;
-}
-
-s32 fn_803312E0(void *arg0, s32 arg1) {
-    if (arg1 == 0) {
-        return M2C_FIELD(arg0, s32 *, 0);
-    }
-    return M2C_FIELD((arg1 + M2C_FIELD(arg0, u16 *, 0xA)), s32 *, 4);
-}
-
-s32 fn_80331300(void *arg0, s32 arg1) {
-    s32 var_r5;
-    s32 var_r6;
-
-    var_r6 = 0;
-    var_r5 = 0;
-    while ((var_r5 = (var_r5 == 0) ? M2C_FIELD(arg0, s32 *, 0) : M2C_FIELD(var_r5 + M2C_FIELD(arg0, u16 *, 0xA), s32 *, 4)) != 0) {
-        if (arg1 == var_r6) {
-            return var_r5;
-        }
-        var_r6++;
-    }
-    return 0;
-}
-
-void *fn_80331350(void *arg0) {
-    M2C_UNK fn_80331650();
-    extern void *lbl_80425368[];
-
-    fn_80331650();
-    M2C_FIELD(arg0, void **, 0) = lbl_80425368;
-    return arg0;
-}
-
-void *fn_80331390(void *arg0, s32 arg1) {
-    M2C_UNK fn_803316A0(void *, s32);
-    M2C_UNK fn_8000D810(void *);
-
-    if (arg0 != NULL) {
-        fn_803316A0(arg0, 0);
-        if (arg1 > 0) {
-            fn_8000D810(arg0);
-        }
-    }
-    return arg0;
-}
+void * fn_80331390(void *arg0, s32 arg1);
 
 #pragma cplusplus on
 #pragma dont_inline on
 extern "C" void *fn_80331540(void *);
 extern "C" void fn_803316E0(void *, s32, s32);
-extern "C" s32 fn_803313F0(void *arg0, void *arg1) {
-u8 *info = 0;
-u8 *block;
-s32 i, count;
-if(M2C_FIELD(arg0,s32*,0x10)) return 0;
-if(M2C_FIELD(arg1,u32*,0)==0x52464E55) {
-block=(u8*)arg1+M2C_FIELD(arg1,u16*,0xC);
-count=M2C_FIELD(arg1,u16*,0xE);
-for(i=0;i<count;i++){
-if(M2C_FIELD(block,u32*,0)==0x46494E46) {info=block+8;break;}
-block+=M2C_FIELD(block,u32*,4);
-}
-}else{
-if(M2C_FIELD(arg1,u16*,6)==0x104) {
-if(!fn_8032F480(arg1,0x52464E54,0x104,2)) return 0;
-}else{
-if(!fn_8032F480(arg1,0x52464E54,0x102,2)) return 0;
-}
-info=(u8*)fn_80331540(arg1);
-}
-if(info==NULL) return 0;
-fn_803316E0(arg0,(s32)arg1,(s32)info);
-fn_80331020(arg0,((VObj80331*)arg0)->slot19());
-return 1;
-}
+extern "C" s32 fn_803313F0(void *arg0, void *arg1);
 #pragma dont_inline off
 #pragma cplusplus reset
 
-void *fn_80331540(void *arg0) {
-    u8 *block = (u8 *)arg0 + M2C_FIELD(arg0, u16 *, 0xC);
-    u8 *info = NULL;
-    s32 i;
-    for (i = 0; i < M2C_FIELD(arg0, u16 *, 0xE); i++) {
-        u32 tag = M2C_FIELD(block, u32 *, 0);
-        switch(tag) {
-        case 0x46494E46:
-            info = block + 8;
-            M2C_FIELD(block, void **, 0x10) = (u8 *)arg0 + M2C_FIELD(block, u32 *, 0x10);
-            if (M2C_FIELD(block, u32 *, 0x14))
-                M2C_FIELD(info, void **, 0xC) = (u8 *)arg0 + M2C_FIELD(block, u32 *, 0x14);
-            if (M2C_FIELD(info, u32 *, 0x10))
-                M2C_FIELD(info, void **, 0x10) = (u8 *)arg0 + M2C_FIELD(info, u32 *, 0x10);
-            break;
-        case 0x54474C50:
-            M2C_FIELD(block, void **, 0x1C) = (u8 *)arg0 + M2C_FIELD(block, u32 *, 0x1C);
-            break;
-        case 0x43574448:
-            if (M2C_FIELD(block, u32 *, 0xC))
-                M2C_FIELD(block, void **, 0xC) = (u8 *)arg0 + M2C_FIELD(block, u32 *, 0xC);
-            break;
-        case 0x434D4150:
-            if (M2C_FIELD(block, u32 *, 0x10))
-                M2C_FIELD(block, void **, 0x10) = (u8 *)arg0 + M2C_FIELD(block, u32 *, 0x10);
-            break;
-        case 0x474C4752:
-            break;
-        default:
-            return NULL;
-        }
-        block += M2C_FIELD(block, u32 *, 4);
-    }
-    M2C_FIELD(arg0, u32 *, 0) = 0x52464E55;
-    return info;
-}
+void * fn_80331540(void *arg0);
 
-M2C_UNK fn_80331650(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = lbl_804254B0;
-    M2C_FIELD(arg0, Triple80425448 *, 4) = lbl_80425448;
-    M2C_FIELD(arg0, void **, 0) = lbl_80425458;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-}
+M2C_UNK fn_80331650(void *arg0);
 
-M2C_UNK fn_803316A0(void *arg0, s32 arg1) {
-    M2C_UNK fn_8000D810(void *);
+M2C_UNK fn_803316A0(void *arg0, s32 arg1);
 
-    if ((arg0 != NULL) && (arg1 > 0)) {
-        fn_8000D810(arg0);
-    }
-    return (M2C_UNK) arg0;
-}
+void fn_803316E0(void *arg0, s32 arg1, s32 arg2);
 
-void fn_803316E0(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0x10) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x14) = arg2;
-}
+u8 fn_803316F0(void *arg0);
 
-u8 fn_803316F0(void *arg0) {
-    return M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), u8 *, 0x15);
-}
+u8 fn_80331700(void *arg0);
 
-u8 fn_80331700(void *arg0) {
-    return M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), u8 *, 0x14);
-}
+u8 fn_80331710(void *arg0);
 
-u8 fn_80331710(void *arg0) {
-    return M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), u8 *, 0x16);
-}
+s32 fn_80331720(void *arg0);
 
-s32 fn_80331720(void *arg0) {
-    void *temp_r4;
+s32 fn_80331740(void *arg0);
 
-    temp_r4 = M2C_FIELD(arg0, void **, 0x14);
-    return M2C_FIELD(temp_r4, u8 *, 0x14) - M2C_FIELD(temp_r4, u8 *, 0x16);
-}
+u8 fn_80331760(void *arg0);
 
-s32 fn_80331740(void *arg0) {
-    return M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 8), s8 *, 2);
-}
+u8 fn_80331770(void *arg0);
 
-u8 fn_80331760(void *arg0) {
-    return M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 8), u8 *, 1);
-}
+u8 fn_80331780(void *arg0);
 
-u8 fn_80331770(void *arg0) {
-    return *M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), u8 **, 8);
-}
+s32 fn_80331790(void);
 
-u8 fn_80331780(void *arg0) {
-    return M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 8), u8 *, 3);
-}
+u16 fn_803317A0(void *arg0);
 
-s32 fn_80331790(void) {
-    return 2;
-}
-
-u16 fn_803317A0(void *arg0) {
-    return M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 8), u16 *, 0xA);
-}
-
-s32 fn_803317B0(void *arg0) {
-    return M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), s8 *, 1);
-}
+s32 fn_803317B0(void *arg0);
 
 #pragma scheduling off
-s32 fn_803317C0(void *arg0) {
-    union { s32 w; struct { u32 h : 16; u32 b : 8; u32 pad : 8; } f; } r;
-    u8 *p = M2C_FIELD(arg0, u8 **, 0x14);
-    r.w = *(u16 *)(p + 4) << 16;
-    r.f.b = p[6];
-    return r.w;
-}
+s32 fn_803317C0(void *arg0);
 #pragma scheduling reset
 
-void fn_803317E0(void *arg0, void *arg1) {
-    void *temp_r3;
+void fn_803317E0(void *arg0, void *arg1);
 
-    temp_r3 = M2C_FIELD(arg0, void **, 0x14);
-    M2C_FIELD(temp_r3, u8 *, 4) = (u8) M2C_FIELD(arg1, u8 *, 0);
-    M2C_FIELD(temp_r3, u8 *, 5) = (u8) M2C_FIELD(arg1, u8 *, 1);
-    M2C_FIELD(temp_r3, u8 *, 6) = (u8) M2C_FIELD(arg1, u8 *, 2);
-}
+s32 fn_80331800(void *arg0, u32 arg1);
 
-s32 fn_80331800(void *arg0, u32 arg1) {
-    s32 fn_80331AC0(void *, void *, u32);
-    s32 var_r5;
-    void *var_r6;
-
-    for (var_r6 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 0x10); var_r6 != NULL; var_r6 = M2C_FIELD(var_r6, void **, 8)) {
-        if ((M2C_FIELD(var_r6, u16 *, 0) <= arg1) && (arg1 <= M2C_FIELD(var_r6, u16 *, 2))) {
-            var_r5 = fn_80331AC0(arg0, var_r6, arg1);
-            goto found;
-        }
-    }
-    var_r5 = 0xFFFF;
-found:
-    if ((u16) var_r5 != 0xFFFF) {
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), u16 *, 2) = var_r5;
-        return 1;
-    }
-    return 0;
-}
-
-void fn_803318A0(void *arg0, s8 arg1) {
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), s8 *, 1) = arg1;
-}
+void fn_803318A0(void *arg0, s8 arg1);
 
 #pragma cplusplus on
 #pragma push
 #pragma global_optimizer off
-extern "C" s32 fn_803318B0(VObj80331 *arg0) {
-    CharWidths w = arg0->slot17();
-
-    return w.advance;
-}
+extern "C" s32 fn_803318B0(VObj80331 *arg0);
 #pragma pop
 #pragma cplusplus reset
 
-CharWidths fn_80331900(void *arg0, u32 arg1) {
-    s32 fn_80331AC0(void *, void *, u32);
-    void *node;
-    s32 glyph;
-
-    for (node = M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 0x10); node != NULL; node = M2C_FIELD(node, void **, 8)) {
-        if ((M2C_FIELD(node, u16 *, 0) <= arg1) && (arg1 <= M2C_FIELD(node, u16 *, 2))) {
-            glyph = fn_80331AC0(arg0, node, arg1);
-            goto found;
-        }
-    }
-    glyph = 0xFFFF;
-found:
-    return *GetCharWidthsFromIndex(arg0, (u16) glyph != 0xFFFF ? glyph : M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), u16 *, 2));
-}
+CharWidths fn_80331900(void *arg0, u32 arg1);
 
 typedef const void *Arg80331B90;
-void fn_80331A00(void *arg0, s32 arg1, u32 arg2) {
-    s32 fn_80331AC0(void *, void *, u32);
-    void fn_80331B90(Arg80331B90, s32, u16);
-    s32 glyph;
-    void *node;
-
-    for (node = M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 0x10); node != NULL; node = M2C_FIELD(node, void **, 8)) {
-        if ((M2C_FIELD(node, u16 *, 0) <= arg2) && (arg2 <= M2C_FIELD(node, u16 *, 2))) {
-            glyph = fn_80331AC0(arg0, node, arg2);
-            goto found;
-        }
-    }
-    glyph = 0xFFFF;
-found:
-    fn_80331B90(arg0, arg1, (u16) glyph != 0xFFFF ? glyph : M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), u16 *, 2));
-}
+void fn_80331A00(void *arg0, s32 arg1, u32 arg2);
 
 #pragma cplusplus reset
 
-u8 fn_80331AB0(void *arg0) {
-    return M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), u8 *, 7);
-}
+u8 fn_80331AB0(void *arg0);
 
-s32 fn_80331AC0(void *arg0, void *arg1, u32 code) {
-    CMapBlock *block = arg1;
-    s32 ret = 0xFFFF;
-    CMapScan *scan;
-    CMapEntry *first;
-    CMapEntry *last;
-    CMapEntry *mid;
-
-    switch (block->method) {
-    case 0:
-        ret = (u16) (block->map.direct[0] + (code - block->first));
-        break;
-    case 1:
-        ret = block->map.direct[code - block->first];
-        break;
-    case 2:
-        scan = (CMapScan *) &block->map;
-        first = scan->entries;
-        last = &scan->entries[scan->count - 1];
-        while (first <= last) {
-            mid = first + (last - first) / 2;
-            if (mid->code < code) {
-                first = mid + 1;
-            } else if (code < mid->code) {
-                last = mid - 1;
-            } else {
-                return mid->index;
-            }
-        }
-        break;
-    }
-    return ret;
-}
+s32 fn_80331AC0(void *arg0, void *arg1, u32 code);
 
 static inline u8 *GetCharWidthsInl(void *font, u16 code) {
     void *blk;
@@ -1560,41 +1074,7 @@ static inline void GetGlyphInl_unused(void *font, s32 out, u16 code) {
     M2C_FIELD(out, u16 *, 0x12) = py + 1;
 }
 
-void fn_80331B90(Arg80331B90 arg0, s32 arg1, u16 arg2) {
-    u8 *widths;
-    void *font;
-    u8 *sheet;
-    u32 cellsPerSheet;
-    u32 sheetNo;
-    u32 px;
-    u32 py;
-    u32 cellY;
-    u32 cellX;
-    u32 cols;
-    u32 rem;
-
-    font = M2C_FIELD(arg0, void **, 0x14);
-    sheet = M2C_FIELD(font, u8 **, 8);
-    cols = M2C_FIELD(sheet, u16 *, 0xC);
-    cellsPerSheet = cols * M2C_FIELD(sheet, u16 *, 0xE);
-    sheetNo = arg2 / cellsPerSheet;
-    rem = arg2 % cellsPerSheet;
-    cellX=rem % cols;
- px=cellX * (sheet[0]+1);
-    cellY=rem / cols;
- py=cellY * (sheet[1]+1);
-    M2C_FIELD(arg1, u32 *, 0) = M2C_FIELD(sheet, u32 *, 0x14) + sheetNo * M2C_FIELD(sheet, u32 *, 4);
-    widths = GetCharWidthsInl(font, arg2);
-    M2C_FIELD(arg1, u8 *, 4) = widths[0];
-    M2C_FIELD(arg1, u8 *, 5) = widths[1];
-    M2C_FIELD(arg1, u8 *, 6) = widths[2];
-    M2C_FIELD(arg1, u8 *, 7) = sheet[1];
-    M2C_FIELD(arg1, u32 *, 8) = M2C_FIELD(sheet, u16 *, 0xA);
-    M2C_FIELD(arg1, u16 *, 0xC) = M2C_FIELD(sheet, u16 *, 0x10);
-    M2C_FIELD(arg1, u16 *, 0xE) = M2C_FIELD(sheet, u16 *, 0x12);
-    M2C_FIELD(arg1, u16 *, 0x10) = px + 1;
-    M2C_FIELD(arg1, u16 *, 0x12) = py + 1;
-}
+void fn_80331B90(Arg80331B90 arg0, s32 arg1, u16 arg2);
 
 void fn_80331CA0(void **arg0);
 
@@ -1893,49 +1373,17 @@ extern void *lbl_80425410[4];
 extern void *lbl_80425420[2];
 extern void *lbl_80425440[2];
 extern void fn_8032CAF0();
-void *lbl_80425368[22] = {
-    &lbl_804253E8, 0, &fn_80331390, &fn_803316F0,
-    &fn_80331700, &fn_80331710, &fn_80331720, &fn_80331740,
-    &fn_80331760, &fn_80331770, &fn_80331780, &fn_80331790,
-    &fn_803317A0, &fn_803317B0, &fn_803317C0, &fn_803317E0,
-    &fn_80331800, &fn_803318A0, &fn_803318B0, &fn_80331900,
-    &fn_80331A00, &fn_80331AB0
-};
-char lbl_804253C0[20] = "nw4hbm::ut::ResFont";
-void *lbl_804253D4[5] = {
-    &lbl_80425440, 0, &lbl_80425420, 0,
-    0
-};
-void *lbl_804253E8[2] = {
-    &lbl_804253C0, &lbl_804253D4
-};
-char lbl_804253F0[32] = "nw4hbm::ut::detail::ResFontBase";
-void *lbl_80425410[4] = {
-    &lbl_80425440, 0, 0, 0
-};
-void *lbl_80425420[2] = {
-    &lbl_804253F0, &lbl_80425410
-};
-char lbl_80425428[17] = "nw4hbm::ut::Font";
-void *lbl_80425440[2] = {
-    &lbl_80425428, 0
-};
-Triple80425448 lbl_80425448 = { 0, -1, (s32) fn_8032F5A0 };
-void *lbl_80425458[22] = {
-    &lbl_80425420, 0, &fn_803316A0, &fn_803316F0,
-    &fn_80331700, &fn_80331710, &fn_80331720, &fn_80331740,
-    &fn_80331760, &fn_80331770, &fn_80331780, &fn_80331790,
-    &fn_803317A0, &fn_803317B0, &fn_803317C0, &fn_803317E0,
-    &fn_80331800, &fn_803318A0, &fn_803318B0, &fn_80331900,
-    &fn_80331A00, &fn_80331AB0
-};
-void *lbl_804254B0[22] = {
-    &lbl_80425440, 0, &fn_8032CAF0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0
-};
+extern void *lbl_80425368[22];
+extern char lbl_804253C0[20];
+extern void *lbl_804253D4[5];
+extern void *lbl_804253E8[2];
+extern char lbl_804253F0[32];
+extern void *lbl_80425410[4];
+extern void *lbl_80425420[2];
+extern char lbl_80425428[17];
+extern void *lbl_80425440[2];
+extern Triple80425448 lbl_80425448;
+extern void *lbl_80425458[22];
+extern void *lbl_804254B0[22];
 
 #pragma pop

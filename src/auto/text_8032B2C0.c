@@ -223,9 +223,9 @@ extern "C" void fn_8032B710(Base8032B2C0 *arg0) {
 }
 #pragma cplusplus off
 
-void *fn_8032B7F0(void) {
-    extern u8 lbl_804E73C8[720];
+void *lbl_804E73C8[1]; /* Picture::typeInfo (.bss), set by the static initialiser at the end of the file */
 
+void *fn_8032B7F0(void) {
     return &lbl_804E73C8;
 }
 
@@ -270,4 +270,17 @@ void *lbl_80424054[5] = {
 void *lbl_80424068[2] = {
     &lbl_8042403C, &lbl_80424054
 };
+#pragma pop
+
+/* ---- the former auto/text_8032B800.c: this file's static initialiser (.ctors), the last function of the file:
+   Picture::typeInfo = RuntimeTypeInfo(&Pane::typeInfo). */
+#pragma push
+#pragma cplusplus off
+void fn_8032B800(void) {
+    extern void *lbl_804E73C0[1]; /* Pane::typeInfo */
+    lbl_804E73C8[0] = lbl_804E73C0;
+}
+
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B31D8)(void) = (void (*)(void))fn_8032B800;
 #pragma pop

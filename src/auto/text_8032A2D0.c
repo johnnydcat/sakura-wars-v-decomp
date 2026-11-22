@@ -1137,3 +1137,17 @@ void *lbl_80423F68[26] = {
     &fn_8032B0B0, 0
 };
 #pragma pop
+
+/* ---- the former auto/text_8032B2B0.c: this file's static initialiser (.ctors), the last function of the file:
+   Pane::typeInfo = RuntimeTypeInfo(NULL). */
+#pragma push
+#pragma cplusplus off
+void *lbl_804E73C0[1]; /* Pane::typeInfo (.bss) */
+
+void fn_8032B2B0(void) {
+    lbl_804E73C0[0] = 0;
+}
+
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B31D4)(void) = (void (*)(void))fn_8032B2B0;
+#pragma pop
