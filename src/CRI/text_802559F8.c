@@ -7982,6 +7982,8 @@ void fn_8025A8D0(void *arg0);
 void fn_8025A8D0(void *arg0);
 #pragma cplusplus reset
 void fn_8025A8D0(void *arg0) {
+/* case 3's values and case 1's c1/d1 are function-scope locals declared in the target's colouring order */
+u32 x0; u32 y0; u32 a0; u32 b0; u32 a1; u32 b1; u32 b2; u32 x1; u32 a2; u32 y1; u32 c1; u32 d1;
 u32 *out; u8 *a,*b; s32 stride,i;
 a=M2C_FIELD(arg0,u8**,0x24); b=M2C_FIELD(arg0,u8**,0x28);
 out=M2C_FIELD(arg0,u32**,0x18); stride=M2C_FIELD(arg0,s32*,0x20);
@@ -7994,8 +7996,8 @@ a+=stride; b+=stride; out+=2;
 case 1: { u32 a0,b0,a1,b1; a-=1; b-=1; for(i=0;i<8;i++) {
 a0=*(u32*)a; b0=*(u32*)b; a1=*(u32*)(a+4); b1=*(u32*)(b+4);
 a0=(a0<<8)|(a1>>24); b0=(b0<<8)|(b1>>24);
-a1=(a1<<8)|*(u8*)(a+8); b1=(b1<<8)|*(u8*)(b+8);
-out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(a1,b1);
+c1=(a1<<8)|*(u8*)(a+8); d1=(b1<<8)|*(u8*)(b+8);
+out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(c1,d1);
 a+=stride; b+=stride; out+=2;
 } break; }
 case 2: { u32 a0,b0,a1,b1,d1,c1; a-=2; b-=2; for(i=0;i<8;i++) {
@@ -8005,12 +8007,12 @@ c1=(a1<<16)|*(u16*)(a+8); d1=(b1<<16)|*(u16*)(b+8);
 out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(c1,d1);
 a+=stride; b+=stride; out+=2;
 } break; }
-case 3: { u32 b0,a1,b1,a0,b2; struct {u32 value;} a2; a-=3; b-=3; for(i=0;i<8;i++) {
+case 3: { a-=3; b-=3; for(i=0;i<8;i++) {
 a1=*(u32*)(a+4); b1=*(u32*)(b+4);
-a0=*(u32*)a; b0=*(u32*)b; a2.value=*(u32*)(a+8); b2=*(u32*)(b+8);
-a0=(a0<<24)|(a1>>8); b0=(b0<<24)|(b1>>8);
-a2.value=(a1<<24)|(a2.value>>8); b2=(b1<<24)|(b2>>8);
-out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(a2.value,b2);
+a0=*(u32*)a; b0=*(u32*)b; b0=(u32)(u32)b0; a2=*(u32*)(a+8); a2=(u32)(u32)a2; b2=*(u32*)(b+8); b2=(u32)(u32)b2;
+x0=(a0<<24)|(a1>>8); y0=(b0<<24)|(b1>>8);
+x1=(a1<<24)|(a2>>8); y1=(b1<<24)|(b2>>8);
+out[0]=AvgPel8025A8D0(x0,y0); out[1]=AvgPel8025A8D0(x1,y1);
 a+=stride; b+=stride; out+=2;
 } break; }
 }

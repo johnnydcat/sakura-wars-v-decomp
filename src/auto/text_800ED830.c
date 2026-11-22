@@ -5833,7 +5833,7 @@ extern M2C_UNK lbl_803BC040[18];
 extern const u32 lbl_803BBFBC[];
 extern u8 *lbl_803F77F0[];
 M2C_UNK fn_8037EEDC(s32,u8,s32);
-s32 nib; s32 i; u8 k; u8 n; s32 r; s32 j; s32 c; u32 carryCount; u32 limit; s32 m; u8 q;
+s32 nib; s32 r2; s32 m2; s32 j2; s32 i; u8 k; u8 n; s32 r; s32 j; s32 c; u32 carryCount; u32 limit; s32 m; u8 q;
 if(count==0) return;
 n=lbl_803BC040[count]; fn_8037EEDC((s32)dst,0,n); k=0;
 for(i=count-1;i>=0;i--){
@@ -5847,8 +5847,8 @@ q=dst[c]/10; dst[c-1]+=q; dst[c]%=10;
 }
 k++;
 nib=byte.value>>4; p=lbl_803F77F0[k];
-for(r=0;r<nib;r++) {
-for(j=n-lbl_803BBFBC[k],m=0;j<n;j++,m++) dst[j]+=p[m];
+for(r2=0;r2<nib;r2++) {
+for(j2=n-lbl_803BBFBC[k],m2=0;j2<n;j2++,m2++) dst[j2]+=p[m2];
 }
 limit=n-lbl_803BBFBC[k+1]; for(c=n-1;limit<c;c--){
 q=dst[c]/10; dst[c-1]+=q; dst[c]%=10;
