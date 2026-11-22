@@ -95,7 +95,6 @@ void __AIClockInit(u32 compatB) {
     waitMicroSec(1000);
 }
 
-
 void __OSInitAudioSystem(void) {
     u8 errFlag;
     u16 reg16;

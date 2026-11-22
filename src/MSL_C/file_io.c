@@ -4,7 +4,7 @@
 #define fclose fn_80217ED0
 #define fflush fn_80217F8C
 #define __flush_all fn_802161FC
-#define _ftell fn_802180C0
+
 #define ftell fn_80218168
 
 #include "alloc.h"

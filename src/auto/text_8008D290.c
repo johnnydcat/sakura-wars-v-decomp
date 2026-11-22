@@ -1,12 +1,8 @@
 /* Functions from 0x8008D290 to 0x8008E15C, found by decomp-toolkit. */
 #include "common.h"
-#pragma cplusplus off
-void *fn_8008D334(u8 *arg0, s32 arg1);
-void fn_8008D58C(void *arg0, void *arg1, s8 *arg2);
-#pragma cplusplus reset
+
 extern void *lbl_803EA230[];
 extern void *lbl_803EA408[];
-#pragma cplusplus off
 extern void fn_800074F8();
 extern void fn_80093DC0();
 extern void fn_80093E54();
@@ -25,7 +21,6 @@ extern u8 lbl_8056F338[];
 extern u8 lbl_8056F340[];
 extern u8 lbl_8056F348[];
 extern u8 lbl_8056F34C[];
-#pragma cplusplus reset
 void *lbl_803EA230[0x1E] = { (void *)0x00000001, (void *)&lbl_8056F328, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000002, (void *)&lbl_8056F330, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000003, (void *)&lbl_8056F338, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x01151000, (void *)&lbl_8056F340, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x01151001, (void *)&lbl_8056F348, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_8056F34C, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
 typedef struct { s32 unk0, unk4; void *str; s32 unkC, unk10; } Event8D58C;
 
@@ -43,8 +38,6 @@ void *fn_8008D290(void *arg0, void *arg1) {
     M2C_UNK fn_803AD26C();
     void fn_8008D310(void *);
     M2C_UNK fn_8009518C(void *, M2C_UNK *);
-    
-    
 
     fn_80093C3C(arg0, arg1, 0x115);
     M2C_FIELD(arg0, M2C_UNK **, 0x10) = ((M2C_UNK *)lbl_803EA408);
@@ -57,7 +50,6 @@ void *fn_8008D290(void *arg0, void *arg1) {
     return arg0;
 }
 
-#pragma dont_inline on
 void fn_8008D310(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x94) = 0;
     M2C_FIELD(arg0, s32 *, 0x98) = 0;
@@ -168,12 +160,11 @@ s32 fn_8008D4A8(void *arg0, void *arg1) {
     return 1;
 }
 
-#pragma cplusplus on
-extern "C" Event8D58C *fn_803AF448(void *);
-extern "C" void fn_8037D0E8(void *, s32);
-extern "C" void *fn_803ACD98(void *, s8 *, s32, s32);
-extern "C" s32 strlen(s8 *);
-extern "C" void fn_8008D58C(void *arg0, void *arg1, s8 *arg2) {
+Event8D58C *fn_803AF448(void *);
+void fn_8037D0E8(void *, s32);
+void *fn_803ACD98(void *, s8 *, s32, s32);
+s32 strlen(s8 *);
+void fn_8008D58C(void *arg0, void *arg1, s8 *arg2) {
  Event8D58C *q;
  Event8D58C *p;
  void *str;
@@ -201,13 +192,7 @@ extern "C" void fn_8008D58C(void *arg0, void *arg1, s8 *arg2) {
  if(str && --M2C_FIELD(str,s32 *,8)==0) fn_8037D0E8(str,0);
  q->str=NULL;
 }
-#pragma cplusplus reset
 
-#pragma dont_inline off
-
-
-
-#pragma dont_inline on
 s32 fn_8008D6FC(void *arg0) {
     s32 fn_800A6B60(void);
     s32 fn_800A3CB4(s32, s32);
@@ -229,7 +214,6 @@ void fn_8008D760(void *arg0) {
     sp8 = 0;
     fn_8009429C(arg0, &sp8);
 }
-#pragma dont_inline off
 
 void fn_8008D78C(void *arg0) {
     void fn_8008D3E8(void *);
@@ -273,7 +257,6 @@ zero=0; fn_8009429C(arg0,&zero); break;
 }
 }
 
-void *fn_803ACD98(void *, s8 *, s32, s32);
 static inline void *StrCreate(void *owner, s8 *s, s32 len) {
     if (s == NULL || len <= 0) {
         return NULL;
@@ -297,7 +280,6 @@ char lbl_803EA354[] = "Fail Melt";
 char lbl_803EA360[] = "No Script System";
 #pragma force_active reset
 
-#pragma use_lmw_stmw on
 void fn_8008D8F0(void *arg0) {
     typedef struct Pair { s32 a, b; } Pair;
     typedef union Wide { u64 v; Pair p; } Wide;
@@ -464,16 +446,12 @@ void fn_8008D8F0(void *arg0) {
         child = M2C_FIELD(arg0, struct ActorVt **, 0x9C);
         M2C_FIELD(arg0, s32 *, 0x58) = 20;
         if (child) {
-#pragma cplusplus on
             child->v11();
-#pragma cplusplus reset
             M2C_FIELD(arg0, void **, 0x9C) = NULL;
         }
         child = M2C_FIELD(arg0, struct ActorVt **, 0xAC);
         if (child) {
-#pragma cplusplus on
             child->v11();
-#pragma cplusplus reset
             M2C_FIELD(arg0, void **, 0xAC) = NULL;
         }
         v = fn_800A6B60();
@@ -522,8 +500,6 @@ char lbl_803EA3F4[] = "Process not Found";
 typedef struct PtmfConst { u32 a, b, c; } PtmfConst;
 void *lbl_803EA408[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_8008D334, (void *)fn_80093E54, (void *)fn_803ABC64, (void *)fn_803ABC68, (void *)fn_803ABC6C, (void *)fn_803ABC70, (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_800074F8, (void *)fn_8008D58C, (void *)fn_80093DC0 };
 
-#pragma use_lmw_stmw reset
-#pragma global_optimizer reset
 void fn_8008DF74(void *arg0) {
     typedef struct Pair { s32 a, b; } Pair;
     typedef union Wide { u64 v; s32 w[2]; } Wide;
@@ -602,8 +578,6 @@ static PtmfConst lbl_803EA230_ptmf230 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8008D7
 static PtmfConst lbl_803EA230_ptmf23C = { 0x00000000, 0xFFFFFFFF, (u32)fn_8008D8F0 };
 static PtmfConst lbl_803EA230_ptmf248 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8008DF74 };
 extern const PtmfConst lbl_803C9750;
-#pragma cplusplus off
-#pragma use_lmw_stmw on
 void fn_8008E15C(void) {
     extern const PtmfConst lbl_803C9750;
 
@@ -614,15 +588,11 @@ void fn_8008E15C(void) {
     *(PtmfConst *)((u8 *)lbl_803EA230 + 0x58) = lbl_803EA230_ptmf248;
     *(PtmfConst *)((u8 *)lbl_803EA230 + 0x6C) = lbl_803C9750;
 }
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
 
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B30E0)(void) = (void (*)(void))fn_8008E15C;
 #pragma force_active reset
 
-#pragma push
-#pragma cplusplus off
 #pragma explicit_zero_data on
 u8 lbl_8056F328[6] = "start";
 u8 lbl_8056F330[5] = "stop";
@@ -633,4 +603,3 @@ u8 lbl_8056F34C[4] = "\0\0\0";
 char lbl_8056F350[6] = "scrId";
 char lbl_8056F358[5] = "name";
 char lbl_8056F360[7] = "module";
-#pragma pop

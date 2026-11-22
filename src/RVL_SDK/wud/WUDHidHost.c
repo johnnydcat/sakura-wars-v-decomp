@@ -273,8 +273,6 @@ void fn_802D2DF0(tBTA_HH_EVT event, tBTA_HH* pData) {
 }
 
 void bta_hh_co_data(UINT8 handle, UINT8* pReport, UINT16 len, tBTA_HH_PROTO_MODE mode, UINT8 subClass, UINT8 appId) {
-#pragma unused(mode)
-#pragma unused(subClass)
 
     WUDCB* p = &_wcb;
 
@@ -288,26 +286,17 @@ void bta_hh_co_data(UINT8 handle, UINT8* pReport, UINT16 len, tBTA_HH_PROTO_MODE
 }
 
 void bta_hh_co_open(UINT8 handle, UINT8 subClass, UINT16 attrMask, UINT8 appId) {
-#pragma unused(handle)
-#pragma unused(subClass)
-#pragma unused(attrMask)
-#pragma unused(appId)
 
     DEBUGPrint("bta_hh_co_open()\n");
 }
 
 void bta_hh_co_close(UINT8 handle, UINT8 appId) {
-#pragma unused(handle)
-#pragma unused(appId)
 
     DEBUGPrint("bta_hh_co_close()\n");
 }
 
 BOOLEAN
 bta_dm_co_get_compress_memory(tBTA_SYS_ID id, UINT8** ppMemory, UINT32* memorySize) {
-#pragma unused(id)
-#pragma unused(ppMemory)
-#pragma unused(memorySize)
 
     return FALSE;
 }

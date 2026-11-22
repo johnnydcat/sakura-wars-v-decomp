@@ -74,7 +74,6 @@ static void hidh_l2cif_data_ind(UINT16 l2cap_cid, BT_HDR* p_msg);
 static UINT8 find_conn_by_cid(UINT16 cid);
 
 // Only used if HID_HOST_MAX_CONN_RETRY > 0, but here it was 0.
-static void hidh_conn_retry(UINT8 dhandle);
 
 /*******************************************************************************
  * variables

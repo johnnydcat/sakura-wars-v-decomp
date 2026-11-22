@@ -8,7 +8,6 @@ extern u32 lbl_803EABF8[];
 extern u32 lbl_803EAC08[];
 extern u32 lbl_803EAC18[];
 
-#pragma function_align 4
 typedef struct { s32 unk0, unk4; void *str; s32 unkC, unk10; } Event9598C;
 typedef struct { s32 hi, lo; } ScriptPair;
 typedef union { u64 v; ScriptPair p; } ScriptWord;
@@ -21,13 +20,10 @@ s32 fn_803AD450(void *);
 void fn_8009497C(void *, void *, s32, void **);
 void fn_8009429C(void *, s32 *);
 
-
-#pragma dont_inline on
 M2C_UNK fn_80095508(void *arg0, void *arg1) {
     M2C_UNK fn_80093C3C(void *, void *, s32);
     M2C_UNK fn_803AD26C(void *, void *);
     M2C_UNK fn_8009518C(void *, void *);
-
 
     extern s32 lbl_8056FE20;
 
@@ -43,9 +39,7 @@ M2C_UNK fn_80095508(void *arg0, void *arg1) {
     fn_8009518C(arg0, (void *)lbl_803EAB48);
     return (s32) arg0;
 }
-#pragma dont_inline reset
 
-#pragma use_lmw_stmw on
 void *fn_80095588(void *arg0, s32 arg1) {
     M2C_UNK fn_800957B4(void *);
     M2C_UNK fn_80093D04(void *, s32);
@@ -96,7 +90,6 @@ extern "C" void *fn_8000D7B8(s32);
 extern "C" M2C_UNK fn_8000D82C(void *);
 extern "C" M2C_UNK fn_8000D810(void *);
 
-
 extern "C" void fn_8009560C(void *arg0) {
     s32 ofs4;
     s32 ofs;
@@ -117,7 +110,6 @@ extern "C" void fn_8009560C(void *arg0) {
     }
 }
 
-#pragma use_lmw_stmw on
 extern "C" s32 fn_800956C0(void *arg0, void *arg1, s32 arg2) {
     void *node;
     s32 i;
@@ -149,7 +141,6 @@ extern "C" s32 fn_800956C0(void *arg0, void *arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x98) = M2C_FIELD(arg0, s32 *, 0x98) + arg2;
     return 1;
 }
-#pragma use_lmw_stmw reset
 
 extern "C" M2C_UNK fn_800957B4(void *arg0) {
     s32 ofs;
@@ -173,10 +164,6 @@ extern "C" M2C_UNK fn_800957B4(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x98) = 0;
 }
 
-extern "C" M2C_UNK fn_8000ED4C(char *, ...);
-
-#pragma push
-#pragma auto_inline off
 extern "C" s32 fn_80095848(void *arg0, u32 arg1) {
     typedef struct Key {
         u16 id;
@@ -201,14 +188,12 @@ extern "C" s32 fn_80095848(void *arg0, u32 arg1) {
     fn_8000ED4C((char *)lbl_803EABC8);
     return 0;
 }
-#pragma pop
 
 #pragma cplusplus reset
 
 s32 fn_800958D0(void *arg0, s32 arg1) {
     M2C_UNK fn_8000ED4C(char *, ...);
     s32 fn_8021C530(s32, s32);
-
 
     s32 ofs;
     s32 count;
@@ -236,7 +221,6 @@ extern "C" void *fn_803AF448(s32);
 extern "C" M2C_UNK fn_8037D0E8(void *, s32);
 extern "C" void *fn_803ACD98(void *, s8 *, s32, s32);
 extern "C" s32 strlen(s8 *);
-#pragma use_lmw_stmw on
 extern "C" void fn_8009598C(void *arg0, s32 arg1, s8 *arg2) {
  s32 ofs;
  s32 ofs4;
@@ -267,12 +251,10 @@ extern "C" void fn_8009598C(void *arg0, s32 arg1, s8 *arg2) {
  node=M2C_FIELD(node,void **,12);
  }
 }
-#pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
 #pragma global_optimizer off
-#pragma cplusplus on
-extern "C" void fn_80095AB4(void *arg0) {
+void fn_80095AB4(void *arg0) {
  ScriptPair src;
  ScriptWord t1, t2;
  ScriptWord copy;
@@ -308,7 +290,6 @@ extern "C" void fn_80095AB4(void *arg0) {
  state2:
  zero=0; fn_8009429C(arg0,&zero);
 }
-#pragma cplusplus reset
 #pragma global_optimizer reset
 
 void fn_80095BD4(void *arg0, u16 *arg1, s32 arg2) {
@@ -327,7 +308,6 @@ void fn_80095BD4(void *arg0, u16 *arg1, s32 arg2) {
     }
 }
 
-#pragma use_lmw_stmw on
 void fn_80095C58(void *arg0, u16 *arg1, s32 arg2) {
     s32 fn_80095848(void *, u32);
     u32 mask;
@@ -345,7 +325,6 @@ void fn_80095C58(void *arg0, u16 *arg1, s32 arg2) {
         p++;
     }
 }
-#pragma use_lmw_stmw reset
 
 void fn_80095CC8(void *arg0) {
     M2C_UNK fn_80095508(void *, void *);
@@ -402,7 +381,6 @@ extern void fn_80093DC0();
 extern void fn_80095DDC();
 extern void fn_80095E08();
 
-
 // The file's .data as the game has it. The original is a C++ table {id, name, pointer-to-member} filled at
 // start-up from the PTMF constants after it; the table is const, so mwcc lets the epilogue restores pass its stores.
 __declspec(section ".data") const u32 lbl_803EAB48[0x14] = { 0x1, (u32)&lbl_8056F468, 0x0, 0x0, 0x0, 0x2, (u32)&lbl_8056F470, 0x0, 0x0, 0x0, 0x3, (u32)&lbl_8056F478, 0x0, 0x0, 0x0, 0x0, (u32)&lbl_8056F480, 0x0, 0x0, 0x0 };
@@ -429,16 +407,10 @@ void fn_80095D3C(void) {
 __declspec(section ".ctors") static void (*const lbl_803B30F4)(void) = fn_80095D3C;
 #pragma force_active reset
 
-#pragma push
-#pragma cplusplus off
 s32 lbl_8056FE20 = 0;
-#pragma pop
 
-#pragma push
-#pragma cplusplus off
 #pragma explicit_zero_data on
 char lbl_8056F468[6] = "start";
 char lbl_8056F470[5] = "stop";
 char lbl_8056F478[5] = "load";
 char lbl_8056F480[8] = "\0\0\0\0\0\0\0";
-#pragma pop

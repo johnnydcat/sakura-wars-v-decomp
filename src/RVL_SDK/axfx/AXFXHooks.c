@@ -20,7 +20,6 @@ static void __AXFXFreeFunction(void* block) {
 }
 
 // These SDK entry points are retained in the retail binary for the product.sel export symbol table.
-#pragma push
 #pragma force_active on
 void AXFXSetHooks(AXFXAllocHook alloc, AXFXFreeHook free) {
     __AXFXAlloc = alloc;
@@ -31,4 +30,3 @@ void AXFXGetHooks(AXFXAllocHook* alloc, AXFXFreeHook* free) {
     *alloc = __AXFXAlloc;
     *free = __AXFXFree;
 }
-#pragma pop

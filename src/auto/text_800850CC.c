@@ -3,7 +3,6 @@
 extern void *lbl_803E9948[];
 extern void *lbl_803E9F68[];
 extern void *lbl_803E9F7C[];
-#pragma cplusplus off
 extern void fn_8009C750();
 extern void fn_8009CB30();
 extern u8 lbl_8056F2B8[];
@@ -20,10 +19,8 @@ extern u8 lbl_8056F308[];
 extern u8 lbl_8056F310[];
 extern u8 lbl_8056F318[];
 extern u8 lbl_8056F320[];
-#pragma cplusplus reset
 
 static inline f32 VariantFloat86A50(void *p) { if(M2C_FIELD(p,s32*,0x4C)==0) return (f32)M2C_FIELD(p,s32*,0x3C); if(M2C_FIELD(p,s32*,0x4C)==1) return M2C_FIELD(p,f32*,0x3C); return 0.0f; }
-
 
 typedef struct {
     u8 unk00[0x14];
@@ -48,12 +45,6 @@ static inline s32 VariantInt(const Variant *v) {
  if(v->type==1) return (s32)v->value.f;
  return 0;
 }
-static inline f32 VariantFloat(const Variant *v) {
- if(v->type==0) return (f32)v->value.i;
- if(v->type==1) return v->value.f;
- return 0.0f;
-}
-
 
 void fn_800850CC(void *arg0) {
     s32 fn_80095D1C(s32);
@@ -387,9 +378,6 @@ void fn_80085CAC(void *arg0) {
  fn_8009AE54((s32)arg0+0x29C,&v);
  if(&v.obj!=0) {obj=v.obj;if(obj) {count=M2C_FIELD(obj,s32*,8)-1;M2C_FIELD(obj,s32*,8)=count;if(count==0)fn_8037D0E8(obj,0);}}
 }
-#pragma global_optimizer reset
-#pragma opt_common_subs reset
-#pragma opt_propagation off
 void fn_80085F38(void *arg0) {
  s32 fn_80095D1C(s32); void *fn_8007F9D4(s32,s32); void *fn_8007FA0C(s32,void*,s32);
  M2C_UNK fn_8009AE54(s32,Variant*); M2C_UNK fn_8037D0E8(void*,M2C_UNK);
@@ -429,7 +417,6 @@ void fn_80085F38(void *arg0) {
  fn_8009AE54((s32)arg0+0x29C,&v);
  if(&v.obj!=0) {obj=v.obj;if(obj) {count=M2C_FIELD(obj,s32*,8)-1;M2C_FIELD(obj,s32*,8)=count;if(count==0)fn_8037D0E8(obj,0);}}
 }
-#pragma opt_propagation reset
 
 void fn_800861C4(void *arg0) {
  s32 fn_80095D1C(s32); void *fn_8007F9D4(s32,s32); void *fn_8007FA0C(s32,void*,s32);
@@ -466,9 +453,6 @@ void fn_800861C4(void *arg0) {
  if(&v.obj!=0) {obj=v.obj;if(obj) {count=M2C_FIELD(obj,s32*,8)-1;M2C_FIELD(obj,s32*,8)=count;if(count==0)fn_8037D0E8(obj,0);}}
 }
 
-#pragma global_optimizer on
-#pragma opt_loop_invariants reset
-#pragma opt_propagation off
 void fn_80086428(void *arg0) {
 s32 fn_80095D1C(s32); void *fn_8007F9D4(s32,s32); void *fn_8007FA0C(s32,void*,s32);
 M2C_UNK fn_8009AE54(s32,Variant*); M2C_UNK fn_8037D0E8(void*,M2C_UNK);
@@ -502,7 +486,6 @@ v.obj=NULL;v.value.i=1;v.type=0;
 M2C_FIELD(arg0,u16*,0x2bc)|=0x80;fn_8009AE54((s32)arg0+0x29c,&v);
 if(&v.obj!=NULL){obj=v.obj;if(obj){count=M2C_FIELD(obj,s32*,8)-1;M2C_FIELD(obj,s32*,8)=count;if(count==0)fn_8037D0E8(obj,0);}}
 }
-#pragma opt_propagation reset
 void fn_800867BC(void *arg0) {
     s32 fn_80095D1C(s32);
     void *fn_8007F9D4(s32, s32);
@@ -900,7 +883,6 @@ void fn_800871F8(void *arg0) {
 }
 
 #pragma push
-#pragma dont_inline off
 #pragma global_optimizer off
 void fn_80087D74(void *arg0) {
 s32 fn_80095D1C(s32);s32 fn_80075F44(s32,s32);
@@ -1386,7 +1368,6 @@ if(&v.obj!=NULL){obj=v.obj;if(obj){count=M2C_FIELD(obj,s32*,8)-1;M2C_FIELD(obj,s
 }
 }
 
-#pragma global_optimizer reset
 void fn_8008947C(void *arg0) {
     s32 fn_80095D1C(s32);
     M2C_UNK fn_800943B0(s32, s32, s32 *);
@@ -1832,8 +1813,7 @@ void fn_80089ED4(void *arg0) {
     M2C_UNK fn_8009442C(s32, s32, s32 *, s32 *);
     M2C_UNK fn_8009AE54(s32, Variant *);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-    
-    
+
     Variant v;
     f32 a, b, c;
     f32 tx, ty;
@@ -2049,7 +2029,6 @@ M2C_UNK fn_8000ED4C(void*,...);
 M2C_UNK fn_8009AE54(s32,Variant*);
 M2C_UNK fn_8037D0E8(void*,M2C_UNK);
 
-
 Variant a,b;
 s32 p,n,q,x,y,count;
 f32 f;
@@ -2151,7 +2130,6 @@ void fn_800B5054(s32,s32,f32,f32,f32);
 M2C_UNK fn_8000ED4C(void*,...);
 M2C_UNK fn_8009AE54(s32,Variant*);
 M2C_UNK fn_8037D0E8(void*,M2C_UNK);
-
 
 Variant a,b;
 s32 p,x,y,count;
@@ -2726,7 +2704,6 @@ break;
 }
 
 void *fn_8008C8AC(void) {
-    
 
     return ((u8 *)lbl_803E9948);
 }
@@ -2958,15 +2935,7 @@ static PtmfConst lbl_803E9570_ptmfC8C = { 0x00000000, 0xFFFFFFFF, (u32)fn_8008BB
 static PtmfConst lbl_803E9570_ptmfC98 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8008B52C };
 static PtmfConst lbl_803E9570_ptmfCA4 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8008BFE4 };
 static PtmfConst lbl_803E9570_ptmfCB0 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8008C6F4 };
-#pragma cplusplus reset
 
-
-#pragma push
-#pragma peephole off
-#pragma use_lmw_stmw on
-#pragma push
-#pragma peephole on
-#pragma use_lmw_stmw on
 void fn_8008CB24(void) {
     *(PtmfConst *)((u8 *)lbl_803E9948 + 0x8) = lbl_803E9570_ptmfA28;
     *(PtmfConst *)((u8 *)lbl_803E9948 + 0x24) = lbl_803E9570_ptmfA34;
@@ -3024,26 +2993,14 @@ void fn_8008CB24(void) {
     *(PtmfConst *)((u8 *)lbl_803E9948 + 0x5D4) = lbl_803E9570_ptmfCA4;
     *(PtmfConst *)((u8 *)lbl_803E9948 + 0x5F0) = lbl_803E9570_ptmfCB0;
 }
-#pragma pop
-#pragma cplusplus reset
 
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma pop
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B30DC)(void) = fn_8008CB24;
 #pragma force_active reset
 
-#pragma push
-#pragma cplusplus off
-#pragma explicit_zero_data on
 const s32 lbl_803B85F8[8] = { 0, 0, 2, 3, 5, 4, 1, 0 };
 const f32 lbl_803B8618[5][2] = { { 0.0f, 0.0f }, { 0.0f, -1.0f }, { 0.0f, 1.0f }, { -1.0f, 0.0f }, { 1.0f, 0.0f } };
-#pragma pop
 
-#pragma push
-#pragma cplusplus off
-#pragma explicit_zero_data on
 u8 lbl_8056F2B8[8] = "Capture";
 u8 lbl_8056F2C0[5] = "Wipe";
 u8 lbl_8056F2C8[7] = "PadGet";
@@ -3058,4 +3015,3 @@ u8 lbl_8056F308[5] = "Blur";
 u8 lbl_8056F310[7] = "Mosaic";
 u8 lbl_8056F318[6] = "Shake";
 u8 lbl_8056F320[7] = "Smooth";
-#pragma pop

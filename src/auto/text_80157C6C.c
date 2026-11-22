@@ -1,12 +1,8 @@
 /* Functions from 0x80157C6C to 0x8015B674, a part of text_80157C6C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#pragma cplusplus off
-#pragma cplusplus reset
-static inline s16 MotionRemainder(s16 count, s16 step) { return count % step; }
-typedef struct GaugeRect8015 { s32 v[8]; } GaugeRect8015;
-typedef struct { s32 a,b,c,d; } Table8015;
+
 typedef struct Obj8015 { u8 pad[0x60]; void **nodes; u8 pad2[0x1B4]; s32 rot; s32 pad3; s32 dir; } Obj8015;
-extern const GaugeRect8015 lbl_803C0520;
+
 #pragma cplusplus on
 struct Action8015 {
  u8 pad[0x10];
@@ -93,16 +89,8 @@ struct Entry804027B8 {
     u8 pad[0x1C];
 };
 
-typedef struct CycleList {
-    u8 pad0[0x1A8];
-    void *items[7];
-    u32 count;
-    s32 index;
-} CycleList;
-
 s32 fn_80188764();
 extern void *lbl_8056FF40;
-
 
 static inline s32 GetGaugeLevel(void *data, s32 kind) {
     s32 fn_801C0B18(s32);
@@ -119,37 +107,15 @@ static inline s32 GetGaugeLevel(void *data, s32 kind) {
     return 0;
 }
 
-static inline f32 GaugeLevelValue(s32 level) {
-    f32 fn_80381560(s32);
-    
-    return fn_80381560(level) - 1.0f;
-}
-
-static inline void SetGaugeAngle(void *node, s32 angle) {
-M2C_FIELD(node,s32 *,0xD4)=angle;
-M2C_FIELD(node,u32 *,0xF0)|=0x80000000;
-}
 static inline void SetGaugeScale(void *self, s32 index, f32 scale) {
 M2C_FIELD(M2C_FIELD(self,void***,0x60)[index],f32*,0x150)=scale;
 }
-static inline BOOL GaugeSelectionChanged(void *self) {
-return M2C_FIELD(self,u32*,0x19C)!=M2C_FIELD(self,u32*,0x198);
-}
-static inline s16 GaugeTotal(void *data) {
-s16 adjust,rem,count,step;
-step=M2C_FIELD(data,s16*,0x7E); count=M2C_FIELD(data,s16*,0x78);
-adjust=step; rem=count%step; if(rem) adjust=rem;
-return (s16)(count+(step-adjust))/step;
-}
+
 static inline s16 GaugeMax(void *data) {
 s16 step,count,adjust,rem;
 step=M2C_FIELD(data,s16*,0x7E); count=M2C_FIELD(data,s16*,0x7C);
 rem=count%step; if(rem) adjust=rem; else adjust=step;
 return (s16)(count+(step-adjust))/step;
-}
-
-static inline BOOL isZeroScale(f64 value) {
-    return 0.0f == (f32) value;
 }
 
 static inline void setScale18C(void *arg0, f32 value) {
@@ -161,65 +127,6 @@ static inline void setScale18C(void *arg0, f32 value) {
     }
 }
 
-typedef struct Flags583F8 {
-    u32 high : 28;
-    u32 active : 1;
-    u32 low : 3;
-} Flags583F8;
-
-typedef struct Flags84 {
-    u32 pad : 31;
-    u32 bit : 1;
-} Flags84;
-
-static inline BOOL isBusy(void *mgr) {
-    BOOL busy = 0;
-
-    if (M2C_FIELD(mgr, s32 *, 4) != 0 || M2C_FIELD(mgr, s32 *, 8) != 0) {
-        busy = 1;
-    }
-    return busy;
-}
-
-typedef struct Rot4 {
-    union {
-        s32 i;
-        f32 f;
-    } v[4];
-} Rot4;
-
-M2C_UNK fn_8039E338(void *, void *, void *);
-
-static inline void rotateX(void *mtx, f32 angle) {
-    Rot4 rot;
-
-    rot.v[0].i = 0;
-    rot.v[1].i = 0;
-    rot.v[2].i = 0;
-    rot.v[3].i = 0;
-    rot.v[0].f = angle;
-    fn_8039E338(mtx, mtx, &rot);
-}
-
-static inline void rotateY(void *mtx, f32 angle) {
-    Rot4 rot;
-
-    rot.v[0].i = 0;
-    rot.v[1].i = 0;
-    rot.v[2].i = 0;
-    rot.v[3].i = 0;
-    rot.v[1].f = angle;
-    fn_8039E338(mtx, mtx, &rot);
-}
-
-#pragma push
-#pragma always_inline on
-#pragma opt_propagation off
-static inline s32 TestFlag84(u32 mask) {
- if (lbl_8056FF40 == NULL || fn_80188764() == 0) return 0;
- return (M2C_FIELD(lbl_8056FF40,u32*,0x84)&mask)!=0;
-}
-#pragma pop
 #pragma cplusplus on
 static inline bool isFlagged84Mask(u64 mask) {
     if (!lbl_8056FF40 || !fn_80188764()) {
@@ -230,85 +137,6 @@ static inline bool isFlagged84Mask(u64 mask) {
 #pragma cplusplus reset
 static inline s32 isFlagged84(void) {
     return isFlagged84Mask(1);
-}
-
-typedef struct Tween8015 {
-    s32 active;
-    f32 t, speed, unkC;
-    union { f32 f; u32 c; } from, to;
-} Tween8015;
-
-static inline BOOL Tween_IsDone(Tween8015 *tw) {
-    extern const f32 lbl_805730CC, lbl_805730D0;
-    if (tw->t >= lbl_805730CC || tw->t <= lbl_805730D0) {
-        return 1;
-    }
-    return 0;
-}
-
-static inline f32 Tween_StepF(Tween8015 *tw) {
-    tw->t += tw->speed;
-    if (Tween_IsDone(tw)) {
-        tw->active = 0;
-        return tw->to.f;
-    }
-    {
-        f32 b = tw->to.f;
-        f32 a = tw->from.f;
-        f32 t = tw->t;
-        return t * (b - a) + a;
-    }
-}
-
-static inline u32 Tween_StepColor(Tween8015 *tw) {
-    u32 fn_803A0C8C(u32, u32, f32);
-    tw->t += tw->speed;
-    if (Tween_IsDone(tw)) {
-        tw->active = 0;
-        return tw->to.c;
-    }
-    {
-        f32 t = tw->t;
-        return fn_803A0C8C(tw->from.c, tw->to.c, t);
-    }
-}
-
-static inline void Tween_StartColor(Tween8015 *tw, u32 from, u32 to, f32 speed) {
-    extern const f32 lbl_805730C8;
-    tw->t = lbl_805730C8;
-    tw->active = 1;
-    tw->from.c = from;
-    tw->to.c = to;
-    tw->speed = speed;
-    tw->unkC = lbl_805730C8;
-}
-
-static inline f32 GetFrameDelta8015(void) {
-    extern const f32 lbl_805730C8;
-    extern void *lbl_8056FFC8;
-    if ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000) {
-        return lbl_805730C8;
-    }
-    return M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
-}
-
-
-static inline f32 GetFrameStep8015(f32 *period) {
-    extern const f32 lbl_805730D0;
-    return lbl_805730D0 / *period * GetFrameDelta8015();
-}
-
-static inline void UpdateScroll8015(f32 *pos, f32 *out, f32 *period, f32 *base) {
-    extern const f32 lbl_805730C8, lbl_805730CC, lbl_805730D0;
-    f32 p;
-    if (lbl_805730C8 != *period) {
-        *pos += GetFrameStep8015(period);
-        if (*pos < lbl_805730D0) {
-            *pos += lbl_805730CC;
-        }
-        p = *pos;
-        *out = *base + p;
-    }
 }
 
 static inline BOOL isUnset(s32 arg0) {
@@ -322,12 +150,6 @@ struct EventSink8015 {
  virtual void slot0();
  virtual void send(s32);
 };
-struct DelObj8015 {
-    u8 pad[0x10];
-    virtual ~DelObj8015();
-};
-extern "C" M2C_UNK fn_8000D82C(void *);
-extern "C" void fn_8015D0DC(void *);
 
 struct ModelBase {
     u8 pad[0x10];
@@ -379,22 +201,6 @@ struct Model : ModelBase {
 static inline s32 ModelCheck(void *obj, s32 flag) { return ((Model *)obj)->check(flag); }
 static inline s32 ModelSlot38(void *obj) { return ((Model *)obj)->slot38(1, 0, 0); }
 
-struct Mtx34 {
-    u8 m[0x30];
-    void rotX(f32 angle) { rotateX(this, angle); }
-    void rotY(f32 angle) { rotateY(this, angle); }
-};
-
-struct Node {
-    u8 pad[0x20];
-    Mtx34 mtx;
-    u8 pad50[0x8];
-    Model *model;
-    s32 unk5C;
-    f32 rotX;
-    f32 rotY;
-};
-
 extern "C" M2C_UNK fn_80164F2C(Model *, void *, s32);
 extern "C" {
 void fn_8014BEA0(void *);
@@ -405,16 +211,7 @@ void *fn_80148070(void *);
 }
 #pragma cplusplus off
 
-void fn_8015C6F0(void *);
-void fn_8015D018(void *, u32);
 void fn_8015D2A8(void *, s32);
-extern const f32 lbl_805730C8;
-extern const f32 lbl_805730D8;
-extern const f32 lbl_80573100;
-
-void fn_80157C6C(s32 arg0);
-
-void fn_80157C74(s32 arg0, s32 arg1);
 
 #pragma cplusplus on
 #pragma push
@@ -475,9 +272,6 @@ void fn_80157FBC(void *arg0) {
     M2C_UNK fn_8015AFBC(void *, s32);
     s32 fn_8019F284(s32, s32);
     extern s32 lbl_8056FFBC;
-    
-    
-    
 
     M2C_FIELD(arg0, f32 *, 0x1B0) = 408.0f;
     M2C_FIELD(arg0, f32 *, 0x1A8) = 408.0f;
@@ -494,7 +288,6 @@ void fn_80157FBC(void *arg0) {
     }
 }
 
-#pragma opt_propagation off
 void fn_80158064(void *arg0) {
     f32 fn_8015A540(void *, f32);
     void fn_8015AEB4(void *);
@@ -542,7 +335,6 @@ void fn_80158064(void *arg0) {
     fn_80159B94(arg0, 2, 0.0f);
     fn_80159B94(arg0, 3, 0.0f);
 }
-#pragma opt_propagation reset
 s32 fn_801581B0(void *arg0) {
     M2C_UNK fn_8014807C(void *, s32);
     M2C_UNK fn_80159F58(void *, f32);
@@ -603,13 +395,10 @@ extern "C" void fn_80158268(void *arg0) {
  }
 }
 
-#pragma cplusplus on
 extern "C" void fn_80158BFC(void*,s32);
 extern "C" void fn_8015AE78(void*);
 extern "C" M2C_UNK fn_80165394(void*,s32,s32,s32,f32,f32);
 extern "C" M2C_UNK fn_8000ECA8(const char*,...);
-#pragma global_optimizer reset
-#pragma opt_common_subs off
 extern "C" void fn_801583F8(void *arg0){
 extern const char lbl_803C0480[];
 Motion8015 motion;void *obj,*data;f32 inv,x;s16 rem,pad,count,step;s32 start;
@@ -651,9 +440,6 @@ M2C_FIELD(arg0,u32*,4)|=0x200;
 M2C_FIELD(obj,u32*,4)|=4;
 fn_8000ECA8(((char *)lbl_803C0480));
 }
-#pragma opt_common_subs reset
-#pragma global_optimizer reset
-#pragma cplusplus reset
 
 #pragma cplusplus reset
 
@@ -729,7 +515,6 @@ M2C_FIELD(lastObj,u32*,0xF0)=flags|0x80000000;
 }
 #pragma global_optimizer reset
 #pragma push
-#pragma optimization_level 2
 #pragma global_optimizer off
 void fn_80158A6C(void *arg0, s32 arg1) {
     s32 fn_8019F284(s32, s32);
@@ -770,7 +555,6 @@ void fn_80158A6C(void *arg0, s32 arg1) {
 #pragma pop
 
 M2C_UNK fn_801654C8(void*,s32,s32,f32,f32,f32);
-#pragma opt_common_subs off
 void fn_80158BFC(void *arg0,s32 arg1) {
 extern struct Entry804027B8 lbl_804027B8[];
 
@@ -803,7 +587,6 @@ r=n%d; adjust=r ? r : d;
 total=(s16)(n+(d-adjust))/d;
 fn_801654C8(obj,5,0,fn_80381560(total-level),0.0f,0.0f);
 }
-#pragma opt_common_subs reset
 #pragma global_optimizer off
 void fn_80158DF8(void *arg0,s32 arg1,s32 arg2) {
 extern struct Entry804027B8 lbl_804027B8[];
@@ -831,7 +614,6 @@ fn_80165394(M2C_FIELD(arg0,void***,0x60)[M2C_FIELD(e,s32*,8)],M2C_FIELD(e,s32*,1
 fn_80159420(arg0,arg1,e->enabled,0.0f);
 }
 #pragma global_optimizer reset
-#pragma opt_common_subs reset
 M2C_UNK fn_801590DC(void *arg0,f32 arg1) {
  void fn_80159420(void*,s32,s32,f32);
  void *data=(void*)fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0x198));
@@ -880,8 +662,6 @@ M2C_UNK fn_8015927C(void *arg0, f32 farg0) {
     fn_80159420(arg0, 1, 2, farg0);
 }
 
-#pragma push
-#pragma global_optimizer on
 void fn_80159420(void *arg0, s32 arg1, s32 arg2, f32 farg0) {
     M2C_UNK fn_80165394(void *, s32, s32, s32, f32, f32);
     M2C_UNK fn_801654C8(void *, s32, s32, f32, f32, f32);
@@ -934,9 +714,7 @@ void fn_80159420(void *arg0, s32 arg1, s32 arg2, f32 farg0) {
     }
     e->enabled = arg2;
 }
-#pragma pop
 
-#pragma use_lmw_stmw on
 void fn_801595B4(void *arg0) {
     s32 fn_8015D630(void *, void *);
     s32 fn_8019F284(s32, s32);
@@ -963,8 +741,6 @@ void fn_801595B4(void *arg0) {
     }
 }
 
-#pragma use_lmw_stmw off
-#pragma dont_inline off
 void fn_80159660(void *arg0, s32 arg1) {
  M2C_UNK fn_80165394(void*,s32,s32,s32,f32,f32);
  
@@ -1156,12 +932,7 @@ void fn_80159B94(void *arg0, s32 arg1, f32 farg0) {
 done:
     ;
 }
-#pragma opt_common_subs reset
-#pragma global_optimizer reset
-#pragma opt_strength_reduction reset
 
-#pragma use_lmw_stmw reset
-#pragma auto_inline off
 void fn_80159EE8(void *arg0, f32 farg0) {
     M2C_UNK fn_801590DC(void *, f32);
     M2C_UNK fn_8015927C(void *, f32);
@@ -1175,11 +946,7 @@ void fn_80159EE8(void *arg0, f32 farg0) {
     fn_801590DC(arg0, 0.0f);
     fn_8015927C(arg0, 0.0f);
 }
-#pragma auto_inline reset
 
-#pragma push
-#pragma opt_propagation off
-#pragma opt_common_subs off
 M2C_UNK fn_80159F58(void *arg0, f32 farg0) {
     s32 fn_8015B594(const void *);
     M2C_UNK fn_80165394(void *, s32, s32, s32, f32, f32);
@@ -1228,31 +995,11 @@ M2C_UNK fn_80159F58(void *arg0, f32 farg0) {
         fn_8015ABE4(self, 0);
     }
 }
-#pragma pop
-
-#pragma push
-#pragma opt_propagation on
-typedef struct RotMotion8015 { s32 type; f32 a, b, c; s32 cur; s32 angle; } RotMotion8015;
-static inline void InitRotMotion8015(RotMotion8015 *m, void *node, s32 angle, f32 speed) {
-    
-    m->cur = M2C_FIELD(node, s32 *, 0xD4);
-    m->a = 0.0f;
-    m->type = 1;
-    m->angle = angle;
-    m->b = speed;
-    m->c = 0.0f;
-}
-static inline void SetOffsetAngle8015(void *node, s32 base, s32 degrees) {
-    s32 angle = AngleFixed8015(degrees);
-    M2C_FIELD(node, s32 *, 0xD4) = base + angle;
-    M2C_FIELD(node, u32 *, 0xF0) |= 0x80000000;
-}
 
 void fn_8015A0F0(Obj8015 *self, s32 delta, s32 noUpdate, f32 speed) {
     typedef struct { s32 type; f32 a, b, c; s32 cur; s32 angle; } Rot8015;
     f32 fn_8015A540(void *, f32);
-    
-    
+
     Rot8015 base;
     Rot8015 sub;
     s32 angle;
@@ -1317,10 +1064,8 @@ void fn_8015A0F0(Obj8015 *self, s32 delta, s32 noUpdate, f32 speed) {
         fn_8015A540(self, 1.0f / speed);
     }
 }
-#pragma pop
 
 #pragma push
-#pragma opt_propagation off
 f32 fn_8015A540(void *arg0, f32 t) {
  M2C_UNK fn_80165394(void *,s32,s32,s32,f32,f32);
  M2C_UNK fn_801654C8(void *,s32,s32,f32,f32,f32);
@@ -1344,7 +1089,6 @@ f32 fn_8015A540(void *arg0, f32 t) {
  id=(*row.p)[3];
 #pragma cplusplus on
  if(actor.p && ((mod==0 && ((Action8015*)actor.p)->slot30(0,0)) || (mod==3 && ((Action8015*)actor.p)->slot35(0,0)) || (mod==2 && ((Action8015*)actor.p)->slot32(0,0)) || (mod==1 && ((Action8015*)actor.p)->slot33(0,0,1)))) id=(*row.p)[2];
-#pragma cplusplus reset
  }
  obj=M2C_FIELD((u8*)M2C_FIELD(self,void**,0x60)+offset.v,void**,0x34);
  M2C_FIELD(obj,f32*,0x150)=(-1.0f);
@@ -1391,8 +1135,7 @@ void fn_8015A8C0(void *arg0) {
     s32 fn_8015D1F0(void *, s32, s32, f32);
     s32 fn_8015D498(void *, s32, s32, f32);
     extern s32 lbl_8056FFBC;
-    
-    
+
     void *obj;
     void *p;
 
@@ -1564,8 +1307,6 @@ s32 fn_8015ABE4(void *arg0, s32 arg1) {
     return 1;
 }
 
-#pragma use_lmw_stmw reset
-
 void fn_8015AE78(void *arg0) {
     
     void *temp_r3;
@@ -1623,10 +1364,7 @@ void fn_8015AF6C(void *arg0) {
 M2C_UNK fn_8015AFBC(void *arg0, s32 arg1) {
     M2C_UNK fn_8037EDD0();
     void fn_8015B62C(void *, f32);
-    
-    
-    
-    
+
     s32 buf[6];
     s32 i;
     void *obj;
@@ -1659,8 +1397,7 @@ M2C_UNK fn_8015AFBC(void *arg0, s32 arg1) {
 M2C_UNK fn_8015B0A8(void *arg0) {
     M2C_UNK fn_8037EDD0();
     void fn_8015B62C(void *, f32);
-    
-    
+
     s32 buf[6];
     s32 i;
     void *obj;
@@ -1686,7 +1423,6 @@ M2C_UNK fn_8015B0A8(void *arg0) {
     fn_8015B62C(arg0, (-1.0f));
 }
 
-#pragma dont_inline on
 void fn_8015B170(void *arg0, s32 arg1) {
     M2C_UNK fn_8015B0A8(void *);
     void fn_8015B1E0(void *, s32);
@@ -1787,9 +1523,6 @@ void fn_8015B1E0(void *arg0, s32 arg1) {
     fn_8014807C(M2C_FIELD(arg0, void **, 0x224), fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)));
 }
 
-#pragma dont_inline off
-
-#pragma auto_inline off
 s32 fn_8015B594(const void *arg0) {
     s32 fn_8019F284(s32, s32);
     extern s32 lbl_8056FFBC;
@@ -1807,62 +1540,8 @@ s32 fn_8015B594(const void *arg0) {
         return 2;
     }
 }
-#pragma auto_inline reset
-
-#define CLEAR_FLAG10_IF_FREE_B(obj, busy_)                                                                 \
-    do {                                                                                                   \
-        s32 mgr_ = lbl_8056FFBC;                                                                           \
-        busy_ = FALSE;                                                                                     \
-        if (M2C_FIELD(mgr_, s32 *, 4) != 0 || M2C_FIELD(mgr_, s32 *, 8) != 0) {                            \
-            busy_ = TRUE;                                                                                  \
-        }                                                                                                  \
-        if (!busy_) {                                                                                      \
-            if (fn_8019F284(mgr_ + 0x64, M2C_FIELD(obj, s32 *, 0x198)) == 0 ||                             \
-                (M2C_FIELD(fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(obj, s32 *, 0x198)), u32 *, 0x54) & \
-                 0x100000)) {                                                                              \
-                M2C_FIELD(obj, u32 *, 4) &= ~0x10;                                                         \
-            }                                                                                              \
-        }                                                                                                  \
-    } while (0)
 
 /* fn_8015B674 is built with dont_inline on (its callees stay calls), so these are macros. */
-#define IS_BUSY_8015(busy)                                                                       \
-    do {                                                                                         \
-        (busy) = FALSE;                                                                          \
-        if (M2C_FIELD(lbl_8056FFBC, s32 *, 4) != 0 || M2C_FIELD(lbl_8056FFBC, s32 *, 8) != 0) { \
-            (busy) = TRUE;                                                                       \
-        }                                                                                        \
-    } while (0)
-
-#define CLEAR_FLAG10_IF_FREE(obj)                                                                          \
-    do {                                                                                                   \
-        BOOL busy_;                                                                                        \
-        IS_BUSY_8015(busy_);                                                                               \
-        if (!busy_) {                                                                                      \
-            if (fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(obj, s32 *, 0x198)) == 0 ||                     \
-                (M2C_FIELD(fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(obj, s32 *, 0x198)), u32 *, 0x54) & \
-                 0x100000)) {                                                                              \
-                M2C_FIELD(obj, u32 *, 4) &= ~0x10;                                                         \
-            }                                                                                              \
-        }                                                                                                  \
-    } while (0)
-
-static inline BOOL isBusy8015(void) {
-    BOOL busy = FALSE;
-    if (M2C_FIELD(lbl_8056FFBC, s32 *, 4) != 0 || M2C_FIELD(lbl_8056FFBC, s32 *, 8) != 0) {
-        busy = TRUE;
-    }
-    return busy;
-}
-
-static inline void clearFlag10IfFree(void *arg0) {
-    if (!isBusy8015()) {
-        if (fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)) == 0 ||
-            (M2C_FIELD(fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)), u32 *, 0x54) & 0x100000)) {
-            M2C_FIELD(arg0, u32 *, 4) &= ~0x10;
-        }
-    }
-}
 
 void fn_8015B60C(void *arg0) {
     void *temp_r4;
@@ -1877,149 +1556,9 @@ void fn_8015B62C(void *arg0, f32 farg0) {
     setScale18C(M2C_FIELD(arg0, void **, 0x224), farg0);
 }
 
-#pragma push
-#pragma opt_lifetimes off
-void fn_8015B674(void *arg0, s32 arg1);
-#pragma pop
-void fn_8015BD3C(void *arg0);
-
-void fn_8015BD9C(void *arg0);
-
-void fn_8015BDD8(void *arg0);
-
-#pragma push
-#pragma opt_propagation off
-void fn_8015BE24(void *arg0);
-#pragma pop
-
-void fn_8015BEA8(void *arg0);
-
-f32 fn_8015BF14(void *arg0);
-
-void fn_8015BF38(void *arg0);
-
-void fn_8015BFC8(void *arg0);
-
-void fn_8015C030(struct { u8 pad[4]; u32 flags; } *arg0);
-
-void fn_8015C054(void *arg0);
-
-#pragma push
-#pragma dont_inline on
-void fn_8015C0B0(void *arg0);
-#pragma pop
-void fn_8015C294(void *arg0);
-#pragma dont_inline off
-
-#pragma cplusplus on
-struct ActorBase {
-    u8 pad[0x10];
-};
-
-struct Actor : ActorBase {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual void slot4();
-    virtual void slot5();
-    virtual void slot6();
-    virtual void slot7();
-    virtual void slot8();
-    virtual void slot9();
-    virtual void slot10();
-    virtual void slot11();
-    virtual void slot12();
-    virtual void slot13();
-    virtual void slot14();
-    virtual void slot15();
-    virtual void slot16();
-    virtual void slot17();
-    virtual void slot18();
-    virtual void slot19();
-    virtual void slot20();
-};
-
-extern "C" M2C_UNK fn_80165394(void *, s32, s32, s32, f32, f32);
-extern "C" M2C_UNK fn_801A1818(s32, s32, s32, s32, f32);
-extern "C" {
-static inline void Actor_Slot19(void *actor) {
-    ((Actor *) actor)->slot19();
-}
-}
-#pragma cplusplus off
-
-
-
-void fn_8015C388(void);
-
-#pragma dont_inline on
-void fn_8015C39C(void *arg0);
-
-#pragma push
-#pragma dont_inline off
-void fn_8015C3CC(void *arg0, s32 arg1);
-#pragma pop
-
-#pragma global_optimizer off
-
-#pragma push
-#pragma dont_inline off
-void fn_8015C4A0(void *arg0);
-#pragma pop
-#pragma global_optimizer reset
-
-#pragma opt_strength_reduction off
-void fn_8015C4D0(void *arg0);
-#pragma opt_strength_reduction reset
-
-void fn_8015C538(void *arg0);
-
-#pragma global_optimizer on
-void fn_8015C5D8(void *arg0);
-#pragma global_optimizer reset
-
-void * fn_8015C634(void *arg0);
-
-#pragma push
-#pragma dont_inline off
-void fn_8015C6F0(void *arg0);
-#pragma pop
-
-void * fn_8015CBAC(void *arg0);
-
-void * fn_8015CC40(void *arg0, s32 arg1);
-
-void fn_8015CCC0(void *arg0);
-
-#pragma opt_propagation off
-#pragma opt_common_subs off
-void fn_8015CD40(void *arg0);
-#pragma opt_common_subs reset
-#pragma opt_propagation reset
-void fn_8015CEE0(void *arg0, s32 arg1);
-
-#pragma push
-#pragma dont_inline off
-#pragma cplusplus on
-extern "C" s32 fn_800B8BF4(void *, s32);
-extern "C" M2C_UNK fn_8039759C(void *, s32);
-extern "C" M2C_UNK fn_8039E2A8(void *, void *, void *);
-extern "C" void fn_8015CF24(Node *arg0);
-#pragma cplusplus off
-#pragma pop
-void fn_8015D018(void *arg0, u32 arg1);
-
-#pragma cplusplus on
-extern "C" void fn_8015D0DC(void *arg0);
-#pragma cplusplus off
-
-#pragma dont_inline on
-void * fn_8015D190(void *arg0, s32 arg1);
+M2C_UNK fn_801A1818(s32, s32, s32, s32, f32);
 
 s32 fn_8015D1F0(void *arg0, s32 arg1, s32 arg2, f32 farg0);
-
-void fn_8015D2A8(void *arg0, s32 arg1);
 
 s32 fn_8015D498(void *arg0, s32 arg1, s32 arg2, f32 arg3);
 
@@ -2027,131 +1566,5 @@ void fn_8015D550(void *arg0, s32 arg1);
 
 s32 fn_8015D630(void *arg0, void *arg1);
 
-void * fn_8015D690(void *arg0);
-
-#pragma dont_inline on
-void * fn_8015D730(void *arg0, s32 arg1);
-
-void fn_8015D788(void *arg0);
-
-#pragma cplusplus on
-extern "C" void fn_8015E89C(void *);
-extern "C" void fn_8015E938(CycleList *,s32);
-extern "C" M2C_UNK fn_801A1818(M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,f32);
-#pragma cplusplus off
-#pragma opt_propagation off
-#pragma optimize_for_size on
-void fn_8015D824(void *arg0);
-#pragma optimize_for_size reset
-#pragma opt_propagation reset
-#pragma cplusplus on
-extern "C" s32 fn_801661D0(s32);
-extern "C" void *fn_80166244(s32);
-extern "C" M2C_UNK fn_8014B810(void *,s32,void *,s32);
-extern "C" void *fn_8000D760(s32);
-extern "C" void *fn_800B071C(void *,s32);
-extern "C" M2C_UNK fn_8014BA5C(void *,s32,s32,s32);
-extern "C" M2C_UNK fn_8014BD4C(void *);
-extern "C" s32 fn_8014BFF0(void *);
-typedef void Ret8015DD94;
-extern "C" Ret8015DD94 fn_8015DD94(void *);
-extern "C" M2C_UNK fn_8015E774(void *);
-extern "C" s32 fn_80163DF0(void *,s32);
-extern "C" void *fn_8000D7B8(s32);
-extern "C" void fn_8015E368(void *);
-extern "C" M2C_UNK fn_8015E5FC(void *);
-extern "C" void fn_8015EA38(const void *);
-extern "C" f32 fn_80381588(u32);
-extern "C" extern const f32 lbl_805730DC;
-extern "C" void fn_8015DA0C(void *arg0);
-
-#pragma cplusplus off
-void fn_8015DC10(void *arg0);
-
-void fn_8015DCB0(void *arg0);
-
-#pragma cplusplus on
-extern "C" void fn_8015DCDC(void *arg0);
-
-#pragma cplusplus on
-extern "C" void fn_8015DD94(void *arg0);
-#pragma cplusplus on
-#pragma cplusplus reset
-#pragma cplusplus on
-#pragma cplusplus reset
-#pragma cplusplus on
-#pragma cplusplus reset
-#pragma cplusplus on
-#pragma cplusplus reset
-#pragma cplusplus on
-#pragma cplusplus reset
-#pragma cplusplus on
-#pragma cplusplus reset
-#pragma cplusplus on
-#pragma cplusplus reset
-#pragma cplusplus reset
-
-#pragma cplusplus off
-
-#pragma dont_inline off
-
-void fn_8015E364(void);
-
-#pragma dont_inline on
-void fn_8015E368(void *arg0);
-#pragma cplusplus on
-#pragma cplusplus reset
-#pragma cplusplus on
-#pragma cplusplus reset
-#pragma dont_inline reset
-
-M2C_UNK fn_8015E774(void *arg0);
-
-void fn_8015E898(void);
-
-#pragma cplusplus on
-extern "C" void fn_8015E89C(void *arg0);
-#pragma cplusplus off
-
-void fn_8015E934(void);
-
-void fn_8015E938(CycleList *arg0, s32 arg1);
-
-void fn_8015EA38(const void *arg0);
-
-void * fn_8015EAB0(void *arg0);
-
-void * fn_8015EB88(void *arg0, s32 arg1);
-
-void fn_8015EBE0(void *arg0);
-
-#pragma push
-#pragma function_align 4
-#pragma cplusplus on
-extern "C" void fn_8015EC8C(void *arg0);
-#pragma cplusplus on
-#pragma pop
-#pragma cplusplus on
-extern "C" void fn_8015ED9C(void *arg0);
-
-extern "C" void fn_8015EE58(void *arg0);
-
-#pragma cplusplus on
-extern "C" M2C_UNK fn_8019E74C(void *, void *);
-extern "C" M2C_UNK fn_80164FE4(void *, void *);
-#pragma cplusplus on
-extern "C" void fn_8015EE6C(void *arg0);
-#pragma cplusplus off
-
-#pragma cplusplus on
-#pragma function_align 4
-extern "C" M2C_UNK fn_8015E5FC(void *arg0);
-#pragma function_align reset
-#pragma cplusplus reset
-
 /* data (moved from auto_data/rodata_803C0250.c) */
-#pragma cplusplus off
-#pragma explicit_zero_data on
 const char lbl_803C0480[88] = "[SLG][SlgArmsMainGauge] Close.\000[SLG][SlgArmsMainGauge] nTargetGaugeNum error.(%d)";
-#pragma explicit_zero_data reset
-#pragma cplusplus reset

@@ -8,13 +8,7 @@ typedef struct DrawVertex_800834D4 {
 s32 fn_80083A9C(s32, s32, void **);
 
 typedef struct TextureRectObject { u8 pad[0x40]; f32 left,top,right,bottom; } TextureRectObject;
-static inline u32 RoundTextureSize(u32 n) {
- s32 bit;
- for(bit=30;bit>=0;bit--) {
-  if(n>(u32)(1<<bit)) return 1<<(bit+1);
- }
- return n;
-}
+
 #pragma cplusplus on
 struct ObjBase {
     u8 pad[0x10];
@@ -43,7 +37,6 @@ extern "C" M2C_UNK fn_80017824(void *, s32);
 extern "C" M2C_UNK fn_80017884(void *);
 #pragma cplusplus reset
 
-#pragma dont_inline on
 void *fn_80082D1C(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80078680(void *, M2C_UNK, s32);
     void fn_80082D88(void *);
@@ -64,7 +57,6 @@ void fn_80082D88(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xB4) = 0;
     M2C_FIELD(arg0, s32 *, 0xB8) = 0;
 }
-#pragma dont_inline off
 
 void *fn_80082D98(void *arg0, s32 arg1) {
     M2C_UNK fn_80078824(void *, s32);
@@ -83,11 +75,9 @@ void *fn_80082D98(void *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma dont_inline on
 void fn_80082E04(void) {
 
 }
-#pragma dont_inline off
 
 void fn_80082E08(void *arg0) {
     void fn_8009429C(void *, s32 *);
@@ -124,7 +114,6 @@ void fn_80082E7C(void *arg0) {
 void *fn_80082EB8(void *arg0, M2C_UNK arg1, s32 arg2) {
     M2C_UNK fn_800177E8(void *, M2C_UNK);
     extern u32 lbl_803E92C0[0xE];
-    
 
     fn_800177E8(arg0, arg1);
     M2C_FIELD(arg0, s32 *, 0x34) = arg2;
@@ -160,7 +149,6 @@ void *fn_80082F18(void *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma cplusplus on
 extern "C" void fn_80082FCC(TextureRectObject *arg0) {
  s32 rowOffset;
  u8 *dst;
@@ -211,9 +199,7 @@ heightDone:
  if(pixels)fn_8001169C(pixels);
  if(palette)fn_8001169C(palette);
 }
-#pragma cplusplus reset
 
-#pragma cplusplus on
 void fn_80083314(void *arg0) {
     Obj *obj;
 
@@ -229,8 +215,6 @@ void fn_80083314(void *arg0) {
     }
 }
 
-extern "C" void *fn_8001167C(u32, s32);
-extern "C" void fn_8001169C(void *);
 extern "C" void fn_8036CDEC(void *, void *);
 extern "C" void fn_80083388(void *arg0, s32 arg1) {
  u32 *data; s32 i; u32 index;
@@ -248,7 +232,6 @@ extern "C" void fn_80083388(void *arg0, s32 arg1) {
  }
 }
 
-#pragma cplusplus on
 extern "C" void fn_800AED0C(void *,s32,s32,s32,s32);
 extern "C" void fn_800AEDE4(void *,s32);
 extern "C" void fn_80362980(s32);
@@ -295,14 +278,13 @@ fn_8039F0F0(400.0f,30.0f,lbl_803E92A0,M2C_FIELD(arg0,s32 *,0x54));
 fn_80360EA0();fn_800AEDE4(state,-1);
 }
 }
-extern "C" s32 fn_80083740(void *, s32, s32);
+
 extern "C" void fn_800179FC(void *,char *,...);
 extern "C" void *fn_80079A30(void *,s32);
 extern "C" void *fn_80079A64(void *,void *,s32);
 extern "C" void *fn_8007F9D4(void *,s32);
 extern "C" void *fn_8007FA0C(void *,void *,s32);
-extern "C" s32 fn_80083A9C(s32,s32,void **);
-#pragma use_lmw_stmw on
+
 s32 fn_80083740(void *arg0, s32 arg1, s32 arg2) {
 void fn_800179FC(void *,char *,...);
 void *fn_80079A30(void *,s32);
@@ -344,10 +326,6 @@ p++;
 items[count]=0;
 return fn_80083A9C(arg1,arg2,items);
 }
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-#pragma cplusplus reset
 
 #pragma cplusplus reset
 
@@ -431,7 +409,6 @@ s32 fn_80083914(s32 arg0, s32 arg1, void *arg2) {
     return 0xFF;
 }
 
-#pragma push
 #pragma global_optimizer off
 s32 fn_80083A9C(s32 arg0, s32 arg1, void **arg2) {
 s32 fn_80083914(s32,s32,void *);
@@ -464,10 +441,8 @@ if(result!=0x3F && result!=0xFF) return result;
 p++;
 }
 }
-#pragma pop
 
 /* ---- functions from auto/text_80083BC4.c (same original file: merged) ---- */
-#pragma cplusplus off
 // Code of main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
@@ -484,7 +459,7 @@ extern void fn_803ABC60();
 extern void fn_803ABC64();
 extern void fn_803ABC68();
 extern void fn_803ABC6C();
-extern void fn_800834D4();
+
 extern void fn_803ABC74();
 extern void fn_803ABC78();
 extern void fn_803ABC7C();
@@ -496,9 +471,6 @@ extern void fn_80093E54();
 extern void fn_803ABC70();
 extern void fn_8006B61C();
 extern void fn_80093DC0();
-extern void fn_80082E08();
-extern void fn_80082E34();
-extern void fn_80082E7C();
 
 // The file's .data as the game has it. The original is a C++ table {id, name, pointer-to-member} filled at
 // start-up from the PTMF constants after it; the table is const, so mwcc lets the epilogue restores pass its stores.
@@ -524,11 +496,8 @@ void fn_80083BC4(void) {
 __declspec(section ".ctors") static void (*const lbl_803B30D0)(void) = fn_80083BC4;
 #pragma force_active reset
 
-#pragma push
-#pragma cplusplus off
 #pragma explicit_zero_data on
 char lbl_8056F240[6] = "start";
 char lbl_8056F248[5] = "stop";
 char lbl_8056F250[5] = "load";
 char lbl_8056F258[8] = "\0\0\0\0\0\0\0";
-#pragma pop

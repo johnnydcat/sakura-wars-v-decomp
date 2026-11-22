@@ -1,10 +1,6 @@
 /* Functions from 0x8015EFD8 to 0x801617AC, found by decomp-toolkit. */
 #include "common.h"
-#pragma cplusplus off
-#pragma cplusplus reset
-typedef struct { u8 v[616]; } UIInitTable;
-typedef struct { u8 v[0x118]; } UIInitPart0;
-typedef struct { u8 t0[0x118]; u8 t1[0xA8]; u8 t2[0x70]; u8 t3[0x38]; } UIInitTableParts;
+
 typedef struct { u32 v[4]; } UIInitVec;
 typedef struct { u32 v[8]; } UIInitColors;
 #pragma cplusplus on
@@ -86,7 +82,6 @@ void fn_8015D498(void*,s32,void*,f32);
 void fn_801652EC(void*,void*,s32);
 extern void *lbl_8056FFBC;
 
-
 void fn_80160744(void *);
 }
 struct DelObj : ObjBase {
@@ -99,11 +94,6 @@ extern "C" const char lbl_803C0628[];
 #pragma cplusplus reset
 
 extern void *lbl_80403330[];
-
-
-void fn_8015EFD8(s32 arg0);
-
-void fn_8015EFE0(s32 arg0);
 
 void *fn_8015EFE8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_800177E8(void *, s32);
@@ -259,7 +249,6 @@ extern "C" void fn_8015F3C8(void *arg0) {
 
 #pragma opt_propagation off
 #pragma cplusplus reset
-#pragma use_lmw_stmw on
 s32 fn_8015F510(void *arg0,void *arg1) {
 void *fn_800BE5A4(void*);
 void *fn_8000D7B8(s32);void *fn_8001787C(s32);void *fn_8000D760(s32);void *fn_8001BB14(s32);
@@ -333,11 +322,8 @@ p=fn_800BE5A4(p);
 return 1;
 fail:fn_8000ED4C(lbl_803C05A0+0x33);return 0;
 }
-#pragma use_lmw_stmw reset
 #pragma opt_propagation reset
 
-#pragma cplusplus reset
-#pragma use_lmw_stmw on
 s32 fn_8015F8A0(void *arg0,s32 arg1,s32 arg2) {
 void *fn_8000D7B8(s32);void *fn_8001787C(s32);void *fn_8000D760(s32);void *fn_8001BB14(s32);
 void *fn_800B82D0(void*,void*,s32,s32);void *fn_800AF588(void*,s32,s32);void *fn_8001E1F0(void*,s32);
@@ -379,9 +365,6 @@ if(arg2){M2C_FIELD(arg0,s32**,0x54)[1]=arg2;if(!M2C_FIELD(arg0,s32**,0x54)[1])go
 return 1;
 fail:fn_8000ED4C(lbl_803C05A0+0x33);return 0;
 }
-#pragma use_lmw_stmw reset
-
-#pragma cplusplus reset
 
 void *fn_8015FB5C(void *arg0) {
     void fn_8014B41C(void *);
@@ -434,55 +417,8 @@ extern "C" void fn_80160744(void *);
 extern "C" void fn_80161028(void *);
 extern "C" void fn_801610A8(void *);
 
-static inline void fn_8015FCAC_step(void *arg0) {
-    DelObj *owned;
-    s32 i;
-
-    switch (M2C_FIELD(arg0, s32 *, 0x4C)) {
-    case 0:
-        owned = M2C_FIELD(arg0, DelObj **, 0x194);
-        if (owned != NULL) {
-            delete owned;
-            M2C_FIELD(arg0, void **, 0x194) = NULL;
-        }
-        M2C_FIELD(arg0, void **, 0x194) = fn_80163DF0(M2C_FIELD(arg0, s32 *, 0x198), 0xC9);
-        fn_8014BEA0(arg0);
-        for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x64); i++) {
-            M2C_FIELD(M2C_FIELD(arg0, void ***, 0x60)[i], u32 *, 0xF0) &= ~0x8000;
-        }
-        if (M2C_FIELD(arg0, void **, 0x194) == NULL) {
-            break;
-        }
-        fn_80160744(arg0);
-        M2C_FIELD(arg0, s32 *, 0x4C) = 1;
-        M2C_FIELD(arg0, f32 *, 0x54) = 6.0f;
-    case 1:
-        if (fn_8014BFF0(arg0) == 0) {
-            break;
-        }
-        M2C_FIELD(arg0, s32 *, 0x4C) = 2;
-    case 2:
-        fn_801610A8(arg0);
-        break;
-    case 3:
-        fn_80161028(arg0);
-        M2C_FIELD(arg0, s32 *, 0x4C) = 4;
-        M2C_FIELD(arg0, f32 *, 0x54) = 6.0f;
-    case 4:
-        if (fn_8014BFF0(arg0) != 0) {
-            M2C_FIELD(arg0, s32 *, 0x4C) = 5;
-        }
-        break;
-    }
-}
 typedef enum BteStepState { BTE_STEP_0, BTE_STEP_1, BTE_STEP_2, BTE_STEP_3, BTE_STEP_4, BTE_STEP_5 } BteStepState;
-static inline BOOL fn_8015FCAC_isDone(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x4C) == 5;
-}
-static inline s32 fn_8015FCAC_state(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x4C);
-}
-#pragma opt_common_subs off
+
 extern "C" void fn_8015FCAC(void *arg0) {
 struct State {s32 value;}; State state; DelObj *owned; s32 i;
 if((M2C_FIELD(arg0,u32*,4)&0x40000000)||M2C_FIELD(arg0,s32*,0x4C)==5)return;
@@ -500,7 +436,6 @@ case 2:fn_801610A8(arg0);break;
 case 3:fn_80161028(arg0);M2C_FIELD(arg0,s32*,0x4C)=4;M2C_FIELD(arg0,f32*,0x54)=6.0f;
 case 4:if(fn_8014BFF0(arg0)!=0)M2C_FIELD(arg0,s32*,0x4C)=5;break;
 }}
-#pragma opt_common_subs reset
 #pragma cplusplus reset
 
 void fn_8015FE0C(void *arg0) {
@@ -536,7 +471,6 @@ s32 fn_8015FE88(void *arg0) {
     return 0;
 }
 
-#pragma scheduling 750
 s32 fn_8015FF18(void *arg0,s32 arg1) {
 void fn_8014B810(void *,s32,s32,s32);
 
@@ -672,7 +606,6 @@ void fn_80160178(void *arg0, u32 arg1) {
     }
 }
 
-#pragma push
 #pragma opt_propagation off
 void fn_801605A4(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
 extern void *lbl_8056FF88; extern void *lbl_8056FFBC;
@@ -697,7 +630,6 @@ if(mode==2) return; if(flag!=1 && mode==7) return;
 if(arg4 && (M2C_FIELD(obj,u32 *,0xAC)&0x400)) return;
 M2C_FIELD(arg0,s32 *,0x198)=arg1; M2C_FIELD(arg0,s32 *,0x4C)=0; M2C_FIELD(arg0,s32 *,0x19C)=arg2;
 }
-#pragma pop
 
 #pragma push
 #pragma global_optimizer off
@@ -925,7 +857,6 @@ void fn_8016119C(void *arg0) {
     }
 }
 
-#pragma dont_inline on
 u32 fn_8016125C(void *arg0, u32 arg1) {
     return arg1 % 10;
 }
@@ -1074,26 +1005,21 @@ s32 fn_80161720(void *arg0, void *arg1) {
     return 0;
 }
 
-#pragma dont_inline off
-
 /* the compiler-generated static initializer (fn_801617AC) is code-generated with the end-of-file pragma state */
-#pragma opt_propagation off
 
 /* data (moved from auto_data/data_80403330.c) */
-#pragma cplusplus off
 extern void fn_803ABC60();
 extern void fn_803ABC64();
-extern void fn_8015FCAC();
+
 extern void fn_8014B5B4();
 extern void fn_803ABC78();
 extern void fn_803ABC7C();
 extern void fn_803ABC80();
 extern void fn_803ABC88();
-extern void fn_8015FC38();
+
 extern void fn_80161938();
 extern void fn_8019A3D0();
 extern void fn_80161940();
-#pragma explicit_zero_data on
 void *lbl_80403330[20] = {
     0, 0, &fn_8015FBE0, &fn_803ABC60,
     &fn_803ABC64, &fn_8015FCAC, &fn_8014B5B4, &fn_8015FE0C,
@@ -1101,14 +1027,8 @@ void *lbl_80403330[20] = {
     &fn_803ABC88, &fn_8015FC38, 0, 0,
     &fn_80161938, &fn_8019A3D0, &fn_80161940, &fn_80160178
 };
-#pragma explicit_zero_data reset
-#pragma cplusplus reset
 
 /* data (moved from auto_data/rodata_803C0250.c) */
-#pragma cplusplus off
-#pragma explicit_zero_data on
 const char lbl_803C05A0[104] = "[Error][SLG][ArmsRes] Failed sprite resource load.\000[Error][SLG][ArmsRes] Resource create failed.";
 const u32 lbl_803C0608[8] = { 0, 0, 0, 0x41300000, 0x42B00000, 0, 0x42B00000, 0x41300000 };
 const char lbl_803C0628[344] = "[SLG][SlgArmsSimpleWindow] Initialized.\000[SLG][SlgArmsSimpleWindow] Released.\000[SLG][SlgArmsSimpleWindow] _open() error(m_eOpenType=%d).\000[SLG][SlgArmsSimpleWindow] _open() Normal.\000[SLG][SlgArmsSimpleWindow] _open() Special.\000[SLG][SlgArmsSimpleWindow] _open() Coop.\000[SLG][SlgArmsSimpleWindow] _open() Recover.\000[SLG][SlgArmsSimpleWindow] _close().";
-#pragma explicit_zero_data reset
-#pragma cplusplus reset

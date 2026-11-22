@@ -16,10 +16,6 @@
 
 __declspec(section ".init") extern char _stack_addr[];
 
-
-
-
-
 void __OSEVStart(void);
 void __OSEVEnd(void);
 void __OSEVSetNumber(void);
@@ -28,8 +24,6 @@ void __OSDBINTSTART(void);
 void __OSDBINTEND(void);
 void __OSDBJUMPSTART(void);
 void __OSDBJUMPEND(void);
-
-
 
 static DVDDriveInfo DriveInfo;
 static DVDCommandBlock DriveBlock;
@@ -56,7 +50,6 @@ static char GameNameBuffer[5];
 static f64 ZeroF;
 static f32 ZeroPS[2];
 static __OSExceptionHandler* OSExceptionTable;
-
 
 static void OSExceptionInit(void);
 void OSDefaultExceptionHandler( __OSException exception, OSContext* context );
@@ -452,7 +445,6 @@ static void ReportOSInfo(void) {
             OSReport("%08x\n", consoleType);
             break;
     }
-
 
     __OSGetIOSRev(&ios);
     OSReport("Firmware     : %d.%d.%d ", ios.major, ios.minor, ios.micro);

@@ -49,8 +49,6 @@
 
 static BOOLEAN find_uuid_in_seq(UINT8* p, UINT32 seq_len, UINT8* p_uuid, UINT16 uuid_len, int nest_level);
 
-static int sdp_compose_proto_list(UINT8* p, UINT16 num_elem, tSDP_PROTOCOL_ELEM* p_elem_list);
-
 /*******************************************************************************
  * functions
  */

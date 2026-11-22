@@ -43,18 +43,13 @@
 #include <hci.h>
 #include <uusb.h>  // wait4hci
 
-#define IS_BTE
 #include "context_rvl.h"
 
 /*******************************************************************************
  * local function declarations
  */
 
-static void BTE_InitSys(void);
-static void bta_register_os_callbacks(void);
-
 static void BTUInterruptHandler(OSAlarm* alarm, OSContext* context);
-static void BTE_BringUpStack(void);
 
 /*******************************************************************************
  * variables

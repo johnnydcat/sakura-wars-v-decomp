@@ -1,6 +1,6 @@
 /* NW4R: from the Skyward Sword decomp (zeldaret/ss, CC0); here its functions from 0x802AB870 to 0x802ABE48
    are identical to the game's. */
-#define SAKENS_FN 1
+
 #include "nw4r/snd/snd_StrmSound.h"
 
 /* Original source:

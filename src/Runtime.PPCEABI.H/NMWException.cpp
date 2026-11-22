@@ -58,7 +58,6 @@ extern "C" void *fn_80215470(u8 *base, ConstructorDestructor ctor, ConstructorDe
     }
     return result;
 }
-#pragma use_lmw_stmw reset
 
 extern "C" void fn_80215630(u8 *base, ConstructorDestructor ctor, ConstructorDestructor dtor, u32 size, u32 count) {
     __partial_array_destructor pa(base, size, count, dtor);
@@ -79,7 +78,6 @@ extern "C" void fn_80215728(u8 *block, ConstructorDestructor dtor, s32 size, s32
     }
 }
 
-#pragma use_lmw_stmw on
 extern "C" void fn_802157A0(void *block, ConstructorDestructor dtor) {
     u32 i;
     u32 count;
@@ -100,7 +98,6 @@ extern "C" void fn_802157A0(void *block, ConstructorDestructor dtor) {
         fn_8000D82C((u8 *)block - ARRAY_HEADER_SIZE);
     }
 }
-#pragma use_lmw_stmw reset
 
 #pragma exceptions reset
 

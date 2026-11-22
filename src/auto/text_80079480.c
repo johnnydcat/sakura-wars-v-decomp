@@ -12,8 +12,6 @@ extern char lbl_803E8928[];
 extern u32 lbl_803E8940[0x8];
 extern u32 lbl_803E8960[0x10];
 
-#pragma push
-#pragma dont_inline off
 static inline void ReleaseValue79(void *node) {
 void *p=M2C_FIELD(node,void**,8);
 if(p && --M2C_FIELD(p,s32*,8)==0) fn_8037D0E8(p,0);
@@ -36,43 +34,11 @@ if(name && *name) { len=strlen(name); if(!name || len<=0) str=0; else str=fn_803
 else M2C_FIELD(node,void**,8)=0;
 return node;
 }
-#pragma pop
 extern u8 lbl_8043B210[];
 
-
-static inline void SetHidden8007(void *arg0,s32 hidden) {
-    void *p=M2C_FIELD(arg0,void**,0xBC);
-    if(hidden) {M2C_FIELD(arg0,u32*,4)|=0x40;M2C_FIELD(p,u32*,0xF0)&=~0x8000;}
-    else {M2C_FIELD(arg0,u32*,4)&=~0x40;M2C_FIELD(p,u32*,0xF0)|=0x8000;}
-}
-typedef struct Flags8007 { u32 tag; u32 high:25; u32 hidden:1; u32 low:6; } Flags8007;
 typedef union Color8007 { u32 value; struct { u32 alpha:8; u32 rgb:24; } bits; } Color8007;
 
-static inline u32 SetAlpha8007(u32 rgb,s32 alpha) { Color8007 c; c.value=rgb&0xFFFFFF; c.bits.alpha=alpha; return c.value; }
-
-
-static inline void SetAlpha4_8007(void *node,f32 a) {
-    void *p=M2C_FIELD(node,void**,0xA8);
-    Color8007 color;
-    f32 s=255.0f*a;
-    color.value=M2C_FIELD(p,u32*,116)&0xFFFFFF; color.bits.alpha=(s32)s; M2C_FIELD(p,u32*,116)=color.value;
-    color.value=M2C_FIELD(p,u32*,120)&0xFFFFFF; color.bits.alpha=(s32)s; M2C_FIELD(p,u32*,120)=color.value;
-    color.value=M2C_FIELD(p,u32*,124)&0xFFFFFF; color.bits.alpha=(s32)s; M2C_FIELD(p,u32*,124)=color.value;
-    color.value=M2C_FIELD(p,u32*,128)&0xFFFFFF; color.bits.alpha=(s32)s; M2C_FIELD(p,u32*,128)=color.value;
-}
-
 typedef union { u64 v; struct { s32 hi, lo; } i; } ScriptWord79;
-
-typedef struct Rect8007 {
-    f32 x, y, w, h;
-} Rect8007;
-
-typedef struct View8007 {
-    u8 pad[0xC];
-    s16 w, h;
-    u8 pad2[8];
-    f32 l, t, r, b;
-} View8007;
 
 #pragma cplusplus on
 struct VNode8007 {
@@ -129,15 +95,6 @@ static inline void *GetBlendSource8007(void *arg0) {
     return NULL;
 }
 
-static inline void SetPalette8007(void *arg0, void *arg1) {
-    M2C_UNK fn_8036CDEC(void *, void *);
-
-    fn_8036CDEC(M2C_FIELD(arg0, void **, 0x3C), arg1);
-}
-
-
-
-#pragma dont_inline on
 void *fn_80079480(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     void fn_80093C3C(void *, void *, s32);
     void fn_80079690(void *);
@@ -212,7 +169,6 @@ fn_8009518C(arg0,(void *)lbl_803E8840);
 }
 
 void fn_80079690(void *arg0) {
-    
 
     M2C_FIELD(arg0, s32 *, 0x218) = 0;
     M2C_FIELD(arg0, s32 *, 0xC4) = 0;
@@ -292,8 +248,6 @@ void fn_80079978(void *arg0, s32 arg1) {
     }
 }
 
-#pragma dont_inline off
-
 void fn_800799D0(void *arg0) {
     void *temp_r3;
     void *temp_r3_2;
@@ -325,7 +279,6 @@ void fn_80079A10(void *arg0) {
     fn_800B6C20(M2C_FIELD(arg0, s32 *, 0xBC));
 }
 
-#pragma dont_inline on
 M2C_UNK fn_80079A30(void *arg0, s32 arg1) {
     void *var_r3;
 
@@ -336,9 +289,7 @@ M2C_UNK fn_80079A30(void *arg0, s32 arg1) {
     }
     return 0;
 }
-#pragma dont_inline reset
 
-#pragma dont_inline on
 s32 fn_80079A64(void *arg0, s32 arg1, s32 arg2) {
     s32 var_r3;
 
@@ -349,7 +300,6 @@ s32 fn_80079A64(void *arg0, s32 arg1, s32 arg2) {
     }
     return 0;
 }
-#pragma dont_inline off
 
 void fn_80079A98(void *arg0, s32 arg1) {
     s32 fn_8000D760(M2C_UNK);
@@ -453,7 +403,6 @@ extern "C" void fn_80079CF0(void *arg0) {
 }
 
 #pragma global_optimizer off
-#pragma dont_inline off
 extern "C" void fn_80079D74(void *arg0,void *arg1,const char *arg2) {
 void fn_80090B48(void *,s32); void fn_80093760(void *,void *);
 const char *name2,*name3; void *group,*node,*item;
@@ -492,7 +441,6 @@ AppendInt79(node,M2C_FIELD(item,s32*,0xB8)!=0);
 next:;
 }
 }
-#pragma dont_inline reset
 #pragma global_optimizer reset
 
 #pragma cplusplus reset
@@ -508,8 +456,6 @@ void fn_8007A490(void *arg0) {
 }
 
 void fn_8007A4F0(void *arg0) {
-    
-    
 
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xFFFFFFEF);
     SetScale8007(arg0, 1.0f, 0.0f);
@@ -691,9 +637,7 @@ void fn_8007A5B8(void *arg0) {
     }
 }
 
-#pragma use_lmw_stmw on
 void fn_8007ACC4(void *arg0) {
-#pragma dont_inline on
     M2C_UNK fn_80079A30(void *, s32);
     s32 fn_80079A64(void *, s32, s32);
     M2C_UNK fn_80094C50(void *, void *, u32, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *);
@@ -761,7 +705,6 @@ void fn_8007ACC4(void *arg0) {
     }
     }
 }
-#pragma use_lmw_stmw reset
 
 void fn_8007AE78(void *arg0) {
  void fn_8009429C(void *,s32 *);
@@ -788,41 +731,6 @@ void fn_8007AE78(void *arg0) {
  fn_8009429C(arg0,&sp8);
 }
 
-#pragma use_lmw_stmw on
-#pragma push
-#pragma dont_inline off
-static inline void fn_8007AFAC_finish(void *arg0, s32 index) {
-    void fn_8009429C(void *, s32 *);
-    struct {
-        u8 pad0[4];
-        u32 pad : 16;
-        u32 done : 1;
-        u32 rest : 15;
-        u8 pad8[0x50];
-        s32 state;
-        u8 pad5C[0x48];
-        s32 a4;
-        u8 padA8[4];
-        s32 ac;
-        u8 padB0[0x15C];
-        s32 index;
-    } *obj = arg0;
-    s32 sp8;
-    s32 state, a4, ac;
-    state = obj->state + 1;
-    a4 = (s8) obj->a4;
-    ac = (s16) obj->ac;
-    obj->state = state;
-    obj->a4 = a4;
-    obj->ac = ac;
-    obj->done = TRUE;
-    obj->index = index;
-    sp8 = index;
-    fn_8009429C(arg0, &sp8);
-}
-
-#pragma push
-#pragma opt_propagation off
 void fn_8007AFAC(void *arg0) {
     void *fn_80095D1C(s32);
     s32 fn_8000D760(M2C_UNK);
@@ -1000,8 +908,6 @@ void fn_8007AFAC(void *arg0) {
     }
     }
 }
-#pragma pop
-#pragma use_lmw_stmw reset
 
 void fn_8007B408(void *arg0) {
     void fn_8007BA4C(void *, s32, s32);
@@ -1047,7 +953,6 @@ void fn_8007B498(void *arg0) {
     }
 }
 
-#pragma opt_strength_reduction off
 void fn_8007B554(void *arg0){
 u32 fn_800787D8(void*);
 f32 fn_80091DE0(void);
@@ -1141,7 +1046,6 @@ M2C_FIELD(arg0,s32*,0xA8)=1;
 sp8=0;fn_8009429C(arg0,&sp8);break;
 }
 }
-#pragma opt_strength_reduction reset
 void fn_8007BA4C(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80079A30(void *, s32);
     M2C_UNK fn_80079A64(void *, s32, s32);
@@ -1176,7 +1080,6 @@ void fn_8007BB54(void *arg0, void *arg1) {
 }
 
 #pragma cplusplus on
-#pragma optimize_for_size on
 extern "C" void fn_8007BB70(void *arg0, VNode8007 *arg1) {
  VNode8007 *cur = M2C_FIELD(arg0, VNode8007 **, 0xC4);
  VNode8007 *prev = 0;
@@ -1189,13 +1092,10 @@ extern "C" void fn_8007BB70(void *arg0, VNode8007 *arg1) {
  prev = cur; cur = M2C_FIELD(cur, VNode8007 **, 0xB0);
  }
 }
-#pragma optimize_for_size reset
 extern "C" void fn_8036E2B0(void);
 extern "C" void fn_8036E3A4(void);
 extern "C" void fn_8036E4CC(s32,s32);
 extern "C" void fn_8036E770(void*,s32,s32,u32);
-#pragma push
-#pragma inline_depth(0)
 extern "C" void fn_8007BBC8(void *arg0) {
 
 f32 vertices[20];
@@ -1226,7 +1126,6 @@ fn_8036E770(vertices,5,5,0xff0000ff);
 fn_8036E3A4();
 }
 }
-#pragma pop
 
 /* ---- the file's data and static initialiser (merged from auto/text_8007BD18.c) ---- */
 #pragma cplusplus off /* the code above leaves C++ mode on; the initialiser part is C */
@@ -1254,7 +1153,6 @@ extern u8 lbl_8056F0CC[];
 extern u8 lbl_8056F0D4[];
 extern u8 lbl_8056F0DC[];
 typedef struct PtmfConst { u32 a, b, c; } PtmfConst;
-#pragma cplusplus on
 __declspec(section ".data") extern const u32 lbl_803E8840[0x37] = { 0x00000001, (u32)&lbl_8056F098, 0x00000000, 0x00000000, 0x00000000, 0x00000002, (u32)&lbl_8056F0A0, 0x00000000, 0x00000000, 0x00000000, 0x00000003, (u32)&lbl_8056F0A8, 0x00000000, 0x00000000, 0x00000000, 0x01061000, (u32)&lbl_8056F0A8, 0x00000000, 0x00000000, 0x00000000, 0x01061001, (u32)&lbl_8056F0B0, 0x00000000, 0x00000000, 0x00000000, 0x01061002, (u32)&lbl_8056F0B8, 0x00000000, 0x00000000, 0x00000000, 0x01061003, (u32)&lbl_8056F0C0, 0x00000000, 0x00000000, 0x00000000, 0x01061004, (u32)&lbl_8056F0C8, 0x00000000, 0x00000000, 0x00000000, 0x01061005, (u32)&lbl_8056F0CC, 0x00000000, 0x00000000, 0x00000000, 0x01061006, (u32)&lbl_8056F0D4, 0x00000000, 0x00000000, 0x00000000, 0x00000000, (u32)&lbl_8056F0DC, 0x00000000, 0x00000000, 0x00000000 };
 char lbl_803E891C[12] = "EffLayer";
 char lbl_803E8928[] = "Face Request Full...";
@@ -1270,18 +1168,11 @@ static PtmfConst lbl_803E8840_ptmf1A8 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8007B4
 static PtmfConst lbl_803E8840_ptmf1B4 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8007B450 };
 static PtmfConst lbl_803E8840_ptmf1C0 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8007B554 };
 static PtmfConst lbl_803E8840_ptmf1CC = { 0x00000000, 0xFFFFFFFF, (u32)fn_8007B498 };
-#pragma cplusplus reset
 #pragma cplusplus on
 struct InitOwner8007 { void action(); };
 typedef void (InitOwner8007::*InitMethod8007)();
 #pragma cplusplus reset
-typedef struct InitRecord8007 { s32 a, b, c; } InitRecord8007;
-typedef struct { const InitRecord8007 *p; } RecPtr8007;
-typedef struct { u8 *p; } DstPtr8007;
-typedef struct { s32 a, b, c, pad4, pad5; } DstRecord8007;
-typedef struct { s32 unk00, unk04; DstRecord8007 d[10]; InitRecord8007 tail; } Dst8007;
-typedef struct { u8 pad[0x160]; InitRecord8007 s[10]; } Src8007;
-#pragma use_lmw_stmw on
+
 void fn_8007BD18(void) {
     extern const PtmfConst lbl_803C9750;
     *(PtmfConst *)((u8 *)lbl_803E8840 + 0x8) = lbl_803E8840_ptmf160;
@@ -1296,14 +1187,11 @@ void fn_8007BD18(void) {
     *(PtmfConst *)((u8 *)lbl_803E8840 + 0xBC) = lbl_803E8840_ptmf1CC;
     *(PtmfConst *)((u8 *)lbl_803E8840 + 0xD0) = lbl_803C9750;
 }
-#pragma use_lmw_stmw reset
 
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B30AC)(void) = fn_8007BD18;
 #pragma force_active reset
 
-#pragma push
-#pragma cplusplus off
 #pragma explicit_zero_data on
 u8 lbl_8056F098[6] = "start";
 u8 lbl_8056F0A0[5] = "stop";
@@ -1318,4 +1206,3 @@ u8 lbl_8056F0DC[4] = "\0\0\0";
 char lbl_8056F0E0[8] = "FaceReq";
 char lbl_8056F0E8[6] = "Parts";
 char lbl_8056F0F0[8] = "Palette";
-#pragma pop
