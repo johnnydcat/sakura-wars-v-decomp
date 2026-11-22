@@ -6303,3 +6303,11 @@ const s32 lbl_803BB958[2][5] = {
 };
 const char lbl_803BB980[18] = "def+LONGDAY/MOVIE";
 #pragma explicit_zero_data reset
+
+#pragma push
+#pragma cplusplus off
+extern u8 lbl_803BB6B8[];
+extern u8 lbl_803BB6CC[];
+#pragma explicit_zero_data on
+s32 lbl_8056F4D0[2] = { (s32)&lbl_803BB6B8, (s32)&lbl_803BB6CC };
+#pragma pop

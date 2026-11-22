@@ -8732,3 +8732,30 @@ void *lbl_803DFC40[14] = {
     (void *)fn_803ABC88, (void *)fn_800074F8
 };
 #pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const u32 lbl_803B3E58[4] = { 0, 0, 0x43480000, 0 };
+__declspec(section ".rodata") u8 lbl_803B3E68[200] = 
+    "[Gnk]Environment manager initialized.\0"
+    "[Gnk][Err]Environment manager init error.\0"
+    "[Gnk]Environment manager released.\0"
+    "[Gnk][Err]Environment stack over flow.\0"
+    "[Gnk][Err]Environment stack under flow.\0\0\0\0\0\0";
+const u8 lbl_803B3F30[272] = 
+    "[Gnk][File] ROFS work size: 0x%08X(MAX:0x%08X)\0"
+    "[Error][Gnk][File] ROFS work is not enough.\0"
+    "/\0"
+    "def+\0\0"
+    "/layer%d.cvm\0"
+    "%s/DISK%d_IMAGE/layer%d.cvm\0"
+    "%s/DISK%d/\0"
+    "[Gnk][File] Device Assign [%s]->[%s]\0"
+    "[Error][Gnk][File] Failed Device Assign [%s]->[%s]\0"
+    "[Gnk][File] Device UnAssign [%s]";
+__declspec(section ".rodata") char lbl_803B4040[72] = 
+    "[Gnk][Err]Illegal first read data.\0"
+    "def+\0"
+    "[Gnk][Err]first read data size.";
+#pragma pop

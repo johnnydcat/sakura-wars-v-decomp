@@ -268,3 +268,12 @@ void fn_80200CD4(void) {
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B3184)(void) = fn_80200CD4;
 #pragma force_active reset
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".rodata") char lbl_803C9090[48] = 
+    "File load fail\0"
+    "def+ADV/FURO\0"
+    "ADV_FURO_SUBARU.BFX";
+#pragma pop

@@ -8406,3 +8406,19 @@ extern s32 lbl_8048A02C;
 #pragma fp_contract on
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const char lbl_803CB0A0[424] = 
+    "E02080848 adxt_EntryFnameRange: parameter error\0"
+    "E4063001:Can't entry file \0"
+    "E02080855 adxt_EntryAfs: parameter error\0"
+    "E0071301 adxt_EntryAfs: can't entry \0"
+    "E02080850 adxt_StartSeamless: parameter error\0"
+    "E02080851 adxt_SetSeamlessLp: parameter error\0"
+    "E02080852 adxt_StartFnameRangeLp: parameter error\0"
+    "E0405100 adxt_StartAfsLp: parameter error\0"
+    "E02080854 adxt_GetNumFiles: parameter error\0"
+    "E02080849 adxt_ResetEntry: parameter error";
+#pragma pop

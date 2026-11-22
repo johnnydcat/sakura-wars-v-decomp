@@ -1,5 +1,9 @@
 /* Functions from 0x8029B7C0 to 0x8029C4CC, a part of text_80299FCC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#pragma push
+#pragma explicit_zero_data on
+const volatile f32 VOLUME_INIT__Q44nw4r3snd6detail12EnvGenerator = -90.4f; /* nw4r::snd::detail::EnvGenerator::VOLUME_INIT */
+#pragma pop
 M2C_UNK fn_802B1960(s32, s32); /* C linkage for the C++ code below too */
 M2C_UNK Stop__Q44nw4r3snd6detail5VoiceFv(s32); /* C linkage: the game calls these symbols by these names */
 M2C_UNK Free__Q44nw4r3snd6detail5VoiceFv(s32);
@@ -369,12 +373,12 @@ s32 DVDConvertPathToEntrynum(s32);
 
 void Seek__Q34nw4r2ut13DvdFileStreamFlUl(void *, s32, s32);
 void fn_802B2A70(void *, s32);
-extern u8 lbl_80415980[];
+extern void *lbl_80415980[];
 
 static inline void *MemStream_ctor(void *self, s32 handle, s32 base, s32 size) {
     fn_802B2A70(self, handle);
     M2C_FIELD(self, s32 *, 0x70) = base;
-    M2C_FIELD(self, u8 **, 0) = lbl_80415980;
+    M2C_FIELD(self, u8 **, 0) = (void *)lbl_80415980;
     M2C_FIELD(self, s32 *, 0x74) = size;
     Seek__Q34nw4r2ut13DvdFileStreamFlUl(self, base, 0);
     return self;
@@ -739,10 +743,10 @@ void * fn_8029B7C0(void *arg0);
 void *fn_8029B7C0(void *arg0) {
     M2C_UNK fn_802A2540(void *);
     M2C_UNK fn_802A2BF0(void *);
-    extern u8 lbl_804159E8[];
+    extern void *lbl_804159E8[];
 
     fn_802A2540(arg0);
-    M2C_FIELD(arg0, void **, 0) = lbl_804159E8;
+    M2C_FIELD(arg0, void **, 0) = (void *)lbl_804159E8;
     fn_802A2BF0((u8 *) arg0 + 0x108);
     M2C_FIELD(arg0, u8 *, 0x188) = 0;
     return arg0;
@@ -756,10 +760,10 @@ void *fn_8029B810(void *arg0, s32 arg1) {
     M2C_UNK fn_802A2570(void *, s32);
     M2C_UNK fn_802A25E0(void *);
     M2C_UNK DVDClose(void *);
-    extern u8 lbl_804159E8[];
+    extern void *lbl_804159E8[];
 
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, void **, 0) = lbl_804159E8;
+        M2C_FIELD(arg0, void **, 0) = (void *)lbl_804159E8;
         if (M2C_FIELD(arg0, u8 *, 0x188) != 0) {
             DVDClose((u8 *) arg0 + 0x14C);
             M2C_FIELD(arg0, u8 *, 0x188) = 0;
@@ -822,7 +826,7 @@ void * fn_8029B9F0(void *arg0, void *arg1, u32 arg2, s32 arg3, s32 arg4);
 void *fn_8029B9F0(void *arg0, void *arg1, u32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_802B2B00(void *, void *, s32);
     void Seek__Q34nw4r2ut13DvdFileStreamFlUl(void *, s32, s32);
-    extern u8 lbl_80415980[];
+    extern void *lbl_80415980[];
 
     if (M2C_FIELD(arg0, u8 *, 0x188) == 0) {
         return NULL;
@@ -833,7 +837,7 @@ void *fn_8029B9F0(void *arg0, void *arg1, u32 arg2, s32 arg3, s32 arg4) {
     if (arg1 != NULL) {
         fn_802B2B00(arg1, (u8 *) arg0 + 0x14C, 0);
         M2C_FIELD(arg1, s32 *, 0x70) = arg3;
-        M2C_FIELD(arg1, u8 **, 0) = lbl_80415980;
+        M2C_FIELD(arg1, u8 **, 0) = (void *)lbl_80415980;
         M2C_FIELD(arg1, s32 *, 0x74) = arg4;
         Seek__Q34nw4r2ut13DvdFileStreamFlUl(arg1, arg3, 0);
     }
@@ -1111,15 +1115,15 @@ const f32 lbl_803D5410[128] = {
 
 static inline void initVoice(void *arg0, f32 arg1) {
     
-    extern const f32 lbl_8057506C;
-    extern const f32 lbl_80575070;
+    
+    
 
     M2C_FIELD(arg0, f32 *, 0x10) = lbl_803D5410[0x7F];
     M2C_FIELD(arg0, s16 *, 0x16) = 0;
-    M2C_FIELD(arg0, f32 *, 8) = lbl_8057506C;
+    M2C_FIELD(arg0, f32 *, 8) = 65535.0f;
     M2C_FIELD(arg0, u8 *, 0x14) = 0x7F;
-    M2C_FIELD(arg0, f32 *, 0xC) = lbl_8057506C;
-    M2C_FIELD(arg0, f32 *, 4) = lbl_80575070 * arg1;
+    M2C_FIELD(arg0, f32 *, 0xC) = 65535.0f;
+    M2C_FIELD(arg0, f32 *, 4) = 10.0f * arg1;
     M2C_FIELD(arg0, s32 *, 0) = 0;
 }
 
@@ -1127,7 +1131,7 @@ static inline void initVoice(void *arg0, f32 arg1) {
 void fn_8029BE10(void *arg0);
 #pragma cplusplus reset
 void fn_8029BE10(void *arg0) {
-    extern const f32 VOLUME_INIT__Q44nw4r3snd6detail12EnvGenerator;
+    extern const volatile f32 VOLUME_INIT__Q44nw4r3snd6detail12EnvGenerator;
 
     initVoice(arg0, VOLUME_INIT__Q44nw4r3snd6detail12EnvGenerator);
 }
@@ -1137,15 +1141,15 @@ void fn_8029BE60(void *arg0, f32 arg1);
 #pragma cplusplus reset
 void fn_8029BE60(void *arg0, f32 arg1) {
     
-    extern const f32 lbl_8057506C;
-    extern const f32 lbl_80575070;
+    
+    
 
     M2C_FIELD(arg0, f32 *, 0x10) = lbl_803D5410[0x7F];
     M2C_FIELD(arg0, s16 *, 0x16) = 0;
-    M2C_FIELD(arg0, f32 *, 8) = lbl_8057506C;
+    M2C_FIELD(arg0, f32 *, 8) = 65535.0f;
     M2C_FIELD(arg0, u8 *, 0x14) = 0x7F;
-    M2C_FIELD(arg0, f32 *, 0xC) = lbl_8057506C;
-    M2C_FIELD(arg0, f32 *, 4) = lbl_80575070 * arg1;
+    M2C_FIELD(arg0, f32 *, 0xC) = 65535.0f;
+    M2C_FIELD(arg0, f32 *, 4) = 10.0f * arg1;
     M2C_FIELD(arg0, s32 *, 0) = 0;
 }
 
@@ -1153,8 +1157,8 @@ void fn_8029BE60(void *arg0, f32 arg1) {
 void fn_8029BEA0(void *arg0, f32 farg0);
 #pragma cplusplus reset
 void fn_8029BEA0(void *arg0, f32 farg0) {
-    extern const f32 lbl_80575070;
-    M2C_FIELD(arg0, f32 *, 4) = lbl_80575070 * farg0;
+    
+    M2C_FIELD(arg0, f32 *, 4) = 10.0f * farg0;
     M2C_FIELD(arg0, u32 *, 0) = 0;
 }
 
@@ -1162,12 +1166,12 @@ void fn_8029BEA0(void *arg0, f32 farg0) {
 f32 fn_8029BEC0(void *arg0);
 #pragma cplusplus reset
 f32 fn_8029BEC0(void *arg0) {
-    extern const f32 lbl_80575070;
-    extern f32 lbl_80575074;
-    if (((s32) M2C_FIELD(arg0, s32 *, 0) != 0) || (lbl_80575074 != M2C_FIELD(arg0, f32 *, 0x10))) {
-        return M2C_FIELD(arg0, f32 *, 4) / lbl_80575070;
+    
+    
+    if (((s32) M2C_FIELD(arg0, s32 *, 0) != 0) || (0.0f != M2C_FIELD(arg0, f32 *, 0x10))) {
+        return M2C_FIELD(arg0, f32 *, 4) / 10.0f;
     }
-    return lbl_80575074;
+    return 0.0f;
 }
 
 #pragma fp_contract off
@@ -1175,8 +1179,8 @@ f32 fn_8029BEC0(void *arg0) {
 void fn_8029BEF0(void *arg0,s32 arg1);
 #pragma cplusplus reset
 void fn_8029BEF0(void *arg0,s32 arg1){
-extern f32 lbl_80575074;
-extern const f32 lbl_80575078;
+
+
 
 f32 value,limit;
 s32 i;
@@ -1185,8 +1189,8 @@ switch(M2C_FIELD(arg0,s32 *,0)){
 case 0:
 for(i=arg1;i>0;i--){
 M2C_FIELD(arg0,f32 *,4)*=M2C_FIELD(arg0,f32 *,0x10);
-if(M2C_FIELD(arg0,f32 *,4)>lbl_80575078){
-M2C_FIELD(arg0,f32 *,4)=lbl_80575074;
+if(M2C_FIELD(arg0,f32 *,4)>-0.03125f){
+M2C_FIELD(arg0,f32 *,4)=0.0f;
 M2C_FIELD(arg0,s32 *,0)=1;
 M2C_FIELD(arg0,u16 *,0x18)=M2C_FIELD(arg0,u16 *,0x16);
 return;
@@ -1240,32 +1244,32 @@ void fn_8029C090(void *arg0, s32 arg1);
 #pragma cplusplus reset
 void fn_8029C090(void *arg0, s32 arg1)
 {
-  extern const f32 lbl_8057506C;
-  extern f32 lbl_80575088;
-  extern f32 lbl_8057508C;
-  extern f32 lbl_80575090;
+  
+  
+  
+  
   int new_var;
-  extern f32 lbl_80575094;
+  
   f32 var_f0;
   if (arg1 == 0x7F)
   {
-    var_f0 = lbl_8057506C;
+    var_f0 = 65535.0f;
   }
   else
     if (arg1 == 0x7E)
   {
-    var_f0 = lbl_80575088;
+    var_f0 = 24.0f;
  do { } while (0);
   }
   else
     if (arg1 < 0x32)
   {
     new_var = arg1 * 2;
-    var_f0 = (((f32) (new_var + 1)) * lbl_8057508C) / lbl_80575090;
+    var_f0 = (((f32) (new_var + 1)) / 128.0f) / 5.0f;
   }
   else
   {
-    var_f0 = (lbl_80575094 / ((f32) (0x7E - arg1))) / lbl_80575090;
+    var_f0 = (60.0f / ((f32) (0x7E - arg1))) / 5.0f;
   }
   *((f32 *) (((char *) arg0) + 8)) = var_f0;
 }
@@ -1281,23 +1285,23 @@ void fn_8029C130(void *arg0, s8 arg1) {
 void fn_8029C140(void *arg0, s32 arg1);
 #pragma cplusplus reset
 void fn_8029C140(void *arg0, s32 arg1) {
-    extern const f32 lbl_8057506C;
-    extern f32 lbl_80575088;
-    extern f32 lbl_8057508C;
-    extern f32 lbl_80575090;
-    extern f32 lbl_80575094;
+    
+    
+    
+    
+    
     s32 odd;
     f32 var_f0;
 
     if (arg1 == 0x7F) {
-        var_f0 = lbl_8057506C;
+        var_f0 = 65535.0f;
     } else if (arg1 == 0x7E) {
-        var_f0 = lbl_80575088;
+        var_f0 = 24.0f;
     } else if (arg1 < 0x32) {
         odd = arg1 * 2;
-        var_f0 = ((f32) (odd + 1) * lbl_8057508C) / lbl_80575090;
+        var_f0 = ((f32) (odd + 1) / 128.0f) / 5.0f;
     } else {
-        var_f0 = (lbl_80575094 / (f32) (0x7E - arg1)) / lbl_80575090;
+        var_f0 = (60.0f / (f32) (0x7E - arg1)) / 5.0f;
     }
     M2C_FIELD(arg0, f32 *, 0xC) = var_f0;
 }
@@ -1894,3 +1898,26 @@ s32 fn_802A1050(s32 arg0);
 u8 fn_802A1060(void *arg0);
 
 M2C_UNK * fn_802A1070(void);
+/* vtables of this file's classes */
+#pragma push
+#pragma cplusplus off
+void CancelAsync__Q34nw4r2ut13DvdFileStreamFPFlPQ34nw4r2ut8IOStreamPv_vPv();
+void fn_802B22F0();
+void fn_802B2300();
+void fn_802B2BF0();
+void fn_802B2D10();
+void fn_802B2DF0();
+void *lbl_80415980[26] = {
+    0, 0, &fn_8029BD60, &fn_8029BDB0,
+    &fn_802B2BF0, &fn_8029BC00, &fn_8029BD50, &fn_802B22F0,
+    &fn_802B2300, &fn_8029BD20, &fn_8029BD30, &fn_8029BD00,
+    &fn_8029BCF0, &fn_8029BCD0, &fn_8029BCC0, &fn_8029BCB0,
+    &fn_8029BD70, &fn_8029BC30, &fn_802B2DF0, &CancelAsync__Q34nw4r2ut13DvdFileStreamFPFlPQ34nw4r2ut8IOStreamPv_vPv,
+    &fn_8029BD10, &fn_8029BCE0, &fn_8029BD80, &fn_802B2D10,
+    &fn_8029BD40, 0
+};  /* 0x80415980 size 0x68 */
+void *lbl_804159E8[8] = {
+    0, 0, &fn_8029B810, &fn_8029BDA0,
+    &fn_8029BD90, &fn_8029BB60, &fn_8029B9F0, &fn_8029BAA0
+};  /* 0x804159E8 size 0x20 */
+#pragma pop

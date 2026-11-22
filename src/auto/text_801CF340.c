@@ -8120,3 +8120,12 @@ typedef struct { s32 v[4]; } Q4;
 extern "C" void fn_8018F1C8(void *arg0);
 #pragma opt_common_subs reset
 #pragma cplusplus reset
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const s32 lbl_803C4D90[6][4] = { { 0, 3, 2, 4 }, { 1, 4, 5, 7 }, { 2, 5, 8, 10 }, { 3, 6, 11, 13 }, { 4, 7, 14, 16 }, { 5, 8, 17, 19 } };
+const DrawQuad lbl_803C4DF0 = { { 0x433F0000, 0x43010000, 0, 0, 0x433F0000, 0x43A08000, 0, 0, 0x43DF8000, 0x43010000, 0, 0, 0x43DF8000, 0x43A08000, 0, 0 } };
+const char lbl_803C4E30[24] = 
+    "Chunk Error\0\0"
+    "Fail melt\0";
+#pragma pop

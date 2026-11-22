@@ -6291,3 +6291,8 @@ void *lbl_80405854[21] = {
 const char lbl_803C24A0[16] = "def+SLG/UNIT";
 #pragma explicit_zero_data reset
 #pragma cplusplus reset
+
+#pragma push
+#pragma cplusplus off
+s32 lbl_8056FF48 = 0;
+#pragma pop

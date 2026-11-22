@@ -9985,3 +9985,34 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 #pragma pop
 
 
+
+#pragma push
+#pragma cplusplus off
+u8 lbl_8043A210[4096] = {0};
+s32 lbl_8043B210[24] = {0};
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+extern const u8 lbl_803B3A98[];
+__declspec(section ".sdata") const u8 *lbl_8056EC58 = lbl_803B3A98;
+s32 lbl_8056EC5C = 5;
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const u32 lbl_803B3948[30] = { 0xFFFFFFFF, 2, 3, 4, 5, 6, 7, 8, 9, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 3, 4, 5, 6, 7, 8, 9, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 7, 8, 0xFFFFFFFF, 0 };
+__declspec(section ".rodata") char lbl_803B39C0[30] = "_gnkBatchManager : Init Twice";
+__declspec(section ".rodata") char lbl_803B39E0[184] = 
+    "%s\0"
+    "[Gnk][Err]GnkDebugHstFileLoad Open Error. %s\n\0"
+    "[Gnk][Err]GnkDebugHstFileLoad Buff Addr Error. %s\n\0"
+    "[Gnk][Err]GnkDebugHstFileLoad Read Error. %s\n\0\0"
+    "[Gnk][Err]Read Buf Alloc Error.\0\0\0\0\0";
+const u8 lbl_803B3A98[40] = { 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+__declspec(section ".rodata") char lbl_803B3AC0[16] = 
+    "%s\0"
+    "%08x/\0\0\0\0\0\0\0";
+#pragma pop

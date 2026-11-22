@@ -3787,3 +3787,11 @@ u32 lbl_8056FAC8[2] = {
 #pragma force_active on
 u8 lbl_8055B6A0[65536] = {0};  /* 0x8055B6A0 */
 #pragma pop
+
+/* globals used across the game: an identity 3x4 matrix (.data 0x804396A0) and a zero 16-byte vector (.bss 0x8056B6A0);
+   both sit right where this file's .data/.bss belong (between its neighbours' sections) */
+#pragma push
+#pragma cplusplus off
+f32 lbl_804396A0[3][4] = { { 1.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 1.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 1.0f, 0.0f } };
+u32 lbl_8056B6A0[4];
+#pragma pop

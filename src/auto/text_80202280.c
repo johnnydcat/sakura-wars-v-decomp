@@ -1511,6 +1511,15 @@ confirm:
         break;
     }
 }
+struct Head {
+    s32 a;
+    s32 b;
+    s32 c;
+};
+struct Cmd {
+    struct Head head;
+    s32 d;
+};
 void *lbl_8040A478[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_80202344, (void *)fn_80093E54, (void *)fn_803ABC64, (void *)fn_80203768, (void *)fn_803ABC6C, (void *)fn_803ABC70, (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_800074F8, (void *)fn_8020396C, (void *)fn_80093DC0 };
 void *lbl_8040A4B8[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)fn_80203AE8 };
 void *lbl_8040A4C4[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)fn_80203EC4 };
@@ -1526,15 +1535,6 @@ void fn_802054BC(s32 arg0) {
     M2C_UNK fn_80070F78(s32, void *);
     s32 fn_8007100C(s32, s32);
     s32 fn_80095D1C(s32);
-    struct Head {
-        s32 a;
-        s32 b;
-        s32 c;
-    };
-    struct Cmd {
-        struct Head head;
-        s32 d;
-    };
     extern const struct Cmd lbl_803C91F0;
     struct Cmd cmd;
     s32 obj;
@@ -1610,3 +1610,10 @@ void fn_802055AC(void) {
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B3188)(void) = (void (*)(void))fn_802055AC;
 #pragma force_active reset
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const struct Cmd lbl_803C91F0 = { { 1, 0, 0 }, 0 };
+const char lbl_803C9200[144] = { 77, 101, 115, 108, 111, 103, 32, 82, 101, 112, 108, 97, 99, 101, 32, 70, 117, 108, 108, 0, -125, 71, -125, -119, -127, 91, -127, 73, -125, 101, -125, 76, -125, 88, -125, 103, -106, -94, -117, 76, -119, -81, -127, 66, 0, -127, -102, -127, 64, 0, -127, 64, -127, -102, 0, 67, 97, 110, 39, 116, 32, 67, 97, 108, 99, 117, 114, 97, 116, 101, 32, 68, 105, 115, 116, 97, 110, 99, 101, 0, 100, 101, 102, 43, 65, 68, 86, 47, 77, 69, 83, 83, 65, 71, 69, 0, 65, 68, 86, 95, 76, 79, 71, 87, 73, 78, 46, 66, 70, 88, 0, 70, 97, 105, 108, 32, 76, 111, 97, 100, 32, 70, 105, 108, 101, 0, 67, 104, 117, 110, 107, 32, 69, 114, 114, 111, 114, 0, 0, 0, 0, 0, 0, 0 };
+#pragma pop

@@ -6274,3 +6274,8 @@ extern const s32 lbl_803BA698[5];
 #pragma explicit_zero_data on
 const char lbl_803B9F90[32] = "def+IF/ECATCH\0option.dia";
 #pragma explicit_zero_data reset
+
+#pragma push
+#pragma cplusplus off
+s32 lbl_8056FEA8 = 0;
+#pragma pop

@@ -7893,3 +7893,27 @@ void *lbl_803FA7D8[58] = {
 };
 #pragma explicit_zero_data reset
 #pragma cplusplus reset
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_805725E0 = 10.0f;  /* 0x805725E0 */
+const f32 lbl_805725E4 = 195.0f;  /* 0x805725E4 */
+const f32 lbl_805725E8 = 230.0f;  /* 0x805725E8 */
+const f32 lbl_805725EC = -230.0f;  /* 0x805725EC */
+const f32 lbl_805725F0 = -195.0f;  /* 0x805725F0 */
+const f32 lbl_805725F4 = 3.0f;  /* 0x805725F4 */
+const f32 lbl_805725F8 = 1.0f;  /* 0x805725F8 */
+const f32 lbl_805725FC = 210.0f;  /* 0x805725FC */
+const f32 lbl_80572600 = 0.0f;  /* 0x80572600 */
+const f32 lbl_80572604 = -13.0f;  /* 0x80572604 */
+const f32 lbl_80572608 = 5000.0f;  /* 0x80572608 */
+const f32 lbl_8057260C = -5000.0f;  /* 0x8057260C */
+const f32 lbl_80572610 = 100.0f;  /* 0x80572610 (+4 pad) */
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_803BC960[6] = { 20.0f, 45.0f, 80.0f, 125.0f, 180.0f, 0.0f };
+#pragma pop

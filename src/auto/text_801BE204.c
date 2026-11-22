@@ -7858,3 +7858,24 @@ typedef struct { s32 v[4]; } Q4;
 extern "C" void fn_8018F1C8(void *arg0);
 #pragma opt_common_subs reset
 #pragma cplusplus reset
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".rodata") unsigned char lbl_803C4528[11] = "BEGIN_TURN";
+__declspec(section ".rodata") unsigned char lbl_803C4534[9] = "END_TURN";
+__declspec(section ".rodata") unsigned char lbl_803C4540[12] = "MYTURN_STAY";
+__declspec(section ".rodata") unsigned char lbl_803C454C[11] = "ATK_NORMAL";
+__declspec(section ".rodata") unsigned char lbl_803C4558[12] = "ATK_SPECIAL";
+__declspec(section ".rodata") unsigned char lbl_803C4564[10] = "ATK_UNION";
+__declspec(section ".rodata") unsigned char lbl_803C4570[9] = "ATK_COOP";
+__declspec(section ".rodata") unsigned char lbl_803C457C[11] = "ATK_COOPED";
+__declspec(section ".rodata") unsigned char lbl_803C4588[15] = "FRIEND_COUNTER";
+__declspec(section ".rodata") unsigned char lbl_803C4598[16] = "CAPTAIN_COMMAND";
+__declspec(section ".rodata") unsigned char lbl_803C45A8[10] = "AREA MOVE";
+__declspec(section ".rodata") unsigned char lbl_803C45B4[14] = "GENERATE UNIT";
+__declspec(section ".rodata") unsigned char lbl_803C45C8[16] = "COUNTERATTACKED";
+__declspec(section ".rodata") unsigned char lbl_803C45D8[16] = "EXTERN OPERATED";
+const char lbl_803C45E8[72] = 
+    "[SLG][State] Start. Unit:%d State:%s\0"
+    "[SLG][State] End. Unit:%d State:%s";
+#pragma pop

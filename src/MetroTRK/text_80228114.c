@@ -1,6 +1,7 @@
 /* MetroTRK Processor/ppc/Generic/targimpl.c (file boundaries from the Skyward Sword decomp's TRK_MINNOW_DOLPHIN splits) */
 /* Functions from 0x80228114 to 0x80229938, a part of text_80224880.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+typedef struct { u8 *start; u8 *end; s32 readable; s32 writeable; } memRange;
 typedef struct TRKCPUState { u8 pad0[0x238]; u32 DBAT3U; u8 pad1[1072 - 0x23C]; } TRKCPUState;
 typedef struct {
     s32 size;
@@ -888,7 +889,7 @@ s32 fn_80228124(const void *addr, u32 length, s32 readWrite);
 #pragma cplusplus reset
 s32 fn_80228124(const void *addr, u32 length, s32 readWrite)
 {
-    extern struct { u8 *start; u8 *end; s32 readable; s32 writeable; } lbl_803CA6E0[1];
+    extern memRange lbl_803CA6E0[1];
     s32 err = 0x700;
     const u8 *start = addr;
     const u8 *end = (const u8 *)addr + (length - 1);
@@ -1818,3 +1819,27 @@ void fn_802298A8(s32 *arg0, s32 *arg1) {
 void fn_80229938(s8 arg0);
 
 u8 fn_80229940(void);
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".rodata") memRange lbl_803CA6E0[1] = { { (u8 *)0, (u8 *)0xFFFFFFFF, 1, 1 } }; /* gTRKMemMap */
+const u32 lbl_803CA6F0[10] = { 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000 };
+const u32 lbl_803CA718[10] = { 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000 };
+__declspec(section ".rodata") u32 lbl_803CA740[10] = { 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000 };
+#pragma pop
+
+/* gTRKExceptionStatus (targimpl.c) */
+#pragma push
+#pragma cplusplus off
+#pragma force_active on
+#pragma explicit_zero_data on
+u8 gTRKExceptionStatus_8040C3D0[16] = 
+    "\0\0\0\0\0\0\0\0\0\0\0\0"
+    "\001\0\0";
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+u16 TRK_saved_exceptionID_805700D8 = 0;
+#pragma pop

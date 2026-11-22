@@ -92,3 +92,12 @@ void fn_80200C04(void *arg0, M2C_UNK arg1);
 
 void fn_80200C4C(void *arg0);
 
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".rodata") s32 lbl_803C9050[4] = { 0, 4, 7, 9 };
+__declspec(section ".rodata") char lbl_803C9060[48] = 
+    "ChrId out of range\0"
+    "Cooperate Out of Range\0\0\0\0\0\0";
+#pragma pop

@@ -620,3 +620,17 @@ void fn_8008E15C(void) {
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B30E0)(void) = (void (*)(void))fn_8008E15C;
 #pragma force_active reset
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+u8 lbl_8056F328[6] = "start";
+u8 lbl_8056F330[5] = "stop";
+u8 lbl_8056F338[8] = "loadhsl";
+u8 lbl_8056F340[5] = "load";
+u8 lbl_8056F348[4] = "run";
+u8 lbl_8056F34C[4] = "\0\0\0";
+char lbl_8056F350[6] = "scrId";
+char lbl_8056F358[5] = "name";
+char lbl_8056F360[7] = "module";
+#pragma pop

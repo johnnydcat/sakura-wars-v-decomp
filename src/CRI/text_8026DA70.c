@@ -8455,3 +8455,10 @@ s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 
 /* .rodata of this file (0x803D1720-0x803D1778), in ROM order; after the code so that the functions see only their extern declarations */
 const u8 lbl_803D1720[0x58] = "\nCRI MPS/WII Ver.2.067 Build:Oct 28 2009 11:37:53\n\0Append: MW4302 WII30Jul2008Patch04\n\0";
+
+#pragma push
+#pragma cplusplus off
+__declspec(section ".data") void *lbl_80476170[1] = {0};
+__declspec(section ".data") void *lbl_80476174[1] = {0};
+__declspec(section ".data") void *lbl_80476178[2] = {0};
+#pragma pop

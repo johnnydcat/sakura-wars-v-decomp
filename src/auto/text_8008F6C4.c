@@ -21,7 +21,7 @@ static inline void PushFloatArg80078F1C(void *list, f32 v) {
     if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
     M2C_FIELD(q, void **, 8) = NULL;
 }
-extern s8 lbl_8056F40C[8];
+extern s8 lbl_8056F40C[6];
 static inline void SetString90B48(u8 *p, s8 *text) {
 s8 *name = text;
 void *str;
@@ -114,14 +114,14 @@ static inline void String_Release(s32 *str) {
         }
     }
 }
+typedef struct Entry {
+        u8 c;
+        s32 value;
+    } Entry;
 
 #pragma push
 #pragma dont_inline on
 s32 fn_8008F6C4(const void *arg0) {
-    typedef struct Entry {
-        u8 c;
-        s32 value;
-    } Entry;
     M2C_UNK fn_803AD110(void *, s32);
     extern const Entry lbl_803B8640[7];
     s32 i;
@@ -271,14 +271,14 @@ void fn_8008F8D0(s32 *arg0, s32 arg1, s32 arg2) {
     s32 strlen(s32);
     extern u8 lbl_80439F78[];
     extern char lbl_8056F3E0[3];
-    extern char lbl_8056F3E4[1];
+    extern char lbl_8056F3E4[3];
     extern char lbl_8056F3E8[3];
-    extern char lbl_8056F3EC[1];
+    extern char lbl_8056F3EC[3];
     extern char lbl_8056F3F0[8];
     extern char lbl_8056F3F8[1];
     extern char lbl_8056F3FC[1];
     extern char lbl_8056F400[1];
-    extern char lbl_8056F404[1];
+    extern char lbl_8056F404[3];
     extern char *lbl_8056FC10;
     Iter it;
     Variant var;
@@ -509,10 +509,10 @@ void fn_8009008C(s32 *arg0, s32 arg1, s32 arg2) {
     s32 strlen(s32);
     extern u8 lbl_80439F78[];
     extern char lbl_8056F3E0[3];
-    extern char lbl_8056F3E4[1];
+    extern char lbl_8056F3E4[3];
     extern char lbl_8056F3E8[3];
-    extern char lbl_8056F3EC[1];
-    extern char lbl_8056F404[1];
+    extern char lbl_8056F3EC[3];
+    extern char lbl_8056F404[3];
     extern char *lbl_8056FC10;
     Iter it;
     Variant var;
@@ -1321,3 +1321,32 @@ void fn_80092178(void *arg0);
 #pragma explicit_zero_data on
 char lbl_803EA938[15] = "Too many dots!";
 #pragma explicit_zero_data reset
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const Entry lbl_803B8640[7] = { { 115, 0 }, { 103, 1 }, { 109, 2 }, { 100, 3 }, { 119, 4 }, { 116, 5 }, { 114, 6 } };
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+s32 lbl_8056FE10 = 0;
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+char lbl_8056F3D8[3] = "%d";
+char lbl_8056F3DC[3] = "%f";
+char lbl_8056F3E0[3] = "!!";
+char lbl_8056F3E4[3] = "\201\270";  /* Shift-JIS */
+char lbl_8056F3E8[3] = "!?";
+char lbl_8056F3EC[3] = "\201\254";  /* Shift-JIS */
+char lbl_8056F3F0[8] = "@fcff";
+char lbl_8056F3F8[1] = ":";
+char lbl_8056F3FC[1] = "<";
+char lbl_8056F400[1] = ">";
+char lbl_8056F404[3] = "@@";
+u8 lbl_8056F408[3] = "<!";
+s8 lbl_8056F40C[6] = "Parts";
+#pragma pop

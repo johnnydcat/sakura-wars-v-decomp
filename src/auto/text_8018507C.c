@@ -7191,3 +7191,14 @@ const f32 lbl_8057330C = 0.0f;
 const char lbl_803C20B8[248] = "[SLG][Map] Initialized.\000[SLG][Map] Release.\000[Error][SLG][Map] Can't alloc prim col memory.\000[Error][SLG][MapSys] Fail in loading map resident data.\000[SLG][MapSys] Load map data complete.\000[Error][SLG][MapSys] Fail in loading map non-resident data.";
 #pragma explicit_zero_data reset
 #pragma cplusplus reset
+
+#pragma push
+#pragma cplusplus off
+void *lbl_8056FF40 = 0;
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+s32 lbl_8056F518 = 1;
+#pragma pop

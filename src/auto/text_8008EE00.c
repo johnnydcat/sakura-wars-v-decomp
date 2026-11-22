@@ -443,14 +443,8 @@ M2C_UNK lbl_803EA838[23] = {
     0x3A204E6F, 0x204D656D, 0x6F727900
 };
 char lbl_803EA894[25] = "MARS Memory Map Changed!";
-u8 lbl_803EA8B0[30] = {
-    0x4D, 0x61, 0x72, 0x73, 0x20, 0x4D, 0x65, 0x6D, 0x6F, 0x72, 0x79, 0x20, 0x4D, 0x61, 0x6E, 0x61,
-    0x67, 0x65, 0x72, 0x20, 0x6E, 0x6F, 0x74, 0x20, 0x45, 0x78, 0x69, 0x73, 0x74, 0
-};
-u8 lbl_803EA8D0[24] = {
-    0x4D, 0x61, 0x72, 0x73, 0x20, 0x4D, 0x65, 0x6D, 0x6F, 0x72, 0x79, 0x20, 0x6E, 0x6F, 0x74, 0x20,
-    0x53, 0x61, 0x74, 0x69, 0x73, 0x66, 0x79, 0
-};
+u8 lbl_803EA8B0[30] = "Mars Memory Manager not Exist";
+u8 lbl_803EA8D0[24] = "Mars Memory not Satisfy";
 M2C_UNK lbl_803EA8E8[16] = {
     0, 0, (M2C_UNK)&fn_8008F27C, (M2C_UNK)&fn_80093E54,
     (M2C_UNK)&fn_803ABC64, (M2C_UNK)&fn_803ABC68, (M2C_UNK)&fn_803ABC6C, (M2C_UNK)&fn_803ABC70,
@@ -461,3 +455,20 @@ void *lbl_803EA928[4] = {
     0, (void *)0xFFFFFFFF, &fn_8008F3B4, 0
 };
 #pragma explicit_zero_data reset
+
+#pragma push
+#pragma cplusplus off
+s32 lbl_8056FE08 = 0;
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".sdata") const char *lbl_8056F3B0 = (const char *)&lbl_803EA6D0;
+__declspec(section ".sdata") const char *lbl_8056F3B4 = (const char *)&lbl_803EA6E8;
+__declspec(section ".sdata") const char *lbl_8056F3B8 = (const char *)&lbl_803EA6F8;
+__declspec(section ".sdata") const char *lbl_8056F3BC = (const char *)&lbl_803EA708;
+char lbl_8056F3C0[8] = "\0\0\0\0\0\0\0";
+unsigned char lbl_8056F3C8[6] = "setup";
+unsigned char lbl_8056F3D0[8] = "\0\0\0\0\0\0\0";
+#pragma pop

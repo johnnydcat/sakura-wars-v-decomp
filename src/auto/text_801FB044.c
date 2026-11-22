@@ -643,3 +643,11 @@ void fn_801FE1AC(void *arg0);
 #pragma fp_contract reset
 #pragma dont_inline reset
 
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const char lbl_803C8CD8[80] = 
+    "[AMV] AMWorld Error (_nAreaFlag = 0)\0"
+    "[AMV] AMWorld Error (_PHASE_CREATE_OBJECT)";
+#pragma pop

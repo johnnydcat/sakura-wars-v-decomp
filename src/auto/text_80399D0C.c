@@ -652,7 +652,7 @@ extern const u16 lbl_803DB6B0[0x20];
 extern const u16 lbl_803DB6F0[0x40];
 extern const u16 lbl_803DB770[0x10];
 const Color4f lbl_803DB790 = {0.0f, 0.0f, 0.0f, 1.0f};
-extern const s32 lbl_803DB7A0[12];
+const f32 lbl_803DB7A0[3][4] = { { 1.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 1.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 1.0f, 0.0f } }; /* identity Mtx, used by other files */
 
 #pragma push
 #pragma dont_inline off

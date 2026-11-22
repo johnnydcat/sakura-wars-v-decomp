@@ -383,8 +383,11 @@ s32 fn_8000B3AC(void *arg0, u32 arg1);
 void fn_8000B440(void *arg0, s32 arg1);
 
 void fn_8000F1D0(); void fn_800DB724(); void fn_800CD034(); void fn_80212768(); void fn_801A25E4();
-extern u8 lbl_803B34A0[], lbl_803B34F0[], lbl_803B3560[], lbl_803B35C0[], lbl_803B3680[], lbl_803B36E0[],
-    lbl_803B3740[], lbl_803B37A0[], lbl_803B3800[], lbl_803B3860[], lbl_803B3908[];
+extern u8 lbl_803B3560[], lbl_803B35C0[], lbl_803B3680[], lbl_803B36E0[],
+    lbl_803B3740[], lbl_803B37A0[], lbl_803B3800[], lbl_803B3908[];
+extern void *lbl_803B3860[];
+extern void *lbl_803B34F0[];
+extern void *lbl_803B34A0[];
 extern char lbl_8056EBC4[], lbl_8056EBCC[], lbl_8056EBD4[], lbl_8056EBDC[], lbl_8056EBE4[], lbl_8056EBEC[], lbl_8056EBF4[],
     lbl_8056EBFC[], lbl_8056EC04[], lbl_8056EC0C[], lbl_8056EC14[], lbl_8056EC1C[], lbl_8056EC24[], lbl_8056EC2C[];
 extern char lbl_8056EC38[], lbl_8056EC40[], lbl_8056EC48[], lbl_8056EC50[];
@@ -619,3 +622,70 @@ void fn_8000B590(void) {
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B3084)(void) = (void (*)(void))fn_8000B590;
 #pragma force_active reset
+
+#pragma push
+#pragma cplusplus off
+s32 lbl_8043A1C8[18] = {0};
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+extern u8 lbl_803B3620[];
+#pragma explicit_zero_data on
+void *lbl_8056EBC0 = (void *)&lbl_803B3620;
+char lbl_8056EBC4[7] = "Slg 00";
+char lbl_8056EBCC[7] = "Slg 01";
+char lbl_8056EBD4[7] = "Slg 02";
+char lbl_8056EBDC[7] = "Slg 03";
+char lbl_8056EBE4[7] = "Slg 04";
+char lbl_8056EBEC[7] = "Slg 05";
+char lbl_8056EBF4[7] = "Slg 06";
+char lbl_8056EBFC[7] = "Slg 07";
+char lbl_8056EC04[7] = "Slg 08";
+char lbl_8056EC0C[7] = "Slg 09";
+char lbl_8056EC14[7] = "Slg 10";
+char lbl_8056EC1C[7] = "Slg 11";
+char lbl_8056EC24[7] = "Slg 12";
+char lbl_8056EC2C[7] = "Slg 13";
+u32 lbl_8056EC34 = 0;  /* 0x8056EC34 */  /* no declaration in owner */
+char lbl_8056EC38[6] = "none\n";
+char lbl_8056EC40[8] = "SYSTEM\n";
+char lbl_8056EC48[5] = "ADV\n";
+char lbl_8056EC50[5] = "SLG\n";
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+extern void fn_800108EC();
+extern void fn_800A6AD8();
+extern void fn_8009AE0C();
+extern void fn_800BD418();
+extern void fn_802021D8();
+extern void fn_80011BC4();
+extern void fn_800B35BC();
+extern void fn_800D629C();
+extern void fn_8001748C();
+extern void fn_800A8704();
+extern void fn_8000EEEC();
+extern void fn_800B7540();
+extern void fn_800BC6DC();
+extern void fn_800AB4FC();
+extern void fn_800A6B20();
+extern void fn_800C132C();
+extern void fn_8006A9A4();
+extern void fn_80202218();
+extern void fn_8000CD5C();
+#pragma explicit_zero_data on
+__declspec(section ".rodata") void *lbl_803B34A0[20] = { &lbl_803DCE08, &fn_800108EC, &lbl_803DCE14, &fn_800A6AD8, &lbl_803DCE28, &fn_8009AE0C, &lbl_803DCE44, &fn_800BD418, &lbl_803DCE58, &fn_802021D8, &lbl_803DCE7C, &fn_80011BC4, &lbl_803DCE98, &fn_80009D9C, &lbl_803DCEB0, &fn_800B35BC, &lbl_803DCEC4, &fn_800D629C, 0, 0 };
+__declspec(section ".rodata") void *lbl_803B34F0[28] = { &lbl_803DCED8, &fn_8001748C, &lbl_803DCEEC, &fn_800A8704, &lbl_803DCF00, &fn_8000EEEC, &lbl_803DCF10, &fn_8000A500, &lbl_803DCF20, &fn_800067A0, &lbl_803DCF34, &fn_800B7540, &lbl_803DCF44, &fn_800BC6DC, &lbl_803DCF54, &fn_800AB4FC, &lbl_803DCF68, &fn_800A6B20, &lbl_803DCF78, &fn_800C132C, &lbl_803DCF88, &fn_8006A9A4, &lbl_803DCF94, &fn_80202218, &lbl_803DCFB0, &fn_8000CD5C, 0, 0 };
+__declspec(section ".rodata") u8 lbl_803B3560[96] = { 0, 0, 0, 1, 2, 128, 1, 192, 63, 128, 0, 0, 63, 110, 238, 239, 63, 128, 0, 0, 63, 110, 238, 239, 0, 0, 0, 1, 0, 2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 73, 112, 0, 0, 80, 0, 0, 0, 0, 2, 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+__declspec(section ".rodata") u8 lbl_803B35C0[96] = { 0, 0, 0, 1, 2, 128, 1, 192, 63, 128, 0, 0, 63, 110, 238, 239, 63, 128, 0, 0, 63, 110, 238, 239, 0, 0, 0, 1, 0, 1, 128, 0, 0, 1, 128, 0, 0, 1, 128, 0, 0, 0, 208, 0, 0, 1, 128, 0, 0, 88, 0, 0, 0, 128, 0, 0, 0, 0, 2, 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+__declspec(section ".rodata") u8 lbl_803B3620[96] = { 0, 0, 0, 2, 2, 128, 1, 192, 63, 128, 0, 0, 63, 110, 238, 239, 63, 128, 0, 0, 63, 110, 238, 239, 0, 0, 0, 1, 0, 16, 0, 0, 0, 0, 64, 0, 0, 0, 64, 0, 0, 1, 44, 0, 0, 2, 88, 0, 0, 111, 184, 0, 0, 128, 0, 0, 0, 0, 2, 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+__declspec(section ".rodata") u8 lbl_803B3680[96] = { 0, 0, 0, 2, 2, 128, 1, 192, 63, 128, 0, 0, 63, 110, 238, 239, 63, 128, 0, 0, 63, 110, 238, 239, 0, 0, 0, 1, 0, 16, 0, 0, 0, 0, 64, 0, 0, 0, 64, 0, 0, 1, 89, 0, 0, 2, 88, 0, 0, 111, 184, 0, 0, 104, 176, 0, 0, 0, 2, 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+__declspec(section ".rodata") u8 lbl_803B36E0[96] = { 0, 0, 0, 2, 2, 128, 1, 192, 63, 128, 0, 0, 63, 110, 238, 239, 63, 128, 0, 0, 63, 110, 238, 239, 0, 0, 0, 1, 0, 16, 0, 0, 0, 0, 64, 0, 0, 0, 64, 0, 0, 1, 84, 0, 0, 2, 88, 0, 0, 109, 104, 0, 0, 120, 176, 0, 0, 0, 2, 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+__declspec(section ".rodata") u8 lbl_803B3740[96] = { 0, 0, 0, 2, 2, 128, 1, 192, 63, 128, 0, 0, 63, 110, 238, 239, 63, 128, 0, 0, 63, 110, 238, 239, 0, 0, 0, 1, 0, 16, 0, 0, 0, 0, 64, 0, 0, 0, 64, 0, 0, 1, 94, 0, 0, 2, 88, 0, 0, 104, 176, 0, 0, 104, 176, 0, 0, 0, 2, 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+__declspec(section ".rodata") u8 lbl_803B37A0[96] = { 0, 0, 0, 2, 2, 128, 1, 192, 63, 128, 0, 0, 63, 110, 238, 239, 63, 128, 0, 0, 63, 110, 238, 239, 0, 0, 0, 1, 0, 16, 0, 0, 0, 0, 64, 0, 0, 0, 64, 0, 0, 1, 194, 0, 0, 4, 176, 0, 0, 98, 32, 0, 0, 112, 0, 0, 0, 0, 2, 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+__declspec(section ".rodata") u8 lbl_803B3800[96] = { 0, 0, 0, 2, 2, 128, 1, 192, 63, 128, 0, 0, 63, 110, 238, 239, 63, 128, 0, 0, 63, 110, 238, 239, 0, 0, 0, 1, 0, 16, 0, 0, 0, 0, 64, 0, 0, 0, 64, 0, 0, 1, 153, 128, 0, 3, 32, 0, 0, 96, 224, 0, 0, 112, 0, 0, 0, 0, 2, 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+__declspec(section ".rodata") void *lbl_803B3860[42] = { &lbl_803DDA78, 0, 0, &lbl_803DDA84, 0, 0, &lbl_803DDA90, 0, 0, &lbl_803DDA9C, 0, 0, &lbl_803DDAA8, 0, 0, &lbl_803DDAB4, 0, 0, &lbl_803DDAC0, 0, 0, &lbl_803DDACC, 0, 0, &lbl_803DDAD8, 0, 0, &lbl_803DDAE4, (void *)0x9, &lbl_803DDAF0, &lbl_803DDAFC, 0, 0, &lbl_803DDB08, 0, 0, &lbl_803DDB14, (void *)0x9, &lbl_803DDB24, &lbl_8056EC34, 0, 0 };
+__declspec(section ".rodata") u8 lbl_803B3908[64] = { 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 255, 255, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0 };
+#pragma pop

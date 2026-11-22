@@ -6372,3 +6372,17 @@ u8 lbl_803EC3A8[64] = {
 #pragma explicit_zero_data on
 const char lbl_803B91E0[592] = "[MEMC]NANDInit : succeed\0%s/%s\0" "banner.bin\0[MEMC]Your request will exceed limit of home directory (16MB).\n\0[MEMC]Your request will exceed limit of home directory (32 i-nodes).\n\0[MEMC]Your request will invade space of system area.\n\0[MEMC]Your request will invade i-nodes of system area.\n\0[MEMC]Fail Check File\0[MEMC]Fail Banner File. Read Error.\0[MEMC]'Save'Command must after 'ChecFile'Command succeed\0/tmp/%s\0[MEMC]Fail Save File\0[MEMC]Fail Save File. Write Error.\0[MEMC]'Load'Command must after 'ChecFile'Command succeed\0[MEMC]Fail Delete File\0NAND Application Error : %d\n\0SDK Error : %d\n";
 #pragma explicit_zero_data reset
+
+#pragma push
+#pragma cplusplus off
+s32 lbl_8056FE60 = 0;
+s32 lbl_8056FE64 = 0;
+s32 lbl_8056FE68 = 0;
+s32 lbl_8056FE6C = 0;
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+char lbl_8043BD00[64] = {0};
+char lbl_8043BD40[61600] = {0};
+#pragma pop

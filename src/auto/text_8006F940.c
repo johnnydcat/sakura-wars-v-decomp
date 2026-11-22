@@ -841,3 +841,24 @@ void fn_80070C78(void) {
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B3090)(void) = fn_80070C78;
 #pragma force_active reset
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const Quad70748 lbl_803B84F8 = { { { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0 }, { 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0 }, { 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0 }, { 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 0 } } };
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+char lbl_8056EF30[6] = "start";
+char lbl_8056EF38[5] = "stop";
+char lbl_8056EF40[8] = "loadhsl";
+char lbl_8056EF48[5] = "load";
+char lbl_8056EF50[7] = "change";
+char lbl_8056EF58[6] = "purge";
+char lbl_8056EF60[4] = "\0\0\0";
+u8 lbl_8056EF64 = 0;
+char lbl_8056EF68[5] = "init";
+char lbl_8056EF70[7] = "status";
+#pragma pop

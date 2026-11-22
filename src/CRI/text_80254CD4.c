@@ -5739,9 +5739,9 @@ void fn_80255130(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_8025511C(void *, s32);
     void fn_80252AF8();
     M2C_UNK fn_80254CD4(s32, s32, s32, s32, s32);
-    extern u8 lbl_804136F0[];
+    extern void *lbl_804136F0[];
 
-    fn_8025511C(lbl_804136F0, 1);
+    fn_8025511C(((u8 *)lbl_804136F0), 1);
     fn_80252AF8(arg0);
     fn_80254CD4(arg0, 1, arg1, arg2, arg3);
 }
@@ -10014,4 +10014,9 @@ extern s32 lbl_8048A02C;
 #pragma fp_relaxed on
 #pragma fp_contract on
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
+#pragma pop
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".data") void *lbl_804136F0[14] = { &fn_802551F8, &fn_802551FC, &fn_80255200, &fn_80255230, &fn_802552B4, &fn_802552B8, &fn_802552BC, &fn_802552C0, 0, &fn_80255330, &fn_80255334, &fn_80255338, &fn_8025533C, &fn_80255340 };
 #pragma pop

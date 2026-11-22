@@ -8757,3 +8757,10 @@ extern const void *const lbl_803D17E8[16];
 const s32 lbl_803D1828[10] = { 0, 0x5da8, 0x5dc0, 0x61a8, 0x7512, 0x7530, 0xc350, 0xea24, 0xea60, 0 };
 const s32 lbl_803D1850[4] = { 2, 2, 2, 1 };
 const s32 lbl_803D1860[4] = { 0xac44, 0xbb80, 0x7d00, 0 };
+
+#pragma push
+#pragma cplusplus off
+u8 lbl_804761B8[2048] = {0};
+CriAudioHeader7169C lbl_804769B8 = {0};
+u8 lbl_804769C4[2196] = {0};
+#pragma pop

@@ -8815,7 +8815,8 @@ void * fn_80291C28(void);
 void * fn_80291C28(void);
 #pragma cplusplus reset
 void *fn_80291C28(void) {
-    extern u8 lbl_803D2D98[720];
+    extern u8;
+extern void *lbl_803D2D98[];
 
     return &lbl_803D2D98;
 }
@@ -9039,4 +9040,29 @@ extern s32 lbl_8048A02C;
 #pragma fp_relaxed on
 #pragma fp_contract on
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".rodata") void *lbl_803D2D98[16] = { &fn_80290EFC, &fn_80290F04, &fn_80290F08, &fn_80290F44, &fn_80290F80, &fn_80290FBC, &fn_80290FE0, &fn_80291004, &fn_80291064, &fn_802910A0, &fn_8029118C, &fn_8029137C, &fn_80291690, &fn_80291884, &fn_802910DC, &fn_80291B9C };
+const char lbl_803D2DD8[152] = 
+    "rofs_pfs.c\0"
+    "dcfSeek\0"
+    "dcfTell\0"
+    "dcfReqRd\0"
+    "dcfGetStat\0"
+    "dcfGetSctLen\0"
+    "dcfGetNumTr\0"
+    "dcfGetNumTr64\0"
+    "dcfReqRdBlk\0"
+    "parentSeek\0"
+    "waitRdComplete\0"
+    "dcfReqRdCda\0"
+    "RFPFS_PfsLock\0\0";
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+s32 lbl_80570120 = 0;
 #pragma pop

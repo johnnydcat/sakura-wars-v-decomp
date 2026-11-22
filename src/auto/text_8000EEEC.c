@@ -1798,7 +1798,7 @@ void fn_8000F2D4(void) {
 void * fn_8000F2D8(void);
 #pragma cplusplus reset
 void *fn_8000F2D8(void) {
-    extern u8 lbl_803B3AD8[720];
+    extern u8 lbl_803B3AD8[];
 
     return &lbl_803B3AD8;
 }
@@ -7979,3 +7979,12 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 #pragma pop
 
 
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".rodata") const char lbl_803B3AD0[2] = ">";
+__declspec(section ".rodata") u8 lbl_803B3AD8[16] = 
+    "Japanease\0"
+    "NTSC\0";
+#pragma pop

@@ -8461,3 +8461,22 @@ typedef struct { s32 v[4]; } Q4;
 extern "C" void fn_8018F1C8(void *arg0);
 #pragma opt_common_subs reset
 #pragma cplusplus reset
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".rodata") u8 lbl_803C3430[32] = 
+    "\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
+    "?\200\0\0\0\0\0\0\0\0\0";
+__declspec(section ".rodata") char lbl_803C3450[54] = "[Error][SLG] Illigal mdl number.\n  UnitId:%d MdlId:%d";
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+s8 lbl_8056FFF0 = 0;
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+u8 lbl_8044AE50[12] = {0};
+u8 lbl_8044AE5C[140] = {0};
+#pragma pop

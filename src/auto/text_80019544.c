@@ -8455,3 +8455,10 @@ u8 lbl_803E2BE0[0x24C0] = {
 M2C_UNK * lbl_8056FD78[2] = {0};
 s32 lbl_8056FD80[2] = {0};
 void * lbl_8056FD88 = 0;
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const s16 lbl_803B77E0[4][2] = { { 360, 52 }, { 456, 56 }, { 360, 64 }, { 464, 40 } };
+const char lbl_803B77F0[21] = "[WDC]unknown error.\n";
+#pragma pop

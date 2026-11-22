@@ -8810,3 +8810,11 @@ void *lbl_80415534[27] = {
     0, 0, 0, 0,
     0, 0, 0
 };
+
+#pragma push
+#pragma cplusplus off
+s32 lbl_80477258[5] = {0};
+__declspec(section ".data") void *lbl_8047726C[1] = {0};
+u8 lbl_80477270[804] = {0};
+__declspec(section ".data") void *lbl_80477594[1] = {0};
+#pragma pop

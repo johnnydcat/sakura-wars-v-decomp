@@ -412,3 +412,13 @@ void fn_801D25BC(void) {
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B3148)(void) = (void (*)(void))fn_801D25BC;
 #pragma force_active reset
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const char lbl_803C4EE0[72] = 
+    "def+ADV/CAMERA\0"
+    "ADV_PHOTO.BFX\0"
+    "photoId %d not found.\0"
+    "ADV_PHOTO_%04d.HTX\0\0";
+#pragma pop

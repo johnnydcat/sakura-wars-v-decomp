@@ -8980,3 +8980,30 @@ extern s32 lbl_8048A02C;
 #pragma fp_contract on
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+void (*lbl_80415790[10])(void *, void *, void *) = {
+    (void (*)(void *, void *, void *))fn_80292B64, (void (*)(void *, void *, void *))fn_80292BC8,
+    (void (*)(void *, void *, void *))fn_80292C2C, (void (*)(void *, void *, void *))fn_80292C90,
+    (void (*)(void *, void *, void *))fn_80292CF4, (void (*)(void *, void *, void *))fn_80292D58,
+    (void (*)(void *, void *, void *))fn_80292DBC, (void (*)(void *, void *, void *))fn_80292E20,
+    (void (*)(void *, void *, void *))fn_80292E84, 0
+};
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".rodata") u8 lbl_803D2E70[88] = 
+    "\nRSU/WII Ver.1.10 Build:Oct 28 2009 21:12:27\n\0"
+    "Append: MW4302 WII30Jul2008Patch04\n\0\0\0\0\0\0";
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+s32 lbl_80570128 = 0;
+s32 lbl_8057012C = 0;
+u8 *lbl_80570130 = 0;
+#pragma pop

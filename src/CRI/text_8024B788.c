@@ -8141,3 +8141,9 @@ extern s32 lbl_8048A02C;
 #pragma fp_contract on
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+u8 lbl_80412488[40] = { 62, 154, 0, 0, 63, 22, 0, 0, 61, 232, 0, 0, 190, 48, 0, 0, 190, 174, 0, 0, 63, 3, 0, 0, 63, 3, 0, 0, 190, 220, 0, 0, 189, 168, 0, 0, 0, 0, 0, 0 };
+#pragma pop

@@ -9188,3 +9188,9 @@ const void *const lbl_803D1BD8[16] = {
 __declspec(section ".rodata") s32 (*const lbl_803D1C18[4])(void *, s32, s32, s32, s32, s32, void *) = {
     (s32 (*)(void *, s32, s32, s32, s32, s32, void *))fn_80273D0C, (s32 (*)(void *, s32, s32, s32, s32, s32, void *))fn_80273EA0, (s32 (*)(void *, s32, s32, s32, s32, s32, void *))fn_802740B4, (s32 (*)(void *, s32, s32, s32, s32, s32, void *))fn_80274308
 };
+
+#pragma push
+#pragma cplusplus off
+u8 lbl_80477598[2448] = {0};
+__declspec(section ".data") s32 lbl_80477F28[2] = {0};
+#pragma pop

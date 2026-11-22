@@ -696,7 +696,8 @@ void * fn_80298840(void *arg0);
 #pragma cplusplus reset
 void *fn_80298840(void *arg0) {
 M2C_UNK fn_80298770();
-extern u8 lbl_804158D0[];
+extern u8;
+extern void *lbl_804158D0[];
 extern f32 lbl_80575018,lbl_8057501C;
 Color6 *p,*end;
 f32 zero,one;
@@ -906,3 +907,9 @@ void * fn_80299F70(void *arg0, s32 arg1);
 
 M2C_UNK * fn_80299FB0(void);
 
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".data") void *lbl_804158D0[10] = { 0, 0, &fn_80298970, 0, 0, 0, 0, 0, 0, 0 };
+#pragma pop

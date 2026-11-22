@@ -4264,6 +4264,7 @@ s32 fn_801A1444(const void *arg0, s32 arg1) {
     }
     return 0;
 }
+typedef struct { s32 a[3]; } Tbl3;
 
 #pragma global_optimizer off
 #pragma cplusplus off
@@ -4273,7 +4274,6 @@ void * fn_801A150C(void *arg0, s32 arg1, s32 arg2);
 void * fn_801A150C(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 void *fn_801A150C(void *arg0, s32 arg1, s32 arg2) {
-    typedef struct { s32 a[3]; } Tbl3;
     M2C_UNK fn_800177E8(void *, s32);
     M2C_UNK fn_8019A248(s32, s32);
     s32 fn_800121E8();
@@ -8527,3 +8527,24 @@ typedef struct { s32 v[4]; } Q4;
 extern "C" void fn_8018F1C8(void *arg0);
 #pragma opt_common_subs reset
 #pragma cplusplus reset
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const Tbl3 lbl_803C2BA0 = { { 1, 1, 1 } };
+const char lbl_803C2BB0[272] = 
+    "[SLG][Sound] Initialized(m_uType=%d).\0"
+    "[SLG][Sound] Kill.\0"
+    "[SLG][Sound] Release(m_uType=%d).\0"
+    "def+SOUND/SE\0"
+    "[SLG][SoundMan] Initialized.\0"
+    "[SLG][SoundMan] Initialized Error.\0"
+    "[SLG][SoundMan] Release.\0"
+    "[SLG][Sound] _canTransfer() success(nSe=%d).\0"
+    "[SLG][Sound] _canTransfer() fail.";
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+s32 lbl_8056F520 = 1;
+#pragma pop

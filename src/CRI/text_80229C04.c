@@ -9704,3 +9704,55 @@ extern s32 lbl_8048A02C;
 #pragma fp_contract on
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const u8 lbl_803CA7C8[2008] = 
+    "E9040801:partition ID is range outside.(adxf_ChkPrmPt)\0"
+    "E9040802:'ptinfo' is NULL.(adxf_ChkPrmPt)\0"
+    "E20040917 : It is impossible to load AFS files in parallel.\0"
+    "E2005121504 : NULL pointer is passed.\0"
+    "E1110701:'tmpbuf' is null.(load partition)\0"
+    "E1110702:'tbsize' <= 0.(load partition)\0"
+    "E0042401:multi-load partition.(load partition)\0"
+    "E9040804:can't open file.(load partition)\0"
+    "E9040832:'adxf' is NULL.(adxf_GetStat)\0"
+    "E0041303:illigal parameter 'ptid'.(adxf_GetPtStat)\0"
+    "E0120401:'buf' isn't 32byte alignment.(adxf_ReadNw)\0"
+    "AFS\0"
+    "E0040701:Unacceptable format(not AFS).(adxf_GetPtStat)\0"
+    "E0040702:Unacceptable number of file.(adxf_GetPtStat)\0"
+    "E2122501:AFS file has 128MB or more of inside file.(adxf_GetPtStat)\0"
+    "E04041201:not enough ADXF handle (adxf_CreateAdxFs)\0"
+    "E02111001:can't create stm handle (adxf_CreateAdxFs)\0"
+    "E9081901:illigal parameter fname=null.(adxf_SetFileInfoEx)\0"
+    "E9040828:'adxf' is NULL.(adxf_GetFsizeSct)\0"
+    "E2005121501 : NULL pointer is passed.\0"
+    "E2005121502 : NULL pointer is passed.\0"
+    "E2005121503 : NULL pointer is passed.\0"
+    "E9040811:'adxf' is NULL.(adxf_ReadSj32)\0"
+    "E9040812:'nsct'is negative.(adxf_ReadSj32)\0"
+    "E9040813:'sj'is NULL.(adxf_ReadSj32)\0"
+    "E9040816:'adxf' is NULL.(adxf_ReadNw32)\0"
+    "E9040817:'nsct' is negative.(adxf_ReadNw32)\0"
+    "E2006080701:Buffer size must be less than 2GB.\0"
+    "E9040818:'buf' is NULL.(adxf_ReadNw32)\0"
+    "E9040821:'sj' must be NULL.(adxf_ReadNw32)\0"
+    "E9040822:'adxf' is NULL.(adxf_Stop)\0"
+    "E9040823:'adxf->stm' is NULL.(adxf_Stop)\0"
+    "E2092301:'adxf' is NULL.(adxf_StopNw)\0"
+    "E2092302:'adxf->stm' is NULL.(adxf_StopNw)\0"
+    "E9040825:'adxf' is NULL.(adxf_Seek)\0"
+    "E9040826:'type' is illigal.(adxf_Seek)\0"
+    "E9040827:'adxf' is NULL.(ADXF_Tell)\0"
+    "E2005101910:'adxf' is NULL.(adxf_GetFsizeByte)\0"
+    "E2005101911:'adxf' is NULL.(adxf_GetFsizeByte64)\0"
+    "E9040830:'adxf' is NULL.(adxf_GetNumReqSct)\0"
+    "E9040831:'adxf' is NULL.(adxf_GetNumReadSct)\0"
+    "E9040828:Partition ID is out of range.\0"
+    "E2008110501:Loading of partition is not completed.\0"
+    "E9040828:File ID is out of range.\0"
+    "E0041201:state is reading(ADXF_SetReqRdSct)\0"
+    "E2005072901: NULL pointer is passed.\0\0\0\0\0";
+#pragma pop

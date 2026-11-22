@@ -9032,3 +9032,20 @@ extern s32 lbl_8048A02C;
 #pragma fp_contract on
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const char lbl_803D28B0[168] = 
+    "rofs_hn.c\0"
+    "RFHN_GetStatG\0"
+    "ROFS_Seek\0"
+    "ROFS_Tell\0"
+    "RFHN_ReqRdG\0"
+    "ROFS_GetNumTr\0"
+    "ROFS_GetNumTr64\0"
+    "ROFS_GetFileSizeUpper\0"
+    "ROFS_GetFileSizeLower\0"
+    "RFHN_StopTrG\0"
+    "RFHN_IsAvailableRetryG\0\0";
+#pragma pop

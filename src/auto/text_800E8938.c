@@ -6280,3 +6280,8 @@ void *lbl_803F76B0[0xE] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_8
 #pragma explicit_zero_data on
 const char lbl_803BB9F8[136] = "%s%02d.htx\0gzr_int_pass_page\0" "def+LONGDAY/POT\0[Ld][Pot][Help] Retry!! A memory is insufficient.\0[Ld][Pot][Help] Retry!! Read error.";
 #pragma explicit_zero_data reset
+
+#pragma push
+#pragma cplusplus off
+s32 lbl_8056FEF8 = 0;
+#pragma pop

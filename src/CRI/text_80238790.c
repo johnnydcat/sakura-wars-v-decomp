@@ -10466,3 +10466,9 @@ s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 /* .rodata of this file (0x803CC6D8-0x803CC6F0), in ROM order; after the code so that the functions see only their extern declarations */
 __declspec(section ".rodata") const f32 lbl_803CC6D8[2] = { 0.0f, 0.0f };
 const f32 lbl_803CC6E0[4] = { 0.0f, 2.1474836e+09f, -2.1474836e+09f, 0.0f };
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+void (*lbl_8040E498[16])(void *,s32,u8 *) = { (void (*)(void *,s32,u8 *))fn_80238C88, (void (*)(void *,s32,u8 *))fn_80238DD4, (void (*)(void *,s32,u8 *))fn_80238F20, (void (*)(void *,s32,u8 *))fn_8023906C, (void (*)(void *,s32,u8 *))fn_802391B8, (void (*)(void *,s32,u8 *))fn_80239304, (void (*)(void *,s32,u8 *))fn_80239450, (void (*)(void *,s32,u8 *))fn_8023959C, (void (*)(void *,s32,u8 *))fn_802396E8, (void (*)(void *,s32,u8 *))fn_80239834, (void (*)(void *,s32,u8 *))fn_80239980, (void (*)(void *,s32,u8 *))fn_80239ACC, (void (*)(void *,s32,u8 *))fn_80239C18, (void (*)(void *,s32,u8 *))fn_80239D64, (void (*)(void *,s32,u8 *))fn_80239EB0, (void (*)(void *,s32,u8 *))fn_80239FFC };
+#pragma pop

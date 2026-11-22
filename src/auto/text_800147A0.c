@@ -8730,3 +8730,44 @@ void *lbl_803DFD28[14] = {
     &fn_803ABC88, &fn_800074F8
 };
 #pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+f32 lbl_8056EC60 = 60.0f;
+s32 lbl_8056EC64 = -1;
+s32 lbl_8056EC68 = -1;
+s32 lbl_8056EC6C = -1;
+s32 lbl_8056EC70 = -1;
+#pragma pop
+
+/* used by text_800160D8 (whose .sdata can't start at 4 mod 8) */
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+extern u8 lbl_803B73C8[];
+s32 lbl_8056EC74 = (s32)&lbl_803B73C8;
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const u8 lbl_803B70A0[144] = { 0, 0, 0, 0, 0, 16, 1, 16, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 32, 0, 160, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0, 0, 32, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0, 0, 64, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 8, 0, 0, 0, 0, 128, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+const s32 lbl_803B7130[6] = { 1, 0, 3, 2, 5, 4 };
+const Unk80015350Entry lbl_803B7148[12] = { { 0, 0, 0xFFFFFFFFULL, 0xFFFFFFFFULL }, { 0, 0, 0x1ULL, 0xFFFFFFFFULL }, { 0, 0, 0x0ULL, 0xFFFFFFFFULL }, { 1, 1, 0x100010ULL, 0x200020ULL }, { 1, 1, 0x8ULL, 0x4ULL }, { 1, 1, 0x1ULL, 0x2ULL }, { 1, 1, 0x41000ULL, 0x82000ULL }, { 0, 0, 0x3ULL, 0xFFFFFFFFULL }, { 0, 0, 0x2ULL, 0xFFFFFFFFULL }, { 0, 0, 0x5ULL, 0xFFFFFFFFULL }, { 0, 0, 0x4ULL, 0xFFFFFFFFULL }, { 1, 0, 0x7ULL, 0x6ULL } };
+const char lbl_803B7268[136] = 
+    "[Gnk]Permanence : %s\0"
+    "[Gnk]Permanence : unknown\0"
+    "[Gnk]No startup function, skip.\0"
+    "[Gnk]Permanence...Started.\0"
+    "[Gnk]Permanence...Finished.\0\0";
+__declspec(section ".rodata") char lbl_803B72F0[216] = 
+    "[Gnk]Root sequence initialized.\0"
+    "[Gnk][Err]Root sequence init error.\0"
+    "[Gnk]Root sequence released.\0"
+    "[Gnk]Root task start.\0"
+    "[Gnk]Root task end.\0"
+    "[Gnk][Err]Permanence Create Error.\n\0"
+    "[Gnk][Err]Sequence Create Error.\n\0\0\0\0\0\0\0";
+__declspec(section ".rodata") u8 lbl_803B73C8[50] = "-------------------------------------------------";
+#pragma pop

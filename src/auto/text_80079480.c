@@ -1301,3 +1301,21 @@ void fn_8007BD18(void) {
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B30AC)(void) = fn_8007BD18;
 #pragma force_active reset
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+u8 lbl_8056F098[6] = "start";
+u8 lbl_8056F0A0[5] = "stop";
+u8 lbl_8056F0A8[5] = "load";
+u8 lbl_8056F0B0[5] = "face";
+u8 lbl_8056F0B8[8] = "facereq";
+u8 lbl_8056F0C0[6] = "mouth";
+u8 lbl_8056F0C8[4] = "eye";
+u8 lbl_8056F0CC[5] = "fade";
+u8 lbl_8056F0D4[5] = "lock";
+u8 lbl_8056F0DC[4] = "\0\0\0";
+char lbl_8056F0E0[8] = "FaceReq";
+char lbl_8056F0E8[6] = "Parts";
+char lbl_8056F0F0[8] = "Palette";
+#pragma pop

@@ -6317,3 +6317,8 @@ const char lbl_803B9EE8[14] = "ICONDATA8.tpl";
 const char lbl_803B9EF8[15] = "BANNERDATA.tpl";
 const char lbl_803B9F08[136] = "def+SYSTEM\0[SysMcIcon]Read: IzFile error1\n\0[SysMcIcon]Read: IzFile error2\n\0[SysMcIcon]Read: size error\n\0[SysMcIcon]Read: read error\n";
 #pragma explicit_zero_data reset
+
+#pragma push
+#pragma cplusplus off
+char lbl_8044ADE0[16] = {0};
+#pragma pop

@@ -236,3 +236,13 @@ void fn_800828A8(void) {
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B30C8)(void) = (void (*)(void))fn_800828A8;
 #pragma force_active reset
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+u8 lbl_8056F1F8[6] = "start";
+u8 lbl_8056F200[5] = "stop";
+u8 lbl_8056F208[8] = "prepare";
+u8 lbl_8056F210[5] = "wipe";
+u8 lbl_8056F218[8] = "\0\0\0\0\0\0\0";
+#pragma pop

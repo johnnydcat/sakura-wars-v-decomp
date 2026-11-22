@@ -135,7 +135,7 @@ void fn_80078D50(void *arg0) {
     M2C_UNK fn_80362998(void *, s32);
     M2C_UNK fn_80362BB0(void *);
     M2C_UNK fn_8039E28C(void);
-    extern const Quad78D50 lbl_803B8558;
+    extern const u32 lbl_803B8558[24]; /* 4 vertices {x, y, z, u, v, colour} */
     extern void *lbl_805709A0;
     
     f32 col[4];
@@ -166,7 +166,7 @@ void fn_80078D50(void *arg0) {
         M2C_FIELD(M2C_FIELD(gfx, void **, 0x120), u8 *, 0x4D) &= 0xF8;
         fn_80362980(lbl_805709A0);
         fn_8039E28C();
-        quad = lbl_803B8558;
+        quad = *(const Quad78D50 *)lbl_803B8558;
         quad.v[0] = col[0];
         quad.v[1] = col[1];
         quad.v[6] = col[0];
@@ -317,3 +317,20 @@ void *lbl_803E87F0[16] = {
     &fn_803ABC88, &fn_800074F8, &fn_80078F1C, &fn_80093DC0
 };
 S3 lbl_803E8830 = { 0, -1, &fn_80079254 };
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const u32 lbl_803B8558[24] = {
+    0, 0, 0, 0, 0, 0xFFFFFFFF, 0, 0,
+    0, 0, 0, 0xFFFFFFFF, 0, 0, 0, 0,
+    0, 0xFFFFFFFF, 0, 0, 0, 0, 0, 0xFFFFFFFF
+};
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+u8 lbl_8056F088[5] = "load";
+u8 lbl_8056F090[8] = "\0\0\0\0\0\0\0";
+#pragma pop

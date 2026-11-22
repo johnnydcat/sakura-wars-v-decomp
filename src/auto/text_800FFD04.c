@@ -2335,6 +2335,12 @@ void *fn_80100000(void *arg0) {
     *(s32 *)((char *)arg0 + 0x48) = *(s32 *)((char *)arg0 + 0x48) | 8;
     return arg0;
 }
+typedef struct 
+  {
+    f32 x;
+    f32 y;
+    f32 z;
+  } Vec3;
 
 #pragma cplusplus off
 void fn_80100050(void *arg0, s32 arg1);
@@ -2351,12 +2357,6 @@ void fn_80100050(void *arg0, s32 arg1)
   M2C_UNK fn_803A11D0(f32 *, f32 *, s32);
   extern s32 lbl_8056FFBC;
   extern const Vec4 lbl_803BC8E8;
-  typedef struct 
-  {
-    f32 x;
-    f32 y;
-    f32 z;
-  } Vec3;
   extern const Vec3 lbl_803BC8D8;
   
   Vec3 w;
@@ -7368,3 +7368,10 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma opt_common_subs reset
 extern f32 lbl_805724C0;
 
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const Vec3 lbl_803BC8D8 = { 76.0f, 8.0f, 24.0f };
+const Vec4 lbl_803BC8E8 = { 518.0f, 488.0f, 502.0f, 0.0f };
+#pragma pop

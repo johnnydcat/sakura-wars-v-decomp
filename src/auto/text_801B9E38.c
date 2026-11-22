@@ -8149,3 +8149,18 @@ void *lbl_80406BD0[20] = {
     &fn_801BAF68, &fn_8019A3D0, &fn_801BAF70, &fn_801BADA4
 };  /* 0x80406BD0 size 0x50 */
 
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const char lbl_803C3550[144] = 
+    "def+SLG/UNIT\0"
+    "[SLG][MyTurnNc] Set resource.\0"
+    "[Error][SLG][MyTurnNc] Cannot allocate resident resource memory.\0"
+    "[SLG][MyTurnNc] Release resource.\0\0";
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+void *lbl_80570010 = 0;
+#pragma pop

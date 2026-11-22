@@ -8739,3 +8739,10 @@ void *lbl_803E5138[4] = {
 void * lbl_8056FDA8 = 0;
 void * lbl_8056FDAC = 0;
 void * lbl_8056FDB0 = 0;
+
+#pragma push
+#pragma cplusplus off
+u8 lbl_8043B9E8[48] = {0};
+u8 lbl_8043BA18[16] = {0};
+u8 lbl_8043BA28[48] = {0};
+#pragma pop

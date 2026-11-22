@@ -7557,3 +7557,8 @@ const u8 lbl_803BF548[64] = {
 };
 #pragma explicit_zero_data reset
 #pragma cplusplus reset
+
+#pragma push
+#pragma cplusplus off
+s32 lbl_8056FF18 = 0;
+#pragma pop

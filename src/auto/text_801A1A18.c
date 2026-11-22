@@ -7965,3 +7965,12 @@ typedef struct { s32 v[4]; } Q4;
 extern "C" void fn_8018F1C8(void *arg0);
 #pragma opt_common_subs reset
 #pragma cplusplus reset
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const char lbl_803C2CC0[168] = 
+    "[SLG][StartMenu] Initialized.\0"
+    "[SLG][StartMenu] Kill.\0"
+    "[Error][SLG][Save] Failed write. size: 0x%08X limit: 0x%08X\0"
+    "[SLG][Save] Success write. size: 0x%08X limit: 0x%08X\0";
+#pragma pop

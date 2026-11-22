@@ -8416,3 +8416,24 @@ void *lbl_80405F50[20] = {
     &fn_8019D038, &fn_8019A3D0, &fn_8019D040, &fn_8019CB10
 };  /* 0x80405F50 size 0x50 */
 
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const char lbl_803C25B8[176] = 
+    "[SLG][Main] Initialized.\0"
+    "[SLG][Main] Release.\0"
+    "s2bm1_1.sdb\0"
+    "[Error][SLG][Load] Failed load. size: 0x%08X limit: 0x%08X\0"
+    "[SLG][Load] Success load. size: 0x%08X limit: 0x%08X\0"
+    "\0"
+    "\0"
+    "\0"
+    "\0"
+    "\0";
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+void *lbl_8056FF88 = 0;
+#pragma pop

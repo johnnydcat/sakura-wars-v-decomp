@@ -1831,3 +1831,15 @@ __attribute__((aligned(8))) void *lbl_803EAB08[16] = {
     (void *)fn_803ABC88, (void *)fn_800074F8, (void *)fn_8006B61C, (void *)fn_80093DC0
 };
 #pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+s8 lbl_8056F430[8] = "Palette";
+u8 lbl_8056F438[6] = "start";
+u8 lbl_8056F440[5] = "stop";
+u8 lbl_8056F448[5] = "load";
+u8 lbl_8056F450[4] = "\0\0\0";
+__declspec(section ".sdata") const char lbl_8056F454[5] = "Wait";
+__declspec(section ".sdata") const char lbl_8056F45C[5] = "Exec";
+#pragma pop

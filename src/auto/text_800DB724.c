@@ -6006,3 +6006,19 @@ extern u32 lbl_803ED8C0[14];
 #pragma explicit_zero_data on
 const char lbl_803BA620[32] = "def+IF/TITLE\0maintitle.dia";
 #pragma explicit_zero_data reset
+
+#pragma push
+#pragma cplusplus off
+s32 lbl_8056FEE0 = 0;
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+s32 lbl_8044AE00[4] = {0};
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+s32 lbl_8056F4B8 = 1;
+#pragma pop

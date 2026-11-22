@@ -6605,3 +6605,8 @@ const s32 lbl_803C1F40[40] = { 2, 1048576, 1, -1, 2, 2097152, 2, 1048576, 3, -1,
 const char lbl_803C1FE0[216] = "[SLG][Event] Initialized.\000[Error][SLG][Event] Fail in initialization.\000[SLG][Event] Release.\000main\000[SLG][Event] Cannot allocate HyObj large memory for abr.\000[SLG][Event] Cannot allocate HyTex large memory for abr.";
 #pragma explicit_zero_data reset
 #pragma cplusplus reset
+
+#pragma push
+#pragma cplusplus off
+s32 lbl_8056FF38 = 0;
+#pragma pop

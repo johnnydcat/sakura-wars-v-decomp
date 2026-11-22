@@ -1244,3 +1244,8 @@ extern "C" void fn_801D9B80(void) {
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B3154)(void) = (void (*)(void))fn_801D9B80;
 #pragma force_active reset
+
+#pragma push
+#pragma cplusplus off
+u8 lbl_8044B848[3][12] = {0};
+#pragma pop

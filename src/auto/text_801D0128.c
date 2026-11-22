@@ -8575,3 +8575,28 @@ void fn_801D1B10(void) {
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B3144)(void) = (void (*)(void))fn_801D1B10;
 #pragma force_active reset
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const char lbl_803C4E48[152] = 
+    "CAMERA(%d,%d,%d)\0"
+    "FOCES (%f)\0"
+    "def+ADV/CAMERA\0"
+    "ADV_CAMERA.BFX\0"
+    "Fail Load File\0"
+    "Camera Suspend Script:module not found\0"
+    "Camera Suspend Script:module not finish";
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+f32 lbl_8056F538 = 0.949999988f;
+f32 lbl_8056F53C = 0.00800000038f;
+f32 lbl_8056F540 = 0.0599999987f;
+f32 lbl_8056F544 = 4.0f;
+f32 lbl_8056F548 = 0.400000006f;
+f32 lbl_8056F54C = 4000.0f;
+f32 lbl_8056F550 = 600.0f;
+#pragma pop

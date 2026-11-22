@@ -983,3 +983,8 @@ void fn_802298A8(s32 *arg0, s32 *arg1);
 void fn_80229938(s8 arg0);
 
 u8 fn_80229940(void);
+
+#pragma push
+#pragma cplusplus off
+s32 TRK_mainError_805700A0 = 0;
+#pragma pop

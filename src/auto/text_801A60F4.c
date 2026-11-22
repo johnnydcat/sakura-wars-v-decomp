@@ -13131,3 +13131,16 @@ void fn_801A6B88(void *arg0) {
 
 #pragma opt_common_subs reset
 #pragma cplusplus reset
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const char lbl_803C2EF8[56] = 
+    "[Error][SLG][Unit] Fail in AreaMove().\0"
+    "def+SLG/UNIT\0\0\0\0";
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+s8 lbl_8056FFD8 = 0;
+s32 lbl_8056FFE0[2] = {0};
+#pragma pop

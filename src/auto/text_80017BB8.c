@@ -8901,3 +8901,38 @@ s32 lbl_8056FD60 = 0;
 s32 lbl_8056FD64 = 0;
 s32 lbl_8056FD68 = 0;
 s32 lbl_8056FD6C = 0;
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const u8 lbl_803B75C0[88] = 
+    "[Gnk] VSync callback library initialized.\0"
+    "[Gnk] VSync callback library released.\0\0\0\0\0\0\0";
+__declspec(section ".rodata") u8 lbl_803B7618[456] = 
+    "homebutton.cpp\0"
+    "VIGetTvFormat()t: invalid TV format\n\0"
+    "def+hbm/HomeButton2\0"
+    "[HBM]Read: IzFile error1\n\0"
+    "[HBM]Read: IzFile error2\n\0"
+    "[HBM]Read: size error\n\0"
+    "[HBM]Read: read error\n\0"
+    "homeBtn.arc\0"
+    "homeBtn_ENG.arc\0"
+    "homeBtn_GER.arc\0"
+    "homeBtn_FRA.arc\0"
+    "homeBtn_SPA.arc\0"
+    "homeBtn_ITA.arc\0"
+    "homeBtn_NED.arc\0"
+    "homeBtn_CHN.arc\0"
+    "homeBtn_KOR.arc\0"
+    "SpeakerSe.arc\0"
+    "home.csv\0"
+    "config.txt\0"
+    "HomeButtonSe.arc\0"
+    "homeBtnIcon.tpl\0"
+    "Select Btn:%d\n\0"
+    "Reassigned:%d\n\0"
+    "Return to WiiMenu.\n\0"
+    "Reset.\n\0"
+    "[HBM]unknown error.\n";
+#pragma pop

@@ -7230,3 +7230,14 @@ const u32 lbl_803B95BC[33] = {
 };
 const char lbl_803B9640[168] = "[FTL] Font not Loaded.\0[FTL] Font Startup Fail.\0Use List Remain\0Text Info Full\0[ERR] Font Texture Surface Error\0[ERR] GnuText : Buffer Overflow!\0[ERR] Text Format";
 #pragma explicit_zero_data reset
+
+#pragma push
+#pragma cplusplus off
+s32 lbl_8056FE78 = 0;
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+u8 *lbl_8056F4A8 = (u8 *)&lbl_803B95BC;
+#pragma pop

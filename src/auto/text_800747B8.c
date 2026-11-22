@@ -347,3 +347,10 @@ void *lbl_803E83A8[16] = {
     &fn_803ABC88, &fn_800074F8, &fn_80074BE0, &fn_80093DC0
 };
 S3 lbl_803E83E8 = { 0, -1, &fn_80074F18 };
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+u8 lbl_8056EFF0[5] = "load";
+u8 lbl_8056EFF8[8] = "\0\0\0\0\0\0\0";
+#pragma pop

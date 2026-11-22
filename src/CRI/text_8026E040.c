@@ -8781,3 +8781,11 @@ extern const void *const lbl_803D17E8[16];
 extern const s32 lbl_803D1828[10];
 extern const s32 lbl_803D1850[4];
 extern const s32 lbl_803D1860[4];
+
+#pragma push
+#pragma cplusplus off
+s32 lbl_80476180[7] = {0};
+__declspec(section ".data") s32 lbl_8047619C = 0;
+__declspec(section ".data") s32 lbl_804761A0 = 0;
+void (*lbl_804761A4)(void *,s32,s32,s32) = 0;
+#pragma pop

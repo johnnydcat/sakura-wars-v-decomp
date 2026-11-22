@@ -9409,3 +9409,15 @@ typedef struct { s32 v[4]; } Q4;
 extern "C" void fn_8018F1C8(void *arg0);
 #pragma opt_common_subs reset
 #pragma cplusplus reset
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const char lbl_803C4630[64] = 
+    "def+SLG/UNIT\0"
+    "[Error][SLG][Unit] Fail to read wreck model.\0\0\0\0\0\0";
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+u8 lbl_8044AF00[1592] = {0};
+#pragma pop

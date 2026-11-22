@@ -9743,3 +9743,10 @@ __declspec(section ".rodata") const char lbl_803CC598[5] = "fmt ";
 __declspec(section ".rodata") const char lbl_803CC5A0[5] = "data";
 __declspec(section ".rodata") u8 lbl_803CC5A8[0x10] = "RIFF\0WAVE\0\0\0\0\0\0";
 extern const s32 lbl_803CC5B8[16];
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".data") char * const lbl_8040C408[1] = { (char * const )&lbl_803CC598 };
+__declspec(section ".data") char * const lbl_8040C40C[1] = { (char * const )&lbl_803CC5A0 };
+#pragma pop

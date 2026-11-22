@@ -9297,3 +9297,17 @@ extern s32 lbl_8048A02C;
 #pragma fp_contract on
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".rodata") u8 lbl_803CB2D8[88] = 
+    "E02110501 adxstmf_stat_exec: can't open \0"
+    "E05072801 adxstmf_stat_exec: can't open \0\0\0\0\0\0";
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+s32 lbl_8040C3E8[4] = { 24, 24, 16, 0 };
+#pragma pop

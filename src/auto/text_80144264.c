@@ -7560,3 +7560,8 @@ void *lbl_80401200[10] = {
 const u8 lbl_803BF800[112] = "[SLG][Grid] Start calc dist.\0[SLG][Grid] End calc dist.\0[Error][SLG][Grid] Cannot allocate examine work.";
 #pragma explicit_zero_data reset
 #pragma cplusplus reset
+
+#pragma push
+#pragma cplusplus off
+s32 lbl_8056FF20 = 0;
+#pragma pop

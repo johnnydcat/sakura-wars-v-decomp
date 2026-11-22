@@ -13827,3 +13827,27 @@ void *lbl_80406718[20] = {
     &fn_801AB1DC, &fn_8019A3D0, &fn_801AB1E4, &fn_801AAAB8
 };  /* 0x80406718 size 0x50 */
 
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const char lbl_803C2F90[632] = 
+    "[SLG][UnitCursor] Initialized.\0"
+    "[SLG][UnitCursor] Released.\0"
+    "[SLG][ERR][UnitCursor] m_uEnableFlyNum is overflow(%d).\0"
+    "[SLG][LOG][UnitCursor] CursorEnableFly new.(index=%d, Num=%d).\0"
+    "[SLG][LOG][UnitCursor] CursorCoopMy new.\0"
+    "[SLG][LOG][UnitCursor] CursorCoopTarget new.\0"
+    "[SLG][ERR][UnitCursor] m_uInvolNum is overflow(%d).\0"
+    "[SLG][LOG][UnitCursor] CursorInvol new.(Num=%d).\0"
+    "[SLG][ERR][UnitCursor] m_uInvolCoopNum is overflow(%d).\0"
+    "[SLG][LOG][UnitCursor] CursorInvolCoop new.(Num=%d).\0"
+    "[SLG][LOG][UnitCursor] CursorInfoBossParts new.(index=%d, Num=%d).\0"
+    "[SLG][UnitCursor] _newCursor() nType error.(%d)\0"
+    "[SLG][UnitCursor] EndUnitTurn() called\0\0\0\0";
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+void *lbl_8056FFE8 = 0;
+#pragma pop

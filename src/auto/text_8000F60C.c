@@ -7912,3 +7912,41 @@ char *lbl_803DFBE8[22] = {
     (char *)lbl_803B3D90, (char *)lbl_803B3DB0
 };
 #pragma pop
+
+#pragma push
+#pragma cplusplus off
+s32 lbl_8043B270[44] = {0};
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".rodata") unsigned char lbl_803B3B10[29] = "[Gnk]WRAM:Stack           : ";
+__declspec(section ".rodata") unsigned char lbl_803B3B30[29] = "[Gnk]WRAM:Free            : ";
+__declspec(section ".rodata") unsigned char lbl_803B3B50[29] = "[Gnk]WRAM:Buffer          : ";
+__declspec(section ".rodata") unsigned char lbl_803B3B70[29] = "[Gnk]WRAM:Rofs Work       : ";
+__declspec(section ".rodata") unsigned char lbl_803B3B90[29] = "[Gnk]WRAM:Batch Stack     : ";
+__declspec(section ".rodata") unsigned char lbl_803B3BB0[29] = "[Gnk]WRAM:Static Font     : ";
+__declspec(section ".rodata") unsigned char lbl_803B3BD0[29] = "[Gnk]WRAM:System          : ";
+__declspec(section ".rodata") unsigned char lbl_803B3BF0[29] = "[Gnk]WRAM:System Message  : ";
+__declspec(section ".rodata") unsigned char lbl_803B3C10[29] = "[Gnk]WRAM:Common Effect   : ";
+__declspec(section ".rodata") unsigned char lbl_803B3C30[29] = "[Gnk]WRAM:Task Heap       : ";
+__declspec(section ".rodata") unsigned char lbl_803B3C50[29] = "[Gnk]WRAM:Main Heap       : ";
+__declspec(section ".rodata") unsigned char lbl_803B3C70[29] = "[Gnk]WRAM:Static SE       : ";
+__declspec(section ".rodata") unsigned char lbl_803B3C90[29] = "[Gnk]WRAM:ADX BGM         : ";
+__declspec(section ".rodata") unsigned char lbl_803B3CB0[29] = "[Gnk]WRAM:Voice           : ";
+__declspec(section ".rodata") unsigned char lbl_803B3CD0[29] = "[Gnk]WRAM:Lower Heap      : ";
+__declspec(section ".rodata") unsigned char lbl_803B3CF0[29] = "[Gnk]WRAM:GX_FIFO         : ";
+__declspec(section ".rodata") unsigned char lbl_803B3D10[29] = "[Gnk]WRAM:Wii Heap        : ";
+__declspec(section ".rodata") unsigned char lbl_803B3D30[29] = "[Gnk]WRAM:Kernel Reserved : ";
+__declspec(section ".rodata") unsigned char lbl_803B3D50[29] = "[Gnk]WRAM:User1           : ";
+__declspec(section ".rodata") unsigned char lbl_803B3D70[29] = "[Gnk]WRAM:User2           : ";
+__declspec(section ".rodata") unsigned char lbl_803B3D90[29] = "[Gnk]WRAM:User3           : ";
+__declspec(section ".rodata") unsigned char lbl_803B3DB0[29] = "[Gnk]WRAM:User4           : ";
+__declspec(section ".rodata") char lbl_803B3DD0[136] = 
+    "[Gnk][Err]Memory Mapping ID Error.\0"
+    "%s0x%08x-0x%08x,0x%08x,%.2fMB\0"
+    "Mem1 Use Size [%.2f]MB\0"
+    "Mem2 Use Size [%.2f]MB\0"
+    "Total Size [%.2f]MB\0\0\0\0\0";
+#pragma pop

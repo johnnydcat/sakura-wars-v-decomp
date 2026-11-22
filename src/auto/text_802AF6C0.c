@@ -1117,3 +1117,9 @@ const u16 lbl_803D7AB0[24] = {
 const f32 *lbl_80415EE8[4] = { lbl_803D69A4, lbl_803D6DA8, lbl_803D71AC, 0 };
 extern void *lbl_80415EF8[14];
 #pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+u32 lbl_8056F5D0 = 0x12345678;
+#pragma pop

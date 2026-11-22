@@ -2458,3 +2458,8 @@ extern u16 lbl_80570332;
 s32 fn_802C7040(void *arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(s32, s32));
 #pragma global_optimizer reset
 #pragma dont_inline off
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+char lbl_8056F5E0[6] = "TPL.c";
+#pragma pop

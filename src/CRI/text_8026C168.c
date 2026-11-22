@@ -5263,8 +5263,8 @@ return (s32)lbl_803D16C8;
 void fn_8026C17C(s32 arg0, s32 arg1);
 #pragma cplusplus reset
 void fn_8026C17C(s32 arg0, s32 arg1) {
-    extern s32 lbl_80476160[8];
-    extern s32 lbl_80476164[8];
+    extern s32 lbl_80476160[];
+    extern s32 lbl_80476164[];
 
     lbl_80476160[0] = arg0;
     lbl_80476164[0] = arg1;
@@ -8261,3 +8261,10 @@ s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 
 /* .rodata of this file (0x803D16C8-0x803D1720), in ROM order; after the code so that the functions see only their extern declarations */
 const u8 lbl_803D16C8[0x58] = "\nCRI DCT/WII Ver.2.037 Build:Oct 28 2009 11:37:52\n\0Append: MW4302 WII30Jul2008Patch04\n\0";
+
+#pragma push
+#pragma cplusplus off
+__declspec(section ".data") s32 lbl_80476160[1] = {0};
+__declspec(section ".data") s32 lbl_80476164[1] = {0};
+__declspec(section ".data") const void *lbl_80476168[2] = {0};
+#pragma pop

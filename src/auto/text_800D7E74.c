@@ -1,5 +1,6 @@
 /* Functions from 0x800D7E74 to 0x800DA24C, a part of text_800D6868.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern void *lbl_8056FED0 __attribute__((aligned(8))); /* starts another original file's .sbss (see the definitions at the end) */
 extern const char lbl_803BA128[];
 extern const u8 lbl_803BA4C0[];
 extern const char lbl_803BA550[];
@@ -6921,4 +6922,15 @@ const u8 lbl_803BA568[32] = {
 #pragma cplusplus off
 #pragma explicit_zero_data on
 const f32 lbl_80572090 = 0.0f;
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+s32 lbl_8056FEB8 = 0;
+/* 8-aligned: another original file's .sbss/.bss starts here (this unit holds several files) */
+s32 lbl_8056FEC0 __attribute__((aligned(8))) = 0;
+/* 8-aligned: another original file's .sbss/.bss starts here (this unit holds several files) */
+s32 lbl_8056FEC8 __attribute__((aligned(8))) = 0;
+/* 8-aligned: another original file's .sbss/.bss starts here (this unit holds several files) */
+void *lbl_8056FED0 __attribute__((aligned(8))) = 0;
 #pragma pop

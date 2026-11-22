@@ -915,3 +915,10 @@ void fn_80156ED0(s32 arg0, s32 arg1) {
 #pragma force_active on
 __declspec(section ".ctors") void (*const lbl_803B3120)(void) = fn_80156E50;
 #pragma force_active reset
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+s32 lbl_8056F500 = -10197916;
+s32 lbl_8056F504 = -10197916;
+#pragma pop

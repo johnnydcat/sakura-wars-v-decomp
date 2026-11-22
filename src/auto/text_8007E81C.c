@@ -431,3 +431,18 @@ const f32 lbl_8057192C = 640.0f;
 const f32 lbl_80571930 = 480.0f;
 const f32 lbl_80571934 = 448.0f;
 #pragma explicit_zero_data reset
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const RenderQuad7ECAC lbl_803B85B8 = { { 0.0f, 0.0f, 0.0f, -1.70141183e+38f, 0.0f, 0.0f, 0.0f, -1.70141183e+38f, 0.0f, 0.0f, 0.0f, -1.70141183e+38f, 0.0f, 0.0f, 0.0f, -1.70141183e+38f } };
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+char lbl_8056F140[6] = "start";
+char lbl_8056F148[5] = "stop";
+char lbl_8056F150[5] = "load";
+char lbl_8056F158[8] = "\0\0\0\0\0\0\0";
+#pragma pop

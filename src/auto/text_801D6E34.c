@@ -416,3 +416,9 @@ void fn_801D98C0(void **arg0, char *arg1);
 #pragma pop
 void fn_801D9B7C(void);
 
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+s32 lbl_8056F558 = -1;
+#pragma pop

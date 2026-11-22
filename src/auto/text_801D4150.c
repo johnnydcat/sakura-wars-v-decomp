@@ -1234,3 +1234,16 @@ void fn_801D6D70(void) {
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B3150)(void) = (void (*)(void))fn_801D6D70;
 #pragma force_active reset
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const u32 lbl_803C4FE0[7] = { 0xC8EFC38F, 0xC8DD928A, 0xC8C198B6, 0xC8C79ADA, 0xC89F91E9, 0xC8DAF8FF, 0xC8746AFF };
+const char lbl_803C4FFC[92] = 
+    "Too Many Scroll Planes!\0"
+    "%d:%d\0"
+    "def+ADV/LIPS\0"
+    "ADV_ALIPS.BFX\0"
+    "Fail Load File\0"
+    "Chunk Error\0\0\0\0\0\0\0\0";
+#pragma pop

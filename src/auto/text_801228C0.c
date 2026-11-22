@@ -11462,3 +11462,11 @@ void *lbl_803FDF68[58] = {
 };  /* 0x803FDF68 size 0xE8 */
 #pragma explicit_zero_data reset
 #pragma cplusplus reset
+
+#pragma push
+#pragma cplusplus off
+f32 lbl_8056FF00 = 0;
+u8 lbl_8056FF04 = 0;
+f32 lbl_8056FF08 = 0;
+u8 lbl_8056FF0C = 0;
+#pragma pop

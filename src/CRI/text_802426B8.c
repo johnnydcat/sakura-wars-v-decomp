@@ -4899,7 +4899,7 @@ s32 fn_802427D0(s32 arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 s32 fn_802427D0(s32 arg0, s32 arg1, s32 arg2) {
     void fn_80242BA0(s32);
-    extern u8 lbl_80411FE8[];
+    extern void *lbl_80411FE8[];
     extern u8 lbl_803CDD48[];
     u8 *p;
     s32 count;
@@ -4919,7 +4919,7 @@ s32 fn_802427D0(s32 arg0, s32 arg1, s32 arg2) {
     } else {
         result = lbl_8045BA20 + count * 0x48;
         M2C_FIELD(result, s32 *, 4) = 1;
-        M2C_FIELD(result, u8 **, 0) = lbl_80411FE8;
+        M2C_FIELD(result, u8 **, 0) = ((u8 *)lbl_80411FE8);
         M2C_FIELD(result, s32 *, 0x1C) = arg0;
         M2C_FIELD(result, s32 *, 0x20) = arg1;
         M2C_FIELD(result, s32 *, 0x24) = arg2;
@@ -11469,3 +11469,9 @@ s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 /* .rodata of this file (0x803CDD48-0x803CDF80), in ROM order; after the code so that the functions see only their extern declarations */
 __declspec(section ".rodata") u8 lbl_803CDD48[16] = { 0x3b, 0x9a, 0x9e, 0x81, 0xd, 0xbb, 0x11, 0xd2, 0xa6, 0xbf, 0x44, 0x45, 0x53, 0x54, 0, 0 };
 __declspec(section ".rodata") u8 lbl_803CDD58[0x228] = "SJRBF Error\0 : NULL pointer is passed.\0E2005120201\0 : Work area size is too short.\0E2005120202\0E2005120203\0E2004090201\0 : Specified handle is invalid.\0E2004090202\0E2004090203\0E2004090204\0E2004090205\0E2004090206\0E2006120701\0E2006120702\0E2004090207\0E2004090208\0E2004090209\0E2004090210\0E2004090211\0E2004090212\0 : Illegal buffer size.\0E2004090219\0E2004090213\0E2004090214\0E2004090215\0E2004090216\0E2004090220\0E2004090217\0E2004090218\0E2004090221\0E2004090222\0E2004090223\0E2004090224\0E2004090225\0E2004090226\0E2004090227\0E2004090228\0E2004090229\0E2004090230\0\0\0\0\0";
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".data") void *lbl_80411FE8[12] = { 0, 0, 0, &fn_80242904, &fn_802429D0, &fn_80242B68, &fn_80242D7C, &fn_8024324C, &fn_80243010, &fn_80242C70, &fn_802434EC, &fn_80242A94 };
+#pragma pop

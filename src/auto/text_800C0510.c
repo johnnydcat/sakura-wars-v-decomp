@@ -6242,3 +6242,8 @@ const u8 lbl_803B9788[26] = {
     0x61, 0x74, 0x65, 0x20, 0x4C, 0x69, 0x6E, 0x65, 0x2E, 0
 };
 #pragma explicit_zero_data reset
+
+#pragma push
+#pragma cplusplus off
+s32 lbl_8056FE90 = 0;
+#pragma pop

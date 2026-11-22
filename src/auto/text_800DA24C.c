@@ -6015,3 +6015,14 @@ extern u32 lbl_803ED8C0[14];
 #pragma explicit_zero_data on
 const char lbl_803BA588[152] = "def+IF/SMENU\0startmenu.dia\0" "bg:%s%02d.htx Not Found\0m\0%s%02d.htx\0[SYS]SysStartMenu:error CAMERA Explain\n\0[SYS]SysStartMenu:error BACKLOG Explain\n";
 #pragma explicit_zero_data reset
+
+#pragma push
+#pragma cplusplus off
+s32 lbl_8056FED8 = 0;
+void *lbl_8056FEDC = 0;
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+char lbl_8044ADF0[16] = {0};
+#pragma pop

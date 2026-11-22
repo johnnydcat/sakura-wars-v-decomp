@@ -6477,3 +6477,18 @@ const void *const lbl_803B8FD0[16] = {
 const QuadVtx lbl_803B9010[4] = { { 0.0f, 0.0f, 0, (s32)0xE0000000 }, { 0.0f, 0.0f, 0, (s32)0xE0000000 }, { 0.0f, 0.0f, 0, (s32)0xE0000000 }, { 0.0f, 0.0f, 0, (s32)0xE0000000 } };
 __declspec(section ".rodata") char lbl_803B9050[0x38] = "Fail Create Batch\0" "Fail Decode\0IzChunk:Buffer Over Run";
 #pragma pop
+
+#pragma push
+#pragma cplusplus off
+s32 lbl_8056FE50 = 0;
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+s32 *lbl_8056F498 = (s32 *)&lbl_803B8FD0;
+s32 lbl_8056F49C = 5;
+u32 lbl_8056F4A0[2] = {
+    1, 0
+};  /* 0x8056F4A0 size 0x8 */  /* no declaration in owner */
+#pragma pop

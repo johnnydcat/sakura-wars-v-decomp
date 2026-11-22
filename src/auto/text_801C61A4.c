@@ -8043,3 +8043,25 @@ void *lbl_804070A8[24] = {
     &fn_801C8110, &fn_801C8284, &fn_801C7CC8, 0
 };  /* 0x804070A8 size 0x60 */
 
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_80573880 = 0.00100000005f;  /* 0x80573880 */
+const f32 lbl_80573884 = -1.0f;  /* 0x80573884 */
+const f32 lbl_80573888 = 1.0f;  /* 0x80573888 */
+const f32 lbl_8057388C = 0.0f;  /* 0x8057388C */
+const f32 lbl_80573890 = 100.0f;  /* 0x80573890 (+4 pad) */
+const s16 lbl_80573898[4] = { -1, 0, 1, 0 };  /* 0x80573898 size 0x8 */
+const s16 lbl_805738A0[4] = { 0, -1, 0, 1 };  /* 0x805738A0 size 0x8 */
+const s16 lbl_805738A8[4] = { -1, 0, 1, 0 };  /* 0x805738A8 size 0x8 */
+const s16 lbl_805738B0[4] = { 0, -1, 0, 1 };  /* 0x805738B0 size 0x8 */
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const char lbl_803C48B8[96] = 
+    "[SLG][Think] Target candidacy unit id: %d : ( %d, %d )\0"
+    "[SLG][Think] Goal candidacy: ( %d, %d )\0";
+#pragma pop

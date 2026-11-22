@@ -9483,3 +9483,21 @@ typedef struct { s32 v[4]; } Q4;
 extern "C" void fn_8018F1C8(void *arg0);
 #pragma opt_common_subs reset
 #pragma cplusplus reset
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const char lbl_803C4670[584] = 
+    "[SLG][UnitSys] Initialized.\0"
+    "[Error][SLG][UnitSys] Fail in initialization.\0"
+    "[SLG][UnitSys] Release.\0"
+    "[Error][SLG][UnitSys] Illigal unit mapping id : %d\0"
+    "[Error][SLG][UnitSys] Unit placeing num over %d.: %d\0"
+    "[Error][SLG][UnitSys] Cannot set active before mapping unit.\0"
+    "[Error][SLG][UnitSys] Cannot set active to not exist unit.\0"
+    "[Error][SLG][UnitSys] Appoint to active dead unit.:%d\0"
+    "[SLG][Unit] Skip Unit Turn:%d Char:%d\0"
+    "[Error][SLG][Unit] Turn target unit not found.\0"
+    "[Error][SLG][Unit] Generate number is not found.: %d\0"
+    "def+SLG/UNIT\0"
+    "[SLG][UnitSys] PulloutUnit() UnitName=%s, UnitId=%d.\0\0\0\0";
+#pragma pop

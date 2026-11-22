@@ -9897,3 +9897,41 @@ s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 const char lbl_803CE2B0[0x2C] = "\nAXRNA Ver.1.15 Build:Oct 28 2009 21:11:24\n";
 __declspec(section ".rodata") const char *const volatile lbl_803CE2DC = lbl_803CE2B0;
 const u8 lbl_803CE2E0[0x550] = "E1070301:Invalid parameter(maxnch<=0).\n\0E1070302:Invalid parameter(sj=null).\n\0E1070303:Invalid parameter(sj[]=null).\n\0E1070304:Not enough RNA handle.\n\0E1070306:Can't create SJ.\n\0E1070307:Can't acquire voice(AX).\n\0E2071701:DMA transfer(data) to A-RAM did not finish.\n\0E2071701:DMA transfer(flash) to A-RAM did not finish.\n\0E1070308:Invalid parameter(sw).\n\0E1070309:Invalid parameter(sw).\n\0E8020801:Invalid parameter(work=NULL).\n\0E8020802:Invalid parameter(size or max_unit_len).\n\0E8020803:ADXWII_InitTS() was not called.\n\0E8022501:Invalid parameter(60<=unit_len<=100).\n\0E8020804:Invalid parameter(work=NULL).\n\0E8020805:Invalid parameter(size or max_unit_len).\n\0E8020806:Invalid parameter(adxt=NULL).\n\0E8020807:Invalid parameter(adxt=NULL).\n\0E8020808:ADXWII_InitTS() was not called.\n\0E8020809:Invalid parameter(adxt=NULL).\n\0E8020811:Invalid parameter(unit_len<60 or unit_len>100).\n\0E8022001:ADXWII_AttachTS() was not called.\n\0E8022502:Invalid parameter(unit_len > max_unit_len).\n\0E8021902:ADXWII_InitTS() was not called.\n\0E8021903:Invalid parameter(adxt=NULL).\n\0E8022002:ADXWII_AttachTS() was not called.\n\0E8021901:Too many channels(Time Stretch is only mono).\n\0E8021902:TS output buffer is discontinuous.\n\0E6112701:Invalid sampling frequency(32028Hz).\n\0E8043001:Invalid parameter(wpadno<0 or wpadno>3).\n\0E8043002:Invalid parameter(wpadno<0 or wpadno>3).\n\0\0\0\0\0\0";
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".data") s32 lbl_80412408[1] = { 1 };
+u8 lbl_8041240C[124] = 
+    "\0\0\0\0\0\0\0"
+    "\004\0\0\0"
+    "\010\0\0\0"
+    "\014\0\0\0"
+    "\020\0\0\0"
+    "\024\0\0\0"
+    "\030\0\0\0"
+    "\034\0\0\0"
+    "!\0\0\0"
+    "%\0\0\0"
+    ")\0\0\0"
+    "-\0\0\0"
+    "1\0\0\0"
+    "5\0\0\0"
+    "9\0\0\0"
+    "@\0\0\0"
+    "D\0\0\0"
+    "H\0\0\0"
+    "L\0\0\0"
+    "Q\0\0\0"
+    "U\0\0\0"
+    "Y\0\0\0"
+    "]\0\0\0"
+    "b\0\0\0"
+    "f\0\0\0"
+    "j\0\0\0"
+    "n\0\0\0"
+    "s\0\0\0"
+    "w\0\0\0"
+    "{\0\0\0"
+    "\177";
+#pragma pop

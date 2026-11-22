@@ -557,3 +557,11 @@ void fn_800924D8(void) {
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B30EC)(void) = (void (*)(void))fn_800924D8;
 #pragma force_active reset
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+u8 lbl_8056F418[5] = "Play";
+u8 lbl_8056F420[5] = "Init";
+u8 lbl_8056F428[8] = "\0\0\0\0\0\0\0";
+#pragma pop

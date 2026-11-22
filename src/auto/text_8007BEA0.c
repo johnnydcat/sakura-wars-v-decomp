@@ -76,7 +76,7 @@ return q;
 }
 
 typedef union { u64 v; struct { s32 hi, lo; } i; } ScriptWord7C;
-extern u8 lbl_8056F114[4];extern u8 lbl_8056F10C[8];
+extern u8 lbl_8056F114[4];extern u8 lbl_8056F10C[6];
 
 #pragma function_align 4
 
@@ -471,3 +471,13 @@ void fn_8007CB14(void) {
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B30B0)(void) = fn_8007CB14;
 #pragma force_active reset
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+u8 lbl_8056F0F8[5] = "load";
+u8 lbl_8056F100[5] = "wait";
+u8 lbl_8056F108[4] = "\0\0\0";
+u8 lbl_8056F10C[6] = "Plane";
+u8 lbl_8056F114[4] = "Key";
+#pragma pop

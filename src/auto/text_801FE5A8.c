@@ -392,3 +392,61 @@ void fn_801FF168(void)
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B3178)(void) = (void (*)(void))fn_801FF168;
 #pragma force_active reset
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".rodata") char lbl_803C8DD8[496] = 
+    "Adv Debug Main Menu\0"
+    "Debug Package\0"
+    "Background Color Editor\0"
+    "Screen Editor\0"
+    "Infomation View\0"
+    "Flag Editor\0"
+    "Flag Log\0"
+    "Trust Log\0"
+    "Debug Log\0"
+    "Click Collision\0"
+    "Analog Lips\0"
+    "Fast Skip\0"
+    "Unit Status\0"
+    "Disk layer \0"
+    "%d\0"
+    "EBG Viewer\0"
+    "NUM Font\0"
+    "Scene Control\0"
+    "Scene   Edit\0"
+    "Heap\0"
+    "Main Heap\0"
+    "Task Heap\0"
+    "Acrobata Heap\0"
+    "Read Buffer\0"
+    "Hyuga Object Heap\0"
+    "Hyuga Texture Heap\0"
+    "Smoose\0"
+    "enable\0"
+    "range\0"
+    "%.1f\0"
+    "[ADV][Debug] Initialized.\0"
+    "Num Font:%d\0"
+    "Hyuga Object Manager\0"
+    "Hyuga Texture Manager\0"
+    "OTHER  \0"
+    "GEMINI \0"
+    "SAGITTA\0"
+    "RIKA   \0"
+    "DIANA  \0"
+    "SUBARU \0"
+    "RATCHET\0\0\0\0\0";
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+s32 lbl_80570020 = 0;
+s32 lbl_80570024 = 0;
+s32 lbl_80570028 = 0;
+s32 lbl_8057002C = 0;
+s32 lbl_80570030 = 0;
+s32 lbl_80570034 = 0;
+s32 lbl_80570038 = 0;
+#pragma pop

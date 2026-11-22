@@ -1622,3 +1622,45 @@ void fn_801FABD8(void) {
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B3170)(void) = (void (*)(void))fn_801FABD8;
 #pragma force_active reset
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".rodata") u8 lbl_803C8AF8[12] = "MvReadyMove";
+__declspec(section ".rodata") u8 lbl_803C8B04[12] = "MvCheckExit";
+__declspec(section ".rodata") u8 lbl_803C8B10[15] = "MvCheckArrival";
+__declspec(section ".rodata") u8 lbl_803C8B20[10] = "MvSetExit";
+__declspec(section ".rodata") u8 lbl_803C8B2C[10] = "MvSetTime";
+__declspec(section ".rodata") u8 lbl_803C8B38[10] = "MvGetTime";
+__declspec(section ".rodata") u8 lbl_803C8B44[10] = "MvAddTime";
+__declspec(section ".rodata") u8 lbl_803C8B50[16] = "MvSetNextModule";
+__declspec(section ".rodata") u8 lbl_803C8B60[17] = "MvGetModuleCount";
+__declspec(section ".rodata") u8 lbl_803C8B74[10] = "MvSetArea";
+__declspec(section ".rodata") u8 lbl_803C8B80[15] = "MvSetPlaceFlag";
+__declspec(section ".rodata") u8 lbl_803C8B90[12] = "MvSetPuppet";
+__declspec(section ".rodata") u8 lbl_803C8B9C[12] = "MvDelPuppet";
+__declspec(section ".rodata") u8 lbl_803C8BA8[13] = "MvSetPupMode";
+__declspec(section ".rodata") u8 lbl_803C8BB8[12] = "MvSetPupPos";
+__declspec(section ".rodata") u8 lbl_803C8BC4[12] = "MvSetPupAng";
+__declspec(section ".rodata") u8 lbl_803C8BD0[10] = "MvLoadMap";
+__declspec(section ".rodata") u8 lbl_803C8BDC[14] = "MvSetTGSTimer";
+__declspec(section ".rodata") u8 lbl_803C8BEC[17] = "MvGetModulePlace";
+__declspec(section ".rodata") u8 lbl_803C8C00[13] = "MvSetNextBGM";
+__declspec(section ".rodata") u8 lbl_803C8C10[13] = "MvGetMapType";
+__declspec(section ".rodata") u8 lbl_803C8C20[14] = "MvGetPuppetID";
+__declspec(section ".rodata") u8 lbl_803C8C30[12] = "MvGetCharID";
+__declspec(section ".rodata") u8 lbl_803C8C3C[13] = "MvSetTagText";
+__declspec(section ".rodata") u8 lbl_803C8C4C[10] = "InitCTron";
+__declspec(section ".rodata") u8 lbl_803C8C58[13] = "ReleaseCTron";
+__declspec(section ".rodata") u8 lbl_803C8C68[9] = "SetCTron";
+__declspec(section ".rodata") u8 lbl_803C8C74[19] = "MvSetInstantModule";
+__declspec(section ".rodata") u8 lbl_803C8C88[15] = "PlayCTronCatch";
+__declspec(section ".rodata") u8 lbl_803C8C98[12] = "MvGetAreaID";
+__declspec(section ".rodata") u8 lbl_803C8CA4[17] = "MvSetLobbyPuppet";
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const char lbl_803C8CB8[31] = "[AMV] Bad Call Move Part Ready";  /* 0x803C8CB8 */  /* no declaration in owner */
+#pragma pop

@@ -8158,3 +8158,8 @@ extern const void *const lbl_803D17E8[16];
 extern const s32 lbl_803D1828[10];
 extern const s32 lbl_803D1850[4];
 extern const s32 lbl_803D1860[4];
+
+#pragma push
+#pragma cplusplus off
+__declspec(section ".data") volatile s32 lbl_804761B0[2] = {0};
+#pragma pop

@@ -1784,3 +1784,12 @@ const GaugeRect8015 lbl_803C0520 = { { 0, 0, 0, 1093664768, 1114374144, 0, 11143
 const char lbl_803C0540[96] = "[SLG][SlgArmsProtectsHelpMeBase] Initialized.\000[SLG][SlgArmsProtectsHelpMeBase] Released.";
 #pragma explicit_zero_data reset
 #pragma cplusplus reset
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+u32 lbl_8056F508 = 0xFF646464;
+u32 lbl_8056F50C = 0xFF646464;
+u32 lbl_8056F510 = 0xFFFFFFFF;
+u32 lbl_8056F514 = 0xFFFFFFFF;
+#pragma pop

@@ -1891,3 +1891,8 @@ const f32 lbl_805731F8 = 1.0f;
 const u8 lbl_803C11B8[104] = "[SLG][CameraSys] Initialized.\000[Error][SLG][CameraSys] Fail in initialization.\000[SLG][CameraSys] Release.";
 #pragma explicit_zero_data reset
 #pragma cplusplus reset
+
+#pragma push
+#pragma cplusplus off
+void *lbl_8056FF30 = 0;
+#pragma pop

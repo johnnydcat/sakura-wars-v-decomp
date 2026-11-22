@@ -1843,7 +1843,7 @@ void fn_80229AA0(void) {
 void fn_80229AB8(void);
 #pragma cplusplus reset
 void fn_80229AB8(void) {
-    extern u8 lbl_803CA7C0[16];
+    extern u8 lbl_803CA7C0[];
     void fn_8023D5C8(s32);
 
     fn_8023D5C8((s32) &lbl_803CA7C0);
@@ -1877,7 +1877,7 @@ void fn_80229B9C(s32 arg0) {
     void fn_8023DE84(s32);
     M2C_UNK fn_8023EA24(u8 *, s32);
     s32 fn_8023EB8C(u8 *, s32, s32 *);
-    extern u8 lbl_803CA7C0[16];
+    extern u8 lbl_803CA7C0[];
     s32 info[2];
 
     if (arg0 != 0 && fn_8023EB8C(lbl_803CA7C0, arg0, info) >= 0) {
@@ -8232,4 +8232,10 @@ extern s32 lbl_8048A02C;
 #pragma fp_relaxed on
 #pragma fp_contract on
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".rodata") u8 lbl_803CA7C0[5] = "ROFS";
 #pragma pop

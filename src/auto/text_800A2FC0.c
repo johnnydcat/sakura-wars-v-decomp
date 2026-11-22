@@ -8074,3 +8074,10 @@ const s32 lbl_803B8C38[10] = { 0, 0, 1, 0, 4, 0, 2, 0, 3, 0 };
 const char lbl_803B8C60[0x228] = "script:flag type invalid\0script:illigal flag type\0work not enough\0script:module name invalid\0script:fail alloc\0script:process invalid\0%s\0script:binary error\0Poor Memory Save Work\0ScrBinary\0script:script binary changed. Fail resume.\0ScrProcess\0script:ptr invalid\0script:bad script data.\0" "binaryId\0moduleId\0" "argNum\0" "codeIp\0result\0" "argStack\0" "callStack\0ScrInst\0" "flagId\0script:module\"%s\" not found.\0 = %s\n\0Temp flag %d:invalid\0Result flag %d:invalid\0script:instruction'%d' invalid\0script:fail create handle\0processId\0" "aheadCount\0logoff\0status\0ScrHandle\0ScrFlag";
 __declspec(section ".rodata") char lbl_803B8E88[0xE] = "illigal chunk";
 #pragma pop
+
+#pragma push
+#pragma cplusplus off
+s32 lbl_8056FE38 = 0;
+s32 lbl_8056FE3C = 0;
+void *lbl_8056FE40 = 0;
+#pragma pop

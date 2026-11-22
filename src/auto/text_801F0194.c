@@ -1121,3 +1121,52 @@ void *lbl_80408AB8[14] = {
     &fn_803ABC88, &fn_800074F8
 };  /* 0x80408AB8 size 0x38 */
 
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const char lbl_803C6C60[14] = "AM_INI001.AMF";  /* 0x803C6C60 */  /* no declaration in owner */
+__declspec(section ".rodata") u8 lbl_803C6C70[18] = "AM_MAP001_000.AMF";
+__declspec(section ".rodata") u8 lbl_803C6C84[18] = "AM_MAP002_000.AMF";
+__declspec(section ".rodata") u8 lbl_803C6C98[18] = "AM_MAP003_000.AMF";
+__declspec(section ".rodata") u8 lbl_803C6CAC[18] = "AM_MAP004_000.AMF";
+__declspec(section ".rodata") u8 lbl_803C6CC0[18] = "AM_MAP005_000.AMF";
+__declspec(section ".rodata") u8 lbl_803C6CD4[18] = "AM_MAP006_000.AMF";
+__declspec(section ".rodata") u8 lbl_803C6CE8[17] = "AM_WORLD_DAY.AMF";
+__declspec(section ".rodata") u8 lbl_803C6CFC[18] = "AM_MAP001_001.AMF";
+__declspec(section ".rodata") u8 lbl_803C6D10[18] = "AM_MAP002_001.AMF";
+__declspec(section ".rodata") u8 lbl_803C6D24[18] = "AM_MAP003_001.AMF";
+__declspec(section ".rodata") u8 lbl_803C6D38[18] = "AM_MAP004_001.AMF";
+__declspec(section ".rodata") u8 lbl_803C6D4C[18] = "AM_MAP005_001.AMF";
+__declspec(section ".rodata") u8 lbl_803C6D60[18] = "AM_MAP006_001.AMF";
+__declspec(section ".rodata") u8 lbl_803C6D74[19] = "AM_WORLD_NIGHT.AMF";
+__declspec(section ".rodata") u8 lbl_803C6D88[18] = "AM_MAP001_002.AMF";
+__declspec(section ".rodata") u8 lbl_803C6D9C[18] = "AM_MAP002_002.AMF";
+__declspec(section ".rodata") u8 lbl_803C6DB0[18] = "AM_MAP003_002.AMF";
+__declspec(section ".rodata") u8 lbl_803C6DC4[18] = "AM_MAP004_002.AMF";
+__declspec(section ".rodata") u8 lbl_803C6DD8[18] = "AM_MAP006_002.AMF";
+__declspec(section ".rodata") u8 lbl_803C6DEC[17] = "AM_WORLD_FOG.AMF";
+__declspec(section ".rodata") unsigned char lbl_803C6E00[17] = "AM_PUP001_01.AMF";
+__declspec(section ".rodata") unsigned char lbl_803C6E14[17] = "AM_PUP001_04.AMF";
+__declspec(section ".rodata") unsigned char lbl_803C6E28[17] = "AM_PUP001_99.AMF";
+__declspec(section ".rodata") unsigned char lbl_803C6E3C[17] = "AM_PUP002_01.AMF";
+__declspec(section ".rodata") unsigned char lbl_803C6E50[17] = "AM_PUP002_03.AMF";
+__declspec(section ".rodata") unsigned char lbl_803C6E64[17] = "AM_PUP003_01.AMF";
+__declspec(section ".rodata") unsigned char lbl_803C6E78[17] = "AM_PUP004_01.AMF";
+__declspec(section ".rodata") unsigned char lbl_803C6E8C[17] = "AM_PUP005_01.AMF";
+__declspec(section ".rodata") unsigned char lbl_803C6EA0[17] = "AM_PUP006_01.AMF";
+__declspec(section ".rodata") unsigned char lbl_803C6EB4[17] = "AM_PUP007_01.AMF";
+__declspec(section ".rodata") u8 lbl_803C6EC8[200] = 
+    "def+ADV/MOVE\0"
+    "[AMV] Load Map is Already Exist.\0"
+    "[AMV] Bad MapType.\0"
+    "[AMV] Load Map File. AreaID = %d MapType = %d\0"
+    "[AMV] Load Map File Failed. AreaID = %d MapType = %d\0"
+    "[AMV] AMFile Error (NO PUPPET FILE)";
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+s32 lbl_8056F560 = (s32)&lbl_803C6C60;
+#pragma pop

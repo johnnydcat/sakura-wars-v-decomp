@@ -7922,3 +7922,25 @@ typedef struct { s32 v[4]; } Q4;
 extern "C" void fn_8018F1C8(void *arg0);
 #pragma opt_common_subs reset
 #pragma cplusplus reset
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const char lbl_803C2540[120] = 
+    "[SLG][Flag] Initialized. Addr:0x%08X Size:0x%08X\0"
+    "[SLG][Flag] Resume start.\0"
+    "[Error][SLG][Flag] Over index number.\0"
+    "\0"
+    "\0"
+    "\0"
+    "\0"
+    "\0"
+    "\0";
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+s32 lbl_8056FF68 = 0;
+s32 lbl_8056FF6C = 0;
+s32 lbl_8056FF70 = 0;
+s32 lbl_8056FF74 = 0;
+#pragma pop

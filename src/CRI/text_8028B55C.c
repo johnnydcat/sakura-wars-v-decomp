@@ -7927,7 +7927,8 @@ s32 fn_8028B55C(s32 arg0);
 s32 fn_8028B55C(s32 arg0);
 #pragma cplusplus reset
 s32 fn_8028B55C(s32 arg0) {
-    extern const u8 lbl_803D2AEC[];
+    extern const u8;
+extern void *lbl_803D2AEC[];
     extern const void *lbl_80570100;
     const void *table = lbl_803D2AEC;
 
@@ -8923,4 +8924,41 @@ extern s32 lbl_8048A02C;
 #pragma fp_relaxed on
 #pragma fp_contract on
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const char lbl_803D2958[320] = 
+    "rofs_if.c\0"
+    "ROFS_SetPfsFuncTbl\0"
+    "ROFS_AddVolume\0"
+    "ROFS_DelVolume\0"
+    "ROFS_SetDefVolume\0"
+    "ROFS_GetDefVolume\0"
+    "ROFS_Open\0"
+    "ROFS_OpenRange\0"
+    "ROFS_GetFileSiz\0"
+    "ROFS_GetFileSiz64\0"
+    "ROFS_GetVolumeInf\0"
+    "ROFS_LoadDir\0"
+    "ROFS_SetDir\0"
+    "ROFS_SetIsoDir\0"
+    "ROFS_GetDirInf\0"
+    "ROFS_IsExistFile\0"
+    "ROFS_GetNumFiles\0"
+    "ROFS_EntryErrFunc\0"
+    "ROFS_GetScrambleInf\0"
+    "ROFS_CancelScrambleG";
+const u32 lbl_803D2A98[21] = {
+    0x0A524F46, 0x532F5749, 0x49205665, 0x722E322E, 0x31302042, 0x75696C64, 0x3A4F6374, 0x20323820,
+    0x32303039, 0x2032313A, 0x31323A32, 0x370A0041, 0x7070656E, 0x643A204D, 0x57343330, 0x32205749,
+    0x4933304A, 0x756C3230, 0x30385061, 0x74636830, 0x340A0000
+};  /* 0x803D2A98 size 0x54 */  /* no declaration in owner */
+__declspec(section ".rodata") void *lbl_803D2AEC[25] = { 0, 0, 0, &fn_8028C42C, &fn_8028C764, &fn_8028C868, &fn_8028C934, &fn_8028D4A0, &fn_8028D764, &fn_8028D954, &fn_8028D974, &fn_8028DDD8, &fn_8028E3D0, &fn_8028E5E0, &fn_8028EA4C, &fn_8028EB38, &fn_8028EFCC, &fn_8028F258, &fn_8028F3BC, &fn_8028F530, &fn_8028F684, &fn_8028F994, &fn_8028E6AC, &fn_802900BC, &fn_802903D4 };
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+__declspec(section ".sdata") const void *lbl_80570100 = 0;
 #pragma pop

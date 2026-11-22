@@ -8900,3 +8900,22 @@ typedef struct { s32 v[4]; } Q4;
 extern "C" void fn_8018F1C8(void *arg0);
 #pragma opt_common_subs reset
 #pragma cplusplus reset
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const char lbl_803C3518[56] = 
+    "[SLG][MsgRouter] Initialized.\0"
+    "[SLG][MsgRouter] Release.";
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+s8 lbl_80570000 = 0;
+/* 8-aligned: another original file's .sbss/.bss starts here (this unit holds several files) */
+s32 lbl_80570008 __attribute__((aligned(8))) = 0;
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+u8 lbl_8044AEE8[24] = {0};
+#pragma pop

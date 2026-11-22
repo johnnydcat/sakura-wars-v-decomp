@@ -11,6 +11,9 @@ detect_strings: true
 write_asm: true
 # fn_800174FC passes the constant 0x80202020 (inside fn_80201FF8's prologue): not an address
 block_relocations:
+# heap tag constant 0x80485A49 ('\x80HZI') in fn_8037D63C, not an address
+- source: 0x8037D774
+- source: 0x8037D778
 # words inside embedded textures that look like addresses
 - source: 0x803E35E0
 # OSInit's low-memory constants 0x80000000 (lwz 0x310c) and 0x80004000: not memcpy

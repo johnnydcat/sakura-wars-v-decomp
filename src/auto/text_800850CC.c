@@ -3033,3 +3033,29 @@ void fn_8008CB24(void) {
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B30DC)(void) = fn_8008CB24;
 #pragma force_active reset
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const s32 lbl_803B85F8[8] = { 0, 0, 2, 3, 5, 4, 1, 0 };
+const f32 lbl_803B8618[5][2] = { { 0.0f, 0.0f }, { 0.0f, -1.0f }, { 0.0f, 1.0f }, { -1.0f, 0.0f }, { 1.0f, 0.0f } };
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+u8 lbl_8056F2B8[8] = "Capture";
+u8 lbl_8056F2C0[5] = "Wipe";
+u8 lbl_8056F2C8[7] = "PadGet";
+u8 lbl_8056F2D0[5] = "Wait";
+u8 lbl_8056F2D8[4] = "Bgm";
+u8 lbl_8056F2DC[7] = "BgmOff";
+u8 lbl_8056F2E8[8] = "BgmLoad";
+u8 lbl_8056F2F0[8] = "BgmPlay";
+u8 lbl_8056F2F8[7] = "BgmGet";
+u8 lbl_8056F300[8] = "Vibrate";
+u8 lbl_8056F308[5] = "Blur";
+u8 lbl_8056F310[7] = "Mosaic";
+u8 lbl_8056F318[6] = "Shake";
+u8 lbl_8056F320[7] = "Smooth";
+#pragma pop

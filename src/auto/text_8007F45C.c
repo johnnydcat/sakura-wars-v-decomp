@@ -772,3 +772,20 @@ void fn_80080BA4(void) {
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B30BC)(void) = fn_80080BA4;
 #pragma force_active reset
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+char lbl_8056F160[6] = "start";
+char lbl_8056F168[5] = "stop";
+char lbl_8056F170[5] = "load";
+char lbl_8056F178[5] = "face";
+char lbl_8056F180[8] = "facereq";
+char lbl_8056F188[5] = "fade";
+char lbl_8056F190[7] = "loadid";
+char lbl_8056F198[6] = "purge";
+char lbl_8056F1A0[5] = "lock";
+char lbl_8056F1A8[4] = "\0\0\0";
+u8 lbl_8056F1AC[6] = "Plane";
+u8 lbl_8056F1B8[8] = "Palette";
+#pragma pop

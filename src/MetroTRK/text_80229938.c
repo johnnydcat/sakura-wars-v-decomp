@@ -982,3 +982,8 @@ u8 fn_80229940(void) {
     extern u8 lbl_805700E0;
     return lbl_805700E0;
 }
+
+#pragma push
+#pragma cplusplus off
+u8 lbl_805700E0 = 0;
+#pragma pop

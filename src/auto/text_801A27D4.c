@@ -8051,3 +8051,15 @@ typedef struct { s32 v[4]; } Q4;
 extern "C" void fn_8018F1C8(void *arg0);
 #pragma opt_common_subs reset
 #pragma cplusplus reset
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const u8 lbl_803C2D68[256] = 
+    "DISK1/SOUND/ADXARMS\0"
+    "[SLG][Voice] PlayId:%d, StartTime:%f\0"
+    "[SLG][Voice] FileName:%s, StartTime:%f\0"
+    "[SLG][VoiceMan] Play() error.(VoiceId=%d)\0"
+    "[SLG][VoiceMan] Buf%d, VoiceId=%d\0"
+    "[SLG][VoiceMan] Buf%d, FileName=%s\0"
+    "[SLG][VoiceMan] Play() error.(FileName=%s)\0\0\0\0\0\0";
+#pragma pop

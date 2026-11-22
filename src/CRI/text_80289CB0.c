@@ -7792,7 +7792,8 @@ void * fn_80289DC0(void);
 void * fn_80289DC0(void);
 #pragma cplusplus reset
 void *fn_80289DC0(void) {
-    extern u8 lbl_803D27F8[720];
+    extern u8;
+extern void *lbl_803D27F8[];
 
     return &lbl_803D27F8;
 }
@@ -8758,4 +8759,13 @@ extern s32 lbl_8048A02C;
 #pragma fp_relaxed on
 #pragma fp_contract on
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".rodata") void *lbl_803D27F8[28] = { &fn_80289D98, 0, 0, 0, 0, 0, &fn_80289CB0, &fn_80289D04, &fn_80289D08, 0, &fn_80289D0C, &fn_80289D10, &fn_80289D68, 0, &fn_80289D6C, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, &fn_80289D70, &fn_80289DBC };
+const char lbl_803D2868[24] = 
+    "pfs_cvfs.c\0"
+    "pfsCvfsSeek\0";
 #pragma pop

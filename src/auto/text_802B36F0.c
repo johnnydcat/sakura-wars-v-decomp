@@ -2922,3 +2922,10 @@ void fn_802B89E0(void) {
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B31CC)(void) = fn_802B89E0;
 #pragma force_active reset
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+s32 lbl_8056F5D8 = 256;
+s32 lbl_8056F5DC = 256;
+#pragma pop

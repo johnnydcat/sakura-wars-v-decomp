@@ -918,3 +918,26 @@ void fn_801D406C(void) {
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B314C)(void) = fn_801D406C;
 #pragma force_active reset
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const s32 lbl_803C4F28[3] = { 8, 40, 3 };
+__declspec(section ".rodata") char lbl_803C4F34[9] = "makefilm";
+const char lbl_803C4F40[160] = 
+    "illigal chunk\0"
+    "Photo Size Too Large\0"
+    "Work out of range\0"
+    "Photo num out of range\0"
+    "save buffer not enough\0"
+    "film %d empty\0"
+    "CameraPicture\0"
+    "Scene\0"
+    "focus\0"
+    "Render not Prepared\0";
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+__declspec(section ".data") const s32 lbl_8044B838[4] = {0}; /* read-only to this file */
+#pragma pop

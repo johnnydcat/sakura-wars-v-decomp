@@ -3836,7 +3836,7 @@ u8 * fn_8023ED88(void);
 #pragma cplusplus reset
 u8 *fn_8023ED88(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    extern u8 lbl_80411EE8[];
+    extern void *lbl_80411EE8[];
     
     
     volatile W8023ED88 t;
@@ -3850,7 +3850,7 @@ u8 *fn_8023ED88(void) {
     lbl_804552BC[0] = 0;
     lbl_804552C0[0] = 0;
     memset(lbl_804552C4, 0, 0xC);
-    return lbl_80411EE8;
+    return ((u8 *)lbl_80411EE8);
 }
 #pragma global_optimizer reset
 #pragma pop
@@ -11091,3 +11091,9 @@ s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 
 /* .rodata of this file (0x803CD380-0x803CD578), in ROM order; after the code so that the functions see only their extern declarations */
 __declspec(section ".rodata") u8 lbl_803CD380[0x1F8] = "E0092901:fname is null.(gcCiGetFileSize)\0E0040201:can't open a file.(gcCiGetFileSize)\0E0040202:can't close a file.(gcCiGetFileSize)\0E0092908:fname is null.(gcCiOpen)\0E0092909:rw is illigal.(gcCiOpen)\0E0092910:not enough handle resource.(gcCiOpen)\0E0092911:DVDOpen fail.(gcCiOpen)\0E0092912:handl is null.\0E0092913:nsct < 0.(gcCiReqRd)\0E0092914:buf is null.(gcCiReqRd)\0E0092917:DVDCancel failed.\0E0092918:DVDCancel time out.\0E0040301:handl is null.\0E0040302:handl is null.\0E0040303:invalidate size.\0\0\0\0\0\0\0";
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".data") void *lbl_80411EE8[26] = { &fn_8023EF4C, &fn_8023EFA8, &fn_8023EFBC, 0, &fn_8023F11C, &fn_8023F33C, &fn_8023F390, &fn_8023F454, &fn_8023F4B4, 0, &fn_8023F7E4, &fn_8023F994, &fn_8023F9F8, &fn_8023FA58, &fn_8023FB1C, 0, &fn_8023FB7C, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+#pragma pop

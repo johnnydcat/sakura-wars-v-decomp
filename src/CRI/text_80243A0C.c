@@ -5183,7 +5183,7 @@ s32 fn_80243B24(s32 arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 s32 fn_80243B24(s32 arg0, s32 arg1, s32 arg2) {
 void fn_80243EF0(s32);
-extern u8 lbl_80412018[48];
+extern void *lbl_80412018[];
 extern const u8 lbl_803CDF80[16];
 s32 i;
 u8 *e;
@@ -5193,7 +5193,7 @@ if (*(s8 *)(lbl_80460228 + i * 0x30 + 4) == 0) break;
 if (i == 64) return 0;
 e = lbl_80460228 + i * 0x30;
 M2C_FIELD(e, s8 *, 4) = 1;
-M2C_FIELD(e, void **, 0) = lbl_80412018;
+M2C_FIELD(e, void **, 0) = ((u8 *)lbl_80412018);
 M2C_FIELD(e, s8 *, 5) = arg0;
 M2C_FIELD(e, const void **, 8) = lbl_803CDF80;
 M2C_FIELD(e, s32 *, 0xC) = arg1;
@@ -11351,3 +11351,9 @@ s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 /* .rodata of this file (0x803CDF80-0x803CE0E0), in ROM order; after the code so that the functions see only their extern declarations */
 const u8 lbl_803CDF80[16] = { 0x2e, 0x53, 0x4f, 0xa3, 0xaf, 0x97, 0x11, 0xd2, 0xa5, 0x27, 0, 0x60, 8, 0x94, 0x48, 0xbc };
 __declspec(section ".rodata") u8 lbl_803CDF90[0x150] = "SJUNI Error\0 : NULL pointer is passed.\0E2004090261\0 : Specified handle is invalid.\0E2004090262\0E2004090263\0E2004090264\0E2004090265\0E2004090266\0E2004090267\0E2004090268\0E2004090269\0E2004090270\0E2004090271\0E2004090272\0E2004090273\0E2004090274\0E2004090275\0E2004090276\0E2004090277\0E2004090278\0E2004090279\0E2004090280\0E2004090281\0E2004090282\0";
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".data") void *lbl_80412018[12] = { 0, 0, 0, &fn_80243C54, &fn_80243D20, &fn_80243EB8, &fn_80244160, &fn_8024454C, &fn_8024435C, &fn_80244008, &fn_80244730, &fn_80243DE4 };
+#pragma pop

@@ -8183,3 +8183,12 @@ void *lbl_80406AE0[4] = {
     0, 0, &fn_801B4B28, 0
 };  /* 0x80406AE0 size 0x10 */
 
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".rodata") char lbl_803C3488[41] = "[Error][SLG][Unit] Fail in HelpMeCalc().";
+__declspec(section ".rodata") char lbl_803C34B8[96] = 
+    "[Error}[SLG][UINF] return fail: Create\0"
+    "[SLG][UINF] Load unit information completed. CharId:%d\0\0";
+#pragma pop

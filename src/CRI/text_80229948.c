@@ -8132,3 +8132,11 @@ extern s32 lbl_8048A02C;
 #pragma fp_contract on
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".rodata") u8 lbl_803CA768[88] = 
+    "\nADXF/WII Ver.7.71 Build:Oct 28 2009 21:11:19\n\0"
+    "Append: MW4302 WII30Jul2008Patch04\n\0\0\0\0\0";
+#pragma pop

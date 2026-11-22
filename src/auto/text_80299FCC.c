@@ -2017,3 +2017,22 @@ s32 fn_802A1050(s32 arg0);
 u8 fn_802A1060(void *arg0);
 
 M2C_UNK * fn_802A1070(void);
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+void *lbl_80415930[4] = {
+    0, 0, &fn_8029A3D0, &fn_8029A230
+};  /* 0x80415930 size 0x10 */  /* no declaration in owner */
+void *lbl_80415940[4] = {
+    0, 0, &fn_8029A390, &fn_8029A190
+};  /* 0x80415940 size 0x10 */  /* no declaration in owner */
+void *lbl_80415950[4] = {
+    0, 0, &fn_8029A350, &fn_8029A0F0
+};  /* 0x80415950 size 0x10 */  /* no declaration in owner */
+void *lbl_80415960[4] = {
+    0, 0, &fn_8029A310, &fn_8029A060
+};  /* 0x80415960 size 0x10 */  /* no declaration in owner */
+void *lbl_80415970[4] = {
+    0, 0, &fn_8029A2D0, &fn_80299FD0
+};  /* 0x80415970 size 0x10 */  /* no declaration in owner */
+#pragma pop

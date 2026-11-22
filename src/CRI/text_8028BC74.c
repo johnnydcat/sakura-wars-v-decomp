@@ -10506,3 +10506,67 @@ extern s32 lbl_8048A02C;
 #pragma fp_contract on
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+s32 lbl_80415698[40] = { 0, 1, 6, 7, 8, 40, 72, 80, 84, 88, 92, 120, 122, 124, 126, 128, 130, 132, 136, 140, 144, 148, 152, 156, 190, 318, 446, 574, 702, 739, 776, 813, 830, 847, 864, 881, 882, 883, 1395, 2048 };
+s32 lbl_80415738[16] = { 0, 1, 2, 6, 10, 14, 18, 25, 26, 27, 28, 30, 32, 33, 67, 0 };
+s32 lbl_80415778[6] = { 0, 1, 2, 6, 8, 42 };
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".rodata") u8 lbl_803D2B50[584] = 
+    "ROFS\0"
+    "RFMAI_SetPfsFuncTblG\0"
+    "rofs_mai.c\0"
+    "(%d)%s#%s:%d\0"
+    "RFMAI_MountG\0"
+    "mountVolume\0"
+    "addVolList\0"
+    "RFHN_ReopenHn\0"
+    "mountVolume / lock\0"
+    "getCvmfInfo\0"
+    "readPvd\0"
+    "CD001\0"
+    "checkMedia\0"
+    "readRootDirRec\0"
+    "RFMAI_UnMountG\0"
+    "getVolume\0"
+    "RFMAI_SetDefVolumeG\0"
+    "divideFname\0"
+    "#DirLst#\0"
+    "dir_buf\0"
+    "RFDIR_SearchName\0"
+    "(%d)%s[%s]#%s:%d\0"
+    "RFHN_CreateHnG\0"
+    "RFMAI_OpenG\0"
+    "RFMAI_OpenRangeG\0"
+    "read error ?\0"
+    "updateHnStat\0"
+    "RFMAI_GetFileSiz\0"
+    "RFMAI_GetVolumeInfG\0"
+    "RFHN_CreateDirhn\0"
+    "RFDIR_SearchPath\0"
+    "ROFS_ATR_DIRECTORY\0"
+    "RFMAI_GetNumFiles\0"
+    "RFMAI_GetDirInfG\0"
+    "RFMAI_ReadWG\0"
+    "RFHN_ReqRdG\0"
+    "RFHN_WaitCompleteReq\0"
+    "ROFS_SwitchImgHn\0"
+    "RFMAI_GetScrambleInfG\0"
+    "RFMAI_CancelScrambleG\0\0\0";
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+void *lbl_80570108 = 0;
+s32 lbl_8057010C = 0;
+s32 lbl_80570110 = 0;
+u8 *lbl_80570114 = 0;
+__declspec(section ".sdata") const void *lbl_80570118 = 0;
+__declspec(section ".sdata") const void *lbl_8057011C = 0;
+#pragma pop

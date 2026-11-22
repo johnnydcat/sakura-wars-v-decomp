@@ -8951,3 +8951,22 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 #pragma pop
 
 
+
+#pragma push
+#pragma cplusplus off
+u8 lbl_8043B320[40] = {0};
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".rodata") u8 lbl_803B4088[26] = "[Gnk][Err]No Heap Memory.";
+const char lbl_803B40A8[136] = 
+    "[Gnk]%s Checking...\0"
+    "[Gnk][Err](Leak)Code:0x%08X, Adr:0x%08X, Size:%d\0"
+    "[Gnk][War]/Lost/Code:0x%08X, Adr:0x%08X, Size:%d\0"
+    "[Gnk]...OK.\0\0\0\0\0\0";
+__declspec(section ".rodata") u8 lbl_803B4130[56] = 
+    "[Gnk]Main loop start.\0"
+    "[Gnk][Err]Main loop can't run!!.\0";
+#pragma pop

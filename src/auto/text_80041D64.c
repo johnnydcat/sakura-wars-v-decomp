@@ -8070,3 +8070,8 @@ void *lbl_803E5D78[16] = {
     &fn_80022D80, &fn_80022AC4, &fn_800233D8, &fn_80021C54
 };
 #pragma pop
+
+#pragma push
+#pragma cplusplus off
+u8 lbl_8043BA58[16] = {0};
+#pragma pop

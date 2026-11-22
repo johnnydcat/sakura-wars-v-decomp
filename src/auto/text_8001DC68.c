@@ -7897,3 +7897,15 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 #pragma pop
 
 
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".rodata") u8 lbl_803B7808[224] = 
+    "[Abk][Err]ABDA chunk is NULL.\n\0"
+    "[Abk][Err]ABDA is wrong.\n\0"
+    "[Abk][Err]ABDA(Acrobata Native Data) Version is incorrect.\n\0"
+    "[Abk][Err] -> Kurleen : Ver%8d R%d.\n\0"
+    "[Abk][Err] -> ABDA    : Ver%8d R%d.\n\0"
+    "[Abk][Err]Not found POF0.\n\0\0\0\0\0\0";
+#pragma pop

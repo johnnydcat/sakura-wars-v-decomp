@@ -2267,6 +2267,8 @@ case 80:fn_801C19C8(obj,6);M2C_FIELD(arg0,s32*,0x8c)=-1;break;
 }
 }
 }
+typedef struct { f32 x, y, z, w; } V4_800FCB24;
+typedef struct { f32 x, y, z; } V3_800FCB24;
 #pragma scheduling reset
 
 #pragma push
@@ -2275,8 +2277,6 @@ case 80:fn_801C19C8(obj,6);M2C_FIELD(arg0,s32*,0x8c)=-1;break;
 void fn_800FCB24(void *arg0, s32 arg1);
 #pragma cplusplus reset
 void fn_800FCB24(void *arg0, s32 arg1) {
-    typedef struct { f32 x, y, z; } V3_800FCB24;
-    typedef struct { f32 x, y, z, w; } V4_800FCB24;
     extern const V3_800FCB24 lbl_803BC810;
     extern const V4_800FCB24 lbl_803BC820;
     extern s32 lbl_8056FFBC;
@@ -7598,3 +7598,10 @@ void *lbl_803F9958[58] = {
 };
 #pragma explicit_zero_data reset
 #pragma cplusplus reset
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const V3_800FCB24 lbl_803BC810 = { 15.0f, 45.0f, 80.0f };
+const V4_800FCB24 lbl_803BC820 = { 0.0f, 0.0f, 1.0f, 0.0f };
+#pragma pop

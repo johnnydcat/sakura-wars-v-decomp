@@ -8810,3 +8810,23 @@ extern s32 lbl_8048A02C;
 #pragma fp_contract on
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+char lbl_804157B8[15] = "%s:%d Warning:";
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+u8 lbl_8056F5B0 = 1;
+char lbl_8056F5B4[2] = "\n";
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+u32 lbl_80570138 = 0;
+void *lbl_8057013C = 0;
+u8 lbl_80570140 = 0;
+#pragma pop

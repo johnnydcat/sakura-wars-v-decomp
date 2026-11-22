@@ -34,7 +34,8 @@ return 0;
 
 extern u8 lbl_80570190;
 u8 lbl_80570190 = 0; /* .sbss: the MmlParser's debug-print switch */
-extern char lbl_8056F5B8[2], lbl_8056F5BC[2], lbl_8056F5C0[8], lbl_80415A08[];
+extern char lbl_8056F5B8[2], lbl_8056F5BC[2], lbl_8056F5C0[8];
+char lbl_80415A08[] = "#%08x[%d]: printvar %sVAR_%d(%d) = %d\n";
 #pragma cplusplus on
 struct SeqCommandParser {
  virtual void command(void *, s32, s32, s32);
@@ -2338,4 +2339,17 @@ void *__vt__Q44nw4r3snd6detail20MmlSeqTrackAllocator[6] = {
 void *lbl_80415C60[4] = {
     0, 0, (void *)&fn_8029E5D0, (void *)&fn_8029E6D0
 };
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+char lbl_8056F5B8[2] = "T";
+char lbl_8056F5BC[2] = "G";
+char lbl_8056F5C0[8] = "\0\0\0\0\0\0\0";
 #pragma pop

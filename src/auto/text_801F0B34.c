@@ -491,7 +491,7 @@ s32 fn_801F0F54(s32 arg0) {
 s32 fn_801F0F8C(s32 arg0);
 #pragma cplusplus reset
 s32 fn_801F0F8C(s32 arg0) {
-    extern M2C_UNK lbl_803C6F90[4];
+    extern M2C_UNK lbl_803C6F90[];
     return lbl_803C6F90[arg0];
 }
 
@@ -499,7 +499,7 @@ s32 fn_801F0F8C(s32 arg0) {
 s32 fn_801F0FA0(s32 arg0);
 #pragma cplusplus reset
 s32 fn_801F0FA0(s32 arg0) {
-    extern M2C_UNK lbl_803C6FA8[4];
+    extern M2C_UNK lbl_803C6FA8[];
     return lbl_803C6FA8[arg0];
 }
 
@@ -1050,3 +1050,22 @@ void * fn_801FAB98(void *arg0, s32 arg1);
 #pragma dont_inline off
 
 #pragma dont_inline reset
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".rodata") M2C_UNK lbl_803C6F90[6] = { 0, 11, 22, 28, 35, 44 };
+__declspec(section ".rodata") M2C_UNK lbl_803C6FA8[6] = { 5, 5, 4, 5, 6, 5 };
+__declspec(section ".rodata") char lbl_803C6FC0[80] = 
+    "Taiga\0"
+    "Taiga2\0"
+    "Taiga3\0"
+    "Gemini\0"
+    "Gemini2\0"
+    "Sagitta\0"
+    "Rika\0"
+    "Diana\0"
+    "Subaru\0"
+    "Ratchet\0"
+    "None\0\0\0\0\0\0";
+#pragma pop

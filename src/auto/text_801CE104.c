@@ -8258,3 +8258,24 @@ typedef struct { s32 v[4]; } Q4;
 extern "C" void fn_8018F1C8(void *arg0);
 #pragma opt_common_subs reset
 #pragma cplusplus reset
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const u32 lbl_803C4D00[15] = { 0x40FF0000, 0x400000FF, 0x40FF00FF, 0x4000FF00, 0x40FFFF00, 0x4000FFFF, 0x40770000, 0x40000077, 0x40770077, 0x40007700, 0x40777700, 0x40007777, 0x40FFFFFF, 0x40777777, 0x40000000 };
+const char lbl_803C4D3C[84] = 
+    "AddInfo Fail. Plane %d not Found\0"
+    "CameraCollision\0"
+    "Plane\0"
+    "id1\0"
+    "id2\0"
+    "Collision\0"
+    "id\0"
+    "%d:%d\0\0";
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+f32 lbl_8056F530 = 3000.0f;
+f32 lbl_8056F534 = 450.0f;
+#pragma pop

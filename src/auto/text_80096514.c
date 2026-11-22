@@ -867,3 +867,8 @@ void *lbl_803EADA0[14] = {
 #pragma explicit_zero_data on
 const char lbl_803B8850[17] = "cmd '%d' invalid";
 #pragma pop
+
+#pragma push
+#pragma cplusplus off
+s32 lbl_8056FE28 = 0;
+#pragma pop

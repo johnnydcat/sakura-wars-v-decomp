@@ -998,3 +998,20 @@ char lbl_803E8688[] = "Fail Read File.";
 #pragma force_active reset
 
 void *lbl_803E8698[0xE] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_8007752C, (void *)fn_803ABC60, (void *)fn_803ABC64, (void *)fn_800776B4, (void *)fn_803ABC6C, (void *)fn_803ABC70, (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_800074F8 };
+
+#pragma push
+#pragma cplusplus off
+u8 *lbl_8056FE00 = 0;
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+u8 lbl_8043BBF8[264] = {0};
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+char lbl_8056F048[6] = "%s/%s";
+char lbl_8056F050[7] = "DEF:%s";
+#pragma pop

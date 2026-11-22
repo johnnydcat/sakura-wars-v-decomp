@@ -138,3 +138,10 @@ void *lbl_803EACE8[4] = {
     0, (void *)0xFFFFFFFF, &fn_80095EDC, 0
 };
 #pragma explicit_zero_data reset
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+unsigned char lbl_8056F488[5] = "Wait";
+unsigned char lbl_8056F490[8] = "\0\0\0\0\0\0\0";
+#pragma pop

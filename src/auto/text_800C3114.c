@@ -7835,3 +7835,11 @@ u32 lbl_803ECB00[4] = { 0x0, 0x0, (u32)fn_800C52C8, 0x0 };
 const char lbl_803B9898[488] = "[Abs][LoadFile] Load start: %s.\0[Err][Abs][LoadFile] Cannot allocate memory: IzFile.\0[Err][Abs][LoadFile] Cannot get file size: %s.\0[Err][Abs][LoadFile] File size is zero.\0[Err][Abs][LoadFile] Cannot read file: %s.\0[Abs][LoadFile] Load end: %s.\0[Abs][LoadFile] Load Scene Id: %d.\0[Abs][LoadFile] PreLoad Scene Id: %d.\0[Abs][LoadFile] Start load resource.\0[Abs][LoadFile] Stop load resource.\0[Abs][LoadFile] Resume load resource.\0[Err][Abs][LoadFile] Can't allocate buffer load file: %s.";
 const char lbl_803B9A80[216] = "%s\0%d %d %d %08X\0Play Scene Id: %d\0Next Scene Id: %d\0Link: %d -> %d\0[Abs] Load streaming file complete.\0[Err][Abs] Load streaming file fail.\0[Abs] Release ast.\0[Abs] Play Scene Request: %d.\0[Abs] Play Scene: %d.";
 #pragma explicit_zero_data reset
+
+#pragma push
+#pragma cplusplus off
+void (*lbl_8056FE98)(s32, s32, s32) = 0;
+s32 lbl_8056FE9C = 0;
+s32 lbl_8056FEA0 = 0;
+s32 lbl_8056FEA4 = 0;
+#pragma pop

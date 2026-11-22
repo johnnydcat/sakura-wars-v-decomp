@@ -4345,10 +4345,10 @@ u8 * fn_80240C18(void);
 #pragma cplusplus reset
 u8 *fn_80240C18(void) {
     extern const volatile s32 lbl_803CD9D0;
-    extern u8 lbl_80411F50[0x68];
+    extern void *lbl_80411F50[];
 
     lbl_803CD9D0;
-    return lbl_80411F50;
+    return ((u8 *)lbl_80411F50);
 }
 #pragma cplusplus off
 s32 fn_80240C2C(u8 *arg0, u8 **arg1, s32 arg2);
@@ -11264,3 +11264,9 @@ s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 const char lbl_803CD9A0[0x2F] = "\nMFCI/WII Ver.1.23 Build:Oct 28 2009 21:11:24\n";
 __declspec(section ".rodata") const volatile s32 lbl_803CD9D0 = (s32)lbl_803CD9A0;
 __declspec(section ".rodata") u8 lbl_803CD9D4[0x214] = "E01100308:length of '%s' is over %d bytes.(mfci_get_adr_size)\0E01100301:fname is null.(mfCiOpen)\0E01100302:rw is illigal.(mfCiOpen)\0E01100303:not enough handle resource.(mfCiOpen)\0E0092912:handl is null.\0E01100305:handl is null.\0E01100306:handl is null.\0E01100307:handl is null.\0E01100308:nsct < 0.(mfCiReqRd)\0E01100309:buf is null.(mfCiReqRd)\0E0040301:handl is null.\0E0040302:handl is null.\0E1041001:invalid entry number.(mfCiOpenEntry)\0E1041002:rw is illigal.(mfCiOpenEntry)\0E1041002:not enough handle resource.(mfCiOpenEntry)\0\0\0";
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".data") void *lbl_80411F50[26] = { &fn_80240CA0, &fn_80240CA4, &fn_80240CB8, 0, &fn_80240D88, &fn_80240F8C, &fn_80241028, &fn_80241118, &fn_80241178, 0, &fn_80241410, &fn_80241484, &fn_802414E8, &fn_80241548, &fn_802415C0, 0, 0, 0, 0, 0, 0, 0, 0, 0, &fn_80241620, 0 };
+#pragma pop

@@ -5560,3 +5560,8 @@ u32 lbl_803ED8C0[14] = { 0x0, 0x0, (u32)fn_800DCAA4, (u32)fn_803ABC60, (u32)fn_8
 #pragma explicit_zero_data on
 const char lbl_803BA640[24] = "def+IF/TITLE\0logo.dia";
 #pragma explicit_zero_data reset
+
+#pragma push
+#pragma cplusplus off
+s32 lbl_8056FEE8 = 0;
+#pragma pop

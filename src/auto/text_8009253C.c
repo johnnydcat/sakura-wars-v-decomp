@@ -641,3 +641,8 @@ const Init8009 lbl_803B8778[6] = {
     { { { 0, 0, 1, 0x40 }, { 0x10, 0 }, { 0x20, 0 } }, 4 }
 };
 #pragma pop
+
+#pragma push
+#pragma cplusplus off
+void *lbl_8056FE18 = 0;
+#pragma pop

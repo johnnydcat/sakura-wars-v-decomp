@@ -5968,3 +5968,9 @@ extern const s32 lbl_803BA698[5];
 #pragma explicit_zero_data on
 __declspec(section ".rodata") char lbl_803B8E98[0xC0] = "[ERR][Cipher] id %d, index %d invalid\0[ERR][Cipher] id %d invalid\0[ERR][Cipher] save fail. not enough work\0[ERR][Cipher] save data invalid\0[ERR][Cipher] save data changed by illigal access";
 #pragma pop
+
+#pragma push
+#pragma cplusplus off
+s32 lbl_8056FE48 = 0;
+s32 lbl_8056FE4C = 0;
+#pragma pop

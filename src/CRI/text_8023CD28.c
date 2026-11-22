@@ -9544,3 +9544,9 @@ s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 
 /* .rodata 0x803CC7C8: used only by text_8023A20C.c, whose .rodata ends before this file's literals */
 const u8 lbl_803CC7C8[7] = "CRI-MW";
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+s32 lbl_80411EC0[10] = { 0, 1, 3, 7, 15, 31, 63, 127, 255, 0 };
+#pragma pop

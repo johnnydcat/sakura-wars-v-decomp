@@ -419,3 +419,19 @@ void fn_8008ED1C(void) {
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B30E4)(void) = fn_8008ED1C;
 #pragma force_active reset
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+char lbl_8056F368[8] = "loadhsl";
+char lbl_8056F370[8] = "BGMPlay";
+char lbl_8056F378[8] = "BGMStop";
+char lbl_8056F380[8] = "BGMLoad";
+char lbl_8056F388[4] = "\0\0\0";
+char lbl_8056F38C[6] = "BgmId";  /* 0x8056F38C */  /* no declaration in owner */
+s32 lbl_8056F394 = (s32)&lbl_8056F38C;
+char lbl_8056F398[7] = "Volume";  /* 0x8056F398 */  /* no declaration in owner */
+s32 lbl_8056F3A0 = (s32)&lbl_8056F398;
+char lbl_8056F3A4[7] = "Status";  /* 0x8056F3A4 */  /* no declaration in owner */
+s32 lbl_8056F3AC = (s32)&lbl_8056F3A4;
+#pragma pop

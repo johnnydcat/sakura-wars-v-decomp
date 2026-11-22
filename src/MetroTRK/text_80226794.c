@@ -24,3 +24,8 @@ s32 fn_80226794(void *arg0) {
     return 0;
 }
 
+
+#pragma push
+#pragma cplusplus off
+u16 lbl_805700C8 = 0;
+#pragma pop

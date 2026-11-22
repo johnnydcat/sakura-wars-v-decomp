@@ -8067,3 +8067,21 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 s32 lbl_8056FD40 = 0;
 s32 lbl_8056FD44 = 0;
 s32 lbl_8056FD48 = 0;
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+s32 lbl_8056EC78 = 1;
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".rodata") char lbl_803B74D0[232] = 
+    "[Gnk]Buffer for Hyuga Sys : 0x%08x(size:0x%08x)\0"
+    "[Gnk]Buffer for Hyuga Tex : (size:0x%08x)\0"
+    "[Gnk]User Free Area : 0x%08x(size:0x%08x)\0"
+    "[Gnk]Miyako library initialized.\0"
+    "[Gnk][Err]Miyako library init error.\0"
+    "[Gnk]Miyako library released.";
+#pragma pop

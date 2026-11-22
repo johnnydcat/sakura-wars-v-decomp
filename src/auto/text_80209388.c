@@ -3664,3 +3664,55 @@ const char lbl_805749EC[6] = "Trust";  /* 0x805749EC */
 const char lbl_805749F4[7] = "Camera";  /* 0x805749F4 */
 const char lbl_805749FC[6] = "Extra";  /* 0x805749FC */
 
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".rodata") u8 lbl_803C9398[9] = "LipChara";
+__declspec(section ".rodata") u8 lbl_803C93A4[9] = "OnlyLips";
+__declspec(section ".rodata") u8 lbl_803C93B0[10] = "StickLips";
+__declspec(section ".rodata") u8 lbl_803C93BC[11] = "ALipsParam";
+__declspec(section ".rodata") u8 lbl_803C93C8[12] = "ALipsScroll";
+__declspec(section ".rodata") u8 lbl_803C93D4[9] = "LipsFace";
+__declspec(section ".rodata") u8 lbl_803C93E0[9] = "ClrClick";
+__declspec(section ".rodata") u8 lbl_803C93EC[9] = "SetClick";
+__declspec(section ".rodata") u8 lbl_803C93F8[12] = "SetClickPos";
+__declspec(section ".rodata") u8 lbl_803C9404[12] = "GetClickPos";
+__declspec(section ".rodata") u8 lbl_803C9410[14] = "SetClickCount";
+__declspec(section ".rodata") u8 lbl_803C9420[14] = "GetClickCount";
+__declspec(section ".rodata") u8 lbl_803C9430[13] = "SetClickSize";
+__declspec(section ".rodata") u8 lbl_803C9440[9] = "EndClick";
+__declspec(section ".rodata") u8 lbl_803C944C[11] = "SeLoadBank";
+__declspec(section ".rodata") u8 lbl_803C9458[11] = "AdxBgmStop";
+__declspec(section ".rodata") u8 lbl_803C9468[16] = "FuroSubaruBegin";
+__declspec(section ".rodata") u8 lbl_803C9478[18] = "FuroSubaruDestroy";
+__declspec(section ".rodata") u8 lbl_803C948C[14] = "FuroSubaruEnd";
+__declspec(section ".rodata") u8 lbl_803C949C[12] = "Cooperation";
+__declspec(section ".rodata") u8 lbl_803C94A8[11] = "TagMessage";
+__declspec(section ".rodata") u8 lbl_803C94B4[15] = "ReplaceLogName";
+__declspec(section ".rodata") u8 lbl_803C94C4[11] = "LogMessage";
+__declspec(section ".rodata") u8 lbl_803C94D0[12] = "AfterEnding";
+__declspec(section ".rodata") u8 lbl_803C94DC[13] = "AfterLongday";
+__declspec(section ".rodata") u8 lbl_803C94EC[12] = "CameraPlane";
+__declspec(section ".rodata") u8 lbl_803C94F8[14] = "CameraGetRate";
+__declspec(section ".rodata") u8 lbl_803C9508[15] = "CameraGetFocus";
+__declspec(section ".rodata") u8 lbl_803C9518[18] = "CameraGetPosition";
+__declspec(section ".rodata") u8 lbl_803C952C[12] = "CameraBegin";
+__declspec(section ".rodata") u8 lbl_803C9538[10] = "CameraEnd";
+__declspec(section ".rodata") u8 lbl_803C9544[14] = "CameraDisplay";
+__declspec(section ".rodata") u8 lbl_803C9554[19] = "CameraReleasePhoto";
+__declspec(section ".rodata") u8 lbl_803C9568[18] = "CameraFilmToAlbum";
+__declspec(section ".rodata") u8 lbl_803C957C[18] = "CameraAlbumToFilm";
+__declspec(section ".rodata") u8 lbl_803C9590[15] = "CameraSetRange";
+__declspec(section ".rodata") u8 lbl_803C95A0[19] = "CameraSetMoveSpeed";
+__declspec(section ".rodata") u8 lbl_803C95B4[18] = "CameraInsertFront";
+__declspec(section ".rodata") u8 lbl_803C95C8[19] = "CameraGetPositionZ";
+__declspec(section ".rodata") u8 lbl_803C95DC[25] = "CameraTutorialDisablePad";
+__declspec(section ".rodata") u8 lbl_803C95F8[19] = "CameraGetPositionX";
+__declspec(section ".rodata") u8 lbl_803C960C[19] = "CameraGetPositionY";
+__declspec(section ".rodata") u8 lbl_803C9620[11] = "SetupExtra";
+__declspec(section ".rodata") char lbl_803C962C[60] = 
+    "script:label not found\0"
+    "TypeError\0\0"
+    "charaId Out of Range\0\0\0\0\0";
+#pragma pop

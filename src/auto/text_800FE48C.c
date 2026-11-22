@@ -7853,3 +7853,12 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma opt_common_subs reset
 extern f32 lbl_805724C0;
 
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const Vec4 lbl_803BC850 = { -10.0f, 20.0f, -8.0f, 0.0f };
+__declspec(section ".rodata") Vec4i_ED64 lbl_803BC860 = { { 1120403456, 1157234688, -1046478848, 0 } };
+__declspec(section ".rodata") Vec4i_ED64 lbl_803BC870 = { { 0, 49152, 0, 0 } };
+__declspec(section ".rodata") u8 lbl_803BC880[88] = { 91, 83, 76, 71, 93, 91, 84, 104, 105, 110, 107, 93, 32, 83, 116, 97, 114, 116, 32, 71, 97, 114, 97, 110, 32, 76, 101, 102, 116, 65, 114, 109, 50, 32, 67, 117, 115, 116, 111, 109, 32, 49, 46, 0, 91, 83, 76, 71, 93, 91, 84, 104, 105, 110, 107, 93, 32, 69, 110, 100, 32, 71, 97, 114, 97, 110, 32, 76, 101, 102, 116, 65, 114, 109, 50, 32, 67, 117, 115, 116, 111, 109, 32, 49, 46, 0, 0, 0 };
+#pragma pop

@@ -6265,3 +6265,8 @@ void *lbl_803EC1F8[14] = {
 #pragma explicit_zero_data on
 const char lbl_803B9100[24] = "DivCg : Strip Size Over";
 #pragma explicit_zero_data reset
+
+#pragma push
+#pragma cplusplus off
+s32 lbl_8056FE58 = 0;
+#pragma pop

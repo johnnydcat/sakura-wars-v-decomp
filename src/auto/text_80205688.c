@@ -10,10 +10,16 @@ extern void *lbl_8040A794[];
 extern void *lbl_8040A7A0[];
 extern void *lbl_8040A7AC[];
 extern void *lbl_8040A7B8[];
-const char lbl_805748B0[] = "Effect";
-const char lbl_805748B8[] = "id";
-const char lbl_805748BC[] = "pri";
-const char lbl_805748C0[] = "reput";
+#pragma push
+#pragma readonly_strings on
+const char *lbl_8056F568 = "FaceEffect";
+const char *lbl_8056F56C = "Effect";
+const char *lbl_8056F570 = "id";
+const char *lbl_8056F574 = "pri";
+const char *lbl_8056F578 = "reput";
+/* the kinsoku characters (Shift-JIS) */
+const char *lbl_8056F57C = "\201\101\201\102\201\270\201\254\201\111\201\110\201\105\201\144\201\143\201\166\201\133\201\140\201\152.!?\245";
+#pragma pop
 const f32 lbl_805748C8[2] = { 99.0f, 388.0f };
 #pragma push /* the file's pragma state at its start, restored for the initialiser */
 
@@ -567,7 +573,7 @@ M2C_UNK fn_800179FC(void*,const u8*,...);
 M2C_UNK fn_8009429C(void*,s32*);
 extern const u8 lbl_803C92E8[176];
 
-extern s32 lbl_8056F57C;
+extern const char *lbl_8056F57C;
 Pair pair;
 s32 sp20,sp1C,sp18,sp14,sp10,spC,zero;
 s32 flags,spr1,spr,tex,gt,ghsl,size;
@@ -640,7 +646,7 @@ M2C_FIELD(M2C_FIELD(arg0,void**,0xB4),s32*,0x220)=0x40;
 M2C_FIELD(M2C_FIELD(arg0,void**,0xB4),u32*,0x228)|=0x1000;
 M2C_FIELD(M2C_FIELD(arg0,void**,0xB4),s32*,0x21C)=3;
 M2C_FIELD(M2C_FIELD(arg0,void**,0xB4),u32*,0x228)|=0x2000;
-spC=gt;sp10=1;sp14=lbl_8056F57C;sp18=3;sp1C=0xF;
+spC=gt;sp10=1;sp14=(s32)lbl_8056F57C;sp18=3;sp1C=0xF;
 fn_80094BAC(arg0,M2C_FIELD(arg0,void**,0xB4),0x01121000,&sp1C,&sp18,&sp14,&sp10,&spC);
 ghsl=fn_800A8C9C(fn_800AC05C(M2C_FIELD(arg0,void**,0x100)),0x4748534C,fn_800AC080(M2C_FIELD(arg0,void**,0x100)));
 w0=M2C_FIELD(ghsl,u32*,4);
@@ -1294,7 +1300,7 @@ s32 fn_80208E28(void *arg0,s32 arg1) {
  s32 fn_803AD36C(Word*); u64 fn_803AD6E0(Pair*,const void*,s32);
  u64 fn_803AD888(Word*,const void*); u64 fn_803ADAB8(Word*,const void*);
  extern const u8 lbl_803C92E8[176]; extern const s32 lbl_803C92D8[4];
- extern const void *lbl_8056F568; extern const void *lbl_8056F56C; extern const void *lbl_8056F570; extern const void *lbl_8056F574; extern const void *lbl_8056F578;
+ extern const char *lbl_8056F568; extern const char *lbl_8056F56C; extern const char *lbl_8056F570; extern const char *lbl_8056F574; extern const char *lbl_8056F578;
  u32 kind;
  s32 zero;
  void *self;
@@ -1419,3 +1425,22 @@ void fn_80209288(void) {
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B318C)(void) = fn_80209288;
 #pragma force_active reset
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const u16 lbl_803C92BC[14] = { 2007, 2008, 2009, 2010, 2011, 2012, 2501, 2502, 2503, 2504, 2505, 2506, 2507, 2508 };
+const s32 lbl_803C92D8[4] = { -1, 3, 5, 6 };
+const u8 lbl_803C92E8[176] = 
+    "\0"
+    "Face\0"
+    "def+ADV/MESSAGE\0"
+    "ADV_MESSAGE.BFX\0"
+    "Fail Load File\0"
+    "Chunk Error\0"
+    "lipsync not loaded\0"
+    "Meswin not Display\0"
+    "Meswin Lips\0"
+    "Face Effect Id %d invalid\0"
+    "Face Effect Id %d Interal Error\0\0\0";
+#pragma pop

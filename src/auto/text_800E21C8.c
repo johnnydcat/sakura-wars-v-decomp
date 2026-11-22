@@ -6016,3 +6016,8 @@ void fn_800CFB4C(void *arg0);
 #pragma cplusplus reset
 #pragma pop
 extern const s32 lbl_803BA698[5];
+
+#pragma push
+#pragma cplusplus off
+s32 *lbl_8056FEF0 = 0;
+#pragma pop

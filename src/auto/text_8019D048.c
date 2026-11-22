@@ -8541,3 +8541,51 @@ typedef struct { s32 v[4]; } Q4;
 extern "C" void fn_8018F1C8(void *arg0);
 #pragma opt_common_subs reset
 #pragma cplusplus reset
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const char lbl_803C2668[528] = 
+    "[SLG][Mem] Addr: 0x%08x, Size: 0x%08x\0"
+    "[Error][SLG][MemSetting] Cannot allocate fix memory!\0"
+    "[SLG][Mem] Initialized.\0"
+    "[Error][SLG][Mem] Fail in initialization.\0"
+    "[Error][SLG][MemSetting] Cannot allocate memory!\0"
+    "[SLG][Mem] Free area memory pattern.\0"
+    "Total: 0x%08x\0"
+    "  Use: 0x%08x\0"
+    " Free: 0x%08x\n\0"
+    "  Adv: addr=0x%08x, size=0x%08x\0"
+    "  BS1: addr=0x%08x, size=0x%08x\0"
+    "  Map: addr=0x%08x, size=0x%08x\0"
+    "  GDR: addr=0x%08x, size=0x%08x\0"
+    "  NBC: addr=0x%08x, size=0x%08x\0"
+    "  Evt: addr=0x%08x, size=0x%08x\0"
+    "[Error][SLG][Mem] MARS memory is not enough.\0"
+    "\0"
+    "\0"
+    "\0"
+    "\0";
+const char lbl_803C2878[272] = 
+    "[SLG][MesWin] Initialized.\0"
+    "[SLG][MesWin] Kill.\0"
+    "[SLG][MesWin] pGtpaCnk is NULL.\0"
+    "[SLG][MesWin] Error gtpa id.(%d)\0"
+    "[SLG][MesWin] End display wait...\0"
+    "[SLG][MesWin] Set display text.(GtpaId=%d)\0"
+    "[SLG][MesWin] Start display text.(Type=%d, GtpaId=%d)\0"
+    "[SLG][MesWin] End display.\0"
+    "\0";
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+s32 *lbl_8056FF90 = 0;
+void *lbl_8056FF94 = 0;
+s32 lbl_8056FF98 = 0;
+s32 lbl_8056FF9C = 0;
+s32 lbl_8056FFA0 = 0;
+u32 lbl_8056FFA4 = 0;
+u32 lbl_8056FFA8 = 0;
+u32 lbl_8056FFAC = 0;
+s32 lbl_8056FFB0 = 0;
+#pragma pop

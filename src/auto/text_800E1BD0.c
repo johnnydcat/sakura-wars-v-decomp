@@ -6266,3 +6266,8 @@ u8 lbl_803F5AE0[0x14E0] = {
 #include "assets/lbl_803F5AE0.inc"
 };  /* 0x803F5AE0 tpl asset: binary blob */
 #pragma explicit_zero_data reset
+
+#pragma push
+#pragma cplusplus off
+void *lbl_8044AE10[8] = {0};
+#pragma pop

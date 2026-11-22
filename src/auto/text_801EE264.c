@@ -1552,3 +1552,61 @@ void *lbl_80408A00[14] = {
     &fn_803ABC88, &fn_800074F8
 };  /* 0x80408A00 size 0x38 */
 
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".rodata") unsigned char lbl_803C69B8[16] = "AM_EVENT_00.BIN";
+__declspec(section ".rodata") unsigned char lbl_803C69C8[16] = "AM_EVENT_01.BIN";
+__declspec(section ".rodata") unsigned char lbl_803C69D8[16] = "AM_EVENT_02.BIN";
+__declspec(section ".rodata") unsigned char lbl_803C69E8[16] = "AM_EVENT_03.BIN";
+__declspec(section ".rodata") unsigned char lbl_803C69F8[16] = "AM_EVENT_04.BIN";
+__declspec(section ".rodata") unsigned char lbl_803C6A08[16] = "AM_EVENT_05.BIN";
+__declspec(section ".rodata") unsigned char lbl_803C6A18[16] = "AM_EVENT_06.BIN";
+__declspec(section ".rodata") unsigned char lbl_803C6A28[16] = "AM_EVENT_07.BIN";
+__declspec(section ".rodata") unsigned char lbl_803C6A38[16] = "AM_EVENT_08.BIN";
+__declspec(section ".rodata") unsigned char lbl_803C6A48[16] = "AM_EVENT_09.BIN";
+__declspec(section ".rodata") unsigned char lbl_803C6A58[16] = "AM_EVENT_10.BIN";
+__declspec(section ".rodata") unsigned char lbl_803C6A68[16] = "AM_EVENT_11.BIN";
+__declspec(section ".rodata") unsigned char lbl_803C6A78[16] = "AM_EVENT_12.BIN";
+__declspec(section ".rodata") unsigned char lbl_803C6A88[16] = "AM_EVENT_13.BIN";
+__declspec(section ".rodata") unsigned char lbl_803C6A98[16] = "AM_EVENT_14.BIN";
+__declspec(section ".rodata") unsigned char lbl_803C6AA8[16] = "AM_EVENT_15.BIN";
+__declspec(section ".rodata") unsigned char lbl_803C6AB8[16] = "AM_EVENT_16.BIN";
+__declspec(section ".rodata") unsigned char lbl_803C6AC8[16] = "AM_EVENT_17.BIN";
+__declspec(section ".rodata") unsigned char lbl_803C6AD8[16] = "AM_EVENT_18.BIN";
+__declspec(section ".rodata") unsigned char lbl_803C6AE8[16] = "AM_EVENT_19.BIN";
+__declspec(section ".rodata") unsigned char lbl_803C6AF8[16] = "AM_EVENT_20.BIN";
+__declspec(section ".rodata") unsigned char lbl_803C6B08[16] = "AM_EVENT_99.BIN";
+__declspec(section ".rodata") u8 lbl_803C6B18[328] = 
+    "\\\0"
+    "def+ADV/MOVE/EVENT\0"
+    "[AMV] AMEvent Error (_PHASE_LOAD_TAG)\0"
+    "[AMV] EVENT  ...CHUNK ERROR\0"
+    "[AMV] EVENT  GnkHeapAlloc Failed\0"
+    "nArea\0"
+    "nPlace\0"
+    "nStart\0"
+    "nEnd\0"
+    "nPri\0"
+    "nEve\0"
+    "sMod\0"
+    "nTag\0"
+    "nMapType\0"
+    "nBegin\0"
+    "nFinish\0"
+    "sTimeUpModule\0"
+    "nStartPlace\0"
+    "nVersion\0"
+    "nHost\0"
+    "nCompanion\0"
+    "nAreaFlag\0"
+    "bWatch\0"
+    "nEvent\0"
+    "RadioShow\0"
+    "CameraTron\0"
+    "CameraFinish\0"
+    "CameraTheater\0"
+    "nPup\0"
+    "nCon\0\0\0\0\0";
+#pragma pop

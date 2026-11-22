@@ -8321,3 +8321,9 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 /* the file's .sbss, in address order (folded from the data-only unit auto_data/sbss_8056FD40.c) */
 #pragma cplusplus off
 void * lbl_8056FD50 = 0;
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".rodata") const char lbl_803B75B8[5] = "%08x";
+#pragma pop

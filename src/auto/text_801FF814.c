@@ -686,3 +686,14 @@ void fn_802006B8(void) {
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B3180)(void) = (void (*)(void))fn_802006B8;
 #pragma force_active reset
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".rodata") u8 lbl_803C9000[9] = "faceload";
+__declspec(section ".rodata") u8 lbl_803C900C[10] = "facepurge";
+__declspec(section ".rodata") u8 lbl_803C9018[9] = "lipsface";
+const char lbl_803C9024[44] = 
+    "FaceResource\0"
+    "LipsFace not Initialized\0\0\0\0\0\0";
+#pragma pop

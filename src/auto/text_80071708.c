@@ -519,8 +519,8 @@ s32 fn_80071CB4(void *arg0, char *arg1, void **arg2, s32 arg3) {
     void fn_80007508();
     extern char *lbl_8056FC10;
     
-    extern const char lbl_8056EFC4, lbl_8056EFCC, lbl_8056EFD0, lbl_8056EFD4;
-    extern const char lbl_8056EFD8, lbl_8056EFDC, lbl_8056EFE0, lbl_8056EFE4, lbl_8056EFE8;
+    extern const char lbl_8056EFC4[6], lbl_8056EFCC[2], lbl_8056EFD0[2], lbl_8056EFD4[3];
+    extern const char lbl_8056EFD8[4], lbl_8056EFDC[4], lbl_8056EFE0[2], lbl_8056EFE4[2], lbl_8056EFE8[3];
     u8 table[0x280];
     Iter80073 it;
     u8 list[0x14];
@@ -1610,3 +1610,29 @@ void fn_800746D4(void) {
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B3094)(void) = fn_800746D4;
 #pragma force_active reset
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+char lbl_8056EF78[6] = "start";
+char lbl_8056EF80[5] = "stop";
+char lbl_8056EF88[5] = "init";
+char lbl_8056EF90[4] = "set";
+char lbl_8056EF94[5] = "play";
+char lbl_8056EF9C[6] = "clear";
+char lbl_8056EFA4[4] = "\0\0\0";
+char lbl_8056EFA8[8] = "\201i\201j()";  /* Shift-JIS */
+char *lbl_8056EFB0 = (char *)&lbl_8056EFA8;
+char lbl_8056EFB4[5] = "\201\133\201\140";  /* Shift-JIS */
+char *lbl_8056EFBC = (char *)&lbl_8056EFB4;
+__declspec(section ".sdata") const char lbl_8056EFC0 = 0;
+__declspec(section ".sdata") const char lbl_8056EFC4[6] = "<SPD=";
+__declspec(section ".sdata") const char lbl_8056EFCC[2] = "-";
+__declspec(section ".sdata") const char lbl_8056EFD0[2] = ">";
+__declspec(section ".sdata") const char lbl_8056EFD4[3] = "<!";
+__declspec(section ".sdata") const char lbl_8056EFD8[4] = "<*>";
+__declspec(section ".sdata") const char lbl_8056EFDC[4] = "<o>";
+__declspec(section ".sdata") const char lbl_8056EFE0[2] = "@";
+__declspec(section ".sdata") const char lbl_8056EFE4[2] = ":";
+__declspec(section ".sdata") const char lbl_8056EFE8[3] = "//";
+#pragma pop

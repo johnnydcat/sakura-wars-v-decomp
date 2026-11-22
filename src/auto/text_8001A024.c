@@ -8995,3 +8995,8 @@ s32 lbl_8056FD94 = 0;
 s32 lbl_8056FD98 = 0;
 s32 lbl_8056FD9C = 0;
 s32 lbl_8056FDA0 = 0;
+
+#pragma push
+#pragma cplusplus off
+M2C_UNK lbl_8043B9D8[4] = {0};
+#pragma pop

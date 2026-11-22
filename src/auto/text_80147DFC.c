@@ -7748,3 +7748,9 @@ __declspec(section ".rodata") s32 lbl_803BFB08[6][4] = {
 };
 #pragma explicit_zero_data reset
 #pragma cplusplus reset
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+s32 lbl_8056F4D8 = 16777215;
+#pragma pop

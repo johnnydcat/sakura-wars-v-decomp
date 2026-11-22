@@ -10179,3 +10179,9 @@ extern const char lbl_803CC598[5];
 extern const char lbl_803CC5A0[5];
 extern u8 lbl_803CC5A8[0x10];
 extern const s32 lbl_803CC5B8[16];
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".data") s32 lbl_8040C400[2] = { 1, 0 };
+#pragma pop

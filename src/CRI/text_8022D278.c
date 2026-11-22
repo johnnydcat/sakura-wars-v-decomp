@@ -9017,3 +9017,13 @@ extern s32 lbl_8048A02C;
 #pragma fp_contract on
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".rodata") u8 lbl_803CB248[144] = 
+    "E03010901 ADXB_DecodeHeader: \0"
+    "Can not decode this file format.\0"
+    "E07021901 adxsjd_decexec_start: \0"
+    "8 or 4bit WAV file can't playback continuously.";
+#pragma pop

@@ -8410,3 +8410,16 @@ extern s32 lbl_8048A02C;
 #pragma fp_contract on
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const char lbl_803CB330[304] = 
+    "E02080811 adxt_StartAfs: parameter error\0"
+    "E8101202 adxt_StartAfs: can't open \0"
+    "E02080807 adxt_StartFnameRange: parameter error\0"
+    "E02080809 adxt_StartMem2: parameter error\0"
+    "E8101207: can't create sj (adxt_StartMem)\0"
+    "E02080810 adxt_StartMemIdx: parameter error\0"
+    "E8101207: can't create sj (adxt_StartMemIdx)\0\0\0\0\0\0";
+#pragma pop

@@ -6936,3 +6936,9 @@ extern const s32 lbl_803BA698[5];
 #pragma explicit_zero_data on
 const char lbl_803BA658[32] = "def+IF/TITLE\0mainmenu.dia";
 #pragma explicit_zero_data reset
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+s32 lbl_8056F4C0 = 1;
+#pragma pop

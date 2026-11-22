@@ -8353,3 +8353,8 @@ typedef struct { s32 v[4]; } Q4;
 extern "C" void fn_8018F1C8(void *arg0);
 #pragma opt_common_subs reset
 #pragma cplusplus reset
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".rodata") char lbl_803C35E0[55] = "[Error][SLG][Unit] Not found state machine. StateID=%d";
+#pragma pop

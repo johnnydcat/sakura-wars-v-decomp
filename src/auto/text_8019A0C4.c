@@ -6066,3 +6066,21 @@ typedef struct { s32 v[4]; } Q4;
 extern "C" void fn_8018F1C8(void *arg0);
 #pragma opt_common_subs reset
 #pragma cplusplus reset
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const s32 lbl_803C24D0[2][4] = { { 1, 1, 1, 1 }, { 1, 1, 1, 1 } }; /* used by text_8019A698 */
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const char lbl_803C24F0[80] = 
+    "[SLG][EnvCtrl] Initialized.\0"
+    "[Error][SLG][EnvCtrl] Fail in initialization.\0\0\0\0\0\0";
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+struct UpdateObj *lbl_8056FF60 = 0;
+#pragma pop

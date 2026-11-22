@@ -1,26 +1,52 @@
 /* Functions from 0x80200D74 to 0x80202280, a part of text_80200D74.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-/* .sdata2 names that nothing in the game references any more (they follow text_8020088C.c's data) */
+/* the command table: id, handler, name (names <= 8 bytes are .sdata2 literals, longer ones .rodata) */
+void fn_80200D74(s32 arg0);
+void fn_80200DB4(s32 arg0);
+void fn_80200DF4(s32 arg0);
+void fn_80200E34(s32 arg0);
+void fn_80200E74(s32 arg0);
+void fn_80200EB4(s32 arg0);
+void fn_80200EF4(s32 arg0);
+void fn_80200F34(s32 arg0);
+void fn_80200F74(s32 arg0);
+void fn_80200FB4(s32 arg0);
+void fn_80200FF4(s32 arg0);
+void fn_80201034(s32 arg0);
+void fn_80201074(s32 arg0);
+void fn_802010B4(s32 arg0);
+void fn_802010F4(s32 arg0);
+void fn_80201134(s32 arg0);
+void fn_80201174(void *arg0);
+void fn_802011B4(s32 arg0);
+void fn_802011F4(s32 arg0);
+void fn_80201234(s32 arg0);
+typedef struct { u32 id; void (*fn)(s32); const char *name; } Cmd80200D74;
 #pragma push
-#pragma force_active on
-const char lbl_805747A0[8] = "message";
-const char lbl_805747A8[7] = "logwin";
-const char lbl_805747B0[6] = "nlips";
-const char lbl_805747B8[6] = "alips";
-const char lbl_805747C0[8] = "suspend";
-const char lbl_805747C8[7] = "select";
-const char lbl_805747D0[6] = "stick";
-const char lbl_805747D8[6] = "wlips";
-const char lbl_805747E0[6] = "click";
-const char lbl_805747E8[6] = "slips";
-const char lbl_805747F0[5] = "face";
-const char lbl_805747F8[7] = "camera";
-const char lbl_80574800[8] = "cviewer";
-const char lbl_80574808[6] = "sound";
-const char lbl_80574810[6] = "extra";
-const char lbl_80574818[5] = "furo";
-const char lbl_80574820[6] = "ctron";
-const char lbl_80574828[5] = "move";
+#pragma readonly_strings on
+const Cmd80200D74 lbl_803C90D8[20] = {
+    { 0x10000000, fn_80200D74, "message" },
+    { 0x10030000, fn_80200DB4, "logwin" },
+    { 0x10040000, fn_80200DF4, "nlips" },
+    { 0x10050000, fn_80200E34, "alips" },
+    { 0x100B0000, fn_80200E74, "suspend" },
+    { 0x10070000, fn_80200EB4, "select" },
+    { 0x10080000, fn_80200EF4, "stick" },
+    { 0x10060000, fn_80200F34, "wlips" },
+    { 0x100A0000, fn_80200F74, "click" },
+    { 0x100C0000, fn_80200FB4, "slips" },
+    { 0x10020000, fn_80200FF4, "face" },
+    { 0x100D0000, fn_80201034, "cpicture" },
+    { 0x10090000, fn_80201074, "camera" },
+    { 0x100E0000, fn_802010B4, "cviewer" },
+    { 0x100F0000, fn_802010F4, "sound" },
+    { 0x10100000, fn_80201134, "extra" },
+    { 0x10110000, (void (*)(s32))fn_80201174, "trustlog" },
+    { 0x10120000, fn_802011B4, "furo" },
+    { 0x10130000, fn_802011F4, "ctron" },
+    { 0x10140000, fn_80201234, "move" },
+};
+const u16 lbl_803C91C8[20] = { 0x1000, 0x1003, 0x1004, 0x1005, 0x100B, 0x1007, 0x1008, 0x1006, 0x100A, 0x100C, 0x1002, 0x100D, 0x1009, 0x100E, 0x100F, 0x1011, 0x1012, 0x1013, 0x1014, 0x0 };
 #pragma pop
 const u16 lbl_80574830[4] = { 0x1000, 0x1002, 0x0, 0x0 };
 extern const f32 lbl_8057486C, lbl_80574870;
@@ -55,7 +81,7 @@ extern "C" M2C_UNK fn_80094348(s32, s32);
 extern "C" s32 fn_80095D1C(s32);
 #pragma cplusplus reset
 
-extern const char lbl_803C91C8[];
+
 
 #pragma always_inline on
 static inline u32 fn_getFlag8000(void *obj) {
@@ -666,7 +692,7 @@ void *fn_800A6B60(void); void *fn_8000D760(s32); void *fn_800A4098(void*,void*);
  s32 fn_8000A770(s32); void fn_8008D4A8(void*,s32);
 void fn_80372D98(s32); void *fn_8001787C(s32); void *fn_801FE5A8(void*,void*);
 
-extern u8 lbl_803C90D8[],lbl_8040AF38[],lbl_80409B28[];
+extern u8 lbl_8040AF38[],lbl_80409B28[];
 extern s32 lbl_80570040;
 void *manager; void *p; void *scene;
 fn_800177E8(arg0,arg1);
@@ -674,7 +700,7 @@ M2C_FIELD(arg0,void**,0x10)=lbl_8040A1F0;
 M2C_FIELD(arg0,s32*,0x40)=0;
 lbl_80570040=(s32)arg0;
 M2C_FIELD(arg0,s32*,0)=0x54455341;
-fn_800956C0(fn_80095D08(),lbl_803C90D8,20);
+fn_800956C0(fn_80095D08(),(void *)lbl_803C90D8,20);
 manager=fn_800A6B60();
 if(manager) {
 p=fn_8000D760(4); if(p) M2C_FIELD(p,void**,0)=lbl_8040AF38;
@@ -770,7 +796,7 @@ void fn_802020D4(void *arg0) {
     if (!(M2C_FIELD(arg0, volatile u32 *, 4) & 0x8000)) {
         M2C_FIELD(arg0, u32 *, 4) |= 0x8000;
         if (fn_80095D08() != 0) {
-            fn_80095BD4(fn_80095D08(), lbl_803C91C8, 0x13);
+            fn_80095BD4(fn_80095D08(), (const char *)lbl_803C91C8, 0x13);
         }
         fn_8006AADC();
         child = M2C_FIELD(arg0, void **, 0x3C);
@@ -789,7 +815,7 @@ s32 fn_80095D08(void);
 void *child;
 if (M2C_FIELD(arg0, volatile u32 *, 4) & 0x8000) {
 M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
-if (fn_80095D08() != 0) fn_80095C58(fn_80095D08(), lbl_803C91C8, 0x13);
+if (fn_80095D08() != 0) fn_80095C58(fn_80095D08(), (const char *)lbl_803C91C8, 0x13);
 fn_8006AAF0();
 child=M2C_FIELD(arg0, void **, 0x3C);
 if(child != NULL) M2C_FIELD(child,u32*,0x18)&=0xF10F7FFF;
@@ -944,3 +970,8 @@ void fn_802054BC(s32 arg0);
 
 void fn_8020552C(s16 arg0, s32 arg1, s32 arg2);
 
+
+#pragma push
+#pragma cplusplus off
+s32 lbl_80570040 = 0;
+#pragma pop

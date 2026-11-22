@@ -8528,3 +8528,10 @@ typedef struct { s32 v[4]; } Q4;
 extern "C" void fn_8018F1C8(void *arg0);
 #pragma opt_common_subs reset
 #pragma cplusplus reset
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".rodata") char lbl_803C33B8[120] = 
+    "[SLG][FreeCursor] SlgFreeCursor::_createFreeCursor() UINF is not found.\0"
+    "[SLG][FreeCursor] Created free cursor(uId=%d).\0";
+#pragma pop

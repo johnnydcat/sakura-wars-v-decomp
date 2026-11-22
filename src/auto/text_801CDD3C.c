@@ -7498,7 +7498,7 @@ void * fn_801CE0D8(void);
 void * fn_801CE0D8(void);
 #pragma cplusplus reset
 void *fn_801CE0D8(void) {
-    extern u8 lbl_803C4CF8[720];
+    extern u8 lbl_803C4CF8[];
 
     return &lbl_803C4CF8;
 }
@@ -7857,3 +7857,14 @@ typedef struct { s32 v[4]; } Q4;
 extern "C" void fn_8018F1C8(void *arg0);
 #pragma opt_common_subs reset
 #pragma cplusplus reset
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_80573928 = 1.0f;  /* 0x80573928 (+4 pad) */
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".rodata") u8 lbl_803C4CF8[8] = { 0 };
+#pragma pop

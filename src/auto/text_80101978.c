@@ -2768,8 +2768,8 @@ s32 fn_801024F8(s32 arg0, void *arg1);
 s32 fn_801024F8(s32 arg0, void *arg1) {
     M2C_UNK fn_8039E750(void *, void *, void *);
     extern const Vec4 lbl_803BC950;
-    extern const f32 lbl_805725B0;
-    extern const f32 lbl_805725B4;
+    
+    
     Vec4 q;
 
     if (arg1 == NULL) {
@@ -2798,13 +2798,13 @@ s32 fn_801024F8(s32 arg0, void *arg1) {
     case 1009:
     case 1010:
     case 1013:
-        if (M2C_FIELD(arg1, s32 *, 0x184) == 0 || q.z > lbl_805725B0) {
+        if (M2C_FIELD(arg1, s32 *, 0x184) == 0 || q.z > 0.800000012f) {
             return 0x2E4;
         }
-        if (q.x > lbl_805725B0) {
+        if (q.x > 0.800000012f) {
             return 0x2EE;
         }
-        if (q.x < lbl_805725B4) {
+        if (q.x < -0.800000012f) {
             return 0x2F8;
         }
         return 0x316;
@@ -7577,3 +7577,9 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma opt_common_subs reset
 extern f32 lbl_805724C0;
 
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const Vec4 lbl_803BC950 = { 0.0f, 0.0f, 1.0f, 0.0f };
+#pragma pop

@@ -957,3 +957,9 @@ __declspec(section ".ctors") static void (*const lbl_803B31B0)(void) = fn_802A7A
 extern void *lbl_80415DA8[4];
 char lbl_80415DB8[70] = "<< NW4R    - SND \tfinal   build: Jun  9 2009 03:24:56 (0x4302_145) >>";
 #pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+s32 lbl_8056F5C8 = (s32)&lbl_80415DB8;
+#pragma pop

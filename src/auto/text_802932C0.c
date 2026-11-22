@@ -11,3 +11,8 @@ void fn_802932C0(void) {
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B31A0)(void) = (void (*)(void))fn_802932C0;
 #pragma force_active reset
+
+#pragma push
+#pragma cplusplus off
+M2C_UNK *lbl_80570150 = 0;
+#pragma pop

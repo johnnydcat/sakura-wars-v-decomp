@@ -295,3 +295,12 @@ void fn_801FF768(void) {
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B317C)(void) = (void (*)(void))fn_801FF768;
 #pragma force_active reset
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".rodata") char lbl_803C8FC8[56] = 
+    "Extra Already Setup\0"
+    "Extra Setup Fail\0"
+    "Extra Not Setup\0\0\0";
+#pragma pop

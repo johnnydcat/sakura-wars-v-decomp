@@ -1781,3 +1781,8 @@ void *lbl_803EB2E0[14] = {
     &fn_803ABC88, &fn_800074F8
 };
 #pragma pop
+
+#pragma push
+#pragma cplusplus off
+s32 lbl_8056FE30 = 0;
+#pragma pop

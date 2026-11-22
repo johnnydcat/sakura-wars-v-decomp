@@ -7421,3 +7421,9 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma opt_common_subs reset
 extern f32 lbl_805724C0;
 
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const Vec4 lbl_803BC840 = { -879.0f, 640.0f, 896.0f, 0.0f };
+#pragma pop

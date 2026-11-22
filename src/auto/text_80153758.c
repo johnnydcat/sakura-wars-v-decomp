@@ -905,3 +905,16 @@ const f32 lbl_80572FE4 = -6.0f;
 const f32 lbl_80572FE8 = 30.0f;
 #pragma explicit_zero_data reset
 #pragma cplusplus reset
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+s32 lbl_8056F4E0 = -10197916;
+s32 lbl_8056F4E4 = -1;
+s32 lbl_8056F4E8 = -10197916;
+s32 lbl_8056F4EC = -4919041;
+s32 lbl_8056F4F0 = -4919041;
+s32 lbl_8056F4F4 = -4919041;
+s32 lbl_8056F4F8 = -4919041;
+s32 lbl_8056F4FC = -4919041;
+#pragma pop

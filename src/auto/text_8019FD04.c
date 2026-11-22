@@ -13061,3 +13061,19 @@ void fn_801A0470(s32 arg0, s32 arg1) {
 
 #pragma opt_common_subs reset
 #pragma cplusplus reset
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const char lbl_803C2A58[56] = 
+    "[SLG][Root] Initialized.\0"
+    "[SLG][Root] Release.\0"
+    "PAUSE\0"
+    "\0"
+    "\0"
+    "\0";
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+void *lbl_8056FFC8 = 0;
+#pragma pop

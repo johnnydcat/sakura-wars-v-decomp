@@ -12983,3 +12983,7 @@ void *fn_8019FCAC(void *arg0, s32 arg1) {
 
 #pragma opt_common_subs reset
 #pragma cplusplus reset
+#pragma push
+#pragma cplusplus off
+s32 lbl_8056FFC0 = 0;
+#pragma pop

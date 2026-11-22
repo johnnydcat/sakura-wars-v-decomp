@@ -760,10 +760,10 @@ void InitializeProgramEndTrap(void) {
     M2C_UNK DCFlushRange(void *, M2C_UNK);
     M2C_UNK ICInvalidateRange(void *, M2C_UNK);
     M2C_UNK fn_80224EF0(void *, const void *, M2C_UNK);
-    extern const u8 lbl_80574F70[8];
+    static const u32 EndofProgramInstruction = 'END';
     u8 *p = (u8 *) PPCHalt;
 
-    fn_80224EF0(p + 4, lbl_80574F70, 4);
+    fn_80224EF0(p + 4, (u8 *) &EndofProgramInstruction, 4);
     ICInvalidateRange(p + 4, 4);
     DCFlushRange(p + 4, 4);
 }
@@ -1097,3 +1097,8 @@ void fn_802298A8(s32 *arg0, s32 *arg1);
 void fn_80229938(s8 arg0);
 
 u8 fn_80229940(void);
+
+#pragma push
+#pragma cplusplus off
+u8 TRK_Use_BBA = 0;
+#pragma pop

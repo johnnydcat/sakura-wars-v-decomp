@@ -8821,3 +8821,20 @@ extern s32 lbl_8048A02C;
 #pragma fp_contract on
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".rodata") u8 lbl_803D2730[50] = "\nCRI SUD/WII Ver.0.05 Build:Oct 28 2009 11:38:06\n";
+__declspec(section ".rodata") s8 lbl_803D2764[36] = 
+    "<SUDPS_>\0"
+    "<%06X>\0"
+    "02\0"
+    "\n\0"
+    "D\0"
+    "C\0"
+    "I\0"
+    "P\0"
+    "A\0"
+    "<\0\0\0";
+#pragma pop

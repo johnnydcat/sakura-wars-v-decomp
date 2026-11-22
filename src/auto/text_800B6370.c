@@ -6490,3 +6490,8 @@ const u8 lbl_803B94B0[16] = {
 const char lbl_803B94C0[16] = "\xFF\xFF\xFF\xFF\xFF\xFF\xFF\xFF\xFF\xFF\xFF\xFF\xFF\xFF\xFF\xFF";
 const char lbl_803B94D0[48] = "Parts num Full\0GnuPartsManager not Exist";
 #pragma explicit_zero_data reset
+
+#pragma push
+#pragma cplusplus off
+s32 lbl_8056FE70 = 0;
+#pragma pop

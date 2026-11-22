@@ -8412,14 +8412,14 @@ extern unsigned char lbl_803C4AB0[];
 extern unsigned char lbl_803C4AC8[];
 extern unsigned char lbl_803C4AD8[];
 extern unsigned char lbl_803C4AF0[];
-extern unsigned char lbl_80573900[];
-extern unsigned char lbl_80573904[];
-extern unsigned char lbl_80573908[];
-extern unsigned char lbl_8057390C[];
-extern unsigned char lbl_80573910[];
-extern unsigned char lbl_80573914[];
-extern unsigned char lbl_80573918[];
-extern unsigned char lbl_8057391C[];
+extern const char lbl_80573900[];
+extern const char lbl_80573904[];
+extern const char lbl_80573908[];
+extern const char lbl_8057390C[];
+extern const char lbl_80573910[];
+extern const char lbl_80573914[];
+extern const char lbl_80573918[];
+extern const char lbl_8057391C[];
 void *lbl_80407188[14] = {
     0, 0, &fn_801CCF5C, &fn_803ABC60,
     &fn_803ABC64, &fn_801CCB74, &fn_803ABC6C, &fn_803ABC70,
@@ -8430,9 +8430,9 @@ void *lbl_804071C0[6] = {
     0, 0, &lbl_803C4AB0, &lbl_803C4AC8,
     &lbl_803C4AD8, &lbl_803C4AF0
 };  /* 0x804071C0 size 0x18 */
-void *lbl_804071D8[8] = {
-    &lbl_80573900, &lbl_80573904, &lbl_80573908, &lbl_8057390C,
-    &lbl_80573910, &lbl_80573914, &lbl_80573918, &lbl_8057391C
+const char *lbl_804071D8[8] = {
+    lbl_80573900, lbl_80573904, lbl_80573908, lbl_8057390C,
+    lbl_80573910, lbl_80573914, lbl_80573918, lbl_8057391C
 };  /* 0x804071D8 size 0x20 */
 void *lbl_804071F8[4] = {
     0, 0, &fn_801CD74C, 0
@@ -9542,3 +9542,145 @@ typedef struct { s32 v[4]; } Q4;
 extern "C" void fn_8018F1C8(void *arg0);
 #pragma opt_common_subs reset
 #pragma cplusplus reset
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_805738B8 = 0.5f;  /* 0x805738B8 */
+__declspec(section ".sdata2") f32 lbl_805738BC = 0.0f;  /* 0x805738BC */
+__declspec(section ".sdata2") f32 lbl_805738C0 = 1.0f;  /* 0x805738C0 */
+__declspec(section ".sdata2") f32 lbl_805738C4 = 10430.3779f;  /* 0x805738C4 */
+__declspec(section ".sdata2") f32 lbl_805738C8 = -1.0f;  /* 0x805738C8 */
+__declspec(section ".sdata2") f32 lbl_805738CC = 10000.0f;  /* 0x805738CC */
+__declspec(section ".sdata2") f32 lbl_805738D0 = -10000.0f;  /* 0x805738D0 */
+__declspec(section ".sdata2") f32 lbl_805738D4 = 0.00100000005f;  /* 0x805738D4 */
+__declspec(section ".sdata2") f32 lbl_805738D8 = 0.850000024f;  /* 0x805738D8 */
+__declspec(section ".sdata2") f32 lbl_805738DC = 2.0f;  /* 0x805738DC */
+__declspec(section ".sdata2") f32 lbl_805738E0 = 50.0f;  /* 0x805738E0 */
+__declspec(section ".sdata2") f32 lbl_805738E4 = -1000.0f;  /* 0x805738E4 */
+__declspec(section ".sdata2") f32 lbl_805738E8 = 1000.0f;  /* 0x805738E8 (+4 pad) */
+const u32 lbl_805738F0 __attribute__((aligned(8))) = 0;  /* 0x805738F0: colour constants used by other files */
+const u32 lbl_805738F4 = 0xFFFFFFFF;  /* 0x805738F4 */
+const u32 lbl_805738F8[2] = { 0xFF000000, 0 };  /* 0x805738F8 */
+const char lbl_80573900[1] = "";  /* 0x80573900 */
+const char lbl_80573904[3] = "tg";  /* 0x80573904 */
+const char lbl_80573908[3] = "jm";  /* 0x80573908 */
+const char lbl_8057390C[3] = "sg";  /* 0x8057390C */
+const char lbl_80573910[3] = "rk";  /* 0x80573910 */
+const char lbl_80573914[3] = "da";  /* 0x80573914 */
+const char lbl_80573918[3] = "sb";  /* 0x80573918 */
+const char lbl_8057391C[3] = "rc";  /* 0x8057391C */
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const u32 lbl_803C4918[4] = {
+    0, 0, 0, 0
+};  /* 0x803C4918 size 0x10 */  /* no declaration in owner */
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const struct Quat lbl_803C4928 = { { 0, 1065353216, 0, 0 } };
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const u32 lbl_803C4938[4] = {
+    0, 0, 0x3F800000, 0
+};  /* 0x803C4938 size 0x10 */  /* no declaration in owner */
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const u32 lbl_803C4948[4] = {
+    0, 0, 0, 0
+};  /* 0x803C4948 size 0x10 */  /* no declaration in owner */
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const u32 lbl_803C4958[4] = {
+    0x3F800000, 0x3F800000, 0x3F800000, 0x3F800000
+};  /* 0x803C4958 size 0x10 */  /* no declaration in owner */
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const u32 lbl_803C4968[4] = {
+    0, 0, 0, 0x3F800000
+};  /* 0x803C4968 size 0x10 */  /* no declaration in owner */
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".rodata") char lbl_803C4978[312] = 
+    "[SLG][File] Read start: dir=%s, file=%s, id=%d.\0"
+    "[Error][SLG][File] Failed reading start: dir=%s, file=%s.\0"
+    "[SLG][File] Retry read size request: id=%d.\0"
+    "[Error][SLG][File] file size is over limit.\0"
+    "[SLG][File] Retry alloc buffer: id=%d.\0"
+    "[SLG][File] Retry read file request: id=%d.\0"
+    "[SLG][File] Read end: id=%d.\0\0\0\0\0\0";
+__declspec(section ".rodata") unsigned char lbl_803C4AB0[17] = "slg_protects.arm";
+__declspec(section ".rodata") unsigned char lbl_803C4AC8[16] = "slg_tactics.arm";
+__declspec(section ".rodata") unsigned char lbl_803C4AD8[23] = "slg_tactics_effect.arm";
+__declspec(section ".rodata") unsigned char lbl_803C4AF0[15] = "slg_helpme.arm";
+const char lbl_803C4B00[12] = "sabhelp.adx";  /* 0x803C4B00 */  /* no declaration in owner */
+const char lbl_803C4B0C[332] = 
+    "%s/S%02d\0"
+    "def+SLG\0"
+    "%s/S%02d/E\0"
+    "slg_bs1_%02d.bs1\0"
+    "slg_map_%02d_%02d.g3r\0"
+    "slg_map_%02d_%02d.g3n\0"
+    "slg_garden_%02d_%02d.gdr\0"
+    "slg_garden_%02d_%02d.gdn\0"
+    "slg_garden_%02d_%02d.gde\0"
+    "%s.urs\0"
+    "slg_infomation_%02d.arm\0"
+    "slg_situation_%02d_%02d.arm\0"
+    "slg_small_nc_%02d_%02d.arm\0"
+    "sabcom%d.adx\0"
+    "slg_st_%s_static.urs\0"
+    "slg_st_%s_fy_static.urs\0"
+    "slg_st_%s_f_static.urs\0";
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const char lbl_803C4C58[160] = 
+    "[Error}[SLG][GameInfo] Not found same symbol: %s\0"
+    "(%f,%f,%f,%f)\0"
+    "(0x%x,0x%x,0x%x,0x%x)\0"
+    "(%f,%f,%f)\0"
+    "((%f,%f,%f),%f)\0"
+    "((%f,%f,%f), (%f,%f,%f),%f)\0"
+    "((%f,%f,%f), %f)\0\0\0";
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+s32 lbl_80570018 = 0;
+void *lbl_8057001C = 0;
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+char lbl_8044B538[256] = {0};
+char lbl_8044B638[256] = {0};
+char lbl_8044B738[256] = {0};
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+s32 lbl_8056F528 = (s32)&lbl_803C4B00;
+#pragma pop

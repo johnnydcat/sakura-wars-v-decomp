@@ -1303,3 +1303,18 @@ void fn_801FE4FC(void) {
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B3174)(void) = (void (*)(void))fn_801FE4FC;
 #pragma force_active reset
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const s32 lbl_803C8D28[10] = { 0, 0, 1, 2, 3, 4, 5, 8, 7, 6 };
+const char lbl_803C8D50[136] = 
+    "def+ADV\0"
+    "ADV_CLICK.BFX\0"
+    "Click Shape %d invalid\0"
+    "Click CellId %d not Found\0"
+    "Collision Full\0"
+    "Collision %d not Found\0"
+    "Info\0"
+    "FAIL INIT CURSOR\0\0\0\0\0";
+#pragma pop

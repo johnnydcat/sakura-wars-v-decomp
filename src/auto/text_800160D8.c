@@ -8504,3 +8504,24 @@ void *lbl_803DFD90[14] = {
     &fn_803ABC88, &fn_800074F8
 };
 #pragma pop
+
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const char lbl_803B7400[184] = 
+    "Main Heap\0"
+    "Task Heap\0"
+    "Effect Heap\0"
+    "Read Buffer\0"
+    "------------------------\0"
+    "%04d.%s\0"
+    "%s\0"
+    "L\0"
+    "R\0"
+    "AREA[%s] TV[%s]\0"
+    ">\0"
+    "%2d/%2d\0"
+    "[Gnk]Assist permanence initial start.\0"
+    "[Gnk]Assist permanence initialized.";
+#pragma pop

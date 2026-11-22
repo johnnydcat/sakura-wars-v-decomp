@@ -2581,3 +2581,21 @@ extern void *lbl_8056EBC0;
 void fn_8000B590(void);
 
 
+
+#pragma push
+#pragma cplusplus off
+s32 lbl_8043A180[18] = {0};
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const ChoiceList083A4 lbl_803B3220 = { { 2, 3, 4, 5, 6 } };
+const IdPair lbl_803B3238[4] = { { 0, 0 }, { 1, 1 }, { 2, 2 }, { -1, 0 } };
+const IdPair lbl_803B3258[4] = { { 0, 0 }, { 1, 1 }, { 2, 2 }, { -1, 0 } };
+const IdPair lbl_803B3278[10] = { { 0, 0 }, { 1, 1 }, { 3, 2 }, { 4, 3 }, { 5, 4 }, { 6, 5 }, { 7, 6 }, { 8, 7 }, { 2, 8 }, { -1, 0 } };
+const f32 lbl_803B32C8[3] = { 4.0f, 2.0f, 0.0f };
+const f32 lbl_803B32D4[3][3] = { { 80.0f, 60.0f, 40.0f }, { 80.0f, 60.0f, 40.0f }, { 120.0f, 100.0f, 80.0f } };
+const IdEntry lbl_803B32F8[9] = { { 0, 1, 1 }, { 1, 2, 2 }, { 2, 3, 3 }, { 3, 4, 4 }, { 4, 5, 5 }, { 5, 6, 6 }, { 6, 7, 7 }, { 7, 8, 8 }, { 8, 9, 9 } };
+const u64 lbl_803B3368[39] = { 0x1000ULL, 0x0ULL, 0x2000ULL, 0x2800ULL, 0x402800ULL, 0x402C00ULL, 0x402400ULL, 0xC02400ULL, 0x402400ULL, 0xC02400ULL, 0x802400ULL, 0x802000ULL, 0x2000ULL, 0x0ULL, 0x1ULL, 0x0ULL, 0x8ULL, 0x0ULL, 0x2ULL, 0x0ULL, 0x100000ULL, 0x0ULL, 0x80ULL, 0x0ULL, 0x100ULL, 0x0ULL, 0x1ULL, 0x0ULL, 0x8ULL, 0x0ULL, 0x2ULL, 0x0ULL, 0x100000ULL, 0x0ULL, 0x80ULL, 0x0ULL, 0x100ULL, 0x0ULL, 0x200000ULL };
+#pragma pop

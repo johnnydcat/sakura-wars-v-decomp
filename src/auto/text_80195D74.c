@@ -5967,3 +5967,12 @@ typedef struct { s32 v[4]; } Q4;
 extern "C" void fn_8018F1C8(void *arg0);
 #pragma opt_common_subs reset
 #pragma cplusplus reset
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_80573470 = 0.0f;  /* 0x80573470 */
+const f32 lbl_80573474 = 0.333333343f;  /* 0x80573474 */
+const f32 lbl_80573478 = 0.5f;  /* 0x80573478 */
+const f32 lbl_8057347C = 0.666666687f;  /* 0x8057347C */
+const f32 lbl_80573480 = 50.0f;  /* 0x80573480 (+4 pad) */
+#pragma pop

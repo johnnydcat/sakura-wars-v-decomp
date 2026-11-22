@@ -6840,3 +6840,16 @@ void *lbl_803EC830[4] = {
 const char lbl_803B96E8[32] = "Fail File Read\0" "Fail Melt";
 const char lbl_803B9708[64] = "Movie Full\0Vib Chunk not set\0VibStream\0movieId\0" "Frame\0Text";
 #pragma explicit_zero_data reset
+
+#pragma push
+#pragma cplusplus off
+s32 *lbl_8056FE80 = 0;
+s32 lbl_8056FE84 = 0;
+s32 lbl_8056FE88 = 0;
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+u8 lbl_8056F4B0[8] = { 0, 0, 255, 255, 255, 255, 0, 0 };
+#pragma pop

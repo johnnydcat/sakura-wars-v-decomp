@@ -2944,7 +2944,6 @@ void * fn_8037D63C(s32 arg0,s32 size,s32 tag);
 void * fn_8037D63C(s32 arg0,s32 size,s32 tag);
 #pragma cplusplus reset
 void *fn_8037D63C(s32 arg0,s32 size,s32 tag){
- extern u8 lbl_80485A49[];
  u8 *heap=fn_8037D4C8((s32*)arg0,tag); u8 *block,*alloc,*next; u8 **link; u8 *freeNext; u8 **freeLink; u32 rem;
  if(!heap)goto fail;
 {
@@ -2965,7 +2964,7 @@ if(!block){fail:return NULL;}
  M2C_FIELD(heap,u8**,0x1C)=block;M2C_FIELD(block,u8**,8)=NULL;
  M2C_FIELD(heap,u32*,0x24)++;M2C_FIELD(heap,u32*,0x28)--;
  }else{
- M2C_FIELD(alloc,u32*,4)=tag;M2C_FIELD(alloc,u32*,0)=(u32)lbl_80485A49;M2C_FIELD(alloc,u8**,0x18)=heap;
+ M2C_FIELD(alloc,u32*,4)=tag;M2C_FIELD(alloc,u32*,0)=0x80485A49;M2C_FIELD(alloc,u8**,0x18)=heap;
  M2C_FIELD(alloc,u64*,0x20)=M2C_FIELD(heap,u64*,0x30)++;
  M2C_FIELD(alloc,u32*,0x28)=0;M2C_FIELD(alloc,u32*,0x2C)=0;
  M2C_FIELD(alloc,u32*,0x1C)=(u32)(block+M2C_FIELD(block,u32*,0x1C)+0x30)-(u32)(alloc+0x30);

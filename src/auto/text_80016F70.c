@@ -8047,3 +8047,15 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 #pragma pop
 
 
+
+#pragma push
+#pragma cplusplus off
+Pad80016F70 *lbl_8043B948[4] = {0};
+u8 lbl_8043B958[128] = {0};
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".rodata") char lbl_803B74B8[20] = "[Gnk]Main loop end.";
+#pragma pop

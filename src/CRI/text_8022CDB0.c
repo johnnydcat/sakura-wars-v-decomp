@@ -8171,3 +8171,17 @@ extern s32 lbl_8048A02C;
 #pragma fp_contract on
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".rodata") u8 lbl_803CAFA0[88] = 
+    "\nADXT/WII Ver.10.94 Build:Oct 28 2009 21:11:20\n\0"
+    "Append: MW4302 WII30Jul2008Patch04\n\0\0\0\0";
+__declspec(section ".rodata") u8 lbl_803CAFF8[168] = 
+    "adxt_exec_tsvr\0"
+    "adxt_exec_fssvr\0"
+    "adxt_exec_main_thrd\0"
+    "E2006100201: ADXT_Finish function has been executed before initialization.\0"
+    "E2005041230: ADXT handle is still active.";
+#pragma pop

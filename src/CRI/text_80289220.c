@@ -7497,7 +7497,8 @@ void * fn_80289220(void);
 #pragma cplusplus reset
 void *fn_80289220(void) {
     extern char lbl_803D2788[];
-    extern char lbl_804155C8[];
+    extern char;
+extern void *lbl_804155C8[];
     extern void *lbl_805700E8;
     lbl_805700E8 = lbl_803D2788;
     return lbl_804155C8;
@@ -7507,7 +7508,8 @@ void *fn_80289220(void) {
 void * fn_80289238(void);
 #pragma cplusplus reset
 void *fn_80289238(void) {
-    extern u8 lbl_80415630[720];
+    extern u8;
+extern void *lbl_80415630[];
 
     return &lbl_80415630;
 }
@@ -8850,4 +8852,25 @@ extern s32 lbl_8048A02C;
 #pragma fp_relaxed on
 #pragma fp_contract on
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".data") void *lbl_804155C8[26] = { &fn_80289244, &fn_80289248, &fn_8028924C, 0, &fn_80289250, &fn_80289254, &fn_80289258, &fn_8028929C, &fn_802892A0, 0, &fn_802892A4, &fn_802892A8, &fn_80289300, 0, &fn_80289304, &fn_80289308, &fn_80289334, &fn_80289338, &fn_80289340, 0, 0, 0, 0, &fn_80289344, &fn_80289348, 0 };
+__declspec(section ".data") void *lbl_80415630[26] = { 0, &fn_80289248, &fn_8028924C, 0, &fn_80289250, &fn_80289254, &fn_80289258, &fn_8028929C, &fn_802892A0, 0, &fn_802892A4, &fn_802892A8, &fn_80289300, 0, &fn_80289304, &fn_80289308, &fn_80289334, &fn_80289338, &fn_80289340, 0, 0, 0, 0, &fn_80289344, &fn_80289348, 0 };
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".rodata") char lbl_803D2788[84] = 
+    "\nROCI/WII Ver.1.17 Build:Oct 28 2009 21:12:26\n\0"
+    "Append: MW4302 WII30Jul2008Patch04\n\0";
+__declspec(section ".rodata") u8 lbl_803D27DC[5] = "ROFS";
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+void *lbl_805700E8 = 0;
 #pragma pop

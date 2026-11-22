@@ -1822,3 +1822,8 @@ const f32 lbl_80573154 = 0.0f;
 const char lbl_803C0808[128] = "[Slg] SlgArmsSmallNCCreateInst() There is no small nc material.(name=%s)\000[Error][SLG][SmallNC] Failed sprite resource load.";
 #pragma explicit_zero_data reset
 #pragma cplusplus reset
+
+#pragma push
+#pragma cplusplus off
+void *lbl_8056FF28 = 0;
+#pragma pop

@@ -2,8 +2,10 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 
+/* nw4r::snd::detail::BasicSound::typeInfo (its constructor below is this file's static initialiser) */
+s32 lbl_80570178;
+
 void fn_80299FC0(void) {
-    extern s32 lbl_80570178;
     lbl_80570178 = 0;
 }
 

@@ -784,7 +784,8 @@ extern "C" void fn_80270314(void *, s32, s32, void *);
 extern "C" void fn_8026C190(void *, const void *, u32);
 #pragma cplusplus reset
 typedef struct CriInfo72 { s32 words[18]; } CriInfo72;
-extern u8 lbl_80411FB8[], lbl_803CDBE8[];
+extern u8 lbl_803CDBE8[];
+extern void *lbl_80411FB8[];
 extern const u8 lbl_803D1110[128];
 extern u8 lbl_80471F18[];
 extern const u8 lbl_803D1498[], lbl_803D14F0[];
@@ -4676,7 +4677,7 @@ p+=0x24;count++;
 if(count==32) return 0;
 result=lbl_8045B598+count*0x24;
 M2C_FIELD(result,s32 *,4)=1;
-M2C_FIELD(result,u8 **,0)=lbl_80411FB8;
+M2C_FIELD(result,u8 **,0)=((u8 *)lbl_80411FB8);
 M2C_FIELD(result,s32 *,0x14)=arg0;
 M2C_FIELD(result,s32 *,0x18)=arg1;
 M2C_FIELD(result,u8 **,8)=lbl_803CDBE8;
@@ -11307,3 +11308,9 @@ s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 /* .rodata of this file (0x803CDBE8-0x803CDD48), in ROM order; after the code so that the functions see only their extern declarations */
 __declspec(section ".rodata") u8 lbl_803CDBE8[16] = { 0xdd, 0x9e, 0xee, 0x41, 0x16, 0x79, 0x11, 0xd2, 0x93, 0x6c, 0, 0x60, 8, 0x94, 0x48, 0xbc };
 __declspec(section ".rodata") u8 lbl_803CDBF8[0x150] = "SJMEM Error\0 : NULL pointer is passed.\0E2004090237\0 : Specified handle is invalid.\0E2004090238\0E2004090231\0E2004090232\0E2004090233\0E2004090234\0E2004090235\0E2004090236\0E2004090239\0E2004090240\0E2004090241\0E2004090242\0E2004090243\0E2004090244\0E2004090245\0E2004090246\0E2004090247\0E2004090248\0E2004090249\0E2004090250\0E2004090251\0E2004090252\0";
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".data") void *lbl_80411FB8[12] = { 0, 0, 0, &fn_80241B54, &fn_80241C20, &fn_80241DB8, &fn_80241F88, &fn_80242278, &fn_80242124, &fn_80241E7C, &fn_8024245C, &fn_80241CE4 };
+#pragma pop
