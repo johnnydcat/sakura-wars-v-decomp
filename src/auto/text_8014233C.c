@@ -3,10 +3,16 @@
 #include "cls/Obj803DFE00.h"
 #include "cls/S80142D30.h"
 /* structs of this unit (struct conversion, hgen) */
+/* T_S_SelValue8013AC4C_8014233C_21C: what S_SelValue8013AC4C_8014233C.f21C points to (struct conversion, step 5) */
+#define T_S_SelValue8013AC4C_8014233C_21C_MEMBERS \
+    u8 p0[0x18]; \
+    void *f18; \
+    void *f1C;
+typedef struct T_S_SelValue8013AC4C_8014233C_21C { T_S_SelValue8013AC4C_8014233C_21C_MEMBERS } T_S_SelValue8013AC4C_8014233C_21C;
 /* S_SelValue8013AC4C_8014233C: first parameter of SelValue8013AC4C */
 #define S_SelValue8013AC4C_8014233C_MEMBERS \
     u8 p0[0x21C]; \
-    void *f21C;
+    struct T_S_SelValue8013AC4C_8014233C_21C *f21C;
 typedef struct S_SelValue8013AC4C_8014233C { S_SelValue8013AC4C_8014233C_MEMBERS } S_SelValue8013AC4C_8014233C;
 /* S80142588: first parameter of fn_80142588 */
 #define S80142588_MEMBERS \
@@ -141,13 +147,13 @@ M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8014233C *owner, s32 id, s32 variant) {
     void *entry;
     u32 index;
-    void *table;
+    T_S_SelValue8013AC4C_8014233C_21C *table;
 
     if (owner->f21C == NULL) return 0;
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
-    if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) entry = NULL;
-    else entry = (u8 *)M2C_FIELD(table, void **, 0x1C) + index * 12;
+    if (index >= M2C_FIELD(table->f18, u32 *, 8)) entry = NULL;
+    else entry = (u8 *)table->f1C + index * 12;
     if (entry == NULL) return 0;
     if (variant != 0) {
         if (M2C_FIELD(entry, u8 *, 9) <= 1) return 0;
@@ -215,13 +221,13 @@ void *fn_801423C4(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_8014242C(void *arg0) {
+void fn_8014242C(Obj804011B0 *arg0) {
     M2C_UNK fn_8000ECA8(void *, ...);
     void fn_801424EC(Obj804011B0 *);
 
     fn_801424EC(arg0);
     fn_8000ECA8("[SLG][Grid] Release.");
-    M2C_FIELD(arg0, s32 *, 0x18) |= 0x80000000;
+    arg0->f18 |= 0x80000000;
 }
 
 #pragma cplusplus on
@@ -259,7 +265,7 @@ void fn_801424EC(Obj804011B0 *arg0) {
         arg0->f4C = 0;
     }
     arg0->f48 = 0;
-    M2C_FIELD(arg0, s32 *, 4) &= 0x9FFFFFFF;
+    arg0->f4 &= 0x9FFFFFFF;
 }
 
 #pragma push
@@ -433,7 +439,7 @@ void fn_80142AF8(S801428B4 *arg0, void *arg1, s16 arg2, s32 arg3, s32 arg4) {
  f32 scale;
  index=fn_80142D30(arg0,arg2,arg3);
  if(index<0 || index>=arg0->f48) entry=NULL;
- else entry=(u8*)M2C_FIELD(arg0,void**,0x4C)+index*16;
+ else entry=(u8*)(void*)arg0->f4C+index*16;
  if(entry) {
  if(arg0->f7C==0) {
  z=arg0->f74*fn_80381560(arg3)+arg0->f6C;
@@ -573,7 +579,7 @@ u8 *p;
 s32 i;
 s32 count;
 count = ((Obj804011B0 *)arg0)->f48;
-p = M2C_FIELD(arg0,u8 **,0x4C);
+p = (u8 *)((Obj804011B0 *)arg0)->f4C;
 for(i=0;i<count;i++,p+=0x10) {
 M2C_FIELD(p,u32 *,4) &= ~0xC0000;
 }
@@ -849,7 +855,7 @@ void fn_80143EE0(S801428B4 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s16 ar
 void fn_80143FE0(Obj804011B0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 i;
     s32 count = arg0->f48;
-    u8 *entry = M2C_FIELD(arg0, u8 **, 0x4C);
+    u8 *entry = (u8 *)arg0->f4C;
 
     for (i = 0; i < count; i++) {
         if (arg2 == M2C_FIELD(entry, s16 *, 0xC)) {
@@ -866,7 +872,7 @@ void fn_80143FE0(Obj804011B0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 void fn_80144038(Obj804011B0 *arg0) {
     s32 i;
     s32 count = arg0->f48;
-    u8 *p = M2C_FIELD(arg0, u8 **, 0x4C);
+    u8 *p = (u8 *)arg0->f4C;
     for (i = 0; i < count; i++, p += 0x10) {
         M2C_FIELD(p, u32 *, 4) &= 0xFFFFF;
         M2C_FIELD(p, u16 *, 0xE) = 0;
@@ -878,7 +884,7 @@ s32 fn_80144150(Obj804011B0 *arg0) {
     s32 fn_80144264(s32, void *);
     s32 var_r3;
 
-    if (!(M2C_FIELD(arg0, s32 *, 4) & 0x20000000)) {
+    if (!((s32)arg0->f4 & 0x20000000)) {
         return 1;
     }
     var_r3 = ((s32 (*)(s32)) fn_801443A0)(0x186A68);
@@ -894,7 +900,7 @@ s32 fn_80144150(Obj804011B0 *arg0) {
 
 #pragma cplusplus on
 extern "C" void fn_801441C0(S801441C0 *arg0) {
-    DelObj0 *child = M2C_FIELD(arg0, DelObj0 **, 0x50);
+    DelObj0 *child = (DelObj0 *)arg0->f50;
 
     if (child != NULL && (M2C_FIELD(child, s32 *, 0x18) & 0x08000000)) {
         if (child != NULL) {

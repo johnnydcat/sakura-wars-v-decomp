@@ -3,8 +3,17 @@
 /* structs of this unit (struct conversion, hgen) */
 /* S_LoadVec3_8005A324_8005A1D0: first parameter of LoadVec3_8005A324 */
 #define S_LoadVec3_8005A324_8005A1D0_MEMBERS \
-    s32 f0;
+    s32 f0; \
+    u8 p4[0x28]; \
+    f32 *f2C;
 typedef struct S_LoadVec3_8005A324_8005A1D0 { S_LoadVec3_8005A324_8005A1D0_MEMBERS } S_LoadVec3_8005A324_8005A1D0;
+/* T_Obj803E6C78_2C: what Obj803E6C78.f2C points to (struct conversion, step 5) */
+#define T_Obj803E6C78_2C_MEMBERS \
+    u8 p0[0xC]; \
+    u32 fC; \
+    u32 f10; \
+    u32 f14;
+typedef struct T_Obj803E6C78_2C { T_Obj803E6C78_2C_MEMBERS } T_Obj803E6C78_2C;
 /* Obj803E6C78: vtable lbl_803E6C78 (auto/text_8005A1D0.c); ctor/dtor fn_8005A1D0; alloc size 0x50 */
 #define Obj803E6C78_MEMBERS \
     u32 f0; \
@@ -14,7 +23,7 @@ typedef struct S_LoadVec3_8005A324_8005A1D0 { S_LoadVec3_8005A324_8005A1D0_MEMBE
     u8 p10[0x4]; \
     s32 f14; \
     u8 p18[0x14]; \
-    void *f2C; \
+    struct T_Obj803E6C78_2C *f2C; \
     f32 f30; \
     f32 f34; \
     f32 f38; \
@@ -130,7 +139,7 @@ static f32 fn_80059F90(f32 arg0) {
 M2C_UNK fn_8005A1D0(Obj803E6C78 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *fn_80022978();
 
-    void *obj;
+    T_Obj803E6C78_2C *obj;
     u32 raw;
     u32 type;
     f32 f0;
@@ -145,12 +154,12 @@ M2C_UNK fn_8005A1D0(Obj803E6C78 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     arg0->f30 = f1;
     arg0->f3C = f0;
     obj = arg0->f2C;
-    raw = M2C_FIELD(obj, u32 *, 0x10);
+    raw = obj->f10;
     type = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
     switch (type) {
     case 5:
     case 6:
-        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) | 1);
+        arg0->f0 = (s32) ((s32)arg0->f0 | 1);
         arg0->f14 = (s32) (arg0->f14 | 0x40);
         break;
     }
@@ -184,8 +193,8 @@ s32 fn_8005A31C(void) {
     return 1;
 }
 
-void fn_8005A324(void *arg0) {
-LoadVec3_8005A324(arg0,M2C_FIELD(arg0,f32**,0x2C));
+void fn_8005A324(S_LoadVec3_8005A324_8005A1D0 *arg0) {
+LoadVec3_8005A324(arg0,arg0->f2C);
 }
 
 void fn_8005A39C(Obj803E6C78 *arg0) {
@@ -199,11 +208,11 @@ void fn_8005A39C(Obj803E6C78 *arg0) {
     } Vec4;
     Vec4 sp18;
     Vec4 sp8;
-    void *obj;
+    T_Obj803E6C78_2C *obj;
     u32 raw;
 
     obj = arg0->f2C;
-    raw = M2C_FIELD(obj, u32 *, 0xC);
+    raw = obj->fC;
     fn_803A12B0(&sp8, (char *) arg0 + 0x40, fn_80022DB8(arg0, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF)));
     sp18 = sp8;
     arg0->f30 = sp18.x;
@@ -228,14 +237,14 @@ void fn_8005A470(Obj803E6C78 *arg0, void *arg1) {
     if (((arg0->f0 & 0x10000000) == 0) || ((arg0->f0 & 1) != 0)) {
         return;
     }
-    raw = M2C_FIELD(arg0->f2C, u32 *, 0x10);
+    raw = arg0->f2C->f10;
     type = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
     fn_80022F6C(arg0, arg1, type, (void *) ((char *) arg0 + 0x30), 0);
 }
 
 void fn_8005A4B4(Obj803E6C78 *arg0, void *arg1) {
     void fn_800230DC(void *, void *, s32, void *, s32);
-    void *obj;
+    T_Obj803E6C78_2C *obj;
     u32 raw;
     u32 raw2;
     s32 type;
@@ -245,9 +254,9 @@ void fn_8005A4B4(Obj803E6C78 *arg0, void *arg1) {
         return;
     }
     obj = arg0->f2C;
-    raw = M2C_FIELD(obj, u32 *, 0x10);
+    raw = obj->f10;
     type = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
-    raw2 = M2C_FIELD(obj, u32 *, 0x14);
+    raw2 = obj->f14;
     type2 = ((raw2 << 24) & 0xFF000000) | ((raw2 << 8) & 0xFF0000) | ((raw2 >> 8) & 0xFF00) | ((raw2 >> 24) & 0xFF);
     fn_800230DC(arg0, arg1, type, (void *) ((char *) arg0 + 0x30), type2);
 }

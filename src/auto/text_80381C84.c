@@ -15,7 +15,7 @@ typedef struct Obj80439718 { u8 unused; } Obj80439718;
 /* Obj80439760: vtable lbl_80439760 (auto/text_80381C84.c); ctor/dtor fn_80381C84; alloc size 0xC8 */
 #define Obj80439760_MEMBERS \
     s32 f0; \
-    u32 f4; \
+    s32 f4; \
     s32 f8; \
     s32 fC; \
     void *f10; \
@@ -186,7 +186,7 @@ void fn_80381C84(void *arg0, s32 arg1) {
     extern void * lbl_80439760[];
 
     ((Obj80439760 *)arg0)->f0 = 0x45534142;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((Obj80439760 *)arg0)->f4 = 0;
     ((Obj80439760 *)arg0)->f8 = 0;
     ((Obj80439760 *)arg0)->fC = 0;
     ((Obj80439760 *)arg0)->f10 = lbl_80439760;
@@ -201,7 +201,7 @@ void *fn_80381CB4(void *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         if (arg0 != NULL) {
-            M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DF4E0;
+            ((Obj803DF4E0 *)arg0)->f10 = lbl_803DF4E0;
             ((Obj803DF4E0 *)arg0)->f0 = 0x44414544;
         }
         if (arg1 > 0) {
@@ -405,7 +405,7 @@ void *fn_8038215C(Obj8043978C *arg0, void *arg1, s32 arg2, s32 arg3) {
     arg0->f10 = lbl_8043978C;
     fn_80381E04((u8 *) arg0 + 0x6C);
     fn_80382370(arg0);
-    M2C_FIELD(arg0, void **, 0x58) = arg1;
+    arg0->f58 = (s32)arg1;
     arg0->f5C = 0;
     arg0->f60 = arg2;
     memset(arg1, 0xAA, arg2);
@@ -443,7 +443,7 @@ M2C_UNK fn_8021AAB4(void *,...);
 s32 thread;
 if(arg0){
 arg0->f10=lbl_8043978C;
-if(M2C_FIELD(arg0,u32*,0x68)&4){
+if((u32)arg0->f68&4){
 fn_8038255C(arg0);
 fn_8038239C(arg0);
 fn_80382794(arg0);
@@ -479,7 +479,7 @@ void fn_80382370(Obj8043978C *arg0) {
     arg0->f60 = 0;
     arg0->f64 = 0;
     arg0->f68 = 0;
-    M2C_FIELD(arg0, s32 *, 0xB0) = 0;
+    arg0->fB0 = 0;
     M2C_FIELD(arg0, s32 *, 0xAC) = 0;
     M2C_FIELD(arg0, s32 *, 0xA8) = 0;
 }
@@ -504,9 +504,9 @@ StreamRef guard;
 u64 id;
 void *mgr;
 if(!OSCreateThread(arg0->f54,(void*)fn_8038291C,(s32)arg0,(void*)(arg0->f58+arg0->f60),arg0->f60,arg1,1)) {
-M2C_FIELD(arg0,u32*,4)|=0x40000000; return;
+arg0->f4|=0x40000000; return;
 }
-M2C_FIELD(arg0,u32*,0x68)|=4;
+arg0->f68|=4;
 if(lbl_80570AA8) {
 u64 prev;
 void *p=(void*)lbl_80570AAC;
@@ -523,7 +523,7 @@ if(!M2C_FIELD(mgr,u64*,0x58)) M2C_FIELD(mgr,u64*,0x58)=16;
 fn_80382048(&guard,-1);
 arg0->fA8=id;
 }
-M2C_FIELD(arg0,u32*,0x68)|=8;
+arg0->f68|=8;
 ((Stream*)((u8*)arg0+0x6C))->open(-1);
 ((StreamJob*)arg0)->start(arg0);
 }
@@ -541,7 +541,7 @@ void fn_80382554(s32 arg0) {
 }
 
 void fn_8038255C(void *arg0) {
-    ((Obj8043978C *)arg0)->f68 = (s32) (M2C_FIELD(arg0, s32 *, 0x68) | 2);
+    ((Obj8043978C *)arg0)->f68 = (s32) (((Obj8043978C *)arg0)->f68 | 2);
 }
 
 void fn_8038256C(s32 arg0, void *arg1) {
@@ -644,7 +644,7 @@ extern "C" void fn_80382704(void *arg0) {
 #pragma cplusplus reset
 
 void fn_80382794(void *arg0) {
-    ((Obj8043978C *)arg0)->f68 = (s32) (M2C_FIELD(arg0, s32 *, 0x68) | 1);
+    ((Obj8043978C *)arg0)->f68 = (s32) (((Obj8043978C *)arg0)->f68 | 1);
 }
 
 s32 fn_803827A4(void *arg0) {

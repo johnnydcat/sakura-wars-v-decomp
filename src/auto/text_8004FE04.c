@@ -1,6 +1,12 @@
 /* Functions from 0x8004FE04 to 0x800500B0, a part of text_8004F900.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
+/* T_Obj803E67F8_2C: what Obj803E67F8.f2C points to (struct conversion, step 5) */
+#define T_Obj803E67F8_2C_MEMBERS \
+    f32 f0; \
+    u32 f4; \
+    u32 f8;
+typedef struct T_Obj803E67F8_2C { T_Obj803E67F8_2C_MEMBERS } T_Obj803E67F8_2C;
 /* Obj803E67F8: vtable lbl_803E67F8 (auto/text_8004FE04.c); ctor/dtor fn_8004FE04; alloc size 0x30 */
 #define Obj803E67F8_MEMBERS \
     u8 p0[0x4]; \
@@ -8,7 +14,7 @@
     u8 p8[0xC]; \
     s32 f14; \
     u8 p18[0x14]; \
-    void *f2C;
+    struct T_Obj803E67F8_2C *f2C;
 typedef struct Obj803E67F8 { Obj803E67F8_MEMBERS } Obj803E67F8;
 extern void *lbl_803E67F8[16];
 
@@ -158,11 +164,11 @@ void *data,*mgr,*obj;
 s32 id;
 f32 scale;
 data=arg0->f2C;mgr=(void *)lbl_805709A0;
-switch((s32)SwapU32_80048E44(M2C_FIELD(data,u32*,4))){
+switch((s32)SwapU32_80048E44(((T_Obj803E67F8_2C *)data)->f4)){
 case 0:
 fn_8039E528(vec,arg1);fn_803A1100((s32)vec,(s32)vec);break;
 case 1:
-id=(s32)SwapU32_80048E44(M2C_FIELD(data,u32*,8));
+id=(s32)SwapU32_80048E44(((T_Obj803E67F8_2C *)data)->f8);
 if(id<0)obj=M2C_FIELD(M2C_FIELD(mgr,void **,0x180),void **,0x28);
 else obj=M2C_FIELD((u8 *)M2C_FIELD(mgr,void **,0x180)+id*4,void **,0xC);
 if(!obj)return;
@@ -177,7 +183,7 @@ default:return;
 }
 fn_803A1100((s32)vec,(s32)vec);break;
 }
-scale=SwapF32p_8004747C(&M2C_FIELD(arg0->f2C,f32*,0));
+scale=SwapF32p_8004747C(&arg0->f2C->f0);
 vec[0]*=scale;vec[1]*=scale;vec[2]*=scale;
 fn_803A1010((u8 *)mgr+0x2C,vec);
 }

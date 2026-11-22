@@ -130,7 +130,7 @@ void *fn_80076DB4(Obj803E8588 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0) {
     arg0->f10 = ((u8 *)lbl_803E8588);
     arg0->f0 = 0x4B4C424D;
     if (farg0 > 0.0f) {
-        M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) | 0x8000);
+        arg0->f4 = (s32) ((s32)arg0->f4 | 0x8000);
     }
     arg0->f38 = fn_8007738C(arg0);
     arg0->f40 = arg2;
@@ -143,7 +143,7 @@ f32 fn_800773EC(); f32 fn_8007738C(); f32 fn_80077330(Obj803E8588 *); f32 fn_800
 
 s32 flags, mode;
 f32 value;
-flags=M2C_FIELD(arg0,s32*,4);
+flags=(s32)arg0->f4;
 if(!(flags&0x8000) && !(flags&0x4000)) {
 mode=arg0->f34;
 if(mode==3 || mode==0) {
@@ -188,7 +188,7 @@ default:
 M2C_FIELD(arg0,volatile u32*,4)&=~0x8000;
 }
 }
-flags=M2C_FIELD(arg0,s32*,4);
+flags=(s32)arg0->f4;
 if((flags&0x4000) && !(flags&0x8000)) M2C_FIELD(arg0,volatile u32*,4)|=0x2000;
 }
 
@@ -314,15 +314,15 @@ void *fn_8007747C(Obj803E8698 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     
     fn_800177E8();
     arg0->f10 = ((u8 *)lbl_803E8698);
-    M2C_FIELD(arg0, s32 *, 0x4C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x50) = 0;
-    M2C_FIELD(arg0, s32 *, 0x54) = 0;
+    arg0->f4C = (void *)0;
+    arg0->f50 = (void *)0;
+    arg0->f54 = (void *)0;
     arg0->f0 = 0x4C52474D;
     arg0->f34 = 0;
     arg0->f38 = arg2;
     M2C_FIELD(arg0, s32 *, 0x3C) = arg3;
     arg0->f40 = arg4;
-    M2C_FIELD(arg0, s32 *, 0x44) = 0;
+    arg0->f44 = (void *)0;
     arg0->f48 = 0;
     if (arg5 != 0) {
         ((ObjBits *) arg0)->flag15 = 1;
@@ -344,7 +344,7 @@ void *fn_8007752C(u8 *arg0, s32 arg1) {
     void *temp_r3;
 
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, u8 **, 0x10) = ((u8 *)lbl_803E8698);
+        ((Obj803E8698 *)arg0)->f10 = ((u8 *)lbl_803E8698);
         fn_8007761C(arg0);
         if ((arg0 + 0x54 != NULL) && (((Obj803E8698 *)arg0)->f54 != NULL)) {
             temp_r3 = ((Obj803E8698 *)arg0)->f54;
@@ -380,10 +380,10 @@ void *fn_8007752C(u8 *arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" void fn_8001169C(s32);
-extern "C" void fn_8007761C(void *arg0) {
+extern "C" void fn_8007761C(Obj803E8698 *arg0) {
 extern s32 lbl_8056FDFC[1];
 VChild *child;
-child = M2C_FIELD(arg0, VChild **, 0x44);
+child = (VChild *)arg0->f44;
 if (child != NULL) { child->destroy(); ((Obj803E8698 *)arg0)->f44 = NULL; }
 if (((Obj803E8698 *)arg0)->f48 != 0 && (((Obj803E8698 *)arg0)->f4&0x4000)) {
 fn_8001169C(((Obj803E8698 *)arg0)->f48); ((Obj803E8698 *)arg0)->f48=0;
@@ -512,7 +512,7 @@ extern "C" void fn_800776B4(Obj803E8698 *arg0) {
     case 20:
     state20:
         arg0->f34 = 20;
-        obj = fn_8007823C(arg0, arg0->f40, M2C_FIELD(arg0, u32 *, 0x38), M2C_FIELD(arg0, u32 *, 0x3C));
+        obj = fn_8007823C(arg0, arg0->f40, (u32)arg0->f38, M2C_FIELD(arg0, u32 *, 0x3C));
         if (obj == NULL) {
             goto state31;
         }
@@ -622,7 +622,7 @@ extern "C" void fn_800776B4(Obj803E8698 *arg0) {
 #pragma cplusplus off
 
 s32 fn_80077FA8(Obj803E8698 *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 4) & 0x20000000) {
+    if ((s32)arg0->f4 & 0x20000000) {
         return arg0->f48;
     }
     return 0;

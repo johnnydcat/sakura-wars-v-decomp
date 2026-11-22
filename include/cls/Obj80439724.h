@@ -7,7 +7,7 @@ typedef struct Obj80439724 { u8 unused; } Obj80439724;
 #define Obj8043978C_MEMBERS \
     Obj80439724_MEMBERS \
     u32 f0; \
-    void *f4; \
+    u32 f4; \
     u8 p8[0x8]; \
     void *f10; \
     u8 p14[0x40]; \
@@ -19,7 +19,7 @@ typedef struct Obj80439724 { u8 unused; } Obj80439724;
     s32 f68; \
     u8 p6C[0x3C]; \
     u64 fA8; \
-    u8 *fB0; \
+    s32 fB0; \
     s32 fB4;
 typedef struct Obj8043978C { Obj8043978C_MEMBERS } Obj8043978C;
 #endif

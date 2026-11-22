@@ -6,13 +6,10 @@
     u8 p0[0x50]; \
     s32 f50; \
     u8 p54[0x44]; \
-    u8 f98;
+    u8 f98; \
+    u8 p99[0x193]; \
+    void *f22C;
 typedef struct S_GetPriority_802AFF20 { S_GetPriority_802AFF20_MEMBERS } S_GetPriority_802AFF20;
-/* S802AFFD0: first parameter of fn_802AFFD0 */
-#define S802AFFD0_MEMBERS \
-    u8 p0[0x230]; \
-    u8 f230;
-typedef struct S802AFFD0 { S802AFFD0_MEMBERS } S802AFFD0;
 /* Obj80415EF8: vtable lbl_80415EF8 (auto/text_802AFF20.c); ctor/dtor fn_802AFF20 */
 #define Obj80415EF8_MEMBERS \
     void *f0; \
@@ -101,7 +98,7 @@ extern "C" s32 fn_802AFFD0(VObj *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s
     if (Prepare__Q44nw4r3snd6detail9WsdPlayerFPCviQ54nw4r3snd6detail9WsdPlayer15StartOffsetTypeiiPCQ54nw4r3snd6detail9WsdPlayer11WsdCallbackUl((char *) arg0 + 0x110, arg1, arg2, arg3, arg4, GetVoiceOutCount__Q44nw4r3snd6detail10BasicSoundCFv(arg0), arg5, arg6) == 0) {
         return 0;
     }
-    ((S802AFFD0 *)arg0)->f230 = 1;
+    ((Obj80415EF8 *)arg0)->f230 = 1;
     return 1;
 }
 
@@ -144,7 +141,7 @@ void fn_802B0160(s32 arg0) {
     SetReleasePriorityFix__Q44nw4r3snd6detail9WsdPlayerFb(arg0 + 0x110);
 }
 
-void fn_802B0170(void *arg0) {
+void fn_802B0170(S_GetPriority_802AFF20 *arg0) {
     typedef struct {
         char *p;
     } Iter;
@@ -162,7 +159,7 @@ void fn_802B0170(void *arg0) {
     Iter it;
 
     prio = GetPriority(arg0);
-    list = M2C_FIELD(arg0, Queue **, 0x22C);
+    list = (Queue *)arg0->f22C;
     lock = (s32) list + 0x10;
     OSLockMutex(lock);
     node = (s32) arg0 + 0xF0;

@@ -1,7 +1,7 @@
 /* Functions from 0x803866D0 to 0x80387FCC, a part of text_803866D0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S803866D0: first parameter of fn_803866D0 */
+/* S803866D0: first parameter of fn_803866D0, fn_80386730 */
 #define S803866D0_MEMBERS \
     f32 f0; \
     f32 f4; \
@@ -10,15 +10,6 @@
     f32 f10; \
     f32 f14;
 typedef struct S803866D0 { S803866D0_MEMBERS } S803866D0;
-/* S80386730: first parameter of fn_80386730 */
-#define S80386730_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8; \
-    f32 fC; \
-    f32 f10; \
-    f32 f14;
-typedef struct S80386730 { S80386730_MEMBERS } S80386730;
 /* S80387F88: first parameter of fn_80387F88 */
 #define S80387F88_MEMBERS \
     u8 p0[0x50]; \
@@ -61,8 +52,8 @@ void fn_80386730(void *arg0) {
     M2C_UNK GXSetViewport(f32, f32, f32, f32, f32, f32);
     M2C_UNK GXSetScissor(s32, s32, s32, s32);
 
-    GXSetViewport(((S80386730 *)arg0)->f0, ((S80386730 *)arg0)->f4, ((S80386730 *)arg0)->f8, ((S80386730 *)arg0)->fC, ((S80386730 *)arg0)->f10, ((S80386730 *)arg0)->f14);
-    GXSetScissor(__cvt_fp2unsigned(((S80386730 *)arg0)->f0), __cvt_fp2unsigned(((S80386730 *)arg0)->f4), __cvt_fp2unsigned(((S80386730 *)arg0)->f8), __cvt_fp2unsigned(((S80386730 *)arg0)->fC));
+    GXSetViewport(((S803866D0 *)arg0)->f0, ((S803866D0 *)arg0)->f4, ((S803866D0 *)arg0)->f8, ((S803866D0 *)arg0)->fC, ((S803866D0 *)arg0)->f10, ((S803866D0 *)arg0)->f14);
+    GXSetScissor(__cvt_fp2unsigned(((S803866D0 *)arg0)->f0), __cvt_fp2unsigned(((S803866D0 *)arg0)->f4), __cvt_fp2unsigned(((S803866D0 *)arg0)->f8), __cvt_fp2unsigned(((S803866D0 *)arg0)->fC));
 }
 
 s32 fn_803867C0(u8 *arg0, s32 arg1) {

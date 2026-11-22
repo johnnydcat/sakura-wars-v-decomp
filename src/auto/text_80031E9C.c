@@ -180,8 +180,8 @@ u32 i;
 f32 *entry;
 s32 obj,buf,rx;
 void *table,*node,*next;
-if(M2C_FIELD(arg0->f28,s32*,0x20)!=0) {
-count=SwapU32_80048E44(M2C_FIELD(M2C_FIELD(arg0->f2C,void**,0),u32*,0));
+if((s32)arg0->f28->f20!=0) {
+count=SwapU32_80048E44(arg0->f2C->f0->f0);
 if(count>=1) {
 obj=fn_8000D760(0x150);
 if(obj) obj=fn_8036A790(obj);
@@ -193,11 +193,11 @@ if(buf) {
 buf=fn_8037D2CC(lbl_8056FDA0,count*0x30,0);
 arg0->f34=buf;
 if(buf) {
-link=M2C_FIELD(arg0,u8**,0x30);
+link=(u8*)arg0->f30;
 out=buf; i=0; offset=0;
 while(i<count) {
-table=M2C_FIELD(arg0->f2C,void**,0);
-node=M2C_FIELD((u8*)M2C_FIELD(table,void**,4)+offset,void**,0);
+table=arg0->f2C->f0;
+node=M2C_FIELD((u8*)((T_T_Obj803E5920_2C_0 *)table)->f4+offset,void**,0);
 entry=M2C_FIELD(node,f32**,4);
 next = i==count-1 ? (void*)0 : (void*)(link+0x20);
 M2C_FIELD(link,void**,4)=next;
@@ -227,10 +227,10 @@ arg0->f0|=0x40000000;
 }
 }
 
-void fn_80032304(void *arg0) {
+void fn_80032304(Obj803E5920 *arg0) {
     void fn_80032318(Obj803E5920 *);
 
-    if (M2C_FIELD(arg0, s32 *, 0) & 0x08000000) {
+    if ((s32)arg0->f0 & 0x08000000) {
         return;
     }
     fn_80032318(arg0);
@@ -248,21 +248,21 @@ extern "C" void fn_80032318(Obj803E5920 *arg0) {
         fn_8037D388(lbl_8056FDA0, arg0->f34, 0);
         arg0->f34 = 0;
     }
-    child = M2C_FIELD(arg0, Obj **, 0x38);
+    child = (Obj *)arg0->f38;
     if (child != NULL) {
         child->destroy();
-        M2C_FIELD(arg0, void **, 0x38) = NULL;
+        arg0->f38 = (s32)NULL;
     }
-    M2C_FIELD(arg0, s32 *, 0) |= 0x08000000;
+    arg0->f0 |= 0x08000000;
 }
 #pragma cplusplus reset
 
 void fn_800323B0(Obj803E5920 *arg0) {
     M2C_UNK fn_8036AE90(s32, s32);
     M2C_UNK fn_8036AF20(s32, s32);
-    if (!(M2C_FIELD(arg0, s32 *, 0) & 0x40000000)) {
-        fn_8036AE90(arg0->f38, M2C_FIELD(M2C_FIELD(arg0->f28, void **, 0x20), s32 *, 0x40));
-        fn_8036AF20(arg0->f38, M2C_FIELD(M2C_FIELD(arg0->f28, void **, 0x20), s32 *, 0x44));
+    if (!((s32)arg0->f0 & 0x40000000)) {
+        fn_8036AE90(arg0->f38, arg0->f28->f20->f40);
+        fn_8036AF20(arg0->f38, arg0->f28->f20->f44);
     }
 }
 

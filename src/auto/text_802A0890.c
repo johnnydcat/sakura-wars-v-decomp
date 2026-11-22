@@ -7,13 +7,10 @@
     u8 p0[0x50]; \
     s32 f50; \
     u8 p54[0x44]; \
-    u8 f98;
+    u8 f98; \
+    u8 p99[0x1DF]; \
+    void *f278;
 typedef struct S_GetPriority_802A0890 { S_GetPriority_802A0890_MEMBERS } S_GetPriority_802A0890;
-/* S802A0A50: first parameter of fn_802A0A50 */
-#define S802A0A50_MEMBERS \
-    u8 p0[0x289]; \
-    u8 f289;
-typedef struct S802A0A50 { S802A0A50_MEMBERS } S802A0A50;
 /* Obj80415CD8: vtable lbl_80415CD8 (auto/text_802A0890.c) */
 #define Obj80415CD8_MEMBERS \
     u8 p0[0x274]; \
@@ -161,17 +158,17 @@ static inline BOOL startStreamRead(void *self) {
     s32 size;
     s32 buffer;
 
-    allocator = M2C_FIELD(self, StreamAllocator **, 4);
+    allocator = (StreamAllocator *)((Obj80415D10 *)self)->f4;
     if (allocator == NULL) {
         return 0;
     }
-    stream = M2C_FIELD(self, ReadStream **, 0x28C);
+    stream = (ReadStream *)((Obj80415D10 *)self)->f28C;
     size = stream->getSize();
     buffer = allocator->alloc(size);
     if (buffer == 0) {
         return 0;
     }
-    M2C_FIELD(self, ReadStream **, 0x4A0) = M2C_FIELD(self, ReadStream **, 0x28C);
+    ((Obj80415D10 *)self)->f4A0 = (s32)((ReadStream *)((Obj80415D10 *)self)->f28C);
     ((Obj80415D10 *)self)->f4A4 = buffer;
     ((Obj80415D10 *)self)->f4A8 = size;
     ((Obj80415D10 *)self)->f4AC = (void *) fn_802A0BC0;
@@ -274,8 +271,8 @@ void *fn_802A0890(Obj80415D10 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     arg0->f490 = ((u8 *)lbl_80415D10);
     arg0->f4A0 = 0;
     arg0->f4A4 = 0;
-    M2C_FIELD(arg0, s32 *, 0x4AC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4B0) = 0;
+    arg0->f4AC = (void *)0;
+    arg0->f4B0 = (void *)0;
     return arg0;
 }
 
@@ -361,10 +358,10 @@ extern "C" void fn_802A0C40(LiveObj *arg0) {
     if (((Obj80415CD8 *)arg0)->f288 != 0) {
         fn_802AC3E0(fn_802ABEE0(), (s32) arg0 + 0x490);
     }
-    fx = M2C_FIELD(arg0, FxObj **, 0x28C);
+    fx = (FxObj *)((Obj80415CD8 *)arg0)->f28C;
     if (fx != 0) {
         fx->slot2();
-        M2C_FIELD(arg0, FxObj **, 0x28C) = 0;
+        ((Obj80415CD8 *)arg0)->f28C = 0;
     }
     Shutdown__Q44nw4r3snd6detail10BasicSoundFv(arg0);
     temp_r30 = ((Obj80415CD8 *)arg0)->f278;
@@ -411,7 +408,7 @@ void fn_802A0DB0(s32 arg0, s32 arg1, s32 arg2) {
     fn_8029FE10((char *) arg0 + 0x110, arg1, arg2);
 }
 
-void fn_802A0DC0(void *arg0) {
+void fn_802A0DC0(S_GetPriority_802A0890 *arg0) {
     typedef struct {
         char *p;
     } Iter;
@@ -429,7 +426,7 @@ void fn_802A0DC0(void *arg0) {
     Iter it;
 
     prio = GetPriority(arg0);
-    list = M2C_FIELD(arg0, Queue **, 0x278);
+    list = (Queue *)arg0->f278;
     lock = (s32) list + 0x10;
     OSLockMutex(lock);
     node = (s32) arg0 + 0xF0;
@@ -460,23 +457,23 @@ extern "C" void fn_802A0EE0(Obj80415D10 *arg0) {
     void (*cb)(s32, void *, s32);
     s32 size;
 
-    M2C_FIELD(arg0, SeqFile **, 0x10)->seek(0, 0);
-    size = M2C_FIELD(arg0, SeqFile **, 0x10)->read(arg0->f14, arg0->f18);
-    M2C_FIELD(arg0, SeqFile **, 0x10) = 0;
+    ((SeqFile *)arg0->f10)->seek(0, 0);
+    size = ((SeqFile *)arg0->f10)->read(arg0->f14, arg0->f18);
+    arg0->f10 = 0;
     if (size == -3) {
-        cb = M2C_FIELD(arg0, void (**)(s32, void *, s32), 0x1C);
+        cb = (void (*)(s32, void *, s32))arg0->f1C;
         if (cb != 0) {
             cb(0, 0, arg0->f20);
         }
     } else if (size != arg0->f18) {
-        cb = M2C_FIELD(arg0, void (**)(s32, void *, s32), 0x1C);
+        cb = (void (*)(s32, void *, s32))arg0->f1C;
         if (cb != 0) {
             cb(0, 0, arg0->f20);
         }
     } else {
-        fn_8029F230(&reader, M2C_FIELD(arg0, SeqHeader **, 0x14));
+        fn_8029F230(&reader, (SeqHeader *)arg0->f14);
         result = fn_8029F2A0(&reader);
-        cb = M2C_FIELD(arg0, void (**)(s32, void *, s32), 0x1C);
+        cb = (void (*)(s32, void *, s32))arg0->f1C;
         if (cb != 0) {
             cb(1, result, arg0->f20);
         }
@@ -489,7 +486,7 @@ void fn_802A0FE0(Obj80415D10 *arg0);
 void fn_802A0FE0(Obj80415D10 *arg0) {
     void (*func)(s32, s32, s32);
 
-    func = M2C_FIELD(arg0, void (**)(s32, s32, s32), 0x1C);
+    func = (void (*)(s32, s32, s32))arg0->f1C;
     if (func != NULL) {
         func(0, 0, arg0->f20);
     }
@@ -498,7 +495,7 @@ void fn_802A0FE0(Obj80415D10 *arg0) {
 extern "C" void fn_802A1010(Obj80415D10 *arg0) {
     FxObj *child;
 
-    child = M2C_FIELD(arg0, FxObj **, 0x10);
+    child = (FxObj *)arg0->f10;
     arg0->f1C = 0;
     if (child != NULL) {
         child->slot16();

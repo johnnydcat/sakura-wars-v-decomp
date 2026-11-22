@@ -1,5 +1,24 @@
 #ifndef CLS_S801B0EA0_H
 #define CLS_S801B0EA0_H
+/* T_S801B0EA0_238: what S801B0EA0.f238 points to (struct conversion, step 5) */
+#define T_S801B0EA0_238_MEMBERS \
+    u8 p0[0x38C]; \
+    f32 f38C; \
+    f32 f390; \
+    f32 f394; \
+    f32 f398;
+typedef struct T_S801B0EA0_238 { T_S801B0EA0_238_MEMBERS } T_S801B0EA0_238;
+/* T_T_S801B0EA0_21C_18: what T_S801B0EA0_21C.f18 points to (struct conversion, step 5) */
+#define T_T_S801B0EA0_21C_18_MEMBERS \
+    u8 p0[0x8]; \
+    u32 f8;
+typedef struct T_T_S801B0EA0_21C_18 { T_T_S801B0EA0_21C_18_MEMBERS } T_T_S801B0EA0_21C_18;
+/* T_S801B0EA0_21C: what S801B0EA0.f21C points to (struct conversion, step 5) */
+#define T_S801B0EA0_21C_MEMBERS \
+    u8 p0[0x18]; \
+    struct T_T_S801B0EA0_21C_18 *f18; \
+    u8 *f1C;
+typedef struct T_S801B0EA0_21C { T_S801B0EA0_21C_MEMBERS } T_S801B0EA0_21C;
 /* S801B0EA0: first parameter of fn_801B1968, fn_801B1B48 */
 #define S801B0EA0_MEMBERS \
     u8 p0[0x42]; \
@@ -31,9 +50,9 @@
     void *f1F0; \
     u8 p1F4[0x24]; \
     u32 f218; \
-    void *f21C; \
+    struct T_S801B0EA0_21C *f21C; \
     u8 p220[0x18]; \
-    void *f238; \
+    struct T_S801B0EA0_238 *f238; \
     u8 p23C[0xC]; \
     f32 f248; \
     u8 p24C[0xC]; \

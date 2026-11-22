@@ -1,7 +1,7 @@
 /* Functions from 0x801EE264 to 0x801F0194, a part of text_801EE264.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S801EE7A8: first parameter of fn_801EF350, fn_801EF58C, fn_801EFBF8 */
+/* S801EE7A8: first parameter of fn_801EF350, fn_801EF58C, fn_801EFBF8, fn_801EF138, fn_801EF864 */
 #define S801EE7A8_MEMBERS \
     u8 p0[0x34]; \
     s32 f34; \
@@ -9,16 +9,6 @@
     u8 *f40; \
     s32 f44;
 typedef struct S801EE7A8 { S801EE7A8_MEMBERS } S801EE7A8;
-/* S801EF138: first parameter of fn_801EF138 */
-#define S801EF138_MEMBERS \
-    u8 p0[0x40]; \
-    u8 *f40;
-typedef struct S801EF138 { S801EF138_MEMBERS } S801EF138;
-/* S801EF864: first parameter of fn_801EF864 */
-#define S801EF864_MEMBERS \
-    u8 p0[0x40]; \
-    u8 *f40;
-typedef struct S801EF864 { S801EF864_MEMBERS } S801EF864;
 /* Obj80408A00: vtable lbl_80408A00 (auto/text_801EE264.c); ctor/dtor fn_801EE264, fn_801EE31C; alloc size 0x68 */
 #define Obj80408A00_MEMBERS \
     s32 f0; \
@@ -115,7 +105,7 @@ void *fn_801EE264(Obj80408A00 *arg0, s32 arg1, s32 arg2) {
     arg0->f58 = 0;
     arg0->f5C = 0;
     arg0->f60 = 0;
-    M2C_FIELD(arg0, s32 *, 4) &= ~0x20000000;
+    arg0->f4 &= ~0x20000000;
     return arg0;
 }
 
@@ -129,10 +119,10 @@ extern "C" void *fn_801EE31C(Obj80408A00 *arg0, s32 arg1) {
             fn_8001169C(arg0->f64);
             arg0->f64 = 0;
         }
-        child = M2C_FIELD(arg0, VChild **, 0x38);
+        child = (VChild *)arg0->f38;
         if (child != NULL) {
             child->destroy();
-            M2C_FIELD(arg0, void **, 0x38) = NULL;
+            arg0->f38 = (s32)NULL;
         }
         if (arg0->f3C != 0) {
             fn_80010E90(arg0->f3C, 0);
@@ -582,7 +572,7 @@ key=(s32)(lbl_803C6B18+286);
 if (StringEquals(p ? (s32)((u8*)p+12) : (s32)lbl_8056FC10, key)) return arg0->f5C;
 key=(s32)(lbl_803C6B18+299);
 if (StringEquals(p ? (s32)((u8*)p+12) : (s32)lbl_8056FC10, key)) return arg0->f60;
-if (!M2C_FIELD(arg0,void**,0x40)) return 0;
+if (!(void*)arg0->f40) return 0;
 if(p) M2C_FIELD(p,s32*,8) += 1;
 ref=p;
 t1.v=fn_801EFA84(arg0,&ref);
@@ -593,7 +583,7 @@ t2.v=fn_803ADAB8(&x.v,lbl_803C6B18+0x96);
 return M2C_FIELD(arg0,u8**,0x40)[t2.i.lo];
 }
 
-u8 fn_801EF138(S801EF138 *arg0, s32 arg1) {
+u8 fn_801EF138(S801EE7A8 *arg0, s32 arg1) {
     u8 *p;
 
     p = arg0->f40;
@@ -755,7 +745,7 @@ if(&v.obj!=NULL){obj=v.obj;if(obj && (M2C_FIELD(obj,s32*,8)-=1)==0)fn_8037D0E8(o
 return flags;
 }
 
-void fn_801EF864(S801EF864 *arg0,u8 *arg1) {
+void fn_801EF864(S801EE7A8 *arg0,u8 *arg1) {
 s32 size=fn_801EEF38((s32)arg0);
 s32 i;
 for(i=0;i<size;i++) arg0->f40[i]=arg1[i];

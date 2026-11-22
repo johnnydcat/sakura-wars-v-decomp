@@ -105,9 +105,9 @@ void *fn_80163F20(Obj804033D0 *arg0, s32 arg1, s32 arg2) {
     lbl_8056FF28 = arg0;
     arg0->f48 = 0;
     arg0->f4C = 0;
-    M2C_FIELD(arg0, s32 *, 0x50) = 0;
+    arg0->f50 = (void *)0;
     arg0->f58 = 0;
-    M2C_FIELD(arg0, s32 *, 0x54) = 0;
+    arg0->f54 = 0;
     fn_801644C4(arg0, 1);
     return arg0;
 }
@@ -141,15 +141,15 @@ VChild *obj;
 u32 flags;
 if(((Obj804033D0 *)arg0)->f50!=0){
 for(i=0;i<((Obj804033D0 *)arg0)->f54;i++){
-obj=M2C_FIELD(arg0,VChild***,0x50)[i];
-if(obj){obj->destroy();M2C_FIELD(arg0,VChild***,0x50)[i]=0;}
+obj=((VChild**)((Obj804033D0 *)arg0)->f50)[i];
+if(obj){obj->destroy();((VChild**)((Obj804033D0 *)arg0)->f50)[i]=0;}
 }
-if(((Obj804033D0 *)arg0)->f50){fn_8000D82C(M2C_FIELD(arg0,s32*,0x50));((Obj804033D0 *)arg0)->f50=0;}
+if(((Obj804033D0 *)arg0)->f50){fn_8000D82C((s32)((Obj804033D0 *)arg0)->f50);((Obj804033D0 *)arg0)->f50=0;}
 }
-if(M2C_FIELD(arg0,void**,0x58)){fn_8000D82C(((Obj804033D0 *)arg0)->f58);M2C_FIELD(arg0,void**,0x58)=0;}
-obj=M2C_FIELD(arg0,VChild**,0x4C);
+if((void*)((Obj804033D0 *)arg0)->f58){fn_8000D82C(((Obj804033D0 *)arg0)->f58);((Obj804033D0 *)arg0)->f58 = (s32)0;}
+obj=(VChild*)((Obj804033D0 *)arg0)->f4C;
 ((Obj804033D0 *)arg0)->f54=0;
-if(obj){obj->destroy();M2C_FIELD(arg0,void**,0x4C)=0;}
+if(obj){obj->destroy();((Obj804033D0 *)arg0)->f4C = (s32)0;}
 flags=((Obj804033D0 *)arg0)->f4;
 ((Obj804033D0 *)arg0)->f48=0;
 ((Obj804033D0 *)arg0)->f4=flags&0xDFFFFFFF;
@@ -268,11 +268,11 @@ void fn_80164154(ResourceUpdate64154 *arg0) {
 void fn_801644C4(Obj804033D0 *arg0, s32 arg1);
 void fn_801644C4(Obj804033D0 *arg0, s32 arg1) {
     if (arg1 != 0) {
-        M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) | 0x10000000);
+        arg0->f4 = (s32) ((s32)arg0->f4 | 0x10000000);
         return;
     }
     arg0->f48 = 5;
-    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xEFFFFFFF);
+    arg0->f4 = (s32) ((s32)arg0->f4 & 0xEFFFFFFF);
 }
 
 s32 fn_801644F4(Obj804033D0 *arg0, u32 arg1) {
@@ -285,8 +285,8 @@ s32 fn_801644F4(Obj804033D0 *arg0, u32 arg1) {
     if (!(arg0->f4 & 0x20000000)) {
         return 0;
     }
-    values = M2C_FIELD(arg0, s32 **, 0x50);
-    if (values == NULL || M2C_FIELD(arg0, u32 **, 0x58) == NULL) {
+    values = (s32 *)arg0->f50;
+    if (values == NULL || (u32 *)arg0->f58 == NULL) {
         return 0;
     }
     empty = -1;

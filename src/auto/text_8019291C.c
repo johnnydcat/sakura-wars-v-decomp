@@ -1,20 +1,8 @@
 /* Functions from 0x8019291C to 0x801929E8, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S_Actor_SetPosFrom_8019291C: first parameter of Actor_SetPosFrom */
+/* S_Actor_SetPosFrom_8019291C: first parameter of Actor_SetPosFrom, Actor_SetRotFrom */
 #define S_Actor_SetPosFrom_8019291C_MEMBERS \
-    u8 p0[0xA4]; \
-    u32 fA4; \
-    u8 pA8[0x8]; \
-    u32 fB0; \
-    u8 pB4[0x38]; \
-    s32 fEC; \
-    s32 fF0; \
-    s32 fF4; \
-    s32 fF8;
-typedef struct S_Actor_SetPosFrom_8019291C { S_Actor_SetPosFrom_8019291C_MEMBERS } S_Actor_SetPosFrom_8019291C;
-/* S_Actor_SetRotFrom_8019291C: first parameter of Actor_SetRotFrom */
-#define S_Actor_SetRotFrom_8019291C_MEMBERS \
     u8 p0[0xA4]; \
     u32 fA4; \
     u8 pA8[0x8]; \
@@ -23,8 +11,13 @@ typedef struct S_Actor_SetPosFrom_8019291C { S_Actor_SetPosFrom_8019291C_MEMBERS
     f32 fBC; \
     f32 fC0; \
     f32 fC4; \
-    f32 fC8;
-typedef struct S_Actor_SetRotFrom_8019291C { S_Actor_SetRotFrom_8019291C_MEMBERS } S_Actor_SetRotFrom_8019291C;
+    f32 fC8; \
+    u8 pCC[0x20]; \
+    s32 fEC; \
+    s32 fF0; \
+    s32 fF4; \
+    s32 fF8;
+typedef struct S_Actor_SetPosFrom_8019291C { S_Actor_SetPosFrom_8019291C_MEMBERS } S_Actor_SetPosFrom_8019291C;
 /* S_fn_80197728_8019291C: first parameter of fn_80197728 */
 #define S_fn_80197728_8019291C_MEMBERS \
     u8 p0[0x4C]; \
@@ -149,7 +142,7 @@ extern "C" { static inline void Actor_v18(void *p, s32 arg) { ((ActorVt *) p)->v
 extern "C" { static inline s32 Actor_v39(void *p) { return ((ActorVt *) p)->v39(); } }
 extern "C" { static inline s32 Actor_v36(void *p) { return ((ActorVt *) p)->v36(); } }
 
-extern "C" { static inline void Actor_SetRotFrom(S_Actor_SetRotFrom_8019291C *actor, const void *src) {
+extern "C" { static inline void Actor_SetRotFrom(S_Actor_SetPosFrom_8019291C *actor, const void *src) {
     actor->fBC = M2C_FIELD(src, f32 *, 0);
     actor->fC0 = M2C_FIELD(src, f32 *, 4);
     actor->fC4 = M2C_FIELD(src, f32 *, 8);

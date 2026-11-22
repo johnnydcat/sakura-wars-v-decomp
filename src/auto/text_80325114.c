@@ -9,20 +9,13 @@
     s32 f4; \
     void *f8;
 typedef struct S_InitListNode8032_80325114 { S_InitListNode8032_80325114_MEMBERS } S_InitListNode8032_80325114;
-/* S803251F0: first parameter of fn_803251F0 */
+/* S803251F0: first parameter of fn_803251F0, fn_80325210 */
 #define S803251F0_MEMBERS \
     s8 f0; \
     s8 f1; \
     u8 p2[0x2]; \
     s32 f4;
 typedef struct S803251F0 { S803251F0_MEMBERS } S803251F0;
-/* S80325210: first parameter of fn_80325210 */
-#define S80325210_MEMBERS \
-    s8 f0; \
-    s8 f1; \
-    u8 p2[0x2]; \
-    s32 f4;
-typedef struct S80325210 { S80325210_MEMBERS } S80325210;
 /* S80325260: first parameter of fn_80325260 */
 #define S80325260_MEMBERS \
     u8 f0; \
@@ -216,12 +209,12 @@ void fn_80325210(void *arg0) {
     extern s32 lbl_804E73B8[];
     s32 temp_r4;
 
-    temp_r4 = ((S80325210 *)arg0)->f4;
+    temp_r4 = ((S803251F0 *)arg0)->f4;
     if (temp_r4 != 0) {
         MEMFreeToAllocator(lbl_804E73B8[0], temp_r4);
-        ((S80325210 *)arg0)->f4 = 0;
-        ((S80325210 *)arg0)->f0 = 0;
-        ((S80325210 *)arg0)->f1 = 0;
+        ((S803251F0 *)arg0)->f4 = 0;
+        ((S803251F0 *)arg0)->f0 = 0;
+        ((S803251F0 *)arg0)->f1 = 0;
     }
 }
 

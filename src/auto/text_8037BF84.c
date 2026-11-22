@@ -10,7 +10,7 @@ typedef struct S8037C320 { S8037C320_MEMBERS } S8037C320;
 /* S8037C364: first parameter of fn_8037C364 */
 #define S8037C364_MEMBERS
 typedef struct S8037C364 { u8 unused; } S8037C364;
-/* S8037C3D0: first parameter of fn_8037C3D0 */
+/* S8037C3D0: first parameter of fn_8037C3D0, fn_8037C52C */
 #define S8037C3D0_MEMBERS \
     u8 p0[0x24]; \
     s32 f24;
@@ -25,11 +25,6 @@ typedef struct S8037C460 { S8037C460_MEMBERS } S8037C460;
     u8 p0[0x14]; \
     void *f14;
 typedef struct S8037C47C { S8037C47C_MEMBERS } S8037C47C;
-/* S8037C52C: first parameter of fn_8037C52C */
-#define S8037C52C_MEMBERS \
-    u8 p0[0x24]; \
-    s32 f24;
-typedef struct S8037C52C { S8037C52C_MEMBERS } S8037C52C;
 /* S8037CBC0: first parameter of fn_8037CBC0 */
 #define S8037CBC0_MEMBERS \
     u8 p0[0x18]; \
@@ -232,13 +227,13 @@ void * fn_8037C208(Obj80439638 *arg0);
 
 void *fn_8037C208(Obj80439638 *arg0) {
     extern void * lbl_80439638[];
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    arg0->f4 = 0;
     arg0->f8 = 0;
     arg0->fC = 0;
     arg0->f10 = lbl_80439638;
     arg0->f0 = 0x56534C46;
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    arg0->f18 = (void *)0;
+    arg0->f14 = (void *)0;
     arg0->f1C = 0;
     arg0->f20 = 0;
     arg0->f24 = 0;
@@ -255,7 +250,7 @@ void *fn_8037C248(Obj80439638 *arg0, s32 arg1) {
     s32 next;
 
     if (arg0 != NULL) {
-        node = M2C_FIELD(arg0, s32 *, 0x18);
+        node = (s32)arg0->f18;
         arg0->f10 = lbl_80439638;
         while (node != 0) {
             next = M2C_FIELD(node, s32 *, 0x10);
@@ -324,7 +319,7 @@ s32 fn_8037C3D0(s32 arg0, s32 arg1) {
     if (arg1 != 0) {
         void *buf = fn_8037CF7C(strlen(arg1) + 1, 0);
 
-        M2C_FIELD(arg0, void **, 0x24) = buf;
+        ((S8037C3D0 *)arg0)->f24 = (s32)buf;
         if (buf == NULL) {
             return 0;
         }
@@ -432,13 +427,13 @@ if(node){
 fn_80379D08((u8 *)lbl_803DA1F8+0x9C);
 entry->next=(*link)->next;
 if((*link)->mode==2)fn_80229B9C((s32)(*link)->name);
-if(arg4==2 && fn_80229AC4(entry->name,entry->path,((S8037C52C *)arg0)->f24)!=0){
+if(arg4==2 && fn_80229AC4(entry->name,entry->path,((S8037C3D0 *)arg0)->f24)!=0){
 fn_80379EB8((u8 *)lbl_803DA1F8+0xC7,entry->name);
 if((*link)->mode==2){*link=(*link)->next;fn_8037D0E8((s32)*link,0);}
 fn_8037D0E8((s32)entry,0);return 0;
 }
 fn_8037D0E8((s32)*link,0);
-}else if(arg4==2 && fn_80229AC4(entry->name,entry->path,((S8037C52C *)arg0)->f24)!=0){
+}else if(arg4==2 && fn_80229AC4(entry->name,entry->path,((S8037C3D0 *)arg0)->f24)!=0){
 fn_80379EB8((u8 *)lbl_803DA1F8+0xC7,entry->name);fn_8037D0E8((s32)entry,0);return 0;
 }
 *link=entry;

@@ -1,15 +1,38 @@
 /* Functions from 0x8013E184 to 0x8013E738, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
+/* T_S_SelValue8013AC4C_8013E184_21C: what S_SelValue8013AC4C_8013E184.f21C points to (struct conversion, step 5) */
+#define T_S_SelValue8013AC4C_8013E184_21C_MEMBERS \
+    u8 p0[0x18]; \
+    void *f18; \
+    void *f1C;
+typedef struct T_S_SelValue8013AC4C_8013E184_21C { T_S_SelValue8013AC4C_8013E184_21C_MEMBERS } T_S_SelValue8013AC4C_8013E184_21C;
 /* S_SelValue8013AC4C_8013E184: first parameter of SelValue8013AC4C */
 #define S_SelValue8013AC4C_8013E184_MEMBERS \
     u8 p0[0x21C]; \
-    void *f21C;
+    struct T_S_SelValue8013AC4C_8013E184_21C *f21C;
 typedef struct S_SelValue8013AC4C_8013E184 { S_SelValue8013AC4C_8013E184_MEMBERS } S_SelValue8013AC4C_8013E184;
+/* T_T_Obj80400BA8_4C_21C: what T_Obj80400BA8_4C.f21C points to (struct conversion, step 5) */
+#define T_T_Obj80400BA8_4C_21C_MEMBERS \
+    u8 p0[0x18]; \
+    void *f18; \
+    void *f1C;
+typedef struct T_T_Obj80400BA8_4C_21C { T_T_Obj80400BA8_4C_21C_MEMBERS } T_T_Obj80400BA8_4C_21C;
+/* T_Obj80400BA8_4C: what Obj80400BA8.f4C points to (struct conversion, step 5) */
+#define T_Obj80400BA8_4C_MEMBERS \
+    u8 p0[0xB0]; \
+    u32 fB0; \
+    u8 pB4[0x34]; \
+    u32 fE8; \
+    u8 pEC[0x58]; \
+    s32 f144; \
+    u8 p148[0xD4]; \
+    struct T_T_Obj80400BA8_4C_21C *f21C;
+typedef struct T_Obj80400BA8_4C { T_Obj80400BA8_4C_MEMBERS } T_Obj80400BA8_4C;
 /* Obj80400BA8: vtable lbl_80400BA8 (auto/text_8013E184.c) */
 #define Obj80400BA8_MEMBERS \
     u8 p0[0x4C]; \
-    void *f4C; \
+    struct T_Obj80400BA8_4C *f4C; \
     u8 p50[0x24]; \
     s32 f74; \
     s32 f78;
@@ -104,13 +127,13 @@ M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8013E184 *owner, s32 id, s32 variant) {
     void *entry;
     u32 index;
-    void *table;
+    T_S_SelValue8013AC4C_8013E184_21C *table;
 
     if (owner->f21C == NULL) return 0;
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
-    if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) entry = NULL;
-    else entry = (u8 *)M2C_FIELD(table, void **, 0x1C) + index * 12;
+    if (index >= M2C_FIELD(table->f18, u32 *, 8)) entry = NULL;
+    else entry = (u8 *)table->f1C + index * 12;
     if (entry == NULL) return 0;
     if (variant != 0) {
         if (M2C_FIELD(entry, u8 *, 9) <= 1) return 0;
@@ -236,27 +259,27 @@ void *owner,*entry,*obj; u32 index; s32 part; u8 matrix[0x30];
 fn_803ABC68(arg0);
 if(arg0->f78==0){
 owner=arg0->f4C; part=arg0->f74%4;
-if(!M2C_FIELD(owner,void**,0x21C)) entry=0;
+if(!((T_Obj80400BA8_4C *)owner)->f21C) entry=0;
 else{
 index=fn_801B2D10(owner,0x43);
-obj=M2C_FIELD(owner,void**,0x21C);
-if(index>=M2C_FIELD(M2C_FIELD(obj,void**,0x18),u32*,8)) entry=0;
-else entry=(u8*)M2C_FIELD(obj,void**,0x1C)+index*12;
+obj=((T_Obj80400BA8_4C *)owner)->f21C;
+if(index>=M2C_FIELD(((T_T_Obj80400BA8_4C_21C *)obj)->f18,u32*,8)) entry=0;
+else entry=(u8*)((T_T_Obj80400BA8_4C_21C *)obj)->f1C+index*12;
 if(entry){if((u8)part>=M2C_FIELD(entry,u8*,9)) entry=0;
 else entry=(u8*)M2C_FIELD(entry,void**,4)+(u8)part*12;}else entry=0;
 }
 if(entry){
 owner=fn_801B3700(arg0->f4C,(s32)entry,20000,0);
 if(owner){
-fn_8039EBA4(matrix); M2C_FIELD(owner,s32*,0x144)=0;
-fn_8039E270((u8*)owner+0x114,matrix); M2C_FIELD(owner,u32*,0xE8)|=2;
+fn_8039EBA4(matrix); ((T_Obj80400BA8_4C *)owner)->f144=0;
+fn_8039E270((u8*)owner+0x114,matrix); ((T_Obj80400BA8_4C *)owner)->fE8|=2;
 arg0->f78=1;
 part=fn_8019F2E8(lbl_8056FFBC+0x64,0x44C,0);
 if(part) switch(arg0->f74){
-case 0: fn_801B2D98(part,29,1); M2C_FIELD(arg0->f4C,u32*,0xB0)|=4; break;
-case 1: fn_801B2D98(part,31,1); M2C_FIELD(arg0->f4C,u32*,0xB0)|=4; break;
-case 2: fn_801B2D98(part,27,1); M2C_FIELD(arg0->f4C,u32*,0xB0)|=4; break;
-case 3: fn_801B2D98(part,33,1); M2C_FIELD(arg0->f4C,u32*,0xB0)|=4; break;
+case 0: fn_801B2D98(part,29,1); arg0->f4C->fB0|=4; break;
+case 1: fn_801B2D98(part,31,1); arg0->f4C->fB0|=4; break;
+case 2: fn_801B2D98(part,27,1); arg0->f4C->fB0|=4; break;
+case 3: fn_801B2D98(part,33,1); arg0->f4C->fB0|=4; break;
 case 4: fn_801B2D98(part,41,1); fn_801B2D98(part,42,1); break;
 case 5: fn_801B2D98(part,35,1); fn_801B2D98(part,36,1); break;
 case 6: fn_801B2D98(part,38,1); fn_801B2D98(part,39,1); break;

@@ -2,10 +2,16 @@
 #include "common.h"
 #include "cls/S80145648.h"
 /* structs of this unit (struct conversion, hgen) */
+/* T_S_SelValue8013AC4C_801455D0_21C: what S_SelValue8013AC4C_801455D0.f21C points to (struct conversion, step 5) */
+#define T_S_SelValue8013AC4C_801455D0_21C_MEMBERS \
+    u8 p0[0x18]; \
+    void *f18; \
+    void *f1C;
+typedef struct T_S_SelValue8013AC4C_801455D0_21C { T_S_SelValue8013AC4C_801455D0_21C_MEMBERS } T_S_SelValue8013AC4C_801455D0_21C;
 /* S_SelValue8013AC4C_801455D0: first parameter of SelValue8013AC4C */
 #define S_SelValue8013AC4C_801455D0_MEMBERS \
     u8 p0[0x21C]; \
-    void *f21C;
+    struct T_S_SelValue8013AC4C_801455D0_21C *f21C;
 typedef struct S_SelValue8013AC4C_801455D0 { S_SelValue8013AC4C_801455D0_MEMBERS } S_SelValue8013AC4C_801455D0;
 /* S80145660: first parameter of fn_80145660 */
 #define S80145660_MEMBERS \
@@ -64,13 +70,13 @@ M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_801455D0 *owner, s32 id, s32 variant) {
     void *entry;
     u32 index;
-    void *table;
+    T_S_SelValue8013AC4C_801455D0_21C *table;
 
     if (owner->f21C == NULL) return 0;
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
-    if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) entry = NULL;
-    else entry = (u8 *)M2C_FIELD(table, void **, 0x1C) + index * 12;
+    if (index >= M2C_FIELD(table->f18, u32 *, 8)) entry = NULL;
+    else entry = (u8 *)table->f1C + index * 12;
     if (entry == NULL) return 0;
     if (variant != 0) {
         if (M2C_FIELD(entry, u8 *, 9) <= 1) return 0;
@@ -128,7 +134,7 @@ void fn_801455D0(void **arg0) {
 
 void fn_80145648(S80145648 *arg0) {
     arg0->f0 = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    arg0->f4 = 0;
     arg0->fC = -1;
 }
 

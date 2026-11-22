@@ -3,7 +3,9 @@
 /* Obj80415D10: vtable lbl_80415D10 (auto/text_802A0890.c); ctor/dtor fn_802A0890 */
 #define Obj80415D10_MEMBERS \
     u8 *f0; \
-    u8 p4[0x10]; \
+    void *f4; \
+    u8 p8[0x8]; \
+    void *f10; \
     s32 f14; \
     s32 f18; \
     s32 f1C; \

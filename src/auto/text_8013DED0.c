@@ -1,10 +1,16 @@
 /* Functions from 0x8013DED0 to 0x8013E184, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
+/* T_S_SelValue8013AC4C_8013DED0_21C: what S_SelValue8013AC4C_8013DED0.f21C points to (struct conversion, step 5) */
+#define T_S_SelValue8013AC4C_8013DED0_21C_MEMBERS \
+    u8 p0[0x18]; \
+    void *f18; \
+    void *f1C;
+typedef struct T_S_SelValue8013AC4C_8013DED0_21C { T_S_SelValue8013AC4C_8013DED0_21C_MEMBERS } T_S_SelValue8013AC4C_8013DED0_21C;
 /* S_SelValue8013AC4C_8013DED0: first parameter of SelValue8013AC4C */
 #define S_SelValue8013AC4C_8013DED0_MEMBERS \
     u8 p0[0x21C]; \
-    void *f21C;
+    struct T_S_SelValue8013AC4C_8013DED0_21C *f21C;
 typedef struct S_SelValue8013AC4C_8013DED0 { S_SelValue8013AC4C_8013DED0_MEMBERS } S_SelValue8013AC4C_8013DED0;
 /* Obj80400A50: vtable lbl_80400A50 (auto/text_8013DED0.c) */
 #define Obj80400A50_MEMBERS
@@ -139,13 +145,13 @@ M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8013DED0 *owner, s32 id, s32 variant) {
     void *entry;
     u32 index;
-    void *table;
+    T_S_SelValue8013AC4C_8013DED0_21C *table;
 
     if (owner->f21C == NULL) return 0;
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
-    if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) entry = NULL;
-    else entry = (u8 *)M2C_FIELD(table, void **, 0x1C) + index * 12;
+    if (index >= M2C_FIELD(table->f18, u32 *, 8)) entry = NULL;
+    else entry = (u8 *)table->f1C + index * 12;
     if (entry == NULL) return 0;
     if (variant != 0) {
         if (M2C_FIELD(entry, u8 *, 9) <= 1) return 0;

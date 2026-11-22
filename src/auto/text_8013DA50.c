@@ -1,10 +1,16 @@
 /* Functions from 0x8013DA50 to 0x8013DED0, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
+/* T_S_SelValue8013AC4C_8013DA50_21C: what S_SelValue8013AC4C_8013DA50.f21C points to (struct conversion, step 5) */
+#define T_S_SelValue8013AC4C_8013DA50_21C_MEMBERS \
+    u8 p0[0x18]; \
+    void *f18; \
+    void *f1C;
+typedef struct T_S_SelValue8013AC4C_8013DA50_21C { T_S_SelValue8013AC4C_8013DA50_21C_MEMBERS } T_S_SelValue8013AC4C_8013DA50_21C;
 /* S_SelValue8013AC4C_8013DA50: first parameter of SelValue8013AC4C */
 #define S_SelValue8013AC4C_8013DA50_MEMBERS \
     u8 p0[0x21C]; \
-    void *f21C;
+    struct T_S_SelValue8013AC4C_8013DA50_21C *f21C;
 typedef struct S_SelValue8013AC4C_8013DA50 { S_SelValue8013AC4C_8013DA50_MEMBERS } S_SelValue8013AC4C_8013DA50;
 /* Obj80400918: vtable lbl_80400918 (auto/text_8013DA50.c) */
 #define Obj80400918_MEMBERS
@@ -159,13 +165,13 @@ M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8013DA50 *owner, s32 id, s32 variant) {
     void *entry;
     u32 index;
-    void *table;
+    T_S_SelValue8013AC4C_8013DA50_21C *table;
 
     if (owner->f21C == NULL) return 0;
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
-    if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) entry = NULL;
-    else entry = (u8 *)M2C_FIELD(table, void **, 0x1C) + index * 12;
+    if (index >= M2C_FIELD(table->f18, u32 *, 8)) entry = NULL;
+    else entry = (u8 *)table->f1C + index * 12;
     if (entry == NULL) return 0;
     if (variant != 0) {
         if (M2C_FIELD(entry, u8 *, 9) <= 1) return 0;
@@ -226,7 +232,7 @@ void *fn_8013DA50(Obj8040096C *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     f1 = lbl_80572E20[0];
     f0 = arg0->fBC;
     f3 = f2 + f1;
-    flagsB0 = M2C_FIELD(arg0, u32 *, 0xB0);
+    flagsB0 = (u32)arg0->fB0;
     f4 = f0 + f1;
     flagsAC = arg0->fAC | 0x2000;
     midB0 = flagsB0 | 0x08000000;
@@ -242,7 +248,7 @@ void *fn_8013DA50(Obj8040096C *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     arg0->fC4 = f3;
     arg0->fC8 = lbl_80572E28[0];
     arg0->fA4 = arg0->fA4 | 0x02000000;
-    M2C_FIELD(arg0, u32 *, 0xB0) = midB0 | 0x40;
+    arg0->fB0 = midB0 | 0x40;
     switch (type) {
     case 1:
         arg0->f4CC = 0x40;
@@ -314,12 +320,12 @@ void fn_8013DBF8(Obj8040096C *arg0, s32 arg1)
     case 0:
       if ((M2C_FIELD(lbl_8056FF68, s32 *, 0x248)) & (arg0->f4CC))
     {
-      M2C_FIELD(arg0, s32 *, 0xAC) &= ~0x2000;
+      arg0->fAC &= ~0x2000;
     }
       break;
 
     case 12:
-      if ((M2C_FIELD(arg0, s32 *, 0xA4)) & 0x01000000)
+      if (((s32)arg0->fA4) & 0x01000000)
     {
       AddField244Bits(arg0->f4CC);
     }
@@ -335,7 +341,7 @@ void fn_8013DBF8(Obj8040096C *arg0, s32 arg1)
       v[2] = z;
       v[1] = y;
       v[3] = lbl_80572E28[0];
-      M2C_FIELD(arg0, s32 *, 0xA4) |= 0x02000000;
+      arg0->fA4 |= 0x02000000;
       arg0->fB0 |= 0x40;
       break;
     }

@@ -9,18 +9,12 @@
     s32 f1D0; \
     s32 f1D4;
 typedef struct S803A310C { S803A310C_MEMBERS } S803A310C;
-/* S803A3230: first parameter of fn_803A3230 */
+/* S803A3230: first parameter of fn_803A3230, fn_803A326C */
 #define S803A3230_MEMBERS \
     u8 f0; \
     u8 p1[0x3]; \
     s32 f4;
 typedef struct S803A3230 { S803A3230_MEMBERS } S803A3230;
-/* S803A326C: first parameter of fn_803A326C */
-#define S803A326C_MEMBERS \
-    u8 f0; \
-    u8 p1[0x3]; \
-    s32 f4;
-typedef struct S803A326C { S803A326C_MEMBERS } S803A326C;
 /* S803A3290: first parameter of fn_803A3290 */
 #define S803A3290_MEMBERS \
     u8 p0[0x18]; \
@@ -29,20 +23,13 @@ typedef struct S803A326C { S803A326C_MEMBERS } S803A326C;
     u8 p1D[0x3]; \
     s32 f20;
 typedef struct S803A3290 { S803A3290_MEMBERS } S803A3290;
-/* S803A3590: first parameter of fn_803A3590 */
+/* S803A3590: first parameter of fn_803A3590, fn_803A3628 */
 #define S803A3590_MEMBERS \
     f32 f0; \
     f32 f4; \
     f32 f8; \
     f32 fC;
 typedef struct S803A3590 { S803A3590_MEMBERS } S803A3590;
-/* S803A3628: first parameter of fn_803A3628 */
-#define S803A3628_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8; \
-    f32 fC;
-typedef struct S803A3628 { S803A3628_MEMBERS } S803A3628;
 
 static inline u16 SwapU16(u16 v) {
     return __lhbrx(&v, 0);
@@ -275,7 +262,7 @@ void fn_803A3230(S803A3230 *arg0, u16 *arg1) {
     }
 }
 
-u8 fn_803A326C(S803A326C *arg0) {
+u8 fn_803A326C(S803A3230 *arg0) {
     u8 var_r4;
 
     var_r4 = 0;
@@ -419,7 +406,7 @@ s32 fn_803A3590(S803A3590 *arg0, void *arg1) {
     return 1;
 }
 
-s32 fn_803A3628(S803A3628 *arg0, void *arg1) {
+s32 fn_803A3628(S803A3590 *arg0, void *arg1) {
     f32 v0;
     u32 u0;
     f32 v1;

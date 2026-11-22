@@ -4,7 +4,7 @@
 #define Obj80439F90_MEMBERS \
     u8 *f0; \
     s32 f4; \
-    void *f8; \
+    u32 f8; \
     s32 fC; \
     s32 f10; \
     s32 f14; \

@@ -28,24 +28,13 @@ typedef struct S802AC550 { S802AC550_MEMBERS } S802AC550;
     s8 f31C; \
     s8 f31D;
 typedef struct S802AC5A0 { S802AC5A0_MEMBERS } S802AC5A0;
-/* S802AC5C0: first parameter of fn_802AC5C0 */
-#define S802AC5C0_MEMBERS \
-    u8 p0[0x31C]; \
-    u8 f31C; \
-    u8 f31D;
-typedef struct S802AC5C0 { S802AC5C0_MEMBERS } S802AC5C0;
-/* S802AC640: first parameter of fn_802AC640 */
+/* S802AC640: first parameter of fn_802AC640, fn_802AC5C0, fn_802AC710 */
 #define S802AC640_MEMBERS \
     u8 p0[0x318]; \
     s32 f318; \
     u8 f31C; \
     u8 f31D;
 typedef struct S802AC640 { S802AC640_MEMBERS } S802AC640;
-/* S802AC710: first parameter of fn_802AC710 */
-#define S802AC710_MEMBERS \
-    u8 p0[0x31C]; \
-    u8 f31C;
-typedef struct S802AC710 { S802AC710_MEMBERS } S802AC710;
 
 #pragma cplusplus on
 struct VJob {
@@ -334,7 +323,7 @@ void fn_802AC5A0(S802AC5A0 *arg0) {
 }
 
 #pragma dont_inline on
-void *fn_802AC5C0(S802AC5C0 *arg0, s32 arg1) {
+void *fn_802AC5C0(S802AC640 *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     void *fn_802ABEE0();
     M2C_UNK OSJoinThread(void *, s32);
@@ -358,7 +347,7 @@ s32 fn_802AC640(S802AC640 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 OSCreateThread(void *, void *, void *, s32, s32, s32, s32);
     M2C_UNK OSJoinThread(void *, s32);
     M2C_UNK OSResumeThread(void *);
-    s32 fn_802AC710(S802AC710 *);
+    s32 fn_802AC710(S802AC640 *);
 
     if (arg0->f31D != 0) {
         arg0->f31C = 1;
@@ -376,7 +365,7 @@ s32 fn_802AC640(S802AC640 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 1;
 }
 
-s32 fn_802AC710(S802AC710 *arg0) {
+s32 fn_802AC710(S802AC640 *arg0) {
     void *fn_802ABEE0();
     M2C_UNK fn_802AC360(void *);
 

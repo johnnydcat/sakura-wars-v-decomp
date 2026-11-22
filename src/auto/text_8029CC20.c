@@ -23,19 +23,10 @@ typedef struct S8029CF10 { S8029CF10_MEMBERS } S8029CF10;
     s32 f10; \
     f32 f14;
 typedef struct S8029CF40 { S8029CF40_MEMBERS } S8029CF40;
-/* S8029CF60: first parameter of fn_8029CF60 */
-#define S8029CF60_MEMBERS \
-    u8 p0[0x4]; \
-    f32 f4; \
-    u32 f8; \
-    u8 pC[0x4]; \
-    u32 f10; \
-    f32 f14;
-typedef struct S8029CF60 { S8029CF60_MEMBERS } S8029CF60;
-/* S8029D000: first parameter of fn_8029D000 */
+/* S8029D000: first parameter of fn_8029D000, fn_8029CF60 */
 #define S8029D000_MEMBERS \
     f32 f0; \
-    u8 p4[0x4]; \
+    f32 f4; \
     u32 f8; \
     u8 fC; \
     u8 pD[0x3]; \
@@ -185,7 +176,7 @@ s32 fn_8029CE00(s32 arg0) {
     return count;
 }
 
-void *fn_8029CE60(s32 arg0) {
+void *fn_8029CE60(S8029CE60 *arg0) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
     s32 level;
@@ -197,19 +188,19 @@ void *fn_8029CE60(s32 arg0) {
         OSRestoreInterrupts(level);
         return NULL;
     }
-    M2C_FIELD(arg0, s32 *, 0) = M2C_FIELD(node, s32 *, 0);
+    arg0->f0 = (void *)(M2C_FIELD(node, s32 *, 0));
     OSRestoreInterrupts(level);
     return node;
 }
 
-void fn_8029CEC0(s32 arg0, void *arg1) {
+void fn_8029CEC0(S8029CEC0 *arg0, void *arg1) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
     s32 level;
 
     level = OSDisableInterrupts();
     M2C_FIELD(arg1, s32 *, 0) = ((S8029CEC0 *)arg0)->f0;
-    M2C_FIELD(arg0, void **, 0) = arg1;
+    arg0->f0 = (s32)arg1;
     OSRestoreInterrupts(level);
 }
 
@@ -225,7 +216,7 @@ void fn_8029CF40(S8029CF40 *arg0) {
     arg0->f10 = 0;
 }
 
-void fn_8029CF60(S8029CF60 *arg0, s32 arg1) {
+void fn_8029CF60(S8029D000 *arg0, s32 arg1) {
     f32 temp_f1;
     s32 var_r4;
     u32 temp_r0;

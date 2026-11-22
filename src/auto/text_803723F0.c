@@ -125,13 +125,13 @@ void * fn_80372504(Obj80439370 *arg0, s32 arg1, s32 arg2);
 void *fn_80372504(Obj80439370 *arg0, s32 arg1, s32 arg2) {
     extern void * lbl_80439370[];
 
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    arg0->f4 = 0;
     arg0->f8 = 0;
     arg0->fC = 0;
     arg0->f10 = lbl_80439370;
     arg0->f0 = 0x534C5048;
-    M2C_FIELD(arg0, s32 *, 0x14) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    arg0->f14 = (void *)arg1;
+    arg0->f18 = (void *)0;
     arg0->f1C = arg2;
     return arg0;
 }
@@ -144,11 +144,11 @@ void *fn_8037253C(Obj80439370 *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         arg0->f10 = lbl_80439370;
-        if (M2C_FIELD(arg0, s32 *, 0x18) != 0) {
+        if ((s32)arg0->f18 != 0) {
             fn_8036A57C(3, 0x37);
         }
         if (arg0 != NULL) {
-            M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DF4E0;
+            arg0->f10 = lbl_803DF4E0;
             arg0->f0 = 0x44414544;
         }
         if (arg1 > 0) {

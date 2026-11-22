@@ -1,15 +1,20 @@
 #ifndef CLS_S801B27DC_H
 #define CLS_S801B27DC_H
+/* T_S801B27DC_1A8: what S801B27DC.f1A8 points to (struct conversion, step 5) */
+#define T_S801B27DC_1A8_MEMBERS \
+    u8 p0[0x48]; \
+    u32 f48;
+typedef struct T_S801B27DC_1A8 { T_S801B27DC_1A8_MEMBERS } T_S801B27DC_1A8;
 /* S801B27DC: first parameter of fn_801B27DC */
 #define S801B27DC_MEMBERS \
     u8 p0[0x90]; \
     s32 f90; \
     s32 f94; \
     u8 p98[0xC]; \
-    u32 fA4; \
+    s32 fA4; \
     u8 pA8[0x4]; \
     u32 fAC; \
-    u32 fB0; \
+    s32 fB0; \
     u8 pB4[0x8]; \
     f32 fBC; \
     f32 fC0; \
@@ -24,7 +29,7 @@
     s32 fF0; \
     s32 fF4; \
     u8 pF8[0xB0]; \
-    void *f1A8; \
+    struct T_S801B27DC_1A8 *f1A8; \
     u8 p1AC[0x1C]; \
     f32 f1C8; \
     u8 p1CC[0x4]; \

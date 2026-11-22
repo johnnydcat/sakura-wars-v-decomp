@@ -1,6 +1,20 @@
 /* Functions from 0x8004B64C to 0x8004BA20, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
+/* T_T_Obj803E64B8_2C_0: what T_Obj803E64B8_2C.f0 points to (struct conversion, step 5) */
+#define T_T_Obj803E64B8_2C_0_MEMBERS \
+    u32 f0; \
+    u32 f4;
+typedef struct T_T_Obj803E64B8_2C_0 { T_T_Obj803E64B8_2C_0_MEMBERS } T_T_Obj803E64B8_2C_0;
+/* T_Obj803E64B8_2C: what Obj803E64B8.f2C points to (struct conversion, step 5) */
+#define T_Obj803E64B8_2C_MEMBERS \
+    struct T_T_Obj803E64B8_2C_0 *f0; \
+    f32 f4; \
+    u32 f8; \
+    u32 fC; \
+    f32 f10; \
+    f32 f14;
+typedef struct T_Obj803E64B8_2C { T_Obj803E64B8_2C_MEMBERS } T_Obj803E64B8_2C;
 /* Obj803E64B8: vtable lbl_803E64B8 (auto/text_8004B64C.c); ctor/dtor fn_8004B64C; alloc size 0x38 */
 #define Obj803E64B8_MEMBERS \
     s32 f0; \
@@ -8,7 +22,7 @@
     u8 p8[0x14]; \
     void *f1C; \
     u8 p20[0xC]; \
-    void *f2C; \
+    struct T_Obj803E64B8_2C *f2C; \
     void *f30; \
     f32 f34;
 typedef struct Obj803E64B8 { Obj803E64B8_MEMBERS } Obj803E64B8;
@@ -114,10 +128,10 @@ void *fn_8004B64C(Obj803E64B8 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
  fn_80022978(arg0);
  arg0->f4=lbl_803E64B8;
  fn_80022E60(arg0);
- p=M2C_FIELD(arg0,u32***,0x2C);
+ p=(u32**)arg0->f2C;
  x=*p[0];
- if(ABDA_SWAP32(x)<1U) { M2C_FIELD(arg0,u32*,0)|=0x40000000; return arg0; }
- M2C_FIELD(arg0,s32*,0x30)=0;
+ if(ABDA_SWAP32(x)<1U) { arg0->f0|=0x40000000; return arg0; }
+ arg0->f30 = (void *)0;
  arg0->f34=0.0f;
  return arg0;
 }
@@ -172,9 +186,9 @@ void fn_8004B81C(Obj803E64B8 *arg0) {
     f32 v;
 
     if (!(arg0->f0 & 0x40000000)) {
-        raw = M2C_FIELD(arg0->f2C, u32 *, 8);
+        raw = arg0->f2C->f8;
         t = fn_80022DB8(arg0, ABDA_SWAP32(raw));
-        v = M2C_FIELD(arg0->f2C, f32 *, 4);
+        v = arg0->f2C->f4;
         t = 0.5f * (t * t);
         u = __lwbrx(&v, 0);
         arg0->f34 = t * *(f32 *)&u;
@@ -197,30 +211,30 @@ extern "C" void fn_8004B8E0(Obj803E64B8 *arg0) {
  f32 va;
  f32 value;
  u32 raw;
- void *data;
+ T_Obj803E64B8_2C *data;
  u32 flags;
  u32 off;
  u32 count;
  u32 i;
  u32 val;
  void *obj;
- flags=M2C_FIELD(arg0,u32 *,0);
+ flags=(u32)arg0->f0;
  if((flags&0x40000000)||!(flags&0x10000000)) return;
  data=arg0->f2C;
- va=M2C_FIELD(data,f32 *,0x14);
- raw=M2C_FIELD(data,u32 *,0xC);
+ va=data->f14;
+ raw=data->fC;
  ua=SwapU32p_8004747C(&va);
  va=*(f32 *)&ua;
- vb=M2C_FIELD(data,f32 *,0x10);
+ vb=data->f10;
  ub=SwapU32p_8004747C(&vb);
  vb=*(f32 *)&ub;
  value=fn_80023768(arg0->f34,ABDA_SWAP32(raw),vb,va);
  i = 0;
  off = 0;
- val = M2C_FIELD(M2C_FIELD(arg0->f2C, u32 **, 0), u32 *, 0);
+ val = arg0->f2C->f0->f0;
  count = ABDA_SWAP32(val);
  while (i < count) {
-  val = M2C_FIELD((u8 *) M2C_FIELD(M2C_FIELD(arg0->f2C, u32 **, 0), u32 *, 4) + off, u32 *, 0);
+  val = M2C_FIELD((u8 *) arg0->f2C->f0->f4 + off, u32 *, 0);
   val = M2C_FIELD((u8 *) M2C_FIELD((u8 *) val + 4, u32 *, 0), u32 *, 0);
   obj = arg0->f30;
   ((VBase4Update *)obj)->v12(ABDA_SWAP32(val), value);

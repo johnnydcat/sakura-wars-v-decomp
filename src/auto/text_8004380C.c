@@ -1,12 +1,19 @@
 /* Functions from 0x8004380C to 0x80043C04, a part of text_80043650.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
+/* T_Obj803E5EB8_2C: what Obj803E5EB8.f2C points to (struct conversion, step 5) */
+#define T_Obj803E5EB8_2C_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8; \
+    u32 fC;
+typedef struct T_Obj803E5EB8_2C { T_Obj803E5EB8_2C_MEMBERS } T_Obj803E5EB8_2C;
 /* Obj803E5EB8: vtable lbl_803E5EB8 (auto/text_8004380C.c); ctor/dtor fn_8004380C; alloc size 0x50 */
 #define Obj803E5EB8_MEMBERS \
     u32 f0; \
     void *f4; \
     u8 p8[0x24]; \
-    void *f2C; \
+    struct T_Obj803E5EB8_2C *f2C; \
     s32 f30; \
     s32 f34; \
     s32 f38; \
@@ -140,19 +147,19 @@ void fn_80043924(Obj803E5EB8 *arg0) {
 
  u32 b0; f32 v0; u32 b4; f32 v4; u32 b8; f32 v8;
  s32 r30; s32 r29; u32 raw; f32 t; f32 time; f32 half; f32 value;
- raw=M2C_FIELD(arg0->f2C,u32*,0xC);
+ raw=arg0->f2C->fC;
  if(ABDA_SWAP32(raw)!=0) {
  time=fn_80022DB8(arg0,ABDA_SWAP32(raw));
  half=0.5f*time;
  t=half*time;
- value=M2C_FIELD(arg0->f2C,f32*,8);
+ value=arg0->f2C->f8;
  v8=value;
  b8=__lwbrx(&v8,0);
  r29=fn_80381544(182.044449f*(t* *(f32*)&b8));
- v4=M2C_FIELD(arg0->f2C,f32*,4);
+ v4=arg0->f2C->f4;
  b4=__lwbrx(&v4,0);
  r30=fn_80381544(182.044449f*(t* *(f32*)&b4));
- v0=M2C_FIELD(arg0->f2C,f32*,0);
+ v0=arg0->f2C->f0;
  b0=__lwbrx(&v0,0);
  arg0->f30=fn_80381544(182.044449f*(t* *(f32*)&b0));
  arg0->f34=r30;
@@ -174,17 +181,17 @@ void fn_80043A54(Obj803E5EB8 *arg0, f32 dt) {
  arg0->f30=x;
  arg0->f34=y;
  arg0->f38=z;
- raw=M2C_FIELD(arg0->f2C,u32*,0xC);
+ raw=arg0->f2C->fC;
  t=fn_80022DB8(arg0,ABDA_SWAP32(raw));
  next=t+dt;
- v8=M2C_FIELD(arg0->f2C,f32*,8);
+ v8=arg0->f2C->f8;
  t=0.5f*(next*next-t*t);
  b8=__lwbrx(&v8,0);
  r29=fn_80381544(182.044449f*(t* *(f32*)&b8));
- v4=M2C_FIELD(arg0->f2C,f32*,4);
+ v4=arg0->f2C->f4;
  b4=__lwbrx(&v4,0);
  r30=fn_80381544(182.044449f*(t* *(f32*)&b4));
- v0=M2C_FIELD(arg0->f2C,f32*,0);
+ v0=arg0->f2C->f0;
  b0=__lwbrx(&v0,0);
  arg0->f40=fn_80381544(182.044449f*(t* *(f32*)&b0));
  arg0->f44=r30;

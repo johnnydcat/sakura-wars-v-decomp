@@ -20,11 +20,11 @@ s32 fn_803A9750(s32 arg0, s32 arg1) {
     return arg0 - arg1;
 }
 
-s32 fn_803A9758(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 fn_803A9758(S803A31D4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 fn_803A4F18(void *, s32, s32, s32);
     s32 stride;
 
-    stride = (arg3 == 0 ? M2C_FIELD(arg0, s32 *, 0x1D0) : M2C_FIELD(arg0, s32 *, 0x1D4)) * 4;
+    stride = (arg3 == 0 ? (s32)arg0->f1D0 : (s32)arg0->f1D4) * 4;
     while (arg2 > 0) {
         if (fn_803A4F18(arg0, arg1, 0, arg3) == 0) {
             return 0;

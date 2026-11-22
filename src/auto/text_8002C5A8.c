@@ -221,7 +221,7 @@ void *fn_8002C768(Obj803E5660 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     arg0->f14 |= 0x40;
     raw = M2C_FIELD(arg0->f2C, u32 *, 4);
     if ((s32) (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) >= 8) {
-        M2C_FIELD(arg0, s32 *, 0) |= 0x40000000;
+        arg0->f0 |= 0x40000000;
         return arg0;
     }
     return arg0;
@@ -235,9 +235,9 @@ void *fn_8002C7FC(Obj803E5660 *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         arg0->f4 = lbl_803E5660;
-        n = M2C_FIELD(arg0->f28, s32 *, 0x4C);
+        n = arg0->f28->f4C;
         if (n >= 0 && arg0->f34 == 0) {
-            fn_80022370(M2C_FIELD(arg0->f20, s32 *, 0x64), arg0->f30, n, arg0->f38);
+            fn_80022370(arg0->f20->f64, arg0->f30, n, arg0->f38);
         }
         fn_80022A28(arg0, 0);
         if (arg1 > 0) {
@@ -269,19 +269,19 @@ void fn_8002C8FC(Obj803E5660 *arg0) {
     void *h;
     u32 raw;
 
-    if (M2C_FIELD(arg0->f28, s32 *, 0x4C) < 0) {
+    if (arg0->f28->f4C < 0) {
         fn_8002CA8C(arg0);
-        if (M2C_FIELD(arg0->f28, s32 *, 0x4C) < 0) {
+        if (arg0->f28->f4C < 0) {
             return;
         }
     }
-    h = (void *)fn_8002246C(M2C_FIELD(arg0->f20, s32 *, 0x64), M2C_FIELD(arg0->f28, s32 *, 0x4C));
+    h = (void *)fn_8002246C(arg0->f20->f64, arg0->f28->f4C);
     arg0->f30 = lbl_805709A0;
-    raw = *M2C_FIELD(arg0, u32 **, 0x2C);
+    raw = *(u32 *)arg0->f2C;
     switch ((s32)ABDA_SWAP32(raw)) {
     case 0:
         fn_80369D3C(h, 0);
-        SetAll_800222C8(M2C_FIELD(arg0, void **, 0x30), (s32)h);
+        SetAll_800222C8((void *)arg0->f30, (s32)h);
         return;
     case 1:
         fn_80369D3C(h, 2);
@@ -293,20 +293,20 @@ void fn_8002C8FC(Obj803E5660 *arg0) {
         fn_80369D3C(h, 6);
         break;
     }
-    SetSlot_800222C8(M2C_FIELD(arg0, void **, 0x30), M2C_FIELD(arg0->f28, s32 *, 0x4C), (s32)h);
+    SetSlot_800222C8((void *)arg0->f30, arg0->f28->f4C, (s32)h);
 }
 
 void fn_8002CA14(Obj803E5660 *arg0) {
 
     s32 n;
 
-    if (!(M2C_FIELD(arg0, s32 *, 0) & 0x40000000) && arg0->f34 == 0) {
-        n = M2C_FIELD(arg0->f28, s32 *, 0x4C);
+    if (!((s32)arg0->f0 & 0x40000000) && arg0->f34 == 0) {
+        n = arg0->f28->f4C;
         if (n < 8) {
-            fn_80022370(M2C_FIELD(arg0->f20, s32 *, 0x64), arg0->f30, n, arg0->f38);
+            fn_80022370(arg0->f20->f64, arg0->f30, n, arg0->f38);
         }
         arg0->f34 = 1;
-        M2C_FIELD(arg0, s32 *, 0) |= 0x08000000;
+        arg0->f0 |= 0x08000000;
     }
 }
 

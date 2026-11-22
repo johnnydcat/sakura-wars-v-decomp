@@ -153,7 +153,7 @@ void fn_80047944(Obj803E61B8 *arg0) {
     u32 raw;
     f32 scale;
     f32 t;
-    raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0xC);
+    raw = M2C_FIELD((void *)arg0->f2C, u32 *, 0xC);
     t = fn_80022DB8(arg0, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
     scale = 0.5f * (t * t);
     SetVec4_80046DF0(&arg0->f30, scale * SwapF32Pair_8005F35C(arg0->f2C + 0) + 1.0f, scale * SwapF32Pair_8005F35C(arg0->f2C + 1) + 1.0f, scale * SwapF32Pair_8005F35C(arg0->f2C + 2) + 1.0f, 1.0f);
