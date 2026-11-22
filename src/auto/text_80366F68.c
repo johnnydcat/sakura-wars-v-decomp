@@ -819,34 +819,31 @@ void *fn_80366F68(void *arg0) {
     return arg0;
 }
 
-#pragma opt_strength_reduction off
-void fn_80366FC0(void *arg0) {
 typedef struct Ent66 { u16 idx; u16 a; u16 b; struct Ent66 *next; } Ent66;
-typedef struct { u8 pad[0x14]; Ent66 ent[256]; } Pool66;
-Pool66 *pool = (Pool66 *)arg0;
-u8 *p = arg0;
-s32 i;
-s32 k;
-struct { u32 v; } j;
-Ent66 *e;
-struct { u8 *v; } q;
-for (i = 0; i < 256; i++, p += 12) {
-M2C_FIELD(p, u16 *, 0x14) = i;
-M2C_FIELD(p, u16 *, 0x16) = 0;
-M2C_FIELD(p, u16 *, 0x18) = 0;
-M2C_FIELD(p, Ent66 **, 0x1C) = &pool->ent[i + 1];
+typedef struct { Ent66 *a, *b, *c; } Bkt66;
+typedef struct { u8 pad[0x14]; Ent66 ent[256]; Bkt66 bkt[32]; s32 flag; } Pool66;
+
+/* j is a one-member struct so its register is numbered above the bucket pointer's;
+   the int copy of the unsigned index keeps each unrolled copy's index a separate web. */
+void fn_80366FC0(void *arg0) {
+    Pool66 *pool = (Pool66 *)arg0;
+    int i;
+    struct { u32 v; } j;
+    int k;
+
+    for (i = 0; i < 256; i++) {
+        pool->ent[i].idx = i;
+        pool->ent[i].a = 0;
+        pool->ent[i].b = 0;
+        pool->ent[i].next = &pool->ent[i + 1];
+    }
+    for (k = 0, j.v = 0; k < 32; k++, j.v += 8) {
+        i = j.v;
+        pool->bkt[k].a = pool->bkt[k].b = pool->bkt[k].c = &pool->ent[i];
+        pool->ent[i + 7].next = NULL;
+    }
+    pool->flag = 1;
 }
-q.v = arg0;
-for (k = 0, j.v = 0; k < 32; k++, j.v += 8, q.v += 12) {
-e = &pool->ent[j.v];
-M2C_FIELD(q.v, Ent66 **, 0xC1C) = e;
-M2C_FIELD(q.v, Ent66 **, 0xC18) = e;
-M2C_FIELD(q.v, Ent66 **, 0xC14) = e;
-pool->ent[j.v + 7].next = NULL;
-}
-M2C_FIELD(arg0, s32 *, 0xD94) = 1;
-}
-#pragma opt_strength_reduction reset
 
 void fn_8036722C(void *arg0) {
  s32 i; u8 *p = arg0;
