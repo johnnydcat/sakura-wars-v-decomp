@@ -4756,32 +4756,37 @@ s32 fn_802559F8(void *arg0) {
     typedef s32 (*CreateFn)(void *, void *);
     typedef void (*BindFn)(s32, s32);
     s32 h0, h1, h2, h3, h4, h5;
-    s64 *a;
     CriZeroSub559F8 *b;
     u8 *desc;
     s32 i;
-CreateFn create;
 
-    a = (s64 *) arg0;
+    b = &((CriZeroObj559F8 *) arg0)->sub;
+    /* dead store (overwritten by the first loop): keeps b in a register with a known
+       offset, so the loads below are scheduled above the last zero stores */
+    *(void **) arg0 = b;
     for (i = 0; i < 17; i++) {
-        *a++ = 0;
+        ((CriZeroObj559F8 *) arg0)->first[i] = 0;
     }
-    b = (CriZeroSub559F8 *) a;
     for (i = 0; i < 17; i++) {
         ((CriZeroObj559F8 *) arg0)->sub.pre[i] = 0;
     }
-    for (i = 0; i < 17; i++) {
+    for (i = 0; i < 18; i++) {
         b->arr[i] = 0;
     }
-    for (i = 0; i < 17; i++) {
-        b->arr[17 + i] = 0;
+    for (i = 0; i < 16; i++) {
+        b->arr[18 + i] = 0;
     }
-    create=M2C_FIELD(arg0, CreateFn *, 0xD3C);
-    for (i = 0; i < 17; i++) {
+    for (i = 0; i < 8; i++) {
         b->arr[34 + i] = 0;
     }
-    for (i = 0; i < 11; i++) {
-        b->arr[51 + i] = 0;
+    for (i = 0; i < 8; i++) {
+        b->arr[42 + i] = 0;
+    }
+    for (i = 0; i < 8; i++) {
+        b->arr[50 + i] = 0;
+    }
+    for (i = 0; i < 4; i++) {
+        b->arr[58 + i] = 0;
     }
     desc = (u8 *) arg0 + 0x9C4;
     M2C_FIELD(desc, s32 *, 0x24) = M2C_FIELD(arg0, s32 *, 0xC8C);
@@ -4790,7 +4795,7 @@ CreateFn create;
     M2C_FIELD(desc, s32 *, 0x2C) = M2C_FIELD(arg0, s32 *, 0xD4C);
     M2C_FIELD(desc, void **, 0x28) = (u8 *) arg0 + 0xCF0;
     M2C_FIELD(desc, s32 *, 0x1C) = M2C_FIELD(arg0, s32 *, 0xD0C);
-    h0 = create(arg0, desc);
+    h0 = M2C_FIELD(arg0, CreateFn *, 0xD3C)(arg0, desc);
     M2C_FIELD(desc, s32 *, 0x1C) = M2C_FIELD(arg0, s32 *, 0xD10);
     h1 = M2C_FIELD(arg0, CreateFn *, 0xD3C)(arg0, desc);
     M2C_FIELD(desc, s32 *, 0x1C) = M2C_FIELD(arg0, s32 *, 0xD14);
