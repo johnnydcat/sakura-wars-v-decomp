@@ -176,9 +176,6 @@ struct VObj80331 {
     virtual s32 slot19();
     virtual void glyph(void *, s32);
 };
-#pragma cplusplus reset
-
-#pragma cplusplus on
 struct CharIter;
 typedef u16 (CharIter::*CharReadFn)();
 struct CharIter {

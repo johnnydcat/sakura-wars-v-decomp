@@ -92,19 +92,9 @@ void *lbl_803FB3F4[0x39] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_
 
 extern s32 lbl_8056FFBC;
 
-#pragma cplusplus on
-struct UiNode48220 { u8 pad[0x10]; virtual void v00(); virtual void v01(); virtual void v02(); virtual s32 v03(s32); };
-extern "C" { static inline s32 ResolveNode48220(void *p,s32 id) { return ((UiNode48220*)p)->v03(id); } }
-#pragma cplusplus reset
-
 extern void *lbl_8056FFC8;
 
-#pragma cplusplus on
-
-extern "C" s32 lbl_8056FFBC;
-extern "C" void *fn_8001787C(s32);
-
-#pragma cplusplus reset
+void *fn_8001787C(s32);
 
 M2C_UNK fn_801A3E10(void *a);
 
@@ -291,14 +281,6 @@ void fn_80108810(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 void * fn_80108880(void *arg0);
-
-#pragma cplusplus on
-
-extern "C" const s32 lbl_803BCA40[];
-
-extern "C" s32 fn_8019F2E8(s32, s32, s32);
-
-extern "C" M2C_UNK fn_801C19C8(void *, s32);
 
 /* data (moved from auto_data/sdata2_805725B0.c) */
 const f32 lbl_805726C8 = 0.0f;  /* 0x805726C8 */

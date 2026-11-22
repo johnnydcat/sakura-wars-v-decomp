@@ -1,5 +1,8 @@
 /* Functions from 0x8003402C to 0x80034410, a part of text_8003242C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cpp/Obj803E5180.hpp"
+
+extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* T_Obj803E5A60_2C: what Obj803E5A60.f2C points to (struct conversion, step 5) */
 #define T_Obj803E5A60_2C_MEMBERS \
@@ -58,36 +61,8 @@ extern s32 lbl_8056FDA0;
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
-#pragma cplusplus on
-
-extern "C" const f32 lbl_80571500;
-extern "C" const f32 lbl_80571504;
-
-extern "C" u8 lbl_803E7960[];
-
-struct VBase4 {
-    u8 pad[4];
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13();
-};
-
-struct PmfObj {
-    u8 pad[0x40];
-    s32 id;
-};
-typedef void (PmfObj::*PmfFn)(void *);
-typedef s32 (PmfObj::*PmfFn3)(void *, s32, s32);
-
-extern "C" s32 lbl_8056FDA0;
-struct PmfObj_8006063C;
-typedef void (PmfObj_8006063C::*PmfFn_8006063C)(void *);
-extern "C" const PmfFn_8006063C lbl_803B7BB8[];
-
-#pragma cplusplus reset
 typedef void *Ret80022978;
-Ret80022978 fn_80022978();
+Ret80022978 fn_80022978(void *, void *, s32, s32);
 
 static inline void SetVec4_80031B38(void *p, f32 x, f32 y, f32 z, f32 w) {
     M2C_FIELD(p, f32 *, 0) = x;
@@ -102,25 +77,9 @@ static inline void SetVec3(void *p, f32 x, f32 y, f32 z) {
     ((Obj803E5A60 *)p)->f8 = z;
 }
 
-#pragma cplusplus on
-
-extern "C" u8 lbl_803DFB20[];
-extern "C" void *lbl_8056FC78;
-
-extern "C" s32 lbl_8056FCA8;
-
-extern "C" s32 lbl_8056FD14;
-extern "C" s32 lbl_8056FD10;
-extern "C" char lbl_803B72F0[];
-
-extern "C" u8 lbl_803DFDC8[];
-extern "C" void *lbl_8056FD50;
-
-#pragma cplusplus reset
-
 M2C_UNK fn_8001BB14(s32 arg0);
 
-void fn_8001BB1C(void);
+void fn_8001BB1C(void *);
 
 void * fn_8001FE80(void *arg0, s32 arg1);
 
@@ -145,13 +104,12 @@ void fn_80022D80(void);
 s32 fn_80022D84(void *arg0);
 
 #pragma push
-#pragma cplusplus on
-extern "C" void *fn_8003402C(Obj803E5A60 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+void *fn_8003402C(Obj803E5A60 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
 
-    fn_80022978(arg0);
+    fn_80022978(arg0, arg1, arg2, arg3);
     M2C_FIELD(arg0, void **, 4) = lbl_803E5A60;
     if (arg0->f28->f2C == 0) {
-        ((VBase4 *) arg0)->v13();
+        ((Obj803E5180V *) arg0)->m80021C54();
         arg0->f50 = 0.0f;
         arg0->f54 = 0.0f;
         return arg0;
@@ -163,7 +121,7 @@ extern "C" void *fn_8003402C(Obj803E5A60 *arg0, void *arg1, M2C_UNK arg2, M2C_UN
 
 void *fn_800340AC(void *arg0, s32 arg1) {
     M2C_UNK fn_80022A28(void *, s32);
-    void fn_8001BB1C();
+    void fn_8001BB1C(void *);
 
     if (arg0 != NULL) {
         fn_80022A28(arg0, 0);
@@ -180,7 +138,7 @@ void fn_80034104(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
 
     ptr = (void *) fn_8001BB14(0x58);
     if (ptr != NULL) {
-        fn_8003402C(ptr, arg0, arg1, arg2);
+        fn_8003402C((Obj803E5A60 *)ptr, arg0, arg1, arg2);
     }
 }
 
@@ -284,6 +242,8 @@ void *lbl_803E5A60[16] = {
 };
 
 /* .rodata 0x803B7B18-0x803B7B28 */
-const f32 lbl_803B7B18[4] = {
+extern const f32 lbl_803B7B18[4] = {
     2.5f, 1.5f, 0.5f, 0.0f
 };
+
+} /* extern "C" */

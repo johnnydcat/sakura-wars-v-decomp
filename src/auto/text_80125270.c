@@ -121,11 +121,6 @@ extern s32 lbl_8056FFBC;
 
 typedef struct EffectStep232D4 { void *animation; s32 effect; f32 time, rate; s32 mode; f32 scale; s32 flags; } EffectStep232D4;
 
-#pragma cplusplus on
-struct UiNode48220 { u8 pad[0x10]; virtual void v00(); virtual void v01(); virtual void v02(); virtual s32 v03(s32); };
-extern "C" { static inline s32 ResolveNode48220(void *p,s32 id) { return ((UiNode48220*)p)->v03(id); } }
-#pragma cplusplus reset
-
 M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
 f32 fn_801AFD10(void *,void *,void *,s32,s32,s32);
 M2C_UNK fn_801AF97C(void *,s32);
@@ -158,40 +153,20 @@ M2C_UNK fn_801978CC();
 void fn_8018CEA4();
 
 #pragma cplusplus on
+#include "cpp/Obj80406E20.hpp"
 
 extern "C" void *fn_801B3700(void *, s32, s32, s32);
 extern "C" M2C_UNK fn_801C8D28(void *);
 
 extern "C" M2C_UNK fn_8039E270(void *, void *);
 
-extern "C" M2C_UNK fn_8037EDD0(s32, s32, s32);
-
 extern "C" s32 fn_801B4334(s32, s32);
-extern "C" s32 lbl_8056FFBC;
+
 extern "C" void *fn_8001787C(s32);
 
-struct ActorVt {
-    u8 pad[0x10];
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual s32 v18(s32 arg); virtual void v19();
-    virtual s32 v20(); virtual s32 v21(); virtual void v22(); virtual void v23();
-    virtual s32 v24(); virtual s32 v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
-    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
-    virtual s32 v40(s32 arg); virtual void v41(); virtual void v42(); virtual void v43();
-    virtual s32 v44(s32 arg0, s32 arg1, s32 arg2);
-    virtual s32 v45(s32 arg);
-    virtual void v46(); virtual void v47(s32 arg0, s32 arg1); virtual void v48(); virtual void v49();
-    virtual void v50();
-};
+extern "C" static inline void ActorVt_v44(void *obj, s32 a, s32 b) { ((Obj80406E20V *) obj)->m801BE074(a, b, -1); }
 
-extern "C" static inline void ActorVt_v44(void *obj, s32 a, s32 b) { ((ActorVt *) obj)->v44(a, b, -1); }
-
-extern "C" static inline void ActorVt_v45(void *obj, s32 arg) { ((ActorVt *) obj)->v45(arg); }
+extern "C" static inline void ActorVt_v45(void *obj, s32 arg) { ((Obj80406E20V *) obj)->m801BE0F0(arg); }
 
 extern "C" s32 fn_801C113C(void *);
 static inline bool SelectionIsInactive(void *obj) {
@@ -211,7 +186,7 @@ extern "C" M2C_UNK fn_801B2C3C(s32, s32, s32);
 extern "C" M2C_UNK fn_8018DC50(void *);
 extern "C" M2C_UNK fn_8018E600(void *);
 extern "C" M2C_UNK fn_8018CD3C(void *);
-extern "C" M2C_UNK fn_80197A08(void *);
+
 extern "C" M2C_UNK fn_801B3A84(s32, s32);
 extern "C" M2C_UNK fn_803ABC68(void *);
 extern "C" M2C_UNK fn_8018DBE0(void *);
@@ -219,9 +194,6 @@ extern "C" M2C_UNK fn_801C19FC(s32);
 
 extern "C" M2C_UNK fn_801B4214(s32, s32);
 extern "C" M2C_UNK fn_801B41DC(s32, s32);
-#pragma cplusplus reset
-
-#pragma cplusplus on
 
 static inline void *GetActorAnimationA9B8(void *owner,s32 id,s32 variant) {
 if(!((S_ActorSubResFDC48_80125270 *)owner)->f21C) return 0;
@@ -357,31 +329,20 @@ M2C_UNK fn_8036AF3C(s32, f32);
 
 void fn_8011AFD0(void *arg0, f32 arg1);
 
-#pragma cplusplus on
-
-extern "C" {
-void fn_80121C18(M2C_UNK, Vec4 *);
-void fn_80121D7C(void);
 M2C_UNK fn_801B4074(s32, s32, s32, s32);
 M2C_UNK fn_801B4100(s32, s32, s32);
 M2C_UNK fn_801B417C(s32, s32);
-M2C_UNK fn_801B3040(void *, s32, s32);
+
 s32 fn_801C1A10(void *);
-s32 fn_80381544(f32);
+
 s32 fn_8039E0C4(f32, f32);
-s32 fn_8039E1C8(s32);
-M2C_UNK fn_8039E338(void *, void *, void *);
+
 M2C_UNK fn_8039EBA4(void *);
-f32 fn_80381560(s32);
-}
-extern "C" void fn_80120950(void *arg0);
 
 #define OWN M2C_FIELD(arg0, void **, 0x4C)
 #define OWNI M2C_FIELD(arg0, s32 *, 0x4C)
 #undef OWN
 #undef OWNI
-
-#pragma cplusplus reset
 
 void fn_80121D7C(void);
 
@@ -836,7 +797,7 @@ void *fn_80125EF8(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void fn_80125F4C(Obj803FE160 *arg0) {
-    ActorVt *p;
+    Obj80406E20V *p;
     s32 i;
 
     fn_801B3A84((s32)arg0->f4C, 0x2710);
@@ -848,21 +809,18 @@ extern "C" void fn_80125F4C(Obj803FE160 *arg0) {
     fn_801B3A84((s32)arg0->f4C, 0xC35A);
     fn_801B3A84((s32)arg0->f4C, 0xC364);
     for (i = 0; i < 5; i++) {
-        p = ((ActorVt **) arg0)[i + 0x88 / 4];
+        p = ((Obj80406E20V **) arg0)[i + 0x88 / 4];
         if (p != NULL) {
-            p->v11();
-            ((ActorVt **) arg0)[i + 0x88 / 4] = 0;
+            p->m800074F8();
+            ((Obj80406E20V **) arg0)[i + 0x88 / 4] = 0;
         }
     }
     fn_8018CC3C(arg0);
 }
-#pragma cplusplus reset
-
-#pragma cplusplus on
 extern "C" void fn_80126034(Obj803FE160 *arg0) {
     M2C_UNK fn_80127F70(Obj803FE160 *);
     extern void *lbl_8056FF68;
-    ActorVt *obj;
+    Obj80406E20V *obj;
     void *p;
     s32 i;
     s32 n;
@@ -870,10 +828,10 @@ extern "C" void fn_80126034(Obj803FE160 *arg0) {
     fn_8018CEA4(arg0);
     p = arg0;
     for (i = 0; i < 5; i++) {
-        obj = ((ActorVt *)((Obj803FE160 *)p)->f88);
+        obj = ((Obj80406E20V *)((Obj803FE160 *)p)->f88);
         if (obj != NULL && (M2C_FIELD(obj, u32 *, 4) & 0x08000000)) {
             if (obj != NULL) {
-                obj->v11();
+                obj->m800074F8();
                 ((Obj803FE160 *)p)->f88 = 0;
             }
         }
@@ -1510,20 +1468,17 @@ void *fn_80128778(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void fn_80128808(Obj803FE050 *arg0) {
-    ((ActorVt *)arg0->f4C)->v45(0x19);
+    ((Obj80406E20V *)arg0->f4C)->m801BE0F0(0x19);
     if (arg0->f4C != NULL) {
         fn_801C19FC((s32)arg0->f4C);
     }
     fn_8018DBE0(arg0);
 }
-#pragma cplusplus reset
-
-#pragma cplusplus on
 extern "C" void fn_80128860(Obj803FE050 *arg0) {
     fn_803ABC68(arg0);
     if (arg0->fA4 >= 0 && --arg0->fA4 < 0 &&
-        (ActorVt *)arg0->f4C != NULL) {
-        ((ActorVt *)arg0->f4C)->v44(0x19, 1, -1);
+        (Obj80406E20V *)arg0->f4C != NULL) {
+        ((Obj80406E20V *)arg0->f4C)->m801BE074(0x19, 1, -1);
     }
     if (arg0->fA8 >= 0 && --arg0->fA8 < 0 &&
         arg0->f4C != NULL) {

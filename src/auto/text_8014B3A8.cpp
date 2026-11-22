@@ -1,11 +1,10 @@
 /* Functions from 0x8014B3B8 to 0x8014C320, a part of text_8014B3A8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cpp/Obj803DFE00.hpp"
+
+extern "C" {
 #pragma readonly_strings on
 #pragma pool_strings on
-
-#pragma cplusplus on
-
-typedef enum EventMode8014 { EventModeIdle8014 = 1, EventModeActive8014 = 2 } EventMode8014;
 
 struct AttachObj8014 {
     u8 pad[0x10];
@@ -14,9 +13,9 @@ struct AttachObj8014 {
     virtual void v2();
     virtual s32 getAttach(s32);
 };
-extern "C" M2C_UNK fn_80165394(void *, s32, f32, s32, s32, f32);
-extern "C" void fn_80164F2C(void *, void *, s32);
-extern "C" void fn_80164F90(void *, void *);
+M2C_UNK fn_80165394(void *, s32, f32, s32, s32, f32);
+void fn_80164F2C(void *, void *, s32);
+void fn_80164F90(void *, void *);
 
 struct VObjB4FC {
     u8 pad0[0x10];
@@ -26,13 +25,8 @@ struct VObjB4FC {
     u8 pad38[0x40];
     s32 unk78;
 };
-struct DelObj8014 {
-    u8 pad[0x10];
-    virtual ~DelObj8014();
-};
-extern "C" M2C_UNK fn_8000D82C(void *);
-extern "C" M2C_UNK fn_8000ED4C(void *, ...);
-#pragma cplusplus off
+M2C_UNK fn_8000D82C(void *);
+
 #include "stdarg.h"
 #include "cls/S8014B3B8.h"
 #include "cls/Obj804026CC.h"
@@ -198,7 +192,7 @@ void fn_8014B6A0(Obj80401BF0 *arg0) {
                             for (p = M2C_FIELD(arg0->f60[i], void **, 0x1DC); p != NULL; p = M2C_FIELD(p, void **, 0x14)) {
                                 fn_8015CD40(p);
                             }
-                            for (q = M2C_FIELD(arg0->f60[i], void **, 0x1D4); q != NULL; q = q->fA0) {
+                            for (q = (Obj80403520 *)M2C_FIELD(arg0->f60[i], void **, 0x1D4); q != NULL; q = (Obj80403520 *)q->fA0) {
                                 fn_801684B0(q);
                             }
                         }
@@ -281,8 +275,7 @@ s32 fn_8014B810(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 #pragma global_optimizer reset
 
-#pragma cplusplus on
-extern "C" void fn_8014B938(void *arg0, void *arg1) {
+void fn_8014B938(void *arg0, void *arg1) {
 
 void *child;
 AttachObj8014 *parent;
@@ -317,7 +310,7 @@ entry+=0x1c;
 }
 }
 
-extern "C" s32 fn_8014BA5C(Obj80402E70 *arg0,s32 arg1,s32 arg2,s32 arg3) {
+s32 fn_8014BA5C(Obj80402E70 *arg0,s32 arg1,s32 arg2,s32 arg3) {
 s32 fn_8000D760(s32); s32 fn_8000D7B8(s32);
 void fn_8014C0FC(void *); s32 fn_801682DC(s32);
 M2C_UNK fn_801685E8(s32,s32);
@@ -346,8 +339,6 @@ M2C_FIELD(entry,s32*,0xB0)=arg3;
 }
 return 1;
 }
-
-#pragma cplusplus off
 
 s32 fn_8014BBEC(Obj80401BF0 *arg0, s32 arg1, s32 arg2) {
     s32 fn_8000D760(s32);
@@ -459,13 +450,13 @@ void fn_8014BEA0(Obj80403330 *arg0) {
 
     zero = 0;
     for (i = 0, off = 0; i < arg0->f64; off += 4, i++) {
-        obj = *(void **)((u8 *)arg0->f60 + off);
+        obj = (Obj80403420 *)*(void **)((u8 *)arg0->f60 + off);
         if (obj != NULL) {
             fn_80165224(obj);
-            obj = *(void **)((u8 *)arg0->f60 + off);
+            obj = (Obj80403420 *)*(void **)((u8 *)arg0->f60 + off);
             ((Obj80403420 *)obj)->f1D4 = (Obj80403420 *)(zero);
             obj->f1D8 = zero;
-            obj = *(void **)((u8 *)arg0->f60 + off);
+            obj = (Obj80403420 *)*(void **)((u8 *)arg0->f60 + off);
             ((Obj80403420 *)obj)->f1DC = (Obj80403420 *)(zero);
             obj->f1E0 = zero;
         }
@@ -504,16 +495,15 @@ s32 fn_8014BFF0(void *arg0) {
     return 0;
 }
 
-#pragma cplusplus on
-extern "C" void fn_8014C048(void *arg0) {
+void fn_8014C048(void *arg0) {
     s32 zero;
     s32 off;
     s32 i;
 
     zero = 0;
     for (i = 0, off = 0; i < ((Obj80401BF0 *)arg0)->f64; off += 4, i++) {
-        if (*(DelObj8014 **)((u8 *)((Obj80401BF0 *)arg0)->f60 + off) != NULL) {
-            delete *(DelObj8014 **)((u8 *)((Obj80401BF0 *)arg0)->f60 + off);
+        if (*(Obj803DFE00V **)((u8 *)((Obj80401BF0 *)arg0)->f60 + off) != NULL) {
+            delete *(Obj803DFE00V **)((u8 *)((Obj80401BF0 *)arg0)->f60 + off);
             *(s32 *)((u8 *)((Obj80401BF0 *)arg0)->f60 + off) = zero;
         }
     }
@@ -524,15 +514,15 @@ extern "C" void fn_8014C048(void *arg0) {
     ((Obj80401BF0 *)arg0)->f64 = 0;
 }
 
-extern "C" void fn_8014C0FC(void *arg0) {
+void fn_8014C0FC(void *arg0) {
     s32 zero;
     s32 off;
     s32 i;
 
     zero = 0;
     for (i = 0, off = 0; i < ((Obj80401BF0 *)arg0)->f5C; off += 4, i++) {
-        if (*(DelObj8014 **)(((Obj80401BF0 *)arg0)->f58 + off) != NULL) {
-            delete *(DelObj8014 **)(((Obj80401BF0 *)arg0)->f58 + off);
+        if (*(Obj803DFE00V **)(((Obj80401BF0 *)arg0)->f58 + off) != NULL) {
+            delete *(Obj803DFE00V **)(((Obj80401BF0 *)arg0)->f58 + off);
             *(s32 *)(((Obj80401BF0 *)arg0)->f58 + off) = zero;
         }
     }
@@ -543,15 +533,15 @@ extern "C" void fn_8014C0FC(void *arg0) {
     ((Obj80401BF0 *)arg0)->f5C = 0;
 }
 
-extern "C" void fn_8014C1B0(void *arg0) {
+void fn_8014C1B0(void *arg0) {
     s32 zero;
     s32 off;
     s32 i;
 
     zero = 0;
     for (i = 0, off = 0; i < ((Obj80401BF0 *)arg0)->f6C; off += 4, i++) {
-        if (*(DelObj8014 **)(((Obj80401BF0 *)arg0)->f68 + off) != NULL) {
-            delete *(DelObj8014 **)(((Obj80401BF0 *)arg0)->f68 + off);
+        if (*(Obj803DFE00V **)(((Obj80401BF0 *)arg0)->f68 + off) != NULL) {
+            delete *(Obj803DFE00V **)(((Obj80401BF0 *)arg0)->f68 + off);
             *(s32 *)(((Obj80401BF0 *)arg0)->f68 + off) = zero;
         }
     }
@@ -562,15 +552,15 @@ extern "C" void fn_8014C1B0(void *arg0) {
     ((Obj80401BF0 *)arg0)->f6C = 0;
 }
 
-extern "C" void fn_8014C264(void *arg0) {
+void fn_8014C264(void *arg0) {
     s32 zero;
     s32 off;
     s32 i;
 
     zero = 0;
     for (i = 0, off = 0; i < ((Obj80401BF0 *)arg0)->f74; off += 4, i++) {
-        if (*(DelObj8014 **)(((Obj80401BF0 *)arg0)->f70 + off) != NULL) {
-            delete *(DelObj8014 **)(((Obj80401BF0 *)arg0)->f70 + off);
+        if (*(Obj803DFE00V **)(((Obj80401BF0 *)arg0)->f70 + off) != NULL) {
+            delete *(Obj803DFE00V **)(((Obj80401BF0 *)arg0)->f70 + off);
             *(s32 *)(((Obj80401BF0 *)arg0)->f70 + off) = zero;
         }
     }
@@ -580,21 +570,12 @@ extern "C" void fn_8014C264(void *arg0) {
     }
     ((Obj80401BF0 *)arg0)->f74 = 0;
 }
-#pragma cplusplus off
 
 void fn_8014C318(s32 arg0) {
-    M2C_UNK fn_8014B4FC();
-    fn_8014B4FC(arg0 - 0x34);
+    M2C_UNK fn_8014B4FC(struct VObjB4FC *arg0, s32 arg1);
+    ((s32 (*)(s32))fn_8014B4FC)(arg0 - 0x34);
 }
 
-#pragma cplusplus on
-
-void fn_8000ECA8(void *, ...);
-
-s32 fn_8000D760(s32);
-
-/* data (moved from auto_data/data_80401BF0.c) */
-#pragma cplusplus off
 extern void fn_803ABC60();
 extern void fn_803ABC64();
 extern void fn_803ABC68();
@@ -613,3 +594,4 @@ void *lbl_80401BF0[20] = {
     &fn_8014C318, &fn_8019A3D0, &fn_800F0240, 0
 };
 
+} /* extern "C" */

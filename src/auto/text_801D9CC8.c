@@ -160,16 +160,11 @@ static inline void StrRef_release(void **self) {
 extern u8 lbl_8043B210[];
 
 #pragma cplusplus on
-struct ActorVt {
-    u8 pad[0x10];
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-};
+#include "cpp/Obj803DFE00.hpp"
 struct ActorOwner {
     u32 unk0; u32 flags; u8 pad8[0x8C];
-    ActorVt *child94; ActorVt *child98;
-    u8 pad9C[0x30]; ActorVt *childCC; ActorVt *childD0;
+    Obj803DFE00V *child94; Obj803DFE00V *child98;
+    u8 pad9C[0x30]; Obj803DFE00V *childCC; Obj803DFE00V *childD0;
 };
 #pragma cplusplus reset
 
@@ -245,10 +240,10 @@ void fn_801D9E48(void *arg0) {
 #pragma cplusplus on
 extern "C" void fn_801D9E6C(void *arg0) {
     ActorOwner *self = (ActorOwner *)arg0;
-    if (self->child94) { self->child94->v11(); self->child94 = 0; }
-    if (self->child98) { self->child98->v11(); self->child98 = 0; }
-    if (self->childCC) { self->childCC->v11(); self->childCC = 0; }
-    if (self->childD0) { self->childD0->v11(); self->childD0 = 0; }
+    if (self->child94) { self->child94->m800074F8(); self->child94 = 0; }
+    if (self->child98) { self->child98->m800074F8(); self->child98 = 0; }
+    if (self->childCC) { self->childCC->m800074F8(); self->childCC = 0; }
+    if (self->childD0) { self->childD0->m800074F8(); self->childD0 = 0; }
     self->flags &= 0xFFFF0000;
 }
 #pragma pop
@@ -428,7 +423,7 @@ extern "C" void fn_801DA120(Obj80408048 *arg0) {
   if(p)p=fn_801D6E34(p,arg0);
   arg0->fCC=(T801DA120_p *)p;
   fn_801D6F6C(arg0->fCC,arg0->fD0,fn_80095D1C(0x1000));
-  if(arg0->f98!=NULL){((ActorVt *)arg0->f98)->v11();arg0->f98=NULL;}
+  if(arg0->f98!=NULL){((Obj803DFE00V *)arg0->f98)->m800074F8();arg0->f98=NULL;}
   fn_800972B8(arg0->f94,0xD,((u8 *)lbl_80407DE0),0x50,3);
   done=0;fn_8009429C(arg0,&done);
   break;
@@ -616,10 +611,6 @@ void fn_801DB300(void) {
 
 /* ---- the file's static initialiser (was auto/text_801DB304.c) ---- */
 extern s32 lbl_8044B870[];
-#pragma cplusplus on
-struct TagOwner;
-typedef void (TagOwner::*TagMethod)();
-#pragma cplusplus reset
 typedef struct { u32 a, b, c; } TagTriple;
 
 extern TagTriple lbl_803C9750;

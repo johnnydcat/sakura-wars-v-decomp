@@ -106,25 +106,15 @@ void *lbl_803F9AA0[0x3A] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_
 
 extern s32 lbl_8056FFBC;
 
-#pragma cplusplus on
-struct UiNode48220 { u8 pad[0x10]; virtual void v00(); virtual void v01(); virtual void v02(); virtual s32 v03(s32); };
-extern "C" { static inline s32 ResolveNode48220(void *p,s32 id) { return ((UiNode48220*)p)->v03(id); } }
-#pragma cplusplus reset
-
 u32 fn_801B2D10(void *, s32);
 
-#pragma cplusplus on
+void *fn_801B3700(void *, s32, s32, s32);
 
-extern "C" void *fn_801B3700(void *, s32, s32, s32);
+void *fn_8001787C(s32);
 
-extern "C" s32 lbl_8056FFBC;
-extern "C" void *fn_8001787C(s32);
+M2C_UNK fn_801B2C3C(s32, s32, s32);
 
-extern "C" M2C_UNK fn_801B2C3C(s32, s32, s32);
-
-extern "C" M2C_UNK fn_801B3A84(s32, s32);
-
-#pragma cplusplus reset
+M2C_UNK fn_801B3A84(s32, s32);
 
 typedef struct {
     f32 x;
@@ -250,7 +240,6 @@ void *fn_800FD600(void *arg0) {
     *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_803F9A40) + 0x38;
     return arg0;
 }
-
 
 void fn_800FD644(void *arg0, s32 arg1) {
     M2C_UNK fn_803A11D0(f32 *, f32 *, s32);

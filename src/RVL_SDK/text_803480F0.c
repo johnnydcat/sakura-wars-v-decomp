@@ -23,12 +23,7 @@ M2C_UNK OSRestoreInterrupts(s32 arg0);
 volatile u32 __IPCRegs[8] : 0xCD000000;
 volatile u32 __SIRegs[64] : 0xCD006400;
 
-#pragma cplusplus on
-extern "C" void OSRegisterVersion(const char *id);
-
-extern "C" s32 Si_80435820[];
-extern "C" const char *__SIVersion;
-#pragma cplusplus reset
+void OSRegisterVersion(const char *id);
 
 /* NANDCore.c's data (the functions below reach most of it as offsets from lbl_80427720) */
 #pragma push

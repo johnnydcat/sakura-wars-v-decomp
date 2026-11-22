@@ -40,7 +40,7 @@ void *fn_8029B4C0(void *,s32);
 s32 OSDisableInterrupts(void);
 M2C_UNK OSRestoreInterrupts(s32);
 M2C_UNK __register_global_object(void *,void *,void *);
-s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv();
+
 M2C_UNK OSLockMutex(s32);
 M2C_UNK OSUnlockMutex(s32);
 }
@@ -70,8 +70,6 @@ static inline s32 GetPriority(void *obj) {
     s32 sum = ((S_GetPriority_802A0890 *)obj)->f98 + ((S_GetPriority_802A0890 *)obj)->f50;
     return sum > 0x7F ? 0x7F : (sum < 0 ? 0 : sum);
 }
-
-extern "C" M2C_UNK fn_802B1930(s32,s32*,void*);
 
 struct FxObj {
     virtual void destroy(s32 flag);
@@ -119,8 +117,6 @@ struct SeqFile {
 
 extern "C" void fn_8029CEC0(s32, void *);
 
-extern "C" s32 OSDisableInterrupts(void);
-extern "C" M2C_UNK OSRestoreInterrupts(s32);
 #pragma cplusplus off
 
 void fn_802A0BC0(s32 arg0, s32 arg1, void *arg2);
@@ -190,8 +186,6 @@ typedef struct {
     void *unk0;
     void *unk4;
 } SeqReader;
-
-void * fn_8029B4C0(void *arg0, s32 arg1);
 
 template <class T> static inline void NotifyRangeNodesT(s32 begin, s32 end) {
 T *node=(T*)GetRangeList()->next;
@@ -347,8 +341,6 @@ void fn_802A0BC0(s32 arg0, s32 arg1, void *arg2) {
 
 extern "C" M2C_UNK fn_802AC3E0(s32, s32);
 extern "C" M2C_UNK Shutdown__Q44nw4r3snd6detail10BasicSoundFv(void *);
-extern "C" M2C_UNK OSLockMutex(s32);
-extern "C" M2C_UNK OSUnlockMutex(s32);
 
 extern "C" void fn_802A0C40(LiveObj *arg0) {
     FxObj *fx;

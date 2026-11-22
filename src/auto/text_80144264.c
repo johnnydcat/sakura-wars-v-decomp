@@ -13,11 +13,6 @@ M2C_UNK fn_801C19C8(void *, s32);
 
 extern s32 lbl_8056FFBC;
 
-#pragma cplusplus on
-struct UiNode48220 { u8 pad[0x10]; virtual void v00(); virtual void v01(); virtual void v02(); virtual s32 v03(s32); };
-extern "C" { static inline s32 ResolveNode48220(UiNode48220 *p,s32 id) { return p->v03(id); } }
-#pragma cplusplus reset
-
 M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
 
 f64 fn_80223EB0(f64);
@@ -28,39 +23,9 @@ u32 fn_801B2D10(void *, s32);
 
 #pragma cplusplus on
 
-extern "C" void *fn_801B3700(void *, s32, s32, s32);
+#include "cpp/Obj80406E20.hpp"
+
 extern "C" M2C_UNK fn_801C8D28(void *);
-
-extern "C" s32 fn_8000D760(s32);
-
-extern "C" s32 lbl_8056FFBC;
-
-struct V4 { s32 pad; virtual void v00() = 0; virtual void v01() = 0; virtual void v02() = 0; virtual void v03(s32, s32) = 0; };
-struct ActorVt {
-    u8 pad[0x10];
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual s32 v18(s32 arg); virtual void v19();
-    virtual s32 v20(); virtual s32 v21(); virtual void v22(); virtual void v23();
-    virtual s32 v24(); virtual s32 v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
-    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
-    virtual s32 v40(s32 arg); virtual void v41(); virtual void v42(); virtual void v43();
-    virtual s32 v44(s32 arg0, s32 arg1, s32 arg2);
-    virtual s32 v45(s32 arg);
-    virtual void v46(); virtual void v47(s32 arg0, s32 arg1); virtual void v48(); virtual void v49();
-    virtual void v50();
-};
-
-struct ListTask {
-    u8 pad[0x10];
-    virtual ~ListTask();
-    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08();
-};
 
 extern "C" M2C_UNK fn_8000ECA8(void *, ...);
 
@@ -76,22 +41,6 @@ M2C_UNK fn_801A5B18(void *, s32, s32, s32, s32, f32);
 
 f32 fn_800B4758(s32);
 
-#pragma cplusplus on
-
-extern "C" {
-u32 fn_801B2D10(void *, s32);
-void *fn_801B3700(void *, s32, s32, s32);
-M2C_UNK fn_8019C7D0(void *, u32, s32);
-M2C_UNK fn_801A5B18(void *, s32, s32, s32, s32, f32);
-void fn_801BFED8(void *, s16);
-void fn_801C16CC(void *, s32);
-M2C_UNK fn_80186504(void *, s32);
-s32 fn_801B3688(void *, s32);
-M2C_UNK fn_801C19C8(void *, s32);
-f32 fn_800B4758(s32);
-M2C_UNK fn_801CE010(void *, void *);
-M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
-}
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_80144264 *owner, s32 id, s32 variant) {
     void *entry;
     u32 index;
@@ -110,31 +59,6 @@ static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_80144264 *owner, s32 id, s
     if (M2C_FIELD(entry, u8 *, 9) == 0) return 0;
     return M2C_FIELD(entry, s32 *, 4);
 }
-
-static inline s32 SeVolume8013AC4C(s32 mode) {
-    s32 vol;
-    switch (mode) {
-    case 0:
-        vol = 100;
-        break;
-    case 1:
-        vol = 200;
-        break;
-    case 2:
-        vol = 300;
-        break;
-    }
-    return vol;
-}
-static inline void SetSeVol8013AC4C(void *se, s32 vol) {
-    if (se) {
-        ((V4 *)((u8 *)se + 0x14))->v03(vol, 1);
-    }
-}
-
-extern "C" void fn_8013AC4C(void *arg0);
-
-#pragma cplusplus off
 
 void fn_801428B4(const void *arg0,s16 *arg1,s16 *arg2,void *arg3);
 void fn_80142AF8(void *arg0, void *arg1, s16 arg2, s32 arg3, s32 arg4);
@@ -222,10 +146,10 @@ void fn_801443AC(Obj80401200 *arg0) {
  count=M2C_FIELD(lbl_8056FFBC,u32 *,0x3B4); list=(void **)(lbl_8056FFBC+0x228);
  #pragma cplusplus on
  if(fn_801BFF68(((s32)arg0->f38),1)) {
- ((ActorVt*)arg0->f38)->v49();
+ ((Obj80406E20V*)arg0->f38)->m801C01AC();
  currentActor=arg0->f38; owner=((Obj80406E20 *)currentActor)->f46C; if(!owner) owner=currentActor;
  for(cursor=list,i=0;i<count;cursor++,i++) {
- if(M2C_FIELD(*cursor,void **,0x46C)==owner && fn_801BFF68((s32)*cursor,1)) ((ActorVt *)*cursor)->v49();
+ if(M2C_FIELD(*cursor,void **,0x46C)==owner && fn_801BFF68((s32)*cursor,1)) ((Obj80406E20V *)*cursor)->m801C01AC();
  }
  }
  fn_80144038(arg0->f34);
@@ -236,14 +160,14 @@ void fn_801443AC(Obj80401200 *arg0) {
  for(obj=arg0->f186A58;obj;obj=arg0->f186A58) fn_80144624(arg0,obj);
  for(obj=arg0->f186A60;obj;obj=arg0->f186A60) fn_80144624(arg0,obj);
  if(fn_801BFF68(((s32)arg0->f38),1)) {
- ((ActorVt*)arg0->f38)->v48();
+ ((Obj80406E20V*)arg0->f38)->m801BFFF8();
  currentActor=arg0->f38; owner2=((Obj80406E20 *)currentActor)->f46C; if(!owner2) owner2=currentActor;
  for(j=0;j<count;list++,j++) {
- if(M2C_FIELD(*list,void **,0x46C)==owner2 && fn_801BFF68((s32)*list,1)) ((ActorVt *)*list)->v48();
+ if(M2C_FIELD(*list,void **,0x46C)==owner2 && fn_801BFF68((s32)*list,1)) ((Obj80406E20V *)*list)->m801BFFF8();
  }
  }
  heap=arg0->f186A54;
- if(heap) { delete (ListTask *)heap; arg0->f186A54=NULL; }
+ if(heap) { delete (Obj803DFE00V *)heap; arg0->f186A54=NULL; }
  #pragma cplusplus reset
  }
 }

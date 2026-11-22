@@ -32,7 +32,6 @@ extern void *lbl_803FAE50[];
 extern void *lbl_803FAEB0[];
 extern void *lbl_803FAF10[];
 
-
 void fn_800F0240(void);
 s32 fn_800F02DC(void);
 s32 fn_800F02E4(void);
@@ -132,11 +131,6 @@ void *lbl_803FAF10[0x3A] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_
 
 extern s32 lbl_8056FFBC;
 
-#pragma cplusplus on
-struct UiNode48220 { u8 pad[0x10]; virtual void v00(); virtual void v01(); virtual void v02(); virtual s32 v03(s32); };
-extern "C" { static inline s32 ResolveNode48220(void *p,s32 id) { return ((UiNode48220*)p)->v03(id); } }
-#pragma cplusplus reset
-
 M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
 
 M2C_UNK fn_801AF97C(void *,s32);
@@ -153,23 +147,17 @@ typedef struct UnkVec3 {
 
 M2C_UNK fn_8018CC3C();
 
-#pragma cplusplus on
+void *fn_801B3700(void *, s32, s32, s32);
 
-extern "C" void *fn_801B3700(void *, s32, s32, s32);
+M2C_UNK fn_8039E270(void *, void *);
 
-extern "C" M2C_UNK fn_8039E270(void *, void *);
+s32 fn_801B4334(s32, s32);
 
-extern "C" s32 fn_801B4334(s32, s32);
-extern "C" s32 lbl_8056FFBC;
-extern "C" void *fn_8001787C(s32);
+void *fn_8001787C(s32);
 
-extern "C" s32 fn_801C113C(void *);
+M2C_UNK fn_801B3A84(s32, s32);
 
-extern "C" M2C_UNK fn_801B3A84(s32, s32);
-
-extern "C" M2C_UNK fn_801C19FC(s32);
-
-#pragma cplusplus reset
+M2C_UNK fn_801C19FC(s32);
 
 static inline void Actor_Call19C8(void *arg0, s32 arg1) {
     M2C_UNK fn_801C19C8();
@@ -620,18 +608,6 @@ void fn_80106E90(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 void * fn_80106F00(void *arg0);
-
-#pragma cplusplus on
-
-extern "C" const s32 lbl_803BCA40[];
-
-extern "C" M2C_UNK fn_801B3040(void *, s32, s32);
-
-extern "C" s32 fn_8019F2E8(s32, s32, s32);
-
-extern "C" M2C_UNK fn_801C19C8(void *, s32);
-
-#pragma cplusplus reset
 
 /* data (moved from auto_data/sdata2_805725B0.c) */
 const f32 lbl_80572670 = 65.0f;  /* 0x80572670 */

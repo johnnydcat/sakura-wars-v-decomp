@@ -321,8 +321,6 @@ extern "C" void fn_8032D570(Obj80424174 *arg0, Vec2f8032 *arg1, Rect8032 *arg2, 
     fn_80325B90(&sp[2], &sp[0], e5, val, p, arg3);
 }
 
-const f32 lbl_803D84B8[1] = { 0.0f };
-
 namespace hbmwnd {
 
 struct VEC2 {

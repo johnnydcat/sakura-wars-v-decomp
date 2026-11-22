@@ -215,11 +215,6 @@ static inline void SelectionVec36434(void *p,f32 x,f32 y,f32 z,f32 w) {
  ((S_SelectionVec36434_801353AC *)p)->f0=x;((S_SelectionVec36434_801353AC *)p)->f4=y;((S_SelectionVec36434_801353AC *)p)->f8=z;((S_SelectionVec36434_801353AC *)p)->fC=w;
 }
 
-#pragma cplusplus on
-struct UiNode48220 { u8 pad[0x10]; virtual void v00(); virtual void v01(); virtual void v02(); virtual s32 v03(s32); };
-extern "C" { static inline s32 ResolveNode48220(void *p,s32 id) { return ((UiNode48220*)p)->v03(id); } }
-#pragma cplusplus reset
-
 M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
 
 f32 fn_8039E128(f32);
@@ -244,6 +239,7 @@ static inline void CopyVec80136CB0(f32 *out, const f32 *in) { f32 a=in[0],b=in[1
 u32 fn_801B2D10(void *, s32);
 
 #pragma cplusplus on
+#include "cpp/Obj80406E20.hpp"
 
 extern "C" void *fn_801B3700(void *, s32, s32, s32);
 extern "C" M2C_UNK fn_801C8D28(void *);
@@ -252,35 +248,13 @@ extern "C" M2C_UNK fn_8039E270(void *, void *);
 
 extern "C" void *fn_801C116C(void);
 
-extern "C" s32 lbl_8056FFBC;
-extern "C" void *fn_8001787C(s32);
-struct V4 { s32 pad; virtual void v00() = 0; virtual void v01() = 0; virtual void v02() = 0; virtual void v03(s32, s32) = 0; };
-struct ActorVt {
-    u8 pad[0x10];
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual s32 v18(s32 arg); virtual void v19();
-    virtual s32 v20(); virtual s32 v21(); virtual void v22(); virtual void v23();
-    virtual s32 v24(); virtual s32 v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
-    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
-    virtual s32 v40(s32 arg); virtual void v41(); virtual void v42(); virtual void v43();
-    virtual s32 v44(s32 arg0, s32 arg1, s32 arg2);
-    virtual s32 v45(s32 arg);
-    virtual void v46(); virtual void v47(s32 arg0, s32 arg1); virtual void v48(); virtual void v49();
-    virtual void v50();
-};
-
 extern "C" s32 fn_801C113C(void *);
 
 static inline bool SelectionStateIs(void *obj, s32 state) {
     return fn_801C113C(obj) == state;
 }
 
-extern "C" M2C_UNK fn_8000ECA8(void *, ...);
+extern "C" M2C_UNK fn_8000ECA8(const void *, ...);
 
 extern "C" M2C_UNK fn_801B3A84(s32, s32);
 
@@ -408,7 +382,7 @@ M2C_UNK fn_8016A040(s32,void*,void*);
 s32 fn_8019F8C0(s32);
 M2C_UNK fn_801CBE8C(s32);
 s32 fn_801CE0D8(s32);
-M2C_UNK fn_8000ECA8(void*,...);
+M2C_UNK fn_8000ECA8(const void*,...);
 M2C_UNK fn_803A1240(void*,void*,void*);
 f64 fn_8022457C(f32,f32);
 s32 fn_80381544(f32);
@@ -495,7 +469,7 @@ extern "C" void *fn_80135870(Obj803FFAF8 *arg0, void *owner, s32 type, s32 arg2,
     arg0->f34 = ((u8 *)lbl_803FFAF8) + 0x38;
     arg0->f64 = 0;
     if (arg0->f70 != 0) {
-        ((ActorVt *)arg0->f4C)->v44(0x19, 1, -1);
+        ((Obj80406E20V *)arg0->f4C)->m801BE074(0x19, 1, -1);
     } else {
         arg0->f64 = 3;
     }
@@ -528,7 +502,7 @@ extern "C" void fn_80135970(Obj803FFAF8 *arg0) {
     extern s32 lbl_8056FFBC;
     s32 temp_r3;
 
-    ((ActorVt *)arg0->f4C)->v45(0x1A);
+    ((Obj80406E20V *)arg0->f4C)->m801BE0F0(0x1A);
     if (arg0->f70 != 0) {
         temp_r3 = fn_8019F284(lbl_8056FFBC + 0x64, arg0->f6C);
         if (temp_r3 != 0) {
@@ -574,8 +548,8 @@ else{fn_801C8D28(target);position=(u8*)target+0x150;}
 fn_8039E270((u8*)effect+0x114,position);
 effect->fE8|=2;
 #pragma cplusplus on
-((ActorVt *)arg0->f4C)->v45(0x19);
-((ActorVt *)arg0->f4C)->v44(0x1A,1,-1);
+((Obj80406E20V *)arg0->f4C)->m801BE0F0(0x19);
+((Obj80406E20V *)arg0->f4C)->m801BE074(0x1A,1,-1);
 #pragma cplusplus reset
 if(M2C_FIELD(lbl_8056FF68,u32*,8)!=(u32)target->f454)fn_8019C7D0((void*)lbl_8056FF88,(u32)target->f454,0);
 fn_8016FB80(2);fn_8016F954(arg0->f6C);
@@ -624,7 +598,7 @@ void fn_80135DD4(s32 arg0) {
 
 #pragma cplusplus on
 extern "C" void fn_80135E0C(void *arg0) {
-    ((ActorVt *)((Obj803FFAA4 *)arg0)->f4C)->v45(0x1A);
+    ((Obj80406E20V *)((Obj803FFAA4 *)arg0)->f4C)->m801BE0F0(0x1A);
     fn_801B3A84(((s32)((Obj803FFAA4 *)arg0)->f4C), 0x2C24);
     fn_80194C34(arg0);
 }
@@ -663,7 +637,7 @@ void fn_80135E60(Obj803FFAA4 *arg0) {
  effect=fn_801B3700(arg0->f4C,value,0x2c24,0);
  fn_801C8D28(target);fn_8039E270((u8*)effect+0x114,(u8*)target+0x150);
  ((S801CBC9C *)effect)->fE8|=2;
- ((ActorVt*)arg0->f4C)->v44(0x1a,1,-1);
+ ((Obj80406E20V*)arg0->f4C)->m801BE074(0x1a,1,-1);
  arg0->f68=0.0f;
  arg0->f64++;
  case 2:
@@ -1081,22 +1055,6 @@ void fn_801373CC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 void * fn_8013743C(void *arg0);
 
-#pragma cplusplus on
-
-extern "C" {
-u32 fn_801B2D10(void *, s32);
-void *fn_801B3700(void *, s32, s32, s32);
-M2C_UNK fn_8019C7D0(void *, u32, s32);
-M2C_UNK fn_801A5B18(void *, s32, s32, s32, s32, f32);
-void fn_801BFED8(void *, s16);
-void fn_801C16CC(void *, s32);
-M2C_UNK fn_80186504(void *, s32);
-s32 fn_801B3688(void *, s32);
-M2C_UNK fn_801C19C8(void *, s32);
-f32 fn_800B4758(s32);
-M2C_UNK fn_801CE010(void *, void *);
-M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
-}
 static inline s32 SelValue8013AC4C(Obj803FFAA4_f4C *owner, s32 id, s32 variant) {
     void *entry;
     u32 index;
@@ -1116,33 +1074,7 @@ static inline s32 SelValue8013AC4C(Obj803FFAA4_f4C *owner, s32 id, s32 variant) 
     return M2C_FIELD(entry, s32 *, 4);
 }
 
-static inline s32 SeVolume8013AC4C(s32 mode) {
-    s32 vol;
-    switch (mode) {
-    case 0:
-        vol = 100;
-        break;
-    case 1:
-        vol = 200;
-        break;
-    case 2:
-        vol = 300;
-        break;
-    }
-    return vol;
-}
-static inline void SetSeVol8013AC4C(void *se, s32 vol) {
-    if (se) {
-        ((V4 *)((u8 *)se + 0x14))->v03(vol, 1);
-    }
-}
-
-extern "C" void fn_8013AC4C(void *arg0);
-
-s32 fn_80142D94(void *arg0, Vec4 *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, f32 angle);
-
 /* data (moved from auto_data/rodata_803BEFD0.c) */
-#pragma cplusplus off
 const f32 lbl_803BF2E0[16] = {
     200.0f, 0.0f, 50.0f, 0.0f, -100.0f, 0.0f, 150.0f, 0.0f,
     -140.0f, 0.0f, -80.0f, 0.0f, 50.0f, 0.0f, -150.0f, 0.0f

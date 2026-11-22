@@ -29,7 +29,7 @@ struct Tree80326 {
  virtual void s0();
  virtual Type80326 *type();
 };
-extern "C" void fn_803263C0(void *, s32);
+
 static inline void SetTree80326(Tree80326 *obj, s32 value, Type80326 *wanted = lbl_804E73D0) {
  Type80326 *type = obj->type();
  int found;
@@ -167,9 +167,6 @@ struct Handler {
     virtual void v4(u16, void *);
     virtual void onEvent(u16, void *);
 };
-#pragma cplusplus off
-
-#pragma cplusplus on
 struct VObj80326 {
     virtual void s0();
     virtual void s1();
@@ -198,17 +195,11 @@ static inline void *Lookup80326(VObj80326 *obj, s32 key) { return obj->s13(key, 
 extern "C" {
 void fn_8000D810(void *);
 M2C_UNK MEMFreeToAllocator(s32, s32);
-M2C_UNK fn_80215728(void *, void *, s32, s32);
+
 M2C_UNK fn_803310D0(void *, s32);
-void fn_803250B0(void);
-M2C_UNK fn_80215630(void *, void *, void *, s32, s32);
+
 void strncpy(void *, void *, s32);
-void fn_80327390(s32 *);
-M2C_UNK fn_80325E70(u8 *, s32, s32);
-M2C_UNK fn_803150E0(u8 *, s32, s32);
-void fn_803285E0(void *, u32, u32, u32, u32, u32, u32, u32, u8, u8, u8, u8);
-M2C_UNK memset(void *, s32, s32);
-extern void (*lbl_80423F20[])(void *);
+
 }
 
 extern "C" M2C_UNK fn_80331160(void *, void **);
@@ -393,7 +384,7 @@ extern "C" void fn_8032A1C0(Pair32 *out, BitObj *obj, u32 index);
 extern "C" const f32 lbl_803D8478[];
 extern "C" const f32 lbl_803D8490[];
 extern "C" void * lbl_80423F68[];
-extern "C" void strncpy(void *, void *, s32);
+
 extern "C" void *fn_8032A2D0(void *arg0, void *arg1) {
     u8 v;
 

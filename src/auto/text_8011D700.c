@@ -49,11 +49,6 @@ extern s32 lbl_8056FFBC;
 
 typedef struct EffectStep232D4 { void *animation; s32 effect; f32 time, rate; s32 mode; f32 scale; s32 flags; } EffectStep232D4;
 
-#pragma cplusplus on
-struct UiNode48220 { u8 pad[0x10]; virtual void v00(); virtual void v01(); virtual void v02(); virtual s32 v03(s32); };
-extern "C" { static inline s32 ResolveNode48220(UiNode48220 *p,s32 id) { return p->v03(id); } }
-#pragma cplusplus reset
-
 M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
 f32 fn_801AFD10(void *,void *,void *,s32,s32,s32);
 
@@ -73,34 +68,9 @@ M2C_UNK fn_801978CC();
 void fn_8018CEA4();
 
 #pragma cplusplus on
+#include "cpp/Obj80406E20.hpp"
 
 extern "C" void *fn_801B3700(void *, s32, s32, s32);
-extern "C" M2C_UNK fn_801C8D28(void *);
-
-extern "C" M2C_UNK fn_8039E270(void *, void *);
-
-extern "C" s32 fn_801B4334(s32, s32);
-extern "C" s32 lbl_8056FFBC;
-extern "C" void *fn_8001787C(s32);
-
-struct ActorVt {
-    u8 pad[0x10];
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual s32 v18(s32 arg); virtual void v19();
-    virtual s32 v20(); virtual s32 v21(); virtual void v22(); virtual void v23();
-    virtual s32 v24(); virtual s32 v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
-    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
-    virtual s32 v40(s32 arg); virtual void v41(); virtual void v42(); virtual void v43();
-    virtual s32 v44(s32 arg0, s32 arg1, s32 arg2);
-    virtual s32 v45(s32 arg);
-    virtual void v46(); virtual void v47(s32 arg0, s32 arg1); virtual void v48(); virtual void v49();
-    virtual void v50();
-};
 
 extern "C" s32 fn_801C113C(void *);
 
@@ -435,24 +405,24 @@ extern "C" void fn_8011DD50(Obj803FD720 *arg0) {
     fn_801B3A84(((s32)arg0->f4C), 0xC350);
     p = (u8 *) arg0;
     for (i = 0; i < 5; i++) {
-        if (M2C_FIELD(p, ActorVt **, 0x88) != 0) {
-            M2C_FIELD(p, ActorVt **, 0x88)->v11();
-            M2C_FIELD(p, ActorVt **, 0x88) = 0;
+        if (M2C_FIELD(p, Obj80406E20V **, 0x88) != 0) {
+            M2C_FIELD(p, Obj80406E20V **, 0x88)->m800074F8();
+            M2C_FIELD(p, Obj80406E20V **, 0x88) = 0;
         }
         p += 4;
     }
     fn_8018CC3C(arg0);
 }
 extern "C" void fn_8011DE20(void *arg0) {
-    ActorVt *p;
+    Obj80406E20V *p;
     s32 i;
 
     for (i = 0; i < 5; i++) {
-        p = ((ActorVt **) arg0)[i + 0x88 / 4];
+        p = ((Obj80406E20V **) arg0)[i + 0x88 / 4];
         if (p != NULL && (M2C_FIELD(p, u32 *, 4) & 0x08000000)) {
             if (p != NULL) {
-                p->v11();
-                ((ActorVt **) arg0)[i + 0x88 / 4] = 0;
+                p->m800074F8();
+                ((Obj80406E20V **) arg0)[i + 0x88 / 4] = 0;
             }
         }
     }
@@ -613,7 +583,7 @@ fn_8011AFD0(M2C_FIELD(slot1,void**,0x88),35.0f);
 L=M2C_FIELD(slot1,void**,0x88);++i1;anim1+=2;M2C_FIELD(L,u32*,0x50)|=4;slot1+=4;
 }while(i1<4);
 oC=((Obj803FD720 *)self)->f4C;
-((ActorVt*)oC)->v44(0x1A,1,-1);
+((Obj80406E20V*)oC)->m801BE074(0x1A,1,-1);
 M2C_FIELD(M2C_FIELD(self+selected*4,void**,0x88),s32*,0x104)=14;
 fn_801B4100(((Obj803FD720 *)self)->f4C,0x16,0x190);
 fn_801B4100(((Obj803FD720 *)self)->f4C,0x16,0x1A4);
@@ -854,7 +824,7 @@ extern "C" void fn_8011EFA0(void *arg0) {
     void *obj;
 
     if (Actor_IsKind(arg0, 1)) {
-        ((ActorVt *)((Obj803FD698 *)arg0)->f4C)->v45(0x19);
+        ((Obj80406E20V *)((Obj803FD698 *)arg0)->f4C)->m801BE0F0(0x19);
     } else {
         n = M2C_FIELD(lbl_8056FFBC, u32 *, 0xBB0);
         list = (void **) (lbl_8056FFBC + 0xBB4);
@@ -993,7 +963,7 @@ void fn_8011F404(Obj803FD698 *arg0) {
 #pragma cplusplus on
 extern "C" void fn_8011F484(void *arg0) {
     if (Actor_IsKind(arg0, 1)) {
-        ((ActorVt *)((Obj803FD698 *)arg0)->f4C)->v44(0x19, 1, -1);
+        ((Obj80406E20V *)((Obj803FD698 *)arg0)->f4C)->m801BE074(0x19, 1, -1);
     }
 }
 #pragma cplusplus reset

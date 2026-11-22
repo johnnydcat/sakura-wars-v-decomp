@@ -84,10 +84,6 @@ typedef struct YsasObj {
 
 struct DelBase10 { u8 pad[0x10]; };
 
-extern "C" M2C_UNK fn_8000ED4C(const char *, ...);
-
-extern "C" void *fn_8000D760(s32);
-
 extern "C" M2C_UNK fn_8000ECA8(const char *, ...);
 
 struct VChild : DelBase10 {
@@ -124,8 +120,6 @@ static inline void Ramp_set(void *arg0, f32 end, f32 start, f32 zero, f32 one) {
     ((S_Ramp_set_80165764 *)arg0)->f8 = one;
     ((S_Ramp_set_80165764 *)arg0)->fC = zero;
 }
-
-extern "C" void *fn_8000FBB0(s32);
 
 #pragma cplusplus off
 

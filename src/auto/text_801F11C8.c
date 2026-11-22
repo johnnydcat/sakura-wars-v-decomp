@@ -79,22 +79,7 @@ static inline void SetEffectPosition(void *p, f32 x, f32 y, f32 z, f32 w) {
 typedef struct { s32 x, y, z, w; } MoveVector3848;
 
 #pragma cplusplus on
-struct VChild {
-    u8 pad[0x10];
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void destroy();
-};
-
+#include "cpp/Obj803DFE00.hpp"
 struct VSlot {
     u8 pad[0x4];
     virtual void v0();
@@ -111,14 +96,11 @@ struct DelObj4 {
     virtual ~DelObj4();
 };
 
-extern "C" { static inline void CallVChildV3(void *p) { ((VChild *) p)->v3(); } }
+extern "C" { static inline void CallVChildV3(void *p) { ((Obj803DFE00V *) p)->m803ABC68(); } }
 extern "C" { static inline void DeleteObj4(void *p) { delete (DelObj4 *) p; } }
 
-extern "C" void fn_801E417C(void *, s32);
 extern "C" M2C_UNK fn_80017824(void *, s32);
 extern "C" M2C_UNK fn_80017884(void *);
-extern "C" M2C_UNK lbl_80408AB8[14];
-extern "C" M2C_UNK lbl_80408A00[14];
 
 extern "C" M2C_UNK fn_80010E90(s32, s32);
 
