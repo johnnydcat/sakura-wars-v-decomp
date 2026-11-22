@@ -16,7 +16,7 @@
     s32 f2C; \
     s32 f30; \
     s32 f34; \
-    void *f38; \
+    struct S80362BB0 *f38; \
     s32 f3C; \
     s32 f40; \
     s32 f44; \

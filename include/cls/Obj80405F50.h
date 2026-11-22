@@ -8,7 +8,7 @@
     u8 p38[0x10]; \
     void *f48; \
     s32 f4C; \
-    void *f50; \
+    struct Obj80407188 *f50; \
     u32 f54; \
     s32 f58; \
     u8 p5C[0x4]; \
@@ -20,9 +20,9 @@
     f32 f74; \
     f32 f78; \
     void *f7C; \
-    void *f80; \
+    struct Obj804050C8 *f80; \
     void *f84; \
-    void *f88; \
+    struct Obj80406FD8 *f88; \
     void *f8C; \
     void *f90; \
     void *f94; \

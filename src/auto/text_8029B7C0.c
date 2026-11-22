@@ -11,7 +11,7 @@
     u8 p54[0x44]; \
     u8 f98;
 typedef struct S_GetPriority_8029B7C0 { S_GetPriority_8029B7C0_MEMBERS } S_GetPriority_8029B7C0;
-/* S_initVoice_8029B7C0: first parameter of initVoice */
+/* S_initVoice_8029B7C0: first parameter of initVoice, fn_8029BE60, fn_8029C050, fn_8029C070, fn_8029C140 (merged: same object) */
 #define S_initVoice_8029B7C0_MEMBERS \
     s32 f0; \
     f32 f4; \
@@ -28,17 +28,6 @@ typedef struct S_initVoice_8029B7C0 { S_initVoice_8029B7C0_MEMBERS } S_initVoice
     u32 f120; \
     u32 f124;
 typedef struct S8029BB70 { S8029BB70_MEMBERS } S8029BB70;
-/* S8029BE60: first parameter of fn_8029BE60 */
-#define S8029BE60_MEMBERS \
-    s32 f0; \
-    f32 f4; \
-    f32 f8; \
-    f32 fC; \
-    f32 f10; \
-    u8 f14; \
-    u8 p15[0x1]; \
-    s16 f16;
-typedef struct S8029BE60 { S8029BE60_MEMBERS } S8029BE60;
 /* S8029BEF0: first parameter of fn_8029BEF0 */
 #define S8029BEF0_MEMBERS \
     s32 f0; \
@@ -51,26 +40,11 @@ typedef struct S8029BE60 { S8029BE60_MEMBERS } S8029BE60;
     u16 f16; \
     u16 f18;
 typedef struct S8029BEF0 { S8029BEF0_MEMBERS } S8029BEF0;
-/* S8029C050: first parameter of fn_8029C050 */
-#define S8029C050_MEMBERS \
-    u8 p0[0x10]; \
-    f32 f10;
-typedef struct S8029C050 { S8029C050_MEMBERS } S8029C050;
-/* S8029C070: first parameter of fn_8029C070 */
-#define S8029C070_MEMBERS \
-    u8 p0[0x16]; \
-    s16 f16;
-typedef struct S8029C070 { S8029C070_MEMBERS } S8029C070;
 /* S8029C130: first parameter of fn_8029C130 */
 #define S8029C130_MEMBERS \
     u8 p0[0x14]; \
     s8 f14;
 typedef struct S8029C130 { S8029C130_MEMBERS } S8029C130;
-/* S8029C140: first parameter of fn_8029C140 */
-#define S8029C140_MEMBERS \
-    u8 p0[0xC]; \
-    f32 fC;
-typedef struct S8029C140 { S8029C140_MEMBERS } S8029C140;
 const volatile f32 VOLUME_INIT__Q44nw4r3snd6detail12EnvGenerator = -90.4f; /* nw4r::snd::detail::EnvGenerator::VOLUME_INIT */
 M2C_UNK fn_802B1960(s32, s32); /* C linkage for the C++ code below too */
  /* C linkage: the game calls these symbols by these names */
@@ -294,9 +268,9 @@ void *fn_8029B9F0(Obj804159E8 *arg0, void *arg1, u32 arg2, s32 arg3, s32 arg4) {
     }
     if (arg1 != NULL) {
         fn_802B2B00(arg1, (u8 *) arg0 + 0x14C, 0);
-        M2C_FIELD(arg1, s32 *, 0x70) = arg3;
-        M2C_FIELD(arg1, u8 **, 0) = (void *)lbl_80415980;
-        M2C_FIELD(arg1, s32 *, 0x74) = arg4;
+        ((Obj80416020 *)arg1)->f70 = arg3;
+        ((Obj80416020 *)arg1)->f0 = (void *)lbl_80415980;
+        ((Obj80416020 *)arg1)->f74 = arg4;
         Seek__Q34nw4r2ut13DvdFileStreamFlUl(arg1, arg3, 0);
     }
     return arg1;
@@ -352,8 +326,8 @@ void fn_8029BC00(void *arg0, void *arg1, u32 arg2) {
     u32 offset;
     u32 end;
 
-    offset = M2C_FIELD(arg0, u32 *, 0x18);
-    end = M2C_FIELD(arg0, u32 *, 0x70) + M2C_FIELD(arg0, u32 *, 0x74);
+    offset = ((u32)((Obj80416020 *)arg0)->f18);
+    end = ((u32)((Obj80416020 *)arg0)->f70) + ((u32)((Obj80416020 *)arg0)->f74);
     if (offset + arg2 > end) {
         arg2 = (end - offset + 0x1F) & ~0x1F;
     }
@@ -522,7 +496,7 @@ void fn_8029BE10(void *arg0) {
     initVoice(arg0, VOLUME_INIT__Q44nw4r3snd6detail12EnvGenerator);
 }
 
-void fn_8029BE60(S8029BE60 *arg0, f32 arg1) {
+void fn_8029BE60(S_initVoice_8029B7C0 *arg0, f32 arg1) {
 
     arg0->f10 = lbl_803D5410[0x7F];
     arg0->f16 = 0;
@@ -541,7 +515,7 @@ void fn_8029BEA0(void *arg0, f32 farg0) {
 
 f32 fn_8029BEC0(Obj804159E8 *arg0) {
 
-    if (((s32) M2C_FIELD(arg0, s32 *, 0) != 0) || (0.0f != arg0->f10)) {
+    if (((s32) ((s32)arg0->f0) != 0) || (0.0f != arg0->f10)) {
         return M2C_FIELD(arg0, f32 *, 4) / 10.0f;
     }
     return 0.0f;
@@ -588,12 +562,12 @@ break;
 }
 }
 
-void fn_8029C050(S8029C050 *arg0, s32 arg1) {
+void fn_8029C050(S_initVoice_8029B7C0 *arg0, s32 arg1) {
     
     arg0->f10 = lbl_803D5410[arg1];
 }
 
-void fn_8029C070(S8029C070 *arg0, s32 arg1) {
+void fn_8029C070(S_initVoice_8029B7C0 *arg0, s32 arg1) {
     s32 temp_r0;
 
     temp_r0 = arg1 + 1;
@@ -633,7 +607,7 @@ void fn_8029C130(S8029C130 *arg0, s8 arg1) {
     arg0->f14 = arg1;
 }
 
-void fn_8029C140(S8029C140 *arg0, s32 arg1) {
+void fn_8029C140(S_initVoice_8029B7C0 *arg0, s32 arg1) {
 
     s32 odd;
     f32 var_f0;
@@ -670,12 +644,12 @@ s32 fn_8029C1E0(Obj804159E8 *arg0, void *arg1)
     OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
     return 0;
   }
-  while ((M2C_FIELD(arg0, s32 *, 0)) >= (arg0->fC))
+  while ((((s32)arg0->f0)) >= (arg0->fC))
   {
     best = 0x80;
     obj = 0;
     new_var = (u8 *) arg0;
-    for (node = M2C_FIELD(arg0, u8 **, 4); node != (new_var + 4); node = *((u8 **) node))
+    for (node = ((u8 *)arg0->f4); node != (new_var + 4); node = *((u8 **) node))
     {
       u8 *candidate = node - 0x108;
       sum = M2C_FIELD(node, u8 *, -0x70);
@@ -728,11 +702,11 @@ s32 fn_8029C3E0(Obj804159E8 *arg0, s32 arg1) {
     if (arg0->fC == 0) {
         return 0;
     }
-    if (M2C_FIELD(arg0, s32 *, 0) >= arg0->fC) {
+    if (((s32)arg0->f0) >= arg0->fC) {
         bestPriority = 0x80;
         best = NULL;
         list = (u8 *) arg0;
-        node = M2C_FIELD(arg0, u8 **, 4);
+        node = ((u8 *)arg0->f4);
         while (node != (list + 4)) {
             u8 *obj = node - 0x108;
             sum = M2C_FIELD(node, u8 *, -0x70);

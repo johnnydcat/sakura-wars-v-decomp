@@ -229,7 +229,7 @@ void fn_8005C178(Obj803E6DB8 *arg0, f32 farg0) {
         arg0->f34 = arg0->f34 + sp18.y;
         arg0->f38 = arg0->f38 + sp18.z;
     }
-    M2C_FIELD(arg0, u32 *, 0) |= 1;
+    arg0->f0 |= 1;
 }
 
 void fn_8005C260(Obj803E6DB8 *arg0) {

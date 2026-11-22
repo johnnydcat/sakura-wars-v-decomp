@@ -4,7 +4,9 @@
 #define S801C8D28_MEMBERS \
     u8 p0[0x54]; \
     u32 f54; \
-    u8 p58[0x3C]; \
+    u8 p58[0x34]; \
+    void *f8C; \
+    u8 p90[0x4]; \
     s32 f94; \
     u8 p98[0xC]; \
     u32 fA4; \
@@ -16,7 +18,11 @@
     f32 fBC; \
     f32 fC0; \
     f32 fC4; \
-    u8 pC8[0x5C]; \
+    u8 pC8[0x24]; \
+    s32 fEC; \
+    s32 fF0; \
+    s32 fF4; \
+    u8 pF8[0x2C]; \
     f32 f124; \
     u8 p128[0x5C]; \
     void *f184; \
@@ -50,6 +56,7 @@
     u8 p3F0[0x64]; \
     u32 f454; \
     u8 p458[0x14]; \
-    void *f46C;
+    void *f46C; \
+    s32 f470;
 typedef struct S801C8D28 { S801C8D28_MEMBERS } S801C8D28;
 #endif

@@ -12,22 +12,12 @@ typedef struct S800A8E30 { S800A8E30_MEMBERS } S800A8E30;
     s32 f0; \
     s16 f4;
 typedef struct S800A8FA8 { S800A8FA8_MEMBERS } S800A8FA8;
-/* S800A9274: first parameter of fn_800A9274, fn_800A9750 */
+/* S800A9274: first parameter of fn_800A9274, fn_800A9750, fn_800A99EC, fn_800A9994 (merged: same object) */
 #define S800A9274_MEMBERS \
     s32 *f0; \
     s32 f4; \
     s32 f8;
 typedef struct S800A9274 { S800A9274_MEMBERS } S800A9274;
-/* S800A97BC: first parameter of fn_800A99EC */
-#define S800A97BC_MEMBERS \
-    s32 *f0; \
-    s32 f4;
-typedef struct S800A97BC { S800A97BC_MEMBERS } S800A97BC;
-/* S800A9850: first parameter of fn_800A9994 */
-#define S800A9850_MEMBERS \
-    s32 *f0; \
-    s32 f4;
-typedef struct S800A9850 { S800A9850_MEMBERS } S800A9850;
 #pragma cplusplus on
 class MenuCFB4C;
 typedef void (MenuCFB4C::*MenuActionCFB4C)();
@@ -160,7 +150,7 @@ void fn_800A8E78(S800A8E30 *arg0, u16 arg1) {
         lbl_8056FE4C = __cvt_fp2unsigned(temp_f31 * fn_8039E128(1.0f)) & 0xFFFF0000;
         lbl_8056FE4C |= __cvt_fp2unsigned(temp_f31 * fn_8039E128(1.0f)) >> 16;
     }
-    M2C_FIELD(arg0, s16 *, 6) = arg1;
+    arg0->f6 = arg1;
     arg0->f0 = fn_800A9120(arg0, 0);
     arg0->f4 = 0xE6CD;
 }
@@ -306,7 +296,7 @@ M2C_UNK fn_800A9274(S800A9274 *arg0, s32 * __restrict arg1, s32 arg2, s32 arg3) 
         tmp = fn_8000D7B8((s32)fn_8039E128((f32)arg3));
     }
     arg0->f8 = fn_80215470(fn_8000D7B8(total * 8 + 0x10), (s32)fn_800A9720, 0, 8, total);
-    M2C_FIELD(arg0, s32 *, 0) = fn_8000D7B8(arg2 * 16);
+    arg0->f0 = (s32 *)(fn_8000D7B8(arg2 * 16));
     arg0->f4 = arg2;
     for (i = 0; i < arg2; i++) {
         arg0->f0[i * 4] = arg1[i * 2];
@@ -335,10 +325,10 @@ void fn_800A9750(S800A9274 *arg0) {
     M2C_UNK fn_8000D82C(s32);
     s32 temp;
 
-    temp = M2C_FIELD(arg0, s32 *, 0);
+    temp = ((s32)arg0->f0);
     if (temp != 0) {
         fn_8000D82C(temp);
-        M2C_FIELD(arg0, s32 *, 0) = 0;
+        arg0->f0 = 0;
     }
     temp = arg0->f8;
     if (temp != 0) {
@@ -371,7 +361,7 @@ void *fn_800A97BC(void *arg0, s32 arg1, s32 arg2) {
 
 void fn_800A9850(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_8000ED4C(char *, ...);
-    void *fn_800A9994(S800A9850 *, s32);
+    void *fn_800A9994(S800A9274 *, s32);
     s32 *fn_800A90C8(s32 *, s32 *);
     extern char lbl_803B8E98[];
     void *entry;
@@ -402,8 +392,8 @@ u16 fn_800A9910(void *arg0, s32 arg1, s32 arg2) {
     return M2C_FIELD(M2C_FIELD(entry, u8 **, 0xC) + arg2 * 8, u16 *, 4);
 }
 
-void * fn_800A9994(S800A9850 *arg0, s32 arg1);
-void *fn_800A9994(S800A9850 *arg0, s32 arg1) {
+void * fn_800A9994(S800A9274 *arg0, s32 arg1);
+void *fn_800A9994(S800A9274 *arg0, s32 arg1) {
     s32 *base;
     s32 n;
     s32 i;
@@ -427,11 +417,11 @@ void *fn_800A99EC(void *arg0, s32 arg1) {
     s32 n;
     s32 i;
 
-    base = ((S800A97BC *)arg0)->f0;
+    base = ((S800A9274 *)arg0)->f0;
     if (base == NULL) {
         return NULL;
     }
-    n = ((S800A97BC *)arg0)->f4;
+    n = ((S800A9274 *)arg0)->f4;
     for (i = 0; i < n; i++) {
         if (base[i * 4] == arg1) {
             return &base[i * 4];

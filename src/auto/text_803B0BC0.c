@@ -116,7 +116,7 @@ void *fn_803B0BC0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     ((Obj8043A020 *)arg0)->f48 = ((u8 *)lbl_8043A020);
     M2C_FIELD(((Obj8043A020 *)arg0)->f0, void **, 0x10) = ((u8 *)lbl_8043A020) + 0x34;
     ((Obj8043A020 *)arg0)->f60 = ((u8 *)lbl_8043A020) + 0x1C;
-    M2C_FIELD(((Obj8043A020 *)arg0)->f0, s32 *, 0x160) = (u8 *) arg0 + 0x68 - M2C_FIELD(arg0, u8 **, 0);
+    M2C_FIELD(((Obj8043A020 *)arg0)->f0, s32 *, 0x160) = (u8 *) arg0 + 0x68 - ((u8 *)((Obj80439FD0 *)arg0)->f0);
     x = fn_8037EF34(0x53464457);
     M2C_FIELD(((Obj8043A020 *)arg0)->f0, u32 *, 0) = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
     if (fn_803B20BC(((Obj8043A020 *)arg0)->f0, arg2, arg3) == 0) {
@@ -132,12 +132,12 @@ void *fn_803B0CB4(Obj8043A020 *arg0, s32 arg1) {
     s32 base;
 
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, u8 **, 0x48) = ((u8 *)lbl_8043A020);
+        arg0->f48 = ((u8 *)lbl_8043A020);
         M2C_FIELD(arg0->f0, u8 **, 0x10) = ((u8 *)lbl_8043A020) + 0x34;
-        M2C_FIELD(arg0, u8 **, 0x60) = ((u8 *)lbl_8043A020) + 0x1C;
-        base = M2C_FIELD(arg0, s32 *, 0);
+        arg0->f60 = ((u8 *)lbl_8043A020) + 0x1C;
+        base = ((s32)arg0->f0);
         M2C_FIELD(base, s32 *, 0x160) = (s32) arg0 + 0x68 - base;
-        fn_803B27B8(M2C_FIELD(arg0, s32 *, 0));
+        fn_803B27B8(((s32)arg0->f0));
         fn_803B14DC((char *) arg0 + 0x50, 0);
         fn_803B01F0((struct VInit *) arg0, 0);
         if (arg1 != 0) {

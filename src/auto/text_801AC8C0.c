@@ -1,9 +1,12 @@
 /* Functions from 0x801AC8C0 to 0x801AE04C, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj80406808.h"
+#include "cls/Obj80406E20.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_FindStageEntryB_801AD3F0_801AC8C0: first parameter of FindStageEntryB_801AD3F0 */
-#define S_FindStageEntryB_801AD3F0_801AC8C0_MEMBERS
+#define S_FindStageEntryB_801AD3F0_801AC8C0_MEMBERS \
+    u8 p0[0xB80]; \
+    void *fB80;
 typedef struct S_FindStageEntryB_801AD3F0_801AC8C0 { u8 unused; } S_FindStageEntryB_801AD3F0_801AC8C0;
 /* S801ADCD8: first parameter of fn_801ADCD8 */
 #define S801ADCD8_MEMBERS \
@@ -450,14 +453,14 @@ M2C_UNK fn_801AC9B4(Obj80406808 *arg0, s32 arg1) {
         arg0->fC0 = M2C_FIELD(src, f32 *, 0x1C);
         arg0->fC4 = M2C_FIELD(src, f32 *, 0x20);
         arg0->fC8 = M2C_FIELD(src, f32 *, 0x24);
-        M2C_FIELD(arg0, s32 *, 0xA4) |= 0x02000000;
-        M2C_FIELD(arg0, s32 *, 0xB0) |= 0x40;
+        arg0->fA4 |= 0x02000000;
+        arg0->fB0 |= 0x40;
         arg0->fEC = M2C_FIELD(src, s32 *, 0x28);
         arg0->fF0 = M2C_FIELD(src, s32 *, 0x2C);
         arg0->fF4 = M2C_FIELD(src, s32 *, 0x30);
         arg0->fF8 = M2C_FIELD(src, s32 *, 0x34);
-        M2C_FIELD(arg0, s32 *, 0xA4) |= 0x02000000;
-        M2C_FIELD(arg0, s32 *, 0xB0) |= 0x40;
+        arg0->fA4 |= 0x02000000;
+        arg0->fB0 |= 0x40;
         fn_801CAC58(arg0);
         fn_801C8D28(arg0);
         fn_801CBE8C(arg0);
@@ -590,7 +593,7 @@ void fn_801ACBDC(void *arg0) {
   fn_801C92AC(arg0, (u8 *)arg0 + 0x3BC);
  }
  if (fn_803A1194((struct Quat *)((u8 *)arg0 + 0x3BC)) > 0.001f) {
-  M2C_FIELD(arg0,s32 *,0x4E0) = 1;
+  ((Obj80406808 *)arg0)->f4E0 = 1;
  }
 }
 #pragma pop
@@ -608,7 +611,7 @@ void fn_801ACE48(Obj80406808 *arg0) {
     }
     if (fn_801ACF80(arg0) != 0) {
         arg0->f4D0 = 0.0f;
-        M2C_FIELD(arg0, s32 *, 0x4CC) = 0;
+        arg0->f4CC = 0;
     }
 }
 
@@ -792,9 +795,9 @@ void *fn_801AD110(u8 *arg0) {
     ((Obj804067B8 *)arg0)->f128 = 1.0f;
     ((Obj804067B8 *)arg0)->f12C = 1.0f;
     ((Obj804067B8 *)arg0)->f13C = 1.0f;
-    M2C_FIELD(arg0, s32 *, 0x140) = 0;
+    ((Obj804067B8 *)arg0)->f140 = 0;
     ((Obj804067B8 *)arg0)->f144 = 0.0f;
-    M2C_FIELD(arg0, s32 *, 0x148) = 0;
+    ((Obj804067B8 *)arg0)->f148 = 0;
     {
         s32 index;
         void *table;
@@ -810,9 +813,9 @@ void *fn_801AD110(u8 *arg0) {
         ;
     }
     count = entry != NULL ? M2C_FIELD(entry, s32 *, 4) : 0;
-    M2C_FIELD(arg0, s32 *, 0x14C) = count;
+    ((Obj804067B8 *)arg0)->f14C = count;
     if (count != 0) {
-        M2C_FIELD(arg0, void **, 0x148) = fn_8000D7B8(count * 4);
+        ((Obj804067B8 *)arg0)->f148 = fn_8000D7B8(count * 4);
         for (k = 0; k < ((Obj804067B8 *)arg0)->f14C; k++) {
             ((Obj804067B8 *)arg0)->f148[k] = fn_8000D760(0x24);
             fn_8037EEDC(((Obj804067B8 *)arg0)->f148[k], 0, 0x24);
@@ -835,16 +838,16 @@ extern "C" void fn_801AD310(Obj804067B8 *arg0) {
         for (i = 0; i < arg0->f14C; i++) {
             if (arg0->f148[i] != NULL) {
                 fn_8000D810(arg0->f148[i]);
-                M2C_FIELD(arg0, s32 **, 0x148)[i] = zero;
+                ((s32 *)arg0->f148)[i] = zero;
             }
         }
-        if (M2C_FIELD(arg0, void **, 0x148) != NULL) {
-            fn_8000D82C(M2C_FIELD(arg0, void **, 0x148));
+        if (((void *)arg0->f148) != NULL) {
+            fn_8000D82C(((void *)arg0->f148));
             M2C_FIELD(arg0, void **, 0x148) = NULL;
         }
         arg0->f14C = 0;
     }
-    obj = M2C_FIELD(arg0, ActorVt **, 0x140);
+    obj = ((ActorVt *)arg0->f140);
     if (obj != NULL) {
         obj->v11();
         arg0->f140 = NULL;
@@ -932,7 +935,7 @@ extern "C" void fn_801AD3F0(Obj804067B8 *arg0, s32 arg1) {
         arg0->f118 = 0;
         arg0->f114 = 0;
         arg0->f110 = 0;
-        switch (M2C_FIELD(p, s32 *, 0x94)) {
+        switch (((Obj803FBC00 *)p)->f94) {
         case 0x7D1:
             if (arg0->f108 >= 0.0f) arg0->f108 = -arg0->f108;
             break;
@@ -945,7 +948,7 @@ extern "C" void fn_801AD3F0(Obj804067B8 *arg0, s32 arg1) {
     }
     case 0x78:
     case 0x79: {
-        ActorVt *obj = M2C_FIELD(arg0, ActorVt **, 0x140);
+        ActorVt *obj = ((ActorVt *)arg0->f140);
         u8 *entry;
         void *sys;
         void *data;
@@ -982,7 +985,7 @@ extern "C" void fn_801AD3F0(Obj804067B8 *arg0, s32 arg1) {
         n2 = M2C_FIELD(tbl, u32 *, 0xB7C);
         idx2 = StageListIndexOf_801AD3F0(StageEntryListB_801AD3F0(tbl, n2, stage), StageEntryCountB_801AD3F0(tbl, n2, stage), M2C_FIELD(ctx, u32 *, 8));
         if (idx1 >= 0 && (u32)idx1 < arg0->f14C) {
-            s32 *rec = M2C_FIELD(arg0, s32 ***, 0x148)[idx1];
+            s32 *rec = ((s32 **)arg0->f148)[idx1];
             void *cam;
             rec[0] = 1;
             cam = arg0->f140;
@@ -994,7 +997,7 @@ extern "C" void fn_801AD3F0(Obj804067B8 *arg0, s32 arg1) {
             rec[8] = M2C_FIELD(cam, s32 *, 0xF8);
         }
         if (idx2 >= 0 && (u32)idx2 < arg0->f14C) {
-            s32 *rec = M2C_FIELD(arg0, s32 ***, 0x148)[idx2];
+            s32 *rec = ((s32 **)arg0->f148)[idx2];
             if (rec[0] != 0) {
                 M2C_FIELD(arg0, V4b *, 0x100) = *(V4b *)(rec + 1);
                 arg0->f110 = rec[5];
@@ -1084,7 +1087,7 @@ extern "C" void fn_801ADA10(Obj804067B8 *arg0) {
             if (obj != NULL) {
                 arg0->fD8 = M2C_FIELD(obj, s32 *, 0x90);
             }
-            p = M2C_FIELD(arg0, Vt10Obj **, 0x140);
+            p = ((Vt10Obj *)arg0->f140);
             if (p != NULL) {
                 p->v0B();
                 arg0->f140 = NULL;
@@ -1186,7 +1189,7 @@ s32 free=1;
 for(u32 n=0;n<count;n++,p++) { item=*p; if(item && id==M2C_FIELD(item,u32*,0x90)) {free=0;break;} }
 if(free) break;
 }
-ActorVt *child=M2C_FIELD(arg0,ActorVt**,0x140);
+ActorVt *child=((ActorVt *)arg0->f140);
 if(child) {child->v11(); arg0->f140=0;}
 void *obj=fn_8001787C(0x4E8);
 if(obj) {void *sub=arg0; if(arg0)sub=(u8*)arg0+0x34; obj=fn_801AC8C0(obj,arg0,sub,id,(u8*)arg0+0xE8);}

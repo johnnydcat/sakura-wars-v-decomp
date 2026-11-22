@@ -2,7 +2,7 @@
 #include "common.h"
 #include "cls/Obj80422AD8.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S80319920: first parameter of fn_80319920 */
+/* S80319920: first parameter of fn_80319920, fn_803199E0, fn_80319A60, fn_80319B00, fn_80319E90, fn_8031A0F0, fn_8031A160, fn_8031A190 (merged: same object) */
 #define S80319920_MEMBERS \
     s32 f0; \
     f32 f4; \
@@ -11,35 +11,17 @@
     u8 p1D[0x3]; \
     s32 f20; \
     s32 f24; \
-    u8 p28[0x18]; \
+    s32 f28; \
+    u8 p2C[0x8]; \
+    u32 f34; \
+    u64 f38; \
     u8 f40; \
     u8 f41; \
-    u8 p42[0x2]; \
+    u8 f42; \
+    u8 f43; \
     u8 f44;
 typedef struct S80319920 { S80319920_MEMBERS } S80319920;
-/* S803199E0: first parameter of fn_803199E0 */
-#define S803199E0_MEMBERS \
-    s32 f0;
-typedef struct S803199E0 { S803199E0_MEMBERS } S803199E0;
-/* S80319A60: first parameter of fn_80319A60 */
-#define S80319A60_MEMBERS \
-    s32 f0; \
-    u8 p4[0x20]; \
-    s32 f24; \
-    s32 f28; \
-    u8 p2C[0x14]; \
-    u8 f40; \
-    u8 p41[0x3]; \
-    u8 f44;
-typedef struct S80319A60 { S80319A60_MEMBERS } S80319A60;
-/* S80319B00: first parameter of fn_80319B00 */
-#define S80319B00_MEMBERS \
-    s32 f0; \
-    u8 p4[0x20]; \
-    s32 f24; \
-    s32 f28;
-typedef struct S80319B00 { S80319B00_MEMBERS } S80319B00;
-/* S80319B80: first parameter of fn_80319B80 */
+/* S80319B80: first parameter of fn_80319B80, fn_80319D10, fn_80319D30 (merged: same object) */
 #define S80319B80_MEMBERS \
     u8 p0[0x8]; \
     f32 f8; \
@@ -48,26 +30,8 @@ typedef struct S80319B00 { S80319B00_MEMBERS } S80319B00;
     s32 f14; \
     s32 f18;
 typedef struct S80319B80 { S80319B80_MEMBERS } S80319B80;
-/* S80319D10: first parameter of fn_80319D10 */
-#define S80319D10_MEMBERS \
-    u8 p0[0x10]; \
-    s32 f10; \
-    s32 f14; \
-    s32 f18;
-typedef struct S80319D10 { S80319D10_MEMBERS } S80319D10;
-/* S80319D30: first parameter of fn_80319D30 */
-#define S80319D30_MEMBERS \
-    u8 p0[0x8]; \
-    f32 f8; \
-    f32 fC;
-typedef struct S80319D30 { S80319D30_MEMBERS } S80319D30;
-/* S80319D70: first parameter of fn_80319D70 */
+/* S80319D70: first parameter of fn_80319D70, fn_80319D80 (merged: same object) */
 #define S80319D70_MEMBERS \
-    u8 p0[0x4]; \
-    f32 f4;
-typedef struct S80319D70 { S80319D70_MEMBERS } S80319D70;
-/* S80319D80: first parameter of fn_80319D80 */
-#define S80319D80_MEMBERS \
     s32 f0; \
     f32 f4; \
     u8 p8[0x18]; \
@@ -78,50 +42,13 @@ typedef struct S80319D70 { S80319D70_MEMBERS } S80319D70;
     u8 f41; \
     u8 f42; \
     s8 f43;
-typedef struct S80319D80 { S80319D80_MEMBERS } S80319D80;
+typedef struct S80319D70 { S80319D70_MEMBERS } S80319D70;
 /* S80319E80: first parameter of fn_80319E80 */
 #define S80319E80_MEMBERS \
     u8 p0[0x42]; \
     s8 f42; \
     s8 f43;
 typedef struct S80319E80 { S80319E80_MEMBERS } S80319E80;
-/* S80319E90: first parameter of fn_80319E90 */
-#define S80319E90_MEMBERS \
-    s32 f0; \
-    u8 p4[0x1C]; \
-    s32 f20; \
-    u8 p24[0x10]; \
-    u32 f34; \
-    u64 f38; \
-    u8 p40[0x1]; \
-    u8 f41; \
-    u8 f42; \
-    u8 f43;
-typedef struct S80319E90 { S80319E90_MEMBERS } S80319E90;
-/* S8031A0F0: first parameter of fn_8031A0F0 */
-#define S8031A0F0_MEMBERS \
-    s32 f0; \
-    u8 p4[0x18]; \
-    u8 f1C; \
-    u8 p1D[0x3]; \
-    s32 f20; \
-    u8 p24[0x20]; \
-    u8 f44;
-typedef struct S8031A0F0 { S8031A0F0_MEMBERS } S8031A0F0;
-/* S8031A160: first parameter of fn_8031A160 */
-#define S8031A160_MEMBERS \
-    s32 f0; \
-    u8 p4[0x18]; \
-    u8 f1C;
-typedef struct S8031A160 { S8031A160_MEMBERS } S8031A160;
-/* S8031A190: first parameter of fn_8031A190 */
-#define S8031A190_MEMBERS \
-    s32 f0; \
-    u8 p4[0x18]; \
-    u8 f1C; \
-    u8 p1D[0x3]; \
-    s32 f20;
-typedef struct S8031A190 { S8031A190_MEMBERS } S8031A190;
 /* This file's .bss from 0x804E71B0: per-channel flags, two sets of four alarms, and the speaker handles. The game
    is C++, where mwcc lays .bss out in declaration order. */
 #pragma cplusplus on
@@ -234,15 +161,15 @@ extern "C" {
 static inline void HBMInitializeNode(void *node) { ((VNode*)node)->v01(); }
 static inline void HBMConstructNode(void *node) {
 extern s32 lbl_804E71A8[];
-M2C_FIELD(node,u8**,0)=lbl_80422AD8;
-M2C_FIELD(node,u8*,0x18)=0;
-M2C_FIELD(node,s32*,0x1c)=0;
-M2C_FIELD(node,s32*,0x20)=lbl_804E71A8[0];
-M2C_FIELD(node,u8*,0x24)=0;
-M2C_FIELD(node,s32*,0x28)=0;
+((Obj80422920 *)node)->f0=lbl_80422AD8;
+((Obj80422920 *)node)->f18=0;
+((Obj80422920 *)node)->f1C=0;
+((Obj80422920 *)node)->f20=lbl_804E71A8[0];
+((Obj80422920 *)node)->f24=0;
+((Obj80422920 *)node)->f28=0;
 ((VNode*)node)->v01();
-M2C_FIELD(node,u8**,0)=lbl_80422920;
-M2C_FIELD(node,s32*,0x2c)=0;
+((Obj80422920 *)node)->f0=lbl_80422920;
+((Obj80422920 *)node)->f2C=0;
 }
 static inline void HBMBindNode(void *node,void *obj) { ((VNode*)node)->v22((u8*)obj); }
 static inline void HBMEnableNode(void *node) { ((VNode*)node)->v18(1); }
@@ -378,7 +305,7 @@ void *fn_80319920(S80319920 *arg0, s32 arg1, s32 arg2)
   return arg0;
 }
 
-void *fn_803199E0(S803199E0 *arg0, s32 arg1) {
+void *fn_803199E0(S80319920 *arg0, s32 arg1) {
     M2C_UNK OSCancelAlarm(void *);
     M2C_UNK fn_8000D810(void *);
 
@@ -392,7 +319,7 @@ void *fn_803199E0(S803199E0 *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_80319A60(S80319A60 *arg0) {
+void fn_80319A60(S80319920 *arg0) {
     M2C_UNK fn_802C2ED0(s32, s32);
     M2C_UNK fn_802C2F60(s32, s32);
     M2C_UNK fn_802C2DB0(s32, void *);
@@ -415,7 +342,7 @@ void fn_80319A60(S80319A60 *arg0) {
     }
 }
 
-void fn_80319B00(S80319B00 *arg0) {
+void fn_80319B00(S80319920 *arg0) {
     M2C_UNK fn_802C2ED0(s32, s32);
     M2C_UNK fn_802C2F60(s32, s32);
     M2C_UNK fn_802C3C90(s32, M2C_UNK, M2C_UNK);
@@ -438,8 +365,8 @@ if(M2C_FIELD(p,u8*,0x5C)==2 && M2C_FIELD(arg1,u32*,0xC)==2U) {
 f32 y;f32 x;
 x=M2C_FIELD(arg1,f32*,4);
 y=M2C_FIELD(arg1,f32*,8);
-M2C_FIELD(arg0,volatile f32*,8)=x;
-M2C_FIELD(arg0,volatile f32*,12)=y;
+((volatile S80319B80 *)arg0)->f8=x;
+((volatile S80319B80 *)arg0)->fC=y;
 } else {
 arg0->f8=M2C_FIELD(p,f32*,0x20);
 arg0->fC=M2C_FIELD(M2C_FIELD(arg1,void**,0),f32*,0x24);
@@ -466,13 +393,13 @@ if(c&2048)arg0->f18|=32768;
 }
 }
 
-void fn_80319D10(S80319D10 *arg0) {
+void fn_80319D10(S80319B80 *arg0) {
     arg0->f10 = 0;
     arg0->f14 = 0;
     arg0->f18 = 0;
 }
 
-void fn_80319D30(S80319D30 *arg0) {
+void fn_80319D30(S80319B80 *arg0) {
 
     arg0->f8 = -10000.0f;
     arg0->fC = -15000.0f;
@@ -480,7 +407,7 @@ void fn_80319D30(S80319D30 *arg0) {
 
 void fn_80319D50(void *arg0) {
     void fn_8031AA20(void *, s32);
-    fn_8031AA20(M2C_FIELD(arg0, void **, 0x20), M2C_FIELD(arg0, s32 *, 0));
+    fn_8031AA20(((void *)((Obj80422920 *)arg0)->f20), ((s32)((Obj80422920 *)arg0)->f0));
 }
 
 void fn_80319D60(void *arg0) {
@@ -491,7 +418,7 @@ void fn_80319D70(S80319D70 *arg0, f32 farg0) {
     arg0->f4 = farg0;
 }
 
-void fn_80319D80(S80319D80 *arg0, s32 arg1) {
+void fn_80319D80(S80319D70 *arg0, s32 arg1) {
     u64 OSGetTime();
     s32 fn_802C3C40(s32);
     void fn_8031AAB0(void *, s32, s32, s8);
@@ -513,10 +440,10 @@ void fn_80319D80(S80319D80 *arg0, s32 arg1) {
 s32 fn_80319E20(Obj80422920 *arg0, s32 arg1) {
     s32 fn_8031AB50(s32, s32);
 
-    if (fn_8031AB50(arg0->f20, M2C_FIELD(arg0, s32 *, 0)) == 0) {
+    if (fn_8031AB50(arg0->f20, ((s32)arg0->f0)) == 0) {
         return 0;
     }
-    return fn_8031AB70(arg0->f20, M2C_FIELD(arg0, s32 *, 0), arg1);
+    return fn_8031AB70(arg0->f20, ((s32)arg0->f0), arg1);
 }
 
 void fn_80319E80(S80319E80 *arg0) {
@@ -524,7 +451,7 @@ void fn_80319E80(S80319E80 *arg0) {
     arg0->f43 = 0;
 }
 
-void fn_80319E90(S80319E90 *arg0) {
+void fn_80319E90(S80319920 *arg0) {
 extern u8 lbl_804E7278[];
 s32 fn_8031AB50(s32, s32);
 u64 OSGetTime();
@@ -576,14 +503,14 @@ arg0->f41 = 1;
 
 s32 fn_8031A0D0(Obj80422920 *arg0) {
     M2C_UNK fn_8031ABA0(s32, s32);
-    return fn_8031ABA0(arg0->f20, M2C_FIELD(arg0, s32 *, 0));
+    return fn_8031ABA0(arg0->f20, ((s32)arg0->f0));
 }
 
 void fn_8031A0E0(void) {
 
 }
 
-void fn_8031A0F0(S8031A0F0 *arg0) {
+void fn_8031A0F0(S80319920 *arg0) {
     M2C_UNK fn_802C3350(s32, s32);
     s32 fn_8031AB50(s32, s32);
 
@@ -594,7 +521,7 @@ void fn_8031A0F0(S8031A0F0 *arg0) {
     }
 }
 
-void fn_8031A160(S8031A160 *arg0) {
+void fn_8031A160(S80319920 *arg0) {
     M2C_UNK fn_802C3350(s32, s32);
 
     if (arg0->f0 < 4 && arg0->f1C != 0) {
@@ -603,7 +530,7 @@ void fn_8031A160(S8031A160 *arg0) {
     }
 }
 
-s32 fn_8031A190(S8031A190 *arg0, s32 arg1) {
+s32 fn_8031A190(S80319920 *arg0, s32 arg1) {
     s32 fn_802C3130(s32, s32, void *);
     s32 fn_8031AB50(s32, s32);
     void fn_8031A220(s32, s32);

@@ -2,9 +2,14 @@
 #define CLS_OBJ803D1BD8_H
 /* Obj803D1BD8: vtable lbl_803D1BD8 (CRI/text_80272F0C.c) */
 #define Obj803D1BD8_MEMBERS \
-    u8 p0[0x8]; \
+    u8 p0[0x4]; \
+    u8 *f4; \
     s32 f8; \
-    u8 pC[0x20]; \
+    u8 pC[0x4]; \
+    s32 f10; \
+    u8 p14[0x8]; \
+    s32 f1C; \
+    u8 p20[0xC]; \
     s32 f2C; \
     u8 p30[0x24]; \
     s32 f54; \

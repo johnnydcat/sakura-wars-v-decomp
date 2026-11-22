@@ -156,15 +156,15 @@ struct VNode {
 extern "C" {
 static inline void HBMInitializeNode(void *node) { ((VNode*)node)->v01(); }
 static inline void HBMConstructNode(void *node) {
-M2C_FIELD(node,u8**,0)=(u8 *)lbl_80422AD8;
-M2C_FIELD(node,u8*,0x18)=0;
-M2C_FIELD(node,s32*,0x1c)=0;
-M2C_FIELD(node,s32*,0x20)=lbl_804E71A8;
-M2C_FIELD(node,u8*,0x24)=0;
-M2C_FIELD(node,s32*,0x28)=0;
+((Obj80422920 *)node)->f0=(u8 *)lbl_80422AD8;
+((Obj80422920 *)node)->f18=0;
+((Obj80422920 *)node)->f1C=0;
+((Obj80422920 *)node)->f20=lbl_804E71A8;
+((Obj80422920 *)node)->f24=0;
+((Obj80422920 *)node)->f28=0;
 ((VNode*)node)->v01();
-M2C_FIELD(node,u8**,0)=(u8 *)lbl_80422920;
-M2C_FIELD(node,s32*,0x2c)=0;
+((Obj80422920 *)node)->f0=(u8 *)lbl_80422920;
+((Obj80422920 *)node)->f2C=0;
 }
 static inline void HBMBindNode(void *node,void *obj) { ((VNode*)node)->v22((u8*)obj); }
 static inline void HBMEnableNode(void *node) { ((VNode*)node)->v18(1); }
@@ -262,17 +262,17 @@ extern "C" s32 fn_80318040(VItem80318 *arg0, s32 arg1,s32 arg2,s32 arg3,s32 arg4
  if(arg0->s07(arg1)) {
  arg0->s12(x,y);
  id=arg0->s06();
- M2C_FIELD(arg0,VNode**,0x28)->v11(id,3,arg5);
+ ((VNode *)((Obj80422AD8 *)arg0)->f28)->v11(id,3,arg5);
  } else {
  arg0->s08(arg1,1); arg0->s09();
  id=arg0->s06();
- M2C_FIELD(arg0,VNode**,0x28)->v11(id,1,arg5);
+ ((VNode *)((Obj80422AD8 *)arg0)->f28)->v11(id,1,arg5);
  }
  result=1;
  } else if(arg0->s07(arg1)) {
  arg0->s08(arg1,0); arg0->s10();
  id=arg0->s06();
- M2C_FIELD(arg0,VNode**,0x28)->v11(id,2,arg5);
+ ((VNode *)((Obj80422AD8 *)arg0)->f28)->v11(id,2,arg5);
  }
  }
  return result;
@@ -356,7 +356,7 @@ extern "C" void fn_803183B0(VGroup *arg0) {
 #pragma cplusplus reset
 
 void fn_80318420(Obj80422AD8 *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x18) = 0;
+    arg0->f18 = 0;
     arg0->f4 = 0;
     arg0->f5 = 0;
     arg0->f6 = 0;
@@ -457,7 +457,7 @@ void fn_803187C0(Obj80422AD8 *arg0, s32 arg1, void *arg2) {
         arg0->fC = (f32) M2C_FIELD(arg2, f32 *, 0);
         arg0->f10 = (f32) M2C_FIELD(arg2, f32 *, 4);
         arg0->f14 = (f32) M2C_FIELD(arg2, f32 *, 8);
-        M2C_FIELD(arg0, s8 *, 0x18) = 1;
+        arg0->f18 = 1;
     }
 }
 
@@ -500,7 +500,7 @@ extern "C" void fn_803188F0(VGroup *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 void fn_80318970(void *arg0, s8 arg1) {
-    M2C_FIELD(arg0, s8 *, 0x24) = arg1;
+    ((Obj80422AD8 *)arg0)->f24 = arg1;
 }
 
 #pragma cplusplus on
@@ -593,9 +593,9 @@ self=arg0;
 end=(u8*)arg1+4;
 while(link!=end){
 zero=0;
-if(M2C_FIELD(self,s32*,0x14)){
-node=MEMAllocFromAllocator(M2C_FIELD(self,s32*,0x14),0x30);
-entry=MEMAllocFromAllocator(M2C_FIELD(self,s32*,0x14),0x10);
+if(((Obj804229C8 *)self)->f14){
+node=MEMAllocFromAllocator(((Obj804229C8 *)self)->f14,0x30);
+entry=MEMAllocFromAllocator(((Obj804229C8 *)self)->f14,0x10);
 if(node){id=lbl_804E71A8;M2C_FIELD(node,u8**,0)=tAD8;
 M2C_FIELD(node,u8*,0x18)=zero;M2C_FIELD(node,s32*,0x1c)=zero;M2C_FIELD(node,s32*,0x20)=id;
 M2C_FIELD(node,u8*,0x24)=zero;M2C_FIELD(node,s32*,0x28)=zero;
@@ -723,14 +723,14 @@ extern "C" s32 fn_80319100(void *arg0,f32 x,f32 y) {
  f32 rect[4];
  f32 input[3];
  s32 item;
- void *obj=M2C_FIELD(arg0,void**,0x28);
+ void *obj=((void *)((Obj80422920 *)arg0)->f28);
  if(obj==NULL) return 0;
  item=CallSlot18(obj);
  if(item==0) return 0;
- fn_80346090((u8*)M2C_FIELD(arg0,void**,0x2C)+0x84,matrix);
+ fn_80346090((u8*)((void *)((Obj80422920 *)arg0)->f2C)+0x84,matrix);
  input[0]=x;input[1]=y;input[2]=lbl_803D8050.f[0];
  fn_80346510(matrix,input,point);
- fn_8032A580(rect,M2C_FIELD(arg0,void**,0x2C),item);
+ fn_8032A580(rect,((void *)((Obj80422920 *)arg0)->f2C),item);
  if(rect[0]<=point[0] && point[0]<=rect[2] && rect[3]<=point[1] && point[1]<=rect[1]) return 1;
  return 0;
 }
@@ -750,8 +750,8 @@ f32 cx,cy;
 f32 size[2];
 HBMColor color;
 p=lbl_803D8050.f;
-if(CallSlot18(M2C_FIELD(arg0,void**,0x28))==0)return;
-model=M2C_FIELD(arg0,void**,0x2C);
+if(CallSlot18(((void *)((Obj80422920 *)arg0)->f28))==0)return;
+model=((void *)((Obj80422920 *)arg0)->f2C);
 cx=M2C_FIELD(model,f32*,0x90);
 cy=M2C_FIELD(model,f32*,0xA0);
 size[0]=M2C_FIELD(model,f32*,0x4C);
@@ -789,10 +789,10 @@ s32 fn_803194D0(S803193D0 *arg0) {
 }
 
 s32 fn_803194E0(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xC);
+    return ((s32)((S803193D0 *)arg0)->fC);
 }
 
-s32 fn_803194F0(void *arg0) { void *p=M2C_FIELD(arg0,void **,0x2C); int i; for(i=0;i<5;i++) { if(!fn_803194D0(p)) return 0; p=(void *)fn_803194E0(p); if(!p) return 1; } return fn_803193D0(p); }
+s32 fn_803194F0(void *arg0) { void *p=((void *)((Obj80422920 *)arg0)->f2C); int i; for(i=0;i<5;i++) { if(!fn_803194D0(p)) return 0; p=(void *)fn_803194E0(p); if(!p) return 1; } return fn_803193D0(p); }
 
 void fn_803195D0(void) {
 

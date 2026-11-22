@@ -88,7 +88,7 @@ s32 fn_802B2C30(void *arg0, s32 arg1, s32 arg2) {
     rc = OSDisableInterrupts();
     while (OSTryLockMutex(lbl_804A65A8) == 0) {
         OSSleepThread(lbl_80570208);
-        if (M2C_FIELD(arg0, u8 *, 0x6F) != 0) {
+        if (((u8)((Obj80416020 *)arg0)->f6F) != 0) {
             OSRestoreInterrupts(rc);
             ret = 0;
             goto check;
@@ -122,7 +122,7 @@ s32 fn_802B2D10(void *arg0, s32 arg1, s32 arg2) {
     rc = OSDisableInterrupts();
     while (OSTryLockMutex(lbl_804A65A8) == 0) {
         OSSleepThread(lbl_80570208);
-        if (M2C_FIELD(arg0, u8 *, 0x6F) != 0) {
+        if (((u8)((Obj80416020 *)arg0)->f6F) != 0) {
             OSRestoreInterrupts(rc);
             ret = 0;
             goto check;

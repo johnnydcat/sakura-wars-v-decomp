@@ -4,31 +4,16 @@
 #include "stdarg.h"
 #include "cls/Obj80438A40.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S8035E8CC: first parameter of fn_8035E8CC */
+/* S8035E8CC: first parameter of fn_8035E8CC, fn_8035E8D8, fn_8035E8E0 (merged: same object) */
 #define S8035E8CC_MEMBERS \
     u8 p0[0xF0]; \
     s32 fF0;
 typedef struct S8035E8CC { S8035E8CC_MEMBERS } S8035E8CC;
-/* S8035E8D8: first parameter of fn_8035E8D8 */
-#define S8035E8D8_MEMBERS \
-    u8 p0[0xF0]; \
-    s32 fF0;
-typedef struct S8035E8D8 { S8035E8D8_MEMBERS } S8035E8D8;
-/* S8035E8E0: first parameter of fn_8035E8E0 */
-#define S8035E8E0_MEMBERS \
-    u8 p0[0xF0]; \
-    s32 fF0;
-typedef struct S8035E8E0 { S8035E8E0_MEMBERS } S8035E8E0;
-/* S8035E8EC: first parameter of fn_8035E8EC */
+/* S8035E8EC: first parameter of fn_8035E8EC, fn_8035ED58 (merged: same object) */
 #define S8035E8EC_MEMBERS \
     u8 p0[0xF4]; \
     s32 fF4;
 typedef struct S8035E8EC { S8035E8EC_MEMBERS } S8035E8EC;
-/* S8035E93C: first parameter of fn_8035ED58 */
-#define S8035E93C_MEMBERS \
-    u8 p0[0xF4]; \
-    s32 fF4;
-typedef struct S8035E93C { S8035E93C_MEMBERS } S8035E93C;
 
 typedef struct CameraVec4 { f32 x, y, z, w; } CameraVec4;
 
@@ -56,18 +41,18 @@ void *fn_8035E494(Obj804389C0 *arg0) {
     extern void *lbl_804389C0[8];
 
     fn_8035F2E4(arg0, 0);
-    M2C_FIELD(arg0, u8 **, 0x10) = ((u8 *)lbl_804389C0);
+    arg0->f10 = ((u8 *)lbl_804389C0);
     fn_8035EF20(arg0, ((u8 *)lbl_804389C0));
-    if (M2C_FIELD(arg0, s32 *, 4) & 0x40000000) {
+    if (((s32)arg0->f4) & 0x40000000) {
         return arg0;
     }
     if (fn_803A1360((u8 *) arg0 + 0x3C, 0) == 0) {
-        M2C_FIELD(arg0, s32 *, 4) |= 0x40000000;
+        arg0->f4 |= 0x40000000;
         fn_8036A57C(3, 0x4B);
         return arg0;
     }
     arg0->f1C = 0;
-    M2C_FIELD(arg0, s32 *, 4) |= 0x20000000;
+    arg0->f4 |= 0x20000000;
     return arg0;
 }
 
@@ -78,7 +63,7 @@ void *fn_8035E538(Obj804389C0 *arg0, const f32 *arg1, const f32 *arg2, s32 arg3)
  extern void *lbl_804389C0[8];
  f32 h,g,f,e,d,c,b,a;
  fn_8035F2E4(arg0,0);
- M2C_FIELD(arg0,u8**,0x10)=((u8 *)lbl_804389C0);
+ arg0->f10=((u8 *)lbl_804389C0);
  fn_8035EF20(arg0,((u8 *)lbl_804389C0));
  if(arg0->f4&0x40000000) return arg0;
  if(fn_803A1360((u8*)arg0+0x3C,0)==0) {
@@ -142,8 +127,8 @@ void *fn_8035E734(void *arg0, s32 arg1) {
     extern void *lbl_804389C0[8];
 
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, u8 **, 0x10) = ((u8 *)lbl_804389C0);
-        if (M2C_FIELD(arg0, s32 *, 4) & 0x20000000) {
+        ((Obj80438A40 *)arg0)->f10 = ((u8 *)lbl_804389C0);
+        if (((s32)((Obj80438A40 *)arg0)->f4) & 0x20000000) {
             fn_803A1454((s8 *) arg0 + 0x3C);
         }
         fn_8035F3D4(arg0, 0);
@@ -226,11 +211,11 @@ void fn_8035E8CC(S8035E8CC *arg0, s32 *arg1) {
     *arg1 = arg0->fF0;
 }
 
-s32 fn_8035E8D8(S8035E8D8 *arg0) {
+s32 fn_8035E8D8(S8035E8CC *arg0) {
     return arg0->fF0;
 }
 
-void fn_8035E8E0(S8035E8E0 *arg0, s32 arg1) {
+void fn_8035E8E0(S8035E8CC *arg0, s32 arg1) {
     fn_8035E8BC(arg0, arg0->fF0 + arg1);
 }
 
@@ -422,7 +407,7 @@ M2C_UNK fn_8035ED58(s32 arg0, f32 x, f32 y, f32 z, s32 arg1, s32 arg2) {
     fn_8039EA48(m, m, t[0], t[1], t[2]);
     fn_8039E750(out, m, v);
     fn_8035ECF4(arg0, out[0], out[1], out[2], arg1, arg2);
-    ((S8035E93C *)arg0)->fF4 = 1;
+    ((S8035E8EC *)arg0)->fF4 = 1;
 }
 
 /* stripped by the linker: names 0.0f before fn_8035EE54 does, as in the game's pool */
@@ -486,7 +471,7 @@ M2C_UNK fn_8035EF20(void *arg0, u8 *arg1) {
     ((Obj804389C0 *)arg0)->fEC = up[3];
     ((Obj804389C0 *)arg0)->fF0 = 0;
     fn_803A1358((u8 *) arg0 + 0x3C);
-    M2C_FIELD(arg0, s32 *, 0x4) &= ~0x20000000;
+    ((Obj804389C0 *)arg0)->f4 &= ~0x20000000;
 }
 
 f32 fn_8035F118(void *arg0);

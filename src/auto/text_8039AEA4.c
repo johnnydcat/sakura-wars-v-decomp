@@ -2,20 +2,13 @@
 #include "common.h"
 #include "cls/S8038F81C.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S8039AFEC: first parameter of fn_8039AFEC */
+/* S8039AFEC: first parameter of fn_8039AFEC, fn_8039B0F0 (merged: same object) */
 #define S8039AFEC_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u32 f8; \
     u16 fC;
 typedef struct S8039AFEC { S8039AFEC_MEMBERS } S8039AFEC;
-/* S8039B0F0: first parameter of fn_8039B0F0 */
-#define S8039B0F0_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4; \
-    u32 f8; \
-    u16 fC;
-typedef struct S8039B0F0 { S8039B0F0_MEMBERS } S8039B0F0;
 
 extern s32 lbl_8056E020[];
 extern u8 lbl_8056E4A0[];
@@ -93,7 +86,7 @@ void fn_8039AFEC(u8 *arg0, s32 arg1) {
 }
 
 
-void fn_8039B0F0(S8039B0F0 *arg0, s64 arg1, s32 arg2) {
+void fn_8039B0F0(S8039AFEC *arg0, s64 arg1, s32 arg2) {
     void fn_80382D68(s32, s32);
     void fn_8039AEA4(void *, u8 *, s32, s64, s32);
     s32 fn_8039B1D0(s32 *);
@@ -128,7 +121,7 @@ s32 fn_8039B1D0(s32 *arg0) {
 u8 * fn_8039B1D8(u8 *arg0);
 
 u8 *fn_8039B1D8(u8 *arg0) {
-    s32 sp8 = M2C_FIELD(arg0, s32 *, 8);
+    s32 sp8 = ((s32)((S8038F81C *)arg0)->f8);
 
     return arg0 + __lwbrx(&sp8, 0);
 }

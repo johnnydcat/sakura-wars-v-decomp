@@ -12,22 +12,17 @@ typedef struct S_StreamHeaderValid_802A8310 { S_StreamHeaderValid_802A8310_MEMBE
     s32 f0; \
     s32 f4;
 typedef struct S802A8310 { S802A8310_MEMBERS } S802A8310;
-/* S802A8320: first parameter of fn_802A8320 */
+/* S802A8320: first parameter of fn_802A8320, fn_802A86F0 (merged: same object) */
 #define S802A8320_MEMBERS \
-    u8 p0[0x4]; \
-    void *f4;
+    void *f0; \
+    void *f4; \
+    void *f8;
 typedef struct S802A8320 { S802A8320_MEMBERS } S802A8320;
 /* S802A8430: first parameter of fn_802A8430 */
 #define S802A8430_MEMBERS \
     u8 p0[0x4]; \
     u8 *f4;
 typedef struct S802A8430 { S802A8430_MEMBERS } S802A8430;
-/* S802A86F0: first parameter of fn_802A86F0 */
-#define S802A86F0_MEMBERS \
-    void *f0; \
-    void *f4; \
-    void *f8;
-typedef struct S802A86F0 { S802A86F0_MEMBERS } S802A86F0;
 /* S802A88C0: first parameter of fn_802A88C0 */
 #define S802A88C0_MEMBERS \
     u8 p0[0x4]; \
@@ -42,7 +37,7 @@ typedef struct S802A88C0 { S802A88C0_MEMBERS } S802A88C0;
 typedef struct S802A8990 { S802A8990_MEMBERS } S802A8990;
 /* S802A8AE0: first parameter of fn_802A8AE0 */
 #define S802A8AE0_MEMBERS \
-    u8 p0[0x4]; \
+    void *f0; \
     void *f4;
 typedef struct S802A8AE0 { S802A8AE0_MEMBERS } S802A8AE0;
 #pragma cplusplus on
@@ -189,7 +184,7 @@ break;
 return 1;
 #pragma cplusplus on
 }
-extern "C" s32 fn_802A86F0(S802A86F0 *arg0, void *arg1, u32 arg2) {
+extern "C" s32 fn_802A86F0(S802A8320 *arg0, void *arg1, u32 arg2) {
 u8 buffer[0x60];
 void *header;
 void *stream;
@@ -259,16 +254,16 @@ s32 fn_802A8990(const void *arg0, void *arg1, u16 *arg2, s32 arg3) {
     u8 *q;
     char *b;
 
-    if (M2C_FIELD(arg0, s32 *, 4) == 0) {
+    if (((S802A8990 *)arg0)->f4 == 0) {
         return 0;
     }
-    b = M2C_FIELD(arg0, char **, 8) + 8;
+    b = ((S802A8990 *)arg0)->f8 + 8;
     if (*fn_802AFB70(*(u8 *)b, M2C_FIELD(b, s32 *, 4), b) == 2) {
         p = fn_802AFB70(M2C_FIELD(arg0, u8 **, 8)[0x18], M2C_FIELD(M2C_FIELD(arg0, char **, 8), s32 *, 0x1C), M2C_FIELD(arg0, char **, 8) + 8);
         if (arg3 < *p) {
             p += arg3 * 8;
-            q = fn_802AFB70(p[4], M2C_FIELD(p, s32 *, 8), M2C_FIELD(arg0, char **, 8) + 8);
-            q = fn_802AFB70(q[0], M2C_FIELD(q, s32 *, 4), M2C_FIELD(arg0, char **, 8) + 8);
+            q = fn_802AFB70(p[4], M2C_FIELD(p, s32 *, 8), ((S802A8990 *)arg0)->f8 + 8);
+            q = fn_802AFB70(q[0], M2C_FIELD(q, s32 *, 4), ((S802A8990 *)arg0)->f8 + 8);
             *(Blk32 *)arg1 = *(Blk32 *)q;
             M2C_FIELD(arg1, u16 *, 0x20) = M2C_FIELD(q, u16 *, 0x20);
             M2C_FIELD(arg1, u16 *, 0x22) = M2C_FIELD(q, u16 *, 0x22);
@@ -295,8 +290,8 @@ extern "C" s32 fn_802A8AE0(S802A8AE0 *arg0, u16 *arg1, u16 *arg2, s32 arg3, s32 
         return 0;
     }
     base = ok ? M2C_FIELD(p, s32 *, 0x18) : 0;
-    M2C_FIELD(arg0, VStream **, 0)->seek(base + arg3 * arg4 * 4 + 8, 0);
-    if (M2C_FIELD(arg0, VStream **, 0)->read(buf, 0x20) != 0x20) {
+    ((VStream *)arg0->f0)->seek(base + arg3 * arg4 * 4 + 8, 0);
+    if (((VStream *)arg0->f0)->read(buf, 0x20) != 0x20) {
         return 0;
     }
     for (i = 0; i < arg4; i++) {

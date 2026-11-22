@@ -335,7 +335,7 @@ void *fn_80060538(Obj803E70B8 *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         arg0->f48 = 0;
-        M2C_FIELD(arg0, s32 *, 0xB4) = 0;
+        arg0->fB4 = 0;
         fn_8006049C((char *) arg0 + 0x70, -1);
         fn_8006049C(arg0, -1);
         if (arg1 > 0) {
@@ -348,7 +348,7 @@ void *fn_80060538(Obj803E70B8 *arg0, s32 arg1) {
 s32 fn_800605AC(Obj803E70B8 *arg0, void *arg1) {
     void *var_r5;
 
-    for (var_r5 = M2C_FIELD(arg0, void **, 0x48); var_r5 != NULL; var_r5 = M2C_FIELD(var_r5, void **, 0x48)) {
+    for (var_r5 = ((void *)arg0->f48); var_r5 != NULL; var_r5 = M2C_FIELD(var_r5, void **, 0x48)) {
         if (var_r5 == arg1) {
             return 1;
         }

@@ -374,7 +374,7 @@ void fn_80348E00(S800B3604 *arg0, s32 arg1, char *arg2, char *arg3) {
     M2C_UNK fn_80220758(void *, const char *, s32);
 
     memset(arg0, 0, 0xF0A0);
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
+    arg0->f4 = arg1;
     arg0->f0 = 0x5749424E;
     if (fn_8022079C(arg2, (const char *) L"") == 0) {
         fn_80220758((u8 *)arg0 + 0x20, (const char *) L" ", 0x20);

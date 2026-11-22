@@ -1,21 +1,10 @@
 /* Functions from 0x801A1A18 to 0x801A21C8, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803DFE00.h"
+#include "cls/Obj803ED438.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S_Actor_SetPosFrom_801A1A18: first parameter of Actor_SetPosFrom */
+/* S_Actor_SetPosFrom_801A1A18: first parameter of Actor_SetPosFrom, Actor_SetRotFrom (merged: same object) */
 #define S_Actor_SetPosFrom_801A1A18_MEMBERS \
-    u8 p0[0xA4]; \
-    u32 fA4; \
-    u8 pA8[0x8]; \
-    u32 fB0; \
-    u8 pB4[0x38]; \
-    s32 fEC; \
-    s32 fF0; \
-    s32 fF4; \
-    s32 fF8;
-typedef struct S_Actor_SetPosFrom_801A1A18 { S_Actor_SetPosFrom_801A1A18_MEMBERS } S_Actor_SetPosFrom_801A1A18;
-/* S_Actor_SetRotFrom_801A1A18: first parameter of Actor_SetRotFrom */
-#define S_Actor_SetRotFrom_801A1A18_MEMBERS \
     u8 p0[0xA4]; \
     u32 fA4; \
     u8 pA8[0x8]; \
@@ -24,8 +13,13 @@ typedef struct S_Actor_SetPosFrom_801A1A18 { S_Actor_SetPosFrom_801A1A18_MEMBERS
     f32 fBC; \
     f32 fC0; \
     f32 fC4; \
-    f32 fC8;
-typedef struct S_Actor_SetRotFrom_801A1A18 { S_Actor_SetRotFrom_801A1A18_MEMBERS } S_Actor_SetRotFrom_801A1A18;
+    f32 fC8; \
+    u8 pCC[0x20]; \
+    s32 fEC; \
+    s32 fF0; \
+    s32 fF4; \
+    s32 fF8;
+typedef struct S_Actor_SetPosFrom_801A1A18 { S_Actor_SetPosFrom_801A1A18_MEMBERS } S_Actor_SetPosFrom_801A1A18;
 /* S_fn_80197728_801A1A18: first parameter of fn_80197728 */
 #define S_fn_80197728_801A1A18_MEMBERS \
     u8 p0[0x4C]; \
@@ -44,7 +38,7 @@ typedef struct S_fn_801A1DEC_InRange_801A1A18 { S_fn_801A1DEC_InRange_801A1A18_M
     void *f34; \
     u8 p38[0x10]; \
     s32 f48; \
-    void *f4C;
+    struct Obj803ED5F8 *f4C;
 typedef struct Obj804062B0 { Obj804062B0_MEMBERS } Obj804062B0;
 
 s32 fn_800116AC(void);
@@ -164,7 +158,7 @@ extern "C" { static inline void Actor_v18(void *p, s32 arg) { ((ActorVt *) p)->v
 extern "C" { static inline s32 Actor_v39(void *p) { return ((ActorVt *) p)->v39(); } }
 extern "C" { static inline s32 Actor_v36(void *p) { return ((ActorVt *) p)->v36(); } }
 
-extern "C" { static inline void Actor_SetRotFrom(S_Actor_SetRotFrom_801A1A18 *actor, const void *src) {
+extern "C" { static inline void Actor_SetRotFrom(S_Actor_SetPosFrom_801A1A18 *actor, const void *src) {
     actor->fBC = M2C_FIELD(src, f32 *, 0);
     actor->fC0 = M2C_FIELD(src, f32 *, 4);
     actor->fC4 = M2C_FIELD(src, f32 *, 8);
@@ -325,7 +319,7 @@ void *fn_801A1A18(Obj804062B0 *arg0, s32 arg1, s32 arg2) {
     arg0->f34 = lbl_804062B0 + 14;
     arg0->f0 = 0x454D5353;
     arg0->f48 = 0;
-    M2C_FIELD(arg0, s32 *, 0x4C) = 0;
+    arg0->f4C = 0;
     fn_8000ECA8(lbl_803C2CC0);
     return arg0;
 }
@@ -351,10 +345,10 @@ extern "C" void fn_801A1B04(Obj804062B0 *arg0) {
     ActorVt *owned;
 
     fn_8000ECA8(lbl_803C2CC0 + 0x1E, lbl_803C2CC0);
-    owned = M2C_FIELD(arg0, ActorVt **, 0x4C);
+    owned = ((ActorVt *)arg0->f4C);
     if (owned != NULL) {
         owned->v11();
-        arg0->f4C = NULL;
+        arg0->f4C = 0;
     }
     arg0->f18 |= 0x80000000;
 }
@@ -371,7 +365,7 @@ extern const char lbl_803C2CC0[];
 extern void *lbl_8056FF40;
 extern void *lbl_8056FFC8;
 
-void *p; u32 size; s32 active;
+Obj803ED5F8 *p; u32 size; s32 active;
 if(arg0->f4&0x40000000) return;
 switch(arg0->f48) {
 case 0:
@@ -398,7 +392,7 @@ arg0->f48=1;
 }
 break;
 case 1:
-if(!(M2C_FIELD(arg0->f4C,u32 *,4)&0x80000000)) {
+if(!(arg0->f4C->f4&0x80000000)) {
 ((void (*)(void *))fn_801A1F48)(arg0);
 #pragma cplusplus on
 ((StateHolder*)arg0)->state.SetState(0x17);
@@ -407,7 +401,7 @@ arg0->f48=2;
 }
 break;
 case 2:
-if(M2C_FIELD(arg0->f4C,u32 *,4)&0x80000000) {
+if(arg0->f4C->f4&0x80000000) {
 ((void (*)(void *))fn_801A1FB8)(arg0);
 #pragma cplusplus on
 ((StateHolder*)arg0)->state.SetState(0x18);
@@ -417,7 +411,7 @@ arg0->f48=3;
 break;
 case 3:
 p=arg0->f4C;
-if(M2C_FIELD(p,u32 *,4)&0x08000000) {
+if(p->f4&0x08000000) {
 if(p) {
 #pragma cplusplus on
 ((ActorVt*)p)->v11();

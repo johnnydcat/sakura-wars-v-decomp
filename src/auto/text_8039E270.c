@@ -2,17 +2,8 @@
 #include "common.h"
 #include "cls/S8039E528.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S801CDD3C: first parameter of fn_8039E544 */
+/* S801CDD3C: first parameter of fn_8039E544, fn_8039EB40, fn_8039E5AC, fn_8039E560 (merged: same object) */
 #define S801CDD3C_MEMBERS \
-    u8 p0[0xC]; \
-    f32 fC; \
-    u8 p10[0xC]; \
-    f32 f1C; \
-    u8 p20[0xC]; \
-    f32 f2C;
-typedef struct S801CDD3C { S801CDD3C_MEMBERS } S801CDD3C;
-/* S8039759C: first parameter of fn_8039EB40 */
-#define S8039759C_MEMBERS \
     f32 f0; \
     f32 f4; \
     f32 f8; \
@@ -25,30 +16,7 @@ typedef struct S801CDD3C { S801CDD3C_MEMBERS } S801CDD3C;
     f32 f24; \
     f32 f28; \
     f32 f2C;
-typedef struct S8039759C { S8039759C_MEMBERS } S8039759C;
-/* S8039E290: first parameter of fn_8039E5AC */
-#define S8039E290_MEMBERS \
-    u8 p0[0xC]; \
-    f32 fC; \
-    u8 p10[0xC]; \
-    f32 f1C; \
-    u8 p20[0xC]; \
-    f32 f2C;
-typedef struct S8039E290 { S8039E290_MEMBERS } S8039E290;
-/* S8039E29C: first parameter of fn_8039E560 */
-#define S8039E29C_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8; \
-    u8 pC[0x4]; \
-    f32 f10; \
-    f32 f14; \
-    f32 f18; \
-    u8 p1C[0x4]; \
-    f32 f20; \
-    f32 f24; \
-    f32 f28;
-typedef struct S8039E29C { S8039E29C_MEMBERS } S8039E29C;
+typedef struct S801CDD3C { S801CDD3C_MEMBERS } S801CDD3C;
 
 extern const s32 lbl_803DB7A0[12];
 
@@ -78,13 +46,13 @@ void fn_8039E28C(void) {
 }
 
 void fn_8039E290(void *arg0) {
-    void fn_8039E5AC(S8039E290 *, const void *);
+    void fn_8039E5AC(S801CDD3C *, const void *);
     
     fn_8039E5AC(arg0, ((s32 *)lbl_803DB7A0));
 }
 
 void fn_8039E29C(void *arg0) {
-    void fn_8039E560(S8039E29C *, const void *);
+    void fn_8039E560(S801CDD3C *, const void *);
     
     fn_8039E560(arg0, ((s32 *)lbl_803DB7A0));
 }
@@ -230,9 +198,9 @@ void fn_8039E544(S801CDD3C *arg0, const void *arg1) {
     arg0->f2C = M2C_FIELD(arg1, f32 *, 8);
 }
 
-void fn_8039E560(S8039E29C *arg0, const void *arg1);
+void fn_8039E560(S801CDD3C *arg0, const void *arg1);
 
-void fn_8039E560(S8039E29C *arg0, const void *arg1) {
+void fn_8039E560(S801CDD3C *arg0, const void *arg1) {
     arg0->f0 = M2C_FIELD(arg1, f32 *, 0);
     arg0->f4 = M2C_FIELD(arg1, f32 *, 4);
     arg0->f8 = M2C_FIELD(arg1, f32 *, 8);
@@ -244,9 +212,9 @@ void fn_8039E560(S8039E29C *arg0, const void *arg1) {
     arg0->f28 = M2C_FIELD(arg1, f32 *, 0x28);
 }
 
-void fn_8039E5AC(S8039E290 *arg0, const void *arg1);
+void fn_8039E5AC(S801CDD3C *arg0, const void *arg1);
 
-void fn_8039E5AC(S8039E290 *arg0, const void *arg1) {
+void fn_8039E5AC(S801CDD3C *arg0, const void *arg1) {
     arg0->fC = M2C_FIELD(arg1, f32 *, 0xC);
     arg0->f1C = M2C_FIELD(arg1, f32 *, 0x1C);
     arg0->f2C = M2C_FIELD(arg1, f32 *, 0x2C);
@@ -402,7 +370,7 @@ void fn_8039EAA8(s32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     fn_8039E820(arg0, a);
 }
 
-void fn_8039EB40(S8039759C *arg0, const void *arg1) {
+void fn_8039EB40(S801CDD3C *arg0, const void *arg1) {
     arg0->f0 = M2C_FIELD(arg1, f32 *, 0);
     arg0->f4 = M2C_FIELD(arg1, f32 *, 4);
     arg0->f8 = M2C_FIELD(arg1, f32 *, 8);

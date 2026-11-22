@@ -1,5 +1,6 @@
 /* Functions from 0x8022E780 to 0x8022FF4C, a part of text_8022CFE0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/S8026EC24.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_criProcess8026E334_8022E780: first parameter of criProcess8026E334 */
 #define S_criProcess8026E334_8022E780_MEMBERS \
@@ -14,7 +15,7 @@
     u8 p20B0[0x4]; \
     s32 f20B4;
 typedef struct S_criProcess8026E334_8022E780 { S_criProcess8026E334_8022E780_MEMBERS } S_criProcess8026E334_8022E780;
-/* S8022E7F8: first parameter of fn_8022E7F8 */
+/* S8022E7F8: first parameter of fn_8022E7F8, fn_8022ED38, fn_8022F074, fn_8022F0B0, fn_8022F108, fn_8022FCC0, fn_8022FD14, fn_8022FD58, fn_8022FDA0, fn_8022FE18 (merged: same object) */
 #define S8022E7F8_MEMBERS \
     s8 f0; \
     s8 f1; \
@@ -33,11 +34,14 @@ typedef struct S_criProcess8026E334_8022E780 { S_criProcess8026E334_8022E780_MEM
     u8 p38[0xC]; \
     s32 f44; \
     s8 f48; \
-    u8 p49[0x13]; \
+    s8 f49; \
+    u8 p4A[0xA]; \
+    s32 f54; \
+    s32 f58; \
     s32 f5C; \
     s32 f60;
 typedef struct S8022E7F8 { S8022E7F8_MEMBERS } S8022E7F8;
-/* S8022ECA4: first parameter of fn_8022ECA4, fn_8022EDE4, fn_8022F418 */
+/* S8022ECA4: first parameter of fn_8022ECA4, fn_8022EDE4, fn_8022F418, fn_8022F154, fn_8022F1E0, fn_8022F270 (merged: same object) */
 #define S8022ECA4_MEMBERS \
     u8 p0[0x1]; \
     u8 f1; \
@@ -46,37 +50,32 @@ typedef struct S8022E7F8 { S8022E7F8_MEMBERS } S8022E7F8;
     s32 fC; \
     s64 f10; \
     s32 f18; \
-    u8 p1C[0x18]; \
+    u8 p1C[0xC]; \
+    s32 f28; \
+    s32 f2C; \
+    u8 p30[0x4]; \
     s32 f34; \
-    u8 p38[0x11]; \
+    s32 f38; \
+    u8 p3C[0xD]; \
     s8 f49; \
     u8 f4A; \
     u8 f4B; \
     u8 f4C; \
     u8 f4D; \
-    u8 p4E[0x6]; \
+    u8 p4E[0x2]; \
+    s32 f50; \
     s32 f54; \
-    s32 f58;
+    s32 f58; \
+    u8 p5C[0x4]; \
+    s32 f60;
 typedef struct S8022ECA4 { S8022ECA4_MEMBERS } S8022ECA4;
-/* S8022ED38: first parameter of fn_8022ED38 */
-#define S8022ED38_MEMBERS \
-    u8 p0[0xC]; \
-    s32 fC; \
-    s64 f10; \
-    s32 f18; \
-    u8 p1C[0x2D]; \
-    s8 f49; \
-    u8 p4A[0xA]; \
-    s32 f54; \
-    s32 f58;
-typedef struct S8022ED38 { S8022ED38_MEMBERS } S8022ED38;
-/* S8022EE88: first parameter of fn_8022EE88 */
+/* S8022EE88: first parameter of fn_8022EE88, fn_8022F00C, fn_8022F04C (merged: same object) */
 #define S8022EE88_MEMBERS \
     u8 p0[0x1]; \
     u8 f1; \
     u8 f2; \
     u8 p3[0x5]; \
-    void *f8; \
+    struct Obj803D27F8 *f8; \
     u8 pC[0x1C]; \
     s32 f28; \
     u8 p2C[0x1D]; \
@@ -86,94 +85,13 @@ typedef struct S8022ED38 { S8022ED38_MEMBERS } S8022ED38;
     u8 f4C; \
     u8 f4D;
 typedef struct S8022EE88 { S8022EE88_MEMBERS } S8022EE88;
-/* S8022F00C: first parameter of fn_8022F00C */
-#define S8022F00C_MEMBERS \
-    u8 p0[0x49]; \
-    u8 f49; \
-    u8 f4A; \
-    u8 p4B[0x2]; \
-    u8 f4D;
-typedef struct S8022F00C { S8022F00C_MEMBERS } S8022F00C;
-/* S8022F04C: first parameter of fn_8022F04C */
-#define S8022F04C_MEMBERS \
-    u8 p0[0x49]; \
-    u8 f49; \
-    u8 p4A[0x3]; \
-    u8 f4D;
-typedef struct S8022F04C { S8022F04C_MEMBERS } S8022F04C;
-/* S8022F074: first parameter of fn_8022F074 */
-#define S8022F074_MEMBERS \
-    u8 p0[0x1]; \
-    s8 f1;
-typedef struct S8022F074 { S8022F074_MEMBERS } S8022F074;
-/* S8022F0B0: first parameter of fn_8022F0B0 */
-#define S8022F0B0_MEMBERS \
-    u8 p0[0x18]; \
-    s32 f18; \
-    u8 p1C[0x40]; \
-    s32 f5C;
-typedef struct S8022F0B0 { S8022F0B0_MEMBERS } S8022F0B0;
-/* S8022F108: first parameter of fn_8022F108 */
-#define S8022F108_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8; \
-    u8 pC[0x50]; \
-    s32 f5C;
-typedef struct S8022F108 { S8022F108_MEMBERS } S8022F108;
-/* S8022F154: first parameter of fn_8022F154 */
-#define S8022F154_MEMBERS \
-    u8 p0[0x1]; \
-    u8 f1; \
-    u8 f2; \
-    u8 p3[0x15]; \
-    s32 f18; \
-    u8 p1C[0xC]; \
-    s32 f28; \
-    s32 f2C; \
-    u8 p30[0x8]; \
-    s32 f38; \
-    u8 p3C[0xF]; \
-    u8 f4B; \
-    u8 p4C[0x4]; \
-    s32 f50; \
-    u8 p54[0xC]; \
-    s32 f60;
-typedef struct S8022F154 { S8022F154_MEMBERS } S8022F154;
-/* S8022F1E0: first parameter of fn_8022F1E0 */
-#define S8022F1E0_MEMBERS \
-    u8 p0[0x1]; \
-    u8 f1; \
-    u8 f2; \
-    u8 p3[0x15]; \
-    s32 f18; \
-    u8 p1C[0xC]; \
-    s32 f28; \
-    s32 f2C; \
-    u8 p30[0x8]; \
-    s32 f38; \
-    u8 p3C[0xF]; \
-    u8 f4B; \
-    u8 p4C[0x4]; \
-    s32 f50; \
-    u8 p54[0xC]; \
-    s32 f60;
-typedef struct S8022F1E0 { S8022F1E0_MEMBERS } S8022F1E0;
-/* S8022F270: first parameter of fn_8022F270 */
-#define S8022F270_MEMBERS \
-    u8 p0[0x1]; \
-    u8 f1; \
-    u8 f2; \
-    u8 p3[0x48]; \
-    u8 f4B; \
-    u8 f4C;
-typedef struct S8022F270 { S8022F270_MEMBERS } S8022F270;
 /* S8022F2E8: first parameter of fn_8022F2E8 */
 #define S8022F2E8_MEMBERS \
     u8 p0[0x1]; \
     u8 f1; \
     u8 f2; \
     u8 p3[0x5]; \
-    void *f8; \
+    struct Obj803D27F8 *f8; \
     u8 pC[0x1C]; \
     s32 f28; \
     u8 p2C[0x1E]; \
@@ -181,14 +99,8 @@ typedef struct S8022F270 { S8022F270_MEMBERS } S8022F270;
     u8 f4B; \
     u8 f4C;
 typedef struct S8022F2E8 { S8022F2E8_MEMBERS } S8022F2E8;
-/* S8022F3C8: first parameter of fn_8022F3C8 */
+/* S8022F3C8: first parameter of fn_8022F3C8, fn_8022F46C, fn_8022F8CC (merged: same object) */
 #define S8022F3C8_MEMBERS \
-    u8 p0[0x3C]; \
-    s32 f3C; \
-    s32 f40;
-typedef struct S8022F3C8 { S8022F3C8_MEMBERS } S8022F3C8;
-/* S8022F46C: first parameter of fn_8022F46C, fn_8022F8CC */
-#define S8022F46C_MEMBERS \
     u8 p0[0x1]; \
     s8 f1; \
     s8 f2; \
@@ -206,7 +118,7 @@ typedef struct S8022F3C8 { S8022F3C8_MEMBERS } S8022F3C8;
     s32 f30; \
     s32 f34; \
     s32 f38; \
-    u8 p3C[0x4]; \
+    s32 f3C; \
     s32 f40; \
     s32 f44; \
     s8 f48; \
@@ -221,43 +133,12 @@ typedef struct S8022F3C8 { S8022F3C8_MEMBERS } S8022F3C8;
     s32 f58; \
     s32 f5C; \
     u32 f60;
-typedef struct S8022F46C { S8022F46C_MEMBERS } S8022F46C;
-/* S8022FCC0: first parameter of fn_8022FCC0 */
-#define S8022FCC0_MEMBERS \
-    u8 p0[0x1C]; \
-    s32 f1C; \
-    s32 f20;
-typedef struct S8022FCC0 { S8022FCC0_MEMBERS } S8022FCC0;
-/* S8022FD14: first parameter of fn_8022FD14 */
-#define S8022FD14_MEMBERS \
-    u8 p0[0x30]; \
-    s32 f30;
-typedef struct S8022FD14 { S8022FD14_MEMBERS } S8022FD14;
-/* S8022FD58: first parameter of fn_8022FD58 */
-#define S8022FD58_MEMBERS \
-    u8 p0[0x10]; \
-    s64 f10;
-typedef struct S8022FD58 { S8022FD58_MEMBERS } S8022FD58;
-/* S8022FDA0: first parameter of fn_8022FDA0 */
-#define S8022FDA0_MEMBERS \
-    u8 p0[0x18]; \
-    s32 f18;
-typedef struct S8022FDA0 { S8022FDA0_MEMBERS } S8022FDA0;
+typedef struct S8022F3C8 { S8022F3C8_MEMBERS } S8022F3C8;
 /* S8022FDD8: first parameter of fn_8022FDD8 */
 #define S8022FDD8_MEMBERS \
     u8 p0[0x48]; \
     u8 f48;
 typedef struct S8022FDD8 { S8022FDD8_MEMBERS } S8022FDD8;
-/* S8022FE18: first parameter of fn_8022FE18 */
-#define S8022FE18_MEMBERS \
-    u8 p0[0x4]; \
-    void *f4; \
-    u8 p8[0x14]; \
-    s32 f1C; \
-    s32 f20; \
-    u8 p24[0x20]; \
-    s32 f44;
-typedef struct S8022FE18 { S8022FE18_MEMBERS } S8022FE18;
 /* .bss of this file (0x804525E0-0x80453638), in ROM order */
 s32 lbl_804525E0[1] = {0};
 s32 lbl_804525E4 = 0;
@@ -542,7 +423,7 @@ void fn_8022ECA4(S8022ECA4 *arg0, s32 arg1, s32 arg2, s32 arg3, s64 arg4) {
     fn_802371E8();
 }
 
-void fn_8022ED38(S8022ED38 *arg0, s32 arg1, s32 arg2, s32 arg3, s64 arg4) {
+void fn_8022ED38(S8022E7F8 *arg0, s32 arg1, s32 arg2, s32 arg3, s64 arg4) {
     void fn_802371DC(void);
     void fn_802371E0(void);
     void fn_802371E4(void);
@@ -589,7 +470,7 @@ M2C_UNK fn_8022EDE4(S8022ECA4 *arg0) {
     if ((s32) arg0->f4D == 1) {
         arg0->f4A = 1;
     }
-    M2C_FIELD(arg0, u8 *, 0x49) = 0;
+    arg0->f49 = 0;
     fn_802371E0();
     fn_802371E8();
 }
@@ -664,7 +545,7 @@ void fn_8022EE88(S8022EE88 *arg0) {
     fn_802371E8();
 }
 
-s32 fn_8022F00C(S8022F00C *arg0) {
+s32 fn_8022F00C(S8022EE88 *arg0) {
     if ((s8) arg0->f4A != 0) {
         return 1;
     }
@@ -674,14 +555,14 @@ s32 fn_8022F00C(S8022F00C *arg0) {
     return (s8) arg0->f4D != 0;
 }
 
-s32 fn_8022F04C(S8022F04C *arg0) {
+s32 fn_8022F04C(S8022EE88 *arg0) {
     if (((s8) arg0->f49 == 0) && ((s8) arg0->f4D == 0)) {
         return 0;
     }
     return 1;
 }
 
-s32 fn_8022F074(S8022F074 *arg0) {
+s32 fn_8022F074(S8022E7F8 *arg0) {
     void fn_802371E4(void);
     void fn_802371E8(void);
     s32 result;
@@ -692,7 +573,7 @@ s32 fn_8022F074(S8022F074 *arg0) {
     return result;
 }
 
-s32 fn_8022F0B0(S8022F0B0 *arg0, s32 arg1) {
+s32 fn_8022F0B0(S8022E7F8 *arg0, s32 arg1) {
     void fn_802371E4(void);
     void fn_802371E8(void);
     s32 result;
@@ -707,7 +588,7 @@ s32 fn_8022F0B0(S8022F0B0 *arg0, s32 arg1) {
     return result;
 }
 
-s32 fn_8022F108(S8022F108 *arg0) {
+s32 fn_8022F108(S8022E7F8 *arg0) {
     void fn_802371E4(void);
     void fn_802371E8(void);
     s32 result;
@@ -722,7 +603,7 @@ s32 fn_8022F108(S8022F108 *arg0) {
     return result;
 }
 
-s32 fn_8022F154(S8022F154 *arg0) {
+s32 fn_8022F154(S8022ECA4 *arg0) {
     void fn_802371DC(void);
     void fn_802371E0(void);
     void fn_802371E4(void);
@@ -747,7 +628,7 @@ s32 fn_8022F154(S8022F154 *arg0) {
     return 1;
 }
 
-s32 fn_8022F1E0(S8022F1E0 *arg0, s32 arg1) {
+s32 fn_8022F1E0(S8022ECA4 *arg0, s32 arg1) {
     void fn_802371DC(void);
     void fn_802371E0(void);
     void fn_802371E4(void);
@@ -772,7 +653,7 @@ s32 fn_8022F1E0(S8022F1E0 *arg0, s32 arg1) {
     return 1;
 }
 
-M2C_UNK fn_8022F270(S8022F270 *arg0) {
+M2C_UNK fn_8022F270(S8022ECA4 *arg0) {
     void fn_802371DC(void);
     void fn_802371E0(void);
     void fn_802371E4(void);
@@ -834,7 +715,7 @@ M2C_UNK fn_8022F418(s32 arg0, s32 arg1) {
 #pragma push
 #pragma global_optimizer off
 
-void fn_8022F46C(S8022F46C *arg0) {
+void fn_8022F46C(S8022F3C8 *arg0) {
  void fn_802371DC(void);
  void fn_802371E0(void);
  void fn_802449D0(BufRange*,s32,BufRange*,BufRange*);
@@ -896,7 +777,7 @@ void fn_8022F46C(S8022F46C *arg0) {
    arg0->f28=0;
    arg0->f2C=0;
    fn_802371E0();
-   if(arg0->f48==1||M2C_FIELD(arg0,s8*,0x4C)==1){
+   if(arg0->f48==1||((s8)arg0->f4C)==1){
     arg0->f2=0;
     return;
    }
@@ -926,7 +807,7 @@ void fn_8022F46C(S8022F46C *arg0) {
    if(r0v<ret)ret=r0v;
    fn_8023E004(arg0->f8,arg0->fC+t4,0);
    if(arg0->f60!=0xFFFFF){
-    r0v=M2C_FIELD(arg0,s32*,0x60)-(arg0->f38/2048);
+    r0v=((s32)arg0->f60)-(arg0->f38/2048);
     if(ret<r0v)r0v=ret;
     ret=r0v;
    }
@@ -957,7 +838,7 @@ void fn_8022F46C(S8022F46C *arg0) {
 #pragma pop
 
 void fn_8022F8CC(void *arg0) {
-    void fn_8022F46C(S8022F46C *);
+    void fn_8022F46C(S8022F3C8 *);
    void fn_802371E0(void);
     void fn_802371E4(void);
     void fn_802371E8(void);
@@ -973,109 +854,109 @@ void fn_8022F8CC(void *arg0) {
     s64 value;
     void *p;
 
-    if ((s8) M2C_FIELD(arg0, u8 *, 2) != 0) {
+    if ((s8) ((S8022F3C8 *)arg0)->f2 != 0) {
         goto end;
     }
-    if ((s32) ((S8022F46C *)arg0)->f4C == 1) {
-        ((S8022F46C *)arg0)->f4C = 0;
-        if ((s8) ((S8022F46C *)arg0)->f4B == 0) {
-            M2C_FIELD(arg0, u8 *, 1) = 1;
+    if ((s32) ((S8022F3C8 *)arg0)->f4C == 1) {
+        ((S8022F3C8 *)arg0)->f4C = 0;
+        if ((s8) ((S8022F3C8 *)arg0)->f4B == 0) {
+            ((S8022F3C8 *)arg0)->f1 = 1;
         }
     }
-    if ((s32) ((S8022F46C *)arg0)->f4A == 1) {
-        p = M2C_FIELD(arg0, void **, 8);
+    if ((s32) ((S8022F3C8 *)arg0)->f4A == 1) {
+        p = ((void *)((S8022F3C8 *)arg0)->f8);
         if (p != NULL) {
-            M2C_FIELD(arg0, void **, 8) = NULL;
+            ((S8022F3C8 *)arg0)->f8 = 0;
             fn_8023DE84((s32) p);
         }
         fn_802371DC();
-        ((S8022F46C *)arg0)->f4A = 0;
-        ((S8022F46C *)arg0)->f4D = 0;
+        ((S8022F3C8 *)arg0)->f4A = 0;
+        ((S8022F3C8 *)arg0)->f4D = 0;
         fn_802371E0();
     }
     fn_802371DC();
     count = 0;
-    if ((s32) ((S8022F46C *)arg0)->f49 == 1) {
-        if ((s32) ((S8022F46C *)arg0)->f4A == 1) {
+    if ((s32) ((S8022F3C8 *)arg0)->f49 == 1) {
+        if ((s32) ((S8022F3C8 *)arg0)->f4A == 1) {
             return;
         }
-        if ((s8) ((S8022F46C *)arg0)->f4D == 0) {
-            ((S8022F46C *)arg0)->f4D = 1;
+        if ((s8) ((S8022F3C8 *)arg0)->f4D == 0) {
+            ((S8022F3C8 *)arg0)->f4D = 1;
             fn_802371E0();
             count = 1;
-            if (M2C_FIELD(arg0, void **, 8) == NULL) {
-                p = (void *) fn_8023D7BC(((S8022F46C *)arg0)->f54, ((S8022F46C *)arg0)->f58, 0);
-                M2C_FIELD(arg0, void **, 8) = p;
+            if (((void *)((S8022F3C8 *)arg0)->f8) == NULL) {
+                p = (void *) fn_8023D7BC(((S8022F3C8 *)arg0)->f54, ((S8022F3C8 *)arg0)->f58, 0);
+                ((S8022F3C8 *)arg0)->f8 = (s32)(p);
                 if (p == NULL) {
-                    fn_8023807C((s32) lbl_803CB2D8, ((S8022F46C *)arg0)->f54);
-                    M2C_FIELD(arg0, u8 *, 1) = 4;
-                    ((S8022F46C *)arg0)->f4D = 0;
-                    ((S8022F46C *)arg0)->f49 = 0;
+                    fn_8023807C((s32) lbl_803CB2D8, ((S8022F3C8 *)arg0)->f54);
+                    ((S8022F3C8 *)arg0)->f1 = 4;
+                    ((S8022F3C8 *)arg0)->f4D = 0;
+                    ((S8022F3C8 *)arg0)->f49 = 0;
                     return;
                 }
             }
         }
-        if ((s32) ((S8022F46C *)arg0)->f4D != 1) {
+        if ((s32) ((S8022F3C8 *)arg0)->f4D != 1) {
             goto done;
         }
         if (count == 0) {
             fn_802371E0();
         }
-        if ((s32) ((S8022F46C *)arg0)->f49 == 1 && (s32) ((S8022F46C *)arg0)->f4A == 1) {
+        if ((s32) ((S8022F3C8 *)arg0)->f49 == 1 && (s32) ((S8022F3C8 *)arg0)->f4A == 1) {
             return;
         }
-        if ((s32) ((S8022F46C *)arg0)->f58 == 0) {
-            value = (s64) fn_8023E338(((S8022F46C *)arg0)->f54);
+        if ((s32) ((S8022F3C8 *)arg0)->f58 == 0) {
+            value = (s64) fn_8023E338(((S8022F3C8 *)arg0)->f54);
             if (value < 0) {
-                value = (s64) fn_8023E338(((S8022F46C *)arg0)->f54);
+                value = (s64) fn_8023E338(((S8022F3C8 *)arg0)->f54);
             }
             count = (s32) ((value + 0x7FF) / 0x800);
             goto common;
         }
-        fn_8023E004(((S8022F46C *)arg0)->f8, 0, 2);
-        count = fn_8023DF44(M2C_FIELD(arg0, void **, 8));
+        fn_8023E004(((S8022F3C8 *)arg0)->f8, 0, 2);
+        count = fn_8023DF44(((void *)((S8022F3C8 *)arg0)->f8));
         value = count << 11;
-        fn_8023E004(((S8022F46C *)arg0)->f8, 0, 0);
+        fn_8023E004(((S8022F3C8 *)arg0)->f8, 0, 0);
 common:
-        if (((S8022F46C *)arg0)->f10 == 0x7FFFF800) {
-            ((S8022F46C *)arg0)->f10 = value;
-            ((S8022F46C *)arg0)->f18 = count;
+        if (((S8022F3C8 *)arg0)->f10 == 0x7FFFF800) {
+            ((S8022F3C8 *)arg0)->f10 = value;
+            ((S8022F3C8 *)arg0)->f18 = count;
         }
-        if (((S8022F46C *)arg0)->fC > count) {
-            ((S8022F46C *)arg0)->fC = count;
+        if (((S8022F3C8 *)arg0)->fC > count) {
+            ((S8022F3C8 *)arg0)->fC = count;
         }
-        if (((S8022F46C *)arg0)->f18 + ((S8022F46C *)arg0)->fC > count) {
-            ((S8022F46C *)arg0)->f18 = count - ((S8022F46C *)arg0)->fC;
-            ((S8022F46C *)arg0)->f10 = (s64) ((S8022F46C *)arg0)->f18 * 0x800;
+        if (((S8022F3C8 *)arg0)->f18 + ((S8022F3C8 *)arg0)->fC > count) {
+            ((S8022F3C8 *)arg0)->f18 = count - ((S8022F3C8 *)arg0)->fC;
+            ((S8022F3C8 *)arg0)->f10 = (s64) ((S8022F3C8 *)arg0)->f18 * 0x800;
         }
         fn_802371E4();
-        ((S8022F46C *)arg0)->f5C = 0;
-        if (((S8022F46C *)arg0)->f5C > ((S8022F46C *)arg0)->f18) {
-            ((S8022F46C *)arg0)->f5C = ((S8022F46C *)arg0)->f18;
+        ((S8022F3C8 *)arg0)->f5C = 0;
+        if (((S8022F3C8 *)arg0)->f5C > ((S8022F3C8 *)arg0)->f18) {
+            ((S8022F3C8 *)arg0)->f5C = ((S8022F3C8 *)arg0)->f18;
         }
         fn_802371E8();
-        ((S8022F46C *)arg0)->f49 = 0;
-        if (fn_8023E278(M2C_FIELD(arg0, void **, 8)) == 3) {
-            fn_8023807C((s32) (lbl_803CB2D8 + 0x29), ((S8022F46C *)arg0)->f54);
-            p = M2C_FIELD(arg0, void **, 8);
+        ((S8022F3C8 *)arg0)->f49 = 0;
+        if (fn_8023E278(((void *)((S8022F3C8 *)arg0)->f8)) == 3) {
+            fn_8023807C((s32) (lbl_803CB2D8 + 0x29), ((S8022F3C8 *)arg0)->f54);
+            p = ((void *)((S8022F3C8 *)arg0)->f8);
             if (p != NULL) {
-                M2C_FIELD(arg0, void **, 8) = NULL;
+                ((S8022F3C8 *)arg0)->f8 = 0;
                 fn_8023DE84((s32) p);
             }
-            M2C_FIELD(arg0, u8 *, 1) = 4;
-            ((S8022F46C *)arg0)->f4D = 0;
-            ((S8022F46C *)arg0)->f49 = 0;
+            ((S8022F3C8 *)arg0)->f1 = 4;
+            ((S8022F3C8 *)arg0)->f4D = 0;
+            ((S8022F3C8 *)arg0)->f49 = 0;
             return;
         }
     } else {
         fn_802371E0();
     }
 done:
-    if ((s32) ((S8022F46C *)arg0)->f4B == 1) {
-        ((S8022F46C *)arg0)->f4B = 0;
+    if ((s32) ((S8022F3C8 *)arg0)->f4B == 1) {
+        ((S8022F3C8 *)arg0)->f4B = 0;
     }
 end:
-    if ((s32) M2C_FIELD(arg0, u8 *, 1) == 2 && (s32) ((S8022F46C *)arg0)->f4D == 1 && (s8) ((S8022F46C *)arg0)->f49 == 0) {
+    if ((s32) ((u8)((S8022F3C8 *)arg0)->f1) == 2 && (s32) ((S8022F3C8 *)arg0)->f4D == 1 && (s8) ((S8022F3C8 *)arg0)->f49 == 0) {
         fn_8022F46C(arg0);
     }
 }
@@ -1118,7 +999,7 @@ void fn_8022FCBC(void) {
 
 }
 
-s32 fn_8022FCC0(S8022FCC0 *arg0, s32 arg1, s32 arg2) {
+s32 fn_8022FCC0(S8022E7F8 *arg0, s32 arg1, s32 arg2) {
     void fn_802371E4(void);
     void fn_802371E8(void);
 
@@ -1129,7 +1010,7 @@ s32 fn_8022FCC0(S8022FCC0 *arg0, s32 arg1, s32 arg2) {
     return 1;
 }
 
-s32 fn_8022FD14(S8022FD14 *arg0, s32 arg1) {
+s32 fn_8022FD14(S8022E7F8 *arg0, s32 arg1) {
     void fn_802371E4(void);
     void fn_802371E8(void);
 
@@ -1139,7 +1020,7 @@ s32 fn_8022FD14(S8022FD14 *arg0, s32 arg1) {
     return 1;
 }
 
-s64 fn_8022FD58(S8022FD58 *arg0) {
+s64 fn_8022FD58(S8022E7F8 *arg0) {
     void fn_802371E4(void);
     void fn_802371E8(void);
     s64 value;
@@ -1150,7 +1031,7 @@ s64 fn_8022FD58(S8022FD58 *arg0) {
     return value;
 }
 
-s32 fn_8022FDA0(S8022FDA0 *arg0) {
+s32 fn_8022FDA0(S8022E7F8 *arg0) {
     void fn_802371E4(void);
     void fn_802371E8(void);
     s32 value;
@@ -1170,7 +1051,7 @@ void fn_8022FDD8(S8022FDD8 *arg0, u8 arg1) {
     fn_802371E8();
 }
 
-void fn_8022FE18(S8022FE18 *arg0, void *arg1) {
+void fn_8022FE18(S8022E7F8 *arg0, void *arg1) {
     void fn_802371DC(void);
     void fn_802371E0(void);
     void fn_802371E4(void);
@@ -1356,23 +1237,23 @@ static inline s32 criUpdate8026E334(const void *input) {
         result.value = 0;
         return result.value;
     }
-    if (fn_802709D8((s32)arg0, M2C_FIELD(arg0, s32 *, 0x20B8)) == 1) {
+    if (fn_802709D8((s32)arg0, ((S8026EC24 *)arg0)->f20B8) == 1) {
         result.value = 0;
         return result.value;
     }
     result.value = criProcess8026E334(arg0, ofs);
 mid:
-    next = M2C_FIELD(arg0, s32 *, 0x20B8);
-    cur = M2C_FIELD(arg0, s32 *, 0x20B4);
+    next = ((S8026EC24 *)arg0)->f20B8;
+    cur = ((S8026EC24 *)arg0)->f20B4;
     if (fn_802709A0((s32)arg0, next) != 1 && fn_802709A0((s32)arg0, cur) == 1) {
-        diff = criIsReady8026E334(*M2C_FIELD(arg0, void ***, 0x20AC));
+        diff = criIsReady8026E334(*((S8026EC24 *)arg0)->f20AC);
         if (diff) {
             fn_80270988((s32)arg0, next, 1);
         }
     }
     fn_8026EC24((s32)arg0, ofs);
     fn_8026ED68((void *)arg0);
-    vt = M2C_FIELD(arg0, void **, 0x20AC);
+    vt = ((void *)((S8026EC24 *)arg0)->f20AC);
     h = M2C_FIELD(vt, void **, 0);
     r = fn_8027E748((s32)arg0, 0x1B);
     if (M2C_FIELD(vt, s32 *, 0x44) != r) {

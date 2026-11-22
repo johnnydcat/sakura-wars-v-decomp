@@ -16,7 +16,10 @@ typedef struct Obj803E70C4 { Obj803E70C4_MEMBERS } Obj803E70C4;
 /* Obj803E70B8: vtable lbl_803E70B8 (auto/text_8005FFA0.c); ctor/dtor fn_800604DC; alloc size 0xE4; base Obj803E70C4 */
 #define Obj803E70B8_MEMBERS \
     Obj803E70C4_MEMBERS \
-    u8 p70[0x44]; \
+    s32 f70; \
+    s32 f74; \
+    s32 f78; \
+    u8 p7C[0x38]; \
     void *fB4; \
     s32 fB8; \
     u8 pBC[0x24]; \

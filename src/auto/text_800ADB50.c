@@ -1,5 +1,6 @@
 /* Functions from 0x800ADB50 to 0x800ADEE0, a part of text_800A2FC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/S80362BB0.h"
 extern const char lbl_803B9118[];
 #pragma cplusplus on
 class MenuCFB4C;
@@ -136,15 +137,15 @@ s32 info[8];
 f32 h=height;
 f32 width=5.0f;
 f32 left;
-void *mgr=lbl_805709A0;
+S80362BB0 *mgr=lbl_805709A0;
 f32 denom,used,ratio,x=ax,y=ay;
 u32 color,i;
 if(arg0) {
 fn_8000FC28(); fn_8000FCF8(); fn_8037D40C(arg0,info,0);
 fn_80362950(mgr); fn_80363004(mgr); fn_80362BB0(mgr);
-M2C_FIELD(M2C_FIELD(mgr,void**,0x120),u32*,0x10)&=~0x40;
-fn_80362BB0(mgr); fn_8035E06C(M2C_FIELD(mgr,void**,0x120),0,0x800);
-fn_80362BB0(mgr); M2C_FIELD(M2C_FIELD(mgr,void**,0x120),u16*,0x42)=0xffff;
+M2C_FIELD(mgr->f120,u32*,0x10)&=~0x40;
+fn_80362BB0(mgr); fn_8035E06C(mgr->f120,0,0x800);
+fn_80362BB0(mgr); M2C_FIELD(mgr->f120,u16*,0x42)=0xffff;
 fn_80362980(mgr); fn_8039E28C(); fn_80360E3C(); fn_80360E18(10);
 (void)0.0f; /* pool order: the original creates 0.0f before 2.0f */
 fn_8039F0F0(lbl_803B9118,(s8)arg1,x-5.0f,2.0f+y);

@@ -19,22 +19,14 @@ typedef struct S8032FA10 { S8032FA10_MEMBERS } S8032FA10;
     u8 p0[0x20]; \
     s32 f20;
 typedef struct S80330500 { S80330500_MEMBERS } S80330500;
-/* S803306A0: first parameter of fn_803306A0 */
+/* S803306A0: first parameter of fn_803306A0, fn_80330770, fn_803307E0 (merged: same object) */
 #define S803306A0_MEMBERS \
     u8 p0[0x24]; \
     f32 f24; \
-    f32 f28;
+    f32 f28; \
+    u8 p2C[0x1C]; \
+    void *f48;
 typedef struct S803306A0 { S803306A0_MEMBERS } S803306A0;
-/* S80330770: first parameter of fn_80330770 */
-#define S80330770_MEMBERS \
-    u8 p0[0x24]; \
-    f32 f24;
-typedef struct S80330770 { S80330770_MEMBERS } S80330770;
-/* S803307E0: first parameter of fn_803307E0 */
-#define S803307E0_MEMBERS \
-    u8 p0[0x28]; \
-    f32 f28;
-typedef struct S803307E0 { S803307E0_MEMBERS } S803307E0;
 static inline f32 FSelect8032F1C4(register f32 value, register f32 ge_zero, register f32 lt_zero) {
     register f32 ret;
     asm {
@@ -274,8 +266,8 @@ extern "C" void fn_8032FA10(S8032FA10 *arg0) {
     lbl_804E73E8.a = 0xFF;
     lbl_804E73E8.b = 0;
     if (arg0->f0 != 0 || arg0->f4 != 0xFFFFFFFF) {
-        sp20 = M2C_FIELD(arg0, volatile s32 *, 0);
-        sp1C = M2C_FIELD(arg0, s32 *, 4);
+        sp20 = ((volatile S8032FA10 *)arg0)->f0;
+        sp1C = ((s32)arg0->f4);
         fn_80330D20(&sp20, &sp1C);
         return;
     }
@@ -386,24 +378,24 @@ extern "C" void fn_803306A0(S803306A0 *arg0, f32 farg0, f32 farg1) {
     f32 y;
     f32 x;
 
-    y = farg1 / (f32) M2C_FIELD(arg0, VObj **, 0x48)->slot2();
-    x = farg0 / (f32) M2C_FIELD(arg0, VObj **, 0x48)->slot1();
+    y = farg1 / (f32) ((VObj *)arg0->f48)->slot2();
+    x = farg0 / (f32) ((VObj *)arg0->f48)->slot1();
     arg0->f28 = y;
     arg0->f24 = x;
 }
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" f32 fn_80330770(S80330770 *arg0) {
-    return arg0->f24 * (f32) M2C_FIELD(arg0, VObj **, 0x48)->slot1();
+extern "C" f32 fn_80330770(S803306A0 *arg0) {
+    return arg0->f24 * (f32) ((VObj *)arg0->f48)->slot1();
 }
 
-extern "C" f32 fn_803307E0(S803307E0 *arg0) {
-    return arg0->f28 * (f32) M2C_FIELD(arg0, VObj **, 0x48)->slot2();
+extern "C" f32 fn_803307E0(S803306A0 *arg0) {
+    return arg0->f28 * (f32) ((VObj *)arg0->f48)->slot2();
 }
 
 extern "C" f32 fn_80330850(S8032FA00 *arg0) {
-    return arg0->f28 * (f32) M2C_FIELD(arg0, VObj **, 0x48)->slot3();
+    return arg0->f28 * (f32) ((VObj *)arg0->f48)->slot3();
 }
 
 #pragma cplusplus reset
@@ -421,7 +413,7 @@ f32 fn_803308D0(S8032FA00 *arg0) {
 extern "C" f32 fn_803308E0(S8032FA00 *arg0,s32 arg1) {
 void fn_80330A90(S8032FA00 *,void *,f32,f32,f32);
 u8 glyph[24]; f32 centered; f32 offset; f32 width; VObj80331 *font;
-font=M2C_FIELD(arg0,VObj80331 **,0x48);
+font=((VObj80331 *)arg0->f48);
 font->slot18(glyph,arg1);
 if(arg0->f43) {
 centered=arg0->f44-(f32)(s8)glyph[6]*arg0->f24;
@@ -510,16 +502,16 @@ void fn_80330A90(S8032FA00 *arg0, void *arg1, f32 x, f32 y, f32 z) {
     }
     GXBegin(0x80, 0, 4);
     fifo->f = x; fifo->f = y; fifo->f = z;
-    fifo->u = M2C_FIELD(arg0, u32 *, 8);
+    fifo->u = ((u32)arg0->f8);
     fifo->h = s0; fifo->h = t0;
     fifo->f = x2; fifo->f = y; fifo->f = z;
-    fifo->u = M2C_FIELD(arg0, u32 *, 0xC);
+    fifo->u = ((u32)arg0->fC);
     fifo->h = s1; fifo->h = t0;
     fifo->f = x2; fifo->f = y2; fifo->f = z;
-    fifo->u = M2C_FIELD(arg0, u32 *, 0x14);
+    fifo->u = ((u32)arg0->f14);
     fifo->h = s1; fifo->h = t1;
     fifo->f = x; fifo->f = y2; fifo->f = z;
-    fifo->u = M2C_FIELD(arg0, u32 *, 0x10);
+    fifo->u = ((u32)arg0->f10);
     fifo->h = s0; fifo->h = t1;
 }
 

@@ -1,6 +1,7 @@
 /* Functions from 0x80270EA4 to 0x80272868, a part of text_8026E040.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803D1BD8.h"
+#include "cls/S8026EC24.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_criProcess8026E334_80270EA4: first parameter of criProcess8026E334 */
 #define S_criProcess8026E334_80270EA4_MEMBERS \
@@ -15,23 +16,19 @@
     u8 p20B0[0x4]; \
     s32 f20B4;
 typedef struct S_criProcess8026E334_80270EA4 { S_criProcess8026E334_80270EA4_MEMBERS } S_criProcess8026E334_80270EA4;
-/* S80271DF0: first parameter of fn_80271DF0 */
+/* S80271DF0: first parameter of fn_80271DF0, fn_80271E0C, fn_802721A0 (merged: same object) */
 #define S80271DF0_MEMBERS \
     s32 f0; \
     s32 f4; \
     s32 f8; \
     s32 fC; \
-    u8 p10[0x80]; \
+    u8 p10[0x54]; \
+    s32 f64; \
+    s32 f68; \
+    s32 f6C; \
+    u8 p70[0x20]; \
     s32 f90;
 typedef struct S80271DF0 { S80271DF0_MEMBERS } S80271DF0;
-/* S80271E0C: first parameter of fn_80271E0C */
-#define S80271E0C_MEMBERS \
-    s32 f0; \
-    u8 p4[0x8]; \
-    s32 fC; \
-    u8 p10[0x80]; \
-    s32 f90;
-typedef struct S80271E0C { S80271E0C_MEMBERS } S80271E0C;
 /* S80271E20: first parameter of fn_80271E20 */
 #define S80271E20_MEMBERS \
     u8 p0[0x88]; \
@@ -52,18 +49,6 @@ typedef struct S80271E0C { S80271E0C_MEMBERS } S80271E0C;
     u8 pD44[0x192C]; \
     s32 f2670;
 typedef struct S80271E20 { S80271E20_MEMBERS } S80271E20;
-/* S802721A0: first parameter of fn_802721A0 */
-#define S802721A0_MEMBERS \
-    s32 f0; \
-    u8 p4[0x8]; \
-    s32 fC; \
-    u8 p10[0x54]; \
-    s32 f64; \
-    s32 f68; \
-    s32 f6C; \
-    u8 p70[0x20]; \
-    s32 f90;
-typedef struct S802721A0 { S802721A0_MEMBERS } S802721A0;
 
 extern const u8 lbl_803D1BD8[];
 static inline s32 CriTryContainer70EA4(u8 *src,s32 size,void *out,s32 *rate) {
@@ -71,9 +56,9 @@ s32 fn_802713E4(void*,s32,s32*);
 void fn_80271598(s32,s32,void*);void fn_8027169C(s32,s32,void*);s32 fn_80271C88(s32,s32,void*);
 s32 result=fn_802713E4(src,size,rate);
 if(!result)return 0;
-M2C_FIELD(out,s32*,0x10)=result;
+((Obj803D1BD8 *)out)->f10=result;
 if(result==-1)return 1;
-if(*rate>=1)M2C_FIELD(out,s32*,0x1c)=*rate*50;
+if(*rate>=1)((Obj803D1BD8 *)out)->f1C=*rate*50;
 M2C_FIELD(out,const u8**,4)=lbl_803D1BD8;
 fn_80271598((s32)src,size,out);fn_8027169C((s32)src,size,out);fn_80271C88((s32)src,size,out);
 return 1;
@@ -317,23 +302,23 @@ static inline s32 criUpdate8026E334(const void *input) {
         result.value = 0;
         return result.value;
     }
-    if (fn_802709D8((s32)arg0, M2C_FIELD(arg0, s32 *, 0x20B8)) == 1) {
+    if (fn_802709D8((s32)arg0, ((S8026EC24 *)arg0)->f20B8) == 1) {
         result.value = 0;
         return result.value;
     }
     result.value = criProcess8026E334(arg0, ofs);
 mid:
-    next = M2C_FIELD(arg0, s32 *, 0x20B8);
-    cur = M2C_FIELD(arg0, s32 *, 0x20B4);
+    next = ((S8026EC24 *)arg0)->f20B8;
+    cur = ((S8026EC24 *)arg0)->f20B4;
     if (fn_802709A0((s32)arg0, next) != 1 && fn_802709A0((s32)arg0, cur) == 1) {
-        diff = criIsReady8026E334(*M2C_FIELD(arg0, void ***, 0x20AC));
+        diff = criIsReady8026E334(*((S8026EC24 *)arg0)->f20AC);
         if (diff) {
             fn_80270988((s32)arg0, next, 1);
         }
     }
     fn_8026EC24((s32)arg0, ofs);
     fn_8026ED68((void *)arg0);
-    vt = M2C_FIELD(arg0, void **, 0x20AC);
+    vt = ((void *)((S8026EC24 *)arg0)->f20AC);
     h = M2C_FIELD(vt, void **, 0);
     r = fn_8027E748((s32)arg0, 0x1B);
     if (M2C_FIELD(vt, s32 *, 0x44) != r) {
@@ -647,7 +632,7 @@ void fn_80271DF0(S80271DF0 *arg0) {
     arg0->f90 = 0;
 }
 
-void fn_80271E0C(S80271E0C *arg0) {
+void fn_80271E0C(S80271DF0 *arg0) {
     arg0->f0 = 0;
     arg0->fC = 0;
     arg0->f90 = 0;
@@ -756,7 +741,7 @@ s32 fn_80271E20(S80271E20 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
         } else if (fn_80274DEC((void *)arg0) > 0) {
             state = 0;
         } else {
-            state = M2C_FIELD(arg0, u8 **, 0x2670) + 0xC;
+            state = ((u8 *)arg0->f2670) + 0xC;
         }
         if (state) {
             *(Unk802720B4Copy *) state = *(Unk802720B4Copy *) ((u8 *)arg0 + 0x88);
@@ -800,7 +785,7 @@ void fn_802720B4(Obj803D1BD8 *arg0) {
     u8 *state;
     void *temp_r3;
 
-    if (M2C_FIELD(arg0, void **, 0x2670) == 0) {
+    if (((void *)arg0->f2670) == 0) {
         state = 0;
     } else if (fn_80274DEC(arg0) > 0) {
         state = 0;
@@ -832,7 +817,7 @@ void fn_802721A0(void *arg0) {
     u8 buffer[0x20];
     void *temp_r3;
 
-    temp_r3 = fn_80282778((s32) arg0 + 0x94, ((S802721A0 *)arg0)->f90, buffer);
+    temp_r3 = fn_80282778((s32) arg0 + 0x94, ((S80271DF0 *)arg0)->f90, buffer);
     if (temp_r3 == NULL) {
         fn_80272BE8(0, 0xFF000232);
         return;

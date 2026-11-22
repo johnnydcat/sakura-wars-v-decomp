@@ -1,7 +1,8 @@
 /* Functions from 0x8031A2A0 to 0x8031ABBC, a part of text_8031A2A0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj80422AD8.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S8031A510: first parameter of fn_8031A510 */
+/* S8031A510: first parameter of fn_8031A510, fn_8031A6B0 (merged: same object) */
 #define S8031A510_MEMBERS \
     u8 p0[0x50]; \
     s32 f50; \
@@ -20,23 +21,11 @@
     u8 p18C[0x4]; \
     s32 f190;
 typedef struct S8031A510 { S8031A510_MEMBERS } S8031A510;
-/* S8031A6B0: first parameter of fn_8031A6B0 */
-#define S8031A6B0_MEMBERS \
-    u8 p0[0x50]; \
-    s32 f50; \
-    u8 p54[0x4]; \
-    s32 f58;
-typedef struct S8031A6B0 { S8031A6B0_MEMBERS } S8031A6B0;
-/* S8031AA20: first parameter of fn_8031AA20 */
+/* S8031AA20: first parameter of fn_8031AA20, fn_8031AAB0 (merged: same object) */
 #define S8031AA20_MEMBERS \
     u8 p0[0x1EC]; \
     u8 f1EC;
 typedef struct S8031AA20 { S8031AA20_MEMBERS } S8031AA20;
-/* S8031AAB0: first parameter of fn_8031AAB0 */
-#define S8031AAB0_MEMBERS \
-    u8 p0[0x1EC]; \
-    u8 f1EC;
-typedef struct S8031AAB0 { S8031AAB0_MEMBERS } S8031AAB0;
 /* Obj80422B90: vtable lbl_80422B90 (HBM/text_8031A2A0.c); ctor/dtor fn_8031A540, fn_8031A600 */
 #define Obj80422B90_MEMBERS \
     u8 p0[0x1EC]; \
@@ -154,15 +143,15 @@ extern "C" {
 static inline void HBMInitializeNode(void *node) { ((VNode*)node)->v01(); }
 static inline void HBMConstructNode(void *node) {
 extern s32 lbl_804E71A8[];
-M2C_FIELD(node,u8**,0)=lbl_80422AD8;
-M2C_FIELD(node,u8*,0x18)=0;
-M2C_FIELD(node,s32*,0x1c)=0;
-M2C_FIELD(node,s32*,0x20)=lbl_804E71A8[0];
-M2C_FIELD(node,u8*,0x24)=0;
-M2C_FIELD(node,s32*,0x28)=0;
+((Obj80422920 *)node)->f0=lbl_80422AD8;
+((Obj80422920 *)node)->f18=0;
+((Obj80422920 *)node)->f1C=0;
+((Obj80422920 *)node)->f20=lbl_804E71A8[0];
+((Obj80422920 *)node)->f24=0;
+((Obj80422920 *)node)->f28=0;
 ((VNode*)node)->v01();
-M2C_FIELD(node,u8**,0)=lbl_80422920;
-M2C_FIELD(node,s32*,0x2c)=0;
+((Obj80422920 *)node)->f0=lbl_80422920;
+((Obj80422920 *)node)->f2C=0;
 }
 static inline void HBMBindNode(void *node,void *obj) { ((VNode*)node)->v22((u8*)obj); }
 static inline void HBMEnableNode(void *node) { ((VNode*)node)->v18(1); }
@@ -311,8 +300,8 @@ void fn_8031A6B0(u8 *arg0) {
         OSSetPeriodicAlarm(arg0 + 0x1A0, OSGetTime(), (*(u32 *) 0x800000F8 / 4 / 125000 * 6666667) / 8000, fn_8031A2A0);
         for (i = 0; i < 4; i++) {
             OSCreateAlarm(arg0);
-            ((S8031A6B0 *)arg0)->f50 = 0;
-            ((S8031A6B0 *)arg0)->f58 = -1;
+            ((S8031A510 *)arg0)->f50 = 0;
+            ((S8031A510 *)arg0)->f58 = -1;
             arg0[0x5C] = 1;
             arg0[0x62] = 1;
             arg0 += 0x68;
@@ -428,7 +417,7 @@ void fn_8031AA20(S8031AA20 *arg0, s32 arg1) {
     }
 }
 
-void fn_8031AAB0(S8031AAB0 *arg0, s32 arg1, s32 arg2, s8 arg3) {
+void fn_8031AAB0(S8031AA20 *arg0, s32 arg1, s32 arg2, s8 arg3) {
     M2C_UNK ARCFastOpen(void *, s32, void *);
     u8 sp8[0x10];
     s32 addr;

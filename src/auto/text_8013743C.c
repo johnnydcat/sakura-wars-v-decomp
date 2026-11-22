@@ -1,6 +1,7 @@
 /* Functions from 0x8013743C to 0x80137D1C, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803FFCDC.h"
+#include "cls/Obj80406808.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_SelValue8013AC4C_8013743C: first parameter of SelValue8013AC4C */
 #define S_SelValue8013AC4C_8013743C_MEMBERS \
@@ -237,7 +238,7 @@ M2C_UNK fn_80137688(s32 arg0_) {
     M2C_UNK fn_8039EA48(void *, void *, s32, s32, s32);
     extern s32 lbl_8056FFBC;
     
-    void *arg0 = (void *)arg0_;
+    Obj80406808 *arg0 = (void *)arg0_;
     f32 mtx[12];
     f32 vec[4];
     W4 pos;
@@ -251,27 +252,27 @@ M2C_UNK fn_80137688(s32 arg0_) {
     s32 value;
     u32 b0, a4;
 
-    if (M2C_FIELD(arg0, u32 *, 0xAC) & 1) return;
+    if (arg0->fAC & 1) return;
     obj = (void *)fn_8019F2E8(lbl_8056FFBC + 0x64, 0x7532, 0);
     if (obj == NULL) return;
-    src = (u8 *)M2C_FIELD(arg0, void **, 0x240) + 0x18;
+    src = (u8 *)arg0->f240 + 0x18;
     fn_801C8D28(obj);
     fn_8039E5C8(vec, (u8 *)obj + 0x150, src);
-    M2C_FIELD(arg0, f32 *, 0xBC) = vec[0];
-    a4 = M2C_FIELD(arg0, u32 *, 0xA4) | 0x02000000;
-    M2C_FIELD(arg0, f32 *, 0xC0) = vec[1];
-    b0 = M2C_FIELD(arg0, u32 *, 0xB0) | 0x40;
-    M2C_FIELD(arg0, f32 *, 0xC4) = vec[2];
-    p = M2C_FIELD(arg0, void **, 0x240);
-    M2C_FIELD(arg0, f32 *, 0xC8) = vec[3];
-    M2C_FIELD(arg0, u32 *, 0xA4) = a4;
-    M2C_FIELD(arg0, u32 *, 0xB0) = b0;
-    M2C_FIELD(arg0, s32 *, 0xEC) = M2C_FIELD(p, s32 *, 0x28);
-    M2C_FIELD(arg0, s32 *, 0xF0) = M2C_FIELD(p, s32 *, 0x2C);
-    M2C_FIELD(arg0, s32 *, 0xF4) = M2C_FIELD(p, s32 *, 0x30);
-    M2C_FIELD(arg0, s32 *, 0xF8) = M2C_FIELD(p, s32 *, 0x34);
-    M2C_FIELD(arg0, u32 *, 0xA4) = a4;
-    M2C_FIELD(arg0, u32 *, 0xB0) = b0;
+    arg0->fBC = vec[0];
+    a4 = arg0->fA4 | 0x02000000;
+    arg0->fC0 = vec[1];
+    b0 = arg0->fB0 | 0x40;
+    arg0->fC4 = vec[2];
+    p = arg0->f240;
+    arg0->fC8 = vec[3];
+    arg0->fA4 = a4;
+    arg0->fB0 = b0;
+    arg0->fEC = M2C_FIELD(p, s32 *, 0x28);
+    arg0->fF0 = M2C_FIELD(p, s32 *, 0x2C);
+    arg0->fF4 = M2C_FIELD(p, s32 *, 0x30);
+    arg0->fF8 = M2C_FIELD(p, s32 *, 0x34);
+    arg0->fA4 = a4;
+    arg0->fB0 = b0;
     fn_801CBE8C(arg0);
     fn_801C8D28(arg0);
     pos = M2C_FIELD(arg0, W4 *, 0xBC);
@@ -282,13 +283,13 @@ M2C_UNK fn_80137688(s32 arg0_) {
     vec[2] = 0.0f;
     fn_8039E28C(mtx);
     fn_8039E544(mtx, vec);
-    p = M2C_FIELD(arg0, void **, 0x240);
+    p = arg0->f240;
     fn_8039EA48(mtx, mtx, M2C_FIELD(p, s32 *, 0x28), M2C_FIELD(p, s32 *, 0x2C), M2C_FIELD(p, s32 *, 0x30));
-    if (M2C_FIELD(arg0, void **, 0x21C) == NULL) {
+    if (arg0->f21C == NULL) {
         value = 0;
     } else {
         index = fn_801B2D10(arg0, 0x43);
-        table = M2C_FIELD(arg0, void **, 0x21C);
+        table = arg0->f21C;
         if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) {
             entry = NULL;
         } else {
@@ -307,11 +308,11 @@ M2C_UNK fn_80137688(s32 arg0_) {
     eff = fn_801B3700(arg0, value, 0x186A0, 0);
     fn_8039E270((u8 *)eff + 0x114, mtx);
     M2C_FIELD(eff, u32 *, 0xE8) |= 2;
-    if (M2C_FIELD(arg0, void **, 0x21C) == NULL) {
+    if (arg0->f21C == NULL) {
         value = 0;
     } else {
         index = fn_801B2D10(arg0, 0x44);
-        table = M2C_FIELD(arg0, void **, 0x21C);
+        table = arg0->f21C;
         if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) {
             entry = NULL;
         } else {
@@ -328,7 +329,7 @@ M2C_UNK fn_80137688(s32 arg0_) {
         }
     }
     eff = fn_801B3700(arg0, value, 0x186A0, 0);
-    fn_801B3040(eff, M2C_FIELD(arg0, s32 *, 0x90), -1);
+    fn_801B3040(eff, arg0->f90, -1);
 }
 
 s32 fn_80137934(s32 arg0);
@@ -400,7 +401,7 @@ void *fn_80137A78(Obj803FFC88 *arg0) {
     arg0->f10 = ((u8 *)lbl_803FFC88);
     arg0->f34 = ((u8 *)lbl_803FFC88) + 0x38;
     fn_801B3A84(arg0->f4C, 0x186A0);
-    temp_r31 = M2C_FIELD(arg0, void **, 0x4C);
+    temp_r31 = ((void *)arg0->f4C);
     if (M2C_FIELD(temp_r31, void **, 0x21C) == NULL) {
         var_r4 = 0;
     } else {

@@ -1,6 +1,7 @@
 /* Functions from 0x8036F634 to 0x8036FAFC, a part of text_8036F634.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj80438A40.h"
+#include "cls/S8039290C.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S8036F7A4: first parameter of fn_8036F7A4 */
 #define S8036F7A4_MEMBERS \
@@ -82,19 +83,19 @@ void *fn_8036F634(Obj804392E0 *arg0, s32 arg1) {
     arg0->f10 = lbl_804392E0;
     arg0->f0 = 0x544D4D48;
     arg0->f14C = state;
-    if (M2C_FIELD(arg0, s32 *, 4) & 0x40000000) {
+    if (((s32)arg0->f4) & 0x40000000) {
         return arg0;
     }
     if (fn_8038F500((u8 *) arg0 + 0x3C, arg0->f20) != 0) {
         arg0->f14C = 1;
     } else {
         fn_8036A57C(3, 0x45);
-        M2C_FIELD(arg0, s32 *, 4) |= 0x40000000;
+        arg0->f4 |= 0x40000000;
         return arg0;
     }
     arg0->f38 = arg0->f14C;
     arg0->f1C = state;
-    M2C_FIELD(arg0, s32 *, 4) |= 0x20000000;
+    arg0->f4 |= 0x20000000;
     return arg0;
 }
 
@@ -215,12 +216,12 @@ s32 fn_8036FA90(S8036FA90 *arg0, s32 arg1) {
     M2C_UNK fn_80362D40(s32, s32);
     M2C_UNK fn_80373B24(s32, s32);
     M2C_UNK fn_8039290C(void *, s32);
-    void *temp_r31;
+    S8039290C *temp_r31;
 
     temp_r31 = *arg0->f8;
-    fn_80362D40(arg1, M2C_FIELD(temp_r31, s32 *, 0x48));
-    if (M2C_FIELD(temp_r31, s32 *, 0x4C) != 0) {
-        fn_80373B24(M2C_FIELD(temp_r31, s32 *, 0x4C), 1);
+    fn_80362D40(arg1, temp_r31->f48);
+    if (temp_r31->f4C != 0) {
+        fn_80373B24(temp_r31->f4C, 1);
     }
     fn_8039290C(temp_r31, arg0->fC + 0x30);
     return 1;

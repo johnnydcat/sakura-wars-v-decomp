@@ -1,5 +1,6 @@
 /* Functions from 0x801006E8 to 0x8010106C, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj80406808.h"
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803FA0F0: vtable lbl_803FA0F0 (auto/text_801006E8.c); ctor/dtor fn_80100944; alloc size 0x104 */
 #define Obj803FA0F0_MEMBERS \
@@ -334,7 +335,7 @@ void fn_80100B30(void *arg0) {
     extern f32 lbl_80572574;    extern f32 lbl_80572578;    extern f32 lbl_8057257C;
     f32 z, y, x;
     void *p;
-    void *obj;
+    Obj80406808 *obj;
     s32 n;
     s32 i;
 
@@ -349,25 +350,25 @@ void fn_80100B30(void *arg0) {
         if (!(M2C_FIELD(p, f32 *, 0x8C) < x)) {
             obj = (void *) fn_8019F2E8(lbl_8056FFBC + 0x64, i + 1, 0);
             if (obj != NULL) {
-                M2C_FIELD(obj, f32 *, 0xBC) = M2C_FIELD(p, f32 *, 0x88);
-                M2C_FIELD(obj, f32 *, 0xC0) = M2C_FIELD(p, f32 *, 0x8C);
-                M2C_FIELD(obj, f32 *, 0xC4) = M2C_FIELD(p, f32 *, 0x90);
-                M2C_FIELD(obj, f32 *, 0xC8) = M2C_FIELD(p, f32 *, 0x94);
-                M2C_FIELD(obj, u32 *, 0xA4) |= 0x02000000;
-                M2C_FIELD(obj, u32 *, 0xB0) |= 0x40;
+                obj->fBC = M2C_FIELD(p, f32 *, 0x88);
+                obj->fC0 = M2C_FIELD(p, f32 *, 0x8C);
+                obj->fC4 = M2C_FIELD(p, f32 *, 0x90);
+                obj->fC8 = M2C_FIELD(p, f32 *, 0x94);
+                obj->fA4 |= 0x02000000;
+                obj->fB0 |= 0x40;
                 while (fn_80100D98(arg0, obj) != 0) {
                     n++;
                     {
-                        f32 t = M2C_FIELD(obj, f32 *, 0xC4);
-                        f32 nx = M2C_FIELD(obj, f32 *, 0xBC) + x;
-                        f32 ny = M2C_FIELD(obj, f32 *, 0xC0) + y;
-                        M2C_FIELD(obj, f32 *, 0xBC) = nx;
-                        M2C_FIELD(obj, f32 *, 0xC0) = ny;
-                        M2C_FIELD(obj, f32 *, 0xC4) = t + x;
+                        f32 t = obj->fC4;
+                        f32 nx = obj->fBC + x;
+                        f32 ny = obj->fC0 + y;
+                        obj->fBC = nx;
+                        obj->fC0 = ny;
+                        obj->fC4 = t + x;
                     }
-                    M2C_FIELD(obj, f32 *, 0xC8) = z;
-                    M2C_FIELD(obj, u32 *, 0xA4) |= 0x02000000;
-                    M2C_FIELD(obj, u32 *, 0xB0) |= 0x40;
+                    obj->fC8 = z;
+                    obj->fA4 |= 0x02000000;
+                    obj->fB0 |= 0x40;
                     if (n > 0x64) {
                         break;
                     }
@@ -444,18 +445,18 @@ s32 fn_80100D98(void *arg0, void *arg1) {
     fn_80175364(sp8, 6);
     fn_801C8D28(arg1);
     fn_8037EDD0(&tmp, (u8 *) arg1 + 0x244, 0x24);
-    M2C_FIELD(&info, s32 *, 0x00) = M2C_FIELD(&tmp, s32 *, 0x00);
-    M2C_FIELD(&info, s32 *, 0x04) = M2C_FIELD(&tmp, s32 *, 0x04);
-    M2C_FIELD(&info, s32 *, 0x08) = M2C_FIELD(&tmp, s32 *, 0x08);
-    M2C_FIELD(&info, s32 *, 0x0C) = M2C_FIELD(&tmp, s32 *, 0x0C);
-    M2C_FIELD(&info, s32 *, 0x10) = M2C_FIELD(&tmp, s32 *, 0x10);
-    M2C_FIELD(&info, s32 *, 0x14) = M2C_FIELD(&tmp, s32 *, 0x14);
-    M2C_FIELD(&info, s32 *, 0x18) = M2C_FIELD(&tmp, s32 *, 0x18);
-    M2C_FIELD(&info, s32 *, 0x1C) = M2C_FIELD(&tmp, s32 *, 0x1C);
-    M2C_FIELD(&info, f32 *, 0x20) = M2C_FIELD(&tmp, f32 *, 0x20);
+    info.f00 = tmp.f00;
+    info.f04 = tmp.f04;
+    info.f08 = tmp.f08;
+    info.f0C = tmp.f0C;
+    info.f10 = tmp.f10;
+    info.f14 = tmp.f14;
+    info.f18 = tmp.f18;
+    info.f1C = tmp.f1C;
+    info.f20 = tmp.f20;
     M2C_FIELD(work, s32 *, 0x1C) = 1;
     fn_8006063C((u8 *) work + 0x28, &info);
-    { s32 limit = M2C_FIELD(work, s16 *, 0x5E); s32 value = M2C_FIELD(arg1, s32 *, 0x90); M2C_FIELD(work, s16 *, 0x5C) = value; value = (s16)value; if (limit < 0) M2C_FIELD(work, s16 *, 0x5E) = value; }
+    { s32 limit = M2C_FIELD(work, s16 *, 0x5E); s32 value = ((Obj80406808 *)arg1)->f90; M2C_FIELD(work, s16 *, 0x5C) = value; value = (s16)value; if (limit < 0) M2C_FIELD(work, s16 *, 0x5E) = value; }
     M2C_FIELD(M2C_FIELD((void *) lbl_8056FFBC, void **, 0x60), u32 *, 0xF4) &= 0xFFFFFFEF;
     obj = M2C_FIELD((void *) lbl_8056FFBC, void **, 0x60);
     var = obj;

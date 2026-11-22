@@ -5,21 +5,11 @@
 #include "common.h"
 #include "cls/Obj80438A40.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S80369938: first parameter of fn_80369938 */
+/* S80369938: first parameter of fn_80369938, fn_803699FC, fn_80369A9C (merged: same object) */
 #define S80369938_MEMBERS \
     u8 p0[0x4]; \
     u32 f4;
 typedef struct S80369938 { S80369938_MEMBERS } S80369938;
-/* S803699FC: first parameter of fn_803699FC */
-#define S803699FC_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4;
-typedef struct S803699FC { S803699FC_MEMBERS } S803699FC;
-/* S80369A9C: first parameter of fn_80369A9C */
-#define S80369A9C_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4;
-typedef struct S80369A9C { S80369A9C_MEMBERS } S80369A9C;
 /* S80369D44: first parameter of fn_80369D44 */
 #define S80369D44_MEMBERS \
     u8 p0[0x94]; \
@@ -129,7 +119,7 @@ void fn_80369938(S80369938 *arg0, const f32 *arg1, const f32 *arg2) {
     fn_80369D3C(arg0, 2);
 }
 
-void fn_803699FC(S803699FC *arg0, const f32 *arg1) {
+void fn_803699FC(S80369938 *arg0, const f32 *arg1) {
     typedef Params8E18 Params;
     M2C_UNK fn_803880F0(void *);
     M2C_UNK fn_80387F88(void *, void *);
@@ -147,7 +137,7 @@ void fn_803699FC(S803699FC *arg0, const f32 *arg1) {
     fn_80369D3C(arg0, 0);
 }
 
-s32 fn_80369A9C(S80369A9C *arg0, void *arg1) {
+s32 fn_80369A9C(S80369938 *arg0, void *arg1) {
     f32 fn_8036A1C8(void *);
     M2C_UNK fn_80388418(void *, void *);
     s32 result;
