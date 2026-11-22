@@ -16,12 +16,18 @@ typedef struct Obj803E53E0_f2C { Obj803E53E0_f2C_MEMBERS } Obj803E53E0_f2C;
     u32 f0; \
     void *f4; \
     u8 p8[0x24]; \
-    struct Obj803E53E0_f2C *f2C; \
+    Obj803E53E0_f2C *f2C; \
     f32 f30; \
     f32 f34; \
     f32 f38; \
     f32 f3C;
 typedef struct Obj803E53E0 { Obj803E53E0_MEMBERS } Obj803E53E0;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_805709A0 T_lbl_805709A0;
+#define T_lbl_805709A0_MEMBERS \
+    u8 p0[0x24]; \
+    s32 f24;
+struct T_lbl_805709A0 { T_lbl_805709A0_MEMBERS };
 extern u8 lbl_803B7AF8[];
 extern u8 lbl_803B7B08[];
 
@@ -46,17 +52,6 @@ extern s32 lbl_8056FDA0;
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
-#pragma cplusplus on
-
-extern "C"
-
-extern 
-struct DelObj4 {
-    u8 pad[4];
-    virtual ~DelObj4();
-};
-
-#pragma cplusplus reset
 typedef void *Ret80022978;
 Ret80022978 fn_80022978();
 
@@ -209,8 +204,8 @@ void fn_800293D0(Obj803E53E0 *arg0) {
  f32 sp30[4], sp20[4], sp10[4];
  u32 u;
  f32 v;
- fn_8035E844(M2C_FIELD(lbl_805709A0,s32*,0x24),sp30);
- fn_8035E898(M2C_FIELD(lbl_805709A0,s32*,0x24),sp20);
+ fn_8035E844(((T_lbl_805709A0 *)lbl_805709A0)->f24,sp30);
+ fn_8035E898(((T_lbl_805709A0 *)lbl_805709A0)->f24,sp20);
  fn_803A1240(sp10,sp20,sp30);
  fn_803A1100((s32)sp10,(s32)sp10);
  v=arg0->f2C->f4;
@@ -240,7 +235,7 @@ void fn_800294B4(Obj803E53E0 *arg0) {
 u32 swap;
  u32 u3; f32 v3; u32 u2; f32 v2; u32 u1; f32 v1; u32 u0; f32 v0;
  f32 z,y,x;
- fn_8035E844(M2C_FIELD(lbl_805709A0,s32*,0x24),sp48);
+ fn_8035E844(((T_lbl_805709A0 *)lbl_805709A0)->f24,sp48);
  p=(f32 *)arg0->f2C;
  v1=p[4]; swap=__lwbrx(&v1,0); u1=swap; z=*(f32 *)&u1;
  v2=p[3]; swap=__lwbrx(&v2,0); u2=swap; y=*(f32 *)&u2;
@@ -274,7 +269,7 @@ void fn_800295E8(Obj803E53E0 *arg0) {
     data = arg0->f2C;
     v14 = SwapF32p_8004747C(&data->f14);
     v18 = SwapF32p_8004747C(&data->f18);
-    fn_8035E844(M2C_FIELD(lbl_805709A0, s32 *, 0x24), sp40);
+    fn_8035E844(((T_lbl_805709A0 *)lbl_805709A0)->f24, sp40);
     SetVec4_80046DF0(sp30,
         SwapF32p_8004747C(&arg0->f2C->f8),
         SwapF32p_8004747C(&arg0->f2C->fC),
@@ -309,8 +304,8 @@ void fn_8002970C(Obj803E53E0 *arg0, s32 arg1) {
  Vec4_80048EF0 spD0, spC0, spB0, spA0, sp90, sp80, sp70, sp60, sp50, sp40, sp30, sp20, sp10;
  u32 u;
  f32 v;
- fn_8035E844(M2C_FIELD(lbl_805709A0,s32*,0x24),(f32*)&sp90);
- fn_8035E898(M2C_FIELD(lbl_805709A0,s32*,0x24),&sp70);
+ fn_8035E844(((T_lbl_805709A0 *)lbl_805709A0)->f24,(f32*)&sp90);
+ fn_8035E898(((T_lbl_805709A0 *)lbl_805709A0)->f24,&sp70);
  fn_8039E528((f32 *)&spD0,(void *)arg1);
  fn_803A1240(&sp80,&sp70,&sp90);
  fn_803A1100((s32)&sp80,(s32)&sp80);
@@ -322,11 +317,11 @@ void fn_8002970C(Obj803E53E0 *arg0, s32 arg1) {
  fn_803A11D0(&sp20,&sp50,&spD0);
  sp60=sp20;
  spD0.x=sp60.x;spD0.y=sp60.y;spD0.z=sp60.z;spD0.w=sp60.w;
- fn_8035EAF4(M2C_FIELD((void *)lbl_805709A0,void **,0x24),spE0);
+ fn_8035EAF4(((void *)((T_lbl_805709A0 *)((void *)lbl_805709A0))->f24),spE0);
  fn_8039E508(spE0,spE0);
  fn_8039EBA8(&spB0,spE0,1);
  fn_803A1100((s32)&spB0,(s32)&spB0);
- fn_803A1240(&sp10,M2C_FIELD((void *)lbl_805709A0,u8 **,0x24)+0xC0,&spD0);
+ fn_803A1240(&sp10,((u8 *)((T_lbl_805709A0 *)((void *)lbl_805709A0))->f24)+0xC0,&spD0);
  sp40=sp10;
  spC0.x=sp40.x;spC0.y=sp40.y;spC0.z=sp40.z;spC0.w=sp40.w;
  fn_803A1100((s32)&spC0,(s32)&spC0);

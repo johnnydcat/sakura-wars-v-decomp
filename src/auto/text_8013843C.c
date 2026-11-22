@@ -598,7 +598,7 @@ extern "C" void *fn_80138B60(Obj803FFF8C *arg0, void *arg1, s32 arg2) {
     arg0->f34 = 0;
     M2C_FIELD(arg0, f32 *, 0x38) = lbl_80572D58;
     obj = arg0->f2C;
-    count = M2C_FIELD(obj, s32 *, 0x9C);
+    count = ((Obj80406808 *)obj)->f9C;
     ret = fn_801B4334((s32) obj, 0x2710);
     if (ret != 0 && count != 0) {
         len = count * 2 - 1;
@@ -616,11 +616,11 @@ extern "C" void *fn_80138B60(Obj803FFF8C *arg0, void *arg1, s32 arg2) {
             ((T_lbl_8056FF68 *)lbl_8056FF68)->f250 = 1;
         }
         obj = arg0->f2C;
-        M2C_FIELD(obj, s32 *, 0x48) = 2;
+        ((Obj80406808 *)obj)->f48 = 2;
         obj = arg0->f2C;
-        M2C_FIELD(obj, s32 *, 0x54) |= 0x10;
+        ((Obj80406808 *)obj)->f54 |= 0x10;
         obj = arg0->f2C;
-        M2C_FIELD(obj, s32 *, 0xAC) |= 0x200;
+        ((Obj80406808 *)obj)->fAC |= 0x200;
         obj = arg0->f2C;
         ((Obj80406E20V *) obj)->m801BE074(0x1B, 1, -1);
     } else {
@@ -678,8 +678,8 @@ extern "C" void fn_80138DA8(Obj803FFF8C *arg0) {
             else flag = (((T_lbl_8056FF40 *)lbl_8056FF40)->f80 & 0x200020) != 0;
             if (flag) {
                 t = (void *) fn_801B4334((s32) arg0->f2C, 0x2710);
-                fn_8001B480((u8 *) t + 0x14, 0x3E8, 0x64, M2C_FIELD(arg0->f2C, s32 *, 0x9C) * 2);
-                fn_8001B480((u8 *) t + 0x14, 0x3EA, 0x64, M2C_FIELD(arg0->f2C, s32 *, 0x9C) * 2);
+                fn_8001B480((u8 *) t + 0x14, 0x3E8, 0x64, ((Obj80406808 *)arg0->f2C)->f9C * 2);
+                fn_8001B480((u8 *) t + 0x14, 0x3EA, 0x64, ((Obj80406808 *)arg0->f2C)->f9C * 2);
                 arg0->f34++;
                 break;
             }

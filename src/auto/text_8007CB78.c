@@ -95,6 +95,76 @@ typedef struct S8007E6CC { u8 unused; } S8007E6CC;
     u8 p0[0x94]; \
     T8007E744_p *f94;
 typedef struct S8007E744 { S8007E744_MEMBERS } S8007E744;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_8007DF10_p T_fn_8007DF10_p;
+typedef struct T_fn_8007DF10_q T_fn_8007DF10_q;
+typedef struct T_fn_8007DF10_pay T_fn_8007DF10_pay;
+typedef struct T_fn_8007E6CC_arg0 T_fn_8007E6CC_arg0;
+#define T_fn_8007DF10_p_MEMBERS \
+    u32 f0; \
+    u32 f4; \
+    struct T_fn_8007DF10_p *f8; \
+    s32 fC; \
+    struct T_fn_8007DF10_p *f10;
+struct T_fn_8007DF10_p { T_fn_8007DF10_p_MEMBERS };
+#define T_fn_8007DF10_q_MEMBERS \
+    s16 f0; \
+    s16 f2;
+struct T_fn_8007DF10_q { T_fn_8007DF10_q_MEMBERS };
+#define T_fn_8007DF10_pay_MEMBERS \
+    u32 f0; \
+    u32 f4; \
+    s16 f8; \
+    s16 fA; \
+    s16 fC; \
+    s16 fE; \
+    f32 f10; \
+    f32 f14; \
+    f32 f18; \
+    f32 f1C; \
+    f32 f20; \
+    f32 f24; \
+    u32 f28; \
+    u32 f2C;
+struct T_fn_8007DF10_pay { T_fn_8007DF10_pay_MEMBERS };
+#define T_fn_8007E6CC_arg0_MEMBERS \
+    u8 p0[0x94]; \
+    void *f94;
+struct T_fn_8007E6CC_arg0 { T_fn_8007E6CC_arg0_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T8007DF10_arg0_fD4 T8007DF10_arg0_fD4;
+typedef struct T_fn_8007DF10_pay_2 T_fn_8007DF10_pay_2;
+typedef struct T_fn_8007E6CC_arg0_2 T_fn_8007E6CC_arg0_2;
+#define T8007DF10_arg0_fD4_MEMBERS \
+    u8 p0[0x8]; \
+    struct T8007DF10_arg0_fD4 *f8;
+struct T8007DF10_arg0_fD4 { T8007DF10_arg0_fD4_MEMBERS };
+#define T_fn_8007DF10_pay_2_MEMBERS \
+    u8 p0[0x8]; \
+    u32 f8; \
+    u8 pC[0x4]; \
+    u32 f10; \
+    u32 f14; \
+    u32 f18; \
+    u32 f1C; \
+    u32 f20; \
+    u32 f24;
+struct T_fn_8007DF10_pay_2 { T_fn_8007DF10_pay_2_MEMBERS };
+#define T_fn_8007E6CC_arg0_2_MEMBERS \
+    u8 p0[0x94]; \
+    void *f94;
+struct T_fn_8007E6CC_arg0_2 { T_fn_8007E6CC_arg0_2_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T8007DF10_arg0_fD4_2 T8007DF10_arg0_fD4_2;
+typedef struct T_fn_8007E6CC_arg0_3 T_fn_8007E6CC_arg0_3;
+#define T8007DF10_arg0_fD4_2_MEMBERS \
+    u8 p0[0x8]; \
+    struct T8007DF10_arg0_fD4_2 *f8;
+struct T8007DF10_arg0_fD4_2 { T8007DF10_arg0_fD4_2_MEMBERS };
+#define T_fn_8007E6CC_arg0_3_MEMBERS \
+    u8 p0[0x94]; \
+    void *f94;
+struct T_fn_8007E6CC_arg0_3 { T_fn_8007E6CC_arg0_3_MEMBERS };
 extern char lbl_8056F118[];
 extern char lbl_8056F120[];
 extern char lbl_8056F128[];
@@ -249,8 +319,8 @@ node=next;
 arg0->fD4=0;
 slot=(u8 *)arg0;
 for(i=0;i<16;i++,slot+=4) {
-if(M2C_FIELD(slot,void**,0xE8)) {
-fn_80010E90(M2C_FIELD(slot,void**,0xE8),0);
+if(((void*)((Obj803E8C50 *)slot)->fE8)) {
+fn_80010E90(((void*)((Obj803E8C50 *)slot)->fE8),0);
 M2C_FIELD(slot,void**,0xE8)=0;
 }
 }
@@ -361,14 +431,14 @@ case 0:
 if(obj->f4&0x8000){resultEarly=0;fn_8009429C(obj,&resultEarly);break;}
 fn_8007CD44(obj);p=(u8*)fn_8001787C(0x58);if(p)p=(u8*)fn_8007747C(p,obj,obj->f94,obj->f98,obj->f9C,1);obj->f538=p;obj->f58++;
 case 1:
-flags=M2C_FIELD(obj->f538,u32*,4);if(flags&0x80000000)break;
+flags=((u32)((T8007E744_p *)obj->f538)->f4);if(flags&0x80000000)break;
 if(!(flags&0x20000000)||(flags&0x40000000)){fn_800179FC(obj,"Fail Create Plane");goto error;}
 if(flags&0x80)obj->f4|=0x4000;
 obj->f540=fn_80077FA8(obj->f538);obj->f58++;
 case 10:
 dispatch:
 obj->f58=10;
-flags=M2C_FIELD(obj->f540,u32*,0);
+flags=((u32)((T8007E744_p *)obj->f540)->f0);
 if(flags==0x4d504c4e)goto plane; /* goto ladder: a switch compiles to a different compare sequence */
 if(flags==0x4d454646)goto effect;
 if(flags==0x4d434349)goto camera;
@@ -408,9 +478,9 @@ case 0x200: case 0x900:obj->f528=256;
 palEnd:;
 }
 }
-chunk=header+((TChunkSize_p *)header)->f4;{u8 *q=obj->f540;u32 s,o;o=M2C_FIELD(q,u32*,8);s=M2C_FIELD(q,u32*,4);o=ChunkSwap32(o);end=(u8*)(ChunkSwap32(s)+(o+(u32)q));}
+chunk=header+((TChunkSize_p *)header)->f4;{u8 *q=obj->f540;u32 s,o;o=((u32)((T8007E744_p *)q)->f8);s=((u32)((T8007E744_p *)q)->f4);o=ChunkSwap32(o);end=(u8*)(ChunkSwap32(s)+(o+(u32)q));}
 for(;chunk<end;chunk=ChunkNext(chunk)){
-flags=M2C_FIELD(chunk,u32*,0);
+flags=((u32)((T8007E744_p *)chunk)->f0);
 if(flags==0x4d444347)goto graphic; /* goto ladder: a switch compiles to a different compare sequence */
 if(flags==0x4d4e4341)goto animation;
 if(flags==0x454f4643)break;
@@ -440,11 +510,11 @@ p=(u8*)fn_8001787C(0x50);if(p)p=(u8*)fn_800AC25C(p,obj,found);((T8007E744_p *)no
 ((T8007E744_p *)node)->fC=1;((T8007E744_p *)node)->f10=obj->fD4;obj->fD4=node;
 }else if(obj->f34>=2){
 count=obj->f38;p=((u8 *)obj->f3C);
-for(i=0;i<count;p+=20,i++){id1=M2C_FIELD(p,s32*,0);id2=M2C_FIELD(p,s32*,4);if(((s32)((T8007D0B8_entry *)entry)->f4)==id1)break;}
+for(i=0;i<count;p+=20,i++){id1=((T8007E744_p *)p)->f0;id2=((T8007E744_p *)p)->f4;if(((s32)((T8007D0B8_entry *)entry)->f4)==id1)break;}
 if(i<count){
 count=((T8007D0B8_entry *)entry)->f8;p=items;for(j=0;j<count;p+=16,j++)if(id2==M2C_FIELD(p,s16*,2))break;
 if(j==count){j=0;id2=M2C_FIELD(items,s16*,2);}
-for(p=obj->fD4;p;p=M2C_FIELD(p,u8**,16)){if(M2C_FIELD(p,s32*,0)==id1&&M2C_FIELD(p,s32*,4)==id2)break;}
+for(p=obj->fD4;p;p=((T8007E744_p *)p)->f10){if(((T8007E744_p *)p)->f0==id1&&((T8007E744_p *)p)->f4==id2)break;}
 if(!p){
 found=(u8*)fn_800A8D38(entry+((T8007D0B8_entry *)entry)->f0,0x4d444347,j,0);
 node=(u8*)fn_8000D760(20);((T8007E744_p *)node)->f0=id1;((T8007E744_p *)node)->f4=id2;
@@ -459,7 +529,7 @@ unknown:fn_800179FC(obj,"Illegal Chunk");break;
 }
 obj->f58++;break;
 case 21:
-flags=M2C_FIELD(obj->fD0,u32*,4);if(flags&0x80000000)break;
+flags=((u32)((T8007E744_p *)obj->fD0)->f4);if(flags&0x80000000)break;
 if(flags&0x40000000){
 fn_800179FC(obj,"Fail Read Body(%d,%d)",obj->f94,obj->f98);
 p=obj->fD0;if(p){
@@ -467,7 +537,7 @@ p=obj->fD0;if(p){
 ((Node8007E*)p)->destroy();
 #pragma cplusplus reset
 obj->fD0=0;}}
-node=obj->fD4;prev=0;while(node){flags=M2C_FIELD(((T8007E744_p *)node)->f8,u32*,4);if(flags&0x80000000)return;
+node=obj->fD4;prev=0;while(node){flags=((u32)((T8007E744_p *)((T8007E744_p *)node)->f8)->f4);if(flags&0x80000000)return;
 if(flags&0x40000000){fn_800179FC(obj,"Fail Read Face(%d,%d)",obj->f94,obj->f98);
 if(prev)((T8007E744_p *)prev)->f10=((T8007E744_p *)node)->f10;else obj->fD4=((T8007E744_p *)node)->f10;
 fn_8007CEE4(obj,node);if(node)fn_8000D810(node);if(prev)node=((T8007E744_p *)prev)->f10;else node=obj->fD4;
@@ -483,7 +553,7 @@ effectObject=(u8*)fn_8001787C(0x164);if(effectObject){effectObject=(u8*)fn_800AE
 obj->fD8=effectObject;obj->f58++;break;
 }
 case 31:
-flags=M2C_FIELD(obj->fD8,u32*,4);if(flags&0x80000000)break;
+flags=((u32)((T8007E744_p *)obj->fD8)->f4);if(flags&0x80000000)break;
 if((flags&0x40000000)||!(flags&0x20000000)){fn_800179FC(obj,"Fail Create Effect");obj->f540=ChunkNext(obj->f540);goto dispatch;}
 obj->f58++;break;
 case 32:
@@ -497,7 +567,7 @@ p=(u8*)fn_80010E2C(size,0);obj->f534=p;if(p)fn_8037EDD0(p,obj->f540,size);
 new_var=ChunkPayload(obj->f534);header=new_var;
 h4=((TChunkSize_p_ *)header)->f0;((TChunkSize_p_ *)header)->f0=__lhbrx(&h4,0);
 h5=((TChunkSize_p_ *)header)->f2;((TChunkSize_p_ *)header)->f2=__lhbrx(&h5,0);
-p=header+4;for(i=0;i<((TChunkSize_p_ *)header)->f2;i++,p+=4){d=M2C_FIELD(p,u32*,0);M2C_FIELD(p,u32*,0)=__lwbrx(&d,0);}
+p=header+4;for(i=0;i<((TChunkSize_p_ *)header)->f2;i++,p+=4){d=((u32)((T8007E744_p *)p)->f0);((T8007E744_p *)p)->f0=__lwbrx(&d,0);}
 obj->f540=ChunkNext(obj->f540);goto dispatch;
 case 50:
 palette:
@@ -561,10 +631,10 @@ void fn_8007DF10(void *arg0_) {
             fn_8009429C(arg0, &sp64);
             return;
         }
-        for (p = arg0->fD4; p != NULL; p = M2C_FIELD(p, void **, 0x10)) {
-            if (M2C_FIELD(p, s32 *, 0) == id1 && M2C_FIELD(p, s32 *, 4) == id2) {
-                if (!(M2C_FIELD(M2C_FIELD(p, void **, 8), u32 *, 4) & 0x80000000)) {
-                    M2C_FIELD(p, s32 *, 0xC) += 1;
+        for (p = arg0->fD4; p != NULL; p = ((T_fn_8007DF10_p *)p)->f10) {
+            if (((s32)((T_fn_8007DF10_p *)p)->f0) == id1 && ((s32)((T_fn_8007DF10_p *)p)->f4) == id2) {
+                if (!(((T_fn_8007DF10_p *)p)->f8->f4 & 0x80000000)) {
+                    ((T_fn_8007DF10_p *)p)->fC += 1;
                     sp60 = 0;
                     fn_8009429C(arg0, &sp60);
                     return;
@@ -581,7 +651,7 @@ void fn_8007DF10(void *arg0_) {
                 n = ((s32)((T8007E744_p *)entry)->f8);
                 q = (u8 *) entry + 0xC;
                 for (j = 0; j < n; q += 0x10, j++) {
-                    if (id2 == M2C_FIELD(q, s16 *, 2)) break;
+                    if (id2 == ((T_fn_8007DF10_q *)q)->f2) break;
                 }
                 if (j == n) {
                     sp5C = -1;
@@ -605,9 +675,9 @@ void fn_8007DF10(void *arg0_) {
         arg0->f538 = p;
         arg0->f58 += 1;
     case 3:
-        busy = M2C_FIELD(arg0->f538, u32 *, 4) & 0x80000000;
+        busy = ((T_fn_8007DF10_p *)arg0->f538)->f4 & 0x80000000;
         if (busy) return;
-        if (M2C_FIELD(arg0->f538, u32 *, 4) & 0x40000000) {
+        if (((T_fn_8007DF10_p *)arg0->f538)->f4 & 0x40000000) {
             fn_800179FC(arg0, "Fail Create Plane");
             p = arg0->f538;
             if (p != NULL) {
@@ -624,43 +694,43 @@ void fn_8007DF10(void *arg0_) {
         arg0->f58 = 0xA;
         if (arg0->f538 != NULL) {
             pay = fn_80077FA8(arg0->f538);
-            raw = M2C_FIELD(pay, u32 *, 8);
+            raw = ((T_fn_8007DF10_pay_2 *)pay)->f8;
             pay = pay + (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
-            v0 = M2C_FIELD(pay, u32 *, 0); M2C_FIELD(pay, u32 *, 0) = __lwbrx(&v0, 0);
-            v1 = M2C_FIELD(pay, u32 *, 4); M2C_FIELD(pay, u32 *, 4) = __lwbrx(&v1, 0);
-            h0 = M2C_FIELD(pay, s16 *, 8); M2C_FIELD(pay, s16 *, 8) = __lhbrx(&h0, 0);
-            h1 = M2C_FIELD(pay, s16 *, 0xA); M2C_FIELD(pay, s16 *, 0xA) = __lhbrx(&h1, 0);
-            h2 = M2C_FIELD(pay, s16 *, 0xC); M2C_FIELD(pay, s16 *, 0xC) = __lhbrx(&h2, 0);
-            h3 = M2C_FIELD(pay, s16 *, 0xE); M2C_FIELD(pay, s16 *, 0xE) = __lhbrx(&h3, 0);
-            f0 = M2C_FIELD(pay, f32 *, 0x10); M2C_FIELD(pay, u32 *, 0x10) = __lwbrx(&f0, 0);
-            f1 = M2C_FIELD(pay, f32 *, 0x14); M2C_FIELD(pay, u32 *, 0x14) = __lwbrx(&f1, 0);
-            f2 = M2C_FIELD(pay, f32 *, 0x18); M2C_FIELD(pay, u32 *, 0x18) = __lwbrx(&f2, 0);
-            f3 = M2C_FIELD(pay, f32 *, 0x1C); M2C_FIELD(pay, u32 *, 0x1C) = __lwbrx(&f3, 0);
-            f4 = M2C_FIELD(pay, f32 *, 0x20); M2C_FIELD(pay, u32 *, 0x20) = __lwbrx(&f4, 0);
-            f5 = M2C_FIELD(pay, f32 *, 0x24); M2C_FIELD(pay, u32 *, 0x24) = __lwbrx(&f5, 0);
-            v2 = M2C_FIELD(pay, u32 *, 0x28); M2C_FIELD(pay, u32 *, 0x28) = __lwbrx(&v2, 0);
-            v3 = M2C_FIELD(pay, u32 *, 0x2C); M2C_FIELD(pay, u32 *, 0x2C) = __lwbrx(&v3, 0);
+            v0 = ((T_fn_8007DF10_pay *)pay)->f0; ((T_fn_8007DF10_pay *)pay)->f0 = __lwbrx(&v0, 0);
+            v1 = ((T_fn_8007DF10_pay *)pay)->f4; ((T_fn_8007DF10_pay *)pay)->f4 = __lwbrx(&v1, 0);
+            h0 = ((T_fn_8007DF10_pay *)pay)->f8; ((T_fn_8007DF10_pay *)pay)->f8 = __lhbrx(&h0, 0);
+            h1 = ((T_fn_8007DF10_pay *)pay)->fA; ((T_fn_8007DF10_pay *)pay)->fA = __lhbrx(&h1, 0);
+            h2 = ((T_fn_8007DF10_pay *)pay)->fC; ((T_fn_8007DF10_pay *)pay)->fC = __lhbrx(&h2, 0);
+            h3 = ((T_fn_8007DF10_pay *)pay)->fE; ((T_fn_8007DF10_pay *)pay)->fE = __lhbrx(&h3, 0);
+            f0 = ((T_fn_8007DF10_pay *)pay)->f10; ((T_fn_8007DF10_pay_2 *)pay)->f10 = __lwbrx(&f0, 0);
+            f1 = ((T_fn_8007DF10_pay *)pay)->f14; ((T_fn_8007DF10_pay_2 *)pay)->f14 = __lwbrx(&f1, 0);
+            f2 = ((T_fn_8007DF10_pay *)pay)->f18; ((T_fn_8007DF10_pay_2 *)pay)->f18 = __lwbrx(&f2, 0);
+            f3 = ((T_fn_8007DF10_pay *)pay)->f1C; ((T_fn_8007DF10_pay_2 *)pay)->f1C = __lwbrx(&f3, 0);
+            f4 = ((T_fn_8007DF10_pay *)pay)->f20; ((T_fn_8007DF10_pay_2 *)pay)->f20 = __lwbrx(&f4, 0);
+            f5 = ((T_fn_8007DF10_pay *)pay)->f24; ((T_fn_8007DF10_pay_2 *)pay)->f24 = __lwbrx(&f5, 0);
+            v2 = ((T_fn_8007DF10_pay *)pay)->f28; ((T_fn_8007DF10_pay *)pay)->f28 = __lwbrx(&v2, 0);
+            v3 = ((T_fn_8007DF10_pay *)pay)->f2C; ((T_fn_8007DF10_pay *)pay)->f2C = __lwbrx(&v3, 0);
             tag = 0x4D4E0000;
-            chunk.value = fn_800A8C9C(pay + M2C_FIELD(pay, u32 *, 4), tag + 0x4341, 0);
+            chunk.value = fn_800A8C9C(pay + ((T_fn_8007DF10_pay *)pay)->f4, tag + 0x4341, 0);
             pa = &a; pb = &b; pc = &c;
             found = NULL;
             while (chunk.value != NULL) {
                 raw = M2C_FIELD(chunk.value, u32 *, 8);
                 p = (u8 *) chunk.value + (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
-                a = M2C_FIELD(p, u32 *, 0); M2C_FIELD(p, u32 *, 0) = __lwbrx(pa, 0);
-                b = M2C_FIELD(p, u32 *, 4); M2C_FIELD(p, u32 *, 4) = __lwbrx(pb, 0);
-                c = M2C_FIELD(p, u32 *, 8); M2C_FIELD(p, u32 *, 8) = __lwbrx(pc, 0);
-                if (M2C_FIELD(p, s32 *, 4) == id1) {
+                a = ((T_fn_8007DF10_p *)p)->f0; ((T_fn_8007DF10_p *)p)->f0 = __lwbrx(pa, 0);
+                b = ((T_fn_8007DF10_p *)p)->f4; ((T_fn_8007DF10_p *)p)->f4 = __lwbrx(pb, 0);
+                c = ((u32)((T_fn_8007DF10_p *)p)->f8); M2C_FIELD(p, u32 *, 8) = __lwbrx(pc, 0);
+                if (((s32)((T_fn_8007DF10_p *)p)->f4) == id1) {
                     q = (u8 *) p + 0xC;
-                    for (j = 0; j < M2C_FIELD(p, s32 *, 8); q += 0x10, j++) {
-                        j0 = M2C_FIELD(q, s16 *, 0); M2C_FIELD(q, s16 *, 0) = __lhbrx(&j0, 0);
-                        j1 = M2C_FIELD(q, s16 *, 2); M2C_FIELD(q, s16 *, 2) = __lhbrx(&j1, 0);
+                    for (j = 0; j < ((s32)((T_fn_8007DF10_p *)p)->f8); q += 0x10, j++) {
+                        j0 = ((T_fn_8007DF10_q *)q)->f0; ((T_fn_8007DF10_q *)q)->f0 = __lhbrx(&j0, 0);
+                        j1 = ((T_fn_8007DF10_q *)q)->f2; ((T_fn_8007DF10_q *)q)->f2 = __lhbrx(&j1, 0);
                         j2 = M2C_FIELD((u8 *)p + 0xC + j * 0x10, s16 *, 4); M2C_FIELD((u8 *)p + 0xC + j * 0x10, s16 *, 4) = __lhbrx(&j2, 0);
                         j3 = M2C_FIELD((u8 *)p + 0xC + j * 0x10, s16 *, 6); M2C_FIELD((u8 *)p + 0xC + j * 0x10, s16 *, 6) = __lhbrx(&j3, 0);
-                        if (id2 == M2C_FIELD(q, s16 *, 2)) break;
+                        if (id2 == ((T_fn_8007DF10_q *)q)->f2) break;
                     }
-                    if (j == M2C_FIELD(p, s32 *, 8)) break;
-                    chunk.value = fn_800A8D38((u8 *) p + M2C_FIELD(p, u32 *, 0), 0x4D444347, j, 0);
+                    if (j == ((s32)((T_fn_8007DF10_p *)p)->f8)) break;
+                    chunk.value = fn_800A8D38((u8 *) p + ((T_fn_8007DF10_p *)p)->f0, 0x4D444347, j, 0);
                     p = fn_8001787C(0x50);
                     if (p != NULL) {
                         p = fn_800AC25C(p, arg0, chunk.value);
@@ -693,7 +763,7 @@ void fn_8007DF10(void *arg0_) {
         arg0->f58 += 1;
         break;
     case 11:
-        if (!(M2C_FIELD(M2C_FIELD(arg0->fD4, void **, 8), u32 *, 4) & 0x80000000)) {
+        if (!(((T_fn_8007DF10_p *)arg0->fD4)->f8->f4 & 0x80000000)) {
             p = arg0->f538;
             if (p != NULL) {
 #pragma cplusplus on
@@ -783,7 +853,7 @@ void fn_8007E6CC(void *arg0, Node8007E *arg1) {
 loop:
     if (cur == arg1) {
         if (prev == 0) {
-            M2C_FIELD(arg0, Node8007E **, 0x94) = cur->next;
+            ((T_fn_8007E6CC_arg0 *)arg0)->f94 = cur->next;
             cur->destroy();
             return;
         }

@@ -236,9 +236,7 @@ M2C_UNK fn_801474CC(void *, s32, s32, s32);
 
 f32 fn_800B4758(s32);
 
-#pragma cplusplus on
-
-extern "C" M2C_UNK fn_801B7410(void *);
+M2C_UNK fn_801B7410(void *);
 
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8013E738 *owner, s32 id, s32 variant) {
     void *entry;
@@ -259,7 +257,7 @@ static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8013E738 *owner, s32 id, s
     return ((T_SelValue8013AC4C_entry *)entry)->f4;
 }
 
-extern "C" void *fn_8013E738(Obj80400D68 *arg0) {
+void *fn_8013E738(Obj80400D68 *arg0) {
  M2C_UNK fn_801A3E10(void *);
  f32 fn_800B4758(s32);
  extern void *lbl_80400D68[];
@@ -274,7 +272,6 @@ extern "C" void *fn_8013E738(Obj80400D68 *arg0) {
  M2C_FIELD(arg0, f32 *, 0x4CC) = value;
  return arg0;
 }
-#pragma cplusplus off
 
 void *fn_8013E79C(s32 arg0) {
     void *fn_8001787C(s32);

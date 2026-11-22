@@ -21,34 +21,6 @@ extern s32 lbl_8056FDA0;
 
 s32 fn_800160C8(void);
 
-#pragma cplusplus on
-
-extern "C" const f32 lbl_80571500, lbl_80571504;
-
-extern "C" u8 lbl_803E7960[];
-
-struct DelObj10 {
-    u8 pad[0x10];
-    virtual ~DelObj10();
-};
-
-extern "C" void fn_80013358(s32, s32);
-
-struct PmfObj {
-    u8 pad[0x40];
-    s32 id;
-};
-typedef void (PmfObj::*PmfFn)(void *);
-typedef s32 (PmfObj::*PmfFn3)(void *, s32, s32);
-
-extern "C" M2C_UNK fn_8037D388(s32, s32, s32);
-extern "C" s32 lbl_8056FDA0;
-struct PmfObj_8006063C;
-typedef void (PmfObj_8006063C::*PmfFn_8006063C)(void *);
-extern "C" const PmfFn_8006063C lbl_803B7BB8[];
-
-#pragma cplusplus reset
-
 s32 fn_8000D5A4(void);
 
 s32 fn_8000D5AC(void);
@@ -88,12 +60,6 @@ M2C_UNK fn_8000ECA8(const void *arg0, ...);
 
 M2C_UNK fn_8000ED4C(void *arg0, ...);
 
-#pragma cplusplus on
-extern "C" u8 lbl_803DFB20[];
-extern "C" void *lbl_8056FC78;
-
-#pragma cplusplus reset
-
 s32 fn_8000F60C(u32 arg0);
 
 s32 fn_8000F660(u32 arg0);
@@ -103,10 +69,8 @@ void fn_80010CC0(u32 arg0);
 M2C_UNK * fn_80010D10(void);
 
 s32 fn_80010D1C(s32 arg0);
-#pragma cplusplus on
-extern "C" s32 lbl_8056FCA8;
-extern "C" void fn_80010DE8(void);
-#pragma cplusplus reset
+
+void fn_80010DE8(void);
 
 s32 fn_80010E2C(s32 arg0, s32 arg1);
 
@@ -131,47 +95,15 @@ void fn_80011194(S80011194 *arg0);
 s32 fn_80011318(s32 arg0);
 
 #pragma push
-#pragma cplusplus on
-extern "C" void fn_800113E4(void);
+
 #pragma pop
-
-s32 fn_8001142C(void);
-
-s32 fn_80011434(s32 arg0);
 
 #pragma push
-#pragma cplusplus on
-extern "C" void fn_80011518(void);
+
 #pragma pop
-s32 fn_80011560(void);
-
-s32 fn_80011560(void);
-
-s32 fn_80011568(s32 arg0);
 
 #pragma push
-#pragma cplusplus on
-extern "C" void fn_80011634(void);
-#pragma pop
 
-s32 fn_8001167C(s32 arg0, s32 arg1);
-
-void fn_8001169C(s32 arg0);
-
-s32 fn_800116AC(void);
-
-s32 fn_800116B4(s32 arg0);
-
-#pragma push
-#pragma cplusplus on
-extern "C" void fn_80011780(void);
-#pragma pop
-
-s32 fn_800117C8(void);
-
-#pragma cplusplus off
-void fn_800117D0(s32 arg0, s32 arg1);
-#pragma cplusplus reset
 void fn_800117D0(s32 arg0, s32 arg1) {
     s32 fn_8000D5A4(void);
     s32 fn_8000D5AC(void);
@@ -291,9 +223,7 @@ void fn_800117D0(s32 arg0, s32 arg1) {
     fn_80010DE8();
 }
 
-#pragma cplusplus off
 s32 fn_800119AC(void);
-#pragma cplusplus reset
 s32 fn_800119AC(void) {
     extern s32 lbl_8056FCD0;
     return lbl_8056FCD0;
@@ -520,52 +450,15 @@ s32 fn_800131D8(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4);
 
 void fn_80013384(void *arg0, s32 arg1, s32 arg2);
 
-#pragma cplusplus on
-extern "C" M2C_UNK fn_800133BC(s32 arg0, s32 arg1);
-
-extern "C" M2C_UNK fn_8001340C(s32 arg0, s32 arg1);
-
-M2C_UNK fn_8001345C(s32 arg0, s32 arg1, f32 farg0);
-
-f32 fn_80013480(s32 arg0, s32 arg1);
-
-M2C_UNK fn_800136A8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-
-M2C_UNK fn_80013708(s32 arg0, s32 arg1);
-
-M2C_UNK fn_800137A0(s32 arg0);
-
-void fn_8001382C(s32 arg0, s32 arg1);
-
-M2C_UNK fn_80013848(s32 arg0);
-
-M2C_UNK fn_80013854(s32 arg0);
-
-s32 fn_80013860(s32 arg0);
-
-s32 fn_800138DC(s32 arg0);
-
-void fn_800138F0(s32 arg0, s32 arg1);
-
-s32 fn_80013970(void *arg0);
-
-void fn_80013978(void *arg0, s32 arg1, f32 farg0);
-
-extern "C" void fn_80014458(const void *arg0);
-
 s32 fn_80015970(s32 a,s32 b);
 
 void fn_80015A54(void);
 
-extern "C" s32 fn_80015A9C(void);
+s32 fn_80015A9C(void);
 
 void fn_80015CE4(void);
 
-extern "C" s32 lbl_8056FD14;
-extern "C" s32 lbl_8056FD10;
-extern "C" char lbl_803B72F0[];
-
-extern "C" s32 fn_80015D0C(void);
+s32 fn_80015D0C(void);
 
 s32 fn_800160B0(void);
 
@@ -573,13 +466,9 @@ void fn_800160B8(s32 arg0);
 
 void fn_800160D0(s32 arg0);
 
-s32 fn_80017BB0(void);
-
 s32 fn_80016F4C(void);
 
-extern s32 lbl_8043B210[24];
-
-extern "C" s32 fn_80016F70(void *arg0);
+s32 fn_80016F70(void *arg0);
 
 s32 fn_80017038(void *arg0);
 
@@ -588,15 +477,6 @@ s32 fn_80017184(void);
 void fn_800173D4(void);
 
 s32 fn_80017464(void);
-
-#pragma cplusplus off
-
-#pragma cplusplus on
-
-extern "C" u8 lbl_803DFDC8[];
-extern "C" void *lbl_8056FD50;
-
-#pragma cplusplus reset
 
 void fn_80019338(void);
 

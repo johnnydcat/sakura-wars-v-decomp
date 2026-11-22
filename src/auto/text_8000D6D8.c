@@ -109,57 +109,7 @@ typedef struct Unk8000D224 {
     s32 unk64;
 } Unk8000D224;
 
-#pragma cplusplus on
-extern "C" M2C_UNK fn_8038283C(void *);
-
-struct ObjBase {
-    u8 pad[0x10];
-};
-struct Obj : ObjBase {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void destroy();
-};
-
-struct DelObjC { u8 pad[0xC]; virtual ~DelObjC(); };
-
-extern "C" u8 lbl_803E7960[];
-
-struct DelObj10 {
-    u8 pad[0x10];
-    virtual ~DelObj10();
-};
-struct VTask {
-    u8 pad[0x10];
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(void *); virtual void v15();
-    virtual void v16();
-};
-
-extern "C" M2C_UNK fn_80017824(void *, s32);
-extern "C" M2C_UNK fn_80017884(void *);
-extern "C" void fn_800121F0(s32);
-
-struct PmfObj {
-    u8 pad[0x40];
-    s32 id;
-};
-typedef void (PmfObj::*PmfFn)(void *);
-typedef s32 (PmfObj::*PmfFn3)(void *, s32, s32);
-
-extern "C" M2C_UNK fn_8037D388(s32, s32, s32);
-extern "C" s32 lbl_8056FDA0;
-struct PmfObj_8006063C;
-typedef void (PmfObj_8006063C::*PmfFn_8006063C)(void *);
-extern "C" const PmfFn_8006063C lbl_803B7BB8[];
-extern "C" { static inline void DeleteObj10(void *p) { delete (DelObj10 *) p; } }
-extern "C" { static inline void CallObjV01(Obj *p) { p->v01(); } }
-extern "C" { static inline void CallVTask11(VTask *p) { p->v11(); } }
-extern "C" { static inline void CallVTask03(VTask *p) { p->v03(); } }
-extern "C" { static inline void CallVTask12(VTask *p) { p->v12(); } }
-extern "C" void fn_800643CC(void *);
-
-#pragma cplusplus reset
+M2C_UNK fn_8037D388(s32, s32, s32);
 
 void fn_800074F8(void *);
 void fn_803ABC60(); void fn_803ABC64(); void fn_803ABC6C(); void fn_803ABC70(); void fn_803ABC74();
@@ -553,18 +503,7 @@ void fn_8000CD5C(s32 arg0);
 
 s32 fn_8000CDA0(Obj803DDFE0 *arg0, s32 arg1);
 
-#pragma cplusplus on
-extern "C" void * fn_8000CDFC(Obj803DDFE0 *arg0, s32 arg1);
-#pragma cplusplus reset
-
 s32 fn_8000CE9C(void);
-
-#pragma cplusplus on
-extern "C" void *fn_8000D224(Unk8000D224 *, s32, s32, s32);
-extern "C" void fn_800121E8(void);
-extern "C" void *fn_8001787C(s32);
-extern "C" void fn_8000CEE8(Obj803DDFE0 *arg0);
-#pragma cplusplus reset
 
 M2C_UNK fn_8000D0AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
@@ -574,16 +513,6 @@ void * fn_8000D224(Unk8000D224 *arg0, s32 arg1, s32 arg2, s32 arg3);
 
 void fn_8000D2C8(void *arg0);
 
-#pragma cplusplus on
-extern "C" void fn_8001169C(s32);
-extern "C" s32 fn_80011F48(s32,s32);
-extern "C" s32 fn_80354860();
-extern "C" void fn_80308CE0();
-extern "C" s32 fn_803547C0(s32,s32,s32,s32);
-extern "C" void OSReport(const char *,...);
-extern "C" void * fn_8000D2F0(Obj803DE048 *arg0,s32 arg1);
-
-#pragma cplusplus reset
 void fn_8000D418(Unk8000D224 *arg0);
 
 void fn_8000D544(S8000D544 *arg0);
@@ -768,10 +697,6 @@ void * fn_8000DA24(Obj803DF4C4 *arg0, s32 arg1);
 
 M2C_UNK fn_8000DAA4(s32 arg0, s32 arg1, s32 arg2);
 
-#pragma cplusplus on
-extern "C" void fn_8000DB98(Obj803DF4C4 *arg0);
-#pragma cplusplus reset
-
 void * fn_8000DC40(void *arg0, s32 arg1);
 
 void fn_8000DC98(Obj803DF4D0 *arg0);
@@ -782,20 +707,10 @@ void fn_8000DDB4(s32 arg0, void *arg1);
 
 void fn_8000DF08(s32 arg0, s32 arg1);
 
-#pragma cplusplus on
-extern "C" void fn_8000DF60(void);
-#pragma cplusplus reset
 void fn_8000DFA8(void);
 
 void fn_8000DFBC(void);
 
-#pragma cplusplus on
-extern "C" M2C_UNK fn_803827BC(void *);
-extern "C" void fn_8000DFC0(Obj803DF4A0 *arg0);
-
-extern "C" void fn_8000E018(u8 arg0, s32 arg1, s32 arg2);
-
-#pragma cplusplus reset
 M2C_UNK fn_8000E39C(u8 arg0, s32 arg1, s32 arg2);
 
 void fn_8000E67C(u8 arg0, void *arg1);
@@ -842,52 +757,6 @@ M2C_UNK fn_8000ECA8(const void *arg0, ...);
 
 M2C_UNK fn_8000ED4C(void *arg0, ...);
 
-#pragma cplusplus on
-extern "C" M2C_UNK fn_8000EDF0(s32 arg0, s32 arg1, void *arg2, void *arg3);
-
-extern "C" u8 lbl_803DFB20[];
-extern "C" void *lbl_8056FC78;
-
-s32 fn_8000F1B8(void);
-
-extern "C" s32 lbl_8056FCA8;
-
-s32 fn_800119AC(void);
-
-s32 fn_800119B4(void);
-
-void fn_80011C4C(void);
-
-void fn_80011F5C(s32 arg0, s32 arg1, s32 arg2);
-
-extern "C" s32 fn_80012054(s32 arg0);
-
-s32 fn_80012194(u32 arg0);
-
-extern "C" s32 lbl_8056FD14;
-extern "C" s32 lbl_8056FD10;
-extern "C" char lbl_803B72F0[];
-
-void fn_800160A8(s32 arg0);
-
-extern s32 lbl_8043B210[24];
-extern void *lbl_8043B948[4];
-
-void fn_800173EC(void);
-
-void fn_8001741C(void);
-
-extern "C" u8 lbl_803DFDC8[];
-extern "C" void *lbl_8056FD50;
-
-M2C_UNK fn_800177E8(void *arg0);
-
-extern "C" s32 fn_8037D2CC(s32, s32, s32);
-
-s32 fn_8039E1C8(s32 n);
-
-#pragma cplusplus off
-
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
     f32 v;
@@ -897,19 +766,6 @@ static f32 fn_80059F90(f32 arg0) {
     return *(f32 *) &u;
 }
 
-#pragma cplusplus on
-
-void fn_800643CC(void *arg0);
-
-void fn_80372EEC(void *);
-
-extern u8 lbl_8043A210[4096];
-extern s32 lbl_8043B210[24];
-
-extern const u8 lbl_803B3A98[];
-extern s32 lbl_8056EC5C;
-
-#pragma cplusplus off
 extern const u32 lbl_803B3948[30];
 extern const u8 lbl_803B3A98[40];
 
