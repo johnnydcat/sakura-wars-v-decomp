@@ -325,7 +325,7 @@ static inline void SetXY_800AC6A4(f32 *p, f32 x, f32 y) {
     p[0] = x;
     p[1] = y;
 }
-extern const f32 lbl_80571D50,lbl_80571D54,lbl_80571D58,lbl_80571D5C,lbl_80571D60,lbl_80571D64,lbl_80571D68,lbl_80571D6C;
+
 
 void *fn_800CF168(void *, s32);
 void *fn_8000E708(void *, s32, s32, s32);
@@ -1827,7 +1827,7 @@ extern void *lbl_805709A0;
 ColorVertex v[4];
 s32 info[8];
 f32 h=height;
-f32 width=lbl_80571D50;
+f32 width=5.0f;
 f32 left;
 void *mgr=lbl_805709A0;
 f32 denom,used,ratio,x=ax,y=ay;
@@ -1839,29 +1839,30 @@ M2C_FIELD(M2C_FIELD(mgr,void**,0x120),u32*,0x10)&=~0x40;
 fn_80362BB0(mgr); fn_8035E06C(M2C_FIELD(mgr,void**,0x120),0,0x800);
 fn_80362BB0(mgr); M2C_FIELD(M2C_FIELD(mgr,void**,0x120),u16*,0x42)=0xffff;
 fn_80362980(mgr); fn_8039E28C(); fn_80360E3C(); fn_80360E18(10);
-fn_8039F0F0(lbl_803B9118,(s8)arg1,x-lbl_80571D50,lbl_80571D58+y);
+(void)0.0f; /* pool order: the original creates 0.0f before 2.0f */
+fn_8039F0F0(lbl_803B9118,(s8)arg1,x-5.0f,2.0f+y);
 fn_80360EA0(); fn_8036E2B0(); fn_8036E4CC(4,0);
 denom=fn_80381588(info[0]); ratio=fn_80381588(info[0]-info[5])/denom;
 denom=fn_80381588(info[0]); used=fn_80381588(info[2])/denom;
-v[0].x=x-width*lbl_80571D5C; v[0].y=y; v[0].z=lbl_80571D54;
-v[1].x=x+width*lbl_80571D5C; v[1].y=y; v[1].z=lbl_80571D54;
-v[2].x=x-width*lbl_80571D5C; v[2].y=y-h*ratio; v[2].z=lbl_80571D54;
-v[3].x=x+width*lbl_80571D5C; v[3].y=y-h*ratio; v[3].z=lbl_80571D54;
+v[0].x=x-width/2.0f; v[0].y=y; v[0].z=0.0f;
+v[1].x=x+width/2.0f; v[1].y=y; v[1].z=0.0f;
+v[2].x=x-width/2.0f; v[2].y=y-h*ratio; v[2].z=0.0f;
+v[3].x=x+width/2.0f; v[3].y=y-h*ratio; v[3].z=0.0f;
 v[0].color=0xff00ff00;v[1].color=0xff00ff00;v[2].color=0xff00ff00;v[3].color=0xff00ff00;
 fn_8036E734(v,4,4);
-v[0].x=x-width*lbl_80571D5C; v[0].y=y; v[0].z=lbl_80571D60;
-v[1].x=x+width*lbl_80571D5C; v[1].y=y; v[1].z=lbl_80571D60;
-v[2].x=x-width*lbl_80571D5C; v[2].y=y-h*used; v[2].z=lbl_80571D60;
-v[3].x=x+width*lbl_80571D5C; v[3].y=y-h*used; v[3].z=lbl_80571D60;
-color=0xffff0000; if(ratio>lbl_80571D64) color=0xff0000ff;
+v[0].x=x-width/2.0f; v[0].y=y; v[0].z=-1.0f;
+v[1].x=x+width/2.0f; v[1].y=y; v[1].z=-1.0f;
+v[2].x=x-width/2.0f; v[2].y=y-h*used; v[2].z=-1.0f;
+v[3].x=x+width/2.0f; v[3].y=y-h*used; v[3].z=-1.0f;
+color=0xffff0000; if(ratio>0.800000012f) color=0xff0000ff;
 v[0].color=color;v[1].color=color;v[2].color=color;v[3].color=color; fn_8036E734(v,4,4);
 left=x-width;
-h*=lbl_80571D68;
+h*=0.25f;
 for(i=0;i<5;i++) {
-v[0].x=left;v[0].y=y-h*(f32)i;v[0].z=lbl_80571D6C;
-v[1].x=left;v[1].y=(y-lbl_80571D58)-h*(f32)i;v[1].z=lbl_80571D6C;
-v[2].x=x+width;v[2].y=y-h*(f32)i;v[2].z=lbl_80571D6C;
-v[3].x=x+width;v[3].y=(y-lbl_80571D58)-h*(f32)i;v[3].z=lbl_80571D6C;
+v[0].x=left;v[0].y=y-h*(f32)i;v[0].z=-2.0f;
+v[1].x=left;v[1].y=(y-2.0f)-h*(f32)i;v[1].z=-2.0f;
+v[2].x=x+width;v[2].y=y-h*(f32)i;v[2].z=-2.0f;
+v[3].x=x+width;v[3].y=(y-2.0f)-h*(f32)i;v[3].z=-2.0f;
 v[0].color=-1;v[1].color=-1;v[2].color=-1;v[3].color=-1;fn_8036E734(v,4,4);
 }
 fn_8036E3A4();fn_80363074(mgr);fn_80362968(mgr);fn_8000FC40();

@@ -1,4 +1,4 @@
-/* Functions from 0x8009AFF8 to 0x8009CC28, a part of text_80098F00.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x8009AFF8 to 0x8009C45C, a part of text_8009AFF8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 typedef struct ScriptProperty { void *str; s32 value,type; } ScriptProperty;
 extern const u8 lbl_80571B80[8];
@@ -866,113 +866,19 @@ s32 fn_8009C378(void *arg0, u32 *arg1) {
 #pragma cplusplus off
 void fn_8009C45C(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4);
 #pragma cplusplus reset
-void fn_8009C45C(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4) {
-    M2C_UNK fn_8009AE54(s32, Variant *);
-    M2C_UNK fn_8000ED4C(const char *, ...);
-    s32 *fn_800A5B0C(void *);
-    s32 fn_803ACD98(void *, const char *, s32, M2C_UNK);
-    extern char lbl_803EB334[];
-    s32 *self = arg0;
-    const char *name;
-    void *obj;
-    s32 count;
-    s32 i;
-    s32 len;
-    s32 ret;
-    s32 c, b, a;
-    u16 d, e;
-
-    obj = (void *)self[0x2B0 / 4];
-    name = M2C_FIELD(arg1, const char **, 0x14);
-    if (obj != NULL) {
-        count = M2C_FIELD(obj, s32 *, 8) - 1;
-        M2C_FIELD(obj, s32 *, 8) = count;
-        if (count == 0) fn_8037D0E8(obj, 0);
-    }
-    if (name != NULL && *name != 0) {
-        len = strlen(name);
-        if (name == NULL || len <= 0) ret = 0;
-        else ret = fn_803ACD98(&self[0x2B0 / 4], name, len, 0);
-        self[0x2B0 / 4] = ret;
-    } else {
-        self[0x2B0 / 4] = 0;
-    }
-    a = M2C_FIELD(arg1, volatile s32 *, 8);
-    b = M2C_FIELD(arg1, volatile s32 *, 0xC);
-    c = M2C_FIELD(arg1, volatile s32 *, 0x10);
-    d = M2C_FIELD(arg1, volatile u16 *, 2);
-    e = M2C_FIELD(arg1, volatile u16 *, 0);
-    M2C_FIELD(self, volatile s32 *, 4) = a;
-    M2C_FIELD(self, volatile s32 *, 8) = b;
-    M2C_FIELD(self, volatile s32 *, 0xC) = c;
-    M2C_FIELD(self, volatile u16 *, 0x2BC) = d;
-    M2C_FIELD(self, volatile u16 *, 0x2B4) = e;
-    self[0x29C / 4] = 0;
-    self[0x2AC / 4] = 0;
-    obj = (void *)self[0x2A0 / 4];
-    if (obj != NULL) {
-        count = M2C_FIELD(obj, s32 *, 8) - 1;
-        M2C_FIELD(obj, s32 *, 8) = count;
-        if (count == 0) fn_8037D0E8(obj, 0);
-    }
-    self[0x2A0 / 4] = 0;
-    self[0x294 / 4] = (s32)arg2;
-    self[0x298 / 4] = 0;
-    self[0x2B8 / 4] = -1;
-    if (arg3 != 0) {
-        if ((M2C_FIELD(self, u16 *, 0x2BC) & 0x400) && *fn_800A5B0C(arg2) == 0x77822EF1) {
-            if (M2C_FIELD(arg2, s32 *, 0x20) == 0) {
-                fn_8000ED4C(lbl_803EB334);
-                M2C_FIELD(arg2, s32 *, 0x20) = 0x3F;
-            } else {
-                M2C_FIELD(arg2, s32 *, 0x20)--;
-            }
-            self[0x2B8 / 4] = VariantInt((Variant *)((u8 *)arg2 + M2C_FIELD(arg2, s32 *, 0x20) * 0x14 + 0x24));
-        }
-        if (M2C_FIELD(self, u16 *, 0x2BC) & 0x800) {
-            if (M2C_FIELD(arg2, s32 *, 0x20) == 0) {
-                fn_8000ED4C(lbl_803EB334);
-                M2C_FIELD(arg2, s32 *, 0x20) = 0x3F;
-            } else {
-                M2C_FIELD(arg2, s32 *, 0x20)--;
-            }
-            self[4] = VariantInt((Variant *)((u8 *)arg2 + M2C_FIELD(arg2, s32 *, 0x20) * 0x14 + 0x24));
-        } else {
-            self[4] = M2C_FIELD(arg1, s32 *, 4);
-        }
-        for (i = self[4] - 1; i >= 0; i--) {
-            if (M2C_FIELD(arg2, s32 *, 0x20) == 0) {
-                fn_8000ED4C(lbl_803EB334);
-                M2C_FIELD(arg2, s32 *, 0x20) = 0x3F;
-            } else {
-                M2C_FIELD(arg2, s32 *, 0x20)--;
-            }
-            fn_8009AE54((s32)&((Variant *)(self + 5))[i], (Variant *)((u8 *)arg2 + M2C_FIELD(arg2, s32 *, 0x20) * 0x14 + 0x24));
-        }
-    }
-    if (arg4 != 0) {
-        M2C_FIELD(self, u16 *, 0x2BC) |= 1;
-    }
-}
+void fn_8009C45C(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4);
 
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus off
 void fn_8009C740(void *arg0, void *arg1, s32 arg2, u32 arg3);
 #pragma cplusplus reset
-void fn_8009C740(void *arg0, void *arg1, s32 arg2, u32 arg3) {
-    M2C_UNK fn_800A5464(void *, s32);
-
-    fn_800A5464(arg0, M2C_FIELD(arg1, s32 *, 0x294));
-}
+void fn_8009C740(void *arg0, void *arg1, s32 arg2, u32 arg3);
 
 #pragma cplusplus off
 void fn_8009C748(void *arg0);
 #pragma cplusplus reset
-void fn_8009C748(void *arg0) {
-    M2C_UNK fn_800A55E8();
-    fn_800A55E8(M2C_FIELD(arg0, s32 *, 0x294));
-}
+void fn_8009C748(void *arg0);
 
 #pragma push
 #pragma dont_inline off
@@ -982,83 +888,7 @@ void fn_8009C748(void *arg0) {
 #pragma cplusplus off
 void fn_8009C750(void *arg0,s32 arg1,s32 arg2);
 #pragma cplusplus reset
-void fn_8009C750(void *arg0,s32 arg1,s32 arg2) {
-M2C_UNK fn_803AC664(void**,const char*,...);
-M2C_UNK fn_803AC148(void**,s32,s32);
-void fn_8009AFF8(void**,s32);
-s32 fn_800A6B60(void);
-M2C_UNK fn_800A40B4(s32,const char*);
-s32 fn_803ACD98(void*,const char*,s32,M2C_UNK);
-void *fn_803ACF1C(void*,void*,const char*,s32);
-extern const char lbl_803B8AD8[];
-void *p0,*other0;s32 len0;const char *text0;
-void *p1,*other1;s32 len1;const char *text1;
-void *p2;s32 len2;const char *text2;
-void *p3;s32 len3;const char *text3;
-void *p4;s32 len4;const char *text4;
-void *msg,*item,*p,*other;
-s32 len;
-u8 *entry;
-const char *text;
-p=M2C_FIELD(arg0,void**,0x2B0);
-len=p?M2C_FIELD(p,s32*,4):0;
-if(len>0) {
-msg=0;
-fn_803AC664(&msg,lbl_803B8AD8,M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x294),void**,0x650),s32*,0x34));
-fn_803AC148(&msg,arg1,0x23);
-p0=msg;
-if(p0 && M2C_FIELD(p0,s32*,4)>0) {
-other0=M2C_FIELD(arg0,void**,0x2B0);
-len0=other0?M2C_FIELD(other0,s32*,4):0;
-text0=other0?(const char*)other0+12:(const char*)lbl_8056FC10;
-p0=StrRef_appendRange(&msg,p0,text0,len0);
-msg=p0;
-} else {
-p0=M2C_FIELD(arg0,void**,0x2B0);if(p0)M2C_FIELD(p0,s32*,8)++;msg=p0;
-}
-
-text2=lbl_803B8AD8+4;
-if(text2 && *(s8*)text2) {
-len2=strlen(text2);p2=msg;
-p2=StrRef_appendRange(&msg,p2,text2,len2);
-msg=p2;
-}
-
-other=(u8*)arg0+arg2*0x14;
-for(entry=(u8*)other+0x14;arg2<M2C_FIELD(arg0,s32*,0x10);entry+=0x14,arg2++) {
-fn_8009AFF8(&item,(s32)entry);
-p1=msg;
-if(p1 && M2C_FIELD(p1,s32*,4)>0) {
-other1=item;
-len1=other1?M2C_FIELD(other1,s32*,4):0;
-text1=other1?(const char*)other1+12:(const char*)lbl_8056FC10;
-p1=StrRef_appendRange(&msg,p1,text1,len1);
-msg=p1;
-} else {
-p1=item;if(p1)M2C_FIELD(p1,s32*,8)++;msg=p1;
-}
-
-other=item;if(other && --M2C_FIELD(other,s32*,8)==0)fn_8037D0E8(other,0);
-if(arg2!=M2C_FIELD(arg0,s32*,0x10)-1) {text3=lbl_803B8AD8+6;
-if(text3 && *(s8*)text3) {
-len3=strlen(text3);p3=msg;
-p3=StrRef_appendRange(&msg,p3,text3,len3);
-msg=p3;
-}
-}
-}
-text4=lbl_803B8AD8+8;
-if(text4 && *(s8*)text4) {
-len4=strlen(text4);p4=msg;
-p4=StrRef_appendRange(&msg,p4,text4,len4);
-msg=p4;
-}
-
-text4=msg?(const char*)msg+12:(const char*)lbl_8056FC10;
-fn_800A40B4(fn_800A6B60(),text4);
-other=msg;if(other && --M2C_FIELD(other,s32*,8)==0)fn_8037D0E8(other,0);
-}
-}
+void fn_8009C750(void *arg0,s32 arg1,s32 arg2);
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 #pragma pop
@@ -1067,49 +897,7 @@ other=msg;if(other && --M2C_FIELD(other,s32*,8)==0)fn_8037D0E8(other,0);
 #pragma cplusplus off
 void fn_8009CB30(void *arg0);
 #pragma cplusplus reset
-void fn_8009CB30(void *arg0) {
-    s32 fn_800A6B60(void);
-    M2C_UNK fn_800A40B4(s32, const char *);
-    void fn_8009AFF8(void **, s32);
-    M2C_UNK fn_803AC664(void **, const char *, ...);
-    extern const char lbl_803B8AD8[];
-    void *msg;
-    void *name;
-    void *obj;
-    s32 len;
-    s32 count;
-    s32 text;
-
-    obj = M2C_FIELD(arg0, void **, 0x2B0);
-    if (obj != NULL) {
-        len = M2C_FIELD(obj, s32 *, 4);
-    } else {
-        len = 0;
-    }
-    if (len > 0) {
-        msg = NULL;
-        fn_8009AFF8(&name, (s32) arg0 + 0x29C);
-        fn_803AC664(&msg, lbl_803B8AD8 + 0xA, ScriptEntryName(name));
-        obj = name;
-        if (obj != NULL) {
-            count = M2C_FIELD(obj, s32 *, 8) - 1;
-            M2C_FIELD(obj, s32 *, 8) = count;
-            if (count == 0) {
-                fn_8037D0E8(obj, 0);
-            }
-        }
-        text = ScriptEntryName(msg);
-        fn_800A40B4(fn_800A6B60(), (const char *) text);
-        obj = msg;
-        if (obj != NULL) {
-            count = M2C_FIELD(obj, s32 *, 8) - 1;
-            M2C_FIELD(obj, s32 *, 8) = count;
-            if (count == 0) {
-                fn_8037D0E8(obj, 0);
-            }
-        }
-    }
-}
+void fn_8009CB30(void *arg0);
 
 #pragma global_optimizer off
 #pragma use_lmw_stmw on
@@ -1359,3 +1147,10 @@ void * fn_800A2430(Obj *arg0, s32 arg1);
 
 void * fn_800A24FC(void *arg0, s32 arg1);
 
+
+/* .rodata 803B8A98-803B8AD8 */
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".rodata") char lbl_803B8A98[0x40] = "%d\0%f\0\"%s\"\0(ERROR)\0" "Fatal Error!!\0[ERR][Flag] save data invalid";
+#pragma pop

@@ -391,3 +391,12 @@ void fn_80097F10(void) {
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B3100)(void) = fn_80097F10;
 #pragma force_active reset
+
+/* .rodata 803B8878-803B88C0 */
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".rodata") char lbl_803B8878[0x9] = "creation";
+__declspec(section ".rodata") char lbl_803B8884[0xA] = "getstatus";
+__declspec(section ".rodata") u8 lbl_803B8890[0x30] = "[Effect]No Resource\0[Effect]Unknown Status";
+#pragma pop

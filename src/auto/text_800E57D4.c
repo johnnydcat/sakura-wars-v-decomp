@@ -6196,6 +6196,15 @@ void fn_803ABC78();
 void fn_803ABC7C();
 void fn_803ABC80();
 void fn_803ABC88();
+/* .data 803F7308-803F7328 (moved from auto_data/data_803F7308.c) */
+extern const char lbl_80572234[], lbl_80572238[], lbl_80572240[], lbl_80572248[], lbl_80572250[], lbl_80572258[], lbl_80572260[], lbl_80572268[];
+#pragma push
+#pragma cplusplus off
+__declspec(section ".data") char *const lbl_803F7308[8] = {
+    (char *)lbl_80572234, (char *)lbl_80572238, (char *)lbl_80572240, (char *)lbl_80572248,
+    (char *)lbl_80572250, (char *)lbl_80572258, (char *)lbl_80572260, (char *)lbl_80572268
+};
+#pragma pop
 #pragma explicit_zero_data on
 M2C_UNK lbl_803F7328[18] = {
     0, 0, (M2C_UNK)&fn_800E5824, (M2C_UNK)&fn_80093E54,

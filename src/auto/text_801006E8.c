@@ -7362,3 +7362,15 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma opt_common_subs reset
 extern f32 lbl_805724C0;
 
+
+/* .sdata2 80572568-80572580 */
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_80572568 = 150.0f;
+const f32 lbl_8057256C = -1.0f;
+const f32 lbl_80572570 = 2750.0f;
+__declspec(section ".sdata2") f32 lbl_80572574 = 0.0f;
+__declspec(section ".sdata2") f32 lbl_80572578 = -20.0f;
+__declspec(section ".sdata2") f32 lbl_8057257C = 1.0f;
+#pragma pop

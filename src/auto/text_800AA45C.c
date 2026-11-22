@@ -6458,3 +6458,22 @@ void *lbl_803EC1C8[4] = {
     0, 0, &fn_800AC004, &fn_800AB744
 };
 #pragma explicit_zero_data reset
+
+/* .rodata 803B8F58-803B9088 */
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const char lbl_803B8F58[0x15] = "### [ERROR  LOG] ###";
+const char lbl_803B8F70[0x15] = "### [ECHO   LOG] ###";
+const char lbl_803B8F88[0x15] = "### [IZUMI  LOG] ###";
+const char lbl_803B8FA0[0x15] = "### [FILE   LOG] ###";
+const char lbl_803B8FB8[0x15] = "### [SCRIPT LOG] ###";
+const void *const lbl_803B8FD0[16] = {
+    lbl_803B8F58, (void *)1, (void *)0x00000028, lbl_803B8F70,
+    0, (void *)0x00000064, lbl_803B8F88, (void *)1,
+    (void *)0x00000028, lbl_803B8FA0, 0, (void *)0x00000028,
+    lbl_803B8FB8, 0, (void *)0x00000064, 0
+};
+const QuadVtx lbl_803B9010[4] = { { 0.0f, 0.0f, 0, (s32)0xE0000000 }, { 0.0f, 0.0f, 0, (s32)0xE0000000 }, { 0.0f, 0.0f, 0, (s32)0xE0000000 }, { 0.0f, 0.0f, 0, (s32)0xE0000000 } };
+__declspec(section ".rodata") char lbl_803B9050[0x38] = "Fail Create Batch\0" "Fail Decode\0IzChunk:Buffer Over Run";
+#pragma pop

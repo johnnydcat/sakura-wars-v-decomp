@@ -1940,10 +1940,12 @@ static inline u32 TexH_800AC6A4(void *o, s32 idx) {
 }
 #pragma cplusplus off
 void fn_800AC6A4(void *arg0);
+typedef struct { u32 c[4]; } C16;
+/* .rodata 803B9088-803B9098: the file's first .rodata object (moved from auto_data/rodata_803B86E8.c) */
+__declspec(section ".rodata") C16 lbl_803B9088 = { { 0, 1, 2, 3 } };
 #pragma cplusplus reset
 void fn_800AC6A4(void *arg0) {
     typedef Vtx18_800AC6A4 V18;
-    typedef struct { u32 c[4]; } C16;
     void *fn_8000D760(s32);
     void fn_800AC630(void *);
     s32 fn_800AD814(void *, f32, f32, u16, u16);

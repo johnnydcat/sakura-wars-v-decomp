@@ -5961,3 +5961,10 @@ void fn_800CFB4C(void *arg0);
 #pragma cplusplus reset
 #pragma pop
 extern const s32 lbl_803BA698[5];
+
+/* .rodata 803B8E98-803B8F58 */
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".rodata") char lbl_803B8E98[0xC0] = "[ERR][Cipher] id %d, index %d invalid\0[ERR][Cipher] id %d invalid\0[ERR][Cipher] save fail. not enough work\0[ERR][Cipher] save data invalid\0[ERR][Cipher] save data changed by illigal access";
+#pragma pop

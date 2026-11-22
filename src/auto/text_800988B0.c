@@ -321,3 +321,12 @@ void fn_80098DB0(void) {
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B3108)(void) = fn_80098DB0;
 #pragma force_active reset
+
+/* .rodata 803B8930-803B8960 */
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".rodata") char lbl_803B8930[0x9] = "checkend";
+__declspec(section ".rodata") char lbl_803B893C[0xA] = "initparam";
+const char lbl_803B8948[0x14] = "[Sprite]No Resource";
+#pragma pop

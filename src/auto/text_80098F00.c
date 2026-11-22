@@ -807,7 +807,7 @@ s32 fn_8009A06C(s32 *arg0, s32 *arg1) {
 
 void *fn_8009A154(void *arg0) {
     M2C_UNK fn_800177E8(void *);
-    extern M2C_UNK lbl_803EB2A8[14];
+    extern void *lbl_803EB2A8[];
 
     fn_800177E8(arg0);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803EB2A8;
@@ -820,7 +820,7 @@ void *fn_8009A1A0(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
     void fn_8009A20C();
-    extern M2C_UNK lbl_803EB2A8[14];
+    extern void *lbl_803EB2A8[];
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 0x10) = lbl_803EB2A8;
@@ -1052,13 +1052,13 @@ M2C_UNK fn_8009A680(void *arg0, s32 arg1) {
     M2C_UNK fn_800177E8(void *);
     M2C_UNK fn_80215630(void *, void *, void *, s32, s32);
     void fn_8009ABC4(void *);
-    extern M2C_UNK lbl_803EB2E0[14];
+    extern void *lbl_803EB2E0[];
     extern s32 lbl_8056FE30;
     extern M2C_UNK fn_800735AC[];
     extern M2C_UNK fn_80007508[];
 
     fn_800177E8(arg0);
-    M2C_FIELD(arg0, M2C_UNK **, 0x10) = lbl_803EB2E0;
+    M2C_FIELD(arg0, M2C_UNK **, 0x10) = (M2C_UNK *)lbl_803EB2E0;
     fn_80215630((u8 *) arg0 + 0xF0, fn_800735AC, fn_80007508, 0x14, 0xA);
     M2C_FIELD(arg0, s32 *, 0x1F4) = 0;
     M2C_FIELD(arg0, s32 *, 0x1F0) = 0;
@@ -1088,7 +1088,7 @@ void *fn_8009A790(u8 *arg0, s32 arg1) {
     M2C_UNK fn_80017884(void *);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     M2C_UNK fn_80007508();
-    extern M2C_UNK lbl_803EB2E0[14];
+    extern void *lbl_803EB2E0[];
     extern s32 lbl_8056FE30;
     u8 *inner;
     u8 *ref;
@@ -1096,7 +1096,7 @@ void *fn_8009A790(u8 *arg0, s32 arg1) {
     s32 count;
 
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, M2C_UNK **, 0x10) = lbl_803EB2E0;
+        M2C_FIELD(arg0, M2C_UNK **, 0x10) = (M2C_UNK *)lbl_803EB2E0;
         if ((u32) lbl_8056FE30 == (u32) arg0) {
             lbl_8056FE30 = 0;
         }
@@ -1743,3 +1743,41 @@ void * fn_800A2430(Obj *arg0, s32 arg1);
 
 void * fn_800A24FC(void *arg0, s32 arg1);
 
+
+/* .rodata 803B8960-803B8A98 */
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const char lbl_803B8960[0xC8] = "\0illigal script\0Message Mark Full!!\0USE : %d\0WORK: %d\0NEED: %d\0Message Mark Add.\0" "container not found\0Message Number outof range\0illegal chunk\0work Too Large\0Script Changed! Message Mark Erased.";
+const u8 lbl_803B8A28[0x48] = "script:user binary Id %d. out of range\0script:binary id not found";
+const char lbl_803B8A70[0x22] = "DebugFlagEditor:flag type invalid";
+#pragma pop
+
+/* .data 803EB2A8-803EB318 (moved from auto_data/data_803EB2A8.c) */
+void fn_803ABC60();
+void fn_803ABC64();
+void fn_803ABC68();
+void fn_803ABC6C();
+void fn_803ABC70();
+void fn_803ABC74();
+void fn_803ABC78();
+void fn_803ABC7C();
+void fn_803ABC80();
+void fn_803ABC88();
+void fn_800074F8();
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+void *lbl_803EB2A8[14] = {
+    0, 0, &fn_8009A1A0, &fn_803ABC60,
+    &fn_803ABC64, &fn_803ABC68, &fn_803ABC6C, &fn_803ABC70,
+    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_800074F8
+};
+void *lbl_803EB2E0[14] = {
+    0, 0, &fn_8009A790, &fn_803ABC60,
+    &fn_803ABC64, &fn_8009A870, &fn_803ABC6C, &fn_8009AA64,
+    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_800074F8
+};
+#pragma pop

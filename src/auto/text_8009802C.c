@@ -360,3 +360,12 @@ void fn_80098794(void) {
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B3104)(void) = fn_80098794;
 #pragma force_active reset
+
+/* .rodata 803B88C0-803B8930 */
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+__declspec(section ".rodata") char lbl_803B88C0[0x9] = "checkend";
+__declspec(section ".rodata") char lbl_803B88CC[0xC] = "setendframe";
+const char lbl_803B88D8[0x58] = "[Sprite]No Resource\0[Sprite]Action Number\0[Sprite]No Sprite\0[Sprite]Unknown Status";
+#pragma pop

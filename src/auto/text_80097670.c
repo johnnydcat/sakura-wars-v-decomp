@@ -1,0 +1,401 @@
+/* Functions from 0x80097670 to 0x80097850, a part of text_80096048.c cut where an original source file begins (its data is first in its sections). */
+#include "common.h"
+extern const u8 lbl_80571AA8[];
+extern void * lbl_803EADD8[];
+extern void * lbl_803EAE18[];
+extern void * lbl_803EAE28[];
+
+
+
+
+#pragma function_align 4
+
+typedef struct FactoryEntry {
+    s32 (*create)(s32);
+    u32 id;
+} FactoryEntry;
+
+typedef struct FactoryTable {
+    u8 pad[4];
+    FactoryEntry *entries;
+    s32 count;
+    s32 capacity;
+} FactoryTable;
+
+#pragma cplusplus on
+struct ObjBase {
+    u8 pad[0x10];
+};
+struct DelObj : ObjBase {
+    virtual ~DelObj();
+};
+struct Obj : ObjBase {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void slot3();
+    virtual void slot4();
+    virtual void slot5();
+    virtual void slot6();
+    virtual void slot7();
+    virtual void slot8();
+    virtual void slot9();
+    virtual void slot10();
+    virtual void destroy();
+    virtual s32 accepts(s32);
+};
+struct GetObj : ObjBase {
+    virtual void v0();
+    virtual s32 get();
+};
+struct Msg {
+    s32 id;
+    s32 count;
+    s32 args[8];
+};
+extern "C" s32 fn_80096F90(s32, Msg *);
+struct MsgTarget;
+#pragma cplusplus reset
+typedef struct RefHolder {
+    u8 pad[0x34];
+    void *ref;
+} RefHolder;
+#pragma cplusplus on
+struct MsgEntry {
+    u32 id;
+    s32 unk4;
+    s32 (MsgTarget::*handler)(Msg *);
+};
+extern "C" M2C_UNK fn_800179FC(void *, const char *, ...);
+extern "C" void fn_800975D4(void *, s32);
+extern "C" const char lbl_803B8838[];
+struct AttachEntry {
+    Obj *obj;
+    s32 unk4;
+    s32 id;
+    AttachEntry *next;
+};
+extern "C" M2C_UNK fn_8000D810(void *);
+extern "C" s32 fn_8000D7B8(s32);
+extern "C" s32 fn_80096C94(void *);
+extern "C" s32 fn_80096DC8(void *, s32, s32 *, s32 *);
+extern "C" void fn_800973F4(void *, s32);
+extern "C" void fn_800974A4(void *);
+extern "C" void fn_8037EDD0(void *, void *, s32);
+extern "C" void fn_8009753C(void *, s32);
+extern "C" void fn_80096344(void *arg0, s32 arg1);
+extern "C" void fn_800963D8(void *arg0);
+extern "C" void *fn_8000D760(s32);
+extern "C" M2C_UNK fn_80097670(void *, s32);
+extern "C" M2C_UNK fn_800988B0(void *, s32);
+extern "C" void *fn_8009802C(void *, s32);
+extern "C" M2C_UNK fn_8000D82C(s32);
+extern "C" void fn_8009663C(void *, s32, void (*)(s32));
+extern "C" void *fn_80096570(void *, s32);
+extern "C" s32 fn_800965E8(FactoryTable *, s32, u32);
+extern "C" void fn_80096738(void *);
+extern "C" void fn_800967C0(s32);
+extern "C" void fn_80096800(s32);
+extern "C" void fn_80096840(s32);
+extern "C" void fn_80096880(s32);
+extern "C" void fn_800968C0(s32);
+#pragma cplusplus reset
+
+void * fn_80096048(void *arg0, s32 arg1, s32 arg2);
+
+void * fn_800960FC(RefHolder *arg0, s32 arg1);
+
+void * fn_80096184(void *arg0, s32 arg1);
+
+void * fn_800961F0(void *arg0, s32 arg1);
+
+void fn_8009625C(void *arg0, s32 arg1, void *arg2, s32 arg3);
+
+s32 fn_80096314(void *arg0, s32 arg1);
+
+#pragma cplusplus on
+void fn_80096344(void *arg0, s32 arg1);
+
+#pragma cplusplus on
+void fn_800963D8(void *arg0);
+
+#pragma cplusplus on
+extern "C" void fn_80096458(void *arg0);
+
+extern "C" void * fn_80096514(void *arg0);
+
+#pragma cplusplus reset
+
+void * fn_80096570(void *arg0, s32 arg1);
+
+s32 fn_800965E8(FactoryTable *arg0, s32 arg1, u32 arg2);
+
+#pragma use_lmw_stmw on
+extern "C" void fn_8009663C(void *arg0, s32 arg1, void (*arg2)(s32));
+#pragma use_lmw_stmw reset
+
+void fn_80096738(void *arg0);
+
+void fn_800967C0(s32 arg0);
+
+extern "C" void *fn_80097850(void *, s32);
+extern "C" void fn_80096800(s32 arg0);
+
+extern "C" void fn_80096840(s32 arg0);
+
+extern "C" void fn_80096880(s32 arg0);
+
+extern "C" void fn_800968C0(s32 arg0);
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+void fn_8009690C(s32 arg0);
+
+void fn_80096914(void);
+
+s32 fn_80096920(void);
+
+void fn_80096928(void *arg0, s32 arg1);
+
+#pragma dont_inline on
+void * fn_8009695C(void *arg0, s32 arg1);
+
+void fn_800969BC(void *arg0);
+
+#pragma cplusplus on
+extern "C" void * fn_800969F4(void *arg0, s32 arg1);
+
+extern "C" void fn_80096A80(void *arg0);
+#pragma cplusplus reset
+
+void fn_80096AD8(void *arg0, s32 arg1);
+
+#pragma use_lmw_stmw on
+#pragma cplusplus on
+extern "C" void fn_80096AF8(void *arg0, s32 arg1, void *arg2, s32 arg3);
+#pragma cplusplus reset
+#pragma use_lmw_stmw reset
+
+#pragma cplusplus on
+extern "C" s32 fn_80096C94(void *arg0);
+#pragma cplusplus reset
+
+#pragma dont_inline off
+
+s32 fn_80096CB8(void);
+
+#pragma cplusplus on
+extern "C" s32 fn_80096CC0(void *arg0, s32 arg1);
+
+#pragma cplusplus on
+extern "C" s32 fn_80096D40(void *arg0, s32 arg1, s32 *arg2);
+
+#pragma cplusplus on
+extern "C" s32 fn_80096DC8(void *arg0, s32 arg1, s32 *arg2, s32 *arg3);
+
+#pragma cplusplus on
+extern "C" s32 fn_80096E58(void *arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4);
+
+#pragma cplusplus on
+extern "C" s32 fn_80096EF0(void *arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5);
+
+extern "C" void fn_8000ED4C(const char *, ...);
+extern const char lbl_803B8850[];
+#pragma cplusplus on
+extern "C" s32 fn_80096F90(s32 arg0, Msg *msg);
+
+#pragma cplusplus off
+#pragma dont_inline on
+void * fn_80097004(void *arg0, s32 arg1, s32 arg2);
+#pragma dont_inline reset
+#pragma cplusplus reset
+
+#pragma cplusplus off
+void * fn_80097208(void *arg0, s32 arg1);
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw on
+s32 fn_800972B8(void *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4);
+#pragma use_lmw_stmw reset
+
+void fn_80097364(void *arg0);
+
+void fn_80097380(void *arg0);
+
+void fn_800973F4(void *arg0, s32 arg1);
+
+void fn_800974A4(void *arg0);
+
+void fn_8009753C(void *arg0, s32 arg1);
+
+void fn_800975D4(void *arg0, s32 arg1);
+
+#pragma dont_inline on
+#pragma cplusplus off
+M2C_UNK fn_80097670(void *arg0, s32 arg1);
+#pragma cplusplus reset
+M2C_UNK fn_80097670(void *arg0, s32 arg1) {
+    M2C_UNK fn_800B694C(void *);
+
+
+
+    void *p;
+
+    fn_80096928(arg0, arg1);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803EAE18;
+    p = (u8 *) arg0 + 0x1C;
+    fn_800B694C(p);
+    M2C_FIELD(p, s32 *, 0x114) = 0;
+    M2C_FIELD(p, void **, 0x10) = lbl_803EAE28;
+    M2C_FIELD(p, s32 *, 0x110) = 0;
+    M2C_FIELD(arg0, void **, 0x18) = lbl_803EADD8;
+    return (M2C_UNK) arg0;
+}
+#pragma dont_inline off
+#pragma cplusplus off
+void * fn_800976E4(void *arg0, s32 arg1);
+#pragma cplusplus reset
+void *fn_800976E4(void *arg0, s32 arg1) {
+    M2C_UNK fn_800B6A00(void *, s32);
+    M2C_UNK fn_8000D810(void *);
+
+    if (arg0 != NULL) {
+        fn_800B6A00(arg0, 0);
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+
+#pragma cplusplus off
+void * fn_8009773C(void *arg0, s32 arg1);
+#pragma cplusplus reset
+void *fn_8009773C(void *arg0, s32 arg1) {
+    M2C_UNK fn_800B6A00(void *, s32);
+    void *fn_8009695C(void *, s32);
+    M2C_UNK fn_8000D810(void *);
+
+    if (arg0 != NULL) {
+        if ((char *) arg0 + 0x1C != NULL) {
+            fn_800B6A00((char *) arg0 + 0x1C, 0);
+        }
+        fn_8009695C(arg0, 0);
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
+    }
+    return arg0;
+}
+
+#pragma cplusplus off
+s32 fn_800977A8(void);
+#pragma cplusplus reset
+s32 fn_800977A8(void) {
+    return 1;
+}
+
+#pragma cplusplus off
+s32 fn_800977B0(void *arg0, void *arg1);
+#pragma cplusplus reset
+s32 fn_800977B0(void *arg0, void *arg1) {
+    s32 a = M2C_FIELD(arg1, s32 *, 0xC);
+    s32 b = M2C_FIELD(arg1, s32 *, 0x8);
+
+    M2C_FIELD(arg0, s32 *, 0x12C) = b;
+    M2C_FIELD(arg0, s32 *, 0x130) = a;
+    return 1;
+}
+
+#pragma cplusplus off
+void fn_800977C8(void *arg0);
+#pragma cplusplus reset
+void fn_800977C8(void *arg0) {
+    void (*cb)(void *, s32) = M2C_FIELD(arg0, void (**)(void *, s32), 0x110);
+
+    if (cb != NULL) {
+        cb(arg0, M2C_FIELD(arg0, s32 *, 0x114));
+    }
+}
+
+#pragma cplusplus off
+s32 fn_800977E4(s32 arg0);
+#pragma cplusplus reset
+s32 fn_800977E4(s32 arg0) {
+    return arg0 + 0x1C;
+}
+
+/* ---- text_800977EC.c: the static initialiser (.ctors) at the end of this file, which fills its tables. */
+extern void *lbl_803EAE44[];
+extern void *lbl_803EAE50[];
+
+typedef struct { f32 x, y, z; } Vec800977EC;
+typedef struct {
+    u32 unk0, unk4;
+    Vec800977EC v8;
+    u8 pad14[8];
+    Vec800977EC v1C;
+    u8 pad28[8];
+    Vec800977EC v30;
+    u8 pad3C[0x30];
+} Obj800977EC;
+extern const Vec800977EC lbl_803C9750;
+
+#pragma cplusplus off
+
+
+
+
+
+
+extern void fn_800B7230();
+extern void fn_800B74E0();
+extern void fn_800B7520();
+extern const char lbl_803B8868[];
+
+#pragma cplusplus reset
+void *lbl_803EADD8[0x10] = { (void *)0x00000001, (void *)&lbl_80571AA8, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000100, (void *)&lbl_803B8868, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
+void *lbl_803EAE18[0x4] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_8009773C, (void *)fn_800977E4 };
+void *lbl_803EAE28[0x7] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_800976E4, (void *)fn_800977C8, (void *)fn_800B74E0, (void *)fn_800B7520, (void *)fn_800B7230 };
+void *lbl_803EAE44[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)fn_800977A8 };
+void *lbl_803EAE50[0x4] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)fn_800977B0, (void *)0x00000000 };
+#pragma cplusplus off
+void fn_800977EC(void);
+#pragma cplusplus reset
+void fn_800977EC(void) {
+    ((Obj800977EC *)((u8 *)lbl_803EADD8))[0].v8 = (*(Vec800977EC *)((u8 *)lbl_803EAE44));
+    ((Obj800977EC *)((u8 *)lbl_803EADD8))[0].v1C = (*(Vec800977EC *)((u8 *)lbl_803EAE50));
+    ((Obj800977EC *)((u8 *)lbl_803EADD8))[0].v30 = lbl_803C9750;
+}
+
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B30FC)(void) = (void (*)(void))fn_800977EC;
+#pragma force_active reset
+
+/* .sdata2 80571AA8-80571AB0 */
+#pragma explicit_zero_data on
+const u8 lbl_80571AA8[5] = {
+    0x69, 0x6E, 0x69, 0x74, 0
+};
+#pragma explicit_zero_data reset
+
+/* .rodata 803B8868-803B8878 (moved from auto_data/rodata_803B86E8.c) */
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const char lbl_803B8868[9] = "callback";
+#pragma pop

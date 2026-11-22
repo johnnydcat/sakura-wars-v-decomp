@@ -5154,7 +5154,7 @@ void *fn_800E5DE8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 fn_80095D1C(s32);
     M2C_UNK fn_8037EDD0(s32, s32, s32);
     
-    extern const f32 lbl_80572270;
+    
     s32 size;
     void *p;
     fn_800EF33C(arg0, arg1);
@@ -5177,7 +5177,7 @@ void *fn_800E5DE8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_FIELD(arg0, s32 *, 0x9C) = arg4;
     M2C_FIELD(arg0, s32 *, 0xA0) = fn_80095D1C(0x105);
     M2C_FIELD(arg0, s32 *, 0xAC) = 0;
-    M2C_FIELD(arg0, f32 *, 0xB0) = lbl_80572270;
+    M2C_FIELD(arg0, f32 *, 0xB0) = 0.0f;
     M2C_FIELD(arg0, s32 *, 0xB4) = 0xFF;
     return arg0;
 }
@@ -5209,6 +5209,11 @@ void fn_800E5FB8(FadeE5FB8 *arg0);
 #pragma cplusplus off
 void fn_800E5FB8(FadeE5FB8 *arg0);
 #pragma cplusplus reset
+#pragma push
+#pragma cplusplus off
+/* .sdata2 80572274 (moved from auto_data/sdata2_80572270.c): after the 0.0f literal, before the int-to-float magic of this function */
+__declspec(section ".sdata2") f32 lbl_80572274 = 25.5f;
+#pragma pop
 void fn_800E5FB8(FadeE5FB8 *arg0) {
 s32 fn_80092B34(u64);
 extern f32 lbl_80572274;
@@ -5361,7 +5366,7 @@ s32 fn_80092B6C(s32,s32); u8 fn_80092D70(s32); void fn_80092CA4(f32*,f32*,s32);
 void *fn_8007F8AC(s32,s32); M2C_UNK fn_80094A08(void*,s32,s32,s32*,s32*);
 M2C_UNK fn_8009497C(void*,s32,s32,f32*); M2C_UNK fn_80094904(void*,s32,s32);
 void fn_8009429C(void*,s32*); void *fn_8001787C(s32);
-extern const f32 lbl_80572270;extern const f32 lbl_80572284;extern const f32 lbl_80572288;
+extern const f32 lbl_80572284;extern const f32 lbl_80572288;
 void *p,*size,*position; u8 *q; f32 width,height,limit,x,y,dx,dy; s32 b,a,d,c; f32 zero; s32 result;
 switch(M2C_FIELD(arg0,s32*,0x58)){
 case 0:
@@ -5394,15 +5399,15 @@ M2C_FIELD(arg0,u32*,4)&=~0x4000;c=M2C_FIELD(q,s16*,10);d=-1;fn_80094A08(arg0,M2C
 }}}
 if(((s32 (*)(u64))fn_80092B6C)(((u64)0<<32)|0xC0))goto state30;
 p=fn_8007F8AC(M2C_FIELD(arg0,s32*,0xA0),M2C_FIELD(arg0,s32*,0xB8));
-switch(fn_80092D70(0)){case 1:fn_80092CA4(&dx,&dy,0);break;case 2:fn_80092CA4(&dx,&dy,1);break;default:dx=lbl_80572270;dy=lbl_80572270;break;}
-if(lbl_80572270!=dx)goto scroll; if(lbl_80572270==dy)break; scroll:
+switch(fn_80092D70(0)){case 1:fn_80092CA4(&dx,&dy,0);break;case 2:fn_80092CA4(&dx,&dy,1);break;default:dx=0.0f;dy=0.0f;break;}
+if(0.0f!=dx)goto scroll; if(0.0f==dy)break; scroll:
 size=M2C_FIELD(p,void**,0xC8);position=M2C_FIELD(p,void**,0xB8);
 x=M2C_FIELD(position,f32*,0x9C)-dx;
 y=M2C_FIELD(M2C_FIELD(p,void**,0xB8),f32*,0xA0)-dy;
 width=(f32)M2C_FIELD(size,s16*,0xAC);limit=-(width-lbl_80572284);
-if(x>lbl_80572270)x=lbl_80572270;if(x<limit)x=limit;
+if(x>0.0f)x=0.0f;if(x<limit)x=limit;
 height=(f32)M2C_FIELD(size,s16*,0xAE);limit=-(height-lbl_80572288);
-if(y>lbl_80572270)y=lbl_80572270;if(y<limit)y=limit;
+if(y>0.0f)y=0.0f;if(y<limit)y=limit;
 M2C_FIELD(position,f32*,0x9C)=x;
 M2C_FIELD(position,u32*,0xF0)|=0x80000000;
 position=M2C_FIELD(p,void**,0xB8);
@@ -5443,7 +5448,7 @@ case 50:state50:M2C_FIELD(arg0,s32*,0x58)=50;fn_800C1188((void*)fn_800C136C(),1)
 #pragma cplusplus on
 if(M2C_FIELD(arg0,DelObj10**,0x98)){delete M2C_FIELD(arg0,DelObj10**,0x98);M2C_FIELD(arg0,void**,0x98)=0;}
 #pragma cplusplus reset
-M2C_FIELD(arg0,u32*,4)&=~0x8000;zero=lbl_80572270;fn_8009497C(arg0,M2C_FIELD(arg0,s32*,0xA0),0x1051002,&zero);
+M2C_FIELD(arg0,u32*,4)&=~0x8000;zero=0.0f;fn_8009497C(arg0,M2C_FIELD(arg0,s32*,0xA0),0x1051002,&zero);
 fn_80094904(arg0,M2C_FIELD(arg0,s32*,0xA0),0x1051005);M2C_FIELD(arg0,s32*,0x58)++;break;
 case 51:result=M2C_FIELD(arg0,s32*,0xAC);fn_8009429C(arg0,&result);break;
 }

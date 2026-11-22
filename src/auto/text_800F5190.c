@@ -8116,3 +8116,12 @@ const u8 lbl_803BC430[80] = {
 };
 #pragma explicit_zero_data reset
 #pragma cplusplus reset
+
+/* .sdata2 80572420-80572430 */
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_80572420 = 0.0f;
+const f32 lbl_80572424 = 10.0f;
+const f32 lbl_80572428 = 1.0f;
+#pragma pop
