@@ -1,5 +1,20 @@
 /* Functions from 0x800BF080 to 0x800BF600, a part of text_800BC65C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/S800BF544.h"
+#include "cls/Obj803EC888.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S800BF478: first parameter of fn_800BF478 */
+#define S800BF478_MEMBERS \
+    u8 p0[0x68]; \
+    s32 f68;
+typedef struct S800BF478 { S800BF478_MEMBERS } S800BF478;
+/* S800BF484: first parameter of fn_800BF484 */
+#define S800BF484_MEMBERS \
+    u8 p0[0x38]; \
+    s32 f38; \
+    u8 p3C[0x28]; \
+    s32 f64;
+typedef struct S800BF484 { S800BF484_MEMBERS } S800BF484;
 extern const u8 lbl_803B9758[];
 extern void *lbl_803EC888[];
 #pragma cplusplus on
@@ -168,7 +183,7 @@ M2C_UNK fn_80362980(void *);
 
 u8 lbl_803EC7C0[];
 
-M2C_UNK fn_800BF080(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+M2C_UNK fn_800BF080(Obj803EC888 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_800177E8(void *, s32);
     M2C_UNK fn_8000FC28();
     M2C_UNK fn_8000FB90(s32);
@@ -191,7 +206,7 @@ M2C_UNK fn_800BF080(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *obj;
 
     fn_800177E8(arg0, arg1);
-    M2C_FIELD(arg0, void **, 0x10) = lbl_803EC888;
+    arg0->f10 = lbl_803EC888;
     fn_8000FC28();
     fn_8000FB90(arg2);
     var_r31 = M2C_FIELD(lbl_805709A0, s32 *, 0x28);
@@ -201,32 +216,32 @@ M2C_UNK fn_800BF080(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     obj = fn_8000D760(0x40);
     if (obj) obj = fn_80370B34(obj, 0, 0, 0xF2000000, 0, 0, 0);
     M2C_FIELD(arg0, void **, 0x34) = obj;
-    M2C_FIELD(arg0, f32 *, 0x3C) = spC;
-    M2C_FIELD(arg0, f32 *, 0x40) = sp8;
-    M2C_FIELD(arg0, f32 *, 0x44) = spC + (sp1C / sp14);
-    M2C_FIELD(arg0, f32 *, 0x48) = sp8 + (sp18 / sp10);
-    M2C_FIELD(arg0, f32 *, 0x4C) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x50) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x54) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x58) = sp1C / sp1C;
-    M2C_FIELD(arg0, f32 *, 0x5C) = sp18 / sp18;
-    M2C_FIELD(arg0, f32 *, 0x60) = 1.0f;
-    M2C_FIELD(arg0, s32 *, 0x6C) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x70) = arg3;
-    M2C_FIELD(arg0, s32 *, 0x68) = 0;
-    M2C_FIELD(arg0, s32 *, 0x64) = 0;
+    arg0->f3C = spC;
+    arg0->f40 = sp8;
+    arg0->f44 = spC + (sp1C / sp14);
+    arg0->f48 = sp8 + (sp18 / sp10);
+    arg0->f4C = 0.0f;
+    arg0->f50 = 0.0f;
+    arg0->f54 = 0.0f;
+    arg0->f58 = sp1C / sp1C;
+    arg0->f5C = sp18 / sp18;
+    arg0->f60 = 1.0f;
+    arg0->f6C = arg2;
+    arg0->f70 = arg3;
+    arg0->f68 = 0;
+    arg0->f64 = 0;
     fn_8000FC40();
     return (M2C_UNK) arg0;
 }
 
 #pragma cplusplus on
-extern "C" M2C_UNK fn_800BF1D8(void *arg0, s32 arg1) {
+extern "C" M2C_UNK fn_800BF1D8(Obj803EC888 *arg0, s32 arg1) {
 
     VChild *child;
 
     if (arg0 != NULL) {
         child = M2C_FIELD(arg0, VChild **, 0x34);
-        M2C_FIELD(arg0, void **, 0x10) = lbl_803EC888;
+        arg0->f10 = lbl_803EC888;
         if (child != NULL) {
             child->v03();
         }
@@ -319,42 +334,42 @@ void fn_800BF474(void) {
 
 }
 
-s32 fn_800BF478(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x68) = arg1;
+s32 fn_800BF478(S800BF478 *arg0, s32 arg1) {
+    arg0->f68 = arg1;
     return 1;
 }
 
 #pragma cplusplus on
 
-extern "C" M2C_UNK fn_800BF484(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x64) != 0) {
+extern "C" M2C_UNK fn_800BF484(S800BF484 *arg0) {
+    if (arg0->f64 != 0) {
         fn_800179FC((s32) arg0, (char *)lbl_803B9758);
         return 0;
     }
-    M2C_FIELD(arg0, s32 *, 0x64) = 1;
-    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    arg0->f64 = 1;
+    arg0->f38 = 0;
     ((VTask *) arg0)->v12();
     return 1;
 }
 #pragma cplusplus reset
 
-M2C_UNK fn_800BF4E8(void *arg0) {
+M2C_UNK fn_800BF4E8(Obj803EC888 *arg0) {
     M2C_UNK fn_800179FC(s32, void *, ...);
 
-    if (M2C_FIELD(arg0, s32 *, 0x64) != 2) {
+    if (arg0->f64 != 2) {
         fn_800179FC((s32) arg0, (void *)lbl_803B9758);
         return 0;
     }
-    M2C_FIELD(arg0, s32 *, 0x68) = 1;
-    M2C_FIELD(arg0, s32 *, 0x64) = 3;
-    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    arg0->f68 = 1;
+    arg0->f64 = 3;
+    arg0->f38 = 0;
     return 1;
 }
 
-s32 fn_800BF544(void *arg0) {
+s32 fn_800BF544(S800BF544 *arg0) {
     s32 temp_r3;
 
-    temp_r3 = M2C_FIELD(arg0, s32 *, 0x64);
+    temp_r3 = arg0->f64;
     if (((u32) (temp_r3 - 3) <= 1U) || (temp_r3 == 1)) {
         return 1;
     }

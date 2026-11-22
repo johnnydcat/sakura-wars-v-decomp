@@ -1,0 +1,82 @@
+#ifndef CLS_OBJ804063A8_H
+#define CLS_OBJ804063A8_H
+/* Obj804063A8: vtable lbl_804063A8 (auto/text_801A31F0.c) */
+#define Obj804063A8_MEMBERS \
+    u8 p0[0x4]; \
+    u32 f4; \
+    u8 p8[0x44]; \
+    s32 f4C; \
+    s32 f50; \
+    u32 f54; \
+    s32 f58; \
+    s32 f5C; \
+    s32 f60; \
+    s32 f64; \
+    s32 f68; \
+    s16 f6C; \
+    s16 f6E; \
+    s16 f70; \
+    s16 f72; \
+    s16 f74; \
+    s16 f76; \
+    s16 f78; \
+    s16 f7A; \
+    s16 f7C; \
+    s16 f7E; \
+    s16 f80; \
+    s16 f82; \
+    s16 f84; \
+    s16 f86; \
+    s16 f88; \
+    s16 f8A; \
+    u8 p8C[0x4]; \
+    s32 f90; \
+    s32 f94; \
+    u8 p98[0x4]; \
+    s32 f9C; \
+    s32 fA0; \
+    u32 fA4; \
+    u8 pA8[0x8]; \
+    u32 fB0; \
+    s32 fB4; \
+    s32 fB8; \
+    f32 fBC; \
+    u8 pC0[0x10]; \
+    f32 fD0; \
+    u8 pD4[0x4]; \
+    f32 fD8; \
+    u8 pDC[0x10]; \
+    s32 fEC; \
+    s32 fF0; \
+    s32 fF4; \
+    s32 fF8; \
+    s32 fFC; \
+    u8 p100[0x4]; \
+    s32 f104; \
+    u8 p108[0x14]; \
+    f32 f11C; \
+    u8 p120[0x8]; \
+    f32 f128; \
+    u8 p12C[0x4]; \
+    f32 f130; \
+    u8 p134[0x4]; \
+    f32 f138; \
+    u8 p13C[0x48]; \
+    void *f184; \
+    u8 p188[0x4]; \
+    f32 f18C; \
+    f32 f190; \
+    u8 p194[0x8]; \
+    f32 f19C; \
+    u8 p1A0[0x4]; \
+    f32 f1A4; \
+    void *f1A8; \
+    u8 p1AC[0x234]; \
+    void *f3E0; \
+    u8 p3E4[0x70]; \
+    u32 f454; \
+    u8 p458[0x74]; \
+    void * *f4CC; \
+    u32 f4D0;
+typedef struct Obj804063A8 { Obj804063A8_MEMBERS } Obj804063A8;
+#endif

@@ -1,0 +1,13 @@
+#ifndef CLS_S801B3630_H
+#define CLS_S801B3630_H
+/* S801B3630: first parameter of fn_801B3630 */
+#define S801B3630_MEMBERS \
+    u8 p0[0xAC]; \
+    u32 fAC; \
+    u32 fB0; \
+    u8 pB4[0x34]; \
+    s32 fE8; \
+    u8 pEC[0x1C]; \
+    s32 f108;
+typedef struct S801B3630 { S801B3630_MEMBERS } S801B3630;
+#endif

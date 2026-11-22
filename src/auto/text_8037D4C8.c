@@ -1,5 +1,6 @@
 /* Functions from 0x8037D4C8 to 0x8037E0B4, a part of text_80379718.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj803DFE00.h"
 
 M2C_UNK fn_80379EB8(void *, ...);
 

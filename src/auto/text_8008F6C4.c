@@ -1,5 +1,33 @@
 /* Functions from 0x8008F6C4 to 0x80091F3C, a part of text_8008F6C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S_SetString90B48_8008F6C4: first parameter of SetString90B48 */
+#define S_SetString90B48_8008F6C4_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4; \
+    void *f8; \
+    u8 pC[0x4]; \
+    s32 f10;
+typedef struct S_SetString90B48_8008F6C4 { S_SetString90B48_8008F6C4_MEMBERS } S_SetString90B48_8008F6C4;
+/* S8008F6C4: first parameter of fn_8008F6C4 */
+#define S8008F6C4_MEMBERS \
+    u8 p0[0xC]; \
+    u8 fC;
+typedef struct S8008F6C4 { S8008F6C4_MEMBERS } S8008F6C4;
+/* S8009094C: first parameter of fn_8009094C */
+#define S8009094C_MEMBERS \
+    u8 p0[0xC]; \
+    u8 fC; \
+    u8 pD[0x3]; \
+    s32 f10;
+typedef struct S8009094C { S8009094C_MEMBERS } S8009094C;
+/* S800909CC: first parameter of fn_800909CC */
+#define S800909CC_MEMBERS \
+    u8 p0[0xC]; \
+    u8 fC; \
+    u8 pD[0x3]; \
+    s32 f10;
+typedef struct S800909CC { S800909CC_MEMBERS } S800909CC;
 extern char lbl_803EA938[];
 void *fn_803AF448(void *);
 M2C_UNK fn_8037D0E8(void *, M2C_UNK);
@@ -26,16 +54,16 @@ static inline void SetString90B48(u8 *p, s8 *text) {
 s8 *name = text;
 void *str;
 s32 len;
-M2C_FIELD(p,s32 *,4)=1;
-M2C_FIELD(p,s32 *,0x10)=2;
-str=M2C_FIELD(p,void **,8);
+((S_SetString90B48_8008F6C4 *)p)->f4=1;
+((S_SetString90B48_8008F6C4 *)p)->f10=2;
+str=((S_SetString90B48_8008F6C4 *)p)->f8;
 if(str && --M2C_FIELD(str,s32 *,8)==0) fn_8037D0E8(str,0);
 if(name && *name) {
 len=strlen((s32)name);
 if(!name || len<=0) str=NULL;
 else str=(void *)fn_803ACD98((s32 *)(p+8),(s32)name,len,0);
-M2C_FIELD(p,void **,8)=str;
-} else M2C_FIELD(p,void **,8)=NULL;
+((S_SetString90B48_8008F6C4 *)p)->f8=str;
+} else ((S_SetString90B48_8008F6C4 *)p)->f8=NULL;
 }
 typedef struct { union { s32 i; f32 f; } value; void *obj; s32 unk8, unkC, type; } Variant;
 
@@ -627,8 +655,8 @@ s32 fn_8009094C(void *arg0) {
     u8 c;
 
     n = 0;
-    while (M2C_FIELD(arg0, s32 *, 0x10) == 0) {
-        c = M2C_FIELD(arg0, u8 *, 0xC);
+    while (((S8009094C *)arg0)->f10 == 0) {
+        c = ((S8009094C *)arg0)->fC;
         if ((u8) (c + 0xD0) <= 9) {
             n *= 10;
             t = n + c;
@@ -641,7 +669,7 @@ s32 fn_8009094C(void *arg0) {
     return n;
 }
 
-f32 fn_800909CC(void *arg0) {
+f32 fn_800909CC(S800909CC *arg0) {
  M2C_UNK fn_8000ED4C(const char *,...);
  M2C_UNK fn_803AD110(void *,s32);
 
@@ -650,8 +678,8 @@ f32 fn_800909CC(void *arg0) {
  f32 decimal=0.0f;
  f32 digit;
  u8 c;
- while(M2C_FIELD(arg0,s32 *,0x10)==0) {
- c=M2C_FIELD(arg0,u8 *,0xC);
+ while(arg0->f10==0) {
+ c=arg0->fC;
  if((u8)(c+0xD0)<=9) {
  digit=(f32)(c-'0');
  if(decimal) {

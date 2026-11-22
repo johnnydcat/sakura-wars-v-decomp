@@ -1,5 +1,26 @@
 /* Functions from 0x800FD364 to 0x800FD7E8, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* Obj803F9A40: vtable lbl_803F9A40 (auto/text_800FD364.c) */
+#define Obj803F9A40_MEMBERS \
+    u8 p0[0x4C]; \
+    void *f4C;
+typedef struct Obj803F9A40 { Obj803F9A40_MEMBERS } Obj803F9A40;
+/* Obj803F9AA0: vtable lbl_803F9AA0 (auto/text_800FD364.c); ctor/dtor fn_800FD364, fn_800FD3D0; alloc size 0x4D0 */
+#define Obj803F9AA0_MEMBERS \
+    u8 p0[0x4]; \
+    u32 f4; \
+    u8 p8[0x8]; \
+    u8 *f10; \
+    u8 p14[0x20]; \
+    u8 *f34; \
+    u8 p38[0x1E4]; \
+    void *f21C; \
+    u8 p220[0x24C]; \
+    void *f46C; \
+    u8 p470[0x5C]; \
+    s32 f4CC;
+typedef struct Obj803F9AA0 { Obj803F9AA0_MEMBERS } Obj803F9AA0;
 
 extern void *lbl_803F9A40[];
 extern void *lbl_803F9AA0[];
@@ -15,7 +36,7 @@ s32 fn_800F054C(void);
 s32 fn_800F0554(void);
 void fn_800F0D20(void);
 void * fn_800FD3D0(void *arg0, s32 arg1);
-s32 fn_800FD468(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 fn_800FD468(Obj803F9AA0 *arg0, s32 arg1, s32 arg2, s32 arg3);
 void fn_800FD644(void *arg0, s32 arg1);
 M2C_UNK fn_800FD6F0(void *arg0, s32 arg1);
 void fn_800FD760(s32 arg0, s32 arg1);
@@ -108,19 +129,19 @@ typedef struct {
 
 M2C_UNK fn_801A3E10(void *a);
 
-void *fn_800FD364(void *arg0) {
+void *fn_800FD364(Obj803F9AA0 *arg0) {
     M2C_UNK fn_801A3E10();
     M2C_UNK fn_801B2C3C(s32, s32, s32);
     
     extern void *lbl_8056FF68;
 
     fn_801A3E10();
-    M2C_FIELD(arg0, u8 **, 0x10) = ((u8 *)lbl_803F9AA0);
-    M2C_FIELD(arg0, u8 **, 0x34) = ((u8 *)lbl_803F9AA0) + 0x38;
+    arg0->f10 = ((u8 *)lbl_803F9AA0);
+    arg0->f34 = ((u8 *)lbl_803F9AA0) + 0x38;
     if (M2C_FIELD(lbl_8056FF68, s32 *, 0) >= 6) {
         fn_801B2C3C((s32) arg0, 5, 0x44);
     }
-    M2C_FIELD(arg0, s32 *, 0x4CC) = 0;
+    arg0->f4CC = 0;
     return arg0;
 }
 
@@ -147,7 +168,7 @@ void *fn_800FD3D0(void *arg0, s32 arg1) {
     return arg0;
 }
 
-s32 fn_800FD468(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 fn_800FD468(Obj803F9AA0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_8001787C(s32);
     void *fn_800FD600(void *);
     u32 fn_801B2D10(void *, s32);
@@ -161,16 +182,16 @@ s32 fn_800FD468(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 val;
     u8 *ent;
 
-    if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
+    if (arg0->f4 & 0x40000000) {
         return 0;
     }
     switch (arg1) {
     case 9:
-        if (M2C_FIELD(arg0, void **, 0x21C) == NULL) {
+        if (arg0->f21C == NULL) {
             val = 0;
         } else {
             idx = fn_801B2D10(arg0, 0x2A);
-            tbl = M2C_FIELD(arg0, void **, 0x21C);
+            tbl = arg0->f21C;
             if (idx >= M2C_FIELD(M2C_FIELD(tbl, void **, 0x18), u32 *, 8)) {
                 ent = NULL;
             } else {
@@ -188,12 +209,12 @@ s32 fn_800FD468(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         }
         p = fn_801B3700(arg0, val, 0x4E20, 0);
         M2C_FIELD(arg0, void **, 0x4CC) = p;
-        fn_801B3040(p, M2C_FIELD(M2C_FIELD(arg0, void **, 0x46C), s32 *, 0x90), -1);
+        fn_801B3040(p, M2C_FIELD(arg0->f46C, s32 *, 0x90), -1);
         break;
     case 14:
-        if (M2C_FIELD(arg0, s32 *, 0x4CC) != 0) {
+        if (arg0->f4CC != 0) {
             fn_801B3A84((s32) arg0, 0x4E20);
-            M2C_FIELD(arg0, s32 *, 0x4CC) = 0;
+            arg0->f4CC = 0;
         }
         p = fn_8001787C(0x88);
         if (p != NULL) {
@@ -202,7 +223,7 @@ s32 fn_800FD468(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         return (s32) p;
     case 21:
         if (M2C_FIELD(lbl_8056FF68, s32 *, 0) == 0) {
-            p = M2C_FIELD(arg0, void **, 0x46C);
+            p = arg0->f46C;
             if (p != NULL) {
                 M2C_FIELD(p, u32 *, 0xAC) &= ~0x200;
                 M2C_FIELD(p, s32 *, 0x48) = 1;
@@ -237,7 +258,7 @@ void fn_800FD644(void *arg0, s32 arg1) {
 
     if (arg1 == 0x2C) {
         q = lbl_803BC830;
-        fn_803A11D0(&q.x, &q.x, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x46C) + 0xBC);
+        fn_803A11D0(&q.x, &q.x, M2C_FIELD(((Obj803F9A40 *)arg0)->f4C, s32 *, 0x46C) + 0xBC);
         p = M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4);
         zero = 0;
         M2C_FIELD(p, f32 *, 0xBC) = q.x;

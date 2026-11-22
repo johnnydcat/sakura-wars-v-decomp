@@ -1,0 +1,41 @@
+#ifndef CLS_OBJ803ECDB8_H
+#define CLS_OBJ803ECDB8_H
+#include "cls/Obj803DFE00.h"
+/* Obj803ECDB8: vtable lbl_803ECDB8 (auto/text_800CC838.c); ctor/dtor fn_800CC838, fn_800CC898; alloc size 0x8C; base Obj803DFE00 */
+#define Obj803ECDB8_MEMBERS \
+    Obj803DFE00_MEMBERS \
+    s32 f34; \
+    s32 f38; \
+    s32 f3C; \
+    s32 f40; \
+    s32 f44; \
+    s32 f48; \
+    s32 f4C; \
+    s32 f50; \
+    s32 f54; \
+    s32 f58; \
+    s32 f5C; \
+    s32 f60; \
+    s32 f64; \
+    s32 f68; \
+    s32 f6C; \
+    s32 f70; \
+    s32 f74; \
+    s32 f78; \
+    void *f7C; \
+    void *f80; \
+    u8 f84; \
+    u8 p85[0x3]; \
+    f32 f88; \
+    u8 p8C[0x14]; \
+    f32 fA0; \
+    u8 pA4[0x14]; \
+    void *fB8; \
+    u8 pBC[0xC]; \
+    void *fC8; \
+    u8 pCC[0x18]; \
+    s32 fE4; \
+    u8 pE8[0x8]; \
+    u32 fF0;
+typedef struct Obj803ECDB8 { Obj803ECDB8_MEMBERS } Obj803ECDB8;
+#endif

@@ -1,5 +1,11 @@
 /* Functions from 0x802B02E0 to 0x802B06E4, split off text_802B02DC.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S802B05F0: first parameter of fn_802B05F0 */
+#define S802B05F0_MEMBERS \
+    u8 p0[0x8]; \
+    u32 *f8;
+typedef struct S802B05F0 { S802B05F0_MEMBERS } S802B05F0;
 
 typedef struct {
     s32 unk0;
@@ -143,7 +149,7 @@ s32 entry,file;
 u32 *table;
 s32 offset;
 u32 ptr;
-if((table=M2C_FIELD(arg0,u32**,8))==NULL){
+if((table=((S802B05F0 *)arg0)->f8)==NULL){
 fn_802AFBA0(&reader,arg3);
 offset=fn_802AFC20(&reader,arg1);
 if(offset==0)return 0;

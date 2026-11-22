@@ -1,5 +1,18 @@
 /* Functions from 0x80326340 to 0x8032705C, a part of text_80326340.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* Obj80423E90: vtable lbl_80423E90 (auto/text_80326340.c); ctor/dtor fn_803265A0 */
+#define Obj80423E90_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8; \
+    f32 fC; \
+    void *f10; \
+    s32 f14; \
+    f32 f18; \
+    f32 f1C; \
+    u8 f20;
+typedef struct Obj80423E90 { Obj80423E90_MEMBERS } Obj80423E90;
 
 typedef struct LayoutGroupNode8032 { struct LayoutGroupNode8032 *next, *prev; } LayoutGroupNode8032;
 typedef struct LayoutGroupHead8032 { u32 count; LayoutGroupNode8032 node; } LayoutGroupHead8032;
@@ -180,7 +193,7 @@ void fn_80326560(struct { u8 *vtbl; s32 unk4; void *next; void *prev; s32 unk10;
 
 #pragma cplusplus on
 
-extern "C" void *fn_803265A0(void *arg0, s32 arg1) {
+extern "C" void *fn_803265A0(Obj80423E90 *arg0, s32 arg1) {
     extern void *lbl_80423E90[];
     struct It { void *p; } it, end;
     void *current;
@@ -189,9 +202,9 @@ extern "C" void *fn_803265A0(void *arg0, s32 arg1) {
     DtorObj8032 *first;
     if ((s32)arg0 != 0) {
         M2C_FIELD(arg0,void **,0) = lbl_80423E90;
-        if (M2C_FIELD(arg0,s32 *,0x14) != 0) {
+        if (arg0->f14 != 0) {
             fn_80326230(M2C_FIELD(arg0,void **,0x14), -1);
-            MEMFreeToAllocator(lbl_804E73B8[0], M2C_FIELD(arg0,s32 *,0x14));
+            MEMFreeToAllocator(lbl_804E73B8[0], arg0->f14);
         }
         first = M2C_FIELD(arg0,DtorObj8032 **,0x10);
         if ((s32)first != 0 && M2C_FIELD(first,u8 *,0xD0) == 0) {
@@ -218,7 +231,7 @@ extern "C" void *fn_803265A0(void *arg0, s32 arg1) {
 #pragma cplusplus off
 #pragma global_optimizer on
 
-s32 fn_803266D0(void *arg0, void * __restrict arg1, s32 arg2) {
+s32 fn_803266D0(Obj80423E90 *arg0, void * __restrict arg1, s32 arg2) {
  void *fn_80326E60(u32,void*,Resource80326*);
  void fn_8032A530(u8*,u8*);
  Resource80326 res;
@@ -237,15 +250,15 @@ s32 fn_803266D0(void *arg0, void * __restrict arg1, s32 arg2) {
  tag=*(s32*)block;
  switch(tag){
  case 'lyt1':
- M2C_FIELD(arg0,u8*,0x20)=M2C_FIELD(block,u8*,8)!=0;
- M2C_FIELD(arg0,f32*,0x18)=M2C_FIELD(block,f32*,0xC);
- M2C_FIELD(arg0,f32*,0x1C)=M2C_FIELD(block,f32*,0x10);break;
+ arg0->f20=M2C_FIELD(block,u8*,8)!=0;
+ arg0->f18=M2C_FIELD(block,f32*,0xC);
+ arg0->f1C=M2C_FIELD(block,f32*,0x10);break;
  case 'txl1':res.a=(u32)block;break;
  case 'fnl1':res.b=(u32)block;break;
  case 'mat1':res.c=(u32)block;break;
  case 'wnd1':case 'txt1':case 'pic1':case 'pan1':case 'bnd1':
  node=fn_80326E60(tag,block,&res);
- if(node){if(!M2C_FIELD(arg0,void**,0x10))M2C_FIELD(arg0,void**,0x10)=node;
+ if(node){if(!arg0->f10)arg0->f10=node;
  if(parent)fn_8032A530((u8*)parent,(u8*)node);last=node;}break;
  case 'pas1':parent=last;break;
  case 'pae1':last=parent;parent=M2C_FIELD(parent,void**,0xC);break;
@@ -261,9 +274,9 @@ s32 fn_803266D0(void *arg0, void * __restrict arg1, s32 arg2) {
  M2C_FIELD(arg0,void**,0x14)=p;
  }else if(M2C_FIELD(arg0,void**,0x14)&&depth==1){
  void *allocated;
- node=M2C_FIELD(arg0,void**,0x10);allocated=(void*)MEMAllocFromAllocator(lbl_804E73B8[0],44);
+ node=arg0->f10;allocated=(void*)MEMAllocFromAllocator(lbl_804E73B8[0],44);
  if(allocated){p=allocated;if(p)p=fn_80326070(p,block,node);}else p=0;
- if(p)fn_80326300(M2C_FIELD(arg0,s32*,0x14),(s32)p);
+ if(p)fn_80326300(arg0->f14,(s32)p);
  }break;
  case 'grs1':depth++;break;
  case 'gre1':depth--;break;
@@ -356,7 +369,7 @@ extern "C" void fn_80326C20(void *arg0) {
     }
 }
 
-extern "C" void fn_80326C40(void *arg0, const void *arg1) {
+extern "C" void fn_80326C40(Obj80423E90 *arg0, const void *arg1) {
     extern const f32 lbl_803D8440[];
     extern const f32 lbl_803D8444[];
 
@@ -378,10 +391,10 @@ extern "C" void fn_80326C40(void *arg0, const void *arg1) {
         nh *= k;
         y0 = h * k;
         nw *= k;
-        M2C_FIELD(arg0, f32 *, 8) = x1;
-        M2C_FIELD(arg0, f32 *, 4) = y0;
-        M2C_FIELD(arg0, f32 *, 0) = nw;
-        M2C_FIELD(arg0, f32 *, 0xC) = nh;
+        arg0->f8 = x1;
+        arg0->f4 = y0;
+        arg0->f0 = nw;
+        arg0->fC = nh;
     } else {
         f32 zero;
         f32 w;
@@ -390,10 +403,10 @@ extern "C" void fn_80326C40(void *arg0, const void *arg1) {
         zero = lbl_803D8440[0];
         h = M2C_FIELD(arg1, f32 *, 0x1C);
         w = M2C_FIELD(arg1, f32 *, 0x18);
-        M2C_FIELD(arg0, f32 *, 0) = zero;
-        M2C_FIELD(arg0, f32 *, 4) = zero;
-        M2C_FIELD(arg0, f32 *, 8) = w;
-        M2C_FIELD(arg0, f32 *, 0xC) = h;
+        arg0->f0 = zero;
+        arg0->f4 = zero;
+        arg0->f8 = w;
+        arg0->fC = h;
     }
 }
 

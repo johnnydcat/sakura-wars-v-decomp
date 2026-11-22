@@ -1,5 +1,59 @@
 /* Functions from 0x80293760 to 0x80294920, a part of text_802932CC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S80293AE0: first parameter of fn_80293AE0 */
+#define S80293AE0_MEMBERS \
+    u8 p0[0x4]; \
+    void *f4; \
+    u8 p8[0xC]; \
+    s32 f14; \
+    u8 f18;
+typedef struct S80293AE0 { S80293AE0_MEMBERS } S80293AE0;
+/* S80293C80: first parameter of fn_80293C80, fn_802945E0 */
+#define S80293C80_MEMBERS \
+    u8 p0[0x2C]; \
+    f32 f2C; \
+    f32 f30; \
+    s32 f34; \
+    s32 f38; \
+    f32 f3C; \
+    f32 f40; \
+    s32 f44; \
+    s32 f48; \
+    u8 p4C[0xA8]; \
+    s32 fF4; \
+    s32 fF8; \
+    s32 fFC;
+typedef struct S80293C80 { S80293C80_MEMBERS } S80293C80;
+/* S80294050: first parameter of fn_80294050 */
+#define S80294050_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4;
+typedef struct S80294050 { S80294050_MEMBERS } S80294050;
+/* S80294130: first parameter of fn_80294130 */
+#define S80294130_MEMBERS \
+    s32 f0; \
+    u8 p4[0xF8]; \
+    s32 fFC;
+typedef struct S80294130 { S80294130_MEMBERS } S80294130;
+/* S80294250: first parameter of fn_80294250 */
+#define S80294250_MEMBERS \
+    u8 p0[0x1C]; \
+    f32 f1C; \
+    f32 f20; \
+    s32 f24; \
+    s32 f28;
+typedef struct S80294250 { S80294250_MEMBERS } S80294250;
+/* S802946E0: first parameter of fn_802946E0 */
+#define S802946E0_MEMBERS \
+    u8 p0[0x3C]; \
+    f32 f3C; \
+    f32 f40; \
+    s32 f44; \
+    s32 f48; \
+    s32 f4C; \
+    s32 f50;
+typedef struct S802946E0 { S802946E0_MEMBERS } S802946E0;
 /* ---- data moved from dtk auto units (datagen.py) ---- */
 /* ===== .bss : 0x8048BAA0-0x8048BEB0 (auto/text_80293760.c) ===== */
 u8 lbl_8048BAA0[256] = {0};  /* 0x8048BAA0 size 0x100 */
@@ -192,7 +246,7 @@ M2C_UNK fn_80293A60(s32 arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_80293AE0(void *arg0) {
+void fn_80293AE0(S80293AE0 *arg0) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
@@ -208,10 +262,10 @@ void fn_80293AE0(void *arg0) {
     s32 sp8;
     s32 *p;
 
-    if (M2C_FIELD(arg0, u8 *, 0x18) == 0) {
+    if (arg0->f18 == 0) {
         memset(lbl_8048BAA0, 0, 0x100);
         DCFlushRange(lbl_8048BAA0, 0x100);
-        M2C_FIELD(arg0, void **, 4) = lbl_8048BAA0;
+        arg0->f4 = lbl_8048BAA0;
         p = &sp8;
         *p = OSDisableInterrupts();
         AXGetAuxACallback((u8 *) arg0 + 0xD8, (u8 *) arg0 + 0xE4);
@@ -220,14 +274,14 @@ void fn_80293AE0(void *arg0) {
         AXRegisterAuxACallback(0, 0);
         AXRegisterAuxBCallback(0, 0);
         AXRegisterAuxCCallback(0, 0);
-        M2C_FIELD(arg0, s32 *, 0x14) = fn_8035C5D0((s32) fn_80294320);
+        arg0->f14 = fn_8035C5D0((s32) fn_80294320);
         memset(sBiquadFilterCallbackTable__Q44nw4r3snd6detail9AxManager, 0, 0x200);
         M2C_FIELD(sBiquadFilterCallbackTable__Q44nw4r3snd6detail9AxManager, void **, 4) = &lbl_80570158;
         M2C_FIELD(sBiquadFilterCallbackTable__Q44nw4r3snd6detail9AxManager, void **, 8) = &lbl_8057015C;
         M2C_FIELD(sBiquadFilterCallbackTable__Q44nw4r3snd6detail9AxManager, void **, 0xC) = &lbl_80570160;
         M2C_FIELD(sBiquadFilterCallbackTable__Q44nw4r3snd6detail9AxManager, void **, 0x10) = &lbl_80570164;
         M2C_FIELD(sBiquadFilterCallbackTable__Q44nw4r3snd6detail9AxManager, void **, 0x14) = &lbl_80570168;
-        M2C_FIELD(arg0, u8 *, 0x18) = 1;
+        arg0->f18 = 1;
         if (p != NULL) {
             OSRestoreInterrupts(*p);
         }
@@ -244,7 +298,7 @@ f32 fn_80293C10(const u8 *arg0) {
 }
 
 void fn_80293C80(void *arg0){
-void fn_802945E0(void*,s32);void *fn_802AF000(void);M2C_UNK fn_802AF640(void*,s32);
+void fn_802945E0(S80293C80 *,s32);void *fn_802AF000(void);M2C_UNK fn_802AF640(void*,s32);
 void fn_8035BE80(u16);void fn_8035BEA0(u16);void fn_8035BEB0(u16);void fn_8035BEC0(u16);
 
 f32 scale=32768.0f,lo=0.0f,hi=1.0f;
@@ -271,19 +325,19 @@ switch(i){case 0:fn_8035BEA0((u16)volume);break;case 1:fn_8035BEB0((u16)volume);
 if(!FadeDone80293C80((Fade80294480 *)((u8 *)arg0+28))){AdvanceFade80293C80((Fade80294480 *)((u8 *)arg0+28));fn_802AF640(fn_802AF000(),8);}
 if(!FadeDone80293C80((Fade80294480 *)((u8 *)arg0+60))){AdvanceFade80293C80((Fade80294480 *)((u8 *)arg0+60));}
 if(!FadeDone80293C80((Fade80294480 *)((u8 *)arg0+44))){AdvanceFade80293C80((Fade80294480 *)((u8 *)arg0+44));}
-max=M2C_FIELD(arg0,s32*,52);cur=M2C_FIELD(arg0,s32*,56);
-if(cur>=max)w=M2C_FIELD(arg0,f32*,48);
-else w=M2C_FIELD(arg0,f32*,44)+(f32)cur*(M2C_FIELD(arg0,f32*,48)-M2C_FIELD(arg0,f32*,44))/(f32)max;
-max=M2C_FIELD(arg0,s32*,68);cur=M2C_FIELD(arg0,s32*,72);
-if(cur>=max)v=M2C_FIELD(arg0,f32*,64);
-else v=M2C_FIELD(arg0,f32*,60)+(f32)cur*(M2C_FIELD(arg0,f32*,64)-M2C_FIELD(arg0,f32*,60))/(f32)max;
+max=((S80293C80 *)arg0)->f34;cur=((S80293C80 *)arg0)->f38;
+if(cur>=max)w=((S80293C80 *)arg0)->f30;
+else w=((S80293C80 *)arg0)->f2C+(f32)cur*(((S80293C80 *)arg0)->f30-((S80293C80 *)arg0)->f2C)/(f32)max;
+max=((S80293C80 *)arg0)->f44;cur=((S80293C80 *)arg0)->f48;
+if(cur>=max)v=((S80293C80 *)arg0)->f40;
+else v=((S80293C80 *)arg0)->f3C+(f32)cur*(((S80293C80 *)arg0)->f40-((S80293C80 *)arg0)->f3C)/(f32)max;
 v=w*v;
 w=ClampFade80293C80(v);
 fn_8035BE80((u16)(32768.0f*w));
 }
 
-s32 fn_80294050(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 4);
+s32 fn_80294050(S80294050 *arg0) {
+    return arg0->f4;
 }
 
 void fn_80294060(s32 arg0, s32 *arg1, s32 arg2) {
@@ -311,12 +365,12 @@ void fn_802940D0(s32 arg0, s32 arg1) {
     OSRestoreInterrupts(temp_r31);
 }
 
-void fn_80294130(void *arg0,s32 arg1) {
+void fn_80294130(S80294130 *arg0,s32 arg1) {
 s32 OSDisableInterrupts(); M2C_UNK OSRestoreInterrupts(s32);
 void fn_8035BE40(s32); void *fn_802AF000(void); M2C_UNK fn_802AF640(void *,s32);
 s32 irq; void *node; void *end; char *list; s32 i;
-if(M2C_FIELD(arg0,s32 *,0)!=arg1){
-irq=OSDisableInterrupts(); M2C_FIELD(arg0,s32 *,0)=arg1;
+if(arg0->f0!=arg1){
+irq=OSDisableInterrupts(); arg0->f0=arg1;
 switch(arg1){case 0: fn_8035BE40(0); break; case 1: fn_8035BE40(1); break; case 2: fn_8035BE40(2); break; case 3: fn_8035BE40(0); break;}
 fn_802AF640(fn_802AF000(),0x10);
 list=(char *)arg0+0xB4;
@@ -324,7 +378,7 @@ for(i=0;i<3;i++,list+=12){
 node=M2C_FIELD(list,void **,4); end=list+4;
 while(node!=end){ ListObj802945_mode((char *)node-4); node=M2C_FIELD(node,void **,0); }
 }
-if(arg1==2) M2C_FIELD(arg0,s32 *,0xFC)=0;
+if(arg1==2) arg0->fFC=0;
 OSRestoreInterrupts(irq);
 }
 }
@@ -340,10 +394,10 @@ void fn_80294250(void *arg0, s32 arg1, f32 arg2) {
     if (arg2 < 0.0f) {
         arg2 = 0.0f;
     }
-    M2C_FIELD(arg0, f32 *, 0x1C) = fn_80293C10(arg0);
-    M2C_FIELD(arg0, f32 *, 0x20) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x24) = (arg1 + 2) / 3;
-    M2C_FIELD(arg0, s32 *, 0x28) = 0;
+    ((S80294250 *)arg0)->f1C = fn_80293C10(arg0);
+    ((S80294250 *)arg0)->f20 = arg2;
+    ((S80294250 *)arg0)->f24 = (arg1 + 2) / 3;
+    ((S80294250 *)arg0)->f28 = 0;
     if (arg1 == 0) {
         fn_802AF640(fn_802AF000(), 8);
     }
@@ -367,7 +421,7 @@ M2C_FIELD(p,void (**)(void *),0x14)(p);
 
 void fn_80294480(void *arg0,s32 arg1,s32 arg2) {
 
-void fn_802945E0(void *,s32);
+void fn_802945E0(S80293C80 *,s32);
 Fade80294480 *p;
 f32 v;
 if(arg2==0) {
@@ -387,8 +441,8 @@ p->start=v; p->end=0.0f; p->max=(arg2+2)/3; p->cur=0;
 }
 }
 
-void fn_802945E0(void *arg0, s32 arg1);
-void fn_802945E0(void *arg0, s32 arg1) {
+void fn_802945E0(S80293C80 *arg0, s32 arg1);
+void fn_802945E0(S80293C80 *arg0, s32 arg1) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
     void fn_802B18E0(void *);
@@ -414,15 +468,15 @@ void fn_802945E0(void *arg0, s32 arg1) {
     switch (arg1) {
     case 0:
         AXRegisterAuxACallback(0, 0);
-        M2C_FIELD(arg0, s32 *, 0xF4) = 0;
+        arg0->fF4 = 0;
         break;
     case 1:
         AXRegisterAuxBCallback(0, 0);
-        M2C_FIELD(arg0, s32 *, 0xF8) = 0;
+        arg0->fF8 = 0;
         break;
     case 2:
         AXRegisterAuxCCallback(0, 0);
-        M2C_FIELD(arg0, s32 *, 0xFC) = 0;
+        arg0->fFC = 0;
         break;
     }
     OSRestoreInterrupts(irq);
@@ -432,13 +486,13 @@ void fn_802946E0(void *arg0) {
     s32 fn_802D3430(s32);
     void fn_802947B0(void);
 
-    if (M2C_FIELD(arg0, s32 *, 0x4C) == 0) {
-        M2C_FIELD(arg0, f32 *, 0x3C) = fn_lerpCurrent3C(arg0);
-        M2C_FIELD(arg0, f32 *, 0x40) = 0.0f;
-        M2C_FIELD(arg0, s32 *, 0x44) = 3;
-        M2C_FIELD(arg0, s32 *, 0x48) = 0;
-        M2C_FIELD(arg0, s32 *, 0x50) = -1;
-        M2C_FIELD(arg0, s32 *, 0x4C) = fn_802D3430((s32)fn_802947B0);
+    if (((S802946E0 *)arg0)->f4C == 0) {
+        ((S802946E0 *)arg0)->f3C = fn_lerpCurrent3C(arg0);
+        ((S802946E0 *)arg0)->f40 = 0.0f;
+        ((S802946E0 *)arg0)->f44 = 3;
+        ((S802946E0 *)arg0)->f48 = 0;
+        ((S802946E0 *)arg0)->f50 = -1;
+        ((S802946E0 *)arg0)->f4C = fn_802D3430((s32)fn_802947B0);
     }
 }
 

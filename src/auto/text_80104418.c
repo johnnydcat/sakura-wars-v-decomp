@@ -1,5 +1,13 @@
 /* Functions from 0x80104418 to 0x801045C4, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* Obj803FA8C0: vtable lbl_803FA8C0 (auto/text_80104418.c) */
+#define Obj803FA8C0_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4; \
+    u8 p8[0x464]; \
+    void *f46C;
+typedef struct Obj803FA8C0 { Obj803FA8C0_MEMBERS } Obj803FA8C0;
 
 extern void *lbl_803FA8C0[];
 
@@ -11,7 +19,7 @@ void fn_800F0470(s32 arg0);
 void fn_800F0478(s32 arg0);
 s32 fn_800F054C(void);
 s32 fn_800F0554(void);
-s32 fn_8010445C(void *arg0, s32 arg1);
+s32 fn_8010445C(Obj803FA8C0 *arg0, s32 arg1);
 s32 fn_801044D4(void *arg0, s32 arg1);
 void fn_8010454C(s32 arg0, s32 arg1);
 M2C_UNK fn_801A47CC(s32);
@@ -105,15 +113,15 @@ void *fn_80104418(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" s32 fn_8010445C(void *arg0, s32 arg1) {
+extern "C" s32 fn_8010445C(Obj803FA8C0 *arg0, s32 arg1) {
     void *temp_r3;
 
-    if (M2C_FIELD(arg0, s32 *, 4) & 0x40000000) {
+    if (arg0->f4 & 0x40000000) {
         return 0;
     }
     switch (arg1) {
     case 9:
-        temp_r3 = M2C_FIELD(arg0, void **, 0x46C);
+        temp_r3 = arg0->f46C;
         M2C_FIELD(temp_r3, s32 *, 0xB0) &= 0xF7FFFFFF;
         break;
     case 14:

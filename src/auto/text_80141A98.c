@@ -1,5 +1,33 @@
 /* Functions from 0x80141A98 to 0x80141EB0, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj804071F8.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S_SelValue8013AC4C_80141A98: first parameter of SelValue8013AC4C */
+#define S_SelValue8013AC4C_80141A98_MEMBERS \
+    u8 p0[0x21C]; \
+    void *f21C;
+typedef struct S_SelValue8013AC4C_80141A98 { S_SelValue8013AC4C_80141A98_MEMBERS } S_SelValue8013AC4C_80141A98;
+/* S80141B3C: first parameter of fn_80141BE0 */
+#define S80141B3C_MEMBERS \
+    u8 p0[0x1C]; \
+    s32 f1C; \
+    s32 f20; \
+    s32 f24; \
+    u8 p28[0xC]; \
+    f32 f34; \
+    f32 f38; \
+    s32 f3C; \
+    s32 f40; \
+    s32 f44; \
+    s32 f48; \
+    f32 f4C; \
+    s32 f50; \
+    s32 f54; \
+    s32 f58; \
+    u32 f5C; \
+    f32 f60; \
+    u16 f64;
+typedef struct S80141B3C { S80141B3C_MEMBERS } S80141B3C;
 #pragma readonly_strings on
 #pragma pool_strings on
 
@@ -54,14 +82,14 @@ f32 fn_800B4758(s32);
 M2C_UNK fn_801CE010(void *, void *);
 M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
 }
-static inline s32 SelValue8013AC4C(void *owner, s32 id, s32 variant) {
+static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_80141A98 *owner, s32 id, s32 variant) {
     void *entry;
     u32 index;
     void *table;
 
-    if (M2C_FIELD(owner, void **, 0x21C) == NULL) return 0;
+    if (owner->f21C == NULL) return 0;
     index = fn_801B2D10(owner, id);
-    table = M2C_FIELD(owner, void **, 0x21C);
+    table = owner->f21C;
     if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) entry = NULL;
     else entry = (u8 *)M2C_FIELD(table, void **, 0x1C) + index * 12;
     if (entry == NULL) return 0;
@@ -98,14 +126,14 @@ extern "C" void fn_8013AC4C(void *arg0);
 
 #pragma cplusplus off
 
-void *fn_80141A98(void *arg0) {
+void *fn_80141A98(Obj80401190 *arg0) {
     M2C_UNK fn_801CD6E4(void *);
 
     fn_801CD6E4(arg0);
     M2C_FIELD(arg0, u8 **, 0x10) = ((u8 *)lbl_80401190);
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x20) = 0;
-    M2C_FIELD(arg0, s32 *, 0x24) = 0;
+    arg0->f1C = 0;
+    arg0->f20 = 0;
+    arg0->f24 = 0;
     return arg0;
 }
 
@@ -142,7 +170,7 @@ s32 fn_80141B3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 #pragma cplusplus on
 #pragma global_optimizer off
 typedef union { u64 v; struct { s32 hi, lo; } i; } Pos64_80141BE0;
-extern "C" s32 fn_80141BE0(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+extern "C" s32 fn_80141BE0(S80141B3C *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     typedef s32 (*Fn99C)(void *);
     u64 fn_803AD5E0(void *, s32);
     s32 fn_801CD7AC(void *);
@@ -168,30 +196,30 @@ extern "C" s32 fn_80141BE0(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4,
     } else {
         value = M2C_FIELD(arg2, s32 *, 0x1C) + idx * 2;
     }
-    M2C_FIELD(arg0, s32 *, 0x1C) = value;
+    arg0->f1C = value;
     idx = fn_801CD8C4(arg0, arg4, fn_801CD7AC(arg0));
     if (idx >= M2C_FIELD(arg2, u32 *, 0x28)) {
         value = 0;
     } else {
         value = M2C_FIELD(arg2, s32 *, 0x24) + (idx << 5);
     }
-    M2C_FIELD(arg0, s32 *, 0x20) = value;
+    arg0->f20 = value;
     idx = fn_801CD8C4(arg0, arg5, fn_801CD7AC(arg0));
     if (idx >= M2C_FIELD(arg2, u32 *, 0x30)) {
         value = 0;
     } else {
         value = M2C_FIELD(arg2, s32 *, 0x2C) + (idx * 8);
     }
-    M2C_FIELD(arg0, s32 *, 0x24) = value;
-    M2C_FIELD(arg0, f32 *, 0x60) = fn_801CD9C0(arg0);
-    M2C_FIELD(arg0, u16 *, 0x64) = ((Fn99C) fn_801CD99C)(arg0);
-    M2C_FIELD(arg0, u32 *, 0x5C) = 0;
+    arg0->f24 = value;
+    arg0->f60 = fn_801CD9C0(arg0);
+    arg0->f64 = ((Fn99C) fn_801CD99C)(arg0);
+    arg0->f5C = 0;
     w3.v = fn_803AD5E0((u8 *) arg0 + 0x14, 0);
     M2C_FIELD(arg0, Pos64_80141BE0 *, 0x14).i.lo = w3.i.lo;
     M2C_FIELD(arg0, Pos64_80141BE0 *, 0x14).i.hi = w3.i.hi;
-    M2C_FIELD(arg0, u32 *, 0x5C) |= ((Fn99C) fn_801CD99C)(arg0) ? 1 : 0;
-    M2C_FIELD(arg0, u32 *, 0x5C) |= ((Fn99C) fn_801CD99C)(arg0) ? 2 : 0;
-    M2C_FIELD(arg0, u32 *, 0x5C) |= ((Fn99C) fn_801CD99C)(arg0) ? 4 : 0;
+    arg0->f5C |= ((Fn99C) fn_801CD99C)(arg0) ? 1 : 0;
+    arg0->f5C |= ((Fn99C) fn_801CD99C)(arg0) ? 2 : 0;
+    arg0->f5C |= ((Fn99C) fn_801CD99C)(arg0) ? 4 : 0;
     w4.v = fn_803AD5E0((u8 *) arg0 + 0x14, 0);
     M2C_FIELD(arg0, Pos64_80141BE0 *, 0x14).i.hi = w4.i.hi;
     M2C_FIELD(arg0, Pos64_80141BE0 *, 0x14).i.lo = w4.i.lo;
@@ -201,19 +229,19 @@ extern "C" s32 fn_80141BE0(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4,
     w5.v = fn_803AD5E0((u8 *) arg0 + 0x14, 0);
     M2C_FIELD(arg0, Pos64_80141BE0 *, 0x14).i.lo = w5.i.lo;
     M2C_FIELD(arg0, Pos64_80141BE0 *, 0x14).i.hi = w5.i.hi;
-    M2C_FIELD(arg0, f32 *, 0x34) = fn_801CD9C0(arg0);
-    M2C_FIELD(arg0, f32 *, 0x38) = fn_801CD9C0(arg0);
-    M2C_FIELD(arg0, s32 *, 0x3C) = ((Fn99C) fn_801CD99C)(arg0);
+    arg0->f34 = fn_801CD9C0(arg0);
+    arg0->f38 = fn_801CD9C0(arg0);
+    arg0->f3C = ((Fn99C) fn_801CD99C)(arg0);
     w6.v = fn_803AD5E0((u8 *) arg0 + 0x14, 0);
     M2C_FIELD(arg0, Pos64_80141BE0 *, 0x14).i.lo = w6.i.lo;
     M2C_FIELD(arg0, Pos64_80141BE0 *, 0x14).i.hi = w6.i.hi;
-    M2C_FIELD(arg0, s32 *, 0x40) = ((Fn99C) fn_801CD99C)(arg0);
-    M2C_FIELD(arg0, s32 *, 0x44) = ((Fn99C) fn_801CD99C)(arg0);
-    M2C_FIELD(arg0, s32 *, 0x48) = ((Fn99C) fn_801CD99C)(arg0);
-    M2C_FIELD(arg0, f32 *, 0x4C) = fn_801CD9C0(arg0);
-    M2C_FIELD(arg0, s32 *, 0x50) = ((Fn99C) fn_801CD99C)(arg0);
-    M2C_FIELD(arg0, s32 *, 0x54) = ((Fn99C) fn_801CD99C)(arg0);
-    M2C_FIELD(arg0, s32 *, 0x58) = ((Fn99C) fn_801CD99C)(arg0);
+    arg0->f40 = ((Fn99C) fn_801CD99C)(arg0);
+    arg0->f44 = ((Fn99C) fn_801CD99C)(arg0);
+    arg0->f48 = ((Fn99C) fn_801CD99C)(arg0);
+    arg0->f4C = fn_801CD9C0(arg0);
+    arg0->f50 = ((Fn99C) fn_801CD99C)(arg0);
+    arg0->f54 = ((Fn99C) fn_801CD99C)(arg0);
+    arg0->f58 = ((Fn99C) fn_801CD99C)(arg0);
     fn_8000ECA8("[SLG][AINF] Load AI information completed.", "[Error}[SLG][AINF] return fail: Create");
     return 1;
 }

@@ -1,5 +1,41 @@
 /* Functions from 0x80303100 to 0x80303998, split off text_80303100.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S___DSP_add_task: first parameter of __DSP_add_task */
+#define S___DSP_add_task_MEMBERS \
+    u32 f0; \
+    u8 p4[0x34]; \
+    void *f38; \
+    void *f3C;
+typedef struct S___DSP_add_task { S___DSP_add_task_MEMBERS } S___DSP_add_task;
+/* S80302F40: first parameter of fn_803036E0, fn_80303870 */
+#define S80302F40_MEMBERS \
+    u8 p0[0x4]; \
+    u32 f4; \
+    u8 p8[0x4]; \
+    u32 fC; \
+    u32 f10; \
+    u32 f14; \
+    u8 p18[0x4]; \
+    u32 f1C; \
+    u8 p20[0x4]; \
+    u16 f24; \
+    u8 p26[0x12]; \
+    void *f38; \
+    void *f3C;
+typedef struct S80302F40 { S80302F40_MEMBERS } S80302F40;
+/* S80303530: first parameter of fn_80303530 */
+#define S80303530_MEMBERS \
+    u32 f0; \
+    u8 p4[0x4]; \
+    u32 f8; \
+    u8 pC[0xC]; \
+    u32 f18; \
+    u32 f1C; \
+    u32 f20; \
+    u8 p24[0x14]; \
+    void *f38;
+typedef struct S80303530 { S80303530_MEMBERS } S80303530;
 #define lbl_80570474 __DSP_curr_task
 #define lbl_80570470 __DSP_first_task
 #define lbl_8057046C __DSP_last_task
@@ -58,7 +94,7 @@ void __DSP_debug_printf(s32 arg0, ...);
 void fn_80303100(s32 interrupt, void *arg1) {
     M2C_UNK OSClearContext(void *);
     M2C_UNK OSSetCurrentContext(void *);
-    void fn_80303530(void *,void *);
+    void fn_80303530(S80303530 *,void *);
     void fn_80303910(DSPTask *);
     extern void *lbl_80570474;
     extern void *lbl_80570464;
@@ -236,10 +272,10 @@ block_44:
     OSClearContext(&sp8);
     OSSetCurrentContext(arg1);
 }
-void fn_80303530(void *arg0, void *arg1) {
-if(arg0) {DSPSendMailToDSP(M2C_FIELD(arg0,u32*,24)); while(DSPCheckMailToDSP()!=0){}
-DSPSendMailToDSP(M2C_FIELD(arg0,u32*,28)); while(DSPCheckMailToDSP()!=0){}
-DSPSendMailToDSP(M2C_FIELD(arg0,u32*,32)); while(DSPCheckMailToDSP()!=0){}} else {DSPSendMailToDSP(0); while(DSPCheckMailToDSP()!=0){}
+void fn_80303530(S80303530 *arg0, void *arg1) {
+if(arg0) {DSPSendMailToDSP(arg0->f18); while(DSPCheckMailToDSP()!=0){}
+DSPSendMailToDSP(arg0->f1C); while(DSPCheckMailToDSP()!=0){}
+DSPSendMailToDSP(arg0->f20); while(DSPCheckMailToDSP()!=0){}} else {DSPSendMailToDSP(0); while(DSPCheckMailToDSP()!=0){}
 DSPSendMailToDSP(0); while(DSPCheckMailToDSP()!=0){}
 DSPSendMailToDSP(0); while(DSPCheckMailToDSP()!=0){}}
 DSPSendMailToDSP(M2C_FIELD(arg1,u32*,12)); while(DSPCheckMailToDSP()!=0){}
@@ -252,7 +288,7 @@ DSPSendMailToDSP(M2C_FIELD(arg1,u32*,28)); while(DSPCheckMailToDSP()!=0){}
 DSPSendMailToDSP(M2C_FIELD(arg1,u32*,32)); while(DSPCheckMailToDSP()!=0){}}
 }
 
-void fn_803036E0(void *arg0) {
+void fn_803036E0(S80302F40 *arg0) {
     volatile u32 mail;
 
     while (!DSPCheckMailFromDSP()) {
@@ -261,19 +297,19 @@ void fn_803036E0(void *arg0) {
     DSPSendMailToDSP(0x80F3A001);
     while (DSPCheckMailToDSP() != 0) {
     }
-    DSPSendMailToDSP(M2C_FIELD(arg0, u32 *, 0xC));
+    DSPSendMailToDSP(arg0->fC);
     while (DSPCheckMailToDSP() != 0) {
     }
     DSPSendMailToDSP(0x80F3C002);
     while (DSPCheckMailToDSP() != 0) {
     }
-    DSPSendMailToDSP((u16) M2C_FIELD(arg0, u32 *, 0x14));
+    DSPSendMailToDSP((u16) arg0->f14);
     while (DSPCheckMailToDSP() != 0) {
     }
     DSPSendMailToDSP(0x80F3A002);
     while (DSPCheckMailToDSP() != 0) {
     }
-    DSPSendMailToDSP(M2C_FIELD(arg0, u32 *, 0x10));
+    DSPSendMailToDSP(arg0->f10);
     while (DSPCheckMailToDSP() != 0) {
     }
     DSPSendMailToDSP(0x80F3B002);
@@ -285,17 +321,17 @@ void fn_803036E0(void *arg0) {
     DSPSendMailToDSP(0x80F3D001);
     while (DSPCheckMailToDSP() != 0) {
     }
-    DSPSendMailToDSP(M2C_FIELD(arg0, u16 *, 0x24));
+    DSPSendMailToDSP(arg0->f24);
     while (DSPCheckMailToDSP() != 0) {
     }
     __DSP_debug_printf((s32) "DSP is booting task: 0x%08X\n", arg0);
-    __DSP_debug_printf((s32) "__DSP_boot_task()  : IRAM MMEM ADDR: 0x%08X\n", M2C_FIELD(arg0, u32 *, 0xC));
-    __DSP_debug_printf((s32) "__DSP_boot_task()  : IRAM DSP ADDR : 0x%08X\n", M2C_FIELD(arg0, u32 *, 0x14));
-    __DSP_debug_printf((s32) "__DSP_boot_task()  : IRAM LENGTH   : 0x%08X\n", M2C_FIELD(arg0, u32 *, 0x10));
-    __DSP_debug_printf((s32) "__DSP_boot_task()  : DRAM MMEM ADDR: 0x%08X\n", M2C_FIELD(arg0, u32 *, 0x1C));
-    __DSP_debug_printf((s32) "__DSP_boot_task()  : Start Vector  : 0x%08X\n", M2C_FIELD(arg0, u16 *, 0x24));
+    __DSP_debug_printf((s32) "__DSP_boot_task()  : IRAM MMEM ADDR: 0x%08X\n", arg0->fC);
+    __DSP_debug_printf((s32) "__DSP_boot_task()  : IRAM DSP ADDR : 0x%08X\n", arg0->f14);
+    __DSP_debug_printf((s32) "__DSP_boot_task()  : IRAM LENGTH   : 0x%08X\n", arg0->f10);
+    __DSP_debug_printf((s32) "__DSP_boot_task()  : DRAM MMEM ADDR: 0x%08X\n", arg0->f1C);
+    __DSP_debug_printf((s32) "__DSP_boot_task()  : Start Vector  : 0x%08X\n", arg0->f24);
 }
-void fn_80303870(void *arg0) {
+void fn_80303870(S80302F40 *arg0) {
     extern void *lbl_8057046C;
     extern void *lbl_80570470;
     extern void *lbl_80570474;
@@ -305,19 +341,19 @@ void fn_80303870(void *arg0) {
         lbl_80570474 = arg0;
         lbl_8057046C = arg0;
         lbl_80570470 = arg0;
-        M2C_FIELD(arg0, void **, 0x3C) = NULL;
-        M2C_FIELD(arg0, void **, 0x38) = NULL;
+        arg0->f3C = NULL;
+        arg0->f38 = NULL;
         return;
     }
     while (var_r5 != NULL) {
-        if (M2C_FIELD(arg0, u32 *, 4) < M2C_FIELD(var_r5, u32 *, 4)) {
-            M2C_FIELD(arg0, void **, 0x3C) = M2C_FIELD(var_r5, void **, 0x3C);
+        if (arg0->f4 < M2C_FIELD(var_r5, u32 *, 4)) {
+            arg0->f3C = M2C_FIELD(var_r5, void **, 0x3C);
             M2C_FIELD(var_r5, void **, 0x3C) = arg0;
-            M2C_FIELD(arg0, void **, 0x38) = var_r5;
-            if (M2C_FIELD(arg0, void **, 0x3C) == NULL) {
+            arg0->f38 = var_r5;
+            if (arg0->f3C == NULL) {
                 lbl_80570470 = arg0;
             } else {
-                M2C_FIELD(M2C_FIELD(arg0, void **, 0x3C), void **, 0x38) = arg0;
+                M2C_FIELD(arg0->f3C, void **, 0x38) = arg0;
             }
             break;
         }
@@ -325,24 +361,24 @@ void fn_80303870(void *arg0) {
     }
     if (var_r5 == NULL) {
         M2C_FIELD(lbl_8057046C, void **, 0x38) = arg0;
-        M2C_FIELD(arg0, void **, 0x38) = NULL;
-        M2C_FIELD(arg0, void **, 0x3C) = lbl_8057046C;
+        arg0->f38 = NULL;
+        arg0->f3C = lbl_8057046C;
         lbl_8057046C = arg0;
     }
 }
 
 /* __DSP_add_task: dead-stripped from the game, but its debug string is in the file's .data */
-void __DSP_add_task(void *task) {
+void __DSP_add_task(S___DSP_add_task *task) {
     if (lbl_8057046C == NULL) {
         lbl_80570470 = lbl_8057046C = lbl_80570474 = task;
-        M2C_FIELD(task, void **, 0x38) = M2C_FIELD(task, void **, 0x3C) = NULL;
+        task->f38 = task->f3C = NULL;
     } else {
         M2C_FIELD(lbl_8057046C, void **, 0x38) = task;
-        M2C_FIELD(task, void **, 0x38) = NULL;
-        M2C_FIELD(task, void **, 0x3C) = lbl_8057046C;
+        task->f38 = NULL;
+        task->f3C = lbl_8057046C;
         lbl_8057046C = task;
     }
-    M2C_FIELD(task, u32 *, 0) = 0;
+    task->f0 = 0;
     __DSP_debug_printf((s32) "__DSP_add_task() : Added task    : 0x%08X\n", task);
 }
 

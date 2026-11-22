@@ -1,5 +1,22 @@
 /* Functions from 0x801E40BC to 0x801E4380, a part of text_801E234C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/S801E40BC.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S801E417C: first parameter of fn_801E417C */
+#define S801E417C_MEMBERS \
+    void *f0; \
+    void *f4;
+typedef struct S801E417C { S801E417C_MEMBERS } S801E417C;
+/* S801E4214: first parameter of fn_801E4214 */
+#define S801E4214_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4;
+typedef struct S801E4214 { S801E4214_MEMBERS } S801E4214;
+/* S801E4294: first parameter of fn_801E4294 */
+#define S801E4294_MEMBERS \
+    s32 f0; \
+    s32 f4;
+typedef struct S801E4294 { S801E4294_MEMBERS } S801E4294;
 
 #pragma cplusplus on
 struct VChild {
@@ -22,7 +39,7 @@ extern "C" M2C_UNK fn_8000D810(void *);
 
 #pragma cplusplus off
 
-void *fn_801E40BC(void *arg0, s32 arg1) {
+void *fn_801E40BC(S801E40BC *arg0, s32 arg1) {
     void *fn_8000D760(s32);
     void fn_80354900(u64);
     void fn_8035F18C(s32);
@@ -35,34 +52,34 @@ void *fn_801E40BC(void *arg0, s32 arg1) {
     if (obj != NULL) {
         obj = fn_8035F4FC(obj, arg1);
     }
-    M2C_FIELD(arg0, void **, 0) = obj;
-    while (M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32 *, 0x90) != 0) {
+    arg0->f0 = obj;
+    while (M2C_FIELD(arg0->f0, s32 *, 0x90) != 0) {
         fn_80354900(*(u32 *) 0x800000F8 / 4 / 1000000);
     }
     obj = fn_8000D760(0x150);
     if (obj != NULL) {
-        obj = fn_8036A7EC(obj, M2C_FIELD(arg0, void **, 0));
+        obj = fn_8036A7EC(obj, arg0->f0);
     }
-    M2C_FIELD(arg0, void **, 4) = obj;
+    arg0->f4 = obj;
     fn_8035F18C(1);
     fn_8035F19C(9.99999975e-06f);
     return arg0;
 }
 
 #pragma cplusplus on
-extern "C" void *fn_801E417C(void *arg0, s32 arg1) {
+extern "C" void *fn_801E417C(S801E417C *arg0, s32 arg1) {
     VChild *child;
 
     if (arg0 != NULL) {
         child = M2C_FIELD(arg0, VChild **, 4);
         if (child != NULL) {
             child->v3();
-            M2C_FIELD(arg0, void **, 4) = NULL;
+            arg0->f4 = NULL;
         }
         child = M2C_FIELD(arg0, VChild **, 0);
         if (child != NULL) {
             child->v3();
-            M2C_FIELD(arg0, void **, 0) = NULL;
+            arg0->f0 = NULL;
         }
         if (arg1 > 0) {
             fn_8000D810(arg0);
@@ -76,7 +93,7 @@ void *fn_8000D760(s32);
 
 /* ---- functions from auto/text_801E4214.c (same original file: merged) ---- */
 
-void fn_801E4214(void *arg0) {
+void fn_801E4214(S801E4214 *arg0) {
     M2C_UNK fn_8000FB90(s32);
     M2C_UNK fn_8000FC28();
     M2C_UNK fn_8000FC40();
@@ -100,13 +117,13 @@ void fn_801E4214(void *arg0) {
     v[3] = 0;
     *(f32 *) &v[1] = 1.0f;
     fn_8039E338(temp_r3, temp_r3, v);
-    fn_8036B730(M2C_FIELD(arg0, s32 *, 4));
+    fn_8036B730(arg0->f4);
     fn_80362968(lbl_805709A0);
     fn_8000FC40();
 }
 
-s32 fn_801E4294(void *arg0) {
-    if (((s32) M2C_FIELD(arg0, s32 *, 0) != 0) && ((s32) M2C_FIELD(arg0, s32 *, 4) != 0)) {
+s32 fn_801E4294(S801E4294 *arg0) {
+    if (((s32) arg0->f0 != 0) && ((s32) arg0->f4 != 0)) {
         return 1;
     }
     return 0;

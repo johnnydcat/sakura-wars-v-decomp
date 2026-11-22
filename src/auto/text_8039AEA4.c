@@ -1,5 +1,21 @@
 /* Functions from 0x8039AEA4 to 0x8039B950, a part of text_8039AA1C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/S8038F81C.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S8039AFEC: first parameter of fn_8039AFEC */
+#define S8039AFEC_MEMBERS \
+    u8 p0[0x4]; \
+    u32 f4; \
+    u32 f8; \
+    u16 fC;
+typedef struct S8039AFEC { S8039AFEC_MEMBERS } S8039AFEC;
+/* S8039B0F0: first parameter of fn_8039B0F0 */
+#define S8039B0F0_MEMBERS \
+    u8 p0[0x4]; \
+    u32 f4; \
+    u32 f8; \
+    u16 fC;
+typedef struct S8039B0F0 { S8039B0F0_MEMBERS } S8039B0F0;
 
 extern s32 lbl_8056E020[];
 extern u8 lbl_8056E4A0[];
@@ -58,16 +74,16 @@ void fn_8039AFEC(u8 *arg0, s32 arg1) {
     u32 *q;
     u32 c;
 
-    if (!(M2C_FIELD(arg0, u16 *, 0xC) & 0x100)) {
-        a = M2C_FIELD(arg0, u32 *, 4);
-        b = M2C_FIELD(arg0, u32 *, 8);
+    if (!(((S8039AFEC *)arg0)->fC & 0x100)) {
+        a = ((S8039AFEC *)arg0)->f4;
+        b = ((S8039AFEC *)arg0)->f8;
         p = (u8 *) (((a >> 24) | ((a >> 8) & 0xFF00) | ((a << 24) | ((a << 8) & 0xFF0000))) + (u32) arg0
                     + ((b >> 24) | ((b >> 8) & 0xFF00) | ((b << 24) | ((b << 8) & 0xFF0000))));
         if (p != NULL && fn_8039B1D0((s32 *) p) == 0x504F4630) {
             q = (u32 *) fn_8039B1D8(p);
             c = *q;
             fn_8039AEA4(arg0, (u8 *) (q + 1), ((c >> 24) | ((c >> 8) & 0xFF00) | ((c << 24) | ((c << 8) & 0xFF0000))) - 4, 0, arg1);
-            M2C_FIELD(arg0, u16 *, 0xC) |= 0x100;
+            ((S8039AFEC *)arg0)->fC |= 0x100;
         } else {
             fn_80382D68(2, 0x1D);
         }
@@ -77,7 +93,7 @@ void fn_8039AFEC(u8 *arg0, s32 arg1) {
 }
 
 
-void fn_8039B0F0(void *arg0, s64 arg1, s32 arg2) {
+void fn_8039B0F0(S8039B0F0 *arg0, s64 arg1, s32 arg2) {
     void fn_80382D68(s32, s32);
     void fn_8039AEA4(void *, u8 *, s32, s64, s32);
     s32 fn_8039B1D0(s32 *);
@@ -87,9 +103,9 @@ void fn_8039B0F0(void *arg0, s64 arg1, s32 arg2) {
     u8 *p;
     s32 *q;
 
-    if (M2C_FIELD(arg0, u16 *, 0xC) & 0x100) {
-        a = M2C_FIELD(arg0, u32 *, 4);
-        b = M2C_FIELD(arg0, u32 *, 8);
+    if (arg0->fC & 0x100) {
+        a = arg0->f4;
+        b = arg0->f8;
         p = (u8 *) (((a >> 24) | ((a >> 8) & 0xFF00) | ((a << 24) | ((a << 8) & 0xFF0000))) + (u32) arg0
                     + ((b >> 24) | ((b >> 8) & 0xFF00) | ((b << 24) | ((b << 8) & 0xFF0000))));
         if (p != NULL && fn_8039B1D0((s32 *) p) == 0x504F4630) {

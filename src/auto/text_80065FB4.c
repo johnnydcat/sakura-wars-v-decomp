@@ -1,5 +1,6 @@
 /* Functions from 0x80065FB4 to 0x8006633C, a part of text_80064BD8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj803E71D0.h"
 
 extern const u8 lbl_803B7E90[];
 extern void fn_803ABC60();
@@ -107,14 +108,14 @@ void fn_800641FC(void *arg0);
 
 void * fn_80064FA0(void *arg0,void *arg1,s32 arg2,const u8 *arg3,const u8 *arg4,s32 arg5,f32 farg0,f32 farg1,f32 farg2,f32 farg3);
 
-void *fn_80065FB4(void *arg0) {
+void *fn_80065FB4(Obj803E7410 *arg0) {
 void *fn_8001787C(s32);
 void *fn_80064FA0(void *,void *,s32,const u8 *,const u8 *,s32,f32,f32,f32,f32);
 
 void *p;
 s32 a1, a2, a3;
 fn_800636FC(arg0, a1, a2, a3);
-M2C_FIELD(arg0,void **,0x10)=lbl_803E7410;
+arg0->f10=lbl_803E7410;
 M2C_FIELD(arg0,u32 *,0)=0x43424447;
 p=fn_8001787C(0xF0);
 if(p!=NULL) p=fn_80064FA0(p,arg0,-10000,lbl_803B7E90,lbl_803B7E90+2,0,0.0f,1.0f,0.0f,0.00999999978f);
@@ -124,18 +125,18 @@ if(p!=NULL) p=fn_80064FA0(p,arg0,-9999,lbl_803B7E90+8,lbl_803B7E90+2,0,0.0f,1.0f
 M2C_FIELD(arg0,void **,0xF8)=p;
 p=fn_8001787C(0xF0);
 if(p!=NULL) p=fn_80064FA0(p,arg0,-9998,lbl_803B7E90+10,lbl_803B7E90+2,0,0.0f,1.0f,0.0f,0.00999999978f);
-M2C_FIELD(arg0,void **,0xFC)=p;
+arg0->fFC=p;
 p=fn_8001787C(0xF0);
 if(p!=NULL) p=fn_80064FA0(p,arg0,-9997,lbl_803B7E90+12,lbl_803B7E90+2,0,0.0f,1.0f,0.0f,0.00999999978f);
 M2C_FIELD(arg0,void **,0x100)=p;
 return arg0;
 }
 
-void fn_80066108(void *arg0) {
+void fn_80066108(Obj803E7410 *arg0) {
     M2C_UNK fn_8006614C(void *);
 
     fn_80063770(arg0);
-    if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), void **, 8) == arg0) {
+    if (M2C_FIELD(arg0->f38, void **, 8) == arg0) {
         fn_8006614C(arg0);
     }
 }

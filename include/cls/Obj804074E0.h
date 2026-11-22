@@ -1,0 +1,31 @@
+#ifndef CLS_OBJ804074E0_H
+#define CLS_OBJ804074E0_H
+/* Obj804074E0: vtable lbl_804074E0 (auto/text_801D0128.c) */
+#define Obj804074E0_MEMBERS \
+    u8 p0[0x4]; \
+    u32 f4; \
+    u8 p8[0x2C]; \
+    s32 f34; \
+    s32 f38; \
+    f32 f3C; \
+    s32 f40; \
+    s32 f44; \
+    s32 f48; \
+    s8 *f4C; \
+    u8 p50[0x8]; \
+    s32 f58; \
+    u8 p5C[0x48]; \
+    u32 fA4; \
+    f32 fA8; \
+    f32 fAC; \
+    u32 fB0; \
+    f32 fB4; \
+    u8 pB8[0x4]; \
+    f32 fBC; \
+    f32 fC0; \
+    f32 fC4; \
+    f32 fC8; \
+    void *fCC; \
+    void *fD0;
+typedef struct Obj804074E0 { Obj804074E0_MEMBERS } Obj804074E0;
+#endif

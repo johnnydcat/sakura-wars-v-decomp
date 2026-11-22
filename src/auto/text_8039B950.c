@@ -1,5 +1,34 @@
 /* Functions from 0x8039B950 to 0x8039C770, a part of text_8039B950.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S8039BFA8: first parameter of fn_8039BFA8 */
+#define S8039BFA8_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8; \
+    f32 fC;
+typedef struct S8039BFA8 { S8039BFA8_MEMBERS } S8039BFA8;
+/* S8039BFD8: first parameter of fn_8039BFD8 */
+#define S8039BFD8_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8; \
+    f32 fC;
+typedef struct S8039BFD8 { S8039BFD8_MEMBERS } S8039BFD8;
+/* S8039C008: first parameter of fn_8039C008 */
+#define S8039C008_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8; \
+    f32 fC;
+typedef struct S8039C008 { S8039C008_MEMBERS } S8039C008;
+/* S8039C038: first parameter of fn_8039C038 */
+#define S8039C038_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8; \
+    f32 fC;
+typedef struct S8039C038 { S8039C038_MEMBERS } S8039C038;
 
 extern s32 lbl_8056E020[];
 extern u8 lbl_8056E4A0[];
@@ -301,40 +330,40 @@ void fn_8039BFA0(void) {
 void fn_8039BFA8(const void *arg0) {
     extern u8 lbl_8056E5B8[720];
 
-    M2C_FIELD(lbl_8056E5B8, f32 *, 0x0) = M2C_FIELD(arg0, f32 *, 0x0);
-    M2C_FIELD(lbl_8056E5B8, f32 *, 0x4) = M2C_FIELD(arg0, f32 *, 0x4);
-    M2C_FIELD(lbl_8056E5B8, f32 *, 0x8) = M2C_FIELD(arg0, f32 *, 0x8);
-    M2C_FIELD(lbl_8056E5B8, f32 *, 0xC) = M2C_FIELD(arg0, f32 *, 0xC);
+    M2C_FIELD(lbl_8056E5B8, f32 *, 0x0) = ((S8039BFA8 *)arg0)->f0;
+    M2C_FIELD(lbl_8056E5B8, f32 *, 0x4) = ((S8039BFA8 *)arg0)->f4;
+    M2C_FIELD(lbl_8056E5B8, f32 *, 0x8) = ((S8039BFA8 *)arg0)->f8;
+    M2C_FIELD(lbl_8056E5B8, f32 *, 0xC) = ((S8039BFA8 *)arg0)->fC;
     fn_8039B2D0(8);
 }
 
 void fn_8039BFD8(const void *arg0) {
     extern u8 lbl_8056E5B8[720];
 
-    M2C_FIELD(lbl_8056E5B8, f32 *, 0x20) = M2C_FIELD(arg0, f32 *, 0x0);
-    M2C_FIELD(lbl_8056E5B8, f32 *, 0x24) = M2C_FIELD(arg0, f32 *, 0x4);
-    M2C_FIELD(lbl_8056E5B8, f32 *, 0x28) = M2C_FIELD(arg0, f32 *, 0x8);
-    M2C_FIELD(lbl_8056E5B8, f32 *, 0x2C) = M2C_FIELD(arg0, f32 *, 0xC);
+    M2C_FIELD(lbl_8056E5B8, f32 *, 0x20) = ((S8039BFD8 *)arg0)->f0;
+    M2C_FIELD(lbl_8056E5B8, f32 *, 0x24) = ((S8039BFD8 *)arg0)->f4;
+    M2C_FIELD(lbl_8056E5B8, f32 *, 0x28) = ((S8039BFD8 *)arg0)->f8;
+    M2C_FIELD(lbl_8056E5B8, f32 *, 0x2C) = ((S8039BFD8 *)arg0)->fC;
     fn_8039B2D0(8);
 }
 
 void fn_8039C008(const void *arg0) {
     extern u8 lbl_8056E5B8[720];
 
-    M2C_FIELD(lbl_8056E5B8, f32 *, 0x80) = M2C_FIELD(arg0, f32 *, 0x0);
-    M2C_FIELD(lbl_8056E5B8, f32 *, 0x84) = M2C_FIELD(arg0, f32 *, 0x4);
-    M2C_FIELD(lbl_8056E5B8, f32 *, 0x88) = M2C_FIELD(arg0, f32 *, 0x8);
-    M2C_FIELD(lbl_8056E5B8, f32 *, 0x8C) = M2C_FIELD(arg0, f32 *, 0xC);
+    M2C_FIELD(lbl_8056E5B8, f32 *, 0x80) = ((S8039C008 *)arg0)->f0;
+    M2C_FIELD(lbl_8056E5B8, f32 *, 0x84) = ((S8039C008 *)arg0)->f4;
+    M2C_FIELD(lbl_8056E5B8, f32 *, 0x88) = ((S8039C008 *)arg0)->f8;
+    M2C_FIELD(lbl_8056E5B8, f32 *, 0x8C) = ((S8039C008 *)arg0)->fC;
     fn_8039B2D0(8);
 }
 
 void fn_8039C038(const void *arg0) {
     extern u8 lbl_8056E5B8[720];
 
-    M2C_FIELD(lbl_8056E5B8, f32 *, 0xA0) = M2C_FIELD(arg0, f32 *, 0x0);
-    M2C_FIELD(lbl_8056E5B8, f32 *, 0xA4) = M2C_FIELD(arg0, f32 *, 0x4);
-    M2C_FIELD(lbl_8056E5B8, f32 *, 0xA8) = M2C_FIELD(arg0, f32 *, 0x8);
-    M2C_FIELD(lbl_8056E5B8, f32 *, 0xAC) = M2C_FIELD(arg0, f32 *, 0xC);
+    M2C_FIELD(lbl_8056E5B8, f32 *, 0xA0) = ((S8039C038 *)arg0)->f0;
+    M2C_FIELD(lbl_8056E5B8, f32 *, 0xA4) = ((S8039C038 *)arg0)->f4;
+    M2C_FIELD(lbl_8056E5B8, f32 *, 0xA8) = ((S8039C038 *)arg0)->f8;
+    M2C_FIELD(lbl_8056E5B8, f32 *, 0xAC) = ((S8039C038 *)arg0)->fC;
     fn_8039B2D0(8);
 }
 

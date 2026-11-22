@@ -1,5 +1,14 @@
 /* Functions from 0x800F0BA0 to 0x800F0E94, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* Obj803F7E18: vtable lbl_803F7E18 (auto/text_800F0BA0.c) */
+#define Obj803F7E18_MEMBERS \
+    u8 p0[0x4C]; \
+    void *f4C;
+typedef struct Obj803F7E18 { Obj803F7E18_MEMBERS } Obj803F7E18;
+/* Obj803F7E78: vtable lbl_803F7E78 (auto/text_800F0BA0.c) */
+#define Obj803F7E78_MEMBERS
+typedef struct Obj803F7E78 { u8 unused; } Obj803F7E78;
 
 extern void *lbl_803F7E18[];
 extern void *lbl_803F7E78[];
@@ -140,7 +149,7 @@ void fn_800F0CA8(void *arg0, s32 arg1) {
     s32 type;
     void *p;
 
-    obj = M2C_FIELD(arg0, void **, 0x4C);
+    obj = ((Obj803F7E18 *)arg0)->f4C;
     type = M2C_FIELD(obj, s32 *, 0x94);
     if (type == 0x66) {
         if (arg1 != 0x2E) goto out;

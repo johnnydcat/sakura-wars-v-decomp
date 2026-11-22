@@ -1,6 +1,13 @@
 /* Functions from 0x802B1990 to 0x802B22F0, a part of text_802B1800.c cut where an original source file begins (its data is first in its sections). */
 #pragma ipa file
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* Obj80415F90: vtable lbl_80415F90 (auto/text_802B1990.c) */
+#define Obj80415F90_MEMBERS
+typedef struct Obj80415F90 { u8 unused; } Obj80415F90;
+/* Obj80415FA4: vtable lbl_80415FA4 (auto/text_802B1990.c) */
+#define Obj80415FA4_MEMBERS
+typedef struct Obj80415FA4 { u8 unused; } Obj80415FA4;
 /* nw4r::math::FSelect, as in the ogws decomp's math_arithmetic.h (CC0): fsel as inline asm, no rounding after it */
 
 /* nw4r::ut::TagProcessorBase<T>::CalcRect (as in the ss decomp, CC0): writer = TextWriterBase<T>, ctx = PrintContext<T> */

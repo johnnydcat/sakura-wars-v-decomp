@@ -1,5 +1,50 @@
 /* Functions from 0x802A8310 to 0x802A8C94, split off text_802A7B18.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S_StreamHeaderValid_802A8310: first parameter of StreamHeaderValid */
+#define S_StreamHeaderValid_802A8310_MEMBERS \
+    u32 f0; \
+    u8 p4[0x2]; \
+    u16 f6;
+typedef struct S_StreamHeaderValid_802A8310 { S_StreamHeaderValid_802A8310_MEMBERS } S_StreamHeaderValid_802A8310;
+/* S802A8310: first parameter of fn_802A8310 */
+#define S802A8310_MEMBERS \
+    s32 f0; \
+    s32 f4;
+typedef struct S802A8310 { S802A8310_MEMBERS } S802A8310;
+/* S802A8320: first parameter of fn_802A8320 */
+#define S802A8320_MEMBERS \
+    u8 p0[0x4]; \
+    void *f4;
+typedef struct S802A8320 { S802A8320_MEMBERS } S802A8320;
+/* S802A8430: first parameter of fn_802A8430 */
+#define S802A8430_MEMBERS \
+    u8 p0[0x4]; \
+    u8 *f4;
+typedef struct S802A8430 { S802A8430_MEMBERS } S802A8430;
+/* S802A86F0: first parameter of fn_802A86F0 */
+#define S802A86F0_MEMBERS \
+    void *f0; \
+    void *f4; \
+    void *f8;
+typedef struct S802A86F0 { S802A86F0_MEMBERS } S802A86F0;
+/* S802A88C0: first parameter of fn_802A88C0 */
+#define S802A88C0_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4; \
+    void *f8;
+typedef struct S802A88C0 { S802A88C0_MEMBERS } S802A88C0;
+/* S802A8990: first parameter of fn_802A8990 */
+#define S802A8990_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4; \
+    char *f8;
+typedef struct S802A8990 { S802A8990_MEMBERS } S802A8990;
+/* S802A8AE0: first parameter of fn_802A8AE0 */
+#define S802A8AE0_MEMBERS \
+    u8 p0[0x4]; \
+    void *f4;
+typedef struct S802A8AE0 { S802A8AE0_MEMBERS } S802A8AE0;
 #pragma cplusplus on
 extern "C" const f32 lbl_80575170;
 
@@ -28,9 +73,9 @@ virtual void seek(s32,s32);
 #pragma cplusplus reset
 
 static inline s32 StreamHeaderValid(void *p) {
-    if (M2C_FIELD(p,u32*,0) != 0x5253544D) return 0;
-    if (M2C_FIELD(p,u16*,6) < 0x100) return 0;
-    return M2C_FIELD(p,u16*,6) <= 0x100;
+    if (((S_StreamHeaderValid_802A8310 *)p)->f0 != 0x5253544D) return 0;
+    if (((S_StreamHeaderValid_802A8310 *)p)->f6 < 0x100) return 0;
+    return ((S_StreamHeaderValid_802A8310 *)p)->f6 <= 0x100;
 }
 
 u8 *fn_802AFB70(u8, s32, void *);
@@ -78,14 +123,14 @@ void AxCallbackFunc__Q44nw4r3snd6detail11SoundThreadFv(void);
 
 void FrameProcess__Q44nw4r3snd6detail11SoundThreadFv(void *arg0);
 
-void fn_802A8310(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+void fn_802A8310(S802A8310 *arg0) {
+    arg0->f0 = 0;
+    arg0->f4 = 0;
 }
 
 s32 fn_802A8320(const void *arg0, void *arg1) {
 u8 *fn_802AFB70(u8, s32, void *);
-u8 *q = (u8*)M2C_FIELD(arg0, void **, 4) + 8;
+u8 *q = (u8*)((S802A8320 *)arg0)->f4 + 8;
 u8 *r = fn_802AFB70(q[0], M2C_FIELD(q,s32*,4), q);
 s32 type;
 switch (r[0]) {
@@ -115,14 +160,14 @@ return 1;
 
 s32 fn_802A8430(const void *arg0,void *arg1,s32 arg2){
 u8 *fn_802AFB70(u8,s32,void*);
-u8 *base=M2C_FIELD(arg0,u8**,4);
+u8 *base=((S802A8430 *)arg0)->f4;
 u8 *p=fn_802AFB70(base[0x10],M2C_FIELD(base,s32*,0x14),base+8);
 s32 count,i;
 if(arg2>=p[0])return 0;
 switch(p[1]){
 case 0:
 p+=arg2*8;
-p=fn_802AFB70(p[4],M2C_FIELD(p,s32*,8),M2C_FIELD(arg0,u8**,4)+8);
+p=fn_802AFB70(p[4],M2C_FIELD(p,s32*,8),((S802A8430 *)arg0)->f4+8);
 if(!p)return 0;
 M2C_FIELD(arg1,u8*,0)=127;M2C_FIELD(arg1,u8*,1)=64;
 count=p[0];
@@ -132,7 +177,7 @@ for(i=0;i<count;i++){u8 *dst=(u8*)arg1+i;u8 *src=p+i;dst[8]=src[1];}
 break;
 case 1:
 p+=arg2*8;
-p=fn_802AFB70(p[4],M2C_FIELD(p,s32*,8),M2C_FIELD(arg0,u8**,4)+8);
+p=fn_802AFB70(p[4],M2C_FIELD(p,s32*,8),((S802A8430 *)arg0)->f4+8);
 if(!p)return 0;
 M2C_FIELD(arg1,u8*,0)=p[0];M2C_FIELD(arg1,u8*,1)=p[1];
 count=p[8];
@@ -144,44 +189,44 @@ break;
 return 1;
 #pragma cplusplus on
 }
-extern "C" s32 fn_802A86F0(void *arg0, void *arg1, u32 arg2) {
+extern "C" s32 fn_802A86F0(S802A86F0 *arg0, void *arg1, u32 arg2) {
 u8 buffer[0x60];
 void *header;
 void *stream;
 u32 size;
 u32 actual;
 void *data;
-stream=M2C_FIELD(arg0,void**,0);
+stream=arg0->f0;
 ((StreamReader*)stream)->seek(0,0);
 header=(void*)(((u32)buffer+31)&~31);
-stream=M2C_FIELD(arg0,void**,0);
+stream=arg0->f0;
 if(((StreamReader*)stream)->read(header,0x40)!=0x40) return 0;
 if(!StreamHeaderValid(header)) return 0;
 if(M2C_FIELD(header,u32*,0x18)>arg2) return 0;
 size=M2C_FIELD(header,u32*,0x10)+M2C_FIELD(header,u32*,0x14);
-stream=M2C_FIELD(arg0,void**,0);
+stream=arg0->f0;
 ((StreamReader*)stream)->seek(0,0);
-stream=M2C_FIELD(arg0,void**,0);
+stream=arg0->f0;
 actual=((StreamReader*)stream)->read(arg1,size);
 if(actual!=size) return 0;
 if(StreamHeaderValid(arg1)){
-M2C_FIELD(arg0,void**,4)=arg1;
+arg0->f4=arg1;
 data=(void*)(M2C_FIELD(arg1,u32*,0x10)+(u32)arg1);
-M2C_FIELD(arg0,void**,8)=data;
+arg0->f8=data;
 data=(u8*)data+8;
 fn_802AFB70(*(u8*)data,M2C_FIELD(data,s32*,4),data);
 }
 return 1;
 }
 #pragma cplusplus reset
-s32 fn_802A88C0(void *arg0) {
+s32 fn_802A88C0(S802A88C0 *arg0) {
     u8 *fn_802AFB70(u8, s32, void *);
     void *temp_r4;
 
-    if (M2C_FIELD(arg0, s32 *, 4) == 0) {
+    if (arg0->f4 == 0) {
         return 0;
     }
-    temp_r4 = M2C_FIELD(arg0, void **, 8);
+    temp_r4 = arg0->f8;
     return *fn_802AFB70(M2C_FIELD(temp_r4, u8 *, 0x18), M2C_FIELD(temp_r4, s32 *, 0x1C), (char *) temp_r4 + 8);
 }
 
@@ -237,14 +282,14 @@ s32 fn_802A8990(const void *arg0, void *arg1, u16 *arg2, s32 arg3) {
     return 1;
 }
 #pragma cplusplus on
-extern "C" s32 fn_802A8AE0(void *arg0, u16 *arg1, u16 *arg2, s32 arg3, s32 arg4) {
+extern "C" s32 fn_802A8AE0(S802A8AE0 *arg0, u16 *arg1, u16 *arg2, s32 arg3, s32 arg4) {
     u16 buf[16] __attribute__((aligned(32)));
     void *p;
     BOOL ok;
     s32 base;
     s32 i;
 
-    p = M2C_FIELD(arg0, void **, 4);
+    p = arg0->f4;
     ok = p != NULL;
     if (!ok) {
         return 0;

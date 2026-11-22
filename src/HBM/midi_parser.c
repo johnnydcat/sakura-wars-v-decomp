@@ -1,5 +1,17 @@
 /* Functions from 0x8033AC50 to 0x8033B550 (Home Button Menu), found by decomp-toolkit. */
 #include "common.h"
+#include "cls/S8033B3E0.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S8033AF20: first parameter of fn_8033AF20 */
+#define S8033AF20_MEMBERS \
+    u8 p0[0xA]; \
+    s16 fA;
+typedef struct S8033AF20 { S8033AF20_MEMBERS } S8033AF20;
+/* S8033B530: first parameter of fn_8033B530 */
+#define S8033B530_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4;
+typedef struct S8033B530 { S8033B530_MEMBERS } S8033B530;
 
 typedef struct MidiSequence { u8 pad[10]; s16 division; s32 tracks, done; } MidiSequence;
 typedef struct MidiTrack { MidiSequence *sequence; u8 *start,*end,*cursor; u8 status,pad11[3]; f32 tempo; u32 unk18,tick; u32 unk20,active; } MidiTrack;
@@ -109,7 +121,7 @@ M2C_FIELD(track,void **,0)=arg0;
 M2C_FIELD(track,u8 **,4)=cursor;
 M2C_FIELD(track,u8 **,8)=cursor+size;
 M2C_FIELD(track,u8 **,12)=cursor;
-M2C_FIELD(track,s32 *,0x18)=__cvt_fp2unsigned(65536.0f*(96.0f/(16000.0f/(f32)M2C_FIELD(arg0,s16 *,10))));
+M2C_FIELD(track,s32 *,0x18)=__cvt_fp2unsigned(65536.0f*(96.0f/(16000.0f/(f32)((S8033AF20 *)arg0)->fA)));
 cursor+=size;
 M2C_FIELD(track,s32 *,0x24)=0;
 } else {cursor+=size;goto next_chunk;}
@@ -224,10 +236,10 @@ void fn_8033B3E0(void *arg0,s32 arg1) {
 s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(M2C_UNK); void fn_80339980(void *,u8 *);
 u8 message[3]; s32 channel; s32 irq; s32 level; s32 value; void *track; u16 count; u8 byte; u8 *p; s32 i;
 if((u32)(arg1-1)>1) { if(arg1!=0 && (u32)arg1!=3) goto done; else goto stop; } else {
-if(M2C_FIELD(arg0,s32 *,4)==0) {
+if(((S8033B3E0 *)arg0)->f4==0) {
 irq=OSDisableInterrupts();
 track=(char *)arg0+0x241C; i=0;
-while(i<(count=M2C_FIELD(arg0,u16 *,8))) {
+while(i<(count=((S8033B3E0 *)arg0)->f8)) {
 p=M2C_FIELD(track,u8 **,4); M2C_FIELD(track,u8 **,12)=p;
 M2C_FIELD(track,s32 *,0x1C)=M2C_FIELD(track,s32 *,0x18);
 byte=*p; value=byte&0x7F;
@@ -242,10 +254,10 @@ M2C_FIELD(track,s32 *,0x20)=value<<16;
 M2C_FIELD(track,s32 *,0x24)=1;
 track=(char *)track+0x28; i++;
 }
-M2C_FIELD(arg0,s32 *,12)=count;
+((S8033B3E0 *)arg0)->fC=count;
 OSRestoreInterrupts(irq);
 }
-M2C_FIELD(arg0,s32 *,0x10)=0;
+((S8033B3E0 *)arg0)->f10=0;
 goto done;
 }
 stop:
@@ -258,11 +270,11 @@ OSRestoreInterrupts(level);
 channel++;
 } while(channel<16);
 done:
-M2C_FIELD(arg0,s32 *,4)=arg1;
+((S8033B3E0 *)arg0)->f4=arg1;
 }
 
-s32 fn_8033B530(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 4);
+s32 fn_8033B530(S8033B530 *arg0) {
+    return arg0->f4;
 }
 
 void fn_8033B540(void *arg0, s32 arg1) {

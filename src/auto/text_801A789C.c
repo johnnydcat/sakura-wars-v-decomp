@@ -4,6 +4,40 @@
 typedef void Ret801C8D28;
 
 #include "ActorSpawnVt.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S_Actor_SetPosFrom_801A789C: first parameter of Actor_SetPosFrom */
+#define S_Actor_SetPosFrom_801A789C_MEMBERS \
+    u8 p0[0xA4]; \
+    u32 fA4; \
+    u8 pA8[0x8]; \
+    u32 fB0; \
+    u8 pB4[0x38]; \
+    s32 fEC; \
+    s32 fF0; \
+    s32 fF4; \
+    s32 fF8;
+typedef struct S_Actor_SetPosFrom_801A789C { S_Actor_SetPosFrom_801A789C_MEMBERS } S_Actor_SetPosFrom_801A789C;
+/* S_Actor_SetRotFrom_801A789C: first parameter of Actor_SetRotFrom */
+#define S_Actor_SetRotFrom_801A789C_MEMBERS \
+    u8 p0[0xA4]; \
+    u32 fA4; \
+    u8 pA8[0x8]; \
+    u32 fB0; \
+    u8 pB4[0x8]; \
+    f32 fBC; \
+    f32 fC0; \
+    f32 fC4; \
+    f32 fC8;
+typedef struct S_Actor_SetRotFrom_801A789C { S_Actor_SetRotFrom_801A789C_MEMBERS } S_Actor_SetRotFrom_801A789C;
+/* S801A7D74: first parameter of fn_801A7D74 */
+#define S801A7D74_MEMBERS \
+    u8 p0[0x94]; \
+    s32 f94; \
+    u8 p98[0x320]; \
+    s32 f3B8; \
+    u8 p3BC[0x98]; \
+    u32 f454;
+typedef struct S801A7D74 { S801A7D74_MEMBERS } S801A7D74;
 
 s32 fn_8019F284(void *, s32);
 
@@ -153,21 +187,21 @@ extern "C" { static inline void Actor_v18(void *p, s32 arg) { ((ActorVt *) p)->v
 extern "C" { static inline s32 Actor_v39(void *p) { return ((ActorVt *) p)->v39(); } }
 extern "C" { static inline s32 Actor_v36(void *p) { return ((ActorVt *) p)->v36(); } }
 
-extern "C" { static inline void Actor_SetRotFrom(void *actor, const void *src) {
-    M2C_FIELD(actor, f32 *, 0xBC) = M2C_FIELD(src, f32 *, 0);
-    M2C_FIELD(actor, f32 *, 0xC0) = M2C_FIELD(src, f32 *, 4);
-    M2C_FIELD(actor, f32 *, 0xC4) = M2C_FIELD(src, f32 *, 8);
-    M2C_FIELD(actor, f32 *, 0xC8) = M2C_FIELD(src, f32 *, 0xC);
-    M2C_FIELD(actor, u32 *, 0xA4) |= 0x02000000;
-    M2C_FIELD(actor, u32 *, 0xB0) |= 0x40;
+extern "C" { static inline void Actor_SetRotFrom(S_Actor_SetRotFrom_801A789C *actor, const void *src) {
+    actor->fBC = M2C_FIELD(src, f32 *, 0);
+    actor->fC0 = M2C_FIELD(src, f32 *, 4);
+    actor->fC4 = M2C_FIELD(src, f32 *, 8);
+    actor->fC8 = M2C_FIELD(src, f32 *, 0xC);
+    actor->fA4 |= 0x02000000;
+    actor->fB0 |= 0x40;
 }
-static inline void Actor_SetPosFrom(void *actor, const void *src) {
-    M2C_FIELD(actor, s32 *, 0xEC) = M2C_FIELD(src, s32 *, 0);
-    M2C_FIELD(actor, s32 *, 0xF0) = M2C_FIELD(src, s32 *, 4);
-    M2C_FIELD(actor, s32 *, 0xF4) = M2C_FIELD(src, s32 *, 8);
-    M2C_FIELD(actor, s32 *, 0xF8) = M2C_FIELD(src, s32 *, 0xC);
-    M2C_FIELD(actor, u32 *, 0xA4) |= 0x02000000;
-    M2C_FIELD(actor, u32 *, 0xB0) |= 0x40;
+static inline void Actor_SetPosFrom(S_Actor_SetPosFrom_801A789C *actor, const void *src) {
+    actor->fEC = M2C_FIELD(src, s32 *, 0);
+    actor->fF0 = M2C_FIELD(src, s32 *, 4);
+    actor->fF4 = M2C_FIELD(src, s32 *, 8);
+    actor->fF8 = M2C_FIELD(src, s32 *, 0xC);
+    actor->fA4 |= 0x02000000;
+    actor->fB0 |= 0x40;
 } }
 struct FrameActor : ActorVt {
     u8 pad14[0x7A - 0x14];
@@ -444,21 +478,21 @@ extern "C" s32 fn_801A7C78(void *arg0) {
 }
 #pragma cplusplus reset
 
-s32 fn_801A7D74(void *arg0, void *arg1) {
+s32 fn_801A7D74(S801A7D74 *arg0, void *arg1) {
     s32 temp_r6;
     s32 temp_r0;
     s32 temp_r0_2;
     s32 temp_r3;
 
-    temp_r6 = M2C_FIELD(arg0, s32 *, 0x94);
+    temp_r6 = arg0->f94;
     temp_r0 = M2C_FIELD(arg1, s32 *, 0x94);
-    if (M2C_FIELD(arg0, u32 *, 0x454) == M2C_FIELD(arg1, u32 *, 0x454)) {
+    if (arg0->f454 == M2C_FIELD(arg1, u32 *, 0x454)) {
         return 1;
     }
     if (temp_r0 == 0x7D0 || temp_r0 == 0x7D1 || temp_r6 == 0x7D0 || temp_r6 == 0x7D1 || temp_r6 == 0x7D4 || temp_r6 == 0x1B65) {
         return 1;
     }
-    temp_r0_2 = M2C_FIELD(arg0, s32 *, 0x3B8);
+    temp_r0_2 = arg0->f3B8;
     if (temp_r0_2 == 2) {
         temp_r3 = fn_8019F8C0((u8 *) arg0 + 0x34);
         if (temp_r3 == 4 || temp_r3 == 0x12) {

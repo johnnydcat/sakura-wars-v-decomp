@@ -1,5 +1,67 @@
 /* Functions from 0x8031B6F0 to 0x8031C150, a part of text_8031A2A0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj80423CD8.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S8031BC70: first parameter of fn_8031BC70 */
+#define S8031BC70_MEMBERS \
+    s32 f0; \
+    s32 f4; \
+    s32 f8; \
+    u8 pC[0x8]; \
+    s32 f14; \
+    s32 f18; \
+    s32 f1C; \
+    u8 p20[0x48]; \
+    s32 f68; \
+    s32 f6C; \
+    s32 f70; \
+    s32 f74; \
+    s32 f78; \
+    u8 p7C[0x12]; \
+    u8 f8E; \
+    u8 f8F; \
+    u8 f90; \
+    u8 p91[0x6]; \
+    u8 f97; \
+    u8 p98[0x20]; \
+    s32 fB8; \
+    u8 pBC[0x17C]; \
+    s32 f238; \
+    u8 p23C[0x14]; \
+    s32 f250; \
+    u8 p254[0x200]; \
+    s32 f454; \
+    s32 f458; \
+    s32 f45C; \
+    u8 f460; \
+    u8 f461; \
+    u8 f462; \
+    u8 f463; \
+    u8 p464[0x1B4]; \
+    s32 f618;
+typedef struct S8031BC70 { S8031BC70_MEMBERS } S8031BC70;
+/* S8031BD80: first parameter of fn_8031BD80 */
+#define S8031BD80_MEMBERS \
+    u8 p0[0x4]; \
+    void *f4; \
+    u8 p8[0x8]; \
+    s32 f10; \
+    u8 p14[0x80]; \
+    u8 f94; \
+    u8 p95[0x1B]; \
+    void *fB0; \
+    void *fB4; \
+    u8 pB8[0x154]; \
+    s32 f20C; \
+    u8 p210[0x28]; \
+    void *f238; \
+    u8 p23C[0x10]; \
+    void *f24C; \
+    void *f250; \
+    void *f254; \
+    u8 p258[0x64]; \
+    void *f2BC;
+typedef struct S8031BD80 { S8031BD80_MEMBERS } S8031BD80;
 /* HBMBase.cpp's data (the file continues in the NonMatching text_8031C150) */
 u8 lbl_804E7358[0x10];            /* the MEMAllocator */
 M2C_UNK lbl_804E7368[2];
@@ -424,39 +486,39 @@ void fn_8031BAB0(void) {
 #pragma push
 #pragma opt_strength_reduction off
 
-void *fn_8031BC70(void *arg0, s32 arg1) {
+void *fn_8031BC70(S8031BC70 *arg0, s32 arg1) {
     void fn_80325FB0(void *);
     M2C_UNK OSCreateAlarm(void *);
     void OSInitMutex(void *);
     s32 offset;
     s32 i;
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x238) = 0;
-    M2C_FIELD(arg0, s32 *, 0x250) = 0;
+    arg0->f4 = arg1;
+    arg0->f8 = 0;
+    arg0->f238 = 0;
+    arg0->f250 = 0;
     fn_80325FB0((u8 *)arg0 + 0x258);
-    M2C_FIELD(arg0, s32 *, 0x454) = 0;
-    M2C_FIELD(arg0, s32 *, 0x458) = 30;
-    M2C_FIELD(arg0, s32 *, 0x45c) = 0;
-    M2C_FIELD(arg0, u8 *, 0x461) = 0;
-    M2C_FIELD(arg0, u8 *, 0x462) = 0;
-    M2C_FIELD(arg0, u8 *, 0x463) = 0;
-    M2C_FIELD(arg0, u8 *, 0x460) = 1;
-    M2C_FIELD(arg0, s32 *, 0x618) = 1;
-    M2C_FIELD(arg0, s32 *, 0x14) = 2;
-    M2C_FIELD(arg0, s32 *, 0xb8) = -1;
-    M2C_FIELD(arg0, s32 *, 0x18) = -1;
-    M2C_FIELD(arg0, s32 *, 0x1c) = 0;
-    M2C_FIELD(arg0, s32 *, 0x0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x68) = 0;
-    M2C_FIELD(arg0, u8 *, 0x8e) = 0;
-    M2C_FIELD(arg0, s32 *, 0x6c) = 0;
-    M2C_FIELD(arg0, s32 *, 0x70) = 0;
-    M2C_FIELD(arg0, s32 *, 0x74) = 0;
-    M2C_FIELD(arg0, s32 *, 0x78) = 0;
-    M2C_FIELD(arg0, u8 *, 0x8f) = 0;
-    M2C_FIELD(arg0, u8 *, 0x90) = 0;
-    M2C_FIELD(arg0, u8 *, 0x97) = 0;
+    arg0->f454 = 0;
+    arg0->f458 = 30;
+    arg0->f45C = 0;
+    arg0->f461 = 0;
+    arg0->f462 = 0;
+    arg0->f463 = 0;
+    arg0->f460 = 1;
+    arg0->f618 = 1;
+    arg0->f14 = 2;
+    arg0->fB8 = -1;
+    arg0->f18 = -1;
+    arg0->f1C = 0;
+    arg0->f0 = 0;
+    arg0->f68 = 0;
+    arg0->f8E = 0;
+    arg0->f6C = 0;
+    arg0->f70 = 0;
+    arg0->f74 = 0;
+    arg0->f78 = 0;
+    arg0->f8F = 0;
+    arg0->f90 = 0;
+    arg0->f97 = 0;
     i = 0;
     offset = 0;
     do {
@@ -470,18 +532,18 @@ void *fn_8031BC70(void *arg0, s32 arg1) {
     return arg0;
 }
 
-M2C_UNK fn_8031BD80(void *arg0, s32 arg1) {
+M2C_UNK fn_8031BD80(S8031BD80 *arg0, s32 arg1) {
     M2C_UNK OSCancelAlarm(void *);
     M2C_UNK fn_80326030(void *, s32);
     M2C_UNK fn_8000D810(void *);
 
     if (arg0 != NULL) {
 #pragma cplusplus on
-        ((HBMRelease2 *) M2C_FIELD(arg0, void **, 0x24C))->s0(-1);
-        fn_8031B700((s32) M2C_FIELD(arg0, void **, 0x24C));
-        ((HBMRelease2 *) M2C_FIELD(arg0, void **, 0x238))->s0(-1);
-        fn_8031B700((s32) M2C_FIELD(arg0, void **, 0x238));
-        if (M2C_FIELD(M2C_FIELD(arg0, void **, 4), s32 *, 0x20) == 0) {
+        ((HBMRelease2 *) arg0->f24C)->s0(-1);
+        fn_8031B700((s32) arg0->f24C);
+        ((HBMRelease2 *) arg0->f238)->s0(-1);
+        fn_8031B700((s32) arg0->f238);
+        if (M2C_FIELD(arg0->f4, s32 *, 0x20) == 0) {
             s32 offset, i;
             for (i = 0, offset = 0; i < 4; i++, offset += 4) {
                 ((HBMRelease2 *) M2C_FIELD((u8 *) arg0 + offset, void **, 0x23C))->s0(-1);
@@ -490,7 +552,7 @@ M2C_UNK fn_8031BD80(void *arg0, s32 arg1) {
         }
         {
             s32 i, offset;
-            for (i = 0, offset = 0; i < M2C_FIELD(arg0, s32 *, 0x10); offset += 4, i++) {
+            for (i = 0, offset = 0; i < arg0->f10; offset += 4, i++) {
                 ((HBMRelease2 *) M2C_FIELD((u8 *) arg0 + offset, void **, 0x2C0))->s0(-1);
                 fn_8031B700((s32) M2C_FIELD((u8 *) arg0 + offset, void **, 0x2C0));
             }
@@ -509,13 +571,13 @@ M2C_UNK fn_8031BD80(void *arg0, s32 arg1) {
                 fn_8031B700((s32) M2C_FIELD((u8 *) arg0 + offset, void **, 0x2F0));
             }
         }
-        fn_8031B700((s32) M2C_FIELD(arg0, void **, 0x254));
-        ((HBMRelease2 *) M2C_FIELD(arg0, void **, 0x250))->s5(-1);
-        fn_8031B700((s32) M2C_FIELD(arg0, void **, 0x250));
+        fn_8031B700((s32) arg0->f254);
+        ((HBMRelease2 *) arg0->f250)->s5(-1);
+        fn_8031B700((s32) arg0->f250);
         {
             s32 i, offset;
             for (i = 0, offset = 0; i < 4; i++, offset += 4) {
-                if (M2C_FIELD(arg0, u8 *, 0x94) != 0) {
+                if (arg0->f94 != 0) {
                     fn_80319B00(M2C_FIELD((u8 *) arg0 + offset, void **, 0x2AC));
                 }
                 fn_803199E0(M2C_FIELD((u8 *) arg0 + offset, void **, 0x2AC), -1);
@@ -523,14 +585,14 @@ M2C_UNK fn_8031BD80(void *arg0, s32 arg1) {
             }
         }
         {
-            void *p = M2C_FIELD(arg0, void **, 0x2BC);
+            void *p = arg0->f2BC;
             ((HBMRelease3 *) p)->s0(-1);
-            fn_8031B700((s32) M2C_FIELD(arg0, void **, 0x2BC));
-            M2C_FIELD(arg0, void **, 0x2BC) = NULL;
+            fn_8031B700((s32) arg0->f2BC);
+            arg0->f2BC = NULL;
         }
-        ((void (*)(s32)) fn_802C1A20)(M2C_FIELD(arg0, s32 *, 0x20C));
-        fn_8031B700((s32) M2C_FIELD(arg0, void **, 0xB0));
-        fn_8031B700((s32) M2C_FIELD(arg0, void **, 0xB4));
+        ((void (*)(s32)) fn_802C1A20)(arg0->f20C);
+        fn_8031B700((s32) arg0->fB0);
+        fn_8031B700((s32) arg0->fB4);
         {
             s32 i, offset;
             for (i = 0, offset = 0; i < 4; i++, offset += 0x30) {
@@ -569,7 +631,7 @@ void *fn_8031C030(void *arg0, s32 arg1) {
 void fn_8031C0A0(s32 arg0);
 
 void fn_8031C0A0(s32 arg0) {
-    void *fn_8031BC70(void *, s32);
+    void *fn_8031BC70(S8031BC70 *, s32);
     void *p = fn_8031B6F0(0x7A0);
 
     if (p != NULL) {
@@ -583,7 +645,7 @@ void fn_8031C0A0(s32 arg0) {
 M2C_UNK fn_8031C0F0(void);
 
 M2C_UNK fn_8031C0F0(void) {
-    M2C_UNK fn_8031BD80(void *, s32);
+    M2C_UNK fn_8031BD80(S8031BD80 *, s32);
 
     fn_8031BD80(*(void **) lbl_804E7368, -1);
     fn_8031B700(*(s32 *) lbl_804E7368);

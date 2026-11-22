@@ -1,5 +1,6 @@
 /* Functions from 0x800E21C8 to 0x800E22D4, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/S800E1CC0.h"
 
 #pragma cplusplus on
 class MenuCFB4C;
@@ -166,7 +167,7 @@ void fn_800E21C8(void *arg0) {
  s32 fn_800193A4(); s32 fn_80019FEC();
  void fn_800E1EC4(void *); void fn_800E2080(void *);
  if(fn_80019FEC()!=0 || fn_800193A4()!=0) return;
- if(M2C_FIELD(arg0,u32*,0)<5) fn_800E1D9C(arg0);
+ if(((S800E1CC0 *)arg0)->f0<5) fn_800E1D9C(arg0);
  else {fn_800E1EC4(arg0); fn_800E2080(arg0);}
 }
 

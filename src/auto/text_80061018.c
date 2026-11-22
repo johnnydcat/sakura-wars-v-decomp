@@ -1,5 +1,24 @@
 /* Functions from 0x80061018 to 0x80061188, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S_SavedNode8006103C_80061018: first parameter of SavedNode8006103C */
+#define S_SavedNode8006103C_80061018_MEMBERS \
+    u8 p0[0x10]; \
+    u32 f10; \
+    void *f14;
+typedef struct S_SavedNode8006103C_80061018 { S_SavedNode8006103C_80061018_MEMBERS } S_SavedNode8006103C_80061018;
+/* S80061018: first parameter of fn_80061018 */
+#define S80061018_MEMBERS \
+    s32 f0; \
+    u8 p4[0x4]; \
+    s32 f8; \
+    s32 fC; \
+    s32 f10; \
+    s32 f14; \
+    u8 p18[0x98]; \
+    s32 fB0; \
+    s32 fB4;
+typedef struct S80061018 { S80061018_MEMBERS } S80061018;
 
 extern s32 lbl_8056FDA0;
 
@@ -50,23 +69,23 @@ struct CollisionNode80060E50 { u8 pad[0x6C]; virtual s32 test(void *,s32)=0; };
 extern "C" { static inline s32 TestCollision80060E50(void *a,void *b,s32 c) { return ((CollisionNode80060E50*)a)->test(b,c); } }
 #pragma cplusplus reset
 
-void fn_80061018(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+void fn_80061018(S80061018 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     s32 fn_8006103C(void *, s32);
 
-    M2C_FIELD(arg0, s32 *, 0) = arg6;
-    M2C_FIELD(arg0, s32 *, 8) = arg3;
-    M2C_FIELD(arg0, s32 *, 0xB0) = arg4;
-    M2C_FIELD(arg0, s32 *, 0xB4) = arg2;
-    M2C_FIELD(arg0, s32 *, 0xC) = arg5;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    arg0->f0 = arg6;
+    arg0->f8 = arg3;
+    arg0->fB0 = arg4;
+    arg0->fB4 = arg2;
+    arg0->fC = arg5;
+    arg0->f10 = 0;
+    arg0->f14 = 0;
     fn_8006103C(arg0, arg1);
 }
 
-static inline void *SavedNode8006103C(void *self, void *group, u32 i) {
+static inline void *SavedNode8006103C(S_SavedNode8006103C_80061018 *self, void *group, u32 i) {
     void *node;
-    if (i == M2C_FIELD(self,u32*,0x10)) {
-        node = M2C_FIELD(self,void**,0x14);
+    if (i == self->f10) {
+        node = self->f14;
         if (node) return node;
     }
     return M2C_FIELD(group,void**,0x48);

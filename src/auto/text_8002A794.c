@@ -1,5 +1,18 @@
 /* Functions from 0x8002A794 to 0x8002A9F8, a part of text_800299FC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* Obj803E54E0: vtable lbl_803E54E0 (auto/text_8002A794.c); ctor/dtor fn_8002A794; alloc size 0x40 */
+#define Obj803E54E0_MEMBERS \
+    u8 p0[0x4]; \
+    void *f4; \
+    u8 p8[0xC]; \
+    s32 f14; \
+    u8 p18[0x18]; \
+    f32 f30; \
+    f32 f34; \
+    f32 f38; \
+    f32 f3C;
+typedef struct Obj803E54E0 { Obj803E54E0_MEMBERS } Obj803E54E0;
 extern void *lbl_803E54E0[16];
 
 M2C_UNK fn_80362BB0(void*);
@@ -88,11 +101,11 @@ void fn_80022D7C(void);
 void fn_80022D80(void);
 
 #pragma cplusplus on
-extern "C" M2C_UNK fn_8002A794(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+extern "C" M2C_UNK fn_8002A794(Obj803E54E0 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
 
     fn_80022978(arg0);
-    M2C_FIELD(arg0, void **, 4) = lbl_803E54E0;
-    M2C_FIELD(arg0, s32 *, 0x14) |= 0x40;
+    arg0->f4 = lbl_803E54E0;
+    arg0->f14 |= 0x40;
     ((VBase4 *) arg0)->v13();
     return (M2C_UNK) arg0;
 }
@@ -112,7 +125,7 @@ void *fn_8002A7F0(void *arg0, s32 arg1) {
 }
 
 void fn_8002A848(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    M2C_UNK fn_8002A794(void *, void *, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_8002A794(Obj803E54E0 *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
 
     ptr = (void *) fn_8001BB14(0x40);
@@ -156,12 +169,12 @@ void fn_8002A9C0(void *arg0, u32 arg1, f32 farg0) {
     }
 }
 
-void fn_8002A9E0(void *arg0) {
+void fn_8002A9E0(Obj803E54E0 *arg0) {
     
-    M2C_FIELD(arg0, f32 *, 0x30) = (f32) 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x34) = (f32) 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x38) = (f32) 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x3C) = (f32) 0.0f;
+    arg0->f30 = (f32) 0.0f;
+    arg0->f34 = (f32) 0.0f;
+    arg0->f38 = (f32) 0.0f;
+    arg0->f3C = (f32) 0.0f;
 }
 
 static f32 fn_80059F90(f32 arg0) {

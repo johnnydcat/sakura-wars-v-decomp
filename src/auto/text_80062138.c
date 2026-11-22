@@ -1,5 +1,11 @@
 /* Functions from 0x80062138 to 0x80062F30, a part of text_80061188.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S80062B5C: first parameter of fn_80062B5C */
+#define S80062B5C_MEMBERS \
+    u8 p0[0x30]; \
+    s32 f30;
+typedef struct S80062B5C { S80062B5C_MEMBERS } S80062B5C;
 
 void fn_803A1100(s32,s32);
 static inline void Vec4Normalize_inl(void *v) { fn_803A1100((s32)v, (s32)v); }
@@ -378,7 +384,7 @@ s32 fn_80062B54(void) {
     return 0;
 }
 
-s32 fn_80062B5C(void *arg0, void *arg1, s32 arg2, void *arg3) {
+s32 fn_80062B5C(S80062B5C *arg0, void *arg1, s32 arg2, void *arg3) {
  M2C_UNK fn_803A11D0(void *,void *,void *);
  void fn_8006188C(void *);
  void fn_800618D8(void);
@@ -387,7 +393,7 @@ s32 fn_80062B5C(void *arg0, void *arg1, s32 arg2, void *arg3) {
  s32 fn_8035F1AC(s32,void *,void *,s32);
  f32 fn_80377728(void *,void *);
  Vec4_80048EF0 segment[2], copy1,copy2,tmp1,tmp2;
- s32 handle=M2C_FIELD(arg0,s32 *,0x30);
+ s32 handle=arg0->f30;
  void *p;
  if(!handle) return 0;
  segment[0].x=M2C_FIELD(arg1,f32 *,0);

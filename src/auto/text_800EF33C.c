@@ -1,5 +1,6 @@
 /* Functions from 0x800EF33C to 0x800EF448, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj803EAB08.h"
 extern void *lbl_803F7990[];
 extern void *lbl_803F79D0[];
 extern void *lbl_803F7A18[];
@@ -181,12 +182,12 @@ extern "C" u8 lbl_803ED120[];
 
 void fn_8009429C(void *,s32 *);
 
-M2C_UNK fn_800EF33C(void *arg0, M2C_UNK arg1) {
+M2C_UNK fn_800EF33C(Obj803F79D0 *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
     M2C_UNK fn_8009518C(void *, void *);
 
     fn_80093C3C(arg0, arg1, 0x2000);
-    M2C_FIELD(arg0, void **, 0x10) = ((M2C_UNK *)lbl_803F79D0);
+    arg0->f10 = ((M2C_UNK *)lbl_803F79D0);
     fn_8009518C(arg0, ((M2C_UNK *)lbl_803F7990));
     return (M2C_UNK) arg0;
 }

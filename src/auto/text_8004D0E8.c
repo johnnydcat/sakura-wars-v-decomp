@@ -1,5 +1,17 @@
 /* Functions from 0x8004D0E8 to 0x8004D408, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* Obj803E65F8: vtable lbl_803E65F8 (auto/text_8004D0E8.c); ctor/dtor fn_8004D0E8; alloc size 0x38 */
+#define Obj803E65F8_MEMBERS \
+    s32 f0; \
+    void *f4; \
+    u8 p8[0x14]; \
+    void *f1C; \
+    u8 p20[0xC]; \
+    void *f2C; \
+    void *f30; \
+    f32 f34;
+typedef struct Obj803E65F8 { Obj803E65F8_MEMBERS } Obj803E65F8;
 extern void *lbl_803E65F8[16];
 
 extern s32 lbl_8056FDA0;
@@ -104,20 +116,20 @@ void fn_800233D8(void);
 
 #undef U
 
-void *fn_8004D0E8(void *arg0) {
+void *fn_8004D0E8(Obj803E65F8 *arg0) {
  void *fn_80022978();
  void fn_80022E60(void *);
 
  u32 x;
  u32 **p;
  fn_80022978(arg0);
- M2C_FIELD(arg0,void**,4)=lbl_803E65F8;
+ arg0->f4=lbl_803E65F8;
  fn_80022E60(arg0);
  p=M2C_FIELD(arg0,u32***,0x2C);
  x=*p[0];
  if(ABDA_SWAP32(x)<1U) { M2C_FIELD(arg0,u32*,0)|=0x40000000; return arg0; }
  M2C_FIELD(arg0,s32*,0x30)=0;
- M2C_FIELD(arg0,f32*,0x34)=0.0f;
+ arg0->f34=0.0f;
  return arg0;
 }
 
@@ -148,18 +160,18 @@ s32 fn_8004D230(void) {
     return 0x2BC;
 }
 
-void fn_8004D238(void *arg0) {
+void fn_8004D238(Obj803E65F8 *arg0) {
     s32 fn_80022E70(void *);
 
-    M2C_FIELD(arg0, void **, 0x30) = M2C_FIELD(arg0, void **, 0x1C);
-    while (M2C_FIELD(arg0, void **, 0x30) != NULL && fn_80022E70(M2C_FIELD(arg0, void **, 0x30)) != 0) {
-        M2C_FIELD(arg0, void **, 0x30) = M2C_FIELD(M2C_FIELD(arg0, void **, 0x30), void **, 0x1C);
+    arg0->f30 = arg0->f1C;
+    while (arg0->f30 != NULL && fn_80022E70(arg0->f30) != 0) {
+        arg0->f30 = M2C_FIELD(arg0->f30, void **, 0x1C);
     }
-    if (M2C_FIELD(arg0, void **, 0x30) != NULL) {
-        M2C_FIELD(arg0, f32 *, 0x34) = SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 4));
-        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) | 0x10000000);
+    if (arg0->f30 != NULL) {
+        arg0->f34 = SwapF32p_8004747C(&M2C_FIELD(arg0->f2C, f32 *, 4));
+        arg0->f0 = (s32) (arg0->f0 | 0x10000000);
     } else {
-        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) | 0x40000000);
+        arg0->f0 = (s32) (arg0->f0 | 0x40000000);
     }
 }
 
@@ -172,7 +184,7 @@ void fn_8004D2D8(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_8004D318(void *arg0, f32 farg0) {
+extern "C" void fn_8004D318(Obj803E65F8 *arg0, f32 farg0) {
     u32 raw;
     u32 flags;
     u32 off;
@@ -186,13 +198,13 @@ extern "C" void fn_8004D318(void *arg0, f32 farg0) {
     if ((flags & 0x40000000) || !(flags & 0x10000000)) return;
     i = 0;
     off = 0;
-    scaled = M2C_FIELD(arg0, f32 *, 0x34) * farg0;
-    raw = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 **, 0), u32 *, 0);
+    scaled = arg0->f34 * farg0;
+    raw = M2C_FIELD(M2C_FIELD(arg0->f2C, u32 **, 0), u32 *, 0);
     count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
     while (i < count) {
-        val = M2C_FIELD((u8 *) M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 **, 0), u32 *, 4) + off, u32 *, 0);
+        val = M2C_FIELD((u8 *) M2C_FIELD(M2C_FIELD(arg0->f2C, u32 **, 0), u32 *, 4) + off, u32 *, 0);
         val = M2C_FIELD((u8 *) M2C_FIELD((u8 *) val + 4, u32 *, 0), u32 *, 0);
-        obj = M2C_FIELD(arg0, void **, 0x30);
+        obj = arg0->f30;
         ((VBase4Update *)obj)->v12(((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF), scaled);
         off += 4;
         i += 1;

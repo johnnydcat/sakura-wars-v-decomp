@@ -1,5 +1,34 @@
 /* Functions from 0x80272868 to 0x80272DD4, a part of text_80272868.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/S8026E948.h"
+#include "cls/Obj803D1C28.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S_criProcess8026E334_80272868: first parameter of criProcess8026E334 */
+#define S_criProcess8026E334_80272868_MEMBERS \
+    u8 p0[0x9C8]; \
+    s64 f9C8; \
+    s64 f9D0; \
+    u8 p9D8[0x8]; \
+    s64 f9E0; \
+    s64 f9E8; \
+    u8 p9F0[0x16BC]; \
+    void *f20AC; \
+    u8 p20B0[0x4]; \
+    s32 f20B4;
+typedef struct S_criProcess8026E334_80272868 { S_criProcess8026E334_80272868_MEMBERS } S_criProcess8026E334_80272868;
+/* S_inline_80272D28_80272868: first parameter of inline_80272D28 */
+#define S_inline_80272D28_80272868_MEMBERS \
+    u8 p0[0x54]; \
+    s32 f54;
+typedef struct S_inline_80272D28_80272868 { S_inline_80272D28_80272868_MEMBERS } S_inline_80272D28_80272868;
+/* S80272BC8: first parameter of fn_80272BC8 */
+#define S80272BC8_MEMBERS \
+    s32 f0; \
+    s32 f4; \
+    s32 f8; \
+    s32 fC; \
+    s32 f10;
+typedef struct S80272BC8 { S80272BC8_MEMBERS } S80272BC8;
 
 void fn_8026C190(void *, const void *, u32);
 
@@ -33,7 +62,7 @@ static inline s32 inline_80272D28(void *arg0) {
     if (arg0 == NULL) {
         return -1;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x54) == 0) {
+    if (((S_inline_80272D28_80272868 *)arg0)->f54 == 0) {
         return -1;
     }
     lbl_80477594[0] = arg0;
@@ -80,9 +109,9 @@ static inline s32 criProcess8026E334(const void *arg0, s32 &ofs) {
     s32 b;
     void *vt;
     struct { s32 value; } result;
-    vt = M2C_FIELD(arg0, void **, 0x20AC);
+    vt = ((S_criProcess8026E334_80272868 *)arg0)->f20AC;
     ofs = 0;
-    r = fn_80270350((s32)arg0, M2C_FIELD(arg0, s32 *, 0x20B4), (s32)pos);
+    r = fn_80270350((s32)arg0, ((S_criProcess8026E334_80272868 *)arg0)->f20B4, (s32)pos);
     a = pos[0];
     b = pos[1];
     if (r != 0) {
@@ -91,7 +120,7 @@ static inline s32 criProcess8026E334(const void *arg0, s32 &ofs) {
     }
     ofs = b;
     M2C_FIELD(vt, void (**)(void *, s32, s32, s32 *), 0x3C)((void *)arg0, a, b, &len);
-    r = fn_802704A8((s32)arg0, M2C_FIELD(arg0, s32 *, 0x20B4), len);
+    r = fn_802704A8((s32)arg0, ((S_criProcess8026E334_80272868 *)arg0)->f20B4, len);
     result.value = 0;
     if (r != 0) {
         result.value = r;
@@ -100,14 +129,14 @@ static inline s32 criProcess8026E334(const void *arg0, s32 &ofs) {
         return result.value;
     }
     {
-        void *vt2 = M2C_FIELD(arg0, void **, 0x20AC);
-        fn_8027089C((void *)arg0, M2C_FIELD(arg0, s32 *, 0x20B4), &info);
+        void *vt2 = ((S_criProcess8026E334_80272868 *)arg0)->f20AC;
+        fn_8027089C((void *)arg0, ((S_criProcess8026E334_80272868 *)arg0)->f20B4, &info);
         fn_80270A2C((void *)info, &lo, &hi);
-        M2C_FIELD(arg0, s64 *, 0x9C8) = fn_80270B2C(M2C_FIELD(arg0, s64 *, 0x9C8), lo);
-        M2C_FIELD(arg0, s64 *, 0x9D0) = fn_80270B2C(M2C_FIELD(arg0, s64 *, 0x9D0), hi);
+        ((S_criProcess8026E334_80272868 *)arg0)->f9C8 = fn_80270B2C(((S_criProcess8026E334_80272868 *)arg0)->f9C8, lo);
+        ((S_criProcess8026E334_80272868 *)arg0)->f9D0 = fn_80270B2C(((S_criProcess8026E334_80272868 *)arg0)->f9D0, hi);
         fn_80270A2C(M2C_FIELD(vt2, void **, 4), &lo, &hi);
-        M2C_FIELD(arg0, s64 *, 0x9E0) = fn_80270B2C(M2C_FIELD(arg0, s64 *, 0x9E0), lo);
-        M2C_FIELD(arg0, s64 *, 0x9E8) = fn_80270B2C(M2C_FIELD(arg0, s64 *, 0x9E8), hi);
+        ((S_criProcess8026E334_80272868 *)arg0)->f9E0 = fn_80270B2C(((S_criProcess8026E334_80272868 *)arg0)->f9E0, lo);
+        ((S_criProcess8026E334_80272868 *)arg0)->f9E8 = fn_80270B2C(((S_criProcess8026E334_80272868 *)arg0)->f9E8, hi);
     }
     return result.value;
 }
@@ -216,20 +245,20 @@ void fn_80271DE8(void);
 
 void fn_80271DEC(void);
 
-s32 fn_80272868(void *arg0) {
-    if ((s32) M2C_FIELD(arg0, s32 *, 0x88) != 0) {
-        return M2C_FIELD(arg0, s32 *, 0x90) + (M2C_FIELD(arg0, s32 *, 0x8C) * 0x64);
+s32 fn_80272868(S8026E948 *arg0) {
+    if ((s32) arg0->f88 != 0) {
+        return arg0->f90 + (arg0->f8C * 0x64);
     }
     return 0;
 }
 
 #pragma optimization_level 1
 
-s32 fn_80272890(void *arg0) {
+s32 fn_80272890(Obj803D1C28 *arg0) {
     void *temp_r3;
 
     temp_r3 = (u8 *)arg0 + 0xE4;
-    if (M2C_FIELD(arg0, s32 *, 0x88) == 0) {
+    if (arg0->f88 == 0) {
         return -1;
     }
     if (M2C_FIELD(temp_r3, s32 *, 0x14) != 0) {
@@ -392,12 +421,12 @@ s32 fn_80272AA0(void) {
     return result;
 }
 
-void fn_80272BC8(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+void fn_80272BC8(S80272BC8 *arg0) {
+    arg0->f0 = 0;
+    arg0->f4 = 0;
+    arg0->f8 = 0;
+    arg0->fC = 0;
+    arg0->f10 = 0;
 }
 
 M2C_UNK fn_80272BE4(void *arg0, u32 arg1) {
@@ -437,7 +466,7 @@ s32 fn_80272BE8(s32 arg0raw,s32 arg1){
  return value;
 }
 
-s32 fn_80272D28(void *arg0, s32 arg1, s32 arg2) {
+s32 fn_80272D28(S8026E948 *arg0, s32 arg1, s32 arg2) {
     extern s32 lbl_80477258[];
     s32 fn_80272BE8(M2C_UNK, M2C_UNK);
 
@@ -448,19 +477,19 @@ s32 fn_80272D28(void *arg0, s32 arg1, s32 arg2) {
         if (inline_80272D28(arg0) != 0) {
             return fn_80272BE8(0, 0xFF000101);
         }
-        M2C_FIELD(arg0, s32 *, 0xA08) = arg1;
-        M2C_FIELD(arg0, s32 *, 0xA0C) = arg2;
+        arg0->fA08 = arg1;
+        arg0->fA0C = arg2;
     }
     return 0;
 }
 
-s32 fn_80272D98(void *arg0) {
+s32 fn_80272D98(Obj803D1C28 *arg0) {
     extern void *lbl_80477594[];
 
     if (arg0 == NULL) {
         return -1;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x54) == 0) {
+    if (arg0->f54 == 0) {
         return -1;
     }
     lbl_80477594[0] = arg0;

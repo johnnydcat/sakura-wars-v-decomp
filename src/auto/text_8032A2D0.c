@@ -1,5 +1,6 @@
 /* Functions from 0x8032A2D0 to 0x8032B2C0, a part of text_80325114.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj80423F68.h"
 typedef struct Vec2_8032B1C0 { f32 x, y; } Vec2_8032B1C0;
 typedef struct Pane8032B1C0 { u8 pad[0x4C]; f32 w, h; u8 pad2[0xCC-0x54]; u8 basePos; } Pane8032B1C0;
 void fn_80325CD0(const u64 *, const void *, s32 *);
@@ -398,47 +399,47 @@ extern "C" void *fn_8032A2D0(void *arg0, void *arg1) {
 
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, void **, 0) = lbl_80423F68;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14) = (s32) arg0 + 0x14;
-    M2C_FIELD(arg0, s32 *, 0x18) = (s32) arg0 + 0x14;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x20) = (s32) arg0 + 0x20;
-    M2C_FIELD(arg0, s32 *, 0x24) = (s32) arg0 + 0x20;
-    M2C_FIELD(arg0, f32 *, 0x4C) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x50) = 0.0f;
+    ((Obj80423F68 *)arg0)->f0 = lbl_80423F68;
+    ((Obj80423F68 *)arg0)->f10 = 0;
+    ((Obj80423F68 *)arg0)->f14 = (s32) arg0 + 0x14;
+    ((Obj80423F68 *)arg0)->f18 = (s32) arg0 + 0x14;
+    ((Obj80423F68 *)arg0)->f1C = 0;
+    ((Obj80423F68 *)arg0)->f20 = (s32) arg0 + 0x20;
+    ((Obj80423F68 *)arg0)->f24 = (s32) arg0 + 0x20;
+    ((Obj80423F68 *)arg0)->f4C = 0.0f;
+    ((Obj80423F68 *)arg0)->f50 = 0.0f;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     M2C_FIELD(arg0, s32 *, 0x28) = 0;
-    M2C_FIELD(arg0, u8 *, 0xD0) = 0;
-    M2C_FIELD(arg0, u8 *, 0xCC) = M2C_FIELD(arg1, u8 *, 9);
+    ((Obj80423F68 *)arg0)->fD0 = 0;
+    ((Obj80423F68 *)arg0)->fCC = M2C_FIELD(arg1, u8 *, 9);
     strncpy((u8 *) arg0 + 0xB4, (u8 *) arg1 + 0xC, 0x10);
     strncpy((u8 *) arg0 + 0xC4, (u8 *) arg1 + 0x1C, 8);
-    M2C_FIELD(arg0, f32 *, 0x2C) = M2C_FIELD(arg1, f32 *, 0x24);
-    M2C_FIELD(arg0, f32 *, 0x30) = M2C_FIELD(arg1, f32 *, 0x28);
-    M2C_FIELD(arg0, f32 *, 0x34) = M2C_FIELD(arg1, f32 *, 0x2C);
-    M2C_FIELD(arg0, f32 *, 0x38) = M2C_FIELD(arg1, f32 *, 0x30);
-    M2C_FIELD(arg0, f32 *, 0x3C) = M2C_FIELD(arg1, f32 *, 0x34);
-    M2C_FIELD(arg0, f32 *, 0x40) = M2C_FIELD(arg1, f32 *, 0x38);
-    M2C_FIELD(arg0, f32 *, 0x44) = M2C_FIELD(arg1, f32 *, 0x3C);
-    M2C_FIELD(arg0, f32 *, 0x48) = M2C_FIELD(arg1, f32 *, 0x40);
-    M2C_FIELD(arg0, f32 *, 0x4C) = M2C_FIELD(arg1, f32 *, 0x44);
-    M2C_FIELD(arg0, f32 *, 0x50) = M2C_FIELD(arg1, f32 *, 0x48);
+    ((Obj80423F68 *)arg0)->f2C = M2C_FIELD(arg1, f32 *, 0x24);
+    ((Obj80423F68 *)arg0)->f30 = M2C_FIELD(arg1, f32 *, 0x28);
+    ((Obj80423F68 *)arg0)->f34 = M2C_FIELD(arg1, f32 *, 0x2C);
+    ((Obj80423F68 *)arg0)->f38 = M2C_FIELD(arg1, f32 *, 0x30);
+    ((Obj80423F68 *)arg0)->f3C = M2C_FIELD(arg1, f32 *, 0x34);
+    ((Obj80423F68 *)arg0)->f40 = M2C_FIELD(arg1, f32 *, 0x38);
+    ((Obj80423F68 *)arg0)->f44 = M2C_FIELD(arg1, f32 *, 0x3C);
+    ((Obj80423F68 *)arg0)->f48 = M2C_FIELD(arg1, f32 *, 0x40);
+    ((Obj80423F68 *)arg0)->f4C = M2C_FIELD(arg1, f32 *, 0x44);
+    ((Obj80423F68 *)arg0)->f50 = M2C_FIELD(arg1, f32 *, 0x48);
     v = M2C_FIELD(arg1, u8 *, 0xA);
-    M2C_FIELD(arg0, u8 *, 0xCD) = v;
-    M2C_FIELD(arg0, u8 *, 0xCE) = v;
-    M2C_FIELD(arg0, u8 *, 0xCF) = M2C_FIELD(arg1, u8 *, 8);
+    ((Obj80423F68 *)arg0)->fCD = v;
+    ((Obj80423F68 *)arg0)->fCE = v;
+    ((Obj80423F68 *)arg0)->fCF = M2C_FIELD(arg1, u8 *, 8);
     return arg0;
 }
 
 #pragma global_optimizer off
-extern "C" void *fn_8032A3F0(void *arg0, s32 arg1) {
+extern "C" void *fn_8032A3F0(Obj80423F68 *arg0, s32 arg1) {
     extern void * lbl_80423F68[];
     struct It { void *p; } it, end, pos;
     void *cur;
     DtorObj8032 *child;
 
     if (arg0) {
-        M2C_FIELD(arg0, void **, 0) = lbl_80423F68;
+        arg0->f0 = lbl_80423F68;
         it.p = M2C_FIELD(arg0, void **, 0x14);
         end.p = (char *) arg0 + 0x14;
         while (it.p != end.p) {
@@ -479,23 +480,23 @@ void fn_8032A580(void *arg0, void *arg1, void * __restrict arg2) {
  union {u64 u; f32 f[2]; Vec2_8032B1C0 v;} a,b;
  f32 h; f32 d; f32 w; f32 y; f32 x; f32 s; s32 neg;
  M2C_FIELD(arg0,f32 *,0)=0.0f;
- M2C_FIELD(arg0,f32 *,4)=0.0f;
- M2C_FIELD(arg0,f32 *,8)=0.0f;
- M2C_FIELD(arg0,f32 *,12)=0.0f;
+ ((Obj80423F68 *)arg0)->f4=0.0f;
+ ((Obj80423F68 *)arg0)->f8=0.0f;
+ ((Obj80423F68 *)arg0)->fC=0.0f;
  b.v=fn_8032B1C0(arg1);
  d=M2C_FIELD(arg2,f32 *,0x40); a=b;
  x=a.f[0]; y=a.f[1];
  M2C_FIELD(arg0,f32 *,0)=x;
  d-=M2C_FIELD(arg2,f32 *,0x38);
- M2C_FIELD(arg0,f32 *,4)=y;
+ ((Obj80423F68 *)arg0)->f4=y;
  w=M2C_FIELD(arg1,f32 *,0x4C);
  s=x;
  s+=w;
- M2C_FIELD(arg0,f32 *,8)=s;
+ ((Obj80423F68 *)arg0)->f8=s;
  h=y+M2C_FIELD(arg1,f32 *,0x50);
- M2C_FIELD(arg0,f32 *,12)=h;
+ ((Obj80423F68 *)arg0)->fC=h;
  neg=d<0.0f;
- if(neg) {M2C_FIELD(arg0,f32 *,4)=-y; M2C_FIELD(arg0,f32 *,12)=-h;}
+ if(neg) {((Obj80423F68 *)arg0)->f4=-y; ((Obj80423F68 *)arg0)->fC=-h;}
 }
 
 void fn_8032A650(s32 *arg0) {
@@ -709,7 +710,7 @@ extern "C" void fn_8032AC70(VNode8032A *arg0, s32 arg1) {
     }
 }
 
-extern "C" void fn_8032AD00(void *arg0, s32 arg1) {
+extern "C" void fn_8032AD00(Obj80424174 *arg0, s32 arg1) {
     struct It { void *p; } it, end;
     VObj80326 *child;
 
@@ -721,7 +722,7 @@ extern "C" void fn_8032AD00(void *arg0, s32 arg1) {
         }
         it.p = M2C_FIELD(it.p, void **, 0);
     }
-    if ((M2C_FIELD(arg0, u8 *, 0xCF) & 1) || !(arg1 & 1)) {
+    if ((arg0->fCF & 1) || !(arg1 & 1)) {
         child = M2C_FIELD(arg0, VObj80326 **, 0x28);
         if (child != NULL) {
             child->s5();

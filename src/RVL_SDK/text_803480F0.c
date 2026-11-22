@@ -1,6 +1,11 @@
 /* Functions from 0x803480F0 to 0x803491C4 (the SDK's nand/NANDCore.c), split off text_8033B550.c around the SDK's original
    files; the declarations are that file's. */
 #include "common.h"
+#include "cls/S800B3604.h"
+/* structs of this unit (struct conversion, hgen) */
+/* Obj804277C0: vtable lbl_804277C0 (RVL_SDK/text_803480F0.c) */
+#define Obj804277C0_MEMBERS
+typedef struct Obj804277C0 { u8 unused; } Obj804277C0;
 
 #ifndef GXCOLOR_DEFINED
 #define GXCOLOR_DEFINED
@@ -363,14 +368,14 @@ void *fn_80348DF0(void) {
 
 /* L"" and L" " */
 
-void fn_80348E00(void *arg0, s32 arg1, char *arg2, char *arg3) {
+void fn_80348E00(S800B3604 *arg0, s32 arg1, char *arg2, char *arg3) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     s32 fn_8022079C(const char *, const char *);
     M2C_UNK fn_80220758(void *, const char *, s32);
 
     memset(arg0, 0, 0xF0A0);
     M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 0) = 0x5749424E;
+    arg0->f0 = 0x5749424E;
     if (fn_8022079C(arg2, (const char *) L"") == 0) {
         fn_80220758((u8 *)arg0 + 0x20, (const char *) L" ", 0x20);
     } else {

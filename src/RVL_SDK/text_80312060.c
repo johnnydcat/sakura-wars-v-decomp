@@ -5,6 +5,17 @@
 #define lbl_805705F8 GXOverflowSuspendInProgress
 #define lbl_805705FC __GXCurrentThread
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S803120F0: first parameter of fn_803120F0 */
+#define S803120F0_MEMBERS \
+    u8 p0[0x1C]; \
+    s32 f1C;
+typedef struct S803120F0 { S803120F0_MEMBERS } S803120F0;
+/* S80312100: first parameter of fn_80312100 */
+#define S80312100_MEMBERS \
+    u8 p0[0x20]; \
+    u8 f20;
+typedef struct S80312100 { S80312100_MEMBERS } S80312100;
 typedef void *GXDataPointer;
 
 volatile u32 __EXIRegsTC[0x1A10] : 0xCD000000;
@@ -64,12 +75,12 @@ s32 fn_80312060(void *arg0) {
     return 1;
 }
 
-s32 fn_803120F0(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x1C);
+s32 fn_803120F0(S803120F0 *arg0) {
+    return arg0->f1C;
 }
 
-u8 fn_80312100(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x20);
+u8 fn_80312100(S80312100 *arg0) {
+    return arg0->f20;
 }
 
 s32 fn_80312110(s32 arg0) {

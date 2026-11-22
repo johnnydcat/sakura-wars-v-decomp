@@ -1,5 +1,12 @@
 /* Functions from 0x8012BCAC to 0x8012C060, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj80406E20.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S_SelValue8013AC4C_8012BCAC: first parameter of SelValue8013AC4C */
+#define S_SelValue8013AC4C_8012BCAC_MEMBERS \
+    u8 p0[0x21C]; \
+    void *f21C;
+typedef struct S_SelValue8013AC4C_8012BCAC { S_SelValue8013AC4C_8012BCAC_MEMBERS } S_SelValue8013AC4C_8012BCAC;
 
 extern void *lbl_803FE7B8[];
 M2C_UNK fn_801C19C8(void *, s32);
@@ -98,7 +105,7 @@ M2C_UNK fn_801A5B18(void *, s32, s32, s32, s32, f32);
 
 f32 fn_800B4758(s32);
 
-void *fn_8012BCAC(void *arg0) {
+void *fn_8012BCAC(Obj803FE7B8 *arg0) {
     
     M2C_UNK fn_801A3E10();
     u32 fn_801B2D10(void *, s32);
@@ -110,13 +117,13 @@ void *fn_8012BCAC(void *arg0) {
     void *p;
 
     fn_801A3E10(arg0);
-    M2C_FIELD(arg0, void **, 0x10) = ((u8 *)lbl_803FE7B8);
-    M2C_FIELD(arg0, void **, 0x34) = ((u8 *)lbl_803FE7B8) + 0x38;
-    if (M2C_FIELD(arg0, void **, 0x21C) == NULL) {
+    arg0->f10 = ((u8 *)lbl_803FE7B8);
+    arg0->f34 = ((u8 *)lbl_803FE7B8) + 0x38;
+    if (arg0->f21C == NULL) {
         var_r4 = 0;
     } else {
         temp_r3 = fn_801B2D10(arg0, 0x43);
-        temp_r5 = M2C_FIELD(arg0, void **, 0x21C);
+        temp_r5 = arg0->f21C;
         if (temp_r3 >= M2C_FIELD(M2C_FIELD(temp_r5, void **, 0x18), u32 *, 8)) {
             var_r3 = NULL;
         } else {
@@ -275,14 +282,14 @@ f32 fn_800B4758(s32);
 M2C_UNK fn_801CE010(void *, void *);
 M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
 }
-static inline s32 SelValue8013AC4C(void *owner, s32 id, s32 variant) {
+static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8012BCAC *owner, s32 id, s32 variant) {
     void *entry;
     u32 index;
     void *table;
 
-    if (M2C_FIELD(owner, void **, 0x21C) == NULL) return 0;
+    if (owner->f21C == NULL) return 0;
     index = fn_801B2D10(owner, id);
-    table = M2C_FIELD(owner, void **, 0x21C);
+    table = owner->f21C;
     if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) entry = NULL;
     else entry = (u8 *)M2C_FIELD(table, void **, 0x1C) + index * 12;
     if (entry == NULL) return 0;

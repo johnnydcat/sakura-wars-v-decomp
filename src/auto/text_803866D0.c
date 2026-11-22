@@ -1,5 +1,29 @@
 /* Functions from 0x803866D0 to 0x80387FCC, a part of text_803866D0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S803866D0: first parameter of fn_803866D0 */
+#define S803866D0_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8; \
+    f32 fC; \
+    f32 f10; \
+    f32 f14;
+typedef struct S803866D0 { S803866D0_MEMBERS } S803866D0;
+/* S80386730: first parameter of fn_80386730 */
+#define S80386730_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8; \
+    f32 fC; \
+    f32 f10; \
+    f32 f14;
+typedef struct S80386730 { S80386730_MEMBERS } S80386730;
+/* S80387F88: first parameter of fn_80387F88 */
+#define S80387F88_MEMBERS \
+    u8 p0[0x50]; \
+    s32 f50;
+typedef struct S80387F88 { S80387F88_MEMBERS } S80387F88;
 
 extern s32 lbl_8056E020[];
 
@@ -24,12 +48,12 @@ void fn_803866D0(void *arg0) {
     f32 sp8[6];
 
     GXGetViewportv(sp8);
-    M2C_FIELD(arg0, f32 *, 0) = sp8[0];
-    M2C_FIELD(arg0, f32 *, 4) = sp8[1];
-    M2C_FIELD(arg0, f32 *, 8) = sp8[2];
-    M2C_FIELD(arg0, f32 *, 0xC) = sp8[3];
-    M2C_FIELD(arg0, f32 *, 0x10) = sp8[4];
-    M2C_FIELD(arg0, f32 *, 0x14) = sp8[5];
+    ((S803866D0 *)arg0)->f0 = sp8[0];
+    ((S803866D0 *)arg0)->f4 = sp8[1];
+    ((S803866D0 *)arg0)->f8 = sp8[2];
+    ((S803866D0 *)arg0)->fC = sp8[3];
+    ((S803866D0 *)arg0)->f10 = sp8[4];
+    ((S803866D0 *)arg0)->f14 = sp8[5];
 }
 
 void fn_80386730(void *arg0) {
@@ -37,8 +61,8 @@ void fn_80386730(void *arg0) {
     M2C_UNK GXSetViewport(f32, f32, f32, f32, f32, f32);
     M2C_UNK GXSetScissor(s32, s32, s32, s32);
 
-    GXSetViewport(M2C_FIELD(arg0, f32 *, 0), M2C_FIELD(arg0, f32 *, 4), M2C_FIELD(arg0, f32 *, 8), M2C_FIELD(arg0, f32 *, 0xC), M2C_FIELD(arg0, f32 *, 0x10), M2C_FIELD(arg0, f32 *, 0x14));
-    GXSetScissor(__cvt_fp2unsigned(M2C_FIELD(arg0, f32 *, 0)), __cvt_fp2unsigned(M2C_FIELD(arg0, f32 *, 4)), __cvt_fp2unsigned(M2C_FIELD(arg0, f32 *, 8)), __cvt_fp2unsigned(M2C_FIELD(arg0, f32 *, 0xC)));
+    GXSetViewport(((S80386730 *)arg0)->f0, ((S80386730 *)arg0)->f4, ((S80386730 *)arg0)->f8, ((S80386730 *)arg0)->fC, ((S80386730 *)arg0)->f10, ((S80386730 *)arg0)->f14);
+    GXSetScissor(__cvt_fp2unsigned(((S80386730 *)arg0)->f0), __cvt_fp2unsigned(((S80386730 *)arg0)->f4), __cvt_fp2unsigned(((S80386730 *)arg0)->f8), __cvt_fp2unsigned(((S80386730 *)arg0)->fC));
 }
 
 s32 fn_803867C0(u8 *arg0, s32 arg1) {
@@ -513,11 +537,11 @@ void fn_80387F80(M2C_UNK arg0) {
     fn_8039EBF0(arg0, 0x50);
 }
 
-s32 fn_80387F88(void *arg0, s32 arg1) {
+s32 fn_80387F88(S80387F88 *arg0, s32 arg1) {
     M2C_UNK fn_8039EBF0(M2C_UNK, M2C_UNK);
     void fn_8039EBFC();
 
-    M2C_FIELD(arg0, s32 *, 0x50) = 0;
+    arg0->f50 = 0;
     if (arg1 != 0) {
         fn_8039EBFC(arg0, arg1, 0x50);
     } else {

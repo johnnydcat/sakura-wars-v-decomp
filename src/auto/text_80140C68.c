@@ -1,5 +1,17 @@
 /* Functions from 0x80140C68 to 0x80141A98, cut from text_80140A2C.c: an original source file of their own (they follow the end of the previous file's compiler-generated tail). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S_GetTableEntry_80140C68_80140C68: first parameter of GetTableEntry_80140C68 */
+#define S_GetTableEntry_80140C68_80140C68_MEMBERS \
+    u8 p0[0x38]; \
+    void * *f38; \
+    u32 f3C;
+typedef struct S_GetTableEntry_80140C68_80140C68 { S_GetTableEntry_80140C68_80140C68_MEMBERS } S_GetTableEntry_80140C68_80140C68;
+/* S_SelValue8013AC4C_80140C68: first parameter of SelValue8013AC4C */
+#define S_SelValue8013AC4C_80140C68_MEMBERS \
+    u8 p0[0x21C]; \
+    void *f21C;
+typedef struct S_SelValue8013AC4C_80140C68 { S_SelValue8013AC4C_80140C68_MEMBERS } S_SelValue8013AC4C_80140C68;
 M2C_UNK fn_801C19C8(void *, s32);
 
 extern s32 lbl_8056FFBC;
@@ -216,14 +228,14 @@ f32 fn_800B4758(s32);
 M2C_UNK fn_801CE010(void *, void *);
 M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
 }
-static inline s32 SelValue8013AC4C(void *owner, s32 id, s32 variant) {
+static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_80140C68 *owner, s32 id, s32 variant) {
     void *entry;
     u32 index;
     void *table;
 
-    if (M2C_FIELD(owner, void **, 0x21C) == NULL) return 0;
+    if (owner->f21C == NULL) return 0;
     index = fn_801B2D10(owner, id);
-    table = M2C_FIELD(owner, void **, 0x21C);
+    table = owner->f21C;
     if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) entry = NULL;
     else entry = (u8 *)M2C_FIELD(table, void **, 0x1C) + index * 12;
     if (entry == NULL) return 0;
@@ -281,11 +293,11 @@ void fn_80140784(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 void fn_801409BC(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
 /* ---- moved from auto/text_80140A2C.c (functions 0x80140C68-0x80141A98: same original file) ---- */
-static inline void *GetTableEntry_80140C68(void *list, u32 index) {
-    if (M2C_FIELD(list, void ***, 0x38) == NULL || index >= M2C_FIELD(list, u32 *, 0x3C)) {
+static inline void *GetTableEntry_80140C68(S_GetTableEntry_80140C68_80140C68 *list, u32 index) {
+    if (list->f38 == NULL || index >= list->f3C) {
         return NULL;
     }
-    return M2C_FIELD(list, void ***, 0x38)[index];
+    return list->f38[index];
 }
 
 M2C_UNK fn_80140C68(void *arg0, s32 arg1, s32 arg2, const void *arg3, const Cmd40C68 *arg4, s32 arg5) {

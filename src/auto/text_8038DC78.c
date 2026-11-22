@@ -1,5 +1,16 @@
 /* Functions from 0x8038DC78 to 0x8038E1F4, a part of text_803866D0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S8038DC78: first parameter of fn_8038DC78 */
+#define S8038DC78_MEMBERS \
+    u8 p0[0x4]; \
+    void *f4;
+typedef struct S8038DC78 { S8038DC78_MEMBERS } S8038DC78;
+/* S8038DE78: first parameter of fn_8038DE78 */
+#define S8038DE78_MEMBERS \
+    s32 f0; \
+    s32 f4;
+typedef struct S8038DE78 { S8038DE78_MEMBERS } S8038DE78;
 
 static inline void ReverseElementDC78(void *value, u32 size) {
     u8 *p = (u8 *)value;
@@ -18,7 +29,7 @@ static inline u8 SwapByteDC78(u8 value) {
 
 #pragma push
 #pragma cplusplus on
-extern "C" s32 fn_8038DC78(void *arg0, u8 *arg1) {
+extern "C" s32 fn_8038DC78(S8038DC78 *arg0, u8 *arg1) {
 s32 fn_8039B1D0(s32 *);
 u8 *fn_8039B1D8(u8 *);
 void fn_8039AFEC(u8 *,s32);
@@ -32,7 +43,7 @@ u32 b, a;
 s16 h0,h1;
 u16 h2;
 s16 h3;
-*(void**)arg0=0; M2C_FIELD(arg0,void**,4)=0;
+*(void**)arg0=0; arg0->f4=0;
 if(fn_8039B1D0((s32*)arg1)==0x484D4F54) {
 chunk=fn_8039B1D8(arg1);
 if(fn_8039B1D0((s32*)chunk)==0x4B464D4F) {
@@ -68,7 +79,7 @@ s16 *hp=(s16*)(M2C_FIELD(data,u8**,24)+offset);
 h3=*hp; *hp=__lhbrx(&h3,0);
 for(s32 j=0;j<14;j++) {u8 *q=M2C_FIELD(data,u8**,24)+offset+2+j; *q = SwapByteDC78(*q);}
 }
-*(void**)arg0=data; M2C_FIELD(arg0,void**,4)=arg1;
+*(void**)arg0=data; arg0->f4=arg1;
 return 1;
 }
 }
@@ -76,9 +87,9 @@ fn_80382D68(3,7); return 0;
 }
 #pragma pop
 
-void fn_8038DE78(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+void fn_8038DE78(S8038DE78 *arg0) {
+    arg0->f0 = 0;
+    arg0->f4 = 0;
 }
 
 #pragma global_optimizer off

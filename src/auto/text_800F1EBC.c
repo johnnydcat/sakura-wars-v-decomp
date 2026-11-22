@@ -1,5 +1,11 @@
 /* Functions from 0x800F1EBC to 0x800F2020, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* Obj803F83B0: vtable lbl_803F83B0 (auto/text_800F1EBC.c) */
+#define Obj803F83B0_MEMBERS \
+    u8 p0[0x94]; \
+    s32 f94;
+typedef struct Obj803F83B0 { Obj803F83B0_MEMBERS } Obj803F83B0;
 
 extern void *lbl_803F83B0[];
 
@@ -87,7 +93,7 @@ s32 fn_800F1F00(s32 arg0, s32 arg1) {
     s32 fn_801A7E28(s32, s32);
     s32 temp_r0;
 
-    if (M2C_FIELD(arg0, s32 *, 0x94) == 0x73) {
+    if (((Obj803F83B0 *)arg0)->f94 == 0x73) {
         temp_r0 = M2C_FIELD(arg1, s32 *, 0x94);
         if (0x4E3B <= temp_r0 && 0x4E3E >= temp_r0) {
             return 0;

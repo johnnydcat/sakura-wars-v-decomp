@@ -1,5 +1,14 @@
 /* Functions from 0x80324C00 to 0x80324FA0, a part of text_8031C150.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj80423CD8.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S80324E90: first parameter of fn_80324E90 */
+#define S80324E90_MEMBERS \
+    u8 p0[0x20]; \
+    s32 f20; \
+    u8 p24[0x8B]; \
+    u8 fAF;
+typedef struct S80324E90 { S80324E90_MEMBERS } S80324E90;
 
 /* This file's .data from 0x80423CD0 (DOL bytes): the HomeButton name tables and their strings, then the string literals. */
 
@@ -33,7 +42,7 @@ char lbl_80423CD0[] = ".";
 char lbl_80423CD4[] = "..";
 void * fn_8031C030(void *arg0, s32 arg1);
 void fn_80324F10(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-s32 fn_80324F30(void *arg0, void *arg1);
+s32 fn_80324F30(Obj80423CD8 *arg0, void *arg1);
 extern void *lbl_80423CD8[];
 extern void *lbl_80423D10[];
 extern void *lbl_80423D20[];
@@ -255,18 +264,18 @@ void *fn_80324E30(struct { u8 pad[0x20]; s32 unk20; s32 unk24; void *next; void 
     return arg0;
 }
 
-s32 fn_80324E90(void *arg0, s32 arg1, void *arg2);
-s32 fn_80324E90(void *arg0, s32 arg1, void *arg2);
-s32 fn_80324E90(void *arg0, s32 arg1, void *arg2) {
+s32 fn_80324E90(S80324E90 *arg0, s32 arg1, void *arg2);
+s32 fn_80324E90(S80324E90 *arg0, s32 arg1, void *arg2);
+s32 fn_80324E90(S80324E90 *arg0, s32 arg1, void *arg2) {
     s32 ARCInitHandle(s32, void *);
     M2C_UNK strncpy(void *, void *, s32);
 
     if (ARCInitHandle(arg1, (u8 *) arg0 + 4) == 0) {
         return 0;
     }
-    M2C_FIELD(arg0, s32 *, 0x20) = arg1;
+    arg0->f20 = arg1;
     strncpy((u8 *) arg0 + 0x30, arg2, 0x7F);
-    M2C_FIELD(arg0, u8 *, 0xAF) = 0;
+    arg0->fAF = 0;
     return 1;
 }
 
@@ -275,11 +284,11 @@ void fn_80324F10(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     fn_80324CE0(arg0 + 4, arg0 + 0x30, arg1, arg2, arg3, arg1);
 }
 
-s32 fn_80324F30(void *arg0, void *arg1) {
+s32 fn_80324F30(Obj80423CD8 *arg0, void *arg1) {
     s32 fn_8021C530(void *, s32);
     struct It { void *p; } it, end;
 
-    it.p = M2C_FIELD(arg0, void **, 0x28);
+    it.p = arg0->f28;
     end.p = (u8 *) arg0 + 0x28;
     while (it.p != end.p) {
         if (fn_8021C530(arg1, (s32) it.p + 8) == 0) {

@@ -1,5 +1,40 @@
 /* Functions from 0x8032F620 to 0x80331020, a part of text_8032F1C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/S8032FA00.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S8032F9F0: first parameter of fn_8032F9F0 */
+#define S8032F9F0_MEMBERS \
+    u8 p0[0x48]; \
+    s32 f48;
+typedef struct S8032F9F0 { S8032F9F0_MEMBERS } S8032F9F0;
+/* S8032FA10: first parameter of fn_8032FA10 */
+#define S8032FA10_MEMBERS \
+    s32 f0; \
+    u32 f4; \
+    u8 p8[0x40]; \
+    void *f48;
+typedef struct S8032FA10 { S8032FA10_MEMBERS } S8032FA10;
+/* S80330500: first parameter of fn_80330500 */
+#define S80330500_MEMBERS \
+    u8 p0[0x20]; \
+    s32 f20;
+typedef struct S80330500 { S80330500_MEMBERS } S80330500;
+/* S803306A0: first parameter of fn_803306A0 */
+#define S803306A0_MEMBERS \
+    u8 p0[0x24]; \
+    f32 f24; \
+    f32 f28;
+typedef struct S803306A0 { S803306A0_MEMBERS } S803306A0;
+/* S80330770: first parameter of fn_80330770 */
+#define S80330770_MEMBERS \
+    u8 p0[0x24]; \
+    f32 f24;
+typedef struct S80330770 { S80330770_MEMBERS } S80330770;
+/* S803307E0: first parameter of fn_803307E0 */
+#define S803307E0_MEMBERS \
+    u8 p0[0x28]; \
+    f32 f28;
+typedef struct S803307E0 { S803307E0_MEMBERS } S803307E0;
 static inline f32 FSelect8032F1C4(register f32 value, register f32 ge_zero, register f32 lt_zero) {
     register f32 ret;
     asm {
@@ -154,12 +189,12 @@ s32 fn_8032F9B0(void *arg0, s32 arg1) {
     return (s32) arg0;
 }
 
-void fn_8032F9F0(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x48) = arg1;
+void fn_8032F9F0(S8032F9F0 *arg0, s32 arg1) {
+    arg0->f48 = arg1;
 }
 
-s32 fn_8032FA00(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x48);
+s32 fn_8032FA00(S8032FA00 *arg0) {
+    return arg0->f48;
 }
 
 #pragma cplusplus on
@@ -180,7 +215,7 @@ struct VObj8032FA10 {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_8032FA10(void *arg0) {
+extern "C" void fn_8032FA10(S8032FA10 *arg0) {
     M2C_UNK GXSetVtxDesc(M2C_UNK, M2C_UNK);
     M2C_UNK GXClearVtxDesc();
     M2C_UNK GXSetVtxAttrFmt(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
@@ -238,13 +273,13 @@ extern "C" void fn_8032FA10(void *arg0) {
 
     lbl_804E73E8.a = 0xFF;
     lbl_804E73E8.b = 0;
-    if (M2C_FIELD(arg0, s32 *, 0) != 0 || M2C_FIELD(arg0, u32 *, 4) != 0xFFFFFFFF) {
+    if (arg0->f0 != 0 || arg0->f4 != 0xFFFFFFFF) {
         sp20 = M2C_FIELD(arg0, volatile s32 *, 0);
         sp1C = M2C_FIELD(arg0, s32 *, 4);
         fn_80330D20(&sp20, &sp1C);
         return;
     }
-    o = M2C_FIELD(arg0, void **, 0x48);
+    o = arg0->f48;
     if (o != NULL) {
         switch (((VObj8032FA10 *) o)->s10()) {
         case 0:
@@ -325,11 +360,11 @@ b0=s2[0]; b1=s2[1]; b2=s2[2]; b3=s2[3];
 p[0x18]=a0; p[0x19]=a1; p[0x1A]=a2; p[0x1B]=a3;
 p[0x1C]=b0; p[0x1D]=b1; p[0x1E]=b2; p[0x1F]=b3;
 p[8]=a0; p[9]=a1; p[0xA]=a2; p[0xB]=a3;
-c = M2C_FIELD(p,s32*,0x20)!=1 ? p+0x18 : p+0x1C;
+c = ((S80330500 *)p)->f20!=1 ? p+0x18 : p+0x1C;
 p[12]=c[0]; p[13]=c[1]; p[14]=c[2]; p[15]=c[3];
-c = M2C_FIELD(p,s32*,0x20)!=2 ? p+0x18 : p+0x1C;
+c = ((S80330500 *)p)->f20!=2 ? p+0x18 : p+0x1C;
 p[16]=c[0]; p[17]=c[1]; p[18]=c[2]; p[19]=c[3];
-c = M2C_FIELD(p,s32*,0x20)==0 ? p+0x18 : p+0x1C;
+c = ((S80330500 *)p)->f20==0 ? p+0x18 : p+0x1C;
 p[20]=c[0]; p[21]=c[1]; p[22]=c[2]; p[23]=c[3];
 
 p[11]=p[11]*p[0x42]/255;
@@ -338,89 +373,89 @@ p[19]=p[19]*p[0x42]/255;
 p[23]=p[23]*p[0x42]/255;
 }
 
-f32 fn_80330680(void *arg0) {
-    return M2C_FIELD(arg0, f32 *, 0x24);
+f32 fn_80330680(S8032FA00 *arg0) {
+    return arg0->f24;
 }
 
-f32 fn_80330690(void *arg0) {
-    return M2C_FIELD(arg0, f32 *, 0x28);
+f32 fn_80330690(S8032FA00 *arg0) {
+    return arg0->f28;
 }
 
 #pragma cplusplus on
-extern "C" void fn_803306A0(void *arg0, f32 farg0, f32 farg1) {
+extern "C" void fn_803306A0(S803306A0 *arg0, f32 farg0, f32 farg1) {
     f32 y;
     f32 x;
 
     y = farg1 / (f32) M2C_FIELD(arg0, VObj **, 0x48)->slot2();
     x = farg0 / (f32) M2C_FIELD(arg0, VObj **, 0x48)->slot1();
-    M2C_FIELD(arg0, f32 *, 0x28) = y;
-    M2C_FIELD(arg0, f32 *, 0x24) = x;
+    arg0->f28 = y;
+    arg0->f24 = x;
 }
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" f32 fn_80330770(void *arg0) {
-    return M2C_FIELD(arg0, f32 *, 0x24) * (f32) M2C_FIELD(arg0, VObj **, 0x48)->slot1();
+extern "C" f32 fn_80330770(S80330770 *arg0) {
+    return arg0->f24 * (f32) M2C_FIELD(arg0, VObj **, 0x48)->slot1();
 }
 
-extern "C" f32 fn_803307E0(void *arg0) {
-    return M2C_FIELD(arg0, f32 *, 0x28) * (f32) M2C_FIELD(arg0, VObj **, 0x48)->slot2();
+extern "C" f32 fn_803307E0(S803307E0 *arg0) {
+    return arg0->f28 * (f32) M2C_FIELD(arg0, VObj **, 0x48)->slot2();
 }
 
-extern "C" f32 fn_80330850(void *arg0) {
-    return M2C_FIELD(arg0, f32 *, 0x28) * (f32) M2C_FIELD(arg0, VObj **, 0x48)->slot3();
+extern "C" f32 fn_80330850(S8032FA00 *arg0) {
+    return arg0->f28 * (f32) M2C_FIELD(arg0, VObj **, 0x48)->slot3();
 }
 
 #pragma cplusplus reset
 
-s32 fn_803308C0(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x43);
+s32 fn_803308C0(S8032FA00 *arg0) {
+    return arg0->f43;
 }
 
-f32 fn_803308D0(void *arg0) {
-    return M2C_FIELD(arg0, f32 *, 0x44);
+f32 fn_803308D0(S8032FA00 *arg0) {
+    return arg0->f44;
 }
 
 #pragma push
 #pragma cplusplus on
-extern "C" f32 fn_803308E0(void *arg0,s32 arg1) {
-void fn_80330A90(void *,void *,f32,f32,f32);
+extern "C" f32 fn_803308E0(S8032FA00 *arg0,s32 arg1) {
+void fn_80330A90(S8032FA00 *,void *,f32,f32,f32);
 u8 glyph[24]; f32 centered; f32 offset; f32 width; VObj80331 *font;
 font=M2C_FIELD(arg0,VObj80331 **,0x48);
 font->slot18(glyph,arg1);
-if(M2C_FIELD(arg0,u8 *,0x43)) {
-centered=M2C_FIELD(arg0,f32 *,0x44)-(f32)(s8)glyph[6]*M2C_FIELD(arg0,f32 *,0x24);
-width=M2C_FIELD(arg0,f32 *,0x44);
-offset=centered/2.0f+(f32)(s8)glyph[4]*M2C_FIELD(arg0,f32 *,0x24);
+if(arg0->f43) {
+centered=arg0->f44-(f32)(s8)glyph[6]*arg0->f24;
+width=arg0->f44;
+offset=centered/2.0f+(f32)(s8)glyph[4]*arg0->f24;
 } else {
-width=(f32)(s8)glyph[6]*M2C_FIELD(arg0,f32 *,0x24);
-offset=(f32)(s8)glyph[4]*M2C_FIELD(arg0,f32 *,0x24);
+width=(f32)(s8)glyph[6]*arg0->f24;
+offset=(f32)(s8)glyph[4]*arg0->f24;
 }
-fn_80330A90(arg0,glyph,M2C_FIELD(arg0,f32 *,0x2C)+offset,M2C_FIELD(arg0,f32 *,0x30),M2C_FIELD(arg0,f32 *,0x34));
-M2C_FIELD(arg0,f32 *,0x2C)+=width;
+fn_80330A90(arg0,glyph,arg0->f2C+offset,arg0->f30,M2C_FIELD(arg0,f32 *,0x34));
+arg0->f2C+=width;
 return width;
 }
 #pragma pop
 
-void fn_80330A20(void *arg0, f32 farg0, f32 farg1) {
-    M2C_FIELD(arg0, f32 *, 0x2C) = farg0;
-    M2C_FIELD(arg0, f32 *, 0x30) = farg1;
+void fn_80330A20(S8032FA00 *arg0, f32 farg0, f32 farg1) {
+    arg0->f2C = farg0;
+    arg0->f30 = farg1;
 }
 
-void fn_80330A30(void *arg0, f32 farg0) {
-    M2C_FIELD(arg0, f32 *, 0x2C) = farg0;
+void fn_80330A30(S8032FA00 *arg0, f32 farg0) {
+    arg0->f2C = farg0;
 }
 
-void fn_80330A40(void *arg0, f32 farg0) {
-    M2C_FIELD(arg0, f32 *, 0x30) = farg0;
+void fn_80330A40(S8032FA00 *arg0, f32 farg0) {
+    arg0->f30 = farg0;
 }
 
-void fn_80330A50(void *arg0, f32 farg0) {
-    M2C_FIELD(arg0, f32 *, 0x2C) = (f32) (M2C_FIELD(arg0, f32 *, 0x2C) + farg0);
+void fn_80330A50(S8032FA00 *arg0, f32 farg0) {
+    arg0->f2C = (f32) (arg0->f2C + farg0);
 }
 
-void fn_80330A60(void *arg0, f32 farg0) {
-    M2C_FIELD(arg0, f32 *, 0x30) = (f32) (M2C_FIELD(arg0, f32 *, 0x30) + farg0);
+void fn_80330A60(S8032FA00 *arg0, f32 farg0) {
+    arg0->f30 = (f32) (arg0->f30 + farg0);
 }
 
 f32 fn_80330A70(void *arg0) {
@@ -431,8 +466,8 @@ f32 fn_80330A80(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x30);
 }
 
-void fn_80330A90(void *arg0, void *arg1, f32 x, f32 y, f32 z);
-void fn_80330A90(void *arg0, void *arg1, f32 x, f32 y, f32 z) {
+void fn_80330A90(S8032FA00 *arg0, void *arg1, f32 x, f32 y, f32 z);
+void fn_80330A90(S8032FA00 *arg0, void *arg1, f32 x, f32 y, f32 z) {
     void GXBegin(s32, s32, u16);
     M2C_UNK fn_80314D70(void *, u32, u16, u16, s32, s32, s32, s32);
     M2C_UNK fn_80314FD0(void *, s32, s32, M2C_UNK, M2C_UNK, M2C_UNK, f32, f32, f32);
@@ -457,17 +492,17 @@ void fn_80330A90(void *arg0, void *arg1, f32 x, f32 y, f32 z) {
     ut0 = (u32)(M2C_FIELD(arg1, u16 *, 0x12) << 15) / M2C_FIELD(arg1, u16 *, 0xE);
     us1 = (u32)((M2C_FIELD(arg1, u16 *, 0x10) + w) << 15) / M2C_FIELD(arg1, u16 *, 0xC);
     ut1 = (u32)((M2C_FIELD(arg1, u16 *, 0x12) + h) << 15) / M2C_FIELD(arg1, u16 *, 0xE);
-    x2 = x + w * M2C_FIELD(arg0, f32 *, 0x24);
-    y2 = y + h * M2C_FIELD(arg0, f32 *, 0x28);
+    x2 = x + w * arg0->f24;
+    y2 = y + h * arg0->f28;
     s0=us0;t0=ut0;s1=us1;t1=ut1;
     key.slot = 0;
     image=M2C_FIELD(arg1, u32 *, 0); key.texture=image;
-    key.filter.atSmall = M2C_FIELD(arg0, s32 *, 0x38);
-    key.filter.atLarge = M2C_FIELD(arg0, s32 *, 0x3C);
+    key.filter.atSmall = arg0->f38;
+    key.filter.atLarge = arg0->f3C;
     changed = (key.slot != lbl_804E73E8.a || key.texture != lbl_804E73E8.b || key.filter.atSmall != lbl_804E73E8.c || key.filter.atLarge != lbl_804E73E8.d);
     if (changed) {
         fn_80314D70(texobj, image, M2C_FIELD(arg1,u16*,0xC), M2C_FIELD(arg1,u16*,0xE), M2C_FIELD(arg1, s32 *, 8), 0, 0, 0);
-        fn_80314FD0(texobj, M2C_FIELD(arg0, s32 *, 0x38), M2C_FIELD(arg0, s32 *, 0x3C), 0, 0, 0, 0.0f, 0.0f, 0.0f);
+        fn_80314FD0(texobj, arg0->f38, arg0->f3C, 0, 0, 0, 0.0f, 0.0f, 0.0f);
         GXLoadTexObj(texobj, 0);
         ((LoadingTex *)&lbl_804E73E8)->slot = key.slot;
         ((LoadingTex *)&lbl_804E73E8)->texture = key.texture;

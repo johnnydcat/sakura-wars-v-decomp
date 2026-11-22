@@ -1,5 +1,19 @@
 /* Functions from 0x8013DED0 to 0x8013E184, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S_SelValue8013AC4C_8013DED0: first parameter of SelValue8013AC4C */
+#define S_SelValue8013AC4C_8013DED0_MEMBERS \
+    u8 p0[0x21C]; \
+    void *f21C;
+typedef struct S_SelValue8013AC4C_8013DED0 { S_SelValue8013AC4C_8013DED0_MEMBERS } S_SelValue8013AC4C_8013DED0;
+/* Obj80400A50: vtable lbl_80400A50 (auto/text_8013DED0.c) */
+#define Obj80400A50_MEMBERS
+typedef struct Obj80400A50 { u8 unused; } Obj80400A50;
+/* Obj80400AA4: vtable lbl_80400AA4 (auto/text_8013DED0.c) */
+#define Obj80400AA4_MEMBERS \
+    u8 p0[0x4]; \
+    u32 f4;
+typedef struct Obj80400AA4 { Obj80400AA4_MEMBERS } Obj80400AA4;
 
 extern void *lbl_80400A50[];
 extern void *lbl_80400AA4[];
@@ -15,7 +29,7 @@ void fn_800F0470(s32 arg0);
 void fn_800F0478(s32 arg0);
 s32 fn_800F054C(void);
 s32 fn_800F0554(void);
-s32 fn_8013DF20(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 fn_8013DF20(Obj80400AA4 *arg0, s32 arg1, s32 arg2, s32 arg3);
 M2C_UNK fn_8013E01C(void *arg0, s32 arg1);
 M2C_UNK fn_8013E094(void *arg0, s32 arg1);
 void fn_8013E104(s32 arg0);
@@ -122,14 +136,14 @@ f32 fn_800B4758(s32);
 M2C_UNK fn_801CE010(void *, void *);
 M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
 }
-static inline s32 SelValue8013AC4C(void *owner, s32 id, s32 variant) {
+static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8013DED0 *owner, s32 id, s32 variant) {
     void *entry;
     u32 index;
     void *table;
 
-    if (M2C_FIELD(owner, void **, 0x21C) == NULL) return 0;
+    if (owner->f21C == NULL) return 0;
     index = fn_801B2D10(owner, id);
-    table = M2C_FIELD(owner, void **, 0x21C);
+    table = owner->f21C;
     if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) entry = NULL;
     else entry = (u8 *)M2C_FIELD(table, void **, 0x1C) + index * 12;
     if (entry == NULL) return 0;
@@ -176,12 +190,12 @@ void *fn_8013DED0(void *arg0) {
     return arg0;
 }
 
-s32 fn_8013DF20(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 fn_8013DF20(Obj80400AA4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_8001787C(s32);
     void *fn_8013DFB4();
     void *temp_r3;
 
-    if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
+    if (arg0->f4 & 0x40000000) {
         return 0;
     }
     if (arg1 == 0x15) {

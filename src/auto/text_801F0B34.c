@@ -1,5 +1,13 @@
 /* Functions from 0x801F0B34 to 0x801F11C8, a part of text_801EE264.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S801F1088: first parameter of fn_801F1088 */
+#define S801F1088_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8; \
+    f32 fC;
+typedef struct S801F1088 { S801F1088_MEMBERS } S801F1088;
 f32 lbl_80408AF0[52][3][4] = {
     { { 0.0f, 0.0f, 152.0f, 0.0f }, { 5.0f, 0.0f, 120.0f, 0.0f }, { -7.0f, 0.0f, 158.0f, 0.0f } },
     { { 0.0f, 0.0f, 130.0f, 0.0f }, { 5.0f, 0.0f, 130.0f, 0.0f }, { -7.0f, 0.0f, 140.0f, 0.0f } },
@@ -227,17 +235,17 @@ s32 fn_801F0FB4(f32 *arg0) {
     return angle;
 }
 
-void fn_801F1088(void *arg0, s32 arg1) {
+void fn_801F1088(S801F1088 *arg0, s32 arg1) {
     M2C_UNK fn_8039E28C(f32 *);
     M2C_UNK fn_8039E750(void *, f32 *, void *);
     M2C_UNK fn_8039E9C0(f32 *, f32 *, s32);
 
     f32 mtx[12];
 
-    M2C_FIELD(arg0, f32 *, 0) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 4) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 8) = 1.0f;
-    M2C_FIELD(arg0, f32 *, 0xC) = 1.0f;
+    arg0->f0 = 0.0f;
+    arg0->f4 = 0.0f;
+    arg0->f8 = 1.0f;
+    arg0->fC = 1.0f;
     fn_8039E28C(mtx);
     fn_8039E9C0(mtx, mtx, arg1);
     fn_8039E750(arg0, mtx, arg0);

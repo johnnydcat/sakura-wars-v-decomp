@@ -1,5 +1,12 @@
 /* Functions from 0x80047A64 to 0x80047CB0, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj803E5180.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S_SetScaledVec80047B9C_80047A64: first parameter of SetScaledVec80047B9C */
+#define S_SetScaledVec80047B9C_80047A64_MEMBERS \
+    u8 p0[0x30]; \
+    f32 f30;
+typedef struct S_SetScaledVec80047B9C_80047A64 { S_SetScaledVec80047B9C_80047A64_MEMBERS } S_SetScaledVec80047B9C_80047A64;
 extern void *lbl_803E61F8[16];
 
 extern s32 lbl_8056FDA0;
@@ -46,9 +53,9 @@ static inline void SetVec4_80046DF0(f32 *dst, f32 x, f32 y, f32 z, f32 w) {
     dst[3] = w;
 }
 
-static inline void SetScaledVec80047B9C(void *self, f32 *src, f32 t) {
+static inline void SetScaledVec80047B9C(S_SetScaledVec80047B9C_80047A64 *self, f32 *src, f32 t) {
 
-SetVec4_80046DF0(&M2C_FIELD(self,f32 *,0x30),t*SwapF32Pair_8005F35C(src)+1.0f,t*SwapF32Pair_8005F35C(src+1)+1.0f,t*SwapF32Pair_8005F35C(src+2)+1.0f,1.0f);
+SetVec4_80046DF0(&self->f30,t*SwapF32Pair_8005F35C(src)+1.0f,t*SwapF32Pair_8005F35C(src+1)+1.0f,t*SwapF32Pair_8005F35C(src+2)+1.0f,1.0f);
 }
 
 #pragma cplusplus on
@@ -98,24 +105,24 @@ f32 fn_80022DB8(void *arg0, u32 arg1);
 
 void fn_800233D8(void);
 
-M2C_UNK fn_80047A64(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+M2C_UNK fn_80047A64(Obj803E61F8 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *fn_80022978();
 
     fn_80022978(arg0);
-    M2C_FIELD(arg0, void **, 4) = lbl_803E61F8;
-    M2C_FIELD(arg0, f32 *, 0x30) = 1.0f;
-    M2C_FIELD(arg0, f32 *, 0x34) = 1.0f;
-    M2C_FIELD(arg0, f32 *, 0x38) = 1.0f;
-    M2C_FIELD(arg0, f32 *, 0x3C) = 1.0f;
+    arg0->f4 = lbl_803E61F8;
+    arg0->f30 = 1.0f;
+    arg0->f34 = 1.0f;
+    arg0->f38 = 1.0f;
+    arg0->f3C = 1.0f;
     return (M2C_UNK) arg0;
 }
 
-M2C_UNK fn_80047AB4(void *arg0, s32 arg1) {
+M2C_UNK fn_80047AB4(Obj803E61F8 *arg0, s32 arg1) {
     M2C_UNK fn_80022A28(void *, s32);
     void fn_8001BB1C();
 
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, void **, 0x4) = lbl_803E61F8;
+        arg0->f4 = lbl_803E61F8;
         M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) | 0x08000000);
         fn_80022A28(arg0, 0);
         if (arg1 > 0) {
@@ -126,7 +133,7 @@ M2C_UNK fn_80047AB4(void *arg0, s32 arg1) {
 }
 
 void fn_80047B24(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    M2C_UNK fn_80047A64(void *, void *, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80047A64(Obj803E61F8 *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
 
     ptr = (void *) fn_8001BB14(0x40);
@@ -147,23 +154,23 @@ void fn_80047B9C(void *arg0) {
 f32 fn_80022DB8(void *,u32);
 u32 raw;
 f32 t;
-raw=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0xC);
+raw=M2C_FIELD(((Obj803E61F8 *)arg0)->f2C,u32 *,0xC);
 t=fn_80022DB8(arg0,((raw>>24)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000)));
 SetScaledVec80047B9C(arg0,M2C_FIELD(arg0,f32 **,0x2C),t);
 }
 
-void fn_80047C50(void *arg0) {
+void fn_80047C50(Obj803E61F8 *arg0) {
     M2C_UNK fn_80022D84(void *);
 
     if (fn_80022D84(arg0) == 0) {
-        M2C_FIELD(arg0, u32 *, 0) &= 0xEFFFFFFF;
+        arg0->f0 &= 0xEFFFFFFF;
     }
 }
 
-void fn_80047C90(void *arg0, s32 arg1) {
+void fn_80047C90(Obj803E61F8 *arg0, s32 arg1) {
     M2C_UNK fn_8039E3D0(s32, s32, void *);
 
-    if (M2C_FIELD(arg0, u32 *, 0) & 0x10000000) {
+    if (arg0->f0 & 0x10000000) {
         fn_8039E3D0(arg1, arg1, (char *) arg0 + 0x30);
     }
 }

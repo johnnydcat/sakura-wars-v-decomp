@@ -1,5 +1,21 @@
 /* Functions from 0x8038D268 to 0x8038DC78, a part of text_803866D0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/S8038D90C.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S8038D4F8: first parameter of fn_8038D4F8, fn_8038DB3C, fn_8038DC1C */
+#define S8038D4F8_MEMBERS \
+    s32 f0; \
+    u8 p4[0x4]; \
+    s32 f8; \
+    s16 fC; \
+    s16 fE; \
+    s16 *f10;
+typedef struct S8038D4F8 { S8038D4F8_MEMBERS } S8038D4F8;
+/* S8038DC5C: first parameter of fn_8038DC5C */
+#define S8038DC5C_MEMBERS \
+    u8 p0[0x8]; \
+    s32 f8;
+typedef struct S8038DC5C { S8038DC5C_MEMBERS } S8038DC5C;
 
 typedef u16 *E594Arg;
 
@@ -88,7 +104,7 @@ fn_8038D124(p,buf,end,idx);arg2--;arg1+=0x30;
 }
 }
 
-void fn_8038D4F8(void *arg0, void *arg1) {
+void fn_8038D4F8(S8038D4F8 *arg0, void *arg1) {
 void fn_8039E2A8(s32,s32,s32);
 void fn_8038E8B8(s32,s32,s32,s32,s32,s32*);
 void fn_8038E668(u16*,u16*,s32);
@@ -100,7 +116,7 @@ s32 idx1,idx2,idx,index;
 s16 *p;
 void *node;
 s32 n;
-p=M2C_FIELD(arg0,s16**,0x10);
+p=arg0->f10;
 node=arg1;
 fn_80388C98();
 n=p[2]+p[10];
@@ -114,7 +130,7 @@ index=0;
 while(node) {
 if(M2C_FIELD(node,s32*,8)) {
 fn_8039E2A8((s32)mtx,(s32)lbl_8056EA30,M2C_FIELD(node,s32*,8));
-if(M2C_FIELD(arg0,s32*,8)) {
+if(arg0->f8) {
 s32 next=fn_8038DB3C(arg0,mtx[11]);
 if(index!=next) {
 index=next;
@@ -206,13 +222,13 @@ M2C_UNK fn_8038D85C(void *arg0, void *arg1) {
     return 1;
 }
 
-void fn_8038D90C(void *arg0) {
+void fn_8038D90C(S8038D90C *arg0) {
 u32 swapped;
 u8 *a,*b,*c,*d;
 u32 *previous,*current;
 s32 outer, middle, inner, count;
-outer=M2C_FIELD(arg0,s16 *,4);
-a=M2C_FIELD(arg0,u8 **,12);
+outer=arg0->f4;
+a=arg0->fC;
 for(;outer>0;a+=0x60,outer--) {
 b=M2C_FIELD(a,u8 **,0x24);
 middle=M2C_FIELD(a,s32 *,0x20);
@@ -317,7 +333,7 @@ s32 fn_8038DB3C(void *arg0, f32 arg1) {
             break;
         }
     }
-    for (i = 0; i < M2C_FIELD(arg0, s16 *, 0xC); i++) {
+    for (i = 0; i < ((S8038D4F8 *)arg0)->fC; i++) {
         if (M2C_FIELD(s->e[i], s16 *, 0x1E) > var_r6) {
             if (i > 0) {
                 i--;
@@ -331,16 +347,16 @@ s32 fn_8038DB3C(void *arg0, f32 arg1) {
     return i;
 }
 
-void fn_8038DC1C(void *arg0, f32 arg1) {
+void fn_8038DC1C(S8038D4F8 *arg0, f32 arg1) {
     s32 fn_8038DB3C(void *, f32);
     s32 i = fn_8038DB3C(arg0, arg1);
 
-    M2C_FIELD(arg0, s32 *, 0) = M2C_FIELD((s32 *)arg0 + i, s32 *, 0x10);
-    M2C_FIELD(arg0, s16 *, 0xE) = i;
+    arg0->f0 = M2C_FIELD((s32 *)arg0 + i, s32 *, 0x10);
+    arg0->fE = i;
 }
 
-void fn_8038DC5C(void *arg0, s32 arg1, f32 farg0) {
-    if (M2C_FIELD(arg0, s32 *, 8) != 0) {
+void fn_8038DC5C(S8038DC5C *arg0, s32 arg1, f32 farg0) {
+    if (arg0->f8 != 0) {
         M2C_FIELD((f32 *)arg0 + arg1, f32 *, 0x20) = farg0;
     }
 }

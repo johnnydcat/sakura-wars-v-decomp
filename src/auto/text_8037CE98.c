@@ -1,5 +1,20 @@
 /* Functions from 0x8037CE98 to 0x8037D4C8, a part of text_80379718.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/S8037D48C.h"
+#include "cls/Obj803DF4E0.h"
+#include "cls/Obj803DFE00.h"
+#include "cls/Obj80439648.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S80065DF8: first parameter of fn_8037D40C, fn_8037D4B4 */
+#define S80065DF8_MEMBERS \
+    u8 p0[0x14]; \
+    s32 f14;
+typedef struct S80065DF8 { S80065DF8_MEMBERS } S80065DF8;
+/* S8037D4A0: first parameter of fn_8037D4A0 */
+#define S8037D4A0_MEMBERS \
+    u8 p0[0x14]; \
+    s32 f14;
+typedef struct S8037D4A0 { S8037D4A0_MEMBERS } S8037D4A0;
 
 typedef void Fn_8037D88C_t(void *, s32);
 
@@ -261,38 +276,38 @@ void fn_8037D1A4(void *arg0, s32 arg1) {
     fn_8037DE9C(arg0, var_r4);
 }
 
-void *fn_8037D1B4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void *fn_8037D1B4(Obj80439648 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 fn_8037D510();
     extern void * lbl_80439648[];
     s32 zero = 0;
 
-    M2C_FIELD(arg0, s32 *, 4) = zero;
-    M2C_FIELD(arg0, s32 *, 8) = zero;
-    M2C_FIELD(arg0, s32 *, 0xC) = zero;
-    M2C_FIELD(arg0, void **, 0x10) = lbl_80439648;
-    M2C_FIELD(arg0, s32 *, 0) = 0x50414548;
-    M2C_FIELD(arg0, s32 *, 0x18) = zero;
-    M2C_FIELD(arg0, s8 *, 0x20) = zero;
-    M2C_FIELD(arg0, s8 *, 0x21) = zero;
-    M2C_FIELD(arg0, s32 *, 0x1C) = zero;
+    arg0->f4 = zero;
+    arg0->f8 = zero;
+    arg0->fC = zero;
+    arg0->f10 = lbl_80439648;
+    arg0->f0 = 0x50414548;
+    arg0->f18 = zero;
+    arg0->f20 = zero;
+    arg0->f21 = zero;
+    arg0->f1C = zero;
     if (fn_8037D510(arg1, arg2, arg3, 0) != 0) {
-        M2C_FIELD(arg0, s32 *, 0x14) = arg1;
-        M2C_FIELD(arg0, s32 *, 4) |= 0x20000000;
+        arg0->f14 = arg1;
+        arg0->f4 |= 0x20000000;
     } else {
-        M2C_FIELD(arg0, s32 *, 0x14) = zero;
-        M2C_FIELD(arg0, s32 *, 4) |= 0x40000000;
+        arg0->f14 = zero;
+        arg0->f4 |= 0x40000000;
     }
     return arg0;
 }
 
-void *fn_8037D26C(void *arg0, s32 arg1) {
+void *fn_8037D26C(Obj803DF4E0 *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     extern u8 lbl_803DF4E0[];
 
     if (arg0 != NULL) {
         if (arg0 != NULL) {
             M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DF4E0;
-            M2C_FIELD(arg0, s32 *, 0) = 0x44414544;
+            arg0->f0 = 0x44414544;
         }
         if (arg1 > 0) {
             fn_8000D810(arg0);
@@ -344,14 +359,14 @@ M2C_UNK fn_8037D388(s32 arg0, s32 arg1, s32 arg2) {
     fn_8037CEB0();
 }
 
-void fn_8037D40C(void *arg0, s32 *arg1, s32 arg2) {
+void fn_8037D40C(S80065DF8 *arg0, s32 *arg1, s32 arg2) {
     M2C_UNK fn_8037DD20(s32, void *, s32);
     s32 tmp[8];
 
     if (arg2 == 0) {
         arg2 = 0;
     }
-    fn_8037DD20(M2C_FIELD(arg0, s32 *, 0x14), tmp, arg2);
+    fn_8037DD20(arg0->f14, tmp, arg2);
     arg1[0] = tmp[0];
     arg1[1] = tmp[1];
     arg1[2] = tmp[2];
@@ -362,7 +377,7 @@ void fn_8037D40C(void *arg0, s32 *arg1, s32 arg2) {
     arg1[7] = tmp[7];
 }
 
-void fn_8037D48C(void *arg0, s32 arg1) {
+void fn_8037D48C(S8037D48C *arg0, s32 arg1) {
     M2C_UNK fn_8037DDEC(s32, s32);
     s32 var_r4;
 
@@ -370,10 +385,10 @@ void fn_8037D48C(void *arg0, s32 arg1) {
     if (var_r4 == 0) {
         var_r4 = 0;
     }
-    fn_8037DDEC(M2C_FIELD(arg0, s32 *, 0x14), var_r4);
+    fn_8037DDEC(arg0->f14, var_r4);
 }
 
-void fn_8037D4A0(void *arg0, s32 arg1) {
+void fn_8037D4A0(S8037D4A0 *arg0, s32 arg1) {
     M2C_UNK fn_8037DE20(s32, s32);
     s32 var_r4;
 
@@ -381,10 +396,10 @@ void fn_8037D4A0(void *arg0, s32 arg1) {
     if (var_r4 == 0) {
         var_r4 = 0;
     }
-    fn_8037DE20(M2C_FIELD(arg0, s32 *, 0x14), var_r4);
+    fn_8037DE20(arg0->f14, var_r4);
 }
 
-void fn_8037D4B4(void *arg0, s32 arg1) {
+void fn_8037D4B4(S80065DF8 *arg0, s32 arg1) {
     M2C_UNK fn_8037DE54(s32, s32);
     s32 var_r4;
 
@@ -392,7 +407,7 @@ void fn_8037D4B4(void *arg0, s32 arg1) {
     if (var_r4 == 0) {
         var_r4 = 0;
     }
-    fn_8037DE54(M2C_FIELD(arg0, s32 *, 0x14), var_r4);
+    fn_8037DE54(arg0->f14, var_r4);
 }
 
 s32 fn_8037D510(void *arg0, s32 arg1, s32 arg2, s32 name);

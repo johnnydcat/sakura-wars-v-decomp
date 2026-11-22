@@ -1,5 +1,6 @@
 /* Functions from 0x80317D60 to 0x80317E70, a part of text_80317BB0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj804228D8.h"
 
 extern void *lbl_804228D8[4];
 extern void *lbl_80422920[26];
@@ -150,9 +151,9 @@ struct VHolder {
 
 void fn_80317C10(void *arg0);
 
-void *fn_80317D60(void *arg0) {
-    M2C_FIELD(arg0, u8 **, 0) = (u8 *)lbl_804228D8;
-    M2C_FIELD(arg0, s32 *, 0x20) = 0;
+void *fn_80317D60(Obj804228D8 *arg0) {
+    arg0->f0 = (u8 *)lbl_804228D8;
+    arg0->f20 = 0;
     M2C_FIELD(arg0, s32 *, 0x24) = 0;
     return arg0;
 }
@@ -167,20 +168,20 @@ void *fn_80317D80(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_80317DC0(void *arg0) {
+extern "C" void fn_80317DC0(Obj804228D8 *arg0) {
     struct It { void *p; } it, end;
     s32 flag;
     void *list;
-    if (M2C_FIELD(arg0, s32 *, 0x14) == 1) {
+    if (arg0->f14 == 1) {
         ((VSlots *) arg0)->s01();
         flag = 1;
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0x24), f32 *, 0x10) = M2C_FIELD(arg0, f32 *, 0xC);
+        M2C_FIELD(arg0->f24, f32 *, 0x10) = arg0->fC;
     } else { flag = 0; }
     list = M2C_FIELD(arg0, void **, 0x20);
     it.p = M2C_FIELD(list, void **, 0x10);
     end.p = (u8 *) list + 0x10;
     while (it.p != end.p) {
-        M2C_FIELD(it.p, VSlots **, 8)->s20(M2C_FIELD(arg0, void **, 0x24), flag, 0);
+        M2C_FIELD(it.p, VSlots **, 8)->s20(arg0->f24, flag, 0);
         it.p = M2C_FIELD(it.p, void **, 0);
     }
 }

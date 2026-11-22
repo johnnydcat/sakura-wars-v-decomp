@@ -1,5 +1,21 @@
 /* Functions from 0x80097670 to 0x80097850, a part of text_80096048.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj803EAD80.h"
+/* structs of this unit (struct conversion, hgen) */
+/* Obj803EAE28: vtable lbl_803EAE28 (auto/text_80097670.c) */
+#define Obj803EAE28_MEMBERS \
+    u8 p0[0x114]; \
+    s32 f114;
+typedef struct Obj803EAE28 { Obj803EAE28_MEMBERS } Obj803EAE28;
+/* Obj803EAE44: vtable lbl_803EAE44 (auto/text_80097670.c) */
+#define Obj803EAE44_MEMBERS
+typedef struct Obj803EAE44 { u8 unused; } Obj803EAE44;
+/* Obj803EAE50: vtable lbl_803EAE50 (auto/text_80097670.c) */
+#define Obj803EAE50_MEMBERS \
+    u8 p0[0x12C]; \
+    s32 f12C; \
+    s32 f130;
+typedef struct Obj803EAE50 { Obj803EAE50_MEMBERS } Obj803EAE50;
 extern const u8 lbl_80571AA8[];
 extern void * lbl_803EADD8[];
 extern void * lbl_803EAE18[];
@@ -13,19 +29,19 @@ void fn_80096928(void *arg0, s32 arg1);
 
 void * fn_8009695C(void *arg0, s32 arg1);
 
-M2C_UNK fn_80097670(void *arg0, s32 arg1) {
+M2C_UNK fn_80097670(Obj803EAE18 *arg0, s32 arg1) {
     M2C_UNK fn_800B694C(void *);
 
     void *p;
 
     fn_80096928(arg0, arg1);
-    M2C_FIELD(arg0, void **, 0x10) = lbl_803EAE18;
+    arg0->f10 = lbl_803EAE18;
     p = (u8 *) arg0 + 0x1C;
     fn_800B694C(p);
     M2C_FIELD(p, s32 *, 0x114) = 0;
     M2C_FIELD(p, void **, 0x10) = lbl_803EAE28;
     M2C_FIELD(p, s32 *, 0x110) = 0;
-    M2C_FIELD(arg0, void **, 0x18) = lbl_803EADD8;
+    arg0->f18 = lbl_803EADD8;
     return (M2C_UNK) arg0;
 }
 
@@ -63,20 +79,20 @@ s32 fn_800977A8(void) {
     return 1;
 }
 
-s32 fn_800977B0(void *arg0, void *arg1) {
+s32 fn_800977B0(Obj803EAE50 *arg0, void *arg1) {
     s32 a = M2C_FIELD(arg1, s32 *, 0xC);
     s32 b = M2C_FIELD(arg1, s32 *, 0x8);
 
-    M2C_FIELD(arg0, s32 *, 0x12C) = b;
-    M2C_FIELD(arg0, s32 *, 0x130) = a;
+    arg0->f12C = b;
+    arg0->f130 = a;
     return 1;
 }
 
-void fn_800977C8(void *arg0) {
+void fn_800977C8(Obj803EAE28 *arg0) {
     void (*cb)(void *, s32) = M2C_FIELD(arg0, void (**)(void *, s32), 0x110);
 
     if (cb != NULL) {
-        cb(arg0, M2C_FIELD(arg0, s32 *, 0x114));
+        cb(arg0, arg0->f114);
     }
 }
 

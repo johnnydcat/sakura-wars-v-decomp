@@ -1,0 +1,16 @@
+#ifndef CLS_S8039828C_H
+#define CLS_S8039828C_H
+/* S8039828C: first parameter of fn_8039828C, fn_80399ADC, fn_803A193C */
+#define S8039828C_MEMBERS \
+    s32 f0; \
+    u16 f4; \
+    u16 f6; \
+    void *f8; \
+    s32 fC; \
+    s32 f10; \
+    u32 f14; \
+    s32 f18; \
+    u32 f1C; \
+    u8 f20;
+typedef struct S8039828C { S8039828C_MEMBERS } S8039828C;
+#endif

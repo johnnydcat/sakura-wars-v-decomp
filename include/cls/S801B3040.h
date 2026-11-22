@@ -1,0 +1,40 @@
+#ifndef CLS_S801B3040_H
+#define CLS_S801B3040_H
+/* S801B3040: first parameter of fn_801B3040 */
+#define S801B3040_MEMBERS \
+    void *f0; \
+    s32 f4; \
+    s32 f8; \
+    u8 pC[0x10]; \
+    u32 f1C; \
+    u8 p20[0x28]; \
+    void *f48; \
+    u8 p4C[0x8]; \
+    u32 f54; \
+    u8 p58[0x4C]; \
+    u32 fA4; \
+    u8 pA8[0x4]; \
+    u32 fAC; \
+    u32 fB0; \
+    u8 pB4[0x8]; \
+    f32 fBC; \
+    f32 fC0; \
+    f32 fC4; \
+    f32 fC8; \
+    u8 pCC[0x1C]; \
+    u32 fE8; \
+    s32 fEC; \
+    u8 pF0[0xC]; \
+    f32 fFC; \
+    u8 p100[0x4]; \
+    s32 f104; \
+    u8 p108[0x8]; \
+    s32 f110; \
+    u8 p114[0x30]; \
+    s32 f144; \
+    s32 f148; \
+    s32 f14C; \
+    u8 p150[0xCC]; \
+    void *f21C;
+typedef struct S801B3040 { S801B3040_MEMBERS } S801B3040;
+#endif

@@ -1,5 +1,47 @@
 /* Functions from 0x8029CC20 to 0x8029D118, a part of text_8029CC20.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/S8029CEC0.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S8029CE00: first parameter of fn_8029CE00 */
+#define S8029CE00_MEMBERS \
+    void *f0;
+typedef struct S8029CE00 { S8029CE00_MEMBERS } S8029CE00;
+/* S8029CE60: first parameter of fn_8029CE60 */
+#define S8029CE60_MEMBERS \
+    void *f0;
+typedef struct S8029CE60 { S8029CE60_MEMBERS } S8029CE60;
+/* S8029CF10: first parameter of fn_8029CF10 */
+#define S8029CF10_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    s32 f8; \
+    s8 fC;
+typedef struct S8029CF10 { S8029CF10_MEMBERS } S8029CF10;
+/* S8029CF40: first parameter of fn_8029CF40 */
+#define S8029CF40_MEMBERS \
+    u8 p0[0x10]; \
+    s32 f10; \
+    f32 f14;
+typedef struct S8029CF40 { S8029CF40_MEMBERS } S8029CF40;
+/* S8029CF60: first parameter of fn_8029CF60 */
+#define S8029CF60_MEMBERS \
+    u8 p0[0x4]; \
+    f32 f4; \
+    u32 f8; \
+    u8 pC[0x4]; \
+    u32 f10; \
+    f32 f14;
+typedef struct S8029CF60 { S8029CF60_MEMBERS } S8029CF60;
+/* S8029D000: first parameter of fn_8029D000 */
+#define S8029D000_MEMBERS \
+    f32 f0; \
+    u8 p4[0x4]; \
+    u32 f8; \
+    u8 fC; \
+    u8 pD[0x3]; \
+    u32 f10; \
+    f32 f14;
+typedef struct S8029D000 { S8029D000_MEMBERS } S8029D000;
 
 typedef const void *Arg8029D000;
 
@@ -136,7 +178,7 @@ s32 fn_8029CE00(s32 arg0) {
 
     level = OSDisableInterrupts();
     count = 0;
-    for (node = M2C_FIELD(arg0, void **, 0); node != NULL; node = M2C_FIELD(node, void **, 0)) {
+    for (node = ((S8029CE00 *)arg0)->f0; node != NULL; node = M2C_FIELD(node, void **, 0)) {
         count++;
     }
     OSRestoreInterrupts(level);
@@ -150,7 +192,7 @@ void *fn_8029CE60(s32 arg0) {
     void *node;
 
     level = OSDisableInterrupts();
-    node = M2C_FIELD(arg0, void **, 0);
+    node = ((S8029CE60 *)arg0)->f0;
     if (node == NULL) {
         OSRestoreInterrupts(level);
         return NULL;
@@ -166,24 +208,24 @@ void fn_8029CEC0(s32 arg0, void *arg1) {
     s32 level;
 
     level = OSDisableInterrupts();
-    M2C_FIELD(arg1, s32 *, 0) = M2C_FIELD(arg0, s32 *, 0);
+    M2C_FIELD(arg1, s32 *, 0) = ((S8029CEC0 *)arg0)->f0;
     M2C_FIELD(arg0, void **, 0) = arg1;
     OSRestoreInterrupts(level);
 }
 
-void fn_8029CF10(void *arg0) {
-    M2C_FIELD(arg0, f32 *, 0) = 0.0f;
-    M2C_FIELD(arg0, s8 *, 0xC) = 1;
-    M2C_FIELD(arg0, f32 *, 4) = 6.25f;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+void fn_8029CF10(S8029CF10 *arg0) {
+    arg0->f0 = 0.0f;
+    arg0->fC = 1;
+    arg0->f4 = 6.25f;
+    arg0->f8 = 0;
 }
 
-void fn_8029CF40(void *arg0) {
-    M2C_FIELD(arg0, f32 *, 0x14) = (f32) 0.0f;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+void fn_8029CF40(S8029CF40 *arg0) {
+    arg0->f14 = (f32) 0.0f;
+    arg0->f10 = 0;
 }
 
-void fn_8029CF60(void *arg0, s32 arg1) {
+void fn_8029CF60(S8029CF60 *arg0, s32 arg1) {
     f32 temp_f1;
     s32 var_r4;
     u32 temp_r0;
@@ -191,21 +233,21 @@ void fn_8029CF60(void *arg0, s32 arg1) {
     u32 temp_r6;
 
     var_r4 = arg1;
-    temp_r6 = M2C_FIELD(arg0, u32 *, 8);
-    temp_r5 = M2C_FIELD(arg0, u32 *, 0x10);
+    temp_r6 = arg0->f8;
+    temp_r5 = arg0->f10;
     if (temp_r5 < temp_r6) {
         temp_r0 = temp_r5 + var_r4;
         if (temp_r0 <= temp_r6) {
-            M2C_FIELD(arg0, u32 *, 0x10) = temp_r0;
+            arg0->f10 = temp_r0;
             return;
         }
-        M2C_FIELD(arg0, u32 *, 0x10) = temp_r6;
+        arg0->f10 = temp_r6;
         var_r4 -= temp_r6 - temp_r5;
         goto block_4;
     }
 block_4:
-    temp_f1 = M2C_FIELD(arg0, f32 *, 0x14) + ((M2C_FIELD(arg0, f32 *, 4) * (f32) var_r4) / 1000.0f);
-    M2C_FIELD(arg0, f32 *, 0x14) = (f32) (temp_f1 - (f32) (s32) temp_f1);
+    temp_f1 = arg0->f14 + ((arg0->f4 * (f32) var_r4) / 1000.0f);
+    arg0->f14 = (f32) (temp_f1 - (f32) (s32) temp_f1);
 }
 
 const u8 lbl_803D5610[40] = {
@@ -219,16 +261,16 @@ f32 fn_8029D000(Arg8029D000 arg0) {
  s32 phase;
  s8 value;
  f32 result;
- if(0.0f==M2C_FIELD(arg0,f32 *,0)) return 0.0f;
- if(M2C_FIELD(arg0,u32 *,0x10)<M2C_FIELD(arg0,u32 *,8)) return 0.0f;
- phase=(s32)(4.0f*(32.0f*M2C_FIELD(arg0,f32 *,0x14)));
+ if(0.0f==((S8029D000 *)arg0)->f0) return 0.0f;
+ if(((S8029D000 *)arg0)->f10<((S8029D000 *)arg0)->f8) return 0.0f;
+ phase=(s32)(4.0f*(32.0f*((S8029D000 *)arg0)->f14));
  if(phase<0x20) value=lbl_803D5610[phase];
  else if(phase<0x40) value=lbl_803D5610[0x40-phase];
  else if(phase<0x60) { phase-=0x40; value=-lbl_803D5610[phase]; }
  else value=-lbl_803D5610[0x20-(phase-0x60)];
  result=(f32)value/127.0f;
- result*=M2C_FIELD(arg0,f32 *,0);
- result*=(f32)M2C_FIELD(arg0,u8 *,0xC);
+ result*=((S8029D000 *)arg0)->f0;
+ result*=(f32)((S8029D000 *)arg0)->fC;
  return result;
 }
 

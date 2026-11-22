@@ -1,5 +1,17 @@
 /* Functions from 0x800F13D0 to 0x800F1AC0, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S_GetParam_800F14E4_800F13D0: first parameter of GetParam_800F14E4 */
+#define S_GetParam_800F14E4_800F13D0_MEMBERS \
+    u8 p0[0x21C]; \
+    void *f21C;
+typedef struct S_GetParam_800F14E4_800F13D0 { S_GetParam_800F14E4_800F13D0_MEMBERS } S_GetParam_800F14E4_800F13D0;
+/* Obj803F80A0: vtable lbl_803F80A0 (auto/text_800F13D0.c) */
+#define Obj803F80A0_MEMBERS
+typedef struct Obj803F80A0 { u8 unused; } Obj803F80A0;
+/* Obj803F80FC: vtable lbl_803F80FC (auto/text_800F13D0.c) */
+#define Obj803F80FC_MEMBERS
+typedef struct Obj803F80FC { u8 unused; } Obj803F80FC;
 extern const f32 lbl_803BC2B8[];
 
 extern void *lbl_803F80A0[];
@@ -159,11 +171,11 @@ static inline s32 GetParam_800F14E4(u8 *owner, s32 key) {
     void *table;
     void *entry;
     u32 index;
-    if (M2C_FIELD(owner, void **, 0x21C) == NULL) {
+    if (((S_GetParam_800F14E4_800F13D0 *)owner)->f21C == NULL) {
         return 0;
     }
     index = fn_801B2D10(owner, key);
-    table = M2C_FIELD(owner, void **, 0x21C);
+    table = ((S_GetParam_800F14E4_800F13D0 *)owner)->f21C;
     if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) entry = NULL;
     else entry = (u8 *) M2C_FIELD(table, void **, 0x1C) + index * 12;
     if (entry) {

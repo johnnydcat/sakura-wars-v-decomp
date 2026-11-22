@@ -1,5 +1,22 @@
 /* Functions from 0x80326070 to 0x80326334, a part of text_80325114.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S80326230: first parameter of fn_80326230 */
+#define S80326230_MEMBERS \
+    u8 p0[0x4]; \
+    void *f4;
+typedef struct S80326230 { S80326230_MEMBERS } S80326230;
+/* Obj80423E68: vtable lbl_80423E68 (auto/text_80326070.c); ctor/dtor fn_80326070 */
+#define Obj80423E68_MEMBERS \
+    void *f0; \
+    s32 f4; \
+    s32 f8; \
+    s32 fC; \
+    void *f10; \
+    void *f14; \
+    u8 p18[0x10]; \
+    u8 f28;
+typedef struct Obj80423E68 { Obj80423E68_MEMBERS } Obj80423E68;
 
 extern void *lbl_80423E88[2];
 
@@ -91,7 +108,7 @@ extern "C" void *memcpy(void *, const void *, unsigned long);
 
 #pragma global_optimizer off
 
-void *fn_80326070(void *arg0, void *arg1, void *arg2) {
+void *fn_80326070(Obj80423E68 *arg0, void *arg1, void *arg2) {
 s32 MEMAllocFromAllocator(s32,s32);
 int fn_803311B0();
 extern void *lbl_80423E68[];
@@ -103,13 +120,13 @@ s32 i;
 void *value;
 void *node;
 void *insert;
-M2C_FIELD(arg0,s32*,4)=0;
-M2C_FIELD(arg0,void**,0)=lbl_80423E68;
-M2C_FIELD(arg0,s32*,8)=0;
-M2C_FIELD(arg0,s32*,0xC)=0;
-M2C_FIELD(arg0,void**,0x10)=(u8*)arg0+0x10;
-M2C_FIELD(arg0,void**,0x14)=(u8*)arg0+0x10;
-M2C_FIELD(arg0,u8*,0x28)=0;
+arg0->f4=0;
+arg0->f0=lbl_80423E68;
+arg0->f8=0;
+arg0->fC=0;
+arg0->f10=(u8*)arg0+0x10;
+arg0->f14=(u8*)arg0+0x10;
+arg0->f28=0;
 memcpy((u8*)arg0+0x18,(u8*)arg1+8,0x10);
 entries=(u8*)arg1+0x1C;
 for(i=0,offset=0;i<M2C_FIELD(arg1,u16*,0x18);offset+=0x10,i++) {
@@ -159,13 +176,13 @@ void *fn_80326180(struct { void *vtbl; u8 pad[8]; u32 size; void *head; } *arg0,
 
 #pragma push
 #pragma cplusplus on
-extern "C" void *fn_80326230(void *arg0, s32 arg1) {
+extern "C" void *fn_80326230(S80326230 *arg0, s32 arg1) {
     struct It { void *p; } it, end, pos;
     u8 *cur;
     DtorObj8032 *obj;
 
     if (arg0) {
-        it.p = M2C_FIELD(arg0, void **, 4);
+        it.p = arg0->f4;
         end.p = (u8 *) arg0 + 4;
         while (it.p != end.p) {
             cur = (u8 *) it.p;

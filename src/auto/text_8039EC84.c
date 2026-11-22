@@ -1,5 +1,14 @@
 /* Functions from 0x8039EC84 to 0x8039F0B8, a part of text_8039B950.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S8039ECE0: first parameter of fn_8039ECE0 */
+#define S8039ECE0_MEMBERS \
+    u8 p0[0x1]; \
+    u8 f1; \
+    s8 f2; \
+    u8 p3[0x9]; \
+    u16 *fC;
+typedef struct S8039ECE0 { S8039ECE0_MEMBERS } S8039ECE0;
 
 typedef struct AnimTrack8039EF84 { u64 bits; s32 *curves; f32 *values; } AnimTrack8039EF84;
 
@@ -35,10 +44,10 @@ f32 fn_8039ECE0(const void *arg0, s32 arg1) {
     s32 v;
     s32 type;
 
-    type = M2C_FIELD(arg0, u8 *, 1);
+    type = ((S8039ECE0 *)arg0)->f1;
     switch (type) {
     case 2:
-        raw = M2C_FIELD(arg0, u16 **, 0xC)[arg1];
+        raw = ((S8039ECE0 *)arg0)->fC[arg1];
         v = (u16) __lhbrx(&raw, 0);
         if (v & 0x8000) {
             v |= 0xFFFF8000;
@@ -58,7 +67,7 @@ f32 fn_8039ECE0(const void *arg0, s32 arg1) {
         v = 0;
         break;
     }
-    v <<= 0xF - M2C_FIELD(arg0, s8 *, 2);
+    v <<= 0xF - ((S8039ECE0 *)arg0)->f2;
     return 3.0517578125e-05f * (f32) v;
 }
 typedef struct Curve8039EDB4 { u16 f0; u16 f2; u32 f4; u32 f8; } Curve8039EDB4;

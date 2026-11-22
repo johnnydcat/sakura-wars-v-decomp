@@ -1,5 +1,20 @@
 /* Functions from 0x8035EFEC to 0x8035F2E4, a part of text_8035DB80.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/S8035F118.h"
+#include "cls/Obj80438A40.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S8035F110: first parameter of fn_8035F110 */
+#define S8035F110_MEMBERS \
+    u8 p0[0x44]; \
+    f32 f44;
+typedef struct S8035F110 { S8035F110_MEMBERS } S8035F110;
+/* S8035F120: first parameter of fn_8035F120 */
+#define S8035F120_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4; \
+    u8 p8[0x34]; \
+    void *f3C;
+typedef struct S8035F120 { S8035F120_MEMBERS } S8035F120;
 
 
 volatile u32 __IPCRegs[8] : 0xCD000000;
@@ -18,9 +33,9 @@ s32 fn_8035DF6C(void);
 
 s32 fn_8035DF74(void *arg0);
 
-void *fn_8035EFEC(void *arg0, s32 arg1) {
+void *fn_8035EFEC(Obj804389E0 *arg0, s32 arg1) {
     M2C_UNK fn_8035F2E4(void *, s32);
-    void fn_8035F13C(void *);
+    void fn_8035F13C(Obj804389E0 *);
     s32 fn_803A1608(void *, s32);
     extern void *lbl_804389E0[8];
 
@@ -30,12 +45,12 @@ void *fn_8035EFEC(void *arg0, s32 arg1) {
     if (M2C_FIELD(arg0, s32 *, 4) & 0x40000000) {
         return arg0;
     }
-    if (fn_803A1608((u8 *) arg0 + 0x3C, M2C_FIELD(arg0, s32 *, 0x20)) == 0) {
+    if (fn_803A1608((u8 *) arg0 + 0x3C, arg0->f20) == 0) {
         M2C_FIELD(arg0, s32 *, 4) |= 0x40000000;
         fn_8036A57C(3, 0x4C);
         return arg0;
     }
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    arg0->f1C = 0;
     M2C_FIELD(arg0, s32 *, 4) |= 0x20000000;
     return arg0;
 }
@@ -65,30 +80,30 @@ void fn_8035F10C(void) {
 
 }
 
-void fn_8035F110(void *arg0, f32 farg0) {
-    M2C_FIELD(arg0, f32 *, 0x44) = farg0;
+void fn_8035F110(S8035F110 *arg0, f32 farg0) {
+    arg0->f44 = farg0;
 }
 
-f32 fn_8035F118(void *arg0) {
-    return M2C_FIELD(arg0, f32 *, 0x44);
+f32 fn_8035F118(S8035F118 *arg0) {
+    return arg0->f44;
 }
 
-f32 fn_8035F120(void *arg0) {
+f32 fn_8035F120(S8035F120 *arg0) {
     
     f32 temp_f1;
 
     temp_f1 = 0.0f;
-    if (M2C_FIELD(arg0, s32 *, 4) & 0x20000000) {
-        temp_f1 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x3C), f32 *, 4);
+    if (arg0->f4 & 0x20000000) {
+        temp_f1 = M2C_FIELD(arg0->f3C, f32 *, 4);
     }
     return temp_f1;
 }
 
-void fn_8035F13C(void *arg0);
-void fn_8035F13C(void *arg0) {
+void fn_8035F13C(Obj804389E0 *arg0);
+void fn_8035F13C(Obj804389E0 *arg0) {
     M2C_UNK fn_803A15F8(void *);
 
-    M2C_FIELD(arg0, s32 *, 0) = 0x544D4348;
+    arg0->f0 = 0x544D4348;
     fn_803A15F8((u8 *) arg0 + 0x3C);
     M2C_FIELD(arg0, s32 *, 4) &= ~0x20000000;
     M2C_FIELD(arg0, f32 *, 0x44) = 0.0f;

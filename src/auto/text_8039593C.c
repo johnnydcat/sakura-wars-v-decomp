@@ -1,5 +1,28 @@
 /* Functions from 0x8039593C to 0x80395B64, a part of text_803866D0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S8039593C: first parameter of fn_8039593C */
+#define S8039593C_MEMBERS \
+    u8 p0[0xC]; \
+    f32 fC; \
+    f32 f10;
+typedef struct S8039593C { S8039593C_MEMBERS } S8039593C;
+/* S80395964: first parameter of fn_80395964 */
+#define S80395964_MEMBERS \
+    u8 p0[0x14]; \
+    f32 f14; \
+    f32 f18;
+typedef struct S80395964 { S80395964_MEMBERS } S80395964;
+/* S80395978: first parameter of fn_80395978 */
+#define S80395978_MEMBERS \
+    u8 p0[0x4]; \
+    f32 f4;
+typedef struct S80395978 { S80395978_MEMBERS } S80395978;
+/* S80395980: first parameter of fn_80395980 */
+#define S80395980_MEMBERS \
+    u8 p0[0x8]; \
+    f32 f8;
+typedef struct S80395980 { S80395980_MEMBERS } S80395980;
 
 extern s32 lbl_8056E020[];
 
@@ -17,28 +40,28 @@ static inline u64 SwapU64LocalA(u64 v) {
     return r.q;
 }
 
-void fn_8039593C(void *arg0, f32 farg0, f32 farg1) {
+void fn_8039593C(S8039593C *arg0, f32 farg0, f32 farg1) {
     extern s32 lbl_8056E020[];
 
-    M2C_FIELD(arg0, f32 *, 0xC) = farg0 - 0.5f * M2C_FIELD(lbl_8056E020, f32 *, 0x78);
-    M2C_FIELD(arg0, f32 *, 0x10) = farg1 - 0.5f * M2C_FIELD(lbl_8056E020, f32 *, 0x7C);
+    arg0->fC = farg0 - 0.5f * M2C_FIELD(lbl_8056E020, f32 *, 0x78);
+    arg0->f10 = farg1 - 0.5f * M2C_FIELD(lbl_8056E020, f32 *, 0x7C);
 }
 
-void fn_80395964(void *arg0, f32 farg0, f32 farg1) {
-    M2C_FIELD(arg0, f32 *, 0x14) = farg0;
-    M2C_FIELD(arg0, f32 *, 0x18) = farg1;
+void fn_80395964(S80395964 *arg0, f32 farg0, f32 farg1) {
+    arg0->f14 = farg0;
+    arg0->f18 = farg1;
 }
 
 void fn_80395970(f32 *arg0, f32 farg0) {
     *arg0 = farg0;
 }
 
-f32 fn_80395978(void *arg0) {
-    return M2C_FIELD(arg0, f32 *, 4);
+f32 fn_80395978(S80395978 *arg0) {
+    return arg0->f4;
 }
 
-f32 fn_80395980(void *arg0) {
-    return M2C_FIELD(arg0, f32 *, 8);
+f32 fn_80395980(S80395980 *arg0) {
+    return arg0->f8;
 }
 
 void fn_80395988(f32 *arg0, f32 *arg1, const void *arg2) {

@@ -1,0 +1,10 @@
+#ifndef CLS_S8036A1C8_H
+#define CLS_S8036A1C8_H
+/* S8036A1C8: first parameter of fn_8036A1C8 */
+#define S8036A1C8_MEMBERS \
+    u8 p0[0x4]; \
+    u32 f4; \
+    u8 p8[0x3C]; \
+    f32 f44;
+typedef struct S8036A1C8 { S8036A1C8_MEMBERS } S8036A1C8;
+#endif

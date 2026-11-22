@@ -1,5 +1,33 @@
 /* Functions from 0x80057188 to 0x80057B30, a part of text_80057188.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* Obj803E6AF8: vtable lbl_803E6AF8 (auto/text_80057188.c); ctor/dtor fn_80057188; alloc size 0x44 */
+#define Obj803E6AF8_MEMBERS \
+    u32 f0; \
+    void *f4; \
+    void *f8; \
+    u8 pC[0x1C]; \
+    void *f28; \
+    u32 *f2C; \
+    s32 f30; \
+    s32 f34; \
+    s32 f38; \
+    s32 f3C; \
+    s32 f40;
+typedef struct Obj803E6AF8 { Obj803E6AF8_MEMBERS } Obj803E6AF8;
+/* Obj803E6B38: vtable lbl_803E6B38 (auto/text_80057188.c); ctor/dtor fn_80057598; alloc size 0x40 */
+#define Obj803E6B38_MEMBERS \
+    u32 f0; \
+    void *f4; \
+    void *f8; \
+    u8 pC[0x1C]; \
+    void *f28; \
+    void *f2C; \
+    void *f30; \
+    u32 f34; \
+    f32 f38; \
+    f32 f3C;
+typedef struct Obj803E6B38 { Obj803E6B38_MEMBERS } Obj803E6B38;
 extern void *lbl_803E6AF8[16];
 extern void *lbl_803E6B38[16];
 
@@ -88,15 +116,15 @@ void fn_800233D8(void);
 
 s32 fn_8039E1C8(s32 n);
 
-void *fn_80057188(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+void *fn_80057188(Obj803E6AF8 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
 
     fn_80022978(arg0);
-    M2C_FIELD(arg0, void **, 4) = lbl_803E6AF8;
-    M2C_FIELD(arg0, s32 *, 0x30) = 0;
-    M2C_FIELD(arg0, s32 *, 0x34) = 0;
-    M2C_FIELD(arg0, s32 *, 0x38) = 0;
-    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x40) = 0;
+    arg0->f4 = lbl_803E6AF8;
+    arg0->f30 = 0;
+    arg0->f34 = 0;
+    arg0->f38 = 0;
+    arg0->f3C = 0;
+    arg0->f40 = 0;
     return arg0;
 }
 
@@ -114,7 +142,7 @@ void *fn_800571DC(void *arg0, s32 arg1) {
 }
 
 void fn_80057234(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    void *fn_80057188(void *, void *, M2C_UNK, M2C_UNK);
+    void *fn_80057188(Obj803E6AF8 *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
 
     ptr = (void *) fn_8001BB14(0x44);
@@ -127,37 +155,37 @@ s32 fn_80057294(void) {
     return 0x100;
 }
 
-void fn_8005729C(void *arg0) {
+void fn_8005729C(Obj803E6AF8 *arg0) {
     s32 fn_80057420();
-    M2C_UNK fn_8005735C(void *);
+    M2C_UNK fn_8005735C(Obj803E6AF8 *);
     s32 count;
     s32 index;
     s32 value;
     u32 raw;
 
-    if (!(M2C_FIELD(arg0, u32 *, 0) & 0x40000000)) {
+    if (!(arg0->f0 & 0x40000000)) {
         count = fn_80057420(arg0);
-        M2C_FIELD(arg0, s32 *, 0x34) = count;
+        arg0->f34 = count;
         if (count >= 1) {
-            raw = *M2C_FIELD(arg0, u32 **, 0x2C);
+            raw = *arg0->f2C;
             index = ABDA_SWAP32(raw);
-            M2C_FIELD(arg0, s32 *, 0x3C) = index;
+            arg0->f3C = index;
             if (index <= count) {
                 fn_8005735C(arg0);
-                raw = M2C_FIELD(arg0, u32 **, 0x2C)[1];
+                raw = arg0->f2C[1];
                 value = ABDA_SWAP32(raw);
-                M2C_FIELD(arg0, s32 *, 0x40) = value;
-                if (value <= M2C_FIELD(arg0, s32 *, 0x38)) {
+                arg0->f40 = value;
+                if (value <= arg0->f38) {
                     return;
                 }
             }
         }
-        M2C_FIELD(arg0, u32 *, 0) |= 0x40000000;
+        arg0->f0 |= 0x40000000;
     }
 }
 
 void fn_80057348(void *arg0) {
-    void fn_80057480(void *);
+    void fn_80057480(Obj803E6AF8 *);
 
     if (M2C_FIELD(arg0, s32 *, 0) & 0x40000000) {
         return;
@@ -165,36 +193,36 @@ void fn_80057348(void *arg0) {
     fn_80057480(arg0);
 }
 
-M2C_UNK fn_8005735C(void *arg0);
-M2C_UNK fn_8005735C(void *arg0) {
+M2C_UNK fn_8005735C(Obj803E6AF8 *arg0);
+M2C_UNK fn_8005735C(Obj803E6AF8 *arg0) {
     void *fn_8001FE80(void *, s32);
     void *data;
     u32 raw;
-    data = M2C_FIELD(arg0, void **, 0x28);
+    data = arg0->f28;
     switch (M2C_FIELD(data, s32 *, 0x2C)) {
     case 8:
-        raw = *M2C_FIELD(M2C_FIELD(data, void **, 0x30), u32 ***, 4)[M2C_FIELD(arg0, s32 *, 0x3C)];
-        M2C_FIELD(arg0, void **, 0x30) = fn_8001FE80(M2C_FIELD(arg0, void **, 8), (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
+        raw = *M2C_FIELD(M2C_FIELD(data, void **, 0x30), u32 ***, 4)[arg0->f3C];
+        M2C_FIELD(arg0, void **, 0x30) = fn_8001FE80(arg0->f8, (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
         break;
     case 0:
-        raw = *M2C_FIELD(M2C_FIELD(data, void **, 0x30), u32 ***, 0x1C)[M2C_FIELD(arg0, s32 *, 0x3C)];
-        M2C_FIELD(arg0, void **, 0x30) = fn_8001FE80(M2C_FIELD(arg0, void **, 8), (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
+        raw = *M2C_FIELD(M2C_FIELD(data, void **, 0x30), u32 ***, 0x1C)[arg0->f3C];
+        M2C_FIELD(arg0, void **, 0x30) = fn_8001FE80(arg0->f8, (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
         break;
     }
     data = M2C_FIELD(arg0, void **, 0x30);
-    M2C_FIELD(arg0, s32 *, 0x38) = M2C_FIELD(data, s32 *, 0x3C);
+    arg0->f38 = M2C_FIELD(data, s32 *, 0x3C);
     return (M2C_UNK)data;
 }
 
-s32 fn_80057420(void *arg0);
-s32 fn_80057420(void *arg0) {
+s32 fn_80057420(Obj803E6AF8 *arg0);
+s32 fn_80057420(Obj803E6AF8 *arg0) {
     void *obj;
     s32 type;
     s32 result;
     u32 raw;
 
     result = 0;
-    obj = M2C_FIELD(arg0, void **, 0x28);
+    obj = arg0->f28;
     type = M2C_FIELD(obj, s32 *, 0x2C);
     switch (type) {
     case 8:
@@ -209,53 +237,53 @@ s32 fn_80057420(void *arg0) {
     return result;
 }
 
-void fn_80057480(void *arg0);
-void fn_80057480(void *arg0) {
+void fn_80057480(Obj803E6AF8 *arg0);
+void fn_80057480(Obj803E6AF8 *arg0) {
     M2C_UNK fn_8036AF20(s32, s32);
     M2C_UNK fn_8036B8D0(s32, s32);
     void *p;
     s32 v;
     void *q;
 
-    p = M2C_FIELD(arg0, void **, 0x28);
+    p = arg0->f28;
     switch (M2C_FIELD(p, s32 *, 0x2C)) {
     case 0:
         v = M2C_FIELD(p, s32 *, 0x20);
         if (v != 0) {
-            fn_8036AF20(v, M2C_FIELD(arg0, s32 *, 0x30));
-            if (M2C_FIELD(arg0, s32 *, 0x40) > -1) {
-                fn_8036B8D0(M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), s32 *, 0x20), M2C_FIELD(arg0, s32 *, 0x40));
+            fn_8036AF20(v, arg0->f30);
+            if (arg0->f40 > -1) {
+                fn_8036B8D0(M2C_FIELD(arg0->f28, s32 *, 0x20), arg0->f40);
             }
         }
         break;
     case 8:
         if (M2C_FIELD(p, s32 *, 0x34) != 0) {
-            M2C_FIELD(p, s32 *, 0x34) = M2C_FIELD(arg0, s32 *, 0x30);
-            if (M2C_FIELD(arg0, s32 *, 0x40) > -1) {
-                q = M2C_FIELD(arg0, void **, 0x28);
-                M2C_FIELD(q, s32 *, 0x38) = M2C_FIELD(arg0, s32 *, 0x40);
+            M2C_FIELD(p, s32 *, 0x34) = arg0->f30;
+            if (arg0->f40 > -1) {
+                q = arg0->f28;
+                M2C_FIELD(q, s32 *, 0x38) = arg0->f40;
             }
         }
         break;
     }
 }
 
-void fn_8005751C(void *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_8005735C(void *);
-    if ((arg1 >= (s32) M2C_FIELD(arg0, s32 *, 0x34)) || (arg1 < 0)) {
-        M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+void fn_8005751C(Obj803E6AF8 *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_8005735C(Obj803E6AF8 *);
+    if ((arg1 >= (s32) arg0->f34) || (arg1 < 0)) {
+        arg0->f3C = 0;
     } else {
-        M2C_FIELD(arg0, s32 *, 0x3C) = arg1;
+        arg0->f3C = arg1;
     }
     fn_8005735C(arg0);
-    if (arg2 >= (s32) M2C_FIELD(arg0, s32 *, 0x38)) {
-        M2C_FIELD(arg0, s32 *, 0x40) = -1;
+    if (arg2 >= (s32) arg0->f38) {
+        arg0->f40 = -1;
         return;
     }
-    M2C_FIELD(arg0, s32 *, 0x40) = arg2;
+    arg0->f40 = arg2;
 }
 
-M2C_UNK fn_80057598(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+M2C_UNK fn_80057598(Obj803E6B38 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     s32 fn_8039E1C8(s32);
     
     void *p;
@@ -263,8 +291,8 @@ M2C_UNK fn_80057598(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     u32 count;
 
     fn_80022978(arg0);
-    p = M2C_FIELD(arg0, void **, 0x2C);
-    M2C_FIELD(arg0, void **, 4) = lbl_803E6B38;
+    p = arg0->f2C;
+    arg0->f4 = lbl_803E6B38;
     raw = *M2C_FIELD(p, u32 **, 0);
     count = (raw << 8) & 0xFF0000;
     count = (count & ~0xFF000000) | (raw << 24);
@@ -298,7 +326,7 @@ void *fn_80057644(void *arg0, s32 arg1) {
 }
 
 void fn_8005769C(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    M2C_UNK fn_80057598(void *, void *, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80057598(Obj803E6B38 *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
 
     ptr = (void *) fn_8001BB14(0x40);
@@ -311,41 +339,41 @@ s32 fn_800576FC(void) {
     return 0xFA;
 }
 
-void fn_80057704(void *arg0) {
+void fn_80057704(Obj803E6B38 *arg0) {
     s32 fn_80057884();
     f32 fn_80022D94(void *);
 
     fn_80057884();
-    M2C_FIELD(arg0, f32 *, 0x3C) = fn_80022D94(arg0);
+    arg0->f3C = fn_80022D94(arg0);
 }
 
 void fn_8005773C(void *arg0, f32 dt) {
  M2C_UNK fn_80057884();
  void *data;
- if ((M2C_FIELD(arg0,u32*,0)&0x40000000) || (M2C_FIELD(arg0,u32*,0)&0x08000000)) return;
+ if ((((Obj803E6B38 *)arg0)->f0&0x40000000) || (((Obj803E6B38 *)arg0)->f0&0x08000000)) return;
  {
  u32 start;
  s32 changed;
- start=M2C_FIELD(arg0,u32*,0x34); changed=0;
- while(M2C_FIELD(arg0,f32*,0x3C)>=M2C_FIELD(arg0,f32*,0x38)) {
- data=M2C_FIELD(arg0,void**,0x2C);
- if(M2C_FIELD(arg0,u32*,0x34)==SwapU32_80048E44(**(u32**)data)-1) {
- if(!SwapU32_80048E44(M2C_FIELD(data,u32*,4))) {M2C_FIELD(arg0,u32*,0)|=0x08000000;return;}
- M2C_FIELD(arg0,u32*,0x34)=0;
- } else M2C_FIELD(arg0,u32*,0x34)++;
- M2C_FIELD(arg0,f32*,0x3C)-=M2C_FIELD(arg0,f32*,0x38);
+ start=((Obj803E6B38 *)arg0)->f34; changed=0;
+ while(((Obj803E6B38 *)arg0)->f3C>=((Obj803E6B38 *)arg0)->f38) {
+ data=((Obj803E6B38 *)arg0)->f2C;
+ if(((Obj803E6B38 *)arg0)->f34==SwapU32_80048E44(**(u32**)data)-1) {
+ if(!SwapU32_80048E44(M2C_FIELD(data,u32*,4))) {((Obj803E6B38 *)arg0)->f0|=0x08000000;return;}
+ ((Obj803E6B38 *)arg0)->f34=0;
+ } else ((Obj803E6B38 *)arg0)->f34++;
+ ((Obj803E6B38 *)arg0)->f3C-=((Obj803E6B38 *)arg0)->f38;
  changed|=fn_80057884(arg0);
- if(start==M2C_FIELD(arg0,u32*,0x34)&&!changed) {M2C_FIELD(arg0,u32*,0)|=0x40000000;return;}
+ if(start==((Obj803E6B38 *)arg0)->f34&&!changed) {((Obj803E6B38 *)arg0)->f0|=0x40000000;return;}
  }
- {f32 remaining=M2C_FIELD(arg0,f32*,0x38)-M2C_FIELD(arg0,f32*,0x3C);
- M2C_FIELD(arg0,f32*,0x3C)=dt;
- M2C_FIELD(arg0,f32*,0x38)=remaining;}
+ {f32 remaining=((Obj803E6B38 *)arg0)->f38-((Obj803E6B38 *)arg0)->f3C;
+ ((Obj803E6B38 *)arg0)->f3C=dt;
+ ((Obj803E6B38 *)arg0)->f38=remaining;}
  }
 }
 
 #pragma global_optimizer off
-s32 fn_80057884(void *arg0);
-s32 fn_80057884(void *arg0) {
+s32 fn_80057884(Obj803E6B38 *arg0);
+s32 fn_80057884(Obj803E6B38 *arg0) {
 void *fn_8001FE80(void*,s32);
 M2C_UNK fn_8036AF20(s32,s32);
 M2C_UNK fn_8036B8D0(s32,s32);
@@ -356,32 +384,32 @@ void *table2,*result2;
 u32 count,idx,id,frame;
 void *p,*parent,*table,*result;
 p=M2C_FIELD(M2C_FIELD(*M2C_FIELD(arg0,void***,0x2C),void***,4)[M2C_FIELD(arg0,s32*,0x34)],void**,4);
-M2C_FIELD(arg0,void**,0x30)=p;
+arg0->f30=p;
 raw=M2C_FIELD(p,f32*,0);bits=__lwbrx(&raw,0);
-parent=M2C_FIELD(arg0,void**,0x28);
-M2C_FIELD(arg0,f32*,0x38)=*(f32*)&bits;
+parent=arg0->f28;
+arg0->f38=*(f32*)&bits;
 if(M2C_FIELD(parent,s32*,0x2C)==8) {
 table=M2C_FIELD(parent,void**,0x30);
 idx=M2C_FIELD(p,u32*,4);count=M2C_FIELD(table,u32*,0);
-if(ABDA_SWAP32(idx)>=ABDA_SWAP32(count)){M2C_FIELD(arg0,u32*,0)|=0x40000000;return 0;}
+if(ABDA_SWAP32(idx)>=ABDA_SWAP32(count)){arg0->f0|=0x40000000;return 0;}
 id=*M2C_FIELD(table,u32***,4)[ABDA_SWAP32(idx)];
-result=fn_8001FE80(M2C_FIELD(arg0,void**,8),ABDA_SWAP32(id));
-if(!result || (frame=M2C_FIELD(M2C_FIELD(arg0,void**,0x30),u32*,8),(s32)ABDA_SWAP32(frame)>=M2C_FIELD(result,s32*,0x3C))) {M2C_FIELD(arg0,u32*,0)|=0x40000000;return 0;}
-M2C_FIELD(M2C_FIELD(arg0,void**,0x28),void**,0x34)=result;
-M2C_FIELD(M2C_FIELD(arg0,void**,0x28),s32*,0x38)=ABDA_SWAP32(frame);
+result=fn_8001FE80(arg0->f8,ABDA_SWAP32(id));
+if(!result || (frame=M2C_FIELD(arg0->f30,u32*,8),(s32)ABDA_SWAP32(frame)>=M2C_FIELD(result,s32*,0x3C))) {arg0->f0|=0x40000000;return 0;}
+M2C_FIELD(arg0->f28,void**,0x34)=result;
+M2C_FIELD(arg0->f28,s32*,0x38)=ABDA_SWAP32(frame);
 } else if(M2C_FIELD(parent,s32*,0x20)) {
 table2=M2C_FIELD(parent,void**,0x30);
 idx2=M2C_FIELD(p,u32*,4);count2=M2C_FIELD(table2,u32*,0x18);
-if(ABDA_SWAP32(idx2)>=ABDA_SWAP32(count2)){M2C_FIELD(arg0,u32*,0)|=0x40000000;return 0;}
+if(ABDA_SWAP32(idx2)>=ABDA_SWAP32(count2)){arg0->f0|=0x40000000;return 0;}
 id2=*M2C_FIELD(table2,u32***,0x1C)[ABDA_SWAP32(idx2)];
-result2=fn_8001FE80(M2C_FIELD(arg0,void**,8),ABDA_SWAP32(id2));
-if(!result2 || (frame2=M2C_FIELD(M2C_FIELD(arg0,void**,0x30),u32*,8),(s32)ABDA_SWAP32(frame2)>=M2C_FIELD(result2,s32*,0x3C))) {M2C_FIELD(arg0,u32*,0)|=0x40000000;return 0;}
-fn_8036AF20(M2C_FIELD(M2C_FIELD(arg0,void**,0x28),s32*,0x20),(s32)result2);
-fn_8036B8D0(M2C_FIELD(M2C_FIELD(arg0,void**,0x28),s32*,0x20),ABDA_SWAP32(frame2));
+result2=fn_8001FE80(arg0->f8,ABDA_SWAP32(id2));
+if(!result2 || (frame2=M2C_FIELD(arg0->f30,u32*,8),(s32)ABDA_SWAP32(frame2)>=M2C_FIELD(result2,s32*,0x3C))) {arg0->f0|=0x40000000;return 0;}
+fn_8036AF20(M2C_FIELD(arg0->f28,s32*,0x20),(s32)result2);
+fn_8036B8D0(M2C_FIELD(arg0->f28,s32*,0x20),ABDA_SWAP32(frame2));
 }
 zero=0.0f;
-value=M2C_FIELD(arg0,f32*,0x38);
-M2C_FIELD(arg0,u32*,0)&=0xBFFFFFFF;
+value=arg0->f38;
+arg0->f0&=0xBFFFFFFF;
 return zero!=value;
 }
 

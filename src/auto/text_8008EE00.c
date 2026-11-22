@@ -37,6 +37,13 @@ extern M2C_UNK lbl_803EA8E8[];
 extern void *lbl_803EA928[];
 
 #include "stdarg.h"
+#include "cls/Obj803EAB08.h"
+/* structs of this unit (struct conversion, hgen) */
+/* Obj803EA928: vtable lbl_803EA928 (auto/text_8008EE00.c) */
+#define Obj803EA928_MEMBERS \
+    u8 p0[0x58]; \
+    s32 f58;
+typedef struct Obj803EA928 { Obj803EA928_MEMBERS } Obj803EA928;
 
 #pragma cplusplus on
 struct ObjBase {
@@ -56,7 +63,7 @@ struct Obj : ObjBase {
     virtual void slot10();
     virtual void destroy();
 };
-extern "C" void *fn_8008F27C(void *arg0, s32 arg1);
+extern "C" void *fn_8008F27C(Obj803EA8E8 *arg0, s32 arg1);
 extern "C" M2C_UNK fn_80017884(void *);
 extern "C" M2C_UNK fn_80093D04(void *, s32);
 #pragma cplusplus reset
@@ -154,7 +161,7 @@ else result=fn_803ACD98(self,str,len,0);
 }
 #pragma global_optimizer reset
 
-void *fn_8008F1B4(void *arg0, s32 arg1) {
+void *fn_8008F1B4(Obj803EA8E8 *arg0, s32 arg1) {
     void fn_80093C3C(void *, s32, s32);
     void *fn_8001787C(s32);
     void *fn_800A81E0(void *, void *);
@@ -164,48 +171,48 @@ void *fn_8008F1B4(void *arg0, s32 arg1) {
     void *temp_r3;
 
     fn_80093C3C(arg0, arg1, 0x103);
-    M2C_FIELD(arg0, void **, 0x10) = lbl_803EA8E8;
+    arg0->f10 = lbl_803EA8E8;
     if (lbl_8056FE08 == 0) {
         lbl_8056FE08 = (s32) arg0;
     }
-    M2C_FIELD(arg0, s32 *, 0x94) = 0;
-    M2C_FIELD(arg0, s32 *, 0xAC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x98) = 0;
-    M2C_FIELD(arg0, s32 *, 0xB0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x9C) = 0;
-    M2C_FIELD(arg0, s32 *, 0xB4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xA0) = 0;
-    M2C_FIELD(arg0, s32 *, 0xB8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xA4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xBC) = 0;
-    M2C_FIELD(arg0, s32 *, 0xA8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC0) = 0;
+    arg0->f94 = 0;
+    arg0->fAC = 0;
+    arg0->f98 = 0;
+    arg0->fB0 = 0;
+    arg0->f9C = 0;
+    arg0->fB4 = 0;
+    arg0->fA0 = 0;
+    arg0->fB8 = 0;
+    arg0->fA4 = 0;
+    arg0->fBC = 0;
+    arg0->fA8 = 0;
+    arg0->fC0 = 0;
     temp_r3 = fn_8001787C(0x158);
     if (temp_r3 != NULL) {
         temp_r3 = fn_800A81E0(temp_r3, arg0);
     }
-    M2C_FIELD(arg0, void **, 0xC4) = temp_r3;
+    arg0->fC4 = temp_r3;
     fn_8009518C(arg0, lbl_803EA838);
-    M2C_FIELD(arg0, s32 *, 0) = 0x4D454D4D;
-    M2C_FIELD(arg0, u32 *, 4) |= 0x20000000;
+    arg0->f0 = 0x4D454D4D;
+    arg0->f4 |= 0x20000000;
     return arg0;
 }
 
 #pragma cplusplus on
-void *fn_8008F27C(void *arg0, s32 arg1) {
+void *fn_8008F27C(Obj803EA8E8 *arg0, s32 arg1) {
 
     extern s32 lbl_8056FE08;
     Obj *child;
 
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, void **, 0x10) = lbl_803EA8E8;
+        arg0->f10 = lbl_803EA8E8;
         if ((void *) lbl_8056FE08 == arg0) {
             lbl_8056FE08 = 0;
         }
         child = M2C_FIELD(arg0, Obj **, 0xC4);
         if (child != NULL) {
             child->destroy();
-            M2C_FIELD(arg0, void **, 0xC4) = NULL;
+            arg0->fC4 = NULL;
         }
         fn_80093D04(arg0, 0);
         if (arg1 > 0) {
@@ -250,7 +257,7 @@ void fn_8008F3B4(void *arg0) {
     u32 t5, t4, t3, t2, t1;
     u32 s0;
 
-    switch (M2C_FIELD(arg0, s32 *, 0x58)) {
+    switch (((Obj803EA928 *)arg0)->f58) {
     case 0:
         fn_8037EDD0(oldA, p->a, 0x18);
         fn_8037EDD0(oldB, p->b, 0x18);
@@ -276,7 +283,7 @@ void fn_8008F3B4(void *arg0) {
             fn_80070ED4(fn_80095D1C(0x114), p->a[2], p->b[2]);
         }
         fn_800A84D0(p->child, p->a[4], p->b[4]);
-        M2C_FIELD(arg0, s32 *, 0x58) += 1;
+        ((Obj803EA928 *)arg0)->f58 += 1;
     case 1:
         if (!(M2C_FIELD(p->child, u32 *, 4) & 0x80000000)) {
             fn_8001788C(arg0, lbl_803EA894);

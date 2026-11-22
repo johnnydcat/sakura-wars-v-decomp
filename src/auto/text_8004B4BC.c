@@ -1,5 +1,13 @@
 /* Functions from 0x8004B4BC to 0x8004B64C, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* Obj803E6478: vtable lbl_803E6478 (auto/text_8004B4BC.c); ctor/dtor fn_8004B4BC; alloc size 0x34 */
+#define Obj803E6478_MEMBERS \
+    s32 f0; \
+    void *f4; \
+    u8 p8[0x28]; \
+    f32 f30;
+typedef struct Obj803E6478 { Obj803E6478_MEMBERS } Obj803E6478;
 extern void *lbl_803E6478[16];
 
 s32 fn_80381544(f32);
@@ -85,10 +93,10 @@ void fn_80022D7C(void);
 void fn_80022D80(void);
 
 #pragma cplusplus on
-extern "C" M2C_UNK fn_8004B4BC(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+extern "C" M2C_UNK fn_8004B4BC(Obj803E6478 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
 
     fn_80022978(arg0);
-    M2C_FIELD(arg0, void **, 4) = lbl_803E6478;
+    arg0->f4 = lbl_803E6478;
     ((VBase4 *) arg0)->v13();
     return (M2C_UNK) arg0;
 }
@@ -108,7 +116,7 @@ void *fn_8004B50C(void *arg0, s32 arg1) {
 }
 
 void fn_8004B564(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    M2C_UNK fn_8004B4BC(void *, void *, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_8004B4BC(Obj803E6478 *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
 
     ptr = (void *) fn_8001BB14(0x34);
@@ -121,15 +129,15 @@ s32 fn_8004B5C4(void) {
     return 0x226;
 }
 
-void fn_8004B5CC(void *arg0) {
+void fn_8004B5CC(Obj803E6478 *arg0) {
     
     extern s32 lbl_805709A0;
     s32 fn_80381544(f32);
     f32 x;
     void *p;
 
-    if (!(M2C_FIELD(arg0, s32 *, 0) & 0x40000000)) {
-        x = M2C_FIELD(arg0, f32 *, 0x30);
+    if (!(arg0->f0 & 0x40000000)) {
+        x = arg0->f30;
         p = M2C_FIELD(lbl_805709A0, void **, 0x28);
         fn_8036EBB0(p, fn_80381544(182.04445f * x));
     }
@@ -146,9 +154,9 @@ void fn_8004B620(s32 arg0, u32 arg1, f32 farg0) {
     }
 }
 
-void fn_8004B640(void *arg0) {
+void fn_8004B640(Obj803E6478 *arg0) {
     
-    M2C_FIELD(arg0, f32 *, 0x30) = (f32) 0.0f;
+    arg0->f30 = (f32) 0.0f;
 }
 
 static f32 fn_80059F90(f32 arg0) {

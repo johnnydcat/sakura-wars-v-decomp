@@ -1,6 +1,14 @@
 /* Functions from 0x801300FC to 0x801308FC, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803FF070.h"
+#include "cls/Obj80406E20.h"
+#include "cls/Obj80406F80.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S_SelValue8013AC4C_801300FC: first parameter of SelValue8013AC4C */
+#define S_SelValue8013AC4C_801300FC_MEMBERS \
+    u8 p0[0x21C]; \
+    void *f21C;
+typedef struct S_SelValue8013AC4C_801300FC { S_SelValue8013AC4C_801300FC_MEMBERS } S_SelValue8013AC4C_801300FC;
 
 extern void *lbl_803FF070[];
 extern void *lbl_803FF0D0[];
@@ -16,7 +24,7 @@ s32 fn_800F054C(void);
 s32 fn_800F0554(void);
 void fn_800F0D20(void);
 void * fn_80130160(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-void fn_801301E0(void *arg0);
+void fn_801301E0(Obj803FF0D0 *arg0);
 void fn_80130404(Obj803FF070 *arg0, s32 arg1);
 void fn_80130524(Obj803FF070 *arg0);
 void fn_80130624(Obj803FF070 *arg0);
@@ -123,7 +131,7 @@ M2C_UNK fn_801B3040(void *, s32, s32);
 
 f32 fn_800B4758(s32);
 
-void *fn_801300FC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void *fn_801300FC(Obj803FF0D0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_801A3E10(void *);
     M2C_UNK fn_8039E1C8(M2C_UNK);
     f32 fn_8039E128(f32);
@@ -135,7 +143,7 @@ void *fn_801300FC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     fn_801A3E10(arg0);
     M2C_FIELD(arg0, u8 **, 0x10) = ((u8 *)lbl_803FF0D0);
     M2C_FIELD(arg0, u8 **, 0x34) = ((u8 *)lbl_803FF0D0) + 0x38;
-    M2C_FIELD(arg0, s32 *, 0x4CC) = ((s32 (*)(s32, u8 *)) fn_8039E1C8)(0x10000, ((u8 *)lbl_803FF0D0));
+    arg0->f4CC = ((s32 (*)(s32, u8 *)) fn_8039E1C8)(0x10000, ((u8 *)lbl_803FF0D0));
     temp_f1 = fn_8039E128(lbl_80572C0C);
     M2C_FIELD(arg0, f32 *, 0x4D0) = lbl_80572C08 + temp_f1;
     return arg0;
@@ -156,7 +164,7 @@ void *fn_80130160(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return NULL;
 }
 
-void fn_801301E0(void *arg0) {
+void fn_801301E0(Obj803FF0D0 *arg0) {
     void *fn_8036B098(s32,s32);
     M2C_UNK fn_8036B10C(s32,s32,void *);
     s32 fn_80381544(f32);
@@ -176,10 +184,10 @@ void fn_801301E0(void *arg0) {
     }
     temp_r3 = fn_80381544(lbl_80572C14 * (M2C_FIELD(arg0, f32 *, 0x4D0) * var_f2));
     temp_r5 = M2C_FIELD(arg0, s32 *, 0xB0);
-    M2C_FIELD(arg0, s32 *, 0x4CC) = (s32) (M2C_FIELD(arg0, s32 *, 0x4CC) + temp_r3);
+    arg0->f4CC = (s32) (arg0->f4CC + temp_r3);
     if ((temp_r5 & 0x04000000) || ((temp_r5 & 0x20000000) && !(temp_r5 & 0x40000000))) {
-        fn_8039E9C0(sp8, fn_8036B098(M2C_FIELD(arg0, s32 *, 0x1A8), 3), temp_r3);
-        fn_8036B10C(M2C_FIELD(arg0, s32 *, 0x1A8), 3, sp8);
+        fn_8039E9C0(sp8, fn_8036B098(arg0->f1A8, 3), temp_r3);
+        fn_8036B10C(arg0->f1A8, 3, sp8);
         return;
     }
     if ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000) {
@@ -188,8 +196,8 @@ void fn_801301E0(void *arg0) {
         var_f1 = M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
     }
     if (lbl_80572C10 != var_f1) {
-        fn_8039E9C0(sp8, fn_8036B098(M2C_FIELD(arg0, s32 *, 0x1A8), 3), M2C_FIELD(arg0, s32 *, 0x4CC));
-        fn_8036B10C(M2C_FIELD(arg0, s32 *, 0x1A8), 3, sp8);
+        fn_8039E9C0(sp8, fn_8036B098(arg0->f1A8, 3), arg0->f4CC);
+        fn_8036B10C(arg0->f1A8, 3, sp8);
     }
 }
 
@@ -448,14 +456,14 @@ f32 fn_800B4758(s32);
 M2C_UNK fn_801CE010(void *, void *);
 M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
 }
-static inline s32 SelValue8013AC4C(void *owner, s32 id, s32 variant) {
+static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_801300FC *owner, s32 id, s32 variant) {
     void *entry;
     u32 index;
     void *table;
 
-    if (M2C_FIELD(owner, void **, 0x21C) == NULL) return 0;
+    if (owner->f21C == NULL) return 0;
     index = fn_801B2D10(owner, id);
-    table = M2C_FIELD(owner, void **, 0x21C);
+    table = owner->f21C;
     if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) entry = NULL;
     else entry = (u8 *)M2C_FIELD(table, void **, 0x1C) + index * 12;
     if (entry == NULL) return 0;

@@ -1,5 +1,25 @@
 /* Functions from 0x8039FE3C to 0x803A1100, a part of text_8039FE3C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S803A0718: first parameter of fn_803A0718 */
+#define S803A0718_MEMBERS \
+    u8 p0[0x4]; \
+    u16 f4; \
+    u16 f6;
+typedef struct S803A0718 { S803A0718_MEMBERS } S803A0718;
+/* S803A0C68: first parameter of fn_803A0C68 */
+#define S803A0C68_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8; \
+    f32 fC;
+typedef struct S803A0C68 { S803A0C68_MEMBERS } S803A0C68;
+/* S803A0F2C: first parameter of fn_803A0F2C */
+#define S803A0F2C_MEMBERS \
+    s32 f0; \
+    s32 f4; \
+    s32 f8;
+typedef struct S803A0F2C { S803A0F2C_MEMBERS } S803A0F2C;
 
 extern s32 lbl_8056E020[];
 
@@ -487,8 +507,8 @@ s32 fn_803A05B4(u32 *destination, const Texture05B4 *input) {
     return 1;
 }
 
-s32 fn_803A0718(void *arg0) {
-    return (M2C_FIELD(arg0, u16 *, 4) * M2C_FIELD(arg0, u16 *, 6) * 4) + 0x30;
+s32 fn_803A0718(S803A0718 *arg0) {
+    return (arg0->f4 * arg0->f6 * 4) + 0x30;
 }
 
 void fn_803A0730(s32 arg0) {
@@ -616,11 +636,11 @@ void fn_803A0AD0(void *arg0, void *arg1) {
     fn_8039E2A8((s32)arg0, (s32)m, (s32)arg1);
 }
 
-void fn_803A0C68(void *arg0, const void *arg1) {
-    M2C_FIELD(arg0, f32 *, 0x0) = M2C_FIELD(arg1, f32 *, 0x0);
-    M2C_FIELD(arg0, f32 *, 0x4) = M2C_FIELD(arg1, f32 *, 0x4);
-    M2C_FIELD(arg0, f32 *, 0x8) = M2C_FIELD(arg1, f32 *, 0x8);
-    M2C_FIELD(arg0, f32 *, 0xC) = M2C_FIELD(arg1, f32 *, 0xC);
+void fn_803A0C68(S803A0C68 *arg0, const void *arg1) {
+    arg0->f0 = M2C_FIELD(arg1, f32 *, 0x0);
+    arg0->f4 = M2C_FIELD(arg1, f32 *, 0x4);
+    arg0->f8 = M2C_FIELD(arg1, f32 *, 0x8);
+    arg0->fC = M2C_FIELD(arg1, f32 *, 0xC);
 }
 
 s32 fn_803A0C8C(s32 arg0,s32 arg1,f32 farg0) {
@@ -678,7 +698,7 @@ void fn_803A0ED0(f32 *arg0, const f32 *arg1, const f32 *arg2, f32 t) {
     arg0[3] = w;
 }
 
-void fn_803A0F2C(void *arg0, const void *arg1, const void *arg2, f32 farg0) {
+void fn_803A0F2C(S803A0F2C *arg0, const void *arg1, const void *arg2, f32 farg0) {
     
     f32 temp_f8;
     s32 z;
@@ -689,9 +709,9 @@ void fn_803A0F2C(void *arg0, const void *arg1, const void *arg2, f32 farg0) {
     x = (s32) (((f32) M2C_FIELD(arg1, s32 *, 0) * temp_f8) + ((f32) M2C_FIELD(arg2, s32 *, 0) * farg0));
     y = (s32) (((f32) M2C_FIELD(arg1, s32 *, 4) * temp_f8) + ((f32) M2C_FIELD(arg2, s32 *, 4) * farg0));
     z = (s32) (((f32) M2C_FIELD(arg1, s32 *, 8) * temp_f8) + ((f32) M2C_FIELD(arg2, s32 *, 8) * farg0));
-    M2C_FIELD(arg0, s32 *, 0) = x;
-    M2C_FIELD(arg0, s32 *, 4) = y;
-    M2C_FIELD(arg0, s32 *, 8) = z;
+    arg0->f0 = x;
+    arg0->f4 = y;
+    arg0->f8 = z;
 }
 
 void fn_803A1010(M2C_UNK arg0, M2C_UNK arg1) {

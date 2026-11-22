@@ -1,5 +1,24 @@
 /* Functions from 0x8013E184 to 0x8013E738, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S_SelValue8013AC4C_8013E184: first parameter of SelValue8013AC4C */
+#define S_SelValue8013AC4C_8013E184_MEMBERS \
+    u8 p0[0x21C]; \
+    void *f21C;
+typedef struct S_SelValue8013AC4C_8013E184 { S_SelValue8013AC4C_8013E184_MEMBERS } S_SelValue8013AC4C_8013E184;
+/* Obj80400BA8: vtable lbl_80400BA8 (auto/text_8013E184.c) */
+#define Obj80400BA8_MEMBERS \
+    u8 p0[0x4C]; \
+    void *f4C; \
+    u8 p50[0x24]; \
+    s32 f74; \
+    s32 f78;
+typedef struct Obj80400BA8 { Obj80400BA8_MEMBERS } Obj80400BA8;
+/* Obj80400BFC: vtable lbl_80400BFC (auto/text_8013E184.c) */
+#define Obj80400BFC_MEMBERS \
+    u8 p0[0x4]; \
+    u32 f4;
+typedef struct Obj80400BFC { Obj80400BFC_MEMBERS } Obj80400BFC;
 
 extern void *lbl_80400BA8[];
 extern void *lbl_80400BFC[];
@@ -82,14 +101,14 @@ f32 fn_800B4758(s32);
 M2C_UNK fn_801CE010(void *, void *);
 M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
 }
-static inline s32 SelValue8013AC4C(void *owner, s32 id, s32 variant) {
+static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8013E184 *owner, s32 id, s32 variant) {
     void *entry;
     u32 index;
     void *table;
 
-    if (M2C_FIELD(owner, void **, 0x21C) == NULL) return 0;
+    if (owner->f21C == NULL) return 0;
     index = fn_801B2D10(owner, id);
-    table = M2C_FIELD(owner, void **, 0x21C);
+    table = owner->f21C;
     if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) entry = NULL;
     else entry = (u8 *)M2C_FIELD(table, void **, 0x1C) + index * 12;
     if (entry == NULL) return 0;
@@ -156,12 +175,12 @@ M2C_UNK fn_8013E1E0(void *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
-s32 fn_8013E258(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 fn_8013E258(Obj80400BFC *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_8001787C(s32);
     void *fn_8013E36C();
     void *temp_r3;
 
-    if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
+    if (arg0->f4 & 0x40000000) {
         return 0;
     }
     if (arg1 == 0x15) {
@@ -210,13 +229,13 @@ void fn_8013E3C8(void) {
 
 #pragma global_optimizer off
 
-void fn_8013E3CC(void *arg0) {
+void fn_8013E3CC(Obj80400BA8 *arg0) {
 M2C_UNK fn_8039EBA4(void *); M2C_UNK fn_8039E270(void *,void *); M2C_UNK fn_801B2D98(s32,s32,s32);
 M2C_UNK fn_8019F2E8();
 void *owner,*entry,*obj; u32 index; s32 part; u8 matrix[0x30];
 fn_803ABC68(arg0);
-if(M2C_FIELD(arg0,s32*,0x78)==0){
-owner=M2C_FIELD(arg0,void**,0x4C); part=M2C_FIELD(arg0,s32*,0x74)%4;
+if(arg0->f78==0){
+owner=arg0->f4C; part=arg0->f74%4;
 if(!M2C_FIELD(owner,void**,0x21C)) entry=0;
 else{
 index=fn_801B2D10(owner,0x43);
@@ -227,17 +246,17 @@ if(entry){if((u8)part>=M2C_FIELD(entry,u8*,9)) entry=0;
 else entry=(u8*)M2C_FIELD(entry,void**,4)+(u8)part*12;}else entry=0;
 }
 if(entry){
-owner=fn_801B3700(M2C_FIELD(arg0,void**,0x4C),(s32)entry,20000,0);
+owner=fn_801B3700(arg0->f4C,(s32)entry,20000,0);
 if(owner){
 fn_8039EBA4(matrix); M2C_FIELD(owner,s32*,0x144)=0;
 fn_8039E270((u8*)owner+0x114,matrix); M2C_FIELD(owner,u32*,0xE8)|=2;
-M2C_FIELD(arg0,s32*,0x78)=1;
+arg0->f78=1;
 part=fn_8019F2E8(lbl_8056FFBC+0x64,0x44C,0);
-if(part) switch(M2C_FIELD(arg0,s32*,0x74)){
-case 0: fn_801B2D98(part,29,1); M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),u32*,0xB0)|=4; break;
-case 1: fn_801B2D98(part,31,1); M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),u32*,0xB0)|=4; break;
-case 2: fn_801B2D98(part,27,1); M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),u32*,0xB0)|=4; break;
-case 3: fn_801B2D98(part,33,1); M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),u32*,0xB0)|=4; break;
+if(part) switch(arg0->f74){
+case 0: fn_801B2D98(part,29,1); M2C_FIELD(arg0->f4C,u32*,0xB0)|=4; break;
+case 1: fn_801B2D98(part,31,1); M2C_FIELD(arg0->f4C,u32*,0xB0)|=4; break;
+case 2: fn_801B2D98(part,27,1); M2C_FIELD(arg0->f4C,u32*,0xB0)|=4; break;
+case 3: fn_801B2D98(part,33,1); M2C_FIELD(arg0->f4C,u32*,0xB0)|=4; break;
 case 4: fn_801B2D98(part,41,1); fn_801B2D98(part,42,1); break;
 case 5: fn_801B2D98(part,35,1); fn_801B2D98(part,36,1); break;
 case 6: fn_801B2D98(part,38,1); fn_801B2D98(part,39,1); break;

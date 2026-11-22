@@ -1,0 +1,19 @@
+#ifndef CLS_OBJ803ED188_H
+#define CLS_OBJ803ED188_H
+/* Obj803ED188: vtable lbl_803ED188 (auto/text_800D4234.c); ctor/dtor fn_800D4234; alloc size 0x7C */
+#define Obj803ED188_MEMBERS \
+    u8 p0[0x4]; \
+    u32 f4; \
+    u8 p8[0x8]; \
+    void *f10; \
+    u8 p14[0x38]; \
+    s32 f4C; \
+    u8 p50[0x14]; \
+    s32 f64; \
+    u8 p68[0x4]; \
+    s32 f6C; \
+    void *f70; \
+    void *f74; \
+    s32 f78;
+typedef struct Obj803ED188 { Obj803ED188_MEMBERS } Obj803ED188;
+#endif

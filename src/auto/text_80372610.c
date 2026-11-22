@@ -1,5 +1,13 @@
 /* Functions from 0x80372610 to 0x80373770, a part of text_80372610.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj80439390.h"
+#include "cls/Obj80438A40.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S803730C8: first parameter of fn_803730C8 */
+#define S803730C8_MEMBERS \
+    u8 p0[0x3C]; \
+    void *f3C;
+typedef struct S803730C8 { S803730C8_MEMBERS } S803730C8;
 #pragma readonly_strings on
 #pragma pool_strings on
 
@@ -430,7 +438,7 @@ void fn_803730B8(s32 arg0) {
 #pragma push
 #pragma dont_inline on
 
-s32 fn_803730C8(void *arg0,void *arg1,s32 arg2,s32 arg3){
+s32 fn_803730C8(S803730C8 *arg0,void *arg1,s32 arg2,s32 arg3){
 extern void *lbl_80570A44;
 extern void *lbl_80570A48;
 extern f32 lbl_80570A38;
@@ -449,11 +457,11 @@ M2C_UNK __cvt_fp2unsigned();
 f32 saved[6];
 u32 width,height;
 u8 *state=lbl_8050D7E0;
-if(!fn_8039FE3C(M2C_FIELD(state,s32*,0x74),(u8*)M2C_FIELD(arg0,void**,0x3C)+0x68,(u8*)M2C_FIELD(arg1,void**,0x3C)+0x68,arg3))return 0;
+if(!fn_8039FE3C(M2C_FIELD(state,s32*,0x74),(u8*)arg0->f3C+0x68,(u8*)M2C_FIELD(arg1,void**,0x3C)+0x68,arg3))return 0;
 lbl_80570A44=arg0;lbl_80570A48=arg1;
 lbl_80570A38=fn_80372FDC();lbl_80570A3C=fn_80372FEC();lbl_80570A40=fn_80372FFC();
-width=fn_803983B8((u8*)M2C_FIELD(arg0,void**,0x3C)+0x68);
-height=fn_803983C0((u8*)M2C_FIELD(arg0,void**,0x3C)+0x68);
+width=fn_803983B8((u8*)arg0->f3C+0x68);
+height=fn_803983C0((u8*)arg0->f3C+0x68);
 if(!arg2)height*=2;
 fn_8037300C(fn_80381588(width));fn_80373044(fn_80381588(height));fn_8037307C(arg2);
 GXGetViewportv(saved);

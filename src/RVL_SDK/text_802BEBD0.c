@@ -1,5 +1,6 @@
 /* Functions from 0x802BEBD0 to 0x802BF754, a part of text_802BE5A0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/S802BF4D0.h"
 
 u32 lbl_804A6778[256] = {0};
 u8 lbl_804A6B78[0x18] = {0};
@@ -309,7 +310,7 @@ if(!lbl_80570310) return -2;
 if(arg2<4 || !arg0 || !arg1) return -4;
 table=(u16*)lbl_804A6B78; coef=(f64*)lbl_804A6BA8; sum=0;
 for(channel=0;channel<4;channel++) {
-raw=M2C_FIELD(arg0,u16*,0x2A); index=0;
+raw=((S802BF4D0 *)arg0)->f2A; index=0;
 for(index=0,i=0;i<2;i++) { if(raw>table[i+1]) index++; }
 if(index==2) index--;
 segment=coef+index; scale=segment[0]; offset=segment[3]; value=(f64)(u32)raw; value-=offset; adjusted=value-coef[6];

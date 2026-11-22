@@ -1,6 +1,18 @@
 /* MetroTRK Portable/nubevent.c (file boundaries from the Skyward Sword decomp's TRK_MINNOW_DOLPHIN splits) */
 /* Functions from 0x802259C4 to 0x80225B60, a part of text_80224880.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S_TRKDestructEvent: first parameter of TRKDestructEvent */
+#define S_TRKDestructEvent_MEMBERS \
+    u8 p0[0x8]; \
+    s32 f8;
+typedef struct S_TRKDestructEvent { S_TRKDestructEvent_MEMBERS } S_TRKDestructEvent;
+/* S80225B40: first parameter of fn_80225B40 */
+#define S80225B40_MEMBERS \
+    s32 f0; \
+    s32 f4; \
+    s32 f8;
+typedef struct S80225B40 { S80225B40_MEMBERS } S80225B40;
 
 #pragma pool_strings on
 
@@ -60,15 +72,15 @@ s32 fn_80225A74(void *arg0) {
     return result;
 }
 
-void fn_80225B40(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = -1;
+void fn_80225B40(S80225B40 *arg0, s32 arg1) {
+    arg0->f0 = arg1;
+    arg0->f4 = 0;
+    arg0->f8 = -1;
 }
 
-void TRKDestructEvent(void *arg0) {
+void TRKDestructEvent(S_TRKDestructEvent *arg0) {
     void fn_802268D8(s32);
-    fn_802268D8(M2C_FIELD(arg0, s32 *, 8));
+    fn_802268D8(arg0->f8);
 }
 
 void fn_802268D8(s32 arg0);

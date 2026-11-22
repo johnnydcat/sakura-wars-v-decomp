@@ -1,0 +1,6 @@
+#ifndef CLS_OBJ803B34F0_H
+#define CLS_OBJ803B34F0_H
+/* Obj803B34F0: vtable lbl_803B34F0 (auto/text_8000B448.c) */
+#define Obj803B34F0_MEMBERS
+typedef struct Obj803B34F0 { u8 unused; } Obj803B34F0;
+#endif

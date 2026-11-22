@@ -1,5 +1,18 @@
 /* Functions from 0x8036D040 to 0x8036D664, a part of text_80369938.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S8036D154: first parameter of fn_8036D154 */
+#define S8036D154_MEMBERS \
+    u8 p0[0x8]; \
+    void * *f8; \
+    s32 fC;
+typedef struct S8036D154 { S8036D154_MEMBERS } S8036D154;
+/* S8036D230: first parameter of fn_8036D230 */
+#define S8036D230_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8;
+typedef struct S8036D230 { S8036D230_MEMBERS } S8036D230;
 
 void fn_80362BB0(void *);
 
@@ -69,7 +82,7 @@ void *fn_80362AA4(s32,s32,s32);
 s32 fn_80372F34(s32);
 void fn_803914A0(s32,s32);
 void fn_80392908(s32);
-s32 fn_8036D154(void*,s32);
+s32 fn_8036D154(S8036D154 *,s32);
 extern s32 lbl_805709A0;
 s32 mgr=lbl_805709A0;
 s32 handle;
@@ -89,16 +102,16 @@ M2C_FIELD(M2C_FIELD(obj,void**,8),void**,4)=fn_8036D154;
 M2C_FIELD(M2C_FIELD(obj,void**,8),s32*,0)=handle;
 return 1;}
 #pragma pop
-s32 fn_8036D154(void *arg0, s32 arg1);
+s32 fn_8036D154(S8036D154 *arg0, s32 arg1);
 
-s32 fn_8036D154(void *arg0, s32 arg1) {
+s32 fn_8036D154(S8036D154 *arg0, s32 arg1) {
     M2C_UNK fn_80362D40(s32, s32);
     M2C_UNK fn_80362DC8(s32, s32, s32);
     M2C_UNK fn_80374E1C(s32, s32);
     M2C_UNK fn_8039290C(void *, s32);
     void *temp_r31;
 
-    temp_r31 = *M2C_FIELD(arg0, void ***, 8);
+    temp_r31 = *arg0->f8;
     fn_80362D40(arg1, M2C_FIELD(temp_r31, s32 *, 0x48));
     if (M2C_FIELD(temp_r31, s32 *, 0x50) != 0) {
         fn_80362DC8(arg1, M2C_FIELD(temp_r31, s32 *, 0x50), 0x3FF);
@@ -106,7 +119,7 @@ s32 fn_8036D154(void *arg0, s32 arg1) {
     if (M2C_FIELD(temp_r31, s32 *, 0x4C) != 0) {
         fn_80374E1C(M2C_FIELD(temp_r31, s32 *, 0x4C), 1);
     }
-    fn_8039290C(temp_r31, M2C_FIELD(arg0, s32 *, 0xC) + 0x30);
+    fn_8039290C(temp_r31, arg0->fC + 0x30);
     return 1;
 }
 
@@ -122,7 +135,7 @@ void fn_8036D1E4(u32 *arg0, const u32 *arg1) {
     }
 }
 
-s32 fn_8036D230(void *arg0, void *arg1, s32 arg2) {
+s32 fn_8036D230(S8036D230 *arg0, void *arg1, s32 arg2) {
     s32 fn_80362440(void *, s32, s32);
     s32 fn_80372F34(s32);
     extern f32 lbl_80575708;
@@ -134,9 +147,9 @@ s32 fn_8036D230(void *arg0, void *arg1, s32 arg2) {
     if (buf == NULL) {
         return 0;
     }
-    buf[0] = M2C_FIELD(arg0, f32 *, 0);
-    buf[1] = M2C_FIELD(arg0, f32 *, 4);
-    buf[2] = M2C_FIELD(arg0, f32 *, 8);
+    buf[0] = arg0->f0;
+    buf[1] = arg0->f4;
+    buf[2] = arg0->f8;
     w = lbl_80575708;
     buf[3] = w;
     x = M2C_FIELD(arg1, f32 *, 0);
@@ -150,7 +163,7 @@ s32 fn_8036D230(void *arg0, void *arg1, s32 arg2) {
 }
 
 s32 fn_8036D2D0(s32 arg0, M2C_UNK *arg1, s32 arg2) {
-s32 fn_8036D230(void *,void *,s32);
+s32 fn_8036D230(S8036D230 *,void *,s32);
 void fn_80371EA0(void *,s32,s32);
 f32 fn_80371EB4(void *);
 void fn_80371F58(void *,void *);

@@ -1,5 +1,6 @@
 /* Functions from 0x8032B2C0 to 0x8032B814, found by decomp-toolkit. */
 #include "common.h"
+#include "cls/Obj80423F68.h"
 
 void fn_80328D20(void *, u8);
 void fn_80328FA0(void *, u32, s32);
@@ -81,37 +82,37 @@ void *p;
 void *base;
 void *data;
 fn_8032A2D0(arg0,arg1,arg2);
-M2C_FIELD(arg0,void **,0)=lbl_80423FD0;
+((Obj80423FD0 *)arg0)->f0=lbl_80423FD0;
 fn_80215630(&arg0->colors,fn_80327390,fn_803250B0,4,4);
 fn_803251F0(&arg0->sub);
 n=8;
 if(M2C_FIELD(arg1,u8*,0x5E)<=8) n=M2C_FIELD(arg1,u8*,0x5E);
 if(n) fn_80325260(&arg0->sub,n);
-M2C_FIELD(arg0,u32*,0xD4)=M2C_FIELD(arg1,u32*,0x4C);
-M2C_FIELD(arg0,u32*,0xD8)=M2C_FIELD(arg1,u32*,0x50);
-M2C_FIELD(arg0,u32*,0xDC)=M2C_FIELD(arg1,u32*,0x54);
-M2C_FIELD(arg0,u32*,0xE0)=M2C_FIELD(arg1,u32*,0x58);
-if(n && M2C_FIELD(arg0,u8*,0xE4)) fn_803253F0(&arg0->sub,(char*)arg1+0x60,n);
+((Obj80423FD0 *)arg0)->fD4=M2C_FIELD(arg1,u32*,0x4C);
+((Obj80423FD0 *)arg0)->fD8=M2C_FIELD(arg1,u32*,0x50);
+((Obj80423FD0 *)arg0)->fDC=M2C_FIELD(arg1,u32*,0x54);
+((Obj80423FD0 *)arg0)->fE0=M2C_FIELD(arg1,u32*,0x58);
+if(n && ((Obj80423FD0 *)arg0)->fE4) fn_803253F0(&arg0->sub,(char*)arg1+0x60,n);
 p=MEMAllocFromAllocator(lbl_804E73B8[0],0x5C);
 if(p) {
 base=M2C_FIELD(arg2,void**,8);
 data=(char*)base+M2C_FIELD((char*)base+M2C_FIELD(arg1,u16*,0x5C)*4,u32*,12);
 if(p) p=fn_803273A0(p,data,arg2);
-M2C_FIELD(arg0,void**,0x28)=p;
+((Obj80423FD0 *)arg0)->f28=p;
 }
 return arg0;
 }
 
-extern "C" void *fn_8032B3F0(void *arg0, s32 arg1) {
+extern "C" void *fn_8032B3F0(Obj80423FD0 *arg0, s32 arg1) {
     Pooled8032B2C0 *child;
 
     if (arg0 != NULL) {
         child = M2C_FIELD(arg0, Pooled8032B2C0 **, 0x28);
-        M2C_FIELD(arg0, void **, 0) = lbl_80423FD0;
+        arg0->f0 = lbl_80423FD0;
         if (child != NULL && M2C_FIELD(child, u8 *, 0x54) == 0) {
             child->~Pooled8032B2C0();
-            MEMFreeToAllocator(lbl_804E73B8[0], M2C_FIELD(arg0, void **, 0x28));
-            M2C_FIELD(arg0, void **, 0x28) = NULL;
+            MEMFreeToAllocator(lbl_804E73B8[0], arg0->f28);
+            arg0->f28 = NULL;
         }
         fn_80325210((char *) arg0 + 0xE4);
         fn_80215728((char *) arg0 + 0xD4, fn_803250B0, 4, 4);
@@ -196,18 +197,18 @@ extern "C" void fn_8032B710(Base8032B2C0 *arg0) {
 
     if (M2C_FIELD(arg0, Sub8032B710 **, 0x28) != NULL) {
         arg0->v58();
-        idx = M2C_FIELD(arg0, u8 *, 0xCE);
+        idx = ((Obj80423FD0 *)arg0)->fCE;
         ret = M2C_FIELD(arg0, Sub8032B710 **, 0x28)->v04(fn_80325490((void *)((s32)arg0 + 0xD4), idx), idx);
-        fn_80325540(ret, M2C_FIELD(arg0, u8 *, 0xE5));
+        fn_80325540(ret, ((Obj80423FD0 *)arg0)->fE5);
         if (ret != 0) {
             p = (u8 *)arg0 + 0xD4;
         } else {
             p = NULL;
         }
-        val = M2C_FIELD(arg0, s32 *, 0xE8);
-        e5 = M2C_FIELD(arg0, u8 *, 0xE5);
+        val = ((Obj80423FD0 *)arg0)->fE8;
+        e5 = ((Obj80423FD0 *)arg0)->fE5;
         sp8 = fn_8032B1C0(arg0);
-        fn_80325B90(&sp8, (u8 *)arg0 + 0x4C, e5, val, p, M2C_FIELD(arg0, u8 *, 0xCE));
+        fn_80325B90(&sp8, (u8 *)arg0 + 0x4C, e5, val, p, ((Obj80423FD0 *)arg0)->fCE);
     }
 }
 #pragma cplusplus off

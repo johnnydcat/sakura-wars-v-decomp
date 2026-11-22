@@ -1,7 +1,14 @@
 /* Functions from 0x8039099C to 0x80390EEC, a part of text_8038E1F4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S8036FA80: first parameter of fn_8039099C */
+#define S8036FA80_MEMBERS \
+    u8 p0[0x4]; \
+    f32 *f4; \
+    u16 *f8;
+typedef struct S8036FA80 { S8036FA80_MEMBERS } S8036FA80;
 
-s32 fn_8039099C(void *arg0, void *const *arg1, void *arg2, f32 t) {
+s32 fn_8039099C(S8036FA80 *arg0, void *const *arg1, void *arg2, f32 t) {
     void fn_8039EBFC();
     void fn_8039FBA4(f32 *, f32 *);
     s32 fn_80382DEC(u32);
@@ -42,11 +49,11 @@ s32 fn_8039099C(void *arg0, void *const *arg1, void *arg2, f32 t) {
     b = M2C_FIELD(sw, u32 *, 0xC);
     keys = (u8 *)__lwbrx(&b, 0);
     idx = 0x40;
-    out = M2C_FIELD(arg0, f32 **, 4);
+    out = arg0->f4;
     src = M2C_FIELD(arg2, f32 **, 4);
     mat = M2C_FIELD(data, u8 **, 0xC);
     flag = M2C_FIELD(data, u16 **, 0x10);
-    outFlag = M2C_FIELD(arg0, u16 **, 8);
+    outFlag = arg0->f8;
     srcFlag = M2C_FIELD(arg2, u16 **, 8);
     zero = lbl_80575970;
     one = lbl_80575974;

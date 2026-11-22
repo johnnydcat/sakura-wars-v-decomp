@@ -1,5 +1,12 @@
 /* Functions from 0x802AF6C0 to 0x802AFB70, a part of text_802AF000.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S802AF8D0: first parameter of fn_802AF8D0 */
+#define S802AF8D0_MEMBERS \
+    u8 p0[0x4]; \
+    u8 f4; \
+    u8 f5;
+typedef struct S802AF8D0 { S802AF8D0_MEMBERS } S802AF8D0;
 
 typedef struct {
     u16 unk0;
@@ -106,7 +113,7 @@ f32 fn_802AF870(f32 farg0) {
     return lbl_803D5A90[idx];
 }
 
-f32 fn_802AF8D0(void *arg0, f32 arg1) {
+f32 fn_802AF8D0(S802AF8D0 *arg0, f32 arg1) {
     extern const f32 lbl_805751D0;
     f32 x = ClampF32(arg1, lbl_805751D0, lbl_805751B8);
     const f32 *table = lbl_80415EE8[*(s32 *)arg0];
@@ -114,10 +121,10 @@ f32 fn_802AF8D0(void *arg0, f32 arg1) {
     f32 scaled = lbl_805751D4 * (sum * lbl_805751C0);
     f32 value = table[(s32) (lbl_805751C0 + scaled)];
 
-    if (M2C_FIELD(arg0, u8 *, 4) != 0) {
+    if (arg0->f4 != 0) {
         value /= table[0x80];
     }
-    if (M2C_FIELD(arg0, u8 *, 5) != 0) {
+    if (arg0->f5 != 0) {
         return ClampF32(value, lbl_805751D8, lbl_805751B8);
     }
     return ClampF32(value, lbl_805751D8, lbl_805751BC);

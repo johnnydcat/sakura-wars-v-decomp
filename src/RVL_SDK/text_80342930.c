@@ -1,5 +1,92 @@
 /* Functions from 0x80342930 to 0x80345F00, a part of text_80342930.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S80342930: first parameter of fn_80342930 */
+#define S80342930_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4; \
+    s32 f8; \
+    s32 fC; \
+    s32 f10; \
+    s32 f14; \
+    s32 f18; \
+    s32 f1C; \
+    s32 f20; \
+    s32 f24; \
+    s32 f28; \
+    s32 f2C; \
+    s32 f30; \
+    s32 f34; \
+    s32 f38; \
+    u16 f3C; \
+    u8 p3E[0x2]; \
+    u16 f40; \
+    u8 p42[0x2]; \
+    u16 f44; \
+    u8 p46[0x2]; \
+    u16 f48; \
+    u8 p4A[0x2]; \
+    u16 f4C; \
+    u8 p4E[0x2]; \
+    u16 f50; \
+    u8 p52[0x2]; \
+    u16 f54; \
+    u8 p56[0x2]; \
+    u16 f58; \
+    u8 p5A[0x2]; \
+    u16 f5C; \
+    u8 p5E[0x2]; \
+    u16 f60; \
+    u8 p62[0x2]; \
+    u16 f64; \
+    u8 p66[0x2]; \
+    u16 f68; \
+    u8 p6A[0x2]; \
+    u16 f6C;
+typedef struct S80342930 { S80342930_MEMBERS } S80342930;
+/* S80342B50: first parameter of fn_80342B50 */
+#define S80342B50_MEMBERS \
+    u8 p0[0x18]; \
+    s32 f18; \
+    s32 f1C; \
+    u8 p20[0x14]; \
+    s32 f34; \
+    u8 p38[0x5A]; \
+    u16 f92; \
+    u16 f94; \
+    u8 p96[0x6A]; \
+    u16 f100;
+typedef struct S80342B50 { S80342B50_MEMBERS } S80342B50;
+/* S80344220: first parameter of fn_80344220 */
+#define S80344220_MEMBERS \
+    u8 p0[0x18]; \
+    s32 f18;
+typedef struct S80344220 { S80344220_MEMBERS } S80344220;
+/* S80344240: first parameter of fn_80344240 */
+#define S80344240_MEMBERS \
+    u8 p0[0x18]; \
+    s32 f18;
+typedef struct S80344240 { S80344240_MEMBERS } S80344240;
+/* S80344270: first parameter of fn_80344270 */
+#define S80344270_MEMBERS \
+    u8 p0[0x18]; \
+    s32 f18;
+typedef struct S80344270 { S80344270_MEMBERS } S80344270;
+/* S803442E0: first parameter of fn_803442E0 */
+#define S803442E0_MEMBERS \
+    u8 p0[0x18]; \
+    s32 f18;
+typedef struct S803442E0 { S803442E0_MEMBERS } S803442E0;
+/* S803459B0: first parameter of fn_803459B0 */
+#define S803459B0_MEMBERS \
+    u8 p0[0x18]; \
+    s32 f18;
+typedef struct S803459B0 { S803459B0_MEMBERS } S803459B0;
+/* S80345A00: first parameter of fn_80345A00 */
+#define S80345A00_MEMBERS \
+    u8 p0[0x18]; \
+    s32 f18;
+typedef struct S80345A00 { S80345A00_MEMBERS } S80345A00;
 
 #ifndef GXCOLOR_DEFINED
 #define GXCOLOR_DEFINED
@@ -155,24 +242,24 @@ void fn_80342930(void *channel) {
     extern u32 lbl_8057069C;
     s32 pan, span, ipan, ispan;
 
-    pan = M2C_FIELD(channel, s32 *, 0x18);
-    span = M2C_FIELD(channel, s32 *, 0x1C);
+    pan = ((S80342930 *)channel)->f18;
+    span = ((S80342930 *)channel)->f1C;
     ipan = 0x7F - pan;
     ispan = 0x7F - span;
     if (lbl_8057069C == 3) {
-        M2C_FIELD(channel, s32 *, 0x24) = __MIX_DPL2_front[pan];
-        M2C_FIELD(channel, s32 *, 0x28) = __MIX_DPL2_front[ipan];
-        M2C_FIELD(channel, s32 *, 0x2C) = __MIX_DPL2_front[ispan];
-        M2C_FIELD(channel, s32 *, 0x30) = __MIX_DPL2_front[span];
-        M2C_FIELD(channel, s32 *, 0x34) = __MIX_DPL2_rear[ipan];
-        M2C_FIELD(channel, s32 *, 0x38) = __MIX_DPL2_rear[pan];
+        ((S80342930 *)channel)->f24 = __MIX_DPL2_front[pan];
+        ((S80342930 *)channel)->f28 = __MIX_DPL2_front[ipan];
+        ((S80342930 *)channel)->f2C = __MIX_DPL2_front[ispan];
+        ((S80342930 *)channel)->f30 = __MIX_DPL2_front[span];
+        ((S80342930 *)channel)->f34 = __MIX_DPL2_rear[ipan];
+        ((S80342930 *)channel)->f38 = __MIX_DPL2_rear[pan];
     } else {
-        M2C_FIELD(channel, s32 *, 0x24) = __MIXPanTable[pan];
-        M2C_FIELD(channel, s32 *, 0x28) = __MIXPanTable[ipan];
-        M2C_FIELD(channel, s32 *, 0x2C) = __MIXPanTable[ispan];
-        M2C_FIELD(channel, s32 *, 0x30) = __MIXPanTable[span];
-        M2C_FIELD(channel, s32 *, 0x34) = 0;
-        M2C_FIELD(channel, s32 *, 0x38) = 0;
+        ((S80342930 *)channel)->f24 = __MIXPanTable[pan];
+        ((S80342930 *)channel)->f28 = __MIXPanTable[ipan];
+        ((S80342930 *)channel)->f2C = __MIXPanTable[ispan];
+        ((S80342930 *)channel)->f30 = __MIXPanTable[span];
+        ((S80342930 *)channel)->f34 = 0;
+        ((S80342930 *)channel)->f38 = 0;
     }
 }
 
@@ -230,7 +317,7 @@ void fn_80342A30(void) {
 
 #pragma push
 #pragma global_optimizer off
-void fn_80342B50(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg_sp8) {
+void fn_80342B50(S80342B50 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg_sp8) {
     void fn_80345EA0(s32);
     s32 OSDisableInterrupts(void);
     s32 OSRestoreInterrupts(s32);
@@ -380,7 +467,7 @@ void fn_80342B50(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     u16 *temp_r3_63;
 
     u8 *base = lbl_80570690;
-    temp_r4 = M2C_FIELD(arg0, s32 *, 0x18) * 0x70;
+    temp_r4 = arg0->f18 * 0x70;
     *(void **)(base + temp_r4) = arg0;
     temp_r30 = base + temp_r4;
     M2C_FIELD(temp_r30, s32 *, 0x4) = (s32) (arg1 & 0xF);
@@ -1030,11 +1117,11 @@ surround:
             var_r29 |= 0x80000000;
 
 done:
-    fn_80345EA0(M2C_FIELD(arg0, s32 *, 0x18));
+    fn_80345EA0(arg0->f18);
     temp_r31 = OSDisableInterrupts();
-    M2C_FIELD(arg0, u16 *, 0x92) = (u16) M2C_FIELD(temp_r30, u16 *, 0x3C);
+    arg0->f92 = (u16) M2C_FIELD(temp_r30, u16 *, 0x3C);
     temp_r3_63 = (u16 *)((u8 *)arg0 + 0x3C);
-    M2C_FIELD(arg0, u16 *, 0x94) = 0;
+    arg0->f94 = 0;
     temp_r0 = M2C_FIELD(temp_r30, u16 *, 0x40);
     *temp_r3_63++ = temp_r0;
     if ((s32) temp_r0 != 0) {
@@ -1107,45 +1194,45 @@ done:
         var_r29 |= 0x20000000;
     }
     temp_r3_63[22] = 0;
-    M2C_FIELD(arg0, s32 *, 0x34) = var_r29;
-    M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) | 0x112);
+    arg0->f34 = var_r29;
+    arg0->f1C = (s32) (arg0->f1C | 0x112);
     memset((u8 *)arg0 + 0x102, 0, 0x20);
-    M2C_FIELD(arg0, u16 *, 0x100) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) | 0x03000000);
+    arg0->f100 = 0;
+    arg0->f1C = (s32) (arg0->f1C | 0x03000000);
     OSRestoreInterrupts(temp_r31);
 }
 #pragma pop
-void fn_80344220(void *arg0) {
+void fn_80344220(S80344220 *arg0) {
     extern u8 *lbl_80570690;
 
-    *(s32 *) (lbl_80570690 + M2C_FIELD(arg0, s32 *, 0x18) * 0x70) = 0;
+    *(s32 *) (lbl_80570690 + arg0->f18 * 0x70) = 0;
 }
 
-void fn_80344240(void *arg0, s32 arg1) {
+void fn_80344240(S80344240 *arg0, s32 arg1) {
     extern u8 *lbl_80570690;
     u8 *p;
 
-    p = lbl_80570690 + M2C_FIELD(arg0, s32 *, 0x18) * 0x70;
+    p = lbl_80570690 + arg0->f18 * 0x70;
     M2C_FIELD(p, s32 *, 8) = arg1;
     M2C_FIELD(p, s32 *, 4) |= 0x10000000;
 }
 
-void fn_80344270(void *arg0, s32 arg1) {
+void fn_80344270(S80344270 *arg0, s32 arg1) {
     void fn_80342930();
     extern u8 *lbl_80570690;
     u8 *p;
 
-    p = lbl_80570690 + M2C_FIELD(arg0, s32 *, 0x18) * 0x70;
+    p = lbl_80570690 + arg0->f18 * 0x70;
     M2C_FIELD(p, s32 *, 0x18) = arg1 < 0 ? 0 : (arg1 > 0x7F ? 0x7F : arg1);
     fn_80342930(p);
     M2C_FIELD(p, s32 *, 4) |= 0x40000000;
 }
 
-void fn_803442E0(void *arg0, s32 arg1) {
+void fn_803442E0(S803442E0 *arg0, s32 arg1) {
     extern u8 *lbl_80570690;
     u8 *p;
 
-    p = lbl_80570690 + M2C_FIELD(arg0, s32 *, 0x18) * 0x70;
+    p = lbl_80570690 + arg0->f18 * 0x70;
     M2C_FIELD(p, s32 *, 0x20) = arg1;
     M2C_FIELD(p, s32 *, 4) |= 0x40000000;
 }
@@ -1339,8 +1426,8 @@ void fn_80344310(void) {
     }
 }
 
-void fn_803459B0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9) {
-    s32 idx = M2C_FIELD(arg0, s32 *, 0x18);
+void fn_803459B0(S803459B0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9) {
+    s32 idx = arg0->f18;
     s32 *e = (s32 *) ((u8 *) lbl_805706A0 + idx * 0x44);
     s32 v = e[0] | (arg1 & 0xF);
 
@@ -1356,8 +1443,8 @@ void fn_803459B0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     e[0] = v;
 }
 
-void fn_80345A00(void *arg0, s32 arg1, s32 arg2) {
-    s32 *e = (s32 *) &lbl_805706A0[M2C_FIELD(arg0, s32 *, 0x18)];
+void fn_80345A00(S80345A00 *arg0, s32 arg1, s32 arg2) {
+    s32 *e = (s32 *) &lbl_805706A0[arg0->f18];
 
     switch (arg1) {
     case 0:

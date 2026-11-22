@@ -1,5 +1,51 @@
 /* Functions from 0x80325120 to 0x80325FB0, a part of text_80325114.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/S80325180.h"
+#include "cls/S803251B0.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S_InitListNode8032_80325114: first parameter of InitListNode8032 */
+#define S_InitListNode8032_80325114_MEMBERS \
+    s32 f0; \
+    s32 f4; \
+    void *f8;
+typedef struct S_InitListNode8032_80325114 { S_InitListNode8032_80325114_MEMBERS } S_InitListNode8032_80325114;
+/* S803251F0: first parameter of fn_803251F0 */
+#define S803251F0_MEMBERS \
+    s8 f0; \
+    s8 f1; \
+    u8 p2[0x2]; \
+    s32 f4;
+typedef struct S803251F0 { S803251F0_MEMBERS } S803251F0;
+/* S80325210: first parameter of fn_80325210 */
+#define S80325210_MEMBERS \
+    s8 f0; \
+    s8 f1; \
+    u8 p2[0x2]; \
+    s32 f4;
+typedef struct S80325210 { S80325210_MEMBERS } S80325210;
+/* S80325260: first parameter of fn_80325260 */
+#define S80325260_MEMBERS \
+    u8 f0; \
+    u8 f1; \
+    u8 p2[0x2]; \
+    s32 f4;
+typedef struct S80325260 { S80325260_MEMBERS } S80325260;
+/* S80325490: first parameter of fn_80325490 */
+#define S80325490_MEMBERS \
+    u32 f0; \
+    u32 f4; \
+    u32 f8; \
+    u32 fC;
+typedef struct S80325490 { S80325490_MEMBERS } S80325490;
+/* S80325500: first parameter of fn_80325500 */
+#define S80325500_MEMBERS \
+    s32 f0;
+typedef struct S80325500 { S80325500_MEMBERS } S80325500;
+/* S80325CD0: first parameter of fn_80325CD0 */
+#define S80325CD0_MEMBERS \
+    f32 f0; \
+    f32 f4;
+typedef struct S80325CD0 { S80325CD0_MEMBERS } S80325CD0;
 
 const f32 lbl_803D8428[] = { 0.0f };
 const f32 lbl_803D842C[] = { 1.0f };
@@ -79,11 +125,11 @@ typedef struct {
 
 extern s32 lbl_804E73B8[];
 
-static inline void *InitListNode8032(void *node, void *value) {
+static inline void *InitListNode8032(S_InitListNode8032_80325114 *node, void *value) {
     if ((s32)node != 0) {
-        M2C_FIELD(node, s32 *, 0) = 0;
-        M2C_FIELD(node, s32 *, 4) = 0;
-        M2C_FIELD(node, void **, 8) = value;
+        node->f0 = 0;
+        node->f4 = 0;
+        node->f8 = value;
     }
     return node;
 }
@@ -151,18 +197,18 @@ s32 fn_80325150(void *arg0, s32 arg1) {
     return strncmp(arg0, arg1, 0x14) == 0;
 }
 
-s32 fn_80325180(void *arg0) {
-    return M2C_FIELD(arg0, u16 *, 4) == 0xFEFF && M2C_FIELD(arg0, u16 *, 6) == 8;
+s32 fn_80325180(S80325180 *arg0) {
+    return arg0->f4 == 0xFEFF && arg0->f6 == 8;
 }
 
-s32 fn_803251B0(void *arg0, u32 arg1) {
-    return arg1 == M2C_FIELD(arg0, u32 *, 0) && M2C_FIELD(arg0, u16 *, 4) == 0xFEFF && M2C_FIELD(arg0, u16 *, 6) == 8;
+s32 fn_803251B0(S803251B0 *arg0, u32 arg1) {
+    return arg1 == arg0->f0 && arg0->f4 == 0xFEFF && arg0->f6 == 8;
 }
 
-void fn_803251F0(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0) = 0;
-    M2C_FIELD(arg0, s8 *, 1) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+void fn_803251F0(S803251F0 *arg0) {
+    arg0->f0 = 0;
+    arg0->f1 = 0;
+    arg0->f4 = 0;
 }
 
 void fn_80325210(void *arg0) {
@@ -170,12 +216,12 @@ void fn_80325210(void *arg0) {
     extern s32 lbl_804E73B8[];
     s32 temp_r4;
 
-    temp_r4 = M2C_FIELD(arg0, s32 *, 4);
+    temp_r4 = ((S80325210 *)arg0)->f4;
     if (temp_r4 != 0) {
         MEMFreeToAllocator(lbl_804E73B8[0], temp_r4);
-        M2C_FIELD(arg0, s32 *, 4) = 0;
-        M2C_FIELD(arg0, s8 *, 0) = 0;
-        M2C_FIELD(arg0, s8 *, 1) = 0;
+        ((S80325210 *)arg0)->f4 = 0;
+        ((S80325210 *)arg0)->f0 = 0;
+        ((S80325210 *)arg0)->f1 = 0;
     }
 }
 
@@ -184,17 +230,17 @@ void fn_80325260(void *arg0, u8 arg1) {
     M2C_UNK MEMFreeToAllocator(s32, s32);
     s32 temp_r3;
 
-    if (M2C_FIELD(arg0, u8 *, 0) < arg1) {
-        if (M2C_FIELD(arg0, s32 *, 4) != 0) {
-            MEMFreeToAllocator(lbl_804E73B8[0], M2C_FIELD(arg0, s32 *, 4));
-            M2C_FIELD(arg0, s32 *, 4) = 0;
-            M2C_FIELD(arg0, u8 *, 0) = 0;
-            M2C_FIELD(arg0, u8 *, 1) = 0;
+    if (((S80325260 *)arg0)->f0 < arg1) {
+        if (((S80325260 *)arg0)->f4 != 0) {
+            MEMFreeToAllocator(lbl_804E73B8[0], ((S80325260 *)arg0)->f4);
+            ((S80325260 *)arg0)->f4 = 0;
+            ((S80325260 *)arg0)->f0 = 0;
+            ((S80325260 *)arg0)->f1 = 0;
         }
         temp_r3 = MEMAllocFromAllocator(lbl_804E73B8[0], arg1 * 0x20);
-        M2C_FIELD(arg0, s32 *, 4) = temp_r3;
+        ((S80325260 *)arg0)->f4 = temp_r3;
         if (temp_r3 != 0) {
-            M2C_FIELD(arg0, u8 *, 0) = arg1;
+            ((S80325260 *)arg0)->f0 = arg1;
         }
     }
 }
@@ -262,18 +308,18 @@ d->y = arg1->v[3].y;
 arg1++;
 }}
 #pragma optimize_for_size reset
-s32 fn_80325490(void *arg0, u8 arg1) {
+s32 fn_80325490(S80325490 *arg0, u8 arg1) {
     if (arg1 != 0xFF) {
         return 1;
     }
-    if (arg0 != NULL && (M2C_FIELD(arg0, u32 *, 0) != 0xFFFFFFFF || M2C_FIELD(arg0, u32 *, 4) != 0xFFFFFFFF || M2C_FIELD(arg0, u32 *, 8) != 0xFFFFFFFF || M2C_FIELD(arg0, u32 *, 0xC) != 0xFFFFFFFF)) {
+    if (arg0 != NULL && (arg0->f0 != 0xFFFFFFFF || arg0->f4 != 0xFFFFFFFF || arg0->f8 != 0xFFFFFFFF || arg0->fC != 0xFFFFFFFF)) {
         return 1;
     }
     return 0;
 }
 
-void fn_80325500(void *arg0, void *arg1, u8 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = M2C_FIELD(arg1, s32 *, 0);
+void fn_80325500(S80325500 *arg0, void *arg1, u8 arg2) {
+    arg0->f0 = M2C_FIELD(arg1, s32 *, 0);
     if (arg2 != 0xFF) {
         M2C_FIELD(arg0, u8 *, 3) = (M2C_FIELD(arg1, u8 *, 3) * arg2) / 255;
     }
@@ -411,10 +457,10 @@ void fn_80325CD0(const u64 *arg0, const void *arg1, s32 *arg2) {
     fn_803169A0(1, 4, 5, 0xF);
     GXSetLineWidth(6, 0);
     GXBegin(0xB0, 0, 5);
-    temp_f1 = M2C_FIELD(arg0, f32 *, 0);
+    temp_f1 = ((S80325CD0 *)arg0)->f0;
     temp_f3 = temp_f1 + M2C_FIELD(arg1, f32 *, 0);
     *(volatile f32 *)0xCC008000 = temp_f1;
-    temp_f2 = M2C_FIELD(arg0, f32 *, 4);
+    temp_f2 = ((S80325CD0 *)arg0)->f4;
     *(volatile f32 *)0xCC008000 = temp_f2;
     temp_f0 = temp_f2 + M2C_FIELD(arg1, f32 *, 4);
     *(volatile f32 *)0xCC008000 = temp_f3;

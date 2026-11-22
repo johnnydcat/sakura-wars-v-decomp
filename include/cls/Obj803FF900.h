@@ -1,0 +1,23 @@
+#ifndef CLS_OBJ803FF900_H
+#define CLS_OBJ803FF900_H
+/* Obj803FF900: vtable lbl_803FF900 (auto/text_801341DC.c); ctor/dtor fn_801345D8; alloc size 0x84 */
+#define Obj803FF900_MEMBERS \
+    u8 p0[0x4]; \
+    u32 f4; \
+    u8 p8[0x8]; \
+    void *f10; \
+    u8 p14[0x20]; \
+    void *f34; \
+    u8 p38[0x10]; \
+    u32 f48; \
+    void *f4C; \
+    u8 p50[0x18]; \
+    s32 f68; \
+    u8 p6C[0x4]; \
+    s32 f70; \
+    s32 f74; \
+    s32 f78; \
+    f32 f7C; \
+    f32 f80;
+typedef struct Obj803FF900 { Obj803FF900_MEMBERS } Obj803FF900;
+#endif

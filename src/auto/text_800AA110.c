@@ -1,5 +1,14 @@
 /* Functions from 0x800AA110 to 0x800AA45C, a part of text_800A2FC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S800AA110: first parameter of fn_800AA110 */
+#define S800AA110_MEMBERS \
+    u8 p0[0x4]; \
+    u32 f4; \
+    u8 p8[0xC]; \
+    u32 f14; \
+    s32 f18;
+typedef struct S800AA110 { S800AA110_MEMBERS } S800AA110;
 #pragma cplusplus on
 class MenuCFB4C;
 typedef void (MenuCFB4C::*MenuActionCFB4C)();
@@ -91,7 +100,7 @@ s32 fn_8000B214(s32,s32);
 }
 #pragma cplusplus reset
 
-s32 fn_800AA110(void *arg0, const void *arg1) {
+s32 fn_800AA110(S800AA110 *arg0, const void *arg1) {
  void fn_800AA45C(void*);
  s32 fn_8000D7B8(s32);
  M2C_UNK fn_8000D82C(s32);
@@ -104,14 +113,14 @@ s32 fn_800AA110(void *arg0, const void *arg1) {
  if(M2C_FIELD(arg1,u32*,0)==0x47434F44){
  v=M2C_FIELD(arg1,u32*,4);
  v=__rlwimi((v>>8)&0xFF00,v,8,24,31)|__rlwimi((v<<8)&0xFF0000,v,24,0,7);
- M2C_FIELD(arg0,u32*,0x14)=v>>6;
- if(!M2C_FIELD(arg0,u32*,0x14))return 1;
- M2C_FIELD(arg0,s32*,0x18)=fn_8000D7B8(M2C_FIELD(arg0,u32*,0x14)<<7);
- if(!M2C_FIELD(arg0,s32*,0x18))goto error;
+ arg0->f14=v>>6;
+ if(!arg0->f14)return 1;
+ arg0->f18=fn_8000D7B8(arg0->f14<<7);
+ if(!arg0->f18)goto error;
  v=M2C_FIELD(arg1,u32*,8);
  v=__rlwimi((v>>8)&0xFF00,v,8,24,31)|__rlwimi((v<<8)&0xFF0000,v,24,0,7);
  source=(u8*)arg1+v;
- for(i=0,offset=0;i<M2C_FIELD(arg0,u32*,0x14);offset+=128,i++,source+=64){
+ for(i=0,offset=0;i<arg0->f14;offset+=128,i++,source+=64){
  record=M2C_FIELD(arg0,u8**,0x18)+offset;
  for(j=0;j<4;j++)((f32*)record)[j]=((f32*)source)[j];
  for(j=0;j<4;j++)((u32*)(record+16))[j]=((u32*)(source+16))[j];
@@ -138,13 +147,13 @@ s32 fn_800AA110(void *arg0, const void *arg1) {
  if(M2C_FIELD(record,u32*,0x10)||M2C_FIELD(record,u32*,0x14)||M2C_FIELD(record,u32*,0x18))M2C_FIELD(record,u32*,0x6C)|=2;
  if(1.0f!=M2C_FIELD(record,f32*,0x20)||1.0f!=M2C_FIELD(record,f32*,0x24)||1.0f!=M2C_FIELD(record,f32*,0x28))M2C_FIELD(record,u32*,0x6C)|=4;
  }
- M2C_FIELD(arg0,u32*,4)|=0x20000000;
+ arg0->f4|=0x20000000;
  return 1;
  }
  error:
- if(M2C_FIELD(arg0,s32*,0x18)){fn_8000D82C(M2C_FIELD(arg0,s32*,0x18));M2C_FIELD(arg0,s32*,0x18)=0;}
- M2C_FIELD(arg0,u32*,0x14)=0;
- M2C_FIELD(arg0,u32*,4)|=0x40000000;
+ if(arg0->f18){fn_8000D82C(arg0->f18);arg0->f18=0;}
+ arg0->f14=0;
+ arg0->f4|=0x40000000;
  return 0;
 }
 void fn_800AA45C(void *arg0);

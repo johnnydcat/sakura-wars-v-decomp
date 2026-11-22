@@ -1,5 +1,15 @@
 /* Functions from 0x80043650 to 0x8004380C, a part of text_80043650.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* Obj803E5E78: vtable lbl_803E5E78 (auto/text_80043650.c); ctor/dtor fn_80043650; alloc size 0x34 */
+#define Obj803E5E78_MEMBERS \
+    u8 p0[0x4]; \
+    void *f4; \
+    u8 p8[0x20]; \
+    void *f28; \
+    u32 *f2C; \
+    f32 f30;
+typedef struct Obj803E5E78 { Obj803E5E78_MEMBERS } Obj803E5E78;
 extern void *lbl_803E5E78[16];
 
 extern s32 lbl_8056FDA0;
@@ -83,10 +93,10 @@ void fn_80022D80(void);
 #undef U
 
 #pragma cplusplus on
-extern "C" M2C_UNK fn_80043650(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+extern "C" M2C_UNK fn_80043650(Obj803E5E78 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
 
     fn_80022978(arg0);
-    M2C_FIELD(arg0, void **, 4) = lbl_803E5E78;
+    arg0->f4 = lbl_803E5E78;
     ((VBase4 *) arg0)->v13();
     return (M2C_UNK) arg0;
 }
@@ -106,7 +116,7 @@ void *fn_800436A0(void *arg0, s32 arg1) {
 }
 
 void fn_800436F8(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    M2C_UNK fn_80043650(void *, void *, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80043650(Obj803E5E78 *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
 
     ptr = (void *) fn_8001BB14(0x34);
@@ -119,7 +129,7 @@ s32 fn_80043758(void) {
     return 0x259;
 }
 
-void fn_80043760(void *arg0) {
+void fn_80043760(Obj803E5E78 *arg0) {
     void *q2;
     void *p2;
     void *q;
@@ -133,16 +143,16 @@ void fn_80043760(void *arg0) {
     f32 y;
     f32 z;
 
-    p0 = M2C_FIELD(arg0, void **, 0x28);
+    p0 = arg0->f28;
     w = 0.0f;
     M2C_FIELD(p0, s32 *, 0x24) = 4;
-    p = M2C_FIELD(arg0, void **, 0x28);
-    b = M2C_FIELD(arg0, f32 *, 0x30);
+    p = arg0->f28;
+    b = arg0->f30;
     q = M2C_FIELD(p, void **, 0x20);
     a = M2C_FIELD(p, f32 *, 0x1C);
     M2C_FIELD(q, f32 *, 0x9C) = a;
     M2C_FIELD(q, f32 *, 0xA0) = b;
-    p2 = M2C_FIELD(arg0, void **, 0x28);
+    p2 = arg0->f28;
     z = M2C_FIELD(p2, f32 *, 0x18);
     y = M2C_FIELD(p2, f32 *, 0x14);
     q2 = M2C_FIELD(p2, void **, 0x20);
@@ -151,9 +161,9 @@ void fn_80043760(void *arg0) {
     M2C_FIELD(q2, f32 *, 0xB0) = y;
     M2C_FIELD(q2, f32 *, 0xB4) = z;
     M2C_FIELD(q2, f32 *, 0xB8) = w;
-    raw = *M2C_FIELD(arg0, u32 **, 0x2C);
+    raw = *arg0->f2C;
     if (((raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 24) | ((raw << 8) & 0xFF0000))) != 0) {
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), u16 *, 0x58) |= 1;
+        M2C_FIELD(arg0->f28, u16 *, 0x58) |= 1;
     }
 }
 
@@ -168,8 +178,8 @@ void fn_800437E0(s32 arg0, u32 arg1, f32 farg0) {
     }
 }
 
-void fn_80043800(void *arg0) {
-    M2C_FIELD(arg0, f32 *, 0x30) = (f32) 0.0f;
+void fn_80043800(Obj803E5E78 *arg0) {
+    arg0->f30 = (f32) 0.0f;
 }
 
 static f32 fn_80059F90(f32 arg0) {

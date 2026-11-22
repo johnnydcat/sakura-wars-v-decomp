@@ -1,5 +1,76 @@
 /* Functions from 0x8029B7C0 to 0x8029C4B0, a part of text_80299FCC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/S8029B8A0.h"
+#include "cls/Obj80416020.h"
+#include "cls/Obj80415D38.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S_GetPriority_8029B7C0: first parameter of GetPriority */
+#define S_GetPriority_8029B7C0_MEMBERS \
+    u8 p0[0x50]; \
+    s32 f50; \
+    u8 p54[0x44]; \
+    u8 f98;
+typedef struct S_GetPriority_8029B7C0 { S_GetPriority_8029B7C0_MEMBERS } S_GetPriority_8029B7C0;
+/* S_initVoice_8029B7C0: first parameter of initVoice */
+#define S_initVoice_8029B7C0_MEMBERS \
+    s32 f0; \
+    f32 f4; \
+    f32 f8; \
+    f32 fC; \
+    f32 f10; \
+    u8 f14; \
+    u8 p15[0x1]; \
+    s16 f16;
+typedef struct S_initVoice_8029B7C0 { S_initVoice_8029B7C0_MEMBERS } S_initVoice_8029B7C0;
+/* S8029BB70: first parameter of fn_8029BB70 */
+#define S8029BB70_MEMBERS \
+    u8 p0[0x120]; \
+    u32 f120; \
+    u32 f124;
+typedef struct S8029BB70 { S8029BB70_MEMBERS } S8029BB70;
+/* S8029BE60: first parameter of fn_8029BE60 */
+#define S8029BE60_MEMBERS \
+    s32 f0; \
+    f32 f4; \
+    f32 f8; \
+    f32 fC; \
+    f32 f10; \
+    u8 f14; \
+    u8 p15[0x1]; \
+    s16 f16;
+typedef struct S8029BE60 { S8029BE60_MEMBERS } S8029BE60;
+/* S8029BEF0: first parameter of fn_8029BEF0 */
+#define S8029BEF0_MEMBERS \
+    s32 f0; \
+    f32 f4; \
+    f32 f8; \
+    f32 fC; \
+    f32 f10; \
+    u8 f14; \
+    u8 p15[0x1]; \
+    u16 f16; \
+    u16 f18;
+typedef struct S8029BEF0 { S8029BEF0_MEMBERS } S8029BEF0;
+/* S8029C050: first parameter of fn_8029C050 */
+#define S8029C050_MEMBERS \
+    u8 p0[0x10]; \
+    f32 f10;
+typedef struct S8029C050 { S8029C050_MEMBERS } S8029C050;
+/* S8029C070: first parameter of fn_8029C070 */
+#define S8029C070_MEMBERS \
+    u8 p0[0x16]; \
+    s16 f16;
+typedef struct S8029C070 { S8029C070_MEMBERS } S8029C070;
+/* S8029C130: first parameter of fn_8029C130 */
+#define S8029C130_MEMBERS \
+    u8 p0[0x14]; \
+    s8 f14;
+typedef struct S8029C130 { S8029C130_MEMBERS } S8029C130;
+/* S8029C140: first parameter of fn_8029C140 */
+#define S8029C140_MEMBERS \
+    u8 p0[0xC]; \
+    f32 fC;
+typedef struct S8029C140 { S8029C140_MEMBERS } S8029C140;
 const volatile f32 VOLUME_INIT__Q44nw4r3snd6detail12EnvGenerator = -90.4f; /* nw4r::snd::detail::EnvGenerator::VOLUME_INIT */
 M2C_UNK fn_802B1960(s32, s32); /* C linkage for the C++ code below too */
  /* C linkage: the game calls these symbols by these names */
@@ -44,7 +115,7 @@ return (NotifyList*)lbl_8048BF24;
 }
 
 static inline s32 GetPriority(void *obj) {
-    s32 sum = M2C_FIELD(obj, u8 *, 0x98) + M2C_FIELD(obj, s32 *, 0x50);
+    s32 sum = ((S_GetPriority_8029B7C0 *)obj)->f98 + ((S_GetPriority_8029B7C0 *)obj)->f50;
     return sum > 0x7F ? 0x7F : (sum < 0 ? 0 : sum);
 }
 
@@ -80,11 +151,11 @@ void Seek__Q34nw4r2ut13DvdFileStreamFlUl(void *, s32, s32);
 void fn_802B2A70(void *, s32);
 extern void *lbl_80415980[];
 
-static inline void *MemStream_ctor(void *self, s32 handle, s32 base, s32 size) {
+static inline void *MemStream_ctor(Obj80415980 *self, s32 handle, s32 base, s32 size) {
     fn_802B2A70(self, handle);
-    M2C_FIELD(self, s32 *, 0x70) = base;
-    M2C_FIELD(self, u8 **, 0) = (void *)lbl_80415980;
-    M2C_FIELD(self, s32 *, 0x74) = size;
+    self->f70 = base;
+    self->f0 = (void *)lbl_80415980;
+    self->f74 = size;
     Seek__Q34nw4r2ut13DvdFileStreamFlUl(self, base, 0);
     return self;
 }
@@ -134,19 +205,19 @@ cur->notify(begin,end);
 
 #pragma cplusplus off
 
-void *fn_8029B7C0(void *arg0) {
+void *fn_8029B7C0(Obj804159E8 *arg0) {
     M2C_UNK fn_802A2540(void *);
     M2C_UNK fn_802A2BF0(void *);
     extern void *lbl_804159E8[];
 
     fn_802A2540(arg0);
-    M2C_FIELD(arg0, void **, 0) = (void *)lbl_804159E8;
+    arg0->f0 = (void *)lbl_804159E8;
     fn_802A2BF0((u8 *) arg0 + 0x108);
-    M2C_FIELD(arg0, u8 *, 0x188) = 0;
+    arg0->f188 = 0;
     return arg0;
 }
 
-void *fn_8029B810(void *arg0, s32 arg1) {
+void *fn_8029B810(Obj804159E8 *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     M2C_UNK fn_802A2570(void *, s32);
     M2C_UNK fn_802A25E0(void *);
@@ -154,10 +225,10 @@ void *fn_8029B810(void *arg0, s32 arg1) {
     extern void *lbl_804159E8[];
 
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, void **, 0) = (void *)lbl_804159E8;
-        if (M2C_FIELD(arg0, u8 *, 0x188) != 0) {
+        arg0->f0 = (void *)lbl_804159E8;
+        if (arg0->f188 != 0) {
             DVDClose((u8 *) arg0 + 0x14C);
-            M2C_FIELD(arg0, u8 *, 0x188) = 0;
+            arg0->f188 = 0;
         }
         fn_802A25E0(arg0);
         fn_802A2570(arg0, 0);
@@ -170,7 +241,7 @@ void *fn_8029B810(void *arg0, s32 arg1) {
 
 #pragma global_optimizer off
 
-s32 fn_8029B8A0(void *arg0, const char *arg1) {
+s32 fn_8029B8A0(S8029B8A0 *arg0, const char *arg1) {
  s32 DVDConvertPathToEntrynum(s32);
  s32 DVDFastOpen(s32, void *);
  u32 DVDReadPrio(void *, void *, u32, u32, s32);
@@ -187,7 +258,7 @@ s32 fn_8029B8A0(void *arg0, const char *arg1) {
  if(entry<0) return 0;
  if(!DVDFastOpen(entry,(u8 *)arg0+0x14C)) ok=0;
  else {
- M2C_FIELD(arg0,u8 *,0x188)=1;
+ arg0->f188=1;
  aligned=(void *)(((u32)buffer+31)&~31);
  if(DVDReadPrio((u8 *)arg0+0x14C,aligned,0x40,0,2)!=0x40) ok=0;
  else {
@@ -210,12 +281,12 @@ s32 fn_8029B8A0(void *arg0, const char *arg1) {
 }
 #pragma global_optimizer reset
 
-void *fn_8029B9F0(void *arg0, void *arg1, u32 arg2, s32 arg3, s32 arg4) {
+void *fn_8029B9F0(Obj804159E8 *arg0, void *arg1, u32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_802B2B00(void *, void *, s32);
     void Seek__Q34nw4r2ut13DvdFileStreamFlUl(void *, s32, s32);
     extern void *lbl_80415980[];
 
-    if (M2C_FIELD(arg0, u8 *, 0x188) == 0) {
+    if (arg0->f188 == 0) {
         return NULL;
     }
     if (arg2 < 0x78) {
@@ -235,7 +306,7 @@ void *fn_8029BAA0(const void *arg0, void *arg1, u32 arg2, s32 arg3, s32 arg4, s3
     s32 handle;
     void *obj;
 
-    if (M2C_FIELD(arg0, const u8 *, 0x188) == 0) {
+    if (((Obj804159E8 *)arg0)->f188 == 0) {
         return NULL;
     }
     if (arg2 < 0x78) {
@@ -256,15 +327,15 @@ s32 fn_8029BB60(void) {
     return 0x78;
 }
 
-s32 fn_8029BB70(void *arg0, void *arg1, u32 arg2) {
+s32 fn_8029BB70(S8029BB70 *arg0, void *arg1, u32 arg2) {
     u32 DVDReadPrio(void *, void *, u32, u32, s32);
     void fn_802A2CD0(void *, void *, u32);
     u32 size;
     u32 offset;
     u32 result;
 
-    size = M2C_FIELD(arg0, u32 *, 0x124);
-    offset = M2C_FIELD(arg0, u32 *, 0x120);
+    size = arg0->f124;
+    offset = arg0->f120;
     if (arg2 < size) {
         return 0;
     }
@@ -289,26 +360,26 @@ void fn_8029BC00(void *arg0, void *arg1, u32 arg2) {
     fn_802B2C30(arg0, arg1, arg2);
 }
 
-void fn_8029BC30(void *arg0, s32 arg1, u32 arg2) {
+void fn_8029BC30(Obj80415980 *arg0, s32 arg1, u32 arg2) {
     void Seek__Q34nw4r2ut13DvdFileStreamFlUl(void *, s32, s32);
 
     switch (arg2) {
     case 0:
-        arg1 += M2C_FIELD(arg0, s32 *, 0x70);
+        arg1 += arg0->f70;
         break;
     case 1:
-        arg1 += M2C_FIELD(arg0, s32 *, 0x18);
+        arg1 += arg0->f18;
         break;
     case 2:
-        arg1 = M2C_FIELD(arg0, s32 *, 0x70) + M2C_FIELD(arg0, s32 *, 0x74) - arg1;
+        arg1 = arg0->f70 + arg0->f74 - arg1;
         break;
     default:
         return;
     }
-    if (arg1 < M2C_FIELD(arg0, s32 *, 0x70)) {
-        arg1 = M2C_FIELD(arg0, s32 *, 0x70);
-    } else if (arg1 > M2C_FIELD(arg0, s32 *, 0x70) + M2C_FIELD(arg0, s32 *, 0x74)) {
-        arg1 = M2C_FIELD(arg0, s32 *, 0x70) + M2C_FIELD(arg0, s32 *, 0x74);
+    if (arg1 < arg0->f70) {
+        arg1 = arg0->f70;
+    } else if (arg1 > arg0->f70 + arg0->f74) {
+        arg1 = arg0->f70 + arg0->f74;
     }
     Seek__Q34nw4r2ut13DvdFileStreamFlUl(arg0, arg1, 0);
 }
@@ -341,8 +412,8 @@ s32 fn_8029BD10(void) {
     return 1;
 }
 
-u8 fn_8029BD20(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x6C);
+u8 fn_8029BD20(Obj80416020 *arg0) {
+    return arg0->f6C;
 }
 
 s32 fn_8029BD30(void) {
@@ -362,12 +433,12 @@ M2C_UNK *fn_8029BD60(void) {
     return &lbl_80570200;
 }
 
-s32 fn_8029BD70(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x74);
+s32 fn_8029BD70(Obj80415980 *arg0) {
+    return arg0->f74;
 }
 
-s32 fn_8029BD80(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x18) - M2C_FIELD(arg0, s32 *, 0x70);
+s32 fn_8029BD80(Obj80415980 *arg0) {
+    return arg0->f18 - arg0->f70;
 }
 
 s32 fn_8029BD90(void) {
@@ -434,15 +505,15 @@ const f32 lbl_803D5410[128] = {
     0.329877f, 0.0f
 };  /* 0x803D5410 size 0x200 */
 
-static inline void initVoice(void *arg0, f32 arg1) {
+static inline void initVoice(S_initVoice_8029B7C0 *arg0, f32 arg1) {
 
-    M2C_FIELD(arg0, f32 *, 0x10) = lbl_803D5410[0x7F];
-    M2C_FIELD(arg0, s16 *, 0x16) = 0;
-    M2C_FIELD(arg0, f32 *, 8) = 65535.0f;
-    M2C_FIELD(arg0, u8 *, 0x14) = 0x7F;
-    M2C_FIELD(arg0, f32 *, 0xC) = 65535.0f;
-    M2C_FIELD(arg0, f32 *, 4) = 10.0f * arg1;
-    M2C_FIELD(arg0, s32 *, 0) = 0;
+    arg0->f10 = lbl_803D5410[0x7F];
+    arg0->f16 = 0;
+    arg0->f8 = 65535.0f;
+    arg0->f14 = 0x7F;
+    arg0->fC = 65535.0f;
+    arg0->f4 = 10.0f * arg1;
+    arg0->f0 = 0;
 }
 
 void fn_8029BE10(void *arg0) {
@@ -451,15 +522,15 @@ void fn_8029BE10(void *arg0) {
     initVoice(arg0, VOLUME_INIT__Q44nw4r3snd6detail12EnvGenerator);
 }
 
-void fn_8029BE60(void *arg0, f32 arg1) {
+void fn_8029BE60(S8029BE60 *arg0, f32 arg1) {
 
-    M2C_FIELD(arg0, f32 *, 0x10) = lbl_803D5410[0x7F];
-    M2C_FIELD(arg0, s16 *, 0x16) = 0;
-    M2C_FIELD(arg0, f32 *, 8) = 65535.0f;
-    M2C_FIELD(arg0, u8 *, 0x14) = 0x7F;
-    M2C_FIELD(arg0, f32 *, 0xC) = 65535.0f;
-    M2C_FIELD(arg0, f32 *, 4) = 10.0f * arg1;
-    M2C_FIELD(arg0, s32 *, 0) = 0;
+    arg0->f10 = lbl_803D5410[0x7F];
+    arg0->f16 = 0;
+    arg0->f8 = 65535.0f;
+    arg0->f14 = 0x7F;
+    arg0->fC = 65535.0f;
+    arg0->f4 = 10.0f * arg1;
+    arg0->f0 = 0;
 }
 
 void fn_8029BEA0(void *arg0, f32 farg0) {
@@ -468,65 +539,65 @@ void fn_8029BEA0(void *arg0, f32 farg0) {
     M2C_FIELD(arg0, u32 *, 0) = 0;
 }
 
-f32 fn_8029BEC0(void *arg0) {
+f32 fn_8029BEC0(Obj804159E8 *arg0) {
 
-    if (((s32) M2C_FIELD(arg0, s32 *, 0) != 0) || (0.0f != M2C_FIELD(arg0, f32 *, 0x10))) {
+    if (((s32) M2C_FIELD(arg0, s32 *, 0) != 0) || (0.0f != arg0->f10)) {
         return M2C_FIELD(arg0, f32 *, 4) / 10.0f;
     }
     return 0.0f;
 }
 
 
-void fn_8029BEF0(void *arg0,s32 arg1){
+void fn_8029BEF0(S8029BEF0 *arg0,s32 arg1){
 
 f32 value,limit;
 s32 i;
 u16 time;
-switch(M2C_FIELD(arg0,s32 *,0)){
+switch(arg0->f0){
 case 0:
 for(i=arg1;i>0;i--){
-M2C_FIELD(arg0,f32 *,4)*=M2C_FIELD(arg0,f32 *,0x10);
-if(M2C_FIELD(arg0,f32 *,4)>-0.03125f){
-M2C_FIELD(arg0,f32 *,4)=0.0f;
-M2C_FIELD(arg0,s32 *,0)=1;
-M2C_FIELD(arg0,u16 *,0x18)=M2C_FIELD(arg0,u16 *,0x16);
+arg0->f4*=arg0->f10;
+if(arg0->f4>-0.03125f){
+arg0->f4=0.0f;
+arg0->f0=1;
+arg0->f18=arg0->f16;
 return;
 }}
 break;
 case 1:
-time=M2C_FIELD(arg0,u16 *,0x18);
-if(arg1<time) M2C_FIELD(arg0,u16 *,0x18)=time-arg1;
+time=arg0->f18;
+if(arg1<time) arg0->f18=time-arg1;
 else{
-M2C_FIELD(arg0,u16 *,0x18)=0;
+arg0->f18=0;
 arg1-=time;
-M2C_FIELD(arg0,s32 *,0)=2;
+arg0->f0=2;
 }
-if(M2C_FIELD(arg0,s32 *,0)!=2) break;
+if(arg0->f0!=2) break;
 case 2:
-limit=(f32)lbl_803D5310[M2C_FIELD(arg0,u8 *,0x14)];
-value=M2C_FIELD(arg0,f32 *,4)-M2C_FIELD(arg0,f32 *,8)*(f32)arg1;
-M2C_FIELD(arg0,f32 *,4)=value;
+limit=(f32)lbl_803D5310[arg0->f14];
+value=arg0->f4-arg0->f8*(f32)arg1;
+arg0->f4=value;
 if(value<limit){
-M2C_FIELD(arg0,f32 *,4)=limit;
-M2C_FIELD(arg0,s32 *,0)=3;
+arg0->f4=limit;
+arg0->f0=3;
 }
 break;
 case 4:
-M2C_FIELD(arg0,f32 *,4)-=M2C_FIELD(arg0,f32 *,0xC)*(f32)arg1;
+arg0->f4-=arg0->fC*(f32)arg1;
 break;
 }
 }
 
-void fn_8029C050(void *arg0, s32 arg1) {
+void fn_8029C050(S8029C050 *arg0, s32 arg1) {
     
-    M2C_FIELD(arg0, f32 *, 0x10) = lbl_803D5410[arg1];
+    arg0->f10 = lbl_803D5410[arg1];
 }
 
-void fn_8029C070(void *arg0, s32 arg1) {
+void fn_8029C070(S8029C070 *arg0, s32 arg1) {
     s32 temp_r0;
 
     temp_r0 = arg1 + 1;
-    M2C_FIELD(arg0, s16 *, 0x16) = (s16) ((s32) (temp_r0 * temp_r0) / 4);
+    arg0->f16 = (s16) ((s32) (temp_r0 * temp_r0) / 4);
 }
 
 void fn_8029C090(void *arg0, s32 arg1)
@@ -558,11 +629,11 @@ void fn_8029C090(void *arg0, s32 arg1)
   *((f32 *) (((char *) arg0) + 8)) = var_f0;
 }
 
-void fn_8029C130(void *arg0, s8 arg1) {
-    M2C_FIELD(arg0, s8 *, 0x14) = arg1;
+void fn_8029C130(S8029C130 *arg0, s8 arg1) {
+    arg0->f14 = arg1;
 }
 
-void fn_8029C140(void *arg0, s32 arg1) {
+void fn_8029C140(S8029C140 *arg0, s32 arg1) {
 
     s32 odd;
     f32 var_f0;
@@ -577,10 +648,10 @@ void fn_8029C140(void *arg0, s32 arg1) {
     } else {
         var_f0 = (60.0f / (f32) (0x7E - arg1)) / 5.0f;
     }
-    M2C_FIELD(arg0, f32 *, 0xC) = var_f0;
+    arg0->fC = var_f0;
 }
 
-s32 fn_8029C1E0(void *arg0, void *arg1)
+s32 fn_8029C1E0(Obj804159E8 *arg0, void *arg1)
 {
   u8 *node;
   u8 *new_var;
@@ -594,12 +665,12 @@ s32 fn_8029C1E0(void *arg0, void *arg1)
   OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
   sum2 = (M2C_FIELD(arg1, u8 *, 0x98)) + (M2C_FIELD(arg1, s32 *, 0x50));
   priority = (sum2 > 127) ? (127) : ((sum2 < 0) ? (0) : (sum2));
-  if ((M2C_FIELD(arg0, s32 *, 0xC)) == 0)
+  if ((arg0->fC) == 0)
   {
     OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
     return 0;
   }
-  while ((M2C_FIELD(arg0, s32 *, 0)) >= (M2C_FIELD(arg0, s32 *, 0xC)))
+  while ((M2C_FIELD(arg0, s32 *, 0)) >= (arg0->fC))
   {
     best = 0x80;
     obj = 0;
@@ -645,7 +716,7 @@ void fn_8029C390(s32 arg0, s32 arg1) {
     DetachExternalSoundPlayer__Q44nw4r3snd6detail10BasicSoundFPQ44nw4r3snd6detail19ExternalSoundPlayer(arg1, arg0);
 }
 
-s32 fn_8029C3E0(void *arg0, s32 arg1) {
+s32 fn_8029C3E0(Obj804159E8 *arg0, s32 arg1) {
     u8 *node;
     s32 sum;
     u8 *best;
@@ -654,10 +725,10 @@ s32 fn_8029C3E0(void *arg0, s32 arg1) {
     s32 priority;
     s32 value;
 
-    if (M2C_FIELD(arg0, s32 *, 0xC) == 0) {
+    if (arg0->fC == 0) {
         return 0;
     }
-    if (M2C_FIELD(arg0, s32 *, 0) >= M2C_FIELD(arg0, s32 *, 0xC)) {
+    if (M2C_FIELD(arg0, s32 *, 0) >= arg0->fC) {
         bestPriority = 0x80;
         best = NULL;
         list = (u8 *) arg0;

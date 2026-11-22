@@ -1,5 +1,6 @@
 /* Functions from 0x800E85D8 to 0x800E8938, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj803EAB08.h"
 extern const u8 lbl_803BB9D8[];
 
 extern u8 lbl_803B9758[];
@@ -13,9 +14,9 @@ class MenuCFB4C;
 typedef void (MenuCFB4C::*MenuActionCFB4C)();
 #pragma cplusplus reset
 
-void *fn_800E8620(void *arg0, s32 arg1);
-void fn_800E86DC(void *arg0);
-void fn_800E87C4(void *arg0);
+void *fn_800E8620(Obj803F7668 *arg0, s32 arg1);
+void fn_800E86DC(Obj803F7668 *arg0);
+void fn_800E87C4(Obj803F7668 *arg0);
 extern void fn_800074F8();
 extern void fn_8006B61C();
 extern void fn_80093DC0();
@@ -194,32 +195,32 @@ extern "C" u8 lbl_803ED120[];
 
 #pragma cplusplus off
 
-void *fn_800E85D8(void *arg0) {
+void *fn_800E85D8(Obj803F7668 *arg0) {
     M2C_UNK fn_800EF33C();
 
     fn_800EF33C(arg0);
-    M2C_FIELD(arg0, void **, 0x10) = ((M2C_UNK *)lbl_803F7668);
+    arg0->f10 = ((M2C_UNK *)lbl_803F7668);
     M2C_FIELD(arg0, s32 *, 0x94) = 0;
     M2C_FIELD(arg0, s32 *, 0x98) = 0;
     return arg0;
 }
 
 #pragma cplusplus on
-extern "C" void *fn_800E8620(void *arg0, s32 arg1) {
+extern "C" void *fn_800E8620(Obj803F7668 *arg0, s32 arg1) {
     
     VTask *obj;
 
     if (arg0 != NULL) {
         obj = M2C_FIELD(arg0, VTask **, 0x98);
-        M2C_FIELD(arg0, void **, 0x10) = ((M2C_UNK *)lbl_803F7668);
+        arg0->f10 = ((M2C_UNK *)lbl_803F7668);
         if (obj != NULL) {
             obj->v11();
-            M2C_FIELD(arg0, void **, 0x98) = NULL;
+            arg0->f98 = NULL;
         }
         obj = M2C_FIELD(arg0, VTask **, 0x94);
         if (obj != NULL) {
             obj->v11();
-            M2C_FIELD(arg0, void **, 0x94) = NULL;
+            arg0->f94 = NULL;
         }
         if (arg0 != NULL) {
             fn_80093D04(arg0, 0);
@@ -233,28 +234,28 @@ extern "C" void *fn_800E8620(void *arg0, s32 arg1) {
 
 extern "C" void fn_8009429C(void *,s32 *);
 extern "C" void *fn_800EC924(void *,s32,s32,s32);
-extern "C" void fn_800E86DC(void *arg0) {
+extern "C" void fn_800E86DC(Obj803F7668 *arg0) {
 
 s32 spC;
 s32 sp8;
 u32 flags;
 void *p;
-switch(M2C_FIELD(arg0,s32 *,0x58)) {
+switch(arg0->f58) {
 case -1:
 cancel:
-M2C_FIELD(arg0,s32 *,0x58)=-1;
+arg0->f58=-1;
 spC=-1;
 fn_8009429C(arg0,&spC);
 return;
 case 0:
-p=M2C_FIELD(arg0,void **,0x94);
-if(p) { ((VTask *)p)->v11(); M2C_FIELD(arg0,void **,0x94)=0; }
+p=arg0->f94;
+if(p) { ((VTask *)p)->v11(); arg0->f94=0; }
 p=fn_8001787C(0x5C);
 if(p) p=fn_800EC924(p,(s32)arg0,(s32)lbl_803BB9D8,(s32)(lbl_803BB9D8+0x10));
-M2C_FIELD(arg0,void **,0x94)=p;
-M2C_FIELD(arg0,s32 *,0x58)++;
+arg0->f94=p;
+arg0->f58++;
 case 1:
-flags=M2C_FIELD(M2C_FIELD(arg0,void **,0x94),u32 *,4);
+flags=M2C_FIELD(arg0->f94,u32 *,4);
 if(flags&0x40000000) goto cancel;
 if(flags&0x20000000) { sp8=0;fn_8009429C(arg0,&sp8); }
 break;
@@ -262,40 +263,40 @@ break;
 }
 
 extern "C" void *fn_800EB9F4(void *, s32, s32);
-extern "C" void fn_800E87C4(void *arg0) {
+extern "C" void fn_800E87C4(Obj803F7668 *arg0) {
 s32 spC;
 s32 sp8;
 void *p;
-switch(M2C_FIELD(arg0,s32 *,0x58)) {
+switch(arg0->f58) {
 case -1:
 cancel:
-M2C_FIELD(arg0,s32 *,0x58)=-1;
+arg0->f58=-1;
 spC=-1;
 fn_8009429C(arg0,&spC);
 return;
 case 0:
 if(!M2C_FIELD(arg0,s32 *,0x94)) goto cancel;
-p=M2C_FIELD(arg0,void **,0x98);
-if(p) { ((VTask *)p)->v11(); M2C_FIELD(arg0,void **,0x98)=0; }
+p=arg0->f98;
+if(p) { ((VTask *)p)->v11(); arg0->f98=0; }
 p=fn_8001787C(0x60);
 if(p) p=fn_800EB9F4(p,(s32)arg0,M2C_FIELD(arg0,s32 *,0x94));
-M2C_FIELD(arg0,void **,0x98)=p;
-M2C_FIELD(arg0,s32 *,0x58)++;
+arg0->f98=p;
+arg0->f58++;
 return;
 case 1:
 fn_800C11BC((void *)fn_800C136C());
-M2C_FIELD(arg0,s32 *,0x58)++;
+arg0->f58++;
 return;
 case 2:
-if(!fn_800C11D4((void *)fn_800C136C())) M2C_FIELD(arg0,s32 *,0x58)++;
+if(!fn_800C11D4((void *)fn_800C136C())) arg0->f58++;
 return;
 case 3:
-if(M2C_FIELD(M2C_FIELD(arg0,void **,0x98),u32 *,4)&0x08000000) M2C_FIELD(arg0,s32 *,0x58)++;
+if(M2C_FIELD(arg0->f98,u32 *,4)&0x08000000) arg0->f58++;
 return;
 case 4:
 fn_800C1188((void *)fn_800C136C(),1);
-p=M2C_FIELD(arg0,void **,0x98);
-if(p) { ((VTask *)p)->v11(); M2C_FIELD(arg0,void **,0x98)=0; }
+p=arg0->f98;
+if(p) { ((VTask *)p)->v11(); arg0->f98=0; }
 sp8=0;
 fn_8009429C(arg0,&sp8);
 break;

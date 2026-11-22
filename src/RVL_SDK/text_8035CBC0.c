@@ -1,5 +1,91 @@
 /* Functions from 0x8035CBC0 to 0x8035DB38, the SDK's AXVPB.c (voice parameter blocks; its .bss/.sbss start on 8-byte boundaries after AXSPB's) */
 #include "common.h"
+#include "cls/S8035D440.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S8035CBD0: first parameter of fn_8035CBD0 */
+#define S8035CBD0_MEMBERS \
+    void *f0; \
+    u8 p4[0x14]; \
+    s32 f18; \
+    u32 f1C; \
+    s32 f20; \
+    u32 *f24; \
+    u8 p28[0x8]; \
+    u16 f30; \
+    u8 p32[0x2]; \
+    u32 f34; \
+    u16 f38; \
+    u8 p3A[0x32]; \
+    u16 f6C; \
+    u8 p6E[0x60]; \
+    u16 fCE; \
+    u16 fD0; \
+    u8 pD2[0x10]; \
+    u16 fE2; \
+    u8 pE4[0x6]; \
+    u16 fEA; \
+    u8 pEC[0x12]; \
+    u16 fFE; \
+    u16 f100; \
+    u8 p102[0x3A]; \
+    u16 f13C;
+typedef struct S8035CBD0 { S8035CBD0_MEMBERS } S8035CBD0;
+/* S8035D760: first parameter of fn_8035D760 */
+#define S8035D760_MEMBERS \
+    u8 p0[0x1C]; \
+    u32 f1C; \
+    u8 p20[0x10]; \
+    u16 f30; \
+    u16 f32;
+typedef struct S8035D760 { S8035D760_MEMBERS } S8035D760;
+/* S8035D820: first parameter of fn_8035D820 */
+#define S8035D820_MEMBERS \
+    u8 p0[0x1C]; \
+    u32 f1C; \
+    s32 f20; \
+    u8 p24[0x14]; \
+    u16 f38;
+typedef struct S8035D820 { S8035D820_MEMBERS } S8035D820;
+/* S8035D890: first parameter of fn_8035D890 */
+#define S8035D890_MEMBERS \
+    u8 p0[0x1C]; \
+    u32 f1C; \
+    u8 p20[0x76]; \
+    u32 f96; \
+    u32 f9A; \
+    u32 f9E; \
+    u32 fA2; \
+    u32 fA6; \
+    u32 fAA; \
+    u32 fAE; \
+    u32 fB2; \
+    u32 fB6; \
+    u32 fBA; \
+    u32 fBE; \
+    u32 fC2; \
+    u32 fC6; \
+    u32 fCA;
+typedef struct S8035D890 { S8035D890_MEMBERS } S8035D890;
+/* S8035D980: first parameter of fn_8035D980 */
+#define S8035D980_MEMBERS \
+    u8 p0[0x1C]; \
+    u32 f1C; \
+    u8 p20[0xAE]; \
+    u16 fCE; \
+    u16 fD0; \
+    u16 fD2; \
+    u16 fD4; \
+    u16 fD6; \
+    u16 fD8; \
+    u16 fDA;
+typedef struct S8035D980 { S8035D980_MEMBERS } S8035D980;
+/* S8035DAE0: first parameter of fn_8035DAE0 */
+#define S8035DAE0_MEMBERS \
+    u8 p0[0x1C]; \
+    s32 f1C; \
+    u8 p20[0xDE]; \
+    s16 fFE;
+typedef struct S8035DAE0 { S8035DAE0_MEMBERS } S8035DAE0;
 
 #ifndef GXCOLOR_DEFINED
 #define GXCOLOR_DEFINED
@@ -63,15 +149,15 @@ s32 fn_8035CBC0(void) {
     return lbl_80570958;
 }
 
-void fn_8035CBD0(void *arg0) {
+void fn_8035CBD0(S8035CBD0 *arg0) {
 M2C_UNK memcpy(void *,void *,s32);
 extern s32 lbl_80570948;
 extern s32 lbl_80570958;
 u8 *dst,*src; u32 flags; u32 *p;
 src=(u8*)arg0+0x28;
 lbl_80570958++;
-flags=M2C_FIELD(arg0,u32*,0x1C);
-dst=(u8*)(lbl_80570948+M2C_FIELD(arg0,s32*,0x18)*0x140);
+flags=arg0->f1C;
+dst=(u8*)(lbl_80570948+arg0->f18*0x140);
 if(flags==0) { M2C_FIELD(src,u16*,16)=M2C_FIELD(dst,u16*,16);
 M2C_FIELD(src,u16*,106)=M2C_FIELD(dst,u16*,106);
 M2C_FIELD(src,u16*,122)=M2C_FIELD(dst,u16*,122);
@@ -92,7 +178,7 @@ M2C_FIELD(dst,u16*,74)=M2C_FIELD(src,u16*,74);
 M2C_FIELD(dst,u16*,76)=M2C_FIELD(src,u16*,76);
 M2C_FIELD(dst,u16*,78)=M2C_FIELD(src,u16*,78);
 M2C_FIELD(dst,u16*,80)=M2C_FIELD(src,u16*,80);
-p=M2C_FIELD(arg0,u32**,0x24);
+p=arg0->f24;
 p[0]=0;
 p[1]=0;
 p[2]=0;
@@ -197,7 +283,7 @@ extern s32 lbl_80570954;
 extern s32 lbl_80570958;
 extern s32 lbl_8057095C;
 extern s32 lbl_80570960;
-void fn_8035CBD0(void*);
+void fn_8035CBD0(S8035CBD0 *);
 M2C_UNK DCFlushRange(void*,s32);
 void DCInvalidateRange(void*,u32);
 u32 cycles;
@@ -268,19 +354,19 @@ s32 fn_8035D430(void) {
     return lbl_80570948;
 }
 
-void fn_8035D440(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0x38) = 0;
-    M2C_FIELD(arg0, s16 *, 0x6C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0x18A80024;
-    M2C_FIELD(arg0, s16 *, 0xE2) = 0;
-    M2C_FIELD(arg0, s16 *, 0xEA) = 0;
-    M2C_FIELD(arg0, s16 *, 0xFE) = 0;
-    M2C_FIELD(arg0, s16 *, 0x13C) = 0;
-    M2C_FIELD(arg0, s16 *, 0x132) = 0;
-    M2C_FIELD(arg0, s16 *, 0x134) = 0;
-    M2C_FIELD(arg0, s16 *, 0x136) = 0;
-    M2C_FIELD(arg0, s16 *, 0x138) = 0;
-    M2C_FIELD(arg0, s16 *, 0x13A) = 0;
+void fn_8035D440(S8035D440 *arg0) {
+    arg0->f38 = 0;
+    arg0->f6C = 0;
+    arg0->f1C = 0x18A80024;
+    arg0->fE2 = 0;
+    arg0->fEA = 0;
+    arg0->fFE = 0;
+    arg0->f13C = 0;
+    arg0->f132 = 0;
+    arg0->f134 = 0;
+    arg0->f136 = 0;
+    arg0->f138 = 0;
+    arg0->f13A = 0;
 }
 
 void fn_8035D480(void) {
@@ -377,7 +463,7 @@ void fn_8035D740(void) {
     lbl_80570954 = 0;
 }
 
-void fn_8035D760(void *arg0, u32 arg1) {
+void fn_8035D760(S8035D760 *arg0, u32 arg1) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
     M2C_UNK level;
@@ -385,42 +471,42 @@ void fn_8035D760(void *arg0, u32 arg1) {
     level = OSDisableInterrupts();
     switch (arg1) {
     case 0:
-        M2C_FIELD(arg0, u16 *, 0x30) = 2;
+        arg0->f30 = 2;
         break;
     case 1:
-        M2C_FIELD(arg0, u16 *, 0x30) = 1;
+        arg0->f30 = 1;
         break;
     case 2:
-        M2C_FIELD(arg0, u16 *, 0x30) = 0;
-        M2C_FIELD(arg0, u16 *, 0x32) = 0;
+        arg0->f30 = 0;
+        arg0->f32 = 0;
         break;
     case 3:
-        M2C_FIELD(arg0, u16 *, 0x30) = 0;
-        M2C_FIELD(arg0, u16 *, 0x32) = 1;
+        arg0->f30 = 0;
+        arg0->f32 = 1;
         break;
     case 4:
-        M2C_FIELD(arg0, u16 *, 0x30) = 0;
-        M2C_FIELD(arg0, u16 *, 0x32) = 2;
+        arg0->f30 = 0;
+        arg0->f32 = 2;
         break;
     }
-    M2C_FIELD(arg0, u32 *, 0x1C) |= 1;
+    arg0->f1C |= 1;
     OSRestoreInterrupts(level);
 }
 
-void fn_8035D820(void *arg0, u16 arg1) {
+void fn_8035D820(S8035D820 *arg0, u16 arg1) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
     M2C_UNK level;
 
     level = OSDisableInterrupts();
-    if (M2C_FIELD(arg0, u16 *, 0x38) == arg1) {
+    if (arg0->f38 == arg1) {
         OSRestoreInterrupts(level);
         return;
     }
-    M2C_FIELD(arg0, u16 *, 0x38) = arg1;
-    M2C_FIELD(arg0, u32 *, 0x1C) |= 4;
+    arg0->f38 = arg1;
+    arg0->f1C |= 4;
     if (arg1 == 0) {
-        M2C_FIELD(arg0, s32 *, 0x20) = 1;
+        arg0->f20 = 1;
     }
     OSRestoreInterrupts(level);
 }
@@ -465,20 +551,20 @@ void fn_8035D890(void *arg0, void *arg1) {
     OSRestoreInterrupts(enabled);
 }
 
-void fn_8035D980(void *arg0, u16 *arg1) {
+void fn_8035D980(S8035D980 *arg0, u16 *arg1) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
     M2C_UNK level;
 
     level = OSDisableInterrupts();
-    M2C_FIELD(arg0, u16 *, 0xCE) = arg1[0];
-    M2C_FIELD(arg0, u16 *, 0xD0) = arg1[1];
-    M2C_FIELD(arg0, u16 *, 0xD2) = arg1[2];
-    M2C_FIELD(arg0, u16 *, 0xD4) = arg1[3];
-    M2C_FIELD(arg0, u16 *, 0xD6) = arg1[4];
-    M2C_FIELD(arg0, u16 *, 0xD8) = arg1[5];
-    M2C_FIELD(arg0, u16 *, 0xDA) = arg1[6];
-    M2C_FIELD(arg0, u32 *, 0x1C) = (M2C_FIELD(arg0, u32 *, 0x1C) & ~0x20000) | 0x10000;
+    arg0->fCE = arg1[0];
+    arg0->fD0 = arg1[1];
+    arg0->fD2 = arg1[2];
+    arg0->fD4 = arg1[3];
+    arg0->fD6 = arg1[4];
+    arg0->fD8 = arg1[5];
+    arg0->fDA = arg1[6];
+    arg0->f1C = (arg0->f1C & ~0x20000) | 0x10000;
     OSRestoreInterrupts(level);
 }
 
@@ -504,14 +590,14 @@ void fn_8035DAD0(s32 arg0) {
     lbl_80570960 = arg0;
 }
 
-void fn_8035DAE0(void *arg0, s16 arg1) {
+void fn_8035DAE0(S8035DAE0 *arg0, s16 arg1) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
     s32 level;
 
     level = OSDisableInterrupts();
-    M2C_FIELD(arg0, s16 *, 0xFE) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x1C) |= 0x800000;
+    arg0->fFE = arg1;
+    arg0->f1C |= 0x800000;
     OSRestoreInterrupts(level);
 }
 

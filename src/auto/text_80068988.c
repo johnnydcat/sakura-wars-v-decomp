@@ -1,5 +1,6 @@
 /* Functions from 0x80068988 to 0x80069C8C, a part of text_800635A4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj803E71D0.h"
 extern char lbl_803B8218[];
 extern void fn_803ABC60();
 extern void fn_803ABC64();
@@ -131,11 +132,11 @@ void * fn_80064E18(void *arg0, s32 a, s32 b, s32 c, char *d, s32 e, f32 x, f32 y
 
 void * fn_800659C0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 
-void *fn_80068988(void *arg0,s32 arg1,s32 arg2,s32 arg3) {
+void *fn_80068988(Obj803E7510 *arg0,s32 arg1,s32 arg2,s32 arg3) {
 f32 fn_80372FDC(void);f32 fn_80372FEC(void);void fn_80069318(void*);
 
 fn_800636FC(arg0,arg1,arg2,arg3);
-M2C_FIELD(arg0,void**,0x10)=lbl_803E7510;
+arg0->f10=lbl_803E7510;
 M2C_FIELD(arg0,u32*,0)=0x43534447;
 {
 void *obj0;
@@ -147,7 +148,7 @@ M2C_FIELD(arg0,void**,0xf4)=obj0;
 void *obj1;
 obj1=fn_8001787C(0xf0);
 if(obj1)obj1=fn_80064CAC(obj1,(s32)arg0,-10498,(s32)(lbl_803B8218+10),lbl_803B8218+0x18,0,10000,(s32)fn_80372FDC(),16,0);
-M2C_FIELD(arg0,void**,252)=obj1;
+arg0->fFC=obj1;
 }
 {
 void *obj2;
@@ -159,49 +160,49 @@ M2C_FIELD(arg0,void**,256)=obj2;
 void *obj3;
 obj3=fn_8001787C(0xf0);
 if(obj3)obj3=fn_80064E18(obj3,(s32)arg0,-10496,(s32)(lbl_803B8218+42),lbl_803B8218+54,0,0.0f,180.0f,0.0f,0.10000000149011612f);
-M2C_FIELD(arg0,void**,260)=obj3;
+arg0->f104=obj3;
 }
 {
 void *obj4;
 obj4=fn_8001787C(0xf0);
 if(obj4)obj4=fn_80064E18(obj4,(s32)arg0,-10495,(s32)(lbl_803B8218+59),lbl_803B8218+54,0,-1000.0f,1000.0f,0.0f,1.0f);
-M2C_FIELD(arg0,void**,264)=obj4;
+arg0->f108=obj4;
 }
 {
 void *obj5;
 obj5=fn_8001787C(0xf0);
 if(obj5)obj5=fn_80064E18(obj5,(s32)arg0,-10494,(s32)(lbl_803B8218+70),lbl_803B8218+54,0,-1000.0f,1000.0f,0.0f,1.0f);
-M2C_FIELD(arg0,void**,268)=obj5;
+arg0->f10C=obj5;
 }
 {
 void *obj6;
 obj6=fn_8001787C(0xf0);
 if(obj6)obj6=fn_80064E18(obj6,(s32)arg0,-10493,(s32)(lbl_803B8218+81),lbl_803B8218+54,0,-1000.0f,1000.0f,0.0f,1.0f);
-M2C_FIELD(arg0,void**,272)=obj6;
+arg0->f110=obj6;
 }
 {
 void *obj7;
 obj7=fn_8001787C(0xf0);
 if(obj7)obj7=fn_80064E18(obj7,(s32)arg0,-10492,(s32)(lbl_803B8218+92),lbl_803B8218+54,0,-1000.0f,1000.0f,0.0f,1.0f);
-M2C_FIELD(arg0,void**,276)=obj7;
+arg0->f114=obj7;
 }
 {
 void *obj8;
 obj8=fn_8001787C(0xf0);
 if(obj8)obj8=fn_80064E18(obj8,(s32)arg0,-10491,(s32)(lbl_803B8218+103),lbl_803B8218+54,0,-1000.0f,1000.0f,0.0f,1.0f);
-M2C_FIELD(arg0,void**,280)=obj8;
+arg0->f118=obj8;
 }
 {
 void *obj9;
 obj9=fn_8001787C(0xf0);
 if(obj9)obj9=fn_80064E18(obj9,(s32)arg0,-10490,(s32)(lbl_803B8218+116),lbl_803B8218+54,0,-1000.0f,1000.0f,0.0f,1.0f);
-M2C_FIELD(arg0,void**,284)=obj9;
+arg0->f11C=obj9;
 }
 {
 void *obj10;
 obj10=fn_8001787C(0xf0);
 if(obj10)obj10=fn_80064E18(obj10,(s32)arg0,-10489,(s32)(lbl_803B8218+129),lbl_803B8218+54,0,-1000.0f,1000.0f,0.0f,1.0f);
-M2C_FIELD(arg0,void**,288)=obj10;
+arg0->f120=obj10;
 }
 {
 void *obj11;
@@ -219,7 +220,7 @@ M2C_FIELD(arg0,void**,296)=obj12;
 void *obj13;
 obj13=fn_8001787C(0xf0);
 if(obj13)obj13=fn_80064E18(obj13,(s32)arg0,-10486,(s32)(lbl_803B8218+165),lbl_803B8218+162,0,0.0f,100.0f,0.0f,0.009999999776482582f);
-M2C_FIELD(arg0,void**,300)=obj13;
+arg0->f12C=obj13;
 }
 {
 void *obj14;
@@ -231,13 +232,13 @@ M2C_FIELD(arg0,void**,304)=obj14;
 void *obj15;
 obj15=fn_8001787C(0xf0);
 if(obj15)obj15=fn_80064E18(obj15,(s32)arg0,-10484,(s32)(lbl_803B8218+187),lbl_803B8218+162,0,0.0f,100.0f,0.0f,0.009999999776482582f);
-M2C_FIELD(arg0,void**,308)=obj15;
+arg0->f134=obj15;
 }
 {
 void *obj16;
 obj16=fn_8001787C(0xf0);
 if(obj16)obj16=fn_80064E18(obj16,(s32)arg0,-10483,(s32)(lbl_803B8218+198),lbl_803B8218+54,0,0.0f,100000.0f,0.0f,1.0f);
-M2C_FIELD(arg0,void**,312)=obj16;
+arg0->f138=obj16;
 }
 {
 void *obj17;
@@ -249,7 +250,7 @@ M2C_FIELD(arg0,void**,316)=obj17;
 void *obj18;
 obj18=fn_8001787C(0xf0);
 if(obj18)obj18=fn_80064BD8(obj18,(s32)arg0,-0x28f1,(s32)(lbl_803B8218+0xd9));
-M2C_FIELD(arg0,void**,0x140)=obj18;
+arg0->f140=obj18;
 }
 fn_80069318(arg0);return arg0;
 }
@@ -270,14 +271,14 @@ void *fn_80068F00(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_80068F5C(void *arg0) {
+extern "C" void fn_80068F5C(Obj803E7510 *arg0) {
     void *p;
     VValue *obj;
     u64 val;
     s32 flag;
 
     fn_80063770(arg0);
-    p = M2C_FIELD(arg0, void **, 0x38);
+    p = arg0->f38;
     if (M2C_FIELD(p, void **, 8) != arg0) {
         obj = M2C_FIELD(arg0, VValue **, 0xF4);
         val = obj->v13();
@@ -297,11 +298,11 @@ extern "C" void fn_80068F5C(void *arg0) {
 }
 #pragma cplusplus reset
 
-void fn_80069018(void *arg0) {
+void fn_80069018(Obj803E7510 *arg0) {
     void *p;
 
     fn_80063884(arg0);
-    p = M2C_FIELD(arg0, void **, 0x38);
+    p = arg0->f38;
     if (M2C_FIELD(p, void **, 8) == arg0) {
         if (M2C_FIELD(p, s32 *, 0x4C) != 0) {
             return;

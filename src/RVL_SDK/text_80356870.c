@@ -1,5 +1,12 @@
 /* Functions from 0x80356870 to 0x8035731C, split off text_8033B550.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S___OSGetPlayTime: first parameter of __OSGetPlayTime */
+#define S___OSGetPlayTime_MEMBERS \
+    u8 p0[0x4]; \
+    u32 f4; \
+    u32 f8;
+typedef struct S___OSGetPlayTime { S___OSGetPlayTime_MEMBERS } S___OSGetPlayTime;
 
 #ifndef GXCOLOR_DEFINED
 #define GXCOLOR_DEFINED
@@ -237,11 +244,11 @@ M2C_UNK __OSGetPlayTime(void *arg0, s32 *arg1, s32 *arg2) {
     s32 result, i;
     count=0; last=0;
     if((u32)arg0 & 31) { memcpy(buffer,arg0,216); arg0=buffer; }
-    result=fn_8030CF50(M2C_FIELD(arg0,u32*,4),M2C_FIELD(arg0,u32*,8),0,&count);
+    result=fn_8030CF50(((S___OSGetPlayTime *)arg0)->f4,((S___OSGetPlayTime *)arg0)->f8,0,&count);
     if(result>0) goto checked;
     switch(result) {
     case 0:
-        if(count) { result=fn_8030CF50(M2C_FIELD(arg0,u32*,4),M2C_FIELD(arg0,u32*,8),usage,&count); switch(result) {case 0: break;} }
+        if(count) { result=fn_8030CF50(((S___OSGetPlayTime *)arg0)->f4,((S___OSGetPlayTime *)arg0)->f8,usage,&count); switch(result) {case 0: break;} }
         break;
     }
 checked:

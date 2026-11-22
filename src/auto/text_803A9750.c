@@ -1,5 +1,6 @@
 /* Functions from 0x803A9750 to 0x803A9C20, a part of text_803A2D3C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/S803A31D4.h"
 
 void fn_803A2EE8(s32,s32,s32,s32); void fn_803A2EFC(s32,s32,s32,s32); void fn_803A2F10(s32,s32,s32,s32);
 void fn_803A2F24(s32,s32,s32,s32); void fn_803A2F38(s32,s32,s32,s32); void fn_803A2F4C(s32,s32,s32,s32);

@@ -1,5 +1,33 @@
 /* Functions from 0x80292EE8 to 0x80293270, a part of text_80289220.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S_criProcess8026E334_80292EE8: first parameter of criProcess8026E334 */
+#define S_criProcess8026E334_80292EE8_MEMBERS \
+    u8 p0[0x9C8]; \
+    s64 f9C8; \
+    s64 f9D0; \
+    u8 p9D8[0x8]; \
+    s64 f9E0; \
+    s64 f9E8; \
+    u8 p9F0[0x16BC]; \
+    void *f20AC; \
+    u8 p20B0[0x4]; \
+    s32 f20B4;
+typedef struct S_criProcess8026E334_80292EE8 { S_criProcess8026E334_80292EE8_MEMBERS } S_criProcess8026E334_80292EE8;
+/* S80293048: first parameter of fn_80293048 */
+#define S80293048_MEMBERS \
+    u8 p0[0x6]; \
+    u16 f6; \
+    u8 p8[0x4]; \
+    u16 fC; \
+    u16 fE; \
+    u16 f10; \
+    u8 p12[0x2]; \
+    s32 f14; \
+    s32 f18; \
+    u8 p1C[0x4]; \
+    u16 f20;
+typedef struct S80293048 { S80293048_MEMBERS } S80293048;
 /* .bss of this file (0x8048BA60-0x8048BAA0), in ROM order */
 u8 lbl_8048BA60[0x40] = {0};
 
@@ -64,9 +92,9 @@ static inline s32 criProcess8026E334(const void *arg0, s32 &ofs) {
     s32 b;
     void *vt;
     struct { s32 value; } result;
-    vt = M2C_FIELD(arg0, void **, 0x20AC);
+    vt = ((S_criProcess8026E334_80292EE8 *)arg0)->f20AC;
     ofs = 0;
-    r = fn_80270350((s32)arg0, M2C_FIELD(arg0, s32 *, 0x20B4), (s32)pos);
+    r = fn_80270350((s32)arg0, ((S_criProcess8026E334_80292EE8 *)arg0)->f20B4, (s32)pos);
     a = pos[0];
     b = pos[1];
     if (r != 0) {
@@ -75,7 +103,7 @@ static inline s32 criProcess8026E334(const void *arg0, s32 &ofs) {
     }
     ofs = b;
     M2C_FIELD(vt, void (**)(void *, s32, s32, s32 *), 0x3C)((void *)arg0, a, b, &len);
-    r = fn_802704A8((s32)arg0, M2C_FIELD(arg0, s32 *, 0x20B4), len);
+    r = fn_802704A8((s32)arg0, ((S_criProcess8026E334_80292EE8 *)arg0)->f20B4, len);
     result.value = 0;
     if (r != 0) {
         result.value = r;
@@ -84,14 +112,14 @@ static inline s32 criProcess8026E334(const void *arg0, s32 &ofs) {
         return result.value;
     }
     {
-        void *vt2 = M2C_FIELD(arg0, void **, 0x20AC);
-        fn_8027089C((void *)arg0, M2C_FIELD(arg0, s32 *, 0x20B4), &info);
+        void *vt2 = ((S_criProcess8026E334_80292EE8 *)arg0)->f20AC;
+        fn_8027089C((void *)arg0, ((S_criProcess8026E334_80292EE8 *)arg0)->f20B4, &info);
         fn_80270A2C((void *)info, &lo, &hi);
-        M2C_FIELD(arg0, s64 *, 0x9C8) = fn_80270B2C(M2C_FIELD(arg0, s32 *, 0x9C8), M2C_FIELD(arg0, u32 *, 0x9CC), lo);
-        M2C_FIELD(arg0, s64 *, 0x9D0) = fn_80270B2C(M2C_FIELD(arg0, s32 *, 0x9D0), M2C_FIELD(arg0, u32 *, 0x9D4), hi);
+        ((S_criProcess8026E334_80292EE8 *)arg0)->f9C8 = fn_80270B2C(M2C_FIELD(arg0, s32 *, 0x9C8), M2C_FIELD(arg0, u32 *, 0x9CC), lo);
+        ((S_criProcess8026E334_80292EE8 *)arg0)->f9D0 = fn_80270B2C(M2C_FIELD(arg0, s32 *, 0x9D0), M2C_FIELD(arg0, u32 *, 0x9D4), hi);
         fn_80270A2C(M2C_FIELD(vt2, void **, 4), &lo, &hi);
-        M2C_FIELD(arg0, s64 *, 0x9E0) = fn_80270B2C(M2C_FIELD(arg0, s32 *, 0x9E0), M2C_FIELD(arg0, u32 *, 0x9E4), lo);
-        M2C_FIELD(arg0, s64 *, 0x9E8) = fn_80270B2C(M2C_FIELD(arg0, s32 *, 0x9E8), M2C_FIELD(arg0, u32 *, 0x9EC), hi);
+        ((S_criProcess8026E334_80292EE8 *)arg0)->f9E0 = fn_80270B2C(M2C_FIELD(arg0, s32 *, 0x9E0), M2C_FIELD(arg0, u32 *, 0x9E4), lo);
+        ((S_criProcess8026E334_80292EE8 *)arg0)->f9E8 = fn_80270B2C(M2C_FIELD(arg0, s32 *, 0x9E8), M2C_FIELD(arg0, u32 *, 0x9EC), hi);
     }
     return result.value;
 }
@@ -236,7 +264,7 @@ void fn_80292FE0(s32 arg0, s32 arg1, ...) {
     __builtin_va_info(&ap);
 }
 
-s32 fn_80293048(void *arg0) {
+s32 fn_80293048(S80293048 *arg0) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
     s32 level;
@@ -245,15 +273,15 @@ s32 fn_80293048(void *arg0) {
     s32 ret;
 
     level = OSDisableInterrupts();
-    count = M2C_FIELD(arg0, u16 *, 0xC) - M2C_FIELD(arg0, u16 *, 0x10);
+    count = arg0->fC - arg0->f10;
     if (count < 0) {
-        count += M2C_FIELD(arg0, u16 *, 6);
+        count += arg0->f6;
     }
     n = count;
-    if (M2C_FIELD(arg0, u16 *, 0xE) != 0) {
+    if (arg0->fE != 0) {
         n++;
     }
-    ret = M2C_FIELD(arg0, s32 *, 0x14) + n;
+    ret = arg0->f14 + n;
     OSRestoreInterrupts(level);
     return ret;
 }

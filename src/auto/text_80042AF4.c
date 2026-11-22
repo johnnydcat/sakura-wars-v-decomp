@@ -1,5 +1,15 @@
 /* Functions from 0x80042AF4 to 0x80043004, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* Obj803E5DB8: vtable lbl_803E5DB8 (auto/text_80042AF4.c); ctor/dtor fn_80042AF4; alloc size 0x60 */
+#define Obj803E5DB8_MEMBERS \
+    s32 f0; \
+    void *f4; \
+    u8 p8[0x1C]; \
+    void *f24; \
+    void *f28; \
+    void *f2C;
+typedef struct Obj803E5DB8 { Obj803E5DB8_MEMBERS } Obj803E5DB8;
 extern void *lbl_803E5DB8[16];
 
 s32 fn_8038155C();
@@ -100,15 +110,15 @@ void fn_800233D8(void);
 
 u8 fn_800233DC(s32 arg0);
 
-M2C_UNK fn_80042AF4(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+M2C_UNK fn_80042AF4(Obj803E5DB8 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     
     u32 raw;
 
     fn_80022978(arg0);
-    M2C_FIELD(arg0, void **, 4) = lbl_803E5DB8;
-    raw = *M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 **, 0);
+    arg0->f4 = lbl_803E5DB8;
+    raw = *M2C_FIELD(arg0->f2C, u32 **, 0);
     if ((((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 0) {
-        M2C_FIELD(arg0, s32 *, 0) |= 0x40000000;
+        arg0->f0 |= 0x40000000;
         return (M2C_UNK) arg0;
     }
     return (M2C_UNK) arg0;
@@ -128,7 +138,7 @@ void *fn_80042B68(void *arg0, s32 arg1) {
 }
 
 void fn_80042BC0(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    M2C_UNK fn_80042AF4(void *, void *, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80042AF4(Obj803E5DB8 *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
 
     ptr = (void *) fn_8001BB14(0x60);
@@ -149,21 +159,21 @@ void fn_80042C28(s32 *arg0) {
     }
 }
 
-void fn_80042C6C(void *arg0, f32 farg0) {
+void fn_80042C6C(Obj803E5DB8 *arg0, f32 farg0) {
     void fn_80042D48(void *);
     
     s32 flags;
     u32 raw;
 
-    flags = M2C_FIELD(arg0, s32 *, 0);
+    flags = arg0->f0;
     if (!(flags & 0x40000000)) {
         if (flags & 1) {
-            raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 4);
+            raw = M2C_FIELD(arg0->f2C, u32 *, 4);
             if ((s32) (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 4 && 0.0f != farg0) {
                 fn_80042D48(arg0);
             }
         }
-        M2C_FIELD(arg0, s32 *, 0) |= 1;
+        arg0->f0 |= 1;
     }
 }
 
@@ -211,8 +221,8 @@ void fn_80042D48(void *arg0) {
     f32 *entry;
     f32 time; f32 y,z,x;
 
-    raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 4);
-    table = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 0);
+    raw = M2C_FIELD(((Obj803E5DB8 *)arg0)->f2C, u32 *, 4);
+    table = M2C_FIELD(((Obj803E5DB8 *)arg0)->f2C, void **, 0);
     kind = ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000));
     if (kind >= 3 && kind <= 4) goto random_index;
     if (kind == 0) goto sequential_index;
@@ -222,16 +232,16 @@ void fn_80042D48(void *arg0) {
     {
     sequential_index:
         raw = M2C_FIELD(table, u32 *, 0);
-        idx = M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), u16 *, 0x56) % (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
+        idx = M2C_FIELD(((Obj803E5DB8 *)arg0)->f28, u16 *, 0x56) % (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
         goto selected;
     time_index:
-        firstOff = M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), u16 *, 0x56);
+        firstOff = M2C_FIELD(((Obj803E5DB8 *)arg0)->f28, u16 *, 0x56);
         time = fn_80022D94(arg0);
         idx = fn_8038155C();
         fn_800233DC(idx + firstOff);
     object_index:
-        other = M2C_FIELD(arg0, void **, 0x24);
-        obj = M2C_FIELD(arg0, void **, 0x28);
+        other = ((Obj803E5DB8 *)arg0)->f24;
+        obj = ((Obj803E5DB8 *)arg0)->f28;
         time = M2C_FIELD(other, f32 *, 0x30);
         off = M2C_FIELD(obj, u16 *, 0x56);
         count = M2C_FIELD(table, u32 *, 0);

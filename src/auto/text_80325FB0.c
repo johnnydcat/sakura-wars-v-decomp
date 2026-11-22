@@ -1,5 +1,18 @@
 /* Functions from 0x80325FB0 to 0x80326070, a part of text_80325114.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* Obj80423E38: vtable lbl_80423E38 (auto/text_80325FB0.c); ctor/dtor fn_80325FB0 */
+#define Obj80423E38_MEMBERS \
+    void *f0; \
+    u8 p4[0x30]; \
+    f32 f34; \
+    f32 f38; \
+    f32 f3C; \
+    f32 f40; \
+    f32 f44; \
+    f32 f48; \
+    f32 f4C;
+typedef struct Obj80423E38 { Obj80423E38_MEMBERS } Obj80423E38;
 
 extern void *lbl_80423E60[2];
 
@@ -57,21 +70,21 @@ extern "C" M2C_UNK fn_80331160(void *, void **);
 
 M2C_UNK fn_80325E70(u8 *arg0, s32 arg1, s32 arg2);
 
-void *fn_80325FB0(void *arg0) {
+void *fn_80325FB0(Obj80423E38 *arg0) {
     M2C_UNK memset(void *, s32, s32);
     M2C_UNK fn_80345F00(void *);
     extern const f32 lbl_803D8438[];
     extern const f32 lbl_803D843C[];
     extern void *lbl_80423E38[];
 
-    M2C_FIELD(arg0, void **, 0) = lbl_80423E38;
-    M2C_FIELD(arg0, f32 *, 0x34) = lbl_803D8438[0];
-    M2C_FIELD(arg0, f32 *, 0x38) = lbl_803D8438[0];
-    M2C_FIELD(arg0, f32 *, 0x3C) = lbl_803D8438[0];
-    M2C_FIELD(arg0, f32 *, 0x40) = lbl_803D8438[0];
-    M2C_FIELD(arg0, f32 *, 0x44) = lbl_803D843C[0];
-    M2C_FIELD(arg0, f32 *, 0x48) = lbl_803D843C[0];
-    M2C_FIELD(arg0, f32 *, 0x4C) = lbl_803D843C[0];
+    arg0->f0 = lbl_80423E38;
+    arg0->f34 = lbl_803D8438[0];
+    arg0->f38 = lbl_803D8438[0];
+    arg0->f3C = lbl_803D8438[0];
+    arg0->f40 = lbl_803D8438[0];
+    arg0->f44 = lbl_803D843C[0];
+    arg0->f48 = lbl_803D843C[0];
+    arg0->f4C = lbl_803D843C[0];
     memset((u8 *) arg0 + 0x50, 0, 1);
     fn_80345F00((u8 *) arg0 + 4);
     return arg0;

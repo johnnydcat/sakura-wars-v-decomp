@@ -1,5 +1,7 @@
 /* Functions from 0x8009253C to 0x80092DF0, a part of text_8009253C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj803B82F8.h"
+#include "cls/Obj803EAB08.h"
 
 #pragma cplusplus on
 struct VObj80092720 {
@@ -38,7 +40,7 @@ static const s8 lbl_803B86C8[5][5] = {
     { 2, 2, 2, 2, 2 },
 };
 
-M2C_UNK fn_8009253C(void *arg0, s32 arg1) {
+M2C_UNK fn_8009253C(Obj803EAA08 *arg0, s32 arg1) {
     void *fn_80093C3C(void *, s32, s32);
     void *fn_8000D760(s32);
     void *fn_8001480C(void *, s32);
@@ -58,7 +60,7 @@ M2C_UNK fn_8009253C(void *arg0, s32 arg1) {
     s32 i;
 
     fn_80093C3C(arg0, arg1, 0x101);
-    M2C_FIELD(arg0, void **, 0x10) = lbl_803EAA08;
+    arg0->f10 = lbl_803EAA08;
     if (lbl_8056FE18 == NULL) {
         lbl_8056FE18 = arg0;
     }
@@ -91,20 +93,20 @@ M2C_UNK fn_8009253C(void *arg0, s32 arg1) {
         p->unkA8 = 0.0f;
         p->unkAC = 0.0f;
     }
-    M2C_FIELD(arg0, u32 *, 4) |= 0x20000000;
+    arg0->f4 |= 0x20000000;
     return (M2C_UNK) arg0;
 }
 
 #pragma cplusplus on
 extern "C" M2C_UNK fn_80017884(void *);
 extern "C" void *fn_80093D04(u8 *, s32);
-extern "C" void *fn_80092720(void *arg0, s32 arg1) {
+extern "C" void *fn_80092720(Obj803EAA08 *arg0, s32 arg1) {
     extern void *lbl_8056FE18;
     extern void *lbl_803EAA08[];
     VObj80092720 *p;
 
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, void **, 0x10) = lbl_803EAA08;
+        arg0->f10 = lbl_803EAA08;
         if (lbl_8056FE18 == arg0) {
             lbl_8056FE18 = NULL;
         }
@@ -113,14 +115,14 @@ extern "C" void *fn_80092720(void *arg0, s32 arg1) {
             if (p != NULL) {
                 p->destroy(1);
             }
-            M2C_FIELD(arg0, void **, 0x94) = NULL;
+            arg0->f94 = NULL;
         }
         p = M2C_FIELD(arg0, VObj80092720 **, 0xB0);
         if (p != NULL) {
             if (p != NULL) {
                 p->destroy(1);
             }
-            M2C_FIELD(arg0, void **, 0xB0) = NULL;
+            arg0->fB0 = NULL;
         }
         fn_80093D04((u8 *) arg0, 0);
         if (arg1 > 0) {
@@ -354,7 +356,7 @@ void fn_80092D94(s32 arg0) {
 
 void fn_80092DB0(s32 arg0) {
     void *fn_8001787C(s32);
-    M2C_UNK fn_8009253C(void *, s32);
+    M2C_UNK fn_8009253C(Obj803EAA08 *, s32);
     void *temp_r3;
 
     temp_r3 = fn_8001787C(0xCC);

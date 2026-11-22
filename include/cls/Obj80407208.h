@@ -1,0 +1,21 @@
+#ifndef CLS_OBJ80407208_H
+#define CLS_OBJ80407208_H
+#include "cls/Obj803DFE00.h"
+/* Obj80407208: vtable lbl_80407208 (auto/text_801CE104.c); ctor/dtor fn_801CE104, fn_801CE1C4; alloc size 0x60; base Obj803DFE00 */
+#define Obj80407208_MEMBERS \
+    Obj803DFE00_MEMBERS \
+    void *f34; \
+    s32 f38; \
+    f32 f3C; \
+    f32 f40; \
+    f32 f44; \
+    f32 f48; \
+    void *f4C; \
+    f32 f50; \
+    s32 f54; \
+    s32 f58; \
+    s32 f5C; \
+    u8 p60[0x68]; \
+    s32 fC8;
+typedef struct Obj80407208 { Obj80407208_MEMBERS } Obj80407208;
+#endif

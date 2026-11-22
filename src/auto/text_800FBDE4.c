@@ -1,5 +1,6 @@
 /* Functions from 0x800FBDE4 to 0x800FBF54, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj80406E20.h"
 
 extern void *lbl_803F97B8[];
 
@@ -72,7 +73,7 @@ extern "C" void *fn_8001787C(s32);
 
 #pragma cplusplus reset
 
-void *fn_800FBDE4(void *arg0) {
+void *fn_800FBDE4(Obj803F97B8 *arg0) {
     M2C_UNK fn_801A3E10(void *);
     M2C_UNK fn_801C1B48(void *, u8 *);
     void fn_8039E9C0(void *, void *, s32);
@@ -80,10 +81,10 @@ void *fn_800FBDE4(void *arg0) {
     void *temp_r3;
 
     fn_801A3E10(arg0);
-    M2C_FIELD(arg0, void **, 0x10) = ((u8 *)lbl_803F97B8);
-    M2C_FIELD(arg0, void **, 0x34) = ((u8 *)lbl_803F97B8) + 0x38;
+    arg0->f10 = ((u8 *)lbl_803F97B8);
+    arg0->f34 = ((u8 *)lbl_803F97B8) + 0x38;
     fn_801C1B48(arg0, ((u8 *)lbl_803F97B8));
-    temp_r3 = M2C_FIELD(arg0, void **, 0x184);
+    temp_r3 = arg0->f184;
     if (temp_r3 != NULL) {
         fn_8039E9C0(temp_r3, temp_r3, 0x8000);
         M2C_FIELD(arg0, s32 *, 0xA4) |= 0x02000000;

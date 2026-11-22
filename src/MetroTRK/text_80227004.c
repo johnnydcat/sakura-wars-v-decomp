@@ -1,6 +1,7 @@
 /* MetroTRK Portable/msghndlr.c (file boundaries from the Skyward Sword decomp's TRK_MINNOW_DOLPHIN splits) */
 /* Functions from 0x80227004 to 0x80227F88, a part of text_80224880.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/S80226008.h"
 
 typedef struct TRKMessageBuffer {
     /* 0x000 */ s32 isInUse;
@@ -122,7 +123,7 @@ s32 fn_80227170(void) {
     return 0;
 }
 
-s32 fn_802271DC(void *arg0) {
+s32 fn_802271DC(S80226008 *arg0) {
  extern s32 lbl_805700D0;
  s32 fn_802282E8(s32*,s32,s32*,s32,s32);
  u8 buffer[0x820] __attribute__((aligned(32)));
@@ -135,9 +136,9 @@ s32 fn_802271DC(void *arg0) {
  s32 mode;
  s32 id;
  s32 errorId;
- flags=M2C_FIELD(arg0,u8*,0x14);
- addr=M2C_FIELD(arg0,u32*,0x1C);
- length=M2C_FIELD(arg0,u16*,0x18);
+ flags=arg0->f14;
+ addr=arg0->f1C;
+ length=arg0->f18;
  if(flags&2) {
  fn_8022502C((s32*)bad,0,64);id=lbl_805700D0+1;
  bad[4]=128;M2C_FIELD(bad,s32*,0)=64;bad[8]=18;M2C_FIELD(bad,s32*,12)=id;lbl_805700D0=id+1;
@@ -178,9 +179,9 @@ s32 fn_80227410(void *arg0) {
  u8 buffer[0x820] __attribute__((aligned(32)));
  u8 header[64],bad[64],err[64];
  s32 size,id; s32 result=0;
- u8 flags=M2C_FIELD(arg0,u8*,0x14);
+ u8 flags=((S80226008 *)arg0)->f14;
  s32 addr=M2C_FIELD(arg0,s32*,0x1c);
- u16 length=M2C_FIELD(arg0,u16*,0x18);
+ u16 length=((S80226008 *)arg0)->f18;
  if(flags&2){
  fn_8022502C((s32*)bad,0,64);id=lbl_805700D0+1;
  bad[4]=128;M2C_FIELD(bad,s32*,0)=64;bad[8]=18;M2C_FIELD(bad,s32*,12)=id;lbl_805700D0=id+1;
@@ -212,7 +213,7 @@ s32 fn_80227410(void *arg0) {
  return fn_80226794(arg0);
 }
 
-s32 fn_80227620(void *arg0) {
+s32 fn_80227620(S80226008 *arg0) {
  extern s32 lbl_805700D0;
  s32 fn_80228438(u32,u32,TRKBufferBody*,u32*,s32);
  s32 fn_80228530(u32,u32,TRKBufferBody*,u32*,s32);
@@ -221,7 +222,7 @@ s32 fn_80227620(void *arg0) {
  u8 header[64],bad[64],err[64];
  u32 size;
  s32 id,result; u8 code;
- if(M2C_FIELD(arg0,u16*,0x18)>M2C_FIELD(arg0,u16*,0x1C)){
+ if(arg0->f18>M2C_FIELD(arg0,u16*,0x1C)){
  fn_8022502C((s32*)bad,0,64);id=lbl_805700D0+1;
  bad[4]=128;M2C_FIELD(bad,s32*,0)=64;bad[8]=20;M2C_FIELD(bad,s32*,12)=id;lbl_805700D0=id+1;
  ((s32(*)(void*,s32))fn_80225864)(bad,64);return 0;
@@ -259,8 +260,8 @@ s32 fn_802287D0(u32,u32,TRKBufferBody*,u32*,s32);
 u8 header[64],bad[64],err[64];
 u32 size;
 s32 result,id;
-u8 bank=M2C_FIELD(arg0,u8*,0x14);
-u16 first=M2C_FIELD(arg0,u16*,0x18);
+u8 bank=((S80226008 *)arg0)->f14;
+u16 first=((S80226008 *)arg0)->f18;
 u16 last=M2C_FIELD(arg0,u16*,0x1C);
 fn_80226928(arg0,0);
 if(first>last) {
@@ -335,7 +336,7 @@ s32 fn_80227ABC(void) {
     }
 }
 
-s32 fn_80227B80(void *arg0) {
+s32 fn_80227B80(S80226008 *arg0) {
     extern s32 lbl_805700D0;
     s32 fn_80226928(void *, u32);
     M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
@@ -352,11 +353,11 @@ s32 fn_80227B80(void *arg0) {
     s32 result;
 
     fn_80226928(arg0, 0);
-    flags = M2C_FIELD(arg0, u8 *, 0x14);
+    flags = arg0->f14;
     {
         u32 addr, length;
-        addr = M2C_FIELD(arg0, u32 *, 0x1C);
-        length = M2C_FIELD(arg0, u32 *, 0x20);
+        addr = arg0->f1C;
+        length = arg0->f20;
         switch (flags) {
         case 0:
         case 0x10:
@@ -469,7 +470,7 @@ s32 fn_80227E04(void) {
     return 0;
 }
 
-s32 fn_80227EBC(void *arg0) {
+s32 fn_80227EBC(S80226008 *arg0) {
     M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
     M2C_UNK OSReport(const char *, ...);
     void fn_80229938(s8);
@@ -480,7 +481,7 @@ s32 fn_80227EBC(void *arg0) {
     u8 flag;
 
     flag = M2C_FIELD(arg0, u8 *, 0x18);
-    if (M2C_FIELD(arg0, u8 *, 0x14) == 1) {
+    if (arg0->f14 == 1) {
         OSReport("\nMetroTRK Option : SerialIO - ");
         if (flag != 0) {
             OSReport("Enable\n");

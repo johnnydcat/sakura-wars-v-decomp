@@ -1,5 +1,32 @@
 /* Functions from 0x802A0890 to 0x802A108C, a part of text_80299FCC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj80415D10.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S_GetPriority_802A0890: first parameter of GetPriority */
+#define S_GetPriority_802A0890_MEMBERS \
+    u8 p0[0x50]; \
+    s32 f50; \
+    u8 p54[0x44]; \
+    u8 f98;
+typedef struct S_GetPriority_802A0890 { S_GetPriority_802A0890_MEMBERS } S_GetPriority_802A0890;
+/* S802A0A50: first parameter of fn_802A0A50 */
+#define S802A0A50_MEMBERS \
+    u8 p0[0x289]; \
+    u8 f289;
+typedef struct S802A0A50 { S802A0A50_MEMBERS } S802A0A50;
+/* Obj80415CD8: vtable lbl_80415CD8 (auto/text_802A0890.c) */
+#define Obj80415CD8_MEMBERS \
+    u8 p0[0x274]; \
+    s32 f274; \
+    s32 f278; \
+    s32 f27C; \
+    s32 f280; \
+    s32 f284; \
+    u8 f288; \
+    u8 f289; \
+    u8 p28A[0x2]; \
+    void *f28C;
+typedef struct Obj80415CD8 { Obj80415CD8_MEMBERS } Obj80415CD8;
 M2C_UNK fn_802B1960(s32, s32); /* C linkage for the C++ code below too */
  /* C linkage: the game calls these symbols by these names */
 
@@ -43,7 +70,7 @@ return (NotifyList*)lbl_8048BF24;
 }
 
 static inline s32 GetPriority(void *obj) {
-    s32 sum = M2C_FIELD(obj, u8 *, 0x98) + M2C_FIELD(obj, s32 *, 0x50);
+    s32 sum = ((S_GetPriority_802A0890 *)obj)->f98 + ((S_GetPriority_802A0890 *)obj)->f50;
     return sum > 0x7F ? 0x7F : (sum < 0 ? 0 : sum);
 }
 
@@ -145,10 +172,10 @@ static inline BOOL startStreamRead(void *self) {
         return 0;
     }
     M2C_FIELD(self, ReadStream **, 0x4A0) = M2C_FIELD(self, ReadStream **, 0x28C);
-    M2C_FIELD(self, s32 *, 0x4A4) = buffer;
-    M2C_FIELD(self, s32 *, 0x4A8) = size;
-    M2C_FIELD(self, void **, 0x4AC) = (void *) fn_802A0BC0;
-    M2C_FIELD(self, void **, 0x4B0) = self;
+    ((Obj80415D10 *)self)->f4A4 = buffer;
+    ((Obj80415D10 *)self)->f4A8 = size;
+    ((Obj80415D10 *)self)->f4AC = (void *) fn_802A0BC0;
+    ((Obj80415D10 *)self)->f4B0 = self;
     fn_802AC070(fn_802ABEE0(), (u8 *) self + 0x490, 1);
     return 1;
 }
@@ -226,27 +253,27 @@ void fn_8029FE00(void *arg0, s32 arg1);
 
 M2C_UNK fn_8029FE10(void *arg0, s32 arg1, s32 arg2);
 
-void *fn_802A0890(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void *fn_802A0890(Obj80415D10 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK __ct__Q44nw4r3snd6detail10BasicSoundFii(void *, s32, s32);
     extern void *lbl_80415CD8[];
     M2C_UNK fn_8029F3C0(void *);
     extern void *lbl_80415D10[];
 
     __ct__Q44nw4r3snd6detail10BasicSoundFii(arg0, arg2, arg3);
-    M2C_FIELD(arg0, u8 **, 0) = ((u8 *)lbl_80415CD8);
+    arg0->f0 = ((u8 *)lbl_80415CD8);
     fn_8029F3C0((u8 *) arg0 + 0x110);
     M2C_FIELD(arg0, volatile u8 *, 0x288) = 0;
-    M2C_FIELD(arg0, u8 *, 0x289) = 0;
-    M2C_FIELD(arg0, s32 *, 0x274) = 0;
-    M2C_FIELD(arg0, s32 *, 0x278) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x284) = 0;
-    M2C_FIELD(arg0, s32 *, 0x28C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x494) = 0;
-    M2C_FIELD(arg0, s32 *, 0x498) = 0;
+    arg0->f289 = 0;
+    arg0->f274 = 0;
+    arg0->f278 = arg1;
+    arg0->f284 = 0;
+    arg0->f28C = 0;
+    arg0->f494 = 0;
+    arg0->f498 = 0;
     M2C_FIELD(arg0, volatile u8 *, 0x49C) = 0;
-    M2C_FIELD(arg0, u8 **, 0x490) = ((u8 *)lbl_80415D10);
-    M2C_FIELD(arg0, s32 *, 0x4A0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4A4) = 0;
+    arg0->f490 = ((u8 *)lbl_80415D10);
+    arg0->f4A0 = 0;
+    arg0->f4A4 = 0;
     M2C_FIELD(arg0, s32 *, 0x4AC) = 0;
     M2C_FIELD(arg0, s32 *, 0x4B0) = 0;
     return arg0;
@@ -265,10 +292,10 @@ void *fn_802A0930(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_802A0990(void *arg0) {
+void fn_802A0990(Obj80415CD8 *arg0) {
     M2C_UNK InitParam__Q44nw4r3snd6detail10BasicSoundFv();
     InitParam__Q44nw4r3snd6detail10BasicSoundFv();
-    M2C_FIELD(arg0, s32 *, 0x284) = 0;
+    arg0->f284 = 0;
 }
 
 #pragma cplusplus on
@@ -292,11 +319,11 @@ extern "C" void fn_802A0A50(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) 
     M2C_FIELD(arg0, volatile u8 *, 0x289) = 1;
 }
 extern "C" void fn_802A0AC0(FxObj *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
-    M2C_FIELD(arg0, void **, 0x28C) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x27C) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x280) = arg3;
-    M2C_FIELD(arg0, s32 *, 0x284) = arg4;
-    M2C_FIELD(arg0, u8 *, 0x288) = 1;
+    ((Obj80415CD8 *)arg0)->f28C = arg1;
+    ((Obj80415CD8 *)arg0)->f27C = arg2;
+    ((Obj80415CD8 *)arg0)->f280 = arg3;
+    ((Obj80415CD8 *)arg0)->f284 = arg4;
+    ((Obj80415CD8 *)arg0)->f288 = 1;
     if (!startStreamRead(arg0)) {
         arg0->slot2();
     }
@@ -331,7 +358,7 @@ extern "C" void fn_802A0C40(LiveObj *arg0) {
     s32 temp_r31;
     s32 temp_r30;
 
-    if (M2C_FIELD(arg0, u8 *, 0x288) != 0) {
+    if (((Obj80415CD8 *)arg0)->f288 != 0) {
         fn_802AC3E0(fn_802ABEE0(), (s32) arg0 + 0x490);
     }
     fx = M2C_FIELD(arg0, FxObj **, 0x28C);
@@ -340,7 +367,7 @@ extern "C" void fn_802A0C40(LiveObj *arg0) {
         M2C_FIELD(arg0, FxObj **, 0x28C) = 0;
     }
     Shutdown__Q44nw4r3snd6detail10BasicSoundFv(arg0);
-    temp_r30 = M2C_FIELD(arg0, s32 *, 0x278);
+    temp_r30 = ((Obj80415CD8 *)arg0)->f278;
     temp_r31 = temp_r30 + 0x10;
     OSLockMutex(temp_r31);
     if (M2C_FIELD(temp_r30, s32 *, 4) == 0) {
@@ -417,62 +444,62 @@ void fn_802A0DC0(void *arg0) {
     OSUnlockMutex(lock);
 }
 
-s32 fn_802A0EB0(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x274) != 0;
+s32 fn_802A0EB0(Obj80415CD8 *arg0) {
+    return arg0->f274 != 0;
 }
 
-void fn_802A0ED0(void *arg0) {
+void fn_802A0ED0(Obj80415CD8 *arg0) {
     M2C_UNK fn_802A1090(s32);
-    fn_802A1090(M2C_FIELD(arg0, s32 *, 0x274));
+    fn_802A1090(arg0->f274);
 }
 
 #pragma cplusplus on
-extern "C" void fn_802A0EE0(void *arg0) {
+extern "C" void fn_802A0EE0(Obj80415D10 *arg0) {
     SeqReader reader;
     void *result;
     void (*cb)(s32, void *, s32);
     s32 size;
 
     M2C_FIELD(arg0, SeqFile **, 0x10)->seek(0, 0);
-    size = M2C_FIELD(arg0, SeqFile **, 0x10)->read(M2C_FIELD(arg0, s32 *, 0x14), M2C_FIELD(arg0, s32 *, 0x18));
+    size = M2C_FIELD(arg0, SeqFile **, 0x10)->read(arg0->f14, arg0->f18);
     M2C_FIELD(arg0, SeqFile **, 0x10) = 0;
     if (size == -3) {
         cb = M2C_FIELD(arg0, void (**)(s32, void *, s32), 0x1C);
         if (cb != 0) {
-            cb(0, 0, M2C_FIELD(arg0, s32 *, 0x20));
+            cb(0, 0, arg0->f20);
         }
-    } else if (size != M2C_FIELD(arg0, s32 *, 0x18)) {
+    } else if (size != arg0->f18) {
         cb = M2C_FIELD(arg0, void (**)(s32, void *, s32), 0x1C);
         if (cb != 0) {
-            cb(0, 0, M2C_FIELD(arg0, s32 *, 0x20));
+            cb(0, 0, arg0->f20);
         }
     } else {
         fn_8029F230(&reader, M2C_FIELD(arg0, SeqHeader **, 0x14));
         result = fn_8029F2A0(&reader);
         cb = M2C_FIELD(arg0, void (**)(s32, void *, s32), 0x1C);
         if (cb != 0) {
-            cb(1, result, M2C_FIELD(arg0, s32 *, 0x20));
+            cb(1, result, arg0->f20);
         }
     }
 }
 
 #pragma cplusplus off
-void fn_802A0FE0(void *arg0);
+void fn_802A0FE0(Obj80415D10 *arg0);
 #pragma cplusplus reset
-void fn_802A0FE0(void *arg0) {
+void fn_802A0FE0(Obj80415D10 *arg0) {
     void (*func)(s32, s32, s32);
 
     func = M2C_FIELD(arg0, void (**)(s32, s32, s32), 0x1C);
     if (func != NULL) {
-        func(0, 0, M2C_FIELD(arg0, s32 *, 0x20));
+        func(0, 0, arg0->f20);
     }
 }
 
-extern "C" void fn_802A1010(void *arg0) {
+extern "C" void fn_802A1010(Obj80415D10 *arg0) {
     FxObj *child;
 
     child = M2C_FIELD(arg0, FxObj **, 0x10);
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    arg0->f1C = 0;
     if (child != NULL) {
         child->slot16();
     }
@@ -487,8 +514,8 @@ s32 fn_802A1050(s32 arg0) {
     return arg0 + 0x110;
 }
 
-u8 fn_802A1060(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x289);
+u8 fn_802A1060(Obj80415CD8 *arg0) {
+    return arg0->f289;
 }
 
 /* SeqSound::typeInfo (.sbss), set by the static initialiser at the end of the file */

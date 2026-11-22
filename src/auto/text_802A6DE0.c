@@ -1,5 +1,37 @@
 /* Functions from 0x802A6DE0 to 0x802A7840, a part of text_802A6A80.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S_GetPriority_802A6DE0: first parameter of GetPriority */
+#define S_GetPriority_802A6DE0_MEMBERS \
+    u8 p0[0x50]; \
+    s32 f50; \
+    u8 p54[0x44]; \
+    u8 f98;
+typedef struct S_GetPriority_802A6DE0 { S_GetPriority_802A6DE0_MEMBERS } S_GetPriority_802A6DE0;
+/* S802A6F80: first parameter of fn_802A6F80 */
+#define S802A6F80_MEMBERS
+typedef struct S802A6F80 { u8 unused; } S802A6F80;
+/* S802A7230: first parameter of fn_802A7230 */
+#define S802A7230_MEMBERS \
+    s32 f0; \
+    u8 p4[0xC]; \
+    s32 f10; \
+    u8 p14[0x10]; \
+    s32 f24;
+typedef struct S802A7230 { S802A7230_MEMBERS } S802A7230;
+/* S802A7530: first parameter of fn_802A7530 */
+#define S802A7530_MEMBERS \
+    u8 p0[0x28]; \
+    s32 f28;
+typedef struct S802A7530 { S802A7530_MEMBERS } S802A7530;
+/* S802A7540: first parameter of fn_802A7540 */
+#define S802A7540_MEMBERS \
+    s32 f0; \
+    u8 p4[0xC]; \
+    u8 *f10; \
+    u8 p14[0x10]; \
+    s32 f24;
+typedef struct S802A7540 { S802A7540_MEMBERS } S802A7540;
 
 u8 lbl_8048C228[0x10] = { 0 };
 u8 lbl_8048C238[0x608] = { 0 };
@@ -8,7 +40,7 @@ u8 lbl_8048C238[0x608] = { 0 };
 s8 lbl_805701A8 = 0; /* fn_802A7080's static table initialised flag */
 
 static inline s32 GetPriority(void *obj) {
-    s32 sum = M2C_FIELD(obj, u8 *, 0x98) + M2C_FIELD(obj, s32 *, 0x50);
+    s32 sum = ((S_GetPriority_802A6DE0 *)obj)->f98 + ((S_GetPriority_802A6DE0 *)obj)->f50;
     return sum > 0x7F ? 0x7F : (sum < 0 ? 0 : sum);
 }
 
@@ -246,9 +278,9 @@ M2C_UNK fn_802B1930(s32,s32*,s32); void AttachSoundPlayer__Q44nw4r3snd6detail10B
 s32 spC; s32 sp8; s32 priority; u8 *obj;  s32 a,b; s32 sum;
 OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
 priority=GetPriority(arg1);
-if(M2C_FIELD(arg0,s32*,0x24)==0) {OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);return 0;}
-while(M2C_FIELD(arg0,s32*,0)>=M2C_FIELD(arg0,s32*,0x24)) {
-obj=(u8*)(M2C_FIELD(arg0,s32*,0x10)-0x100);
+if(((S802A7230 *)arg0)->f24==0) {OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);return 0;}
+while(((S802A7230 *)arg0)->f0>=((S802A7230 *)arg0)->f24) {
+obj=(u8*)(((S802A7230 *)arg0)->f10-0x100);
 if(!obj) {OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);return 0;}
 if(priority<GetPriority(obj)) {OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);return 0;}
 ((TaskObj*)obj)->update();
@@ -296,11 +328,11 @@ extern "C" void fn_802A74A0(TaskQueue *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-void fn_802A7530(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x28) = arg1;
+void fn_802A7530(S802A7530 *arg0, s32 arg1) {
+    arg0->f28 = arg1;
 }
 
-s32 fn_802A7540(void *arg0, s32 arg1) {
+s32 fn_802A7540(S802A7540 *arg0, s32 arg1) {
     s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv();
     M2C_UNK OSLockMutex(s32);
     M2C_UNK OSUnlockMutex(s32);
@@ -309,12 +341,12 @@ s32 fn_802A7540(void *arg0, s32 arg1) {
     s32 limit;
 
     OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
-    if (M2C_FIELD(arg0, s32 *, 0x24) == 0) {
+    if (arg0->f24 == 0) {
         OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
         return 0;
     }
-    if (M2C_FIELD(arg0, s32 *, 0) >= M2C_FIELD(arg0, s32 *, 0x24)) {
-        node = M2C_FIELD(arg0, u8 **, 0x10) - 0x100;
+    if (arg0->f0 >= arg0->f24) {
+        node = arg0->f10 - 0x100;
         if (node == NULL) {
             OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
             return 0;

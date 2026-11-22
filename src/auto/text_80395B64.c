@@ -1,5 +1,16 @@
 /* Functions from 0x80395B64 to 0x80396AC8, a part of text_80395B64.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S803969DC: first parameter of fn_803969DC */
+#define S803969DC_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4; \
+    s32 f8; \
+    s32 fC; \
+    s32 f10; \
+    s32 f14; \
+    f32 f18;
+typedef struct S803969DC { S803969DC_MEMBERS } S803969DC;
 
 /* .rodata 0x803DB588-0x803DB5C8 in ROM order */
 const s32 lbl_803DB588[4] = {0x0, 0x0, 0x1, 0x2};
@@ -388,7 +399,7 @@ void fn_803968D4(void *arg0, void *const *arg1, s32 arg2, s32 arg3, s32 arg4, f3
     fn_80382E20(a);
 }
 
-void fn_803969DC(void *arg0, void *const *arg1, s32 arg2, s32 arg3, f32 farg0) {
+void fn_803969DC(S803969DC *arg0, void *const *arg1, s32 arg2, s32 arg3, f32 farg0) {
     void fn_8039722C(s32, s32, void *, f32);
     void fn_80397450(s32, s32, s32, s32, s32, s32);
     void *entry;
@@ -398,11 +409,11 @@ void fn_803969DC(void *arg0, void *const *arg1, s32 arg2, s32 arg3, f32 farg0) {
     entry = M2C_FIELD(*arg1, u8 **, 0x1C) + (arg2 << 5);
     p = M2C_FIELD(entry, void **, 0x14);
     count = M2C_FIELD(p, s32 *, 8);
-    fn_8039722C(M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD(arg0, s32 *, 0x10), entry, farg0);
-    fn_80397450(M2C_FIELD(arg0, s32 *, 8), M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD(p, s32 *, 0x20), M2C_FIELD(arg0, s32 *, 0x10), count, arg3);
-    M2C_FIELD(arg0, s32 *, 0x14) = arg2;
-    M2C_FIELD(arg0, f32 *, 0x18) = farg0;
-    M2C_FIELD(arg0, s32 *, 4) = count;
+    fn_8039722C(arg0->fC, arg0->f10, entry, farg0);
+    fn_80397450(arg0->f8, arg0->fC, M2C_FIELD(p, s32 *, 0x20), arg0->f10, count, arg3);
+    arg0->f14 = arg2;
+    arg0->f18 = farg0;
+    arg0->f4 = count;
 }
 
 void fn_80396A64(void *arg0, void **arg1, void *arg2, f32 farg0) {

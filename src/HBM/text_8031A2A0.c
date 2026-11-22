@@ -1,5 +1,49 @@
 /* Functions from 0x8031A2A0 to 0x8031ABBC, a part of text_8031A2A0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S8031A510: first parameter of fn_8031A510 */
+#define S8031A510_MEMBERS \
+    u8 p0[0x50]; \
+    s32 f50; \
+    u8 p54[0x4]; \
+    s32 f58; \
+    u8 p5C[0x5C]; \
+    s32 fB8; \
+    u8 pBC[0x4]; \
+    s32 fC0; \
+    u8 pC4[0x5C]; \
+    s32 f120; \
+    u8 p124[0x4]; \
+    s32 f128; \
+    u8 p12C[0x5C]; \
+    s32 f188; \
+    u8 p18C[0x4]; \
+    s32 f190;
+typedef struct S8031A510 { S8031A510_MEMBERS } S8031A510;
+/* S8031A6B0: first parameter of fn_8031A6B0 */
+#define S8031A6B0_MEMBERS \
+    u8 p0[0x50]; \
+    s32 f50; \
+    u8 p54[0x4]; \
+    s32 f58;
+typedef struct S8031A6B0 { S8031A6B0_MEMBERS } S8031A6B0;
+/* S8031AA20: first parameter of fn_8031AA20 */
+#define S8031AA20_MEMBERS \
+    u8 p0[0x1EC]; \
+    u8 f1EC;
+typedef struct S8031AA20 { S8031AA20_MEMBERS } S8031AA20;
+/* S8031AAB0: first parameter of fn_8031AAB0 */
+#define S8031AAB0_MEMBERS \
+    u8 p0[0x1EC]; \
+    u8 f1EC;
+typedef struct S8031AAB0 { S8031AAB0_MEMBERS } S8031AAB0;
+/* Obj80422B90: vtable lbl_80422B90 (HBM/text_8031A2A0.c); ctor/dtor fn_8031A540, fn_8031A600 */
+#define Obj80422B90_MEMBERS \
+    u8 p0[0x1EC]; \
+    u8 f1EC; \
+    u8 p1ED[0x3]; \
+    void *f1F0;
+typedef struct Obj80422B90 { Obj80422B90_MEMBERS } Obj80422B90;
 
 extern u8 lbl_80422AD8[];
 extern u8 lbl_80422920[];
@@ -191,15 +235,15 @@ void fn_8031A2A0(void){
  }
 }
 
-void fn_8031A510(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x50) = 0;
-    M2C_FIELD(arg0, s32 *, 0x58) = -1;
-    M2C_FIELD(arg0, s32 *, 0xB8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC0) = -1;
-    M2C_FIELD(arg0, s32 *, 0x120) = 0;
-    M2C_FIELD(arg0, s32 *, 0x128) = -1;
-    M2C_FIELD(arg0, s32 *, 0x188) = 0;
-    M2C_FIELD(arg0, s32 *, 0x190) = -1;
+void fn_8031A510(S8031A510 *arg0) {
+    arg0->f50 = 0;
+    arg0->f58 = -1;
+    arg0->fB8 = 0;
+    arg0->fC0 = -1;
+    arg0->f120 = 0;
+    arg0->f128 = -1;
+    arg0->f188 = 0;
+    arg0->f190 = -1;
 }
 
 void *fn_8031A540(void *arg0, s32 arg1) {
@@ -210,12 +254,12 @@ void *fn_8031A540(void *arg0, s32 arg1) {
     u8 *p;
     s32 i;
 
-    M2C_FIELD(arg0, void **, 0x1F0) = ((u8 *)lbl_80422B90);
+    ((Obj80422B90 *)arg0)->f1F0 = ((u8 *)lbl_80422B90);
     lbl_804E7348[0] = arg0;
     if (arg1 != 0) {
-        M2C_FIELD(arg0, u8 *, 0x1EC) = ARCInitHandle(arg1, (u8 *) arg0 + 0x1D0) != 0;
+        ((Obj80422B90 *)arg0)->f1EC = ARCInitHandle(arg1, (u8 *) arg0 + 0x1D0) != 0;
     } else {
-        M2C_FIELD(arg0, u8 *, 0x1EC) = 0;
+        ((Obj80422B90 *)arg0)->f1EC = 0;
     }
     OSCreateAlarm((u8 *) arg0 + 0x1A0);
     p = arg0;
@@ -239,9 +283,9 @@ void *fn_8031A600(void *arg0, s32 arg1) {
     s32 i;
 
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, void **, 0x1F0) = ((u8 *)lbl_80422B90);
+        ((Obj80422B90 *)arg0)->f1F0 = ((u8 *)lbl_80422B90);
         lbl_804E7348[0] = NULL;
-        M2C_FIELD(arg0, u8 *, 0x1EC) = 0;
+        ((Obj80422B90 *)arg0)->f1EC = 0;
         OSCancelAlarm((u8 *) arg0 + 0x1A0);
         p = arg0;
         for (i = 0; i < 4; i++) {
@@ -267,8 +311,8 @@ void fn_8031A6B0(u8 *arg0) {
         OSSetPeriodicAlarm(arg0 + 0x1A0, OSGetTime(), (*(u32 *) 0x800000F8 / 4 / 125000 * 6666667) / 8000, fn_8031A2A0);
         for (i = 0; i < 4; i++) {
             OSCreateAlarm(arg0);
-            M2C_FIELD(arg0, s32 *, 0x50) = 0;
-            M2C_FIELD(arg0, s32 *, 0x58) = -1;
+            ((S8031A6B0 *)arg0)->f50 = 0;
+            ((S8031A6B0 *)arg0)->f58 = -1;
             arg0[0x5C] = 1;
             arg0[0x62] = 1;
             arg0 += 0x68;
@@ -363,12 +407,12 @@ void fn_8031A930(s32 arg0, s32 arg1) {
     }
 }
 
-void fn_8031AA20(void *arg0, s32 arg1) {
+void fn_8031AA20(S8031AA20 *arg0, s32 arg1) {
     M2C_UNK fn_802C3C90(s32, M2C_UNK, M2C_UNK);
     void fn_8031A820(s32, s32);
     void *ch;
 
-    if (M2C_FIELD(arg0, u8 *, 0x1EC) != 0) {
+    if (arg0->f1EC != 0) {
         fn_802C3C90(arg1, 1, (M2C_UNK) fn_8031A820);
         ch = (u8 *) arg0 + arg1 * 0x68;
         M2C_FIELD(ch, s32 *, 0x30) = 0;
@@ -384,14 +428,14 @@ void fn_8031AA20(void *arg0, s32 arg1) {
     }
 }
 
-void fn_8031AAB0(void *arg0, s32 arg1, s32 arg2, s8 arg3) {
+void fn_8031AAB0(S8031AAB0 *arg0, s32 arg1, s32 arg2, s8 arg3) {
     M2C_UNK ARCFastOpen(void *, s32, void *);
     u8 sp8[0x10];
     s32 addr;
     s32 len;
     void *ch;
 
-    if (M2C_FIELD(arg0, u8 *, 0x1EC) != 0) {
+    if (arg0->f1EC != 0) {
         ARCFastOpen((u8 *) arg0 + 0x1D0, arg2, sp8);
         addr = ARCGetStartAddrInMem(sp8);
         len = ARCGetLength(sp8);

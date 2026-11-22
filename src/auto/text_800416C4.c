@@ -1,5 +1,15 @@
 /* Functions from 0x800416C4 to 0x80041AA0, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* Obj803E5CD8: vtable lbl_803E5CD8 (auto/text_800416C4.c); ctor/dtor fn_800416C4; alloc size 0x34 */
+#define Obj803E5CD8_MEMBERS \
+    u8 p0[0x4]; \
+    void *f4; \
+    u8 p8[0x20]; \
+    void *f28; \
+    void *f2C; \
+    s32 f30;
+typedef struct Obj803E5CD8 { Obj803E5CD8_MEMBERS } Obj803E5CD8;
 extern void *lbl_803E5CD8[16];
 
 M2C_UNK fn_8039E338(s32,s32,s32);
@@ -100,12 +110,12 @@ void fn_800233D8(void);
 
 #undef U
 
-M2C_UNK fn_800416C4(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+M2C_UNK fn_800416C4(Obj803E5CD8 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *fn_80022978();
 
     fn_80022978(arg0);
-    M2C_FIELD(arg0, void **, 4) = lbl_803E5CD8;
-    M2C_FIELD(arg0, s32 *, 0x30) = 0;
+    arg0->f4 = lbl_803E5CD8;
+    arg0->f30 = 0;
     return (M2C_UNK) arg0;
 }
 
@@ -123,7 +133,7 @@ void *fn_80041708(void *arg0, s32 arg1) {
 }
 
 void fn_80041760(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    M2C_UNK fn_800416C4(void *, void *, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_800416C4(Obj803E5CD8 *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
 
     ptr = (void *) fn_8001BB14(0x34);
@@ -138,15 +148,15 @@ s32 fn_800417C0(void) {
 
 #pragma global_optimizer off
 
-void fn_800417C8(void *arg0){
+void fn_800417C8(Obj803E5CD8 *arg0){
  s32 divisor;
- void *header=M2C_FIELD(arg0,void **,0x28);
+ void *header=arg0->f28;
  s32 count=M2C_FIELD(header,u16 *,0x54);
  s32 equal, delta;
  u32 a,b;
  void *p;
  if(count>1U){
- p=M2C_FIELD(arg0,void **,0x2c);
+ p=arg0->f2C;
  divisor=count-1;
  a=M2C_FIELD(p,u32 *,4);
  b=M2C_FIELD(p,u32 *,8);
@@ -154,13 +164,13 @@ void fn_800417C8(void *arg0){
  if(equal) divisor=count;
  if(equal) delta=0x10000;
  else delta=ABDA_SWAP32(b)-ABDA_SWAP32(a);
- M2C_FIELD(arg0,s32 *,0x30)=ABDA_SWAP32(a)+delta*M2C_FIELD(header,u16 *,0x56)/divisor;
+ arg0->f30=ABDA_SWAP32(a)+delta*M2C_FIELD(header,u16 *,0x56)/divisor;
  }
 }
 
 #pragma global_optimizer on
 
-void fn_8004188C(void *arg0,void *arg1,f32 farg0) {
+void fn_8004188C(Obj803E5CD8 *arg0,void *arg1,f32 farg0) {
 f32 fn_8039DFF4(s32);
 M2C_UNK fn_8039E338(s32,s32,s32);
 void fn_8039E97C(void *,void *,s32);
@@ -168,26 +178,26 @@ void fn_8039E9C0(void *,void *,s32);
 void fn_8039EA04(void *,void *,s32);
 Vec4_8003EB0C v, a,b,c;
 f32 scale,sine,cosine;
-scale=farg0*SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),f32*,0xC));
-if(abda_swap32s(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),u32*,0x10))) {
-switch(abda_swap32s(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),u32*,0))) {
+scale=farg0*SwapF32p_8004747C(&M2C_FIELD(arg0->f2C,f32*,0xC));
+if(abda_swap32s(M2C_FIELD(arg0->f2C,u32*,0x10))) {
+switch(abda_swap32s(M2C_FIELD(arg0->f2C,u32*,0))) {
 case 0:
-fn_8039E97C(arg1,arg1,M2C_FIELD(arg0,s32*,0x30));
+fn_8039E97C(arg1,arg1,arg0->f30);
 ((u32*)&a)[2]=0; ((u32*)&a)[0]=0; ((u32*)&a)[1]=0; ((u32*)&a)[3]=0; a.z=scale;
 fn_8039E338((s32)arg1,(s32)arg1,(s32)&a); break;
 case 1:
-fn_8039E9C0(arg1,arg1,M2C_FIELD(arg0,s32*,0x30));
+fn_8039E9C0(arg1,arg1,arg0->f30);
 ((u32*)&b)[2]=0; ((u32*)&b)[0]=0; ((u32*)&b)[1]=0; ((u32*)&b)[3]=0; b.z=scale;
 fn_8039E338((s32)arg1,(s32)arg1,(s32)&b); break;
 case 2:
-fn_8039EA04(arg1,arg1,M2C_FIELD(arg0,s32*,0x30));
+fn_8039EA04(arg1,arg1,arg0->f30);
 ((u32*)&c)[0]=0; ((u32*)&c)[1]=0; ((u32*)&c)[2]=0; ((u32*)&c)[3]=0; c.x=scale;
 fn_8039E338((s32)arg1,(s32)arg1,(s32)&c); break;
 }
 } else {
-sine=scale*fn_8039DFA8(M2C_FIELD(arg0,s32*,0x30));
-cosine=scale*fn_8039DFF4(M2C_FIELD(arg0,s32*,0x30));
-switch(abda_swap32s(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),u32*,0))) {
+sine=scale*fn_8039DFA8(arg0->f30);
+cosine=scale*fn_8039DFF4(arg0->f30);
+switch(abda_swap32s(M2C_FIELD(arg0->f2C,u32*,0))) {
 case 0: v.x=0.0f; v.y=sine; v.z=cosine; v.w=1.0f; break;
 case 1: v.x=sine; v.y=0.0f; v.z=cosine; v.w=1.0f; break;
 case 2: v.x=cosine; v.y=sine; v.z=0.0f; v.w=1.0f; break;

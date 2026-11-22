@@ -1,20 +1,27 @@
 /* Functions from 0x802B1800 to 0x802B1990, a part of text_802B1800.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/S802B18E0.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S802B1800: first parameter of fn_802B1800 */
+#define S802B1800_MEMBERS \
+    s32 f0; \
+    void *f4;
+typedef struct S802B1800 { S802B1800_MEMBERS } S802B1800;
 
-void *fn_802B1800(void *arg0, s32 arg1) {
+void *fn_802B1800(S802B1800 *arg0, s32 arg1) {
     void fn_8000D810();
     void *var_r7;
     void *temp_r8;
     void *temp_r5;
 
     if (arg0 != NULL) {
-        var_r7 = M2C_FIELD(arg0, void **, 4);
+        var_r7 = arg0->f4;
         while (var_r7 != (void *) ((u8 *) arg0 + 4)) {
             temp_r8 = M2C_FIELD(var_r7, void **, 0);
             temp_r5 = M2C_FIELD(var_r7, void **, 4);
             M2C_FIELD(temp_r8, void **, 4) = temp_r5;
             M2C_FIELD(temp_r5, void **, 0) = temp_r8;
-            M2C_FIELD(arg0, s32 *, 0) = M2C_FIELD(arg0, s32 *, 0) - 1;
+            arg0->f0 = arg0->f0 - 1;
             M2C_FIELD(var_r7, void **, 0) = NULL;
             M2C_FIELD(var_r7, void **, 4) = NULL;
             var_r7 = temp_r8;
@@ -47,18 +54,18 @@ void *fn_802B1890(s32 *arg0, void **arg1) {
     return temp_r5;
 }
 
-void fn_802B18E0(void *arg0) {
+void fn_802B18E0(S802B18E0 *arg0) {
     void *var_r6;
     void *temp_r7;
     void *temp_r4;
 
-    var_r6 = M2C_FIELD(arg0, void **, 4);
+    var_r6 = arg0->f4;
     while (var_r6 != (void *) ((u8 *) arg0 + 4)) {
         temp_r7 = M2C_FIELD(var_r6, void **, 0);
         temp_r4 = M2C_FIELD(var_r6, void **, 4);
         M2C_FIELD(temp_r7, void **, 4) = temp_r4;
         M2C_FIELD(temp_r4, void **, 0) = temp_r7;
-        M2C_FIELD(arg0, s32 *, 0) = M2C_FIELD(arg0, s32 *, 0) - 1;
+        arg0->f0 = arg0->f0 - 1;
         M2C_FIELD(var_r6, void **, 0) = NULL;
         M2C_FIELD(var_r6, void **, 4) = NULL;
         var_r6 = temp_r7;

@@ -1,5 +1,11 @@
 /* Functions from 0x802AF000 to 0x802AF6C0, a part of text_802AF000.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S802AF640: first parameter of fn_802AF640 */
+#define S802AF640_MEMBERS \
+    u8 p0[0x8]; \
+    u8 *f8;
+typedef struct S802AF640 { S802AF640_MEMBERS } S802AF640;
 
 void fn_802B1960(s32, s32);
 
@@ -315,10 +321,10 @@ void fn_802AF530(u8 *arg0, u8 *arg1) {
     OSRestoreInterrupts(outer);
 }
 #pragma global_optimizer off
-void fn_802AF640(void *arg0, u32 arg1) {
+void fn_802AF640(S802AF640 *arg0, u32 arg1) {
  s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
  u8 *next; u32 f; u8 *cur; s32 level;
- level=OSDisableInterrupts(); next=M2C_FIELD(arg0,u8 **,8);
+ level=OSDisableInterrupts(); next=arg0->f8;
  while((u32)next != (u32)arg0+8) {
   cur=next; next=*(u8**)next;
   f=cur[-0x60];

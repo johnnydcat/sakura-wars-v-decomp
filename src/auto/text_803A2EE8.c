@@ -1,5 +1,48 @@
 /* Functions from 0x803A2EE8 to 0x803A36C0, a part of text_803A2D3C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/S803A31D4.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S803A310C: first parameter of fn_803A310C */
+#define S803A310C_MEMBERS \
+    u8 p0[0x1CC]; \
+    s32 f1CC; \
+    s32 f1D0; \
+    s32 f1D4;
+typedef struct S803A310C { S803A310C_MEMBERS } S803A310C;
+/* S803A3230: first parameter of fn_803A3230 */
+#define S803A3230_MEMBERS \
+    u8 f0; \
+    u8 p1[0x3]; \
+    s32 f4;
+typedef struct S803A3230 { S803A3230_MEMBERS } S803A3230;
+/* S803A326C: first parameter of fn_803A326C */
+#define S803A326C_MEMBERS \
+    u8 f0; \
+    u8 p1[0x3]; \
+    s32 f4;
+typedef struct S803A326C { S803A326C_MEMBERS } S803A326C;
+/* S803A3290: first parameter of fn_803A3290 */
+#define S803A3290_MEMBERS \
+    u8 p0[0x18]; \
+    s32 f18; \
+    u8 f1C; \
+    u8 p1D[0x3]; \
+    s32 f20;
+typedef struct S803A3290 { S803A3290_MEMBERS } S803A3290;
+/* S803A3590: first parameter of fn_803A3590 */
+#define S803A3590_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8; \
+    f32 fC;
+typedef struct S803A3590 { S803A3590_MEMBERS } S803A3590;
+/* S803A3628: first parameter of fn_803A3628 */
+#define S803A3628_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8; \
+    f32 fC;
+typedef struct S803A3628 { S803A3628_MEMBERS } S803A3628;
 
 static inline u16 SwapU16(u16 v) {
     return __lhbrx(&v, 0);
@@ -189,11 +232,11 @@ s32 fn_803A30BC(s32 arg0) {
     return var_r5;
 }
 
-s32 fn_803A310C(void *arg0) {
+s32 fn_803A310C(S803A310C *arg0) {
     s32 var_r31;
 
     var_r31 = 0;
-    if (arg0 != NULL && M2C_FIELD(arg0, s32 *, 0x1CC) != 0 && fn_803A3028(M2C_FIELD(arg0, s32 *, 0x1D0)) != 0 && fn_803A3028(M2C_FIELD(arg0, s32 *, 0x1D4)) != 0) {
+    if (arg0 != NULL && arg0->f1CC != 0 && fn_803A3028(arg0->f1D0) != 0 && fn_803A3028(arg0->f1D4) != 0) {
         var_r31 = 1;
     }
     return var_r31;
@@ -211,43 +254,43 @@ s32 fn_803A317C(s32 arg0) {
     return var_r31;
 }
 
-s32 fn_803A31D4(void *arg0) {
+s32 fn_803A31D4(S803A31D4 *arg0) {
     s32 fn_803A3000(s32, s32);
     s32 var_r31;
 
     var_r31 = 0;
-    if (fn_803A317C((s32) arg0) != 0 && fn_803A3000(M2C_FIELD(arg0, s32 *, 8), M2C_FIELD(arg0, s32 *, 0x10)) != 0) {
+    if (fn_803A317C((s32) arg0) != 0 && fn_803A3000(arg0->f8, arg0->f10) != 0) {
         var_r31 = 1;
     }
     return var_r31;
 }
 
-void fn_803A3230(void *arg0, u16 *arg1) {
+void fn_803A3230(S803A3230 *arg0, u16 *arg1) {
     u32 temp;
 
     if (arg0 != NULL && arg1 != NULL) {
         temp = SwapU16(*arg1);
-        M2C_FIELD(arg0, s32 *, 4) = 1;
-        M2C_FIELD(arg0, u8 *, 0) = (temp >> 2) & 0xFF;
+        arg0->f4 = 1;
+        arg0->f0 = (temp >> 2) & 0xFF;
     }
 }
 
-u8 fn_803A326C(void *arg0) {
+u8 fn_803A326C(S803A326C *arg0) {
     u8 var_r4;
 
     var_r4 = 0;
-    if ((arg0 != NULL) && ((s32) M2C_FIELD(arg0, s32 *, 4) != 0)) {
-        var_r4 = M2C_FIELD(arg0, u8 *, 0);
+    if ((arg0 != NULL) && ((s32) arg0->f4 != 0)) {
+        var_r4 = arg0->f0;
     }
     return var_r4;
 }
 
-u8 fn_803A3290(void *arg0) {
+u8 fn_803A3290(S803A3290 *arg0) {
     u8 var_r4;
 
     var_r4 = 0;
-    if ((arg0 != NULL) && ((s32) M2C_FIELD(arg0, s32 *, 0x18) != 0) && ((s32) M2C_FIELD(arg0, s32 *, 0x20) != 0)) {
-        var_r4 = M2C_FIELD(arg0, u8 *, 0x1C);
+    if ((arg0 != NULL) && ((s32) arg0->f18 != 0) && ((s32) arg0->f20 != 0)) {
+        var_r4 = arg0->f1C;
     }
     return var_r4;
 }
@@ -344,7 +387,7 @@ s32 fn_803A351C(void *arg0, u32 arg1) {
     return var_r31;
 }
 
-s32 fn_803A3590(void *arg0, void *arg1) {
+s32 fn_803A3590(S803A3590 *arg0, void *arg1) {
     f32 v0;
     u32 u0;
     f32 v1;
@@ -362,21 +405,21 @@ s32 fn_803A3590(void *arg0, void *arg1) {
     u0 = __lwbrx(&v0, 0);
     v1 = M2C_FIELD(arg1, f32 *, 4);
     r = *(f32 *) &u0;
-    M2C_FIELD(arg0, f32 *, 0) = r;
+    arg0->f0 = r;
     u1 = __lwbrx(&v1, 0);
     v2 = M2C_FIELD(arg1, f32 *, 8);
     r = *(f32 *) &u1;
-    M2C_FIELD(arg0, f32 *, 4) = r;
+    arg0->f4 = r;
     u2 = __lwbrx(&v2, 0);
     v3 = M2C_FIELD(arg1, f32 *, 0xC);
     r = *(f32 *) &u2;
-    M2C_FIELD(arg0, f32 *, 8) = r;
+    arg0->f8 = r;
     u3 = __lwbrx(&v3, 0);
-    M2C_FIELD(arg0, f32 *, 0xC) = *(f32 *) &u3;
+    arg0->fC = *(f32 *) &u3;
     return 1;
 }
 
-s32 fn_803A3628(void *arg0, void *arg1) {
+s32 fn_803A3628(S803A3628 *arg0, void *arg1) {
     f32 v0;
     u32 u0;
     f32 v1;
@@ -394,17 +437,17 @@ s32 fn_803A3628(void *arg0, void *arg1) {
     u0 = __lwbrx(&v0, 0);
     v1 = M2C_FIELD(arg1, f32 *, 4);
     r = *(f32 *) &u0;
-    M2C_FIELD(arg0, f32 *, 0) = r;
+    arg0->f0 = r;
     u1 = __lwbrx(&v1, 0);
     v2 = M2C_FIELD(arg1, f32 *, 8);
     r = *(f32 *) &u1;
-    M2C_FIELD(arg0, f32 *, 4) = r;
+    arg0->f4 = r;
     u2 = __lwbrx(&v2, 0);
     v3 = M2C_FIELD(arg1, f32 *, 0xC);
     r = *(f32 *) &u2;
-    M2C_FIELD(arg0, f32 *, 8) = r;
+    arg0->f8 = r;
     u3 = __lwbrx(&v3, 0);
-    M2C_FIELD(arg0, f32 *, 0xC) = *(f32 *) &u3;
+    arg0->fC = *(f32 *) &u3;
     return 1;
 }
 

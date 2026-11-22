@@ -1,0 +1,10 @@
+#ifndef CLS_S8035F118_H
+#define CLS_S8035F118_H
+/* S8035F118: first parameter of fn_8035F118 */
+#define S8035F118_MEMBERS \
+    u8 p0[0x4]; \
+    u32 f4; \
+    u8 p8[0x3C]; \
+    f32 f44;
+typedef struct S8035F118 { S8035F118_MEMBERS } S8035F118;
+#endif

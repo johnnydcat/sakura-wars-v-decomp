@@ -1,0 +1,10 @@
+#ifndef CLS_S803AF3A8_H
+#define CLS_S803AF3A8_H
+/* S803AF3A8: first parameter of fn_803AF3A8 */
+#define S803AF3A8_MEMBERS \
+    u8 *f0; \
+    u8 p4[0x10]; \
+    u8 *f14; \
+    s32 f18;
+typedef struct S803AF3A8 { S803AF3A8_MEMBERS } S803AF3A8;
+#endif

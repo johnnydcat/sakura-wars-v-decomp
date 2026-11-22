@@ -1,5 +1,38 @@
 /* Functions from 0x80396AC8 to 0x80396E24, a part of text_80396AC8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S80396BE0: first parameter of fn_80396BE0 */
+#define S80396BE0_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8; \
+    u8 pC[0x4]; \
+    f32 f10; \
+    f32 f14; \
+    f32 f18;
+typedef struct S80396BE0 { S80396BE0_MEMBERS } S80396BE0;
+/* S80396C2C: first parameter of fn_80396C2C */
+#define S80396C2C_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    u8 p8[0x8]; \
+    f32 f10; \
+    f32 f14;
+typedef struct S80396C2C { S80396C2C_MEMBERS } S80396C2C;
+/* S80396C50: first parameter of fn_80396C50 */
+#define S80396C50_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    u8 p8[0x8]; \
+    f32 f10; \
+    f32 f14;
+typedef struct S80396C50 { S80396C50_MEMBERS } S80396C50;
+/* S80396C6C: first parameter of fn_80396C6C */
+#define S80396C6C_MEMBERS \
+    u8 p0[0x20]; \
+    f32 f20; \
+    f32 f24;
+typedef struct S80396C6C { S80396C6C_MEMBERS } S80396C6C;
 
 /* .rodata 0x803DB5C8-0x803DB600 */
 
@@ -33,36 +66,36 @@ m[0]=x0;m[1]=x1;m[2]=x2;m[4]=y0;m[5]=y1;m[6]=y2;
 }
 
 void fn_80396BE0(void *arg0, f32 farg0, f32 farg1) {
-    M2C_FIELD(arg0, f32 *, 0) = (f32) (M2C_FIELD(arg0, f32 *, 0) * farg0);
-    M2C_FIELD(arg0, f32 *, 4) = (f32) (M2C_FIELD(arg0, f32 *, 4) * farg0);
-    M2C_FIELD(arg0, f32 *, 8) = (f32) (M2C_FIELD(arg0, f32 *, 8) * farg0);
-    M2C_FIELD(arg0, f32 *, 0x10) = (f32) (M2C_FIELD(arg0, f32 *, 0x10) * farg1);
-    M2C_FIELD(arg0, f32 *, 0x14) = (f32) (M2C_FIELD(arg0, f32 *, 0x14) * farg1);
-    M2C_FIELD(arg0, f32 *, 0x18) = (f32) (M2C_FIELD(arg0, f32 *, 0x18) * farg1);
+    ((S80396BE0 *)arg0)->f0 = (f32) (((S80396BE0 *)arg0)->f0 * farg0);
+    ((S80396BE0 *)arg0)->f4 = (f32) (((S80396BE0 *)arg0)->f4 * farg0);
+    ((S80396BE0 *)arg0)->f8 = (f32) (((S80396BE0 *)arg0)->f8 * farg0);
+    ((S80396BE0 *)arg0)->f10 = (f32) (((S80396BE0 *)arg0)->f10 * farg1);
+    ((S80396BE0 *)arg0)->f14 = (f32) (((S80396BE0 *)arg0)->f14 * farg1);
+    ((S80396BE0 *)arg0)->f18 = (f32) (((S80396BE0 *)arg0)->f18 * farg1);
 }
 
-void fn_80396C2C(void *arg0, const void *arg1) {
-    M2C_FIELD(arg0, f32 *, 0) = M2C_FIELD(arg1, f32 *, 0);
-    M2C_FIELD(arg0, f32 *, 4) = M2C_FIELD(arg1, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 0x10) = M2C_FIELD(arg1, f32 *, 0x10);
-    M2C_FIELD(arg0, f32 *, 0x14) = M2C_FIELD(arg1, f32 *, 0x14);
+void fn_80396C2C(S80396C2C *arg0, const void *arg1) {
+    arg0->f0 = M2C_FIELD(arg1, f32 *, 0);
+    arg0->f4 = M2C_FIELD(arg1, f32 *, 4);
+    arg0->f10 = M2C_FIELD(arg1, f32 *, 0x10);
+    arg0->f14 = M2C_FIELD(arg1, f32 *, 0x14);
 }
 
 void fn_80396C50(void *arg0) {
     extern const f32 lbl_805759EC;
     extern const f32 lbl_805759F0;
 
-    M2C_FIELD(arg0, f32 *, 0) = lbl_805759EC;
-    M2C_FIELD(arg0, f32 *, 4) = lbl_805759F0;
-    M2C_FIELD(arg0, f32 *, 0x10) = lbl_805759F0;
-    M2C_FIELD(arg0, f32 *, 0x14) = lbl_805759EC;
+    ((S80396C50 *)arg0)->f0 = lbl_805759EC;
+    ((S80396C50 *)arg0)->f4 = lbl_805759F0;
+    ((S80396C50 *)arg0)->f10 = lbl_805759F0;
+    ((S80396C50 *)arg0)->f14 = lbl_805759EC;
 }
 
-void fn_80396C6C(void *arg0) {
+void fn_80396C6C(S80396C6C *arg0) {
     extern const f32 lbl_805759F0;
 
-    M2C_FIELD(arg0, f32 *, 0x24) = lbl_805759F0;
-    M2C_FIELD(arg0, f32 *, 0x20) = lbl_805759F0;
+    arg0->f24 = lbl_805759F0;
+    arg0->f20 = lbl_805759F0;
 }
 
 void fn_80396C7C(void *arg0) {
@@ -93,12 +126,12 @@ void fn_80396D00(void *arg0, f32 farg0, f32 farg1) {
 }
 
 void fn_80396D54(void *arg0) {
-    void fn_80396C6C(void *);
+    void fn_80396C6C(S80396C6C *);
     fn_80396C6C(arg0);
 }
 
 void fn_80396D58(void *arg0) {
-    void fn_80396C2C(void *, const void *);
+    void fn_80396C2C(S80396C2C *, const void *);
     void fn_80396C50(void *);
 
     fn_80396C2C(arg0, (u8 *) arg0 + 0x60);
@@ -106,7 +139,7 @@ void fn_80396D58(void *arg0) {
 }
 
 void fn_80396D90(void *arg0) {
-    void fn_80396C2C(void *, const void *);
+    void fn_80396C2C(S80396C2C *, const void *);
     void fn_80396C50(void *);
 
     fn_80396C2C(arg0, (u8 *) arg0 + 0x30);

@@ -1,5 +1,11 @@
 /* Functions from 0x80324FA0 to 0x80325114, a part of text_8031C150.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj80422AD8.h"
+/* structs of this unit (struct conversion, hgen) */
+/* Obj80423D50: vtable lbl_80423D50 (HBM/text_80324FA0.c); ctor/dtor fn_80324FA0 */
+#define Obj80423D50_MEMBERS \
+    u8 *f0;
+typedef struct Obj80423D50 { Obj80423D50_MEMBERS } Obj80423D50;
 extern void *lbl_80423D50[];
 extern void *lbl_804E7388[2];
 
@@ -65,17 +71,17 @@ struct VNode {
 };
 extern "C" {
 static inline void HBMInitializeNode(void *node) { ((VNode*)node)->v01(); }
-static inline void HBMConstructNode(void *node) {
+static inline void HBMConstructNode(Obj80422920 *node) {
 extern s32 lbl_804E71A8[];
-M2C_FIELD(node,u8**,0)=lbl_80422AD8;
-M2C_FIELD(node,u8*,0x18)=0;
-M2C_FIELD(node,s32*,0x1c)=0;
-M2C_FIELD(node,s32*,0x20)=lbl_804E71A8[0];
-M2C_FIELD(node,u8*,0x24)=0;
-M2C_FIELD(node,s32*,0x28)=0;
+node->f0=lbl_80422AD8;
+node->f18=0;
+node->f1C=0;
+node->f20=lbl_804E71A8[0];
+node->f24=0;
+node->f28=0;
 ((VNode*)node)->v01();
-M2C_FIELD(node,u8**,0)=lbl_80422920;
-M2C_FIELD(node,s32*,0x2c)=0;
+node->f0=lbl_80422920;
+node->f2C=0;
 }
 static inline void HBMBindNode(void *node,void *obj) { ((VNode*)node)->v22((u8*)obj); }
 static inline void HBMEnableNode(void *node) { ((VNode*)node)->v18(1); }
@@ -109,11 +115,11 @@ struct VHolder {
 
 #pragma cplusplus off
 
-void *fn_80324FA0(void *arg0) {
+void *fn_80324FA0(Obj80423D50 *arg0) {
     M2C_UNK fn_8032A2D0();
 
     fn_8032A2D0();
-    M2C_FIELD(arg0, u8 **, 0) = ((u8 *)lbl_80423D50);
+    arg0->f0 = ((u8 *)lbl_80423D50);
     return arg0;
 }
 

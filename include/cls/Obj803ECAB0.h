@@ -1,0 +1,18 @@
+#ifndef CLS_OBJ803ECAB0_H
+#define CLS_OBJ803ECAB0_H
+#include "cls/Obj803DF4E0.h"
+/* Obj803ECAB0: vtable lbl_803ECAB0 (auto/text_800C3114.c); ctor/dtor fn_800C3480; base Obj803DF4E0 */
+#define Obj803ECAB0_MEMBERS \
+    Obj803DF4E0_MEMBERS \
+    u8 f80; \
+    u8 p81[0x1F]; \
+    u8 fA0; \
+    u8 pA1[0x1F]; \
+    void *fC0; \
+    void *fC4; \
+    s32 fC8; \
+    s32 fCC; \
+    s32 fD0; \
+    s32 fD4;
+typedef struct Obj803ECAB0 { Obj803ECAB0_MEMBERS } Obj803ECAB0;
+#endif

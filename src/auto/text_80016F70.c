@@ -1,5 +1,14 @@
 /* Functions from 0x80016F70 to 0x800171F8, a part of text_800147A0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/S80010514.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S80016F70: first parameter of fn_80016F70 */
+#define S80016F70_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4; \
+    u8 p8[0x8]; \
+    s32 f10;
+typedef struct S80016F70 { S80016F70_MEMBERS } S80016F70;
 
 s32 fn_80010EB0(void);
 
@@ -93,7 +102,7 @@ extern Pad80016F70 *lbl_8043B948[4];
 static inline Pad80016F70 *GetPad80016F70(s32 i) {
     return lbl_8043B948[i];
 }
-s32 fn_80016F70(void *arg0) {
+s32 fn_80016F70(S80016F70 *arg0) {
     void fn_80017C04(void);
     void fn_80017370(void);
     s32 fn_8000F2F4(s32);
@@ -105,8 +114,8 @@ s32 fn_80016F70(void *arg0) {
 
     fn_80017C04();
     fn_80017370();
-    fn_8000F2F4(M2C_FIELD(arg0, s32 *, 4));
-    fn_800171F8(M2C_FIELD(arg0, s32 *, 0x10));
+    fn_8000F2F4(arg0->f4);
+    fn_800171F8(arg0->f10);
     fn_80017BB8();
     fn_8001067C();
     for (i = 0; i < 4; i++) {
@@ -116,7 +125,7 @@ s32 fn_80016F70(void *arg0) {
     return 1;
 }
 
-s32 fn_80017038(void *arg0) {
+s32 fn_80017038(S80010514 *arg0) {
     s32 fn_80017BB0(void);
     s32 fn_800173AC(void *);
     void fn_800173B8(void);
@@ -132,20 +141,20 @@ s32 fn_80017038(void *arg0) {
     s32 temp_r31;
 
     fn_80017BB0();
-    if (fn_80010D1C(M2C_FIELD(arg0, s32 *, 8)) != 0) {
-        fn_8000F1B0(M2C_FIELD(arg0, s32 *, 0x18));
-        if (M2C_FIELD(arg0, s32 *, 0x18) == 0) {
+    if (fn_80010D1C(arg0->f8) != 0) {
+        fn_8000F1B0(arg0->f18);
+        if (arg0->f18 == 0) {
             fn_8000F1C0(0);
         }
         if (fn_800173AC(arg0) != 0 && fn_8038144C(0) != 0) {
             fn_8000EBB0();
             fn_80010EB0();
             fn_8037CF68();
-            if (fn_8000F2F4(M2C_FIELD(arg0, s32 *, 4)) != 0
-                && fn_800116B4(M2C_FIELD(arg0, s32 *, 0xC)) != 0
-                && fn_80011318(M2C_FIELD(arg0, s32 *, 0x14)) != 0
+            if (fn_8000F2F4(arg0->f4) != 0
+                && fn_800116B4(arg0->fC) != 0
+                && fn_80011318(arg0->f14) != 0
                 && fn_80011568(0) != 0
-                && fn_80011434(0) != 0 && (fn_800171F8(M2C_FIELD(arg0, s32 *, 0x10)) != 0) && fn_8001463C() != 0) {
+                && fn_80011434(0) != 0 && (fn_800171F8(arg0->f10) != 0) && fn_8001463C() != 0) {
                 fn_800173B8();
                 fn_80017BB8();
                 fn_80010514(arg0);

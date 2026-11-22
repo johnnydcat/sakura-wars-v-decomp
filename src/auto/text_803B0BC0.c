@@ -1,5 +1,14 @@
 /* Functions from 0x803B0BC0 to 0x803B0DFC, a part of text_803B0BC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj80439FD0.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S_FlagObjReady_803B0BC0: first parameter of FlagObjReady */
+#define S_FlagObjReady_803B0BC0_MEMBERS \
+    u8 p0[0x4]; \
+    u32 f4; \
+    u8 p8[0x24]; \
+    void *f2C;
+typedef struct S_FlagObjReady_803B0BC0 { S_FlagObjReady_803B0BC0_MEMBERS } S_FlagObjReady_803B0BC0;
 
 #pragma cplusplus on
 struct VStreamBase {
@@ -40,9 +49,9 @@ typedef struct {
 } FlagObj;
 
 static inline s32 FlagObjReady(FlagObj *obj) {
-    u32 flags = M2C_FIELD(obj, u32 *, 4);
+    u32 flags = ((S_FlagObjReady_803B0BC0 *)obj)->f4;
 
-    return (flags & 0x80000000) && !(flags & 0x10000000) && (M2C_FIELD(M2C_FIELD(obj, void **, 0x2C), u32 *, 4) & 0x08000000);
+    return (flags & 0x80000000) && !(flags & 0x10000000) && (M2C_FIELD(((S_FlagObjReady_803B0BC0 *)obj)->f2C, u32 *, 4) & 0x08000000);
 }
 void fn_803B1DF0(VStream *, void *);
 void fn_803B1E60(VStream *, void *);
@@ -98,25 +107,25 @@ void *fn_803B0BC0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u32 x;
 
     if (arg1 != 0) {
-        M2C_FIELD(arg0, void **, 0) = (u8 *) arg0 + 0x68;
-        M2C_FIELD(arg0, void **, 0x50) = (u8 *) arg0 + 0x68;
+        ((Obj8043A020 *)arg0)->f0 = (u8 *) arg0 + 0x68;
+        ((Obj8043A020 *)arg0)->f50 = (u8 *) arg0 + 0x68;
         fn_803B1ECC((u8 *) arg0 + 0x68);
     }
     fn_803B00E4(arg0, 0);
     fn_803B1438((u8 *) arg0 + 0x50, 0);
-    M2C_FIELD(arg0, void **, 0x48) = ((u8 *)lbl_8043A020);
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0), void **, 0x10) = ((u8 *)lbl_8043A020) + 0x34;
-    M2C_FIELD(arg0, void **, 0x60) = ((u8 *)lbl_8043A020) + 0x1C;
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32 *, 0x160) = (u8 *) arg0 + 0x68 - M2C_FIELD(arg0, u8 **, 0);
+    ((Obj8043A020 *)arg0)->f48 = ((u8 *)lbl_8043A020);
+    M2C_FIELD(((Obj8043A020 *)arg0)->f0, void **, 0x10) = ((u8 *)lbl_8043A020) + 0x34;
+    ((Obj8043A020 *)arg0)->f60 = ((u8 *)lbl_8043A020) + 0x1C;
+    M2C_FIELD(((Obj8043A020 *)arg0)->f0, s32 *, 0x160) = (u8 *) arg0 + 0x68 - M2C_FIELD(arg0, u8 **, 0);
     x = fn_8037EF34(0x53464457);
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0), u32 *, 0) = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
-    if (fn_803B20BC(M2C_FIELD(arg0, void **, 0), arg2, arg3) == 0) {
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32 *, 0x1C) = 1;
+    M2C_FIELD(((Obj8043A020 *)arg0)->f0, u32 *, 0) = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
+    if (fn_803B20BC(((Obj8043A020 *)arg0)->f0, arg2, arg3) == 0) {
+        M2C_FIELD(((Obj8043A020 *)arg0)->f0, s32 *, 0x1C) = 1;
     }
     return arg0;
 }
 
-void *fn_803B0CB4(void *arg0, s32 arg1) {
+void *fn_803B0CB4(Obj8043A020 *arg0, s32 arg1) {
     void fn_803B27B8(s32);
     void *fn_803B14DC(void *, s32);
     extern void *lbl_8043A020[26];
@@ -124,7 +133,7 @@ void *fn_803B0CB4(void *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, u8 **, 0x48) = ((u8 *)lbl_8043A020);
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0), u8 **, 0x10) = ((u8 *)lbl_8043A020) + 0x34;
+        M2C_FIELD(arg0->f0, u8 **, 0x10) = ((u8 *)lbl_8043A020) + 0x34;
         M2C_FIELD(arg0, u8 **, 0x60) = ((u8 *)lbl_8043A020) + 0x1C;
         base = M2C_FIELD(arg0, s32 *, 0);
         M2C_FIELD(base, s32 *, 0x160) = (s32) arg0 + 0x68 - base;

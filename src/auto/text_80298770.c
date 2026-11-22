@@ -1,5 +1,18 @@
 /* Functions from 0x80298770 to 0x802989B0, a part of text_80297E30.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj804158D0.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S80298930: first parameter of fn_80298930 */
+#define S80298930_MEMBERS \
+    u8 p0[0x18]; \
+    f32 f18; \
+    s8 f1C;
+typedef struct S80298930 { S80298930_MEMBERS } S80298930;
+/* S80298940: first parameter of fn_80298940 */
+#define S80298940_MEMBERS \
+    u8 p0[0x1D]; \
+    s8 f1D;
+typedef struct S80298940 { S80298940_MEMBERS } S80298940;
 
 #pragma cplusplus on
 struct VoiceFilter { virtual void slot0(); virtual void calculate(s32,u16*,f32); };
@@ -82,7 +95,7 @@ M2C_UNK fn_80298770(PlayerParamSetC *self) {
 
 #pragma optimize_for_size on
 
-void *fn_80298840(void *arg0) {
+void *fn_80298840(Obj804158D0 *arg0) {
 M2C_UNK fn_80298770();
 extern u8;
 extern void *lbl_804158D0[];
@@ -91,12 +104,12 @@ extern f32 lbl_8057501C;
 Color6 *p,*end;
 f32 zero,one;
 zero=0.0f;one=1.0f;
-M2C_FIELD(arg0,void**,0)=lbl_804158D0;
+arg0->f0=lbl_804158D0;
 Color6_Init((Color6*)((u8*)arg0+0x50),one,zero);
 p=(Color6*)((u8*)arg0+0x68);end=(Color6*)((u8*)arg0+0xB0);
 if(p<end) for(;p<end;p++) Color6_Init(p,one,zero);
 fn_80298770((s32)arg0+4);
-M2C_FIELD(arg0,s32*,0xB0)=-1;
+arg0->fB0=-1;
 fn_80298770((s32)arg0+4);
 return arg0;
 }
@@ -114,13 +127,13 @@ f32 fn_80298920(s32 arg0, s32 arg1) {
     return M2C_FIELD((arg0 + (arg1 * 4)), f32 *, 0x34);
 }
 
-void fn_80298930(void *arg0, s32 arg1, f32 farg0) {
-    M2C_FIELD(arg0, s8 *, 0x1C) = arg1;
-    M2C_FIELD(arg0, f32 *, 0x18) = farg0;
+void fn_80298930(S80298930 *arg0, s32 arg1, f32 farg0) {
+    arg0->f1C = arg1;
+    arg0->f18 = farg0;
 }
 
-void fn_80298940(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s8 *, 0x1D) = arg1;
+void fn_80298940(S80298940 *arg0, s32 arg1) {
+    arg0->f1D = arg1;
 }
 
 void fn_80298950(s32 arg0, s32 arg1, f32 farg0) {

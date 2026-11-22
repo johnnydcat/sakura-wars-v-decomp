@@ -2,6 +2,7 @@
    (.bss), DvdLockedFileStream::typeInfo, the static thread queue and the initialised flag (.sbss), and the file's
    static initialiser (the former auto/text_802B2E50.c, merged: a static initialiser is the last function of its file). */
 #include "common.h"
+#include "cls/Obj80416020.h"
 
 M2C_UNK lbl_804A65A8[6] = { 0 }; /* sMutex (OSMutex) */
 void *lbl_80570200 = 0;           /* DvdLockedFileStream::typeInfo, = RuntimeTypeInfo(&DvdFileStream::typeInfo) */
@@ -9,7 +10,7 @@ s32 lbl_80570208[2] = { 0 };      /* sThreadQueue (OSThreadQueue) */
 u8 lbl_80570210 = 0;              /* sInitialized */
 extern void *lbl_80416020[26];    /* the vtable, defined after the functions */
 
-void *fn_802B2A70(void *arg0) {
+void *fn_802B2A70(Obj80416020 *arg0) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
     void OSInitThreadQueue(void *);
@@ -20,7 +21,7 @@ void *fn_802B2A70(void *arg0) {
 
     __ct__Q34nw4r2ut13DvdFileStreamFl();
     M2C_FIELD(arg0, void **, 0) = lbl_80416020;
-    M2C_FIELD(arg0, s8 *, 0x6F) = 0;
+    arg0->f6F = 0;
     temp_r31 = OSDisableInterrupts();
     if (lbl_80570210 == 0) {
         OSInitMutex(lbl_804A65A8);
@@ -31,7 +32,7 @@ void *fn_802B2A70(void *arg0) {
     return arg0;
 }
 
-void *fn_802B2B00(void *arg0) {
+void *fn_802B2B00(Obj80416020 *arg0) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
     void OSInitThreadQueue(void *);
@@ -42,7 +43,7 @@ void *fn_802B2B00(void *arg0) {
 
     __ct__Q34nw4r2ut13DvdFileStreamFPC11DVDFileInfob();
     M2C_FIELD(arg0, void **, 0) = lbl_80416020;
-    M2C_FIELD(arg0, s8 *, 0x6F) = 0;
+    arg0->f6F = 0;
     temp_r31 = OSDisableInterrupts();
     if (lbl_80570210 == 0) {
         OSInitMutex(lbl_804A65A8);
@@ -67,10 +68,10 @@ void *fn_802B2B90(void *arg0, s32 arg1) {
 }
 
 #pragma peephole off
-void fn_802B2BF0(void *arg0) {
+void fn_802B2BF0(Obj80416020 *arg0) {
     M2C_UNK Close__Q34nw4r2ut13DvdFileStreamFv();
     Close__Q34nw4r2ut13DvdFileStreamFv();
-    M2C_FIELD(arg0, s8 *, 0x6F) = 0;
+    arg0->f6F = 0;
 }
 s32 fn_802B2C30(void *arg0, s32 arg1, s32 arg2) {
     s32 OSDisableInterrupts();
@@ -141,7 +142,7 @@ check:
     return ret;
 }
 
-void fn_802B2DF0(void *arg0) {
+void fn_802B2DF0(Obj80416020 *arg0) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
     M2C_UNK Cancel__Q34nw4r2ut13DvdFileStreamFv(void *);
@@ -149,7 +150,7 @@ void fn_802B2DF0(void *arg0) {
     s32 temp_r3;
 
     temp_r3 = OSDisableInterrupts();
-    M2C_FIELD(arg0, s8 *, 0x6F) = 1;
+    arg0->f6F = 1;
     OSWakeupThread(lbl_80570208);
     OSRestoreInterrupts(temp_r3);
     Cancel__Q34nw4r2ut13DvdFileStreamFv(arg0);

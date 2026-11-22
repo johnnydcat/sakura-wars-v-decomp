@@ -1,5 +1,11 @@
 /* Functions from 0x8029EFE0 to 0x8029F370, a part of text_8029D120.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S8029F2A0: first parameter of fn_8029F2A0 */
+#define S8029F2A0_MEMBERS \
+    u8 p0[0x4]; \
+    void *f4;
+typedef struct S8029F2A0 { S8029F2A0_MEMBERS } S8029F2A0;
 
 extern s8 lbl_80570188;
 
@@ -211,10 +217,10 @@ void fn_8029F230(SeqReader *arg0, SeqHeader *arg1) {
     }
 }
 
-void *fn_8029F2A0(void *arg0) {
+void *fn_8029F2A0(S8029F2A0 *arg0) {
     void *p;
 
-    p = M2C_FIELD(arg0, void **, 4);
+    p = arg0->f4;
     return (void *) (M2C_FIELD(p, s32 *, 8) + (s32) p);
 }
 

@@ -1,0 +1,52 @@
+#ifndef CLS_OBJ804050C8_H
+#define CLS_OBJ804050C8_H
+#include "cls/Obj803DFE00.h"
+/* Obj804050C8: vtable lbl_804050C8 (auto/text_8018507C.c); ctor/dtor fn_8018507C; alloc size 0xF4; base Obj803DFE00 */
+#define Obj804050C8_MEMBERS \
+    Obj803DFE00_MEMBERS \
+    void *f34; \
+    u8 p38[0x10]; \
+    void *f48; \
+    s32 f4C; \
+    u32 f50; \
+    s32 *f54; \
+    u32 *f58; \
+    u32 f5C; \
+    s32 f60; \
+    s32 f64; \
+    s32 f68; \
+    void *f6C; \
+    f32 f70; \
+    f32 f74; \
+    f32 f78; \
+    f32 f7C; \
+    u32 f80; \
+    void * *f84; \
+    s32 f88; \
+    s32 f8C; \
+    s32 f90; \
+    s32 f94; \
+    u8 p98[0x8]; \
+    s32 fA0; \
+    u32 fA4; \
+    void *fA8; \
+    u8 pAC[0x4]; \
+    u32 fB0; \
+    void *fB4; \
+    s32 fB8; \
+    f32 fBC; \
+    f32 fC0; \
+    s32 fC4; \
+    s32 fC8; \
+    s32 fCC; \
+    u32 fD0; \
+    void * *fD4; \
+    void *fD8; \
+    u32 fDC; \
+    void * *fE0; \
+    void *fE4; \
+    s32 fE8; \
+    u32 fEC; \
+    void * *fF0;
+typedef struct Obj804050C8 { Obj804050C8_MEMBERS } Obj804050C8;
+#endif

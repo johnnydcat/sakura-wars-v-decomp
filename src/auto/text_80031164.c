@@ -1,5 +1,22 @@
 /* Functions from 0x80031164 to 0x800316E0, a part of text_80031164.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S_SetColorRaw_800312B0_80031164: first parameter of SetColorRaw_800312B0 */
+#define S_SetColorRaw_800312B0_80031164_MEMBERS \
+    u8 p0[0x30]; \
+    f32 f30; \
+    f32 f34; \
+    f32 f38; \
+    f32 f3C;
+typedef struct S_SetColorRaw_800312B0_80031164 { S_SetColorRaw_800312B0_80031164_MEMBERS } S_SetColorRaw_800312B0_80031164;
+/* Obj803E5860: vtable lbl_803E5860 (auto/text_80031164.c); ctor/dtor fn_80031164; alloc size 0x40 */
+#define Obj803E5860_MEMBERS \
+    u32 f0; \
+    void *f4; \
+    u8 p8[0x20]; \
+    s32 f28; \
+    void *f2C;
+typedef struct Obj803E5860 { Obj803E5860_MEMBERS } Obj803E5860;
 extern void *lbl_803E5860[16];
 
 extern s32 lbl_805709A0;
@@ -28,11 +45,11 @@ extern "C" const PmfFn_8006063C lbl_803B7BB8[];
 typedef void *Ret80022978;
 Ret80022978 fn_80022978();
 
-static inline void SetColorRaw_800312B0(void *p, f32 x, f32 y, f32 z, f32 w) {
-M2C_FIELD(p,f32*,0x3C)=w;
-M2C_FIELD(p,f32*,0x30)=x;
-M2C_FIELD(p,f32*,0x34)=y;
-M2C_FIELD(p,f32*,0x38)=z;
+static inline void SetColorRaw_800312B0(S_SetColorRaw_800312B0_80031164 *p, f32 x, f32 y, f32 z, f32 w) {
+p->f3C=w;
+p->f30=x;
+p->f34=y;
+p->f38=z;
 }
 
 static inline u32 SwapU32_80048E44(u32 x) {
@@ -99,11 +116,11 @@ M2C_UNK fn_80022E7C(void *arg0, f32 *arg1, s32 arg2, const f32 *arg3, f32 *arg4)
 
 void fn_800233D8(void);
 
-M2C_UNK fn_80031164(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+M2C_UNK fn_80031164(Obj803E5860 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *fn_80022978();
 
     fn_80022978(arg0);
-    M2C_FIELD(arg0, void **, 4) = lbl_803E5860;
+    arg0->f4 = lbl_803E5860;
     return (M2C_UNK) arg0;
 }
 
@@ -121,7 +138,7 @@ void *fn_800311A0(void *arg0, s32 arg1) {
 }
 
 void fn_800311F8(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    M2C_UNK fn_80031164(void *, void *, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80031164(Obj803E5860 *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
 
     ptr = (void *) fn_8001BB14(0x40);
@@ -138,11 +155,11 @@ void fn_80031260(s32 *arg0) {
     *arg0 |= 0x10000000;
 }
 
-void fn_80031270(void *arg0) {
+void fn_80031270(Obj803E5860 *arg0) {
     M2C_UNK fn_80022D84(void *);
 
     if (fn_80022D84(arg0) == 0) {
-        M2C_FIELD(arg0, u32 *, 0) &= 0xEFFFFFFF;
+        arg0->f0 &= 0xEFFFFFFF;
     }
 }
 
@@ -157,7 +174,7 @@ if(owner) {
 void *track; f32 t,previous; s32 found; s32 i;
 fn_8039E528(pos,arg1);
 t=fn_80377728(pos,(u8*)owner+0xC0);
-track=M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,8);
+track=M2C_FIELD(((Obj803E5860 *)arg0)->f2C,void**,8);
 previous=0.0f; found=0;
 for(i=0;i<SwapU32_80048E44(M2C_FIELD(track,u32*,0));i++) {
 f32 *p=M2C_FIELD(M2C_FIELD(track,void***,4)[i],f32**,4);
@@ -184,22 +201,22 @@ SetColorRaw_800312B0(arg0,SwapF32Pair_8005F35C(p+1),SwapF32Pair_8005F35C(p+2),Sw
 }
 }
 
-void fn_80031624(void *arg0) {
+void fn_80031624(Obj803E5860 *arg0) {
     M2C_UNK fn_80022E7C();
     u32 raw2;
     u32 raw;
     void *obj;
 
     if (M2C_FIELD(arg0, s32 *, 0) & 0x10000000) {
-        obj = M2C_FIELD(arg0, void **, 0x2C);
+        obj = arg0->f2C;
         raw = M2C_FIELD(obj, u32 *, 0x0);
         if ((s32) (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 0) {
             raw2 = M2C_FIELD(obj, u32 *, 0x4);
-            fn_80022E7C(arg0, M2C_FIELD(arg0, s32 *, 0x28), ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), (u8 *) arg0 + 0x30, 0);
+            fn_80022E7C(arg0, arg0->f28, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), (u8 *) arg0 + 0x30, 0);
             M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), u16 *, 0x58) |= 2;
         } else {
             raw2 = M2C_FIELD(obj, u32 *, 0x4);
-            fn_80022E7C(arg0, M2C_FIELD(arg0, s32 *, 0x28) + 0x10, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), (u8 *) arg0 + 0x30, 0);
+            fn_80022E7C(arg0, arg0->f28 + 0x10, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), (u8 *) arg0 + 0x30, 0);
         }
     }
 }

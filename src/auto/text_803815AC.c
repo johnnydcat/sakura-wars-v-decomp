@@ -1,5 +1,6 @@
 /* Functions from 0x803815AC to 0x80381C84, a part of text_803815AC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj804395E4.h"
 
 M2C_UNK fn_80379EB8(void *, ...);
 
@@ -94,24 +95,24 @@ void fn_803815AC(void) {
     lbl_80570AA0 = 2;
 }
 
-void *fn_803815B8(void *arg0) {
+void *fn_803815B8(Obj804396D0 *arg0) {
     void *fn_8037A490();
     extern void * lbl_804396D0[];
 
     fn_8037A490(arg0);
-    M2C_FIELD(arg0, void **, 0x10) = lbl_804396D0;
-    M2C_FIELD(arg0, s32 *, 0xC0) = -1;
+    arg0->f10 = lbl_804396D0;
+    arg0->fC0 = -1;
     return arg0;
 }
 
-void *fn_803815FC(void *arg0, s32 arg1) {
+void *fn_803815FC(Obj804396D0 *arg0, s32 arg1) {
     M2C_UNK fn_8037A5AC(void *, s32);
     M2C_UNK fn_8000D810(void *);
     s32 fn_80381668();
     extern void * lbl_804396D0[];
 
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, void **, 0x10) = lbl_804396D0;
+        arg0->f10 = lbl_804396D0;
         fn_80381668(arg0, lbl_804396D0);
         fn_8037A5AC(arg0, 0);
         if (arg1 > 0) {
@@ -121,43 +122,43 @@ void *fn_803815FC(void *arg0, s32 arg1) {
     return arg0;
 }
 
-s32 fn_80381668(void *arg0);
+s32 fn_80381668(Obj804396D0 *arg0);
 
-s32 fn_80381668(void *arg0) {
+s32 fn_80381668(Obj804396D0 *arg0) {
     s32 DVDClose(void *);
     M2C_UNK fn_80379EB8(void *, ...);
     extern const u8 lbl_803DA8A8[];
 
-    if (M2C_FIELD(arg0, s32 *, 0xB8) != 0 && M2C_FIELD(arg0, s32 *, 0x2C) == 2) {
+    if (arg0->fB8 != 0 && M2C_FIELD(arg0, s32 *, 0x2C) == 2) {
         if (DVDClose((u8 *)arg0 + 0x84) == 0) {
             fn_80379EB8((u8 *)lbl_803DA8A8);
             return 0;
         }
-        M2C_FIELD(arg0, s32 *, 0xB8) = 0;
+        arg0->fB8 = 0;
         M2C_FIELD(arg0, s16 *, 0x16) = 0;
         return 1;
     }
     return 0;
 }
 
-s32 fn_803816E8(void *arg0) {
+s32 fn_803816E8(Obj804396D0 *arg0) {
     s32 fn_8037AA3C(void *, s32);
     M2C_UNK fn_80379D08(void *, ...);
     s32 DVDOpen(s32, void *);
     extern const u8 lbl_803DA8A8[];
 
-    switch (M2C_FIELD(arg0, s32 *, 0x38)) {
+    switch (arg0->f38) {
     default:
         return fn_8037AA3C(arg0, 1);
     case 0:
-        if (M2C_FIELD(arg0, s32 *, 0xB8) != 0) {
+        if (arg0->fB8 != 0) {
             return 1;
         }
-        M2C_FIELD(arg0, s32 *, 0x38)++;
+        arg0->f38++;
     case 1:
-        fn_80379D08((u8 *)lbl_803DA8A8 + 0x12, M2C_FIELD(arg0, s32 *, 0x20));
-        if (DVDOpen(M2C_FIELD(arg0, s32 *, 0x20), (u8 *)arg0 + 0x84) == 0) {
-            fn_80379D08((u8 *)lbl_803DA8A8 + 0x22, M2C_FIELD(arg0, s32 *, 0x20));
+        fn_80379D08((u8 *)lbl_803DA8A8 + 0x12, arg0->f20);
+        if (DVDOpen(arg0->f20, (u8 *)arg0 + 0x84) == 0) {
+            fn_80379D08((u8 *)lbl_803DA8A8 + 0x22, arg0->f20);
             return fn_8037AA3C(arg0, 0xA);
         }
         M2C_FIELD(arg0, s16 *, 0x16) = 1;
@@ -169,30 +170,30 @@ s32 fn_803817AC(void) {
     return 0;
 }
 
-s32 fn_803817B4(void *arg0) {
+s32 fn_803817B4(Obj804396D0 *arg0) {
     M2C_UNK fn_80379D08(void *, ...);
     extern const u8 lbl_803DA8A8[];
     s32 stage;
     s32 size;
 
-    stage = M2C_FIELD(arg0, s32 *, 0x38);
+    stage = arg0->f38;
     switch (stage) {
     default:
         return fn_8037AA3C(arg0, 1);
     case 0:
-        if (M2C_FIELD(arg0, s32 *, 0x28) >= 0) {
+        if (arg0->f28 >= 0) {
             return 1;
         }
-        M2C_FIELD(arg0, s32 *, 0x38) = stage + 1;
+        arg0->f38 = stage + 1;
     case 1:
-        size = M2C_FIELD(arg0, s32 *, 0xB8);
-        M2C_FIELD(arg0, s32 *, 0x28) = size;
+        size = arg0->fB8;
+        arg0->f28 = size;
         if (size < 0) {
             return fn_8037AA3C(arg0, 0xB);
         }
-        stage = M2C_FIELD(arg0, s32 *, 0x38);
-        M2C_FIELD(arg0, s32 *, 0x38) = stage + 1;
-        fn_80379D08((u8 *)lbl_803DA8A8 + 0x42, M2C_FIELD(arg0, s32 *, 0x20), size, (u8 *)lbl_803DA8A8, stage);
+        stage = arg0->f38;
+        arg0->f38 = stage + 1;
+        fn_80379D08((u8 *)lbl_803DA8A8 + 0x42, arg0->f20, size, (u8 *)lbl_803DA8A8, stage);
         return 1;
     }
 }
@@ -201,7 +202,7 @@ s32 fn_80381850(void) {
     return 0;
 }
 
-s32 fn_80381858(void *arg0) {
+s32 fn_80381858(Obj804396D0 *arg0) {
     extern s32 lbl_80570AA0;
     extern const u8 lbl_803DA8A8[];
     s32 fn_8037AA3C(void *, s32);
@@ -209,7 +210,7 @@ s32 fn_80381858(void *arg0) {
     M2C_UNK DVDReadAsyncPrio(void *, s32, s32, s32, void *, s32);
     void fn_803815AC();
 
-    switch (M2C_FIELD(arg0, s32 *, 0x38)) {
+    switch (arg0->f38) {
     default:
         return fn_8037AA3C(arg0, 1);
     case 0:
@@ -217,15 +218,15 @@ s32 fn_80381858(void *arg0) {
             return 0;
         }
         lbl_80570AA0 = 1;
-        DVDReadAsyncPrio((u8 *)arg0 + 0x84, M2C_FIELD(arg0, s32 *, 0x4C), (M2C_FIELD(arg0, s32 *, 0x54) + 0x1F) & ~0x1F, 0, fn_803815AC, 2);
-        M2C_FIELD(arg0, s32 *, 0x38)++;
+        DVDReadAsyncPrio((u8 *)arg0 + 0x84, arg0->f4C, (arg0->f54 + 0x1F) & ~0x1F, 0, fn_803815AC, 2);
+        arg0->f38++;
     case 1:
         if (lbl_80570AA0 != 2) {
             return 0;
         }
-        fn_80379D08((u8 *)lbl_803DA8A8 + 0x59, M2C_FIELD(arg0, s32 *, 0x20), M2C_FIELD(arg0, s32 *, 0x54));
+        fn_80379D08((u8 *)lbl_803DA8A8 + 0x59, arg0->f20, arg0->f54);
         lbl_80570AA0 = 0;
-        M2C_FIELD(arg0, s32 *, 0x38)++;
+        arg0->f38++;
         return 1;
     }
 }

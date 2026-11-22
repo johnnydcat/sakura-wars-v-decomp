@@ -1,5 +1,21 @@
 /* Functions from 0x801475F8 to 0x8014796C, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj803DF4E0.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S_SelValue8013AC4C_801475F8: first parameter of SelValue8013AC4C */
+#define S_SelValue8013AC4C_801475F8_MEMBERS \
+    u8 p0[0x21C]; \
+    void *f21C;
+typedef struct S_SelValue8013AC4C_801475F8 { S_SelValue8013AC4C_801475F8_MEMBERS } S_SelValue8013AC4C_801475F8;
+/* S80147848: first parameter of fn_80147848 */
+#define S80147848_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4;
+typedef struct S80147848 { S80147848_MEMBERS } S80147848;
+/* Obj804013E8: vtable lbl_804013E8 (auto/text_801475F8.c); ctor/dtor fn_801475F8, fn_801476A0; alloc size 0x30; base Obj803DF4E0 */
+#define Obj804013E8_MEMBERS \
+    Obj803DF4E0_MEMBERS
+typedef struct Obj804013E8 { Obj804013E8_MEMBERS } Obj804013E8;
 
 extern void *lbl_804013E8[];
 M2C_UNK fn_801C19C8(void *, s32);
@@ -60,14 +76,14 @@ f32 fn_800B4758(s32);
 M2C_UNK fn_801CE010(void *, void *);
 M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
 }
-static inline s32 SelValue8013AC4C(void *owner, s32 id, s32 variant) {
+static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_801475F8 *owner, s32 id, s32 variant) {
     void *entry;
     u32 index;
     void *table;
 
-    if (M2C_FIELD(owner, void **, 0x21C) == NULL) return 0;
+    if (owner->f21C == NULL) return 0;
     index = fn_801B2D10(owner, id);
-    table = M2C_FIELD(owner, void **, 0x21C);
+    table = owner->f21C;
     if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) entry = NULL;
     else entry = (u8 *)M2C_FIELD(table, void **, 0x1C) + index * 12;
     if (entry == NULL) return 0;
@@ -104,7 +120,7 @@ extern "C" void fn_8013AC4C(void *arg0);
 
 #pragma cplusplus off
 
-void *fn_801475F8(void *arg0, s32 arg1) {
+void *fn_801475F8(Obj804013E8 *arg0, s32 arg1) {
     M2C_UNK fn_8019A248(s32, s32);
     extern u8 lbl_803DF4E0[];
     
@@ -112,19 +128,19 @@ void *fn_801475F8(void *arg0, s32 arg1) {
 
     M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DF4E0;
     var_r6 = arg1;
-    M2C_FIELD(arg0, s32 *, 0) = 0x45534142;
+    arg0->f0 = 0x45534142;
     M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    arg0->f8 = 0;
+    arg0->fC = 0;
     if (arg1 != 0) {
         var_r6 = arg1 + 0x34;
     }
     fn_8019A248((s32) arg0 + 0x14, var_r6);
     M2C_FIELD(arg0, u8 **, 0x10) = ((u8 *)lbl_804013E8);
     M2C_FIELD(arg0, u8 **, 0x14) = ((u8 *)lbl_804013E8) + 0xC;
-    M2C_FIELD(arg0, s32 *, 0) = 0x4D414E53;
+    arg0->f0 = 0x4D414E53;
     M2C_FIELD(arg0, s32 *, 0x2C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x28) = arg1;
+    arg0->f28 = arg1;
     return arg0;
 }
 
@@ -142,7 +158,7 @@ M2C_UNK fn_801476A0(s32 arg0, s32 arg1) {
         fn_8019A2F0((void *) (arg0 + 0x14), 0);
         if (arg0 != 0) {
             M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DF4E0;
-            M2C_FIELD(arg0, s32 *, 0) = 0x44414544;
+            ((Obj804013E8 *)arg0)->f0 = 0x44414544;
         }
         if (arg1 > 0) {
             fn_8000D810((void *) arg0);
@@ -152,11 +168,11 @@ M2C_UNK fn_801476A0(s32 arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_80147734(void *arg0) {
+extern "C" void fn_80147734(Obj804013E8 *arg0) {
     ListTask *task;
     ListTask *next;
 
-    if ((M2C_FIELD(arg0, u32 *, 4) & 0x10000000) == 0) {
+    if ((arg0->f4 & 0x10000000) == 0) {
         return;
     } else {
         while ((task = M2C_FIELD(arg0, ListTask **, 0x2C)) != NULL) {
@@ -168,22 +184,22 @@ extern "C" void fn_80147734(void *arg0) {
             next = M2C_FIELD(task, ListTask **, 0x28);
             if (task != NULL) {
                 delete task;
-                M2C_FIELD(arg0, void **, 0x2C) = NULL;
+                arg0->f2C = NULL;
             }
             M2C_FIELD(arg0, ListTask **, 0x2C) = next;
         }
         if (task == NULL) {
-            M2C_FIELD(arg0, u32 *, 4) |= 0x08000000;
+            arg0->f4 |= 0x08000000;
         }
     }
 }
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_801477F0(void *arg0) {
+extern "C" void fn_801477F0(Obj804013E8 *arg0) {
     ListTask *task;
 
-    if (M2C_FIELD(arg0, u32 *, 4) & 0x10000000) {
+    if (arg0->f4 & 0x10000000) {
         task = M2C_FIELD(arg0, ListTask **, 0x2C);
         if (task != NULL) {
             task->v07();
@@ -191,10 +207,10 @@ extern "C" void fn_801477F0(void *arg0) {
     }
 }
 
-extern "C" void fn_8014781C(void *arg0) {
+extern "C" void fn_8014781C(Obj804013E8 *arg0) {
     ListTask *task;
 
-    if (M2C_FIELD(arg0, u32 *, 4) & 0x10000000) {
+    if (arg0->f4 & 0x10000000) {
         task = M2C_FIELD(arg0, ListTask **, 0x2C);
         if (task != NULL) {
             task->v08();
@@ -204,10 +220,10 @@ extern "C" void fn_8014781C(void *arg0) {
 
 #pragma cplusplus reset
 
-void fn_80147848(void *arg0) {
+void fn_80147848(S80147848 *arg0) {
     void fn_80147880(void *);
     fn_80147880(arg0);
-    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xF7FFFFFF);
+    arg0->f4 = (s32) (arg0->f4 & 0xF7FFFFFF);
 }
 
 #pragma cplusplus on
@@ -223,11 +239,11 @@ extern "C" void fn_80147880(void *arg0) {
         }
         node = next;
     }
-    M2C_FIELD(arg0, void **, 0x2C) = NULL;
+    ((Obj804013E8 *)arg0)->f2C = NULL;
 }
 #pragma cplusplus reset
 
-void *fn_801478F4(void *arg0, s32 arg1) {
+void *fn_801478F4(Obj804013E8 *arg0, s32 arg1) {
     void *fn_801C7EB0(s32, s32, void *);
     void *p = M2C_FIELD(arg0, void **, 0x28);
     void *node;
@@ -238,9 +254,9 @@ void *fn_801478F4(void *arg0, s32 arg1) {
     if (node == NULL) {
         return NULL;
     }
-    cur = M2C_FIELD(arg0, void **, 0x2C);
+    cur = arg0->f2C;
     if (cur == NULL) {
-        M2C_FIELD(arg0, void **, 0x2C) = node;
+        arg0->f2C = node;
         return node;
     }
     while ((next = M2C_FIELD(cur, void **, 0x28)) != NULL) {

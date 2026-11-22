@@ -1,5 +1,15 @@
 /* Functions from 0x8004FE04 to 0x800500B0, a part of text_8004F900.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* Obj803E67F8: vtable lbl_803E67F8 (auto/text_8004FE04.c); ctor/dtor fn_8004FE04; alloc size 0x30 */
+#define Obj803E67F8_MEMBERS \
+    u8 p0[0x4]; \
+    void *f4; \
+    u8 p8[0xC]; \
+    s32 f14; \
+    u8 p18[0x14]; \
+    void *f2C;
+typedef struct Obj803E67F8 { Obj803E67F8_MEMBERS } Obj803E67F8;
 extern void *lbl_803E67F8[16];
 
 void fn_803A1100(s32,s32);
@@ -99,12 +109,12 @@ void fn_80022D80(void);
 
 void fn_800233D8(void);
 
-void *fn_8004FE04(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+void *fn_8004FE04(Obj803E67F8 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *fn_80022978();
 
     fn_80022978(arg0);
-    M2C_FIELD(arg0, void **, 4) = lbl_803E67F8;
-    M2C_FIELD(arg0, s32 *, 0x14) = (s32) (M2C_FIELD(arg0, s32 *, 0x14) | 0x40);
+    arg0->f4 = lbl_803E67F8;
+    arg0->f14 = (s32) (arg0->f14 | 0x40);
     return arg0;
 }
 
@@ -122,7 +132,7 @@ void *fn_8004FE4C(void *arg0, s32 arg1) {
 }
 
 void fn_8004FEA4(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    void *fn_8004FE04(void *, void *, M2C_UNK, M2C_UNK);
+    void *fn_8004FE04(Obj803E67F8 *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
 
     ptr = (void *) fn_8001BB14(0x30);
@@ -135,7 +145,7 @@ s32 fn_8004FF04(void) {
     return 0x26E;
 }
 
-void fn_8004FF0C(void *arg0, void *arg1) {
+void fn_8004FF0C(Obj803E67F8 *arg0, void *arg1) {
 M2C_UNK fn_80369B88(s32,f32 *);
 M2C_UNK fn_80369C2C(s32,f32 *);
 s32 fn_80369D44(void *);
@@ -147,7 +157,7 @@ f32 vec[4],pos[4];
 void *data,*mgr,*obj;
 s32 id;
 f32 scale;
-data=M2C_FIELD(arg0,void **,0x2C);mgr=(void *)lbl_805709A0;
+data=arg0->f2C;mgr=(void *)lbl_805709A0;
 switch((s32)SwapU32_80048E44(M2C_FIELD(data,u32*,4))){
 case 0:
 fn_8039E528(vec,arg1);fn_803A1100((s32)vec,(s32)vec);break;
@@ -167,7 +177,7 @@ default:return;
 }
 fn_803A1100((s32)vec,(s32)vec);break;
 }
-scale=SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32*,0));
+scale=SwapF32p_8004747C(&M2C_FIELD(arg0->f2C,f32*,0));
 vec[0]*=scale;vec[1]*=scale;vec[2]*=scale;
 fn_803A1010((u8 *)mgr+0x2C,vec);
 }

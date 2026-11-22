@@ -3,6 +3,33 @@
    float pool (0.0f, 10.0f, 20.0f at 0x805756D8) holds fn_803698A0's constants and those of fn_80369C7C..fn_80369D1C;
    the next file repeats 0.0f (0x805756E8) and starts its .data with the vtable of the class at 0x8036A04C. */
 #include "common.h"
+#include "cls/Obj80438A40.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S80369938: first parameter of fn_80369938 */
+#define S80369938_MEMBERS \
+    u8 p0[0x4]; \
+    u32 f4;
+typedef struct S80369938 { S80369938_MEMBERS } S80369938;
+/* S803699FC: first parameter of fn_803699FC */
+#define S803699FC_MEMBERS \
+    u8 p0[0x4]; \
+    u32 f4;
+typedef struct S803699FC { S803699FC_MEMBERS } S803699FC;
+/* S80369A9C: first parameter of fn_80369A9C */
+#define S80369A9C_MEMBERS \
+    u8 p0[0x4]; \
+    u32 f4;
+typedef struct S80369A9C { S80369A9C_MEMBERS } S80369A9C;
+/* S80369D44: first parameter of fn_80369D44 */
+#define S80369D44_MEMBERS \
+    u8 p0[0x94]; \
+    s32 f94;
+typedef struct S80369D44 { S80369D44_MEMBERS } S80369D44;
+/* S80369E98: first parameter of fn_80369E98 */
+#define S80369E98_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4;
+typedef struct S80369E98 { S80369E98_MEMBERS } S80369E98;
 typedef struct { f32 unk0[3]; u8 unkC[0x24]; f32 unk30[4]; u8 unk40[0x10]; } Params8D78;
 typedef struct { u8 unk0[0x30]; f32 unk30[4]; u8 unk40[0x10]; } Params8E18;
 /* The file's .rodata from 0x803D8D38: three colours (the game reaches them from one base, so they are separate
@@ -73,15 +100,15 @@ extern "C" { static inline void CallV2Sub68b10(void *p) { ((V2Derived68 *) p)->b
 
 void fn_80369670(void);
 
-void fn_803698A0(void *arg0, u8 *arg1) {
+void fn_803698A0(Obj80438C20 *arg0, u8 *arg1) {
 M2C_UNK fn_80387F80(void *); void fn_80369D3C(void *,s32); void fn_80369BD8(void *,const void *); void fn_80369B04(s32,s32); void fn_80369B1C(s32,s32); M2C_UNK fn_80369C7C(void *,f32,f32);
 extern const f32 lbl_805756DC; extern const f32 lbl_805756E0;
-M2C_FIELD(arg0,s32 *,0)=0x54494C48;M2C_FIELD(arg0,u32 *,4)&=~0x20000000;
+arg0->f0=0x54494C48;arg0->f4&=~0x20000000;
 fn_80387F80((u8 *)arg0+0x3C);fn_80369D3C(arg0,2);
 fn_80369BD8(arg0,lbl_803D8D38);fn_80369B04((s32)arg0,(s32)lbl_803D8D48);fn_80369B1C((s32)arg0,(s32)lbl_803D8D58);fn_80369C7C(arg0,lbl_805756DC,lbl_805756E0);
 }
 
-void fn_80369938(void *arg0, const f32 *arg1, const f32 *arg2) {
+void fn_80369938(S80369938 *arg0, const f32 *arg1, const f32 *arg2) {
     typedef Params8D78 Params;
     M2C_UNK fn_803880F0(void *);
     M2C_UNK fn_80387F88(void *, void *);
@@ -95,14 +122,14 @@ void fn_80369938(void *arg0, const f32 *arg1, const f32 *arg2) {
     params.unk30[1] = arg2[1];
     params.unk30[2] = arg2[2];
     params.unk30[3] = arg2[3];
-    if (M2C_FIELD(arg0, u32 *, 4) & 0x20000000) {
+    if (arg0->f4 & 0x20000000) {
         fn_803880F0((u8 *) arg0 + 0x3C);
     }
     fn_80387F88((u8 *) arg0 + 0x3C, &params);
     fn_80369D3C(arg0, 2);
 }
 
-void fn_803699FC(void *arg0, const f32 *arg1) {
+void fn_803699FC(S803699FC *arg0, const f32 *arg1) {
     typedef Params8E18 Params;
     M2C_UNK fn_803880F0(void *);
     M2C_UNK fn_80387F88(void *, void *);
@@ -113,20 +140,20 @@ void fn_803699FC(void *arg0, const f32 *arg1) {
     params.unk30[1] = arg1[1];
     params.unk30[2] = arg1[2];
     params.unk30[3] = arg1[3];
-    if (M2C_FIELD(arg0, u32 *, 4) & 0x20000000) {
+    if (arg0->f4 & 0x20000000) {
         fn_803880F0((u8 *) arg0 + 0x3C);
     }
     fn_80387F88((u8 *) arg0 + 0x3C, &params);
     fn_80369D3C(arg0, 0);
 }
 
-s32 fn_80369A9C(void *arg0, void *arg1) {
+s32 fn_80369A9C(S80369A9C *arg0, void *arg1) {
     f32 fn_8036A1C8(void *);
     M2C_UNK fn_80388418(void *, void *);
     s32 result;
 
     result = 0;
-    if ((M2C_FIELD(arg0, u32 *, 4) & 0x20000000) && (M2C_FIELD(arg1, u32 *, 4) & 0x20000000)) {
+    if ((arg0->f4 & 0x20000000) && (M2C_FIELD(arg1, u32 *, 4) & 0x20000000)) {
         fn_8036A1C8(arg1);
         fn_80388418((u8 *) arg0 + 0x3C, (u8 *) arg1 + 0x3C);
         result = 1;
@@ -259,11 +286,11 @@ void fn_80369D34(s32 arg0) {
 
 void fn_80369D3C(void *arg0, s32 arg1);
 void fn_80369D3C(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x94) = arg1;
+    ((Obj80438C20 *)arg0)->f94 = arg1;
 }
 
-s32 fn_80369D44(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x94);
+s32 fn_80369D44(S80369D44 *arg0) {
+    return arg0->f94;
 }
 
 void fn_80369D4C(const u32 *arg0, s32 arg1, u32 arg2) {
@@ -314,8 +341,8 @@ void fn_80369DF8(const u32 *arg0, u32 arg1) {
     }
 }
 
-void fn_80369E98(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
+void fn_80369E98(S80369E98 *arg0, s32 arg1) {
+    arg0->f4 = arg1;
 }
 
 void fn_80369EA0(void *arg0, s32 arg1, void *arg2) {

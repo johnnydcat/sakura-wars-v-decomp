@@ -1,5 +1,26 @@
 /* Functions from 0x8009AFF8 to 0x8009C45C, a part of text_8009AFF8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S8009B8D8: first parameter of fn_8009B8D8, fn_8009BC78, fn_8009BD7C */
+#define S8009B8D8_MEMBERS \
+    u8 p0[0xC]; \
+    void *fC;
+typedef struct S8009B8D8 { S8009B8D8_MEMBERS } S8009B8D8;
+/* S8009BBE4: first parameter of fn_8009BBE4 */
+#define S8009BBE4_MEMBERS \
+    u8 p0[0xC]; \
+    void *fC;
+typedef struct S8009BBE4 { S8009BBE4_MEMBERS } S8009BBE4;
+/* S8009BDB0: first parameter of fn_8009BDB0 */
+#define S8009BDB0_MEMBERS \
+    u8 p0[0xC]; \
+    void *fC;
+typedef struct S8009BDB0 { S8009BDB0_MEMBERS } S8009BDB0;
+/* S8009BE50: first parameter of fn_8009BE50 */
+#define S8009BE50_MEMBERS \
+    u8 p0[0xC]; \
+    void *fC;
+typedef struct S8009BE50 { S8009BE50_MEMBERS } S8009BE50;
 
 typedef struct Entry8009BC { s32 key0, key4; void *obj; u8 padC[8]; struct Entry8009BC *next; } Entry8009BC;
 
@@ -234,7 +255,7 @@ break;
 
 void fn_8009B748(Variant *arg0,void *arg1,s32 arg2,s32 arg3) {
 s32 fn_8009BB84(void*,s32,s32);
-void *fn_8009BD7C(void*,s32,s32);
+void *fn_8009BD7C(S8009B8D8 *,s32,s32);
 void *fn_800A97BC(void*,s32,s32);
 s32 fn_800A8FE0(void*);
 f32 fn_800A904C(void*);
@@ -273,7 +294,7 @@ break;
 }
 
 void fn_8009B8D8(s32 arg0,s32 arg1,s32 arg2,Variant *arg3) {
-s32 fn_8009BB84(void*,s32,s32);void fn_8009BC78(void*,s32,s32);void *fn_8009BD7C(void*,s32,s32);
+s32 fn_8009BB84(void*,s32,s32);void fn_8009BC78(void*,s32,s32);void *fn_8009BD7C(S8009B8D8 *,s32,s32);
 void *fn_8000D760(s32);void fn_800A8E30(void*);void fn_800A8F28(void*,s32);void fn_800A8F64(void*,f32);void fn_800A8FA8(void*,const char*);void fn_800A9850(void*,s32,s32,void*);
 s32 fn_803ACD98(void*,const char*,s32,M2C_UNK);
 u32 a[2],b[2],c[2];s32 integer;f32 real;Entry8009BC *entry,*created;const char *str;void *obj,*result;s32 count,len;
@@ -310,7 +331,7 @@ s32 fn_8009BB84(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-void fn_8009BBE4(void *arg0) {
+void fn_8009BBE4(S8009BBE4 *arg0) {
     void fn_8000D810();
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     void *node;
@@ -318,7 +339,7 @@ void fn_8009BBE4(void *arg0) {
     void *ref;
     s32 count;
 
-    node = M2C_FIELD(arg0, void **, 0xC);
+    node = arg0->fC;
     while (node != NULL) {
         next = M2C_FIELD(node, void **, 0x14);
         if (node != NULL) {
@@ -336,7 +357,7 @@ void fn_8009BBE4(void *arg0) {
         }
         node = next;
     }
-    M2C_FIELD(arg0, void **, 0xC) = NULL;
+    arg0->fC = NULL;
 }
 
 void fn_8009BC78(void *arg0,s32 arg1,s32 arg2);
@@ -359,11 +380,11 @@ p=prev->next;
 }
 }
 
-void * fn_8009BD7C(void *arg0, s32 arg1, s32 arg2);
-void *fn_8009BD7C(void *arg0, s32 arg1, s32 arg2) {
+void * fn_8009BD7C(S8009B8D8 *arg0, s32 arg1, s32 arg2);
+void *fn_8009BD7C(S8009B8D8 *arg0, s32 arg1, s32 arg2) {
     void *p;
 
-    p = M2C_FIELD(arg0, void **, 0xC);
+    p = arg0->fC;
     while (p != NULL) {
         if (M2C_FIELD(p, s32 *, 0) == arg1 && M2C_FIELD(p, s32 *, 4) == arg2) {
             return p;
@@ -373,7 +394,7 @@ void *fn_8009BD7C(void *arg0, s32 arg1, s32 arg2) {
     return NULL;
 }
 
-s32 fn_8009BDB0(void *arg0, s32 *arg1, s32 arg2) {
+s32 fn_8009BDB0(S8009BDB0 *arg0, s32 *arg1, s32 arg2) {
     s32 fn_800A9B78(void *, s32);
     s32 *p;
     s32 i;
@@ -388,7 +409,7 @@ s32 fn_8009BDB0(void *arg0, s32 *arg1, s32 arg2) {
         size += fn_800A9B78(arg0, *p);
         p++;
     }
-    for (node = M2C_FIELD(arg0, void **, 0xC); node != NULL; node = M2C_FIELD(node, void **, 0x14)) {
+    for (node = arg0->fC; node != NULL; node = M2C_FIELD(node, void **, 0x14)) {
         str = M2C_FIELD(node, void **, 8);
         size += 0x10;
         if (str != NULL) {
@@ -401,7 +422,7 @@ s32 fn_8009BDB0(void *arg0, s32 *arg1, s32 arg2) {
     return (size + 0xF) & ~0xF;
 }
 
-s32 fn_8009BE50(void *arg0, const s32 *arg1, s32 arg2, void *arg3, u32 arg4) {
+s32 fn_8009BE50(S8009BE50 *arg0, const s32 *arg1, s32 arg2, void *arg3, u32 arg4) {
     M2C_UNK fn_8000ED4C(const char *, ...);
     s32 fn_800A9A44(void *, s32);
     s32 fn_800A9BEC(void *, s32, void *, u32);
@@ -442,13 +463,13 @@ s32 fn_8009BE50(void *arg0, const s32 *arg1, s32 arg2, void *arg3, u32 arg4) {
     }
     M2C_FIELD(hdr, s32 *, 8) = end - hdr;
     M2C_FIELD(hdr, s32 *, 0xC) = 0;
-    node = M2C_FIELD(arg0, void **, 0xC);
+    node = arg0->fC;
     while (node != NULL) {
         M2C_FIELD(hdr, s32 *, 0xC)++;
         node = M2C_FIELD(node, void **, 0x14);
     }
     q = end + M2C_FIELD(hdr, s32 *, 0xC) * 0x10;
-    node = M2C_FIELD(arg0, void **, 0xC);
+    node = arg0->fC;
     for (k = 0; k < M2C_FIELD(hdr, s32 *, 0xC); k++) {
         M2C_FIELD(end, s32 *, 0) = q - hdr;
         M2C_FIELD(end, s16 *, 4) = M2C_FIELD(node, s32 *, 0);

@@ -1,5 +1,33 @@
 /* Functions from 0x800C015C to 0x800C0510, a part of text_800BC65C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* Obj803EC960: vtable lbl_803EC960 (auto/text_800C015C.c); ctor/dtor fn_800C015C; alloc size 0x94 */
+#define Obj803EC960_MEMBERS \
+    u8 p0[0x10]; \
+    void *f10; \
+    u8 p14[0x20]; \
+    s32 f34; \
+    s32 f38; \
+    f32 f3C; \
+    f32 f40; \
+    f32 f44; \
+    f32 f48; \
+    f32 f4C; \
+    f32 f50; \
+    f32 f54; \
+    f32 f58; \
+    f32 f5C; \
+    f32 f60; \
+    u8 p64[0x10]; \
+    u32 f74; \
+    s32 f78; \
+    s32 f7C; \
+    f32 f80; \
+    f32 f84; \
+    f32 f88; \
+    f32 f8C; \
+    u32 f90;
+typedef struct Obj803EC960 { Obj803EC960_MEMBERS } Obj803EC960;
 extern void *lbl_803EC960[];
 #pragma cplusplus on
 class MenuCFB4C;
@@ -159,11 +187,11 @@ extern "C" u8 lbl_803B9758[];
 #pragma cplusplus off
 M2C_UNK fn_800BF56C(void *arg0);
 
-void *fn_800C015C(void *arg0) {
+void *fn_800C015C(Obj803EC960 *arg0) {
     M2C_UNK fn_800BF080();
 
     fn_800BF080();
-    M2C_FIELD(arg0, void **, 0x10) = lbl_803EC960;
+    arg0->f10 = lbl_803EC960;
     return arg0;
 }
 
@@ -180,10 +208,10 @@ void *fn_800C0198(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_800C01F0(void *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2) {
-    M2C_FIELD(arg0, f32 *, 0x80) = farg0;
-    M2C_FIELD(arg0, f32 *, 0x84) = farg1;
-    M2C_FIELD(arg0, f32 *, 0x88) = farg2;
+void fn_800C01F0(Obj803EC960 *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2) {
+    arg0->f80 = farg0;
+    arg0->f84 = farg1;
+    arg0->f88 = farg2;
     M2C_FIELD(arg0, s32 *, 0x90) = arg1;
 }
 
@@ -192,7 +220,7 @@ void fn_800C0204(void) {
     fn_800BF56C();
 }
 
-void fn_800C0208(void *arg0) {
+void fn_800C0208(Obj803EC960 *arg0) {
 u32 __cvt_fp2unsigned(f32);
 extern M2C_UNK lbl_8043B210[24];
 
@@ -201,40 +229,40 @@ u32 value,delta;
 s32 old;
 s32 alpha;
 f32 time,end;
-state=M2C_FIELD(arg0,s32*,0x38);
+state=arg0->f38;
 switch(state) {
 case 0:
 M2C_FIELD(arg0,s32*,0x74)=0;
-M2C_FIELD(arg0,s32*,0x78)=255;
-M2C_FIELD(arg0,s32*,0x7C)=0;
-M2C_FIELD(arg0,f32*,0x8C)=0.0f;
-M2C_FIELD(arg0,s32*,0x38)=state+1;
+arg0->f78=255;
+arg0->f7C=0;
+arg0->f8C=0.0f;
+arg0->f38=state+1;
 case 1:
-time=M2C_FIELD(arg0,f32*,0x8C)+M2C_FIELD(arg0,f32*,0x60)*((f32)(u32)lbl_8043B210[0]*M2C_FIELD(lbl_8043B210,f32*,0x44));
-M2C_FIELD(arg0,f32*,0x8C)=time;
-if(time<M2C_FIELD(arg0,f32*,0x80)) {
-value=__cvt_fp2unsigned(255.0f*(time/M2C_FIELD(arg0,f32*,0x80)));
-old=M2C_FIELD(arg0,u32*,0x74);
-M2C_FIELD(arg0,s32*,0x78)=255;
+time=arg0->f8C+arg0->f60*((f32)(u32)lbl_8043B210[0]*M2C_FIELD(lbl_8043B210,f32*,0x44));
+arg0->f8C=time;
+if(time<arg0->f80) {
+value=__cvt_fp2unsigned(255.0f*(time/arg0->f80));
+old=arg0->f74;
+arg0->f78=255;
 if(old==255) M2C_FIELD(arg0,u32*,0x7C)=old;
 else {
 delta=value-old; alpha=(delta*255)/(255-old);
 if(alpha>255) alpha=255;
 if(alpha<0) alpha=0;
-M2C_FIELD(arg0,s32*,0x7C)=alpha;
+arg0->f7C=alpha;
 }
-M2C_FIELD(arg0,u32*,0x74)=value;
+arg0->f74=value;
 return;
 }
-end=M2C_FIELD(arg0,f32*,0x80)+M2C_FIELD(arg0,f32*,0x84);
-if(time<end) { M2C_FIELD(arg0,s32*,0x78)=0; M2C_FIELD(arg0,s32*,0x7C)=255; return; }
-end=M2C_FIELD(arg0,f32*,0x88)+end;
-if(time<end) { M2C_FIELD(arg0,s32*,0x78)=0; M2C_FIELD(arg0,u32*,0x7C)=__cvt_fp2unsigned(255.0f*((end-time)/M2C_FIELD(arg0,f32*,0x88))); return; }
+end=arg0->f80+arg0->f84;
+if(time<end) { arg0->f78=0; arg0->f7C=255; return; }
+end=arg0->f88+end;
+if(time<end) { arg0->f78=0; M2C_FIELD(arg0,u32*,0x7C)=__cvt_fp2unsigned(255.0f*((end-time)/arg0->f88)); return; }
 fn_800BF56C(arg0);
 }
 }
 
-void fn_800C0378(void *arg0) {
+void fn_800C0378(Obj803EC960 *arg0) {
 M2C_UNK fn_8036E2B0();
 M2C_UNK fn_8036E3A4();
 s32 fn_8036E4CC(s32,u32);
@@ -244,27 +272,27 @@ void fn_8036E734(void*,s32,s32);
 QuadVertex tex[4];
 ColorVertex plain[4];
 u32 color;
-if (M2C_FIELD(arg0,s32*,0x78)>0 || M2C_FIELD(arg0,s32*,0x7c)>0) {
+if (arg0->f78>0 || arg0->f7C>0) {
 fn_8036E2B0();
-if(M2C_FIELD(arg0,s32*,0x78)>0) {
+if(arg0->f78>0) {
 color=M2C_FIELD(arg0,u32*,0x78)<<24;
-color = (M2C_FIELD(arg0,u32*,0x90)&0xffffff) | (color & 0xff000000);
-fn_8036E4CC(3,1); fn_8036E564(M2C_FIELD(arg0,s32*,0x34));
-QuadVertex_Set(&tex[0],M2C_FIELD(arg0,f32*,0x3c),M2C_FIELD(arg0,f32*,0x40),M2C_FIELD(arg0,f32*,0x4c),M2C_FIELD(arg0,f32*,0x50),M2C_FIELD(arg0,f32*,0x54),color);
-QuadVertex_Set(&tex[1],M2C_FIELD(arg0,f32*,0x3c),M2C_FIELD(arg0,f32*,0x48),M2C_FIELD(arg0,f32*,0x4c),M2C_FIELD(arg0,f32*,0x50),M2C_FIELD(arg0,f32*,0x5c),color);
-QuadVertex_Set(&tex[2],M2C_FIELD(arg0,f32*,0x44),M2C_FIELD(arg0,f32*,0x40),M2C_FIELD(arg0,f32*,0x4c),M2C_FIELD(arg0,f32*,0x58),M2C_FIELD(arg0,f32*,0x54),color);
-QuadVertex_Set(&tex[3],M2C_FIELD(arg0,f32*,0x44),M2C_FIELD(arg0,f32*,0x48),M2C_FIELD(arg0,f32*,0x4c),M2C_FIELD(arg0,f32*,0x58),M2C_FIELD(arg0,f32*,0x5c),color);
+color = (arg0->f90&0xffffff) | (color & 0xff000000);
+fn_8036E4CC(3,1); fn_8036E564(arg0->f34);
+QuadVertex_Set(&tex[0],arg0->f3C,arg0->f40,arg0->f4C,arg0->f50,arg0->f54,color);
+QuadVertex_Set(&tex[1],arg0->f3C,arg0->f48,arg0->f4C,arg0->f50,arg0->f5C,color);
+QuadVertex_Set(&tex[2],arg0->f44,arg0->f40,arg0->f4C,arg0->f58,arg0->f54,color);
+QuadVertex_Set(&tex[3],arg0->f44,arg0->f48,arg0->f4C,arg0->f58,arg0->f5C,color);
 
 fn_8036E6F8((s32)tex,4,4);
 }
-if(M2C_FIELD(arg0,s32*,0x7c)>0) {
+if(arg0->f7C>0) {
 color=M2C_FIELD(arg0,u32*,0x7c)<<24;
-color = (M2C_FIELD(arg0,u32*,0x90)&0xffffff) | (color & 0xff000000);
+color = (arg0->f90&0xffffff) | (color & 0xff000000);
 fn_8036E4CC(4,1);
-ColorVertex_Set(&plain[0],M2C_FIELD(arg0,f32*,0x3c),M2C_FIELD(arg0,f32*,0x40),M2C_FIELD(arg0,f32*,0x4c),color);
-ColorVertex_Set(&plain[1],M2C_FIELD(arg0,f32*,0x3c),M2C_FIELD(arg0,f32*,0x48),M2C_FIELD(arg0,f32*,0x4c),color);
-ColorVertex_Set(&plain[2],M2C_FIELD(arg0,f32*,0x44),M2C_FIELD(arg0,f32*,0x40),M2C_FIELD(arg0,f32*,0x4c),color);
-ColorVertex_Set(&plain[3],M2C_FIELD(arg0,f32*,0x44),M2C_FIELD(arg0,f32*,0x48),M2C_FIELD(arg0,f32*,0x4c),color);
+ColorVertex_Set(&plain[0],arg0->f3C,arg0->f40,arg0->f4C,color);
+ColorVertex_Set(&plain[1],arg0->f3C,arg0->f48,arg0->f4C,color);
+ColorVertex_Set(&plain[2],arg0->f44,arg0->f40,arg0->f4C,color);
+ColorVertex_Set(&plain[3],arg0->f44,arg0->f48,arg0->f4C,color);
 
 fn_8036E734(plain,4,4);
 }

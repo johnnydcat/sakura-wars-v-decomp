@@ -1,5 +1,16 @@
 /* Functions from 0x80102848 to 0x80102CBC, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* Obj803FA5A8: vtable lbl_803FA5A8 (auto/text_80102848.c) */
+#define Obj803FA5A8_MEMBERS \
+    u8 p0[0x4C]; \
+    void *f4C;
+typedef struct Obj803FA5A8 { Obj803FA5A8_MEMBERS } Obj803FA5A8;
+/* Obj803FA608: vtable lbl_803FA608 (auto/text_80102848.c) */
+#define Obj803FA608_MEMBERS \
+    u8 p0[0x4]; \
+    u32 f4;
+typedef struct Obj803FA608 { Obj803FA608_MEMBERS } Obj803FA608;
 
 extern void *lbl_803FA5A8[];
 extern void *lbl_803FA608[];
@@ -14,8 +25,8 @@ void fn_800F0478(s32 arg0);
 s32 fn_800F054C(void);
 s32 fn_800F0554(void);
 void fn_800F0D20(void);
-s32 fn_8010288C(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-void fn_80102964(void *arg0, s32 arg1);
+s32 fn_8010288C(Obj803FA608 *arg0, s32 arg1, s32 arg2, s32 arg3);
+void fn_80102964(Obj803FA5A8 *arg0, s32 arg1);
 s32 fn_80102B4C(void *arg0, s32 arg1);
 M2C_UNK fn_80102BC4(void *arg0, s32 arg1);
 void fn_80102C34(s32 arg0, s32 arg1);
@@ -105,12 +116,12 @@ void *fn_80102848(void *arg0) {
     return arg0;
 }
 
-s32 fn_8010288C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 fn_8010288C(Obj803FA608 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_8001787C(s32);
     void *fn_80102920();
     void *temp_r3;
 
-    if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
+    if (arg0->f4 & 0x40000000) {
         return 0;
     }
     if (arg1 == 0xE) {
@@ -134,7 +145,7 @@ void *fn_80102920(void *arg0) {
 
 #pragma push
 #pragma cplusplus on
-extern "C" void fn_80102964(void *arg0, s32 arg1) {
+extern "C" void fn_80102964(Obj803FA5A8 *arg0, s32 arg1) {
     M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
     extern M2C_UNK lbl_8056FF88;
     extern s32 lbl_8056FFBC;
@@ -152,8 +163,8 @@ extern "C" void fn_80102964(void *arg0, s32 arg1) {
         { void *obj;
         for (u32 i = 0; i < n; ++i) {
             obj = *objs;
-            fn_801AF724(owner, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(obj, s32 *, 0x90), 0, 1, 1.0f, 0.0f, 0.0f);
-            fn_801AF724(owner, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(obj, s32 *, 0x90), 0, 1, 8.0f, 0.0f, 0.0f);
+            fn_801AF724(owner, M2C_FIELD(arg0->f4C, s32 *, 0x90), M2C_FIELD(obj, s32 *, 0x90), 0, 1, 1.0f, 0.0f, 0.0f);
+            fn_801AF724(owner, M2C_FIELD(arg0->f4C, s32 *, 0x90), M2C_FIELD(obj, s32 *, 0x90), 0, 1, 8.0f, 0.0f, 0.0f);
             ++objs;
         }
         }
@@ -162,12 +173,12 @@ extern "C" void fn_80102964(void *arg0, s32 arg1) {
         { u32 i; void *obj;
         for (i = 0; i < n; ++i) {
             obj = *objs;
-            fn_801AF724(owner, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(obj, s32 *, 0x90), 0, 1, 16.0f, 0.0f, 0.0f);
-            fn_801AF724(owner, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(obj, s32 *, 0x90), 0, 1, 23.0f, 0.0f, 0.0f);
-            fn_801AF724(owner, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(obj, s32 *, 0x90), 0, 1, 30.0f, 0.0f, 0.0f);
-            fn_801AF724(owner, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(obj, s32 *, 0x90), 0, 1, 37.0f, 0.0f, 0.0f);
-            fn_801AF724(owner, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(obj, s32 *, 0x90), 0, 1, 44.0f, 0.0f, 0.0f);
-            fn_801AF724(owner, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(obj, s32 *, 0x90), 0, 1, 51.0f, 0.0f, 0.0f);
+            fn_801AF724(owner, M2C_FIELD(arg0->f4C, s32 *, 0x90), M2C_FIELD(obj, s32 *, 0x90), 0, 1, 16.0f, 0.0f, 0.0f);
+            fn_801AF724(owner, M2C_FIELD(arg0->f4C, s32 *, 0x90), M2C_FIELD(obj, s32 *, 0x90), 0, 1, 23.0f, 0.0f, 0.0f);
+            fn_801AF724(owner, M2C_FIELD(arg0->f4C, s32 *, 0x90), M2C_FIELD(obj, s32 *, 0x90), 0, 1, 30.0f, 0.0f, 0.0f);
+            fn_801AF724(owner, M2C_FIELD(arg0->f4C, s32 *, 0x90), M2C_FIELD(obj, s32 *, 0x90), 0, 1, 37.0f, 0.0f, 0.0f);
+            fn_801AF724(owner, M2C_FIELD(arg0->f4C, s32 *, 0x90), M2C_FIELD(obj, s32 *, 0x90), 0, 1, 44.0f, 0.0f, 0.0f);
+            fn_801AF724(owner, M2C_FIELD(arg0->f4C, s32 *, 0x90), M2C_FIELD(obj, s32 *, 0x90), 0, 1, 51.0f, 0.0f, 0.0f);
             ++objs;
         }
         }

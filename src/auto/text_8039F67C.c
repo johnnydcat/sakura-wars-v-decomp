@@ -1,5 +1,6 @@
 /* Functions from 0x8039F67C to 0x8039FE3C, a part of text_8039B950.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/S8039F67C.h"
 
 f32 fn_8039DF20(f32);
 
@@ -9,7 +10,7 @@ M2C_UNK fn_8039E040(f32 *arg0, f32 *arg1, s32 arg2);
 
 s32 fn_8039E0C4(void);
 
-void fn_8039F67C(void *arg0, const void *arg1, s32 arg2) {
+void fn_8039F67C(S8039F67C *arg0, const void *arg1, s32 arg2) {
     f32 fn_8039DF20(f32);
     M2C_UNK fn_8039E040(f32 *, f32 *, s32);
     f32 s;
@@ -24,10 +25,10 @@ void fn_8039F67C(void *arg0, const void *arg1, s32 arg2) {
     z = M2C_FIELD(arg1, f32 *, 8);
     fn_8039E040(&s, &c, arg2 >> 1);
     t = s / fn_8039DF20(x * x + y * y + z * z);
-    M2C_FIELD(arg0, f32 *, 0) = x * t;
-    M2C_FIELD(arg0, f32 *, 4) = y * t;
-    M2C_FIELD(arg0, f32 *, 8) = z * t;
-    M2C_FIELD(arg0, f32 *, 0xC) = c;
+    arg0->f0 = x * t;
+    arg0->f4 = y * t;
+    arg0->f8 = z * t;
+    arg0->fC = c;
 }
 
 void fn_8039F728(f32 *arg0, const f32 *arg1, const f32 *arg2) {

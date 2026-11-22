@@ -1,6 +1,14 @@
 /* MetroTRK Portable/msgbuf.c (file boundaries from the Skyward Sword decomp's TRK_MINNOW_DOLPHIN splits) */
 /* Functions from 0x802267F8 to 0x80227004, a part of text_80224880.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/S80226008.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S80226E84: first parameter of fn_80226E84 */
+#define S80226E84_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4; \
+    s32 f8;
+typedef struct S80226E84 { S80226E84_MEMBERS } S80226E84;
 
 
 
@@ -97,13 +105,13 @@ M2C_UNK fn_80226900(TRKMessageBuffer *arg0, s32 arg1) {
     M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
 
     M2C_FIELD(arg0, s32 *, 0x4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x8) = 0;
+    ((S80226008 *)arg0)->f8 = 0;
     if (arg1 == 0) {
         fn_8022502C((s32 *) ((u8 *) arg0 + 0xC), 0, 0x880);
     }
 }
 
-s32 fn_80226928(void *arg0, u32 arg1) {
+s32 fn_80226928(S80226008 *arg0, u32 arg1) {
     s32 var_r5;
 
     var_r5 = 0;
@@ -111,8 +119,8 @@ s32 fn_80226928(void *arg0, u32 arg1) {
         var_r5 = 0x301;
     } else {
         M2C_FIELD(arg0, u32 *, 8) = arg1;
-        if (arg1 > (u32) M2C_FIELD(arg0, u32 *, 4)) {
-            M2C_FIELD(arg0, u32 *, 4) = arg1;
+        if (arg1 > (u32) arg0->f4) {
+            arg0->f4 = arg1;
         }
     }
     return var_r5;
@@ -331,7 +339,7 @@ s32 fn_80226DA4(TRKBufferBody *buffer, u8 *data) {
     return err;
 }
 
-s32 fn_80226E84(void *arg0, u8 *arg1, s32 arg2) {
+s32 fn_80226E84(S80226E84 *arg0, u8 *arg1, s32 arg2) {
     M2C_UNK fn_80224EF0(void *, const void *, M2C_UNK);
     u32 size;
     s32 err;
@@ -342,17 +350,17 @@ s32 fn_80226E84(void *arg0, u8 *arg1, s32 arg2) {
     i = 0;
     err = 0;
     while (err == 0 && i < arg2) {
-        pos = M2C_FIELD(arg0, s32 *, 8);
+        pos = arg0->f8;
         size = 1;
         err = 0;
-        avail = M2C_FIELD(arg0, s32 *, 4) - pos;
+        avail = arg0->f4 - pos;
         if (avail < 1) {
             err = 0x302;
             size = avail;
         }
         fn_80224EF0(arg1 + i, (u8 *) arg0 + pos + 0xC, size);
         i++;
-        M2C_FIELD(arg0, s32 *, 8) += size;
+        arg0->f8 += size;
     }
     return err;
 }

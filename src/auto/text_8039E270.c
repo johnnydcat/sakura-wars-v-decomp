@@ -1,5 +1,54 @@
 /* Functions from 0x8039E270 to 0x8039EC84, a part of text_8039B950.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/S8039E528.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S801CDD3C: first parameter of fn_8039E544 */
+#define S801CDD3C_MEMBERS \
+    u8 p0[0xC]; \
+    f32 fC; \
+    u8 p10[0xC]; \
+    f32 f1C; \
+    u8 p20[0xC]; \
+    f32 f2C;
+typedef struct S801CDD3C { S801CDD3C_MEMBERS } S801CDD3C;
+/* S8039759C: first parameter of fn_8039EB40 */
+#define S8039759C_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8; \
+    f32 fC; \
+    f32 f10; \
+    f32 f14; \
+    f32 f18; \
+    f32 f1C; \
+    f32 f20; \
+    f32 f24; \
+    f32 f28; \
+    f32 f2C;
+typedef struct S8039759C { S8039759C_MEMBERS } S8039759C;
+/* S8039E290: first parameter of fn_8039E5AC */
+#define S8039E290_MEMBERS \
+    u8 p0[0xC]; \
+    f32 fC; \
+    u8 p10[0xC]; \
+    f32 f1C; \
+    u8 p20[0xC]; \
+    f32 f2C;
+typedef struct S8039E290 { S8039E290_MEMBERS } S8039E290;
+/* S8039E29C: first parameter of fn_8039E560 */
+#define S8039E29C_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8; \
+    u8 pC[0x4]; \
+    f32 f10; \
+    f32 f14; \
+    f32 f18; \
+    u8 p1C[0x4]; \
+    f32 f20; \
+    f32 f24; \
+    f32 f28;
+typedef struct S8039E29C { S8039E29C_MEMBERS } S8039E29C;
 
 extern const s32 lbl_803DB7A0[12];
 
@@ -29,13 +78,13 @@ void fn_8039E28C(void) {
 }
 
 void fn_8039E290(void *arg0) {
-    void fn_8039E5AC(void *, const void *);
+    void fn_8039E5AC(S8039E290 *, const void *);
     
     fn_8039E5AC(arg0, ((s32 *)lbl_803DB7A0));
 }
 
 void fn_8039E29C(void *arg0) {
-    void fn_8039E560(void *, const void *);
+    void fn_8039E560(S8039E29C *, const void *);
     
     fn_8039E560(arg0, ((s32 *)lbl_803DB7A0));
 }
@@ -169,38 +218,38 @@ void fn_8039E508(void *arg0, void *arg1) {
     }
 }
 
-void fn_8039E528(void *arg0, const void *arg1) {
-    M2C_FIELD(arg0, f32 *, 0) = M2C_FIELD(arg1, f32 *, 0xC);
-    M2C_FIELD(arg0, f32 *, 4) = M2C_FIELD(arg1, f32 *, 0x1C);
-    M2C_FIELD(arg0, f32 *, 8) = M2C_FIELD(arg1, f32 *, 0x2C);
+void fn_8039E528(S8039E528 *arg0, const void *arg1) {
+    arg0->f0 = M2C_FIELD(arg1, f32 *, 0xC);
+    arg0->f4 = M2C_FIELD(arg1, f32 *, 0x1C);
+    arg0->f8 = M2C_FIELD(arg1, f32 *, 0x2C);
 }
 
-void fn_8039E544(void *arg0, const void *arg1) {
-    M2C_FIELD(arg0, f32 *, 0xC) = M2C_FIELD(arg1, f32 *, 0);
-    M2C_FIELD(arg0, f32 *, 0x1C) = M2C_FIELD(arg1, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 0x2C) = M2C_FIELD(arg1, f32 *, 8);
+void fn_8039E544(S801CDD3C *arg0, const void *arg1) {
+    arg0->fC = M2C_FIELD(arg1, f32 *, 0);
+    arg0->f1C = M2C_FIELD(arg1, f32 *, 4);
+    arg0->f2C = M2C_FIELD(arg1, f32 *, 8);
 }
 
-void fn_8039E560(void *arg0, const void *arg1);
+void fn_8039E560(S8039E29C *arg0, const void *arg1);
 
-void fn_8039E560(void *arg0, const void *arg1) {
-    M2C_FIELD(arg0, f32 *, 0) = M2C_FIELD(arg1, f32 *, 0);
-    M2C_FIELD(arg0, f32 *, 4) = M2C_FIELD(arg1, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 8) = M2C_FIELD(arg1, f32 *, 8);
-    M2C_FIELD(arg0, f32 *, 0x10) = M2C_FIELD(arg1, f32 *, 0x10);
-    M2C_FIELD(arg0, f32 *, 0x14) = M2C_FIELD(arg1, f32 *, 0x14);
-    M2C_FIELD(arg0, f32 *, 0x18) = M2C_FIELD(arg1, f32 *, 0x18);
-    M2C_FIELD(arg0, f32 *, 0x20) = M2C_FIELD(arg1, f32 *, 0x20);
-    M2C_FIELD(arg0, f32 *, 0x24) = M2C_FIELD(arg1, f32 *, 0x24);
-    M2C_FIELD(arg0, f32 *, 0x28) = M2C_FIELD(arg1, f32 *, 0x28);
+void fn_8039E560(S8039E29C *arg0, const void *arg1) {
+    arg0->f0 = M2C_FIELD(arg1, f32 *, 0);
+    arg0->f4 = M2C_FIELD(arg1, f32 *, 4);
+    arg0->f8 = M2C_FIELD(arg1, f32 *, 8);
+    arg0->f10 = M2C_FIELD(arg1, f32 *, 0x10);
+    arg0->f14 = M2C_FIELD(arg1, f32 *, 0x14);
+    arg0->f18 = M2C_FIELD(arg1, f32 *, 0x18);
+    arg0->f20 = M2C_FIELD(arg1, f32 *, 0x20);
+    arg0->f24 = M2C_FIELD(arg1, f32 *, 0x24);
+    arg0->f28 = M2C_FIELD(arg1, f32 *, 0x28);
 }
 
-void fn_8039E5AC(void *arg0, const void *arg1);
+void fn_8039E5AC(S8039E290 *arg0, const void *arg1);
 
-void fn_8039E5AC(void *arg0, const void *arg1) {
-    M2C_FIELD(arg0, f32 *, 0xC) = M2C_FIELD(arg1, f32 *, 0xC);
-    M2C_FIELD(arg0, f32 *, 0x1C) = M2C_FIELD(arg1, f32 *, 0x1C);
-    M2C_FIELD(arg0, f32 *, 0x2C) = M2C_FIELD(arg1, f32 *, 0x2C);
+void fn_8039E5AC(S8039E290 *arg0, const void *arg1) {
+    arg0->fC = M2C_FIELD(arg1, f32 *, 0xC);
+    arg0->f1C = M2C_FIELD(arg1, f32 *, 0x1C);
+    arg0->f2C = M2C_FIELD(arg1, f32 *, 0x2C);
 }
 
 M2C_UNK fn_8039E5C8(f32 *arg0, s32 mtx, f32 *arg2) {
@@ -353,19 +402,19 @@ void fn_8039EAA8(s32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     fn_8039E820(arg0, a);
 }
 
-void fn_8039EB40(void *arg0, const void *arg1) {
-    M2C_FIELD(arg0, f32 *, 0) = M2C_FIELD(arg1, f32 *, 0);
-    M2C_FIELD(arg0, f32 *, 4) = M2C_FIELD(arg1, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 8) = M2C_FIELD(arg1, f32 *, 8);
-    M2C_FIELD(arg0, f32 *, 0xC) = M2C_FIELD(arg1, f32 *, 0xC);
-    M2C_FIELD(arg0, f32 *, 0x10) = M2C_FIELD(arg1, f32 *, 0x10);
-    M2C_FIELD(arg0, f32 *, 0x14) = M2C_FIELD(arg1, f32 *, 0x14);
-    M2C_FIELD(arg0, f32 *, 0x18) = M2C_FIELD(arg1, f32 *, 0x18);
-    M2C_FIELD(arg0, f32 *, 0x1C) = M2C_FIELD(arg1, f32 *, 0x1C);
-    M2C_FIELD(arg0, f32 *, 0x20) = M2C_FIELD(arg1, f32 *, 0x20);
-    M2C_FIELD(arg0, f32 *, 0x24) = M2C_FIELD(arg1, f32 *, 0x24);
-    M2C_FIELD(arg0, f32 *, 0x28) = M2C_FIELD(arg1, f32 *, 0x28);
-    M2C_FIELD(arg0, f32 *, 0x2C) = M2C_FIELD(arg1, f32 *, 0x2C);
+void fn_8039EB40(S8039759C *arg0, const void *arg1) {
+    arg0->f0 = M2C_FIELD(arg1, f32 *, 0);
+    arg0->f4 = M2C_FIELD(arg1, f32 *, 4);
+    arg0->f8 = M2C_FIELD(arg1, f32 *, 8);
+    arg0->fC = M2C_FIELD(arg1, f32 *, 0xC);
+    arg0->f10 = M2C_FIELD(arg1, f32 *, 0x10);
+    arg0->f14 = M2C_FIELD(arg1, f32 *, 0x14);
+    arg0->f18 = M2C_FIELD(arg1, f32 *, 0x18);
+    arg0->f1C = M2C_FIELD(arg1, f32 *, 0x1C);
+    arg0->f20 = M2C_FIELD(arg1, f32 *, 0x20);
+    arg0->f24 = M2C_FIELD(arg1, f32 *, 0x24);
+    arg0->f28 = M2C_FIELD(arg1, f32 *, 0x28);
+    arg0->f2C = M2C_FIELD(arg1, f32 *, 0x2C);
 }
 
 void fn_8039EBA4(void) {

@@ -1,5 +1,25 @@
 /* Functions from 0x8000F2F4 to 0x8000F60C, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S8000F540: first parameter of fn_8000F540 */
+#define S8000F540_MEMBERS \
+    u8 p0[0x4]; \
+    u32 f4; \
+    u32 f8; \
+    f32 fC; \
+    u32 f10; \
+    u32 f14; \
+    u32 f18; \
+    u32 f1C; \
+    u32 f20; \
+    s32 f24; \
+    s32 f28; \
+    u32 f2C; \
+    u32 f30; \
+    u32 f34; \
+    u32 f38; \
+    u32 f3C;
+typedef struct S8000F540 { S8000F540_MEMBERS } S8000F540;
 
 extern s32 lbl_8056FDA0;
 
@@ -128,27 +148,27 @@ s32 fn_8000F530(void) {
     return M2C_FIELD(lbl_8043B210, s32 *, 0x54);
 }
 
-s32 fn_8000F540(void *arg0, void *arg1) {
+s32 fn_8000F540(S8000F540 *arg0, void *arg1) {
     s32 fn_8000F60C(u32);
     s32 fn_8000F660(u32);
     s32 fn_80372650(void *);
     s32 ret;
 
-    M2C_FIELD(arg0, f32 *, 0xC) = 59.94f;
-    M2C_FIELD(arg0, u32 *, 4) = M2C_FIELD(arg1, u16 *, 4);
-    M2C_FIELD(arg0, u32 *, 8) = M2C_FIELD(arg1, u16 *, 6);
-    M2C_FIELD(arg0, u32 *, 0x10) = M2C_FIELD(arg1, u32 *, 0);
-    M2C_FIELD(arg0, u32 *, 0x14) = 1;
-    M2C_FIELD(arg0, u32 *, 0x18) = M2C_FIELD(arg1, u32 *, 0x1C);
-    M2C_FIELD(arg0, u32 *, 0x1C) = M2C_FIELD(arg1, u32 *, 0x20);
-    M2C_FIELD(arg0, u32 *, 0x20) = M2C_FIELD(arg1, u32 *, 0x24);
-    M2C_FIELD(arg0, s32 *, 0x24) = fn_8000F60C(0xF);
-    M2C_FIELD(arg0, s32 *, 0x28) = fn_8000F660(0xF);
-    M2C_FIELD(arg0, u32 *, 0x2C) = 0x100000;
-    M2C_FIELD(arg0, u32 *, 0x34) = M2C_FIELD(arg1, u32 *, 0x34);
-    M2C_FIELD(arg0, u32 *, 0x38) = M2C_FIELD(arg1, u32 *, 0x38);
-    M2C_FIELD(arg0, u32 *, 0x3C) = M2C_FIELD(arg1, u32 *, 0x2C);
-    M2C_FIELD(arg0, u32 *, 0x30) = M2C_FIELD(arg1, u32 *, 0x30);
+    arg0->fC = 59.94f;
+    arg0->f4 = M2C_FIELD(arg1, u16 *, 4);
+    arg0->f8 = M2C_FIELD(arg1, u16 *, 6);
+    arg0->f10 = M2C_FIELD(arg1, u32 *, 0);
+    arg0->f14 = 1;
+    arg0->f18 = M2C_FIELD(arg1, u32 *, 0x1C);
+    arg0->f1C = M2C_FIELD(arg1, u32 *, 0x20);
+    arg0->f20 = M2C_FIELD(arg1, u32 *, 0x24);
+    arg0->f24 = fn_8000F60C(0xF);
+    arg0->f28 = fn_8000F660(0xF);
+    arg0->f2C = 0x100000;
+    arg0->f34 = M2C_FIELD(arg1, u32 *, 0x34);
+    arg0->f38 = M2C_FIELD(arg1, u32 *, 0x38);
+    arg0->f3C = M2C_FIELD(arg1, u32 *, 0x2C);
+    arg0->f30 = M2C_FIELD(arg1, u32 *, 0x30);
     ret = fn_80372650(arg0);
     if ((ret & 0x1F) != 0) {
         ret = ret - (ret & 0x1F) + 0x20;

@@ -1,5 +1,16 @@
 /* Functions from 0x800F0E94 to 0x800F13D0, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* Obj803F7F60: vtable lbl_803F7F60 (auto/text_800F0E94.c) */
+#define Obj803F7F60_MEMBERS \
+    u8 p0[0x4C]; \
+    void *f4C; \
+    u8 p50[0x10]; \
+    s32 f60;
+typedef struct Obj803F7F60 { Obj803F7F60_MEMBERS } Obj803F7F60;
+/* Obj803F7FBC: vtable lbl_803F7FBC (auto/text_800F0E94.c) */
+#define Obj803F7FBC_MEMBERS
+typedef struct Obj803F7FBC { u8 unused; } Obj803F7FBC;
 extern const f32 lbl_803BC2A0[];
 
 extern void *lbl_803F7F60[];
@@ -17,7 +28,7 @@ s32 fn_800F0554(void);
 void fn_800F0D20(void);
 void * fn_800F0ED8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 M2C_UNK fn_800F0F58(s32 arg0,s32 arg1);
-void fn_800F10B8(void *arg0);
+void fn_800F10B8(Obj803F7F60 *arg0);
 M2C_UNK fn_800F1260(void *arg0, s32 arg1);
 s32 fn_800F12D8(void *arg0, s32 arg1);
 void fn_800F1348(s32 arg0);
@@ -165,7 +176,7 @@ void *fn_800F1068(void *arg0) {
     return arg0;
 }
 
-void fn_800F10B8(void *arg0) {
+void fn_800F10B8(Obj803F7F60 *arg0) {
     M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
     f32 fn_801AFD10(void *, void *, void *, s32, s32, s32);
     M2C_UNK fn_801AF97C(void *, s32);
@@ -195,16 +206,16 @@ void fn_800F10B8(void *arg0) {
         base = lbl_803BC2A0[4];
         for (i = 0; i < count; list++, i++) {
             actor = *list;
-            distance = fn_801AFD10(obj, M2C_FIELD(arg0, void **, 0x4C), actor, 0, M2C_FIELD(arg0, s32 *, 0x60), 1);
-            kind = M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94);
-            if ((kind == 0x67 && (u32) M2C_FIELD(arg0, s32 *, 0x60) <= 1) ||
-                (kind == 0x6F && (u32) M2C_FIELD(arg0, s32 *, 0x60) <= 3)) {
+            distance = fn_801AFD10(obj, arg0->f4C, actor, 0, arg0->f60, 1);
+            kind = M2C_FIELD(arg0->f4C, s32 *, 0x94);
+            if ((kind == 0x67 && (u32) arg0->f60 <= 1) ||
+                (kind == 0x6F && (u32) arg0->f60 <= 3)) {
                 height = M2C_FIELD(actor, f32 *, 0x264);
-                fn_801AF724(obj, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(actor, s32 *, 0x90), 0, 1,
-                    lbl_803BC2A0[M2C_FIELD(arg0, s32 *, 0x60)] + scale * (fn_80377728((void *) (lbl_8056FFBC + 0x550), (u8 *) actor + 0xBC) - height),
+                fn_801AF724(obj, M2C_FIELD(arg0->f4C, s32 *, 0x90), M2C_FIELD(actor, s32 *, 0x90), 0, 1,
+                    lbl_803BC2A0[arg0->f60] + scale * (fn_80377728((void *) (lbl_8056FFBC + 0x550), (u8 *) actor + 0xBC) - height),
                     distance, 0.0f);
             } else {
-                fn_801AF724(obj, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(actor, s32 *, 0x90), 0, 1,
+                fn_801AF724(obj, M2C_FIELD(arg0->f4C, s32 *, 0x90), M2C_FIELD(actor, s32 *, 0x90), 0, 1,
                     base + fn_8039E128(5.0f), distance, 0.0f);
             }
         }

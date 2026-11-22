@@ -1,5 +1,16 @@
 /* Functions from 0x80028B0C to 0x80028CB8, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* Obj803E52E0: vtable lbl_803E52E0 (auto/text_80028B0C.c); ctor/dtor fn_80028B0C; alloc size 0x50 */
+#define Obj803E52E0_MEMBERS \
+    u8 p0[0x4]; \
+    void *f4; \
+    u8 p8[0x38]; \
+    f32 f40; \
+    f32 f44; \
+    f32 f48; \
+    f32 f4C;
+typedef struct Obj803E52E0 { Obj803E52E0_MEMBERS } Obj803E52E0;
 extern void *lbl_803E52E0[16];
 
     M2C_UNK fn_8039E5C8();
@@ -81,15 +92,15 @@ void fn_80022D80(void);
 
 void fn_800233D8(void);
 
-M2C_UNK fn_80028B0C(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+M2C_UNK fn_80028B0C(Obj803E52E0 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *fn_80022978();
 
     fn_80022978(arg0);
-    M2C_FIELD(arg0, void **, 4) = lbl_803E52E0;
-    M2C_FIELD(arg0, f32 *, 0x48) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x44) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x40) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x4C) = 1.0f;
+    arg0->f4 = lbl_803E52E0;
+    arg0->f48 = 0.0f;
+    arg0->f44 = 0.0f;
+    arg0->f40 = 0.0f;
+    arg0->f4C = 1.0f;
     return (M2C_UNK) arg0;
 }
 
@@ -107,7 +118,7 @@ void *fn_80028B60(void *arg0, s32 arg1) {
 }
 
 void fn_80028BB8(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    M2C_UNK fn_80028B0C(void *, void *, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80028B0C(Obj803E52E0 *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
 
     ptr = (void *) fn_8001BB14(0x50);

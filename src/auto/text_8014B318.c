@@ -1,6 +1,7 @@
 // Code of main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+#include "cls/Obj80401BA0.h"
 
 void fn_8014B318(void) {
     extern u8 lbl_80401940[120];

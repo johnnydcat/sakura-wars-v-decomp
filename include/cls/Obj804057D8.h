@@ -1,0 +1,16 @@
+#ifndef CLS_OBJ804057D8_H
+#define CLS_OBJ804057D8_H
+/* Obj804057D8: vtable lbl_804057D8 (auto/text_801929E8.c); ctor/dtor fn_801929E8 */
+#define Obj804057D8_MEMBERS \
+    s32 f0; \
+    u8 p4[0xC]; \
+    void *f10; \
+    u8 p14[0x20]; \
+    void *f34; \
+    u8 p38[0x10]; \
+    s32 f48; \
+    void *f4C; \
+    u8 p50[0x8]; \
+    s32 f58;
+typedef struct Obj804057D8 { Obj804057D8_MEMBERS } Obj804057D8;
+#endif
