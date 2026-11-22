@@ -8856,6 +8856,9 @@ void fn_8006E780(void *arg0);
 #pragma cplusplus off
 void fn_8006E780(void *arg0);
 #pragma cplusplus reset
+/* Zero6E780().v is folded by the backend only: `q=arg0; if(Zero6E780().v) q=arg0;` gives the frontend a second definition of q and the
+   backend a two-predecessor block, so arg0->0x38 is reloaded after the owner check (target); the copies coalesce, no code is left. */
+struct Z6E780{s32 v;}; static inline struct Z6E780 Zero6E780(void){struct Z6E780 z; z.v=0; return z;}
 void fn_8006E780(void *arg0) {
  extern s32 lbl_805709A0;
  void fn_80063884(void *);
@@ -8879,6 +8882,7 @@ void fn_8006E780(void *arg0) {
  void *o;
  void *p;
  void *ctx;
+ void *q;
  s32 mgr;
  u16 old;
  f32 f0,f1,f2,f3,f4,f5,f6;
@@ -8890,7 +8894,8 @@ void fn_8006E780(void *arg0) {
  if(p) o=M2C_FIELD(p,void**,0xb8);
  p=M2C_FIELD(arg0,void**,0x38);
  if(M2C_FIELD(p,void**,8)!=arg0) return;
- { void *win=M2C_FIELD(arg0,void**,0x38);
+ q=arg0; if(Zero6E780().v) q=arg0;
+ { void *win=M2C_FIELD(q,void**,0x38);
  s32 x=M2C_FIELD(win,s32*,0x18)+M2C_FIELD(win,s32*,0xc)*0x14;
  s.y=M2C_FIELD(win,s32*,0x1c); s.x=x; }
  if(o) {
