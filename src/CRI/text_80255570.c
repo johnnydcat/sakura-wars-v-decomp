@@ -1,12 +1,13 @@
 /* Functions from 0x80255570 to 0x802559F8, a part of text_80252228.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-/* .bss of this file (0x80471DA8-0x80471E10), the ROM's objects in its order */
+/* .bss of this file (0x80471DA8-0x80471E28), the ROM's objects in its order */
 typedef struct Ptr80255570 { u8 pad[8]; u8 *p; } Ptr80255570;
 u8 lbl_80471DA8[0x40] = {0};
 Ptr80255570 lbl_80471DE8 = {0};
 Ptr80255570 lbl_80471DF4 = {0};
 s32 lbl_80471E00[1] = {0};
 s32 *lbl_80471E04[3] = {0};
+void *lbl_80471E10[6] = {0};  /* used by text_802559F8.c, whose pool_data .bss starts after it */
 
 extern u8 lbl_8046E730[];
 extern u8 lbl_8046E740[];
@@ -30,7 +31,6 @@ static inline void CriResetBlockE92C(void *p) {
 }
 #pragma pop
 typedef struct HookOwner57B40 { s32 address; } HookOwner57B40;
-extern void *lbl_80471E10[];
 typedef const s32 *Arg8024B4D8;
 typedef s32 Ret80240B80;
 typedef void Ret80247EFC;

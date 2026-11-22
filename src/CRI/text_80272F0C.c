@@ -239,7 +239,7 @@ extern s32 lbl_8044ED70;
 extern s32 lbl_8044ED74;
 #pragma pop
 extern u8 *lbl_8044E838[];
-extern const u8 lbl_803D1BD8[];
+extern const void *const lbl_803D1BD8[];
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
@@ -251,7 +251,7 @@ if(!result)return 0;
 M2C_FIELD(out,s32*,0x10)=result;
 if(result==-1)return 1;
 if(*rate>=1)M2C_FIELD(out,s32*,0x1c)=*rate*50;
-M2C_FIELD(out,const u8**,4)=lbl_803D1BD8;
+M2C_FIELD(out,const u8**,4)=(const u8 *)lbl_803D1BD8;
 fn_80271598((s32)src,size,out);fn_8027169C((s32)src,size,out);fn_80271C88((s32)src,size,out);
 return 1;
 }
@@ -6234,7 +6234,7 @@ s32 fn_802739F4(void *arg0,s32 arg1,s32 arg2,s32 *arg3,s32 *arg4);
 s32 fn_802739F4(void *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *arg4)
 {
   extern s32 lbl_80477F28[];
-  extern s32 (*lbl_803D1C18[])(void *, s32, s32, s32, s32, s32, void *);
+  extern s32 (*const lbl_803D1C18[])(void *, s32, s32, s32, s32, s32, void *);
   s32 fn_802709D8(s32, s32);
   void fn_802709C0(s32, s32, s32);
   void fn_80280CD4(s32, s32, s32);
@@ -9177,3 +9177,14 @@ extern s32 lbl_8048A02C;
 #pragma fp_contract on
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
+
+/* .rodata of this file (0x803D1BD8-0x803D1C28), in ROM order; after the code so that the functions see only their extern declarations */
+const void *const lbl_803D1BD8[16] = {
+    (const void *)fn_80272F0C, (const void *)fn_80272F64, (const void *)fn_80272F88, (const void *)fn_80274A44,
+    (const void *)fn_80274C1C, (const void *)fn_80274C70, (const void *)fn_80274C78, (const void *)fn_80274C80,
+    (const void *)fn_80274C88, (const void *)fn_80274C90, (const void *)fn_80274C9C, (const void *)fn_80274CA8,
+    (const void *)fn_80274CB4, (const void *)fn_80274CC0, 0, 0
+};
+__declspec(section ".rodata") s32 (*const lbl_803D1C18[4])(void *, s32, s32, s32, s32, s32, void *) = {
+    (s32 (*)(void *, s32, s32, s32, s32, s32, void *))fn_80273D0C, (s32 (*)(void *, s32, s32, s32, s32, s32, void *))fn_80273EA0, (s32 (*)(void *, s32, s32, s32, s32, s32, void *))fn_802740B4, (s32 (*)(void *, s32, s32, s32, s32, s32, void *))fn_80274308
+};

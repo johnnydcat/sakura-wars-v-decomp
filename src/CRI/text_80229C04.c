@@ -1,5 +1,12 @@
 /* Functions from 0x80229C04 to 0x8022CDB0, a part of text_80229AA0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* .bss of this file (0x8044ED70-0x80450E10), in ROM order */
+#pragma push
+#pragma sdata_threshold 0
+s32 lbl_8044ED70 = 0;
+s32 lbl_8044ED74 = 0;
+#pragma pop
+u8 lbl_8044ED78[0x2080] = {0};
 
 
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
@@ -235,8 +242,6 @@ extern s32 lbl_8044ED60;
 extern void *lbl_8044ED64;
 extern s32 lbl_8044ED68;
 extern s32 lbl_8044ED6C;
-extern s32 lbl_8044ED70;
-extern s32 lbl_8044ED74;
 #pragma pop
 extern u8 *lbl_8044E838[];
 extern const u8 lbl_803D1BD8[];
@@ -1019,7 +1024,7 @@ extern s32 lbl_80415698[40];
 typedef struct { s32 values[6]; s32 priority; } WorkerSettings80249288;
 typedef struct { void (*func)(s32); s32 argument; } WorkerCallback80249288;
 typedef struct { s32 unk0, unk4; void (*unk8)(s32); s32 unkC; void (*unk10)(s32); s32 unk14; } Unk8022CC64;
-extern Unk8022CC64 lbl_80450DF8[1];
+Unk8022CC64 lbl_80450DF8[1] = {0};
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 typedef struct { u8 pad4[4]; void *unk4, *unk8, *unkC; u8 pad10[0x18]; } Unk802580C8A;
 typedef struct { u8 pad4[4]; void *unk4, *unk8, *unkC, *unk10; u8 pad14[0x18]; void *unk2C, *unk30, *unk34, *unk38; u8 pad3C[0x14]; } Unk802580C8B;
@@ -1858,7 +1863,6 @@ s32 fn_80229C04(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void fn_802371E4(void);
     void fn_802371E8(void);
     s32 fn_80229CAC(s32, s32, s32, s32, s32, s32, s32, void *, s32, s32, s32);
-    extern u8 lbl_8044ED78[8320];
     s32 var_r31;
 
     fn_802371E4();

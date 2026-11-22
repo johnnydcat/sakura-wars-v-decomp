@@ -1,5 +1,7 @@
 /* Functions from 0x8023CD28 to 0x8023D288, a part of text_80232500.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* .rodata of this file (0x803CC7B8-0x803CC7C0), in ROM order */
+__declspec(section ".rodata") const f32 lbl_803CC7B8 = 0.0f;
 
 
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
@@ -577,7 +579,6 @@ extern u8 lbl_8046E730[], lbl_803CFFB0[];
 extern __declspec(section ".rodata") const f32 lbl_803D2220, lbl_803D2224;
 typedef union CriIntFloat80231BE4 { f64 d; u32 words[2]; } CriIntFloat80231BE4;
 extern __declspec(section ".rodata") const f64 lbl_803CC7C0;
-extern __declspec(section ".rodata") const f32 lbl_803CC7B8;
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
@@ -9540,3 +9541,6 @@ s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma cplusplus reset
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
+
+/* .rodata 0x803CC7C8: used only by text_8023A20C.c, whose .rodata ends before this file's literals */
+const u8 lbl_803CC7C8[7] = "CRI-MW";

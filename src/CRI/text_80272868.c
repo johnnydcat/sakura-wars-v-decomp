@@ -168,7 +168,6 @@ typedef struct { u32 w[2]; } PixRow8;
 typedef struct CriInitOptions49794 { s32 value; } CriInitOptions49794;
 typedef struct { u32 w[4]; } PixRow16;
 typedef struct CriInitB48 { u32 w[19]; } CriInitB48;
-extern u8 lbl_80415104[],lbl_804152AC[];
 extern const s16 lbl_803CBCC0[];
 #pragma push
 #pragma sdata_threshold 0
@@ -418,7 +417,6 @@ return 0;
 #pragma always_inline on
 static inline u32 CriAverage60324(u32 a,u32 b) { u32 x=a^b; u32 low=x&0x01010101; u32 common=a&b; u32 high=(x&0xFEFEFEFE)>>1; return high+(low+common); }
 #pragma pop
-extern u8 lbl_804151D8[];
 typedef struct CriWordPair78874 { s32 hi, lo; } CriWordPair78874;
 typedef struct CriDecodeWork78874 { u8 header[0x38]; s32 used, count; s16 type; } CriDecodeWork78874;
 #pragma push
@@ -679,7 +677,6 @@ return registered;
 typedef struct CriInitConstants519EC { u8 table[84]; u8 pad[0x31C-84]; f32 bias, scale; } CriInitConstants519EC;
 extern const char lbl_803D1E90[];
 
-extern u8 lbl_80414640[];
 #pragma push
 #pragma sdata_threshold 0
 extern s32 lbl_80471D8C;
@@ -987,7 +984,6 @@ u8 pad90[8];
 s16 unk98,unk9A;
 s32 unk9C;
 } Unk80236408;
-extern u8 lbl_804147E8[];
 typedef struct { u8 unk0, unk1, unk2; u8 pad3[5]; void *unk8; u8 padC[0x1C]; s32 unk28; u8 pad2C[0x1E]; s8 unk4A; u8 unk4B, unk4C; } State8022F2E8;
 typedef struct CriInfo64 { u32 words[16]; } CriInfo64;
 typedef struct CriInfo44 { s32 words[11]; } CriInfo44;
@@ -5384,7 +5380,6 @@ static inline s32 criProcess8026E334(const void *arg0, s32 &ofs) {
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
-    extern u8 lbl_80415030[];
     s32 pos[7];
     s32 info;
     s32 lo;
@@ -5454,7 +5449,6 @@ static inline s32 criUpdate8026E334(const void *input) {
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
-    extern u8 lbl_80415030[];
     s32 ofs;
     struct Res8026E334 { s32 value; } result;
     s32 pos[7];
@@ -5902,7 +5896,7 @@ s32 fn_802728E4(s32 *arg0) {
     void fn_8028678C(s32);
     s32 fn_802729C4(s32 *);
     extern s32 lbl_80477258[];
-    extern u8 lbl_80414498[];
+    extern void *lbl_80414498[];
     extern u8 lbl_803D1870[];
     typedef void (*Fn)(void *, void *);
     s32 result;
@@ -5912,7 +5906,7 @@ s32 fn_802728E4(s32 *arg0) {
     obj = (void *) g[5];
     if (obj != NULL) {
         M2C_FIELD(lbl_80414498, void **, 0xC) = arg0 + 1;
-        M2C_FIELD(M2C_FIELD(obj, void **, 0), Fn *, 0x24)(obj, lbl_80414498 + 4);
+        M2C_FIELD(M2C_FIELD(obj, void **, 0), Fn *, 0x24)(obj, (u8 *)lbl_80414498 + 4);
     }
     g[0xCD] = 0x39B0;
     ((void **) g)[0xCE] = lbl_803D1870;
@@ -5927,7 +5921,7 @@ s32 fn_802728E4(s32 *arg0) {
     obj = (void *) g[5];
     if (obj != NULL) {
         M2C_FIELD(lbl_80414498, void **, 0x74) = &result;
-        M2C_FIELD(M2C_FIELD(obj, void **, 0), Fn *, 0x24)(obj, lbl_80414498 + 0x6C);
+        M2C_FIELD(M2C_FIELD(obj, void **, 0), Fn *, 0x24)(obj, (u8 *)lbl_80414498 + 0x6C);
     }
     return result;
 }
@@ -6001,7 +5995,7 @@ s32 fn_80272AA0(void) {
     s32 fn_8028072C(void **);
     void fn_80286844(void);
     extern void *lbl_8047726C[];
-    extern u8 lbl_8041456C[];
+    extern void *lbl_8041456C[];
     extern u8 lbl_80477270[];
     typedef void (*Fn)(void *, void *);
     s32 result;
@@ -6014,7 +6008,7 @@ s32 fn_80272AA0(void) {
 
     obj = lbl_8047726C[0];
     if (obj != NULL) {
-        M2C_FIELD(M2C_FIELD(obj, void **, 0), Fn *, 0x24)(obj, lbl_8041456C + 4);
+        M2C_FIELD(M2C_FIELD(obj, void **, 0), Fn *, 0x24)(obj, (u8 *)lbl_8041456C + 4);
     }
     ret = 0;
     i = 0;
@@ -6044,7 +6038,7 @@ s32 fn_80272AA0(void) {
     obj = lbl_8047726C[0];
     if (obj != NULL) {
         M2C_FIELD(lbl_8041456C, void **, 0x74) = &result;
-        M2C_FIELD(M2C_FIELD(obj, void **, 0), Fn *, 0x24)(obj, lbl_8041456C + 0x6C);
+        M2C_FIELD(M2C_FIELD(obj, void **, 0), Fn *, 0x24)(obj, (u8 *)lbl_8041456C + 0x6C);
     }
     return result;
 }
@@ -6072,7 +6066,7 @@ M2C_UNK fn_80272BE4(void *arg0, u32 arg1) {
 s32 fn_80272BE8(s32 arg0raw,s32 arg1);
 #pragma cplusplus reset
 s32 fn_80272BE8(s32 arg0raw,s32 arg1){
- extern u8 lbl_80414DB4[];
+ extern void *lbl_80414DB4[];
  extern s32 lbl_80477258[];
  extern void *lbl_8047726C[];
  void *arg0=(void*)arg0raw;
@@ -6085,7 +6079,7 @@ s32 fn_80272BE8(s32 arg0raw,s32 arg1){
  if(obj){
  M2C_FIELD(lbl_80414DB4,void**,0xC)=arg0;
  M2C_FIELD(lbl_80414DB4,s32**,0x18)=&value;
- M2C_FIELD(*obj,void (**)(void*,void*),0x24)(obj,lbl_80414DB4+4);
+ M2C_FIELD(*obj,void (**)(void*,void*),0x24)(obj,(u8 *)lbl_80414DB4 + 4);
  }
  if(arg0==0){
  error=value;
@@ -6099,7 +6093,7 @@ s32 fn_80272BE8(s32 arg0raw,s32 arg1){
  if(n>0)M2C_FIELD(arg0,s32*,0x54)=-n;
  }
  obj=lbl_8047726C[0];
- if(obj)M2C_FIELD(*obj,void (**)(void*,void*),0x24)(obj,lbl_80414DB4+0x6C);
+ if(obj)M2C_FIELD(*obj,void (**)(void*,void*),0x24)(obj,(u8 *)lbl_80414DB4 + 0x6C);
  return value;
 }
 
@@ -8465,3 +8459,406 @@ extern s32 lbl_8048A02C;
 #pragma fp_contract on
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
+
+/* .rodata of this file (0x803D1870-0x803D1BD8), in ROM order; the names are the trace labels of the records in auto_data/data_80414498.c; after the code so that the functions see only their extern declarations */
+__declspec(section ".rodata") u8 lbl_803D1870[0x58] = "\nCRI SFD/WII Ver.2.119 Build:Oct 28 2009 11:37:54\n\0Append: MW4302 WII30Jul2008Patch04\n\0";
+const char lbl_803D18C8[9] = "SFD_Init";
+const char lbl_803D18D4[10] = "vsync_mhz";
+const char lbl_803D18E0[12] = "sfd_errcode";
+const char lbl_803D18EC[11] = "SFD_Finish";
+const char lbl_803D18F8[11] = "SFD_Create";
+const char lbl_803D1904[14] = "cpara_members";
+__declspec(section ".rodata") const char lbl_803D1914[6] = "sfdhn";
+const char lbl_803D191C[12] = "SFD_Destroy";
+const char lbl_803D1928[10] = "SFD_Start";
+const char lbl_803D1934[9] = "SFD_Stop";
+const char lbl_803D1940[0x10] = "SFD_RequestStop";
+const char lbl_803D1950[15] = "SFD_TermSupply";
+const char lbl_803D1960[11] = "SFD_GetFrm";
+__declspec(section ".rodata") const char lbl_803D196C[7] = "frminf";
+__declspec(section ".rodata") const char lbl_803D1974[5] = "time";
+__declspec(section ".rodata") const char lbl_803D197C[6] = "ptype";
+const char lbl_803D1984[11] = "SFD_RelFrm";
+const char lbl_803D1990[12] = "SFD_ExecOne";
+const char lbl_803D199C[13] = "SFLIB_SetErr";
+const char lbl_803D19AC[0x11] = "SFMPS_ExecServer";
+const char lbl_803D19C0[9] = "supplied";
+const char lbl_803D19CC[9] = "consumed";
+const char lbl_803D19D8[10] = "discarded";
+const char lbl_803D19E4[0x11] = "SFMPV_ExecServer";
+const char lbl_803D19F8[0x12] = "SFADXT_ExecServer";
+const char lbl_803D1A0C[0x13] = "sfmpv_DecodePicAtr";
+__declspec(section ".rodata") const char lbl_803D1A20[6] = "mpvhn";
+__declspec(section ".rodata") const char lbl_803D1A28[8] = "flowcnt";
+__declspec(section ".rodata") const char lbl_803D1A30[5] = "rsiz";
+__declspec(section ".rodata") const char lbl_803D1A38[7] = "mpverr";
+__declspec(section ".rodata") const char lbl_803D1A40[7] = "sfderr";
+const char lbl_803D1A48[0x10] = "sfmpv_DecodeFrm";
+const char lbl_803D1A58[9] = "goporder";
+const char lbl_803D1A64[0x12] = "disp_order_in_gop";
+__declspec(section ".rodata") const char lbl_803D1A78[7] = "errcnt";
+__declspec(section ".rodata") const char lbl_803D1A80[7] = "rcvcnt";
+const char lbl_803D1A88[11] = "num_slices";
+const char lbl_803D1A94[0x17] = "sfmpv_DecodePicAtr_ret";
+const char lbl_803D1AAC[13] = "dec_ttu.time";
+const char lbl_803D1ABC[0x14] = "sfply_AdjustPrepEnd";
+__declspec(section ".rodata") const char lbl_803D1AD0[6] = "vplay";
+__declspec(section ".rodata") const char lbl_803D1AD8[6] = "aplay";
+const char lbl_803D1AE0[10] = "sync_mode";
+__declspec(section ".rodata") const char lbl_803D1AEC[5] = "etrg";
+const char lbl_803D1AF4[11] = "sfd_isSkip";
+__declspec(section ".rodata") const char lbl_803D1B00[7] = "reason";
+const char lbl_803D1B08[15] = "sfd_waitSupply";
+const char lbl_803D1B18[15] = "sfd_waitRelFrm";
+const char lbl_803D1B28[0x10] = "sfmpv_ConcatSub";
+const char lbl_803D1B38[11] = "concat_cnt";
+const char lbl_803D1B44[9] = "add_time";
+const char lbl_803D1B50[12] = "concat_time";
+const char lbl_803D1B5C[0x12] = "concat_framecount";
+const char lbl_803D1B70[0x11] = "sftim_UpdateTime";
+__declspec(section ".rodata") const char lbl_803D1B84[6] = "vtime";
+__declspec(section ".rodata") const char lbl_803D1B8C[7] = "vtunit";
+const void *const lbl_803D1B98[16] = {
+    (const void *)fn_80272DD4, (const void *)fn_80272DDC, (const void *)fn_80272DE4, (const void *)fn_80272E10,
+    (const void *)fn_80272E18, (const void *)fn_80272E20, (const void *)fn_80272E28, (const void *)fn_80272E30,
+    (const void *)fn_80272E38, (const void *)fn_80272E40, (const void *)fn_80272E4C, (const void *)fn_80272E64,
+    (const void *)fn_80272E70, (const void *)fn_80272E7C, 0, 0
+};
+
+/* .data of this file (0x80414498-0x804155A0): the trace records of the SFD modules (text_80272868.c .. text_8027DE08.c
+   use them; they point at this file's trace labels, and records start at 4 mod 8, so they are one file's data) */
+void *lbl_80414498[53] = {
+    (void *)lbl_803D18C8, 0, (void *)1, 0,
+    (void *)4, (void *)lbl_803D18D4, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    (void *)1, 0, (void *)5, (void *)lbl_803D18E0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0
+};
+void *lbl_8041456C[53] = {
+    (void *)lbl_803D18EC, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    (void *)1, 0, (void *)5, (void *)lbl_803D18E0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0
+};
+void *lbl_80414640[53] = {
+    (void *)lbl_803D18F8, 0, (void *)1, 0,
+    (void *)0x0000000A, (void *)lbl_803D1904, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    (void *)1, 0, (void *)0x0000000B, (void *)lbl_803D1914,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0
+};
+void *lbl_80414714[53] = {
+    (void *)lbl_803D191C, 0, (void *)1, 0,
+    (void *)0x0000000B, (void *)lbl_803D1914, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0
+};
+void *lbl_804147E8[53] = {
+    (void *)lbl_803D1928, 0, (void *)1, 0,
+    (void *)0x0000000B, (void *)lbl_803D1914, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0
+};
+void *lbl_804148BC[53] = {
+    (void *)lbl_803D1934, 0, (void *)1, 0,
+    (void *)0x0000000B, (void *)lbl_803D1914, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0
+};
+void *lbl_80414990[53] = {
+    (void *)lbl_803D1940, 0, (void *)1, 0,
+    (void *)0x0000000B, (void *)lbl_803D1914, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0
+};
+void *lbl_80414A64[53] = {
+    (void *)lbl_803D1950, 0, (void *)1, 0,
+    (void *)0x0000000B, (void *)lbl_803D1914, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0
+};
+void *lbl_80414B38[53] = {
+    (void *)lbl_803D1960, 0, (void *)1, 0,
+    (void *)0x0000000B, (void *)lbl_803D1914, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    (void *)3, 0, (void *)0x0000000B, (void *)lbl_803D196C,
+    0, (void *)4, (void *)lbl_803D1974, 0,
+    (void *)4, (void *)lbl_803D197C, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0
+};
+void *lbl_80414C0C[53] = {
+    (void *)lbl_803D1984, 0, (void *)2, 0,
+    (void *)0x0000000B, (void *)lbl_803D1914, 0, (void *)0x0000000B,
+    (void *)lbl_803D196C, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0
+};
+void *lbl_80414CE0[53] = {
+    (void *)lbl_803D1990, 0, (void *)1, 0,
+    (void *)0x0000000B, (void *)lbl_803D1914, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0
+};
+void *lbl_80414DB4[53] = {
+    (void *)lbl_803D199C, 0, (void *)2, 0,
+    (void *)0x0000000B, (void *)lbl_803D1914, 0, (void *)5,
+    (void *)lbl_803D18E0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0
+};
+void *lbl_80414E88[53] = {
+    (void *)lbl_803D19AC, 0, (void *)1, 0,
+    (void *)0x0000000B, (void *)lbl_803D1914, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    (void *)3, 0, (void *)6, (void *)lbl_803D19C0,
+    0, (void *)6, (void *)lbl_803D19CC, 0,
+    (void *)6, (void *)lbl_803D19D8, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0
+};
+void *lbl_80414F5C[53] = {
+    (void *)lbl_803D19E4, 0, (void *)1, 0,
+    (void *)0x0000000B, (void *)lbl_803D1914, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    (void *)3, 0, (void *)6, (void *)lbl_803D19C0,
+    0, (void *)6, (void *)lbl_803D19CC, 0,
+    (void *)6, (void *)lbl_803D19D8, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0
+};
+void *lbl_80415030[53] = {
+    (void *)lbl_803D19F8, 0, (void *)1, 0,
+    (void *)0x0000000B, (void *)lbl_803D1914, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    (void *)3, 0, (void *)6, (void *)lbl_803D19C0,
+    0, (void *)6, (void *)lbl_803D19CC, 0,
+    (void *)6, (void *)lbl_803D19D8, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0
+};
+void *lbl_80415104[53] = {
+    (void *)lbl_803D1A0C, 0, (void *)2, 0,
+    (void *)0x0000000B, (void *)lbl_803D1A20, 0, (void *)4,
+    (void *)lbl_803D1A28, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    (void *)3, 0, (void *)4, (void *)lbl_803D1A30,
+    0, (void *)4, (void *)lbl_803D1A38, 0,
+    (void *)4, (void *)lbl_803D1A40, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0
+};
+void *lbl_804151D8[53] = {
+    (void *)lbl_803D1A48, 0, (void *)4, 0,
+    (void *)0x0000000B, (void *)lbl_803D1A20, 0, (void *)4,
+    (void *)lbl_803D197C, 0, (void *)4, (void *)lbl_803D1A58,
+    0, (void *)4, (void *)lbl_803D1A64, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    (void *)4, 0, (void *)4, (void *)lbl_803D1A30,
+    0, (void *)4, (void *)lbl_803D1A78, 0,
+    (void *)4, (void *)lbl_803D1A80, 0, (void *)4,
+    (void *)lbl_803D1A88, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0
+};
+void *lbl_804152AC[27] = {
+    (void *)lbl_803D1A94, 0, (void *)4, 0,
+    (void *)4, (void *)lbl_803D197C, 0, (void *)4,
+    (void *)lbl_803D1A58, 0, (void *)4, (void *)lbl_803D1A64,
+    0, (void *)4, (void *)lbl_803D1AAC, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0
+};
+void *lbl_80415318[27] = {
+    (void *)lbl_803D1ABC, 0, (void *)5, 0,
+    (void *)0x0000000B, (void *)lbl_803D1914, 0, (void *)4,
+    (void *)lbl_803D1AD0, 0, (void *)4, (void *)lbl_803D1AD8,
+    0, (void *)4, (void *)lbl_803D1AE0, 0,
+    (void *)4, (void *)lbl_803D1AEC, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0
+};
+void *lbl_80415384[27] = {
+    (void *)lbl_803D1AF4, 0, (void *)2, 0,
+    (void *)0x0000000B, (void *)lbl_803D1914, 0, (void *)0x0000000A,
+    (void *)lbl_803D1B00, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0
+};
+void *lbl_804153F0[27] = {
+    (void *)lbl_803D1B08, 0, (void *)1, 0,
+    (void *)0x0000000B, (void *)lbl_803D1914, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0
+};
+void *lbl_8041545C[27] = {
+    (void *)lbl_803D1B18, 0, (void *)1, 0,
+    (void *)0x0000000B, (void *)lbl_803D1914, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0
+};
+void *lbl_804154C8[27] = {
+    (void *)lbl_803D1B28, 0, (void *)5, 0,
+    (void *)0x0000000B, (void *)lbl_803D1914, 0, (void *)4,
+    (void *)lbl_803D1B38, 0, (void *)4, (void *)lbl_803D1B44,
+    0, (void *)4, (void *)lbl_803D1B50, 0,
+    (void *)4, (void *)lbl_803D1B5C, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0
+};
+void *lbl_80415534[27] = {
+    (void *)lbl_803D1B70, 0, (void *)3, 0,
+    (void *)0x0000000B, (void *)lbl_803D1914, 0, (void *)4,
+    (void *)lbl_803D1B84, 0, (void *)4, (void *)lbl_803D1B8C,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0
+};

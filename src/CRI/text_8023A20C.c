@@ -1,5 +1,20 @@
 /* Functions from 0x8023A20C to 0x8023CD28, a part of text_802379C8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* .bss of this file (0x80454BF0-0x80454E28), in ROM order */
+#pragma push
+#pragma sdata_threshold 0
+s32 lbl_80454BF0[1] = {0};
+s32 lbl_80454BF4[1] = {0};
+s32 lbl_80454BF8[2] = {0};
+s32 lbl_80454C00[1] = {0};
+s32 lbl_80454C04[1] = {0};
+s32 lbl_80454C08[2] = {0};
+s32 lbl_80454C10[2] = {0};
+s32 lbl_80454C18 = 0;
+s32 lbl_80454C1C[1] = {0};
+s32 lbl_80454C20[2] = {0};
+u8 lbl_80454C28[0x200] = {0};
+#pragma pop
 
 
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
@@ -188,7 +203,6 @@ extern u8 lbl_80415104[],lbl_804152AC[];
 extern const s16 lbl_803CBCC0[];
 #pragma push
 #pragma sdata_threshold 0
-extern s32 lbl_80454C18;
 #pragma pop
 extern s32 lbl_80570128;
 #pragma push
@@ -700,7 +714,6 @@ extern u8 lbl_80414640[];
 #pragma sdata_threshold 0
 extern s32 lbl_80471D8C;
 #pragma pop
-extern s32 lbl_80454BF0[];
 #pragma push
 #pragma sdata_threshold 0
 extern const f32 lbl_803CC6F0[];
@@ -3307,7 +3320,6 @@ s32 fn_8023A20C();
 s32 fn_8023A20C(arg0)
 s32 arg0;
 {
-    extern s32 lbl_80454C00[];
     lbl_80454C00[0] = arg0;
     return arg0;
 }
@@ -3324,7 +3336,6 @@ s32 fn_8023A218();
 s32 fn_8023A218(arg0)
 s32 arg0;
 {
-    extern s32 lbl_80454C04[];
     lbl_80454C04[0] = arg0;
     return arg0;
 }
@@ -3339,7 +3350,6 @@ void fn_8023A224(void);
 void fn_8023A224(void);
 #pragma cplusplus reset
 void fn_8023A224(void) {
-    extern s32 lbl_80454BF8[];
     void fn_8023A264(void);
 
     if (lbl_80454BF8[0] == 0) {
@@ -3384,7 +3394,6 @@ void fn_8023A4BC(void);
 void fn_8023A4BC(void);
 #pragma cplusplus reset
 void fn_8023A4BC(void) {
-    extern s32 lbl_80454BF8[];
     lbl_80454BF8[0] = lbl_80454BF8[0] - 1;
 }
 
@@ -3399,8 +3408,6 @@ void * fn_8023A4D0(void *arg0, s32 arg1);
 #pragma cplusplus reset
 void *fn_8023A4D0(void *arg0, s32 arg1) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    extern s32 lbl_80454BF0[];
-    extern s32 lbl_80454BF4[];
 
     memset(arg0, 0, arg1);
     M2C_FIELD(arg0, s32 *, 0x8) = 0x40;
@@ -3447,7 +3454,6 @@ void fn_8023A540(void) {
     void fn_8023BF7C();
     void fn_8023BF80();
     void fn_8023BF84(void);
-    extern s32 lbl_80454C08[];
     extern volatile const s32 lbl_803CC728[];
     s32 spC;
     s32 sp8;
@@ -3479,7 +3485,6 @@ void fn_8023A5EC(void);
 #pragma cplusplus reset
 void fn_8023A5EC(void) {
     void fn_8023BFC4();
-    extern s32 lbl_80454C08[];
 
     if (lbl_80454C08[0] == 1) {
         fn_8023BFC4();
@@ -4247,7 +4252,6 @@ s32 fn_8023B7A4();
 s32 fn_8023B7A4(arg0)
 s32 arg0;
 {
-    extern s32 lbl_80454C10[];
     lbl_80454C10[0] = arg0;
     return arg0;
 }
@@ -4262,7 +4266,6 @@ s32 fn_8023B7B0(M2C_UNK arg0, s32 *arg1);
 s32 fn_8023B7B0(M2C_UNK arg0, s32 *arg1);
 #pragma cplusplus reset
 s32 fn_8023B7B0(M2C_UNK arg0, s32 *arg1) {
-    extern s32 lbl_80454C10[];
     *arg1 = lbl_80454C10[0];
     return 0x1E;
 }
@@ -4338,7 +4341,6 @@ void fn_8023BF70(s32 arg0);
 void fn_8023BF70(s32 arg0);
 #pragma cplusplus reset
 void fn_8023BF70(s32 arg0) {
-    extern s32 lbl_80454C1C[];
     lbl_80454C1C[0] = arg0;
 }
 
@@ -4380,7 +4382,6 @@ void fn_8023BF84(void);
 void fn_8023BF84(void);
 #pragma cplusplus reset
 void fn_8023BF84(void) {
-    extern s32 lbl_80454C20[];
 
     if (lbl_80454C20[0] == 0) {
         fn_8023A224();
@@ -4398,7 +4399,6 @@ void fn_8023BFC4(void);
 void fn_8023BFC4(void);
 #pragma cplusplus reset
 void fn_8023BFC4(void) {
-    extern s32 lbl_80454C20[];
     s32 temp_r0;
 
     temp_r0 = lbl_80454C20[0] - 1;
@@ -4420,7 +4420,6 @@ void * fn_8023BFE0(void *arg0,u32 arg1);
 #pragma cplusplus reset
 void *fn_8023BFE0(void *arg0,u32 arg1) {
  M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
- extern s32 lbl_80454C1C[];
  u32 aligned=((u32)arg0+7)&~7;
  void *next;
  memset((void*)aligned,0,0xBCC);
@@ -4512,8 +4511,6 @@ void fn_8023C1D0(s32 arg0, s32 arg1) {
 
 #pragma push
 #pragma sdata_threshold 0
-extern u8 lbl_80454C28[512];
-extern s32 lbl_80454C18;
 extern const u8 lbl_803CC7C8[];
 #pragma pop
 s32 fn_8023AE48(u8 *, s32, s32 *, void *);
@@ -10834,3 +10831,9 @@ s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma cplusplus reset
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
+
+/* .rodata of this file (0x803CC6F0-0x803CC7B8), in ROM order; after the code so that the functions see only their extern declarations */
+__declspec(section ".rodata") const f32 lbl_803CC6F0[2] = { 2.1474836e+09f, 0.0f };
+const char lbl_803CC6F8[0x2E] = "\nAHX/WII Ver.1.90 Build:Oct 28 2009 21:11:22\n";
+__declspec(section ".rodata") volatile const s32 lbl_803CC728[2] = { (s32)lbl_803CC6F8, 0 };
+const s32 lbl_803CC730[34] = { 0, 1, 3, 7, 0xf, 0x1f, 0x3f, 0x7f, 0xff, 0x1ff, 0x3ff, 0x7ff, 0xfff, 0x1fff, 0x3fff, 0x7fff, 0xffff, 0x1ffff, 0x3ffff, 0x7ffff, 0xfffff, 0x1fffff, 0x3fffff, 0x7fffff, 0xffffff, 0x1ffffff, 0x3ffffff, 0x7ffffff, 0xfffffff, 0x1fffffff, 0x3fffffff, 0x7fffffff, -1, 0 };

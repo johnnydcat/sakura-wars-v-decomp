@@ -1,5 +1,16 @@
 /* Functions from 0x80247514 to 0x80248F88, a part of text_802464B0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* .bss of this file (0x80461240-0x80462198), in ROM order */
+#pragma push
+#pragma sdata_threshold 0
+s32 lbl_80461240[1] = {0};
+s32 lbl_80461244[0x41] = {0};
+s32 lbl_80461348 = 0;
+s32 lbl_8046134C[1] = {0};
+u8 lbl_80461350[0xE40] = {0};
+s32 lbl_80462190[1] = {0};
+void *lbl_80462194[1] = {0};
+#pragma pop
 
 
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
@@ -4932,8 +4943,6 @@ s32 fn_80247514(arg0, arg1)
 s32 arg0;
 s32 arg1;
 {
-    extern s32 lbl_80461240[];
-    extern s32 lbl_80461244[];
 
     lbl_80461240[0] = arg0;
     lbl_80461244[0] = arg1;
@@ -4954,7 +4963,6 @@ void fn_80247528(s32 arg0);
 #pragma cplusplus reset
 void fn_80247528(s32 arg0) {
     M2C_UNK strncpy(s32, s32, s32);
-    extern s32 lbl_80461240[];
     u8 *base = (u8 *)lbl_80461240;
 
     strncpy((s32)(base + 8), arg0, 0xFF);
@@ -5000,9 +5008,7 @@ void fn_80247584(void);
 #pragma cplusplus reset
 void fn_80247584(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    extern s32 lbl_80461348;
     extern const char *const volatile lbl_803CE2DC;
-    extern u8 lbl_80461350[];
 
     (void)lbl_803CE2DC;
     if (lbl_80461348 == 0) {
@@ -5027,8 +5033,6 @@ void fn_802475DC(void);
 void fn_802475DC(void) {
     M2C_UNK fn_80247B38(s32);
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    extern s32 lbl_80461348;
-    extern u8 lbl_80461350[];
     u8 *p;
     s32 i;
 
@@ -5064,7 +5068,6 @@ void fn_80247660(u32 arg0) {
         u8 pad10[0xD4];
     } Entry;
     M2C_UNK fn_80344220(u32);
-    extern u8 lbl_80461350[];
     Entry *tbl;
     s32 i;
     s32 j;
@@ -5104,8 +5107,8 @@ M2C_UNK fn_80344270(s32,s32);
 void fn_80342B50(s32,s32,s32,s32,s32,s32,s32,s32,s32);
 s32 fn_8035A8F0(s32,void (*)(u32),s32);
 extern const u8 lbl_803CE2E0[];
-extern u8 lbl_80461350[],lbl_8041240C[];
-extern s32 lbl_8046134C[],lbl_80412408[];
+extern u8 lbl_8041240C[];
+extern s32 lbl_80412408[];
 u32 i;
 s32 k,result;
 s32 *src;
@@ -5535,8 +5538,6 @@ void fn_802484B8(void *arg0_) {
  M2C_UNK memcpy();
  M2C_UNK memset();
  extern const u8 lbl_803CE2E0[];
- extern void *lbl_80462194[];
- extern s32 lbl_80462190[];
  void fn_80247528(s32);
  void fn_802499DC(s16 *,s32,s16 *,s32);
  BufRange src,a,ar,b,br;
@@ -5673,7 +5674,6 @@ void fn_802489F4(void);
 void fn_802489F4(void) {
 void fn_8024750C(void); void fn_80247510(void);
 void fn_8024815C(void *); void fn_802484B8(void *); void fn_802482AC(void *); void fn_80248894(void *);
-extern u8 lbl_80461350[];
 u8 *p;
 u32 i;
 fn_8024750C();
@@ -9825,5 +9825,7 @@ s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
 
-
-
+/* .rodata of this file (0x803CE2B0-0x803CE830), in ROM order; after the code so that the functions see only their extern declarations */
+const char lbl_803CE2B0[0x2C] = "\nAXRNA Ver.1.15 Build:Oct 28 2009 21:11:24\n";
+__declspec(section ".rodata") const char *const volatile lbl_803CE2DC = lbl_803CE2B0;
+const u8 lbl_803CE2E0[0x550] = "E1070301:Invalid parameter(maxnch<=0).\n\0E1070302:Invalid parameter(sj=null).\n\0E1070303:Invalid parameter(sj[]=null).\n\0E1070304:Not enough RNA handle.\n\0E1070306:Can't create SJ.\n\0E1070307:Can't acquire voice(AX).\n\0E2071701:DMA transfer(data) to A-RAM did not finish.\n\0E2071701:DMA transfer(flash) to A-RAM did not finish.\n\0E1070308:Invalid parameter(sw).\n\0E1070309:Invalid parameter(sw).\n\0E8020801:Invalid parameter(work=NULL).\n\0E8020802:Invalid parameter(size or max_unit_len).\n\0E8020803:ADXWII_InitTS() was not called.\n\0E8022501:Invalid parameter(60<=unit_len<=100).\n\0E8020804:Invalid parameter(work=NULL).\n\0E8020805:Invalid parameter(size or max_unit_len).\n\0E8020806:Invalid parameter(adxt=NULL).\n\0E8020807:Invalid parameter(adxt=NULL).\n\0E8020808:ADXWII_InitTS() was not called.\n\0E8020809:Invalid parameter(adxt=NULL).\n\0E8020811:Invalid parameter(unit_len<60 or unit_len>100).\n\0E8022001:ADXWII_AttachTS() was not called.\n\0E8022502:Invalid parameter(unit_len > max_unit_len).\n\0E8021902:ADXWII_InitTS() was not called.\n\0E8021903:Invalid parameter(adxt=NULL).\n\0E8022002:ADXWII_AttachTS() was not called.\n\0E8021901:Too many channels(Time Stretch is only mono).\n\0E8021902:TS output buffer is discontinuous.\n\0E6112701:Invalid sampling frequency(32028Hz).\n\0E8043001:Invalid parameter(wpadno<0 or wpadno>3).\n\0E8043002:Invalid parameter(wpadno<0 or wpadno>3).\n\0\0\0\0\0\0";

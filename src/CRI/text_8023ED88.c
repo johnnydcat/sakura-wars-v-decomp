@@ -11093,3 +11093,5 @@ s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
 
+/* .rodata of this file (0x803CD380-0x803CD578), in ROM order; after the code so that the functions see only their extern declarations */
+__declspec(section ".rodata") u8 lbl_803CD380[0x1F8] = "E0092901:fname is null.(gcCiGetFileSize)\0E0040201:can't open a file.(gcCiGetFileSize)\0E0040202:can't close a file.(gcCiGetFileSize)\0E0092908:fname is null.(gcCiOpen)\0E0092909:rw is illigal.(gcCiOpen)\0E0092910:not enough handle resource.(gcCiOpen)\0E0092911:DVDOpen fail.(gcCiOpen)\0E0092912:handl is null.\0E0092913:nsct < 0.(gcCiReqRd)\0E0092914:buf is null.(gcCiReqRd)\0E0092917:DVDCancel failed.\0E0092918:DVDCancel time out.\0E0040301:handl is null.\0E0040302:handl is null.\0E0040303:invalidate size.\0\0\0\0\0\0\0";

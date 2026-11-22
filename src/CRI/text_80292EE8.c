@@ -1,5 +1,10 @@
 /* Functions from 0x80292EE8 to 0x80293268, a part of text_80289220.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* .bss of this file (0x8048BA60-0x8048BAA0), in ROM order */
+#pragma push
+#pragma sdata_threshold 0
+u8 lbl_8048BA60[0x40] = {0};
+#pragma pop
 
 
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
@@ -8690,7 +8695,6 @@ void fn_802930B4(s32 arg0, s32 arg1, s32 arg2, ...)
   void **new_var;
   extern char lbl_804157B8[];
   extern char lbl_8056F5B4[2];
-  extern u8 lbl_8048BA60[];
   va_list ap;
   u16 n;
   void *p;

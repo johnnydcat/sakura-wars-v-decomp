@@ -1,5 +1,15 @@
 /* Functions from 0x8022E780 to 0x8022FF4C, a part of text_8022CFE0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* .bss of this file (0x804525E0-0x80453638), in ROM order */
+#pragma push
+#pragma sdata_threshold 0
+s32 lbl_804525E0[1] = {0};
+s32 lbl_804525E4 = 0;
+s32 lbl_804525E8[1] = {0};
+s32 lbl_804525EC[1] = {0};
+u8 lbl_804525F0[0x1040] = {0};
+s32 lbl_80453630[2] = {0};
+#pragma pop
 
 
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
@@ -897,10 +907,8 @@ static inline void CriAdvance41FF0(void *obj, void *out, s32 count) {
 }
 extern u8 lbl_803D2230[];
 extern s32 lbl_8040C3E8[];
-extern u8 lbl_804525F0[];
 #pragma push
 #pragma sdata_threshold 0
-extern s32 lbl_804525E4;
 #pragma pop
 #pragma push
 #pragma sdata_threshold 0
@@ -2257,8 +2265,6 @@ s32 fn_8022E780(void);
 #pragma cplusplus reset
 s32 fn_8022E780(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    extern s32 lbl_804525E0[];
-    extern u8 lbl_804525F0[];
     s32 temp_r0;
 
     temp_r0 = lbl_804525E0[0] + 1;
@@ -2277,8 +2283,6 @@ void fn_8022E7CC(void);
 #pragma cplusplus reset
 void fn_8022E7CC(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    extern s32 lbl_804525E0[];
-    extern u8 lbl_804525F0[];
 
     if (--lbl_804525E0[0] == 0) {
         memset(lbl_804525F0, 0, 0x1040);
@@ -2958,8 +2962,6 @@ void fn_8022F46C(void *arg0) {
  s32 fn_8023ECFC(void*);
  s32 fn_8023E004(s32,s32,s32);
  s32 fn_8023E0C4(void*,s32,s32);
- extern s32 lbl_804525EC[];
- extern s32 lbl_80453630[];
  BufRange sp18,sp10,sp8;
  void *obj;
  void (*cb)(s32);
@@ -3218,8 +3220,6 @@ void fn_8022FC10(void) {
     void fn_802371E8(void);
     s32 fn_80245E70(s32 *);
     void fn_8022F8CC(void *);
-    extern s32 lbl_804525E8[];
-    extern u8 lbl_804525F0[];
     s32 var_r31;
     u8 *var_r30;
 
@@ -3384,7 +3384,6 @@ void fn_8022FEB0(s32 arg0);
 void fn_8022FEB0(s32 arg0) {
     void fn_802371E4(void);
     void fn_802371E8(void);
-    extern s32 lbl_804525EC[];
 
     fn_802371E4();
     lbl_804525EC[0] = arg0;

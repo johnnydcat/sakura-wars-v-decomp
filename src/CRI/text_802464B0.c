@@ -10802,5 +10802,5 @@ s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
 
-
-
+/* .rodata of this file (0x803CE298-0x803CE2A0), in ROM order; after the code so that the functions see only their extern declarations */
+__declspec(section ".rodata") u8 lbl_803CE298[5] = "SPSD";

@@ -1,5 +1,7 @@
 /* Functions from 0x8024B954 to 0x8024BC74, a part of text_8024B788.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* .bss of this file (0x8046E560-0x8046E568), in ROM order */
+void *lbl_8046E560[2] = {0};
 
 
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
@@ -4122,7 +4124,6 @@ void fn_8024BC5C(void);
 void fn_8024BC5C(void) {
     void fn_80249CF4(void);
     extern u8 lbl_803CE9F8[];
-    extern void *lbl_8046E560[];
 
     lbl_8046E560[0] = lbl_803CE9F8;
     fn_80249CF4();
@@ -8162,3 +8163,7 @@ extern s32 lbl_8048A02C;
 #pragma fp_contract on
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
+
+/* .rodata of this file (0x803CE9F0-0x803CEA50), in ROM order; after the code so that the functions see only their extern declarations */
+__declspec(section ".rodata") f32 lbl_803CE9F0[2] = { 1.0f, 0.0f };
+__declspec(section ".rodata") u8 lbl_803CE9F8[0x58] = "\nCRI CFT/WII Ver.2.15 Build:Oct 28 2009 11:37:48\n\0Append: MW4302 WII30Jul2008Patch04\n\0\0";

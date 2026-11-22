@@ -1,5 +1,10 @@
 /* Functions from 0x8022D250 to 0x8022D278, a part of text_8022CFE0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* .bss of this file (0x80451A80-0x80451A88), in ROM order */
+#pragma push
+#pragma sdata_threshold 0
+s32 lbl_80451A80[2] = {0};
+#pragma pop
 
 
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
@@ -1990,7 +1995,6 @@ void fn_8022D250(void);
 void fn_8022D250(void);
 #pragma cplusplus reset
 void fn_8022D250(void) {
-    extern s32 lbl_80451A80[];
 
     lbl_80451A80[0] = lbl_80451A80[0] + 1;
 }
@@ -2002,7 +2006,6 @@ void fn_8022D264(void);
 void fn_8022D264(void);
 #pragma cplusplus reset
 void fn_8022D264(void) {
-    extern s32 lbl_80451A80[];
     lbl_80451A80[0] = lbl_80451A80[0] - 1;
 }
 

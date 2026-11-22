@@ -1,5 +1,7 @@
 /* Functions from 0x80287E20 to 0x80289070, a part of text_802813A4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* .bss of this file (0x8048A698-0x8048A908), in ROM order */
+s32 lbl_8048A698[0x9C] = {0};
 
 
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
@@ -7988,7 +7990,6 @@ u8 * fn_80287CB8(void);
 u8 * fn_80287CB8(void);
 
 static inline u8 *fn_80287E70_FindFree(void) {
-    extern s32 lbl_8048A698[];
     s32 i;
     u8 *e = (u8 *) lbl_8048A698 + 0xC;
 
@@ -8033,7 +8034,6 @@ void fn_80287E20(void);
 #pragma cplusplus reset
 void fn_80287E20(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    extern s32 lbl_8048A698[];
 
     memset(lbl_8048A698, 0, 0x26C);
     lbl_8048A698[2] = 8;
@@ -8057,7 +8057,6 @@ u8 * fn_80287E70(void);
 u8 * fn_80287E70(void);
 #pragma cplusplus reset
 u8 *fn_80287E70(void) {
-    extern s32 lbl_8048A698[];
     extern const f32 lbl_803D2500[];
     u8 *e = fn_80287E70_FindFree();
 
@@ -8080,7 +8079,6 @@ void fn_80287EEC(s32 *arg0);
 void fn_80287EEC(s32 *arg0);
 #pragma cplusplus reset
 void fn_80287EEC(s32 *arg0) {
-    extern s32 lbl_8048A698[];
 
     if (arg0 != NULL) {
         *arg0 = 0;
@@ -8296,7 +8294,6 @@ void fn_80288C80(void *arg0,u8 *arg1,u8 *arg2);
 void fn_80288C80(void *arg0,u8 *arg1,u8 *arg2);
 #pragma cplusplus reset
 void fn_80288C80(void *arg0,u8 *arg1,u8 *arg2) {
-extern s32 lbl_8048A698[];
 extern const f32 lbl_803D2500[];
 u32 *src=(u32*)arg1;
 u16 *dst=(u16*)arg2;
@@ -8353,7 +8350,6 @@ void fn_80288E60(void *arg0, u8 *arg1, u8 *arg2);
 void fn_80288E60(void *arg0, u8 *arg1, u8 *arg2);
 #pragma cplusplus reset
 void fn_80288E60(void *arg0, u8 *arg1, u8 *arg2) {
-    extern s32 lbl_8048A698[];
     extern const f32 lbl_803D2500[];
     s32 __cvt_fp2unsigned(f64);
     u32 *src;

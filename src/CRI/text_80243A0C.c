@@ -1,5 +1,11 @@
 /* Functions from 0x80243A0C to 0x80244C38, a part of text_8023FBB4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* .bss of this file (0x80460220-0x80460E28), in ROM order */
+#pragma push
+#pragma sdata_threshold 0
+s32 lbl_80460220[2] = {0};
+u8 lbl_80460228[0xC00] = {0};
+#pragma pop
 
 
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
@@ -5103,8 +5109,6 @@ void fn_80243A18(void) {
     void fn_80244C90();
     void fn_80244CD8();
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    extern s32 lbl_80460220[];
-    extern u8 lbl_80460228[];
 
     fn_80244C38();
     fn_80244C90();
@@ -5132,8 +5136,6 @@ void fn_80243A74(void) {
     void fn_80244CD8();
     void fn_80244C64(void);
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    extern s32 lbl_80460220[];
-    extern u8 lbl_80460228[];
 
     fn_80244C90();
     if (--lbl_80460220[0] == 0) {
@@ -5181,7 +5183,6 @@ s32 fn_80243B24(s32 arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 s32 fn_80243B24(s32 arg0, s32 arg1, s32 arg2) {
 void fn_80243EF0(s32);
-extern u8 lbl_80460228[];
 extern u8 lbl_80412018[48];
 extern const u8 lbl_803CDF80[16];
 s32 i;
@@ -11391,5 +11392,6 @@ s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
 
-
-
+/* .rodata of this file (0x803CDF80-0x803CE0E0), in ROM order; after the code so that the functions see only their extern declarations */
+const u8 lbl_803CDF80[16] = { 0x2e, 0x53, 0x4f, 0xa3, 0xaf, 0x97, 0x11, 0xd2, 0xa5, 0x27, 0, 0x60, 8, 0x94, 0x48, 0xbc };
+__declspec(section ".rodata") u8 lbl_803CDF90[0x150] = "SJUNI Error\0 : NULL pointer is passed.\0E2004090261\0 : Specified handle is invalid.\0E2004090262\0E2004090263\0E2004090264\0E2004090265\0E2004090266\0E2004090267\0E2004090268\0E2004090269\0E2004090270\0E2004090271\0E2004090272\0E2004090273\0E2004090274\0E2004090275\0E2004090276\0E2004090277\0E2004090278\0E2004090279\0E2004090280\0E2004090281\0E2004090282\0";

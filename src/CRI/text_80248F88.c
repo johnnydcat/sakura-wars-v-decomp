@@ -11056,5 +11056,7 @@ s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
 
-
-
+/* .rodata of this file (0x803CE830-0x803CE898), in ROM order; after the code so that the functions see only their extern declarations */
+const char lbl_803CE830[0x2D] = "\nADXWII Ver.1.05 Build:Oct 28 2009 21:11:25\n";
+void *const volatile lbl_803CE860[1] = { (void *)lbl_803CE830 };
+const char lbl_803CE864[0x31] = "1060102: Internal Error: adxm_goto_mwidle_border";

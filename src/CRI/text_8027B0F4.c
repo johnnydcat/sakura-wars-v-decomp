@@ -632,7 +632,7 @@ extern s32 lbl_80453670[];
 extern void *lbl_80471D90[2];
 #pragma pop
 typedef struct CriConfig8027C594 { u32 words[20]; } CriConfig8027C594;
-extern __declspec(section ".data") s32 lbl_80489FDC;
+extern s32 lbl_80489FDC;
 extern __declspec(section ".rodata") const f32 lbl_803D1E8C;
 static inline void CriSetInitError519EC(u8 *state, s32 error) { M2C_FIELD(state,s32 *,0x68)=error; }
 #pragma push
@@ -7743,7 +7743,7 @@ s32 fn_8027CDF8(void *arg0) {
     void fn_802734F8(void *, s32, s32);
     extern void *lbl_8047726C[];
     extern u8 lbl_80414A64[];
-    extern Hook lbl_80489FE0[];
+    extern void (*lbl_80489FE0[])(void *);
     s32 b, a;
     s32 lock[2];
     T3 v1368;
@@ -10242,3 +10242,31 @@ extern s32 lbl_8048A02C;
 #pragma fp_contract on
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
+
+/* .rodata of this file (0x803D1CF8-0x803D1EE0), in ROM order; after the code so that the functions see only their extern declarations */
+/* the default parameter table text_80272868.c copies (0x190 bytes); it shares this file's .rodata (the next
+   object sits at 4 mod 8) */
+const u32 lbl_803D1CF8[101] = {
+    1, 1, 1, 1, 1, 1, 1, 0,
+    0, 0, 0, 0, 1, 1, 0, 1,
+    0, 1, 0xFFFFFFFD, 1, 0xFFFFFFFC, 1, 0, 4,
+    0x00001000, 0, 1, 0x0000003C, 1, 0xFFFFFFFF, 0xFFFFFFFF, 0,
+    0, 0, 0, 0, 0, 0, 1, 0,
+    0xFFFF8AD0, 0xFFFFC950, 0x00001F40, 0x0000EA24, 0x00000FA0, 0x00000FA0, 0x00000029, 0,
+    0, 0, 0, 5, 0, 5, 0xFFFFFFFF, 0,
+    0, 0, 0x7FFFFFFF, 0, 0, 1, 0x0000000A, 0x0000412B,
+    0x00030D40, 0, 0, 1, 0x000104AC, 0x00020958, 0x0007D000, 1,
+    1, 0, 0, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 1, 1,
+    1, 0xFFFFFFFF, 0xFFFFFFFF, 0, 0, 0, 4, 0,
+    0x5A5A5A5A, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0
+};
+__declspec(section ".rodata") const f32 lbl_803D1E8C = 0.0f;
+const char lbl_803D1E90[0x4C] = "%p, %ld, %ld, %ld, %ld, %ld, %ld, %ld, %ld, %ld, %ld, %ld, %ld, %d, %p, %ld";
+
+/* .bss of this file (0x80489FD8-0x80489FE8), in ROM order; after the code so that the functions see only their extern
+   declarations (lbl_80489FE4 is used by text_80272F0C.c) */
+s32 lbl_80489FD8[1] = {0};
+s32 lbl_80489FDC = 0;
+void (*lbl_80489FE0[1])(void *) = {0};
+s32 (*lbl_80489FE4)(void *, void *) = 0;

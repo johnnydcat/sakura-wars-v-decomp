@@ -1,5 +1,10 @@
 /* Functions from 0x80253930 to 0x80254CD4, a part of text_80252228.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* .bss of this file (0x80471D88-0x80471DA8), in ROM order */
+s32 lbl_80471D88 = 0;
+s32 lbl_80471D8C = 0;
+void *lbl_80471D90[2] = {0};
+void *lbl_80471D98[4] = {0};
 #pragma pool_strings on
 #pragma readonly_strings on
 
@@ -636,7 +641,6 @@ extern s32 lbl_80453658[];
 extern s32 lbl_80453670[];
 #pragma push
 #pragma sdata_threshold 0
-extern void *lbl_80471D90[2];
 #pragma pop
 typedef struct CriConfig8027C594 { u32 words[20]; } CriConfig8027C594;
 extern __declspec(section ".data") s32 lbl_80489FDC;
@@ -700,7 +704,6 @@ extern const char lbl_803D1E90[];
 extern u8 lbl_80414640[];
 #pragma push
 #pragma sdata_threshold 0
-extern s32 lbl_80471D8C;
 #pragma pop
 extern s32 lbl_80454BF0[];
 #pragma push
@@ -5175,7 +5178,6 @@ s32 fn_80253AC8(void) {
 void fn_8027B104(void);
 extern u8 lbl_804131F8[],lbl_8041361C[];
 extern void *lbl_8046E738[];
-extern s32 lbl_80471D88,lbl_80471D8C;
 s32 result;
 void *obj;
 s32 p;
@@ -5774,7 +5776,6 @@ void fn_8025494C(s32 *arg0);
 void fn_8025494C(s32 *arg0);
 #pragma cplusplus reset
 void fn_8025494C(s32 *arg0) {
-    extern void *lbl_80471D98[];
     void (*temp_r12)(s32, s32);
     s32 var_r0;
     s32 temp_r5;
@@ -5811,7 +5812,6 @@ void fn_802549CC(s32 *arg0);
 void fn_802549CC(s32 *arg0);
 #pragma cplusplus reset
 void fn_802549CC(s32 *arg0) {
-    extern void *lbl_80471D98[];
     void (*temp_r12)(s32);
     s32 var_r0;
     s32 temp_r5;
@@ -5846,7 +5846,6 @@ s32 fn_80254A50(void *arg0_);
 s32 fn_80254A50(void *arg0_);
 #pragma cplusplus reset
 s32 fn_80254A50(void *arg0_) {
-    extern void *lbl_80471D98[];
     s32 *arg0 = arg0_;
     s32 (*temp_r12)(s32);
     s32 var_r0;
@@ -5886,7 +5885,6 @@ void fn_80254AF4(s32 *arg0, s32 arg1);
 void fn_80254AF4(s32 *arg0, s32 arg1);
 #pragma cplusplus reset
 void fn_80254AF4(s32 *arg0, s32 arg1) {
-    extern void *lbl_80471D98[];
     void (*temp_r12)(s32, s32);
     s32 var_r0;
     s32 temp_r4;
@@ -5921,7 +5919,6 @@ void fn_80254B6C(void *arg0_, s32 arg1);
 void fn_80254B6C(void *arg0_, s32 arg1);
 #pragma cplusplus reset
 void fn_80254B6C(void *arg0_, s32 arg1) {
-    extern void *lbl_80471D98[];
     s32 *arg0 = arg0_;
     void (*temp_r12)(s32, s32);
     s32 var_r0;
@@ -5957,7 +5954,6 @@ void fn_80254BE4(s32 *arg0, s32 arg1);
 void fn_80254BE4(s32 *arg0, s32 arg1);
 #pragma cplusplus reset
 void fn_80254BE4(s32 *arg0, s32 arg1) {
-    extern void *lbl_80471D98[];
     void (*temp_r12)(s32, s32);
     s32 var_r0;
     s32 temp_r4;
@@ -5992,7 +5988,6 @@ void fn_80254C5C(s32 *arg0);
 void fn_80254C5C(s32 *arg0);
 #pragma cplusplus reset
 void fn_80254C5C(s32 *arg0) {
-    extern void *lbl_80471D98[];
     void (*temp_r12)(s32);
     s32 var_r0;
     s32 temp_r4;

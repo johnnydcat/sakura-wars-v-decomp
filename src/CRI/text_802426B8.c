@@ -1,5 +1,11 @@
 /* Functions from 0x802426B8 to 0x80243A0C, a part of text_8023FBB4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* .bss of this file (0x8045BA18-0x80460220), in ROM order */
+#pragma push
+#pragma sdata_threshold 0
+s32 lbl_8045BA18[2] = {0};
+u8 lbl_8045BA20[0x4800] = {0};
+#pragma pop
 
 
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
@@ -4816,8 +4822,6 @@ void fn_802426C4(void) {
     void fn_80244C90();
     void fn_80244CD8();
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    extern s32 lbl_8045BA18[];
-    extern u8 lbl_8045BA20[];
 
     fn_80244C38();
     fn_80244C90();
@@ -4845,8 +4849,6 @@ M2C_UNK fn_80242720(void) {
     void fn_80244CD8();
     void fn_80244C64(void);
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    extern s32 lbl_8045BA18[];
-    extern u8 lbl_8045BA20[];
     s32 temp_r0;
 
     fn_80244C90();
@@ -4897,7 +4899,6 @@ s32 fn_802427D0(s32 arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 s32 fn_802427D0(s32 arg0, s32 arg1, s32 arg2) {
     void fn_80242BA0(s32);
-    extern u8 lbl_8045BA20[];
     extern u8 lbl_80411FE8[];
     extern u8 lbl_803CDD48[];
     u8 *p;
@@ -11465,5 +11466,6 @@ s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
 
-
-
+/* .rodata of this file (0x803CDD48-0x803CDF80), in ROM order; after the code so that the functions see only their extern declarations */
+__declspec(section ".rodata") u8 lbl_803CDD48[16] = { 0x3b, 0x9a, 0x9e, 0x81, 0xd, 0xbb, 0x11, 0xd2, 0xa6, 0xbf, 0x44, 0x45, 0x53, 0x54, 0, 0 };
+__declspec(section ".rodata") u8 lbl_803CDD58[0x228] = "SJRBF Error\0 : NULL pointer is passed.\0E2005120201\0 : Work area size is too short.\0E2005120202\0E2005120203\0E2004090201\0 : Specified handle is invalid.\0E2004090202\0E2004090203\0E2004090204\0E2004090205\0E2004090206\0E2006120701\0E2006120702\0E2004090207\0E2004090208\0E2004090209\0E2004090210\0E2004090211\0E2004090212\0 : Illegal buffer size.\0E2004090219\0E2004090213\0E2004090214\0E2004090215\0E2004090216\0E2004090220\0E2004090217\0E2004090218\0E2004090221\0E2004090222\0E2004090223\0E2004090224\0E2004090225\0E2004090226\0E2004090227\0E2004090228\0E2004090229\0E2004090230\0\0\0\0\0";

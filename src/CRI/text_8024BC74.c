@@ -1,5 +1,14 @@
 /* Functions from 0x8024BC74 to 0x8024F6C8, a part of text_8024BC74.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* .bss of this file (0x8046E568-0x8046E678), in ROM order */
+#pragma push
+#pragma sdata_threshold 0
+s32 lbl_8046E568[1] = {0};
+s32 lbl_8046E56C[1] = {0};
+s32 lbl_8046E570[1] = {0};
+s32 lbl_8046E574[1] = {0};
+u8 lbl_8046E578[0x100] = {0};
+#pragma pop
 
 extern u8 lbl_8046E730[];
 extern u8 lbl_8046E740[];
@@ -5578,7 +5587,6 @@ void fn_8024E50C(void);
 #pragma cplusplus reset
 void fn_8024E50C(void) {
     void fn_80245CF0();
-    extern s32 lbl_8046E568[];
     s32 *p;
 
     p = lbl_8046E568;
@@ -5605,7 +5613,6 @@ void fn_8024E554(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset
 void fn_8024E554(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_80245390(M2C_UNK, s32, s32, s32, s32);
-    extern s32 lbl_8046E56C[];
 
     fn_80245390(2, arg0, arg1, arg2, arg3);
     lbl_8046E56C[0] = arg0;
@@ -5616,7 +5623,6 @@ void fn_8024E5A4(void);
 #pragma cplusplus reset
 void fn_8024E5A4(void) {
     void fn_802451B4(M2C_UNK, s32);
-    extern s32 lbl_8046E56C[];
 
     fn_802451B4(2, lbl_8046E56C[0]);
 }
@@ -5626,7 +5632,6 @@ void fn_8024E5B4(s32 arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 void fn_8024E5B4(s32 arg0, s32 arg1, s32 arg2) {
     s32 fn_80244F60(M2C_UNK, s32, s32, s32, s32);
-    extern s32 lbl_8046E570[];
 
     lbl_8046E570[0] = fn_80244F60(6, arg0, arg1, arg2, arg0);
 }
@@ -5636,7 +5641,6 @@ void fn_8024E5F4(void);
 #pragma cplusplus reset
 void fn_8024E5F4(void) {
     void fn_802451B4(M2C_UNK, s32);
-    extern s32 lbl_8046E570[];
 
     fn_802451B4(6, lbl_8046E570[0]);
 }
@@ -5646,7 +5650,6 @@ void fn_8024E604(s32 arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 void fn_8024E604(s32 arg0, s32 arg1, s32 arg2) {
     s32 fn_80244F60(M2C_UNK, s32, s32, s32, s32);
-    extern s32 lbl_8046E574[];
 
     lbl_8046E574[0] = fn_80244F60(5, arg0, arg1, arg2, arg0);
 }
@@ -5656,7 +5659,6 @@ void fn_8024E644(void);
 #pragma cplusplus reset
 void fn_8024E644(void) {
     void fn_802451B4(M2C_UNK, s32);
-    extern s32 lbl_8046E574[];
 
     fn_802451B4(5, lbl_8046E574[0]);
 }
@@ -5675,7 +5677,6 @@ s32 fn_8024E658(s32 fmt, ...);
 s32 fn_8024E658(s32 fmt, ...) {
  s32 fn_8021AC84(char *,const char *,va_list);
  void fn_80244ED8(s32);
- extern u8 lbl_8046E578[];
  extern u8 lbl_80413050[];
  extern void *lbl_8046E738[];
  va_list ap;
@@ -10778,3 +10779,8 @@ extern s32 lbl_8048A02C;
 #pragma fp_contract on
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
+
+/* .rodata of this file (0x803CEA50-0x803CF5A0), in ROM order; after the code so that the functions see only their extern declarations */
+const char lbl_803CEA50[0x320] = "E1122629 mwPlySetFrmSync: handle is invalid.\0E2010801 mwPlyGetFrmSync: handle is invalid.\0E410131 mwPlyGetFrm: handle is invalid.\0E4110902 Don't use another type get/rel frame API together.\0E1122614 mwPlyGetCurFrm: handle is invalid.\0E1122618 mwPlyIsNextFrmReady: handle is invalid.\0E05111910 mwl_convPtypeFromSFD : Invalid Ptype\0E201301 MWSFD: GetFps failed.\0E301271 mwsffrm_DecideFrmType() : Invalid Pstruct\0E05111911 mwl_convPtypeToSFD : Invalid Ptype\0E410132 mwPlyRelFrm: handle is invalid.\0E1122615 mwPlyRelCurFrm: handle is invalid.\0E3122201 mwPlyGetNextPicUsr: handle is invalid.\0E202231 mwPlyGetNumSkipDisp: handle is invalid.\0E7060504 SFH_Create return NULL.\0E7060505 SFH_Create return NULL.\0E409171 mwPlyGetNumRemainFrm: handle is invalid.\0E602201 mwPlyGetPlayingHdrInf: handle is invalid.";
+const char lbl_803CED70[0x338] = "E1122633 mwPlyEntryFname: handle is invalid.\0E10915B mwPlyEntryFname: fname is NULL.\0E204021: mwPlyEntryFname: Can't entry file'%s'\0E1122634 mwPlyStartSeamless: handle is invalid.\0E1122642 mwPlyLinkStm: handle is invalid.\0E1122641 mwPlySetLpFlg: handle is invalid.\0E1122630 mwPlyStartFnameLp: handle is invalid.\0E10915A mwPlyStartFnameLp: fname is NULL.\0E1122631 mwPlyReleaseLp: handle is invalid.\0E1122635 mwPlyReleaseSeamless: handle is invalid.\0E1122636 mwPlyEntryAfs: handle is invalid.\0E008311 mwPlyEntryAfs: can't entry pid=%d fid=%d\0E1122632 mwPlyStartAfsLp: handle is invalid.\0E407023 mwPlyEntryFnameRange: handle is invalid.\0E407024 mwPlyStartFnameRangeLp: handle is invalid.\0E1122637 mwPlyGetSlFname: handle is invalid.\0E10821B : Invalid value of stm_no : %d\0%08x.%08x\0E05080801 framerate of movie is invalid.\0\0\0\0";
+__declspec(section ".rodata") s8 lbl_803CF0A8[0x4F8] = "E201184 MwsfdBufFmt value is invalid.\0E301272 picture_structure is invalid.\0E301273 chroma_format is invalid.\0E301274 chromapos is invalid.\0E2011911 mwPlyFxCnvFrmZ16: handle is invalid.\0E2011912 mwPlyFxCnvFrmZ16: getfrm is failed.\0E2011913 mwPlyFxCnvFrmZ32: handle is invalid.\0E2011914 mwPlyFxCnvFrmZ32: getfrm is failed.\0E201214 mwPlyFxSetCompoMode: handle is invalid.\0E204011 mwPlyFxSetCompoMode: COMPO_Z needs setting in MWPLY Creation.\0E204012 mwPlyFxSetCompoMode: COMPO_AUTO needs setting in MWPLY Creation.\0E2011915 mwPlyFxGetCompoMode: handle is invalid.\0E306091 MWSFSFX_SetOutBufSize: handle is invalid.\0E307092 mwPlyFxGetOutBufPitchHeight: handle is invalid.\0E2011918 mwPlyFxSetOutZscale: handle is invalid.\0E2011919 mwPlyFxGetOutZscale: handle is invalid.\0E2011920 mwPlyFxSetOutZoffset: handle is invalid.\0E2011921 mwPlyFxGetOutZoffset: handle is invalid.\0E201211 mwPlyCreate: can't create AddInfSJ\0SFXINFS\0SFXINFE\0CRITAGS\0CRITAGE\0W2121001 mwPlyAttachAddInfBuf(): bufsize is short.\0E202283 MWSFD_MakeTblZ16: handle is invalid.\0E202284 MWSFD_MakeTblZ16: getfrm is failed.\0E202285 MWSFD_MakeTblZ32: handle is invalid.\0E202286 MWSFD_MakeTblZ32: getfrm is failed.\0E404010 mwPlySetCnvBottomUp: handle is invalid.\0E404011 mwPlyGetCnvBottomUp: handle is invalid.\0\0\0\0\0\0";

@@ -1,5 +1,7 @@
 /* Functions from 0x802822F0 to 0x8028678C, a part of text_802813A4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* .bss of this file (0x8048A020-0x8048A028), in ROM order */
+s32 lbl_8048A020[2] = {0};
 
 
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
@@ -7053,7 +7055,6 @@ M2C_UNK fn_80282750(void);
 M2C_UNK fn_80282750(void);
 #pragma cplusplus reset
 M2C_UNK fn_80282750(void) {
-    extern s32 lbl_8048A020[];
 
     return lbl_8048A020[0]++;
 }
@@ -7065,7 +7066,6 @@ M2C_UNK fn_80282764(void);
 M2C_UNK fn_80282764(void);
 #pragma cplusplus reset
 M2C_UNK fn_80282764(void) {
-    extern s32 lbl_8048A020[];
 
     return lbl_8048A020[0]--;
 }
@@ -11201,3 +11201,8 @@ extern s32 lbl_8048A02C;
 #pragma fp_contract on
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
+
+/* .rodata of this file (0x803D21A8-0x803D2208), in ROM order; after the code so that the functions see only their extern declarations */
+const char lbl_803D21A8[0x20] = "before seeki\0after seeki\0\0\0\0\0\0\0";
+const u8 lbl_803D21C8[0x20] = "SofdecStream            \0Ver.\0\0";
+__declspec(section ".rodata") u8 lbl_803D21E8[0x20] = "SofdecStream2           \0Ver.\0\0";

@@ -1,5 +1,8 @@
 /* Functions from 0x80289070 to 0x80289220, a part of text_802813A4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* .bss of this file (0x8048A908-0x8048A910), in ROM order */
+s32 lbl_8048A908[1] = {0};
+u8 *lbl_8048A90C[1] = {0};
 
 
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
@@ -8108,9 +8111,7 @@ void fn_80289070(void);
 void fn_80289070(void);
 #pragma cplusplus reset
 void fn_80289070(void) {
-    extern s32 lbl_8048A908[];
     extern u8 lbl_803D2730[];
-    extern u8 *lbl_8048A90C[];
 
     if (lbl_8048A908[0] < 1) {
         lbl_8048A90C[0] = lbl_803D2730;
@@ -8125,7 +8126,6 @@ void fn_8028909C(void);
 void fn_8028909C(void);
 #pragma cplusplus reset
 void fn_8028909C(void) {
-    extern s32 lbl_8048A908[];
 
     if (lbl_8048A908[0] > 0) {
         lbl_8048A908[0] -= 1;

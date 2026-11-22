@@ -1,5 +1,12 @@
 /* Functions from 0x80244C38 to 0x80244D08, a part of text_8023FBB4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* .bss of this file (0x80460E28-0x80460E38), in ROM order */
+#pragma push
+#pragma sdata_threshold 0
+volatile s32 lbl_80460E28[1] = {0};
+s32 lbl_80460E2C[1] = {0};
+volatile s32 lbl_80460E30[2] = {0};
+#pragma pop
 
 
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
@@ -5361,8 +5368,6 @@ void fn_80244C38(void);
 void fn_80244C38(void) {
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
-    extern volatile s32 lbl_80460E28[];
-    extern volatile s32 lbl_80460E30[];
 
     lbl_80460E30[0]++;
     if (lbl_80460E30[0] == 1) {
@@ -5383,8 +5388,6 @@ void fn_80244C64(void);
 void fn_80244C64(void);
 #pragma cplusplus reset
 void fn_80244C64(void) {
-    extern volatile s32 lbl_80460E28[];
-    extern volatile s32 lbl_80460E30[];
 
     lbl_80460E30[0]--;
     if (lbl_80460E30[0] == 0) {
@@ -5405,8 +5408,6 @@ void fn_80244C90(void);
 void fn_80244C90(void);
 #pragma cplusplus reset
 void fn_80244C90(void) {
-    extern volatile s32 lbl_80460E28[];
-    extern s32 lbl_80460E2C[];
     s32 OSDisableInterrupts();
 
     if (lbl_80460E28[0] == 0) {
@@ -5428,8 +5429,6 @@ void fn_80244CD8(void);
 void fn_80244CD8(void);
 #pragma cplusplus reset
 void fn_80244CD8(void) {
-extern volatile s32 lbl_80460E28[];
-extern s32 lbl_80460E2C[];
 M2C_UNK OSRestoreInterrupts(s32);
 lbl_80460E28[0]--;
 if(lbl_80460E28[0]==0) OSRestoreInterrupts(lbl_80460E2C[0]);

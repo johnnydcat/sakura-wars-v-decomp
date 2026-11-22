@@ -1,5 +1,14 @@
 /* Functions from 0x8023D288 to 0x8023ED88, a part of text_8023D288.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* .bss of this file (0x80454E28-0x804552B8), in ROM order */
+#pragma push
+#pragma sdata_threshold 0
+void *lbl_80454E28[1] = {0};
+s32 lbl_80454E2C[1] = {0};
+s32 lbl_80454E30[1] = {0};
+s32 lbl_80454E34[0x53] = {0};
+u8 lbl_80454F80[0x338] = {0};
+#pragma pop
 
 
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
@@ -1572,7 +1581,6 @@ static inline s32 inline_80272D28(void *arg0) {
     return 0;
 }
 static inline void *inline_8023D288(void *table, s8 *name) {
-    extern s32 lbl_80454E2C[];
     s32 strncmp(void *, s8 *, s32);
     s32 count;
     s32 i;
@@ -3579,7 +3587,6 @@ s32 fn_8023D288(s8 *arg0, s32 *arg1);
 s32 fn_8023D288(s8 *arg0, s32 *arg1);
 #pragma cplusplus reset
 s32 fn_8023D288(s8 *arg0, s32 *arg1) {
-    extern void *lbl_80454E28[];
     void *entry;
 
     entry = lbl_80454E28[0];
@@ -3601,8 +3608,6 @@ void fn_8023D33C(void);
 void fn_8023D33C(void);
 #pragma cplusplus reset
 void fn_8023D33C(void) {
-    extern s32 lbl_80454E30[];
-    extern s32 lbl_80454E34[];
     void (*func)(s32) = (void (*)(s32))lbl_80454E30[0];
 
     if (func != NULL) {
@@ -3619,7 +3624,6 @@ void fn_8023D360(void *arg0, void *arg1, M2C_UNK arg2);
 void fn_8023D360(void *arg0, void *arg1, M2C_UNK arg2);
 #pragma cplusplus reset
 void fn_8023D360(void *arg0, void *arg1, M2C_UNK arg2) {
-extern s32 lbl_80454E30[];
 extern const u8 lbl_803CC7D0[];
 s32 strncmp(void*,s8*,s32);
 u32 strlen(s8*);
@@ -3658,7 +3662,6 @@ void fn_8023D5C8(s32 arg0) {
         u8 pad[0x148];
         struct Slot slots[32];
     };
-    extern s32 lbl_80454E30[];
     extern const u8 lbl_803CC7D0[];
     u32 strlen(s8 *);
     s32 strncmp(void *, s8 *, s32);
@@ -3692,7 +3695,6 @@ void fn_8023D67C(void *arg0);
 void fn_8023D67C(void *arg0);
 #pragma cplusplus reset
 void fn_8023D67C(void *arg0) {
- extern s32 lbl_80454E30[];
  extern const u8 lbl_803CC7D0[];
  u32 strlen(s8 *);
  M2C_UNK memcpy();
@@ -3737,7 +3739,7 @@ s32 fn_8023D7BC(s32 a0, s32 arg1, s32 arg2);
 s32 fn_8023D7BC(s32 a0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 s32 fn_8023D7BC(s32 a0, s32 arg1, s32 arg2) {
-extern s32 lbl_80454E30[];extern const u8 lbl_803CC7D0[];
+extern const u8 lbl_803CC7D0[];
 u32 strlen(s8*);s32 strncmp(void*,s8*,s32);M2C_UNK memcpy(void*,const void*,u32);
 void fn_80249918(void*,s32,void*);void fn_80249940(s32,s32,s32,...);void fn_8023DCEC(s8*,s8*,s8*);
 s8 path[0x12C],file[0x12C];u8 *base=(u8*)lbl_80454E30;
@@ -3831,8 +3833,6 @@ void fn_8023DE84(s32 arg);
 #pragma cplusplus reset
 void fn_8023DE84(s32 arg) {
 void *arg0=(void *)arg;
-extern s32 lbl_80454E30[];
-extern s32 lbl_80454E34[];
 extern const u8 lbl_803CC7D0[];
 void (*cb)(s32,const u8 *,s32);
 void (*func)(s32);
@@ -3856,8 +3856,6 @@ s32 fn_8023DF44(void *arg0);
 s32 fn_8023DF44(void *arg0);
 #pragma cplusplus reset
 s32 fn_8023DF44(void *arg0) {
-extern s32 lbl_80454E30[];
-extern s32 lbl_80454E34[];
 extern const u8 lbl_803CC7D0[];
 void (*cb)(s32,const u8 *,s32);
 s32 (*func)(s32);
@@ -3877,8 +3875,6 @@ s32 fn_8023E004(s32 arg, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 s32 fn_8023E004(s32 arg, s32 arg1, s32 arg2) {
 void *arg0=(void *)arg;
-extern s32 lbl_80454E30[];
-extern s32 lbl_80454E34[];
 extern const u8 lbl_803CC7D0[];
 void (*cb)(s32,const u8 *,s32);
 s32 (*func)(s32,s32,s32);
@@ -3897,8 +3893,6 @@ M2C_UNK fn_8023E0C4(void *arg0, s32 arg1, s32 arg2);
 M2C_UNK fn_8023E0C4(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 M2C_UNK fn_8023E0C4(void *arg0, s32 arg1, s32 arg2) {
-    extern s32 lbl_80454E30[];
-    extern s32 lbl_80454E34[];
     extern const u8 lbl_803CC7D0[];
     s32 (*func)(s32, s32, s32);
     void (*cb)(s32, const u8 *, s32);
@@ -3931,8 +3925,6 @@ void fn_8023E184(void *arg0);
 void fn_8023E184(void *arg0);
 #pragma cplusplus reset
 void fn_8023E184(void *arg0) {
-    extern s32 lbl_80454E30[];
-    extern s32 lbl_80454E34[];
     extern const u8 lbl_803CC7D0[];
     void (*func)(s32);
     void (*cb)(s32, const u8 *, s32);
@@ -3962,7 +3954,6 @@ void fn_8023E210(void);
 void fn_8023E210(void);
 #pragma cplusplus reset
 void fn_8023E210(void) {
-    extern u8 lbl_80454F80[];
     void (**obj)(void *);
     void (*cb)(void *);
     u8 *entry;
@@ -3988,8 +3979,6 @@ s32 fn_8023E278(void *arg0);
 s32 fn_8023E278(void *arg0);
 #pragma cplusplus reset
 s32 fn_8023E278(void *arg0) {
-    extern s32 lbl_80454E30[];
-    extern s32 lbl_80454E34[];
     extern const u8 lbl_803CC7D0[];
     s32 (*func)(s32);
     void (*cb)(s32, const u8 *, s32);
@@ -4028,7 +4017,7 @@ s32 fn_8023E338(s32 a0);
 s32 fn_8023E338(s32 a0);
 #pragma cplusplus reset
 s32 fn_8023E338(s32 a0){
-extern s32 lbl_80454E30[];extern const u8 lbl_803CC7D0[];
+extern const u8 lbl_803CC7D0[];
 u32 strlen(s8*);s32 strncmp(void*,s8*,s32);M2C_UNK memcpy(void*,const void*,u32);
 void fn_80249918(void*,s32,void*);void fn_80249940(s32,s32,s32,...);
 s8 path[0x12C],file[0x12C];u8 *base=(u8*)lbl_80454E30;
@@ -4067,8 +4056,6 @@ s32 fn_8023E6C0(void *arg0);
 s32 fn_8023E6C0(void *arg0);
 #pragma cplusplus reset
 s32 fn_8023E6C0(void *arg0) {
-extern s32 lbl_80454E30[];
-extern s32 lbl_80454E34[];
 extern const u8 lbl_803CC7D0[];
 void (*cb)(s32,const u8 *,s32);
 s32 (*func)(s32);
@@ -4087,8 +4074,6 @@ s32 fn_8023E780(void *arg0);
 s32 fn_8023E780(void *arg0);
 #pragma cplusplus reset
 s32 fn_8023E780(void *arg0) {
-    extern s32 lbl_80454E30[];
-    extern s32 lbl_80454E34[];
     extern const u8 lbl_803CC7D0[];
     s32 (*func)(s32);
     void (*cb)(s32, const u8 *, s32);
@@ -4124,8 +4109,6 @@ void fn_8023E840(s32 arg0, s32 arg1);
 void fn_8023E840(s32 arg0, s32 arg1);
 #pragma cplusplus reset
 void fn_8023E840(s32 arg0, s32 arg1) {
-    extern s32 lbl_80454E30[];
-    extern s32 lbl_80454E34[];
 
     if (arg0 == 0) {
         lbl_80454E30[0] = 0;
@@ -4145,7 +4128,6 @@ s32 fn_8023E874(void *name, s32 arg1, s32 arg2, s32 arg3);
 s32 fn_8023E874(void *name, s32 arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset
 s32 fn_8023E874(void *name, s32 arg1, s32 arg2, s32 arg3) {
-    extern s32 lbl_80454E30[];
     extern const u8 lbl_803CC7D0[];
     u32 strlen(s8 *);
     s32 strncmp(void *, s8 *, s32);
@@ -4202,7 +4184,7 @@ s32 fn_8023EA24(u8 *arg0,s32 arg1);
 s32 fn_8023EA24(u8 *arg0,s32 arg1);
 #pragma cplusplus reset
 s32 fn_8023EA24(u8 *arg0,s32 arg1) {
-extern s32 lbl_80454E30[]; extern const u8 lbl_803CC7D0[];
+ extern const u8 lbl_803CC7D0[];
 u32 strlen(s8*); s32 strncmp(void*,s8*,s32);
 s32 params[5]; u8 *base=(u8*)lbl_80454E30; u32 i, off; u8 *slots; void *found; s32 len; u8 *entry;
 if(!arg0) { if(M2C_FIELD(base,void**,0)) ((void(*)(s32,const u8*,s32))M2C_FIELD(base,void**,0))(M2C_FIELD(base,s32*,4),lbl_803CC7D0+2569,0); return -1; }
@@ -4224,7 +4206,7 @@ s32 fn_8023EB8C(u8 *arg0,s32 arg1,s32 *arg2);
 s32 fn_8023EB8C(u8 *arg0,s32 arg1,s32 *arg2);
 #pragma cplusplus reset
 s32 fn_8023EB8C(u8 *arg0,s32 arg1,s32 *arg2) {
-extern s32 lbl_80454E30[]; extern const u8 lbl_803CC7D0[];
+ extern const u8 lbl_803CC7D0[];
 u32 strlen(s8*); s32 strncmp(void*,s8*,s32);
 s32 params[5]; u8 *base=(u8*)lbl_80454E30; u32 i, off; u8 *slots; void *found; s32 len; u8 *entry;
 if(!arg0) { if(M2C_FIELD(base,void**,0)) ((void(*)(s32,const u8*,s32))M2C_FIELD(base,void**,0))(M2C_FIELD(base,s32*,4),lbl_803CC7D0+0xA75,0); return -1; }
@@ -4249,8 +4231,6 @@ s32 fn_8023ECFC(void *arg0);
 s32 fn_8023ECFC(void *arg0);
 #pragma cplusplus reset
 s32 fn_8023ECFC(void *arg0) {
-    extern s32 lbl_80454E30[];
-    extern s32 lbl_80454E34[];
     extern const u8 lbl_803CC7D0[];
     void (*func)(s32, const u8 *, s32);
     s32 (*method)(s32, s32, s32, s32);
@@ -10970,5 +10950,5 @@ s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
 
-
-
+/* .rodata of this file (0x803CC7D0-0x803CD380), in ROM order; after the code so that the functions see only their extern declarations */
+const u8 lbl_803CC7D0[0xBB0] = "cvFsAddDev #1:illegal device name\0cvFsAddDev #2:illegal I/F func name\0cvFsAddDev #3:can not add device\0cvFsDelDev #1:illegal device name\0cvFsSetDefDev #1:illegal device name\0cvFsSetDefDev #2:unknown device name\0cvFsOpen #1:illegal file name\0cvFsOpen #3:can not allocate handle\0%s:%s\0cvFsOpen #2:illegal device name\0cvFsOpen #4:device not found\0cvFsOpen #5:vtbl error\0cvFsOpen #6:can not open file\0cvFsClose #1:handle error\0cvFsClose #2:vtbl error\0cvFsTell #1:handle error\0cvFsTell #2:vtbl error\0cvFsSeek #1:handle error\0cvFsSeek #2:vtbl error\0cvFsReqRd #1:handle error\0cvFsReqRd #2:vtbl error\0cvFsReqWr #1:handle error\0cvFsReqWr #2:vtbl error\0cvFsStopTr #1:handle error\0cvFsStopTr #2:vtbl error\0cvFsGetStat #1:handle error\0cvFsGetStat #2:vtbl error\0cvFsGetFileSize #1:illegal file name\0cvFsGetFileSize #2:illegal device name\0cvFsGetFileSize #3:device not found\0cvFsGetFileSize #4:vtbl error\0cvFsGetFileSizeEx #1:illegal file name\0cvFsGetFileSizeEx #2:illegal device name\0cvFsGetFileSizeEx #3:device not found\0cvFsGetFileSizeEx #4:vtbl error\0cvFsGetFileSizeByHndl #1:illegal file handle\0cvFsGetFileSizeByHndl #2:command not found\0cvFsIsFileOpened #1:illegal file handle\0cvFsGetFreeSize #5:device not found\0cvFsGetFreeSize #6:vtbl error\0cvFsGetSctLen #1:handle error\0cvFsGetSctLen #2:vtbl error\0cvFsSetSctLen #3:handle error\0cvFsSetSctLen #4:vtbl error\0cvFsGetNumTr #1:handle error\0cvFsGetNumTr #2:vtbl error\0cvFsChangeDir #1:illegal directory name\0cvFsChangeDir #2:illegal device name\0cvFsChangeDir #3:device not found\0cvFsChangeDir #4:vtbl error\0cvFsIsExistFile #1:illegal file name\0cvFsIsExistFile #2:illegal device name\0cvFsIsExistFile #3:device not found\0cvFsIsExistFile #4:vtbl error\0cvFsGetMaxByteRate #1:handle error\0cvFsGetMaxByteRate #2:vtbl error\0cvFsMakeDir #1:illegal directory name\0cvFsMakeDir #2:illegal device name\0cvFsMakeDir #3:device not found\0cvFsMakeDir #4:vtbl error\0cvFsRemoveDir #1:illegal directory name\0cvFsRemoveDir #2:illegal device name\0cvFsRemoveDir #3:device not found\0cvFsRemoveDir #4:vtbl error\0cvFsDeleteFile #1:illegal file name\0cvFsDeleteFile #2:illegal device name\0cvFsDeleteFile #3:device not found\0cvFsDeleteFile #4:vtbl error\0cvFsGetDevName #1:vtbl error\0cvFsOptFn1 #1:handle error\0cvFsOptFn1 #2:vtbl error\0cvFsOptFn2 #1:handle error\0cvFsOptFn2 #2:vtbl error\0cvFsSetCurVolume #1:illegal device name\0cvFsSetCurVolume #2:illegal image handle\0cvFsSetCurVolume #3:device not found\0cvFsAddVolumeEx #1:illegal device name\0cvFsAddVolumeEx #2:illegal volume name\0cvFsAddVolumeEx #3:illegal image handle\0cvFsAddVolumeEx #3:device not found\0cvFsDelVolume #1:illegal device name\0cvFsDelVolume #2:illegal volume name\0cvFsDelVolume #3:device not found\0cvFsGetVolumeInfo #1:illegal device name\0cvFsGetVolumeInfo #2:illegal volume name\0cvFsGetVolumeInfo #3:device not found\0cvFsSetDefVol #1:illegal device name\0cvFsSetDefVol #2:illegal volume name\0cvFsSetDefVol #3:device not found\0cvFsReqClose #1:illegal file handle\0cvFsIsAvailableRetry #1:illegal file handle\0\0\0\0\0\0\0";

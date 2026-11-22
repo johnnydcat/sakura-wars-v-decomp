@@ -10462,3 +10462,7 @@ s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma cplusplus reset
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
+
+/* .rodata of this file (0x803CC6D8-0x803CC6F0), in ROM order; after the code so that the functions see only their extern declarations */
+__declspec(section ".rodata") const f32 lbl_803CC6D8[2] = { 0.0f, 0.0f };
+const f32 lbl_803CC6E0[4] = { 0.0f, 2.1474836e+09f, -2.1474836e+09f, 0.0f };

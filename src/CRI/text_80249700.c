@@ -1,5 +1,17 @@
 /* Functions from 0x80249700 to 0x80249CF4, a part of text_802464B0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* .bss of this file (0x8046A1C0-0x8046C500), in ROM order; the first two are used only by text_80248F88.c, whose code
+   shows they are not its own (defining them there changes its code) */
+#pragma push
+#pragma sdata_threshold 0
+s32 lbl_8046A1C0[1] = {0};
+s32 lbl_8046A1C4[1] = {0};
+#pragma force_active on
+u8 lbl_8046A1C8[0x231C] = {0};  /* nothing in the ROM's code names it */
+#pragma force_active reset
+s32 lbl_8046C4E4[1] = {0};
+const void *lbl_8046C4E8[6] = {0};
+#pragma pop
 
 
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
@@ -6278,7 +6290,6 @@ s32 fn_80249700(s32 arg0, s32 arg1);
 #pragma cplusplus reset
 s32 fn_80249700(s32 arg0, s32 arg1) {
     void fn_802494A4(s32);
-    extern s32 lbl_8046C4E4[];
     s32 var_r3;
     s32 var_r31;
 
@@ -6675,7 +6686,6 @@ s32 fn_80249904(void);
 #pragma cplusplus reset
 s32 fn_80249904(void) {
 extern const u8 lbl_803CE8E0[];
-extern const void *lbl_8046C4E8[];
 lbl_8046C4E8[0]=lbl_803CE8E0;
 return (s32)lbl_803CE8E0;
 }
@@ -10976,5 +10986,8 @@ s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
 
-
-
+/* .rodata of this file (0x803CE898-0x803CE940), in ROM order; after the code so that the functions see only their extern declarations */
+const char lbl_803CE898[0x3C] = "\nADXWIISDK Ver.30Jul2008Patch04 Build:Oct 28 2009 21:11:25\n";
+__declspec(section ".rodata") const volatile s32 lbl_803CE8D4[1] = { (s32)lbl_803CE898 };
+__declspec(section ".rodata") u8 lbl_803CE8D8[8] = "MFS\0GCD";
+const u8 lbl_803CE8E0[0x60] = "\nCRI CRW:STD/WII Ver.0.83 Build:Oct 28 2009 21:11:25\n\0Append: MW4302 WII30Jul2008Patch04\n\0\0\0\0\0\0";

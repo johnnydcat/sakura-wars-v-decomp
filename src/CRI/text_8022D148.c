@@ -1362,6 +1362,11 @@ typedef struct CallbackPair {
     /* 0x8 */ void (*func1)(s32);
     /* 0xC */ s32 arg1;
 } CallbackPair;
+/* .bss of this file (0x80451A70-0x80451A80), in ROM order */
+#pragma push
+#pragma sdata_threshold 0
+CallbackPair lbl_80451A70 = {0};
+#pragma pop
 typedef struct FragmentInfo {
     /* 0x0 */ s32 exception_info;
     /* 0x4 */ s32 toc;
@@ -1978,7 +1983,6 @@ void fn_8022D148(void) {
     void fn_802371E4(void);
     void fn_802371E8(void);
     void fn_802409C0(void);
-    extern CallbackPair lbl_80451A70;
     CallbackPair *pair;
     void (*func)(s32);
 

@@ -8817,3 +8817,6 @@ extern s32 lbl_8048A02C;
 #pragma fp_contract on
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
+
+/* .rodata of this file (0x803D2208-0x803D2210), in ROM order; after the code so that the functions see only their extern declarations */
+const s8 lbl_803D2208[7] = "TMR_CH";

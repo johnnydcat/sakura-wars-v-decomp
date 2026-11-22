@@ -4604,7 +4604,8 @@ typedef struct UnkCallback {
     /* 0xC */ s32 unkC;
 } UnkCallback;
 
-extern UnkCallback lbl_8045AB88;
+/* .bss of this file (0x8045AB88-0x8045AB98), in ROM order */
+UnkCallback lbl_8045AB88 = {0};
 
 #pragma push
 #pragma peephole off
@@ -11211,5 +11212,5 @@ s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
 
-
-
+/* .rodata of this file (0x803CD608-0x803CD9A0), in ROM order; after the code so that the functions see only their extern declarations */
+const char lbl_803CD608[0x398] = "E2005012801: Invalid parameter=sj (LSC_Create)\n\0E2005012802: Not enough instance (LSC_Create)\n\0E2005012807: Invalid parameter lsc=NULL\n\0E2005012805: Invalid parameter lsc=NULL\n\0E2005012803: Invalid parameter lsc=NULL\n\0E2005012804: Invalid parameter fname=%s\n\0E2005012806: Invalid parameter lsc=NULL\n\0E2005012808: Invalid parameter lsc=NULL\n\0E2005012809: Invalid parameter lsc=NULL\n\0E2005012810: Invalid parameter lsc=NULL\n\0E2005012811: Invalid parameter lsc=NULL\n\0E2005012812: Invalid parameter no=%d\n\0E2005012813: Invalid parameter lsc=NULL\n\0E2005012814: Can not find stream ID =%d\n\0E2005012815: Invalid parameter lsc=NULL\n\0E2005012816: Can not find stream ID =%d\n\0E2005012817: Invalid parameter lsc=NULL\n\0E2005012818: Can not find stream ID =%d\n\0E2005012819: Invalid parameter lsc=NULL\n\0E2005012820: Invalid parameter min_val=%d\n\0E2005012821: Invalid parameter lsc=NULL\n\0E2005012822: Invalid parameter lsc=NULL\n\0\0\0\0\0\0";

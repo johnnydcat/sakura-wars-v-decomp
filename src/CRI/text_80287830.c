@@ -8895,3 +8895,7 @@ extern s32 lbl_8048A02C;
 #pragma fp_contract on
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
+
+/* .rodata of this file (0x803D2460-0x803D2500), in ROM order; after the code so that the functions see only their extern declarations */
+__declspec(section ".rodata") u8 lbl_803D2460[0x32] = "\nCRI SFX/WII Ver.2.48 Build:Oct 28 2009 11:38:06\n";
+__declspec(section ".rodata") char lbl_803D2494[0x6C] = "E201194: sfx_InitHn: work size is short.\0E201281: SfxZHn: can't create.\0E202011: SfxAHn: can't create.\0\0\0\0\0";

@@ -1,5 +1,11 @@
 /* Functions from 0x80240C18 to 0x80241898, a part of text_8023FBB4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* .bss of this file (0x8045AB98-0x8045B590), in ROM order */
+#pragma push
+#pragma sdata_threshold 0
+s32 lbl_8045AB98[1] = {0};
+s32 lbl_8045AB9C[0x27D] = {0};
+#pragma pop
 
 
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
@@ -4410,8 +4416,6 @@ void fn_80240CA4(s32 arg0, s32 arg1);
 void fn_80240CA4(s32 arg0, s32 arg1);
 #pragma cplusplus reset
 void fn_80240CA4(s32 arg0, s32 arg1) {
-    extern s32 lbl_8045AB98[8];
-    extern s32 lbl_8045AB9C[8];
 
     lbl_8045AB98[0] = arg0;
     lbl_8045AB9C[0] = arg1;
@@ -4430,7 +4434,6 @@ s32 fn_80240CB8(u8 *arg0);
 s32 fn_80240CB8(u8 *arg0);
 #pragma cplusplus reset
 s32 fn_80240CB8(u8 *arg0) {
-    extern s32 lbl_8045AB98[];
     extern u8 lbl_803CD9D4[];
     u32 strlen(s8 *);
     void fn_80249940(s32, s32, s32, ...);
@@ -4472,7 +4475,6 @@ void * fn_80240D88(void *arg0, s32 arg1, s32 arg2);
 void * fn_80240D88(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 void *fn_80240D88(void *arg0, s32 arg1, s32 arg2) {
-extern s32 lbl_8045AB98[];
 extern u8 lbl_803CD9D4[];
 void fn_80249918(void *,s32,void *);
 void fn_80249940(s32,s32,s32,...);
@@ -4545,8 +4547,6 @@ void fn_80240F8C(void *arg0);
 #pragma cplusplus reset
 void fn_80240F8C(void *arg0) {
 #pragma global_optimizer reset
-    extern s32 lbl_8045AB98[];
-    extern s32 lbl_8045AB9C[];
     extern u8 lbl_803CD9D4[];
     M2C_UNK fn_80244D08();
     M2C_UNK fn_80244D70();
@@ -4588,7 +4588,6 @@ s32 fn_80241028(void *arg0, s32 arg1, s32 arg2);
 s32 fn_80241028(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 s32 fn_80241028(void *arg0, s32 arg1, s32 arg2) {
-extern s32 lbl_8045AB98[], lbl_8045AB9C[];
 extern u8 lbl_803CD9D4[];
 M2C_UNK fn_80244D08(); M2C_UNK fn_80244D70();
 void (*cb)(s32,u8 *,s32);
@@ -4625,8 +4624,6 @@ s32 fn_80241118(void *arg0);
 s32 fn_80241118(void *arg0);
 #pragma cplusplus reset
 s32 fn_80241118(void *arg0) {
-    extern s32 lbl_8045AB98[];
-    extern s32 lbl_8045AB9C[];
     extern u8 lbl_803CD9D4[];
     void (*cb)(s32, u8 *, s32);
     u8 *base;
@@ -4658,7 +4655,6 @@ s32 fn_80241178(void *a0,s32 arg1,s32 a2);
 s32 fn_80241178(void *a0,s32 arg1,s32 a2);
 #pragma cplusplus reset
 s32 fn_80241178(void *a0,s32 arg1,s32 a2) {
-extern s32 lbl_8045AB98[];
 extern u8 lbl_803CD9D4[];
 M2C_UNK fn_80244D08(); M2C_UNK fn_80244D70();
 u32 strlen(s8 *);
@@ -4738,8 +4734,6 @@ void fn_80241410(void *arg0);
 #pragma cplusplus reset
 void fn_80241410(void *arg0) {
 #pragma global_optimizer on
-    extern s32 lbl_8045AB98[];
-    extern s32 lbl_8045AB9C[];
     extern u8 lbl_803CD9D4[];
     M2C_UNK fn_80244D08();
     M2C_UNK fn_80244D70();
@@ -4774,8 +4768,6 @@ s32 fn_80241484(void *arg0);
 s32 fn_80241484(void *arg0);
 #pragma cplusplus reset
 s32 fn_80241484(void *arg0) {
-    extern s32 lbl_8045AB98[8];
-    extern s32 lbl_8045AB9C[8];
     extern u8 lbl_803CD9D4[];
     void (*cb)(s32, u8 *, s32);
     u8 *base;
@@ -4806,8 +4798,6 @@ s32 fn_802414E8(void *arg0);
 s32 fn_802414E8(void *arg0);
 #pragma cplusplus reset
 s32 fn_802414E8(void *arg0) {
-    extern s32 lbl_8045AB98[8];
-    extern s32 lbl_8045AB9C[8];
     extern u8 lbl_803CD9D4[];
     void (*cb)(s32, u8 *, s32);
     u8 *base;
@@ -4838,8 +4828,6 @@ void fn_80241548(void *arg0, s32 arg1);
 void fn_80241548(void *arg0, s32 arg1);
 #pragma cplusplus reset
 void fn_80241548(void *arg0, s32 arg1) {
-    extern s32 lbl_8045AB98[];
-    extern s32 lbl_8045AB9C[];
     extern u8 lbl_803CD9D4[];
     void (*cb)(s32, u8 *, s32);
     u8 *base;
@@ -4881,8 +4869,6 @@ s32 fn_802415C0(void *arg0);
 s32 fn_802415C0(void *arg0);
 #pragma cplusplus reset
 s32 fn_802415C0(void *arg0) {
-    extern s32 lbl_8045AB98[];
-    extern s32 lbl_8045AB9C[];
     extern u8 lbl_803CD9D4[];
     void (*cb)(s32, u8 *, s32);
     u8 *base;
@@ -4953,7 +4939,6 @@ s32 fn_80241620(void *arg0, s32 arg1);
 s32 fn_80241620(void *arg0, s32 arg1);
 #pragma cplusplus reset
 s32 fn_80241620(void *arg0, s32 arg1) {
-    extern s32 lbl_8045AB98[];
     s32 *base = lbl_8045AB98;
     if (arg0 == NULL) {
         return 0;
@@ -11275,5 +11260,7 @@ s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
 
-
-
+/* .rodata of this file (0x803CD9A0-0x803CDBE8), in ROM order; after the code so that the functions see only their extern declarations */
+const char lbl_803CD9A0[0x2F] = "\nMFCI/WII Ver.1.23 Build:Oct 28 2009 21:11:24\n";
+__declspec(section ".rodata") const volatile s32 lbl_803CD9D0 = (s32)lbl_803CD9A0;
+__declspec(section ".rodata") u8 lbl_803CD9D4[0x214] = "E01100308:length of '%s' is over %d bytes.(mfci_get_adr_size)\0E01100301:fname is null.(mfCiOpen)\0E01100302:rw is illigal.(mfCiOpen)\0E01100303:not enough handle resource.(mfCiOpen)\0E0092912:handl is null.\0E01100305:handl is null.\0E01100306:handl is null.\0E01100307:handl is null.\0E01100308:nsct < 0.(mfCiReqRd)\0E01100309:buf is null.(mfCiReqRd)\0E0040301:handl is null.\0E0040302:handl is null.\0E1041001:invalid entry number.(mfCiOpenEntry)\0E1041002:rw is illigal.(mfCiOpenEntry)\0E1041002:not enough handle resource.(mfCiOpenEntry)\0\0\0";

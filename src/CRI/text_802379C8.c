@@ -1,5 +1,11 @@
 /* Functions from 0x802379C8 to 0x80238790, a part of text_802379C8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* .bss of this file (0x80454AC8-0x80454BF0), in ROM order */
+#pragma push
+#pragma sdata_threshold 0
+s32 lbl_80454AC8[0x42] = {0};
+s8 lbl_80454BD0[0x20] = {0};
+#pragma pop
 
 
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
@@ -3187,7 +3193,6 @@ void fn_80237F68(void);
 #pragma cplusplus reset
 void fn_80237F68(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    extern s32 lbl_80454AC8[];
     void *p;
 
     p = lbl_80454AC8;
@@ -3204,7 +3209,6 @@ void fn_80237FB0(void);
 #pragma cplusplus reset
 void fn_80237FB0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    extern s32 lbl_80454AC8[];
     void *p;
 
     p = lbl_80454AC8;
@@ -3224,7 +3228,6 @@ M2C_UNK fn_80237FF8(s32 arg0);
 M2C_UNK fn_80237FF8(s32 arg0) {
     void fn_80249920(s32, M2C_UNK, s32, s32);
     void fn_80244E00(const u8 *, ...);
-    extern s32 lbl_80454AC8[];
     extern u8 lbl_803CC628[];
     u8 *base = (u8 *) lbl_80454AC8;
 
@@ -3251,7 +3254,6 @@ M2C_UNK fn_8023807C(s32 arg0, s32 arg1) {
     void fn_80249920(s32, M2C_UNK, s32, s32);
     void fn_80249934(s32, M2C_UNK, s32, s32);
     void fn_80244E00(const u8 *, ...);
-    extern s32 lbl_80454AC8[];
     extern u8 lbl_803CC628[];
     u8 *base = (u8 *) lbl_80454AC8;
 
@@ -3275,7 +3277,6 @@ void fn_80238128(s32 value, s8 *dst, s32 capacity);
 #pragma cplusplus reset
 void fn_80238128(s32 value, s8 *dst, s32 capacity) {
 u32 strlen(s8 *);
-extern s8 lbl_80454BD0[];
 
 s32 count;
 s32 length;
@@ -10204,3 +10205,7 @@ s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma cplusplus reset
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
+
+/* .rodata of this file (0x803CC628-0x803CC6D8), in ROM order; after the code so that the functions see only their extern declarations */
+__declspec(section ".rodata") u8 lbl_803CC628[8] = "Error\0 ";
+const u8 lbl_803CC630[0xA8] = "E2005092203 : NULL pointer is passed.\0E2005092204 : Work area size is too short.\0E2005092202 : AHXSJD_Create function failed.\0E2005092205 : NULL pointer is passed.\0\0\0\0";

@@ -1,5 +1,11 @@
 /* Functions from 0x80241898 to 0x802426B8, a part of text_8023FBB4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* .bss of this file (0x8045B590-0x8045BA18), in ROM order */
+#pragma push
+#pragma sdata_threshold 0
+s32 lbl_8045B590[2] = {0};
+u8 lbl_8045B598[0x480] = {0};
+#pragma pop
 
 
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
@@ -4578,8 +4584,6 @@ void fn_802418A4(void) {
     void fn_80244C90();
     void fn_80244CD8();
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    extern s32 lbl_8045B590[];
-    extern u8 lbl_8045B598[];
 
     fn_80244C38();
     fn_80244C90();
@@ -4607,8 +4611,6 @@ void fn_80241900(void) {
     void fn_80244CD8();
     void fn_80244C64(void);
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    extern s32 lbl_8045B590[];
-    extern u8 lbl_8045B598[];
     s32 temp_r0;
 
     fn_80244C90();
@@ -4662,7 +4664,6 @@ s32 fn_802419A0(s32 arg0,s32 arg1) {
 void fn_80244D04(void *);
 void fn_80249918(void *,s32,void *);
 void fn_8024992C(void *,s32,void *);
-extern u8 lbl_8045B598[];
 extern u8 lbl_803CDBF8[336];
 u8 sp48[64],sp8[64];
 u8 *message,*p,*result;
@@ -11303,5 +11304,6 @@ s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
 
-
-
+/* .rodata of this file (0x803CDBE8-0x803CDD48), in ROM order; after the code so that the functions see only their extern declarations */
+__declspec(section ".rodata") u8 lbl_803CDBE8[16] = { 0xdd, 0x9e, 0xee, 0x41, 0x16, 0x79, 0x11, 0xd2, 0x93, 0x6c, 0, 0x60, 8, 0x94, 0x48, 0xbc };
+__declspec(section ".rodata") u8 lbl_803CDBF8[0x150] = "SJMEM Error\0 : NULL pointer is passed.\0E2004090237\0 : Specified handle is invalid.\0E2004090238\0E2004090231\0E2004090232\0E2004090233\0E2004090234\0E2004090235\0E2004090236\0E2004090239\0E2004090240\0E2004090241\0E2004090242\0E2004090243\0E2004090244\0E2004090245\0E2004090246\0E2004090247\0E2004090248\0E2004090249\0E2004090250\0E2004090251\0E2004090252\0";

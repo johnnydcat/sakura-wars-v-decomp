@@ -1,5 +1,11 @@
 /* Functions from 0x8027DE08 to 0x802813A4, a part of text_80276504.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* .bss of this file (0x80489FE8-0x8048A008), in ROM order */
+s64 lbl_80489FE8[1] = {0};
+s32 lbl_80489FF0[1] = {0};
+s32 lbl_80489FF4[1] = {0};
+s32 lbl_80489FF8[2] = {0};
+u64 lbl_8048A000 = 0;
 /* This file's .rodata from 0x803D1EE0: the frame rates (x1000) by stream kind, the timecode converters by kind and
    field mode, then the functions' literal constants. */
 typedef void (*CriTimecodeFn)(s32, s32 *, s32 *, s32 *, s32);
@@ -6492,8 +6498,6 @@ s32 fn_8027F0E0(void *arg0, s32 arg1);
 s32 fn_8027F0E0(void *arg0, s32 arg1);
 #pragma cplusplus reset
 s32 fn_8027F0E0(void *arg0, s32 arg1) {
-    extern s64 lbl_80489FE8[];
-    extern s32 lbl_80489FF0[];
     s64 time = M2C_FIELD(arg0, s64 *, 0x158);
     s32 result;
 
@@ -6514,8 +6518,6 @@ s32 fn_8027F184(void *arg0, s32 arg1, s32 *arg2);
 #pragma cplusplus reset
 s32 fn_8027F184(void *arg0, s32 arg1, s32 *arg2) {
     s32 fn_802865DC(s32, s32, s32);
-    extern s32 lbl_80489FF4[];
-    extern s32 lbl_80489FF8[];
     s32 value;
     s32 a;
     s32 b;
@@ -8076,7 +8078,6 @@ u64 fn_8028111C(void *arg0) {
     s32 fn_802868B4(void);
     u64 fn_802868E4(void);
     u64 fn_80286870(void);
-    extern u64 lbl_8048A000;
     extern u8 lbl_80477270[804];
     s32 spC;
     s32 sp8;
@@ -8099,7 +8100,6 @@ u64 fn_8028111C(void *arg0) {
 }
 
 static inline u64 GetFallbackTime802811F4(void) {
-extern u64 lbl_8048A000;
 extern u8 lbl_80477270[804];
 lbl_8048A000=(u64)M2C_FIELD(lbl_80477270,s32 *,0x1A8);
 return (u64)M2C_FIELD(lbl_80477270,s32 *,0x19C) * M2C_FIELD(lbl_80477270,s32 *,0x1AC);
@@ -8108,7 +8108,6 @@ static inline u64 GetTime802811F4(void *arg0) {
     s32 fn_802868B4(void);
     u64 fn_802868E4(void);
     u64 fn_80286870(void);
-    extern u64 lbl_8048A000;
     extern u8 lbl_80477270[804];
     s32 spC;
     s32 sp8;
@@ -8144,7 +8143,6 @@ u64 fn_802811F4(void *arg0) {
 s32 fn_802868B4(void);
 u64 fn_802868E4(void);
 u64 fn_80286870(void);
-extern u64 lbl_8048A000;
 extern u8 lbl_80477270[804];
 s32 sp8;
 s32 spC;
@@ -9204,3 +9202,17 @@ s32 fn_80240520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 extern volatile s32 lbl_8048A028[];
 extern s32 lbl_8048A02C;
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
+
+/* .rodata 0x803D1F80-0x803D2000: two function tables of this file (used by text_802519D4.c) */
+const void *const lbl_803D1F80[16] = {
+    (const void *)fn_80280DD0, (const void *)fn_80280DD8, (const void *)fn_80280DE0, (const void *)fn_80280E78,
+    (const void *)fn_80280EF8, (const void *)fn_80280F00, (const void *)fn_80280F08, (const void *)fn_80280F10,
+    (const void *)fn_80280F18, (const void *)fn_80280F20, (const void *)fn_80280F2C, (const void *)fn_80280F38,
+    (const void *)fn_80280F44, (const void *)fn_80280F50, 0, 0
+};
+const void *const lbl_803D1FC0[16] = {
+    (const void *)fn_80280F58, (const void *)fn_80280F60, (const void *)fn_80280F68, (const void *)fn_80281054,
+    (const void *)fn_8028105C, (const void *)fn_80281064, (const void *)fn_8028106C, (const void *)fn_80281074,
+    (const void *)fn_8028107C, (const void *)fn_80281084, (const void *)fn_80281090, (const void *)fn_8028109C,
+    (const void *)fn_80281100, (const void *)fn_80281114, 0, 0
+};

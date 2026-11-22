@@ -8398,3 +8398,14 @@ s32 fn_80240520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 extern volatile s32 lbl_8048A028[];
 extern s32 lbl_8048A02C;
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
+/* .bss of this file (0x8046E678-0x8046E730), in ROM order */
+#pragma push
+#pragma sdata_threshold 0
+s32 lbl_8046E678[1] = {0};
+s32 lbl_8046E67C = 0;
+s32 lbl_8046E680[0x2C] = {0};
+#pragma pop
+
+/* .rodata of this file (0x803CF5A8-0x803CFC88), in ROM order; after the code so that the functions see only their extern declarations */
+__declspec(section ".rodata") const f32 lbl_803CF5A8 = 0.5f;
+const char lbl_803CF5AC[0x6DC] = "E206011 MwsfdCrePrm: illigal buffmt.\0E1122613 mwPlyCalcWorkCprmSfd: cprm is NULL.\0E7092501 mwPlyCalcWorkCprmSfd: M4V is not support.\0E7092502 mwPlyCalcWorkCprmSfd: H264 is not support.\0E6081102 outer_frmpool_size error\0E9102201 outer_frmpool_ptr error\0E6081103 outer_frmpool_ptr error\0E20010703B MWSFCRE_SetSupplySj\0E09101602 ENV_ASVD_H264 is not support.\0E09101601 ENV_ASVD_H264 is not support.\0E09101601 ENV_H264_TS is not support.\0E2053002 not enough work\0E4041301 not enough work\0E20010703C mwPlyCreateSofdec: create error\0E20010703D mwPlyCreateSofdec: set errcb\0E410142 mwPlyCreateSofdec: can't skghn.\0E02120501 Internal Error: mwsfcre_AttachPicUsrBuf().\0E02120502 mwsfcre_AttachPicUsrBuf(): usrdatbuf is short.\0E02120503 mwPlyAttachPicUsrBuf(): bufsize is short.\0E20010703E MWSFCRE_DestroySfd\0E0203261 MWSFCRE_ResetSfdHn: SFD_Stop() failed.\0E0203262 MWSFCRE_ResetSfdHn: SFD_SetErrFn() failed.\0%ld, %ld, %ld, %ld, %ld, %ld, %p, %ld, %ld, %d, %ld, %ld, %p\0E1122612 mwPlyCreateSofdec : cprm is NULL.\0E3012102 Buffer format is invalid.\0E4110901 Number of frame pool exceeds 14.\0E4061801 mwPlyCreateSofdec: Number of MWPLY handles exceeds its maximum number.\0E2053006 mwPlyCreateSofdec: Didn't set malloc/free func.\0E2012 mwPlyCreate:can't create SFD\0E2013 mwPlyCreate:can't create SJ\0E08102901 mwPlyCreate:can't create uniSJ\0E201185 can't create SfxHn\0E201212 mwPlyCreate: can't set AddInfSJ\0E2053003 not enough work: sfx_wk\0E2053004 not enough work: ainfsj_buf\0E2053005 forgot free.\0E410251 mwPlyGetHdrInfWithKey: parameter is illigal.\0E7060501 mwPlyGetHdrAudioDetail(): NULL pointer\0E7060502 mwPlyGetHdrAudioDetail(): bsize is too small.\0E7060503 SFH_Create return NULL.\0E204161 mwPlyGetHdrInf(): NULL pointer\0E204162 mwPlyGetHdrInf(): bufsize error\0\0";

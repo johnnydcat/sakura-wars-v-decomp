@@ -1,5 +1,12 @@
 /* Functions from 0x8022D278 to 0x8022E780, a part of text_8022CFE0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* .bss of this file (0x80451A88-0x804525E0), in ROM order */
+#pragma push
+#pragma sdata_threshold 0
+volatile s32 lbl_80451A88[5] = {0};
+void (*lbl_80451A9C[1])(void *, s32) = {0};
+u8 lbl_80451AA0[0xB40] = {0};
+#pragma pop
 
 
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
@@ -2002,8 +2009,6 @@ void fn_8022D278(void);
 void fn_8022D278(void) {
     void fn_80234E00(void);
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    extern volatile s32 lbl_80451A88[];
-    extern u8 lbl_80451AA0[];
 
     if (lbl_80451A88[0] == 0) {
         fn_80234E00();
@@ -2020,8 +2025,6 @@ void fn_8022D2CC(void);
 #pragma cplusplus reset
 void fn_8022D2CC(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    extern volatile s32 lbl_80451A88[];
-    extern u8 lbl_80451AA0[];
 
     lbl_80451A88[0]--;
     if (lbl_80451A88[0] == 0) {
@@ -2040,7 +2043,6 @@ void * fn_8022D300(s32 arg0,s32 count,void **values);
 void * fn_8022D300(s32 arg0,s32 count,void **values);
 #pragma cplusplus reset
 void *fn_8022D300(s32 arg0,s32 count,void **values) {
-extern u8 lbl_80451AA0[];
 s32 fn_802436D4(void *);
 s32 fn_80243798(void *);
 s32 fn_8024385C(void *);
@@ -2206,7 +2208,7 @@ void fn_8022D6A8(void *arg0) {
  void fn_802449D0(BufRange *,s32,BufRange *,BufRange *);
  M2C_UNK *fn_80234DF4(void); M2C_UNK fn_8023807C(s32,s32); void fn_802353C0(void *); M2C_UNK fn_802353CC(void *);
  M2C_UNK memcpy();
- extern u8 lbl_803CB248[]; extern void (*lbl_80451A9C[])(void *, s32);
+ extern u8 lbl_803CB248[];
  BufRange range, rest;
  void *handle; void *stream; s32 n; s32 a, b, c; s32 type;
  stream=M2C_FIELD(arg0,void**,8);handle=M2C_FIELD(arg0,void**,4);
@@ -2567,7 +2569,6 @@ void fn_8022E458(void);
 void fn_8022E458(void);
 #pragma cplusplus reset
 void fn_8022E458(void) {
-extern volatile s32 lbl_80451A88[];
 void fn_802371DC(void); void fn_802371E0(void);
 void fn_8022E1F8(void *); void fn_8022E330(void *);
 void fn_8022D6A8(void *); void fn_8022DAEC(void *); void fn_8022DF10(void *);

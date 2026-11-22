@@ -5265,7 +5265,7 @@ void fn_802776D0(s64 time,s32 index,s32 drop,s32 offset,void *out);
 void fn_802776D0(s64 time,s32 index,s32 drop,s32 offset,void *out) {
 s64 fn_80286634(s64,s64,s64);
 extern const s32 lbl_803D1EE0[];
-extern const u8 lbl_803D1C28[];
+extern const void *const lbl_803D1C28[];
 const s32 *tabBase=(const s32*)(lbl_803D1C28);
 const s32 *fpsTab=tabBase+0xf;
 s32 rate=lbl_803D1EE0[index];
@@ -9231,3 +9231,13 @@ s32 fn_80240520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 extern volatile s32 lbl_8048A028[];
 extern s32 lbl_8048A02C;
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
+
+/* .rodata of this file (0x803D1C28-0x803D1CF8), in ROM order; after the code so that the functions see only their extern declarations */
+const void *const lbl_803D1C28[15] = {
+    (const void *)fn_80274FD8, (const void *)fn_80275074, (const void *)fn_80275098, (const void *)fn_8027939C,
+    (const void *)fn_8027975C, (const void *)fn_802797E0, (const void *)fn_8027981C, (const void *)fn_80279824,
+    (const void *)fn_8027982C, (const void *)fn_80279834, (const void *)fn_80279840, (const void *)fn_8027984C,
+    (const void *)fn_802799C4, (const void *)fn_802799C8, (const void *)fn_80279A54
+};
+const s32 lbl_803D1C64[25] = { 0, 0x18, 0x18, 0x19, 0x1e, 0x1e, 0x32, 0x3c, 0x3c, 0x1a574, 0x463e, 0x708, 0x706, 0x1c, 0x1e, 0xa, 2, 0x34ae8, 0x8c7c, 0xe10, 0xe0c, 0x38, 0x3c, 0xa, 4 };
+const char lbl_803D1CC8[0x30] = "before seek time\0ptype\0empty B\0defect\0late\0\0\0\0\0";

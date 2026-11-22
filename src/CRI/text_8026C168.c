@@ -9134,3 +9134,6 @@ extern s32 lbl_8048A02C;
 #pragma fp_contract on
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
+
+/* .rodata of this file (0x803D16C8-0x803D1720), in ROM order; after the code so that the functions see only their extern declarations */
+const u8 lbl_803D16C8[0x58] = "\nCRI DCT/WII Ver.2.037 Build:Oct 28 2009 11:37:52\n\0Append: MW4302 WII30Jul2008Patch04\n\0";

@@ -1,5 +1,16 @@
 /* Functions from 0x8023FBB4 to 0x80240194, a part of text_8023FBB4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* .bss of this file (0x80456270-0x8045AB88), in ROM order; the first two are used only by text_8023ED88.c, whose code
+   shows they are not its own (defining them there changes its code) */
+#pragma push
+#pragma sdata_threshold 0
+s32 lbl_80456270[2] = {0};
+u8 lbl_80456278[0x100] = {0};
+s32 lbl_80456378[1] = {0};
+s32 lbl_8045637C[0x41] = {0};
+s32 lbl_80456480[2] = {0};
+u8 lbl_80456488[0x4700] = {0};
+#pragma pop
 
 
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
@@ -4023,8 +4034,6 @@ void fn_8023FBB4(s32 arg0, s32 arg1);
 void fn_8023FBB4(s32 arg0, s32 arg1);
 #pragma cplusplus reset
 void fn_8023FBB4(s32 arg0, s32 arg1) {
-    extern s32 lbl_80456378[];
-    extern s32 lbl_8045637C[];
 
     if (arg0 == 0) {
         lbl_80456378[0] = 0;
@@ -4046,7 +4055,6 @@ void fn_8023FBE8(const char *fmt, ...);
 void fn_8023FBE8(const char *fmt, ...);
 #pragma cplusplus reset
 void fn_8023FBE8(const char *fmt, ...) {
-extern s32 lbl_80456378[];
 void fn_802499D0(s32,M2C_UNK,s32,s32);
 va_list ap;
 void (*callback)(s32,char *);
@@ -4073,8 +4081,6 @@ void fn_80240C10(void *);
 void fn_80240C14(void *);
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 extern const s32 lbl_803CD5A8[];
-extern s32 lbl_80456480[];
-extern u8 lbl_80456488[];
 s32 lock;
 s32 version = *(volatile s32 *)lbl_803CD5A8;
 fn_80240C10(&lock);
@@ -4098,8 +4104,6 @@ void fn_8023FD20(void) {
     void fn_80240C14(void *);
     M2C_UNK fn_80240328(u8 *);
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    extern s32 lbl_80456480[];
-    extern u8 lbl_80456488[];
     s32 lock[4];
     u8 *p;
     s32 i;
@@ -10973,3 +10977,7 @@ s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 static u8 lbl_804552B8[12];
 static u8 lbl_804552C4s[12];
 
+/* .rodata of this file (0x803CD578-0x803CD608), in ROM order; after the code so that the functions see only their extern declarations */
+const char lbl_803CD578[0x2E] = "\nLSC/WII Ver.2.30 Build:Oct 28 2009 21:11:24\n";
+__declspec(section ".rodata") const s32 lbl_803CD5A8[2] = { (s32)lbl_803CD578, 0 };
+__declspec(section ".rodata") u8 lbl_803CD5B0[0x58] = "E0013: '%s' is different from entry file name.(LSC_ExecServer)\n\0E0007: lsc->fp=NULL\n\0\0\0";

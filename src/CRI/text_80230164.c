@@ -614,8 +614,6 @@ extern const f64 lbl_803CB468[];
 extern const u8 lbl_803CB460[];
 extern __declspec(section ".data") u32 lbl_8040C3FC;
 typedef struct CriMemoryFile41178 { u8 active, state; u8 pad2[2]; s32 block, size, blocks, position, transferred, requested; u8 name[20]; s32 offset, bytes; } CriMemoryFile41178;
-extern s32 lbl_80453658[];
-extern s32 lbl_80453670[];
 #pragma push
 #pragma sdata_threshold 0
 extern void *lbl_80471D90[2];
@@ -927,7 +925,15 @@ typedef struct CriUpdateState {
     void (*after_update)(s32); s32 after_arg;
     s32 unk20, state;
 } CriUpdateState;
+
 extern CriUpdateState lbl_80453638;
+extern s32 lbl_80453658[];
+/* .bss of this file (0x80453660-0x804536B8; lbl_80453638/lbl_80453658 stay in auto_data/bss_80453638.c), in ROM order */
+s32 lbl_80453660[1] = {0};
+s32 lbl_80453664[1] = {0};
+void (*lbl_80453668[1])(void *) = {0};
+void (*lbl_8045366C[1])(void *) = {0};
+s32 lbl_80453670[0x12] = {0};
 extern u8 lbl_80450E30[];
 typedef struct CriOutput8025E2F8 { u8 pad[0xA90]; u8 output[0x10]; s32 entries[12]; } CriOutput8025E2F8;
 static inline void CriOffsets8025E2F8(s32 *offsets, s32 x, s32 y, s16 *size) {
@@ -2217,7 +2223,6 @@ s32 fn_80230164(s32 arg0, s32 arg1, s32 arg2) {
     void fn_802371E0(void);
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern const u8 lbl_803CB488[];
-    extern s32 lbl_80453660[];
     CriIntFloat80231BE4 u;
     u8 *p;
     s32 i;
@@ -2351,8 +2356,6 @@ void fn_80230BE0(s32);
 void fn_802371DC(void);
 void fn_802371E0(void);
 extern const u8 lbl_803CB488[];
-extern void (*lbl_80453668[])(void *);
-extern void (*lbl_8045366C[])(void *);
 void **obj;
 u8 *p;
 s32 i;
@@ -2931,8 +2934,6 @@ void fn_80231690(s32 arg0);
 void fn_80231690(s32 arg0) {
     void fn_802371E4(void);
     void fn_802371E8(void);
-    extern s32 lbl_80453660[];
-    extern s32 lbl_80453664[];
 
     fn_802371E4();
     lbl_80453660[0] = arg0;
@@ -2949,7 +2950,6 @@ void fn_802371E4(void);
 void fn_802371E8(void);
 M2C_UNK fn_80237FF8(s32);
 extern const u8 lbl_803CB488[];
-extern s32 lbl_80453664[];
 void *stream;
 s32 size;
 s32 block;
@@ -9231,3 +9231,6 @@ s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 
 /* literals of a function the linker dead-stripped; keeps the file's .rodata as in the ROM */
 f32 poolfill_80230164_1(f32 x) { f32 a = 100.0f * x; return a + -1.0f; }
+
+/* .rodata of this file (0x803CB488-0x803CBC18), in ROM order; after the code so that the functions see only their extern declarations */
+const u8 lbl_803CB488[0x790] = "E02080804 adxt_Create: parameter error\0E03100801 adxt_Create: Too many handles.\0E06022201 adxt_Create: Work size is too short.\0E02080805 adxt_Destroy: parameter error\0E02080813 adxt_Stop: parameter error\0E02080812 adxt_StartSj: parameter error\0E02080814 adxt_GetStat: parameter error\0E02080837 adxt_GetNumSmplObuf: parameter error\0E02080815 adxt_GetTime: parameter error\0E02080817 adxt_GetNumSmpl: parameter error\0E02080819 adxt_GetSfreq: parameter error\0E02080820 adxt_GetNumChan: parameter error\0E02080822 adxt_GetHdrLen: parameter error\0E02080821 adxt_GetFmtBps: parameter error\0E02080825 adxt_SetOutPan: Null pointer is passed\0E07041801 adxt_SetOutPan: parameter error\0E8101208 adxt_SetOutPan: parameter error\0E02080826 adxt_GetOutPan: parameter error\0E02080870 adxt_SetOutBalance: parameter error\0E02080871 adxt_GetOutBalance: parameter error\0E02080823 adxt_SetOutVol: parameter error\0E02080824 adxt_GetOutVol: parameter error\0E02080840 adxt_SetSvrFreq: parameter error\0E02080838 adxt_SetReloadTime: parameter error\0E03111501 adxt_ResetReloadTime: parameter error\0E02080839 adxt_SetReloadSct: parameter error\0E02080834 adxt_GetNumSctIbuf: parameter error\0E02080835 adxt_GetIbufRemainTime: parameter error\0E02080836 ADXT_IsIbufSafety: parameter error\0E02080802 adxt_IsCompleted: parameter error\0E02080843 adxt_GetErrCode: parameter error\0E02080844 adxt_ClearErrCode: parameter error\0E02080829 adxt_GetLpCnt: parameter error\0E02080828 adxt_SetLpFlg: parameter error\0E02080833 adxt_GetInputSj: parameter error\0E02080830 adxt_SetWaitPlayStart: parameter error\0E02080831 adxt_IsReadyPlayStart: parameter error\0E02080846 adxt_Pause: parameter error\0E02080847 adxt_GetStatPause: parameter error\0E2005111601 : NULL pointer is passed.\0E2006110200: Invalid values.\0E02080818 adxt_GetDecNumSmpl: parameter error\0E04041901 adxt_GetDecDtLen: parameter error\0E04041902 ADXT_SetCbDec: parameter error\0E02080860 adxt_SetKeyString: parameter error";

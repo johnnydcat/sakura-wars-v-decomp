@@ -592,7 +592,9 @@ return 1;
 typedef struct CriErrorHistory { u8 pad[0x3518]; s32 errors[16]; } CriErrorHistory;
 static inline void CriCopySamples35CA8(s16 *dst, s16 *src, s32 count) { for (; count > 0; count--) *dst++ = *src++; }
 extern u8 lbl_8046E730[], lbl_803CFFB0[];
-extern __declspec(section ".rodata") const f32 lbl_803D2220, lbl_803D2224;
+/* .rodata 0x803D2220-0x803D2228 of this file, ahead of its literals */
+__declspec(section ".rodata") const f32 lbl_803D2220 = 0.5f;
+__declspec(section ".rodata") const f32 lbl_803D2224 = 1.164f;
 typedef union CriIntFloat80231BE4 { f64 d; u32 words[2]; } CriIntFloat80231BE4;
 extern __declspec(section ".rodata") const f64 lbl_803CC7C0;
 extern __declspec(section ".rodata") const f32 lbl_803CC7B8;
@@ -8994,3 +8996,6 @@ extern s32 lbl_8048A02C;
 #pragma fp_contract on
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
+
+/* .rodata of this file (0x803D2230-0x803D2460), in ROM order; after the code so that the functions see only their extern declarations */
+__declspec(section ".rodata") u8 lbl_803D2230[0x230] = "E201312: sfxcnv_IsCnvUpHalf : compo is invalid.\0E201311: sfxcnv_MakeTable : compo is not support.\0E202282: SFX_MakeTblZ16 : zclip is not set.\0E202281: SFX_MakeTblZ32 : zclip is not set.\0COMPO\0E4111902: sfxcnv_ChkCompoByCbFunc : compo is not support.\0E05070806: please set pitch by mwPlyFxSetOutBufPitchHeight().\0E4111901: sfxcnv_MakeCftSrcBuf : frame format is invalid.\0E05070807: please set pitch by mwPlyFxSetOutBufPitchHeight().\0E4011801: sfxcnv_ExecCopyAlphaByCbFunc : frame format is invalid.\0E05070809: please set pitch by mwPlyFxSetOutBufPitchHeight().";

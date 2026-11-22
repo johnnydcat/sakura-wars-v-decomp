@@ -10056,3 +10056,15 @@ extern s32 lbl_8048A02C;
 #pragma fp_contract on
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
+
+/* .rodata of this file (0x803D17E0-0x803D1870), in ROM order; after the code so that the functions see only their extern declarations */
+__declspec(section ".rodata") s8 lbl_803D17E0[7] = "(c)CRI";
+const void *const lbl_803D17E8[16] = {
+    (const void *)fn_8026F7C4, (const void *)fn_8026F7CC, (const void *)fn_8026F7D4, (const void *)fn_8026F888,
+    (const void *)fn_8026F8D4, (const void *)fn_8026F8DC, (const void *)fn_8026F904, (const void *)fn_8026F970,
+    (const void *)fn_8026F9DC, (const void *)fn_8026FA54, (const void *)fn_8026FA60, (const void *)fn_8026FA6C,
+    (const void *)fn_8026FA78, (const void *)fn_8026FA84, 0, 0
+};
+const s32 lbl_803D1828[10] = { 0, 0x5da8, 0x5dc0, 0x61a8, 0x7512, 0x7530, 0xc350, 0xea24, 0xea60, 0 };
+const s32 lbl_803D1850[4] = { 2, 2, 2, 1 };
+const s32 lbl_803D1860[4] = { 0xac44, 0xbb80, 0x7d00, 0 };
