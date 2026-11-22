@@ -52,6 +52,24 @@ typedef struct S80383F1C { S80383F1C_MEMBERS } S80383F1C;
     u8 p0[0x78]; \
     s32 f78;
 typedef struct Obj80439B48 { Obj80439B48_MEMBERS } Obj80439B48;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_8056B740 T_lbl_8056B740;
+typedef struct T_fn_803838E4_arg0 T_fn_803838E4_arg0;
+#define T_lbl_8056B740_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4; \
+    u8 p8[0x14]; \
+    f32 f1C;
+struct T_lbl_8056B740 { T_lbl_8056B740_MEMBERS };
+#define T_fn_803838E4_arg0_MEMBERS \
+    u8 p0[0x68]; \
+    void *f68;
+struct T_fn_803838E4_arg0 { T_fn_803838E4_arg0_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_803838E4_arg0_2 T_fn_803838E4_arg0_2;
+#define T_fn_803838E4_arg0_2_MEMBERS \
+    u8 unused;
+struct T_fn_803838E4_arg0_2 { T_fn_803838E4_arg0_2_MEMBERS };
 
 /* This file's .bss from 0x80510450. The game is C++, where mwcc lays .bss out in declaration order (in C it
    uses the order the code first names each object). */
@@ -66,9 +84,6 @@ typedef struct { u8 pad0[0x28]; s32 unk28, unk2C; u8 data[0x30]; } Entry60;
 typedef struct { u32 words[9]; f32 distance; u32 id, tag; u32 triangle[12]; } HitRecord60;
 #pragma cplusplus on
 class HitTest { public: virtual s32 test(void *); };
-extern class StreamTarget;;
-typedef s32 (StreamTarget::*StreamMethod)();
-class StreamTarget { public: u8 pad[0x3C]; StreamMethod method; };
 #pragma cplusplus reset
 
 typedef struct ChainOwner {
@@ -328,7 +343,7 @@ dst->tag=((S803838E4 *)arg0)->f34;
 *(CollVec4*)((u8*)dst+48)=M2C_FIELD(arg0,CollVec4*,56);
 *(CollVec4*)((u8*)dst+64)=M2C_FIELD(arg0,CollVec4*,72);
 *(CollVec4*)((u8*)dst+80)=M2C_FIELD(arg0,CollVec4*,88);
-M2C_FIELD(arg0,HitRecord60**,0x68)=dst;
+((T_fn_803838E4_arg0 *)arg0)->f68=dst;
 lbl_80570AC0++;
 break;
 }
@@ -535,19 +550,19 @@ M2C_UNK *fn_80383F80(void) {
 void fn_80383F8C(s32 arg0) {
     extern s32 lbl_8056B740[8];
 
-    M2C_FIELD(lbl_8056B740, s32 *, 4) = arg0;
+    ((T_lbl_8056B740 *)lbl_8056B740)->f4 = arg0;
 }
 
 s32 fn_80383F9C(void) {
     extern s32 lbl_8056B740[8];
-    return M2C_FIELD(((M2C_UNK *)lbl_8056B740), s32 *, 4);
+    return ((T_lbl_8056B740 *)((M2C_UNK *)lbl_8056B740))->f4;
 }
 
 void fn_80383FAC(f32 farg0) {
     extern s32 lbl_8056B740[8];
     s32 *p = lbl_8056B740;
 
-    M2C_FIELD(p, f32 *, 0x1C) = farg0;
+    ((T_lbl_8056B740 *)p)->f1C = farg0;
 }
 
 void fn_80383FBC(s32 arg0) {
@@ -563,7 +578,6 @@ void fn_80383FCC(S80383AD8 *arg0) {
     lbl_80570AC4(arg0);
 }
 
-s32 fn_803855D0(void *arg0,CollVec4 * arg1,CollVec4 * arg2,f32 *__restrict arg3);
 
 #pragma push
 #pragma explicit_zero_data on

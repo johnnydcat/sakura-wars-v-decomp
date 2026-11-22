@@ -1,5 +1,6 @@
 /* Functions from 0x8031C150 to 0x80324050, a part of text_8031C150.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj80422AD8.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_HBMNotify_8031C150: first parameter of HBMNotify */
 #define S_HBMNotify_8031C150_MEMBERS \
@@ -32,7 +33,8 @@ typedef struct S8031C150 { S8031C150_MEMBERS } S8031C150;
     s32 f14; \
     u8 p18[0x4]; \
     s32 f1C; \
-    u8 p20[0x5C]; \
+    s32 f20; \
+    u8 p24[0x58]; \
     s32 f7C; \
     u8 p80[0x4]; \
     s32 f84; \
@@ -57,7 +59,9 @@ typedef struct S8031C150 { S8031C150_MEMBERS } S8031C150;
     f32 f290; \
     f32 f294; \
     f32 f298; \
-    u8 p29C[0x20]; \
+    u8 p29C[0x10]; \
+    void *f2AC; \
+    u8 p2B0[0xC]; \
     u8 *f2BC; \
     u8 p2C0[0x188]; \
     struct S803201F0_obj *f448; \
@@ -173,7 +177,9 @@ typedef struct S80323C20 { S80323C20_MEMBERS } S80323C20;
     s32 fB8; \
     u8 pBC[0x150]; \
     s32 f20C; \
-    u8 p210[0x248]; \
+    u8 p210[0x9C]; \
+    void *f2AC; \
+    u8 p2B0[0x1A8]; \
     s32 f458; \
     s32 f45C; \
     u8 p460[0x33C]; \
@@ -186,7 +192,8 @@ typedef struct S80323E10 { S80323E10_MEMBERS } S80323E10;
 typedef struct S80324000 { S80324000_MEMBERS } S80324000;
 /* Obj80423B88: vtable lbl_80423B88 (HBM/text_8031C150.c) */
 #define Obj80423B88_MEMBERS \
-    u8 p0[0x8]; \
+    u8 p0[0x4]; \
+    void *f4; \
     s32 f8;
 typedef struct Obj80423B88 { Obj80423B88_MEMBERS } Obj80423B88;
 /* S8031C9B0_info: pointer type inferred from use (tinf): fn_8031C9B0:info */
@@ -207,7 +214,7 @@ typedef struct S8031CBB0_o { S8031CBB0_o_MEMBERS } S8031CBB0_o;
 /* S8031D050_cursor: pointer type inferred from use (tinf): fn_8031D050:cursor */
 #define S8031D050_cursor_MEMBERS \
     u8 p0[0x2AC]; \
-    void *f2AC;
+    struct Obj80422920 *f2AC;
 typedef struct S8031D050_cursor { S8031D050_cursor_MEMBERS } S8031D050_cursor;
 /* S8031D050_p: pointer type inferred from use (tinf): fn_8031D050:p */
 #define S8031D050_p_MEMBERS \
@@ -287,6 +294,22 @@ typedef struct S80323C20_p { S80323C20_p_MEMBERS } S80323C20_p;
     s32 f28; \
     s32 f2C;
 typedef struct S_HBMConstructNode { S_HBMConstructNode_MEMBERS } S_HBMConstructNode;
+/* pointee structs (pointer analysis, s58) */
+typedef struct S8031F500_f4 S8031F500_f4;
+typedef struct T_fn_8031F500_p T_fn_8031F500_p;
+typedef struct T_fn_80323D50_arg3 T_fn_80323D50_arg3;
+#define S8031F500_f4_MEMBERS \
+    u8 p0[0x20]; \
+    s32 f20;
+struct S8031F500_f4 { S8031F500_f4_MEMBERS };
+#define T_fn_8031F500_p_MEMBERS \
+    u8 p0[0x23C]; \
+    void *f23C;
+struct T_fn_8031F500_p { T_fn_8031F500_p_MEMBERS };
+#define T_fn_80323D50_arg3_MEMBERS \
+    u8 p0[0x10]; \
+    s32 f10;
+struct T_fn_80323D50_arg3 { T_fn_80323D50_arg3_MEMBERS };
 /* HBMBase.cpp of the HOME Button Menu library (a newer revision than zeldaret/tp's CC0 HBMBase.cpp). Built with
    -ipa file like tp's HBM files (configure.py): the functions rewritten from tp's source (create, calc, startLeftEvent,
    startPointEvent, update, startTrigEvent, against the game's HomeButton layout in the hbm21 block below) only match
@@ -965,8 +988,8 @@ static inline void HBMSetVolumeAllPool(void *arg0, const f32 *pool) {
  s32 i;
  u8 *p = (u8*)arg0;
  for (i = 0; i < 4; i++, p += 4) {
-     ((void (*)(void *, f32))fn_80319D70)(M2C_FIELD(p,void**,0x2AC), (f32)((S_HBMSetVolumeAllPool_8031C150 *)arg0)->f84 / 10.0f);
-  ((void (*)(void *, s32))fn_80319D80)(M2C_FIELD(p,void**,0x2AC), 1);
+     ((void (*)(void *, f32))fn_80319D70)(((S8031CBB0 *)p)->f2AC, (f32)((S_HBMSetVolumeAllPool_8031C150 *)arg0)->f84 / 10.0f);
+  ((void (*)(void *, s32))fn_80319D80)(((S8031CBB0 *)p)->f2AC, 1);
  }
 }
 static inline s32 FindHBMEntry(const s32 *tbl, s32 id, s32 type) {
@@ -1023,31 +1046,6 @@ static u8 lbl_804E6B28[0x600];
 static u8 lbl_804E7128[0x80];
 #pragma cplusplus on
 
-struct VNode {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(s32); virtual s32 v06(); virtual void v07(void *);
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11(s32,s32,s32);
-    virtual void v12(); virtual void v13(s32,void *); virtual void v14(); virtual void v15();
-    virtual s32 v16(s32,s32,s32,s32,s32,f32,f32); virtual s32 v17(); virtual void v18(s32); virtual void v19();
-    virtual void v20(); virtual void v21(u8 *); virtual void v22(u8 *);
-};
-extern "C" {
-
-static inline void HBMConstructNode(S_HBMConstructNode *node) {
-extern s32 lbl_804E71A8[];
-node->f0=lbl_80422AD8;
-node->f18=0;
-node->f1C=0;
-node->f20=lbl_804E71A8[0];
-node->f24=0;
-node->f28=0;
-((VNode*)node)->v01();
-node->f0=lbl_80422920;
-node->f2C=0;
-}
-
-static inline void HBMDecrementNodeCount(void) { extern s32 lbl_804E71A8[]; lbl_804E71A8[0]--; }
-}
 
 struct VValue {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -1344,8 +1342,8 @@ void fn_8031C9B0(void *arg0) {
  u8 *p;
  len=0;
  info=((S8031C150 *)arg0)->f4;
- start=M2C_FIELD(info,u8**,12);
- end=start+M2C_FIELD(info,s32*,0x28);
+ start=((S8031C9B0_info *)info)->fC;
+ end=start+((S8031C9B0_info *)info)->f28;
  for(scan=start;(s8)(c=*scan)!=0;scan++) {
  if((s8)c==',')break;
  len++;
@@ -1810,8 +1808,7 @@ extern "C" void fn_8031D5F0(hbm21::HomeButton *self, const hbm21::HBMControllerD
                 self->mOnPaneVibFrame[i] = 0.0f;
                 self->mOnPaneVibWaitFrame[i] = 9.0f;
             }
-            continue;
-        } else if (self->mOnPaneVibWaitFrame[i] > 0.0f) {
+                    } else if (self->mOnPaneVibWaitFrame[i] > 0.0f) {
             self->mOnPaneVibWaitFrame[i] -= self->mpHBInfo->frameDelta;
 
             if (self->mOnPaneVibWaitFrame[i] <= 0.0f) {
@@ -2330,11 +2327,11 @@ s32 i;
 u32 word;
 fn_8031BAB0();
 DrawHBM(arg0->f238,(u8*)arg0+0x258);
-if(M2C_FIELD(arg0->f4,s32*,0x20)==0) {
+if(((S8031F500_f4 *)arg0->f4)->f20==0) {
 p=(u8*)arg0+12;
 i=3;
 do {
-DrawHBM(M2C_FIELD(p,void**,0x23C),(u8*)arg0+0x258);
+DrawHBM(((T_fn_8031F500_p *)p)->f23C,(u8*)arg0+0x258);
 --i;p-=4;
 } while(i>=0);
 }
@@ -2608,11 +2605,11 @@ extern "C" void fn_803201F0(void *arg0, s32 arg1) {
    x *= o->f34;
    y *= o->f38;
   }
-  M2C_FIELD(arg0,VPointer250**,0x250)->SetPointer(arg1,obj->f10,obj->f14,obj->f18,obj,x,-y);
+  ((VPointer250*)((S8031CBB0 *)arg0)->f250)->SetPointer(arg1,obj->f10,obj->f14,obj->f18,obj,x,-y);
   btn = (u32)obj->f10;
   if ((btn & 0x8000) && ((S8031F2F0 *)arg0)->f14 == 2) {
    if (((S8031F2F0 *)arg0)->f0 == 1) {
-    M2C_FIELD(arg0,VPointer250**,0x250)->SetPointer(arg1,0,0,0,0,0.0f,-180.0f);
+    ((VPointer250*)((S8031CBB0 *)arg0)->f250)->SetPointer(arg1,0,0,0,0,0.0f,-180.0f);
     obj = (S803201F0_obj *)(((S8031F2F0 *)arg0)->f428); fn_80317BF0(obj); obj->f14 = 1;
     ((S8031F2F0 *)arg0)->f18 = 2;
     obj = (S803201F0_obj *)(M2C_FIELD((u8*)arg0+((S8031F2F0 *)arg0)->f18*4,u8**,0x418)); fn_80317BF0(obj); obj->f14 = 1;
@@ -2672,7 +2669,7 @@ extern "C" void fn_803201F0(void *arg0, s32 arg1) {
     }
    }
   }
- } else if (((S8031F2F0 *)arg0)->f0 == 1 && M2C_FIELD(arg0,volatile s32*,0x14) == 5 /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
+ } else if (((S8031F2F0 *)arg0)->f0 == 1 && ((volatile S8031F2F0 *)arg0)->f14 == 5 /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
    && M2C_FIELD(M2C_FIELD((u8*)arg0+((S8031F2F0 *)arg0)->f18*4,void**,0x418),s32*,0x14) != 1
    && M2C_FIELD(((u8*(*)(void*))fn_8031A0E0)(M2C_FIELD((u8*)arg0+arg1*4,void**,0x2AC)),s32*,0x10) != 0) {
   ((S8031F2F0 *)arg0)->f1C = ((S8031F2F0 *)arg0)->f61C;
@@ -3151,10 +3148,10 @@ void fn_803238E0(void *arg0) {
  s32 i,k;
  const s32 *tbl;
  for(i=0,p=(u8*)arg0;i<((S8031CBB0 *)arg0)->fC;p+=4,i++) {
- if(M2C_FIELD(p,s32*,0x20)) {
+ if(((S8031CBB0 *)p)->f20) {
  k=FindHBMEntryCount((const s32 *)lbl_803D80B0,((S8031CBB0 *)arg0)->f10,i,2);
  obj=M2C_FIELD((u8*)arg0+k*4,void**,0x2C0);
- fn_80317BF0(obj); obj->f14=1; M2C_FIELD(p,s32*,0x20)=0;
+ fn_80317BF0(obj); obj->f14=1; ((S8031CBB0 *)p)->f20=0;
  }
  }
  if(M2C_FIELD((u8*)arg0+((S8031CBB0 *)arg0)->fC*4,s32*,0x20)) {
@@ -3254,7 +3251,7 @@ extern "C" void fn_80323D50(Obj80423B88 *arg0, s32 arg1, u32 arg2, void *arg3) {
     s32 c;
     s32 d;
 
-    c = M2C_FIELD(arg0, VHolder **, 4)->getValue()->getValue();
+    c = ((VHolder *)arg0->f4)->getValue()->getValue();
     d = arg0->f8;
     switch (arg2) {
     case 1:
@@ -3264,7 +3261,7 @@ extern "C" void fn_80323D50(Obj80423B88 *arg0, s32 arg1, u32 arg2, void *arg3) {
         fn_80321BB0((hbm21::HomeButton *)d, (const char *)c);
         break;
     case 0:
-        if (M2C_FIELD(arg3, s32 *, 0x10) & 0x800) {
+        if (((T_fn_80323D50_arg3 *)arg3)->f10 & 0x800) {
             fn_80322680((hbm21::HomeButton *)d, (const char *)c);
         }
         break;
@@ -3284,7 +3281,7 @@ extern "C" void fn_80323E10(S80323E10 *arg0) {
         arg0->f9A = 1;
         p = (u8 *) arg0;
         for (i = 0; i < 4; i++) {
-            fn_8031A160(M2C_FIELD(p, void **, 0x2AC));
+            fn_8031A160(((S80323E10 *)p)->f2AC);
             p += 4;
         }
         state = arg0->f14;

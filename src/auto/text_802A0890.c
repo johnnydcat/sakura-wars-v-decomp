@@ -24,6 +24,22 @@ typedef struct S_GetPriority_802A0890 { S_GetPriority_802A0890_MEMBERS } S_GetPr
     u8 p28A[0x2]; \
     void *f28C;
 typedef struct Obj80415CD8 { Obj80415CD8_MEMBERS } Obj80415CD8;
+#include "cls/S8029CEC0.h"
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_802A0A50_arg0 T_fn_802A0A50_arg0;
+typedef struct T_fn_802A0BC0_arg2 T_fn_802A0BC0_arg2;
+#define T_fn_802A0A50_arg0_MEMBERS \
+    u8 p0[0x289]; \
+    volatile u8 f289;
+struct T_fn_802A0A50_arg0 { T_fn_802A0A50_arg0_MEMBERS };
+#define T_fn_802A0BC0_arg2_MEMBERS \
+    u8 p0[0x27C]; \
+    s32 f27C; \
+    s32 f280; \
+    s32 f284; \
+    u8 f288; \
+    u8 f289;
+struct T_fn_802A0BC0_arg2 { T_fn_802A0BC0_arg2_MEMBERS };
 M2C_UNK fn_802B1960(s32, s32); /* C linkage for the C++ code below too */
  /* C linkage: the game calls these symbols by these names */
 
@@ -43,27 +59,6 @@ M2C_UNK __register_global_object(void *,void *,void *);
 
 M2C_UNK OSLockMutex(s32);
 M2C_UNK OSUnlockMutex(s32);
-}
-static inline void InitRangeList(NotifyList *list) {
-list->count=0;
-void *head=&list->next;
-list->next=head;
-list->prev=head;
-}
-struct RangeInterruptGuard {
-s32 level;
-RangeInterruptGuard() { level=OSDisableInterrupts(); }
-~RangeInterruptGuard() { OSRestoreInterrupts(level); }
-};
-static inline NotifyList *GetRangeList(void) {
-RangeInterruptGuard guard;
-if(lbl_80570188==0){
-NotifyList *list=(NotifyList*)lbl_8048BF24;
-InitRangeList(list);
-__register_global_object(list,(void*)fn_8029B4C0,lbl_8048BF18);
-lbl_80570188=1;
-}
-return (NotifyList*)lbl_8048BF24;
 }
 
 static inline s32 GetPriority(void *obj) {
@@ -119,7 +114,7 @@ extern "C" void fn_8029CEC0(s32, void *);
 
 #pragma cplusplus off
 
-void fn_802A0BC0(s32 arg0, s32 arg1, void *arg2);
+void fn_802A0BC0(s32 arg0, s32 arg1, T_fn_802A0BC0_arg2 *arg2);
 
 #pragma cplusplus on
 extern "C" s32 fn_802ABEE0();
@@ -187,41 +182,6 @@ typedef struct {
     void *unk4;
 } SeqReader;
 
-template <class T> static inline void NotifyRangeNodesT(s32 begin, s32 end) {
-T *node=(T*)GetRangeList()->next;
-while(node!=(T*)&GetRangeList()->next) {
-T *cur=node;
-node=(T*)node->next;
-cur->notify(begin,end);
-}
-}
-template <class T> static inline T *NotifyAdvanceT(T *cur, s32 begin, s32 end) {
-T *next=(T*)cur->next;
-cur->notify(begin,end);
-return next;
-}
-template <class T> static inline void NotifyRangeAggregateT(s32 begin, s32 end) {
-struct Iterator { T *p; } node;
-node=*(struct Iterator *)&GetRangeList()->next;
-while(node.p!=(T*)&GetRangeList()->next) {
-T *cur=node.p;
-node=node.p->next;
-cur->notify(begin,end);
-}
-}
-template <class T> static inline void NotifyRangeNodesAdvT(s32 begin, s32 end) {
-T *node=(T*)GetRangeList()->next;
-while(node!=(T*)&GetRangeList()->next) node=NotifyAdvanceT<T>(node,begin,end);
-}
-template <class T> static inline void NotifyRangeNodesNextT(s32 begin, s32 end) {
-T *cur;
-T *node=(T*)GetRangeList()->next;
-while(node!=(T*)&GetRangeList()->next) {
-cur=node;
-node=(T*)node->next;
-cur->notify(begin,end);
-}
-}
 
 #pragma cplusplus off
 
@@ -253,7 +213,7 @@ void *fn_802A0890(Obj80415D10 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     __ct__Q44nw4r3snd6detail10BasicSoundFii(arg0, arg2, arg3);
     arg0->f0 = ((u8 *)lbl_80415CD8);
     fn_8029F3C0((u8 *) arg0 + 0x110);
-    M2C_FIELD(arg0, volatile u8 *, 0x288) = 0; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+    ((volatile Obj80415D10 *)arg0)->f288 = 0; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
     arg0->f289 = 0;
     arg0->f274 = 0;
     arg0->f278 = arg1;
@@ -261,7 +221,7 @@ void *fn_802A0890(Obj80415D10 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     arg0->f28C = 0;
     arg0->f494 = 0;
     arg0->f498 = 0;
-    M2C_FIELD(arg0, volatile u8 *, 0x49C) = 0; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+    ((volatile Obj80415D10 *)arg0)->f49C = 0; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
     arg0->f490 = ((u8 *)lbl_80415D10);
     arg0->f4A0 = 0;
     arg0->f4A4 = 0;
@@ -300,14 +260,14 @@ extern "C" void fn_802A09D0(FxObj *arg0, s32 arg1, s32 arg2, s32 arg3) {
     fn_8029F7C0((u8 *) arg0 + 0x110, arg1, arg2, temp, arg3);
 }
 
-extern "C" void fn_802A0A50(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+extern "C" void fn_802A0A50(T_fn_802A0A50_arg0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_8029FD30(void *, s32, s32);
 
     fn_8029FA60((u8 *) arg0 + 0x110, arg1, arg2);
     if (arg4 > 0) {
         fn_8029FD30((void *) ((s32) arg0 + 0x110), arg3, arg4);
     }
-    M2C_FIELD(arg0, volatile u8 *, 0x289) = 1; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+    arg0->f289 = 1; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 }
 extern "C" void fn_802A0AC0(FxObj *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     ((Obj80415CD8 *)arg0)->f28C = arg1;
@@ -321,20 +281,20 @@ extern "C" void fn_802A0AC0(FxObj *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg
 }
 #pragma cplusplus off
 
-void fn_802A0BC0(s32 arg0, s32 arg1, void *arg2) {
+void fn_802A0BC0(s32 arg0, s32 arg1, T_fn_802A0BC0_arg2 *arg2) {
     M2C_UNK Stop__Q44nw4r3snd6detail10BasicSoundFi(void *, s32);
     M2C_UNK fn_8029FD30(void *, s32, s32);
 
-    M2C_FIELD(arg2, u8 *, 0x288) = 0;
+    arg2->f288 = 0;
     if (arg0 == 0) {
         Stop__Q44nw4r3snd6detail10BasicSoundFi(arg2, 0);
         return;
     }
-    fn_8029FA60((u8 *) arg2 + 0x110, arg1, M2C_FIELD(arg2, s32 *, 0x27C));
-    if (M2C_FIELD(arg2, s32 *, 0x284) > 0) {
-        fn_8029FD30((void *) ((s32) arg2 + 0x110), M2C_FIELD(arg2, s32 *, 0x280), M2C_FIELD(arg2, s32 *, 0x284));
+    fn_8029FA60((u8 *) arg2 + 0x110, arg1, arg2->f27C);
+    if (arg2->f284 > 0) {
+        fn_8029FD30((void *) ((s32) arg2 + 0x110), arg2->f280, arg2->f284);
     }
-    M2C_FIELD(arg2, u8 *, 0x289) = 1;
+    arg2->f289 = 1;
 }
 
 #pragma cplusplus on
@@ -359,7 +319,7 @@ extern "C" void fn_802A0C40(LiveObj *arg0) {
     temp_r30 = ((Obj80415CD8 *)arg0)->f278;
     temp_r31 = temp_r30 + 0x10;
     OSLockMutex(temp_r31);
-    if (M2C_FIELD(temp_r30, s32 *, 4) == 0) {
+    if (((S8029CEC0 *)temp_r30)->f4 == 0) {
         OSUnlockMutex(temp_r31);
         return;
     }

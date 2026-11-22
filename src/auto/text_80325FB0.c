@@ -13,6 +13,12 @@
     f32 f48; \
     f32 f4C;
 typedef struct Obj80423E38 { Obj80423E38_MEMBERS } Obj80423E38;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_SetTree80326_cast T_SetTree80326_cast;
+#define T_SetTree80326_cast_MEMBERS \
+    u8 p0[0xF4]; \
+    s32 fF4;
+struct T_SetTree80326_cast { T_SetTree80326_cast_MEMBERS };
 
 extern void *lbl_80423E60[2];
 
@@ -21,37 +27,6 @@ void *fn_80326030(void *arg0, s32 arg1);
 void *lbl_80423E38[3] = { &lbl_80423E60, 0, &fn_80326030 };
 char lbl_80423E44[] = "nw4hbm::lyt::DrawInfo";
 void *lbl_80423E60[2] = { &lbl_80423E44, 0 };
-
-#pragma cplusplus on
-struct Type80326 { Type80326 *parent; u32 info; };
-extern Type80326 lbl_804E73D0[];
-struct Tree80326 {
- virtual void s0();
- virtual Type80326 *type();
-};
-
-static inline void SetTree80326(void *obj, s32 value, Type80326 *wanted = lbl_804E73D0) {
- Type80326 *type = ((Tree80326 *)obj)->type();
- int found;
- while (type) {
-  if (type == wanted) { found = 1; goto done; }
-  type = type->parent;
- }
- found = 0;
-done:
- void *cast = found ? obj : 0;
- if (cast) M2C_FIELD(cast, s32 *, 0xF4) = value;
-}
-int fn_803311B0();
-
-extern "C" {
-void fn_8000D810(void *);
-
-M2C_UNK memset(void *, s32, s32);
-
-}
-
-#pragma cplusplus reset
 
 M2C_UNK fn_80325E70(u8 *arg0, s32 arg1, s32 arg2);
 

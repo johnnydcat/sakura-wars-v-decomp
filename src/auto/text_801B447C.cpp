@@ -1,6 +1,10 @@
 /* Functions from 0x801B447C to 0x801B5E54, a part of text_801B3688.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/S801B447C.h"
+#include "cpp/Obj803DFE00.hpp"
+#include "cpp/Obj80406E20.hpp"
+
+extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* T801B447C_arg1: object behind fn_801B447C:arg1, fn_801B46F8:arg1 (inferred from its accesses, s51) */
 #define T801B447C_arg1_MEMBERS \
@@ -112,40 +116,46 @@ typedef struct T801B447C_other { T801B447C_other_MEMBERS } T801B447C_other;
     f32 f7FC; \
     s32 f800;
 typedef struct T801B4C0C_arg0 { T801B4C0C_arg0_MEMBERS } T801B4C0C_arg0;
-/* TActor_SetPosFrom_src: object behind Actor_SetPosFrom:src (inferred from its accesses, s51) */
-#define TActor_SetPosFrom_src_MEMBERS \
+#include "cls/S8019C7D0.h"
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
+typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
+typedef struct T_lbl_8056FFBC_f64 T_lbl_8056FFBC_f64;
+typedef struct T_fn_801B4C0C_p T_fn_801B4C0C_p;
+typedef struct T_801B447C_4 T_801B447C_4;
+#define T_lbl_8056FFBC_MEMBERS \
+    u8 p0[0x64]; \
+    struct T_lbl_8056FFBC_f64 *f64; \
+    u8 p68[0x34C]; \
+    u32 f3B4;
+struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
+#define T_lbl_8056FF68_MEMBERS \
+    u8 p0[0x8]; \
+    u32 f8;
+struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
+#define T_lbl_8056FFBC_f64_MEMBERS \
+    u8 p0[0x38]; \
+    void *f38; \
+    u32 f3C;
+struct T_lbl_8056FFBC_f64 { T_lbl_8056FFBC_f64_MEMBERS };
+#define T_fn_801B4C0C_p_MEMBERS \
     s32 f0; \
-    s32 f4; \
-    s32 f8; \
-    s32 fC;
-typedef struct TActor_SetPosFrom_src { TActor_SetPosFrom_src_MEMBERS } TActor_SetPosFrom_src;
-/* TActor_SetRotFrom_src: object behind Actor_SetRotFrom:src (inferred from its accesses, s51) */
-#define TActor_SetRotFrom_src_MEMBERS \
-    f32 f0; \
     f32 f4; \
-    f32 f8; \
-    f32 fC;
-typedef struct TActor_SetRotFrom_src { TActor_SetRotFrom_src_MEMBERS } TActor_SetRotFrom_src;
-/* S_Actor_SetPosFrom_801B447C: first parameter of Actor_SetPosFrom, Actor_SetRotFrom */
-#define S_Actor_SetPosFrom_801B447C_MEMBERS \
-    u8 p0[0xA4]; \
-    u32 fA4; \
-    u8 pA8[0x8]; \
-    u32 fB0; \
-    u8 pB4[0x8]; \
-    f32 fBC; \
-    f32 fC0; \
-    f32 fC4; \
-    f32 fC8; \
-    u8 pCC[0x20]; \
-    s32 fEC; \
-    s32 fF0; \
-    s32 fF4; \
-    s32 fF8;
-typedef struct S_Actor_SetPosFrom_801B447C { S_Actor_SetPosFrom_801B447C_MEMBERS } S_Actor_SetPosFrom_801B447C;
-/* Obj80406AE0: vtable lbl_80406AE0 (auto/text_801B447C.c) */
-#define Obj80406AE0_MEMBERS
-typedef struct Obj80406AE0 { u8 unused; } Obj80406AE0;
+    s32 f8; \
+    u8 pC[0x64]; \
+    s32 f70; \
+    u8 p74[0x2B8]; \
+    f32 f32C; \
+    u8 p330[0x78]; \
+    f32 f3A8; \
+    u8 p3AC[0x400]; \
+    f32 f7AC; \
+    s32 f7B0;
+struct T_fn_801B4C0C_p { T_fn_801B4C0C_p_MEMBERS };
+#define T_801B447C_4_MEMBERS \
+    u8 p0[0x4]; \
+    void *f4;
+struct T_801B447C_4 { T_801B447C_4_MEMBERS };
 
 typedef void Ret801C8D28;
 
@@ -158,30 +168,25 @@ extern s32 lbl_8056FF68;
 extern void *lbl_8056FF88;
 
 typedef struct Vec4Copy { f32 x, y, z, w; } Vec4Copy;
+typedef struct Vec4CopyWords { u32 w[sizeof(Vec4Copy) / 4]; } Vec4CopyWords; /* Vec4Copy as words: C++ would copy it member by member */
 
 s32 *fn_801C116C(void *);
 
 void fn_8037EEDC(void *, s32, s32);
 
-#pragma cplusplus on
-#include "cpp/Obj803DFE00.hpp"
-#include "cpp/Obj80406E20.hpp"
+Ret801C8D28 fn_801C8D28(void *);
 
-extern "C" Ret801C8D28 fn_801C8D28(void *);
+ static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,offset):0; } 
 
-extern "C" { static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,offset):0; } }
+s32 fn_801866F0(void *, s32);
 
-extern "C" s32 fn_801866F0(void *, s32);
-
-extern "C" M2C_UNK fn_8000ECA8(const char *, ...);
-
-#pragma cplusplus reset
+M2C_UNK fn_8000ECA8(const char *, ...);
 
 M2C_UNK fn_8000D810(void *);
 
 void fn_8019C7D0(void *arg0, s32 arg1, s32 arg2);
 
-const char lbl_803C2BB0[];
+extern const char lbl_803C2BB0[];
 
 M2C_UNK fn_8000ED4C(char *, ...);
 s32 fn_80142D94(void *, void *, void *, void *, s32, s32, f32);
@@ -198,19 +203,19 @@ Vec4Copy proposed,saved;f32 w,z,y,x,radius1,radius0;u32 d,c,b,a;void *obj,*mgr,*
 a=((u32*)pos)[0];b=((u32*)pos)[1];c=((u32*)pos)[2];d=((u32*)pos)[3];
 ((u32*)&proposed)[0]=a;((u32*)&proposed)[1]=b;((u32*)&proposed)[2]=c;((u32*)&proposed)[3]=d;
 if(!fn_801CB5FC(arg0,arg1->f454,&proposed,0,0,0))return 0;
-if(lbl_8056FF88)mgr=M2C_FIELD(lbl_8056FF88,void**,0x80);else mgr=0;
+if(lbl_8056FF88)mgr=((S8019C7D0 *)lbl_8056FF88)->f80;else mgr=0;
 obj=(void*)fn_801866F0(mgr,arg1->f454);
 if(obj){
-saved=M2C_FIELD(arg0,Vec4Copy*,0xBC);
+*(Vec4CopyWords *)&saved = *(Vec4CopyWords *)&M2C_FIELD(arg0,Vec4Copy*,0xBC);
 x=pos->x;y=pos->y;z=pos->z;w=pos->w;
 arg0->fBC=x;arg0->fC0=y;arg0->fC4=z;arg0->fC8=w;
 arg0->fA4|=0x02000000;arg0->fB0|=0x40;
 fn_801C8D28(arg0);
 index=fn_801C113C(arg1);
-table=M2C_FIELD(lbl_8056FFBC,void**,0x64);
+table=((T_lbl_8056FFBC *)lbl_8056FFBC)->f64;
 index=M2C_FIELD((u8*)arg0->f240+index*4,u32*,8);
-model=M2C_FIELD(table,void**,0x38);
-if(!model||index>=M2C_FIELD(table,u32*,0x3C))model=0;else model=((void**)model)[index];
+model=((T_lbl_8056FFBC_f64 *)table)->f38;
+if(!model||index>=((T_lbl_8056FFBC_f64 *)table)->f3C)model=0;else model=((void**)model)[index];
 result=fn_80142D94(obj,&proposed,(u8*)model+0x294,(void*)pos,0,arg1->f45C,1.10000002f);
 x=saved.x;y=saved.y;z=saved.z;w=saved.w;
 arg0->fBC=x;arg0->fC0=y;arg0->fC4=z;arg0->fC8=w;
@@ -219,10 +224,10 @@ fn_801C8D28(arg0);if(!result)return 0;
 }
 out->x=proposed.x;out->y=proposed.y;out->z=proposed.z;out->w=proposed.w;
 list=(void**)((u8*)lbl_8056FFBC+0x228);
-for(i=0;i<M2C_FIELD(lbl_8056FFBC,u32*,0x3B4);list++,i++){
+for(i=0;i<((T_lbl_8056FFBC *)lbl_8056FFBC)->f3B4;list++,i++){
 other=*list;
 if(other!=arg0&&((T801B447C_other *)other)->f454==arg0->f454&&
-(M2C_FIELD(((T801B447C_other *)other)->f8C,void**,4)==other||(((T801B447C_other *)other)->f54&2))){
+(((T_801B447C_4 *)((T801B447C_other *)other)->f8C)->f4==other||(((T801B447C_other *)other)->f54&2))){
 x=fn_80377728(out,(u8*)other+0xCC);radius1=arg1->f264;radius0=arg0->f264;if(x<=radius0+radius1)return 0;
 }}
 return 1;
@@ -237,7 +242,7 @@ Vec4Copy trial, out, pos;
 f32 jitterY,jitterZ,step,scale, radius;
 u32 old, i;
 void *entry;
-old=M2C_FIELD(lbl_8056FF68,u32*,8);
+old=((T_lbl_8056FF68 *)lbl_8056FF68)->f8;
 if(old!=arg1->f454)fn_8019C7D0(lbl_8056FF88,arg1->f454,0);
 pos.x=arg1->fBC;pos.y=arg1->fC0;pos.z=arg1->fC4;pos.w=arg1->fC8;
 jitterZ=pos.z+((f32(*)(f32))fn_8039E128)(40.0f)-20.0f;
@@ -273,7 +278,6 @@ return 1;
 
 #pragma global_optimizer reset
 #pragma push
-#pragma cplusplus on
 #include "Actor801CD6E4.h"
 
 struct Owner801B49EC : Base801CD6E4 {
@@ -414,7 +418,7 @@ s32 fn_801B4C0C(Obj4C0C * object, void *arg1) {
     p = arg0;
     i = 0;
     do {
-        M2C_FIELD(p, f32 *, 0x3A8) = fn_801CD9C0(arg0);
+        ((T_fn_801B4C0C_p *)p)->f3A8 = fn_801CD9C0(arg0);
         i += 1;
         p += 4;
     } while (i < 2);
@@ -506,7 +510,7 @@ s32 fn_801B4C0C(Obj4C0C * object, void *arg1) {
     p = arg0;
     i = 0;
     do {
-        M2C_FIELD(p, s32 *, 0x70) = fn_801CD99C(arg0);
+        ((T_fn_801B4C0C_p *)p)->f70 = fn_801CD99C(arg0);
         i += 1;
         p += 4;
     } while (i < 6);
@@ -543,7 +547,7 @@ s32 fn_801B4C0C(Obj4C0C * object, void *arg1) {
     p = arg0;
     i = 0;
     do {
-        M2C_FIELD(p, f32 *, 0x32C) = fn_801CD9C0(arg0);
+        ((T_fn_801B4C0C_p *)p)->f32C = fn_801CD9C0(arg0);
         i += 1;
         p += 4;
     } while (i < 5);
@@ -571,8 +575,8 @@ s32 fn_801B4C0C(Obj4C0C * object, void *arg1) {
     i = 0;
     do {
         Seek801B4C0C(object, (s32)(arg0 + 0x14));
-        M2C_FIELD(p, s32 *, 0x0) = fn_801CD99C(arg0);
-        M2C_FIELD(p, f32 *, 0x4) = fn_801CD9C0(arg0);
+        ((T_fn_801B4C0C_p *)p)->f0 = fn_801CD99C(arg0);
+        ((T_fn_801B4C0C_p *)p)->f4 = fn_801CD9C0(arg0);
         i += 1;
         p += 8;
     } while (i < 0x17);
@@ -580,8 +584,8 @@ s32 fn_801B4C0C(Obj4C0C * object, void *arg1) {
     p = arg0 + 0x6D4;
     i = 0;
     do {
-        M2C_FIELD(p, s32 *, 0x0) = fn_801CD99C(arg0);
-        M2C_FIELD(p, f32 *, 0x4) = fn_801CD9C0(arg0);
+        ((T_fn_801B4C0C_p *)p)->f0 = fn_801CD99C(arg0);
+        ((T_fn_801B4C0C_p *)p)->f4 = fn_801CD9C0(arg0);
         i += 1;
         p += 8;
     } while (i < 6);
@@ -589,8 +593,8 @@ s32 fn_801B4C0C(Obj4C0C * object, void *arg1) {
     p = arg0 + 0x704;
     i = 0;
     do {
-        M2C_FIELD(p, s32 *, 0x0) = fn_801CD99C(arg0);
-        M2C_FIELD(p, f32 *, 0x4) = fn_801CD9C0(arg0);
+        ((T_fn_801B4C0C_p *)p)->f0 = fn_801CD99C(arg0);
+        ((T_fn_801B4C0C_p *)p)->f4 = fn_801CD9C0(arg0);
         i += 1;
         p += 8;
     } while (i < 6);
@@ -599,9 +603,9 @@ s32 fn_801B4C0C(Obj4C0C * object, void *arg1) {
     i = 0;
     do {
         Seek801B4C0C(object, (s32)(arg0 + 0x14));
-        M2C_FIELD(p, s32 *, 0x0) = fn_801CD99C(arg0);
-        M2C_FIELD(p, f32 *, 0x4) = fn_801CD9C0(arg0);
-        M2C_FIELD(p, s32 *, 0x8) = fn_801CD99C(arg0);
+        ((T_fn_801B4C0C_p *)p)->f0 = fn_801CD99C(arg0);
+        ((T_fn_801B4C0C_p *)p)->f4 = fn_801CD9C0(arg0);
+        ((T_fn_801B4C0C_p *)p)->f8 = fn_801CD99C(arg0);
         i += 1;
         p += 0xC;
     } while (i < 0x23);
@@ -610,8 +614,8 @@ s32 fn_801B4C0C(Obj4C0C * object, void *arg1) {
     i = 0;
     do {
         Seek801B4C0C(object, (s32)(arg0 + 0x14));
-        M2C_FIELD(p, s32 *, 0x0) = fn_801CD99C(arg0);
-        M2C_FIELD(p, f32 *, 0x4) = fn_801CD9C0(arg0);
+        ((T_fn_801B4C0C_p *)p)->f0 = fn_801CD99C(arg0);
+        ((T_fn_801B4C0C_p *)p)->f4 = fn_801CD9C0(arg0);
         i += 1;
         p += 8;
     } while (i < 0x19);
@@ -626,21 +630,19 @@ s32 fn_801B4C0C(Obj4C0C * object, void *arg1) {
     p = arg0;
     t0 = 0;
     do {
-        M2C_FIELD(p, f32 *, 0x7AC) = fn_801CD9C0(arg0);
+        ((T_fn_801B4C0C_p *)p)->f7AC = fn_801CD9C0(arg0);
         t0 += 1;
-        M2C_FIELD(p, s32 *, 0x7B0) = 2;
+        ((T_fn_801B4C0C_p *)p)->f7B0 = 2;
         p += 8;
     } while (t0 < 0xA);
     fn_8000ECA8(lbl_803C34B8 + 0x27, ((T801B4C0C_arg0 *)arg0)->f1C);
     return 1;
 }
 
-#pragma cplusplus on
-
 M2C_UNK fn_801CD74C(void *arg0, s32 arg1);
 
-extern "C" M2C_UNK fn_803AD26C(void *);
-extern "C" M2C_UNK fn_803AD27C(void *, s32);
+M2C_UNK fn_803AD26C(void *);
+M2C_UNK fn_803AD27C(void *, s32);
 
 void *lbl_80406AE0[4] = {
     0, 0, &fn_801B4B28, 0
@@ -650,3 +652,5 @@ __declspec(section ".rodata") char lbl_803C3488[41] = "[Error][SLG][Unit] Fail i
 __declspec(section ".rodata") char lbl_803C34B8[96] = 
     "[Error}[SLG][UINF] return fail: Create\0"
     "[SLG][UINF] Load unit information completed. CharId:%d\0\0";
+
+} /* extern "C" */

@@ -19,9 +19,6 @@ typedef struct S802A25B0 { S802A25B0_MEMBERS } S802A25B0;
     u8 p0[0x4]; \
     void *f4;
 typedef struct S802A2610 { S802A2610_MEMBERS } S802A2610;
-/* S802A26D0: first parameter of fn_802A26D0 */
-#define S802A26D0_MEMBERS
-typedef struct S802A26D0 { u8 unused; } S802A26D0;
 /* S802A2BF0: first parameter of fn_802A2BF0, fn_802A2CD0 (merged) */
 #define S802A2BF0_MEMBERS \
     u8 p0[0x28]; \
@@ -51,6 +48,118 @@ typedef struct S802A3920 { S802A3920_MEMBERS } S802A3920;
     u8 p1C[0x200]; \
     s32 f21C;
 typedef struct S802A3B70 { S802A3B70_MEMBERS } S802A3B70;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_802A26D0_arg0 T_fn_802A26D0_arg0;
+typedef struct T_fn_802A2DD0_e T_fn_802A2DD0_e;
+typedef struct T_fn_802A2F00_var_r3 T_fn_802A2F00_var_r3;
+typedef struct T_fn_802A2FF0_arg2 T_fn_802A2FF0_arg2;
+typedef struct T_fn_802A2FF0_entry T_fn_802A2FF0_entry;
+typedef struct T_fn_802A3100_arg2 T_fn_802A3100_arg2;
+typedef struct T_fn_802A3100_entry T_fn_802A3100_entry;
+typedef struct T_fn_802A3290_e T_fn_802A3290_e;
+typedef struct T_fn_802A3350_e T_fn_802A3350_e;
+typedef struct T_fn_802A3460_e T_fn_802A3460_e;
+typedef struct T_fn_802A3700_e T_fn_802A3700_e;
+typedef struct T_fn_802A3800_e T_fn_802A3800_e;
+typedef struct T_fn_802A3920_arg1 T_fn_802A3920_arg1;
+typedef struct T_fn_802A3920_node T_fn_802A3920_node;
+typedef struct T_fn_802A3A70_e T_fn_802A3A70_e;
+typedef struct T_fn_802A2650_arg2 T_fn_802A2650_arg2;
+#define T_fn_802A26D0_arg0_MEMBERS \
+    u8 p0[0x4]; \
+    void *f4;
+struct T_fn_802A26D0_arg0 { T_fn_802A26D0_arg0_MEMBERS };
+#define T_fn_802A2DD0_e_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4; \
+    s32 f8;
+struct T_fn_802A2DD0_e { T_fn_802A2DD0_e_MEMBERS };
+#define T_fn_802A2F00_var_r3_MEMBERS \
+    s32 f0; \
+    s32 f4; \
+    s32 f8; \
+    u8 fC; \
+    u8 fD;
+struct T_fn_802A2F00_var_r3 { T_fn_802A2F00_var_r3_MEMBERS };
+#define T_fn_802A2FF0_arg2_MEMBERS \
+    s32 f0; \
+    u16 f4; \
+    u16 f6;
+struct T_fn_802A2FF0_arg2 { T_fn_802A2FF0_arg2_MEMBERS };
+#define T_fn_802A2FF0_entry_MEMBERS \
+    s32 f0; \
+    u16 f4; \
+    u16 f6;
+struct T_fn_802A2FF0_entry { T_fn_802A2FF0_entry_MEMBERS };
+#define T_fn_802A3100_arg2_MEMBERS \
+    s32 f0; \
+    s32 f4; \
+    u8 f8;
+struct T_fn_802A3100_arg2 { T_fn_802A3100_arg2_MEMBERS };
+#define T_fn_802A3100_entry_MEMBERS \
+    s32 f0; \
+    u8 p4[0x4]; \
+    u8 f8; \
+    u8 f9;
+struct T_fn_802A3100_entry { T_fn_802A3100_entry_MEMBERS };
+#define T_fn_802A3290_e_MEMBERS \
+    u8 p0[0x4]; \
+    u8 f4; \
+    u8 p5[0x3]; \
+    s32 f8;
+struct T_fn_802A3290_e { T_fn_802A3290_e_MEMBERS };
+#define T_fn_802A3350_e_MEMBERS \
+    u8 p0[0xC]; \
+    s32 fC; \
+    s32 f10; \
+    s32 f14; \
+    s32 f18; \
+    s32 f1C; \
+    u8 p20[0x4]; \
+    s32 f24;
+struct T_fn_802A3350_e { T_fn_802A3350_e_MEMBERS };
+#define T_fn_802A3460_e_MEMBERS \
+    u8 p0[0x24]; \
+    s32 f24;
+struct T_fn_802A3460_e { T_fn_802A3460_e_MEMBERS };
+#define T_fn_802A3700_e_MEMBERS \
+    s32 f0; \
+    s32 f4; \
+    u8 p8[0x8]; \
+    s32 f10; \
+    u8 p14[0x4]; \
+    s32 f18;
+struct T_fn_802A3700_e { T_fn_802A3700_e_MEMBERS };
+#define T_fn_802A3800_e_MEMBERS \
+    u8 p0[0x18]; \
+    s32 f18;
+struct T_fn_802A3800_e { T_fn_802A3800_e_MEMBERS };
+#define T_fn_802A3920_arg1_MEMBERS \
+    s32 f0; \
+    s32 f4;
+struct T_fn_802A3920_arg1 { T_fn_802A3920_arg1_MEMBERS };
+#define T_fn_802A3920_node_MEMBERS \
+    u16 f0; \
+    u16 f2; \
+    s32 f4; \
+    s32 f8; \
+    s32 fC; \
+    s32 f10;
+struct T_fn_802A3920_node { T_fn_802A3920_node_MEMBERS };
+#define T_fn_802A3A70_e_MEMBERS \
+    u8 p0[0x18]; \
+    u8 f18; \
+    u8 f19; \
+    u16 f1A; \
+    s32 f1C;
+struct T_fn_802A3A70_e { T_fn_802A3A70_e_MEMBERS };
+#define T_fn_802A2650_arg2_MEMBERS \
+    s32 f0; \
+    s32 f4; \
+    s32 f8; \
+    s32 fC; \
+    u8 f10;
+struct T_fn_802A2650_arg2 { T_fn_802A2650_arg2_MEMBERS };
 
 typedef struct Info802A2A50 {
     s32 unk0;
@@ -267,9 +376,9 @@ s32 fn_802A26C0(S802A25B0 *arg0, u32 arg1, u32 arg2, void *out) {
     return fn_802A3460(arg0->f4, arg1, arg2, out);
 }
 
-s32 fn_802A26D0(void *arg0) {
+s32 fn_802A26D0(T_fn_802A26D0_arg0 *arg0) {
     M2C_UNK fn_802A36C0(const FileView *);
-    return fn_802A36C0(M2C_FIELD(arg0, const FileView **, 4));
+    return fn_802A36C0(arg0->f4);
 }
 
 s32 fn_802A26E0(S802A25B0 *arg0, u32 index, void *out) {
@@ -479,8 +588,8 @@ else if(arg1>=table->count) e=NULL;
 else if(((S802A2CE0 *)arg0)->f6>=0x101) e=fn_802AFB70(table->refs[arg1].type,table->refs[arg1].offset,arg0->header);
 else { e=(const u8*)table; e=(const u8*)M2C_FIELD(e+arg1*8,s32*,8); e=e+(u32)arg0->header; }
 if(e==NULL) return 0;
-arg2[0]=M2C_FIELD(e,s32*,4);
-arg2[1]=M2C_FIELD(e,s32*,8);
+arg2[0]=((T_fn_802A2DD0_e *)e)->f4;
+arg2[1]=((T_fn_802A2DD0_e *)e)->f8;
 arg2[2]=e[0x2A];
 arg2[3]=e[0x15];
 arg2[4]=e[0x14];
@@ -490,11 +599,11 @@ else {arg2[6]=1;arg2[7]=0;}
 return 1;
 }
 
-s32 fn_802A2F00(FileView *arg0, s32 arg1, void *arg2) {
+s32 fn_802A2F00(FileView *arg0, s32 arg1, T_fn_802A2650_arg2 *arg2) {
     s32 fn_802A2CE0();
     s32 fn_802A3A70();
     FileRef ref;
-    void *var_r3;
+    T_fn_802A2F00_var_r3 *var_r3;
 
     if (fn_802A2CE0(arg0) != 1) {
         var_r3 = NULL;
@@ -506,19 +615,19 @@ s32 fn_802A2F00(FileView *arg0, s32 arg1, void *arg2) {
     if (var_r3 == NULL) {
         return 0;
     }
-    M2C_FIELD(arg2, s32 *, 0) = M2C_FIELD(var_r3, s32 *, 0);
-    M2C_FIELD(arg2, s32 *, 4) = M2C_FIELD(var_r3, s32 *, 4);
-    M2C_FIELD(arg2, s32 *, 0xC) = M2C_FIELD(var_r3, u8 *, 0xC);
-    M2C_FIELD(arg2, s32 *, 8) = M2C_FIELD(var_r3, s32 *, 8);
+    arg2->f0 = var_r3->f0;
+    arg2->f4 = var_r3->f4;
+    arg2->fC = var_r3->fC;
+    arg2->f8 = var_r3->f8;
     if (((S802A2CE0 *)arg0)->f6 >= 0x103) {
-        M2C_FIELD(arg2, u8 *, 0x10) = M2C_FIELD(var_r3, u8 *, 0xD) != 0;
+        arg2->f10 = var_r3->fD != 0;
     } else {
-        M2C_FIELD(arg2, u8 *, 0x10) = 0;
+        arg2->f10 = 0;
     }
     return 1;
 }
 
-s32 fn_802A2FF0(FileView *arg0, s32 arg1, void *arg2) {
+s32 fn_802A2FF0(FileView *arg0, s32 arg1, T_fn_802A2FF0_arg2 *arg2) {
     typedef struct {
         u8 kind;
         s32 id;
@@ -526,7 +635,7 @@ s32 fn_802A2FF0(FileView *arg0, s32 arg1, void *arg2) {
     s32 fn_802A2CE0();
     s32 fn_802A3A70(FileView *, s32, void *);
     Key key;
-    void *entry;
+    T_fn_802A2FF0_entry *entry;
     u16 v;
 
     if (fn_802A2CE0(arg0) != 2) {
@@ -539,16 +648,16 @@ s32 fn_802A2FF0(FileView *arg0, s32 arg1, void *arg2) {
     if (entry == NULL) {
         return 0;
     }
-    M2C_FIELD(arg2, s32 *, 0) = M2C_FIELD(entry, s32 *, 0);
-    M2C_FIELD(arg2, u16 *, 6) = M2C_FIELD(entry, u16 *, 6);
+    arg2->f0 = entry->f0;
+    arg2->f6 = entry->f6;
     if (((S802A2CE0 *)arg0)->f6 >= 0x104) {
-        M2C_FIELD(arg2, u16 *, 4) = M2C_FIELD(entry, u16 *, 4);
+        arg2->f4 = entry->f4;
     } else {
-        M2C_FIELD(arg2, u16 *, 4) = 0;
-        v = M2C_FIELD(entry, u16 *, 4);
+        arg2->f4 = 0;
+        v = entry->f4;
         while (v != 0) {
             if (v & 1) {
-                M2C_FIELD(arg2, u16 *, 4)++;
+                arg2->f4++;
             } else if (v != 0) {
                 return 0;
             }
@@ -558,7 +667,7 @@ s32 fn_802A2FF0(FileView *arg0, s32 arg1, void *arg2) {
     return 1;
 }
 
-s32 fn_802A3100(FileView *arg0, s32 arg1, void *arg2) {
+s32 fn_802A3100(FileView *arg0, s32 arg1, T_fn_802A3100_arg2 *arg2) {
     typedef struct {
         u8 kind;
         s32 id;
@@ -566,7 +675,7 @@ s32 fn_802A3100(FileView *arg0, s32 arg1, void *arg2) {
     M2C_UNK fn_802A2CE0();
     s32 fn_802A3A70(FileView *, s32, void *);
     Key key;
-    void *entry;
+    T_fn_802A3100_entry *entry;
 
     if (fn_802A2CE0(arg0) != 3) {
         entry = NULL;
@@ -578,12 +687,12 @@ s32 fn_802A3100(FileView *arg0, s32 arg1, void *arg2) {
     if (entry == NULL) {
         return 0;
     }
-    M2C_FIELD(arg2, s32 *, 0) = M2C_FIELD(entry, s32 *, 0);
-    M2C_FIELD(arg2, s32 *, 4) = M2C_FIELD(entry, u8 *, 8);
+    arg2->f0 = entry->f0;
+    arg2->f4 = entry->f8;
     if (((S802A2CE0 *)arg0)->f6 >= 0x103) {
-        M2C_FIELD(arg2, u8 *, 8) = M2C_FIELD(entry, u8 *, 9) != 0;
+        arg2->f8 = entry->f9 != 0;
     } else {
-        M2C_FIELD(arg2, u8 *, 8) = 0;
+        arg2->f8 = 0;
     }
     return 1;
 }
@@ -610,7 +719,7 @@ s32 fn_802A31E0(const FileView *arg0, u32 arg1, s32 *arg2) {
 s32 fn_802A3290(const FileView *arg0, u32 arg1, s32 *arg2) {
     const FileHeader *h;
     u32 *table;
-    void *e;
+    T_fn_802A3290_e *e;
 
     h = arg0->header;
     table = fn_802AFB70(h->unk10, h->unk14, h);
@@ -624,8 +733,8 @@ s32 fn_802A3290(const FileView *arg0, u32 arg1, s32 *arg2) {
     if (e == NULL) {
         return 0;
     }
-    arg2[0] = M2C_FIELD(e, u8 *, 4);
-    arg2[1] = M2C_FIELD(e, s32 *, 8);
+    arg2[0] = e->f4;
+    arg2[1] = e->f8;
     return 1;
 }
 
@@ -640,13 +749,13 @@ s32 fn_802A3350(const FileView *arg0, u32 arg1, s32 *arg2) {
     else if(arg1>=table->count) e=NULL;
     else e=fn_802AFB70(table->refs[arg1].type,table->refs[arg1].offset,arg0->header);
     if(e==NULL) return 0;
-    p=fn_802AFB70(e[0x20],M2C_FIELD(e,s32 *,0x24),arg0->header);
+    p=fn_802AFB70(e[0x20],((T_fn_802A3350_e *)e)->f24,arg0->header);
     if(p==NULL) return 0;
-    arg2[1]=(s32)fn_802AFB70(e[8],M2C_FIELD(e,s32 *,12),arg0->header);
-    arg2[2]=M2C_FIELD(e,s32 *,0x10);
-    arg2[3]=M2C_FIELD(e,s32 *,0x14);
-    arg2[4]=M2C_FIELD(e,s32 *,0x18);
-    arg2[5]=M2C_FIELD(e,s32 *,0x1C);
+    arg2[1]=(s32)fn_802AFB70(e[8],((T_fn_802A3350_e *)e)->fC,arg0->header);
+    arg2[2]=((T_fn_802A3350_e *)e)->f10;
+    arg2[3]=((T_fn_802A3350_e *)e)->f14;
+    arg2[4]=((T_fn_802A3350_e *)e)->f18;
+    arg2[5]=((T_fn_802A3350_e *)e)->f1C;
     arg2[0]=*p;
     return 1;
 }
@@ -662,7 +771,7 @@ if(table==NULL) e=NULL;
 else if(arg1>=table->count) e=NULL;
 else e=fn_802AFB70(table->refs[arg1].type,table->refs[arg1].offset,arg0->header);
 if(e==NULL) return 0;
-table=fn_802AFB70(e[0x20],M2C_FIELD(e,s32*,0x24),arg0->header);
+table=fn_802AFB70(e[0x20],((T_fn_802A3460_e *)e)->f24,arg0->header);
 if(table==NULL) return 0;
 if(arg2>=table->count) return 0;
 p=fn_802AFB70(table->refs[arg2].type,table->refs[arg2].offset,arg0->header);
@@ -744,13 +853,13 @@ s32 fn_802A3700(const FileView *arg0, u32 arg1, s32 *arg2) {
     if (e == NULL) {
         return 0;
     }
-    p = fn_802AFB70(e[0x14], M2C_FIELD(e, s32 *, 0x18), arg0->header);
+    p = fn_802AFB70(e[0x14], ((T_fn_802A3700_e *)e)->f18, arg0->header);
     if (p == NULL) {
         return 0;
     }
-    arg2[0] = M2C_FIELD(e, s32 *, 0);
-    arg2[1] = M2C_FIELD(e, s32 *, 4);
-    arg2[2] = (s32) fn_802AFB70(e[0xC], M2C_FIELD(e, s32 *, 0x10), arg0->header);
+    arg2[0] = ((T_fn_802A3700_e *)e)->f0;
+    arg2[1] = ((T_fn_802A3700_e *)e)->f4;
+    arg2[2] = (s32) fn_802AFB70(e[0xC], ((T_fn_802A3700_e *)e)->f10, arg0->header);
     arg2[3] = *p;
     return 1;
 }
@@ -766,7 +875,7 @@ if(table==NULL) return 0;
 if(arg1>=table->count) return 0;
 e=fn_802AFB70(table->refs[arg1].type,table->refs[arg1].offset,arg0->header);
 if(e==NULL) return 0;
-table=fn_802AFB70(e[0x14],M2C_FIELD(e,s32*,0x18),arg0->header);
+table=fn_802AFB70(e[0x14],((T_fn_802A3800_e *)e)->f18,arg0->header);
 if(table==NULL) return 0;
 if(arg2>=table->count) return 0;
 p=fn_802AFB70(table->refs[arg2].type,table->refs[arg2].offset,arg0->header);
@@ -778,7 +887,7 @@ return 1;
 s32 fn_802A3920(S802A3920 *arg0, s32 arg1, s32 arg2) {
     s32 strlen(s32);
     s32 fn_8021C530(s32, s32);
-    void *node;
+    T_fn_802A3920_node *node;
     s32 index;
     s32 key;
     s32 len;
@@ -789,22 +898,22 @@ s32 fn_802A3920(S802A3920 *arg0, s32 arg1, s32 arg2) {
     if (arg1 == 0) {
         return -1;
     }
-    index = M2C_FIELD(arg1, s32 *, 0);
-    if ((u32) index >= (u32) M2C_FIELD(arg1, s32 *, 4)) {
+    index = ((T_fn_802A3920_arg1 *)arg1)->f0;
+    if ((u32) index >= (u32) ((T_fn_802A3920_arg1 *)arg1)->f4) {
         return -1;
     }
     node = (void *) (arg1 + index * 0x14 + 8);
     len = strlen(arg2);
-    while (!(M2C_FIELD(node, u16 *, 0) & 1)) {
-        mask = M2C_FIELD(node, u16 *, 2) & 7;
-        if ((M2C_FIELD(node, u16 *, 2) >> 3) < len && ((1 << (7 - mask)) & ((s8 *) arg2)[M2C_FIELD(node, u16 *, 2) >> 3])) {
-            index = M2C_FIELD(node, s32 *, 8);
+    while (!(node->f0 & 1)) {
+        mask = node->f2 & 7;
+        if ((node->f2 >> 3) < len && ((1 << (7 - mask)) & ((s8 *) arg2)[node->f2 >> 3])) {
+            index = node->f8;
         } else {
-            index = M2C_FIELD(node, s32 *, 4);
+            index = node->f4;
         }
         node = (void *) (arg1 + index * 0x14 + 8);
     }
-    key = M2C_FIELD(node, s32 *, 0xC);
+    key = node->fC;
     if ((u32) (key + 0x10000) == 0xFFFF) {
         path = NULL;
     } else {
@@ -822,7 +931,7 @@ s32 fn_802A3920(S802A3920 *arg0, s32 arg1, s32 arg2) {
         }
     }
     if (fn_8021C530(arg2, (s32) path) == 0) {
-        return M2C_FIELD(node, s32 *, 0x10);
+        return node->f10;
     }
     return -1;
 }
@@ -831,7 +940,7 @@ s32 fn_802A3A70(FileView * __restrict arg0, s32 arg1, void *arg2) {
     const FileHeader *h;
     const FileRefTable *table;
     const FileRef *entry;
-    void *e;
+    T_fn_802A3A70_e *e;
     FileRef ref;
 
     table = fn_802AFB70(arg0->header->unk0, arg0->header->unk4, arg0->header);
@@ -847,10 +956,10 @@ s32 fn_802A3A70(FileView * __restrict arg0, s32 arg1, void *arg2) {
         if (e == NULL) {
             return 0;
         }
-        ((FileRef *) arg2)->type = M2C_FIELD(e, u8 *, 0x18);
-        ((FileRef *) arg2)->unk1 = M2C_FIELD(e, u8 *, 0x19);
-        ((FileRef *) arg2)->unk2 = M2C_FIELD(e, u16 *, 0x1A);
-        ((FileRef *) arg2)->offset = M2C_FIELD(e, s32 *, 0x1C);
+        ((FileRef *) arg2)->type = e->f18;
+        ((FileRef *) arg2)->unk1 = e->f19;
+        ((FileRef *) arg2)->unk2 = e->f1A;
+        ((FileRef *) arg2)->offset = e->f1C;
         return 1;
     }
     entry = &table->refs[arg1];

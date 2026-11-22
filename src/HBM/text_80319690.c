@@ -49,6 +49,29 @@ typedef struct S80319D70 { S80319D70_MEMBERS } S80319D70;
     s8 f42; \
     s8 f43;
 typedef struct S80319E80 { S80319E80_MEMBERS } S80319E80;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_80319B80_arg1 T_fn_80319B80_arg1;
+typedef struct T_fn_80319B80_arg1_f0 T_fn_80319B80_arg1_f0;
+#define T_fn_80319B80_arg1_MEMBERS \
+    struct T_fn_80319B80_arg1_f0 *f0; \
+    f32 f4; \
+    f32 f8; \
+    u32 fC;
+struct T_fn_80319B80_arg1 { T_fn_80319B80_arg1_MEMBERS };
+#define T_fn_80319B80_arg1_f0_MEMBERS \
+    s32 f0; \
+    s32 f4; \
+    s32 f8; \
+    u8 pC[0x14]; \
+    f32 f20; \
+    f32 f24; \
+    u8 p28[0x34]; \
+    u8 f5C; \
+    u8 p5D[0x3]; \
+    s32 f60; \
+    s32 f64; \
+    s32 f68;
+struct T_fn_80319B80_arg1_f0 { T_fn_80319B80_arg1_f0_MEMBERS };
 /* This file's .bss from 0x804E71B0: per-channel flags, two sets of four alarms, and the speaker handles. The game
    is C++, where mwcc lays .bss out in declaration order. */
 #pragma cplusplus on
@@ -65,28 +88,6 @@ extern u8 lbl_80422920[];
 extern u8 lbl_804E73C8[];
 extern u8 lbl_804E73D8[];
 
-#pragma cplusplus on
-
-extern "C" {
-
-static inline void HBMConstructNode(void *node) {
-extern s32 lbl_804E71A8[];
-((Obj80422920 *)node)->f0=lbl_80422AD8;
-((Obj80422920 *)node)->f18=0;
-((Obj80422920 *)node)->f1C=0;
-((Obj80422920 *)node)->f20=lbl_804E71A8[0];
-((Obj80422920 *)node)->f24=0;
-((Obj80422920 *)node)->f28=0;
-((Obj80422AD8V*)node)->m80318420();
-((Obj80422920 *)node)->f0=lbl_80422920;
-((Obj80422920 *)node)->f2C=0;
-}
-
-static inline void HBMDecrementNodeCount(void) { extern s32 lbl_804E71A8[]; lbl_804E71A8[0]--; }
-}
-
-#pragma cplusplus reset
-
 u8 fn_802C1A60(s32 chan);
 
 void fn_802C7410(s32 arg0);
@@ -100,17 +101,17 @@ void fn_80319690(s32 arg0,s32 arg1) {
  s32 status=arg1;
  switch(status) {
  case 0:
- if((u8)M2C_FIELD(((u32*)lbl_804E7338)[channel],s8*,0x40)==0) {
+ if((u8)((s8)((S80319920 *)((u32*)lbl_804E7338)[channel])->f40)==0) {
  fn_802C2F60(channel,(s32)fn_803197A0);
- M2C_FIELD(((u32*)lbl_804E7338)[channel],s8*,0x40)=1;
+ ((S80319920 *)((u32*)lbl_804E7338)[channel])->f40=1;
  }
  fn_802C3C90(channel,0,0);
  break;
  case -1:
- fn_802C2F60(channel,M2C_FIELD(((u32*)lbl_804E7338)[channel],s32*,0x28));
- M2C_FIELD(((u32*)lbl_804E7338)[channel],s8*,0x40)=0;
- M2C_FIELD(((u32*)lbl_804E7338)[channel],s8*,0x42)=0;
- M2C_FIELD(((u32*)lbl_804E7338)[channel],s8*,0x43)=0;
+ fn_802C2F60(channel,((S80319920 *)((u32*)lbl_804E7338)[channel])->f28);
+ ((S80319920 *)((u32*)lbl_804E7338)[channel])->f40=0;
+ ((S80319920 *)((u32*)lbl_804E7338)[channel])->f42=0;
+ ((S80319920 *)((u32*)lbl_804E7338)[channel])->f43=0;
  break;
  }
  callback=M2C_FIELD(((u32*)lbl_804E7338)[channel],void(**)(s32,s32),0x24);
@@ -125,20 +126,20 @@ void fn_803197A0(s32 arg0,s32 arg1) {
  M2C_UNK OSCancelAlarm(void *);
  void OSSetAlarm(void *,s64,void (*)(void *,void *));
  void fn_803198B0(void);
- void *obj;
+ S80319920 *obj;
  s32 channel;
  void *alarm;
  void (*callback)(s32,s32);
  if(arg1==0xFF) {
  obj=lbl_804E7338[arg0];
- channel=M2C_FIELD(obj,s32*,0);
+ channel=obj->f0;
  if(fn_802C3C40(channel)!=0) {
  fn_802C3C90(channel,2,0);
  alarm=lbl_804E7278+channel*0x30;
  OSSetAlarmUserData(alarm,channel);
  OSCancelAlarm(alarm);
  OSSetAlarm(alarm,(*(u32*)0x800000F8/4/1000)*1000,(void (*)(void *,void *))fn_803198B0);
- M2C_FIELD(obj,u8*,0x41)=1;
+ obj->f41=1;
  }
  }
  callback=M2C_FIELD(lbl_804E7338[arg0],void (**)(s32,s32),0x28);
@@ -150,15 +151,15 @@ void fn_803198B0(void) {
     s32 OSGetAlarmUserData(void);
     s32 fn_802C3C40(s32);
     M2C_UNK fn_802C3C90(s32, M2C_UNK, M2C_UNK);
-    void *obj;
+    S80319920 *obj;
     s32 handle;
 
     obj = lbl_804E7338[OSGetAlarmUserData()];
-    handle = M2C_FIELD(obj, s32 *, 0);
+    handle = obj->f0;
     if (fn_802C3C40(handle) != 0) {
         fn_802C3C90(handle, 3, 0);
     }
-    M2C_FIELD(obj, u8 *, 0x41) = 0;
+    obj->f41 = 0;
 }
 
 void *fn_80319920(S80319920 *arg0, s32 arg1, s32 arg2)
@@ -241,27 +242,27 @@ void fn_80319B00(S80319920 *arg0) {
     arg0->f28 = 0;
 }
 
-void fn_80319B80(S80319B80 *arg0,void *arg1,s32 arg2) {
-s32 a,b,c,buttons;void *p;void *q;
-p=M2C_FIELD(arg1,void**,0);
+void fn_80319B80(S80319B80 *arg0,T_fn_80319B80_arg1 *arg1,s32 arg2) {
+s32 a,b,c,buttons;T_fn_80319B80_arg1_f0 *p;T_fn_80319B80_arg1_f0 *q;
+p=arg1->f0;
 if(p!=NULL) {
 if(arg2!=0) {
-if(M2C_FIELD(p,u8*,0x5C)==2 && M2C_FIELD(arg1,u32*,0xC)==2U) {
+if(p->f5C==2 && arg1->fC==2U) {
 f32 y;f32 x;
-x=M2C_FIELD(arg1,f32*,4);
-y=M2C_FIELD(arg1,f32*,8);
+x=arg1->f4;
+y=arg1->f8;
 ((volatile S80319B80 *)arg0)->f8=x; /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
 ((volatile S80319B80 *)arg0)->fC=y;
 } else {
-arg0->f8=M2C_FIELD(p,f32*,0x20);
-arg0->fC=M2C_FIELD(M2C_FIELD(arg1,void**,0),f32*,0x24);
+arg0->f8=p->f20;
+arg0->fC=arg1->f0->f24;
 }}
-q=M2C_FIELD(arg1,void**,0);
-arg0->f10=M2C_FIELD(q,s32*,4);
-buttons=M2C_FIELD(q,s32*,0);arg0->f14=buttons;
-arg0->f18=M2C_FIELD(q,s32*,8);
-if(M2C_FIELD(q,u8*,0x5C)==2 && M2C_FIELD(arg1,u32*,12)==2U) {
-a=M2C_FIELD(q,s32*,0x60);b=M2C_FIELD(q,s32*,0x64);c=M2C_FIELD(q,s32*,0x68);
+q=arg1->f0;
+arg0->f10=q->f4;
+buttons=q->f0;arg0->f14=buttons;
+arg0->f18=q->f8;
+if(q->f5C==2 && arg1->fC==2U) {
+a=q->f60;b=q->f64;c=q->f68;
 if(a&0x10)arg0->f14=buttons|0x800;
 if(b&0x10)arg0->f10|=0x800;
 if(c&0x10)arg0->f18|=0x800;

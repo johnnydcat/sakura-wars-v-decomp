@@ -1,31 +1,10 @@
 /* Functions from 0x801CF340 to 0x801D0128, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803DFE00.h"
+#include "cpp/Obj80406E20.hpp"
+
+extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* S_Actor_SetPosFrom_801CF340: first parameter of Actor_SetPosFrom */
-#define S_Actor_SetPosFrom_801CF340_MEMBERS \
-    u8 p0[0xA4]; \
-    u32 fA4; \
-    u8 pA8[0x8]; \
-    u32 fB0; \
-    u8 pB4[0x38]; \
-    s32 fEC; \
-    s32 fF0; \
-    s32 fF4; \
-    s32 fF8;
-typedef struct S_Actor_SetPosFrom_801CF340 { S_Actor_SetPosFrom_801CF340_MEMBERS } S_Actor_SetPosFrom_801CF340;
-/* S_Actor_SetRotFrom_801CF340: first parameter of Actor_SetRotFrom */
-#define S_Actor_SetRotFrom_801CF340_MEMBERS \
-    u8 p0[0xA4]; \
-    u32 fA4; \
-    u8 pA8[0x8]; \
-    u32 fB0; \
-    u8 pB4[0x8]; \
-    f32 fBC; \
-    f32 fC0; \
-    f32 fC4; \
-    f32 fC8;
-typedef struct S_Actor_SetRotFrom_801CF340 { S_Actor_SetRotFrom_801CF340_MEMBERS } S_Actor_SetRotFrom_801CF340;
 /* S801CFFEC: first parameter of fn_801CFFEC */
 #define S801CFFEC_MEMBERS \
     u8 p0[0x5C]; \
@@ -130,19 +109,13 @@ extern const DrawQuad lbl_803C4DF0;
 
 M2C_UNK fn_803ABC60();
 
-#pragma cplusplus on
-#include "cpp/Obj80406E20.hpp"
-
-extern "C" s32 fn_80362980(s32);
-extern "C" M2C_UNK fn_8039E28C(s32);
-extern "C" void fn_8039E338(void *,void *,void *);
+s32 fn_80362980(s32);
+M2C_UNK fn_8039E28C(s32);
+void fn_8039E338(void *,void *,void *);
 
 extern s32 lbl_805709A0;
 
-
-extern "C" { static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,offset):0; } }
-
-#pragma cplusplus reset
+static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,offset):0; } 
 
 static void fn_80197728(Obj80407358 *arg0) {
     M2C_UNK fn_801B3A84(s32, M2C_UNK);
@@ -150,15 +123,9 @@ static void fn_80197728(Obj80407358 *arg0) {
     fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x2A94);
 }
 
-#pragma cplusplus on
-
-extern "C" void fn_801B3A84(void *arg0, s32 arg1);
-
-#pragma cplusplus off
-
 M2C_UNK fn_80010E90(s32, s32);
 
-s32 fn_800AC080(void);
+s32 fn_800AC080(void *);
 s32 fn_80010E2C(s32, s32);
 s32 fn_800AC05C(void *);
 
@@ -241,8 +208,7 @@ void *fn_801CF410(Obj80407358 *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma cplusplus on
-extern "C" void fn_801CF47C(Obj80407358 *arg0, void *arg1) {
+void fn_801CF47C(Obj80407358 *arg0, void *arg1) {
     Obj80406E20V *child;
 
     child = ((Obj80406E20V *)arg0->f34);
@@ -266,13 +232,12 @@ extern "C" void fn_801CF47C(Obj80407358 *arg0, void *arg1) {
     }
     arg0->f4 &= 0xFFFF0000;
 }
-#pragma cplusplus reset
 
 void fn_801CF53C(Obj80407358 *arg0) {
-    void fn_801CF5A4();
+    void fn_801CF5A4(Obj80407358 *arg0);
     void fn_801CFAAC(Obj80407358 *);
     if (!(((s32)arg0->f4) & 0x20000000)) {
-        fn_801CF5A4();
+        fn_801CF5A4(arg0);
     }
     if (((s32)arg0->f4) & 0x20000000) {
         fn_801CFAAC(arg0);
@@ -293,7 +258,7 @@ void fn_8009625C(void*,s32,void*,s32);
 void *fn_800ABAC8(void*,void*,s32,s32,s32);
 s32 fn_800A8C9C(s32,s32,s32);
 M2C_UNK fn_800179FC(void*,const char*,...);
-s32 fn_800AC080();s32 fn_800AC05C(void*);s32 fn_80010E2C(s32,s32);M2C_UNK fn_80010E90(s32,s32);M2C_UNK fn_8037EDD0(s32,s32,s32);
+s32 fn_800AC080(void *);s32 fn_800AC05C(void*);s32 fn_80010E2C(s32,s32);M2C_UNK fn_80010E90(s32,s32);M2C_UNK fn_8037EDD0(s32,s32,s32);
 void fn_800972B8(void*,s32,void*,s32,s32);
 M2C_UNK fn_80096D40(s32,M2C_UNK,s32*);void fn_80096DC8(void*,s32,s32*,s32*);void *fn_80096C94(void*);
 s32 fn_800BE374(s32,s32,s32);void *fn_800BC7FC(void*,void*,s32);
@@ -337,9 +302,7 @@ size=fn_800AC080(arg0->f3C);
 fn_8037EDD0(arg0->f44,fn_800AC05C(arg0->f3C),size);
 p=arg0->f3C;
 if(p){
-#pragma cplusplus on
 ((Obj80406E20V*)p)->m800074F8();
-#pragma cplusplus reset
 arg0->f3C=0;
 }
 arg0->f48++;
@@ -379,13 +342,13 @@ void fn_801CFAAC(Obj80407358 *arg0) {
         if (arg0->f4 & 0x1000) {
             if (arg0->f4 & 0x80) {
                 v = 4.0f * arg0->f50 + 319.0f;
-                m = fn_80096C94(((Obj803DFE00_f38 *)M2C_FIELD(arg0->f34, void **, 0x38))->f24);
+                m = (T_fn_801CFAAC_m *)fn_80096C94(((Obj803DFE00_f38 *)M2C_FIELD(arg0->f34, void **, 0x38))->f24);
                 m->f9C = v;
                 m->fF0 |= 0x80000000;
                 arg0->f4 &= ~0x80;
             } else {
                 v = -(4.0f * arg0->f50 - 319.0f);
-                m = fn_80096C94(((Obj803DFE00_f38 *)M2C_FIELD(arg0->f34, void **, 0x38))->f24);
+                m = (T_fn_801CFAAC_m *)fn_80096C94(((Obj803DFE00_f38 *)M2C_FIELD(arg0->f34, void **, 0x38))->f24);
                 m->f9C = v;
                 m->fF0 |= 0x80000000;
                 arg0->f4 |= 0x80;
@@ -453,7 +416,7 @@ void fn_801CFC7C(Obj80407358 *arg0)
     mat = (void *) fn_80362980(ctx);
     Vec4Copy_Init(&vec, s2, s1, 0.0f);
     fn_8039E338(mat, mat, &vec);
-    sub = arg0->f38;
+    sub = (Obj803DFE00 *)arg0->f38;
     val = ((sub->f4) & 0x20000000) ? (M2C_FIELD(sub, s32 *, 0x3C)) : (0);
     fn_803629A8((void *) ctx, val, 0);
     k = 32.0f * (arg0->f4C);
@@ -569,8 +532,10 @@ fn_80362410(&v,4,1);
 }
 }
 
-const s32 lbl_803C4D90[6][4] = { { 0, 3, 2, 4 }, { 1, 4, 5, 7 }, { 2, 5, 8, 10 }, { 3, 6, 11, 13 }, { 4, 7, 14, 16 }, { 5, 8, 17, 19 } };
-const DrawQuad lbl_803C4DF0 = { { 0x433F0000, 0x43010000, 0, 0, 0x433F0000, 0x43A08000, 0, 0, 0x43DF8000, 0x43010000, 0, 0, 0x43DF8000, 0x43A08000, 0, 0 } };
-const char lbl_803C4E30[24] = 
+extern const s32 lbl_803C4D90[6][4] = { { 0, 3, 2, 4 }, { 1, 4, 5, 7 }, { 2, 5, 8, 10 }, { 3, 6, 11, 13 }, { 4, 7, 14, 16 }, { 5, 8, 17, 19 } };
+extern const DrawQuad lbl_803C4DF0 = { { 0x433F0000, 0x43010000, 0, 0, 0x433F0000, 0x43A08000, 0, 0, 0x43DF8000, 0x43010000, 0, 0, 0x43DF8000, 0x43A08000, 0, 0 } };
+extern const char lbl_803C4E30[24] = 
     "Chunk Error\0\0"
     "Fail melt\0";
+
+} /* extern "C" */

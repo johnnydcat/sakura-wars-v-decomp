@@ -1,5 +1,6 @@
 /* Functions from 0x80297E30 to 0x8029876C, a part of text_80297E30.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
 
 typedef struct {
     u8 type;

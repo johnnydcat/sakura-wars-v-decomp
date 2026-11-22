@@ -8,9 +8,6 @@
     u8 p54[0x44]; \
     u8 f98;
 typedef struct S_GetPriority_802A6DE0 { S_GetPriority_802A6DE0_MEMBERS } S_GetPriority_802A6DE0;
-/* S802A6F80: first parameter of fn_802A6F80 */
-#define S802A6F80_MEMBERS
-typedef struct S802A6F80 { u8 unused; } S802A6F80;
 /* S802A7230: first parameter of fn_802A7230 */
 #define S802A7230_MEMBERS \
     s32 f0; \
@@ -32,6 +29,64 @@ typedef struct S802A7530 { S802A7530_MEMBERS } S802A7530;
     u8 p14[0x10]; \
     s32 f24;
 typedef struct S802A7540 { S802A7540_MEMBERS } S802A7540;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_8048C238 T_lbl_8048C238;
+typedef struct T_fn_802A6F80_arg0 T_fn_802A6F80_arg0;
+typedef struct T_fn_802A7080_arg0 T_fn_802A7080_arg0;
+typedef struct T_fn_802A7230_obj T_fn_802A7230_obj;
+typedef struct T_fn_802A7540_node T_fn_802A7540_node;
+typedef struct T_fn_802A7620_arg1 T_fn_802A7620_arg1;
+typedef struct T_fn_802A7740_arg1 T_fn_802A7740_arg1;
+typedef struct T_fn_802A7080_arg0_f10 T_fn_802A7080_arg0_f10;
+#define T_lbl_8048C238_MEMBERS \
+    s32 f0; \
+    u8 *f4;
+struct T_lbl_8048C238 { T_lbl_8048C238_MEMBERS };
+#define T_fn_802A6F80_arg0_MEMBERS \
+    u8 unused;
+struct T_fn_802A6F80_arg0 { T_fn_802A6F80_arg0_MEMBERS };
+#define T_fn_802A7080_arg0_MEMBERS \
+    u8 p0[0xC]; \
+    u32 fC; \
+    struct T_fn_802A7080_arg0_f10 *f10;
+struct T_fn_802A7080_arg0 { T_fn_802A7080_arg0_MEMBERS };
+#define T_fn_802A7230_obj_MEMBERS \
+    struct T_fn_802A7230_obj *f0; \
+    u8 p4[0x4C]; \
+    s32 f50; \
+    u8 p54[0x44]; \
+    u8 f98;
+struct T_fn_802A7230_obj { T_fn_802A7230_obj_MEMBERS };
+#define T_fn_802A7540_node_MEMBERS \
+    u8 p0[0x50]; \
+    s32 f50; \
+    u8 p54[0x44]; \
+    u8 f98;
+struct T_fn_802A7540_node { T_fn_802A7540_node_MEMBERS };
+#define T_fn_802A7620_arg1_MEMBERS \
+    u8 p0[0x8]; \
+    s32 f8;
+struct T_fn_802A7620_arg1 { T_fn_802A7620_arg1_MEMBERS };
+#define T_fn_802A7740_arg1_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4;
+struct T_fn_802A7740_arg1 { T_fn_802A7740_arg1_MEMBERS };
+#define T_fn_802A7080_arg0_f10_MEMBERS \
+    u8 unused;
+struct T_fn_802A7080_arg0_f10 { T_fn_802A7080_arg0_f10_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_802A6F80_arg0_2 T_fn_802A6F80_arg0_2;
+typedef struct T_fn_802A7230_obj_2 T_fn_802A7230_obj_2;
+typedef struct T_fn_802A7080_p14 T_fn_802A7080_p14;
+#define T_fn_802A6F80_arg0_2_MEMBERS \
+    u8 unused;
+struct T_fn_802A6F80_arg0_2 { T_fn_802A6F80_arg0_2_MEMBERS };
+#define T_fn_802A7230_obj_2_MEMBERS \
+    u8 unused;
+struct T_fn_802A7230_obj_2 { T_fn_802A7230_obj_2_MEMBERS };
+#define T_fn_802A7080_p14_MEMBERS \
+    u8 unused;
+struct T_fn_802A7080_p14 { T_fn_802A7080_p14_MEMBERS };
 
 u8 lbl_8048C228[0x10] = { 0 };
 u8 lbl_8048C238[0x608] = { 0 };
@@ -218,7 +273,7 @@ M2C_UNK fn_802A7080(void *self) {
     s32 i;
 
     OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
-    if (M2C_FIELD(arg0, u32 *, 0xC) < 2) {
+    if (((T_fn_802A7080_arg0 *)arg0)->fC < 2) {
         OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
         return;
     }
@@ -228,8 +283,8 @@ M2C_UNK fn_802A7080(void *self) {
         lbl_805701A8 = 1;
     }
     tbl = lbl_8048C238;
-    while (M2C_FIELD(arg0, s32 *, 0xC) != 0) {
-        node = M2C_FIELD(arg0, u8 **, 0x10);
+    while (((s32)((T_fn_802A7080_arg0 *)arg0)->fC) != 0) {
+        node = ((u8 *)((T_fn_802A7080_arg0 *)arg0)->f10);
         p14 = node;
         fn_802B1890((s32)(arg0 + 0xC), (s32 *)&p14);
         v = node[-0x68] + M2C_FIELD(node, s32 *, -0xB0);
@@ -238,9 +293,9 @@ M2C_UNK fn_802A7080(void *self) {
         fn_802B1930((s32)(tbl + v * 0xC), (s32 *)&p10, (s32)node);
     }
     for (i = 0, e = lbl_8048C238; i < 0x80; i++, e += 0xC) {
-        if (M2C_FIELD(e, s32 *, 0) != 0) {
-            while (M2C_FIELD(e, s32 *, 0) != 0) {
-                node2 = M2C_FIELD(e, u8 **, 4);
+        if (((T_lbl_8048C238 *)e)->f0 != 0) {
+            while (((T_lbl_8048C238 *)e)->f0 != 0) {
+                node2 = ((T_lbl_8048C238 *)e)->f4;
                 pC = node2;
                 fn_802B1890((s32)e, (s32 *)&pC);
                 p8 = arg0 + 0x10;
@@ -277,9 +332,9 @@ if(priority<GetPriority(obj)) {OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11So
 }
 spC=arg0+4; fn_802B1930(arg0,&spC,(s32)arg1+0xF8);
 OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
-for(obj=(u8 *)((S802A7230 *)arg0)->f10;obj!=(u8*)arg0+0x10;obj=M2C_FIELD(obj,u8**,0)) {
+for(obj=(u8 *)((S802A7230 *)arg0)->f10;obj!=(u8*)arg0+0x10;obj=((u8*)((T_fn_802A7230_obj *)obj)->f0)) {
 sum=M2C_FIELD(obj,u8*,-0x68)+M2C_FIELD(obj,s32*,-0xB0); a=sum>127?127:(sum<0?0:sum);
-sum=M2C_FIELD(arg1,u8*,0x98)+M2C_FIELD(arg1,s32*,0x50); b=sum>127?127:(sum<0?0:sum);
+sum=((T_fn_802A7230_obj *)arg1)->f98+((T_fn_802A7230_obj *)arg1)->f50; b=sum>127?127:(sum<0?0:sum);
 if(b<a) break;
 }
 sp8=(s32)obj; fn_802B1930(arg0+0xC,&sp8,(s32)arg1+0x100);
@@ -341,7 +396,7 @@ s32 fn_802A7540(S802A7540 *arg0, s32 arg1) {
             OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
             return 0;
         }
-        val = M2C_FIELD(node, u8 *, 0x98) + M2C_FIELD(node, s32 *, 0x50);
+        val = ((T_fn_802A7540_node *)node)->f98 + ((T_fn_802A7540_node *)node)->f50;
         limit = val > 0x7F ? 0x7F : (val < 0 ? 0 : val);
         if (arg1 < limit) {
             OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
@@ -352,7 +407,7 @@ s32 fn_802A7540(S802A7540 *arg0, s32 arg1) {
     return 1;
 }
 
-void fn_802A7620(s32 arg0, void *arg1) {
+void fn_802A7620(s32 arg0, T_fn_802A7620_arg1 *arg1) {
     s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv();
     M2C_UNK fn_802B1930(s32, s32 *, s32);
     M2C_UNK OSLockMutex(s32);
@@ -360,7 +415,7 @@ void fn_802A7620(s32 arg0, void *arg1) {
     s32 sp8;
 
     OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
-    M2C_FIELD(arg1, s32 *, 8) = arg0;
+    arg1->f8 = arg0;
     sp8 = arg0 + 0x1C;
     fn_802B1930(arg0 + 0x18, &sp8, (s32) arg1 + 0x18);
     OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
@@ -394,7 +449,7 @@ s32 fn_802A7690(s32 arg0, s32 arg1) {
     return temp_r31;
 }
 
-void fn_802A7740(s32 arg0, void *arg1) {
+void fn_802A7740(s32 arg0, T_fn_802A7740_arg1 *arg1) {
     M2C_UNK DetachPlayerHeap__Q44nw4r3snd6detail10BasicSoundFPQ44nw4r3snd6detail10PlayerHeap(void *, s32);
     M2C_UNK fn_8029E7B0(s32, void *);
     s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv();
@@ -405,7 +460,7 @@ void fn_802A7740(s32 arg0, void *arg1) {
     s32 temp_r31;
 
     OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
-    temp_r31 = M2C_FIELD(arg1, s32 *, 4);
+    temp_r31 = arg1->f4;
     if (temp_r31 == 0) {
         OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
         return;

@@ -45,6 +45,35 @@ typedef struct S8029BEF0 { S8029BEF0_MEMBERS } S8029BEF0;
     u8 p0[0x14]; \
     s8 f14;
 typedef struct S8029C130 { S8029C130_MEMBERS } S8029C130;
+/* pointee structs (pointer analysis, s58) */
+typedef struct Obj804159E8_f4 Obj804159E8_f4;
+typedef struct T_fn_8029BEA0_arg0 T_fn_8029BEA0_arg0;
+typedef struct T_fn_8029C1E0_arg1 T_fn_8029C1E0_arg1;
+typedef struct T_fn_8029C3E0_best T_fn_8029C3E0_best;
+#define Obj804159E8_f4_MEMBERS \
+    u8 unused;
+struct Obj804159E8_f4 { Obj804159E8_f4_MEMBERS };
+#define T_fn_8029BEA0_arg0_MEMBERS \
+    u32 f0; \
+    f32 f4;
+struct T_fn_8029BEA0_arg0 { T_fn_8029BEA0_arg0_MEMBERS };
+#define T_fn_8029C1E0_arg1_MEMBERS \
+    u8 p0[0x50]; \
+    s32 f50; \
+    u8 p54[0x44]; \
+    u8 f98;
+struct T_fn_8029C1E0_arg1 { T_fn_8029C1E0_arg1_MEMBERS };
+#define T_fn_8029C3E0_best_MEMBERS \
+    u8 p0[0x50]; \
+    s32 f50; \
+    u8 p54[0x44]; \
+    u8 f98;
+struct T_fn_8029C3E0_best { T_fn_8029C3E0_best_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct Obj804159E8_f4_2 Obj804159E8_f4_2;
+#define Obj804159E8_f4_2_MEMBERS \
+    u8 unused;
+struct Obj804159E8_f4_2 { Obj804159E8_f4_2_MEMBERS };
 const volatile f32 VOLUME_INIT__Q44nw4r3snd6detail12EnvGenerator = -90.4f; /* nw4r::snd::detail::EnvGenerator::VOLUME_INIT */
 M2C_UNK fn_802B1960(s32, s32); /* C linkage for the C++ code below too */
  /* C linkage: the game calls these symbols by these names */
@@ -66,35 +95,12 @@ s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv();
 M2C_UNK OSLockMutex(s32);
 M2C_UNK OSUnlockMutex(s32);
 }
-static inline void InitRangeList(NotifyList *list) {
-list->count=0;
-void *head=&list->next;
-list->next=head;
-list->prev=head;
-}
-struct RangeInterruptGuard {
-s32 level;
-RangeInterruptGuard() { level=OSDisableInterrupts(); }
-~RangeInterruptGuard() { OSRestoreInterrupts(level); }
-};
-static inline NotifyList *GetRangeList(void) {
-RangeInterruptGuard guard;
-if(lbl_80570188==0){
-NotifyList *list=(NotifyList*)lbl_8048BF24;
-InitRangeList(list);
-__register_global_object(list,(void*)fn_8029B4C0,lbl_8048BF18);
-lbl_80570188=1;
-}
-return (NotifyList*)lbl_8048BF24;
-}
 
 static inline s32 GetPriority(void *obj) {
     s32 sum = ((S_GetPriority_8029B7C0 *)obj)->f98 + ((S_GetPriority_8029B7C0 *)obj)->f50;
     return sum > 0x7F ? 0x7F : (sum < 0 ? 0 : sum);
 }
 
-extern "C" M2C_UNK fn_802B1930(s32,s32*,void*);
-extern "C" void AttachExternalSoundPlayer__Q44nw4r3snd6detail10BasicSoundFPQ44nw4r3snd6detail19ExternalSoundPlayer(void*,void*);
 struct FxObj {
     virtual void destroy(s32 flag);
     virtual void slot1();
@@ -133,46 +139,6 @@ static inline void *MemStream_ctor(Obj80415980 *self, s32 handle, s32 base, s32 
     Seek__Q34nw4r2ut13DvdFileStreamFlUl(self, base, 0);
     return self;
 }
-
-#pragma cplusplus on
-
-template <class T> static inline void NotifyRangeNodesT(s32 begin, s32 end) {
-T *node=(T*)GetRangeList()->next;
-while(node!=(T*)&GetRangeList()->next) {
-T *cur=node;
-node=(T*)node->next;
-cur->notify(begin,end);
-}
-}
-template <class T> static inline T *NotifyAdvanceT(T *cur, s32 begin, s32 end) {
-T *next=(T*)cur->next;
-cur->notify(begin,end);
-return next;
-}
-template <class T> static inline void NotifyRangeAggregateT(s32 begin, s32 end) {
-struct Iterator { T *p; } node;
-node=*(struct Iterator *)&GetRangeList()->next;
-while(node.p!=(T*)&GetRangeList()->next) {
-T *cur=node.p;
-node=node.p->next;
-cur->notify(begin,end);
-}
-}
-template <class T> static inline void NotifyRangeNodesAdvT(s32 begin, s32 end) {
-T *node=(T*)GetRangeList()->next;
-while(node!=(T*)&GetRangeList()->next) node=NotifyAdvanceT<T>(node,begin,end);
-}
-template <class T> static inline void NotifyRangeNodesNextT(s32 begin, s32 end) {
-T *cur;
-T *node=(T*)GetRangeList()->next;
-while(node!=(T*)&GetRangeList()->next) {
-cur=node;
-node=(T*)node->next;
-cur->notify(begin,end);
-}
-}
-
-#pragma cplusplus off
 
 void *fn_8029B7C0(Obj804159E8 *arg0) {
     M2C_UNK fn_802A2540(void *);
@@ -502,10 +468,10 @@ void fn_8029BE60(S_initVoice_8029B7C0 *arg0, f32 arg1) {
     arg0->f0 = 0;
 }
 
-void fn_8029BEA0(void *arg0, f32 farg0) {
+void fn_8029BEA0(T_fn_8029BEA0_arg0 *arg0, f32 farg0) {
     
-    M2C_FIELD(arg0, f32 *, 4) = 10.0f * farg0;
-    M2C_FIELD(arg0, u32 *, 0) = 0;
+    arg0->f4 = 10.0f * farg0;
+    arg0->f0 = 0;
 }
 
 f32 fn_8029BEC0(Obj804159E8 *arg0) {
@@ -618,6 +584,8 @@ void fn_8029C140(S_initVoice_8029B7C0 *arg0, s32 arg1) {
     }
     arg0->fC = var_f0;
 }
+void AttachExternalSoundPlayer__Q44nw4r3snd6detail10BasicSoundFPQ44nw4r3snd6detail19ExternalSoundPlayer(void*,void*);
+M2C_UNK fn_802B1930(s32,s32*,void*);
 
 s32 fn_8029C1E0(Obj804159E8 *arg0, void *arg1)
 {
@@ -631,7 +599,7 @@ s32 fn_8029C1E0(Obj804159E8 *arg0, void *arg1)
   s32 sum2;
   s32 priority;
   OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
-  sum2 = (M2C_FIELD(arg1, u8 *, 0x98)) + (M2C_FIELD(arg1, s32 *, 0x50));
+  sum2 = (((T_fn_8029C1E0_arg1 *)arg1)->f98) + (((T_fn_8029C1E0_arg1 *)arg1)->f50);
   priority = (sum2 > 127) ? (127) : ((sum2 < 0) ? (0) : (sum2));
   if ((arg0->fC) == 0)
   {
@@ -715,7 +683,7 @@ s32 fn_8029C3E0(Obj804159E8 *arg0, s32 arg1) {
         if (best == NULL) {
             return 0;
         }
-        value = M2C_FIELD(best, u8 *, 0x98) + M2C_FIELD(best, s32 *, 0x50);
+        value = ((T_fn_8029C3E0_best *)best)->f98 + ((T_fn_8029C3E0_best *)best)->f50;
         priority = value > 0x7F ? 0x7F : (value < 0 ? 0 : value);
         if (arg1 < priority) {
             return 0;

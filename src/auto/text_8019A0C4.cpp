@@ -4,24 +4,37 @@
 #include "cls/Obj80406178.h"
 #include "cls/Obj80405DF0.h"
 #include "cls/Obj80406F80.h"
+#include "cpp/Obj80406E20.hpp"
+
+extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* S_Actor_SetPosFrom_8019A0C4: first parameter of Actor_SetPosFrom, Actor_SetRotFrom */
-#define S_Actor_SetPosFrom_8019A0C4_MEMBERS \
-    u8 p0[0xA4]; \
-    u32 fA4; \
-    u8 pA8[0x8]; \
-    u32 fB0; \
-    u8 pB4[0x8]; \
-    f32 fBC; \
-    f32 fC0; \
-    f32 fC4; \
-    f32 fC8; \
-    u8 pCC[0x20]; \
-    s32 fEC; \
-    s32 fF0; \
-    s32 fF4; \
-    s32 fF8;
-typedef struct S_Actor_SetPosFrom_8019A0C4 { S_Actor_SetPosFrom_8019A0C4_MEMBERS } S_Actor_SetPosFrom_8019A0C4;
+/* S8019A248_p1: pointer type inferred from use (tinf): fn_8019A248:arg1 */
+#define S8019A248_p1_MEMBERS \
+    u8 p0[0x8]; \
+    void *f8;
+typedef struct S8019A248_p1 { S8019A248_p1_MEMBERS } S8019A248_p1;
+#include "cls/S801A54EC.h"
+/* pointee structs (pointer analysis, s58) */
+typedef struct S801A54EC_f1A8 S801A54EC_f1A8;
+typedef struct Obj80405DD8_f10 Obj80405DD8_f10;
+typedef struct Obj80405DD8_f4 Obj80405DD8_f4;
+typedef struct Obj80405DD8_fC Obj80405DD8_fC;
+#define S801A54EC_f1A8_MEMBERS \
+    u8 p0[0x48]; \
+    s32 f48;
+struct S801A54EC_f1A8 { S801A54EC_f1A8_MEMBERS };
+#define Obj80405DD8_f10_MEMBERS \
+    u8 p0[0xC]; \
+    struct Obj80405DD8_fC *fC;
+struct Obj80405DD8_f10 { Obj80405DD8_f10_MEMBERS };
+#define Obj80405DD8_f4_MEMBERS \
+    u8 p0[0x8]; \
+    struct Obj80405DD8_f10 *f8;
+struct Obj80405DD8_f4 { Obj80405DD8_f4_MEMBERS };
+#define Obj80405DD8_fC_MEMBERS \
+    u8 p0[0x10]; \
+    struct Obj80405DD8_f10 *f10;
+struct Obj80405DD8_fC { Obj80405DD8_fC_MEMBERS };
 
 void *fn_8000D760(s32);
 
@@ -34,7 +47,7 @@ s32 fn_801B3688(const void *, s32);
 M2C_UNK fn_803ABC60();
 void fn_801BFC14(s32);
 
-M2C_UNK fn_801BE2D0();
+M2C_UNK fn_801BE2D0(void *);
 
 static inline BOOL Actor_fn_801C113C_Is0(void *arg0) {
     s32 fn_801C113C(void *);
@@ -42,12 +55,9 @@ static inline BOOL Actor_fn_801C113C_Is0(void *arg0) {
     return fn_801C113C(arg0) == 0;
 }
 
-#pragma cplusplus on
-#include "cpp/Obj80406E20.hpp"
+static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,offset):0; } 
 
-extern "C" { static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,offset):0; } }
-
-extern "C" M2C_UNK fn_801C19FC(s32);
+M2C_UNK fn_801C19FC(s32);
 
 struct ObjBase {
     u8 pad[0x10];
@@ -62,9 +72,8 @@ struct UpdateObj {
     virtual void v01();
     virtual void v02(s32 arg);
 };
-#pragma cplusplus reset
 
-void fn_801BE33C();
+void fn_801BE33C(s32);
 
 M2C_UNK fn_8000D810(void *);
 
@@ -76,17 +85,15 @@ static void fn_80197728(Obj80405DF0 *arg0) {
 
 void fn_8019A0C4(Obj80405D80 *arg0) {
     M2C_UNK fn_801C123C(void *);
-    M2C_UNK fn_801BE2D0();
+    M2C_UNK fn_801BE2D0(void *);
 
     fn_801C123C(arg0->f4C);
     fn_801BE2D0(arg0);
 }
 
-#pragma cplusplus on
-
-extern "C" void fn_801B8538(s32);
-extern "C" void fn_801B7C8C(s32);
-extern "C" void fn_8019A0FC(void *arg0) {
+void fn_801B8538(s32);
+void fn_801B7C8C(s32);
+void fn_8019A0FC(void *arg0) {
     fn_801C19FC(((s32)((Obj80405D80 *)arg0)->f4C));
     ((Obj80406E20V *)((Obj80405D80 *)arg0)->f4C)->m8019A3D0(0x22);
     ((Obj80406E20V *)((Obj80405D80 *)arg0)->f4C)->m801BF250();
@@ -94,23 +101,22 @@ extern "C" void fn_8019A0FC(void *arg0) {
     ((Obj80406E20V *)((Obj80405D80 *)arg0)->f4C)->m801B7410();
     fn_801B7C8C(((s32)((Obj80405D80 *)arg0)->f4C));
 }
-#pragma cplusplus reset
 
 void fn_8019A17C(Obj80405D80 *arg0) {
     M2C_UNK fn_803ABC60();
-    s32 fn_801B3688();
+    s32 fn_801B3688(const void *, s32);
     void fn_801BFC14(s32);
-    s32 fn_801C113C();
+    s32 fn_801C113C(void *);
     s32 var_r0;
-    void *temp_r4;
+    S801A54EC *temp_r4;
     s32 temp;
 
     fn_803ABC60();
-    if (!((s32)arg0->f48 & 3) && fn_801B3688((s32)arg0->f4C, 0x15) != 0) {
-        temp = fn_801C113C((s32)arg0->f4C) == 1;
+    if (!((s32)arg0->f48 & 3) && fn_801B3688((const void *)((s32)arg0->f4C), 0x15) != 0) {
+        temp = fn_801C113C((void *)((s32)arg0->f4C)) == 1;
         if (temp == 0) {
-            temp_r4 = arg0->f4C;
-            if (M2C_FIELD(M2C_FIELD(temp_r4, void **, 0x1A8), s32 *, 0x48) == 0) {
+            temp_r4 = (S801A54EC *)arg0->f4C;
+            if (((S801A54EC_f1A8 *)M2C_FIELD(temp_r4, void **, 0x1A8))->f48 == 0) {
                 var_r0 = 1;
             } else {
                 var_r0 = M2C_FIELD(temp_r4, s32 *, 0xB0) & 0x80000000;
@@ -124,7 +130,7 @@ void fn_8019A17C(Obj80405D80 *arg0) {
 }
 
 void fn_8019A214(void *arg0) {
- fn_801BE33C(arg0);
+ fn_801BE33C((s32)arg0);
  if (arg0) return;
 }
 
@@ -162,11 +168,11 @@ void *lbl_80405DF0[20] = {
     &fn_8019AB28, &fn_8019A3D0, &fn_8019AB30, &fn_8019A9DC
 };  /* 0x80405DF0 size 0x50 */
 
-M2C_UNK fn_8019A248(s32 arg0, s32 arg1) {
+M2C_UNK fn_8019A248(s32 arg0, S8019A248_p1 *arg1) {
     void *fn_8019F090(void *);
     
     extern struct UpdateObj *lbl_8056FF60;
-    void *var_r3;
+    Obj80406178 *var_r3;
     void *temp_r0;
 
     fn_8019F090((void *) arg0);
@@ -178,13 +184,13 @@ M2C_UNK fn_8019A248(s32 arg0, s32 arg1) {
         ((Obj80405DD8 *)arg0)->f10 = (void *)0;
         lbl_8056FF60 = (struct UpdateObj *) arg0;
     } else {
-        var_r3 = M2C_FIELD(arg1, void **, 8);
+        var_r3 = (Obj80406178 *)arg1->f8;
         if (var_r3 == NULL) {
             M2C_FIELD(arg1, s32 *, 8) = arg0;
             ((Obj80405DD8 *)arg0)->fC = NULL;
         } else {
             while ((temp_r0 = M2C_FIELD(var_r3, void **, 0x10)) != NULL) {
-                var_r3 = temp_r0;
+                var_r3 = (Obj80406178 *)temp_r0;
             }
             ((Obj80405DD8 *)arg0)->fC = var_r3;
             M2C_FIELD(var_r3, s32 *, 0x10) = arg0;
@@ -201,15 +207,15 @@ M2C_UNK fn_8019A2F0(Obj80405DD8 *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         if (arg0->f4 == NULL) {
-            lbl_8056FF60 = NULL;
+            lbl_8056FF60 = (UpdateObj *)NULL;
         }
         if (arg0->f10 != NULL) {
-            M2C_FIELD(arg0->f10, void **, 0xC) = arg0->fC;
+            ((Obj80405DD8_f10 *)arg0->f10)->fC = (Obj80405DD8_fC *)arg0->fC;
         }
         if (arg0->fC != NULL) {
-            M2C_FIELD(arg0->fC, void **, 0x10) = arg0->f10;
+            ((Obj80405DD8_fC *)arg0->fC)->f10 = (Obj80405DD8_f10 *)arg0->f10;
         } else if (arg0->f4 != NULL) {
-            M2C_FIELD(arg0->f4, void **, 8) = arg0->f10;
+            ((Obj80405DD8_f4 *)arg0->f4)->f8 = (Obj80405DD8_f10 *)arg0->f10;
         }
         fn_8019F0FC(arg0, 0);
         if (arg1 > 0) {
@@ -219,8 +225,7 @@ M2C_UNK fn_8019A2F0(Obj80405DD8 *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
-#pragma cplusplus on
-extern "C" UpdateObj *fn_8019A3A0(void *arg0, UpdateObj *arg1) {
+UpdateObj *fn_8019A3A0(void *arg0, UpdateObj *arg1) {
     UpdateObj *next;
 
     next = M2C_FIELD(arg1, UpdateObj **, 8);
@@ -237,7 +242,7 @@ extern "C" UpdateObj *fn_8019A3A0(void *arg0, UpdateObj *arg1) {
     return next;
 }
 extern UpdateObj *lbl_8056FF60;
-extern "C" void fn_8019A3D0(void *arg0, s32 arg1) {
+void fn_8019A3D0(void *arg0, s32 arg1) {
     UpdateObj *obj;
 
     for (obj = lbl_8056FF60; obj != NULL; obj = fn_8019A3A0(arg0, obj)) {
@@ -245,7 +250,7 @@ extern "C" void fn_8019A3D0(void *arg0, s32 arg1) {
     }
 }
 
-extern "C" void *fn_8019A444(Obj80405DF0 *arg0, void *arg1, void *arg2) {
+void *fn_8019A444(Obj80405DF0 *arg0, void *arg1, void *arg2) {
  M2C_UNK fn_800177E8(void *, s32);
  M2C_UNK fn_8019A248(s32,s32);
 
@@ -304,9 +309,9 @@ extern "C" void *fn_8019A444(Obj80405DF0 *arg0, void *arg1, void *arg2) {
  return arg0;
 }
 
-extern "C" void fn_8019A814(void *);
+void fn_8019A814(void *);
 
-extern "C" void fn_8019A5D8(Obj80405DF0 *arg0) {
+void fn_8019A5D8(Obj80405DF0 *arg0) {
     DelObj *owned;
     Obj80406E20V *child;
 
@@ -324,7 +329,6 @@ extern "C" void fn_8019A5D8(Obj80405DF0 *arg0) {
     fn_8019AA40(arg0, 0);
     arg0->f18 |= 0x80000000;
 }
-#pragma cplusplus reset
 
 void fn_8019A674(Obj80405DF0 *arg0) {
     M2C_UNK fn_800BDFE0(s32);
@@ -342,10 +346,12 @@ void * fn_8019F090(void *arg0);
 
 void * fn_8019F0FC(void *arg0, s32 arg1);
 
-const s32 lbl_803C24D0[2][4] = { { 1, 1, 1, 1 }, { 1, 1, 1, 1 } }; /* used by text_8019A698 */
+extern const s32 lbl_803C24D0[2][4] = { { 1, 1, 1, 1 }, { 1, 1, 1, 1 } }; /* used by text_8019A698 */
 
-const char lbl_803C24F0[80] = 
+extern const char lbl_803C24F0[80] = 
     "[SLG][EnvCtrl] Initialized.\0"
     "[Error][SLG][EnvCtrl] Fail in initialization.\0\0\0\0\0\0";
 
 struct UpdateObj *lbl_8056FF60 = 0;
+
+} /* extern "C" */

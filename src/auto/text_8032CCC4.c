@@ -1,6 +1,46 @@
 /* Functions from 0x8032CCD0 to 0x8032F1C4, found by decomp-toolkit. */
 #include "common.h"
 #include "cls/Obj80423F68.h"
+/* structs of this unit (struct conversion, hgen) */
+/* pointee structs (pointer analysis, s58) */
+typedef struct Obj80424174_fFC Obj80424174_fFC;
+typedef struct T_fn_8032CCD0_arg1 T_fn_8032CCD0_arg1;
+typedef struct T_fn_8032CCD0_arg2 T_fn_8032CCD0_arg2;
+typedef struct T_fn_8032CCD0_block T_fn_8032CCD0_block;
+typedef struct T_fn_8032CCD0_entry T_fn_8032CCD0_entry;
+#define Obj80424174_fFC_MEMBERS \
+    u8 p0[0x4]; \
+    void *f4; \
+    u8 p8[0x14]; \
+    void *f1C; \
+    u8 p20[0x34]; \
+    u8 f54;
+struct Obj80424174_fFC { Obj80424174_fFC_MEMBERS };
+#define T_fn_8032CCD0_arg1_MEMBERS \
+    u8 p0[0x4C]; \
+    f32 f4C; \
+    f32 f50; \
+    f32 f54; \
+    f32 f58; \
+    u8 f5C; \
+    u8 p5D[0x3]; \
+    u32 f60; \
+    u32 f64;
+struct T_fn_8032CCD0_arg1 { T_fn_8032CCD0_arg1_MEMBERS };
+#define T_fn_8032CCD0_arg2_MEMBERS \
+    u8 p0[0x8]; \
+    u8 *f8;
+struct T_fn_8032CCD0_arg2 { T_fn_8032CCD0_arg2_MEMBERS };
+#define T_fn_8032CCD0_block_MEMBERS \
+    u32 f0; \
+    u32 f4; \
+    u32 f8; \
+    u32 fC; \
+    u16 f10;
+struct T_fn_8032CCD0_block { T_fn_8032CCD0_block_MEMBERS };
+#define T_fn_8032CCD0_entry_MEMBERS \
+    u16 f0;
+struct T_fn_8032CCD0_entry { T_fn_8032CCD0_entry_MEMBERS };
 
 #pragma cplusplus on
 struct Pooled8032CCC4 { virtual ~Pooled8032CCC4(); };
@@ -98,35 +138,35 @@ void *fn_8032CCD0(Obj80424174 *arg0,void *arg1,void *arg2) {
  fn_8032A2D0(arg0,arg1,arg2);
  colors=(u8*)arg0+0xE4;arg0->f0=lbl_80424174;
  fn_80215630(colors,fn_80327390,fn_803250B0,4,4);fn_803251F0((u8*)colors+0x10);
- arg0->fD4=M2C_FIELD(arg1,f32*,0x4C);
- table=(u32*)(M2C_FIELD(arg2,u8**,8)+12);
- arg0->fD8=M2C_FIELD(arg1,f32*,0x50);
- arg0->fDC=M2C_FIELD(arg1,f32*,0x54);
- arg0->fE0=M2C_FIELD(arg1,f32*,0x58);
- block=(u8*)arg1+M2C_FIELD(arg1,u32*,0x60);
- arg0->fE4=M2C_FIELD(block,u32*,0);
- arg0->fE8=M2C_FIELD(block,u32*,4);
- arg0->fEC=M2C_FIELD(block,u32*,8);
- arg0->fF0=M2C_FIELD(block,u32*,12);
+ arg0->fD4=((T_fn_8032CCD0_arg1 *)arg1)->f4C;
+ table=(u32*)(((T_fn_8032CCD0_arg2 *)arg2)->f8+12);
+ arg0->fD8=((T_fn_8032CCD0_arg1 *)arg1)->f50;
+ arg0->fDC=((T_fn_8032CCD0_arg1 *)arg1)->f54;
+ arg0->fE0=((T_fn_8032CCD0_arg1 *)arg1)->f58;
+ block=(u8*)arg1+((T_fn_8032CCD0_arg1 *)arg1)->f60;
+ arg0->fE4=((T_fn_8032CCD0_block *)block)->f0;
+ arg0->fE8=((T_fn_8032CCD0_block *)block)->f4;
+ arg0->fEC=((T_fn_8032CCD0_block *)block)->f8;
+ arg0->fF0=((T_fn_8032CCD0_block *)block)->fC;
  if(block[0x12]) { count=8;if(block[0x12]<=8)count=block[0x12];
  fn_80325260((u8*)arg0+0xF4,(u8)count);
  if(arg0->fF4)fn_803253F0((u8*)arg0+0xF4,block+0x14,(u8)count);
  }
  p=MEMAllocFromAllocator(lbl_804E73B8[0],0x5C);
- if(p) {data=M2C_FIELD(arg2,u8**,8)+table[M2C_FIELD(block,u16*,0x10)];if(p)p=fn_803273A0(p,data,arg2);arg0->f28=p;}
+ if(p) {data=((T_fn_8032CCD0_arg2 *)arg2)->f8+table[((T_fn_8032CCD0_block *)block)->f10];if(p)p=fn_803273A0(p,data,arg2);arg0->f28=p;}
  arg0->f100=0;arg0->fFC = 0;
- if(M2C_FIELD(arg1,u8*,0x5C)) {
- p=MEMAllocFromAllocator(lbl_804E73B8[0],(M2C_FIELD(arg1,u8*,0x5C)*8)&0x7F8);
+ if(((T_fn_8032CCD0_arg1 *)arg1)->f5C) {
+ p=MEMAllocFromAllocator(lbl_804E73B8[0],(((T_fn_8032CCD0_arg1 *)arg1)->f5C*8)&0x7F8);
  arg0->fFC = (u8 *)p;
  if(p) {
- arg0->f100=M2C_FIELD(arg1,u8*,0x5C);
- offsets=(u32*)((u8*)arg1+M2C_FIELD(arg1,u32*,0x64));
+ arg0->f100=((T_fn_8032CCD0_arg1 *)arg1)->f5C;
+ offsets=(u32*)((u8*)arg1+((T_fn_8032CCD0_arg1 *)arg1)->f64);
  for(i=0,ofs=0;i<arg0->f100;offsets++,ofs+=8,i++){
  entry=(u8*)arg1+*offsets;
  M2C_FIELD(arg0->fFC,u8*,ofs)=entry[2];
  M2C_FIELD(arg0->fFC+ofs,void**,4)=0;
  p=MEMAllocFromAllocator(lbl_804E73B8[0],0x5C);
- if(p){data=M2C_FIELD(arg2,u8**,8)+table[M2C_FIELD(entry,u16*,0)];if(p)p=fn_803273A0(p,data,arg2);M2C_FIELD(arg0->fFC+ofs,void**,4)=p;}
+ if(p){data=((T_fn_8032CCD0_arg2 *)arg2)->f8+table[((T_fn_8032CCD0_entry *)entry)->f0];if(p)p=fn_803273A0(p,data,arg2);M2C_FIELD(arg0->fFC+ofs,void**,4)=p;}
  }
  }}
  return arg0;
@@ -149,7 +189,7 @@ MEMFreeToAllocator(lbl_804E73B8[0],M2C_FIELD(arg0->fFC+ofs,void**,4));
 MEMFreeToAllocator(lbl_804E73B8[0],((void*)arg0->fFC));
 }
 child=((Pooled8032CCC4*)arg0->f28);
-if(child!=NULL && M2C_FIELD(child,u8*,0x54)==0) {
+if(child!=NULL && ((Obj80424174_fFC *)child)->f54==0) {
 child->~Pooled8032CCC4();
 MEMFreeToAllocator(lbl_804E73B8[0],arg0->f28);
 arg0->f28=NULL;
@@ -611,7 +651,7 @@ extern "C" Rect8032 fn_8032F060(void *arg0, s32 arg1, void *arg2) {
 
     switch (arg1) {
     case 1: {
-        Vec2f8032 v = fn_8032A1C0(M2C_FIELD(arg2, void **, 4), 0);
+        Vec2f8032 v = fn_8032A1C0(((Obj80424174_fFC *)arg2)->f4, 0);
         r.x0 = v.x;
         r.y0 = v.y;
         r.x1 = v.x;
@@ -620,10 +660,10 @@ extern "C" Rect8032 fn_8032F060(void *arg0, s32 arg1, void *arg2) {
     }
     case 4:
     case 8: {
-        Vec2f8032 v = fn_8032A1C0(M2C_FIELD(arg2, void **, 4), 0);
+        Vec2f8032 v = fn_8032A1C0(((Obj80424174_fFC *)arg2)->f4, 0);
         r.x0 = v.x;
         r.y0 = v.y;
-        v = fn_8032A1C0(M2C_FIELD(arg2, void **, 0x1C), 0);
+        v = fn_8032A1C0(((Obj80424174_fFC *)arg2)->f1C, 0);
         r.x1 = v.x;
         r.y1 = v.y;
         break;

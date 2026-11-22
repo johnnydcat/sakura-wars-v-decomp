@@ -4,11 +4,11 @@
 /* structs of this unit (struct conversion, hgen) */
 /* S8029CE00: first parameter of fn_8029CE00 */
 #define S8029CE00_MEMBERS \
-    void *f0;
+    struct T_fn_8029CE00_node *f0;
 typedef struct S8029CE00 { S8029CE00_MEMBERS } S8029CE00;
 /* S8029CE60: first parameter of fn_8029CE60 */
 #define S8029CE60_MEMBERS \
-    void *f0;
+    struct T_fn_8029CE60_node *f0;
 typedef struct S8029CE60 { S8029CE60_MEMBERS } S8029CE60;
 /* S8029CF10: first parameter of fn_8029CF10 */
 #define S8029CF10_MEMBERS \
@@ -33,6 +33,19 @@ typedef struct S8029CF40 { S8029CF40_MEMBERS } S8029CF40;
     u32 f10; \
     f32 f14;
 typedef struct S8029D000 { S8029D000_MEMBERS } S8029D000;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_8029CE00_node T_fn_8029CE00_node;
+typedef struct T_fn_8029CE60_node T_fn_8029CE60_node;
+typedef struct T_fn_8029CEC0_arg1 T_fn_8029CEC0_arg1;
+#define T_fn_8029CE00_node_MEMBERS \
+    struct T_fn_8029CE00_node *f0;
+struct T_fn_8029CE00_node { T_fn_8029CE00_node_MEMBERS };
+#define T_fn_8029CE60_node_MEMBERS \
+    struct T_fn_8029CE60_node *f0;
+struct T_fn_8029CE60_node { T_fn_8029CE60_node_MEMBERS };
+#define T_fn_8029CEC0_arg1_MEMBERS \
+    s32 f0;
+struct T_fn_8029CEC0_arg1 { T_fn_8029CEC0_arg1_MEMBERS };
 
 typedef const void *Arg8029D000;
 
@@ -42,74 +55,15 @@ typedef struct NotifyList { s32 count; void *next; void *prev; } NotifyList;
 extern s32 lbl_8048BF24[3];
 extern u8 lbl_8048BF18[12];
 
-#pragma cplusplus on
 
-extern "C" {
+
 void *fn_8029B4C0(void *,s32);
 s32 OSDisableInterrupts(void);
 M2C_UNK OSRestoreInterrupts(s32);
 M2C_UNK __register_global_object(void *,void *,void *);
 
-}
-static inline void InitRangeList(NotifyList *list) {
-list->count=0;
-void *head=&list->next;
-list->next=head;
-list->prev=head;
-}
-struct RangeInterruptGuard {
-s32 level;
-RangeInterruptGuard() { level=OSDisableInterrupts(); }
-~RangeInterruptGuard() { OSRestoreInterrupts(level); }
-};
-static inline NotifyList *GetRangeList(void) {
-RangeInterruptGuard guard;
-if(lbl_80570188==0){
-NotifyList *list=(NotifyList*)lbl_8048BF24;
-InitRangeList(list);
-__register_global_object(list,(void*)fn_8029B4C0,lbl_8048BF18);
-lbl_80570188=1;
-}
-return (NotifyList*)lbl_8048BF24;
-}
 
-template <class T> static inline void NotifyRangeNodesT(s32 begin, s32 end) {
-T *node=(T*)GetRangeList()->next;
-while(node!=(T*)&GetRangeList()->next) {
-T *cur=node;
-node=(T*)node->next;
-cur->notify(begin,end);
-}
-}
-template <class T> static inline T *NotifyAdvanceT(T *cur, s32 begin, s32 end) {
-T *next=(T*)cur->next;
-cur->notify(begin,end);
-return next;
-}
-template <class T> static inline void NotifyRangeAggregateT(s32 begin, s32 end) {
-struct Iterator { T *p; } node;
-node=*(struct Iterator *)&GetRangeList()->next;
-while(node.p!=(T*)&GetRangeList()->next) {
-T *cur=node.p;
-node=node.p->next;
-cur->notify(begin,end);
-}
-}
-template <class T> static inline void NotifyRangeNodesAdvT(s32 begin, s32 end) {
-T *node=(T*)GetRangeList()->next;
-while(node!=(T*)&GetRangeList()->next) node=NotifyAdvanceT<T>(node,begin,end);
-}
-template <class T> static inline void NotifyRangeNodesNextT(s32 begin, s32 end) {
-T *cur;
-T *node=(T*)GetRangeList()->next;
-while(node!=(T*)&GetRangeList()->next) {
-cur=node;
-node=(T*)node->next;
-cur->notify(begin,end);
-}
-}
 
-#pragma cplusplus off
 
 s32 fn_8029CC20(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void **list = (void **)arg0;
@@ -157,12 +111,12 @@ s32 fn_8029CE00(s32 arg0) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
     s32 level;
-    void *node;
+    T_fn_8029CE00_node *node;
     s32 count;
 
     level = OSDisableInterrupts();
     count = 0;
-    for (node = ((S8029CE00 *)arg0)->f0; node != NULL; node = M2C_FIELD(node, void **, 0)) {
+    for (node = ((S8029CE00 *)arg0)->f0; node != NULL; node = node->f0) {
         count++;
     }
     OSRestoreInterrupts(level);
@@ -173,7 +127,7 @@ void *fn_8029CE60(S8029CE60 *arg0) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
     s32 level;
-    void *node;
+    T_fn_8029CE60_node *node;
 
     level = OSDisableInterrupts();
     node = ((S8029CE60 *)arg0)->f0;
@@ -181,18 +135,18 @@ void *fn_8029CE60(S8029CE60 *arg0) {
         OSRestoreInterrupts(level);
         return NULL;
     }
-    arg0->f0 = (void *)(M2C_FIELD(node, s32 *, 0));
+    arg0->f0 = (void *)(((s32)node->f0));
     OSRestoreInterrupts(level);
     return node;
 }
 
-void fn_8029CEC0(S8029CEC0 *arg0, void *arg1) {
+void fn_8029CEC0(S8029CEC0 *arg0, T_fn_8029CEC0_arg1 *arg1) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
     s32 level;
 
     level = OSDisableInterrupts();
-    M2C_FIELD(arg1, s32 *, 0) = ((S8029CEC0 *)arg0)->f0;
+    arg1->f0 = ((S8029CEC0 *)arg0)->f0;
     arg0->f0 = (s32)arg1;
     OSRestoreInterrupts(level);
 }

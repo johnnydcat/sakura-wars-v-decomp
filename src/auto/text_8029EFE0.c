@@ -4,8 +4,36 @@
 /* S8029F2A0: first parameter of fn_8029F2A0 */
 #define S8029F2A0_MEMBERS \
     u8 p0[0x4]; \
-    void *f4;
+    struct S8029F2A0_f4 *f4;
 typedef struct S8029F2A0 { S8029F2A0_MEMBERS } S8029F2A0;
+/* pointee structs (pointer analysis, s58) */
+typedef struct S8029F2A0_f4 S8029F2A0_f4;
+typedef struct T_fn_8029F130_timers T_fn_8029F130_timers;
+typedef struct T_fn_8029F2B0_header T_fn_8029F2B0_header;
+typedef struct T_fn_8029F2B0_cursor T_fn_8029F2B0_cursor;
+typedef struct T_fn_8029F2B0_entry T_fn_8029F2B0_entry;
+#define S8029F2A0_f4_MEMBERS \
+    u8 p0[0x8]; \
+    s32 f8;
+struct S8029F2A0_f4 { S8029F2A0_f4_MEMBERS };
+#define T_fn_8029F130_timers_MEMBERS \
+    u8 p0[0x40]; \
+    s32 f40;
+struct T_fn_8029F130_timers { T_fn_8029F130_timers_MEMBERS };
+#define T_fn_8029F2B0_header_MEMBERS \
+    u8 p0[0x18]; \
+    u32 f18;
+struct T_fn_8029F2B0_header { T_fn_8029F2B0_header_MEMBERS };
+#define T_fn_8029F2B0_cursor_MEMBERS \
+    u8 p0[0x8]; \
+    u32 f8; \
+    u32 fC;
+struct T_fn_8029F2B0_cursor { T_fn_8029F2B0_cursor_MEMBERS };
+#define T_fn_8029F2B0_entry_MEMBERS \
+    u8 p0[0x8]; \
+    s32 f8; \
+    u32 fC;
+struct T_fn_8029F2B0_entry { T_fn_8029F2B0_entry_MEMBERS };
 
 extern s8 lbl_80570188;
 
@@ -13,36 +41,7 @@ typedef struct NotifyList { s32 count; void *next; void *prev; } NotifyList;
 extern s32 lbl_8048BF24[3];
 extern u8 lbl_8048BF18[12];
 
-#pragma cplusplus on
 
-extern "C" {
-void *fn_8029B4C0(void *,s32);
-s32 OSDisableInterrupts(void);
-M2C_UNK OSRestoreInterrupts(s32);
-M2C_UNK __register_global_object(void *,void *,void *);
-
-}
-static inline void InitRangeList(NotifyList *list) {
-list->count=0;
-void *head=&list->next;
-list->next=head;
-list->prev=head;
-}
-struct RangeInterruptGuard {
-s32 level;
-RangeInterruptGuard() { level=OSDisableInterrupts(); }
-~RangeInterruptGuard() { OSRestoreInterrupts(level); }
-};
-static inline NotifyList *GetRangeList(void) {
-RangeInterruptGuard guard;
-if(lbl_80570188==0){
-NotifyList *list=(NotifyList*)lbl_8048BF24;
-InitRangeList(list);
-__register_global_object(list,(void*)fn_8029B4C0,lbl_8048BF18);
-lbl_80570188=1;
-}
-return (NotifyList*)lbl_8048BF24;
-}
 
 typedef struct AlarmOwner {
     u8 flags[6];
@@ -83,43 +82,7 @@ static inline s32 IsValidSeqHeader(SeqHeader *header) {
     return header->version <= 0x100;
 }
 
-template <class T> static inline void NotifyRangeNodesT(s32 begin, s32 end) {
-T *node=(T*)GetRangeList()->next;
-while(node!=(T*)&GetRangeList()->next) {
-T *cur=node;
-node=(T*)node->next;
-cur->notify(begin,end);
-}
-}
-template <class T> static inline T *NotifyAdvanceT(T *cur, s32 begin, s32 end) {
-T *next=(T*)cur->next;
-cur->notify(begin,end);
-return next;
-}
-template <class T> static inline void NotifyRangeAggregateT(s32 begin, s32 end) {
-struct Iterator { T *p; } node;
-node=*(struct Iterator *)&GetRangeList()->next;
-while(node.p!=(T*)&GetRangeList()->next) {
-T *cur=node.p;
-node=node.p->next;
-cur->notify(begin,end);
-}
-}
-template <class T> static inline void NotifyRangeNodesAdvT(s32 begin, s32 end) {
-T *node=(T*)GetRangeList()->next;
-while(node!=(T*)&GetRangeList()->next) node=NotifyAdvanceT<T>(node,begin,end);
-}
-template <class T> static inline void NotifyRangeNodesNextT(s32 begin, s32 end) {
-T *cur;
-T *node=(T*)GetRangeList()->next;
-while(node!=(T*)&GetRangeList()->next) {
-cur=node;
-node=(T*)node->next;
-cur->notify(begin,end);
-}
-}
 
-#pragma cplusplus off
 
 AlarmOwner * fn_8029E7C0(AlarmOwner *arg0);
 
@@ -189,7 +152,7 @@ void fn_8029F130(void) {
     if (fn_8035C620() >= 0x28) {
         entry = (AlarmOwner *) (timers + 0x38);
         for (i = 0; i < 4; i++) {
-            if (M2C_FIELD(timers, s32 *, 0x40) == 4) {
+            if (((T_fn_8029F130_timers *)timers)->f40 == 4) {
                 fn_8035C650(i, buf, 0x28);
                 fn_8029E920(entry, buf);
             }
@@ -211,10 +174,10 @@ void fn_8029F230(SeqReader *arg0, SeqHeader *arg1) {
 }
 
 void *fn_8029F2A0(S8029F2A0 *arg0) {
-    void *p;
+    S8029F2A0_f4 *p;
 
     p = arg0->f4;
-    return (void *) (M2C_FIELD(p, s32 *, 8) + (s32) p);
+    return (void *) (p->f8 + (s32) p);
 }
 
 s32 fn_8029F2B0(void **arg0, const char *arg1, s32 *arg2) {
@@ -229,17 +192,17 @@ s32 fn_8029F2B0(void **arg0, const char *arg1, s32 *arg2) {
     u8 *header;
 
     header = *arg0;
-    base = (u8 *) (M2C_FIELD(header, u32 *, 0x18) + (u32) header);
+    base = (u8 *) (((T_fn_8029F2B0_header *)header)->f18 + (u32) header);
     if (base == NULL) {
         return 0;
     }
     len = strlen(arg1);
-    count = M2C_FIELD(base, u32 *, 8);
+    count = ((T_fn_8029F2B0_cursor *)base)->f8;
     cursor = base;
     for (i = 0; i < count; i++) {
-        entry = base + M2C_FIELD(cursor, u32 *, 0xC);
-        if (len == M2C_FIELD(entry, u32 *, 0xC) && strncmp(arg1, entry + 0x10, len) == 0) {
-            *arg2 = M2C_FIELD(entry, s32 *, 8);
+        entry = base + ((T_fn_8029F2B0_cursor *)cursor)->fC;
+        if (len == ((T_fn_8029F2B0_entry *)entry)->fC && strncmp(arg1, entry + 0x10, len) == 0) {
+            *arg2 = ((T_fn_8029F2B0_entry *)entry)->f8;
             return 1;
         }
         cursor += 4;

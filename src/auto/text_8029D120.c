@@ -81,6 +81,69 @@ typedef struct Obj80415C38 { Obj80415C38_MEMBERS } Obj80415C38;
     s32 f18; \
     s32 f1C;
 typedef struct Obj80415C60 { Obj80415C60_MEMBERS } Obj80415C60;
+/* S8029D860_p: pointer type inferred from use (tinf): fn_8029D860:p */
+#define S8029D860_p_MEMBERS \
+    u8 p0[0x4]; \
+    u32 f4; \
+    u8 p8[0x4]; \
+    u8 fC; \
+    u8 fD; \
+    u8 pE[0x2]; \
+    u32 f10;
+typedef struct S8029D860_p { S8029D860_p_MEMBERS } S8029D860_p;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_8029D860_obj T_fn_8029D860_obj;
+typedef struct T_fn_8029D860_seq T_fn_8029D860_seq;
+typedef struct T_fn_8029D860_q T_fn_8029D860_q;
+typedef struct T_fn_8029E4D0_arg1 T_fn_8029E4D0_arg1;
+#define T_fn_8029D860_obj_MEMBERS \
+    u8 p0[0x4]; \
+    u8 f4; \
+    u8 p5[0xBF]; \
+    struct Obj80415C70 *fC4;
+struct T_fn_8029D860_obj { T_fn_8029D860_obj_MEMBERS };
+#define T_fn_8029D860_seq_MEMBERS \
+    u8 *f0; \
+    u32 f4; \
+    u8 p8[0x30]; \
+    u32 f38; \
+    f32 f3C; \
+    f32 f40; \
+    s32 f44; \
+    u8 p48[0x8]; \
+    f32 f50; \
+    u8 p54[0x2]; \
+    s16 f56; \
+    s16 f58; \
+    u8 p5A[0x2]; \
+    s16 f5C; \
+    s16 f5E; \
+    u8 p60[0x2]; \
+    s16 f62; \
+    s16 f64; \
+    u8 p66[0x2]; \
+    s16 f68; \
+    s16 f6A; \
+    u8 p6C[0xC]; \
+    u16 f78; \
+    u8 p7A[0x6]; \
+    f32 f80; \
+    f32 f84;
+struct T_fn_8029D860_seq { T_fn_8029D860_seq_MEMBERS };
+#define T_fn_8029D860_q_MEMBERS \
+    u8 p0[0xC]; \
+    u8 fC;
+struct T_fn_8029D860_q { T_fn_8029D860_q_MEMBERS };
+#define T_fn_8029E4D0_arg1_MEMBERS \
+    u8 p0[0xC4]; \
+    s32 fC4;
+struct T_fn_8029E4D0_arg1 { T_fn_8029E4D0_arg1_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_8029D860_seq_2 T_fn_8029D860_seq_2;
+#define T_fn_8029D860_seq_2_MEMBERS \
+    u8 p0[0x4]; \
+    u8 *f4;
+struct T_fn_8029D860_seq_2 { T_fn_8029D860_seq_2_MEMBERS };
 
 static inline s16 *SeqCommandRegister(void *snd, void *obj, s32 index) {
 u16 *fn_802A01D0(void*,s32);
@@ -103,41 +166,8 @@ struct SeqCommandParser {
  virtual s32 slot2();
 };
 
-extern s8 lbl_80570188;
 
-typedef struct NotifyList { s32 count; void *next; void *prev; } NotifyList;
-extern s32 lbl_8048BF24[3];
-extern u8 lbl_8048BF18[12];
 
-extern "C" {
-void *fn_8029B4C0(void *,s32);
-s32 OSDisableInterrupts(void);
-M2C_UNK OSRestoreInterrupts(s32);
-M2C_UNK __register_global_object(void *,void *,void *);
-s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv();
-
-}
-static inline void InitRangeList(NotifyList *list) {
-list->count=0;
-void *head=&list->next;
-list->next=head;
-list->prev=head;
-}
-struct RangeInterruptGuard {
-s32 level;
-RangeInterruptGuard() { level=OSDisableInterrupts(); }
-~RangeInterruptGuard() { OSRestoreInterrupts(level); }
-};
-static inline NotifyList *GetRangeList(void) {
-RangeInterruptGuard guard;
-if(lbl_80570188==0){
-NotifyList *list=(NotifyList*)lbl_8048BF24;
-InitRangeList(list);
-__register_global_object(list,(void*)fn_8029B4C0,lbl_8048BF18);
-lbl_80570188=1;
-}
-return (NotifyList*)lbl_8048BF24;
-}
 
 struct FxObj {
     virtual void destroy(s32 flag);
@@ -178,9 +208,7 @@ typedef struct AlarmOwner {
 
 extern "C" void * fn_8029B430(void);
 
-extern "C" void fn_8029B560(void *arg0, s32 start, s32 size, s32 unused);
 typedef void Ret8029B690;
-extern "C" Ret8029B690 fn_8029B690(void *arg0, s32 start, s32 size, s32 unused);
 #pragma cplusplus off
 
 s32 fn_8029CC20(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -380,56 +408,56 @@ u16 *fn_802A01D0(void*,s32);s32 GetVariablePtr__Q44nw4r3snd6detail8SeqTrackFi(vo
 void SetMute__Q44nw4r3snd6detail8SeqTrackFQ34nw4r3snd7SeqMute(void*,s32);M2C_UNK ReleaseAllChannel__Q44nw4r3snd6detail8SeqTrackFi(void*,s32);M2C_UNK FreeAllChannel__Q44nw4r3snd6detail8SeqTrackFv(void*);
 s32 fn_802A0080(s32,s32);M2C_UNK Close__Q44nw4r3snd6detail8SeqTrackFv(void*);M2C_UNK SetSeqData__Q44nw4r3snd6detail8SeqTrackFPCvl(s32,s32,s32);M2C_UNK Open__Q44nw4r3snd6detail8SeqTrackFv(s32);
 void fn_8029FE20(void*,s32,void*);void OSReport(const char*,...);
-void *snd=M2C_FIELD(obj,void**,0xC4);
+void *snd=((T_fn_8029D860_obj *)obj)->fC4;
 u8 *seq=(u8*)obj+0x1C;
 if(cmd<=255){switch(cmd){case 0xe1: ((Obj80415C70 *)snd)->fEC = a > 1023 ? 1023 : (a < 0 ? 0 : a); break;
 case 0xb0: ((Obj80415C70 *)snd)->fEA=a; break;
-case 0x81: if(a<65536) M2C_FIELD(seq,u32*,0x38)=(u16)a; break;
+case 0x81: if(a<65536) ((T_fn_8029D860_seq *)seq)->f38=(u16)a; break;
 case 0xdd: SetMute__Q44nw4r3snd6detail8SeqTrackFQ34nw4r3snd7SeqMute(obj,a); break;
-case 0xc1: { u8 v; if(M2C_FIELD(seq,s16*,0x58)>=M2C_FIELD(seq,s16*,0x56)) v=seq[0x55]; else v=seq[0x54]+M2C_FIELD(seq,s16*,0x58)*(seq[0x55]-seq[0x54])/M2C_FIELD(seq,s16*,0x56); seq[0x54]=v; seq[0x55]=a;M2C_FIELD(seq,s16*,0x56)=value;M2C_FIELD(seq,s16*,0x58)=0; } break;
+case 0xc1: { u8 v; if(((T_fn_8029D860_seq *)seq)->f58>=((T_fn_8029D860_seq *)seq)->f56) v=seq[0x55]; else v=seq[0x54]+((T_fn_8029D860_seq *)seq)->f58*(seq[0x55]-seq[0x54])/((T_fn_8029D860_seq *)seq)->f56; seq[0x54]=v; seq[0x55]=a;((T_fn_8029D860_seq *)seq)->f56=value;((T_fn_8029D860_seq *)seq)->f58=0; } break;
 case 0xd5: seq[0x6c]=a; break;
 case 0xb3: seq[0x6d]=a; break;
 case 0xc2: ((Obj80415C70 *)snd)->fE8=a; break;
 case 0xc3: seq[0x70]=a; break;
-case 0xc4: { s8 v; if(M2C_FIELD(seq,s16*,0x6a)>=M2C_FIELD(seq,s16*,0x68)) v=(s8)seq[0x67]; else v=seq[0x66]+M2C_FIELD(seq,s16*,0x6a)*((s8)seq[0x67]-(s8)seq[0x66])/M2C_FIELD(seq,s16*,0x68); seq[0x66]=v; seq[0x67]=a;M2C_FIELD(seq,s16*,0x68)=value;M2C_FIELD(seq,s16*,0x6a)=0; } break;
+case 0xc4: { s8 v; if(((T_fn_8029D860_seq *)seq)->f6A>=((T_fn_8029D860_seq *)seq)->f68) v=(s8)seq[0x67]; else v=seq[0x66]+((T_fn_8029D860_seq *)seq)->f6A*((s8)seq[0x67]-(s8)seq[0x66])/((T_fn_8029D860_seq *)seq)->f68; seq[0x66]=v; seq[0x67]=a;((T_fn_8029D860_seq *)seq)->f68=value;((T_fn_8029D860_seq *)seq)->f6A=0; } break;
 case 0xc5: seq[0x6e]=a; break;
-case 0xc0: { s8 v; if(M2C_FIELD(seq,s16*,0x5e)>=M2C_FIELD(seq,s16*,0x5c)) v=(s8)seq[0x5b]; else v=seq[0x5a]+M2C_FIELD(seq,s16*,0x5e)*((s8)seq[0x5b]-(s8)seq[0x5a])/M2C_FIELD(seq,s16*,0x5c); seq[0x5a]=v; seq[0x5b]=a-64;M2C_FIELD(seq,s16*,0x5c)=value;M2C_FIELD(seq,s16*,0x5e)=0; } break;
+case 0xc0: { s8 v; if(((T_fn_8029D860_seq *)seq)->f5E>=((T_fn_8029D860_seq *)seq)->f5C) v=(s8)seq[0x5b]; else v=seq[0x5a]+((T_fn_8029D860_seq *)seq)->f5E*((s8)seq[0x5b]-(s8)seq[0x5a])/((T_fn_8029D860_seq *)seq)->f5C; seq[0x5a]=v; seq[0x5b]=a-64;((T_fn_8029D860_seq *)seq)->f5C=value;((T_fn_8029D860_seq *)seq)->f5E=0; } break;
 case 0xdc: seq[0x6f]=a-64; break;
-case 0xd7: { s8 v; if(M2C_FIELD(seq,s16*,0x64)>=M2C_FIELD(seq,s16*,0x62)) v=(s8)seq[0x61]; else v=seq[0x60]+M2C_FIELD(seq,s16*,0x64)*((s8)seq[0x61]-(s8)seq[0x60])/M2C_FIELD(seq,s16*,0x62); seq[0x60]=v; seq[0x61]=a;M2C_FIELD(seq,s16*,0x62)=value;M2C_FIELD(seq,s16*,0x64)=0; } break;
+case 0xd7: { s8 v; if(((T_fn_8029D860_seq *)seq)->f64>=((T_fn_8029D860_seq *)seq)->f62) v=(s8)seq[0x61]; else v=seq[0x60]+((T_fn_8029D860_seq *)seq)->f64*((s8)seq[0x61]-(s8)seq[0x60])/((T_fn_8029D860_seq *)seq)->f62; seq[0x60]=v; seq[0x61]=a;((T_fn_8029D860_seq *)seq)->f62=value;((T_fn_8029D860_seq *)seq)->f64=0; } break;
 case 0xc6: seq[0x71]=a; break;
 case 0xc7: seq[0x9]=a!=0; break;
 case 0xcf: seq[0x73]=a; break;
-case 0xca: M2C_FIELD(seq,f32*,0x3c)=(u8)a/128.0f; break;
-case 0xcb: M2C_FIELD(seq,f32*,0x40)=0.390625f*(u8)a; break;
+case 0xca: ((T_fn_8029D860_seq *)seq)->f3C=(u8)a/128.0f; break;
+case 0xcb: ((T_fn_8029D860_seq *)seq)->f40=0.390625f*(u8)a; break;
 case 0xcc: seq[0x4c]=a; break;
 case 0xcd: seq[0x48]=a; break;
-case 0xe0: M2C_FIELD(seq,s32*,0x44)=a*5; break;
-case 0xe3: M2C_FIELD(seq,f32*,0x50)=a/64.0f; break;
+case 0xe0: ((T_fn_8029D860_seq *)seq)->f44=a*5; break;
+case 0xe3: ((T_fn_8029D860_seq *)seq)->f50=a/64.0f; break;
 case 0xd0: seq[0x74]=a; break;
 case 0xd1: seq[0x75]=a; break;
 case 0xd2: seq[0x76]=a; break;
 case 0xd3: seq[0x77]=a; break;
-case 0xb1: M2C_FIELD(seq,u16*,0x78)=(u8)a; break;
-case 0xfb: seq[0x74]=255;seq[0x75]=255;seq[0x76]=255;seq[0x77]=255;M2C_FIELD(seq,u16*,0x78)=255; break;
+case 0xb1: ((T_fn_8029D860_seq *)seq)->f78=(u8)a; break;
+case 0xfb: seq[0x74]=255;seq[0x75]=255;seq[0x76]=255;seq[0x77]=255;((T_fn_8029D860_seq *)seq)->f78=255; break;
 case 0xdf: seq[0x30]=(u8)a>=64; break;
 case 0xc8: seq[0xa]=a!=0;ReleaseAllChannel__Q44nw4r3snd6detail8SeqTrackFi(obj,-1);FreeAllChannel__Q44nw4r3snd6detail8SeqTrackFv(obj); break;
 case 0xb2: seq[0xb]=a!=0;if(seq[0xb]){ReleaseAllChannel__Q44nw4r3snd6detail8SeqTrackFi(obj,-1);FreeAllChannel__Q44nw4r3snd6detail8SeqTrackFv(obj);} break;
 case 0xc9: {s32 key=seq[0x70];seq[0x2f]=1;seq[0x72]=a+key;} break;
 case 0xce: seq[0x2f]=a!=0; break;
-case 0xd8: M2C_FIELD(seq,f32*,0x80)=(a-64)/64.0f; break;
+case 0xd8: ((T_fn_8029D860_seq *)seq)->f80=(a-64)/64.0f; break;
 case 0xb4: seq[0x7e]=a; break;
-case 0xb5: M2C_FIELD(seq,f32*,0x84)=a/127.0f; break;
+case 0xb5: ((T_fn_8029D860_seq *)seq)->f84=a/127.0f; break;
 case 0xd9: seq[0x7b]=a; break;
 case 0xda: seq[0x7c]=a; break;
 case 0xde: seq[0x7d]=a; break;
 case 0xdb: seq[0x7a]=a; break;
-case 0xd6: if(lbl_80570190){s16 *p; p=SeqCommandRegister(snd,obj,a); {s32 index=a>=32?a-32:a>=16?a-16:a;char *name;if(a>=32)name=lbl_8056F5B8;else if(a>=16)name=lbl_8056F5BC;else name=lbl_8056F5C0;OSReport(lbl_80415A08,snd,M2C_FIELD(obj,u8*,0x4),name,index,a,*p);}} break;
-case 0x88: {void *child=(void*)fn_802A0080((s32)snd,a);if(child!=0 && child!=obj){Close__Q44nw4r3snd6detail8SeqTrackFv(child);SetSeqData__Q44nw4r3snd6detail8SeqTrackFPCvl((s32)child,M2C_FIELD(seq,s32*,0x0),value);Open__Q44nw4r3snd6detail8SeqTrackFv((s32)child);}} break;
-case 0x89: M2C_FIELD(seq,u8**,0x4)=M2C_FIELD(seq,u8**,0x0)+a; break;
-case 0x8a: if(seq[0x24]<3){u8 *p=seq+seq[0x24]*8;M2C_FIELD(p,u32*,0x10)=M2C_FIELD(seq,u32*,0x4);M2C_FIELD(p,u8*,0xc)=0;seq[0x24]++;M2C_FIELD(seq,u8**,0x4)=M2C_FIELD(seq,u8**,0x0)+a;} break;
-case 0xfd: {u8 *p=0;while(seq[0x24]){u8 *q;seq[0x24]--;q=seq+seq[0x24]*8;if(!M2C_FIELD(q,u8*,0xc)){p=q+12;break;}}if(p)M2C_FIELD(seq,u32*,0x4)=M2C_FIELD(p,u32*,0x4);} break;
-case 0xd4: if(seq[0x24]<3){u8 *p=seq+seq[0x24]*8;M2C_FIELD(p,u32*,0x10)=M2C_FIELD(seq,u32*,0x4);M2C_FIELD(p,u8*,0xd)=a;M2C_FIELD(p,u8*,0xc)=1;seq[0x24]++;} break;
-case 0xfc: if(seq[0x24]){u8 *p;s32 i=seq[0x24]-1;p=seq+i*8;if(M2C_FIELD(p,u8*,0xc)){u8 n=M2C_FIELD(p,u8*,0xd);if(n && --n==0)seq[0x24]=i;else{M2C_FIELD(p,u8*,0xd)=n;M2C_FIELD(seq,u32*,0x4)=M2C_FIELD(p,u32*,0x10);}}} break;}}
+case 0xd6: if(lbl_80570190){s16 *p; p=SeqCommandRegister(snd,obj,a); {s32 index=a>=32?a-32:a>=16?a-16:a;char *name;if(a>=32)name=lbl_8056F5B8;else if(a>=16)name=lbl_8056F5BC;else name=lbl_8056F5C0;OSReport(lbl_80415A08,snd,((T_fn_8029D860_obj *)obj)->f4,name,index,a,*p);}} break;
+case 0x88: {void *child=(void*)fn_802A0080((s32)snd,a);if(child!=0 && child!=obj){Close__Q44nw4r3snd6detail8SeqTrackFv(child);SetSeqData__Q44nw4r3snd6detail8SeqTrackFPCvl((s32)child,((s32)((T_fn_8029D860_seq *)seq)->f0),value);Open__Q44nw4r3snd6detail8SeqTrackFv((s32)child);}} break;
+case 0x89: ((T_fn_8029D860_seq_2 *)seq)->f4=((T_fn_8029D860_seq *)seq)->f0+a; break;
+case 0x8a: if(seq[0x24]<3){u8 *p=seq+seq[0x24]*8;((S8029D860_p *)p)->f10=((T_fn_8029D860_seq *)seq)->f4;((S8029D860_p *)p)->fC=0;seq[0x24]++;((T_fn_8029D860_seq_2 *)seq)->f4=((T_fn_8029D860_seq *)seq)->f0+a;} break;
+case 0xfd: {u8 *p=0;while(seq[0x24]){u8 *q;seq[0x24]--;q=seq+seq[0x24]*8;if(!((T_fn_8029D860_q *)q)->fC){p=q+12;break;}}if(p)((T_fn_8029D860_seq *)seq)->f4=((S8029D860_p *)p)->f4;} break;
+case 0xd4: if(seq[0x24]<3){u8 *p=seq+seq[0x24]*8;((S8029D860_p *)p)->f10=((T_fn_8029D860_seq *)seq)->f4;((S8029D860_p *)p)->fD=a;((S8029D860_p *)p)->fC=1;seq[0x24]++;} break;
+case 0xfc: if(seq[0x24]){u8 *p;s32 i=seq[0x24]-1;p=seq+i*8;if(((S8029D860_p *)p)->fC){u8 n=((S8029D860_p *)p)->fD;if(n && --n==0)seq[0x24]=i;else{((S8029D860_p *)p)->fD=n;((T_fn_8029D860_seq *)seq)->f4=((S8029D860_p *)p)->f10;}}} break;}}
 else if(cmd<=65535){s32 op=cmd&255;s16 *p=0;
 if((cmd&0xF0)==0x80 || (cmd&0xF0)==0x90){p=SeqCommandRegister(snd,obj,a);if(p==0)return;}
 switch(op){
@@ -596,7 +624,7 @@ void fn_8029E460(S8029E460 *arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" void fn_8029E4D0(s32 arg0, FxObj *arg1) {
-    M2C_FIELD(arg1, s32 *, 0xC4) = 0;
+    ((T_fn_8029E4D0_arg1 *)arg1)->fC4 = 0;
     if (arg1 != NULL) {
         arg1->destroy(-1);
         fn_8029CEC0(arg0 + 8, arg1);
@@ -646,6 +674,7 @@ void fn_8029E5A0(Obj80415C60 *arg0) {
 }
 
 void * fn_8029E5D0(Obj80415C60 *arg0, s32 arg1);
+void fn_8029B560(void *arg0, s32 start, s32 size, s32 unused);
 
 void *fn_8029E5D0(Obj80415C60 *arg0, s32 arg1) {
     s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv();
@@ -1083,10 +1112,6 @@ s32 fn_8029F080(s32 arg0, s32 arg1);
 
 void fn_8029FE20(void *arg0, s32 arg1, void *arg2);
 
-#pragma cplusplus on
-extern "C" void fn_8029FEC0(s32 arg0, u32 arg1, u32 arg2);
-
-#pragma cplusplus off
 s32 fn_802A0080(s32 arg0, s32 arg1);
 
 u16 * fn_802A01D0(void *arg0, s32 arg1);

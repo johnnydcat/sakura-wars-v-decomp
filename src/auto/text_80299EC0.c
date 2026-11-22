@@ -1,5 +1,6 @@
 /* Functions from 0x80299EC0 to 0x80299FB8, split off text_80294920.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
 
 #pragma cplusplus on
 

@@ -13,6 +13,16 @@ extern s32 lbl_804E71A8;
 
 #pragma cplusplus on
 #include "cpp/Obj80422AD8.hpp"
+/* structs of this unit (struct conversion, hgen) */
+/* pointee structs (pointer analysis, s58) */
+#define Obj804228D8_f24_MEMBERS \
+    u8 p0[0x10]; \
+    f32 f10;
+struct Obj804228D8_f24 { Obj804228D8_f24_MEMBERS };
+#define Obj804228D8_f20_MEMBERS \
+    u8 p0[0x10]; \
+    void *f10;
+struct Obj804228D8_f20 { Obj804228D8_f20_MEMBERS };
 
 struct VSlots {
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
@@ -23,22 +33,6 @@ struct VSlots {
     virtual void s20(void *, s32, s32);
 };
 
-extern "C" {
-
-static inline void HBMConstructNode(void *node) {
-((Obj80422920 *)node)->f0=(u8 *)lbl_80422AD8;
-((Obj80422920 *)node)->f18=0;
-((Obj80422920 *)node)->f1C=0;
-((Obj80422920 *)node)->f20=lbl_804E71A8;
-((Obj80422920 *)node)->f24=0;
-((Obj80422920 *)node)->f28=0;
-((Obj80422AD8V*)node)->m80318420();
-((Obj80422920 *)node)->f0=(u8 *)lbl_80422920;
-((Obj80422920 *)node)->f2C=0;
-}
-
-static inline void HBMDecrementNodeCount(void) { lbl_804E71A8--; }
-}
 
 #pragma cplusplus reset
 
@@ -68,10 +62,10 @@ extern "C" void fn_80317DC0(Obj804228D8 *arg0) {
     if (arg0->f14 == 1) {
         ((VSlots *) arg0)->s01();
         flag = 1;
-        M2C_FIELD(arg0->f24, f32 *, 0x10) = arg0->fC;
+        ((Obj804228D8_f24 *)arg0->f24)->f10 = arg0->fC;
     } else { flag = 0; }
     list = ((void *)arg0->f20);
-    it.p = M2C_FIELD(list, void **, 0x10);
+    it.p = ((Obj804228D8_f20 *)list)->f10;
     end.p = (u8 *) list + 0x10;
     while (it.p != end.p) {
         M2C_FIELD(it.p, VSlots **, 8)->s20(arg0->f24, flag, 0);

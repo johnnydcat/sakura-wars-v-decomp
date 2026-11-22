@@ -580,7 +580,7 @@ value=((u32 (*)(void*,s32))fn_80360324)(arg0,arg2);
 x=fn_80381560(((Obj80438AC8 *)arg0)->f214);
 y=fn_80381560(((Obj80438AC8 *)arg0)->f218);
 span=fn_80381560(((Obj80438AC8 *)arg0)->f20C);
-columns=M2C_FIELD(arg0,u32*,0x20C);
+columns=(u32)((Obj80438AC8 *)arg0)->f20C;
 last=value/columns;
 width=((Obj80438AC8 *)arg0)->f220*span;
 first=((Obj80438AC8 *)arg0)->f208/columns;
@@ -613,7 +613,7 @@ fn_803603D8(arg0,arg1,height*(f32)last+x,y,height*(f32)(last+1)+x,y+end);
 }
 }
 ((Obj80438AC8 *)arg0)->f208=value;
-M2C_FIELD(arg0,u32*,0x228)=value/M2C_FIELD(arg0,u32*,0x20C);
+((Obj80438AC8 *)arg0)->f228=value/(u32)((Obj80438AC8 *)arg0)->f20C;
 return value;
 }return 0;
 }

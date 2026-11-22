@@ -1,6 +1,9 @@
 /* Functions from 0x8020088C to 0x80200D74 (a part of text_802007B8.c cut where an original source file begins, and its static initialiser fn_80200CD4, was text_80200CD4.c). */
 #include "common.h"
 #include "cls/Obj803EAB08.h"
+#include "cpp/Obj803DFE00.hpp"
+
+extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* T80200C4C_obj: object behind fn_80200C4C:obj (inferred from its accesses, s51) */
 #define T80200C4C_obj_MEMBERS \
@@ -11,31 +14,26 @@
     u16 f128;
 typedef struct T80200C4C_obj { T80200C4C_obj_MEMBERS } T80200C4C_obj;
 /* .sdata2 names of the command table lbl_8040A138 */
-const char lbl_80574778[6] = "start";
-const char lbl_80574780[5] = "stop";
-const char lbl_80574788[8] = "destroy";
+extern const char lbl_80574778[6] = "start";
+extern const char lbl_80574780[5] = "stop";
+extern const char lbl_80574788[8] = "destroy";
 #pragma explicit_zero_data on
-const char lbl_80574790[4] = "";
+extern const char lbl_80574790[4] = "";
 /* the fade constants are named objects (read in this order, not folded into literals) */
-const volatile f32 lbl_80574794 = 100.0f;
-const volatile f32 lbl_80574798 = 1.0f;
-const volatile f32 lbl_8057479C = 0.5f;
+extern const volatile f32 lbl_80574794 = 100.0f;
+extern const volatile f32 lbl_80574798 = 1.0f;
+extern const volatile f32 lbl_8057479C = 0.5f;
 extern const u32 lbl_8040A138[0x14];
 extern u32 lbl_8040A188[0x10];
 
-#pragma cplusplus on
-#include "cpp/Obj803DFE00.hpp"
-
-#pragma cplusplus reset
-
 void *fn_8020088C(Obj8040A188 *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
-    void fn_80200950();
+    void fn_80200950(Obj8040A188 *arg0);
     M2C_UNK fn_8009518C(void *, void *);
 
     fn_80093C3C(arg0, arg1, 0x1012);
     arg0->f10 = lbl_8040A188;
-    fn_80200950(arg0, lbl_8040A188);
+    ((void (*)(void *, void *))fn_80200950)(arg0, lbl_8040A188);
     fn_8009518C(arg0, (void *)lbl_8040A138);
     return arg0;
 }
@@ -56,14 +54,12 @@ void *fn_802008E4(Obj8040A188 *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_80200950(Obj8040A188 *arg0);
 void fn_80200950(Obj8040A188 *arg0) {
     arg0->f94 = 0;
     arg0->f98 = 0;
 }
 
-#pragma cplusplus on
-extern "C" void fn_80200960(Obj8040A188 *arg0, void *) {
+void fn_80200960(Obj8040A188 *arg0, void *) {
     Obj803DFE00V *obj;
     Obj803DFE00V *owned;
 
@@ -79,7 +75,6 @@ extern "C" void fn_80200960(Obj8040A188 *arg0, void *) {
     }
     arg0->f4 = arg0->f4 & 0xFFFF0000;
 }
-#pragma cplusplus reset
 
 void fn_802009E8(Obj8040A188 *arg0) {
 void *fn_80095D1C(s32); void fn_800B6C20(void *); void fn_800B8B6C(void *, f32); s32 fn_801D5200(void *, f32 *);
@@ -162,12 +157,12 @@ void fn_80200A78(Obj8040A188 *arg0) {
 
 void fn_80200C04(void *arg0, M2C_UNK arg1) {
     void fn_80200960(Obj8040A188 *, void *);
-    void fn_80200950();
+    void fn_80200950(Obj8040A188 *arg0);
     M2C_UNK fn_8009429C(void *, s32 *);
     s32 sp8;
 
-    fn_80200960(arg0, (void *) arg1);
-    fn_80200950(arg0);
+    fn_80200960((Obj8040A188 *)arg0, (void *) arg1);
+    fn_80200950((Obj8040A188 *)arg0);
     sp8 = 0;
     fn_8009429C(arg0, &sp8);
 }
@@ -180,12 +175,12 @@ void fn_80200C4C(Obj8040A188 *arg0) {
 
     switch (arg0->f58) {
     case 0:
-        obj = arg0->f98;
+        obj = (T80200C4C_obj *)arg0->f98;
         obj->f128 |= 0x8000;
         arg0->f4 |= 0x4000;
         arg0->f58 += 1;
     case 1:
-        obj = arg0->f98;
+        obj = (T80200C4C_obj *)arg0->f98;
         done = obj->f118 == obj->f124;
         if (done) {
             sp8 = 0;
@@ -197,7 +192,9 @@ void fn_80200C4C(Obj8040A188 *arg0) {
 
 /* the file's command table, vtable and PTMF constants with their static initialiser (was text_80200CD4.c) */
 typedef struct { u32 a, b, c; } Ptmf_80200CD4;
-typedef struct { u32 id; u32 name; Ptmf_80200CD4 fn; } Ent_80200CD4;
+struct PmfClass_80200CD4;
+typedef void (PmfClass_80200CD4::*PmfFn_80200CD4)(); /* a pointer to member function */
+typedef struct { u32 id; u32 name; PmfFn_80200CD4 fn; } Ent_80200CD4;
 
 extern void fn_80093E54();
 extern void fn_803ABC64();
@@ -220,12 +217,12 @@ static Ptmf_80200CD4 lbl_8040A1C8 = { 0x0, 0xFFFFFFFF, (u32)fn_80200A78 };
 static Ptmf_80200CD4 lbl_8040A1D4 = { 0x0, 0xFFFFFFFF, (u32)fn_80200C04 };
 static Ptmf_80200CD4 lbl_8040A1E0 = { 0x0, 0xFFFFFFFF, (u32)fn_80200C4C };
 
-extern const Ptmf_80200CD4 lbl_803C9750;
+extern const PmfFn_80200CD4 lbl_803C9750;
 
 void fn_80200CD4(void) {
-    ((Ent_80200CD4 *)lbl_8040A138)[0].fn = lbl_8040A1C8;
-    ((Ent_80200CD4 *)lbl_8040A138)[1].fn = lbl_8040A1D4;
-    ((Ent_80200CD4 *)lbl_8040A138)[2].fn = lbl_8040A1E0;
+    ((Ent_80200CD4 *)lbl_8040A138)[0].fn = *(PmfFn_80200CD4 *)&lbl_8040A1C8;
+    ((Ent_80200CD4 *)lbl_8040A138)[1].fn = *(PmfFn_80200CD4 *)&lbl_8040A1D4;
+    ((Ent_80200CD4 *)lbl_8040A138)[2].fn = *(PmfFn_80200CD4 *)&lbl_8040A1E0;
     ((Ent_80200CD4 *)lbl_8040A138)[3].fn = lbl_803C9750;
 }
 
@@ -237,3 +234,5 @@ __declspec(section ".rodata") char lbl_803C9090[48] =
     "File load fail\0"
     "def+ADV/FURO\0"
     "ADV_FURO_SUBARU.BFX";
+
+} /* extern "C" */

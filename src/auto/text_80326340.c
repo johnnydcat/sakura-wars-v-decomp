@@ -64,6 +64,83 @@ typedef struct S80326C40_p1 { S80326C40_p1_MEMBERS } S80326C40_p1;
     u8 p0[0x14]; \
     u8 *f14;
 typedef struct S80326CB0_obj { S80326CB0_obj_MEMBERS } S80326CB0_obj;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_SetTree80326_cast T_SetTree80326_cast;
+typedef struct T_fn_80326B30_arg0 T_fn_80326B30_arg0;
+typedef struct T_fn_80326B60_arg0 T_fn_80326B60_arg0;
+typedef struct T_fn_80326BB0_arg0 T_fn_80326BB0_arg0;
+typedef struct T_fn_80326BE0_arg0 T_fn_80326BE0_arg0;
+typedef struct T_fn_80326C00_arg0 T_fn_80326C00_arg0;
+typedef struct T_fn_80326C20_arg0 T_fn_80326C20_arg0;
+typedef struct T_fn_80326CB0_arg0 T_fn_80326CB0_arg0;
+typedef struct T_fn_80326CB0_arg0_f10 T_fn_80326CB0_arg0_f10;
+#define T_SetTree80326_cast_MEMBERS \
+    u8 p0[0xF4]; \
+    s32 fF4;
+struct T_SetTree80326_cast { T_SetTree80326_cast_MEMBERS };
+#define T_fn_80326B30_arg0_MEMBERS \
+    u8 p0[0x10]; \
+    void *f10;
+struct T_fn_80326B30_arg0 { T_fn_80326B30_arg0_MEMBERS };
+#define T_fn_80326B60_arg0_MEMBERS \
+    u8 p0[0x10]; \
+    void *f10;
+struct T_fn_80326B60_arg0 { T_fn_80326B60_arg0_MEMBERS };
+#define T_fn_80326BB0_arg0_MEMBERS \
+    u8 p0[0x10]; \
+    void *f10;
+struct T_fn_80326BB0_arg0 { T_fn_80326BB0_arg0_MEMBERS };
+#define T_fn_80326BE0_arg0_MEMBERS \
+    u8 p0[0x10]; \
+    void *f10;
+struct T_fn_80326BE0_arg0 { T_fn_80326BE0_arg0_MEMBERS };
+#define T_fn_80326C00_arg0_MEMBERS \
+    u8 p0[0x10]; \
+    void *f10;
+struct T_fn_80326C00_arg0 { T_fn_80326C00_arg0_MEMBERS };
+#define T_fn_80326C20_arg0_MEMBERS \
+    u8 p0[0x10]; \
+    void *f10;
+struct T_fn_80326C20_arg0 { T_fn_80326C20_arg0_MEMBERS };
+#define T_fn_80326CB0_arg0_MEMBERS \
+    u8 p0[0x10]; \
+    struct T_fn_80326CB0_arg0_f10 *f10;
+struct T_fn_80326CB0_arg0 { T_fn_80326CB0_arg0_MEMBERS };
+#define T_fn_80326CB0_arg0_f10_MEMBERS \
+    u8 p0[0x14]; \
+    void *f14;
+struct T_fn_80326CB0_arg0_f10 { T_fn_80326CB0_arg0_f10_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_80326B30_arg0_2 T_fn_80326B30_arg0_2;
+typedef struct T_fn_80326B60_arg0_2 T_fn_80326B60_arg0_2;
+typedef struct T_fn_80326BB0_arg0_2 T_fn_80326BB0_arg0_2;
+typedef struct T_fn_80326BE0_arg0_2 T_fn_80326BE0_arg0_2;
+typedef struct T_fn_80326C00_arg0_2 T_fn_80326C00_arg0_2;
+typedef struct T_fn_80326C20_arg0_2 T_fn_80326C20_arg0_2;
+#define T_fn_80326B30_arg0_2_MEMBERS \
+    u8 p0[0x10]; \
+    void *f10;
+struct T_fn_80326B30_arg0_2 { T_fn_80326B30_arg0_2_MEMBERS };
+#define T_fn_80326B60_arg0_2_MEMBERS \
+    u8 p0[0x10]; \
+    void *f10;
+struct T_fn_80326B60_arg0_2 { T_fn_80326B60_arg0_2_MEMBERS };
+#define T_fn_80326BB0_arg0_2_MEMBERS \
+    u8 p0[0x10]; \
+    void *f10;
+struct T_fn_80326BB0_arg0_2 { T_fn_80326BB0_arg0_2_MEMBERS };
+#define T_fn_80326BE0_arg0_2_MEMBERS \
+    u8 p0[0x10]; \
+    void *f10;
+struct T_fn_80326BE0_arg0_2 { T_fn_80326BE0_arg0_2_MEMBERS };
+#define T_fn_80326C00_arg0_2_MEMBERS \
+    u8 p0[0x10]; \
+    void *f10;
+struct T_fn_80326C00_arg0_2 { T_fn_80326C00_arg0_2_MEMBERS };
+#define T_fn_80326C20_arg0_2_MEMBERS \
+    u8 p0[0x10]; \
+    void *f10;
+struct T_fn_80326C20_arg0_2 { T_fn_80326C20_arg0_2_MEMBERS };
 
 typedef struct LayoutGroupNode8032 { struct LayoutGroupNode8032 *next, *prev; } LayoutGroupNode8032;
 typedef struct LayoutGroupHead8032 { u32 count; LayoutGroupNode8032 node; } LayoutGroupHead8032;
@@ -94,7 +171,7 @@ static inline void SetTree80326(void *obj, s32 value, Type80326 *wanted = lbl_80
  found = 0;
 done:
  void *cast = found ? obj : 0;
- if (cast) M2C_FIELD(cast, s32 *, 0xF4) = value;
+ if (cast) ((T_SetTree80326_cast *)cast)->fF4 = value;
 }
 #pragma cplusplus reset
 int fn_803311B0();
@@ -200,7 +277,7 @@ extern "C" void fn_803263C0(void *arg0,s32 arg1) {
  SetTree80326(self,value,wanted);
  end1=self+0x14;
  wanted2=lbl_804E73D0;
- for(a=ListIter8032(M2C_FIELD(self,void**,0x14));a!=ListIter8032(end1);a++) {
+ for(a=ListIter8032(((T_fn_80326CB0_arg0_f10 *)self)->f14);a!=ListIter8032(end1);a++) {
  obj=(u8*)a.node-4;
  SetTree80326(obj,value,wanted2);
  end2=obj+0x14;
@@ -311,7 +388,7 @@ s32 fn_803266D0(Obj80423E90 *arg0, void * __restrict arg1, s32 arg2) {
  n->next=0;n->prev=0;h->count=0;
  h->node.next=n;h->node.prev=n;
  }}else p=0;
- M2C_FIELD(arg0,void**,0x14)=p;
+ arg0->f14= (s32)(p);
  }else if((void *)arg0->f14&&depth==1){
  void *allocated;
  node=arg0->f10;allocated=(void*)MEMAllocFromAllocator(lbl_804E73B8[0],44);
@@ -354,7 +431,7 @@ extern "C" void *fn_803269E0(s32 arg0, void *arg1, s32 arg2) {
 extern "C" void fn_80326B30(void *arg0, s32 arg1) {
     VObj80326 *child;
 
-    child = M2C_FIELD(arg0, VObj80326 **, 0x10);
+    child = ((VObj80326 *)((Obj80423E90 *)arg0)->f10);
     if (child != NULL) {
         child->s15(arg1, 1);
     }
@@ -363,7 +440,7 @@ extern "C" void fn_80326B30(void *arg0, s32 arg1) {
 extern "C" void fn_80326B60(void *arg0, s32 arg1) {
     VObj80326 *child;
 
-    child = M2C_FIELD(arg0, VObj80326 **, 0x10);
+    child = ((VObj80326 *)((Obj80423E90 *)arg0)->f10);
     if (child != NULL) {
         child->s16(arg1, 1);
     }
@@ -376,7 +453,7 @@ extern "C" void fn_80326B90(VObj80326 *arg0) {
 extern "C" void fn_80326BB0(void *arg0, s32 arg1, s32 arg2) {
     VObj80326 *child;
 
-    child = M2C_FIELD(arg0, VObj80326 **, 0x10);
+    child = ((VObj80326 *)((Obj80423E90 *)arg0)->f10);
     if (child != NULL) {
         child->s20(arg1, arg2, 1);
     }
@@ -385,7 +462,7 @@ extern "C" void fn_80326BB0(void *arg0, s32 arg1, s32 arg2) {
 extern "C" void fn_80326BE0(void *arg0) {
     VObj80326 *child;
 
-    child = M2C_FIELD(arg0, VObj80326 **, 0x10);
+    child = ((VObj80326 *)((Obj80423E90 *)arg0)->f10);
     if (child != NULL) {
         child->s2();
     }
@@ -394,7 +471,7 @@ extern "C" void fn_80326BE0(void *arg0) {
 extern "C" void fn_80326C00(void *arg0) {
     VObj80326 *child;
 
-    child = M2C_FIELD(arg0, VObj80326 **, 0x10);
+    child = ((VObj80326 *)((Obj80423E90 *)arg0)->f10);
     if (child != NULL) {
         child->s3();
     }
@@ -403,7 +480,7 @@ extern "C" void fn_80326C00(void *arg0) {
 extern "C" void fn_80326C20(void *arg0) {
     VObj80326 *child;
 
-    child = M2C_FIELD(arg0, VObj80326 **, 0x10);
+    child = ((VObj80326 *)((Obj80423E90 *)arg0)->f10);
     if (child != NULL) {
         child->s5();
     }
@@ -451,11 +528,11 @@ extern "C" void fn_80326C40(Obj80423E90 *arg0, const void *arg1) {
 }
 
 #pragma global_optimizer off
-extern "C" void fn_80326CB0(void *arg0, s32 arg1) {
+extern "C" void fn_80326CB0(T_fn_80326CB0_arg0 *arg0, s32 arg1) {
  s32 value=arg1;
  u8 *a, *b, *c;
  u8 *end1, *end2, *end3;
- u8 *obj = M2C_FIELD(arg0, u8 **, 0x10);
+ u8 *obj = ((u8 *)arg0->f10);
  Type80326 *wanted=lbl_804E73D0;
  SetTree80326(obj,value,wanted);
  end1=obj+0x14;
@@ -498,7 +575,6 @@ extern "C" void *fn_80326E60(u32 tag, void *dataPtr, const ResBlockSet80326 &res
     }
 }
 
-void fn_8032A530(u8 *arg0, u8 *arg1);
 
 /* nw4hbm::lyt::Layout's data (lyt_layout.cpp): literals, vtable + run-time type information, Layout::mspAllocator */
 #pragma cplusplus off

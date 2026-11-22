@@ -17,6 +17,23 @@ typedef struct S80326230 { S80326230_MEMBERS } S80326230;
     u8 p18[0x10]; \
     u8 f28;
 typedef struct Obj80423E68 { Obj80423E68_MEMBERS } Obj80423E68;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_SetTree80326_cast T_SetTree80326_cast;
+typedef struct T_fn_80326070_arg1 T_fn_80326070_arg1;
+typedef struct T_fn_80326070_insert T_fn_80326070_insert;
+#define T_SetTree80326_cast_MEMBERS \
+    u8 p0[0xF4]; \
+    s32 fF4;
+struct T_SetTree80326_cast { T_SetTree80326_cast_MEMBERS };
+#define T_fn_80326070_arg1_MEMBERS \
+    u8 p0[0x18]; \
+    u16 f18;
+struct T_fn_80326070_arg1 { T_fn_80326070_arg1_MEMBERS };
+#define T_fn_80326070_insert_MEMBERS \
+    s32 f0; \
+    s32 f4; \
+    void *f8;
+struct T_fn_80326070_insert { T_fn_80326070_insert_MEMBERS };
 
 extern void *lbl_80423E88[2];
 
@@ -28,27 +45,6 @@ void *lbl_80423E88[2] = { &lbl_80423E74, 0 };
 
 s32 MEMAllocFromAllocator(s32,s32);
 
-#pragma cplusplus on
-struct Type80326 { Type80326 *parent; u32 info; };
-extern Type80326 lbl_804E73D0[];
-struct Tree80326 {
- virtual void s0();
- virtual Type80326 *type();
-};
-
-static inline void SetTree80326(void *obj, s32 value, Type80326 *wanted = lbl_804E73D0) {
- Type80326 *type = ((Tree80326 *)obj)->type();
- int found;
- while (type) {
-  if (type == wanted) { found = 1; goto done; }
-  type = type->parent;
- }
- found = 0;
-done:
- void *cast = found ? obj : 0;
- if (cast) M2C_FIELD(cast, s32 *, 0xF4) = value;
-}
-#pragma cplusplus reset
 int fn_803311B0();
 #pragma cplusplus on
 
@@ -93,12 +89,12 @@ struct DtorObj8032 {
     virtual ~DtorObj8032();
 };
 
-extern "C" void *memcpy(void *, const void *, unsigned long);
 #pragma cplusplus off
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
+void *memcpy(void *, const void *, unsigned long);
 
-void *fn_80326070(Obj80423E68 *arg0, void *arg1, void *arg2) {
+void *fn_80326070(Obj80423E68 *arg0, T_fn_80326070_arg1 *arg1, void *arg2) {
 s32 MEMAllocFromAllocator(s32,s32);
 int fn_803311B0();
 extern void *lbl_80423E68[];
@@ -108,7 +104,7 @@ s32 offset;
 u8 *entries;
 s32 i;
 void *value;
-void *node;
+T_fn_80326070_insert *node;
 void *insert;
 arg0->f4=0;
 arg0->f0=lbl_80423E68;
@@ -119,14 +115,14 @@ arg0->f14=(u8*)arg0+0x10;
 arg0->f28=0;
 memcpy((u8*)arg0+0x18,(u8*)arg1+8,0x10);
 entries=(u8*)arg1+0x1C;
-for(i=0,offset=0;i<M2C_FIELD(arg1,u16*,0x18);offset+=0x10,i++) {
+for(i=0,offset=0;i<arg1->f18;offset+=0x10,i++) {
 value=Lookup80326(arg2,(s32)(entries+offset));
 if((s32)value!=0) {
 node=(void*)MEMAllocFromAllocator(lbl_804E73B8[0],0xC);
 if((s32)node!=0) {
 insert=node;
-if((s32)node!=0) { M2C_FIELD(node,s32*,0)=0; M2C_FIELD(node,s32*,4)=0; }
-M2C_FIELD(node,void**,8)=value;
+if((s32)node!=0) { node->f0=0; node->f4=0; }
+node->f8=value;
 list=(u8*)arg0+0xC;
 end=(u8*)arg0+0x10;
 fn_803311B0(list,&end,insert);

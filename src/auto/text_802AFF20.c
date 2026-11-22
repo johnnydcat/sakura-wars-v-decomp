@@ -18,6 +18,7 @@ typedef struct S_GetPriority_802AFF20 { S_GetPriority_802AFF20_MEMBERS } S_GetPr
     s32 f22C; \
     u8 f230;
 typedef struct Obj80415EF8 { Obj80415EF8_MEMBERS } Obj80415EF8;
+#include "cls/S8029CEC0.h"
 
 #pragma cplusplus on
 struct VObj {
@@ -94,7 +95,7 @@ extern "C" void fn_802B0070(VObj *arg0) {
     temp_r30 = ((Obj80415EF8 *)arg0)->f22C;
     temp_r31 = temp_r30 + 0x10;
     OSLockMutex(temp_r31);
-    if (M2C_FIELD(temp_r30, s32 *, 4) == 0) {
+    if (((S8029CEC0 *)temp_r30)->f4 == 0) {
         OSUnlockMutex(temp_r31);
         return;
     }

@@ -33,6 +33,59 @@ typedef struct S8031AA20 { S8031AA20_MEMBERS } S8031AA20;
     u8 p1ED[0x3]; \
     void *f1F0;
 typedef struct Obj80422B90 { Obj80422B90_MEMBERS } Obj80422B90;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_8031A2A0_state T_fn_8031A2A0_state;
+typedef struct T_fn_8031AA20_ch T_fn_8031AA20_ch;
+typedef struct T_fn_8031AAB0_ch T_fn_8031AAB0_ch;
+typedef struct T_fn_8031AB70_p T_fn_8031AB70_p;
+#define T_fn_8031A2A0_state_MEMBERS \
+    u8 p0[0x50]; \
+    void *f50; \
+    u32 f54; \
+    s32 f58; \
+    u8 f5C; \
+    s8 f5D; \
+    u8 f5E; \
+    u8 p5F[0x3]; \
+    u8 f62;
+struct T_fn_8031A2A0_state { T_fn_8031A2A0_state_MEMBERS };
+#define T_fn_8031AA20_ch_MEMBERS \
+    u8 p0[0x30]; \
+    s32 f30; \
+    s32 f34; \
+    s32 f38; \
+    s32 f3C; \
+    s32 f40; \
+    s32 f44; \
+    s32 f48; \
+    s32 f4C; \
+    u8 p50[0xC]; \
+    u8 f5C; \
+    u8 p5D[0x5]; \
+    u8 f62;
+struct T_fn_8031AA20_ch { T_fn_8031AA20_ch_MEMBERS };
+#define T_fn_8031AAB0_ch_MEMBERS \
+    u8 p0[0x50]; \
+    s32 f50; \
+    s32 f54; \
+    s32 f58; \
+    u8 p5C[0x1]; \
+    s8 f5D; \
+    u8 f5E;
+struct T_fn_8031AAB0_ch { T_fn_8031AAB0_ch_MEMBERS };
+#define T_fn_8031AB70_p_MEMBERS \
+    u8 p0[0x50]; \
+    s32 f50; \
+    u8 p54[0x4]; \
+    s32 f58;
+struct T_fn_8031AB70_p { T_fn_8031AB70_p_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_8031A2A0_state_2 T_fn_8031A2A0_state_2;
+#define T_fn_8031A2A0_state_2_MEMBERS \
+    u8 p0[0x50]; \
+    u8 *f50; \
+    s32 f54;
+struct T_fn_8031A2A0_state_2 { T_fn_8031A2A0_state_2_MEMBERS };
 
 extern u8 lbl_80422AD8[];
 extern u8 lbl_80422920[];
@@ -45,29 +98,6 @@ void *lbl_804E7348[2]; /* homebutton::RemoteSpk::spInstance */
 void *lbl_80422B90[0x3] = { (void *)((u8 *)lbl_80422BB8), (void *)0x00000000, (void *)fn_8031A600 };
 char lbl_80422B9C[] = "homebutton::RemoteSpk";
 void *lbl_80422BB8[0x2] = { (void *)&lbl_80422B9C, (void *)0x00000000 };
-
-#pragma cplusplus on
-#include "cpp/Obj80422AD8.hpp"
-
-extern "C" {
-
-static inline void HBMConstructNode(void *node) {
-extern s32 lbl_804E71A8[];
-((Obj80422920 *)node)->f0=lbl_80422AD8;
-((Obj80422920 *)node)->f18=0;
-((Obj80422920 *)node)->f1C=0;
-((Obj80422920 *)node)->f20=lbl_804E71A8[0];
-((Obj80422920 *)node)->f24=0;
-((Obj80422920 *)node)->f28=0;
-((Obj80422AD8V*)node)->m80318420();
-((Obj80422920 *)node)->f0=lbl_80422920;
-((Obj80422920 *)node)->f2C=0;
-}
-
-static inline void HBMDecrementNodeCount(void) { extern s32 lbl_804E71A8[]; lbl_804E71A8[0]--; }
-}
-
-#pragma cplusplus reset
 
 s32 ARCGetStartAddrInMem(void *arg0);
 s32 ARCGetLength(void *arg0);
@@ -83,25 +113,25 @@ void fn_8031A2A0(void){
  state=lbl_804E7348[0];
  if(state){
  for(channel=0;channel<4;channel++,state+=0x68){
- if(M2C_FIELD(state,void**,0x50) && fn_802C3C40(channel)){
+ if(((T_fn_8031A2A0_state *)state)->f50 && fn_802C3C40(channel)){
  level=OSDisableInterrupts();
  if(fn_802C5460(channel)){
- dst=pcm;volume=M2C_FIELD(state,s8*,0x5D);
- samples=M2C_FIELD(state,u32*,0x54)>>1;
- src=M2C_FIELD(state,s16**,0x50);
+ dst=pcm;volume=((T_fn_8031A2A0_state *)state)->f5D;
+ samples=((T_fn_8031A2A0_state *)state)->f54>>1;
+ src=((T_fn_8031A2A0_state *)state)->f50;
  count=samples>40?40:samples;
  for(i=0;i<count;i++)*dst++=(*src++*volume)/10;
  if(samples<=40){count=40-samples;for(i=0;i<count;i++)*dst++=0;}
- fn_802BF754(state+0x30,M2C_FIELD(state,u8*,0x5C)==0,pcm,40,encoded);
+ fn_802BF754(state+0x30,((T_fn_8031A2A0_state *)state)->f5C==0,pcm,40,encoded);
  fn_802C54F0(channel,encoded,20);
- M2C_FIELD(state,u8*,0x5C)=0;M2C_FIELD(state,u8*,0x5E)=0;
- M2C_FIELD(state,u8**,0x50)+=0x50;
- if((M2C_FIELD(state,s32*,0x54)-=0x50)<=0){
- M2C_FIELD(state,s32*,0x58)=-1;M2C_FIELD(state,void**,0x50)=NULL;
+ ((T_fn_8031A2A0_state *)state)->f5C=0;((T_fn_8031A2A0_state *)state)->f5E=0;
+ ((T_fn_8031A2A0_state_2 *)state)->f50+=0x50;
+ if((((T_fn_8031A2A0_state_2 *)state)->f54-=0x50)<=0){
+ ((T_fn_8031A2A0_state *)state)->f58=-1;((T_fn_8031A2A0_state *)state)->f50=NULL;
  }
  }else{
- M2C_FIELD(state,u8*,0x5E)++;
- if((s8)M2C_FIELD(state,u8*,0x5E)>60)M2C_FIELD(state,void**,0x50)=NULL;
+ ((T_fn_8031A2A0_state *)state)->f5E++;
+ if((s8)((T_fn_8031A2A0_state *)state)->f5E>60)((T_fn_8031A2A0_state *)state)->f50=NULL;
  }
  OSRestoreInterrupts(level);
  }
@@ -139,10 +169,10 @@ void *fn_8031A540(void *arg0, s32 arg1) {
     p = arg0;
     for (i = 0; i < 4; i++) {
         OSCreateAlarm(p);
-        M2C_FIELD(p, s32 *, 0x50) = 0;
-        M2C_FIELD(p, s32 *, 0x58) = -1;
-        M2C_FIELD(p, u8 *, 0x5C) = 1;
-        M2C_FIELD(p, u8 *, 0x62) = 1;
+        ((T_fn_8031A2A0_state *)p)->f50 = 0;
+        ((T_fn_8031A2A0_state *)p)->f58 = -1;
+        ((T_fn_8031A2A0_state *)p)->f5C = 1;
+        ((T_fn_8031A2A0_state *)p)->f62 = 1;
         p += 0x68;
     }
     return arg0;
@@ -289,16 +319,16 @@ void fn_8031AA20(S8031AA20 *arg0, s32 arg1) {
     if (arg0->f1EC != 0) {
         fn_802C3C90(arg1, 1, (M2C_UNK) fn_8031A820);
         ch = (u8 *) arg0 + arg1 * 0x68;
-        M2C_FIELD(ch, s32 *, 0x30) = 0;
-        M2C_FIELD(ch, s32 *, 0x34) = 0;
-        M2C_FIELD(ch, s32 *, 0x38) = 0;
-        M2C_FIELD(ch, s32 *, 0x3C) = 0;
-        M2C_FIELD(ch, s32 *, 0x40) = 0;
-        M2C_FIELD(ch, s32 *, 0x44) = 0;
-        M2C_FIELD(ch, s32 *, 0x48) = 0;
-        M2C_FIELD(ch, s32 *, 0x4C) = 0;
-        M2C_FIELD(ch, u8 *, 0x5C) = 1;
-        M2C_FIELD(ch, u8 *, 0x62) = 0;
+        ((T_fn_8031AA20_ch *)ch)->f30 = 0;
+        ((T_fn_8031AA20_ch *)ch)->f34 = 0;
+        ((T_fn_8031AA20_ch *)ch)->f38 = 0;
+        ((T_fn_8031AA20_ch *)ch)->f3C = 0;
+        ((T_fn_8031AA20_ch *)ch)->f40 = 0;
+        ((T_fn_8031AA20_ch *)ch)->f44 = 0;
+        ((T_fn_8031AA20_ch *)ch)->f48 = 0;
+        ((T_fn_8031AA20_ch *)ch)->f4C = 0;
+        ((T_fn_8031AA20_ch *)ch)->f5C = 1;
+        ((T_fn_8031AA20_ch *)ch)->f62 = 0;
     }
 }
 
@@ -315,11 +345,11 @@ void fn_8031AAB0(S8031AA20 *arg0, s32 arg1, s32 arg2, s8 arg3) {
         len = ARCGetLength(sp8);
         ARCClose(sp8);
         ch = (u8 *) arg0 + arg1 * 0x68;
-        M2C_FIELD(ch, u8 *, 0x5E) = 0;
-        M2C_FIELD(ch, s32 *, 0x58) = arg2;
-        M2C_FIELD(ch, s32 *, 0x54) = len;
-        M2C_FIELD(ch, s8 *, 0x5D) = arg3;
-        M2C_FIELD(ch, s32 *, 0x50) = addr;
+        ((T_fn_8031AAB0_ch *)ch)->f5E = 0;
+        ((T_fn_8031AAB0_ch *)ch)->f58 = arg2;
+        ((T_fn_8031AAB0_ch *)ch)->f54 = len;
+        ((T_fn_8031AAB0_ch *)ch)->f5D = arg3;
+        ((T_fn_8031AAB0_ch *)ch)->f50 = addr;
     }
 }
 
@@ -330,7 +360,7 @@ s32 fn_8031AB50(s32 arg0, s32 arg1) {
 int fn_8031AB70(s32 arg0, s32 arg1, s32 arg2) {
     s32 p = arg0 + arg1 * 0x68;
 
-    if (M2C_FIELD(p, s32 *, 0x50) != 0 && arg2 == M2C_FIELD(p, s32 *, 0x58)) {
+    if (((T_fn_8031AB70_p *)p)->f50 != 0 && arg2 == ((T_fn_8031AB70_p *)p)->f58) {
         return 1;
     }
     return 0;

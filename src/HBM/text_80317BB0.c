@@ -25,28 +25,6 @@ extern void *lbl_80422AD8[24];
 
 extern s32 lbl_804E71A8;
 
-#pragma cplusplus on
-#include "cpp/Obj80422AD8.hpp"
-
-extern "C" {
-
-static inline void HBMConstructNode(void *node) {
-((Obj80422920 *)node)->f0=(u8 *)lbl_80422AD8;
-((Obj80422920 *)node)->f18=0;
-((Obj80422920 *)node)->f1C=0;
-((Obj80422920 *)node)->f20=lbl_804E71A8;
-((Obj80422920 *)node)->f24=0;
-((Obj80422920 *)node)->f28=0;
-((Obj80422AD8V*)node)->m80318420();
-((Obj80422920 *)node)->f0=(u8 *)lbl_80422920;
-((Obj80422920 *)node)->f2C=0;
-}
-
-static inline void HBMDecrementNodeCount(void) { lbl_804E71A8--; }
-}
-
-#pragma cplusplus reset
-
 void fn_80317BB0(S80317BB0 *arg0, s32 arg1, void *arg2, f32 farg0, f32 farg1, f32 farg2) {
     f32 v;
 

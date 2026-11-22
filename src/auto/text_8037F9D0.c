@@ -215,12 +215,86 @@ typedef struct S8038068C { S8038068C_MEMBERS } S8038068C;
     u32 f47C; \
     s32 f480; \
     s32 f484; \
-    s32 f488; \
+    struct T_fn_8037FF10_node *f488; \
     u8 p48C[0x61]; \
     s8 f4ED; \
     u8 p4EE[0x2BC2]; \
     s32 f30B0;
 typedef struct Obj80439680 { Obj80439680_MEMBERS } Obj80439680;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_CopyPadSample_dst T_CopyPadSample_dst;
+typedef struct T_CopyPadSample_src T_CopyPadSample_src;
+typedef struct T_SnapshotPadSample_dst T_SnapshotPadSample_dst;
+typedef struct T_SnapshotPadSample_src T_SnapshotPadSample_src;
+typedef struct T_ResetSnapshotPadSample_dst T_ResetSnapshotPadSample_dst;
+typedef struct T_ResetSnapshotPadSample_src T_ResetSnapshotPadSample_src;
+typedef struct T_fn_8037FE2C_arg0 T_fn_8037FE2C_arg0;
+typedef struct T_fn_8037FF10_node T_fn_8037FF10_node;
+typedef struct T_fn_8037F9D8_temp_r3 T_fn_8037F9D8_temp_r3;
+#define T_CopyPadSample_dst_MEMBERS \
+    u8 unused;
+struct T_CopyPadSample_dst { T_CopyPadSample_dst_MEMBERS };
+#define T_CopyPadSample_src_MEMBERS \
+    u8 unused;
+struct T_CopyPadSample_src { T_CopyPadSample_src_MEMBERS };
+#define T_SnapshotPadSample_dst_MEMBERS \
+    u8 unused;
+struct T_SnapshotPadSample_dst { T_SnapshotPadSample_dst_MEMBERS };
+#define T_SnapshotPadSample_src_MEMBERS \
+    u8 unused;
+struct T_SnapshotPadSample_src { T_SnapshotPadSample_src_MEMBERS };
+#define T_ResetSnapshotPadSample_dst_MEMBERS \
+    u8 unused;
+struct T_ResetSnapshotPadSample_dst { T_ResetSnapshotPadSample_dst_MEMBERS };
+#define T_ResetSnapshotPadSample_src_MEMBERS \
+    u8 unused;
+struct T_ResetSnapshotPadSample_src { T_ResetSnapshotPadSample_src_MEMBERS };
+#define T_fn_8037FE2C_arg0_MEMBERS \
+    u8 p0[0x1A]; \
+    u8 f1A; \
+    u8 p1B[0x461]; \
+    u32 f47C;
+struct T_fn_8037FE2C_arg0 { T_fn_8037FE2C_arg0_MEMBERS };
+#define T_fn_8037FF10_node_MEMBERS \
+    u8 p0[0x18]; \
+    struct T_fn_8037FF10_node *f18;
+struct T_fn_8037FF10_node { T_fn_8037FF10_node_MEMBERS };
+#define T_fn_8037F9D8_temp_r3_MEMBERS \
+    u8 p0[0x18]; \
+    u8 f18;
+struct T_fn_8037F9D8_temp_r3 { T_fn_8037F9D8_temp_r3_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_CopyPadSample_dst_2 T_CopyPadSample_dst_2;
+typedef struct T_CopyPadSample_src_2 T_CopyPadSample_src_2;
+typedef struct T_SnapshotPadSample_dst_2 T_SnapshotPadSample_dst_2;
+typedef struct T_SnapshotPadSample_src_2 T_SnapshotPadSample_src_2;
+typedef struct T_ResetSnapshotPadSample_dst_2 T_ResetSnapshotPadSample_dst_2;
+typedef struct T_ResetSnapshotPadSample_src_2 T_ResetSnapshotPadSample_src_2;
+typedef struct T_fn_8037FE2C_arg0_2 T_fn_8037FE2C_arg0_2;
+#define T_CopyPadSample_dst_2_MEMBERS \
+    u8 unused;
+struct T_CopyPadSample_dst_2 { T_CopyPadSample_dst_2_MEMBERS };
+#define T_CopyPadSample_src_2_MEMBERS \
+    u8 unused;
+struct T_CopyPadSample_src_2 { T_CopyPadSample_src_2_MEMBERS };
+#define T_SnapshotPadSample_dst_2_MEMBERS \
+    u8 unused;
+struct T_SnapshotPadSample_dst_2 { T_SnapshotPadSample_dst_2_MEMBERS };
+#define T_SnapshotPadSample_src_2_MEMBERS \
+    u8 unused;
+struct T_SnapshotPadSample_src_2 { T_SnapshotPadSample_src_2_MEMBERS };
+#define T_ResetSnapshotPadSample_dst_2_MEMBERS \
+    u8 unused;
+struct T_ResetSnapshotPadSample_dst_2 { T_ResetSnapshotPadSample_dst_2_MEMBERS };
+#define T_ResetSnapshotPadSample_src_2_MEMBERS \
+    u8 unused;
+struct T_ResetSnapshotPadSample_src_2 { T_ResetSnapshotPadSample_src_2_MEMBERS };
+#define T_fn_8037FE2C_arg0_2_MEMBERS \
+    u8 p0[0x1A]; \
+    volatile u8 f1A; \
+    u8 p1B[0x461]; \
+    volatile u32 f47C;
+struct T_fn_8037FE2C_arg0_2 { T_fn_8037FE2C_arg0_2_MEMBERS };
 
 typedef struct { u32 words[20]; } PadExtension80;
 typedef struct { u32 x,y; } PadCopyPair;
@@ -397,9 +471,6 @@ extern void *lbl_80570A60;
 
 class LinkNode { public: u8 pad[16]; virtual void v0(); virtual s32 check(); };
 static inline s32 LinkNodeCheck(void *node) { return ((LinkNode*)node)->check(); }
-extern class StreamTarget;
-typedef s32 (StreamTarget::*StreamMethod)();
-class StreamTarget { public: u8 pad[0x3C]; StreamMethod method; };
 #pragma cplusplus reset
 
 typedef struct ChainOwner {
@@ -575,7 +646,7 @@ s32 fn_8037FD54(void *arg0) {
     ((Obj80439680 *)arg0)->f478 = 4;
     ((Obj80439680 *)arg0)->f488 = 0;
     for (i = 0; i < ((Obj80439680 *)arg0)->f478; i++) {
-        M2C_FIELD(entry, u8 *, 0x18) = i;
+        ((T_fn_8037F9D8_temp_r3 *)entry)->f18 = i;
         memset(buf, 0, 0xB00);
         entry += 0x118;
         buf += 0xB00;
@@ -598,13 +669,13 @@ void *fn_8037FE2C(void *arg0, s32 arg1) {
         ((Obj80439680 *)arg0)->f10 = lbl_80439680;
         entry = arg0;
         for (i = 0; i < ((Obj80439680 *)arg0)->f478; i++) {
-            if (M2C_FIELD(entry, u8 *, 0x1A) & 0x80) {
-                M2C_FIELD(entry, u8 *, 0x1A) = M2C_FIELD(entry, volatile u8 *, 0x1A) & 0x7F; /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
+            if (((T_fn_8037FE2C_arg0 *)entry)->f1A & 0x80) {
+                ((T_fn_8037FE2C_arg0 *)entry)->f1A = ((T_fn_8037FE2C_arg0_2 *)entry)->f1A & 0x7F; /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
             }
             entry += 0x118;
         }
-        if (M2C_FIELD(arg0, u32 *, 0x47C) & 0x80000000) {
-            ((Obj80439680 *)arg0)->f47C = M2C_FIELD(arg0, volatile u32 *, 0x47C) & 0x7FFFFFFF;
+        if (((T_fn_8037FE2C_arg0 *)arg0)->f47C & 0x80000000) {
+            ((Obj80439680 *)arg0)->f47C = ((T_fn_8037FE2C_arg0_2 *)arg0)->f47C & 0x7FFFFFFF;
         }
         fn_80215728((u8 *)arg0 + 0x18, fn_8038064C, 0x118, 4);
         if (arg0 != NULL) {
@@ -639,7 +710,7 @@ s32 fn_8037FF10(Obj80439680 *arg0) {
  s32 result,i;
  u32 all;
  u32 linked;
- void *node;
+ T_fn_8037FF10_node *node;
  s32 next,clear,slots;
  s32 status;
  switch(arg0->f480){
@@ -699,7 +770,7 @@ s32 fn_8037FF10(Obj80439680 *arg0) {
  node=((void *)arg0->f488);linked=1;
  while(node){
  result=LinkNodeCheck(node);
- linked=linked&&result;node=M2C_FIELD(node,void**,0x18);
+ linked=linked&&result;node=node->f18;
  }
  if(!linked)fn_80379EB8((u8 *)lbl_803DA708+0xBE);
  return all&&linked;

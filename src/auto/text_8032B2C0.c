@@ -1,6 +1,28 @@
 /* Functions from 0x8032B2C0 to 0x8032B814, found by decomp-toolkit. */
 #include "common.h"
 #include "cls/Obj80423F68.h"
+/* structs of this unit (struct conversion, hgen) */
+/* pointee structs (pointer analysis, s58) */
+typedef struct Obj80424174_f28 Obj80424174_f28;
+typedef struct T_fn_8032B2C0_arg1 T_fn_8032B2C0_arg1;
+typedef struct T_fn_8032B2C0_arg2 T_fn_8032B2C0_arg2;
+#define Obj80424174_f28_MEMBERS \
+    u8 p0[0x54]; \
+    u8 f54;
+struct Obj80424174_f28 { Obj80424174_f28_MEMBERS };
+#define T_fn_8032B2C0_arg1_MEMBERS \
+    u8 p0[0x4C]; \
+    u32 f4C; \
+    u32 f50; \
+    u32 f54; \
+    u32 f58; \
+    u16 f5C; \
+    u8 f5E;
+struct T_fn_8032B2C0_arg1 { T_fn_8032B2C0_arg1_MEMBERS };
+#define T_fn_8032B2C0_arg2_MEMBERS \
+    u8 p0[0x8]; \
+    void *f8;
+struct T_fn_8032B2C0_arg2 { T_fn_8032B2C0_arg2_MEMBERS };
 
 void fn_80328D20(void *, u8);
 void fn_80328FA0(void *, u32, s32);
@@ -76,7 +98,7 @@ extern "C" void fn_803253F0(void *, void *, u8);
 extern "C" void *MEMAllocFromAllocator(void *, int);
 extern "C" void *fn_803273A0(void *, void *, void *);
 extern "C" char fn_80327390[];
-extern "C" void *fn_8032B2C0(Obj8032B2C0 *arg0, void *arg1, void *arg2) {
+extern "C" void *fn_8032B2C0(Obj8032B2C0 *arg0, T_fn_8032B2C0_arg1 *arg1, T_fn_8032B2C0_arg2 *arg2) {
 u8 n;
 void *p;
 void *base;
@@ -86,17 +108,17 @@ fn_8032A2D0(arg0,arg1,arg2);
 fn_80215630(&arg0->colors,fn_80327390,fn_803250B0,4,4);
 fn_803251F0(&arg0->sub);
 n=8;
-if(M2C_FIELD(arg1,u8*,0x5E)<=8) n=M2C_FIELD(arg1,u8*,0x5E);
+if(arg1->f5E<=8) n=arg1->f5E;
 if(n) fn_80325260(&arg0->sub,n);
-((Obj80423FD0 *)arg0)->fD4=M2C_FIELD(arg1,u32*,0x4C);
-((Obj80423FD0 *)arg0)->fD8=M2C_FIELD(arg1,u32*,0x50);
-((Obj80423FD0 *)arg0)->fDC=M2C_FIELD(arg1,u32*,0x54);
-((Obj80423FD0 *)arg0)->fE0=M2C_FIELD(arg1,u32*,0x58);
+((Obj80423FD0 *)arg0)->fD4=arg1->f4C;
+((Obj80423FD0 *)arg0)->fD8=arg1->f50;
+((Obj80423FD0 *)arg0)->fDC=arg1->f54;
+((Obj80423FD0 *)arg0)->fE0=arg1->f58;
 if(n && ((Obj80423FD0 *)arg0)->fE4) fn_803253F0(&arg0->sub,(char*)arg1+0x60,n);
 p=MEMAllocFromAllocator(lbl_804E73B8[0],0x5C);
 if(p) {
-base=M2C_FIELD(arg2,void**,8);
-data=(char*)base+M2C_FIELD((char*)base+M2C_FIELD(arg1,u16*,0x5C)*4,u32*,12);
+base=arg2->f8;
+data=(char*)base+M2C_FIELD((char*)base+arg1->f5C*4,u32*,12);
 if(p) p=fn_803273A0(p,data,arg2);
 ((Obj80423FD0 *)arg0)->f28=p;
 }
@@ -109,7 +131,7 @@ extern "C" void *fn_8032B3F0(Obj80423FD0 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         child = ((Pooled8032B2C0*)arg0->f28);
         arg0->f0 = lbl_80423FD0;
-        if (child != NULL && M2C_FIELD(child, u8 *, 0x54) == 0) {
+        if (child != NULL && ((Obj80424174_f28 *)child)->f54 == 0) {
             child->~Pooled8032B2C0();
             MEMFreeToAllocator(lbl_804E73B8[0], arg0->f28);
             arg0->f28 = NULL;

@@ -27,6 +27,35 @@ typedef struct S80330500 { S80330500_MEMBERS } S80330500;
     u8 p2C[0x1C]; \
     void *f48;
 typedef struct S803306A0 { S803306A0_MEMBERS } S803306A0;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_803303B0_p T_fn_803303B0_p;
+typedef struct T_fn_80330A70_arg0 T_fn_80330A70_arg0;
+typedef struct T_fn_80330A80_arg0 T_fn_80330A80_arg0;
+typedef struct T_fn_803308E0_glyph T_fn_803308E0_glyph;
+#define T_fn_803303B0_p_MEMBERS \
+    u8 p0[0x20]; \
+    s32 f20;
+struct T_fn_803303B0_p { T_fn_803303B0_p_MEMBERS };
+#define T_fn_80330A70_arg0_MEMBERS \
+    u8 p0[0x2C]; \
+    f32 f2C;
+struct T_fn_80330A70_arg0 { T_fn_80330A70_arg0_MEMBERS };
+#define T_fn_80330A80_arg0_MEMBERS \
+    u8 p0[0x30]; \
+    f32 f30;
+struct T_fn_80330A80_arg0 { T_fn_80330A80_arg0_MEMBERS };
+#define T_fn_803308E0_glyph_MEMBERS \
+    u32 f0; \
+    u8 p4[0x1]; \
+    u8 f5; \
+    u8 p6[0x1]; \
+    u8 f7; \
+    s32 f8; \
+    u16 fC; \
+    u16 fE; \
+    u16 f10; \
+    u16 f12;
+struct T_fn_803308E0_glyph { T_fn_803308E0_glyph_MEMBERS };
 static inline f32 FSelect8032F1C4(register f32 value, register f32 ge_zero, register f32 lt_zero) {
     register f32 ret;
     asm {
@@ -121,12 +150,6 @@ struct VObj80331 {
     virtual void slot18(void *, s32);
     virtual s32 slot19();
     virtual void glyph(void *, s32);
-};
-struct CharIter;
-typedef u16 (CharIter::*CharReadFn)();
-struct CharIter {
-    s32 pos;
-    CharReadFn read;
 };
 
 #pragma cplusplus reset
@@ -319,13 +342,13 @@ u8 *p = arg0;
 u8 *c;
 u8 alpha;
 u8 a,b,d,e;
-M2C_FIELD(p,s32*,0x20)=arg1;
+((T_fn_803303B0_p *)p)->f20=arg1;
 p[8]=p[24]; p[9]=p[25]; p[10]=p[26]; p[11]=p[27];
 c = arg1 != 1 ? p+0x18 : p+0x1C;
 p[12]=c[0]; p[13]=c[1]; p[14]=c[2]; p[15]=c[3];
-c = M2C_FIELD(p,s32*,0x20)!=2 ? p+0x18 : p+0x1C;
+c = ((T_fn_803303B0_p *)p)->f20!=2 ? p+0x18 : p+0x1C;
 p[16]=c[0]; p[17]=c[1]; p[18]=c[2]; p[19]=c[3];
-c = M2C_FIELD(p,s32*,0x20)==0 ? p+0x18 : p+0x1C;
+c = ((T_fn_803303B0_p *)p)->f20==0 ? p+0x18 : p+0x1C;
 p[20]=c[0]; p[21]=c[1]; p[22]=c[2]; p[23]=c[3];
 
 p[11]=p[11]*p[0x42]/255;
@@ -438,12 +461,12 @@ void fn_80330A60(S8032FA00 *arg0, f32 farg0) {
     arg0->f30 = (f32) (arg0->f30 + farg0);
 }
 
-f32 fn_80330A70(void *arg0) {
-    return M2C_FIELD(arg0, f32 *, 0x2C);
+f32 fn_80330A70(T_fn_80330A70_arg0 *arg0) {
+    return arg0->f2C;
 }
 
-f32 fn_80330A80(void *arg0) {
-    return M2C_FIELD(arg0, f32 *, 0x30);
+f32 fn_80330A80(T_fn_80330A80_arg0 *arg0) {
+    return arg0->f30;
 }
 
 void fn_80330A90(S8032FA00 *arg0, void *arg1, f32 x, f32 y, f32 z) {
@@ -465,22 +488,22 @@ void fn_80330A90(S8032FA00 *arg0, void *arg1, f32 x, f32 y, f32 z) {
     s32 changed;
  u32 image;
 
-    w = M2C_FIELD(arg1, u8 *, 5);
-    h = M2C_FIELD(arg1, u8 *, 7);
-    us0 = (u32)(M2C_FIELD(arg1, u16 *, 0x10) << 15) / M2C_FIELD(arg1, u16 *, 0xC);
-    ut0 = (u32)(M2C_FIELD(arg1, u16 *, 0x12) << 15) / M2C_FIELD(arg1, u16 *, 0xE);
-    us1 = (u32)((M2C_FIELD(arg1, u16 *, 0x10) + w) << 15) / M2C_FIELD(arg1, u16 *, 0xC);
-    ut1 = (u32)((M2C_FIELD(arg1, u16 *, 0x12) + h) << 15) / M2C_FIELD(arg1, u16 *, 0xE);
+    w = ((T_fn_803308E0_glyph *)arg1)->f5;
+    h = ((T_fn_803308E0_glyph *)arg1)->f7;
+    us0 = (u32)(((T_fn_803308E0_glyph *)arg1)->f10 << 15) / ((T_fn_803308E0_glyph *)arg1)->fC;
+    ut0 = (u32)(((T_fn_803308E0_glyph *)arg1)->f12 << 15) / ((T_fn_803308E0_glyph *)arg1)->fE;
+    us1 = (u32)((((T_fn_803308E0_glyph *)arg1)->f10 + w) << 15) / ((T_fn_803308E0_glyph *)arg1)->fC;
+    ut1 = (u32)((((T_fn_803308E0_glyph *)arg1)->f12 + h) << 15) / ((T_fn_803308E0_glyph *)arg1)->fE;
     x2 = x + w * arg0->f24;
     y2 = y + h * arg0->f28;
     s0=us0;t0=ut0;s1=us1;t1=ut1;
     key.slot = 0;
-    image=M2C_FIELD(arg1, u32 *, 0); key.texture=image;
+    image=((T_fn_803308E0_glyph *)arg1)->f0; key.texture=image;
     key.filter.atSmall = arg0->f38;
     key.filter.atLarge = arg0->f3C;
     changed = (key.slot != lbl_804E73E8.a || key.texture != lbl_804E73E8.b || key.filter.atSmall != lbl_804E73E8.c || key.filter.atLarge != lbl_804E73E8.d);
     if (changed) {
-        fn_80314D70(texobj, image, M2C_FIELD(arg1,u16*,0xC), M2C_FIELD(arg1,u16*,0xE), M2C_FIELD(arg1, s32 *, 8), 0, 0, 0);
+        fn_80314D70(texobj, image, ((T_fn_803308E0_glyph *)arg1)->fC, ((T_fn_803308E0_glyph *)arg1)->fE, ((T_fn_803308E0_glyph *)arg1)->f8, 0, 0, 0);
         fn_80314FD0(texobj, arg0->f38, arg0->f3C, 0, 0, 0, 0.0f, 0.0f, 0.0f);
         GXLoadTexObj(texobj, 0);
         ((LoadingTex *)&lbl_804E73E8)->slot = key.slot;

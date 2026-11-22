@@ -7,9 +7,46 @@
     u8 p0[0x100]; \
     s32 f100;
 typedef struct S8029FA60 { S8029FA60_MEMBERS } S8029FA60;
-/* S802A0830: first parameter of fn_802A0830 */
-#define S802A0830_MEMBERS
-typedef struct S802A0830 { u8 unused; } S802A0830;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_8029FE20_arg2 T_fn_8029FE20_arg2;
+typedef struct T_fn_8029FEC0_address T_fn_8029FEC0_address;
+typedef struct T_fn_8029FEC0_address_f100 T_fn_8029FEC0_address_f100;
+typedef struct T_fn_8029FEC0_walk T_fn_8029FEC0_walk;
+typedef struct T_fn_802A00A0_track T_fn_802A00A0_track;
+typedef struct T_fn_802A0830_arg0 T_fn_802A0830_arg0;
+#define T_fn_8029FE20_arg2_MEMBERS \
+    u8 p0[0x24]; \
+    u8 f24;
+struct T_fn_8029FE20_arg2 { T_fn_8029FE20_arg2_MEMBERS };
+#define T_fn_8029FEC0_address_MEMBERS \
+    u8 p0[0x100]; \
+    struct T_fn_8029FEC0_address_f100 *f100;
+struct T_fn_8029FEC0_address { T_fn_8029FEC0_address_MEMBERS };
+#define T_fn_8029FEC0_address_f100_MEMBERS \
+    u8 p0[0x1C]; \
+    u32 f1C;
+struct T_fn_8029FEC0_address_f100 { T_fn_8029FEC0_address_f100_MEMBERS };
+#define T_fn_8029FEC0_walk_MEMBERS \
+    u8 p0[0x100]; \
+    void *f100;
+struct T_fn_8029FEC0_walk { T_fn_8029FEC0_walk_MEMBERS };
+#define T_fn_802A00A0_track_MEMBERS \
+    u8 unused;
+struct T_fn_802A00A0_track { T_fn_802A00A0_track_MEMBERS };
+#define T_fn_802A0830_arg0_MEMBERS \
+    u8 p0[0xF0]; \
+    void *fF0;
+struct T_fn_802A0830_arg0 { T_fn_802A0830_arg0_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_802A00A0_track_2 T_fn_802A00A0_track_2;
+typedef struct T_fn_802A0830_arg0_2 T_fn_802A0830_arg0_2;
+#define T_fn_802A00A0_track_2_MEMBERS \
+    u8 unused;
+struct T_fn_802A00A0_track_2 { T_fn_802A00A0_track_2_MEMBERS };
+#define T_fn_802A0830_arg0_2_MEMBERS \
+    u8 p0[0xF0]; \
+    void *fF0;
+struct T_fn_802A0830_arg0_2 { T_fn_802A0830_arg0_2_MEMBERS };
 
 extern s8 lbl_80570188;
 
@@ -26,27 +63,6 @@ M2C_UNK OSRestoreInterrupts(s32);
 M2C_UNK __register_global_object(void *,void *,void *);
 s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv();
 
-}
-static inline void InitRangeList(NotifyList *list) {
-list->count=0;
-void *head=&list->next;
-list->next=head;
-list->prev=head;
-}
-struct RangeInterruptGuard {
-s32 level;
-RangeInterruptGuard() { level=OSDisableInterrupts(); }
-~RangeInterruptGuard() { OSRestoreInterrupts(level); }
-};
-static inline NotifyList *GetRangeList(void) {
-RangeInterruptGuard guard;
-if(lbl_80570188==0){
-NotifyList *list=(NotifyList*)lbl_8048BF24;
-InitRangeList(list);
-__register_global_object(list,(void*)fn_8029B4C0,lbl_8048BF18);
-lbl_80570188=1;
-}
-return (NotifyList*)lbl_8048BF24;
 }
 
 struct FxHandler {
@@ -320,13 +336,13 @@ extern "C" s32 fn_8029F7C0(Obj80415C70 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 
     i = 0;
     do {
         OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
-        if (i > 15) p = NULL; else p = M2C_FIELD(walk, void **, 0x100);
+        if (i > 15) p = NULL; else p = ((Obj80415C70 *)walk)->f100;
         if (!p) {
             OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
         } else {
             Close__Q44nw4r3snd6detail8SeqTrackFv(p);
-            ((ChannelOwner *)arg0->fF4)->release(M2C_FIELD(walk, void **, 0x100));
-            M2C_FIELD(walk, void **, 0x100) = NULL;
+            ((ChannelOwner *)arg0->fF4)->release(((Obj80415C70 *)walk)->f100);
+            ((Obj80415C70 *)walk)->f100 = NULL;
             OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
         }
         ++i;
@@ -356,7 +372,7 @@ extern "C" s32 fn_8029F7C0(Obj80415C70 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 
             if (count > 15) {
                 OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
             } else {
-                M2C_FIELD(part, void **, 0x100) = channel;
+                ((Obj80415C70 *)part)->f100 = channel;
                 SetPlayerTrackNo__Q44nw4r3snd6detail8SeqTrackFi(channel, count);
                 OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
             }
@@ -433,12 +449,12 @@ extern "C" void fn_8029FB50(Obj80415C70 *arg0) {
  walk=arg0; i=0;
  do {
  OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
- if(i>15) p=NULL; else p=M2C_FIELD(walk,void**,0x100);
+ if(i>15) p=NULL; else p=((Obj80415C70 *)walk)->f100;
  if(!p) {OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);}
  else {
  Close__Q44nw4r3snd6detail8SeqTrackFv(p);
- ((ChannelOwner *)arg0->fF4)->release(M2C_FIELD(walk,void**,0x100));
- M2C_FIELD(walk,void**,0x100)=NULL;
+ ((ChannelOwner *)arg0->fF4)->release(((Obj80415C70 *)walk)->f100);
+ ((Obj80415C70 *)walk)->f100=NULL;
  OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
  }
  ++i; walk=(u8*)walk+4;
@@ -495,7 +511,7 @@ M2C_UNK fn_8029FE10(Obj80415C70 *arg0, s32 arg1, s32 arg2) {
     arg0->fFC = arg2;
 }
 
-void fn_8029FE20(Obj80415C70 *arg0, s32 arg1, void *arg2) {
+void fn_8029FE20(Obj80415C70 *arg0, s32 arg1, T_fn_8029FE20_arg2 *arg2) {
     s32 GetVariablePtr__Q44nw4r3snd6detail8SeqTrackFi(void *, s32);
     struct {
         void *a;
@@ -508,9 +524,9 @@ void fn_8029FE20(Obj80415C70 *arg0, s32 arg1, void *arg2) {
         s.a = (u8 *) arg0 + 0x140;
         s.b = lbl_8048C208;
         s.c = GetVariablePtr__Q44nw4r3snd6detail8SeqTrackFi(arg2, 0);
-        s.d = M2C_FIELD(arg2, u8 *, 0x24);
+        s.d = arg2->f24;
         M2C_FIELD(arg0, void (**)(s32, void *, s32), 0xF8)(arg1, &s, arg0->fFC);
-        M2C_FIELD(arg2, u8 *, 0x24) = s.d;
+        arg2->f24 = s.d;
     }
 }
 
@@ -533,8 +549,8 @@ extern "C" void fn_8029FEC0(s32 arg0, u32 arg1, u32 arg2) {
  if(((Obj80415C70 *)arg0)->fCC) {
  for(offset=0;offset<64;offset+=4) {
  s32 address=arg0+offset;
- void *entry=M2C_FIELD(address,void**,0x100);
- if(entry && arg1<=M2C_FIELD(entry,u32*,0x1C) && M2C_FIELD(entry,u32*,0x1C)<=arg2) {
+ void *entry=((T_fn_8029FEC0_address *)address)->f100;
+ if(entry && arg1<=((T_fn_8029FEC0_address_f100 *)entry)->f1C && ((T_fn_8029FEC0_address_f100 *)entry)->f1C<=arg2) {
  OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
  OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
  if(((Obj80415C70 *)arg0)->fCD!=0) {
@@ -550,12 +566,12 @@ extern "C" void fn_8029FEC0(s32 arg0, u32 arg1, u32 arg2) {
  walk=(void*)arg0; i=0;
  do {
  OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
- if(i>15) p=NULL; else p=M2C_FIELD(walk,void**,0x100);
+ if(i>15) p=NULL; else p=((T_fn_8029FEC0_walk *)walk)->f100;
  if(!p) {OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);}
  else {
  Close__Q44nw4r3snd6detail8SeqTrackFv(p);
- ((ChannelOwner *)((Obj80415C70 *)arg0)->fF4)->release(M2C_FIELD(walk,void**,0x100));
- M2C_FIELD(walk,void**,0x100)=NULL;
+ ((ChannelOwner *)((Obj80415C70 *)arg0)->fF4)->release(((T_fn_8029FEC0_walk *)walk)->f100);
+ ((T_fn_8029FEC0_walk *)walk)->f100=NULL;
  OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
  }
  ++i; walk=(u8*)walk+4;
@@ -702,12 +718,12 @@ extern "C" void fn_802A0320(Obj80415C70 *arg0, s32 arg1) {
    walk=arg0; i=0;
    do {
    OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
-   if(i>15) p=NULL; else p=M2C_FIELD(walk,void**,0x100);
+   if(i>15) p=NULL; else p=((Obj80415C70 *)walk)->f100;
    if(!p) {OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);}
    else {
    Close__Q44nw4r3snd6detail8SeqTrackFv(p);
-   ((ChannelOwner *)arg0->fF4)->release(M2C_FIELD(walk,void**,0x100));
-   M2C_FIELD(walk,void**,0x100)=NULL;
+   ((ChannelOwner *)arg0->fF4)->release(((Obj80415C70 *)walk)->f100);
+   ((Obj80415C70 *)walk)->f100=NULL;
    OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
    }
    ++i; walk=(u8*)walk+4;
@@ -765,12 +781,12 @@ arg0->fCC=0;
 walk=arg0;i=0;
 do{
 OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
-if(i>15)p=NULL;else p=M2C_FIELD(walk,void**,0x100);
+if(i>15)p=NULL;else p=((Obj80415C70 *)walk)->f100;
 if(!p)OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
 else{
 Close__Q44nw4r3snd6detail8SeqTrackFv(p);
-((ChannelOwner *)arg0->fF4)->release(M2C_FIELD(walk,void**,0x100));
-M2C_FIELD(walk,void**,0x100)=NULL;
+((ChannelOwner *)arg0->fF4)->release(((Obj80415C70 *)walk)->f100);
+((Obj80415C70 *)walk)->f100=NULL;
 OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
 }
 i++;walk=(u8*)walk+4;

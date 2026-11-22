@@ -63,6 +63,26 @@ typedef struct S8031BC70 { S8031BC70_MEMBERS } S8031BC70;
     u8 p258[0x64]; \
     void *f2BC;
 typedef struct S8031BD80 { S8031BD80_MEMBERS } S8031BD80;
+/* pointee structs (pointer analysis, s58) */
+typedef struct S8031BD80_f4 S8031BD80_f4;
+typedef struct T_fn_8031C140_ret T_fn_8031C140_ret;
+typedef struct T_fn_8031C140_ret_f4 T_fn_8031C140_ret_f4;
+#define S8031BD80_f4_MEMBERS \
+    u8 p0[0x20]; \
+    s32 f20;
+struct S8031BD80_f4 { S8031BD80_f4_MEMBERS };
+#define T_fn_8031C140_ret_MEMBERS \
+    u8 p0[0x4]; \
+    struct T_fn_8031C140_ret_f4 *f4; \
+    u8 p8[0x88]; \
+    u8 f90;
+struct T_fn_8031C140_ret { T_fn_8031C140_ret_MEMBERS };
+#define T_fn_8031C140_ret_f4_MEMBERS \
+    u8 p0[0x10]; \
+    s32 f10; \
+    u8 p14[0x28]; \
+    s32 f3C;
+struct T_fn_8031C140_ret_f4 { T_fn_8031C140_ret_f4_MEMBERS };
 /* HBMBase.cpp's data (the file continues in the NonMatching text_8031C150) */
 u8 lbl_804E7358[0x10];            /* the MEMAllocator */
 M2C_UNK lbl_804E7368[2];
@@ -100,28 +120,6 @@ typedef struct HBMAlarmStorage {
     u8 alarmsA[4][0x30];
     u8 alarmsB[4][0x30];
 } HBMAlarmStorage;
-
-#pragma cplusplus on
-
-extern "C" {
-
-static inline void HBMConstructNode(void *node) {
-extern s32 lbl_804E71A8[];
-((Obj80422920 *)node)->f0=lbl_80422AD8;
-((Obj80422920 *)node)->f18=0;
-((Obj80422920 *)node)->f1C=0;
-((Obj80422920 *)node)->f20=lbl_804E71A8[0];
-((Obj80422920 *)node)->f24=0;
-((Obj80422920 *)node)->f28=0;
-((Obj80422AD8V*)node)->m80318420();
-((Obj80422920 *)node)->f0=lbl_80422920;
-((Obj80422920 *)node)->f2C=0;
-}
-
-static inline void HBMDecrementNodeCount(void) { extern s32 lbl_804E71A8[]; lbl_804E71A8[0]--; }
-}
-
-#pragma cplusplus reset
 
 void fn_802C1A20(void);
 
@@ -226,16 +224,16 @@ void fn_8031B830(void) {
     M2C_UNK fn_8031C140(void);
     M2C_UNK fn_8031C0F0(void);
     M2C_UNK fn_80342100(s32);
-    void *obj;
+    T_fn_8031C140_ret_f4 *obj;
     s32 state;
 
-    obj = M2C_FIELD(fn_8031C140(), void **, 4);
+    obj = ((T_fn_8031C140_ret *)fn_8031C140())->f4;
     fn_8031C0F0();
-    if (M2C_FIELD(obj, s32 *, 0x3C) != 0) {
+    if (obj->f3C != 0) {
         state = 0;
     } else {
         state = 2;
-        if (M2C_FIELD(obj, s32 *, 0x10) != 0) {
+        if (obj->f10 != 0) {
             state = 1;
         }
     }
@@ -297,7 +295,7 @@ void fn_8031B9B0(void) {
 u8 fn_8031B9E0(void) {
     M2C_UNK fn_8031C140(void);
 
-    return M2C_FIELD(fn_8031C140(), u8 *, 0x90);
+    return ((T_fn_8031C140_ret *)fn_8031C140())->f90;
 }
 
 void fn_8031BA10(s32 arg0, s32 arg1, s32 arg2) {
@@ -429,7 +427,7 @@ M2C_UNK fn_8031BD80(S8031BD80 *arg0, s32 arg1) {
         fn_8031B700((s32) arg0->f24C);
         ((HBMRelease2 *) arg0->f238)->s0(-1);
         fn_8031B700((s32) arg0->f238);
-        if (M2C_FIELD(arg0->f4, s32 *, 0x20) == 0) {
+        if (((S8031BD80_f4 *)arg0->f4)->f20 == 0) {
             s32 offset, i;
             for (i = 0, offset = 0; i < 4; i++, offset += 4) {
                 ((HBMRelease2 *) M2C_FIELD((u8 *) arg0 + offset, void **, 0x23C))->s0(-1);
@@ -547,26 +545,4 @@ M2C_UNK fn_8031C140(void) {
 void fn_8031C150(void *arg0);
 
 Ret8031CBB0 fn_8031CBB0(s32 arg0p);
-
-#pragma cplusplus on
-extern "C" void fn_8031D5F0(void *arg0, s32 arg1);
-
-void fn_8031F500(void *arg0);
-
-#pragma pop
-
-M2C_UNK fn_80323C00(void *arg0);
-
-#pragma cplusplus on
-extern "C" void fn_80323C20(void *arg0, s32 arg1);
-
-extern "C" M2C_UNK OSCancelAlarm(void *);
-
-extern "C" void fn_80323E10(void *arg0);
-
-#pragma cplusplus reset
-
-M2C_UNK fn_80324000(void *arg0);
-
-void *MEMAllocFromAllocator(s32, s32);
 

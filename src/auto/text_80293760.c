@@ -22,7 +22,16 @@ typedef struct S80293AE0 { S80293AE0_MEMBERS } S80293AE0;
     s32 f48; \
     s32 f4C; \
     s32 f50; \
-    u8 p54[0xA0]; \
+    f32 f54; \
+    f32 f58; \
+    s32 f5C; \
+    s32 f60; \
+    u8 p64[0x20]; \
+    f32 f84; \
+    f32 f88; \
+    s32 f8C; \
+    s32 f90; \
+    u8 p94[0x60]; \
     s32 fF4; \
     s32 fF8; \
     s32 fFC;
@@ -46,6 +55,28 @@ typedef struct S80294130 { S80294130_MEMBERS } S80294130;
     s32 f24; \
     s32 f28;
 typedef struct S80294250 { S80294250_MEMBERS } S80294250;
+#include "cls/S802B18E0.h"
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_8048BDB0 T_lbl_8048BDB0;
+typedef struct T_fn_80294130_list T_fn_80294130_list;
+typedef struct T_fn_80294130_list_f4 T_fn_80294130_list_f4;
+#define T_lbl_8048BDB0_MEMBERS \
+    u8 p0[0x50]; \
+    s32 f50;
+struct T_lbl_8048BDB0 { T_lbl_8048BDB0_MEMBERS };
+#define T_fn_80294130_list_MEMBERS \
+    u8 p0[0x4]; \
+    struct T_fn_80294130_list_f4 *f4;
+struct T_fn_80294130_list { T_fn_80294130_list_MEMBERS };
+#define T_fn_80294130_list_f4_MEMBERS \
+    struct T_fn_80294130_list_f4 *f0;
+struct T_fn_80294130_list_f4 { T_fn_80294130_list_f4_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_8048BDB0_2 T_lbl_8048BDB0_2;
+#define T_lbl_8048BDB0_2_MEMBERS \
+    u8 p0[0x50]; \
+    volatile s32 f50;
+struct T_lbl_8048BDB0_2 { T_lbl_8048BDB0_2_MEMBERS };
 /* ---- data moved from dtk auto units (datagen.py) ---- */
 /* ===== .bss : 0x8048BAA0-0x8048BEB0 (auto/text_80293760.c) ===== */
 u8 lbl_8048BAA0[256] = {0};  /* 0x8048BAA0 size 0x100 */
@@ -78,21 +109,7 @@ inline void ListObj802945_mode(void *obj) { ((ListObj802945 *)obj)->v18(); }
 
 typedef struct { f32 start, end; s32 max, cur; } Fade80294480;
 
-inline void *operator new(unsigned long, void *p) { return p; }
-inline void *operator new[](unsigned long, void *p) { return p; }
-struct FadeInit80294480 {
-  Fade80294480 v;
-  FadeInit80294480() { v.start = 0.0f; v.end = 0.0f; v.max = 0; v.cur = 0; }
-};
 
-struct Big80293760 {
-  u8 pad0[0x54];
-  FadeInit80294480 fades1[3];
-  FadeInit80294480 fades2[3];
-  void init();
-};
-inline void Big80293760::init() { new (this) Big80293760; }
-inline void *operator new(unsigned long, Big80293760 &p) { return &p; }
 
 static inline f32 ClampFade80293C80(f32 v) {
 
@@ -299,17 +316,17 @@ for(i=0,p=arg0;i<3;i++,p+=16){
 changed=0;
 if(!FadeDone80293C80((Fade80294480 *)((u8 *)p+132))){AdvanceFade80293C80((Fade80294480 *)((u8 *)p+132));changed=1;}
 if(!FadeDone80293C80((Fade80294480 *)((u8 *)p+84))){AdvanceFade80293C80((Fade80294480 *)((u8 *)p+84));
-if(M2C_FIELD(p,s32*,0x60)>=M2C_FIELD(p,s32*,0x5C))fn_802945E0(arg0,i);
+if(((S80293C80 *)p)->f60>=((S80293C80 *)p)->f5C)fn_802945E0(arg0,i);
 changed=1;}
 if(changed){
 total=1.0f;
-max=M2C_FIELD(p,s32*,140);cur=M2C_FIELD(p,s32*,144);
-if(cur>=max)v=M2C_FIELD(p,f32*,136);
-else v=M2C_FIELD(p,f32*,132)+(f32)cur*(M2C_FIELD(p,f32*,136)-M2C_FIELD(p,f32*,132))/(f32)max;if(v>hi)v=hi;else if(v<lo)v=lo;
+max=((S80293C80 *)p)->f8C;cur=((S80293C80 *)p)->f90;
+if(cur>=max)v=((S80293C80 *)p)->f88;
+else v=((S80293C80 *)p)->f84+(f32)cur*(((S80293C80 *)p)->f88-((S80293C80 *)p)->f84)/(f32)max;if(v>hi)v=hi;else if(v<lo)v=lo;
 total*=v;
-max=M2C_FIELD(p,s32*,92);cur=M2C_FIELD(p,s32*,96);
-if(cur>=max)v=M2C_FIELD(p,f32*,88);
-else v=M2C_FIELD(p,f32*,84)+(f32)cur*(M2C_FIELD(p,f32*,88)-M2C_FIELD(p,f32*,84))/(f32)max;if(v>hi)v=hi;else if(v<lo)v=lo;
+max=((S80293C80 *)p)->f5C;cur=((S80293C80 *)p)->f60;
+if(cur>=max)v=((S80293C80 *)p)->f58;
+else v=((S80293C80 *)p)->f54+(f32)cur*(((S80293C80 *)p)->f58-((S80293C80 *)p)->f54)/(f32)max;if(v>hi)v=hi;else if(v<lo)v=lo;
 total*=v;
 volume=(s32)(scale*total);
 switch(i){case 0:fn_8035BEA0((u16)volume);break;case 1:fn_8035BEB0((u16)volume);break;case 2:fn_8035BEC0((u16)volume);break;}
@@ -367,8 +384,8 @@ switch(arg1){case 0: fn_8035BE40(0); break; case 1: fn_8035BE40(1); break; case 
 fn_802AF640(fn_802AF000(),0x10);
 list=(char *)arg0+0xB4;
 for(i=0;i<3;i++,list+=12){
-node=M2C_FIELD(list,void **,4); end=list+4;
-while(node!=end){ ListObj802945_mode((char *)node-4); node=M2C_FIELD(node,void **,0); }
+node=((T_fn_80294130_list *)list)->f4; end=list+4;
+while(node!=end){ ListObj802945_mode((char *)node-4); node=((T_fn_80294130_list_f4 *)node)->f0; }
 }
 if(arg1==2) arg0->fFC=0;
 OSRestoreInterrupts(irq);
@@ -453,7 +470,7 @@ void fn_802945E0(S80293C80 *arg0, s32 arg1) {
         return;
     }
     end = list + 1;
-    for (node = M2C_FIELD(list, void **, 4); node != end; node = M2C_FIELD(node, void **, 0)) {
+    for (node = ((S802B18E0 *)list)->f4; node != end; node = ((S802B18E0_f4 *)node)->f0) {
         ListObj802945_release((u8 *) node - 4);
     }
     fn_802B18E0(list);
@@ -506,9 +523,9 @@ void fn_802947B0(void) {
     p = lbl_8048BDB0;
     M2C_FIELD(p, M2C_UNK (**)(), 0x4C)();
     if (lbl_8057016D) {
-        if (M2C_FIELD(p, s32 *, 0x50) < 0) {
+        if (((T_lbl_8048BDB0 *)p)->f50 < 0) {
             fn_8035DAD0(0);
-            M2C_FIELD(p, s32 *, 0x50) = 6;
+            ((T_lbl_8048BDB0 *)p)->f50 = 6;
         }
     } else {
         var_f1 = fn_lerpCurrent3C(p);
@@ -516,8 +533,8 @@ void fn_802947B0(void) {
             lbl_8057016D = 1;
         }
     }
-    if (M2C_FIELD(p, s32 *, 0x50) > 0) {
-        M2C_FIELD(p, s32 *, 0x50) = M2C_FIELD(p, volatile s32 *, 0x50) - 1; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+    if (((T_lbl_8048BDB0 *)p)->f50 > 0) {
+        ((T_lbl_8048BDB0 *)p)->f50 = ((T_lbl_8048BDB0_2 *)p)->f50 - 1; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
     }
 }
 

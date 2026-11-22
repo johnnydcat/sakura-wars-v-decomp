@@ -124,29 +124,6 @@ char *lbl_80422EA0[28] = {
 static u8 lbl_804E6AA8[0x80];
 static u8 lbl_804E6B28[0x600];
 static u8 lbl_804E7128[0x80];
-#pragma cplusplus on
-
-struct VNode {
-    virtual void v00(); virtual void v01();
-};
-extern "C" {
-
-static inline void HBMConstructNode(T_HBMConstructNode_node *node) {
-extern s32 lbl_804E71A8[];
-node->f0=lbl_80422AD8;
-node->f18=0;
-node->f1C=0;
-node->f20=lbl_804E71A8[0];
-node->f24=0;
-node->f28=0;
-((VNode*)node)->v01();
-node->f0=lbl_80422920;
-node->f2C=0;
-}
-
-}
-
-#pragma cplusplus reset
 
 static inline void HBMDecrementNodeCount(void) { extern s32 lbl_804E71A8[]; lbl_804E71A8[0]--; }
 

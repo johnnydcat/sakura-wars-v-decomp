@@ -39,6 +39,42 @@ typedef struct S80325500 { S80325500_MEMBERS } S80325500;
     f32 f0; \
     f32 f4;
 typedef struct S80325CD0 { S80325CD0_MEMBERS } S80325CD0;
+#include "cls/S802B8B90.h"
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_SetTree80326_cast T_SetTree80326_cast;
+typedef struct T_fn_80325500_arg1 T_fn_80325500_arg1;
+typedef struct T_fn_80325CD0_arg1 T_fn_80325CD0_arg1;
+typedef struct T_fn_80325E70_result T_fn_80325E70_result;
+typedef struct T_fn_80325E70_result_f0 T_fn_80325E70_result_f0;
+#define T_SetTree80326_cast_MEMBERS \
+    u8 p0[0xF4]; \
+    s32 fF4;
+struct T_SetTree80326_cast { T_SetTree80326_cast_MEMBERS };
+#define T_fn_80325500_arg1_MEMBERS \
+    s32 f0;
+struct T_fn_80325500_arg1 { T_fn_80325500_arg1_MEMBERS };
+#define T_fn_80325CD0_arg1_MEMBERS \
+    f32 f0; \
+    f32 f4;
+struct T_fn_80325CD0_arg1 { T_fn_80325CD0_arg1_MEMBERS };
+#define T_fn_80325E70_result_MEMBERS \
+    struct T_fn_80325E70_result_f0 *f0; \
+    s32 f4;
+struct T_fn_80325E70_result { T_fn_80325E70_result_MEMBERS };
+#define T_fn_80325E70_result_f0_MEMBERS \
+    u16 f0; \
+    u16 f2; \
+    s32 f4; \
+    s32 f8; \
+    s32 fC; \
+    s32 f10; \
+    s32 f14; \
+    s32 f18; \
+    f32 f1C; \
+    u8 f20; \
+    u8 f21; \
+    u8 f22;
+struct T_fn_80325E70_result_f0 { T_fn_80325E70_result_f0_MEMBERS };
 
 const f32 lbl_803D8428[] = { 0.0f };
 const f32 lbl_803D842C[] = { 1.0f };
@@ -74,7 +110,7 @@ static inline void SetTree80326(void *obj, s32 value, Type80326 *wanted = lbl_80
  found = 0;
 done:
  void *cast = found ? obj : 0;
- if (cast) M2C_FIELD(cast, s32 *, 0xF4) = value;
+ if (cast) ((T_SetTree80326_cast *)cast)->fF4 = value;
 }
 #pragma cplusplus reset
 
@@ -311,8 +347,8 @@ s32 fn_80325490(S80325490 *arg0, u8 arg1) {
     return 0;
 }
 
-void fn_80325500(S80325500 *arg0, void *arg1, u8 arg2) {
-    arg0->f0 = M2C_FIELD(arg1, s32 *, 0);
+void fn_80325500(S80325500 *arg0, T_fn_80325500_arg1 *arg1, u8 arg2) {
+    arg0->f0 = arg1->f0;
     if (arg2 != 0xFF) {
         M2C_FIELD(arg0, u8 *, 3) = (M2C_FIELD(arg1, u8 *, 3) * arg2) / 255;
     }
@@ -451,11 +487,11 @@ void fn_80325CD0(const u64 *arg0, const void *arg1, s32 *arg2) {
     GXSetLineWidth(6, 0);
     GXBegin(0xB0, 0, 5);
     temp_f1 = ((S80325CD0 *)arg0)->f0;
-    temp_f3 = temp_f1 + M2C_FIELD(arg1, f32 *, 0);
+    temp_f3 = temp_f1 + ((T_fn_80325CD0_arg1 *)arg1)->f0;
     *(volatile f32 *)0xCC008000 = temp_f1;
     temp_f2 = ((S80325CD0 *)arg0)->f4;
     *(volatile f32 *)0xCC008000 = temp_f2;
-    temp_f0 = temp_f2 + M2C_FIELD(arg1, f32 *, 4);
+    temp_f0 = temp_f2 + ((T_fn_80325CD0_arg1 *)arg1)->f4;
     *(volatile f32 *)0xCC008000 = temp_f3;
     *(volatile f32 *)0xCC008000 = temp_f2;
     *(volatile f32 *)0xCC008000 = temp_f3;
@@ -472,24 +508,24 @@ M2C_UNK fn_80325E70(u8 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80314F80(void *, s32, u16, u16, s32, s32, s32, M2C_UNK, M2C_UNK);
     M2C_UNK fn_80314FD0(void *, s32, s32, s32, f32, f32, f32, u8, s32);
     M2C_UNK GXInitTexObjUserData(void *, s32);
-    void *result;
-    void *node;
+    T_fn_80325E70_result *result;
+    T_fn_80325E70_result_f0 *node;
     s32 flag;
 
-    if (M2C_FIELD(arg1, u32 *, 8) < 0x80000000U) {
+    if (((u32)((S802B8B90 *)arg1)->f8) < 0x80000000U) {
         fn_802B8A70((void *) arg1);
     }
     result = fn_802B8B90((void *) arg1, arg2);
-    node = M2C_FIELD(result, void **, 0);
-    flag = M2C_FIELD(node, u8 *, 0x21) != M2C_FIELD(node, u8 *, 0x22);
-    if (M2C_FIELD(result, s32 *, 4) != 0) {
-        fn_80314F80(arg0, M2C_FIELD(node, s32 *, 8), M2C_FIELD(node, u16 *, 2), M2C_FIELD(node, u16 *, 0), M2C_FIELD(node, s32 *, 4), M2C_FIELD(node, s32 *, 0xC), M2C_FIELD(node, s32 *, 0x10), flag, 0);
-        GXInitTexObjUserData(arg0, M2C_FIELD(result, s32 *, 4));
+    node = result->f0;
+    flag = node->f21 != node->f22;
+    if (result->f4 != 0) {
+        fn_80314F80(arg0, node->f8, node->f2, node->f0, node->f4, node->fC, node->f10, flag, 0);
+        GXInitTexObjUserData(arg0, result->f4);
     } else {
-        fn_80314D70(arg0, M2C_FIELD(node, s32 *, 8), M2C_FIELD(node, u16 *, 2), M2C_FIELD(node, u16 *, 0), M2C_FIELD(node, s32 *, 4), M2C_FIELD(node, s32 *, 0xC), M2C_FIELD(node, s32 *, 0x10), flag);
+        fn_80314D70(arg0, node->f8, node->f2, node->f0, node->f4, node->fC, node->f10, flag);
     }
-    node = M2C_FIELD(result, void **, 0);
-    fn_80314FD0(arg0, M2C_FIELD(node, s32 *, 0x14), M2C_FIELD(node, s32 *, 0x18), 0, (f32) M2C_FIELD(node, u8 *, 0x21), (f32) M2C_FIELD(node, u8 *, 0x22), M2C_FIELD(node, f32 *, 0x1C), M2C_FIELD(node, u8 *, 0x20), 0);
+    node = result->f0;
+    fn_80314FD0(arg0, node->f14, node->f18, 0, (f32) node->f21, (f32) node->f22, node->f1C, node->f20, 0);
 }
 
 const f32 lbl_803D8478[];

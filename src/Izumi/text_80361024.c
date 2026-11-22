@@ -418,9 +418,6 @@ struct T_fn_80363D3C_obj { T_fn_80363D3C_obj_MEMBERS };
     s32 f0; \
     void *f4;
 struct T_fn_80363D3C_obj_f8 { T_fn_80363D3C_obj_f8_MEMBERS };
-/* Obj80438AE0: vtable lbl_80438AE0 (Izumi/text_80361024.c) */
-#define Obj80438AE0_MEMBERS
-typedef struct Obj80438AE0 { u8 unused; } Obj80438AE0;
 
 typedef struct SortEntry803634 { u64 key; u32 value; u32 extra; } SortEntry803634;
 

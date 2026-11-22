@@ -34,29 +34,6 @@ void *lbl_80423D20[0x2] = { (void *)&lbl_80423CEC, (void *)((u8 *)lbl_80423D10) 
 char lbl_80423D28[] = "nw4hbm::lyt::ResourceAccessor";
 void *__RTTI__Q36nw4hbm3lyt16ResourceAccessor[0x2] = { (void *)&lbl_80423D28, (void *)0x00000000 };
 
-#pragma cplusplus on
-#include "cpp/Obj80422AD8.hpp"
-
-extern "C" {
-
-static inline void HBMConstructNode(void *node) {
-extern s32 lbl_804E71A8[];
-((Obj80422920 *)node)->f0=lbl_80422AD8;
-((Obj80422920 *)node)->f18=0;
-((Obj80422920 *)node)->f1C=0;
-((Obj80422920 *)node)->f20=lbl_804E71A8[0];
-((Obj80422920 *)node)->f24=0;
-((Obj80422920 *)node)->f28=0;
-((Obj80422AD8V*)node)->m80318420();
-((Obj80422920 *)node)->f0=lbl_80422920;
-((Obj80422920 *)node)->f2C=0;
-}
-
-static inline void HBMDecrementNodeCount(void) { extern s32 lbl_804E71A8[]; lbl_804E71A8[0]--; }
-}
-
-#pragma cplusplus reset
-
 s32 ARCGetStartAddrInMem(void *arg0);
 s32 ARCGetLength(void *arg0);
 s32 ARCClose(void *arg0);

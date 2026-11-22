@@ -6,6 +6,12 @@
 #define Obj80423D50_MEMBERS \
     u8 *f0;
 typedef struct Obj80423D50 { Obj80423D50_MEMBERS } Obj80423D50;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_80325040_arg1 T_fn_80325040_arg1;
+#define T_fn_80325040_arg1_MEMBERS \
+    u8 p0[0x50]; \
+    u8 f50;
+struct T_fn_80325040_arg1 { T_fn_80325040_arg1_MEMBERS };
 extern void *lbl_80423D50[];
 extern void *lbl_804E7388[2];
 
@@ -42,23 +48,6 @@ struct VNode80325 {
     virtual void s22(void *);
 };
 
-extern "C" {
-
-static inline void HBMConstructNode(Obj80422920 *node) {
-extern s32 lbl_804E71A8[];
-node->f0=lbl_80422AD8;
-node->f18=0;
-node->f1C=0;
-node->f20=lbl_804E71A8[0];
-node->f24=0;
-node->f28=0;
-((Obj80422AD8V*)node)->m80318420();
-node->f0=lbl_80422920;
-node->f2C=0;
-}
-
-static inline void HBMDecrementNodeCount(void) { extern s32 lbl_804E71A8[]; lbl_804E71A8[0]--; }
-}
 
 #pragma cplusplus off
 
@@ -86,11 +75,11 @@ void *fn_80324FE0(void *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" void fn_80325CD0(u64 *, void *, s32 *);
 extern "C" u64 fn_8032B1C0(VNode80325 *);
-extern "C" void fn_80325040(VNode80325 *arg0, void *arg1) {
+extern "C" void fn_80325040(VNode80325 *arg0, T_fn_80325040_arg1 *arg1) {
     s32 color;
     u64 ret;
 
-    if ((M2C_FIELD(arg1, u8 *, 0x50) >> 3) & 1) {
+    if ((arg1->f50 >> 3) & 1) {
         arg0->s22(arg1);
         color = 0xFF00FF;
         ret = fn_8032B1C0(arg0);
