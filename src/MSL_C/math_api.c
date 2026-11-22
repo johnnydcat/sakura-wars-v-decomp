@@ -8,8 +8,6 @@
 
 #define __HI(x) *(int*)&x
 #define __LO(x) *(1 + (int*)&x)
-#define __HIp(x) *(int*)x
-#define __LOp(x) *(1 + (int*)x)
 
 int __fpclassifyf(float x) {
     switch ((*(long*)&x) & 0x7f800000) {

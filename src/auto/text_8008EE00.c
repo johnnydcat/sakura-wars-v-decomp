@@ -35,7 +35,7 @@ extern u8 lbl_803EA8B0[];
 extern u8 lbl_803EA8D0[];
 extern M2C_UNK lbl_803EA8E8[];
 extern void *lbl_803EA928[];
-typedef struct Rest8008F54C { s32 value; } Rest8008F54C;
+
 #include "stdarg.h"
 
 #pragma cplusplus on
@@ -62,8 +62,6 @@ extern "C" M2C_UNK fn_80093D04(void *, s32);
 #pragma cplusplus reset
 
 #pragma global_optimizer off
-#pragma push
-#pragma opt_lifetimes off
 void fn_8008EE00(s32 *arg0,u32 arg1,...) {
 
 void *__va_arg(va_list,s32);
@@ -72,7 +70,6 @@ s32 fn_803ACD98(void *,const char *,s32,s32);
 s32 strlen(const char *);
 void fn_803AC6F0(void *,const char *,va_list);
 void fn_8037D0E8(void *,s32);
-
 
 extern const char *lbl_8056F3B0,*lbl_8056F3B4,*lbl_8056F3B8,*lbl_8056F3BC;
 va_list ap;
@@ -117,7 +114,6 @@ if(copy) M2C_FIELD(copy,s32*,8)++;
 ref=temp;
 if(ref && --M2C_FIELD(ref,s32*,8)==0) fn_8037D0E8(ref,0);
 }
-#pragma pop
 
 void fn_8008F074(s32 *arg0,s32 arg1) {
 void fn_8000ED4C(void *,...);
@@ -160,7 +156,6 @@ void *fn_8008F1B4(void *arg0, s32 arg1) {
     void *fn_8001787C(s32);
     void *fn_800A81E0(void *, void *);
     void fn_8009518C(void *, void *);
-
 
     extern s32 lbl_8056FE08;
     void *temp_r3;
@@ -218,7 +213,6 @@ void *fn_8008F27C(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-#pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
 void fn_8008F31C(void *arg0) {
 M2C_UNK fn_8001788C(void *, char *, ...);
@@ -231,7 +225,6 @@ else fn_8001788C(arg0,base+0xA8,*names);
 i++;names++;off+=4;
 }while(i<6);
 }
-#pragma dont_inline on
 void fn_8008F3B4(void *arg0) {
     void fn_8037EDD0(void *, void *, s32);
     void fn_8008F31C(void *);
@@ -292,7 +285,6 @@ void fn_8008F3B4(void *arg0) {
         break;
     }
 }
-#pragma dont_inline reset
 
 s32 fn_8008F504(s32 arg0) {
     extern s32 lbl_8056FE08;
@@ -337,12 +329,10 @@ sp10=rest;sp14=a6;sp18=a5;sp1C=a4;sp20=a3;sp24=a2;sp28=arg0[0];
 fn_80094714(obj,0x01031000,&sp28,&sp24,&sp20,&sp1C,&sp18,&sp14,&sp10);
 return 1;
 }
-#pragma scheduling reset
 
 s32 fn_8008F638(void) {
     void fn_8000ED4C(void *, ...);
     extern s32 lbl_8056FE08;
-
 
     if (lbl_8056FE08 == 0) {
         fn_8000ED4C(lbl_803EA8B0);
@@ -361,7 +351,6 @@ void fn_8008F680(void) {
     } S3;
 
     extern S3 lbl_803C9750;
-
 
     M2C_FIELD(lbl_803EA838, S3 *, 8) = *(S3 *)lbl_803EA928;
     M2C_FIELD(lbl_803EA838, S3 *, 0x1C) = lbl_803C9750;
@@ -387,7 +376,6 @@ void fn_803ABC80();
 void fn_803ABC88();
 extern unsigned char lbl_8056F3C8[];
 extern unsigned char lbl_8056F3D0[];
-#pragma explicit_zero_data on
 char lbl_803EA5F0[15] = "MRS_BG%04d.GRD";
 char lbl_803EA600[20] = "MRS_NC%02d_%02d.GRD";
 char lbl_803EA614[21] = "MRS_KAO%02d_%02d.GRD";
@@ -454,15 +442,9 @@ M2C_UNK lbl_803EA8E8[16] = {
 void *lbl_803EA928[4] = {
     0, (void *)0xFFFFFFFF, &fn_8008F3B4, 0
 };
-#pragma explicit_zero_data reset
 
-#pragma push
-#pragma cplusplus off
 s32 lbl_8056FE08 = 0;
-#pragma pop
 
-#pragma push
-#pragma cplusplus off
 #pragma explicit_zero_data on
 __declspec(section ".sdata") const char *lbl_8056F3B0 = (const char *)&lbl_803EA6D0;
 __declspec(section ".sdata") const char *lbl_8056F3B4 = (const char *)&lbl_803EA6E8;
@@ -471,4 +453,3 @@ __declspec(section ".sdata") const char *lbl_8056F3BC = (const char *)&lbl_803EA
 char lbl_8056F3C0[8] = "\0\0\0\0\0\0\0";
 unsigned char lbl_8056F3C8[6] = "setup";
 unsigned char lbl_8056F3D0[8] = "\0\0\0\0\0\0\0";
-#pragma pop

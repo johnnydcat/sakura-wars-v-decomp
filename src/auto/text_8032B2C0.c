@@ -1,16 +1,12 @@
 /* Functions from 0x8032B2C0 to 0x8032B800, found by decomp-toolkit. */
 #include "common.h"
-extern const f32 lbl_803D8498 __attribute__((section(".rodata")));
+
 void fn_80328D20(void *, u8);
 void fn_80328FA0(void *, u32, s32);
 void fn_80328DB0(void *, u32);
 u8 *fn_80328CA0(void *);
 void fn_803252F0(void *, u32);
 void fn_8032A1C0(f32 *, void *, s32);
-
-static inline int EqualVec8032B2C0(const f32 *a, const f32 *b) {
- return a[0] == b[0] && a[1] == b[1];
-}
 
 typedef struct Color8032B2C0 {
     u8 c[4];
@@ -55,7 +51,6 @@ extern "C" s32 fn_80325490(void *, u8);
 extern "C" void fn_80325540(s32, u8);
 extern "C" u64 fn_8032B1C0(void *);
 extern "C" void fn_80325B90(u64 *, void *, u8, s32, void *, u8);
-#pragma cplusplus off
 
 typedef struct Obj8032B2C0 {
     u8 pad0[0xD4];
@@ -63,7 +58,6 @@ typedef struct Obj8032B2C0 {
     u8 sub[12];
 } Obj8032B2C0;
 
-#pragma cplusplus on
 extern "C" void fn_80325E70(s32 *, s32, s32);
 extern "C" void fn_8000D810(void *);
 extern "C" void fn_80215728(void *, void *, s32, s32);
@@ -136,7 +130,6 @@ extern "C" void fn_8032B4C0(Base8032B2C0 *arg0, s32 arg1) {
     arg0->fn68(sp8);
 }
 
-#pragma cplusplus on
 typedef struct Size8032B510 { f32 w, h; } Size8032B510;
 typedef struct Picture8032B510 { u8 pad[0x28]; void *mat; u8 pad2[0x4C-0x2C]; Size8032B510 size; u8 pad3[0xE4-0x54]; u8 texCoordAry[12]; } Picture8032B510;
 #define TEXNUM8032B510(m) (M2C_FIELD(m,u32*,0x50)>>28)
@@ -172,10 +165,6 @@ extern "C" void fn_8032B510(Picture8032B510 *pic, const void *texMap) {
         }
     }
 }
-#pragma cplusplus off
-#pragma cplusplus off
-#pragma opt_common_subs on
-#pragma opt_propagation on
 #pragma cplusplus off
 void fn_8032B680(s32 *arg0, s32 arg1, s32 arg2) {
     *arg0 = M2C_FIELD((arg1 + (arg2 * 4)), s32 *, 0xD4);
@@ -229,9 +218,6 @@ void *fn_8032B7F0(void) {
     return &lbl_804E73C8;
 }
 
-#pragma push
-#pragma cplusplus off
-#pragma explicit_zero_data on
 extern unsigned char __RTTI__Q36nw4hbm3lyt4Pane[];
 extern unsigned char __RTTI__Q46nw4hbm3lyt6detail8PaneBase[];
 extern void fn_8032A670();
@@ -270,12 +256,9 @@ void *lbl_80424054[5] = {
 void *lbl_80424068[2] = {
     &lbl_8042403C, &lbl_80424054
 };
-#pragma pop
 
 /* ---- the former auto/text_8032B800.c: this file's static initialiser (.ctors), the last function of the file:
    Picture::typeInfo = RuntimeTypeInfo(&Pane::typeInfo). */
-#pragma push
-#pragma cplusplus off
 void fn_8032B800(void) {
     extern void *lbl_804E73C0[1]; /* Pane::typeInfo */
     lbl_804E73C8[0] = lbl_804E73C0;
@@ -283,4 +266,3 @@ void fn_8032B800(void) {
 
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B31D8)(void) = (void (*)(void))fn_8032B800;
-#pragma pop

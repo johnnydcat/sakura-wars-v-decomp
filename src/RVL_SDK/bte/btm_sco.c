@@ -62,9 +62,6 @@ enum {
  * local function declarations
  */
 
-static void btm_esco_conn_rsp(UINT16 sco_inx, UINT8 hci_status, BD_ADDR bda, tBTM_ESCO_PARAMS* p_parms);
-static tBTM_STATUS btm_send_connect_request(UINT16 acl_handle, tBTM_ESCO_PARAMS* p_setup);
-
 /*******************************************************************************
  * variables
  */

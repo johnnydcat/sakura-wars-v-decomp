@@ -5,7 +5,6 @@ struct ChildBase82A40 { u8 pad[0x10]; };
 struct Child82A40 : ChildBase82A40 { virtual ~Child82A40(); };
 #pragma cplusplus reset
 
-#pragma dont_inline on
 void *fn_80082954(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80078680(void *, M2C_UNK, s32);
     void fn_800829C0(void *);
@@ -27,7 +26,6 @@ void fn_800829C0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xB8) = 0;
     M2C_FIELD(arg0, s32 *, 0xBC) = 0;
 }
-#pragma dont_inline off
 
 void *fn_800829D4(void *arg0, s32 arg1) {
     M2C_UNK fn_80078824(void *, s32);
@@ -47,13 +45,11 @@ void *fn_800829D4(void *arg0, s32 arg1) {
 }
 
 #pragma push
-#pragma dont_inline on
 #pragma cplusplus on
 extern "C" void fn_80082A40(void *arg0) {
 Child82A40 *child=M2C_FIELD(arg0,Child82A40**,0xB8);
 if(child) { delete child; M2C_FIELD(arg0,void**,0xB8)=NULL; }
 }
-#pragma cplusplus reset
 #pragma pop
 
 void fn_80082A98(void *arg0) {
@@ -136,7 +132,6 @@ void fn_80082BF4(void *arg0) {
 }
 
 /* ---- functions from auto/text_80082C7C.c (same original file: merged) ---- */
-#pragma cplusplus off
 // Code of main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
@@ -151,7 +146,7 @@ extern char lbl_8056F238[];
 
 extern void fn_80093E54();
 extern void fn_803ABC64();
-extern void fn_80082A98();
+
 extern void fn_803ABC6C();
 extern void fn_803ABC70();
 extern void fn_803ABC74();
@@ -162,9 +157,6 @@ extern void fn_803ABC88();
 extern void fn_800074F8();
 extern void fn_8006B61C();
 extern void fn_80093DC0();
-extern void fn_80082B80();
-extern void fn_80082BAC();
-extern void fn_80082BF4();
 
 // The file's .data as the game has it. The original is a C++ table {id, name, pointer-to-member} filled at
 // start-up from the PTMF constants after it; the table is const, so mwcc lets the epilogue restores pass its stores.
@@ -187,11 +179,8 @@ void fn_80082C7C(void) {
 __declspec(section ".ctors") static void (*const lbl_803B30CC)(void) = fn_80082C7C;
 #pragma force_active reset
 
-#pragma push
-#pragma cplusplus off
 #pragma explicit_zero_data on
 char lbl_8056F220[6] = "start";
 char lbl_8056F228[5] = "stop";
 char lbl_8056F230[5] = "load";
 char lbl_8056F238[8] = "\0\0\0\0\0\0\0";
-#pragma pop

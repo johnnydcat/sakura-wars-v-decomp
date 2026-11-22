@@ -49,8 +49,6 @@
  * local function declarations
  */
 
-static void bta_hh_snd_write_dev(UINT8 dev_handle, UINT8 t_type, UINT8 param, UINT16 data, UINT8 rpt_id, BT_HDR* p_data);
-
 /*******************************************************************************
  * variables
  */

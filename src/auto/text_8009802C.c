@@ -40,8 +40,6 @@ extern "C" M2C_UNK fn_80017884(void *);
 void *fn_8009802C(Obj803EB0B0 *arg0) {
     M2C_UNK fn_80096928();
 
-
-
     fn_80096928(arg0);
     arg0->f10 = lbl_803EB0B0;
     arg0->f18 = (void *)lbl_803EAFC0;
@@ -69,7 +67,6 @@ void *fn_8009807C(Obj803EB0B0 *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma cplusplus on
 extern "C" void *fn_8000D760(s32);
 extern "C" void *fn_800B8988(void *, s32);
 extern "C" s32 fn_800B8A9C(void *, s32);
@@ -97,17 +94,14 @@ extern "C" s32 fn_80098114(void *arg0, void *arg1) {
     M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), s32 *, 0xF0) &= ~0x8000;
     return 1;
 }
-#pragma cplusplus reset
 
 /* .sdata2 80571AE0-80571B10 */
-#pragma explicit_zero_data on
 const char lbl_80571AE0[5] = "init";
 const char lbl_80571AE8[4] = "put";
 const char lbl_80571AEC[7] = "status";
 const char lbl_80571AF4[6] = "frame";
 const char lbl_80571AFC[6] = "speed";
 const char lbl_80571B04[7] = "search";
-#pragma explicit_zero_data reset
 #pragma cplusplus reset
 s32 fn_80098230(void *arg0, void *arg1) {
     void fn_8000ED4C(const char *, ...);
@@ -140,8 +134,6 @@ s32 fn_80098230(void *arg0, void *arg1) {
     }
     return 1;
 }
-
-#pragma cplusplus reset
 
 s32 fn_80098334(void *arg0, void *arg1) {
     void fn_8000ED4C(const char *, ...);
@@ -308,21 +300,11 @@ s32 fn_8009878C(Obj803EB0B0 *arg0) {
 }
 
 /* ---- text_80098794.c: the static initialiser (.ctors) at the end of this file, which fills its tables. */
-typedef struct { u32 w[3]; } BteSrc3_98794;
-typedef struct { u32 w[3]; u32 pad[2]; } BteDst5_98794;
-
-
-#pragma use_lmw_stmw on
-typedef struct { s32 x, y, z; } Vec3_80098794;
-
 
 extern char lbl_803B88C0[], lbl_803B88CC[];
 void fn_803ABC60(); void fn_803ABC64();
 void fn_803ABC6C(); void fn_803ABC70(); void fn_803ABC74(); void fn_803ABC78();
 void fn_803ABC7C(); void fn_803ABC80(); void fn_803ABC88(); void fn_800074F8();
-
-
-
 
 // The original is a C++ table filled at start-up (pointer-to-member casts): the object is const, so mwcc
 // lets the epilogue restores pass its stores (the "early restore" shape).
@@ -357,16 +339,11 @@ void fn_80098794(void) {
     ((Entry_98794 *)lbl_803EAFC0)[7].fn = pmf7_98794;
     ((Entry_98794 *)lbl_803EAFC0)[8].fn = lbl_803C9750;
 }
-#pragma use_lmw_stmw reset
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B3104)(void) = fn_80098794;
 #pragma force_active reset
 
 /* .rodata 803B88C0-803B8930 */
-#pragma push
-#pragma cplusplus off
-#pragma explicit_zero_data on
 __declspec(section ".rodata") char lbl_803B88C0[0x9] = "checkend";
 __declspec(section ".rodata") char lbl_803B88CC[0xC] = "setendframe";
 const char lbl_803B88D8[0x58] = "[Sprite]No Resource\0[Sprite]Action Number\0[Sprite]No Sprite\0[Sprite]Unknown Status";
-#pragma pop

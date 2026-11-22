@@ -6,33 +6,13 @@ extern void *lbl_80409F70[];
 extern void *lbl_80409F7C[];
 extern void *lbl_80409F88[];
 extern void *lbl_80409F94[];
-#pragma push /* the file's pragma state at its start, restored for the initialiser */
 
-typedef struct VTable {
-    u8 pad[0x34];
-    void (*destroy)(void *);
-} VTable;
-
-typedef struct VObject {
-    u8 pad0[0x10];
-    VTable *vtable;
-} VObject;
-
-typedef struct VOwner {
-    u8 pad0[0x94];
-    VObject *child;
-} VOwner;
-
-#pragma push
 #pragma readonly_strings on
-#pragma cplusplus off
 void *fn_801FF270(void *arg0, s32 arg1);
 void fn_801FF338(void *arg0);
 void fn_801FF364(void *arg0);
 void fn_801FF444(void *arg0);
 void fn_801FF544(void *arg0);
-#pragma cplusplus reset
-#pragma cplusplus off
 extern void fn_800074F8();
 extern void fn_8006B61C();
 extern void fn_80093DC0();
@@ -46,17 +26,12 @@ extern void fn_803ABC78();
 extern void fn_803ABC7C();
 extern void fn_803ABC80();
 extern void fn_803ABC88();
-#pragma cplusplus reset
 void *lbl_80409EC8[0x1A] = { (void *)0x00000001, (void *)"start", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000002, (void *)"stop", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10101000, (void *)"Setup", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10101001, (void *)"Execute", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
-#pragma pop
 void *lbl_80409F30[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_801FF270, (void *)fn_80093E54, (void *)fn_803ABC64, (void *)fn_803ABC68, (void *)fn_803ABC6C, (void *)fn_803ABC70, (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_800074F8, (void *)fn_8006B61C, (void *)fn_80093DC0 };
 void *lbl_80409F70[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)fn_801FF338 };
 void *lbl_80409F7C[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)fn_801FF364 };
 void *lbl_80409F88[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)fn_801FF444 };
 void *lbl_80409F94[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)fn_801FF544 };
-static inline void VObject_destroy(VObject *obj) {
-    obj->vtable->destroy(obj);
-}
 
 #pragma cplusplus on
 struct VChild {
@@ -80,8 +55,6 @@ void *fn_801FF218(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
     void fn_801FF2DC();
     M2C_UNK fn_8009518C(void *, void *);
-    
-    
 
     fn_80093C3C(arg0, arg1, 0x1010);
     M2C_FIELD(arg0, void **, 0x10) = ((M2C_UNK *)lbl_80409F30);
@@ -94,7 +67,6 @@ void *fn_801FF270(void *arg0, s32 arg1) {
     M2C_UNK fn_80093D04(void *, s32);
     M2C_UNK fn_80017884(void *);
     void fn_801FF2E8(void *);
-    
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 0x10) = ((M2C_UNK *)lbl_80409F30);
@@ -131,7 +103,6 @@ void fn_801FF338(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
-#pragma dont_inline on
 #pragma cplusplus on
 extern "C" s32 fn_803ABBE4(void *, s32, s32);
 extern "C" void fn_8009429C(void *, s32 *);
@@ -169,7 +140,6 @@ extern "C" void fn_801FF364(void *arg0) {
     }
 }
 #pragma cplusplus off
-#pragma dont_inline reset
 void fn_801FF444(void *arg0) {
     M2C_UNK fn_800179FC(void *, char *, ...);
     void fn_8009429C(void *, s32 *);
@@ -271,17 +241,12 @@ break;
 }
 }
 
-#pragma dont_inline reset
-
-
-#pragma pop
 /* ---- the file's static initialiser (was auto/text_801FF768.c) ---- */
 
 typedef struct { s32 x, y, z; } V3_1FF768;
 typedef struct { u8 pad[8]; V3_1FF768 v; } Ent_1FF768;
 typedef struct { Ent_1FF768 entries[5]; u8 pad[0x44]; } Tbl_1FF768;
 
-#pragma use_lmw_stmw on
 void fn_801FF768(void) {
     extern const V3_1FF768 lbl_803C9750;
     (*(Tbl_1FF768 *)((M2C_UNK *)lbl_80409EC8)).entries[0].v = (*(V3_1FF768 *)((u8 *)lbl_80409F70));
@@ -290,17 +255,12 @@ void fn_801FF768(void) {
     (*(Tbl_1FF768 *)((M2C_UNK *)lbl_80409EC8)).entries[3].v = (*(V3_1FF768 *)((u8 *)lbl_80409F94));
     (*(Tbl_1FF768 *)((M2C_UNK *)lbl_80409EC8)).entries[4].v = lbl_803C9750;
 }
-#pragma use_lmw_stmw reset
 
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B317C)(void) = (void (*)(void))fn_801FF768;
 #pragma force_active reset
 
-#pragma push
-#pragma cplusplus off
-#pragma explicit_zero_data on
 __declspec(section ".rodata") char lbl_803C8FC8[56] = 
     "Extra Already Setup\0"
     "Extra Setup Fail\0"
     "Extra Not Setup\0\0\0";
-#pragma pop

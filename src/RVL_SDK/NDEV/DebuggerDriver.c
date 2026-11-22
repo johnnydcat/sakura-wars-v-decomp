@@ -1,5 +1,5 @@
 #define __DBEXIInit fn_80214E88
-#define __EXI2Imm fn_80214BA0
+
 #define __DBEXIReadReg fn_80214F44
 #define __DBEXIWriteReg fn_80215068
 #define __DBEXIReadRam fn_8021516C
@@ -27,7 +27,6 @@ static u8 lbl_80570050;
 static __OSInterruptHandler lbl_8057004C;
 static __OSInterruptHandler lbl_80570048;
 
-static u8 __DBReadUSB_CSR(void);
 static void __DBWaitForSendMail(void);
 
 void __DBMtrHandler(s16 type, OSContext* ctx) {

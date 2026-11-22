@@ -1,8 +1,8 @@
 /* locale.c: MSL's C locale (.rodata 0x803C9C58-0x803C9D60 time-format strings, .data 0x8040B7C0-0x8040B9B8
    _current_locale and its component tables, .sdata2 0x80574AA0-0x80574AB8 short strings); the file's functions are
    not in this game (dead-stripped). */
-typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef short s16;
-typedef unsigned long u32; typedef long s32; typedef float f32; typedef double f64;
+   
+typedef unsigned long u32;   
 #pragma force_active on   /* objects nothing references by name must survive the linker's dead-stripping */
 #pragma explicit_zero_data on
 extern void fn_80218348();

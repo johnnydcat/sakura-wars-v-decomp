@@ -44,7 +44,6 @@ void *fn_800747B8(void *arg0, M2C_UNK arg1) {
     void fn_80093C3C(void *, M2C_UNK, s32);
     s32 fn_8000FD20(void);
     void fn_8009518C(void *, void *);
-    
 
     fn_80093C3C(arg0, arg1, 0x118);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803E83A8;
@@ -83,8 +82,7 @@ extern "C" void *fn_80074848(void *arg0, s32 arg1) {
 }
 #pragma cplusplus off
 void fn_800748D8(void *arg0, f32 farg0) {
-    
-    
+
     f32 var_f1;
 
     var_f1 = farg0;
@@ -99,9 +97,7 @@ void fn_800748D8(void *arg0, f32 farg0) {
 }
 
 void fn_8007490C(void *arg0, f32 arg1, f32 arg2) {
-    
-    
-    
+
     f32 temp;
 
     temp = M2C_FIELD(arg0, f32 *, 0xA0);
@@ -348,9 +344,6 @@ void *lbl_803E83A8[16] = {
 };
 S3 lbl_803E83E8 = { 0, -1, &fn_80074F18 };
 
-#pragma push
-#pragma cplusplus off
 #pragma explicit_zero_data on
 u8 lbl_8056EFF0[5] = "load";
 u8 lbl_8056EFF8[8] = "\0\0\0\0\0\0\0";
-#pragma pop
