@@ -1,6 +1,214 @@
-/* Functions from 0x800160D8 to 0x80016F70, a part of text_800147A0.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x80016094 to 0x80016F70: one original file. Its first functions (fn_80016094 calls fn_800169C8; the others are the accessors of this file's .sdata/.sbss) were the end of text_800147A0.c, the rest was cut from text_800147A0.c where an original source file begins. */
 #include "common.h"
 #include "cls/Obj803DFE00.h"
+#include "cls/S80015350.h"
+#include "cls/Obj80439668.h"
+/* structs of this unit (struct conversion, hgen) */
+/* S80014F44: first parameter of fn_80014F44 */
+#define S80014F44_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4; \
+    u8 p8[0x1B4]; \
+    s32 f1BC; \
+    s32 f1C0; \
+    u8 p1C4[0x24]; \
+    s32 f1E8; \
+    s32 f1EC; \
+    s16 f1F0; \
+    s16 f1F2; \
+    s16 f1F4; \
+    s16 f1F6; \
+    s16 f1F8; \
+    s16 f1FA; \
+    s16 f1FC; \
+    s16 f1FE;
+typedef struct S80014F44 { S80014F44_MEMBERS } S80014F44;
+/* S80015954: first parameter of fn_80015954 */
+#define S80015954_MEMBERS \
+    u8 p0[0x54]; \
+    s32 f54;
+typedef struct S80015954 { S80015954_MEMBERS } S80015954;
+/* S80016094: first parameter of fn_80016094 */
+#define S80016094_MEMBERS \
+    u8 p0[0x44]; \
+    void *f44;
+typedef struct S80016094 { S80016094_MEMBERS } S80016094;
+/* Obj803DFCF0: vtable lbl_803DFCF0 (auto/text_800147A0.c); ctor/dtor fn_80015480, fn_80015504; base Obj803DFE00 */
+#define Obj803DFCF0_MEMBERS \
+    Obj803DFE00_MEMBERS \
+    s32 f34; \
+    s32 f38; \
+    void *f3C; \
+    s32 f40; \
+    s32 f44; \
+    s32 f48; \
+    s32 f4C; \
+    u32 f50; \
+    u32 f54; \
+    s32 f58; \
+    u32 f5C; \
+    s32 f60; \
+    s32 f64;
+typedef struct Obj803DFCF0 { Obj803DFCF0_MEMBERS } Obj803DFCF0;
+/* Obj803DFD28: vtable lbl_803DFD28 (auto/text_800147A0.c); ctor/dtor fn_80015DA8, fn_80015E3C; alloc size 0x48; base Obj803DFE00 */
+#define Obj803DFD28_MEMBERS \
+    Obj803DFE00_MEMBERS \
+    s32 f34; \
+    s32 f38; \
+    s32 f3C; \
+    void *f40; \
+    void *f44;
+typedef struct Obj803DFD28 { Obj803DFD28_MEMBERS } Obj803DFD28;
+
+typedef struct Entry80015574 { const char *name; void *(*create)(void *); } Entry80015574;
+
+typedef struct Unk80015350Entry { s32 unk0, unk4; u64 unk8, unk10; } Unk80015350Entry;
+
+typedef struct Unk80014E60Entry { f32 unk0; u32 unk4; u64 unk8; s16 unk10[8]; } Unk80014E60Entry;
+typedef struct Unk80014E60 { u8 pad0[0x1C0]; s32 unk1C0; u8 pad1C4[0x14]; Unk80014E60Entry *unk1D8, *unk1DC; f32 unk1E0, unk1E4; u64 unk1E8; s16 unk1F0[8]; } Unk80014E60;
+typedef struct Vec4_8003EB0C { f32 x, y, z, w; } Vec4_8003EB0C;
+
+void *memset(void *, int, unsigned long);
+
+#pragma cplusplus on
+
+struct DelObj10 {
+    u8 pad[0x10];
+    virtual ~DelObj10();
+};
+struct VTask {
+    u8 pad[0x10];
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(void *); virtual void v15();
+    virtual void v16();
+};
+struct VObjTask {
+    u8 pad[0x10];
+    virtual void v00(); virtual void v01(s32 arg);
+};
+
+struct PmfObj {
+    u8 pad[0x40];
+    s32 id;
+};
+typedef void (PmfObj::*PmfFn)(void *);
+typedef s32 (PmfObj::*PmfFn3)(void *, s32, s32);
+
+struct PmfObj_8006063C;
+typedef void (PmfObj_8006063C::*PmfFn_8006063C)(void *);
+
+#pragma cplusplus reset
+
+typedef struct ListNode214 {
+    u8 pad[0x210];
+    struct ListNode214 *prev;
+    struct ListNode214 *next;
+} ListNode214;
+
+#pragma push
+#pragma global_optimizer off
+
+#pragma pop
+
+#pragma push
+#pragma opt_propagation off
+
+#pragma pop
+
+/* .data object folded from auto_data/data_803DFBE8.c (defined after its users) */
+
+void fn_80016094(S80016094 *arg0);
+#pragma cplusplus off
+void fn_80016094(S80016094 *arg0);
+#pragma cplusplus reset
+void fn_80016094(S80016094 *arg0) {
+    void fn_800169C8(void *);
+    void *temp;
+
+    temp = arg0->f44;
+    if (temp == NULL) {
+        return;
+    }
+    fn_800169C8(temp);
+}
+
+void fn_800160A8(s32 arg0);
+#pragma cplusplus off
+void fn_800160A8(s32 arg0);
+#pragma cplusplus reset
+void fn_800160A8(s32 arg0) {
+    extern s32 lbl_8056EC68;
+    lbl_8056EC68 = arg0;
+}
+
+#pragma cplusplus off
+s32 fn_800160B0(void);
+#pragma cplusplus reset
+s32 fn_800160B0(void) {
+    extern s32 lbl_8056EC68;
+    return lbl_8056EC68;
+}
+
+#pragma cplusplus off
+void fn_800160B8(s32 arg0);
+#pragma cplusplus reset
+void fn_800160B8(s32 arg0) {
+    extern s32 lbl_8056EC6C;
+    lbl_8056EC6C = arg0;
+}
+
+#pragma cplusplus off
+s32 fn_800160C0(void);
+#pragma cplusplus reset
+s32 fn_800160C0(void) {
+    extern s32 lbl_8056EC6C;
+    return lbl_8056EC6C;
+}
+
+#pragma cplusplus off
+s32 fn_800160C8(void);
+#pragma cplusplus reset
+s32 fn_800160C8(void) {
+    extern s32 lbl_8056EC70;
+    return lbl_8056EC70;
+}
+
+#pragma cplusplus off
+void fn_800160D0(s32 arg0);
+#pragma cplusplus reset
+void fn_800160D0(s32 arg0) {
+    extern s32 lbl_8056FD34;
+    lbl_8056FD34 = arg0;
+}
+
+void fn_800169C8(void *arg0);
+
+#pragma cplusplus on
+
+#pragma cplusplus off
+
+static f32 fn_80059F90(f32 arg0) {
+    u32 u;
+    f32 v;
+
+    v = arg0;
+    u = __lwbrx(&v, 0);
+    return *(f32 *) &u;
+}
+
+/* .sdata / .sbss / .rodata of this file before the ones of text_800160D8's part */
+s32 lbl_8056EC68 = -1;
+s32 lbl_8056EC6C = -1;
+s32 lbl_8056EC70 = -1;
+extern const char lbl_803B73C8[];
+s32 lbl_8056EC74 = (s32)lbl_803B73C8;
+s32 lbl_8056FD30 = 0;  /* first .sbss object of this file */
+s32 lbl_8056FD34 = 0;
+const char lbl_803B73C8[50] = "-------------------------------------------------";
+
+/* ----- the rest of the file (the former unit) ----- */
 /* structs of this unit (struct conversion, hgen) */
 /* S800169EC: first parameter of fn_800169EC */
 #define S800169EC_MEMBERS \
@@ -56,28 +264,11 @@ extern s32 lbl_8056FDA0;
 
 extern "C" u8 lbl_803E7960[];
 
-struct VTask {
-    u8 pad[0x10];
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(void *); virtual void v15();
-    virtual void v16();
-};
-
 extern "C" M2C_UNK fn_80017824(void *, s32);
 extern "C" M2C_UNK fn_80017884(void *);
 
-struct PmfObj {
-    u8 pad[0x40];
-    s32 id;
-};
-typedef void (PmfObj::*PmfFn)(void *);
-typedef s32 (PmfObj::*PmfFn3)(void *, s32, s32);
-
 extern "C" s32 lbl_8056FDA0;
-struct PmfObj_8006063C;
-typedef void (PmfObj_8006063C::*PmfFn_8006063C)(void *);
+
 extern "C" const PmfFn_8006063C lbl_803B7BB8[];
 
 #pragma cplusplus reset
@@ -141,12 +332,6 @@ extern "C" s32 lbl_8056FD10;
 extern "C" char lbl_803B72F0[];
 
 #pragma cplusplus reset
-
-void fn_800160A8(s32 arg0);
-
-void fn_800160B8(s32 arg0);
-
-void fn_800160D0(s32 arg0);
 
 void *fn_800160D8(Obj803DFD90 *arg0, s32 arg1, s32 arg2) {
  M2C_UNK fn_800177E8(void*);
@@ -706,15 +891,6 @@ s32 fn_8001952C(void);
 s32 fn_8001A008(void);
 
 #pragma cplusplus off
-
-static f32 fn_80059F90(f32 arg0) {
-    u32 u;
-    f32 v;
-
-    v = arg0;
-    u = __lwbrx(&v, 0);
-    return *(f32 *) &u;
-}
 
 /* .data 0x803DFD60-0x803DFDC8 */
 void *lbl_803DFD90[14] = {

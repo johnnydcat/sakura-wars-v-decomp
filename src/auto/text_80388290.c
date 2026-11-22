@@ -1,4 +1,4 @@
-/* Functions from 0x80388290 to 0x80388A78, a part of text_80387FCC.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x80388290 to 0x80388B9C, a part of text_80387FCC.c cut where an original source file begins (its data is first in its sections); fn_80388A78 (the twin of fn_80388968, sharing its .sdata constant lbl_8056FB08) was a separate unit before. */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S80388290: first parameter of fn_80388290 */
@@ -333,6 +333,45 @@ saved=((f32*)lbl_8056E500)[16];
 if(M2C_FIELD(p,u32*,0)&0x8000) fn_803887BC(p,buf,end);
 else fn_803885D4(p,buf,end);
 ((f32*)lbl_8056E500)[16]=saved;
+}
+
+void fn_80388A78(void **arg0, s32 arg1, s32 arg2) {
+void fn_80388C98(void);
+s32 fn_80388CAC(s32);
+void fn_8038E668(u16*,u16*,s32);
+void fn_8038E8B8(s32,s32,s32,s32,s32,s32*);
+void fn_8038D0F4();
+void fn_8039E2A8(s32,s32,s32);
+extern u8 lbl_8056EA30[48];
+extern f32 lbl_8056FB08;
+extern s32 lbl_8056E500[];
+
+s32 mtx[12];
+f32 scale;
+u8 *end;
+u8 *buf2; /* copy of buf: its own variable (scheduling) */
+s32 n;
+u8 *buf;
+s32 idx;
+void *p = *arg0;
+fn_80388C98();
+n = M2C_FIELD(p,s16*,4) + M2C_FIELD(p,s16*,0x14);
+buf = (u8*)fn_80388CAC(n*0x60);
+idx = fn_80388CAC(M2C_FIELD(p,s16*,4)*2);
+fn_8038E668((u16*)idx,M2C_FIELD(p,u16**,8),M2C_FIELD(p,s16*,4));
+scale = ((f32*)lbl_8056E500)[16];
+((f32*)lbl_8056E500)[16] = lbl_8056FB08;
+end = buf+n*0x30;
+buf2 = buf;
+fn_8038D0F4(lbl_8056EA30);
+while(arg2>0) {
+fn_8039E2A8((s32)mtx,(s32)lbl_8056EA30,arg1);
+fn_8038E8B8((s32)buf2,M2C_FIELD(p,s32*,0x10),M2C_FIELD(p,s32*,0xC),idx,M2C_FIELD(p,s16*,4),mtx);
+if(M2C_FIELD(p,u32*,0)&0x8000) fn_803887BC(p,buf2,end);
+else fn_803885D4(p,buf2,end);
+arg2--; arg1+=0x30;
+}
+((f32*)lbl_8056E500)[16] = scale;
 }
 
 void fn_80388C98(void);

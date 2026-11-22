@@ -146,8 +146,6 @@ struct Writer4C60 { TextState2B base; f32 limit,charSpace,lineSpace; s32 tab; u3
 extern "C" Reader4C60 fn_80293280(void *);
 #pragma cplusplus reset
 
-extern const f32 lbl_80575240;
-extern const f32 lbl_80575244;
 
 typedef struct {
     s32 v[16];
@@ -187,13 +185,11 @@ f32 Print__Q34nw4r2ut10CharWriterFUs(void *arg0,s32 arg1);
 void *fn_802B36F0(S802B36F0 *arg0) {
     M2C_UNK __ct__Q34nw4r2ut10CharWriterFv();
     extern M2C_UNK lbl_8057021C;
-    extern const f32 lbl_80575240;
-    extern const f32 lbl_80575244;
 
     __ct__Q34nw4r2ut10CharWriterFv();
-    arg0->f4C = lbl_80575240;
-    arg0->f50 = lbl_80575244;
-    arg0->f54 = lbl_80575244;
+    arg0->f4C = 3.4028235e+38f;
+    arg0->f50 = 0.0f;
+    arg0->f54 = 0.0f;
     arg0->f58 = 4;
     arg0->f5C = 0;
     arg0->f60 = &lbl_8057021C;
@@ -262,7 +258,6 @@ M2C_UNK vsnprintf();
 Obj802B42E0 obj;
 f32 rect[4];
 va_list ap;
-extern const f32 lbl_80575244;
 void * v60t;
 s32 v5Ct;
 s32 v58t;
@@ -292,10 +287,10 @@ s32 v1;
 s32 v0;
 s32 n;
 char *buf;
-rect[0] = lbl_80575244;
-rect[1] = lbl_80575244;
-rect[2] = lbl_80575244;
-rect[3] = lbl_80575244;
+rect[0] = 0.0f;
+rect[1] = 0.0f;
+rect[2] = 0.0f;
+rect[3] = 0.0f;
 *(u32 *)&ap = 0x02000000;
 ap->overflow_arg_area = (char *)&ap + 0xE0;
 ap->reg_save_area = (char *)&ap - 0x60;
@@ -373,7 +368,6 @@ M2C_UNK vsnprintf();
 Obj802B42E0 obj;
 f32 rect[4];
 va_list ap;
-extern const f32 lbl_80575244;
 void * v60t;
 s32 v5Ct;
 s32 v58t;
@@ -403,10 +397,10 @@ s32 v1;
 s32 v0;
 s32 n;
 char *buf;
-rect[0] = lbl_80575244;
-rect[1] = lbl_80575244;
-rect[2] = lbl_80575244;
-rect[3] = lbl_80575244;
+rect[0] = 0.0f;
+rect[1] = 0.0f;
+rect[2] = 0.0f;
+rect[3] = 0.0f;
 *(u32 *)&ap = 0x02000000;
 ap->overflow_arg_area = (char *)&ap + 0xE0;
 ap->reg_save_area = (char *)&ap - 0x60;
@@ -680,11 +674,10 @@ void fn_802B3EC0(Obj802B42E0 *arg0, s32 arg1, char *fmt, void *ap) {
 
 f32 fn_802B4040(const Obj802B42E0 *arg0, s32 arg1, s32 arg2) {
 void fn_802B5230();
-extern const f32 lbl_80575244;
 Obj802B42E0 obj;
 f32 rect[4];
 f32 zero;
-zero = lbl_80575244;
+zero = 0.0f;
 rect[0] = zero;
 rect[1] = zero;
 rect[2] = zero;
@@ -707,11 +700,10 @@ return rect[2] - rect[0];
 }
 f32 fn_802B4190(const Obj802B42E0 *arg0, s32 arg1, s32 arg2) {
 void fn_802B5230();
-extern const f32 lbl_80575244;
 Obj802B42E0 obj;
 f32 rect[4];
 f32 zero;
-zero = lbl_80575244;
+zero = 0.0f;
 rect[0] = zero;
 rect[1] = zero;
 rect[2] = zero;
@@ -1012,17 +1004,16 @@ void fn_802B4AF0(void) {
 
 f32 fn_802B4B00(Obj802B42E0 *arg0, char *arg1, s32 arg2) {
     M2C_UNK fn_802B4C60(void *, void *, void *, s32);
-    extern const f32 lbl_80575244;
     char *str;
     f32 w;
     f32 rect[4];
     Obj802B42E0 sp20;
 
     str = arg1;
-    rect[0] = lbl_80575244;
-    rect[1] = lbl_80575244;
-    rect[2] = lbl_80575244;
-    rect[3] = lbl_80575244;
+    rect[0] = 0.0f;
+    rect[1] = 0.0f;
+    rect[2] = 0.0f;
+    rect[3] = 0.0f;
     M2C_FIELD(&sp20, s32 *, 0x00) = ((S802B37B0 *)arg0)->f0;
     M2C_FIELD(&sp20, s32 *, 0x04) = ((S802B37B0 *)arg0)->f4;
     M2C_FIELD(&sp20, s32 *, 0x08) = ((S802B37B0 *)arg0)->f8;
@@ -1047,8 +1038,8 @@ f32 fn_802B4B00(Obj802B42E0 *arg0, char *arg1, s32 arg2) {
     M2C_FIELD(&sp20, s32 *, 0x58) = ((S802B37B0 *)arg0)->f58;
     M2C_FIELD(&sp20, s32 *, 0x5C) = ((S802B37B0 *)arg0)->f5C;
     M2C_FIELD(&sp20, s32 *, 0x60) = ((S802B37B0 *)arg0)->f60;
-    M2C_FIELD(&sp20, f32 *, 0x2C) = lbl_80575244;
-    M2C_FIELD(&sp20, f32 *, 0x30) = lbl_80575244;
+    M2C_FIELD(&sp20, f32 *, 0x2C) = 0.0f;
+    M2C_FIELD(&sp20, f32 *, 0x30) = 0.0f;
     fn_802B4C60(&sp20, rect, &str, arg2);
     w = rect[2] - rect[0];
     __dt__Q44nw4r2ut10CharWriter12ColorMappingFv(&sp20, 0);
@@ -1058,33 +1049,31 @@ f32 fn_802B4B00(Obj802B42E0 *arg0, char *arg1, s32 arg2) {
 #pragma cplusplus on
 
 extern "C" M2C_UNK fn_802B4C60(void *a0, void *a1, void *a2, s32 len) {
-extern const f32 lbl_80575240;
-extern const f32 lbl_80575244;
 Writer4C60 *w = (Writer4C60 *)a0;
 Rect4C60 *rect = (Rect4C60 *)a1;
 const char **pStr = (const char **)a2;
 const char *start=*pStr;
 const char *end = start + len;
-bool useLimit = w->limit < lbl_80575240;
+bool useLimit = w->limit < 3.4028235e+38f;
 Context4C60 ctx = { w, start, 0, 0, 0 };
-f32 x = lbl_80575244;
+f32 x = 0.0f;
 f32 scale;
 bool space = 0;
 bool over = 0;
 const char *prev;
-Rect4C60 maxR = {lbl_80575244,lbl_80575244,lbl_80575244,lbl_80575244};
+Rect4C60 maxR = {x, x, x, x};
 Reader4C60 reader;
 u16 code;
 f32 top;
 f32 lh;
 Rect4C60 r;
 ((void (*)(Reader4C60 *, void *))fn_80293280)(&reader, w->base.font);
-rect->l = lbl_80575244;
-rect->r = lbl_80575244;
+rect->l = 0.0f;
+rect->r = 0.0f;
 { s32 h=w->base.font ? ((Font4C60 *)w->base.font)->height() : 0; f32 scale=w->base.scaleY; f32 height=(f32)h; top=w->lineSpace+height*scale; }
-rect->t = lbl_80575244 > top ? top : lbl_80575244;
+rect->t = 0.0f > top ? top : 0.0f;
 { s32 h=w->base.font ? ((Font4C60 *)w->base.font)->height() : 0; f32 scale=w->base.scaleY; f32 height=(f32)h; lh=w->lineSpace+height*scale; }
-rect->b = lbl_80575244 < lh ? lh : lbl_80575244;
+rect->b = 0.0f < lh ? lh : 0.0f;
 maxR.l=rect->l;maxR.t=rect->t;maxR.r=rect->r;maxR.b=rect->b;
 prev = 0;
 reader.p = start;
@@ -1092,7 +1081,7 @@ code = (reader.*reader.next)();
 while (reader.p <= end) {
 if (code < ' ') {
 s32 op;
-r.t = lbl_80575244; r.r = lbl_80575244; r.b = lbl_80575244;
+r.t = 0.0f; r.r = 0.0f; r.b = 0.0f;
 ctx.str = reader.p;
 ctx.flags = !space;
 r.l = x;
@@ -1125,10 +1114,10 @@ M2C_FIELD(&copy, f32 *, 0x54) = M2C_FIELD(w, f32 *, 0x54);
 M2C_FIELD(&copy, s32 *, 0x58) = M2C_FIELD(w, s32 *, 0x58);
 M2C_FIELD(&copy, s32 *, 0x5C) = M2C_FIELD(w, s32 *, 0x5C);
 M2C_FIELD(&copy, s32 *, 0x60) = M2C_FIELD(w, s32 *, 0x60);
-r2.l = lbl_80575244; r2.t = lbl_80575244; r2.r = lbl_80575244; r2.b = lbl_80575244;
+r2.l = 0.0f; r2.t = 0.0f; r2.r = 0.0f; r2.b = 0.0f;
 ctx2.writer = &copy;
 copy.tag->calc(&r2, code, &ctx2);
-if (r2.r - r2.l > lbl_80575244 && copy.base.x - ctx.x > w->limit) {
+if (r2.r - r2.l > 0.0f && copy.base.x - ctx.x > w->limit) {
 over = 1; code = '\n'; reader.p = prev;
 __dt__Q44nw4r2ut10CharWriter12ColorMappingFv(&copy, 0);
 continue;
@@ -1147,7 +1136,7 @@ else if (op == 1) space = 0;
 else if (op == 2) space = 1;
 else if (op == 3) break;
 } else {
-f32 cx = lbl_80575244;
+f32 cx = 0.0f;
 if (space) cx += w->charSpace;
 if (w->base.flag) cx += w->base.width;
 else { scale = w->base.scaleX; s32 width = ((Font4C60 *)w->base.font)->width(code); cx += (f32)width * scale; }
@@ -1174,12 +1163,11 @@ f32 fn_802B5220(S802B5220 *arg0) {
 
 void fn_802B5230(void *arg0, f32 *out, s32 text, s32 count) {
 M2C_UNK fn_802B4C60(void *, void *, void *, s32);
-extern const f32 lbl_80575244;
 f32 box[4]; s32 pos=text; s32 end=text+count; f32 x;
-out[0]=lbl_80575244;out[2]=lbl_80575244;out[1]=lbl_80575244;out[3]=lbl_80575244;
-((S802B37B0 *)arg0)->f2C=lbl_80575244;((S802B37B0 *)arg0)->f30=lbl_80575244;
+out[0]=0.0f;out[2]=0.0f;out[1]=0.0f;out[3]=0.0f;
+((S802B37B0 *)arg0)->f2C=0.0f;((S802B37B0 *)arg0)->f30=0.0f;
 do {
-box[0]=lbl_80575244;box[1]=lbl_80575244;box[2]=lbl_80575244;box[3]=lbl_80575244;
+box[0]=0.0f;box[1]=0.0f;box[2]=0.0f;box[3]=0.0f;
 fn_802B4C60(arg0,box,&pos,count);
 x=box[0]; count=end-pos;
 out[0]=out[0]>x?x:out[0];
@@ -1193,8 +1181,6 @@ f32 fn_802B5B50(Obj802B42E0 *, f32 *, f32 *, s32, s32);
 #pragma push
 #pragma cplusplus on
 extern "C" f32 fn_802B5340(void *arg0, char *str, s32 len, s32 keepY) {
-extern const f32 lbl_80575240;
-extern const f32 lbl_80575244;
 extern const f32 lbl_80575250;
 f32 half;
 f32 zero;
@@ -1216,7 +1202,7 @@ Reader4C60 reader;
 sx = ((Writer4C60 *)arg0)->base.x;
 y0 = ((Writer4C60 *)arg0)->base.y;
 sy = y0;
-useLimit = ((Writer4C60 *)arg0)->limit < lbl_80575240;
+useLimit = ((Writer4C60 *)arg0)->limit < 3.4028235e+38f;
 prev = str;
 lineStart = str;
 space = 0;
@@ -1229,7 +1215,7 @@ ctx.y = sy;
 ((void (*)(Reader4C60 *, void *))fn_80293280)(&reader, ((Writer4C60 *)arg0)->base.font);
 reader.p = str;
 code = (reader.*reader.next)();
-zero = lbl_80575244;
+zero = 0.0f;
 half = lbl_80575250;
 while (reader.p - str <= len) {
 if (code < ' ') {
@@ -1366,7 +1352,7 @@ savedY = ((Writer4C60 *)arg0)->base.y;
 if (useLimit && prev != lineStart) {
 f32 cw;
 x = ((Writer4C60 *)arg0)->base.x;
-if (space) sp = ((Writer4C60 *)arg0)->charSpace; else sp = lbl_80575244;
+if (space) sp = ((Writer4C60 *)arg0)->charSpace; else sp = 0.0f;
 if (((Writer4C60 *)arg0)->base.flag) cw = ((Writer4C60 *)arg0)->base.width;
 else { f32 scale = ((Writer4C60 *)arg0)->base.scaleX; cw = WriterScale7CB0((f32)((Font4C60 *)((Writer4C60 *)arg0)->base.font)->width(code), scale); }
 if (cw + (sp + (x - sx)) > ((Writer4C60 *)arg0)->limit) {
@@ -1399,7 +1385,6 @@ return result;
 f32 fn_802B5B50(Obj802B42E0 *arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 arg4) {
 void fn_802B5230();
 M2C_UNK fn_802B4C60(void *, void *, void *, s32);
-extern const f32 lbl_80575244;
 extern const f32 lbl_80575250;
 Obj802B42E0 objA, objB, objC;
 f32 rectA[4], rectB[4], rectC[4];
@@ -1408,7 +1393,7 @@ f32 width, height, extent;
 s32 flags, pair1, pair0;
 u32 mode;
 flags=arg0->tail.unk5C;
-width=lbl_80575244;
+width=0.0f;
 mode=flags&0x333;
 height=width;
 if (mode!=0x300 && (s32)mode!=0) {
@@ -1451,7 +1436,7 @@ flags=arg0->tail.unk5C;
 mode=flags&3;
 if(mode==1) {
 strB=arg3;
-rectB[0]=lbl_80575244;rectB[1]=lbl_80575244;rectB[2]=lbl_80575244;rectB[3]=lbl_80575244;
+rectB[0]=0.0f;rectB[1]=0.0f;rectB[2]=0.0f;rectB[3]=0.0f;
 objB.head.v[0]=arg0->head.v[0];
 objB.head.v[1]=arg0->head.v[1];
 objB.head.v[2]=arg0->head.v[2];
@@ -1476,14 +1461,14 @@ objB.tail.unk54=arg0->tail.unk54;
 objB.tail.unk58=arg0->tail.unk58;
 objB.tail.unk5C=flags; objB.tail.unk60=arg0->tail.unk60;
 
-M2C_FIELD(&objB,f32 *,0x2C)=lbl_80575244;M2C_FIELD(&objB,f32 *,0x30)=lbl_80575244;
+M2C_FIELD(&objB,f32 *,0x2C)=0.0f;M2C_FIELD(&objB,f32 *,0x30)=0.0f;
 fn_802B4C60(&objB,rectB,&strB,arg4);
 extent=rectB[2]-rectB[0];
 __dt__Q44nw4r2ut10CharWriter12ColorMappingFv(&objB,0);
 { f32 scale=lbl_80575250; f32 delta=width-extent; ((S802B37B0 *)arg0)->f2C=*arg1+delta*scale; }
 } else if(mode==2) {
 strC=arg3;
-rectC[0]=lbl_80575244;rectC[1]=lbl_80575244;rectC[2]=lbl_80575244;rectC[3]=lbl_80575244;
+rectC[0]=0.0f;rectC[1]=0.0f;rectC[2]=0.0f;rectC[3]=0.0f;
 objC.head.v[0]=arg0->head.v[0];
 objC.head.v[1]=arg0->head.v[1];
 objC.head.v[2]=arg0->head.v[2];
@@ -1508,7 +1493,7 @@ objC.tail.unk54=arg0->tail.unk54;
 objC.tail.unk58=arg0->tail.unk58;
 objC.tail.unk5C=flags; objC.tail.unk60=arg0->tail.unk60;
 
-M2C_FIELD(&objC,f32 *,0x2C)=lbl_80575244;M2C_FIELD(&objC,f32 *,0x30)=lbl_80575244;
+M2C_FIELD(&objC,f32 *,0x2C)=0.0f;M2C_FIELD(&objC,f32 *,0x30)=0.0f;
 fn_802B4C60(&objC,rectC,&strC,arg4);
 extent=rectC[2]-rectC[0];
 __dt__Q44nw4r2ut10CharWriter12ColorMappingFv(&objC,0);
@@ -1525,13 +1510,11 @@ s32 fn_802B6030(S802B6030 *arg0, s32 arg1, s32 arg2) {
 void *fn_802B6050(S802B36F0 *arg0) {
     M2C_UNK __ct__Q34nw4r2ut10CharWriterFv();
     extern M2C_UNK lbl_80570224;
-    extern const f32 lbl_80575240;
-    extern const f32 lbl_80575244;
 
     __ct__Q34nw4r2ut10CharWriterFv();
-    arg0->f4C = lbl_80575240;
-    arg0->f50 = lbl_80575244;
-    arg0->f54 = lbl_80575244;
+    arg0->f4C = 3.4028235e+38f;
+    arg0->f50 = 0.0f;
+    arg0->f54 = 0.0f;
     arg0->f58 = 4;
     arg0->f5C = 0;
     arg0->f60 = &lbl_80570224;
@@ -1600,7 +1583,6 @@ M2C_UNK fn_80220694();
 Obj802B42E0 obj;
 f32 rect[4];
 va_list ap;
-extern const f32 lbl_80575244;
 void * v60t;
 s32 v5Ct;
 s32 v58t;
@@ -1630,10 +1612,10 @@ s32 v1;
 s32 v0;
 s32 n;
 char *buf;
-rect[0] = lbl_80575244;
-rect[1] = lbl_80575244;
-rect[2] = lbl_80575244;
-rect[3] = lbl_80575244;
+rect[0] = 0.0f;
+rect[1] = 0.0f;
+rect[2] = 0.0f;
+rect[3] = 0.0f;
 *(u32 *)&ap = 0x02000000;
 ap->overflow_arg_area = (char *)&ap + 0xE0;
 ap->reg_save_area = (char *)&ap - 0x60;
@@ -1711,7 +1693,6 @@ M2C_UNK fn_80220694();
 Obj802B42E0 obj;
 f32 rect[4];
 va_list ap;
-extern const f32 lbl_80575244;
 void * v60t;
 s32 v5Ct;
 s32 v58t;
@@ -1741,10 +1722,10 @@ s32 v1;
 s32 v0;
 s32 n;
 char *buf;
-rect[0] = lbl_80575244;
-rect[1] = lbl_80575244;
-rect[2] = lbl_80575244;
-rect[3] = lbl_80575244;
+rect[0] = 0.0f;
+rect[1] = 0.0f;
+rect[2] = 0.0f;
+rect[3] = 0.0f;
 *(u32 *)&ap = 0x02000000;
 ap->overflow_arg_area = (char *)&ap + 0xE0;
 ap->reg_save_area = (char *)&ap - 0x60;
@@ -2019,11 +2000,10 @@ void fn_802B6820(Obj802B42E0 *arg0, s32 arg1, char *fmt, void *ap) {
 
 f32 fn_802B69A0(const Obj802B42E0 *arg0, s32 arg1, s32 arg2) {
 void fn_802B7B90();
-extern const f32 lbl_80575244;
 Obj802B42E0 obj;
 f32 rect[4];
 f32 zero;
-zero = lbl_80575244;
+zero = 0.0f;
 rect[0] = zero;
 rect[1] = zero;
 rect[2] = zero;
@@ -2047,11 +2027,10 @@ return rect[2] - rect[0];
 
 f32 fn_802B6AF0(const Obj802B42E0 *arg0, s32 arg1, s32 arg2) {
 void fn_802B7B90();
-extern const f32 lbl_80575244;
 Obj802B42E0 obj;
 f32 rect[4];
 f32 zero;
-zero = lbl_80575244;
+zero = 0.0f;
 rect[0] = zero;
 rect[1] = zero;
 rect[2] = zero;
@@ -2351,17 +2330,16 @@ void fn_802B7450(void) {
 
 f32 fn_802B7460(Obj802B42E0 *arg0, char *arg1, s32 arg2) {
     M2C_UNK fn_802B75C0();
-    extern const f32 lbl_80575244;
     char *str;
     f32 w;
     f32 rect[4];
     Obj802B42E0 sp20;
 
     str = arg1;
-    rect[0] = lbl_80575244;
-    rect[1] = lbl_80575244;
-    rect[2] = lbl_80575244;
-    rect[3] = lbl_80575244;
+    rect[0] = 0.0f;
+    rect[1] = 0.0f;
+    rect[2] = 0.0f;
+    rect[3] = 0.0f;
     M2C_FIELD(&sp20, s32 *, 0x00) = ((S802B37B0 *)arg0)->f0;
     M2C_FIELD(&sp20, s32 *, 0x04) = ((S802B37B0 *)arg0)->f4;
     M2C_FIELD(&sp20, s32 *, 0x08) = ((S802B37B0 *)arg0)->f8;
@@ -2386,8 +2364,8 @@ f32 fn_802B7460(Obj802B42E0 *arg0, char *arg1, s32 arg2) {
     M2C_FIELD(&sp20, s32 *, 0x58) = ((S802B37B0 *)arg0)->f58;
     M2C_FIELD(&sp20, s32 *, 0x5C) = ((S802B37B0 *)arg0)->f5C;
     M2C_FIELD(&sp20, s32 *, 0x60) = ((S802B37B0 *)arg0)->f60;
-    M2C_FIELD(&sp20, f32 *, 0x2C) = lbl_80575244;
-    M2C_FIELD(&sp20, f32 *, 0x30) = lbl_80575244;
+    M2C_FIELD(&sp20, f32 *, 0x2C) = 0.0f;
+    M2C_FIELD(&sp20, f32 *, 0x30) = 0.0f;
     fn_802B75C0(&sp20, rect, &str, arg2);
     w = rect[2] - rect[0];
     __dt__Q44nw4r2ut10CharWriter12ColorMappingFv(&sp20, 0);
@@ -2396,33 +2374,31 @@ f32 fn_802B7460(Obj802B42E0 *arg0, char *arg1, s32 arg2) {
 
 s32 fn_802B75C0(Obj802B42E0 *arg0, f32 *rectArg, const char **ppStr, s32 len) {
 #pragma cplusplus on
-extern const f32 lbl_80575240;
-extern const f32 lbl_80575244;
 Writer4C60 *w = (Writer4C60 *)arg0;
 Rect4C60 *rect = (Rect4C60 *)rectArg;
 const char **pStr = ppStr;
 const char *start=*pStr;
 const char *end = start + len*2;
-bool useLimit = w->limit < lbl_80575240;
+bool useLimit = w->limit < 3.4028235e+38f;
 Context4C60 ctx = { w, start, 0, 0, 0 };
-f32 x = lbl_80575244;
+f32 x = 0.0f;
 f32 scale;
 bool space = 0;
 bool over = 0;
 const char *prev;
-Rect4C60 maxR = {lbl_80575244,lbl_80575244,lbl_80575244,lbl_80575244};
+Rect4C60 maxR = {x, x, x, x};
 Reader4C60 reader;
 u16 code;
 f32 top;
 f32 lh;
 Rect4C60 r;
 ((void (*)(Reader4C60 *, void *))fn_80293280)(&reader, w->base.font);
-rect->l = lbl_80575244;
-rect->r = lbl_80575244;
+rect->l = 0.0f;
+rect->r = 0.0f;
 { s32 h=w->base.font ? ((Font4C60 *)w->base.font)->height() : 0; f32 scale=w->base.scaleY; f32 height=(f32)h; top=w->lineSpace+height*scale; }
-rect->t = lbl_80575244 > top ? top : lbl_80575244;
+rect->t = 0.0f > top ? top : 0.0f;
 { s32 h=w->base.font ? ((Font4C60 *)w->base.font)->height() : 0; f32 scale=w->base.scaleY; f32 height=(f32)h; lh=w->lineSpace+height*scale; }
-rect->b = lbl_80575244 < lh ? lh : lbl_80575244;
+rect->b = 0.0f < lh ? lh : 0.0f;
 maxR.l=rect->l;maxR.t=rect->t;maxR.r=rect->r;maxR.b=rect->b;
 prev = 0;
 reader.p = start;
@@ -2430,7 +2406,7 @@ code = (reader.*reader.next)();
 while (reader.p <= end) {
 if (code < ' ') {
 s32 op;
-r.t = lbl_80575244; r.r = lbl_80575244; r.b = lbl_80575244;
+r.t = 0.0f; r.r = 0.0f; r.b = 0.0f;
 ctx.str = reader.p;
 ctx.flags = !space;
 r.l = x;
@@ -2463,10 +2439,10 @@ M2C_FIELD(&copy, f32 *, 0x54) = M2C_FIELD(w, f32 *, 0x54);
 M2C_FIELD(&copy, s32 *, 0x58) = M2C_FIELD(w, s32 *, 0x58);
 M2C_FIELD(&copy, s32 *, 0x5C) = M2C_FIELD(w, s32 *, 0x5C);
 M2C_FIELD(&copy, s32 *, 0x60) = M2C_FIELD(w, s32 *, 0x60);
-r2.l = lbl_80575244; r2.t = lbl_80575244; r2.r = lbl_80575244; r2.b = lbl_80575244;
+r2.l = 0.0f; r2.t = 0.0f; r2.r = 0.0f; r2.b = 0.0f;
 ctx2.writer = &copy;
 copy.tag->calc(&r2, code, &ctx2);
-if (r2.r - r2.l > lbl_80575244 && copy.base.x - ctx.x > w->limit) {
+if (r2.r - r2.l > 0.0f && copy.base.x - ctx.x > w->limit) {
 over = 1; code = '\n'; reader.p = prev;
 __dt__Q44nw4r2ut10CharWriter12ColorMappingFv(&copy, 0);
 continue;
@@ -2485,7 +2461,7 @@ else if (op == 1) space = 0;
 else if (op == 2) space = 1;
 else if (op == 3) break;
 } else {
-f32 cx = lbl_80575244;
+f32 cx = 0.0f;
 if (space) cx += w->charSpace;
 if (w->base.flag) cx += w->base.width;
 else { scale = w->base.scaleX; s32 width = ((Font4C60 *)w->base.font)->width(code); cx += (f32)width * scale; }
@@ -2512,12 +2488,11 @@ f32 fn_802B7B80(S802B5220 *arg0) {
 
 void fn_802B7B90(void *arg0, f32 *out, s32 text, s32 count) {
 M2C_UNK fn_802B75C0();
-extern const f32 lbl_80575244;
 f32 box[4]; s32 pos=text; s32 end=text+count*2; f32 x;
-out[0]=lbl_80575244;out[2]=lbl_80575244;out[1]=lbl_80575244;out[3]=lbl_80575244;
-((S802B37B0 *)arg0)->f2C=lbl_80575244;((S802B37B0 *)arg0)->f30=lbl_80575244;
+out[0]=0.0f;out[2]=0.0f;out[1]=0.0f;out[3]=0.0f;
+((S802B37B0 *)arg0)->f2C=0.0f;((S802B37B0 *)arg0)->f30=0.0f;
 do {
-box[0]=lbl_80575244;box[1]=lbl_80575244;box[2]=lbl_80575244;box[3]=lbl_80575244;
+box[0]=0.0f;box[1]=0.0f;box[2]=0.0f;box[3]=0.0f;
 fn_802B75C0(arg0,box,&pos,count);
 x=box[0]; count=(end-pos)/2;
 out[0]=out[0]>x?x:out[0];
@@ -2531,8 +2506,6 @@ f32 fn_802B84E0(Obj802B42E0 *, f32 *, f32 *, s32, s32);
 #pragma push
 #pragma cplusplus on
 extern "C" f32 fn_802B7CB0(S802B37B0 *arg0, char *str, s32 len, s32 keepY) {
-extern const f32 lbl_80575240;
-extern const f32 lbl_80575244;
 extern const f32 lbl_80575250;
 f32 half;
 f32 zero;
@@ -2554,7 +2527,7 @@ Reader4C60 reader;
 sx = ((Writer4C60 *)arg0)->base.x;
 y0 = ((Writer4C60 *)arg0)->base.y;
 sy = y0;
-useLimit = ((Writer4C60 *)arg0)->limit < lbl_80575240;
+useLimit = ((Writer4C60 *)arg0)->limit < 3.4028235e+38f;
 prev = str;
 lineStart = str;
 space = 0;
@@ -2567,7 +2540,7 @@ ctx.y = sy;
 ((void (*)(Reader4C60 *, void *))fn_80293280)(&reader, ((Writer4C60 *)arg0)->base.font);
 reader.p = str;
 code = (reader.*reader.next)();
-zero = lbl_80575244;
+zero = 0.0f;
 half = lbl_80575250;
 while ((const u16 *)reader.p - (const u16 *)str <= len) {
 if (code < ' ') {
@@ -2704,7 +2677,7 @@ savedY = ((Writer4C60 *)arg0)->base.y;
 if (useLimit && prev != lineStart) {
 f32 cw;
 x = ((Writer4C60 *)arg0)->base.x;
-if (space) sp = ((Writer4C60 *)arg0)->charSpace; else sp = lbl_80575244;
+if (space) sp = ((Writer4C60 *)arg0)->charSpace; else sp = 0.0f;
 if (((Writer4C60 *)arg0)->base.flag) cw = ((Writer4C60 *)arg0)->base.width;
 else { f32 scale = ((Writer4C60 *)arg0)->base.scaleX; cw = WriterScale7CB0((f32)((Font4C60 *)((Writer4C60 *)arg0)->base.font)->width(code), scale); }
 if (cw + (sp + (x - sx)) > ((Writer4C60 *)arg0)->limit) {
@@ -2737,7 +2710,6 @@ return result;
 f32 fn_802B84E0(Obj802B42E0 *arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 arg4) {
 void fn_802B7B90();
 M2C_UNK fn_802B75C0();
-extern const f32 lbl_80575244;
 extern const f32 lbl_80575250;
 Obj802B42E0 objA, objB, objC;
 f32 rectA[4], rectB[4], rectC[4];
@@ -2746,7 +2718,7 @@ f32 width, height, extent;
 s32 flags, pair1, pair0;
 u32 mode;
 flags=arg0->tail.unk5C;
-width=lbl_80575244;
+width=0.0f;
 mode=flags&0x333;
 height=width;
 if (mode!=0x300 && (s32)mode!=0) {
@@ -2789,7 +2761,7 @@ flags=arg0->tail.unk5C;
 mode=flags&3;
 if(mode==1) {
 strB=arg3;
-rectB[0]=lbl_80575244;rectB[1]=lbl_80575244;rectB[2]=lbl_80575244;rectB[3]=lbl_80575244;
+rectB[0]=0.0f;rectB[1]=0.0f;rectB[2]=0.0f;rectB[3]=0.0f;
 objB.head.v[0]=arg0->head.v[0];
 objB.head.v[1]=arg0->head.v[1];
 objB.head.v[2]=arg0->head.v[2];
@@ -2814,14 +2786,14 @@ objB.tail.unk54=arg0->tail.unk54;
 objB.tail.unk58=arg0->tail.unk58;
 objB.tail.unk5C=flags; objB.tail.unk60=arg0->tail.unk60;
 
-M2C_FIELD(&objB,f32 *,0x2C)=lbl_80575244;M2C_FIELD(&objB,f32 *,0x30)=lbl_80575244;
+M2C_FIELD(&objB,f32 *,0x2C)=0.0f;M2C_FIELD(&objB,f32 *,0x30)=0.0f;
 fn_802B75C0(&objB,rectB,&strB,arg4);
 extent=rectB[2]-rectB[0];
 __dt__Q44nw4r2ut10CharWriter12ColorMappingFv(&objB,0);
 { f32 scale=lbl_80575250; f32 delta=width-extent; f32 prod=delta*scale; ((S802B37B0 *)arg0)->f2C=*arg1+prod; }
 } else if(mode==2) {
 strC=arg3;
-rectC[0]=lbl_80575244;rectC[1]=lbl_80575244;rectC[2]=lbl_80575244;rectC[3]=lbl_80575244;
+rectC[0]=0.0f;rectC[1]=0.0f;rectC[2]=0.0f;rectC[3]=0.0f;
 objC.head.v[0]=arg0->head.v[0];
 objC.head.v[1]=arg0->head.v[1];
 objC.head.v[2]=arg0->head.v[2];
@@ -2846,7 +2818,7 @@ objC.tail.unk54=arg0->tail.unk54;
 objC.tail.unk58=arg0->tail.unk58;
 objC.tail.unk5C=flags; objC.tail.unk60=arg0->tail.unk60;
 
-M2C_FIELD(&objC,f32 *,0x2C)=lbl_80575244;M2C_FIELD(&objC,f32 *,0x30)=lbl_80575244;
+M2C_FIELD(&objC,f32 *,0x2C)=0.0f;M2C_FIELD(&objC,f32 *,0x30)=0.0f;
 fn_802B75C0(&objC,rectC,&strC,arg4);
 extent=rectC[2]-rectC[0];
 __dt__Q44nw4r2ut10CharWriter12ColorMappingFv(&objC,0);

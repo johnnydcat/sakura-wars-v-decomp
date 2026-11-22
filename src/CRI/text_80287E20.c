@@ -564,3 +564,26 @@ void fn_8028909C(void);
 
 void fn_8026EC24(s32 arg0, s32 arg1);
 
+/* rest of this file's literal pool: the doubles the code reads at lbl_803D2500 + 0x10..0x30, then a float */
+#pragma force_active on
+const f64 lbl_803D2510[5] = {1.0, 65535.0, 2147483647.0, 4503599627370496.0, 16777215.0};
+const f32 lbl_803D2538 = -14.0f;
+/* string pool of this file (the code addresses the strings from its start) */
+const u8 lbl_803D253C[0x1F4] =
+    "ZMHDR\0"
+    "SFXINFE\0"
+    "ZMVFRM\0"
+    "ZMFSIZE\0"
+    "%lx\0"
+    "ZMFDATA\0"
+    "%lx %lx %lx\0"
+    "E201314: SFXZ_SetZclip : zclip is invalid.\0"
+    "COMPO\0"
+    "E201315: sfxcnv_CnvFrmZcmn : zclip is not set.\0"
+    "E201191: SFX_CnvFrmZcmn : frmfmt is not support.\0"
+    "E05070810: please set pitch by mwPlyFxSetOutBufPitchHeight().\0"
+    "E05070811: please set pitch by mwPlyFxSetOutBufPitchHeight().\0"
+    "E201313: sfxcnv_CnvZbitToCft : zbit is invalid.\0"
+    "E05070812: please set pitch by mwPlyFxSetOutBufPitchHeight().\0"
+    "E05070813: please set pitch by mwPlyFxSetOutBufPitchHeight().";
+#pragma force_active reset

@@ -379,7 +379,6 @@ config.libs = [
         "objects": [
 
             Object(Matching, "auto_data/rodata_803D2500.c", extra_cflags=["-sdata 0", "-sdata2 0"]),
-            Object(Matching, "auto_data/rodata_803D2510.c", extra_cflags=["-sdata 0", "-sdata2 0"]),
 
 
 
@@ -391,19 +390,34 @@ config.libs = [
 
 
 
-            Object(Matching, "auto_data/sdata2_80575240.c", extra_cflags=["-sdata 4096", "-sdata2 4096"]),
 
             Object(Matching, "auto/text_800067A0.c", extra_cflags=cflags_game_extra),
             Object(Matching, "auto/text_8000B448.c", extra_cflags=cflags_game_extra),
             Object(Matching, "auto/text_8000B5C4.c", extra_cflags=cflags_game_extra),
+            Object(Matching, "auto/text_8000CD24.c", extra_cflags=cflags_game_extra),
+            Object(Matching, "auto/text_8000D224.c", extra_cflags=cflags_game_extra),
+            Object(Matching, "auto/text_8000D6D8.c", extra_cflags=cflags_game_extra),
+            Object(Matching, "auto/text_8000D868.c", extra_cflags=cflags_game_extra),
+            Object(Matching, "auto/text_8000E97C.c", extra_cflags=cflags_game_extra),
+            Object(Matching, "auto/text_8000EBB0.c", extra_cflags=cflags_game_extra),
             Object(Matching, "auto/text_8000EEEC.c", extra_cflags=cflags_game_extra),
+            Object(Matching, "auto/text_8000F1B0.c", extra_cflags=cflags_game_extra),
             Object(Matching, "auto/text_8000F2F4.c", extra_cflags=cflags_game_extra),
             Object(Matching, "auto/text_8000F60C.c", extra_cflags=cflags_game_extra),
             Object(Matching, "auto/text_8000FAB4.c", extra_cflags=cflags_game_extra),
+            Object(Matching, "auto/text_80010514.c", extra_cflags=cflags_game_extra),
             Object(Matching, "auto/text_80010CC0.c", extra_cflags=cflags_game_extra),
+            Object(Matching, "auto/text_80010EB8.c", extra_cflags=cflags_game_extra),
+            Object(Matching, "auto/text_80011318.c", extra_cflags=cflags_game_extra),
+            Object(Matching, "auto/text_80011434.c", extra_cflags=cflags_game_extra),
+            Object(Matching, "auto/text_80011568.c", extra_cflags=cflags_game_extra),
+            Object(Matching, "auto/text_800116B4.c", extra_cflags=cflags_game_extra),
+            Object(Matching, "auto/text_800117D0.c", extra_cflags=cflags_game_extra),
             Object(Matching, "auto/text_80011DF4.c", extra_cflags=cflags_game_extra),
             Object(Matching, "auto/text_800145BC.c", extra_cflags=cflags_game_extra),
             Object(Matching, "auto/text_800147A0.c", extra_cflags=cflags_game_extra),
+            Object(Matching, "auto/text_80015480.c", extra_cflags=cflags_game_extra),
+            Object(Matching, "auto/text_8001595C.c", extra_cflags=cflags_game_extra),
             Object(Matching, "auto/text_800160D8.c", extra_cflags=cflags_game_extra),
             Object(Matching, "auto/text_80016F70.c", extra_cflags=cflags_game_extra),
             Object(Matching, "auto/text_800171F8.c", extra_cflags=cflags_game_extra),
@@ -584,6 +598,8 @@ config.libs = [
             Object(Matching, "auto/text_8009802C.c", extra_cflags=cflags_game_extra),
             Object(Matching, "auto/text_800988B0.c", extra_cflags=cflags_game_extra),
             Object(Matching, "auto/text_80098F00.c", extra_cflags=[*cflags_game_extra, "-fp_contract off"]),
+            Object(Matching, "auto/text_8009A154.c", extra_cflags=[*cflags_game_extra, "-fp_contract off"]),
+            Object(Matching, "auto/text_8009A680.c", extra_cflags=[*cflags_game_extra, "-fp_contract off"]),
             Object(Matching, "auto/text_8009AFF8.c", extra_cflags=cflags_game_extra),
             Object(Matching, "auto/text_8009C45C.c", extra_cflags=cflags_game_extra),
             Object(Matching, "auto/text_8009D888.c", extra_cflags=cflags_game_extra),
@@ -866,6 +882,9 @@ config.libs = [
             Object(Matching, "auto/text_801C5960.c", extra_cflags=cflags_game_extra),
             Object(Matching, "auto/text_801C61A4.c", extra_cflags=cflags_game_extra),
             Object(Matching, "auto/text_801C8D28.c", extra_cflags=cflags_game_extra),
+            Object(Matching, "auto/text_801CC8E8.c", extra_cflags=cflags_game_extra),
+            Object(Matching, "auto/text_801CCFB4.c", extra_cflags=cflags_game_extra),
+            Object(Matching, "auto/text_801CD6E4.c", extra_cflags=cflags_game_extra),
             Object(Matching, "auto/text_801CDA38.c", extra_cflags=cflags_game_extra),
             Object(Matching, "auto/text_801CDD3C.c", extra_cflags=cflags_game_extra),
             Object(Matching, "auto/text_801CE104.c", extra_cflags=cflags_game_extra),
@@ -1017,7 +1036,6 @@ config.libs = [
             Object(Matching, "auto/text_803866D0.c", extra_cflags=cflags_align4),
             Object(Matching, "auto/text_80387FCC.c", extra_cflags=cflags_align4),
             Object(Matching, "auto/text_80388290.c", extra_cflags=[*cflags_align4, "-inline noauto", "-use_lmw_stmw on", "-opt nocse"]),
-            Object(Matching, "auto/text_80388A78.c", extra_cflags=cflags_align4),
             Object(Matching, "auto/text_80388B9C.c", extra_cflags=[*cflags_align4, "-inline noauto"]),
             Object(Matching, "auto/text_80388D7C.c", extra_cflags=cflags_align4),
             Object(Matching, "auto/text_8038D268.c", extra_cflags=[*cflags_align4, "-use_lmw_stmw on"]),

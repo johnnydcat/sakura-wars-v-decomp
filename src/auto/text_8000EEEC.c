@@ -1,4 +1,4 @@
-/* Functions from 0x8000EEEC to 0x8000F2F4, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x8000EEEC to 0x8000F1B0, a part of text_8000EEEC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj803B34F0.h"
@@ -94,6 +94,11 @@ void fn_800074F8(void *);
 void *fn_8000EFE0(Obj803DFB20 *, s32);
 void fn_8000F084(void);
 void fn_8000F088(Obj803DFB20 *);
+/* .sbss of this file */
+s32 lbl_8056FC70 = 0;
+s32 lbl_8056FC74 = 0;
+void *lbl_8056FC78 = 0;
+
 void *lbl_803DFB20[14] = {
     0, 0, fn_8000EFE0, fn_803ABC60,
     fn_803ABC64, fn_8000F084, fn_803ABC6C, fn_8000F088,
@@ -183,92 +188,32 @@ s32 fn_8000F1A8(S8000F1A8 *arg0) {
     return arg0->f3C;
 }
 
-void fn_8000F1B0(s32 arg0) {
-    extern s32 lbl_8056FC80;
-    lbl_8056FC80 = arg0;
-}
+void fn_8000F1B0(s32 arg0);
 
-s32 fn_8000F1B8(void) {
-    extern s32 lbl_8056FC80;
-    return lbl_8056FC80;
-}
+s32 fn_8000F1B8(void);
 
-void fn_8000F1C0(s32 arg0) {
-    extern s32 lbl_8056FC84;
-    lbl_8056FC84 = arg0;
-}
+void fn_8000F1C0(s32 arg0);
 
-s32 fn_8000F1C8(void) {
-    extern s32 lbl_8056FC84;
-    return lbl_8056FC84;
-}
+s32 fn_8000F1C8(void);
 
-void fn_8000F1D0(s32 arg0) {
-    void *fn_8001787C(s32);
-    void *fn_8000F210(Obj803DFB58 *, s32);
-    void *temp_r3;
-
-    temp_r3 = fn_8001787C(0x34);
-    if (temp_r3 != 0) {
-        fn_8000F210(temp_r3, arg0);
-    }
-}
+void fn_8000F1D0(s32 arg0);
 
 void * fn_8000F210(Obj803DFB58 *arg0, s32 arg1);
 void *fn_8000F24C(void *, s32);
 void fn_8000F2A4(void);
 void fn_8000F2D4(void);
-void *lbl_803DFB58[14] = {
-    0, 0, fn_8000F24C, fn_803ABC60,
-    fn_803ABC64, fn_8000F2A4, fn_803ABC6C, fn_8000F2D4,
-    fn_803ABC74, fn_803ABC78, fn_803ABC7C, fn_803ABC80,
-    fn_803ABC88, fn_800074F8
-};
-void *fn_8000F210(Obj803DFB58 *arg0, s32 arg1) {
-    M2C_UNK fn_800177E8();
+extern void *lbl_803DFB58[14];
+void * fn_8000F210(Obj803DFB58 *arg0, s32 arg1);
 
-    fn_800177E8();
-    arg0->f10 = (u8 *)lbl_803DFB58;
-    return arg0;
-}
+void * fn_8000F24C(void *arg0, s32 arg1);
 
-void *fn_8000F24C(void *arg0, s32 arg1) {
-    M2C_UNK fn_80017824(void *, s32);
-    M2C_UNK fn_80017884(void *);
+void fn_8000F2A4(void);
 
-    if (arg0 != NULL) {
-        fn_80017824(arg0, 0);
-        if (arg1 > 0) {
-            fn_80017884(arg0);
-        }
-    }
-    return arg0;
-}
+void fn_8000F2D4(void);
 
-void fn_8000F2A4(void) {
-    void fn_8000F1B0(s32);
-    void fn_800160A8(s32);
-    void fn_8001595C(void);
+void * fn_8000F2D8(void);
 
-    fn_8000F1B0(0);
-    fn_800160A8(1);
-    fn_8001595C();
-}
-
-void fn_8000F2D4(void) {
-
-}
-
-void *fn_8000F2D8(void) {
-    extern u8 lbl_803B3AD8[];
-
-    return &lbl_803B3AD8;
-}
-
-void *fn_8000F2E4(void) {
-    extern u8 lbl_803B3AD8[];
-    return lbl_803B3AD8 + 0xA;
-}
+void * fn_8000F2E4(void);
 
 #pragma cplusplus on
 extern "C" s32 lbl_8056FCA8;
@@ -311,6 +256,3 @@ static f32 fn_80059F90(f32 arg0) {
 }
 
 __declspec(section ".rodata") const char lbl_803B3AD0[2] = ">";
-__declspec(section ".rodata") u8 lbl_803B3AD8[16] = 
-    "Japanease\0"
-    "NTSC\0";
