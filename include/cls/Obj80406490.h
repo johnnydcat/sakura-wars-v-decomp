@@ -12,8 +12,8 @@
     s32 f54; \
     f32 f58; \
     void *f5C; \
-    void *f60; \
-    void *f64; \
+    struct Obj803E50A0 *f60; \
+    struct Obj803E50A0 *f64; \
     u8 p68[0x9C]; \
     f32 f104;
 typedef struct Obj80406490 { Obj80406490_MEMBERS } Obj80406490;

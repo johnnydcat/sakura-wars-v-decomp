@@ -2,6 +2,7 @@
 #include "common.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/S801663DC.h"
+#include "cls/S8014B3B8.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_GetArg80165A94_80165764: first parameter of GetArg80165A94 */
 #define S_GetArg80165A94_80165764_MEMBERS \
@@ -202,14 +203,14 @@ s32 i=0;
 hi=1.0f;lo=(-1.0f);
 do {if(fn_8014B3B8(p)){
 s32 done; f32 v;
-if(i==0){M2C_FIELD(p,f32*,4)+=M2C_FIELD(p,f32*,8);
-if(M2C_FIELD(p,f32*,4)>=hi || M2C_FIELD(p,f32*,4)<=lo) done=1; else done=0;
-if(done){M2C_FIELD(p,s32*,0)=0;v=M2C_FIELD(p,f32*,0x14);}
-else {f32 b,t,a;b=M2C_FIELD(p,f32*,0x14);a=M2C_FIELD(p,f32*,0x10);t=M2C_FIELD(p,f32*,4);v=t*(b-a)+a;}
-arg0->fB0=v;}else{M2C_FIELD(p,f32*,4)+=M2C_FIELD(p,f32*,8);
-if(M2C_FIELD(p,f32*,4)>=hi || M2C_FIELD(p,f32*,4)<=lo) done=1; else done=0;
-if(done){M2C_FIELD(p,s32*,0)=0;v=M2C_FIELD(p,f32*,0x14);}
-else {f32 b,t,a;b=M2C_FIELD(p,f32*,0x14);a=M2C_FIELD(p,f32*,0x10);t=M2C_FIELD(p,f32*,4);v=t*(b-a)+a;}
+if(i==0){((S8014B3B8 *)p)->f4+=((S8014B3B8 *)p)->f8;
+if(((S8014B3B8 *)p)->f4>=hi || ((S8014B3B8 *)p)->f4<=lo) done=1; else done=0;
+if(done){((S8014B3B8 *)p)->f0=0;v=((S8014B3B8 *)p)->f14;}
+else {f32 b,t,a;b=((S8014B3B8 *)p)->f14;a=((S8014B3B8 *)p)->f10;t=((S8014B3B8 *)p)->f4;v=t*(b-a)+a;}
+arg0->fB0=v;}else{((S8014B3B8 *)p)->f4+=((S8014B3B8 *)p)->f8;
+if(((S8014B3B8 *)p)->f4>=hi || ((S8014B3B8 *)p)->f4<=lo) done=1; else done=0;
+if(done){((S8014B3B8 *)p)->f0=0;v=((S8014B3B8 *)p)->f14;}
+else {f32 b,t,a;b=((S8014B3B8 *)p)->f14;a=((S8014B3B8 *)p)->f10;t=((S8014B3B8 *)p)->f4;v=t*(b-a)+a;}
 arg0->fB4=v;}
 changed=1;
 }i++;p+=0x18;}while(i<2);
@@ -244,13 +245,13 @@ extern "C" s32 fn_80165A94(S80165A94 *arg0, const void *arg1c) {
         return 0;
     }
     for (i = 0, p = (u8 *)arg0; i < 5; i++, p += 4) {
-        if (M2C_FIELD(p, VChild **, 0x48) != NULL) {
-            M2C_FIELD(p, VChild **, 0x48)->destroy();
-            M2C_FIELD(p, void **, 0x48) = NULL;
+        if (((VChild*)((S80165A94 *)p)->f48) != NULL) {
+            ((VChild*)((S80165A94 *)p)->f48)->destroy();
+            ((S80165A94 *)p)->f48 = NULL;
         }
     }
-    if (M2C_FIELD(arg0, VChild **, 0x74) != NULL) {
-        M2C_FIELD(arg0, VChild **, 0x74)->slot3();
+    if (((VChild*)arg0->f74) != NULL) {
+        ((VChild*)arg0->f74)->slot3();
         arg0->f74 = NULL;
     }
     obj = fn_8001787C(0x5C);
@@ -352,9 +353,9 @@ extern "C" void fn_80165FF8(void *arg0) {
         }
         slots++;
     }
-    if (M2C_FIELD(arg0, VChild **, 0x74) != NULL) {
-        M2C_FIELD(arg0, VChild **, 0x74)->slot3();
-        M2C_FIELD(arg0, void **, 0x74) = NULL;
+    if (((VChild*)((Obj80403440 *)arg0)->f74) != NULL) {
+        ((VChild*)((Obj80403440 *)arg0)->f74)->slot3();
+        ((Obj80403440 *)arg0)->f74 = (s32)NULL;
     }
 }
 

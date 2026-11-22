@@ -107,7 +107,7 @@ extern "C" void *fn_8032B3F0(Obj80423FD0 *arg0, s32 arg1) {
     Pooled8032B2C0 *child;
 
     if (arg0 != NULL) {
-        child = M2C_FIELD(arg0, Pooled8032B2C0 **, 0x28);
+        child = ((Pooled8032B2C0*)arg0->f28);
         arg0->f0 = lbl_80423FD0;
         if (child != NULL && M2C_FIELD(child, u8 *, 0x54) == 0) {
             child->~Pooled8032B2C0();
@@ -195,10 +195,10 @@ extern "C" void fn_8032B710(Base8032B2C0 *arg0) {
     s32 ret;
     u8 idx;
 
-    if (M2C_FIELD(arg0, Sub8032B710 **, 0x28) != NULL) {
+    if (((Sub8032B710*)((Obj80423FD0 *)arg0)->f28) != NULL) {
         arg0->v58();
         idx = ((Obj80423FD0 *)arg0)->fCE;
-        ret = M2C_FIELD(arg0, Sub8032B710 **, 0x28)->v04(fn_80325490((void *)((s32)arg0 + 0xD4), idx), idx);
+        ret = ((Sub8032B710*)((Obj80423FD0 *)arg0)->f28)->v04(fn_80325490((void *)((s32)arg0 + 0xD4), idx), idx);
         fn_80325540(ret, ((Obj80423FD0 *)arg0)->fE5);
         if (ret != 0) {
             p = (u8 *)arg0 + 0xD4;

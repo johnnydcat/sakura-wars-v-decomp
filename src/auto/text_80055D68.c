@@ -5,7 +5,7 @@
 #define Obj803E6A78_MEMBERS \
     u32 f0; \
     void *f4; \
-    void *f8; \
+    struct Obj803E5148 *f8; \
     u8 pC[0x1C]; \
     void *f28; \
     void *f2C; \
@@ -113,7 +113,7 @@ if (ABDA_SWAP32(raw) == 0) {
 arg0->f0 |= 0x40000000;
 return (M2C_UNK)arg0;
 }
-M2C_FIELD(arg0,u32 *,0x30) = 0;
+arg0->f30 = 0;
 arg0->f44 = 0.0f;
 arg0->f40 = 0.0f;
 arg0->f4C = 1.0f;
@@ -121,8 +121,8 @@ arg0->f48 = 1.0f;
 kind = M2C_FIELD(data,u32 *,8);
 if ((s32)ABDA_SWAP32(kind) == 1) {
 u32 count = **(u32 **)data;
-M2C_FIELD(arg0,s32 *,0x34) = fn_8039E1C8(ABDA_SWAP32(count));
-} else M2C_FIELD(arg0,s32 *,0x34) = 0;
+arg0->f34 = (u32)fn_8039E1C8(ABDA_SWAP32(count));
+} else arg0->f34 = 0;
 return (M2C_UNK)arg0;
 }
 
@@ -208,7 +208,7 @@ u32 count2,idx2,id2,frame2;
 void *table2,*result2;
 u32 count,idx,id,frame;
 void *p,*parent,*table,*result;void *data;
-p=M2C_FIELD(M2C_FIELD(*M2C_FIELD(arg0,void***,0x2C),void***,4)[M2C_FIELD(arg0,s32*,0x34)],void**,4);
+p=M2C_FIELD(M2C_FIELD(*((void**)arg0->f2C),void***,4)[((s32)arg0->f34)],void**,4);
 arg0->f30=p;
 raw=M2C_FIELD(p,f32*,0);bits=__lwbrx(&raw,0);
 parent=arg0->f28;

@@ -1,13 +1,13 @@
 /* Functions from 0x8039759C to 0x80398158, a part of text_80396AC8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S8039762C: first parameter of fn_8039762C */
+/* S8039762C: first parameter of fn_8039762C, fn_80397F90 */
 #define S8039762C_MEMBERS \
     s32 f0; \
     s32 f4; \
     s32 f8;
 typedef struct S8039762C { S8039762C_MEMBERS } S8039762C;
-/* S803977B0: first parameter of fn_803977B0 */
+/* S803977B0: first parameter of fn_803977B0, fn_80398058 */
 #define S803977B0_MEMBERS \
     u8 p0[0x8]; \
     s32 f8; \
@@ -17,18 +17,6 @@ typedef struct S8039762C { S8039762C_MEMBERS } S8039762C;
     s32 f18; \
     u8 *f1C;
 typedef struct S803977B0 { S803977B0_MEMBERS } S803977B0;
-/* S80397F90: first parameter of fn_80397F90 */
-#define S80397F90_MEMBERS \
-    s32 f0; \
-    s32 f4; \
-    s32 f8;
-typedef struct S80397F90 { S80397F90_MEMBERS } S80397F90;
-/* S80398058: first parameter of fn_80398058 */
-#define S80398058_MEMBERS \
-    u8 p0[0x18]; \
-    s32 f18; \
-    u8 *f1C;
-typedef struct S80398058 { S80398058_MEMBERS } S80398058;
 /* S803980E8: first parameter of fn_803980E8 */
 #define S803980E8_MEMBERS \
     u8 p0[0x18]; \
@@ -203,17 +191,17 @@ p=arg0;swap2=M2C_FIELD(p,u32*,16);M2C_FIELD(p,u32*,16)=__lwbrx(&swap2,0);
 p=arg0;swap3=M2C_FIELD(p,u32*,24);M2C_FIELD(p,u32*,24)=__lwbrx(&swap3,0);
 
 for(group=0,groupOffset=0;group<((S803977B0 *)arg0)->f8;group++,groupOffset+=64){
-p=(M2C_FIELD(arg0,u8**,12)+groupOffset);swap4=M2C_FIELD(p,u32*,0);M2C_FIELD(p,u32*,0)=__lwbrx(&swap4,0);
+p=(((u8*)((S803977B0 *)arg0)->fC)+groupOffset);swap4=M2C_FIELD(p,u32*,0);M2C_FIELD(p,u32*,0)=__lwbrx(&swap4,0);
 
-p=(M2C_FIELD(arg0,u8**,12)+groupOffset);swap5=M2C_FIELD(p,u32*,4);M2C_FIELD(p,u32*,4)=__lwbrx(&swap5,0);
+p=(((u8*)((S803977B0 *)arg0)->fC)+groupOffset);swap5=M2C_FIELD(p,u32*,4);M2C_FIELD(p,u32*,4)=__lwbrx(&swap5,0);
 
-p=(M2C_FIELD(arg0,u8**,12)+groupOffset);swap6=M2C_FIELD(p,u32*,8);M2C_FIELD(p,u32*,8)=__lwbrx(&swap6,0);
+p=(((u8*)((S803977B0 *)arg0)->fC)+groupOffset);swap6=M2C_FIELD(p,u32*,8);M2C_FIELD(p,u32*,8)=__lwbrx(&swap6,0);
 
-p=(M2C_FIELD(arg0,u8**,12)+groupOffset);swap7=M2C_FIELD(p,s16*,12);M2C_FIELD(p,s16*,12)=__lhbrx(&swap7,0);
+p=(((u8*)((S803977B0 *)arg0)->fC)+groupOffset);swap7=M2C_FIELD(p,s16*,12);M2C_FIELD(p,s16*,12)=__lhbrx(&swap7,0);
 
-p=(M2C_FIELD(arg0,u8**,12)+groupOffset);swap8=M2C_FIELD(p,s16*,14);M2C_FIELD(p,s16*,14)=__lhbrx(&swap8,0);
+p=(((u8*)((S803977B0 *)arg0)->fC)+groupOffset);swap8=M2C_FIELD(p,s16*,14);M2C_FIELD(p,s16*,14)=__lhbrx(&swap8,0);
 
-p=(M2C_FIELD(arg0,u8**,12)+groupOffset);swap9=M2C_FIELD(p,s16*,16);M2C_FIELD(p,s16*,16)=__lhbrx(&swap9,0);
+p=(((u8*)((S803977B0 *)arg0)->fC)+groupOffset);swap9=M2C_FIELD(p,s16*,16);M2C_FIELD(p,s16*,16)=__lhbrx(&swap9,0);
 
 for(index0=0,offset0=0;index0<M2C_FIELD(((u8*)(groupOffset+((S803977B0 *)arg0)->fC)),s16*,12);index0++,offset0+=2){p=(M2C_FIELD(((u8*)(groupOffset+((S803977B0 *)arg0)->fC)),u8**,20)+offset0);swap10=M2C_FIELD(p,s16*,0);M2C_FIELD(p,s16*,0)=__lhbrx(&swap10,0);
 }
@@ -307,7 +295,7 @@ p=(((S803977B0 *)arg0)->f1C+offset5);swap50=M2C_FIELD(p,u32*,24);index5++;M2C_FI
 }
 }
 
-void fn_80397F90(S80397F90 *arg0) {
+void fn_80397F90(S8039762C *arg0) {
     arg0->f0 = 0;
     arg0->f4 = 0;
     arg0->f8 = 0;
@@ -345,7 +333,7 @@ s32 fn_80398004(void **arg0, s32 arg1, u32 arg2) {
     return ret;
 }
 
-s32 fn_80398058(S80398058 *arg0) {
+s32 fn_80398058(S803977B0 *arg0) {
     s32 n;
     u8 *p;
     s32 max;

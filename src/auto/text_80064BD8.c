@@ -109,7 +109,7 @@ static f32 fn_80059F90(f32 arg0) {
 
 #pragma cplusplus on
 struct CollisionNode80060E50 { u8 pad[0x6C]; virtual s32 test(void *,s32)=0; };
-extern "C" { static inline s32 TestCollision80060E50(void *a,void *b,s32 c) { return ((CollisionNode80060E50*)a)->test(b,c); } }
+extern "C" { static inline s32 TestCollision80060E50(CollisionNode80060E50 *a,void *b,s32 c) { return a->test(b,c); } }
 #pragma cplusplus reset
 
 s32 fn_80063C24(void);
@@ -182,7 +182,7 @@ extern "C" void *fn_80064CAC(Obj803E7380 *arg0, s32 arg1, s32 arg2, s32 arg3, ch
     t5.value = arg5;
     t5.type = 1;
     arg0->f10 = lbl_803E7380;
-    M2C_FIELD(arg0, u32 *, 0) = 0x49494447;
+    arg0->f0 = 0x49494447;
     self->lower = t5;
     c1 = self->current;
     ((VTask *) arg0)->v14(&c1);
@@ -223,7 +223,7 @@ Unk80064A44 *self = (Unk80064A44 *)arg0;
 fn_800647E0(arg0,a,b,c,d,e);
 *(f32 *)&vx.value=x; vx.type=2;
 arg0->f10=lbl_803E7338;
-M2C_FIELD(arg0,u32 *,0)=0x46494447;
+arg0->f0 = 0x46494447;
 self->lower=vx;
 cur1=self->current;
 ((VTask *)arg0)->v14(&cur1);
@@ -262,7 +262,7 @@ extern "C" void *fn_80064FA0(Obj803E72F0 *arg0,void *arg1,s32 arg2,const u8 *arg
  fn_800647E0(arg0,(s32)arg1,arg2,(s32)arg3,(char*)arg4,arg5);
  M2C_FIELD(&t0,f32*,0)=farg0; t0.type=2;
  arg0->f10=lbl_803E72F0;
- M2C_FIELD(arg0,u32*,0)=0x47464447;
+ arg0->f0 = 0x47464447;
  self->lower=t0;
  c1=self->current;
  ((VTask*)arg0)->v14(&c1);
@@ -330,8 +330,8 @@ void *fn_80065304(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
     fn_80064450(arg0, arg1, arg2, arg3, lbl_803B7D78 + 1, arg4);
     ((Obj803E72A8 *)arg0)->f10 = lbl_803E72A8;
-    M2C_FIELD(arg0, s32 *, 0x134) = 0;
-    M2C_FIELD(arg0, s32 *, 0x138) = 0;
+    ((Obj803E7188 *)arg0)->f134 = 0;
+    ((Obj803E7188 *)arg0)->f138 = 0;
     fn_8006540C(arg0);
     return arg0;
 }
@@ -344,8 +344,8 @@ void *fn_80065364(Obj803E72A8 *arg0, s32 arg1, s32 arg2, s32 arg3, const Unk8006
 
     fn_80064450(arg0, arg1, arg2, arg3, lbl_803B7D78 + 1, arg6);
     arg0->f10 = lbl_803E72A8;
-    M2C_FIELD(arg0, s32 *, 0x134) = 0;
-    M2C_FIELD(arg0, s32 *, 0x138) = 0;
+    arg0->f134 = 0;
+    arg0->f138 = 0;
     fn_8006540C(arg0);
     for (i = 0; i < arg5; i++) {
         fn_80065930(arg0, &arg4[i], 1);
@@ -357,7 +357,7 @@ void *fn_80065364(Obj803E72A8 *arg0, s32 arg1, s32 arg2, s32 arg3, const Unk8006
 #pragma global_optimizer off
 extern "C" M2C_UNK fn_8006540C(Obj803E72A8 *arg0) {
  Unk80064A44Value sp20,sp18,sp10,sp8;
- M2C_FIELD(arg0,u32*,0)=0x53534447;
+ arg0->f0 = 0x53534447;
  arg0->fF0=0;
  M2C_FIELD(arg0,u8*,0xF4)=0;
  arg0->f13C=0;
@@ -467,7 +467,7 @@ return 0;
 extern "C" M2C_UNK fn_8006574C(Obj803E72A8 *arg0) {
 Unk80064A44Value sp18,sp10,sp8;
 void *next;
-void *node=M2C_FIELD(arg0,void **,0xF0);
+void *node=((void*)arg0->fF0);
 while(node) { next=*(void **)node;fn_8000D810(node);node=next; }
 arg0->fF0=0;
 M2C_FIELD(arg0,u8 *,0xF4)=0;
@@ -493,7 +493,7 @@ void *fn_8006583C(void *arg0) {
     void *node;
     s32 n;
 
-    node = M2C_FIELD(arg0, void **, 0xF0);
+    node = ((void*)((Obj803E72A8 *)arg0)->fF0);
     n = fn_800B4718((u8 *) arg0 + 0xBC);
     while (node != NULL && n-- > 0) {
         node = M2C_FIELD(node, void **, 0);
@@ -512,7 +512,7 @@ s32 fn_800658B8(const void *arg0, s32 arg1) {
     s32 i;
     s32 ret;
 
-    node = M2C_FIELD(arg0, void **, 0xF0);
+    node = ((void*)((Obj803E72A8 *)arg0)->fF0);
     i = 0;
     while (node != NULL && fn_800B48AC((u8 *) node + 0x44, arg1) != 0) {
         node = M2C_FIELD(node, void **, 0);

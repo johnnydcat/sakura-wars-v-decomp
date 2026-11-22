@@ -1,6 +1,7 @@
 /* Functions from 0x80063CA8 to 0x80064BD8, a part of text_800635A4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803E71D0.h"
+#include "cls/Obj803EC3F8.h"
 extern const char lbl_803B7D70[];
 extern void fn_803ABC60();
 extern void fn_803ABC64();
@@ -97,7 +98,7 @@ static f32 fn_80059F90(f32 arg0) {
 
 #pragma cplusplus on
 struct CollisionNode80060E50 { u8 pad[0x6C]; virtual s32 test(void *,s32)=0; };
-extern "C" { static inline s32 TestCollision80060E50(void *a,void *b,s32 c) { return ((CollisionNode80060E50*)a)->test(b,c); } }
+extern "C" { static inline s32 TestCollision80060E50(CollisionNode80060E50 *a,void *b,s32 c) { return a->test(b,c); } }
 #pragma cplusplus reset
 
 s32 fn_80063C24(void);
@@ -123,11 +124,11 @@ void *fn_80063CA8(Obj803E71D0 *arg0, s32 arg1, s32 arg2, s32 arg3, char *arg4) {
     arg0->fD0 = 0;
     arg0->fD4 = 0;
     arg0->fD8 = 0;
-    M2C_FIELD(arg0, u32 *, 0) = 0x424D4447;
+    arg0->f0 = 0x424D4447;
     arg0->f34 = arg2;
     strncpy((u8 *)arg0 + 0x3C, (void *)arg3, 0x3F);
     strncpy((u8 *)arg0 + 0x7C, arg4, 0x3F);
-    M2C_FIELD(arg0, s32 *, 0xE0) = arg1;
+    arg0->fE0 = (void *)arg1;
     arg0->fE4 = NULL;
     arg0->fE8 = NULL;
     arg0->fEC = NULL;
@@ -171,7 +172,7 @@ void *fn_80063CA8(Obj803E71D0 *arg0, s32 arg1, s32 arg2, s32 arg3, char *arg4) {
             M2C_FIELD(p, void **, 0xEC) = arg0;
             arg0->fE8 = p;
         }
-        p = M2C_FIELD(arg0->fE0, void **, 0x38);
+        p = arg0->fE0->f38;
         arg0->f38 = p;
         if (M2C_FIELD(p, void **, 0x4) == NULL) {
             M2C_FIELD(p, void **, 0x4) = arg0;
@@ -276,7 +277,7 @@ void fn_800640C4(Obj803E71D0 *arg0, s32 arg1, s32 arg2, void *arg3) {
 
 void *fn_8006418C(Obj803E71D0 *arg0, s32 arg1) {
     void *temp_r3;
-    void *var_r31;
+    Obj803E71D0 *var_r31;
 
     if (arg0->f34 == arg1) {
         return arg0;
@@ -287,7 +288,7 @@ void *fn_8006418C(Obj803E71D0 *arg0, s32 arg1) {
         if (temp_r3 != NULL) {
             return temp_r3;
         }
-        var_r31 = M2C_FIELD(var_r31, void **, 0xEC);
+        var_r31 = var_r31->fEC;
     }
     return NULL;
 }
@@ -311,8 +312,8 @@ extern "C" void fn_800641FC(Obj803E71D0 *arg0) {
             }
         }
     }
-    for (child = M2C_FIELD(arg0, VTask **, 0xE4); child != NULL; child = next) {
-        next = M2C_FIELD(child, VTask **, 0xEC);
+    for (child = ((VTask*)arg0->fE4); child != NULL; child = next) {
+        next = ((VTask*)((Obj803E71D0 *)child)->fEC);
         child->v11();
     }
     if (arg0->f34 != 0) {
@@ -338,10 +339,10 @@ extern "C" void fn_800641FC(Obj803E71D0 *arg0) {
 void fn_800642FC(Obj803E71D0 *arg0) {
     u32 strlen(const char *);
     u32 max;
-    void *p;
+    Obj803E71D0 *p;
 
     max = 0;
-    for (p = arg0->fE4; p != NULL; p = M2C_FIELD(p, void **, 0xEC)) {
+    for (p = arg0->fE4; p != NULL; p = p->fEC) {
         max = max > strlen((char *) p + 0x3C) ? max : strlen((char *) ((s32) p + 0x3C));
     }
     M2C_FIELD(arg0->f38, s32 *, 0x44) = max + 2;
@@ -388,7 +389,7 @@ void fn_800643FC(Obj803E71D0 *arg0, s32 arg1) {
             M2C_FIELD(arg0->f38, s32 *, 0x30) = 0;
             return;
         }
-        M2C_FIELD(arg0->f38, s32 *, 0x30) = (s32) M2C_FIELD(arg0, s32 *, 0xE0);
+        M2C_FIELD(arg0->f38, s32 *, 0x30) = (s32) ((s32)arg0->fE0);
     }
 }
 
@@ -441,7 +442,7 @@ fn_800643FC(arg0,2);
 }
 
 #pragma cplusplus on
-extern "C" void fn_800646FC(Obj803E7188 *arg0, void *arg1) {
+extern "C" void fn_800646FC(Obj803E7188 *arg0, Obj803EC3F8 *arg1) {
 Range646FC *obj = (Range646FC *)arg0;
 s32 bound;
 s32 value;
@@ -461,8 +462,8 @@ arg0->fBC = value;
 arg0->fC0 = 1;
 return;
 }
-arg0->fBC = M2C_FIELD(arg1,s32 *,0);
-arg0->fC0 = M2C_FIELD(arg1,s32 *,4);
+arg0->fBC = arg1->f0;
+arg0->fC0 = ((s32)arg1->f4);
 }
 #pragma cplusplus reset
 
@@ -514,7 +515,7 @@ copy2=value;
 fn_800643FC(arg0,2);
 }
 
-void fn_80064A44(void *arg0, void *arg1) {
+void fn_80064A44(void *arg0, Unk80064A44Value *arg1) {
 Unk80064A44 *self = (Unk80064A44 *)arg0;
 f32 bound = fn_800B4758(&self->lower);
 f32 value;
@@ -531,8 +532,8 @@ else value=fn_800B4758(&self->upper);
 *(f32*)&self->current.value=value;
 self->current.type=2;
 } else {
-self->current.value=((Unk80064A44Value*)arg1)->value;
-self->current.type=((Unk80064A44Value*)arg1)->type;
+self->current.value=arg1->value;
+self->current.type=arg1->type;
 }
 }
 }

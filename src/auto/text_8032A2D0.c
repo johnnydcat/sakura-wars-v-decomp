@@ -30,8 +30,8 @@ struct Tree80326 {
  virtual Type80326 *type();
 };
 extern "C" void fn_803263C0(void *, s32);
-static inline void SetTree80326(void *obj, s32 value, Type80326 *wanted = lbl_804E73D0) {
- Type80326 *type = ((Tree80326 *)obj)->type();
+static inline void SetTree80326(Tree80326 *obj, s32 value, Type80326 *wanted = lbl_804E73D0) {
+ Type80326 *type = obj->type();
  int found;
  while (type) {
   if (type == wanted) { found = 1; goto done; }
@@ -193,7 +193,7 @@ struct VObj80326 {
     virtual void s19();
     virtual void s20(s32, s32, s32);
 };
-static inline void *Lookup80326(void *obj, s32 key) { return ((VObj80326 *)obj)->s13(key, 1); }
+static inline void *Lookup80326(VObj80326 *obj, s32 key) { return obj->s13(key, 1); }
 
 extern "C" {
 void fn_8000D810(void *);
@@ -409,7 +409,7 @@ extern "C" void *fn_8032A2D0(void *arg0, void *arg1) {
     ((Obj80423F68 *)arg0)->f4C = 0.0f;
     ((Obj80423F68 *)arg0)->f50 = 0.0f;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x28) = 0;
+    ((Obj80423F68 *)arg0)->f28 = 0;
     ((Obj80423F68 *)arg0)->fD0 = 0;
     ((Obj80423F68 *)arg0)->fCC = M2C_FIELD(arg1, u8 *, 9);
     strncpy((u8 *) arg0 + 0xB4, (u8 *) arg1 + 0xC, 0x10);
@@ -440,7 +440,7 @@ extern "C" void *fn_8032A3F0(Obj80423F68 *arg0, s32 arg1) {
 
     if (arg0) {
         arg0->f0 = lbl_80423F68;
-        it.p = M2C_FIELD(arg0, void **, 0x14);
+        it.p = ((void*)arg0->f14);
         end.p = (char *) arg0 + 0x14;
         while (it.p != end.p) {
             cur = it.p;
@@ -454,9 +454,9 @@ extern "C" void *fn_8032A3F0(Obj80423F68 *arg0, s32 arg1) {
             }
         }
         ((VObj8032A3 *) arg0)->s18(0);
-        if (M2C_FIELD(arg0, DtorObj8032 **, 0x28) && M2C_FIELD(M2C_FIELD(arg0, DtorObj8032 **, 0x28), u8 *, 0x54) == 0) {
-            M2C_FIELD(arg0, DtorObj8032 **, 0x28)->~DtorObj8032();
-            MEMFreeToAllocator(lbl_804E73B8[0], M2C_FIELD(arg0, s32 *, 0x28));
+        if (((DtorObj8032*)arg0->f28) && M2C_FIELD(((DtorObj8032*)arg0->f28), u8 *, 0x54) == 0) {
+            ((DtorObj8032*)arg0->f28)->~DtorObj8032();
+            MEMFreeToAllocator(lbl_804E73B8[0], ((s32)arg0->f28));
         }
         if (&M2C_FIELD(arg0, u32 *, 0x1C)) fn_803310D0((char *) arg0 + 0x1C, 0);
         if (&M2C_FIELD(arg0, u32 *, 0x10)) fn_803310D0((char *) arg0 + 0x10, 0);
@@ -587,7 +587,7 @@ extern "C" void *fn_8032A7A0(void *arg0, s32 arg1, s32 arg2) {
 
 #pragma global_optimizer off
 #pragma cplusplus off
-void fn_8032A860(void *arg0, void *arg1) {
+void fn_8032A860(void *arg0, Flags8032 *arg1) {
 void fn_80346350(void*,f32,f32,f32);
 void fn_80346190(void*,s32,f32);
 void fn_80345F70(void*,void*,void*);
@@ -646,11 +646,11 @@ if (((M2C_FIELD(arg1,u8*,0x50)>>6)&1) && M2C_FIELD(arg0,s32*,0xC))
 else M2C_FIELD(arg0,u8*,0xCE)=M2C_FIELD(arg0,u8*,0xCD);
 changed=0;
 alpha=M2C_FIELD(arg1,f32*,0x4C);
-saved=((Flags8032*)arg1)->b6 != 0;
+saved=arg1->b6 != 0;
 if ((M2C_FIELD(arg0,u8*,0xCF)&2) && M2C_FIELD(arg0,u8*,0xCD)!=255) changed=1;
 if(changed) {
 a = (f32)M2C_FIELD(arg0,u8*,0xCD);
-((Flags8032*)arg1)->b6=1;
+arg1->b6=1;
 M2C_FIELD(arg1,f32*,0x4C)=0.0039215688593685627f*(alpha*a);
 }
 node=M2C_FIELD(arg0,void**,0x14);
@@ -661,7 +661,7 @@ node=M2C_FIELD(node,void**,0);
 }
 if(changed) {
 M2C_FIELD(arg1,f32*,0x4C)=alpha;
-((Flags8032*)arg1)->b6=saved;
+arg1->b6=saved;
 }
 }
 }
@@ -723,7 +723,7 @@ extern "C" void fn_8032AD00(Obj80424174 *arg0, s32 arg1) {
         it.p = M2C_FIELD(it.p, void **, 0);
     }
     if ((arg0->fCF & 1) || !(arg1 & 1)) {
-        child = M2C_FIELD(arg0, VObj80326 **, 0x28);
+        child = ((VObj80326*)arg0->f28);
         if (child != NULL) {
             child->s5();
         }
@@ -783,7 +783,7 @@ void fn_8032AF30(s32 arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void *fn_8032AF70(void *arg0, s32 arg1) {
+extern "C" void *fn_8032AF70(Obj80424174 *arg0, s32 arg1) {
     void *ret;
     VNode8032A *child;
 
@@ -791,7 +791,7 @@ extern "C" void *fn_8032AF70(void *arg0, s32 arg1) {
     if (ret != NULL) {
         return ret;
     }
-    child = M2C_FIELD(arg0, VNode8032A **, 0x28);
+    child = ((VNode8032A*)arg0->f28);
     if (child != NULL) {
         ret = child->s6(arg1);
         if (ret != NULL) {
@@ -801,7 +801,7 @@ extern "C" void *fn_8032AF70(void *arg0, s32 arg1) {
     return NULL;
 }
 
-extern "C" void fn_8032AFF0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+extern "C" void fn_8032AFF0(Obj80424174 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *found;
     VNode8032A *child;
     void *node;
@@ -811,7 +811,7 @@ extern "C" void fn_8032AFF0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (found != NULL) {
         M2C_FIELD(found, bool *, 0xE) = !arg2;
     }
-    child = M2C_FIELD(arg0, VNode8032A **, 0x28);
+    child = ((VNode8032A*)arg0->f28);
     if (child != NULL) {
         child->s7(arg1, arg2);
     }

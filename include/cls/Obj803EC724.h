@@ -23,7 +23,7 @@ typedef struct Obj803EC724 { Obj803EC724_MEMBERS } Obj803EC724;
     s32 fB0; \
     u32 fB4; \
     u32 fB8; \
-    s32 fBC; \
+    struct Obj803EC4D8 *fBC; \
     s32 fC0; \
     s32 fC4; \
     s32 fC8; \

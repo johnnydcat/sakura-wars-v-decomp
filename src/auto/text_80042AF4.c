@@ -185,10 +185,10 @@ void fn_80042CE8(void *arg0) {
     }
 }
 
-void fn_80042D28(void *arg0, s32 arg1) {
+void fn_80042D28(Obj803E5DB8 *arg0, s32 arg1) {
     M2C_UNK fn_8039E2A8(s32, s32, void *);
 
-    if (M2C_FIELD(arg0, u32 *, 0) & 0x10000000) {
+    if (((u32)arg0->f0) & 0x10000000) {
         fn_8039E2A8(arg1, arg1, (char *) arg0 + 0x30);
     }
 }

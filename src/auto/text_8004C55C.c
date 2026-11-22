@@ -10,7 +10,7 @@
     u8 p20[0x8]; \
     void *f28; \
     void *f2C; \
-    void *f30; \
+    struct S80022E70 *f30; \
     f32 f34;
 typedef struct Obj803E6578 { Obj803E6578_MEMBERS } Obj803E6578;
 extern void *lbl_803E6578[16];
@@ -126,10 +126,10 @@ void *fn_8004C55C(Obj803E6578 *arg0) {
  fn_80022978(arg0);
  arg0->f4=lbl_803E6578;
  fn_80022E60(arg0);
- p=M2C_FIELD(arg0,u32***,0x2C);
+ p=((u32**)arg0->f2C);
  x=*p[0];
  if(ABDA_SWAP32(x)<1U) { arg0->f0|=0x40000000; return arg0; }
- M2C_FIELD(arg0,s32*,0x30)=0;
+ arg0->f30 = 0;
  arg0->f34=0.0f;
  return arg0;
 }

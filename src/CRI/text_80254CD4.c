@@ -315,12 +315,12 @@ void fn_80254F70(s32 arg0) {
  entry=&lbl_80471D98[((S80254F70 *)arg0)->f4*2];
  if(!*entry)valid=0;else if(((S80254F70 *)arg0)->f0!=1)valid=0;else valid=((S80254F70 *)arg0)->f24!=0;
  if(valid==1) {
- handle=M2C_FIELD(arg0,void**,0x24);resource=((S80254F70 *)arg0)->f14;
+ handle=((void*)((S80254F70 *)arg0)->f24);resource=((S80254F70 *)arg0)->f14;
  if(handle) {
  fn_8024E774();
  if(!lbl_80471D98[((S80254F70 *)arg0)->f4*2])valid=0;else if(((S80254F70 *)arg0)->f0!=1)valid=0;else valid=((S80254F70 *)arg0)->f24!=0;
  if(valid==1) {
- void *h=M2C_FIELD(arg0,void**,0x24);table=((S80254F70 *)arg0)->f8;
+ void *h=((void*)((S80254F70 *)arg0)->f24);table=((S80254F70 *)arg0)->f8;
  if(h&&table) {void (*stop)(void*)=M2C_FIELD(table,void (**)(void*),0x18);if(stop)stop(h);}
  }
  ((S80254F70 *)arg0)->f0=0;

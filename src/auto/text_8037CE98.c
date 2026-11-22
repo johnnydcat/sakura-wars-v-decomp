@@ -64,7 +64,7 @@ M2C_UNK fn_8000D810(void *);
 struct V2Base68 { virtual void a0(); virtual void a1(); virtual void a2(); u32 p0, p1, p2; };
 struct V2Sub68 { virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3(); virtual void b4(); virtual void b5(); virtual void b6(); virtual void b7(); virtual void b8(); virtual void b9(); virtual void b10(); };
 struct V2Derived68 : V2Base68, V2Sub68 {};
-extern "C" { static inline void CallV2Sub68b10(void *p) { ((V2Derived68 *) p)->b10(); } }
+extern "C" { static inline void CallV2Sub68b10(V2Derived68 *p) { p->b10(); } }
 #pragma cplusplus reset
 
 u8 lbl_80439320[];
@@ -306,7 +306,7 @@ void *fn_8037D26C(Obj803DF4E0 *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         if (arg0 != NULL) {
-            M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DF4E0;
+            arg0->f10 = (void *)lbl_803DF4E0;
             arg0->f0 = 0x44414544;
         }
         if (arg1 > 0) {

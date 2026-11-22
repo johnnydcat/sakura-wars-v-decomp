@@ -14,11 +14,12 @@
     u8 p20B0[0x4]; \
     s32 f20B4;
 typedef struct S_criProcess8026E334_80240194 { S_criProcess8026E334_80240194_MEMBERS } S_criProcess8026E334_80240194;
-/* S80240328: first parameter of fn_80240328 */
+/* S80240328: first parameter of fn_80240328, fn_80240520, fn_80240878 */
 #define S80240328_MEMBERS \
     u8 p0[0x1]; \
     s8 f1; \
-    u8 p2[0x1A]; \
+    u8 f2; \
+    u8 p3[0x19]; \
     s32 f1C; \
     s32 f20; \
     s32 f24; \
@@ -32,29 +33,6 @@ typedef struct S80240328 { S80240328_MEMBERS } S80240328;
     u8 p0[0x28]; \
     s32 f28;
 typedef struct S80240420 { S80240420_MEMBERS } S80240420;
-/* S80240460: first parameter of fn_80240520 */
-#define S80240460_MEMBERS \
-    u8 p0[0x1]; \
-    s8 f1; \
-    u8 p2[0x1A]; \
-    s32 f1C; \
-    u8 p20[0x4]; \
-    s32 f24;
-typedef struct S80240460 { S80240460_MEMBERS } S80240460;
-/* S80240878: first parameter of fn_80240878 */
-#define S80240878_MEMBERS \
-    u8 p0[0x1]; \
-    s8 f1; \
-    u8 f2; \
-    u8 p3[0x19]; \
-    s32 f1C; \
-    s32 f20; \
-    s32 f24; \
-    s32 f28; \
-    s32 f2C; \
-    u8 p30[0x4]; \
-    s32 f34;
-typedef struct S80240878 { S80240878_MEMBERS } S80240878;
 /* S80240948: first parameter of fn_80240948 */
 #define S80240948_MEMBERS \
     u8 p0[0x4]; \
@@ -220,7 +198,7 @@ void fn_80240420(S80240420 *arg0, s32 arg1) {
 s32 fn_80240460(s32 arg0, s32 arg1) {
     void fn_80240C08(void);
     void fn_80240C0C(void);
-    s32 fn_80240520(S80240460 *, s32, s32, s32, s32);
+    s32 fn_80240520(S80240328 *, s32, s32, s32, s32);
     s32 temp_r31;
 
     fn_80240C08();
@@ -232,7 +210,7 @@ s32 fn_80240460(s32 arg0, s32 arg1) {
 s32 fn_802404C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     void fn_80240C08(void);
     void fn_80240C0C(void);
-    s32 fn_80240520(S80240460 *, s32, s32, s32, s32);
+    s32 fn_80240520(S80240328 *, s32, s32, s32, s32);
     s32 temp_r31;
 
     fn_80240C08();
@@ -242,9 +220,9 @@ s32 fn_802404C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 
 #pragma opt_strength_reduction off
-s32 fn_80240520(S80240460 *, s32, s32, s32, s32);
+s32 fn_80240520(S80240328 *, s32, s32, s32, s32);
 
-s32 fn_80240520(S80240460 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+s32 fn_80240520(S80240328 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 u32 strlen(s8 *);
 extern const char lbl_803CD608[920];
 u8 *entry;
@@ -335,23 +313,23 @@ M2C_UNK fn_80240878(s32 arg0) {
  fn_80240C08();
  if(arg0==0) fn_8023FBE8(lbl_803CD608+0x5F);
  else {
- if(((S80240878 *)arg0)->f28!=0) {
- fn_8022F2E8(((S80240878 *)arg0)->f28);
- ((S80240878 *)arg0)->f2=0;
+ if(((S80240328 *)arg0)->f28!=0) {
+ fn_8022F2E8(((S80240328 *)arg0)->f28);
+ ((S80240328 *)arg0)->f2=0;
  }
- if(((S80240878 *)arg0)->f1!=0) {
+ if(((S80240328 *)arg0)->f1!=0) {
  zero=0;
- M2C_FIELD(arg0,u8 *,1)=zero;
- ((S80240878 *)arg0)->f2C=zero;
+ ((S80240328 *)arg0)->f1 = (s8)zero;
+ ((S80240328 *)arg0)->f2C=zero;
  fn_80240C08();
  if(arg0==0) fn_8023FBE8(lbl_803CD608+0x88);
- else if(((S80240878 *)arg0)->f1==0) {
- ((S80240878 *)arg0)->f1C=zero;
- ((S80240878 *)arg0)->f20=zero;
- ((S80240878 *)arg0)->f24=zero;
+ else if(((S80240328 *)arg0)->f1==0) {
+ ((S80240328 *)arg0)->f1C=zero;
+ ((S80240328 *)arg0)->f20=zero;
+ ((S80240328 *)arg0)->f24=zero;
  }
  fn_80240C0C();
- ((S80240878 *)arg0)->f34=0;
+ ((S80240328 *)arg0)->f34=0;
  }
  }
  fn_80240C0C();

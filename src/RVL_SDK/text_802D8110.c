@@ -13,7 +13,7 @@ struct VSlotsArg {
     virtual void s00();
     virtual void s01(void *);
 };
-extern "C" { static inline void CallSlot01Arg(void *p, void *a) { ((VSlotsArg *) p)->s01(a); } }
+extern "C" { static inline void CallSlot01Arg(VSlotsArg *p, void *a) { p->s01(a); } }
 struct VSlots {
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
     virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
@@ -22,9 +22,9 @@ struct VSlots {
     virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
     virtual void s20(void *, s32, s32);
 };
-extern "C" { static inline void CallSlot00(void *p) { ((VSlots *) p)->s00(); } }
-extern "C" { static inline void CallSlot01(void *p) { ((VSlots *) p)->s01(); } }
-extern "C" { static inline void CallSlot20(void *p, void *a, s32 b, s32 c) { ((VSlots *) p)->s20(a, b, c); } }
+extern "C" { static inline void CallSlot00(VSlots *p) { p->s00(); } }
+extern "C" { static inline void CallSlot01(VSlots *p) { p->s01(); } }
+extern "C" { static inline void CallSlot20(VSlots *p, void *a, s32 b, s32 c) { p->s20(a, b, c); } }
 #pragma cplusplus reset
 
 s32 IUSB_CloseLib(void);

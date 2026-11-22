@@ -8,7 +8,7 @@
     u8 pC[0x10]; \
     u32 f1C; \
     u8 p20[0x28]; \
-    void *f48; \
+    struct S801A0C20 *f48; \
     u8 p4C[0x8]; \
     u32 f54; \
     u8 p58[0x4C]; \

@@ -238,7 +238,7 @@ arg0->f40 = sp18.x;
 arg0->f44 = sp18.y;
 arg0->f48 = sp18.z;
 arg0->f4C = sp18.w;
-M2C_FIELD(arg0,u32 *,0) |= 1;
+arg0->f0 |= 1;
 }
 
 void fn_8005BC84(Obj803E6D78 *arg0) {

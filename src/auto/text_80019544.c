@@ -1,5 +1,6 @@
 /* Functions from 0x80019544 to 0x8001A024, a part of text_80017464.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/S802B8B90.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S80019544: first parameter of fn_80019544 */
 #define S80019544_MEMBERS \
@@ -168,7 +169,7 @@ return;
 state0: ((S800195F0 *)arg0)->f1C=1;
 state1: ((S800195F0 *)arg0)->f1C=2;
 state2:
-M2C_FIELD(arg0,s32*,0x24)=lbl_8056FD80[((S800195F0 *)arg0)->f18];
+((S800195F0 *)arg0)->f24 = (u32)lbl_8056FD80[((S800195F0 *)arg0)->f18];
 ((S800195F0 *)arg0)->f28=lbl_8056FD78[((S800195F0 *)arg0)->f18];
 ((S800195F0 *)arg0)->f1C=3;
 state3: ((S800195F0 *)arg0)->f1C=4;
@@ -220,8 +221,8 @@ f32 time;
 if (fn_800193A4() != 0) return;
 state = fn_803087A0();
 switch(state) {
-case 4: case 6: M2C_FIELD(arg0,s32*,8)=0; ((S800195F0 *)arg0)->f4=1; break;
-case 11: M2C_FIELD(arg0,s32*,8)=1; ((S800195F0 *)arg0)->f4=1; break;
+case 4: case 6: ((S800195F0 *)arg0)->f8 = 0; ((S800195F0 *)arg0)->f4=1; break;
+case 11: ((S800195F0 *)arg0)->f8 = 1; ((S800195F0 *)arg0)->f4=1; break;
 }
 if (((S800195F0 *)arg0)->f4) {
 switch(((S800195F0 *)arg0)->f10) {
@@ -343,7 +344,7 @@ void fn_80019C60(void *arg0, void *arg1, u32 arg2) {
     void *temp_r6;
 
     var_r5 = arg2;
-    if (var_r5 >= M2C_FIELD(arg1, u32 *, 4)) {
+    if (var_r5 >= ((S802B8B90 *)arg1)->f4) {
         var_r5 = 0;
     }
     temp_r3 = fn_802B8B90(arg1, var_r5);

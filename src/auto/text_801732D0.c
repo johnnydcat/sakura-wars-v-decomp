@@ -15,7 +15,7 @@ typedef struct S_fn_80174094_801732D0 { S_fn_80174094_801732D0_MEMBERS } S_fn_80
     u8 p0[0x4]; \
     u32 f4;
 typedef struct S_fn_80174130_801732D0 { S_fn_80174130_801732D0_MEMBERS } S_fn_80174130_801732D0;
-/* S80173718: first parameter of fn_80173718 */
+/* S80173718: first parameter of fn_80173718, fn_80173AAC */
 #define S80173718_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -26,20 +26,12 @@ typedef struct S_fn_80174130_801732D0 { S_fn_80174130_801732D0_MEMBERS } S_fn_80
     s32 f64; \
     s32 f68; \
     s32 f6C; \
-    s32 f70;
-typedef struct S80173718 { S80173718_MEMBERS } S80173718;
-/* S80173AAC: first parameter of fn_80173AAC */
-#define S80173AAC_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4; \
-    u8 p8[0x64]; \
-    s32 f6C; \
     s32 f70; \
     u8 p74[0x14]; \
     f32 f88; \
     f32 f8C; \
     f32 f90;
-typedef struct S80173AAC { S80173AAC_MEMBERS } S80173AAC;
+typedef struct S80173718 { S80173718_MEMBERS } S80173718;
 
 extern void *lbl_805709A0;
 
@@ -214,7 +206,7 @@ else if(arg0->f70<-limit)arg0->f70=-limit;
 
 #pragma opt_common_subs off
 
-void fn_80173AAC(S80173AAC *arg0) {
+void fn_80173AAC(S80173718 *arg0) {
 void fn_80170D1C(void*);
 void fn_80170FD4(void*,s32);
 s32 fn_8037F970(s32);
@@ -454,12 +446,12 @@ void fn_80174190(void *arg0) {
     void fn_8016FB80(M2C_UNK);
 
     fn_8016F920(arg0, 2);
-    fn_8016F840(arg0, M2C_FIELD(M2C_FIELD(arg0, void **, 0x54), s32 *, 4));
+    fn_8016F840(arg0, M2C_FIELD(((Obj804037E8 *)arg0)->f54, s32 *, 4));
     fn_8016FB80(1);
 }
 
 void fn_801741D8(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xDFFFFFFF);
+    ((Obj804037E8 *)arg0)->f4 = (u32)(s32) (((s32)((Obj804037E8 *)arg0)->f4) & 0xDFFFFFFF);
 }
 
 void fn_801741E8(Obj804037E8 *arg0) {
@@ -513,7 +505,7 @@ void fn_801742D8(void) {
 
 void fn_801742DC(void *arg0) {
     void fn_8016FB9C(void *);
-    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) | 0x1040);
+    ((Obj804037E8 *)arg0)->f4 = (u32)(s32) (((s32)((Obj804037E8 *)arg0)->f4) | 0x1040);
     fn_8016FB9C(arg0);
 }
 
@@ -579,7 +571,7 @@ void fn_801744B8(Obj804037E8 *arg0);
 void fn_801744B8(Obj804037E8 *arg0) {
     fn_8016F920(arg0, 0);
     M2C_FIELD(arg0, s32 *, 4) |= 0x40;
-    arg0->fF4 = M2C_FIELD(arg0, s32 *, 0x60);
+    arg0->fF4 = arg0->f60;
 }
 
 void fn_801744FC(Obj804037E8 *arg0);

@@ -71,12 +71,12 @@ extern "C" void *fn_801E417C(S801E417C *arg0, s32 arg1) {
     VChild *child;
 
     if (arg0 != NULL) {
-        child = M2C_FIELD(arg0, VChild **, 4);
+        child = ((VChild*)arg0->f4);
         if (child != NULL) {
             child->v3();
             arg0->f4 = NULL;
         }
-        child = M2C_FIELD(arg0, VChild **, 0);
+        child = ((VChild*)arg0->f0);
         if (child != NULL) {
             child->v3();
             arg0->f0 = NULL;

@@ -85,7 +85,7 @@ static f32 fn_80059F90(f32 arg0) {
 
 #pragma cplusplus on
 struct CollisionNode80060E50 { u8 pad[0x6C]; virtual s32 test(void *,s32)=0; };
-extern "C" { static inline s32 TestCollision80060E50(void *a,void *b,s32 c) { return ((CollisionNode80060E50*)a)->test(b,c); } }
+extern "C" { static inline s32 TestCollision80060E50(CollisionNode80060E50 *a,void *b,s32 c) { return a->test(b,c); } }
 #pragma cplusplus reset
 
 void * fn_800636FC(void *arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -116,19 +116,19 @@ void *p;
 s32 a1, a2, a3;
 fn_800636FC(arg0, a1, a2, a3);
 arg0->f10=lbl_803E7410;
-M2C_FIELD(arg0,u32 *,0)=0x43424447;
+arg0->f0 = 0x43424447;
 p=fn_8001787C(0xF0);
 if(p!=NULL) p=fn_80064FA0(p,arg0,-10000,lbl_803B7E90,lbl_803B7E90+2,0,0.0f,1.0f,0.0f,0.00999999978f);
-M2C_FIELD(arg0,void **,0xF4)=p;
+arg0->fF4 = (s32)p;
 p=fn_8001787C(0xF0);
 if(p!=NULL) p=fn_80064FA0(p,arg0,-9999,lbl_803B7E90+8,lbl_803B7E90+2,0,0.0f,1.0f,0.0f,0.00999999978f);
-M2C_FIELD(arg0,void **,0xF8)=p;
+arg0->fF8 = (s32)p;
 p=fn_8001787C(0xF0);
 if(p!=NULL) p=fn_80064FA0(p,arg0,-9998,lbl_803B7E90+10,lbl_803B7E90+2,0,0.0f,1.0f,0.0f,0.00999999978f);
 arg0->fFC=p;
 p=fn_8001787C(0xF0);
 if(p!=NULL) p=fn_80064FA0(p,arg0,-9997,lbl_803B7E90+12,lbl_803B7E90+2,0,0.0f,1.0f,0.0f,0.00999999978f);
-M2C_FIELD(arg0,void **,0x100)=p;
+arg0->f100 = (s32)p;
 return arg0;
 }
 
@@ -147,15 +147,15 @@ extern "C" M2C_UNK fn_8006614C(void *arg0) {
 f32 values[4];
 u64 a,b,c,d,e,f,g,h;
 f32 z,y,x;
-a=M2C_FIELD(arg0,VValue**,0xF4)->v13();values[0]=fn_800B4758(&a);
-b=M2C_FIELD(arg0,VValue**,0xF8)->v13();values[1]=fn_800B4758(&b);
-c=M2C_FIELD(arg0,VValue**,0xFC)->v13();values[2]=fn_800B4758(&c);
-d=M2C_FIELD(arg0,VValue**,0x100)->v13();values[3]=fn_800B4758(&d);
+a=((VValue*)((Obj803E7410 *)arg0)->fF4)->v13();values[0]=fn_800B4758(&a);
+b=((VValue*)((Obj803E7410 *)arg0)->fF8)->v13();values[1]=fn_800B4758(&b);
+c=((VValue*)((Obj803E7410 *)arg0)->fFC)->v13();values[2]=fn_800B4758(&c);
+d=((VValue*)((Obj803E7410 *)arg0)->f100)->v13();values[3]=fn_800B4758(&d);
 fn_80372EEC(values);
-h=M2C_FIELD(arg0,VValue**,0xFC)->v13();z=fn_800B4758(&h);
-g=M2C_FIELD(arg0,VValue**,0xF8)->v13();y=fn_800B4758(&g);
-f=M2C_FIELD(arg0,VValue**,0xF4)->v13();x=fn_800B4758(&f);
-e=M2C_FIELD(arg0,VValue**,0x100)->v13();
+h=((VValue*)((Obj803E7410 *)arg0)->fFC)->v13();z=fn_800B4758(&h);
+g=((VValue*)((Obj803E7410 *)arg0)->fF8)->v13();y=fn_800B4758(&g);
+f=((VValue*)((Obj803E7410 *)arg0)->fF4)->v13();x=fn_800B4758(&f);
+e=((VValue*)((Obj803E7410 *)arg0)->f100)->v13();
 fn_8000E950(fn_800B4758(&e),x,y,z);
 }
 

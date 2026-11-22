@@ -104,7 +104,7 @@ M2C_UNK fn_80226900(TRKMessageBuffer *arg0, s32 arg1);
 M2C_UNK fn_80226900(TRKMessageBuffer *arg0, s32 arg1) {
     M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
 
-    M2C_FIELD(arg0, s32 *, 0x4) = 0;
+    ((S80226008 *)arg0)->f4 = 0;
     ((S80226008 *)arg0)->f8 = 0;
     if (arg1 == 0) {
         fn_8022502C((s32 *) ((u8 *) arg0 + 0xC), 0, 0x880);
@@ -118,7 +118,7 @@ s32 fn_80226928(S80226008 *arg0, u32 arg1) {
     if (arg1 > 0x880U) {
         var_r5 = 0x301;
     } else {
-        M2C_FIELD(arg0, u32 *, 8) = arg1;
+        arg0->f8 = (s32)arg1;
         if (arg1 > (u32) arg0->f4) {
             arg0->f4 = arg1;
         }

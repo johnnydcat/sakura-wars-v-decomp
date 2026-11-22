@@ -11,7 +11,7 @@
     void *f24; \
     void *f28; \
     void *f2C; \
-    void *f30; \
+    struct S80022E70 *f30; \
     f32 f34; \
     f32 f38; \
     f32 f3C; \
@@ -144,16 +144,16 @@ void *fn_8004DFDC(Obj803E66B8 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
  fn_80022978(arg0);
  arg0->f4=lbl_803E66B8;
  fn_80022E60(arg0);
- p=M2C_FIELD(arg0,u32***,0x2C);
+ p=((u32**)arg0->f2C);
  x=*p[0];
  if(ABDA_SWAP32(x)<1U) { arg0->f0|=0x40000000; return arg0; }
  x=*p[1];
  if(ABDA_SWAP32(x)==0) { arg0->f0|=0x40000000; return arg0; }
- M2C_FIELD(arg0,s32*,0x30)=0;
+ arg0->f30 = 0;
  arg0->f3C=0.0f;
- M2C_FIELD(arg0,s32*,0x40)=0;
+ arg0->f40 = 0;
  arg0->f50=0.0f;
- M2C_FIELD(arg0,s32*,0x44)=0;
+ arg0->f44 = 0;
  fn_8004E604(arg0,1);
  return arg0;
 }
@@ -240,7 +240,7 @@ changed=0;
 start=arg0->f40;
 arg0->f0|=1;
 while(arg0->f50>=arg0->f4C) {
-raw=M2C_FIELD(M2C_FIELD(arg0,void**,0x44),u32*,0x20);
+raw=M2C_FIELD(((void*)arg0->f44),u32*,0x20);
 if((s32)ABDA_SWAP32(raw)==0) {
 arg0->f34=arg0->f3C;
 return;
@@ -264,14 +264,14 @@ if(0.0f==(total=arg0->f48)) {
 arg0->f34=arg0->f3C;
 return;
 }
-data=M2C_FIELD(arg0,void**,0x44);
+data=((void*)arg0->f44);
 {
 u32 kind;
 u32 mode;
 mode=M2C_FIELD(data,u32*,0x1C);
 kind=M2C_FIELD(data,u32*,8);
 value=fn_800232F0(arg0,(s32)ABDA_SWAP32(kind),(s32)ABDA_SWAP32(mode),total-remain,total,arg0->f54);
-arg0->f34=value*(arg0->f3C-arg0->f38)+M2C_FIELD(arg0,f32*,0x38);
+arg0->f34=value*(arg0->f3C-arg0->f38)+arg0->f38;
 }
 }
 }
@@ -328,7 +328,7 @@ case 1: other=arg0->f24; obj=arg0->f28; base=M2C_FIELD(obj,u16 *,0x56); result=f
 }
 obj=M2C_FIELD(arg0->f2C,void **,4);
 arg0->f38=arg0->f3C;
-p=M2C_FIELD(M2C_FIELD(obj,void ***,4)[M2C_FIELD(arg0,s32 *,0x40)],f32 **,4);
+p=M2C_FIELD(M2C_FIELD(obj,void ***,4)[((s32)arg0->f40)],f32 **,4);
 arg0->f44=p;
 if(arg1) { t=arg0->f48=fn_8004E7C4(arg0,off,SwapF32p_8004747C(arg0->f44+3),SwapF32p_8004747C(arg0->f44+4)); arg0->f4C=(f32)t; }
 p=arg0->f44;
@@ -369,7 +369,7 @@ void fn_8004E860(Obj803E66B8 *arg0, s32 arg1, s32 arg2) {
     if (arg1 == 1) goto from_argument;
     return;
 from_data:
-    raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x44), u32 *, 0x24);
+    raw = M2C_FIELD(((void*)arg0->f44), u32 *, 0x24);
     if ((s32) ABDA_SWAP32(raw) < 0) return;
     count = M2C_FIELD(M2C_FIELD(arg0->f2C, void **, 4), u32 *, 0);
     if (ABDA_SWAP32(raw) >= ABDA_SWAP32(count)) return;

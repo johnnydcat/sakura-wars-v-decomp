@@ -16,10 +16,10 @@
     s32 fD4; \
     s32 fD8; \
     s32 fDC; \
-    void *fE0; \
-    void *fE4; \
+    struct Obj803E71D0 *fE0; \
+    struct Obj803E71D0 *fE4; \
     void *fE8; \
-    void *fEC; \
+    struct Obj803E71D0 *fEC; \
     s32 fF0; \
     s32 fF4; \
     s32 fF8; \

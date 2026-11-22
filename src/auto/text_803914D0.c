@@ -445,7 +445,7 @@ limit=M2C_FIELD(arg1,f32*,0x14);
 if(limit>0.0f && t>=limit && (f32)cycle*((S80391A9C *)arg0)->f50>=limit) return;
 t=fn_80224580(t,((S80391A9C *)arg0)->f50);
 if(t<0.0f) t+=((S80391A9C *)arg0)->f50;
-out=(u8*)M2C_FIELD(arg1,void**,8)+M2C_FIELD(arg1,s32*,0xC)*0x30;
+out=(u8*)M2C_FIELD(arg1,void**,8)+((S80391A00 *)arg1)->fC*0x30;
 flags=((S80391A9C *)arg0)->f40;
 if((flags&0x7FFFFFFF)!=cycle || !(flags&0x80000000)) {
 fn_803922EC(arg0,arg1,cycle,arg3);
@@ -463,7 +463,7 @@ M2C_FIELD(out,s32*,0x28)=fn_803920C0(arg0,arg1,t);
 fn_80392130(&r,&g,&b,&a,arg0,arg1,t);
 M2C_FIELD(out,u32*,0x24)=(r|(g<<8))|((a<<24)|(b<<16));
 M2C_FIELD(out,s32*,0x2C)=0;
-M2C_FIELD(arg1,s32*,0xC)++;
+((S80391A00 *)arg1)->fC++;
 }
 
 #pragma global_optimizer off
@@ -509,7 +509,7 @@ void fn_80391CBC(f32 *arg0, f32 *arg1, f32 *arg2, void *arg3, void *arg4, f32 fa
     if ((temp_r3 != 0) || (M2C_FIELD(arg4, s32 *, 0x88) != 0)) {
         fn_8039E040(&spC, &sp8, (s32) (farg0 * (f32) temp_r3));
         if (M2C_FIELD(arg4, s32 *, 0x88) != 0) {
-            temp_f3 = M2C_FIELD(arg3, f32 *, 0x50);
+            temp_f3 = ((S80391A9C *)arg3)->f50;
             temp_f2_2 = (temp_f3 - farg0) / temp_f3;
             spC *= temp_f2_2;
             sp8 *= temp_f2_2;
@@ -538,9 +538,9 @@ void fn_80391CBC(f32 *arg0, f32 *arg1, f32 *arg2, void *arg3, void *arg4, f32 fa
         *arg1 = out[1];
         *arg2 = out[2];
     }
-    *arg0 += M2C_FIELD(arg3, f32 *, 0);
-    *arg1 += M2C_FIELD(arg3, f32 *, 4);
-    *arg2 += M2C_FIELD(arg3, f32 *, 8);
+    *arg0 += ((S80391A9C *)arg3)->f0;
+    *arg1 += ((S80391A9C *)arg3)->f4;
+    *arg2 += ((S80391A9C *)arg3)->f8;
 }
 #pragma global_optimizer reset
 
@@ -559,7 +559,7 @@ void fn_80391F84(f32 *arg0, f32 *arg1, f32 *arg2, f32 *arg3, void *arg4, void *a
     if (temp_f2 > 0.0f) {
         idx = (u32) fn_8039AE3C(farg0 * temp_f2) % M2C_FIELD(arg5, u32 *, 0x94);
     } else {
-        idx = fn_8039AE3C((farg0 * fn_8039AE58(M2C_FIELD(arg5, s32 *, 0x94))) / M2C_FIELD(arg4, f32 *, 0x50));
+        idx = fn_8039AE3C((farg0 * fn_8039AE58(M2C_FIELD(arg5, s32 *, 0x94))) / ((S80391A9C *)arg4)->f50);
     }
     i0 = idx * 4;
     i1 = i0 + 1;
@@ -614,7 +614,7 @@ void fn_80392130(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3, void *arg4, void *arg5,
         start = (f32 *) ((u8 *) arg5 + 0xA4);
         end = (f32 *) ((u8 *) arg5 + 0xB4);
     } else {
-        f3 = M2C_FIELD(arg4, f32 *, 0x50);
+        f3 = ((S80391A9C *)arg4)->f50;
         f2 = M2C_FIELD(arg5, f32 *, 0xE8);
         f0 = f3 - f2;
         if (t < f0) {

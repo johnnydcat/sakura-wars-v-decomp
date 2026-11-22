@@ -1,6 +1,7 @@
 /* Functions from 0x801746AC to 0x80174E00, a part of text_80161938.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj804037E8.h"
+#include "cls/Obj803EC338.h"
 
 typedef struct QuatA040 { f32 x,y,z,w; } QuatA040;
 
@@ -78,10 +79,10 @@ void fn_801746AC(Obj804037E8 *arg0) {
     if (M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x68), s32 *, 0x3B8) == 3) {
         return;
     }
-    p = M2C_FIELD(arg0, u8 **, 0x50);
+    p = ((u8*)arg0->f50);
     base = M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x68), u8 **, 0x238) + 0x348;
     {
-        f32 *v = (f32 *)(M2C_FIELD(p, s32 *, 0xE8) ? p + 0x110 : p + 0x90);
+        f32 *v = (f32 *)(((Obj803EC338 *)p)->fE8 ? p + 0x110 : p + 0x90);
         arg0->fD0 = v[0];
         arg0->fD4 = v[1];
         arg0->fD8 = v[2];
@@ -97,13 +98,13 @@ void fn_801746AC(Obj804037E8 *arg0) {
         m = (u8 *)g + 0x150;
     }
     fn_8039E5C8((u8 *)arg0 + 0xE0, m, base + 0x10);
-    p = M2C_FIELD(arg0, u8 **, 0x50);
-    arg0->fC8 = fn_80377728(M2C_FIELD(p, s32 *, 0xE8) ? p + 0x100 : p + 0x50,
-                                               M2C_FIELD(p, s32 *, 0xE8) ? p + 0x110 : p + 0x90);
+    p = ((u8*)arg0->f50);
+    arg0->fC8 = fn_80377728(((Obj803EC338 *)p)->fE8 ? p + 0x100 : p + 0x50,
+                                               ((Obj803EC338 *)p)->fE8 ? p + 0x110 : p + 0x90);
     arg0->fCC = fn_80377728(base, base + 0x10);
-    p = M2C_FIELD(arg0, u8 **, 0x50);
-    fn_803A1240(&t1, M2C_FIELD(p, s32 *, 0xE8) ? p + 0x100 : p + 0x50,
-                     M2C_FIELD(p, s32 *, 0xE8) ? p + 0x110 : p + 0x90);
+    p = ((u8*)arg0->f50);
+    fn_803A1240(&t1, ((Obj803EC338 *)p)->fE8 ? p + 0x100 : p + 0x50,
+                     ((Obj803EC338 *)p)->fE8 ? p + 0x110 : p + 0x90);
     qa = t1;
     fn_803A1240(&t2, base, base + 0x10);
     qb = t2;
@@ -265,7 +266,7 @@ void fn_80174BAC(Obj804037E8 *arg0) {
 
 void fn_80174C20(Obj804037E8 *arg0) {
     arg0->f60 = 1;
-    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xFFFFFFBF);
+    arg0->f4 = (u32)(s32) (((s32)arg0->f4) & 0xFFFFFFBF);
     arg0->f6C = (s32) arg0->f118;
     arg0->f70 = (s32) arg0->f11C;
     arg0->f74 = (s32) arg0->f120;
@@ -288,8 +289,8 @@ extern "C" void fn_80174C58(Obj804037E8 *arg0) {
 }
 #pragma cplusplus reset
 
-void fn_80174CD8(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xFFFFFF7F);
+void fn_80174CD8(Obj804037E8 *arg0) {
+    arg0->f4 = (u32)(s32) (((s32)arg0->f4) & 0xFFFFFF7F);
 }
 
 void fn_80174CE8(void *arg0) {

@@ -1,5 +1,6 @@
 /* Functions from 0x80179580 to 0x8017A34C, a part of text_80179570.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/S8019C7D0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_SetColor3_80179C40_80179580: first parameter of SetColor3_80179C40 */
 #define S_SetColor3_80179C40_80179580_MEMBERS \
@@ -37,17 +38,8 @@ typedef struct S_SetColor3_80179C40_80179580 { S_SetColor3_80179C40_80179580_MEM
     u8 pA0[0xC]; \
     s32 fAC;
 typedef struct S_SetColor4_80179C40_80179580 { S_SetColor4_80179C40_80179580_MEMBERS } S_SetColor4_80179C40_80179580;
-/* S80179634: first parameter of fn_80179634 */
+/* S80179634: first parameter of fn_80179634, fn_8017980C, fn_80179980, fn_80179A58, fn_80179B4C */
 #define S80179634_MEMBERS \
-    u8 p0[0x14]; \
-    s32 f14; \
-    u8 p18[0xC]; \
-    s32 f24; \
-    u8 p28[0x294]; \
-    u16 f2BC;
-typedef struct S80179634 { S80179634_MEMBERS } S80179634;
-/* S8017980C: first parameter of fn_8017980C */
-#define S8017980C_MEMBERS \
     u8 p0[0x14]; \
     s32 f14; \
     u8 p18[0xC]; \
@@ -57,34 +49,7 @@ typedef struct S80179634 { S80179634_MEMBERS } S80179634;
     s32 f38; \
     u8 p3C[0x280]; \
     u16 f2BC;
-typedef struct S8017980C { S8017980C_MEMBERS } S8017980C;
-/* S80179980: first parameter of fn_80179980 */
-#define S80179980_MEMBERS \
-    u8 p0[0x14]; \
-    s32 f14; \
-    u8 p18[0xC]; \
-    s32 f24; \
-    u8 p28[0x294]; \
-    u16 f2BC;
-typedef struct S80179980 { S80179980_MEMBERS } S80179980;
-/* S80179A58: first parameter of fn_80179A58 */
-#define S80179A58_MEMBERS \
-    u8 p0[0x14]; \
-    s32 f14; \
-    u8 p18[0xC]; \
-    s32 f24; \
-    u8 p28[0x294]; \
-    u16 f2BC;
-typedef struct S80179A58 { S80179A58_MEMBERS } S80179A58;
-/* S80179B4C: first parameter of fn_80179B4C */
-#define S80179B4C_MEMBERS \
-    u8 p0[0x14]; \
-    s32 f14; \
-    u8 p18[0xC]; \
-    s32 f24; \
-    u8 p28[0x294]; \
-    u16 f2BC;
-typedef struct S80179B4C { S80179B4C_MEMBERS } S80179B4C;
+typedef struct S80179634 { S80179634_MEMBERS } S80179634;
 /* Obj80403F38: vtable lbl_80403F38 (auto/text_80179580.c) */
 #define Obj80403F38_MEMBERS \
     u8 p0[0x2B0]; \
@@ -96,10 +61,10 @@ typedef struct Obj80403F38 { Obj80403F38_MEMBERS } Obj80403F38;
 #define Obj80403F68_MEMBERS
 typedef struct Obj80403F68 { u8 unused; } Obj80403F68;
 void fn_80179634(S80179634 *arg0);
-void fn_8017980C(S8017980C *arg0);
-void fn_80179980(S80179980 *arg0);
-void fn_80179A58(S80179A58 *arg0);
-void fn_80179B4C(S80179B4C *arg0);
+void fn_8017980C(S80179634 *arg0);
+void fn_80179980(S80179634 *arg0);
+void fn_80179A58(S80179634 *arg0);
+void fn_80179B4C(S80179634 *arg0);
 void fn_80179C40(void *arg0);
 void *fn_80179580(s32 arg0);
 void *fn_8017A124(Obj80403F38 *arg0, s32 arg1);
@@ -266,7 +231,7 @@ M2C_UNK fn_8016FB80(s32); M2C_UNK fn_8016F954(s32); void *fn_8019F1A4(void*,s32)
 extern void *lbl_8056FF88;
 extern void *lbl_8056FFBC;
 extern void *lbl_8056FF68;
-Variant b;Variant a;void *obj; s32 count,value;u32 param=lbl_8056FF88?M2C_FIELD(lbl_8056FF88,u32*,0x8C):0;
+Variant b;Variant a;void *obj; s32 count,value;u32 param=lbl_8056FF88?((u32)((S8019C7D0 *)lbl_8056FF88)->f8C):0;
 if(!param) {b.obj=NULL; b.value.i=0; b.type=0;
 if(b.obj!=NULL) {if(--M2C_FIELD(b.obj,s32*,8)==0) fn_8037D0E8(0,0);}
 b.obj=NULL; arg0->f2BC|=0x80;
@@ -286,7 +251,7 @@ if(&a.obj!=NULL) {obj=a.obj;if(obj!=NULL){count=M2C_FIELD(obj,s32*,8)-1;M2C_FIEL
 }
 }
 
-void fn_8017980C(S8017980C *arg0) {
+void fn_8017980C(S80179634 *arg0) {
     M2C_UNK fn_8009AE54(s32, Variant *);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     M2C_UNK fn_8016F948(u32, s32, f32);
@@ -338,7 +303,7 @@ void fn_8017980C(S8017980C *arg0) {
     }
 }
 
-void fn_80179980(S80179980 *arg0) {
+void fn_80179980(S80179634 *arg0) {
     M2C_UNK fn_8009AE54(s32, Variant *);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     M2C_UNK fn_8016FB80(s32);
@@ -378,7 +343,7 @@ void fn_80179980(S80179980 *arg0) {
     }
 }
 
-void fn_80179A58(S80179A58 *arg0) {
+void fn_80179A58(S80179634 *arg0) {
     M2C_UNK fn_8009AE54(s32, Variant *);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     M2C_UNK fn_8016F840(u32, s32);
@@ -420,7 +385,7 @@ void fn_80179A58(S80179A58 *arg0) {
     }
 }
 
-void fn_80179B4C(S80179B4C *arg0) {
+void fn_80179B4C(S80179634 *arg0) {
     M2C_UNK fn_8009AE54(s32, Variant *);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     M2C_UNK fn_8016F920(u32, s32);

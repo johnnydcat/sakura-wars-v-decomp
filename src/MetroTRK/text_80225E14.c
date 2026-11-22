@@ -1,6 +1,7 @@
 /* MetroTRK Portable/support.c (file boundaries from the Skyward Sword decomp's TRK_MINNOW_DOLPHIN splits) */
 /* Functions from 0x80225E14 to 0x80226438, a part of text_80224880.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/S80226008.h"
 
 typedef struct TRKMessageBuffer {
     /* 0x000 */ s32 isInUse;
@@ -97,13 +98,13 @@ s32 id=fn_80225CB0();
 if(id==-1) continue;
 buf=TRKGetBuffer(id);
 fn_80226928(buf,0);
-command=M2C_FIELD(buf,u8*,0x10);
+command=((S80226008 *)buf)->f10;
 if((u32)command<0x80) { fn_80225DA8(*arg1); *arg1=-1; continue; }
 break;
 }
 if(*arg1!=-1) {
-if(M2C_FIELD(buf,u32*,4)<0x40) { OSReport("MetroTRK - bad reply size %ld\n",M2C_FIELD(buf,u32*,4)); bad=1; }
-if(result==0 && bad==0) status=M2C_FIELD(buf,u8*,0x14);
+if(((S80226008 *)buf)->f4<0x40) { OSReport("MetroTRK - bad reply size %ld\n",((S80226008 *)buf)->f4); bad=1; }
+if(result==0 && bad==0) status=((S80226008 *)buf)->f14;
 if(result==0 && bad==0 && (command!=0x80 || status!=0)) bad=1;
 if(result!=0 || bad!=0) { fn_802268D8(*arg1); *arg1=-1; }
 }

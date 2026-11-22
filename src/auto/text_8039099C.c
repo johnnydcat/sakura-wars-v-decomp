@@ -8,7 +8,7 @@
     u16 *f8;
 typedef struct S8036FA80 { S8036FA80_MEMBERS } S8036FA80;
 
-s32 fn_8039099C(S8036FA80 *arg0, void *const *arg1, void *arg2, f32 t) {
+s32 fn_8039099C(S8036FA80 *arg0, void *const *arg1, S8036FA80 *arg2, f32 t) {
     void fn_8039EBFC();
     void fn_8039FBA4(f32 *, f32 *);
     s32 fn_80382DEC(u32);
@@ -50,11 +50,11 @@ s32 fn_8039099C(S8036FA80 *arg0, void *const *arg1, void *arg2, f32 t) {
     keys = (u8 *)__lwbrx(&b, 0);
     idx = 0x40;
     out = arg0->f4;
-    src = M2C_FIELD(arg2, f32 **, 4);
+    src = arg2->f4;
     mat = M2C_FIELD(data, u8 **, 0xC);
     flag = M2C_FIELD(data, u16 **, 0x10);
     outFlag = arg0->f8;
-    srcFlag = M2C_FIELD(arg2, u16 **, 8);
+    srcFlag = arg2->f8;
     zero = lbl_80575970;
     one = lbl_80575974;
     for (; count > 0; count--) {
@@ -113,7 +113,7 @@ s32 fn_8039099C(S8036FA80 *arg0, void *const *arg1, void *arg2, f32 t) {
     return 1;
 }
 
-s32 fn_80390CDC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+s32 fn_80390CDC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 *arg4) {
     M2C_UNK fn_8039E5C8();
     f32 out[4];
     f32 limitX;
@@ -126,21 +126,21 @@ s32 fn_80390CDC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     f32 v;
     f32 w;
 
-    limitX = __fabsf(((f32 *)arg4)[3]);
-    limitY = __fabsf(((f32 *)arg4)[7]);
+    limitX = __fabsf(arg4[3]);
+    limitY = __fabsf(arg4[7]);
     dst = (f32 *)arg0;
     mask = 0xF3;
     i = arg3;
     do {
         fn_8039E5C8(out, arg1, (f32 *)arg2);
-        out[3] = ((f32 *)arg4)[8] / out[2];
-        if (((f32 *)arg4)[0xC] * out[0] >= out[2]) mask &= 0x73;
-        if (((f32 *)arg4)[0xD] * out[0] >= out[2]) mask &= 0xB3;
-        if (((f32 *)arg4)[0xE] * out[1] >= out[2]) mask &= 0xD3;
-        if (((f32 *)arg4)[0xF] * out[1] >= out[2]) mask &= 0xE3;
-        if (out[3] < ((f32 *)arg4)[6]) out[3] = ((f32 *)arg4)[6];
-        if (((f32 *)arg4)[0] < out[2]) mask &= 0xF1;
-        if (((f32 *)arg4)[1] >= out[2]) mask &= 0xF2;
+        out[3] = arg4[8] / out[2];
+        if (arg4[0xC] * out[0] >= out[2]) mask &= 0x73;
+        if (arg4[0xD] * out[0] >= out[2]) mask &= 0xB3;
+        if (arg4[0xE] * out[1] >= out[2]) mask &= 0xD3;
+        if (arg4[0xF] * out[1] >= out[2]) mask &= 0xE3;
+        if (out[3] < arg4[6]) out[3] = arg4[6];
+        if (arg4[0] < out[2]) mask &= 0xF1;
+        if (arg4[1] >= out[2]) mask &= 0xF2;
         dst[0] = out[0];
         dst[1] = out[1];
         dst[2] = out[2];
@@ -153,8 +153,8 @@ s32 fn_80390CDC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
         p = (f32 *)arg0;
         j = arg3;
         do {
-            v = ((f32 *)arg4)[4] * (p[0] * p[3]);
-            w = ((f32 *)arg4)[5] * (p[1] * p[3]);
+            v = arg4[4] * (p[0] * p[3]);
+            w = arg4[5] * (p[1] * p[3]);
             p += 4;
             j--;
             if (v <= limitX || v >= -limitX || w <= limitY || w >= -limitY) goto fail;

@@ -15,7 +15,7 @@ s32 fn_80226794(S80226008 *arg0) {
         lbl_805700C8 = 1;
     }
     arg0->f12 = lbl_805700C8++;
-    err = ((s32 (*)(void *, s32)) fn_80225864)((u8 *) arg0 + 0xC, M2C_FIELD(arg0, s32 *, 4));
+    err = ((s32 (*)(void *, s32)) fn_80225864)((u8 *) arg0 + 0xC, ((s32)arg0->f4));
     if (err != 0) {
         ((s32 (*)(const char *, s32)) OSReport)("MetroTRK - TRK_WriteUARTN returned %ld\n", err);
     }

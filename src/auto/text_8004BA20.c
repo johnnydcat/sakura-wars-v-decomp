@@ -9,7 +9,7 @@
     void *f1C; \
     u8 p20[0xC]; \
     void *f2C; \
-    void *f30; \
+    struct S80022E70 *f30; \
     f32 f34;
 typedef struct Obj803E64F8 { Obj803E64F8_MEMBERS } Obj803E64F8;
 extern void *lbl_803E64F8[16];
@@ -123,10 +123,10 @@ void *fn_8004BA20(Obj803E64F8 *arg0) {
  fn_80022978(arg0);
  arg0->f4=lbl_803E64F8;
  fn_80022E60(arg0);
- p=M2C_FIELD(arg0,u32***,0x2C);
+ p=((u32**)arg0->f2C);
  x=*p[0];
  if(ABDA_SWAP32(x)<1U) { M2C_FIELD(arg0,u32*,0)|=0x40000000; return arg0; }
- M2C_FIELD(arg0,s32*,0x30)=0;
+ arg0->f30 = 0;
  arg0->f34=0.0f;
  return arg0;
 }
@@ -207,7 +207,7 @@ extern "C" void fn_8004BCA8(Obj803E64F8 *arg0) {
  u32 i;
  u32 val;
  void *obj;
- flags=M2C_FIELD(arg0,u32 *,0);
+ flags=((u32)arg0->f0);
  if((flags&0x40000000)||!(flags&0x10000000)) return;
  data=arg0->f2C;
  va=M2C_FIELD(data,f32 *,0x14);

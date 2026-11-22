@@ -215,8 +215,8 @@ void fn_80031CF8(Obj803E58E0 *arg0) {
   M2C_FIELD(obj, f32*, 0x9C) = fn_8039DFA8(ang);
   M2C_FIELD(obj, f32*, 0xA0) = c;
   SetVec4_80046DF0((f32 *)((u8 *)obj + 0xAC), arg0->f30,
-      SwapF32p_8004747C(M2C_FIELD(arg0, f32 **, 0x2C)),
-      SwapF32p_8004747C(M2C_FIELD(arg0, f32 **, 0x2C) + 1),
+      SwapF32p_8004747C(((f32*)arg0->f2C)),
+      SwapF32p_8004747C(((f32*)arg0->f2C) + 1),
       arg0->f38);
   fn_803A1010((u8*)obj + 0x7C, (u8*)arg0 + 0x3C);
 }

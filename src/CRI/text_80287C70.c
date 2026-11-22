@@ -22,20 +22,13 @@ typedef struct S_criProcess8026E334_80287C70 { S_criProcess8026E334_80287C70_MEM
     s32 fC; \
     s32 f10;
 typedef struct S80287D68 { S80287D68_MEMBERS } S80287D68;
-/* S80287DC0: first parameter of fn_80287DC0 */
+/* S80287DC0: first parameter of fn_80287DC0, fn_80287DEC */
 #define S80287DC0_MEMBERS \
     u8 p0[0x14]; \
     u8 f14; \
     u8 f15; \
     u8 f16;
 typedef struct S80287DC0 { S80287DC0_MEMBERS } S80287DC0;
-/* S80287DEC: first parameter of fn_80287DEC */
-#define S80287DEC_MEMBERS \
-    u8 p0[0x14]; \
-    u8 f14; \
-    u8 f15; \
-    u8 f16;
-typedef struct S80287DEC { S80287DEC_MEMBERS } S80287DEC;
 /* S80287E18: first parameter of fn_80287E18 */
 #define S80287E18_MEMBERS \
     u8 p0[0x4]; \
@@ -306,7 +299,7 @@ void fn_80287DC0(S80287DC0 *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-void fn_80287DEC(S80287DEC *arg0, s32 arg1, s32 arg2) {
+void fn_80287DEC(S80287DC0 *arg0, s32 arg1, s32 arg2) {
     void (*temp_r12)(s32, u8, u8, u8);
     u8 a;
     u8 b;

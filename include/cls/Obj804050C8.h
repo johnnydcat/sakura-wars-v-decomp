@@ -15,7 +15,7 @@
     s32 f60; \
     s32 f64; \
     s32 f68; \
-    void *f6C; \
+    struct Obj80405118 *f6C; \
     f32 f70; \
     f32 f74; \
     f32 f78; \
@@ -41,10 +41,10 @@
     s32 fCC; \
     u32 fD0; \
     void * *fD4; \
-    void *fD8; \
+    struct Obj80405118 *fD8; \
     u32 fDC; \
     void * *fE0; \
-    void *fE4; \
+    struct Obj803EC830 *fE4; \
     s32 fE8; \
     u32 fEC; \
     void * *fF0;

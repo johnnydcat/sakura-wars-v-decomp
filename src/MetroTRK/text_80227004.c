@@ -180,7 +180,7 @@ s32 fn_80227410(void *arg0) {
  u8 header[64],bad[64],err[64];
  s32 size,id; s32 result=0;
  u8 flags=((S80226008 *)arg0)->f14;
- s32 addr=M2C_FIELD(arg0,s32*,0x1c);
+ s32 addr=((s32)((S80226008 *)arg0)->f1C);
  u16 length=((S80226008 *)arg0)->f18;
  if(flags&2){
  fn_8022502C((s32*)bad,0,64);id=lbl_805700D0+1;

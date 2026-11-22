@@ -1,41 +1,22 @@
 /* Functions from 0x80303100 to 0x80303998, split off text_80303100.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S___DSP_add_task: first parameter of __DSP_add_task */
-#define S___DSP_add_task_MEMBERS \
-    u32 f0; \
-    u8 p4[0x34]; \
-    void *f38; \
-    void *f3C;
-typedef struct S___DSP_add_task { S___DSP_add_task_MEMBERS } S___DSP_add_task;
-/* S80302F40: first parameter of fn_803036E0, fn_80303870 */
+/* S80302F40: first parameter of fn_803036E0, fn_80303870, fn_80303530, __DSP_add_task */
 #define S80302F40_MEMBERS \
-    u8 p0[0x4]; \
+    u32 f0; \
     u32 f4; \
-    u8 p8[0x4]; \
+    u32 f8; \
     u32 fC; \
     u32 f10; \
     u32 f14; \
-    u8 p18[0x4]; \
+    u32 f18; \
     u32 f1C; \
-    u8 p20[0x4]; \
+    u32 f20; \
     u16 f24; \
     u8 p26[0x12]; \
     void *f38; \
     void *f3C;
 typedef struct S80302F40 { S80302F40_MEMBERS } S80302F40;
-/* S80303530: first parameter of fn_80303530 */
-#define S80303530_MEMBERS \
-    u32 f0; \
-    u8 p4[0x4]; \
-    u32 f8; \
-    u8 pC[0xC]; \
-    u32 f18; \
-    u32 f1C; \
-    u32 f20; \
-    u8 p24[0x14]; \
-    void *f38;
-typedef struct S80303530 { S80303530_MEMBERS } S80303530;
 #define lbl_80570474 __DSP_curr_task
 #define lbl_80570470 __DSP_first_task
 #define lbl_8057046C __DSP_last_task
@@ -58,7 +39,7 @@ struct VSlotsArg {
     virtual void s00();
     virtual void s01(void *);
 };
-extern "C" { static inline void CallSlot01Arg(void *p, void *a) { ((VSlotsArg *) p)->s01(a); } }
+extern "C" { static inline void CallSlot01Arg(VSlotsArg *p, void *a) { p->s01(a); } }
 struct VSlots {
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
     virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
@@ -67,9 +48,9 @@ struct VSlots {
     virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
     virtual void s20(void *, s32, s32);
 };
-extern "C" { static inline void CallSlot00(void *p) { ((VSlots *) p)->s00(); } }
-extern "C" { static inline void CallSlot01(void *p) { ((VSlots *) p)->s01(); } }
-extern "C" { static inline void CallSlot20(void *p, void *a, s32 b, s32 c) { ((VSlots *) p)->s20(a, b, c); } }
+extern "C" { static inline void CallSlot00(VSlots *p) { p->s00(); } }
+extern "C" { static inline void CallSlot01(VSlots *p) { p->s01(); } }
+extern "C" { static inline void CallSlot20(VSlots *p, void *a, s32 b, s32 c) { p->s20(a, b, c); } }
 #pragma cplusplus reset
 
 typedef struct DSPTask {
@@ -94,7 +75,7 @@ void __DSP_debug_printf(s32 arg0, ...);
 void fn_80303100(s32 interrupt, void *arg1) {
     M2C_UNK OSClearContext(void *);
     M2C_UNK OSSetCurrentContext(void *);
-    void fn_80303530(S80303530 *,void *);
+    void fn_80303530(S80302F40 *,void *);
     void fn_80303910(DSPTask *);
     extern void *lbl_80570474;
     extern void *lbl_80570464;
@@ -124,20 +105,20 @@ void fn_80303100(s32 interrupt, void *arg1) {
 
     } while (DSPCheckMailFromDSP() == 0);
     var_r3 = DSPReadMailFromDSP();
-    if ((M2C_FIELD(lbl_80570474, u32 *, 0x8) & 2) && ((u32) (var_r3 + 0x232F0000) == 2U)) {
+    if ((((S80302F40 *)lbl_80570474)->f8 & 2) && ((u32) (var_r3 + 0x232F0000) == 2U)) {
         var_r3 = 0xDCD10003;
     }
     temp_r0 = var_r3 + 0x232F0000;
     switch ((u32)var_r3) {                              /* irregular */
     case 0xDCD10000U:
-        M2C_FIELD(lbl_80570474, u32 *, 0x0) = 1;
+        ((S80302F40 *)lbl_80570474)->f0 = 1;
         temp_r12 = M2C_FIELD(lbl_80570474, void (**)(void *), 0x28);
         if (temp_r12 != NULL) {
             temp_r12(lbl_80570474);
         }
         break;
     case 0xDCD10001U:
-        M2C_FIELD(lbl_80570474, u32 *, 0x0) = 1;
+        ((S80302F40 *)lbl_80570474)->f0 = 1;
         temp_r12_2 = M2C_FIELD(lbl_80570474, void (**)(void *), 0x2C);
         if (temp_r12_2 != NULL) {
             temp_r12_2(lbl_80570474);
@@ -162,12 +143,12 @@ void fn_80303100(s32 interrupt, void *arg1) {
 
                 } while (DSPCheckMailToDSP() != 0);
                 fn_80303530(lbl_80570474, lbl_80570464);
-                M2C_FIELD(lbl_80570474, u32 *, 0x0) = 2;
+                ((S80302F40 *)lbl_80570474)->f0 = 2;
                 lbl_80570474 = lbl_80570464;
                 lbl_80570464 = NULL;
                 lbl_80570460 = 0;
             }
-        } else if ((void *) M2C_FIELD(lbl_80570474, void **, 0x38) == NULL) {
+        } else if ((void *) ((S80302F40 *)lbl_80570474)->f38 == NULL) {
             if ((void *) lbl_80570474 == (void *) lbl_80570470) {
                 DSPSendMailToDSP(0xCDD10003);
                 do {
@@ -183,7 +164,7 @@ void fn_80303100(s32 interrupt, void *arg1) {
 
                 } while (DSPCheckMailToDSP() != 0);
                 fn_80303530(lbl_80570474, lbl_80570470);
-                M2C_FIELD(lbl_80570474, u32 *, 0x0) = 2;
+                ((S80302F40 *)lbl_80570474)->f0 = 2;
                 lbl_80570474 = lbl_80570470;
             }
         } else {
@@ -191,9 +172,9 @@ void fn_80303100(s32 interrupt, void *arg1) {
             do {
 
             } while (DSPCheckMailToDSP() != 0);
-            fn_80303530(lbl_80570474, (void *) M2C_FIELD(lbl_80570474, void **, 0x38));
-            M2C_FIELD(lbl_80570474, u32 *, 0x0) = 2;
-            lbl_80570474 = (void *) M2C_FIELD(lbl_80570474, void **, 0x38);
+            fn_80303530(lbl_80570474, (void *) ((S80302F40 *)lbl_80570474)->f38);
+            ((S80302F40 *)lbl_80570474)->f0 = 2;
+            lbl_80570474 = (void *) ((S80302F40 *)lbl_80570474)->f38;
         }
         break;
     case 0xDCD10003U:
@@ -219,7 +200,7 @@ void fn_80303100(s32 interrupt, void *arg1) {
             }
         } else {
 block_44:
-            if ((void *) M2C_FIELD(lbl_80570474, void **, 0x38) == NULL) {
+            if ((void *) ((S80302F40 *)lbl_80570474)->f38 == NULL) {
                 if ((void *) lbl_80570474 == (void *) lbl_80570470) {
                     temp_r12_6 = M2C_FIELD(lbl_80570474, void (**)(void *), 0x30);
                     if (temp_r12_6 != NULL) {
@@ -229,7 +210,7 @@ block_44:
                     do {
 
                     } while (DSPCheckMailToDSP() != 0);
-                    M2C_FIELD(lbl_80570474, u32 *, 0x0) = 3;
+                    ((S80302F40 *)lbl_80570474)->f0 = 3;
                     fn_80303910(lbl_80570474);
                 } else {
                     temp_r12_7 = M2C_FIELD(lbl_80570474, void (**)(void *), 0x30);
@@ -240,7 +221,7 @@ block_44:
                     do {
 
                     } while (DSPCheckMailToDSP() != 0);
-                    M2C_FIELD(lbl_80570474, u32 *, 0x0) = 3;
+                    ((S80302F40 *)lbl_80570474)->f0 = 3;
                     fn_80303530(NULL, lbl_80570470);
                     lbl_80570474 = lbl_80570470;
                     fn_80303910(lbl_8057046C);
@@ -254,9 +235,9 @@ block_44:
                 do {
 
                 } while (DSPCheckMailToDSP() != 0);
-                M2C_FIELD(lbl_80570474, u32 *, 0x0) = 3;
-                fn_80303530(NULL, (void *) M2C_FIELD(lbl_80570474, void **, 0x38));
-                temp_r3 = M2C_FIELD(lbl_80570474, void **, 0x38);
+                ((S80302F40 *)lbl_80570474)->f0 = 3;
+                fn_80303530(NULL, (void *) ((S80302F40 *)lbl_80570474)->f38);
+                temp_r3 = ((S80302F40 *)lbl_80570474)->f38;
                 lbl_80570474 = (void *) temp_r3;
                 fn_80303910(M2C_FIELD(temp_r3, void **, 0x3C));
             }
@@ -272,7 +253,7 @@ block_44:
     OSClearContext(&sp8);
     OSSetCurrentContext(arg1);
 }
-void fn_80303530(S80303530 *arg0, void *arg1) {
+void fn_80303530(S80302F40 *arg0, void *arg1) {
 if(arg0) {DSPSendMailToDSP(arg0->f18); while(DSPCheckMailToDSP()!=0){}
 DSPSendMailToDSP(arg0->f1C); while(DSPCheckMailToDSP()!=0){}
 DSPSendMailToDSP(arg0->f20); while(DSPCheckMailToDSP()!=0){}} else {DSPSendMailToDSP(0); while(DSPCheckMailToDSP()!=0){}
@@ -368,7 +349,7 @@ void fn_80303870(S80302F40 *arg0) {
 }
 
 /* __DSP_add_task: dead-stripped from the game, but its debug string is in the file's .data */
-void __DSP_add_task(S___DSP_add_task *task) {
+void __DSP_add_task(S80302F40 *task) {
     if (lbl_8057046C == NULL) {
         lbl_80570470 = lbl_8057046C = lbl_80570474 = task;
         task->f38 = task->f3C = NULL;
