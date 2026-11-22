@@ -3,11 +3,10 @@
 
 /* This file's .bss from 0x80510450. The game is C++, where mwcc lays .bss out in declaration order (in C it
    uses the order the code first names each object). */
-;
-;
-;
 
-extern s32 lbl_80570A58,lbl_80570A5C,lbl_80570A64,lbl_80570A68,lbl_8056FAC0;
+extern s32 lbl_80570A58;
+extern s32 lbl_80570A5C;
+extern s32 lbl_8056FAC0;
 extern void *lbl_80570A60;
 
 #pragma cplusplus on
@@ -15,12 +14,6 @@ extern class StreamTarget;;
 typedef s32 (StreamTarget::*StreamMethod)();
 class StreamTarget { public: u8 pad[0x3C]; StreamMethod method; };
 #pragma cplusplus reset
-
-;
-;
-;
-;
-;
 
 #include "stdarg.h"
 
@@ -81,8 +74,6 @@ fn_8021AC84(buf,fmt,ap);
 fn_80379BA0((s32)buf);
 fn_80379BA0((s32)lbl_803D9FB8);
 }
-
-#pragma use_lmw_stmw on
 
 void fn_803765CC(u32 *arg0,s32 arg1,void *fmt,...){
 void fn_80379BA0(s32);

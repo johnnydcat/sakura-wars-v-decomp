@@ -1,7 +1,5 @@
 /* Functions from 0x801E4380 to 0x801ED068 (incl. its static initialiser fn_801ED024, was text_801ED024.c), a part of text_801E4214.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#pragma readonly_strings on
-#pragma pool_strings on
 
 typedef union ScriptWordEA510 { u64 v; struct { s32 hi,lo; } i; } ScriptWordEA510;
 typedef struct ScriptPairEA510 { s32 hi,lo; } ScriptPairEA510;
@@ -1734,7 +1732,7 @@ s32 fn_801E7B98(void *arg0, s32 arg1, s32 arg2) {
  s32 code, selected, result, i;
  f32 *point;
  void *scene;
- arg1=arg1; point=(f32*)arg2; selected=-1;
+ point=(f32*)arg2; selected=-1;
  if(arg1==0) arg1=fn_801E6820((s32)arg0);
  if(point==NULL) {fn_801F52EC(arg1,(M2C_UNK *)pos);point=pos;}
  result=fn_801F1B7C(M2C_FIELD(arg0,void**,0x98),point);

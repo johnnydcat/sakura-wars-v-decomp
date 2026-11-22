@@ -1,12 +1,10 @@
 /* Functions from 0x80324C00 to 0x80324FA0, a part of text_8031C150.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-/* This file's .rodata from 0x803D80A8, as the game has it (the pane and animation tables), then the functions' literal
-   constants, which mwcc adds after them in order of use. */
- /* the game's bytes: 0x000000FF, 0 */
 
-/* This file's .data from 0x80422F60 (DOL bytes): the HomeButton name tables and their strings, then the string literals. */
+/* This file's .data from 0x80423CD0 (DOL bytes): the HomeButton name tables and their strings, then the string literals. */
 
-extern u8 lbl_80422AD8[],lbl_80422920[],lbl_804E73C8[],lbl_804E73D8[];
+extern u8 lbl_80422AD8[];
+extern u8 lbl_80422920[];
 #pragma cplusplus on
 struct HBMLayoutD5F0 {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();

@@ -1,6 +1,5 @@
 /* Functions from 0x80168DAC to 0x8016C240, a part of text_80161938.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "stdarg.h"
 
 extern const char lbl_803C0CA8[];
 extern s32 lbl_8056FF6C;
@@ -619,8 +618,6 @@ s32 fn_8016A01C(void) {
     void *fn_801692F4();
     return M2C_FIELD(fn_801692F4(), s32 *, 0x28);
 }
-
-#pragma opt_common_subs off
 
 M2C_UNK fn_8016A040(const s32 *arg0, s32 *arg1, s32 arg2) {
  void fn_803787CC(void*,void*,void*);

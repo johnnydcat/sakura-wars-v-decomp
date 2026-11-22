@@ -10,12 +10,9 @@ s32 fn_80272BE8();
 
 s32 fn_8027E748(s32, s32);
 
-#pragma sdata_threshold 0
 extern s32 lbl_804761A0;
 
 extern void (*lbl_804761A4)(void *,s32,s32,s32);
-
-#include "stdarg.h"
 
 typedef struct U64Pair {
     u64 a;
@@ -109,21 +106,6 @@ void fn_802449D0(BufRange *src, s32 max, BufRange *out, BufRange *rest);
 
 void fn_80286564(void *, s32, u32);
 
-/* CRI Sofdec, MPEG video: the 8x8 block decoders (fn_802609C4 and fn_80264004 intra, fn_80267624 non-intra). The coefficient
-   VLCs are MPEG-2 table B.14; the switch takes the next 8 bits, so most cases decode one or two whole codes, the
-   EOB ("10") after a coefficient included. mpv (r3): bit reader at 0x980..0x98C, VLC tables 0x990..0x9A8, scan
-   order 0x9AC, IDCT prescale 0x9B4. prm (r4): run/level/sign/length of the last code (0x0..0xC), first and last
-   scan position (0x10, 0x14), coefficients (0x1C), quantiser matrix (0x20) and scale (0x24). Returns the last
-   position, negated when the block has more than one coefficient. */
-
-/* the dequantised (forced odd) coefficient of a constant level factor f = 2 * level + 1 at prm->last */
-
-/* the same for the decoded run/level/sign in prm */
-
-/* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
-
-#pragma use_lmw_stmw on
-
 /* sfadxt's .rodata: its handlethe file's liheader */
 s32 fn_8026E2C4(void);
 s32 fn_8026E300(void);
@@ -179,7 +161,6 @@ void fn_8026E0DC(void *arg0) {
     fn_80231638(*M2C_FIELD(arg0, s32 **, 0x20AC));
 }
 
-#pragma sdata2_threshold 0
 void fn_8026E0E8(void *arg0,s32 arg1,s32 arg2) {
 void fn_802816B4(void *,s32,s32);
 s32 handle=M2C_FIELD(M2C_FIELD(arg0,void**,0x20AC),s32*,0);
@@ -1040,7 +1021,7 @@ u64 fn_80286870(void);
 
 u64 fn_802868E4(void);
 
-/* .rodata of this file (0x803D17E0-0x803D1870), in ROM order; after the their extern declarations */
+/* .rodata of this file (0x803D1778-0x803D17E8), in ROM order; after the their extern declarations */
 __declspec(section ".rodata") s8 lbl_803D17E0[7] = "(c)CRI";
 
 s32 lbl_80476180[7] = {0};

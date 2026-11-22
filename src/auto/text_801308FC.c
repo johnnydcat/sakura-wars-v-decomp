@@ -10,9 +10,6 @@ extern void *lbl_803FF2BC[];
 M2C_UNK fn_801C19C8(void *, s32);
 s32 fn_8019F2E8(s32, s32, s32);
 
-/* One row of the actor placement tables pooled in .rodata (0x1C bytes); the
-   tables of fn_8012233C and fn_80128778 are built of these. */
-
 extern s32 lbl_8056FFBC;
 
 #pragma cplusplus on

@@ -1,8 +1,6 @@
 /* Functions from 0x801ED068 to 0x801EE264 (its static initialiser fn_801EDDF0, was text_801EDDF0.c, merged at the end). */
 #include "common.h"
 #pragma cplusplus on
-#pragma readonly_strings on
-#pragma pool_strings on
 struct SelOpt801EDDF0 {
     const char *name;
     s32 value;

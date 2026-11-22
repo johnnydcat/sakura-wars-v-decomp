@@ -1,4 +1,4 @@
-/* Functions from 0x800EF33C to 0x800EF3E4, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x800EF33C to 0x800EF448, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 extern void *lbl_803F7990[];
 extern void *lbl_803F79D0[];
@@ -109,7 +109,6 @@ extern Triple lbl_803ECFAC;
 #pragma cplusplus on
 extern "C" {
 
-extern const char lbl_803B9B58[];
 extern Triple lbl_803C9750;
 void *fn_8000D760(s32);
 void *fn_8001480C(void *,s32);

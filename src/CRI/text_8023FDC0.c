@@ -1,23 +1,7 @@
-/* Functions from 0x8023FDC0 to 0x80240194, a part of text_8023FBB4.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x8023FDC0 to 0x80240154, a part of text_8023FBB4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-/* .bss of this file (0x80456270-0x8045AB88), in ROM order; the first two are used only by text_8023ED88.c, whose code
-   shows they are not its own (defining them there changes its code) */
 
 typedef s32 Ret80240B80;
-
-;
-;
-;
-;
-;
-;
-;
-
-;
-;
-;
-;
-;
 
 s32 fn_8027E748(s32, s32);
 
@@ -31,8 +15,6 @@ M2C_FIELD(*(void **)obj,void (**)(void *),0xC)(obj);
 }
 }
 }
-
-#include "stdarg.h"
 
 typedef struct HookCallback {
     /* 0x00 */ void (*fn)(s32);
@@ -67,8 +49,6 @@ static struct HookSlot s_slots[8][6];
 
 static s32 s_running[8];
 static s32 s_counts[8];
-
-  ;
 
 void fn_8022ECA4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s64 arg4);
 
@@ -136,7 +116,6 @@ extern "C" void fn_8023FDC0(void *arg) {
 #pragma cplusplus reset
 s32 fn_802404C0(s32,s32,s32,s32,s32);
 Ret80240B80 fn_80240B80();
-#pragma use_lmw_stmw on
 typedef struct CriEnt8023FF6C { u8 pad[0x3c]; s32 a; s32 x40; s32 b; s32 c; s32 d; } CriEnt8023FF6C;
 typedef struct CriHn8023FF6C { u8 x0; u8 busy; u8 x2; s8 mode; u8 pad[0x1c]; s32 idx; s32 cnt; s32 hn; } CriHn8023FF6C;
 
@@ -191,17 +170,6 @@ if (M2C_FIELD(arg0 + (M2C_FIELD(arg0,s32*,0x20) << 5),s32*,0x50) == 2) fn_8023FF
 if (M2C_FIELD(arg0 + (M2C_FIELD(arg0,s32*,0x20) << 5),s32*,0x50) == 0) fn_8023FDC0(arg0);
 }
 }
-
-/* CRI Sofdec, MPEG video: the 8x8 block decoders (fn_802609C4 and fn_80264004 intra, fn_80267624 non-intra). The coefficient
-   VLCs are MPEG-2 table B.14; the switch takes the next 8 bits, so most cases decode one or two whole codes, the
-   EOB ("10") after a coefficient included. mpv (r3): bit reader at 0x980..0x98C, VLC tables 0x990..0x9A8, scan
-   order 0x9AC, IDCT prescale 0x9B4. prm (r4): run/level/sign/length of the last code (0x0..0xC), first and last
-   scan position (0x10, 0x14), coefficients (0x1C), quantiser matrix (0x20) and scale (0x24). Returns the last
-   position, negated when the block has more than one coefficient. */
-
-/* the dequantised (forced odd) coefficient of a constant level factor f = 2 * level + 1 at prm->last */
-
-/* the same for the decoded run/level/sign in prm */
 
 /* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
 
@@ -361,6 +329,6 @@ void fn_8026EC24(s32 arg0, s32 arg1);
 
 static u8 lbl_804552C4s[12];
 
-/* .rodata of this file (0x803CD578-0x803CD608), in ROM order; after the code so that the functions see only their extern declarations */
+/* .rodata of this file (0x803CD5B0-0x803CD608), in ROM order; after the code so that the functions see only their extern declarations */
 
 __declspec(section ".rodata") u8 lbl_803CD5B0[0x58] = "E0013: '%s' is different from entry file name.(LSC_ExecServer)\n\0E0007: lsc->fp=NULL\n\0\0\0";

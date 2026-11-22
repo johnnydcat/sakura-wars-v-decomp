@@ -4,8 +4,6 @@
 typedef struct { u8 *start; u8 *end; s32 readable; s32 writeable; } memRange;
 typedef struct TRKCPUState { u8 pad0[0x238]; u32 DBAT3U; u8 pad1[1072 - 0x23C]; } TRKCPUState;
 
-#include "stdarg.h"
-
 typedef struct TRKExcStatus { u32 a,b,c,d; } TRKExcStatus;
 s32 fn_80229660(u64 *, u32, s32);
 
@@ -134,7 +132,6 @@ s32 fn_80228124(const void *addr, u32 length, s32 readWrite)
     return err;
 }
 
-#pragma use_lmw_stmw on
 #pragma global_optimizer off
 
 void fn_8022821C(u32 dst, u32 src, s32 n, s32 dstMsr, s32 srcMsr) {

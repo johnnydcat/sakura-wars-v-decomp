@@ -1,9 +1,7 @@
-/* Functions from 0x801F99C4 to 0x801FABD8, a part of text_801EE264.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x801F99C4 to 0x801FB044, a part of text_801EE264.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-extern void *lbl_80409770[0xEE], *lbl_80409B3C[0x7];  /* defined below with the file's .data */
-
-/* lbl_803C7708[0..0x35F], kept only so the colours below stay at their original
-   offsets (0x370/0x380) from lbl_803C76F8; nothing reads this. */
+extern void *lbl_80409770[0xEE];  /* defined below with the file's .data */
+extern void *lbl_80409B3C[0x7];
 
 #pragma cplusplus on
 
@@ -716,10 +714,8 @@ void *fn_801FAB98(void *arg0, s32 arg1) {
 }
 
 /* ---- functions from auto/text_801FABD8.c (same original file: merged) ---- */
-/* pragma state as at the start of a file: the first half leaves pragma stacks set, and this half resets more than it sets */
 // Code of main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
-#include "common.h"
 
 extern void fn_8009C750();
 extern void fn_8009CB30();

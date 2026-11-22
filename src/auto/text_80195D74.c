@@ -1,8 +1,6 @@
 /* Functions from 0x80195D74 to 0x801963BC, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "ActorSpawnVt.h"
-
 void fn_801B3040(void *, s32, s32);
 
 extern void *lbl_8056FFBC;
@@ -296,7 +294,11 @@ void fn_8037ED84(void*,f32,f32,f32,f32,f32,f32,f32,f32,f32);
 f32 fn_8039DF18(f32); void fn_801CBC9C(void*,const void*);
 void *fn_801B3700(void*,void*,s32,s32); void fn_801B3040(void*,s32,s32);
 
-extern const f32 lbl_80573470,lbl_80573474,lbl_80573478,lbl_8057347C,lbl_80573480;
+extern const f32 lbl_80573470;
+extern const f32 lbl_80573474;
+extern const f32 lbl_80573478;
+extern const f32 lbl_8057347C;
+extern const f32 lbl_80573480;
 u8 points[4][0x58];
 struct V4 delta;
 f32 extra,y,scale;
@@ -420,8 +422,6 @@ static void fn_80197728(void *arg0) {
 }
 
 const char lbl_803C2BB0[];
-
-#include "ActorSpawnVt.h"
 
 void * fn_801B3700(void *arg0, void *arg1, s32 arg2, s32 arg3);
 

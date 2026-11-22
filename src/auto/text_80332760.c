@@ -1,4 +1,4 @@
-/* Functions from 0x80332760 to 0x80337B18, a part of text_8032F1C4.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x80332760 to 0x80337BC4, a part of text_8032F1C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
 const f32 lbl_803D8520 = 0.0f;
@@ -274,8 +274,6 @@ void fn_803329E0(void *arg0) {
 s32 fn_803329F0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x5C);
 }
-
-#pragma opt_propagation off
 
 f32 fn_80332A00(const Obj80333770 *arg0, char *fmt, ...) {
 M2C_UNK vsnprintf();

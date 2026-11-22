@@ -11,8 +11,6 @@ extern s32 lbl_8056FDA0;
 
 extern const u32 lbl_803B3E58[4];
 
-#include "stdarg.h"
-
 typedef struct Unk8000F39C {
     u32 unk0;
     u16 unk4, unk6;
@@ -573,7 +571,10 @@ s32 fn_80010514(const void *arg0) {
  void fn_8037BF8C(void);
  void fn_8037C1B8(void);
  extern const u8 lbl_803B3F30[];
- extern s32 lbl_8056FC90, lbl_8056FC94, lbl_8056FC98, lbl_8056FC9C;
+ extern s32 lbl_8056FC90;
+ extern s32 lbl_8056FC94;
+ extern s32 lbl_8056FC98;
+ extern s32 lbl_8056FC9C;
  struct { const u8 *name; s32 a; s32 b; s32 c; s32 d; s32 e; s32 f; s32 g; } info;
  u32 size;
  lbl_8056FC98 = 0;
@@ -861,16 +862,6 @@ extern "C" void *lbl_8056FD50;
 
 M2C_UNK fn_800177E8(void *arg0);
 
-/* Constructor uses the offset loop form. */
-
-/* Restore the surrounding C compilation state. */
-
-/* vtable setup for lbl_803E5A20 */
-
-/* vtable setup for lbl_803E5D18 */
-
-/* vtable setup for lbl_803E5F78 */
-
 #pragma cplusplus off
 
 static f32 fn_80059F90(f32 arg0) {
@@ -882,8 +873,6 @@ static f32 fn_80059F90(f32 arg0) {
     return *(f32 *) &u;
 }
 
-/* vtable setup for lbl_803E6F38 */
-
 void fn_8036ECC4(void *,f32,f32);
 
 void fn_8036ECE4(void *, f32, f32);
@@ -891,8 +880,6 @@ void fn_8036ECE4(void *, f32, f32);
 void fn_8036ED04(void *, f32, f32);
 
 void fn_8036ECA4(void *, f32, f32);
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 /* .data object folded from auto_data/data_803DFBE8.c (defined after its users) */
 extern void fn_800074F8();

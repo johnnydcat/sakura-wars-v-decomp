@@ -1,7 +1,6 @@
 /* Functions from 0x80233404 to 0x802337EC, a part of text_80232500.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-/* .bss of this file (0x804536B8-0x80454AC8), in ROM order */
-#pragma sdata_threshold 0
+/* .bss of this file (0x804536C8-0x80453A90), in ROM order */
 
 u8 lbl_804536C8[0x3C0] = {0};
 s32 lbl_80453A88[2] = {0};
@@ -20,8 +19,6 @@ M2C_FIELD(*(void **)obj,void (**)(void *),0xC)(obj);
 }
 }
 }
-
-#include "stdarg.h"
 
 typedef struct HookCallback {
     /* 0x00 */ void (*fn)(s32);
@@ -200,17 +197,6 @@ s32 fn_802371EC(s32 arg0, s32 arg1, s32 arg2, void *arg3, s16 arg4, s16 arg5, vo
 
 void fn_80237848(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s16 arg9, s16 arg10);
 
-/* CRI Sofdec, MPEG video: the 8x8 block decoders (fn_802609C4 and fn_80264004 intra, fn_80267624 non-intra). The coefficient
-   VLCs are MPEG-2 table B.14; the switch takes the next 8 bits, so most cases decode one or two whole codes, the
-   EOB ("10") after a coefficient included. mpv (r3): bit reader at 0x980..0x98C, VLC tables 0x990..0x9A8, scan
-   order 0x9AC, IDCT prescale 0x9B4. prm (r4): run/level/sign/length of the last code (0x0..0xC), first and last
-   scan position (0x10, 0x14), coefficients (0x1C), quantiser matrix (0x20) and scale (0x24). Returns the last
-   position, negated when the block has more than one coefficient. */
-
-/* the dequantised (forced odd) coefficient of a constant level factor f = 2 * level + 1 at prm->last */
-
-/* the same for the decoded run/level/sign in prm */
-
 /* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
 
 #pragma cplusplus on
@@ -332,7 +318,6 @@ mid:
         }
     }
     fn_8026EC24((s32)arg0, ofs);
-   ;
     if (M2C_FIELD(vt, s32 *, 0x44) != r) {
         M2C_FIELD(vt, s32 *, 0x44) = r;
         fn_802316D0(h, r);
@@ -364,6 +349,4 @@ s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2);
 void fn_8026EC24(s32 arg0, s32 arg1);
 
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
-
-/* .rodata of this file (0x803CBC18-0x803CC5F8), in ROM order; after the code so that the functions see only their extern declarations */
 

@@ -82,8 +82,6 @@ u64 fn_80354A50(u64 time) {
     return result;
 }
 
-#pragma global_optimizer off
-
 void fn_80354AB0(s64 ticks,void *out){
  u32 frequency;
  s64 seconds;
@@ -121,6 +119,4 @@ void fn_80354AB0(s64 ticks,void *out){
  M2C_FIELD(out,s32*,4)=minutes%60;
  M2C_FIELD(out,s32*,0)=daySeconds%60;
 }
-
-/* SI transfer compilation settings. */
 

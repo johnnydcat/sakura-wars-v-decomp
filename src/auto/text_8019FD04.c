@@ -1,7 +1,6 @@
-/* Functions from 0x8019FD04 to 0x8019FD64, a part of text_8019FB7C.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x8019FD04 to 0x801A0478, a part of text_8019FB7C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "ActorSpawnVt.h"
 /* first declared in a C region of the file this was cut from: keeps C linkage */
 
 extern void *lbl_8056FF88;
@@ -300,8 +299,6 @@ extern "C" const char lbl_803C2BB0[];
 void * fn_801A1A18(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 
-#include "ActorSpawnVt.h"
-
 extern "C" M2C_UNK fn_8000FB90(M2C_UNK);
 
 extern "C" void fn_801B3A84(void *arg0, s32 arg1);
@@ -312,7 +309,6 @@ extern "C" s32 lbl_8056FF6C;
 /* pragma state as at the start of a file: the first half leaves pragma stacks set, and this half resets more than it sets */
 #pragma cplusplus off
 
-#include "ActorSpawnVt.h"
 /* first declared in a C region of the file this was cut from: keeps C linkage */
 
 static void fn_80197728_B(void *arg0) {
@@ -603,8 +599,6 @@ void fn_801A0470(s32 arg0, s32 arg1) {
     M2C_UNK fn_801A0408(s32, s32);
     fn_801A0408(arg0 - 0x34, arg1);
 }
-
-#include "ActorSpawnVt.h"
 
 const char lbl_803C2A58[56] = 
     "[SLG][Root] Initialized.\0"

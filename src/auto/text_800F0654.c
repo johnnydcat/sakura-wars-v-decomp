@@ -7,11 +7,6 @@ extern const f32 lbl_803BC288[];
 extern void *lbl_803F7CD8[];
 extern void *lbl_803F7D34[];
 
-/* One row of the actor placement tables pooled in .rodata (0x1C bytes); the
-   tables of fn_8012233C and fn_80128778 are built of these. */
-
-/* The pooled .rodata blob fn_8011EEE8 points four actor tables into. */
-
 void fn_800F0240(void);
 s32 fn_800F02DC(void);
 s32 fn_800F02E4(void);
@@ -183,8 +178,6 @@ void *fn_800F0778(void *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma fp_contract off
-
 void fn_800F07E4(void *arg0) {
     M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
     f32 fn_801AFD10(void *, void *, void *, s32, s32, s32);
@@ -318,11 +311,6 @@ void fn_800F0B30(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 void * fn_800F0BA0(void *arg0);
 
 M2C_UNK fn_801A3E10(void *a);
-
-/* The actor's placement tail: keep the previous rotation, zero the offset and
-   mark the transform dirty. */
-
-/* Slide the actor along +X and re-centre its Y/Z, then mark it dirty. */
 
 const s32 lbl_803BCA40[];
 

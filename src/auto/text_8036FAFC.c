@@ -1,11 +1,9 @@
 /* Functions from 0x8036FAFC to 0x80370188, a part of text_8036F634.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-;
-;
-;
-
-extern s32 lbl_80570A58,lbl_80570A5C,lbl_80570A64,lbl_80570A68,lbl_8056FAC0;
+extern s32 lbl_80570A58;
+extern s32 lbl_80570A5C;
+extern s32 lbl_8056FAC0;
 extern void *lbl_80570A60;
 
 #pragma cplusplus on
@@ -15,14 +13,6 @@ class StreamTarget { public: u8 pad[0x3C]; StreamMethod method; };
 #pragma cplusplus reset
 
 void fn_8039289C(s32, s32, s32);
-
-;
-;
-;
-;
-;
-
-#include "stdarg.h"
 
 typedef struct ChainOwner {
     u8 pad0[0x1C];
@@ -90,8 +80,6 @@ struct V2Sub68 { virtual void b0(); virtual void b1(); virtual void b2(); virtua
 struct V2Derived68 : V2Base68, V2Sub68 {};
 extern "C" { static inline void CallV2Sub68b10(void *p) { ((V2Derived68 *) p)->b10(); } }
 #pragma cplusplus reset
-
-#pragma dont_inline on
 
 M2C_UNK fn_8035F3D4(void *, s32);
 

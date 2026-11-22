@@ -13,7 +13,8 @@ static s32 s_saved74;
 static s32 s_saved78;
 static s32 s_saved7C; /* never referenced: mwcc places it last (0x7C); the seven statics are the DOL's lbl_80489F58 (0x80) */
 
-extern u8 lbl_80415104[],lbl_804152AC[];
+extern u8 lbl_80415104[];
+extern u8 lbl_804152AC[];
 
 typedef struct CriTimeBlock76504 { s64 v[4]; } CriTimeBlock76504;
 typedef struct CriTimeRecord76504 { s32 v[11]; } CriTimeRecord76504;
@@ -139,15 +140,7 @@ s32 fn_8025A188(u8 *arg0);
 
 s32 fn_8025A244(s32 arg0,s32 arg1,s32 arg2);
 
-/* CRI Sofdec, MPEG video: the 8x8 block decoders (fn_802609C4 and fn_80264004 intra, fn_80267624 non-intra). The coefficient
-   VLCs are MPEG-2 table B.14; the switch takes the next 8 bits, so most cases dec
-
-/* the dequantised (forced odd) coefficient 
-/* the same for the decoded run/level/sign in prm */
-
 /* intra bloc window through the mask table at mpv + 0x9B0 (and scaled by 8) */
-
-#pragma use_lmw_stmw on
 
 #pragma cplusplus on
 extern "C" {
@@ -897,8 +890,8 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3)
   Dec *self;
   self = arg0;
   ctx = ((u8 *) arg0) + 0x27f8;
-  rawW = dim[0]; rawW = (s32)(u32)rawW;
-  rawH = dim[1]; rawH = (s32)(u32)rawH;
+  rawW = dim[0];
+  rawH = dim[1];
   oldW = ((self->w + 15) / 16) * 16;
   oldH = ((self->h + 15) / 16) * 16;
   cA = (((oldH / 2) * ((((oldW / 2) + 31) / 32) * 32)) * 2); cA = (s32)(u32)cA;
@@ -907,8 +900,8 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3)
   hq = (rawH + 15) / 16; hq = (s32)(u32)hq;
   H = hq * 16;
   lA = (oldH * (yq * 32)); lA = (s32)(u32)lA; sizeA = (lA + cA) + 32;
-  /* the `x = (s32)(u32)x` / `*(s32 *)&x` self-assignments pin evaluation order and register numbering; W2/H2 (assigned on
-     boion */
+  /* the `x = (s32)(u32)x` / `*(s32 *)&x` self-assignments pin evaluation order and register numbering; W2/H2 are copies of
+     W/H assigned in both branches below */
   frame = FRAME_SIZE_80277C5C(W, H);
   count = self->count;
   outs.p = self->out;

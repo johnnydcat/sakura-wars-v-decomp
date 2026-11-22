@@ -1,8 +1,6 @@
 /* Functions from 0x8035DB80 to 0x8035E494, a part of text_8035DB80.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "stdarg.h"
-
 volatile u32 __IPCRegs[8] : 0xCD000000;
 
 #pragma cplusplus on
@@ -91,7 +89,6 @@ void fn_8035DC50(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-#pragma use_lmw_stmw on
 s32 fn_8035DC68(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
  s32 fn_80383ED4(s32);
  s32 fn_8035F4A8(void*);

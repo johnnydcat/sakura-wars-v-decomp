@@ -5,7 +5,6 @@ typedef const void *Arg801A64EC;
 
 void fn_801C319C(void *);
 
-#include "ActorSpawnVt.h"
 /* first declared in a C region of the file this was cut from: keeps C linkage */
 
 s32 fn_8019F284(void *, s32);
@@ -293,8 +292,6 @@ extern "C" const char lbl_803C2BB0[];
 s32 fn_801A23B4(s32 arg0, s32 arg1);
 #pragma cplusplus reset
 
-#include "ActorSpawnVt.h"
-
 extern "C" f32 fn_8039E128(f32);
 
 extern "C" s32 fn_80169A2C(s32, s32, s32);
@@ -493,8 +490,6 @@ void fn_801AFCEC(void *arg0) {
         var_r3 = M2C_FIELD(var_r3, void **, 0x1C);
     }
 }
-
-#pragma opt_common_subs off
 
 f32 fn_801AFD10(s32 arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5) {
     extern void *lbl_8056FFBC;
@@ -843,7 +838,8 @@ M2C_UNK fn_801C123C(void*);s32 fn_801A23B4(s32,s32);void fn_801C4BD0(void*,u32);
 M2C_UNK fn_800A6B68(void*,s32,s32);M2C_UNK fn_800A6BDC(s32,s32,void*);M2C_UNK fn_8037D0E8(void*,s32);
 extern s32 lbl_8056FF6C;
 
-extern void *lbl_8056FF30,*lbl_8056FFC8;
+extern void *lbl_8056FF30;
+extern void *lbl_8056FFC8;
 Variant b,a;
 u32 offset,count;
 s32 pass;

@@ -1,4 +1,4 @@
-/* Functions from 0x8017A33C to 0x8017BE40, found by decomp-toolkit. */
+/* Functions from 0x8017A34C to 0x8017C110, found by decomp-toolkit. */
 #include "common.h"
 extern void *lbl_80403FD8[0x9A];
 extern void *lbl_80404240[0xC];
@@ -939,7 +939,6 @@ void *fn_8017BDE4(void *arg0, s32 arg1) {
     return arg0;
 }
 
-/* pragma state of the code above reset to the defaults */
 /* ---- text_8017BE40.c: the static initialiser (.ctors) at the end of this file, which fills its tables. */
 
 extern void fn_8008CA08();

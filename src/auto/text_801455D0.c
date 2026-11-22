@@ -2,9 +2,6 @@
 #include "common.h"
 M2C_UNK fn_801C19C8(void *, s32);
 
-/* One row of the actor placement tables pooled in .rodata (0x1C bytes); the
-   tables of fn_8012233C and fn_80128778 are built of these. */
-
 extern s32 lbl_8056FFBC;
 
 #pragma cplusplus on
@@ -122,7 +119,8 @@ s32 fn_80145660(void *arg0, void *arg1) {
     void *fn_8019F1A4(s32, s32);
     void *fn_8037D2CC(s32, s32, s32);
     M2C_UNK fn_8000ED4C(char *, ...);
-    extern s32 lbl_8056FFBC, lbl_8056FF9C;
+    extern s32 lbl_8056FFBC;
+    extern s32 lbl_8056FF9C;
     extern const char lbl_803BF870[];
     void *node;
     void *found;
@@ -186,7 +184,8 @@ s32 fn_80145660(void *arg0, void *arg1) {
 void fn_80145804(void *arg0, void *arg1) {
  s32 fn_80145A5C(void *const *,void *); s32 fn_80145AB0(void *const *,s32); s32 fn_80145AF0(void *const *,s32);
  void *fn_8019F1A4(s32,s32); M2C_UNK fn_8037D388(s32,s32,M2C_UNK);
- extern s32 lbl_8056FF9C,lbl_8056FFBC;
+ extern s32 lbl_8056FF9C;
+ extern s32 lbl_8056FFBC;
  void *node; void *prev=NULL; void *obj; void *next; s32 empty; s32 type; u32 flags;
  type=M2C_FIELD(arg1,s8 *,0x84); node=*(void **)arg0;
  while(node && *(void **)node!=arg1) { prev=node; node=M2C_FIELD(node,void **,4); }

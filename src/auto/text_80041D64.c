@@ -16,8 +16,6 @@ void fn_803A12B0(void*,void*,f32);
 
 extern s32 lbl_8056FDA0;
 
-#include "stdarg.h"
-
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
 f32 fn_8039DFA8(s32);
@@ -106,14 +104,6 @@ void fn_80022D80(void);
 
 void fn_800233D8(void);
 
-/* Constructor uses the offset loop form. */
-
-/* Restore the surrounding C compilation state. */
-
-/* vtable setup for lbl_803E5A20 */
-
-/* vtable setup for lbl_803E5D18 */
-
 void *fn_80041D64(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *fn_80022978();
 
@@ -173,7 +163,6 @@ s32 fn_80041ED0(void) {
 }
 
 #pragma opt_dead_assignments off
-#pragma opt_common_subs off
 
 /* b17x: the dead sum loop is the optimizer's guarded 8x unroll written out by hand so its remainder can reload cnt;
    lwbrx results in named locals and store-performing swap inlines put node below/above the right temps. */
@@ -411,12 +400,6 @@ void fn_800429C0(void *arg0, void *arg1, f32 *axis, s32 angle) {
  fn_8039EB40(tmp, m);
  fn_8039E750(arg1, tmp, arg1);
 }
-
-/* vtable setup for lbl_803E5F78 */
-
-/* vtable setup for lbl_803E6F38 */
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 /* .data 0x803E5D58-0x803E5DB8 */
 u32 lbl_803E5D58[4] = {

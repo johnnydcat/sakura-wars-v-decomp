@@ -1,4 +1,4 @@
-/* Functions from 0x80083C64 to 0x800842FC, found by decomp-toolkit. */
+/* Functions from 0x80083C64 to 0x800843A8, found by decomp-toolkit. */
 #include "common.h"
 void fn_80083DE4(void *arg0);
 void fn_80083E10(void *arg0);

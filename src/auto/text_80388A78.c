@@ -1,14 +1,8 @@
 /* Functions from 0x80388A78 to 0x80388B9C, a part of text_803866D0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-/* .rodata 0x803DB500-0x803DB588 of fn_803942C4's file */
-
 typedef struct RenderState8056E500 { u8 pad00[0x40]; f32 scale; } RenderState8056E500;
 extern RenderState8056E500 lbl_8056E500;
-
-#include "stdarg.h"
-
-/* .rodata 0x803DB588-0x803DB7D0 in ROM order (the lightDeollow) */
 
 void fn_803885D4(void *arg0,void *arg1,void *arg2);
 
@@ -64,8 +58,6 @@ void fn_8038E668(u16 *arg0, u16 *arg1, s32 arg2);
 void fn_8038E8B8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5);
 
 void fn_8039E2A8(s32 arg0, s32 arg1, s32 arg2);
-
- /* 0x4330000080000000: signed int->double bias, the game's bytes */
 
 u8 lbl_80439F68[];
 u8 lbl_803DF4E0[];

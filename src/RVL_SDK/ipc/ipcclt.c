@@ -7,7 +7,6 @@
 #include "revolution/os.h"
 #include "revolution/ipc.h"
 #include <cstring>
-/* m2c helpers the bodies from strnlen use (as in common.h) */
 
 /* a few of these functions were grabbed from debug builds, because many of these are inlined into functions and they are complex */
 

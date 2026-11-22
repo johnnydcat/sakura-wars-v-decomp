@@ -96,20 +96,6 @@ extern s32 lbl_8043B210[24];
 extern "C" u8 lbl_803DFDC8[];
 extern "C" void *lbl_8056FD50;
 
-/* Constructor usesrrounding C co
-
-void fn_8002CD4C(void *arg0, s32 arg1, s32 arg2, void **arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, f32 farg0, f32 farg1, f32 farg2);
-
-struct Obj_8002D3C4_Base {
-    u32 flags;
-};
-
-/* vtable setup for lbl_803E5A20 */
-
-/* vtable setup for lbl_803E5D18 */
-
-/* vtable setup for lbl_803E5F78 */
-
 #pragma cplusplus off
 
 static f32 fn_80059F90(f32 arg0) {
@@ -120,8 +106,6 @@ static f32 fn_80059F90(f32 arg0) {
     u = __lwbrx(&v, 0);
     return *(f32 *) &u;
 }
-
-/* vtable setup for lbl_803E6F38 */
 
 #pragma cplusplus on
 struct CollisionNode80060E50 { u8 pad[0x6C]; virtual s32 test(void *,s32)=0; };
@@ -155,7 +139,9 @@ void * fn_800659C0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
 void *fn_8006633C(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
 
 extern s32 lbl_805709A0;
-extern const f32 lbl_80571738,lbl_8057173C,lbl_80571740;
+extern const f32 lbl_80571738;
+extern const f32 lbl_8057173C;
+extern const f32 lbl_80571740;
 M2C_UNK fn_8035E844(s32,f32 *);
 M2C_UNK fn_8035E898(s32,void *);
 M2C_UNK fn_8035E8CC(s32,void *);
@@ -232,7 +218,6 @@ M2C_UNK fn_8035E924(s32,void *); M2C_UNK fn_8035E954(s32,void *); M2C_UNK fn_803
 M2C_UNK fn_8035EA8C(s32,s32); M2C_UNK fn_8035EAC0(s32,s32);
 M2C_UNK fn_80371F68(void *,void *,void *); s32 fn_80381544(f32);
 M2C_UNK fn_8039E750(); M2C_UNK fn_8039EA48(s32,s32,s32,s32,s32);
-extern const f32 _80571740,lbl_80571744,lbl_80571748;
 f32 matrix[12],delta[4],position[4],target[4]; s32 angles[4]; f32 transformed[4],zoom[4];
 u64 value; void *pad; void *manager; s32 mode,active,amount; f32 scale;
 fn_80063770(arg0);
@@ -305,7 +290,9 @@ void fn_80066A10(void *arg0) {
     M2C_UNK fn_8036D658(f32 *, f32 *, s32);
     void fn_8039F0F0(f32, f32, const char *, ...);
     extern s32 lbl_805709A0;
-    extern const f32 lbl_80571738, lbl_8057173C, lbl_80571740, lbl_8057174C;
+    extern const f32 lbl_80571738;
+    extern const f32 lbl_8057173C;
+    extern const f32 lbl_80571740;
     
     struct { s32 x, y; } pos;
     f32 sp58[4];
@@ -412,7 +399,6 @@ f32 fn_80066EA0(void *arg0, void *arg1, s32 arg2);
 
 f32 fn_80066EA0(void *arg0, void *arg1, s32 arg2) {
     extern M2C_UNK lbl_8043B210[24];
-    extern f32 lbl_80571758;
 
     if (arg2 != 0 && (M2C_FIELD(arg1, u64 *, 0x48) & M2C_FIELD(arg0, u64 *, 0x150)) != 0) {
         return 10.0f * (M2C_FIELD(arg0, f32 *, 0x130) * ((f32) M2C_FIELD(lbl_8043B210, u32 *, 0) * M2C_FIELD(lbl_8043B210, f32 *, 0x44)));
@@ -437,8 +423,6 @@ void fn_80066F48(void *arg0) {
 #pragma cplusplus on
 
 extern "C" M2C_UNK fn_8036D658(void*,void*,s32);
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 /* .data 0x803E7460-0x803E74B0 */
 void *lbl_803E7460[20] = {

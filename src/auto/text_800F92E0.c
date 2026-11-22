@@ -11,11 +11,6 @@ extern void *lbl_803F92C0[];
 extern void *lbl_803F9314[];
 extern void *lbl_803F9368[];
 
-/* One row of the actor placement tables pooled in .rodata (0x1C bytes); the
-   tables of fn_8012233C and fn_80128778 are built of these. */
-
-/* The pooled .rodata blob fn_8011EEE8 points four actor tables into. */
-
 void fn_800F0240(void);
 s32 fn_800F02DC(void);
 s32 fn_800F02E4(void);
@@ -1102,47 +1097,6 @@ void * fn_800FAAD8(void *arg0);
 M2C_UNK fn_801A3E10(void *a);
 
 M2C_UNK fn_801C1B48(void *a, u8 *b);
-
-/* The actor's placement tail: keep the previous rotation, zero the offset and
-   mark the transform dirty. */
-
-/* Slide the actor along +X and re-centre its Y/Z, then mar
-
-extern "C" s32 fn_8039E1C8(_803BCA40[];
-
-extern "C" M2C_UNK fn_801A5B18(void *, s32, s32, s32, s32, f32);
-
-extern "C" M2C_UNK fn_801B3040(void *, s32, s32);
-
-extern "C" s32 fn_8019F2E8(s32, s32, s32);
-
-extern "C" f32 fn_800B4758(s32);
-
-extern "C" M
-
-typedef struct Rec80112F6C {
-    s32 id;
-    f32 dist;
-    f32 pos[4];
-    f32 dir[4];
-    s32 active;
-} Rec80112F6C;
-
-inline void *LookupEntry_80118D18(void *obj, s32 id) {
-    u32 index;
-    void *table;
-    index = fn_801B2D10(obj, id);
-    table = M2C_FIELD(obj, void **, 0x21C);
-    if (index >= M2Cndex * 12;
-}
-
-void fn_80121D7C(void);
-
-s32 fn_80142D30(void *arg0, s16 arg1, s32 arg2);
-
-struct TileVec {
-    f32 x, y, z, w;
-};
 
 /* .rodata 803BC648-803BC680 */
 const s32 lbl_803BC648[6] = {

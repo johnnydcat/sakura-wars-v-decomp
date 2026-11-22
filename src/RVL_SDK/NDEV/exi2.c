@@ -8,7 +8,6 @@
 /* slight modified from https://github.com/doldecomp/ogws/blob/master/src/revolution/NdevExi2AD/exi2.c */
 
 #include <revolution/exi.h>
-#include <revolution/os.h>
 
 static BOOL __EXI2Select(void) {
     u32 cpr = EXI_CHAN_PARAMS[2].cpr;

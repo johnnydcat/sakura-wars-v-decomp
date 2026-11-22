@@ -1,4 +1,4 @@
-/* Functions from 0x8014EDB0 to 0x80153660, a part of text_8014B3A8.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x8014EDB0 to 0x80153768, a part of text_8014B3A8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 void fn_8019C7D0(void *, u32, s32);
 typedef void Ret80153488;
@@ -92,7 +92,6 @@ struct DelObj8014 {
 };
 
 #pragma cplusplus off
-#include "stdarg.h"
 
 typedef struct {
     u8 unk00[4];
@@ -578,7 +577,10 @@ s32 fn_8014F5EC(void *arg0) {
     M2C_UNK fn_80152EF0(s32);
     M2C_UNK fn_801A1818(s32, s32, s32, s32, f32);
     M2C_UNK fn_80165394(void *, s32, f32, s32, s32, f32);
-    extern void *lbl_8056FF40, *lbl_8056FF68, *lbl_8056FF88, *lbl_8056FFBC;
+    extern void *lbl_8056FF40;
+    extern void *lbl_8056FF68;
+    extern void *lbl_8056FF88;
+    extern void *lbl_8056FFBC;
     s32 ret;
     s32 confirm;
     s32 motion;
@@ -832,7 +834,9 @@ s32 fn_8014FE34(void *arg0) {
     M2C_UNK fn_801A1818(s32,s32,s32,s32,f32);
     void fn_8000ECA8(void*,...);void fn_8015351C(void*,void*);void fn_8014BD4C(void*);
     void fn_801525B4(s32);M2C_UNK fn_80151E18(void*,s32);void fn_80151FD4(void*,s32);void fn_80152060(void*,s32);void fn_80152358(void*,s32);
-    extern void *lbl_8056FF40,*lbl_8056FF68,*lbl_8056FF88;
+    extern void *lbl_8056FF40;
+    extern void *lbl_8056FF68;
+    extern void *lbl_8056FF88;
     extern const char lbl_803BFFA0[];
     s32 temp_r0;
     s32 var_r0;
@@ -996,7 +1000,10 @@ extern "C" s32 fn_80150234(void *arg0) {
     extern s32 lbl_8056FFE8;
     s32 fn_8019F8C0(s32);
     
-    extern void *lbl_8056FF40, *lbl_8056FF68, *lbl_8056FF88, *lbl_8056FFBC;
+    extern void *lbl_8056FF40;
+    extern void *lbl_8056FF68;
+    extern void *lbl_8056FF88;
+    extern void *lbl_8056FFBC;
     u32 cur;
     int dir;
     s32 locked;
@@ -2512,7 +2519,6 @@ const u32 lbl_803BFF90[4] = {
 };
 const char lbl_803BFFA0[304] = "[SLG][ArmsInformation] Initialized.\0[SLG][SlgArmsInformation] Release.\0[SLG][ArmsInformation] Changed.(Name=%s, UnitId=%d)\0[SLG][SlgArmsInformation] _setNum() nSprNoNumTop error.(%d)\0[SLG][SlgArmsInformation] _setNum() nNum error.(%d)\0[SLG][SlgArmsInformation] _getBeamNum() error.(pnBeam[%d]=%d)";
 
-/* pragma state of the code above reset to the defaults */
 /* ---- text_80153660.c: the static initialiser (.ctors) at the end of this file, which fills its tables. */
 
 void fn_80153660(void) {

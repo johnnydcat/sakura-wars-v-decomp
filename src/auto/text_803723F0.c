@@ -1,11 +1,9 @@
 /* Functions from 0x803723F0 to 0x80372610, a part of text_8036E288.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-;
-;
-;
-
-extern s32 lbl_80570A58,lbl_80570A5C,lbl_80570A64,lbl_80570A68,lbl_8056FAC0;
+extern s32 lbl_80570A58;
+extern s32 lbl_80570A5C;
+extern s32 lbl_8056FAC0;
 extern void *lbl_80570A60;
 
 #pragma cplusplus on
@@ -13,14 +11,6 @@ extern class StreamTarget;;
 typedef s32 (StreamTarget::*StreamMethod)();
 class StreamTarget { public: u8 pad[0x3C]; StreamMethod method; };
 #pragma cplusplus reset
-
-;
-;
-;
-;
-;
-
-#include "stdarg.h"
 
 typedef struct ChainOwner {
     u8 pad0[0x1C];

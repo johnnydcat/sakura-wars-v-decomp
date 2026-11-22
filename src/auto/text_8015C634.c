@@ -215,8 +215,6 @@ void fn_8015A98C(void *arg0, s32 arg1);
 
 M2C_UNK fn_8015AAB8(void *arg0, s32 arg1);
 
-/* fn_8015B674 is built with dont_inline on (its callees stay calls), so these are macros. */
-
 #pragma cplusplus on
 struct ActorBase {
     u8 pad[0x10];
@@ -396,7 +394,6 @@ void fn_8015CCC0(void *arg0) {
     }
 }
 
-#pragma opt_propagation off
 #pragma opt_common_subs off
 
 void fn_8015CD40(void *arg0) {

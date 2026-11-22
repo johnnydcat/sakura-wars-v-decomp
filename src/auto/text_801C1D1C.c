@@ -14,11 +14,11 @@ void fn_801C4808(void *);
 void fn_801A94AC(void *, s32);
 
 static inline void ResetSlot_801C4808(s32 slot) {
- extern s32 lbl_8056FF6C, lbl_8056FF68;
+ extern s32 lbl_8056FF6C;
+ extern s32 lbl_8056FF68;
  if (!lbl_8056FF6C) M2C_FIELD(lbl_8056FF68,s32*,slot*4)=0;
 }
 
-#include "ActorSpawnVt.h"
 /* first declared in a C region of the file this was cut from: keeps C linkage */
 
 void *fn_801CC8E8(void *, void *, const char *, s32);
@@ -380,8 +380,6 @@ extern "C" void fn_801B3BDC(void*);
 
 extern "C" void fn_801A4B90(void *arg0);
 
-#include "ActorSpawnVt.h"
-
 #pragma cplusplus off
 s32 fn_801A5D48(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
 #pragma cplusplus reset
@@ -734,7 +732,8 @@ M2C_UNK fn_8036E4CC(s32,s32);
 M2C_UNK fn_8036E4D0(s32,s32);
 M2C_UNK fn_8036E3A4(void);
 M2C_UNK fn_80363074(s32);
-extern s32 lbl_805709A0,lbl_8056FF68;
+extern s32 lbl_805709A0;
+extern s32 lbl_8056FF68;
 extern void *lbl_8056FF88;
 
 s32 params[5];
@@ -1385,7 +1384,8 @@ f32 fn_80377728(void *,void *);
 f32 fn_8039DF9C(f32,f32);
 extern void *lbl_8056FFBC;
 extern s32 lbl_805709A0;
-extern void *lbl_8056FFE8,*lbl_8056FF88;
+extern void *lbl_8056FFE8;
+extern void *lbl_8056FF88;
 f32 matrix[12];
 struct V4 eye, target;
 s32 ctx, cam, obj;

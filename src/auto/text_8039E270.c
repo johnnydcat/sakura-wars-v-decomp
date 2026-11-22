@@ -1,13 +1,7 @@
 /* Functions from 0x8039E270 to 0x8039EC84, a part of text_8039B950.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "stdarg.h"
-
-/* .rodata 0x803DB588-0x803DB7D0 in ROM order (the lig.. follow) */
-
 extern const s32 lbl_803DB7A0[12];
-
-#pragma auto_inline off
 
     static const f32 lightDefaultA8039[4] = {0.0f, 0.0f, 0.0f, 1.0f};
     static const f32 lightDefaultB8039[4] = {0.0f, 0.0f, 0.0f, 0.0f};
@@ -52,7 +46,6 @@ void fn_8039E2A8(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma scheduling off
-#pragma opt_lifetimes off
 
 void fn_8039E2BC(s32 arg0, s32 arg1) {
 f32 *m=(f32*)arg0, *v=(f32*)arg1;
@@ -410,8 +403,6 @@ void fn_8039EC00(s32 *arg0, const s32 *arg1, s32 arg2) {
         *arg0++ = *arg1++;
     }
 }
-
- /* 0x4330000080000000: signed int->double bias, the game's bytes */
 
 u8 lbl_80439F68[];
 u8 lbl_803DF4E0[];

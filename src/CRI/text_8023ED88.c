@@ -1,6 +1,6 @@
 /* Functions from 0x8023ED88 to 0x8023FBA8, a part of text_8023ED88.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-/* .bss of this file (0x804552B8-0x80456378), the ROM's objects in its order */
+/* .bss of this file (0x804552B8-0x80456270), the ROM's objects in its order */
 s32 lbl_804552B8[1] = {0};
 s32 lbl_804552BC[1] = {0};          /* error callback */
 s32 lbl_804552C0[1] = {0};          /* its argument */
@@ -8,20 +8,6 @@ u8 lbl_804552C4[0xC] = {0};
 u8 lbl_804552D0[0xFA0] = {0};       /* 40 slots of 0x64 */
 extern s32 lbl_80456270[];            /* the next file's */
 extern u8 lbl_80456278[];
-
-;
-;
-;
-;
-;
-;
-;
-
-;
-;
-;
-;
-;
 
 static inline s32 CriSlotReadingF4B4(u8 *slots) {
  u8 *slot; s32 i;
@@ -50,10 +36,6 @@ M2C_FIELD(*(void **)obj,void (**)(void *),0xC)(obj);
 }
 }
 }
-
-#include "stdarg.h"
-
-  ;
 
 M2C_UNK strcpy(void *dst, void *src);
 
@@ -347,7 +329,6 @@ s32 fn_8023F454(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x1C);
 }
 
-#pragma use_lmw_stmw on
 #pragma global_optimizer off
 
 s32 fn_8023F4B4(void *object, s32 arg1, s32 arg2)
@@ -475,7 +456,6 @@ s32 fn_8023F4B4(void *object, s32 arg1, s32 arg2)
     return 0;
   }
   M2C_FIELD(arg0, u8 *, 2) = 2;
-  ;
   lbl_804552C4[4] = 2;
   return M2C_FIELD(arg0, s32 *, 0x24);
 }
@@ -635,17 +615,6 @@ void fn_8023FBA4(void);
 void fn_8023FBA4(void) {
 
 }
-
-/* CRI Sofdec, MPEG video: the 8x8 block decoders (fn_802609C4 and fn_80264004 intra, fn_80267624 non-intra). The coefficient
-   VLCs are MPEG-2 table B.14; the switch takes the next 8 bits, so most cases decode one or two whole codes, the
-   EOB ("10") after a coefficient included. mpv (r3): bit reader at 0x980..0x98C, VLC tables 0x990..0x9A8, scan
-   order 0x9AC, IDCT prescale 0x9B4. prm (r4): run/level/sign/length of the last code (0x0..0xC), first and last
-   scan position (0x10, 0x14), coefficients (0x1C), quantiser matrix (0x20) and scale (0x24). Returns the last
-   position, negated when the block has more than one coefficient. */
-
-/* the dequantised (forced odd) coefficient of a constant level factor f = 2 * level + 1 at prm->last */
-
-/* the same for the decoded run/level/sign in prm */
 
 /* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
 

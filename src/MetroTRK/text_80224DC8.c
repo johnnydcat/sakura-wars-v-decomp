@@ -2,8 +2,6 @@
 /* Functions from 0x80224DC8 to 0x80224E04, a part of text_80224880.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "stdarg.h"
-
 void TRK_main(void) {
     s32 TRKInitializeNub(void);
     void TRKNubWelcome(void);

@@ -1,8 +1,6 @@
 /* Functions from 0x80224028 to 0x802240F0, a part of texttext_80221E24.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "stdarg.h"
-
 s32 fn_80221E24(f64 x,f64 *y);
 
 f64 fn_802221A8(f64 x, f64 y);

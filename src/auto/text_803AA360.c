@@ -73,7 +73,7 @@ static inline void StrIter_Set(StrIter *it, s8 c) {
     data[it->pos] = c;
 }
 
-/* .rodata 0x803DB588-0x803DB7D0 in ROM order (the lightDefault tables of fn_8039... follow) */
+/* .rodata 0x803DBC58-0x803DBE28 in ROM order (the lightDefault tables of fn_8039... follow) */
 
 typedef struct { s32 x; s32 y; } SwPair;
 
@@ -91,8 +91,6 @@ void fn_803A3764(s32 high,u32 low,void *arg2);
 
 s32 fn_803A4B28(void *arg0);
 
- /* 0x4330000080000000: signed int->double bias, the game's bytes */
-
 void fn_803A7E00(void *arg0, s32 arg1, s32 arg2);
 
 void fn_803A87C8(void *arg0,void *arg1);
@@ -100,8 +98,6 @@ void fn_803A87C8(void *arg0,void *arg1);
 s32 fn_803A8D24(void *arg0, void *arg1);
 
 s32 fn_803A9B84(s32 arg0, s32 arg1, s32 arg2, void *arg3);
-
-#pragma use_lmw_stmw on
 
 s32 fn_803A9C20(s32 arg0,s32 arg1,s32 state,const u8 *data,s32 count);
 

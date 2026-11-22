@@ -120,8 +120,6 @@ extern Triple lbl_803ECFAC;
 #pragma cplusplus on
 extern "C" {
 
-extern const char lbl_803B9B58[];
-extern Triple lbl_803C9750;
 void *fn_8000D760(s32);
 void *fn_8001480C(void *,s32);
 void *fn_8037A0D0(void *,const char *,s32,s32);

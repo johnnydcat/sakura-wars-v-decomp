@@ -1,9 +1,5 @@
-/* Functions from 0x8029EFE0 to 0x8029F368, a part of text_8029D120.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x8029EFE0 to 0x8029F370, a part of text_8029D120.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
- /* C linkage for the C++ code below too */
- /* C linkage: the game calls these symbols by these names */
-
- /* .sbss: the MmlParser's debug-print switch */
 
 extern s8 lbl_80570188;
 

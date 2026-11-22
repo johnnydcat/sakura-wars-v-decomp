@@ -182,8 +182,6 @@ extern Triple lbl_803ECFAC;
 #pragma cplusplus on
 extern "C" {
 
-extern const char lbl_803B9B58[];
-extern Triple lbl_803C9750;
 void *fn_8000D760(s32);
 void *fn_8001480C(void *,s32);
 void *fn_8037A0D0(void *,const char *,s32,s32);
@@ -1928,7 +1926,8 @@ s32 fn_800C6CBC(void *arg0);
 
 s32 fn_800C6CBC(void *arg0) {
  s32 fn_800C7494(void*,void*); s32 fn_800C7CFC(void*,s32); s32 fn_800C7E30(void*,s32);
- extern s32 lbl_8056FE9C,lbl_8056FEA0;
+ extern s32 lbl_8056FE9C;
+ extern s32 lbl_8056FEA0;
  void *group,*entry,*header,*data,*root;
  u32 i; s32 flag,index,key; 
  index=M2C_FIELD(arg0,s32 *,0x48);
@@ -1992,7 +1991,8 @@ extern "C" M2C_UNK fn_8036C3AC();
 extern "C" M2C_UNK fn_80373900();
 extern "C" s32 fn_800C6EC8(void *arg0);
 extern "C" s32 fn_800C6EC8(void *arg0) {
-    extern s32 lbl_8056FE9C, lbl_8056FEA0;
+    extern s32 lbl_8056FE9C;
+    extern s32 lbl_8056FEA0;
     void *__restrict item;
     void *group, *tmp, *data;
     void *__restrict entry;

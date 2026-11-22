@@ -1,4 +1,4 @@
-/* Wii SDK: 0x802BC5F0 to 0x802BCA44. From the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0);
+/* Wii SDK: 0x802BA1E0 to 0x802BCB80. From the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0);
    identical code here (every function in it matches). */
 /* names this game's symbols.txt has for these functions */
 #define SCGetDisplayOffsetH fn_80358D10

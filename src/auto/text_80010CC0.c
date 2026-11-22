@@ -5,8 +5,6 @@ s32 fn_8000D760(s32);
 
 extern s32 lbl_8056FDA0;
 
-#include "stdarg.h"
-
 s32 fn_800160C8(void);
 
 #pragma cplusplus on
@@ -539,7 +537,8 @@ void fn_800117D0(s32 arg0, s32 arg1) {
     s32 fn_80019FEC(void);
     void fn_800E2234(void);
     void fn_800E2274(void);
-    extern s32 lbl_8056FCD0, lbl_8056FCD4;
+    extern s32 lbl_8056FCD0;
+    extern s32 lbl_8056FCD4;
     extern u8 lbl_803B4130[];
 
     lbl_8056FCD0 = arg0;
@@ -1034,16 +1033,6 @@ s32 fn_80019FEC(void);
 
 s32 fn_8037D2CC(s32, s32, s32);
 
-/* Constructor uses the offset loop form. */
-
-/* Restore the surrounding C compilation state. */
-
-/* vtable setup for lbl_803E5A20 */
-
-/* vtable setup for lbl_803E5D18 */
-
-/* vtable setup for lbl_803E5F78 */
-
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
     f32 v;
@@ -1052,10 +1041,6 @@ static f32 fn_80059F90(f32 arg0) {
     u = __lwbrx(&v, 0);
     return *(f32 *) &u;
 }
-
-/* vtable setup for lbl_803E6F38 */
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 u8 lbl_8043B320[40] = {0};
 

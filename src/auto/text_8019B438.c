@@ -9,7 +9,6 @@ s32 fn_8019CF60(void *, s32 *);
 s32 fn_800E22B8(void);
 void fn_800E22A0(void);
 
-#include "ActorSpawnVt.h"
 /* first declared in a C region of the file this was cut from: keeps C linkage */
 
 void fn_8018609C(s32);
@@ -822,7 +821,6 @@ void fn_8019C7D0(void *arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma cplusplus on
-#pragma opt_propagation off
 extern "C" s32 fn_8019C804(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7) {
 extern s32 lbl_8056FF6C;
 s32 changed, reload;
@@ -889,7 +887,8 @@ M2C_UNK fn_8037D0E8(void *,s32);
 s32 fn_80169FF8(void *); s32 fn_8016A01C(void *);
 void fn_8019D6BC(void); void fn_8019D6C0(void);
 void fn_8019D6C4(void *); void fn_8019D88C(void *);
-extern s32 lbl_8056FF68,lbl_8056FF6C;
+extern s32 lbl_8056FF68;
+extern s32 lbl_8056FF6C;
 Variant a,b; s32 value; void *obj;
 switch(arg1){
 case 0:
@@ -1049,8 +1048,6 @@ void * fn_801A25E8(void *arg0, s32 arg1);
 #pragma cplusplus off
 void * fn_801A2BD0(void *arg0);
 #pragma cplusplus reset
-
-#include "ActorSpawnVt.h"
 
 extern "C" M2C_UNK fn_8000ED4C(char *, ...);
 

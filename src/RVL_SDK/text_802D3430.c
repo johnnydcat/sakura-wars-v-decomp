@@ -1,8 +1,6 @@
 /* Functions from 0x802D3430 to 0x802D39FC, split off text_802D3430.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
 
-#include "stdarg.h"
-
 #pragma cplusplus on
 struct VSlotsArg {
     virtual void s00();

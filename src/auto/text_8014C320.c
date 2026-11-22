@@ -107,7 +107,6 @@ struct VObjB4FC {
 
 extern "C" M2C_UNK fn_8000ED4C(void *, ...);
 #pragma cplusplus off
-#include "stdarg.h"
 
 void * fn_8014B41C(struct VObjB4FC *arg0, s32 arg1, s32 arg2);
 

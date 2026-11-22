@@ -24,8 +24,6 @@ typedef struct {
     void *unk8;
 } WsdReader;
 
-#include "adpcm_state.h"
-
 static inline s32 IsValidWsdHeader(WsdHeader *header) {
     if (header->signature != 0x52575344) {
         return 0;

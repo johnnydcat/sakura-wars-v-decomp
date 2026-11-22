@@ -1,19 +1,5 @@
-/* Functions from 0x80245F84 to 0x802464B0, a part of text_80244D08.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x80245F84 to 0x802464E4, a part of text_80244D08.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-
-;
-;
-;
-;
-;
-;
-;
-
-;
-;
-;
-;
-;
 
 s32 fn_8027E748(s32, s32);
 
@@ -44,31 +30,6 @@ M2C_FIELD(*(void **)obj,void (**)(void *),0xC)(obj);
 }
 }
 }
-
-#include "stdarg.h"
-/* ---- data moved from dtk auto units (datagen.py) ---- */
-/* ===== .rodata : 0x803CE0E0-0x803CE298 (CRI/text_80244D08.c) ===== */
-  /* 0x803CE0E0 size 0x1B8 */
-/* ---- end of generated data ---- */
-
-            /* +0x000: unk0 */
-            /* +0x004: depth */
-            /* +0x008: state */
-                     /* +0x00C */
-          /* +0x010 */
-          /* +0x018 */
-             /* +0x020: message */
-         /* +0x120: report */
- /* +0x128: server slots */
-       /* +0x368 */
-                /* +0x3A8: running */
-                /* +0x3C8: counts */
-          /* +0x3E8 */
-          /* +0x3F0 */
-                /* +0x3F8 */
-                /* +0x400: used by CRI/text_80232500.c */
-
-  ;
 
 M2C_UNK memcmp(void *arg0, void *arg1, s32 arg2);
 
@@ -160,17 +121,6 @@ void fn_80246190(void *arg0) {
 }
 
 s32 fn_802464B0(void *arg0);
-
-/* CRI Sofdec, MPEG video: the 8x non-intra). The coefficient
-   VLCs are MPEG-2 table B.14; the switch takes the next 8 bits, so most cases decode one or two whole codes, the
-   EOB ("10") after a coefficient included. mpv (r3): bit reader at 0x980..0x98C, VLC tables 0x990..0x9A8, scan
-   order 0x9AC, IDCT prescale 0x9B4. prm (r4): run/level/sign/length of the last code (0x0..0xC), first and last
-   scan position (0x10, 0x14), coefficients (0x1C), quantiser matrix (0x20) and scale (0x24). Returns the last
-   position, negated when the block has more than one coefficient. */
-
-/* the dequantised (forced odd) coefficient of a constant level factor f = 2 * level + 1 at prm->last */
-
-/* the same for the decoded run/level/sign in prm */
 
 /* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
 

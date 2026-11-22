@@ -3,8 +3,6 @@
 
 extern s32 lbl_8056FDA0;
 
-#include "stdarg.h"
-
 s32 fn_8001F110(void *, u32);
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
@@ -181,16 +179,6 @@ s32 fn_8001E0A4(s32 arg0, u32 arg1) {
     return 0;
 }
 
-/* Constructor uses the offset loop form. */
-
-/* Restore the surrounding C compilation state. */
-
-/* vtable setup for lbl_803E5A20 */
-
-/* vtable setup for lbl_803E5D18 */
-
-/* vtable setup for lbl_803E5F78 */
-
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
     f32 v;
@@ -199,10 +187,6 @@ static f32 fn_80059F90(f32 arg0) {
     u = __lwbrx(&v, 0);
     return *(f32 *) &u;
 }
-
-/* vtable setup for lbl_803E6F38 */
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 __declspec(section ".rodata") u8 lbl_803B7808[224] = 
     "[Abk][Err]ABDA chunk is NULL.\n\0"

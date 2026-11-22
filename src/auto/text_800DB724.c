@@ -138,7 +138,6 @@ extern Triple lbl_803ECFAC;
 #pragma cplusplus on
 extern "C" {
 
-extern const char lbl_803B9B58[];
 extern Triple lbl_803C9750;
 void *fn_8000D760(s32);
 void *fn_8001480C(void *,s32);
@@ -358,7 +357,8 @@ if(arg1>0) fn_80017884(arg0);
 void fn_800DBAE8(void *arg0) {
  s32 fn_800121E8(void);
  extern s32 lbl_8056F4B8;
- extern s32 lbl_803ED734[3],lbl_803ED740[3];
+ extern s32 lbl_803ED734[3];
+ extern s32 lbl_803ED740[3];
  switch(M2C_FIELD(arg0,s32 *,0x4C)) {
  case 0:
  if(fn_800D62DC()==0) {
@@ -434,7 +434,6 @@ void fn_800DBBF0(void *arg0) {
         break;
     }
 #pragma cplusplus reset
-    ;
 }
 
 void *fn_800DCA10(void *, s32);
@@ -620,7 +619,8 @@ void fn_80011EB8(s32);
 s32 fn_8000F1B8();
 M2C_UNK fn_800160A8(s32);
 
-extern Triple lbl_803ED808,lbl_803ED814;
+extern Triple lbl_803ED808;
+extern Triple lbl_803ED814;
 struct St { u8 pad[0x34]; Triple pos; u8 pad2[0x4C-0x40]; s32 state; };
 void *p;
 switch(M2C_FIELD(arg0,s32*,0x4C)) {

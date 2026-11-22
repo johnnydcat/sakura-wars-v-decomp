@@ -1,6 +1,5 @@
 /* Functions from 0x80289220 to 0x802895A0, a part of text_80289220.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-/* .bss of this file (0x8048A910-0x8048BA60), in ROM order */
 
 s32 fn_8027E748(s32, s32);
 
@@ -17,8 +16,6 @@ M2C_FIELD(*(void **)obj,void (**)(void *),0xC)(obj);
 }
 }
 
-#include "stdarg.h"
-
 typedef struct HookCallback {
     /* 0x00 */ void (*fn)(s32);
     /* 0x04 */ s32 arg;
@@ -34,12 +31,6 @@ void fn_802316D0(void *arg0,s32 arg1);
 
 void fn_8023D360(void *arg0, void *arg1, M2C_UNK arg2);
 void fn_8023D5C8(s32 arg0);
-
-/* CRI Sofdec, MPEG videonext 8 bits, so 
-
-/* the dequantised (forced odd) coefficient of a constant level factor f = 2 * level + 1 at prm->last */
-
-/* the same for the decoded run/level/sign in prm */
 
 /* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
 

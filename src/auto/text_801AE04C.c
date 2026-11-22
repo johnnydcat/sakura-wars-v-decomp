@@ -3,7 +3,6 @@
 
 typedef void Ret801C8D28;
 
-#include "ActorSpawnVt.h"
 /* first declared in a C region of the file this was cut from: keeps C linkage */
 
 s32 fn_8019F284(void *, s32);
@@ -282,8 +281,6 @@ void fn_8019A3D0(void *arg0, s32 arg1);
 void * fn_8019F630(void *arg0, s32 arg1);
 
 const char lbl_803C2BB0[];
-
-#include "ActorSpawnVt.h"
 
 M2C_UNK fn_800B3EF0(s32*,f32,f32,f32);
 
@@ -975,7 +972,6 @@ void fn_801AF258(s32 arg0, s32 arg1) {
     }
 }
 
-#pragma opt_common_subs off
 void fn_801AF384(s32 arg0, s32 arg1);
 
 void fn_801AF384(s32 arg0, s32 arg1) {

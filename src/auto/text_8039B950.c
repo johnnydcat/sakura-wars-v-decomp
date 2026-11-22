@@ -9,9 +9,7 @@ f32 fn_8039DF20(f32);
 void fn_803A1240(f32 *, const f32 *, const f32 *);
 void fn_803A12B0(f32 *, const f32 *, f32);
 
-extern u8 lbl_80439BB8[],lbl_8056D570[],lbl_8056D8B8[],lbl_8056E678[];
-
-#include "stdarg.h"
+extern u8 lbl_8056E678[];
 
 typedef struct Color4f {
     f32 r;
@@ -20,8 +18,6 @@ typedef struct Color4f {
     f32 a;
 } Color4f;
 /* .rodata 0x803DB588-0x80htDefault tables of fn_8039... follow) */
-
-#pragma auto_inline off
 
 M2C_UNK fn_8039B2D0(M2C_UNK arg0);
 
@@ -474,8 +470,6 @@ void fn_803A0C68(void *arg0, const void *arg1);
 void fn_803A1010(M2C_UNK arg0, M2C_UNK arg1);
 
 f32 fn_803A10FC(const f32 *arg0, const f32 *arg1);
-
- /* 0x4330000080000000: signed int->double bias, the game's bytes */
 
 u8 lbl_80439F68[];
 u8 lbl_803DF4E0[];

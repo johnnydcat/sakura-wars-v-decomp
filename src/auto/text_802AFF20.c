@@ -1,4 +1,4 @@
-/* Functions from 0x802AFF20 to 0x802B02C8, a part of text_802AF000.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x802AFF20 to 0x802B02DC, a part of text_802AF000.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
 #pragma cplusplus on

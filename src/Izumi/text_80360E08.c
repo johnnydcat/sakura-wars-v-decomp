@@ -1,8 +1,6 @@
 /* Functions from 0x80360E08 to 0x80361024, a part of text_8035DB80.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "stdarg.h"
-
 volatile u32 __IPCRegs[8] : 0xCD000000;
 
 #pragma cplusplus on
@@ -98,8 +96,6 @@ void fn_80360F2C(void) {
     extern s32 lbl_80570980;
     lbl_80570980 = 0;
 }
-
-#pragma dont_inline on
 
 void fn_80360F38(void) {
     M2C_UNK fn_80360EF0();

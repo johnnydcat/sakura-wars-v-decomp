@@ -30,30 +30,14 @@ inline void *operator new(unsigned long, Big80293760 &p) { return &p; }
    while > 65536), AtanFIdx as in ogws/mkw. MTX34RotXYZFIdx is this nw4r version's paired-single form (no decomp has
    it); it is written the same way as ogws's MTX44Identity: a C function whose body is one asm block on register
    variables (the compiler allocates them and schedules the block together with the frame set-up). */
-#include "nw4r_math_inl.h"
 
 typedef struct { f32 sin_val, cos_val, sin_delta, cos_delta; } SinCosSample802932CC;
 
 extern SinCosSample802932CC lbl_803D2EC8[]; /* nw4r::math::detail::gSinCosTbl */
- /* sArcTanTbl */
- /* 0.5f */
- /* 3.0f */
- /* 65536.0f */
- /* 0.0f */
 
 extern const f32 lbl_80574FA0; /* 0.0f */
 extern const f32 lbl_80574FA4; /* 1.0f */
 extern const f32 lbl_80574FA8[2]; /* {65536.0f, 65536.0f} */
-
-/* nw4r::math::FrSqrt */
-
-/* nw4r::math::SinFIdx */
-
-/* nw4r::math::CosFIdx */
-
-/* nw4r::math::SinCosFIdx (paired-single asm block in nw4r itself) */
-
-/* nw4r::math::AtanFIdx with its inline AtanFIdx_ */
 
 /* nw4r::math::MTX34RotXYZFIdx (paired-single version: three table lookups, then the rotation matrix) */
 

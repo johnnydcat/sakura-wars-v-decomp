@@ -1,4 +1,4 @@
-/* Functions from 0x80342930 to 0x80345EF8, a part of text_80342930.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x80342930 to 0x80345F00, a part of text_80342930.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
 #ifndef GXCOLOR_DEFINED
@@ -9,8 +9,6 @@ typedef struct GXColor { u8 r, g, b, a; } GXColor;
 s32 OSDisableInterrupts(void);
 
 M2C_UNK OSRestoreInterrupts(s32 arg0);
-
-#include "stdarg.h"
 
 u8 lbl_804E9878[0x2A00];
 u8 lbl_804EC278[0x1988];

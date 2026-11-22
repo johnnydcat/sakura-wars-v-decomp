@@ -22,8 +22,6 @@ extern s32 lbl_805709A0;
 
 extern s32 lbl_8056FDA0;
 
-#include "stdarg.h"
-
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
 #pragma cplusplus on
@@ -121,9 +119,6 @@ void fn_80022D80(void);
 s32 fn_80022D84(void *arg0);
 
 void fn_800233D8(void);
-
-/* Constru
-/* Restore the surrounding C compilation state. */
 
 M2C_UNK fn_80029178(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *fn_80022978();
@@ -368,12 +363,6 @@ q[0]=v[0]/scale; q[1]=v[1]/scale; q[2]=v[2]/scale; q[3]=scale/2.0f;
 fn_8039F828(arg1,q); return 1;
 }
 
-/* vtable setup for lbl_803E5A20 */
-
-/* vtable setup for lbl_803E5D18 */
-
-/* vtable setup for lbl_803E5F78 */
-
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
     f32 v;
@@ -383,11 +372,7 @@ static f32 fn_80059F90(f32 arg0) {
     return *(f32 *) &u;
 }
 
-/* vtable sel_803E6F38 */
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
-
-/* .data 0x803E5320-0x803E5420 */
+/* .data 0x803E53E0-0x803E5420 */
 
 void *lbl_803E53E0[16] = {
     0, 0, &fn_800291D4, &fn_80029294,

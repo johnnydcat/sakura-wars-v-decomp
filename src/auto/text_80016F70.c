@@ -5,8 +5,6 @@ s32 fn_80010EB0(void);
 
 extern s32 lbl_8056FDA0;
 
-#include "stdarg.h"
-
 #pragma cplusplus on
 
 extern "C" u8 lbl_803E7960[];
@@ -212,32 +210,6 @@ void fn_80017BB8(void);
 
 void fn_80017C04(void);
 
-/* Constructor uses the offset loop form. */
-
-/* Restore the surrounding C compilation state. */
-
-/* vtable setup for lbl_803E5A20 
-
-#define SWF(o) SwapF32Pair_8005F35C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, (o)))
-
-#undef SWF
-
-f32 fn_8003FB24(const f32 *arg0);
-
-u32 fn_8003FD4C(u32 *arg0);
-
-#define DEF(o) ((u8 *) M2C_FIEL
-
-#undef DEF
-
-f32 fn_800415F4(f32 farg0, f32 farg1);
-
-s32 fn_80041670(void *arg0, s32 arg1, s32 arg2);
-
-/* vtable setup for lbl_8
-
-/* vtable setup for lbl_803E5F78 */
-
 #pragma cplusplus off
 
 static f32 fn_80059F90(f32 arg0) {
@@ -248,10 +220,6 @@ static f32 fn_80059F90(f32 arg0) {
     u = __lwbrx(&v, 0);
     return *(f32 *) &u;
 }
-
-/* vtable setup for lbl_803E6F38 */
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 Pad80016F70 *lbl_8043B948[4] = {0};
 u8 lbl_8043B958[128] = {0};

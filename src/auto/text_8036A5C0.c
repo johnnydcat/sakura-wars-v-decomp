@@ -6,11 +6,9 @@ extern void fn_8035DF6C();
 extern void fn_8035DF74();
 extern void fn_8035F48C();
 
-;
-;
-;
-
-extern s32 lbl_80570A58,lbl_80570A5C,lbl_80570A64,lbl_80570A68,lbl_8056FAC0;
+extern s32 lbl_80570A58;
+extern s32 lbl_80570A5C;
+extern s32 lbl_8056FAC0;
 extern void *lbl_80570A60;
 
 #pragma cplusplus on
@@ -19,19 +17,11 @@ typedef s32 (StreamTarget::*StreamMethod)();
 class StreamTarget { public: u8 pad[0x3C]; StreamMethod method; };
 #pragma cplusplus reset
 
-;
-;
-;
-;
-;
-
 typedef struct {
     u8 pad[0xC];
     void *objs[4][2];
     s32 vals[4][2];
 } Struct80369F88;
-
-#include "stdarg.h"
 
 typedef struct ChainOwner {
     u8 pad0[0x1C];
@@ -303,8 +293,6 @@ s32 fn_8036AC24(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x100) != 0;
 }
 
-#pragma use_lmw_stmw on
-
 s32 fn_8036AC38(void *arg0) {
     typedef struct {
         s32 id;
@@ -415,7 +403,6 @@ void fn_8036AE34(void *arg0, void *arg1, u32 arg2, s32 arg3) {
     fn_8036AF20(arg0, arg3);
 }
 
-#pragma dont_inline on
 void fn_8036AE90(void *arg0, void *arg1);
 
 void fn_8036AE90(void *arg0, void *arg1) {

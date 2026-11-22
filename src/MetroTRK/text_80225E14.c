@@ -2,10 +2,6 @@
 /* Functions from 0x80225E14 to 0x80226438, a part of text_80224880.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "stdarg.h"
-
-#pragma pool_strings on
-
 typedef struct TRKMessageBuffer {
     /* 0x000 */ s32 isInUse;
     /* 0x004 */ u8 data[0x888];
@@ -20,8 +16,6 @@ s32 fn_80225CB0(void);
 M2C_UNK fn_80225DA8(s32 arg0);
 
 s32 fn_80225DF8(u8 *arg0);
-
-#pragma use_lmw_stmw on
 
 s32 fn_80225E14(s32 arg0,u8 *arg1,u32 *arg2,s32 *arg3,s32 arg4,s32 arg5) {
 s32 fn_8022502C(s32*,s32,s32);

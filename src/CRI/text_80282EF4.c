@@ -1,6 +1,5 @@
 /* Functions from 0x80282EF4 to 0x80284CA4, a part of text_802822F0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-/* .bss of this file (0x8048A020-0x8048A028), in ROM order */
 
 M2C_UNK memcpy();
 
@@ -19,8 +18,6 @@ M2C_FIELD(*(void **)obj,void (**)(void *),0xC)(obj);
 }
 }
 
-#include "stdarg.h"
-
 typedef struct HookCallback {
     /* 0x00 */ void (*fn)(s32);
     /* 0x04 */ s32 arg;
@@ -35,13 +32,6 @@ u8 *fn_8021C6BC(u8 *str, u8 *pat);
 s32 fn_80230D1C(void *arg0);
 
 void fn_802316D0(void *arg0,s32 arg1);
-
-/* CRI Sofdec, MPEG video: the 8x8 block decoders (fn_802609C4 and fn_80264004 intra, fn_80267624 non-intra). The coefficient
-   VLCs are MPEG-2 table B.14; the switch takes the next 8 bits, so 
-
-/* the dequantised (forced odd) coefficient of a constant level factor f = 2 * level + 1 at prm->last */
-
-/* the same for the decoded run/level/sign in prm */
 
 /* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
 
@@ -224,8 +214,6 @@ s32 fn_80282EF4(void *arg0, s32 *arg1) {
     *arg1 = 1;
     return 1;
 }
-
-#pragma use_lmw_stmw on
 
 s32 fn_80282FA8(void *arg0, u32 arg1, s32 *arg2) {
     u32 fn_80282404(void *, s32);
@@ -1075,7 +1063,7 @@ s32 fn_80284CA4(s32 arg0);
 
 void fn_8026EC24(s32 arg0, s32 arg1);
 
-/* .rodata of this file (0x803D21A8-0x803D2208), in ROM order; after the code so that the functions see only their extern declarations */
+/* .rodata of this file (0x803D21C8-0x803D21E8), in ROM order; after the code so that the functions see only their extern declarations */
 
 const u8 lbl_803D21C8[0x20] = "SofdecStream            \0Ver.\0\0";
 

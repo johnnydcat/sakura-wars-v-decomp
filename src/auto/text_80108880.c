@@ -18,11 +18,6 @@ extern const f32 lbl_80572708;
 extern const f32 lbl_8057270C;
 extern const f32 lbl_80572710;
 
-/* One row of the actor placement tables pooled in .rodata (0x1C bytes); the
-   tables of fn_8012233C and fn_80128778 are built of these. */
-
-/* The pooled .rodata blob fn_8011EEE8 points four actor tables into. */
-
 extern s32 lbl_8056FFBC;
 
 #pragma cplusplus on
@@ -331,8 +326,8 @@ M2C_UNK fn_80108D5C(void *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
-#pragma opt_common_subs off
-extern const f32 lbl_805726D0, lbl_805726DC;
+extern const f32 lbl_805726D0;
+extern const f32 lbl_805726DC;
 /* The actor's placement tail: keep the previous rotation, zero the offset and
    mark the transform dirty. */
 static inline void ResetPlacement80108E04(void *p) {
@@ -345,7 +340,6 @@ static inline void ResetPlacement80108E04(void *p) {
     M2C_FIELD(p, u32 *, 0xA4) = a | 0x2000000;
     M2C_FIELD(p, u32 *, 0xB0) = b | 0x40;
 }
-/* Slide the actor along +X and re-centre its Y/Z, then mark it dirty. */
 static inline void NudgeActorPos80108E04(void *p) {
     f32 x, z, y;
     x = M2C_FIELD(p, f32 *, 0xBC);
@@ -372,7 +366,9 @@ void fn_80108E04(void *arg0) {
     M2C_UNK fn_801B27DC(void *, s32);
     extern s32 lbl_8056FFBC;
     extern void *lbl_8056FF68;
-    extern const f32 lbl_805726D0, lbl_805726D8, lbl_805726DC;
+    extern const f32 lbl_805726D0;
+    extern const f32 lbl_805726D8;
+    extern const f32 lbl_805726DC;
 
     struct { void *p; } object;
     void *r27;
@@ -402,7 +398,17 @@ void *fn_8036B098();
 M2C_UNK fn_8039E2A8(void*,void*,void*);
 void fn_8039E528();
 M2C_UNK fn_803A11D0(f32*,f32*,s32);
-extern const f32 lbl_805726E4,lbl_805726E8,lbl_805726EC,lbl_805726F0,lbl_805726F4,lbl_805726F8,lbl_805726FC,lbl_80572700,lbl_80572704,lbl_80572708,lbl_8057270C;
+extern const f32 lbl_805726E4;
+extern const f32 lbl_805726E8;
+extern const f32 lbl_805726EC;
+extern const f32 lbl_805726F0;
+extern const f32 lbl_805726F4;
+extern const f32 lbl_805726F8;
+extern const f32 lbl_805726FC;
+extern const f32 lbl_80572700;
+extern const f32 lbl_80572704;
+extern const f32 lbl_80572708;
+extern const f32 lbl_8057270C;
 M2C_UNK fn_801866F0();
 s32 fn_80142D94(void*,Vec4*,void*,s32,s32,s32,s32,s32,s32,s32,f32);
 f32 x,z,y;

@@ -6,8 +6,6 @@ void fn_803A12B0(void*,void*,f32);
 
 extern s32 lbl_8056FDA0;
 
-#include "stdarg.h"
-
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
 #pragma cplusplus on
@@ -100,16 +98,6 @@ f32 fn_800232F0(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2)
 
 void fn_800233D8(void);
 
-/* Constructor uses the offset loop form. */
-
-/* Restore the surrounding C compilation state. */
-
-/* vtable setup for lbl_803E5A20 */
-
-/* vtable setup for lbl_803
-
-/* vtable setup for lbl_803E5F78 */
-
 void *fn_80047CB0(void *arg0,void *arg1,M2C_UNK arg2,M2C_UNK arg3) {
 void *fn_80022978(); M2C_UNK fn_8004822C();
   
@@ -188,8 +176,6 @@ void fn_80047E24(void *arg0) {
     }
     M2C_FIELD(arg0, u32 *, 0) |= 0x10000000;
 }
-
-#pragma opt_common_subs off
 
 void fn_80047F48(void *arg0, f32 farg0) {
 void fn_803A12B0(void *, void *, f32);
@@ -332,10 +318,6 @@ static f32 fn_80059F90(f32 arg0) {
     u = __lwbrx(&v, 0);
     return *(f32 *) &u;
 }
-
-/* vtable setup for lbl_803E6F38 */
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 /* .data 0x803E6238-0x803E6278 */
 void *lbl_803E6238[16] = {

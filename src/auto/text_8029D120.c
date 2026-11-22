@@ -1,7 +1,5 @@
 /* Functions from 0x8029D120 to 0x8029EFE0, a part of text_8029D120.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
- /* C linkage for the C++ code below too */
- /* C linkage: the game calls these symbols by these names */
 
 static inline s16 *SeqCommandRegister(void *snd, void *obj, s32 index) {
 u16 *fn_802A01D0(void*,s32);
@@ -13,7 +11,9 @@ return 0;
 
 extern u8 lbl_80570190;
 u8 lbl_80570190 = 0; /* .sbss: the MmlParser's debug-print switch */
-extern char lbl_8056F5B8[2], lbl_8056F5BC[2], lbl_8056F5C0[8];
+extern char lbl_8056F5B8[2];
+extern char lbl_8056F5BC[2];
+extern char lbl_8056F5C0[8];
 char lbl_80415A08[] = "#%08x[%d]: printvar %sVAR_%d(%d) = %d\n";
 #pragma cplusplus on
 struct SeqCommandParser {
@@ -1034,8 +1034,6 @@ struct Timers {
     u8 pad1[0x37];
     AlarmOwner entries[4];
 };
-
- /* .sbss: lbl_8048BF30's initialised flag */
 
 s32 fn_8029F080(s32 arg0, s32 arg1);
 

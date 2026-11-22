@@ -3,8 +3,6 @@
 
 static inline u32 CellFlags801C8958(const void *p) { return *(const u32 *)((const u8 *)p + 4); }
 
-#include "ActorSpawnVt.h"
-
 M2C_UNK fn_801B1148(s32, s32, s32, s32);
 
 M2C_UNK fn_803ABC68();
@@ -332,7 +330,6 @@ extern "C" void fn_80191518(void *arg0) {
  if(done) fn_801BFC14(M2C_FIELD(arg0,s32*,0x4C));
  }
  }
-#pragma opt_common_subs off
 }
 
 #pragma cplusplus off
@@ -359,8 +356,6 @@ static void fn_80197728(void *arg0) {
 void fn_8019A3D0(void *arg0, s32 arg1);
 
 const char lbl_803C2BB0[];
-
-#include "ActorSpawnVt.h"
 
 #pragma cplusplus on
 
