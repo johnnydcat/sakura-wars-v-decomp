@@ -1,6 +1,21 @@
 /* MetroTRK Processor/ppc/Generic/targimpl.c (file boundaries from the Skyward Sword decomp's TRK_MINNOW_DOLPHIN splits) */
 /* Functions from 0x80228114 to 0x80229938, a part of text_80224880.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_8044DF58 T_lbl_8044DF58;
+typedef struct T_fn_802298A8_thread T_fn_802298A8_thread;
+#define T_lbl_8044DF58_MEMBERS \
+    s32 f0; \
+    s32 f4; \
+    s32 f8; \
+    u32 fC; \
+    u32 f10;
+struct T_lbl_8044DF58 { T_lbl_8044DF58_MEMBERS };
+#define T_fn_802298A8_thread_MEMBERS \
+    u8 p0[0x2FC]; \
+    u32 f2FC;
+struct T_fn_802298A8_thread { T_fn_802298A8_thread_MEMBERS };
 typedef struct { u8 *start; u8 *end; s32 readable; s32 writeable; } memRange;
 typedef struct TRKCPUState { u8 pad0[0x238]; u32 DBAT3U; u8 pad1[1072 - 0x23C]; } TRKCPUState;
 
@@ -14,12 +29,16 @@ typedef struct TRKBufferBody {
     /* 0x00C */ u8 data[0x880];
 } TRKBufferBody;
 
+typedef struct V_TRKEnableTrace_gTRKCPUState {
+    u8 p0[0x1F8];
+    u32 f1F8;
+} V_TRKEnableTrace_gTRKCPUState;
 static inline s32 TRKEnableTrace(void) {
     extern TRKCPUState gTRKCPUState;
     extern u8 lbl_8044DF58[24];
 
-    M2C_FIELD(lbl_8044DF58, s32 *, 0) = 1;
-    M2C_FIELD(((u8 *) &gTRKCPUState), u32 *, 0x1F8) = (M2C_FIELD(((u8 *) &gTRKCPUState), u32 *, 0x1F8) | 0x400) & ~0x8000;
+    ((T_lbl_8044DF58 *)lbl_8044DF58)->f0 = 1;
+    ((V_TRKEnableTrace_gTRKCPUState *)&gTRKCPUState)->f1F8 = (((V_TRKEnableTrace_gTRKCPUState *)&gTRKCPUState)->f1F8 | 0x400) & ~0x8000;
     return 0;
 }
 
@@ -158,6 +177,10 @@ void fn_8022821C(u32 dst, u32 src, s32 n, s32 dstMsr, s32 srcMsr) {
     ((void (*)(s32)) fn_8022811C)(msr);
 }
 
+typedef struct V_fn_802282E8_gTRKCPUState {
+    u8 p0[0x1F8];
+    u32 f1F8;
+} V_fn_802282E8_gTRKCPUState;
 s32 fn_802282E8(s32 *buffer, s32 addr, s32 *size, M2C_UNK unused, M2C_UNK read) {
 extern u8 gTRKExceptionStatus_8040C3D0[16];
 extern TRKCPUState gTRKCPUState;
@@ -173,7 +196,7 @@ err = fn_80228124(translated, *size, read == 0);
 if (err) *size = 0;
 else {
 msr = fn_80228114();
-targetMsr = msr | (M2C_FIELD(((u8 *) &gTRKCPUState),u32*,0x1F8) & 0x10);
+targetMsr = msr | (((V_fn_802282E8_gTRKCPUState *)&gTRKCPUState)->f1F8 & 0x10);
 if(read) fn_8022821C((u32)buffer,(u32)translated,*size,msr,targetMsr);
 else {
 fn_8022821C((u32)translated,(u32)buffer,*size,targetMsr,msr);
@@ -465,6 +488,16 @@ L_80228B4C:
     rfi
 }
 
+typedef struct V_TRKPostInterruptEvent_gTRKState {
+    u8 p0[0x9C];
+    s32 f9C;
+} V_TRKPostInterruptEvent_gTRKState;
+typedef struct V_TRKPostInterruptEvent_gTRKCPUState {
+    u8 p0[0x80];
+    s32 f80;
+    u8 p84[0x274];
+    s32 f2F8;
+} V_TRKPostInterruptEvent_gTRKCPUState;
 void TRKPostInterruptEvent(void) {
     extern u8 gTRKState[164];
     extern TRKCPUState gTRKCPUState;
@@ -476,15 +509,15 @@ void TRKPostInterruptEvent(void) {
     s32 size;
     s32 type;
 
-    if (M2C_FIELD(gTRKState, s32 *, 0x9C) != 0) {
-        M2C_FIELD(gTRKState, s32 *, 0x9C) = 0;
+    if (((V_TRKPostInterruptEvent_gTRKState *)gTRKState)->f9C != 0) {
+        ((V_TRKPostInterruptEvent_gTRKState *)gTRKState)->f9C = 0;
         return;
     }
-    switch ((u16) M2C_FIELD(((u8 *) &gTRKCPUState), s32 *, 0x2F8)) {
+    switch ((u16) ((V_TRKPostInterruptEvent_gTRKCPUState *)&gTRKCPUState)->f2F8) {
     case 0x700:
     case 0xD00:
         size = 4;
-        fn_802282E8(&value, M2C_FIELD(((u8 *) &gTRKCPUState), s32 *, 0x80), &size, 0, 1);
+        fn_802282E8(&value, ((V_TRKPostInterruptEvent_gTRKCPUState *)&gTRKCPUState)->f80, &size, 0, 1);
         if (value == 0x0FE00000) {
             type = 5;
         } else {
@@ -606,6 +639,10 @@ static inline s32 *fn_802298A0p(s32 arg0) {
 
 #pragma global_optimizer off
 
+typedef struct V_fn_80228D9C_gTRKCPUState {
+    u8 p0[0x80];
+    u32 f80;
+} V_fn_80228D9C_gTRKCPUState;
 s32 fn_80228D9C(s32 arg0) {
     s32 fn_802298A0(s32);
     void fn_802298A8(s32 *, s32 *);
@@ -661,13 +698,18 @@ s32 fn_80228D9C(s32 arg0) {
     }
     if (err == 0) {
         size2 = 0x400;
-        err = fn_802282E8(reply, M2C_FIELD(((u8 *) &gTRKCPUState), u32 *, 0x80) & ~0x3FF, &size2, 0, 1);
+        err = fn_802282E8(reply, ((V_fn_80228D9C_gTRKCPUState *)&gTRKCPUState)->f80 & ~0x3FF, &size2, 0, 1);
         fn_80226958((TRKBufferBody *) arg0, (const u8 *) reply, 0x400);
     }
     return err;
 }
 #pragma global_optimizer reset
 
+typedef struct V_fn_80228F9C_gTRKExceptionStatus_8040C3D0 {
+    s32 f0;
+    u8 p4[0x4];
+    u16 f8;
+} V_fn_80228F9C_gTRKExceptionStatus_8040C3D0;
 void fn_80228F9C(s32 arg0) {
     M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
     M2C_UNK fn_80226C50(s32, s32 *, M2C_UNK);
@@ -680,16 +722,24 @@ void fn_80228F9C(s32 arg0) {
     fn_8022502C(buf, 0, 0x40);
     buf[0] = 0x40;
     *(u8 *) &buf[1] = 0x91;
-    buf[2] = M2C_FIELD(gTRKExceptionStatus_8040C3D0, s32 *, 0);
+    buf[2] = ((V_fn_80228F9C_gTRKExceptionStatus_8040C3D0 *)gTRKExceptionStatus_8040C3D0)->f0;
     size = 4;
-    fn_802282E8(&value, M2C_FIELD(gTRKExceptionStatus_8040C3D0, s32 *, 0), &size, 0, 1);
+    fn_802282E8(&value, ((V_fn_80228F9C_gTRKExceptionStatus_8040C3D0 *)gTRKExceptionStatus_8040C3D0)->f0, &size, 0, 1);
     buf[3] = value;
-    buf[4] = M2C_FIELD(gTRKExceptionStatus_8040C3D0, u16 *, 8);
+    buf[4] = ((V_fn_80228F9C_gTRKExceptionStatus_8040C3D0 *)gTRKExceptionStatus_8040C3D0)->f8;
     fn_80226C50(arg0, buf, 0x40);
 }
 
 #pragma opt_common_subs off
 s32 fn_80229038(void);
+typedef struct V_fn_80229038_gTRKCPUState {
+    u8 p0[0x80];
+    u32 f80;
+    u8 p84[0x174];
+    u32 f1F8;
+    u8 p1FC[0xFC];
+    u32 f2F8;
+} V_fn_80229038_gTRKCPUState;
 s32 fn_80229038(void) {
 extern u8 lbl_8044DF58[24];
 extern TRKCPUState gTRKCPUState;
@@ -697,42 +747,42 @@ M2C_UNK TRKTargetSetStopped(s32);
 s32 stop;
 u32 pc;
 s32 mode;
-if(M2C_FIELD(lbl_8044DF58,s32*,0)) {
+if(((T_lbl_8044DF58 *)lbl_8044DF58)->f0) {
 stop=1;
-M2C_FIELD(((u8 *) &gTRKCPUState),u32*,0x1f8)=(M2C_FIELD(((u8 *) &gTRKCPUState),u32*,0x1f8)&~0x400)|0x8000;
-if(M2C_FIELD(lbl_8044DF58,s32*,0) && (u16)M2C_FIELD(((u8 *) &gTRKCPUState),u32*,0x2f8)==0xd00){
-switch(M2C_FIELD(lbl_8044DF58,s32*,4)){
+((V_fn_80229038_gTRKCPUState *)&gTRKCPUState)->f1F8=(((V_fn_80229038_gTRKCPUState *)&gTRKCPUState)->f1F8&~0x400)|0x8000;
+if(((T_lbl_8044DF58 *)lbl_8044DF58)->f0 && (u16)((V_fn_80229038_gTRKCPUState *)&gTRKCPUState)->f2F8==0xd00){
+switch(((T_lbl_8044DF58 *)lbl_8044DF58)->f4){
 case 0:
-if(M2C_FIELD(lbl_8044DF58,s32*,8)!=0) stop=0;
+if(((T_lbl_8044DF58 *)lbl_8044DF58)->f8!=0) stop=0;
 break;
 case 1:
-pc=M2C_FIELD(((u8 *) &gTRKCPUState),u32*,0x80);
-if(pc>=M2C_FIELD(lbl_8044DF58,u32*,0xc) &&
-pc<=M2C_FIELD(lbl_8044DF58,u32*,0x10)) stop=0;
+pc=((V_fn_80229038_gTRKCPUState *)&gTRKCPUState)->f80;
+if(pc>=((T_lbl_8044DF58 *)lbl_8044DF58)->fC &&
+pc<=((T_lbl_8044DF58 *)lbl_8044DF58)->f10) stop=0;
 break;
 }
 }
-if(stop) M2C_FIELD(lbl_8044DF58,s32*,0)=0;
+if(stop) ((T_lbl_8044DF58 *)lbl_8044DF58)->f0=0;
 else {
-M2C_FIELD(lbl_8044DF58,s32*,0)=1;
-M2C_FIELD(((u8 *) &gTRKCPUState),u32*,0x1f8)=(M2C_FIELD(((u8 *) &gTRKCPUState),u32*,0x1f8)|0x400)&~0x8000;
-mode=M2C_FIELD(lbl_8044DF58,s32*,4);
-if(mode==0 || mode==0x10) M2C_FIELD(lbl_8044DF58,s32*,8)--;
+((T_lbl_8044DF58 *)lbl_8044DF58)->f0=1;
+((V_fn_80229038_gTRKCPUState *)&gTRKCPUState)->f1F8=(((V_fn_80229038_gTRKCPUState *)&gTRKCPUState)->f1F8|0x400)&~0x8000;
+mode=((T_lbl_8044DF58 *)lbl_8044DF58)->f4;
+if(mode==0 || mode==0x10) ((T_lbl_8044DF58 *)lbl_8044DF58)->f8--;
 TRKTargetSetStopped(0);
 }
 }
-return M2C_FIELD(lbl_8044DF58,s32*,0);
+return ((T_lbl_8044DF58 *)lbl_8044DF58)->f0;
 }
 
 s32 fn_8022915C(s32 arg0, s32 arg1) {
 extern u8 lbl_8044DF58[24]; M2C_UNK TRKTargetSetStopped(M2C_UNK); s32 err;
 if(arg1!=0)return 0x703;
-M2C_FIELD(lbl_8044DF58,s32 *,4)=0;
-M2C_FIELD(lbl_8044DF58,s32 *,8)=arg0;
+((T_lbl_8044DF58 *)lbl_8044DF58)->f4=0;
+((T_lbl_8044DF58 *)lbl_8044DF58)->f8=arg0;
 err=TRKEnableTrace();
 if(err==0){
 
-if(M2C_FIELD(lbl_8044DF58,s32 *,4)==0 || M2C_FIELD(lbl_8044DF58,s32 *,4)==1) M2C_FIELD(lbl_8044DF58,s32 *,8)--;
+if(((T_lbl_8044DF58 *)lbl_8044DF58)->f4==0 || ((T_lbl_8044DF58 *)lbl_8044DF58)->f4==1) ((T_lbl_8044DF58 *)lbl_8044DF58)->f8--;
 }
 TRKTargetSetStopped(0);return 0;
 }
@@ -744,24 +794,37 @@ s32 fn_802291E4(s32 arg0, s32 arg1, s32 arg2) {
     if (arg2 != 0) {
         return 0x703;
     }
-    M2C_FIELD(lbl_8044DF58, s32 *, 4) = 1;
-    M2C_FIELD(lbl_8044DF58, s32 *, 0xC) = arg0;
-    M2C_FIELD(lbl_8044DF58, s32 *, 0x10) = arg1;
+    ((T_lbl_8044DF58 *)lbl_8044DF58)->f4 = 1;
+    ((T_lbl_8044DF58 *)lbl_8044DF58)->fC = arg0;
+    ((T_lbl_8044DF58 *)lbl_8044DF58)->f10 = arg1;
     if (TRKEnableTrace() == 0) {
-        if (M2C_FIELD(lbl_8044DF58, s32 *, 4) == 0 || M2C_FIELD(lbl_8044DF58, s32 *, 4) == 2) {
-            M2C_FIELD(lbl_8044DF58, s32 *, 8)--;
+        if (((T_lbl_8044DF58 *)lbl_8044DF58)->f4 == 0 || ((T_lbl_8044DF58 *)lbl_8044DF58)->f4 == 2) {
+            ((T_lbl_8044DF58 *)lbl_8044DF58)->f8--;
         }
     }
     TRKTargetSetStopped(0);
     return 0;
 }
 
+typedef struct V_fn_80229258_gTRKCPUState {
+    u8 p0[0x80];
+    s32 f80;
+} V_fn_80229258_gTRKCPUState;
 s32 fn_80229258(void) {
     extern TRKCPUState gTRKCPUState;
 
-    return M2C_FIELD(((u8 *) &gTRKCPUState), s32 *, 0x80);
+    return ((V_fn_80229258_gTRKCPUState *)&gTRKCPUState)->f80;
 }
 
+typedef struct V_TRKTargetSupportRequest_gTRKCPUState {
+    u8 p0[0xC];
+    s32 fC;
+    union { u8 * p; void * p2; s32 i; } f10;
+    union { u32 u; s32 * p; u32 * p2; } f14;
+    union { s32 * p; u32 u; u8 * p2; void * p3; } f18;
+    u8 p1C[0x64];
+    s32 f80;
+} V_TRKTargetSupportRequest_gTRKCPUState;
 s32 TRKTargetSupportRequest(void) {
 extern TRKCPUState gTRKCPUState;
 M2C_UNK fn_80224D90(void *,M2C_UNK);
@@ -770,53 +833,65 @@ u8 event[12];
 s32 status,position;
 u32 *count;
 s32 command,result;
-command=M2C_FIELD(((u8 *) &gTRKCPUState),s32 *,12);
+command=((V_TRKTargetSupportRequest_gTRKCPUState *)&gTRKCPUState)->fC;
 switch(command){
 default:
 fn_80225B40(event,4);fn_80225A74(event);return 0;
 case 0xD2:
-result=fn_80226130(M2C_FIELD(((u8 *) &gTRKCPUState),u8 **,16),(u8)M2C_FIELD(((u8 *) &gTRKCPUState),u32 *,20),M2C_FIELD(((u8 *) &gTRKCPUState),s32 **,24),&status);
+result=fn_80226130(((V_TRKTargetSupportRequest_gTRKCPUState *)&gTRKCPUState)->f10.p,(u8)((V_TRKTargetSupportRequest_gTRKCPUState *)&gTRKCPUState)->f14.u,((V_TRKTargetSupportRequest_gTRKCPUState *)&gTRKCPUState)->f18.p,&status);
 if(status==0 && result!=0)status=1;
-M2C_FIELD(((u8 *) &gTRKCPUState),s32 *,12)=status;break;
+((V_TRKTargetSupportRequest_gTRKCPUState *)&gTRKCPUState)->fC=status;break;
 case 0xD3:
-result=fn_80226248(M2C_FIELD(((u8 *) &gTRKCPUState),void **,16),&status);
+result=fn_80226248(((V_TRKTargetSupportRequest_gTRKCPUState *)&gTRKCPUState)->f10.p2,&status);
 if(status==0 && result!=0)status=1;
-M2C_FIELD(((u8 *) &gTRKCPUState),s32 *,12)=status;break;
+((V_TRKTargetSupportRequest_gTRKCPUState *)&gTRKCPUState)->fC=status;break;
 case 0xD4:
-position=*M2C_FIELD(((u8 *) &gTRKCPUState),s32 **,20);
-result=fn_8022632C(M2C_FIELD(((u8 *) &gTRKCPUState),s32 *,16),&position,(u8)M2C_FIELD(((u8 *) &gTRKCPUState),u32 *,24),&status);
+position=*((V_TRKTargetSupportRequest_gTRKCPUState *)&gTRKCPUState)->f14.p;
+result=fn_8022632C(((V_TRKTargetSupportRequest_gTRKCPUState *)&gTRKCPUState)->f10.i,&position,(u8)((V_TRKTargetSupportRequest_gTRKCPUState *)&gTRKCPUState)->f18.u,&status);
 if(status==0 && result!=0)status=1;
-M2C_FIELD(((u8 *) &gTRKCPUState),s32 *,12)=status;
-*M2C_FIELD(((u8 *) &gTRKCPUState),s32 **,20)=position;break;
+((V_TRKTargetSupportRequest_gTRKCPUState *)&gTRKCPUState)->fC=status;
+*((V_TRKTargetSupportRequest_gTRKCPUState *)&gTRKCPUState)->f14.p=position;break;
 case 0xD0:
 case 0xD1:
-count=M2C_FIELD(((u8 *) &gTRKCPUState),u32 **,20);
-result=fn_80225E14(M2C_FIELD(((u8 *) &gTRKCPUState),s32 *,16),M2C_FIELD(((u8 *) &gTRKCPUState),u8 **,24),count,&status,1,command==0xD1);
+count=((V_TRKTargetSupportRequest_gTRKCPUState *)&gTRKCPUState)->f14.p2;
+result=fn_80225E14(((V_TRKTargetSupportRequest_gTRKCPUState *)&gTRKCPUState)->f10.i,((V_TRKTargetSupportRequest_gTRKCPUState *)&gTRKCPUState)->f18.p2,count,&status,1,command==0xD1);
 if(status==0 && result!=0)status=1;
-M2C_FIELD(((u8 *) &gTRKCPUState),s32 *,12)=status;
-if(command==0xD1)fn_80224D90(M2C_FIELD(((u8 *) &gTRKCPUState),void **,24),*count);
+((V_TRKTargetSupportRequest_gTRKCPUState *)&gTRKCPUState)->fC=status;
+if(command==0xD1)fn_80224D90(((V_TRKTargetSupportRequest_gTRKCPUState *)&gTRKCPUState)->f18.p3,*count);
 break;
 }
-M2C_FIELD(((u8 *) &gTRKCPUState),s32 *,128)+=4;
+((V_TRKTargetSupportRequest_gTRKCPUState *)&gTRKCPUState)->f80+=4;
 return result;
 }
 
+typedef struct V_TRKTargetStopped_gTRKState {
+    u8 p0[0x98];
+    s32 f98;
+} V_TRKTargetStopped_gTRKState;
 s32 TRKTargetStopped(void) {
     extern u8 gTRKState[164];
 
-    return M2C_FIELD(gTRKState, s32 *, 0x98);
+    return ((V_TRKTargetStopped_gTRKState *)gTRKState)->f98;
 }
 
+typedef struct V_TRKTargetSetStopped_gTRKState {
+    u8 p0[0x98];
+    s32 f98;
+} V_TRKTargetSetStopped_gTRKState;
 M2C_UNK TRKTargetSetStopped(s32 arg0) {
     extern u8 gTRKState[164];
 
-    M2C_FIELD(gTRKState, s32 *, 0x98) = arg0;
+    ((V_TRKTargetSetStopped_gTRKState *)gTRKState)->f98 = arg0;
 }
 
+typedef struct V_fn_8022947C_gTRKState {
+    u8 p0[0x98];
+    s32 f98;
+} V_fn_8022947C_gTRKState;
 s32 fn_8022947C(void) {
     extern u8 gTRKState[164];
 
-    M2C_FIELD(gTRKState, s32 *, 0x98) = 1;
+    ((V_fn_8022947C_gTRKState *)gTRKState)->f98 = 1;
     return 0;
 }
 
@@ -907,20 +982,28 @@ s32 fn_80229660(u64 *data, u32 fpr, s32 isRead) {
 }
 
 s32 fn_80229828(s32 arg0, M2C_UNK (*arg1)(s32, M2C_UNK *));
+typedef struct V_fn_80229828_arg1 {
+    u8 p0[0x24];
+    s32 f24;
+} V_fn_80229828_arg1;
 s32 fn_80229828(s32 arg0, M2C_UNK (*arg1)(s32, M2C_UNK *)) {
     M2C_UNK fn_80224D90(void *, M2C_UNK);
     extern M2C_UNK lbl_8044E008[4];
 
-    M2C_FIELD(arg1, s32 *, 0x24) = 0x4E800020;
+    ((V_fn_80229828_arg1 *)arg1)->f24 = 0x4E800020;
     fn_80224D90(arg1, 0x28);
     arg1(arg0, lbl_8044E008);
     return 0;
 }
 
+typedef struct V_TRKTargetSetInputPendingPtr_gTRKState {
+    u8 p0[0xA0];
+    s32 fA0;
+} V_TRKTargetSetInputPendingPtr_gTRKState;
 void TRKTargetSetInputPendingPtr(s32 arg0) {
     extern u8 gTRKState[164];
 
-    M2C_FIELD(gTRKState, s32 *, 0xA0) = arg0;
+    ((V_TRKTargetSetInputPendingPtr_gTRKState *)gTRKState)->fA0 = arg0;
 }
 
 s32 fn_802298A0(s32 arg0) {
@@ -944,7 +1027,7 @@ void fn_802298A8(s32 *arg0, s32 *arg1) {
             *arg1 = i;
         }
         i++;
-        thread = M2C_FIELD(thread, u32 *, 0x2FC) | 0x80000000;
+        thread = ((T_fn_802298A8_thread *)thread)->f2FC | 0x80000000;
         if (thread == 0xFFFFFFFF || thread == 0 || thread == 0x80000000) {
             break;
         }

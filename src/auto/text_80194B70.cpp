@@ -3,26 +3,28 @@
 #include "cls/Obj80406F80.h"
 #include "cls/Obj80406808.h"
 #include "cpp/Obj80406E20.hpp"
+/* structs of this unit (struct conversion, hgen) */
 
 extern "C" {
-/* structs of this unit (struct conversion, hgen) */
-/* S_Actor_SetPosFrom_80194B70: first parameter of Actor_SetPosFrom; merged with 1 other struct of this unit with a compatible layout (s52) */
-#define S_Actor_SetPosFrom_80194B70_MEMBERS \
-    u8 p0[0xA4]; \
-    u32 fA4; \
-    u8 pA8[0x8]; \
-    u32 fB0; \
-    u8 pB4[0x8]; \
-    f32 fBC; \
-    f32 fC0; \
-    f32 fC4; \
-    f32 fC8; \
-    u8 pCC[0x20]; \
-    s32 fEC; \
-    s32 fF0; \
-    s32 fF4; \
-    s32 fF8;
-typedef struct S_Actor_SetPosFrom_80194B70 { S_Actor_SetPosFrom_80194B70_MEMBERS } S_Actor_SetPosFrom_80194B70;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
+typedef struct Obj80406808_f1A8 Obj80406808_f1A8;
+typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
+#define T_lbl_8056FFBC_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4; \
+    s32 f8; \
+    u8 pC[0x44]; \
+    struct T_lbl_8056FFBC_f50 *f50;
+struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
+#define Obj80406808_f1A8_MEMBERS \
+    u8 p0[0x48]; \
+    s32 f48;
+struct Obj80406808_f1A8 { Obj80406808_f1A8_MEMBERS };
+#define T_lbl_8056FFBC_f50_MEMBERS \
+    u8 p0[0x210]; \
+    s32 f210;
+struct T_lbl_8056FFBC_f50 { T_lbl_8056FFBC_f50_MEMBERS };
 
 M2C_UNK fn_801B1148(s32, s32, s32, s32);
 
@@ -41,7 +43,7 @@ static inline BOOL Game_IsBusy(void) {
     extern void *lbl_8056FFBC;
     BOOL busy = FALSE;
 
-    if (M2C_FIELD(lbl_8056FFBC, s32 *, 4) != 0 || M2C_FIELD(lbl_8056FFBC, s32 *, 8) != 0) {
+    if (((T_lbl_8056FFBC *)lbl_8056FFBC)->f4 != 0 || ((T_lbl_8056FFBC *)lbl_8056FFBC)->f8 != 0) {
         busy = TRUE;
     }
     return busy;
@@ -89,7 +91,7 @@ void *lbl_804059B0[22] = {
 void *fn_80194B70(Obj804059B0 *arg0) {
     
     extern void *lbl_8056FFBC;
-    void *obj;
+    T_lbl_8056FFBC_f50 *obj;
     s32 val;
 
     ((M2C_UNK (*)(void *))fn_801BE204)(arg0);
@@ -97,8 +99,8 @@ void *fn_80194B70(Obj804059B0 *arg0) {
     arg0->f34 = &lbl_804059B0[14];
     arg0->f0 = 0x454E4547;
     arg0->f60 = 0;
-    obj = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
-    val = obj == NULL ? 0 : M2C_FIELD(obj, s32 *, 0x210);
+    obj = ((T_lbl_8056FFBC *)lbl_8056FFBC)->f50;
+    val = obj == NULL ? 0 : obj->f210;
     ((Obj80406808 *)arg0->f4C)->fA0 += val;
     fn_801B1148((s32)arg0->f4C, 0x42, 0, -1);
     fn_801BFED8(arg0->f4C, ((Obj80406808 *)arg0->f4C)->f7E);
@@ -138,7 +140,7 @@ void fn_80194C3C(Obj804059B0 *arg0) {
             temp = fn_801C113C((void *)((s32)arg0->f4C)) == 1;
             if (temp == 0) {
                 temp_r4 = (Obj80406808 *)arg0->f4C;
-                if (M2C_FIELD(temp_r4->f1A8, s32 *, 0x48) == 0) {
+                if (((Obj80406808_f1A8 *)temp_r4->f1A8)->f48 == 0) {
                     var_r0 = 1;
                 } else {
                     var_r0 = (s32)temp_r4->fB0 & 0x80000000;

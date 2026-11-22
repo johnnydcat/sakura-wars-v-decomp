@@ -59,6 +59,40 @@ typedef struct S8005A674_p { S8005A674_p_MEMBERS } S8005A674_p;
     struct S8005A674_p *f0; \
     u32 f4;
 typedef struct S8005A674_q { S8005A674_q_MEMBERS } S8005A674_q;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_SetVec4_80031B38_p T_SetVec4_80031B38_p;
+typedef struct T_8005A500_1 T_8005A500_1;
+#define T_SetVec4_80031B38_p_MEMBERS \
+    f32 f0;
+struct T_SetVec4_80031B38_p { T_SetVec4_80031B38_p_MEMBERS };
+#define T_8005A500_1_MEMBERS \
+    u8 p0[0x4]; \
+    struct S8005A674_obj *f4;
+struct T_8005A500_1 { T_8005A500_1_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_8005A500_0 T_8005A500_0;
+#define T_8005A500_0_MEMBERS \
+    u8 p0[0x4]; \
+    struct S8005A674_obj *f4;
+struct T_8005A500_0 { T_8005A500_0_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_8005A500_0_2 T_8005A500_0_2;
+#define T_8005A500_0_2_MEMBERS \
+    u8 p0[0x4]; \
+    struct S8005A674_obj *f4;
+struct T_8005A500_0_2 { T_8005A500_0_2_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_8005A500_0_3 T_8005A500_0_3;
+#define T_8005A500_0_3_MEMBERS \
+    u8 p0[0x4]; \
+    struct S8005A674_obj *f4;
+struct T_8005A500_0_3 { T_8005A500_0_3_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_8005A500_0_4 T_8005A500_0_4;
+#define T_8005A500_0_4_MEMBERS \
+    u8 p0[0x4]; \
+    struct S8005A674_obj *f4;
+struct T_8005A500_0_4 { T_8005A500_0_4_MEMBERS };
 extern void *lbl_803E6CB8[16];
 
 M2C_UNK fn_8039E338(s32,s32,s32);
@@ -73,7 +107,7 @@ typedef void *Ret80022978;
 Ret80022978 fn_80022978();
 
 static inline void SetVec4_80031B38(void *p, f32 x, f32 y, f32 z, f32 w) {
-    M2C_FIELD(p, f32 *, 0) = x;
+    ((T_SetVec4_80031B38_p *)p)->f0 = x;
     ((Obj803E6CB8 *)p)->f4 = y;
     ((Obj803E6CB8 *)p)->f8 = z;
     ((Obj803E6CB8 *)p)->fC = w;
@@ -128,6 +162,12 @@ static f32 fn_80059F90(f32 arg0) {
     return *(f32 *) &u;
 }
 
+typedef struct V_fn_8005A500_arg0 {
+    u8 p0[0x4];
+    void * f4;
+    u8 p8[0x6C];
+    s32 f74;
+} V_fn_8005A500_arg0;
 void *fn_8005A500(Obj803E6CB8 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *fn_80022978();
     void fn_8005AA7C(Obj803E6CB8 *, f32);
@@ -135,7 +175,7 @@ void *fn_8005A500(Obj803E6CB8 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     u32 raw;
 
     fn_80022978(arg0, arg1, arg2, arg3);
-    M2C_FIELD(arg0, void **, 4) = lbl_803E6CB8;
+    ((V_fn_8005A500_arg0 *)arg0)->f4 = lbl_803E6CB8;
     raw = **arg0->f2C;
     if ((((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF)) == 0) {
         arg0->f0 |= 0x40000000;
@@ -147,7 +187,7 @@ void *fn_8005A500(Obj803E6CB8 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     arg0->f3C = 1.0f;
     arg0->f70 = 0;
     arg0->f7C = 0.0f;
-    M2C_FIELD(arg0, s32 *, 0x74) = 0;
+    ((V_fn_8005A500_arg0 *)arg0)->f74 = 0;
     fn_8005AA7C(arg0, 0.0f);
     return arg0;
 }
@@ -195,7 +235,7 @@ void fn_8005A674(Obj803E6CB8 *arg0) {
     raw = p->f0;
     count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
     for (i = 0; i < count; i++) {
-        obj = (S8005A674_obj *)(M2C_FIELD(((void **) p->f4)[i], void **, 4));
+        obj = (S8005A674_obj *)(((T_8005A500_1 *)((void **) p->f4)[i])->f4);
         u0 = obj->f1C;
         if ((((u0 << 24) & 0xFF000000) | ((u0 << 8) & 0xFF0000) | ((u0 >> 8) & 0xFF00) | ((u0 >> 24) & 0xFF)) == 0) { ok = 0; break; }
         v0 = obj->f10;
@@ -290,6 +330,10 @@ void fn_8005AA50(Obj803E6CB8 *arg0, s32 arg1) {
 }
 
 void fn_8005AA7C(Obj803E6CB8 *arg0, f32 arg1);
+typedef struct V_fn_8005AA7C_arr_s32_arg0_f70 {
+    u8 p0[0x4];
+    void * f4;
+} V_fn_8005AA7C_arr_s32_arg0_f70;
 void fn_8005AA7C(Obj803E6CB8 *arg0, f32 arg1) {
 
     S8005A674_q *data;
@@ -303,7 +347,7 @@ void fn_8005AA7C(Obj803E6CB8 *arg0, f32 arg1) {
     arg0->f58 = arg0->f68;
     arg0->f5C = arg0->f6C;
     arr = header->f4;
-    arg0->f74 = M2C_FIELD(arr[(s32)arg0->f70], void **, 4);
+    arg0->f74 = ((V_fn_8005AA7C_arr_s32_arg0_f70 *)arr[(s32)arg0->f70])->f4;
     arg0->f78 = SwapF32p_8004747C(&arg0->f74->f10);
     SetVec4_80031B38((char *) arg0 + 0x60,
                      SwapF32p_8004747C(&arg0->f74->f0),

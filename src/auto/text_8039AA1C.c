@@ -1,5 +1,31 @@
 /* Functions from 0x8039AA1C to 0x8039ADDC, a part of text_8039AA1C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_8056E008 T_lbl_8056E008;
+typedef struct T_lbl_8056EAF0 T_lbl_8056EAF0;
+typedef struct T_fn_8039AA1C_rmode T_fn_8039AA1C_rmode;
+#define T_lbl_8056E008_MEMBERS \
+    s32 f0; \
+    s32 f4; \
+    s32 f8; \
+    u8 pC[0x4]; \
+    s32 f10;
+struct T_lbl_8056E008 { T_lbl_8056E008_MEMBERS };
+#define T_lbl_8056EAF0_MEMBERS \
+    s32 f0; \
+    s32 f4; \
+    s32 f8; \
+    s32 fC; \
+    u8 p10[0xC]; \
+    s32 f1C;
+struct T_lbl_8056EAF0 { T_lbl_8056EAF0_MEMBERS };
+#define T_fn_8039AA1C_rmode_MEMBERS \
+    u8 p0[0x4]; \
+    u16 f4; \
+    u8 p6[0x2]; \
+    u16 f8;
+struct T_fn_8039AA1C_rmode { T_fn_8039AA1C_rmode_MEMBERS };
 
 s32 fn_8039AA1C(const s32 *arg0) {
 void *fn_8039C840(void);
@@ -9,10 +35,10 @@ s32 fn_80314B80(u16,u16,s32,u8,s32);
 extern u8 lbl_8056EAF0[720];
 u8 *base; void *rmode; s32 size;
 rmode=fn_8039C840();base=lbl_8056EAF0;
-M2C_FIELD(base,s32 *,8)=6;
-M2C_FIELD(base,s32 *,0xC)=fn_80314B80(fn_8039C84C(),fn_8039C854(),M2C_FIELD(base,s32 *,8),0,0);
-size=M2C_FIELD(base,s32 *,0xC);
-size += ((M2C_FIELD(rmode,u16 *,4)+0xF)&0xFFF0)*M2C_FIELD(rmode,u16 *,8)*4;
+((T_lbl_8056EAF0 *)base)->f8=6;
+((T_lbl_8056EAF0 *)base)->fC=fn_80314B80(fn_8039C84C(),fn_8039C854(),((T_lbl_8056EAF0 *)base)->f8,0,0);
+size=((T_lbl_8056EAF0 *)base)->fC;
+size += ((((T_fn_8039AA1C_rmode *)rmode)->f4+0xF)&0xFFF0)*((T_fn_8039AA1C_rmode *)rmode)->f8*4;
 size += arg0[1];
 size += arg0[2];
 size += arg0[3];
@@ -28,11 +54,11 @@ void fn_8039AAF8(void) {
     extern s32 lbl_80570BB0;
     extern s32 lbl_80570BB4;
 
-    M2C_FIELD(lbl_8056E008, s32 *, 0) = M2C_FIELD(lbl_8056EAF0, s32 *, 0);
-    M2C_FIELD(lbl_8056E008, s32 *, 4) = M2C_FIELD(lbl_8056EAF0, s32 *, 4);
-    M2C_FIELD(lbl_8056E008, s32 *, 8) = 0;
+    ((T_lbl_8056E008 *)lbl_8056E008)->f0 = ((T_lbl_8056EAF0 *)lbl_8056EAF0)->f0;
+    ((T_lbl_8056E008 *)lbl_8056E008)->f4 = ((T_lbl_8056EAF0 *)lbl_8056EAF0)->f4;
+    ((T_lbl_8056E008 *)lbl_8056E008)->f8 = 0;
     lbl_80570BB4 = 1;
-    M2C_FIELD(lbl_8056E008, s32 *, 0x10) = 0;
+    ((T_lbl_8056E008 *)lbl_8056E008)->f10 = 0;
     lbl_80570BB0 = (s32) fn_8037CF7C(0x4000, 0);
 }
 
@@ -166,7 +192,7 @@ void *fn_8039ADC0(void) {
 
 s32 fn_8039ADCC(void) {
     extern u8 lbl_8056EAF0[720];
-    return M2C_FIELD(lbl_8056EAF0, s32 *, 0x1C);
+    return ((T_lbl_8056EAF0 *)lbl_8056EAF0)->f1C;
 }
 
 M2C_UNK fn_8039B318(void);

@@ -27,6 +27,20 @@ typedef struct S80388134 { S80388134_MEMBERS } S80388134;
     u8 p0[0xC]; \
     s32 fC;
 typedef struct S803881A8 { S803881A8_MEMBERS } S803881A8;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_80388134_arg1 T_fn_80388134_arg1;
+typedef struct T_fn_80388254_arg1 T_fn_80388254_arg1;
+#define T_fn_80388134_arg1_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8;
+struct T_fn_80388134_arg1 { T_fn_80388134_arg1_MEMBERS };
+#define T_fn_80388254_arg1_MEMBERS \
+    u8 p0[0x10]; \
+    f32 f10; \
+    f32 f14; \
+    f32 f18;
+struct T_fn_80388254_arg1 { T_fn_80388254_arg1_MEMBERS };
 
 s32 fn_80387FCC(S80387FCC *arg0, u8 *arg1) {
     M2C_UNK fn_8039EBF0(M2C_UNK, M2C_UNK);
@@ -98,9 +112,9 @@ void fn_8038810C(f32 *arg0, f32 *arg1) {
 }
 
 void fn_80388134(S80388134 *arg0, const void *arg1) {
-    arg0->f10 = M2C_FIELD(arg1, f32 *, 0x0);
-    arg0->f14 = M2C_FIELD(arg1, f32 *, 0x4);
-    arg0->f18 = M2C_FIELD(arg1, f32 *, 0x8);
+    arg0->f10 = ((T_fn_80388134_arg1 *)arg1)->f0;
+    arg0->f14 = ((T_fn_80388134_arg1 *)arg1)->f4;
+    arg0->f18 = ((T_fn_80388134_arg1 *)arg1)->f8;
 }
 
 void fn_80388150(S80387FCC *arg0, f32 farg0, f32 farg1) {
@@ -174,9 +188,9 @@ void fn_8038822C(f32 *arg0, f32 *arg1) {
 }
 
 void fn_80388254(S80387FCC *arg0, const void *arg1) {
-    arg0->f0 = M2C_FIELD(arg1, f32 *, 0x10);
-    arg0->f4 = M2C_FIELD(arg1, f32 *, 0x14);
-    arg0->f8 = M2C_FIELD(arg1, f32 *, 0x18);
+    arg0->f0 = ((T_fn_80388254_arg1 *)arg1)->f10;
+    arg0->f4 = ((T_fn_80388254_arg1 *)arg1)->f14;
+    arg0->f8 = ((T_fn_80388254_arg1 *)arg1)->f18;
 }
 
 f32 fn_80388270(S80387FCC *arg0) {

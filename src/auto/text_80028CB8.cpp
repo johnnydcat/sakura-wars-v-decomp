@@ -272,9 +272,6 @@ void fn_80029128(s32 *arg0) {
     }
 }
 
-#define U(o) M2C_FIELD(arg0,u32*,o)
-
-#undef U
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;

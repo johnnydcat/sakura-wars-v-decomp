@@ -4,11 +4,30 @@
 /* Obj803F7E18: vtable lbl_803F7E18 (auto/text_800F0BA0.c) */
 #define Obj803F7E18_MEMBERS \
     u8 p0[0x4C]; \
-    void *f4C;
+    struct T_fn_800F0CA8_obj *f4C;
 typedef struct Obj803F7E18 { Obj803F7E18_MEMBERS } Obj803F7E18;
-/* Obj803F7E78: vtable lbl_803F7E78 (auto/text_800F0BA0.c) */
-#define Obj803F7E78_MEMBERS
-typedef struct Obj803F7E78 { u8 unused; } Obj803F7E78;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
+typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
+typedef struct T_lbl_8056FFBC_fBB4 T_lbl_8056FFBC_fBB4;
+typedef struct T_fn_800F0CA8_obj T_fn_800F0CA8_obj;
+#define T_lbl_8056FFBC_MEMBERS \
+    u8 p0[0xBB4]; \
+    struct T_lbl_8056FFBC_fBB4 *fBB4;
+struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
+#define T_lbl_8056FF88_MEMBERS \
+    u8 p0[0x88]; \
+    struct T_lbl_8056FF88 *f88;
+struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
+#define T_lbl_8056FFBC_fBB4_MEMBERS \
+    u8 p0[0x90]; \
+    s32 f90;
+struct T_lbl_8056FFBC_fBB4 { T_lbl_8056FFBC_fBB4_MEMBERS };
+#define T_fn_800F0CA8_obj_MEMBERS \
+    u8 p0[0x90]; \
+    s32 f90; \
+    s32 f94;
+struct T_fn_800F0CA8_obj { T_fn_800F0CA8_obj_MEMBERS };
 
 extern void *lbl_803F7E18[];
 extern void *lbl_803F7E78[];
@@ -134,27 +153,27 @@ void fn_800F0CA8(void *arg0, s32 arg1) {
     extern M2C_UNK lbl_8056FF88;
     extern M2C_UNK lbl_8056FFBC;
 
-    void *other;
-    void *obj;
+    T_lbl_8056FFBC_fBB4 *other;
+    T_fn_800F0CA8_obj *obj;
     s32 type;
-    void *p;
+    T_lbl_8056FF88 *p;
 
     obj = ((Obj803F7E18 *)arg0)->f4C;
-    type = M2C_FIELD(obj, s32 *, 0x94);
+    type = obj->f94;
     if (type == 0x66) {
         if (arg1 != 0x2E) goto out;
     } else if (type == 0x6E) {
         if (arg1 != 0x30) goto out;
     }
     p = (void *) lbl_8056FF88;
-    other = M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4);
+    other = ((T_lbl_8056FFBC *)((void *) lbl_8056FFBC))->fBB4;
     if (p != NULL) {
-        p = M2C_FIELD(p, void **, 0x88);
+        p = p->f88;
     } else {
         p = NULL;
     }
     if (p != NULL) {
-        fn_801AF724(p, M2C_FIELD(obj, s32 *, 0x90), M2C_FIELD(other, s32 *, 0x90), 0, 1,
+        fn_801AF724(p, obj->f90, other->f90, 0, 1,
                     95.0f, 0.0f, 0.0f);
     }
 out:

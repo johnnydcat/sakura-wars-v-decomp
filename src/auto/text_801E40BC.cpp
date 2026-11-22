@@ -20,9 +20,28 @@ typedef struct S801E4214 { S801E4214_MEMBERS } S801E4214;
     s32 f0; \
     s32 f4;
 typedef struct S801E4294 { S801E4294_MEMBERS } S801E4294;
+#include "cls/Obj80438A40.h"
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_801E42BC_arg1 T_fn_801E42BC_arg1;
+typedef struct T_fn_801E42BC_hit T_fn_801E42BC_hit;
+#define T_fn_801E42BC_arg1_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8;
+struct T_fn_801E42BC_arg1 { T_fn_801E42BC_arg1_MEMBERS };
+#define T_fn_801E42BC_hit_MEMBERS \
+    u8 p0[0x4]; \
+    f32 f4; \
+    u8 p8[0x20]; \
+    s32 f28;
+struct T_fn_801E42BC_hit { T_fn_801E42BC_hit_MEMBERS };
 
 M2C_UNK fn_8000D810(void *);
 
+typedef struct V_fn_801E40BC_arg0_f0 {
+    u8 p0[0x90];
+    s32 f90;
+} V_fn_801E40BC_arg0_f0;
 void *fn_801E40BC(S801E40BC *arg0, s32 arg1) {
     void *fn_8000D760(s32);
     void fn_80354900(u64);
@@ -37,7 +56,7 @@ void *fn_801E40BC(S801E40BC *arg0, s32 arg1) {
         obj = fn_8035F4FC(obj, arg1);
     }
     arg0->f0 = obj;
-    while (M2C_FIELD(arg0->f0, s32 *, 0x90) != 0) {
+    while (((V_fn_801E40BC_arg0_f0 *)arg0->f0)->f90 != 0) {
         fn_80354900(*(u32 *) 0x800000F8 / 4 / 1000000);
     }
     obj = fn_8000D760(0x150);
@@ -128,9 +147,9 @@ s32 fn_801E42BC(s32 *arg0, void *arg1) {
     out[1] = 0;
     out[2] = 0;
     out[3] = 0;
-    y = M2C_FIELD(arg1, f32 *, 4);
-    z = M2C_FIELD(arg1, f32 *, 8);
-    x = M2C_FIELD(arg1, f32 *, 0);
+    y = ((T_fn_801E42BC_arg1 *)arg1)->f4;
+    z = ((T_fn_801E42BC_arg1 *)arg1)->f8;
+    x = ((T_fn_801E42BC_arg1 *)arg1)->f0;
     low = y - height;
     height = height + y;
     ray[0] = x;
@@ -143,8 +162,8 @@ s32 fn_801E42BC(s32 *arg0, void *arg1) {
     ray[7] = 1.0f;
     hit = fn_8035F1AC(*arg0, 0, ray, out);
     if (hit != NULL) {
-        M2C_FIELD(arg1, f32 *, 4) = M2C_FIELD(hit, f32 *, 4);
-        return M2C_FIELD(hit, s32 *, 0x28);
+        ((T_fn_801E42BC_arg1 *)arg1)->f4 = ((T_fn_801E42BC_hit *)hit)->f4;
+        return ((T_fn_801E42BC_hit *)hit)->f28;
     }
     return -1;
 }

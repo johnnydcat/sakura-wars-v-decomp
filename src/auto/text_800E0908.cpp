@@ -129,6 +129,10 @@ void *fn_800E09F0(Obj803EDC10 *arg0, s32 arg1) {
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
+typedef struct V_fn_800E0A94_input {
+    u8 p0[0x54];
+    u32 f54;
+} V_fn_800E0A94_input;
 void fn_800E0A94(Obj803EDC10 *arg0) {
     void *fn_8000D760(s32);
     M2C_UNK fn_800E1464(void *, s32);
@@ -144,7 +148,7 @@ void fn_800E0A94(Obj803EDC10 *arg0) {
     u8 buf2[0x20];
     void *h, *p;
  VAtC *resource;
- void *input;
+ Obj803DFCB0 *input;
     u32 w, mask, finalFlags, buttons;
     f32 f, f0, f1;
 
@@ -261,7 +265,7 @@ void fn_800E0A94(Obj803EDC10 *arg0) {
         if(arg0->f38<=1200.0f/arg0->f44-60.0f/arg0->f44) {
           input=arg0->f48;
           mask=0xFF3FFF;
-          buttons=M2C_FIELD(input,u32*,0x54);
+          buttons=((V_fn_800E0A94_input *)input)->f54;
           if(buttons&mask) {
             arg0->f34=0xD;
             arg0->f40=30.0f/arg0->f44;

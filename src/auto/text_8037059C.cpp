@@ -17,6 +17,17 @@ typedef struct S80370814 { S80370814_MEMBERS } S80370814;
 #define Obj80439320_MEMBERS \
     Obj803DF4E0_MEMBERS
 typedef struct Obj80439320 { Obj80439320_MEMBERS } Obj80439320;
+/* pointee structs (pointer analysis, s58) */
+typedef struct Obj80439320_f18 Obj80439320_f18;
+typedef struct T_fn_8037074C_child T_fn_8037074C_child;
+#define Obj80439320_f18_MEMBERS \
+    u8 p0[0x14]; \
+    struct Obj80439320 *f14;
+struct Obj80439320_f18 { Obj80439320_f18_MEMBERS };
+#define T_fn_8037074C_child_MEMBERS \
+    u8 p0[0x3C]; \
+    void *f3C;
+struct T_fn_8037074C_child { T_fn_8037074C_child_MEMBERS };
 
 extern s32 lbl_80570A58;
 extern s32 lbl_80570A5C;
@@ -179,7 +190,7 @@ fn_8036A57C(3,0x73);
 self->flags|=0x40000000;
 return;
 }
-if(fn_803A05B4(self->buffer,(char*)M2C_FIELD(arg0->f28,void**,0x3C)+0x68)) {
+if(fn_803A05B4(self->buffer,(char*)((T_fn_8037074C_child *)arg0->f28)->f3C+0x68)) {
 self->flags|=0x20000000;
 } else {
 fn_8036A57C(3,0x76);
@@ -201,7 +212,7 @@ void fn_80370928(Obj80439320 *arg0) {
         temp_r4 = (void *) lbl_80570A18;
         arg0->f18 = temp_r4;
         if (temp_r4 != NULL) {
-            M2C_FIELD(temp_r4, void **, 0x14) = arg0;
+            ((Obj80439320_f18 *)temp_r4)->f14 = arg0;
         }
         lbl_80570A18 = (s32) arg0;
     }

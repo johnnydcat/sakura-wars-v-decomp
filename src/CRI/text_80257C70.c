@@ -1,10 +1,11 @@
 /* Functions from 0x80257C70 to 0x80257EB0, a part of text_802559F8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/S80243920.h"
 /* structs of this unit (struct conversion, hgen) */
 /* T_S_criProcess8026E334_80257C70_20AC: what S_criProcess8026E334_80257C70.f20AC points to (struct conversion, step 5) */
 #define T_S_criProcess8026E334_80257C70_20AC_MEMBERS \
     void *f0; \
-    void *f4; \
+    struct S80243920 *f4; \
     u8 p8[0x34]; \
     void *f3C; \
     u8 p40[0x4]; \
@@ -31,6 +32,40 @@ typedef struct S_criProcess8026E334_80257C70 { S_criProcess8026E334_80257C70_MEM
     u8 pD00[0xA8]; \
     s32 fDA8;
 typedef struct S80257E4C { S80257E4C_MEMBERS } S80257E4C;
+#include "cls/Obj803D1C28.h"
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_80257C74_q T_fn_80257C74_q;
+#define T_fn_80257C74_q_MEMBERS \
+    u8 p0[0x34]; \
+    void *f34; \
+    s32 f38; \
+    s32 f3C; \
+    s16 f40;
+struct T_fn_80257C74_q { T_fn_80257C74_q_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_80257C74_q_2 T_fn_80257C74_q_2;
+#define T_fn_80257C74_q_2_MEMBERS \
+    u8 p0[0x34]; \
+    void *f34;
+struct T_fn_80257C74_q_2 { T_fn_80257C74_q_2_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_80257C74_q_3 T_fn_80257C74_q_3;
+#define T_fn_80257C74_q_3_MEMBERS \
+    u8 p0[0x34]; \
+    void *f34;
+struct T_fn_80257C74_q_3 { T_fn_80257C74_q_3_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_80257C74_q_4 T_fn_80257C74_q_4;
+#define T_fn_80257C74_q_4_MEMBERS \
+    u8 p0[0x34]; \
+    void *f34;
+struct T_fn_80257C74_q_4 { T_fn_80257C74_q_4_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_80257C74_q_5 T_fn_80257C74_q_5;
+#define T_fn_80257C74_q_5_MEMBERS \
+    u8 p0[0x34]; \
+    void *f34;
+struct T_fn_80257C74_q_5 { T_fn_80257C74_q_5_MEMBERS };
 
 /* Data-cache block instructions with no mwcc intrinsic (dcbi, dcbz_l), as one-instruction inline asm helpers,
    and CRI's locked-cache loops over them: when the saved HID2 has LCE set (bit 0x10000000), invalidate
@@ -56,6 +91,15 @@ void fn_80257C70(void) {
 
 }
 
+typedef struct V_fn_80257C74_p {
+    u8 p0[0xBE8];
+    s32 fBE8;
+    s32 fBEC;
+    u8 pBF0[0x40];
+    s16 fC30;
+    u8 pC32[0xCA];
+    s32 fCFC;
+} V_fn_80257C74_p;
 s32 fn_80257C74(u8 *arg0, s32 arg1, u8 *arg2) {
 typedef struct { u8 d[0x44]; } Blk44;
 typedef struct { u8 d[0x80]; } Blk80;
@@ -69,9 +113,9 @@ u8 *p = arg0;
 s32 a, b;
 u8 *q = arg2;
 if (fn_8025A390(p) != 0) return fn_80257BE8(0, 0xFF030209);
-if (M2C_FIELD(p, s32 *, 0xCFC) == 2) return fn_802609A0(p, arg1, q);
-a = M2C_FIELD(p, s32 *, 0xBE8);
-b = M2C_FIELD(p, s32 *, 0xBEC);
+if (((V_fn_80257C74_p *)p)->fCFC == 2) return fn_802609A0(p, arg1, q);
+a = ((V_fn_80257C74_p *)p)->fBE8;
+b = ((V_fn_80257C74_p *)p)->fBEC;
 *(Blk44 *)(p + 0xBF0) = *(Blk44 *)q;
 fn_8025DEBC(p);
 fn_80256080(p);
@@ -81,9 +125,9 @@ fn_802558C4(p);
 ret = fn_8026B0B4(p, arg1);
 fn_8025DFEC(p);
 *M2C_FIELD(q, Blk80 **, 0x34) = *(Blk80 *)(p + 0xB5C);
-M2C_FIELD(q, s32 *, 0x38) = M2C_FIELD(p, s32 *, 0xBE8) - a;
-M2C_FIELD(q, s32 *, 0x3C) = M2C_FIELD(p, s32 *, 0xBEC) - b;
-M2C_FIELD(q, s16 *, 0x40) = M2C_FIELD(p, s16 *, 0xC30);
+((T_fn_80257C74_q *)q)->f38 = ((V_fn_80257C74_p *)p)->fBE8 - a;
+((T_fn_80257C74_q *)q)->f3C = ((V_fn_80257C74_p *)p)->fBEC - b;
+((T_fn_80257C74_q *)q)->f40 = ((V_fn_80257C74_p *)p)->fC30;
 return ret;
 }
 
@@ -176,11 +220,11 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
         T_S_criProcess8026E334_80257C70_20AC *vt2 = ((S_criProcess8026E334_80257C70 *)arg0)->f20AC;
         fn_8027089C((void *)arg0, ((S_criProcess8026E334_80257C70 *)arg0)->f20B4, &info);
         fn_80270A2C((void *)info, &lo, &hi);
-        ((S_criProcess8026E334_80257C70 *)arg0)->f9C8 = fn_80270B2C(M2C_FIELD(arg0, s32 *, 0x9C8), M2C_FIELD(arg0, u32 *, 0x9CC), lo);
-        ((S_criProcess8026E334_80257C70 *)arg0)->f9D0 = fn_80270B2C(M2C_FIELD(arg0, s32 *, 0x9D0), M2C_FIELD(arg0, u32 *, 0x9D4), hi);
+        ((S_criProcess8026E334_80257C70 *)arg0)->f9C8 = fn_80270B2C(((Obj803D1C28 *)arg0)->f9C8, ((Obj803D1C28 *)arg0)->f9CC, lo);
+        ((S_criProcess8026E334_80257C70 *)arg0)->f9D0 = fn_80270B2C(((Obj803D1C28 *)arg0)->f9D0, ((Obj803D1C28 *)arg0)->f9D4, hi);
         fn_80270A2C(vt2->f4, &lo, &hi);
-        ((S_criProcess8026E334_80257C70 *)arg0)->f9E0 = fn_80270B2C(M2C_FIELD(arg0, s32 *, 0x9E0), M2C_FIELD(arg0, u32 *, 0x9E4), lo);
-        ((S_criProcess8026E334_80257C70 *)arg0)->f9E8 = fn_80270B2C(M2C_FIELD(arg0, s32 *, 0x9E8), M2C_FIELD(arg0, u32 *, 0x9EC), hi);
+        ((S_criProcess8026E334_80257C70 *)arg0)->f9E0 = fn_80270B2C(((Obj803D1C28 *)arg0)->f9E0, ((Obj803D1C28 *)arg0)->f9E4, lo);
+        ((S_criProcess8026E334_80257C70 *)arg0)->f9E8 = fn_80270B2C(((Obj803D1C28 *)arg0)->f9E8, ((Obj803D1C28 *)arg0)->f9EC, hi);
     }
     return result.value;
 }

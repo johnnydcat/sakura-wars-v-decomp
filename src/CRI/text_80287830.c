@@ -11,7 +11,7 @@
     s64 f9E0; \
     s64 f9E8; \
     u8 p9F0[0x16BC]; \
-    void *f20AC; \
+    struct Obj803D1C28_f20AC *f20AC; \
     u8 p20B0[0x4]; \
     s32 f20B4;
 typedef struct S_criProcess8026E334_80287830 { S_criProcess8026E334_80287830_MEMBERS } S_criProcess8026E334_80287830;
@@ -75,12 +75,16 @@ s32 fn_8027E748(s32, s32);
 
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 
+typedef struct V_ReleaseSlot_8026FE60_obj {
+    u8 p0[0xC];
+    void (*fC)(void *);
+} V_ReleaseSlot_8026FE60_obj;
 static void ReleaseSlot_8026FE60(s32 type, void **slot) {
 void *obj;
 if(type==5) {
 obj=*slot;
 if(obj) {
-M2C_FIELD(*(void **)obj,void (**)(void *),0xC)(obj);
+((V_ReleaseSlot_8026FE60_obj *)*(void **)obj)->fC(obj);
 *slot=0;
 }
 }
@@ -103,6 +107,10 @@ void fn_8024BC5C(void);
 
 void fn_8024BC70(void);
 
+typedef struct V_criProcess8026E334_vt {
+    u8 p0[0x3C];
+    void (*f3C)(void *, s32, s32, s32 *);
+} V_criProcess8026E334_vt;
 static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
     s32 fn_8027E748(s32, s32);
     s32 fn_80270350(s32, s32, s32);
@@ -139,7 +147,7 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
         return result.value;
     }
     *ofs = b;
-    M2C_FIELD(vt, void (**)(void *, s32, s32, s32 *), 0x3C)((void *)arg0, a, b, &len);
+    ((V_criProcess8026E334_vt *)vt)->f3C((void *)arg0, a, b, &len);
     r = fn_802704A8((s32)arg0, ((S_criProcess8026E334_80287830 *)arg0)->f20B4, len);
     result.value = 0;
     if (r != 0) {
@@ -152,11 +160,11 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
         void *vt2 = ((S_criProcess8026E334_80287830 *)arg0)->f20AC;
         fn_8027089C((void *)arg0, ((S_criProcess8026E334_80287830 *)arg0)->f20B4, &info);
         fn_80270A2C((void *)info, &lo, &hi);
-        ((S_criProcess8026E334_80287830 *)arg0)->f9C8 = fn_80270B2C(M2C_FIELD(arg0, s32 *, 0x9C8), M2C_FIELD(arg0, u32 *, 0x9CC), lo);
-        ((S_criProcess8026E334_80287830 *)arg0)->f9D0 = fn_80270B2C(M2C_FIELD(arg0, s32 *, 0x9D0), M2C_FIELD(arg0, u32 *, 0x9D4), hi);
+        ((S_criProcess8026E334_80287830 *)arg0)->f9C8 = fn_80270B2C(((Obj803D1C28 *)arg0)->f9C8, ((Obj803D1C28 *)arg0)->f9CC, lo);
+        ((S_criProcess8026E334_80287830 *)arg0)->f9D0 = fn_80270B2C(((Obj803D1C28 *)arg0)->f9D0, ((Obj803D1C28 *)arg0)->f9D4, hi);
         fn_80270A2C(((Obj803D1C28_f20AC *)vt2)->f4, &lo, &hi);
-        ((S_criProcess8026E334_80287830 *)arg0)->f9E0 = fn_80270B2C(M2C_FIELD(arg0, s32 *, 0x9E0), M2C_FIELD(arg0, u32 *, 0x9E4), lo);
-        ((S_criProcess8026E334_80287830 *)arg0)->f9E8 = fn_80270B2C(M2C_FIELD(arg0, s32 *, 0x9E8), M2C_FIELD(arg0, u32 *, 0x9EC), hi);
+        ((S_criProcess8026E334_80287830 *)arg0)->f9E0 = fn_80270B2C(((Obj803D1C28 *)arg0)->f9E0, ((Obj803D1C28 *)arg0)->f9E4, lo);
+        ((S_criProcess8026E334_80287830 *)arg0)->f9E8 = fn_80270B2C(((Obj803D1C28 *)arg0)->f9E8, ((Obj803D1C28 *)arg0)->f9EC, hi);
     }
     return result.value;
 }
@@ -308,12 +316,16 @@ static inline s32 CheckSize_80287920(s32 size) {
     return size >= 0x301F;
 }
 
+typedef struct V_Error2_80287920_lbl_8048A048 {
+    u8 p0[0x8];
+    s32 (*f8)(s32, const char *);
+} V_Error2_80287920_lbl_8048A048;
 static inline s32 Error2_80287920(s32 arg0, s32 arg1, const char *msg) {
     extern u8 lbl_8048A048[1320];
     s32 (*func)(s32, const char *);
     s32 ret;
 
-    func = M2C_FIELD(lbl_8048A048, s32 (**)(s32, const char *), 8);
+    func = ((V_Error2_80287920_lbl_8048A048 *)lbl_8048A048)->f8;
     ret = ((T_lbl_8048A048 *)lbl_8048A048)->fC;
     ((T_lbl_8048A048 *)lbl_8048A048)->f10++;
     if (func != NULL) {
@@ -424,12 +436,16 @@ void fn_80287BC4(s32 *arg0) {
     }
 }
 
+typedef struct V_fn_80287C20_lbl_8048A048 {
+    u8 p0[0x8];
+    s32 (*f8)(s32, s32);
+} V_fn_80287C20_lbl_8048A048;
 s32 fn_80287C20(s32 arg0, s32 arg1, s32 arg2) {
     extern u8 lbl_8048A048[1320];
     s32 (*func)(s32, s32);
     s32 ret;
 
-    func = M2C_FIELD(lbl_8048A048, s32 (**)(s32, s32), 8);
+    func = ((V_fn_80287C20_lbl_8048A048 *)lbl_8048A048)->f8;
     ret = ((T_lbl_8048A048 *)lbl_8048A048)->fC;
     ((T_lbl_8048A048 *)lbl_8048A048)->f10++;
     if (func != NULL) {

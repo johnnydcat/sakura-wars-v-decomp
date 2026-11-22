@@ -2,6 +2,7 @@
 #include "common.h"
 #include "cls/Obj80401408.h"
 #include "cls/S80362BB0.h"
+#include "cls/Obj803E50C8.h"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -28,6 +29,31 @@ typedef struct S_SelValue8013AC4C_8014796C { S_SelValue8013AC4C_8014796C_MEMBERS
     u8 p0[0x34]; \
     struct Obj803E50A0 *f34;
 typedef struct S80147AE4 { S80147AE4_MEMBERS } S80147AE4;
+/* pointee structs (pointer analysis, s58) */
+typedef struct S_SelValue8013AC4C_8014796C_f21C_f18 S_SelValue8013AC4C_8014796C_f21C_f18;
+typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
+typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
+typedef struct T_SelValue8013AC4C_entry T_SelValue8013AC4C_entry;
+#define S_SelValue8013AC4C_8014796C_f21C_f18_MEMBERS \
+    u8 p0[0x8]; \
+    u32 f8;
+struct S_SelValue8013AC4C_8014796C_f21C_f18 { S_SelValue8013AC4C_8014796C_f21C_f18_MEMBERS };
+#define T_lbl_8056FFC8_MEMBERS \
+    u8 p0[0x50]; \
+    f32 f50; \
+    u8 p54[0x8]; \
+    struct T_lbl_8056FFC8_f5C *f5C;
+struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
+#define T_lbl_8056FFC8_f5C_MEMBERS \
+    u8 p0[0x18]; \
+    u32 f18;
+struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
+#define T_SelValue8013AC4C_entry_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4; \
+    u8 p8[0x1]; \
+    u8 f9;
+struct T_SelValue8013AC4C_entry { T_SelValue8013AC4C_entry_MEMBERS };
 
 extern void *lbl_80401408[];
 
@@ -70,15 +96,15 @@ static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8014796C *owner, s32 id, s
     if (owner->f21C == NULL) return 0;
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
-    if (index >= M2C_FIELD(table->f18, u32 *, 8)) entry = NULL;
+    if (index >= ((S_SelValue8013AC4C_8014796C_f21C_f18 *)table->f18)->f8) entry = NULL;
     else entry = (u8 *)table->f1C + index * 12;
     if (entry == NULL) return 0;
     if (variant != 0) {
-        if (M2C_FIELD(entry, u8 *, 9) <= 1) return 0;
-        return M2C_FIELD(entry, s32 *, 4) + 12;
+        if (((T_SelValue8013AC4C_entry *)entry)->f9 <= 1) return 0;
+        return ((T_SelValue8013AC4C_entry *)entry)->f4 + 12;
     }
-    if (M2C_FIELD(entry, u8 *, 9) == 0) return 0;
-    return M2C_FIELD(entry, s32 *, 4);
+    if (((T_SelValue8013AC4C_entry *)entry)->f9 == 0) return 0;
+    return ((T_SelValue8013AC4C_entry *)entry)->f4;
 }
 
 void *fn_8014796C(Obj80401408 *arg0) {
@@ -143,6 +169,10 @@ s32 fn_80147AE4(S80147AE4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 0;
 }
 
+typedef struct V_fn_80147B04_arg0 {
+    u8 p0[0x3C];
+    M2C_UNK (*f3C)(void *);
+} V_fn_80147B04_arg0;
 void fn_80147B04(Obj80401408 *arg0) {
     M2C_UNK fn_8001AE30(s32);
     s32 fn_8001B544(s32);
@@ -153,10 +183,10 @@ void fn_80147B04(Obj80401408 *arg0) {
         if ((s32)arg0->f4 & 1) {
             fn_8001AE30(arg0->f34);
         }
-        temp_r12 = M2C_FIELD(arg0, M2C_UNK (**)(void *), 0x3C);
+        temp_r12 = ((V_fn_80147B04_arg0 *)arg0)->f3C;
         if (temp_r12 != NULL) {
             temp_r12(arg0);
-            M2C_FIELD(arg0, M2C_UNK (**)(void *), 0x3C) = (long (*)(void *))NULL;
+            ((V_fn_80147B04_arg0 *)arg0)->f3C = (long (*)(void *))NULL;
         }
     }
 }
@@ -184,8 +214,8 @@ if (current!=old) {
 fn_80362BB0(mgr);
 ((S80362BB0_f120 *)mgr->f120)->f42 = (u64)current&0xFFFFULL;
 }
-if ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void **,0x5C),u32 *,0x18)&0xED00000)==0xED00000) dt=0.0f;
-else dt=M2C_FIELD(lbl_8056FFC8,f32 *,0x50);
+if ((((T_lbl_8056FFC8 *)lbl_8056FFC8)->f5C->f18&0xED00000)==0xED00000) dt=0.0f;
+else dt=((T_lbl_8056FFC8 *)lbl_8056FFC8)->f50;
 fn_8001A7F8(arg0->f34,arg0->f40*dt);
 if (arg0->f48!=old) {
 fn_80362BB0(mgr);
@@ -243,10 +273,10 @@ void fn_80147DA0(Obj80401408 *arg0) {
 
     if (!((s32)arg0->f4 & 0x40000000)) {
         if (arg0->f38 > 0.0f) {
-            if ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000) {
+            if ((((T_lbl_8056FFC8 *)lbl_8056FFC8)->f5C->f18 & 0x0ED00000) == 0x0ED00000) {
                 step = 0.0f;
             } else {
-                step = M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
+                step = ((T_lbl_8056FFC8 *)lbl_8056FFC8)->f50;
             }
             arg0->f38 -= step;
         } else {

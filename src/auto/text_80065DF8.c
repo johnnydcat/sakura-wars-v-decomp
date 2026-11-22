@@ -1,5 +1,14 @@
 /* Functions from 0x80065DF8 to 0x80065FB4, a part of text_80064BD8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj803DFE00.h"
+/* S80065DF8_item: pointer type inferred from use (tinf): fn_80065DF8:item */
+#define S80065DF8_item_MEMBERS \
+    s8 f0; \
+    s8 f1; \
+    s8 f2; \
+    s8 f3;
+typedef struct S80065DF8_item { S80065DF8_item_MEMBERS } S80065DF8_item;
+/* structs of this unit (struct conversion, hgen) */
 
 extern const char lbl_803B7D90[];
 
@@ -31,7 +40,7 @@ void fn_80065DF8(s32 arg0, s32 arg1, s32 arg2) {
  for(item=fn_8037D4B4(arg0,0);item;item=fn_8037D1A4(item,0)) {
  size=fn_8037D184(item,0);
  fn_8000ECA8(lbl_803B7D90+0x26,fn_8037D194(item,0),item,size,
- M2C_FIELD(item,s8*,0),M2C_FIELD(item,s8*,1),M2C_FIELD(item,s8*,2),M2C_FIELD(item,s8*,3));
+ ((S80065DF8_item *)item)->f0,((S80065DF8_item *)item)->f1,((S80065DF8_item *)item)->f2,((S80065DF8_item *)item)->f3);
  }
  fn_8000ECA8(lbl_803B7D90+0x56);
  }

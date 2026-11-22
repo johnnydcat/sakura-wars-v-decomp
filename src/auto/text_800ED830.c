@@ -1,5 +1,18 @@
 /* Functions from 0x800ED830 to 0x800EE378, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_800EE1B8_arg2 T_fn_800EE1B8_arg2;
+typedef struct T_fn_800EE2A0_arg2 T_fn_800EE2A0_arg2;
+#define T_fn_800EE1B8_arg2_MEMBERS \
+    u32 f0; \
+    u32 f4;
+struct T_fn_800EE1B8_arg2 { T_fn_800EE1B8_arg2_MEMBERS };
+#define T_fn_800EE2A0_arg2_MEMBERS \
+    u8 p0[0x4]; \
+    u32 f4; \
+    u32 f8;
+struct T_fn_800EE2A0_arg2 { T_fn_800EE2A0_arg2_MEMBERS };
 extern u8 *lbl_803F77F0[];
 extern const u32 lbl_803BBD18[];
 extern const u32 lbl_803BBD24[];
@@ -143,7 +156,7 @@ s32 arg0;
     return lbl_803BC040[arg0];
 }
 
-void fn_800EE1B8(u8 *arg0, u32 arg1, void *arg2) {
+void fn_800EE1B8(u8 *arg0, u32 arg1, T_fn_800EE1B8_arg2 *arg2) {
     u32 i;
     u32 bit;
     u32 base;
@@ -155,8 +168,8 @@ void fn_800EE1B8(u8 *arg0, u32 arg1, void *arg2) {
     if (arg1 < 1) {
         return;
     }
-    exp = M2C_FIELD(arg2, u32 *, 0);
-    mod = M2C_FIELD(arg2, u32 *, 4);
+    exp = arg2->f0;
+    mod = arg2->f4;
     for (i = 0; i < arg1; i++) {
         v = arg0[i] + 1;
         result = 1;
@@ -176,9 +189,9 @@ void fn_800EE1B8(u8 *arg0, u32 arg1, void *arg2) {
         }
     }
 }
-void fn_800EE2A0(u8 *arg0, u32 arg1, void *arg2);
-void fn_800EE2A0(u8 *arg0, u32 arg1, void *arg2);
-void fn_800EE2A0(u8 *arg0, u32 arg1, void *arg2) {
+void fn_800EE2A0(u8 *arg0, u32 arg1, T_fn_800EE2A0_arg2 *arg2);
+void fn_800EE2A0(u8 *arg0, u32 arg1, T_fn_800EE2A0_arg2 *arg2);
+void fn_800EE2A0(u8 *arg0, u32 arg1, T_fn_800EE2A0_arg2 *arg2) {
     u32 i;
     u32 bit;
     u32 base;
@@ -190,8 +203,8 @@ void fn_800EE2A0(u8 *arg0, u32 arg1, void *arg2) {
     if (arg1 < 1) {
         return;
     }
-    exp = M2C_FIELD(arg2, u32 *, 8);
-    mod = M2C_FIELD(arg2, u32 *, 4);
+    exp = arg2->f8;
+    mod = arg2->f4;
     for (i = 0; i < arg1; i++, arg0++) {
         result = 1;
         if (exp & 1) {

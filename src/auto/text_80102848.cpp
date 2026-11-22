@@ -23,6 +23,17 @@ typedef struct Obj803FA5A8_f4C { Obj803FA5A8_f4C_MEMBERS } Obj803FA5A8_f4C;
     u8 p0[0x90]; \
     s32 f90;
 typedef struct S80102964_obj { S80102964_obj_MEMBERS } S80102964_obj;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
+typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
+#define T_lbl_8056FF88_MEMBERS \
+    u8 p0[0x88]; \
+    void *f88;
+struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
+#define T_lbl_8056FFBC_MEMBERS \
+    u8 p0[0xBB0]; \
+    u32 fBB0;
+struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 
 extern void *lbl_803FA5A8[];
 extern void *lbl_803FA608[];
@@ -154,8 +165,8 @@ void fn_80102964(Obj803FA5A8 *arg0, s32 arg1) {
     u32 n;
     void **objs;
 
-    owner = lbl_8056FF88 != 0 ? M2C_FIELD(lbl_8056FF88, void **, 0x88) : NULL;
-    n = M2C_FIELD(lbl_8056FFBC, u32 *, 0xBB0);
+    owner = lbl_8056FF88 != 0 ? ((T_lbl_8056FF88 *)lbl_8056FF88)->f88 : NULL;
+    n = ((T_lbl_8056FFBC *)lbl_8056FFBC)->fBB0;
     objs = (void **)(lbl_8056FFBC + 0xBB4);
     switch (arg1) {
     case 0x2C:

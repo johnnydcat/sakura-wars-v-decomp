@@ -2,6 +2,13 @@
 #include "common.h"
 #include "cls/Obj803E5180.h"
 #include "cpp/Obj803E5180.hpp"
+/* structs of this unit (struct conversion, hgen) */
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_80059E68_p T_fn_80059E68_p;
+#define T_fn_80059E68_p_MEMBERS \
+    u8 p0[0x30]; \
+    f32 f30;
+struct T_fn_80059E68_p { T_fn_80059E68_p_MEMBERS };
 
 extern "C" {
 extern void *lbl_803E6BF8[16];
@@ -39,9 +46,6 @@ void fn_80022D80(void);
 
 void fn_800233A8(void *arg0, f32 farg0);
 
-#define U(o) M2C_FIELD(arg0,u32*,o)
-
-#undef U
 
 M2C_UNK fn_80059D2C(Obj803E6BF8 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
 
@@ -97,8 +101,8 @@ void fn_80059E68(s32 arg0, u32 arg1, f32 farg0) {
 
     if (arg1 < 1U) {
         p = arg0 + (arg1 * 4);
-        f = (f32) M2C_FIELD(p, f32 *, 0x30);
-        M2C_FIELD(p, f32 *, 0x30) = (f32) (f + farg0);
+        f = (f32) ((T_fn_80059E68_p *)p)->f30;
+        ((T_fn_80059E68_p *)p)->f30 = (f32) (f + farg0);
     }
 }
 

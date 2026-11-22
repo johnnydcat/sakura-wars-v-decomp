@@ -15,22 +15,24 @@ typedef struct T80376020_temp_r3 { T80376020_temp_r3_MEMBERS } T80376020_temp_r3
 #define T80376098_var_r5_MEMBERS \
     void *f0; \
     void *f4; \
-    void *f8;
+    struct T80376098_var_r5 *f8;
 typedef struct T80376098_var_r5 { T80376098_var_r5_MEMBERS } T80376098_var_r5;
-/* S80375FD8: first parameter of fn_80375FD8 */
+/* S80375FD8: first parameter of fn_80375FD8; merged: S80376098 */
 #define S80375FD8_MEMBERS \
     u8 p0[0x18]; \
     T80376098_var_r5 *f18;
 typedef struct S80375FD8 { S80375FD8_MEMBERS } S80375FD8;
-/* S80376098: first parameter of fn_80376098 */
-#define S80376098_MEMBERS \
-    u8 p0[0x18]; \
-    T80376098_var_r5 *f18;
-typedef struct S80376098 { S80376098_MEMBERS } S80376098;
 /* Obj804393E8: vtable lbl_804393E8 (auto/text_80375B94.c); ctor/dtor fn_80375F08, fn_80375F40; alloc size 0x1C; base Obj803DF4E0 */
 #define Obj804393E8_MEMBERS \
     Obj803DF4E0_MEMBERS
 typedef struct Obj804393E8 { Obj804393E8_MEMBERS } Obj804393E8;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_80510650 T_lbl_80510650;
+#define T_lbl_80510650_MEMBERS \
+    u8 p0[0xC]; \
+    s32 fC; \
+    s32 f10;
+struct T_lbl_80510650 { T_lbl_80510650_MEMBERS };
 
 M2C_UNK fn_80379EB8(void *, ...);
 
@@ -130,11 +132,11 @@ void fn_80375DD0(void) {
         if (lbl_8056FAC0 != 0) {
             fn_80249608();
         }
-        if (M2C_FIELD(lbl_80510650, s32 *, 0xC) != 0) {
+        if (((T_lbl_80510650 *)lbl_80510650)->fC != 0) {
             fn_80229AB8();
             fn_8028B574();
             if (lbl_80570A5C == 0) {
-                fn_8037D0E8(M2C_FIELD(lbl_80510650, s32 *, 0xC), 0);
+                fn_8037D0E8(((T_lbl_80510650 *)lbl_80510650)->fC, 0);
             }
         }
         lbl_80570A58 = 0;
@@ -152,7 +154,7 @@ void fn_80375E78(void) {
 }
 
 s32 fn_80375EA0(void) {
-    return M2C_FIELD(lbl_80510650, s32 *, 0x10);
+    return ((T_lbl_80510650 *)lbl_80510650)->f10;
 }
 
 void fn_80375EB0(void) {
@@ -210,7 +212,7 @@ void *fn_80375F40(Obj804393E8 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->f10 = lbl_804393E8;
         while ((p = arg0->f18) != NULL) {
-            arg0->f18 = M2C_FIELD(p, void **, 8);
+            arg0->f18 = ((T80376020_temp_r3 *)p)->f8;
             fn_8000D810(p);
         }
         if (arg0 != NULL) {
@@ -260,7 +262,7 @@ s32 fn_80376020(Obj804393E8 *arg0, s32 arg1) {
     return var_r3;
 }
 
-void fn_80376098(S80376098 *arg0, void *arg1) {
+void fn_80376098(S80375FD8 *arg0, void *arg1) {
     M2C_UNK fn_8000D810(void *);
     T80376098_var_r5 *var_r5;
     T80376098_var_r5 *var_r6;

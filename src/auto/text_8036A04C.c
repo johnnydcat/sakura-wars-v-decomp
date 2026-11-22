@@ -20,6 +20,13 @@ typedef struct S8036A3C8 { S8036A3C8_MEMBERS } S8036A3C8;
 #define Obj80438C60_MEMBERS \
     Obj803DF4E0_MEMBERS
 typedef struct Obj80438C60 { Obj80438C60_MEMBERS } Obj80438C60;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_8036A57C_p T_fn_8036A57C_p;
+#define T_fn_8036A57C_p_MEMBERS \
+    s32 f0; \
+    u8 p4[0x4]; \
+    struct T_fn_8036A57C_p *f8;
+struct T_fn_8036A57C_p { T_fn_8036A57C_p_MEMBERS };
 
 const char lbl_803D8F58[35] = "Graphics System Heap is not ready.";
 const char lbl_803D8F7C[29] = "Object manager is not ready.";
@@ -383,6 +390,10 @@ void fn_8036A16C(void) {
 
 void fn_8036A170(Obj80438C40 *arg0);
 
+typedef struct V_fn_8036A170_arg0 {
+    u8 p0[0x44];
+    f32 f44;
+} V_fn_8036A170_arg0;
 void fn_8036A170(Obj80438C40 *arg0) {
     M2C_UNK fn_803882CC(void *);
     extern const f32 lbl_805756E8;
@@ -390,7 +401,7 @@ void fn_8036A170(Obj80438C40 *arg0) {
     arg0->f0 = 0x544D4C48;
     fn_803882CC((u8 *) arg0 + 0x3C);
     arg0->f4 &= ~0x20000000;
-    M2C_FIELD(arg0, f32 *, 0x44) = lbl_805756E8;
+    ((V_fn_8036A170_arg0 *)arg0)->f44 = lbl_805756E8;
 }
 
 void fn_8036A1C0(S8036A1C0 *arg0, f32 farg0) {
@@ -526,10 +537,10 @@ void fn_8036A4F0(void) {
 
 M2C_UNK fn_8036A57C(s32 arg0, s32 arg1) {
     extern s32 lbl_8050D200[32];
-    void *p;
+    T_fn_8036A57C_p *p;
 
-    for (p = (void *) lbl_8050D200[arg1 % 32]; p != NULL; p = M2C_FIELD(p, void **, 8)) {
-        if (M2C_FIELD(p, s32 *, 0) == arg1) {
+    for (p = (void *) lbl_8050D200[arg1 % 32]; p != NULL; p = p->f8) {
+        if (p->f0 == arg1) {
             break;
         }
     }

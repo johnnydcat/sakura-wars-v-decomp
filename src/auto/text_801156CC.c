@@ -10,8 +10,33 @@
     u8 p0[0x4]; \
     u32 f4; \
     u8 p8[0x4C4]; \
-    void *f4CC;
+    struct Obj803FC8AC_f4CC *f4CC;
 typedef struct Obj803FC8AC { Obj803FC8AC_MEMBERS } Obj803FC8AC;
+/* pointee structs (pointer analysis, s58) */
+typedef struct Obj803FC8AC_f4CC Obj803FC8AC_f4CC;
+typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
+typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
+typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
+#define Obj803FC8AC_f4CC_MEMBERS \
+    u8 p0[0x84]; \
+    s16 f84;
+struct Obj803FC8AC_f4CC { Obj803FC8AC_f4CC_MEMBERS };
+#define T_lbl_8056FFC8_MEMBERS \
+    u8 p0[0x50]; \
+    f32 f50; \
+    u8 p54[0x8]; \
+    struct T_lbl_8056FFC8_f5C *f5C;
+struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
+#define T_lbl_8056FF68_MEMBERS \
+    u8 p0[0x244]; \
+    s32 f244; \
+    s32 f248; \
+    s32 f24C;
+struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
+#define T_lbl_8056FFC8_f5C_MEMBERS \
+    u8 p0[0x18]; \
+    u32 f18;
+struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
 extern const f32 lbl_80572838;
 extern const f32 lbl_8057283C;
 extern const f32 lbl_80572840;
@@ -100,13 +125,13 @@ s32 fn_80115718(Obj803FC8AC *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 void fn_801157AC(Obj803FC8AC *arg0, s32 arg1) {
     M2C_UNK fn_801BC2B8();
-    void *temp_r3;
+    Obj803FC8AC_f4CC *temp_r3;
 
     fn_801BC2B8();
     if (arg1 == 9) {
         temp_r3 = arg0->f4CC;
         if (temp_r3 != NULL) {
-            M2C_FIELD(temp_r3, s16 *, 0x84) = 0x32;
+            temp_r3->f84 = 0x32;
             arg0->f4CC = NULL;
         }
     }
@@ -161,8 +186,8 @@ fn_8039E270((u8*)effect+0x114,matrix);
 effect->fE8|=2;
 arg0->f78=1;
 }
-if((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void **,0x5C),u32*,0x18)&0x0ED00000)==0x0ED00000) delta=lbl_80572838;
-else delta=M2C_FIELD(lbl_8056FFC8,f32*,0x50);
+if((((T_lbl_8056FFC8 *)lbl_8056FFC8)->f5C->f18&0x0ED00000)==0x0ED00000) delta=lbl_80572838;
+else delta=((T_lbl_8056FFC8 *)lbl_8056FFC8)->f50;
 arg0->f74+=delta;
 if(arg0->f7C==0 && arg0->f74>lbl_8057283C) {
 model=((Obj80406808 *)arg0->f4C)->f46C;
@@ -191,12 +216,12 @@ chosen=row[((Obj80406808 *)arg0->f4C)->f94-0xFA6];
 created=fn_8019F2E8(lbl_8056FFBC+0x64,chosen,0);
 if(created) {
 if(chosen>=0xFAE && chosen<=0xFB0) {
-if(lbl_8056FF6C==0) M2C_FIELD(lbl_8056FF68,s32*,0x24C)=1;
+if(lbl_8056FF6C==0) ((T_lbl_8056FF68 *)lbl_8056FF68)->f24C=1;
 ((Obj80406808 *)arg0->f4C)->f4CC = created;
 } else if(chosen>=0xFB1 && chosen<=0xFB4) {
-if(lbl_8056FF6C==0) M2C_FIELD(lbl_8056FF68,s32*,0x248)=1;
+if(lbl_8056FF6C==0) ((T_lbl_8056FF68 *)lbl_8056FF68)->f248=1;
 ((Obj80406808 *)arg0->f4C)->f4CC = created;
-} else if(lbl_8056FF6C==0) M2C_FIELD(lbl_8056FF68,s32*,0x244)=1;
+} else if(lbl_8056FF6C==0) ((T_lbl_8056FF68 *)lbl_8056FF68)->f244=1;
 }
 arg0->f7C=1;
 }

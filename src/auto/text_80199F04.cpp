@@ -11,23 +11,6 @@ typedef const void *Arg801A64EC;
 #include "cls/Obj80406808.h"
 #include "cls/Obj80406E20.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S_Actor_SetPosFrom_80199F04: first parameter of Actor_SetPosFrom; merged with 1 other struct of this unit with a compatible layout (s52) */
-#define S_Actor_SetPosFrom_80199F04_MEMBERS \
-    u8 p0[0xA4]; \
-    u32 fA4; \
-    u8 pA8[0x8]; \
-    u32 fB0; \
-    u8 pB4[0x8]; \
-    f32 fBC; \
-    f32 fC0; \
-    f32 fC4; \
-    f32 fC8; \
-    u8 pCC[0x20]; \
-    s32 fEC; \
-    s32 fF0; \
-    s32 fF4; \
-    s32 fF8;
-typedef struct S_Actor_SetPosFrom_80199F04 { S_Actor_SetPosFrom_80199F04_MEMBERS } S_Actor_SetPosFrom_80199F04;
 /* S_fn_80197728_80199F04: first parameter of fn_80197728 */
 #define S_fn_80197728_80199F04_MEMBERS \
     u8 p0[0x4C]; \
@@ -35,6 +18,23 @@ typedef struct S_Actor_SetPosFrom_80199F04 { S_Actor_SetPosFrom_80199F04_MEMBERS
     u8 p50[0x10]; \
     s32 f60;
 typedef struct S_fn_80197728_80199F04 { S_fn_80197728_80199F04_MEMBERS } S_fn_80197728_80199F04;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
+typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
+#define T_lbl_8056FF88_MEMBERS \
+    u8 p0[0x9C]; \
+    void *f9C;
+struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
+#define T_lbl_8056FFBC_MEMBERS \
+    u8 p0[0x50]; \
+    void *f50;
+struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_8056FFBC_2 T_lbl_8056FFBC_2;
+#define T_lbl_8056FFBC_2_MEMBERS \
+    u8 p0[0x50]; \
+    u8 *f50;
+struct T_lbl_8056FFBC_2 { T_lbl_8056FFBC_2_MEMBERS };
 
 M2C_UNK fn_801B1148(s32, s32, s32, s32);
 
@@ -95,6 +95,10 @@ M2C_UNK fn_801A64EC(Arg801A64EC, s32);
 
 s32 fn_801C11E8(void *);
 void fn_801B6AC4(void *);
+typedef struct V_fn_80199F04_lbl_8056FFBC__f50_index_16 {
+    u8 p0[0x220];
+    s16 f220;
+} V_fn_80199F04_lbl_8056FFBC__f50_index_16;
 void *fn_80199F04(Obj80405D80 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     
     extern void *lbl_8056FF88;
@@ -119,7 +123,7 @@ void *fn_80199F04(Obj80405D80 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     p = arg0->f4C;
     ((Obj80406808 *)p)->fA4 |= 2;
     fn_801C02F0(arg0->f4C, 5);
-    p = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
+    p = ((T_lbl_8056FFBC *)lbl_8056FFBC)->f50;
     if (p == NULL) {
         value = 0;
     } else {
@@ -129,12 +133,12 @@ void *fn_80199F04(Obj80405D80 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     ((Obj80406808 *)p)->fA0 += value;
     index = fn_801C0B18(arg0->f4C);
     fn_801BFED8(arg0->f4C,
-                M2C_FIELD(M2C_FIELD(lbl_8056FFBC, u8 **, 0x50) + index * 16, s16 *, 0x220));
+                ((V_fn_80199F04_lbl_8056FFBC__f50_index_16 *)(((T_lbl_8056FFBC_2 *)lbl_8056FFBC)->f50 + index * 16))->f220);
     p = arg0->f4C;
     ((Obj80406808 *)p)->fA4 |= 2;
     if (!(arg0->f48 & 0x11)) {
         if (lbl_8056FF88 != NULL) {
-            p = M2C_FIELD(lbl_8056FF88, void **, 0x9C);
+            p = ((T_lbl_8056FF88 *)lbl_8056FF88)->f9C;
         } else {
             p = NULL;
         }

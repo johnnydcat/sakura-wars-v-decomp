@@ -1,5 +1,6 @@
 /* Functions from 0x802A7840 to 0x802A7B18, a part of text_802A6A80.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
 
 u8 lbl_8048C840[0x10] = { 0 };
 u8 lbl_8048C850[816] = { 0 };
@@ -12,10 +13,14 @@ s32 lbl_805701B4 = 0;
 extern s32 lbl_8056F5C8;
 extern u8 lbl_8048C850[816];
 
+typedef struct V_isPendingClear_fn_802939F0 {
+    u8 p0[0x50];
+    s32 f50;
+} V_isPendingClear_fn_802939F0;
 static inline BOOL isPendingClear(void) {
     void *fn_802939F0();
 
-    return M2C_FIELD(fn_802939F0(), s32 *, 0x50) == 0;
+    return ((V_isPendingClear_fn_802939F0 *)(fn_802939F0()))->f50 == 0;
 }
 
 s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv();

@@ -2,23 +2,6 @@
 #include "common.h"
 #include "cls/Obj80405D28.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S_Actor_SetPosFrom_80199E2C: first parameter of Actor_SetPosFrom, Actor_SetRotFrom */
-#define S_Actor_SetPosFrom_80199E2C_MEMBERS \
-    u8 p0[0xA4]; \
-    u32 fA4; \
-    u8 pA8[0x8]; \
-    u32 fB0; \
-    u8 pB4[0x8]; \
-    f32 fBC; \
-    f32 fC0; \
-    f32 fC4; \
-    f32 fC8; \
-    u8 pCC[0x20]; \
-    s32 fEC; \
-    s32 fF0; \
-    s32 fF4; \
-    s32 fF8;
-typedef struct S_Actor_SetPosFrom_80199E2C { S_Actor_SetPosFrom_80199E2C_MEMBERS } S_Actor_SetPosFrom_80199E2C;
 /* S_fn_80197728_80199E2C: first parameter of fn_80197728 */
 #define S_fn_80197728_80199E2C_MEMBERS \
     u8 p0[0x4C]; \
@@ -26,6 +9,18 @@ typedef struct S_Actor_SetPosFrom_80199E2C { S_Actor_SetPosFrom_80199E2C_MEMBERS
     u8 p50[0x10]; \
     s32 f60;
 typedef struct S_fn_80197728_80199E2C { S_fn_80197728_80199E2C_MEMBERS } S_fn_80197728_80199E2C;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_80199E84_arg0 T_fn_80199E84_arg0;
+typedef struct T_fn_80199E84_arg0_f4C T_fn_80199E84_arg0_f4C;
+#define T_fn_80199E84_arg0_MEMBERS \
+    u8 p0[0x48]; \
+    s32 f48; \
+    struct T_fn_80199E84_arg0_f4C *f4C;
+struct T_fn_80199E84_arg0 { T_fn_80199E84_arg0_MEMBERS };
+#define T_fn_80199E84_arg0_f4C_MEMBERS \
+    u8 p0[0xAC]; \
+    s32 fAC;
+struct T_fn_80199E84_arg0_f4C { T_fn_80199E84_arg0_f4C_MEMBERS };
 
 M2C_UNK fn_803ABC68();
 
@@ -55,7 +50,7 @@ extern void fn_800F02DC();
 M2C_UNK fn_800F3208(s32);
 void fn_80199E7C(void);
 void fn_80199E80(void);
-void fn_80199E84(void *arg0);
+void fn_80199E84(T_fn_80199E84_arg0 *arg0);
 void fn_80199ED0(void *arg0);
 void fn_80199EFC(s32 arg0);
 void fn_8019A3D0(void *arg0, s32 arg1);
@@ -93,11 +88,11 @@ void fn_80199E80(void) {
 
 }
 
-void fn_80199E84(void *arg0) {
+void fn_80199E84(T_fn_80199E84_arg0 *arg0) {
     ActorUpdateReturn fn_801C0CC0();
     M2C_UNK fn_803ABC68();
     fn_803ABC68();
-    if (!(M2C_FIELD(arg0, s32 *, 0x48) & 3) && !(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0xAC) & 1)) {
+    if (!(arg0->f48 & 3) && !(arg0->f4C->fAC & 1)) {
         fn_801C0CC0();
     }
 }

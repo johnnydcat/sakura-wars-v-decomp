@@ -18,6 +18,18 @@ typedef struct S_SetColor_8002F978_8002F87C { S_SetColor_8002F978_8002F87C_MEMBE
     s32 f28; \
     f32 *f2C;
 typedef struct Obj803E5760 { Obj803E5760_MEMBERS } Obj803E5760;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_8002FA44_obj T_fn_8002FA44_obj;
+typedef struct T_8002F87C_1 T_8002F87C_1;
+#define T_fn_8002FA44_obj_MEMBERS \
+    u8 p0[0x10]; \
+    u32 f10; \
+    u32 f14;
+struct T_fn_8002FA44_obj { T_fn_8002FA44_obj_MEMBERS };
+#define T_8002F87C_1_MEMBERS \
+    u8 p0[0x58]; \
+    u16 f58;
+struct T_8002F87C_1 { T_8002F87C_1_MEMBERS };
 extern void *lbl_803E5760[16];
 
 extern s32 lbl_8056FDA0;
@@ -130,17 +142,17 @@ void fn_8002FA44(Obj803E5760 *arg0) {
     M2C_UNK fn_80022E7C();
     u32 raw2;
     u32 raw;
-    void *obj;
+    T_fn_8002FA44_obj *obj;
 
     if (((s32)arg0->f0) & 0x10000000) {
         obj = ((void*)arg0->f2C);
-        raw = M2C_FIELD(obj, u32 *, 0x10);
+        raw = obj->f10;
         if ((s32) (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 0) {
-            raw2 = M2C_FIELD(obj, u32 *, 0x14);
+            raw2 = obj->f14;
             fn_80022E7C(arg0, arg0->f28, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), (u8 *) arg0 + 0x30, 0);
-            M2C_FIELD(((void*)arg0->f28), u16 *, 0x58) |= 2;
+            ((T_8002F87C_1 *)((void*)arg0->f28))->f58 |= 2;
         } else {
-            raw2 = M2C_FIELD(obj, u32 *, 0x14);
+            raw2 = obj->f14;
             fn_80022E7C(arg0, arg0->f28 + 0x10, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), (u8 *) arg0 + 0x30, 0);
         }
     }

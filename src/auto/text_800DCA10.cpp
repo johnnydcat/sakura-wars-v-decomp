@@ -21,6 +21,7 @@ typedef struct Obj803ED8C0_f40 Obj803ED8C0_f40;
     u8 p0[0x4]; \
     u32 f4;
 struct Obj803ED8C0_f40 { Obj803ED8C0_f40_MEMBERS };
+#include "cls/Obj80439668.h"
 extern const char lbl_803BA640[];
 
 struct VAt10 { u8 pad[0x10]; virtual void v01(s32); };
@@ -86,8 +87,8 @@ void *fn_800DCA10(Obj803ED8C0 *arg0, s32 arg1) {
     arg0->f40 = 0;
     arg0->f44 = 0;
     arg0->f48 = 0;
-    M2C_FIELD(var_r5, f32 *, 0x30) = 26.0f;
-    M2C_FIELD(var_r5, f32 *, 0x34) = 12.0f;
+    ((Obj803DFCB0 *)var_r5)->f30 = 26.0f;
+    ((Obj803DFCB0 *)var_r5)->f34 = 12.0f;
     arg0->f4 = 0;
     arg0->f4 |= 0x80000000;
     return arg0;
@@ -124,7 +125,7 @@ void fn_800DCB30(Obj803ED8C0 *arg0) {
 void *fn_8001787C(s32);
 s32 fn_8001B544(s32);
 void *p;
-if(lbl_8056FEE8 && (M2C_FIELD(arg0->f3C,u64*,0x50)&0x41000)) arg0->f48=1;
+if(lbl_8056FEE8 && (((Obj803DFCB0 *)arg0->f3C)->f50&0x41000)) arg0->f48=1;
 switch(((u32)arg0->f34)) {
 case 0:
 p=fn_8001787C(0x80);

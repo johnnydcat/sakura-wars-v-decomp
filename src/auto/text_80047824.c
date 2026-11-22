@@ -12,6 +12,12 @@
     f32 f38; \
     f32 f3C;
 typedef struct Obj803E61B8 { Obj803E61B8_MEMBERS } Obj803E61B8;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_80047824_0 T_80047824_0;
+#define T_80047824_0_MEMBERS \
+    u8 p0[0xC]; \
+    u32 fC;
+struct T_80047824_0 { T_80047824_0_MEMBERS };
 extern void *lbl_803E61B8[16];
 
 extern s32 lbl_8056FDA0;
@@ -115,7 +121,7 @@ void fn_80047944(Obj803E61B8 *arg0) {
     u32 raw;
     f32 scale;
     f32 t;
-    raw = M2C_FIELD((void *)arg0->f2C, u32 *, 0xC);
+    raw = ((T_80047824_0 *)((void *)arg0->f2C))->fC;
     t = fn_80022DB8(arg0, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
     scale = 0.5f * (t * t);
     SetVec4_80046DF0(&arg0->f30, scale * SwapF32Pair_8005F35C(arg0->f2C + 0) + 1.0f, scale * SwapF32Pair_8005F35C(arg0->f2C + 1) + 1.0f, scale * SwapF32Pair_8005F35C(arg0->f2C + 2) + 1.0f, 1.0f);

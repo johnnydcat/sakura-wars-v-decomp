@@ -11,6 +11,20 @@
     s32 f34; \
     s32 f38;
 typedef struct Obj803E5EF8 { Obj803E5EF8_MEMBERS } Obj803E5EF8;
+/* pointee structs (pointer analysis, s58) */
+typedef struct Obj803E5EF8_f2C Obj803E5EF8_f2C;
+typedef struct T_80043C04_1 T_80043C04_1;
+#define Obj803E5EF8_f2C_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8;
+struct Obj803E5EF8_f2C { Obj803E5EF8_f2C_MEMBERS };
+#define T_80043C04_1_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8; \
+    u32 fC;
+struct T_80043C04_1 { T_80043C04_1_MEMBERS };
 extern void *lbl_803E5EF8[16];
 
 s32 fn_80381544(f32);
@@ -94,15 +108,15 @@ void fn_80043D10(Obj803E5EF8 *arg0) {
  
  u32 b0; f32 v0; u32 b4; f32 v4; u32 b8; f32 v8;
  s32 r30; s32 r29; u32 raw; f32 t;
- raw=M2C_FIELD(arg0->f2C,u32*,0xC);
+ raw=((T_80043C04_1 *)arg0->f2C)->fC;
  t=fn_80022DB8(arg0,ABDA_SWAP32(raw));
- v8=M2C_FIELD(arg0->f2C,f32*,8);
+ v8=((T_80043C04_1 *)arg0->f2C)->f8;
  b8=__lwbrx(&v8,0);
  r29=fn_80381544(182.04445f*(t* *(f32*)&b8));
- v4=M2C_FIELD(arg0->f2C,f32*,4);
+ v4=((T_80043C04_1 *)arg0->f2C)->f4;
  b4=__lwbrx(&v4,0);
  r30=fn_80381544(182.04445f*(t* *(f32*)&b4));
- v0=M2C_FIELD(arg0->f2C,f32*,0);
+ v0=((T_80043C04_1 *)arg0->f2C)->f0;
  b0=__lwbrx(&v0,0);
  arg0->f30=fn_80381544(182.04445f*(t* *(f32*)&b0));
  arg0->f34=r30;
@@ -117,13 +131,13 @@ void fn_80043E20(Obj803E5EF8 *arg0, f32 farg0) {
  u32 b4; f32 v4;
  u32 b8; f32 v8;
  if(arg0->f0&1) {
- v0=M2C_FIELD(arg0->f2C,f32 *,0);
+ v0=((Obj803E5EF8_f2C *)arg0->f2C)->f0;
  b0=__lwbrx(&v0,0);
  arg0->f30+=fn_80381544(182.04445f*(farg0 * *(f32 *)&b0));
-v4=M2C_FIELD(arg0->f2C,f32 *,4);
+v4=((Obj803E5EF8_f2C *)arg0->f2C)->f4;
  b4=__lwbrx(&v4,0);
  arg0->f34+=fn_80381544(182.04445f*(farg0 * *(f32 *)&b4));
-v8=M2C_FIELD(arg0->f2C,f32 *,8);
+v8=((Obj803E5EF8_f2C *)arg0->f2C)->f8;
  b8=__lwbrx(&v8,0);
  arg0->f38+=fn_80381544(182.04445f*(farg0 * *(f32 *)&b8));
  }

@@ -2,6 +2,19 @@
 #include "common.h"
 
 #include "stdarg.h"
+/* structs of this unit (struct conversion, hgen) */
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_80570BEC T_lbl_80570BEC;
+#define T_lbl_80570BEC_MEMBERS \
+    u8 p0[0x10]; \
+    u16 f10; \
+    u16 f12; \
+    u8 p14[0x4]; \
+    u16 f18; \
+    u8 p1A[0x4]; \
+    u16 f1E; \
+    u16 f20;
+struct T_lbl_80570BEC { T_lbl_80570BEC_MEMBERS };
 
 f32 fn_8039C84C(void);
 
@@ -116,8 +129,8 @@ void fn_8039F244(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
     y1 = y0 + arg3;
     s0 = arg8;
     t0 = arg9;
-    s1 = arg8 + M2C_FIELD(lbl_80570BEC, u16 *, 0x10);
-    t1 = arg9 + M2C_FIELD(lbl_80570BEC, u16 *, 0x12);
+    s1 = arg8 + ((T_lbl_80570BEC *)lbl_80570BEC)->f10;
+    t1 = arg9 + ((T_lbl_80570BEC *)lbl_80570BEC)->f12;
     GXBegin(0x80, 0, 4);
 
     *(volatile s16 *) 0xCC008000 = x0;
@@ -169,7 +182,7 @@ void fn_8039F364(s32 arg0) {
     
     u8 obj[0x20];
 
-    fn_80314D70(obj, arg0, M2C_FIELD(lbl_80570BEC, u16 *, 0x1E), M2C_FIELD(lbl_80570BEC, u16 *, 0x20), M2C_FIELD(lbl_80570BEC, u16 *, 0x18), 0, 0, 0);
+    fn_80314D70(obj, arg0, ((T_lbl_80570BEC *)lbl_80570BEC)->f1E, ((T_lbl_80570BEC *)lbl_80570BEC)->f20, ((T_lbl_80570BEC *)lbl_80570BEC)->f18, 0, 0, 0);
     fn_80314FD0(obj, 1, 1, 0.0f, 0.0f, 0.0f, 0, 0, 0);
     GXLoadTexObj(obj, 0);
 }
@@ -186,8 +199,8 @@ void fn_8039F3DC(void) {
  f32 width=fn_8039C84C();
  fn_80346660(sp68,0.0f,fn_8039C854(),0.0f,width,0.0f,-100.0f);
  GXSetProjection(sp68,1);fn_80345F00(sp38);GXLoadPosMtxImm(sp38,0);GXSetCurrentMtx(0);fn_80316A50(1,7,1);
- y=1.0f/(f32)M2C_FIELD(lbl_80570BEC,u16*,0x20);
- x=1.0f/(f32)M2C_FIELD(lbl_80570BEC,u16*,0x1E);
+ y=1.0f/(f32)((T_lbl_80570BEC *)lbl_80570BEC)->f20;
+ x=1.0f/(f32)((T_lbl_80570BEC *)lbl_80570BEC)->f1E;
  fn_80346350(sp8,x,y,1.0f);
  GXLoadTexMtxImm(sp8,30,1);GXSetNumTexGens(1);GXSetTexCoordGen2(0,1,4,30,0,125);
  GXSetNumChans(1);GXSetNumTevStages(1);GXSetTevOp(0,0);GXSetTevOrder(0,0,0,4);fn_803169A0(1,4,5,0);GXClearVtxDesc();

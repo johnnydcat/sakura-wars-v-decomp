@@ -44,6 +44,72 @@ typedef struct S_GetActorAnimationA9B8_8010A540 { S_GetActorAnimationA9B8_8010A5
     u8 p98[0x184]; \
     struct S_GetActorAnimationA9B8_8010A540_f21C *f21C;
 typedef struct Obj803FB750 { Obj803FB750_MEMBERS } Obj803FB750;
+/* pointee structs (pointer analysis, s58) */
+typedef struct Obj803FB750_f8C Obj803FB750_f8C;
+typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
+typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
+typedef struct T_lbl_8056FFBC_fBB4 T_lbl_8056FFBC_fBB4;
+typedef struct T_GetActorAnimationA9B8_entry T_GetActorAnimationA9B8_entry;
+typedef struct T_fn_8010A5C0_entry T_fn_8010A5C0_entry;
+typedef struct T_fn_8010A9B8_entry T_fn_8010A9B8_entry;
+typedef struct T_fn_8010A9B8_effect T_fn_8010A9B8_effect;
+typedef struct T_fn_8010ADE0_p T_fn_8010ADE0_p;
+typedef struct T_fn_8010AF74_actor T_fn_8010AF74_actor;
+#define Obj803FB750_f8C_MEMBERS \
+    u8 p0[0x4]; \
+    void *f4;
+struct Obj803FB750_f8C { Obj803FB750_f8C_MEMBERS };
+#define T_lbl_8056FFBC_MEMBERS \
+    u8 p0[0x10]; \
+    s32 f10; \
+    u8 p14[0xB9C]; \
+    u32 fBB0; \
+    struct T_lbl_8056FFBC_fBB4 *fBB4;
+struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
+#define T_lbl_8056FF88_MEMBERS \
+    u8 p0[0x88]; \
+    void *f88;
+struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
+#define T_lbl_8056FFBC_fBB4_MEMBERS \
+    u8 p0[0xBC]; \
+    f32 fBC; \
+    u8 pC0[0x2C]; \
+    s32 fEC; \
+    s32 fF0; \
+    s32 fF4; \
+    u8 pF8[0x374]; \
+    struct T_lbl_8056FFBC_fBB4 *f46C;
+struct T_lbl_8056FFBC_fBB4 { T_lbl_8056FFBC_fBB4_MEMBERS };
+#define T_GetActorAnimationA9B8_entry_MEMBERS \
+    void *f0; \
+    u8 p4[0x4]; \
+    u8 f8;
+struct T_GetActorAnimationA9B8_entry { T_GetActorAnimationA9B8_entry_MEMBERS };
+#define T_fn_8010A5C0_entry_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4;
+struct T_fn_8010A5C0_entry { T_fn_8010A5C0_entry_MEMBERS };
+#define T_fn_8010A9B8_entry_MEMBERS \
+    u8 p0[0x4]; \
+    void *f4; \
+    u8 p8[0x1]; \
+    u8 f9;
+struct T_fn_8010A9B8_entry { T_fn_8010A9B8_entry_MEMBERS };
+#define T_fn_8010A9B8_effect_MEMBERS \
+    u8 p0[0xEC]; \
+    s32 fEC;
+struct T_fn_8010A9B8_effect { T_fn_8010A9B8_effect_MEMBERS };
+#define T_fn_8010ADE0_p_MEMBERS \
+    u8 p0[0x88]; \
+    s32 f88; \
+    s32 f8C;
+struct T_fn_8010ADE0_p { T_fn_8010ADE0_p_MEMBERS };
+#define T_fn_8010AF74_actor_MEMBERS \
+    u8 p0[0x90]; \
+    s32 f90; \
+    u8 p94[0x28]; \
+    f32 fBC;
+struct T_fn_8010AF74_actor { T_fn_8010AF74_actor_MEMBERS };
 extern const f32 lbl_80572718;
 extern const f32 lbl_8057271C;
 extern const f32 lbl_80572720;
@@ -101,8 +167,8 @@ void *entry;
 if(index>=data->f18->f8) entry=0;
 else entry=(u8*)data->f1C+index*12;
 if(entry) {
-if((u8)variant>=M2C_FIELD(entry,u8*,8)) return 0;
-return (u8*)M2C_FIELD(entry,void**,0)+(u8)variant*40;
+if((u8)variant>=((T_GetActorAnimationA9B8_entry *)entry)->f8) return 0;
+return (u8*)((T_GetActorAnimationA9B8_entry *)entry)->f0+(u8)variant*40;
 }
 return 0;
 }
@@ -160,7 +226,7 @@ s32 fn_8010A5C0(Obj803FB750 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg0->f4 & 0x40000000) {
         return 0;
     }
-    if (M2C_FIELD(arg0->f8C, void **, 4) == arg0 && M2C_FIELD(lbl_8056FFBC, s32 *, 0x10) != 2) {
+    if (((Obj803FB750_f8C *)arg0->f8C)->f4 == arg0 && ((T_lbl_8056FFBC *)lbl_8056FFBC)->f10 != 2) {
         if ((u32)(arg1 - 5) <= 1 || arg1 == 3 || arg1 == 9) {
             if (fn_801B4334((s32)arg0, 0x186A6) == 0) {
                 if (arg0->f21C == NULL) {
@@ -177,7 +243,7 @@ s32 fn_8010A5C0(Obj803FB750 *arg0, s32 arg1, s32 arg2, s32 arg3) {
                         if (entry[9] <= 1) {
                             var_r4 = 0;
                         } else {
-                            var_r4 = M2C_FIELD(entry, s32 *, 4) + 0xC;
+                            var_r4 = ((T_fn_8010A5C0_entry *)entry)->f4 + 0xC;
                         }
                     } else {
                         var_r4 = 0;
@@ -218,8 +284,8 @@ void fn_8010A780(void *arg0, s32 arg1) {
     s32 base;
 
     if (arg1 == 0x10) {
-        owner = M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4);
-        temp = M2C_FIELD(owner, void **, 0x46C);
+        owner = ((T_lbl_8056FFBC *)((void *) lbl_8056FFBC))->fBB4;
+        temp = ((T_lbl_8056FFBC_fBB4 *)owner)->f46C;
         if (temp != NULL) {
             owner = temp;
         }
@@ -233,7 +299,7 @@ void fn_8010A780(void *arg0, s32 arg1) {
         base = lbl_8056FFBC;
         fn_8039E28C((u8 *) (base + 0xB80));
         fn_8039E338((u8 *) (base + 0xB80), (u8 *) (base + 0xB80), (u8 *) owner + 0xBC);
-        fn_8039EA48((u8 *) (base + 0xB80), (u8 *) (base + 0xB80), M2C_FIELD(owner, s32 *, 0xEC), M2C_FIELD(owner, s32 *, 0xF0), M2C_FIELD(owner, s32 *, 0xF4));
+        fn_8039EA48((u8 *) (base + 0xB80), (u8 *) (base + 0xB80), ((T_lbl_8056FFBC_fBB4 *)owner)->fEC, ((T_lbl_8056FFBC_fBB4 *)owner)->fF0, ((T_lbl_8056FFBC_fBB4 *)owner)->fF4);
         fn_8039E414((u8 *) (base + 0xB80), (u8 *) (base + 0xB80));
         fn_8039E2A8((u8 *) (base + 0xB80), matrix, (u8 *) (base + 0xB80));
         fn_8019A3D0((u8 *) arg0 + 0x34, arg1);
@@ -303,7 +369,7 @@ owner2=arg0->f4C; ((Obj80406E20 *)owner2)->f1C0 = ((Obj80406E20 *)owner2)->f1BC;
 owner3=arg0->f4C;
 if(!((Obj80406808 *)owner3)->f21C) entry=0; else {
 index=fn_801B2D10(owner3,0x44); data=((Obj80406808 *)owner3)->f21C;
-if(index>=M2C_FIELD(((Obj803EC3F8 *)data)->f18, u32 *, 0x8)) entry=0; else entry=(u8*)(void *)((Obj803EC3F8 *)data)->f1C+index*12;
+if(index>=((S_GetActorAnimationA9B8_8010A540_f21C_f18 *)((Obj803EC3F8 *)data)->f18)->f8) entry=0; else entry=(u8*)(void *)((Obj803EC3F8 *)data)->f1C+index*12;
 }
 ((Obj80406E20 *)arg0->f4C)->f1BC = (s32)entry;
 fn_8036AE90(((Obj80406E20 *)arg0->f4C)->f1A8,((R_GetActorAnimationA9B8 *)anim0)->f0);
@@ -314,8 +380,8 @@ fn_801C0370((s32)arg0->f4C);
 owner5=arg0->f4C; variant1=arg0->f88;
 if(!((Obj80406808 *)owner5)->f21C) anim=0; else {
 index=fn_801B2D10(owner5,0x44); data=((Obj80406808 *)owner5)->f21C;
-if(index>=M2C_FIELD(((Obj803EC3F8 *)data)->f18, u32 *, 0x8)) entry=0; else entry=(u8*)(void *)((Obj803EC3F8 *)data)->f1C+index*12;
-if(entry) { if((u8)variant1>=M2C_FIELD(entry,u8 *,0x9)) anim=0; else anim=(u8*)M2C_FIELD(entry,void **,0x4)+(u8)variant1*12; } else anim=0;
+if(index>=((S_GetActorAnimationA9B8_8010A540_f21C_f18 *)((Obj803EC3F8 *)data)->f18)->f8) entry=0; else entry=(u8*)(void *)((Obj803EC3F8 *)data)->f1C+index*12;
+if(entry) { if((u8)variant1>=((T_fn_8010A9B8_entry *)entry)->f9) anim=0; else anim=(u8*)((T_fn_8010A9B8_entry *)entry)->f4+(u8)variant1*12; } else anim=0;
 }
 effect0=fn_801B3700(arg0->f4C,(s32)anim,arg0->f60+0x186A1,0);
 if(effect0) { if(arg1==0x30) fn_801B4074((s32)arg0->f4C,((S801B3040 *)effect0)->fEC,arg0->f88+15,1); fn_801B3040(effect0,((Obj80406808 *)arg0->f4C)->f90,-1); }
@@ -323,12 +389,12 @@ fn_801B3A84((s32)arg0->f4C,0x186A0);
 owner6=arg0->f4C;
 if(!((Obj80406808 *)owner6)->f21C) anim=0; else {
 index=fn_801B2D10(owner6,0x43); data=((Obj80406808 *)owner6)->f21C;
-if(index>=M2C_FIELD(((Obj803EC3F8 *)data)->f18, u32 *, 0x8)) entry=0; else entry=(u8*)(void *)((Obj803EC3F8 *)data)->f1C+index*12;
-if(entry) { if(M2C_FIELD(entry,u8 *,0x9)==0) anim=0; else anim=M2C_FIELD(entry,void **,0x4); } else anim=0;
+if(index>=((S_GetActorAnimationA9B8_8010A540_f21C_f18 *)((Obj803EC3F8 *)data)->f18)->f8) entry=0; else entry=(u8*)(void *)((Obj803EC3F8 *)data)->f1C+index*12;
+if(entry) { if(((T_fn_8010A9B8_entry *)entry)->f9==0) anim=0; else anim=((T_fn_8010A9B8_entry *)entry)->f4; } else anim=0;
 }
 effect=fn_801B3700(arg0->f4C,(s32)anim,0x186A0,1);
 if(effect) {
-fn_801B4074((s32)arg0->f4C,M2C_FIELD(effect,s32 *,0xEC),arg0->f88+10,1);
+fn_801B4074((s32)arg0->f4C,((T_fn_8010A9B8_effect *)effect)->fEC,arg0->f88+10,1);
 owner7=arg0->f4C;
 if(((Obj80406808 *)owner7)->f94==0x1771) {
 fn_801C8D28(owner7); *(UnkVec4_1045Words *)&vec = *(UnkVec4_1045Words *)&lbl_803BCA30; vec.x=lbl_8057271C;
@@ -365,10 +431,10 @@ s32 fn_8010ADE0(Obj803FB6F0 *arg0) {
         }
     }
     p = (u8 *) arg0 + n * 4;
-    result = M2C_FIELD(p, s32 *, 0x8C);
+    result = ((T_fn_8010ADE0_p *)p)->f8C;
     for (i = n + 1; i < 5; i++) {
         p = (u8 *) arg0 + i * 4;
-        M2C_FIELD(p, s32 *, 0x88) = M2C_FIELD(p, s32 *, 0x8C);
+        ((T_fn_8010ADE0_p *)p)->f88 = ((T_fn_8010ADE0_p *)p)->f8C;
     }
     return result;
 }
@@ -401,9 +467,9 @@ s32 kind;
 u32 i;
 u32 mode;
 f32 distance,value,ang0,ang2,k728,ang1,dist1,start,end;
-count=M2C_FIELD(lbl_8056FFBC,u32*,0xBB0);
+count=((T_lbl_8056FFBC *)lbl_8056FFBC)->fBB0;
 list=(void**)(lbl_8056FFBC+0xBB4);
-if(lbl_8056FF88)ctx=M2C_FIELD(lbl_8056FF88,void**,0x88);else ctx=NULL;
+if(lbl_8056FF88)ctx=((T_lbl_8056FF88 *)lbl_8056FF88)->f88;else ctx=NULL;
 if(ctx){
 arg0->f88=fn_8010ADE0(arg0);
 fn_801AF97C(ctx,0);
@@ -416,7 +482,7 @@ ang0=lbl_80572724;
 mode=(u32)arg0->f60;
 k728=lbl_80572728;
 if(mode==4)ang0+=k728;
-a1=((Obj80406808 *)arg0->f4C)->f90;b1=M2C_FIELD(actor,s32*,0x90);
+a1=((Obj80406808 *)arg0->f4C)->f90;b1=((T_fn_8010AF74_actor *)actor)->f90;
 distance=fn_801AFD10(ctx,arg0->f4C,actor,0,mode,1);
 fn_801AF724(ctx,a1,b1,0,1,ang0,distance,lbl_80572720);
 break; }
@@ -430,19 +496,19 @@ dist1=fn_801AFD10(ctx,arg0->f4C,actor,0,mode,1);
 ang1=end-start;
 for(j=0;j<8;j++){
 value=start+fn_8039E128(ang1*lbl_8057273C);
-fn_801AF724(ctx,((Obj80406808 *)arg0->f4C)->f90,M2C_FIELD(actor,s32*,0x90),0,1,value,j==0?dist1:lbl_80572720,lbl_80572720);
+fn_801AF724(ctx,((Obj80406808 *)arg0->f4C)->f90,((T_fn_8010AF74_actor *)actor)->f90,0,1,value,j==0?dist1:lbl_80572720,lbl_80572720);
 start+=ang1*lbl_8057273C;
 }
 break;
 case 2:case 4:case 7:case 9: {
-value=M2C_FIELD(actor,f32*,0xBC)-M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0xBB4),f32*,0xBC);
+value=((T_fn_8010AF74_actor *)actor)->fBC-((T_lbl_8056FFBC *)lbl_8056FFBC)->fBB4->fBC;
 if(value>lbl_80572740)value=lbl_80572740;
 if(value<lbl_80572744)value=lbl_80572744;
 ang2=lbl_80572730*((lbl_80572748+value)/lbl_8057274C)+lbl_80572750;
 mode=(u32)arg0->f60;
 k728=lbl_80572728;
 if(mode==4)ang2+=k728;
-b2=M2C_FIELD(actor,s32*,0x90);a2=((Obj80406808 *)arg0->f4C)->f90;
+b2=((T_fn_8010AF74_actor *)actor)->f90;a2=((Obj80406808 *)arg0->f4C)->f90;
 distance=fn_801AFD10(ctx,arg0->f4C,actor,0,mode,1);
 fn_801AF724(ctx,a2,b2,0,1,ang2,distance,lbl_80572720);
 break; }

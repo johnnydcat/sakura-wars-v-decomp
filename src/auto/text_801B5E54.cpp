@@ -6,30 +6,6 @@
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* S_Actor_SetPosFrom_801B5E54: first parameter of Actor_SetPosFrom */
-#define S_Actor_SetPosFrom_801B5E54_MEMBERS \
-    u8 p0[0xA4]; \
-    u32 fA4; \
-    u8 pA8[0x8]; \
-    u32 fB0; \
-    u8 pB4[0x38]; \
-    s32 fEC; \
-    s32 fF0; \
-    s32 fF4; \
-    s32 fF8;
-typedef struct S_Actor_SetPosFrom_801B5E54 { S_Actor_SetPosFrom_801B5E54_MEMBERS } S_Actor_SetPosFrom_801B5E54;
-/* S_Actor_SetRotFrom_801B5E54: first parameter of Actor_SetRotFrom */
-#define S_Actor_SetRotFrom_801B5E54_MEMBERS \
-    u8 p0[0xA4]; \
-    u32 fA4; \
-    u8 pA8[0x8]; \
-    u32 fB0; \
-    u8 pB4[0x8]; \
-    f32 fBC; \
-    f32 fC0; \
-    f32 fC4; \
-    f32 fC8;
-typedef struct S_Actor_SetRotFrom_801B5E54 { S_Actor_SetRotFrom_801B5E54_MEMBERS } S_Actor_SetRotFrom_801B5E54;
 /* S_SetBar801B618C_801B5E54: first parameter of SetBar801B618C */
 #define S_SetBar801B618C_801B5E54_MEMBERS \
     f32 f0; \
@@ -355,6 +331,12 @@ M2C_UNK fn_8000FB90(M2C_UNK);
 
 void fn_801B3A84(void *arg0, s32 arg1);
 
+typedef struct V_fn_801B5E54_arg1_f8C {
+    u8 p0[0x7C];
+    s32 f7C;
+    u8 p80[0x4];
+    s32 f84;
+} V_fn_801B5E54_arg1_f8C;
 void *fn_801B5E54(Obj80406B44 *arg0, Obj80406B44_f48 *arg1) {
 M2C_UNK fn_800177E8(void *,s32);
 M2C_UNK fn_8019A248(s32,s32);
@@ -379,9 +361,9 @@ arg0->fAC=1;
 arg0->fB0=1;
 arg0->f7C=0;
 arg0->f80=0;
-p=M2C_FIELD(*arg1->f8C,s32*,0x7C);
+p=((V_fn_801B5E54_arg1_f8C *)*arg1->f8C)->f7C;
 arg0->f7C=p;
-q=M2C_FIELD(*arg1->f8C,s32*,0x84);
+q=((V_fn_801B5E54_arg1_f8C *)*arg1->f8C)->f84;
 arg0->f80=q;
 if(p && q) {
 fn_8036FD1C(p,0);
@@ -464,6 +446,23 @@ static inline void SetBar801B618C(DrawQuad *v, f32 x0, f32 y0, f32 x1, f32 y1, f
 u32 lbl_80406AF0[6] = { 0xFF4F7D23, 0xFFFAFFA1, 0xFF2481D5, 0xFF94FDFE, 0xFF4D438D, 0xFF9985FE };
 u32 lbl_80406B08[6] = { 0xFFA54C5E, 0xFFFF98BC, 0xFF9A4177, 0xFFFF82EE, 0xFF752B7C, 0xFFD06BDA };
 
+typedef struct V_fn_801B618C_v {
+    f32 f0;
+    f32 f4;
+    f32 f8;
+    u8 pC[0x4];
+    f32 f10;
+    f32 f14;
+    f32 f18;
+    u8 p1C[0x4];
+    f32 f20;
+    f32 f24;
+    f32 f28;
+    u8 p2C[0x4];
+    f32 f30;
+    f32 f34;
+    f32 f38;
+} V_fn_801B618C_v;
 void fn_801B618C(Obj80406B44 *arg0) {
 extern u32 lbl_80406AF0[];
 extern u32 lbl_80406B08[];
@@ -496,10 +495,10 @@ colors[0]=lbl_805736D8[0];colors[1]=lbl_805736DC[0];
 color=colors;i=0;
 do {
 z=arg0->fA0;y0=lbl_805736E8[0]*(f32)i+top;y1=lbl_805736E8[0]*(f32)i+(lbl_805736E0[0]+top);
-M2C_FIELD(&v,f32*,0)=left;M2C_FIELD(&v,f32*,4)=y0;M2C_FIELD(&v,f32*,8)=z;v.words[3]=*color;
-M2C_FIELD(&v,f32*,16)=left;M2C_FIELD(&v,f32*,20)=y1;M2C_FIELD(&v,f32*,24)=z;v.words[7]=*color;
-M2C_FIELD(&v,f32*,32)=right[0];M2C_FIELD(&v,f32*,36)=y0;M2C_FIELD(&v,f32*,40)=z;v.words[11]=*color;
-M2C_FIELD(&v,f32*,48)=right[0];M2C_FIELD(&v,f32*,52)=y1;M2C_FIELD(&v,f32*,56)=z;v.words[15]=*color;
+((V_fn_801B618C_v *)&v)->f0=left;((V_fn_801B618C_v *)&v)->f4=y0;((V_fn_801B618C_v *)&v)->f8=z;v.words[3]=*color;
+((V_fn_801B618C_v *)&v)->f10=left;((V_fn_801B618C_v *)&v)->f14=y1;((V_fn_801B618C_v *)&v)->f18=z;v.words[7]=*color;
+((V_fn_801B618C_v *)&v)->f20=right[0];((V_fn_801B618C_v *)&v)->f24=y0;((V_fn_801B618C_v *)&v)->f28=z;v.words[11]=*color;
+((V_fn_801B618C_v *)&v)->f30=right[0];((V_fn_801B618C_v *)&v)->f34=y1;((V_fn_801B618C_v *)&v)->f38=z;v.words[15]=*color;
 fn_80362410(&v,4,0);i++;color++;
 }while(i<2);
 other=arg0->f48;
@@ -771,6 +770,10 @@ s32 fn_801B6EE0(Obj80406B44 *arg0) {
  return 1;
 }
 
+typedef struct V_fn_801B7178_owner__f8C_offset {
+    u8 p0[0x1C4];
+    void * f1C4;
+} V_fn_801B7178_owner__f8C_offset;
 void fn_801B7178(Obj80406B44 *arg0) {
 void *fn_8000FBB0(s32);
 f32 fn_80377728(void *,void *);
@@ -799,7 +802,7 @@ distance=fn_80377728((u8*)actor+0xBC,eye);
 i=0; offset=0;
 while(i<count) {
 owner=arg0->f48;
-other=M2C_FIELD((u8*)((T_lbl_8056FFBC_f68 *)owner)->f8C+offset,void**,0x1C4);
+other=((V_fn_801B7178_owner__f8C_offset *)((u8*)((T_lbl_8056FFBC_f68 *)owner)->f8C+offset))->f1C4;
 if(((T_fn_801B7178_other *)other)->f464 && other!=owner && fn_80377728((u8*)other+0xBC,eye)<distance) arg0->fA0-=lbl_805736FC[0];
 offset+=4; i++;
 }

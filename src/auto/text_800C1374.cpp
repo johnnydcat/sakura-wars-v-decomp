@@ -82,6 +82,58 @@ typedef struct Obj803ECA5C { Obj803ECA5C_MEMBERS } Obj803ECA5C;
 #define Obj803ECA68_MEMBERS \
     Obj803DF4E0_MEMBERS
 typedef struct Obj803ECA68 { Obj803ECA68_MEMBERS } Obj803ECA68;
+/* pointee structs (pointer analysis, s58) */
+typedef struct Obj803ECA28_f18 Obj803ECA28_f18;
+typedef struct Obj804050C8_e Obj804050C8_e;
+typedef struct Obj803ECA28_f18_f14 Obj803ECA28_f18_f14;
+typedef struct Obj804050C8_e_f14 Obj804050C8_e_f14;
+typedef struct T_fn_800C1374_arg1 T_fn_800C1374_arg1;
+typedef struct T_fn_800C1374_arg1_f14 T_fn_800C1374_arg1_f14;
+typedef struct T_fn_800C19F8_temp T_fn_800C19F8_temp;
+typedef struct T_fn_800C19F8_temp_f14 T_fn_800C19F8_temp_f14;
+typedef struct T_fn_800C1D2C_temp_r7 T_fn_800C1D2C_temp_r7;
+typedef struct T_fn_800C2DD4_arg1 T_fn_800C2DD4_arg1;
+#define Obj803ECA28_f18_MEMBERS \
+    u8 p0[0x14]; \
+    struct Obj803ECA28_f18_f14 *f14;
+struct Obj803ECA28_f18 { Obj803ECA28_f18_MEMBERS };
+#define Obj804050C8_e_MEMBERS \
+    u8 p0[0x14]; \
+    struct Obj804050C8_e_f14 *f14;
+struct Obj804050C8_e { Obj804050C8_e_MEMBERS };
+#define Obj803ECA28_f18_f14_MEMBERS \
+    u8 p0[0x10]; \
+    u32 f10;
+struct Obj803ECA28_f18_f14 { Obj803ECA28_f18_f14_MEMBERS };
+#define Obj804050C8_e_f14_MEMBERS \
+    u8 p0[0x14]; \
+    s32 f14;
+struct Obj804050C8_e_f14 { Obj804050C8_e_f14_MEMBERS };
+#define T_fn_800C1374_arg1_MEMBERS \
+    u8 p0[0x14]; \
+    struct T_fn_800C1374_arg1_f14 *f14; \
+    s32 *f18;
+struct T_fn_800C1374_arg1 { T_fn_800C1374_arg1_MEMBERS };
+#define T_fn_800C1374_arg1_f14_MEMBERS \
+    u8 p0[0x10]; \
+    u32 f10;
+struct T_fn_800C1374_arg1_f14 { T_fn_800C1374_arg1_f14_MEMBERS };
+#define T_fn_800C19F8_temp_MEMBERS \
+    u8 p0[0x14]; \
+    struct T_fn_800C19F8_temp_f14 *f14;
+struct T_fn_800C19F8_temp { T_fn_800C19F8_temp_MEMBERS };
+#define T_fn_800C19F8_temp_f14_MEMBERS \
+    u8 p0[0x10]; \
+    s32 f10;
+struct T_fn_800C19F8_temp_f14 { T_fn_800C19F8_temp_f14_MEMBERS };
+#define T_fn_800C1D2C_temp_r7_MEMBERS \
+    u8 p0[0x34]; \
+    s32 *f34;
+struct T_fn_800C1D2C_temp_r7 { T_fn_800C1D2C_temp_r7_MEMBERS };
+#define T_fn_800C2DD4_arg1_MEMBERS \
+    u8 p0[0x20]; \
+    u32 f20;
+struct T_fn_800C2DD4_arg1 { T_fn_800C2DD4_arg1_MEMBERS };
 extern const u8 lbl_803B97A8[];
 extern u32 lbl_803ECA28[4];
 #define lbl_803ECA28 ((u8 *)lbl_803ECA28)
@@ -154,11 +206,11 @@ void *fn_800C1374(Obj803ECA28 *arg0, void *arg1, void *arg2, s32 arg3) {
     arg0->f10 = lbl_803ECA28;
     arg0->f0 = 0x54534241;
     arg0->f18 = arg2;
-    temp_r7 = M2C_FIELD(M2C_FIELD(arg2, void **, 0x14), u32 *, 0x10);
-    if (temp_r7 >= M2C_FIELD(M2C_FIELD(arg1, void **, 0x14), u32 *, 0x10)) {
+    temp_r7 = ((Obj803ECA28_f18 *)arg2)->f14->f10;
+    if (temp_r7 >= ((T_fn_800C1374_arg1 *)arg1)->f14->f10) {
         var_r9 = 0;
     } else {
-        var_r9 = M2C_FIELD(arg1, s32 **, 0x18)[temp_r7];
+        var_r9 = ((T_fn_800C1374_arg1 *)arg1)->f18[temp_r7];
     }
     arg0->f14 = (void *)var_r9;
     arg0->f20 = arg3;
@@ -341,7 +393,7 @@ void *fn_800C19F8(Obj803ECA28 *arg0, s32 arg1) {
 
     for (i = 0; i < (u32)((Obj803ECAB0 *)arg0->f14)->f18; i++) {
         temp = ((void **)arg0->f1C)[i];
-        if (arg1 == M2C_FIELD(M2C_FIELD(temp, void **, 0x14), s32 *, 0x10)) {
+        if (arg1 == ((T_fn_800C19F8_temp *)temp)->f14->f10) {
             return temp;
         }
     }
@@ -364,23 +416,23 @@ s32 p;
 ((Obj803ECA68 *)arg0)->f24=0;
 ((Obj803ECA68 *)arg0)->f28=0;
 ((Obj803ECA68 *)arg0)->f2C = 0;
-if(M2C_FIELD(arg1,u32*,0x30)!=0) {
-p=fn_8000D7B8(M2C_FIELD(arg1,u32*,0x30)*8);
+if(((u32)((Obj803DF4E0 *)arg1)->f30)!=0) {
+p=fn_8000D7B8(((u32)((Obj803DF4E0 *)arg1)->f30)*8);
 ((Obj803ECA68 *)arg0)->f1C=p;
 if(p==0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
-fn_8037EEDC(p,0,M2C_FIELD(arg1,u32*,0x30)*8);
-p=fn_8000D7B8(M2C_FIELD(arg1,u32*,0x30)*4);
+fn_8037EEDC(p,0,((u32)((Obj803DF4E0 *)arg1)->f30)*8);
+p=fn_8000D7B8(((u32)((Obj803DF4E0 *)arg1)->f30)*4);
 ((Obj803ECA68 *)arg0)->f20=p;
 if(p==0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
-fn_8037EEDC(p,0,M2C_FIELD(arg1,u32*,0x30)*4);
-p=fn_8000D7B8(M2C_FIELD(arg1,u32*,0x30)*4);
+fn_8037EEDC(p,0,((u32)((Obj803DF4E0 *)arg1)->f30)*4);
+p=fn_8000D7B8(((u32)((Obj803DF4E0 *)arg1)->f30)*4);
 ((Obj803ECA68 *)arg0)->f24=p;
 if(p==0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
-fn_8037EEDC(p,0,M2C_FIELD(arg1,u32*,0x30)*4);
-p=fn_8000D7B8(M2C_FIELD(arg1,u32*,0x30)*8);
+fn_8037EEDC(p,0,((u32)((Obj803DF4E0 *)arg1)->f30)*4);
+p=fn_8000D7B8(((u32)((Obj803DF4E0 *)arg1)->f30)*8);
 ((Obj803ECA68 *)arg0)->f2C = (void *)p;
 if(p==0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
-fn_8037EEDC(p,0,M2C_FIELD(arg1,u32*,0x30)*8);
+fn_8037EEDC(p,0,((u32)((Obj803DF4E0 *)arg1)->f30)*8);
 }
 return arg0;
 fail:
@@ -442,7 +494,7 @@ void fn_800C1D2C(S800C1D2C *arg0, s32 arg1, s32 arg2) {
         return;
     }
     temp_r7 = (void *)arg0->f14;
-    sprintf(arg1, (void *) (lbl_803B97A8 + 0x1D), (u8 *) temp_r7 + 0x10, M2C_FIELD(temp_r7, s32 **, 0x34)[arg2] - 1);
+    sprintf(arg1, (void *) (lbl_803B97A8 + 0x1D), (u8 *) temp_r7 + 0x10, ((T_fn_800C1D2C_temp_r7 *)temp_r7)->f34[arg2] - 1);
 }
 
 void fn_800C1DB4(S800C1CA4 *arg0, s32 arg1, s32 arg2) {
@@ -927,7 +979,7 @@ s32 fn_800C2CF0(Obj803ECA28 *arg0, s32 arg1) {
     u32 i;
 
     for (i = 0; i < (u32)((Obj803ECAB0 *)arg0->f14)->f1C; i++) {
-        if (arg1 == M2C_FIELD(M2C_FIELD(((void **)arg0->f1C)[i], void **, 0x14), s32 *, 0x14)) {
+        if (arg1 == ((Obj804050C8_e *)((void **)arg0->f1C)[i])->f14->f14) {
             arg0->f20 = arg1;
             arg0->f4 |= 1;
             break;
@@ -976,8 +1028,8 @@ arg0->f10 = lbl_803ECA44;
 arg0->f0 = 0x4E434241;
 arg0->f14=arg1;
 arg0->f18=0;
-if(M2C_FIELD(arg1,u32*,0x20)!=0) {
-arg0->f18=(void*)fn_8000D7B8(M2C_FIELD(arg1,u32*,0x20)*4);
+if(((T_fn_800C2DD4_arg1 *)arg1)->f20!=0) {
+arg0->f18=(void*)fn_8000D7B8(((T_fn_800C2DD4_arg1 *)arg1)->f20*4);
 if(arg0->f18==0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
 fn_8037EEDC((s32)arg0->f18,0,(u32)((Obj803ECAB0 *)arg0->f14)->f20*4);
 for(i=0,off=0;i<(u32)((Obj803ECAB0 *)arg0->f14)->f20;off+=4,i++){

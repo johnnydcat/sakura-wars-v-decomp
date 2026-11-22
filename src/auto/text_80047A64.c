@@ -7,6 +7,12 @@
     u8 p0[0x30]; \
     f32 f30;
 typedef struct S_SetScaledVec80047B9C_80047A64 { S_SetScaledVec80047B9C_80047A64_MEMBERS } S_SetScaledVec80047B9C_80047A64;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_SetScaledVec80047B9C_src T_SetScaledVec80047B9C_src;
+#define T_SetScaledVec80047B9C_src_MEMBERS \
+    u8 p0[0xC]; \
+    u32 fC;
+struct T_SetScaledVec80047B9C_src { T_SetScaledVec80047B9C_src_MEMBERS };
 extern void *lbl_803E61F8[16];
 
 extern s32 lbl_8056FDA0;
@@ -115,9 +121,9 @@ void fn_80047B9C(void *arg0) {
 f32 fn_80022DB8(void *,u32);
 u32 raw;
 f32 t;
-raw=M2C_FIELD(((Obj803E61F8 *)arg0)->f2C,u32 *,0xC);
+raw=((T_SetScaledVec80047B9C_src *)((Obj803E61F8 *)arg0)->f2C)->fC;
 t=fn_80022DB8(arg0,((raw>>24)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000)));
-SetScaledVec80047B9C(arg0,M2C_FIELD(arg0,f32 **,0x2C),t);
+SetScaledVec80047B9C(arg0,((Obj803E61F8 *)arg0)->f2C,t);
 }
 
 void fn_80047C50(Obj803E61F8 *arg0) {

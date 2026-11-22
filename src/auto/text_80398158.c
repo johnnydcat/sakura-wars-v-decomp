@@ -3,7 +3,7 @@
 #include "cls/S8039828C.h"
 #include "cls/S80398588.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S80398158: first parameter of fn_80398158 */
+/* S80398158: first parameter of fn_80398158; merged: S8039838C */
 #define S80398158_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
@@ -80,11 +80,6 @@ typedef struct S80398268 { S80398268_MEMBERS } S80398268;
     u8 p0[0x1C]; \
     s32 f1C;
 typedef struct S80398380 { S80398380_MEMBERS } S80398380;
-/* S8039838C: first parameter of fn_8039838C */
-#define S8039838C_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-typedef struct S8039838C { S8039838C_MEMBERS } S8039838C;
 /* S803983A8: first parameter of fn_803983A8 */
 #define S803983A8_MEMBERS \
     u8 p0[0x4]; \
@@ -125,6 +120,13 @@ typedef struct S80398434 { S80398434_MEMBERS } S80398434;
     s32 f1C; \
     u8 f20;
 typedef struct S803984B8 { S803984B8_MEMBERS } S803984B8;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_8056EAF0 T_lbl_8056EAF0;
+#define T_lbl_8056EAF0_MEMBERS \
+    u8 p0[0x8]; \
+    s32 f8; \
+    s32 fC;
+struct T_lbl_8056EAF0 { T_lbl_8056EAF0_MEMBERS };
 
 typedef struct PaletteDesc98D20 { u32 type,bits,count,size; } PaletteDesc98D20;
 
@@ -247,7 +249,7 @@ s32 fn_80398380(S80398380 *arg0) {
     return arg0->f1C & 0x8000;
 }
 
-s32 fn_8039838C(S8039838C *arg0) {
+s32 fn_8039838C(S80398158 *arg0) {
     return arg0->f8 & 0x8000;
 }
 
@@ -303,10 +305,10 @@ s32 fn_80398434(S80398434 *arg0) {
     extern u8 lbl_8056EAF0[720];
 
     fn_8039C840();
-    arg0->f14 = M2C_FIELD(lbl_8056EAF0, s32 *, 8);
+    arg0->f14 = ((T_lbl_8056EAF0 *)lbl_8056EAF0)->f8;
     arg0->f4 = fn_8039C84C();
     arg0->f6 = fn_8039C854();
-    arg0->fC = M2C_FIELD(lbl_8056EAF0, s32 *, 0xC);
+    arg0->fC = ((T_lbl_8056EAF0 *)lbl_8056EAF0)->fC;
     arg0->f1C |= 0xC000;
     return 1;
 }

@@ -70,6 +70,12 @@ s32 fn_8001F110(void *, u32);
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 #define ABDA_SWAP16(x) ((u16) (((x) >> 8) | ((x) << 8)))
 
+typedef struct V_fn_8001DC68_arg0_fB0_off {
+    s32 f0;
+    s32 f4;
+    u8 p8[0x2];
+    u8 fA;
+} V_fn_8001DC68_arg0_fB0_off;
 void fn_8001DC68(S8001DC68 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8001F110(void *, u32);
     s32 off;
@@ -79,15 +85,19 @@ void fn_8001DC68(S8001DC68 *arg0, s32 arg1, s32 arg2) {
         for (i = 0, off = 0; i < arg0->fAC; i++) {
             fn_8001F110(arg0->f8C, i);
             if (((Obj803E5148_f14 *)((void *)arg0->f8C->f14))->f4 == (u32) arg1) {
-                M2C_FIELD(arg0->fB0 + off, u8 *, 0xA) |= 1;
-                M2C_FIELD(arg0->fB0 + off, s32 *, 0) = arg1;
-                M2C_FIELD(arg0->fB0 + off, s32 *, 4) = arg2;
+                ((V_fn_8001DC68_arg0_fB0_off *)(arg0->fB0 + off))->fA |= 1;
+                ((V_fn_8001DC68_arg0_fB0_off *)(arg0->fB0 + off))->f0 = arg1;
+                ((V_fn_8001DC68_arg0_fB0_off *)(arg0->fB0 + off))->f4 = arg2;
             }
             off += 0xC;
         }
     }
 }
 
+typedef struct V_fn_8001DD18_arg0_fB0_offset {
+    u8 p0[0x8];
+    s8 f8;
+} V_fn_8001DD18_arg0_fB0_offset;
 void fn_8001DD18(S8001DD18 *arg0, u32 arg1, s8 arg2) {
     void fn_80020A60(void *, s8, s8);
     void *node;
@@ -95,7 +105,7 @@ void fn_8001DD18(S8001DD18 *arg0, u32 arg1, s8 arg2) {
 
     if (!(arg0->f0 & 0x40000000) && arg1 < arg0->fAC && arg0->fB0) {
         offset = arg1 * 12;
-        M2C_FIELD(((u8 *)arg0->fB0) + offset, s8 *, 8) = arg2;
+        ((V_fn_8001DD18_arg0_fB0_offset *)(((u8 *)arg0->fB0) + offset))->f8 = arg2;
         if (arg0->f98) {
             fn_8001F110(arg0->f8C, arg1);
             if (arg0->fB0) {
@@ -117,12 +127,16 @@ void fn_8001DD18(S8001DD18 *arg0, u32 arg1, s8 arg2) {
 
 void fn_80020A60(void *, s8, s8);
 
+typedef struct V_fn_8001DE18_arg0_fB0_offset {
+    u8 p0[0x9];
+    s8 f9;
+} V_fn_8001DE18_arg0_fB0_offset;
 void fn_8001DE18(S8001DD18 *arg0, u32 arg1, s8 arg2) {
     void *node;
     u32 offset;
     if (!(arg0->f0 & 0x40000000) && arg1 < arg0->fAC && arg0->fB0) {
         offset = arg1 * 12;
-        M2C_FIELD(((u8 *)arg0->fB0)+offset,s8 *,9) = arg2;
+        ((V_fn_8001DE18_arg0_fB0_offset *)(((u8 *)arg0->fB0)+offset))->f9 = arg2;
         if (arg0->f98) {
             fn_8001F110(arg0->f8C,arg1);
             if (arg0->fB0) {
@@ -184,6 +198,10 @@ fail:
 return 0;
 }
 
+typedef struct V_fn_8001E0A4_arg0_arg1_8 {
+    u8 p0[0x20];
+    u8 * f20;
+} V_fn_8001E0A4_arg0_arg1_8;
 s32 fn_8001E0A4(s32 arg0, u32 arg1) {
     s32 flags;
     u32 x;
@@ -194,7 +212,7 @@ s32 fn_8001E0A4(s32 arg0, u32 arg1) {
         if (!(!ABDA_SWAP16(flags) & 0x100)) {
             x = ((S8001E0A4 *)arg0)->f14;
             if (arg1 < ABDA_SWAP32(x)) {
-                p = M2C_FIELD((u8 *) arg0 + (arg1 * 8), u8 **, 0x20);
+                p = ((V_fn_8001E0A4_arg0_arg1_8 *)((u8 *) arg0 + (arg1 * 8)))->f20;
                 if (p != NULL) {
                     x = ((T_fn_8001E0A4_p *)p)->f8;
                     return (s32) (p + ABDA_SWAP32(x));

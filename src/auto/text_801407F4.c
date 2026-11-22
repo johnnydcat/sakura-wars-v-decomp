@@ -12,9 +12,17 @@ typedef struct T_S_SelValue8013AC4C_801407F4_21C { T_S_SelValue8013AC4C_801407F4
     u8 p0[0x21C]; \
     struct T_S_SelValue8013AC4C_801407F4_21C *f21C;
 typedef struct S_SelValue8013AC4C_801407F4 { S_SelValue8013AC4C_801407F4_MEMBERS } S_SelValue8013AC4C_801407F4;
-/* Obj80400FC0: vtable lbl_80400FC0 (auto/text_801407F4.c) */
-#define Obj80400FC0_MEMBERS
-typedef struct Obj80400FC0 { u8 unused; } Obj80400FC0;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
+typedef struct T_fn_80140850_state T_fn_80140850_state;
+#define T_lbl_8056FFBC_MEMBERS \
+    u8 p0[0xBB0]; \
+    u32 fBB0;
+struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
+#define T_fn_80140850_state_MEMBERS \
+    u8 p0[0x4]; \
+    volatile u32 f4;
+struct T_fn_80140850_state { T_fn_80140850_state_MEMBERS };
 
 extern void *lbl_80400FC0[];
 M2C_UNK fn_801C19C8(void *, s32);
@@ -114,6 +122,10 @@ void *fn_801407F4(void *arg0) {
     return arg0;
 }
 
+typedef struct V_fn_80140850_list {
+    u8 p0[0x90];
+    u32 f90;
+} V_fn_80140850_list;
 void fn_80140850(void *arg0, s32 arg1) {
     M2C_UNK fn_801BC2B8(void *, s32);
     extern s32 lbl_8056FFBC;
@@ -127,10 +139,10 @@ void fn_80140850(void *arg0, s32 arg1) {
     switch (arg1) {
     case 12:
         if (state->unk94 == 0x4E3F) {
-            count = M2C_FIELD(lbl_8056FFBC, u32 *, 0xBB0);
+            count = ((T_lbl_8056FFBC *)lbl_8056FFBC)->fBB0;
             list = (void **) (lbl_8056FFBC + 0xBB4);
             for (i = 0; i < count; i++) {
-                if (M2C_FIELD(*list, u32 *, 0x90) == state->unk90) {
+                if (((V_fn_80140850_list *)*list)->f90 == state->unk90) {
                     state->unkB0 &= ~4;
                     state->flags |= 1;
                     break;
@@ -142,7 +154,7 @@ void fn_80140850(void *arg0, s32 arg1) {
     case 13:
         if (state->unk94 == 0x4E3F && (state->flags & 1)) {
             state->unkB0 |= 4;
-            state->flags = M2C_FIELD(state, volatile u32 *, 4) & ~1; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+            state->flags = ((T_fn_80140850_state *)state)->f4 & ~1; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         }
         break;
     }

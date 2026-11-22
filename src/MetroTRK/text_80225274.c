@@ -1,6 +1,15 @@
 /* MetroTRK Os/dolphin/dolphin_trk.c (file boundaries from the Skyward Sword decomp's TRK_MINNOW_DOLPHIN splits) */
 /* Functions from 0x80225274 to 0x80225598, a part of text_80224880.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_TRKInitializeTarget_state T_TRKInitializeTarget_state;
+#define T_TRKInitializeTarget_state_MEMBERS \
+    u8 p0[0x8C]; \
+    s32 f8C; \
+    u8 p90[0x8]; \
+    s32 f98;
+struct T_TRKInitializeTarget_state { T_TRKInitializeTarget_state_MEMBERS };
 typedef struct TRKCPUState { u8 pad0[0x238]; u32 DBAT3U; u8 pad1[1072 - 0x23C]; } TRKCPUState;
 
 
@@ -164,8 +173,8 @@ s32 TRKInitializeTarget(void) {
     extern u8 gTRKState[164];
     extern s32 lbl_805700A8;
     u8 *state = gTRKState;
-    M2C_FIELD(state, s32 *, 0x98) = 1;
-    M2C_FIELD(state, s32 *, 0x8C) = fn_80228114();
+    ((T_TRKInitializeTarget_state *)state)->f98 = 1;
+    ((T_TRKInitializeTarget_state *)state)->f8C = fn_80228114();
     lbl_805700A8 = 0xE0000000;
     return 0;
 }

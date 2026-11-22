@@ -3,16 +3,6 @@
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj803B34A0.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S8009920C: first parameter of fn_8009920C */
-#define S8009920C_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4;
-typedef struct S8009920C { S8009920C_MEMBERS } S8009920C;
-/* S80099F74: first parameter of fn_80099F74 */
-#define S80099F74_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-typedef struct S80099F74 { S80099F74_MEMBERS } S80099F74;
 /* S8009A2A0: first parameter of fn_8009A2A0 */
 #define S8009A2A0_MEMBERS \
     u8 p0[0x34]; \
@@ -21,11 +11,8 @@ typedef struct S8009A2A0 { S8009A2A0_MEMBERS } S8009A2A0;
 /* S8009A3D0: first parameter of fn_8009A3D0; merged: S8009A400, S8009A570 */
 #define S8009A3D0_MEMBERS \
     u8 p0[0x34]; \
-    void *f34;
+    struct T_fn_8009A3D0_p *f34;
 typedef struct S8009A3D0 { S8009A3D0_MEMBERS } S8009A3D0;
-/* S8009A498: first parameter of fn_8009A498 */
-#define S8009A498_MEMBERS
-typedef struct S8009A498 { u8 unused; } S8009A498;
 /* S8009A554: first parameter of fn_8009A554 */
 #define S8009A554_MEMBERS \
     u8 p0[0x34]; \
@@ -637,6 +624,10 @@ u32 fn_8009A570(S8009A3D0 *arg0, u32 arg1) {
 #pragma cplusplus off
 s32 fn_8009A5AC(void);
 #pragma cplusplus reset
+typedef struct V_fn_8009A5AC_temp_r3_x_24_x_8_0xFF00_x_24_x_8_0xFF0000 {
+    u8 p0[0x4];
+    s32 f4;
+} V_fn_8009A5AC_temp_r3_x_24_x_8_0xFF00_x_24_x_8_0xFF0000;
 s32 fn_8009A5AC(void) {
     void *fn_8009A3D0();
     T_fn_8009A3D0_p_f4 *temp_r3;
@@ -647,7 +638,7 @@ s32 fn_8009A5AC(void) {
         return 0;
     }
     x = temp_r3->f8;
-    return M2C_FIELD((u8 *) temp_r3 + (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000))), s32 *, 4);
+    return ((V_fn_8009A5AC_temp_r3_x_24_x_8_0xFF00_x_24_x_8_0xFF0000 *)((u8 *) temp_r3 + (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)))))->f4;
 }
 
 #pragma cplusplus off

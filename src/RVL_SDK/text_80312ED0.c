@@ -23,6 +23,12 @@ typedef struct S803133F0_gx { S803133F0_gx_MEMBERS } S803133F0_gx;
     u8 p6[0x5F6]; \
     u32 f5FC;
 typedef struct S_GXSetMisc_gx { S_GXSetMisc_gx_MEMBERS } S_GXSetMisc_gx;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_80312F50_gx T_fn_80312F50_gx;
+#define T_fn_80312F50_gx_MEMBERS \
+    u8 p0[0x5FC]; \
+    s32 f5FC;
+struct T_fn_80312F50_gx { T_fn_80312F50_gx_MEMBERS };
 typedef void *GXDataPointer;
 typedef struct GXFinishQueue { void *head; void *tail; } GXFinishQueue;
 s32 lbl_80570618;
@@ -50,6 +56,11 @@ u8 __GXIsGPFifoReady(void);
 
 void fn_803121E0(void);
 
+typedef struct V_GXSetMisc_GXData {
+    u8 p0[0x5F9];
+    u8 f5F9;
+    u8 f5FA;
+} V_GXSetMisc_GXData;
 void GXSetMisc(s32 arg0, u32 arg1) {
     extern GXDataPointer const __GXData;
     S_GXSetMisc_gx *gx;
@@ -65,10 +76,10 @@ void GXSetMisc(s32 arg0, u32 arg1) {
         }
         break;
     case 2:
-        M2C_FIELD(__GXData, u8 *, 0x5F9) = arg1 != 0;
+        ((V_GXSetMisc_GXData *)__GXData)->f5F9 = arg1 != 0;
         break;
     case 3:
-        M2C_FIELD(__GXData, u8 *, 0x5FA) = arg1 != 0;
+        ((V_GXSetMisc_GXData *)__GXData)->f5FA = arg1 != 0;
         break;
     }
 }
@@ -77,9 +88,9 @@ void fn_80312F50(void) {
     extern GXDataPointer const __GXData;
     void __GXSetDirtyState(void);
     void PPCSync(void);
-    void *gx = __GXData;
+    T_fn_80312F50_gx *gx = __GXData;
 
-    if (M2C_FIELD(gx, s32 *, 0x5FC) != 0) {
+    if (gx->f5FC != 0) {
         __GXSetDirtyState();
     }
     *(volatile s32 *)0xCC008000 = 0;
@@ -101,6 +112,10 @@ void fn_80312FB0(void) {
     PPCMtwpar(0x0C008000);
 }
 
+typedef struct V_fn_80312FF0_GXData {
+    u8 p0[0x5FA];
+    u8 f5FA;
+} V_fn_80312FF0_GXData;
 void fn_80312FF0(void){
 extern GXDataPointer const __GXData;
 extern volatile u16 *__memReg;
@@ -109,7 +124,7 @@ u8 __GXIsGPFifoReady(void);
 u32 last,now;
 u32 check;
 s64 start;
-if(M2C_FIELD(__GXData,u8*,0x5FA) && __GXIsGPFifoReady()){
+if(((V_fn_80312FF0_GXData *)__GXData)->f5FA && __GXIsGPFifoReady()){
 {
 u32 lo,hi,prev;
 u32 mem;
@@ -202,10 +217,14 @@ PPCSync();
 }
 }
 
+typedef struct V_GXFlushX_GXData {
+    u8 p0[0x5FC];
+    s32 f5FC;
+} V_GXFlushX_GXData;
 static inline void GXFlushX(void) {
     void __GXSetDirtyState(void);
     void PPCSync(void);
-    if (M2C_FIELD(__GXData, s32 *, 0x5FC)) {
+    if (((V_GXFlushX_GXData *)__GXData)->f5FC) {
         __GXSetDirtyState();
     }
     *(volatile u32 *)0xCC008000 = 0;
@@ -218,6 +237,10 @@ static inline void GXFlushX(void) {
     *(volatile u32 *)0xCC008000 = 0;
     PPCSync();
 }
+typedef struct V_GXSetDrawDoneX_GXData {
+    u8 p0[0x2];
+    u16 f2;
+} V_GXSetDrawDoneX_GXData;
 static inline void GXSetDrawDoneX(void) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -230,7 +253,7 @@ static inline void GXSetDrawDoneX(void) {
     GXFlushX();
     lbl_80570610 = 0;
     OSRestoreInterrupts(en);
-    M2C_FIELD(__GXData, u16 *, 2) = 0;
+    ((V_GXSetDrawDoneX_GXData *)__GXData)->f2 = 0;
 }
 static inline void GXWaitDrawDoneX(void) {
     M2C_UNK OSDisableInterrupts(void);

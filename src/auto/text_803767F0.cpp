@@ -79,6 +79,34 @@ typedef struct T803796EC_arg1 { T803796EC_arg1_MEMBERS } T803796EC_arg1;
     f32 f28; \
     f32 f2C;
 typedef struct S803767F0 { S803767F0_MEMBERS } S803767F0;
+/* S80378D00_var_r22: pointer type inferred from use (tinf): fn_80378D00:var_r22, fn_80378D00:var_r24 */
+#define S80378D00_var_r22_MEMBERS \
+    u8 p0[0x10]; \
+    f32 f10; \
+    f32 f14; \
+    f32 f18;
+typedef struct S80378D00_var_r22 { S80378D00_var_r22_MEMBERS } S80378D00_var_r22;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_80377A4C_arg2 T_fn_80377A4C_arg2;
+typedef struct T_fn_80378D00_var_r21 T_fn_80378D00_var_r21;
+typedef struct T_fn_80378D00_var_r21_2 T_fn_80378D00_var_r21_2;
+#define T_fn_80377A4C_arg2_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8; \
+    f32 fC;
+struct T_fn_80377A4C_arg2 { T_fn_80377A4C_arg2_MEMBERS };
+#define T_fn_80378D00_var_r21_MEMBERS \
+    u8 p0[0x10]; \
+    f32 f10; \
+    f32 f14; \
+    f32 f18;
+struct T_fn_80378D00_var_r21 { T_fn_80378D00_var_r21_MEMBERS };
+#define T_fn_80378D00_var_r21_2_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8;
+struct T_fn_80378D00_var_r21_2 { T_fn_80378D00_var_r21_2_MEMBERS };
 
 extern s32 lbl_80570A58;
 extern s32 lbl_80570A5C;
@@ -140,7 +168,7 @@ s32 fn_803767F0(S803767F0 *arg0, void *arg1) {
 
     fn_80378884(sp28, arg0);
     fn_80378884(sp8, arg1);
-    return fn_80377D60(0, 0, sp28, sp8) <= arg0->f20 + M2C_FIELD(arg1, f32 *, 0x20);
+    return fn_80377D60(0, 0, sp28, sp8) <= arg0->f20 + ((S803767F0 *)arg1)->f20;
 }
 
 s32 fn_8037686C(const CollSphere *arg0, const CollCapsule *arg1) {
@@ -510,10 +538,10 @@ f32 fn_80377A4C(const f32 *arg0, f32 *arg1, f32 *arg2) {
         x = ((S803767F0 *)arg0)->f18 * t + ((S803767F0 *)arg0)->f8;
         z = ((S803767F0 *)arg0)->f14 * t + ((S803767F0 *)arg0)->f4;
         y = ((S803767F0 *)arg0)->f10 * t + ((S803767F0 *)arg0)->f0;
-        M2C_FIELD(arg2, f32 *, 0xC) = lbl_805757B4;
-        M2C_FIELD(arg2, f32 *, 0x8) = x;
-        M2C_FIELD(arg2, f32 *, 0x0) = y;
-        M2C_FIELD(arg2, f32 *, 0x4) = z;
+        ((T_fn_80377A4C_arg2 *)arg2)->fC = lbl_805757B4;
+        ((T_fn_80377A4C_arg2 *)arg2)->f8 = x;
+        ((T_fn_80377A4C_arg2 *)arg2)->f0 = y;
+        ((T_fn_80377A4C_arg2 *)arg2)->f4 = z;
     }
     return lbl_805757B0;
 }
@@ -1036,14 +1064,14 @@ M2C_UNK fn_803A1010(void *,void *);
     temp_f30 = lbl_805757BC;
     var_r20 = 0;
     do {
-        if (fn_8039DF18(M2C_FIELD(var_r21,f32 *,0x10)) < temp_f30) {
-            M2C_FIELD(var_r21,f32 *,0x10) = temp_f29;
+        if (fn_8039DF18(((T_fn_80378D00_var_r21 *)var_r21)->f10) < temp_f30) {
+            ((T_fn_80378D00_var_r21 *)var_r21)->f10 = temp_f29;
         }
-        if (fn_8039DF18(M2C_FIELD(var_r21,f32 *,0x14)) < temp_f30) {
-            M2C_FIELD(var_r21,f32 *,0x14) = temp_f29;
+        if (fn_8039DF18(((T_fn_80378D00_var_r21 *)var_r21)->f14) < temp_f30) {
+            ((T_fn_80378D00_var_r21 *)var_r21)->f14 = temp_f29;
         }
-        if (fn_8039DF18(M2C_FIELD(var_r21,f32 *,0x18)) < temp_f30) {
-            M2C_FIELD(var_r21,f32 *,0x18) = temp_f29;
+        if (fn_8039DF18(((T_fn_80378D00_var_r21 *)var_r21)->f18) < temp_f30) {
+            ((T_fn_80378D00_var_r21 *)var_r21)->f18 = temp_f29;
         }
         var_r20 += 1;
         var_r21 += 8;
@@ -1094,19 +1122,19 @@ block_25:
                 var_r20_2 = 0;
                 do {
                     *var_r23 = fn_80377790(var_r25, var_r24, &hit[0]);
-                    var_f2 = M2C_FIELD(var_r22,f32 *,0x10);
+                    var_f2 = ((S80378D00_var_r22 *)var_r22)->f10;
                     if (zero != var_f2) {
                         var_f0 = hit[0];
-                        var_f1 = M2C_FIELD(var_r21_2,f32 *,0x0);
+                        var_f1 = ((T_fn_80378D00_var_r21_2 *)var_r21_2)->f0;
                     } else {
-                        var_f2 = M2C_FIELD(var_r22,f32 *,0x14);
+                        var_f2 = ((S80378D00_var_r22 *)var_r22)->f14;
                         if (zero != var_f2) {
                             var_f0 = hit[1];
-                            var_f1 = M2C_FIELD(var_r21_2,f32 *,0x4);
+                            var_f1 = ((T_fn_80378D00_var_r21_2 *)var_r21_2)->f4;
                         } else {
                             var_f0 = hit[2];
-                            var_f1 = M2C_FIELD(var_r21_2,f32 *,0x8);
-                            var_f2 = M2C_FIELD(var_r22,f32 *,0x18);
+                            var_f1 = ((T_fn_80378D00_var_r21_2 *)var_r21_2)->f8;
+                            var_f2 = ((S80378D00_var_r22 *)var_r22)->f18;
                         }
                     }
                     temp_f0 = (var_f0 - var_f1) / var_f2;

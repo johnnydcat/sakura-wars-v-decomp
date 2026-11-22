@@ -14,10 +14,55 @@ typedef struct T800767DC_p { T800767DC_p_MEMBERS } T800767DC_p;
 #define TPushFloatArg80078F1C_q_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
-    void *f8; \
+    struct TPushFloatArg80078F1C_q_f8 *f8; \
     f32 fC; \
     s32 f10;
 typedef struct TPushFloatArg80078F1C_q { TPushFloatArg80078F1C_q_MEMBERS } TPushFloatArg80078F1C_q;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T800767DC_p_f8 T800767DC_p_f8;
+typedef struct TPushFloatArg80078F1C_q_f8 TPushFloatArg80078F1C_q_f8;
+typedef struct T_lbl_805709A0 T_lbl_805709A0;
+typedef struct Obj80439F90_f8 Obj80439F90_f8;
+typedef struct T_lbl_803E8510 T_lbl_803E8510;
+#define T800767DC_p_f8_MEMBERS \
+    u8 p0[0x8]; \
+    s32 f8;
+struct T800767DC_p_f8 { T800767DC_p_f8_MEMBERS };
+#define TPushFloatArg80078F1C_q_f8_MEMBERS \
+    u8 p0[0x8]; \
+    s32 f8;
+struct TPushFloatArg80078F1C_q_f8 { TPushFloatArg80078F1C_q_f8_MEMBERS };
+#define T_lbl_805709A0_MEMBERS \
+    u8 p0[0x28]; \
+    s32 f28;
+struct T_lbl_805709A0 { T_lbl_805709A0_MEMBERS };
+#define Obj80439F90_f8_MEMBERS \
+    u8 p0[0x8]; \
+    s32 f8;
+struct Obj80439F90_f8 { Obj80439F90_f8_MEMBERS };
+#define T_lbl_803E8510_MEMBERS \
+    u8 unused;
+struct T_lbl_803E8510 { T_lbl_803E8510_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_803E8510_2 T_lbl_803E8510_2;
+#define T_lbl_803E8510_2_MEMBERS \
+    u8 unused;
+struct T_lbl_803E8510_2 { T_lbl_803E8510_2_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_803E8510_3 T_lbl_803E8510_3;
+#define T_lbl_803E8510_3_MEMBERS \
+    u8 unused;
+struct T_lbl_803E8510_3 { T_lbl_803E8510_3_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_803E8510_4 T_lbl_803E8510_4;
+#define T_lbl_803E8510_4_MEMBERS \
+    u8 unused;
+struct T_lbl_803E8510_4 { T_lbl_803E8510_4_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_803E8510_5 T_lbl_803E8510_5;
+#define T_lbl_803E8510_5_MEMBERS \
+    u8 unused;
+struct T_lbl_803E8510_5 { T_lbl_803E8510_5_MEMBERS };
 extern void *lbl_803E8510[];
 extern void *lbl_803E8538[];
 void *fn_803AF448(void *);
@@ -26,18 +71,18 @@ s32 fn_803ACD98(s32 *, s32, s32, M2C_UNK);
 s32 strlen(s32);
 static inline void PushIntArg80078F1C(void *list, s32 v) {
     T800767DC_p *q = (T800767DC_p *)fn_803AF448(list);
-    void *str;
+    T800767DC_p_f8 *str;
     q->f4 = 0; q->f10 = 0; q->fC = v;
     str = q->f8;
-    if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
+    if (str && --str->f8 == 0) fn_8037D0E8(str, 0);
     q->f8 = NULL;
 }
 static inline void PushFloatArg80078F1C(void *list, f32 v) {
     TPushFloatArg80078F1C_q *q = (TPushFloatArg80078F1C_q *)fn_803AF448(list);
-    void *str;
+    TPushFloatArg80078F1C_q_f8 *str;
     q->f4 = 0; q->f10 = 1; q->fC = v;
     str = q->f8;
-    if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
+    if (str && --str->f8 == 0) fn_8037D0E8(str, 0);
     q->f8 = NULL;
 }
 typedef struct { s32 hi,lo; } Pair76;
@@ -110,6 +155,10 @@ arg0->fAC=0.0f;
 arg0->f4|=0x8000;
 }
 
+typedef struct V_fn_8007660C_lbl_8043B210 {
+    u8 p0[0x44];
+    f32 f44;
+} V_fn_8007660C_lbl_8043B210;
 void fn_8007660C(Obj803E8538 *arg0) {
     extern M2C_UNK lbl_8043B210[24];
     f32 temp_f0;
@@ -119,7 +168,7 @@ void fn_8007660C(Obj803E8538 *arg0) {
     f32 temp_f4;
 
     if (arg0->f4 & 0x8000) {
-        temp_f2 = (f32) (u32) lbl_8043B210[0] * M2C_FIELD(&lbl_8043B210, f32 *, 0x44);
+        temp_f2 = (f32) (u32) lbl_8043B210[0] * ((V_fn_8007660C_lbl_8043B210 *)&lbl_8043B210)->f44;
         arg0->fAC = arg0->fAC + temp_f2;
         if (arg0->fAC > arg0->fA8) {
             arg0->fAC = arg0->fA8;
@@ -165,7 +214,7 @@ void fn_800766A0(Obj803E8538 *arg0) {
 
     if (!(arg0->f9C <= 0.0f)) {
         fn_800AED0C(state, arg0->f94, arg0->f98, 1, 1);
-        var_r31 = M2C_FIELD(lbl_805709A0, s32 *, 0x28);
+        var_r31 = ((T_lbl_805709A0 *)lbl_805709A0)->f28;
         fn_8036EB8C(var_r31, &sp1C, &sp18);
         fn_8036ED10(var_r31, &sp14, &sp10);
         fn_8036ECD0(var_r31, &spC, &sp8);
@@ -201,12 +250,12 @@ void fn_800766A0(Obj803E8538 *arg0) {
 
 void fn_800767DC(Obj803E8538 *arg0, void *arg1, s8 *arg2) {
     u8 *p;
-    void *str;
+    Obj80439F90_f8 *str;
     s32 len;
     p = (u8 *)fn_803AF448(arg1);
     ((T800767DC_p *)p)->f4 = 1; ((T800767DC_p *)p)->f10 = 2;
     str = ((T800767DC_p *)p)->f8;
-    if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
+    if (str && --str->f8 == 0) fn_8037D0E8(str, 0);
     if (arg2 && *arg2) {
         len = strlen((s32)arg2);
         if (!arg2 || len <= 0) str = NULL;
@@ -280,11 +329,19 @@ typedef struct {
 } S3;
 extern S3 lbl_803E8578;
 
+typedef struct V_fn_80076D70_lbl_803E8510 {
+    u8 p0[0x1C];
+    S3 f1C;
+} V_fn_80076D70_lbl_803E8510;
+typedef struct V_fn_80076D70_lbl_803E8510_2 {
+    u8 p0[0x8];
+    S3 f8;
+} V_fn_80076D70_lbl_803E8510_2;
 void fn_80076D70(void) {
     extern S3 lbl_803C9750;
 
-    M2C_FIELD(lbl_803E8510, S3 *, 8) = lbl_803E8578;
-    M2C_FIELD(lbl_803E8510, S3 *, 0x1C) = lbl_803C9750;
+    ((V_fn_80076D70_lbl_803E8510_2 *)lbl_803E8510)->f8 = lbl_803E8578;
+    ((V_fn_80076D70_lbl_803E8510 *)lbl_803E8510)->f1C = lbl_803C9750;
 }
 
 #pragma force_active on

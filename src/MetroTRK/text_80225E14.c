@@ -2,6 +2,57 @@
 /* Functions from 0x80225E14 to 0x80226438, a part of text_80224880.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/S80226008.h"
+/* structs of this unit (struct conversion, hgen) */
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_80225E14_header T_fn_80225E14_header;
+typedef struct T_fn_80226130_buf T_fn_80226130_buf;
+typedef struct T_fn_80226130_msg T_fn_80226130_msg;
+typedef struct T_fn_80226248_buf T_fn_80226248_buf;
+typedef struct T_fn_80226248_msg T_fn_80226248_msg;
+typedef struct T_fn_8022632C_buf T_fn_8022632C_buf;
+typedef struct T_fn_8022632C_msg T_fn_8022632C_msg;
+#define T_fn_80225E14_header_MEMBERS \
+    u8 p0[0x4]; \
+    u8 f4; \
+    u8 p5[0x7]; \
+    u16 fC;
+struct T_fn_80225E14_header { T_fn_80225E14_header_MEMBERS };
+#define T_fn_80226130_buf_MEMBERS \
+    u8 p0[0x4]; \
+    u8 f4; \
+    u8 p5[0x3]; \
+    s8 f8; \
+    u8 p9[0x3]; \
+    s16 fC;
+struct T_fn_80226130_buf { T_fn_80226130_buf_MEMBERS };
+#define T_fn_80226130_msg_MEMBERS \
+    u8 p0[0x14]; \
+    s32 f14; \
+    u8 p18[0x4]; \
+    s32 f1C;
+struct T_fn_80226130_msg { T_fn_80226130_msg_MEMBERS };
+#define T_fn_80226248_buf_MEMBERS \
+    u8 p0[0x4]; \
+    u8 f4; \
+    u8 p5[0x3]; \
+    void *f8;
+struct T_fn_80226248_buf { T_fn_80226248_buf_MEMBERS };
+#define T_fn_80226248_msg_MEMBERS \
+    u8 p0[0x1C]; \
+    s32 f1C;
+struct T_fn_80226248_msg { T_fn_80226248_msg_MEMBERS };
+#define T_fn_8022632C_buf_MEMBERS \
+    u8 p0[0x4]; \
+    u8 f4; \
+    u8 p5[0xB]; \
+    u8 f10;
+struct T_fn_8022632C_buf { T_fn_8022632C_buf_MEMBERS };
+#define T_fn_8022632C_msg_MEMBERS \
+    u8 p0[0x1C]; \
+    s32 f1C; \
+    u8 p20[0x4]; \
+    s32 f24;
+struct T_fn_8022632C_msg { T_fn_8022632C_msg_MEMBERS };
 
 typedef struct TRKMessageBuffer {
     /* 0x000 */ s32 isInUse;
@@ -18,6 +69,10 @@ M2C_UNK fn_80225DA8(s32 arg0);
 
 s32 fn_80225DF8(u8 *arg0);
 
+typedef struct V_fn_80225E14_msg {
+    u8 p0[0x20];
+    u16 f20;
+} V_fn_80225E14_msg;
 s32 fn_80225E14(s32 arg0,u8 *arg1,u32 *arg2,s32 *arg3,s32 arg4,s32 arg5) {
 s32 fn_8022502C(s32*,s32,s32);
 s32 fn_80226818(s32*,s32*);
@@ -48,10 +103,10 @@ chunk=0x800;
 if(*arg2-offset<=0x800) chunk=*arg2-offset;
 command=0xD0;
 if(arg5) command=0xD1;
-M2C_FIELD(header,u8*,4)=command;
+((T_fn_80225E14_header *)header)->f4=command;
 header[0]=arg5?0x40:chunk+0x40;
 header[2]=arg0;
-M2C_FIELD(header,u16*,0xC)=chunk;
+((T_fn_80225E14_header *)header)->fC=chunk;
 fn_80226818(&id,&buffer);
 error=fn_80226C50(buffer,header,0x40);
 if(!arg5 && !error) error=fn_80226C50(buffer,(s32*)(arg1+offset),chunk);
@@ -59,8 +114,8 @@ if(!error) {
 if(arg4) {
 error=fn_80226008(buffer,&reply);
 if(!error) msg=TRKGetBuffer(reply);
-actual=M2C_FIELD(msg,u16*,0x20);
-status=(u8)M2C_FIELD(msg,u32*,0x1C);
+actual=((V_fn_80225E14_msg *)msg)->f20;
+status=(u8)((S80226008 *)msg)->f1C;
 if(arg5 && !error && actual<=chunk) {
 fn_80226928(msg,0x40);
 error=fn_80226E84(msg,arg1+offset,actual);
@@ -128,10 +183,10 @@ s32 fn_80226130(u8 *arg0, u8 arg1, s32 *arg2, s32 *arg3) {
     TRKMessageBuffer *msg;
     fn_8022502C(buf, 0, 0x40);
     *arg2 = 0;
-    M2C_FIELD(buf,u8 *,4) = 0xD2;
+    ((T_fn_80226130_buf *)buf)->f4 = 0xD2;
     buf[0] = fn_80225DF8(arg0) + 0x41;
-    M2C_FIELD(buf,s8 *,8) = arg1;
-    M2C_FIELD(buf,s16 *,12) = fn_80225DF8(arg0) + 1;
+    ((T_fn_80226130_buf *)buf)->f8 = arg1;
+    ((T_fn_80226130_buf *)buf)->fC = fn_80225DF8(arg0) + 1;
     fn_80226818(&spC, &sp8);
     result = fn_80226C50(sp8,buf,0x40);
     if (result == 0) result = fn_80226C50(sp8,(s32 *)arg0,fn_80225DF8(arg0)+1);
@@ -139,8 +194,8 @@ s32 fn_80226130(u8 *arg0, u8 arg1, s32 *arg2, s32 *arg3) {
         *arg3 = 0;
         result = fn_80226008(sp8,&sp10);
         if (result == 0) msg = TRKGetBuffer(sp10);
-        *arg3 = M2C_FIELD(msg,s32 *,0x1C);
-        *arg2 = M2C_FIELD(msg,s32 *,0x14);
+        *arg3 = ((T_fn_80226130_msg *)msg)->f1C;
+        *arg2 = ((T_fn_80226130_msg *)msg)->f14;
         fn_802268D8(sp10);
     }
     fn_802268D8(spC);
@@ -161,9 +216,9 @@ s32 fn_80226248(void *arg0, s32 *arg1) {
     TRKMessageBuffer *msg;
 
     fn_8022502C(buf, 0, 0x40);
-    M2C_FIELD(buf, u8 *, 4) = 0xD3;
+    ((T_fn_80226248_buf *)buf)->f4 = 0xD3;
     buf[0] = 0x40;
-    M2C_FIELD(buf, void **, 8) = arg0;
+    ((T_fn_80226248_buf *)buf)->f8 = arg0;
     result = fn_80226818(&spC, &sp8);
     if (result == 0) {
         result = fn_80226C50(sp8, buf, 0x40);
@@ -175,7 +230,7 @@ s32 fn_80226248(void *arg0, s32 *arg1) {
             msg = TRKGetBuffer(sp10);
         }
         if (result == 0) {
-            *arg1 = M2C_FIELD(msg, s32 *, 0x1C);
+            *arg1 = ((T_fn_80226248_msg *)msg)->f1C;
         }
         fn_802268D8(sp10);
     }
@@ -196,11 +251,11 @@ s32 sp8;
 s32 result;
 TRKMessageBuffer *msg;
 fn_8022502C(buf,0,0x40);
-M2C_FIELD(buf,u8*,4)=0xd4;
+((T_fn_8022632C_buf *)buf)->f4=0xd4;
 buf[0]=0x40;
 buf[2]=arg0;
 buf[3]=*arg1;
-M2C_FIELD(buf,u8*,0x10)=arg2;
+((T_fn_8022632C_buf *)buf)->f10=arg2;
 result=fn_80226818(&spC,&sp8);
 if(result==0) result=fn_80226C50(sp8,buf,0x40);
 if(result==0) {
@@ -210,8 +265,8 @@ result=fn_80226008(sp8,&sp10);
 if(result==0) {
 msg=TRKGetBuffer(sp10);
 if(msg!=NULL) {
-*arg3=M2C_FIELD(msg,s32*,0x1c);
-*arg1=M2C_FIELD(msg,s32*,0x24);
+*arg3=((T_fn_8022632C_msg *)msg)->f1C;
+*arg1=((T_fn_8022632C_msg *)msg)->f24;
 }
 }
 fn_802268D8(sp10);

@@ -12,6 +12,29 @@
     s32 f74; \
     void *f78;
 typedef struct S8036FD00 { S8036FD00_MEMBERS } S8036FD00;
+#include "cls/S8039289C.h"
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_805709A0 T_lbl_805709A0;
+typedef struct T_fn_8036FED8_obj T_fn_8036FED8_obj;
+typedef struct T_fn_8036FED8_obj_f8 T_fn_8036FED8_obj_f8;
+typedef struct T_8036FAFC_3 T_8036FAFC_3;
+#define T_lbl_805709A0_MEMBERS \
+    u8 p0[0x120]; \
+    s32 f120; \
+    s32 f124;
+struct T_lbl_805709A0 { T_lbl_805709A0_MEMBERS };
+#define T_fn_8036FED8_obj_MEMBERS \
+    u8 p0[0x8]; \
+    struct T_fn_8036FED8_obj_f8 *f8;
+struct T_fn_8036FED8_obj { T_fn_8036FED8_obj_MEMBERS };
+#define T_fn_8036FED8_obj_f8_MEMBERS \
+    s32 f0; \
+    void *f4;
+struct T_fn_8036FED8_obj_f8 { T_fn_8036FED8_obj_f8_MEMBERS };
+#define T_8036FAFC_3_MEMBERS \
+    u8 p0[0x8]; \
+    s32 f8;
+struct T_8036FAFC_3 { T_8036FAFC_3_MEMBERS };
 
 extern s32 lbl_80570A58;
 extern s32 lbl_80570A5C;
@@ -269,7 +292,7 @@ s32 fn_8036FE6C(S8036FD00 *arg0, s32 arg1) {
         arg0->f74 = 0;
         fn_8036FDE4(arg0);
     }
-    return M2C_FIELD(arg0->f78, s32 *, 8) + (arg1 * 0xA0);
+    return ((T_8036FAFC_3 *)arg0->f78)->f8 + (arg1 * 0xA0);
 }
 
 void fn_8036FEC8(s32 arg0) {
@@ -284,6 +307,10 @@ void fn_8036FED0(s32 arg0) {
 
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
+typedef struct V_fn_8036FED8_arg0 {
+    u8 p0[0x6C];
+    f32 f6C;
+} V_fn_8036FED8_arg0;
 s32 fn_8036FED8(Obj80439300 *arg0,s32 arg1){
 void *fn_80362AA4(s32,s32,s32);
 s32 fn_80372F34(s32);
@@ -294,7 +321,7 @@ extern s32 lbl_805709A0;
 extern const f32 lbl_80575768;
 s32 mgr=lbl_805709A0;
 s32 handle;
-void *obj;
+T_fn_8036FED8_obj *obj;
 s32 mode;
 if(arg0->f78&&arg0->f74){
 arg0->f74=0;fn_8036FDE4(arg0);}
@@ -302,15 +329,15 @@ if(!(arg0->f4&0x20000000))return 0;
 handle=fn_80372F34(0x58);if(!handle)return 0;
 fn_8039289C(handle,3,(mode=0,arg1&&(mode=2),mode));
 if(!((void *)arg0->f78))
-fn_803967D4((void*)handle,(u8*)arg0+0x3C,((void *)arg0->f70),(u8*)arg0+0x5C,M2C_FIELD(arg0,f32*,0x6C),lbl_80575768);
+fn_803967D4((void*)handle,(u8*)arg0+0x3C,((void *)arg0->f70),(u8*)arg0+0x5C,((V_fn_8036FED8_arg0 *)arg0)->f6C,lbl_80575768);
 else fn_80396A64((void*)handle,(u8*)arg0+0x3C,((void *)arg0->f78),lbl_80575768);
 fn_80392908(handle);
-M2C_FIELD(mgr,s32*,0x124)=1;
-M2C_FIELD(handle,s32*,0x48)=M2C_FIELD(mgr,s32*,0x120);
-M2C_FIELD(handle,s32*,0x4C)=arg0->f58;
+((T_lbl_805709A0 *)mgr)->f124=1;
+((S8039289C *)handle)->f48=((T_lbl_805709A0 *)mgr)->f120;
+((S8039289C *)handle)->f4C=arg0->f58;
 obj=fn_80362AA4(mgr,7,2);if(!obj)return 0;
-M2C_FIELD(M2C_FIELD(obj,void**,8),void**,4)=fn_8036FA90;
-M2C_FIELD(M2C_FIELD(obj,void**,8),s32*,0)=handle;
+obj->f8->f4=fn_8036FA90;
+obj->f8->f0=handle;
 return 1;}
 #pragma global_optimizer reset
 
