@@ -15,25 +15,6 @@ typedef struct S802B8A70 { S802B8A70_MEMBERS } S802B8A70;
     s32 f8;
 typedef struct S802B8BB0 { S802B8BB0_MEMBERS } S802B8BB0;
 
-#pragma cplusplus on
-struct VSlotsArg {
-    virtual void s00();
-    virtual void s01(void *);
-};
-extern "C" { static inline void CallSlot01Arg(VSlotsArg *p, void *a) { p->s01(a); } }
-struct VSlots {
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
-    virtual void s08(); virtual void s09(); virtual void s10(); virtual void s11();
-    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
-    virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
-    virtual void s20(void *, s32, s32);
-};
-extern "C" { static inline void CallSlot00(VSlots *p) { p->s00(); } }
-extern "C" { static inline void CallSlot01(VSlots *p) { p->s01(); } }
-extern "C" { static inline void CallSlot20(VSlots *p, void *a, s32 b, s32 c) { p->s20(a, b, c); } }
-#pragma cplusplus reset
-
 void fn_802B8A70(S802B8A70 *arg0) {
 void OSPanic(const char*,s32,const char*,...);
 extern char lbl_8056F5E0[6];

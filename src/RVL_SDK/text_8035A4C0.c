@@ -11,16 +11,10 @@ typedef struct GXColor { u8 r, g, b, a; } GXColor;
 extern u32 lbl_80435928[32];
 extern u32 lbl_804359A8[6];
 
-
 volatile u32 __IPCRegs[8] : 0xCD000000;
 volatile u32 __SIRegs[64] : 0xCD006400;
 
-#pragma cplusplus on
-extern "C" void OSRegisterVersion(const char *id);
-
-extern "C" s32 Si_80435820[];
-extern "C" const char *__SIVersion;
-#pragma cplusplus reset
+void OSRegisterVersion(const char *id);
 
 void (*OSSetErrorHandler(u16 error, void (*handler)(u16,void*,...)))(u16,void*,...);
 

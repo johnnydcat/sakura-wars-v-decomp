@@ -52,20 +52,7 @@ static PtmfConst lbl_803E90C0_ptmfC0 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8008243
 static PtmfConst lbl_803E90C0_ptmfCC = { 0x00000000, 0xFFFFFFFF, (u32)fn_800827EC };
 extern void *lbl_8056FC10;
 #pragma cplusplus on
-struct Window82434 { u8 pad[0x10];
-virtual void v0(void)=0;
-virtual void v1(void)=0;
-virtual void v2(void)=0;
-virtual void v3(void)=0;
-virtual void v4(void)=0;
-virtual void v5(void)=0;
-virtual void v6(void)=0;
-virtual void v7(void)=0;
-virtual void v8(void)=0;
-virtual void v9(void)=0;
-virtual void v10(void)=0;
-virtual void v11(void)=0;
-};
+#include "cpp/Obj803DFE00.hpp"
 #pragma cplusplus reset
 
 void *fn_800822E8(Obj803E9128 *arg0, M2C_UNK arg1) {
@@ -159,7 +146,7 @@ void fn_80082434(S80082434 *arg0) {
  }
  if(fn_800C124C(manager,obj)==0) {
  #pragma cplusplus on
- ((Window82434*)obj)->v11();
+ ((Obj803DFE00V*)obj)->m800074F8();
  #pragma cplusplus reset
  }
  fn_800C11A4(manager);arg0->f58++;

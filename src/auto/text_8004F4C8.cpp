@@ -1,7 +1,10 @@
 /* Functions from 0x8004F4C8 to 0x8004F900, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cpp/Obj803E5180.hpp"
+
+extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* Obj803E6778: vtable lbl_803E6778 (auto/text_8004F4C8.c); ctor/dtor fn_8004F4C8; alloc size 0x44 */
+/* Obj803E6778: vtable lbl_803E6778 (auto/text_8004F4C8.cpp); ctor/dtor fn_8004F4C8; alloc size 0x44 */
 #define Obj803E6778_MEMBERS \
     u32 f0; \
     void *f4; \
@@ -44,35 +47,8 @@ extern s32 lbl_8056FDA0;
 
 f32 fn_8039DFA8(s32);
 
-#pragma cplusplus on
-
-extern "C" const f32 lbl_80571500;
-extern "C" const f32 lbl_80571504;
-
-extern "C" u8 lbl_803E7960[];
-
-struct PmfObj {
-    u8 pad[0x40];
-    s32 id;
-};
-typedef void (PmfObj::*PmfFn)(void *);
-typedef s32 (PmfObj::*PmfFn3)(void *, s32, s32);
-struct VBase4Update {
-    u8 pad[4];
-    virtual void v00(); virtual void v01(s32, f32); virtual void v02(s32, f32); virtual void v03(s32, f32);
-    virtual void v04(s32, f32); virtual void v05(s32, f32); virtual void v06(); virtual void v07(s32, f32);
-    virtual void v08(); virtual void v09(s32, f32); virtual void v10(s32, f32);
-    virtual void v11(); virtual void v12(u32, f32);
-};
-
-extern "C" s32 lbl_8056FDA0;
-struct PmfObj_8006063C;
-typedef void (PmfObj_8006063C::*PmfFn_8006063C)(void *);
-extern "C" const PmfFn_8006063C lbl_803B7BB8[];
-
-#pragma cplusplus reset
 typedef void *Ret80022978;
-Ret80022978 fn_80022978();
+Ret80022978 fn_80022978(void *, void *, s32, s32);
 
 static inline u32 SwapU32p_8004747C(void *p) {
     return __lwbrx(p, 0);
@@ -86,29 +62,9 @@ static inline f32 SwapF32p_8004747C(f32 *p) {
  return *(f32 *)&u;
 }
 
-#pragma cplusplus on
-
-extern "C" u8 lbl_803DFB20[];
-extern "C" void *lbl_8056FC78;
-
-extern "C" s32 lbl_8056FCA8;
-
-extern "C" s32 lbl_8056FD14;
-extern "C" s32 lbl_8056FD10;
-extern "C" char lbl_803B72F0[];
-
-#pragma cplusplus off
-
-#pragma cplusplus on
-
-extern "C" u8 lbl_803DFDC8[];
-extern "C" void *lbl_8056FD50;
-
-#pragma cplusplus reset
-
 M2C_UNK fn_8001BB14(s32 arg0);
 
-void fn_8001BB1C(void);
+void fn_8001BB1C(void *);
 
 void fn_80021C54(void);
 
@@ -143,7 +99,7 @@ void *fn_8004F4C8(Obj803E6778 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void fn_80022E60(void *);
     u32 raw;
 
-    fn_80022978(arg0);
+    fn_80022978(arg0, arg1, arg2, arg3);
     arg0->f4 = lbl_803E6778;
     fn_80022E60(arg0);
     raw = *(u32 *)arg0->f2C->f0;
@@ -160,7 +116,7 @@ void *fn_8004F4C8(Obj803E6778 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
 }
 void *fn_8004F564(void *arg0, s32 arg1) {
     M2C_UNK fn_80022A28(void *, s32);
-    void fn_8001BB1C();
+    void fn_8001BB1C(void *);
 
     if (arg0 != NULL) {
         fn_80022A28(arg0, 0);
@@ -177,7 +133,7 @@ void fn_8004F5BC(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
 
     ptr = (void *) fn_8001BB14(0x44);
     if (ptr != NULL) {
-        fn_8004F4C8(ptr, arg0, arg1, arg2);
+        fn_8004F4C8((Obj803E6778 *)ptr, arg0, arg1, arg2);
     }
 }
 
@@ -231,8 +187,7 @@ void fn_8004F7E8(Obj803E6778 *arg0) {
     }
 }
 
-#pragma cplusplus on
-extern "C" void fn_8004F828(Obj803E6778 *arg0) {
+void fn_8004F828(Obj803E6778 *arg0) {
     u32 raw;
     u32 flags;
     u32 off;
@@ -255,12 +210,11 @@ extern "C" void fn_8004F828(Obj803E6778 *arg0) {
         p = p->f4;
         val = p->f0;
         obj = arg0->f30;
-        ((VBase4Update *)obj)->v12( ((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF), arg0->f34);
+        ((Obj803E5180V *)obj)->m800233D8( ((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF), arg0->f34);
         off += 4;
         i += 1;
     }
 }
-#pragma cplusplus reset
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
@@ -278,3 +232,5 @@ void *lbl_803E6778[16] = {
     &fn_80022D70, &fn_80022D74, &fn_80022D78, &fn_80022D7C,
     &fn_80022D80, &fn_80022AC4, &fn_800233D8, &fn_80021C54
 };
+
+} /* extern "C" */

@@ -264,15 +264,12 @@ const f32 lbl_805748C8[2] = { 99.0f, 388.0f };
 
 typedef struct StringNode { s32 unk0, unk4; void *str; s32 unkC, unk10; } StringNode;
 #pragma cplusplus on
-struct OwnedObject { u8 pad[0x10]; virtual ~OwnedObject(); };
+#include "cpp/Obj803DFE00.hpp"
 extern "C" M2C_UNK fn_80010E90(void *, s32);
 extern "C" M2C_UNK fn_80011CA0(s32);
-struct ScriptObject {
-    u8 pad[0x10];
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(void *, const u8 *);
+/* a class derived from Obj803DFE00 (not identified) with a first own virtual at slot 12 */
+struct ScriptObject : Obj803DFE00V {
+    virtual void m12(void *, const u8 *);
 };
 #pragma cplusplus reset
 extern u8 lbl_8043B210[96];
@@ -420,20 +417,20 @@ void fn_802057B0(void *arg0) {
 #pragma cplusplus on
 extern "C" void fn_8020596C(void *arg0) {
     ScriptObject *p;
-    OwnedObject *owned;
+    Obj803DFE00V *owned;
     p=((ScriptObject *)((T8020596C_arg0 *)arg0)->fA4);
-    if(p) { p->v11(); ((T8020596C_arg0 *)arg0)->fA4=NULL; }
+    if(p) { p->m800074F8(); ((T8020596C_arg0 *)arg0)->fA4=NULL; }
     p=((ScriptObject *)((T8020596C_arg0 *)arg0)->fA8);
-    if(p) { p->v11(); ((T8020596C_arg0 *)arg0)->fA8=NULL; }
+    if(p) { p->m800074F8(); ((T8020596C_arg0 *)arg0)->fA8=NULL; }
     p=((ScriptObject *)((T8020596C_arg0 *)arg0)->fB4);
-    if(p) { p->v11(); ((T8020596C_arg0 *)arg0)->fB4=NULL; }
+    if(p) { p->m800074F8(); ((T8020596C_arg0 *)arg0)->fB4=NULL; }
     p=((ScriptObject *)((T8020596C_arg0 *)arg0)->f100);
-    if(p) { p->v11(); ((T8020596C_arg0 *)arg0)->f100=NULL; }
+    if(p) { p->m800074F8(); ((T8020596C_arg0 *)arg0)->f100=NULL; }
     p=((ScriptObject *)((T8020596C_arg0 *)arg0)->f104);
-    if(p) { p->v11(); ((T8020596C_arg0 *)arg0)->f104=NULL; }
+    if(p) { p->m800074F8(); ((T8020596C_arg0 *)arg0)->f104=NULL; }
     p=((ScriptObject *)((T8020596C_arg0 *)arg0)->f108);
-    if(p) { p->v11(); ((T8020596C_arg0 *)arg0)->f108=NULL; }
-    owned=((OwnedObject *)((T8020596C_arg0 *)arg0)->fC0);
+    if(p) { p->m800074F8(); ((T8020596C_arg0 *)arg0)->f108=NULL; }
+    owned=((Obj803DFE00V *)((T8020596C_arg0 *)arg0)->fC0);
     if(owned) { delete owned; ((T8020596C_arg0 *)arg0)->fC0=NULL; }
     if(((T8020596C_arg0 *)arg0)->fAC) {
         fn_80010E90(((T8020596C_arg0 *)arg0)->fAC,0);
@@ -584,7 +581,7 @@ q->str=NULL;
 obj=arg0->fB0;
 if(obj!=NULL) {
 obj=((T8020923C_temp_r3 *)obj)->f38;
-((ScriptObject *)obj)->v12(p,lbl_803C92E8+1);
+((ScriptObject *)obj)->m12(p,lbl_803C92E8+1);
 }
 }
 #pragma cplusplus reset
@@ -818,7 +815,7 @@ if(arg0->f100->f4&0x80000000)return;
 p=arg0->fA8;
 if(p){
 #pragma cplusplus on
-((ScriptObject*)p)->v11();
+((ScriptObject*)p)->m800074F8();
 #pragma cplusplus reset
 arg0->fA8=0;
 }
@@ -885,7 +882,7 @@ fn_80205ADC(arg0);
 p=arg0->f100;
 if(p){
 #pragma cplusplus on
-((ScriptObject*)p)->v11();
+((ScriptObject*)p)->m800074F8();
 #pragma cplusplus reset
 arg0->f100=0;
 }
@@ -1346,7 +1343,7 @@ case 21:rate=(f32)M2C_FIELD(lbl_8043B210,u32*,0)*M2C_FIELD(lbl_8043B210,f32*,0x4
 case 22:
 if(fn_800DB4EC(arg0->f104)&&!(M2C_FIELD(arg0->f104,u32*,4)&0x8000000)){M2C_FIELD(fn_80095D1C(0x105),u32*,4)|=0x8000;arg0->f4|=0x80;}else{M2C_FIELD(fn_80095D1C(0x105),u32*,4)&=~0x8000;arg0->f4&=~0x80;}
 if(!(M2C_FIELD(arg0->f104,u32*,4)&0x8000000))break;
-dialog=arg0->f104;if(dialog){((ScriptObject*)dialog)->v11();arg0->f104=NULL;}fn_800A6B68(&v22,2,1);if(v22.type==0) fade=(f32)v22.value.i;else if(v22.type==1) fade=v22.value.f;else fade=0.0f; arg0->f9C=fade;if (&v22.obj != NULL && (ref=v22.obj) != NULL) {count=((T80207050_ref *)ref)->f8-1;((T80207050_ref *)ref)->f8=count;if(count==0)fn_8037D0E8(ref,0);}arg0->f58++;
+dialog=arg0->f104;if(dialog){((ScriptObject*)dialog)->m800074F8();arg0->f104=NULL;}fn_800A6B68(&v22,2,1);if(v22.type==0) fade=(f32)v22.value.i;else if(v22.type==1) fade=v22.value.f;else fade=0.0f; arg0->f9C=fade;if (&v22.obj != NULL && (ref=v22.obj) != NULL) {count=((T80207050_ref *)ref)->f8-1;((T80207050_ref *)ref)->f8=count;if(count==0)fn_8037D0E8(ref,0);}arg0->f58++;
 case 23:rate=(f32)M2C_FIELD(lbl_8043B210,u32*,0)*M2C_FIELD(lbl_8043B210,f32*,0x44);arg0->f9C-=rate*fn_80091DE0();if(arg0->f9C<0.0f)arg0->f9C=0.0f;fn_800A6B68(&v23,2,1);if(v23.type==0) fade=(f32)v23.value.i;else if(v23.type==1) fade=v23.value.f;else fade=0.0f; arg0->f94=1.0f-arg0->f9C/fade;if (&v23.obj != NULL && (ref=v23.obj) != NULL) {count=((T80207050_ref *)ref)->f8-1;((T80207050_ref *)ref)->f8=count;if(count==0)fn_8037D0E8(ref,0);}if(0.0f!=arg0->f9C)break;arg0->f58++;
 case 24:
 arg0->f4&=~0x4000;
@@ -1369,7 +1366,7 @@ fn_80094348(arg0->f108,0x20001001);
 arg0->f58++;break;
 case 34:
 if(M2C_FIELD(arg0->f108,u32*,4)&0x80000000)break;
-dialog=arg0->f108;if(dialog){((ScriptObject*)dialog)->v11();arg0->f108=NULL;}M2C_FIELD(fn_80095D1C(0x105),u32*,4)&=~0x8000;arg0->f4&=~0x80;
+dialog=arg0->f108;if(dialog){((ScriptObject*)dialog)->m800074F8();arg0->f108=NULL;}M2C_FIELD(fn_80095D1C(0x105),u32*,4)&=~0x8000;arg0->f4&=~0x80;
 controller=fn_800C136C();dialog=fn_8001787C(0x84);if(dialog)dialog=fn_800BFEDC(dialog,controller,fn_8000FD20(),0xFFFF);fn_800BFF78(dialog,12.0f);fn_800C124C(controller,dialog);fn_800C11A4(controller);fn_800C11BC(controller);arg0->f58++;break;
 case 35:
 if(fn_800C11D4(fn_800C136C()))break;

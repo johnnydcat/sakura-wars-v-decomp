@@ -1,6 +1,8 @@
 /* Functions from 0x8037BF84 to 0x8037CE98, a part of text_80379718.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803DF4E0.h"
+
+extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* S8037C320: first parameter of fn_8037C320 */
 #define S8037C320_MEMBERS \
@@ -30,7 +32,7 @@ typedef struct S8037C47C { S8037C47C_MEMBERS } S8037C47C;
     u8 p0[0x18]; \
     void *f18;
 typedef struct S8037CBC0 { S8037CBC0_MEMBERS } S8037CBC0;
-/* Obj80439638: vtable lbl_80439638 (auto/text_8037BF84.c); ctor/dtor fn_8037C208, fn_8037C248; alloc size 0x28; base Obj803DF4E0 */
+/* Obj80439638: vtable lbl_80439638 (auto/text_8037BF84.cpp); ctor/dtor fn_8037C208, fn_8037C248; alloc size 0x28; base Obj803DF4E0 */
 #define Obj80439638_MEMBERS \
     Obj803DF4E0_MEMBERS
 typedef struct Obj80439638 { Obj80439638_MEMBERS } Obj80439638;
@@ -47,11 +49,9 @@ extern s32 lbl_80570A68;
 extern s32 lbl_8056FAC0;
 extern void *lbl_80570A60;
 
-#pragma cplusplus on
 extern class StreamTarget;;
 typedef s32 (StreamTarget::*StreamMethod)();
 class StreamTarget { public: u8 pad[0x3C]; StreamMethod method; };
-#pragma cplusplus reset
 
 typedef struct ChainOwner {
     u8 pad0[0x1C];
@@ -71,7 +71,6 @@ typedef struct ChainObj {
     u32 unk40;
 } ChainObj;
 
-#pragma cplusplus on
 struct ObjBase { u8 pad[0x10]; };
 struct DelObj10 : ObjBase { virtual ~DelObj10(); };
 
@@ -87,32 +86,13 @@ struct Obj : ObjBase {
     virtual void slot8();
 };
 
-extern "C" void fn_8037D0E8(s32, s32);
-extern "C" void *fn_8000D760(s32);
+void *fn_8000D760(s32);
 
-extern "C" M2C_UNK fn_8000D810(void *);
+M2C_UNK fn_8000D810(void *);
 
-#pragma cplusplus reset
-
-#pragma cplusplus on
-struct V2Base68 { virtual void a0(); virtual void a1(); virtual void a2(); u32 p0, p1, p2; };
-struct V2Sub68 { virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3(); virtual void b4(); virtual void b5(); virtual void b6(); virtual void b7(); virtual void b8(); virtual void b9(); virtual void b10(); };
-struct V2Derived68 : V2Base68, V2Sub68 {};
-extern "C" { static inline void CallV2Sub68b10(void *p) { ((V2Derived68 *) p)->b10(); } }
-#pragma cplusplus reset
-
-u8 lbl_80439320[];
+extern u8 lbl_80439320[];
 
 void *fn_8037CF7C(s32,s32);
-
-#pragma cplusplus on
-
-extern "C" s32 lbl_80570A58;
-extern "C" s32 lbl_8056FAC0;
-extern "C" s32 lbl_80570A5C;
-extern "C" void *lbl_80570A60;
-
-#pragma cplusplus reset
 
 M2C_UNK fn_80379D08(void *fmt, ...);
 
@@ -137,14 +117,13 @@ s32 fn_8037BF8C(void) {
     }
     var_r3 = fn_8000D760(0x28);
     if (var_r3 != NULL) {
-        var_r3 = fn_8037C208(var_r3);
+        var_r3 = fn_8037C208((Obj80439638 *)var_r3);
     }
     lbl_80570A80 = (s32)var_r3;
     return var_r3 != NULL;
 }
 
-#pragma cplusplus on
-extern "C" s32 fn_8037BFF0(void) {
+s32 fn_8037BFF0(void) {
  M2C_UNK fn_80379EB8(void *, ...);
  extern s32 lbl_80570A80;
  extern const u8 lbl_803DA1F8[];
@@ -156,7 +135,6 @@ extern "C" s32 fn_8037BFF0(void) {
  fn_80379EB8((u8 *)lbl_803DA1F8+0x1B);
  return 0;
 }
-#pragma cplusplus reset
 
 s32 fn_8037C058(void) {
     s32 fn_8037C320(s32);
@@ -199,7 +177,7 @@ s32 fn_8037C108(s32 arg0) {
 
 s32 fn_8037C158(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80379EB8(void *, ...);
-    s32 fn_8037CBC0();
+    s32 fn_8037CBC0(s32, s32, s32, s32);
     extern s32 lbl_80570A80;
     extern const u8 lbl_803DA1F8[];
 
@@ -288,8 +266,7 @@ s32 fn_8037C320(s32 arg0) {
     return 1;
 }
 
-#pragma cplusplus on
-extern "C" s32 fn_8037C364(void *arg0) {
+s32 fn_8037C364(void *arg0) {
     Obj *p;
 
     for (p = M2C_FIELD(arg0, Obj **, 0x14); p != NULL; p = M2C_FIELD(p, Obj **, 0x18)) {
@@ -299,8 +276,6 @@ extern "C" s32 fn_8037C364(void *arg0) {
     }
     return 0;
 }
-
-#pragma cplusplus reset
 
 s32 fn_8037C3D0(s32 arg0, s32 arg1);
 
@@ -409,7 +384,7 @@ if(lbl_803DA1E8[i]==6){fn_80379EB8((u8 *)lbl_803DA1F8+0x6E);return 0;}
 n=strlen((s32)arg3);
 total=strlen((s32)buf);
 total+=n;
-entry=fn_8037CF7C(total+0x16,0);
+entry=(MountNode8037 *)fn_8037CF7C(total+0x16,0);
 if(!entry){fn_80379EB8((u8 *)lbl_803DA1F8+0x83);return 0;}
 entry->name=(char*)(entry+1);
 entry->path=entry->name+strlen((s32)buf)+1;
@@ -568,9 +543,9 @@ while(n<=16 && (s8)(ch=((char*)arg2)[n])!=0 && (s8)ch!='+'){
 *write.p++=ch;
 n++;
 }
-if(n>16){*(char**)arg1=NULL;return -1;}
+if(n>16){*(char**)arg1=(char *)NULL;return -1;}
 if(((char*)arg2)[n]==0){
-out=fn_8037CF7C(strlen((s32)arg2)+strlen((s32)arg3)+3,0);
+out=(char *)fn_8037CF7C(strlen((s32)arg2)+strlen((s32)arg3)+3,0);
 *(char**)arg1=out;
 if(!out){fn_80379EB8((u8 *)lbl_803DA1F8+0x151);return -1;}
 fn_8037CAE8(out,(char*)arg2,(char*)arg3,1);
@@ -582,11 +557,11 @@ arg2=a+1;
 fn_8037C4C8(key,buf);
 node=((S8037CBC0 *)arg0)->f18;
 while(node){if(fn_8021C530(M2C_FIELD(node,s32*,0),key)==0)break;node=M2C_FIELD(node,void**,0x10);}
-if(!node){fn_80379EB8((u8 *)lbl_803DA1F8+0x16B);*(char**)arg1=NULL;return -1;}
+if(!node){fn_80379EB8((u8 *)lbl_803DA1F8+0x16B);*(char**)arg1=(char *)NULL;return -1;}
 if(M2C_FIELD(node,s32*,4)==5)size=32;
 else if(M2C_FIELD(node,s32*,8)==2){size=strlen(M2C_FIELD(node,s32*,0xC))+strlen((s32)arg3)+3;}
 else {a=strlen((s32)arg2);b=strlen(M2C_FIELD(node,s32*,0xC));size=strlen((s32)arg3)+(b+a)+3;}
-out=fn_8037CF7C(size,0);
+out=(char *)fn_8037CF7C(size,0);
 *(char**)arg1=out;
 if(!out){fn_80379EB8((u8 *)lbl_803DA1F8+0x151);return -1;}
 dst=out;
@@ -608,18 +583,13 @@ return M2C_FIELD(node,s32*,4);
 }
 
 #pragma push
-#pragma cplusplus on
-
-extern "C" u8 lbl_80439724[];
-extern "C" u8 lbl_80439778[];
-extern "C" s32 lbl_80570AAC;
 
 #pragma pop
 
-const s32 lbl_803DA1E8[4] = {
+extern const s32 lbl_803DA1E8[4] = {
     1, 2, 6, 0
 };
-const u8 lbl_803DA1F8[0x1D8] = "fileserver already exists.\0fileserver does not exist.\0assign letter is too long.\0Illegal letter delimitation.\0illegal device type.\0assign allocation error.\0warning: assign already exists, replacing.\0ROFS assign is failed: %s.\0assigned: %s as %s.\0IZFS_DEVICE_HOST\0IZFS_DEVICE_CD\0IZFS_DEVICE_END\0unassigned: %s as %s.\0assign is not found.\0Filename allocation fail.\0Assign is not found.\0%s:%s\0load rofs directory info failed.\0not rofs letter.\0set rofs directory info failed.";
+extern const u8 lbl_803DA1F8[0x1D8] = "fileserver already exists.\0fileserver does not exist.\0assign letter is too long.\0Illegal letter delimitation.\0illegal device type.\0assign allocation error.\0warning: assign already exists, replacing.\0ROFS assign is failed: %s.\0assigned: %s as %s.\0IZFS_DEVICE_HOST\0IZFS_DEVICE_CD\0IZFS_DEVICE_END\0unassigned: %s as %s.\0assign is not found.\0Filename allocation fail.\0Assign is not found.\0%s:%s\0load rofs directory info failed.\0not rofs letter.\0set rofs directory info failed.";
 
 void *lbl_80439638[4] = {
     0, 0, &fn_8037C248, 0
@@ -627,3 +597,5 @@ void *lbl_80439638[4] = {
 
 #pragma force_active on
 s32 lbl_80570A80 = 0;  /* 0x80570A80 */
+
+} /* extern "C" */

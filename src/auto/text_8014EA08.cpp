@@ -1,6 +1,9 @@
 /* Functions from 0x8014EA08 to 0x8014EDB0, a part of text_8014B3A8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj80402E70.h"
+#include "cpp/Sub34.hpp"
+
+extern "C" {
 
 typedef enum EventMode8014 { EventModeIdle8014 = 1, EventModeActive8014 = 2 } EventMode8014;
 
@@ -27,15 +30,7 @@ static inline void releaseRef(void **slot) {
     }
 }
 
-#pragma cplusplus on
-
-struct SoundIface {
-    virtual void slot0();
-    virtual s32 play(s32 id);
-};
-
-extern "C" M2C_UNK fn_8000ED4C(void *, ...);
-#pragma cplusplus off
+M2C_UNK fn_8000ED4C(void *, ...);
 
 void fn_8014B5B4(void *arg0);
 
@@ -79,12 +74,8 @@ void *fn_8014EA08(Obj80401D18 *arg0) {
     return arg0;
 }
 
-M2C_UNK fn_8014EAC8();
-M2C_UNK fn_8014EAC8(arg0, arg1)
-void *arg0;
-s32 arg1;
-{
-    M2C_UNK fn_8015D730();
+M2C_UNK fn_8014EAC8(void *arg0, s32 arg1) {
+    M2C_UNK fn_8015D730(void *, s32);
     M2C_UNK fn_80017884(void *);
 
     if (arg0 != NULL) {
@@ -96,7 +87,6 @@ s32 arg1;
     return (M2C_UNK) arg0;
 }
 
-void fn_8014EB20(Obj80401D18 *arg0);
 void fn_8014EB20(Obj80401D18 *arg0) {
     M2C_UNK fn_8015DA0C(void);
     M2C_UNK fn_801A5B18(void *, s32, s32, s32, s32, f32);
@@ -110,8 +100,7 @@ void fn_8014EB20(Obj80401D18 *arg0) {
     }
 }
 
-#pragma cplusplus on
-extern "C" void fn_8014EB9C(Obj80401D18 *arg0) {
+void fn_8014EB9C(Obj80401D18 *arg0) {
     extern u8 lbl_80401CF0[];
     s32 idx;
     void *p;
@@ -125,15 +114,11 @@ extern "C" void fn_8014EB9C(Obj80401D18 *arg0) {
         p = ((void **)arg0->f58)[idx];
     }
     M2C_FIELD(p, s32 *, 0xA4) &= ~1;
-    ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x75);
+    ((Sub34V *)&arg0->f34)->m8019A3D0(0x75);
 }
-#pragma cplusplus off
-
-#pragma cplusplus on
-extern "C" void fn_8014EC24(void *arg0) {
-    ((SoundIface *)((u8 *)arg0 + 0x34))->play(0x76);
+void fn_8014EC24(Obj80401D18 *arg0) {
+    ((Sub34V *)&arg0->f34)->m8019A3D0(0x76);
 }
-#pragma cplusplus reset
 
 void fn_8014EC38(Obj80401D18 *arg0) {
     void fn_800A6B68(void *, s32, s32);
@@ -203,3 +188,5 @@ void *lbl_80401D18[24] = {
     &fn_8014EDA8, &fn_8019A3D0, &fn_800F0240, &fn_8014EB9C,
     &fn_8014EDA4, &fn_8014EC24, &fn_8014EC38, &fn_8014EDA0
 };
+
+} /* extern "C" */
