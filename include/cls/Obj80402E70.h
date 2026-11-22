@@ -1,6 +1,6 @@
 #ifndef CLS_OBJ80402E70_H
 #define CLS_OBJ80402E70_H
-/* Obj80402E70: vtable lbl_80402E70 (auto/text_8015D690.c); ctor/dtor fn_8015D690 */
+/* Obj80402E70: vtable lbl_80402E70 (auto/text_8015D690.cpp); ctor/dtor fn_8015D690 */
 #define Obj80402E70_MEMBERS \
     s32 f0; \
     u32 f4; \
@@ -38,7 +38,7 @@ typedef struct Obj80402E70 { Obj80402E70_MEMBERS } Obj80402E70;
 #define Obj80401D18_MEMBERS \
     Obj80402E70_MEMBERS
 typedef struct Obj80401D18 { Obj80401D18_MEMBERS } Obj80401D18;
-/* Obj80402E10: vtable lbl_80402E10 (auto/text_8015D690.c); ctor/dtor fn_8015EAB0; alloc size 0x1D8; base Obj80402E70 */
+/* Obj80402E10: vtable lbl_80402E10 (auto/text_8015D690.cpp); ctor/dtor fn_8015EAB0; alloc size 0x1D8; base Obj80402E70 */
 #define Obj80402E10_MEMBERS \
     Obj80402E70_MEMBERS \
     s32 f1D4;

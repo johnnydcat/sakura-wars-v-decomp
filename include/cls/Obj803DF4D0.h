@@ -13,7 +13,7 @@ typedef struct Obj803DFAF0 { Obj803DFAF0_MEMBERS } Obj803DFAF0;
 #define Obj803DFB00_MEMBERS \
     Obj803DF4D0_MEMBERS
 typedef struct Obj803DFB00 { Obj803DFB00_MEMBERS } Obj803DFB00;
-/* Obj803EC1C8: vtable lbl_803EC1C8 (auto/text_800AA45C.c); ctor/dtor fn_800AB698; alloc size 0x2038; base Obj803DF4D0 */
+/* Obj803EC1C8: vtable lbl_803EC1C8 (auto/text_800AA45C.cpp); ctor/dtor fn_800AB698; alloc size 0x2038; base Obj803DF4D0 */
 #define Obj803EC1C8_MEMBERS \
     Obj803DF4D0_MEMBERS \
     u8 p80[0x1FB4]; \

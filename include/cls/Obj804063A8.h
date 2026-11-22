@@ -1,6 +1,6 @@
 #ifndef CLS_OBJ804063A8_H
 #define CLS_OBJ804063A8_H
-/* Obj804063A8: vtable lbl_804063A8 (auto/text_801A31F0.c) */
+/* Obj804063A8: vtable lbl_804063A8 (auto/text_801A31F0.cpp) */
 #define Obj804063A8_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \

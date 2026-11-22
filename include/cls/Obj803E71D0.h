@@ -72,7 +72,7 @@ typedef struct Obj803E7140 { Obj803E7140_MEMBERS } Obj803E7140;
 #define Obj803E7188_MEMBERS \
     Obj803E71D0_MEMBERS
 typedef struct Obj803E7188 { Obj803E7188_MEMBERS } Obj803E7188;
-/* Obj803E73C8: vtable lbl_803E73C8 (auto/text_80064BD8.c); ctor/dtor fn_80064BD8; alloc size 0xF0; base Obj803E71D0 */
+/* Obj803E73C8: vtable lbl_803E73C8 (auto/text_80064BD8.cpp); ctor/dtor fn_80064BD8; alloc size 0xF0; base Obj803E71D0 */
 #define Obj803E73C8_MEMBERS \
     Obj803E71D0_MEMBERS
 typedef struct Obj803E73C8 { Obj803E73C8_MEMBERS } Obj803E73C8;
@@ -80,31 +80,31 @@ typedef struct Obj803E73C8 { Obj803E73C8_MEMBERS } Obj803E73C8;
 #define Obj803E74C0_MEMBERS \
     Obj803E71D0_MEMBERS
 typedef struct Obj803E74C0 { Obj803E74C0_MEMBERS } Obj803E74C0;
-/* Obj803E7960: vtable lbl_803E7960 (auto/text_8006B620.c); ctor/dtor fn_8006BDC4; base Obj803E71D0 */
+/* Obj803E7960: vtable lbl_803E7960 (auto/text_8006B620.cpp); ctor/dtor fn_8006BDC4; base Obj803E71D0 */
 #define Obj803E7960_MEMBERS \
     Obj803E71D0_MEMBERS
 typedef struct Obj803E7960 { Obj803E7960_MEMBERS } Obj803E7960;
-/* Obj803E79F8: vtable lbl_803E79F8 (auto/text_8006B620.c); ctor/dtor fn_8006B9A4; alloc size 0x104; base Obj803E71D0 */
+/* Obj803E79F8: vtable lbl_803E79F8 (auto/text_8006B620.cpp); ctor/dtor fn_8006B9A4; alloc size 0x104; base Obj803E71D0 */
 #define Obj803E79F8_MEMBERS \
     Obj803E71D0_MEMBERS
 typedef struct Obj803E79F8 { Obj803E79F8_MEMBERS } Obj803E79F8;
-/* Obj803E7A40: vtable lbl_803E7A40 (auto/text_8006B620.c); ctor/dtor fn_8006B620; alloc size 0xFC; base Obj803E71D0 */
+/* Obj803E7A40: vtable lbl_803E7A40 (auto/text_8006B620.cpp); ctor/dtor fn_8006B620; alloc size 0xFC; base Obj803E71D0 */
 #define Obj803E7A40_MEMBERS \
     Obj803E71D0_MEMBERS
 typedef struct Obj803E7A40 { Obj803E7A40_MEMBERS } Obj803E7A40;
-/* Obj803E72A8: vtable lbl_803E72A8 (auto/text_80064BD8.c); ctor/dtor fn_80065304, fn_80065364, fn_800654F8; alloc size 0x48/0x140; base Obj803E7188 */
+/* Obj803E72A8: vtable lbl_803E72A8 (auto/text_80064BD8.cpp); ctor/dtor fn_80065304, fn_80065364, fn_800654F8; alloc size 0x48/0x140; base Obj803E7188 */
 #define Obj803E72A8_MEMBERS \
     Obj803E7188_MEMBERS
 typedef struct Obj803E72A8 { Obj803E72A8_MEMBERS } Obj803E72A8;
-/* Obj803E72F0: vtable lbl_803E72F0 (auto/text_80064BD8.c); ctor/dtor fn_80064FA0; alloc size 0xF0; base Obj803E7140 */
+/* Obj803E72F0: vtable lbl_803E72F0 (auto/text_80064BD8.cpp); ctor/dtor fn_80064FA0; alloc size 0xF0; base Obj803E7140 */
 #define Obj803E72F0_MEMBERS \
     Obj803E7140_MEMBERS
 typedef struct Obj803E72F0 { Obj803E72F0_MEMBERS } Obj803E72F0;
-/* Obj803E7338: vtable lbl_803E7338 (auto/text_80064BD8.c); ctor/dtor fn_80064E18; alloc size 0xF0; base Obj803E7140 */
+/* Obj803E7338: vtable lbl_803E7338 (auto/text_80064BD8.cpp); ctor/dtor fn_80064E18; alloc size 0xF0; base Obj803E7140 */
 #define Obj803E7338_MEMBERS \
     Obj803E7140_MEMBERS
 typedef struct Obj803E7338 { Obj803E7338_MEMBERS } Obj803E7338;
-/* Obj803E7380: vtable lbl_803E7380 (auto/text_80064BD8.c); ctor/dtor fn_80064CAC; alloc size 0xF0; base Obj803E7188 */
+/* Obj803E7380: vtable lbl_803E7380 (auto/text_80064BD8.cpp); ctor/dtor fn_80064CAC; alloc size 0xF0; base Obj803E7188 */
 #define Obj803E7380_MEMBERS \
     Obj803E7188_MEMBERS
 typedef struct Obj803E7380 { Obj803E7380_MEMBERS } Obj803E7380;
@@ -123,15 +123,15 @@ typedef struct Obj803E7460 { Obj803E7460_MEMBERS } Obj803E7460;
 #define Obj803E7510_MEMBERS \
     Obj803E70F0_MEMBERS
 typedef struct Obj803E7510 { Obj803E7510_MEMBERS } Obj803E7510;
-/* Obj803E79AC: vtable lbl_803E79AC (auto/text_8006B620.c); ctor/dtor fn_8006CD08; alloc size 0x164; base Obj803E70F0 */
+/* Obj803E79AC: vtable lbl_803E79AC (auto/text_8006B620.cpp); ctor/dtor fn_8006CD08; alloc size 0x164; base Obj803E70F0 */
 #define Obj803E79AC_MEMBERS \
     Obj803E70F0_MEMBERS
 typedef struct Obj803E79AC { Obj803E79AC_MEMBERS } Obj803E79AC;
-/* Obj803E7218: vtable lbl_803E7218 (auto/text_80064BD8.c); ctor/dtor fn_80065AAC; alloc size 0x140; base Obj803E72A8 */
+/* Obj803E7218: vtable lbl_803E7218 (auto/text_80064BD8.cpp); ctor/dtor fn_80065AAC; alloc size 0x140; base Obj803E72A8 */
 #define Obj803E7218_MEMBERS \
     Obj803E72A8_MEMBERS
 typedef struct Obj803E7218 { Obj803E7218_MEMBERS } Obj803E7218;
-/* Obj803E7260: vtable lbl_803E7260 (auto/text_80064BD8.c); ctor/dtor fn_800659C0; alloc size 0x140; base Obj803E72A8 */
+/* Obj803E7260: vtable lbl_803E7260 (auto/text_80064BD8.cpp); ctor/dtor fn_800659C0; alloc size 0x140; base Obj803E72A8 */
 #define Obj803E7260_MEMBERS \
     Obj803E72A8_MEMBERS
 typedef struct Obj803E7260 { Obj803E7260_MEMBERS } Obj803E7260;

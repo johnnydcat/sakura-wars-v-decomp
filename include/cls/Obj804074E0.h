@@ -1,6 +1,6 @@
 #ifndef CLS_OBJ804074E0_H
 #define CLS_OBJ804074E0_H
-/* Obj804074E0: vtable lbl_804074E0 (auto/text_801D0128.c) */
+/* Obj804074E0: vtable lbl_804074E0 (auto/text_801D0128.cpp) */
 #define Obj804074E0_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \

@@ -1,6 +1,6 @@
 #ifndef CLS_OBJ803FD698_H
 #define CLS_OBJ803FD698_H
-/* Obj803FD698: vtable lbl_803FD698 (auto/text_8011D700.c); ctor/dtor fn_8011EEE8; alloc size 0xB4 */
+/* Obj803FD698: vtable lbl_803FD698 (auto/text_8011D700.cpp); ctor/dtor fn_8011EEE8; alloc size 0xB4 */
 #define Obj803FD698_MEMBERS \
     u8 p0[0x10]; \
     void *f10; \

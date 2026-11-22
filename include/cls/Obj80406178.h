@@ -4,7 +4,7 @@
 #define Obj80406178_MEMBERS \
     void *f0;
 typedef struct Obj80406178 { Obj80406178_MEMBERS } Obj80406178;
-/* Obj80405DD8: vtable lbl_80405DD8 (auto/text_8019A0C4.c); ctor/dtor fn_8019A248; base Obj80406178 */
+/* Obj80405DD8: vtable lbl_80405DD8 (auto/text_8019A0C4.cpp); ctor/dtor fn_8019A248; base Obj80406178 */
 #define Obj80405DD8_MEMBERS \
     Obj80406178_MEMBERS \
     void *f4; \

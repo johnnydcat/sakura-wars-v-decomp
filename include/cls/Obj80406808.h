@@ -1,6 +1,6 @@
 #ifndef CLS_OBJ80406808_H
 #define CLS_OBJ80406808_H
-/* Obj80406808: vtable lbl_80406808 (auto/text_801AC8C0.c) */
+/* Obj80406808: vtable lbl_80406808 (auto/text_801AC8C0.cpp) */
 #define Obj80406808_MEMBERS \
     u8 p0[0x10]; \
     s32 f10; \

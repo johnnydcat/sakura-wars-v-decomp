@@ -1,6 +1,6 @@
 #ifndef CLS_OBJ804018F0_H
 #define CLS_OBJ804018F0_H
-/* Obj804018F0: vtable lbl_804018F0 (auto/text_80147DFC.c); ctor/dtor fn_80147DFC; alloc size 0x1A4 */
+/* Obj804018F0: vtable lbl_804018F0 (auto/text_80147DFC.cpp); ctor/dtor fn_80147DFC; alloc size 0x1A4 */
 #define Obj804018F0_MEMBERS \
     s32 f0; \
     u32 f4; \

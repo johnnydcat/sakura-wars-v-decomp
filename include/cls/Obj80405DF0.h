@@ -1,7 +1,7 @@
 #ifndef CLS_OBJ80405DF0_H
 #define CLS_OBJ80405DF0_H
 #include "cls/Obj803DFE00.h"
-/* Obj80405DF0: vtable lbl_80405DF0 (auto/text_8019A0C4.c); ctor/dtor fn_8019A444; alloc size 0x80; base Obj803DFE00 */
+/* Obj80405DF0: vtable lbl_80405DF0 (auto/text_8019A0C4.cpp); ctor/dtor fn_8019A444; alloc size 0x80; base Obj803DFE00 */
 #define Obj80405DF0_MEMBERS \
     Obj803DFE00_MEMBERS \
     void *f34; \
