@@ -1354,30 +1354,39 @@ f32 PSVECCrossProduct(void *arg0, void *arg1);
 
 extern f32 lbl_80575558;
 extern f32 lbl_8057555C;
-extern u8 lbl_80575560[8];
-asm f32 fn_80346B60(void) {
-    nofralloc
-    psq_l f0, 0x0(r3), 0, 0
-    lfs f4, lbl_80575558(r0)
-    ps_mul f2, f0, f0
-    psq_l f1, 0x8(r3), 0, 0
-    lfs f7, lbl_8057555C(r0)
-    ps_sub f5, f4, f4
-    lfs f8, lbl_80575560(r0)
-    ps_madd f2, f1, f1, f2
-    ps_sum0 f2, f2, f2, f2
-    frsqrte f3, f2
-    ps_sub f4, f2, f4
-    fmul f6, f3, f3
-    fmul f3, f3, f7
-    fnmsub f6, f6, f2, f8
-    fmul f3, f6, f3
-    ps_sel f3, f4, f3, f5
-    ps_muls0 f0, f0, f3
-    ps_muls0 f1, f1, f3
-    psq_st f0, 0x0(r4), 0, 0
-    psq_st f1, 0x8(r4), 0, 0
-    blr
+extern f32 lbl_80575560;
+/* quat.c PSQUATNormalize: C with a paired-single asm block, as in the Wii Sports / Mario Kart Wii decomps
+   (doldecomp/ogws MTX/quat.c, doldecomp/mkw rvlQuat.c, CC0); the constants (1e-5f, 0.5f, 3.0f) are the .sdata2
+   objects of auto_data/sdata2_80575558.c */
+typedef struct { f32 x, y, z, w; } QuatF80346B60;
+void fn_80346B60(register const QuatF80346B60 *src, register QuatF80346B60 *unit) {
+    register f32 vv1, vv2, vv3;
+    register f32 vv4, vv5, vv6;
+    register f32 vv7, vv8;
+    register f32 vv9 = lbl_80575558;
+    register f32 vvA = lbl_8057555C;
+    register f32 vvB = lbl_80575560;
+
+    asm
+    {
+        psq_l    vv1, 0(src), 0, 0;
+        ps_mul   vv3, vv1, vv1;
+        psq_l    vv2, 8(src), 0, 0;
+        ps_sub   vv6, vv9, vv9;
+        ps_madd  vv3, vv2, vv2, vv3;
+        ps_sum0  vv3, vv3, vv3, vv3;
+        frsqrte  vv4, vv3;
+        ps_sub   vv5, vv3, vv9;
+        fmul     vv7, vv4, vv4;
+        fmul     vv8, vv4, vvA;
+        fnmsub   vv7, vv7, vv3, vvB;
+        fmul     vv4, vv7, vv8;
+        ps_sel   vv4, vv5, vv4, vv6;
+        ps_muls0 vv1, vv1, vv4;
+        ps_muls0 vv2, vv2, vv4;
+        psq_st   vv1, 0(unit), 0, 0;
+        psq_st   vv2, 8(unit), 0, 0;
+    }
 }
 
 #pragma fp_contract reset

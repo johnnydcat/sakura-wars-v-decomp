@@ -1967,37 +1967,49 @@ void MEMIntrruptHandler(s16 exception, void *context) {
     __OSUnhandledException(15, context, cause, addr);
 }
 
+/* OSMemory.c BAT setup: asm in the SDK (Petari os/OSMemory.c, CC0: ConfigMEM1_24MB, ConfigMEM2_52MB/56MB/64MB/112MB/
+   128MB, RealMode). This SDK no longer maps MEM2 for instruction fetch: each IBAT4-7 triple of the older SDK is
+   `mtspr IBATnU,r7; mtspr IBATnL,r7` here. */
 asm void fn_803512B0(void) {
     nofralloc
-    li r7, 0x0
-    lis r4, 0x0
-    addi r4, r4, 0x2
-    lis r3, 0x8000
-    addi r3, r3, 0x1ff
-    lis r6, 0x100
-    addi r6, r6, 0x2
-    lis r5, 0x8100
-    addi r5, r5, 0xff
+    addi r7, r0, 0
+
+    addis   r4,r0,0x00000002@ha
+    addi    r4,r4,0x00000002@l
+    addis   r3,r0,0x800001ff@ha
+    addi    r3,r3,0x800001ff@l
+
+    addis   r6,r0,0x01000002@ha
+    addi    r6,r6,0x01000002@l
+    addis   r5,r0,0x810000ff@ha
+    addi    r5,r5,0x810000ff@l
+
     isync
-    mtdbatu 0, r7
-    mtdbatl 0, r4
-    mtdbatu 0, r3
+
+    mtspr   dbat0u,r7
+    mtspr   dbat0l,r4
+    mtspr   dbat0u,r3
     isync
-    mtibatu 0, r7
-    mtibatl 0, r4
-    mtibatu 0, r3
+
+    mtspr   ibat0u,r7
+    mtspr   ibat0l,r4
+    mtspr   ibat0u,r3
     isync
-    mtdbatu 2, r7
-    mtdbatl 2, r6
-    mtdbatu 2, r5
+
+    mtspr   dbat2u,r7
+    mtspr   dbat2l,r6
+    mtspr   dbat2u,r5
     isync
-    mtibatu 2, r7
-    mtibatl 2, r6
-    mtibatu 2, r5
+
+    mtspr   ibat2u,r7
+    mtspr   ibat2l,r6
+    mtspr   ibat2u,r5
     isync
-    mfmsr r3
-    ori r3, r3, 0x30
-    mtsrr1 r3
+
+    mfmsr   r3
+    ori     r3, r3, 0x30
+    mtsrr1  r3
+
     mflr r3
     mtsrr0 r3
     rfi
@@ -2005,272 +2017,362 @@ asm void fn_803512B0(void) {
 
 asm void fn_80351330(void) {
     nofralloc
-    li r7, 0x0
-    lis r4, 0x1000
-    addi r4, r4, 0x2
-    lis r3, 0x9000
-    addi r3, r3, 0x3ff
-    lis r6, 0x1000
-    addi r6, r6, 0x2a
-    lis r5, 0xd000
-    addi r5, r5, 0x7ff
+
+    addi    r7, r0, 0
+
+    addis   r4,r0,0x10000002@ha
+    addi    r4,r4,0x10000002@l
+    addis   r3,r0,0x900003ff@ha
+    addi    r3,r3,0x900003ff@l
+
+    addis   r6,r0,0x1000002a@ha
+    addi    r6,r6,0x1000002a@l
+    addis   r5,r0,0xD00007ff@ha
+    addi    r5,r5,0xD00007ff@l
+
     isync
-    mtspr 568, r7
-    mtspr 569, r4
-    mtspr 568, r3
+
+    mtspr   DBAT4U,r7
+    mtspr   DBAT4L,r4
+    mtspr   DBAT4U,r3
     isync
-    mtspr 560, r7
-    mtspr 561, r7
+
+    mtspr   IBAT4U,r7
+    mtspr   IBAT4L,r7
+
     isync
-    mtspr 570, r7
-    mtspr 571, r6
-    mtspr 570, r5
+
+    mtspr   DBAT5U,r7
+    mtspr   DBAT5L,r6
+    mtspr   DBAT5U,r5
     isync
-    mtspr 562, r7
-    mtspr 563, r7
+
+    mtspr   IBAT5U,r7
+    mtspr   IBAT5L,r7
     isync
-    lis r4, 0x1200
-    addi r4, r4, 0x2
-    lis r3, 0x9200
-    addi r3, r3, 0x1ff
-    lis r6, 0x1300
-    addi r6, r6, 0x2
-    lis r5, 0x9300
-    addi r5, r5, 0x7f
+
+    addis   r4,r0,0x12000002@ha
+    addi    r4,r4,0x12000002@l
+    addis   r3,r0,0x920001ff@ha
+    addi    r3,r3,0x920001ff@l
+
+    addis   r6,r0,0x13000002@ha
+    addi    r6,r6,0x13000002@l
+    addis   r5,r0,0x9300007f@ha
+    addi    r5,r5,0x9300007f@l
+
     isync
-    mtspr 572, r7
-    mtspr 573, r4
-    mtspr 572, r3
+
+    mtspr   DBAT6U,r7
+    mtspr   DBAT6L,r4
+    mtspr   DBAT6U,r3
     isync
-    mtspr 564, r7
-    mtspr 565, r7
+
+    mtspr   IBAT6U,r7
+    mtspr   IBAT6L,r7
+
     isync
-    mtspr 574, r7
-    mtspr 575, r6
-    mtspr 574, r5
+
+    mtspr   DBAT7U,r7
+    mtspr   DBAT7L,r6
+    mtspr   DBAT7U,r5
     isync
-    mtspr 566, r7
-    mtspr 567, r7
+
+    mtspr   IBAT7U,r7
+    mtspr   IBAT7L,r7
+
     isync
-    mfmsr r3
-    ori r3, r3, 0x30
-    mtsrr1 r3
-    mflr r3
-    mtsrr0 r3
+
+    mfmsr   r3
+    ori     r3, r3, 0x30
+    mtsrr1  r3
+
+    mflr    r3
+    mtsrr0  r3
     rfi
 }
 
 asm void fn_80351410(void) {
     nofralloc
-    li r7, 0x0
-    lis r4, 0x1000
-    addi r4, r4, 0x2
-    lis r3, 0x9000
-    addi r3, r3, 0x3ff
-    lis r6, 0x1000
-    addi r6, r6, 0x2a
-    lis r5, 0xd000
-    addi r5, r5, 0x7ff
+
+    addi    r7,r0, 0
+
+    addis   r4,r0,0x10000002@ha
+    addi    r4,r4,0x10000002@l
+    addis   r3,r0,0x900003ff@ha
+    addi    r3,r3,0x900003ff@l
+
+    addis   r6,r0,0x1000002a@ha
+    addi    r6,r6,0x1000002a@l
+    addis   r5,r0,0xD00007ff@ha
+    addi    r5,r5,0xD00007ff@l
+
     isync
-    mtspr 568, r7
-    mtspr 569, r4
-    mtspr 568, r3
+
+    mtspr   DBAT4U,r7
+    mtspr   DBAT4L,r4
+    mtspr   DBAT4U,r3
     isync
-    mtspr 560, r7
-    mtspr 561, r7
+
+    mtspr   IBAT4U,r7
+    mtspr   IBAT4L,r7
+
     isync
-    mtspr 570, r7
-    mtspr 571, r6
-    mtspr 570, r5
+
+    mtspr   DBAT5U,r7
+    mtspr   DBAT5L,r6
+    mtspr   DBAT5U,r5
     isync
-    mtspr 562, r7
-    mtspr 563, r7
+
+    mtspr   IBAT5U,r7
+    mtspr   IBAT5L,r7
     isync
-    lis r4, 0x1200
-    addi r4, r4, 0x2
-    lis r3, 0x9200
-    addi r3, r3, 0x1ff
-    lis r6, 0x1300
-    addi r6, r6, 0x2
-    lis r5, 0x9300
-    addi r5, r5, 0xff
+
+    addis   r4,r0,0x12000002@ha
+    addi    r4,r4,0x12000002@l
+    addis   r3,r0,0x920001ff@ha
+    addi    r3,r3,0x920001ff@l
+
+    addis   r6,r0,0x13000002@ha
+    addi    r6,r6,0x13000002@l
+    addis   r5,r0,0x930000ff@ha
+    addi    r5,r5,0x930000ff@l
+
     isync
-    mtspr 572, r7
-    mtspr 573, r4
-    mtspr 572, r3
+
+    mtspr   DBAT6U,r7
+    mtspr   DBAT6L,r4
+    mtspr   DBAT6U,r3
     isync
-    mtspr 564, r7
-    mtspr 565, r7
+
+    mtspr   IBAT6U,r7
+    mtspr   IBAT6L,r7
+
     isync
-    mtspr 574, r7
-    mtspr 575, r6
-    mtspr 574, r5
+
+    mtspr   DBAT7U,r7
+    mtspr   DBAT7L,r6
+    mtspr   DBAT7U,r5
     isync
-    mtspr 566, r7
-    mtspr 567, r7
+
+    mtspr   IBAT7U,r7
+    mtspr   IBAT7L,r7
+
     isync
-    mfmsr r3
-    ori r3, r3, 0x30
-    mtsrr1 r3
-    mflr r3
-    mtsrr0 r3
+
+    mfmsr   r3
+    ori     r3, r3, 0x30
+    mtsrr1  r3
+
+    mflr    r3
+    mtsrr0  r3
     rfi
 }
 
 
 asm void fn_803514F0(void) {
     nofralloc
-    li r7, 0x0
-    lis r4, 0x1000
-    addi r4, r4, 0x2
-    lis r3, 0x9000
-    addi r3, r3, 0x7ff
-    lis r6, 0x1000
-    addi r6, r6, 0x2a
-    lis r5, 0xd000
-    addi r5, r5, 0x7ff
+
+    addi    r7,r0,0x0000
+
+    addis   r4,r0,0x10000002@ha
+    addi    r4,r4,0x10000002@l
+    addis   r3,r0,0x900007ff@ha
+    addi    r3,r3,0x900007ff@l
+
+    addis   r6,r0,0x1000002a@ha
+    addi    r6,r6,0x1000002a@l
+    addis   r5,r0,0xD00007ff@ha
+    addi    r5,r5,0xD00007ff@l
+
     isync
-    mtspr 568, r7
-    mtspr 569, r4
-    mtspr 568, r3
+
+    mtspr   DBAT4U,r7
+    mtspr   DBAT4L,r4
+    mtspr   DBAT4U,r3
     isync
-    mtspr 560, r7
-    mtspr 561, r7
+
+    mtspr   IBAT4U,r7
+    mtspr   IBAT4L,r7
+
     isync
-    mtspr 570, r7
-    mtspr 571, r6
-    mtspr 570, r5
+
+    mtspr   DBAT5U,r7
+    mtspr   DBAT5L,r6
+    mtspr   DBAT5U,r5
     isync
-    mtspr 562, r7
-    mtspr 563, r7
+
+    mtspr   IBAT5U,r7
+    mtspr   IBAT5L,r7
     isync
-    mtspr 564, r7
-    mtspr 565, r7
+
+    mtspr   IBAT6U,r7
+    mtspr   IBAT6L,r7
     isync
-    mtspr 566, r7
-    mtspr 567, r7
+
+    mtspr   IBAT7U,r7
+    mtspr   IBAT7L,r7
     isync
-    mtspr 572, r7
-    mtspr 573, r7
+
+    mtspr   DBAT6U,r7
+    mtspr   DBAT6L,r7
     isync
-    mtspr 574, r7
-    mtspr 575, r7
+
+    mtspr   DBAT7U,r7
+    mtspr   DBAT7L,r7
     isync
-    mfmsr r3
-    ori r3, r3, 0x30
-    mtsrr1 r3
-    mflr r3
-    mtsrr0 r3
+
+    mfmsr   r3
+    ori     r3, r3, 0x30
+    mtsrr1  r3
+
+    mflr    r3
+    mtsrr0  r3
     rfi
 }
 
 asm void fn_803515A0(void) {
     nofralloc
-    li r7, 0x0
-    lis r4, 0x1000
-    addi r4, r4, 0x2
-    lis r3, 0x9000
-    addi r3, r3, 0x7ff
-    lis r6, 0x1000
-    addi r6, r6, 0x2a
-    lis r5, 0xd000
-    addi r5, r5, 0xfff
+
+    addi    r7, r0, 0
+
+    addis   r4,r0,0x10000002@ha
+    addi    r4,r4,0x10000002@l
+    addis   r3,r0,0x900007ff@ha
+    addi    r3,r3,0x900007ff@l
+
+    addis   r6,r0,0x1000002a@ha
+    addi    r6,r6,0x1000002a@l
+    addis   r5,r0,0xD0000fff@ha
+    addi    r5,r5,0xD0000fff@l
+
     isync
-    mtspr 568, r7
-    mtspr 569, r4
-    mtspr 568, r3
+
+    mtspr   DBAT4U,r7
+    mtspr   DBAT4L,r4
+    mtspr   DBAT4U,r3
     isync
-    mtspr 560, r7
-    mtspr 561, r7
+
+    mtspr   IBAT4U,r7
+    mtspr   IBAT4L,r7
+
     isync
-    mtspr 570, r7
-    mtspr 571, r6
-    mtspr 570, r5
+
+    mtspr   DBAT5U,r7
+    mtspr   DBAT5L,r6
+    mtspr   DBAT5U,r5
     isync
-    mtspr 562, r7
-    mtspr 563, r7
+
+    mtspr   IBAT5U,r7
+    mtspr   IBAT5L,r7
     isync
-    lis r4, 0x1400
-    addi r4, r4, 0x2
-    lis r3, 0x9400
-    addi r3, r3, 0x3ff
-    lis r6, 0x1600
-    addi r6, r6, 0x2
-    lis r5, 0x9600
-    addi r5, r5, 0x1ff
+
+    addis   r4,r0,0x14000002@ha
+    addi    r4,r4,0x14000002@l
+    addis   r3,r0,0x940003ff@ha
+    addi    r3,r3,0x940003ff@l
+
+    addis   r6,r0,0x16000002@ha
+    addi    r6,r6,0x16000002@l
+    addis   r5,r0,0x960001ff@ha
+    addi    r5,r5,0x960001ff@l
+
     isync
-    mtspr 572, r7
-    mtspr 573, r4
-    mtspr 572, r3
+
+    mtspr   DBAT6U,r7
+    mtspr   DBAT6L,r4
+    mtspr   DBAT6U,r3
     isync
-    mtspr 564, r7
-    mtspr 565, r7
+
+    mtspr   IBAT6U,r7
+    mtspr   IBAT6L,r7
     isync
-    mtspr 574, r7
-    mtspr 575, r6
-    mtspr 574, r5
+
+    mtspr   DBAT7U,r7
+    mtspr   DBAT7L,r6
+    mtspr   DBAT7U,r5
     isync
-    mtspr 566, r7
-    mtspr 567, r7
+
+    mtspr   IBAT7U,r7
+    mtspr   IBAT7L,r7
+
     isync
-    mfmsr r3
-    ori r3, r3, 0x30
-    mtsrr1 r3
-    mflr r3
-    mtsrr0 r3
+
+    mfmsr   r3
+    ori     r3, r3, 0x30
+    mtsrr1  r3
+
+    mflr    r3
+    mtsrr0  r3
     rfi
 }
 
 asm void fn_80351680(void) {
     nofralloc
-    li r7, 0x0
-    lis r4, 0x1000
-    addi r4, r4, 0x2
-    lis r3, 0x9000
-    addi r3, r3, 0xfff
-    lis r6, 0x1000
-    addi r6, r6, 0x2a
-    lis r5, 0xd000
-    addi r5, r5, 0xfff
+
+    addi    r7, r0, 0
+
+    addis   r4,r0,0x10000002@ha
+    addi    r4,r4,0x10000002@l
+    addis   r3,r0,0x90000fff@ha
+    addi    r3,r3,0x90000fff@l
+
+    addis   r6,r0,0x1000002a@ha
+    addi    r6,r6,0x1000002a@l
+    addis   r5,r0,0xD0000fff@ha
+    addi    r5,r5,0xD0000fff@l
+
     isync
-    mtspr 568, r7
-    mtspr 569, r4
-    mtspr 568, r3
+
+    mtspr   DBAT4U,r7
+    mtspr   DBAT4L,r4
+    mtspr   DBAT4U,r3
     isync
-    mtspr 560, r7
-    mtspr 561, r7
+
+    mtspr   IBAT4U,r7
+    mtspr   IBAT4L,r7
+
     isync
-    mtspr 570, r7
-    mtspr 571, r6
-    mtspr 570, r5
+
+    mtspr   DBAT5U,r7
+    mtspr   DBAT5L,r6
+    mtspr   DBAT5U,r5
     isync
-    mtspr 562, r7
-    mtspr 563, r7
+
+    mtspr   IBAT5U,r7
+    mtspr   IBAT5L,r7
     isync
-    mtspr 564, r7
-    mtspr 565, r7
+
+    mtspr   IBAT6U,r7
+    mtspr   IBAT6L,r7
     isync
-    mtspr 566, r7
-    mtspr 567, r7
+
+    mtspr   IBAT7U,r7
+    mtspr   IBAT7L,r7
     isync
-    mtspr 572, r7
-    mtspr 573, r7
+
+    mtspr   DBAT6U,r7
+    mtspr   DBAT6L,r7
     isync
-    mtspr 574, r7
-    mtspr 575, r7
+
+    mtspr   DBAT7U,r7
+    mtspr   DBAT7L,r7
     isync
-    mfmsr r3
-    ori r3, r3, 0x30
-    mtsrr1 r3
-    mflr r3
-    mtsrr0 r3
+
+    mfmsr   r3
+    ori     r3, r3, 0x30
+    mtsrr1  r3
+
+    mflr    r3
+    mtsrr0  r3
     rfi
 }
 
-asm void fn_80351730(void *) {
+asm void fn_80351730(register void *addr) {
     nofralloc
+
     clrlwi r3, r3, 2
-    mtsrr0 r3
+    mtsrr0 addr
     mfmsr r3
     rlwinm r3, r3, 0, 28, 25
     mtsrr1 r3

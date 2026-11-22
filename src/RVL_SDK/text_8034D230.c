@@ -1843,22 +1843,15 @@ s32 fn_8034D510(void *arg0,s32 arg1,s32 *arg2) {
 
 #pragma pop
 #pragma dont_inline on
-asm void fn_8034D6E0(void (*entry)(void)) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    bl ICFlashInvalidate
+/* OSExec.c Run: asm in the SDK (Petari os/OSExec.c, CC0) */
+asm void fn_8034D6E0(register void (*entry)(void)) {
+    fralloc
+    bl      ICFlashInvalidate
     sync
     isync
-    mtctr r31
+    mtctr   entry
     bctr
-    lwz r31, 0xc(r1)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
+    frfree
     blr
 }
 #pragma dont_inline reset

@@ -475,6 +475,8 @@ void pow(void);
 void fn_802247D8(void);
 void fn_802247DC(void);
 s32 fn_802247E0(s8 *arg0, s8 *arg1);
+/* TRKAccessFile, TRKOpenFile, TRKCloseFile, TRKPositionFile: assembly in MetroTRK (Petari
+   Processor/ppc/Export/targsupp.s, CC0, `twui r0,0`; mwcc spells it twi 31): a trap the debugger services */
 #pragma force_active on
 asm void fn_80224880(void) {
     nofralloc

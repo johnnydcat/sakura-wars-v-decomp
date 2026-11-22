@@ -524,22 +524,26 @@ s32 fn_80224C88(void *arg0, void *arg1, s32 arg2);
 #pragma cplusplus off
 M2C_UNK fn_80224D90(void *, M2C_UNK);
 #pragma cplusplus reset
+/* TRK_flush_cache: asm in MetroTRK (Petari Processor/ppc/Generic/flush_cache.c, CC0) */
 asm M2C_UNK fn_80224D90(void *, M2C_UNK) {
     nofralloc
-    lis r5, 0xffff
-    ori r5, r5, 0xfff1
+
+    lis r5, 0xFFFF
+    ori r5, r5, 0xFFF1
     and r5, r5, r3
     subf r3, r5, r3
     add r4, r4, r3
-L_80224DA4:
-    dcbst r0, r5
-    dcbf r0, r5
+
+loop:
+    dcbst 0, r5
+    dcbf 0, r5
     sync
-    icbi r0, r5
-    addic r5, r5, 0x8
-    subic. r4, r4, 0x8
-    bge L_80224DA4
-    isync
+    icbi 0, r5
+    addic r5, r5, 8
+    addic. r4, r4, -8
+    bge loop
+
+    isync 
     blr
 }
 

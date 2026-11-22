@@ -2095,32 +2095,23 @@ OSClearContext(context);OSSetCurrentContext(arg1);
 
 extern u32 lbl_80570408;
 extern s32 lbl_8057040C;
-asm void fn_802D37C0(s32 callback) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r1
-    mr r31, r3
-    lis r5, lbl_80570408@ha
-    addi r5, r5, lbl_80570408@l
-    stw r1, 0x0(r5)
-    lis r5, lbl_8057040C@ha
-    addi r5, r5, lbl_8057040C@l
-    lwz r1, 0x0(r5)
-    subi r1, r1, 0x8
-    mtlr r31
+/* ai.c __AICallbackStackSwitch: asm in the SDK (Petari ai/ai.c, CC0); lbl_80570408 = __OldStack,
+   lbl_8057040C = __CallbackStack */
+asm void fn_802D37C0(register s32 cb) {
+    fralloc
+    lis     r5, lbl_80570408@ha
+    addi    r5, r5, lbl_80570408@l
+    stw     r1, 0(r5)
+    lis     r5, lbl_8057040C@ha
+    addi    r5, r5, lbl_8057040C@l
+    lwz     r1, 0(r5)
+    subi    r1, r1, 8
+    mtlr    cb
     blrl
-    lis r5, lbl_80570408@ha
-    addi r5, r5, lbl_80570408@l
-    lwz r1, 0x0(r5)
-    mr r10, r1
-    lwz r31, 0xc(r10)
-    lwz r10, 0x0(r1)
-    lwz r0, 0x4(r10)
-    mr r1, r10
-    mtlr r0
+    lis     r5, lbl_80570408@ha
+    addi    r5, r5, lbl_80570408@l
+    lwz     r1, 0(r5)
+    frfree
     blr
 }
 

@@ -2199,11 +2199,13 @@ void fn_80354900(u64 ticks);
 s32 lbl_804293F8[12] = {0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334};
 s32 lbl_80429428[12] = {0, 31, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335};
 
+/* asm in the SDK (Petari os/OSTime.c, CC0; its `loop:` label is the function's start, branched to by name here so
+   the object keeps the relocation the game's object has) */
 asm u64 OSGetTime(void) {
     nofralloc
-    mftb r3, 269
-    mftb r4, 268
-    mftb r5, 269
+    mftbu r3
+    mftb r4
+    mftbu r5
     cmpw r3, r5
     bne OSGetTime
     blr
@@ -2212,7 +2214,7 @@ asm u64 OSGetTime(void) {
 #pragma pop
 asm s32 OSGetTick(void) {
     nofralloc
-    mftb r3, 268
+    mftb r3
     blr
 }
 
