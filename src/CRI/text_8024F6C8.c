@@ -27,13 +27,13 @@ typedef void Ret80247EFC;
 typedef struct CriSub80272890 { u8 pad0[0x14]; s32 check; s32 value; } CriSub80272890;
 #pragma push
 #pragma sdata_threshold 0
-static u32 s_savedInfo[9];
-static u8 s_saved28[8];
-static u8 s_saved30[0x40];
-static s32 s_saved70[1];
-static s32 s_saved74;
-static s32 s_saved78;
-static s32 s_saved7C;
+
+
+
+
+
+
+
 #pragma pop
 typedef struct Cb80249188 { void (*fn)(s32); s32 arg; } Cb80249188;
 
@@ -157,11 +157,11 @@ typedef union CriDoubleWords { f64 value; u32 words[2]; } CriDoubleWords;
 #pragma push
 #pragma pool_data on
 #pragma force_active on
-u8 lbl_80471E28[0x28];
-u8 table802580C8B[0x50];
-u8 table802580C8C[0x28];
-u8 table802580C8D[0x28];
-u8 table802580C8E[0x28];
+extern u8 lbl_80471E28[0x28];
+extern u8 table802580C8B[0x50];
+extern u8 table802580C8C[0x28];
+extern u8 table802580C8D[0x28];
+extern u8 table802580C8E[0x28];
 #pragma pop
 
 
@@ -999,7 +999,7 @@ typedef struct { u8 padC[0xC]; void *unkC; u8 pad10[0x18]; } Unk802580C8E;
 typedef struct { Unk802580C8A a; Unk802580C8B b; Unk802580C8C c; Unk802580C8D d; Unk802580C8E e; } Unk802580C8;
 typedef struct { u8 pad4[4]; void *unk4, *unk8, *unkC, *unk10; u8 pad14[0x14]; } Unk802580C8Entry;
 typedef struct { u32 a[2][5]; u32 b[2][2][5]; u32 c[2][5]; u32 d[2][5]; u32 e[2][5]; } Unk80471E28;
-static void ReleaseSlot_8026FE60(s32 type, void **slot) {
+static inline void ReleaseSlot_8026FE60(s32 type, void **slot) {
 void *obj;
 if(type==5) {
 obj=*slot;
@@ -1155,7 +1155,7 @@ typedef struct HookCallback {
 static inline void HookCallback_Invoke(HookCallback *cb) {
     cb->fn(cb->arg);
 }
-static s32 HookCallback_GetArg(HookCallback *cb) {
+static inline s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
 #pragma cplusplus on
@@ -1186,11 +1186,11 @@ typedef struct HookState {
     /* 0x3F8 */ s32 unk3F8;
 } HookState;
 extern HookState lbl_80460E38;
-static s32 lbl_80460E48[0x46];
-static struct HookSlot s_slots[8][6];
-static HookCallback lbl_804611A0[8];
-static s32 s_running[8];
-static s32 s_counts[8];
+
+
+
+
+
 static inline void HookReportInvoke(void *report, void *message) {
     ((void (*)(s32, void *))M2C_FIELD(report, s32 *, 0))(M2C_FIELD(report, s32 *, 4), message);
 }
@@ -1281,7 +1281,7 @@ typedef struct SavedState {
     /* 0x78 */ s32 unk78;
     /* 0x7C */ u32 pad7C;
   } SavedState;
-  SavedState lbl_80489F58;
+  extern SavedState lbl_80489F58;
 
 typedef struct IsoDirEntry {
     /* 0x00 */ s32 unk0;
@@ -2712,7 +2712,7 @@ typedef struct UnkCallback {
     /* 0xC */ s32 unkC;
 } UnkCallback;
 
-UnkCallback lbl_8045AB88;
+extern UnkCallback lbl_8045AB88;
 
 Ret80240B80 fn_80240B80(s32 unused);
 void fn_80240BA8(u8 *arg0, s32 arg1);
@@ -4067,22 +4067,24 @@ s32 fn_80250168(void *arg0, void *arg1) {
     extern s32 lbl_8046E678[];
     extern s32 lbl_80413818[];
     extern s32 lbl_8041383C[];
-    s32 p26;
+    s32 p31;
     s32 p30;
     s32 save_count;
     s32 save_w;
     s32 save_h;
-    s32 p31;
+    s32 p26;
     void *a1;
     void *a0;
-    struct {s32 value;} p23,p22,p21,p20;
+    s32 p23,p22,p21,p20;
     s32 r19,r18,abuf,vbuf;
     s32 *g;
     s32 bufA[2];
     s32 bufB[16];
     CriConfig80 s;
     s32 w16, h16, hw, hh, frame, stride;
-    s32 width,height;
+    s32 height,width;
+    s32 tt;
+    void *q;
     s32 mode, format;
     void *handle;
     a0 = arg0;
@@ -4107,15 +4109,14 @@ s32 fn_80250168(void *arg0, void *arg1) {
         hw = (hw + 31) / 32 * 32;
         hw = hh * hw;
         stride = (w16 + 31) / 32 * 32;
-        hw *= 2;
-        hw = hw + h16 * stride + 32;
+        hw = hw * 2 + h16 * stride + 32;
         g[8] = hw * 2;
         g[9] = vbuf * hw;
     }
-    vbuf = fn_802554A0(a0, g[3] + g[4] + g[5] + 0x20);
-    abuf = fn_802554A0(a0, g[2] + 0x40);
-    r18 = fn_8024FD34(a0, a1, bufA);
-    r19 = fn_8024FE80(a0, a1, bufB);
+    tt = fn_802554A0(a0, g[3] + g[4] + g[5] + 0x20); vbuf = tt | tt;
+    tt = fn_802554A0(a0, g[2] + 0x40); abuf = tt | tt;
+    tt = fn_8024FD34(a0, a1, bufA); r18 = tt | tt;
+    tt = fn_8024FE80(a0, a1, bufB); r19 = tt | tt;
     if (HasAudio80250168(a1) == 1) {
         p31 = fn_802554A0(a0, g[6]);
         p30 = fn_802554A0(a0, g[7]);
@@ -4123,14 +4124,14 @@ s32 fn_80250168(void *arg0, void *arg1) {
         p31 = 0;
         p30 = 0;
     }
-    p20.value = fn_802554A0(a0, 0x800);
-    p21.value = fn_802554A0(a0, 0x4000);
-    p26 = fn_802554A0(a0, 0x100);
-    p22.value = fn_802554A0(a0, 0x4E0);
-    p23.value = fn_802554A0(a0, 0x100);
+    tt = fn_802554A0(a0, 0x800); p20 = tt | tt;
+    tt = fn_802554A0(a0, 0x4000); p21 = tt | tt;
+    tt = fn_802554A0(a0, 0x100); p26 = tt | tt;
+    tt = fn_802554A0(a0, 0x4E0); p22 = tt | tt;
+    tt = fn_802554A0(a0, 0x100); p23 = tt | tt;
     M2C_FIELD(a0, s32 *, 0x52C) = 0x120;
     M2C_FIELD(a0, s32 *, 0x528) = fn_802554A0(a0, 0x120);
-    if (vbuf == 0 || abuf == 0 || r18 != 0 || r19 != 0 || p21.value == 0 || p26 == 0 || p20.value == 0 || p23.value == 0 || M2C_FIELD(a0, s32 *, 0x528) == 0 || p22.value == 0) {
+    if (vbuf == 0 || abuf == 0 || r18 != 0 || r19 != 0 || p21 == 0 || p26 == 0 || p20 == 0 || p23 == 0 || M2C_FIELD(a0, s32 *, 0x528) == 0 || p22 == 0) {
         fn_8024E658((s32)(lbl_803CF5AC + 0x1B2));
         fn_80255404(a0);
         return 0;
@@ -4143,11 +4144,11 @@ s32 fn_80250168(void *arg0, void *arg1) {
     g[1] = (abuf + 0x3F) & ~0x3F;
     width=M2C_FIELD(a1,s32*,8);
     height=M2C_FIELD(a1,s32*,12);
-    lbl_80413818[3]=height;
-    lbl_80413818[2]=width;
-    lbl_80413818[4] = 0;
     lbl_80413818[0] = (width / 2 + 31) / 32 * 32;
     lbl_80413818[1] = height / 2;
+    lbl_80413818[2]=width;
+    lbl_80413818[3]=height;
+    lbl_80413818[4] = 0;
     lbl_80413818[5] = width;
     lbl_80413818[6] = height;
     lbl_80413818[7] = save_count;
@@ -4180,7 +4181,7 @@ mode_done:;
     s.words[14] = save_w;
     s.words[15] = save_h;
     s.words[16] = mode;
-    s.words[17] = p21.value;
+    s.words[17] = p21;
     s.words[18] = 0x4000;
     s.words[19] = 0;
     fn_80279BE8(lbl_80413818, bufA, bufB);
@@ -4202,12 +4203,13 @@ mode_done:;
         fn_8024E658((s32)(lbl_803CF5AC + 0x237));
         return 0;
     }
-    M2C_FIELD(a0, s32 *, 0x4E8) = p23.value;
+    q = (u8 *)a0 + 0x4A4;
+    M2C_FIELD(a0, s32 *, 0x4E8) = p23;
     M2C_FIELD(a0, s32 *, 0x4EC) = 0x100;
-    M2C_FIELD(a0, s32 *, 0x4A4) = p20.value;
+    M2C_FIELD(a0, s32 *, 0x4A4) = p20;
     M2C_FIELD(a0, s32 *, 0x4A8) = 0x800;
     M2C_FIELD(a0, s32 *, 0x4AC) = 0x40;
-    M2C_FIELD(a0, void **, 0x4BC) = (u8 *)a0 + 0x4A4;
+    M2C_FIELD(a0, void **, 0x4BC) = q;
     M2C_FIELD(a0, s32 *, 0x638) = 0;
     M2C_FIELD(a0, s32 *, 0x678) = 0;
     M2C_FIELD(a0, s32 *, 0x67C) = 0;
@@ -5952,29 +5954,12 @@ void fn_8025D9C8(void);
 
 #pragma push
 #pragma pool_data on
-const u32 lbl_803D1550[8] = {
-    0x12011101, 0x10010F01, 0x03060210, 0x020F020E,
-    0x020D020C, 0x020B011F, 0x011E011D, 0x011C011B,
-};
-static const u32 lbl_803D1570[8] = {
-    0x28002700, 0x26002500, 0x24002300, 0x22002100,
-    0x20000E01, 0x0D010C01, 0x0B010A01, 0x09010801,
-};
-static const u32 lbl_803D1590[8] = {
-    0x1F001E00, 0x1D001C00, 0x1B001A00, 0x19001800,
-    0x17001600, 0x15001400, 0x13001200, 0x11001000,
-};
-static const u32 lbl_803D15B0[8] = {
-    0x020A0209, 0x03050403, 0x05020701, 0x06010F00,
-    0x0E000D00, 0x0C00011A, 0x01190118, 0x01170116,
-};
-static const u32 lbl_803D15D0[8] = {
-    0x0B000208, 0x03040A00, 0x04020207, 0x01150114,
-    0x09000113, 0x01120501, 0x03030800, 0x02060111,
-};
-static const u32 lbl_803D15F0[4] = {
-    0x01100205, 0x07000302, 0x0401010F, 0x010E0204,
-};
+extern const u32 lbl_803D1550[8];
+
+
+
+
+
 #pragma pop
 
 void fn_8025DC58(void);

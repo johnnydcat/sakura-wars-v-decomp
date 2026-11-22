@@ -4478,14 +4478,14 @@ void fn_800DCB30(void *arg0);
 #pragma cplusplus on
 #pragma cplusplus reset
 
-u8 lbl_803ED8F8[12] = {0x00,0x00,0x00,0x00,0xFF,0xFF,0xFF,0xFF,0x80,0x0D,0xD0,0x48};
-u8 lbl_803ED928[12] = {0x00,0x00,0x00,0x00,0xFF,0xFF,0xFF,0xFF,0x80,0x0D,0xE3,0x40};
-u8 lbl_803ED934[12] = {0x00,0x00,0x00,0x00,0xFF,0xFF,0xFF,0xFF,0x80,0x0D,0xE4,0x20};
-u8 lbl_803ED940[12] = {0x00,0x00,0x00,0x00,0xFF,0xFF,0xFF,0xFF,0x80,0x0D,0xDB,0xB4};
-u8 lbl_803ED94C[12] = {0x00,0x00,0x00,0x00,0xFF,0xFF,0xFF,0xFF,0x80,0x0D,0xDD,0xD8};
-u8 lbl_803ED958[12] = {0x00,0x00,0x00,0x00,0xFF,0xFF,0xFF,0xFF,0x80,0x0D,0xDF,0x50};
-u8 lbl_803ED964[12] = {0x00,0x00,0x00,0x00,0xFF,0xFF,0xFF,0xFF,0x80,0x0D,0xE0,0xC0};
-u8 lbl_803ED970[12] = {0x00,0x00,0x00,0x00,0xFF,0xFF,0xFF,0xFF,0x80,0x0D,0xE1,0xF8};
+extern u8 lbl_803ED8F8[12];
+extern u8 lbl_803ED928[12];
+extern u8 lbl_803ED934[12];
+extern u8 lbl_803ED940[12];
+extern u8 lbl_803ED94C[12];
+extern u8 lbl_803ED958[12];
+extern u8 lbl_803ED964[12];
+extern u8 lbl_803ED970[12];
 
 
 #pragma cplusplus off
@@ -5837,16 +5837,15 @@ s32 nib; s32 r2; s32 m2; s32 j2; s32 i; u8 k; u8 n; s32 r; s32 j; s32 c; u32 car
 if(count==0) return;
 n=lbl_803BC040[count]; fn_8037EEDC((s32)dst,0,n); k=0;
 for(i=count-1;i>=0;i--){
-struct { u8 value; } byte; u8 *p; byte.value=src[i];
-p=lbl_803F77F0[k];
-for(r=0;r<(byte.value&15);r++) {
+u8 byte; u8 *p; s32 tt; p=lbl_803F77F0[k]; tt=src[i]; byte=tt|tt;
+for(r=0;r<(byte&15);r++) {
 for(j=n-lbl_803BBFBC[k],m=0;j<n;j++,m++) dst[j]+=p[m];
 }
 limit=n-lbl_803BBFBC[k+1]; for(c=n-1;limit<c;c--){
 q=dst[c]/10; dst[c-1]+=q; dst[c]%=10;
 }
 k++;
-nib=byte.value>>4; p=lbl_803F77F0[k];
+nib=byte>>4; p=lbl_803F77F0[k];
 for(r2=0;r2<nib;r2++) {
 for(j2=n-lbl_803BBFBC[k],m2=0;j2<n;j2++,m2++) dst[j2]+=p[m2];
 }
@@ -6121,4 +6120,4 @@ void fn_800CFB4C(void *arg0);
 #pragma cplusplus on
 #pragma cplusplus reset
 #pragma pop
-const s32 lbl_803BA698[5] = {2, 3, 4, 5, 6};
+extern const s32 lbl_803BA698[5];
