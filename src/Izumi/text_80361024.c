@@ -1,5 +1,7 @@
 /* Functions from 0x80361024 to 0x80365A94, a part of text_8035DB80.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#pragma readonly_strings on
+#pragma pool_strings on
 typedef struct Reset8036367C { s32 a, b, c; } Reset8036367C;
 
 typedef const f32 F80575600;
@@ -23,8 +25,8 @@ extern u8 lbl_80438A60[];
 #include "stdarg.h"
 typedef struct SortEntry803634 { u64 key; u32 value; u32 extra; } SortEntry803634;
 
-extern s32 lbl_8056FAB0;
-extern u8 lbl_8056FAB4;
+s32 lbl_8056FAB0 = 1;
+u8 lbl_8056FAB4 = 1;
 typedef struct CameraVec4 { f32 x, y, z, w; } CameraVec4;
 static inline void CopyMaterialColor(CameraVec4 *v, f32 z, f32 y, f32 x, f32 w) { v->x=x; v->y=y; v->z=z; v->w=w; }
 typedef struct ColorVertex { f32 x, y, z; s32 color; } ColorVertex;
@@ -2435,7 +2437,6 @@ s32 fn_803629D8(void *arg0) {
     void fn_803764B0(void *, const char *, ...);
     void fn_8037EDD0(s32, s32, s32);
     M2C_UNK fn_8037EEDC(void *, s32, s32);
-    extern const char lbl_803D87B8[];
     u8 *self = arg0;
 
     fn_8037EDD0((s32) (self + 0xD0), M2C_FIELD(self, s32 *, 0x120), 0x50);
@@ -2445,10 +2446,10 @@ s32 fn_803629D8(void *arg0) {
     M2C_FIELD(self, void **, 0x180) = self + 0x134;
     M2C_FIELD(self, s32 *, 0x184) = 0;
     if (M2C_FIELD(self, s32 *, 0x194) != 0) {
-        fn_803764B0(self, lbl_803D87B8);
+        fn_803764B0(self, "Attr stack was left.");
     }
     if (M2C_FIELD(self, s32 *, 0x198) != 0) {
-        fn_803764B0(self, lbl_803D87B8 + 0x15);
+        fn_803764B0(self, "Light stack was left.");
     }
     M2C_FIELD(self, s32 *, 0x1B0) = 0;
     fn_8037EEDC(self + 0x1B4, 0, 0x40);
@@ -2503,7 +2504,6 @@ void fn_80362BB0(void *arg0) {
     s32 fn_80372F34(s32);
     void fn_803764B0(void *, const char *, ...);
     void fn_8037EDD0(s32, s32, s32);
-    extern const char lbl_803D87B8[];
     s32 temp_r3;
 
     if (M2C_FIELD(arg0, s32 *, 0x124) != 0) {
@@ -2514,7 +2514,7 @@ void fn_80362BB0(void *arg0) {
             M2C_FIELD(arg0, s32 *, 0x120) = temp_r3;
             return;
         }
-        fn_803764B0(arg0, lbl_803D87B8 + 0x2B);
+        fn_803764B0(arg0, "prim buffer full.");
     }
 }
 
@@ -2525,7 +2525,6 @@ void fn_80362C34(void *arg0) {
     s32 fn_80372F34(s32);
     void fn_803764B0(void *, const char *, ...);
     void fn_8037EDD0(s32, s32, s32);
-    extern const char lbl_803D87B8[];
     s32 temp_r3;
 
     if (M2C_FIELD(arg0, s32 *, 0x184) != 0) {
@@ -2536,7 +2535,7 @@ void fn_80362C34(void *arg0) {
             M2C_FIELD(arg0, s32 *, 0x180) = temp_r3;
             return;
         }
-        fn_803764B0(arg0, lbl_803D87B8 + 0x2B);
+        fn_803764B0(arg0, "prim buffer full.");
     }
 }
 
@@ -2674,10 +2673,9 @@ s32 fn_80363004(void *arg0);
 s32 fn_80363004(void *arg0) {
     s32 fn_80362E6C(void *, void *, s32);
     void fn_803764B0(void *, const char *, ...);
-    extern const char lbl_803D87B8[];
 
     if (fn_80362E6C(arg0, (u8 *)arg0 + 0x194, M2C_FIELD(arg0, s32 *, 0x120)) == 0) {
-        fn_803764B0(arg0, lbl_803D87B8 + 0x3D);
+        fn_803764B0(arg0, "attr stack over.");
         return 0;
     }
     M2C_FIELD(arg0, s32 *, 0x124) = 1;
@@ -2690,12 +2688,11 @@ s32 fn_80363074(void *arg0);
 s32 fn_80363074(void *arg0) {
     void fn_803764B0(void *, const char *, ...);
     void fn_8037EDD0(s32, s32, s32);
-    extern const char lbl_803D87B8[];
     s32 temp_r3;
 
     temp_r3 = fn_80362F30(arg0, (void **)((u8 *)arg0 + 0x194));
     if (temp_r3 == 0) {
-        fn_803764B0(arg0, lbl_803D87B8 + 0x4E);
+        fn_803764B0(arg0, "attr stack under.");
         return 0;
     }
     fn_80362BB0(arg0);
@@ -2709,10 +2706,9 @@ s32 fn_803630F4(void *arg0);
 s32 fn_803630F4(void *arg0) {
     s32 fn_80362E6C(void *, void *, s32);
     void fn_803764B0(void *, const char *, ...);
-    extern const char lbl_803D87B8[];
 
     if (fn_80362E6C(arg0, (u8 *)arg0 + 0x198, M2C_FIELD(arg0, s32 *, 0x180)) == 0) {
-        fn_803764B0(arg0, lbl_803D87B8 + 0x60);
+        fn_803764B0(arg0, "light stack over.");
         return 0;
     }
     M2C_FIELD(arg0, s32 *, 0x184) = 1;
@@ -2726,12 +2722,11 @@ s32 fn_80363164(void *arg0);
 s32 fn_80363164(void *arg0) {
     void fn_803764B0(void *, const char *, ...);
     void fn_8037EDD0(s32, s32, s32);
-    extern const char lbl_803D87B8[];
     s32 temp_r3;
 
     temp_r3 = fn_80362F30(arg0, (void **)((u8 *)arg0 + 0x198));
     if (temp_r3 == 0) {
-        fn_803764B0(arg0, lbl_803D87B8 + 0x72);
+        fn_803764B0(arg0, "light stack under.");
         return 0;
     }
     fn_80362C34(arg0);
@@ -3134,7 +3129,6 @@ s32 fn_80363C18(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 fn_80392878(s32);
     M2C_UNK fn_80316B70(u8);
     M2C_UNK fn_80363B04();
-    extern s32 lbl_8056FAB0;
     extern u8 lbl_805709A8;
     s32 buf;
     void *obj;

@@ -11,10 +11,10 @@
 #include "revolution/wpad.h"
 #include <cstdio>
 
-extern u8 SEED;
-extern u8 NUM_A;
-extern u8 NUM_B;
-extern u8 NUM_C;
+u8 SEED;
+u8 NUM_A;
+u8 NUM_B;
+u8 NUM_C;
 
 // clang-format off
 static u8 base[] = {

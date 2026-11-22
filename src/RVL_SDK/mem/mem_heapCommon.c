@@ -4,9 +4,9 @@
 #include "revolution/mem/heapCommon.h"
 #include "revolution/mem/list.h"
 
-extern MEMList sRootList;
-extern BOOL sRootListInitialized;
-extern OSMutex sRootMutex;
+static MEMList sRootList;
+static BOOL sRootListInitialized;
+static OSMutex sRootMutex;
 
 static MEMiHeapHead* FindContainHeap_(MEMList* pList, const void* memBlock) {
     MEMiHeapHead* pHeapHd = NULL;

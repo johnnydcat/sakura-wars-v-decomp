@@ -21,8 +21,8 @@ typedef void(tUSER_TIMEOUT_FUNC)(TIMER_LIST_ENT* p_tle);
 
 static UINT8 btu_count = 1;
 static BOOL execute_btu = TRUE;
-extern UINT32 _btu_g_count;
-extern UINT32 _btu_last_timer_tick;
+UINT32 _btu_last_timer_tick;
+UINT32 _btu_g_count;
 
 void btu_task_init(void) {
     btu_count = 1;

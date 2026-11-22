@@ -5,7 +5,7 @@
 #define TRUNC(n, a) (((u32)(n)) & ~((a) - 1))
 #define ROUND(n, a) (((u32)(n) + (a) - 1) & ~((a) - 1))
 
-extern volatile int __OSCurrHeap;
+volatile int __OSCurrHeap = -1;
 typedef struct Cell Cell;
 typedef struct HeapDesc HeapDesc;
 
@@ -21,7 +21,7 @@ struct HeapDesc {
     /* 0x8 */ Cell* allocated;
 };
 
-extern HeapDesc* HeapArray;
+static HeapDesc* HeapArray;
 extern int NumHeaps;
 extern void* ArenaStart;
 extern void* ArenaEnd;

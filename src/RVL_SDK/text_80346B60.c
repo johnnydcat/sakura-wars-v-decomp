@@ -1352,20 +1352,16 @@ f32 PSVECDotProduct(void);
 
 f32 PSVECCrossProduct(void *arg0, void *arg1);
 
-extern f32 lbl_80575558;
-extern f32 lbl_8057555C;
-extern f32 lbl_80575560;
 /* quat.c PSQUATNormalize: C with a paired-single asm block, as in the Wii Sports / Mario Kart Wii decomps
-   (doldecomp/ogws MTX/quat.c, doldecomp/mkw rvlQuat.c, CC0); the constants (1e-5f, 0.5f, 3.0f) are the .sdata2
-   objects of auto_data/sdata2_80575558.c */
+   (doldecomp/ogws MTX/quat.c, doldecomp/mkw rvlQuat.c, CC0) */
 typedef struct { f32 x, y, z, w; } QuatF80346B60;
 void fn_80346B60(register const QuatF80346B60 *src, register QuatF80346B60 *unit) {
     register f32 vv1, vv2, vv3;
     register f32 vv4, vv5, vv6;
     register f32 vv7, vv8;
-    register f32 vv9 = lbl_80575558;
-    register f32 vvA = lbl_8057555C;
-    register f32 vvB = lbl_80575560;
+    register f32 vv9 = 0.00001f;
+    register f32 vvA = 0.5f;
+    register f32 vvB = 3.0f;
 
     asm
     {
@@ -1697,8 +1693,6 @@ s32 fn_80347550(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4) {
     s32 nandIsPrivatePath(const char *);
     s32 fn_8030FD30(const char *, const char *, void *, void *);
     s32 fn_8030FC20(const char *, const char *);
-    extern char lbl_8056F8A0[2];
-    extern char lbl_8056F8A4[4];
     extern M2C_UNK fn_80348A00();
     char path[64] = "";
     char path2[64] = "";
@@ -1707,10 +1701,10 @@ s32 fn_80347550(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4) {
     nandGenerateAbsPath(path, arg0);
     fn_803482B0(name, path);
     nandGenerateAbsPath(path2, arg1);
-    if (fn_8021C530(path2, lbl_8056F8A0) == 0) {
-        sprintf(path2, lbl_8056F8A4, name);
+    if (fn_8021C530(path2, "/") == 0) {
+        sprintf(path2, "/%s", name);
     } else {
-        fn_8021C4B8(path2, lbl_8056F8A0);
+        fn_8021C4B8(path2, "/");
         fn_8021C4B8(path2, name);
     }
     if (arg4 == 0 && (nandIsPrivatePath(path) != 0 || nandIsPrivatePath(path2) != 0)) {

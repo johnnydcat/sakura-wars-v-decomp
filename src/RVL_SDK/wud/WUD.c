@@ -169,6 +169,25 @@ return 0;
 #pragma pop
 extern u8 lbl_80417E30[];
 extern u8 lbl_805703A0,lbl_805703A1,lbl_805703A2,lbl_805703A3;
+/* .sbss, tentative definitions: mwcc emits them in reverse order (0x805703A8 first) */
+u8 lbl_805703D7;
+u8 lbl_805703D6;
+s8 lbl_805703D5;
+u8 lbl_805703D4;
+s32 lbl_805703D0; /* size */
+s32 lbl_805703CC; /* offset */
+s32 lbl_805703C8; /* addr */
+u8 lbl_805703C6; /* patch_num */
+u8 lbl_805703C5; /* install_num */
+s8 lbl_805703C4;
+s32 lbl_805703C0;
+u32 lbl_805703BC;
+s32 lbl_805703B8;
+u8 lbl_805703B5;
+u8 lbl_805703B4;
+s32 lbl_805703B0;
+s32 lbl_805703AC;
+s32 lbl_805703A8;
 u32 OSGetTick(void);
 #pragma push
 #pragma dont_inline off
@@ -210,9 +229,6 @@ extern u8 lbl_8041A300[];
 #pragma pop
 
 extern char lbl_8056F670[5],lbl_8056F678[5],lbl_8056F680[6];
-extern s32 lbl_805703B8,lbl_805703C0;
-extern u32 lbl_805703BC;
-extern s8 lbl_805703C4;
 #pragma push
 #pragma dont_inline off
 static inline u32 RestoreChecksumCF140(void *data,u32 bytes,u32 initial) {
@@ -373,7 +389,6 @@ typedef struct ReverbHiExp {
 } ReverbHiExp;
 extern u8 lbl_8041A650[],lbl_8041A710[];
 
-extern s32 lbl_805703AC;
 typedef struct InitBytes802D { u16 a; u8 b; } InitBytes802D;
 typedef struct BteDeviceConfig { u16 value; void *data; } BteDeviceConfig;
 typedef struct BteReport802D0E30 { u8 desc[0xD9]; } BteReport802D0E30;
@@ -638,12 +653,10 @@ static inline void WudWriteByte802C(u8 *p, u8 value, u32 address, void (*callbac
     copy = cmd;
     WudPushPtr802C(p, &copy);
 }
-extern s32 lbl_805703A8;
-extern u8 lbl_805703B5;
 extern void (*lbl_8056F634)(void);
 
 extern u64 __OSStartTime;
-extern s32 lbl_8056F638, lbl_805703C0;
+extern s32 lbl_8056F638;
 extern u8 lbl_804AA450[];
 extern const u8 lbl_803D7B60[];
 
@@ -700,14 +713,12 @@ lbl_804AC3E0[0]=count;
 }
 extern void *lbl_804A6CD0[];
 
-extern s8 lbl_805703C4;
 extern char lbl_8041A5E0[];
 extern char lbl_8056F690[6];
 typedef struct TimerGlobals802D69D0 { u8 pad[0x28838]; s32 a,b; s32 table[5][8]; } TimerGlobals802D69D0;
 extern u8 gki_cb[];
 #include "stdarg.h"
 
-extern s32 lbl_805703B0;
 static inline u8 *WudGetDev802C(u32 i) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
@@ -750,7 +761,6 @@ extern s32 lbl_80570444;
 extern void (*lbl_8057043C)(s32);
 
 
-extern u8 lbl_805703D4;
 
 typedef struct VideoRegisterBank { u16 regs[60]; u16 shadow[60]; u8 state[0x34]; } VideoRegisterBank;
 
@@ -1913,7 +1923,6 @@ void fn_802D0E30(void*);void fn_802D15A0(u8*);void fn_802D1970(u8*);
 void WUD_DEBUGPrint(s32,...);
 M2C_UNK memcpy(void*,void*,s32);M2C_UNK memset(void*,s32,s32);
 
-extern u32 lbl_805703BC;
 u32 checksum;
 s32 firstLevel;
 u8 *dev;
@@ -2065,7 +2074,6 @@ void fn_802CD3A0(s32 arg0);
 #pragma cplusplus reset
 void fn_802CD3A0(s32 arg0) {
 void WUD_DEBUGPrint(s32,...);
-extern s8 lbl_805703C4;
 u8 value;
 if((s32)lbl_804AA480[12]!=0) {value=0x19;if(arg0==0x84)value=0x67;lbl_804AA480[12]=value;}
 if((s32)lbl_804AA480[13]!=0) {value=5;if(arg0==0x84)value=0x67;lbl_804AA480[13]=value;}
@@ -2151,7 +2159,6 @@ void NANDOpenAsync(void*,void*,s32,void (*)(s32),void*);
 void fn_803473A0(void*,s32,s32,void (*)(s32),void*);
 void fn_80347320(void*,void*,s32,void (*)(s32),void*);
 void NANDCloseAsync(void*,void (*)(s32),void*);
-extern u8 lbl_805703D6,lbl_805703D7;
 extern s32 lbl_8056F638;
     u8 *str=lbl_80419158;
     u8 temp_r30;
@@ -2606,7 +2613,6 @@ s32 fn_802CE160(void) {
 #pragma push
 #pragma dont_inline off
 M2C_UNK memcpy(void*,void*,s32);
-extern u32 lbl_805703BC;
 static inline void SetLinkConfig802CE200(u8 *addr, u8 *key, u8 *name) {
  u16 lo;u32 hi;u16 v;s32 i;u32 checksum;u16 *words;
  if(addr)memcpy(lbl_804AB1A0,addr,6);
@@ -2667,7 +2673,6 @@ void fn_802CE410(void) {
  void fn_80347320(void *,void *,s32,void (*)(s32),void *);
  void NANDCloseAsync(void *,void (*)(s32),void *);
  
- extern s8 lbl_805703C4;
  extern char lbl_8056F670[5];
  u8 *str=lbl_80419158;
  u8 *data;
@@ -3076,7 +3081,6 @@ s32 fn_802CEA50(void) {
 M2C_UNK fn_802CF090(s32 arg0);
 #pragma cplusplus reset
 M2C_UNK fn_802CF090(s32 arg0) {
-    extern s32 lbl_805703B8;
     lbl_805703B8 = arg0;
     return arg0;
 }
@@ -3085,8 +3089,6 @@ M2C_UNK fn_802CF090(s32 arg0) {
 void fn_802CF0A0(s32 arg0);
 #pragma cplusplus reset
 void fn_802CF0A0(s32 arg0) {
-    extern s32 lbl_805703C0;
-    extern s8 lbl_805703C4;
     s32 state;
     s32 v;
 
@@ -3124,8 +3126,6 @@ void fn_802CF0A0(s32 arg0) {
 void fn_802CF120(void);
 #pragma cplusplus reset
 void fn_802CF120(void) {
-    extern s32 lbl_805703C0;
-    extern s8 lbl_805703C4;
     lbl_805703C4 = 0;
     lbl_805703C0 += 1;
 }
@@ -3290,7 +3290,7 @@ WUD_DEBUGPrint((s32)lbl_80419878,arg0,lbl_804AA480[17]);lbl_804AA480[17]=3;
 void fn_802CF800(void);
 #pragma cplusplus reset
 void fn_802CF800(void) {
-s32 SCCheckStatus(void);void SCFlushAsync(s32);s32 SCSetBtDeviceInfoArray(void*);s32 SCSetBtCmpDevInfoArray(void*);void OSCancelAlarm(void*);void BTA_DisableBluetooth(void);extern s32 lbl_805703AC;
+s32 SCCheckStatus(void);void SCFlushAsync(s32);s32 SCSetBtDeviceInfoArray(void*);s32 SCSetBtCmpDevInfoArray(void*);void OSCancelAlarm(void*);void BTA_DisableBluetooth(void);
 union {u8*p;s32 address;} state;s32 result;state.address=(s32)lbl_804AA480;
 switch((s32)state.p[17]){
 case 1:result=lbl_805703AC;if((u32)SCCheckStatus()!=1){
@@ -3478,7 +3478,6 @@ u8 WUDGetBufferStatus(void);
 
 M2C_UNK WUDSetSyncSimpleCallback(s32 arg0);
 
-extern s8 lbl_805703D5;
 s32 fn_802D0180(s8 a, s8 b, s8 c, s32 d);
 
 M2C_UNK fn_802D02D0(void);
@@ -5214,8 +5213,6 @@ typedef struct WUDPatchList { u8 num; WUDPatchCmd cmds[1]; } WUDPatchList;
 #define WUD_PATCH_BUFFER_SIZE 255
 #define WUD_MAX_PATCHES 19
 #define WUD_MIN(a, b) ((a) < (b) ? (a) : (b))
-extern u8 lbl_805703C5, lbl_805703C6; /* install_num, patch_num */
-extern s32 lbl_805703C8, lbl_805703CC, lbl_805703D0; /* addr, offset, size */
 void WUD_DEBUGPrint(s32, ...);
 void BTM_DeviceReset(void (*)(void));
 void BTM_VendorSpecificCommand(u16, u8, void *, void (*)(void));
@@ -5263,7 +5260,6 @@ void fn_802D0650(s32 arg0) {
  M2C_UNK memcpy(void*,void*,s32);
  void fn_802D0620(void);
  
- extern u8 lbl_805703C5,lbl_805703C6;
  u8 *base=lbl_80419158;
  u8 msg[0x100];
  s32 n;
@@ -5328,7 +5324,6 @@ void fn_802D09A0(s32 p1) {
  void fn_802D0B60(void) {
 void WUD_DEBUGPrint(s32,...);void fn_802D09A0(s32);
 void BTM_VendorSpecificCommand(u16,u8,void *,void (*)(void));
-extern u8 lbl_805703B4;
 WUD_DEBUGPrint((s32)lbl_80419A68);WUD_DEBUGPrint((s32)lbl_80419A80);
 BTM_VendorSpecificCommand(0xFC4F,1,&lbl_805703B4,(void (*)(void))fn_802D09A0);
 }
@@ -5340,9 +5335,6 @@ void fn_802D0BC0(void) {
     void fn_802D0B60(void);
     void BTM_VendorSpecificCommand(u16, u8, void *, void (*)(void));
     extern s32 __OSInIPL;
-    extern u8 lbl_805703B4;
-    extern s32 lbl_805703C8;
-    extern s32 lbl_805703D0;
     s32 i;
 
     WUD_DEBUGPrint((s32)lbl_80419A90);
@@ -5799,7 +5791,6 @@ s32 fn_802D1B10(void) {
 void fn_802D1B90(s32 arg0) {
     void WUD_DEBUGPrint(s32, ...);
     
-    extern s32 lbl_805703A8;
     
     u8 *base = lbl_804AA480;
 
@@ -5841,7 +5832,6 @@ void fn_802D1BD0(u32 arg0, u8 *arg1) {
     void fn_802D2DF0(u32, u8 *);
     void fn_802CE9E0(s32, s32);
     
-    extern u8 lbl_805703D4;
 
     
     u8 *p = lbl_804AA480;
@@ -6023,7 +6013,6 @@ u8 lbl_8041A2F0[0xF] = {0x4E,0x6F,0x74,0x20,0x46,0x6F,0x75,0x6E,0x64,0x20,0x57,0
 #pragma opt_lifetimes reset
 #pragma scheduling reset
 void fn_802D2130(s32 arg0, u8 *arg1) {
-    extern u8  lbl_805703D6, lbl_805703D7;
     void WUD_DEBUGPrint(s32, ...);
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);

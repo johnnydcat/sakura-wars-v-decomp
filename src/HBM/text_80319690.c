@@ -1197,7 +1197,6 @@ void * fn_80319920(void *arg0, s32 arg1, s32 arg2);
 void *fn_80319920(void *arg0, s32 arg1, s32 arg2)
 {
   s32 *new_var;
-  extern const f32 lbl_803D8060[];
   M2C_UNK OSCreateAlarm(void *);
   u8 *base = lbl_804E71B0;
   s32 offset;
@@ -1205,7 +1204,7 @@ void *fn_80319920(void *arg0, s32 arg1, s32 arg2)
   u32 a;
   M2C_FIELD(arg0, s32 *, 0) = arg1;
   M2C_FIELD(arg0, u8 *, 0x1C) = 0;
-  M2C_FIELD(arg0, f32 *, 4) = lbl_803D8060[0];
+  M2C_FIELD(arg0, f32 *, 4) = 1.0f;
   M2C_FIELD(arg0, s32 *, 0x20) = arg2;
   M2C_FIELD(arg0, s32 *, 0x24) = 0;
   new_var = (s32 *) (((s8 *) arg0) + 0x28);
@@ -1344,11 +1343,9 @@ void fn_80319D10(void *arg0) {
 void fn_80319D30(void *arg0);
 #pragma cplusplus reset
 void fn_80319D30(void *arg0) {
-    extern const f32 lbl_803D8064[];
-    extern const f32 lbl_803D8068[];
 
-    M2C_FIELD(arg0, f32 *, 8) = lbl_803D8064[0];
-    M2C_FIELD(arg0, f32 *, 0xC) = lbl_803D8068[0];
+    M2C_FIELD(arg0, f32 *, 8) = -10000.0f;
+    M2C_FIELD(arg0, f32 *, 0xC) = -15000.0f;
 }
 
 #pragma cplusplus off
@@ -1380,12 +1377,11 @@ void fn_80319D80(void *arg0, s32 arg1) {
     u64 OSGetTime();
     s32 fn_802C3C40(s32);
     void fn_8031AAB0(void *, s32, s32, s8);
-    extern const f32 lbl_803D806C[];
     f32 val;
 
     if (M2C_FIELD(arg0, u8 *, 0x41) == 0) {
         val = M2C_FIELD(arg0, f32 *, 4);
-        fn_8031AAB0(M2C_FIELD(arg0, void **, 0x20), M2C_FIELD(arg0, s32 *, 0), arg1, (s8) (lbl_803D806C[0] * val));
+        fn_8031AAB0(M2C_FIELD(arg0, void **, 0x20), M2C_FIELD(arg0, s32 *, 0), arg1, (s8) (10.0f * val));
         if (fn_802C3C40(M2C_FIELD(arg0, s32 *, 0)) != 0) {
             if (M2C_FIELD(arg0, u8 *, 0x42) == 0) {
                 M2C_FIELD(arg0, u64 *, 0x30) = OSGetTime();

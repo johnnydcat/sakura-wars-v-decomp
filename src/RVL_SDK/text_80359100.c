@@ -2575,20 +2575,33 @@ if(ch==0) return 1;
 return 0;
 }
 
+typedef struct {
+    s8 code;
+    char str[4];
+} AreaEntry;
+
+typedef struct {
+    u8 code;
+    char str[3];
+} GameEntry;
+
+static AreaEntry lbl_80435778[] = {
+    {0, "JPN"}, {1, "USA"}, {2, "EUR"}, {3, "AUS"}, {4, "BRA"}, {5, "TWN"}, {5, "ROC"},
+    {6, "KOR"}, {7, "HKG"}, {8, "ASI"}, {9, "LTN"}, {10, "SAF"}, {11, "CHN"}, {-1, ""}
+};
+
+static GameEntry lbl_804357C0[] = {
+    {0, "JP"}, {1, "US"}, {2, "EU"}, {4, "KR"}, {5, "CN"}, {0xFF, ""}
+};
+
 s8 fn_80359270(void) {
-    typedef struct {
-        s8 code;
-        char str[4];
-    } AreaEntry;
     s32 fn_8021C530(const char *, const char *);
     s32 fn_80359100(char *, char *, s32);
-    extern AreaEntry lbl_80435778[];
-    extern char lbl_8056FA88[5];
     s8 code;
     AreaEntry *e = lbl_80435778;
     char buf[4];
 
-    if (fn_80359100(lbl_8056FA88, buf, 4) != 0) {
+    if (fn_80359100("AREA", buf, 4) != 0) {
         for (; (code = e->code) != -1; e++) {
             if (fn_8021C530(e->str, buf) == 0) {
                 return code;
@@ -2601,14 +2614,12 @@ s8 fn_80359270(void) {
 s32 fn_80359300(void) {
     s32 fn_80359100(char *, char *, s32);
     s32 fn_8021C530(const char *, const char *);
-    extern u8 lbl_804357C0[];
-    extern char lbl_8056FA90[5];
     char buf[16];
     u8 c;
     u8 *p;
 
-    p = lbl_804357C0;
-    if (fn_80359100(lbl_8056FA90, buf, 3) != 0) {
+    p = (u8 *)lbl_804357C0;
+    if (fn_80359100("GAME", buf, 3) != 0) {
         while ((s8)(c = *p) != -1) {
             if (fn_8021C530((const char *)(p + 1), buf) == 0) {
                 return c;

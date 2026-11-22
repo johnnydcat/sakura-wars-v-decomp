@@ -1876,6 +1876,8 @@ void fn_8034D760(s32 arg0) {
     lbl_80570720 = arg0;
 }
 
+static u8 lbl_804EE000[0x20] __attribute__((aligned(32)));
+
 #pragma push
 #pragma dont_inline on
 #pragma global_optimizer off
@@ -1888,7 +1890,6 @@ void DVDLowOpenPartition(u32,s32,s32,s32,void *,void (*)(s32));
 s32 ESP_GetTicketViews(u64,void *,u32 *); s32 ESP_LaunchTitle(u64,void *);
 void DVDLowReadDiskID(void *,void (*)(s32)); void DCStoreRange(void *,s32);
 extern s32 lbl_80570718; extern s32 lbl_80570720;
-extern char lbl_804285D0[],lbl_804285F4[]; extern u8 lbl_804EE000[];
 u32 count; s32 size,type,remain;
 u32 *views; s32 rc; u32 *ticket,*table,*header,*part,*tmd;
 u64 title; u32 arena,mem; u8 i; u32 *p;
@@ -1909,41 +1910,41 @@ if(rc==0){part=table;table[1]=*(u32 *)0x80003194;table[0]=*(u32 *)0x80003198;}
 else {
 lbl_80570720=0;DVDLowClosePartition(fn_8034D760);
 while (*(volatile s32 *)&lbl_80570720 == 0) {}
-if ((u32)*(volatile s32 *)&lbl_80570720 != 1) { OSReport(lbl_804285D0,*(volatile s32 *)&lbl_80570720,0x398); fn_80352510(); }
+if ((u32)*(volatile s32 *)&lbl_80570720 != 1) { OSReport("\nOSExec(): Failed to exec %d in %d\n",*(volatile s32 *)&lbl_80570720,0x398); fn_80352510(); }
 
 lbl_80570720=0;DVDLowUnencryptedRead(header,0x20,0x10000,fn_8034D760);
 while (*(volatile s32 *)&lbl_80570720 == 0) {}
-if ((u32)*(volatile s32 *)&lbl_80570720 != 1) { OSReport(lbl_804285D0,*(volatile s32 *)&lbl_80570720,0x3A2); fn_80352510(); }
+if ((u32)*(volatile s32 *)&lbl_80570720 != 1) { OSReport("\nOSExec(): Failed to exec %d in %d\n",*(volatile s32 *)&lbl_80570720,0x3A2); fn_80352510(); }
 
 lbl_80570720=0;DVDLowUnencryptedRead(table,0x800,header[1],fn_8034D760);
 while (*(volatile s32 *)&lbl_80570720 == 0) {}
-if ((u32)*(volatile s32 *)&lbl_80570720 != 1) { OSReport(lbl_804285D0,*(volatile s32 *)&lbl_80570720,0x3AE); fn_80352510(); }
+if ((u32)*(volatile s32 *)&lbl_80570720 != 1) { OSReport("\nOSExec(): Failed to exec %d in %d\n",*(volatile s32 *)&lbl_80570720,0x3AE); fn_80352510(); }
 
 p=table;part=0;
 for(i=0;i<header[0];p+=2,i++) {if(p[1]==(u32)lbl_80570718)part=p;}
 if(!part){p=table+8;for(i=0;i<header[2];p+=2,i++){if(p[1]==(u32)lbl_80570718)part=p;}}
-if(!part){OSReport(lbl_804285F4);fn_80352510();}
+if(!part){OSReport("\nOSExec(): The specified game doesn't exist in the disc\n");fn_80352510();}
 *(volatile u32 *)0x80003194=part[1];*(volatile u32 *)0x80003198=part[0];
 lbl_80570720=0;
 if (*(u8 *)0x80003187==0x80) DVDLowOpenPartitionWithTmdAndTicketView(part[0],ticket,size,tmd,0,0,fn_8034D760);
 else DVDLowOpenPartition(part[0],0,0,0,tmd,fn_8034D760);
 while (*(volatile s32 *)&lbl_80570720 == 0) {}
-if ((u32)*(volatile s32 *)&lbl_80570720 != 1) { OSReport(lbl_804285D0,*(volatile s32 *)&lbl_80570720,0x3EB); fn_80352510(); }
+if ((u32)*(volatile s32 *)&lbl_80570720 != 1) { OSReport("\nOSExec(): Failed to exec %d in %d\n",*(volatile s32 *)&lbl_80570720,0x3EB); fn_80352510(); }
 
 lbl_80570720=0;DVDLowClosePartition(fn_8034D760);
 while (*(volatile s32 *)&lbl_80570720 == 0) {}
-if ((u32)*(volatile s32 *)&lbl_80570720 != 1) { OSReport(lbl_804285D0,*(volatile s32 *)&lbl_80570720,0x3F5); fn_80352510(); }
+if ((u32)*(volatile s32 *)&lbl_80570720 != 1) { OSReport("\nOSExec(): Failed to exec %d in %d\n",*(volatile s32 *)&lbl_80570720,0x3F5); fn_80352510(); }
 
 }
 title=*(u64 *)((u8 *)tmd+0x184);
-rc=ESP_InitLib();if(rc!=0){OSReport(lbl_804285D0,rc,0x400);fn_803525C0();}
-rc=ESP_GetTicketViews(title,0,&count);if(count!=1 || rc!=0){OSReport(lbl_804285D0,rc,0x409);fn_803525C0();}
+rc=ESP_InitLib();if(rc!=0){OSReport("\nOSExec(): Failed to exec %d in %d\n",rc,0x400);fn_803525C0();}
+rc=ESP_GetTicketViews(title,0,&count);if(count!=1 || rc!=0){OSReport("\nOSExec(): Failed to exec %d in %d\n",rc,0x409);fn_803525C0();}
 views=OSAllocFromMEM1ArenaLo((count*0xD8+31)&~31,32);
-rc=ESP_GetTicketViews(title,views,&count);if(rc!=0){OSReport(lbl_804285D0,rc,0x412);fn_803525C0();}
+rc=ESP_GetTicketViews(title,views,&count);if(rc!=0){OSReport("\nOSExec(): Failed to exec %d in %d\n",rc,0x412);fn_803525C0();}
 DVDLowFinalize();
 mem=*(u32 *)0x8000311C;arena=*(u32 *)0x80003120;
 DCStoreRange((void *)0x80003100,0x100);
-rc=ESP_LaunchTitle(title,views);if(rc!=0){OSReport(lbl_804285D0,rc,0x422);fn_803525C0();}
+rc=ESP_LaunchTitle(title,views);if(rc!=0){OSReport("\nOSExec(): Failed to exec %d in %d\n",rc,0x422);fn_803525C0();}
 ESP_CloseLib();DCInvalidateRange((void *)0x80003100,0x100);
 if(mem<*(u32 *)0x8000311C){
 *(u32 *)0x80003120=mem-(*(u32 *)0x8000311C-*(u32 *)0x80003120);
@@ -1956,13 +1957,13 @@ if(arena<*(u32 *)0x80003120)__OSInitMemoryProtection();
 __OSInitIPCBuffer();IPCReInit();IPCCltReInit();DVDLowInit();
 lbl_80570720=0;DVDLowReadDiskID(lbl_804EE000,fn_8034D760);
 while (*(volatile s32 *)&lbl_80570720 == 0) {}
-if ((u32)*(volatile s32 *)&lbl_80570720 != 1) { OSReport(lbl_804285D0,*(volatile s32 *)&lbl_80570720,0x44E); fn_80352510(); }
+if ((u32)*(volatile s32 *)&lbl_80570720 != 1) { OSReport("\nOSExec(): Failed to exec %d in %d\n",*(volatile s32 *)&lbl_80570720,0x44E); fn_80352510(); }
 
 lbl_80570720=0;
 if (*(u8 *)0x80003187==0x80) DVDLowOpenPartitionWithTmdAndTicketView(part[0],ticket,size,tmd,0,0,fn_8034D760);
 else DVDLowOpenPartition(part[0],0,0,0,tmd,fn_8034D760);
 while (*(volatile s32 *)&lbl_80570720 == 0) {}
-if ((u32)*(volatile s32 *)&lbl_80570720 != 1) { OSReport(lbl_804285D0,*(volatile s32 *)&lbl_80570720,0x465); fn_80352510(); }
+if ((u32)*(volatile s32 *)&lbl_80570720 != 1) { OSReport("\nOSExec(): Failed to exec %d in %d\n",*(volatile s32 *)&lbl_80570720,0x465); fn_80352510(); }
 
 }
 #pragma pop
@@ -2013,7 +2014,6 @@ s32 ESP_InitLib(void);s32 ESP_GetTitleId(void*);void ESP_CloseLib(void);
 s32 fn_8021AD08(char*,u32,const char*,...);s32 strncmp(const char*,const char*,s32);
 M2C_UNK memcpy(void*,void*,s32);
 extern s32 lbl_80570718,lbl_8057071C,lbl_80570728,__DVDLayoutFormat;
-extern char lbl_8056F930[8],lbl_80428630[];
 u8 b1b0[48],b180[48],b150[48],b120[48],bf0[48],bc0[48],b90[48],b60[48];
 u64 title[4] __attribute__((aligned(32)));
 u32 fileOffset,size;void *dest;
@@ -2031,7 +2031,7 @@ while(*(volatile s32*)&lbl_80570728!=1){}
 fn_8034D770();
 if((u32)arg1==0xA0000000&&!__OSInReboot){
 if(ESP_InitLib()!=0)return;if(ESP_GetTitleId(title)!=0)return;if(((s32(*)(void))ESP_CloseLib)()!=0)return;
-fn_8021AD08((char*)params[6]+argv[1],17,lbl_8056F930,title[0]);
+fn_8021AD08((char*)params[6]+argv[1],17,"%016llx",title[0]);
 }
 header=((void*(*)(s32,s32))OSAllocFromMEM1ArenaLo)(32,32);
 offset=BootOffsetDED0(b120);
@@ -2039,7 +2039,7 @@ fn_80308500(b150,header,32,offset,0,0);while(fn_803086D0(b150)!=0){if(fn_803086D
 offset=BootOffsetDED0(b180);
 fn_80308500(b1b0,(void*)0x81200000,(M2C_FIELD(header,u32*,20)+31)&~31,offset+8,0,0);while(fn_803086D0(b1b0)!=0){if(fn_803086D0(b1b0)>2||fn_803086D0(b1b0)<0)fn_80352510();}
 ICInvalidateRange((void*)0x81200000,(M2C_FIELD(header,u32*,20)+31)&~31);
-if(strncmp((char*)header,lbl_80428630,10)>0)newFormat=1;else newFormat=0;
+if(strncmp((char*)header,"2004/02/01",10)>0)newFormat=1;else newFormat=0;
 if(newFormat){
 if((u32)entry==0xFFFFFFFF){
 offset=BootOffsetDED0(bf0);
@@ -2073,13 +2073,12 @@ void fn_8034E630(s32 arg0,s32 arg1,s32 *arg2) {
  void OSGetSaveRegion(s32 *,s32 *);
  int sprintf(char *,const char *,...);
  void fn_8034DED0(s32,s32,s32,s32,s32,s32,s32 *);
- extern char lbl_8056F938[3];
  char buffer[32];
  s32 a,b;
  s32 count,i;
  s32 *p,*args;
  OSGetSaveRegion(&a,&b);
- sprintf(buffer,lbl_8056F938,arg0);
+ sprintf(buffer,"%d",arg0);
  count=0;
  if(arg2) { p=arg2; while(*p) {p++;count++;} }
  args=OSAllocFromMEM1ArenaLo((count+2)*4,1);

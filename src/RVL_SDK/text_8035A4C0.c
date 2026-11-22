@@ -2713,6 +2713,10 @@ s32 SISetXY(s32 arg0, s32 arg1);
 
 void SIRefreshSamplingRate(void);
 
+extern char lbl_804358E0[];
+const char *lbl_8056FAA0 = lbl_804358E0;
+static s32 lbl_80570838;
+
 #pragma push
 #pragma dont_inline on
 void fn_8035A4C0(void) {
@@ -2722,8 +2726,6 @@ void fn_8035A4C0(void) {
     void __AXAuxInit(void);
     void fn_8035BDE0(void);
     void __AXOutInit(s32);
-    extern s32 lbl_80570838;
-    extern const char *lbl_8056FAA0;
 
     if (lbl_80570838 == 0) {
         OSRegisterVersion(lbl_8056FAA0);
@@ -2744,7 +2746,6 @@ void fn_8035A520(void) {
     void fn_8035CA50(void);
     void fn_8035AC40(void);
     void fn_8035BE30(void);
-    extern s32 lbl_80570838;
 
     if (lbl_80570838 != 0) {
         fn_8035C560();
@@ -2758,13 +2759,12 @@ void fn_8035A520(void) {
 }
 
 s32 fn_8035A570(void) {
-    extern s32 lbl_80570838;
     return lbl_80570838;
 }
 
 extern AxVoice *lbl_804F7500[32];
 extern AxVoice *lbl_804F7580[32];
-extern AxVoice *lbl_80570840;
+extern AxVoice *lbl_80570840; /* in auto_data/sbss_80570840.c: it starts the next object file's .sbss */
 
 static inline void AxPushFree(AxVoice *vpb) {
     vpb->next = lbl_804F7500[0];
@@ -3124,3 +3124,7 @@ extern u8 lbl_804E8080[128];
 extern u8 lbl_804F7600[4608];
 extern u8 lbl_804F8800[4608];
 extern u8 lbl_804F9A00[3456];
+
+/* defined after their users: a visible definition changes how the loops of fn_8035A650/fn_8035A700 are unrolled */
+AxVoice *lbl_804F7580[32];
+AxVoice *lbl_804F7500[32];

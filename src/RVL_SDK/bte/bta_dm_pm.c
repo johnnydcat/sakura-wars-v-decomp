@@ -62,7 +62,7 @@ static void bta_dm_pm_timer_cback(void* p_tle);
  */
 
 // .bss
-extern tBTA_DM_CONNECTED_SRVCS bta_dm_conn_srvcs;
+tBTA_DM_CONNECTED_SRVCS bta_dm_conn_srvcs;
 
 /*******************************************************************************
  * functions

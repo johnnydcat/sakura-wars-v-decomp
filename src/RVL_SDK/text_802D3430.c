@@ -1981,10 +1981,30 @@ s32 fn_802D33D0(void);
 
 void WUD_DEBUGPrint(s32 arg0, ...);
 
+/* ai.c data. The version string's pointer (__AIVersion, lbl_8056F688) is in auto_data/sdata_8056F638.c. */
+char lbl_8041A598[] = "<< RVL_SDK - AI \trelease build: Feb 27 2009 10:01:30 (0x4302_145) >>";
+
+/* .sbss, tentative definitions: mwcc emits them in reverse order (0x805703D8 first); the OSTime values
+   (0x805703E0-0x80570404) are read and written as two words each */
+s32 lbl_80570410; /* __AID_Callback */
+s32 lbl_8057040C; /* __CallbackStack */
+u32 lbl_80570408; /* __OldStack */
+s32 lbl_80570404;
+s32 lbl_80570400;
+s32 lbl_805703FC;
+s32 lbl_805703F8;
+s32 lbl_805703F4;
+s32 lbl_805703F0;
+s32 lbl_805703EC;
+s32 lbl_805703E8;
+s32 lbl_805703E4;
+s32 lbl_805703E0;
+s32 lbl_805703DC; /* __AID_Active */
+s32 lbl_805703D8; /* __AI_init_flag */
+
 s32 fn_802D3430(s32 arg0) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
-    extern s32 lbl_80570410;
     M2C_UNK level;
     s32 old;
 
@@ -2027,14 +2047,12 @@ s32 fn_802D3570(void) {
 }
 
 s32 fn_802D3580(void) {
-    extern s32 lbl_805703D8;
     return lbl_805703D8;
 }
 
 #pragma optimization_level 3
 void fn_802D3590(u32 arg0) {
     extern s32 lbl_8056F688;
-    extern s32 lbl_805703D8,lbl_805703E0,lbl_805703E4,lbl_805703E8,lbl_805703EC,lbl_805703F0,lbl_805703F4,lbl_805703F8,lbl_805703FC,lbl_80570400,lbl_80570404,lbl_8057040C,lbl_80570410;
     M2C_UNK OSRegisterVersion(s32);
     M2C_UNK __OSSetInterruptHandler(M2C_UNK, void *);
     M2C_UNK __OSUnmaskInterrupts(M2C_UNK);
@@ -2080,7 +2098,6 @@ void fn_802D3590(u32 arg0) {
 void fn_802D3710(s32 arg0,void *arg1) {
 M2C_UNK OSClearContext(void *);M2C_UNK OSSetCurrentContext(void *);
 void fn_802D37C0(s32);
-extern s32 lbl_80570410,lbl_805703DC,lbl_8057040C;
 u8 context[0x2C8];
 *(volatile u16 *)0xCC00500A=(*(volatile u16 *)0xCC00500A & ~0xA0) | 8;
 OSClearContext(context);OSSetCurrentContext(context);
@@ -2093,8 +2110,6 @@ lbl_805703DC=0;
 OSClearContext(context);OSSetCurrentContext(arg1);
 }
 
-extern u32 lbl_80570408;
-extern s32 lbl_8057040C;
 /* ai.c __AICallbackStackSwitch: asm in the SDK (Petari ai/ai.c, CC0); lbl_80570408 = __OldStack,
    lbl_8057040C = __CallbackStack */
 asm void fn_802D37C0(register s32 cb) {
@@ -2116,9 +2131,6 @@ asm void fn_802D37C0(register s32 cb) {
 }
 
 void fn_802D3830(void) {
-    extern s32 lbl_805703E0, lbl_805703E4, lbl_805703E8, lbl_805703EC;
-    extern s32 lbl_805703F0, lbl_805703F4, lbl_805703F8, lbl_805703FC;
-    extern s32 lbl_80570400, lbl_80570404;
     s64 OSGetTime(void);
     s64 t1;
     s64 t2 = 0;

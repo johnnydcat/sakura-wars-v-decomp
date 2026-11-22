@@ -1756,8 +1756,10 @@ void fn_80316A90(u32 arg0) {
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
 
+static u32 lbl_804227A8[8] = {0, 1, 2, 3, 4, 4, 4, 5};
+
 void fn_80316AC0(s32 arg0, s32 arg1) {
-extern GXDataPointer const __GXData; extern u32 lbl_804227A8[8];
+extern GXDataPointer const __GXData;
 u32 old, reg, format;
 u32 *gx=(u32*)__GXData;
 old=gx[139];

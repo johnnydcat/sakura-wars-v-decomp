@@ -2222,6 +2222,21 @@ s32 __OSGetIPCBufferLo(void);
 
 void __OSInitIPCBuffer(void);
 
+static void *ResetCallback_805707AC;
+static void *PowerCallback_805707A8;
+static s32 StmVdInUse_805707A4;
+static s32 StmEhRegistered_805707A0;
+static s32 StmEhDesc_8057079C;
+static s32 StmImDesc_80570798;
+static s32 StmReady_80570794;
+static s32 ResetDown_80570790;
+static u8 StmEhInBuf_804EED60[0x20] __attribute__((aligned(32)));
+static u8 StmEhOutBuf_804EED80[0x20] __attribute__((aligned(32)));
+static s32 lbl_804EEDA0[8] __attribute__((aligned(32)));
+static u8 lbl_804EEDC0[0x20] __attribute__((aligned(32)));
+static s32 lbl_804EEDE0[8] __attribute__((aligned(32)));
+static u8 lbl_804EEE00[0x20] __attribute__((aligned(32)));
+
 #pragma push
 #pragma global_optimizer off
 void *fn_80355070(void *arg0) {
@@ -2230,9 +2245,6 @@ M2C_UNK OSRestoreInterrupts(M2C_UNK);
 s32 IOS_IoctlAsync(s32,M2C_UNK,void *,M2C_UNK,void *,M2C_UNK,void *,M2C_UNK);
 void __OSDefaultResetCallback(void);
 s32 __OSStateEventHandler(s32);
-extern void *ResetCallback_805707AC;
-extern s32 StmEhRegistered_805707A0,StmEhDesc_8057079C;
-extern u8 StmEhInBuf_804EED60[],StmEhOutBuf_804EED80[];
 void *temp_r31;
 s32 temp_r30;
 void *temp_r29;
@@ -2262,9 +2274,6 @@ M2C_UNK OSRestoreInterrupts(M2C_UNK);
 s32 IOS_IoctlAsync(s32,M2C_UNK,void *,M2C_UNK,void *,M2C_UNK,void *,M2C_UNK);
 void __OSDefaultPowerCallback(void);
 s32 __OSStateEventHandler(s32);
-extern void *PowerCallback_805707A8;
-extern s32 StmEhRegistered_805707A0,StmEhDesc_8057079C;
-extern u8 StmEhInBuf_804EED60[],StmEhOutBuf_804EED80[];
 void *temp_r31;
 s32 temp_r30;
 void *temp_r29;
@@ -2295,9 +2304,6 @@ M2C_UNK OSRestoreInterrupts(M2C_UNK);
 void __OSDefaultPowerCallback(void);
 void __OSDefaultResetCallback(void);
 s32 __OSStateEventHandler(s32);
-extern void *PowerCallback_805707A8,*ResetCallback_805707AC;
-extern s32 ResetDown_80570790,StmReady_80570794,StmVdInUse_805707A4,StmImDesc_80570798,StmEhDesc_8057079C,StmEhRegistered_805707A0;
-extern u8 StmEhInBuf_804EED60[],StmEhOutBuf_804EED80[];
 s32 level,rc;
 PowerCallback_805707A8=(void*)__OSDefaultPowerCallback;
 ResetCallback_805707AC=(void*)__OSDefaultResetCallback;
@@ -2325,16 +2331,10 @@ void fn_80355370(void) {
     s32 IOS_Ioctl(s32, u32, void *, u32, void *, u32);
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK ICFlashInvalidate();
-    extern s32 StmReady_80570794;
-    extern s32 StmImDesc_80570798;
-    extern char lbl_804352C0[];
-    extern char lbl_804352CC[];
-    extern s32 lbl_804EEDA0[];
-    extern u8 lbl_804EEDC0[];
 
     *(volatile u16 *)0xCC002002 = 0;
     if (StmReady_80570794 == 0) {
-        OSPanic(lbl_804352C0, 0x15C, lbl_804352CC);
+        OSPanic("OSStateTM.c", 0x15C, "Error: The firmware doesn't support shutdown feature.\n");
     }
     lbl_804EEDA0[0] = 0;
     IOS_Ioctl(StmImDesc_80570798, 0x2003, lbl_804EEDA0, 0x20, lbl_804EEDC0, 0x20);
@@ -2349,16 +2349,10 @@ M2C_UNK __OSHotReset(void) {
     s32 IOS_Ioctl(s32, u32, void *, u32, void *, u32);
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK ICFlashInvalidate();
-    extern s32 StmReady_80570794;
-    extern s32 StmImDesc_80570798;
-    extern char lbl_804352C0[];
-    extern char lbl_80435304[];
-    extern s32 lbl_804EEDA0[];
-    extern u8 lbl_804EEDC0[];
 
     *(volatile u16 *)0xCC002002 = 0;
     if (StmReady_80570794 == 0) {
-        OSPanic(lbl_804352C0, 0x19C, lbl_80435304);
+        OSPanic("OSStateTM.c", 0x19C, "Error: The firmware doesn't support reboot feature.\n");
     }
     IOS_Ioctl(StmImDesc_80570798, 0x2001, lbl_804EEDA0, 0x20, lbl_804EEDC0, 0x20);
     OSDisableInterrupts();
@@ -2371,7 +2365,6 @@ M2C_UNK __OSHotReset(void) {
 s32 fn_80355470(s32 arg0,u32 arg1,u32 arg2) {
 M2C_UNK OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(M2C_UNK);
 s32 IOS_IoctlAsync(s32,M2C_UNK,void*,M2C_UNK,void*,M2C_UNK,void*,M2C_UNK); s32 fn_803555F0(void);
-extern s32 StmReady_80570794,StmImDesc_80570798,StmVdInUse_805707A4,lbl_804EEDE0[8]; extern u8 lbl_804EEE00[0x20];
 M2C_UNK level; s32 ret;
 if(StmReady_80570794==0)return -10;
 level=OSDisableInterrupts();
@@ -2386,11 +2379,6 @@ switch (ret) { case 0: ret=1; break; default: break; } return ret;
 
 s32 __OSUnRegisterStateEvent(void) {
     s32 IOS_Ioctl(s32, u32, void *, u32, void *, u32);
-    extern s32 StmEhRegistered_805707A0;
-    extern s32 StmImDesc_80570798;
-    extern s32 StmReady_80570794;
-    extern s32 lbl_804EEDA0[];
-    extern u8 lbl_804EEDC0[];
     s32 ret;
 
     if (StmEhRegistered_805707A0 == 0) {
@@ -2408,7 +2396,6 @@ s32 __OSUnRegisterStateEvent(void) {
 
 #pragma pop
 s32 fn_803555F0(void) {
-    extern s32 StmVdInUse_805707A4;
     StmVdInUse_805707A4 = 0;
     return 0;
 }
@@ -2429,14 +2416,10 @@ M2C_UNK OSRestoreInterrupts(M2C_UNK);
 void __OSDefaultResetCallback(void);
 void __OSDefaultPowerCallback(void);
 void fn_802BCB50(void);
-extern char lbl_804352C0[],lbl_8043533C[];
-extern u8 StmEhInBuf_804EED60[],StmEhOutBuf_804EED80[];
-extern s32 StmEhRegistered_805707A0,ResetDown_80570790,StmEhDesc_8057079C;
-extern void *ResetCallback_805707AC,*PowerCallback_805707A8;
 s32 level;
 void (*callback)(void);
 s32 down;
-if(arg0) OSPanic(lbl_804352C0,0x334,lbl_8043533C);
+if(arg0) OSPanic("OSStateTM.c",0x334,"Error on STM state event handler\n");
 StmEhRegistered_805707A0=0;
 if(*(u32*)StmEhOutBuf_804EED80==0x20000) {
 if(!(*(u32*)0xCC003000&0x10000)) down=1;else down=0;

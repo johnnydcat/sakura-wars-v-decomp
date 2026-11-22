@@ -1,5 +1,12 @@
 /* Functions from 0x8031ABC0 to 0x8031B6E4, a part of text_8031A2A0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+const char lbl_803D8070[19] = "wt\\HomeButtonSe.wt";
+const char lbl_803D8084[20] = "wt\\HomeButtonSe.pcm";
+#pragma push
+#pragma force_active on /* only read through lbl_803D8070 by fn_8031B5C0 */
+const f32 lbl_803D8098[3] = {0.0f, 10.0f, 20.0f};
+#pragma pop
+void *lbl_804E7350;
 extern u8 lbl_804E71B0[];
 void fn_80317BF0(void *);
 typedef struct HBMVoiceWork {
@@ -221,7 +228,36 @@ static inline s32 FindHBMEntry(const s32 *tbl, s32 id, s32 type) {
 }
 
 #pragma pop
-extern s32 lbl_80422EA0[28];
+char *lbl_80422EA0[28] = {
+    "midi\\00_home_button.mid",
+    "midi\\01_return_app.mid",
+    "midi\\02_goto_menu.mid",
+    "midi\\03_reset_app.mid",
+    "midi\\04_focus.mid",
+    "midi\\05_select.mid",
+    "midi\\06_cancel.mid",
+    "midi\\07_open_controller.mid",
+    "midi\\08_close_controller.mid",
+    "midi\\09_volume_plus.mid",
+    "midi\\10_volume_minus.mid",
+    "midi\\11_volume_plus_limit.mid",
+    "midi\\12_volume_minus_limit.mid",
+    "midi\\13_nothing_done.mid",
+    "midi\\14_vibe_on.mid",
+    "midi\\15_vibe_off.mid",
+    "midi\\16_start_connect_window.mid",
+    "midi\\17_connected1.mid",
+    "midi\\18_connected2.mid",
+    "midi\\19_connected3.mid",
+    "midi\\20_connected4.mid",
+    "midi\\21_end_connect_window.mid",
+    "midi\\22_manual_open.mid",
+    "midi\\23_manual_focus.mid",
+    "midi\\24_manual_select.mid",
+    "midi\\25_manual_scroll.mid",
+    "midi\\26_manual_cancel.mid",
+    "midi\\27_manual_return_app.mid"
+};
 typedef struct HBMSource8031 {
     u8 pad0[0x10];
     s32 unk10;
@@ -1270,7 +1306,6 @@ void * fn_8031ABC0(s32 arg0);
 void *fn_8031ABC0(s32 arg0) {
 void fn_8033B3E0(void*,s32);
 void fn_8033B340(void*);
-extern void *lbl_804E7350[];
 s32 count,type;
 u8 *base,*scan;
 s32 i;
@@ -1280,9 +1315,9 @@ void *head;
 u8 *manager;
 void *next,*prev;
 if(arg0==4 || arg0==0x17 || arg0==0x19) {
-count=3; base=(u8*)lbl_804E7350[0]+0xB8B0;
+count=3; base=(u8*)lbl_804E7350+0xB8B0;
 } else {
-count=4; base=(u8*)lbl_804E7350[0];
+count=4; base=(u8*)lbl_804E7350;
 }
 obj=NULL;
 scan=base;
@@ -1295,9 +1330,9 @@ break;
 }
 if((s32)obj==0) {
 if(arg0==4 || arg0==0x17 || arg0==0x19) {
-manager=(u8*)lbl_804E7350[0]; head=manager+0x1433C;
+manager=(u8*)lbl_804E7350; head=manager+0x1433C;
 } else {
-manager=(u8*)lbl_804E7350[0]; head=manager+0x14334;
+manager=(u8*)lbl_804E7350; head=manager+0x14334;
 }
 obj=M2C_FIELD(head,void**,0);
 type=M2C_FIELD(obj,s32*,0x2E28);
@@ -1326,13 +1361,12 @@ void fn_8031AD60(void);
 void fn_8031AD60(void);
 #pragma cplusplus reset
 void fn_8031AD60(void) {
-    extern void *lbl_804E7350[];
     M2C_UNK OSSendMessage(void *, M2C_UNK, M2C_UNK);
     void (*cb)(void);
 
-    if (lbl_804E7350[0] != NULL) {
-        OSSendMessage((u8 *) lbl_804E7350[0] + 0x14680, 1, 0);
-        cb = M2C_FIELD(lbl_804E7350[0], void (**)(void), 0x14348);
+    if (lbl_804E7350 != NULL) {
+        OSSendMessage((u8 *) lbl_804E7350 + 0x14680, 1, 0);
+        cb = M2C_FIELD(lbl_804E7350, void (**)(void), 0x14348);
         if (cb != NULL) {
             cb();
         }
@@ -1349,23 +1383,22 @@ s32 fn_8031ADD0(void) {
  void fn_80338960(void);void fn_803396D0(void);void fn_8033B120(void);
  void fn_8033B340(void*);void fn_8033B3E0(void*,s32);
  s32 fn_8033B530(void*);s32 OSReceiveMessage(void*,u32*,s32);
- extern void *lbl_804E7350[];
  void *list; HBMVoice *next,*obj;
  void *list2; HBMVoice *next2,*obj2;
  u32 zero=0; u32 msg=zero;
  for(;;) {
- OSReceiveMessage((u8*)lbl_804E7350[0]+0x14680,&msg,1);
+ OSReceiveMessage((u8*)lbl_804E7350+0x14680,&msg,1);
  if(msg==1) {
  fn_8033B120();fn_803396D0();fn_80338960();
- if(lbl_804E7350[0]) {
+ if(lbl_804E7350) {
  {
- obj=M2C_FIELD(lbl_804E7350[0],HBMVoice**,0x14334);
+ obj=M2C_FIELD(lbl_804E7350,HBMVoice**,0x14334);
  while(obj) {
  next=obj->next;
  if(obj->active && fn_8033B530(obj)==0 && M2C_FIELD(obj,s32*,0x418)==0) {
  s32 type=obj->type; HBMVoice *p;
- if(type==4||type==23||type==25)list=(u8*)lbl_804E7350[0]+0x1433C;
- else list=(u8*)lbl_804E7350[0]+0x14334;
+ if(type==4||type==23||type==25)list=(u8*)lbl_804E7350+0x1433C;
+ else list=(u8*)lbl_804E7350+0x14334;
  fn_8033B3E0(obj,0);fn_8033B340(obj);
  obj->active=zero;
  p=obj->prev;
@@ -1378,13 +1411,13 @@ s32 fn_8031ADD0(void) {
  }
  }
  {
- obj2=M2C_FIELD(lbl_804E7350[0],HBMVoice**,0x1433C);
+ obj2=M2C_FIELD(lbl_804E7350,HBMVoice**,0x1433C);
  while(obj2) {
  next2=obj2->next;
  if(obj2->active && fn_8033B530(obj2)==0 && M2C_FIELD(obj2,s32*,0x418)==0) {
  s32 type=obj2->type; HBMVoice *p;
- if(type==4||type==23||type==25)list2=(u8*)lbl_804E7350[0]+0x1433C;
- else list2=(u8*)lbl_804E7350[0]+0x14334;
+ if(type==4||type==23||type==25)list2=(u8*)lbl_804E7350+0x1433C;
+ else list2=(u8*)lbl_804E7350+0x14334;
  fn_8033B3E0(obj2,0);fn_8033B340(obj2);
  obj2->active=zero;
  p=obj2->prev;
@@ -1415,21 +1448,20 @@ s32 ARCOpen(void*,s32,void*);
 void *fn_8031ABC0(s32);
 void fn_8033B2B0(void*,s32,s32,s32,s32);
 void fn_8033B3E0(void*,s32);
-extern void *lbl_804E7350[];
 u8 info[0x18];
 s32 resource;
 void *obj;
 void *list;
 void *tail;
-if(ARCOpen((u8*)lbl_804E7350[0]+0x1434C,lbl_80422EA0[arg0],info)) resource=ARCGetStartAddrInMem(info);
+if(ARCOpen((u8*)lbl_804E7350+0x1434C,(s32)lbl_80422EA0[arg0],info)) resource=ARCGetStartAddrInMem(info);
 else resource=0;
 if(resource) {
 obj=fn_8031ABC0(arg0);
-fn_8033B2B0(obj,resource,M2C_FIELD(lbl_804E7350[0],s32*,0x146B4),M2C_FIELD(lbl_804E7350[0],s32*,0x146B8),0);
+fn_8033B2B0(obj,resource,M2C_FIELD(lbl_804E7350,s32*,0x146B4),M2C_FIELD(lbl_804E7350,s32*,0x146B8),0);
 fn_8033B3E0(obj,1);
 M2C_FIELD(obj,s32*,0x2E28)=arg0;
-if(arg0==4 || arg0==0x17 || arg0==0x19) list=(u8*)lbl_804E7350[0]+0x1433C;
-else list=(u8*)lbl_804E7350[0]+0x14334;
+if(arg0==4 || arg0==0x17 || arg0==0x19) list=(u8*)lbl_804E7350+0x1433C;
+else list=(u8*)lbl_804E7350+0x14334;
 tail=M2C_FIELD(list,void**,4);
 if(tail==NULL) {
 M2C_FIELD(list,void**,0)=obj;
@@ -1476,7 +1508,6 @@ void OSInitMessageQueue(void*,void*,s32);
 s32 OSCreateThread(void*,void*,s32,void*,u32,s32,s32);
 void OSResumeThread(void*); s32 fn_8035C5D0(s32);
 s32 fn_8031ADD0(void); s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
-extern const f32 lbl_803D8070[]; extern char lbl_803D8084[]; extern void *lbl_804E7350[];
 u8 info1[12],info2[12]; s32 irq; int i;
 HBMSoundWork_8031B150 *w=(HBMSoundWork_8031B150*)buffer;
 if(size<0x18700) return;
@@ -1493,7 +1524,7 @@ if(!ARCOpen(w->arc,(s32)lbl_803D8084,info2)) return;
 w->res1=ARCGetStartAddrInMem(info2);
 OSInitMessageQueue(w->queue,w->msgs,4);
 if(!OSCreateThread(w->thread,fn_8031ADD0,0,w->stack+size-0x14700,size-0x14700,4,0)) return;
-lbl_804E7350[0]=w;
+lbl_804E7350=w;
 OSResumeThread(w->thread);
 irq=OSDisableInterrupts();
 w->alarm=fn_8035C5D0((s32)fn_8031AD60);
@@ -1509,7 +1540,6 @@ M2C_UNK fn_8031B350();
 M2C_UNK fn_8031B350();
 #pragma cplusplus reset
 M2C_UNK fn_8031B350() {
-    extern void *lbl_804E7350[];
     void fn_8031B3F0(void);
     M2C_UNK fn_80337E70(void);
     M2C_UNK fn_803396B0(void);
@@ -1518,15 +1548,15 @@ M2C_UNK fn_8031B350() {
     M2C_UNK OSJoinThread(void *, M2C_UNK);
     M2C_UNK fn_8035C5D0(s32);
 
-    if (lbl_804E7350[0] != NULL) {
+    if (lbl_804E7350 != NULL) {
         fn_8031B3F0();
-        fn_8035C5D0(M2C_FIELD(lbl_804E7350[0], s32 *, 0x14348));
-        OSJamMessage((u8 *) lbl_804E7350[0] + 0x14680, 8, 1);
-        OSJoinThread((u8 *) lbl_804E7350[0] + 0x14368, 0);
+        fn_8035C5D0(M2C_FIELD(lbl_804E7350, s32 *, 0x14348));
+        OSJamMessage((u8 *) lbl_804E7350 + 0x14680, 8, 1);
+        OSJoinThread((u8 *) lbl_804E7350 + 0x14368, 0);
         fn_8033B100();
         fn_803396B0();
         fn_80337E70();
-        lbl_804E7350[0] = NULL;
+        lbl_804E7350 = NULL;
     }
 }
 #pragma pop
@@ -1552,18 +1582,17 @@ void fn_8031B3F0(void);
 void fn_8031B3F0(void){
  void fn_8033B3E0(void*,s32);
  void fn_8033B340(void*);
- extern void *lbl_804E7350[];
- if(lbl_804E7350[0]){
+ if(lbl_804E7350){
  void *list;
  s32 offset,i;
  HBMVoice *obj;
  for(i=0,offset=0;i<4;++i,offset+=0x2E2C){
- obj=(HBMVoice*)((u8*)lbl_804E7350[0]+offset);
+ obj=(HBMVoice*)((u8*)lbl_804E7350+offset);
  if(obj->active){
  s32 type=obj->type;
  HBMVoice *p;
- if(type==4||type==23||type==25)list=(u8*)lbl_804E7350[0]+0x1433C;
- else list=(u8*)lbl_804E7350[0]+0x14334;
+ if(type==4||type==23||type==25)list=(u8*)lbl_804E7350+0x1433C;
+ else list=(u8*)lbl_804E7350+0x14334;
  fn_8033B3E0(obj,0);fn_8033B340(obj);
  obj->active=0;
  p=obj->prev;
@@ -1577,12 +1606,12 @@ void fn_8031B3F0(void){
  }
  {s32 i; HBMVoice *obj; s32 offset; void *list;
  for(i=0,offset=0;i<3;++i,offset+=0x2E2C){
- obj=(HBMVoice*)((u8*)lbl_804E7350[0]+0xB8B0+offset);
+ obj=(HBMVoice*)((u8*)lbl_804E7350+0xB8B0+offset);
  if(obj->active){
  s32 type=obj->type;
  HBMVoice *p;
- if(type==4||type==23||type==25)list=(u8*)lbl_804E7350[0]+0x1433C;
- else list=(u8*)lbl_804E7350[0]+0x14334;
+ if(type==4||type==23||type==25)list=(u8*)lbl_804E7350+0x1433C;
+ else list=(u8*)lbl_804E7350+0x14334;
  fn_8033B3E0(obj,0);fn_8033B340(obj);
  obj->active=0;
  p=obj->prev;
@@ -1609,13 +1638,11 @@ void fn_8031B5C0(f32 vol) {
     typedef struct { u8 pad[0x2E1C]; u8 active; u8 pad2[0xF]; } Elem;
     f64 fn_80224588(f64);
     void fn_8033B540(void *, s32);
-    extern void *lbl_804E7350[];
-    extern const f32 lbl_803D8070[];
-    const f32 *tbl = lbl_803D8070;
+    const f32 *tbl = (const f32 *)lbl_803D8070;
     s32 offset;
     s32 db;
 
-    if (lbl_804E7350[0] != NULL) {
+    if (lbl_804E7350 != NULL) {
         offset = 0;
         if (vol <= tbl[10]) {
             db = -904;
@@ -1631,16 +1658,16 @@ void fn_8031B5C0(f32 vol) {
         {
             s32 i;
             for (i = 0, offset = 0; i < 4; i++, offset+=0x2E2C) {
-                if ((*(Elem *)((u8 *)lbl_804E7350[0]+offset)).active) {
-                    fn_8033B540(&(*(Elem *)((u8 *)lbl_804E7350[0]+offset)), db);
+                if ((*(Elem *)((u8 *)lbl_804E7350+offset)).active) {
+                    fn_8033B540(&(*(Elem *)((u8 *)lbl_804E7350+offset)), db);
                 }
             }
         }
         {
             s32 i;
             for (i = 0, offset = 0; i < 3; i++, offset+=0x2E2C) {
-                if ((*(Elem *)((u8 *)lbl_804E7350[0]+0xB8B0+offset)).active) {
-                    fn_8033B540(&(*(Elem *)((u8 *)lbl_804E7350[0]+0xB8B0+offset)), db);
+                if ((*(Elem *)((u8 *)lbl_804E7350+0xB8B0+offset)).active) {
+                    fn_8033B540(&(*(Elem *)((u8 *)lbl_804E7350+0xB8B0+offset)), db);
                 }
             }
         }

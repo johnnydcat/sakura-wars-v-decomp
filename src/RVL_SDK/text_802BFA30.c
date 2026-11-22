@@ -407,8 +407,17 @@ static inline u16 WudCredits802C(s32 chan) {
     return fn_802D2B90((s8)id);
 }
 extern u8 lbl_8057037D;
-extern u8 lbl_803D7B20[];
-extern u8 lbl_803D7B50[];
+/* IR sensitivity register blocks 1 (9 bytes) and 2 (2 bytes), levels 1-5 */
+static const u8 lbl_803D7B20[5 * 9] = {
+    0x02, 0x00, 0x00, 0x71, 0x01, 0x00, 0x64, 0x00, 0xFE,
+    0x02, 0x00, 0x00, 0x71, 0x01, 0x00, 0x96, 0x00, 0xB4,
+    0x02, 0x00, 0x00, 0x71, 0x01, 0x00, 0xAA, 0x00, 0x64,
+    0x02, 0x00, 0x00, 0x71, 0x01, 0x00, 0xC8, 0x00, 0x36,
+    0x07, 0x00, 0x00, 0x71, 0x01, 0x00, 0x72, 0x00, 0x20
+};
+static const u8 lbl_803D7B50[5 * 2] = {
+    0xFD, 0x05, 0xB3, 0x04, 0x63, 0x03, 0x35, 0x03, 0x1F, 0x03
+};
 static inline void WudPush802C(u8 *p, WudCommand7200 cmd) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
@@ -3211,8 +3220,8 @@ s32 fn_802C5830(s32 chan, u8 mode, void (*callback)(s32, s32)) {
                 WudSpeakerOnCmd802C(p, 4);
                 WudCmd1A802C(p, 4, 0);
                 WudWriteByte802C(p, 1, 0x04B00030, 0);
-                WudWriteRegV802C(p, lbl_803D7B20 + (lbl_8057037D - 1) * 9, 9, 0x04B00000, 0);
-                WudWriteRegV802C(p, lbl_803D7B50 + (lbl_8057037D - 1) * 2, 2, 0x04B0001A, 0);
+                WudWriteRegV802C(p, (void *)(lbl_803D7B20 + (lbl_8057037D - 1) * 9), 9, 0x04B00000, 0);
+                WudWriteRegV802C(p, (void *)(lbl_803D7B50 + (lbl_8057037D - 1) * 2), 2, 0x04B0001A, 0);
                 WudWriteByte802C(p, mode, 0x04B00033, 0);
                 WudWriteByte802C(p, 8, 0x04B00030, (void (*)(s32, s32))fn_802C57F0);
                 WudFinalCmd802C(p, callback);

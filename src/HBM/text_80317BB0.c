@@ -15,7 +15,9 @@ typedef struct HBMVoiceWork {
     f32 pos[3];
 } HBMVoiceWork;
 int fn_8031AB70(s32,s32,s32);
-extern u8 lbl_80422AD8[],lbl_80422920[],lbl_804E73C8[],lbl_804E73D8[];
+extern void *lbl_804228D8[4], *lbl_80422920[26], *lbl_804229C8[25], *lbl_80422A68[16], *lbl_80422AD8[24];
+extern u8 lbl_804E73C8[],lbl_804E73D8[];
+s32 lbl_804E71A8;
 #pragma cplusplus on
 struct HBMLayoutD5F0 {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
@@ -461,22 +463,21 @@ struct VNode {
 extern "C" {
 static inline void HBMInitializeNode(void *node) { ((VNode*)node)->v01(); }
 static inline void HBMConstructNode(void *node) {
-extern s32 lbl_804E71A8[];
-M2C_FIELD(node,u8**,0)=lbl_80422AD8;
+M2C_FIELD(node,u8**,0)=(u8 *)lbl_80422AD8;
 M2C_FIELD(node,u8*,0x18)=0;
 M2C_FIELD(node,s32*,0x1c)=0;
-M2C_FIELD(node,s32*,0x20)=lbl_804E71A8[0];
+M2C_FIELD(node,s32*,0x20)=lbl_804E71A8;
 M2C_FIELD(node,u8*,0x24)=0;
 M2C_FIELD(node,s32*,0x28)=0;
 ((VNode*)node)->v01();
-M2C_FIELD(node,u8**,0)=lbl_80422920;
+M2C_FIELD(node,u8**,0)=(u8 *)lbl_80422920;
 M2C_FIELD(node,s32*,0x2c)=0;
 }
 static inline void HBMBindNode(void *node,void *obj) { ((VNode*)node)->v22((u8*)obj); }
 static inline void HBMEnableNode(void *node) { ((VNode*)node)->v18(1); }
 static inline void HBMRegisterNode(void *owner,void *node) { ((HBMNodeRegistrar*)owner)->AddNode(node); }
 static inline void HBMVisitChildren(void *owner,void *obj) { ((VNode*)owner)->v21((u8*)obj+0x10); }
-static inline void HBMDecrementNodeCount(void) { extern s32 lbl_804E71A8[]; lbl_804E71A8[0]--; }
+static inline void HBMDecrementNodeCount(void) { lbl_804E71A8--; }
 }
 struct VLookupEntry { void *key; VNode *value; };
 struct VSourceList { s32 count; u8 *next; u8 *prev; };
@@ -985,8 +986,7 @@ value = M2C_FIELD(arg0, f32 *, 12) - M2C_FIELD(arg0, f32 *, 16); M2C_FIELD(arg0,
 }
 
 void *fn_80317D60(void *arg0) {
-    extern u8 lbl_804228D8[];
-    M2C_FIELD(arg0, u8 **, 0) = lbl_804228D8;
+    M2C_FIELD(arg0, u8 **, 0) = (u8 *)lbl_804228D8;
     M2C_FIELD(arg0, s32 *, 0x20) = 0;
     M2C_FIELD(arg0, s32 *, 0x24) = 0;
     return arg0;
@@ -1123,11 +1123,10 @@ extern "C" void *fn_803182F0(VGroup *arg0, s32 arg1) {
     void fn_80331270(void *, void *);
     M2C_UNK MEMFreeToAllocator(s32, s32);
     M2C_UNK fn_8000D810(void *);
-    extern u8 lbl_80422A68[];
     void *p;
 
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, u8 **, 0) = lbl_80422A68;
+        M2C_FIELD(arg0, u8 **, 0) = (u8 *)lbl_80422A68;
         for (p = fn_803312E0(&arg0->list, NULL); p != NULL; p = fn_803312E0(&arg0->list, NULL)) {
             fn_80331270(&arg0->list, p);
             if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
@@ -1305,12 +1304,10 @@ void *fn_803312E0(void*,void*);
 void fn_80331270(void*,void*);
 M2C_UNK MEMFreeToAllocator(s32,s32);
 M2C_UNK fn_8000D810(void*);
-extern u8 lbl_804229C8[];
-extern u8 lbl_80422A68[];
 void *p;
 VNode *child;
 if(arg0) {
-M2C_FIELD(arg0,u8**,0)=lbl_804229C8;
+M2C_FIELD(arg0,u8**,0)=(u8 *)lbl_804229C8;
 for(p=fn_803312E0(&arg0->list18,0);p;p=fn_803312E0(&arg0->list18,0)) {
 fn_80331270(&arg0->list18,p);
 if(M2C_FIELD(arg0,s32*,0x14)) {
@@ -1323,7 +1320,7 @@ fn_8000D810(p);
 }
 }
 if(arg0) {
-M2C_FIELD(arg0,u8**,0)=lbl_80422A68;
+M2C_FIELD(arg0,u8**,0)=(u8 *)lbl_80422A68;
 for(p=fn_803312E0(&arg0->list8,0);p;p=fn_803312E0(&arg0->list8,0)) {
 fn_80331270(&arg0->list8,p);
 if(M2C_FIELD(arg0,s32*,0x14)) MEMFreeToAllocator(M2C_FIELD(arg0,s32*,0x14),(s32)p);
@@ -1356,9 +1353,8 @@ void *fn_80318B20(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" void fn_80318B60(void *arg0, const void *arg1) {
-    extern s32 lbl_804E71A8[];
 
-    lbl_804E71A8[0] = 0;
+    lbl_804E71A8 = 0;
     ((VNode *) arg0)->v21((u8 *) M2C_FIELD(arg1, u8 **, 0x10) + 0x10);
 }
 
@@ -1372,7 +1368,6 @@ extern "C" void fn_80318B90(VNode *arg0, void *arg1) {
 extern "C" void fn_80318BB0(void *arg0,void *arg1){
 #pragma global_optimizer off
 void *MEMAllocFromAllocator(s32,s32);void *fn_8000D760(s32);void fn_80331200(void*,void*);
-extern s32 lbl_804E71A8[];
 void *tC8;
 void *tD8;
 void *node;
@@ -1386,7 +1381,7 @@ void *p;
 s32 id;
 s32 zero;
 u8 *tAD8;
-tAD8=lbl_80422AD8;
+tAD8=(u8 *)lbl_80422AD8;
 t29=(void*)lbl_80422920;
 tC8=(void*)lbl_804E73C8;
 tD8=(void*)lbl_804E73D8;
@@ -1398,7 +1393,7 @@ zero=0;
 if(M2C_FIELD(self,s32*,0x14)){
 node=MEMAllocFromAllocator(M2C_FIELD(self,s32*,0x14),0x30);
 entry=MEMAllocFromAllocator(M2C_FIELD(self,s32*,0x14),0x10);
-if(node){id=lbl_804E71A8[0];M2C_FIELD(node,u8**,0)=tAD8;
+if(node){id=lbl_804E71A8;M2C_FIELD(node,u8**,0)=tAD8;
 M2C_FIELD(node,u8*,0x18)=zero;M2C_FIELD(node,s32*,0x1c)=zero;M2C_FIELD(node,s32*,0x20)=id;
 M2C_FIELD(node,u8*,0x24)=zero;M2C_FIELD(node,s32*,0x28)=zero;
 HBMInitializeNode(node);
@@ -1406,7 +1401,7 @@ M2C_FIELD(node,u8**,0)=(u8*)t29;M2C_FIELD(node,s32*,0x2c)=zero;}
 if(entry){M2C_FIELD(entry,void**,0)=link-4;M2C_FIELD(entry,void**,4)=node;}
 }else{
 node=fn_8000D760(0x30);
-if(node){id=lbl_804E71A8[0];M2C_FIELD(node,u8**,0)=tAD8;
+if(node){id=lbl_804E71A8;M2C_FIELD(node,u8**,0)=tAD8;
 M2C_FIELD(node,u8*,0x18)=zero;M2C_FIELD(node,s32*,0x1c)=zero;M2C_FIELD(node,s32*,0x20)=id;
 M2C_FIELD(node,u8*,0x24)=zero;M2C_FIELD(node,s32*,0x28)=zero;
 HBMInitializeNode(node);
@@ -1416,7 +1411,7 @@ if(p){M2C_FIELD(p,void**,0)=link-4;M2C_FIELD(p,void**,4)=node;}
 entry=p;
 }
 fn_80331200((u8*)self+0x18,entry);
-(lbl_804E71A8[0])++;
+lbl_804E71A8++;
 obj=(void*)(link-4);
 HBMBindNode(node,obj);
 if(HBMDynamicCast(obj,tC8))HBMEnableNode(node);
@@ -1456,7 +1451,6 @@ void *fn_803312E0(void *,void *);
 void fn_80331270(void *,void *);
 M2C_UNK MEMFreeToAllocator(s32,s32);
 M2C_UNK fn_8000D810(void *);
-extern s32 lbl_804E71A8[];
 struct It {u8 *p;} it=*(It *)&arg1->next;
 u8 *key;
 void *p;
@@ -1469,7 +1463,7 @@ p=fn_803312E0(&arg0->list18,p);
 }
 arg0->v07(M2C_FIELD(p,void**,4));
 fn_80331270(&arg0->list18,p);
-lbl_804E71A8[0]--;
+lbl_804E71A8--;
 if(M2C_FIELD(arg0,s32*,0x14)!=0) {
 MEMFreeToAllocator(M2C_FIELD(arg0,s32*,0x14),M2C_FIELD(p,s32*,4));
 MEMFreeToAllocator(M2C_FIELD(arg0,s32*,0x14),(s32)p);
@@ -2233,3 +2227,91 @@ void * fn_803250B0(void *arg0, s32 arg1);
 void * fn_803250F0(void);
 #pragma cplusplus on
 #pragma cplusplus reset
+
+/* .data: RTTI and virtual tables */
+extern void *lbl_80422918[2];
+extern void *lbl_804229C0[2];
+extern void *lbl_80422A60[2];
+extern void *lbl_80422AD0[2];
+extern void *lbl_80422B60[2];
+extern void *lbl_80422B88[2];
+char lbl_804228B0[28] = "homebutton::FrameController";  /* 0x804228B0 */
+void *lbl_804228D0[2] = {
+    &lbl_804228B0, 0
+};  /* 0x804228D0 size 0x8 */
+void *lbl_804228D8[4] = {
+    &lbl_80422918, 0, &fn_80317D80, &fn_80317C10
+};  /* 0x804228D8 size 0x10 */
+char lbl_804228E8[31] = "homebutton::GroupAnmController";  /* 0x804228E8 */
+void *lbl_80422908[4] = {
+    &lbl_804228D0, 0, 0, 0
+};  /* 0x80422908 size 0x10 */
+void *lbl_80422918[2] = {
+    &lbl_804228E8, &lbl_80422908
+};  /* 0x80422918 size 0x8 */
+void *lbl_80422920[26] = {
+    &lbl_804229C0, 0, &fn_803195E0, &fn_80318420,
+    &fn_80318860, &fn_803195D0, &fn_80319240, &fn_80318AE0,
+    &fn_803182B0, &fn_80318260, &fn_803182C0, &fn_803182D0,
+    &fn_803182E0, &fn_80319610, &fn_80318270, &fn_803187C0,
+    &fn_80319600, &fn_803195F0, &fn_80318040, &fn_803187B0,
+    &fn_80318970, &fn_80318520, &fn_803194F0, &fn_80319100,
+    &fn_80318E50, &fn_80319620
+};  /* 0x80422920 size 0x68 */
+char lbl_80422988[31] = "homebutton::gui::PaneComponent";  /* 0x80422988 */
+void *lbl_804229A8[6] = {
+    &lbl_80422B88, 0, &lbl_80422B60, 0,
+    0, 0
+};  /* 0x804229A8 size 0x18 */
+void *lbl_804229C0[2] = {
+    &lbl_80422988, &lbl_804229A8
+};  /* 0x804229C0 size 0x8 */
+void *lbl_804229C8[25] = {
+    &lbl_80422A60, 0, &fn_803195E0, &fn_803183B0,
+    &fn_803187F0, &fn_803195D0, &fn_80318870, &fn_80318980,
+    &fn_80318450, &fn_80318530, &fn_803185D0, &fn_80319670,
+    &fn_80318600, &fn_80318280, &fn_803188F0, &fn_80319630,
+    &fn_80318B60, &fn_80318B90, &fn_80318E70, &fn_80318FB0,
+    &fn_80319230, &fn_80319680, &fn_80319030, &fn_80318BB0,
+    &fn_80318E90
+};  /* 0x804229C8 size 0x64 */
+char lbl_80422A2C[29] = "homebutton::gui::PaneManager";  /* 0x80422A2C */
+void *lbl_80422A4C[5] = {
+    &lbl_80422B88, 0, &lbl_80422AD0, 0,
+    0
+};  /* 0x80422A4C size 0x14 */
+void *lbl_80422A60[2] = {
+    &lbl_80422A2C, &lbl_80422A4C
+};  /* 0x80422A60 size 0x8 */
+void *lbl_80422A68[16] = {
+    &lbl_80422AD0, 0, &fn_803195E0, &fn_803183B0,
+    &fn_803187F0, &fn_803195D0, &fn_80318870, &fn_803182F0,
+    &fn_80318450, &fn_80318530, &fn_803185D0, &fn_80319670,
+    &fn_80318600, &fn_80318280, &fn_803188F0, &fn_80319630
+};  /* 0x80422A68 size 0x40 */
+char lbl_80422AA8[25] = "homebutton::gui::Manager";  /* 0x80422AA8 */
+void *lbl_80422AC4[3] = {
+    &lbl_80422B88, 0, 0
+};  /* 0x80422AC4 size 0xC */
+void *lbl_80422AD0[2] = {
+    &lbl_80422AA8, &lbl_80422AC4
+};  /* 0x80422AD0 size 0x8 */
+void *lbl_80422AD8[24] = {
+    &lbl_80422B60, 0, &fn_803195E0, &fn_80318420,
+    &fn_80318860, &fn_803195D0, &fn_803188E0, &fn_80318B20,
+    &fn_803182B0, &fn_80318260, &fn_803182C0, &fn_803182D0,
+    &fn_803182E0, &fn_80319610, &fn_80318270, &fn_803187C0,
+    &fn_80319600, &fn_803195F0, &fn_80318040, &fn_803187B0,
+    &fn_80318970, &fn_80318520, &fn_80318250, 0
+};  /* 0x80422AD8 size 0x60 */
+char lbl_80422B38[27] = "homebutton::gui::Component";  /* 0x80422B38 */
+void *lbl_80422B54[3] = {
+    &lbl_80422B88, 0, 0
+};  /* 0x80422B54 size 0xC */
+void *lbl_80422B60[2] = {
+    &lbl_80422B38, &lbl_80422B54
+};  /* 0x80422B60 size 0x8 */
+char lbl_80422B68[27] = "homebutton::gui::Interface";  /* 0x80422B68 */
+void *lbl_80422B88[2] = {
+    &lbl_80422B68, 0
+};  /* 0x80422B88 size 0x8 */

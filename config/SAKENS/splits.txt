@@ -3753,11 +3753,9 @@ RVL_SDK/wenc/wenc.c:
 	.rodata     start:0x803D7AE0 end:0x803D7B20
 	.sdata2     start:0x805752C0 end:0x805752C8
 
-auto_data/rodata_803D7B20.c:
-	.rodata     start:0x803D7B20 end:0x803D7B60
-
 RVL_SDK/text_802BFA30.c:
 	.text       start:0x802BFA30 end:0x802C7420 align:16
+	.rodata     start:0x803D7B20 end:0x803D7B60
 	.data       start:0x80417498 end:0x804178C0
 	.bss        start:0x804A6CA0 end:0x804AA400
 	.sbss       start:0x80570330 end:0x80570388
@@ -3771,15 +3769,13 @@ RVL_SDK/text_802C7420.c:
 	.sbss       start:0x80570388 end:0x805703A0
 	.sdata2     start:0x805752D0 end:0x80575330
 
-auto_data/sbss_805703A0.c:
-	.sbss       start:0x805703A0 end:0x80570418
-
 auto_data/rodata_803D7B78.c:
 	.rodata     start:0x803D7B78 end:0x803D7C30
 
 RVL_SDK/wpad/WPADEncrypt.c:
 	.text       start:0x802CB6F0 end:0x802CC7B0 align:16
 	.data       start:0x80417E30 end:0x80419158
+	.sbss       start:0x805703A0 end:0x805703A8
 
 RVL_SDK/text_802CC7B0.c:
 	.text       start:0x802CC7B0 end:0x802CC9E0
@@ -3788,14 +3784,12 @@ RVL_SDK/wud/WUD.c:
 	.text       start:0x802CC9E0 end:0x802D2DF0
 	.data       start:0x80419158 end:0x8041A300
 	.bss        start:0x804AA480 end:0x804AC628
+	.sbss       start:0x805703A8 end:0x805703D8
 	.sdata2     start:0x80575330 end:0x80575338
 
 RVL_SDK/wud/WUDHidHost.c:
 	.text       start:0x802D2DF0 end:0x802D33D0 align:16
 	.data       start:0x8041A300 end:0x8041A598
-
-auto_data/data_8041A598.c:
-	.data       start:0x8041A598 end:0x8041A5E0
 
 RVL_SDK/text_802D33D0.c:
 	.text       start:0x802D33D0 end:0x802D33D8
@@ -3805,6 +3799,8 @@ RVL_SDK/wud/debug_msg.c:
 
 RVL_SDK/text_802D3430.c:
 	.text       start:0x802D3430 end:0x802D39FC
+	.data       start:0x8041A598 end:0x8041A5E0
+	.sbss       start:0x805703D8 end:0x80570418
 
 RVL_SDK/arc/arc.c:
 	.text       start:0x802D3A00 end:0x802D43D8 align:16
@@ -3839,12 +3835,10 @@ RVL_SDK/bte/gki_ppc.c:
 	.text       start:0x802D6F60 end:0x802D7264 align:16
 	.bss        start:0x804AC628 end:0x804D5108
 
-auto_data/bss_804D5108.c:
-	.bss        start:0x804D5108 end:0x804D5140
-
 RVL_SDK/bte/hcisu_h2.c:
 	.text       start:0x802D7270 end:0x802D792C align:16
 	.data       start:0x8041A96C end:0x8041A9E0
+	.bss        start:0x804D5108 end:0x804D5140
 	.sdata2     start:0x80575380 end:0x80575390
 
 auto_data/sdata2_80575390.c:
@@ -3883,13 +3877,11 @@ RVL_SDK/bte/bte_main.c:
 	.sdata      start:0x8056F6E8 end:0x8056F6F0
 	.sbss       start:0x80570438 end:0x80570440
 
-auto_data/sbss_80570440.c:
-	.sbss       start:0x80570440 end:0x80570448
-
 RVL_SDK/bte/btu_task1.c:
 	.text       start:0x802D89D0 end:0x802D8E14
 	.bss        start:0x804D89B0 end:0x804D8A38
 	.sdata      start:0x8056F6F0 end:0x8056F6F8
+	.sbss       start:0x80570440 end:0x80570448
 
 RVL_SDK/bte/bd.c:
 	.text       start:0x802D8E14 end:0x802D8EE8
@@ -3926,12 +3918,10 @@ RVL_SDK/bte/bta_dm_main.c:
 	.rodata     start:0x803D7CD8 end:0x803D7E00
 	.bss        start:0x804D8AF8 end:0x804D8C78
 
-auto_data/bss_804D8C78.c:
-	.bss        start:0x804D8C78 end:0x804D8CA8
-
 RVL_SDK/bte/bta_dm_pm.c:
 	.text       start:0x802DBEAC end:0x802DC8C8
 	.data       start:0x8041AB58 end:0x8041ABA8
+	.bss        start:0x804D8C78 end:0x804D8CA8
 
 RVL_SDK/bte/bta_hh_act.c:
 	.text       start:0x802DC8C8 end:0x802DE010
@@ -4137,9 +4127,6 @@ RVL_SDK/bte/sdp_utils.c:
 	.rodata     start:0x803D7FE0 end:0x803D7FF0
 	.data       start:0x8041FEF8 end:0x8041FFF0
 
-auto_data/rodata_803D7FF0.c:
-	.rodata     start:0x803D7FF0 end:0x803D8028
-
 RVL_SDK/db/db.c:
 	.text       start:0x80302D10 end:0x80302E10 align:16
 	.data       start:0x8041FFF0 end:0x80420008
@@ -4175,9 +4162,6 @@ RVL_SDK/dvd/dvd.c:
 	.sdata      start:0x8056F758 end:0x8056F770
 	.sbss       start:0x805704A0 end:0x80570538
 
-auto_data/sdata_8056F770.c:
-	.sdata      start:0x8056F770 end:0x8056F778
-
 RVL_SDK/dvd/dvdqueue.c:
 	.text       start:0x803091C0 end:0x80309440 align:16
 	.bss        start:0x804E5EB0 end:0x804E5ED0
@@ -4191,17 +4175,15 @@ RVL_SDK/text_80309440.c:
 	.bss        start:0x804E5EE0 end:0x804E6140
 	.sbss       start:0x80570538 end:0x80570548
 
-auto_data/sbss_80570548.c:
-	.sbss       start:0x80570548 end:0x80570550
-
-auto_data/data_80420770.c:
-	.data       start:0x80420770 end:0x80420F38
-
 RVL_SDK/dvd/dvdidutils.c:
 	.text       start:0x80309E60 end:0x80309F50 align:16
 
 RVL_SDK/text_80309F50.c:
 	.text       start:0x80309F50 end:0x8030A0B8
+	.rodata     start:0x803D7FF0 end:0x803D8028
+	.data       start:0x80420770 end:0x80420F38
+	.sdata      start:0x8056F770 end:0x8056F778
+	.sbss       start:0x80570548 end:0x80570550
 
 RVL_SDK/dvd/dvdDeviceError.c:
 	.text       start:0x8030A0C0 end:0x8030A34C align:16
@@ -4302,16 +4284,11 @@ RVL_SDK/gx/GXTev.c:
 	.text       start:0x80315F90 end:0x80316654 align:16
 	.data       start:0x80422730 end:0x804227A8
 
-auto_data/data_804227A8.c:
-	.data       start:0x804227A8 end:0x804227C8
-
 RVL_SDK/text_80316660.c:
 	.text       start:0x80316660 end:0x80316E84 align:16
+	.data       start:0x804227A8 end:0x804227C8
 	.bss        start:0x804E6AA8 end:0x804E71A8
 	.sdata2     start:0x80575460 end:0x80575498
-
-auto_data/bss_804E71A8.c:
-	.bss        start:0x804E71A8 end:0x804E71B0
 
 RVL_SDK/gx/GXTransform.c:
 	.text       start:0x80316E90 end:0x80317378 align:16
@@ -4321,18 +4298,15 @@ RVL_SDK/gx/GXPerf.c:
 	.text       start:0x80317380 end:0x80317BB0 align:16
 	.data       start:0x804227C8 end:0x804228B0
 
-auto_data/data_804228B0.c:
-	.data       start:0x804228B0 end:0x80422B90
-
 HBM/text_80317BB0.c:
 	.text       start:0x80317BB0 end:0x80319690
 	.rodata     start:0x803D8048 end:0x803D8060
-
-auto_data/rodata_803D8060.c:
-	.rodata     start:0x803D8060 end:0x803D80A8
+	.data       start:0x804228B0 end:0x80422B90
+	.bss        start:0x804E71A8 end:0x804E71B0
 
 HBM/text_80319690.c:
 	.text       start:0x80319690 end:0x8031A2A0
+	.rodata     start:0x803D8060 end:0x803D8070
 	.bss        start:0x804E71B0 end:0x804E7348
 
 HBM/text_8031A2A0.c:
@@ -4340,14 +4314,11 @@ HBM/text_8031A2A0.c:
 	.data       start:0x80422B90 end:0x80422BC0
 	.bss        start:0x804E7348 end:0x804E7350
 
-auto_data/bss_804E7350.c:
-	.bss        start:0x804E7350 end:0x804E7358
-
-auto_data/data_80422BC0.c:
-	.data       start:0x80422BC0 end:0x80422F10
-
 HBM/text_8031ABC0.c:
 	.text       start:0x8031ABC0 end:0x8031B6F0 align:16
+	.rodata     start:0x803D8070 end:0x803D80A8
+	.data       start:0x80422BC0 end:0x80422F10
+	.bss        start:0x804E7350 end:0x804E7358
 
 HBM/text_8031B6F0.c:
 	.text       start:0x8031B6F0 end:0x8031C150
@@ -4512,11 +4483,9 @@ RVL_SDK/ipc/ipcclt.c:
 	.sdata      start:0x8056F810 end:0x8056F818
 	.sbss       start:0x80570638 end:0x80570648
 
-auto_data/bss_804E8080.c:
-	.bss        start:0x804E8080 end:0x804E8100
-
 RVL_SDK/ipc/memory.c:
 	.text       start:0x8033CF40 end:0x8033D468 align:16
+	.bss        start:0x804E8080 end:0x804E8100
 
 RVL_SDK/ipc/ipcProfile.c:
 	.text       start:0x8033D470 end:0x8033D64C align:16
@@ -4531,14 +4500,10 @@ RVL_SDK/text_8033D650.c:
 	.sbss       start:0x80570650 end:0x80570688
 	.sdata2     start:0x805754A8 end:0x80575518
 
-auto_data/sbss_80570688.c:
-	.sbss       start:0x80570688 end:0x80570690
-
-auto_data/bss_804E9850.c:
-	.bss        start:0x804E9850 end:0x804E9878
-
 RVL_SDK/mem/mem_heapCommon.c:
 	.text       start:0x80341690 end:0x80341AFC align:16
+	.bss        start:0x804E9850 end:0x804E9878
+	.sbss       start:0x80570688 end:0x80570690
 
 RVL_SDK/mem/mem_expHeap.c:
 	.text       start:0x80341B00 end:0x80342390 align:16
@@ -4564,9 +4529,6 @@ RVL_SDK/mtx/mtx.c:
 	.sdata      start:0x8056F898 end:0x8056F8A0
 	.sdata2     start:0x80575520 end:0x80575538
 
-auto_data/sdata_8056F8A0.c:
-	.sdata      start:0x8056F8A0 end:0x8056F8A8
-
 RVL_SDK/mtx/mtxvec.c:
 	.text       start:0x80346510 end:0x80346570
 
@@ -4578,11 +4540,10 @@ RVL_SDK/mtx/vec.c:
 	.text       start:0x80346A60 end:0x80346B5C align:16
 	.sdata2     start:0x80575550 end:0x80575558
 
-auto_data/sdata2_80575558.c:
-	.sdata2     start:0x80575558 end:0x80575568
-
 RVL_SDK/text_80346B60.c:
 	.text       start:0x80346B60 end:0x80347BD4 align:16
+	.sdata      start:0x8056F8A0 end:0x8056F8A8
+	.sdata2     start:0x80575558 end:0x80575568
 
 RVL_SDK/nand/NANDOpenClose.c:
 	.text       start:0x80347BE0 end:0x803480EC align:16
@@ -4610,19 +4571,15 @@ RVL_SDK/os/OS.c:
 	.sbss       start:0x805706B8 end:0x80570700
 	.sdata2     start:0x80575568 end:0x80575570
 
-auto_data/sdata_8056F918.c:
-	.sdata      start:0x8056F918 end:0x8056F920
-
 RVL_SDK/os/OSAlarm.c:
 	.text       start:0x8034AD00 end:0x8034B5C8
 	.data       start:0x80427E48 end:0x80427E58
 	.sbss       start:0x80570700 end:0x80570708
 
-auto_data/sbss_80570708.c:
-	.sbss       start:0x80570708 end:0x80570710
-
 RVL_SDK/os/OSAlloc.c:
 	.text       start:0x8034B5D0 end:0x8034B7F8 align:16
+	.sdata      start:0x8056F918 end:0x8056F920
+	.sbss       start:0x80570708 end:0x80570710
 
 RVL_SDK/os/OSArena.c:
 	.text       start:0x8034B800 end:0x8034B8F4 align:16
@@ -4650,17 +4607,11 @@ RVL_SDK/os/OSError.c:
 	.bss        start:0x804EDFB0 end:0x804EDFF4
 	.sdata      start:0x8056F928 end:0x8056F930
 
-auto_data/sdata_8056F930.c:
-	.sdata      start:0x8056F930 end:0x8056F940
-
-auto_data/bss_804EDFF4.c:
-	.bss        start:0x804EDFF4 end:0x804EE020
-
-auto_data/data_804285D0.c:
-	.data       start:0x804285D0 end:0x80428640
-
 RVL_SDK/text_8034D230.c:
 	.text       start:0x8034D230 end:0x8034E810 align:16
+	.data       start:0x804285D0 end:0x80428640
+	.bss        start:0x804EDFF4 end:0x804EE020
+	.sdata      start:0x8056F930 end:0x8056F940
 
 RVL_SDK/os/OSFatal.c:
 	.text       start:0x8034E810 end:0x8034F440
@@ -4716,9 +4667,6 @@ RVL_SDK/os/OSThread.c:
 	.sdata      start:0x8056F950 end:0x8056F954
 	.sbss       start:0x80570778 end:0x80570784
 
-auto_data/bss_804EED50.c:
-	.bss        start:0x804EED50 end:0x804EEE20
-
 RVL_SDK/text_803549B0.c:
 	.text       start:0x803549B0 end:0x80354DDC align:16
 	.data       start:0x804293F8 end:0x80429458
@@ -4732,15 +4680,11 @@ RVL_SDK/os/OSIpc.c:
 	.sdata      start:0x8056F958 end:0x8056F960
 	.sbss       start:0x80570788 end:0x8057078C
 
-auto_data/sbss_8057078C.c:
-	.sbss       start:0x8057078C end:0x805707B0
-
 RVL_SDK/text_80355070.c:
 	.text       start:0x80355070 end:0x80355774 align:16
-	.data       start:0x80435298 end:0x804352C0
-
-auto_data/data_804352C0.c:
-	.data       start:0x804352C0 end:0x80435360
+	.data       start:0x80435298 end:0x80435360
+	.bss        start:0x804EED50 end:0x804EEE20
+	.sbss       start:0x8057078C end:0x805707B0
 
 Runtime.PPCEABI.H/__mem.c:
 	.init       start:0x80004000 end:0x80004380
@@ -4801,15 +4745,6 @@ RVL_SDK/sc/scsystem.c:
 	.sdata      start:0x8056F978 end:0x8056FA88
 	.sbss       start:0x80570808 end:0x80570820
 
-auto_data/sdata_8056FA88.c:
-	.sdata      start:0x8056FA88 end:0x8056FA98
-
-auto_data/data_80435778.c:
-	.data       start:0x80435778 end:0x804357D8
-
-auto_data/rodata_803D8734.c:
-	.rodata     start:0x803D8734 end:0x803D8788
-
 RVL_SDK/text_80358D10.c:
 	.text       start:0x80358D10 end:0x80358D9C align:16
 
@@ -4818,6 +4753,8 @@ RVL_SDK/sc/scapi.c:
 
 RVL_SDK/text_80359100.c:
 	.text       start:0x80359100 end:0x80359384 align:16
+	.data       start:0x80435778 end:0x804357D8
+	.sdata      start:0x8056FA88 end:0x8056FA98
 
 RVL_SDK/si/SIBios.c:
 	.text       start:0x80359390 end:0x8035A3C4 align:16
@@ -4826,25 +4763,25 @@ RVL_SDK/si/SIBios.c:
 	.sdata      start:0x8056FA98 end:0x8056FA9C
 	.sbss       start:0x80570820 end:0x80570830
 
-auto_data/sdata_8056FA9C.c:
-	.sdata      start:0x8056FA9C end:0x8056FAB8
-
-auto_data/bss_804F7500.c:
-	.bss        start:0x804F7500 end:0x804F7600
-
 RVL_SDK/si/SISamplingRate.c:
 	.text       start:0x8035A3D0 end:0x8035A4B8 align:16
 	.data       start:0x80435848 end:0x804358E0
 	.sbss       start:0x80570830 end:0x80570834
-
-auto_data/sbss_80570834.c:
-	.sbss       start:0x80570834 end:0x80570848
 
 auto_data/data_804358E0.c:
 	.data       start:0x804358E0 end:0x80438B08
 
 RVL_SDK/text_8035A4C0.c:
 	.text       start:0x8035A4C0 end:0x8035AB1C align:16
+	.bss        start:0x804F7500 end:0x804F7600
+	.sdata      start:0x8056FA9C end:0x8056FAA8
+	.sbss       start:0x80570834 end:0x80570840
+
+auto_data/sbss_80570840.c:
+	.sbss       start:0x80570840 end:0x80570848
+
+auto_data/sdata_8056FAA8.c:
+	.sdata      start:0x8056FAA8 end:0x8056FAB0
 
 RVL_SDK/ax/AXAux.c:
 	.text       start:0x8035AB20 end:0x8035B3D4 align:16
@@ -4873,15 +4810,13 @@ RVL_SDK/text_8035C780.c:
 
 Izumi/text_8035DB80.c:
 	.text       start:0x8035DB80 end:0x8035E494
+	.rodata     start:0x803D8734 end:0x803D8788
 	.sdata2     start:0x805755E8 end:0x80575600
 
 Izumi/text_8035E494.c:
 	.text       start:0x8035E494 end:0x8035EFEC
 	.rodata     start:0x803D8788 end:0x803D87B8
 	.sdata2     start:0x80575600 end:0x80575620
-
-auto_data/rodata_803D87B8.c:
-	.rodata     start:0x803D87B8 end:0x803D8840
 
 Izumi/text_8035EFEC.c:
 	.text       start:0x8035EFEC end:0x8035F2E4
@@ -4904,6 +4839,8 @@ auto_data/sdata2_80575668.c:
 
 Izumi/text_80361024.c:
 	.text       start:0x80361024 end:0x80365A94
+	.rodata     start:0x803D87B8 end:0x803D8840
+	.sdata      start:0x8056FAB0 end:0x8056FAB8
 	.sdata2     start:0x80575698 end:0x805756A8
 
 auto/text_80365A94.c:

@@ -120,7 +120,7 @@ extern void hcisu_h2_send_msg(tHCISU_H2_CB *p_cb, HC_BT_HDR *p_msg);
 extern const tHCI_IF hcisu_h2;
 
 // .bss
-extern tHCISU_H2_CB hcisu_h2_cb;
+tHCISU_H2_CB hcisu_h2_cb;
 
 // .sdata2
 static UINT8 const hcisu_preamble_table[] =

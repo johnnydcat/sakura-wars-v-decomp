@@ -1326,8 +1326,12 @@ void fn_8035E06C(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x10) = (s32) (arg2 | (M2C_FIELD(arg0, s32 *, 0x10) & arg1));
 }
 
+static const s32 lbl_803D8738[7] = {1, 2, 3, 4, 5, 6, 7};
+static const s32 lbl_803D8758[4] = {0, 1, 2, 3};
+static const s32 lbl_803D8768[4] = {0, 1, 2, 3};
+static const f32 lbl_803D8778[4] = {0.0f, 0.0f, 0.0f, 1.0f};
+
 void fn_8035E080(void *arg0) {
-    extern const s32 lbl_803D8738[];
     void fn_803926FC(s32, s32);
     s32 idx = (s8) M2C_FIELD(arg0, u8 *, 0x4C);
     s32 i = idx - 1;
@@ -1335,16 +1339,12 @@ void fn_8035E080(void *arg0) {
 }
 
 void fn_8035E0A0(void *arg0) {
-extern const s32 lbl_803D8738[];
 void fn_8039B674(s32,s32,s32);
 s32 idx = M2C_FIELD(arg0,s8*,0x4C);
 s32 i = idx-1;
 fn_8039B674((M2C_FIELD(arg0,u32*,0x10)>>2)&1,lbl_803D8738[i],idx);
 }
 
-extern const s32 lbl_803D8738[];
-extern const s32 lbl_803D8758[];
-extern const s32 lbl_803D8768[];
 void fn_803926FC(s32, s32);
 void fn_8039B674(s32, s32, s32);
 void fn_8039B610(s32, s32);
@@ -1371,8 +1371,6 @@ void fn_8035E0C8(const void *arg0) {
 #pragma dont_inline on
 #pragma opt_common_subs off
 void fn_8035E150(void *arg0) {
-    extern const s32 lbl_803D8758[];
-    extern const s32 lbl_803D8768[];
     void fn_80392710(s32);
     void fn_80392750(s32, s32);
     void fn_803927B0(s32);
@@ -1409,7 +1407,6 @@ M2C_UNK fn_8039D364(s32);
 M2C_UNK fn_8039D388(s32);
 M2C_UNK fn_8039D398(f32);
 M2C_UNK fn_8039D3AC(s32);
-extern f32 lbl_803D8778[];
 
 s32 a,b;
 u32 flags;
@@ -1425,7 +1422,7 @@ else if(flags&2){fn_8039B8B4(-1,0x400);fn_8039C038((f32 *)v);}
 flags=M2C_FIELD(arg0,u32 *,0x10);
 if(flags&0x10000000){fn_8039B8B4(-1,1);fn_8039BFA8((f32 *)v);}
 else if(flags&0x20000000){fn_8039B8B4(-1,4);fn_8039C008((f32 *)v);}
-if(M2C_FIELD(arg0,u32 *,0x10)&0x20){fn_8039B8B4(-1,1);fn_8039BFA8(lbl_803D8778);}
+if(M2C_FIELD(arg0,u32 *,0x10)&0x20){fn_8039B8B4(-1,1);fn_8039BFA8((f32 *)lbl_803D8778);}
 }
 flags=M2C_FIELD(arg0,u32 *,0x10);
 b=1;
