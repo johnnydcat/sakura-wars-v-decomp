@@ -1,6 +1,5 @@
 /* Functions from 0x8024EB04 to 0x8024F6C8, a part of text_8024BC74.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-/* .bss of this file (0x8046E568-0x8046E678), in ROM order */
 
 M2C_UNK memcpy();
 
@@ -22,8 +21,6 @@ M2C_FIELD(*(void **)obj,void (**)(void *),0xC)(obj);
 }
 }
 }
-
-#include "stdarg.h"
 
 typedef struct HookCallback {
     /* 0x00 */ void (*fn)(s32);
@@ -212,8 +209,6 @@ s32 fn_80280D10(s32,s32,s32,s32);
  if(flag!=1 && M2C_FIELD(arg0,void**,0x4C0)!=0) fn_80280D10(M2C_FIELD(arg0,s32*,0x58),2,0,0);
 }
 
-#pragma use_lmw_stmw on
-
 void fn_8024EFDC(void *arg0,void *arg1,s32 *arg2,s32 *arg3) {
 extern s8 lbl_803CF0A8[];
 M2C_UNK fn_802868F8();
@@ -283,19 +278,6 @@ fn_80287008(handle,data,output);
 M2C_UNK fn_80251514(void *arg0);
 
 s32 fn_80253358(s32 *arg0);
-
-/* CRI Sofdec, MPEG video: the 8x8 block decoders (fn_802609C4 and fn_80264004 intra, fn_80267624 non-intra). The coefficient
-   VLCs are MPEG-2 table B.14; the switch takes the next 8 bits, so most cases decode one or two whole codes, the
-   EOB ("10") after a coefficient included. mpv (r3): bit reader at 0x980..0x98C, VLC tables 0x990..0x9A8, scan
-   order 0x9AC, IDCT prescale 0x9B4. prm (r4): run/level/sign/length of the last code (0x0..0xC), first and last
-   scan position (0x10, 0x14), coefficients (0x1C), quantiser matrix (0x20) and scale (0x24). Returns the last
-   position, negated when the block has more than one coefficient. */
-
-/* the dequantised (forced odd) coefficient of a constant level factor f = 2 * level + 1 at prm->last */
-
-/* the same for the decoded run/level/sign in prm */
-
-/* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
 
 #pragma cplusplus on
 extern "C" {
@@ -473,6 +455,6 @@ s32 fn_8028910C(void *arg0, s32 arg1);
 
 void fn_8026EC24(s32 arg0, s32 arg1);
 
-/* .rodata of this file (0x803CEA50-0x803CF5A0), in ROM order; afteions see only their extern declarations */
+/* .rodata of this file (0x803CF0A8-0x803CF5A0), in ROM order; afteions see only their extern declarations */
 
 __declspec(section ".rodata") s8 lbl_803CF0A8[0x4F8] = "E201184 MwsfdBufFmt value is invalid.\0E301272 picture_structure is invalid.\0E301273 chroma_format is invalid.\0E301274 chromapos is invalid.\0E2011911 mwPlyFxCnvFrmZ16: handle is invalid.\0E2011912 mwPlyFxCnvFrmZ16: getfrm is failed.\0E2011913 mwPlyFxCnvFrmZ32: handle is invalid.\0E2011914 mwPlyFxCnvFrmZ32: getfrm is failed.\0E201214 mwPlyFxSetCompoMode: handle is invalid.\0E204011 mwPlyFxSetCompoMode: COMPO_Z needs setting in MWPLY Creation.\0E204012 mwPlyFxSetCompoMode: COMPO_AUTO needs setting in MWPLY Creation.\0E2011915 mwPlyFxGetCompoMode: handle is invalid.\0E306091 MWSFSFX_SetOutBufSize: handle is invalid.\0E307092 mwPlyFxGetOutBufPitchHeight: handle is invalid.\0E2011918 mwPlyFxSetOutZscale: handle is invalid.\0E2011919 mwPlyFxGetOutZscale: handle is invalid.\0E2011920 mwPlyFxSetOutZoffset: handle is invalid.\0E2011921 mwPlyFxGetOutZoffset: handle is invalid.\0E201211 mwPlyCreate: can't create AddInfSJ\0SFXINFS\0SFXINFE\0CRITAGS\0CRITAGE\0W2121001 mwPlyAttachAddInfBuf(): bufsize is short.\0E202283 MWSFD_MakeTblZ16: handle is invalid.\0E202284 MWSFD_MakeTblZ16: getfrm is failed.\0E202285 MWSFD_MakeTblZ32: handle is invalid.\0E202286 MWSFD_MakeTblZ32: getfrm is failed.\0E404010 mwPlySetCnvBottomUp: handle is invalid.\0E404011 mwPlyGetCnvBottomUp: handle is invalid.\0\0\0\0\0\0";

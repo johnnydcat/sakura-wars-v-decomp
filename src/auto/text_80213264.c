@@ -1,4 +1,4 @@
-/* Functions from 0x80213264 to 0x80214264, found by decomp-toolkit. */
+/* Functions from 0x80213264 to 0x80214310, found by decomp-toolkit. */
 #include "common.h"
 extern void *lbl_8040B3C0[];
 extern void *lbl_8040B458[];
@@ -205,9 +205,7 @@ success=0;fn_8009429C(arg0,&success);return;
 }
 
 #pragma cplusplus on
-#pragma opt_dead_assignments off
 #pragma opt_propagation off
-#pragma opt_common_subs off
 #pragma opt_lifetimes off
 extern "C" void fn_802137F0(void *arg0) {
 void *fn_800D9724(void);s32 fn_800D9760(void);void *fn_8001787C(s32);

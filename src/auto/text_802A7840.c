@@ -22,8 +22,6 @@ s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv();
 
 #pragma cplusplus on
 
-extern "C" const f32 lbl_80575100, lbl_80575104;
-
 #pragma cplusplus reset
 
 void fn_802A7840(s32 arg0, s32 arg1) {

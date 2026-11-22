@@ -3,12 +3,6 @@
 
 /* (CharWriter's static objects are text_8032F620.c's) */
 
-/* lbl_803D84F8 (0.0f), lbl_803D84FC (1.0f), lbl_803D8508 (0.5f), 4503599627370496.0: this file's literals */
-
-#include "stdarg.h"
-
-/* The SDK's fast float/u16 casts throCC0). */
-
 u16 fn_8032F500(u8 *volatile *arg0) {
  u8 *s=*arg0;
  u16 c=*s;

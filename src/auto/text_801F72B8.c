@@ -152,8 +152,6 @@ static inline s32 VariantIntOfType93E8(const Variant *v, s32 type) {
     return 0;
 }
 
-#pragma opt_common_subs off
-
 #pragma cplusplus off
 
 void fn_801F4F70(void *arg0, s32 arg1, s32 arg2);

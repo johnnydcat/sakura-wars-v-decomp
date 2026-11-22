@@ -1,6 +1,5 @@
 /* Functions from 0x80289CB0 to 0x80289DCC, a part of text_80289220.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-/* .bss of this file (0x8048A910-0x8048BA60), in ROM order */
 
 s32 fn_8027E748(s32, s32);
 
@@ -14,8 +13,6 @@ M2C_FIELD(*(void **)obj,void (**)(void *),0xC)(obj);
 }
 }
 }
-
-#include "stdarg.h"
 
 void fn_80292FDC(void);
 
@@ -49,17 +46,6 @@ s32 fn_8023E6C0(void *arg0);
 s32 fn_8023E780(void *arg0);
 
 s32 fn_8023ECFC(void *arg0);
-
-/* CRI Sofdec, MPEG video: the 8x8 block decoders (fn_80260one or two wholencluded. mpv (r3): bit reader at 0x980..0x98C, VLC tables 0x990..0x9A8, scan
-   order 0x9AC, IDCT prescale 0x9B4. prm (r4): run/level/sign/length of the last code (0x0..0xC), first and last
-   scan fficients (0x1C), quantiser matrix (0x20)urns the last
-   position, negated when the block has more than one coefficient. */
-
-/* the dequantised (forced odd) coefficient of a constant level factor f = 2 * level + 1 at prm->last */
-
-/* the same for the decoded run/level/sign in prm */
-
-/* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
 
 #pragma cplusplus on
 extern "C" {

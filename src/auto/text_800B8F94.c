@@ -1869,7 +1869,6 @@ extern "C" void *fn_8001480C(void*,s32);
 
 extern "C" u8 lbl_803ED120[];
 
-/* dm2-tail-begin */
 /* .data tail 0x803EC724-0x803EC788 (this unit's vtables) */
 #pragma cplusplus off
 extern void fn_800074F8();
@@ -1897,8 +1896,6 @@ void *lbl_803EC750[14] = {
     &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
     &fn_803ABC88, &fn_800074F8
 };  /* 0x803EC750 size 0x38 */
-/* dm2-tail-end */
-
 /* .rodata 803B9588-803B96E8 */
 const char lbl_803B9588[52] = "\x01\0\0\0\0\0\0\0\0\0\x02\0\0\0\0\0\0\0\0\x01\x09\x01\x01\x01\x01\0\x01\x01\x01\x01\x05\0\x01\0\x01\0\x01\0\x01\0\x02\0\0\0\0\0\0\0\x01";
 const u32 lbl_803B95BC[33] = {

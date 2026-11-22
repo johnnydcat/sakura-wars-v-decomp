@@ -1,4 +1,4 @@
-/* Functions from 0x80292EE8 to 0x80293268, a part of text_80289220.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x80292EE8 to 0x80293270, a part of text_80289220.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* .bss of this file (0x8048BA60-0x8048BAA0), in ROM order */
 u8 lbl_8048BA60[0x40] = {0};
@@ -35,15 +35,6 @@ s32 OSDisableInterrupts();
 
 M2C_UNK fn_80244D08(void);
 M2C_UNK fn_80244D70(void);
-
-/* CRI Sofdec, MPEG video: the 8x8 block decoders (fn_802609C4 and fn_80264004 intra, fn_80267624 non-intra). The coefficient
-   VLCs are MPEG-2 table B.14; the switch takes th
-
-/* the dequantised (forced odd) coefficient of a constant level factor f = 2 * level + 1 at prm->last */
-
-/* the same for the decoded run/level/sign in prm */
-
-/* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
 
 #pragma cplusplus on
 extern "C" {
@@ -198,8 +189,6 @@ void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2);
 
 s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2);
 
-#pragma optimization_level 3
-
 M2C_UNK fn_80292EE8(void) {
     M2C_UNK fn_80244D08();
 
@@ -236,8 +225,6 @@ elapsed=now-start;
 if(start>now) elapsed=now+(-1-start);
 }while(elapsed<=100);
 }
-
-#pragma dont_inline on
 
 void fn_80292FDC(void) {
 

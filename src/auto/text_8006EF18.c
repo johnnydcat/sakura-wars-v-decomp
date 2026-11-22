@@ -1,4 +1,4 @@
-/* Functions from 0x8006EF18 to 0x8006F894, found by decomp-toolkit. */
+/* Functions from 0x8006EF18 to 0x8006F940, found by decomp-toolkit. */
 #include "common.h"
 void fn_8006F010(void *arg0);
 void fn_8006F03C(void *arg0);

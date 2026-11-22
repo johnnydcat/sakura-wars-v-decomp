@@ -1,14 +1,9 @@
 /* Functions from 0x80141EB0 to 0x8014233C, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#pragma readonly_strings on
-#pragma pool_strings on
 u64 fn_803AD5E0(void *, s32);
 
 extern void *lbl_804011A0[];
 M2C_UNK fn_801C19C8(void *, s32);
-
-/* One row of the actor placement tables pooled in .rodata (0x1C bytes); the
-   tables of fn_8012233C and fn_80128778 are built of these. */
 
 void * fn_80141F08(void *arg0, s32 arg1);
 void *lbl_804011A0[0x4] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_80141F08, (void *)0x00000000 };

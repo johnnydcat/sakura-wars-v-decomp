@@ -11,8 +11,6 @@ s32 fn_8027E748(s32, s32);
 extern s32 lbl_804761A8[];
 extern s32 lbl_804761AC[];
 
-#include "stdarg.h"
-
 typedef struct {
     s32 unk0;
     s32 unk4;
@@ -41,20 +39,6 @@ s32 fn_80241950(s32 arg0, s32 arg1);
 s32 fn_802425F4(void *arg0);
 
 s32 fn_80243920(void *arg0, s32 arg1, s32 arg2);
-
-/* CRI Sofdec, MPEG video: the 8x8 block decoders (fn_802609C4 and fn_80264004 intra, fn_80267624 non-intra). The coetch takes the next 8 bits, so most cases decode one or two whole codes, the
-   EOB ("10") after a coefficient included. mpv (r3): bit reader at 0x980..0x98C, VLC tables 0x990..0x9A8, scan
-   order 0x9AC, IDCT prescale 0x9B4. prm (r4): run/level/sign/length of the last code (0x0..0xC), first and last
-   scan position (0x10, 0x14), coefficients (0x1C), quantiser matrix (0x20) and scale (0x24). Returns the last
-   position, negated when the block has more than one coefficient. */
-
-/* the dequantised (forced odd) coefficient of a constant level factor f = 2 * level + 1 at prm->last */
-
-/* the same for the decoded run/level/sign in prm */
-
-/* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
-
-/* sfadxt's .rodata: its handler table (the pool base of the file's literaader */
 
 s32 fn_8026E334(const void *input);
 
@@ -553,7 +537,6 @@ s32 fn_80270350(s32 arg0, s32 arg1, s32 arg2) {
     return fn_80270358(arg0, arg1, arg2, 1);
 }
 
-#pragma use_lmw_stmw on
 s32 fn_80270358(u8 *arg0, s32 arg1, s32 *arg2, s32 arg3);
 s32 fn_80270358(u8 *arg0, s32 arg1, s32 *arg2, s32 arg3) {
     s32 b[2];
@@ -830,7 +813,7 @@ s32 fn_80280C78(void *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 arg4);
 
 s32 fn_80280CF4(s32 arg0, s32 arg1);
 
-/* .rodata of this file (0x803D17E0-0x803D1870), in ROM order; after the code so that the functions see only their extern declarations */
+/* .bss of this file (0x804761A8-0x804761B0), in ROM order; after the code so that the functions see only their extern declarations */
 
 __declspec(section ".data") s32 lbl_804761A8[1] = {0};
 __declspec(section ".data") s32 lbl_804761AC[1] = {0};

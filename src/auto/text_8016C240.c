@@ -1,6 +1,5 @@
 /* Functions from 0x8016C240 to 0x8016F164: the second original file of text_80168DAC.c (its own .sdata2 pool from 0x805731E0 repeats 182.04445f/0.0f, .rodata from 0x803C0D70 and .data from 0x80403590 are section starts used by its first functions). */
 #include "common.h"
-#include "stdarg.h"
 
 typedef union ScriptWord16D1F8 { u64 v; struct { s32 hi, lo; } i; } ScriptWord16D1F8;
 typedef struct ScriptPair16D1F8 { s32 hi, lo; } ScriptPair16D1F8;
@@ -38,8 +37,6 @@ struct VChild : DelBase10 {
 #pragma cplusplus reset
 
 M2C_UNK fn_8037D0E8(void *,M2C_UNK);
-
-#include "Actor801CD6E4.h"
 
 /* fn_80168DAC (ldscript.tpl alias) */
 

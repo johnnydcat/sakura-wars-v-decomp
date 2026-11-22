@@ -1,6 +1,5 @@
 /* Functions from 0x80284CA4 to 0x8028678C, a part of text_802822F0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-/* .bss of this file (0x8048A020-0x8048A028), in ROM order */
 
 M2C_UNK memcpy();
 
@@ -35,20 +34,6 @@ u8 *fn_8021C6BC(u8 *str, u8 *pat);
 s32 fn_80230D1C(void *arg0);
 
 void fn_802316D0(void *arg0,s32 arg1);
-
-/* CRI Sofdec, MPEG video: the 8x8 block decoders (fn_802609C4 and fn_80264004 intra, fn_80267624 non-intra). The coefficient
- the next 8 bits, so most cases decode one or two whole codes, the
-   EOB ("10") after a coefficient included. mpv (r3): bit reader at 0x980..0x98C, VLC tables 0x990..0x9A8, scan
-   order 0x9AC, IDCT prescale 0x9B4. prm (r4): run/level/sign/length of the last code (0x0..0xC), first and last
-   scan position (0x10, 0x14), coefficients (0x1C), quantiser matrix (0x20) and scale (0x24). Returns the last
-   position, negated when the block has more than one coefficient. */
-
-/* the dequantised (forced odd) coefficient of a constant level factor f = 2 * level + 1 at prm->last */
-
-/* the same for the decoded run/level/sign iRL() {                                                             s32 lv = prm->level * 2 + 1;                                                                         s32 val;                                    val = ((                              v                                                if (prm->si  val * >> 11;           }
-#define IN_STORE_RL() {                                                                                   s32 lv = prm->level * 2;                                                                         s32 val;                                                             val = ((prm->qmat[prm->last] * (lv * prm->qscale)) >> 4) -                                                if (prm->sign) val = -val;                                                                           prm->coef[prm->last] = (val * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last] + 0x400) >> 11;           }
-
-/* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
 
 #pragma cplusplus on
 extern "C" {
@@ -235,8 +220,6 @@ s32 fn_80284CA4(s32 arg0) {
         return 0;
     }
 }
-
-#pragma use_lmw_stmw on
 
 s32 fn_80284D18(void *arg0,s32 *arg1) {
 extern u8 lbl_803D21E8[];
@@ -1013,6 +996,6 @@ s64 fn_80286634(s64 a, s64 b, s64 c) {
 
 void fn_8026EC24(s32 arg0, s32 arg1);
 
-/* .rodata of this file (0x803D21A8-0x803D2208), in ROM order; after the code so that the functions see only their extern declarations */
+/* .rodata of this file (0x803D21E8-0x803D2208), in ROM order; after the code so that the functions see only their extern declarations */
 
 __declspec(section ".rodata") u8 lbl_803D21E8[0x20] = "SofdecStream2           \0Ver.\0\0";

@@ -1,9 +1,7 @@
 /* Functions from 0x80396AC8 to 0x80396E24, a part of text_80396AC8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "stdarg.h"
-
-/* .rodata 0x803DB588-0x803DB7D0 in ROM order (the lightDeollow) */
+/* .rodata 0x803DB5C8-0x803DB600 */
 
 const u8 lbl_803DB5C8[0x38] = {0x3F,0x80,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x3F,0x80,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x3F,0x80,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00};
 
@@ -66,8 +64,6 @@ void fn_80396C6C(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x24) = lbl_805759F0;
     M2C_FIELD(arg0, f32 *, 0x20) = lbl_805759F0;
 }
-
-#pragma dont_inline on
 
 void fn_80396C7C(void *arg0) {
     void fn_80396AC8(void *);
@@ -139,13 +135,10 @@ M2C_UNK fn_8039E040(f32 *arg0, f32 *arg1, s32 arg2);
 
 void fn_8039EBFC(void);
 
- /* 0x4330000080000000: signed int->double bias, the game's bytes */
-
 u8 lbl_80439F68[];
 u8 lbl_803DF4E0[];
 
-/* .sdata2 tail 0x805759EC-0x80575A20 (defined after every function = after the literal pool).
-   0x805759F8-0x80575A08 are declared non-const by the code (section forced). 0x805759F4 and 0x80575A0C hold a zero word nothing references (kept with force_active). */
+/* .sdata2 tail 0x805759EC-0x805759F8 (defined after every function = after the literal pool) */
 #pragma force_active on
 const f32 lbl_805759EC = 1.0f;
 const f32 lbl_805759F0 = 0.0f;

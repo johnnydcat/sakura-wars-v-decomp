@@ -22,11 +22,9 @@ const Params8E18 lbl_803D8E18[4] = {
     { { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 63, 128, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } }
 };
 
-;
-;
-;
-
-extern s32 lbl_80570A58,lbl_80570A5C,lbl_80570A64,lbl_80570A68,lbl_8056FAC0;
+extern s32 lbl_80570A58;
+extern s32 lbl_80570A5C;
+extern s32 lbl_8056FAC0;
 extern void *lbl_80570A60;
 
 #pragma cplusplus on
@@ -35,19 +33,11 @@ typedef s32 (StreamTarget::*StreamMethod)();
 class StreamTarget { public: u8 pad[0x3C]; StreamMethod method; };
 #pragma cplusplus reset
 
-;
-;
-;
-;
-;
-
 typedef struct {
     u8 pad[0xC];
     void *objs[4][2];
     s32 vals[4][2];
 } Struct80369F88;
-
-#include "stdarg.h"
 
 typedef struct ChainOwner {
     u8 pad0[0x1C];
@@ -276,8 +266,6 @@ s32 fn_80369D44(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x94);
 }
 
-#pragma use_lmw_stmw on
-
 void fn_80369D4C(const u32 *arg0, s32 arg1, u32 arg2) {
     M2C_UNK fn_8039BB28(s32, s32);
     M2C_UNK fn_8039BA50(s32, s32);
@@ -360,7 +348,6 @@ void fn_80369EA0(void *arg0, s32 arg1, void *arg2) {
     }
 }
 
-#pragma optimization_level 3
 #pragma opt_propagation off
 
 void fn_80369F88(Struct80369F88 *arg0) {

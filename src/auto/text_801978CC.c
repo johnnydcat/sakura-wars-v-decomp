@@ -3,8 +3,6 @@
 
 #define SWCALL_801C9A28 fn_801C9A28
 
-#include "ActorSpawnVt.h"
-
 void fn_801B3040(void *, s32, s32);
 
 s32 fn_8019F284(void *, s32);
@@ -402,7 +400,9 @@ extern "C" void *fn_80197A58(void *arg0) {
 
 extern "C" void fn_80197B48(void *arg0) {
 
-    extern void *lbl_8056FFC8,*lbl_8056FFBC,*lbl_8056FF40;
+    extern void *lbl_8056FFC8;
+    extern void *lbl_8056FFBC;
+    extern void *lbl_8056FF40;
     
     f32 fn_80377728(void*,void*);
     s32 fn_801C8C84(void*,s32);
@@ -654,8 +654,6 @@ void fn_80198838(s32 arg0) {
 }
 
 const char lbl_803C2BB0[];
-
-#include "ActorSpawnVt.h"
 
 void * fn_801B3700(void *arg0, void *arg1, s32 arg2, s32 arg3);
 

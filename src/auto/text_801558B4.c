@@ -1,4 +1,4 @@
-/* Functions from 0x801558B4 to 0x80156E50, a part of text_80153758.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x801558B4 to 0x80156ED8, a part of text_80153758.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
 typedef struct Motion80156A84 {
@@ -250,7 +250,8 @@ s32 fn_80169A2C(void*,s32,s32);
 M2C_UNK fn_8037EDD0(void*,void*,s32);
 extern u8 lbl_80402410[];
 extern void *lbl_8056FFBC;
-extern s32 lbl_8056F500,lbl_8056F504;
+extern s32 lbl_8056F500;
+extern s32 lbl_8056F504;
 
 void *members[5];
 s32 ready[5];
@@ -698,7 +699,6 @@ void *lbl_804026CC[19] = {
     &fn_80156ED0, &fn_8019A3D0, &fn_800F0240
 };
 
-/* pragma state of the code above reset to the defaults */
 /* ---- text_80156E50.c: the static initialiser (.ctors) at the end of this file, which fills its tables. */
 extern u8 lbl_80402410[];
 

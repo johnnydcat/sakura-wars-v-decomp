@@ -102,7 +102,6 @@ static Triple menuStateD6918_7={0,-1,(s32)fn_800D6918};
 
 #pragma cplusplus on
 extern "C" {
-extern const f32 lbl_80571F90,lbl_80571F94;
 extern const char lbl_803B9B58[];
 extern Triple lbl_803C9750;
 void *fn_8000D760(s32);
@@ -241,7 +240,8 @@ void fn_800D8064(s32,void*,s32);
 void fn_800C9F20(void*,s32,s32); s32 fn_800C9FA4(void*);
 void fn_80019518(void);
 extern void *lbl_8043B948[4]; extern s32 lbl_8056FCE4,lbl_8056FCE8;
-extern const f32 lbl_80572088,lbl_8057208C;
+extern const f32 lbl_80572088;
+extern const f32 lbl_8057208C;
     f32 timer;
     s32 temp_r0;
     s32 temp_r0_2;
@@ -926,7 +926,7 @@ M2C_UNK fn_8001941C(s32);
 
 s32 fn_800193F8();
 
-/* .data 803ED348-803ED5F8 */
+/* .data 803ED348-803ED380 */
 void fn_800074F8();
 
 void fn_8000C3FC();
@@ -950,7 +950,7 @@ void *lbl_803ED348[14] = {
     &fn_803ABC88, &fn_800074F8
 };
 
-/* .rodata 803BA128-803BA588 */
+/* .rodata 803BA128-803BA4C0 */
 const char lbl_803BA128[920] = "Memcard Check Sequence Start\0Memcard Check Sequence Success\0Memcard Check Sequence Fail\0NAND ERROR : NOT VOLUME.\0NAND ERROR : Return to Wii Data Maneger.\0Nand ERROR RETURN TO WII MENU.\0NAND ERROR : State of holding.\0SlotCheck > OK\0SlotCheck > NG\0SlotCheck > Retry\0SlotCheck > Error\0" "DataExistCheck > OK\0" "DataExistCheck > NG\0" "DataBrokenCheck > OK\0" "DataBrokenCheck > Error\0" "DataBrokenCheck > Delete Fail\0" "DataBrokenCheck --> default (%d)\0" "DataDeleteCheck --> GNU_NAND_STATUS_OK\0" "DataDeleteCheck > Error\0" "DataDeleteCheck --> default (%d)\0" "DataBrokenCheck > Delete Success\0" "CapacityCheck > OK\0" "CapacityCheck > NG\0" "FormatCheck > OK\0" "FormatCheck > FAIL\0" "FormatCheck > Error\0" "FormatCheck > Success\0" "FormatCheck > Fail\0" "DataCreateCheck --> GNU_NAND_STATUS_OK\0" "DataCreateCheck > Error\0" "DataCreateCheck --> default (%d)\0GameFileCreate > Success\0GameFileCreate > Fail\0" "AnotherGameLink(%d) > OK\0" "AnotherGameLink(%d) > NG\0" "AnotherGameLink(%d) > Error";
 
 /* .sdata2 80572088-80572090 */

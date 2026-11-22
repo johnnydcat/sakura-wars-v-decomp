@@ -1,12 +1,10 @@
-/* Functions from 0x8035C780 to 0x8035CBBC, the SDK's AXSPB.c (studio parameter block) */
+/* Functions from 0x8035C780 to 0x8035CBC0, the SDK's AXSPB.c (studio parameter block) */
 #include "common.h"
 
 #ifndef GXCOLOR_DEFINED
 #define GXCOLOR_DEFINED
 
 #endif
-
-#include "stdarg.h"
 
 volatile u32 __IPCRegs[8] : 0xCD000000;
 volatile u32 __SIRegs[64] : 0xCD006400;
@@ -76,10 +74,28 @@ void fn_8035C800(s32 *arg0, s32 *arg1, s16 *arg2) {
     *arg2 = 0;
 }
 
-extern s32 lbl_80570944, lbl_80570940, lbl_8057093C, lbl_80570938, lbl_80570934, lbl_80570930, lbl_8057092C, lbl_80570928, lbl_80570924, lbl_80570920, lbl_8057091C, lbl_80570918, lbl_80570914, lbl_80570910, lbl_8057090C, lbl_80570908, lbl_80570904, lbl_80570900, lbl_805708FC, lbl_805708F8;
+extern s32 lbl_80570944;
+extern s32 lbl_80570940;
+extern s32 lbl_8057093C;
+extern s32 lbl_80570938;
+extern s32 lbl_80570934;
+extern s32 lbl_80570930;
+extern s32 lbl_8057092C;
+extern s32 lbl_80570928;
+extern s32 lbl_80570924;
+extern s32 lbl_80570920;
+extern s32 lbl_8057091C;
+extern s32 lbl_80570918;
+extern s32 lbl_80570914;
+extern s32 lbl_80570910;
+extern s32 lbl_8057090C;
+extern s32 lbl_80570908;
+extern s32 lbl_80570904;
+extern s32 lbl_80570900;
+extern s32 lbl_805708FC;
+extern s32 lbl_805708F8;
 
 void fn_8035C870(void) {
-#pragma dont_inline on
     extern u8 lbl_804FB680[0x80];
     M2C_UNK DCFlushRange(void *, s32);
     fn_8035C790(&lbl_80570944, (s32*)(lbl_804FB680 + 0), (s16*)(lbl_804FB680 + 4));
@@ -197,9 +213,6 @@ void fn_8035CA60(void *arg0) {
 
 #pragma force_active on
 u8 lbl_804FB680[0x80] = {0};  /* 0x804FB680 */
-  /* 0x804FB700 */
-  /* 0x80502F00 */
-  /* 0x80504700 */
 
 s32 lbl_805708F8 = 0;  /* 0x805708F8 */
 s32 lbl_805708FC = 0;  /* 0x805708FC */
@@ -221,13 +234,3 @@ s32 lbl_80570938 = 0;  /* 0x80570938 */
 s32 lbl_8057093C = 0;  /* 0x8057093C */
 s32 lbl_80570940 = 0;  /* 0x80570940 */
 s32 lbl_80570944 = 0;  /* 0x80570944 */
-  /* 0x80570948 */
-  /* 0x8057094C */
-  /* 0x80570950 */
-  /* 0x80570954 */
-  /* 0x80570958 */
-  /* 0x8057095C  /* 0x80570960 */
-  /* 0x80570968 */
-  /* 0x8057096C */
-  /* 0x80570970 */
-  /* 0x80570974 */

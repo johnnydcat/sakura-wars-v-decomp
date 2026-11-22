@@ -1,4 +1,4 @@
-/* Functions from 0x802AF000 to 0x802AF6B4, a part of text_802AF000.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x802AF000 to 0x802AF6C0, a part of text_802AF000.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
 void fn_802B1960(s32, s32);
@@ -135,7 +135,6 @@ void fn_802AF100(u8 *arg0, u8 *arg1, u32 arg2) {
     }
 }
 
-#pragma opt_loop_invariants off
 #pragma opt_lifetimes off
 void *fn_802AF1B0(u8 *self, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 s32 Acquire__Q44nw4r3snd6detail5VoiceFiiiPFPQ44nw4r3snd6detail5VoiceQ54nw4r3snd6detail5Voice19VoiceCallbackStatusPv_vPv(void *, s32,s32,s32,s32,s32);
@@ -212,7 +211,6 @@ void fn_802AF370(u8 *arg0, u8 *arg1) {
     OSRestoreInterrupts(level);
 }
 
-#pragma opt_common_subs off
 void fn_802AF410(void *arg0) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);

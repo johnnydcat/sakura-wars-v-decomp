@@ -97,17 +97,9 @@ const f32 lbl_803DB4A8[12] = { 1.0f, 1.0f, 0.5f, 0.16666667f, 0.041666668f, 0.00
 typedef struct { f32 x, y, z, w; } Vec4_803922EC;
 const Vec4_803922EC lbl_803DB4D8 = { 0.0f, 1.0f, 0.0f, 0.0f };
 const s32 lbl_803DB4E8[6] = { 0, 0x2000, 0x4000, 0x8000, 0xC000, 0xE000 };
-/* .rodata 0x803DB500-0x803DB588 of fn_803942C4's file */
-
-#include "stdarg.h"
 
 s32 fn_8039AE3C(f32 farg0);
 f32 fn_8039AE58(s32 arg0);
-
-/* .rodata 0x803DB588-0x803DB7D0 in ROM order (the lightDeollow) */
-
-/* Natural form (b13x): the copies are plain statements. mtx/in are const-pointee parameters, the camera t view, so mwcc's scheduler issues all loads of a copy before its stores; the camera's trailing
- * 16-word member is ONE struct assignment (a single statement the hidden 100-instruction block split cannot cut). */
 
 /* Natural form (b13x): typed structs, the parameter block is const (all loads of a run of copies are issued
  n. */
@@ -349,7 +341,6 @@ void fn_80391A00(void *arg0, s32 arg1, f32 farg0) {
     fn_80391A10(arg0, (s32 *)lbl_803DB498, arg1, farg0);
 }
 
-#pragma use_lmw_stmw on
 typedef const s32 *Arg2_80391A9C;
 
 M2C_UNK fn_80391A10(void *arg0, s32 *arg1, s32 arg2, f32 farg0);
@@ -750,8 +741,6 @@ f32 fn_8039E128(f32 farg0);
 M2C_UNK fn_8039E5C8(f32 *arg0, s32 mtx, f32 *arg2);
 
 void fn_8039E750(f32 *arg0, f32 *arg1, f32 *arg2);
-
- /* 0x4330000080000000: signed int->double bias, the game's bytes */
 
 u8 lbl_80439F68[];
 u8 lbl_803DF4E0[];

@@ -1,10 +1,9 @@
 /* Functions from 0x80381440 to 0x803815AC, a part of text_8037EDD0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-/* This file's .bss from 0x80510450. The game is C++, where mwcc lays .bss out in declaration order (in C it
-   uses the order the code first names each object). */
-
-extern s32 lbl_80570A58,lbl_80570A5C,lbl_80570A64,lbl_80570A68,lbl_8056FAC0;
+extern s32 lbl_80570A58;
+extern s32 lbl_80570A5C;
+extern s32 lbl_8056FAC0;
 extern void *lbl_80570A60;
 
 #pragma cplusplus on
@@ -12,14 +11,6 @@ class StreamTarget;
 typedef s32 (StreamTarget::*StreamMethod)();
 class StreamTarget { public: u8 pad[0x3C]; StreamMethod method; };
 #pragma cplusplus reset
-
-;
-;
-;
-;
-;
-
-#include "stdarg.h"
 
 typedef struct ChainOwner {
     u8 pad0[0x1C];

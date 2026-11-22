@@ -1,7 +1,6 @@
 /* Functions from 0x8019D048 to 0x8019E8AC, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "ActorSpawnVt.h"
 /* first declared in a C region of the file this was cut from: keeps C linkage */
 
 M2C_UNK fn_8037EDD0(s32, s32, s32);
@@ -723,11 +722,16 @@ s32 fn_8019DBA8(s32 arg0) {
  s32 fn_8037D1B4(void*,s32,s32,s32);
  extern const char lbl_803C2668[];
  
- extern s32 lbl_8056FF68,lbl_8056FF6C;
+ extern s32 lbl_8056FF68;
+ extern s32 lbl_8056FF6C;
  extern s32 *lbl_8056FF90;
  extern void *lbl_8056FF94;
- extern s32 lbl_8056FF98,lbl_8056FF9C,lbl_8056FFA0;
- extern u32 lbl_8056FFA4,lbl_8056FFA8,lbl_8056FFAC;
+ extern s32 lbl_8056FF98;
+ extern s32 lbl_8056FF9C;
+ extern s32 lbl_8056FFA0;
+ extern u32 lbl_8056FFA4;
+ extern u32 lbl_8056FFA8;
+ extern u32 lbl_8056FFAC;
  u8 *entry;
  u32 used;
  void *p;
@@ -779,7 +783,11 @@ fail:
 #pragma cplusplus on
 extern "C" void fn_8019DEB4(void) {
 extern void *lbl_8056FF94;
-extern s32 lbl_8056FFA0,lbl_8056FF9C,lbl_8056FF98,lbl_8056FF68,lbl_8056FF6C;
+extern s32 lbl_8056FFA0;
+extern s32 lbl_8056FF9C;
+extern s32 lbl_8056FF98;
+extern s32 lbl_8056FF68;
+extern s32 lbl_8056FF6C;
 s32 *p=(s32*)lbl_8056FF94;
 s32 i;
 DelObj *obj;
@@ -1108,8 +1116,6 @@ void fn_8019E8A4(s32 arg0, s32 arg1) {
 #pragma cplusplus on
 
 extern "C" const char lbl_803C2BB0[];
-
-#include "ActorSpawnVt.h"
 
 extern "C" M2C_UNK fn_8000ED4C(char *, ...);
 

@@ -1,4 +1,4 @@
-/* Functions from 0x802BEBD0 to 0x802BFA2C, a part of text_802BE5A0.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x802BEBD0 to 0x802BF754, a part of text_802BE5A0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
 u32 lbl_804A6778[256] = {0};
@@ -16,8 +16,6 @@ u8 lbl_8057032D = 0;
 const char *lbl_8056F630 = "<< RVL_SDK - WBC \trelease build: Feb 27 2009 10:06:12 (0x4302_145) >>";
 
 extern void (*lbl_8056F634)(void);
-
-#include "stdarg.h"
 
 #pragma cplusplus on
 struct VSlotsArg {
@@ -109,7 +107,6 @@ s32 fn_802BECB0(void) {
     }
     return crc ^ -1;
 }
-#pragma fp_contract off
 #pragma function_align 4
 
 void fn_802BEE30(s32 arg0, s32 arg1) {
@@ -303,8 +300,10 @@ s32 fn_802BF470(f64 *arg0, u32 arg1) {
 }
 
 u32 fn_802BF4D0(void *arg0, f64 *arg1, u32 arg2) {
-extern s32 lbl_80570310,lbl_80570328;
-extern u8 lbl_804A6B78[],lbl_804A6BA8[];
+extern s32 lbl_80570310;
+extern s32 lbl_80570328;
+extern u8 lbl_804A6B78[];
+extern u8 lbl_804A6BA8[];
 u16 *table; f64 *coef; s32 index; f64 *segment; s32 sum; s32 i; s32 channel; u16 raw; f64 value, scale, offset, adjusted;
 if(!lbl_80570310) return -2;
 if(arg2<4 || !arg0 || !arg1) return -4;
@@ -386,6 +385,6 @@ s32 fn_802C6AC0(s32 arg0,void *arg1,s32 arg2,void (*arg3)(s32,s32));
 
 s32 fn_802C6B60(s32 arg0,void *arg1,s32 arg2,s32 arg3,void (*arg4)(s32,s32));
 
-/* .ook called by WUD.c (set to this unit's fn_802BF300) */
+/* hook called by WUD.c (set to this unit's fn_802BF300) */
 void (*lbl_8056F634)(void) = fn_802BF300;
 s32 lbl_8056F638 = 1; /* (.sdata, moved from the data-only auto_data/sdata_8056F638.c) */

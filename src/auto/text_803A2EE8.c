@@ -1,10 +1,6 @@
 /* Functions from 0x803A2EE8 to 0x803A36C0, a part of text_803A2D3C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "stdarg.h"
-
-/* .rodata 0x803DB588-0x803DB7D0 in ROM order (the lightDefault tables of fn_8039... follow) */
-
 static inline u16 SwapU16(u16 v) {
     return __lhbrx(&v, 0);
 }
@@ -132,8 +128,6 @@ void fn_803A2FD8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     fn_803A2D3C(arg0, arg1, arg2, arg3, fn_803A2A5C, (void (*)()) fn_803A2C1C);
 }
-
-#pragma auto_inline off
 
 s32 fn_803A2FEC(u32 arg0) {
     s32 var_r3 = 0;
@@ -413,8 +407,6 @@ s32 fn_803A3628(void *arg0, void *arg1) {
     M2C_FIELD(arg0, f32 *, 0xC) = *(f32 *) &u3;
     return 1;
 }
-
- /* 0x4330000080000000: signed int->double bias, the game's bytes */
 
 u8 lbl_80439F68[];
 u8 lbl_803DF4E0[];

@@ -1,4 +1,4 @@
-/* Functions from 0x8007BEA0 to 0x8007CB14, found by decomp-toolkit. */
+/* Functions from 0x8007BEA0 to 0x8007CB78, found by decomp-toolkit. */
 #include "common.h"
 extern void *lbl_803E8A18[];
 extern void *lbl_803E8AA0[];

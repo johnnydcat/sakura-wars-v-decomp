@@ -15,10 +15,31 @@ typedef struct CursorRec39D { s32 id; u32 x; u32 y; s32 pad; } CursorRec39D;
 extern u8 lbl_8056E420[128];
 const f32 lbl_803DB860[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
 
-extern const f32 lbl_80575AE0, lbl_80575AE4, lbl_80575AE8, lbl_80575AEC, lbl_80575AF0, lbl_80575AF4;
-extern const f32 lbl_80575AF8, lbl_80575AFC, lbl_80575B00, lbl_80575B04, lbl_80575B08, lbl_80575B0C;
-extern const f32 lbl_80575B10, lbl_80575B14, lbl_80575B18, lbl_80575B1C, lbl_80575B20, lbl_80575B24;
-extern const f32 lbl_80575B28, lbl_80575B2C, lbl_80575B30, lbl_80575B34, lbl_80575B38, lbl_80575B3C, lbl_80575B40[2];
+extern const f32 lbl_80575AE0;
+extern const f32 lbl_80575AE4;
+extern const f32 lbl_80575AE8;
+extern const f32 lbl_80575AEC;
+extern const f32 lbl_80575AF0;
+extern const f32 lbl_80575AF4;
+extern const f32 lbl_80575AF8;
+extern const f32 lbl_80575AFC;
+extern const f32 lbl_80575B00;
+extern const f32 lbl_80575B04;
+extern const f32 lbl_80575B08;
+extern const f32 lbl_80575B0C;
+extern const f32 lbl_80575B10;
+extern const f32 lbl_80575B14;
+extern const f32 lbl_80575B18;
+extern const f32 lbl_80575B1C;
+extern const f32 lbl_80575B20;
+extern const f32 lbl_80575B24;
+extern const f32 lbl_80575B28;
+extern const f32 lbl_80575B2C;
+extern const f32 lbl_80575B30;
+extern const f32 lbl_80575B34;
+extern const f32 lbl_80575B38;
+extern const f32 lbl_80575B3C;
+extern const f32 lbl_80575B40[2];
 
 CursorRec39D lbl_80439C08[3] = {
     { 2, 400, 42000, -1 },
@@ -85,8 +106,6 @@ CursorRec39D lbl_80439E38[1] = {
     { 2, 30000, 105000, -1 }
 };
 void fn_8039CEF4(f32, f32, f32, f32);
-
-#include "stdarg.h"
 
 /* .rodata 0x803DB588-0x803DB7D0 in ROM order (the lightDefault tables of fn_8039... follow) */
 
@@ -234,7 +253,8 @@ void fn_8039D0D4(void) {
 void fn_80316660(s32, Color4b, f32,f32,f32,f32);
 extern const s32 lbl_8056FC00;
 extern s32 lbl_8056FC04;
-extern f32 lbl_8056FC08,lbl_80570BC4;
+extern f32 lbl_8056FC08;
+extern f32 lbl_80570BC4;
 u32 packed;
 u8 *base=(u8*)lbl_8056E020;
 u8 *state=lbl_8056E4A0;
@@ -676,8 +696,6 @@ void fn_8039DEFC(f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
     M2C_FIELD(p, f32 *, 0x24) = farg0;
     M2C_FIELD(p, f32 *, 0x28) = farg1;
 }
-
- /* 0x4330000080000000: signed int->double bias, the game's bytes */
 
 u8 lbl_80439F68[];
 u8 lbl_803DF4E0[];

@@ -7,11 +7,9 @@ M2C_UNK fn_80379EB8(void *, ...);
 
 u32 fn_8037EF34(u32);
 
-;
-;
-;
-
-extern s32 lbl_80570A58,lbl_80570A5C,lbl_80570A64,lbl_80570A68,lbl_8056FAC0;
+extern s32 lbl_80570A58;
+extern s32 lbl_80570A5C;
+extern s32 lbl_8056FAC0;
 extern void *lbl_80570A60;
 
 #pragma cplusplus on
@@ -19,11 +17,6 @@ extern class StreamTarget;;
 typedef s32 (StreamTarget::*StreamMethod)();
 class StreamTarget { public: u8 pad[0x3C]; StreamMethod method; };
 #pragma cplusplus reset
-
-/* This file's .bss f where mwcc lays .bss out in declaration order (in C it
-   st names each object). */
-
-#include "stdarg.h"
 
 typedef struct ChainOwner {
     u8 pad0[0x1C];
@@ -362,7 +355,6 @@ s32 fn_80373BCC(u32 arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
     return 1;
 }
 
-#pragma use_lmw_stmw on
 #pragma global_optimizer off
 
 void *fn_80373D78(void *arg0, void *arg1, s32 arg2) {
@@ -561,7 +553,6 @@ error:
 
 #pragma push
 #pragma global_optimizer off
-#pragma use_lmw_stmw on
 
 s32 fn_80374204(void *arg0,void *arg1,void *arg2) {
  M2C_UNK fn_8037EDD0(void *,void *,s32);
@@ -753,7 +744,6 @@ return arg0;
 }
 
 #pragma push
-#pragma use_lmw_stmw on
 #pragma global_optimizer off
 extern "C" void *fn_8037486C(void *arg0,void *arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7) {
  void fn_803981D4(void*);void fn_80398268(void*);void fn_8037195C(void*);void fn_8037404C(void*);

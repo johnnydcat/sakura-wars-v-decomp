@@ -1,4 +1,4 @@
-/* Functions from 0x80092DF0 to 0x80092E80, a part of text_8009253C.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x80092DF0 to 0x80095508, a part of text_8009253C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 extern u8 lbl_803EAAD8[];
 #pragma cplusplus on
@@ -1317,9 +1317,6 @@ void fn_80095484(u8 *arg0, u8 *arg1) {
 }
 
 /* ---- functions from auto/text_800954E0.c (same original file: merged) ---- */
-// Code of main that had no source file yet: decompdecomp gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
-#include "common.h"
 
 typedef struct { s32 x, y, z; } Triple800954E0;
 
@@ -1344,7 +1341,10 @@ void fn_803ABC80();
 void fn_803ABC88();
 void fn_800074F8();
 void fn_8006B61C();
-extern u8 lbl_8056F438[], lbl_8056F440[], lbl_8056F448[], lbl_8056F450[];
+extern u8 lbl_8056F438[];
+extern u8 lbl_8056F440[];
+extern u8 lbl_8056F448[];
+extern u8 lbl_8056F450[];
 char lbl_803EAA48[] = "Palette Effector Invalid";
 void *lbl_803EAA64[3] = {
     0, 0, (void *)fn_80092E20

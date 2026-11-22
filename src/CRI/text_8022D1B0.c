@@ -14,8 +14,6 @@ M2C_FIELD(*(void **)obj,void (**)(void *),0xC)(obj);
 }
 }
 
-#include "stdarg.h"
-
 typedef struct HookCallback {
     /* 0x00 */ void (*fn)(s32);
     /* 0x04 */ s32 arg;
@@ -94,14 +92,6 @@ s32 fn_80245BD0(void);
 s32 fn_80245C60(void);
 
 s32 fn_802495F0(void);
-
-/* CRI Sofdec, MPEG video: the 8x8 block decoders (fn_802609C4 and fn_80264004 intra, fn_80267624 non-intra). The coeffihe switch t
-
-/* the dequantised (forced odd) coefficient of a constant level factor f = 2 * level + 1 at prm->last */
-
-/* the same for the decoded run/level/sign in prm */
-
-/* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
 
 #pragma cplusplus on
 extern "C" {

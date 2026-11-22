@@ -1,8 +1,12 @@
-/* Functions from 0x80317BB0 to 0x80317D5C, a part of text_80317BB0.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x80317BB0 to 0x80317D60, a part of text_80317BB0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 const f32 lbl_803D8048[2] = {1.0f, 0.0f};
 
-extern void *lbl_804228D8[4], *lbl_80422920[26], *lbl_804229C8[25], *lbl_80422A68[16], *lbl_80422AD8[24];
+extern void *lbl_804228D8[4];
+extern void *lbl_80422920[26];
+extern void *lbl_804229C8[25];
+extern void *lbl_80422A68[16];
+extern void *lbl_80422AD8[24];
 
 extern s32 lbl_804E71A8;
 #pragma cplusplus on
@@ -192,34 +196,15 @@ value = M2C_FIELD(arg0, f32 *, 12) - M2C_FIELD(arg0, f32 *, 16); M2C_FIELD(arg0,
 }
 }
 
-/* The SDK's faser (GQR2), as in the SS decomp's OSFh
-
 /* .data: RTTI and virtual tables */
 
 extern char lbl_804228B0[28];  /* 0x804228B0 */
 extern void *lbl_804228D0[2];  /* 0x804228D0 size 0x8 */
 extern void *lbl_804228D8[4];  /* 0x804228D8 size 0x10 */
-  /* 0x804228E8 */
-  /* 0x80422908 size 0x10 */
-  /* 0x80422918 size 0x8 */
 extern void *lbl_80422920[26];  /* 0x80422920 size 0x68 */
-  /* 0x80422988 */
-  /* 0x804229A8 size 0x18 */
-  /* 0x804229C0 size 0x8 */
 extern void *lbl_804229C8[25];  /* 0x804229C8 size 0x64 */
-  /* 0x80422A2C */
-  /* 0x80422A4C size 0x14 */
-  /* 0x80422A60 size 0x8 */
 extern void *lbl_80422A68[16];  /* 0x80422A68 size 0x40 */
-  /* 0x80422AA8 */
-  /* 0x80422AC4 size 0xC */
-  /* 0x80422AD0 size 0x8 */
 extern void *lbl_80422AD8[24];  /* 0x80422AD8 size 0x60 */
-  /* 0x80422B38 */
-  /* 0x80422B54 size 0xC */
-  /* 0x80422B60 size 0x8 */
-  /* 0x80422B68 */
-  /* 0x80422B88 size 0x8 */
 
 /* the RTTI of homebutton::FrameController (.data): its name and type record (the class's vtable is not referenced,
    the linker dropped it; GroupAnmController's base list refers to this record) */

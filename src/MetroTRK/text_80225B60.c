@@ -2,10 +2,6 @@
 /* Functions from 0x80225B60 to 0x80225CB0, a part of text_80224880.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "stdarg.h"
-
-#pragma pool_strings on
-
 s32 TRKInitializeTarget(void);
 
 s32 TRKInitializeIntDrivenUART(s32 arg0, s32 arg1, s32 *arg2);

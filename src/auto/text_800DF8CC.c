@@ -256,8 +256,6 @@ void *fn_800DF958(void *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma opt_common_subs off
-
 void *fn_800DF998(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_800177E8(void *, s32);
     M2C_UNK fn_80215630(void*,void*,void*,s32,s32);

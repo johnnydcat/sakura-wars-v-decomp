@@ -3,7 +3,6 @@
 
 typedef void Ret801BC2B8;
 
-#include "ActorSpawnVt.h"
 /* first declared in a C region of the file this was cut from: keeps C linkage */
 
 typedef const void *Arg801CD344;
@@ -305,8 +304,6 @@ void fn_801A57C0(void);
 void fn_801A57C4(void *arg0);
 
 #pragma pop
-
-#include "ActorSpawnVt.h"
 
 #pragma cplusplus off
 s32 fn_801A789C(void *arg0);

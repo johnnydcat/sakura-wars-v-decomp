@@ -30,8 +30,6 @@ M2C_FIELD(*(void **)obj,void (**)(void *),0xC)(obj);
 }
 }
 
-#include "stdarg.h"
-
 typedef struct HookCallback {
     /* 0x00 */ void (*fn)(s32);
     /* 0x04 */ s32 arg;
@@ -181,17 +179,6 @@ void fn_802451B4(M2C_UNK arg0, s32 arg1);
 void fn_80245DA8(void);
 
 void fn_80249860(void);
-
-/* CRI Sofdec, MPEG video: the 8x8 block dec   VLCs are MPEG-2 table B.14code one or two whole codes, the
-   EOB ("10") after a coefficient included. mpv (0xlevel/ last
-   scan position (0x10, 0x14), coefficients (0x1C), quantiser matrix (0x20) and scale (0x24). Returns the last
-   position, negated when the block has more than one coefficient. */
-
-/* the dequantised (forced odd) coefficient of a constant level factor f = 2 * level + 1 at prm->last */
-
-/* the same for the decoded run/level/sign in prm */
-
-/* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
 
 #pragma cplusplus on
 extern "C" {

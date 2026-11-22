@@ -1,6 +1,5 @@
 /* Functions from 0x8016F164 to 0x8016FDC8, a part of text_80161938.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "stdarg.h"
 
 extern void *lbl_805709A0;
 
@@ -204,7 +203,8 @@ void fn_8016F50C(void *unused,void *actor,void *out,void *pos,s32 index) {
  M2C_UNK fn_8039E9C0(void*,void*,s32);
  void fn_803A1018(void*,void*,void*);
  void fn_803A12B0(void*,void*,f32);
- extern void *lbl_8056FF68,*lbl_8056FFBC;
+ extern void *lbl_8056FF68;
+ extern void *lbl_8056FFBC;
  extern const f32 lbl_805731F4; extern const f32 lbl_805731F8;
  f32 mat[12];
  QuatA040 p,d,v1,v2,v3,t1,t2,t3;
@@ -281,7 +281,8 @@ void fn_8016F954(s32 arg0) {
  void *fn_80174E00(void*,s8);void *fn_80174E6C(void*,s32);
  void fn_8006063C(void*,void*);
  s32 fn_80060E00(s32,void*,s32,s32,s32);
- extern void *lbl_8056FF30,*lbl_8056FF68;
+ extern void *lbl_8056FF30;
+ extern void *lbl_8056FF68;
  u8 shape[0x88];
  s32 hit[5];
  QuatA040 direction,origin,camera,position,copy,tmp;

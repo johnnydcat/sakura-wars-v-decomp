@@ -12,11 +12,7 @@ s32 fn_8000D760(s32);
 
 extern s32 lbl_8056FDA0;
 
-#include "stdarg.h"
-
 #pragma cplusplus on
-
-extern "C" const f32 lbl_80571500, lbl_80571504;
 
 extern "C" u8 lbl_803E7960[];
 
@@ -60,14 +56,6 @@ extern "C" char lbl_803B72F0[];
 extern "C" u8 lbl_803DFDC8[];
 extern "C" void *lbl_8056FD50;
 
-/*on state.
-
-/* vtable setup for lbl_803E5A20 */
-
-/* vtable setup for lbl_803E5D18 */
-
-/* vtable setup for lbl_803E5F78 */
-
 #pragma cplusplus off
 
 static f32 fn_80059F90(f32 arg0) {
@@ -78,8 +66,6 @@ static f32 fn_80059F90(f32 arg0) {
     u = __lwbrx(&v, 0);
     return *(f32 *) &u;
 }
-
-/* vtable setup for lbl_803E6F38 */
 
 #pragma cplusplus on
 extern "C" void fn_8006063C(PmfObj_8006063C *arg0, void *arg1) {
@@ -375,8 +361,6 @@ M2C_UNK fn_80061720(void *arg0);
 
 #pragma cplusplus on
 extern "C" s32 fn_80061D94(PmfObj *arg0, PmfObj *arg1, s32 arg2, s32 arg3);
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 /* .data 0x803E70D0-0x803E70E0 */
 void *lbl_803E70D0[4] = {

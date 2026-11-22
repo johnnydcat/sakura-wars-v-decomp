@@ -3,8 +3,6 @@
 
 typedef const void *Arg801A64EC;
 
-#include "ActorSpawnVt.h"
-
 void fn_801B3040(void *, s32, s32);
 
 M2C_UNK fn_801B1148(s32, s32, s32, s32);
@@ -319,8 +317,6 @@ extern "C" void fn_801996B4(void *arg0) {
     M2C_FIELD(arg0, ActorVt **, 0x4C)->v18(0x24);
 }
 
-#pragma opt_common_subs off
-#pragma opt_lifetimes off
 extern "C" void fn_80199718(void *arg0) {
     M2C_UNK fn_801B1148(s32, s32, s32, s32);
     M2C_UNK fn_801A64EC(void *, s32);
@@ -339,7 +335,8 @@ extern "C" void fn_80199718(void *arg0) {
     extern void *lbl_8056FFBC;
     extern void *lbl_8056FF88;
     extern void *lbl_8056FFC8;
-    extern s32 lbl_8056FF68, lbl_8056FF6C;
+    extern s32 lbl_8056FF68;
+    extern s32 lbl_8056FF6C;
     
     void *list;
     void *data;
@@ -549,8 +546,6 @@ extern "C" void fn_801B6AC4(void *);
 const char lbl_803C2BB0[];
 
 s32 fn_801A23B4(s32 arg0, s32 arg1);
-
-#include "ActorSpawnVt.h"
 
 void * fn_801B3700(void *arg0, void *arg1, s32 arg2, s32 arg3);
 

@@ -145,8 +145,6 @@ void fn_8035E7B8(void *arg0, void *arg1, void *arg2, s32 arg3) {
     fn_8035E8BC(arg0, arg3);
 }
 
-#pragma auto_inline off
-
 void fn_8035E814(void *arg0, f32 farg0, f32 farg1, f32 farg2) {
     M2C_FIELD(arg0, f32 *, 0xC0) = farg0;
     M2C_FIELD(arg0, f32 *, 0xC4) = farg1;

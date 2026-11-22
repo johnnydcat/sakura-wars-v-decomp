@@ -1,7 +1,5 @@
 /* Functions from 0x801499A8 to 0x8014B318, found by decomp-toolkit. */
 #include "common.h"
-#pragma readonly_strings on
-#pragma pool_strings on
 extern void *lbl_80401BA0[];
 extern void fn_8014B3A8();
 extern void fn_8014B3B0();

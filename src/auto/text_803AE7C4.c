@@ -1,20 +1,12 @@
 /* Functions from 0x803AE7C4 to 0x803AEA3C, a part of text_8039B950.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "stdarg.h"
-
-/* .rodata 0x803DB588-0x803DB7D0 in ROM order (the lightDefault tables of fn_8039... follow) */
-
- /* 0x4330000080000000: signed int->double bias, the game's bytes */
-
 u8 lbl_80439F68[];
 u8 lbl_803DF4E0[];
 
 s32 fn_803AE2F0(s32 arg0,s32 arg1,u8 *arg2);
 
 s32 fn_803AE4B4(void *arg0, void *arg1);
-
-#pragma use_lmw_stmw on
 
 s32 fn_803AE7C4(s32 arg0,s32 arg1,u8 *arg2) {
 s32 fn_803AE4B4(void *,void *);

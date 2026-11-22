@@ -3,8 +3,6 @@
 
 typedef void Ret801C8D28;
 
-#include "ActorSpawnVt.h"
-
 typedef const void *Arg801CD344;
 s32 fn_801CD344(Arg801CD344, s32);
 void *fn_801CC8E8(void *, void *, const char *, s32);
@@ -681,8 +679,6 @@ void fn_8018A820(void *arg0) {
     }
 }
 
-#pragma opt_common_subs off
-
 void fn_8018A8E0(void *arg0) {
     extern s32 lbl_8056FF6C;
     extern s32 lbl_8056FF68;
@@ -1167,7 +1163,8 @@ void fn_8018C1BC(void *arg0) {
 void *fn_801AF724(s32,s32,s32,s32,s32,f32,f32,f32);
 f32 fn_801AFD10(s32,void *,void *,s32,s32,s32);
 f32 fn_80377728(void *,void *);
-extern void *lbl_8056FF88,*lbl_8056FFBC;
+extern void *lbl_8056FF88;
+extern void *lbl_8056FFBC;
 struct Quat pos;
 f32 scale,base,distance;
 void **list;
@@ -1402,8 +1399,6 @@ void fn_801A2734(void *arg0, s32 arg1, f32 farg0);
 void *fn_8036A790(void *);
 M2C_UNK fn_8036AE90(void *, s32);
 M2C_UNK fn_8036AEF4(void *, s32);
-
-#include "ActorSpawnVt.h"
 
 void * fn_801AF724(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0, f32 farg1, f32 farg2);
 

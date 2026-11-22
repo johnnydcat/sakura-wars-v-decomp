@@ -81,7 +81,6 @@ void *fn_801F0194(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-#pragma opt_common_subs off
 #pragma opt_strength_reduction off
 extern "C" void *fn_801F0210(void *arg0, s32 arg1) {
     VChild *obj;

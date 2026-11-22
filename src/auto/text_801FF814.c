@@ -1,4 +1,4 @@
-/* Functions from 0x801FF814 to 0x802006B8, found by decomp-toolkit. */
+/* Functions from 0x801FF814 to 0x802007B8, found by decomp-toolkit. */
 #include "common.h"
 const f32 lbl_805746C8[2] = {
     103.0f, 391.0f
@@ -531,7 +531,6 @@ f32 fn_8039DFA8(s32);
 f32 fn_8039DFF4(s32);
 void fn_80362998(s32, s32);
 void fn_80362420(void *, s32, s32, s32);
-#pragma opt_propagation off
 void fn_80200490(s32 arg0, s32 arg1)
 {
   s32 angle;

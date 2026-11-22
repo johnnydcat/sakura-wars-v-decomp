@@ -1,4 +1,4 @@
-/* Functions from 0x8031ABC0 to 0x8031B6E4, a part of text_8031A2A0.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x8031ABC0 to 0x8031B6F0, a part of text_8031A2A0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 const char lbl_803D8070[19] = "wt\\HomeButtonSe.wt";
 const char lbl_803D8084[20] = "wt\\HomeButtonSe.pcm";
@@ -8,7 +8,8 @@ const f32 lbl_803D8098[3] = {0.0f, 10.0f, 20.0f};
 #pragma pop
 void *lbl_804E7350;
 
-extern u8 lbl_80422AD8[],lbl_80422920[],lbl_804E73C8[],lbl_804E73D8[];
+extern u8 lbl_80422AD8[];
+extern u8 lbl_80422920[];
 #pragma cplusplus on
 struct HBMLayoutD5F0 {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
@@ -466,8 +467,6 @@ void fn_8031B3F0(void){
  }
 }
 }
-
-#pragma opt_lifetimes off
 
 void fn_8031B5C0(f32 vol) {
     typedef struct { u8 pad[0x2E1C]; u8 active; u8 pad2[0xF]; } Elem;

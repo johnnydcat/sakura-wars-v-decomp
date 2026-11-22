@@ -1,6 +1,5 @@
-/* Functions from 0x801D9CC8 to 0x801DB304, found by decomp-toolkit. */
+/* Functions from 0x801D9CC8 to 0x801DB44C, found by decomp-toolkit. */
 #include "common.h"
-#pragma readonly_strings on
 #pragma pool_strings on
 extern void *lbl_80407DE0[];
 extern void *lbl_80407F50[];
@@ -383,7 +382,6 @@ void fn_801DA690(void *arg0) {
 
 #pragma cplusplus on
 #pragma opt_common_subs off
-#pragma fp_contract off
 extern "C" void fn_801DA6D0(void *obj) {
 s32 fn_80095D1C(s32);void fn_800943B0(s32,s32,void*);M2C_UNK fn_8009429C(void*,s32*);
 s32 fn_80096D40(s32,s32,void*);M2C_UNK fn_80096DC8(s32,s32,s32*,s32*);M2C_UNK fn_80096EF0(s32,s32,void*,void*,void*,void*);

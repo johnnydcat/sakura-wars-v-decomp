@@ -3,8 +3,6 @@
 #include "common.h"
 typedef struct TRKCPUState { u8 pad0[0x238]; u32 DBAT3U; u8 pad1[1072 - 0x23C]; } TRKCPUState;
 
-#include "stdarg.h"
-
 extern TRKCPUState gTRKCPUState;
 
 asm void TRKSaveExtended1Block(void) {

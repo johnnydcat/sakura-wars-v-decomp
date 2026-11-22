@@ -133,7 +133,6 @@ void fn_8008F73C(s32 *arg0, const Variant *arg1) {
 }
 
 #pragma push
-#pragma opt_propagation off
 #pragma opt_lifetimes off
 void fn_8008F8D0(s32 *arg0, s32 arg1, s32 arg2) {
     typedef struct {
@@ -323,7 +322,6 @@ void fn_8008F8D0(s32 *arg0, s32 arg1, s32 arg2) {
 }
 #pragma pop
 
-#pragma opt_propagation off
 void fn_8009008C(s32 *arg0, s32 arg1, s32 arg2) {
     typedef struct {
         void *vtable;

@@ -1,10 +1,9 @@
 /* Functions from 0x803767F0 to 0x80379718, a part of text_80375B94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-/* This file's .bss from 0x80510450. The game is C++, where mwcc lays .bss out in declaration order (in C it
-   uses the order the code first names each object). */
-
-extern s32 lbl_80570A58,lbl_80570A5C,lbl_80570A64,lbl_80570A68,lbl_8056FAC0;
+extern s32 lbl_80570A58;
+extern s32 lbl_80570A5C;
+extern s32 lbl_8056FAC0;
 extern void *lbl_80570A60;
 
 #pragma cplusplus on
@@ -12,14 +11,6 @@ class StreamTarget;
 typedef s32 (StreamTarget::*StreamMethod)();
 class StreamTarget { public: u8 pad[0x3C]; StreamMethod method; };
 #pragma cplusplus reset
-
-;
-;
-;
-;
-;
-
-#include "stdarg.h"
 
 const f32 lbl_805757B0 = 0.0f;
 const f32 lbl_805757B4 = 1.0f;
@@ -100,7 +91,8 @@ s32 fn_8037686C(const CollSphere *arg0, const CollCapsule *arg1) {
    f32 fn_80377790();
  f32 fn_8037872C(const void *,const void *);
  M2C_UNK fn_80378884(void *,void *);
- extern const f32 lbl_805757B0, lbl_805757B4;
+ extern const f32 lbl_805757B0;
+ extern const f32 lbl_805757B4;
  f32 radius = arg0->radius + arg1->radius;
  f32 sp18[8], sp8[4], temp_f1;
  fn_80378884(sp18,(void *)arg1);
@@ -294,7 +286,9 @@ M2C_UNK fn_8039EBFC(void*,s32,s32);
 f32 fn_803A10FC(f32*,f32*);
 M2C_UNK fn_803A1240(void*,s32,s32);
 void fn_803A12B0(void*,void*,f32);
-extern const f32 lbl_805757B0,lbl_805757BC,lbl_805757C0;
+extern const f32 lbl_805757B0;
+extern const f32 lbl_805757BC;
+extern const f32 lbl_805757C0;
 CollVec4 normals[6];
 CollVec4 edges[6];
 CollVec4 triangle[3];
@@ -383,7 +377,9 @@ f32 fn_8037775C(const void *arg0, const void *arg1) {
 extern "C" f32 fn_80377790(const f32 *p,const f32 *q,f32 *arg2) {
  M2C_UNK fn_803A1100(f32 *,f32 *);
  f32 fn_803A10FC(f32 *,f32 *);
- extern const f32 lbl_805757B4,lbl_805757B0,lbl_805757C4;
+ extern const f32 lbl_805757B4;
+ extern const f32 lbl_805757B0;
+ extern const f32 lbl_805757C4;
  f32 delta[4],dir[4];
  f32 dot,len,result;
  f32 x,y,z;
@@ -410,7 +406,8 @@ f32 fn_803778A8(const f32 *arg0, const f32 *arg1, CollVec4 *out);
 #pragma dont_inline off
 f32 fn_803778A8(const f32 *arg0, const f32 *arg1, CollVec4 *out) {
 f32 fn_8039DF18(f32);
-extern const f32 lbl_805757B4, lbl_805757BC;
+extern const f32 lbl_805757B4;
+extern const f32 lbl_805757BC;
 CollVec4 dir, delta, point;
 f32 length, distance;
 length=fn_8039DF20(arg1[4]*arg1[4]+arg1[5]*arg1[5]+arg1[6]*arg1[6]);
@@ -429,8 +426,6 @@ return distance;
 }
 
 #pragma pop
-
-#pragma opt_common_subs off
 
 f32 fn_80377A4C(const f32 *arg0, f32 *arg1, f32 *arg2) {
     M2C_UNK fn_803A1100(f32 *, f32 *);
@@ -534,7 +529,10 @@ M2C_UNK fn_803A1240(void *,s32,s32);
 M2C_UNK fn_803A11D0(f32 *,void *,void *);
 M2C_UNK fn_8039EBFC(void *,s32,s32);
 void fn_803A12B0(void *,void *,f32);
-extern const f32 lbl_805757B0,lbl_805757B4,lbl_805757BC,lbl_805757C0;
+extern const f32 lbl_805757B0;
+extern const f32 lbl_805757B4;
+extern const f32 lbl_805757BC;
+extern const f32 lbl_805757C0;
  f32 *arg3=line1,*arg2=line0,*arg1=(f32*)out1,*arg0=(f32*)out0;
     f32 sp88[8],sp68[8],sp58[4],sp48[4],sp38[4],sp28[4],sp18[4],sp8[4];
     f32 temp_f1;
@@ -865,7 +863,8 @@ M2C_UNK fn_80378884(void *arg0, void *arg1) {
 
 s32 fn_803788CC(void *p0, void *p1);
 s32 fn_803788CC(void *p0, void *p1) {
-extern const f32 lbl_805757B0, lbl_805757C8;
+extern const f32 lbl_805757B0;
+extern const f32 lbl_805757C8;
 f32 normal[4], x[4], y[4], slope[3], intercept[3], center[2];
 s32 a,b,c;
 f32 *arg1=p1;
@@ -926,7 +925,10 @@ f32 fn_8039DF18(f32);
 f32 fn_80377D60(s32,s32,void *,void *);
 M2C_UNK fn_803A1010(void *,void *);
 
-    extern const f32 lbl_805757B0,lbl_805757B4,lbl_805757BC,lbl_805757C0;
+    extern const f32 lbl_805757B0;
+    extern const f32 lbl_805757B4;
+    extern const f32 lbl_805757BC;
+    extern const f32 lbl_805757C0;
     f32 edges[3][8], ray[8], plane[8], points[8], distances[8], testRay[8], edgeRay[8], fallback[8], normal[4], hit[4], hit2[4];
     f32 *var_r25;
     f32 *var_r24;
@@ -1232,7 +1234,8 @@ void fn_803793C8(void *arg0, const void *arg1, const void *arg2, const void *arg
 s32 fn_80379434(const f32 *arg0, const f32 *arg1);
 s32 fn_80379434(const f32 *arg0, const f32 *arg1) {
     f32 fn_8039DF18(f32);
-    extern const f32 lbl_805757B0, lbl_805757BC;
+    extern const f32 lbl_805757B0;
+    extern const f32 lbl_805757BC;
     f32 by, bx, az, ay, ax;
     f32 rx, ry, rz, bz;
     s8 count;

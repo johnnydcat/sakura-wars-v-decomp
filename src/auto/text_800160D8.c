@@ -21,11 +21,7 @@ s32 fn_8000D760(s32);
 
 extern s32 lbl_8056FDA0;
 
-#include "stdarg.h"
-
 #pragma cplusplus on
-
-extern "C" const f32 lbl_80571500, lbl_80571504;
 
 extern "C" u8 lbl_803E7960[];
 
@@ -126,7 +122,8 @@ void *fn_800160D8(void *arg0, s32 arg1, s32 arg2) {
  void *fn_80010EB8(void*);
  
  extern const char lbl_803B7400[];
- extern s32 lbl_8056EC70,lbl_8056FD30;
+ extern s32 lbl_8056EC70;
+ extern s32 lbl_8056FD30;
  s32 p;
  fn_800177E8(arg0);
  M2C_FIELD(arg0,void**,0x10)=lbl_803DFD90;
@@ -342,7 +339,7 @@ void fn_80016608(void *arg0) {
 extern void *lbl_8043B948[4];
 extern const char lbl_803B7400[];
 extern s32 lbl_8056EC74;
-extern const f32 lbl_80570EA8,lbl_805700,lbl_80570EC4,lbl_80570EC8,lbl_80570ECC,lbl_80570ED0,lbl570EDC;
+extern const f32 lbl_80570EA8;
 s32 fn_80017BB0(void);
 M2C_UNK fn_80360E3C();
 M2C_UNK fn_80360E18();
@@ -428,7 +425,9 @@ s32 fn_800169EC(void *arg0) {
 extern s32 lbl_8056FD38;
 extern "C" void fn_80016A00(void *arg0) {
     extern void *lbl_8043B948[4];
-    extern s32 lbl_8056EC70, lbl_8056EC68, lbl_8056FD30;
+    extern s32 lbl_8056EC70;
+    extern s32 lbl_8056EC68;
+    extern s32 lbl_8056FD30;
     static s32 lbl_8056FD38;
     extern const char lbl_803B7400[];
     void fn_8001743C(void);
@@ -675,16 +674,6 @@ s32 fn_8001952C(void);
 
 s32 fn_8001A008(void);
 
-/* Constructor uses the offset loop form. */
-
-/* Restore the surrounding C compilation state. */
-
-/* vtable setup for lbl_803E5A20 */
-
-/* vtable setup for lbl_803E5D18 */
-
-/* vtable setup for lbl_803E5F78 */
-
 #pragma cplusplus off
 
 static f32 fn_80059F90(f32 arg0) {
@@ -695,10 +684,6 @@ static f32 fn_80059F90(f32 arg0) {
     u = __lwbrx(&v, 0);
     return *(f32 *) &u;
 }
-
-/* vtable setup for lbl_803E6F38 */
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 /* .data 0x803DFD60-0x803DFDC8 */
 void *lbl_803DFD90[14] = {

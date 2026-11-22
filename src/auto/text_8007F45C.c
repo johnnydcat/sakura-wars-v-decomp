@@ -1,9 +1,10 @@
-/* Functions from 0x8007F45C to 0x80080BA4, found by decomp-toolkit. */
+/* Functions from 0x8007F45C to 0x80080D2C, found by decomp-toolkit. */
 #include "common.h"
 typedef struct { s32 hi,lo; } ScriptPair;
 typedef struct ScriptEvent { s32 unk0, unk4; void *str; s32 unkC, unk10; } ScriptEvent;
 typedef union { u64 v; ScriptPair i; } ScriptWord;
-extern u8 lbl_8056F1B8[8], lbl_8056F1AC[6];
+extern u8 lbl_8056F1B8[8];
+extern u8 lbl_8056F1AC[6];
 
 #pragma cplusplus on
 struct ObjBase {

@@ -1,4 +1,4 @@
-/* Functions from 0x8035B3E0 to 0x8035BEC8, a part of text_8035B3E0.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x8035B3E0 to 0x8035BED0, a part of text_8035B3E0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
 #ifndef GXCOLOR_DEFINED
@@ -7,8 +7,6 @@ typedef struct GXColor { u8 r, g, b, a; } GXColor;
 #endif
 
 extern s32 __AXClMode;
-
-#include "stdarg.h"
 
 volatile u32 __IPCRegs[8] : 0xCD000000;
 volatile u32 __SIRegs[64] : 0xCD006400;
@@ -113,7 +111,8 @@ void fn_8035B420(void *arg0, void *arg1, void *arg2) {
     extern s32 lbl_805708A0;
     extern s32 lbl_805708A4;
     extern void *lbl_805708AC;
-    extern u16 lbl_80570890, lbl_80570892, lbl_808;
+    extern u16 lbl_80570890;
+    extern u16 lbl_80570892;
     extern void *lbl_8057089C;
     void *start;
     void *addr;

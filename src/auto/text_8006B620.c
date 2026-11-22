@@ -1,4 +1,4 @@
-/* Functions from 0x8006B620 to 0x8006EDB4, a part of text_8006A228.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x8006B620 to 0x8006EF18, a part of text_8006A228.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
 void fn_8039F0F0(f32, f32, const char *, ...);
@@ -26,8 +26,6 @@ typedef struct Node8006CA80 { void *vtable; s32 kind; void *str; union { s32 int
 typedef struct PlainValue8006CA80 { void *str; s32 value; s32 flags; } PlainValue8006CA80;
 extern void *lbl_803E7A88[];
 
-#include "stdarg.h"
-
 typedef struct Unk80064A44Value { u32 value; s32 type; } Unk80064A44Value;
 
 typedef struct Unk80065930Pair {
@@ -41,8 +39,6 @@ typedef struct Unk80065930 {
 } Unk80065930;
 
 #pragma cplusplus on
-
-extern "C" const f32 lbl_80571500, lbl_80571504;
 
 struct DelObj0 { virtual ~DelObj0(); };
 
@@ -86,7 +82,9 @@ extern "C" M2C_UNK fn_80017884(void *);
 extern "C" void fn_8007FCE8(void *, void *);
 extern "C" void fn_8006C694(void *, s32, f32 *);
 extern "C" void fn_8006C970(void *, s32, M2C_UNK);
-extern const Params8006C694 lbl_803B8460, lbl_803B8480, lbl_803B84A0;
+extern const Params8006C694 lbl_803B8460;
+extern const Params8006C694 lbl_803B8480;
+extern const Params8006C694 lbl_803B84A0;
 
 struct PmfObj {
     u8 pad[0x40];
@@ -127,24 +125,6 @@ extern "C" char lbl_803B72F0[];
 
 extern "C" u8 lbl_803DFDC8[];
 extern "C" void *lbl_8056FD50;
-
-/* Constructor uses the offset loop form. */
-
-/* Restore the surroundin
-
-void fn_8002CD4C(void *arg0, s32 arg1, s32 arg2, void **arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, f32 farg0, f32 farg1, f32 farg2);
-
-struct Obj_8002D3C4_Base {
-    u32 flags;
-};
-
-/* vtable setup for lbl_803E5A20
-
-/* vtable setup for lbl_803E5D18 */
-
-/* vtable setup for lbl_803E5F78 */
-
-/* vtable setup for lbl_803E6F38 */
 
 #pragma cplusplus off
 
@@ -189,7 +169,9 @@ static char *sTypeNames[4] = { "NC", "BG", "FACE", "(---)" };
 static char *sBlendNames[5] = { "BNC", "NC ", "BBG", "BG ", "ABG" };
 s32 lbl_8056ED94 = (s32)"PlanePalette";
 s32 lbl_8056ED9C = (s32)"id";
-extern void *lbl_803E7A40[], *lbl_803E79F8[], *lbl_803E79AC[];
+extern void *lbl_803E7A40[];
+extern void *lbl_803E79F8[];
+extern void *lbl_803E79AC[];
 
 void *fn_8006B620(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
@@ -810,7 +792,6 @@ s32 lbl_8056FDF8 = 0;
 s32 lbl_8056FDFC = 0;  /* .sbss tail 0x8056FDFC (counter used by text_80076DB4.c) */
 
 #pragma push
-#pragma opt_common_subs off
 #pragma cplusplus on
 extern "C" void *fn_8006CD08(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
@@ -1388,8 +1369,6 @@ void *fn_8006ED5C(void *arg0, s32 arg1) {
     return arg0;
 }
 
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
-
 void fn_800074F8(), fn_803ABC60(), fn_803ABC64(), fn_803ABC6C(), fn_803ABC74(), fn_803ABC78(), fn_803ABC7C(), fn_803ABC80(), fn_803ABC88();
 /* ---- vtables (.data 0x803E7928-0x803E7A94) ---- */
 void *lbl_803E7928[14] = { 0, 0, (void *)fn_8006EC50, (void *)fn_803ABC60, (void *)fn_803ABC64, (void *)fn_8006EB50, (void *)fn_803ABC6C, (void *)fn_8006EB54, (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_800074F8 };
@@ -1405,4 +1384,3 @@ extern const Params8006C694 lbl_803B8480 = { 1, { 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 
 extern const Params8006C694 lbl_803B84A0 = { 1, { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f }, 0 };
 extern const Names8006C694 lbl_803B84C0 = { { lbl_803E77A8, lbl_803E77B8, lbl_803E77C8, lbl_803E77D8, lbl_803E77E8, lbl_803E77F8 } };
 extern const Params8006C694 lbl_803B84D8 = { 1, { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f }, 0 };
-/* pragma state at the end of the file = the one mwcc compiles the generated static initialiser with */

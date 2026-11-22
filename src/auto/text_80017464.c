@@ -27,8 +27,6 @@ extern s32 lbl_8056FD40;
 
 #pragma cplusplus on
 
-extern "C" const f32 lbl_80571500, lbl_80571504;
-
 extern "C" u8 lbl_803E7960[];
 
 struct DelObj10 {
@@ -318,7 +316,7 @@ tail[1]=zero;
 fn_8000EC04(0,(s32)buffer);
 }
 
-/* .data 0x803DFDC8-0x803DFE60 */
+/* .data 0x803DFDC8-0x803DFE38 */
 void *lbl_803DFDC8[14] = {
     0, 0, &fn_800175B8, &fn_803ABC60,
     &fn_803ABC64, &fn_803ABC68, &fn_803ABC6C, &fn_800177A8,
@@ -332,16 +330,6 @@ void *lbl_803DFE00[14] = {
     &fn_803ABC88, &fn_800074F8
 };
 
-/* Constructor uses the offset loop form. */
-
-/* Restore the surrounding C compilation state. */
-
-/* vtable setup for lbl_803E5A20 */
-
-/* vtable setup for lbl_803E5D18 */
-
-/* vtable setup for lbl_803E5F78 */
-
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
     f32 v;
@@ -350,10 +338,6 @@ static f32 fn_80059F90(f32 arg0) {
     u = __lwbrx(&v, 0);
     return *(f32 *) &u;
 }
-
-/* vtable setup for lbl_803E6F38 */
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 /* the file's .sbss, in address order (folded from the data-only unit auto_data/sbss_8056FD40.c) */
 void * lbl_8056FD50 = 0;

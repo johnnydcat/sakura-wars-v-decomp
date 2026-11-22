@@ -18,8 +18,6 @@ typedef struct Vec4_8003EB0C { f32 x, y, z, w; } Vec4_8003EB0C;
 
 #pragma cplusplus on
 
-extern "C" const f32 lbl_80571500, lbl_80571504;
-
 extern "C" u8 lbl_803E7960[];
 
 struct PmfObj {
@@ -103,14 +101,6 @@ f32 fn_800232F0(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2)
 void fn_800233D8(void);
 
 f32 fn_800233F0(s32 arg0);
-
-/* Constructor uses the pilation state. */
-
-/* vtable 
-
-/* vtable setup for lbl_803E5D18 */
-
-/* vtable setup for lbl_803E5F78 */
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
@@ -437,18 +427,6 @@ void fn_8005D03C(void *arg0, Vec4_8003EB0C *arg1, s32 arg2, const Vec4_8003EB0C 
  }
  }
 }
-
-/* vtabl
-
-struct CollisionNode80060E32)=0; };
-
-typedef struct Quat_61D18 { f32 x, y, z, w; } Quat_61D18;
-
-void fn_800643CC(void *arg0);
-
-s32 fn_80369D44(void *);
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 /* .data 0x803E6DF8-0x803E6E38 */
 void *lbl_803E6DF8[16] = {
