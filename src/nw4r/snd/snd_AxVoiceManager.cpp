@@ -54,52 +54,6 @@ AxVoiceManager &AxVoiceManager::GetInstance()
 	return instance;
 }
 
-/* The compiler-generated destructor of the static instance below. It destroys the three lists with
-   ut::detail::LinkListImpl::~LinkListImpl, which the game names fn_802B1800; a call the compiler generates cannot
-   be redirected (an inline forwarder adds a second null check per list), so it is written out as asm. */
-extern "C" void fn_802B1800(void *, int); /* ut::detail::LinkListImpl::~LinkListImpl */
-extern "C" void fn_8000D810(void *);
-asm AxVoiceManager::~AxVoiceManager()
-{
-	nofralloc
-	stwu r1, -0x10(r1)
-	mflr r0
-	cmpwi r3, 0x0
-	stw r0, 0x14(r1)
-	stw r31, 0xc(r1)
-	mr r31, r4
-	stw r30, 0x8(r1)
-	mr r30, r3
-	beq L_end
-	addic. r3, r3, 0x18
-	beq L_1
-	li r4, 0x0
-	bl fn_802B1800
-L_1:
-	addic. r3, r30, 0xc
-	beq L_2
-	li r4, 0x0
-	bl fn_802B1800
-L_2:
-	cmpwi r30, 0x0
-	beq L_3
-	mr r3, r30
-	li r4, 0x0
-	bl fn_802B1800
-L_3:
-	cmpwi r31, 0x0
-	ble L_end
-	mr r3, r30
-	bl fn_8000D810
-L_end:
-	mr r3, r30
-	lwz r31, 0xc(r1)
-	lwz r30, 0x8(r1)
-	lwz r0, 0x14(r1)
-	mtlr r0
-	addi r1, r1, 0x10
-	blr
-}
 
 AxVoiceManager::AxVoiceManager() :
 	mInitialized	(false)

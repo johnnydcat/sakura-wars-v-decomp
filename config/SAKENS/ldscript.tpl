@@ -74,6 +74,30 @@ SECTIONS
     /* auto/text_80168DAC.c: Owner80168DAC constructor (base ctor fn_801CD6E4, vtable lbl_80403580) */
     __vt__13Owner80168DAC = lbl_80403580;
     fn_80168DAC = __ct__13Owner80168DACFv;
+    /* VBase803B class family (include/VBase803B.h): the member functions are the game's fn_ functions, and the
+       game's thunk names are the compiler-generated virtual-base / non-virtual thunks */
+    __dt__11Obj803B0058Fv = fn_803B01F0;
+    slot2__11Obj803B0058Fv = fn_803B0B20;
+    slot5__11Obj803B0058Fv = fn_803B09DC;
+    slot6__11Obj803B0058Fv = fn_803B034C;
+    __dt__11Obj803B0DFCFv = fn_803B14DC;
+    slot7__11Obj803B0DFCFUl = fn_803B1CC8;
+    slot8__11Obj803B0DFCFUlUl = fn_803B18B8;
+    slot9__11Obj803B0DFCFUl = fn_803B1B38;
+    __dt__11Obj803B0BC0Fv = fn_803B0CB4;
+    fn_803B0B70 = "@80@352@slot2__11Obj803B0058Fv";
+    fn_803B0B84 = "@80@352@slot6__11Obj803B0058Fv";
+    fn_803B0B98 = "@80@352@slot5__11Obj803B0058Fv";
+    fn_803B0BAC = "@80@352@__dt__11Obj803B0058Fv";
+    fn_803B0D68 = "@104@352@slot2__11Obj803B0058Fv";
+    fn_803B0D7C = "@24@352@slot9__11Obj803B0DFCFUl";
+    fn_803B0D90 = "@24@352@slot8__11Obj803B0DFCFUlUl";
+    fn_803B0DA4 = "@24@352@slot7__11Obj803B0DFCFUl";
+    fn_803B0DB8 = "@104@352@slot6__11Obj803B0058Fv";
+    fn_803B0DCC = "@104@352@slot5__11Obj803B0058Fv";
+    fn_803B0DE0 = "@104@352@__dt__11Obj803B0BC0Fv";
+    fn_803B0DF4 = "@80@__dt__11Obj803B0BC0Fv";
+    fn_803B1DDC = "@24@352@__dt__11Obj803B0DFCFv";
     /* nw4r::snd::detail::FrameHeap (src/nw4r/snd/snd_FrameHeap.cpp) */
     fn_8029C4B0 = __ct__Q44nw4r3snd6detail9FrameHeapFv;
     fn_8029C4D0 = __dt__Q44nw4r3snd6detail9FrameHeapFv;

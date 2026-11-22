@@ -1813,14 +1813,10 @@ void fn_80175A30(void) {
 
 }
 
-static inline void fn_80175A34_inline(void *arg0) {
-    void fn_80175A60(void *, u32);
-    extern void *lbl_8056FF68;
-
-    if (M2C_FIELD(arg0, s32 *, 0x114) != 0) {
-        fn_80175A60(arg0, M2C_FIELD(lbl_8056FF68, u32 *, 0x8));
-    }
-}
+#pragma push
+#pragma dont_inline on
+static void fn_80175A44(void *arg0);
+#pragma pop
 
 #pragma push
 #pragma global_optimizer off
@@ -1828,21 +1824,21 @@ void fn_80175A60(void *, u32);
 #pragma cplusplus off
 void fn_80175A34(void *arg0, s32 arg1);
 #pragma cplusplus reset
-asm void fn_80175A34(void *arg0, s32 arg1) {
-    nofralloc
-    cmpwi r4, 0xb
-    bnelr
-    b L_80175A44
-    blr
-L_80175A44:
-    lwz r0, 0x114(r3)
-    cmpwi r0, 0x0
-    beqlr
-    lwz r4, lbl_8056FF68(r0)
-    lwz r4, 0x8(r4)
-    b fn_80175A60
-    blr
+void fn_80175A34(void *arg0, s32 arg1) {
+    if (arg1 == 0xB) {
+        fn_80175A44(arg0);
+    }
 }
+
+#pragma dont_inline on
+static void fn_80175A44(void *arg0) {
+    extern void *lbl_8056FF68;
+
+    if (M2C_FIELD(arg0, s32 *, 0x114) != 0) {
+        fn_80175A60(arg0, M2C_FIELD(lbl_8056FF68, u32 *, 0x8));
+    }
+}
+#pragma dont_inline reset
 #pragma pop
 
 void fn_80175A60(void *arg0, u32 arg1);

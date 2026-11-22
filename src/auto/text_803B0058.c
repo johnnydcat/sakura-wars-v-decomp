@@ -648,75 +648,11 @@ extern "C" void fn_803B0B20(void *arg0) {
 }
 #pragma cplusplus off
 
-#pragma push
-#pragma dont_inline on
-#pragma optimization_level 1
-#pragma scheduling off
-#pragma cplusplus off
-void fn_803B0B70(void *arg0);
+#pragma cplusplus on
+/* fn_803B0B70..fn_803B0BAC: Obj803B0058's virtual-base thunks, emitted by the compiler (see VBase803B.h) */
+#include "VBase803B.h"
+void Obj803B0058::key() {}
 #pragma cplusplus reset
-asm void fn_803B0B70(void *arg0) {
-    nofralloc
-    li r11, 0x160
-    lwzx r11, r3, r11
-    add r3, r3, r11
-    subi r3, r3, 0x50
-    b fn_803B0B20
-}
-#pragma pop
-
-#pragma push
-#pragma dont_inline on
-#pragma push
-#pragma dont_inline on
-#pragma optimization_level 1
-#pragma scheduling off
-#pragma cplusplus off
-void fn_803B0B84(void *arg0);
-#pragma cplusplus reset
-asm void fn_803B0B84(void *arg0) {
-    nofralloc
-    li r11, 0x160
-    lwzx r11, r3, r11
-    add r3, r3, r11
-    subi r3, r3, 0x50
-    b fn_803B034C
-}
-#pragma pop
-
-#pragma push
-#pragma dont_inline on
-#pragma optimization_level 0
-#pragma cplusplus off
-void fn_803B0B98(void *arg0);
-#pragma cplusplus reset
-asm void fn_803B0B98(void *arg0) {
-    nofralloc
-    li r11, 0x160
-    lwzx r11, r3, r11
-    add r3, r3, r11
-    subi r3, r3, 0x50
-    b fn_803B09DC
-}
-#pragma pop
-
-#pragma push
-#pragma dont_inline on
-#pragma optimization_level 1
-#pragma cplusplus off
-void fn_803B0BAC(void *arg0, s32 arg1);
-#pragma cplusplus reset
-asm void fn_803B0BAC(void *arg0, s32 arg1) {
-    nofralloc
-    li r11, 0x160
-    lwzx r11, r3, r11
-    add r3, r3, r11
-    subi r3, r3, 0x50
-    b fn_803B01F0
-}
-#pragma pop
-
-#pragma pop
 void * fn_803B0BC0(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma dont_inline reset
 

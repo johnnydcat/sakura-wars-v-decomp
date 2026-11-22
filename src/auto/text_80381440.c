@@ -3087,42 +3087,39 @@ void fn_80381448(void) {
     fn_8021C530();
 }
 
-void fn_803A0434(void);
+void fn_803A0434(void *, u32);
 extern u8 lbl_8055B6A0[65536];
 extern u8 lbl_8056FAC8[8];
-#pragma cplusplus off
-void fn_8038144C(void);
-#pragma cplusplus reset
-#pragma cplusplus off
-void fn_8038144C(void);
-#pragma cplusplus reset
-asm void fn_8038144C(void) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r3, 0x4
-    oris r3, r3, 0x4
-    stw r0, 0x14(r1)
-    mtspr 914, r3
-    li r3, 0x5
-    oris r3, r3, 0x5
-    mtspr 915, r3
-    li r3, 0x6
-    oris r3, r3, 0x6
-    mtspr 916, r3
-    li r3, 0x7
-    oris r3, r3, 0x7
-    mtspr 917, r3
-    lis r3, lbl_8055B6A0@ha
-    lwz r4, lbl_8056FAC8(r0)
-    addi r3, r3, lbl_8055B6A0@l
-    bl fn_803A0434
-    lwz r0, 0x14(r1)
-    li r3, 0x1
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+/* The SDK's OSInitFastCast() (OSFastCast.h, as in the SS decomp, CC0): GQR2-5 for u8/u16/s8/s16 fast casts.
+   mtspr of a GQR has no C form; the SDK itself writes it as inline asm. */
+static inline void OSInitFastCast(void) {
+    asm {
+        li r3, 4
+        oris r3, r3, 4
+        mtspr 0x392, r3
+        li r3, 5
+        oris r3, r3, 5
+        mtspr 0x393, r3
+        li r3, 6
+        oris r3, r3, 6
+        mtspr 0x394, r3
+        li r3, 7
+        oris r3, r3, 7
+        mtspr 0x395, r3
+    }
 }
+
+#pragma cplusplus off
+s32 fn_8038144C(void);
+#pragma cplusplus reset
+#pragma push
+#pragma dont_inline off
+s32 fn_8038144C(void) {
+    OSInitFastCast();
+    fn_803A0434(lbl_8055B6A0, *(u32 *)lbl_8056FAC8);
+    return 1;
+}
+#pragma pop
 
 #pragma cplusplus off
 s32 fn_803814AC(void);

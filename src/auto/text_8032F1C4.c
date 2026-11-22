@@ -341,88 +341,6 @@ typedef struct SpriteInfo {
     s32 unk5C;
 } SpriteInfo;
 
-#pragma dont_inline on
-#pragma dont_inline on
-#pragma paired_single on
-extern const f32 lbl_803D84D0[];
-extern const f32 lbl_803D84D4[];
-extern SinEntry lbl_80424220[];
-asm f32 fn_8032F1D0(f32 arg0) {
-    nofralloc
-    lis r3, lbl_803D84D0@ha
-    fabs f2, f1
-    stwu r1, -0x10(r1)
-    lfs f0, lbl_803D84D0@l(r3)
-    b L_8032F1EC
-    nop
-L_8032F1E8:
-    fsubs f2, f2, f0
-L_8032F1EC:
-    fcmpo cr0, f2, f0
-    cror eq, gt, eq
-    beq L_8032F1E8
-    addi r3, r1, 0xc
-    psq_st f2, 0x0(r3), 1, 3
-    addi r3, r1, 0x8
-    lhz r0, 0xc(r1)
-    sth r0, 0x8(r1)
-    psq_l f0, 0x0(r3), 1, 3
-    lis r5, lbl_80424220@ha
-    clrlslwi r0, r0, 24, 4
-    lis r3, lbl_803D84D4@ha
-    addi r5, r5, lbl_80424220@l
-    fsubs f4, f2, f0
-    add r4, r5, r0
-    lfs f0, lbl_803D84D4@l(r3)
-    lfs f3, 0x8(r4)
-    fcmpo cr0, f1, f0
-    lfsx f2, r5, r0
-    fmuls f0, f4, f3
-    fadds f1, f2, f0
-    bge L_8032F248
-    fneg f1, f1
-L_8032F248:
-    addi r1, r1, 0x10
-    blr
-}
-#pragma paired_single reset
-
-#pragma scheduling off
-extern const f32 lbl_803D84D0[];
-extern SinEntry lbl_80424220[];
-asm f32 fn_8032F250(f32 arg0) {
-    nofralloc
-    lis r3, lbl_803D84D0@ha
-    fabs f1, f1
-    stwu r1, -0x10(r1)
-    lfs f0, lbl_803D84D0@l(r3)
-    b L_8032F26C
-    nop
-L_8032F268:
-    fsubs f1, f1, f0
-L_8032F26C:
-    fcmpo cr0, f1, f0
-    cror eq, gt, eq
-    beq L_8032F268
-    addi r3, r1, 0xc
-    psq_st f1, 0x0(r3), 1, 3
-    addi r3, r1, 0x8
-    lhz r0, 0xc(r1)
-    sth r0, 0x8(r1)
-    psq_l f0, 0x0(r3), 1, 3
-    lis r3, lbl_80424220@ha
-    clrlslwi r0, r0, 24, 4
-    addi r3, r3, lbl_80424220@l
-    fsubs f2, f1, f0
-    add r3, r3, r0
-    lfs f1, 0xc(r3)
-    lfs f0, 0x4(r3)
-    fmuls f1, f2, f1
-    fadds f1, f0, f1
-    addi r1, r1, 0x10
-    blr
-}
-#pragma scheduling reset
 #pragma push
 #pragma dont_inline off
 /* The SDK's fast float/u16 casts through the paired-single quantiser (GQR3), as in the SS decomp's OSFastCast.h (CC0). */
@@ -453,6 +371,56 @@ static inline f32 __OSu16tof32(register u16 *arg) {
 static inline void OSu16tof32(u16 *in, volatile f32 *out) {
     *out = __OSu16tof32(in);
 }
+#pragma pop
+
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma paired_single on
+extern const f32 lbl_803D84D0[];
+extern const f32 lbl_803D84D4[];
+extern SinEntry lbl_80424220[];
+#pragma push
+#pragma dont_inline off
+#pragma fp_contract off
+f32 fn_8032F1D0(f32 fidx) {
+    f32 x;
+    u16 idx;
+    f32 fi;
+    f32 v;
+
+    x = __fabsf(fidx);
+    while (x >= lbl_803D84D0[0]) {
+        x -= lbl_803D84D0[0];
+    }
+    OSf32tou16(&x, &idx);
+    OSu16tof32(&idx, &fi);
+    v = lbl_80424220[idx & 0xFF].a + (x - fi) * lbl_80424220[idx & 0xFF].c;
+    return (fidx < lbl_803D84D4[0]) ? -v : v;
+}
+#pragma pop
+#pragma paired_single reset
+
+extern const f32 lbl_803D84D0[];
+extern SinEntry lbl_80424220[];
+#pragma push
+#pragma dont_inline off
+#pragma fp_contract off
+f32 fn_8032F250(f32 fidx) {
+    f32 x;
+    u16 idx;
+    f32 fi;
+
+    x = __fabsf(fidx);
+    while (x >= lbl_803D84D0[0]) {
+        x -= lbl_803D84D0[0];
+    }
+    OSf32tou16(&x, &idx);
+    OSu16tof32(&idx, &fi);
+    return lbl_80424220[idx & 0xFF].b + (x - fi) * lbl_80424220[idx & 0xFF].d;
+}
+#pragma pop
+#pragma push
+#pragma dont_inline off
 
 #pragma push
 #pragma fp_contract off

@@ -1923,20 +1923,12 @@ advance3:
 #pragma cplusplus off
 void fn_801892E8(s32 arg0);
 #pragma cplusplus reset
-asm void fn_801892E8(s32 arg0) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    bl fn_801BE33C
-    lwz r31, 0xc(r1)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+#pragma opt_dead_code off
+void fn_801892E8(s32 arg0) {
+    fn_801BE33C(arg0);
+    if (arg0) return;
 }
+#pragma opt_dead_code reset
 #pragma opt_dead_code off
 #pragma cplusplus off
 void fn_80189314(void *arg0);

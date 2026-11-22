@@ -2767,19 +2767,10 @@ static void fn_80197728(void *arg0);
 #pragma cplusplus off
 void fn_80197718(void *arg0, s32 arg1);
 #pragma cplusplus reset
-asm void fn_80197718(void *arg0, s32 arg1) {
-    M2C_UNK fn_801B3A84(s32, M2C_UNK);
-    nofralloc
-    cmpwi r4, 0x1e
-    bnelr
-    b L_80197728
-    blr
-L_80197728:
-    li r0, 0x1
-    stw r0, 0x60(r3)
-    lwz r3, 0x4c(r3)
-    li r4, 0x2a94
-    b fn_801B3A84
+void fn_80197718(void *arg0, s32 arg1) {
+    if (arg1 == 0x1E) {
+        fn_80197728(arg0);
+    }
 }
 #pragma global_optimizer reset
 

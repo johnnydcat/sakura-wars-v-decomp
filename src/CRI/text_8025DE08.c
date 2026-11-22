@@ -4120,143 +4120,75 @@ void fn_8025DFEC(void) {
 #pragma cplusplus off
 void fn_8025DFF0(void *arg0);
 #pragma cplusplus reset
-asm void fn_8025DFF0(void *arg0) {
-    nofralloc
-    lwz r5, 0xcdc(r3)
-    addi r4, r3, 0xaa0
-    lha r11, 0xc42(r3)
-    slwi r0, r5, 4
-    lha r6, 0xc40(r3)
-    slwi r10, r5, 3
-    lwz r8, 0xce0(r3)
-    mullw r7, r0, r11
-    lwz r5, 0xc3c(r3)
-    slwi r0, r8, 4
-    lwz r9, 0xc34(r3)
-    slwi r12, r8, 3
-    lwz r8, 0xc38(r3)
-    mullw r10, r10, r6
-    add r6, r5, r0
-    slwi r0, r11, 3
-    lwz r5, 0x9c0(r3)
-    add r7, r7, r6
-    stw r7, 0xab4(r3)
-    add r6, r7, r0
-    add r10, r12, r10
-    add r9, r9, r10
-    addi r7, r7, 0x8
-    add r8, r8, r10
-    addi r0, r6, 0x8
-    stw r9, 0xaa4(r3)
-    stw r8, 0xaac(r3)
-    stw r7, 0xabc(r3)
-    stw r6, 0xac4(r3)
-    stw r0, 0xacc(r3)
-    b L_8025E06C
-L_8025E06C:
-    stwu r1, -0x10(r1)
-    addi r4, r4, 0x4
-    li r6, 0x6
-    li r8, 0x4
-    stw r31, 0xc(r1)
-    li r9, 0x8
-L_8025E084:
-    lwz r7, 0x0(r4)
-    lwz r0, 0x4(r4)
-    addi r4, r4, 0x8
-    clrlwi. r10, r7, 27
-    bne L_8025E110
-    mtctr r9
-L_8025E09C:
-    dcbz r0, r7
-    lha r31, 0x2(r3)
-    lha r12, 0x4(r3)
-    lha r11, 0x6(r3)
-    lha r10, 0x0(r3)
-    lbzx r31, r5, r31
-    lbzx r12, r5, r12
-    lbzx r11, r5, r11
-    lbzx r10, r5, r10
-    stb r10, 0x0(r7)
-    stb r31, 0x1(r7)
-    stb r12, 0x2(r7)
-    stb r11, 0x3(r7)
-    lha r31, 0xa(r3)
-    lha r12, 0xc(r3)
-    lha r11, 0xe(r3)
-    lha r10, 0x8(r3)
-    addi r3, r3, 0x10
-    lbzx r31, r5, r31
-    lbzx r12, r5, r12
-    lbzx r11, r5, r11
-    lbzx r10, r5, r10
-    stb r10, 0x4(r7)
-    stb r31, 0x5(r7)
-    stb r12, 0x6(r7)
-    stb r11, 0x7(r7)
-    add r7, r7, r0
-    bdnz L_8025E09C
-    b L_8025E1E0
-L_8025E110:
-    mtctr r8
-L_8025E114:
-    lha r31, 0x2(r3)
-    lha r12, 0x4(r3)
-    lha r11, 0x6(r3)
-    lha r10, 0x0(r3)
-    lbzx r31, r5, r31
-    lbzx r12, r5, r12
-    lbzx r11, r5, r11
-    lbzx r10, r5, r10
-    stb r10, 0x0(r7)
-    stb r31, 0x1(r7)
-    stb r12, 0x2(r7)
-    stb r11, 0x3(r7)
-    lha r31, 0xa(r3)
-    lha r12, 0xc(r3)
-    lha r11, 0xe(r3)
-    lha r10, 0x8(r3)
-    lbzx r31, r5, r31
-    lbzx r12, r5, r12
-    lbzx r11, r5, r11
-    lbzx r10, r5, r10
-    stb r10, 0x4(r7)
-    stb r31, 0x5(r7)
-    stb r12, 0x6(r7)
-    stb r11, 0x7(r7)
-    lha r31, 0x12(r3)
-    lha r12, 0x14(r3)
-    lha r11, 0x16(r3)
-    lha r10, 0x10(r3)
-    lbzx r31, r5, r31
-    lbzx r12, r5, r12
-    lbzx r11, r5, r11
-    lbzx r10, r5, r10
-    stbux r10, r7, r0
-    stb r31, 0x1(r7)
-    stb r12, 0x2(r7)
-    stb r11, 0x3(r7)
-    lha r31, 0x1a(r3)
-    lha r12, 0x1c(r3)
-    lha r11, 0x1e(r3)
-    lha r10, 0x18(r3)
-    addi r3, r3, 0x20
-    lbzx r31, r5, r31
-    lbzx r12, r5, r12
-    lbzx r11, r5, r11
-    lbzx r10, r5, r10
-    stb r10, 0x4(r7)
-    stb r31, 0x5(r7)
-    stb r12, 0x6(r7)
-    stb r11, 0x7(r7)
-    add r7, r7, r0
-    bdnz L_8025E114
-L_8025E1E0:
-    subic. r6, r6, 0x1
-    bgt L_8025E084
-    lwz r31, 0xc(r1)
-    addi r1, r1, 0x10
-    blr
+static void fn_8025E06C(s16 *src, u32 *blk, u8 *table);
+/* permuter-derived source (register colouring of the block-address set-up); fn_8025E06C does the lookups */
+#pragma opt_propagation off
+void fn_8025DFF0(void *arg0)
+{
+  short new_var;
+  s32 a;
+  s32 h10;
+  s32 new_var4;
+  u8 *new_var2;
+  s32 b;
+  s32 h9;
+  s32 b8;
+  s32 *new_var3;
+  int new_var5;
+  s32 c;
+  s32 y;
+  a = M2C_FIELD(arg0, s32 *, 0xCDC);
+  new_var3 = (s32 *) (((u8 *) arg0) + 0xC3C);
+  b = M2C_FIELD(arg0, s32 *, 0xCE0);
+  h9 = M2C_FIELD(arg0, s16 *, 0xC42);
+  new_var5 = a * 8;
+  do
+  {
+    h10 = M2C_FIELD(arg0, s16 *, 0xC40);
+    b8 = b * 8;
+    c = b8 + (new_var5 * h10);
+    new_var = h9;
+    new_var4 = a;
+    M2C_FIELD(arg0, s32 *, 0xAA4) = (M2C_FIELD(arg0, s32 *, 0xC34)) + c;
+    y = ((*new_var3) + (b * 16)) + ((new_var4 << 4) * new_var);
+    M2C_FIELD(arg0, s32 *, 0xAAC) = (M2C_FIELD(arg0, s32 *, 0xC38)) + c;
+    M2C_FIELD(arg0, s32 *, 0xAB4) = y;
+    M2C_FIELD(arg0, s32 *, 0xABC) = y + 8;
+    M2C_FIELD(arg0, s32 *, 0xAC4) = y + (h9 * 8);
+  }
+  while (0);
+  {
+    M2C_FIELD(arg0, s32 *, 0xACC) = (y + ((M2C_FIELD(arg0, s16 *, 0xC42)) * 8)) + 8;
+    ;
+    fn_8025E06C((s16 *) arg0, (u32 *) (((u8 *) arg0) + 0xAA0), M2C_FIELD(arg0, u8 **, 0x9C0));
+  }
+}
+#pragma opt_propagation reset
+#define Q8025E06C(o,d) { u8 p0, p1, p2, p3; p0 = table[src[o+0]]; p1 = table[src[o+1]]; p2 = table[src[o+2]]; p3 = table[src[o+3]]; \
+ dst[d+0] = p0; dst[d+1] = p1; dst[d+2] = p2; dst[d+3] = p3; }
+#define ROW8025E06C(o) Q8025E06C(o,0) Q8025E06C(o+4,4)
+static void fn_8025E06C(s16 *src, u32 *blk, u8 *table) {
+    s32 stride; s32 n; u8 *dst; s32 i; struct { u32 *p; } b;
+    b.p = blk + 1;
+    for (n = 6; n > 0; n--) {
+        dst = (u8 *)b.p[0]; stride = b.p[1]; b.p += 2;
+        if (((u32)dst & 0x1F) == 0) {
+            for (i = 0; i < 8; i++) {
+                __dcbz(dst, 0);
+                ROW8025E06C(0)
+                src += 8;
+                dst += stride;
+            }
+        } else {
+            for (i = 0; i < 4; i++) {
+                ROW8025E06C(0)
+                dst += stride;
+                ROW8025E06C(8)
+                src += 16;
+                dst += stride;
+            }
+        }
+    }
 }
 
 #pragma opt_propagation off

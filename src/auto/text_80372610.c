@@ -2305,6 +2305,24 @@ void fn_803733D0(s32 arg0, s32 arg1) {
 }
 
 #pragma use_lmw_stmw on
+/* The SDK's OSInitFastCast() (OSFastCast.h, as in the SS decomp, CC0): GQR2-5 for u8/u16/s8/s16 fast casts.
+   mtspr of a GQR has no C form; the SDK itself writes it as inline asm. */
+static inline void OSInitFastCast(void) {
+    asm {
+        li r3, 4
+        oris r3, r3, 4
+        mtspr 0x392, r3
+        li r3, 5
+        oris r3, r3, 5
+        mtspr 0x393, r3
+        li r3, 6
+        oris r3, r3, 6
+        mtspr 0x394, r3
+        li r3, 7
+        oris r3, r3, 7
+        mtspr 0x395, r3
+    }
+}
 void fn_80354900(u64);
 s32 fn_8035F774(s32 *);
 void *fn_80375028(s32 *);
@@ -2313,86 +2331,35 @@ extern s32 lbl_80570A50;
 #pragma cplusplus off
 void * fn_8037343C(void *arg);
 #pragma cplusplus reset
-asm void *fn_8037343C(void *arg) {
-    nofralloc
-    stwu r1, -0x30(r1)
-    mflr r0
-    li r3, 0x4
-    stw r0, 0x34(r1)
-    oris r3, r3, 0x4
-    stmw r22, 0x8(r1)
-    mtspr 914, r3
-    li r3, 0x5
-    oris r3, r3, 0x5
-    mtspr 915, r3
-    li r3, 0x6
-    oris r3, r3, 0x6
-    mtspr 916, r3
-    li r3, 0x7
-    oris r3, r3, 0x7
-    mtspr 917, r3
-    li r27, 0x0
-    li r30, 0xa
-    lis r4, 0x1062
-    mullw r31, r27, r30
-    li r26, 0x1
-    addi r28, r4, 0x4dd3
-    lis r25, lbl_8050D938@ha
-    lis r29, 0x8000
-    b L_80373534
-L_803734A0:
-    addi r24, r25, lbl_8050D938@l
-    li r22, 0x0
-    mr r23, r24
-L_803734AC:
-    lwz r0, 0x0(r24)
-    cmpwi r0, 0x1
-    beq L_803734C4
-    cmpwi r0, 0x2
-    beq L_803734E4
-    b L_80373500
-L_803734C4:
-    addi r3, r23, 0xc
-    bl fn_8035F774
-    cmpwi r3, 0x0
-    beq L_80373500
-    lwz r4, 0xc(r24)
-    stw r26, 0x90(r4)
-    stw r27, 0x0(r24)
-    b L_80373500
-L_803734E4:
-    addi r3, r23, 0x4
-    bl fn_80375028
-    cmpwi r3, 0x0
-    beq L_80373500
-    lwz r4, 0x4(r24)
-    stw r26, 0xe4(r4)
-    stw r27, 0x0(r24)
-L_80373500:
-    addi r22, r22, 0x1
-    addi r23, r23, 0x14
-    cmpwi r22, 0x200
-    addi r24, r24, 0x14
-    blt L_803734AC
-    lwz r0, 0xf8(r29)
-    srwi r0, r0, 2
-    mulhwu r0, r28, r0
-    srwi r4, r0, 6
-    mulhwu r0, r4, r30
-    mulli r4, r4, 0xa
-    add r3, r0, r31
-    bl fn_80354900
-L_80373534:
-    lwz r0, lbl_80570A50(r0)
-    cmpwi r0, 0x0
-    bne L_803734A0
-    lmw r22, 0x8(r1)
-    li r3, 0x0
-    lwz r0, 0x34(r1)
-    mtlr r0
-    addi r1, r1, 0x30
-    blr
+#pragma push
+#pragma dont_inline off
+/* the entry addresses go through a cast view of the table: the compiler then keeps a second induction pointer for them */
+void *fn_8037343C(void *arg) {
+    s32 i;
+
+    OSInitFastCast();
+    while (lbl_80570A50 != 0) {
+        for (i = 0; i < 0x200; i++) {
+            switch (lbl_8050D938[i].active) {
+            case 1:
+                if (fn_8035F774(&((PendingEntry *)lbl_8050D938)[i].a) != 0) {
+                    M2C_FIELD(lbl_8050D938[i].a, s32 *, 0x90) = 1;
+                    lbl_8050D938[i].active = 0;
+                }
+                break;
+            case 2:
+                if (fn_80375028(&((PendingEntry *)lbl_8050D938)[i].c) != 0) {
+                    M2C_FIELD(lbl_8050D938[i].c, s32 *, 0xE4) = 1;
+                    lbl_8050D938[i].active = 0;
+                }
+                break;
+            }
+        }
+        fn_80354900((s64)10 * ((*(u32 *)0x800000F8 / 4) / 1000));
+    }
+    return 0;
 }
+#pragma pop
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus off

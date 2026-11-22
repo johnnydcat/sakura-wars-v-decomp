@@ -5290,7 +5290,13 @@ auto_data/sdata2_80575C80.c:
 	.sdata2     start:0x80575C80 end:0x80575C88
 
 auto/text_803B0BC0.c:
-	.text       start:0x803B0BC0 end:0x803B3068
+	.text       start:0x803B0BC0 end:0x803B0DFC
+
+auto/text_803B0DFC.c:
+	.text       start:0x803B0DFC end:0x803B1DF0
+
+auto/text_803B1DF0.c:
+	.text       start:0x803B1DF0 end:0x803B3068
 	.sdata2     start:0x80575C88 end:0x80575C90
 
 RVL_SDK/os/__ppc_eabi_init.c:

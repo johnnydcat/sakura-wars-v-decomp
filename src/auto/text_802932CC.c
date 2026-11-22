@@ -213,105 +213,68 @@ extern const f32 lbl_80574F8C;
 extern const f32 lbl_80574F90;
 extern const f32 lbl_80574F94;
 extern const f32 lbl_80574F98;
-asm f32 fn_80293440(f32 x) {
-    nofralloc
-    lfs f0, lbl_80574F84(r0)
-    stwu r1, -0x20(r1)
-    fcmpo cr0, f1, f0
-    cror eq, gt, eq
-    bne L_802934FC
-    lfs f0, lbl_80574F88(r0)
-    fcmpo cr0, f1, f0
-    ble L_802934B4
-    fdivs f1, f0, f1
-    lfs f0, lbl_80574F8C(r0)
-    addi r3, r1, 0x1c
-    fmuls f1, f1, f0
-    psq_st f1, 0x0(r3), 1, 3
-    addi r3, r1, 0xe
-    lhz r0, 0x1c(r1)
-    sth r0, 0xe(r1)
-    psq_l f2, 0x0(r3), 1, 3
-    lis r4, lbl_804157C8@ha
-    slwi r0, r0, 3
-    lfs f0, lbl_80574F90(r0)
-    addi r4, r4, lbl_804157C8@l
-    fsubs f3, f1, f2
-    add r3, r4, r0
-    lfsx f1, r4, r0
-    lfs f2, 0x4(r3)
-    fmuls f2, f3, f2
-    fadds f1, f1, f2
-    fsubs f1, f0, f1
-    b L_802935A8
-L_802934B4:
-    lfs f0, lbl_80574F8C(r0)
-    addi r3, r1, 0x18
-    fmuls f0, f1, f0
-    psq_st f0, 0x0(r3), 1, 3
-    addi r3, r1, 0xc
-    lhz r0, 0x18(r1)
-    sth r0, 0xc(r1)
-    psq_l f1, 0x0(r3), 1, 3
-    lis r4, lbl_804157C8@ha
-    slwi r0, r0, 3
-    addi r4, r4, lbl_804157C8@l
-    fsubs f2, f0, f1
-    add r3, r4, r0
-    lfsx f0, r4, r0
-    lfs f1, 0x4(r3)
-    fmuls f1, f2, f1
-    fadds f1, f0, f1
-    b L_802935A8
-L_802934FC:
-    lfs f0, lbl_80574F94(r0)
-    fcmpo cr0, f1, f0
-    bge L_8029355C
-    fdivs f1, f0, f1
-    lfs f0, lbl_80574F8C(r0)
-    addi r3, r1, 0x14
-    fmuls f1, f1, f0
-    psq_st f1, 0x0(r3), 1, 3
-    addi r3, r1, 0xa
-    lhz r0, 0x14(r1)
-    sth r0, 0xa(r1)
-    psq_l f2, 0x0(r3), 1, 3
-    lis r4, lbl_804157C8@ha
-    slwi r0, r0, 3
-    lfs f0, lbl_80574F98(r0)
-    addi r4, r4, lbl_804157C8@l
-    fsubs f3, f1, f2
-    add r3, r4, r0
-    lfsx f1, r4, r0
-    lfs f2, 0x4(r3)
-    fmuls f2, f3, f2
-    fadds f1, f1, f2
-    fadds f1, f0, f1
-    b L_802935A8
-L_8029355C:
-    fneg f1, f1
-    lfs f0, lbl_80574F8C(r0)
-    addi r3, r1, 0x10
-    fmuls f1, f1, f0
-    psq_st f1, 0x0(r3), 1, 3
-    addi r3, r1, 0x8
-    lhz r0, 0x10(r1)
-    sth r0, 0x8(r1)
-    psq_l f0, 0x0(r3), 1, 3
-    lis r4, lbl_804157C8@ha
-    slwi r0, r0, 3
-    addi r4, r4, lbl_804157C8@l
-    fsubs f2, f1, f0
-    add r3, r4, r0
-    lfsx f0, r4, r0
-    lfs f1, 0x4(r3)
-    fmuls f1, f2, f1
-    fadds f0, f0, f1
-    fneg f1, f0
-L_802935A8:
-    addi r1, r1, 0x20
-    blr
+/* The SDK's fast float/u16 casts through the paired-single quantiser (GQR3), as in the SS decomp's OSFastCast.h (CC0):
+   psq_st/psq_l have no C form, the SDK writes them as inline asm. nw4r::math's F32ToU16/U16ToF32 use them. */
+#pragma push
+#pragma dont_inline off
+static inline u16 __OSf32tou16(register f32 arg) {
+    f32 a;
+    register f32 *ptr = &a;
+    u16 r;
+
+    asm {
+        psq_st arg, 0(ptr), 1, 3
+    }
+
+    r = *(u16 *)ptr;
+    return r;
 }
+static inline void OSf32tou16(f32 *in, volatile u16 *out) {
+    *out = __OSf32tou16(*in);
+}
+static inline f32 __OSu16tof32(register u16 *arg) {
+    register f32 ret;
+
+    asm {
+        psq_l ret, 0(arg), 1, 3
+    }
+
+    return ret;
+}
+static inline void OSu16tof32(u16 *in, volatile f32 *out) {
+    *out = __OSu16tof32(in);
+}
+#pragma pop
+
+/* nw4r::math::AtanFIdx with its inline AtanFIdx_ (math_triangular.cpp) */
+typedef struct { f32 atan_val, atan_delta; } ArcTanSample802932CC;
+#pragma push
+#pragma dont_inline off
+static inline f32 AtanFIdx_802932CC(f32 x) {
+    u16 idx;
+    f32 fi;
+
+    x *= lbl_80574F8C;
+    OSf32tou16(&x, &idx);
+    OSu16tof32(&idx, &fi);
+    return ((ArcTanSample802932CC *)lbl_804157C8)[idx].atan_val + (x - fi) * ((ArcTanSample802932CC *)lbl_804157C8)[idx].atan_delta;
+}
+f32 fn_80293440(f32 x) {
+    if (x >= lbl_80574F84) {
+        if (x > lbl_80574F88) {
+            return lbl_80574F90 - AtanFIdx_802932CC(lbl_80574F88 / x);
+        } else {
+            return AtanFIdx_802932CC(x);
+        }
+    } else {
+        if (x < lbl_80574F94) {
+            return AtanFIdx_802932CC(lbl_80574F94 / x) + lbl_80574F98;
+        } else {
+            return -AtanFIdx_802932CC(-x);
+        }
+    }
+}
+#pragma pop
 #pragma fp_contract reset
 
 extern u8 lbl_80574FA8[8];
