@@ -23,13 +23,13 @@ typedef struct CriSub80272890 { u8 pad0[0x14]; s32 check; s32 value; } CriSub802
 #pragma push
 #pragma sdata_threshold 0
 #pragma sbss_threshold 0
-static u32 s_savedInfo[9];
-static u8 s_saved28[8];
-static u8 s_saved30[0x40];
-static s32 s_saved70[1];
-static s32 s_saved74;
-static s32 s_saved78;
-static s32 s_saved7C;
+
+
+
+
+
+
+
 #pragma pop
 typedef struct Cb80249188 { void (*fn)(s32); s32 arg; } Cb80249188;
 
@@ -156,11 +156,11 @@ typedef union CriDoubleWords { f64 value; u32 words[2]; } CriDoubleWords;
 #pragma push
 #pragma pool_data on
 #pragma force_active on
-u8 lbl_80471E28[0x28];
-static u8 table802580C8B[0x50];
-static u8 table802580C8C[0x28];
-static u8 table802580C8D[0x28];
-static u8 table802580C8E[0x28];
+extern u8 lbl_80471E28[0x28];
+
+
+
+
 #pragma pop
 
 
@@ -1029,7 +1029,7 @@ typedef struct { u8 padC[0xC]; void *unkC; u8 pad10[0x18]; } Unk802580C8E;
 typedef struct { Unk802580C8A a; Unk802580C8B b; Unk802580C8C c; Unk802580C8D d; Unk802580C8E e; } Unk802580C8;
 typedef struct { u8 pad4[4]; void *unk4, *unk8, *unkC, *unk10; u8 pad14[0x14]; } Unk802580C8Entry;
 typedef struct { u32 a[2][5]; u32 b[2][2][5]; u32 c[2][5]; u32 d[2][5]; u32 e[2][5]; } Unk80471E28;
-static void ReleaseSlot_8026FE60(s32 type, void **slot) {
+static inline void ReleaseSlot_8026FE60(s32 type, void **slot) {
 void *obj;
 if(type==5) {
 obj=*slot;
@@ -1188,7 +1188,7 @@ typedef struct HookCallback {
 static inline void HookCallback_Invoke(HookCallback *cb) {
     cb->fn(cb->arg);
 }
-static s32 HookCallback_GetArg(HookCallback *cb) {
+static inline s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
 #pragma cplusplus on
@@ -1219,11 +1219,11 @@ typedef struct HookState {
     /* 0x3F8 */ s32 unk3F8;
 } HookState;
 extern HookState lbl_80460E38;
-static s32 lbl_80460E48[0x46];
-static struct HookSlot s_slots[8][6];
-static HookCallback lbl_804611A0[8];
-static s32 s_running[8];
-static s32 s_counts[8];
+
+
+
+
+
 static inline void HookReportInvoke(void *report, void *message) {
     ((void (*)(s32, void *))M2C_FIELD(report, s32 *, 0))(M2C_FIELD(report, s32 *, 4), message);
 }
@@ -1314,7 +1314,7 @@ typedef struct SavedState {
     /* 0x78 */ s32 unk78;
     /* 0x7C */ u32 pad7C;
   } SavedState;
-  SavedState lbl_80489F58;
+  extern SavedState lbl_80489F58;
 
 typedef struct IsoDirEntry {
     /* 0x00 */ s32 unk0;
@@ -3143,7 +3143,7 @@ typedef struct UnkCallback {
     /* 0xC */ s32 unkC;
 } UnkCallback;
 
-UnkCallback lbl_8045AB88;
+extern UnkCallback lbl_8045AB88;
 
 #pragma push
 #pragma peephole off
@@ -4997,17 +4997,9 @@ void fn_8025D9C8(void);
 extern const u32 lbl_803D1550[8];
 extern const u32 lbl_803D1570[8];
 extern const u32 lbl_803D1590[8];
-static const u32 lbl_803D15B0[8] = {
-    0x020A0209, 0x03050403, 0x05020701, 0x06010F00,
-    0x0E000D00, 0x0C00011A, 0x01190118, 0x01170116,
-};
-static const u32 lbl_803D15D0[8] = {
-    0x0B000208, 0x03040A00, 0x04020207, 0x01150114,
-    0x09000113, 0x01120501, 0x03030800, 0x02060111,
-};
-static const u32 lbl_803D15F0[4] = {
-    0x01100205, 0x07000302, 0x0401010F, 0x010E0204,
-};
+
+
+
 #pragma pop
 
 #pragma use_lmw_stmw on
@@ -8528,17 +8520,48 @@ s32 fn_80292438(s8 *arg0, u8 *arg1);
 #pragma cplusplus off
 s32 fn_80292438(s8 *arg0, u8 *arg1);
 #pragma cplusplus reset
+/* Hand-unrolled copy of the optimizer's guarded 8x unroll: the eighth load must be a backend temp (b17x). */
+#pragma push
+#pragma opt_unroll_loops off
+#pragma ppc_unroll_speculative off
+#pragma ppc_unroll_factor_limit 1
+#pragma ppc_unroll_instructions_limit 1
+#pragma opt_propagation off
+
 s32 fn_80292438(s8 *arg0, u8 *arg1) {
  u32 strlen(s8 *); s32 fn_80291C34(u8 *,s32,u16 *,u16 *,u16 *);
  u16 c,b,a;
- s32 hash=0; s32 n=strlen(arg0); s32 j,i,k; s8 ch; u32 v; u8 hi,lo,mid;
- for(i=0;i<n;i++) { ch=arg0[i]; hash=ch*(hash+ch); for(j=i+1;j<n;j++) { ch=arg0[j]; hash+=ch; } }
+ s32 a1,a3,s2; u32 a2; s32 m,f1,f2,f3,f4,t,sn,d; u8 *p; s8 r,c6,c5,c4,c3,c2,c1,c0; s32 hash; s32 n; s32 j,i,k; s8 ch; u32 v; u8 hi,lo,mid;
+ hash=0; n=strlen(arg0); sn=n&0x80000000;
+ for(i=0;i<n;i++) {
+  ch=arg0[i]; hash=ch*(hash+ch);
+  j=i+1;
+  if (j<n) {
+   d=n-j; m=n-8;
+   if (d>8) {
+    f1=0; f2=0; f3=0; f4=0;
+    if (j<=n) { if (n<=0x7FFFFFFE) f4=1; }
+    if (f4) { a1=i+1; if (a1<=0x7FFFFFFE) f3=1; }
+    if (f3) { a2=i+1; if (a2!=0x80000000) f2=1; }
+    if (f2) { t=1; if (sn==(s32)(-(i+1)&0x80000000)) { if (sn!=(s32)(d&0x80000000)) t=0; } if (t) f1=1; }
+
+    if (f1) {
+     for(;j<m;j+=8) {
+      c0=arg0[j]; hash+=c0; c1=arg0[j+1]; hash+=c1; c2=arg0[j+2]; hash+=c2; c3=arg0[j+3]; hash+=c3;
+      c4=arg0[j+4]; hash+=c4; c5=arg0[j+5]; hash+=c5; c6=arg0[j+6]; hash+=c6; hash+=arg0[j+7];
+     }
+    }
+   }
+   for(;j<n;j++) { r=arg0[j]; hash+=r; }
+  }
+ }
  hash=hash+(hash<<20);
  lo=(u32)hash>>8;mid=(u32)hash>>16;hi=(u32)hash>>24;
  arg1[1]=hash; arg1[0]=hi; arg1[2]=mid; arg1[3]=lo; arg1[4]=lo; arg1[5]=mid; arg1[6]=hash; arg1[7]=hi;
- for(arg0=0;(s32)arg0<8;arg0+=2) { fn_80291C34(arg1+(s32)arg0,2,&a,&b,&c); v=a; arg1[(s32)arg0+1]=v; arg1[(s32)arg0]=(s32)v>>8; }
+ for(arg0=0;(s32)arg0<8;arg0+=2) { p=arg1+(s32)arg0; fn_80291C34(p,2,&a,&b,&c); v=a; p[1]=v; p[0]=(s32)v>>8; }
  return 0;
 }
+#pragma pop
 #pragma opt_lifetimes reset
 #pragma opt_lifetimes reset
 #pragma use_lmw_stmw on

@@ -212,6 +212,7 @@ auto/text_80041AA0.c:
 
 auto/text_80041D64.c:
 	.text       start:0x80041D64 end:0x80042AF4
+	.sdata2     start:0x80571300 end:0x80571310
 
 auto/text_80042AF4.c:
 	.text       start:0x80042AF4 end:0x80043004
