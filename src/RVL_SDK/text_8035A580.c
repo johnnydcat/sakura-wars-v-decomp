@@ -17,12 +17,6 @@ M2C_UNK OSRestoreInterrupts(s32 arg0);
 volatile u32 __IPCRegs[8] : 0xCD000000;
 volatile u32 __SIRegs[64] : 0xCD006400;
 
-#pragma cplusplus on
-
-extern "C" s32 Si_80435820[];
-extern "C" const char *__SIVersion;
-#pragma cplusplus reset
-
 typedef struct AxVoice {
     struct AxVoice *next;
     struct AxVoice *prev;

@@ -8,15 +8,8 @@ extern M2C_UNK Control_804EF140[100];
 typedef struct GXColor { u8 r, g, b, a; } GXColor;
 #endif
 
-
 volatile u32 __IPCRegs[8] : 0xCD000000;
 volatile u32 __SIRegs[64] : 0xCD006400;
-
-#pragma cplusplus on
-
-extern "C" s32 Si_80435820[];
-extern "C" const char *__SIVersion;
-#pragma cplusplus reset
 
 /* quat.c PSQUATNormalize: C with a paired-single asm block, as in the Wii Sports / Mario Kart Wii decomps
    (doldecomp/ogws MTX/quat.c, doldecomp/mkw rvlQuat.c, CC0) */

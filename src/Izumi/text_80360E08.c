@@ -3,12 +3,6 @@
 
 volatile u32 __IPCRegs[8] : 0xCD000000;
 
-#pragma cplusplus on
-
-extern "C" s32 Si_80435820[];
-extern "C" const char *__SIVersion;
-#pragma cplusplus reset
-
 void fn_80360E08(void) {
     M2C_UNK fn_8039F204();
     fn_8039F204();

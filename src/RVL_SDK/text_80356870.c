@@ -31,12 +31,6 @@ static inline s32 PlayTimeQuery(void *ticket, s32 *type, s32 *remain) {
 volatile u32 __IPCRegs[8] : 0xCD000000;
 volatile u32 __SIRegs[64] : 0xCD006400;
 
-#pragma cplusplus on
-
-extern "C" s32 Si_80435820[];
-extern "C" const char *__SIVersion;
-#pragma cplusplus reset
-
 s32 NANDPrivateCreate(void *arg0, s32 arg1, s32 arg2);
 
 s32 NANDWrite(s32 *arg0, s32 arg1, s32 arg2);

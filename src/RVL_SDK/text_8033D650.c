@@ -298,12 +298,7 @@ M2C_UNK OSRestoreInterrupts(s32 arg0);
 volatile u32 __IPCRegs[8] : 0xCD000000;
 volatile u32 __SIRegs[64] : 0xCD006400;
 
-#pragma cplusplus on
-extern "C" void OSRegisterVersion(const char *id);
-
-extern "C" s32 Si_80435820[];
-extern "C" const char *__SIVersion;
-#pragma cplusplus reset
+void OSRegisterVersion(const char *id);
 
 void fn_8033D650(s8 arg0, s8 arg1) {
     extern s32 lbl_8056F864;

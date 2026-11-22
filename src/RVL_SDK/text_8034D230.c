@@ -42,13 +42,7 @@ s32 OSDisableInterrupts(void);
 volatile u32 __IPCRegs[8] : 0xCD000000;
 volatile u32 __SIRegs[64] : 0xCD006400;
 
-#pragma cplusplus on
-
-extern "C" M2C_UNK __OSUnmaskInterrupts(s32);
-
-extern "C" s32 Si_80435820[];
-extern "C" const char *__SIVersion;
-#pragma cplusplus reset
+M2C_UNK __OSUnmaskInterrupts(s32);
 
 void IPCReInit(void);
 

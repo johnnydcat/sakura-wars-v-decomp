@@ -93,7 +93,6 @@ s32 lbl_80471D88 = 0;
 s32 lbl_80471D8C = 0;
 void *lbl_80471D90[2] = {0};
 
-
 s32 fn_8027E748(s32, s32);
 
 s32 fn_80251E60(s32);
@@ -110,7 +109,6 @@ M2C_FIELD(*(void **)obj,void (**)(void *),0xC)(obj);
 }
 }
 
-
 extern s32 lbl_8046E734;
 
 typedef struct HookCallback {
@@ -125,7 +123,6 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
 s32 fn_80230D1C(void *arg0);
 
 void fn_802316D0(void *arg0,s32 arg1);
-
 
 s32 fn_80240A94(void *arg0);
 
@@ -660,9 +657,7 @@ s32 fn_80254A50(void *arg0_);
 
 void fn_80254C5C(s32 *arg0);
 
-#pragma cplusplus on
-extern "C" {
-static inline s32 criProcess8026E334(const void *arg0, s32 &ofs) {
+static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
     s32 fn_8027E748(s32, s32);
     s32 fn_80270350(s32, s32, s32);
     s32 fn_802704A8(s32, s32, s32);
@@ -689,7 +684,7 @@ static inline s32 criProcess8026E334(const void *arg0, s32 &ofs) {
     S_criProcess8026E334_vt *vt;
     struct { s32 value; } result;
     vt = ((S_criProcess8026E334_80253930 *)arg0)->f20AC;
-    ofs = 0;
+    *ofs = 0;
     r = fn_80270350((s32)arg0, ((S_criProcess8026E334_80253930 *)arg0)->f20B4, (s32)pos);
     a = pos[0];
     b = pos[1];
@@ -697,7 +692,7 @@ static inline s32 criProcess8026E334(const void *arg0, s32 &ofs) {
         result.value = r;
         return result.value;
     }
-    ofs = b;
+    *ofs = b;
     M2C_FIELD(vt, void (**)(void *, s32, s32, s32 *), 0x3C)((void *)arg0, a, b, &len);
     r = fn_802704A8((s32)arg0, ((S_criProcess8026E334_80253930 *)arg0)->f20B4, len);
     result.value = 0;
@@ -719,9 +714,7 @@ static inline s32 criProcess8026E334(const void *arg0, s32 &ofs) {
     }
     return result.value;
 }
-}
 
-extern "C" {
 static inline s32 criIsReady8026E334(void *arg0) {
     s32 fn_80230D1C(void *);
     return fn_80230D1C(arg0) == 3;
@@ -769,7 +762,7 @@ nfo;
         result.value = 0;
         return result.value;
     }
-    result.value = criProcess8026E334(arg0, ofs);
+    result.value = criProcess8026E334(arg0, &ofs);
 mid:
     next = M2C_FIELD(arg0, s32 *, 0x20B8);
     cur = ((S_criProcess8026E334_80253930 *)arg0)->f20B4;
@@ -790,10 +783,7 @@ mid:
     }
     return result.value;
 }
-}
 
-extern "C" s32 fn_8026E334(const void *input);
-#pragma cplusplus reset
 
 void fn_8026ED68(void *arg0);
 

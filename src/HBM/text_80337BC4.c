@@ -179,12 +179,6 @@ typedef struct AlarmTable {
     s32 unk4C8;
 } AlarmTable;
 
-#pragma cplusplus on
-
-extern "C" s32 Si_80435820[];
-extern "C" const char *__SIVersion;
-#pragma cplusplus reset
-
 typedef struct SeqParams {
     u8 pad00[0x68];
     s32 unk68;

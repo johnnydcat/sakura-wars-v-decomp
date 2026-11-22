@@ -196,12 +196,7 @@ static inline BOOL IsSjisTrailByte(u32 c) {
     return c >= 0x40 && (c <= 0xFC && c != 0x7F);
 }
 
-#pragma cplusplus on
-extern "C" void OSRegisterVersion(const char *id);
-
-extern "C" s32 Si_80435820[];
-extern "C" const char *__SIVersion;
-#pragma cplusplus reset
+void OSRegisterVersion(const char *id);
 
 void fn_80338820(void *arg0, s32 arg1);
 void fn_80338860(void *arg0, s32 arg1);

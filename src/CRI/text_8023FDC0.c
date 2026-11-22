@@ -101,10 +101,9 @@ void fn_802316D0(void *arg0,s32 arg1);
 
 void fn_8023FBE8(const char *fmt, ...);
 
-#pragma cplusplus on
-struct W8023FDC0 { s32 v; };
-static inline W8023FDC0 One8023FDC0() { W8023FDC0 w; w.v = 1; return w; }
-extern "C" void fn_8023FDC0(void *arg) {
+typedef struct W8023FDC0 { s32 v; } W8023FDC0;
+static inline W8023FDC0 One8023FDC0(void) { W8023FDC0 w; w.v = 1; return w; }
+void fn_8023FDC0(void *arg) {
     extern u8 lbl_803CD5B0[88];
     u32 strlen(s8 *);
     u8 *arg0 = (u8 *)arg;
@@ -140,7 +139,6 @@ extern "C" void fn_8023FDC0(void *arg) {
         M2C_FIELD(e, u32 *, 0x50) = 1;
     }
 }
-#pragma cplusplus reset
 s32 fn_802404C0(s32,s32,s32,s32,s32);
 Ret80240B80 fn_80240B80();
 typedef struct CriEnt8023FF6C { u8 pad[0x3c]; s32 a; s32 x40; s32 b; s32 c; s32 d; } CriEnt8023FF6C;
@@ -200,9 +198,7 @@ if (M2C_FIELD(arg0 + (((S80240038 *)arg0)->f20 << 5),s32*,0x50) == 0) fn_8023FDC
 
 /* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
 
-#pragma cplusplus on
-extern "C" {
-static inline s32 criProcess8026E334(const void *arg0, s32 &ofs) {
+static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
     s32 fn_8027E748(s32, s32);
     s32 fn_80270350(s32, s32, s32);
     s32 fn_802704A8(s32, s32, s32);
@@ -229,7 +225,7 @@ static inline s32 criProcess8026E334(const void *arg0, s32 &ofs) {
     void *vt;
     struct { s32 value; } result;
     vt = ((S_criProcess8026E334_8023FDC0 *)arg0)->f20AC;
-    ofs = 0;
+    *ofs = 0;
     r = fn_80270350((s32)arg0, ((S_criProcess8026E334_8023FDC0 *)arg0)->f20B4, (s32)pos);
     a = pos[0];
     b = pos[1];
@@ -237,7 +233,7 @@ static inline s32 criProcess8026E334(const void *arg0, s32 &ofs) {
         result.value = r;
         return result.value;
     }
-    ofs = b;
+    *ofs = b;
     M2C_FIELD(vt, void (**)(void *, s32, s32, s32 *), 0x3C)((void *)arg0, a, b, &len);
     r = fn_802704A8((s32)arg0, ((S_criProcess8026E334_8023FDC0 *)arg0)->f20B4, len);
     result.value = 0;
@@ -259,9 +255,7 @@ static inline s32 criProcess8026E334(const void *arg0, s32 &ofs) {
     }
     return result.value;
 }
-}
 
-extern "C" {
 static inline s32 criIsReady8026E334(void *arg0) {
     s32 fn_80230D1C(void *);
     return fn_80230D1C(arg0) == 3;
@@ -309,7 +303,7 @@ static inline s32 criUpdate8026E334(const void *input) {
         result.value = 0;
         return result.value;
     }
-    result.value = criProcess8026E334(arg0, ofs);
+    result.value = criProcess8026E334(arg0, &ofs);
 mid:
     next = ((S8026EC24 *)arg0)->f20B8;
     cur = ((S8026EC24 *)arg0)->f20B4;
@@ -330,9 +324,6 @@ mid:
     }
     return result.value;
 }
-}
-
-extern "C" s32 fn_8026E334(const void *input);
 
 void fn_8026ED68(void *arg0);
 

@@ -70,12 +70,6 @@ u8 lbl_80426AA8[0x80] = {2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
 
 volatile u32 __IPCRegs[8] : 0xCD000000;
 
-#pragma cplusplus on
-
-extern "C" s32 Si_80435820[];
-extern "C" const char *__SIVersion;
-#pragma cplusplus reset
-
 typedef struct ModNode {
     struct ModNode *next;
     s32 unk4;

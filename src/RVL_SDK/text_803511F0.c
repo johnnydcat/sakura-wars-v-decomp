@@ -14,15 +14,9 @@ M2C_UNK OSRestoreInterrupts(s32 arg0);
 volatile u32 __IPCRegs[8] : 0xCD000000;
 volatile u32 __SIRegs[64] : 0xCD006400;
 
-#pragma cplusplus on
+s32 __OSSetInterruptHandler(s32, s32);
 
-extern "C" s32 __OSSetInterruptHandler(s32, s32);
-
-extern "C" M2C_UNK __OSUnmaskInterrupts(s32);
-
-extern "C" s32 Si_80435820[];
-extern "C" const char *__SIVersion;
-#pragma cplusplus reset
+M2C_UNK __OSUnmaskInterrupts(s32);
 
 void __OSUnhandledException(s16, void *, u32, u32);
 
