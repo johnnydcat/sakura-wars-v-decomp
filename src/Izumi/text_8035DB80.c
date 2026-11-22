@@ -384,7 +384,7 @@ fn_8039B8B4(-0x506,0);
 flags=M2C_FIELD(arg0,u32 *,0x10);
 if(flags&0x30000023){
 f32 z,y,x,w;
-volatile f32 v[4];
+volatile f32 v[4]; /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
 w=M2C_FIELD(arg0,f32 *,12);x=M2C_FIELD(arg0,f32 *,0);y=M2C_FIELD(arg0,f32 *,4);z=M2C_FIELD(arg0,f32 *,8);
 v[3]=w;v[0]=x;v[1]=y;v[2]=z;
 if(flags&1){fn_8039B8B4(-1,0x100);fn_8039BFD8((f32 *)v);}

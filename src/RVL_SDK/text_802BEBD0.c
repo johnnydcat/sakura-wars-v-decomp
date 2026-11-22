@@ -7,7 +7,7 @@ u8 lbl_804A6B78[0x18] = {0};
 u8 lbl_804A6B90[0x18] = {0};
 u8 lbl_804A6BA8[0xE0] = {0};
 u8 lbl_804A6C88[0x18] = {0};
-s32 lbl_80570310 = 0;
+volatile s32 lbl_80570310 = 0;
 s32 lbl_80570314 = 0;
 s32 lbl_80570318 = 0;
 f64 lbl_80570320 = 0;
@@ -95,7 +95,7 @@ s32 fn_802BECB0(void) {
     buf[24] = ((volatile u8 *)lbl_804A6B90)[0];
     buf[25] = ((volatile u8 *)lbl_804A6B90)[1];
     buf[26] = ((volatile u8 *)lbl_804A6B90)[2];
-    buf[27] = ((volatile u8 *)lbl_804A6B90)[3];
+    buf[27] = lbl_804A6B90[3];
     n=28;
     if (lbl_80570314 == 0) {
         fn_802BEBD0();
@@ -111,15 +111,15 @@ s32 fn_802BECB0(void) {
 #pragma function_align 4
 
 void fn_802BEE30(s32 arg0, s32 arg1) {
- extern u8 lbl_8057032C;extern s32 lbl_80570310;
+ extern u8 lbl_8057032C;extern volatile s32 lbl_80570310;
  u16 table0[3]={0,12500,25000},table1[3]={0,17000,34000},x[3],y[3];
  volatile u8 *info;u16 *v;f64 *out;
  u16 *px,*py;f64 *m,*b;
  s32 i,j;
  if(arg1==0) {
   lbl_804A6B90[0]=lbl_8057032C;
-  {u32 crc=fn_802BECB0();info=(volatile u8*)lbl_804A6B90;
-  if(M2C_FIELD(info,volatile u32*,4)==crc) {
+  {u32 crc=fn_802BECB0();info=lbl_804A6B90;
+  if(M2C_FIELD(info,u32*,4)==crc) {
    v=(u16*)lbl_804A6B78;out=(f64*)lbl_804A6BA8;
    for(i=0;i<4;i++,v+=3,out+=7) {
     u16 first=v[0];
@@ -269,7 +269,7 @@ s32 fn_802BF3F0(void) {
     void fn_802BF300();
     void fn_802BF200(s32, s32);
     s32 fn_802C6B60(s32, void *, s32, s32, void (*)(s32, s32));
-    extern s32 lbl_80570310;
+    extern volatile s32 lbl_80570310;
     extern u8 lbl_804A6C88[];
 
     lbl_80570310 = 0;
@@ -279,12 +279,12 @@ s32 fn_802BF3F0(void) {
 }
 
 s32 fn_802BF460(void) {
-    extern s32 lbl_80570310;
+    extern volatile s32 lbl_80570310;
     return lbl_80570310;
 }
 
 s32 fn_802BF470(f64 *arg0, u32 arg1) {
-    extern s32 lbl_80570310;
+    extern volatile s32 lbl_80570310;
     extern u8 lbl_804A6BA8[];
 
     if (lbl_80570310 == 0) {
@@ -301,7 +301,7 @@ s32 fn_802BF470(f64 *arg0, u32 arg1) {
 }
 
 u32 fn_802BF4D0(void *arg0, f64 *arg1, u32 arg2) {
-extern s32 lbl_80570310;
+extern volatile s32 lbl_80570310;
 extern s32 lbl_80570328;
 extern u8 lbl_804A6B78[];
 extern u8 lbl_804A6BA8[];
@@ -341,13 +341,13 @@ s32 fn_802BF600(u8 arg0) {
 }
 
 static inline s32 CalcAdjusted(u8 *p, f64 x, f64 *value) {
-    extern s32 lbl_80570310;
+    extern volatile s32 lbl_80570310;
     extern u8 lbl_804A6B90[];
     s8 c;
     f64 scale;
 
     *value = 0.0;
-    if (*(volatile s32 *)&lbl_80570310 == 0) {
+    if (lbl_80570310 == 0) {
         return -2;
     }
     if (p == NULL) {
@@ -362,7 +362,7 @@ static inline s32 CalcAdjusted(u8 *p, f64 x, f64 *value) {
 }
 
 s32 fn_802BF670(f64 *out, u8 *p, f64 x) {
-    extern s32 lbl_80570310;
+    extern volatile s32 lbl_80570310;
     extern f64 lbl_80570320;
     s32 result;
     f64 value;

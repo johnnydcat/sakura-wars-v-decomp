@@ -168,7 +168,7 @@ void fn_8039BB6C(s32 arg0) {
 }
 
 static inline u8 *LightSlot8039BBA8(u8 *base, s32 n) { return base + (n << 5) + 0x98; }
-#pragma opt_propagation off
+#pragma opt_propagation off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
 Ret8039BBA8 fn_8039BBA8(void *arg0) {
     M2C_UNK fn_8039B2D0(M2C_UNK);

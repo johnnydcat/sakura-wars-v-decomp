@@ -226,7 +226,7 @@ static inline u16 HbmDbToVolume(s32 db) {
 }
 
 #pragma push
-#pragma opt_propagation off
+#pragma opt_propagation off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 void fn_80337BD0(void *arg0) {
     extern s32 lbl_804E7498[];
     s32 i;
@@ -823,7 +823,7 @@ void fn_803399E0(void *arg0) {
 
 #pragma push
 #pragma dont_inline on
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 #pragma opt_propagation off
 void fn_80339AC0(S803398D0 *arg0, u8 arg1, u8 arg2, u8 arg3) {
     void fn_8033AB50(void *);
@@ -957,7 +957,7 @@ void fn_80339E10(void *arg0) {
 
 #pragma push
 #pragma fp_contract off
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 void fn_80339E80(void *arg0) {
 const u8 *constants=lbl_803D8538;
 void *params=((S80339E80 *)arg0)->f14;

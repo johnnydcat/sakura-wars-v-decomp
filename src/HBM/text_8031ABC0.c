@@ -264,7 +264,7 @@ struct VHolder {
 s32 fn_802D3580(void);
 s32 ARCGetStartAddrInMem(void *arg0);
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 void *fn_8031ABC0(s32 arg0) {
 void fn_8033B3E0(void*,s32);

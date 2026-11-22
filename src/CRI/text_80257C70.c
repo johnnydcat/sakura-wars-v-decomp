@@ -89,7 +89,7 @@ return ret;
 
 void fn_80257DA4(s32 arg0, s32 arg1) {
  M2C_UNK fn_80257BE8(); s32 fn_8025A390(); s32 fn_80259608(s32); s32 fn_80259860(s32,s32,s32);
- register s32 handle = arg0; s32 code; s32 status;
+ s32 handle = arg0; s32 code; s32 status;
  if(fn_8025A390()){fn_80257BE8(0,0xFF03020A);return;}
  code=0xFF030305;
  do {status=fn_80259608(arg1); if(!status)break; if(status&0xCC){code=0;break;}}while(fn_80259860(arg1,1,4)==4);

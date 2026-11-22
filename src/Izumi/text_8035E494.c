@@ -242,7 +242,7 @@ void fn_8035E954(s32 arg0, void *arg1) {
     fn_8035ECF4(arg0, M2C_FIELD(arg1, f32 *, 0), M2C_FIELD(arg1, f32 *, 4), M2C_FIELD(arg1, f32 *, 8), 0, 1);
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 void fn_8035E96C(void *arg0,s32 *arg1) {
 M2C_UNK fn_80371EA0(void*,void*,void*);
@@ -373,7 +373,7 @@ s32 fn_8035EC28(Obj804389C0 *arg0, void *arg1) {
     return ret;
 }
 
-#pragma scheduling off
+#pragma scheduling off /* kept (removing it changes the object): instruction scheduling setting for this code; no C form reproduces it */
 M2C_UNK fn_8035ECF4(s32 arg0, f32 x, f32 y, f32 z, s32 arg1, s32 arg2);
 M2C_UNK fn_8035ECF4(s32 arg0, f32 x, f32 y, f32 z, s32 arg1, s32 arg2) {
 f32 vz,vy,vx;

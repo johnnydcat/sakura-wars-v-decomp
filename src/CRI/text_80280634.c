@@ -269,7 +269,7 @@ return result;
 }
 
 s32 fn_8028072C(void **arg0) {
-    register s32 var_r3;
+    s32 var_r3;
     s32 var_r31;
     void *temp_r4;
     void **var_r30;
@@ -394,7 +394,7 @@ s32 fn_80280BE8(s32 arg0, s32 arg1) {
     s32 temp;
     s32 var_r30;
     void *var_r29;
-    register s32 var_r3;
+    s32 var_r3;
 
     var_r30 = 0;
     var_r29 = (void *)(arg0 + 0x1FD8);

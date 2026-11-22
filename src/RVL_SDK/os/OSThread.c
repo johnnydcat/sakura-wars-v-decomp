@@ -510,7 +510,7 @@ BOOL OSJoinThread(OSThread* thread, void** val) {
         }
     }
 
-    if (((volatile OSThread*)thread)->state == OS_THREAD_STATE_MORIBUND) {
+    if (((OSThread*)thread)->state == OS_THREAD_STATE_MORIBUND) {
         if (val) {
             *val = thread->value;
         }

@@ -50,7 +50,7 @@ void fn_802316D0(void *arg0,s32 arg1);
 
 #pragma use_lmw_stmw on
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 s32 fn_802371EC(s32 arg0, s32 arg1, s32 arg2, void *arg3, s16 arg4, s16 arg5, void *arg6, s16 arg7, s16 arg_sp8) {
     extern const s32 lbl_803CC5B8[];

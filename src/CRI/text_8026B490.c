@@ -36,7 +36,7 @@ f64 lbl_80473A58[2][8][8]; /* forward, inverse */
 const f64 lbl_803D1620[4] = { 0.3535533905932738, 0.5, 0.39269908169872414, 4503601774854144.0 };
 const f64 lbl_803D1640[1] = { 0.0 };
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 void fn_8026B490(void) {
 s32 fn_8026C168(void);

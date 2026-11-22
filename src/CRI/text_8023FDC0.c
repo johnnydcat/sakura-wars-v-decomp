@@ -53,9 +53,9 @@ typedef struct ReportHookBte {
     /* 0x04 */ s32 arg;
 } ReportHookBte;
 typedef struct HookState {
-    /* 0x00 */ volatile s32 unk0;
-    /* 0x04 */ volatile s32 depth;
-    /* 0x08 */ volatile s32 state;
+    /* 0x00 */ s32 unk0;
+    /* 0x04 */ s32 depth;
+    /* 0x08 */ s32 state;
     /* 0x0C */ s32 unkC;
     /* 0x10 */ HookCallback callbacks[2];
     /* 0x020 */ u8 message[0x100];
@@ -136,7 +136,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022FCC0(((S80240038 *)arg0)->f28, M2C_FIELD(arg0, s32 *, 0x14), M2C_FIELD(arg0, s32 *, 0x18));
         fn_8022F0B0(((S80240038 *)arg0)->f28, 0);
         fn_8022F154(((S80240038 *)arg0)->f28);
-        if (One8023FDC0().v) { M2C_FIELD(arg0, s8 *, 2) = 1; }
+        if (One8023FDC0().v) { M2C_FIELD(arg0, s8 *, 2) = 1; } /* guarded store (1-word struct constant, folded by the backend only): the plain store compiles differently; no natural form found */
         M2C_FIELD(e, u32 *, 0x50) = 1;
     }
 }

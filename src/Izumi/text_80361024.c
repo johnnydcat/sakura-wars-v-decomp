@@ -583,7 +583,7 @@ void fn_8036108C(s32 arg0, void *arg1) {
     }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 s32 fn_803610E8(void *arg0, s32 arg1) {
     M2C_UNK fn_80388968(s32);
@@ -985,7 +985,7 @@ s32 fn_80361B54(S80361B54 *arg0, s32 arg1) {
     return 1;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 s32 fn_80361BE4(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
 s32 fn_80362AA4(s32,s32,s32);
@@ -1018,7 +1018,7 @@ return 1;
 }
 #pragma global_optimizer reset
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 s32 fn_80361D00(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 s32 fn_80362AA4(s32,s32,s32);
@@ -1189,7 +1189,7 @@ return 1;
 }
 #pragma global_optimizer reset
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 s32 fn_803622B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 s32 fn_80362AA4(s32,s32,s32);
@@ -1405,7 +1405,7 @@ void fn_80362684(Obj80362 *arg0) {
 }
 
 #pragma push
-#pragma opt_propagation off
+#pragma opt_propagation off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 M2C_UNK fn_80362720(Obj80362 *arg0, s32 arg1);
 M2C_UNK fn_80362720(Obj80362 *arg0, s32 arg1) {
     s32 fn_8000D760(s32);
@@ -1581,7 +1581,7 @@ s32 fn_803629D8(void *arg0) {
     return 1;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 s32 fn_80362AA4(s32 arg,s32 arg1,s32 arg2);
 typedef struct { u32 v; } W1_2AA4;
 static inline W1_2AA4 Mask2AA4(void) { W1_2AA4 w; w.v = 0xFFFF; return w; }

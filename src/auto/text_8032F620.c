@@ -266,7 +266,7 @@ extern "C" void fn_8032FA10(S8032FA10 *arg0) {
     lbl_804E73E8.a = 0xFF;
     lbl_804E73E8.b = 0;
     if (arg0->f0 != 0 || arg0->f4 != 0xFFFFFFFF) {
-        sp20 = ((volatile S8032FA10 *)arg0)->f0;
+        sp20 = ((S8032FA10 *)arg0)->f0;
         sp1C = ((s32)arg0->f4);
         fn_80330D20(&sp20, &sp1C);
         return;

@@ -110,9 +110,9 @@ typedef struct ReportHookBte {
     /* 0x04 */ s32 arg;
 } ReportHookBte;
 typedef struct HookState {
-    /* 0x00 */ volatile s32 unk0;
-    /* 0x04 */ volatile s32 depth;
-    /* 0x08 */ volatile s32 state;
+    /* 0x00 */ s32 unk0;
+    /* 0x04 */ s32 depth;
+    /* 0x08 */ s32 state;
     /* 0x0C */ s32 unkC;
     /* 0x10 */ HookCallback callbacks[2];
     /* 0x020 */ u8 message[0x100];
@@ -366,7 +366,7 @@ void fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
 }
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
 void fn_80245634(s32 arg0, void (*arg1)(s32), s32 arg2) {
 void fn_80244E00(const u8*,...);

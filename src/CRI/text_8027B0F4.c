@@ -439,7 +439,7 @@ s32 fn_8027B170(s32 arg0) {
     return 0;
 }
 
-#pragma opt_lifetimes off
+#pragma opt_lifetimes off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 void fn_8027B220();
 
 void fn_8027B220(S8027AD7C *arg0) {
@@ -612,7 +612,6 @@ status_done:
     }
 }
 #pragma opt_lifetimes reset
-#pragma global_optimizer off
 s32 fn_8027B6A0(S8027AD7C *arg0, s32 arg1);
 
 s32 fn_8027B6A0(S8027AD7C *arg0, s32 arg1) {
@@ -666,39 +665,36 @@ s32 fn_8027B6A0(S8027AD7C *arg0, s32 arg1) {
         M2C_FIELD(lbl_80415318, void **, 0x3C) = (u8 *) arg0 + 0xA80;
         M2C_FIELD(*(void **) obj, void (**)(void *, void *), 0x24)(obj, lbl_80415318 + 4);
     }
-    if (var_r31 == 2) goto case2;
-    if (var_r31 == 3) goto case3;
-    if (var_r31 == 4) goto case46;
-    if (var_r31 == 6) goto case46;
-    goto done;
-case2:
-    var_r30 = 2;
-    goto done;
-case3:
-    var_r30 = 3;
-    goto done;
-case46:
-    if (arg0->fA54 == 0) {
-        var_r0 = 1;
-    } else if (arg0->fA30 == 0) {
-        var_r0 = 1;
-    } else if (arg0->f1050 != 0) {
-        var_r0 = 1;
-    } else if (arg0->f106C >= arg0->fAD0) {
-        var_r0 = 1;
-    } else {
-        var_r0 = fn_8027BFA4((s32) arg0) != 0;
-    }
-    if (var_r0 != 0) {
-        fn_80280C78(arg0, 7, 6, 0, 0);
-        var_r30 = 4;
-    } else {
+    switch (var_r31) {
+    case 2:
+        var_r30 = 2;
+        break;
+    case 3:
         var_r30 = 3;
+        break;
+    case 4:
+    case 6:
+        if (arg0->fA54 == 0) {
+            var_r0 = 1;
+        } else if (arg0->fA30 == 0) {
+            var_r0 = 1;
+        } else if (arg0->f1050 != 0) {
+            var_r0 = 1;
+        } else if (arg0->f106C >= arg0->fAD0) {
+            var_r0 = 1;
+        } else {
+            var_r0 = fn_8027BFA4((s32) arg0) != 0;
+        }
+        if (var_r0 != 0) {
+            fn_80280C78(arg0, 7, 6, 0, 0);
+            var_r30 = 4;
+        } else {
+            var_r30 = 3;
+        }
+        break;
     }
-done:
     return var_r30;
 }
-#pragma global_optimizer reset
 s32 fn_8027B92C(s32 arg0);
 
 s32 fn_8027B92C(s32 arg0) {
@@ -929,7 +925,7 @@ s32 fn_8027C124(S8027AD7C *arg0) {
     return fn_80286470(sp8, 0x3E8, sp10, spC) != 0;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 M2C_UNK fn_8027C1F0(S8027AD7C *arg0, s32 arg1);
 
 M2C_UNK fn_8027C1F0(S8027AD7C *arg0, s32 arg1) {
@@ -1230,7 +1226,7 @@ static inline s32 fn_8027CC84_stop(void *arg0) {
     return 0;
 }
 
-#pragma opt_propagation off
+#pragma opt_propagation off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
 s32 fn_8027CC84(S8026E948 *arg0) {
     s32 fn_80272BE8(s32, s32);

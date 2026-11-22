@@ -604,7 +604,7 @@ s32 fn_802704A8(s32 arg0, s32 arg1, s32 arg2) {
     return fn_802704B0(arg0, arg1, arg2, 1);
 }
 
-#pragma opt_propagation off
+#pragma opt_propagation off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 s32 fn_802704B0(Obj803D1B98 *arg0,s32 arg1,s32 arg2,s32 arg3);
 s32 fn_802704B0(Obj803D1B98 *arg0,s32 arg1,s32 arg2,s32 arg3){
  typedef struct { s32 pad0; void ***obj; u8 pad8[0x10]; u32 pos; s32 len; s32 cnt0; s32 cnt1; u8 pad28[0x74-0x28-0xC]; } St;

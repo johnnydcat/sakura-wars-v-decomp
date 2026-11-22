@@ -244,7 +244,7 @@ p=(M2C_FIELD(((u8*)(groupOffset+((S803977B0 *)arg0)->fC)),u8**,36)+objectOffset)
 
 p=(M2C_FIELD(((u8*)(groupOffset+((S803977B0 *)arg0)->fC)),u8**,36)+objectOffset);swap29=M2C_FIELD(p,f32*,60);M2C_FIELD(p,u32*,60)=__lwbrx(&swap29,0);
 
-p=M2C_FIELD(((u8*)(groupOffset+((S803977B0 *)arg0)->fC)),u8**,40)+halfOffset;if(M2C_FIELD(p,volatile s16*,0)){swap30=M2C_FIELD(p,s16*,0);M2C_FIELD(p,s16*,0)=__lhbrx(&swap30,0);
+p=M2C_FIELD(((u8*)(groupOffset+((S803977B0 *)arg0)->fC)),u8**,40)+halfOffset;if(M2C_FIELD(p,volatile s16*,0)){swap30=M2C_FIELD(p,s16*,0);M2C_FIELD(p,s16*,0)=__lhbrx(&swap30,0); /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
 }
 p=M2C_FIELD(((u8*)(groupOffset+((S803977B0 *)arg0)->fC)),u8**,44)+wordOffset;if(M2C_FIELD(p,volatile u32*,0)){swap31=M2C_FIELD(p,u32*,0);M2C_FIELD(p,u32*,0)=__lwbrx(&swap31,0);
 }

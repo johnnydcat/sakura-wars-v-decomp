@@ -185,7 +185,7 @@ void *fn_803762A4(Obj804393F8 *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma optimization_level 0
+#pragma optimization_level 0 /* kept (removing it changes the object): per-function optimisation level; no C form reproduces it */
 
 void fn_8037638C(Obj804393F8 *arg0) {
 M2C_UNK fn_80229C04(s32,s32,s32,s32);

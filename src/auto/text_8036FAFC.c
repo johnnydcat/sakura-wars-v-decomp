@@ -295,7 +295,7 @@ void fn_8036FED0(s32 arg0) {
     fn_80397FE8(arg0 + 0x3C);
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 s32 fn_8036FED8(Obj80439300 *arg0,s32 arg1){
 void *fn_80362AA4(s32,s32,s32);

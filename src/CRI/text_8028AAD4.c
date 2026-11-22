@@ -403,7 +403,7 @@ void fn_8028AE84(S8028AE84 *arg0) {
     }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 s32 fn_8028AEDC(S80289258 *arg0,s32 arg1,s32 arg2) {
  s32 size;
@@ -414,11 +414,11 @@ s32 fn_8028AEDC(S80289258 *arg0,s32 arg1,s32 arg2) {
  if(!arg0) return fn_8028FD98(lbl_803D28B0,0x12E,lbl_803D28B0+0x18,0,-101);
  if(arg0->f34!=1) return fn_8028FD98(lbl_803D28B0,0x131,lbl_803D28B0+0x18,0,-101);
  size=arg0->f18;
- if(arg2==0) goto zero;
+ if(arg2==0) goto zero; /* goto ladder kept: optimizer-off code, where mwcc lowers a switch to a sorted compare tree; this source-order chain is what the target has */
  if(arg2==1) goto current;
  if(arg2==2) goto end;
  goto invalid;
- zero: arg1=arg1; goto bounds;
+ zero: arg1=arg1; goto bounds; /* optimizer-off code: the self-assign keeps case 0 a block of its own (the target has a dead b); switch and if-chain forms differ */
  current: arg1=arg0->f14+arg1; goto bounds;
  end: arg1=size+arg1; goto bounds;
  invalid: return fn_8028FD98(lbl_803D28B0,0x144,lbl_803D28B0+0x18,0,-205);

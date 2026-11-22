@@ -86,7 +86,7 @@ extern "C" { static inline void CallV2Sub68b10(void *p) { ((V2Derived68 *) p)->b
 
 f32 fn_8039DF20(f32 farg0);
 
-#pragma optimization_level 3
+#pragma optimization_level 3 /* kept (removing it changes the object): per-function optimisation level; no C form reproduces it */
 
 M2C_UNK fn_8035F3D4(void *, s32);
 
@@ -741,7 +741,7 @@ void fn_80371F68(void *arg0, s32 arg1, s32 arg2) {
     fn_80371EB8(arg0, sp8[0], sp8[1], sp8[2]);
 }
 
-#pragma opt_lifetimes off
+#pragma opt_lifetimes off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
 void fn_80371FB8(M2C_UNK *arg0, s32 arg1, s32 arg2, f32 farg0) {
     M2C_UNK fn_803A1100(f32 *, f32 *);

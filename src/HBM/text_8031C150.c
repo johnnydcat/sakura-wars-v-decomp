@@ -2369,7 +2369,7 @@ fn_8031A280(M2C_FIELD((u8 *)arg0+arg1*4,s32 **,0x2AC));
 
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 void fn_8031F500(S8031F500 *arg0) {
 void GXBegin(s32,s32,s32);
@@ -2643,7 +2643,7 @@ extern "C" void fn_8031F890(hbm21::HomeButton *self, const hbm21::HBMControllerD
 
 #pragma push
 #pragma cplusplus on
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 extern "C" void fn_803201F0(void *arg0, s32 arg1) {
  const f32 *pool = lbl_803D80A8;
  S803201F0_obj *obj;
@@ -2724,7 +2724,7 @@ extern "C" void fn_803201F0(void *arg0, s32 arg1) {
     }
    }
   }
- } else if (((S8031F2F0 *)arg0)->f0 == 1 && M2C_FIELD(arg0,volatile s32*,0x14) == 5
+ } else if (((S8031F2F0 *)arg0)->f0 == 1 && M2C_FIELD(arg0,volatile s32*,0x14) == 5 /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
    && M2C_FIELD(M2C_FIELD((u8*)arg0+((S8031F2F0 *)arg0)->f18*4,void**,0x418),s32*,0x14) != 1
    && M2C_FIELD(((u8*(*)(void*))fn_8031A0E0)(M2C_FIELD((u8*)arg0+arg1*4,void**,0x2AC)),s32*,0x10) != 0) {
   ((S8031F2F0 *)arg0)->f1C = ((S8031F2F0 *)arg0)->f61C;
@@ -3195,7 +3195,7 @@ extern "C" void fn_80322680(hbm21::HomeButton *self, const char *pPane) {
 }
 #pragma pop
 
-#pragma opt_lifetimes off
+#pragma opt_lifetimes off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 void fn_803238E0(void *arg0);
 void fn_803238E0(void *arg0) {
  S803201F0_obj *obj;
@@ -3329,12 +3329,12 @@ extern "C" void fn_80323D50(Obj80423B88 *arg0, s32 arg1, u32 arg2, void *arg3) {
 extern "C" M2C_UNK OSCancelAlarm(void *);
 extern "C" void OSSetAlarmUserData(void *, s32);
 extern "C" void OSSetAlarm(void *, s64, void (*)(void *, void *));
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 extern "C" void fn_80323E10(S80323E10 *arg0) {
     void *obj;
     void (*cb)(s32, s32);
     f32 f;
-    register s32 state;
+    s32 state;
     u8 *p;
     s32 i;
 

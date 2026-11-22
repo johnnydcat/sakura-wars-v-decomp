@@ -269,7 +269,7 @@ s32 fn_802584D4(S802584D4 *arg0, void *arg1) {
     return arg0->fCFC;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 s32 fn_80258594(S802581F8 *arg0, void **arg1);
 
 s32 fn_80258594(S802581F8 *arg0, void **arg1) {

@@ -219,7 +219,7 @@ s32 fn_802404C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return temp_r31;
 }
 
-#pragma opt_strength_reduction off
+#pragma opt_strength_reduction off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 s32 fn_80240520(S80240328 *, s32, s32, s32, s32);
 
 s32 fn_80240520(S80240328 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
@@ -443,7 +443,7 @@ UnkCallback lbl_8045AB88 = {0};
 
 #pragma push
 #pragma peephole off
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 Ret80240B80 fn_80240B80(s32 unused) {
  UnkCallback *p = &lbl_8045AB88;

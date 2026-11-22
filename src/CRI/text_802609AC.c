@@ -2196,7 +2196,7 @@ finish:
 }
 #pragma cplusplus reset
 
-#define NI_S7(f, neg) { s32 lq, sh; lq = (f) * prm->qscale; sh = (lq * prm->qmat[prm->last]) >> 4; sh = (s32)(u32)sh; if (neg) { prm->coef[prm->last] = ((-((sh - 1) | 1)) * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last] + 0x400) >> 11; } else { prm->coef[prm->last] = ((((sh - 1) | 1)) * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last] + 0x400) >> 11; } }
+#define NI_S7(f, neg) { s32 lq, sh; lq = (f) * prm->qscale; sh = (lq * prm->qmat[prm->last]) >> 4; sh = (s32)(u32)sh; if (neg) { prm->coef[prm->last] = ((-((sh - 1) | 1)) * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last] + 0x400) >> 11; } else { prm->coef[prm->last] = ((((sh - 1) | 1)) * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last] + 0x400) >> 11; } } /* sh=(s32)(u32)sh: second definition needed by the colouring; no natural form found */
 s32 fn_80267624(Obj803D1610 *mpv, MpvBlkPrm *prm) {
     s8 *scan;
     u32 current;
@@ -2689,7 +2689,7 @@ s32 fn_8026B0B4(S80256B18 *arg0, s32 arg1p) {
     return 0;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 void fn_8026B214(S80256B18 *arg0, void **arg1, void *arg2, s16 arg3);
 
 void fn_8026B214(S80256B18 *arg0, void **arg1, void *arg2, s16 arg3) {

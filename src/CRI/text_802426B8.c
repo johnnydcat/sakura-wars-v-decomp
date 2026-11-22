@@ -157,7 +157,6 @@ s32 fn_802427D0(s32 arg0, s32 arg1, s32 arg2) {
     return (s32) result;
 }
 
-#pragma global_optimizer off
 
 void fn_80242904(Obj80411FE8 *arg0) {
 M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
@@ -186,9 +185,7 @@ fn_80244D04(sp48);
 fn_80244CD8();
 
 }
-#pragma global_optimizer reset
 
-#pragma global_optimizer off
 
 s32 fn_802429D0(Obj80411FE8 *arg0) {
     void fn_80244C90(); void fn_80244CD8();
@@ -222,9 +219,7 @@ s32 fn_802429D0(Obj80411FE8 *arg0) {
     fn_80244CD8();
     return result;
 }
-#pragma global_optimizer reset
 
-#pragma global_optimizer off
 
 void fn_80242A94(Obj80411FE8 *arg0, s32 arg1, s32 arg2) {
 void fn_80244C90(); void fn_80244CD8();
@@ -254,7 +249,6 @@ arg0->f3C=arg2;
 }
 fn_80244CD8();
 }
-#pragma global_optimizer reset
 
 M2C_UNK fn_80242B68(s32 arg0) {
     void fn_80244C90();
@@ -266,7 +260,6 @@ M2C_UNK fn_80242B68(s32 arg0) {
     fn_80244CD8();
 }
 
-#pragma global_optimizer off
 void fn_80242BA0(s32 arg0);
 
 void fn_80242BA0(s32 arg0) {
@@ -342,7 +335,6 @@ fn_80244CD8();
 return result;
 }
 
-#pragma global_optimizer reset
 
 void fn_80242D7C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void fn_80244C90();
@@ -354,7 +346,7 @@ void fn_80242D7C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     fn_80244CD8();
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 void fn_80242DE4(void *arg0,s32 arg1,s32 arg2,void *arg3);
 
 void fn_80242DE4(void *arg0,s32 arg1,s32 arg2,void *arg3) {

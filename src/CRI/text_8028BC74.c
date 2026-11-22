@@ -358,7 +358,7 @@ u8 *fn_8028BF1C(s32 arg0, s32 arg1) {
  return NULL;
 }
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 #pragma opt_propagation off
 #pragma opt_lifetimes off
 
@@ -481,7 +481,7 @@ void fn_8028C410(s32 arg0) {
     fn_8028B55C(arg0);
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 s32 fn_8028C42C(s32 *arg0,s32 arg1){
 extern void *lbl_80570108;extern s32 lbl_8057010C,lbl_80570110;extern u8 lbl_803D2B50[];
@@ -621,7 +621,7 @@ fn_80249940((s32)lbl_8048A910,256,(s32)(lbl_803D2B50+0x25),-103,a,b,997);
 return fn_8028CABC(arg0,arg1,(s32*)arg2);
 }
 
-#pragma opt_propagation off
+#pragma opt_propagation off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 static inline s32 CriReadOffsetCABC(s32 origin, s32 position) { return (position + 0x10) - origin; }
 s32 fn_8028CABC(s32 arg0, s32 arg1, s32 *arg2);
 
@@ -1224,7 +1224,7 @@ void fn_8028E498(void) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 s32 fn_8028E4E0(s32 arg0) {
     extern void *lbl_80570108;
@@ -2020,7 +2020,7 @@ memcpy(dst+883,lbl_80570114+lbl_80415698[37],lbl_80415698[38]-lbl_80415698[37]);
 memcpy(dst+1395,lbl_80570114+lbl_80415698[38],lbl_80415698[39]-lbl_80415698[38]);
 }
 
-#pragma opt_propagation off
+#pragma opt_propagation off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 u8 * fn_80290C60(u8 *arg0);
 
 u8 *fn_80290C60(u8 *arg0) {

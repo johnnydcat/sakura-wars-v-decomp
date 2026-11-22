@@ -112,7 +112,7 @@ void fn_8036D040(s32 arg0) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 s32 fn_8036D058(s32 arg0, s32 arg1, s32 arg2) {
 void *fn_80362AA4(s32,s32,s32);
 s32 fn_80372F34(s32);

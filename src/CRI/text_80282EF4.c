@@ -261,7 +261,7 @@ s32 fn_80282FA8(S8024D19C *arg0, u32 arg1, s32 *arg2) {
     return *arg2;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 s32 fn_80283044(S8024D19C *arg0, s32 arg1, s32 *arg2) {
 s32 i;
@@ -568,7 +568,7 @@ if(found==0) return 0;
 return 1;
 }
 #pragma cplusplus on
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 extern "C" s32 fn_80283C64(S8024D19C *arg0,s32 arg1,s32 *arg2) {
     u32 fn_80282404(void *,s32);
     s32 fn_80282748(s32,s32);
@@ -631,7 +631,7 @@ i++; entry+=0x40;
 }
 if(found==0) return 0;
 value=fn_80282404(found+0x19,fn_80282748(0x19,0x1A));
-if(value==0) goto case0;
+if(value==0) goto case0; /* goto ladder kept: optimizer-off code, where mwcc lowers a switch to a sorted compare tree; this source-order chain is what the target has */
 if(value==1) goto case1;
 if(value==2) goto case2;
 if(value==3) goto case3;

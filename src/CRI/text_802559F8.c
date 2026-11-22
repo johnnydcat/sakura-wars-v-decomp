@@ -55,7 +55,7 @@ void fn_802449D0(BufRange *src, s32 max, BufRange *out, BufRange *rest);
 
 #pragma use_lmw_stmw on
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 s32 fn_802560E0(s32 arg0, u32 arg1, s32 arg2) {
     s32 fn_8021C530(const s8 *, s32);
@@ -303,7 +303,7 @@ void fn_80256B18(S80256B18 *arg0) {
 }
 
 #pragma global_optimizer reset
-#pragma opt_lifetimes off
+#pragma opt_lifetimes off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 s32 fn_80256B2C(Obj803D1470 *arg0,s32 *arg1,s32 *arg2,s32 *arg3);
 
 s32 fn_80256B2C(Obj803D1470 *arg0,s32 *arg1,s32 *arg2,s32 *arg3) {
@@ -353,7 +353,7 @@ s32 fn_80256B2C(Obj803D1470 *arg0,s32 *arg1,s32 *arg2,s32 *arg3) {
  return result;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 void fn_80256CB8(Obj803D1470 *arg0, void **arg1) {
 s32 fn_80259608(s32);

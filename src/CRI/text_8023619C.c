@@ -76,7 +76,7 @@ void fn_802316D0(void *arg0,s32 arg1);
 s32 fn_802335FC(void *arg0);
 
 #pragma use_lmw_stmw on
-#pragma opt_propagation off
+#pragma opt_propagation off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
 s32 fn_8023619C(s32 arg0, s32 arg1, s16 *arg2, void *arg3, void *arg4, void *arg5, void *arg6, void *arg7, void *arg8, void *arg9, void *arg10) {
     M2C_UNK memcpy(void *, const void *, unsigned long);

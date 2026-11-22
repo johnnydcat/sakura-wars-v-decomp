@@ -294,7 +294,7 @@ void fn_80396190(void *p0, void **arg1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, 
     u8 *arg2;
     void *arg0;
     u8 *seq;
-    arg0 = p0; arg2 = (u8 *)p2; arg2 = (u8 *)(u32)arg2; arg3 = (u32 *)p3; arg3 = (u32 *)(u32)arg3; arg4 = p4; count = p5; arg6 = p6;
+    arg0 = p0; arg2 = (u8 *)p2; arg2 = (u8 *)(u32)arg2; arg3 = (u32 *)p3; arg3 = (u32 *)(u32)arg3; arg4 = p4; count = p5; arg6 = p6; /* the (u32) round trips give arg2/arg3 a second definition the register colouring needs; plain copies and typed parameters differ */
     cfg = ((S80395B64_p1 *)arg1)->f8;
     vt[3].z = z;
     vt[2].z = z;

@@ -473,7 +473,7 @@ void fn_8037E968(void *arg0, void *arg1, void *arg2) {
     M2C_FIELD(arg2, f32 *, 0x20) = dz * scale;
 }
 
-#pragma opt_strength_reduction off
+#pragma opt_strength_reduction off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 void fn_8037E9B4(Obj80439658 *arg0);
 void fn_8037E9B4(Obj80439658 *arg0) {
 void fn_8037E640(Obj80439658 *,Arg8037E640,void *,Arg8037E640);

@@ -461,7 +461,7 @@ M2C_UNK *fn_80234DF4(void) {
     return *(M2C_UNK **) lbl_80453AB8;
 }
 
-#pragma opt_propagation off
+#pragma opt_propagation off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
 void fn_80234E00(void) {
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
@@ -541,7 +541,7 @@ void fn_80235044(S80235044 *arg0) {
     }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 s32 fn_802350A0(S802350A0 *p,void *data,s32 size){
 extern const u8 lbl_803CC4C0[];
@@ -895,7 +895,7 @@ s32 fn_80235B18(S80235B18 *arg0) {
     return arg0->f90;
 }
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
 void fn_80235B20(S80233FB0 *arg0)
 {

@@ -265,11 +265,11 @@ f32 fn_8032F2C0(f32 farg0, f32 farg1);
 
 s32 fn_8032F480(void *arg0, u32 arg1, u32 arg2, u32 arg3);
 
-u16 fn_8032F500(u8 *volatile *arg0);
-u16 fn_8032F580(u16 *volatile *arg0);
-
-u8 fn_8032F5A0(u8 *volatile *arg0);
-u16 fn_8032F5C0(u8 **arg0);
+struct CharStrmReader;
+u16 fn_8032F500(struct CharStrmReader *arg0);
+u16 fn_8032F580(struct CharStrmReader *arg0);
+u16 fn_8032F5A0(struct CharStrmReader *arg0);
+u16 fn_8032F5C0(struct CharStrmReader *arg0);
 M2C_UNK fn_8032F620(TextState32F *s);
 
 s32 fn_8032F9B0(void *arg0, s32 arg1);
@@ -667,7 +667,7 @@ s32 fn_803317B0(void *arg0) {
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), s8 *, 1);
 }
 
-#pragma scheduling off
+#pragma scheduling off /* kept (removing it changes the object): instruction scheduling setting for this code; no C form reproduces it */
 
 s32 fn_803317C0(void *arg0) {
     union { s32 w; struct { u32 h : 16; u32 b : 8; u32 pad : 8; } f; } r;

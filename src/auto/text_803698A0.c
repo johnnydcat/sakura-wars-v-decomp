@@ -365,7 +365,7 @@ void fn_80369EA0(void *arg0, s32 arg1, void *arg2) {
     }
 }
 
-#pragma opt_propagation off
+#pragma opt_propagation off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
 void fn_80369F88(Struct80369F88 *arg0) {
     void *obj;

@@ -712,8 +712,6 @@ M2C_UNK fn_8022F418(s32 arg0, s32 arg1) {
     fn_802371E8();
 }
 
-#pragma push
-#pragma global_optimizer off
 
 void fn_8022F46C(S8022F3C8 *arg0) {
  void fn_802371DC(void);
@@ -835,7 +833,6 @@ void fn_8022F46C(S8022F3C8 *arg0) {
   }
  }
 }
-#pragma pop
 
 void fn_8022F8CC(void *arg0) {
     void fn_8022F46C(S8022F3C8 *);

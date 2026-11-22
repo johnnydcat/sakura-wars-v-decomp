@@ -171,12 +171,12 @@ static inline void StreamParse87C8(Stream87C8 *s,u8 *p){
  break;
  case 0x60000000:
  s->data=p+16;s->size=size;
- if(s->depth==0)goto empty;
- if((s32)s->depth==1)goto pop;
- goto invalid;
- empty:s->done=1;break;
- pop:s->depth--;if(returns[s->depth]){s->next=returns[s->depth];returns[s->depth]=0;}else s->done=1;break;
- invalid:s->done=1;break;
+ switch((s32)s->depth){
+ case 0:s->done=1;break;
+ case 1:s->depth--;if(returns[s->depth]){s->next=returns[s->depth];returns[s->depth]=0;}else s->done=1;break;
+ default:s->done=1;break;
+ }
+ break;
  case 0x70000000:s->data=p+16;s->size=size;s->done=1;break;
  default:s->done=1;break;
  }
@@ -213,12 +213,12 @@ static inline s32 StreamNext87C8(Stream87C8 *s){
  break;
  case 0x60000000:
  s->data=p+16;s->size=size;
- if(s->depth==0)goto empty;
- if((s32)s->depth==1)goto pop;
- goto invalid;
- empty:s->done=1;break;
- pop:s->depth--;if(returns[s->depth]){s->next=returns[s->depth];returns[s->depth]=0;}else s->done=1;break;
- invalid:s->done=1;break;
+ switch((s32)s->depth){
+ case 0:s->done=1;break;
+ case 1:s->depth--;if(returns[s->depth]){s->next=returns[s->depth];returns[s->depth]=0;}else s->done=1;break;
+ default:s->done=1;break;
+ }
+ break;
  case 0x70000000:s->data=p+16;s->size=size;s->done=1;break;
  default:s->done=1;break;
  }
@@ -1000,7 +1000,7 @@ s32 fn_803A5454(s32 arg0, u32 *arg1, u8 arg2, f32 (*arg3)(s32)) {
     return count;
 }
 
-#pragma opt_strength_reduction off
+#pragma opt_strength_reduction off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
 s32 fn_803A5594(s32 arg0, s32 arg1, f32 (*arg2)(s32)) {
     s32 count, i;
@@ -2000,7 +2000,7 @@ s32 fn_803A7760(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 1;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 s32 fn_803A780C(void *arg0,void *arg1,u32 unused){
 s32 raw;
@@ -2130,7 +2130,7 @@ void fn_803A7E00(void *arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 void fn_803A7E60(S803A31D4 *arg0, u32 *arg1, void *arg2) {
  u32 v3, v2, v1;
@@ -2160,7 +2160,7 @@ void fn_803A7E60(S803A31D4 *arg0, u32 *arg1, void *arg2) {
 valid_command: valid=1;
 checked_command: if(!valid) break;
   if(kind-9<=1U) goto do910;
-  if(kind==2) goto do2;
+  if(kind==2) goto do2; /* goto ladder kept: optimizer-off code, where mwcc lowers a switch to a sorted compare tree; this source-order chain is what the target has */
   if(kind==8) goto do8;
   goto tail;
 do2: fn_803A780C(arg0,p,cmd); goto tail;
@@ -2173,7 +2173,7 @@ tail:
 
 #pragma pop
 
-#pragma opt_propagation off
+#pragma opt_propagation off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 #pragma opt_lifetimes off
 
 void fn_803A8004(void *arg0, u8 *data, u32 size) {
@@ -2187,10 +2187,10 @@ void fn_803A8004(void *arg0, u8 *data, u32 size) {
     VifStateA9C20 *st;
     s32 bytes;
     const u8 *p;
-    register s32 *outp;
-    register s32 *rowvp;
-    register s32 *colvp;
-    register u8 *statep;
+    s32 *outp;
+    s32 *rowvp;
+    s32 *colvp;
+    u8 *statep;
 
     statep = (u8 *)&s;
     rowvp = (s32 *)s.row;
@@ -2356,21 +2356,15 @@ void fn_803A87C8(void *arg0,void *arg1){
  state.depth=0;state.done=0;state.data=0;state.size=0;state.returns[0]=0;state.returns[1]=0;
  StreamParse87C8(&state,arg1);
  do{
-if(state.kind==0x10000000)goto command0;
-if(state.kind==0x30000000)goto command1;
-if(state.kind==0x40000000)goto command2;
-if(state.kind==0)goto command3;
-if(state.kind==0x20000000)goto command4;
-if(state.kind==0x50000000)goto command5;
-switch(state.kind){case 0x60000000: goto command6; default: goto next;}
-command0: fn_803A8004(arg0,state.data,state.size); goto next;
-command1: fn_803A8004(arg0,state.data,state.size); goto next;
-command2: fn_803A8004(arg0,state.data,state.size); goto next;
-command3: fn_803A8004(arg0,state.data,state.size); goto next;
-command4: fn_803A8004(arg0,state.data,state.size); goto next;
-command5: fn_803A8004(arg0,state.data,state.size); goto next;
-command6: fn_803A8004(arg0,state.data,state.size); goto next;
-next:;
+ switch(state.kind){
+ case 0x10000000: fn_803A8004(arg0,state.data,state.size); break;
+ case 0x30000000: fn_803A8004(arg0,state.data,state.size); break;
+ case 0x40000000: fn_803A8004(arg0,state.data,state.size); break;
+ case 0: fn_803A8004(arg0,state.data,state.size); break;
+ case 0x20000000: fn_803A8004(arg0,state.data,state.size); break;
+ case 0x50000000: fn_803A8004(arg0,state.data,state.size); break;
+ case 0x60000000: fn_803A8004(arg0,state.data,state.size); break;
+ }
  }while(StreamNext87C8(&state));
 }
 
@@ -2455,9 +2449,9 @@ s32 fn_803A8EB0(s32 arg0, s32 arg1, s32 arg2) {
     s32 fn_803A922C(void *, s32 *, s32 *, s32 *);
     s32 fn_803A942C(s32 *, s32);
     s32 fn_803A9124(void *, s32);
-    register s32 z, y, x;
+    s32 z, y, x;
     s32 c;
-    volatile s32 a, b, d;
+    volatile s32 a, b, d; /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
     u32 buf[24];
     s32 n;
     u32 *p;
@@ -2466,8 +2460,8 @@ s32 fn_803A8EB0(s32 arg0, s32 arg1, s32 arg2) {
         return 0;
     }
     x = ((const volatile s32 *)arg1)[1];
-    y = ((const volatile s32 *)arg1)[2];
-    z = ((const volatile s32 *)arg1)[3];
+    y = ((const s32 *)arg1)[2];
+    z = ((const s32 *)arg1)[3];
     c = arg2;
     p = buf;
     a = x;
@@ -2502,7 +2496,7 @@ s32 fn_803A8EB0(s32 arg0, s32 arg1, s32 arg2) {
 
 s32 fn_803A942C(s32 *arg0, s32 arg1);
 #pragma push
-#pragma scheduling 603
+#pragma scheduling 603 /* kept (removing it changes the object): instruction scheduling setting for this code; no C form reproduces it */
 s32 fn_803A902C(s32 arg0, s32 arg1);
 
 s32 fn_803A902C(s32 arg0, s32 arg1) {
@@ -2511,21 +2505,21 @@ s32 fn_803A902C(s32 arg0, s32 arg1) {
         s32 unkC;
         u8 pad2[0x50];
     } sp18;
-    volatile s32 sp10;
-    volatile s32 spC;
+    volatile s32 sp10; /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
+    s32 spC;
     volatile s32 sp8;
-    register void *info;
-    register s32 z;
-    register s32 y;
-    register s32 x;
-    register s32 flags;
+    void *info;
+    s32 z;
+    s32 y;
+    s32 x;
+    s32 flags;
     const volatile s32 *src;
 
     info = &sp18;
     if (arg0 == 0 || ((S803A8E50 *)arg0)->f8 != 0 || (s32)((S803A8E50 *)arg0)->f10 != 0 || arg1 == 0) {
         return 0;
     }
-    src = (const volatile s32 *) arg1;
+    src = (const s32 *) arg1;
     x = src[1];
     y = src[2];
     z = src[3];
@@ -2550,7 +2544,7 @@ s32 fn_803A902C(s32 arg0, s32 arg1) {
 #pragma pop
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 s32 fn_803A9124(void *arg0,s32 arg1);
 
 s32 fn_803A9124(void *arg0,s32 arg1) {

@@ -434,7 +434,7 @@ void fn_8024BC74(S8024BC74 *arg0, void *arg1) {
     ((S8024BC74_p1 *)arg1)->f0 = 0;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 void fn_8024BF14(S8024BC74 *arg0, void *arg1, void *arg2, void *unused);
 void fn_8024BF14(S8024BC74 *arg0, void *arg1, void *arg2, void *unused) {
  M2C_UNK memcpy(void *,const void *,unsigned long);
@@ -485,7 +485,7 @@ void fn_8024BF14(S8024BC74 *arg0, void *arg1, void *arg2, void *unused) {
     temp_r6 = ((S8024BC74_obj *)arg1)->f1C;
     var_r18 = arg0->f58;
     sp10 = ((S8024BC74_obj *)arg1)->f20;
-if (temp_r6 == 1) goto var_r30_1;
+if (temp_r6 == 1) goto var_r30_1; /* goto ladder kept: optimizer-off code, where mwcc lowers a switch to a sorted compare tree; this source-order chain is what the target has */
 if (temp_r6 == 2) goto var_r30_2;
 if (temp_r6 == 3) goto var_r30_3;
 goto var_r30_default;
@@ -499,7 +499,7 @@ var_r30_done:
     temp_r27 = ((S8024BC74_obj *)arg1)->f4;
     spC = ((S8024BC74_obj *)arg1)->f8;
     temp_r14 = ((S8024BC74_obj *)arg1)->fC;
-if (temp_r3 == 1) goto var_r29_1;
+if (temp_r3 == 1) goto var_r29_1; /* goto ladder kept: optimizer-off code, where mwcc lowers a switch to a sorted compare tree; this source-order chain is what the target has */
 if (temp_r3 == 2) goto var_r29_2;
 if (temp_r3 == 3) goto var_r29_3;
 if (temp_r3 == 4) goto var_r29_4;
@@ -1127,7 +1127,7 @@ void fn_8024CF28(void *arg0) {
  if(first==1 || second==1)fn_802532D8(arg0,0x43,0);
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 void fn_8024D19C(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4);
 void fn_8024D19C(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
 s32 fn_802829DC(void *,s32,s32 *);
@@ -1706,7 +1706,7 @@ void fn_8024DF94(void *arg0) {
     }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 void fn_8024E50C(void) {
     void fn_80245CF0();

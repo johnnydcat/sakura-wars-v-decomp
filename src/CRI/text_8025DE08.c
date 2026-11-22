@@ -279,7 +279,7 @@ static void fn_8025E06C(s16 *src, u32 *blk, u8 *table) {
     }
 }
 
-#pragma opt_propagation off
+#pragma opt_propagation off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
 void fn_8025E1F4(S8025DFF0 *arg0) {
 void fn_8025E518();
@@ -365,7 +365,7 @@ fn_8025E83C((u8*)arg0+0xA90,dst,arg0->fCEC);
 #pragma opt_propagation reset
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 void fn_8025E518(S8025DFF0 *arg0,s32 arg1,s32 *arg2,void *arg3,void *arg4);
 void fn_8025E518(S8025DFF0 *arg0,s32 arg1,s32 *arg2,void *arg3,void *arg4) {
 
@@ -493,7 +493,7 @@ void fn_8025E67C(void *arg0,void *arg,s32 flags) {
  }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 void fn_8025E83C(void *arg0, void *arg1, s32 arg2);
 void fn_8025E83C(void *arg0, void *arg1, s32 arg2) {
     /* optimizer-off code: statements are in the original's (hand-scheduled) instruction order */
@@ -828,7 +828,7 @@ void fn_8025E83C(void *arg0, void *arg1, s32 arg2) {
 #pragma global_optimizer reset
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 void fn_8025ED50(S8025DFF0 *arg0, s32 arg1) {
 void fn_8025EE60(s32 *, void *, void *);

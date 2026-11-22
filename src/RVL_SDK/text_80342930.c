@@ -455,7 +455,7 @@ void fn_80342B50(S80342930 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
     }
     var_r29 = 0;
     if ((u32)(lbl_8057069C-1) <= 1U) goto stereo;
-    if (lbl_8057069C == 0) goto mono;
+    if (lbl_8057069C == 0) goto mono; /* goto ladder kept: optimizer-off code, where mwcc lowers a switch to a sorted compare tree; this source-order chain is what the target has */
     if ((u32)lbl_8057069C == 3) goto surround;
     goto done;
 mono:

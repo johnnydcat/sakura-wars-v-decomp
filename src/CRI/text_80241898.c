@@ -130,7 +130,7 @@ s32 fn_80241950(s32 arg0, s32 arg1) {
     return temp_r31;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 s32 fn_802419A0(s32 arg0,s32 arg1);
 
 s32 fn_802419A0(s32 arg0,s32 arg1) {
@@ -234,7 +234,7 @@ void fn_80241CE4(Obj80411FB8 *arg0, s32 arg1, s32 arg2) {
  void fn_8024992C(void *,s32,void *);
  extern u8 lbl_803CDBF8[336];
  u8 sp48[64],sp8[64];
- register u8 *message;
+ u8 *message;
  fn_80244C90();
  if(!arg0) {
  message=lbl_803CDBF8+0xc;
@@ -287,7 +287,7 @@ s32 fn_80241E7C(Obj80411FB8 *arg0,s32 arg1) {
     void fn_8024992C(void *,s32,void *);
     extern u8 lbl_803CDBF8[336];
     u8 sp48[64],sp8[64];
-    register u8 *message;
+    u8 *message;
     s32 result;
     void (*callback)(s32,s32);
     fn_80244C90();
@@ -409,7 +409,7 @@ fn_80244D04(sp8);
 return;
 }
 if(M2C_FIELD(arg2,s32 *,4)>0) {
-if(M2C_FIELD(arg2,s32 *,0)==0) { arg1 = arg1; return; }
+if(M2C_FIELD(arg2,s32 *,0)==0) { arg1 = arg1; return; } /* optimizer-off code: the self-assign keeps a non-empty then-block (bne + b in the target); return-only/else forms differ */
 if(arg1!=0 && arg1!=1) {
 M2C_FIELD(arg2,s32 *,4)=0;
 M2C_FIELD(arg2,s32 *,0)=0;

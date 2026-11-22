@@ -242,7 +242,7 @@ void fn_803A0070(void) {
     ((s32 *)lbl_8056EB50)[1] = 0;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 void fn_803A0088(void) {
     void DVDInit();
@@ -657,7 +657,7 @@ high=((u32)ac<<24)|((bc&255)<<16);
 return low|high;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 s32 fn_803A0DFC(const f32 *arg0) {
 
@@ -720,7 +720,7 @@ void fn_803A1010(M2C_UNK arg0, M2C_UNK arg1) {
     fn_8039EBFC(arg0, arg1, 0x10);
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 void fn_803A1018(f32 *arg0, f32 * __restrict arg1, f32 * __restrict arg2);
 
 void fn_803A1018(f32 *arg0, f32 * __restrict arg1, f32 * __restrict arg2) {
@@ -729,17 +729,17 @@ void fn_803A1018(f32 *arg0, f32 * __restrict arg1, f32 * __restrict arg2) {
     f32 b[3];
     f32 z1, y1, x1, z0, y0, x0;
     if ((s32)arg2 != 0) {
-        x0 = *(volatile f32 *)(arg1 + 0);
+        x0 = *(volatile f32 *)(arg1 + 0); /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
         y0 = *(volatile f32 *)(arg1 + 1);
         z0 = *(volatile f32 *)(arg1 + 2);
         x1 = *(volatile f32 *)(arg2 + 0);
-        y1 = *(volatile f32 *)(arg2 + 1);
-        z1 = *(volatile f32 *)(arg2 + 2);
+        y1 = *(f32 *)(arg2 + 1);
+        z1 = *(f32 *)(arg2 + 2);
         M2C_FIELD(a, volatile f32 *, 0) = x0;
         M2C_FIELD(a, volatile f32 *, 4) = y0;
         M2C_FIELD(a, volatile f32 *, 8) = z0;
         M2C_FIELD(b, volatile f32 *, 0) = x1;
-        M2C_FIELD(b, volatile f32 *, 4) = y1;
+        M2C_FIELD(b, f32 *, 4) = y1;
         M2C_FIELD(b, volatile f32 *, 8) = z1;
         PSVECCrossProduct(a, b, a);
         arg0[0] = a[0]; arg0[1] = a[1]; arg0[2] = a[2];

@@ -250,7 +250,7 @@ arg0->f18=((u64)high<<30)|((u64)middle<<15)|low;
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 void fn_8026C77C(S8026C31C *arg0, u8 *arg1, s32 *arg2);
 
 void fn_8026C77C(S8026C31C *arg0, u8 *arg1, s32 *arg2) {
@@ -966,20 +966,15 @@ s32 fn_8026D440(u8 *arg0) {
 s32 fn_8026D4B4(s32 arg0,s32 size,s32 mask) {
 u8 *data=(u8*)arg0;
 u8 *result;
-if(mask==-1) goto any;
-if((u32)mask==0x80000) goto endcode;
-if((u32)mask==0x10000) goto pack;
-if((u32)mask==0x20000) goto system;
-if((u32)mask==0xffff0000) goto all;
-if((u32)mask==0x40000) goto packet;
-goto general;
-any:result=CriFindPrefix(data,size);return (s32)result;
-endcode:result=CriFindCode(data,size,0xb9);return (s32)result;
-pack:result=CriFindCode(data,size,0xba);return (s32)result;
-system:result=CriFindCode(data,size,0xbb);return (s32)result;
-all:result=CriFindPacketRange(data,size,0xb9);return (s32)result;
-packet:result=CriFindPacketRange(data,size,0xbc);return (s32)result;
-general:result=CriFindPacketMask(data,size,mask);return (s32)result;
+switch(mask){
+case -1:result=CriFindPrefix(data,size);return (s32)result;
+case 0x80000:result=CriFindCode(data,size,0xb9);return (s32)result;
+case 0x10000:result=CriFindCode(data,size,0xba);return (s32)result;
+case 0x20000:result=CriFindCode(data,size,0xbb);return (s32)result;
+case (s32)0xffff0000:result=CriFindPacketRange(data,size,0xb9);return (s32)result;
+case 0x40000:result=CriFindPacketRange(data,size,0xbc);return (s32)result;
+default:result=CriFindPacketMask(data,size,mask);return (s32)result;
+}
 }
 
 s32 fn_8026DCA4(void *arg0, s32 arg1);

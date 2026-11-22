@@ -365,7 +365,7 @@ if(M2C_FIELD(p,u8*,0x5C)==2 && M2C_FIELD(arg1,u32*,0xC)==2U) {
 f32 y;f32 x;
 x=M2C_FIELD(arg1,f32*,4);
 y=M2C_FIELD(arg1,f32*,8);
-((volatile S80319B80 *)arg0)->f8=x;
+((volatile S80319B80 *)arg0)->f8=x; /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
 ((volatile S80319B80 *)arg0)->fC=y;
 } else {
 arg0->f8=M2C_FIELD(p,f32*,0x20);

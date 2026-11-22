@@ -621,12 +621,12 @@ void *fn_8037FE2C(void *arg0, s32 arg1) {
         ((Obj80439680 *)arg0)->f10 = lbl_80439680;
         entry = arg0;
         for (i = 0; i < ((Obj80439680 *)arg0)->f478; i++) {
-            if (M2C_FIELD(entry, volatile u8 *, 0x1A) & 0x80) {
-                M2C_FIELD(entry, u8 *, 0x1A) = M2C_FIELD(entry, volatile u8 *, 0x1A) & 0x7F;
+            if (M2C_FIELD(entry, u8 *, 0x1A) & 0x80) {
+                M2C_FIELD(entry, u8 *, 0x1A) = M2C_FIELD(entry, volatile u8 *, 0x1A) & 0x7F; /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
             }
             entry += 0x118;
         }
-        if (M2C_FIELD(arg0, volatile u32 *, 0x47C) & 0x80000000) {
+        if (M2C_FIELD(arg0, u32 *, 0x47C) & 0x80000000) {
             ((Obj80439680 *)arg0)->f47C = M2C_FIELD(arg0, volatile u32 *, 0x47C) & 0x7FFFFFFF;
         }
         fn_80215728((u8 *)arg0 + 0x18, fn_8038064C, 0x118, 4);
@@ -640,7 +640,7 @@ void *fn_8037FE2C(void *arg0, s32 arg1) {
     }
     return arg0;
 }
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 s32 fn_8037FF10(Obj80439680 *arg0);
 
 s32 fn_8037FF10(Obj80439680 *arg0) {
@@ -781,7 +781,7 @@ void fn_80380920(S8038068C *);
 void fn_80380E48(S8038068C *);
 extern const u8 lbl_803DA708[];
 s32 state=((S8038068C *)arg0)->f4;
-if(state==0)goto reset;
+if(state==0)goto reset; /* goto ladder kept: the target is an if-chain falling into shared state code; the switch forms tried differ */
 if(state==500)goto init;
 if(state==501)goto copy;
 if(state==1000)goto copy;

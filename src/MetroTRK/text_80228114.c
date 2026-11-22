@@ -771,32 +771,32 @@ s32 status,position;
 u32 *count;
 s32 command,result;
 command=M2C_FIELD(((u8 *) &gTRKCPUState),s32 *,12);
-if((u32)(command-0xD0)<=1)goto io;
-if(command==0xD2)goto open;
-if(command==0xD3)goto close;
-if(command==0xD4)goto seek;
+switch(command){
+default:
 fn_80225B40(event,4);fn_80225A74(event);return 0;
-open:
+case 0xD2:
 result=fn_80226130(M2C_FIELD(((u8 *) &gTRKCPUState),u8 **,16),(u8)M2C_FIELD(((u8 *) &gTRKCPUState),u32 *,20),M2C_FIELD(((u8 *) &gTRKCPUState),s32 **,24),&status);
 if(status==0 && result!=0)status=1;
-M2C_FIELD(((u8 *) &gTRKCPUState),s32 *,12)=status;goto done;
-close:
+M2C_FIELD(((u8 *) &gTRKCPUState),s32 *,12)=status;break;
+case 0xD3:
 result=fn_80226248(M2C_FIELD(((u8 *) &gTRKCPUState),void **,16),&status);
 if(status==0 && result!=0)status=1;
-M2C_FIELD(((u8 *) &gTRKCPUState),s32 *,12)=status;goto done;
-seek:
+M2C_FIELD(((u8 *) &gTRKCPUState),s32 *,12)=status;break;
+case 0xD4:
 position=*M2C_FIELD(((u8 *) &gTRKCPUState),s32 **,20);
 result=fn_8022632C(M2C_FIELD(((u8 *) &gTRKCPUState),s32 *,16),&position,(u8)M2C_FIELD(((u8 *) &gTRKCPUState),u32 *,24),&status);
 if(status==0 && result!=0)status=1;
 M2C_FIELD(((u8 *) &gTRKCPUState),s32 *,12)=status;
-*M2C_FIELD(((u8 *) &gTRKCPUState),s32 **,20)=position;goto done;
-io:
+*M2C_FIELD(((u8 *) &gTRKCPUState),s32 **,20)=position;break;
+case 0xD0:
+case 0xD1:
 count=M2C_FIELD(((u8 *) &gTRKCPUState),u32 **,20);
 result=fn_80225E14(M2C_FIELD(((u8 *) &gTRKCPUState),s32 *,16),M2C_FIELD(((u8 *) &gTRKCPUState),u8 **,24),count,&status,1,command==0xD1);
 if(status==0 && result!=0)status=1;
 M2C_FIELD(((u8 *) &gTRKCPUState),s32 *,12)=status;
 if(command==0xD1)fn_80224D90(M2C_FIELD(((u8 *) &gTRKCPUState),void **,24),*count);
-done:
+break;
+}
 M2C_FIELD(((u8 *) &gTRKCPUState),s32 *,128)+=4;
 return result;
 }

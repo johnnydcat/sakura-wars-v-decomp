@@ -316,7 +316,7 @@ case 3: { a-=3; b-=3; for(i=0;i<16;i++) {
 __dcbt(b,stride);
 a0=*(u32*)a; b0=*(u32*)b; a1=*(u32*)(a+4); b1=*(u32*)(b+4);
 a2=*(u32*)(a+8); b2=*(u32*)(b+8); a3=*(u32*)(a+12); b3=*(u32*)(b+12);
-a4=*(u32*)(a+16); a4=(u32)(u32)a4; b4=*(u32*)(b+16); b4=(u32)(u32)b4; 
+a4=*(u32*)(a+16); a4=(u32)(u32)a4; b4=*(u32*)(b+16); b4=(u32)(u32)b4; /* x=(u32)(u32)x: a second definition (extra web) the colouring needs; a plain load differs, no natural form found */
 a0=(a0<<24)|(a1>>8); b0=(b0<<24)|(b1>>8);
 a1=(a1<<24)|(a2>>8); b1=(b1<<24)|(b2>>8);
 a2=(a2<<24)|(a3>>8); b2=(b2<<24)|(b3>>8);

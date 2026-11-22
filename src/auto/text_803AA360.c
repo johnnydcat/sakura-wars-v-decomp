@@ -1219,7 +1219,6 @@ u8 *fn_803AB950(u8 *arg0, T803AB950_arg1 *arg1) {
     return arg0;
 }
 
-#pragma global_optimizer off
 #pragma cplusplus on
 extern "C" void *fn_803ABA38(Obj80439F30 *arg0, s32 arg1) {
  s32 node; s32 next; void *prev; void *after;
@@ -1248,7 +1247,6 @@ extern "C" void *fn_803ABA38(Obj80439F30 *arg0, s32 arg1) {
  return arg0;
 }
 #pragma cplusplus reset
-#pragma global_optimizer reset
 
 #pragma push
 #pragma dont_inline on
@@ -1593,7 +1591,7 @@ void fn_803AC3A0(s32 *out, s32 *src, s32 size) {
     }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 s32 fn_803AC458(s32 arg0, char *arg1, s32 arg2) {
  u32 it[4]; s32 pos; s32 len; u8 *data;
@@ -2852,7 +2850,7 @@ s32 fn_803AE348(StringBucketTable *arg0, u8 *arg1) {
 }
 
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_lifetimes off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
 s32 fn_803AE4B4(S803AE4B4 *arg0, void *arg1) {
     void *fn_8000D760(s32);

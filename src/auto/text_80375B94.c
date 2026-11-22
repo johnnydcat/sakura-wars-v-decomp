@@ -97,7 +97,7 @@ u8 lbl_80439320[];
 void *fn_8037CF7C(s32,s32);
 
 #pragma use_lmw_stmw on
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 s32 fn_80375B94(Init75B94 *arg0,s32 arg1) {
 void *fn_8000D760(s32); void *fn_80375F08(Obj804393E8 *); M2C_UNK fn_8037EEDC(void *,s32,s32);
 M2C_UNK fn_80379EB8(void *,...); M2C_UNK strcpy(void *,s32);

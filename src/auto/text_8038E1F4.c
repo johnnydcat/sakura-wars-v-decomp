@@ -293,9 +293,9 @@ void fn_8038EA7C(s32 arg0, s32 arg1, s32 arg2) {
         y = ((f32 *)arg1)[5];
         z = ((f32 *)arg1)[6];
         w = ((f32 *)arg1)[7];
-        ((volatile f32 *)q)[0] = x;
+        ((volatile f32 *)q)[0] = x; /* volatile kept: keeps the four stores in order; plain, direct and struct-copy forms schedule the last store early */
         ((volatile f32 *)q)[1] = y;
-        ((volatile f32 *)q)[2] = z;
+        ((f32 *)q)[2] = z;
         ((volatile f32 *)q)[3] = w;
         fn_8039F7B4(q, q);
         fn_8039F828(m, q);
@@ -529,7 +529,7 @@ void fn_8038F290(s32 *arg0) {
     *arg0 = 0;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 s32 fn_8038F354(S8038F354 *arg0, u32 arg1, u8 *arg2) {
 u8 *fn_8039B1D8(u8 *);

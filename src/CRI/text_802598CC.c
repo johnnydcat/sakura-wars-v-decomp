@@ -666,7 +666,7 @@ a+=stride; b+=stride; out+=2;
 } break; }
 case 3: { a-=3; b-=3; for(i=0;i<8;i++) {
 a1=*(u32*)(a+4); b1=*(u32*)(b+4);
-a0=*(u32*)a; b0=*(u32*)b; b0=(u32)(u32)b0; a2=*(u32*)(a+8); a2=(u32)(u32)a2; b2=*(u32*)(b+8); b2=(u32)(u32)b2;
+a0=*(u32*)a; b0=*(u32*)b; b0=(u32)(u32)b0; a2=*(u32*)(a+8); a2=(u32)(u32)a2; b2=*(u32*)(b+8); b2=(u32)(u32)b2; /* x=(u32)(u32)x: a second definition (extra web) the colouring needs; a plain load differs, no natural form found */
 x0=(a0<<24)|(a1>>8); y0=(b0<<24)|(b1>>8);
 x1=(a1<<24)|(a2>>8); y1=(b1<<24)|(b2>>8);
 out[0]=AvgPel8025A8D0(x0,y0); out[1]=AvgPel8025A8D0(x1,y1);
@@ -831,7 +831,7 @@ void fn_8025AD5C(S8025AD5C *arg0) {
 }
 #pragma pop
 
-#pragma opt_propagation off
+#pragma opt_propagation off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
 void fn_8025AF9C(S8025A8D0 *arg0) {
     s32 count;

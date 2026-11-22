@@ -690,7 +690,7 @@ void fn_80230EDC(void *arg0, s32 arg1, s32 arg2) {
     fn_802371E8();
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 void fn_80230F34(S80230D78 *arg0, s32 *arg1, s32 *arg2);
 void fn_80230F34(S80230D78 *arg0, s32 *arg1, s32 *arg2) {
  s32 __cvt_fp2unsigned(f64);
@@ -919,7 +919,7 @@ void fn_80231690(s32 arg0) {
     fn_802371E8();
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 void fn_802316D0(void *arg0,s32 arg1) {
 void fn_802371E4(void);
@@ -1049,7 +1049,7 @@ s32 fn_80231A30(S802305E0 *arg0) {
     return var_r31;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 void fn_80231A88(S8022CFE0 *arg0,s32 arg1);
 void fn_80231A88(S8022CFE0 *arg0,s32 arg1) {
     s32 fn_80237FF8(s32);

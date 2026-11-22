@@ -761,7 +761,7 @@ static u32 __SCFlushSync(void) {
     u32 ret;
     SCControl* cp = &Control;
 
-    while ((volatile SCFlushCallback)cp->flushCallback) {
+    while ((SCFlushCallback)cp->flushCallback) {
         OSSleepThread(&cp->threadQueue);
     }
     ret = cp->flushResult;

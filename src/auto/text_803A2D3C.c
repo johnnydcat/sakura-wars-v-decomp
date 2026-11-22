@@ -8,7 +8,7 @@ s32 fn_803A2C60(void);
 
 void fn_803A2C8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, void (*arg6)(s32, s32, s32, s32, s32, s32, s32), s32 arg7);
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 void fn_803A2D3C(s32 arg0, const s32 *obj1, const s32 *obj2, s32 arg3, void (*callback4)(), void (*callback5)()) {
     extern const u32 lbl_803DB958[4];

@@ -275,7 +275,7 @@ void fn_802534A4(S8024BC74 *arg0) {
 
 #pragma push
 
-#pragma optimization_level 1
+#pragma optimization_level 1 /* kept (removing it changes the object): per-function optimisation level; no C form reproduces it */
 
 void poolfill_80253198_2(void) {
     fn_8024E658((s32)"E1122644 mwPlySetFrameOutputCycle: handle is invalid.");
@@ -378,7 +378,7 @@ s32 fn_802537B4(void *arg0) {
     return 0;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 void fn_8025382C(S8024BC74 *arg0) {
  s32 fn_8027E3D0(void *);

@@ -45,9 +45,9 @@ typedef struct ReportHookBte {
     /* 0x04 */ s32 arg;
 } ReportHookBte;
 typedef struct HookState {
-    /* 0x00 */ volatile s32 unk0;
-    /* 0x04 */ volatile s32 depth;
-    /* 0x08 */ volatile s32 state;
+    /* 0x00 */ s32 unk0;
+    /* 0x04 */ s32 depth;
+    /* 0x08 */ s32 state;
     /* 0x0C */ s32 unkC;
     /* 0x10 */ HookCallback callbacks[2];
     /* 0x020 */ u8 message[0x100];
@@ -83,7 +83,7 @@ void fn_80240C14(void *);
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 extern const s32 lbl_803CD5A8[];
 s32 lock;
-s32 version = *(volatile s32 *)lbl_803CD5A8;
+s32 version = *(volatile s32 *)lbl_803CD5A8; /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
 fn_80240C10(&lock);
 if(lbl_80456480[0]==0) { memset(lbl_80456488,0,0x4700); fn_8023FBB4(0,0); }
 lbl_80456480[0]++;

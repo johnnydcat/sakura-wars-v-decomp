@@ -364,7 +364,7 @@ void fn_802929EC(void) {
     }
 }
 
-#pragma opt_strength_reduction off
+#pragma opt_strength_reduction off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
 s32 fn_80292A0C(s32 *arg0, s32 arg1, void *arg2) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);

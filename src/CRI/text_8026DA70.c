@@ -206,8 +206,8 @@ s32 fn_8026DA70(s32 arg0, void *arg1) {
     p[0] = 0;
     p[1] = 0;
     p[2] = 0;
-    M2C_FIELD(*(void *volatile *) &lbl_80476174[0], s32 *, 0xC) = arg0;
-    p = (s32 *) ((u8 *) (*(void *volatile *) &lbl_80476174[0]) + 0x10);
+    M2C_FIELD(*(void **) &lbl_80476174[0], s32 *, 0xC) = arg0;
+    p = (s32 *) ((u8 *) (*(void **) &lbl_80476174[0]) + 0x10);
     {
         CriResult8026DA70 r = CriInitSlotsRes8026DA70(p, arg0);
         if (r.v) return 1;

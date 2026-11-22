@@ -60,9 +60,9 @@ typedef struct ReportHookBte {
     /* 0x04 */ s32 arg;
 } ReportHookBte;
 typedef struct HookState {
-    /* 0x00 */ volatile s32 unk0;
-    /* 0x04 */ volatile s32 depth;
-    /* 0x08 */ volatile s32 state;
+    /* 0x00 */ s32 unk0;
+    /* 0x04 */ s32 depth;
+    /* 0x08 */ s32 state;
     /* 0x0C */ s32 unkC;
     /* 0x10 */ HookCallback callbacks[2];
     /* 0x020 */ u8 message[0x100];
@@ -101,7 +101,7 @@ void fn_8023FBB4(s32 arg0, s32 arg1) {
     lbl_8045637C[0] = arg1;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 void fn_8023FBE8(const char *fmt, ...) {
 void fn_802499D0(s32,M2C_UNK,s32,s32);

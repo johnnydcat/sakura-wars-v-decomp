@@ -411,7 +411,7 @@ s32 fn_80373BCC(u32 arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
     return 1;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 void *fn_80373D78(Obj80439390 *arg0, void *arg1, s32 arg2) {
     void *fn_8000D760(s32);
@@ -608,7 +608,7 @@ error:
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 s32 fn_80374204(Obj80439390 *arg0,void *arg1,void *arg2) {
  M2C_UNK fn_8037EDD0(void *,void *,s32);
@@ -800,7 +800,7 @@ return arg0;
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 extern "C" void *fn_8037486C(Obj80439390 *arg0,void *arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7) {
  void fn_803981D4(void*);void fn_80398268(void*);void fn_8037195C(void*);void fn_8037404C(void*);
  s32 fn_80373BCC(s32,s32*,s32*,s32*,s32*);

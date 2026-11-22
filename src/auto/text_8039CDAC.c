@@ -474,7 +474,7 @@ void fn_8039D3CC(s32 sel, f32 a, f32 b, f32 c, f32 d) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 void fn_8039D42C(f32 x, f32 y);
 
 void fn_8039D42C(f32 x, f32 y) {
@@ -495,7 +495,7 @@ state[8]=id;
 #pragma pop
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 void fn_8039D504(f32 x, f32 y);
 
 void fn_8039D504(f32 x, f32 y) {
@@ -518,7 +518,7 @@ state[8]=id;
 #pragma pop
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 void fn_8039D61C(f32 x, f32 y);
 
 void fn_8039D61C(f32 x, f32 y) {

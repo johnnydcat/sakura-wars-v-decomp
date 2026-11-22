@@ -92,7 +92,7 @@ void fn_8038DE78(S8038DE78 *arg0) {
     arg0->f4 = 0;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 M2C_UNK fn_8038DE88(s32 output, void *const *arg1, void *const *arg2, s32 inputCount, f32 arg4) {
  void fn_8039EBFC();

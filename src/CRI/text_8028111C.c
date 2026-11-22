@@ -254,7 +254,7 @@ cb(arg0->f1090,&spC,&sp8);
 lbl_8048A000=(u64)sp8;
 } else {
 lbl_8048A000=(u64)M2C_FIELD(lbl_80477270,s32 *,0x1A8);
-M2C_FIELD(lbl_80477270,volatile s32 *,0x19C);
+M2C_FIELD(lbl_80477270,volatile s32 *,0x19C); /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
 }
 }
 return lbl_8048A000;

@@ -198,7 +198,7 @@ static inline void Params_Copy3(Params *q, const Params *p) {
     *(volatile f32 *)&q->f[7] = f7;
     *(volatile f32 *)&q->f[8] = f8;
     *(volatile s32 *)&q->i[0] = i0;
-    *(volatile s32 *)&q->i[1] = i1;
+    *(s32 *)&q->i[1] = i1;
     *(volatile s32 *)&q->i[2] = i2;
 }
 
@@ -663,7 +663,7 @@ s32 fn_8039318C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
  dst=buf;
  for(j=0;j<arg3;j++) {
  src=&((Vertex8039318C *)arg1)[i+j];
- { f32 z; f32 y; f32 x; x=src->x; y=src->y; z=src->z; ((volatile f32 *)v)[0]=x; ((volatile f32 *)v)[1]=y; ((volatile f32 *)v)[2]=z; }
+ { f32 z; f32 y; f32 x; x=src->x; y=src->y; z=src->z; ((volatile f32 *)v)[0]=x; ((volatile f32 *)v)[1]=y; ((volatile f32 *)v)[2]=z; } /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
  fn_8039E5C8(v,arg4,v);
  dst->x=v[0]; dst->y=v[1]; dst->z=v[2]; dst->u=src->u; dst->v=src->v; dst->c=src->c; dst++;
  }
@@ -700,8 +700,8 @@ s32 fn_803932D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
                     x = src->x;
                     y = src->y;
                     z = src->z;
-                    ((volatile f32 *)v)[0] = x;
-                    ((volatile f32 *)v)[1] = y;
+                    ((volatile f32 *)v)[0] = x; /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
+                    ((f32 *)v)[1] = y;
                     ((volatile f32 *)v)[2] = z;
                 }
                 fn_8039E5C8(v, arg4, v);
@@ -759,8 +759,8 @@ s32 fn_803934F8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
                 x = ((f32 (*)[4]) arg1)[k][0];
                 y = ((f32 (*)[4]) arg1)[k][1];
                 z = ((f32 (*)[4]) arg1)[k][2];
-                ((volatile f32 *)vec)[0] = x;
-                ((volatile f32 *)vec)[1] = y;
+                ((volatile f32 *)vec)[0] = x; /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
+                ((f32 *)vec)[1] = y;
                 ((volatile f32 *)vec)[2] = z;
                 if (arg5 != 0) {
                     fn_8039E5C8(vec, arg5, vec);
@@ -1118,7 +1118,7 @@ s32 fn_80393C14(s32 arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return result;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 void fn_80393EFC(void) {
     s32 fn_80393BFC(s32, s32);
@@ -1298,7 +1298,7 @@ extern const f32 lbl_805759D0[2];
 
 #pragma push
 
-#pragma opt_propagation off
+#pragma opt_propagation off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 #pragma opt_common_subs off
 void fn_803942C4(s32 arg0, s32 arg1, u32 arg2) {
 M2C_UNK GXSetTexCoordGen2(s32, s32, s32, s32, s32, s32);
@@ -1468,7 +1468,7 @@ t20=lbl_803DB548;ctx->settings=t20;} else {
     }
 }
 
-#pragma opt_lifetimes off
+#pragma opt_lifetimes off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 M2C_UNK fn_80394B80(s32 arg0) {
 void *fn_8039C840(void);
 f64 fn_80223C80(f64);

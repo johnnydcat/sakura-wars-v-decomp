@@ -329,7 +329,7 @@ s32 fn_80272868(S8026E948 *arg0) {
     return 0;
 }
 
-#pragma optimization_level 1
+#pragma optimization_level 1 /* kept (removing it changes the object): per-function optimisation level; no C form reproduces it */
 
 s32 fn_80272890(Obj803D1C28 *arg0) {
     void *temp_r3;
@@ -390,7 +390,7 @@ s32 fn_802728E4(s32 *arg0) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 s32 fn_802729C4(s32 *arg0);
 s32 fn_802729C4(s32 *arg0)
 {

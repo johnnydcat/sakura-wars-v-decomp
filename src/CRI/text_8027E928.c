@@ -604,7 +604,7 @@ s32 fn_8027ED88(S8027ECEC *arg0, s32 arg1) {
     return ret;
 }
 
-#pragma opt_propagation off
+#pragma opt_propagation off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
 void fn_8027EDBC(void) {
     s32 fn_80272D98(void *);
@@ -688,7 +688,7 @@ void fn_8027EDBC(void) {
 #pragma opt_propagation reset
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 s32 fn_8027EFFC(S8027AD7C *arg0) {
 M2C_UNK fn_80272BE8();
@@ -761,7 +761,7 @@ void fn_8027F1F8(S8027F1F8 *arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 s32 fn_8027F204(S8027F204 *arg0, s32 *arg1, s32 *arg2)
 {
@@ -795,7 +795,7 @@ s32 fn_8027F204(S8027F204 *arg0, s32 *arg1, s32 *arg2)
 }
 #pragma pop
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 s32 fn_8027F2D0(S8027AD7C *arg0, s32 *arg1, s32 *arg2) {
     s32 fn_802865DC(s32, s32, s32);
@@ -913,7 +913,7 @@ s32 fn_8027F518(S8027F380 *arg0, s32 *arg1, s32 *arg2) {
     s32 temp_r3;
     s32 var_r0;
     s32 var_r4;
-    register s32 var_r6;
+    s32 var_r6;
     volatile s32 *ts;
 
     temp_r0 = arg0->f54;
@@ -1041,7 +1041,7 @@ void fn_8027F8D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
  *arg2 = M2C_FIELD(arg1,s16 *,0x1E)*(a/2) + (t + u);
  *arg3 = ticks;
 }
-#pragma opt_propagation off
+#pragma opt_propagation off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
 static inline s32 Copy8027(s32 x) { return x; }
 

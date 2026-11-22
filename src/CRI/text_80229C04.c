@@ -131,7 +131,7 @@ s32 fn_80229C04(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 #pragma use_lmw_stmw on
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 s32 fn_80229CAC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, void *arg7, s32 a8, s32 a9, s32 a10);
 
 s32 fn_80229CAC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, void *arg7, s32 a8, s32 a9, s32 a10) {
@@ -343,7 +343,7 @@ s32 fn_8022A338(s32 arg0) {
     return temp_r31;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 s32 fn_8022A378(s32 arg0);
 
 s32 fn_8022A378(s32 arg0) {
@@ -903,7 +903,7 @@ void *fn_8022B1B4(void) {
     return p;
 }
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
 void *fn_8022B2A0(s32 arg0,s32 arg1) {
  void fn_802371E4(void);
@@ -969,7 +969,7 @@ s32 fn_8022B43C(S8022B43C *arg0) {
     return var_r31;
 }
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
 void *fn_8022B49C(s32 arg0,s32 arg1){
 void fn_802371E4(void);void fn_802371E8(void);
@@ -1035,7 +1035,7 @@ fn_802371E8();return p;
 }
 #pragma opt_common_subs reset
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 void fn_8022B7E4(S8022B43C *arg0) {
 void fn_802371E4(void);
@@ -1170,7 +1170,7 @@ s32 fn_8022BB2C(S8022BB2C *arg0, s32 arg1, void *arg2) {
     return ret;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 s32 fn_8022BC30(s32 arg0,s32 arg1,s32 arg2);
 
 s32 fn_8022BC30(s32 arg0,s32 arg1,s32 arg2) {
@@ -1244,7 +1244,7 @@ s32 fn_8022BEFC(s32 arg0, s32 arg1, s32 arg2) {
     return var_r31;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 s32 fn_8022BF7C(void *arg0);
 
 s32 fn_8022BF7C(void *arg0) {
@@ -1358,7 +1358,7 @@ s32 fn_8022C420(s32 arg0, s32 arg1, s32 arg2) {
     return temp_r31;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 s32 fn_8022C480(s32 arg0, s32 arg1, s32 arg2);
 
 s32 fn_8022C480(s32 arg0, s32 arg1, s32 arg2) {

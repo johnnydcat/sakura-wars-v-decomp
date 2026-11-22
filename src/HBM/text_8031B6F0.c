@@ -298,7 +298,7 @@ void fn_8031B700(s32 arg0) {
     MEMFreeToAllocator(*(s32 *) &lbl_80422F5C, arg0);
 }
 
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
 void fn_8031B710(const HBMSource8031 *arg0) {
 void fn_8031C0A0(s32);
@@ -485,7 +485,7 @@ void fn_8031BAB0(void) {
 }
 
 #pragma push
-#pragma opt_strength_reduction off
+#pragma opt_strength_reduction off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
 void *fn_8031BC70(S8031BC70 *arg0, s32 arg1) {
     void fn_80325FB0(void *);

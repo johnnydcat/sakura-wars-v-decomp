@@ -346,7 +346,7 @@ s32 fn_8024FE80(void *arg0, void *arg1, s32 *arg2) {
     return ret;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 static inline s32 HasAudio80250168(S_HasAudio80250168_8024F6C8 *cfg) {
     s32 type = cfg->f0;
     if ((u32)(type - 6) <= 2 || (u32)(type - 2) <= 1 || type == 10) return 0;
@@ -355,7 +355,7 @@ static inline s32 HasAudio80250168(S_HasAudio80250168_8024F6C8 *cfg) {
 
 void fn_8024FFE8(s32 arg0, s32 arg1, CriConfig80 *arg2, S8024BC74 *arg3) {
 extern const char lbl_803CF5AC[];
-if(arg0==1) goto case1;
+if(arg0==1) goto case1; /* goto ladder kept: optimizer-off code, where mwcc lowers a switch to a sorted compare tree; this source-order chain is what the target has */
 if(arg0==2) goto case2;
 if(arg0==3) goto case3;
 if(arg0==8) goto case8;
@@ -488,7 +488,7 @@ s32 fn_80250168(void *arg0, void *arg1) {
     s.words[11] = lbl_804124B0[0];
     if (frame != 0) g[3] = frame - frame % s.words[11];
     format=((S8024EBDC *)a1)->f24;
-    if (format==0) goto mode0;
+    if (format==0) goto mode0; /* goto ladder kept: optimizer-off code, where mwcc lowers a switch to a sorted compare tree; this source-order chain is what the target has */
     if (format==1) goto mode1;
     if (format==2) goto mode2;
     if (format==3) goto mode3;

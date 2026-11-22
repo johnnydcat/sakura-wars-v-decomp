@@ -275,7 +275,7 @@ void fn_80286914(S80286914 *arg0, s32 arg1, s32 arg2) {
     } else {
         fn_80287F10(temp_r31, sp8[0], sp8[1]);
     }
-    ((volatile S80286914 *)arg0)->f14 = 1;
+    ((volatile S80286914 *)arg0)->f14 = 1; /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
 }
 
 void fn_802869A4(S802869A4 *arg0, s32 *arg1, s32 *arg2) {

@@ -223,7 +223,7 @@ void *fn_803327C0(void *arg0, s32 arg1) {
 
 void fn_80332820(S8032FA00 *arg0, f32 farg0) {
     void *obj;
-    register s32 v;
+    s32 v;
     f32 t;
 
     obj = (void *) fn_8032FA00(arg0);
@@ -595,7 +595,7 @@ s32 v0;
 char *buf;
 if (lbl_804E7410 != 0) { buf = (char *)lbl_804E7410; } else { buf = (char *)__alloca(lbl_80425590); }
 len = vsnprintf(buf, lbl_80425590, fmt, ap);
-v0 = ((volatile Obj80333770 *)arg0)->head[0];
+v0 = ((volatile Obj80333770 *)arg0)->head[0]; /* volatile kept: the field loads stay together after vsnprintf, then the stores; plain fields or a struct copy (word loop) differ */
 v1 = ((volatile Obj80333770 *)arg0)->head[1];
 v2 = ((volatile Obj80333770 *)arg0)->head[2];
 v3 = ((volatile Obj80333770 *)arg0)->head[3];
@@ -620,7 +620,7 @@ v4C = ((volatile Obj80333770 *)arg0)->unk4C;
 v50 = ((volatile Obj80333770 *)arg0)->unk50;
 v54 = ((volatile Obj80333770 *)arg0)->unk54;
 v58 = ((volatile Obj80333770 *)arg0)->unk58;
-v5C = ((volatile Obj80333770 *)arg0)->unk5C;
+v5C = ((Obj80333770 *)arg0)->unk5C;
 M2C_FIELD(obj, volatile s32 *, 0) = v0;
 M2C_FIELD(obj, volatile s32 *, 4) = v1;
 M2C_FIELD(obj, volatile s32 *, 8) = v2;
@@ -645,7 +645,7 @@ M2C_FIELD(obj, volatile s32 *, 72) = v48;
 M2C_FIELD(obj, volatile f32 *, 76) = v4C;
 M2C_FIELD(obj, volatile f32 *, 80) = v50;
 M2C_FIELD(obj, volatile s32 *, 84) = v54;
-M2C_FIELD(obj, volatile s32 *, 88) = v58;
+M2C_FIELD(obj, s32 *, 88) = v58;
 M2C_FIELD(obj, volatile s32 *, 92) = v5C;
 fn_80334540(obj, arg1, buf, len);
 fn_8032F9B0(obj, 0);
@@ -796,7 +796,7 @@ f32 fn_80333510(const Obj80333770 *arg0, char *arg1) {
 }
 
 #pragma push
-#pragma scheduling off
+#pragma scheduling off /* kept (removing it changes the object): instruction scheduling setting for this code; no C form reproduces it */
 
 void fn_80333660(Obj80333770 *arg0,f32 *out,s32 text,s32 count){
 M2C_UNK fn_80334540();
@@ -918,7 +918,7 @@ s32 v2;
 s32 v1;
 s32 v0;
 len = strlen(arg2);
-v0 = ((volatile S803329D0 *)arg0)->f0;
+v0 = ((volatile S803329D0 *)arg0)->f0; /* volatile kept: the field loads stay together, then the stores; plain fields or a struct copy (word loop) differ */
 v1 = ((volatile S803329D0 *)arg0)->f4;
 v2 = ((volatile S803329D0 *)arg0)->f8;
 v3 = ((volatile S803329D0 *)arg0)->fC;
@@ -942,8 +942,8 @@ v48 = ((volatile S803329D0 *)arg0)->f48;
 v4C = ((volatile S803329D0 *)arg0)->f4C;
 v50 = ((volatile S803329D0 *)arg0)->f50;
 v54 = ((volatile S803329D0 *)arg0)->f54;
-v58 = ((volatile S803329D0 *)arg0)->f58;
-v5C = ((volatile S803329D0 *)arg0)->f5C;
+v58 = ((S803329D0 *)arg0)->f58;
+v5C = ((S803329D0 *)arg0)->f5C;
 M2C_FIELD(obj, volatile s32 *, 0) = v0;
 M2C_FIELD(obj, volatile s32 *, 4) = v1;
 M2C_FIELD(obj, volatile s32 *, 8) = v2;
@@ -968,7 +968,7 @@ M2C_FIELD(obj, volatile s32 *, 72) = v48;
 M2C_FIELD(obj, volatile f32 *, 76) = v4C;
 M2C_FIELD(obj, volatile f32 *, 80) = v50;
 M2C_FIELD(obj, volatile s32 *, 84) = v54;
-M2C_FIELD(obj, volatile s32 *, 88) = v58;
+M2C_FIELD(obj, s32 *, 88) = v58;
 M2C_FIELD(obj, volatile s32 *, 92) = v5C;
 fn_80334540(obj, arg1, arg2, len);
 fn_8032F9B0(obj, 0);
@@ -1604,7 +1604,7 @@ void *fn_80335180(void *arg0, s32 arg1) {
 
 void fn_803351E0(S8032FA00 *arg0, f32 farg0) {
     void *obj;
-    register s32 v;
+    s32 v;
     f32 t;
 
     obj = (void *) fn_8032FA00(arg0);
@@ -1958,7 +1958,7 @@ s32 v0;
 char *buf;
 if (lbl_804E7418 != 0) { buf = (char *)lbl_804E7418; } else { buf = (char *)__alloca(lbl_80425594); }
 len = fn_80220694(buf, lbl_80425594, fmt, ap);
-v0 = ((volatile Obj80333770 *)arg0)->head[0];
+v0 = ((volatile Obj80333770 *)arg0)->head[0]; /* volatile kept: the field loads stay together, then the stores; plain fields or a struct copy (word loop) differ */
 v1 = ((volatile Obj80333770 *)arg0)->head[1];
 v2 = ((volatile Obj80333770 *)arg0)->head[2];
 v3 = ((volatile Obj80333770 *)arg0)->head[3];
@@ -1983,7 +1983,7 @@ v4C = ((volatile Obj80333770 *)arg0)->unk4C;
 v50 = ((volatile Obj80333770 *)arg0)->unk50;
 v54 = ((volatile Obj80333770 *)arg0)->unk54;
 v58 = ((volatile Obj80333770 *)arg0)->unk58;
-v5C = ((volatile Obj80333770 *)arg0)->unk5C;
+v5C = ((Obj80333770 *)arg0)->unk5C;
 M2C_FIELD(obj, volatile s32 *, 0) = v0;
 M2C_FIELD(obj, volatile s32 *, 4) = v1;
 M2C_FIELD(obj, volatile s32 *, 8) = v2;
@@ -2008,7 +2008,7 @@ M2C_FIELD(obj, volatile s32 *, 72) = v48;
 M2C_FIELD(obj, volatile f32 *, 76) = v4C;
 M2C_FIELD(obj, volatile f32 *, 80) = v50;
 M2C_FIELD(obj, volatile s32 *, 84) = v54;
-M2C_FIELD(obj, volatile s32 *, 88) = v58;
+M2C_FIELD(obj, s32 *, 88) = v58;
 M2C_FIELD(obj, volatile s32 *, 92) = v5C;
 fn_80336F20(obj, (f32 *)arg1, (s32)buf, len);
 fn_8032F9B0(obj, 0);
@@ -2149,7 +2149,7 @@ f32 fn_80335ED0(const Obj80333770 *arg0, char *arg1) {
     return f[3] - f[1];
 }
 
-#pragma scheduling off
+#pragma scheduling off /* kept (removing it changes the object): instruction scheduling setting for this code; no C form reproduces it */
 
 void fn_80336020(Obj80333770 *arg0,f32 *out,s32 text,s32 count){
 void fn_80336F20(void*,f32*,s32,s32);

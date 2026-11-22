@@ -35,7 +35,7 @@ void fn_802316D0(void *arg0,s32 arg1);
 
 s32 fn_80257BE8(void *arg0, s32 arg1);
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 s32 fn_80257EB0(void *arg0, void *arg1) {
     typedef struct {

@@ -358,11 +358,11 @@ s32 fn_8037A7E4(void *arg0) {
 }
 
 #pragma cplusplus on
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 extern "C" s32 fn_8037A844(S8037A748 *arg0) {
 void *top;
 s32 depth;
-if (arg0->f14==1) goto next;
+if (arg0->f14==1) goto next; /* goto ladder kept: optimizer-off code, where mwcc lowers a switch to a sorted compare tree; this source-order chain is what the target has */
 if (arg0->f14==2) goto run;
 goto done;
 next:
@@ -449,7 +449,7 @@ s32 fn_8037AA84(s32 *arg0) {
  Cmd12 cmd1;
  Cmd12 cmd2;
  s32 state=((S8037AA84 *)arg0)->f38;
- if(state==0) goto zero;
+ if(state==0) goto zero; /* goto ladder kept: the target is an if-chain falling into shared state code; the switch forms tried differ */
  if(state==1) goto one;
  if(state==2) return 1;
  return fn_8037AA3C(arg0,1);
@@ -469,7 +469,7 @@ one:
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 s32 fn_8037ABB4(S8037ABB4 *arg0)
 {
   extern const u8 lbl_803DA160[];
@@ -573,7 +573,7 @@ s32 fn_8037D2CC(s32,s32,s32);
 Cmd12 cmd1,cmd2,cmd3,cmd4;
 u32 pos,size;
 s32 state=arg0->f38;
-if(state==0)goto zero;
+if(state==0)goto zero; /* goto ladder kept: optimizer-off code, where mwcc lowers a switch to a sorted compare tree; this source-order chain is what the target has */
 if(state==1)goto one;
 if(state==2)goto two;
 if(state==3)goto three;
@@ -620,7 +620,7 @@ if(!fn_8037A984(arg0,&cmd4,arg0->f48,arg0->f24,arg0->f50,arg0->f54))return fn_80
 
 #pragma pop
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 s32 fn_8037B180(Obj804395E4 *arg0) {
  extern const u8 lbl_803DA160[];
@@ -629,7 +629,7 @@ s32 fn_8037B180(Obj804395E4 *arg0) {
  Cmd12 cmd1,cmd2,cmd3,cmd4;
  T_fn_8037B180_obj *obj;
  s32 state=arg0->f38;
- if(state==0) goto zero;
+ if(state==0) goto zero; /* goto ladder kept: optimizer-off code, where mwcc lowers a switch to a sorted compare tree; this source-order chain is what the target has */
  if(state==1) goto one;
  if(state==2) goto two;
  if(state==3) goto three;
@@ -713,7 +713,7 @@ s32 fn_8037B51C(s32 *arg0) {
  Cmd12 cmd1;
  Cmd12 cmd2;
  s32 state=((S8037AA84 *)arg0)->f38;
- if(state==0) goto zero;
+ if(state==0) goto zero; /* goto ladder kept: the target is an if-chain falling into shared state code; the switch forms tried differ */
  if(state==1) goto one;
  if(state==2) return 1;
  return fn_8037AA3C(arg0,1);
@@ -768,7 +768,7 @@ s32 fn_8037B8E0(S8037AE48 *arg0) {
  Cmd12 a,b,c,d;
  u32 pos,size;
  s32 state=arg0->f38;
- if(state==0) goto zero;
+ if(state==0) goto zero; /* goto ladder kept: the target is an if-chain falling into shared state code; the switch forms tried differ */
  if(state==1) goto one;
  if(state==2) goto two;
  if(state==3) goto three;

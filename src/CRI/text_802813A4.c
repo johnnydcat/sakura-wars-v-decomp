@@ -312,7 +312,7 @@ void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2);
 s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2);
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 void fn_802813A4(S802813A4 *arg0) {
 M2C_UNK memset(void *,s32,s32);

@@ -380,9 +380,9 @@ x=M2C_FIELD(src,f32*,0x10);
 y=M2C_FIELD(src,f32*,0x14);
 z=M2C_FIELD(src,f32*,0x18);
 w=M2C_FIELD(src,f32*,0x1C);
-((volatile f32 *)q)[0]=x;
+((volatile f32 *)q)[0]=x; /* volatile kept: keeps the stores in order; the plain form schedules a store early */
 ((volatile f32 *)q)[1]=y;
-((volatile f32 *)q)[2]=z;
+((f32 *)q)[2]=z;
 ((volatile f32 *)q)[3]=w;
 fn_8039F7B4(q,q);
 fn_8039F828(m,q);

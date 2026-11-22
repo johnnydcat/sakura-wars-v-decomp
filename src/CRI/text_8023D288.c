@@ -198,7 +198,7 @@ void fn_8023D33C(void) {
     }
 }
 
-#pragma opt_propagation off
+#pragma opt_propagation off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
 void fn_8023D360(void *arg0, void *arg1, M2C_UNK arg2) {
 extern const u8 lbl_803CC7D0[];

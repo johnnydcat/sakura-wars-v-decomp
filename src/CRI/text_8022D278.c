@@ -440,7 +440,7 @@ void fn_8022D6A8(S8022D6A8 *arg0) {
 
 s32 fn_802355C0(s32);
 
-#pragma opt_propagation off
+#pragma opt_propagation off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
 void fn_8022D9F4(Arg8022D9F4 arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
  s32 fn_802355A8(void *);
@@ -472,7 +472,7 @@ void fn_8022D9F4(Arg8022D9F4 arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
  else *arg3=0x1FFFFFFF;
  fn_802355A8(M2C_FIELD(self,void **,4));
 }
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 #pragma opt_loop_invariants off
 
 void fn_8022DAEC(S8022D6A8 *arg0) {

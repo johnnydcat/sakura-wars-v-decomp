@@ -243,7 +243,7 @@ s32 fn_803B034C(Obj80439FD0 *arg0) {
 
 #pragma dont_inline on
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 void fn_803B0354(void *arg0) {
     extern void *lbl_805709A0;

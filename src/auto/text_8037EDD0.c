@@ -245,7 +245,6 @@ void *fn_8037F1A8(Obj80439668 *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma global_optimizer off
 
 s32 fn_8037F260(Obj80439668 *arg0) {
 u64 fn_8037F52C(S8037F52C *,s32,u64);
@@ -314,7 +313,6 @@ arg0->f28=-1.0f;
 }
 return 1;
 }
-#pragma global_optimizer reset
 u64 fn_8037F52C(S8037F52C *arg0, s32 arg1, u64 mask);
 u64 fn_8037F52C(S8037F52C *arg0, s32 arg1, u64 mask) {
     u64 result = 0;

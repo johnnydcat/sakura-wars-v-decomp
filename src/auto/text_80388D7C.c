@@ -262,7 +262,7 @@ lbl_80570AF8=mask;
 
 #pragma dont_inline off
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_lifetimes off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
 void fn_803893C8(void *arg0,void *arg1,void *arg2,u32 flags,u32 slot,u32 dst,u32 src,u32 count) {
 
@@ -344,7 +344,7 @@ M2C_FIELD(((S803893C8 *)arg0)->f28+index,f32*,4)=weight*M2C_FIELD(sourceBase+(of
 }
 #pragma pop
 #pragma use_lmw_stmw on
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
 void fn_803898D0(Mesh803898D0 *dst, const Mesh803898D0 *src) {
 void fn_8039EBFC();
@@ -459,7 +459,7 @@ void fn_80389A68(void *arg0, s32 arg1) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 s32 fn_80389E04(s32 arg0, s32 arg1, const u8 *arg2, void *arg3) {
 M2C_UNK GXSetCullMode(s32);void GXSetChanAmbColor(s32,Color4b);void GXSetChanMatColor(s32,Color4b);
@@ -1027,7 +1027,7 @@ void fn_8038B6A8(void *arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma push
-#pragma opt_strength_reduction off
+#pragma opt_strength_reduction off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 #pragma opt_lifetimes off
 
 void fn_8038B6B8(f32 (*arg0)[4], f32 (*arg1)[4]) {
@@ -1225,7 +1225,7 @@ u8 *fn_8038BD7C(S8038BD7C *arg0, u8 *arg1) {
     return lbl_8056D908;
 }
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 #pragma dont_inline on
 
 void fn_8038BE18(s32 arg0,s32 arg1,s32 arg2,s32 arg3){
@@ -1661,7 +1661,7 @@ M2C_UNK fn_8038CCEC(s32 arg0, EntryList * __restrict arg1, s32 arg2) {
     }
 }
 
-#pragma opt_lifetimes off
+#pragma opt_lifetimes off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
 void fn_8038CDD8(Arg8038CDD8 arg0, void *arg1, void *arg2, s32 arg3, void *arg4) {
     extern s32 lbl_80570BB0;
@@ -1677,7 +1677,7 @@ void fn_8038CDD8(Arg8038CDD8 arg0, void *arg1, void *arg2, s32 arg3, void *arg4)
     u8 *p;
     s32 count;
     s32 q;
-    register s32 n;
+    s32 n;
     s32 context;
     s32 off;
 

@@ -600,7 +600,7 @@ base+=width*64;
 }
 }
 
-#pragma opt_strength_reduction off
+#pragma opt_strength_reduction off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 s32 fn_80398D20(S80398588 *arg0, s32 arg1, u8 *arg2);
 
 s32 fn_80398D20(S80398588 *arg0, s32 arg1, u8 *arg2)

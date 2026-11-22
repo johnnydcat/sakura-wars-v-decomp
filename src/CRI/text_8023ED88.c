@@ -80,11 +80,11 @@ u8 *fn_8023ED88(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern void *lbl_80411EE8[];
 
-    volatile W8023ED88 t;
+    volatile W8023ED88 t; /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
     u8 *buf;
 
     buf = lbl_80456278;
-    t = *(volatile W8023ED88 *)lbl_804552B8;
+    t = *(W8023ED88 *)lbl_804552B8;
     *(W8023ED88 *)lbl_804552B8 = t;
     memset(buf, 0, 0x100);
     lbl_804552BC[0] = 0;
@@ -93,7 +93,7 @@ u8 *fn_8023ED88(void) {
     return ((u8 *)lbl_80411EE8);
 }
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 void fn_8023EDFC(u8 *arg0) {
  M2C_UNK DCInvalidateRange();
@@ -103,7 +103,7 @@ void fn_8023EDFC(u8 *arg0) {
  result=fn_803086D0((u8*)arg0+0x28);
  ((Obj80411EE8 *)arg0)->fC=result;
  M2C_FIELD(lbl_804552C4,s32*,0)=result;
- if(result == -1) goto error;
+ if(result == -1) goto error; /* goto ladder kept: optimizer-off code, where mwcc lowers a switch to a sorted compare tree; this source-order chain is what the target has */
  if(result == 0) goto complete;
  if(result == 10) goto partial;
  return;
@@ -358,7 +358,7 @@ s32 fn_8023F454(Obj80411EE8 *arg0) {
     return arg0->f1C;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 s32 fn_8023F4B4(void *object, s32 arg1, s32 arg2)
 {
@@ -490,7 +490,7 @@ s32 fn_8023F4B4(void *object, s32 arg1, s32 arg2)
 }
 #pragma global_optimizer reset
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 void fn_8023F7E4(void *object);
 
@@ -581,7 +581,7 @@ s32 fn_8023F9F8(Obj80411EE8 *arg0) {
     return arg0->f10;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 void fn_8023FA58(Obj80411EE8 *arg0, s32 arg1) {
 

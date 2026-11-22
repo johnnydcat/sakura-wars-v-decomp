@@ -567,7 +567,7 @@ void fn_80273844(S80273844 *arg0, u8 arg1, s64 arg2) {
     }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 void fn_80273898(Obj803D1BD8 *arg0, u8 *arg1, s32 arg2, s32 *arg3);
 void fn_80273898(Obj803D1BD8 *arg0, u8 *arg1, s32 arg2, s32 *arg3) {
  s32 n,ok; void *q;

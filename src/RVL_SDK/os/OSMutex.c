@@ -62,7 +62,7 @@ void OSLockMutex(OSMutex* mutex) {
     currentThread = OSGetCurrentThread();
 
     for (;;) {
-        ownerThread = ((volatile OSMutex*)mutex)->thread;
+        ownerThread = ((OSMutex*)mutex)->thread;
 
         if (ownerThread == NULL) {
             mutex->thread = currentThread;

@@ -356,7 +356,7 @@ void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2);
 s64 fn_80270B2C(s64 cur, u32 newlo);
 
 #pragma push
-#pragma opt_propagation off
+#pragma opt_propagation off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
 void fn_80270EA4(s32 arg0,s32 arg1,void *arg2) {
 M2C_UNK fn_80272DCC(M2C_UNK*);M2C_UNK fn_80272DD0(M2C_UNK*);
@@ -640,7 +640,7 @@ void fn_80271E0C(S80271DF0 *arg0) {
     arg0->f90 = 0;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 s32 fn_80271E20(S80271E20 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     void fn_8026C190(void *, const void *, u32);
@@ -775,7 +775,7 @@ s32 fn_80272050(s32 arg0, s32 arg1) {
     return sp8;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 void fn_802720B4(Obj803D1BD8 *arg0) {
     void *fn_80282778(s32, s32, void *);

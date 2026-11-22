@@ -357,7 +357,7 @@ void fn_80247BFC(s32 arg0,s32 arg1) {
  fn_80247510();
  }else if(arg1==0) {
  for(i=0,p=base;i<(s8)base[3];p+=4,i++) {
- for(j=0;j<200;j++)if(M2C_FIELD(p,volatile s32*,0x58)==0)break;
+ for(j=0;j<200;j++)if(M2C_FIELD(p,volatile s32*,0x58)==0)break; /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
  if(j==200){fn_80247528((s32)(lbl_803CE2E0+0xd5));return;}
  for(j=0;j<200;j++)if(M2C_FIELD(p,volatile s32*,0x68)==0)break;
  if(j==200){fn_80247528((s32)(lbl_803CE2E0+0x10b));return;}
@@ -368,7 +368,7 @@ void fn_80247BFC(s32 arg0,s32 arg1) {
 
 Ret80247EFC fn_80247EFC();
 
-#pragma opt_propagation off
+#pragma opt_propagation off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
 Ret80247EFC fn_80247EFC(s32 arg0, s32 arg1) {
 void fn_8024750C(void); void fn_80247510(void);

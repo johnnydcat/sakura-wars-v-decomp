@@ -438,7 +438,7 @@ s32 fn_8027E1B4(S8026E948 *arg0, s32 arg1) {
 }
 
 #pragma push
-#pragma optimization_level 1
+#pragma optimization_level 1 /* kept (removing it changes the object): per-function optimisation level; no C form reproduces it */
 void fn_8027E224(S8027AD7C *arg0);
 #pragma global_optimizer off
 

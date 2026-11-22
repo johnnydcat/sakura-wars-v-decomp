@@ -165,7 +165,7 @@ static inline void clearHashBuckets(s32 *table) {
     }
 }
 
-#pragma optimization_level 3
+#pragma optimization_level 3 /* kept (removing it changes the object): per-function optimisation level; no C form reproduces it */
 
 u8 lbl_80439320[];
 
@@ -635,7 +635,7 @@ extern "C" void fn_80382704(void *arg0) {
 
     if (((Stream *)(lbl_80570AAC + 0x8C))->open(-1) != 0) {
         if (((Obj8043978C *)arg0)->f68 & 8) {
-            M2C_FIELD(arg0, volatile s32 *, 0x68) &= ~8;
+            M2C_FIELD(arg0, volatile s32 *, 0x68) &= ~8; /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
             ((Stream *)((u8 *)arg0 + 0x6C))->close();
         }
         ((Stream *)(lbl_80570AAC + 0x8C))->close();
@@ -692,7 +692,7 @@ void fn_80382880(void *arg0);
 
 void fn_80382880(void *arg0) {
  M2C_UNK OSResumeThread(s32);
- if (M2C_FIELD(arg0,volatile u32 *,0x68)&4) {
+ if (M2C_FIELD(arg0,volatile u32 *,0x68)&4) { /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
  if (!(M2C_FIELD(arg0,volatile u32 *,0x68)&0x10)) {
  M2C_FIELD(arg0,u32 *,0x68)|=0x10;
  OSResumeThread(M2C_FIELD(arg0,s32 *,0x54));

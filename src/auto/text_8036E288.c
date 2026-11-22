@@ -167,7 +167,7 @@ s32 fn_8036E3A4(void) {
     return 1;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 s32 fn_8036E3F8(s32 arg0, s32 arg1) {
     s32 fn_80372F34(s32);
@@ -416,7 +416,7 @@ void *fn_8036E988(Obj804392A0 *arg0) {
         return arg0;
     }
     arg0->f1C = 0;
-    arg0->f4 = (s32) (M2C_FIELD(arg0, volatile s32 *, 4) | 0x20000000);
+    arg0->f4 = (s32) (M2C_FIELD(arg0, volatile s32 *, 4) | 0x20000000); /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
     return arg0;
 }
 

@@ -312,7 +312,7 @@ void fn_80232740(u8 *arg0) {
     fn_8022E62C(stream, 0);
     fn_8022E624(stream, 0);
 }
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
 void fn_80232AA0(void *arg0) {
 void fn_802383AC(s32,s32,s8*,s32);

@@ -256,7 +256,7 @@ void *fn_803B0F7C(void *arg0, s32 arg1, f32 arg2) {
     return arg0;
 }
 
-#pragma opt_strength_reduction off
+#pragma opt_strength_reduction off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 #pragma use_lmw_stmw on
 
 ItemList *fn_803B10D4(ItemList *arg0, s32 arg1) {

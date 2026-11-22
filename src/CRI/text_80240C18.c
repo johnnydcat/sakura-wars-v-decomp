@@ -148,7 +148,7 @@ s32 fn_80240CB8(u8 *arg0) {
     return result;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 void *fn_80240D88(void *arg0, s32 arg1, s32 arg2) {
 extern u8 lbl_803CD9D4[];
@@ -282,7 +282,7 @@ s32 fn_80241118(Obj80411F50 *arg0) {
     return arg0->f10;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 s32 fn_80241178(void *a0,s32 arg1,s32 a2) {
 extern u8 lbl_803CD9D4[];

@@ -62,7 +62,7 @@ void fn_8039E2A8(s32 arg0, s32 arg1, s32 arg2) {
     fn_80345F70(arg1, arg2, arg0);
 }
 
-#pragma scheduling off
+#pragma scheduling off /* kept (removing it changes the object): instruction scheduling setting for this code; no C form reproduces it */
 
 void fn_8039E2BC(s32 arg0, s32 arg1) {
 f32 *m=(f32*)arg0, *v=(f32*)arg1;

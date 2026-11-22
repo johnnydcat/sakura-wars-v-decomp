@@ -285,7 +285,7 @@ s32 fn_802574C8(s32 arg0, s32 arg1, s32 arg2) {
     return (s32)p + ((pos + 7) >> 3) - 8 - arg0 <= arg1;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 s32 fn_802577A4(s32 arg0, s32 arg1, s32 arg2) {
     extern const s16 lbl_803D1428[];

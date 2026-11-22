@@ -138,7 +138,7 @@ void fn_8025227C(S8024BC74 *arg0) {
     }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 void fn_802522BC(S8024BC74 *arg0) {
  void *fn_802519D4(void); void fn_80254E74(s32,s32);
@@ -255,7 +255,6 @@ void fn_80252708(s32 arg0, s32 arg1, s32 arg2) {
     }
 }
 
-#pragma global_optimizer off
 void fn_802527C0(S8024BC74 *arg0, s32 arg1, s32 arg2, s32 arg3);
 
 void poolfill_80252228_3(void) {
@@ -314,7 +313,6 @@ void fn_802527C0(S8024BC74 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     fn_802546A4(0);
     fn_8024FBDC(arg0);
 }
-#pragma global_optimizer reset
 
 void fn_80252938(S8024BC74 *arg0, s32 arg1) {
     M2C_UNK fn_8024E658(s32, ...);

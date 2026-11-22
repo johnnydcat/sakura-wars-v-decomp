@@ -620,15 +620,15 @@ s32 fn_803B296C(S803B296C *arg0, void *arg1, void *arg2) {
     }
     fn_8037EEDC(arg1, 0, 0x4C);
     handle = arg0->f2C;
-    a = M2C_FIELD(arg2, volatile s32 *, 0xC);
+    a = M2C_FIELD(arg2, volatile s32 *, 0xC); /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
     b = M2C_FIELD(arg2, volatile s32 *, 0);
     c = M2C_FIELD(arg2, volatile s32 *, 4);
-    d = M2C_FIELD(arg2, volatile s32 *, 8);
-    e = M2C_FIELD(arg2, volatile s32 *, 0x10);
+    d = M2C_FIELD(arg2, s32 *, 8);
+    e = M2C_FIELD(arg2, s32 *, 0x10);
     M2C_FIELD(arg1, volatile s32 *, 0x20) = a;
     M2C_FIELD(arg1, volatile s32 *, 4) = b;
     M2C_FIELD(arg1, volatile s32 *, 0x10) = c;
-    M2C_FIELD(arg1, volatile s32 *, 0x14) = d;
+    M2C_FIELD(arg1, s32 *, 0x14) = d;
     M2C_FIELD(arg1, volatile s32 *, 0x24) = e;
     if (handle != NULL) {
         temp_r3 = fn_803AFE7C(handle);
@@ -640,10 +640,10 @@ s32 fn_803B296C(S803B296C *arg0, void *arg1, void *arg2) {
         ((S803B296C_p1 *)arg1)->fC = ((S803B296C_temp_r3 *)temp_r3)->fC;
     } else {
         c = M2C_FIELD(arg2, volatile s32 *, 0x1C);
-        b = M2C_FIELD(arg2, volatile s32 *, 0x20);
-        a = M2C_FIELD(arg2, volatile s32 *, 0x24);
+        b = M2C_FIELD(arg2, s32 *, 0x20);
+        a = M2C_FIELD(arg2, s32 *, 0x24);
         M2C_FIELD(arg1, volatile s32 *, 0) = c;
-        M2C_FIELD(arg1, volatile s32 *, 8) = b;
+        M2C_FIELD(arg1, s32 *, 8) = b;
         M2C_FIELD(arg1, volatile s32 *, 0xC) = a;
     }
     return 1;
@@ -816,7 +816,7 @@ extern "C" void fn_80255344(s32,void *,void *);
 extern "C" void DCFlushRangeNoSync(void *,u32);
 extern "C" void *memset(void *,int,u32);
 extern "C" void fn_8037413C(s32,void *,s32);
-#pragma opt_common_subs off
+#pragma opt_common_subs off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 #pragma opt_propagation off
 extern "C" void fn_803B2ED4(void *arg0) {
  s32 info[18];
@@ -835,7 +835,7 @@ extern "C" void fn_803B2ED4(void *arg0) {
  fn_8037413C(M2C_FIELD(((VStream *)arg0)->v6(),s32 *,0x3C),buffer,0);
  }
  if(((S8024BC74 *)arg0)->f4&0x80000000)
- ((S8024BC74 *)arg0)->f4=(M2C_FIELD(arg0,volatile u32 *,4)&0x7fffffff)|0x20000000;
+ ((S8024BC74 *)arg0)->f4=(M2C_FIELD(arg0,volatile u32 *,4)&0x7fffffff)|0x20000000; /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
  fn_8024C51C(((VStream *)arg0)->handle);
  }
  }

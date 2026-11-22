@@ -149,7 +149,7 @@ void *fn_80379718(void *arg0, void *arg1) {
     v11 = src->unk14[7];
     zero = 0;
     eight = 8;
-    M2C_FIELD(self, volatile s32 *, 0x38) = zero;
+    M2C_FIELD(self, volatile s32 *, 0x38) = zero; /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
     self->inner.unk38 = zero;
     self->inner.unk3C = eight;
     self->inner.unk40 = zero;

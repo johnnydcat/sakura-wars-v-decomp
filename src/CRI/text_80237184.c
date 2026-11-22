@@ -26,7 +26,7 @@ typedef struct T_S_criProcess8026E334_80237184_20AC { T_S_criProcess8026E334_802
 typedef struct S_criProcess8026E334_80237184 { S_criProcess8026E334_80237184_MEMBERS } S_criProcess8026E334_80237184;
 /* .bss of this file (0x80454AC0-0x80454AC8), in ROM order */
 
-volatile s32 lbl_80454AC0[1] = {0};
+s32 lbl_80454AC0[1] = {0};
 volatile s32 lbl_80454AC4[1] = {0};
 
 s32 fn_8027E748(s32, s32);

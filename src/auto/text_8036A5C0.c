@@ -701,7 +701,7 @@ void fn_8036B320(S8036B320 *arg0, u32 arg1, f32 farg0, f32 farg1) {
     extern const f32 lbl_805756F4;
     extern const f32 lbl_805756F0;
     f64 widened;
-    register f32 temp_f3;
+    f32 temp_f3;
     f32 temp_f4;
     f32 temp_f5;
     unsigned long temp_r5;
@@ -749,7 +749,7 @@ void fn_8036B3BC(Obj80439240 *arg0) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 s32 fn_8036B3F4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5) {
  s32 fn_8036BF48();

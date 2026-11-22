@@ -403,7 +403,7 @@ void fn_8036011C(Obj80438AC8 *arg0) {
     arg0->f22C = (f32) (fn_80215F2C() / (temp_f31 * temp_f30_2));
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 void fn_80360198(Obj80438AC8 *arg0,s32 arg1);
 void fn_80360198(Obj80438AC8 *arg0,s32 arg1) {
 f32 fn_80372FEC(void); f32 fn_80372FDC(void); s32 fn_80381544(f32);

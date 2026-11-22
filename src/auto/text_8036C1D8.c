@@ -357,7 +357,7 @@ void *fn_8036C6AC(S8036C6AC *arg0, void *arg1) {
     void *fn_8037CF7C(s32, s32);
     M2C_UNK fn_8037EDD0(void *, void *, s32);
     void *p;
-    register s32 size;
+    s32 size;
     u32 a;
     u32 b;
 
@@ -523,7 +523,7 @@ void fn_8036CB44(void) {
 
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 void * fn_8036CB48(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4);
 
 void *fn_8036CB48(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
@@ -595,7 +595,7 @@ M2C_UNK fn_8036CD14(ListObj *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 /* the first two constants of this file's float pool: they precede the int-to-float constant fn_8036CDEC creates, so
    they are defined before it, non-const (a visible const initialiser would be folded into a new literal) */

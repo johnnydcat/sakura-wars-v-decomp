@@ -143,7 +143,7 @@ fn_80243EF0((s32)e);
 return (s32)e;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 void fn_80243C54(Obj80412018 *arg0) {
 M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
