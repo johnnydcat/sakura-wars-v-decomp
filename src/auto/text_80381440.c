@@ -3089,7 +3089,7 @@ void fn_80381448(void) {
 
 void fn_803A0434(void *, u32);
 extern u8 lbl_8055B6A0[65536];
-extern u8 lbl_8056FAC8[8];
+extern u32 lbl_8056FAC8[2];
 /* The SDK's OSInitFastCast() (OSFastCast.h, as in the SS decomp, CC0): GQR2-5 for u8/u16/s8/s16 fast casts.
    mtspr of a GQR has no C form; the SDK itself writes it as inline asm. */
 static inline void OSInitFastCast(void) {
@@ -3116,7 +3116,7 @@ s32 fn_8038144C(void);
 #pragma dont_inline off
 s32 fn_8038144C(void) {
     OSInitFastCast();
-    fn_803A0434(lbl_8055B6A0, *(u32 *)lbl_8056FAC8);
+    fn_803A0434(lbl_8055B6A0, *(u32 *)((u8 *)lbl_8056FAC8));
     return 1;
 }
 #pragma pop
@@ -3773,3 +3773,17 @@ void fn_80386590(Color4f *arg0);
 
 void fn_803865B8(void);
 
+#pragma push
+#pragma cplusplus off
+#pragma force_active on
+#pragma explicit_zero_data on
+u32 lbl_8056FAC8[2] = {
+    0x00010000, 0
+};  /* 0x8056FAC8 size 0x8 */
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma force_active on
+u8 lbl_8055B6A0[65536] = {0};  /* 0x8055B6A0 */
+#pragma pop

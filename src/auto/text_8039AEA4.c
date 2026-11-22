@@ -5372,3 +5372,10 @@ void fn_803AF53C(void *arg0, const char *arg1, s32 *arg2);
 const f32 lbl_80575A58 = 1.0f;
 const f64 lbl_80575A60 = 0.003921568859368563;
 #pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma force_active on
+s32 lbl_80570BB8 = 0;  /* 0x80570BB8 */
+s32 lbl_80570BBC = 0;  /* 0x80570BBC */
+#pragma pop

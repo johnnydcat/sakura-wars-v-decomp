@@ -5036,3 +5036,19 @@ void fn_803AF53C(void *arg0, const char *arg1, s32 *arg2);
 #pragma cplusplus off
 u8 lbl_8056E008[0x18] = {0};
 #pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma force_active on
+s32 lbl_80570BB0 = 0;  /* 0x80570BB0 */
+s32 lbl_80570BB4 = 0;  /* 0x80570BB4 */
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma force_active on
+#pragma explicit_zero_data on
+s32 lbl_8056FBE8 = 1073741824;  /* 0x8056FBE8 */
+s32 lbl_8056FBEC = -65536;  /* 0x8056FBEC */
+s32 lbl_8056FBF0 = 65535;  /* 0x8056FBF0 size 0x8 */
+#pragma pop

@@ -263,7 +263,7 @@ void fn_803B00DC(void *arg0, s32 arg1) {
 M2C_UNK fn_803B00E4(void *arg0, s32 arg1);
 #pragma cplusplus reset
 M2C_UNK fn_803B00E4(void *arg0, s32 arg1) {
-    extern u8 lbl_80439FD0[];
+    extern void *lbl_80439FD0[20];
     
     
     
@@ -277,8 +277,8 @@ M2C_UNK fn_803B00E4(void *arg0, s32 arg1) {
         M2C_FIELD(arg0, void **, 0) = (u8 *) arg0 + 0x50;
         fn_803B1ECC((u8 *) arg0 + 0x50);
     }
-    M2C_FIELD(arg0, void **, 0x48) = lbl_80439FD0;
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0), void **, 0x10) = lbl_80439FD0 + 0x1C;
+    M2C_FIELD(arg0, void **, 0x48) = ((u8 *)lbl_80439FD0);
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0), void **, 0x10) = ((u8 *)lbl_80439FD0) + 0x1C;
     M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32 *, 0x160) = (u8 *) arg0 + 0x50 - M2C_FIELD(arg0, u8 **, 0);
     x = fn_8037EF34(0x53464444);
     M2C_FIELD(M2C_FIELD(arg0, void **, 0), u32 *, 0) = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
@@ -304,11 +304,11 @@ M2C_UNK fn_803B00E4(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" void *fn_803B01F0(VInit *arg0, s32 arg1) {
-    extern u8 lbl_80439FD0[];
+    extern void *lbl_80439FD0[20];
 
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, u8 **, 0x48) = lbl_80439FD0;
-        M2C_FIELD(M2C_FIELD(arg0, char **, 0), u8 **, 0x10) = lbl_80439FD0 + 0x1C;
+        M2C_FIELD(arg0, u8 **, 0x48) = ((u8 *)lbl_80439FD0);
+        M2C_FIELD(M2C_FIELD(arg0, char **, 0), u8 **, 0x10) = ((u8 *)lbl_80439FD0) + 0x1C;
         M2C_FIELD(M2C_FIELD(arg0, char **, 0), s32 *, 0x160) = (s32) arg0 + 0x50 - (s32) M2C_FIELD(arg0, char **, 0);
         arg0->init();
         if (arg1 != 0) {
@@ -861,3 +861,19 @@ void fn_803B3008(void *arg0, s32 arg1);
 
 s32 fn_803B302C(void *arg0);
 
+#pragma push
+#pragma cplusplus off
+#pragma force_active on
+#pragma explicit_zero_data on
+extern void fn_803B0B70();
+extern void fn_803B0B84();
+extern void fn_803B0B98();
+extern void fn_803B0BAC();
+void *lbl_80439FD0[20] = {
+    0, 0, &fn_803B01F0, &fn_803B09DC,
+    &fn_803B0B20, &fn_803B034C, &fn_803B0354, 0,
+    0, &fn_803B0BAC, &fn_803B0058, &fn_803B0B70,
+    &fn_803B26D4, &fn_803B256C, &fn_803B0B98, &fn_803B0B84,
+    0, 0, 0, 0
+};  /* 0x80439FD0 size 0x50 */
+#pragma pop

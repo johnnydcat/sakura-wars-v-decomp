@@ -19,7 +19,7 @@ u8 pad0[0xD98]; s32 active; u8 *data;
 u8 padDA0[0x34]; s32 mode; u32 unkDD8; u16 width,height; u32 unkDE0; u16 atlasWidth; u8 padDE6[0x52];
 u8 *pixels; void *unkE3C; void *texture; void *unkE44; s32 material; u8 *widths; f32 *uv; u16 atlasHeight; u16 padE56; f32 scaleX,scaleY;
 } FontAtlas643B4;
-extern u8 lbl_80438A60[];
+extern u32 lbl_80438A60[26];
 #include "stdarg.h"
 typedef struct SortEntry803634 { u64 key; u32 value; u32 extra; } SortEntry803634;
 
@@ -1590,10 +1590,10 @@ void *fn_8035FF34(void *arg0, s32 arg1) {
     void fn_8036011C(void *);
     void fn_80360198(void *, s32);
     s32 fn_80372FCC(void);
-    extern u8 lbl_80438AC8[];
+    extern void *lbl_80438AC8[6];
 
     fn_803624D8(arg0, 0x40);
-    M2C_FIELD(arg0, void **, 0x10) = lbl_80438AC8;
+    M2C_FIELD(arg0, void **, 0x10) = ((u8 *)lbl_80438AC8);
     M2C_FIELD(arg0, s32 *, 0x1F8) = 1;
     M2C_FIELD(arg0, s32 *, 0x208) = 0;
     M2C_FIELD(arg0, s32 *, 0x20C) = 0;
@@ -1691,7 +1691,7 @@ void fn_80360198(void *arg0,s32 arg1) {
 f32 fn_80372FEC(void); f32 fn_80372FDC(void); s32 fn_80381544(f32);
 f32 x; f32 y;
 if(arg1<0 || arg1>=12)arg1=0;
-M2C_FIELD(arg0,u16*,0x1F4)=M2C_FIELD(lbl_80438A60+arg1*8,u16*,4);
+M2C_FIELD(arg0,u16*,0x1F4)=M2C_FIELD(((u8 *)lbl_80438A60)+arg1*8,u16*,4);
 x=fn_80372FEC();y=fn_80372FDC();
 M2C_FIELD(arg0,s32*,0x20C)=fn_80381544(x);
 M2C_FIELD(arg0,s32*,0x210)=fn_80381544(y);
@@ -2332,3 +2332,25 @@ s32 fn_80365934(s32 arg0, s32 arg1, s32 unused, s32 arg3);
 #pragma opt_lifetimes off
 #pragma opt_lifetimes off
 
+#pragma push
+#pragma cplusplus off
+#pragma force_active on
+#pragma explicit_zero_data on
+u32 lbl_80438A60[26] = {
+    0, 0x00050000, 1, 0x00250000, 2, 0x00110000, 3, 0x00090000,
+    4, 0x00690000, 5, 0x00340000, 6, 0x00780000, 7, 0x00460000,
+    8, 0x00260000, 9, 0x00520000, 0x0000000A, 0x004A0000, 0x0000000B, 0x006A0000,
+    0x0000000C, 0x006A0000
+};  /* 0x80438A60 size 0x68 */
+void *lbl_80438AC8[6] = {
+    0, 0, &fn_8035FFEC, &fn_80363674,
+    &fn_803639AC, 0
+};  /* 0x80438AC8 size 0x18 */
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma force_active on
+void *lbl_80570978 = 0;  /* 0x80570978 */
+void *lbl_8057097C = 0;  /* 0x8057097C */
+#pragma pop

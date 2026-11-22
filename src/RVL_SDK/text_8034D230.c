@@ -3266,3 +3266,13 @@ extern u8 lbl_804E8080[128];
 extern u8 lbl_804F7600[4608];
 extern u8 lbl_804F8800[4608];
 extern u8 lbl_804F9A00[3456];
+
+#pragma push
+#pragma cplusplus off
+#pragma force_active on
+s32 __OSNextPartitionType = 0;  /* 0x80570718 */
+s32 lbl_8057071C = 0;  /* 0x8057071C */
+s32 lbl_80570720 = 0;  /* 0x80570720 */
+s32 __OSInReboot = 0;  /* 0x80570724 */
+s32 lbl_80570728 = 0;  /* 0x80570728 */
+#pragma pop

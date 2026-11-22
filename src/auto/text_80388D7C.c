@@ -4976,3 +4976,69 @@ void fn_803AF448(void *arg0);
 void * fn_803AF4B4(void *arg0, s32 arg1);
 
 void fn_803AF53C(void *arg0, const char *arg1, s32 *arg2);
+
+#pragma push
+#pragma cplusplus off
+#pragma force_active on
+u32 lbl_80570AF0 = 0;  /* 0x80570AF0 */
+s32 lbl_80570AF4 = 0;  /* 0x80570AF4 */
+s32 lbl_80570AF8 = 0;  /* 0x80570AF8 */
+s32 lbl_80570AFC = 0;  /* 0x80570AFC */
+Color4b lbl_80570B00 = {0};  /* 0x80570B00 */
+Color4b lbl_80570B04 = {0};  /* 0x80570B04 */
+s32 lbl_80570B08 = 0;  /* 0x80570B08 */
+s32 lbl_80570B0C = 0;  /* 0x80570B0C */
+s32 lbl_80570B10 = 0;  /* 0x80570B10 */
+s32 lbl_80570B14 = 0;  /* 0x80570B14 */
+s32 lbl_80570B18 = 0;  /* 0x80570B18 */
+s32 lbl_80570B1C = 0;  /* 0x80570B1C */
+f32 lbl_80570B20 = 0;  /* 0x80570B20 */
+f32 lbl_80570B24 = 0;  /* 0x80570B24 */
+f32 lbl_80570B28 = 0;  /* 0x80570B28 */
+s32 lbl_80570B2C = 0;  /* 0x80570B2C */
+s32 lbl_80570B30 = 0;  /* 0x80570B30 */
+s32 lbl_80570B34 = 0;  /* 0x80570B34 */
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma force_active on
+#pragma explicit_zero_data on
+s32 lbl_8056FB10 = -1;  /* 0x8056FB10 */
+s32 lbl_8056FB14 = 1;  /* 0x8056FB14 */
+f32 lbl_8056FB18 = 100000.0f;  /* 0x8056FB18 */
+u8 lbl_8056FB1C[4] = { 255, 0, 0, 255 };  /* 0x8056FB1C */
+f32 lbl_8056FB20 = 0.5f;  /* 0x8056FB20 */
+s32 lbl_8056FB24 = 1;  /* 0x8056FB24 */
+s32 lbl_8056FB28 = 1;  /* 0x8056FB28 */
+s32 lbl_8056FB2C = 4;  /* 0x8056FB2C */
+s32 lbl_8056FB30 = 5;  /* 0x8056FB30 */
+f32 lbl_8056FB34 = -240.0f;  /* 0x8056FB34 */
+f32 lbl_8056FB38 = 240.0f;  /* 0x8056FB38 */
+f32 lbl_8056FB3C = -320.0f;  /* 0x8056FB3C */
+f32 lbl_8056FB40 = 320.0f;  /* 0x8056FB40 */
+f32 lbl_8056FB44 = 0.5f;  /* 0x8056FB44 */
+f32 lbl_8056FB48 = 0.5f;  /* 0x8056FB48 */
+f32 lbl_8056FB4C = 0.5f;  /* 0x8056FB4C */
+f32 lbl_8056FB50 = 0.5f;  /* 0x8056FB50 */
+__declspec(section ".sdata") const s32 lbl_8056FB54 = 1;  /* 0x8056FB54 */
+f32 lbl_8056FB58 = 1.0f;  /* 0x8056FB58 */
+f32 lbl_8056FB5C = -1.0f;  /* 0x8056FB5C */
+s32 lbl_8056FB60 = 152;  /* 0x8056FB60 */
+f32 lbl_8056FB64 = 1.0f;  /* 0x8056FB64 */
+f32 lbl_8056FB68 = 0.800000011920929f;  /* 0x8056FB68 */
+Color4b lbl_8056FB6C = { 4, 4, 4, 4 };  /* 0x8056FB6C */
+u32 lbl_8056FB70 = 2;  /* 0x8056FB70 size 0x8 */
+s32 lbl_8056FB78[2] = { 2, 1 };  /* 0x8056FB78 size 0x8 */
+s32 lbl_8056FB80[2] = { 1, 2 };  /* 0x8056FB80 size 0x8 */
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma force_active on
+u32 lbl_8056D620[6] = {0};  /* 0x8056D620 */
+u8 lbl_8056D638[640] = {0};  /* 0x8056D638 */
+u8 lbl_8056D8B8[80] = {0};  /* 0x8056D8B8 */
+u8 lbl_8056D908[768] = {0};  /* 0x8056D908 */
+f32 lbl_8056DC08[14] = {0};  /* 0x8056DC08 */
+#pragma pop

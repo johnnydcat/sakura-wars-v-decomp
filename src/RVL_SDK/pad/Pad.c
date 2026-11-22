@@ -5,7 +5,7 @@
 
 u8  GameChoice : (OS_BASE_CACHED | 0x30E3);
 
-extern u32 __PADSpec;
+u32 __PADSpec;
 
 BOOL __PADDisableRecalibration(BOOL disable) {
     BOOL enabled, prev;
@@ -21,3 +21,4 @@ BOOL __PADDisableRecalibration(BOOL disable) {
     OSRestoreInterrupts(enabled);
     return prev;
 }
+

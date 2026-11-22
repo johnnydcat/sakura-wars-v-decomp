@@ -3460,3 +3460,24 @@ void fn_8038669C(void)
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B31EC)(void) = (void (*)(void))fn_8038669C;
 #pragma force_active reset
+
+#pragma push
+#pragma cplusplus off
+#pragma force_active on
+f32 lbl_80570AC8 = 0;  /* 0x80570AC8 */
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma force_active on
+#pragma explicit_zero_data on
+f32 lbl_8056FAD0 = 480.0f;  /* 0x8056FAD0 size 0x8 */
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma force_active on
+void *lbl_8056D570[4] = {0};  /* 0x8056D570 */
+u8 lbl_8056D580[96] = {0};  /* 0x8056D580 */
+Color4f lbl_8056D5E0 = {0};  /* 0x8056D5E0 */
+#pragma pop

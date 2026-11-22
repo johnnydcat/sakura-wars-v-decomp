@@ -8,7 +8,7 @@ typedef const void *Arg8038CDD8;
 extern s32 lbl_8056E020[];
 extern u8 lbl_8056E4A0[];
 extern u8 lbl_8056E558[];
-extern u8 lbl_803DB958[];
+extern const u32 lbl_803DB958[4];
 static inline u8 *BlockE020(u32 off) { return (u8 *)lbl_8056E020 + off; }
 #pragma push
 #pragma dont_inline off
@@ -4096,7 +4096,7 @@ void fn_803A2D3C(s32 arg0, const s32 *arg1, const s32 *arg2, s32 arg3, void (*ar
 void fn_803A2D3C(s32 arg0, const s32 *arg1, const s32 *arg2, s32 arg3, void (*arg4)(), void (*arg5)());
 #pragma cplusplus reset
 void fn_803A2D3C(s32 arg0, const s32 *obj1, const s32 *obj2, s32 arg3, void (*callback4)(), void (*callback5)()) {
-    extern u8 lbl_803DB958[];
+    extern const u32 lbl_803DB958[4];
     long i;
     long j;
     s32 dest;
@@ -4118,7 +4118,7 @@ void fn_803A2D3C(s32 arg0, const s32 *obj1, const s32 *obj2, s32 arg3, void (*ca
     width = obj1[0];
     count = obj1[1];
     if (mode) table = (s32)(obj1 + 6);
-    else table = (s32)lbl_803DB958;
+    else table = (s32)((u8 *)lbl_803DB958);
     if (width >= count) {
         do {
             for (j=0; j<count && remaining>0; j++,remaining--,dest+=16)
@@ -6420,3 +6420,12 @@ void fn_803AF53C(void *arg0, const char *arg1, s32 *arg2);
 #pragma cplusplus reset
 void fn_803AF53C(void *arg0, const char *arg1, s32 *arg2);
 #pragma use_lmw_stmw reset
+
+#pragma push
+#pragma cplusplus off
+#pragma force_active on
+#pragma explicit_zero_data on
+const u32 lbl_803DB958[4] = {
+    0, 0, 0, 0
+};  /* 0x803DB958 size 0x10 */
+#pragma pop

@@ -5550,3 +5550,2570 @@ void * fn_803AF4B4(void *arg0, s32 arg1);
 #pragma use_lmw_stmw on
 void fn_803AF53C(void *arg0, const char *arg1, s32 *arg2);
 #pragma use_lmw_stmw reset
+
+#pragma push
+#pragma cplusplus off
+#pragma force_active on
+s32 lbl_80570B90 = 0;  /* 0x80570B90 */
+#pragma pop
+
+/* ---- 0x80398F60-0x80399ADC (was text_80398F60.c): the same file. Its tables lbl_803DB640/lbl_803DB680 lie inside this
+   file's .rodata (between lbl_803DB600 and lbl_803DB6B0, which this file's first part uses). */
+/* Functions from 0x80398F60 to 0x80399ADC, a part of text_80395B64.c cut where an original source file begins (its data is first in its sections). */
+
+
+
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+#pragma pop
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+#pragma pop
+#pragma push
+#pragma dont_inline off
+#pragma pop
+
+
+
+
+#pragma push
+#pragma dont_inline off
+#pragma pop
+
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+#pragma pop
+
+
+extern const f32 lbl_80575A20,lbl_80575A24;
+#pragma cplusplus on
+#pragma cplusplus reset
+
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+#pragma global_optimizer off
+#pragma pop
+
+
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+#pragma pop
+
+
+#pragma function_align 4
+#include "stdarg.h"
+
+
+
+
+
+
+
+
+#pragma cplusplus on
+#pragma cplusplus reset
+
+
+
+
+
+
+
+
+
+
+
+extern const PaletteDesc98D20 lbl_803DB600[4];
+extern const u16 lbl_803DB640[0x20];
+extern const u32 lbl_803DB680[0xC];
+extern const u16 lbl_803DB6B0[0x20];
+extern const u16 lbl_803DB6F0[0x40];
+extern const u16 lbl_803DB770[0x10];
+
+#pragma push
+#pragma dont_inline off
+#pragma pop
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+#pragma pop
+
+#pragma push
+#pragma dont_inline off
+#pragma pop
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+
+#pragma push
+#pragma pop
+
+
+
+
+
+#pragma opt_lifetimes off
+#pragma opt_lifetimes reset
+
+
+
+
+
+
+#pragma scheduling off
+#pragma scheduling reset
+
+
+
+
+#pragma dont_inline on
+
+
+
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+
+
+
+
+#pragma push
+#pragma global_optimizer on
+#pragma optimization_level 3
+#pragma opt_propagation off
+#pragma opt_lifetimes off
+#pragma pop
+
+
+#pragma opt_lifetimes off
+#pragma opt_lifetimes reset
+
+
+#pragma push
+#pragma auto_inline off
+
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw reset
+
+#pragma pop
+
+#pragma dont_inline on
+#pragma dont_inline off
+
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw on
+#pragma dont_inline on
+#pragma use_lmw_stmw reset
+
+#pragma push
+#pragma opt_common_subs off
+#pragma pop
+
+#pragma global_optimizer off
+#pragma global_optimizer reset
+
+
+
+
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+
+
+
+
+
+#pragma scheduling 750
+#pragma scheduling reset
+
+#pragma dont_inline off
+#pragma dont_inline off
+#pragma dont_inline off
+#pragma dont_inline off
+#pragma dont_inline off
+#pragma push
+#pragma opt_lifetimes off
+#pragma pop
+#pragma use_lmw_stmw on
+#pragma opt_common_subs off
+#pragma dont_inline on
+#pragma opt_common_subs reset
+#pragma use_lmw_stmw reset
+
+#pragma push
+#pragma dont_inline on
+#pragma global_optimizer off
+#pragma global_optimizer reset
+#pragma pop
+
+
+#pragma dont_inline off
+#pragma dont_inline off
+#pragma dont_inline off
+#pragma push
+#pragma opt_lifetimes off
+#define CP(d, s) {struct {const V4M *p;} ptr; ptr.p = &(s); (d).x=ptr.p->x; (d).y=ptr.p->y; (d).z=ptr.p->z; (d).w=ptr.p->w;}
+#undef CP
+#pragma pop
+
+
+
+#pragma use_lmw_stmw reset
+
+
+#pragma push
+#pragma opt_strength_reduction off
+#pragma push
+#pragma opt_strength_reduction off
+#pragma opt_lifetimes off
+#pragma opt_lifetimes reset
+#pragma pop
+
+#pragma push
+#pragma cplusplus on
+#pragma opt_prologue on
+#pragma push
+#pragma cplusplus on
+#pragma scheduling 750
+#pragma push
+#pragma cplusplus on
+#pragma opt_lifetimes off
+#pragma push
+#pragma cplusplus on
+#pragma opt_prologue off
+#pragma opt_prologue on
+#pragma opt_prologue off
+#pragma cplusplus reset
+#pragma pop
+#pragma cplusplus reset
+#pragma pop
+#pragma cplusplus reset
+#pragma pop
+#pragma cplusplus reset
+#pragma pop
+
+#pragma pop
+
+
+
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw reset
+
+
+#pragma use_lmw_stmw on
+#pragma opt_lifetimes off
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma opt_propagation off
+#pragma opt_propagation reset
+#pragma push
+#pragma global_optimizer off
+#pragma dont_inline on
+#pragma pop
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw reset
+
+
+
+
+
+#pragma dont_inline on
+#pragma push
+#pragma global_optimizer off
+#pragma pop
+
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+#pragma opt_lifetimes off
+#pragma use_lmw_stmw on
+#pragma opt_lifetimes off
+#pragma use_lmw_stmw on
+#pragma opt_lifetimes off
+#pragma use_lmw_stmw on
+#pragma opt_lifetimes off
+#pragma use_lmw_stmw on
+#pragma opt_lifetimes reset
+#pragma use_lmw_stmw on
+#pragma opt_lifetimes reset
+#pragma use_lmw_stmw on
+#pragma opt_lifetimes reset
+#pragma use_lmw_stmw on
+#pragma opt_lifetimes reset
+#pragma use_lmw_stmw on
+
+
+#pragma push
+#pragma use_lmw_stmw on
+#pragma scheduling 750
+#pragma scheduling 7400
+#pragma scheduling 750
+#pragma push
+#pragma use_lmw_stmw on
+#pragma scheduling 601
+#pragma scheduling 601
+#pragma scheduling reset
+#pragma use_lmw_stmw reset
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+
+#pragma push
+#pragma opt_lifetimes off
+#pragma pop
+
+#pragma use_lmw_stmw reset
+
+#pragma pop
+
+#pragma use_lmw_stmw on
+
+
+#pragma use_lmw_stmw reset
+
+
+
+
+
+
+
+
+
+
+#pragma push
+#pragma cplusplus on
+#pragma dont_inline off
+#pragma auto_inline on
+#pragma inline_depth 8
+#pragma push
+#pragma cplusplus on
+#pragma dont_inline off
+#pragma auto_inline on
+#pragma inline_depth 8
+#pragma opt_lifetimes on
+#pragma opt_lifetimes reset
+#pragma pop
+#pragma opt_lifetimes reset
+#pragma pop
+
+#pragma global_optimizer off
+#pragma global_optimizer reset
+
+#pragma push
+#pragma scheduling 750
+#pragma push
+#pragma scheduling 750
+#pragma pop
+
+#pragma dont_inline off
+#pragma optimization_level 4
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+#pragma scheduling reset
+#pragma scheduling 7400
+#pragma scheduling reset
+
+#pragma push
+#pragma auto_inline off
+
+#pragma dont_inline on
+#pragma dont_inline reset
+
+
+#pragma pop
+
+
+#pragma use_lmw_stmw on
+#pragma dont_inline on
+#pragma use_lmw_stmw reset
+
+
+
+
+#pragma dont_inline on
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+
+
+
+#pragma use_lmw_stmw on
+
+#pragma global_optimizer off
+#pragma global_optimizer reset
+
+
+#pragma opt_lifetimes off
+#pragma opt_lifetimes reset
+
+
+
+
+
+
+
+
+#pragma push
+#pragma auto_inline off
+
+
+
+#pragma pop
+
+
+
+
+
+#pragma dont_inline on
+
+
+
+
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw reset
+
+
+
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw reset
+
+
+
+#pragma use_lmw_stmw on
+
+
+
+#pragma opt_dead_code off
+
+#pragma use_lmw_stmw reset
+
+
+
+#pragma global_optimizer off
+#pragma dont_inline off
+#pragma global_optimizer off
+#pragma dont_inline off
+#pragma global_optimizer off
+#pragma dont_inline off
+#pragma global_optimizer off
+#pragma dont_inline off
+#pragma global_optimizer off
+#pragma dont_inline off
+#pragma opt_lifetimes off
+#pragma opt_lifetimes reset
+#pragma global_optimizer reset
+#pragma global_optimizer reset
+#pragma global_optimizer reset
+#pragma global_optimizer reset
+#pragma global_optimizer reset
+
+
+#pragma use_lmw_stmw on
+
+
+#pragma scheduling 750
+#pragma scheduling reset
+
+#pragma global_optimizer off
+#pragma global_optimizer reset
+
+
+#pragma use_lmw_stmw reset
+
+
+
+
+
+#pragma dont_inline on
+#pragma dont_inline reset
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+
+
+#pragma scheduling on
+#pragma push
+#pragma opt_prolog off
+#pragma pop
+
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
+
+
+
+#pragma pop
+
+
+
+#pragma dont_inline on
+#pragma opt_propagation on
+#pragma dont_inline on
+#pragma opt_propagation on
+#pragma global_optimizer off
+#pragma push
+#pragma opt_lifetimes off
+#pragma pop
+#pragma global_optimizer reset
+
+#pragma use_lmw_stmw on
+#pragma dont_inline off
+#pragma auto_inline off
+#pragma opt_lifetimes on
+#pragma opt_loop_invariants on
+#pragma opt_loop_invariants reset
+#pragma dont_inline reset
+#pragma use_lmw_stmw reset
+
+#pragma push
+#pragma auto_inline off
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+#pragma pop
+
+
+
+
+
+
+#pragma push
+#pragma auto_inline off
+#pragma push
+#pragma dont_inline off
+#pragma use_lmw_stmw off
+#pragma opt_propagation off
+#pragma pop
+
+#pragma push
+#pragma dont_inline on
+#pragma pop
+
+
+
+#pragma push
+#pragma dont_inline on
+#pragma pop
+
+
+
+
+
+
+
+
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+
+
+
+
+
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+#pragma dont_inline on
+#pragma global_optimizer off
+#pragma global_optimizer reset
+#pragma dont_inline off
+
+#pragma push
+#pragma dont_inline on
+#pragma scheduling on
+#pragma opt_lifetimes off
+#pragma opt_lifetimes reset
+
+#pragma opt_lifetimes off
+#pragma opt_lifetimes reset
+
+#pragma global_optimizer on
+#pragma opt_propagation off
+#pragma opt_common_subs off
+#pragma opt_common_subs reset
+#pragma opt_propagation reset
+#pragma global_optimizer reset
+
+#pragma opt_lifetimes off
+#pragma opt_lifetimes off
+#pragma opt_lifetimes off
+
+
+#pragma pop
+
+#pragma dont_inline on
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+#pragma dont_inline off
+
+
+
+#pragma dont_inline on
+#pragma dont_inline off
+
+#pragma push
+#pragma auto_inline off
+
+#pragma push
+#pragma auto_inline off
+
+
+#pragma pop
+
+#pragma pop
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#pragma opt_propagation off
+#pragma opt_propagation reset
+
+
+
+#pragma push
+#pragma dont_inline on
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma pop
+
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma pool_data on
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma pool_data on
+#pragma opt_propagation reset
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma pool_data on
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma pool_data on
+#pragma opt_propagation reset
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma pool_data on
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma pool_data on
+#pragma opt_propagation reset
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma pool_data on
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma pool_data on
+#pragma opt_propagation reset
+#pragma cplusplus off
+#pragma cplusplus reset
+#define MULC(m) (((((c0 * ((m) & 0xFF) + 0xFF) >> 8) | ((c1 * (((m) >> 8) & 0xFF) + 0xFF) & 0xFFFFFF00))) | ((((c3 * ((m) >> 24) + 0xFF) << 16) & 0xFF000000) | (((c2 * (((m) >> 16) & 0xFF) + 0xFF) << 8) & 0xFFFF0000)))
+#undef MULC
+#pragma dont_inline reset
+#pragma dont_inline reset
+
+#pragma use_lmw_stmw on
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw on
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw on
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma use_lmw_stmw reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma push
+#pragma auto_inline off
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma pop
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma dont_inline on
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma dont_inline reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma dont_inline on
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma global_optimizer on
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma global_optimizer reset
+
+#pragma dont_inline off
+
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma push
+#pragma scheduling 750
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma pop
+
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma dont_inline on
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma opt_propagation off
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma opt_propagation reset
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma push
+#pragma dont_inline off
+#pragma global_optimizer on
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma pop
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma push
+#pragma auto_inline off
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma pop
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma push
+#pragma auto_inline off
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma pop
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma dont_inline off
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma opt_lifetimes off
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma opt_lifetimes reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw on
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw on
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw on
+#pragma push
+#pragma opt_propagation off
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma pop
+#pragma push
+#pragma scheduling 7400
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma pop
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw on
+#pragma cplusplus off
+#pragma cplusplus reset
+
+
+#pragma opt_strength_reduction off
+#pragma opt_common_subs on
+#pragma opt_strength_reduction off
+#pragma opt_common_subs on
+#pragma push
+#pragma opt_lifetimes on
+#pragma opt_lifetimes off
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma use_lmw_stmw on
+#pragma dont_inline off
+#pragma auto_inline off
+#pragma opt_strength_reduction on
+#pragma use_lmw_stmw on
+#pragma dont_inline off
+#pragma auto_inline off
+#pragma use_lmw_stmw on
+#pragma dont_inline off
+#pragma push
+#pragma opt_lifetimes on
+#pragma opt_strength_reduction on
+#pragma auto_inline off
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma cplusplus off
+#pragma cplusplus reset
+M2C_UNK fn_80398F60(TextureInfo8F60 *tex,u32 format,s32 dataArg,s32 widthArg,u32 height,s32 mip){
+s32 n;u32 x;u32 y;u32 row,group,col,tile;u32 pos;
+u8 *src;u8 *q;u32 width=widthArg;u8 *data=(u8*)dataArg;
+void DCFlushRange(void*,u32);void fn_8039EBFC();
+
+u16 plane1[16],plane2[16];
+u32 bytes;u32 i;s32 offset;
+bytes=(tex->bits*(width*height))>>3;
+tex->width=width;tex->height=height;tex->unk58=0;
+tex->logw=0;for(i=width-1;i;i>>=1)tex->logw++;
+tex->logh=0;for(i=height-1;i;i>>=1)tex->logh++;
+if(mip)tex->mips=lbl_803DB680[tex->logw];else tex->mips=1;
+if(data){
+src=(u8*)fn_80388C88();
+if(tex->format==9){
+if(!(tex->flags&0x80)||height<64||width<128)fn_80398738((s32)src,data,width,height,(void(*)(s32,s32,s32))fn_80398650);
+else fn_803987C8((s32)src,data,width,height,fn_80398650);
+{n=0;
+for(y=0;y<height;y++){x=0;if(width){row=y&3;group=y>>2;for(;x<width;n++,x++){col=x&7;tile=x>>3;pos=((tile+group*((width+7)>>3))<<5)+(col+row*8);data[pos]=src[n];}}}}
+}else if(tex->format==8){
+if(!(tex->flags&0x80)||height<128||width<128)fn_803988D0((s32)src,data,width,height,(void(*)(s32,s32,s32))fn_80398650);
+else fn_80398960((s32)src,data,width,height,(void(*)(s32,s32,s32))fn_80398650);
+{n=0;
+for(y=0;y<height;y++){x=0;if(width)for(;x<width;x++){u8 value=src[n++];pos=(((x>>3)+(y>>3)*((width+7)>>3))<<5)+(((x>>1)&3)+(y&7)*4);if(!(x&1)){u32 old=data[pos]&15;data[pos]=old|(value<<4);}else{u32 old=data[pos]&240;data[pos]=old|value;}}}}
+}else if(tex->format==4){
+if(!(tex->flags&0x80)||height<64||width<64)fn_80398B74((s32)src,(s32)data,width,height,(void(*)(s32,s32,s32,s32))fn_80398658);
+else fn_80398C00((s32)src,(s32)data,width,height,(M2C_UNK(*)(s32,s32,s32,s32))fn_80398658);
+{n=0;
+for(y=0;y<height;y++){x=0;if(width){row=y&3;group=y>>2;for(;x<width;n++,x++){col=x&3;tile=x>>2;pos=((tile+group*((width+3)>>2))<<5)+(col+row*4);((u16*)data)[pos]=((u16*)src)[n];}}}}
+}else if(tex->format==6 && (tex->flags&0x80)){
+u8 *block;
+fn_80398B74((s32)src,(s32)data,width,height,(void(*)(s32,s32,s32,s32))fn_803986D4);
+block=data;q=src;
+{n=0;
+for(y=0;y<height;y++){x=0;if(width)for(;x<width;x++){pos=(((x>>2)+(y>>2)*((width+3)>>2))<<4)+((x&3)+(y&3)*4);if(pos>(width*height))pos=n;((u32*)data)[pos]=*(u32*)q;q+=4;n++;}}
+if(height>8||width>8)for(y=0;y<height;y++)for(x=0;x<width;x+=16){u16 *p=(u16*)block;for(i=0;i<16;i++){plane1[i]=*p++;plane2[i]=*p++;}fn_8039EBFC(block,plane1,32);fn_8039EBFC(block+32,plane2,32);block+=64;}
+}}
+DCFlushRange(data,(tex->bits*(width*height))>>3);
+}
+{u32 minw=lbl_803DB640[format*8],minh=lbl_803DB640[format*8+1];offset=0;
+for(i=0;i<tex->mips;i++){
+u32 w;u8 bits;u32 h;
+tex->levels[i]=data;tex->offsets[i]=offset;
+{u8 size=width>>6;tex->sizes[i]=size;if(!size)tex->sizes[i]=1;}
+bits=tex->bits;{u32 sz=(u32)(bits*width);data+=(((sz*height)>>3)+15)&~15;}
+if(width==height){w=width;h=height;}else if(width<height){w=width;if(width<minw)w=minw;h=height;}else{w=width;if(width<minw)w=minw;h=height;if(height<minh)h=minh;}
+{u32 sz=(u32)(bits*w);offset+=(u16)((((sz*h)>>3)+255)>>8);}
+if(width>1)width>>=1;if(height>1)height>>=1;
+}}
+for(;i<7;i++){tex->levels[i]=0;tex->offsets[i]=0;tex->sizes[i]=0;}
+{u32 flags=tex->flags;tex->total=offset;tex->flags=(flags|0x8000)|(format&15);}return bytes;
+}
+#pragma pop
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma opt_lifetimes reset
+
+#pragma auto_inline reset
+#pragma dont_inline reset
+#pragma use_lmw_stmw reset
+#pragma opt_strength_reduction reset
+
+#pragma use_lmw_stmw on
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma dont_inline on
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma dont_inline off
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+#pragma pop
+#pragma dont_inline on
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma dont_inline on
+#pragma opt_lifetimes reset
+#pragma opt_common_subs reset
+
+#pragma global_optimizer off
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma dont_inline on
+#pragma global_optimizer reset
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma push
+#pragma global_optimizer on
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma pop
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma dont_inline on
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma dont_inline off
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma dont_inline on
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma push
+#pragma dont_inline on
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma pop
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma dont_inline off
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma push
+#pragma auto_inline off
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma pop
+
+#pragma dont_inline on
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma opt_propagation off
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma opt_propagation reset
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw on
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma use_lmw_stmw reset
+
+#pragma dont_inline off
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma dont_inline on
+#pragma cplusplus off
+#pragma cplusplus reset
+
+
+
+
+
+
+
+
+
+#pragma push
+#pragma global_optimizer off
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma pop
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma dont_inline off
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma push
+#pragma auto_inline off
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma pop
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+
+#pragma push
+#pragma global_optimizer on
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma pop
+
+#pragma opt_strength_reduction off
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma push
+#pragma opt_propagation off
+#pragma opt_common_subs off
+#pragma push
+#pragma global_optimizer on
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma pop
+#pragma pop
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+#pragma cplusplus off
+#pragma cplusplus reset
+
+    
+    
+    
+    
+
+
+
+
+
+
+#pragma opt_lifetimes off
+#pragma opt_propagation off
+#pragma opt_propagation reset
+#pragma opt_lifetimes reset
+
+
+
+
+
+
+
+
+
+
+
+
+
+#pragma dont_inline on
+
+
+
+
+
+
+#pragma push
+#pragma dont_inline off
+#pragma pop
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#pragma push
+#pragma opt_strength_reduction off
+#pragma pop
+
+
+
+#pragma push
+#pragma optimization_level 3
+#pragma pop
+#pragma global_optimizer off
+#pragma global_optimizer reset
+
+#pragma opt_common_subs off
+#pragma opt_common_subs reset
+
+
+
+
+
+
+
+
+
+
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+#pragma global_optimizer on
+#pragma opt_lifetimes off
+#pragma pop
+
+#pragma push
+#pragma dont_inline off
+#pragma global_optimizer off
+#pragma pop
+
+#pragma push
+#pragma dont_inline off
+#pragma global_optimizer off
+#pragma pop
+
+#pragma push
+#pragma dont_inline off
+#pragma global_optimizer off
+#pragma pop
+
+#pragma push
+#pragma opt_lifetimes on
+#pragma scheduling on
+#pragma pop
+
+
+
+
+
+
+
+
+
+
+
+
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+
+
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+
+
+
+
+
+
+
+#pragma dont_inline on
+#pragma dont_inline off
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+#pragma dont_inline off
+
+
+#pragma dont_inline on
+
+
+#pragma dont_inline off
+
+
+#pragma scheduling off
+#pragma opt_lifetimes off
+#pragma opt_lifetimes reset
+#pragma scheduling reset
+
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+
+
+
+
+
+
+
+
+
+
+
+#pragma push
+#pragma auto_inline off
+
+
+
+#pragma pop
+
+
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+
+
+
+
+
+
+
+#pragma dont_inline on
+
+
+
+#pragma scheduling 750
+#pragma scheduling reset
+#pragma dont_inline on
+
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma push
+#pragma opt_store_scheduling on
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma push
+#pragma opt_lifetimes off
+#pragma opt_store_scheduling off
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma push
+#pragma opt_store_scheduling off
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma push
+#pragma opt_store_scheduling off
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma push
+#pragma opt_store_scheduling on
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma push
+#pragma opt_lifetimes off
+#pragma opt_store_scheduling off
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma push
+#pragma opt_store_scheduling off
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma push
+#pragma opt_store_scheduling on
+#pragma opt_store_scheduling on
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma push
+#pragma opt_lifetimes off
+#pragma opt_store_scheduling off
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma push
+#pragma opt_store_scheduling off
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma push
+#pragma opt_store_scheduling on
+#pragma opt_store_scheduling on
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma push
+#pragma opt_lifetimes off
+#pragma opt_store_scheduling off
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma push
+#pragma opt_store_scheduling off
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma push
+#pragma opt_store_scheduling on
+#pragma scheduling 750
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+
+#pragma dont_inline off
+
+
+
+
+
+
+
+
+
+
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+
+#pragma push
+#pragma opt_common_subs off
+#pragma pop
+
+#pragma push
+#pragma dont_inline on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+#pragma pop
+
+
+
+
+#pragma opt_common_subs reset
+#pragma opt_propagation reset
+#pragma scheduling 750
+#pragma push
+#pragma scheduling 745
+#pragma pop
+#pragma opt_propagation reset
+#pragma opt_common_subs reset
+#pragma peephole reset
+
+
+
+#pragma dont_inline on
+
+
+#pragma global_optimizer off
+#pragma use_lmw_stmw off
+#pragma use_lmw_stmw reset
+#pragma global_optimizer reset
+
+#pragma dont_inline reset
+
+
+#pragma dont_inline on
+#pragma dont_inline off
+
+#pragma dont_inline on
+#pragma dont_inline off
+
+#pragma dont_inline on
+#pragma dont_inline off
+
+#pragma dont_inline on
+#pragma dont_inline off
+
+#pragma dont_inline on
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+
+
+
+
+#pragma dont_inline off
+
+
+
+
+
+#pragma dont_inline on
+
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+#pragma dont_inline off
+
+#pragma dont_inline on
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma global_optimizer off
+#pragma global_optimizer reset
+
+#pragma global_optimizer reset
+
+#pragma dont_inline off
+
+
+
+
+
+
+
+
+
+
+#pragma cplusplus on
+#pragma cplusplus reset
+
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+
+
+#pragma global_optimizer off
+#pragma global_optimizer reset
+
+
+
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+#pragma pop
+
+
+#pragma dont_inline on
+
+#pragma push
+#pragma global_optimizer off
+#pragma pop
+
+
+
+
+
+
+
+
+
+
+
+
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+
+
+
+
+
+
+
+
+#pragma dont_inline off
+
+#pragma global_optimizer on
+#pragma optimization_level 3
+#pragma opt_propagation off
+#pragma opt_propagation reset
+#pragma optimization_level reset
+#pragma global_optimizer reset
+
+
+
+
+#pragma push
+#pragma auto_inline off
+
+
+
+#pragma pop
+
+
+
+
+
+
+#pragma global_optimizer on
+#pragma global_optimizer reset
+
+#pragma dont_inline on
+#pragma dont_inline off
+
+
+#pragma push
+#pragma dont_inline on
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
+
+
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
+
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw on
+
+
+
+#pragma dont_inline on
+
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw reset
+
+#pragma pop
+
+
+
+#pragma optimize_for_size on
+#pragma dont_inline on
+
+#pragma push
+#pragma dont_inline off
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+#pragma pop
+
+#pragma dont_inline reset
+#pragma optimize_for_size reset
+
+
+#pragma optimize_for_size on
+#pragma dont_inline on
+#pragma dont_inline reset
+#pragma optimize_for_size reset
+
+
+
+#pragma dont_inline on
+
+
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw reset
+
+
+
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+
+
+
+
+#pragma dont_inline off
+
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw on
+#pragma global_optimizer off
+#pragma global_optimizer reset
+#pragma use_lmw_stmw reset
+#pragma optimize_for_size reset
+#pragma optimize_for_size reset
+
+
+
+
+
+
+
+
+
+
+
+
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+
+#pragma push
+#pragma dont_inline on
+#pragma pop
+
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
+
+
+
+
+
+#pragma pop
+
+
+
+#pragma push
+#pragma auto_inline off
+#pragma push
+#pragma auto_inline off
+#pragma push
+#pragma auto_inline off
+#pragma push
+#pragma auto_inline off
+#pragma push
+#pragma auto_inline off
+#pragma push
+#pragma auto_inline off
+#pragma push
+#pragma auto_inline off
+#pragma push
+#pragma auto_inline off
+#pragma push
+#pragma auto_inline off
+#pragma push
+#pragma auto_inline off
+#pragma push
+#pragma auto_inline off
+#pragma push
+#pragma auto_inline off
+#pragma push
+#pragma peephole off
+#pragma opt_strength_reduction off
+#pragma pop
+
+
+#pragma pop
+
+
+#pragma opt_lifetimes off
+#pragma opt_lifetimes reset
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#pragma dont_inline on
+
+
+
+#pragma dont_inline off
+
+
+
+
+#pragma use_lmw_stmw on
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+
+#pragma use_lmw_stmw off
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw reset
+
+
+
+
+
+#pragma use_lmw_stmw on
+
+#pragma opt_strength_reduction off
+#pragma opt_strength_reduction reset
+
+
+
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+
+#pragma peephole reset
+
+#pragma opt_lifetimes off
+#pragma opt_lifetimes on
+
+#pragma dont_inline on
+
+
+
+
+
+
+
+#pragma opt_propagation off
+#pragma opt_propagation reset
+
+#pragma push
+#pragma scheduling 750
+#pragma pop
+
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+
+
+
+
+
+
+
+
+
+
+
+#pragma push
+#pragma push
+#pragma opt_strength_reduction off
+#pragma dont_inline on
+#pragma opt_strength_reduction reset
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+
+
+
+#pragma use_lmw_stmw on
+#pragma global_optimizer off
+#pragma global_optimizer reset
+#pragma use_lmw_stmw reset
+
+
+
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma push
+#pragma scheduling 604
+#pragma pop
+
+#pragma push
+#pragma dont_inline off
+#pragma use_lmw_stmw on
+#pragma scheduling 604
+#pragma use_lmw_stmw reset
+#pragma pop
+
+#pragma push
+#pragma use_lmw_stmw on
+#pragma dont_inline off
+#pragma global_optimizer on
+#pragma push
+#pragma global_optimizer on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+#pragma pop
+#pragma use_lmw_stmw reset
+#pragma pop
+
+#pragma use_lmw_stmw reset
+
+#pragma dont_inline off
+
+
+
+
+
+
+#pragma push
+#pragma scheduling 603
+#pragma pop
+
+#pragma scheduling reset
+#pragma push
+#pragma scheduling 603
+#pragma pop
+
+#pragma push
+#pragma global_optimizer off
+
+#pragma dont_inline on
+#pragma dont_inline reset
+
+#pragma pop
+#pragma pop
+
+
+
+
+#pragma dont_inline off
+#pragma auto_inline off
+#pragma push
+#pragma opt_lifetimes reset
+#pragma pop
+#pragma dont_inline reset
+#pragma auto_inline reset
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
+
+
+#pragma scheduling 7400
+#pragma scheduling reset
+#pragma pop
+
+
+#pragma dont_inline off
+#pragma use_lmw_stmw on
+#pragma push
+#pragma dont_inline off
+#pragma pop
+
+
+
+
+#pragma push
+#pragma scheduling on
+#pragma global_optimizer on
+#pragma dont_inline on
+#pragma pop
+
+#pragma push
+#pragma dont_inline on
+
+
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+#pragma pop
+
+#pragma push
+#pragma opt_propagation on
+#pragma opt_lifetimes off
+#pragma pop
+#pragma push
+#pragma opt_common_subs off
+#pragma pop
+
+#pragma push
+#pragma opt_propagation on
+#pragma opt_lifetimes off
+#pragma pop
+
+#pragma push
+#pragma opt_common_subs off
+#pragma pop
+
+
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+
+
+
+#pragma dont_inline on
+
+
+#pragma dont_inline off
+
+
+
+
+
+#pragma cplusplus on
+#pragma cplusplus reset
+
+
+
+
+
+
+
+
+#pragma global_optimizer off
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma global_optimizer reset
+
+#pragma push
+#pragma dont_inline on
+
+
+#pragma pop
+
+
+
+
+
+
+
+
+
+
+#pragma cplusplus on
+
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+#pragma cplusplus reset
+
+#pragma push
+#pragma auto_inline off
+#pragma cplusplus on
+
+
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+#pragma cplusplus reset
+#pragma pop
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+
+#pragma global_optimizer off
+#pragma global_optimizer reset
+
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+#pragma dont_inline on
+
+
+#pragma dont_inline reset
+
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw reset
+
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+#pragma cplusplus on
+#pragma cplusplus reset
+
+
+
+
+
+
+
+
+
+#pragma opt_lifetimes on
+
+
+
+
+
+#pragma cplusplus on
+
+#pragma cplusplus on
+#pragma peephole on
+#pragma cplusplus on
+#pragma peephole on
+#pragma peephole reset
+#pragma cplusplus reset
+#pragma cplusplus reset
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+
+
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+
+
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+
+
+
+
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+
+#pragma dont_inline on
+#pragma dont_inline reset
+
+
+
+
+
+
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+
+#pragma use_lmw_stmw on
+
+#pragma push
+#pragma dont_inline on
+#pragma pop
+
+
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+#pragma push
+#pragma global_optimizer off
+#pragma pop
+
+#pragma push
+#pragma opt_lifetimes off
+#pragma pop
+
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw reset
+
+
+
+
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+
+
+
+#pragma cplusplus on
+#pragma cplusplus reset
+
+
+
+
+
+
+#pragma dont_inline on
+#pragma dont_inline reset
+
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset

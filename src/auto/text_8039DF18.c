@@ -1,4 +1,4 @@
-/* Functions from 0x8039DF18 to 0x8039E270, a part of text_8039B950.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x8039DF18 to 0x8039E10C, a part of text_8039DF18.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
 typedef u16 *E594Arg;
@@ -2857,15 +2857,14 @@ f32 fn_8039DF20(f32 farg0);
 f32 fn_8039DF20(f32 farg0) {
     void fn_802930B4(char *, s32, char *, ...);
     f32 fn_802932D0(f32);
-    extern const f32 lbl_80575B48;
     extern char lbl_80439EA4[];
     extern char lbl_80439E80[];
 
-    if (!(farg0 >= lbl_80575B48)) {
+    if (!(farg0 >= 0.0f)) {
         fn_802930B4(lbl_80439EA4, 0x273, lbl_80439E80);
     }
-    if (farg0 <= lbl_80575B48) {
-        return lbl_80575B48;
+    if (farg0 <= 0.0f) {
+        return 0.0f;
     }
     return farg0 * fn_802932D0(farg0);
 }
@@ -2890,12 +2889,12 @@ f32 fn_8039DFA8(s32 arg0);
 #pragma cplusplus reset
 f32 fn_8039DFA8(s32 arg0) {
     f32 fn_80293300(f32, f32);
-    extern const f32 lbl_80575B4C;
-    extern const f32 lbl_80575B50;
     f32 temp_f2;
+    f32 rad;
 
     temp_f2 = (f32) arg0;
-    return fn_80293300(lbl_80575B50 * (lbl_80575B4C * temp_f2), temp_f2);
+    rad = 9.58738019e-05f * temp_f2;
+    return fn_80293300(40.7436638f * rad, temp_f2);
 }
 
 #pragma cplusplus off
@@ -2906,12 +2905,10 @@ f32 fn_8039DFF4(s32 arg0);
 #pragma cplusplus reset
 f32 fn_8039DFF4(s32 arg0) {
     f32 fn_80293370(f32, f32);
-    extern const f32 lbl_80575B4C;
-    extern const f32 lbl_80575B50;
     f32 temp_f2;
 
     temp_f2 = (f32) arg0;
-    return fn_80293370(lbl_80575B50 * (lbl_80575B4C * temp_f2), temp_f2);
+    return fn_80293370(40.7436638f * (9.58738019e-05f * temp_f2), temp_f2);
 }
 
 #pragma push
@@ -2924,12 +2921,10 @@ M2C_UNK fn_8039E040(f32 *arg0, f32 *arg1, s32 arg2);
 #pragma cplusplus reset
 M2C_UNK fn_8039E040(f32 *arg0, f32 *arg1, s32 arg2) {
     M2C_UNK fn_802933D0(f32 *, f32 *, f32, f32);
-    extern const f32 lbl_80575B4C;
-    extern const f32 lbl_80575B50;
     f32 temp_f2;
 
     temp_f2 = (f32) arg2;
-    fn_802933D0(arg0, arg1, lbl_80575B50 * (lbl_80575B4C * temp_f2), temp_f2);
+    fn_802933D0(arg0, arg1, 40.7436638f * (9.58738019e-05f * temp_f2), temp_f2);
 }
 #pragma pop
 
@@ -2980,7 +2975,7 @@ u64 fn_8039E10C(u64 seed);
 #pragma cplusplus off
 u64 fn_8039E10C(u64 seed);
 #pragma cplusplus reset
-u64 fn_8039E10C(u64 seed) { extern u64 lbl_80570BD0; u64 old=lbl_80570BD0; lbl_80570BD0=seed; return old; }
+u64 fn_8039E10C(u64 seed);
 
 #pragma cplusplus off
 f32 fn_8039E128(f32 farg0);
@@ -2988,15 +2983,7 @@ f32 fn_8039E128(f32 farg0);
 #pragma cplusplus off
 f32 fn_8039E128(f32 farg0);
 #pragma cplusplus reset
-f32 fn_8039E128(f32 farg0) {
-    extern const f32 lbl_80575B70[2];
-    extern u64 lbl_80570BD0;
-    s64 value;
-
-    *(s64 *)&lbl_80570BD0 = *(s64 *)&lbl_80570BD0 * 0x5851F42D4C957F2DLL + 1;
-    value = *(s64 *)&lbl_80570BD0;
-    return ((f32) (u32) (*(u32 *)&value & 0x7FFFFFFF) * farg0) / lbl_80575B70[0];
-}
+f32 fn_8039E128(f32 farg0);
 
 #pragma cplusplus off
 u64 fn_8039E1AC(u64 seed);
@@ -3004,7 +2991,7 @@ u64 fn_8039E1AC(u64 seed);
 #pragma cplusplus off
 u64 fn_8039E1AC(u64 seed);
 #pragma cplusplus reset
-u64 fn_8039E1AC(u64 seed) { extern u64 lbl_80570BD8; u64 old=lbl_80570BD8; lbl_80570BD8=seed; return old; }
+u64 fn_8039E1AC(u64 seed);
 
 #pragma cplusplus off
 s32 fn_8039E1C8(u32 arg0);
@@ -3012,20 +2999,7 @@ s32 fn_8039E1C8(u32 arg0);
 #pragma cplusplus off
 s32 fn_8039E1C8(u32 arg0);
 #pragma cplusplus reset
-s32 fn_8039E1C8(u32 arg0) {
-    extern u64 lbl_80570BD8;
-    union {
-        u64 full;
-        struct {
-            u32 hi;
-            u32 lo;
-        } part;
-    } seed;
-
-    lbl_80570BD8 = lbl_80570BD8 * 0x5851F42D4C957F2DULL + 1;
-    seed.full = lbl_80570BD8;
-    return (seed.part.hi & 0x7FFFFFFF) % arg0;
-}
+s32 fn_8039E1C8(u32 arg0);
 
 #pragma dont_inline on
 #pragma cplusplus off
@@ -3034,13 +3008,7 @@ void fn_8039E234(void);
 #pragma cplusplus off
 void fn_8039E234(void);
 #pragma cplusplus reset
-void fn_8039E234(void) {
-    u64 fn_8039E1AC(u64);
-
-    fn_8039E0FC(0);
-    fn_8039E10C(0);
-    fn_8039E1AC(0);
-}
+void fn_8039E234(void);
 #pragma dont_inline off
 
 #pragma push
@@ -6071,5 +6039,11 @@ char lbl_80439EA4[13] = "arithmetic.h";
 #pragma push
 #pragma cplusplus off
 #pragma explicit_zero_data on
-const f32 lbl_80575B70[2] = { 2.14748365e+09f, 0.0f };
+extern const f32 lbl_80575B70[2];
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma force_active on
+s32 lbl_80570BC8 = 0;  /* 0x80570BC8 */
 #pragma pop

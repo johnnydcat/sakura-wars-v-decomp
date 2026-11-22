@@ -6587,3 +6587,19 @@ const f32 lbl_80575B38 = 7000.0f;
 const f32 lbl_80575B3C = 235000.0f;
 const f32 lbl_80575B40[2] = { 200000.0f, 0.0f };
 #pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma force_active on
+s32 lbl_80570BC0 = 0;  /* 0x80570BC0 */
+f32 lbl_80570BC4 = 0;  /* 0x80570BC4 */
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma force_active on
+#pragma explicit_zero_data on
+__declspec(section ".sdata") const s32 lbl_8056FC00 = 1;  /* 0x8056FC00 */
+s32 lbl_8056FC04 = 1;  /* 0x8056FC04 */
+f32 lbl_8056FC08 = 1024.0f;  /* 0x8056FC08 size 0x8 */
+#pragma pop

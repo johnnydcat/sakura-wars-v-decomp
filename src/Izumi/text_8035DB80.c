@@ -1109,10 +1109,10 @@ s32 fn_8035DB30(void);
 void *fn_8035DB40(void);
 void *fn_8035DB80(void *arg0) {
     M2C_UNK fn_8035F2E4(void *, s32);
-    extern M2C_UNK lbl_804389A0[8];
+    extern void *lbl_804389A0[8];
 
     fn_8035F2E4(arg0, 0);
-    M2C_FIELD(arg0, void **, 0x10) = lbl_804389A0;
+    M2C_FIELD(arg0, void **, 0x10) = ((M2C_UNK *)lbl_804389A0);
     M2C_FIELD(arg0, s32 *, 0) = 0x47585648;
     M2C_FIELD(arg0, s32 *, 0x1C) = 1;
     M2C_FIELD(arg0, s32 *, 0x40) = 0;
@@ -1184,10 +1184,10 @@ s32 fn_8035DC68(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 
 void *fn_8035DD74(void *arg0) {
     M2C_UNK fn_8035F2E4(void *, s32);
-    extern M2C_UNK lbl_80438980[8];
+    extern void *lbl_80438980[8];
 
     fn_8035F2E4(arg0, 0);
-    M2C_FIELD(arg0, void **, 0x10) = lbl_80438980;
+    M2C_FIELD(arg0, void **, 0x10) = ((M2C_UNK *)lbl_80438980);
     M2C_FIELD(arg0, s32 *, 0x3C) = 0;
     return arg0;
 }
@@ -1198,12 +1198,12 @@ void *fn_8035DD74(void *arg0) {
 extern "C" M2C_UNK fn_8035F3D4(void *, s32);
 extern "C" M2C_UNK fn_8000D810(void *);
 extern "C" void *fn_8035DDBC(void *arg0, s32 arg1) {
-    extern M2C_UNK lbl_80438980[8];
+    extern void *lbl_80438980[8];
     Slot3Obj *child;
 
     if (arg0 != NULL) {
         child = M2C_FIELD(arg0, Slot3Obj **, 0x3C);
-        M2C_FIELD(arg0, void **, 0x10) = lbl_80438980;
+        M2C_FIELD(arg0, void **, 0x10) = ((M2C_UNK *)lbl_80438980);
         if (child != NULL) {
             child->slot3();
         }
@@ -2148,3 +2148,16 @@ s32 fn_80365934(s32 arg0, s32 arg1, s32 unused, s32 arg3);
 #pragma opt_lifetimes off
 #pragma opt_lifetimes off
 
+#pragma push
+#pragma cplusplus off
+#pragma force_active on
+#pragma explicit_zero_data on
+void *lbl_80438980[8] = {
+    0, 0, &fn_8035DDBC, &fn_8035DF88,
+    &fn_8035DF84, &fn_8035DE44, &fn_8035DF74, &fn_8035DF6C
+};  /* 0x80438980 size 0x20 */
+void *lbl_804389A0[8] = {
+    0, 0, &fn_8035DBF4, &fn_8035DC4C,
+    &fn_8035DC50, &fn_8035F48C, &fn_8035DF74, &fn_8035DF6C
+};  /* 0x804389A0 size 0x20 */
+#pragma pop

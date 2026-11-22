@@ -3922,3 +3922,14 @@ void fn_80386590(Color4f *arg0);
 
 void fn_803865B8(void);
 
+#pragma push
+#pragma cplusplus off
+#pragma force_active on
+f32 lbl_80570A38 = 0;  /* 0x80570A38 */
+f32 lbl_80570A3C = 0;  /* 0x80570A3C */
+s32 lbl_80570A40 = 0;  /* 0x80570A40 */
+void *lbl_80570A44 = 0;  /* 0x80570A44 */
+void *lbl_80570A48 = 0;  /* 0x80570A48 */
+void *lbl_80570A4C = 0;  /* 0x80570A4C */
+s32 lbl_80570A50 = 0;  /* 0x80570A50 */
+#pragma pop

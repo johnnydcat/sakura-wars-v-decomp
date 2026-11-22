@@ -4493,7 +4493,7 @@ s32 fn_803A3CF4(u64 *arg0, void *arg1);
 s32 fn_803A3CF4(u64 *arg0, void *arg1);
 #pragma cplusplus reset
 s32 fn_803A3CF4(u64 *arg0, void *arg1) {
-    extern const s32 lbl_803DB968[4];
+    extern const u32 lbl_803DB968[4];
     union {
         u64 q;
         u32 w[2];
@@ -4503,8 +4503,8 @@ s32 fn_803A3CF4(u64 *arg0, void *arg1) {
         return 0;
     }
     v.q = SwapU64Tmp(*arg0);
-    M2C_FIELD(arg1, s32 *, 0x80) = lbl_803DB968[v.q & 3];
-    M2C_FIELD(arg1, s32 *, 0x84) = lbl_803DB968[(((u64)v.w[0] << 32 | v.w[1]) >> 2) & 3];
+    M2C_FIELD(arg1, s32 *, 0x80) = ((const s32 *)lbl_803DB968)[v.q & 3];
+    M2C_FIELD(arg1, s32 *, 0x84) = ((const s32 *)lbl_803DB968)[(((u64)v.w[0] << 32 | v.w[1]) >> 2) & 3];
     return 1;
 }
 #pragma opt_lifetimes reset
@@ -9456,3 +9456,20 @@ void fn_803AF53C(void *arg0, const char *arg1, s32 *arg2);
 #pragma cplusplus reset
 void fn_803AF53C(void *arg0, const char *arg1, s32 *arg2);
 #pragma use_lmw_stmw reset
+
+#pragma push
+#pragma cplusplus off
+#pragma force_active on
+/* tentative definitions (mwcc emits them in reverse order); lbl_80570C2C is read as a const object */
+__declspec(section ".sdata") const s32 lbl_80570C2C;  /* 0x80570C2C */
+s32 lbl_80570C28;  /* 0x80570C28 */
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma force_active on
+#pragma explicit_zero_data on
+const u32 lbl_803DB968[4] = {
+    1, 0, 1, 0
+};  /* 0x803DB968 size 0x10 */
+#pragma pop

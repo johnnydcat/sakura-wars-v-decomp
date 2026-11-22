@@ -4438,3 +4438,15 @@ void * fn_803AF4B4(void *arg0, s32 arg1);
 #pragma use_lmw_stmw on
 void fn_803AF53C(void *arg0, const char *arg1, s32 *arg2);
 #pragma use_lmw_stmw reset
+
+#pragma push
+#pragma cplusplus off
+#pragma force_active on
+s32 lbl_80570AE8 = 0;  /* 0x80570AE8 */
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma force_active on
+s32 lbl_8056D5F0[12] = {0};  /* 0x8056D5F0 */
+#pragma pop

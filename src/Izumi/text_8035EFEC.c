@@ -1302,10 +1302,10 @@ void *fn_8035EFEC(void *arg0, s32 arg1) {
     M2C_UNK fn_8035F2E4(void *, s32);
     void fn_8035F13C(void *);
     s32 fn_803A1608(void *, s32);
-    extern u8 lbl_804389E0[32];
+    extern void *lbl_804389E0[8];
 
     fn_8035F2E4(arg0, arg1);
-    M2C_FIELD(arg0, u8 **, 0x10) = lbl_804389E0;
+    M2C_FIELD(arg0, u8 **, 0x10) = ((u8 *)lbl_804389E0);
     fn_8035F13C(arg0);
     if (M2C_FIELD(arg0, s32 *, 4) & 0x40000000) {
         return arg0;
@@ -1332,10 +1332,10 @@ void *fn_8035F08C(void *arg0, s32 arg1) {
     M2C_UNK fn_803A1734(void *);
     M2C_UNK fn_8035F3D4(void *, s32);
     M2C_UNK fn_8000D810(void *);
-    extern u8 lbl_804389E0[32];
+    extern void *lbl_804389E0[8];
 
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, u8 **, 0x10) = lbl_804389E0;
+        M2C_FIELD(arg0, u8 **, 0x10) = ((u8 *)lbl_804389E0);
         if (M2C_FIELD(arg0, s32 *, 4) & 0x20000000) {
             fn_803A1734((s8 *) arg0 + 0x3C);
         }
@@ -2025,3 +2025,12 @@ s32 fn_80365934(s32 arg0, s32 arg1, s32 unused, s32 arg3);
 #pragma opt_lifetimes off
 #pragma opt_lifetimes off
 
+#pragma push
+#pragma cplusplus off
+#pragma force_active on
+#pragma explicit_zero_data on
+void *lbl_804389E0[8] = {
+    0, 0, &fn_8035F08C, &fn_8035F108,
+    &fn_8035F10C, &fn_8035F48C, &fn_8035DF74, &fn_8035DF6C
+};  /* 0x804389E0 size 0x20 */
+#pragma pop

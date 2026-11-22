@@ -2019,3 +2019,12 @@ s32 fn_80365934(s32 arg0, s32 arg1, s32 unused, s32 arg3);
 #pragma opt_lifetimes off
 #pragma opt_lifetimes off
 
+#pragma push
+#pragma cplusplus off
+#pragma force_active on
+s32 lbl_80570980 = 0;  /* 0x80570980 */
+f32 lbl_80570984 = 0;  /* 0x80570984 */
+f32 lbl_80570988 = 0;  /* 0x80570988 */
+f32 lbl_8057098C = 0;  /* 0x8057098C */
+f32 lbl_80570990 = 0;  /* 0x80570990 */
+#pragma pop

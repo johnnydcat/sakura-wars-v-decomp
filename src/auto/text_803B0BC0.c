@@ -329,7 +329,7 @@ void *fn_803B0BC0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_803B1438(void *, s32);
     s32 fn_803B20BC(void *, s32, s32);
     u32 fn_8037EF34(u32);
-    extern u8 lbl_8043A020[];
+    extern void *lbl_8043A020[26];
     u32 x;
 
     if (arg1 != 0) {
@@ -339,9 +339,9 @@ void *fn_803B0BC0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     fn_803B00E4(arg0, 0);
     fn_803B1438((u8 *) arg0 + 0x50, 0);
-    M2C_FIELD(arg0, void **, 0x48) = lbl_8043A020;
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0), void **, 0x10) = lbl_8043A020 + 0x34;
-    M2C_FIELD(arg0, void **, 0x60) = lbl_8043A020 + 0x1C;
+    M2C_FIELD(arg0, void **, 0x48) = ((u8 *)lbl_8043A020);
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0), void **, 0x10) = ((u8 *)lbl_8043A020) + 0x34;
+    M2C_FIELD(arg0, void **, 0x60) = ((u8 *)lbl_8043A020) + 0x1C;
     M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32 *, 0x160) = (u8 *) arg0 + 0x68 - M2C_FIELD(arg0, u8 **, 0);
     x = fn_8037EF34(0x53464457);
     M2C_FIELD(M2C_FIELD(arg0, void **, 0), u32 *, 0) = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
@@ -359,13 +359,13 @@ void * fn_803B0CB4(void *arg0, s32 arg1);
 void *fn_803B0CB4(void *arg0, s32 arg1) {
     void fn_803B27B8(s32);
     void *fn_803B14DC(void *, s32);
-    extern u8 lbl_8043A020[];
+    extern void *lbl_8043A020[26];
     s32 base;
 
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, u8 **, 0x48) = lbl_8043A020;
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0), u8 **, 0x10) = lbl_8043A020 + 0x34;
-        M2C_FIELD(arg0, u8 **, 0x60) = lbl_8043A020 + 0x1C;
+        M2C_FIELD(arg0, u8 **, 0x48) = ((u8 *)lbl_8043A020);
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0), u8 **, 0x10) = ((u8 *)lbl_8043A020) + 0x34;
+        M2C_FIELD(arg0, u8 **, 0x60) = ((u8 *)lbl_8043A020) + 0x1C;
         base = M2C_FIELD(arg0, s32 *, 0);
         M2C_FIELD(base, s32 *, 0x160) = (s32) arg0 + 0x68 - base;
         fn_803B27B8(M2C_FIELD(arg0, s32 *, 0));
@@ -672,3 +672,25 @@ s32 fn_803B302C(void *arg0);
 #pragma cplusplus reset
 s32 fn_803B302C(void *arg0);
 
+#pragma push
+#pragma cplusplus off
+#pragma force_active on
+#pragma explicit_zero_data on
+extern void fn_803B0D68();
+extern void fn_803B0D7C();
+extern void fn_803B0D90();
+extern void fn_803B0DA4();
+extern void fn_803B0DB8();
+extern void fn_803B0DCC();
+extern void fn_803B0DE0();
+extern void fn_803B0DF4();
+void *lbl_8043A020[26] = {
+    0, 0, &fn_803B0CB4, &fn_803B09DC,
+    &fn_803B0B20, &fn_803B034C, &fn_803B0354, 0,
+    0, &fn_803B0DF4, &fn_803B18B8, &fn_803B1B38,
+    &fn_803B1CC8, 0, 0, &fn_803B0DE0,
+    &fn_803B0058, &fn_803B0D68, &fn_803B26D4, &fn_803B256C,
+    &fn_803B0DCC, &fn_803B0DB8, &fn_803B0DA4, &fn_803B0D90,
+    &fn_803B0D7C, 0
+};  /* 0x8043A020 size 0x68 */
+#pragma pop

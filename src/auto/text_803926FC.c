@@ -619,14 +619,14 @@ extern f32 lbl_8056FBB4;
 extern f32 lbl_8056FBC0;
 extern f32 lbl_80570B84;
 extern f32 lbl_80570B88;
-extern f32 lbl_805759B0;
-extern f32 lbl_805759B4, lbl_805759B8, lbl_805759BC, lbl_805759C0, lbl_805759C4;
+
+
 extern f32 lbl_8056FBB8, lbl_8056FBBC, lbl_8056FBC4, lbl_8056FBC8;
 extern f32 lbl_8056DEF0[16], lbl_8056DF30[16];
 extern u8 lbl_80570B6C;
-extern f32 lbl_805759C8;
-extern f32 lbl_805759CC;
-extern f32 lbl_805759D0;
+
+
+
 
 typedef struct {
     s32 a;
@@ -5359,3 +5359,2828 @@ void * fn_803AF4B4(void *arg0, s32 arg1);
 #pragma use_lmw_stmw on
 void fn_803AF53C(void *arg0, const char *arg1, s32 *arg2);
 #pragma use_lmw_stmw reset
+
+/* ---- 0x803942C4-0x8039593C (was text_803942C4.c): the same file. Its .sdata (lbl_8056FBAC) starts at 4 mod 8 right
+   after this file's lbl_8056FBA8, and its .sbss (lbl_80570B84) runs on from this file's at 4 mod 8. */
+#pragma push
+#pragma cplusplus off
+#pragma opt_lifetimes reset
+#pragma opt_store_scheduling reset
+/* Functions from 0x803942C4 to 0x8039593C, a part of text_803866D0.c cut where an original source file begins (its data is first in its sections). */
+
+
+
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+#pragma pop
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+#pragma pop
+#pragma push
+#pragma dont_inline off
+#pragma pop
+
+
+
+
+/* .rodata 0x803DB500-0x803DB588 of fn_803942C4's file */
+const TexSetupTable lbl_803DB500 = {{{{0, 0, 1}}, {{2, 2, 3}}, {{4, 4, 5}}, {{6, 6, 7}}}};
+const TexSetupTriple lbl_803DB530 = {{10, 19, 60}};
+const TexSetupTriple lbl_803DB53C = {{1, 1, 45}};
+const TexSetupTriple lbl_803DB548 = {{0, 0, 48}};
+__declspec(section ".rodata") const s32 lbl_803DB554 = 0;
+const TexSetupTable lbl_803DB558 = {{{{1, 4, 30}}, {{1, 5, 33}}, {{1, 6, 60}}, {{1, 7, 60}}}};
+#pragma push
+#pragma dont_inline off
+#pragma pop
+
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+#pragma pop
+
+
+#pragma cplusplus on
+#pragma cplusplus reset
+
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+#pragma global_optimizer off
+#pragma pop
+
+
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+#pragma pop
+
+
+#pragma function_align 4
+#include "stdarg.h"
+
+
+
+
+
+
+
+
+#pragma cplusplus on
+#pragma cplusplus reset
+
+
+
+
+
+
+
+
+extern const f32 lbl_805759B0;
+extern const f32 lbl_805759B4, lbl_805759B8, lbl_805759BC, lbl_805759C0, lbl_805759C4;
+extern const f32 lbl_805759C8;
+extern const f32 lbl_805759CC;
+extern const f32 lbl_805759D0[2];
+
+
+
+
+#pragma push
+#pragma dont_inline off
+#pragma pop
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+#pragma pop
+
+#pragma push
+#pragma dont_inline off
+#pragma pop
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+
+#pragma push
+#pragma pop
+
+
+
+
+
+#pragma opt_lifetimes off
+#pragma opt_lifetimes reset
+
+
+
+
+
+
+#pragma scheduling off
+#pragma scheduling reset
+
+
+
+
+#pragma dont_inline on
+
+
+
+
+#pragma dont_inline off
+
+#pragma dont_inline off
+
+
+
+
+
+#pragma push
+#pragma global_optimizer on
+#pragma optimization_level 3
+#pragma opt_propagation off
+#pragma opt_lifetimes off
+#pragma pop
+
+
+#pragma opt_lifetimes off
+#pragma opt_lifetimes reset
+
+
+#pragma push
+#pragma auto_inline off
+
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw reset
+
+#pragma pop
+
+#pragma dont_inline on
+#pragma dont_inline off
+
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw on
+#pragma dont_inline on
+#pragma use_lmw_stmw reset
+
+#pragma push
+#pragma opt_common_subs off
+#pragma pop
+
+#pragma global_optimizer off
+#pragma global_optimizer reset
+
+
+
+
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+
+
+
+
+
+#pragma scheduling 750
+#pragma scheduling reset
+
+#pragma dont_inline off
+#pragma dont_inline off
+#pragma dont_inline off
+#pragma dont_inline off
+#pragma dont_inline off
+#pragma push
+#pragma opt_lifetimes off
+#pragma pop
+#pragma use_lmw_stmw on
+#pragma opt_common_subs off
+#pragma dont_inline on
+#pragma opt_common_subs reset
+#pragma use_lmw_stmw reset
+
+#pragma push
+#pragma dont_inline on
+#pragma global_optimizer off
+#pragma global_optimizer reset
+#pragma pop
+
+
+#pragma dont_inline off
+#pragma dont_inline off
+#pragma dont_inline off
+#pragma push
+#pragma opt_lifetimes off
+#define CP(d, s) {struct {const V4M *p;} ptr; ptr.p = &(s); (d).x=ptr.p->x; (d).y=ptr.p->y; (d).z=ptr.p->z; (d).w=ptr.p->w;}
+#undef CP
+#pragma pop
+
+
+
+#pragma use_lmw_stmw reset
+
+
+#pragma push
+#pragma opt_strength_reduction off
+#pragma push
+#pragma opt_strength_reduction off
+#pragma opt_lifetimes off
+#pragma opt_lifetimes reset
+#pragma pop
+
+#pragma push
+#pragma cplusplus on
+#pragma opt_prologue on
+#pragma push
+#pragma cplusplus on
+#pragma scheduling 750
+#pragma push
+#pragma cplusplus on
+#pragma opt_lifetimes off
+#pragma push
+#pragma cplusplus on
+#pragma opt_prologue off
+#pragma opt_prologue on
+#pragma opt_prologue off
+#pragma cplusplus reset
+#pragma pop
+#pragma cplusplus reset
+#pragma pop
+#pragma cplusplus reset
+#pragma pop
+#pragma cplusplus reset
+#pragma pop
+
+#pragma pop
+
+
+
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw reset
+
+
+#pragma use_lmw_stmw on
+#pragma opt_lifetimes off
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma opt_propagation off
+#pragma opt_propagation reset
+#pragma push
+#pragma global_optimizer off
+#pragma dont_inline on
+#pragma pop
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw reset
+
+
+
+
+
+#pragma dont_inline on
+#pragma push
+#pragma global_optimizer off
+#pragma pop
+
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+#pragma opt_lifetimes off
+#pragma use_lmw_stmw on
+#pragma opt_lifetimes off
+#pragma use_lmw_stmw on
+#pragma opt_lifetimes off
+#pragma use_lmw_stmw on
+#pragma opt_lifetimes off
+#pragma use_lmw_stmw on
+#pragma opt_lifetimes reset
+#pragma use_lmw_stmw on
+#pragma opt_lifetimes reset
+#pragma use_lmw_stmw on
+#pragma opt_lifetimes reset
+#pragma use_lmw_stmw on
+#pragma opt_lifetimes reset
+#pragma use_lmw_stmw on
+
+
+#pragma push
+#pragma use_lmw_stmw on
+#pragma scheduling 750
+#pragma scheduling 7400
+#pragma scheduling 750
+#pragma push
+#pragma use_lmw_stmw on
+#pragma scheduling 601
+#pragma scheduling 601
+#pragma scheduling reset
+#pragma use_lmw_stmw reset
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+
+#pragma push
+#pragma opt_lifetimes off
+#pragma pop
+
+#pragma use_lmw_stmw reset
+
+#pragma pop
+
+#pragma use_lmw_stmw on
+
+
+#pragma use_lmw_stmw reset
+
+
+
+
+
+
+
+
+
+
+#pragma push
+#pragma cplusplus on
+#pragma dont_inline off
+#pragma auto_inline on
+#pragma inline_depth 8
+#pragma push
+#pragma cplusplus on
+#pragma dont_inline off
+#pragma auto_inline on
+#pragma inline_depth 8
+#pragma opt_lifetimes on
+#pragma opt_lifetimes reset
+#pragma pop
+#pragma opt_lifetimes reset
+#pragma pop
+
+#pragma global_optimizer off
+#pragma global_optimizer reset
+
+#pragma push
+#pragma scheduling 750
+#pragma push
+#pragma scheduling 750
+#pragma pop
+
+#pragma dont_inline off
+#pragma optimization_level 4
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+#pragma scheduling reset
+#pragma scheduling 7400
+#pragma scheduling reset
+
+#pragma push
+#pragma auto_inline off
+
+#pragma dont_inline on
+#pragma dont_inline reset
+
+
+#pragma pop
+
+
+#pragma use_lmw_stmw on
+#pragma dont_inline on
+#pragma use_lmw_stmw reset
+
+
+
+
+#pragma dont_inline on
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+
+
+
+#pragma use_lmw_stmw on
+
+#pragma global_optimizer off
+#pragma global_optimizer reset
+
+
+#pragma opt_lifetimes off
+#pragma opt_lifetimes reset
+
+
+
+
+
+
+
+
+#pragma push
+#pragma auto_inline off
+
+
+
+#pragma pop
+
+
+
+
+
+#pragma dont_inline on
+
+
+
+
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw reset
+
+
+
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw reset
+
+
+
+#pragma use_lmw_stmw on
+
+
+
+#pragma opt_dead_code off
+
+#pragma use_lmw_stmw reset
+
+
+
+#pragma global_optimizer off
+#pragma dont_inline off
+#pragma global_optimizer off
+#pragma dont_inline off
+#pragma global_optimizer off
+#pragma dont_inline off
+#pragma global_optimizer off
+#pragma dont_inline off
+#pragma global_optimizer off
+#pragma dont_inline off
+#pragma opt_lifetimes off
+#pragma opt_lifetimes reset
+#pragma global_optimizer reset
+#pragma global_optimizer reset
+#pragma global_optimizer reset
+#pragma global_optimizer reset
+#pragma global_optimizer reset
+
+
+#pragma use_lmw_stmw on
+
+
+#pragma scheduling 750
+#pragma scheduling reset
+
+#pragma global_optimizer off
+#pragma global_optimizer reset
+
+
+#pragma use_lmw_stmw reset
+
+
+
+
+
+#pragma dont_inline on
+#pragma dont_inline reset
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+
+
+#pragma scheduling on
+#pragma push
+#pragma opt_prolog off
+#pragma pop
+
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
+
+
+
+#pragma pop
+
+
+
+#pragma dont_inline on
+#pragma opt_propagation on
+#pragma dont_inline on
+#pragma opt_propagation on
+#pragma global_optimizer off
+#pragma push
+#pragma opt_lifetimes off
+#pragma pop
+#pragma global_optimizer reset
+
+#pragma use_lmw_stmw on
+#pragma dont_inline off
+#pragma auto_inline off
+#pragma opt_lifetimes on
+#pragma opt_loop_invariants on
+#pragma opt_loop_invariants reset
+#pragma dont_inline reset
+#pragma use_lmw_stmw reset
+
+#pragma push
+#pragma auto_inline off
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+#pragma pop
+
+
+
+
+
+
+#pragma push
+#pragma auto_inline off
+#pragma push
+#pragma dont_inline off
+#pragma use_lmw_stmw off
+#pragma opt_propagation off
+#pragma pop
+
+#pragma push
+#pragma dont_inline on
+#pragma pop
+
+
+
+#pragma push
+#pragma dont_inline on
+#pragma pop
+
+
+
+
+
+
+
+
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+
+
+
+
+
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+#pragma dont_inline on
+#pragma global_optimizer off
+#pragma global_optimizer reset
+#pragma dont_inline off
+
+#pragma push
+#pragma dont_inline on
+#pragma scheduling on
+#pragma opt_lifetimes off
+#pragma opt_lifetimes reset
+
+#pragma opt_lifetimes off
+#pragma opt_lifetimes reset
+
+#pragma global_optimizer on
+#pragma opt_propagation off
+#pragma opt_common_subs off
+#pragma cplusplus off
+#pragma cplusplus reset
+void fn_803942C4(s32 arg0, s32 arg1, u32 arg2) {
+M2C_UNK GXSetTexCoordGen2(s32, s32, s32, s32, s32, s32);
+M2C_UNK fn_80314D70(u8 *, s32, u16, u16, s32, s32, s32, s32);
+M2C_UNK fn_80314F80(void *, s32, u16, u16, s32, s32, s32, s32, s32);
+M2C_UNK fn_80314FD0(u8 *, s32, s32, f32, f32, f32, s32, s32, s32);
+M2C_UNK GXLoadTexObj(u8 *, s32);
+M2C_UNK GXInitTlutObj(void *, s32, s32, u16);
+M2C_UNK GXLoadTlut(void *, s32);
+M2C_UNK GXSetTevColorIn(s32, s32, s32, s32, s32);
+M2C_UNK GXSetTevAlphaIn(s32, s32, s32, s32, s32);
+M2C_UNK GXSetTevColorOp(s32, s32, s32, s32, s32, s32);
+M2C_UNK GXSetTevAlphaOp(s32, s32, s32, s32, s32, s32);
+M2C_UNK GXSetTevKColorSel(s32, s32);
+M2C_UNK GXSetTevSwapMode(s32, s32, s32);
+M2C_UNK GXSetTevSwapModeTable(s32, s32, s32, s32, s32);
+M2C_UNK GXSetTevOrder(s32, s32, s32, s32);
+s32 fn_80393BFC(s32, s32);
+s32 fn_80393C04(s32, s32);
+s32 fn_80393C0C(s32, s32);
+s32 fn_80393C14(s32, u32, s32, s32, s32);
+extern u8 lbl_8056DE54[];
+extern s32 lbl_8056E020[];
+extern u8 lbl_8056E4A0[];
+extern u8 lbl_8056EAF0[];
+extern u8 lbl_8056FBAC;
+
+    TexSetupContext context;
+    struct {s32 value;} coordLocal;
+     TexSetupTable table;
+    TexSetupTable defaults;
+    TexSetupTriple t80, t40, t20;
+    u8 sp1C[12],sp10[12];
+    s32 temp_r4_4;
+    s32 temp_r4_7;
+    s32 temp_r4_5;
+    s32 temp_r4_6;
+    s32 temp_r8;
+    TexSetupContext *ctx=&context;
+    u8 *mapping3;
+    u8 *temp_r23;
+    u8 *mapping;
+    u32 mode;
+    u8 *temp_r5;
+    s32 *state;
+    s32 sp8;
+    u8 *temp_r30;
+    u32 var_r29;
+    u32 flags=arg2;
+    u32 var_r28;
+    u32 var_r27;
+    u32 var_r26;
+    u8 *temp_r25;
+
+    table = lbl_803DB500;
+    if (arg1 != 0) {
+        temp_r5 = lbl_8056DE54 + (M2C_FIELD(lbl_8056DE54, s32 *, 0x90) << 5);
+        temp_r30 = temp_r5 + 8;
+        ctx->stage = fn_80393BFC(0, M2C_FIELD(lbl_8056DE54, s32 *, 0x94));
+        ctx->coord = fn_80393C0C(0, M2C_FIELD(lbl_8056DE54, s32 *, 0x88));
+        ctx->mapping = (u8*)&table + (M2C_FIELD(lbl_8056DE54, s32 *, 0x90) * 0xC);
+        if (flags==0x80) {
+t80=lbl_803DB530;ctx->settings=t80;} else if (flags==0x40) {
+t40=lbl_803DB53C;ctx->settings=t40;} else if (flags==0x20) {
+t20=lbl_803DB548;ctx->settings=t20;} else {
+            temp_r5=(u8*)&defaults.v[M2C_FIELD(lbl_8056DE54,s32*,0x8C)];
+            defaults=lbl_803DB558;
+            ctx->settings=*(TexSetupTriple*)temp_r5;
+            if ((s32) arg2 == 0) {
+                ctx->settings.v[2] = 0x3C;
+            }
+            M2C_FIELD(lbl_8056DE54, s32 *, 0x8C) = (s32) (M2C_FIELD(lbl_8056DE54, s32 *, 0x8C) + 1);
+}
+        var_r29 = 0;
+        var_r28 = 0;
+        var_r27 = 1;
+        var_r26 = 1;
+
+        { mode=M2C_FIELD(lbl_8056E4A0,u32*,0x2C);
+        state=lbl_8056E020;
+        switch(mode) { case 0:var_r27=0;var_r26=0;break;case 1:var_r27=1;var_r26=1;break;case 2:var_r27=1;var_r26=1;break;case 3:var_r27=1;var_r26=1;break; }
+        if(flags==0x80) {var_r29=0;var_r28=0;}
+        else {
+        s32 mode2=state[18];
+        switch(mode2) { case 0:var_r29=1;var_r28=1;break;case 1:var_r29=0;var_r28=1;break;case 2:var_r29=1;var_r28=0;break;case 3:var_r29=0;var_r28=0;break; }
+        }}
+        coordLocal.value=ctx->coord;
+        GXSetTexCoordGen2(coordLocal.value, ctx->settings.v[0], ctx->settings.v[1], ctx->settings.v[2], 0, 0x7D);
+        temp_r23 = M2C_FIELD(arg1, void **, 0x4);
+        temp_r25 = M2C_FIELD(arg1, void **, 0x0);
+        if (temp_r23 != 0) {
+            if ((u8) M2C_FIELD(temp_r23, u8 *, 0x14) == 0x20) {
+                GXInitTlutObj(&sp1C, M2C_FIELD(temp_r23, s32 *, 0xC), 0, M2C_FIELD(temp_r23, u16 *, 0x16));
+                GXInitTlutObj(&sp10, M2C_FIELD(temp_r23, s32 *, 0x10), 0, M2C_FIELD(temp_r23, u16 *, 0x16));
+                mapping=ctx->mapping;
+                GXLoadTlut(&sp1C, M2C_FIELD(mapping, s32 *, 0x4));
+                GXLoadTlut(&sp10, M2C_FIELD(mapping, s32 *, 0x8));
+                sp8 = M2C_FIELD(mapping, s32 *, 0x4);
+                fn_80314F80(temp_r30, M2C_FIELD(temp_r25, s32 *, 0x2C), M2C_FIELD(temp_r25, u16 *, 0x4), M2C_FIELD(temp_r25, u16 *, 0x6), M2C_FIELD(temp_r25, s32 *, 0x14), var_r29, var_r28, 0, sp8);
+                sp8 = M2C_FIELD(mapping, s32 *, 0x8);
+                fn_80314F80(temp_r30 + 0x20, M2C_FIELD(temp_r25, s32 *, 0x2C), M2C_FIELD(temp_r25, u16 *, 0x4), M2C_FIELD(temp_r25, u16 *, 0x6), M2C_FIELD(temp_r25, s32 *, 0x14), var_r29, var_r28, 0, sp8);
+                fn_80314FD0(temp_r30, var_r27, var_r26, lbl_805759B0, lbl_805759B0, lbl_805759B0, 1, 1, 0);
+                fn_80314FD0(temp_r30 + 0x20, var_r27, var_r26, lbl_805759B0, lbl_805759B0, lbl_805759B0, 1, 1, 0);
+                GXLoadTexObj(temp_r30, fn_80393C04(M2C_FIELD(mapping, s32 *, 0x0), 0));
+                GXLoadTexObj(temp_r30 + 0x20, fn_80393C04(M2C_FIELD(mapping, s32 *, 0x0), 1));
+                temp_r8 = M2C_FIELD(lbl_8056DE54, s32 *, 0x90);
+                M2C_FIELD(lbl_8056DE54, s32 *, 0x90) = (s32) (temp_r8 + 2);
+                GXSetTevSwapModeTable(1, 0, 3, 3, 3);
+                GXSetTevSwapModeTable(2, 2, 2, 2, 3);
+                GXSetTevOrder(ctx->stage, coordLocal.value, fn_80393C04(M2C_FIELD(mapping, s32 *, 0x0), 0), 0xFF);
+                GXSetTevSwapMode(ctx->stage, 0, 1);
+                GXSetTevKColorSel(ctx->stage, 0xC);
+                GXSetTevColorIn(ctx->stage, 0xF, 8, 0xE, 0xF);
+                GXSetTevColorOp(ctx->stage, 0, 0, 0, lbl_8056FBAC, 1);
+                GXSetTevAlphaIn(ctx->stage, 7, 7, 7, 6);
+                GXSetTevAlphaOp(ctx->stage, 0, 0, 0, lbl_8056FBAC, 1);
+                temp_r4_4 = M2C_FIELD(lbl_8056DE54, s32 *, 0x94) + 1;
+                M2C_FIELD(lbl_8056DE54, s32 *, 0x94) = temp_r4_4;
+                ctx->stage = fn_80393BFC(0, temp_r4_4);
+                GXSetTevOrder(ctx->stage, coordLocal.value, fn_80393C04(M2C_FIELD(mapping, s32 *, 0x0), 1), 0xFF);
+                GXSetTevSwapMode(ctx->stage, 0, 2);
+                GXSetTevKColorSel(ctx->stage, 0xD);
+                GXSetTevColorIn(ctx->stage, 0xF, 8, 0xE, 2);
+                GXSetTevAlphaIn(ctx->stage, 7, 6, 4, 7);
+                GXSetTevColorOp(ctx->stage, 0, 0, 0, lbl_8056FBAC, 1);
+                GXSetTevAlphaOp(ctx->stage, 0, 0, 0, lbl_8056FBAC, 1);
+                temp_r4_5 = M2C_FIELD(lbl_8056DE54, s32 *, 0x94) + 1;
+                M2C_FIELD(lbl_8056DE54, s32 *, 0x94) = temp_r4_5;
+                ctx->stage = fn_80393BFC(0, temp_r4_5);
+                GXSetTevOrder(ctx->stage, 0xFF, 0xFF, 0xFF);
+                temp_r4_6 = M2C_FIELD(lbl_8056DE54, s32 *, 0x94) + fn_80393C14(ctx->stage, arg2, 2, 3, 1);
+                M2C_FIELD(lbl_8056DE54, s32 *, 0x94) = temp_r4_6;
+                fn_80393BFC(0, temp_r4_6);
+            } else {
+                GXInitTlutObj(&sp1C, M2C_FIELD(temp_r23, s32 *, 0xC), 2, M2C_FIELD(temp_r23, u16 *, 0x16));
+                mapping=ctx->mapping;
+                GXLoadTlut(&sp1C, M2C_FIELD(mapping, s32 *, 0x4));
+                sp8 = M2C_FIELD(mapping, s32 *, 0x4);
+                fn_80314F80(temp_r30, M2C_FIELD(temp_r25, s32 *, 0x2C), M2C_FIELD(temp_r25, u16 *, 0x4), M2C_FIELD(temp_r25, u16 *, 0x6), M2C_FIELD(temp_r25, s32 *, 0x14), var_r29, var_r28, 0, sp8);
+                fn_80314FD0(temp_r30, var_r27, var_r26, lbl_805759B0, lbl_805759B0, lbl_805759B0, 1, 1, 0);
+                GXLoadTexObj(temp_r30, fn_80393C04(M2C_FIELD(mapping, s32 *, 0x0), 0));
+                M2C_FIELD(lbl_8056DE54, s32 *, 0x90) = (s32) (M2C_FIELD(lbl_8056DE54, s32 *, 0x90) + 1);
+                GXSetTevOrder(ctx->stage, coordLocal.value, fn_80393C04(M2C_FIELD(mapping, s32 *, 0x0), 0), 0xFF);
+                temp_r4_7 = M2C_FIELD(lbl_8056DE54, s32 *, 0x94) + fn_80393C14(ctx->stage, arg2, 8, 9, 4);
+                M2C_FIELD(lbl_8056DE54, s32 *, 0x94) = temp_r4_7;
+                fn_80393BFC(0, temp_r4_7);
+            }
+        } else {
+            if (M2C_FIELD(temp_r25, s32 *, 0x1C) & 0x4000) {
+                fn_80314D70(temp_r30, M2C_FIELD(lbl_8056EAF0, s32 *, 0x14), M2C_FIELD(temp_r25, u16 *, 0x4), M2C_FIELD(temp_r25, u16 *, 0x6), M2C_FIELD(lbl_8056EAF0, s32 *, 0x8), 0, 0, 0);
+            } else {
+                fn_80314D70(temp_r30, M2C_FIELD(temp_r25, s32 *, 0x2C), M2C_FIELD(temp_r25, u16 *, 0x4), M2C_FIELD(temp_r25, u16 *, 0x6), M2C_FIELD(temp_r25, s32 *, 0x14), 0, 0, 0);
+            }
+            fn_80314FD0(temp_r30, var_r27, var_r26, lbl_805759B0, lbl_805759B0, lbl_805759B0, 1, 1, 0);
+            mapping3=ctx->mapping;
+            GXLoadTexObj(temp_r30, fn_80393C04(M2C_FIELD(mapping3, s32 *, 0x0), 0));
+            M2C_FIELD(lbl_8056DE54, s32 *, 0x90) = (s32) (M2C_FIELD(lbl_8056DE54, s32 *, 0x90) + 1);
+            GXSetTevOrder(ctx->stage, coordLocal.value, fn_80393C04(M2C_FIELD(mapping3, s32 *, 0x0), 0), 0xFF);
+            if (M2C_FIELD(temp_r25, s32 *, 0x1C) & 0x4000) {
+                M2C_FIELD(lbl_8056DE54, s32 *, 0x94) = (s32) (M2C_FIELD(lbl_8056DE54, s32 *, 0x94) + fn_80393C14(ctx->stage, arg2, 8, 0xC, 6));
+            } else {
+                M2C_FIELD(lbl_8056DE54, s32 *, 0x94) = (s32) (M2C_FIELD(lbl_8056DE54, s32 *, 0x94) + fn_80393C14(ctx->stage, arg2, 8, 9, 4));
+            }
+            fn_80393BFC(0, M2C_FIELD(lbl_8056DE54, s32 *, 0x94));
+        }
+        M2C_FIELD(lbl_8056DE54, s32 *, 0x88) = (s32) (M2C_FIELD(lbl_8056DE54, s32 *, 0x88) + 1);
+    }
+}
+#pragma opt_common_subs reset
+#pragma opt_propagation reset
+#pragma global_optimizer reset
+
+#pragma opt_lifetimes off
+#pragma opt_lifetimes off
+#pragma opt_lifetimes off
+#pragma cplusplus off
+#pragma cplusplus reset
+M2C_UNK fn_80394B80(s32 arg0) {
+void *fn_8039C840(void);
+f64 fn_80223C80(f64);
+void fn_80346570(void *,f32,f32,f32,f32);
+M2C_UNK fn_80346660(u8 *,f32,f32,f32,f32,f32,f32);
+M2C_UNK GXSetProjection(u8 *,s32);
+f32 sx,sy,x,y,aspect,near,far,angle,ox,oy;
+f32 *p;
+fn_8039C840();
+p=(f32*)lbl_8056E500;
+x=p[2]/p[19]; y=p[3]/p[20];
+if(arg0) {
+aspect=x/y; near=-p[15]; far=-p[16];
+angle=lbl_805759BC*(lbl_805759B8*(f32)fn_80223C80((y*lbl_805759B4)/p[14]));
+if(lbl_80570B6C) angle=lbl_805759C0;
+{f32 ty, q20, tx, k8, k19, k4;
+ k4=lbl_8056FBC4; k8=lbl_8056FBC8; k19=p[19]; q20=p[20]; tx=p[10]; ty=p[11];
+ 
+ ox=lbl_805759B4-(lbl_805759C4-k4/x);
+ oy=lbl_805759B4-(lbl_805759C4-k8/y);
+ k8 *= q20; k19 = k4 * k19;
+ x=ty/k8; y=tx/k19;}
+fn_80346570(lbl_8056DF30,angle,aspect,near,far);
+lbl_8056DF30[2]=ox-y; lbl_8056DF30[6]=oy-x;
+GXSetProjection((u8*)lbl_8056DF30,0);
+} else {
+f32 z=lbl_805759B0;
+f32 a=lbl_8056FBBC;
+fn_80346660((u8*)lbl_8056DEF0,z,y,z,x,lbl_8056FBB8,a);
+GXSetProjection((u8*)lbl_8056DEF0,1);
+}
+}
+
+#pragma cplusplus off
+#pragma cplusplus reset
+void fn_80394D28(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    extern u8 lbl_8056E558[96];
+    M2C_UNK fn_80394B80(M2C_UNK);
+    void fn_8039D0D4(void);
+    s32 temp_r31;
+    s32 var_r3;
+    u8 *a;
+    s32 *b;
+    u8 *c;
+
+    fn_80394B80(arg1);
+    fn_80393AC4(0);
+    GXLoadPosMtxImm(arg3, 0);
+    GXSetCurrentMtx(0);
+    a = lbl_8056E4A0;
+    b = lbl_8056E020;
+    c = lbl_8056E558;
+    var_r3 = M2C_FIELD(arg0, s32 *, 0x10);
+    if (M2C_FIELD(a, u32 *, 0xC) & 1) {
+        switch (M2C_FIELD(c, u32 *, 0x38)) {
+        case 0:
+            var_r3 = 0;
+            break;
+        case 1:
+            var_r3 = 1;
+            break;
+        case 2:
+            var_r3 = 2;
+            break;
+        }
+    }
+    temp_r31 = b[0x44 / 4];
+    fn_80393AFC(var_r3);
+    fn_8039384C(temp_r31);
+    fn_8039D0D4();
+    GXClearVtxDesc();
+    GXSetVtxAttrFmt(0, 9, 1, 4, 0);
+    GXSetVtxAttrFmt(0, 0xB, 1, 5, 0);
+    GXSetVtxDesc(9, 1);
+    GXSetVtxDesc(0xB, 1);
+    if (arg2 != 0) {
+        GXSetVtxDesc(0xD, 1);
+        GXSetVtxAttrFmt(0, 0xD, 1, 4, 0);
+    }
+}
+
+#pragma pop
+
+#pragma dont_inline on
+#pragma cplusplus off
+#pragma cplusplus reset
+void fn_80394E74(s32 arg0) {
+    M2C_UNK GXSetNumTexGens(u8);
+    M2C_UNK GXSetNumChans(M2C_UNK);
+    M2C_UNK GXSetNumTevStages(u8);
+    void fn_803942C4(s32, s32, u32);
+    extern u8 lbl_8056DE54[156];
+    u8 *p;
+
+    fn_80393BDC();
+    fn_803942C4(0, arg0, 0);
+    fn_80393EFC();
+    GXSetNumChans(1);
+    p = lbl_8056DE54;
+    GXSetNumTexGens((u8) M2C_FIELD(p, s32 *, 0x88));
+    GXSetNumTevStages((u8) M2C_FIELD(p, s32 *, 0x94));
+}
+
+#pragma use_lmw_stmw on
+#pragma cplusplus off
+#pragma cplusplus reset
+void fn_80394EDC(s32 count, s32 *values, u32 *flags) {
+    void fn_80393BDC(void);
+    
+    void fn_803941C8(void);
+    void fn_803940E4(void);
+    void fn_803942C4(s32, s32, u32);
+    s32 fn_8039A8B0(s32,s32);
+    M2C_UNK GXSetNumChans(M2C_UNK);
+    M2C_UNK GXSetNumTexGens(u8);
+    M2C_UNK GXSetNumTevStages(u8);
+    extern s32 lbl_8056E020[];
+    extern u8 lbl_8056DE54[156];
+    s32 a;
+    u8 *base;
+    s32 all=1, i;
+    fn_80393BDC();
+    for(i=0;i<count;flags++,values++,i++) {
+        if(*flags==0x80) all=0;
+        fn_803942C4(i,*values,*flags);
+    }
+    if(all) fn_80393EFC();
+    fn_803941C8();
+    fn_803940E4();
+    if(lbl_8056E020[0x58/4]) {
+        base=lbl_8056DE54;
+        a=fn_80393C0C(0,M2C_FIELD(base,s32*,0x88));
+        if(fn_8039A8B0(fn_80393BFC(0,M2C_FIELD(base,s32*,0x94)),a)) {
+            M2C_FIELD(base,s32*,0x88)++;
+            M2C_FIELD(base,s32*,0x94)++;
+        }
+    }
+    GXSetNumChans(1);
+    GXSetNumTexGens((u8)M2C_FIELD(lbl_8056DE54,s32*,0x88));
+    GXSetNumTevStages((u8)M2C_FIELD(lbl_8056DE54,s32*,0x94));
+}
+#pragma use_lmw_stmw reset
+
+#pragma dont_inline off
+
+s32 lbl_80439BF8[4] = { 1, 1, 1, 1 };
+
+#pragma cplusplus off
+#pragma cplusplus reset
+void fn_80394FE8(s32 arg0, s32 arg1) {
+    lbl_80439BF8[arg0] = arg1;
+}
+
+#pragma cplusplus off
+#pragma cplusplus reset
+void fn_80394FFC(s32 arg0) {
+    extern s32 lbl_8056FB90;
+    lbl_8056FB90 = arg0;
+}
+
+#pragma dont_inline on
+#pragma cplusplus off
+#pragma cplusplus reset
+void fn_80395004(s32 *arg0) {
+    switch ((u32)arg0[2]) {
+    case 9:
+        fn_80393800(arg0[3]);
+        break;
+    case 3:
+        fn_8039384C(arg0[3]);
+        break;
+    case 5:
+        fn_80393934(arg0[3]);
+        break;
+    case 4:
+        fn_803939FC(arg0[3]);
+        break;
+    }
+}
+#pragma dont_inline off
+
+#pragma push
+#pragma auto_inline off
+#pragma cplusplus off
+#pragma cplusplus reset
+void fn_80395050(f32 *arg0, f32 *arg1) {
+    M2C_UNK fn_8039E5C8();
+    f64 m;
+    f32 k;
+
+    fn_8039E5C8(arg0, lbl_80570B74, arg1);
+    if (lbl_805759B0 == arg0[2] || lbl_805759C8 == arg0[2] || lbl_805759CC == arg0[2] || lbl_805759D0[0] == arg0[2]) {
+        arg0[2] = lbl_8056FBC0;
+        return;
+    }
+    arg0[2] += lbl_80570B84;
+    arg0[2] = lbl_8056FBB0 < arg0[2] ? lbl_8056FBB0 : arg0[2];
+    m = arg0[2];
+    k = lbl_80570B88;
+    arg0[2] = k + (f32)m;
+    arg0[2] = arg0[2] * lbl_8056FBB4;
+}
+
+#pragma push
+#pragma auto_inline off
+#pragma cplusplus off
+#pragma cplusplus reset
+void fn_80395104(s32 arg0, f32 *arg1, u32 arg2) {
+    f32 v[3];
+    u32 i;
+    u32 alpha;
+    u32 color;
+    f32 x,y,z,u,t;
+    GXClearVtxDesc();
+    GXSetVtxAttrFmt(0,9,1,4,0);
+    GXSetVtxAttrFmt(0,11,1,5,0);
+    GXSetVtxAttrFmt(0,13,1,4,0);
+    GXSetVtxDesc(9,1);
+    GXSetVtxDesc(11,1);
+    GXSetVtxDesc(13,1);
+    GXBegin(0x98,0,(u16)arg2);
+    for(i=0;i<arg2;i++,arg1+=6) {
+        alpha = ((u32 *)arg1)[5] >> 24;
+        if(arg0) fn_80395050(v,arg1);
+        else {v[0]=arg1[0]; v[1]=arg1[1]; v[2]=arg1[2];}
+        z=v[2]; y=v[1]; x=v[0];
+        *(volatile f32 *)0xCC008000=x;
+        *(volatile f32 *)0xCC008000=y;
+        *(volatile f32 *)0xCC008000=z;
+        color=((u32 *)arg1)[5];
+        *(volatile u8 *)0xCC008000=color;
+        *(volatile u8 *)0xCC008000=color>>8;
+        *(volatile u8 *)0xCC008000=color>>16;
+        *(volatile u8 *)0xCC008000=alpha;
+        t=arg1[4]; u=arg1[3];
+        *(volatile f32 *)0xCC008000=u;
+        *(volatile f32 *)0xCC008000=t;
+    }
+}
+
+#pragma cplusplus off
+#pragma cplusplus reset
+void fn_80395254(void *arg0, void *vertices, s32 arg2) {
+u32 i,alpha,color;
+
+f32 x,y,z,u,t;
+GXClearVtxDesc();
+GXSetVtxAttrFmt(0,9,1,4,0);GXSetVtxAttrFmt(0,11,1,5,0);GXSetVtxAttrFmt(0,13,1,4,0);
+GXSetVtxDesc(9,1);GXSetVtxDesc(11,1);GXSetVtxDesc(13,1);
+if(M2C_FIELD(arg0,s32*,8)==5)GXBegin(0xB0,0,(u16)arg2);else GXBegin(0x98,0,(u16)arg2);
+for(i=0;i<(u32)arg2;i++,vertices=(u8*)vertices+24){
+alpha=((u32*)((f32*)vertices))[5]>>24;
+z=((f32*)vertices)[2];y=((f32*)vertices)[1];x=((f32*)vertices)[0];
+*(volatile f32*)0xCC008000=x;*(volatile f32*)0xCC008000=y;*(volatile f32*)0xCC008000=z;
+color=((u32*)((f32*)vertices))[5];
+*(volatile u8*)0xCC008000=color;*(volatile u8*)0xCC008000=color>>8;*(volatile u8*)0xCC008000=color>>16;*(volatile u8*)0xCC008000=alpha;
+t=((f32*)vertices)[4];u=((f32*)vertices)[3];*(volatile f32*)0xCC008000=u;*(volatile f32*)0xCC008000=t;
+}}
+
+#pragma pop
+
+#pragma pop
+
+#pragma cplusplus off
+#pragma cplusplus reset
+void fn_8039544C(void *arg0, f32 *arg1, u32 arg2) {
+    f32 v[3];
+    u32 i;
+    u32 color;
+    f32 x, y, z;
+
+    GXBegin(0x98, 0, (u16)arg2);
+    for (i = 0; i < arg2; i++) {
+        fn_80395050(v, arg1);
+        z = v[2];
+        y = v[1];
+        x = v[0];
+        *(volatile f32 *)0xCC008000 = x;
+        *(volatile f32 *)0xCC008000 = y;
+        *(volatile f32 *)0xCC008000 = z;
+        color = *(u32 *)(arg1 + 3);
+        arg1 += 4;
+        *(volatile u8 *)0xCC008000 = color;
+        *(volatile u8 *)0xCC008000 = color >> 8;
+        *(volatile u8 *)0xCC008000 = color >> 16;
+        *(volatile u8 *)0xCC008000 = color >> 24;
+    }
+}
+
+#pragma cplusplus off
+#pragma cplusplus reset
+void fn_80395500(void *arg0, f32 *arg1, u32 arg2) {
+s32 i; u32 color; f32 x,y,z;
+GXBegin(0x98,0,(u16)arg2);
+for(i=0;i<arg2;i++) {
+z=arg1[2]; y=arg1[1]; x=arg1[0];
+*(volatile f32*)0xCC008000=x;
+*(volatile f32*)0xCC008000=y;
+*(volatile f32*)0xCC008000=z;
+color=((u32*)arg1)[3]; arg1+=4;
+*(volatile u8*)0xCC008000=color;
+*(volatile u8*)0xCC008000=color>>8;
+*(volatile u8*)0xCC008000=color>>16;
+*(volatile u8*)0xCC008000=color>>24;
+}
+}
+
+#pragma cplusplus off
+#pragma cplusplus reset
+void fn_80395690(void *arg0, f32 *arg1, f32 *arg2) {
+void fn_8039E414();
+void fn_8039E290(void *);
+void fn_8039EA04(s32,s32,s32);
+void fn_8039E6D0(f32 (*)[4],s32,f32 (*)[4],s32);
+void fn_80395254(void *,void *,s32);
+f32 v[4][6];
+f32 p[4][4];
+f32 m[12], n[12];
+s32 i;
+f32 ny,nx,z,x,y,u,t,b;
+fn_8039E414(m,arg2);
+fn_8039E290(m);
+x=arg1[3]; y=arg1[4]; nx=-x; ny=-y;
+z=lbl_805759B0;
+p[0][2]=p[1][2]=p[2][2]=p[3][2]=z;
+p[0][0]=nx; p[0][1]=ny;
+p[1][0]=nx; p[1][1]=y;
+p[2][0]=x; p[2][1]=ny;
+p[3][0]=x; p[3][1]=y;
+fn_8039EA04((s32)n,(s32)m,((s32*)arg1)[10]);
+fn_8039E6D0(p,(s32)n,p,4);
+for(i=0;i<4;i++) {
+v[i][0]=arg1[0]+p[i][0]; v[i][1]=arg1[1]+p[i][1]; v[i][2]=arg1[2]+p[i][2];
+((u32*)v[i])[5]=((u32*)arg1)[9];
+}
+t=arg1[6]; u=arg1[5];
+v[0][3]=u; v[0][4]=t;
+b=arg1[8]; v[1][4]=b; v[1][3]=u;
+u=arg1[7]; v[2][3]=u; v[2][4]=t;
+v[3][3]=u; v[3][4]=b;
+fn_80395254(arg0,v,4);
+}
+
+#pragma cplusplus off
+#pragma cplusplus reset
+s32 fn_80395830(void *arg0, void *arg1) {
+    M2C_UNK fn_8039EBF0(M2C_UNK, M2C_UNK);
+    void fn_8039EBFC();
+
+    if (arg1 != NULL) {
+        fn_8039EBFC(arg0, arg1, 0x20);
+    } else {
+        fn_8039EBF0((M2C_UNK) arg0, 0x20);
+    }
+    M2C_FIELD(arg0, s32 *, 0x20) = 0;
+    return 1;
+}
+
+#pragma cplusplus off
+#pragma cplusplus reset
+s32 fn_80395880(void *arg0, u8 *arg1) {
+    M2C_UNK fn_8039EBF0(M2C_UNK, M2C_UNK);
+    void fn_8039EBFC();
+    s32 fn_8039B1D0(s32 *);
+    u8 *fn_8039B1D8(u8 *);
+    void fn_80382D68(s32, s32);
+    u8 *var_r31;
+
+    fn_8039EBF0((M2C_UNK) arg0, 0x20);
+    if (fn_8039B1D0((s32 *) arg1) == 0x48534352) {
+        var_r31 = fn_8039B1D8(arg1);
+        if (fn_8039B1D0((s32 *) var_r31) == 0x4B465343) {
+            fn_8039EBFC(arg0, fn_8039B1D8(var_r31), 0x20);
+            M2C_FIELD(arg0, u8 **, 0x20) = arg1;
+            return 1;
+        }
+    }
+    fn_80382D68(3, 0xE);
+    return 0;
+}
+
+#pragma cplusplus off
+#pragma cplusplus reset
+void fn_80395928(void) {
+
+}
+
+#pragma cplusplus off
+#pragma cplusplus reset
+void fn_8039592C(void *arg0, f32 farg0) {
+    M2C_FIELD(arg0, f32 *, 4) = farg0;
+}
+
+#pragma cplusplus off
+#pragma cplusplus reset
+void fn_80395934(void *arg0, f32 farg0) {
+    M2C_FIELD(arg0, f32 *, 8) = farg0;
+}
+
+
+
+
+
+
+
+
+
+
+#pragma opt_propagation off
+#pragma opt_propagation reset
+
+
+
+#pragma push
+#pragma dont_inline on
+#pragma pop
+
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma pool_data on
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma pool_data on
+#pragma opt_propagation reset
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma pool_data on
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma pool_data on
+#pragma opt_propagation reset
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma pool_data on
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma pool_data on
+#pragma opt_propagation reset
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma pool_data on
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma pool_data on
+#pragma opt_propagation reset
+#define MULC(m) (((((c0 * ((m) & 0xFF) + 0xFF) >> 8) | ((c1 * (((m) >> 8) & 0xFF) + 0xFF) & 0xFFFFFF00))) | ((((c3 * ((m) >> 24) + 0xFF) << 16) & 0xFF000000) | (((c2 * (((m) >> 16) & 0xFF) + 0xFF) << 8) & 0xFFFF0000)))
+#undef MULC
+#pragma dont_inline reset
+#pragma dont_inline reset
+
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+
+
+
+#pragma push
+#pragma auto_inline off
+
+
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
+
+
+#pragma pop
+
+
+#pragma dont_inline on
+#pragma dont_inline reset
+
+
+
+
+#pragma dont_inline on
+
+
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma global_optimizer on
+#pragma global_optimizer reset
+
+#pragma dont_inline off
+
+
+
+
+
+#pragma push
+#pragma scheduling 750
+#pragma pop
+
+#pragma dont_inline on
+
+
+#pragma opt_propagation off
+#pragma opt_propagation reset
+
+
+
+
+#pragma push
+#pragma dont_inline off
+#pragma global_optimizer on
+#pragma pop
+
+
+
+
+
+
+
+#pragma push
+#pragma auto_inline off
+
+
+#pragma pop
+
+
+
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#pragma dont_inline off
+
+
+
+
+#pragma opt_lifetimes off
+#pragma opt_lifetimes reset
+
+
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw on
+#pragma push
+#pragma opt_propagation off
+#pragma pop
+#pragma push
+#pragma scheduling 7400
+#pragma pop
+
+
+#pragma use_lmw_stmw on
+
+
+#pragma opt_strength_reduction off
+#pragma opt_common_subs on
+#pragma opt_strength_reduction off
+#pragma opt_common_subs on
+#pragma push
+#pragma opt_lifetimes on
+#pragma opt_lifetimes off
+#pragma use_lmw_stmw on
+#pragma dont_inline off
+#pragma auto_inline off
+#pragma opt_strength_reduction on
+#pragma use_lmw_stmw on
+#pragma dont_inline off
+#pragma auto_inline off
+#pragma use_lmw_stmw on
+#pragma dont_inline off
+#pragma push
+#pragma opt_lifetimes on
+#pragma opt_strength_reduction on
+#pragma auto_inline off
+#pragma pop
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma auto_inline reset
+#pragma opt_lifetimes reset
+
+#pragma auto_inline reset
+#pragma dont_inline reset
+#pragma use_lmw_stmw reset
+#pragma opt_strength_reduction reset
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw reset
+
+
+#pragma dont_inline on
+
+
+
+
+#pragma dont_inline off
+
+
+
+
+
+
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+#pragma pop
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma opt_lifetimes reset
+#pragma opt_common_subs reset
+
+#pragma global_optimizer off
+#pragma dont_inline on
+#pragma global_optimizer reset
+
+
+
+
+#pragma push
+#pragma global_optimizer on
+#pragma pop
+
+
+#pragma dont_inline on
+#pragma dont_inline off
+
+
+
+
+#pragma dont_inline on
+
+
+
+
+#pragma push
+#pragma dont_inline on
+#pragma pop
+
+
+#pragma dont_inline off
+
+
+
+#pragma push
+#pragma auto_inline off
+
+#pragma pop
+
+#pragma dont_inline on
+
+
+
+
+#pragma opt_propagation off
+#pragma opt_propagation reset
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+#pragma dont_inline off
+
+
+
+#pragma dont_inline on
+
+
+#pragma push
+#pragma global_optimizer off
+#pragma pop
+
+#pragma dont_inline off
+
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+
+
+
+
+#pragma push
+#pragma global_optimizer on
+#pragma pop
+
+#pragma opt_strength_reduction off
+
+#pragma push
+#pragma opt_propagation off
+#pragma opt_common_subs off
+#pragma push
+#pragma global_optimizer on
+#pragma pop
+#pragma pop
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    
+    
+    
+
+
+
+
+
+
+#pragma opt_lifetimes off
+#pragma opt_propagation off
+#pragma opt_propagation reset
+#pragma opt_lifetimes reset
+
+
+
+
+
+
+
+
+
+
+
+
+
+#pragma dont_inline on
+
+
+
+
+
+
+#pragma push
+#pragma dont_inline off
+#pragma pop
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#pragma push
+#pragma opt_strength_reduction off
+#pragma pop
+
+
+
+#pragma push
+#pragma optimization_level 3
+#pragma pop
+#pragma global_optimizer off
+#pragma global_optimizer reset
+
+#pragma opt_common_subs off
+#pragma opt_common_subs reset
+
+
+
+
+
+
+
+
+
+
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+#pragma global_optimizer on
+#pragma opt_lifetimes off
+#pragma pop
+
+#pragma push
+#pragma dont_inline off
+#pragma global_optimizer off
+#pragma pop
+
+#pragma push
+#pragma dont_inline off
+#pragma global_optimizer off
+#pragma pop
+
+#pragma push
+#pragma dont_inline off
+#pragma global_optimizer off
+#pragma pop
+
+#pragma push
+#pragma opt_lifetimes on
+#pragma scheduling on
+#pragma pop
+
+
+
+
+
+
+
+
+
+
+
+
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+
+
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+
+
+
+
+
+
+
+#pragma dont_inline on
+#pragma dont_inline off
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+#pragma dont_inline off
+
+
+#pragma dont_inline on
+
+
+#pragma dont_inline off
+
+
+#pragma scheduling off
+#pragma opt_lifetimes off
+#pragma opt_lifetimes reset
+#pragma scheduling reset
+
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+
+
+
+
+
+
+
+
+
+
+
+#pragma push
+#pragma auto_inline off
+
+
+
+#pragma pop
+
+
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+
+
+
+
+
+
+
+#pragma dont_inline on
+
+
+
+#pragma scheduling 750
+#pragma scheduling reset
+#pragma dont_inline on
+
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma push
+#pragma opt_store_scheduling on
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma push
+#pragma opt_lifetimes off
+#pragma opt_store_scheduling off
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma push
+#pragma opt_store_scheduling off
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma push
+#pragma opt_store_scheduling off
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma push
+#pragma opt_store_scheduling on
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma push
+#pragma opt_lifetimes off
+#pragma opt_store_scheduling off
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma push
+#pragma opt_store_scheduling off
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma push
+#pragma opt_store_scheduling on
+#pragma opt_store_scheduling on
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma push
+#pragma opt_lifetimes off
+#pragma opt_store_scheduling off
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma push
+#pragma opt_store_scheduling off
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma push
+#pragma opt_store_scheduling on
+#pragma opt_store_scheduling on
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma push
+#pragma opt_lifetimes off
+#pragma opt_store_scheduling off
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma push
+#pragma opt_store_scheduling off
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma push
+#pragma opt_store_scheduling on
+#pragma scheduling 750
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+
+#pragma dont_inline off
+
+
+
+
+
+
+
+
+
+
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+
+#pragma push
+#pragma opt_common_subs off
+#pragma pop
+
+#pragma push
+#pragma dont_inline on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+#pragma pop
+
+
+
+
+#pragma opt_common_subs reset
+#pragma opt_propagation reset
+#pragma scheduling 750
+#pragma push
+#pragma scheduling 745
+#pragma pop
+#pragma opt_propagation reset
+#pragma opt_common_subs reset
+#pragma peephole reset
+
+
+
+#pragma dont_inline on
+
+
+#pragma global_optimizer off
+#pragma use_lmw_stmw off
+#pragma use_lmw_stmw reset
+#pragma global_optimizer reset
+
+#pragma dont_inline reset
+
+
+#pragma dont_inline on
+#pragma dont_inline off
+
+#pragma dont_inline on
+#pragma dont_inline off
+
+#pragma dont_inline on
+#pragma dont_inline off
+
+#pragma dont_inline on
+#pragma dont_inline off
+
+#pragma dont_inline on
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+
+
+
+
+#pragma dont_inline off
+
+
+
+
+
+#pragma dont_inline on
+
+
+#pragma dont_inline off
+
+#pragma dont_inline on
+#pragma dont_inline off
+
+#pragma dont_inline on
+#pragma dont_inline off
+
+#pragma dont_inline on
+
+#pragma global_optimizer off
+#pragma global_optimizer reset
+
+#pragma global_optimizer reset
+
+#pragma dont_inline off
+
+
+
+
+
+
+
+
+
+
+#pragma cplusplus on
+#pragma cplusplus reset
+
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+
+
+#pragma global_optimizer off
+#pragma global_optimizer reset
+
+
+
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+#pragma pop
+
+
+#pragma dont_inline on
+
+#pragma push
+#pragma global_optimizer off
+#pragma pop
+
+
+
+
+
+
+
+
+
+
+
+
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+
+
+
+
+
+
+
+
+#pragma dont_inline off
+
+#pragma global_optimizer on
+#pragma optimization_level 3
+#pragma opt_propagation off
+#pragma opt_propagation reset
+#pragma optimization_level reset
+#pragma global_optimizer reset
+
+
+
+
+#pragma push
+#pragma auto_inline off
+
+
+
+#pragma pop
+
+
+
+
+
+
+#pragma global_optimizer on
+#pragma global_optimizer reset
+
+#pragma dont_inline on
+#pragma dont_inline off
+
+
+#pragma push
+#pragma dont_inline on
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
+
+
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
+
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw on
+
+
+
+#pragma dont_inline on
+
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw reset
+
+#pragma pop
+
+
+
+#pragma optimize_for_size on
+#pragma dont_inline on
+
+#pragma push
+#pragma dont_inline off
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+#pragma pop
+
+#pragma dont_inline reset
+#pragma optimize_for_size reset
+
+
+#pragma optimize_for_size on
+#pragma dont_inline on
+#pragma dont_inline reset
+#pragma optimize_for_size reset
+
+
+
+#pragma dont_inline on
+
+
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw reset
+
+
+
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+
+
+
+
+#pragma dont_inline off
+
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw on
+#pragma global_optimizer off
+#pragma global_optimizer reset
+#pragma use_lmw_stmw reset
+#pragma optimize_for_size reset
+#pragma optimize_for_size reset
+
+
+
+
+
+
+
+
+
+
+
+
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+
+#pragma push
+#pragma dont_inline on
+#pragma pop
+
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
+
+
+
+
+
+#pragma pop
+
+
+
+#pragma push
+#pragma auto_inline off
+#pragma push
+#pragma auto_inline off
+#pragma push
+#pragma auto_inline off
+#pragma push
+#pragma auto_inline off
+#pragma push
+#pragma auto_inline off
+#pragma push
+#pragma auto_inline off
+#pragma push
+#pragma auto_inline off
+#pragma push
+#pragma auto_inline off
+#pragma push
+#pragma auto_inline off
+#pragma push
+#pragma auto_inline off
+#pragma push
+#pragma auto_inline off
+#pragma push
+#pragma auto_inline off
+#pragma push
+#pragma peephole off
+#pragma opt_strength_reduction off
+#pragma pop
+
+
+#pragma pop
+
+
+#pragma opt_lifetimes off
+#pragma opt_lifetimes reset
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#pragma dont_inline on
+
+
+
+#pragma dont_inline off
+
+
+
+
+#pragma use_lmw_stmw on
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+
+#pragma use_lmw_stmw off
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw reset
+
+
+
+
+
+#pragma use_lmw_stmw on
+
+#pragma opt_strength_reduction off
+#pragma opt_strength_reduction reset
+
+
+
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+
+#pragma peephole reset
+
+#pragma opt_lifetimes off
+#pragma opt_lifetimes on
+
+#pragma dont_inline on
+
+
+
+
+
+
+
+#pragma opt_propagation off
+#pragma opt_propagation reset
+
+#pragma push
+#pragma scheduling 750
+#pragma pop
+
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+
+
+
+
+
+
+
+
+
+
+
+#pragma push
+#pragma push
+#pragma opt_strength_reduction off
+#pragma dont_inline on
+#pragma opt_strength_reduction reset
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+
+
+
+#pragma use_lmw_stmw on
+#pragma global_optimizer off
+#pragma global_optimizer reset
+#pragma use_lmw_stmw reset
+
+
+
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma push
+#pragma scheduling 604
+#pragma pop
+
+#pragma push
+#pragma dont_inline off
+#pragma use_lmw_stmw on
+#pragma scheduling 604
+#pragma use_lmw_stmw reset
+#pragma pop
+
+#pragma push
+#pragma use_lmw_stmw on
+#pragma dont_inline off
+#pragma global_optimizer on
+#pragma push
+#pragma global_optimizer on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+#pragma pop
+#pragma use_lmw_stmw reset
+#pragma pop
+
+#pragma use_lmw_stmw reset
+
+#pragma dont_inline off
+
+
+
+
+
+
+#pragma push
+#pragma scheduling 603
+#pragma pop
+
+#pragma scheduling reset
+#pragma push
+#pragma scheduling 603
+#pragma pop
+
+#pragma push
+#pragma global_optimizer off
+
+#pragma dont_inline on
+#pragma dont_inline reset
+
+#pragma pop
+#pragma pop
+
+
+
+
+#pragma dont_inline off
+#pragma auto_inline off
+#pragma push
+#pragma opt_lifetimes reset
+#pragma pop
+#pragma dont_inline reset
+#pragma auto_inline reset
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+#pragma pop
+
+#pragma push
+#pragma auto_inline off
+
+
+#pragma scheduling 7400
+#pragma scheduling reset
+#pragma pop
+
+
+#pragma dont_inline off
+#pragma use_lmw_stmw on
+#pragma push
+#pragma dont_inline off
+#pragma pop
+
+
+
+
+#pragma push
+#pragma scheduling on
+#pragma global_optimizer on
+#pragma dont_inline on
+#pragma pop
+
+#pragma push
+#pragma dont_inline on
+
+
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+#pragma pop
+
+#pragma push
+#pragma opt_propagation on
+#pragma opt_lifetimes off
+#pragma pop
+#pragma push
+#pragma opt_common_subs off
+#pragma pop
+
+#pragma push
+#pragma opt_propagation on
+#pragma opt_lifetimes off
+#pragma pop
+
+#pragma push
+#pragma opt_common_subs off
+#pragma pop
+
+
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+
+
+
+#pragma dont_inline on
+
+
+#pragma dont_inline off
+
+
+
+
+
+#pragma cplusplus on
+#pragma cplusplus reset
+
+
+
+
+
+
+
+
+#pragma global_optimizer off
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma global_optimizer reset
+
+#pragma push
+#pragma dont_inline on
+
+
+#pragma pop
+
+
+
+
+
+
+
+
+
+
+#pragma cplusplus on
+
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+#pragma cplusplus reset
+
+#pragma push
+#pragma auto_inline off
+#pragma cplusplus on
+
+
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+#pragma cplusplus reset
+#pragma pop
+
+#pragma cplusplus on
+#pragma cplusplus reset
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+
+#pragma global_optimizer off
+#pragma global_optimizer reset
+
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+#pragma dont_inline on
+
+
+#pragma dont_inline reset
+
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw reset
+
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+#pragma cplusplus on
+#pragma cplusplus reset
+
+
+
+
+
+
+
+
+
+#pragma opt_lifetimes on
+
+
+
+
+
+#pragma cplusplus on
+
+#pragma cplusplus on
+#pragma peephole on
+#pragma cplusplus on
+#pragma peephole on
+#pragma peephole reset
+#pragma cplusplus reset
+#pragma cplusplus reset
+#pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
+
+
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+
+
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+
+
+
+
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+
+#pragma dont_inline on
+#pragma dont_inline reset
+
+
+
+
+
+
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+
+#pragma use_lmw_stmw on
+
+#pragma push
+#pragma dont_inline on
+#pragma pop
+
+
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+#pragma push
+#pragma global_optimizer off
+#pragma pop
+
+#pragma push
+#pragma opt_lifetimes off
+#pragma pop
+
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw reset
+
+
+
+
+
+#pragma push
+#pragma auto_inline off
+#pragma pop
+
+
+
+
+#pragma cplusplus on
+#pragma cplusplus reset
+
+
+
+
+
+
+#pragma dont_inline on
+#pragma dont_inline reset
+
+
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+
+#pragma push
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_805759B0 = 0.0f;
+const f32 lbl_805759B4 = 0.5f;
+const f32 lbl_805759B8 = 2.0f;
+const f32 lbl_805759BC = 57.2957764f;
+const f32 lbl_805759C0 = 47.0f;
+const f32 lbl_805759C4 = 1.0f;
+const f32 lbl_805759C8 = -10.1000004f;
+const f32 lbl_805759CC = -100.0f;
+const f32 lbl_805759D0[2] = { -200.0f, 0.0f };
+#pragma pop
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma force_active on
+#pragma explicit_zero_data on
+s32 lbl_8056FB90 = 1;  /* 0x8056FB90 */
+__declspec(section ".sdata") const s32 lbl_8056FB94 = 1;  /* 0x8056FB94 */
+s32 lbl_8056FB98 = 3;  /* 0x8056FB98 */
+s32 lbl_8056FB9C = 3;  /* 0x8056FB9C */
+u8 lbl_8056FBA0 = 1;  /* 0x8056FBA0 */
+s32 lbl_8056FBA4 = 1;  /* 0x8056FBA4 */
+__declspec(section ".sdata") const s32 lbl_8056FBA8 = 1;  /* 0x8056FBA8 */
+u8 lbl_8056FBAC = 1;  /* 0x8056FBAC */
+f32 lbl_8056FBB0 = -1.0f;  /* 0x8056FBB0 */
+f32 lbl_8056FBB4 = 1.0f;  /* 0x8056FBB4 */
+f32 lbl_8056FBB8 = -1.0f;  /* 0x8056FBB8 */
+f32 lbl_8056FBBC = 554.2979736328125f;  /* 0x8056FBBC */
+f32 lbl_8056FBC0 = -552.0f;  /* 0x8056FBC0 */
+f32 lbl_8056FBC4 = 640.0f;  /* 0x8056FBC4 */
+f32 lbl_8056FBC8 = 480.0f;  /* 0x8056FBC8 size 0x8 */
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma force_active on
+/* tentative definitions: mwcc emits them in reverse order (needed for the const one, whose user's load is
+ scheduled as a const object's) */
+f32 lbl_80570B88;  /* 0x80570B88 */
+f32 lbl_80570B84;  /* 0x80570B84 */
+s32 lbl_80570B80;  /* 0x80570B80 */
+__declspec(section ".sdata") const s32 lbl_80570B7C;  /* 0x80570B7C */
+s32 lbl_80570B78;  /* 0x80570B78 */
+s32 lbl_80570B74;  /* 0x80570B74 */
+s32 lbl_80570B70;  /* 0x80570B70 */
+u8 lbl_80570B6C;  /* 0x80570B6C */
+s32 lbl_80570B68;  /* 0x80570B68 */
+s64 lbl_80570B60;  /* 0x80570B60 */
+s32 lbl_80570B58;  /* 0x80570B58 */
+s32 lbl_80570B54;  /* 0x80570B54 */
+s32 lbl_80570B50;  /* 0x80570B50 */
+#pragma pop
+
+#pragma push
+#pragma cplusplus off
+#pragma force_active on
+s32 lbl_8056DE40[5] = {0};  /* 0x8056DE40 */
+u8 lbl_8056DE54[156] = {0};  /* 0x8056DE54 */
+f32 lbl_8056DEF0[16] = {0};  /* 0x8056DEF0 */
+f32 lbl_8056DF30[16] = {0};  /* 0x8056DF30 */
+#pragma pop

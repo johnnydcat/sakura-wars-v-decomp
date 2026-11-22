@@ -1,4 +1,4 @@
-/* Functions from 0x8035A4C0 to 0x8035AB1C, split off text_8035A4C0.c around the SDK's original files; the declarations are that file's. */
+/* Functions from 0x8035A4C0 to 0x8035A578, the SDK's AX.c (AXInit/AXQuit/AXIsInit; AXAlloc.c, cut off at 0x8035A580, follows). */
 #include "common.h"
 typedef struct { char shutdown[52]; char suspend[52]; char sync[64]; } OSNetMessages;
 typedef struct ThreadLinks54340 { void *next, *prev; } ThreadLinks54340;
@@ -2713,8 +2713,7 @@ s32 SISetXY(s32 arg0, s32 arg1);
 
 void SIRefreshSamplingRate(void);
 
-extern char lbl_804358E0[];
-const char *lbl_8056FAA0 = lbl_804358E0;
+const char *lbl_8056FAA0 = "<< RVL_SDK - AX \trelease build: Feb 27 2009 10:01:36 (0x4302_145) >>";
 static s32 lbl_80570838;
 
 #pragma push
@@ -2781,152 +2780,25 @@ static inline AxVoice *AxPopCallback(void) {
     return vpb;
 }
 
-s32 fn_8035A580(s32 arg0) {
-    return (s32) lbl_804F7500[arg0];
-}
+s32 fn_8035A580(s32 arg0);
 
-void fn_8035A5A0(void) {
-    void fn_8035A7E0(AxVoice *);
-    AxVoice *vpb;
+void fn_8035A5A0(void);
 
-    for (vpb = AxPopCallback(); vpb != NULL; vpb = AxPopCallback()) {
-        if (vpb->priority != 0) {
-            if (vpb->callback != NULL) {
-                vpb->callback(vpb);
-            }
-            fn_8035A7E0(vpb);
-            AxPushFree(vpb);
-        }
-    }
-}
+void fn_8035A650(void);
 
-void fn_8035A650(void) {
-    s32 i;
+void fn_8035A700(void);
 
-    lbl_80570840 = NULL;
-    for (i = 0; i < 32; i++) {
-        lbl_804F7580[i] = NULL;
-        lbl_804F7500[i] = NULL;
-    }
-}
+void fn_8035A7B0(AxVoice *vpb);
 
-void fn_8035A700(void) {
-    s32 i;
+void fn_8035A7D0(AxVoice *arg0);
 
-    lbl_80570840 = NULL;
-    for (i = 0; i < 32; i++) {
-        lbl_804F7580[i] = NULL;
-        lbl_804F7500[i] = NULL;
-    }
-}
+void fn_8035A7E0(AxVoice *vpb);
 
-void fn_8035A7B0(AxVoice *vpb) {
-    AxPushFree(vpb);
-}
+void fn_8035A870(void *arg0);
 
-void fn_8035A7D0(AxVoice *arg0) {
-    arg0->next1 = lbl_80570840;
-    lbl_80570840 = arg0;
-}
+AxVoice * fn_8035A8F0(u32 priority, void (*callback)(AxVoice*), s32 context);
 
-void fn_8035A7E0(AxVoice *vpb) {
-    AxVoice *head;
-    AxVoice *tail;
-    s32 i;
-
-    i = vpb->priority;
-    head = lbl_804F7500[i];
-    tail = lbl_804F7580[i];
-    if (head == tail) {
-        lbl_804F7580[i] = NULL;
-        lbl_804F7500[i] = NULL;
-        return;
-    }
-    if (vpb == head) {
-        lbl_804F7500[i] = vpb->next;
-        vpb->next->prev = NULL;
-        return;
-    }
-    if (vpb == tail) {
-        lbl_804F7580[i] = vpb->prev;
-        vpb->prev->next = NULL;
-        return;
-    }
-    head = vpb->prev;
-    tail = vpb->next;
-    head->next = tail;
-    tail->prev = head;
-}
-
-void fn_8035A870(void *arg0) {
-    M2C_UNK OSDisableInterrupts(void);
-    M2C_UNK OSRestoreInterrupts(M2C_UNK);
-    void fn_8035D440(void *);
-    M2C_UNK level;
-    AxVoice *vpb = arg0;
-
-    level = OSDisableInterrupts();
-    fn_8035A7E0(vpb);
-    if (vpb->unk38 == 1) {
-        vpb->unk20 = 1;
-    }
-    fn_8035D440(vpb);
-    AxPushFree(vpb);
-    OSRestoreInterrupts(level);
-}
-
-AxVoice *fn_8035A8F0(u32 priority, void (*callback)(AxVoice*), s32 context) {
- M2C_UNK OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(M2C_UNK); void fn_8035D440(void*);
- s32 level;
- AxVoice *v;
- u32 i;
- AxVoice *prev;
- AxVoice **heads, **tails;
- level=OSDisableInterrupts();
- v=lbl_804F7500[0];
- if(v) lbl_804F7500[0]=v->next;
- if(!v) {
- heads=lbl_804F7500+1; tails=lbl_804F7580+1;
- for(i=1;i<priority;i++,heads++,tails++) {
- AxVoice *tail; AxVoice *head=*heads;
- v=NULL;
- if(head) {
- tail=*tails;
- if(head==tail) {*tails=NULL;v=head;*heads=NULL;}
- else if(tail) {prev=tail->prev;v=tail;*tails=prev;prev->next=NULL;}
- }
- if(v) {if(v->unk38==1)v->unk20=1;if(v->callback)v->callback(v);break;}
- }
- }
- if(v) {
- v->next=lbl_804F7500[priority];v->prev=NULL;
- if(v->next) {lbl_804F7500[priority]->prev=v;lbl_804F7500[priority]=v;}
- else {lbl_804F7500[priority]=v;lbl_804F7580[priority]=v;}
- v->priority=priority;v->callback=callback;M2C_FIELD(v,s32*,0x14)=context;fn_8035D440(v);
- }
- OSRestoreInterrupts(level);return v;
-}
-
-void fn_8035AA80(AxVoice *vpb, s32 priority) {
-    M2C_UNK OSDisableInterrupts(void);
-    M2C_UNK OSRestoreInterrupts(M2C_UNK);
-    void fn_8035A7E0(AxVoice *);
-    M2C_UNK level;
-
-    level = OSDisableInterrupts();
-    fn_8035A7E0(vpb);
-    vpb->next = lbl_804F7500[priority];
-    vpb->prev = NULL;
-    if (vpb->next != NULL) {
-        lbl_804F7500[priority]->prev = vpb;
-        lbl_804F7500[priority] = vpb;
-    } else {
-        lbl_804F7500[priority] = vpb;
-        lbl_804F7580[priority] = vpb;
-    }
-    vpb->priority = priority;
-    OSRestoreInterrupts(level);
-}
+void fn_8035AA80(AxVoice *vpb, s32 priority);
 
 #pragma global_optimizer off
 void __AXAuxInit(void);
@@ -3126,5 +2998,19 @@ extern u8 lbl_804F8800[4608];
 extern u8 lbl_804F9A00[3456];
 
 /* defined after their users: a visible definition changes how the loops of fn_8035A650/fn_8035A700 are unrolled */
-AxVoice *lbl_804F7580[32];
-AxVoice *lbl_804F7500[32];
+extern AxVoice *lbl_804F7580[32];;
+extern AxVoice *lbl_804F7500[32];
+
+#pragma push
+#pragma force_active on
+#pragma explicit_zero_data on
+u32 lbl_80435928[32] = {
+    2, 0x00000198, 0x00000198, 0x0000032A, 0x0000057C, 0x0000057C, 0x0000057C, 0x0000057C,
+    0x00000198, 0x00000330, 0x00000330, 0x000004C2, 0x00000714, 0x00000714, 0x00000714, 0x00000714,
+    0x000002C3, 0x0000045B, 0x0000045B, 0x000005ED, 0x0000083F, 0x0000083F, 0x0000083F, 0x0000083F,
+    0x000002C3, 0x0000045B, 0x0000045B, 0x000005ED, 0x0000083F, 0x0000083F, 0x0000083F, 0x0000083F
+};  /* 0x80435928 size 0x80 */
+u32 lbl_804359A8[6] = {
+    4, 0x00000056, 0x00000097, 0x00000097, 0, 0
+};  /* 0x804359A8 size 0x18 */
+#pragma pop

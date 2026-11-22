@@ -6148,3 +6148,12 @@ void fn_803AF53C(void *arg0, const char *arg1, s32 *arg2);
 #pragma cplusplus reset
 void fn_803AF53C(void *arg0, const char *arg1, s32 *arg2);
 #pragma use_lmw_stmw reset
+
+#pragma push
+#pragma cplusplus off
+#pragma force_active on
+s32 lbl_80570BE0 = 0;  /* 0x80570BE0 */
+s32 lbl_80570BE4 = 0;  /* 0x80570BE4 */
+s32 lbl_80570BE8 = 0;  /* 0x80570BE8 */
+void *lbl_80570BEC = 0;  /* 0x80570BEC */
+#pragma pop
