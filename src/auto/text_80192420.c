@@ -2048,22 +2048,22 @@ void fn_80192418(s32 arg0, s32 arg1);
 
 #pragma cplusplus on
 extern "C" void *fn_80192420(void *arg0) {
-    extern u8 lbl_80405728[88];
-    extern const f32 lbl_80573410;
+    extern void *lbl_80405728[];
+    
     extern void *lbl_8056FFBC;
     void *obj;
     s32 val;
 
     fn_801BE204(arg0);
-    M2C_FIELD(arg0, u8 **, 0x10) = lbl_80405728;
-    M2C_FIELD(arg0, u8 **, 0x34) = lbl_80405728 + 0x38;
+    M2C_FIELD(arg0, u8 **, 0x10) = ((u8 *)lbl_80405728);
+    M2C_FIELD(arg0, u8 **, 0x34) = ((u8 *)lbl_80405728) + 0x38;
     M2C_FIELD(arg0, s32 *, 0) = 0x4D435043;
     obj = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
     val = obj == NULL ? 0 : M2C_FIELD(obj, s32 *, 0x208);
     M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0xA0) += val;
     M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0xB4) |= 2;
     M2C_FIELD(arg0, s32 *, 0x60) = 0;
-    M2C_FIELD(arg0, f32 *, 0x64) = lbl_80573410;
+    M2C_FIELD(arg0, f32 *, 0x64) = 12.0f;
     ((StateHolder *) arg0)->state.SetState(0x47);
     return arg0;
 }
@@ -2093,21 +2093,21 @@ void fn_8019252C(void *arg0) {
     M2C_UNK fn_803ABC60();
     M2C_UNK fn_801B1148(s32, s32, s32, s32);
     extern void *lbl_8056FFC8;
-    extern f32 lbl_80573414;
+    
     f32 step;
     u32 masked;
     s32 state;
 
     fn_803ABC60(arg0);
     if ((M2C_FIELD(arg0, u32 *, 0x48) & 3) == 0 && M2C_FIELD(arg0, s32 *, 0x60) == 0) {
-        if (M2C_FIELD(arg0, f32 *, 0x64) > lbl_80573414) {
+        if (M2C_FIELD(arg0, f32 *, 0x64) > 0.0f) {
             masked = M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000;
-            step = masked == 0x0ED00000 ? lbl_80573414 : M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
+            step = masked == 0x0ED00000 ? 0.0f : M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
             M2C_FIELD(arg0, f32 *, 0x64) -= step;
         } else {
             fn_801B1148(M2C_FIELD(arg0, s32 *, 0x4C), 0x47, 0, -1);
             state = M2C_FIELD(arg0, s32 *, 0x60) + 1;
-            M2C_FIELD(arg0, f32 *, 0x64) = lbl_80573414;
+            M2C_FIELD(arg0, f32 *, 0x64) = 0.0f;
             M2C_FIELD(arg0, s32 *, 0x60) = state;
         }
     }
@@ -2132,7 +2132,7 @@ void fn_80192608(void *arg0) {
  s32 fn_801A2CF0(void *,s32,s32,f32);
  s32 fn_8019F208(void *,s32,s32);
  extern s32 lbl_8056FF68;
- extern f32 lbl_80573414;
+ 
  void *items[5];
  s32 selected;
  u32 count;
@@ -2184,7 +2184,7 @@ p=(void*)fn_8019F208((u8*)lbl_8056FFBC+0x64,6,0);
  if(entry) selected=M2C_FIELD(entry,s32*,0xC);
  }
  if(selected>=0) {
- fn_801A2CF0(lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void**,0xA8):0,selected,0,lbl_80573414);
+ fn_801A2CF0(lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void**,0xA8):0,selected,0,0.0f);
  fn_8000ECA8(lbl_803C2470,selected);
  }
 #pragma pop
@@ -5958,4 +5958,28 @@ typedef struct { s32 v[4]; } Q4;
 #pragma opt_common_subs off
 extern "C" void fn_8018F1C8(void *arg0);
 #pragma opt_common_subs reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/data_804056D0.c) */
+#pragma cplusplus off
+extern void fn_803ABC64();
+extern void fn_803ABC6C();
+extern void fn_803ABC74();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+extern void fn_8019A3D0();
+extern void fn_800F0240();
+extern void fn_801924D8();
+extern void fn_800F02DC();
+#pragma explicit_zero_data on
+void *lbl_80405728[22] = {
+    0, 0, &fn_801928A8, &fn_8019252C,
+    &fn_803ABC64, &fn_803ABC68, &fn_803ABC6C, &fn_801925DC,
+    &fn_803ABC74, &fn_801BE340, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_801924D4, 0, 0,
+    &fn_80192914, &fn_8019A3D0, &fn_800F0240, &fn_801924D8,
+    &fn_800F02DC, 0
+};
+#pragma explicit_zero_data reset
 #pragma cplusplus reset

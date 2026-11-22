@@ -390,14 +390,14 @@ void *fn_80161948(void *arg0) {
  void *fn_8001787C(s32);void *fn_80147DFC(void*,void*,void*);
  void fn_8014BD4C(void*);void fn_80186400(void*,f32,f32);void fn_801C3994(void*,f32,f32);
  void fn_801CBF44(void*);s32 fn_801CC6C0(s32);s32 fn_801CC724(s32);
- extern u8 lbl_80403380[];extern char lbl_803C0790[];
- extern const f32 lbl_80573120,lbl_80573124;
+ extern void *lbl_80403380[];extern char lbl_803C0790[];
+ extern const f32 lbl_80573120; extern const f32 lbl_80573124;
  extern void *lbl_8056FF68;
  void *entry; s32 id,off; u32 count,i; s32 type,zero; void *obj,*p,*mgr;
  fn_8014B41C(arg0);
  zero=0;
- M2C_FIELD(arg0,void**,0x10)=lbl_80403380;
- M2C_FIELD(arg0,void**,0x34)=lbl_80403380+0x38;
+ M2C_FIELD(arg0,void**,0x10)=((u8 *)lbl_80403380);
+ M2C_FIELD(arg0,void**,0x34)=((u8 *)lbl_80403380)+0x38;
  M2C_FIELD(arg0,u32*,0)=0x54534153;
  M2C_FIELD(arg0,f32*,0x200)=lbl_80573120;
  M2C_FIELD(arg0,s32*,0x1A8)=zero;M2C_FIELD(arg0,s32*,0x1B0)=zero;M2C_FIELD(arg0,s32*,0x1B4)=zero;
@@ -460,7 +460,7 @@ s32 fn_80162DF4(void*);
 void fn_80161C18(void *arg0) {
  void fn_80186400(void*,f32,f32); void fn_801C3994(void*,f32,f32); void fn_8019CE94(void*,f32,f32);
  void fn_801CBFB4(void*); s32 fn_801CC724(s32); s32 fn_801CC6C0(s32);
- extern const f32 lbl_80573128,lbl_8057312C,lbl_80573120;
+ extern const f32 lbl_80573120; extern const f32 lbl_80573128; extern const f32 lbl_8057312C;
  extern char lbl_803C0790[];
  void *p; void *entry; s32 offset; u32 n,i; void *mgr,*mgr2; s32 sub80,sub88; s32 id,type;
  mgr=lbl_8056FF88;sub80=mgr?M2C_FIELD(mgr,s32*,0x80):0;
@@ -515,7 +515,7 @@ s32 fn_80168D1C(void*);
 void fn_80184268(void*,s32,s32);
 void fn_8019CE94(void*,f32,f32);
 extern void *lbl_8056FF88;
-extern const f32 lbl_80573120,lbl_80573124,lbl_80573128;
+extern const f32 lbl_80573120; extern const f32 lbl_80573124; extern const f32 lbl_80573128;
 fn_803ABC60(arg0);
 if(M2C_FIELD(arg0,u32*,4)&0x40000000)return;
 {s32 state=M2C_FIELD(arg0,s32*,0x4c);
@@ -669,7 +669,7 @@ void fn_8016233C(void *arg0)
   s32 fn_8001B480(void *, s32, s32, s32);
   s32 fn_80148040(s32);
   void fn_801635C0(void *, s32, s32);
-  extern f32 lbl_80573130;
+  extern const f32 lbl_80573130;
   s32 n;
   void *model;
   fn_80148040(M2C_FIELD(arg0, s32 *, 0x1FC));
@@ -719,7 +719,7 @@ void fn_801625E8(void *arg0) {
     M2C_UNK fn_801480E8(s32, f32);
     M2C_UNK fn_801A0C20(s32, s32, s32, s32, s32, f32);
     extern void *lbl_8056FF88;
-    extern const f32 lbl_80573120, lbl_80573128, lbl_80573134;
+    extern const f32 lbl_80573120; extern const f32 lbl_80573128; extern const f32 lbl_80573134;
     void *handle;
     void *obj;
     s32 i;
@@ -1021,7 +1021,7 @@ static inline bool IsMode_62FC8(void *actor, s32 m) { return fn_801C113C(actor) 
 #pragma opt_strength_reduction off
 extern "C" void fn_80162FC8(void *arg0) {
 extern QuatA040 lbl_803C4968, lbl_803C4958;
-extern const f32 lbl_80573138, lbl_8057313C, lbl_80573140, lbl_80573144, lbl_80573148;
+extern const f32 lbl_80573138; extern const f32 lbl_8057313C; extern const f32 lbl_80573140; extern const f32 lbl_80573144; extern const f32 lbl_80573148;
 f32 mtx148[12], mtx118[12], mtxE8[12];
 QuatA040 rot, cC8, vB8, cA8, c98, c88, t78, t68, v58, v48, t38, t28, v18, v8;
 struct {f32 value;} factor;
@@ -2374,3 +2374,40 @@ s32 fn_8016D1F8(void *obj, void *arg1);
 #pragma global_optimizer reset
 #pragma global_optimizer reset
 #pragma global_optimizer reset
+
+/* data (moved from auto_data/data_80403330.c) */
+#pragma cplusplus off
+extern void fn_803ABC64();
+extern void fn_8014B5B4();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+extern void fn_8019A3D0();
+extern void fn_800F0240();
+#pragma explicit_zero_data on
+void *lbl_80403380[20] = {
+    0, 0, &fn_80161BC0, &fn_80161E40,
+    &fn_803ABC64, &fn_801621D8, &fn_8014B5B4, &fn_80162228,
+    &fn_8016222C, &fn_80162230, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_80161C18, 0, 0,
+    &fn_80163DE8, &fn_8019A3D0, &fn_800F0240, 0
+};
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/sdata2_80573120.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_80573120 = 0.0f;
+const f32 lbl_80573124 = 10.0f;
+const f32 lbl_80573128 = 1.0f;
+const f32 lbl_8057312C = 5.0f;
+const f32 lbl_80573130 = 0.1f;
+const f32 lbl_80573134 = -0.1f;
+const f32 lbl_80573138 = 0.8f;
+const f32 lbl_8057313C = 0.19999999f;
+const f32 lbl_80573140 = -0.5f;
+const f32 lbl_80573144 = 23.0f;
+const f32 lbl_80573148 = -22.0f;
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

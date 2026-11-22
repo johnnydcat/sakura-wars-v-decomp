@@ -1156,7 +1156,7 @@ void fn_8016F348(void *arg0);
 #pragma cplusplus reset
 void fn_8016F348(void *arg0) {
     extern void *lbl_8056FFC8;
-    extern f32 lbl_805731F4;
+    extern const f32 lbl_805731F4;
     f32 step;
     u32 masked;
 
@@ -1179,7 +1179,7 @@ void fn_80173718(void *);
 void fn_80173AAC(void *);
 extern void *lbl_8056FFBC;
 extern void *lbl_8056FF68;
-extern f32 lbl_805731F4;
+extern const f32 lbl_805731F4;
 s32 flags=M2C_FIELD(arg0,s32*,4);
 s32 state;
 s32 mode;
@@ -1233,7 +1233,7 @@ void fn_8016F50C(void *unused,void *actor,void *out,void *pos,s32 index) {
  void fn_803A1018(void*,void*,void*);
  void fn_803A12B0(void*,void*,f32);
  extern void *lbl_8056FF68,*lbl_8056FFBC;
- extern f32 lbl_805731F4; extern const f32 lbl_805731F8;
+ extern const f32 lbl_805731F4; extern const f32 lbl_805731F8;
  f32 mat[12];
  QuatA040 p,d,v1,v2,v3,t1,t2,t3;
  void *cfg,*entry,*table,*row;
@@ -1873,3 +1873,12 @@ s32 fn_8016D1F8(void *obj, void *arg1);
 #pragma global_optimizer reset
 #pragma global_optimizer reset
 #pragma global_optimizer reset
+
+/* data (moved from auto_data/sdata2_805731C8.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_805731F0 = -1.0f;
+const f32 lbl_805731F4 = 0.0f;
+const f32 lbl_805731F8 = 1.0f;
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

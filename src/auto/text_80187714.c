@@ -1545,12 +1545,12 @@ void * fn_80187714(void *arg0, s32 arg1);
 void *fn_80187714(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A248(s32, s32);
     M2C_UNK fn_800A8744(s32);
-    extern u8 lbl_80405118[];
+    extern void *lbl_80405118[];
 
     fn_8019A248((s32) arg0, arg1);
     fn_800A8744((s32) arg0 + 0x14);
-    M2C_FIELD(arg0, void **, 0) = lbl_80405118;
-    M2C_FIELD(arg0, void **, 0x24) = lbl_80405118 + 0x14;
+    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_80405118);
+    M2C_FIELD(arg0, void **, 0x24) = ((u8 *)lbl_80405118) + 0x14;
     M2C_FIELD(arg0, s32 *, 0x3C) = 0;
     return arg0;
 }
@@ -1564,11 +1564,11 @@ void *fn_80187768(void *arg0, s32 arg1) {
     M2C_UNK fn_800A8784(void *, s32);
     M2C_UNK fn_80187980(void *);
     M2C_UNK fn_8019A2F0(void *, s32);
-    extern u8 lbl_80405118[];
+    extern void *lbl_80405118[];
 
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, void **, 0) = lbl_80405118;
-        M2C_FIELD(arg0, void **, 0x24) = lbl_80405118 + 0x14;
+        M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_80405118);
+        M2C_FIELD(arg0, void **, 0x24) = ((u8 *)lbl_80405118) + 0x14;
         fn_80187980(arg0);
         fn_800A8784((u8 *) arg0 + 0x14, 0);
         fn_8019A2F0(arg0, 0);
@@ -6006,4 +6006,16 @@ typedef struct { s32 v[4]; } Q4;
 #pragma opt_common_subs off
 extern "C" void fn_8018F1C8(void *arg0);
 #pragma opt_common_subs reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/data_80405078.c) */
+#pragma cplusplus off
+extern void fn_8019A3D0();
+extern void fn_800F0240();
+#pragma explicit_zero_data on
+void *lbl_80405118[8] = {
+    0, 0, &fn_80187768, &fn_8019A3D0,
+    &fn_800F0240, 0, 0, &fn_80187CE8
+};
+#pragma explicit_zero_data reset
 #pragma cplusplus reset

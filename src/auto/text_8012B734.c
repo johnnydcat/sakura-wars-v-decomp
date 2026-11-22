@@ -4944,7 +4944,7 @@ void fn_8012B93C(u8 *arg0);
 #pragma cplusplus reset
 void fn_8012B93C(u8 *arg0) {
     extern s32 lbl_8056FFBC;
-    extern const f32 lbl_80572B78;
+    
     s32 fn_801B4334(s32, s32);
     void *fn_801B437C(s32);
     M2C_UNK fn_8039E270(void *, void *);
@@ -4971,7 +4971,7 @@ void fn_8012B93C(u8 *arg0) {
         q[1] = *(f32 *)(data + 0x50);
         q[2] = *(f32 *)(data + 0x54);
         q[3] = *(f32 *)(data + 0x58);
-        q[1] -= lbl_80572B78 * *(f32 *)(data + 0x6C);
+        q[1] -= 0.2f * *(f32 *)(data + 0x6C);
         fn_8039E544(mtx, q);
         fn_8039E270(obj + 0x114, mtx);
         *(u32 *)(obj + 0xE8) |= 2;
@@ -4981,7 +4981,7 @@ void fn_8012B93C(u8 *arg0) {
             q[1] = *(f32 *)(data + 0x60);
             q[2] = *(f32 *)(data + 0x64);
             q[3] = *(f32 *)(data + 0x68);
-            q[1] += lbl_80572B78 * *(f32 *)(data + 0x6C);
+            q[1] += 0.2f * *(f32 *)(data + 0x6C);
             fn_8039E544(mtx, q);
             fn_8039E270(obj + 0x114, mtx);
             *(u32 *)(obj + 0xE8) |= 2;

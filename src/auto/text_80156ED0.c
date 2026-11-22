@@ -24,6 +24,45 @@ extern void fn_803ABC7C();
 extern void fn_803ABC80();
 extern void fn_803ABC88();
 #pragma cplusplus reset
+/* data (moved from auto_data/data_80402370.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+u8 lbl_80402718[160] = {
+    0xFF, 0x1E, 0x22, 0x2C, 0xFF, 0x1E, 0x22, 0x2C,
+    0xFF, 0x1E, 0x22, 0x2C, 0xFF, 0x1E, 0x22, 0x2C,
+    0, 0, 1, 0x27, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0xFF, 0x98, 0x42, 0x2F, 0xFF, 0x98, 0x42, 0x2F,
+    0xFF, 0x6E, 0x26, 0x50, 0xFF, 0x6E, 0x26, 0x50,
+    0, 0, 1, 0x28, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0xFF, 0xA4, 0x6F, 0x47, 0xFF, 0xF3, 0xCF, 0x75,
+    0xFF, 0x80, 0x53, 0x88, 0xFF, 0xEA, 0x9D, 0xEC,
+    0, 0, 1, 0x29, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+    0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+    0, 0, 1, 0x2A, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 1, 0x2B, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0
+};
+u8 lbl_804027B8[72] = {
+    0, 0, 0, 0, 0, 0, 0, 2,
+    0, 0, 0, 6, 0, 0, 0, 0xF,
+    0, 0, 0, 0x10, 0, 0, 0, 3,
+    0, 0, 0, 6, 0, 0, 0, 7,
+    0, 0, 0, 8, 0, 0, 0, 0,
+    0, 0, 0, 4, 0, 0, 0, 7,
+    0, 0, 0, 0x11, 0, 0, 0, 0x12,
+    0, 0, 0, 5, 0, 0, 0, 9,
+    0, 0, 0, 0xA, 0, 0, 0, 0xB
+};
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
+
 void *lbl_80402800[0xBD] = { (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000008, (void *)0x00000015, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000009, (void *)0x00000017, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000002, (void *)0x00000003, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000003, (void *)0xFFFFFFFF, (void *)0x00000001, (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000006, (void *)0xFFFFFFFF, (void *)0x00000001, (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000004, (void *)0x00000003, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000005, (void *)0xFFFFFFFF, (void *)0x00000001, (void *)0x00000004, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000007, (void *)0xFFFFFFFF, (void *)0x00000001, (void *)0x00000004, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x0000000A, (void *)0x00000022, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x0000000B, (void *)0x00000024, (void *)0x00000001, (void *)0x0000000A, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x0000000C, (void *)0x00000026, (void *)0x00000001, (void *)0x0000000A, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000017, (void *)0x00000038, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000018, (void *)0x0000000C, (void *)0x00000001, (void *)0x00000017, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x0000000D, (void *)0x00000031, (void *)0x00000001, (void *)0x0000000A, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x0000000E, (void *)0x0000002E, (void *)0x00000001, (void *)0x0000000A, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x0000000F, (void *)0x00000028, (void *)0x00000001, (void *)0x0000000A, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000010, (void *)0x0000002B, (void *)0x00000001, (void *)0x0000000A, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000011, (void *)0x00000031, (void *)0x00000001, (void *)0x0000000A, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000012, (void *)0x0000002E, (void *)0x00000001, (void *)0x0000000A, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000013, (void *)0x00000028, (void *)0x00000001, (void *)0x0000000A, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000014, (void *)0x0000002B, (void *)0x00000001, (void *)0x0000000A, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000015, (void *)0x00000033, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000016, (void *)0x00000035, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000019, (void *)0x0000003B, (void *)0x00000001, (void *)0x0000000A, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x0000001A, (void *)0x00000044, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
 static inline void *GetOtherActor57160(void *other) {
     extern void *lbl_8056FFBC;

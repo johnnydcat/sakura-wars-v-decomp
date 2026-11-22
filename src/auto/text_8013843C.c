@@ -5944,7 +5944,7 @@ void fn_801388CC(void *arg0) {
     M2C_UNK fn_80192DD4(void *);
     M2C_UNK fn_801A1818(s32, s32, s32, s32, f32);
     extern void *lbl_8056FFC8;
-    extern const Vec4f lbl_803BF458;
+    extern const u32 lbl_803BF458[];
     extern const f32 lbl_80572D58;
     extern const f32 lbl_80572D5C;
     extern const f32 lbl_80572D60;
@@ -5987,7 +5987,7 @@ void fn_801388CC(void *arg0) {
     }
     if (M2C_FIELD(arg0, f32 *, 0x7C) >= lbl_80572D60) {
         f32 a = M2C_FIELD(arg0, f32 *, 0x78) * lbl_80572D68 + lbl_80572D64;
-        c = lbl_803BF458;
+        c = (*(const Vec4f *)lbl_803BF458);
         M2C_FIELD(obj, s32 *, 0xA4) = 1;
         c.w = a;
         M2C_FIELD(obj, f32 *, 0xB4) = c.w;
@@ -6026,7 +6026,7 @@ extern "C" void *fn_80138B60(void *arg0, void *arg1, s32 arg2) {
     s32 fn_801B4334(s32, s32);
     void fn_8001B480(void *, s32, s32, s32);
     
-    extern u8 lbl_803BF468[];
+    extern const u8 lbl_803BF468[];
     extern const f32 lbl_80572D58;
     extern s32 lbl_8056FF6C;
     extern void *lbl_8056FF68;
@@ -6075,7 +6075,7 @@ extern "C" void *fn_80138B60(void *arg0, void *arg1, s32 arg2) {
         }
         ((ActorVt *) obj)->v44(a, 1, -1);
     }
-    fn_8000ECA8(lbl_803BF468);
+    fn_8000ECA8(((u8 *)lbl_803BF468));
     return arg0;
     #pragma cplusplus reset
 }
@@ -6085,14 +6085,14 @@ extern "C" void *fn_80138B60(void *arg0, void *arg1, s32 arg2) {
 #pragma cplusplus on
 extern "C" void *fn_80138CF4(void *arg0, s32 arg1) {
     
-    extern u8 lbl_803BF468[];
+    extern const u8 lbl_803BF468[];
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 0x10) = ((u8 *)lbl_803FFF8C);
         M2C_FIELD(arg0, void **, 0x14) = ((u8 *)lbl_803FFF8C) + 0xC;
         M2C_FIELD(arg0, ActorVt **, 0x2C)->v45(0x19);
         M2C_FIELD(arg0, ActorVt **, 0x2C)->v45(0x1A);
-        fn_8000ECA8(lbl_803BF468 + 0x20);
+        fn_8000ECA8(((u8 *)lbl_803BF468) + 0x20);
         fn_80147574(arg0, 0);
         if (arg1 > 0) {
             fn_8000D810(arg0);
@@ -7792,3 +7792,34 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma opt_common_subs reset
 extern f32 lbl_805724C0;
 
+/* data (moved from auto_data/rodata_803BEFD0.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const u32 lbl_803BF458[4] = {
+    0x3F800000, 0x3F800000, 0x3F800000, 0
+};
+const u8 lbl_803BF468[64] = "[SLG][Think] Start Kodoku osen.\0[SLG][Think] End Kodoku osen.";
+const f32 lbl_803BF4A8[6][4] = {
+    { -300.0f, 6.0f, -360.0f, 0.0f },
+    { -275.0f, 0.0f, -40.0f, 0.0f },
+    { -90.0f, 40.0f, -210.0f, 0.0f },
+    { -30.0f, 0.0f, 210.0f, 0.0f },
+    { 270.0f, 0.0f, 120.0f, 0.0f },
+    { 180.0f, -14.0f, -320.0f, 0.0f }
+};
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/sdata2_80572CD8.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_80572D58 = 0.0f;
+const f32 lbl_80572D5C = 8.0f;
+const f32 lbl_80572D60 = 7.0f;
+const f32 lbl_80572D64 = 1.0f;
+const f32 lbl_80572D68 = -1.0f;
+const f32 lbl_80572D6C = 0.033333335f;
+const f32 lbl_80572D70 = 10.0f;
+const f32 lbl_80572D74 = 140.0f;
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

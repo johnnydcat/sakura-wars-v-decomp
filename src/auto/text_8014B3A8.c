@@ -1,5 +1,7 @@
 /* Functions from 0x8014B3A8 to 0x8014C320, a part of text_8014B3A8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#pragma readonly_strings on
+#pragma pool_strings on
 #pragma cplusplus on
 extern "C" void fn_8019C7D0(void *, u32, s32);
 #pragma cplusplus reset
@@ -191,15 +193,15 @@ void fn_8014B3B0(s32 arg0) {
 
 s32 fn_8014B3B8(void *arg0) {
     extern void *lbl_8056FFC8;
-    extern const f32 lbl_80572F28;
+    
     f32 step;
 
     if (M2C_FIELD(arg0, s32 *, 0) == 0) {
         return 0;
     }
-    if (M2C_FIELD(arg0, f32 *, 0xC) > lbl_80572F28) {
+    if (M2C_FIELD(arg0, f32 *, 0xC) > 0.0f) {
         if ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000) {
-            step = lbl_80572F28;
+            step = 0.0f;
         } else {
             step = M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
         }
@@ -214,21 +216,20 @@ void *fn_8014B41C(struct VObjB4FC *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8019A248(void *, s32);
     M2C_UNK fn_800B694C(void *);
     M2C_UNK fn_8000ECA8(const char *, ...);
-    extern s32 lbl_80401BF0[];
-    extern const char lbl_803BFD28[];
-    extern const f32 lbl_80572F28;
-    extern const f32 lbl_80572F2C;
+    extern void *lbl_80401BF0[];
+    
+    
 
     fn_800177E8(arg0, arg1, arg2);
     fn_8019A248(&arg0->vt34, arg2);
-    arg0->vt10 = lbl_80401BF0;
-    arg0->vt34 = lbl_80401BF0 + 0xE;
+    arg0->vt10 = ((s32 *)lbl_80401BF0);
+    arg0->vt34 = ((s32 *)lbl_80401BF0) + 0xE;
     fn_800B694C(&arg0->unk78);
     M2C_FIELD(arg0, s32 *, 0) = 0x53424153;
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
     M2C_FIELD(arg0, s32 *, 0x4C) = 0;
     M2C_FIELD(arg0, s32 *, 0x50) = 0;
-    M2C_FIELD(arg0, f32 *, 0x54) = lbl_80572F28;
+    M2C_FIELD(arg0, f32 *, 0x54) = 0.0f;
     M2C_FIELD(arg0, s32 *, 0x58) = 0;
     M2C_FIELD(arg0, s32 *, 0x5C) = 0;
     M2C_FIELD(arg0, s32 *, 0x60) = 0;
@@ -238,9 +239,9 @@ void *fn_8014B41C(struct VObjB4FC *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x70) = 0;
     M2C_FIELD(arg0, s32 *, 0x74) = 0;
     M2C_FIELD(arg0, s32 *, 0x188) = 0;
-    M2C_FIELD(arg0, f32 *, 0x18C) = lbl_80572F2C;
+    M2C_FIELD(arg0, f32 *, 0x18C) = (-1.0f);
     M2C_FIELD(arg0, s32 *, 0x190) = 0;
-    fn_8000ECA8(lbl_803BFD28);
+    fn_8000ECA8("[SLG][SlgArmsBase] Initialized.");
     M2C_FIELD(arg0, s32 *, 0x188) |= 1;
     M2C_FIELD(arg0, u32 *, 4) |= 0x80000000;
     return arg0;
@@ -257,17 +258,16 @@ s32 fn_8014B4FC(struct VObjB4FC *arg0, s32 arg1) {
     void fn_8014C1B0(void *);
     void fn_8014C264(void *);
     M2C_UNK fn_8019A2F0(void *, s32);
-    extern s32 lbl_80401BF0[];
-    extern const char lbl_803BFD28[];
+    extern void *lbl_80401BF0[];
 
     if (arg0 != NULL) {
-        arg0->vt10 = lbl_80401BF0;
-        arg0->vt34 = lbl_80401BF0 + 0xE;
+        arg0->vt10 = ((s32 *)lbl_80401BF0);
+        arg0->vt34 = ((s32 *)lbl_80401BF0) + 0xE;
         fn_8014C048(arg0);
         fn_8014C0FC(arg0);
         fn_8014C1B0(arg0);
         fn_8014C264(arg0);
-        fn_8000ECA8(lbl_803BFD28 + 0x20);
+        fn_8000ECA8("[SLG][SlgArmsBase] Release.");
         fn_800B6A00(&arg0->unk78, -1);
         fn_8019A2F0(&arg0->vt34, 0);
         fn_80017824(arg0, 0);
@@ -281,8 +281,8 @@ s32 fn_8014B4FC(struct VObjB4FC *arg0, s32 arg1) {
 void fn_8014B5B4(void *arg0) {
     M2C_UNK fn_801647BC(void *);
     extern void *lbl_8056FFC8;
-    extern const f32 lbl_80572F28;
-    extern const f32 lbl_80572F2C;
+    
+    
     f32 step;
     s32 i;
     u32 masked;
@@ -290,12 +290,12 @@ void fn_8014B5B4(void *arg0) {
     if ((M2C_FIELD(arg0, u32 *, 4) & 0x40000000) || (M2C_FIELD(arg0, u32 *, 4) & 0x80000000)) {
         return;
     }
-    if (M2C_FIELD(arg0, f32 *, 0x18C) >= lbl_80572F28) {
+    if (M2C_FIELD(arg0, f32 *, 0x18C) >= 0.0f) {
         masked = M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000;
-        step = masked == 0x0ED00000 ? lbl_80572F28 : M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
+        step = masked == 0x0ED00000 ? 0.0f : M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
         M2C_FIELD(arg0, f32 *, 0x18C) -= step;
-        if (M2C_FIELD(arg0, f32 *, 0x18C) <= lbl_80572F28) {
-            M2C_FIELD(arg0, f32 *, 0x18C) = lbl_80572F2C;
+        if (M2C_FIELD(arg0, f32 *, 0x18C) <= 0.0f) {
+            M2C_FIELD(arg0, f32 *, 0x18C) = (-1.0f);
             M2C_FIELD(arg0, u32 *, 0x188) &= ~1;
         }
     }
@@ -381,7 +381,6 @@ s32 fn_8014B810(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void fn_80164EF0(void *);
     void fn_800B6BC4(void *, void *);
     s32 fn_8014BF38(void *, s32, ...);
-    extern const char lbl_803BFD28[];
     s32 obj;
     s32 value;
     s32 off;
@@ -390,10 +389,10 @@ s32 fn_8014B810(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 base;
 
     if (arg1 <= 0) {
-        return fn_8014BF38(arg0, (s32) (lbl_803BFD28 + 0x3C));
+        return fn_8014BF38(arg0, (s32) ("[Slg][SlgArmsBase] CreateSpr() nSprNum error."));
     }
     if (arg2 == 0) {
-        return fn_8014BF38(arg0, (s32) (lbl_803BFD28 + 0x6A));
+        return fn_8014BF38(arg0, (s32) ("[Slg][SlgArmsBase] pSprRes is NULL."));
     }
     fn_8014C048(arg0);
     M2C_FIELD(arg0, s32 *, 0x64) = arg1;
@@ -424,7 +423,7 @@ s32 fn_8014B810(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 #pragma cplusplus on
 extern "C" void fn_8014B938(void *arg0, void *arg1) {
-extern const f32 lbl_80572F28;
+
 void *child;
 AttachObj8014 *parent;
 u8 *entry=(u8*)arg1;
@@ -433,7 +432,7 @@ while ((index=M2C_FIELD(entry,u32*,0)) != 0xffffffff) {
 child=M2C_FIELD(arg0,void***,0x60)[index];
 if(child != NULL) {
 s32 motion=M2C_FIELD(entry,s32*,4);
-if(motion>=0) fn_80165394(child,motion,lbl_80572F28,0,-1,lbl_80572F28);
+if(motion>=0) fn_80165394(child,motion,0.0f,0,-1,0.0f);
 s32 pindex=M2C_FIELD(entry,s32*,0xc);
 if(pindex!=-1) {
 s32 mode=M2C_FIELD(entry,s32*,8);
@@ -464,7 +463,6 @@ s32 fn_8000D760(s32); s32 fn_8000D7B8(s32);
 void fn_8014C0FC(void *); s32 fn_801682DC(s32);
 M2C_UNK fn_801685E8(s32,s32);
 s32 fn_8014BF38(void *,s32,...);
-extern const char lbl_803BFD28[];
 s32 off,start,obj,i,end; void *entry;
 fn_8014C0FC(arg0);
 switch(arg2) {
@@ -474,7 +472,7 @@ case 2:M2C_FIELD(arg0,s32*,0x190)=10; start=11;end=0xDE;break;
 case 3:M2C_FIELD(arg0,s32*,0x190)=-1; start=0;end=1;break;
 case 4:M2C_FIELD(arg0,s32*,0x190)=-1; start=0;end=1;break;
 case 5:M2C_FIELD(arg0,s32*,0x190)=0xDE; start=0xDF;end=0x110;break;
-default:return fn_8014BF38(arg0,(s32)(lbl_803BFD28+0x8E));
+default:return fn_8014BF38(arg0,(s32)("[SLG][SlgArmsBase] CreateTextFromGTPA() Type error."));
 }
 M2C_FIELD(arg0,s32*,0x5C)=end-start;
 if(end-start<=0)return 0;
@@ -630,19 +628,19 @@ return 0;
 
 s32 fn_8014BFF0(void *arg0) {
     extern void *lbl_8056FFC8;
-    extern const f32 lbl_80572F28;
+    
     f32 value;
     f32 step;
 
     if ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000) {
-        step = lbl_80572F28;
+        step = 0.0f;
     } else {
         step = M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
     }
     value = M2C_FIELD(arg0, f32 *, 0x54) - step;
     M2C_FIELD(arg0, f32 *, 0x54) = value;
-    if (value <= lbl_80572F28) {
-        M2C_FIELD(arg0, f32 *, 0x54) = lbl_80572F28;
+    if (value <= 0.0f) {
+        M2C_FIELD(arg0, f32 *, 0x54) = 0.0f;
         return 1;
     }
     return 0;
@@ -1237,4 +1235,27 @@ s32 fn_80153568(void *arg0, s32 arg1);
 s32 fn_801535BC(void *arg0, void *arg1);
 
 s32 fn_80153604(s32 arg0, void *arg1);
+
+/* data (moved from auto_data/data_80401BF0.c) */
+#pragma cplusplus off
+extern void fn_803ABC60();
+extern void fn_803ABC64();
+extern void fn_803ABC68();
+extern void fn_803ABC78();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+extern void fn_800074F8();
+extern void fn_8019A3D0();
+extern void fn_800F0240();
+#pragma explicit_zero_data on
+void *lbl_80401BF0[20] = {
+    0, 0, &fn_8014B4FC, &fn_803ABC60,
+    &fn_803ABC64, &fn_803ABC68, &fn_8014B5B4, &fn_8014B6A0,
+    &fn_8014B7F0, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_800074F8, 0, 0,
+    &fn_8014C318, &fn_8019A3D0, &fn_800F0240, 0
+};
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
 

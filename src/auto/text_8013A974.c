@@ -1,6 +1,8 @@
 /* Functions from 0x8013A974 to 0x8013B4D8, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #pragma function_align 4
 #include "common.h"
+#pragma readonly_strings on
+#pragma pool_strings on
 extern u8 lbl_803BCBA0[];
 extern u8 lbl_803BF418[];
 extern u8 lbl_803BF690[];
@@ -5963,14 +5965,13 @@ void *fn_8013AB4C(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_801474CC(void *, s32, s32, s32);
     M2C_UNK fn_8000ECA8(void *, ...);
     
-    extern u8 lbl_803BF588[];
 
     fn_801474CC(arg0, arg1, 0xA, arg2);
     M2C_FIELD(arg0, void **, 0x10) = ((u8 *)lbl_80400474);
     M2C_FIELD(arg0, void **, 0x14) = ((u8 *)lbl_80400474) + 0xC;
     M2C_FIELD(arg0, s32 *, 0) = 0x4354324E;
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
-    fn_8000ECA8(lbl_803BF588);
+    fn_8000ECA8("[SLG][Think] Start thundercloud.");
     return arg0;
 }
 
@@ -5985,13 +5986,12 @@ M2C_UNK fn_8013ABBC(s32 arg0, s32 arg1) {
     M2C_UNK fn_80147574();
     M2C_UNK fn_8000D810(void *);
     
-    extern u8 lbl_803BF588[];
 
     if (arg0 != 0) {
         M2C_FIELD(arg0, void **, 0x10) = ((u8 *)lbl_80400474);
         M2C_FIELD(arg0, void **, 0x14) = ((u8 *)lbl_80400474) + 0xC;
         fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x2C), 0x2968);
-        fn_8000ECA8(lbl_803BF588 + 0x21);
+        fn_8000ECA8("[SLG][Think] End thundercloud.");
         fn_80147574(arg0, 0);
         if (arg1 > 0) {
             fn_8000D810((void *)arg0);
@@ -6061,7 +6061,7 @@ extern "C" void fn_8013AC4C(void *arg0) {
     extern s32 lbl_8056FF88;    extern s32 lbl_8056FF18;
     extern s32 lbl_8056FFBC;    extern s32 lbl_8056FF6C;
     extern void *lbl_8056FF68;
-    extern u8 lbl_803BF548[];
+    extern const u8 lbl_803BF548[];
     u32 n;
     void **src;
     void *owner;
@@ -7542,4 +7542,18 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma pop
 #pragma opt_common_subs reset
 
-
+/* data (moved from auto_data/rodata_803BEFD0.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const u8 lbl_803BF548[64] = {
+    0xC2, 0x70, 0, 0, 0, 0, 0, 0,
+    0xC2, 0xA0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0x41, 0xF0, 0, 0,
+    0, 0, 0, 0, 0x41, 0xF0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0xC3, 2, 0, 0, 0, 0, 0, 0,
+    0x42, 0x70, 0, 0, 0, 0, 0, 0,
+    0, 0, 0x4E, 0x38, 0, 0, 0, 0
+};
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

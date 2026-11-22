@@ -96,7 +96,7 @@ extern "C" void fn_8000ECA8(const char *, ...);
 extern "C" const char lbl_803C0628[];
 #pragma cplusplus reset
 
-extern u8 lbl_80403330[];
+extern void *lbl_80403330[];
 
 
 void fn_8015EFD8(s32 arg0) {
@@ -391,8 +391,8 @@ void *fn_8015FB5C(void *arg0) {
     void fn_8014B41C(void *);
 
     fn_8014B41C(arg0);
-    M2C_FIELD(arg0, void **, 0x10) = lbl_80403330;
-    M2C_FIELD(arg0, void **, 0x34) = lbl_80403330 + 0x38;
+    M2C_FIELD(arg0, void **, 0x10) = ((u8 *)lbl_80403330);
+    M2C_FIELD(arg0, void **, 0x34) = ((u8 *)lbl_80403330) + 0x38;
     M2C_FIELD(arg0, s32 *, 0) = 0x57534153;
     M2C_FIELD(arg0, s32 *, 0x4C) = 5;
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
@@ -1082,3 +1082,28 @@ s32 fn_80161720(void *arg0, void *arg1) {
 
 /* the compiler-generated static initializer (fn_801617AC) is code-generated with the end-of-file pragma state */
 #pragma opt_propagation off
+
+/* data (moved from auto_data/data_80403330.c) */
+#pragma cplusplus off
+extern void fn_803ABC60();
+extern void fn_803ABC64();
+extern void fn_8015FCAC();
+extern void fn_8014B5B4();
+extern void fn_803ABC78();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+extern void fn_8015FC38();
+extern void fn_80161938();
+extern void fn_8019A3D0();
+extern void fn_80161940();
+#pragma explicit_zero_data on
+void *lbl_80403330[20] = {
+    0, 0, &fn_8015FBE0, &fn_803ABC60,
+    &fn_803ABC64, &fn_8015FCAC, &fn_8014B5B4, &fn_8015FE0C,
+    &fn_8015FE64, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_8015FC38, 0, 0,
+    &fn_80161938, &fn_8019A3D0, &fn_80161940, &fn_80160178
+};
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

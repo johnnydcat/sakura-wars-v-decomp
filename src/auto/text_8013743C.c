@@ -5721,7 +5721,7 @@ M2C_UNK fn_80137688(s32 arg0_) {
     M2C_UNK fn_8039E5C8();
     M2C_UNK fn_8039EA48(void *, void *, s32, s32, s32);
     extern s32 lbl_8056FFBC;
-    extern const f32 lbl_80572D48;
+    
     void *arg0 = (void *)arg0_;
     f32 mtx[12];
     f32 vec[4];
@@ -5763,8 +5763,8 @@ M2C_UNK fn_80137688(s32 arg0_) {
     fn_801CAD48(arg0, &pos, (u8 *)arg0 + 0x444, (u8 *)arg0 + 0x434, (u8 *)arg0 + 0x404);
     fn_801C8D28(arg0);
     fn_8039E528(vec, (u8 *)arg0 + 0x150);
-    vec[0] = lbl_80572D48;
-    vec[2] = lbl_80572D48;
+    vec[0] = 0.0f;
+    vec[2] = 0.0f;
     fn_8039E28C(mtx);
     fn_8039E544(mtx, vec);
     p = M2C_FIELD(arg0, void **, 0x240);

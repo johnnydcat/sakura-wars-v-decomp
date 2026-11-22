@@ -5540,7 +5540,7 @@ void fn_80133F6C(void *arg0) {
 s32 fn_801B4334(s32,s32);
 M2C_UNK fn_801B3A84(s32,s32);
 M2C_UNK fn_80192DD4(void *);
-extern const UnkVec4_1045 lbl_803BF2C0;
+extern const u32 lbl_803BF2C0[];
 extern const f32 lbl_80572CB0;extern const f32 lbl_80572CB4;extern const f32 lbl_80572CB8;extern const f32 lbl_80572CBC;
 extern void *lbl_8056FFC8;
 UnkVec4_1045 v;
@@ -5549,7 +5549,7 @@ if(M2C_FIELD(arg0,f32 *,0x74)<lbl_80572CB4) {
 p=(void *)fn_801B4334(M2C_FIELD(arg0,s32 *,0x4C),0x186A0);
 if(!p) return;
 t=M2C_FIELD(arg0,f32 *,0x74)*lbl_80572CB8+lbl_80572CB4;
-v=lbl_803BF2C0;
+v=(*(const UnkVec4_1045 *)lbl_803BF2C0);
 M2C_FIELD(p,s32 *,0xA4)=1;
 M2C_FIELD(p,f32 *,0xB4)=t;
 v.w=t;
@@ -7366,3 +7366,21 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma opt_common_subs reset
 extern f32 lbl_805724C0;
 
+/* data (moved from auto_data/rodata_803BEFD0.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const u32 lbl_803BF2C0[4] = {
+    0x3F800000, 0x3F800000, 0x3F800000, 0
+};
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/sdata2_80572CB0.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_80572CB0 = 0.0f;
+const f32 lbl_80572CB4 = 1.0f;
+const f32 lbl_80572CB8 = -1.0f;
+const f32 lbl_80572CBC = 0.033333335f;
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

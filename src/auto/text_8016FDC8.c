@@ -2072,8 +2072,8 @@ void fn_80171E40(void *arg0, void *arg1, void *arg2, void *arg3) {
     M2C_UNK fn_8039E544(void *, void *);
     M2C_UNK fn_8039E5C8(void *, void *, void *);
     M2C_UNK fn_8039E9C0(void *, void *, s32);
-    extern u8 lbl_804035A0[16];
-    extern u8 lbl_804035B0[16];
+    extern u8 lbl_804035A0[];
+    extern u8 lbl_804035B0[];
     u8 sp8[0x30];
     void *var_r31;
     void *var_r4;
@@ -2103,7 +2103,7 @@ void fn_80171EE4(void *arg0, void *arg1, void *arg2, void *arg3) {
     M2C_UNK fn_8039E544(void *, void *);
     M2C_UNK fn_8039E5C8(void *, void *, void *);
     M2C_UNK fn_8039E9C0(void *, void *, s32);
-    extern u8 lbl_804035C0[16];
+    extern u8 lbl_804035C0[];
     u8 sp8[0x30];
 
     fn_801C8D28(arg1);
@@ -2127,8 +2127,8 @@ void fn_80171F90(void *arg0, void *arg1, void *arg2, void *arg3) {
     M2C_UNK fn_8039E544(void *, void *);
     M2C_UNK fn_8039E5C8(void *, void *, void *);
     M2C_UNK fn_8039E9C0(void *, void *, s32);
-    extern u8 lbl_804035D0[16];
-    extern u8 lbl_804035E0[16];
+    extern u8 lbl_804035D0[];
+    extern u8 lbl_804035E0[];
     u8 sp8[0x30];
     void *var_r31;
     void *var_r4;
@@ -2158,7 +2158,7 @@ void fn_80172034(void *arg0, void *arg1, void *arg2, void *arg3) {
     M2C_UNK fn_8039E544(void *, void *);
     M2C_UNK fn_8039E5C8(void *, void *, void *);
     M2C_UNK fn_8039E9C0(void *, void *, s32);
-    extern u8 lbl_804035F0[16];
+    extern u8 lbl_804035F0[];
     u8 sp8[0x30];
 
     fn_801C8D28(arg1);
@@ -2857,3 +2857,33 @@ s32 fn_8016D1F8(void *obj, void *arg1);
 #pragma global_optimizer reset
 #pragma global_optimizer reset
 #pragma global_optimizer reset
+
+/* data (moved from auto_data/data_804034CC.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+u8 lbl_804035A0[16] = {
+    0, 0, 0, 0, 0x41, 0x70, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0
+};
+u8 lbl_804035B0[16] = {
+    0, 0, 0, 0, 0x42, 0x86, 0, 0,
+    0x42, 0xB6, 0, 0, 0, 0, 0, 0
+};
+u8 lbl_804035C0[16] = {
+    0, 0, 0, 0, 0x41, 0xF0, 0, 0,
+    0x42, 0xDC, 0, 0, 0, 0, 0, 0
+};
+u8 lbl_804035D0[16] = {
+    0, 0, 0, 0, 0x41, 0x70, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0
+};
+u8 lbl_804035E0[16] = {
+    0, 0, 0, 0, 0x42, 0x86, 0, 0,
+    0x42, 0xB6, 0, 0, 0, 0, 0, 0
+};
+u8 lbl_804035F0[16] = {
+    0, 0, 0, 0, 0x41, 0xF0, 0, 0,
+    0x42, 0xDC, 0, 0, 0, 0, 0, 0
+};
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

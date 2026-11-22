@@ -6065,7 +6065,7 @@ M2C_UNK fn_8039E28C();
 M2C_UNK fn_8039E338();
 M2C_UNK fn_8039E270();
 extern s32 lbl_8056FFBC;
-extern f32 lbl_80572B3C, lbl_80572B40, lbl_80572B44, lbl_80572B48;
+extern f32 lbl_80572B48; extern const f32 lbl_80572B3C; extern const f32 lbl_80572B40; extern const f32 lbl_80572B44;
 f32 mat[12];
 f32 a[4], b[4], c[4], d[4];
 void *obj;
@@ -8240,3 +8240,27 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma opt_common_subs reset
 extern u8 lbl_803F9958[];
 extern f32 lbl_805724C0;
+
+/* data (moved from auto_data/sdata2_80572B00.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_80572B00 = 48.0f;
+const f32 lbl_80572B04 = 0.0f;
+const f32 lbl_80572B08 = 51.0f;
+const f32 lbl_80572B0C = 60.0f;
+const f32 lbl_80572B10 = 5.0f;
+const f32 lbl_80572B14 = 22.0f;
+const f32 lbl_80572B18 = 19.0f;
+const f32 lbl_80572B1C = 7.0f;
+const f32 lbl_80572B20 = 50.0f;
+const f32 lbl_80572B24 = 0.8f;
+const f32 lbl_80572B28 = 150.0f;
+const f32 lbl_80572B2C = -1.0f;
+const f32 lbl_80572B30 = 1.0f;
+const f32 lbl_80572B34 = 530.0f;
+const f32 lbl_80572B38 = 300.0f;
+const f32 lbl_80572B3C = -180.0f;
+const f32 lbl_80572B40 = -280.0f;
+const f32 lbl_80572B44 = -380.0f;
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

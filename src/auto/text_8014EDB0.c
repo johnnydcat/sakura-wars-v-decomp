@@ -38,7 +38,7 @@ static inline int state150C(void *obj, int state) { return M2C_FIELD(obj, s32 *,
 static inline void set150C(void *mgr, u32 value) { void fn_80362BB0(void *); fn_80362BB0(mgr); M2C_FIELD(M2C_FIELD(mgr, void **, 0x120), u16 *, 0x42) = value & 0xFFFF; }
 typedef struct Vec4_150C { f32 x,y,z,w; } Vec4_150C;
 static inline void restore150C(void *mgr, u32 value) { void fn_80362BB0(void *); fn_80362BB0(mgr); M2C_FIELD(M2C_FIELD(mgr, void **, 0x120), u16 *, 0x42) = (u64) value & 0xFFFFULL; }
-extern const Vec4_150C lbl_803BFF80, lbl_803BFF90;
+extern const u32 lbl_803BFF80[]; extern const u32 lbl_803BFF90[];
 
 extern void *lbl_805709A0;
 
@@ -504,6 +504,170 @@ static inline void *MgrItemAt_8014EDB0(u8 *mgr, u32 i) {
     if (i >= M2C_FIELD(mgr, u32 *, 0x350)) return NULL;
     return M2C_FIELD(mgr + i * 4, void **, 0x1C4);
 }
+/* data (moved from auto_data/data_80401CA0.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+u8 lbl_80401D78[1008] = {
+    0, 0, 0, 9, 0, 0, 0, 0,
+    0, 0, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0xA,
+    0, 0, 0, 0x14, 0, 0, 0, 1,
+    0, 0, 0, 9, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0xB, 0, 0, 0, 0x14,
+    0, 0, 0, 2, 0, 0, 0, 0xA,
+    0, 0, 0, 0, 0x41, 0x80, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0xC,
+    0, 0, 0, 0x14, 0, 0, 0, 2,
+    0, 0, 0, 0xA, 0, 0, 0, 0,
+    0x42, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0xD, 0, 0, 0, 0x14,
+    0, 0, 0, 2, 0, 0, 0, 0xA,
+    0, 0, 0, 0, 0x42, 0x40, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0xE,
+    0, 0, 0, 0x14, 0, 0, 0, 2,
+    0, 0, 0, 0xA, 0, 0, 0, 0,
+    0x42, 0xA0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0xF, 0, 0, 0, 0x14,
+    0, 0, 0, 2, 0, 0, 0, 0xA,
+    0, 0, 0, 0, 0x42, 0xBE, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0x10,
+    0, 0, 0, 0x14, 0, 0, 0, 2,
+    0, 0, 0, 0xA, 0, 0, 0, 0,
+    0x42, 0xE0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0x11, 0, 0, 0, 0x14,
+    0, 0, 0, 2, 0, 0, 0, 0xA,
+    0, 0, 0, 0, 0x43, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0x12,
+    0, 0, 0, 0x14, 0, 0, 0, 1,
+    0, 0, 0, 9, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0x13, 0, 0, 0, 0x14,
+    0, 0, 0, 2, 0, 0, 0, 0x12,
+    0, 0, 0, 0, 0x41, 0x80, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0x14,
+    0, 0, 0, 0x14, 0, 0, 0, 2,
+    0, 0, 0, 0x12, 0, 0, 0, 0,
+    0x42, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0x15, 0, 0, 0, 0x14,
+    0, 0, 0, 2, 0, 0, 0, 0x12,
+    0, 0, 0, 0, 0x42, 0x40, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0x16,
+    0, 0, 0, 0x14, 0, 0, 0, 2,
+    0, 0, 0, 0x12, 0, 0, 0, 0,
+    0x42, 0xA0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0x17, 0, 0, 0, 0x14,
+    0, 0, 0, 2, 0, 0, 0, 0x12,
+    0, 0, 0, 0, 0x42, 0xBE, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0x18,
+    0, 0, 0, 0x14, 0, 0, 0, 2,
+    0, 0, 0, 0x12, 0, 0, 0, 0,
+    0x42, 0xE0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0x19, 0, 0, 0, 0x14,
+    0, 0, 0, 2, 0, 0, 0, 0x12,
+    0, 0, 0, 0, 0x43, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0x1A,
+    0, 0, 0, 0x14, 0, 0, 0, 1,
+    0, 0, 0, 9, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0x1B, 0, 0, 0, 0x14,
+    0, 0, 0, 2, 0, 0, 0, 0x1A,
+    0, 0, 0, 0, 0x41, 0x80, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0x1C,
+    0, 0, 0, 0x14, 0, 0, 0, 2,
+    0, 0, 0, 0x1A, 0, 0, 0, 0,
+    0x42, 0x60, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0x1D, 0, 0, 0, 0x14,
+    0, 0, 0, 2, 0, 0, 0, 0x1A,
+    0, 0, 0, 0, 0x42, 0x90, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0x1E,
+    0, 0, 0, 0x14, 0, 0, 0, 2,
+    0, 0, 0, 0x1A, 0, 0, 0, 0,
+    0x42, 0xE0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0x1F, 0, 0, 0, 0x14,
+    0, 0, 0, 2, 0, 0, 0, 0x1A,
+    0, 0, 0, 0, 0x43, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0x20,
+    0, 0, 0, 0x14, 0, 0, 0, 1,
+    0, 0, 0, 9, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0x21, 0, 0, 0, 0x14,
+    0, 0, 0, 2, 0, 0, 0, 0x20,
+    0, 0, 0, 0, 0x41, 0x80, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0x22,
+    0, 0, 0, 0x14, 0, 0, 0, 2,
+    0, 0, 0, 0x20, 0, 0, 0, 0,
+    0x42, 0x60, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0x23, 0, 0, 0, 0x14,
+    0, 0, 0, 2, 0, 0, 0, 0x20,
+    0, 0, 0, 0, 0x42, 0x90, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0x24,
+    0, 0, 0, 0x14, 0, 0, 0, 2,
+    0, 0, 0, 0x20, 0, 0, 0, 0,
+    0x42, 0xE0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0x25, 0, 0, 0, 0x14,
+    0, 0, 0, 2, 0, 0, 0, 0x20,
+    0, 0, 0, 0, 0x43, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0x26,
+    0, 0, 0, 0x14, 0, 0, 0, 1,
+    0, 0, 0, 9, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0x27, 0, 0, 0, 0x14,
+    0, 0, 0, 2, 0, 0, 0, 0x26,
+    0, 0, 0, 0, 0x41, 0x80, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0x28,
+    0, 0, 0, 0x14, 0, 0, 0, 2,
+    0, 0, 0, 0x26, 0, 0, 0, 0,
+    0x42, 0x60, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0x29, 0, 0, 0, 0x14,
+    0, 0, 0, 2, 0, 0, 0, 0x26,
+    0, 0, 0, 0, 0x42, 0x90, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0x2A,
+    0, 0, 0, 0x14, 0, 0, 0, 2,
+    0, 0, 0, 0x26, 0, 0, 0, 0,
+    0x42, 0xE0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0x2B, 0, 0, 0, 0x14,
+    0, 0, 0, 2, 0, 0, 0, 0x26,
+    0, 0, 0, 0, 0x43, 0, 0, 0,
+    0, 0, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0
+};
+u8 lbl_80402168[224] = {
+    0, 0, 0, 2, 0, 0, 0, 4,
+    0, 0, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 5,
+    0, 0, 0, 0x14, 0, 0, 0, 1,
+    0, 0, 0, 2, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 6, 0, 0, 0, 0x14,
+    0, 0, 0, 1, 0, 0, 0, 2,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 7,
+    0, 0, 0, 0x14, 0, 0, 0, 1,
+    0, 0, 0, 2, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 8, 0, 0, 0, 0x14,
+    0, 0, 0, 1, 0, 0, 0, 2,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 3,
+    0xFF, 0xFF, 0xFF, 0xFF, 0, 0, 0, 1,
+    0, 0, 0, 2, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 4, 0xFF, 0xFF, 0xFF, 0xFF,
+    0, 0, 0, 1, 0, 0, 0, 2,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0
+};
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
+
 extern "C" void *fn_8014EDB0(void *arg0, s32 arg1, s32 arg2) {
     s32 fn_8019F4F0(void *);
     s32 fn_8019F3BC(void *, u32);
@@ -515,8 +679,8 @@ extern "C" void *fn_8014EDB0(void *arg0, s32 arg1, s32 arg2) {
     extern void *lbl_8056FF40;
     
     
-    extern u8 lbl_80402300[];
-    extern char lbl_803BFFA0[];
+    extern void *lbl_80402300[];
+    extern const char lbl_803BFFA0[];
     u8 *p;
     u8 *q;
     void *item;
@@ -532,8 +696,8 @@ extern "C" void *fn_8014EDB0(void *arg0, s32 arg1, s32 arg2) {
     u32 count;
 
     fn_8014B41C((VObjB4FC *)arg0, arg1, arg2);
-    ((VObjB4FC *)arg0)->vt10 = lbl_80402300;
-    ((VObjB4FC *)arg0)->vt34 = lbl_80402300 + 0x38;
+    ((VObjB4FC *)arg0)->vt10 = ((u8 *)lbl_80402300);
+    ((VObjB4FC *)arg0)->vt34 = ((u8 *)lbl_80402300) + 0x38;
     scene = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
     M2C_FIELD(arg0, s32 *, 0) = 0x46494153;
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
@@ -732,7 +896,7 @@ extern "C" s32 fn_80188764(void);
 extern "C" void fn_8000ECA8(void *, ...);
 extern "C" void fn_8014F354(void *arg0) {
  extern void *lbl_8056FF40;
- extern char lbl_803BFFA0[];
+ extern const char lbl_803BFFA0[];
  ChildA *p;
  DelChild *d;
  DelObj8014 *q;
@@ -758,7 +922,7 @@ p=M2C_FIELD(arg0,ChildA**,868);if(p){p->release();M2C_FIELD(arg0,void**,868)=0;}
 p=M2C_FIELD(arg0,ChildA**,864);if(p){p->destroy();M2C_FIELD(arg0,void**,864)=0;}
  fn_80153488(arg0,M2C_FIELD(arg0,s32*,0x48));
  ((SoundIface*)((u8*)arg0+0x34))->play(100);
- fn_8000ECA8(lbl_803BFFA0+0x24);
+ fn_8000ECA8(((char *)lbl_803BFFA0)+0x24);
  M2C_FIELD(arg0,u32*,0x18)|=0x80000000;
 }
 #pragma cplusplus reset
@@ -1054,7 +1218,7 @@ s32 fn_8014FE34(void *arg0) {
     void fn_8000ECA8(void*,...);void fn_8015351C(void*,void*);void fn_8014BD4C(void*);
     void fn_801525B4(s32);M2C_UNK fn_80151E18(void*,s32);void fn_80151FD4(void*,s32);void fn_80152060(void*,s32);void fn_80152358(void*,s32);
     extern void *lbl_8056FF40,*lbl_8056FF68,*lbl_8056FF88;
-    extern char lbl_803BFFA0[];
+    extern const char lbl_803BFFA0[];
     s32 temp_r0;
     s32 var_r0;
     s32 var_r0_2;
@@ -1172,7 +1336,7 @@ s32 fn_8014FE34(void *arg0) {
     #pragma cplusplus on
     ((SoundIface*)((u8*)arg0+0x34))->play(0x6F);
 #pragma cplusplus reset
-    fn_8000ECA8(lbl_803BFFA0 + 0x47, fn_801CE0D8(M2C_FIELD(var_r28,s32*,0x94)), M2C_FIELD(var_r28,s32*,0x90));
+    fn_8000ECA8(((char *)lbl_803BFFA0) + 0x47, fn_801CE0D8(M2C_FIELD(var_r28,s32*,0x94)), M2C_FIELD(var_r28,s32*,0x90));
     return var_r31;
 }
 
@@ -1580,11 +1744,11 @@ if(child) { fn_801C8D28(child); v=(u8 *)child+0x150; }
 else { fn_801C8D28(obj); v=(u8 *)obj+0x150; }
 fn_8036298C(lbl_805709A0,v);
 if(M2C_FIELD(obj,s32 *,0x94)==6001) {
-v=fn_80362980(lbl_805709A0); a=lbl_803BFF80; a.x=-1.0f; fn_8039E3D0(v,v,&a);
+v=fn_80362980(lbl_805709A0); a=(*(const Vec4_150C *)lbl_803BFF80); a.x=-1.0f; fn_8039E3D0(v,v,&a);
 }
 state=M2C_FIELD(obj,s32 *,0x94);
 if(state!=10013 && state!=10014 && state!=2001) {
-v=fn_80362980(lbl_805709A0); b=lbl_803BFF90; b.y=100.0f; fn_8039E3D0(v,v,&b);
+v=fn_80362980(lbl_805709A0); b=(*(const Vec4_150C *)lbl_803BFF90); b.y=100.0f; fn_8039E3D0(v,v,&b);
 }
 fn_8036B788(M2C_FIELD(arg0,void **,0x368));
 fn_80362968(lbl_805709A0);
@@ -2057,7 +2221,7 @@ void fn_8015197C(void *arg0,s32 arg1,s32 arg2,s32 arg3);
 void fn_8015197C(void *arg0,s32 arg1,s32 arg2,s32 arg3) {
 void fn_80151B28(void*,s16*,s32,s32);
 M2C_UNK fn_80165394(void*,s32,f32,s32,s32,f32);
-extern char lbl_803BFFA0[];
+extern const char lbl_803BFFA0[];
 
 s16 digits[4]={0,0,0,0};
 s32 base;
@@ -2126,7 +2290,7 @@ void fn_80151B28(void *arg0, s16 *arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset
 void fn_80151B28(void *arg0, s16 *arg1, s32 arg2, s32 arg3) {
     f32 fn_803819B8(s32, s32);
-    extern char lbl_803BFFA0[];
+    extern const char lbl_803BFFA0[];
     struct Count { s32 value; } count;
     s16 div;
     s32 d;
@@ -2859,3 +3023,37 @@ s32 fn_80153604(s32 arg0, void *arg1) {
     return 0;
 }
 
+/* data (moved from auto_data/data_80402300.c) */
+#pragma cplusplus off
+extern void fn_803ABC64();
+extern void fn_803ABC78();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+extern void fn_8014F354();
+extern void fn_80153758();
+extern void fn_8019A3D0();
+extern void fn_80153760();
+#pragma explicit_zero_data on
+void *lbl_80402300[20] = {
+    0, 0, &fn_8014F2FC, &fn_8014F55C,
+    &fn_803ABC64, &fn_801508C0, &fn_8014B5B4, &fn_80150C0C,
+    &fn_80150E50, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_8014F354, 0, 0,
+    &fn_80153758, &fn_8019A3D0, &fn_80153760, &fn_80150858
+};
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/rodata_803BF608.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const u32 lbl_803BFF80[4] = {
+    0, 0x3F800000, 0x3F800000, 0
+};
+const u32 lbl_803BFF90[4] = {
+    0x3F800000, 0, 0x3F800000, 0
+};
+const char lbl_803BFFA0[304] = "[SLG][ArmsInformation] Initialized.\0[SLG][SlgArmsInformation] Release.\0[SLG][ArmsInformation] Changed.(Name=%s, UnitId=%d)\0[SLG][SlgArmsInformation] _setNum() nSprNoNumTop error.(%d)\0[SLG][SlgArmsInformation] _setNum() nNum error.(%d)\0[SLG][SlgArmsInformation] _getBeamNum() error.(pnBeam[%d]=%d)";
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

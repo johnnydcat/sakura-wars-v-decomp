@@ -1,8 +1,9 @@
 /* Functions from 0x80137D1C to 0x8013843C, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #pragma function_align 4
 #include "common.h"
+#pragma readonly_strings on
+#pragma pool_strings on
 extern u8 lbl_803BCBA0[];
-extern u8 lbl_803BF418[];
 extern u8 lbl_803BF690[];
 extern u8 lbl_803F7BF0[];
 extern u8 lbl_803F7D34[];
@@ -5696,14 +5697,14 @@ void *fn_80137DC4(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_801474CC(void *, s32, s32, s32);
     M2C_UNK fn_8000ECA8(void *, ...);
     
-    extern const f32 lbl_80572D50;
+    
 
     fn_801474CC(arg0, arg1, 0xA, arg2);
     M2C_FIELD(arg0, void **, 0x10) = ((u8 *)lbl_803FFE1C);
     M2C_FIELD(arg0, void **, 0x14) = ((u8 *)lbl_803FFE1C) + 0xC;
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
-    M2C_FIELD(arg0, f32 *, 0x38) = lbl_80572D50;
-    fn_8000ECA8(lbl_803BF418);
+    M2C_FIELD(arg0, f32 *, 0x38) = 0.0f;
+    fn_8000ECA8("[SLG][Think] Start Hell damage.");
     return arg0;
 }
 
@@ -5718,7 +5719,7 @@ M2C_UNK fn_80137E30(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
         M2C_FIELD(arg0, u8 **, 0x10) = ((u8 *)lbl_803FFE1C);
         M2C_FIELD(arg0, u8 **, 0x14) = ((u8 *)lbl_803FFE1C) + 0xC;
-        fn_8000ECA8(lbl_803BF418 + 0x20, lbl_803BF418, ((u8 *)lbl_803FFE1C));
+        fn_8000ECA8("[SLG][Think] End Hell damage.", "[SLG][Think] Start Hell damage.", ((u8 *)lbl_803FFE1C));
         fn_80147574((void *)arg0, 0);
         if (arg1 > 0) {
             fn_8000D810(arg0);
@@ -5736,7 +5737,7 @@ M2C_UNK fn_801A5B18(void *,s32,s32,s32,s32,f32);
 M2C_UNK fn_801B3688(s32,s32);
 M2C_UNK fn_801B1148(s32,s32,s32,s32);
 extern s32 lbl_8056FF88;extern s32 lbl_8056FFBC;
-extern const f32 lbl_80572D50;extern const f32 lbl_80572D54;
+
 void **scan;
 s32 *count;
 void **selected;
@@ -5756,7 +5757,7 @@ if(state==3) goto state3;
 if(state==4) goto state4;
 goto update;
 state0:
-fn_801A5B18(M2C_FIELD(arg0,void**,0x2c),6,0,0,1,lbl_80572D50);
+fn_801A5B18(M2C_FIELD(arg0,void**,0x2c),6,0,0,1,0.0f);
 M2C_FIELD(arg0,s32*,0x34)++;
 state1:
 stage=(u8*)lbl_8056FFBC;
@@ -5786,14 +5787,14 @@ owner=lbl_8056FF88?M2C_FIELD((void*)lbl_8056FF88,void**,0x88):0;
 if(!owner) return;
 angle=-fn_800B4758(M2C_FIELD(M2C_FIELD(arg0,void**,0x2c),s32*,0x238)+0x7ac);
 for(j=0;j<(u32)*count;selected++,j++) {
-fn_801AF724(owner,M2C_FIELD(M2C_FIELD(arg0,void**,0x2c),s32*,0x90),M2C_FIELD(*selected,s32*,0x90),0,1,lbl_80572D50,angle,lbl_80572D50);
+fn_801AF724(owner,M2C_FIELD(M2C_FIELD(arg0,void**,0x2c),s32*,0x90),M2C_FIELD(*selected,s32*,0x90),0,1,0.0f,angle,0.0f);
 }
 M2C_FIELD(arg0,ActorVt**,0x2c)->v44(0x19,1,-1);
-M2C_FIELD(arg0,f32*,0x38)=lbl_80572D50;
+M2C_FIELD(arg0,f32*,0x38)=0.0f;
 M2C_FIELD(arg0,s32*,0x34)++;
 state2:
 if(!fn_801B3688(M2C_FIELD(arg0,s32*,0x2c),0x43)) {
-if(!(lbl_80572D54<=M2C_FIELD(arg0,f32*,0x38))) goto update;
+if(!(10.0f<=M2C_FIELD(arg0,f32*,0x38))) goto update;
 if(!lbl_8056FF40 || !fn_80188764()) pressed=0;
 else pressed=(M2C_FIELD(lbl_8056FF40,u64*,0x80)&0x200020)!=0;
 if(!pressed) goto update;
@@ -5810,7 +5811,7 @@ M2C_FIELD(arg0,s32*,0x34)++;
 state4:
 M2C_FIELD(arg0,u32*,4)|=0x08000000;
 update:
-if((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5c),u32*,0x18)&0x0ed00000)==0x0ed00000) delta=lbl_80572D50;
+if((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5c),u32*,0x18)&0x0ed00000)==0x0ed00000) delta=0.0f;
 else delta=M2C_FIELD(lbl_8056FFC8,f32*,0x50);
 M2C_FIELD(arg0,f32*,0x38)+=delta;
 }

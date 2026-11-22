@@ -1611,7 +1611,7 @@ void fn_80188930(s32 arg0, u32 arg1);
 void * fn_80188938(void *arg0);
 #pragma cplusplus reset
 void *fn_80188938(void *arg0) {
-    extern u8 lbl_80405360[88];
+    extern void *lbl_80405360[];
     M2C_UNK fn_801BE204();
     void *fn_800A6B60(void);
     s32 fn_801A672C(void *);
@@ -1619,8 +1619,8 @@ void *fn_80188938(void *arg0) {
     void *obj;
 
     fn_801BE204(arg0);
-    M2C_FIELD(arg0, u8 **, 0x10) = lbl_80405360;
-    M2C_FIELD(arg0, u8 **, 0x34) = lbl_80405360 + 0x38;
+    M2C_FIELD(arg0, u8 **, 0x10) = ((u8 *)lbl_80405360);
+    M2C_FIELD(arg0, u8 **, 0x34) = ((u8 *)lbl_80405360) + 0x38;
     M2C_FIELD(arg0, s32 *, 0) = 0x41455241;
     M2C_FIELD(arg0, s32 *, 0x60) = 0;
     obj = M2C_FIELD(arg0, void **, 0x4C);
@@ -2164,7 +2164,7 @@ void fn_8019FC44(s32, s32, f32);
 extern void *lbl_8056FF88;
 extern void *lbl_8056FFBC;
 extern const s32 lbl_805738F0;
-extern const f32 lbl_80573338, lbl_80573320;
+extern const f32 lbl_80573320; extern const f32 lbl_80573338;
 u8 mtx[0x30];
 void *obj;
 void *data;
@@ -6413,4 +6413,42 @@ typedef struct { s32 v[4]; } Q4;
 #pragma opt_common_subs off
 extern "C" void fn_8018F1C8(void *arg0);
 #pragma opt_common_subs reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/data_8040530C.c) */
+#pragma cplusplus off
+extern void fn_80188C68();
+extern void fn_803ABC64();
+extern void fn_803ABC6C();
+extern void fn_803ABC74();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+extern void fn_8019A3D0();
+extern void fn_800F0240();
+extern void fn_80188B44();
+extern void fn_800F02DC();
+#pragma explicit_zero_data on
+void *lbl_80405360[22] = {
+    0, 0, &fn_80189F6C, &fn_80188C68,
+    &fn_803ABC64, &fn_803ABC68, &fn_803ABC6C, &fn_801892E8,
+    &fn_803ABC74, &fn_80189314, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_80188A04, 0, 0,
+    &fn_80189FD8, &fn_8019A3D0, &fn_800F0240, &fn_80188B44,
+    &fn_800F02DC, 0
+};
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/sdata2_805732F0.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_80573320 = 0.0f;
+const f32 lbl_80573324 = 55.0f;
+const f32 lbl_80573328 = 0.33333334f;
+const f32 lbl_8057332C = 145.0f;
+const f32 lbl_80573330 = 120.0f;
+const f32 lbl_80573334 = 1.0f;
+const f32 lbl_80573338 = 10.0f;
+#pragma explicit_zero_data reset
 #pragma cplusplus reset

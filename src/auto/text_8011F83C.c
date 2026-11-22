@@ -352,8 +352,8 @@ static inline Vec4f_ED64 ActorPositionFC6F0(void *obj) {
  pos.v[3]=M2C_FIELD(obj,f32*,0xC8);
  return pos;
 }
-extern const Vec4f_ED64 lbl_803BD4D0;
-extern f32 lbl_80572988;extern f32 lbl_8057298C;
+extern const u32 lbl_803BD4D0[];
+
 
 extern s32 lbl_8056FF6C;
 
@@ -456,7 +456,7 @@ static inline void SetPosV8013E914(void *p, const f32 *v) {
     M2C_FIELD(p, u32 *, 0xA4) |= 0x2000000;
     M2C_FIELD(p, u32 *, 0xB0) |= 0x40;
 }
-extern const UnkVec4_1045 lbl_803BD4B0;extern const UnkVec4_1045 lbl_803BD4C0;
+extern const u32 lbl_803BD4B0[];extern const u32 lbl_803BD4C0[];
 extern const UnkVec4_1045 lbl_803BCF60;
 extern const UnkVec4_1045 lbl_803BCA30;
 extern const f32 lbl_8057271C;
@@ -4389,8 +4389,8 @@ M2C_UNK fn_8011F83C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     obj = fn_8000D760(0x98);
     if (obj != 0) obj = fn_803696A4(obj);
     M2C_FIELD(arg0,s32 *,0x4D8) = obj;
-    a = lbl_803BD4B0;
-    b = lbl_803BD4C0;
+    a = (*(const UnkVec4_1045 *)lbl_803BD4B0);
+    b = (*(const UnkVec4_1045 *)lbl_803BD4C0);
     fn_80369938(obj,&b,&a);
     return (M2C_UNK)arg0;
 }
@@ -4464,7 +4464,7 @@ void fn_8011FA84(void *arg0) {
  fn_8000FC28();fn_8000FB90(1);mgr=(void*)fn_8000FBB0(1);
  fn_80363004(mgr);fn_80362BB0(mgr);
  fn_8035E06C(M2C_FIELD(mgr,s32*,0x120),-1,1);
- color=lbl_803BD4D0;
+ color=(*(const Vec4f_ED64 *)lbl_803BD4D0);
  fn_80362BB0(mgr);
  dest=M2C_FIELD(mgr,f32**,0x120);
  dest[0]=color.v[0];dest[1]=color.v[1];dest[2]=color.v[2];dest[3]=color.v[3];
@@ -4489,8 +4489,8 @@ void fn_8011FA84(void *arg0) {
  }fn_80362968(lbl_805709A0);
  goto finish;
  drawFew:
- if(M2C_FIELD(arg0,f32*,0x1C8)<lbl_80572988) count=6;
- else if(M2C_FIELD(arg0,f32*,0x1C8)<lbl_8057298C) count=3;
+ if(M2C_FIELD(arg0,f32*,0x1C8)<14.0f) count=6;
+ else if(M2C_FIELD(arg0,f32*,0x1C8)<30.0f) count=3;
  else count=0;
  fn_80362950(lbl_805709A0);
  for(i=0;i<count;i++) {
@@ -7203,3 +7203,17 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma opt_common_subs reset
 extern f32 lbl_805724C0;
 
+/* data (moved from auto_data/rodata_803BD4A0.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const u32 lbl_803BD4B0[4] = {
+    0x3D072B02, 0x3D072B02, 0x3D072B02, 0x3F800000
+};
+const u32 lbl_803BD4C0[4] = {
+    0, 0xC1200000, 0xC1200000, 0
+};
+const u32 lbl_803BD4D0[4] = {
+    0x3F800000, 0x3F800000, 0x3F800000, 0x3F800000
+};
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

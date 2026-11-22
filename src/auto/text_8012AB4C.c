@@ -280,8 +280,8 @@ extern const f32 lbl_80572B1C;
 extern const f32 lbl_80572B20;
 extern const f32 lbl_80572B24;
 extern const f32 lbl_80572B28;
-extern s32 lbl_80572B68;
-extern s32 lbl_80572B6C;
+extern const s32 lbl_80572B68;
+extern const s32 lbl_80572B6C;
 typedef struct EffectMatrix34 { f32 m[12]; } EffectMatrix34;
 typedef struct EffectStep232D4 { void *animation; s32 effect; f32 time, rate; s32 mode; f32 scale; s32 flags; } EffectStep232D4;
 extern const f32 lbl_80572A10;extern const f32 lbl_80572A14;extern const f32 lbl_80572A18;extern const f32 lbl_80572A1C;extern const f32 lbl_80572A20;extern const f32 lbl_80572A24;
@@ -7506,3 +7506,18 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma opt_common_subs reset
 extern f32 lbl_805724C0;
 
+/* data (moved from auto_data/sdata2_80572B00.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_80572B48 = 140.0f;
+const f32 lbl_80572B4C = 6.0f;
+const f32 lbl_80572B50 = 4.5f;
+const f32 lbl_80572B54 = 4.0f;
+const f32 lbl_80572B58 = 2.0f;
+const f32 lbl_80572B5C = 12.0f;
+const f32 lbl_80572B60 = 110.0f;
+const f32 lbl_80572B64 = 200.0f;
+const s32 lbl_80572B68 = 1071225242;
+const s32 lbl_80572B6C = 1071225242;
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

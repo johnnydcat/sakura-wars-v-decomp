@@ -1,6 +1,8 @@
 /* Functions from 0x80141A98 to 0x80141EB0, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #pragma function_align 4
 #include "common.h"
+#pragma readonly_strings on
+#pragma pool_strings on
 extern u8 lbl_803BCBA0[];
 extern u8 lbl_803BF418[];
 extern u8 lbl_803BF690[];
@@ -6388,7 +6390,6 @@ s32 fn_80141B3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     M2C_UNK fn_803AD26C(void *);
     M2C_UNK fn_803AD27C(void *, s32);
     s32 fn_803AD31C(void *, s32);
-    extern char lbl_803BF6D0[];
     u8 sp8[0x10];
 
     fn_803AD26C(sp8);
@@ -6396,7 +6397,7 @@ s32 fn_80141B3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     if (fn_803AD31C(sp8, arg1) != 0 && fn_80141BE0(arg0, sp8, arg2, arg3, arg4, arg5) != 0) {
         return 1;
     }
-    fn_8000ED4C(lbl_803BF6D0);
+    fn_8000ED4C("[Error}[SLG][AINF] return fail: Create");
     return 0;
 }
 
@@ -6412,7 +6413,6 @@ extern "C" s32 fn_80141BE0(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4,
     s16 fn_801CD99C(void *);
     f32 fn_801CD9C0(void *);
     M2C_UNK fn_8000ECA8(void *, ...);
-    extern char lbl_803BF6D0[];
     Pos64_80141BE0 w1, w2, w3, w4, w5, w6;
     u32 idx;
     s32 value;
@@ -6477,7 +6477,7 @@ extern "C" s32 fn_80141BE0(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4,
     M2C_FIELD(arg0, s32 *, 0x50) = ((Fn99C) fn_801CD99C)(arg0);
     M2C_FIELD(arg0, s32 *, 0x54) = ((Fn99C) fn_801CD99C)(arg0);
     M2C_FIELD(arg0, s32 *, 0x58) = ((Fn99C) fn_801CD99C)(arg0);
-    fn_8000ECA8(lbl_803BF6D0 + 0x27, lbl_803BF6D0);
+    fn_8000ECA8("[SLG][AINF] Load AI information completed.", "[Error}[SLG][AINF] return fail: Create");
     return 1;
 }
 #pragma use_lmw_stmw reset

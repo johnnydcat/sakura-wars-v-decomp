@@ -1,9 +1,10 @@
 /* Functions from 0x8013FA10 to 0x801407F4, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #pragma function_align 4
 #include "common.h"
+#pragma readonly_strings on
+#pragma pool_strings on
 extern u8 lbl_803BCBA0[];
 extern u8 lbl_803BF418[];
-extern u8 lbl_803BF690[];
 extern u8 lbl_803F7BF0[];
 extern u8 lbl_803F7D34[];
 extern u8 lbl_803F7E18[];
@@ -305,7 +306,7 @@ extern "C" f32 fn_8039E128(f32);
 static inline s32 ActorHasFlags255DC(void *actor, u32 flags) { return (M2C_FIELD(actor,u32 *,0xAC) & flags) != 0; }
 static inline f32 ActorRatio40024(void *actor, f32 fallback) {
 f32 fn_80381560(s32);
-extern const f32 lbl_80572EA0;extern const f32 lbl_80572EA4;
+
 s32 max,current;
 f32 denom,ratio;
 max=M2C_FIELD(actor,s16*,0x6C);
@@ -313,8 +314,8 @@ if(max<=0) return fallback;
 current=M2C_FIELD(actor,s16*,0x6E);
 denom=fn_80381560(max);
 ratio=fn_80381560(current)/denom;
-if(ratio>lbl_80572EA4) ratio=lbl_80572EA4;
-if(ratio<lbl_80572EA0) ratio=lbl_80572EA0;
+if(ratio>1.0f) ratio=1.0f;
+if(ratio<0.0f) ratio=0.0f;
 return ratio;
 }
 f64 fn_80223EB0(f64);
@@ -350,7 +351,7 @@ extern f32 lbl_80572988;extern f32 lbl_8057298C;
 extern s32 lbl_8056FF6C;
 
 void fn_8039E528();
-extern const f32 lbl_80572EA0;extern const f32 lbl_80572EA8;extern const f32 lbl_80572EAC;
+
 extern void *lbl_8056FF40;
 extern void *lbl_8056FFC8;
 extern const f32 lbl_8057241C;
@@ -6408,7 +6409,7 @@ void fn_8013FC7C(void *arg0, s32 arg1) {
     M2C_UNK fn_801B3040(void *, s32, s32);
     M2C_UNK fn_801A1818(s32, s32, s32, s32, f32);
     extern s32 lbl_8056FFBC;
-    extern const f32 lbl_80572EA0;
+    
     void *table;
     void *entry;
     void *p;
@@ -6456,7 +6457,7 @@ void fn_8013FC7C(void *arg0, s32 arg1) {
         fn_80140024(arg0, 0x4E3C);
         fn_80140024(arg0, 0x4E3D);
         fn_80140024(arg0, 0x4E3E);
-        fn_801A1818(0x4A, 0, 1, -1, lbl_80572EA0);
+        fn_801A1818(0x4A, 0, 1, -1, 0.0f);
         break;
     }
 }
@@ -6478,7 +6479,7 @@ s32 fn_8013FE0C(void *arg0) {
     extern void *lbl_8056FF68;
     extern s32 lbl_8056FF6C;
     extern s32 lbl_8056FF88;
-    extern const f32 lbl_80572EA0;
+    
     f32 matrix[12];
     Variant var;
     struct { s32 x; s32 y; s32 z; s32 w; } v;
@@ -6493,7 +6494,7 @@ s32 fn_8013FE0C(void *arg0) {
     f32 angle;
     s32 value;
 
-    fn_801A1818(0x4A, 0, 1, -1, lbl_80572EA0);
+    fn_801A1818(0x4A, 0, 1, -1, 0.0f);
     fn_80140024(arg0, 0x4E3B);
     fn_80140024(arg0, 0x4E3C);
     fn_80140024(arg0, 0x4E3D);
@@ -6566,7 +6567,7 @@ extern "C" void fn_80140024(void *arg0,s32 arg1) {
 s32 fn_8019F2E8(s32,s32,s32);
 f32 fn_80381560(s32);
 f32 fn_800B4758(s32);
-extern const f32 lbl_80572EA4;
+
 s32 base,selected,current,max;
 void *actor;
 UnkSelectionOwner *owner;
@@ -6581,10 +6582,10 @@ default:return;
 }
 actor=(void*)fn_8019F2E8(lbl_8056FFBC+0x64,arg1,0);
 owner=(UnkSelectionOwner*)fn_801B4334((s32)arg0,0x186A1);
-ratio=lbl_80572EA0;
+ratio=0.0f;
 if(actor) ratio=ActorRatio40024(actor,ratio);
 if(arg1==0x4E3F) {
-if(ratio<=lbl_80572EA0) owner->selection.v03(base,1);
+if(ratio<=0.0f) owner->selection.v03(base,1);
 } else {
 if(ratio<=fn_800B4758(M2C_FIELD(arg0,s32*,0x238)+0x7AC)) selected=base+20;
 else if(ratio<=fn_800B4758(M2C_FIELD(arg0,s32*,0x238)+0x7B4)) selected=base+10;
@@ -6615,10 +6616,9 @@ s32 fn_80140254(s32 arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" void *fn_8014026C(void *arg0, s32 arg1, s32 arg2) {
-    extern const f32 lbl_80572EA0;
+    
     extern s32 lbl_8056FFBC;
     
-    extern u8 lbl_803BF690[];
     M2C_UNK fn_801C8D28(void *);
     M2C_UNK fn_8039E270(void *, void *);
     s32 fn_8039E1C8(s32);
@@ -6636,7 +6636,7 @@ extern "C" void *fn_8014026C(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, u8 **, 0x10) = ((u8 *)lbl_80400EAC);
     M2C_FIELD(arg0, u8 **, 0x14) = ((u8 *)lbl_80400EAC) + 0xC;
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
-    M2C_FIELD(arg0, f32 *, 0x38) = lbl_80572EA0;
+    M2C_FIELD(arg0, f32 *, 0x38) = 0.0f;
     obj = M2C_FIELD(arg0, void **, 0x2C);
     if (M2C_FIELD(obj, void **, 0x21C) == NULL) {
         value = 0;
@@ -6680,7 +6680,7 @@ extern "C" void *fn_8014026C(void *arg0, s32 arg1, s32 arg2) {
         p++;
         i++;
     }
-    fn_8000ECA8(lbl_803BF690);
+    fn_8000ECA8("[SLG][Think] Start Ahab rise.");
     return arg0;
 }
 #pragma cplusplus reset
@@ -6706,7 +6706,7 @@ void *fn_80140420(void *arg0, s32 arg1) {
             }
         }
         fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x2C), 0x186A2);
-        fn_8000ECA8(lbl_803BF690 + 0x1E);
+        fn_8000ECA8("[SLG][Think] End Ahab rise.");
         fn_80147574(arg0, 0);
         if (arg1 > 0) {
             fn_8000D810(arg0);
@@ -6722,22 +6722,22 @@ extern "C" void fn_801404FC(void *arg0) {
  void *p;
  if (M2C_FIELD(arg0,s32*,0x34)==0) {
  t=M2C_FIELD(arg0,f32*,0x38);
- if (t < lbl_80572EA8) {
- if (t >= lbl_80572EAC) {
+ if (t < 119.0f) {
+ if (t >= 10.0f) {
  if (!lbl_8056FF40 || !fn_80188764()) active=0;
  else active=(M2C_FIELD(lbl_8056FF40,u64*,0x80)&0x200020)!=0;
  if(active) goto start;
  }
  } else {
  start:
- fn_801A5B18(M2C_FIELD(arg0,void**,0x2C),6,0,0,1,lbl_80572EA0);
+ fn_801A5B18(M2C_FIELD(arg0,void**,0x2C),6,0,0,1,0.0f);
  p=M2C_FIELD(arg0,void**,0x2C);
  fn_801BFED8(p,M2C_FIELD(p,s16*,0x7E));
  M2C_FIELD(arg0,u32*,4)|=0x08000000;
  M2C_FIELD(arg0,s32*,0x34)++;
  }
  }
- if ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5C),u32*,0x18)&0x0ED00000)==0x0ED00000) dt=lbl_80572EA0;
+ if ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5C),u32*,0x18)&0x0ED00000)==0x0ED00000) dt=0.0f;
  else dt=M2C_FIELD(lbl_8056FFC8,f32*,0x50);
  M2C_FIELD(arg0,f32*,0x38)+=dt;
 }

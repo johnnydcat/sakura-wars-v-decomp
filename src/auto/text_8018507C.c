@@ -1391,7 +1391,7 @@ void *fn_8018507C(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_800177E8(void *, s32);
     M2C_UNK fn_8019A248(s32, s32);
     M2C_UNK fn_8000ECA8(const char *, ...);
-    extern u8 lbl_804050C8[];
+    extern void *lbl_804050C8[];
     extern const char lbl_803C20B8[];
     extern void *lbl_8056FFBC;
     extern const f32 lbl_805732F8;
@@ -1402,8 +1402,8 @@ void *fn_8018507C(void *arg0, s32 arg1, s32 arg2) {
 
     fn_800177E8(arg0, arg1);
     fn_8019A248((s32) arg0 + 0x34, arg2);
-    M2C_FIELD(arg0, void **, 0x10) = lbl_804050C8;
-    M2C_FIELD(arg0, void **, 0x34) = lbl_804050C8 + 0x38;
+    M2C_FIELD(arg0, void **, 0x10) = ((u8 *)lbl_804050C8);
+    M2C_FIELD(arg0, void **, 0x34) = ((u8 *)lbl_804050C8) + 0x38;
     M2C_FIELD(arg0, s32 *, 0) = 0x53504D53;
     M2C_FIELD(arg0, void **, 0x48) = (u8 *) lbl_8056FFBC + 0x54;
     M2C_FIELD(arg0, s32 *, 0x4C) = 0;
@@ -2319,7 +2319,7 @@ extern "C" void fn_801868B0(void *arg0) {
     M2C_UNK fn_8001A024(void *, f32);
     void fn_8001AC78(void *, s32, s32, s32, s32, s32);
     extern s32 lbl_8056FF68;
-    extern f32 lbl_80573308;
+    extern const f32 lbl_80573308;
     u32 i;
     u32 temp;
     u32 tag;
@@ -2385,7 +2385,7 @@ extern "C" void fn_80186AA4(s32 arg0) {
     void fn_8018645C(void *, s32);
     extern s32 lbl_8056FF68, lbl_8056FF70, lbl_8056FF78;
     extern void *lbl_8056FF7C;
-    extern f32 lbl_80573308;
+    extern const f32 lbl_80573308;
     s32 obj;
     u32 temp;
     u32 i;
@@ -2443,7 +2443,7 @@ extern "C" void fn_80186CA0(s32 arg0) {
     void fn_8018645C(void *, s32);
     extern s32 lbl_8056FF68, lbl_8056FF70, lbl_8056FF78;
     extern void *lbl_8056FF7C;
-    extern f32 lbl_80573308;
+    extern const f32 lbl_80573308;
     s32 obj;
     u32 i;
     s32 state;
@@ -2499,7 +2499,7 @@ extern "C" void fn_80186EC0(void *arg0) {
     M2C_UNK fn_8001A024(void *, f32);
     void fn_8001AC78(void *, s32, s32, s32, s32, s32);
     extern s32 lbl_8056FF68;
-    extern f32 lbl_80573308;
+    extern const f32 lbl_80573308;
     s32 temp_r3;
     u32 temp;
     u32 i;
@@ -2531,7 +2531,7 @@ extern "C" void fn_80186FD8(void *arg0) {
  extern s32 lbl_805709A0;
  extern void *lbl_8056FFBC, *lbl_8056FFC8;
  extern s32 lbl_8056FF68;
- extern f32 lbl_8057330C;
+ extern const f32 lbl_8057330C;
  typedef struct { u8 pad[0x9A4]; struct { f32 x,y,z,w; } c[4]; } ColTbl;
  s32 ctx; u64 old; void *p; void *q; f32 w,z,y,x,delta;
  if(M2C_FIELD(arg0,void **,0xB8)) {
@@ -2644,7 +2644,7 @@ void fn_801872F0(void *arg0) {
     extern void *lbl_8056FFBC;
     extern s32 lbl_8056FF68;
     extern void *lbl_8056FFC8;
-    extern f32 lbl_8057330C;
+    extern const f32 lbl_8057330C;
     M2C_UNK fn_80362BB0();
     M2C_UNK fn_8039E270(void *, s32);
     M2C_UNK fn_8001A7F8(void *, f32);
@@ -7151,4 +7151,34 @@ typedef struct { s32 v[4]; } Q4;
 #pragma opt_common_subs off
 extern "C" void fn_8018F1C8(void *arg0);
 #pragma opt_common_subs reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/data_80405078.c) */
+#pragma cplusplus off
+extern void fn_803ABC64();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+extern void fn_8019A3D0();
+#pragma explicit_zero_data on
+void *lbl_804050C8[20] = {
+    0, 0, &fn_8018769C, &fn_803ABC60,
+    &fn_803ABC64, &fn_801851E8, &fn_80185388, &fn_801853FC,
+    &fn_80185554, &fn_801855E0, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_8018519C, 0, 0,
+    &fn_80187704, &fn_8019A3D0, &fn_8018770C, &fn_80187508
+};
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/sdata2_805732F0.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_805732F8 = 1.0f;
+const f32 lbl_805732FC = 0.0f;
+const f32 lbl_80573300 = 182.04445f;
+const f32 lbl_80573304 = 0.001f;
+const f32 lbl_80573308 = 1.0f;
+const f32 lbl_8057330C = 0.0f;
+#pragma explicit_zero_data reset
 #pragma cplusplus reset

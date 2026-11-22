@@ -1996,12 +1996,12 @@ M2C_UNK fn_801BE204();
 #pragma cplusplus on
 extern "C" void *fn_800A6B60(void);
 extern "C" void *fn_801913E0(void *arg0) {
-    extern u8 lbl_80405648[];
+    extern void *lbl_80405648[];
     void *obj;
 
     fn_801BE204(arg0);
-    M2C_FIELD(arg0, u8 **, 0x10) = lbl_80405648;
-    M2C_FIELD(arg0, u8 **, 0x34) = lbl_80405648 + 0x38;
+    M2C_FIELD(arg0, u8 **, 0x10) = ((u8 *)lbl_80405648);
+    M2C_FIELD(arg0, u8 **, 0x34) = ((u8 *)lbl_80405648) + 0x38;
     M2C_FIELD(arg0, s32 *, 0) = 0x4E544742;
     obj = fn_800A6B60();
     M2C_FIELD(obj, s32 *, 0x18) = (s32) (M2C_FIELD(obj, s32 *, 0x18) | 0x0EF08000);
@@ -5897,4 +5897,34 @@ typedef struct { s32 v[4]; } Q4;
 #pragma opt_common_subs off
 extern "C" void fn_8018F1C8(void *arg0);
 #pragma opt_common_subs reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/data_804055EC.c) */
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma global_optimizer reset
+#pragma opt_common_subs reset
+#pragma opt_propagation reset
+    M2C_UNK fn_800F40EC(s32);
+extern void fn_80191518();
+extern void fn_803ABC64();
+extern void fn_803ABC6C();
+extern void fn_803ABC74();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+extern void fn_8019A3D0();
+extern void fn_800F0240();
+extern void fn_801914B8();
+extern void fn_800F02DC();
+#pragma explicit_zero_data on
+void *lbl_80405648[22] = {
+    0, 0, &fn_800F40EC, &fn_80191518,
+    &fn_803ABC64, &fn_803ABC68, &fn_803ABC6C, &fn_801916D4,
+    &fn_803ABC74, &fn_801BE340, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_80191470, 0, 0,
+    &fn_80191700, &fn_8019A3D0, &fn_800F0240, &fn_801914B8,
+    &fn_800F02DC, 0
+};
+#pragma explicit_zero_data reset
 #pragma cplusplus reset

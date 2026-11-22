@@ -2030,7 +2030,7 @@ void *fn_80191708(void *arg0) {
     s32 fn_801B2D10(void *, s32);
     M2C_UNK fn_801B1148(s32, s32, s32, s32);
     void memset(void *, s32, u32);
-    extern u8 lbl_804056D0[];
+    extern void *lbl_804056D0[];
     void *temp_r30;
     void *temp_r5;
     u8 *var_r3;
@@ -2038,8 +2038,8 @@ void *fn_80191708(void *arg0) {
     s32 var_r0;
 
     fn_801BE204(arg0);
-    M2C_FIELD(arg0, u8 **, 0x10) = lbl_804056D0;
-    M2C_FIELD(arg0, u8 **, 0x34) = lbl_804056D0 + 0x38;
+    M2C_FIELD(arg0, u8 **, 0x10) = ((u8 *)lbl_804056D0);
+    M2C_FIELD(arg0, u8 **, 0x34) = ((u8 *)lbl_804056D0) + 0x38;
     M2C_FIELD(arg0, u32 *, 0) = 0x544F4F42;
     M2C_FIELD(arg0, u32 *, 4) = M2C_FIELD(arg0, u32 *, 4) | 0x80000000;
     M2C_FIELD(arg0, u32 *, 0x60) = 0;
@@ -2148,7 +2148,7 @@ void fn_801C6608(void*);
 void fn_801BFC14(s32);
 void fn_801BE378(void*);
 extern const char lbl_803C2240[];
-extern const f32 lbl_80573408;
+
 extern void *lbl_8056FF94;
 Variant a,b;
 s32 value,id;
@@ -2234,7 +2234,7 @@ case 9:
 if(StageHasPending193BB0(lbl_8056FFBC)){fn_801C0CC0(M2C_FIELD(arg0,void**,0x4C));return;}
 p=M2C_FIELD(arg0,void**,0x4C);
 if(M2C_FIELD(p,u32*,0xAC)&9) {
-((void(*)(void*,s32,s32,s32,s32,f32))fn_801BE378)(arg0,5,0,0,0,lbl_80573408);
+((void(*)(void*,s32,s32,s32,s32,f32))fn_801BE378)(arg0,5,0,0,0,0.0f);
 M2C_FIELD(arg0,s32*,0x60)=12;return;
 }
 LoaderStart191A08(p);
@@ -2261,8 +2261,8 @@ p=M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),void**,0x468);
 if(p){fn_801C6608(p);M2C_FIELD(arg0,s32*,0x60)++;break;}
 }
 p=M2C_FIELD(arg0,void**,0x4C);
-if(M2C_FIELD(p,u32*,0xAC)&0x20)((void(*)(void*,s32,s32,s32,s32,f32))fn_801BE378)(arg0,0x18,0,0,0,lbl_80573408);
-else if(M2C_FIELD(p,u32*,0x54)&1)((void(*)(void*,s32,s32,s32,s32,f32))fn_801BE378)(arg0,4,0,0,0,lbl_80573408);
+if(M2C_FIELD(p,u32*,0xAC)&0x20)((void(*)(void*,s32,s32,s32,s32,f32))fn_801BE378)(arg0,0x18,0,0,0,0.0f);
+else if(M2C_FIELD(p,u32*,0x54)&1)((void(*)(void*,s32,s32,s32,s32,f32))fn_801BE378)(arg0,4,0,0,0,0.0f);
 else fn_801BFC14((s32)p);
 M2C_FIELD(arg0,s32*,0x60)++;
 break;
@@ -6083,4 +6083,27 @@ typedef struct { s32 v[4]; } Q4;
 #pragma opt_common_subs off
 extern "C" void fn_8018F1C8(void *arg0);
 #pragma opt_common_subs reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/data_804056D0.c) */
+#pragma cplusplus off
+extern void fn_803ABC64();
+extern void fn_803ABC6C();
+extern void fn_803ABC74();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+extern void fn_8019183C();
+extern void fn_8019A3D0();
+extern void fn_800F0240();
+#pragma explicit_zero_data on
+void *lbl_804056D0[22] = {
+    0, 0, &fn_801923AC, &fn_80191A08,
+    &fn_803ABC64, &fn_803ABC68, &fn_803ABC6C, &fn_8019236C,
+    &fn_803ABC74, &fn_801BE340, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_8019183C, 0, 0,
+    &fn_80192418, &fn_8019A3D0, &fn_800F0240, &fn_801919D8,
+    &fn_80192398, 0
+};
+#pragma explicit_zero_data reset
 #pragma cplusplus reset

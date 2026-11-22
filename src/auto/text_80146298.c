@@ -7743,4 +7743,9 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma pop
 #pragma opt_common_subs reset
 
-
+/* data (moved from auto_data/rodata_803BF608.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const u8 lbl_803BF8B0[600] = "[SLG][Think] Start begin turn.\0[SLG][Think] End begin turn.\0[SLG][Think] Start move.\0[SLG][Think] End move.\0[SLG][Think] Start attack normal.\0[SLG][Think] End attack normal.\0[SLG][Think] Start attack special.\0[SLG][Think] End attack special.\0[SLG][Think] Start guard.\0[SLG][Think] End guard.\0[SLG][Think] Start recover.\0[SLG][Think] End recover.\0[SLG][Think] Start yell.\0[SLG][Think] End yell.\0[SLG][Think] Start end turn.\0[SLG][Think] End end turn.\0[SLG][Think] Start generate unit.\0[SLG][Think] End generate unit.\0[SLG][Think] Start cannon force attack.\0[SLG][Think] End cannon force attack.";
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

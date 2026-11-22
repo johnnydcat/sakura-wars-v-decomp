@@ -4986,7 +4986,7 @@ extern "C" void fn_80124A20(void *arg0) {
     f32 fn_8039DF9C(f32, f32);
     extern M2C_UNK lbl_8056FF88;
     extern s32 lbl_8056FFBC;
-    extern const f32 lbl_803BE198[5][5];
+    extern const f32 lbl_803BE198[][5];
     
     s32 xi;
     s32 zi;
@@ -7653,3 +7653,16 @@ extern u8 lbl_803F9958[];
 /* two one-word constants (1.7f as raw words, passed in a GPR) that end this file's .sdata2 pool */
 const s32 lbl_80572A5C = 0x3FD9999A;
 const s32 lbl_80572A60 = 0x3FD9999A;
+
+/* data (moved from auto_data/rodata_803BE198.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_803BE198[5][5] = {
+    { 28.0f, 28.0f, 28.0f, 28.0f, 28.0f },
+    { 20.0f, 12.0f, 4.0f, 12.0f, 16.0f },
+    { 20.0f, 8.0f, 4.0f, 8.0f, 16.0f },
+    { 20.0f, 12.0f, 4.0f, 12.0f, 16.0f },
+    { 24.0f, 24.0f, 24.0f, 24.0f, 24.0f }
+};
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

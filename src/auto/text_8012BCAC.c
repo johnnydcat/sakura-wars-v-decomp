@@ -4974,7 +4974,7 @@ void fn_8012BE40(void *arg0, s32 arg1) {
     M2C_UNK fn_801A1880(s32);
     M2C_UNK fn_801BC2B8();
     s32 fn_8012BF10();
-    extern f32 lbl_80572B80;
+    
     extern s32 lbl_8056FFBC;
 
     fn_801BC2B8(arg0, arg1);
@@ -4984,13 +4984,13 @@ void fn_8012BE40(void *arg0, s32 arg1) {
         break;
     case 13:
         if (fn_8012BF10(arg0) != 0) {
-            fn_801A1818(0x43, 0, 1, -1, lbl_80572B80);
+            fn_801A1818(0x43, 0, 1, -1, 0.0f);
         }
         break;
     case 11:
         if (fn_8012BF10(arg0) != 0) {
             if (*(s32 *) lbl_8056FFBC != 0) {
-                fn_801A1818(0x43, 0, 1, -1, lbl_80572B80);
+                fn_801A1818(0x43, 0, 1, -1, 0.0f);
             }
         } else {
             fn_801A1880(0x43);

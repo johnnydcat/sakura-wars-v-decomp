@@ -163,7 +163,7 @@ typedef struct Scene83BF4 { u32 unk0, flags; u8 pad08[0x40]; s32 state; void *lo
 typedef struct { s32 a, b, c; } S3_801AE0DC;
 typedef struct NumConfigA3494 { u8 pad[0x4C]; u32 count; u8 *entries; } NumConfigA3494;
 extern u8 lbl_80405F50[];
-extern u8 lbl_804053F0[];
+extern void *lbl_804053F0[];
 
 static inline f32 SignedIntToFloat73340(s32 value) {
     union { f64 d; u32 words[2]; } bits;
@@ -1699,7 +1699,7 @@ void *fn_80189FE0(void *arg0) {
     M2C_UNK fn_800A6B68(void *, s32, s32);
     M2C_UNK fn_800A6BDC(s32, s32, void *);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-    extern u8 lbl_804053F0[];
+    extern void *lbl_804053F0[];
     extern s32 lbl_8056FF6C;
     s32 ids[8];
     Variant b, a;
@@ -1726,8 +1726,8 @@ void *fn_80189FE0(void *arg0) {
     u32 i;
 
     fn_801BE204(arg0);
-    M2C_FIELD(arg0, u8 **, 0x10) = lbl_804053F0;
-    M2C_FIELD(arg0, u8 **, 0x34) = lbl_804053F0 + 0x38;
+    M2C_FIELD(arg0, u8 **, 0x10) = ((u8 *)lbl_804053F0);
+    M2C_FIELD(arg0, u8 **, 0x34) = ((u8 *)lbl_804053F0) + 0x38;
     M2C_FIELD(arg0, u32 *, 0) = 0x434B5441;
     M2C_FIELD(arg0, s32 *, 0x60) = 0;
     M2C_FIELD(arg0, s32 *, 0x64) = 0;
@@ -6764,4 +6764,28 @@ typedef struct { s32 v[4]; } Q4;
 #pragma opt_common_subs off
 extern "C" void fn_8018F1C8(void *arg0);
 #pragma opt_common_subs reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/data_804053F0.c) */
+#pragma cplusplus off
+extern void fn_803ABC64();
+extern void fn_803ABC6C();
+extern void fn_803ABC74();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+extern void fn_8019A3D0();
+extern void fn_800F0240();
+extern void fn_8018A4A4();
+extern void fn_800F02DC();
+#pragma explicit_zero_data on
+void *lbl_804053F0[22] = {
+    0, 0, &fn_8018C888, &fn_8018A8E0,
+    &fn_803ABC64, &fn_803ABC68, &fn_803ABC6C, &fn_8018C00C,
+    &fn_803ABC74, &fn_8018C038, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_8018A458, 0, 0,
+    &fn_8018C8F4, &fn_8019A3D0, &fn_800F0240, &fn_8018A4A4,
+    &fn_800F02DC, &fn_8018C1BC
+};
+#pragma explicit_zero_data reset
 #pragma cplusplus reset

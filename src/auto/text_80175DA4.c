@@ -1384,8 +1384,8 @@ s32 fn_80175DA4(s32 arg0, s32 arg1);
 s32 fn_80175DA4(s32 arg0, s32 arg1) {
     s32 fn_8037771C();
     f32 fn_80377B68(s32, s32, M2C_UNK);
-    extern f32 lbl_80573288;
-    if ((fn_8037771C() != 0) && (fn_80377B68(arg0, arg1, 0) < lbl_80573288)) {
+    
+    if ((fn_8037771C() != 0) && (fn_80377B68(arg0, arg1, 0) < 0.01f)) {
         return 1;
     }
     return 0;

@@ -650,7 +650,7 @@ void fn_8015B674(void *arg0, s32 arg1) {
     M2C_UNK fn_801480E4(void *, s32);
     extern s32 lbl_8056FF88;
     extern const f32 lbl_805730A0;
-    extern f32 lbl_805730A4;
+    extern const f32 lbl_805730A4;
     s32 data;
 const void *input=arg0;
 
@@ -874,7 +874,7 @@ void fn_8015BDD8(void *arg0) {
     M2C_UNK fn_80159F58(void *, f32);
     s32 fn_8019F284(s32, s32);
     extern s32 lbl_8056FFBC;
-    extern f32 lbl_805730A8;
+    extern const f32 lbl_805730A8;
     if (fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)) != 0) {
         fn_80159F58(arg0, lbl_805730A8);
     }
@@ -997,7 +997,7 @@ M2C_UNK fn_801590DC(void*,f32);
 M2C_UNK fn_8015927C(void*,f32);
 f32 fn_8015A540(void*,f32);
 extern struct Entry804027B8 lbl_804027B8[];
-extern const f32 lbl_805730B4,lbl_805730B0,lbl_805730B8,lbl_805730A0;
+extern const f32 lbl_805730A0; extern const f32 lbl_805730B0; extern const f32 lbl_805730B4; extern const f32 lbl_805730B8;
 struct Entry804027B8 *entry;
 void *obj;
 f32 value;
@@ -1203,7 +1203,7 @@ void fn_8015C538(void *arg0) {
     void fn_801583F8(void *);
     void fn_80159B94(void *, s32, f32);
     extern s32 lbl_8056FF88;
-    extern f32 lbl_805730C0;
+    extern const f32 lbl_805730C0;
     void *temp;
 
     if (lbl_8056FF88 != 0) {
@@ -1233,7 +1233,7 @@ void fn_8015C5D8(void *arg0) {
 void fn_80159EE8(void *, f32);
 s32 fn_8019F284(s32,s32);
 extern s32 lbl_8056FFBC;
-extern f32 lbl_805730A4;
+extern const f32 lbl_805730A4;
 s32 state=M2C_FIELD(fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0x198)),s32*,0x3F8);
 switch(state) {case 5: case 11: return; default: fn_80159EE8(arg0,lbl_805730A4); }
 }
@@ -1409,3 +1409,17 @@ extern "C" M2C_UNK fn_8015E5FC(void *arg0);
 #pragma function_align reset
 #pragma cplusplus reset
 
+/* data (moved from auto_data/sdata2_80573090.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_805730A0 = 0.0f;
+const f32 lbl_805730A4 = 2.0f;
+const f32 lbl_805730A8 = 0.1f;
+const f32 lbl_805730AC = 20.0f;
+const f32 lbl_805730B0 = 130.0f;
+const f32 lbl_805730B4 = 45.0f;
+const f32 lbl_805730B8 = 408.0f;
+const f32 lbl_805730BC = 10.0f;
+const f32 lbl_805730C0 = 1.0f;
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

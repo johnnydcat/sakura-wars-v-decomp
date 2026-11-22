@@ -7325,3 +7325,13 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma opt_common_subs reset
 extern f32 lbl_805724C0;
 
+/* data (moved from auto_data/sdata2_80572DA0.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_80572DA0 = 0.0f;
+const f32 lbl_80572DA4 = 25.0f;
+const f32 lbl_80572DA8 = 1.0f;
+const f32 lbl_80572DAC = -1.0f;
+const f32 lbl_80572DB0 = 0.033333335f;
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

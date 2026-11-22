@@ -1306,7 +1306,7 @@ void *fn_801836EC(void *arg0, s32 arg1, void *arg2) {
     M2C_UNK fn_8000ECA8(const char *, ...);
     M2C_UNK fn_8000ED4C(char *, ...);
     void fn_80184C34(s32);
-    extern u8 lbl_80405078[];
+    extern void *lbl_80405078[];
     extern u8 lbl_803E7620[];
     extern u8 lbl_80404780[];
     extern u8 lbl_80404D58[];
@@ -1321,8 +1321,8 @@ void *fn_801836EC(void *arg0, s32 arg1, void *arg2) {
 
     fn_800177E8(arg0, arg1);
     fn_8019A248((s32)arg0 + 0x34, (s32)arg2);
-    M2C_FIELD(arg0, void **, 0x10) = lbl_80405078;
-    M2C_FIELD(arg0, void **, 0x34) = lbl_80405078 + 0x38;
+    M2C_FIELD(arg0, void **, 0x10) = ((u8 *)lbl_80405078);
+    M2C_FIELD(arg0, void **, 0x34) = ((u8 *)lbl_80405078) + 0x38;
     M2C_FIELD(arg0, u32 *, 0) = 0x53564553;
     lbl_8056FF38 = (s32)arg0;
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
@@ -1470,7 +1470,7 @@ void fn_800C53A8(void *,f32);
 void *fn_800A3CB4(void *,s32);
 extern s32 lbl_8056FFA0;
 extern void *lbl_8056FFC8;
-extern f32 lbl_805732F0;
+extern const f32 lbl_805732F0;
 void *p;
 s32 handle;
 M2C_FIELD(lbl_8056FFBC,s32*,0x18)=0;
@@ -1990,7 +1990,7 @@ void fn_80184AB8(void *arg0, s32 arg1, s32 arg2) {
 #pragma auto_inline off
 void fn_80184B1C(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_801A0C20(s32, s32, s32, s32, s32, f32);
-    extern f32 lbl_805732F4;
+    extern const f32 lbl_805732F4;
     void *e;
 
     for (e = M2C_FIELD(arg0, void **, 0x60); e != NULL; e = M2C_FIELD(e, void **, 0)) {
@@ -6571,4 +6571,33 @@ typedef struct { s32 v[4]; } Q4;
 #pragma opt_common_subs off
 extern "C" void fn_8018F1C8(void *arg0);
 #pragma opt_common_subs reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/data_80405078.c) */
+#pragma cplusplus off
+extern void fn_803ABC64();
+extern void fn_803ABC6C();
+extern void fn_803ABC74();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+extern void fn_80183A30();
+extern void fn_8019A3D0();
+#pragma explicit_zero_data on
+void *lbl_80405078[20] = {
+    0, 0, &fn_80185004, &fn_80183BF4,
+    &fn_803ABC64, &fn_803ABC68, &fn_803ABC6C, &fn_80183F94,
+    &fn_803ABC74, &fn_80183FB8, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_80183A30, 0, 0,
+    &fn_8018506C, &fn_8019A3D0, &fn_80185074, &fn_80184408
+};
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/sdata2_805732F0.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_805732F0 = 1.0f;
+const f32 lbl_805732F4 = 0.0f;
+#pragma explicit_zero_data reset
 #pragma cplusplus reset

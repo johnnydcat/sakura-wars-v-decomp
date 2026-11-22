@@ -2089,10 +2089,10 @@ void * fn_801929E8(void *arg0);
 #pragma cplusplus reset
 void *fn_801929E8(void *arg0) {
     M2C_UNK fn_801BE204();
-    extern u8 lbl_804057D8[88];
+    extern void *lbl_804057D8[];
     fn_801BE204();
-    M2C_FIELD(arg0, void **, 0x10) = lbl_804057D8;
-    M2C_FIELD(arg0, void **, 0x34) = lbl_804057D8 + 0x38;
+    M2C_FIELD(arg0, void **, 0x10) = ((u8 *)lbl_804057D8);
+    M2C_FIELD(arg0, void **, 0x34) = ((u8 *)lbl_804057D8) + 0x38;
     M2C_FIELD(arg0, s32 *, 0) = 0x474D4144;
     return arg0;
 }
@@ -2122,7 +2122,7 @@ void fn_80192A78(void *arg0) {
     M2C_UNK fn_801B3A84(s32, s32);
     s32 fn_801B3688();
     void fn_801BE378(void *arg0);
-    extern const f32 lbl_80573418;
+    
     u32 flags;
 
     fn_803ABC60(arg0);
@@ -2143,9 +2143,9 @@ void fn_80192A78(void *arg0) {
         if (flags != 0 && fn_801B3688(M2C_FIELD(arg0, void **, 0x4C), 3) != 0) {
             if (M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x8C), u32 *, 4)
                 == (u32)M2C_FIELD(arg0, void **, 0x4C)) {
-                ((void (*)(void *, s32, s32, s32, s32, f32)) fn_801BE378)(arg0, 6, 0, 0, 0, lbl_80573418);
+                ((void (*)(void *, s32, s32, s32, s32, f32)) fn_801BE378)(arg0, 6, 0, 0, 0, 0.0f);
             } else {
-                ((void (*)(void *, s32, s32, s32, s32, f32)) fn_801BE378)(arg0, 2, 0, 0, 0, lbl_80573418);
+                ((void (*)(void *, s32, s32, s32, s32, f32)) fn_801BE378)(arg0, 2, 0, 0, 0, 0.0f);
             }
         }
     }
@@ -5883,4 +5883,28 @@ typedef struct { s32 v[4]; } Q4;
 #pragma opt_common_subs off
 extern "C" void fn_8018F1C8(void *arg0);
 #pragma opt_common_subs reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/data_804056D0.c) */
+#pragma cplusplus off
+M2C_UNK fn_8011D900(s32);
+extern void fn_803ABC64();
+extern void fn_803ABC6C();
+extern void fn_803ABC74();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+extern void fn_8019A3D0();
+extern void fn_800F0240();
+extern void fn_800F02DC();
+#pragma explicit_zero_data on
+void *lbl_804057D8[22] = {
+    0, 0, &fn_8011D900, &fn_80192A78,
+    &fn_803ABC64, &fn_803ABC68, &fn_803ABC6C, &fn_80192B84,
+    &fn_803ABC74, &fn_801BE340, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_80192A38, 0, 0,
+    &fn_80192BB0, &fn_8019A3D0, &fn_800F0240, &fn_80192A74,
+    &fn_800F02DC, 0
+};
+#pragma explicit_zero_data reset
 #pragma cplusplus reset

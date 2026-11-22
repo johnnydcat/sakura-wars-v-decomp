@@ -1815,7 +1815,7 @@ void fn_8018D92C(s32 arg0);
 void * fn_8018D934(void *arg0);
 #pragma cplusplus reset
 void *fn_8018D934(void *arg0) {
-extern u8 lbl_80405540[];
+extern void *lbl_80405540[];
 
 extern s32 lbl_8056FF68;
 extern s32 lbl_8056FF6C;
@@ -1825,8 +1825,8 @@ void fn_801CBE8C(void *);
 void fn_801A5B18(void *,s32,s32,s32,s32,f32);
 void *p; s32 value; f32 h;
 fn_801BE204(arg0);
-M2C_FIELD(arg0,void**,0x34)=lbl_80405540+0x38;
-M2C_FIELD(arg0,void**,0x10)=lbl_80405540;
+M2C_FIELD(arg0,void**,0x34)=((u8 *)lbl_80405540)+0x38;
+M2C_FIELD(arg0,void**,0x10)=((u8 *)lbl_80405540);
 M2C_FIELD(arg0,u32*,0)=0x534B5441;
 M2C_FIELD(arg0,s32*,96)=0;
 M2C_FIELD(arg0,s32*,104)=0;
@@ -6596,4 +6596,44 @@ extern "C" void fn_80188C68(void *arg0);
 #pragma cplusplus reset
 
 #pragma cplusplus on
+#pragma cplusplus reset
+
+/* data (moved from auto_data/data_80405540.c) */
+#pragma cplusplus off
+M2C_UNK fn_80103E70(s32);
+extern void fn_8018DF0C();
+extern void fn_803ABC64();
+extern void fn_803ABC6C();
+extern void fn_803ABC74();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+extern void fn_8019A3D0();
+extern void fn_800F0240();
+extern void fn_8018DC50();
+extern void fn_800F02DC();
+extern void fn_80104224();
+extern void fn_80104220();
+extern void fn_8010421C();
+extern void fn_80104218();
+extern void fn_80104214();
+extern void fn_80104210();
+extern void fn_8010420C();
+extern void fn_80104208();
+extern void fn_80104204();
+extern void fn_80106168();
+extern void fn_80104200();
+#pragma explicit_zero_data on
+void *lbl_80405540[34] = {
+    0, 0, &fn_80103E70, &fn_8018DF0C,
+    &fn_803ABC64, &fn_803ABC68, &fn_803ABC6C, &fn_8018E5D4,
+    &fn_803ABC74, &fn_8018E600, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_8018DBE0, 0, 0,
+    &fn_8018F840, &fn_8019A3D0, &fn_800F0240, &fn_8018DC50,
+    &fn_800F02DC, &fn_80104224, &fn_80104220, &fn_8010421C,
+    &fn_80104218, &fn_80104214, &fn_80104210, &fn_8010420C,
+    &fn_80104208, &fn_80104204, &fn_80106168, &fn_80104200,
+    &fn_8018E66C, 0
+};
+#pragma explicit_zero_data reset
 #pragma cplusplus reset

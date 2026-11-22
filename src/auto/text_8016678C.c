@@ -163,7 +163,7 @@ return M2C_FIELD(list,void***,0x1C)[index];
 
 
 typedef struct { s32 zero, owner, id; f32 value; s32 enabled, tail; } Event6678C;
-extern u8 lbl_804034D0[];
+extern void *lbl_804034D0[];
 extern char lbl_803C0B38[];
 extern void *lbl_8056FFBC;
 extern void *lbl_8056FFB0;
@@ -658,8 +658,8 @@ s32 fn_801C0B18(s32);
 Event6678C a, b, c;
 s32 owner;
 fn_8014B41C(arg0);
-M2C_FIELD(arg0, void **, 0x10) = lbl_804034D0;
-M2C_FIELD(arg0, void **, 0x34) = lbl_804034D0 + 0x38;
+M2C_FIELD(arg0, void **, 0x10) = ((u8 *)lbl_804034D0);
+M2C_FIELD(arg0, void **, 0x34) = ((u8 *)lbl_804034D0) + 0x38;
 M2C_FIELD(arg0, s32 *, 0) = 0x43544153;
 M2C_FIELD(arg0, s32 *, 0x4C) = 0;
 M2C_FIELD(arg0, s32 *, 0x50) = 0;
@@ -2154,3 +2154,24 @@ s32 fn_8016D1F8(void *obj, void *arg1);
 #pragma global_optimizer reset
 #pragma global_optimizer reset
 #pragma global_optimizer reset
+
+/* data (moved from auto_data/data_804034CC.c) */
+#pragma cplusplus off
+extern void fn_803ABC64();
+extern void fn_80166BF0();
+extern void fn_803ABC78();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+extern void fn_8016694C();
+extern void fn_8019A3D0();
+#pragma explicit_zero_data on
+void *lbl_804034D0[20] = {
+    0, 0, &fn_801668F4, &fn_80166A08,
+    &fn_803ABC64, &fn_80166BF0, &fn_8016719C, &fn_801671C8,
+    &fn_801671F4, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_8016694C, 0, 0,
+    &fn_801682CC, &fn_8019A3D0, &fn_801682D4, &fn_80167220
+};
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

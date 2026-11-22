@@ -1,5 +1,7 @@
 /* Functions from 0x80153758 to 0x801550FC, a part of text_80153758.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#pragma readonly_strings on
+#pragma pool_strings on
 static inline s32 ActorStateBlocked(void *self) {
     if (M2C_FIELD(self, u32 *, 4) & 0x40000000) return 1;
     if (M2C_FIELD(self, s32 *, 0x4C) == 8) return 1;
@@ -78,14 +80,13 @@ void fn_80153760(s32 arg0) {
 void *fn_80153768(void *arg0, s32 arg1, s32 arg2, u32 *arg3, u32 arg4, u32 arg5) {
     M2C_UNK fn_8014B41C(void *,s32,s32,s32);
     
-    extern u8 lbl_80402370[];
-    extern const char lbl_803C00D0[];
+    extern void *lbl_80402370[];
     extern const f32 lbl_80572F98;
     s32 i;
     u32 j;
     fn_8014B41C(arg0,arg1,arg2,(s32)arg3);
-    M2C_FIELD(arg0,void **,0x10)=lbl_80402370;
-    M2C_FIELD(arg0,void **,0x34)=lbl_80402370+0x38;
+    M2C_FIELD(arg0,void **,0x10)=((u8 *)lbl_80402370);
+    M2C_FIELD(arg0,void **,0x34)=((u8 *)lbl_80402370)+0x38;
     M2C_FIELD(arg0,u32 *,0)=0x41494153;
     M2C_FIELD(arg0,s32 *,0x4C)=0;
     M2C_FIELD(arg0,u32 **,0x198)=arg3;
@@ -100,7 +101,7 @@ void *fn_80153768(void *arg0, s32 arg1, s32 arg2, u32 *arg3, u32 arg4, u32 arg5)
     M2C_FIELD(arg0,s32 *,0x340)=0;
     for(j=0;j<arg4;j++,arg3++) { if(*arg3==arg5) break; }
     M2C_FIELD(arg0,u32 *,4)&=0xEFFFFFFF;
-    fn_8000ECA8(lbl_803C00D0);
+    fn_8000ECA8("[SLG][SlgArmsInfoActionOrder] Initialized.");
     return arg0;
 }
 #pragma push
@@ -109,14 +110,13 @@ M2C_UNK fn_80153940(s32 arg0, s32 arg1) {
     void fn_80154FC4(void *);
     M2C_UNK fn_8014B4FC(void *, s32);
     M2C_UNK fn_80017884(void *);
-    extern u8 lbl_80402370[];
-    extern const char lbl_803C00D0[];
+    extern void *lbl_80402370[];
 
     if (arg0 != 0) {
-        M2C_FIELD(arg0, void **, 0x10) = lbl_80402370;
-        M2C_FIELD(arg0, void **, 0x34) = lbl_80402370 + 0x38;
+        M2C_FIELD(arg0, void **, 0x10) = ((u8 *)lbl_80402370);
+        M2C_FIELD(arg0, void **, 0x34) = ((u8 *)lbl_80402370) + 0x38;
         fn_80154FC4((void *) arg0);
-        fn_8000ECA8(lbl_803C00D0 + 0x2B);
+        fn_8000ECA8("[SLG][SlgArmsInfoActionOrder] Released.");
         fn_8014B4FC((void *) arg0, 0);
         if (arg1 > 0) {
             fn_80017884((void *) arg0);
@@ -145,9 +145,9 @@ void fn_801539C8(void *arg0) {
     M2C_UNK fn_8037EDD0(void *, void *, s32);
     void *fn_800B8BF4(void *, s32);
     s32 __cvt_fp2unsigned(f32);
-    extern const f32 lbl_80572F98, lbl_80572F9C, lbl_80572FA0, lbl_80572FA4, lbl_80572FA8, lbl_80572FAC;
-    extern const f32 lbl_80572FB0, lbl_80572FB4, lbl_80572FB8, lbl_80572FBC, lbl_80572FC0, lbl_80572FC4;
-    extern const f32 lbl_80572FC8, lbl_80572FCC, lbl_80572FD0;
+    extern const f32 lbl_80572F98; extern const f32 lbl_80572F9C; extern const f32 lbl_80572FA0; extern const f32 lbl_80572FA4; extern const f32 lbl_80572FA8; extern const f32 lbl_80572FAC;
+    extern const f32 lbl_80572FB0; extern const f32 lbl_80572FB4; extern const f32 lbl_80572FB8; extern const f32 lbl_80572FBC; extern const f32 lbl_80572FC0; extern const f32 lbl_80572FC4;
+    extern const f32 lbl_80572FC8; extern const f32 lbl_80572FCC; extern const f32 lbl_80572FD0;
     Motion801539C8 m;
     u32 tagA;
     u32 tagB;
@@ -292,8 +292,8 @@ void fn_80165394(void*,s32,s32,s32,f32,f32);
 void fn_801654C8(void*,s32,s32,f32,f32,f32);
 void fn_80165530(void*,s32*,s32);
 f32 fn_80372FDC(void);f32 fn_80381588(s32);M2C_UNK fn_8037EDD0(void*,void*,s32);
-extern const char lbl_803C00D0[];extern s32 lbl_8056F4E0,lbl_8056F4E4;
-extern const f32 lbl_80572FD4,lbl_80572F98,lbl_80572FC0,lbl_80572FB4,lbl_80572FB8,lbl_80572FBC,lbl_80572FB0,lbl_80572FA0,lbl_80572FA4,lbl_80572FA8,lbl_80572FAC;
+extern s32 lbl_8056F4E0,lbl_8056F4E4;
+extern const f32 lbl_80572F98; extern const f32 lbl_80572FA0; extern const f32 lbl_80572FA4; extern const f32 lbl_80572FA8; extern const f32 lbl_80572FAC; extern const f32 lbl_80572FB0; extern const f32 lbl_80572FB4; extern const f32 lbl_80572FB8; extern const f32 lbl_80572FBC; extern const f32 lbl_80572FC0; extern const f32 lbl_80572FD4;
 Motion80156A84 first,second,third;s32 commands[2];
 u32 next,current,old,flags;void *obj;f32 y,x,t,position,offset,x3;
 current=M2C_FIELD(arg0,u32*,0x338);next=current;
@@ -306,7 +306,7 @@ M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x60),void**,16),f32*,0x124)=lbl_80572
 obj=M2C_FIELD(arg0,void***,0x334)[M2C_FIELD(arg0,u32*,0x338)];
 if(obj)M2C_FIELD(obj,s32*,0x74)=lbl_8056F4E0;
 obj=M2C_FIELD(arg0,void***,0x334)[next];if(obj)M2C_FIELD(obj,s32*,0x74)=lbl_8056F4E4;
-fn_8000ECA8(lbl_803C00D0+0x53,M2C_FIELD(arg0,u32*,0x338),next);
+fn_8000ECA8("[SLG][SlgArmsInfoActionOrder] CharChange() old = %d, new = %d",M2C_FIELD(arg0,u32*,0x338),next);
 old=M2C_FIELD(arg0,u32*,0x338);
 if(old==0 && next==M2C_FIELD(arg0,u32*,0x1A0)-1){
 fn_801654C8(M2C_FIELD(arg0,void***,0x60)[old*6+5],2,0,lbl_80572FC0,lbl_80572F98,lbl_80572F98);
@@ -384,9 +384,8 @@ void fn_801541F8(void *arg0, s32 arg1) {
     M2C_UNK fn_800B8A9C(void *, s32);
     M2C_UNK fn_80165600(void *, s32, f32);
     extern void *lbl_8056FFBC;
-    extern const char lbl_803C00D0[];
-    extern const f32 lbl_80572F98, lbl_80572FA8, lbl_80572FAC, lbl_80572FB0, lbl_80572FB4, lbl_80572FBC;
-    extern const f32 lbl_80572FD8, lbl_80572FDC, lbl_80572FE0, lbl_80572FE4;
+    extern const f32 lbl_80572F98; extern const f32 lbl_80572FA8; extern const f32 lbl_80572FAC; extern const f32 lbl_80572FB0; extern const f32 lbl_80572FB4; extern const f32 lbl_80572FBC;
+    extern const f32 lbl_80572FD8; extern const f32 lbl_80572FDC; extern const f32 lbl_80572FE0; extern const f32 lbl_80572FE4;
     extern s32 lbl_8056F4E8, lbl_8056F4EC, lbl_8056F4F0, lbl_8056F4F4, lbl_8056F4F8, lbl_8056F4FC;
     f32 fB, fA, fC, fD;
     f32 y, x;
@@ -429,7 +428,7 @@ void fn_801541F8(void *arg0, s32 arg1) {
     fn_8014B810(arg0, o->total * 6 + 5, fn_80166244(0), 2);
     fn_80154EF4(arg0);
     fn_8014BEA0(arg0);
-    fn_8000ECA8(lbl_803C00D0 + 0x91, o->total, o->pos);
+    fn_8000ECA8("[SLG][SlgArmsInfoActionOrder] m_uUnitNum = %d, m_uTurnOrderNext = %d", o->total, o->pos);
     sel = o->pos * 6 + 5;
     o->icons = fn_8000D7B8(o->total * 4);
     for (i = 0; i < o->total; i++) {
@@ -863,3 +862,52 @@ extern "C" s32 fn_80156D7C(void *arg0, s32 arg1);
 
 #pragma cplusplus reset
 
+
+/* data (moved from auto_data/data_80402370.c) */
+#pragma cplusplus off
+extern void fn_803ABC60();
+extern void fn_803ABC64();
+extern void fn_803ABC78();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+extern void fn_800074F8();
+extern void fn_8019A3D0();
+extern void fn_800F0240();
+#pragma explicit_zero_data on
+void *lbl_80402370[20] = {
+    0, 0, &fn_80153940, &fn_803ABC60,
+    &fn_803ABC64, &fn_801539C8, &fn_80153D60, &fn_80153D84,
+    &fn_80153E1C, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_800074F8, 0, 0,
+    &fn_801550F4, &fn_8019A3D0, &fn_800F0240, 0
+};
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/sdata2_80572F98.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_80572F98 = 0.0f;
+const f32 lbl_80572F9C = 8.0f;
+const f32 lbl_80572FA0 = 272.0f;
+const f32 lbl_80572FA4 = 290.0f;
+const f32 lbl_80572FA8 = 0.5f;
+const f32 lbl_80572FAC = 46.5f;
+const f32 lbl_80572FB0 = 18.0f;
+const f32 lbl_80572FB4 = 93.0f;
+const f32 lbl_80572FB8 = 36.0f;
+const f32 lbl_80572FBC = 0.25f;
+const f32 lbl_80572FC0 = 4.0f;
+const f32 lbl_80572FC4 = 10.0f;
+const f32 lbl_80572FC8 = 155.0f;
+const f32 lbl_80572FCC = 100.0f;
+const f32 lbl_80572FD0 = 255.0f;
+const f32 lbl_80572FD4 = 5.0f;
+const f32 lbl_80572FD8 = -7.0f;
+const f32 lbl_80572FDC = -22.0f;
+const f32 lbl_80572FE0 = -8.0f;
+const f32 lbl_80572FE4 = -6.0f;
+const f32 lbl_80572FE8 = 30.0f;
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

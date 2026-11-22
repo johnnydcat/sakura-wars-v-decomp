@@ -540,13 +540,13 @@ void *fn_80163F20(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_800177E8(void *);
     void fn_801644C4(void *, s32);
     M2C_UNK fn_8019A248(s32, s32);
-    extern u8 lbl_804033D0[];
+    extern void *lbl_804033D0[];
     extern void *lbl_8056FF28;
 
     fn_800177E8(arg0);
     fn_8019A248((s32) arg0 + 0x34, arg2);
-    M2C_FIELD(arg0, void **, 0x10) = lbl_804033D0;
-    M2C_FIELD(arg0, void **, 0x34) = lbl_804033D0 + 0x38;
+    M2C_FIELD(arg0, void **, 0x10) = ((u8 *)lbl_804033D0);
+    M2C_FIELD(arg0, void **, 0x34) = ((u8 *)lbl_804033D0) + 0x38;
     M2C_FIELD(arg0, s32 *, 0) = 0x4E534153;
     lbl_8056FF28 = arg0;
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
@@ -1782,3 +1782,34 @@ s32 fn_8016D1F8(void *obj, void *arg1);
 #pragma global_optimizer reset
 #pragma global_optimizer reset
 #pragma global_optimizer reset
+
+/* data (moved from auto_data/data_80403330.c) */
+#pragma cplusplus off
+extern void fn_803ABC60();
+extern void fn_803ABC64();
+extern void fn_803ABC6C();
+extern void fn_803ABC70();
+extern void fn_803ABC74();
+extern void fn_803ABC78();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+extern void fn_8019A3D0();
+#pragma explicit_zero_data on
+void *lbl_804033D0[20] = {
+    0, 0, &fn_80163FB0, &fn_803ABC60,
+    &fn_803ABC64, &fn_80164154, &fn_803ABC6C, &fn_803ABC70,
+    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_80164018, 0, 0,
+    &fn_801645D4, &fn_8019A3D0, &fn_801645DC, &fn_801645AC
+};
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/sdata2_80573120.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_80573150 = 100.0f;
+const f32 lbl_80573154 = 0.0f;
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

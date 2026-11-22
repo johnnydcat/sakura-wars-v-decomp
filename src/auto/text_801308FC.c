@@ -5135,6 +5135,26 @@ void fn_8013088C(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma cplusplus off
 void * fn_801308FC(void *arg0);
 #pragma cplusplus reset
+/* data (moved from auto_data/sdata2_80572BA8.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_80572C38 = 0.0f;
+const f32 lbl_80572C3C = 1.0f;
+const f32 lbl_80572C40 = 680.0f;
+const f32 lbl_80572C44 = 150.0f;
+const f32 lbl_80572C48 = 300.0f;
+const f32 lbl_80572C4C = 400.0f;
+const f32 lbl_80572C50 = 360.0f;
+const f32 lbl_80572C54 = 100.0f;
+const f32 lbl_80572C58 = 700.0f;
+const f32 lbl_80572C5C = 16384.0f;
+const f32 lbl_80572C60 = 65536.0f;
+const f32 lbl_80572C64 = 40.0f;
+const f32 lbl_80572C68 = 2.0f;
+const f32 lbl_80572C6C = 242.5f;
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
+
 void *fn_801308FC(void *arg0) {
     M2C_UNK fn_801A3E10(void *);
     
@@ -5804,7 +5824,7 @@ M2C_UNK fn_80174E00(void *,s32);
 M2C_UNK fn_80174E6C(void *,s32);
 M2C_UNK fn_8006063C(void *,void *);
 void *fn_80175AB8(void *,s32,void *,void *,void *,s32);
-extern const f32 lbl_80572C78;extern const f32 lbl_80572C7C;
+
 u8 query[0x90];
 s32 list[6];
 Vec4f_ED64 end,start,b,a,c,t1,t2,t3;
@@ -5812,12 +5832,12 @@ void *actor=M2C_FIELD(arg0,void**,0x2C);
 void *world,*hit,*base;
 s32 id, group, value;
 list[4]=0; list[0]=0;list[1]=0;list[2]=0;list[3]=0;
-fn_803A12B0(&t1,lbl_803C4928,lbl_80572C78);
+fn_803A12B0(&t1,lbl_803C4928,1000.0f);
 a=t1;
 fn_803A11D0(t2.v,(f32*)((u8*)actor+0x4D0),(s32)&a);
 b=t2;
 start.v[0]=b.v[0];start.v[1]=b.v[1];start.v[2]=b.v[2];start.v[3]=b.v[3];
-fn_803A12B0(&t3,lbl_803C4928,lbl_80572C7C);
+fn_803A12B0(&t3,lbl_803C4928,(-2000.0f));
 c=t3;
 M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x60),u32*,0xF4)&=~8;
 end.v[0]=c.v[0];end.v[1]=c.v[1];end.v[2]=c.v[2];end.v[3]=c.v[3];
@@ -5875,7 +5895,7 @@ extern "C" void fn_80131BC8(void *arg0){
  M2C_UNK fn_803ABC68(void*);M2C_UNK fn_801B3A84(s32,s32);M2C_UNK fn_801B4074(s32,s32,s32,s32);
  int fn_8019F208(s32,s32,s32);M2C_UNK fn_8019F2E8(s32,s32,s32);
  M2C_UNK fn_8039E28C(void*);M2C_UNK fn_8039E544(void*,void*);
- extern const f32 lbl_80572C80;
+ 
  f32 matrix[12];
  void *saved,*obj,*table,*entry,*result;
  u32 index;
@@ -5901,7 +5921,7 @@ extern "C" void fn_80131BC8(void *arg0){
  if(chosen>=0)fn_801B4074(M2C_FIELD(arg0,s32*,0x4C),22,chosen,1);
  M2C_FIELD(arg0,s32*,0x88)++;
  case 2:
- if(M2C_FIELD(arg0,f32*,0x64)<lbl_80572C80)return;
+ if(M2C_FIELD(arg0,f32*,0x64)<30.0f)return;
  M2C_FIELD(arg0,s32*,0x88)++;
  case 3:
  saved=M2C_FIELD(arg0,void**,0x4C);
@@ -7952,3 +7972,9 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma opt_common_subs reset
 extern f32 lbl_805724C0;
 
+/* data (moved from auto_data/rodata_803BEFD0.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const u8 lbl_803BF260[56] = "[SLG][Think] Start akagi.\0[SLG][Think] End akagi.";
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

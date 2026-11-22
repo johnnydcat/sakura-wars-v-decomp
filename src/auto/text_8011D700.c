@@ -4146,15 +4146,15 @@ void fn_8011D688(s32 arg0, s32 arg1);
 
 void fn_8011D690(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-extern u8 lbl_803FD888[];
+extern void *lbl_803FD888[];
 #pragma cplusplus off
 void * fn_8011D700(void *arg0);
 #pragma cplusplus reset
 void *fn_8011D700(void *arg0) {
     M2C_UNK fn_801A3E10();
     fn_801A3E10();
-    *(void **)((char *)arg0 + 0x10) = lbl_803FD888;
-    *(void **)((char *)arg0 + 0x34) = lbl_803FD888 + 0x38;
+    *(void **)((char *)arg0 + 0x10) = ((u8 *)lbl_803FD888);
+    *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_803FD888) + 0x38;
     return arg0;
 }
 
@@ -4248,10 +4248,10 @@ void * fn_8011D8B0(void *arg0);
 #pragma cplusplus reset
 void *fn_8011D8B0(void *arg0) {
     M2C_UNK fn_801929E8();
-    extern u8 lbl_803FD834[];
+    extern void *lbl_803FD834[];
     fn_801929E8();
-    *(void **)((char *)arg0 + 0x10) = lbl_803FD834;
-    *(void **)((char *)arg0 + 0x34) = lbl_803FD834 + 0x38;
+    *(void **)((char *)arg0 + 0x10) = ((u8 *)lbl_803FD834);
+    *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_803FD834) + 0x38;
     *(s32 *)((char *)arg0 + 0x48) = *(s32 *)((char *)arg0 + 0x48) | 2;
     return arg0;
 }
@@ -4331,15 +4331,15 @@ void fn_8011DA9C(void *arg0) {
     fn_80192A38();
 }
 
-extern u8 lbl_803FD7E0[];
+extern void *lbl_803FD7E0[];
 #pragma cplusplus off
 void * fn_8011DAAC(void *arg0);
 #pragma cplusplus reset
 void *fn_8011DAAC(void *arg0) {
     M2C_UNK fn_801978CC();
     fn_801978CC();
-    *(void **)((char *)arg0 + 0x10) = lbl_803FD7E0;
-    *(void **)((char *)arg0 + 0x34) = lbl_803FD7E0 + 0x38;
+    *(void **)((char *)arg0 + 0x10) = ((u8 *)lbl_803FD7E0);
+    *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_803FD7E0) + 0x38;
     return arg0;
 }
 
@@ -4359,15 +4359,15 @@ void fn_8011DAF0(void *arg0) {
     }
 }
 
-extern u8 lbl_803FD780[];
+extern void *lbl_803FD780[];
 #pragma cplusplus off
 void * fn_8011DB48(void *arg0);
 #pragma cplusplus reset
 void *fn_8011DB48(void *arg0) {
     M2C_UNK fn_8018C9F0();
     fn_8018C9F0();
-    *(void **)((char *)arg0 + 0x10) = lbl_803FD780;
-    *(void **)((char *)arg0 + 0x34) = lbl_803FD780 + 0x38;
+    *(void **)((char *)arg0 + 0x10) = ((u8 *)lbl_803FD780);
+    *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_803FD780) + 0x38;
     return arg0;
 }
 
@@ -4409,11 +4409,11 @@ void * fn_8011DCFC(void *arg0);
 void *fn_8011DCFC(void *arg0) {
     M2C_UNK fn_8018C9F0(void *);
     M2C_UNK fn_8037EEDC(s32, s32, s32);
-    extern u8 lbl_803FD720[];
+    extern void *lbl_803FD720[];
 
     fn_8018C9F0(arg0);
-    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803FD720;
-    M2C_FIELD(arg0, u8 **, 0x34) = lbl_803FD720 + 0x38;
+    M2C_FIELD(arg0, u8 **, 0x10) = ((u8 *)lbl_803FD720);
+    M2C_FIELD(arg0, u8 **, 0x34) = ((u8 *)lbl_803FD720) + 0x38;
     fn_8037EEDC((s32) arg0 + 0x88, 0, 0x14);
     return arg0;
 }
@@ -4831,12 +4831,12 @@ void *fn_8011EEE8(void *arg0) {
         {0, 0, 0.0f, -10.0f, 0.0f, 0, 0},
     };
     M2C_UNK fn_8018D934();
-    extern u8 lbl_803FD698[];
+    extern void *lbl_803FD698[];
     
 
     fn_8018D934();
-    M2C_FIELD(arg0, void **, 0x10) = lbl_803FD698;
-    M2C_FIELD(arg0, void **, 0x34) = lbl_803FD698 + 0x38;
+    M2C_FIELD(arg0, void **, 0x10) = ((u8 *)lbl_803FD698);
+    M2C_FIELD(arg0, void **, 0x34) = ((u8 *)lbl_803FD698) + 0x38;
     M2C_FIELD(arg0, s32 *, 0xA4) = 0;
     M2C_FIELD(arg0, s32 *, 0xA8) = 0;
     M2C_FIELD(arg0, s32 *, 0xAC) = 0;
@@ -7871,3 +7871,137 @@ extern u8 lbl_803F9958[];
 /* Two separate 1.7f words at the end of this file's .sdata2 pool, passed by value in a GPR. */
 extern const s32 lbl_8057297C = 0x3FD9999A;
 extern const s32 lbl_80572980 = 0x3FD9999A;
+
+/* data (moved from auto_data/data_803FD698.c) */
+#pragma cplusplus off
+extern void fn_8018DF0C();
+extern void fn_803ABC64();
+extern void fn_803ABC6C();
+extern void fn_8018E5D4();
+extern void fn_803ABC74();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+extern void fn_8019A3D0();
+extern void fn_8011EFA0();
+extern void fn_8011F484();
+extern void fn_8011DE20();
+M2C_UNK fn_803ABC68();
+extern void fn_8018D4E0();
+extern void fn_8018D50C();
+extern void fn_8011DD50();
+extern void fn_8018D578();
+extern void fn_80197B48();
+extern void fn_80198658();
+extern void fn_801BE340();
+extern void fn_80197A58();
+extern void fn_80192B84();
+extern void fn_80192A74();
+extern void fn_801A54E8();
+extern void fn_801A54EC();
+extern void fn_801A5624();
+extern void fn_801A57C0();
+extern void fn_801A57C4();
+extern void fn_801BC2B8();
+extern void fn_801BC388();
+extern void fn_801B2B30();
+extern void fn_801BF250();
+extern void fn_801BFB38();
+extern void fn_801C03C4();
+extern void fn_801B9138();
+extern void fn_801A789C();
+extern void fn_801A78F0();
+extern void fn_801A7A0C();
+extern void fn_801A7B10();
+extern void fn_801A7C78();
+extern void fn_801A8000();
+extern void fn_801A80F4();
+extern void fn_801A82DC();
+extern void fn_801A8368();
+extern void fn_801A8578();
+extern void fn_801A86D4();
+extern void fn_801A8AB8();
+extern void fn_801A8D50();
+extern void fn_801A8DE0();
+extern void fn_801A8EBC();
+extern void fn_801A7E28();
+extern void fn_801BE074();
+extern void fn_801BE0F0();
+extern void fn_801BFFF8();
+extern void fn_801C01AC();
+extern void fn_801C0258();
+extern void fn_801BD9DC();
+extern void fn_801BDD0C();
+#pragma explicit_zero_data on
+void *lbl_803FD698[34] = {
+    0, 0, &fn_8011F71C, &fn_8018DF0C,
+    &fn_803ABC64, &fn_8011F1A8, &fn_803ABC6C, &fn_8018E5D4,
+    &fn_803ABC74, &fn_8011F404, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_8011EF9C, 0, 0,
+    &fn_8011F7C4, &fn_8019A3D0, &fn_800F0240, &fn_8011EFA0,
+    &fn_800F02DC, &fn_80104224, &fn_80104220, &fn_8010421C,
+    &fn_80104218, &fn_80104214, &fn_80104210, &fn_8010420C,
+    &fn_80104208, &fn_80104204, &fn_8011F484, &fn_80104200,
+    &fn_8011F04C, 0
+};
+void *lbl_803FD720[24] = {
+    0, 0, &fn_8011F6AC, &fn_8011DE20,
+    &fn_803ABC64, &fn_803ABC68, &fn_803ABC6C, &fn_8018D4E0,
+    &fn_803ABC74, &fn_8018D50C, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_8011DD50, 0, 0,
+    &fn_8011F7B4, &fn_8019A3D0, &fn_8011F7BC, &fn_8018CD3C,
+    &fn_800F02DC, &fn_8011EEE4, &fn_8018D578, &fn_8011DEB4
+};
+void *lbl_803FD780[24] = {
+    0, 0, &fn_8011F63C, &fn_8018CEA4,
+    &fn_803ABC64, &fn_803ABC68, &fn_803ABC6C, &fn_8018D4E0,
+    &fn_803ABC74, &fn_8018D50C, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_8011DB8C, 0, 0,
+    &fn_8011F7A4, &fn_8019A3D0, &fn_8011F7AC, &fn_8018CD3C,
+    &fn_800F02DC, &fn_800F0D20, &fn_8018D578, &fn_8011DB90
+};
+void *lbl_803FD7E0[21] = {
+    0, 0, &fn_8011F5CC, &fn_80197B48,
+    &fn_803ABC64, &fn_8011DAF0, &fn_803ABC6C, &fn_80198658,
+    &fn_803ABC74, &fn_801BE340, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_80197A08, 0, 0,
+    &fn_8011F79C, &fn_8019A3D0, &fn_800F0240, &fn_80197A58,
+    &fn_800F02DC
+};
+void *lbl_803FD834[21] = {
+    0, 0, &fn_8011F55C, &fn_8011D96C,
+    &fn_803ABC64, &fn_803ABC68, &fn_803ABC6C, &fn_80192B84,
+    &fn_803ABC74, &fn_801BE340, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_8011DA9C, 0, 0,
+    &fn_8011F794, &fn_8019A3D0, &fn_800F0240, &fn_80192A74,
+    &fn_800F02DC
+};
+void *lbl_803FD888[58] = {
+    0, 0, &fn_8011F4E4, &fn_801A54E8,
+    &fn_801A54EC, &fn_8011D748, &fn_801A5624, &fn_8011D74C,
+    &fn_801A57C0, &fn_8011D750, &fn_801A57C4, &fn_803ABC80,
+    &fn_803ABC88, &fn_8011D744, 0, 0,
+    &fn_8011F78C, &fn_800F0478, &fn_800F0470, &fn_801BC2B8,
+    &fn_801BC388, &fn_801B2B30, &fn_800F0310, &fn_8011D754,
+    &fn_801BF250, &fn_801BFB38, &fn_800F02F4, &fn_801C03C4,
+    &fn_801B9138, &fn_801A789C, &fn_801A78F0, &fn_801A7A0C,
+    &fn_801A7B10, &fn_801A7C78, &fn_801A8000, &fn_801A80F4,
+    &fn_801A82DC, &fn_801A8368, &fn_801A8578, &fn_801A86D4,
+    &fn_801A8AB8, &fn_801A8D50, &fn_801A8DE0, &fn_801A8EBC,
+    &fn_801B7410, &fn_801A7E28, &fn_801BE074, &fn_801BE0F0,
+    &fn_800F0554, &fn_800F02EC, &fn_801BFFF8, &fn_801C01AC,
+    &fn_801C0258, &fn_801BD9DC, &fn_801BDD0C, &fn_800F02E4,
+    &fn_800F054C, 0
+};
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/rodata_803BD4A0.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const u8 lbl_803BD4A0[16] = {
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0x43, 0xA7, 0x80, 0, 0, 0, 0, 0
+};
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

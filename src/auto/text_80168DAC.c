@@ -5,7 +5,7 @@
 extern const char lbl_803C0CA8[];
 extern s32 lbl_8056FF6C;
 extern void *lbl_805709A0;
-extern const f32 lbl_805731D0, lbl_805731D4, lbl_805731D8, lbl_805731DC;
+extern const f32 lbl_805731D0; extern const f32 lbl_805731D4; extern const f32 lbl_805731D8; extern const f32 lbl_805731DC;
 extern const f32 lbl_80573204;
 typedef union ScriptWord16D1F8 { u64 v; struct { s32 hi, lo; } i; } ScriptWord16D1F8;
 typedef struct ScriptPair16D1F8 { s32 hi, lo; } ScriptPair16D1F8;
@@ -882,11 +882,11 @@ void *fn_80168EF4(void *arg0, s32 arg1) {
     M2C_UNK fn_801CD74C(void *, s32);
     M2C_UNK fn_8000D810(void *);
     void fn_8016904C();
-    extern M2C_UNK lbl_80403580[14];
+    extern void *lbl_80403580[];
 
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, void **, 0x10) = lbl_80403580;
-        fn_8016904C(arg0, lbl_80403580);
+        M2C_FIELD(arg0, void **, 0x10) = ((M2C_UNK *)lbl_80403580);
+        fn_8016904C(arg0, ((M2C_UNK *)lbl_80403580));
         fn_801CD74C(arg0, 0);
         if (arg1 > 0) {
             fn_8000D810(arg0);
@@ -2956,11 +2956,11 @@ return 0;
 void * fn_8016C240(void *arg0);
 #pragma cplusplus reset
 void *fn_8016C240(void *arg0) {
-    extern M2C_UNK lbl_80403590[14];
+    extern void *lbl_80403590[];
     void fn_801CD6E4(void *);
 
     fn_801CD6E4(arg0);
-    M2C_FIELD(arg0, void **, 0x10) = lbl_80403590;
+    M2C_FIELD(arg0, void **, 0x10) = ((M2C_UNK *)lbl_80403590);
     M2C_FIELD(arg0, s32 *, 0x0) = 0x4E454447;
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     M2C_FIELD(arg0, s32 *, 0x20) = 0;
@@ -3000,11 +3000,11 @@ void *fn_8016C2FC(void *arg0, s32 arg1) {
     M2C_UNK fn_801CD74C(void *, s32);
     M2C_UNK fn_8000D810(void *);
     void fn_8016C368();
-    extern M2C_UNK lbl_80403590[14];
+    extern void *lbl_80403590[];
 
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, void **, 0x10) = lbl_80403590;
-        fn_8016C368(arg0, lbl_80403590);
+        M2C_FIELD(arg0, void **, 0x10) = ((M2C_UNK *)lbl_80403590);
+        fn_8016C368(arg0, ((M2C_UNK *)lbl_80403590));
         fn_801CD74C(arg0, 0);
         if (arg1 > 0) {
             fn_8000D810(arg0);
@@ -4889,3 +4889,28 @@ void * fn_8016F164(void *arg0, s32 arg1, s32 arg2);
 #pragma global_optimizer reset
 #pragma global_optimizer reset
 #pragma global_optimizer reset
+
+/* data (moved from auto_data/data_804034CC.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+void *lbl_80403580[4] = {
+    0, 0, &fn_80168EF4, 0
+};
+void *lbl_80403590[4] = {
+    0, 0, &fn_8016C2FC, 0
+};
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
+
+/* data (moved from auto_data/sdata2_805731C8.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const f32 lbl_805731D0 = 182.04445f;
+const f32 lbl_805731D4 = 1.0f;
+const f32 lbl_805731D8 = 0.0f;
+const f32 lbl_805731DC = 0.5f;
+const f32 lbl_805731E0 = 182.04445f;
+const f32 lbl_805731E4 = 0.0f;
+const f32 lbl_805731E8 = 1.0f;
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

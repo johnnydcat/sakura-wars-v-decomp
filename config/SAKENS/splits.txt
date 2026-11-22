@@ -1591,30 +1591,23 @@ auto/text_80108880.c:
 
 auto/text_8010A540.c:
 	.text       start:0x8010A540 end:0x8010B43C
-	.data       start:0x803FB6C8 end:0x803FB6F0
-
-auto_data/data_803FB6F0.c:
-	.data       start:0x803FB6F0 end:0x803FB838
+	.data       start:0x803FB6C8 end:0x803FB838
 
 auto/text_8010B43C.c:
 	.text       start:0x8010B43C end:0x8010C708
 	.data       start:0x803FB838 end:0x803FBA68
 
-auto_data/data_803FBA68.c:
-	.data       start:0x803FBA68 end:0x803FBCE8
-
 auto/text_8010C708.c:
 	.text       start:0x8010C708 end:0x8010EEB8
+	.data       start:0x803FBA68 end:0x803FBCE8
 
 auto/text_8010EEB8.c:
 	.text       start:0x8010EEB8 end:0x8010F954
 	.data       start:0x803FBCE8 end:0x803FBEE8
 
-auto_data/data_803FBEE8.c:
-	.data       start:0x803FBEE8 end:0x803FC0A8
-
 auto/text_8010F954.c:
 	.text       start:0x8010F954 end:0x80111190
+	.data       start:0x803FBEE8 end:0x803FC0A8
 
 auto/text_80111190.c:
 	.text       start:0x80111190 end:0x80111B10
@@ -1664,23 +1657,17 @@ auto/text_8011B450.c:
 	.text       start:0x8011B450 end:0x8011D700
 	.data       start:0x803FD3F0 end:0x803FD698
 
-auto_data/data_803FD698.c:
-	.data       start:0x803FD698 end:0x803FD970
-
 auto/text_8011D700.c:
 	.text       start:0x8011D700 end:0x8011F83C
-	.rodata     start:0x803BD190 end:0x803BD4A0
+	.rodata     start:0x803BD190 end:0x803BD4B0
+	.data       start:0x803FD698 end:0x803FD970
 	.sdata2     start:0x80572940 end:0x80572984
-
-auto_data/sdata2_80572984.c:
-	.sdata2     start:0x80572984 end:0x80572990
-
-auto_data/rodata_803BD4A0.c:
-	.rodata     start:0x803BD4A0 end:0x803BD4E0
 
 auto/text_8011F83C.c:
 	.text       start:0x8011F83C end:0x8011FEEC
+	.rodata     start:0x803BD4B0 end:0x803BD4E0
 	.data       start:0x803FD970 end:0x803FDAB0
+	.sdata2     start:0x80572984 end:0x80572990
 
 auto_data/data_803FDAB0.c:
 	.data       start:0x803FDAB0 end:0x803FE3B8
@@ -1695,22 +1682,17 @@ auto/text_801228C0.c:
 
 auto/text_80122C74.c:
 	.text       start:0x80122C74 end:0x80125270
-	.rodata     start:0x803BDAA0 end:0x803BE198
+	.rodata     start:0x803BDAA0 end:0x803BE200
 	.sdata2     start:0x805729F8 end:0x80572A68
-
-auto_data/rodata_803BE198.c:
-	.rodata     start:0x803BE198 end:0x803BE200
 
 auto/text_80125270.c:
 	.text       start:0x80125270 end:0x80128778
 	.sdata2     start:0x80572A68 end:0x80572B00
 
-auto_data/sdata2_80572B00.c:
-	.sdata2     start:0x80572B00 end:0x80572B88
-
 auto/text_80128778.c:
 	.text       start:0x80128778 end:0x8012AB4C
 	.rodata     start:0x803BE200 end:0x803BE900
+	.sdata2     start:0x80572B00 end:0x80572B48
 
 auto_data/rodata_803BE900.c:
 	.rodata     start:0x803BE900 end:0x803BE940
@@ -1719,102 +1701,106 @@ auto/text_8012AB4C.c:
 	.text       start:0x8012AB4C end:0x8012B42C
 	.rodata     start:0x803BE940 end:0x803BEFD0
 	.data       start:0x803FE3B8 end:0x803FE5E8
-
-auto_data/rodata_803BEFD0.c:
-	.rodata     start:0x803BEFD0 end:0x803BF5C8
+	.sdata2     start:0x80572B48 end:0x80572B70
 
 auto/text_8012B42C.c:
 	.text       start:0x8012B42C end:0x8012B734
 	.data       start:0x803FE5E8 end:0x803FE6D0
+	.sdata2     start:0x80572B70 end:0x80572B78
 
 auto/text_8012B734.c:
 	.text       start:0x8012B734 end:0x8012BCAC
 	.data       start:0x803FE6D0 end:0x803FE7B8
+	.sdata2     start:0x80572B78 end:0x80572B80
 
 auto/text_8012BCAC.c:
 	.text       start:0x8012BCAC end:0x8012C060
 	.data       start:0x803FE7B8 end:0x803FE8A0
-
-auto_data/data_803FE8A0.c:
-	.data       start:0x803FE8A0 end:0x803FE988
+	.sdata2     start:0x80572B80 end:0x80572B88
 
 auto/text_8012C060.c:
 	.text       start:0x8012C060 end:0x8012C514
+	.data       start:0x803FE8A0 end:0x803FE988
 	.sdata2     start:0x80572B88 end:0x80572BA8
-
-auto_data/sdata2_80572BA8.c:
-	.sdata2     start:0x80572BA8 end:0x80572C70
 
 auto/text_8012C514.c:
 	.text       start:0x8012C514 end:0x8012D81C
 	.data       start:0x803FE988 end:0x803FEBD8
+	.sdata2     start:0x80572BA8 end:0x80572BC0
 
 auto/text_8012D81C.c:
 	.text       start:0x8012D81C end:0x8012DE60
 	.data       start:0x803FEBD8 end:0x803FEDD0
+	.sdata2     start:0x80572BC0 end:0x80572BC8
 
 auto/text_8012DE60.c:
 	.text       start:0x8012DE60 end:0x801300FC
-	.data       start:0x803FEDD0 end:0x803FEF00
-
-auto_data/data_803FEF00.c:
-	.data       start:0x803FEF00 end:0x803FF070
+	.rodata     start:0x803BEFD0 end:0x803BF260
+	.data       start:0x803FEDD0 end:0x803FF070
+	.sdata2     start:0x80572BC8 end:0x80572C08
 
 auto/text_801300FC.c:
 	.text       start:0x801300FC end:0x801308FC
 	.data       start:0x803FF070 end:0x803FF1B8
+	.sdata2     start:0x80572C08 end:0x80572C38
 
 auto/text_801308FC.c:
 	.text       start:0x801308FC end:0x80132168
+	.rodata     start:0x803BF260 end:0x803BF298
 	.data       start:0x803FF1B8 end:0x803FF3A0
-	.sdata2     start:0x80572C70 end:0x80572C78
-
-auto_data/sdata2_80572C78.c:
-	.sdata2     start:0x80572C78 end:0x80572CA8
+	.sdata2     start:0x80572C38 end:0x80572C88
 
 auto/text_80132168.c:
 	.text       start:0x80132168 end:0x80132A84
 	.data       start:0x803FF3A0 end:0x803FF548
+	.sdata2     start:0x80572C88 end:0x80572CA0
 
 auto/text_80132A84.c:
 	.text       start:0x80132A84 end:0x80133BF4
+	.rodata     start:0x803BF298 end:0x803BF2C0
 	.data       start:0x803FF548 end:0x803FF710
-	.sdata2     start:0x80572CA8 end:0x80572CB0
-
-auto_data/sdata2_80572CB0.c:
-	.sdata2     start:0x80572CB0 end:0x80572CD0
+	.sdata2     start:0x80572CA0 end:0x80572CB0
 
 auto/text_80133BF4.c:
 	.text       start:0x80133BF4 end:0x801341DC
+	.rodata     start:0x803BF2C0 end:0x803BF2D0
 	.data       start:0x803FF710 end:0x803FF848
+	.sdata2     start:0x80572CB0 end:0x80572CC0
 
 auto/text_801341DC.c:
 	.text       start:0x801341DC end:0x801353AC
+	.rodata     start:0x803BF2D0 end:0x803BF2E0
 	.data       start:0x803FF848 end:0x803FFA48
-	.sdata2     start:0x80572CD0 end:0x80572CD8
-
-auto_data/sdata2_80572CD8.c:
-	.sdata2     start:0x80572CD8 end:0x80572D98
+	.sdata2     start:0x80572CC0 end:0x80572CE8
 
 auto/text_801353AC.c:
 	.text       start:0x801353AC end:0x8013743C
+	.rodata     start:0x803BF2E0 end:0x803BF418
 	.data       start:0x803FFA48 end:0x803FFC88
+	.sdata2     start:0x80572CE8 end:0x80572D48
 
 auto/text_8013743C.c:
 	.text       start:0x8013743C end:0x80137D1C
 	.data       start:0x803FFC88 end:0x803FFDC0
+	.sdata2     start:0x80572D48 end:0x80572D50
 
 auto/text_80137D1C.c:
 	.text       start:0x80137D1C end:0x8013843C
+	.rodata     start:0x803BF418 end:0x803BF458
 	.data       start:0x803FFDC0 end:0x803FFF30
+	.sdata2     start:0x80572D50 end:0x80572D58
 
 auto/text_8013843C.c:
 	.text       start:0x8013843C end:0x8013953C
+	.rodata     start:0x803BF458 end:0x803BF508
 	.data       start:0x803FFF30 end:0x804000F0
+	.sdata2     start:0x80572D58 end:0x80572D78
 
 auto/text_8013953C.c:
 	.text       start:0x8013953C end:0x8013A74C
+	.rodata     start:0x803BF508 end:0x803BF548
 	.data       start:0x804000F0 end:0x80400330
+	.sdata2     start:0x80572D78 end:0x80572D98
 
 auto/text_8013A74C.c:
 	.text       start:0x8013A74C end:0x8013A974
@@ -1822,86 +1808,81 @@ auto/text_8013A74C.c:
 
 auto/text_8013A974.c:
 	.text       start:0x8013A974 end:0x8013B4D8
+	.rodata     start:0x803BF548 end:0x803BF5C8
 	.data       start:0x80400418 end:0x80400588
 	.sdata2     start:0x80572D98 end:0x80572DA0
-
-auto_data/sdata2_80572DA0.c:
-	.sdata2     start:0x80572DA0 end:0x80572E20
 
 auto/text_8013B4D8.c:
 	.text       start:0x8013B4D8 end:0x8013B974
 	.data       start:0x80400588 end:0x804006C0
-
-auto_data/data_804006C0.c:
-	.data       start:0x804006C0 end:0x80400830
+	.sdata2     start:0x80572DA0 end:0x80572DB8
 
 auto/text_8013B974.c:
 	.text       start:0x8013B974 end:0x8013CCF0
-	.rodata     start:0x803BF5C8 end:0x803BF608
-
-auto_data/rodata_803BF608.c:
-	.rodata     start:0x803BF608 end:0x803C01C8
+	.rodata     start:0x803BF5C8 end:0x803BF640
+	.data       start:0x804006C0 end:0x80400830
+	.sdata2     start:0x80572DB8 end:0x80572DF0
 
 auto/text_8013CCF0.c:
 	.text       start:0x8013CCF0 end:0x8013DA50
 	.data       start:0x80400830 end:0x80400918
+	.sdata2     start:0x80572DF0 end:0x80572E20
 
 auto/text_8013DA50.c:
 	.text       start:0x8013DA50 end:0x8013DED0
 	.data       start:0x80400918 end:0x80400A50
 	.sdata2     start:0x80572E20 end:0x80572E30
 
-auto_data/sdata2_80572E30.c:
-	.sdata2     start:0x80572E30 end:0x80572E38
-
 auto/text_8013DED0.c:
 	.text       start:0x8013DED0 end:0x8013E184
 	.data       start:0x80400A50 end:0x80400B88
+	.sdata2     start:0x80572E30 end:0x80572E38
 
 auto/text_8013E184.c:
 	.text       start:0x8013E184 end:0x8013E738
 	.data       start:0x80400B88 end:0x80400CE0
 
-auto_data/data_80400CE0.c:
-	.data       start:0x80400CE0 end:0x80400E50
-
 auto/text_8013E738.c:
 	.text       start:0x8013E738 end:0x8013FA10
+	.rodata     start:0x803BF640 end:0x803BF690
+	.data       start:0x80400CE0 end:0x80400E50
 	.sdata2     start:0x80572E38 end:0x80572EA0
-
-auto_data/sdata2_80572EA0.c:
-	.sdata2     start:0x80572EA0 end:0x80572EE0
 
 auto/text_8013FA10.c:
 	.text       start:0x8013FA10 end:0x801407F4
+	.rodata     start:0x803BF690 end:0x803BF6D0
 	.data       start:0x80400E50 end:0x80400FC0
+	.sdata2     start:0x80572EA0 end:0x80572EB0
 
 auto/text_801407F4.c:
 	.text       start:0x801407F4 end:0x80140A2C
 	.data       start:0x80400FC0 end:0x804010A8
 
-auto_data/data_804010A8.c:
-	.data       start:0x804010A8 end:0x80401190
-
 auto/text_80140A2C.c:
 	.text       start:0x80140A2C end:0x80141A98
+	.data       start:0x804010A8 end:0x80401190
 
 auto/text_80141A98.c:
 	.text       start:0x80141A98 end:0x80141EB0
+	.rodata     start:0x803BF6D0 end:0x803BF728
 	.data       start:0x80401190 end:0x804011A0
 
 auto/text_80141EB0.c:
 	.text       start:0x80141EB0 end:0x8014233C
+	.rodata     start:0x803BF728 end:0x803BF788
 	.data       start:0x804011A0 end:0x804011B0
-
-auto_data/data_804011B0.c:
-	.data       start:0x804011B0 end:0x80401228
 
 auto/text_8014233C.c:
 	.text       start:0x8014233C end:0x80144264
+	.rodata     start:0x803BF788 end:0x803BF800
+	.data       start:0x804011B0 end:0x80401200
+	.sdata2     start:0x80572EB0 end:0x80572ED0
 
 auto/text_80144264.c:
 	.text       start:0x80144264 end:0x80145C34
+	.rodata     start:0x803BF800 end:0x803BF8B0
+	.data       start:0x80401200 end:0x80401228
+	.sdata2     start:0x80572ED0 end:0x80572EE0
 
 auto/text_80145C34.c:
 	.text       start:0x80145C34 end:0x80146298
@@ -1909,11 +1890,9 @@ auto/text_80145C34.c:
 
 auto/text_80146298.c:
 	.text       start:0x80146298 end:0x801474CC
+	.rodata     start:0x803BF8B0 end:0x803BFB08
 	.data       start:0x80401238 end:0x804013B8
 	.sdata2     start:0x80572EE0 end:0x80572EE8
-
-auto_data/sdata2_80572EE8.c:
-	.sdata2     start:0x80572EE8 end:0x80572F68
 
 auto/text_801474CC.c:
 	.text       start:0x801474CC end:0x801475F8
@@ -1926,18 +1905,20 @@ auto/text_801475F8.c:
 auto/text_8014796C.c:
 	.text       start:0x8014796C end:0x80147DFC
 	.data       start:0x80401408 end:0x80401440
+	.sdata2     start:0x80572EE8 end:0x80572EF0
 
 auto/text_80147DFC.c:
 	.text       start:0x80147DFC end:0x801499A8
 	.ctors      start:0x803B3114 end:0x803B3118
+	.rodata     start:0x803BFB08 end:0x803BFC10
 	.data       start:0x80401440 end:0x80401940
+	.sdata2     start:0x80572EF0 end:0x80572F10
 
 auto/text_801499A8.c:
 	.text       start:0x801499A8 end:0x8014B318
+	.rodata     start:0x803BFC10 end:0x803BFD28
 	.data       start:0x80401940 end:0x80401BF0
-
-auto_data/data_80401BF0.c:
-	.data       start:0x80401BF0 end:0x80401C40
+	.sdata2     start:0x80572F10 end:0x80572F28
 
 auto/text_8014B318.c:
 	.text       start:0x8014B318 end:0x8014B3A8
@@ -1945,27 +1926,26 @@ auto/text_8014B318.c:
 
 auto/text_8014B3A8.c:
 	.text       start:0x8014B3A8 end:0x8014C320
+	.rodata     start:0x803BFD28 end:0x803BFDF0
+	.data       start:0x80401BF0 end:0x80401C40
+	.sdata2     start:0x80572F28 end:0x80572F30
 
 auto/text_8014C320.c:
 	.text       start:0x8014C320 end:0x8014EA08
-	.data       start:0x80401C40 end:0x80401CA0
-
-auto_data/data_80401CA0.c:
-	.data       start:0x80401CA0 end:0x80402248
+	.rodata     start:0x803BFDF0 end:0x803BFF80
+	.data       start:0x80401C40 end:0x80401D18
+	.sdata2     start:0x80572F30 end:0x80572F60
 
 auto/text_8014EA08.c:
 	.text       start:0x8014EA08 end:0x8014EDB0
+	.data       start:0x80401D18 end:0x80401D78
+	.sdata2     start:0x80572F60 end:0x80572F68
 
 auto/text_8014EDB0.c:
 	.text       start:0x8014EDB0 end:0x80153660
-	.data       start:0x80402248 end:0x80402300
+	.rodata     start:0x803BFF80 end:0x803C00D0
+	.data       start:0x80401D78 end:0x80402350
 	.sdata2     start:0x80572F68 end:0x80572F98
-
-auto_data/sdata2_80572F98.c:
-	.sdata2     start:0x80572F98 end:0x80573028
-
-auto_data/data_80402300.c:
-	.data       start:0x80402300 end:0x80402350
 
 auto/text_80153660.c:
 	.text       start:0x80153660 end:0x80153758
@@ -1973,17 +1953,20 @@ auto/text_80153660.c:
 
 auto/text_80153758.c:
 	.text       start:0x80153758 end:0x801550FC
-	.data       start:0x80402350 end:0x80402370
-
-auto_data/data_80402370.c:
-	.data       start:0x80402370 end:0x80402800
+	.rodata     start:0x803C00D0 end:0x803C01A8
+	.data       start:0x80402350 end:0x804023C0
+	.sdata2     start:0x80572F98 end:0x80572FF0
 
 auto/text_801550FC.c:
 	.text       start:0x801550FC end:0x801558B4
+	.data       start:0x804023C0 end:0x80402410
+	.sdata2     start:0x80572FF0 end:0x80573000
 
 auto/text_801558B4.c:
 	.text       start:0x801558B4 end:0x80156E50
-	.rodata     start:0x803C01C8 end:0x803C0250
+	.rodata     start:0x803C01A8 end:0x803C0250
+	.data       start:0x80402410 end:0x80402718
+	.sdata2     start:0x80573000 end:0x80573028
 
 auto_data/rodata_803C0250.c:
 	.rodata     start:0x803C0250 end:0x803C2A90
@@ -1995,32 +1978,26 @@ auto/text_80156E50.c:
 auto/text_80156ED0.c:
 	.text       start:0x80156ED0 end:0x80157C6C
 	.ctors      start:0x803B3124 end:0x803B3128
-	.data       start:0x80402800 end:0x80402B70
+	.data       start:0x80402718 end:0x80402B70
 	.sdata2     start:0x80573028 end:0x80573048
-
-auto_data/sdata2_80573048.c:
-	.sdata2     start:0x80573048 end:0x80573088
 
 auto/text_80157C6C.c:
 	.text       start:0x80157C6C end:0x8015B674
-	.sdata2     start:0x80573088 end:0x80573090
-
-auto_data/sdata2_80573090.c:
-	.sdata2     start:0x80573090 end:0x805730C8
+	.sdata2     start:0x80573048 end:0x805730A0
 
 auto/text_8015B674.c:
 	.text       start:0x8015B674 end:0x8015C634
 	.data       start:0x80402B70 end:0x80402D54
-
-auto_data/data_80402D54.c:
-	.data       start:0x80402D54 end:0x80402F08
+	.sdata2     start:0x805730A0 end:0x805730C8
 
 auto/text_8015C634.c:
 	.text       start:0x8015C634 end:0x8015D690
+	.data       start:0x80402D54 end:0x80402D70
 	.sdata2     start:0x805730C8 end:0x805730D8
 
 auto/text_8015D690.c:
 	.text       start:0x8015D690 end:0x8015EF98
+	.data       start:0x80402D70 end:0x80402F08
 	.sdata2     start:0x805730D8 end:0x80573108
 
 auto/text_8015EF98.c:
@@ -2030,67 +2007,62 @@ auto/text_8015EF98.c:
 auto/text_8015EFD8.c:
 	.text       start:0x8015EFD8 end:0x80161938
 	.ctors      start:0x803B312C end:0x803B3130
-	.data       start:0x80402F08 end:0x80403330
+	.data       start:0x80402F08 end:0x80403380
 	.sdata2     start:0x80573108 end:0x80573120
-
-auto_data/sdata2_80573120.c:
-	.sdata2     start:0x80573120 end:0x80573158
-
-auto_data/data_80403330.c:
-	.data       start:0x80403330 end:0x80403490
 
 auto/text_80161938.c:
 	.text       start:0x80161938 end:0x80163DF0
+	.data       start:0x80403380 end:0x804033D0
+	.sdata2     start:0x80573120 end:0x80573150
 
 auto/text_80163DF0.c:
 	.text       start:0x80163DF0 end:0x801645E4
+	.data       start:0x804033D0 end:0x80403420
+	.sdata2     start:0x80573150 end:0x80573158
 
 auto/text_801645E4.c:
 	.text       start:0x801645E4 end:0x80165764
+	.data       start:0x80403420 end:0x80403440
 	.sdata2     start:0x80573158 end:0x80573178
-
-auto_data/sdata2_80573178.c:
-	.sdata2     start:0x80573178 end:0x80573190
 
 auto/text_80165764.c:
 	.text       start:0x80165764 end:0x8016678C
+	.data       start:0x80403440 end:0x80403490
+	.sdata2     start:0x80573178 end:0x80573190
 
 auto/text_8016678C.c:
 	.text       start:0x8016678C end:0x801682DC
-	.data       start:0x80403490 end:0x804034CC
+	.data       start:0x80403490 end:0x80403520
 	.sdata2     start:0x80573190 end:0x805731C8
-
-auto_data/sdata2_805731C8.c:
-	.sdata2     start:0x805731C8 end:0x80573200
-
-auto_data/data_804034CC.c:
-	.data       start:0x804034CC end:0x80403600
 
 auto/text_801682DC.c:
 	.text       start:0x801682DC end:0x80168DAC
+	.data       start:0x80403520 end:0x80403580
+	.sdata2     start:0x805731C8 end:0x805731D0
 
 auto/text_80168DAC.c:
 	.text       start:0x80168DAC end:0x8016F164
+	.data       start:0x80403580 end:0x804035A0
+	.sdata2     start:0x805731D0 end:0x805731F0
 
 auto/text_8016F164.c:
 	.text       start:0x8016F164 end:0x8016FDC8
+	.sdata2     start:0x805731F0 end:0x80573200
 
 auto/text_8016FDC8.c:
 	.text       start:0x8016FDC8 end:0x801732D0
+	.data       start:0x804035A0 end:0x80403600
 	.sdata2     start:0x80573200 end:0x80573258
-
-auto_data/sdata2_80573258.c:
-	.sdata2     start:0x80573258 end:0x80573290
 
 auto/text_801732D0.c:
 	.text       start:0x801732D0 end:0x801746AC
 	.data       start:0x80403600 end:0x804037E8
-
-auto_data/data_804037E8.c:
-	.data       start:0x804037E8 end:0x80403838
+	.sdata2     start:0x80573258 end:0x80573278
 
 auto/text_801746AC.c:
 	.text       start:0x801746AC end:0x80174E00
+	.data       start:0x804037E8 end:0x80403838
+	.sdata2     start:0x80573278 end:0x80573288
 
 auto/text_80174E00.c:
 	.text       start:0x80174E00 end:0x80175DA4
@@ -2098,6 +2070,7 @@ auto/text_80174E00.c:
 
 auto/text_80175DA4.c:
 	.text       start:0x80175DA4 end:0x80179104
+	.sdata2     start:0x80573288 end:0x80573290
 
 auto/text_80179104.c:
 	.text       start:0x80179104 end:0x80179570
@@ -2113,15 +2086,9 @@ auto/text_80179580.c:
 	.data       start:0x80403E70 end:0x80403FD8
 	.sdata2     start:0x80573290 end:0x805732A8
 
-auto_data/sdata2_805732A8.c:
-	.sdata2     start:0x805732A8 end:0x805732B0
-
 auto/text_8017A33C.c:
 	.text       start:0x8017A33C end:0x8017BE40
-	.sdata2     start:0x805732B0 end:0x805732C0
-
-auto_data/sdata2_805732C0.c:
-	.sdata2     start:0x805732C0 end:0x805732D0
+	.sdata2     start:0x805732A8 end:0x805732C8
 
 auto/text_8017BE40.c:
 	.text       start:0x8017BE40 end:0x8017C100
@@ -2130,10 +2097,7 @@ auto/text_8017BE40.c:
 
 auto/text_8017C100.c:
 	.text       start:0x8017C100 end:0x8017EA44
-	.sdata2     start:0x805732D0 end:0x805732D8
-
-auto_data/sdata2_805732D8.c:
-	.sdata2     start:0x805732D8 end:0x805732E8
+	.sdata2     start:0x805732C8 end:0x805732E0
 
 auto/text_8017EA44.c:
 	.text       start:0x8017EA44 end:0x8017EEB0
@@ -2142,10 +2106,7 @@ auto/text_8017EA44.c:
 
 auto/text_8017EEB0.c:
 	.text       start:0x8017EEB0 end:0x80183204
-	.sdata2     start:0x805732E8 end:0x805732F0
-
-auto_data/sdata2_805732F0.c:
-	.sdata2     start:0x805732F0 end:0x80573340
+	.sdata2     start:0x805732E0 end:0x805732F0
 
 auto/text_80183204.c:
 	.text       start:0x80183204 end:0x801836DC
@@ -2154,82 +2115,75 @@ auto/text_80183204.c:
 
 auto/text_801836DC.c:
 	.text       start:0x801836DC end:0x8018507C
-	.data       start:0x80404F28 end:0x80405078
-
-auto_data/data_80405078.c:
-	.data       start:0x80405078 end:0x80405138
+	.data       start:0x80404F28 end:0x804050C8
+	.sdata2     start:0x805732F0 end:0x805732F8
 
 auto/text_8018507C.c:
 	.text       start:0x8018507C end:0x80187714
+	.data       start:0x804050C8 end:0x80405118
+	.sdata2     start:0x805732F8 end:0x80573310
 
 auto/text_80187714.c:
 	.text       start:0x80187714 end:0x80187CF0
+	.data       start:0x80405118 end:0x80405138
 
 auto/text_80187CF0.c:
 	.text       start:0x80187CF0 end:0x80188938
-	.data       start:0x80405138 end:0x8040530C
-
-auto_data/data_8040530C.c:
-	.data       start:0x8040530C end:0x804053B8
+	.data       start:0x80405138 end:0x80405360
+	.sdata2     start:0x80573310 end:0x80573320
 
 auto/text_80188938.c:
 	.text       start:0x80188938 end:0x80189FE0
+	.data       start:0x80405360 end:0x804053B8
+	.sdata2     start:0x80573320 end:0x80573340
 
 auto/text_80189FE0.c:
 	.text       start:0x80189FE0 end:0x8018C8FC
-	.data       start:0x804053B8 end:0x804053F0
+	.data       start:0x804053B8 end:0x80405448
 	.sdata2     start:0x80573340 end:0x805733A0
-
-auto_data/sdata2_805733A0.c:
-	.sdata2     start:0x805733A0 end:0x805733A8
-
-auto_data/data_804053F0.c:
-	.data       start:0x804053F0 end:0x80405500
 
 auto/text_8018C8FC.c:
 	.text       start:0x8018C8FC end:0x8018C9F0
+	.data       start:0x80405448 end:0x804054A0
+	.sdata2     start:0x805733A0 end:0x805733A8
 
 auto/text_8018C9F0.c:
 	.text       start:0x8018C9F0 end:0x8018D934
+	.data       start:0x804054A0 end:0x80405500
 	.sdata2     start:0x805733A8 end:0x805733B8
 
 auto/text_8018D934.c:
 	.text       start:0x8018D934 end:0x8018F848
-	.data       start:0x80405500 end:0x80405540
+	.data       start:0x80405500 end:0x804055C8
 	.sdata2     start:0x805733B8 end:0x805733D8
-
-auto_data/data_80405540.c:
-	.data       start:0x80405540 end:0x804055C8
 
 auto/text_8018F848.c:
 	.text       start:0x8018F848 end:0x801913E0
-	.data       start:0x804055C8 end:0x804055EC
+	.data       start:0x804055C8 end:0x80405648
 	.sdata2     start:0x805733D8 end:0x80573408
-
-auto_data/sdata2_80573408.c:
-	.sdata2     start:0x80573408 end:0x80573420
-
-auto_data/data_804055EC.c:
-	.data       start:0x804055EC end:0x804056A0
 
 auto/text_801913E0.c:
 	.text       start:0x801913E0 end:0x80191708
+	.data       start:0x80405648 end:0x804056A0
 
 auto/text_80191708.c:
 	.text       start:0x80191708 end:0x80192420
-	.data       start:0x804056A0 end:0x804056D0
-
-auto_data/data_804056D0.c:
-	.data       start:0x804056D0 end:0x80405830
+	.data       start:0x804056A0 end:0x80405728
+	.sdata2     start:0x80573408 end:0x80573410
 
 auto/text_80192420.c:
 	.text       start:0x80192420 end:0x8019291C
+	.data       start:0x80405728 end:0x80405780
+	.sdata2     start:0x80573410 end:0x80573418
 
 auto/text_8019291C.c:
 	.text       start:0x8019291C end:0x801929E8
+	.data       start:0x80405780 end:0x804057D8
 
 auto/text_801929E8.c:
 	.text       start:0x801929E8 end:0x80192BB8
+	.data       start:0x804057D8 end:0x80405830
+	.sdata2     start:0x80573418 end:0x80573420
 
 auto/text_80192BB8.c:
 	.text       start:0x80192BB8 end:0x80193AF0

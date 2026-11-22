@@ -5357,7 +5357,7 @@ M2C_UNK fn_801A1818(s32,s32,s32,s32,f32);
 M2C_UNK fn_801C319C(s32);
 extern s32 lbl_8056FF88;
 extern void *lbl_8056FF68;
-extern f32 lbl_80572CA0;
+
 void *arg0=self;
 s32 count;
 void **list;
@@ -5420,7 +5420,7 @@ effect=fn_801B3700(arg0,resource,20001,0);
 if(effect){
 fn_801B3040(effect,M2C_FIELD(arg0,s32*,0x90),-1);
 fn_801B4074((s32)arg0,20001,50,1);
-fn_801A1880(81);fn_801A1880(82);fn_801A1818(78,0,1,-1,lbl_80572CA0);
+fn_801A1880(81);fn_801A1880(82);fn_801A1818(78,0,1,-1,0.0f);
 for(i=0,list=arg0,count=2;i<4;i++,list++){
 if(list[0x4D8/4]){
 M2C_FIELD(list[0x4D8/4],u32*,0x54)&=~0x2000;
@@ -5435,7 +5435,7 @@ M2C_FIELD(list[0x4D8/4],s32*,0x48)=count;
 fn_8016F954(M2C_FIELD(M2C_FIELD(arg0,void**,0x4D4),s32*,0x90));fn_8016FB80(2);
 M2C_FIELD(arg0,s32*,0x4E8)=0; M2C_FIELD(arg0,s32*,0x4CC)=6;
 case 6:
-if(++M2C_FIELD(arg0,s32*,0x4E8)==78)fn_801A1818(31,0,1,-1,lbl_80572CA0);
+if(++M2C_FIELD(arg0,s32*,0x4E8)==78)fn_801A1818(31,0,1,-1,0.0f);
 if(M2C_FIELD(arg0,s32*,0x4E8)<=120)break;
 fn_801B4100((s32)arg0,20001,-1);
 M2C_FIELD(M2C_FIELD(arg0,void**,0x4D4),u32*,0xB0)&=~4;
@@ -5462,7 +5462,7 @@ else resource=0;
 effect=fn_801B3700(arg0,resource,20001,0);
 if(!effect)break;
 fn_801B3040(effect,M2C_FIELD(arg0,s32*,0x90),-1);
-fn_801A1880(81);fn_801A1880(82);fn_801A1818(78,0,1,-1,lbl_80572CA0);
+fn_801A1880(81);fn_801A1880(82);fn_801A1818(78,0,1,-1,0.0f);
 M2C_FIELD(arg0,s32*,0x4E8)=0;M2C_FIELD(arg0,s32*,0x4CC)=9;
 case 9:
 if(++M2C_FIELD(arg0,s32*,0x4E8)>60){
@@ -5739,7 +5739,7 @@ void fn_80133688(void *arg0) {
     void *fn_801B3700(void *, s32, s32, s32);
     M2C_UNK fn_801B4074(s32, s32, s32, s32);
     M2C_UNK fn_801B4100(s32, s32, s32);
-    extern f32 lbl_80572CA0;
+    
     void *temp_r5;
     void *var_r3;
     void *p;
@@ -5775,14 +5775,14 @@ void fn_80133688(void *arg0) {
                 fn_801B4074((s32) arg0, 0x4E20, 0x1E, 1);
                 fn_801A1880(0x52);
                 if (fn_801A18C8(0x51) == 0) {
-                    fn_801A1818(0x51, 1, 1, -1, lbl_80572CA0);
+                    fn_801A1818(0x51, 1, 1, -1, 0.0f);
                 }
                 break;
             case 1:
                 fn_801B4074((s32) arg0, 0x4E20, 0x28, 1);
                 fn_801A1880(0x51);
                 if (fn_801A18C8(0x52) == 0) {
-                    fn_801A1818(0x52, 1, 1, -1, lbl_80572CA0);
+                    fn_801A1818(0x52, 1, 1, -1, 0.0f);
                 }
                 break;
             default:
@@ -5802,18 +5802,18 @@ void fn_8013381C(void *arg0) {
  M2C_UNK fn_801A1818(s32,s32,s32,s32,f32);
  M2C_UNK fn_801A1880(s32);
  s32 fn_801A18C8(s32);
- extern f32 lbl_80572CA0;
+ 
  extern void *lbl_8056FF68;
  if(M2C_FIELD(arg0,s32 *,0x4F4)==0) {
  if(ActorVt_IsActive(arg0)!=0) {
  switch(M2C_FIELD(arg0,s32 *,0x4CC)) {
  case 2:case 3:case 0:
  fn_801A1880(0x52);
- if(fn_801A18C8(0x51)==0) fn_801A1818(0x51,1,1,-1,lbl_80572CA0);
+ if(fn_801A18C8(0x51)==0) fn_801A1818(0x51,1,1,-1,0.0f);
  break;
  case 1:case 4:
  fn_801A1880(0x51);
- if(fn_801A18C8(0x52)==0) fn_801A1818(0x52,1,1,-1,lbl_80572CA0);
+ if(fn_801A18C8(0x52)==0) fn_801A1818(0x52,1,1,-1,0.0f);
  break;
  default:fn_801A1880(0x51);fn_801A1880(0x52);break;
  }
@@ -7722,3 +7722,9 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma opt_common_subs reset
 extern f32 lbl_805724C0;
 
+/* data (moved from auto_data/rodata_803BEFD0.c) */
+#pragma cplusplus off
+#pragma explicit_zero_data on
+const char lbl_803BF298[33] = "[MAP] Could Not Find Target Star";
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

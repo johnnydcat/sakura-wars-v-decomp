@@ -2915,15 +2915,15 @@ void fn_8010A4C8(s32 arg0, s32 arg1);
 
 void fn_8010A4D0(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-extern u8 lbl_803FB750[];
+extern void *lbl_803FB750[];
 #pragma cplusplus off
 void * fn_8010A540(void *arg0);
 #pragma cplusplus reset
 void *fn_8010A540(void *arg0) {
     M2C_UNK fn_801A3E10();
     fn_801A3E10();
-    *(void **)((char *)arg0 + 0x10) = lbl_803FB750;
-    *(void **)((char *)arg0 + 0x34) = lbl_803FB750 + 0x38;
+    *(void **)((char *)arg0 + 0x10) = ((u8 *)lbl_803FB750);
+    *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_803FB750) + 0x38;
     return arg0;
 }
 
@@ -3043,11 +3043,11 @@ void * fn_8010A87C(void *arg0);
 #pragma cplusplus reset
 void *fn_8010A87C(void *arg0) {
     M2C_UNK fn_8018C9F0(void *);
-    extern u8 lbl_803FB6F0[];
+    extern void *lbl_803FB6F0[];
 
     fn_8018C9F0(arg0);
-    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803FB6F0;
-    M2C_FIELD(arg0, u8 **, 0x34) = lbl_803FB6F0 + 0x38;
+    M2C_FIELD(arg0, u8 **, 0x10) = ((u8 *)lbl_803FB6F0);
+    M2C_FIELD(arg0, u8 **, 0x34) = ((u8 *)lbl_803FB6F0) + 0x38;
     M2C_FIELD(arg0, s32 *, 0x88) = 0;
     M2C_FIELD(arg0, s32 *, 0x8C) = 0;
     M2C_FIELD(arg0, s32 *, 0x90) = 1;
@@ -7268,3 +7268,82 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma opt_common_subs reset
 extern u8 lbl_803F9958[];
 extern f32 lbl_805724C0;
+
+/* data (moved from auto_data/data_803FB6F0.c) */
+#pragma cplusplus off
+extern void fn_803ABC64();
+extern void fn_803ABC6C();
+extern void fn_8018D4E0();
+extern void fn_803ABC74();
+extern void fn_8018D50C();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+extern void fn_8010A8F8();
+M2C_UNK fn_8019A3D0(void *, s32);
+extern void fn_8010AF74();
+void fn_8010A9B8(void *, s32);
+extern void fn_801A54E8();
+extern void fn_801A54EC();
+extern void fn_801A5624();
+extern void fn_801A5778();
+extern void fn_801A57C0();
+extern void fn_803ABC78();
+extern void fn_801A57C4();
+extern void fn_801BC2B8();
+extern void fn_801B2B30();
+extern void fn_801BF250();
+extern void fn_801BFB38();
+extern void fn_801C03C4();
+extern void fn_801B9138();
+extern void fn_801A789C();
+extern void fn_801A78F0();
+extern void fn_801A7A0C();
+extern void fn_801A7B10();
+extern void fn_801A7C78();
+extern void fn_801A8000();
+extern void fn_801A80F4();
+extern void fn_801A82DC();
+extern void fn_801A8368();
+extern void fn_801A8578();
+extern void fn_801A86D4();
+extern void fn_801A8AB8();
+extern void fn_801A8D50();
+extern void fn_801A8DE0();
+extern void fn_801A8EBC();
+extern void fn_801A7E28();
+extern void fn_801BE074();
+extern void fn_801BE0F0();
+extern void fn_801BFFF8();
+extern void fn_801C01AC();
+extern void fn_801C0258();
+extern void fn_801BD9DC();
+extern void fn_801BDD0C();
+#pragma explicit_zero_data on
+void *lbl_803FB6F0[24] = {
+    0, 0, &fn_8010B33C, &fn_8018CEA4,
+    &fn_803ABC64, &fn_803ABC68, &fn_803ABC6C, &fn_8018D4E0,
+    &fn_803ABC74, &fn_8018D50C, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_8010A8F8, 0, 0,
+    &fn_8010B3BC, &fn_8019A3D0, &fn_8010B3C4, &fn_8018CD3C,
+    &fn_800F02DC, &fn_800F0D20, &fn_8010AF74, &fn_8010A9B8
+};
+void *lbl_803FB750[58] = {
+    0, 0, &fn_8010B2C4, &fn_801A54E8,
+    &fn_801A54EC, &fn_803ABC68, &fn_801A5624, &fn_801A5778,
+    &fn_801A57C0, &fn_803ABC78, &fn_801A57C4, &fn_803ABC80,
+    &fn_803ABC88, &fn_8010A584, 0, 0,
+    &fn_8010B3AC, &fn_8010B3B4, &fn_800F0470, &fn_801BC2B8,
+    &fn_8010A780, &fn_801B2B30, &fn_800F0310, &fn_8010A5C0,
+    &fn_801BF250, &fn_801BFB38, &fn_800F02F4, &fn_801C03C4,
+    &fn_801B9138, &fn_801A789C, &fn_801A78F0, &fn_801A7A0C,
+    &fn_801A7B10, &fn_801A7C78, &fn_801A8000, &fn_801A80F4,
+    &fn_801A82DC, &fn_801A8368, &fn_801A8578, &fn_801A86D4,
+    &fn_801A8AB8, &fn_801A8D50, &fn_801A8DE0, &fn_801A8EBC,
+    &fn_801B7410, &fn_801A7E28, &fn_801BE074, &fn_801BE0F0,
+    &fn_800F0554, &fn_800F02EC, &fn_801BFFF8, &fn_801C01AC,
+    &fn_801C0258, &fn_801BD9DC, &fn_801BDD0C, &fn_800F02E4,
+    &fn_800F054C, 0
+};
+#pragma explicit_zero_data reset
+#pragma cplusplus reset
