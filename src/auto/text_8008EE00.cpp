@@ -1,5 +1,8 @@
 /* Functions from 0x8008EE00 to 0x8008F6C4, found by decomp-toolkit. */
 #include "common.h"
+#include "cpp/Obj803DFE00.hpp"
+
+extern "C" {
 extern char lbl_803EA5F0[];
 extern char lbl_803EA600[];
 extern char lbl_803EA614[];
@@ -45,28 +48,9 @@ extern void *lbl_803EA928[];
     s32 f58;
 typedef struct Obj803EA928 { Obj803EA928_MEMBERS } Obj803EA928;
 
-#pragma cplusplus on
-struct ObjBase {
-    u8 pad[0x10];
-};
-struct Obj : ObjBase {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual void slot4();
-    virtual void slot5();
-    virtual void slot6();
-    virtual void slot7();
-    virtual void slot8();
-    virtual void slot9();
-    virtual void slot10();
-    virtual void destroy();
-};
-extern "C" void *fn_8008F27C(Obj803EA8E8 *arg0, s32 arg1);
-extern "C" M2C_UNK fn_80017884(void *);
-extern "C" M2C_UNK fn_80093D04(void *, s32);
-#pragma cplusplus reset
+void *fn_8008F27C(Obj803EA8E8 *arg0, s32 arg1);
+M2C_UNK fn_80017884(void *);
+M2C_UNK fn_80093D04(void *, s32);
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_8008EE00(s32 *arg0,u32 arg1,...) {
@@ -198,20 +182,19 @@ void *fn_8008F1B4(Obj803EA8E8 *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma cplusplus on
 void *fn_8008F27C(Obj803EA8E8 *arg0, s32 arg1) {
 
     extern s32 lbl_8056FE08;
-    Obj *child;
+    Obj803DFE00V *child;
 
     if (arg0 != NULL) {
         arg0->f10 = lbl_803EA8E8;
         if ((void *) lbl_8056FE08 == arg0) {
             lbl_8056FE08 = 0;
         }
-        child = ((Obj *)arg0->fC4);
+        child = ((Obj803DFE00V *)arg0->fC4);
         if (child != NULL) {
-            child->destroy();
+            child->m800074F8();
             arg0->fC4 = NULL;
         }
         fn_80093D04(arg0, 0);
@@ -221,7 +204,6 @@ void *fn_8008F27C(Obj803EA8E8 *arg0, s32 arg1) {
     }
     return arg0;
 }
-#pragma cplusplus reset
 
 void fn_8008F31C(void *arg0) {
 M2C_UNK fn_8001788C(void *, char *, ...);
@@ -250,7 +232,7 @@ void fn_8008F3B4(void *arg0) {
         u32 a[6];
         u32 b[6];
         void *child;
-    } *p = arg0;
+    } *p = (S *)arg0;
     u32 oldA[6];
     u32 oldB[6];
     long zero;
@@ -354,9 +336,7 @@ s32 fn_8008F638(void) {
 
 void fn_8008F680(void) {
     typedef struct {
-        s32 unk0;
-        s32 unk4;
-        s32 unk8;
+        s32 w[3]; /* a word array: C++ would copy three members one by one (different code) */
     } S3;
 
     extern S3 lbl_803C9750;
@@ -462,3 +442,5 @@ __declspec(section ".sdata") const char *lbl_8056F3BC = (const char *)&lbl_803EA
 char lbl_8056F3C0[8] = "\0\0\0\0\0\0\0";
 unsigned char lbl_8056F3C8[6] = "setup";
 unsigned char lbl_8056F3D0[8] = "\0\0\0\0\0\0\0";
+
+} /* extern "C" */

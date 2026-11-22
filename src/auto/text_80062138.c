@@ -21,44 +21,9 @@ extern s32 lbl_8056FDA0;
 
 typedef struct Vec4_8003EB0C { f32 x, y, z, w; } Vec4_8003EB0C;
 
-#pragma cplusplus on
-
-
-extern "C" u8 lbl_803E7960[];
-
-struct PmfObj {
-    u8 pad[0x40];
-    s32 id;
-};
-typedef void (PmfObj::*PmfFn)(void *);
-typedef s32 (PmfObj::*PmfFn3)(void *, s32, s32);
-
-extern "C" s32 lbl_8056FDA0;
-struct PmfObj_8006063C;
-typedef void (PmfObj_8006063C::*PmfFn_8006063C)(void *);
-extern "C" const PmfFn_8006063C lbl_803B7BB8[];
-
-#pragma cplusplus reset
-
 typedef struct { f32 x, y, z, w; } Vec4_80048EF0;
 
 f32 fn_803787CC();
-
-#pragma cplusplus on
-
-extern "C" u8 lbl_803DFB20[];
-extern "C" void *lbl_8056FC78;
-
-extern "C" s32 lbl_8056FCA8;
-
-extern "C" s32 lbl_8056FD14;
-extern "C" s32 lbl_8056FD10;
-extern "C" char lbl_803B72F0[];
-
-extern "C" u8 lbl_803DFDC8[];
-extern "C" void *lbl_8056FD50;
-
-#pragma cplusplus off
 
 void * fn_80061750(void *arg0, void *arg1);
 

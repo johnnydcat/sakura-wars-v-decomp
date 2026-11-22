@@ -59,22 +59,6 @@ typedef struct {
     void *unk4;
 } ArchiveReader;
 
-#pragma cplusplus on
-struct VJob {
-    virtual void slot0();
-    virtual void run();
-    virtual void slot2();
-    virtual void slot3();
-    u8 pad4[8];
-    u8 unkC;
-};
-extern "C" {
-VJob *fn_802AC0F0(void *);
-M2C_UNK OSWakeupThread(void *);
-M2C_UNK fn_802AC360(void *);
-}
-#pragma cplusplus reset
-
 static inline s32 IsValidArchiveHeader(ArchiveHeader *header) {
     if (header->signature != 0x52574152) {
         return 0;

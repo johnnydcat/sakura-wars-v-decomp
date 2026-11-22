@@ -3,6 +3,8 @@
 #include "cls/Obj803DF4E0.h"
 #include "cls/Obj80439290.h"
 #include "cls/Obj80438A40.h"
+
+extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* S8036C6AC: first parameter of fn_8036C6AC */
 #define S8036C6AC_MEMBERS \
@@ -55,12 +57,6 @@ extern s32 lbl_80570A68;
 extern s32 lbl_8056FAC0;
 extern void *lbl_80570A60;
 
-#pragma cplusplus on
-extern class StreamTarget;;
-typedef s32 (StreamTarget::*StreamMethod)();
-class StreamTarget { public: u8 pad[0x3C]; StreamMethod method; };
-#pragma cplusplus reset
-
 ;
 ;
 ;
@@ -78,7 +74,6 @@ typedef struct ListObj {
     u8 pad20[0xC];
     s32 unk2C;
 } ListObj;
-
 
 typedef struct ChainOwner {
     u8 pad0[0x1C];
@@ -112,11 +107,10 @@ typedef struct ListOwner {
     ListNode *done;
 } ListOwner;
 
-#pragma cplusplus on
 struct ObjBase { u8 pad[0x10]; };
 struct DelObj10 : ObjBase { virtual ~DelObj10(); };
 
-extern "C" M2C_UNK fn_8036A57C(s32, s32);
+M2C_UNK fn_8036A57C(s32, s32);
 struct TimedNode : DelObj10 {
     TimedNode *prev;
     TimedNode *next;
@@ -129,19 +123,9 @@ struct TimedList {
     s64 count;
 };
 
-extern "C" void fn_8037D0E8(s32, s32);
-extern "C" void *fn_8000D760(s32);
+void *fn_8000D760(s32);
 
-extern "C" M2C_UNK fn_8000D810(void *);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-struct V2Base68 { virtual void a0(); virtual void a1(); virtual void a2(); u32 p0, p1, p2; };
-struct V2Sub68 { virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3(); virtual void b4(); virtual void b5(); virtual void b6(); virtual void b7(); virtual void b8(); virtual void b9(); virtual void b10(); };
-struct V2Derived68 : V2Base68, V2Sub68 {};
-extern "C" { static inline void CallV2Sub68b10(void *p) { ((V2Derived68 *) p)->b10(); } }
-#pragma cplusplus reset
+M2C_UNK fn_8000D810(void *);
 
 s32 fn_8036C1D8(void) {
     extern void *lbl_805709F0;
@@ -173,7 +157,7 @@ s32 fn_8036C228(s32 arg0) {
     }
     var_r3 = fn_8000D760(0x30);
     if (var_r3 != NULL) {
-        var_r3 = fn_8036C3C8(var_r3, arg0);
+        var_r3 = fn_8036C3C8((Obj80439260 *)var_r3, arg0);
     }
     lbl_805709F0 = var_r3;
     if (var_r3 != NULL) {
@@ -183,8 +167,7 @@ s32 fn_8036C228(s32 arg0) {
     return 0;
 }
 
-#pragma cplusplus on
-extern "C" s32 fn_8036C2AC(void) {
+s32 fn_8036C2AC(void) {
     extern void *lbl_805709F0;
     s32 var_r31;
 
@@ -198,7 +181,6 @@ extern "C" s32 fn_8036C2AC(void) {
     }
     return var_r31;
 }
-#pragma cplusplus reset
 
 s32 fn_8036C318(void) {
     extern void *lbl_805709F0;
@@ -223,7 +205,7 @@ s32 fn_8036C368(void) {
 
     var_r0 = 0;
     if (lbl_805709F0 != NULL) {
-        var_r0 = fn_8036C840(lbl_805709F0);
+        var_r0 = fn_8036C840((S8036C840 *)lbl_805709F0);
     }
     return var_r0;
 }
@@ -264,8 +246,7 @@ void *fn_8036C3C8(Obj80439260 *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma cplusplus on
-extern "C" void *fn_8036C40C(Obj80439260 *arg0,s32 arg1){
+void *fn_8036C40C(Obj80439260 *arg0,s32 arg1){
 extern void * lbl_80439260[];
 extern u8 lbl_803DF4E0[];
 TimedNode *node,*next;
@@ -286,10 +267,7 @@ if(arg1>0)fn_8000D810(arg0);
 }
 return arg0;
 }
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void fn_8036C51C(void *arg0) {
+void fn_8036C51C(void *arg0) {
     TimedList *list = (TimedList *) arg0;
     TimedNode *node = list->head;
     TimedNode *next;
@@ -311,7 +289,6 @@ extern "C" void fn_8036C51C(void *arg0) {
         node = next;
     }
 }
-#pragma cplusplus reset
 
 void fn_8036C5EC(Obj80439260 *arg0, void *arg1) {
     void *next;
@@ -341,7 +318,7 @@ void fn_8036C640(ListOwner *owner, ListNode *node) {
         if (node->next != NULL) {
             node->next->prev = node->prev;
         }
-        node->prev = NULL;
+        node->prev = (ListNode *)NULL;
         head = owner->done;
         node->next = head;
         if (head != NULL) {
@@ -429,8 +406,7 @@ s32 fn_8036C840(S8036C840 *arg0) {
     return count;
 }
 
-#pragma cplusplus on
-extern "C" void *fn_8036C860(Obj80439270 *arg0,s32 arg1,s32 arg2,s32 arg3){
+void *fn_8036C860(Obj80439270 *arg0,s32 arg1,s32 arg2,s32 arg3){
 extern void * lbl_80439270[];
 M2C_UNK fn_8035F2E4(void*,s32);
 s32 fn_80372408(void);
@@ -459,7 +435,6 @@ arg0->f1C=1;
 arg0->f4|=0x20000000;
 return arg0;
 }
-#pragma cplusplus reset
 
 void *fn_8036C9D0(Obj80439270 *arg0, void *arg1) {
     M2C_UNK fn_8035F2E4(void *, s32);
@@ -487,10 +462,9 @@ void *fn_8036C9D0(Obj80439270 *arg0, void *arg1) {
     return arg0;
 }
 
-#pragma cplusplus on
-extern "C" M2C_UNK fn_8035F3D4(void *, s32);
+M2C_UNK fn_8035F3D4(void *, s32);
 
-extern "C" void *fn_8036CA94(Obj80439270 *arg0, s32 arg1) {
+void *fn_8036CA94(Obj80439270 *arg0, s32 arg1) {
     extern void * lbl_80439270[];
     void *ref;
     s32 count;
@@ -513,7 +487,6 @@ extern "C" void *fn_8036CA94(Obj80439270 *arg0, s32 arg1) {
     }
     return arg0;
 }
-#pragma cplusplus reset
 
 void fn_8036CB40(void) {
 
@@ -640,7 +613,7 @@ if(arg0->f4&0x20000000)fn_803725FC(arg0);
 return 1;
 }
 
-u8 lbl_80439320[];
+extern u8 lbl_80439320[];
 
 void *fn_8037CF7C(s32,s32);
 M2C_UNK fn_8037D2CC(s32,s32,s32);
@@ -653,20 +626,7 @@ void fn_803725F0(s32 arg0, s32 arg1);
 
 s32 fn_803725FC(void *arg0);
 
-#pragma cplusplus on
-
-extern "C" s32 lbl_80570A58;
-extern "C" s32 lbl_8056FAC0;
-extern "C" s32 lbl_80570A5C;
-extern "C" void *lbl_80570A60;
-
 M2C_UNK fn_8037D388(s32 arg0, s32 arg1, s32 arg2);
-
-M2C_UNK fn_8037EDD0(void *arg0, void *arg1, s32 n);
-
-extern "C" u8 lbl_80439724[];
-extern "C" u8 lbl_80439778[];
-extern "C" s32 lbl_80570AAC;
 
 void *lbl_80439260[4] = {
     0, 0, &fn_8036C40C, 0
@@ -681,3 +641,5 @@ void *lbl_80439290[4] = {
 
 #pragma force_active on
 void *lbl_805709F0 = 0;  /* 0x805709F0 */
+
+} /* extern "C" */

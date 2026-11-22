@@ -20,9 +20,7 @@ void *fn_8029B4C0(void *,s32);
 s32 OSDisableInterrupts(void);
 M2C_UNK OSRestoreInterrupts(s32);
 M2C_UNK __register_global_object(void *,void *,void *);
-s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv();
-M2C_UNK OSLockMutex(s32);
-M2C_UNK OSUnlockMutex(s32);
+
 }
 static inline void InitRangeList(NotifyList *list) {
 list->count=0;
@@ -45,9 +43,6 @@ lbl_80570188=1;
 }
 return (NotifyList*)lbl_8048BF24;
 }
-
-s32 OSDisableInterrupts(void);
-M2C_UNK OSRestoreInterrupts(s32);
 
 typedef struct AlarmOwner {
     u8 flags[6];
@@ -87,8 +82,6 @@ static inline s32 IsValidSeqHeader(SeqHeader *header) {
     }
     return header->version <= 0x100;
 }
-
-void * fn_8029B4C0(void *arg0, s32 arg1);
 
 template <class T> static inline void NotifyRangeNodesT(s32 begin, s32 end) {
 T *node=(T*)GetRangeList()->next;

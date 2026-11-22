@@ -40,10 +40,6 @@ typedef struct S802A8990 { S802A8990_MEMBERS } S802A8990;
     void *f0; \
     void *f4;
 typedef struct S802A8AE0 { S802A8AE0_MEMBERS } S802A8AE0;
-#pragma cplusplus on
-extern "C" const f32 lbl_80575170;
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 struct StreamReader {
@@ -77,21 +73,6 @@ u8 *fn_802AFB70(u8, s32, void *);
 typedef struct { u32 w[8]; } Blk32;
 
 #pragma cplusplus on
-
-extern "C" {
-void *fn_802939F0(void);
-void fn_80294060(void *, void *, void *);
-void fn_802940D0(void *, void *);
-void FrameProcess__Q44nw4r3snd6detail11SoundThreadFv(void *);
-void OSReceiveMessage(void *, u32 *, s32);
-void AxCallbackFunc__Q44nw4r3snd6detail11SoundThreadFv();
-}
-#pragma cplusplus reset
-#pragma cplusplus on
-
-struct SoundTypeNode { SoundTypeNode *parent; u32 unk4; };
-
-extern "C" SoundTypeNode typeInfo__Q34nw4r2ut13DvdFileStream;
 
 struct VStream {
     virtual void slot0();

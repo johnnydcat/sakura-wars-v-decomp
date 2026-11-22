@@ -20,10 +20,6 @@ static inline BOOL isPendingClear(void) {
 
 s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv();
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
 void fn_802A7840(s32 arg0, s32 arg1) {
     void fn_802A7890(s32 *, u8 *, s32);
     extern u8 lbl_8048CB80[];

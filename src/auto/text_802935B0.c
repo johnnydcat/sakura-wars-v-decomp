@@ -2,28 +2,6 @@
 #include "common.h"
 
 typedef struct { f32 start, end; s32 max, cur; } Fade80294480;
-#pragma cplusplus on
-extern const f32 lbl_80574FB0;
-inline void *operator new(unsigned long, void *p) { return p; }
-inline void *operator new[](unsigned long, void *p) { return p; }
-struct FadeInit80294480 {
-  Fade80294480 v;
-  FadeInit80294480() { v.start = lbl_80574FB0; v.end = lbl_80574FB0; v.max = 0; v.cur = 0; }
-};
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-struct Big80293760 {
-  u8 pad0[0x54];
-  FadeInit80294480 fades1[3];
-  FadeInit80294480 fades2[3];
-  void init();
-};
-inline void Big80293760::init() { new (this) Big80293760; }
-inline void *operator new(unsigned long, Big80293760 &p) { return &p; }
-
-#pragma cplusplus reset
 
 /* nw4r::math (math_arithmetic.cpp, math_triangular.cpp, math_types.cpp) in the source form of the CC0 nw4r decomps:
    FrSqrt / MTX44Identity as in doldecomp_ogws, SinFIdx / CosFIdx / SinCosFIdx as in doldecomp_mkw (this nw4r loops

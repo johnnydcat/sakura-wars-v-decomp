@@ -83,9 +83,6 @@ struct VObj80332 {
     virtual void s8(); virtual void s9(); virtual void s10();
     virtual s32 s11();
 };
-#pragma cplusplus reset
-
-#pragma cplusplus on
 struct CharIter;
 typedef u16 (CharIter::*CharReadFn)();
 struct CharIter {
@@ -1313,7 +1310,6 @@ end:
 }
 #pragma pop
 
-M2C_UNK fn_80334540(void *arg0, f32 *out, u8 *text, s32 count);
 M2C_UNK fn_80334540(void *arg0, f32 *out, u8 *text, s32 count) {
 extern const f32 lbl_803D8520;
 s32 fn_80334160(void *, f32 *, u8 *, s32);
@@ -1333,10 +1329,9 @@ out[3]=out[3]<box[3]?box[3]:out[3];
 }while(count>0);
 }
 
-f32 fn_80334660(Obj80333770 *arg0, s32 arg1, s32 arg2);
 f32 fn_80334660(Obj80333770 *arg0, s32 arg1, s32 arg2) {
 #pragma cplusplus on
-    extern const f32 lbl_803D8520;
+    
     extern const f32 lbl_803D8530;
     extern const f64 lbl_803D8528;
     Obj80333770 obj;
@@ -2616,7 +2611,7 @@ f32 fn_80337610(Obj80333770 *, f32 *, f32 *, s32, s32);
 f32 fn_80337040(Obj80333770 *arg0, s32 arg1, s32 arg2);
 f32 fn_80337040(Obj80333770 *arg0, s32 arg1, s32 arg2) {
 #pragma cplusplus on
-    extern const f32 lbl_803D8520;
+    
     extern const f32 lbl_803D8530;
     extern const f64 lbl_803D8528;
     Obj80333770 obj;

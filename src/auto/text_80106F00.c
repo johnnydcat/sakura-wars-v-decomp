@@ -153,37 +153,28 @@ void *lbl_803FB110[0x3A] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_
 
 extern s32 lbl_8056FFBC;
 
-#pragma cplusplus on
-struct UiNode48220 { u8 pad[0x10]; virtual void v00(); virtual void v01(); virtual void v02(); virtual s32 v03(s32); };
-extern "C" { static inline s32 ResolveNode48220(void *p,s32 id) { return ((UiNode48220*)p)->v03(id); } }
-#pragma cplusplus reset
-
 extern void *lbl_8056FFC8;
 
 u32 fn_801B2D10(void *, s32);
 
 M2C_UNK fn_8018CC3C();
 
-#pragma cplusplus on
+void *fn_801B3700(void *, s32, s32, s32);
 
-extern "C" void *fn_801B3700(void *, s32, s32, s32);
+M2C_UNK fn_8039E270(void *, void *);
 
-extern "C" M2C_UNK fn_8039E270(void *, void *);
+s32 fn_801B4334(s32, s32);
 
-extern "C" s32 fn_801B4334(s32, s32);
-extern "C" s32 lbl_8056FFBC;
-extern "C" void *fn_8001787C(s32);
+void *fn_8001787C(s32);
 
 /* The small notifier embedded at +0x14 of an actor: its vtable sits at the
    start of the object and slot 1 takes the event id. */
 
-extern "C" s32 fn_801C113C(void *);
+s32 fn_801C113C(void *);
 
-extern "C" M2C_UNK fn_801B3A84(s32, s32);
+M2C_UNK fn_801B3A84(s32, s32);
 
-extern "C" M2C_UNK fn_801C19FC(s32);
-
-#pragma cplusplus reset
+M2C_UNK fn_801C19FC(s32);
 
 static inline void Actor_Call19C8(void *arg0, s32 arg1) {
     M2C_UNK fn_801C19C8();
@@ -594,16 +585,6 @@ void fn_8010787C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 void * fn_801078EC(void *arg0);
-
-#pragma cplusplus on
-
-extern "C" const s32 lbl_803BCA40[];
-
-extern "C" M2C_UNK fn_801B3040(void *, s32, s32);
-
-extern "C" s32 fn_8019F2E8(s32, s32, s32);
-
-extern "C" M2C_UNK fn_801C19C8(void *, s32);
 
 /* data (moved from auto_data/sdata2_805725B0.c) */
 const f32 lbl_80572690 = -100.0f;  /* 0x80572690 */

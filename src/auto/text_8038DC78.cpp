@@ -1,5 +1,8 @@
 /* Functions from 0x8038DC78 to 0x8038E1F4, a part of text_803866D0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+
+extern "C" {
+void fn_8039EF84(void *, void *, f32, f32);
 /* structs of this unit (struct conversion, hgen) */
 /* S8038DC78: first parameter of fn_8038DC78 */
 #define S8038DC78_MEMBERS \
@@ -26,10 +29,8 @@ static inline u8 SwapByteDC78(u8 value) {
     return value;
 }
 
-
 #pragma push
-#pragma cplusplus on
-extern "C" s32 fn_8038DC78(S8038DC78 *arg0, u8 *arg1) {
+s32 fn_8038DC78(S8038DC78 *arg0, u8 *arg1) {
 s32 fn_8039B1D0(s32 *);
 u8 *fn_8039B1D8(u8 *);
 void fn_8039AFEC(u8 *,s32);
@@ -95,7 +96,7 @@ void fn_8038DE78(S8038DE78 *arg0) {
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 M2C_UNK fn_8038DE88(s32 output, void *const *arg1, void *const *arg2, s32 inputCount, f32 arg4) {
- void fn_8039EBFC();
+ void fn_8039EBFC(void *, void *, s32);
  
  void fn_8039FBA4(f32 *,f32 *);
  
@@ -122,7 +123,7 @@ M2C_UNK fn_8038DE88(s32 output, void *const *arg1, void *const *arg2, s32 inputC
  arg0[7]=one; arg0[8]=one; arg0[9]=one; arg0[10]=one;
  if(*flag & 2) fn_8039EBFC(arg0,src,0x30);
  else {
- fn_8039EF84((s32)arg0,(s32)mat,arg4,M2C_FIELD(data,f32 *,8));
+ fn_8039EF84((void *)((s32)arg0), (void *)((s32)mat), arg4, M2C_FIELD(data,f32 *,8));
  if(!(*flag & 0x1000)) fn_8039FBA4(arg0+4,arg0+4);
  }
  arg0+=12; mat+=16; flag++; src+=48; count--;
@@ -155,7 +156,7 @@ s32 fn_8038DFD4(f32 *arg0, void *arg1, u8 *const *arg2, s32 arg3, f32 arg4) {
     arg0[8] = one;
     arg0[9] = one;
     arg0[10] = one;
-    fn_8039EF84((s32)arg0, (s32)mat, arg4, M2C_FIELD(data, f32 *, 8));
+    fn_8039EF84((void *)((s32)arg0), (void *)((s32)mat), arg4, M2C_FIELD(data, f32 *, 8));
     if (!(*flag & 0x1000)) {
         fn_8039FBA4(arg0 + 4, arg0 + 4);
     }
@@ -178,18 +179,10 @@ void fn_8038E078(f32 * __restrict out, const f32 * __restrict a, const f32 * __r
  }
 }
 
-void fn_8039AFEC(u8 *arg0, s32 arg1);
-
-s32 fn_8039B1D0(s32 *arg0);
-
-u8 * fn_8039B1D8(u8 *arg0);
-
-void fn_8039EBFC(void);
+void fn_8039EBFC(void *, void *, s32);
 
 void fn_8039FBA4(f32 *out, f32 * __restrict angles);
 
  /* 0x4330000080000000: signed int->double bias, the game's bytes */
 
-u8 lbl_80439F68[];
-u8 lbl_803DF4E0[];
-
+} /* extern "C" */

@@ -1,6 +1,8 @@
 /* Functions from 0x801E40BC to 0x801E4380, a part of text_801E234C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/S801E40BC.h"
+
+extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* S801E417C: first parameter of fn_801E417C */
 #define S801E417C_MEMBERS \
@@ -18,7 +20,6 @@ typedef struct S801E4214 { S801E4214_MEMBERS } S801E4214;
     s32 f4;
 typedef struct S801E4294 { S801E4294_MEMBERS } S801E4294;
 
-#pragma cplusplus on
 struct VChild {
     u8 pad[0x10];
     virtual void v0();
@@ -35,9 +36,7 @@ struct VChild {
     virtual void destroy();
 };
 
-extern "C" M2C_UNK fn_8000D810(void *);
-
-#pragma cplusplus off
+M2C_UNK fn_8000D810(void *);
 
 void *fn_801E40BC(S801E40BC *arg0, s32 arg1) {
     void *fn_8000D760(s32);
@@ -66,8 +65,7 @@ void *fn_801E40BC(S801E40BC *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma cplusplus on
-extern "C" void *fn_801E417C(S801E417C *arg0, s32 arg1) {
+void *fn_801E417C(S801E417C *arg0, s32 arg1) {
     VChild *child;
 
     if (arg0 != NULL) {
@@ -87,7 +85,6 @@ extern "C" void *fn_801E417C(S801E417C *arg0, s32 arg1) {
     }
     return arg0;
 }
-#pragma cplusplus off
 
 void *fn_8000D760(s32);
 
@@ -175,3 +172,4 @@ void fn_801E4364(s32 *arg0, void *arg1) {
     }
 }
 
+} /* extern "C" */

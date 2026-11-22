@@ -40,7 +40,6 @@ extern const f32 lbl_80574F90;
 extern const f32 lbl_80574F94;
 extern const f32 lbl_80574F98;
 
-
 /* nw4r::math::SinFIdx */
 #pragma cplusplus off
 

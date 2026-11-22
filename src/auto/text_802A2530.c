@@ -82,9 +82,6 @@ struct VFileSys {
     char root[256];
 };
 
-#pragma cplusplus off
-
-#pragma cplusplus on
 struct VRequest3BF0 {
     virtual void s0();
     virtual void *slotC(u32);
@@ -163,12 +160,6 @@ typedef struct FileRefTable {
 } FileRefTable;
 
 extern void * lbl_80415D38[];
-
-#pragma cplusplus on
-
-extern "C" const f32 lbl_80575100, lbl_80575104;
-
-#pragma cplusplus reset
 
 void fn_802A2530(S802A2530 *arg0) {
     void fn_802A2620();
@@ -367,8 +358,6 @@ extern "C" s32 fn_802A2930(VFileSys *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     return arg0->openId(arg2, arg3, info.b, info.c);
 }
-#pragma cplusplus reset
-#pragma cplusplus on
 extern "C" s32 fn_802A2A50(VFileSys *arg0, s32 arg1, s32 arg2, s32 arg3) {
     struct { s32 a; char *path; s32 b; s32 c; s32 d; s32 e; } info;
     char buf[256];

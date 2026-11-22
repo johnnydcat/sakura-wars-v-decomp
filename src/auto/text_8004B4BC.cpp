@@ -1,5 +1,9 @@
 /* Functions from 0x8004B4BC to 0x8004B64C, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cpp/Obj803E5180.hpp"
+
+extern "C" {
+void fn_8036EBB0(void *, s32);
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803E6478: vtable lbl_803E6478 (auto/text_8004B4BC.c); ctor/dtor fn_8004B4BC; alloc size 0x34 */
 #define Obj803E6478_MEMBERS \
@@ -16,59 +20,12 @@ extern s32 lbl_805709A0;
 
 extern s32 lbl_8056FDA0;
 
-#pragma cplusplus on
-
-extern "C" u8 lbl_803E7960[];
-
-extern "C" void fn_8036EBB0(void *, s32);
-
-struct VBase4 {
-    u8 pad[4];
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13();
-};
-
-struct PmfObj {
-    u8 pad[0x40];
-    s32 id;
-};
-typedef void (PmfObj::*PmfFn)(void *);
-typedef s32 (PmfObj::*PmfFn3)(void *, s32, s32);
-
-extern "C" s32 lbl_8056FDA0;
-struct PmfObj_8006063C;
-typedef void (PmfObj_8006063C::*PmfFn_8006063C)(void *);
-extern "C" const PmfFn_8006063C lbl_803B7BB8[];
-
-#pragma cplusplus reset
 typedef void *Ret80022978;
-Ret80022978 fn_80022978();
-
-#pragma cplusplus on
-
-extern "C" u8 lbl_803DFB20[];
-extern "C" void *lbl_8056FC78;
-
-extern "C" s32 lbl_8056FCA8;
-
-extern "C" s32 lbl_8056FD14;
-extern "C" s32 lbl_8056FD10;
-extern "C" char lbl_803B72F0[];
-
-#pragma cplusplus off
-
-#pragma cplusplus on
-
-extern "C" u8 lbl_803DFDC8[];
-extern "C" void *lbl_8056FD50;
-
-#pragma cplusplus reset
+Ret80022978 fn_80022978(void *, void *, s32, s32);
 
 M2C_UNK fn_8001BB14(s32 arg0);
 
-void fn_8001BB1C(void);
+void fn_8001BB1C(void *);
 
 M2C_UNK fn_80022A28(void *arg0, s32 arg1);
 
@@ -92,19 +49,17 @@ void fn_80022D7C(void);
 
 void fn_80022D80(void);
 
-#pragma cplusplus on
-extern "C" M2C_UNK fn_8004B4BC(Obj803E6478 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+M2C_UNK fn_8004B4BC(Obj803E6478 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
 
-    fn_80022978(arg0);
+    fn_80022978(arg0, arg1, arg2, arg3);
     arg0->f4 = lbl_803E6478;
-    ((VBase4 *) arg0)->v13();
+    ((Obj803E5180V *) arg0)->m80021C54();
     return (M2C_UNK) arg0;
 }
-#pragma cplusplus reset
 
 void *fn_8004B50C(void *arg0, s32 arg1) {
     M2C_UNK fn_80022A28(void *, s32);
-    void fn_8001BB1C();
+    void fn_8001BB1C(void *);
 
     if (arg0 != NULL) {
         fn_80022A28(arg0, 0);
@@ -121,7 +76,7 @@ void fn_8004B564(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
 
     ptr = (void *) fn_8001BB14(0x34);
     if (ptr != NULL) {
-        fn_8004B4BC(ptr, arg0, arg1, arg2);
+        fn_8004B4BC((Obj803E6478 *)ptr, arg0, arg1, arg2);
     }
 }
 
@@ -175,3 +130,5 @@ void *lbl_803E6478[16] = {
     &fn_80022D70, &fn_80022D74, &fn_80022D78, &fn_80022D7C,
     &fn_80022D80, &fn_80022AC4, &fn_8004B620, &fn_8004B640
 };
+
+} /* extern "C" */

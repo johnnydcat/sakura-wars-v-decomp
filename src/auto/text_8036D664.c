@@ -55,12 +55,6 @@ extern s32 lbl_80570A5C;
 extern s32 lbl_8056FAC0;
 extern void *lbl_80570A60;
 
-#pragma cplusplus on
-extern class StreamTarget;;
-typedef s32 (StreamTarget::*StreamMethod)();
-class StreamTarget { public: u8 pad[0x3C]; StreamMethod method; };
-#pragma cplusplus reset
-
 ;
 ;
 ;
@@ -84,30 +78,6 @@ typedef struct ChainObj {
     ChainOwner *owner;
     u32 unk40;
 } ChainObj;
-
-#pragma cplusplus on
-struct ObjBase { u8 pad[0x10]; };
-
-struct Obj : ObjBase {
-    virtual void slot0();
-    virtual s32 slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual void slot4(void *);
-    virtual void slot5();
-    virtual void slot6();
-    virtual void slot7();
-    virtual void slot8();
-};
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-struct V2Base68 { virtual void a0(); virtual void a1(); virtual void a2(); u32 p0, p1, p2; };
-struct V2Sub68 { virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3(); virtual void b4(); virtual void b5(); virtual void b6(); virtual void b7(); virtual void b8(); virtual void b9(); virtual void b10(); };
-struct V2Derived68 : V2Base68, V2Sub68 {};
-extern "C" { static inline void CallV2Sub68b10(void *p) { ((V2Derived68 *) p)->b10(); } }
-#pragma cplusplus reset
 
 s32 fn_8036D664(void *arg0,s32 arg1) {
 s32 fn_80362440(void *,s32,s32);
@@ -427,15 +397,4 @@ s32 fn_80372F34(s32 arg0);
 s32 fn_80373B24(s32 arg0, s32 arg1);
 
 s32 fn_80374E1C(s32 arg0, s32 arg1);
-
-#pragma cplusplus on
-
-extern "C" s32 lbl_80570A58;
-extern "C" s32 lbl_8056FAC0;
-extern "C" s32 lbl_80570A5C;
-extern "C" void *lbl_80570A60;
-
-extern "C" u8 lbl_80439724[];
-extern "C" u8 lbl_80439778[];
-extern "C" s32 lbl_80570AAC;
 

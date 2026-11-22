@@ -16,22 +16,6 @@ typedef struct {
     u16 unk8;
 } Row803D75B0;
 
-#pragma cplusplus on
-struct VJob {
-    virtual void slot0();
-    virtual void run();
-    virtual void slot2();
-    virtual void slot3();
-    u8 pad4[8];
-    u8 unkC;
-};
-extern "C" {
-VJob *fn_802AC0F0(void *);
-M2C_UNK OSWakeupThread(void *);
-M2C_UNK fn_802AC360(void *);
-}
-#pragma cplusplus reset
-
 extern const Row803D75B0 lbl_803D75B0[];
 extern const u16 lbl_803D7AB0[];
 extern const f32 *lbl_80415EE8[];

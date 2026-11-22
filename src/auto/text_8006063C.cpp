@@ -1,5 +1,7 @@
 /* Functions from 0x8006063C to 0x80061018, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+
+extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* S80060674: first parameter of fn_80060674 */
 #define S80060674_MEMBERS \
@@ -98,26 +100,22 @@ s32 fn_8000D760(s32);
 
 extern s32 lbl_8056FDA0;
 
-#pragma cplusplus on
-
-extern "C" u8 lbl_803E7960[];
-
 struct PmfObj {
     u8 pad[0x40];
     s32 id;
 };
-typedef void (PmfObj::*PmfFn)(void *);
-typedef s32 (PmfObj::*PmfFn3)(void *, s32, s32);
 
-extern "C" s32 lbl_8056FDA0;
 struct PmfObj_8006063C;
 typedef void (PmfObj_8006063C::*PmfFn_8006063C)(void *);
 typedef struct { s32 delta; s32 slot; void *fn; } PmfRaw_8006063C;
-extern "C" const PmfRaw_8006063C lbl_803B7BB8[];
+extern const PmfRaw_8006063C lbl_803B7BB8[];
 
-#pragma cplusplus reset
-
-typedef struct { f32 x, y, z, w; } Vec4_80048EF0;
+/* C++ would assign a float struct member by member (lfs/stfs); the game's code copies it as words */
+typedef struct Vec4Words_80048EF0 { u32 w[4]; } Vec4Words_80048EF0;
+typedef struct Vec4_80048EF0 {
+    f32 x, y, z, w;
+    Vec4_80048EF0 &operator=(const Vec4_80048EF0 &o) { *(Vec4Words_80048EF0 *)this = *(const Vec4Words_80048EF0 *)&o; return *this; }
+} Vec4_80048EF0;
 
 static inline void SetVec4_80046DF0(f32 *dst, f32 x, f32 y, f32 z, f32 w) {
     dst[0] = x;
@@ -128,22 +126,6 @@ static inline void SetVec4_80046DF0(f32 *dst, f32 x, f32 y, f32 z, f32 w) {
 
 s32 fn_8000D810(void *arg0);
 
-#pragma cplusplus on
-
-extern "C" u8 lbl_803DFB20[];
-extern "C" void *lbl_8056FC78;
-
-extern "C" s32 lbl_8056FCA8;
-
-extern "C" s32 lbl_8056FD14;
-extern "C" s32 lbl_8056FD10;
-extern "C" char lbl_803B72F0[];
-
-extern "C" u8 lbl_803DFDC8[];
-extern "C" void *lbl_8056FD50;
-
-#pragma cplusplus off
-
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
     f32 v;
@@ -153,11 +135,9 @@ static f32 fn_80059F90(f32 arg0) {
     return *(f32 *) &u;
 }
 
-#pragma cplusplus on
-extern "C" void fn_8006063C(PmfObj_8006063C *arg0, void *arg1) {
+void fn_8006063C(PmfObj_8006063C *arg0, void *arg1) {
     (arg0->*((const PmfFn_8006063C *)lbl_803B7BB8)[M2C_FIELD(arg1, s32 *, 0x40)])(arg1);
 }
-#pragma cplusplus reset
 
 void fn_80060674(S80060674 *arg0, const void *arg1) {
     
@@ -169,7 +149,7 @@ void fn_80060674(S80060674 *arg0, const void *arg1) {
 }
 
 void fn_800606C4(S800606C4 *arg0,void *arg1) {
-M2C_UNK fn_803A11D0();
+M2C_UNK fn_803A11D0(void *, void *, void *);
 void fn_803A12B0(void *,void *,f32);
 f32 fn_80377728(void *,void *);
 
@@ -202,7 +182,7 @@ void fn_800607BC(S800607BC *arg0, void *arg1) {
 }
 
 void fn_8006085C(S8006085C *arg0, void *arg1) {
-    M2C_UNK fn_803A11D0();
+    M2C_UNK fn_803A11D0(void *, void *, void *);
     f32 fn_803A1194(void *);
     void fn_803A12B0(void *, void *, f32);
     
@@ -257,10 +237,8 @@ if (p[4]>0.0f) x=p[0]+p[4]; else x=p[0];
 ((f32*)arg0)[7]=1.0f;
 }
 
-#pragma cplusplus on
 struct CollisionNode80060E50 { u8 pad[0x6C]; virtual s32 test(void *,s32)=0; };
-extern "C" { static inline s32 TestCollision80060E50(void *a,void *b,s32 c) { return ((CollisionNode80060E50*)a)->test(b,c); } }
-#pragma cplusplus reset
+static inline s32 TestCollision80060E50(void *a,void *b,s32 c) { return ((CollisionNode80060E50*)a)->test(b,c); } 
 
 s32 fn_80060A8C(void *a, void *b) {
     return 1;
@@ -269,7 +247,7 @@ s32 fn_80060A8C(void *a, void *b) {
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_80060A94(S80060A94 *arg0, void *arg1) {
-M2C_UNK fn_803A11D0();
+M2C_UNK fn_803A11D0(void *, void *, void *);
 void fn_803A12B0(void *,void *,f32);
 
 Vec4_80048EF0 sp68, sp58, sp48, sp38, sp28, sp18, sp8;
@@ -320,7 +298,7 @@ void *fn_80060C20(void *arg0, s32 arg1) {
 void *fn_80060C78(Obj803E70D0 *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     M2C_UNK fn_800617C8(void *, s32);
-    M2C_UNK fn_80060CE8();
+    M2C_UNK fn_80060CE8(Obj803E70D0 *arg0);
     
     void *temp_r3;
 
@@ -338,7 +316,6 @@ void *fn_80060C78(Obj803E70D0 *arg0, s32 arg1) {
     return arg0;
 }
 
-M2C_UNK fn_80060CE8(Obj803E70D0 *arg0);
 M2C_UNK fn_80060CE8(Obj803E70D0 *arg0) {
     M2C_UNK fn_8000D810(void *);
     M2C_UNK fn_800617C8(void *, s32);
@@ -355,7 +332,7 @@ M2C_UNK fn_80060CE8(Obj803E70D0 *arg0) {
         e = next;
     }
     arg0->fA0 = NULL;
-    arg0->fA4 = NULL;
+    arg0->fA4 = (S80060D60_var_r31 *)NULL;
 }
 
 void *fn_80060D60(Obj803E70D0 *arg0) {
@@ -383,7 +360,7 @@ void *fn_80060D60(Obj803E70D0 *arg0) {
 }
 
 void fn_80060E00(S80060E00 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    M2C_UNK fn_80060CE8();
+    M2C_UNK fn_80060CE8(Obj803E70D0 *arg0);
     void *fn_80060E50(void *);
     arg0->f0 = arg4;
     arg0->f8 = arg1;
@@ -391,7 +368,7 @@ void fn_80060E00(S80060E00 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     arg0->f4 = arg2;
     arg0->f10 = 0;
     arg0->f14 = 0;
-    fn_80060CE8();
+    fn_80060CE8((Obj803E70D0 *)arg0);
     fn_80060E50(arg0);
 }
 
@@ -404,7 +381,6 @@ static inline void *SavedNode80060E50(Obj803E70D0 *self, void *group, u32 i) {
     return M2C_FIELD(group,void**,0x48);
 }
 
-void * fn_80060E50(void *arg0);
 void *fn_80060E50(void *arg0) {
  s32 fn_8035F198(void); s32 fn_8035F190(void);
  void fn_8035F194(s32); void fn_8035F18C(s32);
@@ -415,14 +391,14 @@ void *fn_80060E50(void *arg0) {
  self=arg0;
  old1=fn_8035F198(); fn_8035F194(((Obj803E70D0 *)self)->fAC&8);
  old2=fn_8035F190(); fn_8035F18C(((Obj803E70D0 *)self)->fAC&16);
- old=((Obj803E70D0 *)self)->fA4; result=fn_80060D60(self);
+ old=((Obj803E70D0 *)self)->fA4; result=fn_80060D60((Obj803E70D0 *)self);
  i=((Obj803E70D0 *)self)->f10; count=((Obj803E70D0 *)self)->f8->f0;
  offset=i*4;
  for(;i<count;offset+=4,i++) {
  sel=((Obj803E70D0 *)self)->f0;
  if(sel<0||i==(u32)sel) {
  group=*(void**)((u8*)((Obj803E70D0 *)self)->f8->f4+offset);
- node=SavedNode80060E50(self,group,i);
+ node=SavedNode80060E50((Obj803E70D0 *)self, group, i);
  for(;node!=(void*)((u8*)group+0x70);node=((S_SavedNode80060E50_node *)node)->f48) {
  if(node!=((Obj803E70D0 *)self)->f4&&TestCollision80060E50(((Obj803E70D0 *)self)->f4,node,((Obj803E70D0 *)self)->fC)&&
  ((((Obj803E70D0 *)self)->fAC&2)||fn_80060A8C((u8*)((Obj803E70D0 *)self)->f4+0x4C,(u8*)node+0x4C))) {
@@ -445,9 +421,6 @@ void *fn_80060E50(void *arg0) {
 
 M2C_UNK fn_80061720(void *arg0);
 
-#pragma cplusplus on
-extern "C" s32 fn_80061D94(PmfObj *arg0, PmfObj *arg1, s32 arg2, s32 arg3);
-
 /* .data 0x803E70D0-0x803E70E0 */
 void *lbl_803E70D0[4] = {
     0, 0, &fn_80060C78, 0
@@ -455,10 +428,12 @@ void *lbl_803E70D0[4] = {
 
 /* the file's .rodata: pointer-to-member constants {this delta, vtable slot (-1: not virtual), function},
    as the game has them (folded from auto_data/rodata_803B7BB8.c); defined after the code */
-const PmfRaw_8006063C lbl_803B7BB8[5] = {
+extern const PmfRaw_8006063C lbl_803B7BB8[5] = {
     { 0, -1, (void *)fn_80060674 },
     { 0, -1, (void *)fn_800606C4 },
     { 0, -1, (void *)fn_800607BC },
     { 0, -1, (void *)fn_8006085C },
     { 0, -1, (void *)fn_800609A0 }
 };
+
+} /* extern "C" */

@@ -7,44 +7,6 @@ typedef struct NotifyList { s32 count; void *next; void *prev; } NotifyList;
 extern s32 lbl_8048BF24[3];
 extern u8 lbl_8048BF18[12];
 
-#pragma cplusplus on
-
-extern "C" {
-void *fn_8029B4C0(void *,s32);
-s32 OSDisableInterrupts(void);
-M2C_UNK OSRestoreInterrupts(s32);
-M2C_UNK __register_global_object(void *,void *,void *);
-s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv();
-M2C_UNK OSLockMutex(s32);
-M2C_UNK OSUnlockMutex(s32);
-}
-static inline void InitRangeList(NotifyList *list) {
-list->count=0;
-void *head=&list->next;
-list->next=head;
-list->prev=head;
-}
-struct RangeInterruptGuard {
-s32 level;
-RangeInterruptGuard() { level=OSDisableInterrupts(); }
-~RangeInterruptGuard() { OSRestoreInterrupts(level); }
-};
-static inline NotifyList *GetRangeList(void) {
-RangeInterruptGuard guard;
-if(lbl_80570188==0){
-NotifyList *list=(NotifyList*)lbl_8048BF24;
-InitRangeList(list);
-__register_global_object(list,(void*)fn_8029B4C0,lbl_8048BF18);
-lbl_80570188=1;
-}
-return (NotifyList*)lbl_8048BF24;
-}
-
-s32 OSDisableInterrupts(void);
-M2C_UNK OSRestoreInterrupts(s32);
-
-#pragma cplusplus off
-
 /* ---- data moved from dtk auto units (datagen.py) ---- */
 /* ===== .rodata : 0x803D3ED8-0x803D5310 (auto/text_80299FCC.c) ===== */
 const u16 lbl_803D3ED8[112][5] = {
@@ -778,8 +740,6 @@ void *fn_8029A3D0(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 
-void * fn_8029B4C0(void *arg0, s32 arg1);
-
 template <class T> static inline void NotifyRangeNodesT(s32 begin, s32 end) {
 T *node=(T*)GetRangeList()->next;
 while(node!=(T*)&GetRangeList()->next) {
@@ -815,9 +775,6 @@ node=(T*)node->next;
 cur->notify(begin,end);
 }
 }
-
-extern "C" M2C_UNK OSLockMutex(s32);
-extern "C" M2C_UNK OSUnlockMutex(s32);
 
 void *lbl_80415930[4] = {
     0, 0, &fn_8029A3D0, &fn_8029A230

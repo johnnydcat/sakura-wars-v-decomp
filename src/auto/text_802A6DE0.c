@@ -51,9 +51,6 @@ struct VOpen {
 };
 extern "C" M2C_UNK StartPrepared__Q44nw4r3snd6detail10BasicSoundFv(s32);
 
-#pragma cplusplus off
-
-#pragma cplusplus on
 struct TaskObj {
     virtual void slot0();
     virtual s32 slot1(s32);
@@ -70,18 +67,11 @@ struct TaskQueue {
 };
 
 extern "C" s32 fn_802A7230(s32, void *);
-extern "C" M2C_UNK fn_802B1930(s32,s32*,s32);
+
 extern "C" void AttachSoundPlayer__Q44nw4r3snd6detail10BasicSoundFPQ34nw4r3snd11SoundPlayer(void *,s32);
 extern "C" s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv();
 extern "C" M2C_UNK OSLockMutex(s32);
 extern "C" M2C_UNK OSUnlockMutex(s32);
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-extern "C" const f32 lbl_80575100;
-extern "C" const f32 lbl_80575104;
-
 #pragma cplusplus reset
 
 void *fn_802A6DE0();

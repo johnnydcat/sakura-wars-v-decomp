@@ -318,16 +318,6 @@ AtanEntry lbl_80425230[33] = {
     { 32.0f, 0.62677616f },
 };
 
-#pragma cplusplus on
-struct CharIter;
-typedef u16 (CharIter::*CharReadFn)();
-struct CharIter {
-    s32 pos;
-    CharReadFn read;
-};
-
-#pragma cplusplus reset
-
 /* The SDK's fast float/u16 casts through the paired-single quantiser (GQR3), as in the SS decomp's OSFastCast.h (CC0). */
 static inline u16 __OSf32tou16(register f32 arg) {
     f32 a;

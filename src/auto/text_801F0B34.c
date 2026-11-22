@@ -81,13 +81,6 @@ s32 lbl_80409580[52] = {
     0x00002AAA, 0x00001C71, 0xFFFFF1C8, 0xFFFFF8E4
 };  /* 0x80409580 size 0xD0 */
 
-#pragma cplusplus on
-
-extern "C" M2C_UNK lbl_80408AB8[14];
-extern "C" M2C_UNK lbl_80408A00[14];
-
-#pragma cplusplus off
-
 s32 fn_801F083C(s32 arg0);
 
 s32 fn_801F0B34(s32 arg0,s32 arg1) {

@@ -1,5 +1,8 @@
 /* Functions from 0x8004D408 to 0x8004DA24, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cpp/Obj803E5180.hpp"
+
+extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803E6638_f2C: object pointed to by Obj803E6638.f2C (pointee struct, s52) */
 #define Obj803E6638_f2C_MEMBERS \
@@ -34,38 +37,14 @@ typedef struct Obj803E6638_f28 { Obj803E6638_f28_MEMBERS } Obj803E6638_f28;
 typedef struct Obj803E6638 { Obj803E6638_MEMBERS } Obj803E6638;
 extern void *lbl_803E6638[16];
 
-s32 fn_8038155C();
+s32 fn_8038155C(f64);
 
 extern s32 lbl_8056FDA0;
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
-#pragma cplusplus on
-
-extern "C" u8 lbl_803E7960[];
-
-struct PmfObj {
-    u8 pad[0x40];
-    s32 id;
-};
-typedef void (PmfObj::*PmfFn)(void *);
-typedef s32 (PmfObj::*PmfFn3)(void *, s32, s32);
-struct VBase4Update {
-    u8 pad[4];
-    virtual void v00(); virtual void v01(s32, f32); virtual void v02(s32, f32); virtual void v03(s32, f32);
-    virtual void v04(s32, f32); virtual void v05(s32, f32); virtual void v06(); virtual void v07(s32, f32);
-    virtual void v08(); virtual void v09(s32, f32); virtual void v10(s32, f32);
-    virtual void v11(); virtual void v12(u32, f32);
-};
-
-extern "C" s32 lbl_8056FDA0;
-struct PmfObj_8006063C;
-typedef void (PmfObj_8006063C::*PmfFn_8006063C)(void *);
-extern "C" const PmfFn_8006063C lbl_803B7BB8[];
-
-#pragma cplusplus reset
 typedef void *Ret80022978;
-Ret80022978 fn_80022978();
+Ret80022978 fn_80022978(void *, void *, s32, s32);
 
 static inline u32 SwapU32_80048E44(u32 x) {
     return ABDA_SWAP32(x);
@@ -87,29 +66,9 @@ f32 fn_80023768(f32 value, s32 mode, f32 min, f32 max);
 
 f32 fn_8039E128(f32);
 
-#pragma cplusplus on
-
-extern "C" u8 lbl_803DFB20[];
-extern "C" void *lbl_8056FC78;
-
-extern "C" s32 lbl_8056FCA8;
-
-extern "C" s32 lbl_8056FD14;
-extern "C" s32 lbl_8056FD10;
-extern "C" char lbl_803B72F0[];
-
-#pragma cplusplus off
-
-#pragma cplusplus on
-
-extern "C" u8 lbl_803DFDC8[];
-extern "C" void *lbl_8056FD50;
-
-#pragma cplusplus reset
-
 M2C_UNK fn_8001BB14(s32 arg0);
 
-void fn_8001BB1C(void);
+void fn_8001BB1C(void *);
 
 void fn_80021C54(void);
 
@@ -148,7 +107,7 @@ M2C_UNK fn_8004D408(Obj803E6638 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void fn_80022E60(void *);
     u32 raw;
 
-    fn_80022978(arg0);
+    fn_80022978(arg0, arg1, arg2, arg3);
     arg0->f4 = lbl_803E6638;
     fn_80022E60(arg0);
     raw = *M2C_FIELD((u32 *)arg0->f2C, u32 **, 0);
@@ -164,7 +123,7 @@ M2C_UNK fn_8004D408(Obj803E6638 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
 
 void *fn_8004D49C(void *arg0, s32 arg1) {
     M2C_UNK fn_80022A28(void *, s32);
-    void fn_8001BB1C();
+    void fn_8001BB1C(void *);
 
     if (arg0 != NULL) {
         fn_80022A28(arg0, 0);
@@ -181,7 +140,7 @@ void fn_8004D4F4(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
 
     ptr = (void *) fn_8001BB14(0x40);
     if (ptr != NULL) {
-        fn_8004D408(ptr, arg0, arg1, arg2);
+        fn_8004D408((Obj803E6638 *)ptr, arg0, arg1, arg2);
     }
 }
 
@@ -243,8 +202,7 @@ void fn_8004D714(Obj803E6638 *arg0) {
     }
 }
 
-#pragma cplusplus on
-extern "C" void fn_8004D754(Obj803E6638 *arg0) {
+void fn_8004D754(Obj803E6638 *arg0) {
  u32 ub;
  f32 vb;
  u32 ua;
@@ -277,16 +235,14 @@ extern "C" void fn_8004D754(Obj803E6638 *arg0) {
   val = M2C_FIELD((u8 *) M2C_FIELD(arg0->f2C->f0, u32 *, 4) + off, u32 *, 0);
   val = M2C_FIELD((u8 *) M2C_FIELD((u8 *) val + 4, u32 *, 0), u32 *, 0);
   obj = arg0->f30;
-  ((VBase4Update *)obj)->v12(((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF), value);
+  ((Obj803E5180V *)obj)->m800233D8(((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF), value);
   off += 4;
   i += 1;
  }
 }
-#pragma cplusplus reset
-void fn_8004D894(Obj803E6638 *arg0);
 void fn_8004D894(Obj803E6638 *arg0) {
 
- s32 fn_8038155C();
+ s32 fn_8038155C(f64);
  f32 fn_8039E128(f32);
  f32 low,high,range,base;
  u16 seed;
@@ -336,3 +292,5 @@ void *lbl_803E6638[16] = {
     &fn_80022D70, &fn_80022D74, &fn_80022D78, &fn_80022D7C,
     &fn_80022D80, &fn_80022AC4, &fn_800233D8, &fn_80021C54
 };
+
+} /* extern "C" */

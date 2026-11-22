@@ -99,9 +99,6 @@ struct VObj {
     virtual s32 slot2();
     virtual s32 slot3();
 };
-#pragma cplusplus reset
-
-#pragma cplusplus on
 struct VObj80331 {
     virtual void slot0();
     virtual void slot1();
@@ -125,9 +122,6 @@ struct VObj80331 {
     virtual s32 slot19();
     virtual void glyph(void *, s32);
 };
-#pragma cplusplus reset
-
-#pragma cplusplus on
 struct CharIter;
 typedef u16 (CharIter::*CharReadFn)();
 struct CharIter {
@@ -204,9 +198,6 @@ struct VObj8032FA10 {
     virtual u32 s10();
 };
 
-#pragma cplusplus reset
-
-#pragma cplusplus on
 extern "C" void fn_8032FA10(S8032FA10 *arg0) {
     M2C_UNK GXSetVtxDesc(M2C_UNK, M2C_UNK);
     M2C_UNK GXClearVtxDesc();
@@ -383,9 +374,6 @@ extern "C" void fn_803306A0(S803306A0 *arg0, f32 farg0, f32 farg1) {
     arg0->f28 = y;
     arg0->f24 = x;
 }
-#pragma cplusplus reset
-
-#pragma cplusplus on
 extern "C" f32 fn_80330770(S803306A0 *arg0) {
     return arg0->f24 * (f32) ((VObj *)arg0->f48)->slot1();
 }
@@ -458,7 +446,6 @@ f32 fn_80330A80(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x30);
 }
 
-void fn_80330A90(S8032FA00 *arg0, void *arg1, f32 x, f32 y, f32 z);
 void fn_80330A90(S8032FA00 *arg0, void *arg1, f32 x, f32 y, f32 z) {
     void GXBegin(s32, s32, u16);
     M2C_UNK fn_80314D70(void *, u32, u16, u16, s32, s32, s32, s32);
@@ -515,7 +502,6 @@ void fn_80330A90(S8032FA00 *arg0, void *arg1, f32 x, f32 y, f32 z) {
     fifo->h = s0; fifo->h = t1;
 }
 
-void fn_80330D20(s32 *arg0, s32 *arg1);
 void fn_80330D20(s32 *arg0, s32 *arg1) {
     M2C_UNK GXSetVtxDesc(M2C_UNK, M2C_UNK);
     M2C_UNK GXClearVtxDesc();
