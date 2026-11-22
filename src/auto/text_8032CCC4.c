@@ -513,22 +513,29 @@ extern "C" void fn_8032D680(Window *self, const VEC2 &rBase, const Frame &rFrame
     Get##FRAME##TexCoord(texCoords[0], size, texSize, FLIP);                   \
     fn_80325B90(point, size, 1, texCoords, useVtxColor ? vtxColors : 0, alpha);
 
-    /* DRAW_FRAME(LT, TEXTUREFLIP_NONE) written out: the real macro (zeldaret/tp's lyt_window.cpp, compiled with its
-       own headers too) leaves only this first quad's registers different (98.44% here vs 92.5% with the macro);
-       see the agent h1 notes. */
+    /* DRAW_FRAME(LT, TEXTUREFLIP_NONE) written out. The two coords[LT] byte loads must be NAMED locals (cx, cy):
+       as named register variables they are coloured after the vtxColors -1 constant (r0) instead of before it, and
+       the declaration order iy, ix, cx, cy gives iy r8 / ix r9. With the real macro (zeldaret/tp's lyt_window.cpp)
+       the loads are backend temps and only this first quad's registers differ. */
     {
+        int iy;
+        int ix;
+        u8 cx;
+        u8 cy;
         GetLTFrameSize(&point, &size, rBase, self->mSize, rFrameSize);
         f32 ty = texSize.height; f32 tx = texSize.width; VEC2 tSz; tSz.x = tx; tSz.y = ty;
         TextureFlipInfo &rInfo = GetTexutreFlipInfo(TEXTUREFLIP_NONE);
-        int ix = rInfo.idx[0];
-        int iy = rInfo.idx[1];
         VEC2 *pTexCoords = texCoords[0];
-        pTexCoords[VERTEXCOLOR_LT][ix] = pTexCoords[VERTEXCOLOR_LB][ix] = rInfo.coords[VERTEXCOLOR_LT][ix];
-        pTexCoords[VERTEXCOLOR_LT][iy] = pTexCoords[VERTEXCOLOR_RT][iy] = rInfo.coords[VERTEXCOLOR_LT][iy];
+        ix = rInfo.idx[0];
+        iy = rInfo.idx[1];
+        cx = rInfo.coords[VERTEXCOLOR_LT][ix];
+        cy = rInfo.coords[VERTEXCOLOR_LT][iy];
+        pTexCoords[VERTEXCOLOR_LT][ix] = pTexCoords[VERTEXCOLOR_LB][ix] = cx;
+        pTexCoords[VERTEXCOLOR_LT][iy] = pTexCoords[VERTEXCOLOR_RT][iy] = cy;
         pTexCoords[VERTEXCOLOR_RB][ix] = pTexCoords[VERTEXCOLOR_RT][ix] =
-            rInfo.coords[VERTEXCOLOR_LT][ix] + size.width / ((rInfo.coords[VERTEXCOLOR_RT][ix] - rInfo.coords[VERTEXCOLOR_LT][ix]) * tSz[ix]);
+            cx + size.width / ((rInfo.coords[VERTEXCOLOR_RT][ix] - cx) * tSz[ix]);
         pTexCoords[VERTEXCOLOR_RB][iy] = pTexCoords[VERTEXCOLOR_LB][iy] =
-            rInfo.coords[VERTEXCOLOR_LT][iy] + size.height / ((rInfo.coords[VERTEXCOLOR_LB][iy] - rInfo.coords[VERTEXCOLOR_LT][iy]) * tSz[iy]);
+            cy + size.height / ((rInfo.coords[VERTEXCOLOR_LB][iy] - cy) * tSz[iy]);
         fn_80325B90(point, size, 1, texCoords, useVtxColor ? vtxColors : 0, alpha);
     }
     DRAW_FRAME(RT, TEXTUREFLIP_H);
