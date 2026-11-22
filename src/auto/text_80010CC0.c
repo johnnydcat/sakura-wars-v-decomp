@@ -1940,11 +1940,10 @@ void fn_80010CC0(u32 arg0);
 #pragma cplusplus reset
 void fn_80010CC0(u32 arg0) {
     extern M2C_UNK lbl_8043B210[24];
-    extern const f32 lbl_80570CE8;
     M2C_UNK fn_803730B8(u32, void *);
 
     M2C_FIELD(lbl_8043B210, u32 *, 0) = arg0;
-    M2C_FIELD(lbl_8043B210, f32 *, 0x40) = lbl_80570CE8 / (f32) arg0;
+    M2C_FIELD(lbl_8043B210, f32 *, 0x40) = 60.0f / (f32) arg0;
     fn_803730B8(arg0, lbl_8043B210);
 }
 

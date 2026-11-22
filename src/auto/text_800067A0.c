@@ -38,7 +38,6 @@ extern "C" M2C_UNK fn_80017884(void *);
 #pragma cplusplus reset
 
 M2C_UNK fn_8001BA44();
-extern u8 lbl_803DCA40[];
 
 
 typedef struct {
@@ -98,7 +97,7 @@ typedef struct { s32 entries[5]; } ChoiceList083A4;
 
 extern const IdPair lbl_803B3238[];
 extern const IdPair lbl_803B3258[];
-extern const s8 lbl_80570C40[8];
+const s8 lbl_80570C40[8] = { 4, 6, 6, 4, 5, 4, 7, 3 };
 
 static inline s32 InRange(s32 x, s32 lo, s32 hi) {
     return x >= lo && x <= hi;
@@ -117,6 +116,18 @@ void fn_800067A0(s32 arg0) {
     lbl_8056FC20 = var_r3;
 }
 
+void *fn_8000688C(void *, s32);
+void fn_80006958(void *);
+void fn_800074F8(void *);
+void fn_803ABC60(); void fn_803ABC64(); void fn_803ABC6C(); void fn_803ABC70(); void fn_803ABC74();
+void fn_803ABC78(); void fn_803ABC7C(); void fn_803ABC80(); void fn_803ABC88();
+void *lbl_803DC9E0[14] = {
+    0, 0, fn_8000688C, fn_803ABC60,
+    fn_803ABC64, fn_80006958, fn_803ABC6C, fn_803ABC70,
+    fn_803ABC74, fn_803ABC78, fn_803ABC7C, fn_803ABC80,
+    fn_803ABC88, fn_800074F8
+};
+
 void *fn_800067E4(void *arg0, s32 arg1) {
     M2C_UNK fn_80006960(void *);
     M2C_UNK fn_8001142C(u8 *);
@@ -128,12 +139,11 @@ void *fn_800067E4(void *arg0, s32 arg1) {
     M2C_UNK fn_80022944();
     s32 fn_800238DC();
     M2C_UNK fn_80023B7C(s32);
-    extern u8 lbl_803DC9E0[];
     s32 var_r3;
 
     fn_800177E8();
-    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DC9E0;
-    fn_8001142C(lbl_803DC9E0);
+    M2C_FIELD(arg0, u8 **, 0x10) = (u8 *)lbl_803DC9E0;
+    fn_8001142C((u8 *)lbl_803DC9E0);
     fn_8001B9B8();
     fn_8001BA44();
     var_r3 = fn_8001BB14(0x1C);
@@ -159,11 +169,10 @@ extern "C" M2C_UNK fn_80022964();
 extern "C" M2C_UNK fn_80023B9C();
 extern "C" M2C_UNK fn_8001B9E0();
 extern "C" void *fn_8000688C(void *arg0, s32 arg1) {
-    extern u8 lbl_803DC9E0[];
 
     if (arg0 != NULL) {
         DelObj4 *obj = M2C_FIELD(arg0, DelObj4 **, 0x38);
-        M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DC9E0;
+        M2C_FIELD(arg0, u8 **, 0x10) = (u8 *)lbl_803DC9E0;
         delete obj;
         M2C_FIELD(arg0, void **, 0x38) = NULL;
         fn_80022964();
@@ -1667,6 +1676,33 @@ void fn_80009D9C(s32 arg0) {
     lbl_8056FC28 = var_r3;
 }
 
+void *fn_80009FA4(void *, s32);
+void fn_8000A034(void *);
+void fn_8000A1E8(void *);
+void *lbl_803DCA40[14] = {
+    0, 0, fn_80009FA4, fn_803ABC60,
+    fn_803ABC64, fn_8000A034, fn_803ABC6C, fn_8000A1E8,
+    fn_803ABC74, fn_803ABC78, fn_803ABC7C, fn_803ABC80,
+    fn_803ABC88, fn_800074F8
+};
+char lbl_803DCA78[0x148] =
+    "def+/MOVIE\0"
+    "def+\0"
+    "/DISK1/SOUND/BGM\0"
+    "[SYS]ADX WORK SIZE CALC:0x%08x\0"
+    "[SYS][ERR]ADXBGM Work Size Error(0x%08x).\0"
+    "[SYS]ADXBGM Work Size OK(0x%08x).\0"
+    "[SYS][ERR]Voice Work Size Error(0x%08x).\0"
+    "[SYS]Voice Work Size OK(0x%08x).\0"
+    "def+SOUND/SE\0"
+    "s0s_01.sdb\0"
+    "Runtime Debug Enable\n\0"
+    "Runtime Debug Disable\n\0"
+    "vl0.afs\0"
+    "VOICE/vl0.afs\0"
+    "vl1.afs\0"
+    "VOICE/vl1.afs";
+
 void *fn_80009DE0(void *arg0,s32 arg1) {
 M2C_UNK fn_800177E8();
 s32 fn_80381540(void);
@@ -1676,7 +1712,6 @@ void fn_80011D28(s32,void *);void fn_80011DCC(s32,void *);
 M2C_UNK fn_8000ECA8(void *,...);
 s32 fn_8000F60C(s32);
 void fn_8000A33C(s32,s32);
-extern char lbl_803DCA78[];
 fn_800177E8(arg0,arg1);
 M2C_FIELD(arg0,void **,0x10)=lbl_803DCA40;
 M2C_FIELD(arg0,s32 *,0x34)=0;
@@ -1727,7 +1762,6 @@ extern "C" u32 fn_80010730();
 extern "C" M2C_UNK fn_800174CC();
 extern "C" M2C_UNK fn_800174E4();
 extern "C" void *fn_8001787C(s32);
-extern "C" char lbl_803DCA78[];
 extern "C" void *lbl_8043B948[];
 extern "C" void fn_8000A034(void *arg0) {
     void *p;
@@ -1796,24 +1830,22 @@ s32 fn_8000F1B8();
 s32 fn_80010EB0(); s32 fn_800117C8(); s32 fn_8001142C(); s32 fn_800116AC(); s32 fn_8036C3A0(); s32 fn_803738B4();
 void fn_800ADB50(s32,s32,f32,f32,f32);
 void fn_80360E18(s32); void fn_80360E3C(); void fn_80360EA0();
-void fn_8039F0F0(void *,...);
-extern char lbl_803DCA78[];
-extern const f32 lbl_80570C48,lbl_80570C4C,lbl_80570C50,lbl_80570C54,lbl_80570C58,lbl_80570C5C,lbl_80570C60,lbl_80570C64;
+void fn_8039F0F0(f32,f32,const char *,...);
 if(M2C_FIELD(arg0,u32*,0x34)==3) {
 if(M2C_FIELD(arg0,s32*,0x40)!=0 && M2C_FIELD(arg0,s32*,0x38)>0) {
 fn_80360E3C(); fn_80360E18(12);
-if(fn_8000F1B8()) fn_8039F0F0(lbl_803DCA78+0xEE,lbl_80570C48,lbl_80570C4C);
-else fn_8039F0F0(lbl_803DCA78+0x104,lbl_80570C48,lbl_80570C4C);
+if(fn_8000F1B8()) fn_8039F0F0(50.0f,70.0f,lbl_803DCA78+0xEE);
+else fn_8039F0F0(50.0f,70.0f,lbl_803DCA78+0x104);
 fn_80360EA0();
 if(M2C_FIELD(arg0,s32*,0x38)==1) M2C_FIELD(arg0,s32*,0x40)=0;
 }
 if(M2C_FIELD(arg0,s32*,0x3C)) {
-fn_800ADB50(fn_80010EB0(),0x4D,lbl_80570C50,lbl_80570C54,lbl_80570C58);
-fn_800ADB50(fn_800117C8(),0x54,lbl_80570C5C,lbl_80570C54,lbl_80570C58);
-fn_800ADB50(fn_8001142C(),0x41,lbl_80570C50,lbl_80570C60,lbl_80570C58);
-fn_800ADB50(fn_800116AC(),0x42,lbl_80570C5C,lbl_80570C60,lbl_80570C58);
-fn_800ADB50(fn_8036C3A0(),0x4F,lbl_80570C50,lbl_80570C64,lbl_80570C58);
-fn_800ADB50(fn_803738B4(),0x54,lbl_80570C5C,lbl_80570C64,lbl_80570C58);
+fn_800ADB50(fn_80010EB0(),0x4D,620.0f,120.0f,80.0f);
+fn_800ADB50(fn_800117C8(),0x54,635.0f,120.0f,80.0f);
+fn_800ADB50(fn_8001142C(),0x41,620.0f,220.0f,80.0f);
+fn_800ADB50(fn_800116AC(),0x42,635.0f,220.0f,80.0f);
+fn_800ADB50(fn_8036C3A0(),0x4F,620.0f,320.0f,80.0f);
+fn_800ADB50(fn_803738B4(),0x54,635.0f,320.0f,80.0f);
 }
 }
 }
@@ -1825,8 +1857,7 @@ void fn_8000A33C(s32 arg0, s32 arg1) {
     u32 fn_8000D5CC();
     M2C_UNK fn_80011C08(void *, void *, s32 *);
     M2C_UNK fn_80011C54();
-    extern char lbl_803DCA78[];
-    s32 args[3];
+        s32 args[3];
 
     args[0] = 0;
     args[1] = 0xCE4;
@@ -1879,16 +1910,23 @@ void fn_8000A410(void *arg0) {
     }
 }
 
+void *fn_8000A578(void *, s32);
+void *lbl_803DCBC0[14] = {
+    0, 0, fn_8000A578, fn_803ABC60,
+    fn_803ABC64, fn_8000A410, fn_803ABC6C, fn_803ABC70,
+    fn_803ABC74, fn_803ABC78, fn_803ABC7C, fn_803ABC80,
+    fn_803ABC88, fn_800074F8
+};
+
 void *fn_8000A500(s32 arg0) {
     M2C_UNK fn_800177E8(void *, s32);
     void *fn_8001787C(s32);
-    extern u8 lbl_803DCBC0[];
     void *temp_r3;
 
     temp_r3 = fn_8001787C(0x40);
     if (temp_r3 != NULL) {
         fn_800177E8(temp_r3, arg0);
-        M2C_FIELD(temp_r3, u8 **, 0x10) = lbl_803DCBC0;
+        M2C_FIELD(temp_r3, u8 **, 0x10) = (u8 *)lbl_803DCBC0;
         M2C_FIELD(temp_r3, s32 *, 0x34) = 0;
         M2C_FIELD(temp_r3, s32 *, 0x3C) = 0;
         M2C_FIELD(temp_r3, s32 *, 0x38) = 0;
@@ -1910,14 +1948,30 @@ void *fn_8000A578(void *arg0, s32 arg1) {
     return arg0;
 }
 
+char lbl_803DCBF8[35] = "[SYS]SysReserved:READED MESSAGE : ";
+char lbl_803DCC1C[35] = "[SYS]SysReserved:VIBRATION      : ";
+char lbl_803DCC40[35] = "[SYS]SysReserved:PICTURE        : ";
+char lbl_803DCC64[35] = "[SYS]SysReserved:VOICE TABLE 0  : ";
+char lbl_803DCC88[35] = "[SYS]SysReserved:VOICE TABLE 1  : ";
+char lbl_803DCCAC[35] = "[SYS]SysReserved:VIB STREAM     : ";
+char lbl_803DCCD0[35] = "[SYS]SysReserved:GR BIND DATA   : ";
+char lbl_803DCCF4[35] = "[SYS]SysReserved:SCRIPT TABLE   : ";
+char lbl_803DCD18[35] = "[SYS]SysReserved:TEMPORARY      : ";
+char *lbl_803DCD3C[9] = {
+    lbl_803DCBF8, lbl_803DCC1C, lbl_803DCC40, lbl_803DCC64,
+    lbl_803DCC88, lbl_803DCCAC, lbl_803DCCD0, lbl_803DCCF4,
+    lbl_803DCD18
+};
+char lbl_803DCD60[0x40] =
+    "%s0x%08x-0x%08x,0x%08x\0"
+    "[Sys][Err]Memory Mapping ID Error.";
+
 #pragma use_lmw_stmw on
 void fn_8000A5D0(void) {
     s32 fn_8000A718(u32);
     s32 fn_8000A770(u32);
     M2C_UNK fn_8000ECA8(void *, ...);
     s32 fn_8000F660(s32);
-    extern char *lbl_803DCD3C[];
-    extern char lbl_803DCD60[];
     extern s32 lbl_8043A180[];
     s32 base;
     s32 off;
@@ -1947,7 +2001,6 @@ void fn_8000A5D0(void) {
 
 s32 fn_8000A718(u32 arg0) {
     void fn_8000ED4C(const char *, ...);
-    extern char lbl_803DCD60[];
     extern s32 lbl_8043A180[];
     u32 idx;
 
@@ -1961,7 +2014,6 @@ s32 fn_8000A718(u32 arg0) {
 
 s32 fn_8000A770(u32 arg0) {
     void fn_8000ED4C(const char *, ...);
-    extern char lbl_803DCD60[];
     extern s32 lbl_8043A180[];
 
     if (arg0 >= 9U) {
@@ -1971,11 +2023,20 @@ s32 fn_8000A770(u32 arg0) {
     return lbl_8043A180[arg0 * 2];
 }
 
+void *fn_8000A88C(void *, s32);
+void fn_8000A8E4(void *);
+void fn_8000AF10(void *);
+void *lbl_803DCDA0[14] = {
+    0, 0, fn_8000A88C, fn_803ABC60,
+    fn_803ABC64, fn_8000A8E4, fn_803ABC6C, fn_8000AF10,
+    fn_803ABC74, fn_803ABC78, fn_803ABC7C, fn_803ABC80,
+    fn_803ABC88, fn_8000AFF4
+};
+
 #pragma use_lmw_stmw on
 void *fn_8000A7C0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 fn_80010EB0();
     M2C_UNK fn_800177E8();
-    extern M2C_UNK lbl_803DCDA0[14];
     union {
         u32 word;
         struct {
@@ -1985,7 +2046,7 @@ void *fn_8000A7C0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) 
     } flags;
 
     fn_800177E8(arg0, arg1);
-    M2C_FIELD(arg0, M2C_UNK **, 0x10) = lbl_803DCDA0;
+    M2C_FIELD(arg0, M2C_UNK **, 0x10) = (M2C_UNK *)lbl_803DCDA0;
     M2C_FIELD(arg0, s32 *, 0) = 0x50494453;
     M2C_FIELD(arg0, s32 *, 0x34) = arg5;
     M2C_FIELD(arg0, s32 *, 0x38) = 0;
@@ -2029,6 +2090,8 @@ void *fn_8000A88C(void *arg0, s32 arg1) {
     return arg0;
 }
 
+char lbl_803DCDD8[0x30] = "[Sys][Err]Diamante Player Critical Error.";
+
 static inline u32 LoaderBusy_8000A8E4(void *loader) {
     return *(void **)loader ? M2C_FIELD(*(void **)loader, u32 *, 4) & 0x80000000 : 0;
 }
@@ -2058,7 +2121,6 @@ void fn_8000A8E4(void *arg0) {
     void fn_8000ED4C(const char *, ...);
     void fn_8001FEC0(void *, void *, s32, s32);
     extern u8 lbl_8043B210[];
-    extern char lbl_803DCDD8[];
     typedef struct { u32 busy : 1; u32 error : 1; u32 ready : 1; u32 rest : 29; } Flags;
     void *p;
     u32 n;
@@ -2324,14 +2386,13 @@ s32 fn_8000B214(void *arg0, u32 arg1) {
     M2C_UNK fn_8001AC78(s32, s32, u32, M2C_UNK, M2C_UNK, M2C_UNK);
     s32 fn_8001BB14(M2C_UNK);
     u32 fn_8001ED38(s32);
-    extern f32 lbl_80570C70;
     s32 temp_r3;
 
     if (arg1 < fn_8001ED38(M2C_FIELD(arg0, s32 *, 0x64))) {
         fn_8000B2C0(arg0, arg1);
         temp_r3 = fn_8001BB14(0xD0);
         if (temp_r3 != 0) {
-            temp_r3 = fn_8001A024(lbl_80570C70);
+            temp_r3 = fn_8001A024(1.0f);
         }
         M2C_FIELD(arg0, s32 **, 0x68)[arg1] = temp_r3;
         fn_8001AC78(M2C_FIELD(arg0, s32 **, 0x68)[arg1], M2C_FIELD(arg0, s32 *, 0x64), arg1, 0, 0, 0);
@@ -2378,7 +2439,6 @@ s32 fn_8000B3AC(void *arg0, u32 arg1) {
     M2C_UNK fn_8001AC78(s32, s32, u32, M2C_UNK, M2C_UNK, M2C_UNK);
     s32 fn_8001BB14(M2C_UNK);
     u32 fn_8001ED38(s32);
-    extern f32 lbl_80570C70;
     s32 temp_r3;
     s32 var_r31;
 
@@ -2386,7 +2446,7 @@ s32 fn_8000B3AC(void *arg0, u32 arg1) {
         temp_r3 = fn_8001BB14(0xD0);
         var_r31 = temp_r3;
         if (temp_r3 != 0) {
-            var_r31 = fn_8001A024(lbl_80570C70);
+            var_r31 = fn_8001A024(1.0f);
         }
         fn_8001AC78(var_r31, M2C_FIELD(arg0, s32 *, 0x64), arg1, 0, 0, 0);
         return var_r31;
@@ -2398,6 +2458,201 @@ void fn_8000B440(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x78) = arg1;
 }
 
+void fn_8000F1D0(); void fn_800DB724(); void fn_800CD034(); void fn_80212768(); void fn_801A25E4();
+extern u8 lbl_803B34A0[], lbl_803B34F0[], lbl_803B3560[], lbl_803B35C0[], lbl_803B3680[], lbl_803B36E0[],
+    lbl_803B3740[], lbl_803B37A0[], lbl_803B3800[], lbl_803B3860[], lbl_803B3908[];
+extern char lbl_8056EBC4[], lbl_8056EBCC[], lbl_8056EBD4[], lbl_8056EBDC[], lbl_8056EBE4[], lbl_8056EBEC[], lbl_8056EBF4[],
+    lbl_8056EBFC[], lbl_8056EC04[], lbl_8056EC0C[], lbl_8056EC14[], lbl_8056EC1C[], lbl_8056EC24[], lbl_8056EC2C[];
+extern char lbl_8056EC38[], lbl_8056EC40[], lbl_8056EC48[], lbl_8056EC50[];
+extern s32 lbl_8043A1C8[];
+
+typedef struct {
+    s32 id;
+    char *name;
+    void *func;
+    void *arg0;
+    void *arg1;
+    void *arg2;
+    s32 flag;
+} SeqEntry803DD228;
+
+char lbl_803DCE08[12] = "First Read.";
+char lbl_803DCE14[18] = "Script Permanence";
+char lbl_803DCE28[25] = "Script Debug Flag Editor";
+char lbl_803DCE44[17] = "Vibrator Control";
+char lbl_803DCE58[33] = "Sakura5 ADV Parameter Initialize";
+char lbl_803DCE7C[23] = "Movie & Sound Manager.";
+char lbl_803DCE98[24] = "Sakura5 System Control.";
+char lbl_803DCEB0[19] = "MemoryCard Manager";
+char lbl_803DCEC4[17] = "SaveLoad Manager";
+char lbl_803DCED8[17] = "System Monitors.";
+char lbl_803DCEEC[19] = "Disk Cache Manager";
+char lbl_803DCF00[14] = "Bport Control";
+char lbl_803DCF10[15] = "Debug Command.";
+char lbl_803DCF20[17] = "Acrobata Control";
+char lbl_803DCF34[14] = "Parts Manager";
+char lbl_803DCF44[13] = "Text Manager";
+char lbl_803DCF54[17] = "Debug Log Viewer";
+char lbl_803DCF68[14] = "Script System";
+char lbl_803DCF78[13] = "Wipe Manager";
+char lbl_803DCF88[10] = "MARS Core";
+char lbl_803DCF94[25] = "Sakura5 ADV System Setup";
+char lbl_803DCFB0[29] = "Sakura5 System Sound Manager";
+char lbl_803DCFD0[14] = "Main Sequence";
+char lbl_803DCFE0[11] = "Title Menu";
+char lbl_803DCFEC[19] = "Eyecatch Interface";
+char lbl_803DD000[16] = "Adv Camera Test";
+char lbl_803DD010[15] = "Adv WLips Test";
+char lbl_803DD020[18] = "Adv TokyoGameShow";
+char lbl_803DD034[12] = "Adv # 1 - 1";
+char lbl_803DD040[12] = "Adv # 1 - 2";
+char lbl_803DD04C[12] = "Adv # 1 - 3";
+char lbl_803DD058[12] = "Adv # 1 - 4";
+char lbl_803DD064[12] = "Adv # 2 - 1";
+char lbl_803DD070[12] = "Adv # 2 - 2";
+char lbl_803DD07C[12] = "Adv # 2 - 3";
+char lbl_803DD088[12] = "Adv # 2 - 4";
+char lbl_803DD094[12] = "Adv # 2 - 5";
+char lbl_803DD0A0[12] = "Adv # 2 - 6";
+char lbl_803DD0AC[12] = "Adv # 3 - 1";
+char lbl_803DD0B8[12] = "Adv # 3 - 2";
+char lbl_803DD0C4[12] = "Adv # 3 - 3";
+char lbl_803DD0D0[12] = "Adv # 3 - 4";
+char lbl_803DD0DC[12] = "Adv # 3 - 5";
+char lbl_803DD0E8[12] = "Adv # 3 - 6";
+char lbl_803DD0F4[12] = "Adv # 4 - 1";
+char lbl_803DD100[12] = "Adv # 4 - 2";
+char lbl_803DD10C[12] = "Adv # 4 - 3";
+char lbl_803DD118[12] = "Adv # 4 - 4";
+char lbl_803DD124[12] = "Adv # 5 - 1";
+char lbl_803DD130[12] = "Adv # 5 - 2";
+char lbl_803DD13C[12] = "Adv # 5 - 3";
+char lbl_803DD148[12] = "Adv # 5 - 4";
+char lbl_803DD154[12] = "Adv # 5 - 5";
+char lbl_803DD160[12] = "Adv # 6 - 1";
+char lbl_803DD16C[12] = "Adv # 6 - 2";
+char lbl_803DD178[12] = "Adv # 6 - 3";
+char lbl_803DD184[12] = "Adv # 6 - 4";
+char lbl_803DD190[12] = "Adv # 7 - 1";
+char lbl_803DD19C[12] = "Adv # 7 - 2";
+char lbl_803DD1A8[12] = "Adv # 7 - 3";
+char lbl_803DD1B4[12] = "Adv # 7 - 4";
+char lbl_803DD1C0[12] = "Adv # 7 - 5";
+char lbl_803DD1CC[12] = "Adv # 7 - 6";
+char lbl_803DD1D8[12] = "Adv # 7 - 7";
+char lbl_803DD1E4[12] = "Adv # 8 - 1";
+char lbl_803DD1F0[12] = "Adv # 8 - 2";
+char lbl_803DD1FC[12] = "Adv # 8 - 3";
+char lbl_803DD208[16] = "Adv Longest Day";
+char lbl_803DD218[11] = "Adv Resume";
+SeqEntry803DD228 lbl_803DD228[76] = {
+    { 0, lbl_803DCFD0, fn_8000F1D0, lbl_803B3560, lbl_803B34A0, lbl_803B34F0, 1 },
+    { 1, lbl_803DCFE0, fn_800DB724, lbl_803B3560, lbl_803B34A0, lbl_803B34F0, 1 },
+    { 100, lbl_803DCFEC, fn_800CD034, lbl_803B3560, lbl_803B34A0, lbl_803B34F0, 0 },
+    { 0, 0, 0, 0, 0, 0, 0 },
+    { 1005, lbl_803DD000, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 0 },
+    { 1006, lbl_803DD010, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 0 },
+    { 1007, lbl_803DD020, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 0 },
+    { 0, 0, 0, 0, 0, 0, 0 },
+    { 1010, lbl_803DD034, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
+    { 1011, lbl_803DD040, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
+    { 1012, lbl_803DD04C, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
+    { 1013, lbl_803DD058, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
+    { 0, 0, 0, 0, 0, 0, 0 },
+    { 1020, lbl_803DD064, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
+    { 1021, lbl_803DD070, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
+    { 1022, lbl_803DD07C, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
+    { 1023, lbl_803DD088, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
+    { 1024, lbl_803DD094, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
+    { 1025, lbl_803DD0A0, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
+    { 0, 0, 0, 0, 0, 0, 0 },
+    { 1030, lbl_803DD0AC, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
+    { 1031, lbl_803DD0B8, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
+    { 1032, lbl_803DD0C4, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
+    { 1033, lbl_803DD0D0, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
+    { 1034, lbl_803DD0DC, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
+    { 1035, lbl_803DD0E8, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
+    { 0, 0, 0, 0, 0, 0, 0 },
+    { 1040, lbl_803DD0F4, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
+    { 1041, lbl_803DD100, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
+    { 1042, lbl_803DD10C, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
+    { 1043, lbl_803DD118, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
+    { 0, 0, 0, 0, 0, 0, 0 },
+    { 1050, lbl_803DD124, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
+    { 1051, lbl_803DD130, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
+    { 1052, lbl_803DD13C, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
+    { 1053, lbl_803DD148, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
+    { 1054, lbl_803DD154, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
+    { 0, 0, 0, 0, 0, 0, 0 },
+    { 1060, lbl_803DD160, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
+    { 1061, lbl_803DD16C, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
+    { 1062, lbl_803DD178, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
+    { 1063, lbl_803DD184, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
+    { 0, 0, 0, 0, 0, 0, 0 },
+    { 1070, lbl_803DD190, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 2 },
+    { 1071, lbl_803DD19C, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 2 },
+    { 1072, lbl_803DD1A8, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 2 },
+    { 1073, lbl_803DD1B4, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 2 },
+    { 1074, lbl_803DD1C0, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 2 },
+    { 1075, lbl_803DD1CC, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 2 },
+    { 1076, lbl_803DD1D8, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 2 },
+    { 0, 0, 0, 0, 0, 0, 0 },
+    { 1080, lbl_803DD1E4, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 2 },
+    { 1081, lbl_803DD1F0, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 2 },
+    { 1082, lbl_803DD1FC, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 2 },
+    { 0, 0, 0, 0, 0, 0, 0 },
+    { 1100, lbl_803DD208, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 0 },
+    { 0, 0, 0, 0, 0, 0, 0 },
+    { 1900, lbl_803DD218, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 0 },
+    { 0, 0, 0, 0, 0, 0, 0 },
+    { 2001, lbl_8056EBC4, fn_801A25E4, 0, lbl_803B34A0, lbl_803B34F0, 1 },
+    { 2002, lbl_8056EBCC, fn_801A25E4, 0, lbl_803B34A0, lbl_803B34F0, 1 },
+    { 2003, lbl_8056EBD4, fn_801A25E4, 0, lbl_803B34A0, lbl_803B34F0, 1 },
+    { 2004, lbl_8056EBDC, fn_801A25E4, 0, lbl_803B34A0, lbl_803B34F0, 1 },
+    { 2005, lbl_8056EBE4, fn_801A25E4, lbl_803B3680, lbl_803B34A0, lbl_803B34F0, 1 },
+    { 2006, lbl_8056EBEC, fn_801A25E4, lbl_803B36E0, lbl_803B34A0, lbl_803B34F0, 1 },
+    { 2007, lbl_8056EBF4, fn_801A25E4, 0, lbl_803B34A0, lbl_803B34F0, 1 },
+    { 2008, lbl_8056EBFC, fn_801A25E4, 0, lbl_803B34A0, lbl_803B34F0, 2 },
+    { 2009, lbl_8056EC04, fn_801A25E4, lbl_803B3740, lbl_803B34A0, lbl_803B34F0, 2 },
+    { 2010, lbl_8056EC0C, fn_801A25E4, lbl_803B37A0, lbl_803B34A0, lbl_803B34F0, 2 },
+    { 2011, lbl_8056EC14, fn_801A25E4, 0, lbl_803B34A0, lbl_803B34F0, 2 },
+    { 2012, lbl_8056EC1C, fn_801A25E4, 0, lbl_803B34A0, lbl_803B34F0, 2 },
+    { 2013, lbl_8056EC24, fn_801A25E4, lbl_803B3800, lbl_803B34A0, lbl_803B34F0, 2 },
+    { 2014, lbl_8056EC2C, fn_801A25E4, 0, lbl_803B34A0, lbl_803B34F0, 2 },
+    { 0, 0, 0, 0, 0, 0, 0 },
+    { 0, 0, 0, 0, 0, 0, 0 },
+    { -1, 0, 0, 0, 0, 0, 0 },
+};
+char lbl_803DDA78[12] = "SIO2MAN.IRX";
+char lbl_803DDA84[11] = "PADMAN.IRX";
+char lbl_803DDA90[10] = "LIBSD.IRX";
+char lbl_803DDA9C[11] = "SDRDRV.IRX";
+char lbl_803DDAA8[12] = "MODHSYN.IRX";
+char lbl_803DDAB4[12] = "MODMIDI.IRX";
+char lbl_803DDAC0[12] = "MODMSIN.IRX";
+char lbl_803DDACC[12] = "MODSESQ.IRX";
+char lbl_803DDAD8[12] = "MODSEIN.IRX";
+char lbl_803DDAE4[11] = "SKDRV2.IRX";
+char lbl_803DDAF0[9] = "sdinit=1";
+char lbl_803DDAFC[10] = "MCMAN.IRX";
+char lbl_803DDB08[11] = "MCSERV.IRX";
+char lbl_803DDB14[13] = "CRI_ADXI.IRX";
+char lbl_803DDB24[9] = "sdinit=0";
+char lbl_803DDB30[38] = "                Sakura Wars 5 ( Wii )";
+char lbl_803DDB58[34] = "              Feb 24 2010 version";
+char lbl_803DDB7C[12] = "MODULES.IRX";
+char lbl_803DDB88[14] = "FIRSTREAD.BIN";
+void *lbl_803DDB98[8] = {
+    lbl_803DDB30, lbl_803DDB58, lbl_803DD228, lbl_803B3860,
+    lbl_803DDB7C, lbl_8043A1C8, lbl_803DDB88, lbl_803B3908
+};
+char lbl_803DDBB8[10] = "ADV_MOVE\n";
+void *lbl_803DDBC4[5] = {
+    lbl_8056EC38, lbl_8056EC40, lbl_8056EC48, lbl_803DDBB8,
+    lbl_8056EC50
+};
+char lbl_803DDBD8[13] = "savefile.dat";
+
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma dont_inline on
@@ -2405,7 +2660,6 @@ void main(s32 arg0,s32 arg1){
 M2C_UNK fn_80017BA8(void *); M2C_UNK fn_803A0088(); M2C_UNK fn_8000F800(); M2C_UNK fn_8000F8D8();
 s32 fn_8000F660(s32);s32 fn_8000F60C(s32);
 M2C_UNK fn_8000EF2C(void *,s32); M2C_UNK fn_800117D0(s32,s32);
-extern u8 lbl_803DDB98[32]; extern u8 lbl_803DDBC4[20]; extern s32 lbl_8043A1C8[18];
 s32 *p;
 fn_80017BA8(lbl_803DDB98);fn_803A0088();fn_8000F800();fn_8000F8D8();fn_8000A5D0();p=lbl_8043A1C8;
 *p++=fn_8000F660(5);*p++=fn_8000F60C(5);
@@ -2420,3 +2674,21 @@ fn_80017BA8(lbl_803DDB98);fn_803A0088();fn_8000F800();fn_8000F8D8();fn_8000A5D0(
 }
 #pragma dont_inline reset
 
+extern void *lbl_8056EBC0;
+
+void fn_8000B590(void) {
+    void *v = lbl_8056EBC0;
+    lbl_803DD228[59].arg0 = v;
+    lbl_803DD228[60].arg0 = v;
+    lbl_803DD228[61].arg0 = v;
+    lbl_803DD228[62].arg0 = v;
+    lbl_803DD228[65].arg0 = v;
+    lbl_803DD228[66].arg0 = v;
+    lbl_803DD228[69].arg0 = v;
+    lbl_803DD228[70].arg0 = v;
+    lbl_803DD228[72].arg0 = v;
+}
+
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B3084)(void) = (void (*)(void))fn_8000B590;
+#pragma force_active reset

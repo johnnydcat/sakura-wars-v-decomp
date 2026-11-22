@@ -2236,7 +2236,6 @@ extern "C" s32 fn_80010514(const void *arg0) {
  void fn_8037C1B8(void);
  extern const u8 lbl_803B3F30[];
  extern s32 lbl_8056FC90, lbl_8056FC94, lbl_8056FC98, lbl_8056FC9C;
- extern const f32 lbl_80570CE0;
  struct { const u8 *name; s32 a; s32 b; s32 c; s32 d; s32 e; s32 f; s32 g; } info;
  u32 size;
  lbl_8056FC98 = 0;
@@ -2258,7 +2257,7 @@ extern "C" s32 fn_80010514(const void *arg0) {
  info.f = M2C_FIELD(arg0, s32 *, 0x48);
  info.g = M2C_FIELD(arg0, s32 *, 0x30);
  fn_80375B94(&info, 1);
- fn_803B0E0C(2, lbl_80570CE0);
+ fn_803B0E0C(2, 59.94f);
  fn_8001067C();
  fn_8037BF8C();
  fn_8000D6C8();

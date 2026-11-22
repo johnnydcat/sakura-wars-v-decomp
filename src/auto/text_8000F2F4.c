@@ -1637,7 +1637,6 @@ s32 fn_8000F2F4(s32 arg0) {
 #pragma opt_propagation off
 extern "C" void fn_8000F39C(const void *arg0) {
 extern s32 lbl_8043B210[24];
-extern const f32 lbl_80570CA0, lbl_80570CA4, lbl_80570CA8;
 const Unk8000F39C *src = (const Unk8000F39C *)arg0;
 M2C_FIELD(lbl_8043B210,u32*,0) = src->unk0;
 ((Unk8000F39C *)lbl_8043B210)->unk4 = src->unk4;
@@ -1660,10 +1659,10 @@ M2C_FIELD(lbl_8043B210,u32*,0) = src->unk0;
 ((Unk8000F39C *)lbl_8043B210)->unk54 = src->unk54;
 ((Unk8000F39C *)lbl_8043B210)->unk58 = src->unk58;
 ((Unk8000F39C *)lbl_8043B210)->unk5C = src->unk5C;
-((Unk8000F39C *)lbl_8043B210)->unk40 = lbl_80570CA0/(f32)src->unk0;
-((Unk8000F39C *)lbl_8043B210)->unk44 = lbl_80570CA4;
-((Unk8000F39C *)lbl_8043B210)->unk48 = lbl_80570CA8;
-((Unk8000F39C *)lbl_8043B210)->unk4C = lbl_80570CA8;
+((Unk8000F39C *)lbl_8043B210)->unk40 = 60.0f/(f32)src->unk0;
+((Unk8000F39C *)lbl_8043B210)->unk44 = 1.0f;
+((Unk8000F39C *)lbl_8043B210)->unk48 = 0.0f;
+((Unk8000F39C *)lbl_8043B210)->unk4C = 0.0f;
 }
 #pragma pop
 #pragma cplusplus off
@@ -1700,10 +1699,9 @@ s32 fn_8000F540(void *arg0, void *arg1) {
     s32 fn_8000F60C(u32);
     s32 fn_8000F660(u32);
     s32 fn_80372650(void *);
-    extern const f32 lbl_80570CB8;
     s32 ret;
 
-    M2C_FIELD(arg0, f32 *, 0xC) = lbl_80570CB8;
+    M2C_FIELD(arg0, f32 *, 0xC) = 59.94f;
     M2C_FIELD(arg0, u32 *, 4) = M2C_FIELD(arg1, u16 *, 4);
     M2C_FIELD(arg0, u32 *, 8) = M2C_FIELD(arg1, u16 *, 6);
     M2C_FIELD(arg0, u32 *, 0x10) = M2C_FIELD(arg1, u32 *, 0);

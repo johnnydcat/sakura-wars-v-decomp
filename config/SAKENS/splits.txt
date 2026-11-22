@@ -16,9 +16,6 @@ Sections:
 auto_data/sbss2_80575CA0.c:
 	.sbss2      start:0x80575CA0 end:0x80575CB0
 
-auto_data/sdata2_80570C40.c:
-	.sdata2     start:0x80570C40 end:0x80570C68
-
 auto_data/sbss_8056FC20.c:
 	.sbss       start:0x8056FC20 end:0x8056FD38
 
@@ -28,47 +25,28 @@ auto_data/sdata_8056EBC0.c:
 auto_data/bss_8043A180.c:
 	.bss        start:0x8043A180 end:0x8043BA68
 
-auto_data/data_803DC9E0.c:
-	.data       start:0x803DC9E0 end:0x803DCA18
-
 auto_data/rodata_803B3220.c:
 	.rodata     start:0x803B3220 end:0x803B78E8
 
 auto/text_800067A0.c:
-	.text       start:0x800067A0 end:0x8000B590
-	.data       start:0x803DCA18 end:0x803DCA3C
-	.sdata2     start:0x80570C68 end:0x80570C70
-
-auto_data/sdata2_80570C70.c:
-	.sdata2     start:0x80570C70 end:0x80570C78
-
-auto_data/data_803DCA3C.c:
-	.data       start:0x803DCA3C end:0x803DFB90
-
-auto/text_8000B590.c:
-	.text       start:0x8000B590 end:0x8000B5C4
+	.text       start:0x800067A0 end:0x8000B5C4
 	.ctors      start:0x803B3084 end:0x803B3088
+	.data       start:0x803DC9E0 end:0x803DDBE8
+	.sdata2     start:0x80570C40 end:0x80570C78
 
 auto/text_8000B5C4.c:
 	.text       start:0x8000B5C4 end:0x8000EEEC
-	.sdata2     start:0x80570C78 end:0x80570C80
-
-auto_data/sdata2_80570C80.c:
-	.sdata2     start:0x80570C80 end:0x80570C90
+	.data       start:0x803DDBE8 end:0x803DFB20
+	.sdata2     start:0x80570C78 end:0x80570C88
 
 auto/text_8000EEEC.c:
 	.text       start:0x8000EEEC end:0x8000F2F4
-	.sdata2     start:0x80570C90 end:0x80570CA0
-
-auto_data/sdata2_80570CA0.c:
-	.sdata2     start:0x80570CA0 end:0x80570CB0
+	.data       start:0x803DFB20 end:0x803DFB90
+	.sdata2     start:0x80570C88 end:0x80570CA0
 
 auto/text_8000F2F4.c:
 	.text       start:0x8000F2F4 end:0x8000F60C
-	.sdata2     start:0x80570CB0 end:0x80570CB8
-
-auto_data/sdata2_80570CB8.c:
-	.sdata2     start:0x80570CB8 end:0x80570CC0
+	.sdata2     start:0x80570CA0 end:0x80570CC0
 
 auto/text_8000F60C.c:
 	.text       start:0x8000F60C end:0x8000FAB4
@@ -83,14 +61,11 @@ auto_data/data_803DFBE8.c:
 
 auto/text_8000FAB4.c:
 	.text       start:0x8000FAB4 end:0x80010CC0
-	.sdata2     start:0x80570CD8 end:0x80570CE0
-
-auto_data/sdata2_80570CE0.c:
-	.sdata2     start:0x80570CE0 end:0x80570CF0
+	.sdata2     start:0x80570CD8 end:0x80570CE8
 
 auto/text_80010CC0.c:
 	.text       start:0x80010CC0 end:0x80011DF4
-	.sdata2     start:0x80570CF0 end:0x80570CF8
+	.sdata2     start:0x80570CE8 end:0x80570CF8
 
 auto_data/sdata2_80570CF8.c:
 	.sdata2     start:0x80570CF8 end:0x80570E48
