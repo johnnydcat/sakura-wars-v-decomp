@@ -722,7 +722,6 @@ void AxVoice::SetRmtMix(const RemoteMixParam& rParam) {
     mVpb.SetVoiceRmtMix(mix);
 }
 
-
 void AxVoice::SetSrc(f32 ratio, bool initialUpdate)
 {
 	ut::AutoInterruptLock lock;

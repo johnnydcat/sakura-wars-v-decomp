@@ -39,7 +39,6 @@
 #include <bt_trace.h>
 #include <data_types.h>  // UINT32
 
-#define IS_BTE
 #include "context_rvl.h"
 
 /*******************************************************************************

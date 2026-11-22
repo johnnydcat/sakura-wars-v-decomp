@@ -88,7 +88,6 @@ extern OSMutex sLoadBufferMutex__Q44nw4r3snd6detail10StrmPlayer;	// StrmPlayer::
 }
 
 #define SAKENS_W(p, off) (*(u32 *)((u8 *)(p) + (off)))
-#define SAKENS_B(p, off) (*(u8 *)((u8 *)(p) + (off)))
 
 namespace {
 /* StrmPlayer's layout as its constructor and destructor see it */
@@ -584,10 +583,6 @@ void StrmPlayer::InitParam()
 	}
 }
 
-#pragma push
-
-#pragma ppc_iro_level 0 // somehow this got turned off???
-
 bool StrmPlayer::LoadHeader(ut::FileStream *fileStream,
                             StartOffsetType startOffsetType, int startOffset)
 {
@@ -680,12 +675,6 @@ bool StrmPlayer::LoadHeader(ut::FileStream *fileStream,
 	return true;
 }
 
-#pragma pop
-
-#pragma push
-
-#pragma ppc_iro_level 0 // somehow this got turned off???
-
 bool StrmPlayer::LoadStreamData(ut::FileStream *fileStream, int offset,
                                 u32 size ATTR_UNUSED, u32 blockSize,
                                 int bufferBlockIndex, bool needUpdateAdpcmLoop)
@@ -759,8 +748,6 @@ bool StrmPlayer::LoadStreamData(ut::FileStream *fileStream, int offset,
 
 	return true;
 }
-
-#pragma pop // ?????
 
 bool StrmPlayer::SetupPlayer()
 {

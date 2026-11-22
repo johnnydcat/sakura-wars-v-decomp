@@ -56,8 +56,6 @@
  * local function declarations
  */
 
-static int port_write(tPORT* p_port, BT_HDR* p_buf);
-
 /*******************************************************************************
  * functions
  */

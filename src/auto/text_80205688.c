@@ -10,7 +10,6 @@ extern void *lbl_8040A794[];
 extern void *lbl_8040A7A0[];
 extern void *lbl_8040A7AC[];
 extern void *lbl_8040A7B8[];
-#pragma push
 #pragma readonly_strings on
 const char *lbl_8056F568 = "FaceEffect";
 const char *lbl_8056F56C = "Effect";
@@ -19,9 +18,7 @@ const char *lbl_8056F574 = "pri";
 const char *lbl_8056F578 = "reput";
 /* the kinsoku characters (Shift-JIS) */
 const char *lbl_8056F57C = "\201\101\201\102\201\270\201\254\201\111\201\110\201\105\201\144\201\143\201\166\201\133\201\140\201\152.!?\245";
-#pragma pop
 const f32 lbl_805748C8[2] = { 99.0f, 388.0f };
-#pragma push /* the file's pragma state at its start, restored for the initialiser */
 
 typedef struct StringNode { s32 unk0, unk4; void *str; s32 unkC, unk10; } StringNode;
 #pragma cplusplus on
@@ -38,26 +35,14 @@ struct ScriptObject {
 #pragma cplusplus reset
 extern u8 lbl_8043B210[96];
 
-
 typedef union {
     u64 v;
     struct { s32 hi; s32 lo; } i;
 } Word;
 typedef struct { s32 hi; s32 lo; } Pair;
-#pragma cplusplus off
-void *fn_802056EC(u8 *arg0, s32 arg1);
-void fn_80205CD8(void *arg0);
-void fn_80205F0C(void *arg0);
-void fn_80206068(void *arg0, void *arg1, char *arg2);
-void fn_80206618(void *arg0);
-void fn_80206C74(void *arg0);
-void fn_80206CB4(void *arg0);
-void fn_80206DD4(void *arg0);
-void fn_80207050(void *arg0);
+
 void fn_802089D8(void *arg0);
 void fn_80208BE4(void *arg0);
-#pragma cplusplus reset
-#pragma cplusplus off
 extern void fn_800074F8();
 extern void fn_80093DC0();
 extern void fn_80093E54();
@@ -68,26 +53,13 @@ extern void fn_803ABC78();
 extern void fn_803ABC7C();
 extern void fn_803ABC80();
 extern void fn_803ABC88();
-#pragma cplusplus reset
 void *lbl_8040A4E8[0x40] = { (void *)0x00000005, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000030, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000002, (void *)0x00000001, (void *)0x00000000, (void *)0x00000001, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000002, (void *)0x00000002, (void *)0x00000000, (void *)0x00000007, (void *)0xFFFFFFFF, (void *)0x00000060, (void *)0x00000000, (void *)0x00000101, (void *)0x00000003, (void *)0x00000000, (void *)0x00000007, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000002, (void *)0x00000002, (void *)0x00000000, (void *)0x00000007, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000002, (void *)0x00000002, (void *)0x00000000, (void *)0x00000007, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000003, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000005, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000001, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000 };
-#pragma push
-#pragma readonly_strings on
 void *lbl_8040A5E8[0x28] = { (void *)0x00000001, (void *)"start", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000002, (void *)"stop", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000003, (void *)"loadhsl", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10001001, (void *)"display", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10001000, (void *)"print", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10001002, (void *)"lips", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10001003, (void *)"voice", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
-#pragma pop
-static inline Word *SetWordValue(Word *dst, Word src) {
-    *dst = src;
-    return dst;
-}
-
-
-
 
 void *fn_80205688(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
           void fn_802057B0();
       M2C_UNK fn_8009518C(void *, void *);
-      
-      
 
       fn_80093C3C(arg0, arg1, 0x1000);
       M2C_FIELD(arg0, void **, 0x10) = ((M2C_UNK *)lbl_8040A730);
@@ -296,7 +268,6 @@ if (f > 1.0f) f = 1.0f;
 if (f < 0.0f) f = 0.0f;
 M2C_FIELD(arg0, f32 *, 0x98) = f;
 }
-#pragma global_optimizer reset
 #pragma opt_common_subs reset
 
 #pragma cplusplus reset
@@ -411,7 +382,6 @@ void fn_802061D0(void *arg0) {
 }
 
 #pragma fp_contract off
-#pragma dont_inline on
 void fn_8020624C(void *arg0) {
 void *fn_80095D1C(M2C_UNK);
 M2C_UNK fn_8007FFAC(void *, s32, s32);
@@ -444,10 +414,8 @@ fn_802061D0(arg0);
 }
 }
 }
-#pragma dont_inline reset
 #pragma fp_contract reset
 
-#pragma dont_inline on
 void fn_802063A0(void *arg0) {
     void *fn_80095D1C(M2C_UNK);
     M2C_UNK fn_8007FFAC(void *, s32, s32);
@@ -469,7 +437,6 @@ void fn_802063A0(void *arg0) {
         fn_8007FFAC(mgr, id, -1);
     }
 }
-#pragma dont_inline off
 
 void fn_8020640C(void *arg0) {
     M2C_UNK fn_80011CA0(s32);
@@ -752,8 +719,7 @@ void fn_80206DD4(void *arg0) {
     f32 fn_80091DE0(void);
     void *fn_80095D1C(M2C_UNK);
     void fn_80094904(void *, void *, s32);
-    
-    
+
     s32 value[5];
     s32 sp10, spC, sp8;
     void *obj;
@@ -836,8 +802,7 @@ extern "C" void fn_80207050(void *arg0) {
     void fn_80094348(void *, u32);
     void fn_8000CD34(s32, s32, s32);
     M2C_UNK fn_80096D40(s32, s32, s32 *);
-    
-    
+
     extern void *lbl_8056FC10;
     extern const u8 lbl_803C92E8[176];
     typedef struct { union { s32 i; f32 f; } value; void *obj; s32 unk8, unkC, type; } Variant;
@@ -868,7 +833,6 @@ void fn_800C11A4(void*);void fn_800C11BC(void*);s32 fn_800C11D4(void*);
 void fn_800A38A4(void*,void*,s32);M2C_UNK fn_8009429C(void*,s32*);
 
     void fn_800BA7A4(void *); void fn_800BA7B4(void *);
-    
 
     fn_80095D1C(0x105);
     n = M2C_FIELD(arg0, s32 *, 0x34);
@@ -1047,10 +1011,8 @@ if(M2C_FIELD(arg0,s32*,0xC8)!=-1){
 if(((((s32(*)(u64))fn_80092B6C)(0x2000000)||fn_800914AC())&&i26)||fn_80011CDC(M2C_FIELD(arg0,s32*,0xC8))){fn_8020640C(arg0);fn_802063A0(arg0);}else fn_8020624C(arg0);
 }
 if((i31||fn_800914AC())&&M2C_FIELD(arg0,s32*,0xC8)==-1){
-#pragma fp_contract off
 elapsed.v=(f32)M2C_FIELD(lbl_8043B210,u32*,0)*M2C_FIELD(lbl_8043B210,f32*,0x44);
 M2C_FIELD(arg0,f32*,0x9C)+=elapsed.v;
-#pragma fp_contract on
 if(M2C_FIELD(arg0,f32*,0x9C)>fn_8009195C() && (u32)__cvt_fp2unsigned(255.0f*(M2C_FIELD(arg0,f32*,0x94)*M2C_FIELD(arg0,f32*,0x98)))==0xFF)goto finish;
 goto checkFinish;
 }
@@ -1205,7 +1167,6 @@ void *lbl_8040A7B8[0x4] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)fn_8
 
 #pragma cplusplus reset
 
-#pragma dont_inline on
 void fn_802089D8(void *arg0) {
  s32 fn_80011C84(s32,s32,s32); void fn_80011CAC(s32,s32); s32 fn_80011CD0(s32); s32 fn_80011CDC(s32);
  s32 fn_8006F64C(void*,void*,s32,s32); void *fn_8008F528(s32);
@@ -1289,8 +1250,6 @@ return;
  }
  }
 
-#pragma push
-#pragma use_lmw_stmw on
 s32 fn_80208E28(void *arg0,s32 arg1) {
  M2C_UNK fn_800179FC(void*,const u8*,...);
  s32 fn_8001ED38(s32); u32 fn_8001FEB8(s32,s32);
@@ -1358,7 +1317,6 @@ s32 fn_80208E28(void *arg0,s32 arg1) {
  return 1;
 }
 
-#pragma fp_contract reset
 void fn_80209170(void *arg0) {
     extern const s32 lbl_803C92D8[4];
     M2C_UNK fn_80096D40(s32, s32, s32 *);
@@ -1394,8 +1352,6 @@ s32 fn_8020923C(void) {
     return 0;
 }
 
-
-#pragma pop
 /* ---- the file's static initialiser (was auto/text_80209288.c) ---- */
 
 typedef struct Vec3 {
@@ -1408,8 +1364,6 @@ typedef struct Entry80209288 {
 
 extern Vec3 lbl_803C9750;
 
-
-#pragma use_lmw_stmw on
 void fn_80209288(void) {
     ((Entry80209288 *)((M2C_UNK *)lbl_8040A5E8))[0].pos = (*(Vec3 *)((u8 *)lbl_8040A770));
     ((Entry80209288 *)((M2C_UNK *)lbl_8040A5E8))[1].pos = (*(Vec3 *)((u8 *)lbl_8040A77C));
@@ -1420,15 +1374,11 @@ void fn_80209288(void) {
     ((Entry80209288 *)((M2C_UNK *)lbl_8040A5E8))[6].pos = (*(Vec3 *)((u8 *)lbl_8040A7B8));
     ((Entry80209288 *)((M2C_UNK *)lbl_8040A5E8))[7].pos = lbl_803C9750;
 }
-#pragma use_lmw_stmw reset
 
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B318C)(void) = fn_80209288;
 #pragma force_active reset
 
-#pragma push
-#pragma cplusplus off
-#pragma explicit_zero_data on
 const u16 lbl_803C92BC[14] = { 2007, 2008, 2009, 2010, 2011, 2012, 2501, 2502, 2503, 2504, 2505, 2506, 2507, 2508 };
 const s32 lbl_803C92D8[4] = { -1, 3, 5, 6 };
 const u8 lbl_803C92E8[176] = 
@@ -1443,4 +1393,3 @@ const u8 lbl_803C92E8[176] =
     "Meswin Lips\0"
     "Face Effect Id %d invalid\0"
     "Face Effect Id %d Interal Error\0\0\0";
-#pragma pop

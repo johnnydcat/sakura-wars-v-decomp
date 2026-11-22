@@ -5,7 +5,6 @@
 
 static void __OSSystemCallVectorStart(void);
 static void __OSSystemCallVectorEnd(void);
-void __OSInitSystemCall(void);
 
 static asm void SystemCallVector(void) {
     nofralloc

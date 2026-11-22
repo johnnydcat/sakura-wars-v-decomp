@@ -1,7 +1,5 @@
 /* Functions from 0x801F11C8 to 0x801F3EF4, a part of text_801EE264.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-typedef void *Arg801F7588;
-extern const f32 lbl_80574488;
 
 static inline void SetEffectPosition(void *p, f32 x, f32 y, f32 z, f32 w) {
     M2C_FIELD(p, f32 *, 4) = y;
@@ -10,86 +8,10 @@ static inline void SetEffectPosition(void *p, f32 x, f32 y, f32 z, f32 w) {
     M2C_FIELD(p, f32 *, 12) = w;
 }
 
-static inline void SetEffectPositionW(void *p, f32 x, f32 z, f32 w, f32 y) {
-    f32 *v = (f32 *)p;
-    v[1] = y;
-    v[0] = x;
-    v[2] = z;
-    v[3] = w;
-}
-
-typedef struct { f32 v[4]; } TexV4_801F4A54;
 /* lbl_803C7708[0..0x35F], kept only so the colours below stay at their original
    offsets (0x370/0x380) from lbl_803C76F8; nothing reads this. */
 
-#pragma push
-#pragma inline all
-#pragma inline_max_size 1000
-static inline void CopyWords4_801F4A54(u32 *out, const u32 *in) {
-    u32 a = in[0], b = in[1], c = in[2], d = in[3];
-    out[0] = a; out[1] = b; out[2] = c; out[3] = d;
-}
-#pragma pop
-
-typedef struct RouteNode7ADC { f32 x,z,radius; s32 unkC; s32 links[6]; } RouteNode7ADC;
-
-
-
-
 typedef struct { s32 x, y, z, w; } MoveVector3848;
-extern s32 lbl_80408988[];
-extern u8 lbl_803C6B18[];
-extern const f32 lbl_805743D8, lbl_805743FC, lbl_80574450;
-extern const f32 lbl_80574418, lbl_8057441C, lbl_80574420, lbl_80574424, lbl_80574428, lbl_8057442C, lbl_80574430, lbl_80574434, lbl_80574438, lbl_8057443C, lbl_80574440, lbl_80574444, lbl_80574448, lbl_8057444C;
-extern const f64 lbl_80574458;
-extern const f32 lbl_805743DC, lbl_805743F0;
-extern const f32 lbl_80574460, lbl_80574464, lbl_80574468, lbl_8057446C, lbl_80574470, lbl_80574474;
-static inline u32 SwapLoadE3FC(u32 x) { return ((x>>8)&0xFF00)|(x>>24)|(((x<<8)&0xFF0000)|(x<<24)); }
-typedef union { u64 v; struct { s32 hi; s32 lo; } i; } Word;
-typedef union { f64 d; u32 words[2]; } FloatBits3848;
-#pragma push
-#pragma always_inline on
-static inline f32 UnsignedFloat3848(u32 value) {
-    FloatBits3848 bits;
-    bits.words[0] = 0x43300000;
-    bits.words[1] = value;
-    return (f32)(bits.d - lbl_80574458);
-}
-#pragma pop
-static inline s32 F0420TableEntry(const s32 *table, s32 index) { return table[index]; }
-typedef struct F0420Tables { s32 a[7], b[7], c[7], tail; } F0420Tables;
-typedef struct AnimData7708 { f32 f[12]; } AnimData7708;
-typedef struct AnimEntry7708 { f32 scale; f32 a[4]; f32 b[4]; f32 pos[3]; } AnimEntry7708;
-typedef struct AnimVec4_7708 { f32 x, y, z, w; } AnimVec4_7708;
-typedef struct AnimVec3_7708 { f32 x, y, z; } AnimVec3_7708;
-typedef struct AnimHead7708 { f32 scale; f32 a[4]; f32 b[4]; } AnimHead7708;
-typedef struct AnimRow7708 { f32 scale; AnimVec4_7708 a; AnimVec4_7708 b; AnimVec3_7708 pos; } AnimRow7708;
-
-extern u8 lbl_803C6C70[];
-extern u8 lbl_803C6C84[];
-extern u8 lbl_803C6C98[];
-extern u8 lbl_803C6CAC[];
-extern u8 lbl_803C6CC0[];
-extern u8 lbl_803C6CD4[];
-extern u8 lbl_803C6CE8[];
-extern u8 lbl_803C6CFC[];
-extern u8 lbl_803C6D10[];
-extern u8 lbl_803C6D24[];
-extern u8 lbl_803C6D38[];
-extern u8 lbl_803C6D4C[];
-extern u8 lbl_803C6D60[];
-extern u8 lbl_803C6D74[];
-extern u8 lbl_803C6D88[];
-extern u8 lbl_803C6D9C[];
-extern u8 lbl_803C6DB0[];
-extern u8 lbl_803C6DC4[];
-extern u8 lbl_803C6DD8[];
-extern u8 lbl_803C6DEC[];
-
-static inline s32 StringEquals(s32 a, s32 b) {
-    s32 fn_8021C530(s32, s32);
-    return fn_8021C530(a, b) == 0;
-}
 
 #pragma cplusplus on
 struct VChild {
@@ -132,17 +54,8 @@ extern "C" M2C_UNK fn_80017824(void *, s32);
 extern "C" M2C_UNK fn_80017884(void *);
 extern "C" M2C_UNK lbl_80408AB8[14];
 extern "C" M2C_UNK lbl_80408A00[14];
-extern "C" M2C_UNK fn_8001169C(s32);
+
 extern "C" M2C_UNK fn_80010E90(s32, s32);
-#pragma cplusplus off
-typedef struct {
-    u8 unk00[0x14];
-    u8 unk14[0x288];
-    void *unk29C;
-    void *unk2A0;
-    u8 unk2A4[0xC];
-    void *unk2B0;
-} Obj;
 
 typedef struct {
     union {
@@ -155,143 +68,14 @@ typedef struct {
     s32 type;
 } Variant;
 
-#define VARIANT_INT(v) ((v)->type == 0 ? (v)->value.i : ((v)->type == 1 ? (s32)(v)->value.f : 0))
-
-static inline s32 VariantInt2E3C(const Variant *v) {
-    if (v->type == 0) return v->value.i;
-    if (v->type == 1) return (s32)v->value.f;
-    return 0;
-}
-
-static inline s32 VariantIntOfType93E8(const Variant *v, s32 type) {
-    if (type == 0) return v->value.i;
-    if (type == 1) return (s32)v->value.f;
-    return 0;
-}
-
-
-
-
-void * fn_801EE264(void *arg0, s32 arg1, s32 arg2);
-
-#pragma cplusplus on
-extern "C" void * fn_801EE31C(void *arg0, s32 arg1);
-
-#pragma push
 #pragma cplusplus off
-void fn_801EE3FC(void *arg0);
-#pragma cplusplus on
-#pragma cplusplus off
-#pragma cplusplus on
-#pragma pop
-
-extern "C" s32 fn_801EE7A8(void *arg0, void **arg1, s32 arg2, s32 arg3);
-
-#pragma cplusplus off
-u32 fn_801EEAF0(void *arg0, void **arg1);
-
-u32 fn_801EEB88(s32 arg0);
-
-u32 fn_801EEBE0(s32 arg0);
-
-u32 fn_801EEC38(s32 arg0);
-
-u32 fn_801EEC90(s32 arg0);
-
-u32 fn_801EECE8(s32 arg0);
-
-u32 fn_801EED40(s32 arg0);
-
-s32 fn_801EEDB0(s32 arg0, s32 arg1);
-
-u32 fn_801EEE80(s32 arg0);
-
-s32 fn_801EEED8(s32 arg0);
-
-u32 fn_801EEF38(s32 arg0);
-
-s32 fn_801EEF90(void *arg0, void **arg1);
-
-u8 fn_801EF138(void *arg0, s32 arg1);
-
-void fn_801EF154(void *arg0, void **arg1);
-
-void fn_801EF350(void *arg0, s32 arg1, s32 arg2);
-
-s32 fn_801EF58C(void *arg0, s32 arg1);
-
-
-void fn_801EF864(void *arg0,u8 *arg1);
-u64 fn_801EF9A0(s32 arg0, s32 arg1);
-
-u64 fn_801EFA84(void *arg0, void **arg1);
-
-u32 fn_801EFBF8(void *arg0, Word *arg1);
-
-
-s32 fn_801F0184(s32 arg0, s32 arg1, s32 arg2);
-
-void * fn_801F0194(void *arg0, s32 arg1);
-
-#pragma cplusplus on
-extern "C" void * fn_801F0210(void *arg0, s32 arg1);
-#pragma cplusplus reset
-
-s32 fn_801F0300(void *arg0);
-
-s32 fn_801F0328(void *arg0);
-
-s32 fn_801F0350(void *arg0);
-
-void fn_801F03B8(void *arg0);
-
-void fn_801F0420(void *arg0,s32 arg1);
-void fn_801F05E8(void *arg0, s32 arg1, s32 arg2);
-
-void * fn_801F0678(void *arg0);
-
-void * fn_801F0698(void *arg0);
-
-void * fn_801F06B8(void *arg0, s32 arg1);
-
-#pragma cplusplus on
-extern "C" void fn_801F072C(void *arg0);
-#pragma cplusplus off
-
-#pragma cplusplus on
-extern "C" void fn_801F077C(void *arg0);
-
-#pragma cplusplus on
-extern "C" void fn_801F07CC(void *arg0);
-#pragma cplusplus off
-
-#pragma cplusplus off
-
-s32 fn_801F083C(s32 arg0);
-
-s32 fn_801F0B34(s32 arg0,s32 arg1);
-
-void * fn_801F0ED0(s32 arg0, s32 arg1);
-
-s32 fn_801F0F1C(s32 arg0);
-
-s32 fn_801F0F54(s32 arg0);
-
-s32 fn_801F0F8C(s32 arg0);
 
 s32 fn_801F0FA0(s32 arg0);
 
-s32 fn_801F0FB4(f32 *arg0);
-
 void fn_801F1088(void *arg0, s32 arg1);
-
-char * fn_801F10FC(u32 arg0);
 
 extern void *lbl_804096C8[14];
 
-#pragma cplusplus off
-void * fn_801F11C8(void *arg0,s32 arg1,s32 arg2,s32 arg3);
-#pragma cplusplus reset
 void *fn_801F11C8(void *arg0,s32 arg1,s32 arg2,s32 arg3) {
 M2C_UNK fn_800177E8();
 M2C_UNK fn_800179FC(void *, void *, ...);
@@ -345,9 +129,7 @@ return arg0;
 
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
-#pragma cplusplus off
-void * fn_801F1338(void *arg0, s32 arg1);
-#pragma cplusplus reset
+
 void *fn_801F1338(void *arg0, s32 arg1) {
     void fn_801E417C(void *, s32);
     
@@ -417,9 +199,6 @@ void *fn_801F1338(void *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma cplusplus off
-void fn_801F151C(void *arg0);
-#pragma cplusplus reset
 void fn_801F151C(void *arg0) {
     void *fn_8000D760(s32);
     M2C_UNK fn_8000FB90(s32);
@@ -469,7 +248,6 @@ void fn_801F151C(void *arg0) {
     u8 *q;
     u8 *qa;
     s32 ib;
-
 
     switch (M2C_FIELD(arg0, s32 *, 0x1C0)) {
     default:
@@ -629,10 +407,6 @@ error:
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
 
-
-#pragma cplusplus off
-void fn_801F1A94(void *arg0);
-#pragma cplusplus reset
 void fn_801F1A94(void *arg0) {
     M2C_UNK fn_8000FC28();
     M2C_UNK fn_8000FC40();
@@ -661,9 +435,7 @@ void fn_801F1A94(void *arg0) {
     }
 }
 
-#pragma cplusplus off
 void fn_801F1B30(void *arg0, s32 arg1, s32 arg2);
-#pragma cplusplus reset
 void fn_801F1B30(void *arg0, s32 arg1, s32 arg2) {
     if (arg2 != 0) {
         M2C_FIELD(arg0, s32 *, 0x1C8) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C8) | (1 << arg1));
@@ -672,24 +444,16 @@ void fn_801F1B30(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x1C8) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C8) & ~(1 << arg1));
 }
 
-#pragma cplusplus off
 s32 fn_801F1B68(void *arg0, s32 arg1);
-#pragma cplusplus reset
 s32 fn_801F1B68(void *arg0, s32 arg1) {
     return M2C_FIELD(arg0, s32 *, 0x1C8) & (1 << arg1);
 }
 
-#pragma cplusplus off
-void fn_801F1B7C(void *arg0, void * arg1);
-#pragma cplusplus reset
 void fn_801F1B7C(void *arg0, void * arg1) {
     M2C_UNK fn_801E42BC(s32, void *);
     fn_801E42BC(M2C_FIELD(arg0, s32 *, 0x6C), arg1);
 }
 
-#pragma cplusplus off
-void fn_801F1B84(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-#pragma cplusplus reset
 void fn_801F1B84(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_8001B480(s32, s32, s32, s32);
     u8 *p;
@@ -718,7 +482,6 @@ extern "C" void fn_801F1BCC(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-#pragma cplusplus on
 extern "C" void fn_801F1C08(void *arg0, s32 arg1, s32 arg2) {
     VSlot *child;
 
@@ -729,13 +492,10 @@ extern "C" void fn_801F1C08(void *arg0, s32 arg1, s32 arg2) {
         }
     }
 }
-#pragma cplusplus off
 
 #pragma cplusplus off
 
-#pragma cplusplus off
 void fn_801F1C40(void *arg0);
-#pragma cplusplus reset
 void fn_801F1C40(void *arg0) {
     struct Slot {
         s32 unk0;
@@ -753,9 +513,7 @@ void fn_801F1C40(void *arg0) {
 }
 
 #pragma opt_strength_reduction off
-#pragma cplusplus off
 s32 fn_801F1CEC(void *arg0, s32 arg1);
-#pragma cplusplus reset
 s32 fn_801F1CEC(void *arg0, s32 arg1) {
     s32 base;
     s32 i;
@@ -847,11 +605,7 @@ s32 fn_801F1CEC(void *arg0, s32 arg1) {
 }
 #pragma opt_strength_reduction reset
 
-#pragma push
-#pragma dont_inline on
-#pragma cplusplus off
 s32 fn_801F2124(void *arg0, s32 arg1);
-#pragma cplusplus reset
 s32 fn_801F2124(void *arg0, s32 arg1) {
     u8 *fn_801E6A6C(s32);
     s32 temp_r4;
@@ -869,9 +623,7 @@ s32 fn_801F2124(void *arg0, s32 arg1) {
     return temp_r4 - 1;
 }
 
-#pragma cplusplus off
 void fn_801F2204(void *arg0);
-#pragma cplusplus reset
 void fn_801F2204(void *arg0) {
     typedef struct { f32 r, g, b, a; } Col;
     s32 fn_801E7A80(s32);
@@ -1044,9 +796,7 @@ void fn_801F2204(void *arg0) {
     }
 }
 
-#pragma cplusplus off
 void fn_801F260C(void *arg0);
-#pragma cplusplus reset
 void fn_801F260C(void *arg0) {
 s32 fn_8000FB90(s32);
 void *fn_8000FBB0(s32);
@@ -1268,9 +1018,7 @@ state_done:
 }
 
 #pragma global_optimizer off
-#pragma cplusplus off
 void fn_801F2CC0(void *arg0, void *arg1);
-#pragma cplusplus reset
 void fn_801F2CC0(void *arg0, void *arg1) {
     s32 fn_801E7A80(s32);
     void fn_80362BB0(void *);
@@ -1313,9 +1061,7 @@ void fn_801F2CC0(void *arg0, void *arg1) {
     M2C_FIELD(M2C_FIELD(arg1, void **, 0x120), u32 *, 0x34) = __cvt_fp2unsigned(255.0f * color[0]) | (__cvt_fp2unsigned(255.0f * color[1]) << 8) | ((__cvt_fp2unsigned(255.0f * color[3]) << 24) | (__cvt_fp2unsigned(255.0f * color[2]) << 16));
 }
 #pragma global_optimizer reset
-#pragma cplusplus off
 void fn_801F2E3C(void *arg0);
-#pragma cplusplus reset
 void fn_801F2E3C(void *arg0) {
 s32 fn_801E7A80(s32);
 M2C_UNK fn_800A6B68(Variant*,s32,s32);
@@ -1374,10 +1120,7 @@ fn_801F1BCC(arg0,index,value);
 if (&v.obj != NULL) { void *obj = v.obj; if (obj && --M2C_FIELD(obj,s32*,8)==0) fn_8037D0E8(obj,0); }
 }
 
-#pragma pop
-#pragma cplusplus off
 void fn_801F3280(u32 arg0, s32 arg1);
-#pragma cplusplus reset
 void fn_801F3280(u32 arg0, s32 arg1) {
     M2C_UNK fn_8000CD34(s32, s32, s32);
     s32 fn_80095D1C(s32);
@@ -1399,11 +1142,7 @@ void fn_801F3280(u32 arg0, s32 arg1) {
     }
 }
 
-#pragma push
-#pragma opt_loop_invariants off
-#pragma cplusplus off
 void fn_801F32E8(void *arg0, s32 arg1);
-#pragma cplusplus reset
 void fn_801F32E8(void *arg0, s32 arg1) {
     void *fn_8000D760(s32);
     s32 fn_800BE474(s32, s32);
@@ -1511,11 +1250,8 @@ void fn_801F32E8(void *arg0, s32 arg1) {
         break;
     }
 }
-#pragma pop
 
-#pragma cplusplus off
 void fn_801F37E4(void *arg0);
-#pragma cplusplus reset
 void fn_801F37E4(void *arg0) {
     s32 fn_801E7A80(s32);
     void fn_801F3848(void *);
@@ -1533,15 +1269,9 @@ void fn_801F37E4(void *arg0) {
     }
 }
 
-#pragma push
-#pragma push
-#pragma push
 #pragma global_optimizer off
-#pragma push
 
-#pragma cplusplus off
 void fn_801F3848(void *arg0);
-#pragma cplusplus reset
 void fn_801F3848(void *arg0) {
 M2C_UNK fn_8039E28C(f32*); M2C_UNK fn_8039E9C0(f32*,f32*,s32); M2C_UNK fn_803A12B0(s32,f32); M2C_UNK fn_803A1010(); M2C_UNK fn_803A1100(f32*,f32*); void fn_8039E338(void*,void*,void*);
 f32 fn_80377728(void*,void*); s32 fn_80381544(f32); f32 fn_8039E128(f32); s32 fn_8039E1C8(s32); M2C_UNK fn_803A11D0(void*,void*,void*);
@@ -1690,14 +1420,11 @@ done:
         var_r20 += 0x6C;
     }
 }
-#pragma pop
 
 /* Not in the DOL (unreferenced, dead-stripped by the linker): it names 12.0f and 0.11f before fn_801F3D18
    names 0.07f, which puts the end of this file's .sdata2 pool in ROM order (12, 0.11, 0.07, 0.3). */
 static void PoolOrder801F3D18(f32 *v) { v[0] = 12.0f; v[1] = 0.11f; }
-#pragma cplusplus off
 M2C_UNK fn_801F3D18(void *arg0);
-#pragma cplusplus reset
 M2C_UNK fn_801F3D18(void *arg0) {
 f32 fn_8036AF70(s32);
 s32 fn_80381544(f32);
@@ -1735,211 +1462,10 @@ fn_8039EA04(m,m,M2C_FIELD(p,s32*,0x234));
 i++;p+=0x6C;m+=0x6C;pos+=0x6C;
 }while(i<3);
 }
-void * fn_801F3EF4(void *arg0, s32 arg1, s32 arg2, void *arg3, s32 arg4);
-
-#pragma cplusplus on
-extern "C" void fn_800121FC(void*);
-extern "C" void fn_802A6B00(void*);
-#pragma push
-#pragma cplusplus on
-extern "C" void * fn_801F40D8(void *arg0,s32 arg1);
-
-#pragma push
-#pragma cplusplus off
-void fn_801F42B4(void *arg0);
-#pragma cplusplus reset
-#pragma pop
-
-#pragma cplusplus off
-void fn_801F4A54(void *arg0);
-#pragma cplusplus on
-
-#pragma pop
-#pragma cplusplus off
-
-void fn_801F4F70(void *arg0, s32 arg1, s32 arg2);
-s32 fn_801F4FE8(void *arg0, s32 arg1);
-
-void fn_801F4FFC(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-
-void fn_801F50B4(void *arg0);
 
 s32 fn_801F50DC(void *arg0);
 
-void fn_801F50E4(void *arg0);
-
 s32 fn_801F50F0(void *arg0);
-
-void fn_801F50F8(void *arg0, f32 farg0, f32 farg1, f32 farg2);
-
-void fn_801F5130(void *arg0, void *arg1);
-
-M2C_UNK fn_801F5194(void *arg0, s32 arg1);
-void fn_801F52EC(s32 arg0, s32 arg1);
-
-s32 fn_801F52FC(s32 arg0);
-
-void fn_801F5304(void *arg0, s32 arg1);
-
-s32 fn_801F530C(void *arg0);
-
-s32 fn_801F5314(void *arg0);
-
-void fn_801F531C(void *arg0);
-
-void fn_801F5328(void *arg0, s32 arg1);
-
-M2C_UNK fn_801F53B0(s32 arg0, M2C_UNK arg1);
-
-s32 fn_801F53F0(void *arg0);
-
-void fn_801F53F8(void *arg0, s32 arg1);
-
-f32 fn_801F5400(void *arg0);
-
-void fn_801F5408(void *arg0, s32 arg1);
-void fn_801F54A4(s32 arg0, s32 arg1, s32 arg2);
-
-void fn_801F552C(s32 arg0);
-
-void fn_801F5564(void *arg0);
-
-void fn_801F56C8(void *arg0);
-
-void fn_801F5948(void *arg0, f32 *arg1);
-void fn_801F5FDC(void *arg0);
-
-void fn_801F60A8(void *arg0, f32 *arg1, f32 *arg2);
-
-s32 fn_801F616C(void *arg0, f32 *arg1);
-void fn_801F6468(void *self);
-
-void fn_801F65D0(void *arg0);
-
-s32 fn_801F6620(void *arg0, void *arg1, s32 arg2);
-
-void fn_801F6B6C(void *arg0,f32 *arg1);
-void fn_801F6DBC(void *arg0,f32 *arg1);
-
-void fn_801F6F5C(void *arg0, s32 arg1);
-
-#pragma inline all
-void fn_801F7020(void *arg0, void *arg1);
-#pragma inline reset
-void fn_801F7280(void *arg0);
-
-void * fn_801F72B8(void *arg0, s32 arg1);
-
-void * fn_801F7380(void *arg0, s32 arg1);
-
-void fn_801F73D8(void *arg0,s32 arg1);
-void fn_801F756C(void);
-
-void fn_801F7570(s32 arg0, s32 arg1, s32 arg2);
-
-void fn_801F7578(s32 arg0, s32 arg1);
-
-extern f32 lbl_8057458C;
-extern f32 lbl_80574590;
-extern f32 lbl_80574594;
-extern f32 lbl_80574598;
-void fn_801F7FE8(void *);
-void fn_801F7A9C(void *);
-void fn_801F7588(Arg801F7588 arg0, s32 arg1, s32 arg2);
-
-s32 fn_801F7A94(void *arg0);
-
-void fn_801F7A9C(void *arg0);
-s32 fn_801F7ABC(void *arg0);
-
-s32 fn_801F7AC4(void *arg0);
-
-void fn_801F7ACC(void *arg0, s32 arg1);
-
-void fn_801F7AD4(void *arg0, s32 arg1);
-
-void fn_801F7ADC(void *arg0,s32 arg1);
-
-void fn_801F7FE8(void *arg0);
-
-void fn_801F8238(void *arg0);
-
-void fn_801F83E8(void *arg0);
-
-void fn_801F86D0(void *arg0);
-
-void fn_801F8758(void *arg0);
-
-void fn_801F8808(void *arg0);
-
-void fn_801F8898(void *arg0);
-
-void fn_801F8924(void *arg0);
-
-void fn_801F89EC(void *arg0);
-
-void fn_801F8A74(void *arg0);
-
-void fn_801F8B3C(void *arg0);
-
-void fn_801F8BF0(void *arg0);
-
-void fn_801F8CA4(void *arg0);
-
-void fn_801F8D58(void *arg0);
-
-void fn_801F8DE0(void *arg0);
-
-void fn_801F8F18(void *arg0);
-
-void fn_801F9008(void *arg0);
-
-void fn_801F932C(void *arg0);
-
-#pragma push
-#pragma push
-void fn_801F93E8(void *arg0);
-
-void fn_801F99C4(void *arg0);
-
-void fn_801F9B74(void *arg0);
-
-void fn_801F9CEC(void *arg0);
-
-void fn_801F9DA8(void *arg0);
-
-void fn_801F9E18(void *arg0);
-
-void fn_801F9ED4(void *arg0);
-
-void fn_801F9F5C(void *arg0);
-void fn_801FA0A0(void *arg0);
-
-void fn_801FA234(void *arg0);
-
-void fn_801FA3A0(void *arg0);
-
-void fn_801FA428(void *arg0);
-
-void fn_801FA4B0(void *arg0);
-
-void fn_801FA65C(void *arg0);
-
-void fn_801FA88C(void *arg0);
-
-void fn_801FA914(void *arg0);
-
-void * fn_801FAA24(void);
-
-void * fn_801FAA30(void);
-
-void fn_801FAABC(void);
-
-void fn_801FAAC0(void *arg0);
-
-void * fn_801FAACC(Obj *arg0, s32 arg1);
-
-void * fn_801FAB98(void *arg0, s32 arg1);
 
 extern void fn_800074F8();
 extern void fn_803ABC60();
@@ -1957,10 +1483,6 @@ void *lbl_804096C8[14] = {
     &fn_803ABC88, &fn_800074F8
 };  /* 0x804096C8 size 0x38 */
 
-
-#pragma push
-#pragma cplusplus off
-#pragma explicit_zero_data on
 __declspec(section ".rodata") u8 lbl_803C7010[848] = { 195, 12, 0, 0, 66, 32, 0, 0, 195, 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 66, 72, 0, 0, 195, 150, 0, 0, 0, 0, 0, 0, 195, 32, 0, 0, 66, 32, 0, 0, 194, 52, 0, 0, 0, 0, 0, 0, 193, 32, 0, 0, 66, 112, 0, 0, 195, 150, 0, 0, 0, 0, 0, 0, 195, 200, 0, 0, 66, 112, 0, 0, 195, 72, 0, 0, 0, 0, 0, 0, 66, 140, 0, 0, 66, 112, 0, 0, 195, 150, 0, 0, 0, 0, 0, 0, 196, 47, 0, 0, 66, 140, 0, 0, 194, 240, 0, 0, 0, 0, 0, 0, 195, 42, 0, 0, 66, 12, 0, 0, 66, 132, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 193, 160, 0, 0, 66, 52, 0, 0, 195, 135, 0, 0, 0, 0, 0, 0, 195, 200, 0, 0, 66, 140, 0, 0, 195, 52, 0, 0, 0, 0, 0, 0, 195, 22, 0, 0, 66, 72, 0, 0, 195, 42, 0, 0, 0, 0, 0, 0, 66, 160, 0, 0, 65, 240, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 195, 72, 0, 0, 66, 72, 0, 0, 66, 72, 0, 0, 0, 0, 0, 0, 192, 192, 0, 0, 66, 12, 0, 0, 67, 42, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 66, 32, 0, 0, 195, 172, 128, 0, 0, 0, 0, 0, 195, 250, 0, 0, 66, 32, 0, 0, 194, 130, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 194, 240, 0, 0, 65, 240, 0, 0, 65, 32, 0, 0, 0, 0, 0, 0, 195, 122, 0, 0, 66, 112, 0, 0, 195, 150, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 66, 32, 0, 0, 195, 175, 0, 0, 0, 0, 0, 0, 195, 52, 0, 0, 66, 140, 0, 0, 195, 200, 0, 0, 0, 0, 0, 0, 193, 240, 0, 0, 65, 240, 0, 0, 66, 220, 0, 0, 0, 0, 0, 0, 65, 32, 0, 0, 66, 32, 0, 0, 195, 250, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 196, 22, 0, 0, 66, 112, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 194, 160, 0, 0, 66, 140, 0, 0, 195, 52, 0, 0, 0, 0, 0, 0, 195, 52, 0, 0, 66, 72, 0, 0, 194, 200, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 66, 32, 0, 0, 195, 72, 0, 0, 0, 0, 0, 0, 195, 130, 0, 0, 66, 12, 0, 0, 193, 240, 0, 0, 0, 0, 0, 0, 67, 52, 0, 0, 65, 240, 0, 0, 194, 72, 0, 0, 0, 0, 0, 0, 65, 240, 0, 0, 66, 32, 0, 0, 195, 150, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 67, 7, 0, 0, 65, 240, 0, 0, 195, 42, 0, 0, 0, 0, 0, 0, 195, 12, 0, 0, 65, 240, 0, 0, 195, 42, 0, 0, 0, 0, 0, 0, 194, 220, 0, 0, 65, 240, 0, 0, 195, 32, 0, 0, 0, 0, 0, 0, 66, 220, 0, 0, 65, 240, 0, 0, 195, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 66, 32, 0, 0, 195, 72, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 65, 240, 0, 0, 194, 200, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 66, 200, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 66, 12, 0, 0, 193, 112, 0, 0, 0, 0, 0, 0, 195, 3, 0, 0, 66, 12, 0, 0, 193, 184, 0, 0, 0, 0, 0, 0, 194, 240, 0, 0, 66, 32, 0, 0, 194, 32, 0, 0, 0, 0, 0, 0, 66, 112, 0, 0, 65, 240, 0, 0, 193, 240, 0, 0, 0, 0, 0, 0, 66, 220, 0, 0, 65, 240, 0, 0, 194, 160, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 __declspec(section ".rodata") s32 lbl_803C7360[18] = { 3, 4, 3, 2, 2, 2, 3, 4, 2, 3, 2, 2, 2, 3, 2, 1, 2, 2 };
 const u8 lbl_803C73A8[576] = { 0, 0, 0, 0, 197, 156, 64, 0, 0, 0, 0, 0, 62, 153, 153, 154, 63, 128, 0, 0, 62, 204, 204, 205, 63, 0, 0, 0, 63, 12, 204, 205, 0, 0, 0, 0, 197, 122, 0, 0, 0, 0, 0, 0, 63, 25, 153, 154, 63, 128, 0, 0, 62, 25, 153, 154, 62, 25, 153, 154, 62, 76, 204, 205, 0, 0, 0, 0, 197, 156, 64, 0, 0, 0, 0, 0, 63, 38, 102, 102, 63, 128, 0, 0, 63, 51, 51, 51, 63, 38, 102, 102, 63, 12, 204, 205, 195, 72, 0, 0, 197, 59, 128, 0, 0, 0, 0, 0, 63, 128, 0, 0, 63, 128, 0, 0, 63, 76, 204, 205, 63, 102, 102, 102, 63, 128, 0, 0, 0, 0, 0, 0, 197, 122, 0, 0, 0, 0, 0, 0, 63, 17, 235, 133, 63, 128, 0, 0, 63, 0, 0, 0, 63, 38, 102, 102, 63, 76, 204, 205, 0, 0, 0, 0, 197, 187, 128, 0, 0, 0, 0, 0, 62, 128, 0, 0, 63, 128, 0, 0, 63, 51, 51, 51, 63, 76, 204, 205, 63, 128, 0, 0, 0, 0, 0, 0, 198, 156, 64, 0, 0, 0, 0, 0, 63, 102, 102, 102, 63, 128, 0, 0, 62, 76, 204, 205, 62, 128, 0, 0, 62, 128, 0, 0, 0, 0, 0, 0, 197, 122, 0, 0, 0, 0, 0, 0, 63, 76, 204, 205, 63, 128, 0, 0, 62, 76, 204, 205, 62, 25, 153, 154, 62, 76, 204, 205, 0, 0, 0, 0, 197, 156, 64, 0, 0, 0, 0, 0, 63, 25, 153, 154, 63, 128, 0, 0, 62, 25, 153, 154, 62, 25, 153, 154, 62, 76, 204, 205, 0, 0, 0, 0, 197, 156, 64, 0, 0, 0, 0, 0, 63, 25, 153, 154, 63, 128, 0, 0, 62, 25, 153, 154, 62, 25, 153, 154, 62, 76, 204, 205, 195, 250, 0, 0, 197, 28, 64, 0, 0, 0, 0, 0, 63, 51, 51, 51, 63, 128, 0, 0, 63, 25, 153, 154, 62, 230, 102, 102, 62, 204, 204, 205, 0, 0, 0, 0, 197, 156, 64, 0, 0, 0, 0, 0, 63, 38, 102, 102, 63, 128, 0, 0, 62, 76, 204, 205, 62, 153, 153, 154, 62, 230, 102, 102, 0, 0, 0, 0, 198, 28, 64, 0, 0, 0, 0, 0, 63, 128, 0, 0, 63, 128, 0, 0, 62, 184, 81, 236, 62, 56, 81, 236, 62, 184, 81, 236, 0, 0, 0, 0, 197, 122, 0, 0, 0, 0, 0, 0, 63, 128, 0, 0, 63, 128, 0, 0, 62, 128, 0, 0, 62, 56, 81, 236, 62, 128, 0, 0, 0, 0, 0, 0, 197, 187, 128, 0, 0, 0, 0, 0, 62, 204, 204, 205, 63, 128, 0, 0, 62, 184, 81, 236, 62, 56, 81, 236, 62, 184, 81, 236, 0, 0, 0, 0, 197, 156, 64, 0, 0, 0, 0, 0, 63, 76, 204, 205, 63, 128, 0, 0, 62, 128, 0, 0, 62, 56, 81, 236, 62, 128, 0, 0, 195, 250, 0, 0, 197, 28, 64, 0, 0, 0, 0, 0, 63, 51, 51, 51, 63, 128, 0, 0, 63, 25, 153, 154, 62, 230, 102, 102, 62, 204, 204, 205, 0, 0, 0, 0, 197, 156, 64, 0, 0, 0, 0, 0, 63, 128, 0, 0, 63, 128, 0, 0, 62, 128, 0, 0, 62, 56, 81, 236, 62, 128, 0, 0 };
@@ -1973,4 +1495,3 @@ __declspec(section ".rodata") char lbl_803C7628[208] =
     "[AMV] AMMap Error (_PHASE_CREATE_OBJECT)\0"
     "[AMV] AMMap Draw Error. (Bad Area ID)\0"
     "[AMV] AMMap Error (Bad Tag Type)\0\0\0\0\0";
-#pragma pop

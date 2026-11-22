@@ -1,20 +1,11 @@
 /* Functions from 0x80156ED0 to 0x80157B44, found by decomp-toolkit. */
 #include "common.h"
-#pragma cplusplus off
-#pragma cplusplus reset
 extern void *lbl_80402800[];
 extern void *lbl_80402B20[];
-#pragma push /* the file's pragma state at its start, restored for the initialiser */
 
-#pragma cplusplus off
-void *fn_8015709C(void *arg0, s32 arg1);
-void fn_801570F4(void *arg0);
-void fn_80157160(void *arg0);
 void fn_80157830(void *arg0);
 void fn_80157864(void *arg0);
 void fn_80157898(void *arg0);
-#pragma cplusplus reset
-#pragma cplusplus off
 extern void fn_80157C6C();
 extern void fn_80157C74();
 extern void fn_8015B674();
@@ -25,10 +16,7 @@ extern void fn_803ABC78();
 extern void fn_803ABC7C();
 extern void fn_803ABC80();
 extern void fn_803ABC88();
-#pragma cplusplus reset
 /* data (moved from auto_data/data_80402370.c) */
-#pragma cplusplus off
-#pragma explicit_zero_data on
 u8 lbl_80402718[160] = {
     0xFF, 0x1E, 0x22, 0x2C, 0xFF, 0x1E, 0x22, 0x2C,
     0xFF, 0x1E, 0x22, 0x2C, 0xFF, 0x1E, 0x22, 0x2C,
@@ -62,18 +50,8 @@ u8 lbl_804027B8[72] = {
     0, 0, 0, 5, 0, 0, 0, 9,
     0, 0, 0, 0xA, 0, 0, 0, 0xB
 };
-#pragma explicit_zero_data reset
-#pragma cplusplus reset
 
 void *lbl_80402800[0xBD] = { (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000008, (void *)0x00000015, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000009, (void *)0x00000017, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000002, (void *)0x00000003, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000003, (void *)0xFFFFFFFF, (void *)0x00000001, (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000006, (void *)0xFFFFFFFF, (void *)0x00000001, (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000004, (void *)0x00000003, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000005, (void *)0xFFFFFFFF, (void *)0x00000001, (void *)0x00000004, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000007, (void *)0xFFFFFFFF, (void *)0x00000001, (void *)0x00000004, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x0000000A, (void *)0x00000022, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x0000000B, (void *)0x00000024, (void *)0x00000001, (void *)0x0000000A, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x0000000C, (void *)0x00000026, (void *)0x00000001, (void *)0x0000000A, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000017, (void *)0x00000038, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000018, (void *)0x0000000C, (void *)0x00000001, (void *)0x00000017, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x0000000D, (void *)0x00000031, (void *)0x00000001, (void *)0x0000000A, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x0000000E, (void *)0x0000002E, (void *)0x00000001, (void *)0x0000000A, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x0000000F, (void *)0x00000028, (void *)0x00000001, (void *)0x0000000A, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000010, (void *)0x0000002B, (void *)0x00000001, (void *)0x0000000A, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000011, (void *)0x00000031, (void *)0x00000001, (void *)0x0000000A, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000012, (void *)0x0000002E, (void *)0x00000001, (void *)0x0000000A, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000013, (void *)0x00000028, (void *)0x00000001, (void *)0x0000000A, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000014, (void *)0x0000002B, (void *)0x00000001, (void *)0x0000000A, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000015, (void *)0x00000033, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000016, (void *)0x00000035, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000019, (void *)0x0000003B, (void *)0x00000001, (void *)0x0000000A, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x0000001A, (void *)0x00000044, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
-static inline void *GetOtherActor57160(void *other) {
-    extern void *lbl_8056FFBC;
-    void *fn_8019F284(void *, s32);
-    if (other == NULL) return NULL;
-    return fn_8019F284((u8 *)lbl_8056FFBC + 0x64, M2C_FIELD(other, s32 *, 0xD8));
-}
-
-void fn_80156ED0(s32 arg0, s32 arg1);
 
 #pragma global_optimizer off
 void *fn_80156ED8(void *arg0, s32 arg1, s32 arg2)
@@ -91,8 +69,7 @@ void *fn_80156ED8(void *arg0, s32 arg1, s32 arg2)
   extern const u8 lbl_803C0310[];
   int zero;
   extern const s32 lbl_803C0250[][4];
-  
-  
+
   s32 i;
   s32 mode;
   s32 value;
@@ -194,19 +171,6 @@ extern "C" void fn_801570F4(void *arg0) {
 }
 #pragma pop
 
-#pragma global_optimizer on
-#pragma opt_common_subs off
-#pragma global_optimizer on
-#pragma opt_common_subs off
-#pragma global_optimizer on
-#pragma opt_common_subs off
-#pragma global_optimizer on
-#pragma opt_common_subs off
-#pragma global_optimizer on
-#pragma opt_common_subs off
-#pragma global_optimizer on
-#pragma opt_common_subs off
-#pragma global_optimizer on
 #pragma opt_common_subs off
 void fn_80157160(void *arg0) {
     void *fn_8019F284(void *, s32);
@@ -428,21 +392,6 @@ void fn_80157160(void *arg0) {
 }
 void *lbl_80402B20[0x14] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_8015709C, (void *)fn_803ABC60, (void *)fn_803ABC64, (void *)fn_80157160, (void *)fn_80157830, (void *)fn_80157864, (void *)fn_80157898, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_801570F4, (void *)0x00000000, (void *)0x00000000, (void *)fn_80157C6C, (void *)fn_8019A3D0, (void *)fn_80157C74, (void *)fn_8015B674 };
 
-#pragma global_optimizer reset
-#pragma opt_common_subs reset
-#pragma global_optimizer reset
-#pragma opt_common_subs reset
-#pragma global_optimizer reset
-#pragma opt_common_subs reset
-#pragma global_optimizer reset
-#pragma opt_common_subs reset
-#pragma global_optimizer reset
-#pragma opt_common_subs reset
-#pragma global_optimizer reset
-#pragma opt_common_subs reset
-#pragma global_optimizer reset
-#pragma opt_common_subs reset
-
 void fn_80157830(void *arg0) {
     M2C_UNK fn_8014B5B4(void *, s32);
     s32 flag;
@@ -547,8 +496,6 @@ M2C_FIELD(arg0, s32 *, 0x4c) = 0;
 return 1;
 }
 
-
-#pragma pop
 /* ---- the file's static initialiser (was auto/text_80157B44.c) ---- */
 
 static inline s32 SwapTag(s32 tag) {
@@ -558,7 +505,6 @@ static inline s32 SwapTag(s32 tag) {
 
 #pragma opt_propagation off
 void fn_80157B44(void) {
-    
 
     M2C_FIELD(((u8 *)lbl_80402800), u32 *, 0x80) = SwapTag(0x41474741);
     M2C_FIELD(((u8 *)lbl_80402800), u32 *, 0x9C) = SwapTag(0x41474742);
@@ -577,9 +523,7 @@ void fn_80157B44(void) {
     M2C_FIELD(((u8 *)lbl_80402800), u32 *, 0x25C) = SwapTag(0x41474252);
     M2C_FIELD(((u8 *)lbl_80402800), u32 *, 0x2B0) = SwapTag(0x41474252);
 }
-#pragma opt_propagation reset
 /* ---- moved from auto/text_80157C6C.c (functions 0x80157C6C-0x80157C7C: same original file) ---- */
-#pragma cplusplus off
 void fn_80157C6C(s32 arg0) {
     ((M2C_UNK (*)(s32))fn_8015709C)(arg0 - 0x34);
 }
@@ -587,7 +531,6 @@ void fn_80157C6C(s32 arg0) {
 void fn_80157C74(s32 arg0, s32 arg1) {
     ((void (*)(void *, s32))fn_8015B674)((void *)(arg0 - 0x34), arg1);
 }
-#pragma cplusplus reset
 /* ---- end of moved functions (pragma state balanced) ---- */
 
 #pragma force_active on
@@ -595,11 +538,7 @@ __declspec(section ".ctors") void (*const lbl_803B3124)(void) = fn_80157B44;
 #pragma force_active reset
 
 /* data (moved from auto_data/rodata_803C0250.c) */
-#pragma cplusplus off
-#pragma explicit_zero_data on
 const s32 lbl_803C0250[8][4] = { { 270, 48, 49, 50 }, { 315, 45, 46, 47 }, { 0, 39, 40, 41 }, { 45, 42, 43, 44 }, { 90, 48, 49, 50 }, { 135, 45, 46, 47 }, { 180, 39, 40, 41 }, { 225, 42, 43, 44 } };
 const Quad lbl_803C02D0 = { { { { 0, 0 } }, { { 0, 1094713344 } }, { { 1128398848, 0 } }, { { 1128398848, 1094713344 } } } };
 const Quad lbl_803C02F0 = { { { { 0, 0 } }, { { 0, 1104150528 } }, { { 1138819072, 0 } }, { { 1138819072, 1104150528 } } } };
 const u8 lbl_803C0310[368] = "[SLG][SlgArmsMainGauge] Initialized.\000[SLG][SlgArmsMainGauge] Release.\000[SLG][SlgArmsMainGauge] 0 : Bootup.\000[SLG][SlgArmsMainGauge] 1 : Set Pos.\000[SLG][SlgArmsMainGauge] 2 : Init.\000[SLG][SlgArmsMainGauge] 3 : Set Down.\000[SLG][SlgArmsMainGauge] 4 : Wait.\000[SLG][SlgArmsMainGauge] 5 : Setup.\000[SLG][SlgArmsMainGauge] 6 : Moveup.\000[SLG][SlgArmsMainGauge] 7 : Expand...Go!";
-#pragma explicit_zero_data reset
-#pragma cplusplus reset

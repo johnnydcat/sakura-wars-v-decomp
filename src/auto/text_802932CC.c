@@ -1,20 +1,6 @@
 /* Functions from 0x802932D0 to 0x802932F4, a part of text_802932CC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#pragma cplusplus on
-struct ListObj802945 {
-    virtual void v0();
-    virtual void v1();
-    virtual void release();
-    virtual void v14();
-    virtual void v18();
-};
-inline void ListObj802945_release(void *obj) {
-    ((ListObj802945 *) obj)->release();
-}
-inline void ListObj802945_mode(void *obj) { ((ListObj802945 *)obj)->v18(); }
-#pragma cplusplus reset
-
 typedef struct { f32 start, end; s32 max, cur; } Fade80294480;
 #pragma cplusplus on
 extern const f32 lbl_80574FB0;
@@ -24,14 +10,9 @@ struct FadeInit80294480 {
   Fade80294480 v;
   FadeInit80294480() { v.start = lbl_80574FB0; v.end = lbl_80574FB0; v.max = 0; v.cur = 0; }
 };
-struct FadeArray80294480 { FadeInit80294480 item[2]; };
+
 #pragma cplusplus reset
-static inline void FadeCtor80294480(Fade80294480 *p) {
-  p->start = lbl_80574FB0;
-  p->end = lbl_80574FB0;
-  p->max = 0;
-  p->cur = 0;
-}
+
 #pragma cplusplus on
 struct Big80293760 {
   u8 pad0[0x54];
@@ -41,50 +22,8 @@ struct Big80293760 {
 };
 inline void Big80293760::init() { new (this) Big80293760; }
 inline void *operator new(unsigned long, Big80293760 &p) { return &p; }
-inline void BigInit80293760(Big80293760 &p) { new (p) Big80293760; }
+
 #pragma cplusplus reset
-static inline f32 ClampFade80293C80(f32 v) {
-extern const f32 lbl_80574FB0,lbl_80574FB4;
-if(v>lbl_80574FB4) return lbl_80574FB4;
-if(v<lbl_80574FB0) return lbl_80574FB0;
-return v;
-}
-static inline s32 FadeDone80293C80(const Fade80294480 *fade) { return fade->cur >= fade->max; }
-static inline void AdvanceFade80293C80(Fade80294480 *fade) {
-if(fade->cur < fade->max) fade->cur++;
-}
-
-static inline f32 fn_lerpCurrent54(const u8 *base) {
-const Fade80294480 *p=(const Fade80294480 *)(base+0x54);
-s32 max=p->max;
-s32 cur=p->cur;
-if(cur>=max) return p->end;
-return p->start+(f32)cur*(p->end-p->start)/(f32)max;
-}
-
-static inline f32 FadeValue80294480(const Fade80294480 *p) {
-s32 max=p->max;
-s32 cur=p->cur;
-if(cur>=max) return p->end;
-return p->start+(f32)cur*(p->end-p->start)/(f32)max;
-}
-
-static inline void FadeSet80294480(u8 *obj, s32 i, s32 dur) {
-extern const f32 lbl_80574FB0;
-f32 v=fn_lerpCurrent54(obj+i*16);
-Fade80294480 *p=&((Fade80294480 *)(obj+0x54))[i];
-p->start=v; p->end=lbl_80574FB0; p->max=dur; p->cur=0;
-}
-
-static inline f32 fn_lerpCurrent3C(const u8 *arg0) {
-    s32 max = *(const s32 *)(arg0 + 0x44);
-    s32 cur = *(const s32 *)(arg0 + 0x48);
-    if (cur >= max) {
-        return *(const f32 *)(arg0 + 0x40);
-    }
-    return *(const f32 *)(arg0 + 0x3C) + ((f32)cur * (*(const f32 *)(arg0 + 0x40) - *(const f32 *)(arg0 + 0x3C))) / (f32)max;
-}
-
 
 /* nw4r::math (math_arithmetic.cpp, math_triangular.cpp, math_types.cpp) in the source form of the CC0 nw4r decomps:
    FrSqrt / MTX44Identity as in doldecomp_ogws, SinFIdx / CosFIdx / SinCosFIdx as in doldecomp_mkw (this nw4r loops
@@ -93,26 +32,16 @@ static inline f32 fn_lerpCurrent3C(const u8 *arg0) {
    variables (the compiler allocates them and schedules the block together with the frame set-up). */
 #include "nw4r_math_inl.h"
 
-typedef struct { f32 sin_val, cos_val, sin_delta, cos_delta; } SinCosSample802932CC;
-typedef struct { f32 atan_val, atan_delta; } ArcTanSample802932CC;
-extern SinCosSample802932CC lbl_803D2EC8[]; /* nw4r::math::detail::gSinCosTbl */
-extern ArcTanSample802932CC lbl_804157C8[]; /* sArcTanTbl */
+ /* nw4r::math::detail::gSinCosTbl */
+ /* sArcTanTbl */
 extern const f32 lbl_80574F78; /* 0.5f */
 extern const f32 lbl_80574F7C; /* 3.0f */
-extern const f32 lbl_80574F80; /* 65536.0f */
-extern const f32 lbl_80574F84; /* 0.0f */
-extern const f32 lbl_80574F88;
-extern const f32 lbl_80574F8C;
-extern const f32 lbl_80574F90;
-extern const f32 lbl_80574F94;
-extern const f32 lbl_80574F98;
-extern const f32 lbl_80574FA0; /* 0.0f */
-extern const f32 lbl_80574FA4; /* 1.0f */
-extern const f32 lbl_80574FA8[2]; /* {65536.0f, 65536.0f} */
+ /* 65536.0f */
+ /* 0.0f */
 
-#pragma push
-#pragma dont_inline off
-#pragma fp_contract off
+ /* 0.0f */
+ /* 1.0f */
+ /* {65536.0f, 65536.0f} */
 
 /* nw4r::math::FrSqrt */
 f32 fn_802932D0(register f32 x) {
@@ -132,98 +61,16 @@ f32 fn_802932D0(register f32 x) {
 }
 
 /* nw4r::math::SinFIdx */
-f32 fn_80293300(f32 fidx);
 
 /* nw4r::math::CosFIdx */
-f32 fn_80293370(f32 fidx);
 
 /* nw4r::math::SinCosFIdx (paired-single asm block in nw4r itself) */
-void fn_802933D0(register f32 *pSin, register f32 *pCos, register f32 fidx);
 
 /* nw4r::math::AtanFIdx with its inline AtanFIdx_ */
-static inline f32 AtanFIdx_802932CC(f32 x) {
-    u16 idx;
-    f32 r;
-
-    x *= lbl_80574F8C;
-    idx = nw4r_F32ToU16(x);
-    r = x - nw4r_U16ToF32(idx);
-    return lbl_804157C8[idx].atan_val + r * lbl_804157C8[idx].atan_delta;
-}
-f32 fn_80293440(f32 x);
 
 /* nw4r::math::MTX34RotXYZFIdx (paired-single version: three table lookups, then the rotation matrix) */
-f32 * fn_802935B0(register f32 *pMtx, register f32 fx, register f32 fy, register f32 fz);
 
 /* nw4r::math::MTX44Identity */
-f32 * fn_80293720(register f32 *pMtx);
-#pragma pop
 
-#pragma global_optimizer on
-#pragma cplusplus on
-extern "C" void fn_80293970(void *);
-extern "C" void *fn_80293990(void *,s32);
-extern "C" void fn_80215630(void *,void (*)(void *),void *(*)(void *,s32),s32,s32);
-#pragma global_optimizer on
-#pragma opt_unroll_loops off
-#pragma global_optimizer on
-#pragma cplusplus on
-#pragma global_optimizer on
-#pragma opt_unroll_loops off
-#pragma push
-#pragma opt_unroll_loops on
-extern "C" M2C_UNK fn_80293760(void *arg0);
-#pragma global_optimizer reset
-#pragma cplusplus off
-void fn_80293970(void *arg0);
-
-void * fn_80293990(void *arg0, s32 arg1);
-
-u8 * fn_802939F0(void);
-
-M2C_UNK fn_80293A60(s32 arg0, s32 arg1);
-
-void fn_80293AE0(void *arg0);
-
-f32 fn_80293C10(const u8 *arg0);
-
-#pragma opt_common_subs off
-void fn_80293C80(void *arg0);
-#pragma opt_common_subs reset
-
-s32 fn_80294050(void *arg0);
-
-void fn_80294060(s32 arg0, s32 *arg1, s32 arg2);
-
-void fn_802940D0(s32 arg0, s32 arg1);
-
-void fn_80294130(void *arg0,s32 arg1);
-
-s32 fn_80294240(s32 *arg0);
-
-void fn_80294250(void *arg0, s32 arg1, f32 arg2);
-
-#pragma opt_lifetimes on
-#pragma opt_loop_invariants off
-void fn_80294320(void);
-#pragma opt_loop_invariants reset
-
-#pragma push
-#pragma opt_propagation off
-void fn_80294480(void *arg0,s32 arg1,s32 arg2);
-#pragma pop
-
-void fn_802945E0(void *arg0, s32 arg1);
-
-void fn_802946E0(void *arg0);
-
-static inline void DecrementCountdown947B0(u8 *p) { M2C_FIELD(p,s32*,0x50)--; }
-void fn_802947B0(void);
-
-
-#pragma push
-#pragma cplusplus off
-#pragma explicit_zero_data on
 const f32 lbl_80574F78 = 0.5f;  /* 0x80574F78 */
 const f32 lbl_80574F7C = 3.0f;  /* 0x80574F7C */
-#pragma pop

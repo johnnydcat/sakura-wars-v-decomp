@@ -1,8 +1,8 @@
 /* The SDK's ax/DSPCode.c: the AX DSP microcode image and its descriptors (data only: no code). Its .data follows
    AXCL's (RVL_SDK/text_8035B3E0.c) and its .sdata follows AX.c's (RVL_SDK/text_8035A4C0.c); __AXOutInitDSP
    (ax/AXOut.c) uses them. */
-typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef short s16;
-typedef unsigned long u32; typedef long s32; typedef float f32; typedef double f64;
+  typedef unsigned short u16; 
+   
 #pragma force_active on   /* objects nothing references by name must survive the linker's dead-stripping */
 
 u16 axDspInitVector = 0x0010;  /* 0x8056FAA8 */

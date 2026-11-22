@@ -487,8 +487,6 @@ static BOOL FindItemByID(SCItemID id, SCItem* itemp) {
     return FALSE;
 }
 
-static void __SCSetDirtyFlag(void);
-
 void DeleteItemByID(SCItemID id) {
     u8* conf = __SCGetConfBuf();
     u32 targetRef, initialTopOfFreeSpace, moveSize, shrinkSize, i;
@@ -704,7 +702,6 @@ static BOOL SCFindIntegerItem(void* data, SCItemID id, SCType type) {
     return result;
 }
 
-
 BOOL SCFindU8Item(u8* data, SCItemID id) {
     return SCFindIntegerItem(data, id, 0x60);
 }
@@ -717,10 +714,7 @@ BOOL SCFindU32Item(u32* data, SCItemID id) {
     return SCFindIntegerItem(data, id, 0xA0);
 }
 
-
 /* this SDK's: no Petari counterpart (was the piece text_80358690) */
-#pragma push
-#pragma global_optimizer off
 s32 fn_80358690(s32 arg0,u32 arg1) {
 u8 buf[0x20];
 s8 value=arg0;
@@ -757,7 +751,6 @@ done:
 OSRestoreInterrupts(level);
 return found;
 }
-#pragma pop
 
 void __SCFlushSyncCallback(u32) {
     OSWakeupThread(&Control.threadQueue);

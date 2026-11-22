@@ -11,7 +11,6 @@ extern void *lbl_80422454[];
 extern void *lbl_80422490[];
 extern void *lbl_804224CC[];
 
-
 static inline void __GXXfVtxSpecs(void) {
     u32 nCols, nNrm, nTex, reg;
     nNrm = (gx->hasBiNrms) ? 2 : ((gx->hasNrms) ? 1 : 0);
@@ -468,7 +467,6 @@ void *lbl_80422418[0xF] __attribute__((aligned(8))) = { (void *)0x00000000, (voi
 void *lbl_80422454[0xF] = { (void *)0x00000008, (void *)0x028001E0, (void *)0x01E00028, (void *)0x00000280, (void *)0x01E00000, (void *)0x00000001, (void *)0x00000606, (void *)0x06060606, (void *)0x06060606, (void *)0x06060606, (void *)0x06060606, (void *)0x06060606, (void *)0x06060808, (void *)0x0A0C0A08, (void *)0x08000000 };
 void *lbl_80422490[0xF] = { (void *)0x00000004, (void *)0x02800210, (void *)0x02100028, (void *)0x00170280, (void *)0x02100000, (void *)0x00000001, (void *)0x00000606, (void *)0x06060606, (void *)0x06060606, (void *)0x06060606, (void *)0x06060606, (void *)0x06060606, (void *)0x06060808, (void *)0x0A0C0A08, (void *)0x08000000 };
 void *lbl_804224CC[0xF] = { (void *)0x00000014, (void *)0x028001E0, (void *)0x01E00028, (void *)0x00000280, (void *)0x01E00000, (void *)0x00000001, (void *)0x00000606, (void *)0x06060606, (void *)0x06060606, (void *)0x06060606, (void *)0x06060606, (void *)0x06060606, (void *)0x06060808, (void *)0x0A0C0A08, (void *)0x08000000 };
-
 
 void GXSetNumTexGens(u8 nTexGens) {
     SC_GEN_MODE_SET_NTEX(gx->genMode, nTexGens);

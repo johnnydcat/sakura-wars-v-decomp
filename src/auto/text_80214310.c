@@ -2,32 +2,10 @@
 #include "common.h"
 #pragma readonly_strings on
 #pragma pool_strings on
-typedef struct { s32 value; } TransferWord8021;
-
-typedef struct VaListStruct {
-    char gpr;
-    char fpr;
-    char reserved[2];
-    char *input_arg_area;
-    char *reg_save_area;
-} VaListStruct;
 
 s32 strlen(u8 *);
 s32 fn_803ACD98(void *, const char *, s32, M2C_UNK);
 M2C_UNK fn_8037D0E8(void *, s32);
-
-static inline u32 EXI_nextBuffer(u8 *counter) {
-    u8 count = *counter;
-    u32 bit;
-    count++;
-    bit = count & 1;
-    *counter = count;
-    return ((((-(s32)bit & 0x800) + 0xD10000) << 6) & 0x3FFFFF00) | 0x80000000;
-}
-
-static inline u32 EXI_bufAddr(u8 index) {
-    return ((((index & 1) ? 0x800 : 0) + 0xD10000) << 6) & 0x3FFFFF00;
-}
 
 static inline void StrRef_init(void **self, const char *s) {
     u32 flag;
@@ -86,9 +64,6 @@ void *lbl_8040B4D8[16] = {
     &fn_803ABC88, &fn_800074F8, &fn_8006B61C, &fn_80093DC0
 };  /* 0x8040B4D8 size 0x40 */
 
-s32 fn_80214BA0(void *arg0, s32 len, s32 dir);
-
-
 void *fn_80214310(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
     void *fn_8001787C(s32);
@@ -120,7 +95,6 @@ void *fn_80214384(void *arg0, s32 arg1) {
     }
     return arg0;
 }
-
 
 void fn_802143DC(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8006AE00(void *, void **, s32);

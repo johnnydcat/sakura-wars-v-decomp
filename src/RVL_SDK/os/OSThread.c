@@ -8,9 +8,7 @@ extern OSErrorHandler __OSErrorTable[];
 void DefaultSwitchThreadCallback(OSThread*, OSThread*);
 static void OSClearStack(u8);
 
-#define OFFSET(n, a) (((u32)(n)) & ((a) - 1))
 #define TRUNC(n, a) (((u32)(n)) & ~((a) - 1))
-#define ROUND(n, a) (((u32)(n) + (a) - 1) & ~((a) - 1))
 
 volatile u32 RunQueueBits;
 OSThreadQueue RunQueue[32];

@@ -54,7 +54,6 @@ AxVoiceManager &AxVoiceManager::GetInstance()
 	return instance;
 }
 
-
 AxVoiceManager::AxVoiceManager() :
 	mInitialized	(false)
 {

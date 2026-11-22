@@ -4,7 +4,6 @@ extern M2C_UNK lbl_803EAC80[];
 extern M2C_UNK lbl_803EACA8[];
 extern void *lbl_803EACE8[];
 
-
 void fn_80095DDC(void *arg0) {
     void fn_8009429C(void *, s32 *);
     s32 sp8;
@@ -25,8 +24,6 @@ void *fn_80095E34(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
     M2C_UNK fn_8009518C(void *, void *);
 
-
-
     fn_80093C3C(arg0, arg1, 0x122);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803EACA8;
     fn_8009518C(arg0, lbl_803EAC80);
@@ -46,7 +43,6 @@ void *fn_80095E84(void *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma push
 #pragma fp_contract off
 #pragma opt_propagation off
 void fn_80095EDC(void *arg0) {
@@ -84,7 +80,6 @@ fn_8009429C(arg0,&sp8);
 break;
 }
 }
-#pragma pop
 
 /* ---- text_80096004.c: the static initialiser (.ctors) at the end of this file, which fills its tables. */
 
@@ -96,7 +91,6 @@ void fn_80096004(void) {
     } S3;
 
     extern S3 lbl_803C9750;
-
 
     M2C_FIELD(lbl_803EAC80, S3 *, 8) = (*(S3 *)lbl_803EACE8);
     M2C_FIELD(lbl_803EAC80, S3 *, 0x1C) = lbl_803C9750;
@@ -122,7 +116,6 @@ void fn_803ABC80();
 void fn_803ABC88();
 extern unsigned char lbl_8056F488[];
 extern unsigned char lbl_8056F490[];
-#pragma explicit_zero_data on
 M2C_UNK lbl_803EAC80[10] = {
     0x01221000, (M2C_UNK)&lbl_8056F488, 0, 0,
     0, 0, (M2C_UNK)&lbl_8056F490, 0,
@@ -137,11 +130,7 @@ M2C_UNK lbl_803EACA8[16] = {
 void *lbl_803EACE8[4] = {
     0, (void *)0xFFFFFFFF, &fn_80095EDC, 0
 };
-#pragma explicit_zero_data reset
 
-#pragma push
-#pragma cplusplus off
 #pragma explicit_zero_data on
 unsigned char lbl_8056F488[5] = "Wait";
 unsigned char lbl_8056F490[8] = "\0\0\0\0\0\0\0";
-#pragma pop

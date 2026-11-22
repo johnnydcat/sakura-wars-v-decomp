@@ -29,10 +29,8 @@ inline void ListObj802945_release(void *obj) {
     ((ListObj802945 *) obj)->release();
 }
 inline void ListObj802945_mode(void *obj) { ((ListObj802945 *)obj)->v18(); }
-#pragma cplusplus reset
 
 typedef struct { f32 start, end; s32 max, cur; } Fade80294480;
-#pragma cplusplus on
 
 inline void *operator new(unsigned long, void *p) { return p; }
 inline void *operator new[](unsigned long, void *p) { return p; }
@@ -40,15 +38,7 @@ struct FadeInit80294480 {
   Fade80294480 v;
   FadeInit80294480() { v.start = 0.0f; v.end = 0.0f; v.max = 0; v.cur = 0; }
 };
-struct FadeArray80294480 { FadeInit80294480 item[2]; };
-#pragma cplusplus reset
-static inline void FadeCtor80294480(Fade80294480 *p) {
-  p->start = 0.0f;
-  p->end = 0.0f;
-  p->max = 0;
-  p->cur = 0;
-}
-#pragma cplusplus on
+
 struct Big80293760 {
   u8 pad0[0x54];
   FadeInit80294480 fades1[3];
@@ -57,8 +47,7 @@ struct Big80293760 {
 };
 inline void Big80293760::init() { new (this) Big80293760; }
 inline void *operator new(unsigned long, Big80293760 &p) { return &p; }
-inline void BigInit80293760(Big80293760 &p) { new (p) Big80293760; }
-#pragma cplusplus reset
+
 static inline f32 ClampFade80293C80(f32 v) {
 
 if(v>1.0f) return 1.0f;
@@ -70,28 +59,6 @@ static inline void AdvanceFade80293C80(Fade80294480 *fade) {
 if(fade->cur < fade->max) fade->cur++;
 }
 
-static inline f32 fn_lerpCurrent54(const u8 *base) {
-const Fade80294480 *p=(const Fade80294480 *)(base+0x54);
-s32 max=p->max;
-s32 cur=p->cur;
-if(cur>=max) return p->end;
-return p->start+(f32)cur*(p->end-p->start)/(f32)max;
-}
-
-static inline f32 FadeValue80294480(const Fade80294480 *p) {
-s32 max=p->max;
-s32 cur=p->cur;
-if(cur>=max) return p->end;
-return p->start+(f32)cur*(p->end-p->start)/(f32)max;
-}
-
-static inline void FadeSet80294480(u8 *obj, s32 i, s32 dur) {
-
-f32 v=fn_lerpCurrent54(obj+i*16);
-Fade80294480 *p=&((Fade80294480 *)(obj+0x54))[i];
-p->start=v; p->end=0.0f; p->max=dur; p->cur=0;
-}
-
 static inline f32 fn_lerpCurrent3C(const u8 *arg0) {
     s32 max = *(const s32 *)(arg0 + 0x44);
     s32 cur = *(const s32 *)(arg0 + 0x48);
@@ -101,55 +68,7 @@ static inline f32 fn_lerpCurrent3C(const u8 *arg0) {
     return *(const f32 *)(arg0 + 0x3C) + ((f32)cur * (*(const f32 *)(arg0 + 0x40) - *(const f32 *)(arg0 + 0x3C))) / (f32)max;
 }
 
-
-extern f32 lbl_80574F78;
-extern f32 lbl_80574F7C;
-f32 fn_802932D0(f32 farg0);
-
-extern f32 lbl_803D2EC8[];
-extern f32 lbl_80574F80;
-extern const f32 lbl_80574F84;
-f32 fn_80293300(f32 farg0);
-
-f32 fn_80293370(f32 x);
-
-extern f32 lbl_803D2EC8[];
-extern f32 lbl_80574F80;
-void fn_802933D0(f32 *arg0, f32 *arg1, f32 angle);
-
-#pragma fp_contract off
-extern f32 lbl_804157C8[][2];
-extern const f32 lbl_80574F88;
-extern const f32 lbl_80574F8C;
-extern const f32 lbl_80574F90;
-extern const f32 lbl_80574F94;
-extern const f32 lbl_80574F98;
-f32 fn_80293440(f32 x);
-#pragma fp_contract reset
-
-extern u8 lbl_80574FA8[8];
-f32 fn_802935B0(f32 farg2);
-
-extern f32 lbl_80574FA0;
-extern f32 lbl_80574FA4;
-f32 fn_80293720(void);
-
-#pragma global_optimizer on
-#pragma cplusplus on
-extern "C" void fn_80293970(void *);
-extern "C" void *fn_80293990(void *,s32);
-extern "C" void fn_80215630(void *,void (*)(void *),void *(*)(void *,s32),s32,s32);
-#pragma global_optimizer on
-#pragma opt_unroll_loops off
-#pragma global_optimizer on
-#pragma cplusplus on
-#pragma global_optimizer on
-#pragma opt_unroll_loops off
-#pragma push
-#pragma cplusplus on
-#pragma global_optimizer on
-#pragma opt_unroll_loops on
-/* nw4r::snd::detail::AxManager::AxManager() (zeldaret ss shape, without the newer mSrcType). fn_80293760 is an
+/* nw4rpe). fn_80293760 is an
    ldscript.tpl alias of this constructor; the FxList element ctor/dtor are this file's fn_80293970/fn_80293990. */
 struct AxNonCopyable80293760 {
     AxNonCopyable80293760() {}
@@ -217,13 +136,9 @@ AxManager80293760::AxManager80293760()
         mEffectProcessTick[i] = 0;
     }
 }
-#pragma pop
 
-#pragma global_optimizer reset
 #pragma cplusplus off
-#pragma cplusplus off
-void fn_80293970(void *arg0);
-#pragma cplusplus reset
+
 void fn_80293970(void *arg0) {
     s32 *p = (s32 *) arg0;
 
@@ -232,9 +147,6 @@ void fn_80293970(void *arg0) {
     p[2] = (s32) ((char *) arg0 + 4);
 }
 
-#pragma cplusplus off
-void * fn_80293990(void *arg0, s32 arg1);
-#pragma cplusplus reset
 void *fn_80293990(void *arg0, s32 arg1) {
     M2C_UNK fn_802B1800(void *, s32);
     M2C_UNK fn_8000D810(void *);
@@ -248,9 +160,6 @@ void *fn_80293990(void *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma cplusplus off
-u8 * fn_802939F0(void);
-#pragma cplusplus reset
 u8 *fn_802939F0(void) {
     M2C_UNK __register_global_object(void *, void *, void *);
     M2C_UNK fn_80293760(void *);
@@ -263,9 +172,7 @@ u8 *fn_802939F0(void) {
     return lbl_8048BDB0;
 }
 
-#pragma cplusplus off
 M2C_UNK fn_80293A60(s32 arg0, s32 arg1);
-#pragma cplusplus reset
 M2C_UNK fn_80293A60(s32 arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     M2C_UNK fn_80215728(void *, void *(*)(void *, s32), s32, s32);
@@ -285,9 +192,6 @@ M2C_UNK fn_80293A60(s32 arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma cplusplus off
-void fn_80293AE0(void *arg0);
-#pragma cplusplus reset
 void fn_80293AE0(void *arg0) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
@@ -330,9 +234,6 @@ void fn_80293AE0(void *arg0) {
     }
 }
 
-#pragma cplusplus off
-f32 fn_80293C10(const u8 *arg0);
-#pragma cplusplus reset
 f32 fn_80293C10(const u8 *arg0) {
     s32 max = *(const s32 *)(arg0 + 0x24);
     s32 cur = *(const s32 *)(arg0 + 0x28);
@@ -342,10 +243,6 @@ f32 fn_80293C10(const u8 *arg0) {
     return *(const f32 *)(arg0 + 0x1C) + ((f32)cur * (*(const f32 *)(arg0 + 0x20) - *(const f32 *)(arg0 + 0x1C))) / (f32)max;
 }
 
-#pragma opt_common_subs off
-#pragma cplusplus off
-void fn_80293C80(void *arg0);
-#pragma cplusplus reset
 void fn_80293C80(void *arg0){
 void fn_802945E0(void*,s32);void *fn_802AF000(void);M2C_UNK fn_802AF640(void*,s32);
 void fn_8035BE80(u16);void fn_8035BEA0(u16);void fn_8035BEB0(u16);void fn_8035BEC0(u16);
@@ -384,18 +281,11 @@ v=w*v;
 w=ClampFade80293C80(v);
 fn_8035BE80((u16)(32768.0f*w));
 }
-#pragma opt_common_subs reset
 
-#pragma cplusplus off
-s32 fn_80294050(void *arg0);
-#pragma cplusplus reset
 s32 fn_80294050(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 4);
 }
 
-#pragma cplusplus off
-void fn_80294060(s32 arg0, s32 *arg1, s32 arg2);
-#pragma cplusplus reset
 void fn_80294060(s32 arg0, s32 *arg1, s32 arg2) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
@@ -410,9 +300,6 @@ void fn_80294060(s32 arg0, s32 *arg1, s32 arg2) {
     OSRestoreInterrupts(level);
 }
 
-#pragma cplusplus off
-void fn_802940D0(s32 arg0, s32 arg1);
-#pragma cplusplus reset
 void fn_802940D0(s32 arg0, s32 arg1) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
@@ -424,9 +311,6 @@ void fn_802940D0(s32 arg0, s32 arg1) {
     OSRestoreInterrupts(temp_r31);
 }
 
-#pragma cplusplus off
-void fn_80294130(void *arg0,s32 arg1);
-#pragma cplusplus reset
 void fn_80294130(void *arg0,s32 arg1) {
 s32 OSDisableInterrupts(); M2C_UNK OSRestoreInterrupts(s32);
 void fn_8035BE40(s32); void *fn_802AF000(void); M2C_UNK fn_802AF640(void *,s32);
@@ -445,20 +329,13 @@ OSRestoreInterrupts(irq);
 }
 }
 
-#pragma cplusplus off
-s32 fn_80294240(s32 *arg0);
-#pragma cplusplus reset
 s32 fn_80294240(s32 *arg0) {
     return *arg0;
 }
 
-#pragma cplusplus off
-void fn_80294250(void *arg0, s32 arg1, f32 arg2);
-#pragma cplusplus reset
 void fn_80294250(void *arg0, s32 arg1, f32 arg2) {
     void *fn_802AF000(void);
     M2C_UNK fn_802AF640(void *, s32);
-    
 
     if (arg2 < 0.0f) {
         arg2 = 0.0f;
@@ -472,11 +349,7 @@ void fn_80294250(void *arg0, s32 arg1, f32 arg2) {
     }
 }
 
-#pragma opt_lifetimes on
-#pragma opt_loop_invariants off
-#pragma cplusplus off
 void fn_80294320(void);
-#pragma cplusplus reset
 void fn_80294320(void) {
 struct It { void *p; } it;
 void *p; void *cur;
@@ -491,13 +364,7 @@ p=fn_802939F0();
 M2C_FIELD(p,void (**)(void *),0x14)(p);
 }
 }
-#pragma opt_loop_invariants reset
 
-#pragma push
-#pragma opt_propagation off
-#pragma cplusplus off
-void fn_80294480(void *arg0,s32 arg1,s32 arg2);
-#pragma cplusplus reset
 void fn_80294480(void *arg0,s32 arg1,s32 arg2) {
 
 void fn_802945E0(void *,s32);
@@ -519,11 +386,8 @@ p=(Fade80294480 *)((u8 *)arg0+arg1*16+0x54);
 p->start=v; p->end=0.0f; p->max=(arg2+2)/3; p->cur=0;
 }
 }
-#pragma pop
 
-#pragma cplusplus off
 void fn_802945E0(void *arg0, s32 arg1);
-#pragma cplusplus reset
 void fn_802945E0(void *arg0, s32 arg1) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
@@ -564,9 +428,6 @@ void fn_802945E0(void *arg0, s32 arg1) {
     OSRestoreInterrupts(irq);
 }
 
-#pragma cplusplus off
-void fn_802946E0(void *arg0);
-#pragma cplusplus reset
 void fn_802946E0(void *arg0) {
     s32 fn_802D3430(s32);
     void fn_802947B0(void);
@@ -581,10 +442,7 @@ void fn_802946E0(void *arg0) {
     }
 }
 
-static inline void DecrementCountdown947B0(u8 *p) { M2C_FIELD(p,s32*,0x50)--; }
-#pragma cplusplus off
 void fn_802947B0(void);
-#pragma cplusplus reset
 void fn_802947B0(void) {
     M2C_UNK __register_global_object(void *, void *, void *);
     M2C_UNK fn_80293760(void *);
@@ -640,4 +498,3 @@ void fn_802948E0(void) {
 
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B31A4)(void) = (void (*)(void))fn_802948E0;
-#pragma force_active reset

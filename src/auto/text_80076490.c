@@ -35,7 +35,6 @@ typedef struct QuadVertex {
 void *fn_80076490(void *arg0, M2C_UNK arg1) {
     void fn_80093C3C(void *, M2C_UNK, s32);
     s32 fn_8000FD20(void);
-    
 
     fn_80093C3C(arg0, arg1, 0x11B);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803E8538;
@@ -64,8 +63,7 @@ void *fn_80076504(void *arg0, s32 arg1) {
 }
 
 void fn_8007655C(void *arg0, f32 farg0) {
-    
-    
+
     f32 var_f1;
 
     var_f1 = farg0;
@@ -120,7 +118,6 @@ void fn_8007660C(void *arg0) {
     }
 }
 
-#pragma opt_lifetimes on
 void fn_800766A0(void *arg0) {
     M2C_UNK fn_800AED0C(void *, s32, s32, s32, s32);
     M2C_UNK fn_800AEDE4(void *, s32);
@@ -302,9 +299,6 @@ void *lbl_803E8538[16] = {
 };
 S3 lbl_803E8578 = { 0, -1, &fn_80076B5C };
 
-#pragma push
-#pragma cplusplus off
 #pragma explicit_zero_data on
 u8 lbl_8056F038[5] = "load";
 u8 lbl_8056F040[8] = "\0\0\0\0\0\0\0";
-#pragma pop
