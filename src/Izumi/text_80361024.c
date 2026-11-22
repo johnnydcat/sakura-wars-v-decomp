@@ -439,12 +439,6 @@ typedef struct IdTable_803631E4 {
 } IdTable_803631E4;
 
 #pragma cplusplus on
-
-extern "C" s32 Si_80435820[];
-extern "C" const char *__SIVersion;
-#pragma cplusplus reset
-
-#pragma cplusplus on
 struct ObjBase {
     u8 pad[0x10];
 };

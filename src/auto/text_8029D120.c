@@ -115,8 +115,7 @@ s32 OSDisableInterrupts(void);
 M2C_UNK OSRestoreInterrupts(s32);
 M2C_UNK __register_global_object(void *,void *,void *);
 s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv();
-M2C_UNK OSLockMutex(s32);
-M2C_UNK OSUnlockMutex(s32);
+
 }
 static inline void InitRangeList(NotifyList *list) {
 list->count=0;
@@ -162,9 +161,6 @@ struct FxObj {
 
 extern "C" void fn_8029CEC0(s32, void *);
 
-extern "C" s32 OSDisableInterrupts(void);
-extern "C" M2C_UNK OSRestoreInterrupts(s32);
-
 typedef struct AlarmOwner {
     u8 flags[6];
     u8 unk6;
@@ -181,36 +177,7 @@ typedef struct AlarmOwner {
 } AlarmOwner;
 
 extern "C" void * fn_8029B430(void);
-void * fn_8029B4C0(void *arg0, s32 arg1);
 
-template <class T> static inline void NotifyRangeNodesT(s32 begin, s32 end) {
-T *node=(T*)GetRangeList()->next;
-while(node(T*)cur->next;
-cur->notify(begin,end);
-return next;
-}
-template <class T> static inline void NotifyRangeAggregateT(s32 begin, s32 end) {
-struct Iterator { T *p; } node;
-node=*(struct Iterator *)&GetRangeList()->next;
-while(node.p!=(T*)&GetRangeList()->next) {
-T *cur=node.p;
-node=node.p->next;
-cur->notify(begin,end);
-}
-}
-template <class T> static inline void NotifyRangeNodesAdvT(s32 begin, s32 end) {
-T *node=(T*)GetRangeList()->next;
-while(node!=(T*)&GetRangeList()->next) node=NotifyAdvanceT<T>(node,begin,end);
-}
-template <class T> static inline void NotifyRangeNodesNextT(s32 begin, s32 end) {
-T *cur;
-T *node=(T*)GetRangeList()->next;
-while(node!=(T*)&GetRangeList()->next) {
-cur=node;
-node=(T*)node->next;
-cur->notify(begin,end);
-}
-}
 extern "C" void fn_8029B560(void *arg0, s32 start, s32 size, s32 unused);
 typedef void Ret8029B690;
 extern "C" Ret8029B690 fn_8029B690(void *arg0, s32 start, s32 size, s32 unused);

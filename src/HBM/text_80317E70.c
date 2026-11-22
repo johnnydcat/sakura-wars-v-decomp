@@ -39,39 +39,11 @@ extern u8 lbl_804E73C8[];
 extern u8 lbl_804E73D8[];
 s32 lbl_804E71A8;
 #pragma cplusplus on
-struct HBMLayoutD5F0 {
-    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
-    virtual void s4(); virtual void s5(); virtual void s6();
-    virtual void Update(void *); virtual void s8(); virtual void Animate(s32);
-    virtual void s10(); virtual void s11(); virtual void s12();
-    virtual void *FindPane(void *,s32);
-};
-extern "C" { static inline void HBMUpdatePos(void *pane, void *owner) { ((HBMLayoutD5F0*)pane)->Update((u8*)owner + 0x258); } }
+
 struct HBMNodeRegistrar { virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void AddNode(void*); };
 #pragma cplusplus reset
 
-#pragma cplusplus on
-struct HBMAnimatedPane {
-    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
-    virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
-    virtual void s8(); virtual void s9();
-    virtual void SetColorElement(u32, u8);
-};
-extern "C" { static inline void SetHBMPaneColor(void *pane,u32 index,u8 value) {
-    ((HBMAnimatedPane*)pane)->SetColorElement(index,value);
-} }
-#pragma cplusplus reset
-
 typedef union HBMColor { u32 word; struct { u8 r,g,b,a; } c; } HBMColor;
-
-#pragma cplusplus on
-struct HBMDrawable {
-virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
-virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
-virtual void draw(void *);
-};
-extern "C" { static inline void DrawHBM(void *p,void *ctx) { ((HBMDrawable*)p)->draw(ctx); } }
-#pragma cplusplus reset
 
 #pragma cplusplus on
 
@@ -83,16 +55,7 @@ struct VItem80318 {
     virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(void *);
     virtual s32 s20(); virtual s32 s21(f32,f32);
 };
-struct VPointer250 {
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
-    virtual void s08(); virtual void s09();
-    virtual void SetPointer(s32, s32, s32, s32, void *, f32, f32);
-};
-extern "C" { static inline void HBMSetPointer(void *p, s32 a, s32 b, s32 c, s32 d, void *e, f32 x, f32 y) { ((VPointer250 *) p)->SetPointer(a, b, c, d, e, x, y); } }
-#pragma cplusplus reset
 
-#pragma cplusplus on
 struct VSlotsArg {
     virtual void s00();
     virtual void s01(void *);
@@ -108,31 +71,7 @@ struct VSlots {
 };
 extern "C" { static inline s32 CallSlot18(void *p) { return ((VSlots *) p)->s18(); } }
 extern "C" { static inline void CallSlot00(void *p) { ((VSlots *) p)->s00(); } }
-extern "C" { static inline void CallSlot01(void *p) { ((VSlots *) p)->s01(); } }
-extern "C" { static inline void CallSlot20(void *p, void *a, s32 b, s32 c) { ((VSlots *) p)->s20(a, b, c); } }
-struct VBinder {
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
-    virtual void s08(); virtual void s09(); virtual void s10(); virtual void s11();
-    virtual void s12();
-    virtual void *s13(void *, s32); virtual void *s14(void *, s32);
-};
-extern "C" { static inline void *CallBinder13(void *p, void *a, s32 b) { return ((VBinder *) p)->s13(a, b); } }
-extern "C" { static inline void *CallBinder14(void *p, void *a, s32 b) { return ((VBinder *) p)->s14(a, b); } }
 
-struct VHBM250 {
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
-    virtual void s08(); virtual void s09();
-    virtual void s10(s32, s32, s32, s32, s32, f32, f32);
-    virtual void s11(); virtual void s12(s32);
-    virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16();
-    virtual void *s17(void *); virtual void s18(s32);
-};
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
 extern "C" void *fn_80331300(void *, u16);
 struct VGroup {
     u8 pad0[8];
@@ -172,7 +111,7 @@ static inline void HBMRegisterNode(void *owner,void *node) { ((HBMNodeRegistrar*
 static inline void HBMVisitChildren(void *owner,void *obj) { ((VNode*)owner)->v21((u8*)obj+0x10); }
 static inline void HBMDecrementNodeCount(void) { lbl_804E71A8--; }
 }
-struct VLookupEntry { void *key; VNode *value; };
+
 struct VSourceList { s32 count; u8 *next; u8 *prev; };
 struct VNodeList : VNode {
     u8 pad4[4];
@@ -180,14 +119,7 @@ struct VNodeList : VNode {
     u8 pad10[8];
     u8 list18[8];
 };
-struct VValue {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual s32 getValue();
-};
+
 struct VTyped {
     virtual void v00(); virtual void **getTypeInfo(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
@@ -198,11 +130,7 @@ struct VTyped {
 extern "C" { static inline void **HBMGetNodeType(void *obj) { return ((VTyped*)obj)->getTypeInfo(); } }
 extern "C" { static inline int HBMIsDerivedFrom(void **t, void *type) { for(;t;t=(void**)*t){ if(t==(void**)type) return 1; } return 0; } }
 extern "C" { static inline void *HBMDynamicCast(void *obj, void *type) { return HBMIsDerivedFrom(HBMGetNodeType(obj),type)?obj:(void*)0; } }
-struct VHolder {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual VValue *getValue();
-};
+
 #pragma cplusplus reset
 
 void GXClearVtxDesc(void);
@@ -343,9 +271,6 @@ extern "C" void *fn_803182F0(VGroup *arg0, s32 arg1) {
     }
     return arg0;
 }
-#pragma cplusplus reset
-
-#pragma cplusplus on
 extern "C" void fn_803183B0(VGroup *arg0) {
     u32 i;
 

@@ -1,0 +1,191 @@
+/* Functions from 0x800554BC to 0x800558BC, a part of text_80054184.c cut where an original source file begins (its data is first in its sections). */
+#include "common.h"
+#include "cls/Obj803E5180.h"
+#include "cpp/Obj803DFE00.hpp"
+
+extern "C" {
+extern void *lbl_803E69F8[16];
+
+s32 fn_8000D760(s32);
+
+extern s32 lbl_8056FDA0;
+
+f32 fn_80372FDC(void);
+f32 fn_80372FEC(void);
+
+#define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
+
+typedef void *Ret80022978;
+Ret80022978 fn_80022978(void *, void *, s32, s32);
+
+M2C_UNK fn_8001BB14(s32 arg0);
+
+void fn_8001BB1C(void *);
+
+void fn_80021C54(void);
+
+M2C_UNK fn_80022A28(void *arg0, s32 arg1);
+
+void fn_80022AC4(void);
+
+void fn_80022C44(void);
+
+void fn_80022C4C(void);
+
+void fn_80022D70(void);
+
+void fn_80022D74(void);
+
+void fn_80022D78(void);
+
+void fn_80022D7C(void);
+
+void fn_80022D80(void);
+
+void fn_800233D8(void);
+
+void *fn_800554BC(Obj803E69F8 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+
+    fn_80022978(arg0, arg1, arg2, arg3);
+    arg0->f4 = lbl_803E69F8;
+    arg0->f34 = (void *)0;
+    arg0->f30 = (void *)0;
+    return arg0;
+}
+
+void *fn_80055504(Obj803E69F8 *arg0, s32 arg1) {
+    void fn_8005583C(Obj803E69F8 *);
+    M2C_UNK fn_80022A28(void *, s32);
+    void fn_8001BB1C(void *);
+
+    if (arg0 != NULL) {
+        arg0->f4 = lbl_803E69F8;
+        if (!(arg0->f0 & 0x08000000)) {
+            fn_8005583C(arg0);
+        }
+        fn_80022A28(arg0, 0);
+        if (arg1 > 0) {
+            fn_8001BB1C(arg0);
+        }
+    }
+    return arg0;
+}
+
+void fn_8005557C(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    void *fn_800554BC(Obj803E69F8 *, void *, M2C_UNK, M2C_UNK);
+    void *ptr;
+
+    ptr = (void *) fn_8001BB14(0x38);
+    if (ptr != NULL) {
+        fn_800554BC((Obj803E69F8 *)ptr, arg0, arg1, arg2);
+    }
+}
+
+s32 fn_800555DC(void) {
+    return 0xFC;
+}
+
+#pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
+
+void fn_800555E4(Obj803E69F8 *arg0) {
+void *fn_80370B34(void *,s32,s32,u32,s32,s32,s32);
+void *fn_8037139C(void *,void *,s32);
+s32 fn_803718D8(void *);
+void fn_80354900(u64);
+void fn_8005583C(Obj803E69F8 *);
+void fn_8036AFA8(void *,u32,void *,u32);
+M2C_UNK fn_8036AF20(s32,s32);
+void *obj;
+T_Obj803E69F8_28 *parent;
+void *slot;
+u32 raw;
+obj=(void *)fn_8000D760(0x40);
+if(obj) obj=fn_80370B34(obj,0,0,0xf2000000,0,0,0);
+arg0->f34=obj;
+if(obj) {
+slot=(u8 *)arg0+0x34;
+obj=(void *)fn_8000D760(0x48);
+if(obj) obj=fn_8037139C(obj,slot,1);
+arg0->f30=obj;
+if(obj) {
+while(!fn_803718D8(arg0->f30))
+fn_80354900(((s64)((*(u32 *)0x800000f8/4)/125000)*5)/8);
+parent=arg0->f28;
+if(parent->f2C==8) {
+parent->f34=arg0->f30;
+arg0->f28->f38=0;
+} else if(parent->f20) {
+raw=*arg0->f2C;
+if((s32)ABDA_SWAP32(raw)>=0)
+fn_8036AFA8(parent->f20,ABDA_SWAP32(raw),arg0->f30,0);
+else fn_8036AF20((s32)parent->f20,(s32)arg0->f30);
+}
+arg0->f28->f58|=8;
+return;
+}
+}
+fn_8005583C(arg0);
+arg0->f0|=0x40000000;
+}
+#pragma global_optimizer reset
+
+void fn_80055780(Obj803E69F8 *arg0) {
+    f32 fn_80372FDC();
+    f32 fn_80372FEC();
+    T_Obj803E69F8_28 *p;
+    f32 div;
+
+    if (!((s32)arg0->f0 & 0x40000000) && arg0->f28->f2C == 8) {
+        div = fn_80372FDC() <= 512.0f ? 512.0f : 1024.0f;
+        p = arg0->f28;
+        p->f44 = p->f3C + fn_80372FDC() / div;
+        p = arg0->f28;
+        p->f48 = fn_80372FEC() / 512.0f + p->f40;
+    }
+}
+
+void fn_80055828(Obj803E69F8 *arg0) {
+    void fn_8005583C(Obj803E69F8 *);
+
+    if ((s32)arg0->f0 & 0x08000000) {
+        return;
+    }
+    fn_8005583C(arg0);
+}
+
+void fn_8005583C(Obj803E69F8 *arg0) {
+    Obj803DFE00V *obj;
+
+    obj = (Obj803DFE00V *)arg0->f34;
+    if (obj != 0) {
+        obj->m803ABC68();
+        arg0->f34 = 0;
+    }
+    obj = (Obj803DFE00V *)arg0->f30;
+    if (obj != 0) {
+        obj->m803ABC68();
+        arg0->f30 = 0;
+    }
+    arg0->f0 |= 0x08000000;
+}
+
+static f32 fn_80059F90(f32 arg0) {
+    u32 u;
+    f32 v;
+
+    v = arg0;
+    u = __lwbrx(&v, 0);
+    return *(f32 *) &u;
+}
+
+/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
+
+/* .data 0x803E69F8-0x803E6A38 */
+void *lbl_803E69F8[16] = {
+    0, 0, &fn_80055504, &fn_800555E4,
+    &fn_80055780, &fn_80022C44, &fn_80055828, &fn_80022C4C,
+    &fn_80022D70, &fn_80022D74, &fn_80022D78, &fn_80022D7C,
+    &fn_80022D80, &fn_80022AC4, &fn_800233D8, &fn_80021C54
+};
+
+} /* extern "C" */

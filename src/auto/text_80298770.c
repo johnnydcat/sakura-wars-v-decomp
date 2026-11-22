@@ -14,15 +14,6 @@ typedef struct S80298930 { S80298930_MEMBERS } S80298930;
     s8 f1D;
 typedef struct S80298940 { S80298940_MEMBERS } S80298940;
 
-#pragma cplusplus on
-struct VoiceFilter { virtual void slot0(); virtual void calculate(s32,u16*,f32); };
-extern "C" VoiceFilter *sBiquadFilterCallbackTable__Q44nw4r3snd6detail9AxManager[128];
-
-extern "C" const f32 lbl_80575020;
-extern "C" const f32 lbl_80575024;
-
-#pragma cplusplus reset
-
 typedef struct Color6 {
     f32 a;
     f32 b;

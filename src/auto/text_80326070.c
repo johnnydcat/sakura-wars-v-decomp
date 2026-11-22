@@ -82,17 +82,9 @@ static inline void *Lookup80326(void *obj, s32 key) { return ((VObj80326 *)obj)-
 extern "C" {
 void fn_8000D810(void *);
 M2C_UNK MEMFreeToAllocator(s32, s32);
-M2C_UNK fn_80215728(void *, void *, s32, s32);
+
 M2C_UNK fn_803310D0(void *, s32);
-void fn_803250B0(void);
-M2C_UNK fn_80215630(void *, void *, void *, s32, s32);
-void strncpy(void *, void *, s32);
-void fn_80327390(s32 *);
-M2C_UNK fn_80325E70(u8 *, s32, s32);
-M2C_UNK fn_803150E0(u8 *, s32, s32);
-void fn_803285E0(void *, u32, u32, u32, u32, u32, u32, u32, u8, u8, u8, u8);
-M2C_UNK memset(void *, s32, s32);
-extern void (*lbl_80423F20[])(void *);
+
 }
 
 extern "C" M2C_UNK fn_80331160(void *, void **);
@@ -100,8 +92,6 @@ extern "C" M2C_UNK fn_80331160(void *, void **);
 struct DtorObj8032 {
     virtual ~DtorObj8032();
 };
-
-M2C_UNK fn_80325E70(u8 *arg0, s32 arg1, s32 arg2);
 
 extern "C" void *memcpy(void *, const void *, unsigned long);
 #pragma cplusplus off
@@ -212,13 +202,4 @@ void fn_80326300(s32 arg0, s32 arg1) {
     sp8 = arg0 + 4;
     fn_803311B0(arg0, &sp8, arg1 + 4);
 }
-
-void fn_80327390(s32 *arg0);
-
-void fn_803285E0(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, u32 arg6, u32 arg7, u8 arg_sp8, u8 arg_spC, u8 arg_sp10, u8 arg_sp14);
-
-const f32 lbl_803D8478[];
-const f32 lbl_803D8490[];
-u8 lbl_80423F68[];
-void strncpy(void *, void *, s32);
 

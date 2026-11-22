@@ -2895,10 +2895,6 @@ static PtmfConst lbl_803EB350_ptmfC20 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8009DD
 typedef struct Record800A253C { u32 a,b,c; } Record800A253C;
 
 extern const Record800A253C lbl_803C9750;
-#pragma cplusplus on
-struct Action800A253C { void action(); };
-typedef void (Action800A253C::*Method800A253C)();
-#pragma cplusplus reset
 
 void fn_800A253C(void) {
 
