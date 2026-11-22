@@ -37,7 +37,7 @@ static u8 s_saved30[0x40];
 static s32 s_saved70[1];
 static s32 s_saved74;
 static s32 s_saved78;
-static s32 s_saved7C;
+static s32 s_saved7C; /* never referenced: mwcc places it last (0x7C); the seven statics are the DOL's lbl_80489F58 (0x80) */
 #pragma pop
 typedef struct Cb80249188 { void (*fn)(s32); s32 arg; } Cb80249188;
 
@@ -156,11 +156,11 @@ typedef union CriDoubleWords { f64 value; u32 words[2]; } CriDoubleWords;
 #pragma push
 #pragma pool_data on
 #pragma force_active on
-u8 lbl_80471E28[0x28];
-static u8 table802580C8B[0x50];
-static u8 table802580C8C[0x28];
-static u8 table802580C8D[0x28];
-static u8 table802580C8E[0x28];
+extern u8 lbl_80471E28[0x28];
+extern u8 table802580C8B[0x50];
+extern u8 table802580C8C[0x28];
+extern u8 table802580C8D[0x28];
+extern u8 table802580C8E[0x28];
 #pragma pop
 
 
@@ -997,7 +997,7 @@ typedef struct { u8 padC[0xC]; void *unkC; u8 pad10[0x18]; } Unk802580C8E;
 typedef struct { Unk802580C8A a; Unk802580C8B b; Unk802580C8C c; Unk802580C8D d; Unk802580C8E e; } Unk802580C8;
 typedef struct { u8 pad4[4]; void *unk4, *unk8, *unkC, *unk10; u8 pad14[0x14]; } Unk802580C8Entry;
 typedef struct { u32 a[2][5]; u32 b[2][2][5]; u32 c[2][5]; u32 d[2][5]; u32 e[2][5]; } Unk80471E28;
-static void ReleaseSlot_8026FE60(s32 type, void **slot) {
+static inline void ReleaseSlot_8026FE60(s32 type, void **slot) {
 void *obj;
 if(type==5) {
 obj=*slot;
@@ -1153,7 +1153,7 @@ typedef struct HookCallback {
 static inline void HookCallback_Invoke(HookCallback *cb) {
     cb->fn(cb->arg);
 }
-static s32 HookCallback_GetArg(HookCallback *cb) {
+static inline s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
 #pragma cplusplus on
@@ -1184,11 +1184,11 @@ typedef struct HookState {
     /* 0x3F8 */ s32 unk3F8;
 } HookState;
 extern HookState lbl_80460E38;
-static s32 lbl_80460E48[0x46];
-static struct HookSlot s_slots[8][6];
-static HookCallback lbl_804611A0[8];
-static s32 s_running[8];
-static s32 s_counts[8];
+extern s32 lbl_80460E48[0x46];
+extern struct HookSlot s_slots[8][6];
+extern HookCallback lbl_804611A0[8];
+extern s32 s_running[8];
+extern s32 s_counts[8];
 static inline void HookReportInvoke(void *report, void *message) {
     ((void (*)(s32, void *))M2C_FIELD(report, s32 *, 0))(M2C_FIELD(report, s32 *, 4), message);
 }
@@ -1279,7 +1279,6 @@ typedef struct SavedState {
     /* 0x78 */ s32 unk78;
     /* 0x7C */ u32 pad7C;
   } SavedState;
-  SavedState lbl_80489F58;
 
 typedef struct IsoDirEntry {
     /* 0x00 */ s32 unk0;
@@ -2709,7 +2708,7 @@ typedef struct UnkCallback {
     /* 0xC */ s32 unkC;
 } UnkCallback;
 
-UnkCallback lbl_8045AB88;
+extern UnkCallback lbl_8045AB88;
 
 Ret80240B80 fn_80240B80(s32 unused);
 void fn_80240BA8(u8 *arg0, s32 arg1);
@@ -6690,10 +6689,9 @@ void fn_80279FD4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 void fn_8027A054(s32 arg0);
 #pragma cplusplus reset
 void fn_8027A054(s32 arg0) {
-    extern SavedState lbl_80489F58;
     M2C_UNK fn_8027A06C(u8 *, s32, s32, s32);
 
-    fn_8027A06C((u8 *)arg0, lbl_80489F58.unk70, lbl_80489F58.unk74, lbl_80489F58.unk78);
+    fn_8027A06C((u8 *)arg0, s_saved70[0], s_saved74, s_saved78);
 }
 
 #pragma cplusplus off

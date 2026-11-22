@@ -2489,7 +2489,7 @@ CRI/text_80249700.c:
 CRI/text_80249CF4.c:
 	.text       start:0x80249CF4 end:0x8024B788
 	.rodata     start:0x803CE940 end:0x803CE9A8
-	.bss        start:0x8046C500 end:0x8046D900
+	.bss        start:0x8046C500 end:0x8046D908
 
 CRI/text_8024B788.c:
 	.text       start:0x8024B788 end:0x8024B954
@@ -2576,6 +2576,7 @@ CRI/text_80274FD8.c:
 
 CRI/text_80276504.c:
 	.text       start:0x80276504 end:0x8027B0F4
+	.bss        start:0x80489F58 end:0x80489FD8
 
 CRI/text_8027B0F4.c:
 	.text       start:0x8027B0F4 end:0x8027DE08
