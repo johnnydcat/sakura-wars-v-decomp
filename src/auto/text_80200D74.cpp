@@ -27,6 +27,18 @@ typedef struct Obj8040A1F0 { Obj8040A1F0_MEMBERS } Obj8040A1F0;
     Obj803DFE00_MEMBERS \
     void *f34;
 typedef struct Obj8040A228 { Obj8040A228_MEMBERS } Obj8040A228;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_80201274_p2 T_fn_80201274_p2;
+typedef struct T_fn_80201274_p3 T_fn_80201274_p3;
+#define T_fn_80201274_p2_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4; \
+    s32 f8;
+struct T_fn_80201274_p2 { T_fn_80201274_p2_MEMBERS };
+#define T_fn_80201274_p3_MEMBERS \
+    u8 p0[0x8]; \
+    s32 f8;
+struct T_fn_80201274_p3 { T_fn_80201274_p3_MEMBERS };
 /* the command table: id, handler, name (names <= 8 bytes are .sdata2 literals, longer ones .rodata) */
 void fn_80200D74(s32 arg0);
 void fn_80200DB4(s32 arg0);
@@ -553,10 +565,10 @@ lo=__rlwimi(lo,x,8,24,31);
 hi=__rlwinm(x,8,8,15);
 hi=__rlwimi(hi,x,24,0,7);
 p2=(u8*)p+(lo|hi);
-z=M2C_FIELD(p2,s32*,8);
-r=M2C_FIELD(p2,s32*,4);
+z=((T_fn_80201274_p2 *)p2)->f8;
+r=((T_fn_80201274_p2 *)p2)->f4;
 p3=(void*)fn_8000A770(1);
-x=M2C_FIELD(p3,s32*,8);
+x=((T_fn_80201274_p3 *)p3)->f8;
 lo=__rlwinm(x,24,16,23);
 lo=__rlwimi(lo,x,8,24,31);
 hi=__rlwinm(x,8,8,15);
@@ -610,6 +622,10 @@ void *fn_80201D34(Obj8040A228 *arg0, s32 arg1) {
     return arg0;
 }
 
+typedef struct T_fn_80201DD0_x105 {
+    u8 pad0[0x3D4];
+    void* f3D4;
+} T_fn_80201DD0_x105;
 M2C_UNK fn_80201DD0(Obj8040A1F0 *arg0,s32 arg1) {
 void fn_800177E8(void*,s32); s32 fn_80095D08(void); void fn_800956C0(s32,void*,s32);
 void *fn_800A6B60(void); void *fn_8000D760(s32); void *fn_800A4098(void*,void*);
@@ -633,7 +649,7 @@ arg0->f34=fn_800A4098(manager,p);
 p=(Obj80409E90 *)fn_8000D760(4); if(p) p->f0=(s32)lbl_80409B28;
 arg0->f38=fn_800A4098(manager,p);
 } else { arg0->f34=0; arg0->f38=0; }
-p=(Obj80409E90 *)M2C_FIELD(fn_80095D1C(0x105),void**,0x3D4);
+p=(Obj80409E90 *)((T_fn_80201DD0_x105 *)fn_80095D1C(0x105))->f3D4;
 p->fE4=2;
 scene=(void*)fn_80095D1C(0x115);
 fn_8008D4A8(scene,fn_8000A770(7));
@@ -643,6 +659,10 @@ arg0->f3C=p;
 arg0->f4|=0x80000000;
 return (M2C_UNK)arg0;
 }
+typedef struct T_fn_80201F28_i {
+    u8 pad0[0x4];
+    s32 f4;
+} T_fn_80201F28_i;
 void fn_80201F28(Obj8040A1F0 *arg0) {
     M2C_UNK fn_80094348(s32, s32);
     s32 fn_80095D1C(s32);
@@ -657,7 +677,7 @@ void fn_80201F28(Obj8040A1F0 *arg0) {
         break;
     case 1:
         for (i = 0; i < 2; i++) {
-            if (M2C_FIELD(fn_80095D1C(lbl_80574830[i]), s32 *, 4) & 0x80000000) {
+            if (((T_fn_80201F28_i *)fn_80095D1C(lbl_80574830[i]))->f4 & 0x80000000) {
                 break;
             }
         }
@@ -722,7 +742,7 @@ void fn_802020D4(Obj8040A1F0 *arg0) {
         fn_8006AADC();
         child = arg0->f3C;
         if (child != NULL) {
-            M2C_FIELD(child, u32 *, 0x18) |= 0x0EF08000;
+            ((Obj80409E90 *)child)->f18 |= 0x0EF08000;
         }
     }
 }
@@ -737,7 +757,7 @@ if (((volatile Obj8040A1F0 *)arg0)->f4 & 0x8000) { /* hack: volatile keeps the t
 if (fn_80095D08() != 0) fn_80095C58(fn_80095D08(), (const char *)lbl_803C91C8, 0x13);
 fn_8006AAF0();
 child=((Obj8040A1F0 *)arg0)->f3C;
-if(child != NULL) M2C_FIELD(child,u32*,0x18)&=0xF10F7FFF;
+if(child != NULL) ((Obj80409E90 *)child)->f18&=0xF10F7FFF;
 }
 }
 void fn_802021D8(s32 arg0) {

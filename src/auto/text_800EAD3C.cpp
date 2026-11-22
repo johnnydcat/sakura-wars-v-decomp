@@ -129,7 +129,11 @@ M2C_UNK fn_800BC65C(s32 arg0, s32 arg1, s32 arg2);
 
 extern u8 lbl_803EC7C0[];
 
-#define FREE_VAR(v) if (&v.obj != NULL) { obj = v.obj; if (obj != NULL && --M2C_FIELD(obj, s32 *, 8) == 0) fn_8037D0E8(obj, 0); }
+typedef struct T_m_FREE_VAR_obj {
+    u8 pad0[0x8];
+    s32 f8;
+} T_m_FREE_VAR_obj;
+#define FREE_VAR(v) if (&v.obj != NULL) { obj = v.obj; if (obj != NULL && --((T_m_FREE_VAR_obj *)obj)->f8 == 0) fn_8037D0E8(obj, 0); }
 
 #undef FREE_VAR
 
@@ -189,6 +193,10 @@ void fn_800EAE3C(Obj803F7748 *arg0) {
     arg0->f18 |= 0x80000000;
 }
 
+typedef struct T_fn_800EAEF8_f40 {
+    u8 pad0[0x54];
+    u32 f54;
+} T_fn_800EAEF8_f40;
 void fn_800EAEF8(Obj803F7748 *arg0) {
 void *fn_8001A024(f32);
 M2C_UNK fn_8001AC78(void *,s32,s32,M2C_UNK,M2C_UNK,M2C_UNK);
@@ -204,7 +212,7 @@ M2C_UNK fn_8001A7F8(s32,f32);
 
 extern M2C_UNK lbl_8043B210[24];
 void *p;
-void *o;
+Obj803F7748_f38 *o;
 s32 v;
 s32 i;
 u32 bits;
@@ -216,20 +224,20 @@ p=fn_8001BB14(0xD0);
 if(p) p=fn_8001A024(1.0f);
 arg0->f3C= (s32)(p);
 o=arg0->f38;
-v=((Obj803F7748_f38 *)o)->f44;
-if(v==0 || ((Obj803F7748_f38 *)o)->f48<=2) v=0;
+v=o->f44;
+if(v==0 || o->f48<=2) v=0;
 else v=((T_fn_800EAEF8_v *)v)->f8;
 fn_8001AC78(((void*)arg0->f3C),v,0,0,0,0);
 p=fn_8000D760(0xA0);
 if(p) p=(void*)fn_800B9868(p,1,1);
 arg0->f48= (s32)(p);
 o=arg0->f38;
-v=((Obj803F7748_f38 *)o)->f58;
-if(v==0 || ((Obj803F7748_f38 *)o)->f50==0) v=0;
+v=o->f58;
+if(v==0 || o->f50==0) v=0;
 fn_800BC29C(arg0->f48,v,4);
 o=arg0->f38;
-v=((Obj803F7748_f38 *)o)->f58;
-if(v==0 || ((Obj803F7748_f38 *)o)->f50==0) v=0;
+v=o->f58;
+if(v==0 || o->f50==0) v=0;
 fn_800BC65C(arg0->f48,v,4);
 fn_800EB2A8(arg0);
 fn_800EB24C(arg0);
@@ -239,7 +247,7 @@ case 2:
 if(arg0->f44>0) {
 arg0->f44-=1;
 } else {
-bits=M2C_FIELD(arg0->f40,u32*,0x54);
+bits=((T_fn_800EAEF8_f40 *)arg0->f40)->f54;
 if((bits&0x01000000) || (bits&0x02000000)) {
 fn_8000CD34(1,0,0);
 fn_8001B480(arg0->f3C,1,1,1);
@@ -322,6 +330,10 @@ void fn_800EB24C(Obj803F7748 *arg0) {
 
 void fn_800EB2A8(void *arg0);
 
+typedef struct T_fn_800EB2A8_i {
+    u8 pad0[0x4C];
+    u8 f4C;
+} T_fn_800EB2A8_i;
 void fn_800EB2A8(void *arg0) {
     M2C_UNK fn_800EC560(s32);
     s32 fn_800EC5AC(s32);
@@ -384,7 +396,7 @@ void fn_800EB2A8(void *arg0) {
     for (i = 0; i < count; i++) {
         s32 d = 9;
         if (*p != 0) d = *p - 1;
-        M2C_FIELD(dst + i, u8 *, 0x4C) = d;
+        ((T_fn_800EB2A8_i *)(dst + i))->f4C = d;
         p++;
     }
 }

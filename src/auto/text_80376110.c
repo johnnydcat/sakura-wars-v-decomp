@@ -21,6 +21,13 @@ typedef struct S80376478 { S80376478_MEMBERS } S80376478;
 #define Obj804393F8_MEMBERS \
     Obj803DF4E0_MEMBERS
 typedef struct Obj804393F8 { Obj804393F8_MEMBERS } Obj804393F8;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_80376110_arg3 T_fn_80376110_arg3;
+#define T_fn_80376110_arg3_MEMBERS \
+    s32 f0; \
+    s32 f4; \
+    void *f8;
+struct T_fn_80376110_arg3 { T_fn_80376110_arg3_MEMBERS };
 
 M2C_UNK fn_80379EB8(void *, ...);
 
@@ -73,7 +80,7 @@ s32 fn_80376020(void *arg0, s32 arg1);
 
 void fn_80376098(void *arg0, void *arg1);
 
-void *fn_80376110(Obj804393F8 *arg0, s32 arg1, s32 arg2, void *arg3) {
+void *fn_80376110(Obj804393F8 *arg0, s32 arg1, s32 arg2, T_fn_80376110_arg3 *arg3) {
     extern const char lbl_803D9F30[]; extern void * lbl_804393F8[];
     extern void *lbl_80570A60;
     void *fn_8037CF7C(s32, s32);
@@ -92,10 +99,10 @@ void *fn_80376110(Obj804393F8 *arg0, s32 arg1, s32 arg2, void *arg3) {
     arg0->f4=0;
     if (arg3 != NULL && lbl_80570A60 != NULL) {
         arg0->f14 = (void *)0;
-        arg0->f28=M2C_FIELD(arg3,s32*,0);
-        size=M2C_FIELD(arg3,s32*,4);
+        arg0->f28=arg3->f0;
+        size=arg3->f4;
         arg0->f24=size;
-        buffer=M2C_FIELD(arg3,void**,8);
+        buffer=arg3->f8;
         if (buffer != NULL) {
             arg0->f30 = (s32)buffer;
             arg0->f2C = (void *)1;

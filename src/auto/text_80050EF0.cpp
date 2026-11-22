@@ -88,9 +88,7 @@ void fn_80022D80(void);
 
 void fn_800233D8(void);
 
-#define U(o) M2C_FIELD(arg0,u32*,o)
 
-#undef U
 
 M2C_UNK fn_80050EF0(Obj803E68F8 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
 
@@ -142,9 +140,13 @@ void fn_8005100C(Obj803E68F8 *arg0) {
     }
 }
 
-void fn_80051060(void *arg0, u32 arg1, f32 farg0) {
+typedef struct T_fn_80051060_arg0 {
+    u8 pad0[0x30];
+    f32 f30[1];
+} T_fn_80051060_arg0;
+void fn_80051060(T_fn_80051060_arg0 *arg0, u32 arg1, f32 farg0) {
     if (arg1 < 4U) {
-        M2C_FIELD((s8 *) arg0 + arg1 * 4, f32 *, 0x30) += farg0;
+        (arg0->f30[arg1]) += farg0;
     }
 }
 

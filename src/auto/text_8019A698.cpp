@@ -6,23 +6,6 @@
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* S_Actor_SetPosFrom_8019A698: first parameter of Actor_SetPosFrom, Actor_SetRotFrom */
-#define S_Actor_SetPosFrom_8019A698_MEMBERS \
-    u8 p0[0xA4]; \
-    u32 fA4; \
-    u8 pA8[0x8]; \
-    u32 fB0; \
-    u8 pB4[0x8]; \
-    f32 fBC; \
-    f32 fC0; \
-    f32 fC4; \
-    f32 fC8; \
-    u8 pCC[0x20]; \
-    s32 fEC; \
-    s32 fF0; \
-    s32 fF4; \
-    s32 fF8;
-typedef struct S_Actor_SetPosFrom_8019A698 { S_Actor_SetPosFrom_8019A698_MEMBERS } S_Actor_SetPosFrom_8019A698;
 /* S_fn_80197728_8019A698: first parameter of fn_80197728 */
 #define S_fn_80197728_8019A698_MEMBERS \
     u8 p0[0x4C]; \
@@ -30,14 +13,42 @@ typedef struct S_Actor_SetPosFrom_8019A698 { S_Actor_SetPosFrom_8019A698_MEMBERS
     u8 p50[0x10]; \
     s32 f60;
 typedef struct S_fn_80197728_8019A698 { S_fn_80197728_8019A698_MEMBERS } S_fn_80197728_8019A698;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
+typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
+typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
+typedef struct T_fn_8019A9DC_entry T_fn_8019A9DC_entry;
+#define T_lbl_8056FFBC_MEMBERS \
+    u8 p0[0xC]; \
+    s32 fC; \
+    u8 p10[0x40]; \
+    struct T_lbl_8056FFBC_f50 *f50;
+struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
+#define T_lbl_8056FF68_MEMBERS \
+    u8 p0[0x8]; \
+    s32 f8;
+struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
+#define T_lbl_8056FFBC_f50_MEMBERS \
+    s32 f0; \
+    u8 p4[0xC]; \
+    s32 f10; \
+    u8 p14[0xC]; \
+    s32 f20; \
+    u8 p24[0x1E]; \
+    u16 f42;
+struct T_lbl_8056FFBC_f50 { T_lbl_8056FFBC_f50_MEMBERS };
+#define T_fn_8019A9DC_entry_MEMBERS \
+    u8 p0[0x158]; \
+    s32 f158;
+struct T_fn_8019A9DC_entry { T_fn_8019A9DC_entry_MEMBERS };
 
 /* first declared in a C region of the file this was cut from: keeps C linkage */
 
 void *fn_8000D760(s32);
 
-extern void *lbl_8056FFBC;
+extern T_lbl_8056FFBC *lbl_8056FFBC;
 
-extern s32 lbl_8056FF68;
+extern T_lbl_8056FF68 *lbl_8056FF68;
 extern void *lbl_8056FF88;
 
 void fn_8019AA40(void *, s32);
@@ -47,7 +58,6 @@ M2C_UNK fn_80362BB0(void *);
 extern s32 lbl_805709A0;
 
 
-static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,offset):0; } 
 
 static void fn_80197728(S_fn_80197728_8019A698 *arg0) {
     M2C_UNK fn_801B3A84(s32, M2C_UNK);
@@ -65,8 +75,8 @@ void fn_8019A698(Obj80405DF0 *arg0) {
  M2C_UNK fn_8035E06C(s32,s32,s32);
  M2C_UNK fn_803633CC(s32,s32,s32,s32);
  extern s32 lbl_805709A0;
- extern s32 lbl_8056FF68;
- extern void *lbl_8056FFBC;
+ extern T_lbl_8056FF68 *lbl_8056FF68;
+ extern T_lbl_8056FFBC *lbl_8056FFBC;
  s32 ctx;
  s32 flags;
  u16 value;
@@ -76,25 +86,25 @@ void fn_8019A698(Obj80405DF0 *arg0) {
  if(!(arg0->f4&0x40000000)) {
  ctx=lbl_805709A0;
  if(arg0->f48&4) fn_800BE000(arg0->f64);
- if(M2C_FIELD(lbl_8056FFBC,s32*,0xC)==0) {
+ if(lbl_8056FFBC->fC==0) {
  ready=0;
  if(arg0->f48&8) ready=1;
  else {
- p=M2C_FIELD(lbl_8056FFBC,void**,0x50);
- if(p) {p=(u8*)M2C_FIELD(p,void**,0x20)+M2C_FIELD(lbl_8056FF68,s32*,8)*0x17C;
- if(p && M2C_FIELD(p,s32*,0)==0) ready=1;}
+ p=lbl_8056FFBC->f50;
+ if(p) {p=(u8*)((void*)((T_lbl_8056FFBC_f50 *)p)->f20)+lbl_8056FF68->f8*0x17C;
+ if(p && ((T_lbl_8056FFBC_f50 *)p)->f0==0) ready=1;}
  }
  if(ready) {
- p=((S80362BB0 *)ctx)->f120; flags=M2C_FIELD(p,s32*,0x10); value=M2C_FIELD(p,u16*,0x42);
+ p=((S80362BB0 *)ctx)->f120; flags=((T_lbl_8056FFBC_f50 *)p)->f10; value=((T_lbl_8056FFBC_f50 *)p)->f42;
  fn_80362BB0((void *)ctx);
  fn_8035E06C(((s32)((S80362BB0 *)ctx)->f120),-1,8);
  if(arg0->f7C) {
- fn_80362BB0((void *)ctx); M2C_FIELD(((S80362BB0 *)ctx)->f120,u16*,0x42)=0x157C;
+ fn_80362BB0((void *)ctx); ((T_lbl_8056FFBC_f50 *)((S80362BB0 *)ctx)->f120)->f42=0x157C;
  fn_803633CC(ctx,arg0->f50,0,1);
  }
- fn_80362BB0((void *)ctx); M2C_FIELD(((S80362BB0 *)ctx)->f120,u16*,0x42)=0x1770;
+ fn_80362BB0((void *)ctx); ((T_lbl_8056FFBC_f50 *)((S80362BB0 *)ctx)->f120)->f42=0x1770;
  fn_803633CC(ctx,arg0->f50,0,1);
- fn_80362BB0((void *)ctx); mask=0xFFFF; M2C_FIELD(((S80362BB0 *)ctx)->f120,u16*,0x42)=value & mask;
+ fn_80362BB0((void *)ctx); mask=0xFFFF; ((T_lbl_8056FFBC_f50 *)((S80362BB0 *)ctx)->f120)->f42=value & mask;
  fn_80362BB0((void *)ctx);fn_8035E06C(((s32)((S80362BB0 *)ctx)->f120),0,flags);
  }
  }
@@ -103,15 +113,19 @@ void fn_8019A698(Obj80405DF0 *arg0) {
 #pragma pop
 
 M2C_UNK fn_8001BA88(s32, s32, s32);
+typedef struct T_fn_8019A814_arg0 {
+    u8 pad0[0x6C];
+    union { Obj80406E20V * f6C[1]; s32 f6C_s32[1]; };
+} T_fn_8019A814_arg0;
 void fn_8019A814(void *arg0) {
     s32 zero;
     s32 i;
 
     zero = 0;
     for (i = 0; i < 3; i++) {
-        if (M2C_FIELD((u8 *) arg0 + i * 4, Obj80406E20V **, 0x6C) != NULL) {
-            M2C_FIELD((u8 *) arg0 + i * 4, Obj80406E20V **, 0x6C)->m803ABC68();
-            M2C_FIELD((u8 *) arg0 + i * 4, s32 *, 0x6C) = zero;
+        if ((((T_fn_8019A814_arg0 *)arg0)->f6C[i]) != NULL) {
+            (((T_fn_8019A814_arg0 *)arg0)->f6C[i])->m803ABC68();
+            (((T_fn_8019A814_arg0 *)arg0)->f6C_s32[i]) = zero;
         }
     }
     fn_8001BA88(0, 0, 0);
@@ -148,9 +162,9 @@ fn_8019A814(arg0);
 return 0;
 }
 void fn_8019A9DC(Obj80405DF0 *arg0, s32 arg1) {
-    extern void *lbl_8056FFBC;
-    extern s32 lbl_8056FF68;
-    void *temp;
+    extern T_lbl_8056FFBC *lbl_8056FFBC;
+    extern T_lbl_8056FF68 *lbl_8056FF68;
+    T_lbl_8056FFBC_f50 *temp;
     void *entry;
 
     switch (arg1) {
@@ -161,13 +175,13 @@ void fn_8019A9DC(Obj80405DF0 *arg0, s32 arg1) {
         fn_8019AA40(arg0, 1);
         return;
     case 0xB:
-        temp = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
+        temp = lbl_8056FFBC->f50;
         if (temp != NULL) {
-            entry = (void *) (M2C_FIELD(temp, s32 *, 0x20) + (M2C_FIELD(lbl_8056FF68, s32 *, 8) * 0x17C));
+            entry = (void *) (temp->f20 + (lbl_8056FF68->f8 * 0x17C));
         } else {
             entry = NULL;
         }
-        arg0->f7C = M2C_FIELD(entry, s32 *, 0x158);
+        arg0->f7C = ((T_fn_8019A9DC_entry *)entry)->f158;
         return;
     }
 }

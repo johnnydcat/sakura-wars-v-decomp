@@ -15,6 +15,18 @@ extern "C" {
     u8 p50[0x10]; \
     s32 f60;
 typedef struct Obj803F7CD8 { Obj803F7CD8_MEMBERS } Obj803F7CD8;
+#include "cls/S801A67E0.h"
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
+typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
+#define T_lbl_8056FFBC_MEMBERS \
+    u8 p0[0xBB0]; \
+    u32 fBB0;
+struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
+#define T_lbl_8056FF88_MEMBERS \
+    u8 p0[0x88]; \
+    void *f88;
+struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
 extern const char lbl_803BC268[];
 extern const f32 lbl_803BC278[];
 extern const f32 lbl_803BC288[];
@@ -183,10 +195,10 @@ void fn_800F07E4(Obj803F7CD8 *arg0) {
     f32 distance;
     f32 y;
 
-    count = M2C_FIELD(lbl_8056FFBC, u32 *, 0xBB0);
+    count = ((T_lbl_8056FFBC *)lbl_8056FFBC)->fBB0;
     list = (void **) (lbl_8056FFBC + 0xBB4);
     if ((void *) lbl_8056FF88 != NULL) {
-        obj = M2C_FIELD((void *) lbl_8056FF88, void **, 0x88);
+        obj = ((T_lbl_8056FF88 *)((void *) lbl_8056FF88))->f88;
     } else {
         obj = NULL;
     }
@@ -194,14 +206,14 @@ void fn_800F07E4(Obj803F7CD8 *arg0) {
         fn_801AF97C(obj, 0);
         for (i = 0; i < count; i++) {
             actor = list[i];
-            height = M2C_FIELD(actor, f32 *, 0x264);
+            height = ((S801A67E0 *)actor)->f264;
             height = fn_80377728((void *) (lbl_8056FFBC + 0x550), (u8 *) actor + 0xBC) - height;
             distance = fn_801AFD10(obj, arg0->f4C, actor, 0, arg0->f60, 1);
             if ((arg0->f4C->f94 == 0x65 &&
                  (u32) arg0->f60 <= 1) ||
                 (arg0->f4C->f94 == 0x6D &&
                  (u32) arg0->f60 <= 3)) {
-                fn_801AF724(obj, arg0->f4C->f90, M2C_FIELD(actor, s32 *, 0x90), 0, 1,
+                fn_801AF724(obj, arg0->f4C->f90, ((S801A67E0 *)actor)->f90, 0, 1,
                     lbl_803BC278[arg0->f60] + lbl_805723AC * height, distance, lbl_805723B0);
             } else {
                 height = lbl_805723AC * height;
@@ -209,10 +221,10 @@ void fn_800F07E4(Obj803F7CD8 *arg0) {
                 for (j = 0; j < 6; j++, arr++) {
                     y = *arr + height;
                     if (!j) {
-                        fn_801AF724(obj, arg0->f4C->f90, M2C_FIELD(actor, s32 *, 0x90), 0, 1,
+                        fn_801AF724(obj, arg0->f4C->f90, ((S801A67E0 *)actor)->f90, 0, 1,
                             y, distance, lbl_805723B0);
                     } else {
-                        fn_801AF724(obj, arg0->f4C->f90, M2C_FIELD(actor, s32 *, 0x90), 0, 1,
+                        fn_801AF724(obj, arg0->f4C->f90, ((S801A67E0 *)actor)->f90, 0, 1,
                             y, lbl_805723B0, lbl_805723B0);
                     }
                 }

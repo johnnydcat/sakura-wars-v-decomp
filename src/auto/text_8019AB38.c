@@ -2,30 +2,6 @@
 #include "common.h"
 #include "cls/Obj803DFE00.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S_Actor_SetPosFrom_8019AB38: first parameter of Actor_SetPosFrom */
-#define S_Actor_SetPosFrom_8019AB38_MEMBERS \
-    u8 p0[0xA4]; \
-    u32 fA4; \
-    u8 pA8[0x8]; \
-    u32 fB0; \
-    u8 pB4[0x38]; \
-    s32 fEC; \
-    s32 fF0; \
-    s32 fF4; \
-    s32 fF8;
-typedef struct S_Actor_SetPosFrom_8019AB38 { S_Actor_SetPosFrom_8019AB38_MEMBERS } S_Actor_SetPosFrom_8019AB38;
-/* S_Actor_SetRotFrom_8019AB38: first parameter of Actor_SetRotFrom */
-#define S_Actor_SetRotFrom_8019AB38_MEMBERS \
-    u8 p0[0xA4]; \
-    u32 fA4; \
-    u8 pA8[0x8]; \
-    u32 fB0; \
-    u8 pB4[0x8]; \
-    f32 fBC; \
-    f32 fC0; \
-    f32 fC4; \
-    f32 fC8;
-typedef struct S_Actor_SetRotFrom_8019AB38 { S_Actor_SetRotFrom_8019AB38_MEMBERS } S_Actor_SetRotFrom_8019AB38;
 /* S_fn_80197728_8019AB38: first parameter of fn_80197728 */
 #define S_fn_80197728_8019AB38_MEMBERS \
     u8 p0[0x4C]; \
@@ -92,7 +68,6 @@ void fn_8037EEDC(void *, s32, s32);
 
 extern s32 lbl_805709A0;
 
-static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,offset):0; }
 
 M2C_UNK fn_8000ECA8(const char *, ...);
 

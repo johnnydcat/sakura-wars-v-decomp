@@ -8,7 +8,7 @@ extern "C" {
 /* S_SelValue8013AC4C_80137D1C: first parameter of SelValue8013AC4C */
 #define S_SelValue8013AC4C_80137D1C_MEMBERS \
     u8 p0[0x21C]; \
-    void *f21C;
+    struct S_SelValue8013AC4C_80137D1C_f21C *f21C;
 typedef struct S_SelValue8013AC4C_80137D1C { S_SelValue8013AC4C_80137D1C_MEMBERS } S_SelValue8013AC4C_80137D1C;
 /* S_SelectionIsInactive_80137D1C: first parameter of SelectionIsInactive */
 #define S_SelectionIsInactive_80137D1C_MEMBERS \
@@ -70,9 +70,6 @@ struct S_SelValue8013AC4C_80137D1C_f21C_f18 { S_SelValue8013AC4C_80137D1C_f21C_f
     u8 p8[0x1]; \
     u8 f9;
 struct T_SelValue8013AC4C_entry { T_SelValue8013AC4C_entry_MEMBERS };
-/* Obj803FFE48: vtable lbl_803FFE48 (auto/text_80137D1C.c) */
-#define Obj803FFE48_MEMBERS
-typedef struct Obj803FFE48 { u8 unused; } Obj803FFE48;
 
 extern void *lbl_803FFDC0[];
 extern void *lbl_803FFE1C[];
@@ -164,8 +161,8 @@ M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
 
 s32 fn_801CC084(s32);
 
-extern void *lbl_8056FF40;
-extern void *lbl_8056FFC8;
+extern T_lbl_8056FF40 *lbl_8056FF40;
+extern T_lbl_8056FFC8 *lbl_8056FFC8;
 
 s32 fn_80188764(void);
 void fn_801BFED8(void *, s16);
@@ -225,6 +222,10 @@ void *fn_80137D60(s32 arg0) {
     return temp_r3;
 }
 
+typedef struct T_fn_80137DC4_arg0 {
+    u8 pad0[0x38];
+    f32 f38;
+} T_fn_80137DC4_arg0;
 void *fn_80137DC4(Obj803FFE1C *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_801474CC(void *, s32, s32, s32);
     M2C_UNK fn_8000ECA8(void *, ...);
@@ -233,7 +234,7 @@ void *fn_80137DC4(Obj803FFE1C *arg0, s32 arg1, s32 arg2) {
     arg0->f10 = ((u8 *)lbl_803FFE1C);
     arg0->f14 = ((u8 *)lbl_803FFE1C) + 0xC;
     arg0->f34 = 0;
-    M2C_FIELD(arg0, f32 *, 0x38) = 0.0f;
+    ((T_fn_80137DC4_arg0 *)arg0)->f38 = 0.0f;
     fn_8000ECA8((void *)("[SLG][Think] Start Hell damage."));
     return arg0;
 }
@@ -255,6 +256,15 @@ M2C_UNK fn_80137E30(void *arg0, s32 arg1) {
 }
 
 #pragma push
+typedef struct T_fn_80137EB4_deref_selected {
+    u8 pad0[0x90];
+    s32 f90;
+} T_fn_80137EB4_deref_selected;
+
+typedef struct T_fn_80137EB4_arg0 {
+    u8 pad0[0x38];
+    f32 f38;
+} T_fn_80137EB4_arg0;
 void fn_80137EB4(Obj803FFE1C *arg0) {
 f32 fn_800B4758(s32);
 M2C_UNK fn_801A5B18(void *,s32,s32,s32,s32,f32);
@@ -307,16 +317,16 @@ owner=lbl_8056FF88?((T_lbl_8056FF88 *)((void*)lbl_8056FF88))->f88:0;
 if(!owner) return;
 angle=-fn_800B4758(((Obj80406808 *)arg0->f2C)->f238+0x7ac);
 for(j=0;j<(u32)*count;selected++,j++) {
-fn_801AF724(owner,((Obj80406808 *)arg0->f2C)->f90,M2C_FIELD(*selected,s32*,0x90),0,1,0.0f,angle,0.0f);
+fn_801AF724(owner,((Obj80406808 *)arg0->f2C)->f90,((T_fn_80137EB4_deref_selected *)(*selected))->f90,0,1,0.0f,angle,0.0f);
 }
 ((Obj80406E20V *)arg0->f2C)->m801BE074(0x19,1,-1);
-M2C_FIELD(arg0,f32*,0x38)=0.0f;
+((T_fn_80137EB4_arg0 *)arg0)->f38=0.0f;
 arg0->f34++;
 case 2:
 if(!fn_801B3688(((s32)arg0->f2C),0x43)) {
-if(!(10.0f<=M2C_FIELD(arg0,f32*,0x38))) goto update;
+if(!(10.0f<=((T_fn_80137EB4_arg0 *)arg0)->f38)) goto update;
 if(!lbl_8056FF40 || !fn_80188764()) pressed=0;
-else pressed=(((T_lbl_8056FF40 *)lbl_8056FF40)->f80&0x200020)!=0;
+else pressed=(lbl_8056FF40->f80&0x200020)!=0;
 if(!pressed) goto update;
 }
 ((Obj80406E20V *)arg0->f2C)->m801BE0F0(0x19);
@@ -331,9 +341,9 @@ arg0->f34++;
 case 4:
 arg0->f4|=0x08000000;
 update:
-if((((T_lbl_8056FFC8 *)lbl_8056FFC8)->f5C->f18&0x0ed00000)==0x0ed00000) delta=0.0f;
-else delta=((T_lbl_8056FFC8 *)lbl_8056FFC8)->f50;
-M2C_FIELD(arg0,f32*,0x38)+=delta;
+if((lbl_8056FFC8->f5C->f18&0x0ed00000)==0x0ed00000) delta=0.0f;
+else delta=lbl_8056FFC8->f50;
+((T_fn_80137EB4_arg0 *)arg0)->f38+=delta;
 }
 }
 #pragma pop
@@ -440,13 +450,13 @@ void * fn_8013843C(void *arg0);
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_80137D1C *owner, s32 id, s32 variant) {
     void *entry;
     u32 index;
-    void *table;
+    S_SelValue8013AC4C_80137D1C_f21C *table;
 
     if (owner->f21C == NULL) return 0;
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
-    if (index >= ((S_SelValue8013AC4C_80137D1C_f21C *)table)->f18->f8) entry = NULL;
-    else entry = (u8 *)((S_SelValue8013AC4C_80137D1C_f21C *)table)->f1C + index * 12;
+    if (index >= table->f18->f8) entry = NULL;
+    else entry = (u8 *)table->f1C + index * 12;
     if (entry == NULL) return 0;
     if (variant != 0) {
         if (((T_SelValue8013AC4C_entry *)entry)->f9 <= 1) return 0;

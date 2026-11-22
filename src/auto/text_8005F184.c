@@ -3,7 +3,9 @@
 /* structs of this unit (struct conversion, hgen) */
 /* S_LoadVec3_8005F2E4_8005F184: first parameter of LoadVec3_8005F2E4 */
 #define S_LoadVec3_8005F2E4_8005F184_MEMBERS \
-    s32 f0;
+    s32 f0; \
+    u8 p4[0x28]; \
+    f32 *f2C;
 typedef struct S_LoadVec3_8005F2E4_8005F184 { S_LoadVec3_8005F2E4_8005F184_MEMBERS } S_LoadVec3_8005F2E4_8005F184;
 /* Obj803E6F78: vtable lbl_803E6F78 (auto/text_8005F184.c); ctor/dtor fn_8005F184; alloc size 0x48 */
 #define Obj803E6F78_MEMBERS \
@@ -27,6 +29,21 @@ typedef struct S8005F184_data { S8005F184_data_MEMBERS } S8005F184_data;
     u32 f0; \
     u8 **f4;
 typedef struct S8005F35C_node { S8005F35C_node_MEMBERS } S8005F35C_node;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_805709A0 T_lbl_805709A0;
+typedef struct T_SetVec4_80031B38_p T_SetVec4_80031B38_p;
+typedef struct T_8005F184_2 T_8005F184_2;
+#define T_lbl_805709A0_MEMBERS \
+    u8 p0[0x24]; \
+    s32 f24;
+struct T_lbl_805709A0 { T_lbl_805709A0_MEMBERS };
+#define T_SetVec4_80031B38_p_MEMBERS \
+    f32 f0;
+struct T_SetVec4_80031B38_p { T_SetVec4_80031B38_p_MEMBERS };
+#define T_8005F184_2_MEMBERS \
+    u8 p0[0x4]; \
+    f32 *f4;
+struct T_8005F184_2 { T_8005F184_2_MEMBERS };
 extern void *lbl_803E6F78[16];
 
     M2C_UNK fn_8035EB38();
@@ -41,7 +58,7 @@ typedef void *Ret80022978;
 Ret80022978 fn_80022978();
 
 static inline void SetVec4_80031B38(void *p, f32 x, f32 y, f32 z, f32 w) {
-    M2C_FIELD(p, f32 *, 0) = x;
+    ((T_SetVec4_80031B38_p *)p)->f0 = x;
     ((Obj803E6F78 *)p)->f4 = y;
     ((Obj803E6F78 *)p)->f8 = z;
     ((Obj803E6F78 *)p)->fC = w;
@@ -104,9 +121,7 @@ void fn_800233D8(void);
 
 void fn_80023824(void *arg0, f32 farg0, f32 farg1, f32 farg2);
 
-#define U(o) M2C_FIELD(arg0
 
-#undef U
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
@@ -117,6 +132,10 @@ static f32 fn_80059F90(f32 arg0) {
     return *(f32 *) &u;
 }
 
+typedef struct T_fn_8005F184_arg0 {
+    u8 pad0[0x4];
+    void * f4;
+} T_fn_8005F184_arg0;
 M2C_UNK fn_8005F184(Obj803E6F78 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     
     u32 raw;
@@ -125,7 +144,7 @@ M2C_UNK fn_8005F184(Obj803E6F78 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
 
     fn_80022978(arg0);
     data = arg0->f2C;
-    M2C_FIELD(arg0, void **, 4) = lbl_803E6F78;
+    ((T_fn_8005F184_arg0 *)arg0)->f4 = lbl_803E6F78;
     raw = *data->f10;
     if ((((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 0) {
         goto fail;
@@ -168,10 +187,14 @@ s32 fn_8005F2DC(void) {
     return 0x12C;
 }
 
-void fn_8005F2E4(void *arg0) {
-    LoadVec3_8005F2E4(arg0, M2C_FIELD(arg0, f32 **, 0x2C));
+void fn_8005F2E4(S_LoadVec3_8005F2E4_8005F184 *arg0) {
+    LoadVec3_8005F2E4(arg0, arg0->f2C);
 }
 
+typedef struct T_fn_8005F35C_off {
+    u8 pad0[0x10];
+    u8 * f10;
+} T_fn_8005F35C_off;
 void fn_8005F35C(void *arg0) {
     M2C_UNK fn_8039E508();
     M2C_UNK fn_8039E750();
@@ -195,7 +218,7 @@ void fn_8005F35C(void *arg0) {
     if (((Obj803E6F78 *)arg0)->f0 & 0x40000000) {
         return;
     }
-    fn_8039E508(mtx, fn_8035EB38(M2C_FIELD((void *)lbl_805709A0, s32 *, 0x24)));
+    fn_8039E508(mtx, fn_8035EB38(((T_lbl_805709A0 *)((void *)lbl_805709A0))->f24));
     fn_8039E750(v, mtx, (u8 *)arg0 + 0x38);
     fn_80023824(ang, v[0], v[1], v[2]);
     if (ang[1] > 0x8000) {
@@ -219,10 +242,10 @@ void fn_8005F35C(void *arg0) {
         u32 j;
         found = 0;
         total = 0.0f;
-        node = M2C_FIELD((u8 *)((Obj803E6F78 *)arg0)->f2C + off, u8 **, 0x10);
+        node = ((T_fn_8005F35C_off *)((u8 *)((Obj803E6F78 *)arg0)->f2C + off))->f10;
         key = fn_8039DF18(*pa);
         for (j = 0; j < SwapU32_80048E44(((S8005F35C_node *)node)->f0); j++) {
-            f32 *k = M2C_FIELD(((S8005F35C_node *)node)->f4[j], f32 **, 4);
+            f32 *k = ((T_8005F184_2 *)((S8005F35C_node *)node)->f4[j])->f4;
             if (SwapF32Pair_8005F35C(&k[0]) <= key && key <= SwapF32Pair_8005F35C(&k[1])) {
                 ((Obj803E6F78 *)out)->f30 = (key - SwapF32Pair_8005F35C(&k[0])) * SwapF32Pair_8005F35C(&k[2]) + total;
                 if (*pa < zero) {

@@ -9,8 +9,14 @@ extern "C" {
     u8 p0[0x4]; \
     s32 f4; \
     u8 p8[0x464]; \
-    void *f46C;
+    struct Obj803FA8C0_f46C *f46C;
 typedef struct Obj803FA8C0 { Obj803FA8C0_MEMBERS } Obj803FA8C0;
+/* pointee structs (pointer analysis, s58) */
+typedef struct Obj803FA8C0_f46C Obj803FA8C0_f46C;
+#define Obj803FA8C0_f46C_MEMBERS \
+    u8 p0[0xB0]; \
+    s32 fB0;
+struct Obj803FA8C0_f46C { Obj803FA8C0_f46C_MEMBERS };
 
 extern void *lbl_803FA8C0[];
 
@@ -87,7 +93,7 @@ void *fn_80104418(void *arg0) {
 }
 
 s32 fn_8010445C(Obj803FA8C0 *arg0, s32 arg1) {
-    void *temp_r3;
+    Obj803FA8C0_f46C *temp_r3;
 
     if (arg0->f4 & 0x40000000) {
         return 0;
@@ -95,7 +101,7 @@ s32 fn_8010445C(Obj803FA8C0 *arg0, s32 arg1) {
     switch (arg1) {
     case 9:
         temp_r3 = arg0->f46C;
-        M2C_FIELD(temp_r3, s32 *, 0xB0) &= 0xF7FFFFFF;
+        temp_r3->fB0 &= 0xF7FFFFFF;
         break;
     case 14:
         ((Obj80406E20V *) arg0)->m801BE074(0x19, 1, -1);

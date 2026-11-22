@@ -7,6 +7,22 @@
     u8 p0[0x20]; \
     void *f20;
 typedef struct S_SRTDraw_80050C8C_80050900 { S_SRTDraw_80050C8C_80050900_MEMBERS } S_SRTDraw_80050C8C_80050900;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_80050AC0_motion T_fn_80050AC0_motion;
+typedef struct T_fn_80050AC0_node T_fn_80050AC0_node;
+typedef struct T_80050900_2 T_80050900_2;
+#define T_fn_80050AC0_motion_MEMBERS \
+    u8 p0[0x4C]; \
+    f32 f4C;
+struct T_fn_80050AC0_motion { T_fn_80050AC0_motion_MEMBERS };
+#define T_fn_80050AC0_node_MEMBERS \
+    u8 p0[0x4]; \
+    f32 *f4;
+struct T_fn_80050AC0_node { T_fn_80050AC0_node_MEMBERS };
+#define T_80050900_2_MEMBERS \
+    u8 p0[0x40]; \
+    struct T_fn_80050AC0_motion *f40;
+struct T_80050900_2 { T_80050900_2_MEMBERS };
 extern void *lbl_803E68B8[16];
 
 M2C_UNK fn_8039E338(s32,s32,s32);
@@ -42,6 +58,10 @@ static inline s32 SwapAngle_80050C8C(f32 v) {
     return fn_80381544(182.04445f * v);
 }
 
+typedef struct T_SRTDraw_80050C8C_f20 {
+    u8 pad0[0x74];
+    void (*f74)(s32, void *, u32, f32);
+} T_SRTDraw_80050C8C_f20;
 static inline void SRTDraw_80050C8C(S_SRTDraw_80050C8C_80050900 *arg0, u8 *mtx, f32 *p, Vec4W_80050C8C *t, Vec4W_80050C8C *s, s32 rx, s32 ry, s32 rz) {
     M2C_UNK fn_8039E338(s32, s32, s32);
     M2C_UNK fn_8039EA48(s32, s32, s32, s32, s32);
@@ -53,7 +73,7 @@ static inline void SRTDraw_80050C8C(S_SRTDraw_80050C8C_80050900 *arg0, u8 *mtx, 
     SetVec4W_80050C8C(s, SwapF32p_8004747C(&p[8]), SwapF32p_8004747C(&p[9]), SwapF32p_8004747C(&p[10]));
     fn_8039E3D0((s32)mtx, (s32)mtx, s);
     id = ((u32 *)p)[1];
-    M2C_FIELD(arg0->f20, void (**)(s32, void *, u32, f32), 0x74)(3, mtx, (id << 24) | ((id << 8) & 0xFF0000) | ((id >> 8) & 0xFF00) | (id >> 24), SwapF32p_8004747C(&p[0]));
+    ((T_SRTDraw_80050C8C_f20 *)arg0->f20)->f74(3, mtx, (id << 24) | ((id << 8) & 0xFF0000) | ((id >> 8) & 0xFF00) | (id >> 24), SwapF32p_8004747C(&p[0]));
 }
 
 static inline f32 ReadSwapF32(f32 *p) {
@@ -155,34 +175,45 @@ s32 fn_80050AB8(void) {
     return 0x25C;
 }
 
+typedef struct T_fn_80050AC0_f4 {
+    void* f0[1];
+} T_fn_80050AC0_f4;
+
+typedef struct T_fn_80050AC0_i {
+    s32 f0;
+} T_fn_80050AC0_i;
+
+typedef struct T_fn_80050AC0_j {
+    s32 f0;
+} T_fn_80050AC0_j;
 void fn_80050AC0(Obj803E68B8 *arg0) {
 void fn_80050C8C(void *,void *,void *);
 M2C_UNK fn_8036AF3C(s32,void *,f32);
 
-void *motion;
+T_fn_80050AC0_motion *motion;
 s32 j;
 s32 i;
 f32 *entry;
 if(!(arg0->f0&0x40000000)) {
-motion=M2C_FIELD(arg0->f24,void**,0x40);
+motion=((T_80050900_2 *)arg0->f24)->f40;
 if(motion){
-arg0->f34=M2C_FIELD(motion,f32*,0x4C);
+arg0->f34=motion->f4C;
 if(arg0->f34<arg0->f38){
 for(i=0;i<arg0->f30;i++){
 void *table=arg0->f2C->f0;
-void *node=M2C_FIELD((u8*)((T_T_Obj803E68B8_2C_0 *)table)->f4+i*4,void**,0);
-entry=M2C_FIELD(node,f32**,4);
-if(!M2C_FIELD((u8*)(void*)arg0->f3C+i*4,s32*,0) && ReadSwapF32(entry)>=0.0f && arg0->f20->f74)fn_80050C8C(arg0,entry,motion);
-M2C_FIELD((u8*)(void*)arg0->f3C+i*4,s32*,0)=0;
+void *node=(((T_fn_80050AC0_f4 *)((T_T_Obj803E68B8_2C_0 *)table)->f4)->f0[i]);
+entry=((T_fn_80050AC0_node *)node)->f4;
+if(!((T_fn_80050AC0_i *)((u8*)(void*)arg0->f3C+i*4))->f0 && ReadSwapF32(entry)>=0.0f && arg0->f20->f74)fn_80050C8C(arg0,entry,motion);
+((T_fn_80050AC0_i *)((u8*)(void*)arg0->f3C+i*4))->f0=0;
 }
 }
 for(j=0;j<arg0->f30;j++){
 void *table=arg0->f2C->f0;
-void *node=M2C_FIELD((u8*)((T_T_Obj803E68B8_2C_0 *)table)->f4+j*4,void**,0);
-entry=M2C_FIELD(node,f32**,4);
-if(ReadSwapF32(entry)<0.0f || (!M2C_FIELD((u8*)(void*)arg0->f3C+j*4,s32*,0) && arg0->f34>=ReadSwapF32(entry))){
+void *node=(((T_fn_80050AC0_f4 *)((T_T_Obj803E68B8_2C_0 *)table)->f4)->f0[j]);
+entry=((T_fn_80050AC0_node *)node)->f4;
+if(ReadSwapF32(entry)<0.0f || (!((T_fn_80050AC0_j *)((u8*)(void*)arg0->f3C+j*4))->f0 && arg0->f34>=ReadSwapF32(entry))){
 if(arg0->f20->f74)fn_80050C8C(arg0,entry,motion);
-M2C_FIELD((u8*)(void*)arg0->f3C+j*4,s32*,0)=1;
+((T_fn_80050AC0_j *)((u8*)(void*)arg0->f3C+j*4))->f0=1;
 }
 }
 ((M2C_UNK (*)(void*,f32))fn_8036AF3C)(motion,arg0->f34);

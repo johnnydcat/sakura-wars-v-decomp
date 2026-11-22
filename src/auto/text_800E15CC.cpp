@@ -143,6 +143,10 @@ if(arg1>0) fn_80017884(arg0);
 return arg0;
 }
 
+typedef struct T_fn_800E1720_p {
+    u8 pad0[0x1C];
+    f32 f1C;
+} T_fn_800E1720_p;
 void fn_800E1720(Obj803EDC48 *arg0) {
     s32 fn_80010EB0(void);
     void fn_80011CAC(s32, s32);
@@ -171,7 +175,7 @@ void fn_800E1720(Obj803EDC48 *arg0) {
     void fn_80294250(void *, s32, f32);
     s32 fn_802C2DB0(s32, u32 *);
 
-    extern void *lbl_8056FFC8;
+    extern T_lbl_8056FFC8 *lbl_8056FFC8;
     extern const f64 lbl_805721B8;
     u32 sp8;
     s32 r;
@@ -226,9 +230,9 @@ void fn_800E1720(Obj803EDC48 *arg0) {
             break;
         case 1:
             fn_80202258();
-            p = ((T_lbl_8056FFC8 *)lbl_8056FFC8)->f5C;
+            p = lbl_8056FFC8->f5C;
             if (p != NULL) ((Obj803ECB10 *)p)->f18 = ((Obj803ECB10 *)p)->f18 | 0x0EF08000;
-            p = ((T_lbl_8056FFC8 *)lbl_8056FFC8)->f64;
+            p = lbl_8056FFC8->f64;
             if (p != NULL) ((Obj803ECB10 *)p)->f18 = ((Obj803ECB10 *)p)->f18 | 0x0EF08000;
             p = (void *) fn_800A6B60();
             ((Obj803ECB10 *)p)->f18 = ((Obj803ECB10 *)p)->f18 | 0x0EF08000;
@@ -241,7 +245,7 @@ void fn_800E1720(Obj803EDC48 *arg0) {
         if (((Obj803ECB10 *)p)->f28 >= r) {
             f = ((Obj803ECB10 *)p)->f20;
         } else {
-            f = M2C_FIELD(p, f32 *, 0x1C) + ((f32) ((Obj803ECB10 *)p)->f28 * (((Obj803ECB10 *)p)->f20 - M2C_FIELD(p, f32 *, 0x1C))) / (f32) r;
+            f = ((T_fn_800E1720_p *)p)->f1C + ((f32) ((Obj803ECB10 *)p)->f28 * (((Obj803ECB10 *)p)->f20 - ((T_fn_800E1720_p *)p)->f1C)) / (f32) r;
         }
         arg0->f50 = f;
         fn_80011CE8(0, 0.0f);
@@ -272,9 +276,9 @@ void fn_800E1720(Obj803EDC48 *arg0) {
             break;
         case 1:
             fn_8020226C();
-            p = ((T_lbl_8056FFC8 *)lbl_8056FFC8)->f5C;
+            p = lbl_8056FFC8->f5C;
             if (p != NULL) ((Obj803ECB10 *)p)->f18 = ((Obj803ECB10 *)p)->f18 & 0xF10F7FFF;
-            p = ((T_lbl_8056FFC8 *)lbl_8056FFC8)->f64;
+            p = lbl_8056FFC8->f64;
             if (p != NULL) ((Obj803ECB10 *)p)->f18 = ((Obj803ECB10 *)p)->f18 & 0xF10F7FFF;
             p = (void *) fn_800A6B60();
             ((Obj803ECB10 *)p)->f18 = ((Obj803ECB10 *)p)->f18 & 0xF10F7FFF;

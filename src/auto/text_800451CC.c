@@ -24,9 +24,9 @@ typedef struct Obj803E6038_f28 { Obj803E6038_f28_MEMBERS } Obj803E6038_f28;
     f32 f8; \
     f32 fC; \
     u8 p10[0x14]; \
-    void *f24; \
-    struct Obj803E6038_f28 *f28; \
-    struct Obj803E6038_f2C *f2C; \
+    struct Obj803E6038_f24 *f24; \
+    Obj803E6038_f28 *f28; \
+    Obj803E6038_f2C *f2C; \
     s32 f30; \
     s32 f34; \
     s32 f38; \
@@ -39,6 +39,16 @@ typedef struct Obj803E6038_f28 { Obj803E6038_f28_MEMBERS } Obj803E6038_f28;
     f32 f54; \
     f32 f58;
 typedef struct Obj803E6038 { Obj803E6038_MEMBERS } Obj803E6038;
+/* pointee structs (pointer analysis, s58) */
+typedef struct Obj803E6038_f24 Obj803E6038_f24;
+typedef struct T_SetVec4_80031B38_p T_SetVec4_80031B38_p;
+#define Obj803E6038_f24_MEMBERS \
+    u8 p0[0x30]; \
+    f32 f30;
+struct Obj803E6038_f24 { Obj803E6038_f24_MEMBERS };
+#define T_SetVec4_80031B38_p_MEMBERS \
+    f32 f0;
+struct T_SetVec4_80031B38_p { T_SetVec4_80031B38_p_MEMBERS };
 extern void *lbl_803E6038[16];
 
 s32 fn_8038155C();
@@ -55,7 +65,7 @@ Ret80022978 fn_80022978();
 typedef struct { f32 x, y, z, w; } Vec4_80048EF0;
 
 static inline void SetVec4_80031B38(void *p, f32 x, f32 y, f32 z, f32 w) {
-    M2C_FIELD(p, f32 *, 0) = x;
+    ((T_SetVec4_80031B38_p *)p)->f0 = x;
     ((Obj803E6038 *)p)->f4 = y;
     ((Obj803E6038 *)p)->f8 = z;
     ((Obj803E6038 *)p)->fC = w;
@@ -107,10 +117,14 @@ void fn_800233D8(void);
 
 f32 fn_800233F0(s32 arg0);
 
+typedef struct T_fn_800451CC_arg0 {
+    u8 pad0[0x4];
+    void * f4;
+} T_fn_800451CC_arg0;
 M2C_UNK fn_800451CC(Obj803E6038 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
 
     fn_80022978(arg0);
-    M2C_FIELD(arg0, void **, 4) = lbl_803E6038;
+    ((T_fn_800451CC_arg0 *)arg0)->f4 = lbl_803E6038;
     arg0->f30 = arg0->f34 = arg0->f38 = 0;
     arg0->f48 = 0.0f;
     arg0->f44 = 0.0f;
@@ -224,7 +238,7 @@ void fn_800455E8(Obj803E6038 *arg0) {
     f32 fn_80045774(Obj803E6038 *, s32, f32, f32);
     s32 fn_8038155C();
     Obj803E6038_f28 *obj;
-    void *other;
+    Obj803E6038_f24 *other;
     u32 raw;
     s32 type;
     s32 off;
@@ -245,7 +259,7 @@ void fn_800455E8(Obj803E6038 *arg0) {
         other = arg0->f24;
         obj = arg0->f28;
         base = obj->f56;
-        converted = fn_8038155C(obj, other, M2C_FIELD(other, f32 *, 0x30));
+        converted = fn_8038155C(obj, other, other->f30);
         off = converted + base;
         break;
     }

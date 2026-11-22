@@ -110,12 +110,20 @@ void fn_80298900(s32 arg0) {
     fn_80298770(arg0 + 4);
 }
 
+typedef struct T_fn_80298910_arg1 {
+    u8 pad0[0x34];
+    f32 f34;
+} T_fn_80298910_arg1;
 void fn_80298910(s32 arg0, s32 arg1, f32 farg0) {
-    M2C_FIELD((arg0 + (arg1 * 4)), f32 *, 0x34) = farg0;
+    ((T_fn_80298910_arg1 *)(arg0 + (arg1 * 4)))->f34 = farg0;
 }
 
+typedef struct T_fn_80298920_arg1 {
+    u8 pad0[0x34];
+    f32 f34;
+} T_fn_80298920_arg1;
 f32 fn_80298920(s32 arg0, s32 arg1) {
-    return M2C_FIELD((arg0 + (arg1 * 4)), f32 *, 0x34);
+    return ((T_fn_80298920_arg1 *)(arg0 + (arg1 * 4)))->f34;
 }
 
 void fn_80298930(S80298930 *arg0, s32 arg1, f32 farg0) {
@@ -127,12 +135,20 @@ void fn_80298940(S80298940 *arg0, s32 arg1) {
     arg0->f1D = arg1;
 }
 
+typedef struct T_fn_80298950_arg1 {
+    u8 pad0[0x40];
+    f32 f40;
+} T_fn_80298950_arg1;
 void fn_80298950(s32 arg0, s32 arg1, f32 farg0) {
-    M2C_FIELD((arg0 + (arg1 * 4)), f32 *, 0x40) = farg0;
+    ((T_fn_80298950_arg1 *)(arg0 + (arg1 * 4)))->f40 = farg0;
 }
 
+typedef struct T_fn_80298960_arg1 {
+    u8 pad0[0x40];
+    f32 f40;
+} T_fn_80298960_arg1;
 f32 fn_80298960(s32 arg0, s32 arg1) {
-    return M2C_FIELD((arg0 + (arg1 * 4)), f32 *, 0x40);
+    return ((T_fn_80298960_arg1 *)(arg0 + (arg1 * 4)))->f40;
 }
 
 void *fn_80298970(void *arg0, s32 arg1) {

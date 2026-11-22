@@ -31,6 +31,22 @@ typedef struct T_Obj803E67B8_2C { T_Obj803E67B8_2C_MEMBERS } T_Obj803E67B8_2C;
     void *f30; \
     f32 f34;
 typedef struct Obj803E67B8 { Obj803E67B8_MEMBERS } Obj803E67B8;
+/* pointee structs (pointer analysis, s58) */
+typedef struct Obj803E67B8_f30 Obj803E67B8_f30;
+typedef struct T_fn_8004FAA0_node T_fn_8004FAA0_node;
+typedef struct T_fn_8004FD2C_p T_fn_8004FD2C_p;
+#define Obj803E67B8_f30_MEMBERS \
+    u8 p0[0x1C]; \
+    void *f1C;
+struct Obj803E67B8_f30 { Obj803E67B8_f30_MEMBERS };
+#define T_fn_8004FAA0_node_MEMBERS \
+    u8 p0[0x4]; \
+    f32 *f4;
+struct T_fn_8004FAA0_node { T_fn_8004FAA0_node_MEMBERS };
+#define T_fn_8004FD2C_p_MEMBERS \
+    u32 f0; \
+    struct T_fn_8004FD2C_p *f4;
+struct T_fn_8004FD2C_p { T_fn_8004FD2C_p_MEMBERS };
 extern void *lbl_803E67B8[16];
 extern const f32 lbl_805714C0[1];
 
@@ -95,9 +111,7 @@ s32 fn_80022E70(void *arg0);
 
 void fn_800233D8(void);
 
-#define U(o) M2C_FIELD(arg0,u32*,o)
 
-#undef U
 
 void *fn_8004F900(Obj803E67B8 *arg0, void *arg1, s32 arg2, s32 arg3) {
  void *fn_80022978(void *, void *, s32, s32);
@@ -147,6 +161,9 @@ s32 fn_8004FA98(void) {
     return 0x2C6;
 }
 
+typedef struct T_fn_8004FAA0_offset {
+    void* f0;
+} T_fn_8004FAA0_offset;
 void fn_8004FAA0(Obj803E67B8 *arg0) {
 void fn_8037ED84(void *,f32,f32,f32,f32,f32,f32,f32,f32,f32);
 void fn_8037E458(void *,void *,u32);
@@ -160,7 +177,7 @@ f32 *entry;
 f32 time;
 arg0->f30=arg0->f1C;
 while(arg0->f30 && fn_80022E70(arg0->f30))
-arg0->f30=M2C_FIELD(arg0->f30,void**,0x1C);
+arg0->f30=((Obj803E67B8_f30 *)arg0->f30)->f1C;
 if(arg0->f30){
 count=ABDA_SWAP32(arg0->f2C->f4->f0);
 buffer=((u8*(*)(u32))fn_8000D7B8)(count*0x58);
@@ -169,8 +186,8 @@ time=lbl_805714C0[0];
 out=buffer;
 for(i=0,offset=0;i<count;offset+=4,out+=0x58,i++){
 T_T_Obj803E67B8_2C_4 *table=arg0->f2C->f4;
-void *node=M2C_FIELD((u8*)table->f4+offset,void**,0);
-entry=M2C_FIELD(node,f32**,4);
+void *node=((T_fn_8004FAA0_offset *)((u8*)table->f4+offset))->f0;
+entry=((T_fn_8004FAA0_node *)node)->f4;
 fn_8037ED84(out,time,SwapF32p_8004747C(entry+1),lbl_805714C0[0],lbl_805714C0[0],SwapF32p_8004747C(entry+2),SwapF32p_8004747C(entry+3),SwapF32p_8004747C(entry+4),SwapF32p_8004747C(entry+5),SwapF32p_8004747C(entry+6));
 time+=SwapF32p_8004747C(entry);
 }
@@ -224,8 +241,8 @@ void fn_8004FD2C(Obj803E67B8 *arg0) {
     count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
     while (i < count) {
         p = *(void **)((u8 *) arg0->f2C->f0->f4 + off);
-        p = M2C_FIELD(p, void **, 4);
-        val = M2C_FIELD(p, u32 *, 0);
+        p = ((T_fn_8004FD2C_p *)p)->f4;
+        val = ((T_fn_8004FD2C_p *)p)->f0;
         obj = arg0->f30;
         ((Obj803E5180V *)obj)->m800233D8( ((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF), arg0->f34);
         off += 4;

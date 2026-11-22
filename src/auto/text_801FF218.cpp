@@ -8,9 +8,6 @@
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* Obj80409F70: vtable lbl_80409F70 (auto/text_801FF218.c) */
-#define Obj80409F70_MEMBERS
-typedef struct Obj80409F70 { u8 unused; } Obj80409F70;
 /* Obj80409F7C: vtable lbl_80409F7C (auto/text_801FF218.c) */
 #define Obj80409F7C_MEMBERS \
     u8 p0[0x58]; \
@@ -24,8 +21,19 @@ typedef struct Obj80409F7C { Obj80409F7C_MEMBERS } Obj80409F7C;
     u8 p0[0x58]; \
     s32 f58; \
     u8 p5C[0x38]; \
-    struct Obj8040A4D0 *f94;
+    Obj8040A4D0 *f94;
 typedef struct Obj80409F94 { Obj80409F94_MEMBERS } Obj80409F94;
+/* pointee structs (pointer analysis, s58) */
+typedef struct Obj80409F88_f94 Obj80409F88_f94;
+typedef struct T_fn_801FF2E8_child T_fn_801FF2E8_child;
+#define Obj80409F88_f94_MEMBERS \
+    u8 p0[0x4]; \
+    u32 f4;
+struct Obj80409F88_f94 { Obj80409F88_f94_MEMBERS };
+#define T_fn_801FF2E8_child_MEMBERS \
+    u8 p0[0x14]; \
+    s32 f14;
+struct T_fn_801FF2E8_child { T_fn_801FF2E8_child_MEMBERS };
 extern void *lbl_80409EC8[];
 extern void *lbl_80409F30[];
 extern void *lbl_80409F70[];
@@ -87,17 +95,21 @@ void *fn_801FF270(Obj80409F30 *arg0, s32 arg1) {
     return arg0;
 }
 
+typedef struct T_fn_801FF2DC_arg0 {
+    u8 pad0[0x94];
+    s32 f94;
+} T_fn_801FF2DC_arg0;
 void fn_801FF2DC(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x94) = 0;
+    ((T_fn_801FF2DC_arg0 *)arg0)->f94 = 0;
 }
 
-void fn_801FF2E8(void *arg0) {
+void fn_801FF2E8(Obj80409F7C *arg0) {
     Obj803DFE00V *child;
 
-    child = ((Obj803DFE00V *)((Obj80409F7C *)arg0)->f94);
+    child = ((Obj803DFE00V *)arg0->f94);
     if (child != NULL) {
         child->m800074F8();
-        ((Obj80409F7C *)arg0)->f94 = NULL;
+        arg0->f94 = NULL;
     }
 }
 
@@ -121,7 +133,7 @@ void fn_801FF364(Obj80409F7C *arg0) {
         if (child == NULL) {
             goto done;
         }
-        arg0->f98 = M2C_FIELD(child, s32 *, 0x14);
+        arg0->f98 = ((T_fn_801FF2E8_child *)child)->f14;
         if (child != NULL) {
             child->m800074F8();
             arg0->f94 = NULL;
@@ -176,7 +188,7 @@ void fn_801FF444(Obj80409F88 *arg0) {
         fn_800943B0(temp, 0x20001000, &spC);
         arg0->f58 = arg0->f58 + 1;
     case 1:
-        if (!(M2C_FIELD(arg0->f94, u32 *, 4) & 0x80000000)) {
+        if (!(((Obj80409F88_f94 *)arg0->f94)->f4 & 0x80000000)) {
             sp8 = 0;
             fn_8009429C(arg0, &sp8);
         }

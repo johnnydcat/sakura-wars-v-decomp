@@ -2,26 +2,7 @@
 #include "common.h"
 #include "cls/S802B8B90.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S80019544: first parameter of fn_80019544 */
-#define S80019544_MEMBERS \
-    s32 f0; \
-    s32 f4; \
-    s32 f8; \
-    s8 fC; \
-    s8 fD; \
-    u8 pE[0x2]; \
-    s32 f10; \
-    f32 f14; \
-    s32 f18; \
-    s32 f1C; \
-    s32 f20; \
-    s32 f24; \
-    s32 f28; \
-    u8 p2C[0x8]; \
-    s32 f34; \
-    s32 f38;
-typedef struct S80019544 { S80019544_MEMBERS } S80019544;
-/* S800195F0: first parameter of fn_80019614, fn_80019774, fn_80019A58 */
+/* S800195F0: first parameter of fn_80019614, fn_80019774, fn_80019A58; merged: S80019544 */
 #define S800195F0_MEMBERS \
     u32 f0; \
     s32 f4; \
@@ -33,14 +14,47 @@ typedef struct S80019544 { S80019544_MEMBERS } S80019544;
     f32 f14; \
     u32 f18; \
     u32 f1C; \
-    u8 p20[0x4]; \
+    s32 f20; \
     u32 f24; \
     void *f28; \
-    void *f2C; \
-    void *f30; \
+    S802B8B90 *f2C; \
+    S802B8B90 *f30; \
     s32 f34; \
     s32 f38;
 typedef struct S800195F0 { S800195F0_MEMBERS } S800195F0;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_8043B210 T_lbl_8043B210;
+typedef struct T_fn_80019C60_temp_r3 T_fn_80019C60_temp_r3;
+typedef struct T_fn_80019C60_temp_r3_f4 T_fn_80019C60_temp_r3_f4;
+typedef struct T_fn_80019C60_temp_r3_f0 T_fn_80019C60_temp_r3_f0;
+#define T_lbl_8043B210_MEMBERS \
+    u8 p0[0x44]; \
+    f32 f44;
+struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
+#define T_fn_80019C60_temp_r3_MEMBERS \
+    struct T_fn_80019C60_temp_r3_f0 *f0; \
+    struct T_fn_80019C60_temp_r3_f4 *f4;
+struct T_fn_80019C60_temp_r3 { T_fn_80019C60_temp_r3_MEMBERS };
+#define T_fn_80019C60_temp_r3_f4_MEMBERS \
+    u16 f0; \
+    u8 p2[0x2]; \
+    s32 f4; \
+    s32 f8;
+struct T_fn_80019C60_temp_r3_f4 { T_fn_80019C60_temp_r3_f4_MEMBERS };
+#define T_fn_80019C60_temp_r3_f0_MEMBERS \
+    u16 f0; \
+    u16 f2; \
+    s32 f4; \
+    s32 f8; \
+    s32 fC; \
+    s32 f10; \
+    s32 f14; \
+    s32 f18; \
+    f32 f1C; \
+    u8 f20; \
+    u8 f21; \
+    u8 f22;
+struct T_fn_80019C60_temp_r3_f0 { T_fn_80019C60_temp_r3_f0_MEMBERS };
 extern u8 lbl_803DFE60[0x2D80];
 extern u8 lbl_803E2BE0[0x24C0];
 
@@ -66,7 +80,7 @@ void fn_80011F84(s32 arg0);
 
 s32 fn_800193A4(void);
 
-void *fn_80019544(S80019544 *arg0) {
+void *fn_80019544(S800195F0 *arg0) {
     s8 SCGetLanguage();
 
     extern M2C_UNK *lbl_8056FD78[2];
@@ -188,7 +202,7 @@ fn_80011CAC(0,1); fn_80011CAC(1,1); fn_80011F84(1);
 if(fn_800BDBBC()) { ((S800195F0 *)arg0)->f38=1; fn_800BDBA0(1); }
 ((S800195F0 *)arg0)->f10=1; ((S800195F0 *)arg0)->f14=15.0f;
 case 1:
-time=((S800195F0 *)arg0)->f14-(f32)(u32)lbl_8043B210[0]*M2C_FIELD(lbl_8043B210,f32*,0x44);
+time=((S800195F0 *)arg0)->f14-(f32)(u32)lbl_8043B210[0]*((T_lbl_8043B210 *)lbl_8043B210)->f44;
 ((S800195F0 *)arg0)->f14=time;
 if(time<0.0f) { ((S800195F0 *)arg0)->f10=2; ((S800195F0 *)arg0)->fD=255; }
 else ((S800195F0 *)arg0)->fD=(s32)(255.9f*(1.0f-time/15.0f));
@@ -197,7 +211,7 @@ case 2:
 if(state!=0 && state!=1) break;
 ((S800195F0 *)arg0)->f10=3; ((S800195F0 *)arg0)->f14=15.0f;
 case 3:
-time=((S800195F0 *)arg0)->f14-(f32)(u32)lbl_8043B210[0]*M2C_FIELD(lbl_8043B210,f32*,0x44);
+time=((S800195F0 *)arg0)->f14-(f32)(u32)lbl_8043B210[0]*((T_lbl_8043B210 *)lbl_8043B210)->f44;
 ((S800195F0 *)arg0)->f14=time;
 if(time<0.0f) {
 ((S800195F0 *)arg0)->f4=0; ((S800195F0 *)arg0)->f10=0; ((S800195F0 *)arg0)->f14=0.0f; ((S800195F0 *)arg0)->fD=0;
@@ -290,29 +304,29 @@ void fn_80019C60(void *arg0, void *arg1, u32 arg2) {
     u32 flag;
     u32 var_r5;
     s32 type;
-    void *temp_r3;
-    void *temp_r9;
-    void *temp_r7;
-    void *temp_r6;
+    T_fn_80019C60_temp_r3 *temp_r3;
+    T_fn_80019C60_temp_r3_f0 *temp_r9;
+    T_fn_80019C60_temp_r3_f0 *temp_r7;
+    T_fn_80019C60_temp_r3_f4 *temp_r6;
 
     var_r5 = arg2;
     if (var_r5 >= ((S802B8B90 *)arg1)->f4) {
         var_r5 = 0;
     }
     temp_r3 = fn_802B8B90(arg1, var_r5);
-    temp_r9 = M2C_FIELD(temp_r3, void **, 0);
-    type = M2C_FIELD(temp_r9, s32 *, 4);
-    flag = M2C_FIELD(temp_r9, u8 *, 0x21) != M2C_FIELD(temp_r9, u8 *, 0x22);
+    temp_r9 = temp_r3->f0;
+    type = temp_r9->f4;
+    flag = temp_r9->f21 != temp_r9->f22;
     if ((u32) (type - 8) <= 1U) {
-        fn_80314F80(arg0, M2C_FIELD(temp_r9, s32 *, 8), M2C_FIELD(temp_r9, u16 *, 2), M2C_FIELD(temp_r9, u16 *, 0), type, M2C_FIELD(temp_r9, s32 *, 0xC), M2C_FIELD(temp_r9, s32 *, 0x10), flag, 0);
-        temp_r6 = M2C_FIELD(temp_r3, void **, 4);
-        GXInitTlutObj(sp10, M2C_FIELD(temp_r6, s32 *, 8), M2C_FIELD(temp_r6, s32 *, 4), M2C_FIELD(temp_r6, u16 *, 0));
+        fn_80314F80(arg0, temp_r9->f8, temp_r9->f2, temp_r9->f0, type, temp_r9->fC, temp_r9->f10, flag, 0);
+        temp_r6 = temp_r3->f4;
+        GXInitTlutObj(sp10, temp_r6->f8, temp_r6->f4, temp_r6->f0);
         GXLoadTlut(sp10, 0);
     } else {
-        fn_80314D70(arg0, M2C_FIELD(temp_r9, s32 *, 8), M2C_FIELD(temp_r9, u16 *, 2), M2C_FIELD(temp_r9, u16 *, 0), type, M2C_FIELD(temp_r9, s32 *, 0xC), M2C_FIELD(temp_r9, s32 *, 0x10), flag);
+        fn_80314D70(arg0, temp_r9->f8, temp_r9->f2, temp_r9->f0, type, temp_r9->fC, temp_r9->f10, flag);
     }
-    temp_r7 = M2C_FIELD(temp_r3, void **, 0);
-    fn_80314FD0(arg0, M2C_FIELD(temp_r7, s32 *, 0x14), M2C_FIELD(temp_r7, s32 *, 0x18), 0, (f32) M2C_FIELD(temp_r7, u8 *, 0x21), (f32) M2C_FIELD(temp_r7, u8 *, 0x22), M2C_FIELD(temp_r7, f32 *, 0x1C), M2C_FIELD(temp_r7, u8 *, 0x20), 0);
+    temp_r7 = temp_r3->f0;
+    fn_80314FD0(arg0, temp_r7->f14, temp_r7->f18, 0, (f32) temp_r7->f21, (f32) temp_r7->f22, temp_r7->f1C, temp_r7->f20, 0);
 }
 
 void fn_80019D98(f32 farg0, f32 farg1);
@@ -395,7 +409,7 @@ s32 fn_80019FB4(void) {
 s32 fn_80019FEC(void) {
     extern void *lbl_8056FD88;
     if ((void *) lbl_8056FD88 != NULL) {
-        return M2C_FIELD(lbl_8056FD88, s32 *, 4);
+        return ((S800195F0 *)lbl_8056FD88)->f4;
     }
     return 0;
 }
@@ -404,14 +418,12 @@ s32 fn_8001A008(void) {
     extern void *lbl_8056FD88;
 
     if (lbl_8056FD88 != NULL) {
-        return M2C_FIELD(lbl_8056FD88, s32 *, 0);
+        return ((s32)((S800195F0 *)lbl_8056FD88)->f0);
     }
     return -1;
 }
 
-#define U(o) M2C_FIELD(arg0,u32*,o)
 
-#undef U
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;

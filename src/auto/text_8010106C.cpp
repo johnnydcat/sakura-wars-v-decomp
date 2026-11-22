@@ -191,7 +191,7 @@ extern s32 lbl_8056FFBC;
 
 f32 fn_8039E128(f32);
 
-extern void *lbl_8056FF40;
+extern T_lbl_8056FF40 *lbl_8056FF40;
 
 s32 fn_80188764(void);
 
@@ -379,6 +379,10 @@ M2C_UNK fn_801013D0(Obj803FA28C *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
+typedef struct T_fn_80101478_f2C {
+    u8 pad0[0x46C];
+    union { void* f46C; s32 f46C_s32; };
+} T_fn_80101478_f2C;
 void fn_80101478(Obj803FA28C *arg0) {
  u32 fn_801B2D10(void*,s32); M2C_UNK fn_801B27DC(void*,s32); M2C_UNK fn_801B28A4(s32);
  s32 fn_8036B1F4(s32,s32,s32,s32); M2C_UNK fn_8039E97C(s32,s32,s32); void fn_8039E9C0(void*,void*,s32);
@@ -401,7 +405,7 @@ void fn_80101478(Obj803FA28C *arg0) {
  }else item=0;
  }
  value=((T_fn_80101478_item *)item)->f4;
- owner=M2C_FIELD(arg0->f2C,void**,0x46c);
+ owner=((T_fn_80101478_f2C *)arg0->f2C)->f46C;
  if(!value)return;
  if(!(((S801B27DC *)owner)->f1C8<2.0f))return;
  fn_801B27DC(owner,value);
@@ -412,7 +416,7 @@ void fn_80101478(Obj803FA28C *arg0) {
  arg0->f3C++;
  if(arg0->f3C<=99) {
  if(!lbl_8056FF40 || !fn_80188764())pressed=0;
- else pressed=(((T_lbl_8056FF40 *)lbl_8056FF40)->f80&0x200020)!=0;
+ else pressed=(lbl_8056FF40->f80&0x200020)!=0;
  if(!pressed)break;
  }
  if(arg0->f38==0) {
@@ -420,7 +424,7 @@ void fn_80101478(Obj803FA28C *arg0) {
  }else {
  owner=arg0->f2C;n=-0x4000;((S801B27DC *)owner)->f4CC-=0x4000;
  }
- h=fn_8036B1F4(M2C_FIELD(M2C_FIELD(arg0->f2C,void**,0x46c),s32*,0x1a8),7,0,0);
+ h=fn_8036B1F4(((s32)((S801B27DC *)((T_fn_80101478_f2C *)arg0->f2C)->f46C)->f1A8),7,0,0);
  fn_8039E97C(h,h,n);
  obj=(void*)fn_8019F2E8(lbl_8056FFBC+0x64,0x3ef,0);
  if(obj){mat=((T_fn_80101478_obj *)obj)->f184;if(mat)fn_8039E9C0(mat,mat,-n);}
@@ -431,7 +435,7 @@ void fn_80101478(Obj803FA28C *arg0) {
  last=(void*)fn_8019F2E8(lbl_8056FFBC+0x64,0x3f5,0);
  if(last){mat=((T_fn_80101478_last *)last)->f184;if(mat)fn_8039E9C0(mat,mat,-n);}
  if(last){((T_fn_80101478_last *)last)->fA4|=0x02000000;((T_fn_80101478_last *)last)->fB0|=0x40;}
- fn_801B28A4(M2C_FIELD(arg0->f2C,s32*,0x46c));
+ fn_801B28A4(((T_fn_80101478_f2C *)arg0->f2C)->f46C_s32);
  arg0->f34=2;
  break;
  case 2: arg0->f4|=0x08000000;break;

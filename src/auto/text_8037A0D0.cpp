@@ -10,6 +10,34 @@ extern "C" {
     u8 p0[0x4]; \
     u32 f4;
 typedef struct S8037A0D0_obj { S8037A0D0_obj_MEMBERS } S8037A0D0_obj;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_8037A2E0_arg0 T_fn_8037A2E0_arg0;
+typedef struct T_fn_8037A468_temp_r3 T_fn_8037A468_temp_r3;
+#define T_fn_8037A2E0_arg0_MEMBERS \
+    void *f0; \
+    s32 f4; \
+    u8 p8[0x4]; \
+    u8 *fC;
+struct T_fn_8037A2E0_arg0 { T_fn_8037A2E0_arg0_MEMBERS };
+#define T_fn_8037A468_temp_r3_MEMBERS \
+    u8 p0[0x28]; \
+    u32 f28;
+struct T_fn_8037A468_temp_r3 { T_fn_8037A468_temp_r3_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_8037A2E0_arg0_2 T_fn_8037A2E0_arg0_2;
+#define T_fn_8037A2E0_arg0_2_MEMBERS \
+    void *f0;
+struct T_fn_8037A2E0_arg0_2 { T_fn_8037A2E0_arg0_2_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_8037A2E0_arg0_3 T_fn_8037A2E0_arg0_3;
+#define T_fn_8037A2E0_arg0_3_MEMBERS \
+    void *f0;
+struct T_fn_8037A2E0_arg0_3 { T_fn_8037A2E0_arg0_3_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_8037A2E0_arg0_4 T_fn_8037A2E0_arg0_4;
+#define T_fn_8037A2E0_arg0_4_MEMBERS \
+    void *f0;
+struct T_fn_8037A2E0_arg0_4 { T_fn_8037A2E0_arg0_4_MEMBERS };
 
 M2C_UNK fn_80379EB8(void *, ...);
 
@@ -68,7 +96,7 @@ void *fn_8037A0D0(Obj80439418 *arg0,char *arg1,s32 arg2,s32 arg3){
  u8 key[17];char name[17];
  s32 ctx,type; char *src,*dst;char ch;s32 n;S8037A0D0_obj *obj;
  arg0->fC=((u8 *)lbl_80439418);
- M2C_FIELD(arg0,s32*,0)=0;arg0->f4=0;arg0->f8=0;
+ arg0->f0=0;arg0->f4=0;arg0->f8=0;
  ctx=fn_8037BF84();
  if(!ctx){fn_80379EB8((u8  *)lbl_803DA0D8);arg0->f8=1;return arg0;}
  src=arg1;dst=name;n=0;
@@ -88,16 +116,16 @@ void *fn_8037A0D0(Obj80439418 *arg0,char *arg1,s32 arg2,s32 arg3){
  return arg0;
 }
 
-void *fn_8037A2E0(void *arg0, s32 arg1) {
+void *fn_8037A2E0(Obj80439418 *arg0, s32 arg1) {
     extern void *lbl_80439418[4];
     Obj803DFE00V *child;
     u32 kind;
 
     if (arg0 != NULL) {
-        child = M2C_FIELD(arg0, Obj803DFE00V **, 0);
-        M2C_FIELD(arg0, u8 **, 0xC) = ((u8 *)lbl_80439418);
+        child = ((Obj803DFE00V *)arg0->f0);
+        ((T_fn_8037A2E0_arg0 *)arg0)->fC = ((u8 *)lbl_80439418);
         if (child != NULL) {
-            kind = M2C_FIELD(arg0, s32 *, 4) - 1;
+            kind = ((T_fn_8037A2E0_arg0 *)arg0)->f4 - 1;
             if (kind > 1) {
                 delete child;
             } else {
@@ -179,7 +207,7 @@ s32 fn_8037A468(void **arg0) {
 
     temp_r3 = *arg0;
     if (temp_r3 != NULL) {
-        temp_r4 = M2C_FIELD(temp_r3, u32 *, 0x28);
+        temp_r4 = ((T_fn_8037A468_temp_r3 *)temp_r3)->f28;
         return temp_r4 & ((temp_r4 >> 0x1FU) - 1);
     }
     return 0;

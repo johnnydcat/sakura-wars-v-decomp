@@ -2,6 +2,12 @@
 #include "common.h"
 #include "cls/Obj803EAB08.h"
 /* structs of this unit (struct conversion, hgen) */
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_StrRef_release_obj T_StrRef_release_obj;
+#define T_StrRef_release_obj_MEMBERS \
+    u8 p0[0x8]; \
+    s32 f8;
+struct T_StrRef_release_obj { T_StrRef_release_obj_MEMBERS };
 
 s32 strlen(u8 *);
 s32 fn_803ACD98(void *, const char *, s32, M2C_UNK);
@@ -31,12 +37,12 @@ static inline void StrRef_init(void **self, const char *s) {
 
 static inline void StrRef_release(void **self) {
     s32 count;
-    void *obj;
+    T_StrRef_release_obj *obj;
 
     obj = *self;
     if (obj != NULL) {
-        count = M2C_FIELD(obj, s32 *, 8) - 1;
-        M2C_FIELD(obj, s32 *, 8) = count;
+        count = obj->f8 - 1;
+        obj->f8 = count;
         if (count == 0) {
             fn_8037D0E8(obj, 0);
         }

@@ -11,14 +11,39 @@ typedef struct S_GetParam_800F14E4_800F13D0_f21C { S_GetParam_800F14E4_800F13D0_
 /* S_GetParam_800F14E4_800F13D0: first parameter of GetParam_800F14E4 */
 #define S_GetParam_800F14E4_800F13D0_MEMBERS \
     u8 p0[0x21C]; \
-    struct S_GetParam_800F14E4_800F13D0_f21C *f21C;
+    S_GetParam_800F14E4_800F13D0_f21C *f21C;
 typedef struct S_GetParam_800F14E4_800F13D0 { S_GetParam_800F14E4_800F13D0_MEMBERS } S_GetParam_800F14E4_800F13D0;
-/* Obj803F80A0: vtable lbl_803F80A0 (auto/text_800F13D0.c) */
-#define Obj803F80A0_MEMBERS
-typedef struct Obj803F80A0 { u8 unused; } Obj803F80A0;
-/* Obj803F80FC: vtable lbl_803F80FC (auto/text_800F13D0.c) */
-#define Obj803F80FC_MEMBERS
-typedef struct Obj803F80FC { u8 unused; } Obj803F80FC;
+#include "cls/S801A67E0.h"
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
+typedef struct S_GetParam_800F14E4_800F13D0_f21C_f18 S_GetParam_800F14E4_800F13D0_f21C_f18;
+typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
+typedef struct T_GetParam_800F14E4_entry T_GetParam_800F14E4_entry;
+typedef struct T_fn_800F14E4_owner T_fn_800F14E4_owner;
+#define T_lbl_8056FF88_MEMBERS \
+    u8 p0[0x88]; \
+    void *f88;
+struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
+#define S_GetParam_800F14E4_800F13D0_f21C_f18_MEMBERS \
+    u8 p0[0x8]; \
+    u32 f8;
+struct S_GetParam_800F14E4_800F13D0_f21C_f18 { S_GetParam_800F14E4_800F13D0_f21C_f18_MEMBERS };
+#define T_lbl_8056FFBC_MEMBERS \
+    u8 p0[0xBB0]; \
+    u32 fBB0;
+struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
+#define T_GetParam_800F14E4_entry_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4; \
+    u8 p8[0x1]; \
+    u8 f9;
+struct T_GetParam_800F14E4_entry { T_GetParam_800F14E4_entry_MEMBERS };
+#define T_fn_800F14E4_owner_MEMBERS \
+    u8 p0[0x94]; \
+    s32 f94; \
+    u8 p98[0x3D4]; \
+    u8 *f46C;
+struct T_fn_800F14E4_owner { T_fn_800F14E4_owner_MEMBERS };
 extern const f32 lbl_803BC2B8[];
 
 extern void *lbl_803F80A0[];
@@ -158,7 +183,7 @@ void *fn_800F1494(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 static inline void *GetCamera_800F14E4(void) {
     extern M2C_UNK lbl_8056FF88;
     if ((void *) lbl_8056FF88 != NULL) {
-        return M2C_FIELD((void *) lbl_8056FF88, void **, 0x88);
+        return ((T_lbl_8056FF88 *)((void *) lbl_8056FF88))->f88;
     }
     return NULL;
 }
@@ -173,15 +198,19 @@ static inline s32 GetParam_800F14E4(u8 *owner, s32 key) {
     }
     index = fn_801B2D10(owner, key);
     table = ((S_GetParam_800F14E4_800F13D0 *)owner)->f21C;
-    if (index >= M2C_FIELD(table->f18, u32 *, 8)) entry = NULL;
+    if (index >= ((S_GetParam_800F14E4_800F13D0_f21C_f18 *)table->f18)->f8) entry = NULL;
     else entry = (u8 *) table->f1C + index * 12;
     if (entry) {
-        if (M2C_FIELD(entry, u8 *, 9) == 0) return 0;
-        return M2C_FIELD(entry, s32 *, 4);
+        if (((T_GetParam_800F14E4_entry *)entry)->f9 == 0) return 0;
+        return ((T_GetParam_800F14E4_entry *)entry)->f4;
     }
     return 0;
 }
 
+typedef struct T_fn_800F14E4_owner_2 {
+    u8 pad0[0x90];
+    s32 f90;
+} T_fn_800F14E4_owner_2;
 void fn_800F14E4(void *arg0) {
     typedef struct { s32 v[4]; } Vec4;
     typedef struct { u8 pad[0x4C]; u8 *owner; u8 pad2[0x10]; u32 mode; } Self;
@@ -222,7 +251,7 @@ void fn_800F14E4(void *arg0) {
     f32 base, distance, offset, angle, height, scale;
 
     self = arg0;
-    count = M2C_FIELD(lbl_8056FFBC, u32 *, 0xBB0);
+    count = ((T_lbl_8056FFBC *)lbl_8056FFBC)->fBB0;
     list = (void **) (lbl_8056FFBC + 0xBB4);
     obj = GetCamera_800F14E4();
     if (obj == NULL) {
@@ -230,13 +259,13 @@ void fn_800F14E4(void *arg0) {
     }
     fn_801AF97C(obj, 0);
     owner=self->owner;
-    if ((M2C_FIELD(owner, s32 *, 0x94) == 0x68 && self->mode <= 1) || (M2C_FIELD(owner, s32 *, 0x94) == 0x70 && self->mode <= 3)) {
+    if ((((T_fn_800F14E4_owner *)owner)->f94 == 0x68 && self->mode <= 1) || (((T_fn_800F14E4_owner *)owner)->f94 == 0x70 && self->mode <= 3)) {
         if (self->mode == 0 || self->mode == 2) {
-u8 *src=M2C_FIELD(owner,u8**,0x46C); if(src) {fn_801C8D28(src);matrix=src+0x150;} else {fn_801C8D28(owner);matrix=owner+0x150;}
+u8 *src=((T_fn_800F14E4_owner *)owner)->f46C; if(src) {fn_801C8D28(src);matrix=src+0x150;} else {fn_801C8D28(owner);matrix=owner+0x150;}
             fn_8039E9C0(mtx, matrix, -0x4000);
             fn_8039E414(mtx, mtx);
         } else {
-u8 *src=M2C_FIELD(owner,u8**,0x46C); if(src) {fn_801C8D28(src);matrix=src+0x150;} else {fn_801C8D28(owner);matrix=owner+0x150;}
+u8 *src=((T_fn_800F14E4_owner *)owner)->f46C; if(src) {fn_801C8D28(src);matrix=src+0x150;} else {fn_801C8D28(owner);matrix=owner+0x150;}
             fn_8039E414(mtx, matrix);
         }
         base = lbl_803BC2B8[self->mode];
@@ -278,12 +307,12 @@ u8 *src=M2C_FIELD(owner,u8**,0x46C); if(src) {fn_801C8D28(src);matrix=src+0x150;
                 break;
             }
             angle = base + offset;
-            fn_801AF724(obj, M2C_FIELD(self->owner, s32 *, 0x90), M2C_FIELD(actor, s32 *, 0x90), 0, 1,
+            fn_801AF724(obj, ((T_fn_800F14E4_owner_2 *)self->owner)->f90, ((S801A67E0 *)actor)->f90, 0, 1,
                 angle, distance, lbl_805723E0);
             eff = fn_801B3700(self->owner, value, self->mode + 0x2774, 0);
             if (eff != NULL) {
                 eff->fFC = angle;
-                fn_801B3040(eff, M2C_FIELD(actor, s32 *, 0x90), -1);
+                fn_801B3040(eff, ((S801A67E0 *)actor)->f90, -1);
             }
         }
     } else {
@@ -291,8 +320,8 @@ u8 *src=M2C_FIELD(owner,u8**,0x46C); if(src) {fn_801C8D28(src);matrix=src+0x150;
         for (i = 0; i < count; list++, i++) {
             actor = *list;
             offset = fn_801AFD10(obj, self->owner, actor, 0, self->mode, 1);
-            angle = M2C_FIELD(actor, f32 *, 0x264);
-            fn_801AF724(obj, M2C_FIELD(self->owner, s32 *, 0x90), M2C_FIELD(actor, s32 *, 0x90), 0, 1,
+            angle = ((S801A67E0 *)actor)->f264;
+            fn_801AF724(obj, ((T_fn_800F14E4_owner_2 *)self->owner)->f90, ((S801A67E0 *)actor)->f90, 0, 1,
                 height + lbl_805723E4 * (fn_80377728(self->owner + 0xBC, actor + 0xBC) - angle),
                 offset, lbl_805723E0);
         }

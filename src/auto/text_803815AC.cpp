@@ -91,6 +91,10 @@ void *fn_803815FC(Obj804396D0 *arg0, s32 arg1) {
 
 s32 fn_80381668(Obj804396D0 *arg0, void *unused1);
 
+typedef struct T_fn_80381668_arg0 {
+    u8 pad0[0x16];
+    s16 f16;
+} T_fn_80381668_arg0;
 s32 fn_80381668(Obj804396D0 *arg0, void *unused1) {
     s32 DVDClose(void *);
     M2C_UNK fn_80379EB8(void *, ...);
@@ -102,12 +106,16 @@ s32 fn_80381668(Obj804396D0 *arg0, void *unused1) {
             return 0;
         }
         arg0->fB8 = 0;
-        M2C_FIELD(arg0, s16 *, 0x16) = 0;
+        ((T_fn_80381668_arg0 *)arg0)->f16 = 0;
         return 1;
     }
     return 0;
 }
 
+typedef struct T_fn_803816E8_arg0 {
+    u8 pad0[0x16];
+    s16 f16;
+} T_fn_803816E8_arg0;
 s32 fn_803816E8(Obj804396D0 *arg0) {
     s32 fn_8037AA3C(void *, s32);
     M2C_UNK fn_80379D08(void *, ...);
@@ -128,7 +136,7 @@ s32 fn_803816E8(Obj804396D0 *arg0) {
             fn_80379D08((u8 *)lbl_803DA8A8 + 0x22, arg0->f20);
             return fn_8037AA3C(arg0, 0xA);
         }
-        M2C_FIELD(arg0, s16 *, 0x16) = 1;
+        ((T_fn_803816E8_arg0 *)arg0)->f16 = 1;
         return 1;
     }
 }

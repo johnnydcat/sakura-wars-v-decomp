@@ -40,6 +40,7 @@ struct T_fn_80069D28_arg1 { T_fn_80069D28_arg1_MEMBERS };
     u8 p0[0x24]; \
     s32 f24;
 struct T_fn_8006A040_arg2 { T_fn_8006A040_arg2_MEMBERS };
+#include "cls/Obj80439668.h"
 extern void *lbl_803E7560[4];
 extern const f32 lbl_805717E4[1];
 extern const f32 lbl_805717E8[1];
@@ -204,6 +205,10 @@ void fn_8006A028(Obj803E7560 *arg0, s32 arg1) {
 
 M2C_UNK fn_8006A040(void *arg0, s32 arg1, s32 arg2);
 
+typedef struct T_fn_8006A040_arg1 {
+    u8 pad0[0x54];
+    u32 f54;
+} T_fn_8006A040_arg1;
 M2C_UNK fn_8006A040(void *arg0, s32 arg1, s32 arg2) {
     s32 fn_8035EB38(s32);
     u8 fn_8037F970(void *);
@@ -224,7 +229,7 @@ M2C_UNK fn_8006A040(void *arg0, s32 arg1, s32 arg2) {
     fn_8039E750(v18, fn_8035EB38(obj), (u8 *)arg0 + 0x14);
     switch (fn_8037F970((void *)arg1)) {
     case 1:
-        if (M2C_FIELD(arg1, u32 *, 0x54) & 0x20) {
+        if (((T_fn_8006A040_arg1 *)arg1)->f54 & 0x20) {
             t = ((f32 (*)(s32, s32))fn_8037F7C4)(arg1, 0);
             v[0] = ((f32 (*)(s32, s32))fn_8037F7C4)(arg1, 1);
             v[1] = t;

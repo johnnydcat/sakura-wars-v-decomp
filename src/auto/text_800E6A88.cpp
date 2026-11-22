@@ -10,6 +10,12 @@ extern "C" {
     u8 p0[0x4]; \
     u32 f4;
 typedef struct T800E6F10_obj121 { T800E6F10_obj121_MEMBERS } T800E6F10_obj121;
+/* pointee structs (pointer analysis, s58) */
+typedef struct Obj803EBFB0_e Obj803EBFB0_e;
+#define Obj803EBFB0_e_MEMBERS \
+    u8 p0[0x8]; \
+    s32 f8;
+struct Obj803EBFB0_e { Obj803EBFB0_e_MEMBERS };
 extern const u32 lbl_803BB6E8[];
 extern const u32 lbl_803BB828[];
 extern const u32 lbl_803BB948[];
@@ -161,8 +167,8 @@ s32 fn_800E6C50(void *arg0, const s8 *arg1) {
     if (&v[1] != NULL) {
         obj = (void *)v[1];
         if (obj != NULL) {
-            count = M2C_FIELD(obj, s32 *, 8) - 1;
-            M2C_FIELD(obj, s32 *, 8) = count;
+            count = ((Obj803EBFB0_e *)obj)->f8 - 1;
+            ((Obj803EBFB0_e *)obj)->f8 = count;
             if (count == 0) fn_8037D0E8(obj, 0);
         }
     }
@@ -177,6 +183,12 @@ f32 fn_800E6D20(void *arg0, s32 arg1) {
     return 16.0f;
 }
 
+typedef struct T_fn_800E6D3C_p {
+    u8 pad0[0x98];
+    s32 f98;
+    s32 f9C;
+    s32 fA0;
+} T_fn_800E6D3C_p;
 void fn_800E6D3C(Obj803F7508 *arg0) {
 void *fn_8001787C(s32);
 void fn_8009429C(void *,s32 *);
@@ -199,10 +211,10 @@ arg0->f94=0;
 p=(u8*)arg0; i=0; offset=0;
 while((t=lbl_803BB958[arg0->f318]),i<t[1]) {
 entry=(const s8*)t[0]+offset;
-if(*(const s16*)entry<0) {M2C_FIELD(p,s32 *,0xA0)=3;M2C_FIELD(p,s32 *,0x98)=-1;M2C_FIELD(p,s32 *,0x9C)=-1;}
+if(*(const s16*)entry<0) {((T_fn_800E6D3C_p *)p)->fA0=3;((T_fn_800E6D3C_p *)p)->f98=-1;((T_fn_800E6D3C_p *)p)->f9C=-1;}
 else {
-if(fn_800E6C50(arg0,entry)) {M2C_FIELD(p,s32 *,0xA0)=0;M2C_FIELD(p,s32 *,0x98)=arg0->f94;M2C_FIELD(p,s32 *,0x9C)=arg0->f94;}
-else {M2C_FIELD(p,s32 *,0xA0)=2;M2C_FIELD(p,s32 *,0x98)=-1;M2C_FIELD(p,s32 *,0x9C)=-1;}
+if(fn_800E6C50(arg0,entry)) {((T_fn_800E6D3C_p *)p)->fA0=0;((T_fn_800E6D3C_p *)p)->f98=arg0->f94;((T_fn_800E6D3C_p *)p)->f9C=arg0->f94;}
+else {((T_fn_800E6D3C_p *)p)->fA0=2;((T_fn_800E6D3C_p *)p)->f98=-1;((T_fn_800E6D3C_p *)p)->f9C=-1;}
 arg0->f94++;
 }
 offset+=8;p+=16;i++;
@@ -223,6 +235,15 @@ case 1: b=0;fn_8009429C(arg0,&b);break;
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
+typedef struct T_fn_800E6F10_x100F {
+    u8 pad0[0x4];
+    u32 f4;
+} T_fn_800E6F10_x100F;
+
+typedef struct T_fn_800E6F10_x120 {
+    u8 pad0[0x4];
+    u32 f4;
+} T_fn_800E6F10_x120;
 void fn_800E6F10(Obj803F7508 *arg0) {
     s32 fn_80095D1C(s32);
     s32 fn_80010730(void);
@@ -267,15 +288,15 @@ void fn_800E6F10(Obj803F7508 *arg0) {
         arg0->f58++;
         break;
     case 11:
-        arg0->f32C = M2C_FIELD(arg0->f31C, s32 *, 0x80);
+        arg0->f32C = ((Obj803F72C0 *)arg0->f31C)->f80;
         if (arg0->f32C < 0) goto finish;
         fn_80094348((void *)obj120, 0x1201001);
         snd = ((const Ent *)lbl_803BB958[arg0->f318][0])[arg0->f32C].snd;
         if (snd >= 0) fn_800106B8(snd);
         arg0->f58++;
     case 12:
-        if (M2C_FIELD(fn_80095D1C(0x100F), u32 *, 4) & 0x80000000) break;
-        if (M2C_FIELD(fn_80095D1C(0x120), u32 *, 4) & 0x80000000) break;
+        if (((T_fn_800E6F10_x100F *)fn_80095D1C(0x100F))->f4 & 0x80000000) break;
+        if (((T_fn_800E6F10_x120 *)fn_80095D1C(0x120))->f4 & 0x80000000) break;
         if (fn_80011C24() == 0) break;
         off = arg0->f32C * sizeof(Ent);
         rows = (const u8 *)lbl_803BB958[arg0->f318][0];
@@ -307,7 +328,7 @@ void fn_800E6F10(Obj803F7508 *arg0) {
         break;
     case 21:
         if (!(((T800E6F10_obj121 *)obj121)->f4 & 0x2000)) break;
-        M2C_FIELD(arg0->f31C, u32 *, 0x18) |= 0x0EF08000;
+        ((Obj803F72C0 *)arg0->f31C)->f18 |= 0x0EF08000;
         fn_80202258();
         arg0->f58++;
     case 22:
@@ -325,7 +346,7 @@ void fn_800E6F10(Obj803F7508 *arg0) {
     close:
         arg0->f58 = 25;
         if (((T800E6F10_obj121 *)obj121)->f4 & 0x80000000) break;
-        M2C_FIELD(arg0->f31C, u32 *, 0x18) &= 0xF10F7FFF;
+        ((Obj803F72C0 *)arg0->f31C)->f18 &= 0xF10F7FFF;
         fn_8020226C();
         if (arg0->f324 >= 0) {
             spC = arg0->f324;

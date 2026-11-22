@@ -6,7 +6,7 @@
     u32 f0; \
     void *f4; \
     u8 p8[0x1C]; \
-    void *f24; \
+    struct Obj803E5820_f24 *f24; \
     struct S80030C40_obj *f28; \
     struct S80030B84_obj *f2C; \
     f32 f30; \
@@ -38,6 +38,12 @@ typedef struct S80030B84_obj { S80030B84_obj_MEMBERS } S80030B84_obj;
     u16 f56; \
     u16 f58;
 typedef struct S80030C40_obj { S80030C40_obj_MEMBERS } S80030C40_obj;
+/* pointee structs (pointer analysis, s58) */
+typedef struct Obj803E5820_f24 Obj803E5820_f24;
+#define Obj803E5820_f24_MEMBERS \
+    u8 p0[0x30]; \
+    f32 f30;
+struct Obj803E5820_f24 { Obj803E5820_f24_MEMBERS };
 extern void *lbl_803E5820[16];
 
 s32 fn_8038155C();
@@ -196,7 +202,7 @@ void fn_80030B84(Obj803E5820 *arg0) {
 s32 fn_80030C40(void *arg0) {
 f32 fn_8003101C(Obj803E5820 *, s32, f32, f32);
 
-S80030C40_obj *obj; void *other;
+S80030C40_obj *obj; Obj803E5820_f24 *other;
 u16 base;
 s32 off,type,result;
 u32 raw;
@@ -215,7 +221,7 @@ case 1:
 other=((Obj803E5820 *)arg0)->f24;
 obj=((Obj803E5820 *)arg0)->f28;
 base=obj->f56;
-result=fn_8038155C(obj,other,M2C_FIELD(other,f32*,0x30));
+result=fn_8038155C(obj,other,other->f30);
 off=result+base;
 break;
 }

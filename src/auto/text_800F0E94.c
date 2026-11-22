@@ -4,13 +4,32 @@
 /* Obj803F7F60: vtable lbl_803F7F60 (auto/text_800F0E94.c) */
 #define Obj803F7F60_MEMBERS \
     u8 p0[0x4C]; \
-    void *f4C; \
+    struct S801A67E0 *f4C; \
     u8 p50[0x10]; \
     s32 f60;
 typedef struct Obj803F7F60 { Obj803F7F60_MEMBERS } Obj803F7F60;
-/* Obj803F7FBC: vtable lbl_803F7FBC (auto/text_800F0E94.c) */
-#define Obj803F7FBC_MEMBERS
-typedef struct Obj803F7FBC { u8 unused; } Obj803F7FBC;
+#include "cls/S801A67E0.h"
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
+typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
+typedef struct T_lbl_8056FFBC_fBB4 T_lbl_8056FFBC_fBB4;
+#define T_lbl_8056FFBC_MEMBERS \
+    u8 p0[0xBB0]; \
+    u32 fBB0; \
+    struct T_lbl_8056FFBC_fBB4 *fBB4;
+struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
+#define T_lbl_8056FF88_MEMBERS \
+    u8 p0[0x88]; \
+    void *f88;
+struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
+#define T_lbl_8056FFBC_fBB4_MEMBERS \
+    u8 p0[0xEC]; \
+    s32 fEC; \
+    s32 fF0; \
+    s32 fF4; \
+    u8 pF8[0x374]; \
+    void *f46C;
+struct T_lbl_8056FFBC_fBB4 { T_lbl_8056FFBC_fBB4_MEMBERS };
 extern const f32 lbl_803BC2A0[];
 
 extern void *lbl_803F7F60[];
@@ -134,10 +153,10 @@ M2C_UNK fn_800F0F58(s32 arg0,s32 arg1) {
  extern s32 lbl_8056FFBC;
  
  f32 matrix[12]; s32 v[4];
- void *owner; void *temp; s32 base;
+ T_lbl_8056FFBC_fBB4 *owner; void *temp; s32 base;
  if(arg1==0x10) {
- owner=M2C_FIELD(lbl_8056FFBC,void **,0xBB4);
- temp=M2C_FIELD(owner,void **,0x46C);
+ owner=((T_lbl_8056FFBC *)lbl_8056FFBC)->fBB4;
+ temp=owner->f46C;
  if(temp) owner=temp;
  fn_8039E28C(matrix);
  v[2]=0;v[0]=0;v[1]=0;v[3]=0;*(f32 *)&v[2]=137.0f;
@@ -146,7 +165,7 @@ M2C_UNK fn_800F0F58(s32 arg0,s32 arg1) {
  base=lbl_8056FFBC;
  fn_8039E28C((void *)(base+0xB80));
  fn_8039E338((void *)(base+0xB80),(void *)(base+0xB80),(u8 *)owner+0xBC);
- fn_8039EA48((void *)(base+0xB80),(void *)(base+0xB80),M2C_FIELD(owner,s32 *,0xEC),M2C_FIELD(owner,s32 *,0xF0),M2C_FIELD(owner,s32 *,0xF4));
+ fn_8039EA48((void *)(base+0xB80),(void *)(base+0xB80),owner->fEC,owner->fF0,owner->fF4);
  fn_8039E414((void *)(base+0xB80),(void *)(base+0xB80));
  fn_8039E2A8((void *)(base+0xB80),matrix,(void *)(base+0xB80));
  fn_8019A3D0((u8 *)arg0+0x34,arg1);
@@ -179,14 +198,14 @@ void fn_800F10B8(Obj803F7F60 *arg0) {
     u32 count;
     void *obj;
     u32 i;
-    void *actor;
+    S801A67E0 *actor;
     s32 kind;
     f32 scale, height, distance, base;
 
-    count = M2C_FIELD(lbl_8056FFBC, u32 *, 0xBB0);
+    count = ((T_lbl_8056FFBC *)lbl_8056FFBC)->fBB0;
     list = (void **) (lbl_8056FFBC + 0xBB4);
     if ((void *) lbl_8056FF88 != NULL) {
-        obj = M2C_FIELD((void *) lbl_8056FF88, void **, 0x88);
+        obj = ((T_lbl_8056FF88 *)((void *) lbl_8056FF88))->f88;
     } else {
         obj = NULL;
     }
@@ -197,15 +216,15 @@ void fn_800F10B8(Obj803F7F60 *arg0) {
         for (i = 0; i < count; list++, i++) {
             actor = *list;
             distance = fn_801AFD10(obj, arg0->f4C, actor, 0, arg0->f60, 1);
-            kind = M2C_FIELD(arg0->f4C, s32 *, 0x94);
+            kind = ((S801A67E0 *)arg0->f4C)->f94;
             if ((kind == 0x67 && (u32) arg0->f60 <= 1) ||
                 (kind == 0x6F && (u32) arg0->f60 <= 3)) {
-                height = M2C_FIELD(actor, f32 *, 0x264);
-                fn_801AF724(obj, M2C_FIELD(arg0->f4C, s32 *, 0x90), M2C_FIELD(actor, s32 *, 0x90), 0, 1,
+                height = actor->f264;
+                fn_801AF724(obj, ((S801A67E0 *)arg0->f4C)->f90, actor->f90, 0, 1,
                     lbl_803BC2A0[arg0->f60] + scale * (fn_80377728((void *) (lbl_8056FFBC + 0x550), (u8 *) actor + 0xBC) - height),
                     distance, 0.0f);
             } else {
-                fn_801AF724(obj, M2C_FIELD(arg0->f4C, s32 *, 0x90), M2C_FIELD(actor, s32 *, 0x90), 0, 1,
+                fn_801AF724(obj, ((S801A67E0 *)arg0->f4C)->f90, actor->f90, 0, 1,
                     base + fn_8039E128(5.0f), distance, 0.0f);
             }
         }

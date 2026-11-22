@@ -1,5 +1,56 @@
 /* Functions from 0x80346B60 to 0x80347BD4, split off text_8033B550.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_80346CB0_arg4 T_fn_80346CB0_arg4;
+typedef struct T_fn_80347020_arg2 T_fn_80347020_arg2;
+typedef struct T_fn_80347230_arg4 T_fn_80347230_arg4;
+typedef struct T_fn_803473A0_arg4 T_fn_803473A0_arg4;
+typedef struct T_fn_80347700_arg3 T_fn_80347700_arg3;
+typedef struct T_fn_803479D0_arg1 T_fn_803479D0_arg1;
+typedef struct T_fn_80347AC0_arg3 T_fn_80347AC0_arg3;
+typedef struct T_fn_80347B50_arg3 T_fn_80347B50_arg3;
+#define T_fn_80346CB0_arg4_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4;
+struct T_fn_80346CB0_arg4 { T_fn_80346CB0_arg4_MEMBERS };
+#define T_fn_80347020_arg2_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4;
+struct T_fn_80347020_arg2 { T_fn_80347020_arg2_MEMBERS };
+#define T_fn_80347230_arg4_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4;
+struct T_fn_80347230_arg4 { T_fn_80347230_arg4_MEMBERS };
+#define T_fn_803473A0_arg4_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4;
+struct T_fn_803473A0_arg4 { T_fn_803473A0_arg4_MEMBERS };
+#define T_fn_80347700_arg3_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4;
+struct T_fn_80347700_arg3 { T_fn_80347700_arg3_MEMBERS };
+#define T_fn_803479D0_arg1_MEMBERS \
+    u8 p0[0x14]; \
+    u8 *f14; \
+    u8 p18[0x8]; \
+    s32 f20; \
+    u32 f24; \
+    u32 f28; \
+    u32 f2C;
+struct T_fn_803479D0_arg1 { T_fn_803479D0_arg1_MEMBERS };
+#define T_fn_80347AC0_arg3_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4; \
+    u8 p8[0xC]; \
+    void *f14;
+struct T_fn_80347AC0_arg3 { T_fn_80347AC0_arg3_MEMBERS };
+#define T_fn_80347B50_arg3_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4; \
+    u8 p8[0xC]; \
+    void *f14;
+struct T_fn_80347B50_arg3 { T_fn_80347B50_arg3_MEMBERS };
 
 extern M2C_UNK Control_804EF140[100];
 
@@ -74,7 +125,7 @@ s32 NANDPrivateCreate(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-s32 fn_80346CB0(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+s32 fn_80346CB0(void *arg0, s32 arg1, s32 arg2, s32 arg3, T_fn_80346CB0_arg4 *arg4) {
 s32 nandConvertErrorCode();
 s32 nandIsInitialized(void);
 s32 nandIsPrivatePath(const char*);
@@ -83,7 +134,7 @@ void fn_803477E0(s32,s32*,s32*,s32*);
 s32 fn_80310070(const char*,s32,s32,s32,s32,void*,void*);
 M2C_UNK fn_80348A00();
 if(!nandIsInitialized()) return -0x80;
-M2C_FIELD(arg4,s32*,4)=arg3;
+arg4->f4=arg3;
 {
 char path[64]="";
 s32 other,group,owner,rc;
@@ -99,7 +150,11 @@ return nandConvertErrorCode(rc);
 }
 }
 
-__declspec(noinline) s32 fn_80346DD0(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+typedef struct T_fn_80346DD0_arg4 {
+    u8 pad0[0x4];
+    s32 f4;
+} T_fn_80346DD0_arg4;
+__declspec(noinline) s32 fn_80346DD0(void *arg0, s32 arg1, s32 arg2, s32 arg3, T_fn_80346DD0_arg4 *arg4) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized(void);
     void nandGenerateAbsPath(char *, const char *);
@@ -110,7 +165,7 @@ __declspec(noinline) s32 fn_80346DD0(void *arg0, s32 arg1, s32 arg2, s32 arg3, v
     if (nandIsInitialized() == 0) {
         return -0x80;
     }
-    M2C_FIELD(arg4, s32 *, 4) = arg3;
+    arg4->f4 = arg3;
     {
         char path[64] = "";
         s32 other;
@@ -173,7 +228,7 @@ s32 NANDPrivateDelete(void *arg0) {
     }
 }
 
-s32 fn_80347020(const char *arg0, s32 arg1, void *arg2) {
+s32 fn_80347020(const char *arg0, s32 arg1, T_fn_80347020_arg2 *arg2) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized(void);
     s32 nandIsPrivatePath(const char *);
@@ -184,7 +239,7 @@ s32 fn_80347020(const char *arg0, s32 arg1, void *arg2) {
     if (nandIsInitialized() == 0) {
         return -0x80;
     }
-    M2C_FIELD(arg2, s32 *, 4) = arg1;
+    arg2->f4 = arg1;
     {
         char path[64] = "";
         s32 ret;
@@ -199,7 +254,11 @@ s32 fn_80347020(const char *arg0, s32 arg1, void *arg2) {
     }
 }
 
-__declspec(noinline) s32 fn_80347100(const char *arg0, s32 arg1, void *arg2) {
+typedef struct T_fn_80347100_arg2 {
+    u8 pad0[0x4];
+    s32 f4;
+} T_fn_80347100_arg2;
+__declspec(noinline) s32 fn_80347100(const char *arg0, s32 arg1, T_fn_80347100_arg2 *arg2) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized(void);
     void nandGenerateAbsPath(char *, const char *);
@@ -209,7 +268,7 @@ __declspec(noinline) s32 fn_80347100(const char *arg0, s32 arg1, void *arg2) {
     if (nandIsInitialized() == 0) {
         return -0x80;
     }
-    M2C_FIELD(arg2, s32 *, 4) = arg1;
+    arg2->f4 = arg1;
     {
         char path[64] = "";
 
@@ -230,7 +289,7 @@ s32 fn_803471C0(s32 *arg0, s32 arg1, s32 arg2) {
     return -0x80;
 }
 
-s32 fn_80347230(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+s32 fn_80347230(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, T_fn_80347230_arg4 *arg4) {
     M2C_UNK fn_803103B0(s32, s32, s32, void *, void *);
     s32 nandConvertErrorCode();
     s32 nandIsInitialized(void);
@@ -239,7 +298,7 @@ s32 fn_80347230(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     if (nandIsInitialized() == 0) {
         return -0x80;
     }
-    M2C_FIELD(arg4, s32 *, 4) = arg3;
+    arg4->f4 = arg3;
     fn_803103B0(*arg0, arg1, arg2, (void *) fn_80348A00, arg4);
     return nandConvertErrorCode();
 }
@@ -255,7 +314,11 @@ s32 NANDWrite(s32 *arg0, s32 arg1, s32 arg2) {
     return -0x80;
 }
 
-__declspec(noinline) s32 fn_80347320(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+typedef struct T_fn_80347320_arg4 {
+    u8 pad0[0x4];
+    s32 f4;
+} T_fn_80347320_arg4;
+__declspec(noinline) s32 fn_80347320(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, T_fn_80347320_arg4 *arg4) {
     M2C_UNK fn_80310480(s32, s32, s32, void *, void *);
     s32 nandConvertErrorCode();
     s32 nandIsInitialized(void);
@@ -264,12 +327,12 @@ __declspec(noinline) s32 fn_80347320(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, vo
     if (nandIsInitialized() == 0) {
         return -0x80;
     }
-    M2C_FIELD(arg4, s32 *, 4) = arg3;
+    arg4->f4 = arg3;
     fn_80310480(*arg0, arg1, arg2, (void *) fn_80348A00, arg4);
     return nandConvertErrorCode();
 }
 
-s32 fn_803473A0(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+s32 fn_803473A0(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, T_fn_803473A0_arg4 *arg4) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized();
     s32 fn_80310300(s32, s32, s32, void *, void *);
@@ -280,7 +343,7 @@ s32 fn_803473A0(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     if (nandIsInitialized() == 0) {
         return -0x80;
     }
-    M2C_FIELD(arg4, s32 *, 4) = arg3;
+    arg4->f4 = arg3;
     var_r5 = -1;
     temp = *arg0;
     switch (arg2) {
@@ -297,7 +360,11 @@ s32 fn_803473A0(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     return nandConvertErrorCode(fn_80310300(temp, arg1, var_r5, (void *) fn_80348A00, arg4));
 }
 
-__declspec(noinline) s32 fn_80347450(void *arg0, s32 arg1, s32 arg2, void *arg3, void *arg4) {
+typedef struct T_fn_80347450_arg4 {
+    u8 pad0[0x4];
+    void * f4;
+} T_fn_80347450_arg4;
+__declspec(noinline) s32 fn_80347450(void *arg0, s32 arg1, s32 arg2, void *arg3, T_fn_80347450_arg4 *arg4) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized(void);
     void nandGenerateAbsPath(char *, const char *);
@@ -308,7 +375,7 @@ __declspec(noinline) s32 fn_80347450(void *arg0, s32 arg1, s32 arg2, void *arg3,
     if (nandIsInitialized() == 0) {
         return -0x80;
     }
-    M2C_FIELD(arg4, void **, 4) = arg3;
+    arg4->f4 = arg3;
     {
         char path[64] = "";
         s32 rc;
@@ -363,13 +430,13 @@ s32 fn_80347550(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4) {
     return fn_8030FC20(path, path2);
 }
 
-s32 fn_80347700(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
+s32 fn_80347700(s32 arg0, s32 arg1, s32 arg2, T_fn_80347700_arg3 *arg3) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized();
     if (nandIsInitialized() == 0) {
         return -0x80;
     }
-    M2C_FIELD(arg3, s32 *, 4) = arg2;
+    arg3->f4 = arg2;
     return nandConvertErrorCode(fn_80347550((void *) arg0, (void *) arg1, arg3, 1, 0));
 }
 
@@ -449,17 +516,21 @@ s32 fn_80347870(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
 }
 
+typedef struct T_fn_803479D0_arg1_2 {
+    u8 pad0[0x4];
+    void (*f4)(s32, void *);
+} T_fn_803479D0_arg1_2;
 void fn_803479D0(s32 arg0, void *arg1) {
     s32 nandConvertErrorCode();
     void fn_80347780(u8 *, u32, u32, u32);
     u8 *temp_r3;
 
     if (arg0 == 0) {
-        temp_r3 = M2C_FIELD(arg1, u8 **, 0x14);
-        temp_r3[6] = M2C_FIELD(arg1, s32 *, 0x20);
-        fn_80347780(temp_r3 + 7, M2C_FIELD(arg1, u32 *, 0x24), M2C_FIELD(arg1, u32 *, 0x28), M2C_FIELD(arg1, u32 *, 0x2C));
+        temp_r3 = ((T_fn_803479D0_arg1 *)arg1)->f14;
+        temp_r3[6] = ((T_fn_803479D0_arg1 *)arg1)->f20;
+        fn_80347780(temp_r3 + 7, ((T_fn_803479D0_arg1 *)arg1)->f24, ((T_fn_803479D0_arg1 *)arg1)->f28, ((T_fn_803479D0_arg1 *)arg1)->f2C);
     }
-    M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0), arg1);
+    ((T_fn_803479D0_arg1_2 *)arg1)->f4(nandConvertErrorCode(arg0), arg1);
 }
 
 s32 NANDPrivateGetStatus(void *arg0, void *arg1) {
@@ -473,7 +544,7 @@ s32 NANDPrivateGetStatus(void *arg0, void *arg1) {
     return -0x80;
 }
 
-s32 fn_80347AC0(void *arg0, void *arg1, s32 arg2, void *arg3) {
+s32 fn_80347AC0(void *arg0, void *arg1, s32 arg2, T_fn_80347AC0_arg3 *arg3) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized();
     s32 fn_80347870(void *, void *, s32, s32, s32);
@@ -481,12 +552,12 @@ s32 fn_80347AC0(void *arg0, void *arg1, s32 arg2, void *arg3) {
     if (nandIsInitialized() == 0) {
         return -0x80;
     }
-    M2C_FIELD(arg3, s32 *, 4) = arg2;
-    M2C_FIELD(arg3, void **, 0x14) = arg1;
+    arg3->f4 = arg2;
+    arg3->f14 = arg1;
     return nandConvertErrorCode(fn_80347870(arg0, arg1, (s32) arg3, 1, 0));
 }
 
-s32 fn_80347B50(void *arg0, void *arg1, s32 arg2, void *arg3) {
+s32 fn_80347B50(void *arg0, void *arg1, s32 arg2, T_fn_80347B50_arg3 *arg3) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized();
     s32 fn_80347870(void *, void *, s32, s32, s32);
@@ -494,8 +565,8 @@ s32 fn_80347B50(void *arg0, void *arg1, s32 arg2, void *arg3) {
     if (nandIsInitialized() == 0) {
         return -0x80;
     }
-    M2C_FIELD(arg3, s32 *, 4) = arg2;
-    M2C_FIELD(arg3, void **, 0x14) = arg1;
+    arg3->f4 = arg2;
+    arg3->f14 = arg1;
     return nandConvertErrorCode(fn_80347870(arg0, arg1, (s32) arg3, 1, 1));
 }
 

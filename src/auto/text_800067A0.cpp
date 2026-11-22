@@ -1,6 +1,57 @@
 /* Functions from 0x800067A0 to 0x80009D9C, a part of text_800067A0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803DFE00.h"
+/* structs of this unit (struct conversion, hgen) */
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_80007508_arg0 T_fn_80007508_arg0;
+typedef struct T_fn_80007584_arg0 T_fn_80007584_arg0;
+#define T_fn_80007508_arg0_MEMBERS \
+    u8 p0[0x4]; \
+    void *f4;
+struct T_fn_80007508_arg0 { T_fn_80007508_arg0_MEMBERS };
+#define T_fn_80007584_arg0_MEMBERS \
+    void *f0;
+struct T_fn_80007584_arg0 { T_fn_80007584_arg0_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_80007508_arg0_2 T_fn_80007508_arg0_2;
+typedef struct T_fn_80007584_arg0_2 T_fn_80007584_arg0_2;
+#define T_fn_80007508_arg0_2_MEMBERS \
+    u8 p0[0x4]; \
+    void *f4;
+struct T_fn_80007508_arg0_2 { T_fn_80007508_arg0_2_MEMBERS };
+#define T_fn_80007584_arg0_2_MEMBERS \
+    void *f0;
+struct T_fn_80007584_arg0_2 { T_fn_80007584_arg0_2_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_80007508_arg0_3 T_fn_80007508_arg0_3;
+typedef struct T_fn_80007584_arg0_3 T_fn_80007584_arg0_3;
+#define T_fn_80007508_arg0_3_MEMBERS \
+    u8 p0[0x4]; \
+    void *f4;
+struct T_fn_80007508_arg0_3 { T_fn_80007508_arg0_3_MEMBERS };
+#define T_fn_80007584_arg0_3_MEMBERS \
+    void *f0;
+struct T_fn_80007584_arg0_3 { T_fn_80007584_arg0_3_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_80007508_arg0_4 T_fn_80007508_arg0_4;
+typedef struct T_fn_80007584_arg0_4 T_fn_80007584_arg0_4;
+#define T_fn_80007508_arg0_4_MEMBERS \
+    u8 p0[0x4]; \
+    void *f4;
+struct T_fn_80007508_arg0_4 { T_fn_80007508_arg0_4_MEMBERS };
+#define T_fn_80007584_arg0_4_MEMBERS \
+    void *f0;
+struct T_fn_80007584_arg0_4 { T_fn_80007584_arg0_4_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_80007508_arg0_5 T_fn_80007508_arg0_5;
+typedef struct T_fn_80007584_arg0_5 T_fn_80007584_arg0_5;
+#define T_fn_80007508_arg0_5_MEMBERS \
+    u8 p0[0x4]; \
+    void *f4;
+struct T_fn_80007508_arg0_5 { T_fn_80007508_arg0_5_MEMBERS };
+#define T_fn_80007584_arg0_5_MEMBERS \
+    void *f0;
+struct T_fn_80007584_arg0_5 { T_fn_80007584_arg0_5_MEMBERS };
 
 /* the task class of vtable lbl_803DC9E0 (constructed in fn_800067E4); fields named by offset */
 typedef struct Obj803DC9E0 {
@@ -297,14 +348,18 @@ void fn_800074F8(Obj803DFE00 *arg0) {
     arg0->f18 = arg0->f18 | 0x80000000;
 }
 
-void *fn_80007508(void *arg0, s32 arg1) {
+typedef struct T_fn_80007508_arg0_6 {
+    u8 pad0[0x4];
+    RefObj * f4;
+} T_fn_80007508_arg0_6;
+void *fn_80007508(T_fn_80007508_arg0_6 *arg0, s32 arg1) {
     M2C_UNK fn_8037D0E8(void *, s32);
     M2C_UNK fn_8000D810(void *);
     RefObj *obj;
 
     if (arg0 != NULL) {
         if ((void *) ((char *) (unsigned)arg0 + 4) != NULL) {
-            obj = M2C_FIELD(arg0, RefObj **, 4);
+            obj = arg0->f4;
             if (obj != NULL) {
                 if (--obj->refs == 0) {
                     fn_8037D0E8(obj, 0);
@@ -318,13 +373,16 @@ void *fn_80007508(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void *fn_80007584(void *arg0, s32 arg1) {
+typedef struct T_fn_80007584_arg0_6 {
+    RefObj * f0;
+} T_fn_80007584_arg0_6;
+void *fn_80007584(T_fn_80007584_arg0_6 *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     M2C_UNK fn_8037D0E8(void *, s32);
     RefObj *obj;
 
     if (arg0 != NULL) {
-        obj = M2C_FIELD(arg0, RefObj **, 0);
+        obj = arg0->f0;
         if (obj != NULL) {
             if (--obj->refs == 0) {
                 fn_8037D0E8(obj, 0);

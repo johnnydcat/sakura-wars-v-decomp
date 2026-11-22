@@ -25,6 +25,18 @@ typedef struct S8009202C { S8009202C_MEMBERS } S8009202C;
     u8 p5C[0x38]; \
     f32 f94;
 typedef struct S80092178 { S80092178_MEMBERS } S80092178;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_8043B210 T_lbl_8043B210;
+typedef struct T_fn_8009202C_p T_fn_8009202C_p;
+#define T_lbl_8043B210_MEMBERS \
+    u32 f0; \
+    u8 p4[0x40]; \
+    f32 f44;
+struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
+#define T_fn_8009202C_p_MEMBERS \
+    u8 p0[0x38]; \
+    s32 f38;
+struct T_fn_8009202C_p { T_fn_8009202C_p_MEMBERS };
 void fn_8009202C(S8009202C *arg0);
 void fn_80092178(S80092178 *arg0);
 void *fn_80091F94(Obj803EA9B0 *arg0, s32 arg1);
@@ -122,7 +134,7 @@ fn_800179FC(arg0,lbl_803EA988); a=-1; fn_8009429C(arg0,&a); return;
 }
 p=(u8*)arg0+4;
 for(i=1;i<arg0->f34;p=(u8*)p+4,i++) {
-if(M2C_FIELD(p,s32*,0x38)>=0 && !fn_80011D6C(M2C_FIELD(p,s32*,0x38))) {
+if(((T_fn_8009202C_p *)p)->f38>=0 && !fn_80011D6C(((T_fn_8009202C_p *)p)->f38)) {
 fn_800179FC(arg0,lbl_803EA988); b=-1; fn_8009429C(arg0,&b); return;
 }
 }
@@ -188,7 +200,7 @@ extern u8 lbl_8043B210[];
     case 1:
         temp_r30 = fn_80011DB8();
         var_r29 = 0;
-        temp_f1 = arg0->f94 + ((f32) M2C_FIELD(lbl_8043B210, u32 *, 0) * M2C_FIELD(lbl_8043B210, f32 *, 0x44));
+        temp_f1 = arg0->f94 + ((f32) ((T_lbl_8043B210 *)lbl_8043B210)->f0 * ((T_lbl_8043B210 *)lbl_8043B210)->f44);
         arg0->f94 = temp_f1;
         if (temp_f1 >= arg0->f38) {
             var_r29 = 1;
@@ -202,7 +214,7 @@ extern u8 lbl_8043B210[];
         }
         break;
     case 2:
-        temp_f1_2 = arg0->f94 + ((f32) M2C_FIELD(lbl_8043B210, u32 *, 0) * M2C_FIELD(lbl_8043B210, f32 *, 0x44));
+        temp_f1_2 = arg0->f94 + ((f32) ((T_lbl_8043B210 *)lbl_8043B210)->f0 * ((T_lbl_8043B210 *)lbl_8043B210)->f44);
         arg0->f94 = temp_f1_2;
         if (!(temp_f1_2 < 30.0f)) {
             temp_r5 = arg0->f4;
@@ -220,7 +232,7 @@ extern u8 lbl_8043B210[];
             if (arg0->f4 & 0x1000) {
                 var_r29 = fn_80011DB8();
                 temp_r30 = 0;
-                temp_f1_3 = arg0->f94 + ((f32) M2C_FIELD(lbl_8043B210, u32 *, 0) * M2C_FIELD(lbl_8043B210, f32 *, 0x44));
+                temp_f1_3 = arg0->f94 + ((f32) ((T_lbl_8043B210 *)lbl_8043B210)->f0 * ((T_lbl_8043B210 *)lbl_8043B210)->f44);
                 arg0->f94 = temp_f1_3;
                         if (temp_f1_3 >= arg0->f3C) {
                     temp_r30 = 1;

@@ -16,6 +16,17 @@ typedef struct T_Obj803E67F8_2C { T_Obj803E67F8_2C_MEMBERS } T_Obj803E67F8_2C;
     u8 p18[0x14]; \
     struct T_Obj803E67F8_2C *f2C;
 typedef struct Obj803E67F8 { Obj803E67F8_MEMBERS } Obj803E67F8;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_805709A0 T_lbl_805709A0;
+typedef struct T_lbl_805709A0_f180 T_lbl_805709A0_f180;
+#define T_lbl_805709A0_MEMBERS \
+    u8 p0[0x180]; \
+    struct T_lbl_805709A0_f180 *f180;
+struct T_lbl_805709A0 { T_lbl_805709A0_MEMBERS };
+#define T_lbl_805709A0_f180_MEMBERS \
+    u8 p0[0x28]; \
+    void *f28;
+struct T_lbl_805709A0_f180 { T_lbl_805709A0_f180_MEMBERS };
 extern void *lbl_803E67F8[16];
 
 void fn_803A1100(s32,s32);
@@ -113,6 +124,10 @@ s32 fn_8004FF04(void) {
     return 0x26E;
 }
 
+typedef struct T_fn_8004FF0C_f180 {
+    u8 pad0[0xC];
+    void * fC[1];
+} T_fn_8004FF0C_f180;
 void fn_8004FF0C(Obj803E67F8 *arg0, void *arg1) {
 M2C_UNK fn_80369B88(s32,f32 *);
 M2C_UNK fn_80369C2C(s32,f32 *);
@@ -131,8 +146,8 @@ case 0:
 fn_8039E528(vec,arg1);fn_803A1100((s32)vec,(s32)vec);break;
 case 1:
 id=(s32)SwapU32_80048E44(((T_Obj803E67F8_2C *)data)->f8);
-if(id<0)obj=M2C_FIELD(M2C_FIELD(mgr,void **,0x180),void **,0x28);
-else obj=M2C_FIELD((u8 *)M2C_FIELD(mgr,void **,0x180)+id*4,void **,0xC);
+if(id<0)obj=((T_lbl_805709A0 *)mgr)->f180->f28;
+else obj=(((T_fn_8004FF0C_f180 *)((T_lbl_805709A0 *)mgr)->f180)->fC[id]);
 if(!obj)return;
 switch(fn_80369D44(obj)){
 case 2:case 3:

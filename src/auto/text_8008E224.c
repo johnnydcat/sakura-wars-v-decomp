@@ -23,6 +23,23 @@ typedef struct T8008E31C_str { T8008E31C_str_MEMBERS } T8008E31C_str;
     f32 f9C; \
     s32 fA0;
 typedef struct S8008E634 { S8008E634_MEMBERS } S8008E634;
+/* pointee structs (pointer analysis, s58) */
+typedef struct Obj803EBFB0_e Obj803EBFB0_e;
+typedef struct T_lbl_8043B210 T_lbl_8043B210;
+typedef struct Obj803EBFB0_e_2 Obj803EBFB0_e_2;
+#define Obj803EBFB0_e_MEMBERS \
+    u8 p0[0x8]; \
+    s32 f8;
+struct Obj803EBFB0_e { Obj803EBFB0_e_MEMBERS };
+#define T_lbl_8043B210_MEMBERS \
+    u32 f0; \
+    u8 p4[0x40]; \
+    f32 f44;
+struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
+#define Obj803EBFB0_e_2_MEMBERS \
+    u8 p0[0x8]; \
+    s32 f8;
+struct Obj803EBFB0_e_2 { Obj803EBFB0_e_2_MEMBERS };
 extern const u32 lbl_803EA4A0[];
 extern u32 lbl_803EA52C[];
 extern u32 lbl_803EA538[];
@@ -188,7 +205,7 @@ extern u8 lbl_8043B210[];
 s32 value[5];
 s32 sp10,spC,sp8;
 s32 state,flags;
-void *obj;
+Obj803EBFB0_e *obj;
 f32 duration,elapsed;
 state=arg0->f58;
 switch(state) {
@@ -207,11 +224,11 @@ else if(value[4]==1) duration=*(f32*)value;
 else duration=0.0f;
 if((u32)&value[1]!=0) {
 obj=(void*)value[1];
-if(obj && --M2C_FIELD(obj,s32*,8)==0) fn_8037D0E8(obj,0);
+if(obj && --obj->f8==0) fn_8037D0E8(obj,0);
 }
 }
 if(duration<1.0f) duration=1.0f;
-elapsed=arg0->f94+(f32)M2C_FIELD(lbl_8043B210,u32*,0)*M2C_FIELD(lbl_8043B210,f32*,0x44);
+elapsed=arg0->f94+(f32)((T_lbl_8043B210 *)lbl_8043B210)->f0*((T_lbl_8043B210 *)lbl_8043B210)->f44;
 arg0->f94=elapsed;
 duration=arg0->f9C-elapsed/duration;
 if(duration<0.0f) duration=0.0f;
@@ -236,7 +253,7 @@ extern u8 lbl_8043B210[];
 s32 temp[5],zero0,zero2;
 f32 duration,target,delta,rate,current,elapsed,ticks;
 s32 state,done;
-void *str;
+Obj803EBFB0_e_2 *str;
 state=arg0->f58;
 switch(state) {
 case 0:
@@ -254,15 +271,15 @@ else if(temp[4]==1) duration=*(f32*)temp;
 else duration=0.0f;
 if((u32)&temp[1]!=0) {
 str=(void*)temp[1];
-if(str && --M2C_FIELD(str,s32*,8)==0) fn_8037D0E8(str,0);
+if(str && --str->f8==0) fn_8037D0E8(str,0);
 }
 }
 if(duration<1.0f) duration=1.0f;
 done=0;
 target=arg0->f38;
 current=arg0->f9C;
-ticks=M2C_FIELD(lbl_8043B210,u32*,0);
-rate=M2C_FIELD(lbl_8043B210,f32*,0x44);
+ticks=((T_lbl_8043B210 *)lbl_8043B210)->f0;
+rate=((T_lbl_8043B210 *)lbl_8043B210)->f44;
 delta=ticks*rate;
 elapsed=arg0->f94+delta;
 arg0->f94=elapsed;

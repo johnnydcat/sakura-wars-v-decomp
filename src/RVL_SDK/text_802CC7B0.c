@@ -1,5 +1,21 @@
 /* Functions from 0x802CC7B0 to 0x802CC9E0, a part of text_802CC7B0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_802CC8B0_p T_fn_802CC8B0_p;
+#define T_fn_802CC8B0_p_MEMBERS \
+    u8 p0[0x8BC]; \
+    s32 f8BC; \
+    u8 p8C0[0x1C]; \
+    s32 f8DC; \
+    u8 p8E0[0xB8]; \
+    s32 f998; \
+    s32 f99C; \
+    s16 f9A0; \
+    u8 p9A2[0x2]; \
+    s32 f9A4; \
+    s32 f9A8;
+struct T_fn_802CC8B0_p { T_fn_802CC8B0_p_MEMBERS };
 
 extern void *lbl_804A6CD0[4];
 
@@ -9,13 +25,13 @@ s32 fn_802C7200(void *arg0,s32 arg1,s32 arg2,s32 arg3,void (*cb)(s32,s32));
 
 void fn_802CC7B0(s32 arg0) {
     extern void *lbl_804A6CD0[];
-    u8 *p = lbl_804A6CD0[arg0];
+    T_fn_802CC8B0_p *p = lbl_804A6CD0[arg0];
 
-    M2C_FIELD(p, s32 *, 0x998) = 0;
-    M2C_FIELD(p, s32 *, 0x99C) = 0;
-    M2C_FIELD(p, s16 *, 0x9A0) = 0;
-    M2C_FIELD(p, s32 *, 0x9A4) = 0;
-    M2C_FIELD(p, s32 *, 0x9A8) = 0;
+    p->f998 = 0;
+    p->f99C = 0;
+    p->f9A0 = 0;
+    p->f9A4 = 0;
+    p->f9A8 = 0;
 }
 
 s32 fn_802CC7E0(s32 chan, s32 arg1, s32 arg2, s32 arg3, void (*cb)(s32, s32)) {
@@ -29,8 +45,8 @@ s32 fn_802CC7E0(s32 chan, s32 arg1, s32 arg2, s32 arg3, void (*cb)(s32, s32)) {
     s32 ret;
 
     level = OSDisableInterrupts();
-    ret = M2C_FIELD(p, s32 *, 0x8BC);
-    connected = M2C_FIELD(p, s32 *, 0x8DC);
+    ret = ((T_fn_802CC8B0_p *)p)->f8BC;
+    connected = ((T_fn_802CC8B0_p *)p)->f8DC;
     OSRestoreInterrupts(level);
     if (ret != -1) {
         if (connected == 0) {
@@ -56,8 +72,8 @@ s32 fn_802CC8B0(s32 chan, s32 arg1, s32 arg2, s32 arg3, void (*cb)(s32, s32)) {
     s32 ret;
 
     level = OSDisableInterrupts();
-    ret = M2C_FIELD(p, s32 *, 0x8BC);
-    connected = M2C_FIELD(p, s32 *, 0x8DC);
+    ret = ((T_fn_802CC8B0_p *)p)->f8BC;
+    connected = ((T_fn_802CC8B0_p *)p)->f8DC;
     OSRestoreInterrupts(level);
     if (ret != -1) {
         if (connected == 0) {

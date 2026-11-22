@@ -109,6 +109,10 @@ void __GXSendFlushPrim(void);
 
 void __GXFlushTextureState(void);
 
+typedef struct T_fn_80316660___GXData {
+    u8 pad0[0x2];
+    u16 f2;
+} T_fn_80316660___GXData;
 void fn_80316660(u32 arg0, u32 *arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3)
 {
   u32 __cvt_fp2unsigned(f32);
@@ -204,9 +208,13 @@ void fn_80316660(u32 arg0, u32 *arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3
   c = __rlwimi(c, 0xF2, 24, 0, 7);
   *((volatile u8 *) 0xCC008000) = 0x61;
   *((volatile u32 *) 0xCC008000) = c;
-  M2C_FIELD(__GXData, u16 *, 2) = 0;
+  ((T_fn_80316660___GXData *)__GXData)->f2 = 0;
 }
 
+typedef struct T_fn_80316890___GXData {
+    u8 pad0[0x2];
+    u16 f2;
+} T_fn_80316890___GXData;
 void fn_80316890(s32 arg0,s32 arg1,const u16 * __restrict arg2){
 
 u32 reg;
@@ -227,7 +235,7 @@ reg=__rlwimi(reg,arg0,10,21,21);
 reg=__rlwimi(reg,0xE8,24,0,7);
 *(volatile u8*)0xCC008000=0x61;
 *(volatile u32*)0xCC008000=reg;
-M2C_FIELD(__GXData,u16*,2)=0;
+((T_fn_80316890___GXData *)__GXData)->f2=0;
 }
 
 void fn_803169A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -331,9 +339,13 @@ M2C_UNK fn_80316B70(M2C_UNK arg0) {
     gx->f2 = 0;
 }
 
+typedef struct T_fn_80316BA0___GXData {
+    u8 pad0[0x220];
+    u32 f220;
+} T_fn_80316BA0___GXData;
 void fn_80316BA0(s8 *arg0){
  extern GXDataPointer const __GXData;
- *arg0=(M2C_FIELD(__GXData,u32 *,0x220)>>2)&1;
+ *arg0=(((T_fn_80316BA0___GXData *)__GXData)->f220>>2)&1;
 }
 
 M2C_UNK fn_80316BC0(M2C_UNK arg0, M2C_UNK arg1) {
@@ -349,6 +361,10 @@ M2C_UNK fn_80316BC0(M2C_UNK arg0, M2C_UNK arg1) {
     gx->f2 = 0;
 }
 
+typedef struct T_fn_80316BF0___GXData {
+    u8 pad0[0x2];
+    u16 f2;
+} T_fn_80316BF0___GXData;
 void fn_80316BF0(s32 arg0, s32 arg1) {
 
     u32 reg = 0;
@@ -358,16 +374,20 @@ void fn_80316BF0(s32 arg0, s32 arg1) {
     reg = __rlwimi(reg, 0x44, 24, 0, 7);
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg;
-    M2C_FIELD(__GXData, u16 *, 2) = 0;
+    ((T_fn_80316BF0___GXData *)__GXData)->f2 = 0;
 }
 
+typedef struct T_fn_80316C30___GXData {
+    u8 pad0[0x7C];
+    u32 f7C;
+} T_fn_80316C30___GXData;
 void fn_80316C30(u32 arg0, u32 arg1) {
 
     void __GXFlushTextureState(void);
 
-    M2C_FIELD(__GXData, u32 *, 0x7C) = __rlwimi(M2C_FIELD(__GXData, u32 *, 0x7C), arg1, 22, 9, 9);
+    ((T_fn_80316C30___GXData *)__GXData)->f7C = __rlwimi(((T_fn_80316C30___GXData *)__GXData)->f7C, arg1, 22, 9, 9);
     *(volatile u8 *)0xCC008000 = 0x61;
-    *(volatile u32 *)0xCC008000 = M2C_FIELD(__GXData, u32 *, 0x7C);
+    *(volatile u32 *)0xCC008000 = ((T_fn_80316C30___GXData *)__GXData)->f7C;
     __GXFlushTextureState();
     *(volatile u8 *)0xCC008000 = 0x61;
     *(volatile u32 *)0xCC008000 = arg0 | 0x68000000;
@@ -415,7 +435,7 @@ s32 fn_80316D60(void) {
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
     void *memcpy(void *, const void *, u32);
     extern GXDataPointer const __GXData;
-    void *gx;
+    S80316D60_gx *gx;
     void *gx2;
     u8 empty;
     M2C_UNK level;
@@ -426,7 +446,7 @@ s32 fn_80316D60(void) {
     empty = fn_80312100(lbl_804E6AA8);
     GXSetCPUFifo(lbl_804E7128);
     gx = __GXData;
-    if (((S80316D60_gx *)gx)->f5F9 != 0) {
+    if (gx->f5F9 != 0) {
         level = OSDisableInterrupts();
         gx2 = __GXData;
         fifo = ((S80316D60_gx2 *)gx2)->f8;
@@ -434,7 +454,7 @@ s32 fn_80316D60(void) {
         ((S80316D60_gx2 *)gx2)->f8 = fifo;
         OSRestoreInterrupts(level);
     }
-    ((S80316D60_gx *)gx)->f5F8 = 0;
+    gx->f5F8 = 0;
     if (empty == 0) {
         return fn_803120F0(lbl_804E6AA8);
     }

@@ -1,5 +1,73 @@
 /* Functions from 0x80249CF4 to 0x8024B788, a part of text_8023D288.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_8024AADC_u T_fn_8024AADC_u;
+typedef struct T_fn_8024AADC_v T_fn_8024AADC_v;
+typedef struct T_fn_8024AADC_p T_fn_8024AADC_p;
+typedef struct T_fn_8024AED8_u T_fn_8024AED8_u;
+typedef struct T_fn_8024AED8_v T_fn_8024AED8_v;
+typedef struct T_fn_8024AED8_p T_fn_8024AED8_p;
+#define T_fn_8024AADC_u_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8; \
+    f32 fC;
+struct T_fn_8024AADC_u { T_fn_8024AADC_u_MEMBERS };
+#define T_fn_8024AADC_v_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8; \
+    f32 fC;
+struct T_fn_8024AADC_v { T_fn_8024AADC_v_MEMBERS };
+#define T_fn_8024AADC_p_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8; \
+    f32 fC;
+struct T_fn_8024AADC_p { T_fn_8024AADC_p_MEMBERS };
+#define T_fn_8024AED8_u_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8; \
+    f32 fC;
+struct T_fn_8024AED8_u { T_fn_8024AED8_u_MEMBERS };
+#define T_fn_8024AED8_v_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8; \
+    f32 fC;
+struct T_fn_8024AED8_v { T_fn_8024AED8_v_MEMBERS };
+#define T_fn_8024AED8_p_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8; \
+    f32 fC;
+struct T_fn_8024AED8_p { T_fn_8024AED8_p_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_8024AED8_v_2 T_fn_8024AED8_v_2;
+#define T_fn_8024AED8_v_2_MEMBERS \
+    u8 p0[0x4]; \
+    f32 f4;
+struct T_fn_8024AED8_v_2 { T_fn_8024AED8_v_2_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_8024AED8_v_3 T_fn_8024AED8_v_3;
+#define T_fn_8024AED8_v_3_MEMBERS \
+    u8 p0[0x4]; \
+    f32 f4;
+struct T_fn_8024AED8_v_3 { T_fn_8024AED8_v_3_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_8024AED8_v_4 T_fn_8024AED8_v_4;
+#define T_fn_8024AED8_v_4_MEMBERS \
+    u8 p0[0x4]; \
+    f32 f4;
+struct T_fn_8024AED8_v_4 { T_fn_8024AED8_v_4_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_8024AED8_v_5 T_fn_8024AED8_v_5;
+#define T_fn_8024AED8_v_5_MEMBERS \
+    u8 p0[0x4]; \
+    f32 f4;
+struct T_fn_8024AED8_v_5 { T_fn_8024AED8_v_5_MEMBERS };
 /* This file's .bss: the YUV-to-RGB lookup tables fn_80249CF4 fills, one per coefficient. */
 f32 lbl_8046C500[256];
 f32 lbl_8046C900[256];
@@ -819,6 +887,16 @@ void fn_8024A800(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     }
 }
 
+typedef struct T_fn_8024AADC_arg0_e0 {
+    f32 f0;
+    f32 f4;
+    f32 f8;
+    f32 fC;
+} T_fn_8024AADC_arg0_e0;
+
+typedef struct T_fn_8024AADC_arg0 {
+    T_fn_8024AADC_arg0_e0 f0[1];
+} T_fn_8024AADC_arg0;
 void fn_8024AADC(void *arg0,u32 arg1,u32 arg2,u32 arg3) {
 u8 *u=(u8*)arg0+0x1000;
 u8 *v=(u8*)arg0+0x2000;
@@ -826,30 +904,40 @@ s32 i,j,k;
 u8 *p;
 f32 x;
 for(i=0;i<256;i++){
-M2C_FIELD(u,f32*,12)=2.017f*(f32)(i-128)+0.5f;
-M2C_FIELD(u,f32*,8)=-0.392f*(f32)(i-128)+0.5f;
-M2C_FIELD(u,f32*,4)=0.0f;M2C_FIELD(u,f32*,0)=0.0f;
-M2C_FIELD(v,f32*,12)=0.0f;
-M2C_FIELD(v,f32*,8)=-0.813f*(f32)(i-128)+0.5f;
-M2C_FIELD(v,f32*,4)=1.596f*(f32)(i-128)+0.5f;
-M2C_FIELD(v,f32*,0)=0.0f;
+((T_fn_8024AADC_u *)u)->fC=2.017f*(f32)(i-128)+0.5f;
+((T_fn_8024AADC_u *)u)->f8=-0.392f*(f32)(i-128)+0.5f;
+((T_fn_8024AADC_u *)u)->f4=0.0f;((T_fn_8024AADC_u *)u)->f0=0.0f;
+((T_fn_8024AADC_v *)v)->fC=0.0f;
+((T_fn_8024AADC_v *)v)->f8=-0.813f*(f32)(i-128)+0.5f;
+((T_fn_8024AADC_v *)v)->f4=1.596f*(f32)(i-128)+0.5f;
+((T_fn_8024AADC_v *)v)->f0=0.0f;
 u+=16;v+=16;
 }
 p=arg0;
 for(i=0;i<9;i++){
-M2C_FIELD(p,f32*,12)=0.0f;M2C_FIELD(p,f32*,8)=0.0f;M2C_FIELD(p,f32*,4)=0.0f;M2C_FIELD(p,f32*,0)=(f32)arg1;p+=16;
+((T_fn_8024AADC_p *)p)->fC=0.0f;((T_fn_8024AADC_p *)p)->f8=0.0f;((T_fn_8024AADC_p *)p)->f4=0.0f;((T_fn_8024AADC_p *)p)->f0=(f32)arg1;p+=16;
 }
 for(j=9;j<134;j++){
 x=2.3181818f*((f32)j-16.0f<0.0f?0.0f:((f32)j-16.0f>lbl_803CE960[0]?lbl_803CE960[0]:(f32)j-16.0f))+0.5f;
-M2C_FIELD((u8*)arg0+j*16,f32*,12)=x;M2C_FIELD((u8*)arg0+j*16,f32*,8)=x;M2C_FIELD((u8*)arg0+j*16,f32*,4)=x;M2C_FIELD((u8*)arg0+j*16,f32*,0)=(f32)arg2;
+(((T_fn_8024AADC_arg0 *)arg0)->f0[j].fC)=x;(((T_fn_8024AADC_arg0 *)arg0)->f0[j].f8)=x;(((T_fn_8024AADC_arg0 *)arg0)->f0[j].f4)=x;(((T_fn_8024AADC_arg0 *)arg0)->f0[j].f0)=(f32)arg2;
 }
 p=(u8*)arg0+0x860;
 for(k=134;k<256;k++){
 x=2.3181818f*(251.0f-(f32)k<0.0f?0.0f:(251.0f-(f32)k>lbl_803CE960[0]?lbl_803CE960[0]:251.0f-(f32)k))+0.5f;
-M2C_FIELD(p,f32*,12)=x;M2C_FIELD(p,f32*,8)=x;M2C_FIELD(p,f32*,4)=x;M2C_FIELD(p,f32*,0)=(f32)arg3;p+=16;
+((T_fn_8024AADC_p *)p)->fC=x;((T_fn_8024AADC_p *)p)->f8=x;((T_fn_8024AADC_p *)p)->f4=x;((T_fn_8024AADC_p *)p)->f0=(f32)arg3;p+=16;
 }
 }
 
+typedef struct T_fn_8024AED8_arg0_e0 {
+    f32 f0;
+    f32 f4;
+    f32 f8;
+    f32 fC;
+} T_fn_8024AED8_arg0_e0;
+
+typedef struct T_fn_8024AED8_arg0 {
+    T_fn_8024AED8_arg0_e0 f0[1];
+} T_fn_8024AED8_arg0;
 void fn_8024AED8(void *arg0,u32 arg1,u32 arg2,u32 arg3) {
 u8 *u=(u8*)arg0+0x1000;
 u8 *v=(u8*)arg0+0x2000;
@@ -857,27 +945,27 @@ s32 i,j,k;
 u8 *p;
 f32 x;
 for(i=0;i<256;i++){
-M2C_FIELD(u,f32*,12)=2.01723218f*(f32)(i-128);
-M2C_FIELD(u,f32*,8)=-0.391607136f*(f32)(i-128);
-M2C_FIELD(u,f32*,4)=0.0f;M2C_FIELD(u,f32*,0)=0.0f;
-M2C_FIELD(v,f32*,12)=0.0f;
-M2C_FIELD(v,f32*,8)=-0.812812448f*(f32)(i-128);
+((T_fn_8024AED8_u *)u)->fC=2.01723218f*(f32)(i-128);
+((T_fn_8024AED8_u *)u)->f8=-0.391607136f*(f32)(i-128);
+((T_fn_8024AED8_u *)u)->f4=0.0f;((T_fn_8024AED8_u *)u)->f0=0.0f;
+((T_fn_8024AED8_v *)v)->fC=0.0f;
+((T_fn_8024AED8_v *)v)->f8=-0.812812448f*(f32)(i-128);
 M2C_FIELD(v,f32*,4)=1.59602666f*(f32)(i-128);
-M2C_FIELD(v,f32*,0)=0.0f;
+((T_fn_8024AED8_v *)v)->f0=0.0f;
 u+=16;v+=16;
 }
 p=arg0;
 for(i=0;i<48;i++){
-M2C_FIELD(p,f32*,12)=-18.1301365f;M2C_FIELD(p,f32*,8)=-18.1301365f;M2C_FIELD(p,f32*,4)=-18.1301365f;M2C_FIELD(p,f32*,0)=(f32)arg1;p+=16;
+((T_fn_8024AED8_p *)p)->fC=-18.1301365f;((T_fn_8024AED8_p *)p)->f8=-18.1301365f;((T_fn_8024AED8_p *)p)->f4=-18.1301365f;((T_fn_8024AED8_p *)p)->f0=(f32)arg1;p+=16;
 }
 for(j=48;j<130;j++){
 x=4.6363635f*((f32)j-68.0f<0.0f?0.0f:((f32)j-68.0f>lbl_803CE960[0]?lbl_803CE960[0]:(f32)j-68.0f))+0.5f;
-M2C_FIELD((u8*)arg0+j*16,f32*,12)=x;M2C_FIELD((u8*)arg0+j*16,f32*,8)=x;M2C_FIELD((u8*)arg0+j*16,f32*,4)=x;M2C_FIELD((u8*)arg0+j*16,f32*,0)=(f32)arg2;
+(((T_fn_8024AED8_arg0 *)arg0)->f0[j].fC)=x;(((T_fn_8024AED8_arg0 *)arg0)->f0[j].f8)=x;(((T_fn_8024AED8_arg0 *)arg0)->f0[j].f4)=x;(((T_fn_8024AED8_arg0 *)arg0)->f0[j].f0)=(f32)arg2;
 }
 p=(u8*)arg0+0x820;
 for(k=130;k<256;k++){
 x=2.2972972f*(247.0f-(f32)k<0.0f?0.0f:(247.0f-(f32)k>lbl_803CE960[0]?lbl_803CE960[0]:247.0f-(f32)k))+0.5f;
-M2C_FIELD(p,f32*,12)=x;M2C_FIELD(p,f32*,8)=x;M2C_FIELD(p,f32*,4)=x;M2C_FIELD(p,f32*,0)=(f32)arg3;p+=16;
+((T_fn_8024AED8_p *)p)->fC=x;((T_fn_8024AED8_p *)p)->f8=x;((T_fn_8024AED8_p *)p)->f4=x;((T_fn_8024AED8_p *)p)->f0=(f32)arg3;p+=16;
 }
 }
 

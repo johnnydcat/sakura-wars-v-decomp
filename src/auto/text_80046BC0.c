@@ -32,9 +32,9 @@ typedef struct Obj803E6138_f28 { Obj803E6138_f28_MEMBERS } Obj803E6138_f28;
     u32 f0; \
     void *f4; \
     u8 p8[0x1C]; \
-    void *f24; \
+    struct Obj803E6138_f24 *f24; \
     struct Obj803E6138_f28 *f28; \
-    struct Obj803E6138_f2C *f2C; \
+    Obj803E6138_f2C *f2C; \
     s32 f30; \
     s32 f34; \
     s32 f38; \
@@ -48,6 +48,12 @@ typedef struct Obj803E6138_f28 { Obj803E6138_f28_MEMBERS } Obj803E6138_f28;
     u8 p58[0xC]; \
     f32 f64;
 typedef struct Obj803E6138 { Obj803E6138_MEMBERS } Obj803E6138;
+/* pointee structs (pointer analysis, s58) */
+typedef struct Obj803E6138_f24 Obj803E6138_f24;
+#define Obj803E6138_f24_MEMBERS \
+    u8 p0[0x30]; \
+    f32 f30;
+struct Obj803E6138_f24 { Obj803E6138_f24_MEMBERS };
 extern void *lbl_803E6138[16];
 
 s32 fn_8038155C();
@@ -194,6 +200,19 @@ void fn_80046DC8(Obj803E6138 *arg0, s32 arg1) {
 }
 
 Ret80046DF0 fn_80046DF0(Obj803E6138 *arg0);
+typedef struct T_fn_80046DF0_spD8 {
+    s32 f0;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+} T_fn_80046DF0_spD8;
+
+typedef struct T_fn_80046DF0_spC8 {
+    s32 f0;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+} T_fn_80046DF0_spC8;
 Ret80046DF0 fn_80046DF0(Obj803E6138 *arg0) {
     f32 fn_80022D94(void *);
     s32 fn_8038155C();
@@ -211,7 +230,7 @@ Ret80046DF0 fn_80046DF0(Obj803E6138 *arg0) {
     s32 tmp;
     s32 off;
     u32 raw;
-    void *other;
+    Obj803E6138_f24 *other;
     s32 r;
     f32 x, y, z;
 
@@ -227,23 +246,23 @@ Ret80046DF0 fn_80046DF0(Obj803E6138 *arg0) {
     case 1:
         other = arg0->f24;
         tmp = arg0->f28->f56;
-        r = fn_8038155C(arg0->f28, other, M2C_FIELD(other, f32 *, 0x30));
+        r = fn_8038155C(arg0->f28, other, other->f30);
         off = r + tmp;
         break;
     }
     arg0->f40 = 360.0f / fn_800471D0(arg0, off, SwapF32p_8004747C(&arg0->f2C->f0), SwapF32p_8004747C(&arg0->f2C->f4));
     tmp = 0;
-    M2C_FIELD(&spD8, s32 *, 0) = tmp;
-    M2C_FIELD(&spD8, s32 *, 4) = tmp;
-    M2C_FIELD(&spD8, s32 *, 8) = tmp;
-    M2C_FIELD(&spD8, s32 *, 12) = tmp;
+    ((T_fn_80046DF0_spD8 *)(&spD8))->f0 = tmp;
+    ((T_fn_80046DF0_spD8 *)(&spD8))->f4 = tmp;
+    ((T_fn_80046DF0_spD8 *)(&spD8))->f8 = tmp;
+    ((T_fn_80046DF0_spD8 *)(&spD8))->fC = tmp;
     spD8.x = fn_800471D0(arg0, off + 1, SwapF32p_8004747C(&arg0->f2C->f10), SwapF32p_8004747C(&arg0->f2C->f14));
     spD8.y = fn_800471D0(arg0, off + 2, SwapF32p_8004747C(&arg0->f2C->f20), SwapF32p_8004747C(&arg0->f2C->f24));
     spD8.z = fn_800471D0(arg0, off + 3, SwapF32p_8004747C(&arg0->f2C->f30), SwapF32p_8004747C(&arg0->f2C->f34));
-    M2C_FIELD(&spC8, s32 *, 0) = tmp;
-    M2C_FIELD(&spC8, s32 *, 4) = tmp;
-    M2C_FIELD(&spC8, s32 *, 8) = tmp;
-    M2C_FIELD(&spC8, s32 *, 12) = tmp;
+    ((T_fn_80046DF0_spC8 *)(&spC8))->f0 = tmp;
+    ((T_fn_80046DF0_spC8 *)(&spC8))->f4 = tmp;
+    ((T_fn_80046DF0_spC8 *)(&spC8))->f8 = tmp;
+    ((T_fn_80046DF0_spC8 *)(&spC8))->fC = tmp;
     spC8.x = fn_800471D0(arg0, off + 4, SwapF32p_8004747C(&arg0->f2C->f8), SwapF32p_8004747C(&arg0->f2C->fC));
     spC8.y = fn_800471D0(arg0, off + 5, SwapF32p_8004747C(&arg0->f2C->f18), SwapF32p_8004747C(&arg0->f2C->f1C));
     spC8.z = fn_800471D0(arg0, off + 6, SwapF32p_8004747C(&arg0->f2C->f28), SwapF32p_8004747C(&arg0->f2C->f2C));
@@ -286,6 +305,11 @@ f32 fn_800471D0(Obj803E6138 *arg0, s32 arg1, f32 farg0, f32 farg1) {
 }
 
 M2C_UNK fn_8004726C(s32 *arg0);
+typedef struct T_fn_8004726C_sp28 {
+    s32 f0;
+    s32 f4;
+    s32 f8;
+} T_fn_8004726C_sp28;
 M2C_UNK fn_8004726C(s32 *arg0) {
     s32 fn_80381544(f32);
     M2C_UNK fn_803A11D0(void *, void *, void *, s32, s32, s32);
@@ -314,7 +338,7 @@ M2C_UNK fn_8004726C(s32 *arg0) {
     fn_8039DFA8(fn_80381544(65536.0f));
     ((void (*)(void *, void *)) fn_803A12B0)(&sp18, (char *) arg0 + 0x54);
     sp28 = sp18;
-    fn_803A11D0(&sp8, (char *) arg0 + 0x44, &sp28, M2C_FIELD(&sp28, s32 *, 8), M2C_FIELD(&sp28, s32 *, 4), M2C_FIELD(&sp28, s32 *, 0));
+    fn_803A11D0(&sp8, (char *) arg0 + 0x44, &sp28, ((T_fn_8004726C_sp28 *)(&sp28))->f8, ((T_fn_8004726C_sp28 *)(&sp28))->f4, ((T_fn_8004726C_sp28 *)(&sp28))->f0);
     sp38 = sp8;
     t = sp38.z;
     z = fn_80381544(182.04445f * t);

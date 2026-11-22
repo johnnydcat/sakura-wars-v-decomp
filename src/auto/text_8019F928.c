@@ -2,30 +2,6 @@
 #include "common.h"
 #include "cls/Obj803DFE00.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S_Actor_SetPosFrom_8019F928: first parameter of Actor_SetPosFrom */
-#define S_Actor_SetPosFrom_8019F928_MEMBERS \
-    u8 p0[0xA4]; \
-    u32 fA4; \
-    u8 pA8[0x8]; \
-    u32 fB0; \
-    u8 pB4[0x38]; \
-    s32 fEC; \
-    s32 fF0; \
-    s32 fF4; \
-    s32 fF8;
-typedef struct S_Actor_SetPosFrom_8019F928 { S_Actor_SetPosFrom_8019F928_MEMBERS } S_Actor_SetPosFrom_8019F928;
-/* S_Actor_SetRotFrom_8019F928: first parameter of Actor_SetRotFrom */
-#define S_Actor_SetRotFrom_8019F928_MEMBERS \
-    u8 p0[0xA4]; \
-    u32 fA4; \
-    u8 pA8[0x8]; \
-    u32 fB0; \
-    u8 pB4[0x8]; \
-    f32 fBC; \
-    f32 fC0; \
-    f32 fC4; \
-    f32 fC8;
-typedef struct S_Actor_SetRotFrom_8019F928 { S_Actor_SetRotFrom_8019F928_MEMBERS } S_Actor_SetRotFrom_8019F928;
 /* Obj80406188: vtable lbl_80406188 (auto/text_8019F928.c); ctor/dtor fn_8019F928; alloc size 0x84; base Obj803DFE00 */
 #define Obj80406188_MEMBERS \
     Obj803DFE00_MEMBERS \
@@ -125,7 +101,6 @@ M2C_UNK fn_8039E28C(s32);
 
 extern s32 lbl_805709A0;
 
- static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,offset):0; } 
 
 M2C_UNK fn_80362950(s32);
 M2C_UNK fn_80362968(s32);
@@ -183,6 +158,23 @@ void fn_8019F990(void *arg0) {
     }
 }
 
+typedef struct T_DrawFade8019F9F4_v {
+    f32 f0;
+    f32 f4;
+    f32 f8;
+    u8 padC[0x4];
+    f32 f10;
+    f32 f14;
+    f32 f18;
+    u8 pad1C[0x4];
+    f32 f20;
+    f32 f24;
+    f32 f28;
+    u8 pad2C[0x4];
+    f32 f30;
+    f32 f34;
+    f32 f38;
+} T_DrawFade8019F9F4_v;
 static inline void DrawFade8019F9F4(u32 color, s32 i, f32 z)
 {
   M2C_UNK fn_8000FB90(s32);
@@ -196,44 +188,44 @@ static inline void DrawFade8019F9F4(u32 color, s32 i, f32 z)
   DrawQuad v;
   f32 rect[4];
   f32 right, bottom, top, left;
-  void *ctx;
+  T_lbl_805709A0 *ctx;
   s32 mode;
   u32 old;
   u32 limit = 65536;
   fn_8000FB90(i);
   ctx = (void *) lbl_805709A0;
-  fn_800B3E2C(rect, ((T_lbl_805709A0 *)ctx)->f28);
+  fn_800B3E2C(rect, ctx->f28);
   top = rect[1];
   left = rect[0];
   bottom = rect[3];
   right = rect[2];
-  M2C_FIELD((&v), f32 *, 0) = left;
-  M2C_FIELD((&v), f32 *, 4) = top;
-  M2C_FIELD((&v), f32 *, 8) = z;
+  ((T_DrawFade8019F9F4_v *)(&v))->f0 = left;
+  ((T_DrawFade8019F9F4_v *)(&v))->f4 = top;
+  ((T_DrawFade8019F9F4_v *)(&v))->f8 = z;
   v.words[3] = color;
-  M2C_FIELD((&v), f32 *, 16) = left;
-  M2C_FIELD((&v), f32 *, 20) = bottom;
-  M2C_FIELD((&v), f32 *, 24) = z;
+  ((T_DrawFade8019F9F4_v *)(&v))->f10 = left;
+  ((T_DrawFade8019F9F4_v *)(&v))->f14 = bottom;
+  ((T_DrawFade8019F9F4_v *)(&v))->f18 = z;
   v.words[7] = color;
-  M2C_FIELD((&v), f32 *, 32) = right;
-  M2C_FIELD((&v), f32 *, 36) = top;
-  M2C_FIELD((&v), f32 *, 40) = z;
+  ((T_DrawFade8019F9F4_v *)(&v))->f20 = right;
+  ((T_DrawFade8019F9F4_v *)(&v))->f24 = top;
+  ((T_DrawFade8019F9F4_v *)(&v))->f28 = z;
   v.words[11] = color;
-  M2C_FIELD((&v), f32 *, 48) = right;
-  M2C_FIELD((&v), f32 *, 52) = bottom;
-  M2C_FIELD((&v), f32 *, 56) = z;
+  ((T_DrawFade8019F9F4_v *)(&v))->f30 = right;
+  ((T_DrawFade8019F9F4_v *)(&v))->f34 = bottom;
+  ((T_DrawFade8019F9F4_v *)(&v))->f38 = z;
   v.words[15] = color;
-  old = (((T_lbl_805709A0 *)ctx)->f120)->f42;
+  old = (ctx->f120)->f42;
   if (old != 65535)
   {
     fn_80362BB0((s32) ctx);
-    (((T_lbl_805709A0 *)ctx)->f120)->f42 = limit - 1;
+    (ctx->f120)->f42 = limit - 1;
   }
-  mode = ((T_8019F928_0 *)(((T_lbl_805709A0 *)ctx)->f120))->f4C;
+  mode = ((T_8019F928_0 *)(ctx->f120))->f4C;
   if (mode != 3)
   {
     fn_80362BB0((s32) ctx);
-    (((T_lbl_805709A0 *)ctx)->f120)->f4C = 3;
+    (ctx->f120)->f4C = 3;
   }
   fn_80362950(lbl_805709A0);
   fn_80362980(lbl_805709A0);
@@ -243,12 +235,12 @@ static inline void DrawFade8019F9F4(u32 color, s32 i, f32 z)
   if (mode != 3)
   {
     fn_80362BB0((s32) ctx);
-    (((T_lbl_805709A0 *)ctx)->f120)->f4C = mode;
+    (ctx->f120)->f4C = mode;
   }
   if (old != 65535)
   {
     fn_80362BB0((s32) ctx);
-    (((T_lbl_805709A0 *)ctx)->f120)->f42 = old & (limit - 1);
+    (ctx->f120)->f42 = old & (limit - 1);
   }
 }
 
@@ -277,7 +269,7 @@ M2C_UNK fn_8000FB90(M2C_UNK);
 /* ---- functions from auto/text_8019FB7C.c (same original file: merged) ---- */
 
 void fn_8019FB7C(void *arg0) {
-    extern void *lbl_8056FFC8;
+    extern T_lbl_8056FFC8 *lbl_8056FFC8;
 
     u8 *e = (u8 *) arg0 + 0x34;
     s32 i;
@@ -285,8 +277,8 @@ void fn_8019FB7C(void *arg0) {
     f32 var_f3;
 
     for (i = 0; i < 4; e += 0x14, i++) {
-        var_f3 = ((((T_lbl_8056FFC8 *)lbl_8056FFC8)->f5C->f18 & 0x0ED00000) == 0x0ED00000)
-                     ? 0.0f : ((T_lbl_8056FFC8 *)lbl_8056FFC8)->f50;
+        var_f3 = ((lbl_8056FFC8->f5C->f18 & 0x0ED00000) == 0x0ED00000)
+                     ? 0.0f : lbl_8056FFC8->f50;
         v = ((T_fn_8019FB7C_e *)e)->f4 * var_f3 + ((T_fn_8019FB7C_e *)e)->f0;
         ((T_fn_8019FB7C_e *)e)->f0 = v;
         if (v > 1.0f) {

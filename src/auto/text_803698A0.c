@@ -20,6 +20,42 @@ typedef struct S80369D44 { S80369D44_MEMBERS } S80369D44;
     u8 p0[0x4]; \
     s32 f4;
 typedef struct S80369E98 { S80369E98_MEMBERS } S80369E98;
+#include "cls/S8036A1C8.h"
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_803D8D38 T_lbl_803D8D38;
+typedef struct T_fn_80369B34_arg1 T_fn_80369B34_arg1;
+typedef struct T_fn_80369B88_arg1 T_fn_80369B88_arg1;
+typedef struct T_fn_80369C2C_arg1 T_fn_80369C2C_arg1;
+typedef struct T_fn_80369EA0_arg2 T_fn_80369EA0_arg2;
+typedef struct T_fn_80369F88_obj T_fn_80369F88_obj;
+#define T_lbl_803D8D38_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8;
+struct T_lbl_803D8D38 { T_lbl_803D8D38_MEMBERS };
+#define T_fn_80369B34_arg1_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8;
+struct T_fn_80369B34_arg1 { T_fn_80369B34_arg1_MEMBERS };
+#define T_fn_80369B88_arg1_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8;
+struct T_fn_80369B88_arg1 { T_fn_80369B88_arg1_MEMBERS };
+#define T_fn_80369C2C_arg1_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8;
+struct T_fn_80369C2C_arg1 { T_fn_80369C2C_arg1_MEMBERS };
+#define T_fn_80369EA0_arg2_MEMBERS \
+    u8 p0[0x94]; \
+    s32 f94;
+struct T_fn_80369EA0_arg2 { T_fn_80369EA0_arg2_MEMBERS };
+#define T_fn_80369F88_obj_MEMBERS \
+    u8 p0[0x94]; \
+    s32 f94;
+struct T_fn_80369F88_obj { T_fn_80369F88_obj_MEMBERS };
 typedef struct { f32 unk0[3]; u8 unkC[0x24]; f32 unk30[4]; u8 unk40[0x10]; } Params8D78;
 typedef struct { u8 unk0[0x30]; f32 unk30[4]; u8 unk40[0x10]; } Params8E18;
 /* The file's .rodata from 0x803D8D38: three colours (the game reaches them from one base, so they are separate
@@ -124,13 +160,13 @@ void fn_803699FC(S80369938 *arg0, const f32 *arg1) {
     fn_80369D3C(arg0, 0);
 }
 
-s32 fn_80369A9C(S80369938 *arg0, void *arg1) {
+s32 fn_80369A9C(S80369938 *arg0, S8036A1C8 *arg1) {
     f32 fn_8036A1C8(void *);
     M2C_UNK fn_80388418(void *, void *);
     s32 result;
 
     result = 0;
-    if ((arg0->f4 & 0x20000000) && (M2C_FIELD(arg1, u32 *, 4) & 0x20000000)) {
+    if ((arg0->f4 & 0x20000000) && (arg1->f4 & 0x20000000)) {
         fn_8036A1C8(arg1);
         fn_80388418((u8 *) arg0 + 0x3C, (u8 *) arg1 + 0x3C);
         result = 1;
@@ -164,20 +200,20 @@ void fn_80369B34(void *arg0,const void *arg1) {
 void fn_8038810C(void*,void*);
 CollVec4 vec;
 f32 z,y,x;
-x=M2C_FIELD(arg1,f32*,0);y=M2C_FIELD(arg1,f32*,4);z=M2C_FIELD(arg1,f32*,8);
+x=((T_fn_80369B34_arg1 *)arg1)->f0;y=((T_fn_80369B34_arg1 *)arg1)->f4;z=((T_fn_80369B34_arg1 *)arg1)->f8;
 ((u32*)&vec)[0]=0;((u32*)&vec)[1]=0;((u32*)&vec)[2]=0;((u32*)&vec)[3]=0;
 vec.x=x;vec.y=y;vec.z=z;
 fn_8038810C((u8*)arg0+0x3C,&vec);
 }
 
-void fn_80369B88(s32 arg0, void *arg1) {
+void fn_80369B88(s32 arg0, T_fn_80369B88_arg1 *arg1) {
     M2C_UNK fn_8038822C(f32 *, s32, s32);
     f32 sp8[3];
 
     fn_8038822C(sp8, arg0 + 0x3C, arg0);
-    M2C_FIELD(arg1, f32 *, 0) = sp8[0];
-    M2C_FIELD(arg1, f32 *, 4) = sp8[1];
-    M2C_FIELD(arg1, f32 *, 8) = sp8[2];
+    arg1->f0 = sp8[0];
+    arg1->f4 = sp8[1];
+    arg1->f8 = sp8[2];
 }
 
 void fn_80369BD8(void *arg0,const void *arg1);
@@ -185,20 +221,20 @@ void fn_80369BD8(void *arg0,const void *arg1) {
 void fn_80388134(void*,void*);
 CollVec4 vec;
 f32 z,y,x;
-x=M2C_FIELD(arg1,f32*,0);y=M2C_FIELD(arg1,f32*,4);z=M2C_FIELD(arg1,f32*,8);
+x=((T_lbl_803D8D38 *)arg1)->f0;y=((T_lbl_803D8D38 *)arg1)->f4;z=((T_lbl_803D8D38 *)arg1)->f8;
 ((u32*)&vec)[0]=0;((u32*)&vec)[1]=0;((u32*)&vec)[2]=0;((u32*)&vec)[3]=0;
 vec.x=x;vec.y=y;vec.z=z;
 fn_80388134((u8*)arg0+0x3C,&vec);
 }
 
-void fn_80369C2C(s32 arg0, void *arg1) {
+void fn_80369C2C(s32 arg0, T_fn_80369C2C_arg1 *arg1) {
     M2C_UNK fn_80388254(f32 *, s32, s32);
     f32 sp8[3];
 
     fn_80388254(sp8, arg0 + 0x3C, arg0);
-    M2C_FIELD(arg1, f32 *, 0) = sp8[0];
-    M2C_FIELD(arg1, f32 *, 4) = sp8[1];
-    M2C_FIELD(arg1, f32 *, 8) = sp8[2];
+    arg1->f0 = sp8[0];
+    arg1->f4 = sp8[1];
+    arg1->f8 = sp8[2];
 }
 
 M2C_UNK fn_80369C7C(void *arg0, f32 farg0, f32 farg1);
@@ -322,14 +358,18 @@ void fn_80369E98(S80369E98 *arg0, s32 arg1) {
     arg0->f4 = arg1;
 }
 
-void fn_80369EA0(void *arg0, s32 arg1, void *arg2) {
+typedef struct T_fn_80369EA0_arg0 {
+    u8 pad0[0xC];
+    void * fC[1];
+} T_fn_80369EA0_arg0;
+void fn_80369EA0(T_fn_80369EA0_arg0 *arg0, s32 arg1, T_fn_80369EA0_arg2 *arg2) {
     M2C_UNK fn_80388100(s32, s32);
     M2C_UNK fn_803881A8(void *, s32);
     extern const u8 lbl_803D8D68[];
 
-    M2C_FIELD((u8 *) arg0 + (arg1 * 4), void **, 0xC) = arg2;
+    (arg0->fC[arg1]) = arg2;
     if (arg2 != NULL) {
-        switch (M2C_FIELD(arg2, s32 *, 0x94)) {
+        switch (arg2->f94) {
         case 2:
             fn_80388100((s32) arg2 + 0x3C, (s32) lbl_803D8D68);
             fn_803881A8((u8 *) arg2 + 0x3C, 3);
@@ -354,8 +394,13 @@ void fn_80369EA0(void *arg0, s32 arg1, void *arg2) {
 
 #pragma opt_propagation off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
+typedef struct T_fn_80369F88_arg0 {
+    u8 pad0[0xC];
+    void * fC[8];
+    s32 f2C[1];
+} T_fn_80369F88_arg0;
 void fn_80369F88(Struct80369F88 *arg0) {
-    void *obj;
+    T_fn_80369F88_obj *obj;
     s32 i;
     s32 b;
     s32 a;
@@ -364,15 +409,15 @@ void fn_80369F88(Struct80369F88 *arg0) {
     b = 7;
     max = 6;
     for (i = 0; i < 8; i++) {
-        obj = M2C_FIELD((u8 *)arg0 + i * 4, void **, 0xC);
+        obj = (((T_fn_80369F88_arg0 *)arg0)->fC[i]);
         if (obj != NULL) {
-            switch (M2C_FIELD(obj, s32 *, 0x94)) {
+            switch (obj->f94) {
             case 2:
-                if (a <= max) { M2C_FIELD((u8 *)arg0 + i * 4, s32 *, 0x2C) = a; a++; }
-                else { M2C_FIELD((u8 *)arg0 + i * 4, s32 *, 0x2C) = b; b++; }
+                if (a <= max) { (((T_fn_80369F88_arg0 *)arg0)->f2C[i]) = a; a++; }
+                else { (((T_fn_80369F88_arg0 *)arg0)->f2C[i]) = b; b++; }
                 break;
             case 3: case 4: case 5: case 6:
-                M2C_FIELD((u8 *)arg0 + i * 4, s32 *, 0x2C) = b; b++; break;
+                (((T_fn_80369F88_arg0 *)arg0)->f2C[i]) = b; b++; break;
             }
         }
     }

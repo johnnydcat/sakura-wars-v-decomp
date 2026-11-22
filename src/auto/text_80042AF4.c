@@ -6,10 +6,40 @@
     s32 f0; \
     void *f4; \
     u8 p8[0x1C]; \
-    void *f24; \
-    void *f28; \
+    struct Obj803E5DB8_f24 *f24; \
+    struct Obj803E5DB8_f28 *f28; \
     void *f2C;
 typedef struct Obj803E5DB8 { Obj803E5DB8_MEMBERS } Obj803E5DB8;
+/* pointee structs (pointer analysis, s58) */
+typedef struct Obj803E5DB8_f2C Obj803E5DB8_f2C;
+typedef struct Obj803E5DB8_f24 Obj803E5DB8_f24;
+typedef struct Obj803E5DB8_f28 Obj803E5DB8_f28;
+typedef struct Obj803E5DB8_f2C_f0 Obj803E5DB8_f2C_f0;
+typedef struct T_fn_80042CE8_arg0 T_fn_80042CE8_arg0;
+typedef struct T_80042AF4_5 T_80042AF4_5;
+#define Obj803E5DB8_f2C_MEMBERS \
+    struct Obj803E5DB8_f2C_f0 *f0; \
+    u32 f4;
+struct Obj803E5DB8_f2C { Obj803E5DB8_f2C_MEMBERS };
+#define Obj803E5DB8_f24_MEMBERS \
+    u8 p0[0x30]; \
+    f32 f30;
+struct Obj803E5DB8_f24 { Obj803E5DB8_f24_MEMBERS };
+#define Obj803E5DB8_f28_MEMBERS \
+    u8 p0[0x56]; \
+    u16 f56;
+struct Obj803E5DB8_f28 { Obj803E5DB8_f28_MEMBERS };
+#define Obj803E5DB8_f2C_f0_MEMBERS \
+    u32 f0; \
+    struct T_80042AF4_5 **f4;
+struct Obj803E5DB8_f2C_f0 { Obj803E5DB8_f2C_f0_MEMBERS };
+#define T_fn_80042CE8_arg0_MEMBERS \
+    u32 f0;
+struct T_fn_80042CE8_arg0 { T_fn_80042CE8_arg0_MEMBERS };
+#define T_80042AF4_5_MEMBERS \
+    u8 p0[0x4]; \
+    f32 *f4;
+struct T_80042AF4_5 { T_80042AF4_5_MEMBERS };
 extern void *lbl_803E5DB8[16];
 
 s32 fn_8038155C();
@@ -79,7 +109,7 @@ M2C_UNK fn_80042AF4(Obj803E5DB8 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
 
     fn_80022978(arg0);
     arg0->f4 = lbl_803E5DB8;
-    raw = *M2C_FIELD(arg0->f2C, u32 **, 0);
+    raw = *((u32 *)((Obj803E5DB8_f2C *)arg0->f2C)->f0);
     if ((((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 0) {
         arg0->f0 |= 0x40000000;
         return (M2C_UNK) arg0;
@@ -131,7 +161,7 @@ void fn_80042C6C(Obj803E5DB8 *arg0, f32 farg0) {
     flags = arg0->f0;
     if (!(flags & 0x40000000)) {
         if (flags & 1) {
-            raw = M2C_FIELD(arg0->f2C, u32 *, 4);
+            raw = ((Obj803E5DB8_f2C *)arg0->f2C)->f4;
             if ((s32) (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 4 && 0.0f != farg0) {
                 fn_80042D48(arg0);
             }
@@ -140,11 +170,11 @@ void fn_80042C6C(Obj803E5DB8 *arg0, f32 farg0) {
     }
 }
 
-void fn_80042CE8(void *arg0) {
+void fn_80042CE8(T_fn_80042CE8_arg0 *arg0) {
     M2C_UNK fn_80022D84(void *);
 
     if (fn_80022D84(arg0) == 0) {
-        M2C_FIELD(arg0, u32 *, 0) &= 0xEFFFFFFF;
+        arg0->f0 &= 0xEFFFFFFF;
     }
 }
 
@@ -170,9 +200,9 @@ void fn_80042D48(void *arg0) {
     M2C_UNK fn_8039EA48(s32, s32, s32, s32, s32);
     
     Vec4W_80050C8C va, vb;
-    void *table;
-    void *obj;
-    void *other;
+    Obj803E5DB8_f2C_f0 *table;
+    Obj803E5DB8_f28 *obj;
+    Obj803E5DB8_f24 *other;
     u32 randomRaw;
     u32 raw;
     u32 count;
@@ -184,8 +214,8 @@ void fn_80042D48(void *arg0) {
     f32 *entry;
     f32 time; f32 y,z,x;
 
-    raw = M2C_FIELD(((Obj803E5DB8 *)arg0)->f2C, u32 *, 4);
-    table = M2C_FIELD(((Obj803E5DB8 *)arg0)->f2C, void **, 0);
+    raw = ((Obj803E5DB8_f2C *)((Obj803E5DB8 *)arg0)->f2C)->f4;
+    table = ((Obj803E5DB8_f2C *)((Obj803E5DB8 *)arg0)->f2C)->f0;
     kind = ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000));
     if (kind >= 3 && kind <= 4) goto random_index;
     if (kind == 0) goto sequential_index; /* goto ladder: a switch compiles to a different compare sequence */
@@ -194,30 +224,30 @@ void fn_80042D48(void *arg0) {
     goto selected;
     {
     sequential_index:
-        raw = M2C_FIELD(table, u32 *, 0);
-        idx = M2C_FIELD(((Obj803E5DB8 *)arg0)->f28, u16 *, 0x56) % (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
+        raw = table->f0;
+        idx = ((Obj803E5DB8_f28 *)((Obj803E5DB8 *)arg0)->f28)->f56 % (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
         goto selected;
     time_index:
-        firstOff = M2C_FIELD(((Obj803E5DB8 *)arg0)->f28, u16 *, 0x56);
+        firstOff = ((Obj803E5DB8_f28 *)((Obj803E5DB8 *)arg0)->f28)->f56;
         time = fn_80022D94(arg0);
         idx = fn_8038155C();
         fn_800233DC(idx + firstOff);
     object_index:
         other = ((Obj803E5DB8 *)arg0)->f24;
         obj = ((Obj803E5DB8 *)arg0)->f28;
-        time = M2C_FIELD(other, f32 *, 0x30);
-        off = M2C_FIELD(obj, u16 *, 0x56);
-        count = M2C_FIELD(table, u32 *, 0);
+        time = other->f30;
+        off = obj->f56;
+        count = table->f0;
         idx = fn_8038155C(obj, other, time);
         idx = fn_800233DC(idx + off) % (((count >> 24) | ((count >> 8) & 0xFF00)) | ((count << 24) | ((count << 8) & 0xFF0000)));
         goto selected;
     random_index:
-        randomRaw = M2C_FIELD(table, u32 *, 0);
+        randomRaw = table->f0;
         idx = fn_8039E1C8(((randomRaw >> 24) | ((randomRaw >> 8) & 0xFF00)) | ((randomRaw << 24) | ((randomRaw << 8) & 0xFF0000)));
         goto selected;
     }
 selected:
-    entry = M2C_FIELD(M2C_FIELD(table, void ***, 4)[idx], f32 **, 4);
+    entry = table->f4[idx]->f4;
     fn_8039E28C((u8 *) arg0 + 0x30);
     SetVec4W_80050C8C(&va, (x=SwapF32p_8004747C(&entry[0])), (y=SwapF32p_8004747C(&entry[1])), (z=SwapF32p_8004747C(&entry[2])));
     fn_8039E338((s32) arg0 + 0x30, (s32) arg0 + 0x30, (s32) &va);

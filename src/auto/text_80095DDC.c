@@ -14,6 +14,42 @@
     u8 p5C[0x38]; \
     f32 f94;
 typedef struct Obj803EACE8 { Obj803EACE8_MEMBERS } Obj803EACE8;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_8043B210 T_lbl_8043B210;
+typedef struct T_lbl_803EAC80 T_lbl_803EAC80;
+typedef struct T_fn_80095EDC_obj T_fn_80095EDC_obj;
+#define T_lbl_8043B210_MEMBERS \
+    u32 f0; \
+    u8 p4[0x40]; \
+    f32 f44;
+struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
+#define T_lbl_803EAC80_MEMBERS \
+    u8 unused;
+struct T_lbl_803EAC80 { T_lbl_803EAC80_MEMBERS };
+#define T_fn_80095EDC_obj_MEMBERS \
+    u8 p0[0x1C]; \
+    s32 f1C;
+struct T_fn_80095EDC_obj { T_fn_80095EDC_obj_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_803EAC80_2 T_lbl_803EAC80_2;
+#define T_lbl_803EAC80_2_MEMBERS \
+    u8 unused;
+struct T_lbl_803EAC80_2 { T_lbl_803EAC80_2_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_803EAC80_3 T_lbl_803EAC80_3;
+#define T_lbl_803EAC80_3_MEMBERS \
+    u8 unused;
+struct T_lbl_803EAC80_3 { T_lbl_803EAC80_3_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_803EAC80_4 T_lbl_803EAC80_4;
+#define T_lbl_803EAC80_4_MEMBERS \
+    u8 unused;
+struct T_lbl_803EAC80_4 { T_lbl_803EAC80_4_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_803EAC80_5 T_lbl_803EAC80_5;
+#define T_lbl_803EAC80_5_MEMBERS \
+    u8 unused;
+struct T_lbl_803EAC80_5 { T_lbl_803EAC80_5_MEMBERS };
 extern M2C_UNK lbl_803EAC80[];
 extern M2C_UNK lbl_803EACA8[];
 extern void *lbl_803EACE8[];
@@ -71,7 +107,7 @@ s32 mask;
 s32 handle;
 s32 enabled;
 f32 elapsed, duration;
-void *obj;
+T_fn_80095EDC_obj *obj;
 switch(arg0->f58) {
 case 0:
 if(arg0->f34<2) arg0->f3C=0;
@@ -80,14 +116,14 @@ arg0->f94=0.0f;
 arg0->f58++;
 break;
 case 1:
-elapsed=arg0->f94+(f32)M2C_FIELD(lbl_8043B210,u32 *,0)*M2C_FIELD(lbl_8043B210,f32 *,0x44);
+elapsed=arg0->f94+(f32)((T_lbl_8043B210 *)lbl_8043B210)->f0*((T_lbl_8043B210 *)lbl_8043B210)->f44;
 duration=arg0->f38;
 enabled=arg0->f3C;
 handle=arg0->f40;
 arg0->f94=elapsed;
 if(elapsed>=duration || (enabled!=0 && (mask=0x1000000,fn_80092B6C(0,mask)!=0))) {
 obj=fn_800A3CB4(fn_800A6B60(),handle);
-if(obj!=NULL) M2C_FIELD(obj,s32 *,0x1C)--;
+if(obj!=NULL) obj->f1C--;
 sp8=0;
 fn_8009429C(arg0,&sp8);
 }

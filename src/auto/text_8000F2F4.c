@@ -35,6 +35,21 @@ typedef struct S8000F540 { S8000F540_MEMBERS } S8000F540;
     u32 f34; \
     u32 f38;
 typedef struct S8000F540_p1 { S8000F540_p1_MEMBERS } S8000F540_p1;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_8043B210 T_lbl_8043B210;
+typedef struct T_fn_8000F2F4_base T_fn_8000F2F4_base;
+#define T_lbl_8043B210_MEMBERS \
+    u32 f0; \
+    u8 p4[0x4C]; \
+    s32 f50; \
+    s32 f54; \
+    s32 f58; \
+    s32 f5C;
+struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
+#define T_fn_8000F2F4_base_MEMBERS \
+    u8 p0[0x8]; \
+    void *f8;
+struct T_fn_8000F2F4_base { T_fn_8000F2F4_base_MEMBERS };
 
 extern s32 lbl_8056FDA0;
 
@@ -70,7 +85,7 @@ s32 fn_8000F2F4(s32 arg0) {
 
     base = fn_80017BB0();
     id = fn_800160B0();
-    entry = M2C_FIELD(base, Entry **, 8);
+    entry = ((T_fn_8000F2F4_base *)base)->f8;
     if (id == -1) {
         id = arg0;
     }
@@ -91,7 +106,7 @@ s32 fn_8000F2F4(s32 arg0) {
 void fn_8000F39C(const void *arg0) {
 extern s32 lbl_8043B210[24];
 const Unk8000F39C *src = (const Unk8000F39C *)arg0;
-M2C_FIELD(lbl_8043B210,u32*,0) = src->unk0;
+((T_lbl_8043B210 *)lbl_8043B210)->f0 = src->unk0;
 ((Unk8000F39C *)lbl_8043B210)->unk4 = src->unk4;
 ((Unk8000F39C *)lbl_8043B210)->unk6 = src->unk6;
 ((Unk8000F39C *)lbl_8043B210)->unk8 = src->unk8;
@@ -128,15 +143,15 @@ void fn_8000F4B0(s32 arg0) {
     temp = fn_8000F60C(1);
     size = fn_8000F660(1);
     temp = (size + temp) - arg0;
-    M2C_FIELD(lbl_8043B210, s32 *, 0x58) = temp;
-    M2C_FIELD(lbl_8043B210, s32 *, 0x5C) = arg0;
-    M2C_FIELD(lbl_8043B210, s32 *, 0x50) = fn_8000F660(1);
-    M2C_FIELD(lbl_8043B210, s32 *, 0x54) = temp - fn_8000F660(1);
+    ((T_lbl_8043B210 *)lbl_8043B210)->f58 = temp;
+    ((T_lbl_8043B210 *)lbl_8043B210)->f5C = arg0;
+    ((T_lbl_8043B210 *)lbl_8043B210)->f50 = fn_8000F660(1);
+    ((T_lbl_8043B210 *)lbl_8043B210)->f54 = temp - fn_8000F660(1);
 }
 
 s32 fn_8000F530(void) {
     extern s32 lbl_8043B210[24];
-    return M2C_FIELD(lbl_8043B210, s32 *, 0x54);
+    return ((T_lbl_8043B210 *)lbl_8043B210)->f54;
 }
 
 s32 fn_8000F540(S8000F540 *arg0, S8000F540_p1 *arg1) {

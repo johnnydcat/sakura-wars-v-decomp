@@ -11,10 +11,34 @@ extern "C" {
     u8 p8[0x14]; \
     void *f1C; \
     u8 p20[0xC]; \
-    void *f2C; \
+    struct Obj803E64F8_f2C *f2C; \
     struct S80022E70 *f30; \
     f32 f34;
 typedef struct Obj803E64F8 { Obj803E64F8_MEMBERS } Obj803E64F8;
+/* pointee structs (pointer analysis, s58) */
+typedef struct Obj803E64F8_f30 Obj803E64F8_f30;
+typedef struct Obj803E64F8_f2C Obj803E64F8_f2C;
+typedef struct Obj803E64F8_f2C_f0 Obj803E64F8_f2C_f0;
+typedef struct T_fn_8004BC68_arg0 T_fn_8004BC68_arg0;
+#define Obj803E64F8_f30_MEMBERS \
+    u8 p0[0x1C]; \
+    struct Obj803E64F8_f30 *f1C;
+struct Obj803E64F8_f30 { Obj803E64F8_f30_MEMBERS };
+#define Obj803E64F8_f2C_MEMBERS \
+    struct Obj803E64F8_f2C_f0 *f0; \
+    f32 f4; \
+    u32 f8; \
+    u32 fC; \
+    f32 f10; \
+    f32 f14;
+struct Obj803E64F8_f2C { Obj803E64F8_f2C_MEMBERS };
+#define Obj803E64F8_f2C_f0_MEMBERS \
+    u32 f0; \
+    u32 f4;
+struct Obj803E64F8_f2C_f0 { Obj803E64F8_f2C_f0_MEMBERS };
+#define T_fn_8004BC68_arg0_MEMBERS \
+    u32 f0;
+struct T_fn_8004BC68_arg0 { T_fn_8004BC68_arg0_MEMBERS };
 extern void *lbl_803E64F8[16];
 
 extern s32 lbl_8056FDA0;
@@ -68,7 +92,6 @@ void fn_80022E60(void *arg0);
 
 void fn_800233D8(void);
 
-#define U(o) M2C_FIELD(arg0
 
 void *fn_8004BA20(Obj803E64F8 *arg0, void *unused1, s32 unused2, s32 unused3) {
  void *fn_80022978(void *, void *, s32, s32);
@@ -81,7 +104,7 @@ void *fn_8004BA20(Obj803E64F8 *arg0, void *unused1, s32 unused2, s32 unused3) {
  fn_80022E60(arg0);
  p=((u32**)arg0->f2C);
  x=*p[0];
- if(ABDA_SWAP32(x)<1U) { M2C_FIELD(arg0,u32*,0)|=0x40000000; return arg0; }
+ if(ABDA_SWAP32(x)<1U) { arg0->f0|=0x40000000; return arg0; }
  arg0->f30 = 0;
  arg0->f34=0.0f;
  return arg0;
@@ -119,7 +142,7 @@ void fn_8004BB70(Obj803E64F8 *arg0) {
 
     arg0->f30 = (S80022E70 *)arg0->f1C;
     while (arg0->f30 != NULL && fn_80022E70(arg0->f30) != 0) {
-        arg0->f30 = (S80022E70 *)M2C_FIELD(arg0->f30, void **, 0x1C);
+        arg0->f30 = (S80022E70 *)((Obj803E64F8_f30 *)arg0->f30)->f1C;
     }
     if (arg0->f30 != NULL) {
         arg0->f0 = (s32) (arg0->f0 | 0x10000000);
@@ -134,20 +157,31 @@ void fn_8004BBF0(Obj803E64F8 *arg0) {
     f32 t;
 
     if (!(arg0->f0 & 0x40000000)) {
-        raw = M2C_FIELD(arg0->f2C, u32 *, 8);
+        raw = arg0->f2C->f8;
         t = fn_80022DB8(arg0, ABDA_SWAP32(raw));
-        arg0->f34 = t * SwapF32p_8004747C(&M2C_FIELD(arg0->f2C, f32 *, 4));
+        arg0->f34 = t * SwapF32p_8004747C(&arg0->f2C->f4);
     }
 }
 
-void fn_8004BC68(void *arg0) {
+void fn_8004BC68(T_fn_8004BC68_arg0 *arg0) {
     M2C_UNK fn_80022D84(void *);
 
     if (fn_80022D84(arg0) == 0) {
-        M2C_FIELD(arg0, u32 *, 0) &= 0xEFFFFFFF;
+        arg0->f0 &= 0xEFFFFFFF;
     }
 }
 
+typedef struct T_fn_8004BCA8_off {
+    u32 f0;
+} T_fn_8004BCA8_off;
+
+typedef struct T_fn_8004BCA8_val {
+    u8 pad0[0x4];
+    struct T_fn_8004BCA8_f4 *f4;
+} T_fn_8004BCA8_val;
+typedef struct T_fn_8004BCA8_f4 {
+    u32 f0;
+} T_fn_8004BCA8_f4;
 void fn_8004BCA8(Obj803E64F8 *arg0) {
  u32 ub;
  f32 vb;
@@ -155,7 +189,7 @@ void fn_8004BCA8(Obj803E64F8 *arg0) {
  f32 va;
  f32 value;
  u32 raw;
- void *data;
+ Obj803E64F8_f2C *data;
  u32 flags;
  u32 off;
  u32 count;
@@ -165,22 +199,22 @@ void fn_8004BCA8(Obj803E64F8 *arg0) {
  flags=((u32)arg0->f0);
  if((flags&0x40000000)||!(flags&0x10000000)) return;
  data=arg0->f2C;
- va=M2C_FIELD(data,f32 *,0x14);
- raw=M2C_FIELD(data,u32 *,0xC);
+ va=data->f14;
+ raw=data->fC;
  ua=SwapU32p_8004747C(&va);
  va=*(f32 *)&ua;
- vb=M2C_FIELD(data,f32 *,0x10);
+ vb=data->f10;
  ub=SwapU32p_8004747C(&vb);
  vb=*(f32 *)&ub;
  value=fn_80023768(arg0->f34,((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF),vb,va);
  i = 0;
  off = 0;
- val = M2C_FIELD(M2C_FIELD(arg0->f2C, u32 **, 0), u32 *, 0);
+ val = ((Obj803E64F8_f2C_f0 *)((u32 *)arg0->f2C->f0))->f0;
  count = ((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF);
  while (i < count) {
   obj = arg0->f30;
-  val = M2C_FIELD((u8 *) M2C_FIELD(M2C_FIELD(arg0->f2C, u32 **, 0), u32 *, 4) + off, u32 *, 0);
-  val = M2C_FIELD((u8 *) M2C_FIELD((u8 *) val + 4, u32 *, 0), u32 *, 0);
+  val = ((T_fn_8004BCA8_off *)((u8 *) ((Obj803E64F8_f2C_f0 *)((u32 *)arg0->f2C->f0))->f4 + off))->f0;
+  val = ((T_fn_8004BCA8_val *)val)->f4->f0;
   ((Obj803E5180V *)obj)->m800233D8(((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF), value);
   off += 4;
   i += 1;

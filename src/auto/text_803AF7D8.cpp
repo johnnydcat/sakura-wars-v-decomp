@@ -12,6 +12,12 @@ extern "C" {
     u8 p0[0x4]; \
     s32 f4;
 typedef struct S803AFE7C { S803AFE7C_MEMBERS } S803AFE7C;
+/* pointee structs (pointer analysis, s58) */
+typedef struct Obj80439FA0_f28 Obj80439FA0_f28;
+#define Obj80439FA0_f28_MEMBERS \
+    u8 p0[0x4]; \
+    u32 f4;
+struct Obj80439FA0_f28 { Obj80439FA0_f28_MEMBERS };
 
 M2C_UNK fn_80379EB8(const char *, ...);
 
@@ -214,7 +220,7 @@ void fn_803AFD60(Obj80439FA0 *arg0) {
         if (flags & 0x80000000) {
             child = (Obj803DF4E0V *)arg0->f28;
             if (child != NULL) {
-                if (M2C_FIELD(child, u32 *, 4) & 0x40000000) {
+                if (((Obj80439FA0_f28 *)child)->f4 & 0x40000000) {
                     do {
                         child = (Obj803DF4E0V *)arg0->f28;
                         delete child;
@@ -223,7 +229,7 @@ void fn_803AFD60(Obj80439FA0 *arg0) {
                     } while (fn_803AFC18(arg0) == 0);
                     return;
                 }
-                if (M2C_FIELD(child, u32 *, 4) & 0x80000000) {
+                if (((Obj80439FA0_f28 *)child)->f4 & 0x80000000) {
                     return;
                 }
                 delete child;

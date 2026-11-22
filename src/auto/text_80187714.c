@@ -4,23 +4,6 @@
 #include "cls/Obj80406178.h"
 #include "cls/Obj803E70C4.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S_Actor_SetPosFrom_80187714: first parameter of Actor_SetPosFrom, Actor_SetRotFrom */
-#define S_Actor_SetPosFrom_80187714_MEMBERS \
-    u8 p0[0xA4]; \
-    u32 fA4; \
-    u8 pA8[0x8]; \
-    u32 fB0; \
-    u8 pB4[0x8]; \
-    f32 fBC; \
-    f32 fC0; \
-    f32 fC4; \
-    f32 fC8; \
-    u8 pCC[0x20]; \
-    s32 fEC; \
-    s32 fF0; \
-    s32 fF4; \
-    s32 fF8;
-typedef struct S_Actor_SetPosFrom_80187714 { S_Actor_SetPosFrom_80187714_MEMBERS } S_Actor_SetPosFrom_80187714;
 /* S_fn_80197728_80187714: first parameter of fn_80197728 */
 #define S_fn_80197728_80187714_MEMBERS \
     u8 p0[0x4C]; \
@@ -28,15 +11,38 @@ typedef struct S_Actor_SetPosFrom_80187714 { S_Actor_SetPosFrom_80187714_MEMBERS
     u8 p50[0x10]; \
     s32 f60;
 typedef struct S_fn_80197728_80187714 { S_fn_80197728_80187714_MEMBERS } S_fn_80197728_80187714;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
+typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
+typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
+typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
+#define T_lbl_8056FF88_MEMBERS \
+    u8 p0[0x80]; \
+    void *f80;
+struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
+#define T_lbl_8056FFBC_MEMBERS \
+    u8 p0[0x50]; \
+    struct T_lbl_8056FFBC_f50 *f50; \
+    u8 p54[0xC]; \
+    s32 f60;
+struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
+#define T_lbl_8056FF68_MEMBERS \
+    u8 p0[0x8]; \
+    s32 f8;
+struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
+#define T_lbl_8056FFBC_f50_MEMBERS \
+    u8 p0[0x20]; \
+    void *f20;
+struct T_lbl_8056FFBC_f50 { T_lbl_8056FFBC_f50_MEMBERS };
 
 typedef void VOID;
 
 void *fn_8000D760(s32);
 
-extern void *lbl_8056FFBC;
+extern T_lbl_8056FFBC *lbl_8056FFBC;
 
 extern s32 lbl_8056FF68;
-extern void *lbl_8056FF88;
+extern T_lbl_8056FF88 *lbl_8056FF88;
 
 M2C_UNK fn_801751E8(void *);
 
@@ -53,7 +59,6 @@ void fn_8037EEDC(void *, s32, s32);
 
 M2C_UNK fn_80175CB0(s32, u8 *, s32);
 
-static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,offset):0; }
 
 M2C_UNK fn_80175CA0(s32, void *, s32, s32);
 M2C_UNK fn_80143794(void *, u8 *, s32, s32, s32);
@@ -93,6 +98,10 @@ void *fn_80187768(Obj80405118 *arg0, s32 arg1) {
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
+typedef struct T_fn_801877E8_deref_offset {
+    u8 pad0[0x78];
+    s32 f78;
+} T_fn_801877E8_deref_offset;
 s32 fn_801877E8(Obj80405118 *arg0) {
 s32 fn_800A8804(void*);
 s32 fn_800A8A70(void*,u32);
@@ -101,7 +110,7 @@ void fn_8006063C(void*,void*);
 void *fn_8000D7B8(s32);
 void *fn_8000D760(s32);
 void fn_80174E00(void*,s32);
-extern void *lbl_8056FFBC;
+extern T_lbl_8056FFBC *lbl_8056FFBC;
 extern s32 lbl_8056FF68;
 ReqB value;
 u32 count;
@@ -121,9 +130,9 @@ p=fn_8000D760(0x88);
 if(p) p=((void *(*)(void*,s32))fn_80174E00)(p,2);
 *(void**)((u8*)arg0->f3C+offset)=p;
 if(!*(void**)((u8*)arg0->f3C+offset)) goto fail;
-M2C_FIELD(*(void**)((u8*)arg0->f3C+offset),s32*,0x78)=fn_800A8A70((u8*)arg0+0x14,i);
-world=M2C_FIELD(lbl_8056FFBC,void**,0x50);
-if(world) entry=(u8*)M2C_FIELD(world,void**,0x20)+M2C_FIELD((void*)lbl_8056FF68,s32*,8)*0x17C;
+((T_fn_801877E8_deref_offset *)(*(void**)((u8*)arg0->f3C+offset)))->f78=fn_800A8A70((u8*)arg0+0x14,i);
+world=lbl_8056FFBC->f50;
+if(world) entry=(u8*)((T_lbl_8056FFBC_f50 *)world)->f20+((T_lbl_8056FF68 *)((void*)lbl_8056FF68))->f8*0x17C;
 else entry=0;
 if(fn_800A8AD0((u8*)arg0+0x14,&value,i,entry ? (u8*)entry+0xD0 : 0)) {
 dest=*(void**)((u8*)arg0->f3C+offset);
@@ -165,9 +174,9 @@ M2C_UNK fn_80187980(Obj80405118 *arg0) {
 }
 
 VOID fn_80187A18(Obj80405118 *arg0, s32 arg1) {
-    extern void *lbl_8056FFBC;
+    extern T_lbl_8056FFBC *lbl_8056FFBC;
     extern s32 lbl_8056FF68;
-    extern void *lbl_8056FF88;
+    extern T_lbl_8056FF88 *lbl_8056FF88;
     s32 fn_801866F0(void *, s32);
     u32 i;
     u32 j;
@@ -179,9 +188,9 @@ VOID fn_80187A18(Obj80405118 *arg0, s32 arg1) {
     if (((u8**)arg0->f3C) != NULL) {
         count = arg0->f30;
         for (i = 0; i < count; i++) {
-            fn_80175CA0(M2C_FIELD(lbl_8056FFBC, s32 *, 0x60), ((u8**)arg0->f3C)[i], 1, arg1);
+            fn_80175CA0(lbl_8056FFBC->f60, ((u8**)arg0->f3C)[i], 1, arg1);
         }
-        obj = lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x80) : NULL;
+        obj = lbl_8056FF88 != NULL ? lbl_8056FF88->f80 : NULL;
         if (obj != NULL) {
             obj = (void *) fn_801866F0(obj, ((s32 *) lbl_8056FF68)[2]);
             if (obj != NULL) {
@@ -197,9 +206,9 @@ VOID fn_80187A18(Obj80405118 *arg0, s32 arg1) {
 }
 
 void fn_80187B08(Obj80405118 *arg0) {
-    extern void *lbl_8056FFBC;
+    extern T_lbl_8056FFBC *lbl_8056FFBC;
     extern s32 lbl_8056FF68;
-    extern void *lbl_8056FF88;
+    extern T_lbl_8056FF88 *lbl_8056FF88;
     M2C_UNK fn_801751E8(void *);
     s32 fn_801866F0(void *, s32);
     s32 zero;
@@ -213,9 +222,9 @@ void fn_80187B08(Obj80405118 *arg0) {
     if (((u8**)arg0->f3C) != NULL) {
         count = arg0->f30;
         for (i = 0; i < count; i++) {
-            fn_80175CB0(M2C_FIELD(lbl_8056FFBC, s32 *, 0x60), ((u8**)arg0->f3C)[i], 1);
+            fn_80175CB0(lbl_8056FFBC->f60, ((u8**)arg0->f3C)[i], 1);
         }
-        obj = lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x80) : NULL;
+        obj = lbl_8056FF88 != NULL ? lbl_8056FF88->f80 : NULL;
         if (obj != NULL && fn_801866F0(obj, ((s32 *) lbl_8056FF68)[2]) != 0) {
             count2 = arg0->f30;
             zero = 0;
@@ -232,7 +241,7 @@ void fn_80187B08(Obj80405118 *arg0) {
 void fn_80187BE0(Obj80405118 *arg0) {
 s32 fn_800A8AD0(void*,ReqB*,u32,void*);
 void fn_8006063C(void*,void*);
-extern void *lbl_8056FFBC;
+extern T_lbl_8056FFBC *lbl_8056FFBC;
 extern s32 lbl_8056FF68;
 ReqB value;
 u32 offset;
@@ -240,8 +249,8 @@ u32 count=arg0->f30;
 u32 i;
 void *p,*entry,*dest;
 for(i=0,offset=0;i<count;offset+=4,i++) {
-p=M2C_FIELD(lbl_8056FFBC,void**,0x50);
-if(p) entry=(u8*)M2C_FIELD(p,void**,0x20)+M2C_FIELD((void*)lbl_8056FF68,s32*,8)*0x17C;
+p=lbl_8056FFBC->f50;
+if(p) entry=(u8*)((T_lbl_8056FFBC_f50 *)p)->f20+((T_lbl_8056FF68 *)((void*)lbl_8056FF68))->f8*0x17C;
 else entry=0;
 
 if(fn_800A8AD0((u8*)arg0+0x14,&value,i,entry ? (u8*)entry+0xD0 : 0)) {

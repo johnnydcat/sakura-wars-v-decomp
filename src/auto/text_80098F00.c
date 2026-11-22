@@ -23,9 +23,6 @@ typedef struct S8009A2A0 { S8009A2A0_MEMBERS } S8009A2A0;
     u8 p0[0x34]; \
     void *f34;
 typedef struct S8009A3D0 { S8009A3D0_MEMBERS } S8009A3D0;
-/* S8009A498: first parameter of fn_8009A498 */
-#define S8009A498_MEMBERS
-typedef struct S8009A498 { u8 unused; } S8009A498;
 /* S8009A554: first parameter of fn_8009A554 */
 #define S8009A554_MEMBERS \
     u8 p0[0x34]; \
@@ -376,14 +373,14 @@ void fn_80098FDC(Obj803EB2E0 *arg0, s32 arg1, s32 arg2) {
 
 s32 fn_80098FE8(const void *arg0, s32 arg1) {
     void *fn_800A5A90(s32, s32);
-    void *temp_r3;
+    T_fn_80098FE8_temp_r3 *temp_r3;
     u32 value;
 
     temp_r3 = fn_800A5A90(((Obj803EB2E0 *)arg0)->f0, ((T_fn_80098FE8_arg0 *)arg0)->f4);
-    if (arg1 < 0 || arg1 >= ((T_fn_80098FE8_temp_r3 *)temp_r3)->f8) {
+    if (arg1 < 0 || arg1 >= temp_r3->f8) {
         return -1;
     }
-    value = ((u32 *) ((u8 *) temp_r3 + ((T_fn_80098FE8_temp_r3 *)temp_r3)->f4))[arg1];
+    value = ((u32 *) ((u8 *) temp_r3 + temp_r3->f4))[arg1];
     return (value << 24) | ((value << 8) & 0xFF0000) | ((value >> 8) & 0xFF00) | (value >> 24);
 }
 
@@ -524,6 +521,10 @@ fn_80099BC4((s32)arg0,(s32)dest+bytes);
 return 1;
 }
 
+typedef struct T_fn_800994A0_byte {
+    u8 pad0[0x24];
+    u8 f24;
+} T_fn_800994A0_byte;
 void fn_800994A0(void **arg0,s32 arg1,s32 arg2,s32 arg3) {
  void fn_80099AA4(void**,s32);
  void *fn_80099BD4(void**,s32);
@@ -533,30 +534,34 @@ void fn_800994A0(void **arg0,s32 arg1,s32 arg2,s32 arg3) {
  void *ref;
  s32 byte;
  s32 bit;
- void *entry;
+ T_fn_80099BD4_entry *entry;
  fn_80099AA4(&ref,arg1);
  if((ref?((T_fn_800994A0_p *)ref)->f4:0)<=0) {{void *p=ref; if(p && --((T_fn_800994A0_p *)p)->f8==0) fn_8037D0E8(p,0);} return;}
  entry=fn_80099BD4(arg0,arg1);
  if(!entry) {fn_8000ED4C(lbl_803B8960+0x51); {void *p=ref; if(p && --((T_fn_800994A0_p *)p)->f8==0) fn_8037D0E8(p,0);} return;}
- if(arg2<0 || arg2>=((T_fn_80099BD4_entry *)entry)->f1C) {fn_8000ED4C(lbl_803B8960+0x65); {void *p=ref; if(p && --((T_fn_800994A0_p *)p)->f8==0) fn_8037D0E8(p,0);} return;}
+ if(arg2<0 || arg2>=entry->f1C) {fn_8000ED4C(lbl_803B8960+0x65); {void *p=ref; if(p && --((T_fn_800994A0_p *)p)->f8==0) fn_8037D0E8(p,0);} return;}
  if(!fn_80099A24(arg2,&byte,&bit)) {{void *p=ref; if(p && --((T_fn_800994A0_p *)p)->f8==0) fn_8037D0E8(p,0);} return;}
- if(arg3) M2C_FIELD((u8*)entry+byte,u8*,0x24)=(1<<bit)|M2C_FIELD((u8*)entry+byte,u8*,0x24);
- else M2C_FIELD((u8*)entry+byte,u8*,0x24)&=~(1<<bit);
+ if(arg3) ((T_fn_800994A0_byte *)((u8*)entry+byte))->f24=(1<<bit)|((T_fn_800994A0_byte *)((u8*)entry+byte))->f24;
+ else ((T_fn_800994A0_byte *)((u8*)entry+byte))->f24&=~(1<<bit);
  {void *p=ref; if(p && --((T_fn_800994A0_p *)p)->f8==0) fn_8037D0E8(p,0);}
 }
 
+typedef struct T_fn_80099690_spC {
+    u8 pad0[0x24];
+    u8 f24;
+} T_fn_80099690_spC;
 s32 fn_80099690(void **arg0,s32 arg1,s32 arg2) {
 void fn_80099AA4(void **,s32); void *fn_80099BD4(void**,s32); s32 fn_80099A24(s32,s32*,s32*); M2C_UNK fn_8000ED4C(const char*,...);
 
 extern const char lbl_803B8960[];
-void *sp10; s32 spC; s32 sp8; void *obj; void *ref; s32 result;
+void *sp10; s32 spC; s32 sp8; T_fn_80099BD4_entry *obj; void *ref; s32 result;
 fn_80099AA4(&sp10,arg1);
 if ((sp10 ? ((T_fn_80099690_ref *)sp10)->f4:0)<=0) {ref=sp10; if (ref != NULL && --((T_fn_80099690_ref *)ref)->f8==0) fn_8037D0E8(ref,0); return 0;}
 obj=fn_80099BD4(arg0,arg1);
 if(!obj) {fn_8000ED4C(lbl_803B8960+0x51); ref=sp10; if (ref != NULL && --((T_fn_80099690_ref *)ref)->f8==0) fn_8037D0E8(ref,0); return 0;}
-if(arg2<0 || arg2>=((T_fn_80099BD4_entry *)obj)->f1C) {fn_8000ED4C(lbl_803B8960+0x65); ref=sp10; if (ref != NULL && --((T_fn_80099690_ref *)ref)->f8==0) fn_8037D0E8(ref,0); return 0;}
+if(arg2<0 || arg2>=obj->f1C) {fn_8000ED4C(lbl_803B8960+0x65); ref=sp10; if (ref != NULL && --((T_fn_80099690_ref *)ref)->f8==0) fn_8037D0E8(ref,0); return 0;}
 if(!fn_80099A24(arg2,&spC,&sp8)) {ref=sp10; if (ref != NULL && --((T_fn_80099690_ref *)ref)->f8==0) fn_8037D0E8(ref,0); return 0;}
-result=((1<<sp8)&M2C_FIELD((u8*)obj+spC,u8*,0x24))!=0;
+result=((1<<sp8)&((T_fn_80099690_spC *)((u8*)obj+spC))->f24)!=0;
 ref=sp10; if (ref != NULL && --((T_fn_80099690_ref *)ref)->f8==0) fn_8037D0E8(ref,0); return result;
 }
 

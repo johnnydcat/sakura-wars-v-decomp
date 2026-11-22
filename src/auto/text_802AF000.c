@@ -6,6 +6,114 @@
     u8 p0[0x8]; \
     u8 *f8;
 typedef struct S802AF640 { S802AF640_MEMBERS } S802AF640;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_802AF1B0_arg0 T_fn_802AF1B0_arg0;
+typedef struct T_fn_802AF1B0_arg0_f8 T_fn_802AF1B0_arg0_f8;
+typedef struct T_fn_802AF1B0_obj T_fn_802AF1B0_obj;
+typedef struct T_fn_802AF1B0_prev T_fn_802AF1B0_prev;
+typedef struct T_fn_802AF1B0_node T_fn_802AF1B0_node;
+typedef struct T_fn_802AF530_arg1 T_fn_802AF530_arg1;
+typedef struct T_fn_802AF530_node T_fn_802AF530_node;
+#define T_fn_802AF1B0_arg0_MEMBERS \
+    u8 p0[0x8]; \
+    struct T_fn_802AF1B0_arg0_f8 *f8; \
+    u8 pC[0x4]; \
+    s32 f10; \
+    u8 *f14;
+struct T_fn_802AF1B0_arg0 { T_fn_802AF1B0_arg0_MEMBERS };
+#define T_fn_802AF1B0_arg0_f8_MEMBERS \
+    u8 unused;
+struct T_fn_802AF1B0_arg0_f8 { T_fn_802AF1B0_arg0_f8_MEMBERS };
+#define T_fn_802AF1B0_obj_MEMBERS \
+    u8 p0[0x8C]; \
+    s32 f8C; \
+    s32 f90; \
+    void *f94; \
+    s32 f98; \
+    u8 p9C[0xC]; \
+    s32 fA8;
+struct T_fn_802AF1B0_obj { T_fn_802AF1B0_obj_MEMBERS };
+#define T_fn_802AF1B0_prev_MEMBERS \
+    u8 unused;
+struct T_fn_802AF1B0_prev { T_fn_802AF1B0_prev_MEMBERS };
+#define T_fn_802AF1B0_node_MEMBERS \
+    struct T_fn_802AF1B0_node *f0;
+struct T_fn_802AF1B0_node { T_fn_802AF1B0_node_MEMBERS };
+#define T_fn_802AF530_arg1_MEMBERS \
+    u8 p0[0xA8]; \
+    s32 fA8;
+struct T_fn_802AF530_arg1 { T_fn_802AF530_arg1_MEMBERS };
+#define T_fn_802AF530_node_MEMBERS \
+    struct T_fn_802AF530_node *f0;
+struct T_fn_802AF530_node { T_fn_802AF530_node_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_802AF1B0_prev_2 T_fn_802AF1B0_prev_2;
+typedef struct T_fn_802AF1B0_node_2 T_fn_802AF1B0_node_2;
+typedef struct T_fn_802AF530_node_2 T_fn_802AF530_node_2;
+typedef struct T_802AF000_3 T_802AF000_3;
+#define T_fn_802AF1B0_prev_2_MEMBERS \
+    u8 unused;
+struct T_fn_802AF1B0_prev_2 { T_fn_802AF1B0_prev_2_MEMBERS };
+#define T_fn_802AF1B0_node_2_MEMBERS \
+    u8 unused;
+struct T_fn_802AF1B0_node_2 { T_fn_802AF1B0_node_2_MEMBERS };
+#define T_fn_802AF530_node_2_MEMBERS \
+    u8 unused;
+struct T_fn_802AF530_node_2 { T_fn_802AF530_node_2_MEMBERS };
+#define T_802AF000_3_MEMBERS \
+    u8 unused;
+struct T_802AF000_3 { T_802AF000_3_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_802AF1B0_prev_3 T_fn_802AF1B0_prev_3;
+typedef struct T_fn_802AF1B0_node_3 T_fn_802AF1B0_node_3;
+typedef struct T_fn_802AF530_node_3 T_fn_802AF530_node_3;
+typedef struct T_802AF000_3_2 T_802AF000_3_2;
+#define T_fn_802AF1B0_prev_3_MEMBERS \
+    u8 unused;
+struct T_fn_802AF1B0_prev_3 { T_fn_802AF1B0_prev_3_MEMBERS };
+#define T_fn_802AF1B0_node_3_MEMBERS \
+    u8 unused;
+struct T_fn_802AF1B0_node_3 { T_fn_802AF1B0_node_3_MEMBERS };
+#define T_fn_802AF530_node_3_MEMBERS \
+    u8 unused;
+struct T_fn_802AF530_node_3 { T_fn_802AF530_node_3_MEMBERS };
+#define T_802AF000_3_2_MEMBERS \
+    u8 unused;
+struct T_802AF000_3_2 { T_802AF000_3_2_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_802AF1B0_prev_4 T_fn_802AF1B0_prev_4;
+typedef struct T_fn_802AF1B0_node_4 T_fn_802AF1B0_node_4;
+typedef struct T_fn_802AF530_node_4 T_fn_802AF530_node_4;
+typedef struct T_802AF000_3_3 T_802AF000_3_3;
+#define T_fn_802AF1B0_prev_4_MEMBERS \
+    u8 unused;
+struct T_fn_802AF1B0_prev_4 { T_fn_802AF1B0_prev_4_MEMBERS };
+#define T_fn_802AF1B0_node_4_MEMBERS \
+    u8 unused;
+struct T_fn_802AF1B0_node_4 { T_fn_802AF1B0_node_4_MEMBERS };
+#define T_fn_802AF530_node_4_MEMBERS \
+    u8 unused;
+struct T_fn_802AF530_node_4 { T_fn_802AF530_node_4_MEMBERS };
+#define T_802AF000_3_3_MEMBERS \
+    u8 unused;
+struct T_802AF000_3_3 { T_802AF000_3_3_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_802AF1B0_prev_5 T_fn_802AF1B0_prev_5;
+typedef struct T_fn_802AF1B0_node_5 T_fn_802AF1B0_node_5;
+typedef struct T_fn_802AF530_node_5 T_fn_802AF530_node_5;
+typedef struct T_802AF000_3_4 T_802AF000_3_4;
+#define T_fn_802AF1B0_prev_5_MEMBERS \
+    u8 unused;
+struct T_fn_802AF1B0_prev_5 { T_fn_802AF1B0_prev_5_MEMBERS };
+#define T_fn_802AF1B0_node_5_MEMBERS \
+    u8 unused;
+struct T_fn_802AF1B0_node_5 { T_fn_802AF1B0_node_5_MEMBERS };
+#define T_fn_802AF530_node_5_MEMBERS \
+    u8 unused;
+struct T_fn_802AF530_node_5 { T_fn_802AF530_node_5_MEMBERS };
+#define T_802AF000_3_4_MEMBERS \
+    u8 unused;
+struct T_802AF000_3_4 { T_802AF000_3_4_MEMBERS };
 
 void fn_802B1960(s32, s32);
 
@@ -137,31 +245,31 @@ s32 outer; s32 count; u8 *obj; u8 *node; u8 *end;
 ListNode *prev;
 u8 *arg0=self;
 outer=OSDisableInterrupts();
-if (M2C_FIELD(arg0,s32 *,0x10)==0) {
+if (((T_fn_802AF1B0_arg0 *)arg0)->f10==0) {
 count=0;
-if (M2C_FIELD(arg0,s32 *,0x10)==0) {
-obj=M2C_FIELD(arg0,u8 **,8)-0xFC;
-if(M2C_FIELD(M2C_FIELD(arg0,u8 **,8),s32 *,-0x54)>arg3) count=0;
+if (((T_fn_802AF1B0_arg0 *)arg0)->f10==0) {
+obj=((u8 *)((T_fn_802AF1B0_arg0 *)arg0)->f8)-0xFC;
+if(M2C_FIELD(((u8 *)((T_fn_802AF1B0_arg0 *)arg0)->f8),s32 *,-0x54)>arg3) count=0;
 else {
-count=M2C_FIELD(obj,s32 *,0x8C)*M2C_FIELD(obj,s32 *,0x90);
+count=((T_fn_802AF1B0_obj *)obj)->f8C*((T_fn_802AF1B0_obj *)obj)->f90;
 Stop__Q44nw4r3snd6detail5VoiceFv(obj);
 Free__Q44nw4r3snd6detail5VoiceFv(obj);
-if(M2C_FIELD(obj,void **,0x94)!=0)
-((void (*)(void *,s32,s32))M2C_FIELD(obj,void **,0x94))(obj,2,M2C_FIELD(obj,s32 *,0x98));
+if(((T_fn_802AF1B0_obj *)obj)->f94!=0)
+((void (*)(void *,s32,s32))((T_fn_802AF1B0_obj *)obj)->f94)(obj,2,((T_fn_802AF1B0_obj *)obj)->f98);
 }
 }
 if(count==0){OSRestoreInterrupts(outer);return 0;}
 }
-obj=M2C_FIELD(arg0,u8 **,0x14)-0xFC;
+obj=((T_fn_802AF1B0_arg0 *)arg0)->f14-0xFC;
 if(!Acquire__Q44nw4r3snd6detail5VoiceFiiiPFPQ44nw4r3snd6detail5VoiceQ54nw4r3snd6detail5Voice19VoiceCallbackStatusPv_vPv(obj,arg1,arg2,arg3,arg4,arg5)){OSRestoreInterrupts(outer);return 0;}
-M2C_FIELD(obj,s32 *,0xA8)=(u8)arg3;
+((T_fn_802AF1B0_obj *)obj)->fA8=(u8)arg3;
 count=OSDisableInterrupts();
 node=obj+0xFC;
 fn_802B1960((s32)arg0+0x10,(s32)node);
 iter.value=(ListNode *)(arg0+8);
-while(iter.value!=M2C_FIELD(arg0,ListNode **,8)){
+while(iter.value!=((ListNode *)((T_fn_802AF1B0_arg0 *)arg0)->f8)){
 prev=iter.value->prev;
-if(M2C_FIELD(prev,s32 *,-0x54)<=M2C_FIELD(obj,s32 *,0xA8))break;
+if(M2C_FIELD(prev,s32 *,-0x54)<=((T_fn_802AF1B0_obj *)obj)->fA8)break;
 iter=*(struct Iterator *)&prev;
 }
 pos=iter.value;
@@ -172,7 +280,7 @@ while(node!=end){
 u8 *cur=node-0xFC;
 if(M2C_FIELD(node,s32 *,-0x54)<=1)break;
 if(M2C_FIELD(node,s32 *,-0x54)!=255)UpdateVoicesPriority__Q44nw4r3snd6detail5VoiceFv(cur);
-node=M2C_FIELD(node,u8 **,0);
+node=((u8 *)((T_fn_802AF1B0_node *)node)->f0);
 }
 fn_8029B520(fn_8029B430(),obj);
 OSRestoreInterrupts(outer);
@@ -281,7 +389,7 @@ void fn_802AF530(u8 *arg0, u8 *arg1) {
     iter.value = (Link *) (arg0 + 8);
     while (iter.value != ((Link *) (arg0 + 8))->next) {
         Link *prev = iter.value->prev;
-        if (M2C_FIELD(prev, s32 *, -0x54) <= M2C_FIELD(arg1, s32 *, 0xA8)) {
+        if (M2C_FIELD(prev, s32 *, -0x54) <= ((T_fn_802AF530_arg1 *)arg1)->fA8) {
             break;
         }
         iter = *(struct Iterator *)&prev;
@@ -299,7 +407,7 @@ void fn_802AF530(u8 *arg0, u8 *arg1) {
             if (M2C_FIELD(node, s32 *, -0x54) != 0xFF) {
                 UpdateVoicesPriority__Q44nw4r3snd6detail5VoiceFv(obj);
             }
-            node = M2C_FIELD(node, u8 **, 0);
+            node = ((u8 *)((T_fn_802AF530_node *)node)->f0);
         }
     }
     OSRestoreInterrupts(outer);

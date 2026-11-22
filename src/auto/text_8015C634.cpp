@@ -44,47 +44,19 @@ typedef struct T8015CD40_self { T8015CD40_self_MEMBERS } T8015CD40_self;
     u8 p70[0x24]; \
     s32 f94;
 typedef struct T8015D1F0_arg2 { T8015D1F0_arg2_MEMBERS } T8015D1F0_arg2;
-/* T8015D1F0_b: object behind fn_8015D1F0:b (inferred from its accesses, s51) */
+/* T8015D1F0_b: first parameter of object behind fn_8015D1F0:b (inferred from its accesses, s51), object behind fn_8015D1F0:c (inferred from its accesses, s51), object behind fn_8015D498:b (inferred from its accesses, s51), object behind fn_8015D498:c (inferred from its accesses, s51), object behind fn_8015D498:d (inferred from its accesses, s51) */
 #define T8015D1F0_b_MEMBERS \
     u8 p0[0x14]; \
     s32 f14; \
     f32 f18; \
     f32 f1C;
 typedef struct T8015D1F0_b { T8015D1F0_b_MEMBERS } T8015D1F0_b;
-/* T8015D1F0_c: object behind fn_8015D1F0:c (inferred from its accesses, s51) */
-#define T8015D1F0_c_MEMBERS \
-    u8 p0[0x14]; \
-    s32 f14; \
-    f32 f18; \
-    f32 f1C;
-typedef struct T8015D1F0_c { T8015D1F0_c_MEMBERS } T8015D1F0_c;
 /* T8015D2A8_base: object behind fn_8015D2A8:base (inferred from its accesses, s51) */
 #define T8015D2A8_base_MEMBERS \
     void *f0; \
     void *f4; \
     void *f8;
 typedef struct T8015D2A8_base { T8015D2A8_base_MEMBERS } T8015D2A8_base;
-/* T8015D498_b: object behind fn_8015D498:b (inferred from its accesses, s51) */
-#define T8015D498_b_MEMBERS \
-    u8 p0[0x14]; \
-    s32 f14; \
-    f32 f18; \
-    f32 f1C;
-typedef struct T8015D498_b { T8015D498_b_MEMBERS } T8015D498_b;
-/* T8015D498_c: object behind fn_8015D498:c (inferred from its accesses, s51) */
-#define T8015D498_c_MEMBERS \
-    u8 p0[0x14]; \
-    s32 f14; \
-    f32 f18; \
-    f32 f1C;
-typedef struct T8015D498_c { T8015D498_c_MEMBERS } T8015D498_c;
-/* T8015D498_d: object behind fn_8015D498:d (inferred from its accesses, s51) */
-#define T8015D498_d_MEMBERS \
-    u8 p0[0x14]; \
-    s32 f14; \
-    f32 f18; \
-    f32 f1C;
-typedef struct T8015D498_d { T8015D498_d_MEMBERS } T8015D498_d;
 /* T8015D550_base: object behind fn_8015D550:base (inferred from its accesses, s51) */
 #define T8015D550_base_MEMBERS \
     void *f0; \
@@ -145,13 +117,43 @@ typedef struct S8015CF24 { S8015CF24_MEMBERS } S8015CF24;
     f32 f94; \
     f32 f98;
 typedef struct Obj80402D64 { Obj80402D64_MEMBERS } Obj80402D64;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
+typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
+typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
+typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
+typedef struct T_8015C634_4 T_8015C634_4;
+#define T_lbl_8056FFC8_MEMBERS \
+    u8 p0[0x50]; \
+    f32 f50; \
+    u8 p54[0x8]; \
+    struct T_lbl_8056FFC8_f5C *f5C;
+struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
+#define T_lbl_8056FFBC_MEMBERS \
+    u8 p0[0x50]; \
+    struct T_lbl_8056FFBC_f50 *f50;
+struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
+#define T_lbl_8056FFC8_f5C_MEMBERS \
+    u8 p0[0x18]; \
+    u32 f18;
+struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
+#define T_lbl_8056FFBC_f50_MEMBERS \
+    u8 p0[0xA8]; \
+    f32 fA8;
+struct T_lbl_8056FFBC_f50 { T_lbl_8056FFBC_f50_MEMBERS };
+#define T_8015C634_4_MEMBERS \
+    u8 p0[0x42]; \
+    u16 f42; \
+    u8 p44[0x8]; \
+    s8 f4C;
+struct T_8015C634_4 { T_8015C634_4_MEMBERS };
 
             
 
 f32 fn_80381560(s32);
 
  
-extern s32 lbl_8056FFBC;
+extern T_lbl_8056FFBC *lbl_8056FFBC;
 
 typedef struct Rot4 {
     union {
@@ -237,11 +239,11 @@ static inline void Tween_StartColor(Tween8015 *tw, u32 from, u32 to, f32 speed) 
 
 static inline f32 GetFrameDelta8015(void) {
     
-    extern void *lbl_8056FFC8;
-    if ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000) {
+    extern T_lbl_8056FFC8 *lbl_8056FFC8;
+    if ((lbl_8056FFC8->f5C->f18 & 0x0ED00000) == 0x0ED00000) {
         return 0.0f;
     }
-    return M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
+    return lbl_8056FFC8->f50;
 }
 
 static inline f32 GetFrameStep8015(f32 *period) {
@@ -424,6 +426,13 @@ void fn_8015C6F0(Obj80402D64 *arg0) {
     }
 }
 
+typedef struct T_fn_8015CBAC_arg0 {
+    u8 pad0[0x5C];
+    s32 f5C;
+    f32 f60;
+    u8 pad64[0x4];
+    s32 f68;
+} T_fn_8015CBAC_arg0;
 void *fn_8015CBAC(Obj80402D58 *arg0) {
     extern void *lbl_80402D58[];
 
@@ -438,10 +447,10 @@ void *fn_8015CBAC(Obj80402D58 *arg0) {
     arg0->f14 = 0;
     fn_8015D018(arg0, 1);
     arg0->f58 = 0;
-    M2C_FIELD(arg0, s32 *, 0x5C) = 0;
-    M2C_FIELD(arg0, f32 *, 0x60) = 0.0f;
+    ((T_fn_8015CBAC_arg0 *)arg0)->f5C = 0;
+    ((T_fn_8015CBAC_arg0 *)arg0)->f60 = 0.0f;
     arg0->f64 = 0.0f;
-    M2C_FIELD(arg0, s32 *, 0x68) = 0;
+    ((T_fn_8015CBAC_arg0 *)arg0)->f68 = 0;
     return arg0;
 }
 
@@ -504,7 +513,7 @@ s32 off;
 T8015CD40_g *g;
 u32 i;
 g = (T8015CD40_g *)lbl_805709A0;
-saved = M2C_FIELD(g->f120, u16 *, 0x42);
+saved = ((T_8015C634_4 *)g->f120)->f42;
 fn_80362950(g);
 fn_8036298C(lbl_805709A0, (u8 *)self + 0x20);
 zero = 0.0f;
@@ -516,22 +525,22 @@ if (e->f1C <= zero) continue;
 mask=0x10000;
 tmp = e->f14;
 fn_80362BB0(g);
-M2C_FIELD(g->f120, u16 *, 0x42) = tmp & (mask-1);
+((T_8015C634_4 *)g->f120)->f42 = tmp & (mask-1);
 if (e->f80 == 0) {
 fn_800B7CC8(((T8015CD40_self *)self)->f1C, e->f18, e->f1C, e->f38, e->f3C, 1, NULL, 0.0f);
 } else {
 mode=4;
-old = M2C_FIELD(g->f120, s8 *, 0x4C);
+old = ((T_8015C634_4 *)g->f120)->f4C;
 fn_80362BB0(g);
-M2C_FIELD(g->f120, s8 *, 0x4C) = mode;
+((T_8015C634_4 *)g->f120)->f4C = mode;
 fn_800B7CC8(((T8015CD40_self *)self)->f1C, e->f18, e->f1C, e->f38, e->f3C, 1, (u8 *)e + 0x80, 0.0f);
 fn_80362BB0(g);
-M2C_FIELD(g->f120, s8 *, 0x4C) = old;
+((T_8015C634_4 *)g->f120)->f4C = old;
 }
 }
 fn_80362BB0(g);
 mask=0x10000;
-M2C_FIELD(g->f120, u16 *, 0x42) = saved & (mask-1);
+((T_8015C634_4 *)g->f120)->f42 = saved & (mask-1);
 fn_80362968(lbl_805709A0);
 }
 }
@@ -631,21 +640,30 @@ void *fn_8015D190(Obj803DF4E0 *arg0, s32 arg1) {
     return arg0;
 }
 
+typedef struct T_fn_8015D1F0_arg0 {
+    u8 pad0[0x68];
+    s32 f68;
+} T_fn_8015D1F0_arg0;
+
+typedef struct T_fn_8015D1F0_a {
+    u8 pad0[0x14];
+    s32 f14;
+} T_fn_8015D1F0_a;
 s32 fn_8015D1F0(Obj80402D58 *arg0, s32 arg1, s32 arg2, f32 farg0) {
     void **list;
     void *a;
     T8015D1F0_b *b;
-    T8015D1F0_c *c;
+    T8015D1F0_b *c;
 
     arg0->f18 = (void *)1;
-    M2C_FIELD(arg0, s32 *, 0x68) = arg2;
+    ((T_fn_8015D1F0_arg0 *)arg0)->f68 = arg2;
     fn_8015CEE0(arg0, 3);
     list = ((void **)arg0->f50);
     a = list[0];
     b = (T8015D1F0_b *)list[1];
-    c = (T8015D1F0_c *)list[2];
+    c = (T8015D1F0_b *)list[2];
     fn_8015D2A8(arg0, arg2);
-    M2C_FIELD(a, s32 *, 0x14) = arg1;
+    ((T_fn_8015D1F0_a *)a)->f14 = arg1;
     b->f14 = arg1 + 1;
     c->f14 = arg1 + 2;
     b->f18 = 0.0f;
@@ -676,7 +694,7 @@ f32 denom=fn_80381560(maximum);
 f32 ratio=fn_80381560(current)/denom;
 if(ratio>1.0f) ratio=1.0f;
 if(ratio<0.0f) ratio=0.0f;
-low=ratio<=M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void **,0x50),f32 *,0xA8);
+low=ratio<=lbl_8056FFBC->f50->fA8;
 }
 if(low) {
 ((T8015D550_d *)b)->f38=0xFF2481D5;
@@ -697,7 +715,7 @@ f32 denom=fn_80381560(maximum);
 f32 ratio=fn_80381560(current)/denom;
 if(ratio>1.0f) ratio=1.0f;
 if(ratio<0.0f) ratio=0.0f;
-low=ratio<=M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void **,0x50),f32 *,0xA8);
+low=ratio<=lbl_8056FFBC->f50->fA8;
 }
 if(low) {
 ((T8015D550_d *)b)->f38=0xFF9A4177;
@@ -712,24 +730,28 @@ if(low) {
 }
 }
 
+typedef struct T_fn_8015D498_a {
+    u8 pad0[0x14];
+    s32 f14;
+} T_fn_8015D498_a;
 s32 fn_8015D498(Obj80402D58 *arg0, s32 arg1, s32 arg2, f32 arg3) {
     void fn_8015D550(Obj80402D58 *, s32);
     
     void **p;
     void *a;
-    T8015D498_b *b;
-    T8015D498_c *c;
-    T8015D498_d *d;
+    T8015D1F0_b *b;
+    T8015D1F0_b *c;
+    T8015D1F0_b *d;
 
     arg0->f18 = (void *)2;
     fn_8015CEE0(arg0, 4);
     p = ((void **)arg0->f50);
     a = p[0];
-    b = (T8015D498_b *)p[1];
-    c = (T8015D498_c *)p[2];
-    d = (T8015D498_d *)p[3];
+    b = (T8015D1F0_b *)p[1];
+    c = (T8015D1F0_b *)p[2];
+    d = (T8015D1F0_b *)p[3];
     fn_8015D550(arg0, arg2);
-    M2C_FIELD(a, s32 *, 0x14) = arg1;
+    ((T_fn_8015D498_a *)a)->f14 = arg1;
     b->f14 = arg1 + 1;
     c->f14 = arg1 + 2;
     d->f14 = arg1 + 3;
@@ -774,12 +796,12 @@ void fn_8015D550(Obj80402D58 *arg0, s32 arg1) {
     }
 }
 
-s32 fn_8015D630(void *arg0, void *arg1) {
+s32 fn_8015D630(void *arg0, T8015D1F0_arg2 *arg1) {
     s32 fn_801CC084(s32);
     s32 none;
 
-    none = fn_801CC084(((T8015D1F0_arg2 *)arg1)->f94) == 0;
-    if (none || ((T8015D1F0_arg2 *)arg1)->f48 == 0 || ((T8015D1F0_arg2 *)arg1)->f94 == 0x4E26) {
+    none = fn_801CC084(arg1->f94) == 0;
+    if (none || arg1->f48 == 0 || arg1->f94 == 0x4E26) {
         return 1;
     }
     return 0;
