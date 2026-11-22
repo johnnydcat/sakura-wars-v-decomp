@@ -566,6 +566,7 @@ auto/text_8007943C.c:
 
 auto/text_80079480.c:
 	.text       start:0x80079480 end:0x8007BD18
+	.sdata2     start:0x805718E8 end:0x80571910
 
 auto/text_8007BD18.c:
 	.text       start:0x8007BD18 end:0x8007BEA0

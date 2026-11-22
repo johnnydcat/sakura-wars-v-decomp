@@ -6321,7 +6321,7 @@ void fn_80059F80(void *arg0, M2C_UNK arg1, M2C_UNK arg2);
 
 s32 fn_80059FE0(void);
 
-static f32 fn_80059F90(f32 arg0) {
+static inline f32 fn_80059F90(f32 arg0) {
     u32 u;
     f32 v;
 
@@ -8668,6 +8668,9 @@ extern "C" u8 fn_8037F970(void*);
 extern "C" s16 fn_8037F754(void*,s32);
 
 #pragma push
+/* 0.01f precedes fn_8006D4F8's other constants in the file's float pool (0x8057180C), although fn_8006D4F8 uses 0.0f first:
+   a function compiled before it owned the literal and the game's linker stripped it. Ours is unreferenced and stripped too. */
+f32 StickStep8006B620(f32 v) { return 0.01f * v; }
 static inline f32 AddScaledD4F8(f32 base, f32 delta, f32 scale) { return delta * scale + base; }
 #pragma pop
 extern "C" void fn_8006D4F8(void *arg0) {
@@ -8876,7 +8879,7 @@ void fn_8006E780(void *arg0) {
  void fn_8036E770(f32 *,s32,s32,s32);
  M2C_UNK fn_8036E3A4(void);
  s32 fn_8000FC40(void);
- struct { s32 x, y; f32 pts[5][4]; } s;
+ f32 pts[5][4]; struct P6E780 { s32 x, y; } s; struct P6E780 *ps=&s;
  f32 px,py;
  f32 ax,bx;
  void *o;
@@ -8897,20 +8900,20 @@ void fn_8006E780(void *arg0) {
  q=arg0; if(Zero6E780().v) q=arg0;
  { void *win=M2C_FIELD(q,void**,0x38);
  s32 x=M2C_FIELD(win,s32*,0x18)+M2C_FIELD(win,s32*,0xc)*0x14;
- s.y=M2C_FIELD(win,s32*,0x1c); s.x=x; }
+ ps->y=M2C_FIELD(win,s32*,0x1c); ps->x=x; }
  if(o) {
   bx=M2C_FIELD(o,f32*,0xa0); ax=M2C_FIELD(o,f32*,0x9c);
-  fn_8039F0F0((f32)s.x,(f32)s.y,"Pos   (%.2f, %.2f)",ax,bx);
-  s.y+=M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0xc);
-  px=(f32)s.x; py=(f32)s.y;
+  fn_8039F0F0((f32)ps->x,(f32)ps->y,"Pos   (%.2f, %.2f)",ax,bx);
+  ps->y+=M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0xc);
+  px=(f32)ps->x; py=(f32)ps->y;
  bx=M2C_FIELD(o,f32*,0xc0); ax=M2C_FIELD(o,f32*,0xbc);
  fn_8039F0F0(px,py,"Scale (%.2f, %.2f)",ax,bx);
-  s.y+=M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0xc);
-  px=(f32)s.x; py=(f32)s.y;
+  ps->y+=M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0xc);
+  px=(f32)ps->x; py=(f32)ps->y;
  bx=M2C_FIELD(o,f32*,0xb0); ax=M2C_FIELD(o,f32*,0xac);
  fn_8039F0F0(px,py,"Center(%.2f, %.2f)",ax,bx);
-  s.y+=M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0xc);
-  fn_8039F0F0((f32)s.x,(f32)s.y,"Rotate(%d)",M2C_FIELD(o,s32*,0xd4));
+  ps->y+=M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0xc);
+  fn_8039F0F0((f32)ps->x,(f32)ps->y,"Rotate(%d)",M2C_FIELD(o,s32*,0xd4));
   f5=M2C_FIELD(o,f32*,0xac);
   f6=M2C_FIELD(o,f32*,0xb0);
   f0=8.0f;
@@ -8919,11 +8922,11 @@ void fn_8006E780(void *arg0) {
   f2=f0+f5;
   f1=f6-f0;
   f0=f0+f6;
-  s.pts[0][0]=f5;s.pts[0][1]=f6;s.pts[0][2]=f4;
-  s.pts[1][0]=f3;s.pts[1][1]=f6;s.pts[1][2]=f4;
-  s.pts[2][0]=f2;s.pts[2][1]=f6;s.pts[2][2]=f4;
-  s.pts[3][0]=f5;s.pts[3][1]=f1;s.pts[3][2]=f4;
-  s.pts[4][0]=f5;s.pts[4][1]=f0;s.pts[4][2]=f4;
+  pts[0][0]=f5;pts[0][1]=f6;pts[0][2]=f4;
+  pts[1][0]=f3;pts[1][1]=f6;pts[1][2]=f4;
+  pts[2][0]=f2;pts[2][1]=f6;pts[2][2]=f4;
+  pts[3][0]=f5;pts[3][1]=f1;pts[3][2]=f4;
+  pts[4][0]=f5;pts[4][1]=f0;pts[4][2]=f4;
   fn_8000FC28();
   fn_8000FCF8();
   ctx=(void *)lbl_805709A0;
@@ -8934,7 +8937,7 @@ void fn_8006E780(void *arg0) {
   fn_8036298C((void *)lbl_805709A0,(u8 *)o+0x14);
   fn_8036E2B0();
   fn_8036E4CC(8,1);
-  fn_8036E770(&s.pts[1][0],4,2,-1);
+  fn_8036E770(&pts[1][0],4,2,-1);
   fn_8036E3A4();
   fn_80362968((void *)lbl_805709A0);
   ctx=(void *)lbl_805709A0;
@@ -8942,13 +8945,13 @@ void fn_8006E780(void *arg0) {
   M2C_FIELD(M2C_FIELD(ctx,void**,0x120),u16*,0x42)=(u64)old & 0xFFFFULL;
   fn_8000FC40();
  } else {
-  fn_8039F0F0((f32)s.x,(f32)s.y,"Pos   (---, ---)");
-  s.y+=M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0xc);
-  fn_8039F0F0((f32)s.x,(f32)s.y,"Scale (---, ---)");
-  s.y+=M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0xc);
-  fn_8039F0F0((f32)s.x,(f32)s.y,"Center(---, ---)");
-  s.y+=M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0xc);
-  fn_8039F0F0((f32)s.x,(f32)s.y,"Rotate(---)");
+  fn_8039F0F0((f32)ps->x,(f32)ps->y,"Pos   (---, ---)");
+  ps->y+=M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0xc);
+  fn_8039F0F0((f32)ps->x,(f32)ps->y,"Scale (---, ---)");
+  ps->y+=M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0xc);
+  fn_8039F0F0((f32)ps->x,(f32)ps->y,"Center(---, ---)");
+  ps->y+=M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0xc);
+  fn_8039F0F0((f32)ps->x,(f32)ps->y,"Rotate(---)");
  }
 }
 
