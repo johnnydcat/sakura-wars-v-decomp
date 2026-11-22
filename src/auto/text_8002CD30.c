@@ -20,8 +20,6 @@ extern s32 lbl_805709A0;
 
 extern s32 lbl_8056FDA0;
 
-#include "stdarg.h"
-
 typedef struct Vec4_8003EB0C { f32 x, y, z, w; } Vec4_8003EB0C;
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
@@ -30,7 +28,8 @@ static inline s32 abda_swap32s(u32 x) { return ABDA_SWAP32(x); }
 
 #pragma cplusplus on
 
-extern "C" const f32 lbl_80571500, lbl_80571504;
+extern "C" const f32 lbl_80571500;
+extern "C" const f32 lbl_80571504;
 
 extern "C" u8 lbl_803E7960[];
 
@@ -147,10 +146,6 @@ f32 fn_80022D94(void *arg0);
 void fn_800233D8(void);
 
 s32 fn_800241D8(void *arg0);
-
-/* Constructor uses the offset loop form. */
-
-/* Restore the surrounding C compilation state. */
 
 void fn_8002CD30(void *arg0, void *arg1) {
     M2C_FIELD(arg0, f32 *, 0) = (f32) M2C_FIELD(arg1, f32 *, 0);
@@ -788,17 +783,7 @@ time-=ReadSwapF32((f32*)next);
 return PackColor8002EB20(ReadSwapF32((f32*)((u8*)next+4)),ReadSwapF32((f32*)((u8*)next+8)),ReadSwapF32((f32*)((u8*)next+16)),ReadSwapF32((f32*)((u8*)next+12)));
 }
 
-/* vtable setup for lbl_803E5A20 */
-
-/* vtable setup for lbl_803E5D18 */
-
-/* vtable setup for lbl_803E5F78 */
-
 s32 fn_8039E1C8(s32 n);
-
-/* vtable setup for lbl_803E6F38 */
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 /* .data 0x803E56E0-0x803E5720 */
 void *lbl_803E56E0[16] = {

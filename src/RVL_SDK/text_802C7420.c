@@ -16,16 +16,17 @@ f32 lbl_804AA440[4] = {0};
 u8 lbl_804AA450[0x30] = {0};
 const u8 lbl_803D7B60[21] = {0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff};
 u8 lbl_8057039C[4], lbl_80570398[4], lbl_80570394[4], lbl_80570390[4], lbl_8057038C[4], lbl_80570388[4];
-extern u8 lbl_80570394[4], lbl_80570398[4], lbl_8057039C[4];
+extern u8 lbl_80570394[4];
+extern u8 lbl_80570398[4];
+extern u8 lbl_8057039C[4];
 
-extern u8 lbl_80570388[4], lbl_8057038C[4];
+extern u8 lbl_80570388[4];
+extern u8 lbl_8057038C[4];
 
 extern void (*lbl_804178C0[])(s32, u8 *, void *);
 
 extern u8 lbl_804AA450[];
 extern const u8 lbl_803D7B60[];
-
-#include "stdarg.h"
 
 #pragma cplusplus on
 struct VSlotsArg {

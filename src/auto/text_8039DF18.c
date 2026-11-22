@@ -1,15 +1,9 @@
 /* Functions from 0x8039DF18 to 0x8039E10C, a part of text_8039DF18.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "stdarg.h"
-
-/* .rodata 0x803DB588-0x803DB7D0 in ROM order (the lightDefault tables of fn_8039... follow) */
-
 f32 fn_8039DF18(f32 farg0) {
     return __fabsf(farg0);
 }
-
-#pragma auto_inline off
 
 f32 fn_8039DF20(f32 farg0) {
     void fn_802930B4(char *, s32, char *, ...);
@@ -79,8 +73,6 @@ s32 fn_8039E0FC(s32 arg0) {
     lbl_80570BC8 = arg0;
     return temp_r3;
 }
-
- /* 0x4330000080000000: signed int->double bias, the game's bytes */
 
 u8 lbl_80439F68[];
 u8 lbl_803DF4E0[];

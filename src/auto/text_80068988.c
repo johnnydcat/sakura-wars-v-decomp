@@ -20,8 +20,6 @@ extern s32 lbl_805709A0;
 
 extern s32 lbl_8056FDA0;
 
-#include "stdarg.h"
-
 f32 fn_80372FDC(void);
 f32 fn_80372FEC(void);
 
@@ -29,7 +27,8 @@ typedef struct Unk80064A44Value { u32 value; s32 type; } Unk80064A44Value;
 
 #pragma cplusplus on
 
-extern "C" const f32 lbl_80571500, lbl_80571504;
+extern "C" const f32 lbl_80571500;
+extern "C" const f32 lbl_80571504;
 
 extern "C" M2C_UNK fn_80063E80(void *, s32);
 extern "C" u8 lbl_803E7960[];
@@ -90,16 +89,6 @@ extern s32 lbl_8043B210[24];
 extern "C" u8 lbl_803DFDC8[];
 extern "C" void *lbl_8056FD50;
 
-/* Constructor uses the offset loop form. */
-
-/* Restore the surrounding C compilation state. */
-
-/* vtable setup for lbl_803E5A20 */
-
-/* vtable setup for lbl_803E5D18 */
-
-/* vtable setup for lbl_803E5F78 */
-
 #pragma cplusplus off
 
 static f32 fn_80059F90(f32 arg0) {
@@ -110,8 +99,6 @@ static f32 fn_80059F90(f32 arg0) {
     u = __lwbrx(&v, 0);
     return *(f32 *) &u;
 }
-
-/* vtable setup for lbl_803E6F38 */
 
 #pragma cplusplus on
 struct CollisionNode80060E50 { u8 pad[0x6C]; virtual s32 test(void *,s32)=0; };
@@ -615,8 +602,6 @@ val2=M2C_FIELD(arg0,VValue **,0x13c)->v13();
 fn_8036ED34(target,fn_800B4758(&val2));
 }
 }
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 /* .data 0x803E7510-0x803E7560 */
 void *lbl_803E7510[20] = {

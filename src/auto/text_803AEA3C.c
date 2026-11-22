@@ -1,4 +1,4 @@
-/* Functions from 0x803AEA3C to 0x803AF6FC, a part of text_8039B950.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x803AEA3C to 0x803AF7D8, a part of text_8039B950.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
 static inline void ReleaseRefAEFF4(void **slot) {
@@ -9,8 +9,6 @@ static inline void ReleaseStringAEFF4(void **slot) { if(slot) ReleaseRefAEFF4(sl
 #pragma cplusplus on
 struct ChildAEFF4 { virtual ~ChildAEFF4(); };
 #pragma cplusplus reset
-
-#include "stdarg.h"
 
 typedef struct Obj803AEEB8 {
     void *vtable;
@@ -27,10 +25,6 @@ typedef struct Obj803AEEB8 {
     s32 unk2C;
 } Obj803AEEB8;
 
-/* .rodata 0x803DB588-0x803DB7D0 in ROM order (the lightDefault tables of fn_8039... follow) */
-
- /* 0x4330000080000000: signed int->double bias, the game's bytes */
-
 M2C_UNK fn_8000D810(void *);
 u8 lbl_80439F68[];
 u8 lbl_803DF4E0[];
@@ -42,8 +36,6 @@ s32 fn_803ACD98(s32 arg0, const void *data, s32 size, s32 reserve);
 s32 fn_803ACD98();
 
 s32 fn_803AE4B4(void *arg0, void *arg1);
-
-#pragma use_lmw_stmw on
 
 s32 fn_803AEA3C(s32 arg0, u8 *arg1, u8 *arg2, void *arg3) {
     s32 fn_803AE4B4(void *, void *);
@@ -155,7 +147,7 @@ f32 fn_803AED40(void *arg0) {
     f64 fn_8021DA4C(u8 *);
     void fn_803AEE30(void *);
     extern u8 *lbl_8056FC10;
-    
+
     u8 *rep;
     u8 *str;
     u32 type;
@@ -180,7 +172,6 @@ f32 fn_803AED40(void *arg0) {
     return 0.0f;
 }
 
-#pragma auto_inline off
 M2C_UNK fn_803AEDE8(void *arg0);
 
 M2C_UNK fn_803AEDE8(void *arg0) {

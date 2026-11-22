@@ -1,8 +1,6 @@
 /* Functions from 0x80192420 to 0x8019291C, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "ActorSpawnVt.h"
-
 s32 fn_8019F208(void *, s32, s32);
 
 s32 fn_801A2CF0(void *, s32, s32, f32);
@@ -238,7 +236,7 @@ M2C_UNK fn_801BE204();
 #pragma cplusplus on
 extern "C" void *fn_80192420(void *arg0) {
     extern void *lbl_80405728[];
-    
+
     extern void *lbl_8056FFBC;
     void *obj;
     s32 val;
@@ -276,7 +274,7 @@ void fn_8019252C(void *arg0) {
     M2C_UNK fn_803ABC60();
     M2C_UNK fn_801B1148(s32, s32, s32, s32);
     extern void *lbl_8056FFC8;
-    
+
     f32 step;
     u32 masked;
     s32 state;
@@ -305,7 +303,7 @@ void fn_80192608(void *arg0) {
  s32 fn_801A2CF0(void *,s32,s32,f32);
  s32 fn_8019F208(void *,s32,s32);
  extern s32 lbl_8056FF68;
- 
+
  void *items[5];
  s32 selected;
  u32 count;
@@ -395,8 +393,6 @@ M2C_UNK fn_8019A2F0(void *arg0, s32 arg1);
 void fn_8019A3D0(void *arg0, s32 arg1);
 
 const char lbl_803C2BB0[];
-
-#include "ActorSpawnVt.h"
 
 #pragma cplusplus on
 

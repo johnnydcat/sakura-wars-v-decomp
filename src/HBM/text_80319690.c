@@ -10,7 +10,10 @@ void *lbl_804E7338[4];
 #pragma cplusplus reset
 
 int fn_8031AB70(s32,s32,s32);
-extern u8 lbl_80422AD8[],lbl_80422920[],lbl_804E73C8[],lbl_804E73D8[];
+extern u8 lbl_80422AD8[];
+extern u8 lbl_80422920[];
+extern u8 lbl_804E73C8[];
+extern u8 lbl_804E73D8[];
 #pragma cplusplus on
 struct HBMLayoutD5F0 {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
@@ -95,9 +98,6 @@ struct VHBM250 {
 
 #pragma cplusplus reset
 
-;
-;
-;
 #pragma cplusplus on
 
 struct VNode {

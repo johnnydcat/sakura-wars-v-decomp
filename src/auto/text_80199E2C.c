@@ -1,8 +1,6 @@
 /* Functions from 0x80199E2C to 0x80199F04, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "ActorSpawnVt.h"
-
 M2C_UNK fn_803ABC68();
 
 extern void *lbl_8056FF88;
@@ -254,7 +252,7 @@ void *lbl_80405D28[22] = {
 
 void *fn_80199E2C(void *arg0) {
     M2C_UNK fn_801BE204();
-    
+
     fn_801BE204();
     M2C_FIELD(arg0, void **, 0x10) = lbl_80405D28;
     M2C_FIELD(arg0, void **, 0x34) = &lbl_80405D28[14];
@@ -291,8 +289,6 @@ void fn_80199EFC(s32 arg0) {
 }
 
 const char lbl_803C2BB0[];
-
-#include "ActorSpawnVt.h"
 
 #pragma cplusplus on
 

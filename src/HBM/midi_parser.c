@@ -1,11 +1,9 @@
-/* Functions from 0x80337BC4 to 0x8033B550 (Home Button Menu), found by decomp-toolkit. */
+/* Functions from 0x8033AC50 to 0x8033B550 (Home Button Menu), found by decomp-toolkit. */
 #include "common.h"
 
 typedef struct MidiSequence { u8 pad[10]; s16 division; s32 tracks, done; } MidiSequence;
 typedef struct MidiTrack { MidiSequence *sequence; u8 *start,*end,*cursor; u8 status,pad11[3]; f32 tempo; u32 unk18,tick; u32 unk20,active; } MidiTrack;
 u8 lbl_80426AA8[0x80] = {2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0, 0, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-
-#include "stdarg.h"
 
 volatile u32 __IPCRegs[8] : 0xCD000000;
 
@@ -50,10 +48,6 @@ static inline void ModPush(ModNode *node) {
     lbl_804E7FB8[0] = node;
     OSRestoreInterrupts(level);
 }
-
-#pragma opt_strength_reduction off
-
-#pragma auto_inline off
 
 void fn_8033AC50(void *arg0,void *arg1) {
 MidiTrack *track=arg1;
@@ -107,7 +101,6 @@ u32 tag;
 s32 count=arg2;
 while(count!=0) {
 next_chunk:
-;
 tag=M2C_FIELD(cursor,u32 *,0);
 size=M2C_FIELD(cursor,s32 *,4);
 cursor+=8;

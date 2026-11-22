@@ -21,7 +21,11 @@ virtual s16 axis(s32);
 /* This file's .bss from 0x80510450. The game is C++, where mwcc lays .bss out in declaration order (in C it
    uses the order the code first names each object). */
 
-extern s32 lbl_80570A58,lbl_80570A5C,lbl_80570A64,lbl_80570A68,lbl_8056FAC0;
+extern s32 lbl_80570A58;
+extern s32 lbl_80570A5C;
+extern s32 lbl_80570A64;
+extern s32 lbl_80570A68;
+extern s32 lbl_8056FAC0;
 extern void *lbl_80570A60;
 
 #pragma cplusplus on
@@ -29,14 +33,6 @@ class StreamTarget;
 typedef s32 (StreamTarget::*StreamMethod)();
 class StreamTarget { public: u8 pad[0x3C]; StreamMethod method; };
 #pragma cplusplus reset
-
-;
-;
-;
-;
-;
-
-#include "stdarg.h"
 
 typedef struct ChainOwner {
     u8 pad0[0x1C];
@@ -125,7 +121,7 @@ u32 fn_8037EF34(u32 arg0) {
 void *fn_8037EF38(void *arg0,u32 arg1) {
  void fn_8037F57C(void*);s32 fn_8037F9D0(void);
  extern void * lbl_80439668[]; extern const u8 lbl_803DA528[]; extern const u8 lbl_803DA5E8[]; extern const u8 lbl_803DA6D8[];
- 
+
  u8 *end,*p,*src,*dst;void *mgr,*prev; s32 i,zero;
  p=(u8*)arg0+0x70;end=(u8*)((u32)arg0+0x1B0);
  M2C_FIELD(arg0,u32*,0)=0x45534142;M2C_FIELD(arg0,s32*,4)=0;
@@ -295,7 +291,7 @@ u64 fn_8037F52C(void *arg0, s32 arg1, u64 mask) {
 
 void fn_8037F57C(void *arg0);
 void fn_8037F57C(void *arg0) {
-    
+
     f32 zero = 0.0f;
     s16 izero = 0;
 
@@ -331,7 +327,7 @@ u64 fn_8037F598(void *arg0) {
 }
 
 f32 fn_8037F63C(s32 arg0, s16 arg1) {
-    
+
     f32 fn_80381560(s32);
     f32 temp_f31;
     s16 temp_r31;

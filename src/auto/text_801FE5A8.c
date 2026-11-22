@@ -1,4 +1,4 @@
-/* Functions from 0x801FE5A8 to 0x801FF168, found by decomp-toolkit. */
+/* Functions from 0x801FE5A8 to 0x801FF218, found by decomp-toolkit. */
 #include "common.h"
 /* the file's name table (.bss 0x8044BB58), defined with its static initialiser below */
 typedef struct {
@@ -74,7 +74,7 @@ extern "C" void *fn_80064E18(void *, void *, s32, const char *, const char *, s3
 extern "C" s32 fn_80010730(void);
 extern "C" M2C_UNK fn_8000ECA8(const char *, ...);
 extern "C" void *fn_801FE5A8(void *arg0) {
-    
+
     extern s32 lbl_80570020;
     extern s32 lbl_80570024;
     extern s32 lbl_80570028;
@@ -82,7 +82,7 @@ extern "C" void *fn_801FE5A8(void *arg0) {
     extern s32 lbl_80570030;
     extern s32 lbl_80570038;
     extern s32 lbl_80570034;
-    
+
     void *p;
     void *grp;
     void *obj;
@@ -197,7 +197,6 @@ obj=M2C_FIELD(arg0,VChild**,100); g=obj->get(); lbl_80570034=fn_800B4718(&g)!=0;
 fn_80017824(arg0,0);if(arg1>0)fn_80017884(arg0);
 } return arg0; }
 
-#pragma opt_common_subs off
 extern "C" void fn_801FED8C(void *arg0) {
     void *self = arg0;
     CriWork801FED8C *w;
@@ -327,7 +326,6 @@ void fn_801FF164(void) {
 NameEntryTable lbl_8044BB58;
 #define lbl_8044BB58 lbl_8044BB58.e
 
-#pragma opt_propagation off
 void fn_801FF168(void)
 {
   extern char lbl_803C8DD8[];

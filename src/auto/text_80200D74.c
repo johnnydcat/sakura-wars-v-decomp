@@ -586,7 +586,7 @@ void fn_80201CF4(s32 arg0) {
 
 #pragma cplusplus on
 void *fn_80201D34(void *arg0, s32 arg1) {
-    
+
     VObj *child;
 
     if (arg0 != 0) {
@@ -612,7 +612,8 @@ void *fn_800A6B60(void); void *fn_8000D760(s32); void *fn_800A4098(void*,void*);
  s32 fn_8000A770(s32); void fn_8008D4A8(void*,s32);
 void fn_80372D98(s32); void *fn_8001787C(s32); void *fn_801FE5A8(void*,void*);
 
-extern u8 lbl_8040AF38[],lbl_80409B28[];
+extern u8 lbl_8040AF38[];
+extern u8 lbl_80409B28[];
 extern s32 lbl_80570040;
 void *manager; void *p; void *scene;
 fn_800177E8(arg0,arg1);

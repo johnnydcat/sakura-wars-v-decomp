@@ -14,7 +14,6 @@
 
 #include <new>
 
-#include <decomp.h>
 #include "common.h"
 
 #include "nw4r/snd/snd_Bank.h"
@@ -595,12 +594,6 @@ SoundPlayer &SoundArchivePlayer::GetSoundPlayer(u32 playerId)
 	return mSoundPlayers[playerId];
 }
 
-#if 0
-/* SoundArchivePlayer::GetSoundPlayer(char const *)
- * ([R89JEL]:/bin/RVL/Debug/mainD.MAP:14216)
- */
-
-#endif
 
 void const *SoundArchivePlayer::detail_GetFileAddress(u32 fileId) const
 {
@@ -701,10 +694,6 @@ void const *SoundArchivePlayer::GetGroupAddress(u32 groupId) const
 	return mGroupTable->item[groupId].address;
 }
 
-#if 0
-// SoundArchivePlayer::SetGroupAddress ([R89JEL]:/bin/RVL/Debug/mainD.MAP:14220)
-
-#endif
 
 void SoundArchivePlayer::SetGroupAddress(u32 id, const void* pAddr)
 {
@@ -740,18 +729,6 @@ void SoundArchivePlayer::SetGroupWaveDataAddress(u32 id, const void* pAddr)
 	mGroupTable->item[id].waveDataAddress = pAddr;
 }
 
-#if 0
-/* SoundArchivePlayer::SetGroupWaveDataAddress
- * ([R89JEL]:/bin/RVL/Debug/mainD.MAP:14222)
- */
-
-// SoundArchivePlayer::SetFileAddress ([R89JEL]:/bin/RVL/Debug/mainD.MAP:14224)
-
-/* SoundArchivePlayer::SetFileWaveDataAddress
- * ([R89JEL]:/bin/RVL/Debug/mainD.MAP:14226)
- */
-
-#endif
 
 void const *SoundArchivePlayer::GetFileAddress(u32 fileId) const
 {
@@ -1415,12 +1392,6 @@ void SoundArchivePlayer::UpdateCommonSoundParam(
 	sound->SetPanCurve(commonInfo->panCurve);
 }
 
-#if 0
-/* SoundArchivePlayer::LoadGroup(u32, SoundMemoryAllocatable *, u32)
- * ([R89JEL]:/bin/RVL/Debug/mainD.MAP:14234)
- */
-
-#endif
 
 bool SoundArchivePlayer::LoadGroup(u32 id, SoundMemoryAllocatable* pAllocatable,
                                    u32 blockSize) {

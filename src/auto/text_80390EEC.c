@@ -1,12 +1,6 @@
 /* Functions from 0x80390EEC to 0x803914D0, a part of text_80390EEC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-/* .rodata 0x803DB500-0x803DB588 of fn_803942C4's file */
-
-#include "stdarg.h"
-
-/* .rodata 0x803DB588-0x803DB7D0 in ROM order (the lightDeollow) */
-
 typedef struct { s32 m[12]; } Mtx34_EEC;
 typedef struct {
     f32 a0, a1; s32 a2; f32 a3, a4, a5, a6, a7, a8; s32 a9, a10;
@@ -19,7 +13,7 @@ typedef struct { f32 x, y, z, w; } V4_EEC;
  * 16-word member is ONE struct assignment (a single statement the hidden 100-instruction block split cannot cut). */
 s32 fn_80390EEC(f32 *p0, const Mtx34_EEC *arg1, const V4_EEC *in, u32 n, void *arg4) {
     M2C_UNK fn_8039E5C8(f32 *, s32, f32 *);
-    
+
     f32 reciprocal;
     V4_EEC res;
     f32 cb[4];
@@ -159,8 +153,6 @@ s32 fn_803914B0(s32 *arg0) {
 }
 
 M2C_UNK fn_8039E5C8(f32 *arg0, s32 mtx, f32 *arg2);
-
- /* 0x4330000080000000: signed int->double bias, the game's bytes */
 
 u8 lbl_80439F68[];
 u8 lbl_803DF4E0[];

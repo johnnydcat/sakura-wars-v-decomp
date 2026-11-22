@@ -5,7 +5,6 @@ typedef void Ret801C8D28;
 
 typedef void Ret801BC2B8;
 
-#include "ActorSpawnVt.h"
 /* first declared in a C region of the file this was cut from: keeps C linkage */
 
 void fn_801B3040(void *, s32, s32);
@@ -298,8 +297,6 @@ void * fn_8019F630(void *arg0, s32 arg1);
 
 extern "C" const char lbl_803C2BB0[];
 
-#include "ActorSpawnVt.h"
-
 extern "C" f32 fn_803A1194(struct Quat *);
 
 extern "C" void fn_801B3A84(void *arg0, s32 arg1);
@@ -448,8 +445,6 @@ return;
 if(M2C_FIELD(arg0,s32 *,0x3F8)!=2) fn_801A5B18(arg0,2,0,0,1,0.0f);
 }
 
-#pragma opt_propagation off
-#pragma opt_common_subs off
 void fn_801BC4F8(void *arg0);
 
 void fn_801BC4F8(void *arg0) {

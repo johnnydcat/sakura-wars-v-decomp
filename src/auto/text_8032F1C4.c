@@ -15,7 +15,8 @@ typedef struct {
 const f32 lbl_803D84D0[] = { 65536.0f };
 const f32 lbl_803D84D4[] = { 0.0f, 1.0f, 32.0f, 64.0f, -1.0f, -64.0f, 128.0f, -128.0f, 0.0f };
 
-/* the sin/cos ta/data_80424220.c */
+/* the sin/cos table (.data, 257 samples: sin, cos, sin delta, cos delta) and the atan table that follows it; moved
+   from the data-only auto_data/data_80424220.c */
 SinEntry lbl_80424220[257] = {
     { 0.0f, 1.0f, 0.024541f, -0.000301f },
     { 0.024541f, 0.999699f, 0.024526f, -0.000903f },
@@ -317,8 +318,6 @@ AtanEntry lbl_80425230[33] = {
     { 32.0f, 0.62677616f },
 };
 
-#include "stdarg.h"
-
 #pragma cplusplus on
 struct CharIter;
 typedef u16 (CharIter::*CharReadFn)();
@@ -358,7 +357,6 @@ static inline void OSu16tof32(u16 *in, volatile f32 *out) {
     *out = __OSu16tof32(in);
 }
 
-#pragma fp_contract off
 f32 fn_8032F1D0(f32 fidx) {
     f32 x;
     u16 idx;

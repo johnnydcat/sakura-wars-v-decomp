@@ -2,8 +2,6 @@
 /* Functions from 0x80225934 to 0x802259C4, a part of text_80224880.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "stdarg.h"
-
 s32 fn_80225934(s32 arg0) {
     s32 fn_80226008(s32, s32 *);
     s32 fn_80226818(s32 *, s32 *);

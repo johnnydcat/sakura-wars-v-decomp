@@ -7,7 +7,13 @@
 typedef struct GXColor { u8 r, g, b, a; } GXColor;
 #endif
 
-extern s32 AreWeInitialized_805706C4, __DVDLongFileNameFlag, __PADSpec, __OSInIPL, __OSInNandBoot, __OSInReboot, __OSIsGcam;
+extern s32 AreWeInitialized_805706C4;
+extern s32 __DVDLongFileNameFlag;
+extern s32 __PADSpec;
+extern s32 __OSInIPL;
+extern s32 __OSInNandBoot;
+extern s32 __OSInReboot;
+extern s32 __OSIsGcam;
 
 extern s32 __OSRebootParams[7];
 
@@ -16,8 +22,6 @@ void LCDisable(void);
 s32 OSDisableInterrupts(void);
 
 u32 SCCheckStatus(void);
-
-#include "stdarg.h"
 
 volatile u32 __IPCRegs[8] : 0xCD000000;
 volatile u32 __SIRegs[64] : 0xCD006400;
@@ -100,7 +104,6 @@ typedef struct GXColor { u8 r, g, b, a; } GXColor;
 
 void __OSReboot(s32 arg0, s32 arg1);
 
-/* (mr) */
 OSShutdownFunctionQueue ShutdownFunctionQueue_80570770;
 s32 lbl_8057076C;
 s32 lbl_80570768;
@@ -475,6 +478,4 @@ s32 __PADDisableRecalibration(s32 disable);
 void SCInit(void);
 
 void fn_80358D90(M2C_UNK arg0);
-
-/* SI transfer compilation settings. */
 

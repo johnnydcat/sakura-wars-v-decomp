@@ -32,7 +32,6 @@ fn_80339980((char *)arg0+0x14,message);
 OSRestoreInterrupts(irq);
 }
 
-#include "stdarg.h"
 static inline f32 PitchLookup(const f32 *table, s32 index) { return table[index]; }
 static inline s32 PitchValue8033A3A0(s32 raw) { return raw / 65536; }
 
@@ -629,8 +628,6 @@ void fn_8033AAA0(u8 *arg0) {
 void fn_8033AB50(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x30) = 3;
 }
-
-#pragma dont_inline on
 
 void fn_8033AB60(s32 arg0) {
     extern s32 lbl_804E7AEC[];

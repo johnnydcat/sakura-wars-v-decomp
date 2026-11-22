@@ -1,11 +1,11 @@
 /* Functions from 0x8036E288 to 0x8036F634, a part of text_8036E288.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-;
-;
-;
-
-extern s32 lbl_80570A58,lbl_80570A5C,lbl_80570A64,lbl_80570A68,lbl_8056FAC0;
+extern s32 lbl_80570A58;
+extern s32 lbl_80570A5C;
+extern s32 lbl_80570A64;
+extern s32 lbl_80570A68;
+extern s32 lbl_8056FAC0;
 extern void *lbl_80570A60;
 
 #pragma cplusplus on
@@ -17,19 +17,11 @@ void fn_8039E5C8(f32 *);
 
 void fn_8039289C(s32, s32, s32);
 
-;
-;
-;
-;
-;
-
 typedef struct {
     u8 pad[0xC];
     void *objs[4][2];
     s32 vals[4][2];
 } Struct80369F88;
-
-#include "stdarg.h"
 
 typedef struct ChainOwner {
     u8 pad0[0x1C];
@@ -62,8 +54,6 @@ extern "C" { static inline void CallV2Sub68b10(void *p) { ((V2Derived68 *) p)->b
 
 void fn_80369F88(Struct80369F88 *arg0);
 
-#pragma dont_inline on
-
 M2C_UNK fn_8035F3D4(void *, s32);
 
 s32 fn_8036E17C(void *arg0,s32 arg1);
@@ -85,8 +75,6 @@ void fn_8036E29C(void) {
     lbl_805709FC = 0;
     lbl_80570A00 = 0;
 }
-
-#pragma opt_propagation off
 
 s32 fn_8036E2B0(void) {
     void *fn_80362AA4(s32, s32, s32);

@@ -3,7 +3,6 @@
 
 typedef void Ret801C8D28;
 
-#include "ActorSpawnVt.h"
 /* first declared in a C region of the file this was cut from: keeps C linkage */
 
 s32 fn_8019F284(void *, s32);
@@ -35,7 +34,7 @@ M2C_UNK fn_803A1240(struct Quat *, s32, s32);
 
 static inline struct V4 V4_NegateXYZ(const struct V4 *v) { struct V4 r; r.x=-v->x; r.y=-v->y; r.z=-v->z; r.w=v->w; return r; }
 
-static inline void V4_CopyFloatsOrdered(struct V4 *d, const struct V4 *s) { f32 x,y,z,w; x=s->x;y=s->y;z=s->z;w=s->w;*(volatile f32 *)&d->x=x;*(volatile f32 *)&d->y=y;*(volatile f32 *)&d->z=z;*(volatile f32 *)&d->w=w; }
+static inline void V4_CopyFloatsOrdered(struct V4 *d, const struct V4 *s) { f32 x,y,z,w; x=s->x;y=s->y;z=s->z;w=s->w;*(volatile f32 *)&d->x=x;*(volatile f32 *)&d->y=y;d->z=z;*(volatile f32 *)&d->w=w; }
 static inline struct V4 V4_Scale(const struct V4 *a, f32 f) { M2C_UNK fn_803A12B0(struct Quat *, struct Quat *, f32); return ((struct V4 (*)(const struct V4 *, f32))fn_803A12B0)(a, f); }
 
 static inline struct V4 V4_Add(const struct V4 *a, const struct V4 *b) { return fn_803A11D0(a, (s32)b); }
@@ -322,8 +321,6 @@ s32 fn_801C11E8(void *);
 void * fn_80199F04(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 const char lbl_803C2BB0[];
-
-#include "ActorSpawnVt.h"
 
 M2C_UNK fn_8000ED4C(char *, ...);
 
@@ -865,7 +862,7 @@ void fn_801BBE88(void *arg0) {
 f32 fn_801BC04C(const void *arg0) {
     s32 fn_801CC084(s32);
     extern void *lbl_8056FFBC;
-    
+
     s32 flags;
     s32 check;
     f32 scale;
@@ -893,7 +890,7 @@ f32 fn_801BC04C(const void *arg0) {
 void fn_801BC0DC(void *arg0)
 {
   extern void *lbl_8056FF88;
-  
+
   s32 fn_801B6A84(void *);
   void fn_801B6AAC(void *);
   s32 fn_801C113C(void *);

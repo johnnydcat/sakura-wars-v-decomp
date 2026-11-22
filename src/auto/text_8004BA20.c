@@ -4,13 +4,12 @@ extern void *lbl_803E64F8[16];
 
 extern s32 lbl_8056FDA0;
 
-#include "stdarg.h"
-
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
 #pragma cplusplus on
 
-extern "C" const f32 lbl_80571500, lbl_80571504;
+extern "C" const f32 lbl_80571500;
+extern "C" const f32 lbl_80571504;
 
 extern "C" u8 lbl_803E7960[];
 
@@ -101,15 +100,7 @@ void fn_80022E60(void *arg0);
 
 void fn_800233D8(void);
 
-/* Constructor uses the offsm
-
-/* vtable setup for lbl_803E5A20 */
-
 #define U(o) M2C_FIELD(arg0
-
-/* vtable setup for lbl_803E5D18 */
-
-/* vtable setup for lbl_803E5F78 */
 
 void *fn_8004BA20(void *arg0) {
  void *fn_80022978();
@@ -239,18 +230,6 @@ static f32 fn_80059F90(f32 arg0) {
     u = __lwbrx(&v, 0);
     return *(f32 *) &u;
 }
-
-/* vtable 
-
-struct CollisionNode80060E50 { u8 pad[0x6C]; virtual s32 test(void *,s32)=0; };
-
-typedef struct Quat_61D18 { f32 x, y, z, w; } Quat_61D18;
-
-void fn_800643CC(void *arg0);
-
-s32 fn_80369D44(void *);
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 /* .data 0x803E64F8-0x803E6538 */
 void *lbl_803E64F8[16] = {

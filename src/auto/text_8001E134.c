@@ -6,7 +6,7 @@ const f32 lbl_803B78E8[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
     M2C_UNK fn_8035EB38();
 
     M2C_UNK fn_8039E270();
-    
+
 M2C_UNK fn_80362950(void*);
 M2C_UNK fn_80362968(void*);
 s32 fn_80362980(void*);
@@ -23,8 +23,6 @@ extern s32 lbl_805709A0;
 
 extern s32 lbl_8056FDA0;
 
-#include "stdarg.h"
-
 extern void *lbl_803E5148[];
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
@@ -32,7 +30,8 @@ extern void *lbl_803E5148[];
 
 #pragma cplusplus on
 
-extern "C" const f32 lbl_80571500, lbl_80571504;
+extern "C" const f32 lbl_80571500;
+extern "C" const f32 lbl_80571504;
 struct ObjBase {
     u8 pad[0x10];
 };
@@ -1226,7 +1225,7 @@ void fn_80020F64(void *arg0) {
 void fn_80020FC8(void *arg0,s8 arg1);
 void fn_80020FC8(void *arg0,s8 arg1) {
     void fn_80354900(u64);
-    
+
     s32 offset;
     s32 i;
     u32 raw;
@@ -1319,7 +1318,7 @@ s32 fn_80021234(void *arg0) {
 
 void fn_8002128C(void *arg0, void *arg1) {
     extern s32 lbl_805709A0;
-    
+
     extern const f32 lbl_803B78E8[4];
     s32 fn_8035EB38(s32);
     s32 fn_8036EF40(s32, s32, f32 *, f32);
@@ -1517,7 +1516,7 @@ fn_80362968(ctx);
 
 void fn_80021AC0(void *arg0) {
     M2C_UNK fn_8001F8E8(void *, u32, u32);
-    
+
     u32 flags;
     void *node;
     u32 i;
@@ -1833,16 +1832,6 @@ void fn_800240FC(void *arg0, const void *arg1);
 
 s32 fn_8002412C(void *arg0, s32 arg1, s32 arg2);
 
-/* Constructor uses the offset loop form. */
-
-/* Restore the surrounding C compilation state. */
-
-/* vtable setup for lbl_803E5A20 */
-
-/* vtable setup for lbl_803E5D18 */
-
-/* vtable setup for lbl_803E5F78 */
-
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
     f32 v;
@@ -1852,11 +1841,7 @@ static f32 fn_80059F90(f32 arg0) {
     return *(f32 *) &u;
 }
 
-/* vtable setup for lbl_803E6F38 */
-
 void fn_800643CC(void *arg0);
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 /* this file's data: the three class vtables and the default colour */
 

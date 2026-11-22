@@ -3,20 +3,9 @@
 
 s32 fn_8027E748(s32, s32);
 
-#include "stdarg.h"
-
 s32 fn_80230D1C(void *arg0);
 
 void fn_802316D0(void *arg0,s32 arg1);
-
-/* This fi0x80473A00-0x80473E58). */
-
- /* forward, inverse */
-
-/* permuter-derived source (register colouring of the block-address set-up); fn_8025E06C does the lookups */
-
-/* b11x: Wz8026077C(0).v folds away but adds pre-optimisation instructions, so mwcc's hidden 100-instruction
-   block split in fn_8026077C falls right after the out[1] store (as in the target). */
 
 void fn_8026097C(void) {
 
@@ -54,19 +43,7 @@ void fn_802609A8(void) {
 
 }
 
-/* CRI Soflock decoders (fn_802609C4 and fn_8026400on-intra). The coefficient
-   VLCs are MPEG-2 table B.14; the switch takes the next 8 bits, so most cases decode one or two whole codes, fbit reader at 0x980..0x98C, VLC tables 0x run/level/sign/length of the l (0x10, 0x14), coefficients (0x1C), quantiser matrix (0x20)gated when the block has more than one coefficient. */
-
-/* the dequantised (forced odd) coefficient of a constant level factor f = 2 * level +
-/* the same for the decoded run/level/sign in prm */
-
-/* non-intra: the dequantised (forced odd) coefficient of a factor f = 2 * level + 1 at prm->last */
-
 /* non-intra: quant is materialised in its own register, the forced-odd level lives in val */
-
-/* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
-
-/* The forward DCT: the worker below with the file's coefficient table (lbl_80473A58). */
 
 #pragma cplusplus on
 extern "C" {

@@ -9,10 +9,6 @@ extern s32 lbl_8056E500[];
 
 extern u8 lbl_8056E420[128];
 
-#include "stdarg.h"
-
-/* .rodata 0x803DB588-0x803DB7D0 in ROM order (the lig.. follow) */
-
 void fn_8039C770(void) {
     u32 VIGetScanMode(void);
     u32 VIGetTvFormat(void);
@@ -103,7 +99,7 @@ void fn_8039C9B0(void);
 
 void fn_8039C9B0(void)
 {
-  
+
   f32 fn_8039DF18(f32);
   f32 fn_8039DF20(f32);
   f32 *g = (f32 *) lbl_8056E020;
@@ -304,8 +300,6 @@ void fn_8039CD9C(f32 farg0) {
 }
 
 f32 fn_8039DF18(f32 farg0);
-
- /* 0x4330000080000000: signed int->double bias, the game's bytes */
 
 u8 lbl_80439F68[];
 u8 lbl_803DF4E0[];

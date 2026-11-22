@@ -1,7 +1,5 @@
 /* Functions from 0x80252228 to 0x80253198, a part of text_80252228.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#pragma pool_strings on
-#pragma readonly_strings on
 
 s32 fn_8027E748(s32, s32);
 
@@ -19,8 +17,6 @@ M2C_FIELD(*(void **)obj,void (**)(void *),0xC)(obj);
 }
 }
 }
-
-#include "stdarg.h"
 
 typedef struct HookCallback {
     /* 0x00 */ void (*fn)(s32);
@@ -112,7 +108,7 @@ void fn_802522BC(void *arg0) {
  s32 fn_8027E6B4(s32,s32,s32*); s32 fn_8027AB88(s32,s32);
  void fn_80254558(void*); void fn_8025494C(s32*); void fn_80254AF4(s32*,s32); void fn_80254BE4(s32*,s32);
  void fn_80253178(void*,s32); void fn_80253188(void*,s32);
- 
+
  s32 sp8; s32 state; s32 handle; u8 old; void (*callback)(s32);
  fn_802519D4(); M2C_FIELD(arg0,s32*,0x678)=0; fn_8024DF08(arg0,0);
  if(M2C_FIELD(arg0,s32*,0x58)!=0) {
@@ -159,7 +155,7 @@ void fn_80252554(void *arg0, s8 *arg1) {
     M2C_UNK strcpy(void *, void *);
     extern void *lbl_8046E738[];
     extern u8 lbl_80412808[];
-    
+
     void **obj;
 
     obj = lbl_8046E738[0];
@@ -238,10 +234,10 @@ void fn_802527C0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void fn_8024D714(void *, s32);
     void fn_8024DF1C(void *, s32);
     M2C_UNK fn_802529CC(void *);
-    
+
     void fn_802522BC(void *);
     void fn_8024FBDC(void *);
-    
+
     u8 sp8[0x48];
     s32 v;
     void *obj;
@@ -315,7 +311,7 @@ M2C_UNK fn_802529CC(void *arg0) {
     void fn_8024E8BC(s32);
     s32 fn_80240878(s32);
     M2C_UNK fn_8024DF08(void *, s32);
-    
+
     s32 saved;
     void *obj;
 
@@ -367,7 +363,8 @@ s32 fn_80253358(s32 *);
 M2C_UNK fn_8024E658(s32,...);
 void fn_80254634(void *); void fn_8027D3B8(s32);
 extern void *lbl_8046E738[];
-extern u8 lbl_80412F7C[],lbl_80412EA8[];
+extern u8 lbl_80412F7C[];
+extern u8 lbl_80412EA8[];
 
 void *p;
 p=lbl_8046E738[0];
@@ -440,7 +437,7 @@ void fn_80252DB8(void *arg0, s32 arg1, s32 arg2) {
     s32 fn_8025367C(void *);
     void fn_802546A4(s32);
     s32 fn_8022C920(s32, s32, s32, s32, s32, s32);
-    
+
     s32 sp10;
     s32 spC;
     s32 sp8;
@@ -487,7 +484,7 @@ void fn_80252F08(void *arg0) {
 void fn_80252F64(void *arg0) {
     M2C_UNK fn_8024E658(s32, ...);
     s32 fn_8027D4B8();
-    
+
     s32 temp_r0;
 
     temp_r0 = M2C_FIELD(arg0, s32 *, 0x5C);
@@ -517,7 +514,7 @@ void fn_80253048(void *arg0) {
  void fn_8027D3B8(s32);
  extern void *lbl_8046E738[];
  extern u8 lbl_80412F7C[];
- 
+
  void **obj;
  obj=lbl_8046E738[0];
  if(obj!=NULL) {
@@ -586,18 +583,7 @@ void fn_80254BE4(s32 *arg0, s32 arg1);
 
 void fn_80254E74(s32 arg0, s32 arg1);
 
-/* CRI Sofdec, MPEG video: the 8x8 block decoders (fn_802609C4 and fn_80264004 intra, fn_80267624 non-intra). The coefficient
-   VLCs are MPEG-2 table B.14; the switch takes the next 8 bits, so most cases decode one or two whole codes, the
-   EOB ("10") after a coefficient included. mpv (r3): bit reader at 0x980..0x98C, VLC tables 0x990..0x9A8, scan
-   order 0x9AC, IDCT prescale 0x9B4. prm (r4): run/level/sign/length of the last code (0x0..0xC), first and last
-   scan position (0x10, 0x14), coefficients (0x1C), quantiser matrix (0x20) and scale (0x24). Returns the last
-   position, negated when the block has more than one coefficient. */
-
-/* the dequantised (forced odd) coefficient of a constant level factor f = 2 * level + 1 at prm->last */
-
 /* the same for the decoded run/level/sign in prm */
-
-/* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
 
 #pragma cplusplus on
 extern "C" {

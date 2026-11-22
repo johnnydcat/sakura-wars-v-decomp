@@ -3,28 +3,6 @@
 /* ---- data moved from CRI/text_8023FBB4.c ---- */
 s32 lbl_80456270[2] = {0};
 u8 lbl_80456278[0x100] = {0};
-/* .bss of this file (0x804552B8-0x80456378), the ROM's objects in its order */
-
-          /* error callback */
-          /* its argument */
-
-       /* 40 slots of 0x64 */
-extern s32 lbl_80456270[];            /* the next file's */
-extern u8 lbl_80456278[];
-
-;
-;
-;
-;
-;
-;
-;
-
-;
-;
-;
-;
-;
 
 s32 fn_8027E748(s32, s32);
 
@@ -39,10 +17,6 @@ M2C_FIELD(*(void **)obj,void (**)(void *),0xC)(obj);
 }
 }
 
-#include "stdarg.h"
-
-  ;
-
 s32 fn_80230D1C(void *arg0);
 
 void fn_802316D0(void *arg0,s32 arg1);
@@ -52,18 +26,7 @@ void fn_8023FBA8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     lbl_80456270[0] = arg3;
 }
 
-/* CRI Sofdec, MPEG video: the 8x8 block decoders (fn_802609C4 and fn_80264004 intra, fn_80267624 non-intra). The coefficient
-   VLCs are MPEG-2 table B.14; the switch takes the next 8 bits, so most cases decode one or two whole codes, the
-   EOB ("10") after a coefficient included. mpv (r3): bit reader at 0x980..0x98C, VLC tables 0x990..0x9A8, scan
-   order 0x9AC, IDCT prescale 0x9B4. prm (r4): run/level/sign/length of the last code (0x0..0xC), first and last
-   scan position (0x10, 0x14), coefficients (0x1C), quantiser matrix (0x20) and scale (0x24). Returns the last
-   position, negated when the block has more than one coefficient. */
-
-/* the dequantised (forced odd) coefficient of a constant level factor f = 2 * level + 1 at prm->last */
-
 /* the same for the decoded run/level/sign in prm */
-
-/* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
 
 #pragma cplusplus on
 extern "C" {
@@ -218,6 +181,4 @@ void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2);
 s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2);
 
 void fn_8026EC24(s32 arg0, s32 arg1);
-
-/* .rodata of this file (0x803CD380-0x803CD578), in ROM order; after the code so that the functions see only their extern declarations */
 

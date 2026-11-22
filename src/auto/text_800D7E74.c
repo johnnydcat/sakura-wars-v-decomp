@@ -163,7 +163,8 @@ extern Triple lbl_803ECFAC;
 
 #pragma cplusplus on
 extern "C" {
-extern const f32 lbl_80571F90,lbl_80571F94;
+extern const f32 lbl_80571F90;
+extern const f32 lbl_80571F94;
 extern const char lbl_803B9B58[];
 extern Triple lbl_803C9750;
 void *fn_8000D760(s32);
@@ -287,9 +288,6 @@ s32 fn_800D657C(void);
 void fn_800D65AC(void);
 
 void fn_800D66A0(void);
-
-/* the pads are cleared through an inline getter in a loop: the array base is then a late backend temp
-   (the target colours it before the element loads) */
 
 void *fn_800D7E74(void *arg0, s32 arg1) {
     M2C_UNK fn_800177E8(void *, s32);

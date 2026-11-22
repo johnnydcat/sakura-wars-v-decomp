@@ -246,7 +246,7 @@ s32 fn_800FD840(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 void * fn_800FDA28(void *arg0);
 void *fn_800FDA28(void *arg0) {
     M2C_UNK fn_8018C9F0();
-    
+
     fn_8018C9F0();
     *(void **)((char *)arg0 + 0x10) = ((u8 *)lbl_803F9BE0);
     *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_803F9BE0) + 0x38;
@@ -261,7 +261,7 @@ void fn_800FDA78(void *arg0) {
     M2C_UNK fn_803ABC68(void *);
     extern s32 lbl_8056FFBC;
     extern const Vec4 lbl_803BC840;
-        
+
     Vec4 q, tmp, result;
     void **list;
     u32 j;

@@ -1,6 +1,10 @@
-/* Functions from 0x8007CB78 to 0x8007E770, found by decomp-toolkit. */
+/* Functions from 0x8007CB78 to 0x8007E81C, found by decomp-toolkit. */
 #include "common.h"
-extern char lbl_8056F118[], lbl_8056F120[], lbl_8056F128[], lbl_8056F130[], lbl_8056F138[];
+extern char lbl_8056F118[];
+extern char lbl_8056F120[];
+extern char lbl_8056F128[];
+extern char lbl_8056F130[];
+extern char lbl_8056F138[];
 M2C_UNK lbl_803E8AF8[25] = {
     1, (M2C_UNK)lbl_8056F118, 0, 0, 0,
     2, (M2C_UNK)lbl_8056F120, 0, 0, 0,
@@ -240,7 +244,6 @@ void fn_8007D070(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
-#pragma opt_propagation off
 void fn_8007D0B8(void *arg0){
 void *fn_8001787C(s32);void *fn_8000D760(s32);void *fn_80010E2C(s32,s32);void *fn_80077FA8(void*);
 void *fn_8007747C(void*,void*,s32,s32,s32,s32);void *fn_800AC25C(void*,void*,void*);void *fn_800AE3C4(void*,void*,void*,void*);

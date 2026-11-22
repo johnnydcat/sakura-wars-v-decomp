@@ -1,14 +1,12 @@
-/* Functions from 0x80324FA0 to 0x803250FC, a part of text_8031C150.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x80324FA0 to 0x80325114, a part of text_8031C150.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 extern void *lbl_80423D50[];
 extern void *lbl_804E7388[2];
-/* This file's .rodata from 0x803D80A8, as the game has it (the pane and animation tables), then the functions' literal
-   constants, which mwcc adds after them in order of use. */
- /* the game's bytes: 0x000000FF, 0 */
 
-/* This file's .data from 0x80422F60 (DOL bytes): the HomeButton name tables and their strings, then the string literals. */
-
-extern u8 lbl_80422AD8[],lbl_80422920[],lbl_804E73C8[],lbl_804E73D8[];
+extern u8 lbl_80422AD8[];
+extern u8 lbl_80422920[];
+extern u8 lbl_804E73C8[];
+extern u8 lbl_804E73D8[];
 #pragma cplusplus on
 struct HBMLayoutD5F0 {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
@@ -110,8 +108,6 @@ struct VHolder {
 };
 
 #pragma cplusplus off
-
-/* The SDK's fast float-to-u8 cast through the paired-single quantiser (GQR2), as in the SS decomp's OSFastCast.h (CC0). */
 
 void *fn_80324FA0(void *arg0) {
     M2C_UNK fn_8032A2D0();

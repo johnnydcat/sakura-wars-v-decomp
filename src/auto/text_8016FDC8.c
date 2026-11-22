@@ -1,6 +1,5 @@
 /* Functions from 0x8016FDC8 to 0x801732D0, a part of text_80161938.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "stdarg.h"
 
 extern void *lbl_805709A0;
 
@@ -614,7 +613,7 @@ void fn_801711A0(void *arg0) {
     s32 fn_80381544(f32);
     extern void *lbl_8056FF68;
     extern void *lbl_8056FFBC;
-    
+
     f32 b[4];
     f32 a[4];
     void *cam;
@@ -1164,7 +1163,9 @@ void fn_801718B8(void*,void*,void*,void*);
 M2C_UNK fn_8039E28C(void*);M2C_UNK fn_8039E544(void*,void*);
 M2C_UNK fn_8039E5C8(void*,void*,void*);M2C_UNK fn_8039E97C(void*,void*,s32);M2C_UNK fn_8039E9C0(void*,void*,s32);
 void fn_803A11D0(void*,void*,void*);
-extern void *lbl_8056FF68,*lbl_8056FFBC,*lbl_8056FF30;
+extern void *lbl_8056FF68;
+extern void *lbl_8056FFBC;
+extern void *lbl_8056FF30;
 
 f32 matrix[12];QuatA040 rot,a,b,sum,tmp;
 void *actorData,*verticalData,*verticalData2,*horizontalData,*horizontalData2,*sceneData,*sceneEntry,*p,*q,*g; s32 actorId;s32 angle,flag;f32 value,dx,dz;
@@ -1215,7 +1216,6 @@ fn_8039E5C8(arg2,matrix,&b);
 }
 
 #pragma global_optimizer reset
-#pragma opt_loop_invariants off
 M2C_UNK fn_801727E0(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 M2C_UNK fn_801727E0(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     typedef struct { QuatA040 c; f32 r; } CollSphere;
@@ -1387,7 +1387,6 @@ M2C_UNK fn_801727E0(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 
     }
     fn_80174E6C(shape, -1);
 }
-#pragma opt_propagation off
 
 M2C_UNK fn_80173150(void *arg0) {
 void *fn_8019F284(void *, s32);

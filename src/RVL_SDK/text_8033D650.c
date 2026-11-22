@@ -97,7 +97,9 @@ typedef struct KPadDpd8033E9F0 {
     u8 pad548[0x560 - 0x548];
     s32 pos_mode, hori_mode, dist_mode;
 } KPadDpd8033E9F0;
-extern f32 lbl_8056F87C, lbl_8056F880, lbl_805754A8;
+extern f32 lbl_8056F87C;
+extern f32 lbl_8056F880;
+extern f32 lbl_805754A8;
 extern u8 lbl_804E97E0[];
 static inline f32 ClampAcceleration(f32 value, f32 limit) {
  if (value < 0.0f) {
@@ -106,7 +108,11 @@ static inline f32 ClampAcceleration(f32 value, f32 limit) {
  } else if (value > limit) return limit;
  return value;
 }
-extern f32 lbl_8056F838, lbl_8056F844, lbl_8056F84C, lbl_80570680, lbl_80570684;
+extern f32 lbl_8056F838;
+extern f32 lbl_8056F844;
+extern f32 lbl_8056F84C;
+extern f32 lbl_80570680;
+extern f32 lbl_80570684;
 extern u16 lbl_8056F840;
 
 static inline void KpadFilterF7A0(f64 *out,const f64 *sample,f32 weight,f32 one) { struct { f64 value; } product; product.value=weight* *out; product.value+=*sample; *out=product.value/(one+weight); }
@@ -125,8 +131,6 @@ void fn_80346510(void * arg0, void * arg1, void * arg2);
 s32 OSDisableInterrupts(void);
 
 M2C_UNK OSRestoreInterrupts(s32 arg0);
-
-#include "stdarg.h"
 
 volatile u32 __IPCRegs[8] : 0xCD000000;
 volatile u32 __SIRegs[64] : 0xCD006400;
@@ -175,7 +179,7 @@ void fn_8033D690(void *arg0) {
     f32 zero,hi,lo,one,minus;
     u32 g1,g0,g2;
     f32 sensitivity;
-    
+
     s32 clear=0;
     Point8033E870 *p, *q;
     p = (Point8033E870 *)((u8 *)arg0 + 0x114);
@@ -359,7 +363,8 @@ void fn_8033DAA0(void *arg0, f32 *arg1, f32 farg0) {
 }
 
 void fn_8033DB60(void *arg0) {
-    extern f32  lbl_8056F834, lbl_8056F83C;
+    extern f32 lbl_8056F834;
+    extern f32 lbl_8056F83C;
     extern u16 lbl_8056F840;
     f64 fn_802247DC(f32);
     f32 len, nx, nz, c, s, x, y;
@@ -469,7 +474,8 @@ M2C_FIELD(arg0, f32 *, 0x78)=(f32)fn_802247DC(oldExt.z*oldExt.z+(oldExt.x*oldExt
 #pragma global_optimizer off
 s32 fn_8033E290(void *arg0) {
     f64 fn_802247DC(f32);
-    extern f32 lbl_8056F850, lbl_8056F848;
+    extern f32 lbl_8056F850;
+    extern f32 lbl_8056F848;
     Point8033E870 *p,*q,*bestP,*bestQ;
     Vec2D690 v;
     f32 one, best, zero, dy, dx, scale,ratio,x,y,dot;
@@ -508,7 +514,8 @@ s32 fn_8033E290(void *arg0) {
 
 s32 fn_8033E480(void *arg0){
  f64 fn_802247DC(f32);
- extern f32 lbl_8056F848,lbl_8056F854;
+ extern f32 lbl_8056F848;
+ extern f32 lbl_8056F854;
  Point8033E870 *p,*q,*bestP,*bestQ;
  Vec2D690 v;
  f32 best,one,zero,dx,dy,scale,dot;
@@ -771,8 +778,9 @@ void fn_8033E9F0(KPadDpd8033E9F0 *kp, s8 valid) {
 }
 #pragma global_optimizer reset
 void fn_8033EFC0(void *arg0, void *arg1) {
-    
-    extern f32 lbl_8056F85C, lbl_8056F858;
+
+    extern f32 lbl_8056F85C;
+    extern f32 lbl_8056F858;
     s32 fn_8033E290(void *);
     s32 fn_8033E480(void *);
     s32 fn_8033E6B0(void *);
@@ -898,7 +906,7 @@ done:
 
 void fn_8033F440(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     f64 fn_802247DC(f32);
-    
+
     f32 v1, v2, v3, v4, d, t;
 
     v1 = (f32) arg1;
@@ -955,14 +963,22 @@ void fn_8033F7A0(void *arg0, void *status) {
     s32 fn_802BF4D0(void *, void *, s32);
     s32 fn_802BF670(f64 *, void *, f64);
     extern s32 lbl_80570658;
-    extern s32 lbl_8056F864, lbl_8056F868, lbl_8056F86C, lbl_8056F870;
-    extern s32 lbl_8056F874, lbl_8056F878, lbl_8056F884, lbl_8056F888;
-    extern s32 lbl_8057065C, lbl_80570660;
+    extern s32 lbl_8056F864;
+    extern s32 lbl_8056F868;
+    extern s32 lbl_8056F86C;
+    extern s32 lbl_8056F870;
+    extern s32 lbl_8056F874;
+    extern s32 lbl_8056F878;
+    extern s32 lbl_8056F884;
+    extern s32 lbl_8056F888;
+    extern s32 lbl_8057065C;
+    extern s32 lbl_80570660;
     extern f32 lbl_8056F890;
-    
+
     extern f64 lbl_80570670;
     extern u16 lbl_80570678;
-    extern u8 lbl_8057067A, lbl_8057067B;
+    extern u8 lbl_8057067A;
+    extern u8 lbl_8057067B;
     extern f64 lbl_804E9810[4];
     extern f64 lbl_804E9830[4];
 
@@ -1205,7 +1221,7 @@ extern u8 lbl_80570664;extern u8 lbl_804E8200[];
                     M2C_FIELD(temp_r26,s8*,93) = -4;
                     fn_8033D690(temp_r26);
                 }
-                
+
                 saved=*(KPadStatus40090*)arg1;
                 if (((u8) M2C_FIELD(temp_r26,u8*,315) > 1U) && ((s32)arg1 != 0) && (arg2 != 0)) {
                     irq=OSDisableInterrupts();
@@ -1448,7 +1464,11 @@ void fn_803407C0(void) {
 /* KPADInitEx(buf, len): the newer KPAD's init; Petari's KPADInit with the inlined KPADSetBtnRepeat,
    KPADEnableAimingMode, calc_dpd2pos_scale, KPADSetObjInterval and KPADReset */
 static inline void KPADiResetWbc803407D0(void) {
-    extern u8 lbl_8057067A, lbl_8057067B, lbl_8057067C, lbl_8057067D, lbl_8057067E;
+    extern u8 lbl_8057067A;
+    extern u8 lbl_8057067B;
+    extern u8 lbl_8057067C;
+    extern u8 lbl_8057067D;
+    extern u8 lbl_8057067E;
     extern u16 lbl_80570678;
     u32 i;
     lbl_8057067E = 0;
@@ -1496,7 +1516,9 @@ static inline void calc_dpd2pos_scale803407D0(KPADInside803407D0 *kp) {
 }
 static inline void KPADiSetObjInterval803407D0(f32 interval) {
     s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
-    extern f32 lbl_8056F830, lbl_80570680, lbl_80570684;
+    extern f32 lbl_8056F830;
+    extern f32 lbl_80570680;
+    extern f32 lbl_80570684;
     s32 enabled;
     enabled = OSDisableInterrupts();
     lbl_8056F830 = interval;
@@ -1521,10 +1543,15 @@ void fn_803407D0(void *buf, u32 len) {
     void fn_80340F00(); void fn_80340C20(s32, s32); void fn_802C3350(s32, s32); u8 fn_802C5700(void); s8 fn_802C5790(s32); void fn_802C7410(s32);
     f64 fn_80224028(f32); f64 fn_80224434(f32); f64 fn_802247DC(f32);
     extern const char *lbl_8056F818;
-    extern f32 lbl_8056F81C, lbl_8056F830, lbl_8056F848, lbl_8056F894;
-    extern u32 lbl_80570650, lbl_80570654;
+    extern f32 lbl_8056F81C;
+    extern f32 lbl_8056F830;
+    extern f32 lbl_8056F848;
+    extern f32 lbl_8056F894;
+    extern u32 lbl_80570650;
+    extern u32 lbl_80570654;
     extern u8 lbl_80570664;
-    extern f32 lbl_80570680, lbl_80570684;
+    extern f32 lbl_80570680;
+    extern f32 lbl_80570684;
     s32 i;
     KPADInside803407D0 *kp;
     u32 idx;
@@ -1594,8 +1621,12 @@ void fn_803407D0(void *buf, u32 len) {
 #undef kp_fs_rot
 }
 void fn_80340C20(s32 arg0, s32 arg1) {
-    
-    extern u8 lbl_8057067A, lbl_8057067B, lbl_8057067C, lbl_8057067D, lbl_8057067E;
+
+    extern u8 lbl_8057067A;
+    extern u8 lbl_8057067B;
+    extern u8 lbl_8057067C;
+    extern u8 lbl_8057067D;
+    extern u8 lbl_8057067E;
     extern u16 lbl_80570678;
     void fn_80340F00();
     s32 fn_802C2E40(s32, void (*)(void));
@@ -1712,7 +1743,11 @@ void fn_80340F00(s32 arg0) {
     typedef struct { u8 data[0x578]; } Pad80340F00;
     typedef struct { s16 v[3]; } Acc80340F00;
     extern u8 lbl_80426B70[];
-    extern u8 lbl_8057067A, lbl_8057067B, lbl_8057067C, lbl_8057067D, lbl_8057067E;
+    extern u8 lbl_8057067A;
+    extern u8 lbl_8057067B;
+    extern u8 lbl_8057067C;
+    extern u8 lbl_8057067D;
+    extern u8 lbl_8057067E;
     extern u16 lbl_80570678;
     extern u8 lbl_8056F88C;
     extern f32 lbl_8056F890;
@@ -1946,6 +1981,4 @@ void (*OSSetErrorHandler(u16 error, void (*handler)(u16,void*,...)))(u16,void*,.
 #define GXCOLOR_DEFINED
 typedef struct GXColor { u8 r, g, b, a; } GXColor;
 #endif
-
-/* SI transfer compilation settings. */
 

@@ -297,7 +297,7 @@ void *fn_800EF6C0(void *arg0, s32 arg1) {
 void *fn_800EF734(s32 arg0) {
     void *fn_8001787C(s32);
     M2C_UNK fn_801C61A4(void *, s32);
-    
+
     void *temp_r3;
 
     temp_r3 = fn_8001787C(0x294);
@@ -876,29 +876,13 @@ void fn_800F0498(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 void * fn_800F0508(void *arg0);
 
-/* s32 fn_801C8110(void *, s32); */
-
 M2C_UNK fn_801A3E10(void *a);
 
 /* The actor's placement tail: keep the previous rotation, zero the offset and
    mark the transform dirty. */
 
-/* Slide the actor ,
-
-s32 fn_8039E1C8(s32);
-const s32 lbl_803BCA40[];
-
-M2C_UNK fn_801A5B18(void *, s32, s32, s32, s32, f32);
-
-M2C_UNK fn_801474CC(void *, s32, s32, s32);
-M2C_UNK fn_801B3040(void *, s32, s32);
-
-/* s32 fn_8019F2E8(s32, s32, s32); */
-
 M2C_UNK fn_801AF86C(s32, s32, s32, f32);
 /* M2C_UNK fn_801C19C8(void *, s32); */
-
-/* s32 fn_8019F2E8(s32,s32,s32); */
 
 M2C_UNK fn_8036AF3C(s32, f32);
 

@@ -1,7 +1,5 @@
 /* Functions from 0x801E0474 to 0x801E234C, a part of text_801E0474.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#pragma readonly_strings on
-#pragma pool_strings on
 
 typedef struct {
  union { f32 f; s32 i; } value;
@@ -421,7 +419,7 @@ M2C_UNK fn_801E1018(void *arg0) {
  M2C_UNK fn_8036FD1C(s32,s32);
  s32 fn_8036FEC8(s32,s32,u32);
  M2C_UNK fn_800B6BC4(void*,void*);
-   
+
  u32 tag,key;
  f32 start;
  s32 model,result;
@@ -871,7 +869,7 @@ if ((u32)temp_r0 <= 1) goto idle;
 void fn_801E1F7C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_800B8A9C(void *, s32);
     M2C_UNK fn_800B8B6C();
-    
+
     void **p = (void **)arg0 + arg1;
 
     fn_800B8A9C(M2C_FIELD(p, void **, 0x98), arg2);
@@ -887,7 +885,7 @@ void fn_801E1F7C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma cplusplus on
 extern "C" M2C_UNK fn_8001788C(void *, void *, ...);
 extern "C" void fn_801E2010(void *arg0) {
-    
+
     VDel **slots;
     s32 i;
     VChild *child;

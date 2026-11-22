@@ -15,15 +15,14 @@ extern s32 lbl_805709A0;
 
 extern s32 lbl_8056FDA0;
 
-#include "stdarg.h"
-
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
 static inline s32 abda_swap32s(u32 x) { return ABDA_SWAP32(x); }
 
 #pragma cplusplus on
 
-extern "C" const f32 lbl_80571500, lbl_80571504;
+extern "C" const f32 lbl_80571500;
+extern "C" const f32 lbl_80571504;
 struct ObjBase {
     u8 pad[0x10];
 };
@@ -131,13 +130,7 @@ u8 fn_800233DC(s32 arg0);
 
 void fn_80024060(void *arg0, s32 arg1, s32 arg2);
 
-/* Constructor uses the offset loop form. */
-
-/* Restore the surrounding C compilation state. */
-
 f32 fn_8035FA74(void *);
-
-/* vtable setup for lbl_803E5A20 */
 
 M2C_UNK fn_80034B20(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
  void *fn_80022978();
@@ -712,7 +705,7 @@ void fn_80035C10(void *arg0, s32 arg1) {
     f32 fn_8035F120(void *); f32 fn_8036F618(void *);
     f32 fn_8039DF18(f32); f32 fn_80022DB8(void *,u32);
     f64 fn_80224580(f32,f32); f64 fn_802240F0(f64);
-    
+
     f32 length, end, advance;
     f32 start;
     s32 cycles;
@@ -834,7 +827,7 @@ void fn_8003649C(void *arg0);
 
 void fn_8003649C(void *arg0) {
     M2C_UNK fn_8036B3BC(s32);
-    
+
     u32 raw;
     u32 swapped;
 
@@ -879,10 +872,6 @@ f32 fn_8003FB24(const f32 *arg0);
 
 #undef F
 
-/* vtable setup for lbl_803E5D18 */
-
-/* vtable setup for lbl_803E5F78 */
-
 s32 fn_8039E1C8(s32 n);
 
 static f32 fn_80059F90(f32 arg0) {
@@ -894,10 +883,6 @@ static f32 fn_80059F90(f32 arg0) {
     return *(f32 *) &u;
 }
 
-/* vtable setup fE6F38 */
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
-
 /* .data 0x803E5AA0-0x803E5B60 */
 
 void *lbl_803E5B20[16] = {
@@ -906,6 +891,4 @@ void *lbl_803E5B20[16] = {
     &fn_80022D70, &fn_80022D74, &fn_80022D78, &fn_80022D7C,
     &fn_80022D80, &fn_80036528, &fn_800233D8, &fn_80021C54
 };
-
-/* .rodata 0x803B7B28-0x803B7B38 */
 

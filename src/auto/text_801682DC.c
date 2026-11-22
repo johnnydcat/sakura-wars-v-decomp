@@ -231,8 +231,6 @@ void fn_80168898(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) | 0x80000000);
 }
 
-#pragma opt_propagation off
-
 s32 fn_801688D0(void *arg0, u32 *arg1) {
     void *fn_8000D760(s32);
     void *fn_80168DAC(void *);

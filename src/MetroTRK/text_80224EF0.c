@@ -2,8 +2,6 @@
 /* Functions from 0x80224EF0 to 0x80225154, a part of text_80224880.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "stdarg.h"
-
 M2C_UNK fn_80224EF0(void *dest, const void *source, M2C_UNK n) {
     u32 mask;
     u32 src = (u32)source;

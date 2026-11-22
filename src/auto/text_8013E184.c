@@ -128,7 +128,7 @@ extern "C" void fn_8013AC4C(void *arg0);
 
 void *fn_8013E184(void *arg0) {
     M2C_UNK fn_801A3E10();
-    
+
     fn_801A3E10();
     *(void **)((char *)arg0 + 0x10) = ((u8 *)lbl_80400BFC);
     *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_80400BFC) + 0x38;
@@ -194,7 +194,7 @@ void fn_8013E2EC(void *arg0, s32 arg1) {
 void * fn_8013E36C(void *arg0);
 void *fn_8013E36C(void *arg0) {
     M2C_UNK fn_80192BB8();
-    
+
     fn_80192BB8();
     *(void **)((char *)arg0 + 0x10) = ((u8 *)lbl_80400BA8);
     *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_80400BA8) + 0x38;

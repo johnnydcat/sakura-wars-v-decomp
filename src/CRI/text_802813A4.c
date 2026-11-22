@@ -12,8 +12,6 @@ extern s32 lbl_804761A0;
 
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 
-#include "stdarg.h"
-
 typedef struct U64Pair {
     u64 a;
     u64 b;
@@ -25,14 +23,7 @@ s32 fn_80230D1C(void *arg0);
 
 void fn_802316D0(void *arg0,s32 arg1);
 
-/* CRI Sofdec, MPEG video: the 8x8 block decoders (fn_802609C4 and fn_80264004 intra, fn_80267624 non-intra). The coefficient
-   VLCs are MPEG-2 table B.14; the switch takes the next 8 bits, so 
-
-/* the dequantised (forced odd) coefficient of a constant level factor f = 2 * level + 1 at prm->last */
-
 /* the same for the decoded run/level/sign in prm */
-
-/* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
 
 #pragma cplusplus on
 extern "C" {
@@ -306,9 +297,9 @@ arg3->a=output.a;
 arg3->b=arg1->b;
 }
 
-/* fn_802817A0: the sync object as a typed struct n ON (the old
-   opt_common_subs off only hid the address teate): the averages divide by the
- 's exit test just loaded. The second average and the shift loop are inline
+/* fn_802817A0: the sync object as a typed struct with common-subexpression elimination ON (the old
+   opt_common_subs off only hid the address temps that M2C_FIELD casts create): the averages divide by the
+   window count that the loop's exit test just loaded. The second average and the shift loop are inline
    helpers, so their counters are inline temps that colour before the unroller's. */
 typedef struct Sync817A0 {
     s32 x0, x4, x8, xC, x10, x14;
@@ -318,7 +309,6 @@ typedef struct Sync817A0 {
 } Sync817A0;
 static inline s32 Avg817A0(Sync817A0 *self) { s32 sum; s32 i; sum=0; for(i=0;i<self->x10;i++)sum+=self->win[i]; return sum/self->x10; }
 static inline void Shift817A0(Sync817A0 *self, s32 d) { s32 k; for(k=0;k<self->x10;k++)self->win[k]-=d; }
-#pragma use_lmw_stmw on
 void fn_802817A0(void *arg0,U64Pair *arg1,s32 arg2,U64Pair *arg3);
 void fn_802817A0(void *arg0,U64Pair *arg1,s32 arg2,U64Pair *arg3) {
 M2C_UNK memset(void*,s32,s32);int sprintf(char*,const char*,...);M2C_UNK strcpy(void*,void*);

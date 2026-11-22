@@ -1,8 +1,6 @@
 /* Functions from 0x80198840 to 0x80198E78, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "ActorSpawnVt.h"
-
 void fn_801B3040(void *, s32, s32);
 
 s32 fn_8019F284(void *, s32);
@@ -278,7 +276,7 @@ void *lbl_80405C20[22] = {
 #pragma cplusplus on
 
 extern "C" void *fn_80198840(void *arg0) {
-    
+
     extern s32 lbl_8056FF58;
     ActorVt *obj;
     s32 kind;
@@ -363,7 +361,7 @@ void fn_80198AD4(void *arg0) {
  void fn_801B3630(void *,s32);
  void fn_80198CA4(void *,s32,s32,s32);
  f32 fn_8039E128(s32);
- 
+
  void *obj,*table,*entry,*value,*data;
  void *initial; void *check; void *actor;
  u32 index;
@@ -420,7 +418,7 @@ void fn_80198CA4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
  extern void *lbl_8056FFBC;
  extern s32 lbl_8056FF58;
  extern void *lbl_8056FF88;
- 
+
  f32 mat[12];
  s32 transform=arg2; void *obj; void *created; BOOL busy; void *state; void *p;
  obj=(void *)fn_8019F284((u8 *)lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32 *,0xF0));
@@ -472,8 +470,6 @@ M2C_UNK fn_8019A2F0(void *arg0, s32 arg1);
 #pragma cplusplus on
 
 extern "C" const char lbl_803C2BB0[];
-
-#include "ActorSpawnVt.h"
 
 extern "C" f32 fn_8039E128(f32);
 

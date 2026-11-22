@@ -9,15 +9,14 @@ extern s32 lbl_805709A0;
 
 extern s32 lbl_8056FDA0;
 
-#include "stdarg.h"
-
 typedef struct Vec4_8003EB0C { f32 x, y, z, w; } Vec4_8003EB0C;
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
 #pragma cplusplus on
 
-extern "C" const f32 lbl_80571500, lbl_80571504;
+extern "C" const f32 lbl_80571500;
+extern "C" const f32 lbl_80571504;
 
 extern "C" u8 lbl_803E7960[];
 
@@ -103,17 +102,9 @@ void fn_800233D8(void);
 
 void fn_8002359C(void *arg0);
 
-/* Constructor uses the offset loop form. */
-
-/* vtable setup for lbl_803E5A20 */
-
 #define U(o) M2C_FIELD(arg0,u32*,o)
 
 #undef U
-
-/* vtable setup for lbl_803E5D18 */
-
-/* vtable setup for lbl_803E5F78 */
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
@@ -123,8 +114,6 @@ static f32 fn_80059F90(f32 arg0) {
     u = __lwbrx(&v, 0);
     return *(f32 *) &u;
 }
-
-/* vtable setup for lbl_803E6F38 */
 
 #pragma cplusplus on
 extern "C" M2C_UNK fn_8005FFA0(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
@@ -218,7 +207,7 @@ void fn_80060220(void *arg0, u32 arg1, f32 farg0) {
 }
 
 void fn_80060240(void *arg0) {
-    
+
     M2C_FIELD(arg0, f32 *, 0x30) = (f32) 0.0f;
     M2C_FIELD(arg0, f32 *, 0x34) = (f32) 0.0f;
     M2C_FIELD(arg0, f32 *, 0x38) = (f32) 0.0f;
@@ -290,7 +279,7 @@ break;
 }
 
 void fn_80060480(void *arg0) {
-    
+
     M2C_FIELD(arg0, void **, 0x6C) = lbl_803E70C4;
     M2C_FIELD(arg0, s32 *, 0x44) = 0;
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
@@ -367,8 +356,6 @@ void fn_800605F0(void *arg0, void *arg1) {
 s32 fn_80060628(s32 arg0, s32 arg1) {
     return arg0 != arg1;
 }
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 /* .data 0x803E7038-0x803E70D0 */
 void *lbl_803E7038[16] = {

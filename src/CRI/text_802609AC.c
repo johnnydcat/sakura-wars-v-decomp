@@ -3,8 +3,6 @@
 
 s32 fn_8027E748(s32, s32);
 
-#include "stdarg.h"
-
 typedef struct {
     s32 start;
     s32 size;
@@ -32,11 +30,7 @@ extern void *const lbl_803D1610[4];
 
 void *lbl_80473A40[4];
 
- /* forward, inverse */
-
 /* permuter-derived source (register colouring of the block-address set-up); fn_8025E06C does the lookups */
-
-#pragma use_lmw_stmw on
 
 /* b11x: Wz8026077C(0).v folds away but adds pre-optimisation instructions, so mwcc's hidden 100-instruction
    block split in fn_8026077C falls right after the out[1] store (as in the target). */
@@ -46,8 +40,11 @@ void fn_802609AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
     lbl_80473A40[2] = (void *) lbl_803D1610;
 }
 
-/* CRI Sofdec, MPEG video: the 8x8 block decoders (fn_802609C4 and fn_80264004 intra, fn_80267624 non-iVLCs are MPEG-2 table B.14; the switch tao most cases decode one or two whole codes, the
-   EOB ("10") after a coefficient included. mpv (r3): bit reader at 0x980..0x98C, VLC tabe. prm (r4): run/level/sign/length of the 14), coefficients (0x1C), quantt
+/* CRI Sofdec, MPEG video: the 8x8 block decoders (fn_802609C4 and fn_80264004 intra, fn_80267624 non-intra). The coefficient
+   VLCs are MPEG-2 table B.14; the switch takes the next 8 bits, so most cases decode one or two whole codes, the
+   EOB ("10") after a coefficient included. mpv (r3): bit reader at 0x980..0x98C, VLC tables 0x990..0x9A8, scan
+   order 0x9AC, IDCT prescale 0x9B4. prm (r4): run/level/sign/length of the last code (0x0..0xC), first and last
+   scan position (0x10, 0x14), coefficients (0x1C), quantiser matrix (0x20) and scale (0x24). Returns the last
    position, negated when the block has more than one coefficient. */
 typedef struct MpvBlkPrm {
     s32 run;      /* 0x00 */
@@ -2742,8 +2739,6 @@ void fn_8026B214(void *arg0, void **arg1, void *arg2, s16 arg3) {
     M2C_FIELD(arg2,s32*,4)=M2C_FIELD(arg0,s32*,0xBEC)-t26;
     M2C_FIELD(arg2,s32*,8)=M2C_FIELD(arg0,s32*,0xDA4);
 }
-
-/* The forward DCT: the worker below with the file's coefficient table (lbl_80473A58). */
 
 #pragma cplusplus on
 extern "C" {

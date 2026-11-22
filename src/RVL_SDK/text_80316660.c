@@ -292,7 +292,7 @@ M2C_UNK fn_80316BC0(M2C_UNK arg0, M2C_UNK arg1) {
 }
 
 void fn_80316BF0(s32 arg0, s32 arg1) {
-    
+
     u32 reg = 0;
 
     reg = __rlwimi(reg, arg1, 0, 31, 31);
@@ -304,7 +304,7 @@ void fn_80316BF0(s32 arg0, s32 arg1) {
 }
 
 void fn_80316C30(u32 arg0, u32 arg1) {
-    
+
     void __GXFlushTextureState(void);
 
     M2C_FIELD(__GXData, u32 *, 0x7C) = __rlwimi(M2C_FIELD(__GXData, u32 *, 0x7C), arg1, 22, 9, 9);
@@ -383,7 +383,7 @@ s32 fn_80316D60(void) {
     return 0;
 }
 void fn_80316E10(s32 arg0, s32 arg1) {
-    
+
     void __GXSetDirtyState(void);
     void __GXSendFlushPrim(void);
     void *gx = __GXData;

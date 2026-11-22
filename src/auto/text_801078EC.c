@@ -140,7 +140,7 @@ M2C_UNK fn_801A3E10(void *a);
 
 void *fn_801078EC(void *arg0) {
     M2C_UNK fn_801A3E10();
-    
+
     fn_801A3E10();
     *(void **)((char *)arg0 + 0x10) = ((u8 *)lbl_803FB2B8);
     *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_803FB2B8) + 0x38;
@@ -446,8 +446,6 @@ void * fn_80108338(void *arg0);
 
 /* The actor's placement tail: keep the previous rotation, zero the offset and
    mark the transform dirty. */
-
-/* Slide the actor along +X and re-centre its Y/Z, then mark it dirty. */
 
 const s32 lbl_803BCA40[];
 

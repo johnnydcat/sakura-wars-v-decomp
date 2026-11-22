@@ -1,4 +1,4 @@
-/* Functions from 0x8008E224 to 0x8008ED1C, found by decomp-toolkit. */
+/* Functions from 0x8008E224 to 0x8008EE00, found by decomp-toolkit. */
 #include "common.h"
 extern const u32 lbl_803EA4A0[];
 extern u32 lbl_803EA52C[];
@@ -153,7 +153,6 @@ sp8=0; fn_8009429C(arg0,&sp8);
 }
 }
 
-#pragma fp_contract off
 void fn_8008E634(void *arg0) {
 M2C_UNK fn_80011E6C(s32);
 M2C_UNK fn_80011F1C(s32,f32);
@@ -327,7 +326,9 @@ typedef union Word { u64 v; s32 i[2]; f32 f[2]; } Word;
 u64 fn_803ADAB8(Pair *,s32);
 void fn_80094E5C(void *,s32,s32 *);
 void fn_8009429C(void *,s32 *);
-extern s32 lbl_8056F394,lbl_8056F3A0,lbl_8056F3AC;
+extern s32 lbl_8056F394;
+extern s32 lbl_8056F3A0;
+extern s32 lbl_8056F3AC;
 Pair src;
 Word a,b,c;
 s32 out1,out2,zero;

@@ -227,8 +227,6 @@ extern "C" void fn_80096458(void *arg0) {
 
 #pragma cplusplus reset
 
-/* ---- text_800977EC.c: the static initialiser (.ctors) at the end of this file, which fills its tables. */
-
 /* .data 803EACF8-803EAD70 (moved from auto_data/data_803EACF8.c) */
 void fn_803ABC60();
 void fn_803ABC64();

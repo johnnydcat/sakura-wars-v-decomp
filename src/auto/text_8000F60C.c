@@ -3,11 +3,10 @@
 
 extern s32 lbl_8056FDA0;
 
-#include "stdarg.h"
-
 #pragma cplusplus on
 
-extern "C" const f32 lbl_80571500, lbl_80571504;
+extern "C" const f32 lbl_80571500;
+extern "C" const f32 lbl_80571504;
 
 extern "C" u8 lbl_803E7960[];
 
@@ -66,7 +65,8 @@ s32 fn_8000F660(u32 arg0) {
 
 void fn_8000F6AC(s32 arg0) {
 extern s32 lbl_8043B270[];
-extern u32 lbl_80570C10,lbl_80570C18;
+extern u32 lbl_80570C10;
+extern u32 lbl_80570C18;
 extern char lbl_803B3DD0[];
 
 void fn_80388BF0(s32,s32);
@@ -164,16 +164,6 @@ extern "C" char lbl_803B72F0[];
 extern "C" u8 lbl_803DFDC8[];
 extern "C" void *lbl_8056FD50;
 
-/* Constructor uses the offset loop form. */
-
-/* Restore the surrounding C compilation state. */
-
-/* vtable setup for lbl_803E5A20 */
-
-/* vtable setup for lbl_803E5D18 */
-
-/* vtable setup for lbl_803E5F78 */
-
 #pragma cplusplus off
 
 static f32 fn_80059F90(f32 arg0) {
@@ -184,10 +174,6 @@ static f32 fn_80059F90(f32 arg0) {
     u = __lwbrx(&v, 0);
     return *(f32 *) &u;
 }
-
-/* vtable setup for lbl_803E6F38 */
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 /* .data object folded from auto_data/data_803DFBE8.c (defined after its users) */
 extern unsigned char lbl_803B3B10[];

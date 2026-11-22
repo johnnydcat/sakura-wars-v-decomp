@@ -126,7 +126,7 @@ M2C_UNK fn_801A3E10(void *a);
 
 void *fn_801006E8(void *arg0) {
     M2C_UNK fn_801A3E10();
-    
+
     fn_801A3E10();
     *(void **)((char *)arg0 + 0x10) = ((u8 *)lbl_803FA14C);
     *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_803FA14C) + 0x38;
@@ -211,15 +211,13 @@ void fn_801008E8(void *arg0, s32 arg1) {
     }
 }
 
-#pragma opt_common_subs off
-#pragma opt_strength_reduction off
 M2C_UNK fn_80100944(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
 M2C_UNK fn_80100944(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_8018C9F0();
     f32 fn_800B4758(s32);
     M2C_UNK fn_8019F2E8(s32, s32, s32);
     M2C_UNK fn_803A11D0(f32 *, f32 *, s32);
-    
+
     extern s32 lbl_8056FFBC;
     extern const f32 lbl_80572568;    extern const f32 lbl_8057256C;    extern const f32 lbl_80572570;
     void *temp_r30;

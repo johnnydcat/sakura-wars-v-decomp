@@ -218,8 +218,6 @@ M2C_UNK fn_801B3040(void *, s32, s32);
 
 M2C_UNK fn_801C19C8(void *, s32);
 
-#pragma opt_propagation off
-
 void * fn_8011A4D4(void *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5);
 
 void fn_8011A72C(void *arg0, void *arg1, s32 arg2);
@@ -286,7 +284,7 @@ void fn_801200A4(s32 arg0, s32 arg1) {
     extern const F6 lbl_803BDA88;
     extern s32 lbl_8056FF88;
     extern s32 lbl_8056FFBC;
-    
+
     f32 vec1[4];
     f32 vec2[4];
     F5 sp40;
@@ -548,7 +546,7 @@ M2C_UNK fn_8039EBA4(void *);
 f32 fn_80381560(s32);
 }
 extern "C" void fn_80120950(void *arg0) {
-    
+
     s32 n;
     s32 k;
     u8 *p;
@@ -1009,7 +1007,7 @@ void fn_80121D7C(void);
 void fn_80121D7C(void) {
     s32 fn_801CC084(s32);
     extern s32 lbl_8056FFBC;
-    
+
     f32 temp_f31 = 120.0f;
     void **var_r31;
     s32 temp_r3;
@@ -1244,8 +1242,9 @@ void fn_80122434(void *arg0) {
 #pragma cplusplus on
 
 extern "C" void fn_8012248C(void *arg0) {
- extern s32 lbl_8056FF88, lbl_8056FFBC;
- 
+ extern s32 lbl_8056FF88;
+ extern s32 lbl_8056FFBC;
+
  f32 x;
  s32 b,a;
  void *owner;

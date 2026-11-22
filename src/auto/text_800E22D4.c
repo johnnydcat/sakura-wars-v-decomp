@@ -236,7 +236,7 @@ void fn_800E2438(void) {
     M2C_UNK fn_800BF484(void *);
     void *fn_8001787C(s32);
     void *fn_800BFEDC(void *, void *, s32, s32);
-    
+
     void *var_r31;
     void *temp_r30;
 
@@ -388,7 +388,7 @@ void fn_800E26B0(void *arg0) {
             if (M2C_FIELD((u8*)arg0 + (itemIndex / 9)*4, s32 *, 0x518) != 0) {
                 type = fn_800E2514(arg0, p);
                 idx = M2C_FIELD(arg0, s32 *, 0x514);
-                entryType = *(volatile s8 *)&q[1];
+                entryType = q[1];
                 entryId = q[0];
                 M2C_FIELD((u8 *)arg0 + idx * 0x10, s32 *, 0xA0) = entryType;
 

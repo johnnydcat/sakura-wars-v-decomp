@@ -18,8 +18,6 @@ M2C_FIELD(*(void **)obj,void (**)(void *),0xC)(obj);
 }
 }
 
-#include "stdarg.h"
-
 typedef struct HookCallback {
     /* 0x00 */ void (*fn)(s32);
     /* 0x04 */ s32 arg;
@@ -54,19 +52,6 @@ M2C_UNK fn_80244D08(void);
 M2C_UNK fn_80244D70(void);
 
 void fn_80286564(void *, s32, u32);
-
-/* CRI Sofdec, MPEG video: the 8x8 block decoders (fn_802609). The coefficient
-   VLCs are MPEG-2 table B.14; the switch takes the next 8 bits, so most cases decode one or two whole codes, the
-   EOB ("10") after a coefficient included. mpv (r3): bit reader at 0x980..0x98C, VLC tables 0x990..0x9A8, scan
-   order 0x9AC, IDCT prescale 0x9B4. prm (r4): run/level/sign/length of the last code (0x0..0xC), first and last
-   scan position (0x10, 0x14), coefficients (0x1C), quantiser matrix (0x20) and scale (0x24). Returns the last
-   position, negated when the block has more than one coefficient. */
-
-/* the dequantised (forced odd) coefficient of a constant level factor f = 2 * level + 1 at prm->last */
-
-/* un/level/sign in prm */
-
-/* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
 
 #pragma cplusplus on
 extern "C" {
@@ -572,7 +557,7 @@ __declspec(section ".rodata") const char lbl_803D1B84[6] = "vtime";
 __declspec(section ".rodata") const char lbl_803D1B8C[7] = "vtunit";
 
 /* .data of this file (0x80414498-0x804155A0): the trace records of the SFD modules (text_80272868.c .. text_8027DE08.c
-   use them; they point at this file's trace labels, and records start file's data) */
+   use them; they point at this file's trace labels, and records start at 4 mod 8, so they are one file's data) */
 void *lbl_80414498[53] = {
     (void *)lbl_803D18C8, 0, (void *)1, 0,
     (void *)4, (void *)lbl_803D18D4, 0, 0,
@@ -687,7 +672,7 @@ void *lbl_80414990[53] = {
 void *lbl_80414A64[53] = {
     (void *)lbl_803D1950, 0, (void *)1, 0,
     (void *)0x0000000B, (void *)lbl_803D1914, 0, 0,
-    
+
     0, 0, 0, 0,
     0, 0, 0, 0,
     0, 0, 0, 0,

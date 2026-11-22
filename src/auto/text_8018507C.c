@@ -345,8 +345,10 @@ M2C_UNK fn_8001A7F8(void*,f32);
 M2C_UNK fn_8039E28C(s32);
 M2C_UNK fn_8039EA48(s32,s32,s32,s32,s32);
 extern const f32 lbl_805732FC;
-extern void *lbl_8056FFC8,*lbl_8056FFBC;
-extern s32 lbl_8056FF68,lbl_8056FF78;
+extern void *lbl_8056FFC8;
+extern void *lbl_8056FFBC;
+extern s32 lbl_8056FF68;
+extern s32 lbl_8056FF78;
 f32 mat[12];
 s32 offset;
 u32 i,flags,kind,index;
@@ -1213,7 +1215,9 @@ extern "C" void fn_80186AA4(s32 arg0) {
     s32 fn_8001A024(void *, f32);
     void fn_8001AC78(void *, s32, s32, s32, s32, s32);
     void fn_8018645C(void *, s32);
-    extern s32 lbl_8056FF68, lbl_8056FF70, lbl_8056FF78;
+    extern s32 lbl_8056FF68;
+    extern s32 lbl_8056FF70;
+    extern s32 lbl_8056FF78;
     extern void *lbl_8056FF7C;
     extern const f32 lbl_80573308;
     s32 obj;
@@ -1269,7 +1273,9 @@ extern "C" void fn_80186CA0(s32 arg0) {
     s32 fn_8001A024(void *, f32);
     void fn_8001AC78(void *, s32, s32, s32, s32, s32);
     void fn_8018645C(void *, s32);
-    extern s32 lbl_8056FF68, lbl_8056FF70, lbl_8056FF78;
+    extern s32 lbl_8056FF68;
+    extern s32 lbl_8056FF70;
+    extern s32 lbl_8056FF78;
     extern void *lbl_8056FF7C;
     extern const f32 lbl_80573308;
     s32 obj;
@@ -1356,7 +1362,8 @@ extern "C" void fn_80186EC0(void *arg0) {
 extern "C" void fn_80186FD8(void *arg0) {
  M2C_UNK fn_8001A7F8(void *,f32);
  extern s32 lbl_805709A0;
- extern void *lbl_8056FFBC, *lbl_8056FFC8;
+ extern void *lbl_8056FFBC;
+ extern void *lbl_8056FFC8;
  extern s32 lbl_8056FF68;
  extern const f32 lbl_8057330C;
  typedef struct { u8 pad[0x9A4]; struct { f32 x,y,z,w; } c[4]; } ColTbl;
@@ -1699,8 +1706,6 @@ void fn_8019B254(void);
 const char lbl_803C2BB0[];
 
 M2C_UNK fn_8000D82C(void *);
-
-#include "ActorSpawnVt.h"
 
 M2C_UNK fn_8000ED4C(char *, ...);
 

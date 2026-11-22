@@ -7,8 +7,6 @@ extern s32 lbl_8056E020[];
 
 /* .rodata 0x803DB500-0x803DB588 of fn_803942C4's file */
 
-#include "stdarg.h"
-
 typedef void *const *ObjRef;
 
 /* .rodata 0x803DB588-0x803DB7D0 in ROM order (the lightDefault tables of fn_8039... follow) */
@@ -63,8 +61,6 @@ void fn_8038E1F4(void *arg0, const void *arg1) {
     dst[10] = SwapF32(src[10]);
     dst[11] = SwapF32(src[14]);
 }
-
-#pragma use_lmw_stmw on
 
 void fn_8038E4B0(u8 *arg0, const u8 *arg1, u8 *arg2) {
     typedef struct { s32 a; s32 b; s32 c; } Link;
@@ -209,7 +205,9 @@ void fn_803A0730();
 void fn_803A0768();
 void fn_803A091C();
 void fn_803A0AD0();
-extern s32 lbl_80570B38,lbl_80570B3C,lbl_80570AE8;
+extern s32 lbl_80570B38;
+extern s32 lbl_80570B3C;
+extern s32 lbl_80570AE8;
 f32 m[12];
 f32 q[4];
 s32 dst=arg0;
@@ -250,7 +248,7 @@ void fn_8038EA7C(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8039E37C(s32, s32);
     void fn_8039F7B4(f32 *, const f32 *);
     void fn_8039F828(f32 *, const f32 *);
-    
+
     f32 q[4];
     f32 m[12];
     f32 w, z, y, x;
@@ -772,8 +770,6 @@ void fn_803A091C(s32 arg0, s32 arg1);
 
 void fn_803A0AD0(void *arg0, void *arg1);
 
- /* 0x4330000080000000: signed int->double bias, the game's bytes */
-
 void fn_803AB03C(void *arg0, s32 arg1, s32 arg2);
 
 void fn_803AB0E0(void *arg0);
@@ -781,9 +777,6 @@ void fn_803AB0E0(void *arg0);
 u8 lbl_80439F68[];
 u8 lbl_803DF4E0[];
 
-  /* 0x80575968 */
-  /* 0x8057596C */
-  /* 0x80575970 */
   /* 0x80575974 */
 
 #pragma force_active on

@@ -225,7 +225,7 @@ return 0;
 void *fn_8012C67C(s32 arg0) {
     void *fn_8001787C(s32);
     M2C_UNK fn_801C61A4(void *, s32);
-    
+
     void *temp_r3;
 
     temp_r3 = fn_8001787C(0x294);
@@ -433,7 +433,7 @@ M2C_UNK fn_8012CC14(s32 arg0) {
 
 #pragma cplusplus on
 extern "C" void *fn_8012CCA0(void *arg0, ActorVt *arg1) {
-    
+
     s32 v;
 
     fn_801913E0(arg0);
@@ -452,7 +452,7 @@ extern "C" void *fn_8012CCA0(void *arg0, ActorVt *arg1) {
 
 void *fn_8012CD54(void *arg0) {
     M2C_UNK fn_801963BC(void *);
-    
+
     extern const f32 lbl_80572BA8;
 
     fn_801963BC(arg0);
@@ -532,7 +532,7 @@ void *fn_8012CF70(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_8018C9F0();
     M2C_UNK fn_801C8D28(void *);
     f32 fn_8039DF9C(f32, f32);
-    
+
     extern s32 lbl_8056FFBC;
     extern const f32 lbl_80572BAC;
     extern const f32 lbl_80572BB0;

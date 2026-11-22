@@ -28,8 +28,6 @@ extern s32 lbl_8056FDA0;
 
 typedef struct FloatValue8006C694 { f32 value; s32 type; } FloatValue8006C694;
 
-#include "stdarg.h"
-
 typedef struct Unk80065930Pair {
     s32 unk0;
     s32 unk4;
@@ -42,7 +40,8 @@ typedef struct Unk80065930 {
 
 #pragma cplusplus on
 
-extern "C" const f32 lbl_80571500, lbl_80571504;
+extern "C" const f32 lbl_80571500;
+extern "C" const f32 lbl_80571504;
 
 extern "C" M2C_UNK fn_80063E80(void *, s32);
 extern "C" u8 lbl_803E7960[];
@@ -127,16 +126,6 @@ extern "C" char lbl_803B72F0[];
 extern "C" u8 lbl_803DFDC8[];
 extern "C" void *lbl_8056FD50;
 
-/* Constructor uses the offset loop form. */
-
-/* Restore the surrounding C compilation state. */
-
-/* vtable setup for lbl_803E5A20 */
-
-/* vtable setup for lbl_803E5D18 */
-
-/* vtable setup for lbl_803E5F78 */
-
 #pragma cplusplus off
 
 static f32 fn_80059F90(f32 arg0) {
@@ -147,8 +136,6 @@ static f32 fn_80059F90(f32 arg0) {
     u = __lwbrx(&v, 0);
     return *(f32 *) &u;
 }
-
-/* vtable setup for lbl_803E6F38 */
 
 #pragma cplusplus on
 struct CollisionNode80060E50 { u8 pad[0x6C]; virtual s32 test(void *,s32)=0; };
@@ -195,7 +182,6 @@ struct SelEntry80066FA4 { SelEntry80066FA4(const u8 *n, s32 v) : name(n), value(
 #pragma cplusplus reset
 static u8 lbl_8043BA68[108];
 #pragma cplusplus on
-#pragma opt_common_subs off
 #pragma opt_propagation off
 extern "C" void *fn_80066FA4(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
 static s8 lbl_8056FDD8;
@@ -306,7 +292,7 @@ extern "C" void fn_80067390(void *arg0) {
  void fn_80068830(void *,f32);
  void fn_80068874(void *,s32,s32); void fn_800688B0(void *,s32,s32); void fn_800688EC(void *,s32,s32);
  void fn_80068928(void *,s32,f32,f32);
- 
+
  f32 color[4], position[4], rotation[4];
  s32 id, value; void *obj; void *parent; s32 active;
  fn_80063770(arg0);
@@ -830,8 +816,6 @@ void fn_80068928(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
 }
 
 void fn_80069C8C(void *arg0);
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 /* .data 0x803E74B0-0x803E7510 */
 f32 lbl_803E74B0[4] = {

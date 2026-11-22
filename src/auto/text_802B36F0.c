@@ -1,4 +1,4 @@
-/* Functions from 0x802B36F0 to 0x802B89D8, split off text_802B2E5C.c around the SDK's original files; the declarations are that file's. */
+/* Functions from 0x802B36F0 to 0x802B8A64, split off text_802B2E5C.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
 /* TextWriterBase<char>/<wchar_t> statics (.sbss, in definition order): mFormatBuffer, mDefaultTagProcessor (a
    TagProcessorBase: its vtable pointer) for each character type, then the static initialiser's two guard flags. */
@@ -64,7 +64,8 @@ struct Writer4C60 { TextState2B base; f32 limit,charSpace,lineSpace; s32 tab; u3
 extern "C" Reader4C60 fn_80293280(void *);
 #pragma cplusplus reset
 
-extern const f32 lbl_80575240, lbl_80575244;
+extern const f32 lbl_80575240;
+extern const f32 lbl_80575244;
 
 typedef struct {
     s32 v[16];
@@ -99,7 +100,6 @@ M2C_UNK __dt__Q44nw4r2ut10CharWriter12ColorMappingFv(void *arg0, s32 arg1);
 
 f32 GetFontAscent__Q34nw4r2ut10CharWriterCFv(void *arg0);
 
-#pragma fp_contract off
 f32 Print__Q34nw4r2ut10CharWriterFUs(void *arg0,s32 arg1);
 
 void *fn_802B36F0(void *arg0) {

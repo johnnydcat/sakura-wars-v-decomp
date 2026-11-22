@@ -4,7 +4,11 @@
 /* This file's .bss from 0x80510450. The game is C++, where mwcc lays .bss out in declaration order (in C it
    uses the order the code first names each object). */
 
-extern s32 lbl_80570A58,lbl_80570A5C,lbl_80570A64,lbl_80570A68,lbl_8056FAC0;
+extern s32 lbl_80570A58;
+extern s32 lbl_80570A5C;
+extern s32 lbl_80570A64;
+extern s32 lbl_80570A68;
+extern s32 lbl_8056FAC0;
 extern void *lbl_80570A60;
 typedef struct { u8 pad0[0x28]; s32 unk28, unk2C; u8 data[0x30]; } Entry60;
 typedef struct { u32 words[9]; f32 distance; u32 id, tag; u32 triangle[12]; } HitRecord60;
@@ -17,14 +21,6 @@ extern class StreamTarget;;
 typedef s32 (StreamTarget::*StreamMethod)();
 class StreamTarget { public: u8 pad[0x3C]; StreamMethod method; };
 #pragma cplusplus reset
-
-;
-;
-;
-;
-;
-
-#include "stdarg.h"
 
 typedef struct ChainOwner {
     u8 pad0[0x1C];
@@ -98,7 +94,8 @@ extern "C" s32 lbl_80570AAC;
 void *fn_80382E3C(const CollShape80382E3C *arg0,s32 arg1,void *arg2) {
 s32 fn_803846C0(s32 *,void **,void *,s32 *,s32 *,s32,s32,s32);
 extern void * lbl_80439B38[];
-extern s32 lbl_8056B740[],lbl_8056B760[];
+extern s32 lbl_8056B740[];
+extern s32 lbl_8056B760[];
 Param80382E3C s;
 if(!arg1 || !arg0)return NULL;
 if(!arg2)arg2=lbl_8056B760;
@@ -126,7 +123,9 @@ M2C_UNK fn_803A11D0(f32*,void*,void*);
 f32 fn_803A10FC(f32*,f32*);
 f32 fn_8039DF20(f32);
 s32 fn_80384784(void*,CollVec4*,CollVec4*,CollVec4*,CollVec4*,f32);
-extern const f32 lbl_80575858,lbl_8057585C,lbl_80575860;
+extern const f32 lbl_80575858;
+extern const f32 lbl_8057585C;
+extern const f32 lbl_80575860;
 CollVec4 normal,edge1,edge2,center,mid,delta,radial,diff;
 f32 lengths[3];
 CollVec4 t1,t2,t3,t4,t5,t6,t7,t8,t9,t10;
@@ -177,7 +176,8 @@ s32 fn_80383484(void *arg0,CollVec4 *arg1,CollVec4 *arg2,f32 *arg3) {
  f32 fn_8039DF18(f32);
  void fn_803A12B0(void*,void*,f32);
  M2C_UNK fn_803A11D0(f32*,void*,void*);
- extern const f32 lbl_80575858,lbl_80575864;
+ extern const f32 lbl_80575858;
+ extern const f32 lbl_80575864;
  CollVec4 edge1,edge2,delta,normal,cross1,cross2;
  CollVec4 t1,t2,t3,t4,t5,t6,t7;
  CollVec4 raw1,raw2,raw3,raw4,raw5,raw6,raw7;
@@ -218,7 +218,8 @@ s32 fn_80383484(void *arg0,CollVec4 *arg1,CollVec4 *arg2,f32 *arg3) {
 void *fn_803837CC(const CollShape80382E3C *arg0,s32 arg1,void *arg2) {
 s32 fn_803846C0(s32 *,void **,void *,s32 *,s32 *,s32,s32,s32);
 extern void * lbl_80439B48[];
-extern s32 lbl_8056B740[],lbl_8056B760[];
+extern s32 lbl_8056B740[];
+extern s32 lbl_8056B760[];
 Param80382E3C s;
 if(!arg1 || !arg0)return NULL;
 if(!arg2)arg2=lbl_8056B760;
@@ -308,8 +309,6 @@ return lbl_80570AC0;
 }
 #pragma pop
 
-#pragma auto_inline off
-
 s32 fn_80383AD8(void *arg0) {
     s32 result;
 
@@ -375,7 +374,8 @@ void fn_80383BF0(void *arg0, M2C_UNK arg1) {
 M2C_UNK fn_80383BFC(const CollShape80382E3C *arg0,s32 arg1,void *arg2) {
 s32 fn_803846C0(s32 *,void **,void *,s32 *,s32 *,s32,s32,s32);
 extern void * lbl_80439B58[];
-extern s32 lbl_8056B740[],lbl_8056B760[];
+extern s32 lbl_8056B740[];
+extern s32 lbl_8056B760[];
 Param80382E3C s;
 if(!arg1 || !arg0)return 0;
 if(!arg2)arg2=lbl_8056B760;

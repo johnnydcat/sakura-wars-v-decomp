@@ -1,8 +1,5 @@
-/* Functions from 0x8019F928 to 0x8019FB7C, a part of text_8019E8AC.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x8019F928 to 0x8019FD04, a part of text_8019E8AC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-
-#include "ActorSpawnVt.h"
-/* first declared in a C region of the file this was cut from: keeps C linkage */
 
 extern void *lbl_8056FF88;
 
@@ -238,7 +235,6 @@ extern void fn_803ABC74();
 extern void fn_803ABC7C();
 extern void fn_803ABC80();
 extern void fn_803ABC88();
-  /* 0x80406140 size 0x38 */
   /* 0x80406178 size 0x10 */
 void *lbl_80406188[14] = {
     0, 0, &fn_8019FCAC, &fn_803ABC60,
@@ -250,7 +246,7 @@ void *lbl_80406188[14] = {
 void *fn_8019F928(void *arg0, s32 arg1) {
     M2C_UNK fn_800177E8(void *, s32);
     void fn_8037EEDC(void *, s32, s32);
-    
+
     extern s32 lbl_8056FFC0;
 
     fn_800177E8(arg0, arg1);
@@ -280,7 +276,6 @@ void fn_8019F990(void *arg0) {
     }
 }
 
-#pragma opt_propagation off
 static inline void DrawFade8019F9F4(u32 color, s32 i, f32 z)
 {
   M2C_UNK fn_8000FB90(s32);
@@ -354,7 +349,7 @@ void fn_8019F9F4(u8 *p)
 {
   M2C_UNK fn_8000FC28();
   M2C_UNK fn_8000FC40();
-  
+
   f32 z;
   s32 i;
   fn_8000FC28();
@@ -374,18 +369,12 @@ void fn_8019F9F4(u8 *p)
 
 extern "C" const char lbl_803C2BB0[];
 
-#include "ActorSpawnVt.h"
-
 extern "C" M2C_UNK fn_8000FB90(M2C_UNK);
 
 extern "C" s32 lbl_8056FF6C;
 
 /* ---- functions from auto/text_8019FB7C.c (same original file: merged) ---- */
-/* pragma state as at the start of a file: the first half leaves pragma stacks set, and this half resets more than it sets */
 #pragma cplusplus off
-
-#include "ActorSpawnVt.h"
-/* first declared in a C region of the file this was cut from: keeps C linkage */
 
 void fn_8019FB7C(void *arg0) {
     extern void *lbl_8056FFC8;
@@ -442,7 +431,5 @@ void *fn_8019FCAC(void *arg0, s32 arg1) {
     }
     return arg0;
 }
-
-#include "ActorSpawnVt.h"
 
 s32 lbl_8056FFC0 = 0;

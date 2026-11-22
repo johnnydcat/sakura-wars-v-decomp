@@ -106,7 +106,7 @@ extern "C" void fn_8013AC4C(void *arg0);
 M2C_UNK fn_801474CC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_8019A248(s32, s32);
     extern u8 lbl_803DF4E0[];
-    
+
     s32 zero = 0;
 
     M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DF4E0;

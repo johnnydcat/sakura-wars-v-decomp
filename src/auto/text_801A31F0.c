@@ -518,7 +518,9 @@ M2C_UNK fn_80362BB0(s32);
 void fn_8036B730(void *);
 M2C_UNK fn_8036B878(s32,void *);
 M2C_UNK fn_8039E28C(s32);
-extern s32 lbl_8056F518,lbl_8056FF78,lbl_805709A0;
+extern s32 lbl_8056F518;
+extern s32 lbl_8056FF78;
+extern s32 lbl_805709A0;
 void *head,*tail;
 s32 special;
 void *item;
@@ -670,8 +672,6 @@ void fn_801A5778(void *arg0);
 void fn_801A57C0(void);
 
 void fn_801A57C4(void *arg0);
-
-#include "ActorSpawnVt.h"
 
 s32 fn_801A789C(void *arg0);
 

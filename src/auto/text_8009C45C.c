@@ -1,4 +1,4 @@
-/* Functions from 0x8009C45C to 0x8009CC28, a part of text_8009AFF8.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x8009C45C to 0x8009D888, a part of text_8009AFF8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 typedef struct ScriptProperty { void *str; s32 value,type; } ScriptProperty;
 extern const u8 lbl_80571B80[8];

@@ -5,7 +5,8 @@
 struct VoiceFilter { virtual void slot0(); virtual void calculate(s32,u16*,f32); };
 extern "C" VoiceFilter *sBiquadFilterCallbackTable__Q44nw4r3snd6detail9AxManager[128];
 
-extern "C" const f32 lbl_80575020, lbl_80575024;
+extern "C" const f32 lbl_80575020;
+extern "C" const f32 lbl_80575024;
 
 #pragma cplusplus reset
 
@@ -80,13 +81,13 @@ M2C_UNK fn_80298770(PlayerParamSetC *self) {
 }
 
 #pragma optimize_for_size on
-#pragma opt_common_subs off
 
 void *fn_80298840(void *arg0) {
 M2C_UNK fn_80298770();
 extern u8;
 extern void *lbl_804158D0[];
-extern f32 lbl_80575018,lbl_8057501C;
+extern f32 lbl_80575018;
+extern f32 lbl_8057501C;
 Color6 *p,*end;
 f32 zero,one;
 zero=0.0f;one=1.0f;

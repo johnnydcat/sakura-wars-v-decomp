@@ -1,4 +1,4 @@
-/* Functions from 0x8006F940 to 0x80070C78, found by decomp-toolkit. */
+/* Functions from 0x8006F940 to 0x80070DA4, found by decomp-toolkit. */
 #include "common.h"
 typedef struct { f32 x,y,z,u,v; u32 color; } Vertex70748;
 typedef struct { Vertex70748 v[4]; } Quad70748;

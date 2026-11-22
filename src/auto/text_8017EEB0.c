@@ -1,4 +1,4 @@
-/* Functions from 0x8017EEB0 to 0x80183204, found by decomp-toolkit. */
+/* Functions from 0x8017EEC0 to 0x801836EC, found by decomp-toolkit. */
 #include "common.h"
 extern void *lbl_80404938[0xFC];
 extern void *lbl_80404D28[0xC];
@@ -858,7 +858,8 @@ M2C_UNK fn_8009AE54(void*,void*);M2C_UNK fn_8037D0E8(void*,M2C_UNK);
 void *fn_8019F284(void*,s32);void *fn_8018667C(void*,s32);
 s32 fn_800A8A70(void*,u32);s32 fn_800A8AD0(void*,void*,u32,void*);
 void fn_801C8D28(void*);s32 fn_803767F0(void*,void*);
-extern void *lbl_8056FFBC,*lbl_8056FF88;
+extern void *lbl_8056FFBC;
+extern void *lbl_8056FF88;
 u8 box[36];Variant e,d,c,b,a;void *obj;s32 count;
 void *value,*actor,*sys; s32 id,manager,mask,flags;u32 i,n;void *base;
 value=fn_8019F284((u8*)lbl_8056FFBC+0x64,GetIntValue(arg0));
@@ -924,7 +925,8 @@ void fn_8018191C(void *arg0) {
  void *fn_8018667C(void *, s32);
  void fn_801C8D28(void *);
  s32 fn_803767F0(void *, void *);
- extern void *lbl_8056FF88, *lbl_8056FFBC;
+ extern void *lbl_8056FF88;
+ extern void *lbl_8056FFBC;
  u8 box[0x24]; Variant v;
  s32 id; u32 j,n; void *data; u32 total; void **list; s32 count; s32 mask; u32 i; void *actor; void *p,*obj,*owner; s32 ref,flags;
  count=0;
@@ -1048,7 +1050,8 @@ M2C_UNK fn_8037D0E8(void*,M2C_UNK);
 void fn_801BE980(void*); void fn_801C2F74(void*);
 void fn_801A5B18(void*,s32,s32,s32,s32,f32);
 s32 fn_801B3688(void*,s32);
-extern void *lbl_8056FFBC,*lbl_8056FF88;
+extern void *lbl_8056FFBC;
+extern void *lbl_8056FF88;
 
 Variant c,b,a;void *obj; s32 count; void *value; s32 x,ready;
 value=M2C_FIELD(lbl_8056FFBC,void**,0x68);
@@ -1176,7 +1179,8 @@ u32 fn_801B2D10(void*,s32);void *fn_801B3700(void*,s32,s32,s32);
 void fn_801B3040(void*,s32,s32);void fn_801A0C20(void*,s32,s32,s32,s32,f32);
 void fn_801C19C8(void*,s32);s32 fn_801B69D8(void*);void fn_801C123C(void*);
 s32 fn_801B3688(void*,s32);
-extern void *lbl_8056FFBC,*lbl_8056FF88;
+extern void *lbl_8056FFBC;
+extern void *lbl_8056FF88;
 Variant b,a;void *obj; s32 count; void *value; void *sub; void *table; void *entry; u32 index; s32 data; f32 amount;
 value=fn_8019F284((u8*)lbl_8056FFBC+0x64,GetIntValue(arg0));
 if(!value) {b.obj=NULL; b.value.i=0; b.type=0;
@@ -1228,7 +1232,8 @@ u32 fn_801B2D10(void*,s32);void *fn_801B3700(void*,s32,s32,s32);
 void fn_801B3040(void*,s32,s32);void fn_801A0C20(void*,s32,s32,s32,s32,f32);
 void fn_801C19C8(void*,s32);s32 fn_801B69D8(void*);void fn_801C123C(void*);
 s32 fn_801B3688(void*,s32);
-extern void *lbl_8056FFBC,*lbl_8056FF88;
+extern void *lbl_8056FFBC;
+extern void *lbl_8056FF88;
 Variant b,a;void *obj; s32 count; void *value; void *sub; void *table; void *entry; u32 index; s32 data; f32 amount;
 value=fn_8019F284((u8*)lbl_8056FFBC+0x64,GetIntValue(arg0));
 if(!value) {b.obj=NULL; b.value.i=0; b.type=0;
@@ -1278,7 +1283,7 @@ void fn_80182CB0(void *arg0) {
     M2C_UNK fn_801AF86C(s32, s32, s32, f32);
     extern void *lbl_8056FFBC;
     extern void *lbl_8056FF88;
-    
+
     Variant b, c, d;
     void *obj, *p, *value;
     s32 count, flag;
@@ -1450,7 +1455,6 @@ void *fn_801831A8(void *arg0, s32 arg1) {
     return arg0;
 }
 
-/* pragma state of the code above reset to the defaults */
 /* ---- text_80183204.c: the static initialiser (.ctors) at the end of this file, which fills its tables. */
 
 extern void fn_8008CA08();

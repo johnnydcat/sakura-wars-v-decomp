@@ -5,10 +5,6 @@ extern s32 lbl_8056E020[];
 
 /* .rodata 0x803DB500-0x803DB588 of fn_803942C4's file */
 
-#include "stdarg.h"
-
-/* .rodata 0x803DB588-0x803DB7D0 in ROM order (the lightDeollow) */
-
 static inline u64 SwapU64LocalA(u64 v) {
     union { u64 q; u32 w[2]; } r;
     u32 a, b;
@@ -65,8 +61,6 @@ void fn_803959D4(s32 *arg0) {
     *arg0 = 0;
 }
 
-#pragma opt_propagation off
-
 s32 fn_803959E0(u32 *arg0, u8 *arg1) {
     s32 fn_8039B1D0(s32 *);
     u8 *fn_8039B1D8(u8 *);
@@ -106,7 +100,7 @@ void fn_80395B04(s32 *arg0) {
 }
 
 void fn_80395B10(s32 arg0, void **arg1, f32 farg2) {
-    
+
     void *temp_r5;
 
     temp_r5 = *arg1;
@@ -132,8 +126,6 @@ void fn_8039AFEC(u8 *arg0, s32 arg1);
 s32 fn_8039B1D0(s32 *arg0);
 
 u8 * fn_8039B1D8(u8 *arg0);
-
- /* 0x4330000080000000: signed int->double bias, the game's bytes */
 
 u8 lbl_80439F68[];
 u8 lbl_803DF4E0[];

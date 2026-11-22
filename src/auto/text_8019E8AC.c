@@ -1,7 +1,6 @@
 /* Functions from 0x8019E8AC to 0x8019F928, a part of text_8019E8AC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "ActorSpawnVt.h"
 /* first declared in a C region of the file this was cut from: keeps C linkage */
 
 void *fn_8037CF7C(s32, s32);
@@ -308,7 +307,7 @@ void fn_8019E960(void *arg0) {
     s32 fn_80011DB8();
     M2C_UNK fn_803B0328(s32, s32);
     M2C_UNK fn_803B0344(s32, s32);
-    
+
     s32 flags;
     s32 p;
 
@@ -595,7 +594,7 @@ void *fn_8019F038(void *arg0, s32 arg1) {
 }
 
 void *fn_8019F090(void *arg0) {
-    
+
     extern s32 lbl_8056FFB8;
     extern void *lbl_8056FFBC;
     extern void *fn_8037CF7C(s32, s32);
@@ -611,7 +610,7 @@ void *fn_8019F090(void *arg0) {
 }
 
 void *fn_8019F0FC(void *arg0, s32 arg1) {
-    
+
     extern s32 lbl_8056FFB8;
     extern void *lbl_8056FFBC;
     extern M2C_UNK fn_8037D0E8(void *, M2C_UNK);
@@ -901,8 +900,6 @@ s32 fn_8019F8C0(void *arg0) {
 }
 
 const char lbl_803C2BB0[];
-
-#include "ActorSpawnVt.h"
 
 s32 fn_801BECA8(void *arg0);
 

@@ -91,7 +91,7 @@ typedef struct Table801FCCDC {
 void *fn_801FC3FC(void *arg0, void *arg1) {
     void fn_800177E8(void *);
     void fn_8037F988(s32, s32, s32);
-    
+
     extern s32 lbl_8043B948[];
 
     fn_800177E8(arg0);
@@ -970,7 +970,7 @@ void fn_801FE1AC(void *arg0) {
     void fn_8009429C(void*,s32*); void fn_801FCA20(void*,s32); void fn_801FCEF0(void*,f32,f32);
     void fn_801FE164(void*); void fn_801FE188(void*);
     extern u32 lbl_8043B210[];
-    
+
     f32 sp14;
     f32 sp10;
     s32 spC;

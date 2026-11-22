@@ -1,4 +1,4 @@
-/* Functions from 0x802127A8 to 0x802131C4, a part of text_8021213C.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x802127A8 to 0x80213264, a part of text_8021213C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 extern const char lbl_803C9674[];
 #pragma cplusplus on

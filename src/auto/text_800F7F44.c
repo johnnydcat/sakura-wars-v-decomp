@@ -1,11 +1,6 @@
-/* Functions from 0x800F7F44 to 0x800F8378, a part of text_800F6F60.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x800F7F44 to 0x800F92E0, a part of text_800F6F60.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 extern const u32 lbl_803BC480[];
-
-/* One row of the actor placement tables pooled in .rodata (0x1C bytes); the
-   tables of fn_8012233C and fn_80128778 are built of these. */
-
-/* The pooled .rodata blob fn_8011EEE8 points four actor tables into. */
 
 void fn_800F0240(void);
 s32 fn_800F02DC(void);
@@ -137,9 +132,6 @@ struct ActorVt {
     virtual void v50();
 };
 
-/* The small notifier embedded at +0x14 of an actor: its vtable sits at the
-   start of the object and slot 1 takes the event id. */
-
 extern "C" M2C_UNK fn_801A47CC(s32);
 
 extern "C" M2C_UNK fn_801B28A4(s32);
@@ -170,7 +162,7 @@ s32 fn_800F7FB4(void *arg0, void *arg1) {
     M2C_UNK fn_80371F58(void *, void *);
     f32 fn_80381560(s32);
     extern void *lbl_8056FF68;
-        
+
     s32 angles[4];
     f32 vec[4];
     UnkVec4_1045 copy;
@@ -289,9 +281,6 @@ M2C_UNK fn_8039E338(void *a, void *b, void *c);
 
 void fn_8039E9C0(void *a, void *b, s32 c);
 
-/* The actor's placement tail: keep the previous
-/* Slide the actor along +X and re-centre its Y/Z, then mark it dirty. */
-
 const s32 lbl_803BCA40[];
 
 M2C_UNK fn_801B3040(void *, s32, s32);
@@ -325,14 +314,6 @@ extern void *lbl_803F8F70[];
 extern void *lbl_803F8FD0[];
 extern void *lbl_803F9030[];
 extern void *lbl_803F9084[];
-
-/* One row of the actor placement tables pooled in .rodata (0x1C bytes); the
-   tables of fn_8012233C and fn_80128778 are built of these. */
-
-/* The pooled .rodata blob fn_8011EEE8 points four actor tables into. */
-
-/* The small notifier embedded at +0x14 of an actor: its vtable sits at the
-   start of the object and slot 1 takes the event id. */
 
 void *fn_800F8378(void *arg0) {
     M2C_UNK fn_801A3E10();
@@ -453,7 +434,7 @@ void fn_800F8668(void) {
 
 #pragma cplusplus on
 extern "C" void fn_800F866C(void *arg0, s32 arg1) {
-    
+
     M2C_UNK fn_801C8D28(void *);
     f32 fn_800F8184(s32);
     s32 fn_80381544(f32);
@@ -552,7 +533,7 @@ void *fn_800F88F8(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, void *ar
     void fn_8039E9C0(void *, void *, s32);
 
     extern s32 lbl_8056FFBC;
-    
+
     u8 pos[0x30];
     u8 mtx[0x30];
     void *table;
@@ -691,8 +672,7 @@ void fn_800F8CA8(void *arg0) {
     fn_8018CC3C(arg0);
 }
 
-/* Same hand-unrolled loop as fn_800F5CFC (see the note there); optimthe leaked pragma state. */
-#pragma optimization_level 3
+/* Same hand-unrolled loop as fn_800F5CFC (see the note there); the unit's -opt level=3 (configure.py) undoes the leaked pragma state. */
 #pragma ppc_unroll_instructions_limit 1
 void fn_800F8CE0(void *arg0) {
     extern s32 lbl_8056FFBC;
@@ -768,7 +748,7 @@ void fn_800F8EF0(void *arg0) {
  M2C_UNK fn_801B3630(void *,void *);
  M2C_UNK fn_801A1818(s32,s32,s32,s32,f32);
  extern M2C_UNK fn_80193834();
- 
+
  void *temp_r5; void *var_r4; s32 var_r4_2; void *temp_r30; s32 flags;
  fn_80192DD4(arg0);
  flags=M2C_FIELD(arg0,s32 *,4);
@@ -930,11 +910,6 @@ void fn_800F9270(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         fn_800F974C(temp_r3, arg0, arg1, arg2, arg3);
     }
 }
-
-/* The actor's placement tail: keep the previous rotation, zero the offset and
-   mark the transform dirty. */
-
-/* Slide the actor along +X and re-centre its Y/Z, then mark it dirty. */
 
 /* .data 803F8F18-803F9168 */
 

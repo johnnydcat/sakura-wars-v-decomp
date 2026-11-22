@@ -1,4 +1,4 @@
-/* Functions from 0x8010F954 to 0x80111190, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x8010F954 to 0x801110B4, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 extern const f32 lbl_805727B8;
 extern const f32 lbl_805727BC;
@@ -8,8 +8,6 @@ extern const f32 lbl_805727C8;
 
 /* One row of the actor placement tables pooled in .rodata (0x1C bytes); the
    tables of fn_8012233C and fn_80128778 are built of these. */
-
-/* The pooled .rodata blob fn_8011EEE8 points four actor tables into. */
 
 extern s32 lbl_8056FFBC;
 
@@ -291,7 +289,6 @@ void *fn_8010FD18(void *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" M2C_UNK fn_80194C38(s32);
 
-#pragma opt_common_subs off
 extern "C" void fn_8010FD84(void *arg0) {
     void *mgr;
 
@@ -411,7 +408,6 @@ void fn_8010FE50(void *arg0) {
     }
     M2C_FIELD(arg0, f32 *, 0x68) -= v;
 }
-#pragma opt_propagation off
 void * fn_801100C0(const void *arg0);
 void *fn_801100C0(const void *arg0) {
     M2C_UNK fn_803A11D0(f32 *, f32 *, s32);
@@ -590,7 +586,11 @@ static inline void *Pos_8011052C(void *obj) {
 extern "C" void fn_8011052C(void *arg0) {
     extern void *lbl_8056FF40;
     extern void *lbl_8056FFC8;
-    extern const f32 lbl_805727B8, lbl_805727BC, lbl_805727C0, lbl_805727C4, lbl_805727C8;
+    extern const f32 lbl_805727B8;
+    extern const f32 lbl_805727BC;
+    extern const f32 lbl_805727C0;
+    extern const f32 lbl_805727C4;
+    extern const f32 lbl_805727C8;
     void *field88;
     s32 pressed;
     f32 dt;

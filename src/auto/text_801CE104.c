@@ -1,7 +1,6 @@
 /* Functions from 0x801CE104 to 0x801CF340, a part of text_801CDD3C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "ActorSpawnVt.h"
 /* first declared in a C region of the file this was cut from: keeps C linkage */
 
 M2C_UNK fn_8037EDD0(s32, s32, s32);
@@ -271,8 +270,6 @@ static void fn_80197728(void *arg0) {
 
 const char lbl_803C2BB0[];
 
-#include "ActorSpawnVt.h"
-
 #pragma cplusplus on
 
 extern "C" void fn_801B3A84(void *arg0, s32 arg1);
@@ -316,7 +313,7 @@ void *fn_801CE104(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_800ABAC8(void *, void *, s32, s32, s32);
     M2C_UNK fn_8037EDD0(s32, s32, s32);
     void fn_801CE230(void *);
-    
+
     void *p;
 
     fn_800177E8(arg0, arg1);
@@ -391,7 +388,8 @@ extern "C" void fn_801CE254(void *arg0) {
 extern "C" M2C_UNK fn_801CE2F8(void *arg0) {
 void *fn_8007F9D4(void *,s32); void *fn_8007FA0C(void *,void *,s32);
 void *fn_801CE4B4(void *,u32);void *fn_801CE4DC(void *,s32);
-extern f32 lbl_8056F530,lbl_8056F534;
+extern f32 lbl_8056F530;
+extern f32 lbl_8056F534;
 void *prev;
 void *mgr,*node,*obj,*src;
 u8 *current;
@@ -638,7 +636,7 @@ extern "C" void fn_801CEC60(void *arg0) {
         virtual void v08() = 0; virtual void v09() = 0; virtual void v10() = 0; virtual void v11() = 0;
     };
     extern u8 lbl_8043B210[];
-    
+
     u8 sp8[8];
     s32 size;
     V *obj;

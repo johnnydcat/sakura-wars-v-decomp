@@ -1,7 +1,5 @@
-/* Functions from 0x8013FA10 to 0x801407F4, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x8013F7CC to 0x801407F4, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#pragma readonly_strings on
-#pragma pool_strings on
 
 extern void *lbl_80400E50[];
 extern void *lbl_80400EAC[];
@@ -268,7 +266,8 @@ void fn_8013F7CC(void) {
     extern void *lbl_8056FF68;
     extern s32 lbl_8056FFBC;
     extern s32 lbl_8056FF6C;
-    extern const f32 lbl_80572E98, lbl_80572E9C;
+    extern const f32 lbl_80572E98;
+    extern const f32 lbl_80572E9C;
     struct { s32 a; f32 b; } buf;
     u32 index;
     void *list;
@@ -434,7 +433,7 @@ void fn_8013FC7C(void *arg0, s32 arg1) {
     M2C_UNK fn_801B3040(void *, s32, s32);
     M2C_UNK fn_801A1818(s32, s32, s32, s32, f32);
     extern s32 lbl_8056FFBC;
-    
+
     void *table;
     void *entry;
     void *p;
@@ -501,7 +500,7 @@ s32 fn_8013FE0C(void *arg0) {
     extern void *lbl_8056FF68;
     extern s32 lbl_8056FF6C;
     extern s32 lbl_8056FF88;
-    
+
     f32 matrix[12];
     Variant var;
     struct { s32 x; s32 y; s32 z; s32 w; } v;
@@ -564,7 +563,7 @@ s32 fn_8013FFB8(void) {
 void *fn_8013FFC0(s32 arg0) {
     void *fn_8001787C(s32);
     M2C_UNK fn_801C61A4(void *, s32);
-    
+
     void *temp_r3;
 
     temp_r3 = fn_8001787C(0x294);
@@ -627,9 +626,9 @@ s32 fn_80140254(s32 arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" void *fn_8014026C(void *arg0, s32 arg1, s32 arg2) {
-    
+
     extern s32 lbl_8056FFBC;
-    
+
     M2C_UNK fn_801C8D28(void *);
     M2C_UNK fn_8039E270(void *, void *);
     s32 fn_8039E1C8(s32);

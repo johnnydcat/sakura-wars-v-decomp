@@ -6,7 +6,7 @@ extern void *lbl_803E5138[4];
     M2C_UNK fn_8035EB38();
 
     M2C_UNK fn_8039E270();
-    
+
 M2C_UNK fn_80362950(void*);
 M2C_UNK fn_80362968(void*);
 s32 fn_80362980(void*);
@@ -33,9 +33,9 @@ extern u8 lbl_8043BA18[16];
 extern u8 lbl_8043B9E8[48];
 
 extern u8 lbl_8043BA28[48];
-extern void *lbl_8056FDA8, *lbl_8056FDAC, *lbl_8056FDB0;
-
-#include "stdarg.h"
+extern void *lbl_8056FDA8;
+extern void *lbl_8056FDAC;
+extern void *lbl_8056FDB0;
 
 s32 fn_8001F110(void *, u32);
 void fn_80021AC0(void *);
@@ -47,7 +47,8 @@ typedef struct Unk8001D20CEntry {
 
 #pragma cplusplus on
 
-extern "C" const f32 lbl_80571500, lbl_80571504;
+extern "C" const f32 lbl_80571500;
+extern "C" const f32 lbl_80571504;
 
 extern "C" u8 lbl_803E7960[];
 
@@ -104,9 +105,9 @@ void fn_8001BB1C(void);
 s32 fn_8037D2CC(s32, s32, s32);
 
 s32 fn_8001BB20(void *arg0, void *arg1, s32 arg2, s32 arg3) {
-    
+
     extern s32 lbl_8056FDA0;
-    
+
     s32 zero;
     void *p;
     s32 off;
@@ -365,7 +366,7 @@ void fn_8001C2F8(void *arg0) {
     f32 fn_8037775C(f32 *, f32 *);
     M2C_UNK fn_8039E528(f32 *, void *);
     extern s32 lbl_805709A0;
-    
+
     f32 sp18[4];
     f32 sp8[3];
 
@@ -1100,28 +1101,6 @@ s32 fn_80021CB0(void *arg0, s32 arg1);
 M2C_UNK fn_80021DE0(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
 s32 fn_8002412C(void *arg0, s32 arg1, s32 arg2);
-
-/* Constructor uses the offset loop form. */
-
-/* Restore the surrounding C compilation state. */
-
-/* vtable setup for lbl_803E5A20 */
-
-/* vtable setup for lbl_803E5D18 */
-
-/* vtable setup for lbl_803E5F78 */
-
-/* vtable setup for lbl_803E6F38 *
-
-struct CollisionNode80060E50 { u8 pad[0x6C]; virtual s32 test(void *,s32)=0; };
-
-typedef struct Quat_61D18 { f32 x, y, z, w; } Quat_61D18;
-
-void fn_800643CC(void *arg0);
-
-extern "C" s32 fn_80369D44(void *);
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 /* .data 0x803E50D8-0x803E5148 */
 u32 lbl_803E50D8[24] = {

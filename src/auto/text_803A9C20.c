@@ -9,18 +9,9 @@ void fn_803A2F60(s32,s32,s32,s32); void fn_803A2F74(s32,s32,s32,s32); void fn_80
 void fn_803A2F9C(s32,s32,s32,s32); void fn_803A2FB0(s32,s32,s32,s32); void fn_803A2FC4(s32,s32,s32,s32);
 void fn_803A2FD8(s32,s32,s32,s32);
 
-#include "stdarg.h"
-
-/* .rodata 0x803DB588-0x803DB7D0 in ROM order (the lightDefault tables of fn_8039... follow) */
-
- /* 0x4330000080000000: signed int->double bias, the game's bytes */
-
-#pragma use_lmw_stmw on
-
 struct StA9C20; 
 struct StA9C20; 
 struct StA9C20; 
-#pragma global_optimizer off
 struct StA9C20 { s32 f0; s32 f4; s32 f8; s32 fC; s32 f10; u32 f14; u8 b[16]; s32 f28; u32 row[4]; s32 f3C; u32 col[4]; s32 f50; const u8 *f54; u32 f58; const u8 *f5C; const u8 *f60; s32 f64; s32 f68; u32 f6C; };
 static inline s32 UnpackStateBytesB9C20(struct StA9C20 *state,s32 vn,s32 vl,s32 n) {
 s32 cl,wl,q,r,bits,rem,m;

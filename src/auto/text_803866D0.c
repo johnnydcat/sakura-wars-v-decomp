@@ -3,11 +3,7 @@
 
 extern s32 lbl_8056E020[];
 
-/* .rodata 0x803DB500-0x803DB588 of fn_803942C4's file */
-
 extern s32 lbl_8056E500[];
-
-#include "stdarg.h"
 
 typedef struct Color4f {
     f32 r;
@@ -15,7 +11,6 @@ typedef struct Color4f {
     f32 b;
     f32 a;
 } Color4f;
-/* .rodata 0x803DB588-0x803DB7D0 in ROM order (the lightDeollow) */
 
 typedef struct Color4b {
     u8 r;
@@ -53,7 +48,7 @@ s32 fn_803867C0(u8 *arg0, s32 arg1) {
  M2C_UNK GXCopyTex(s32,u8); M2C_UNK fn_803133F0(void);
  M2C_UNK fn_80314D70(u8 *,s32,u16,u16,s32,M2C_UNK,M2C_UNK,M2C_UNK);
  M2C_UNK fn_80314FD0(u8 *,M2C_UNK,M2C_UNK,f32,f32,f32,M2C_UNK,M2C_UNK,M2C_UNK);
- 
+
  f32 v[6];
  s32 tex=fn_80398648();
  fn_803866D0(v);
@@ -87,7 +82,7 @@ void fn_803869B0(s32 arg0, s32 arg1) {
 
 void fn_80386A20(const Color4f *arg0) {
     void GXSetChanMatColor(s32, Color4b);
-    
+
     Color4b sp8;
     Color4b spC;
 
@@ -172,8 +167,18 @@ M2C_UNK fn_803169A0(s32,s32,s32,s32); void fn_80316A50(s32,s32,s32); void fn_803
 int GXLoadPosMtxImm(); int GXSetCurrentMtx(); M2C_UNK GXSetViewport(f32,f32,f32,f32,f32,f32); M2C_UNK fn_80345F00(f32*);
 M2C_UNK fn_803864E0(); M2C_UNK fn_80386590(Color4f*); s32 fn_80392878(s32);
 extern const u8 lbl_803DAFB8[];
-extern s32 lbl_8056FAD8,lbl_8056FAE4,lbl_8056FAF8,lbl_8056FAFC,lbl_80570AD0,lbl_80570ADC,lbl_80570AE0;
-extern f32 lbl_8056FADC,lbl_8056FAE0,lbl_8056FAE8,lbl_8056FB00,lbl_80570AD4;
+extern s32 lbl_8056FAD8;
+extern s32 lbl_8056FAE4;
+extern s32 lbl_8056FAF8;
+extern s32 lbl_8056FAFC;
+extern s32 lbl_80570AD0;
+extern s32 lbl_80570ADC;
+extern s32 lbl_80570AE0;
+extern f32 lbl_8056FADC;
+extern f32 lbl_8056FAE0;
+extern f32 lbl_8056FAE8;
+extern f32 lbl_8056FB00;
+extern f32 lbl_80570AD4;
 extern f32 lbl_8056FAF0[2]; extern u8 lbl_80570AD8;
 
     f32 matrix[12];
@@ -528,8 +533,6 @@ s32 fn_80398648(void);
 M2C_UNK fn_8039EBF0(M2C_UNK arg0, M2C_UNK arg1);
 
 void fn_8039EBFC(void);
-
- /* 0x4330000080000000: signed int->double bias, the game's bytes */
 
 u8 lbl_80439F68[];
 u8 lbl_803DF4E0[];
