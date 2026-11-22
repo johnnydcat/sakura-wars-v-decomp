@@ -1,6 +1,6 @@
 /* Functions from 0x8027E928 to 0x80280634, a part of text_8027DE08.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-/* .bss of this file (0x80489FE8-0x8048A008), in ROM order */
+/* .bss of this file (0x80489FE8-0x8048A000), in ROM order */
 s64 lbl_80489FE8[1] = {0};
 s32 lbl_80489FF0[1] = {0};
 s32 lbl_80489FF4[1] = {0};
@@ -36,7 +36,6 @@ M2C_FIELD(*(void **)obj,void (**)(void *),0xC)(obj);
 }
 }
 
-#include "stdarg.h"
 
 typedef struct HookCallback {
     /* 0x00 */ void (*fn)(s32);
@@ -52,19 +51,6 @@ s32 fn_802865DC(s32, s32, s32);
 s32 fn_80230D1C(void *arg0);
 
 void fn_802316D0(void *arg0,s32 arg1);
-
-/* CRI Sofdec, MPEG video: the 8x8 block decoders (fn_802609C4 and fn_80264004 intra, fn_80267624 non-intra). The coefficient
-   VLCs are MPEG-2 table B.ases decode one or two whole codes, the
-   EOB ("10") after a coefficient included. mpv (r3): bit reader at 0x980..0x98C, VLC tables 0x990..0x9A8, scan
-   order 0x9AC, IDCT prescale 0x9B4. prm (r4): run/level/sign/length of the last code (0x0..0xC), first and last
-   scan position (0x10, 0x14), coefficients (0x1C), quantiser matrix (0x20) and scale (0x24). Returns the last
-   position, negated when the block has more than one coefficient. */
-
-/* the dequantised (forced odd) coefficient of a constant level factor f = 2 * level + 1 at prm->last */
-
-/* the same for the decoded run/level/sign in prm */
-
-/* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
 
 #pragma cplusplus on
 extern "C" {
@@ -225,7 +211,6 @@ M2C_UNK fn_80272DCC(M2C_UNK *arg0);
 
 M2C_UNK fn_80272DD0(M2C_UNK *arg0);
 
-#pragma use_lmw_stmw on
 
 void fn_8027E928(void *arg0) {
 
@@ -848,7 +833,7 @@ s32 fn_8027F518(void *arg0, s32 *arg1, s32 *arg2) {
         return 0;
     }
     temp_r3 = temp_r12(M2C_FIELD(arg0, s32 *, 0x1090), &spC, &sp8);
-    ts = (volatile s32 *)((char *)arg0 + 0x1080);
+    ts = (s32 *)((char *)arg0 + 0x1080);
     if (M2C_FIELD(arg0, s32 *, 0x54) != 4) {
         var_r0 = 0;
     } else if (M2C_FIELD(arg0, s32 *, 0x5C) != 0) {
@@ -1064,7 +1049,7 @@ M2C_FIELD(arg0,volatile s32 *,0x106C)=M2C_FIELD(arg0,volatile s32 *,0x106C)+resu
 fn_80272DD0(&lock1);
 result=fn_802865DC(M2C_FIELD(arg0,s32 *,0x1088),scale,rate);
 fn_80272DCC(&lock2);
-M2C_FIELD(arg0,volatile s32 *,0x1084)=M2C_FIELD(arg0,volatile s32 *,0x1084)+result;
+M2C_FIELD(arg0,s32 *,0x1084)=M2C_FIELD(arg0,s32 *,0x1084)+result;
 fn_80272DD0(&lock2);
 }
 }
@@ -1329,6 +1314,4 @@ void fn_802805C4(s32 arg0, s32 *arg1) {
 s32 fn_80286470(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 
 void fn_8026EC24(s32 arg0, s32 arg1);
-
-/* .rodata 0x803D1F80-0x803D2000: two function tables of this file (used by text_802519D4.c) */
 

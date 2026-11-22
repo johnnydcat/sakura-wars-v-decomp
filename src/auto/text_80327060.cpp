@@ -12,11 +12,9 @@
 #define GXSetBlendMode fn_803169A0
 #include "homebuttonLib/nw4hbm/lyt/common.h"
 #include "homebuttonLib/nw4hbm/lyt/layout.h"
-#include "homebuttonLib/nw4hbm/lyt/material.h"
 
 #include "homebuttonLib/nw4hbm/math/triangular.h"
 
-#include <revolution/tpl.h>
 
 #include <string>
 

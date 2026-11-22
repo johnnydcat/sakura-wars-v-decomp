@@ -9,11 +9,6 @@ extern void *lbl_803F8AD8[];
 extern void *lbl_803F8B38[];
 extern void *lbl_803F8B8C[];
 
-/* One row of the actor placement tables pooled in .rodata (0x1C bytes); the
-   tables of fn_8012233C and fn_80128778 are built of these. */
-
-/* The pooled .rodata blob fn_8011EEE8 points four actor tables into. */
-
 extern s32 lbl_8056FFBC;
 
 #pragma cplusplus on
@@ -72,9 +67,6 @@ struct ActorVt {
 };
 extern "C" static inline void ActorVt_v44_19(void *obj) { ((ActorVt *) obj)->v44(0x19, 1, -1); }
 extern "C" static inline void ActorVt_v44(void *obj, s32 a, s32 b) { ((ActorVt *) obj)->v44(a, b, -1); }
-
-/* The small notifier embedded at +0x14 of an actor: its vtable sits at the
-   start of the object and slot 1 takes the event id. */
 
 extern "C" M2C_UNK fn_801A47CC(s32);
 extern "C" M2C_UNK fn_8000ECA8(void *, ...);
@@ -479,7 +471,6 @@ void *fn_800F5CA0(void *arg0, void *owner, s32 type, s32 arg2, s32 arg3) {
     return arg0;
 }
 
-#pragma optimization_level 3
 
 /* The 8x-unrolled flag loop written out by hand (byte-exact hack): the compiler's own unroller numbers the
    loop pointer and n - 8 the other way round. Target order needs the per-copy values (e*, v*) numbered below
@@ -1180,9 +1171,6 @@ M2C_UNK fn_801A3E10(void *a);
 
 M2C_UNK fn_801C1B48(void *a, u8 *b);
 void fn_8039E9C0(void *a, void *b, s32 c);
-
-/* The actor's placement tail: keep e
-/* Slide the actor along +X and re-centre its Y/Z, then mark it dirty. */
 
 s32 fn_8039E1C8(s32);
 const s32 lbl_803BCA40[];

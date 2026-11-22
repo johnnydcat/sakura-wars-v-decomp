@@ -1,7 +1,6 @@
 /* Functions from 0x80249904 to 0x80249CF4, a part of text_80249700.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-/* .bss of this file (0x8046A1C0-0x8046C500), in ROM order; the first two are used only by text_80248F88.c, whose code
-   shows they are not its own (defining them there changes its code) */
+/* .bss of this file (0x8046C4E8-0x8046C500) */
 
   /* nothing in the ROM's code names it */
 
@@ -112,19 +111,6 @@ arg2[i]=value>32767?32767:value< -32768?-32768:value;
 }
 }
 }
-
-/* CRI Sofdec, MPEG video: the 8x8 block decoders (fn_802609C4 and fn_80264004 intra, fn_80267624 non-intra). The coefficient
-   VLCs are MPEG-2 table B.14; the switch takes the next 8 bits, so most cases decode one or two whole codes, the
-   EOB ("10") after a coefficient included. mpv (r3): bit reader at 0x980..0x98C, VLC tables 0x990..0x9A8, scan
-   order 0x9AC, IDCT prescale 0x9B4. prm (r4): run/level/sign/length of the last code (0x0..0xC), first and last
-   scan position (0x10, 0x14), coefficients (0x1C), quantiser matrix (0x20) and scale (0x24). Returns the last
-   position, negated when the block has more than one coefficient. */
-
-/* the dequantised (forced odd) coefficient of a constant level factor f = 2 * level + 1 at prm->last */
-
-/* the same for the decoded run/level/sign in prm */
-
-/* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
 
 #pragma cplusplus on
 extern "C" {
@@ -281,6 +267,6 @@ s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2);
 
 void fn_8026EC24(s32 arg0, s32 arg1);
 
-/* .rodata of this file (0x803CE898-0x803CE940), in ROM order; after the code so that the functions see only their extern declarations */
+/* .rodata of this file (0x803CE8E0-0x803CE940), in ROM order; after the code so that the functions see only their extern declarations */
 
 const u8 lbl_803CE8E0[0x60] = "\nCRI CRW:STD/WII Ver.0.83 Build:Oct 28 2009 21:11:25\n\0Append: MW4302 WII30Jul2008Patch04\n\0\0\0\0\0\0";

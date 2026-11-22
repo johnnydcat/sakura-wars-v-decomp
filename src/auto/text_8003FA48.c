@@ -23,7 +23,6 @@ extern s32 lbl_805709A0;
 
 extern s32 lbl_8056FDA0;
 
-#include "stdarg.h"
 
 typedef struct Vec4_8003EB0C { f32 x, y, z, w; } Vec4_8003EB0C;
 
@@ -124,18 +123,6 @@ s32 fn_80022D84(void *arg0);
 void fn_800233D8(void);
 
 s32 fn_800241D8(void *arg0);
-
-/* Constructor uses the offset loop form. */
-
-/* Restore the surrounding
-
-void fn_8002CD45, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, f32 farg0, f32 farg1, f32 farg2);
-
-struct Obj_8002D3C4_Base {
-    u32 flags;
-};
-
-/* vtable setup for lbl_803E5A20 */
 
 #define F(o) M2C_FIELD(arg0,f32*,o)
 
@@ -739,10 +726,6 @@ s32 fn_80041670(void *arg0, s32 arg1, s32 arg2) {
     return arg1 + fn_8039E1C8(arg2 - arg1);
 }
 
-/* vtable setup for lbl_803E5D18 */
-
-/* vtable setup for lbl_803E5F78 */
-
 s32 fn_8039E1C8(s32 n);
 
 static f32 fn_80059F90(f32 arg0) {
@@ -753,18 +736,6 @@ static f32 fn_80059F90(f32 arg0) {
     u = __lwbrx(&v, 0);
     return *(f32 *) &u;
 }
-
-/* vtable setup for lbl_803E6F38
-
-struct CollisionNode80060E50 { u8 pad[0x6C]; virtual s32 test(void *,s32)=0; };
-
-typedef struct Quat_61D18 { f32 x, y, z, w; } Quat_61D18;
-
-void fn_800643CC(void *arg0);
-
-s32 fn_80369D44(void *);
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 /* .data 0x803E5C98-0x803E5CD8 */
 void *lbl_803E5C98[16] = {

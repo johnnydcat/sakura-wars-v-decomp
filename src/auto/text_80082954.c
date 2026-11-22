@@ -1,4 +1,4 @@
-/* Functions from 0x80082954 to 0x80082C7C, found by decomp-toolkit. */
+/* Functions from 0x80082954 to 0x80082D1C, found by decomp-toolkit. */
 #include "common.h"
 #pragma cplusplus on
 struct ChildBase82A40 { u8 pad[0x10]; };
@@ -132,9 +132,6 @@ void fn_80082BF4(void *arg0) {
 }
 
 /* ---- functions from auto/text_80082C7C.c (same original file: merged) ---- */
-// Code of main that had no source file yet: decompdecomp gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
-#include "common.h"
 
 typedef struct { u32 a, b, c; } Ptmf_80082C7C;
 typedef struct { u32 id; u32 name; Ptmf_80082C7C fn; } Ent_80082C7C;

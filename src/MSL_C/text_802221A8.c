@@ -1,9 +1,7 @@
 /* Functions from 0x802221A8 to 0x802222B8, a part of texttext_80221E24.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "stdarg.h"
 
-#pragma fp_contract off
 
 f64 fn_802221A8(f64 x, f64 y) {
 

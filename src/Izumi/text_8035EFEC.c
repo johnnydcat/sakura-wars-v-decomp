@@ -1,7 +1,6 @@
 /* Functions from 0x8035EFEC to 0x8035F2E4, a part of text_8035DB80.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "stdarg.h"
 
 volatile u32 __IPCRegs[8] : 0xCD000000;
 

@@ -151,7 +151,11 @@ typedef struct Triple {
     s32 unk8;
 } Triple;
 
-extern Triple lbl_803ED0D8, lbl_803ED0E4, lbl_803ED0FC, lbl_803ED108, lbl_803ED114;
+extern Triple lbl_803ED0D8;
+extern Triple lbl_803ED0E4;
+extern Triple lbl_803ED0FC;
+extern Triple lbl_803ED108;
+extern Triple lbl_803ED114;
 
 void fn_800D1F78(void *); void fn_800D1FEC(void *); void fn_800D2064(void *); void fn_800D2174(void *); void fn_800D2C44(void *); void fn_800D25A8(void *); void fn_800D28EC(void *); void fn_800D29B0(void *);
   
@@ -170,7 +174,8 @@ extern Triple lbl_803ECFAC;
 
 #pragma cplusplus on
 extern "C" {
-extern const f32 lbl_80571F90,lbl_80571F94;
+extern const f32 lbl_80571F90;
+extern const f32 lbl_80571F94;
 extern const char lbl_803B9B58[];
 extern Triple lbl_803C9750;
 void *fn_8000D760(s32);

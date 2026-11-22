@@ -1,4 +1,4 @@
-/* Functions from 0x8032B2C0 to 0x8032B800, found by decomp-toolkit. */
+/* Functions from 0x8032B2C0 to 0x8032B814, found by decomp-toolkit. */
 #include "common.h"
 
 void fn_80328D20(void *, u8);

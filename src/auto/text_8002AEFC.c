@@ -61,7 +61,6 @@ static inline void SetQuad8002B424(QuadVertex8001D424 *v, f32 x0, f32 y0, f32 x1
 
 extern s32 lbl_8056FDA0;
 
-#include "stdarg.h"
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
@@ -178,9 +177,6 @@ void fn_800233D8(void);
 void fn_8002359C(void *arg0);
 
 s32 fn_800241D8(void *arg0);
-
-/* Constructor 
-/* Restore the surrounding C compilation state. */
 
 M2C_UNK fn_8002AEFC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     
@@ -340,7 +336,6 @@ void fn_8002B340(void *arg0, void *arg1) {
     }
 }
 #pragma opt_common_subs off
-#pragma opt_strength_reduction off
 void fn_8002B424(void *arg0, s32 arg1, f32 farg0) {
     M2C_UNK fn_8035EB38();
     f32 fn_8036ED2C(s32);
@@ -592,12 +587,6 @@ void fn_8002C46C(void *arg0) {
     }
 }
 
-/* vtable setup for lbl_803E5A20 */
-
-/* vtable setup for lbl_803E5D18 */
-
-/* vtable setup for lbl_803E5F78 */
-
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
     f32 v;
@@ -606,18 +595,6 @@ static f32 fn_80059F90(f32 arg0) {
     u = __lwbrx(&v, 0);
     return *(f32 *) &u;
 }
-
-/* vtable setup for lbl_80
-
-struct CollisionNode80060E50 { u8 pad[0x6C]; virtual s32 test(void *,s32)=0; };
-
-typedef struct Quat_61D18 { f32 x, y, z, w; } Quat_61D18;
-
-void fn_800643CC(void *arg0);
-
-s32 fn_80369D44(void *);
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 /* .data 0x803E55A0-0x803E5620 */
 void *lbl_803E55A0[16] = {

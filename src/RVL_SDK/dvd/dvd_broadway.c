@@ -175,12 +175,12 @@ static IOSError doCoverCallback(IOSError ret, void* context) {
 
     requestInProgress = false;
     dvdContext = (dvdContext_t*)context;
-    if ((volatile u32)dvdContext->contextMagic != 0xfeebdaed) {
+    if (dvdContext->contextMagic != 0xfeebdaed) {
         OSReport("(doCoverCallback) Error - context mangled!\n");
         dvdContext->contextMagic = 0xfeebdaed;
         goto out;
     }
-    if ((volatile DVDLowCallback)dvdContext->callback != NULL) {
+    if (dvdContext->callback != NULL) {
         s32 callbackArg;
         callbackInProgress = true;
         callbackArg = ret;

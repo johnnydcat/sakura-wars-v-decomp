@@ -1,6 +1,5 @@
 /* Functions from 0x80233AD4 to 0x80234664, a part of text_80232500.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-/* .bss of this file (0x804536B8-0x80454AC8), in ROM order */
 
 s32 fn_8027E748(s32, s32);
 
@@ -32,7 +31,6 @@ M2C_FIELD(*(void **)obj,void (**)(void *),0xC)(obj);
 }
 }
 
-#include "stdarg.h"
 
 typedef struct HookCallback {
     /* 0x00 */ void (*fn)(s32);
@@ -104,7 +102,6 @@ s32 fn_80233D38(s32 arg0) {
     return 0;
 }
 
-#pragma use_lmw_stmw on
 
 s32 fn_80233DA8(s32 arg0, s32 arg1, s16 *arg2, s8 *arg3, s8 *arg4, s8 *arg5, s8 *arg6, s32 *arg7, s32 *arg_sp8, s32 *arg_spC) {
     s32 fn_80233AD4(s32, s32 *, s32 *, s32 *, s32 *);
@@ -228,19 +225,6 @@ void fn_80234650(void *arg0) {
     }
     fn_80233FB0(arg0);
 }
-
-/* CRI Sofdec, MPEG video: the 8x8 block decoders (fn_802609C4 and fn_80264004 intra, fn_80267624 non-intra). The coefficient
-   VLCs are MPEG-2 table B.14; the switch takes the next 8 bits, so most cases decode one or two whole codes, the
-   EOB ("10") after a coefficient included. mpv (r3): bit reader at 0x980..0x98C, VLC tables 0x990..0x9A8, scan
-   order 0x9AC, IDCT prescale 0x9B4. prm (r4): run/level/sign/length of the last code (0x0..0xC), first and last
-   scan position (0x10, 0x14), coefficients (0x1C), quantiser matrix (0x20) and scale (0x24). Returns the last
-   position, negated when the block has more than one coefficient. */
-
-/* the dequantised (forced odd) coefficient of a constant level factor f = 2 * level + 1 at prm->last */
-
-/* the same for the decoded run/level/sign in prm */
-
-/* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
 
 #pragma cplusplus on
 extern "C" {
@@ -396,7 +380,7 @@ s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2);
 
 void fn_8026EC24(s32 arg0, s32 arg1);
 
-/* .rodata of this file (0x803CBC18-0x803CC5F8), in ROM order; after the code so that the functions see only their extern declarations */
+/* .rodata of this file (0x803CBCB0-0x803CBCC0), in ROM order; after the code so that the functions see only their extern declarations */
 
 __declspec(section ".rodata") u8 lbl_803CBCB0[0x10] = "FORM\0AIFF\0\0\0\0\0\0";
 

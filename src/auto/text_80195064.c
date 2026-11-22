@@ -4,7 +4,6 @@
 typedef void Ret801C8D28;
 typedef void Ret801C3E70;
 
-#include "ActorSpawnVt.h"
 
 s32 fn_8019F284(void *, s32);
 
@@ -333,7 +332,10 @@ s32 fn_801B46F8(void*,void*);void fn_8019C7D0(void*,s32,s32);
 void fn_801CAC58(void*);void fn_801CBE8C(void*);Ret801C8D28 fn_801C8D28(void*);
 void fn_8016FB80(s32);void fn_8016F954(s32);void fn_8016F840(void*,s32);
 s32 fn_80168D2C(s32);s32 fn_80184268(void*,s32,s32);Ret801C3E70 fn_801C3E70(void*);void fn_801B8538(void*);
-extern s32 lbl_8056FFB0;extern void *lbl_8056FFBC,*lbl_8056FFC8,*lbl_8056FF30;
+extern s32 lbl_8056FFB0;
+extern void *lbl_8056FFBC;
+extern void *lbl_8056FFC8;
+extern void *lbl_8056FF30;
 
 M2C_UNK fn_803ABC60(); void fn_801BE378(void*);
 s32 params[6];s32 value,cond,index;void *p,*other,*mgr;f32 frame,limit,step;
@@ -407,15 +409,15 @@ value=M2C_FIELD(M2C_FIELD(arg0,void **,0x68),s32*,0xF0);if(lbl_8056FF30)M2C_FIEL
 fn_8016F840((lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void **,0x8C):0),0);ActorCommand951B4(M2C_FIELD(arg0,void**,0x4C),78);
 M2C_FIELD(lbl_8056FFBC,s32*,0x8C)=0;fn_80195970(arg0,0);M2C_FIELD(arg0,s32*,0x60)++;return;
 state4:
-p=(lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void **,0x8C):0);other=(lbl_8056FF88?M2C_FIELD(M2C_FIELD(&lbl_8056FF88,void * volatile *,0),void **,0x8C):0);
+p=(lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void **,0x8C):0);other=(lbl_8056FF88?M2C_FIELD(M2C_FIELD(&lbl_8056FF88,void **,0),void **,0x8C):0);
 fn_8016F840(p,M2C_FIELD(M2C_FIELD(other,void **,0x54),s32*,4));
 if(M2C_FIELD(arg0,f32*,0x64)>0.0f) {step=((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void **,0x5C),u32*,0x18)&0x0ED00000)==0x0ED00000)?0.0f:M2C_FIELD(lbl_8056FFC8,f32*,0x50); M2C_FIELD(arg0,f32*,0x64)-=step; return;}
 M2C_FIELD(M2C_FIELD(arg0,void **,0x68),u32*,0xB0)&=~1;M2C_FIELD(arg0,f32*,0x64)=10.0f;M2C_FIELD(arg0,s32*,0x60)++;
 state5:
-p=(lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void **,0x8C):0);other=(lbl_8056FF88?M2C_FIELD(M2C_FIELD(&lbl_8056FF88,void * volatile *,0),void **,0x8C):0);
+p=(lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void **,0x8C):0);other=(lbl_8056FF88?M2C_FIELD(M2C_FIELD(&lbl_8056FF88,void **,0),void **,0x8C):0);
 fn_8016F840(p,M2C_FIELD(M2C_FIELD(other,void **,0x54),s32*,4));
 if(M2C_FIELD(arg0,f32*,0x64)>0.0f) {step=((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void **,0x5C),u32*,0x18)&0x0ED00000)==0x0ED00000)?0.0f:M2C_FIELD(lbl_8056FFC8,f32*,0x50); M2C_FIELD(arg0,f32*,0x64)-=step; return;}
-mgr=(lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void **,0x98):0);fn_80184268(mgr,fn_80168D2C((s32)(lbl_8056FF88?M2C_FIELD(M2C_FIELD(&lbl_8056FF88,void * volatile *,0),void **,0x7C):0)),0);M2C_FIELD(arg0,s32*,0x60)++;
+mgr=(lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void **,0x98):0);fn_80184268(mgr,fn_80168D2C((s32)(lbl_8056FF88?M2C_FIELD(M2C_FIELD(&lbl_8056FF88,void **,0),void **,0x7C):0)),0);M2C_FIELD(arg0,s32*,0x60)++;
 state6:
 if(M2C_FIELD((lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void **,0x98):0),s32*,0x64)!=0)return;
 fn_8016FB80(1);fn_801C3E70((lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void **,0x88):0));fn_801B8538(M2C_FIELD(arg0,void **,0x4C));
@@ -534,7 +536,6 @@ const char lbl_803C2BB0[];
 
 Ret801C3E70 fn_801C3E70(void *);
 
-#include "ActorSpawnVt.h"
 
 #pragma cplusplus on
 

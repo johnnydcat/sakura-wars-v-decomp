@@ -13,7 +13,6 @@ extern M2C_UNK Control_804EF140[100];
 
 u32 SCCheckStatus(void);
 
-#include "stdarg.h"
 
 volatile u32 __IPCRegs[8] : 0xCD000000;
 volatile u32 __SIRegs[64] : 0xCD006400;
@@ -195,7 +194,6 @@ s32 NWC24SuspendScheduler(void) {
 
 #pragma pop
 
-#pragma auto_inline off
 s32 fn_803563E0(s32 arg0, s32 arg1) {
     s32 IOS_IoctlAsync(s32, M2C_UNK, void *, M2C_UNK, void *, M2C_UNK, void *, M2C_UNK);
     s32 fn_80356640(s32 arg0, s32 *arg1);
@@ -308,6 +306,4 @@ s32 fn_80356640(s32 arg0, s32 *arg1) {
 }
 
 static u8 *const ControlPtr_587B0 = (u8 *)Control_804EF140;
-
-/* SI transfer compilation settings. */
 

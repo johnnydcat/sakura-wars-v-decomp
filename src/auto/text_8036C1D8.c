@@ -9,7 +9,11 @@ extern void fn_8035F48C();
 ;
 ;
 
-extern s32 lbl_80570A58,lbl_80570A5C,lbl_80570A64,lbl_80570A68,lbl_8056FAC0;
+extern s32 lbl_80570A58;
+extern s32 lbl_80570A5C;
+extern s32 lbl_80570A64;
+extern s32 lbl_80570A68;
+extern s32 lbl_8056FAC0;
 extern void *lbl_80570A60;
 
 #pragma cplusplus on
@@ -36,7 +40,6 @@ typedef struct ListObj {
     s32 unk2C;
 } ListObj;
 
-#include "stdarg.h"
 
 typedef struct ChainOwner {
     u8 pad0[0x1C];
@@ -222,7 +225,6 @@ void *fn_8036C3C8(void *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma dont_inline on
 #pragma cplusplus on
 extern "C" void *fn_8036C40C(void *arg0,s32 arg1){
 extern void * lbl_80439260[];
@@ -388,7 +390,6 @@ s32 fn_8036C840(void *arg0) {
     return count;
 }
 
-#pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C" void *fn_8036C860(void *arg0,s32 arg1,s32 arg2,s32 arg3){
 extern void * lbl_80439270[];

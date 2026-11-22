@@ -137,7 +137,6 @@ void fn_800927F4(s32 arg0) {
     fn_80093E54((void *)arg0);
 }
 
-#pragma opt_loop_invariants off
 void fn_80092828(void *arg0) {
     extern u8 lbl_8043B210[];
     

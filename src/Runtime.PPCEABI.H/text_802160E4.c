@@ -1,6 +1,5 @@
 /* Functions from 0x802160E4 to 0x80216158 (CodeWarrior runtime), found by decomp-toolkit. */
 #include "common.h"
-#include "stdarg.h"
 
 typedef struct FragmentInfo {
     /* 0x0 */ s32 exception_info;

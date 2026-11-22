@@ -1,9 +1,8 @@
-/* Functions from 0x802CC7B0 to 0x802CC9D8, a part of text_802CC7B0.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x802CC7B0 to 0x802CC9E0, a part of text_802CC7B0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
 extern void *lbl_804A6CD0[4];
 
-#include "stdarg.h"
 
 #pragma cplusplus on
 struct VSlotsArg {

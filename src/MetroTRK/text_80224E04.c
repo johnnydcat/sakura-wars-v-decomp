@@ -2,7 +2,6 @@
 /* Functions from 0x80224E04 to 0x80224EF0, a part of text_80224880.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "stdarg.h"
 
 typedef struct TRKMessageBuffer {
     /* 0x000 */ s32 isInUse;

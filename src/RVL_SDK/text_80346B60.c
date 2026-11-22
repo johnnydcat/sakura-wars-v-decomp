@@ -8,7 +8,6 @@ extern M2C_UNK Control_804EF140[100];
 typedef struct GXColor { u8 r, g, b, a; } GXColor;
 #endif
 
-#include "stdarg.h"
 
 volatile u32 __IPCRegs[8] : 0xCD000000;
 volatile u32 __SIRegs[64] : 0xCD006400;
@@ -381,7 +380,6 @@ s32 fn_80347700(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     return nandConvertErrorCode(fn_80347550((void *) arg0, (void *) arg1, arg3, 1, 0));
 }
 
-#pragma auto_inline off
 void fn_80347780(u8 *arg0, u32 arg1, u32 arg2, u32 arg3) {
     s32 var_r7;
 
@@ -530,6 +528,4 @@ typedef struct GXColor { u8 r, g, b, a; } GXColor;
 #endif
 
 static u8 *const ControlPtr_587B0 = (u8 *)Control_804EF140;
-
-/* SI transfer compilation settings. */
 

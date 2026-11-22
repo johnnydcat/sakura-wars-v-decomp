@@ -4,7 +4,11 @@
 /* This file's .bss from 0x80510450. The game is C++, where mwcc lays .bss out in declaration order (in C it
    uses the order the code first names each object). */
 
-extern s32 lbl_80570A58,lbl_80570A5C,lbl_80570A64,lbl_80570A68,lbl_8056FAC0;
+extern s32 lbl_80570A58;
+extern s32 lbl_80570A5C;
+extern s32 lbl_80570A64;
+extern s32 lbl_80570A68;
+extern s32 lbl_8056FAC0;
 extern void *lbl_80570A60;
 
 #pragma cplusplus on
@@ -61,8 +65,6 @@ extern "C" void *lbl_80570A60;
 
 #pragma cplusplus reset
 
-#pragma use_lmw_stmw on
-#pragma opt_propagation off
 
 void *fn_80379718(void *arg0, void *arg1) {
     void fn_80379AF8(void *);
@@ -170,7 +172,6 @@ void fn_803798E0(s32 *arg0) {
     *arg0 = 1;
 }
 
-#pragma dont_inline on
 
 u32 fn_803798EC(u8 *arg0) {
     s32 fn_80379B5C(void *);

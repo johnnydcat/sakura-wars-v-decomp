@@ -1,4 +1,4 @@
-/* Functions from 0x802AB770 to 0x802AB7A8: StrmPlayer's thunks (this - 0xB4) for the SoundThread::PlayerCallback part
+/* Functions from 0x802AB770 to 0x802AB7B0: StrmPlayer's thunks (this - 0xB4) for the SoundThread::PlayerCallback part
    of its vtable (nw4r/snd/snd_StrmPlayer.cpp writes the vtable out with these names). fn_802AB7B0 (StrmSound's
    constructor) is in nw4r/snd/snd_StrmSound.cpp. */
 #include "common.h"

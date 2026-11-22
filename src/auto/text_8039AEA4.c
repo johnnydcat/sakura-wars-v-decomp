@@ -5,11 +5,7 @@ extern s32 lbl_8056E020[];
 extern u8 lbl_8056E4A0[];
 extern u8 lbl_8056E558[];
 
-#include "stdarg.h"
 
-/* .rodata 0x803DB588-0x803DB7D0 in ROM order (the lightDefault tables of fn_8039... follow) */
-
-#pragma auto_inline off
 
 void fn_8039AE10(f32 *arg0, const u32 *arg1);
 
@@ -80,7 +76,6 @@ void fn_8039AFEC(u8 *arg0, s32 arg1) {
     }
 }
 
-#pragma use_lmw_stmw on
 
 void fn_8039B0F0(void *arg0, s64 arg1, s32 arg2) {
     void fn_80382D68(s32, s32);

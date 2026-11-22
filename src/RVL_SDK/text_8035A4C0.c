@@ -1,4 +1,4 @@
-/* Functions from 0x8035A4C0 to 0x8035A578, the SDK's AX.c (AXInit/AXQuit/AXIsInit; AXAlloc.c, cut off at 0x8035A580, follows). */
+/* Functions from 0x8035A4C0 to 0x8035A580, the SDK's AX.c (AXInit/AXQuit/AXIsInit; AXAlloc.c, cut off at 0x8035A580, follows). */
 #include "common.h"
 
 extern M2C_UNK Control_804EF140[100];
@@ -8,9 +8,9 @@ extern M2C_UNK Control_804EF140[100];
 typedef struct GXColor { u8 r, g, b, a; } GXColor;
 #endif
 
-extern u32 lbl_80435928[32], lbl_804359A8[6];
+extern u32 lbl_80435928[32];
+extern u32 lbl_804359A8[6];
 
-#include "stdarg.h"
 
 volatile u32 __IPCRegs[8] : 0xCD000000;
 volatile u32 __SIRegs[64] : 0xCD006400;
@@ -30,8 +30,6 @@ typedef struct GXColor { u8 r, g, b, a; } GXColor;
 #endif
 
 static u8 *const ControlPtr_587B0 = (u8 *)Control_804EF140;
-
-/* SI transfer compilation settings. */
 
 const char *lbl_8056FAA0 = "<< RVL_SDK - AX \trelease build: Feb 27 2009 10:01:36 (0x4302_145) >>";
 static s32 lbl_80570838;
@@ -77,8 +75,6 @@ void fn_8035A520(void) {
 s32 fn_8035A570(void) {
     return lbl_80570838;
 }
-
- /* i it starts the next object file's .sbss */
 
 void fn_8035A650(void);
 

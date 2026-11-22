@@ -15,11 +15,6 @@ static inline u8 SwapByteDC78(u8 value) {
     return value;
 }
 
-/* .rodata 0x803DB500-0x803DB588 of fn_803942C4's file */
-
-#include "stdarg.h"
-
-/* .rodata 0x803DB588-0x803DB7D0 in ROM order (the lightDeollow) */
 
 #pragma push
 #pragma cplusplus on

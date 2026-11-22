@@ -3,7 +3,6 @@
 
 typedef void Ret801C8D28;
 
-#include "ActorSpawnVt.h"
 /* first declared in a C region of the file this was cut from: keeps C linkage */
 
 void *fn_8037CF7C(s32, s32);
@@ -337,7 +336,6 @@ M2C_UNK fn_8036AF20(void *, s32);
 
 M2C_UNK fn_8000D82C(void *);
 
-#include "ActorSpawnVt.h"
 
 M2C_UNK fn_8000ED4C(char *, ...);
 
@@ -447,7 +445,6 @@ void fn_801B0EA0(u8 *arg0) {
     }
 }
 
-#pragma opt_strength_reduction off
 
 s32 fn_801B1148(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_801B39C0(s32, s32);
@@ -649,7 +646,9 @@ M2C_UNK fn_80363074(s32);
 M2C_UNK fn_8035E06C(s32,s32,s32);
 M2C_UNK fn_8001A974(s32);
 
-extern s32 lbl_805709A0,lbl_8056F518,lbl_8056FF78;
+extern s32 lbl_805709A0;
+extern s32 lbl_8056F518;
+extern s32 lbl_8056FF78;
 struct V4 color;
 f32 w,z,y,x;
 void *src=M2C_FIELD(arg0,void **,0x238);
@@ -708,7 +707,11 @@ f32 fn_80377A4C(void*,void*,void*);f32 fn_80377728(void*,void*);void fn_8039FE84
 void fn_803A0ED0(void*,void*,s32,f32);M2C_UNK fn_803A1018(f32*,void*,void*);M2C_UNK fn_803A1100(struct Quat*,struct Quat*);f32 fn_803A10FC(f32*,void*);
 void fn_8036E6F8(void*,s32,s32);
 
-extern u8 lbl_8044AE5C[],lbl_8044AE50[],lbl_803C3430[],lbl_803C4948[];extern s8 lbl_8056FFF0;
+extern u8 lbl_8044AE5C[];
+extern u8 lbl_8044AE50[];
+extern u8 lbl_803C3430[];
+extern u8 lbl_803C4948[];
+extern s8 lbl_8056FFF0;
 u8 query[0x88];
 f32 vertices[24];
 ReqB shape;

@@ -1,14 +1,12 @@
-/* Functions from 0x80232500 to 0x80233404, a part of text_80232500.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x80232460 to 0x80233404, a part of text_80232500.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-/* .bss of this file (0x804536B8-0x80454AC8), in ROM order */
-#pragma sdata_threshold 0
+/* .bss of this file (0x804536B8-0x804536C8), in ROM order */
 void (*lbl_804536B8)(void*,s32,s32,s32) = 0;
 s32 lbl_804536BC[1] = {0};
 s32 lbl_804536C0[1] = {0};
 s32 lbl_804536C4[1] = {0};
 
 /* ---- moved from CRI/text_80230164.c ---- */
-#pragma use_lmw_stmw on
 void fn_8022E5E8(void *arg0, s32 arg1);
 void fn_8022E610(void *arg0, s32 arg1, s32 arg2);
 void fn_8022E61C(void *arg0, s32 arg1);
@@ -60,7 +58,6 @@ M2C_FIELD(*(void **)obj,void (**)(void *),0xC)(obj);
 }
 }
 
-#include "stdarg.h"
 
 typedef struct {
     s32 start;
@@ -564,19 +561,6 @@ void fn_802498DC(void);
 
 s32 fn_802498E0(void);
 
-/* CRI Sofdec, MPEG video: the 8x8 block decoders (fn_802609C4 and fn_80264004 intra, fn_80267624 non-intra). The coefficient
-   VLCs are MPEG-2 table B.14; the switch takes the next 8 bits, so most cases decode one or two whole codes, the
-   EOB ("10") after a coefficient included. mpv (r3): bit reader at 0x980..0x98C, VLC tables 0x990..0x9A8, scan
-   order 0x9AC, IDCT prescale 0x9B4. prm (r4): run/level/sign/length of the last code (0x0..0xC), first and last
-   scan position (0x10, 0x14), coefficients (0x1C), quantiser matrix (0x20) and scale (0x24). Returns the last
-   position, negated when the block has more than one coefficient. */
-
-/* the dequantised (forced odd) coefficient of a constant level factor f = 2 * level + 1 at prm->last */
-
-/* the same for the decoded run/level/sign in prm */
-
-/* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
-
 #pragma cplusplus on
 extern "C" {
 static inline s32 criProcess8026E334(const void *arg0, s32 &ofs) {
@@ -729,6 +713,6 @@ s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2);
 
 void fn_8026EC24(s32 arg0, s32 arg1);
 
-/* .rodata of this file (0x803CBC18-0x803CC5F8), in ROM order; after the code so that the functions see only their extern declarations */
+/* .rodata of this file (0x803CBC18-0x803CBCB0), in ROM order; after the code so that the functions see only their extern declarations */
 __declspec(section ".rodata") u8 lbl_803CBC18[0x98] = "E8101201 adxt_trap_entry: not enough data\0E9081001 adxt_stat_decinfo: can't play this number of channels\0E02080842 adxt_ExecHndl: parameter error\0\0\0\0\0\0";
 

@@ -1,4 +1,4 @@
-/* Functions from 0x8009D888 to 0x8009ED18, a part of text_8009D0A4.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x8009D888 to 0x800A2FC0, a part of text_8009D0A4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
 extern void *memset(void *, int, unsigned long);
@@ -869,7 +869,6 @@ void fn_8009EC94(void *arg0) {
 }
 
 /* ---- functions from auto/text_8009ED18.c (same original file: merged) ---- */
-#include "common.h"
 
 void fn_8009ED18(void *arg0) {
  Variant a,b;
@@ -2288,9 +2287,6 @@ void *fn_800A24FC(void *arg0, s32 arg1) {
 }
 
 /* ---- functions from auto/text_800A253C.c (same original file: merged) ---- */
-// Code of main that had no source file yet: decompdecomp gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
-#include "common.h"
 extern const u8 lbl_80571BA8[];
 extern const u8 lbl_80571BB0[];
 extern const u8 lbl_80571BB4[];

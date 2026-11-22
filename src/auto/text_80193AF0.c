@@ -3,7 +3,6 @@
 
 typedef struct Obj80193AF0 { s32 id; u8 pad04[12]; u8 *vptr; u8 pad14[32]; u8 *stateVptr; u8 pad38[40]; s32 timer; f32 elapsed; } Obj80193AF0;
 
-#include "ActorSpawnVt.h"
 
 M2C_UNK fn_801B1148(s32, s32, s32, s32);
 static inline s32 StageHasPending193BB0(void *stage) {
@@ -447,7 +446,6 @@ static void fn_80197728(void *arg0) {
 
 const char lbl_803C2BB0[];
 
-#include "ActorSpawnVt.h"
 
 #pragma cplusplus on
 

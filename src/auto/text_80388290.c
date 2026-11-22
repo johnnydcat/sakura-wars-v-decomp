@@ -6,8 +6,6 @@ extern u8 lbl_8056E4A0[];
 
 M2C_UNK fn_803A1100(f32 *,f32 *);
 
-/* .rodata 0x803DB500-0x803DB588 of fn_803942C4's file */
-
 extern s32 lbl_8056E500[];
 
 extern u8 lbl_8056E420[128];
@@ -16,8 +14,6 @@ typedef struct EntryList {
     u32 count;
     u8 *entries;
 } EntryList;
-
-/* .rodata 0x803DB588-0x803DB7fault tables of fn_8039... follow) */
 
 static inline u64 SwapU64LocalA(u64 v) {
     union { u64 q; u32 w[2]; } r;
@@ -141,14 +137,12 @@ void fn_803884F4(s32 *arg0) {
     *arg0 = 0;
 }
 
-#pragma auto_inline off
 
 void fn_80388528(void *arg0, void *arg1, s32 arg2, u32 arg3) {
     void fn_8038C190();
     fn_8038C190(arg0, arg1, arg2, arg3);
 }
 
-#pragma use_lmw_stmw on
 
 void fn_8038852C(u8 *arg0, u8 *arg1, s32 *arg2, s32 arg3) {
     typedef struct { s32 a; s32 b; } Slot;
@@ -227,7 +221,8 @@ void fn_80388700(u8 *arg0, u8 *arg1, void **arg2, s32 arg3, s32 arg4) {
 }
 
 void fn_803887BC(void *arg0, void *arg1, void *arg2) {
-extern s32 lbl_80570BB0, lbl_80570C00;
+extern s32 lbl_80570BB0;
+extern s32 lbl_80570C00;
 extern s32 lbl_8056EB40[];
 void fn_8039B500(s32*,s32*,s32*);
 s32 fn_80390EEC(s32,s32,s32,s32,void*);
@@ -261,7 +256,6 @@ p+=0x60;q+=0x30;
 }
 }
 
-#pragma opt_common_subs off
 
 void fn_80388968(void **arg0) {
 void fn_80388C98(void);

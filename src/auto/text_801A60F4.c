@@ -1,11 +1,10 @@
-/* Functions from 0x801A60F4 to 0x801A62EC, a part of text_801A3E10.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x801A60F4 to 0x801A6BC8, a part of text_801A3E10.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
 typedef const void *Arg801A64EC;
 
 typedef void Ret801C8D28;
 
-#include "ActorSpawnVt.h"
 /* first declared in a C region of the file this was cut from: keeps C linkage */
 
 typedef const void *Arg801CD344;
@@ -292,7 +291,6 @@ extern "C" void fn_8019A3D0(void *arg0, s32 arg1);
 
 extern "C" const char lbl_803C2BB0[];
 
-#include "ActorSpawnVt.h"
 
 extern "C" M2C_UNK fn_8000ED4C(char *, ...);
 extern "C" s32 fn_80142D94(void *, void *, void *, void *, s32, s32, f32);
@@ -417,7 +415,6 @@ s32 fn_801C113C();
 /* pragma state as at the start of a file: the first half leaves pragma stacks set, and this half resets more than it sets */
 #pragma cplusplus off
 
-#include "ActorSpawnVt.h"
 /* first declared in a C region of the file this was cut from: keeps C linkage */
 
 static void fn_80197728(void *arg0) {
@@ -426,7 +423,6 @@ static void fn_80197728(void *arg0) {
     ((M2C_UNK (*)(s32, M2C_UNK))fn_801B3A84)(M2C_FIELD(arg0, s32 *, 0x4C), 0x2A94);
 }
 
-#include "ActorSpawnVt.h"
 
 #pragma push
 #pragma opt_common_subs off

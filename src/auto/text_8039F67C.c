@@ -3,11 +3,7 @@
 
 f32 fn_8039DF20(f32);
 
-#include "stdarg.h"
 
-/* .rodata 0x803DB588-0x803DB7D0 in ROM order (the lig.. follow) */
-
-#pragma auto_inline off
 
 M2C_UNK fn_8039E040(f32 *arg0, f32 *arg1, s32 arg2);
 

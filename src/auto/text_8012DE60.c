@@ -1,12 +1,7 @@
 /* Functions from 0x8012DE60 to 0x801300FC, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#pragma readonly_strings on
-#pragma pool_strings on
 M2C_UNK fn_801C19C8(void *, s32);
 s32 fn_8019F2E8(s32, s32, s32);
-
-/* One row of the actor placement tables pooled in .rodata (0x1C bytes); the
-   tables of fn_8012233C and fn_80128778 are built of these. */
 
 extern s32 lbl_8056FFBC;
 
@@ -375,7 +370,8 @@ M2C_UNK fn_8039EBA4(void *);
 M2C_UNK fn_8039E338(void *,void *,void *);
 M2C_UNK fn_801B4074(s32,s32,s32,s32);
 M2C_UNK fn_801B4100(s32,s32,s32);
-extern s32 lbl_8056FFBC,lbl_805709A0;
+extern s32 lbl_8056FFBC;
+extern s32 lbl_805709A0;
 extern const f32 lbl_80572BD8;
 f32 matrix[12];
 void *p31,*p30,*p29;

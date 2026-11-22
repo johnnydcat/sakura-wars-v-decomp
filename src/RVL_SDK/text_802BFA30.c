@@ -1,4 +1,4 @@
-/* Functions from 0x802BFA30 to 0x802C7418, a part of text_802BE5A0.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x802BFA30 to 0x802C7420, a part of text_802BE5A0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* WPAD's .sdata, in definition order (moved from the data-only auto_data/sdata_8056F638.c): __WPADVersion, then the
    file's small variables (its short strings are literals) */
@@ -14,7 +14,8 @@ u8 lbl_804A6CE0[4096] = { 0 };
 u8 lbl_804A7CE0[32] = { 0 };
 u8 lbl_804A7D00[9984] = { 0 };
 
-extern u16 lbl_8056F648[4],lbl_8056F650[4];
+extern u16 lbl_8056F648[4];
+extern u16 lbl_8056F650[4];
 
 static inline s32 WpadFilterFF50(void *state,s32 index,s32 changed){
 if(changed){
@@ -28,11 +29,19 @@ return 0;
 }
 
 extern u8 lbl_80417600[];
-extern u8 lbl_80570338[4],lbl_8057033C[4],lbl_80570374,lbl_80570376,lbl_80570384;
+extern u8 lbl_80570338[4];
+extern u8 lbl_8057033C[4];
+extern u8 lbl_80570374;
+extern u8 lbl_80570376;
+extern u8 lbl_80570384;
 extern u16 lbl_80570336;
-extern s32 lbl_80570368,lbl_80570380;
+extern s32 lbl_80570368;
+extern s32 lbl_80570380;
 extern char *lbl_8056F640;
-extern void (*lbl_80570348)(void),(*lbl_8057034C)(void),(*lbl_80570350)(void),(*lbl_80570354)(void);
+extern void (*lbl_80570348)(void);
+extern void (*lbl_8057034C)(void);
+extern void (*lbl_80570350)(void);
+extern void (*lbl_80570354)(void);
 /* this file's .sbss (mwcc emits uninitialised globals in reverse definition order) */
 u8 lbl_80570384;
 s32 lbl_80570380;
@@ -291,7 +300,6 @@ static inline void WudWriteByte802C(u8 *p, u8 value, u32 address, void (*callbac
     WudPushPtr802C(p, &copy);
 }
 
-#include "stdarg.h"
 
 #pragma cplusplus on
 struct VSlotsArg {
@@ -355,7 +363,10 @@ s32 fn_802BFA90(s32 arg0,s32 arg1) {
  void fn_802D05C0(s32,s32); void fn_802D2C40(s32,s32);
  void OSCancelAlarm(void *); s32 fn_802D0500(s32); void fn_802CFE00(s32);
  void fn_802CC980(s32,...);
- extern s32 lbl_8057076C,lbl_80570340,lbl_80570344,lbl_8056F644;
+ extern s32 lbl_8057076C;
+ extern s32 lbl_80570340;
+ extern s32 lbl_80570344;
+ extern s32 lbl_8056F644;
  extern u8 lbl_80570375;
  extern u8 lbl_804A6CA0[48];
  extern char lbl_80417520[];
@@ -621,7 +632,8 @@ s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);
 u64 __OSGetSystemTime(void);s32 fn_802BFF50(void*,void*,void*);void fn_802C0850(u32,void*);
 s32 fn_802D2AD0(u32);void btm_remove_acl(void*);s32 fn_802BCB70(void);
 M2C_UNK memcpy(void*,void*,s32);M2C_UNK memset(void*,s32,s32);
-extern u8 lbl_80570334,lbl_8057037E;
+extern u8 lbl_80570334;
+extern u8 lbl_8057037E;
 u8 address[6];u8 *p=lbl_804A6CD0[arg0];s32 changed=0;u8 *buf;s32 result;s32 level;u8 *q;void *src;
 if(lbl_80570334==5){
 level=OSDisableInterrupts();buf=p+0xA0+(u8)(p[0x8C8]==0)*0x60;OSRestoreInterrupts(level);
@@ -646,9 +658,16 @@ M2C_UNK DCInvalidateRange(s32,s32);s32 OSDisableInterrupts(void);M2C_UNK OSResto
 s32 fn_802D0410(s32);s32 SCCheckStatus(void);void fn_802D2D20(void);
 u8 SCGetBtDpdSensibility(void);u8 SCGetWpadSensorBarPosition(void);u8 SCGetWpadMotorMode(void);u8 SCGetWpadSpeakerVolume(void);
 void fn_802C0910(s32);void fn_802BFE40(s32);void BTA_HhGetAclQueueInfo(void);
-extern u8 lbl_80417498[],lbl_804A6CA0[];
-extern s32 lbl_8056F644,lbl_80570344,lbl_8057036C,lbl_80570378;
-extern u8 lbl_8057037D,lbl_8057037C,lbl_80570377,lbl_80570334;
+extern u8 lbl_80417498[];
+extern u8 lbl_804A6CA0[];
+extern s32 lbl_8056F644;
+extern s32 lbl_80570344;
+extern s32 lbl_8057036C;
+extern s32 lbl_80570378;
+extern u8 lbl_8057037D;
+extern u8 lbl_8057037C;
+extern u8 lbl_80570377;
+extern u8 lbl_80570334;
 extern u16 lbl_80570332;
 u8 *strings=lbl_80417498;
 s32 state=WUDGetStatus();
@@ -737,7 +756,8 @@ M2C_UNK memcpy(void *, void *, s32);
 u64 __OSGetSystemTime(void);
 void fn_802CC7B0(s32);
 extern void *lbl_804A6CD0[];
-extern u8 lbl_80570338[4], lbl_8057033C[4];
+extern u8 lbl_80570338[4];
+extern u8 lbl_8057033C[4];
 u8 *p = lbl_804A6CD0[chan];
 M2C_UNK level;
 M2C_FIELD(p,s32*,0x850)=0;
@@ -839,12 +859,19 @@ s64 OSGetTime(void);void OSSetPeriodicAlarm(void*,s64,s64,void(*)(void));
 void fn_802C14B0(s32);void fn_802CC980(s32,...);
 s32 fn_8034AC50(void);u8 fn_8034ACE0(void);
 u8 SCGetBtDpdSensibility(void);u8 SCGetWpadSensorBarPosition(void);u8 SCGetWpadMotorMode(void);u8 SCGetWpadSpeakerVolume(void);
-extern u8 lbl_804A6CA0[48],lbl_80570370[4],lbl_8057037E,lbl_8057037D,lbl_8057037C,lbl_80570377,lbl_80570334,lbl_80570375;
+extern u8 lbl_804A6CA0[48];
+extern u8 lbl_80570370[4];
+extern u8 lbl_8057037E;
+extern u8 lbl_8057037D;
+extern u8 lbl_8057037C;
+extern u8 lbl_80570377;
+extern u8 lbl_80570334;
+extern u8 lbl_80570375;
 extern u16 lbl_80570332;extern s32 lbl_80570378;
 void **slot;s32 level;u8 *a,*b,*c;s32 i;u8 *p;u32 value;u8 volume,v;
 volatile s8 *q;
 level=OSDisableInterrupts();*(volatile u32*)0xCD0000C0 |=0x100;OSRestoreInterrupts(level);
-p=lbl_804A7CE0;q=(volatile s8*)p;
+p=lbl_804A7CE0;q=(s8*)p;
 q[0]=-1;
 q[1]=-1;
 q[2]=-1;
@@ -1067,7 +1094,8 @@ s32 fn_802C25B0(void *arg0) {
  s32 fn_802D2CC0(s32,s32);
  void fn_802D2C40(s32,s32);
  void btm_remove_acl(void*);
- extern u8 lbl_80417654[],lbl_80570370[4];
+ extern u8 lbl_80417654[];
+ extern u8 lbl_80570370[4];
  u8 *p;
  s32 temp;
  s32 i;
@@ -1092,7 +1120,9 @@ s32 fn_802C25B0(void *arg0) {
 
 void fn_802C26D0(void *arg0,s32 arg1);
 void fn_802C26D0(void *arg0,s32 arg1) {
-extern u8 lbl_80417498[],lbl_804A7CE0[],lbl_80570370[4];
+extern u8 lbl_80417498[];
+extern u8 lbl_804A7CE0[];
+extern u8 lbl_80570370[4];
 void fn_802CC980(s32,...);s32 fn_802C25B0(void*);void fn_802C14B0(s32);s32 memcmp(void*,void*,s32);s32 fn_802CC9D0(void);
 void fn_802C1CB0(s32,s32);M2C_UNK fn_802BCB70(void);void fn_802C3830(s32,void*,u32);
 M2C_UNK memcpy(void*,void*,s32);M2C_UNK memset(void*,s32,s32);s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);

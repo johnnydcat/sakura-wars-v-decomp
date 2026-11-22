@@ -1,4 +1,4 @@
-/* Functions from 0x8029B7C0 to 0x8029C4CC, a part of text_80299FCC.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x8029B7C0 to 0x8029C4B0, a part of text_80299FCC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 const volatile f32 VOLUME_INIT__Q44nw4r3snd6detail12EnvGenerator = -90.4f; /* nw4r::snd::detail::EnvGenerator::VOLUME_INIT */
 M2C_UNK fn_802B1960(s32, s32); /* C linkage for the C++ code below too */
@@ -476,7 +476,6 @@ f32 fn_8029BEC0(void *arg0) {
     return 0.0f;
 }
 
-#pragma fp_contract off
 
 void fn_8029BEF0(void *arg0,s32 arg1){
 

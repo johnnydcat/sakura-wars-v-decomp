@@ -13,9 +13,17 @@ extern s32 lbl_805709A0;
 
 extern s32 lbl_8056FDA0;
 
-extern char lbl_8056ED20[7],lbl_8056ED28[7],lbl_8056ED30[7],lbl_8056ED38[5],lbl_8056ED40[5],lbl_8056ED48[7],lbl_8056ED50[3],lbl_8056ED54[3],lbl_8056ED58[5],lbl_8056ED60[8];
+extern char lbl_8056ED20[7];
+extern char lbl_8056ED28[7];
+extern char lbl_8056ED30[7];
+extern char lbl_8056ED38[5];
+extern char lbl_8056ED40[5];
+extern char lbl_8056ED48[7];
+extern char lbl_8056ED50[3];
+extern char lbl_8056ED54[3];
+extern char lbl_8056ED58[5];
+extern char lbl_8056ED60[8];
 
-#include "stdarg.h"
 
 typedef struct ColorVertex { f32 x,y,z; u32 color; } ColorVertex;
 
@@ -94,16 +102,6 @@ extern "C" void *lbl_8056FD50;
 
 M2C_UNK fn_800177E8(void *arg0);
 
-/* Constructor uses the offset loop form. */
-
-/* Restore the surrounding C compilation state. */
-
-/* vtable setup for lbl_803E5A20 */
-
-/* vtable setup for lbl_803E5D18 */
-
-/* vtable setup for lbl_803E5F78 */
-
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
     f32 v;
@@ -112,8 +110,6 @@ static f32 fn_80059F90(f32 arg0) {
     u = __lwbrx(&v, 0);
     return *(f32 *) &u;
 }
-
-/* vtable setup for lbl_803E6F38 */
 
 void fn_8006A228(void *arg0) {
     void fn_8008F1B4(void *, void *);
@@ -332,7 +328,7 @@ void fn_8006A728(s32 arg0) {
 
 void fn_80092DB0();
 /* ---- the file's data, in ROM order ---- */
-/* .sbss (laid out in reverse definition order)ept like the game's linker did */
+/* .sbss (laid out in reverse definition order) */
 #pragma force_active on
 s32 lbl_8056FDF4_unused; s32 lbl_8056FDF0; s32 lbl_8056FDEC_unused;
 #pragma force_active reset
@@ -375,7 +371,10 @@ char lbl_8056ED60[8] = ""; /* the game's shared empty string (other units use it
 const u32 lbl_803B82F8[63] = { 0x1010000, (u32)fn_80092DB0, (u32)&lbl_8056EC80, 0x1030000, (u32)fn_8006A228, (u32)&lbl_8056EC84, 0x1150000, (u32)fn_8006A268, (u32)&lbl_8056EC8C, 0x1050000, (u32)fn_8006A2E8, (u32)&lbl_8056EC94, 0x1140000, (u32)fn_8006A328, (u32)&lbl_8056EC9C, 0x1170000, (u32)fn_8006A3A8, (u32)&lbl_8056ECA8, 0x1180000, (u32)fn_8006A3E8, (u32)&lbl_8056ECB0, 0x1190000, (u32)fn_8006A428, (u32)&lbl_8056ECB8, 0x11A0000, (u32)fn_8006A468, (u32)&lbl_8056ECC0, 0x11B0000, (u32)fn_8006A4A8, (u32)&lbl_8056ECC8, 0x11C0000, (u32)fn_8006A4E8, (u32)&lbl_8056ECD0, 0x11D0000, (u32)fn_8006A528, (u32)&lbl_8056ECD8, 0x11E0000, (u32)fn_8006A568, (u32)&lbl_8056ECE0, 0x1200000, (u32)fn_8006A5E8, (u32)&lbl_8056ECE8, 0x1210000, (u32)fn_8006A628, (u32)&lbl_8056ECF0, 0x11F0000, (u32)fn_8006A5A8, (u32)&lbl_8056ECF8, 0x1220000, (u32)fn_8006A668, (u32)&lbl_8056ED00, 0x1230000, (u32)fn_8006A6A8, (u32)&lbl_8056ED08, 0x10A0000, (u32)fn_8006A2A8, (u32)&lbl_8056ED10, 0x1240000, (u32)fn_8006A6E8, (u32)&lbl_8056ED18, 0x1080000, (u32)fn_8006A368, (u32)"plnaction" };
 const u32 lbl_803B83F4[11] = { 0x1010103, 0x1150105, 0x1140117, 0x1180119, 0x11A011B, 0x11D011E, 0x120011F, 0x1220123, 0x10A0124, 0x1080000, 0x0 };
 const ColorVertex lbl_803B8420[4] = { {0.0f,0.0f,0.0f,0x80000000}, {0.0f,0.0f,0.0f,0x80000000}, {0.0f,0.0f,0.0f,0x80000000}, {0.0f,0.0f,0.0f,0x80000000} };
-extern void *lbl_803E75B0[], *lbl_803E75E8[], *lbl_803E7690[], *lbl_803E76D0[];
+extern void *lbl_803E75B0[];
+extern void *lbl_803E75E8[];
+extern void *lbl_803E7690[];
+extern void *lbl_803E76D0[];
 
 void *fn_8006A734(void *arg0) {
     M2C_UNK fn_800177E8(void *);
@@ -850,8 +849,6 @@ void fn_8006B61C(void) {
 M2C_UNK fn_8001788C(void *arg0, void *fmt, ...);
 
 M2C_UNK fn_800179FC(void *arg0,void *fmt,...);
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 void fn_80093DC0();
 void fn_80093E54();

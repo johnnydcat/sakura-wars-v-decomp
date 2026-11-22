@@ -842,7 +842,6 @@ void *fn_802A3BB0(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" s32 fn_802A3BF0(Loader3BF0 *self, u32 arg1, VRequest3BF0 *req, s32 *arg3, s32 arg4) {
-#pragma dont_inline on
     struct { s32 unk0; void *path; s32 unk8; s32 unkC; s32 unk10; s32 unk14; } info;
     VStream3BF0 *stream;
     VStream3BF0 *stream2;

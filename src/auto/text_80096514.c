@@ -654,8 +654,6 @@ void fn_800975D4(void *arg0, s32 arg1) {
     }
 }
 
-/* ---- text_800977EC.c: the static initialiser (.ctors) at the end of this file, which fills its tables. */
-
 /* .data 803EAD70-803EADD8 (moved from auto_data/data_803EACF8.c) */
 void fn_803ABC60();
 void fn_803ABC64();

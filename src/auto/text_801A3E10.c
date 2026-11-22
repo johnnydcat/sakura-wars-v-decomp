@@ -901,7 +901,9 @@ p4bc=M2C_FIELD(arg0,ActorVt**,0x4BC);if(p4bc){p4bc->v11();M2C_FIELD(arg0,s32*,0x
 extern "C" s32 fn_801B8144(void *, s32);
 extern "C" Ret801C3E70 fn_801C3E70(void *);
 extern "C" void fn_801A4B90(void *arg0) {
-    extern void *lbl_8056FF40, *lbl_8056FF88, *lbl_8056FFBC;
+    extern void *lbl_8056FF40;
+    extern void *lbl_8056FF88;
+    extern void *lbl_8056FFBC;
     
     void *obj;
     u32 mode;
@@ -1194,7 +1196,6 @@ extern "C" void fn_801A54EC(void *arg0) {
 }
 
 #pragma cplusplus reset
-#pragma opt_propagation off
 
 void fn_801A5624(void *arg0) {
  Ret801C8D28 fn_801C8D28(void *);
@@ -1268,7 +1269,7 @@ fn_8036B3BC(M2C_FIELD(arg0,void**,0x1A8));
 M2C_FIELD(arg0,u32*,0xB0)=(M2C_FIELD(arg0,u32*,0xB0)&~0x10000000)|0x02000000;
 }
 }else fn_8036B3BC(model);
-flags=M2C_FIELD(arg0,volatile u32*,0xB0);
+flags=M2C_FIELD(arg0,u32*,0xB0);
 if(!(flags&0x04000000)&&(!(flags&0x20000000)||(flags&0x40000000))){
 if((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5C),u32*,0x18)&0x0ED00000)==0x0ED00000)dt=0.0f;else dt=M2C_FIELD(lbl_8056FFC8,f32*,0x50);
 M2C_FIELD(arg0,f32*,0x1C8)=M2C_FIELD(arg0,f32*,0x1C4)*dt+M2C_FIELD(arg0,f32*,0x1C8);
@@ -1281,7 +1282,7 @@ else{if(M2C_FIELD(arg0,f32*,0x1C8)>length-1.0f){M2C_FIELD(arg0,f32*,0x1C8)=lengt
 }
 model=M2C_FIELD(arg0,void**,0x1A8);
 if(M2C_FIELD(model,s32*,0x58)){
-flags=M2C_FIELD(arg0,volatile u32*,0xB0);
+flags=M2C_FIELD(arg0,u32*,0xB0);
 if(!(flags&0x04000000)&&(flags&0x20000000)&&!(flags&0x40000000)){
 if((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5C),u32*,0x18)&0x0ED00000)==0x0ED00000)dt=0.0f;else dt=M2C_FIELD(lbl_8056FFC8,f32*,0x50);
 M2C_FIELD(arg0,f32*,0x1D0)=M2C_FIELD(arg0,f32*,0x1CC)*dt+M2C_FIELD(arg0,f32*,0x1D0);
@@ -1319,7 +1320,6 @@ void fn_801A5B18(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0) 
 void *fn_801BAF78(void *, s32, s32, s32);
 
 #pragma cplusplus on
-#include "ActorSpawnVt.h"
 extern "C" void fn_801A5B68(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *temp_r7;
     void *var_r3;

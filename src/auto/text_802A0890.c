@@ -1,4 +1,4 @@
-/* Functions from 0x802A0890 to 0x802A1078, a part of text_80299FCC.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x802A0890 to 0x802A108C, a part of text_80299FCC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 M2C_UNK fn_802B1960(s32, s32); /* C linkage for the C++ code below too */
  /* C linkage: the game calls these symbols by these names */
@@ -236,7 +236,7 @@ void *fn_802A0890(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(arg0, u8 **, 0) = ((u8 *)lbl_80415CD8);
     fn_8029F3C0((u8 *) arg0 + 0x110);
     M2C_FIELD(arg0, volatile u8 *, 0x288) = 0;
-    M2C_FIELD(arg0, volatile u8 *, 0x289) = 0;
+    M2C_FIELD(arg0, u8 *, 0x289) = 0;
     M2C_FIELD(arg0, s32 *, 0x274) = 0;
     M2C_FIELD(arg0, s32 *, 0x278) = arg1;
     M2C_FIELD(arg0, s32 *, 0x284) = 0;

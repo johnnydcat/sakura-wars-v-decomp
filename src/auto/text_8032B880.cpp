@@ -11,15 +11,9 @@
  * (the second constructor, Init, GetTextDrawRect, ...) stay: unreferenced, they are dead-stripped again. */
 #define SAKENS_FN 1
 #define SAKENS_INLINE_CHARSTRMREADER 1
-#include "homebuttonLib/nw4hbm/ut/CharStrmReader.h"
-#include "homebuttonLib/nw4hbm/ut/Font.h"
 #include "homebuttonLib/nw4hbm/ut/ResFont.h"
 
-#include "homebuttonLib/nw4hbm/lyt/common.h"
 #include "homebuttonLib/nw4hbm/lyt/layout.h"
-#include "homebuttonLib/nw4hbm/lyt/material.h"
-#include "homebuttonLib/nw4hbm/lyt/pane.h"
-#include "homebuttonLib/nw4hbm/lyt/textBox.h"
 
 #include <new>
 

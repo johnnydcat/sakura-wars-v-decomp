@@ -9,8 +9,10 @@ typedef void *GXDataPointer;
 
 volatile u32 __EXIRegsTC[0x1A10] : 0xCD000000;
 
-extern u8 lbl_804E6A60[], lbl_804E6A84[];
-extern u8 lbl_805705E9, lbl_80570600;
+extern u8 lbl_804E6A60[];
+extern u8 lbl_804E6A84[];
+extern u8 lbl_805705E9;
+extern u8 lbl_80570600;
 extern s32 lbl_805705F0;
 
 extern void *__cpReg;

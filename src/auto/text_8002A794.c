@@ -10,7 +10,6 @@ extern s32 lbl_805709A0;
 
 extern s32 lbl_8056FDA0;
 
-#include "stdarg.h"
 
 #pragma cplusplus on
 
@@ -87,10 +86,6 @@ void fn_80022D78(void);
 void fn_80022D7C(void);
 
 void fn_80022D80(void);
-
-/* Constructor uses the offset loop form. */
-
-/* Restore the surrounding C compilation state. */
 
 #pragma cplusplus on
 extern "C" M2C_UNK fn_8002A794(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
@@ -169,32 +164,6 @@ void fn_8002A9E0(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x3C) = (f32) 0.0f;
 }
 
-/* vtable set
-
-#define U(o) M2C_FIELD(arg0,u32*,o)
-
-#undef U
-
-#define SWF(o) SwapF32Pair_8005F35C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, (o)))
-
-#undef SWF
-
-f32 fn_8003FB24(const f32 *arg0);
-
-u32 fn_8003FD4C(u32 *arg0);
-
-#define DEF(o) ((u8 *) M2C_FIELD(arg0, void **, 0x2C) + (o))
-
-#undef DEF
-
-f32 fn_800415F4(f32 farg0, f32 farg1);
-
-s32 fn_80041670(void *arg0, s32 arg1, s32 arg2);
-
-/* vtable setup for lbl_803E5D18 */
-
-/* vtable setup for lbl_803E5F78 */
-
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
     f32 v;
@@ -203,18 +172,6 @@ static f32 fn_80059F90(f32 arg0) {
     u = __lwbrx(&v, 0);
     return *(f32 *) &u;
 }
-
-/* vtable setup for lbl_803E6F38 
-
-struct Colli060E50 { u8 pad[0x6C]; virtua
-
-typedef struct Quat_61D18 { f32 x, y, z, w; } Quat_61D18;
-
-void fn_800643CC(void *arg0);
-
-s32 fn_80369D44(void *);
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 /* .data 0x803E54E0-0x803E5520 */
 void *lbl_803E54E0[16] = {

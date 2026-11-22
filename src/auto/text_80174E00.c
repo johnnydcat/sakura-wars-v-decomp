@@ -1,6 +1,5 @@
 /* Functions from 0x80174E00 to 0x80175DA4, a part of text_80161938.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "stdarg.h"
 
 extern s32 lbl_8056FF6C;
 

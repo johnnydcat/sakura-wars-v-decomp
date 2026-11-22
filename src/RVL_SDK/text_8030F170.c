@@ -218,7 +218,8 @@ return IOS_IoctlvAsync(__fsFd_8056F7A8,4,in,out,vec,(M2C_UNK *)_isfsFuncCb,buf);
 }
 
 s32 fn_8030F7D0(const char *src, s32 *a, u16 *b, s32 *c, s32 *d, s32 *e, s32 *f) {
-extern s32 hId_805705BC, __fsFd_8056F7A8;
+extern s32 hId_805705BC;
+extern s32 __fsFd_8056F7A8;
 u32 strnlen(const char *,u32);
 void *iosAllocAligned(s32,s32,s32);
 s32 IOS_Ioctl(s32,s32,void*,s32,void*,s32);

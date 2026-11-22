@@ -1,4 +1,4 @@
-/* Functions from 0x8008EE00 to 0x8008F680, found by decomp-toolkit. */
+/* Functions from 0x8008EE00 to 0x8008F6C4, found by decomp-toolkit. */
 #include "common.h"
 extern char lbl_803EA5F0[];
 extern char lbl_803EA600[];
@@ -71,7 +71,10 @@ s32 strlen(const char *);
 void fn_803AC6F0(void *,const char *,va_list);
 void fn_8037D0E8(void *,s32);
 
-extern const char *lbl_8056F3B0,*lbl_8056F3B4,*lbl_8056F3B8,*lbl_8056F3BC;
+extern const char *lbl_8056F3B0;
+extern const char *lbl_8056F3B4;
+extern const char *lbl_8056F3B8;
+extern const char *lbl_8056F3BC;
 va_list ap;
 void *temp=0;
 const char *str;
@@ -213,7 +216,6 @@ void *fn_8008F27C(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-#pragma opt_strength_reduction off
 void fn_8008F31C(void *arg0) {
 M2C_UNK fn_8001788C(void *, char *, ...);
 s32 off; char *base; char **names; s32 i; char *q; s32 count;

@@ -3,7 +3,6 @@
 
 typedef void Ret801C8D28;
 
-#include "ActorSpawnVt.h"
 
 typedef const void *Arg801CD344;
 s32 fn_801CD344(Arg801CD344, s32);
@@ -386,7 +385,8 @@ extern "C" void fn_80192CE0(void *arg0) {
 
 extern "C" void fn_801BE51C(void *);
 static inline f32 UnitHpRatio_80192DD4(void *p) {
-    extern const f32 lbl_80573420, lbl_8057342C;
+    extern const f32 lbl_80573420;
+    extern const f32 lbl_8057342C;
     f32 r;
     f32 d;
     s32 t;
@@ -430,7 +430,11 @@ static inline void UnitPlayBgm_80192DD4(s32 *pos) {
 extern "C" void fn_80192DD4(void *arg0) {
     extern s32 lbl_8056FF6C;
     extern const char lbl_803C24A0[];
-    extern const f32 lbl_80573420, lbl_80573424, lbl_80573428, lbl_8057342C, lbl_80573430;
+    extern const f32 lbl_80573420;
+    extern const f32 lbl_80573424;
+    extern const f32 lbl_80573428;
+    extern const f32 lbl_8057342C;
+    extern const f32 lbl_80573430;
     u8 mtx[0x30];
     struct Quat q;
     void *p;
@@ -728,7 +732,9 @@ s32 fn_801A5D48(void *,void *,s32,s32,s32);
 M2C_UNK fn_8001169C(void *);
 s32 fn_801B2D98(void *,u32,s32);
 void fn_8019FC44(s32,s32,f32);
-extern s32 lbl_8056FF48,lbl_805738F4,lbl_805738F8;
+extern s32 lbl_8056FF48;
+extern s32 lbl_805738F4;
+extern s32 lbl_805738F8;
 extern const f32 lbl_80573420;
 void *obj; void **cursor; u32 count,i; u32 index; void *table,*entry; s32 value;
 obj=(void*)fn_8019F284((u8*)lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0xF0));
@@ -799,7 +805,6 @@ void fn_8019FC44(s32 arg0, s32 arg1, f32 farg0);
 
 const char lbl_803C2BB0[];
 
-#include "ActorSpawnVt.h"
 
 s32 fn_801A5D48(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
 

@@ -1,69 +1,9 @@
-/* Functions from 0x80398158 to 0x80398F60, a part of text_80396AC8.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x80398158 to 0x80399ADC, a part of text_80396AC8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
 typedef struct PaletteDesc98D20 { u32 type,bits,count,size; } PaletteDesc98D20;
 
-/* lbl_80575A20, lbl_80575A24: this file's lite2C_UNK fn_8037D0E8(s32,M2C_UNK);
- if(slot) { void *ref=*slot; if(ref && --M2C_FIELD(ref,s32 *,8)==0) fn_8037D0E8((s32)ref,0); }
-}
-
-typedef struct StringRep803AC148 { s32 capacity, length, refcount; u8 data[1]; } StringRep803AC148;
-
-typedef struct Mesh803898D0 { u32 count, unk4; void *vertices, *colors, *texcoords, *unk14, *unk18; u32 unk1c, unk20, count24; void *items; u32 unk2c, unk30, unk34; } Mesh803898D0;
-typedef struct Texture05B4 { u32 unk0; u16 width, height; u8 pad8[0x24]; void *data; u8 pad30[0x1A]; u16 format; } Texture05B4;
-
-typedef struct { f32 x, y, z, w; } Vec4_803922EC;
-static inline void CopyBytes80392E38(u8 *dst, const u8 *src, s32 n) { s32 i; for (i = 0; i < n; i++) dst[i] = src[i]; }
-
-extern s32 lbl_8056E500[];
-
-static inline void SetParticleVec4914D0(Vec4_803922EC *out,f32 x,f32 y,f32 z,f32 w) { out->x=x;out->y=y;out->z=z;out->w=w; }
-
-#include "stdarg.h"
-
-typedef struct EntryList {
-    u32 count;
-    u8 *entries;
-} EntryList;
-
-struct VNodeBase {
-    u8 pad0[0x10];
-};
-struct VNode : VNodeBase {
-    virtual ~VNode();
-    virtual void vfunc1();
-    virtual void vfunc2();
-    virtual void vfunc3();
-    virtual void vfunc4();
-    virtual void vfunc5();
-    virtual void vfunc6();
-    virtual void vfunc7();
-    virtual void vfunc8();
-    virtual s32 check();
-    virtual void vfunc10();
-    virtual void onRemove();
-};
-
-typedef struct StrIter {
-    void *vtable;
-    u8 **str;
-    s32 pos;
-    u8 ch;
-    s32 state;
-    u8 pad[0xC];
-} StrIter;
-
-typedef void *const *ObjRef;
-
-typedef struct { f32 f[9]; s32 i[3]; } Params;
-
-typedef struct Color4f {
-    f32 r;
-    f32 g;
-    f32 b;
-    f32 a;
-} Color4f;
-/* .rodata 0x803DB588-0x803DB7D0 in ROM order (the lightDeollow) */
+/* .rodata of this file (0x803DB600-0x803DB790), in ROM order */
 
 const PaletteDesc98D20 lbl_803DB600[4] = {{0x10, 0x10, 0x10, 0x20}, {0x20, 0x20, 0x10, 0x40}, {0x10, 0x10, 0x100, 0x200}, {0x20, 0x20, 0x100, 0x400}};
 const u16 lbl_803DB640[0x20] = {0x80, 0x80, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x80, 0x40, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x40, 0x40, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x40, 0x20, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
@@ -74,7 +14,6 @@ const u16 lbl_803DB770[0x10] = {0x0, 0x8, 0x1, 0x9, 0x2, 0xA, 0x3, 0xB, 0x4, 0xC
 
 s32 fn_80388C88(void);
 
-#pragma auto_inline off
 
 void fn_80398158(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 8) = (s32) (M2C_FIELD(arg0, s32 *, 8) | arg1);
@@ -346,7 +285,6 @@ void fn_803986D4(u32 *arg0, s32 arg1, u32 *arg2, s32 arg3) {
     arg0[arg1] = v;
 }
 
-#pragma use_lmw_stmw on
 
 void fn_80398738(s32 arg0, u8 *arg1, u32 arg2, u32 arg3, void (*arg4)(s32, s32, s32)) {
     u8 *p;
@@ -671,10 +609,8 @@ u8 lbl_803DF4E0[];
 s32 lbl_80570B90 = 0;  /* 0x80570B90 */
 #pragma pop
 
-/* ---- 0x80398F60-0x80399ADC (was text_80398F60.c)tween lbl_803DB600 and lbl_803DB6B0, which this file's first part uses). */
-/* Functions from 0x80398F60 to 0x80399ADC, a part of text_80395B64.c cut where an original source file its sections). */
+/* ---- functions 0x80398F60-0x80399ADC (was text_80398F60.c): the same original file ---- */
 
-#include "stdarg.h"
 
 extern const PaletteDesc98D20 lbl_803DB600[4];
 extern const u16 lbl_803DB640[0x20];

@@ -2,9 +2,7 @@
 /* Functions from 0x802267F8 to 0x80227004, a part of text_80224880.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "stdarg.h"
 
-#pragma pool_strings on
 
 typedef struct TRKMessageBuffer {
     /* 0x000 */ s32 isInUse;
@@ -47,7 +45,6 @@ s32 TRKInitializeMessageBuffers(void) {
     return 0;
 }
 
-#pragma use_lmw_stmw on
 
 s32 fn_80226818(s32 *arg0, s32 *arg1) {
     M2C_UNK OSReport(const char *, ...);

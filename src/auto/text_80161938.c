@@ -1,7 +1,6 @@
 /* Functions from 0x80161938 to 0x80163DF0, a part of text_80161938.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 typedef struct { s32 v; } W80162FC8; static inline W80162FC8 Zero80162FC8(void) { W80162FC8 w; w.v = 0; return w; }
-#include "stdarg.h"
 
 extern void *lbl_8056FFC8;
 
@@ -720,7 +719,8 @@ extern "C" M2C_UNK fn_803A1240(void *, void *, void *);
 #pragma opt_propagation off
 #pragma opt_strength_reduction off
 extern "C" void fn_80162FC8(void *arg0) {
-extern QuatA040 lbl_803C4968, lbl_803C4958;
+extern QuatA040 lbl_803C4968;
+extern QuatA040 lbl_803C4958;
 extern const f32 lbl_80573138; extern const f32 lbl_8057313C; extern const f32 lbl_80573140; extern const f32 lbl_80573144; extern const f32 lbl_80573148;
 f32 mtx148[12], mtx118[12], mtxE8[12];
 QuatA040 rot, cC8, vB8, cA8, c98, c88, t78, t68, v58, v48, t38, t28, v18, v8;

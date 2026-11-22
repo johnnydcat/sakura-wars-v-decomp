@@ -39,7 +39,6 @@ extern s32 lbl_8056FDA0;
 
 typedef struct Unk80025458 { u32 flags; u8 pad4[0x20]; void *owner; u32 unk28; void *data; u8 pad30[0x1C]; f32 time; } Unk80025458;
 
-#include "stdarg.h"
 
 static inline void SetSlot_800373F4(void *ctx, s32 slot) {
  M2C_UNK fn_80362BB0(void *);
@@ -253,10 +252,6 @@ void fn_80023640(s32 arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1);
 
 s32 fn_800241D8(void *arg0);
 
-/* Constructor uses the offset loop form. */
-
-/* Restore the surrounding C compilation state. */
-
 M2C_UNK fn_80024D4C(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
 
     fn_80022978(arg0);
@@ -335,8 +330,12 @@ const f32 lbl_80571018[1] = {2.0f};
 void fn_80024FE0(void *arg0) {
 s32 fn_8037D2CC(s32,s32,s32); s32 fn_8037E314(s32,s32,s32);
 void fn_8036EB8C(s32,void*,void*); void fn_8002576C(void*,f32);
-extern s32 lbl_8056FDA0,lbl_805709A0;
-extern const f32 lbl_8057100C[1],lbl_80571010[1],lbl_80571014[1],lbl_80571018[1];
+extern s32 lbl_8056FDA0;
+extern s32 lbl_805709A0;
+extern const f32 lbl_8057100C[1];
+extern const f32 lbl_80571010[1];
+extern const f32 lbl_80571014[1];
+extern const f32 lbl_80571018[1];
 f32 value0[2];
 f32 value1[2];
 f32 value2[2];
@@ -484,7 +483,8 @@ fn_80363074(ctx);
 
 void fn_8002576C(void *arg0, f32 farg0) {
     f32 fn_80381560(s32);
-    extern const f32 lbl_80571008, lbl_80571010[1];
+    extern const f32 lbl_80571008;
+    extern const f32 lbl_80571010[1];
     void *data;
     f32 scale;
     f32 t;
@@ -875,7 +875,8 @@ void fn_80026868(void *arg0, s32 arg1, s32 arg2) {
  M2C_UNK fn_8039EBFC();
  M2C_UNK fn_803A11D0();
  void fn_803A12B0(void *,void *,f32);
- extern const f32 lbl_80571008,lbl_80571010[1];
+ extern const f32 lbl_80571008;
+ extern const f32 lbl_80571010[1];
  f32 a[4],b[4];
  f32 t,first,ratio;
  s32 index,next;
@@ -912,12 +913,6 @@ void fn_800269C0(void *arg0, s32 arg1, Vec4_8003EB0C *arg2) {
  }
 }
 
-/* vtable setup for lbl_803E5A20 */
-
-/* vtable setup for lbl_803E5D18 */
-
-/* vtable setup for lbl_803E5F78 */
-
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
     f32 v;
@@ -927,11 +922,7 @@ static f32 fn_80059F90(f32 arg0) {
     return *(f32 *) &u;
 }
 
-/* vtable setup for lbl_803E6F38 */
-
 void fn_800643CC(void *arg0);
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 /* .data 0x803E5260-0x803E52A0 */
 void *lbl_803E5260[16] = {

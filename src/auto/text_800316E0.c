@@ -7,7 +7,6 @@ s32 fn_80381544(f32);
 
 extern s32 lbl_8056FDA0;
 
-#include "stdarg.h"
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
@@ -99,10 +98,6 @@ f32 fn_80022DB8(void *arg0, u32 arg1);
 M2C_UNK fn_80022E7C(void *arg0, f32 *arg1, s32 arg2, const f32 *arg3, f32 *arg4);
 
 void fn_800233D8(void);
-
-/* Constructor uses the offset loop form. */
-
-/* Restore the surrounding C compilation state. */
 
 M2C_UNK fn_800316E0(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *fn_80022978();
@@ -220,12 +215,6 @@ void fn_80031A7C(void *arg0) {
     }
 }
 
-/* vtable setup for lbl_803E5A20 */
-
-/* vtable setup for lbl_803E
-
-/* vtable setup for lbl_803E5F78 */
-
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
     f32 v;
@@ -235,19 +224,7 @@ static f32 fn_80059F90(f32 arg0) {
     return *(f32 *) &u;
 }
 
-/* vtable se
-
-struct CollisionNode80060E50 { u8 pad[0x6C]; virtual s32 test(void *,s32)=0; };
-
-typedef struct Quat_61D18 { f32 x, y, z, w; } Quat_61D18;
-
-void fn_800643CC(void *arg0);
-
-s32 fn_80369D44(void *);
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
-
-/* .data 0x803E5860-0x803E58E0 */
+/* .data 0x803E58A0-0x803E58E0 */
 
 void *lbl_803E58A0[16] = {
     0, 0, &fn_80031730, &fn_800317F0,

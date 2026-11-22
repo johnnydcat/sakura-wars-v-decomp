@@ -32,8 +32,6 @@ typedef struct { f32 sin_val, cos_val, sin_delta, cos_delta; } SinCosSample80293
 typedef struct { f32 atan_val, atan_delta; } ArcTanSample802932CC;
 extern SinCosSample802932CC lbl_803D2EC8[]; /* nw4r::math::detail::gSinCosTbl */
 extern ArcTanSample802932CC lbl_804157C8[]; /* sArcTanTbl */
- /* 0.5f */
- /* 3.0f */
 extern const f32 lbl_80574F80; /* 65536.0f */
 extern const f32 lbl_80574F84; /* 0.0f */
 extern const f32 lbl_80574F88;
@@ -41,13 +39,7 @@ extern const f32 lbl_80574F8C;
 extern const f32 lbl_80574F90;
 extern const f32 lbl_80574F94;
 extern const f32 lbl_80574F98;
- /* 0.0f */
- /* 1.0f */
- /* {65536.0f, 65536.0f} */
 
-#pragma fp_contract off
-
-/* nw4r::math::FrSqrt */
 
 /* nw4r::math::SinFIdx */
 #pragma cplusplus off
@@ -158,10 +150,6 @@ f32 fn_80293440(f32 x) {
         }
     }
 }
-
-/* nw4r::math::MTX34RotXYZFIdx (paired-single version: three table lookups, then the rotation matrix) */
-
-/* nw4r::math::MTX44Identity */
 
 const f32 lbl_80574F80 = 65536.0f;  /* 0x80574F80 */
 const f32 lbl_80574F84 = 0.0f;  /* 0x80574F84 */

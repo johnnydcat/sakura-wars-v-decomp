@@ -8,7 +8,6 @@ void fn_8039EA04(void*,void*,s32);
 
 extern s32 lbl_8056FDA0;
 
-#include "stdarg.h"
 
 typedef struct Vec4_8003EB0C { f32 x, y, z, w; } Vec4_8003EB0C;
 
@@ -98,10 +97,6 @@ void fn_80022D7C(void);
 void fn_80022D80(void);
 
 void fn_800233D8(void);
-
-/* Constructor uses the offset loop form. 
-
-/* vtable setup for lbl_803E5A20 */
 
 #undef U
 
@@ -200,9 +195,6 @@ case 2: v.x=cosine; v.y=sine; v.z=0.0f; v.w=1.0f; break;
 fn_8039E338((s32)arg1,(s32)arg1,(s32)&v);
 }
 }
-/* vtable setup for lbl_803E5D18 */
-
-/* vtable setup for lbl_803E5F78 */
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
@@ -212,10 +204,6 @@ static f32 fn_80059F90(f32 arg0) {
     u = __lwbrx(&v, 0);
     return *(f32 *) &u;
 }
-
-/* vtable setup for lbl_803E6F38 */
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 /* .data 0x803E5CD8-0x803E5D18 */
 void *lbl_803E5CD8[16] = {

@@ -1,4 +1,4 @@
-/* Functions from 0x8009802C to 0x80098794, found by decomp-toolkit. */
+/* Functions from 0x8009802C to 0x800988B0, found by decomp-toolkit. */
 #include "common.h"
 #include "cls/Obj803EB0B0.h"
 typedef struct { s32 a, b; void *f; } Pmf_98794;
@@ -301,7 +301,8 @@ s32 fn_8009878C(Obj803EB0B0 *arg0) {
 
 /* ---- text_80098794.c: the static initialiser (.ctors) at the end of this file, which fills its tables. */
 
-extern char lbl_803B88C0[], lbl_803B88CC[];
+extern char lbl_803B88C0[];
+extern char lbl_803B88CC[];
 void fn_803ABC60(); void fn_803ABC64();
 void fn_803ABC6C(); void fn_803ABC70(); void fn_803ABC74(); void fn_803ABC78();
 void fn_803ABC7C(); void fn_803ABC80(); void fn_803ABC88(); void fn_800074F8();

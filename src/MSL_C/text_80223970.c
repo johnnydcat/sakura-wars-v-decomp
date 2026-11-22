@@ -1,9 +1,7 @@
 /* Functions from 0x80223970 to 0x80223A30, a part of texttext_80221E24.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "stdarg.h"
 
-#pragma fp_contract off
 
 f64 fn_80223970(f64 x, f64 y, s32 iy) {
 

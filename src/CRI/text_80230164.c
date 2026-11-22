@@ -1,4 +1,4 @@
-/* Functions from 0x80230164 to 0x80232500, a part of text_80229948.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x80230104 to 0x80232460, a part of text_80229948.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
 /* ---- moved from CRI/text_8022FF4C.c ---- */
@@ -60,7 +60,6 @@ M2C_FIELD(*(void **)obj,void (**)(void *),0xC)(obj);
 }
 }
 
-#include "stdarg.h"
 
 extern s32 lbl_8040C3F8;
 
@@ -385,7 +384,6 @@ void fn_802308DC(void *arg0, s32 arg1) {
     }
 }
 
-#pragma use_lmw_stmw on
 
 void fn_802309E4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 fn_8022FCC0(M2C_FIELD(arg0, void **, 8), M2C_FIELD(arg0, s16 *, 0x3E) << 11, M2C_FIELD(arg0, s16 *, 0x3C) << 11);
@@ -1295,14 +1293,6 @@ void fn_802498CC(s32 arg0, s32 arg1);
 void fn_802498D0(void);
 
 s32 fn_802498D8(s32 arg0, s32 arg1);
-
-/* CRI Sofdec, MPk decoders (fn_802609C4 and fn_80264004 intra, fn_80267624 non-intra). The coefficient
-   VLCs are MPEG-2 table B.14; the switch takes the next 8 bits, so most cases deco
-
-/* the dequantised (forced odd) coefficient of a constant level factor f = 2 * 
-/* the same for the decoded run/level/sign in prm */
-
-/* intra block from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
 
 #pragma cplusplus on
 extern "C" {

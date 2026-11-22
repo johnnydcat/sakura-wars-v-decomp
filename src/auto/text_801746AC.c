@@ -1,6 +1,5 @@
 /* Functions from 0x801746AC to 0x80174E00, a part of text_80161938.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "stdarg.h"
 
 typedef struct QuatA040 { f32 x,y,z,w; } QuatA040;
 

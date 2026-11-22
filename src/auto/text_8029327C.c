@@ -1,4 +1,4 @@
-/* Functions from 0x8029327C to 0x802932C0, found by decomp-toolkit. */
+/* Functions from 0x80293280 to 0x802932C0, found by decomp-toolkit. */
 #include "common.h"
 
 void fn_80293280(void *arg0, void *arg1) {

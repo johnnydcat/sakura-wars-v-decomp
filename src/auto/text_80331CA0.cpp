@@ -7,7 +7,6 @@
  * Link names: functions keep their mangled names; the game's fn_ names of the constructors/destructors (called by
  * auto/text_80337B20.c) are aliases in config/SAKENS/ldscript.tpl, and objdiff maps the fn_ names through
  * symbol_mappings in configure.py. */
-#include "homebuttonLib/nw4hbm/ut/TagProcessorBase.h"
 #include "homebuttonLib/nw4hbm/ut/TextWriterBase.h"
 
 /* SAKENS: the game's symbols name the TextWriterBase<T> functions this file calls fn_XXXXXXXX (C code in

@@ -9,7 +9,6 @@ extern s32 lbl_8056FDA0;
 
 typedef struct Unk80044218 { u32 flags; u8 pad4[0x28]; void *data; s32 angles[4]; f32 current[4], start[4], end[4]; u32 index; void *key; f32 duration, elapsed; } Unk80044218;
 
-#include "stdarg.h"
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
@@ -109,14 +108,6 @@ f32 fn_80022DB8(void *arg0, u32 arg1);
 f32 fn_800232F0(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2);
 
 void fn_800233D8(void);
-
-/* Constructor uses the offset loop form. */
-
-/* Restore the surrounding C compilation stat
-
-/* vtable setup for lbl_803E5A20 */
-
-/* vtable setup for lbl_803E5D18 */
 
 void *fn_80043F84(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *fn_80022978();
@@ -301,7 +292,6 @@ void fn_80044504(void *arg0) {
     }
 }
 
-#pragma opt_common_subs off
 
 void fn_800445E4(void *arg0,s32 arg1,u32 arg2) {
 void fn_80044504(void *);
@@ -381,11 +371,7 @@ static f32 fn_80059F90(f32 arg0) {
     return *(f32 *) &u;
 }
 
-/* vtable setup for lbl_803E6F38 */
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
-
-/* .data 0x803E5F38-0x803E5FF8 */
+/* .data 0x803E5F38-0x803E5FB8 */
 void *lbl_803E5F38[16] = {
     0, 0, &fn_80044034, &fn_800440F4,
     &fn_80044218, &fn_80022C44, &fn_80044490, &fn_800444D0,

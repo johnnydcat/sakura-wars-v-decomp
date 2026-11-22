@@ -5,15 +5,11 @@
  * taking the object first; the vtable and run-time type information are written out in their .data order; calls to
  * other units' functions go through inline forwarders to their game names. */
 #define SAKENS_FN 1
-#include "homebuttonLib/nw4hbm/lyt/animation.h"
 
 #include "homebuttonLib/nw4hbm/lyt/common.h"
 #include "homebuttonLib/nw4hbm/lyt/layout.h"
-#include "homebuttonLib/nw4hbm/lyt/pane.h"
-#include "homebuttonLib/nw4hbm/lyt/material.h"
 
 #include <new>
-#include <string>
 
 /* SAKENS: the game's symbols name these functions of other units fn_XXXXXXXX: inline forwarders to those names */
 extern "C" {

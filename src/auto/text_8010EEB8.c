@@ -1,15 +1,10 @@
-/* Functions from 0x8010EEB8 to 0x8010F954, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x8010EDAC to 0x8010F954, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
 extern void *lbl_803FBCE8[];
 extern void *lbl_803FBD40[];
 extern void *lbl_803FBDA0[];
 extern void *lbl_803FBE00[];
-
-/* One row of the actor placement tables pooled in .rodata (0x1C bytes); the
-   tables of fn_8012233C and fn_80128778 are built of these. */
-
-/* The pooled .rodata blob fn_8011EEE8 points four actor tables into. */
 
 void fn_800F0240(void);
 s32 fn_800F02DC(void);
@@ -132,9 +127,6 @@ extern "C" s32 fn_801B4334(s32, s32);
 extern "C" s32 lbl_8056FFBC;
 extern "C" void *fn_8001787C(s32);
 
-/* The small notifier embedded at +0x14 of an actor: its vtable sits at the
-   start of the object and slot 1 takes the event id. */
-
 extern "C" M2C_UNK fn_801A47CC(s32);
 
 extern "C" M2C_UNK fn_801B28A4(s32);
@@ -147,11 +139,6 @@ extern "C" M2C_UNK fn_801B3A84(s32, s32);
 
 M2C_UNK fn_801A3E10(void *a);
 M2C_UNK fn_8039E338(void *a, void *b, void *c);
-
-/* The actor's placement tail: keep the previous rotation, zero the offset and
-   mark the transform dirty. */
-
-/* Slide the actor along +X and re-centre its Y/Z, then mark it dirty. */
 
 const s32 lbl_803BCA40[];
 
@@ -638,12 +625,6 @@ void fn_8010F8E4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 void * fn_8010F954(void *arg0);
-
-/* s32 fn_8019F2E8(s32, s32, s32); */
-
-/* M2C_UNK fn_801C19C8(void *, s32); */
-
-/* s32 fn_8019F2E8(s32,s32,s32); */
 
 /* data (moved from auto_data/rodata_803BC810.c) */
 const Entry_803BCC20 lbl_803BCC20[6] = { { 7004, { 195, 176, 163, 215, 195, 14, 76, 205, 67, 122, 179, 51, 0, 0, 0, 0 }, 92 }, { 7005, { 195, 225, 0, 0, 195, 47, 0, 0, 64, 64, 0, 0, 0, 0, 0, 0 }, 93 }, { 7006, { 194, 254, 143, 92, 195, 89, 40, 246, 67, 164, 192, 0, 0, 0, 0, 0 }, 94 }, { 7001, { 67, 177, 34, 143, 195, 14, 76, 205, 67, 122, 179, 51, 0, 0, 0, 0 }, 89 }, { 7002, { 67, 225, 0, 0, 195, 47, 0, 0, 190, 153, 153, 154, 0, 0, 0, 0 }, 90 }, { 7003, { 66, 239, 46, 20, 195, 89, 40, 246, 67, 166, 47, 92, 0, 0, 0, 0 }, 91 } };

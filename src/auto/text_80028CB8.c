@@ -15,7 +15,6 @@ extern s32 lbl_805709A0;
 
 extern s32 lbl_8056FDA0;
 
-#include "stdarg.h"
 
 typedef struct Unk80028F88 {
     u8 pad0[0x2C];
@@ -109,9 +108,6 @@ void fn_80022D7C(void);
 void fn_80022D80(void);
 
 void fn_800233D8(void);
-
-/* Constructor uses th
-/* Restore the surrounding C compilation state. */
 
 #pragma cplusplus on
 extern "C" M2C_UNK fn_80028CB8(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
@@ -292,15 +288,9 @@ void fn_80029128(s32 *arg0) {
     }
 }
 
-/* vtable setup for lbl_803E5A20 */
-
 #define U(o) M2C_FIELD(arg0,u32*,o)
 
 #undef U
-
-/* vtable setup for lbl_803E5D18 */
-
-/* vtable setup for lbl_803E5F78 */
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
@@ -311,11 +301,7 @@ static f32 fn_80059F90(f32 arg0) {
     return *(f32 *) &u;
 }
 
-/*F38 */
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
-
-/* .data 0x803E5320-0x803E5420 */
+/* .data 0x803E5320-0x803E53E0 */
 void *lbl_803E5320[16] = {
     0, 0, &fn_80028D08, &fn_80022C3C,
     &fn_80028DC8, &fn_80022C44, &fn_80022C48, &fn_80022C4C,
@@ -335,4 +321,3 @@ void *lbl_803E53A0[16] = {
     &fn_80022D80, &fn_80022AC4, &fn_800233D8, &fn_80021C54
 };
 
-/* .rodata 0x803B7AF8-0x803B7B18 */

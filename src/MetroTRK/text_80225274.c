@@ -3,7 +3,6 @@
 #include "common.h"
 typedef struct TRKCPUState { u8 pad0[0x238]; u32 DBAT3U; u8 pad1[1072 - 0x23C]; } TRKCPUState;
 
-#include "stdarg.h"
 
 M2C_UNK fn_80224D90(void *, M2C_UNK);
 
@@ -134,7 +133,6 @@ static inline void TRKCopyVector(u32 offset) {
 
 u32 lbl_8040C168[15] = { 0x100, 0x200, 0x300, 0x400, 0x500, 0x600, 0x700, 0x800, 0x900, 0xC00, 0xD00, 0xF00, 0x1300, 0x1400, 0x1700 };
 
-#pragma use_lmw_stmw on
 
 void fn_8022540C(void) {
     extern TRKCPUState gTRKCPUState;

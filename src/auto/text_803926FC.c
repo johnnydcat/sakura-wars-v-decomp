@@ -1,4 +1,4 @@
-/* Functions from 0x803926FC to 0x803942C4, a part of text_803866D0.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x803926FC to 0x8039593C, a part of text_803866D0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
 extern s32 lbl_8056E020[];
@@ -9,7 +9,7 @@ typedef struct { s32 v[3]; } TexSetupTriple;
 typedef struct { TexSetupTriple v[4]; } TexSetupTable;
 typedef struct { s32 stage, coord; u8 *mapping; TexSetupTriple settings; } TexSetupContext;
 
-/* .rodata 0x803DB500-0x803DB588 of fn_803942C4's file */
+/* .rodata 0x803DB500-0x803DB588 (defined below, with the functions from 0x803942C4) */
 extern const TexSetupTable lbl_803DB500;
 extern const TexSetupTriple lbl_803DB530;
 extern const TexSetupTriple lbl_803DB53C;
@@ -58,11 +58,13 @@ extern f32 lbl_8056FBC0;
 extern f32 lbl_80570B84;
 extern f32 lbl_80570B88;
 
-extern f32 lbl_8056FBB8, lbl_8056FBBC, lbl_8056FBC4, lbl_8056FBC8;
-extern f32 lbl_8056DEF0[16], lbl_8056DF30[16];
+extern f32 lbl_8056FBB8;
+extern f32 lbl_8056FBBC;
+extern f32 lbl_8056FBC4;
+extern f32 lbl_8056FBC8;
+extern f32 lbl_8056DEF0[16];
+extern f32 lbl_8056DF30[16];
 extern u8 lbl_80570B6C;
-
-/* .rodata 0x803DB588-0x803DB7D0 in ROM order (the lightDefault tables of fn_8039... follow) */
 
 extern const s32 lbl_803DB7A0[12];
 
@@ -73,13 +75,13 @@ typedef struct Color4b {
     u8 a;
 } Color4b;
 
-extern Color4b lbl_80570B04,lbl_80570B00;
+extern Color4b lbl_80570B04;
+extern Color4b lbl_80570B00;
 
 void fn_80388C98(void);
 
 s32 fn_80388CAC(s32 arg0);
 
-#pragma use_lmw_stmw on
 
 void fn_803926FC(s32 arg0) {
     extern s32 lbl_8056E020[];
@@ -170,7 +172,6 @@ void fn_80392870(s32 arg0) {
     lbl_80570B68 = arg0;
 }
 
-#pragma auto_inline off
 
 s32 fn_80392878(s32 arg0) {
     extern s32 lbl_80570B68;
@@ -1125,7 +1126,7 @@ u8 lbl_803DF4E0[];
 
 /* ---- 0x803942C4-0x8039593C (was text_803942C4.c): the same file. Its .sdata (lbl_8056FBAC) starts at 4 mod 8 right
    after this file's lbl_8056FBA8, and its .sbss (lbl_80570B84) runs on from this file's at 4 mod 8. */
-/* Functions from 0x803942C0.c cut where an original source file begins (its data is first in its sDB500-0x803DB588 of fn_803942C4's file */
+/* .rodata 0x803DB500-0x803DB588 */
 const TexSetupTable lbl_803DB500 = {{{{0, 0, 1}}, {{2, 2, 3}}, {{4, 4, 5}}, {{6, 6, 7}}}};
 const TexSetupTriple lbl_803DB530 = {{10, 19, 60}};
 const TexSetupTriple lbl_803DB53C = {{1, 1, 45}};
@@ -1133,10 +1134,13 @@ const TexSetupTriple lbl_803DB548 = {{0, 0, 48}};
 __declspec(section ".rodata") const s32 lbl_803DB554 = 0;
 const TexSetupTable lbl_803DB558 = {{{{1, 4, 30}}, {{1, 5, 33}}, {{1, 6, 60}}, {{1, 7, 60}}}};
 
-#include "stdarg.h"
 
 extern const f32 lbl_805759B0;
-extern const f32 lbl_805759B4, lbl_805759B8, lbl_805759BC, lbl_805759C0, lbl_805759C4;
+extern const f32 lbl_805759B4;
+extern const f32 lbl_805759B8;
+extern const f32 lbl_805759BC;
+extern const f32 lbl_805759C0;
+extern const f32 lbl_805759C4;
 extern const f32 lbl_805759C8;
 extern const f32 lbl_805759CC;
 extern const f32 lbl_805759D0[2];
