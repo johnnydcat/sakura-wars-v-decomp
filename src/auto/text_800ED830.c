@@ -5833,21 +5833,21 @@ extern M2C_UNK lbl_803BC040[18];
 extern const u32 lbl_803BBFBC[];
 extern u8 *lbl_803F77F0[];
 M2C_UNK fn_8037EEDC(s32,u8,s32);
-s32 i; u8 k; u8 n; s32 r; s32 j; s32 c; u32 carryCount; u32 limit; s32 m; u8 q;
+s32 nib; s32 i; u8 k; u8 n; s32 r; s32 j; s32 c; u32 carryCount; u32 limit; s32 m; u8 q;
 if(count==0) return;
 n=lbl_803BC040[count]; fn_8037EEDC((s32)dst,0,n); k=0;
 for(i=count-1;i>=0;i--){
 struct { u8 value; } byte; u8 *p; byte.value=src[i];
-count=byte.value&15; p=lbl_803F77F0[k];
-for(r=0;r<count;r++) {
+p=lbl_803F77F0[k];
+for(r=0;r<(byte.value&15);r++) {
 for(j=n-lbl_803BBFBC[k],m=0;j<n;j++,m++) dst[j]+=p[m];
 }
 limit=n-lbl_803BBFBC[k+1]; for(c=n-1;limit<c;c--){
 q=dst[c]/10; dst[c-1]+=q; dst[c]%=10;
 }
 k++;
-count=byte.value>>4; p=lbl_803F77F0[k];
-for(r=0;r<count;r++) {
+nib=byte.value>>4; p=lbl_803F77F0[k];
+for(r=0;r<nib;r++) {
 for(j=n-lbl_803BBFBC[k],m=0;j<n;j++,m++) dst[j]+=p[m];
 }
 limit=n-lbl_803BBFBC[k+1]; for(c=n-1;limit<c;c--){
