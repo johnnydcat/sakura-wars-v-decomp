@@ -2433,13 +2433,13 @@ M2C_UNK fn_80398F60(TextureInfo8F60 *tex,u32 format,s32 dataArg,s32 widthArg,u32
 M2C_UNK fn_80398F60(TextureInfo8F60 *tex,u32 format,s32 dataArg,s32 widthArg,u32 height,s32 mip);
 #pragma cplusplus reset
 M2C_UNK fn_80398F60(TextureInfo8F60 *tex,u32 format,s32 dataArg,s32 widthArg,u32 height,s32 mip){
-struct {s32 value;} n9;u32 tiles9,y9,x9;
-u8 *data=(u8*)dataArg;u8 *src;u32 width=widthArg;
+s32 n;u32 x;u32 y;u32 row,group,col,tile;u32 pos;
+u8 *src;u32 width=widthArg;u8 *data=(u8*)dataArg;
 void DCFlushRange(void*,u32);void fn_8039EBFC();
 
 u16 plane1[16],plane2[16];
-u32 tiles4,pixels,y4,x4,row4,group4,bytes;s32 n4;u32 i;s32 offset;
-pixels=width*height;bytes=(tex->bits*pixels)>>3;
+u32 bytes;u32 i;s32 offset;
+bytes=(tex->bits*(width*height))>>3;
 tex->width=width;tex->height=height;tex->unk58=0;
 tex->logw=0;for(i=width-1;i;i>>=1)tex->logw++;
 tex->logh=0;for(i=height-1;i;i>>=1)tex->logh++;
@@ -2449,40 +2449,40 @@ src=(u8*)fn_80388C88();
 if(tex->format==9){
 if(!(tex->flags&0x80)||height<64||width<128)fn_80398738((s32)src,data,width,height,(void(*)(s32,s32,s32))fn_80398650);
 else fn_803987C8((s32)src,data,width,height,fn_80398650);
-{tiles9=(width+7)>>3;n9.value=0;
-for(y9=0;y9<height;y9++){x9=0;if(width){u32 row=y9&3,group=y9>>2;for(;x9<width;x9++,n9.value++){u32 col=x9&7,tile=x9>>3;u32 pos=tile+group*tiles9;pos<<=5;pos+=col+row*8;data[pos]=src[n9.value];}}}}
+{n=0;
+for(y=0;y<height;y++){x=0;if(width){row=y&3;group=y>>2;for(;x<width;n++,x++){col=x&7;tile=x>>3;pos=((tile+group*((width+7)>>3))<<5)+(col+row*8);data[pos]=src[n];}}}}
 }else if(tex->format==8){
 if(!(tex->flags&0x80)||height<128||width<128)fn_803988D0((s32)src,data,width,height,(void(*)(s32,s32,s32))fn_80398650);
 else fn_80398960((s32)src,data,width,height,(void(*)(s32,s32,s32))fn_80398650);
-{u32 tiles=(width+7)>>3; s32 n=0;u32 y,x;
-for(y=0;y<height;y++){x=0;if(width)for(;x<width;x++){u8 value=src[n++];u32 pos=((x>>1)&3)+(y&7)*4;pos+=((x>>3)+(y>>3)*tiles)<<5;if(!(x&1)){u32 high=(u32)value<<4;high=(high&~15)|(data[pos]&15);data[pos]=high;}else{u32 low=data[pos]&240;low|=value;data[pos]=low;}}}}
+{n=0;
+for(y=0;y<height;y++){x=0;if(width)for(;x<width;x++){u8 value=src[n++];pos=(((x>>3)+(y>>3)*((width+7)>>3))<<5)+(((x>>1)&3)+(y&7)*4);if(!(x&1)){u32 old=data[pos]&15;data[pos]=old|(value<<4);}else{u32 old=data[pos]&240;data[pos]=old|value;}}}}
 }else if(tex->format==4){
 if(!(tex->flags&0x80)||height<64||width<64)fn_80398B74((s32)src,(s32)data,width,height,(void(*)(s32,s32,s32,s32))fn_80398658);
 else fn_80398C00((s32)src,(s32)data,width,height,(M2C_UNK(*)(s32,s32,s32,s32))fn_80398658);
-{tiles4=(width+3)>>2; n4=0;
-for(y4=0;y4<height;y4++){x4=0;if(width){row4=y4&3;group4=y4>>2;for(;x4<width;x4++,n4++){u32 col=x4&3,tile=x4>>2;u32 pos=col;pos+=row4*4;pos+=(tile+group4*tiles4)<<5;((u16*)data)[pos]=((u16*)src)[n4];}}}}
+{n=0;
+for(y=0;y<height;y++){x=0;if(width){row=y&3;group=y>>2;for(;x<width;n++,x++){col=x&3;tile=x>>2;pos=((tile+group*((width+3)>>2))<<5)+(col+row*4);((u16*)data)[pos]=((u16*)src)[n];}}}}
 }else if(tex->format==6 && (tex->flags&0x80)){
 u8 *block;
 fn_80398B74((s32)src,(s32)data,width,height,(void(*)(s32,s32,s32,s32))fn_803986D4);
 block=data;
-{u32 tiles=(width+3)>>2; s32 n=0;u32 y,x;
-for(y=0;y<height;y++){x=0;if(width)for(;x<width;x++){u32 pos=(((x>>2)+(y>>2)*tiles)<<4)+((x&3)+(y&3)*4);if(pos>pixels)pos=n;((u32*)data)[pos]=*(u32*)src;src+=4;n++;}}
+{n=0;
+for(y=0;y<height;y++){x=0;if(width)for(;x<width;x++){pos=(((x>>2)+(y>>2)*((width+3)>>2))<<4)+((x&3)+(y&3)*4);if(pos>(width*height))pos=n;((u32*)data)[pos]=*(u32*)src;src+=4;n++;}}
 if(height>8||width>8)for(y=0;y<height;y++)for(x=0;x<width;x+=16){u16 *p=(u16*)block;for(i=0;i<16;i++){plane1[i]=*p++;plane2[i]=*p++;}fn_8039EBFC(block,plane1,32);fn_8039EBFC(block+32,plane2,32);block+=64;}
 }}
-DCFlushRange(data,(tex->bits*pixels)>>3);
+DCFlushRange(data,(tex->bits*(width*height))>>3);
 }
-{u16 minw=lbl_803DB640[format*8],minh=lbl_803DB640[format*8+1];offset=0;
+{u32 minw=lbl_803DB640[format*8],minh=lbl_803DB640[format*8+1];offset=0;
 for(i=0;i<tex->mips;i++){
-u32 w;u32 h;u8 bits;
+u32 w;u8 bits;u32 h;
 tex->levels[i]=data;tex->offsets[i]=offset;
 {u8 size=width>>6;tex->sizes[i]=size;if(!size)tex->sizes[i]=1;}
-bits=tex->bits;data+=((((u32)(bits*width)*height)>>3)+15)&~15;
+bits=tex->bits;{u32 sz=(u32)(bits*width);data+=(((sz*height)>>3)+15)&~15;}
 if(width==height){w=width;h=height;}else if(width<height){w=width;if(width<minw)w=minw;h=height;}else{w=width;if(width<minw)w=minw;h=height;if(height<minh)h=minh;}
-offset+=(u16)(((((u32)(bits*w)*h)>>3)+255)>>8);
+{u32 sz=(u32)(bits*w);offset+=(u16)((((sz*h)>>3)+255)>>8);}
 if(width>1)width>>=1;if(height>1)height>>=1;
 }}
 for(;i<7;i++){tex->levels[i]=0;tex->offsets[i]=0;tex->sizes[i]=0;}
-tex->total=offset;tex->flags=(tex->flags|0x8000)|(format&15);return bytes;
+{u32 flags=tex->flags;tex->total=offset;tex->flags=(flags|0x8000)|(format&15);}return bytes;
 }
 #pragma pop
 #pragma auto_inline reset

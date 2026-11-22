@@ -4015,6 +4015,11 @@ auto/text_80399ADC.c:
 
 auto/text_80399D0C.c:
 	.text       start:0x80399D0C end:0x8039AA1C
+	.rodata     start:0x803DB790 end:0x803DB7A0
+	.bss        start:0x8056DF70 end:0x8056E008
+	.sdata      start:0x8056FBD0 end:0x8056FBE8
+	.sbss       start:0x80570B98 end:0x80570BB0
+	.sdata2     start:0x80575A30 end:0x80575A48
 
 auto/text_8039AA1C.c:
 	.text       start:0x8039AA1C end:0x8039ADDC
