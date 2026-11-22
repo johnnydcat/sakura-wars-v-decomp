@@ -1,6 +1,7 @@
 /* Functions from 0x800FAAD8 to 0x800FAF68, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj80406E20.h"
+#include "cls/Obj80406F80.h"
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803F9450: vtable lbl_803F9450 (auto/text_800FAAD8.c) */
 #define Obj803F9450_MEMBERS
@@ -179,8 +180,8 @@ void *fn_800FABF4(Obj803F94A4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
         obj = fn_8001787C(0x74);
         if (obj != NULL) {
             fn_80192BB8(obj, arg0, arg1, arg2, arg3);
-            M2C_FIELD(obj, u8 **, 0x10) = ((u8 *)lbl_803F9450);
-            M2C_FIELD(obj, u8 **, 0x34) = ((u8 *)lbl_803F9450) + 0x38;
+            ((Obj80405854 *)obj)->f10 = ((u8 *)lbl_803F9450);
+            ((Obj80405854 *)obj)->f34 = ((u8 *)lbl_803F9450) + 0x38;
             M2C_FIELD(obj, s32 *, 0x48) |= 8;
         }
         return obj;

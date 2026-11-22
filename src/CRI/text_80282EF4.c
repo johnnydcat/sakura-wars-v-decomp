@@ -219,7 +219,7 @@ s32 fn_80282EF4(S8024D19C *arg0, s32 *arg1) {
     s32 sp8;
 
     *arg1 = 0;
-    if (memcmp((u8 *) M2C_FIELD(arg0, void **, 4) + 0x20, (void *) lbl_803D21C8, 0x18) != 0) {
+    if (memcmp((u8 *) arg0->f4 + 0x20, (void *) lbl_803D21C8, 0x18) != 0) {
         arg0->f0 = -1;
         return 0;
     }
@@ -232,7 +232,7 @@ s32 fn_80282EF4(S8024D19C *arg0, s32 *arg1) {
     return 1;
 }
 
-s32 fn_80282FA8(void *arg0, u32 arg1, s32 *arg2) {
+s32 fn_80282FA8(S8024D19C *arg0, u32 arg1, s32 *arg2) {
     u32 fn_80282404(void *, s32);
     void *found;
     u8 *entry;
@@ -242,7 +242,7 @@ s32 fn_80282FA8(void *arg0, u32 arg1, s32 *arg2) {
     *arg2 = 0;
     found = NULL;
     i = 0;
-    entry = (u8 *) M2C_FIELD(arg0, void **, 4) + 0x180;
+    entry = (u8 *) arg0->f4 + 0x180;
     do {
         id = fn_80282404(entry + 0x18, fn_80282748(0x18, 0x19));
         if (id == arg1) {
@@ -588,7 +588,7 @@ extern "C" s32 fn_80283C64(S8024D19C *arg0,s32 arg1,s32 *arg2) {
     if(!allowed) found=0;
     else {
         found=0;
-        entry=M2C_FIELD(arg0,s32 *,4)+0x180;
+        entry=((s32)arg0->f4)+0x180;
         for(i=0;i<26;i++,entry+=0x40) {
             id=fn_80282404((void *)(entry+0x18),fn_80282748(0x18,0x19));
             if(id==(u32)arg1) {

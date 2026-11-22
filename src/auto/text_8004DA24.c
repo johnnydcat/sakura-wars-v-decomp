@@ -135,10 +135,10 @@ M2C_UNK fn_8004DA24(Obj803E6678 *arg0) {
  fn_80022978(arg0);
  arg0->f4=lbl_803E6678;
  fn_80022E60(arg0);
- p=M2C_FIELD(arg0,u32***,0x2C);
+ p=(u32 **)arg0->f2C;
  x=*p[0];
  if(ABDA_SWAP32(x)<1U) { arg0->f0|=0x40000000; return (M2C_UNK)arg0; }
- M2C_FIELD(arg0,s32*,0x30)=0;
+ arg0->f30=0;
  arg0->f34=0.0f;
  return (M2C_UNK)arg0;
 }
@@ -193,7 +193,7 @@ void fn_8004DB74(Obj803E6678 *arg0) {
 void fn_8004DC2C(Obj803E6678 *arg0,f32 farg0) {
 void fn_8004DE4C(Obj803E6678 *); 
 s32 flags; u32 raw;
-flags=M2C_FIELD(arg0,s32 *,0);
+flags=(s32)arg0->f0;
 if(!(flags&0x40000000)) {
 if(flags&1) {
 raw=M2C_FIELD(arg0->f2C,u32 *,0xC);

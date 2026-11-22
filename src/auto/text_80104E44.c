@@ -4,16 +4,11 @@
 #include "cls/Obj80406E20.h"
 #include "cls/Obj80406F80.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S_GetActorAnimationA9B8_80104E44: first parameter of GetActorAnimationA9B8 */
+/* S_GetActorAnimationA9B8_80104E44: first parameter of GetActorAnimationA9B8, GetActorEffectId17888 (merged) */
 #define S_GetActorAnimationA9B8_80104E44_MEMBERS \
     u8 p0[0x21C]; \
     void *f21C;
 typedef struct S_GetActorAnimationA9B8_80104E44 { S_GetActorAnimationA9B8_80104E44_MEMBERS } S_GetActorAnimationA9B8_80104E44;
-/* S_GetActorEffectId17888_80104E44: first parameter of GetActorEffectId17888 */
-#define S_GetActorEffectId17888_80104E44_MEMBERS \
-    u8 p0[0x21C]; \
-    void *f21C;
-typedef struct S_GetActorEffectId17888_80104E44 { S_GetActorEffectId17888_80104E44_MEMBERS } S_GetActorEffectId17888_80104E44;
 /* S_SelectionIsInactive_80104E44: first parameter of SelectionIsInactive */
 #define S_SelectionIsInactive_80104E44_MEMBERS \
     u8 p0[0x94]; \
@@ -239,7 +234,7 @@ return 0;
 }
 #pragma cplusplus reset
 
-static inline s32 GetActorEffectId17888(S_GetActorEffectId17888_80104E44 *owner, s32 id, u32 n) {
+static inline s32 GetActorEffectId17888(S_GetActorAnimationA9B8_80104E44 *owner, s32 id, u32 n) {
     u32 index;
     void *data;
     void *entry;
@@ -566,11 +561,11 @@ void *fn_80105818(Obj803FABA8 *arg0) {
     fn_80192BB8(arg0);
     p = ((u8 *)lbl_803FABA8);
     v = lbl_80572634;
-    M2C_FIELD(arg0, u8 **, 0x10) = p;
-    M2C_FIELD(arg0, u8 **, 0x34) = p + 0x38;
+    arg0->f10 = (void *)p;
+    arg0->f34 = (void *)(p + 0x38);
     arg0->f74 = 0;
     arg0->f78 = v;
-    fn_801C19C8(M2C_FIELD(arg0, s32 *, 0x4C), 0x14, p + 0x38);
+    fn_801C19C8((s32)arg0->f4C, 0x14, p + 0x38);
     return arg0;
 }
 
@@ -591,10 +586,10 @@ void *p; s32 result; f32 dt;
 fn_803ABC68();
 p=arg0->f4C;
 M2C_FIELD(p,u32 *,0xB0)|=0x8000000;
-result=fn_801B4334(M2C_FIELD(arg0,s32 *,0x4C),4);
+result=fn_801B4334((s32)arg0->f4C,4);
 if (arg0->f74==0 && result) {
-if(fn_8019F2E8(lbl_8056FFBC+0x64,0x7D1,0)) fn_801B4074(M2C_FIELD(arg0,s32 *,0x4C),4,0xC8,1);
-if(fn_8019F2E8(lbl_8056FFBC+0x64,0x7D2,0)) fn_801B4074(M2C_FIELD(arg0,s32 *,0x4C),4,0x64,1);
+if(fn_8019F2E8(lbl_8056FFBC+0x64,0x7D1,0)) fn_801B4074((s32)arg0->f4C,4,0xC8,1);
+if(fn_8019F2E8(lbl_8056FFBC+0x64,0x7D2,0)) fn_801B4074((s32)arg0->f4C,4,0x64,1);
 arg0->f74=1;
 }
 if ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void **,0x5C),u32 *,0x18)&0xED00000)==0xED00000) dt=lbl_80572634;
@@ -612,7 +607,7 @@ void *p;
 fn_801474CC(arg0,(s32)arg1,10,arg2);
 arg0->f10=((u8 *)lbl_803FACE4);
 arg0->f14=((u8 *)lbl_803FACE4)+12;
-M2C_FIELD(arg0,u32 *,0)=0x434B4B42;
+arg0->f0=0x434B4B42;
 arg0->f34=0;
 scale=lbl_80572660;
 offset=lbl_8057265C;
@@ -643,7 +638,7 @@ void *fn_80105A74(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
         ((Obj803FACE4 *)arg0)->f10 = ((u8 *)lbl_803FACE4);
         ((Obj803FACE4 *)arg0)->f14 = ((u8 *)lbl_803FACE4) + 0xC;
-        fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x2C), 0x2710);
+        fn_801B3A84((s32)((Obj803FACE4 *)arg0)->f2C, 0x2710);
         temp_r3 = fn_800A6B60();
         M2C_FIELD(temp_r3, u32 *, 0x18) &= 0xF10F7FFF;
         fn_8000ECA8(((u8 *)((u8 *)lbl_803BC988)) + 0x26);

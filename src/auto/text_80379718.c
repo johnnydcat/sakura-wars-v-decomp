@@ -40,26 +40,16 @@ typedef struct S80379844 { S80379844_MEMBERS } S80379844;
     u8 p40[0x4]; \
     u32 f44;
 typedef struct S80379958 { S80379958_MEMBERS } S80379958;
-/* S80379B44: first parameter of fn_80379B44 */
+/* S80379B44: first parameter of fn_80379B44, fn_80379B54 (merged) */
 #define S80379B44_MEMBERS \
     u8 p0[0x18]; \
     s32 f18;
 typedef struct S80379B44 { S80379B44_MEMBERS } S80379B44;
-/* S80379B4C: first parameter of fn_80379B4C */
+/* S80379B4C: first parameter of fn_80379B4C, fn_80379B5C (merged) */
 #define S80379B4C_MEMBERS \
     u8 p0[0x20]; \
     s32 f20;
 typedef struct S80379B4C { S80379B4C_MEMBERS } S80379B4C;
-/* S80379B54: first parameter of fn_80379B54 */
-#define S80379B54_MEMBERS \
-    u8 p0[0x18]; \
-    s32 f18;
-typedef struct S80379B54 { S80379B54_MEMBERS } S80379B54;
-/* S80379B5C: first parameter of fn_80379B5C */
-#define S80379B5C_MEMBERS \
-    u8 p0[0x20]; \
-    s32 f20;
-typedef struct S80379B5C { S80379B5C_MEMBERS } S80379B5C;
 /* S80379B64: first parameter of fn_80379B64 */
 #define S80379B64_MEMBERS \
     u8 p0[0x24]; \
@@ -189,7 +179,7 @@ void *fn_803797E4(Obj803DF4E0 *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         if (arg0 != NULL) {
-            M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DF4E0;
+            arg0->f10 = (void *)lbl_803DF4E0;
             arg0->f0 = 0x44414544;
         }
         if (arg1 > 0) {
@@ -318,8 +308,8 @@ void fn_80379AF8(void *arg0) {
     ((Obj80439408 *)arg0)->f10 = ((u8 *)lbl_80439408);
     ((Obj80439408 *)arg0)->f14 = 0;
     ((Obj80439408 *)arg0)->f18 = 0;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x20) = 0;
+    ((Obj80439408 *)arg0)->f1C = 0;
+    ((Obj80439408 *)arg0)->f20 = 0;
     ((Obj80439408 *)arg0)->f24 = 0x800;
     ((Obj80439408 *)arg0)->f2C = 0;
     ((Obj80439408 *)arg0)->f28 = 0;
@@ -337,12 +327,12 @@ void fn_80379B4C(void *arg0, s32 arg1) {
 
 s32 fn_80379B54(void *arg0);
 s32 fn_80379B54(void *arg0) {
-    return ((S80379B54 *)arg0)->f18;
+    return ((S80379B44 *)arg0)->f18;
 }
 
 s32 fn_80379B5C(void *arg0);
 s32 fn_80379B5C(void *arg0) {
-    return ((S80379B5C *)arg0)->f20;
+    return ((S80379B4C *)arg0)->f20;
 }
 
 s32 fn_80379B64(void *arg0);
@@ -480,21 +470,21 @@ s32 fn_80379FB4(Obj80439408 *arg0, u8 *arg1, u32 arg2) {
             if (flag == 0) {
                 break;
             }
-            n = M2C_FIELD(arg0, u32 *, 0x18) - head;
+            n = ((u32)arg0->f18) - head;
         } else if (tail > head) {
             n = tail - head;
         } else {
-            n = M2C_FIELD(arg0, u32 *, 0x18) - head;
+            n = ((u32)arg0->f18) - head;
         }
         flag = 0;
         if (n >= arg2) {
             n = arg2;
         }
-        fn_8037EDD0(M2C_FIELD(arg0, u8 **, 0x14) + head, arg1 + total, n);
+        fn_8037EDD0(((u8 *)arg0->f14) + head, arg1 + total, n);
         total += n;
         arg2 -= n;
         arg0->f1C += n;
-        if (arg0->f1C == M2C_FIELD(arg0, u32 *, 0x18)) {
+        if (arg0->f1C == ((u32)arg0->f18)) {
             arg0->f1C = 0;
         }
     }

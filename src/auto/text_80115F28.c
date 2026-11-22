@@ -215,7 +215,7 @@ void fn_801163AC(Obj803FCA68 *arg0, s32 arg1) {
     fn_801BC2B8();
     if (arg1 == 8 && M2C_FIELD(lbl_8056FFBC, void **, 0x68) == arg0) {
         arg0->f84 = 0x18;
-        if (*M2C_FIELD(arg0, s32 **, 0x398) != 0) {
+        if (*((s32 *)arg0->f398) != 0) {
             fn_801C6614(arg0);
         }
     }
@@ -287,7 +287,7 @@ M2C_UNK fn_8011641C(Obj803FCA68 *arg0) {
     fn_801CAC58(arg0);
 }
 
-void fn_801166BC(void *arg0);
+void fn_801166BC(Obj803FF070 *arg0);
 void fn_8011670C(Obj803FCA08 *arg0, s32 arg1);
 void fn_80116A04(void);
 void fn_80116A08(Obj803FC9B0 *arg0);
@@ -377,13 +377,13 @@ void *fn_80116658(void *arg0) {
     return arg0;
 }
 
-void fn_801166BC(void *arg0) {
+void fn_801166BC(Obj803FF070 *arg0) {
     M2C_UNK fn_801B3A84(s32, M2C_UNK);
 
     fn_8018CC3C(arg0);
-    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x2710);
-    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x271A);
-    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x2724);
+    fn_801B3A84((s32)arg0->f4C, 0x2710);
+    fn_801B3A84((s32)arg0->f4C, 0x271A);
+    fn_801B3A84((s32)arg0->f4C, 0x2724);
 }
 
 void fn_8011670C(Obj803FCA08 *arg0, s32 arg1) {
@@ -415,8 +415,8 @@ void fn_8011670C(Obj803FCA08 *arg0, s32 arg1) {
     if (arg1 != 0x2C) {
         return;
     }
-    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x2B5C);
-    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x16);
+    fn_801B3A84((s32)arg0->f4C, 0x2B5C);
+    fn_801B3A84((s32)arg0->f4C, 0x16);
     obj = arg0->f4C;
     if (M2C_FIELD(obj, void **, 0x21C) == NULL) {
         value = 0;
@@ -512,8 +512,8 @@ void *fn_801169AC(Obj803FC9B0 *arg0) {
     fn_80192BB8(arg0);
     p = ((u8 *)lbl_803FC9B0);
     v = lbl_80572850;
-    M2C_FIELD(arg0, u8 **, 0x10) = p;
-    M2C_FIELD(arg0, u8 **, 0x34) = p + 0x38;
+    arg0->f10 = (void *)p;
+    arg0->f34 = (void *)(p + 0x38);
     arg0->f74 = v;
     arg0->f78 = 0;
     arg0->f7C = 0;
@@ -539,7 +539,7 @@ void fn_80116A08(Obj803FC9B0 *arg0) {
     f32 cur;
 
     fn_803ABC68(arg0);
-    p = (void *) fn_801B4334(M2C_FIELD(arg0, s32 *, 0x4C), 4);
+    p = (void *) fn_801B4334((s32)arg0->f4C, 4);
     if (arg0->f78 == 0 && p != NULL
         && M2C_FIELD(arg0->f4C, void **, 0x184) != NULL) {
         fn_8039E270((u8 *) p + 0x114, M2C_FIELD(arg0->f4C, void **, 0x184));

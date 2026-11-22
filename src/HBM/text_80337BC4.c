@@ -2,7 +2,7 @@
 #include "common.h"
 #include "cls/S803387F0.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S80337BD0: first parameter of fn_80337BD0 */
+/* S80337BD0: first parameter of fn_80337BD0, fn_80338820, fn_80338860, fn_803388A0, fn_80338920 (merged) */
 #define S80337BD0_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
@@ -55,26 +55,6 @@ typedef struct S80337BD0 { S80337BD0_MEMBERS } S80337BD0;
     u8 p96[0x6A]; \
     u16 f100;
 typedef struct S80337EA0 { S80337EA0_MEMBERS } S80337EA0;
-/* S80338820: first parameter of fn_80338820 */
-#define S80338820_MEMBERS \
-    u8 p0[0x18]; \
-    s32 f18;
-typedef struct S80338820 { S80338820_MEMBERS } S80338820;
-/* S80338860: first parameter of fn_80338860 */
-#define S80338860_MEMBERS \
-    u8 p0[0x18]; \
-    s32 f18;
-typedef struct S80338860 { S80338860_MEMBERS } S80338860;
-/* S803388A0: first parameter of fn_803388A0 */
-#define S803388A0_MEMBERS \
-    u8 p0[0x18]; \
-    s32 f18;
-typedef struct S803388A0 { S803388A0_MEMBERS } S803388A0;
-/* S80338920: first parameter of fn_80338920 */
-#define S80338920_MEMBERS \
-    u8 p0[0x18]; \
-    s32 f18;
-typedef struct S80338920 { S80338920_MEMBERS } S80338920;
 /* S80339740: first parameter of fn_80339740 */
 #define S80339740_MEMBERS \
     void *f0; \
@@ -94,9 +74,15 @@ typedef struct S80338920 { S80338920_MEMBERS } S80338920;
     u32 f400; \
     u32 f404;
 typedef struct S80339740 { S80339740_MEMBERS } S80339740;
-/* S803398D0: first parameter of fn_803398D0 */
+/* S803398D0: first parameter of fn_803398D0, fn_80339AC0, fn_80339CF0 (merged) */
 #define S803398D0_MEMBERS \
-    u8 p0[0x404]; \
+    u8 p0[0x8]; \
+    u32 f8; \
+    void *fC; \
+    void *f10; \
+    void *f14; \
+    void *f18; \
+    u8 p1C[0x3E8]; \
     s32 f404;
 typedef struct S803398D0 { S803398D0_MEMBERS } S803398D0;
 /* S80339980: first parameter of fn_80339980 */
@@ -110,17 +96,6 @@ typedef struct S80339980 { S80339980_MEMBERS } S80339980;
     u8 p0[0x68]; \
     s32 f68;
 typedef struct S803399D0 { S803399D0_MEMBERS } S803399D0;
-/* S80339AC0: first parameter of fn_80339AC0, fn_80339CF0 */
-#define S80339AC0_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8; \
-    void *fC; \
-    void *f10; \
-    void *f14; \
-    void *f18; \
-    u8 p1C[0x3E8]; \
-    s32 f404;
-typedef struct S80339AC0 { S80339AC0_MEMBERS } S80339AC0;
 /* S80339E80: first parameter of fn_80339E80 */
 #define S80339E80_MEMBERS \
     u8 p0[0xD]; \
@@ -303,24 +278,24 @@ lbl_804E749C[0]=(s32)lbl_804E74A0;
 for(i=0,off=0;i<16;i++,off+=0x64) {
 M2C_FIELD((u8*)lbl_804E749C[0]+off,s32*,0)=0;
 p=(u8*)lbl_804E749C[0]+off;
-M2C_FIELD(p,s32*,4)=0x50000000;
-M2C_FIELD(p,s32*,8)=0;
-M2C_FIELD(p,s32*,12)=-960;
-M2C_FIELD(p,s32*,20)=0;
-M2C_FIELD(p,s32*,16)=64;
-M2C_FIELD(p,s16*,96)=0;
-M2C_FIELD(p,s16*,92)=0;
-M2C_FIELD(p,s16*,88)=0;
-M2C_FIELD(p,s16*,84)=0;
-M2C_FIELD(p,s16*,80)=0;
-M2C_FIELD(p,s16*,76)=0;
-M2C_FIELD(p,s16*,72)=0;
-M2C_FIELD(p,s16*,68)=0;
-M2C_FIELD(p,s16*,64)=0;
-M2C_FIELD(p,s16*,60)=0;
-M2C_FIELD(p,s16*,56)=0;
-M2C_FIELD(p,s16*,52)=0;
-M2C_FIELD(p,s16*,48)=0;
+((S80337BD0 *)p)->f4=0x50000000;
+((S80337BD0 *)p)->f8=0;
+((S80337BD0 *)p)->fC=-960;
+((S80337BD0 *)p)->f14=0;
+((S80337BD0 *)p)->f10=64;
+((S80337BD0 *)p)->f60=0;
+((S80337BD0 *)p)->f5C=0;
+((S80337BD0 *)p)->f58=0;
+((S80337BD0 *)p)->f54=0;
+((S80337BD0 *)p)->f50=0;
+((S80337BD0 *)p)->f4C=0;
+((S80337BD0 *)p)->f48=0;
+((S80337BD0 *)p)->f44=0;
+((S80337BD0 *)p)->f40=0;
+((S80337BD0 *)p)->f3C=0;
+((S80337BD0 *)p)->f38=0;
+((S80337BD0 *)p)->f34=0;
+((S80337BD0 *)p)->f30=0;
 fn_80337BD0(p);
 }
 lbl_804E7498[0]=1;
@@ -452,7 +427,7 @@ void fn_803387F0(S803387F0 *arg0) {
 
 #pragma push
 #pragma auto_inline off
-void fn_80338820(S80338820 *arg0, s32 arg1) {
+void fn_80338820(S80337BD0 *arg0, s32 arg1) {
     extern s8 lbl_804E7438[96];
     extern s32 lbl_804E749C[];
     void *p;
@@ -462,7 +437,7 @@ void fn_80338820(S80338820 *arg0, s32 arg1) {
     M2C_FIELD(p, u32 *, 4) |= 0x10000000;
 }
 
-void fn_80338860(S80338860 *arg0, s32 arg1) {
+void fn_80338860(S80337BD0 *arg0, s32 arg1) {
     extern s8 lbl_804E7438[96];
     extern s32 lbl_804E749C[];
     void *p;
@@ -472,21 +447,21 @@ void fn_80338860(S80338860 *arg0, s32 arg1) {
     M2C_FIELD(p, u32 *, 4) |= 0x40000000;
 }
 
-void fn_803388A0(S803388A0 *arg0, s32 arg1) {
+void fn_803388A0(S80337BD0 *arg0, s32 arg1) {
     extern s8 lbl_804E7438[96];
     extern s32 lbl_804E749C[];
     void fn_80337BD0();
     u8 *p;
 
     p = (u8 *) lbl_804E749C[0] + lbl_804E7438[arg0->f18] * 0x64;
-    M2C_FIELD(p, s32 *, 0x10) = arg1 < 0 ? 0 : (arg1 > 0x7F ? 0x7F : arg1);
+    ((S80337BD0 *)p)->f10 = arg1 < 0 ? 0 : (arg1 > 0x7F ? 0x7F : arg1);
     fn_80337BD0(p);
-    M2C_FIELD(p, s32 *, 4) |= 0x40000000;
+    ((S80337BD0 *)p)->f4 |= 0x40000000;
 }
 
 #pragma pop
 
-void fn_80338920(S80338920 *arg0, s32 arg1) {
+void fn_80338920(S80337BD0 *arg0, s32 arg1) {
     extern s8 lbl_804E7438[96];
     extern s32 lbl_804E749C[];
     void *p;
@@ -850,7 +825,7 @@ void fn_803399E0(void *arg0) {
 #pragma dont_inline on
 #pragma opt_common_subs off
 #pragma opt_propagation off
-void fn_80339AC0(S80339AC0 *arg0, u8 arg1, u8 arg2, u8 arg3) {
+void fn_80339AC0(S803398D0 *arg0, u8 arg1, u8 arg2, u8 arg3) {
     void fn_8033AB50(void *);
     void *fn_8035A8F0(s32, void (*)(u8 *), void *);
     s32 fn_80339460(s32);
@@ -961,7 +936,7 @@ case 7: M2C_FIELD((u8*)arg0+(u8)channel*4,s32*,0x6C)=lbl_80426328[(u8)value]; br
 case 10: M2C_FIELD((u8*)arg0+channel,u8*,0xEC)=value; break;
 case 91: M2C_FIELD((u8*)arg0+(u8)channel*4,s32*,0xAC)=lbl_80426328[(u8)value]; break;
 } break;
-case 12: M2C_FIELD((u8*)arg0+(u8)channel*4,u32*,0x28)=((S80339AC0 *)arg0)->f8+((u8)key<<8); break;
+case 12: M2C_FIELD((u8*)arg0+(u8)channel*4,u32*,0x28)=((S803398D0 *)arg0)->f8+((u8)key<<8); break;
 }
 }
 

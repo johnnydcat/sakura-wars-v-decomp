@@ -9,18 +9,12 @@
     u8 p4[0x2]; \
     u16 f6;
 typedef struct S8038EE04 { S8038EE04_MEMBERS } S8038EE04;
-/* S8038F354: first parameter of fn_8038F354 */
+/* S8038F354: first parameter of fn_8038F354, fn_8038F500 (merged) */
 #define S8038F354_MEMBERS \
     u8 p0[0x30]; \
     u8 *f30; \
     u8 *f34;
 typedef struct S8038F354 { S8038F354_MEMBERS } S8038F354;
-/* S8038F500: first parameter of fn_8038F500 */
-#define S8038F500_MEMBERS \
-    u8 p0[0x30]; \
-    u8 *f30; \
-    u8 *f34;
-typedef struct S8038F500 { S8038F500_MEMBERS } S8038F500;
 /* S8038F78C: first parameter of fn_8038F78C */
 #define S8038F78C_MEMBERS \
     u8 p0[0x30]; \
@@ -572,7 +566,7 @@ s32 fn_8038F4D8(M2C_UNK arg0) {
     return 1;
 }
 
-s32 fn_8038F500(u8 *self, u8 *arg1) {
+s32 fn_8038F500(S8038F354 *self, u8 *arg1) {
 s32 fn_8039B1D0(s32 *);
 u8 *fn_8039B1D8(u8 *);
 void fn_80382D68(s32,s32);
@@ -593,33 +587,33 @@ while (!flag.v || !foundM) {
 id=fn_8039B1D0((s32*)p);
 if(id==0x454F4643) break;
 if(id==0x4B464D4C) {
-q=fn_8038F81C(p); ((S8038F500 *)self)->f30=q;
+q=fn_8038F81C(p); self->f30=q;
 a=M2C_FIELD(q,u32*,0); M2C_FIELD(q,u32*,0)=__lwbrx(&a,0);
-q=((S8038F500 *)self)->f30;
+q=self->f30;
 b=M2C_FIELD(q,u32*,4); M2C_FIELD(q,u32*,4)=__lwbrx(&b,0);
 flag.v=1;
 } else if(id==0x4B464D4D) {
-q=fn_8038F8D4(p); ((S8038F500 *)self)->f34=q;
+q=fn_8038F8D4(p); self->f34=q;
 c=M2C_FIELD(q,u32*,0); M2C_FIELD(q,u32*,0)=__lwbrx(&c,0);
-q=((S8038F500 *)self)->f34;
+q=self->f34;
 d=M2C_FIELD(q,f32*,4); M2C_FIELD(q,u32*,4)=__lwbrx(&d,0);
-q=((S8038F500 *)self)->f34;
+q=self->f34;
 e=M2C_FIELD(q,u32*,8); M2C_FIELD(q,u32*,8)=__lwbrx(&e,0);
-for(i=0;i<M2C_FIELD(((S8038F500 *)self)->f34,u32*,8);i++){
-r=M2C_FIELD(((S8038F500 *)self)->f34,u8**,12)+i*16;
+for(i=0;i<M2C_FIELD(self->f34,u32*,8);i++){
+r=M2C_FIELD(self->f34,u8**,12)+i*16;
 f=M2C_FIELD(r,u32*,0); M2C_FIELD(r,u32*,0)=__lwbrx(&f,0);
-for(j=0;j<M2C_FIELD(((S8038F500 *)self)->f34,struct Ent**,12)[i].n;j++){
-r=(u8*)(M2C_FIELD(((S8038F500 *)self)->f34,struct Ent**,12)[i].a+j);
+for(j=0;j<M2C_FIELD(self->f34,struct Ent**,12)[i].n;j++){
+r=(u8*)(M2C_FIELD(self->f34,struct Ent**,12)[i].a+j);
 g=*(u32*)r; *(u32*)r=__lwbrx(&g,0);
-r=(u8*)(M2C_FIELD(((S8038F500 *)self)->f34,struct Ent**,12)[i].b+j);
+r=(u8*)(M2C_FIELD(self->f34,struct Ent**,12)[i].b+j);
 h=*(f32*)r; *(u32*)r=__lwbrx(&h,0);
 }
-r=M2C_FIELD(((S8038F500 *)self)->f34,u8**,16)+i*4;
+r=M2C_FIELD(self->f34,u8**,16)+i*4;
 k=*(u32*)r; *(u32*)r=__lwbrx(&k,0);
 }
-q=((S8038F500 *)self)->f34;
+q=self->f34;
 l=M2C_FIELD(q,u32*,20); M2C_FIELD(q,u32*,20)=__lwbrx(&l,0);
-q=((S8038F500 *)self)->f34;
+q=self->f34;
 m=M2C_FIELD(q,u32*,24); M2C_FIELD(q,u32*,24)=__lwbrx(&m,0);
 foundM=1;
 }

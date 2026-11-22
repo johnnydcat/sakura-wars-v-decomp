@@ -26,13 +26,8 @@
     u32 f6C; \
     u32 f70;
 typedef struct S803838E4 { S803838E4_MEMBERS } S803838E4;
-/* S80383AD8: first parameter of fn_80383AD8 */
+/* S80383AD8: first parameter of fn_80383AD8, fn_80383D20, fn_80383FCC (merged) */
 #define S80383AD8_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-typedef struct S80383AD8 { S80383AD8_MEMBERS } S80383AD8;
-/* S80383D20: first parameter of fn_80383D20 */
-#define S80383D20_MEMBERS \
     s32 f0; \
     u8 p4[0x4]; \
     s32 f8; \
@@ -46,17 +41,12 @@ typedef struct S80383AD8 { S80383AD8_MEMBERS } S80383AD8;
     s32 f34; \
     s32 f38; \
     s32 f3C;
-typedef struct S80383D20 { S80383D20_MEMBERS } S80383D20;
+typedef struct S80383AD8 { S80383AD8_MEMBERS } S80383AD8;
 /* S80383F1C: first parameter of fn_80383F1C */
 #define S80383F1C_MEMBERS \
     s32 f0; \
     s32 f4;
 typedef struct S80383F1C { S80383F1C_MEMBERS } S80383F1C;
-/* S80383FCC: first parameter of fn_80383FCC */
-#define S80383FCC_MEMBERS \
-    u8 p0[0x20]; \
-    s32 f20;
-typedef struct S80383FCC { S80383FCC_MEMBERS } S80383FCC;
 /* Obj80439B48: vtable lbl_80439B48 (auto/text_80382E3C.c) */
 #define Obj80439B48_MEMBERS \
     u8 p0[0x78]; \
@@ -462,7 +452,7 @@ void fn_80383D14(Obj80439B58 *arg0, M2C_UNK arg1) {
     fn_803855D0(arg0, arg1, temp_r5, temp_r5 + 0x10);
 }
 
-void fn_80383D20(S80383D20 *arg0, s32 arg1) {
+void fn_80383D20(S80383AD8 *arg0, s32 arg1) {
     M2C_UNK fn_8039EBFC(void *, s32, s32);
     extern const f32 lbl_80575868[2];
 
@@ -589,7 +579,7 @@ void fn_80383FBC(s32 arg0) {
     lbl_8056B740[5] = arg0;
 }
 
-void fn_80383FCC(S80383FCC *arg0) {
+void fn_80383FCC(S80383AD8 *arg0) {
     extern s32 lbl_80570AC0;
     extern void (*lbl_80570AC4)(void *);
 

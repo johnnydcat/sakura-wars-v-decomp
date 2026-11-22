@@ -13,7 +13,8 @@
     u8 p9F0[0x16BC]; \
     void *f20AC; \
     u8 p20B0[0x4]; \
-    s32 f20B4;
+    s32 f20B4; \
+    s32 f20B8;
 typedef struct S_criProcess8026E334_8022CFE0 { S_criProcess8026E334_8022CFE0_MEMBERS } S_criProcess8026E334_8022CFE0;
 
 s32 fn_8027E748(s32, s32);
@@ -72,7 +73,7 @@ void fn_8022CFE0(S8022CFE0 *arg0, void *arg1) {
         fn_80237FF8((s32) (lbl_803CB0A0 + 0xF5));
     } else {
         fn_80249918(arg0->fAC, 0x100, arg1);
-        arg0->fB0 = M2C_FIELD(arg0, s32 *, 0xAC);
+        arg0->fB0 = (s32)arg0->fAC;
         h94 = arg0->f94;
         fn_80240878(h94);
         b0 = arg0->fB0;
@@ -235,22 +236,22 @@ static inline s32 criUpdate8026E334(const void *input) {
         result.value = 0;
         return result.value;
     }
-    if (fn_802709D8((s32)arg0, M2C_FIELD(arg0, s32 *, 0x20B8)) == 1) {
+    if (fn_802709D8((s32)arg0, ((S_criProcess8026E334_8022CFE0 *)arg0)->f20B8) == 1) {
         result.value = 0;
         return result.value;
     }
     result.value = criProcess8026E334(arg0, ofs);
 mid:
-    next = M2C_FIELD(arg0, s32 *, 0x20B8);
-    cur = M2C_FIELD(arg0, s32 *, 0x20B4);
+    next = ((S_criProcess8026E334_8022CFE0 *)arg0)->f20B8;
+    cur = ((S_criProcess8026E334_8022CFE0 *)arg0)->f20B4;
     if (fn_802709A0((s32)arg0, next) != 1 && fn_802709A0((s32)arg0, cur) == 1) {
-        diff = criIsReady8026E334(*M2C_FIELD(arg0, void ***, 0x20AC));
+        diff = criIsReady8026E334(*((void **)((S_criProcess8026E334_8022CFE0 *)arg0)->f20AC));
         if (diff) {
             fn_80270988((s32)arg0, next, 1);
         }
     }
 
-M2C_FIELD(arg0, void **, 0x20AC);
+((S_criProcess8026E334_8022CFE0 *)arg0)->f20AC;
     h = M2C_FIELD(vt, void **, 0);
     r = fn_8027E748((s32)arg0, 0x1B);
     if (M2C_FIELD(vt, s32 *, 0x44) != r) {

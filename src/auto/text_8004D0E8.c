@@ -125,10 +125,10 @@ void *fn_8004D0E8(Obj803E65F8 *arg0) {
  fn_80022978(arg0);
  arg0->f4=lbl_803E65F8;
  fn_80022E60(arg0);
- p=M2C_FIELD(arg0,u32***,0x2C);
+ p=(u32 **)arg0->f2C;
  x=*p[0];
  if(ABDA_SWAP32(x)<1U) { M2C_FIELD(arg0,u32*,0)|=0x40000000; return arg0; }
- M2C_FIELD(arg0,s32*,0x30)=0;
+ arg0->f30=0;
  arg0->f34=0.0f;
  return arg0;
 }
@@ -194,7 +194,7 @@ extern "C" void fn_8004D318(Obj803E65F8 *arg0, f32 farg0) {
     void *obj;
     void (*fn)(void *, u32, f32);
     f32 scaled;
-    flags = M2C_FIELD(arg0, u32 *, 0);
+    flags = (u32)arg0->f0;
     if ((flags & 0x40000000) || !(flags & 0x10000000)) return;
     i = 0;
     off = 0;

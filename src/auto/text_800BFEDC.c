@@ -207,8 +207,8 @@ f32 time;
 state=arg0->f38;
 switch(state) {
 case 0:
-M2C_FIELD(arg0,s32*,0x74)=255;
-M2C_FIELD(arg0,s32*,0x78)=255;
+arg0->f74=255;
+arg0->f78=255;
 arg0->f80=arg0->f7C;
 arg0->f38=state+1;
 case 1:

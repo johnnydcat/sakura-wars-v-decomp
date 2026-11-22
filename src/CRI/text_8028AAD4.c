@@ -17,7 +17,7 @@
     u8 p20B0[0x4]; \
     s32 f20B4;
 typedef struct S_criProcess8026E334_8028AAD4 { S_criProcess8026E334_8028AAD4_MEMBERS } S_criProcess8026E334_8028AAD4;
-/* S80289258: first parameter of fn_8028AEDC */
+/* S80289258: first parameter of fn_8028AEDC, fn_8028B004 (merged) */
 #define S80289258_MEMBERS \
     u8 p0[0x14]; \
     s32 f14; \
@@ -25,11 +25,11 @@ typedef struct S_criProcess8026E334_8028AAD4 { S_criProcess8026E334_8028AAD4_MEM
     u8 p1C[0x18]; \
     s16 f34;
 typedef struct S80289258 { S80289258_MEMBERS } S80289258;
-/* S8028ABDC: first parameter of fn_8028ABDC, fn_8028AC9C */
+/* S8028ABDC: first parameter of fn_8028ABDC, fn_8028AC9C, fn_8028AD0C, fn_8028B2B4, fn_8028B330, fn_8028B4C8 (merged) */
 #define S8028ABDC_MEMBERS \
     u32 f0; \
     s32 f4; \
-    u8 p8[0x4]; \
+    void *f8; \
     s32 fC; \
     s32 f10; \
     s32 f14; \
@@ -45,11 +45,6 @@ typedef struct S80289258 { S80289258_MEMBERS } S80289258;
     s16 f38; \
     s16 f3A;
 typedef struct S8028ABDC { S8028ABDC_MEMBERS } S8028ABDC;
-/* S8028AD0C: first parameter of fn_8028AD0C */
-#define S8028AD0C_MEMBERS \
-    u8 p0[0x36]; \
-    s16 f36;
-typedef struct S8028AD0C { S8028AD0C_MEMBERS } S8028AD0C;
 /* S8028AD60: first parameter of fn_8028AD60 */
 #define S8028AD60_MEMBERS \
     s32 f0; \
@@ -63,37 +58,6 @@ typedef struct S8028AD60 { S8028AD60_MEMBERS } S8028AD60;
     u8 pC[0x10]; \
     u32 *f1C;
 typedef struct S8028ADD4 { S8028ADD4_MEMBERS } S8028ADD4;
-/* S8028B004: first parameter of fn_8028B004 */
-#define S8028B004_MEMBERS \
-    u8 p0[0x14]; \
-    s32 f14; \
-    u8 p18[0x1C]; \
-    s16 f34;
-typedef struct S8028B004 { S8028B004_MEMBERS } S8028B004;
-/* S8028B2B4: first parameter of fn_8028B2B4 */
-#define S8028B2B4_MEMBERS \
-    u8 p0[0x34]; \
-    s16 f34; \
-    u8 p36[0x2]; \
-    s16 f38;
-typedef struct S8028B2B4 { S8028B2B4_MEMBERS } S8028B2B4;
-/* S8028B330: first parameter of fn_8028B330 */
-#define S8028B330_MEMBERS \
-    u8 p0[0x24]; \
-    s32 f24; \
-    s32 f28; \
-    u8 p2C[0x8]; \
-    s16 f34;
-typedef struct S8028B330 { S8028B330_MEMBERS } S8028B330;
-/* S8028B4C8: first parameter of fn_8028B4C8 */
-#define S8028B4C8_MEMBERS \
-    u8 p0[0x8]; \
-    void *f8; \
-    u8 pC[0x10]; \
-    s32 *f1C; \
-    u8 p20[0x14]; \
-    s16 f34;
-typedef struct S8028B4C8 { S8028B4C8_MEMBERS } S8028B4C8;
 
 s32 fn_8027E748(s32, s32);
 
@@ -312,7 +276,7 @@ s32 fn_8028AAD4(S8028AAD4 *arg0) {
         default:
             return -0x3E8;
         }
-    } while (fn_8028E4E0(*M2C_FIELD(arg0, s32 **, 0x1C)) == 1);
+    } while (fn_8028E4E0(*((s32 *)arg0->f1C)) == 1);
     return -0xC9;
 }
 
@@ -360,7 +324,7 @@ void *fn_8028AC9C(S8028ABDC *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
     return arg0;
 }
 
-void *fn_8028AD0C(S8028AD0C *arg0, s32 arg1, s32 arg2, s64 arg3, void *arg4) {
+void *fn_8028AD0C(S8028ABDC *arg0, s32 arg1, s32 arg2, s64 arg3, void *arg4) {
     void fn_8028ABDC();
     if (arg0 == NULL) {
         return NULL;
@@ -440,30 +404,30 @@ void fn_8028AE84(S8028AE84 *arg0) {
 
 #pragma global_optimizer off
 
-s32 fn_8028AEDC(s32 arg0,s32 arg1,s32 arg2) {
+s32 fn_8028AEDC(S80289258 *arg0,s32 arg1,s32 arg2) {
  s32 size;
  void fn_8028FE80(void);
  s32 fn_8028FD98(con32,s32);
  extern const char lbl_803D28B0[];
  fn_8028FE80();
  if(!arg0) return fn_8028FD98(lbl_803D28B0,0x12E,lbl_803D28B0+0x18,0,-101);
- if(((S80289258 *)arg0)->f34!=1) return fn_8028FD98(lbl_803D28B0,0x131,lbl_803D28B0+0x18,0,-101);
- size=((S80289258 *)arg0)->f18;
+ if(arg0->f34!=1) return fn_8028FD98(lbl_803D28B0,0x131,lbl_803D28B0+0x18,0,-101);
+ size=arg0->f18;
  if(arg2==0) goto zero;
  if(arg2==1) goto current;
  if(arg2==2) goto end;
  goto invalid;
  zero: arg1=arg1; goto bounds;
- current: arg1=((S80289258 *)arg0)->f14+arg1; goto bounds;
+ current: arg1=arg0->f14+arg1; goto bounds;
  end: arg1=size+arg1; goto bounds;
  invalid: return fn_8028FD98(lbl_803D28B0,0x144,lbl_803D28B0+0x18,0,-205);
  bounds:
  if(arg1<0 || arg1>size) return fn_8028FD98(lbl_803D28B0,0x149,lbl_803D28B0+0x18,0,-205);
- ((S80289258 *)arg0)->f14=arg1; return arg1;
+ arg0->f14=arg1; return arg1;
 }
 #pragma global_optimizer reset
 
-s32 fn_8028B004(S8028B004 *arg0) {
+s32 fn_8028B004(S80289258 *arg0) {
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
     void fn_8028FE80();
     extern const char lbl_803D28B0[];
@@ -569,7 +533,7 @@ done:
     return -0xCC;
 }
 
-s32 fn_8028B2B4(S8028B2B4 *arg0) {
+s32 fn_8028B2B4(S8028ABDC *arg0) {
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
     extern const char lbl_803D28B0[];
 
@@ -584,7 +548,7 @@ s32 fn_8028B2B4(S8028B2B4 *arg0) {
     return arg0->f38;
 }
 
-s32 fn_8028B330(S8028B330 *arg0) {
+s32 fn_8028B330(S8028ABDC *arg0) {
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
     void fn_8028FE80();
     extern const char lbl_803D28B0[];
@@ -614,14 +578,14 @@ if(arg0->f1C==0) { fn_8028FD98(lbl_803D28B0,0x230,lbl_803D28B0+0x82,0,-101); ret
 if(arg0->f38!=2) { arg0->f38=0; return; }
 if(arg0->f36!=1) { arg0->f36=2; return; }
 fn_8028FD70(arg0);
-data=M2C_FIELD(arg0,s32 **,0x1C);
+data=(s32 *)arg0->f1C;
 table=M2C_FIELD(arg0->f8,void **,0x38);
 M2C_FIELD(table,void (**)(s32,void *,s32 *),0x14)(*data,table,data);
 arg0->f36=2;
 fn_8028FD84(arg0);
 }
 
-s32 fn_8028B4C8(S8028B4C8 *arg0) {
+s32 fn_8028B4C8(S8028ABDC *arg0) {
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
     extern const char lbl_803D28B0[];
     void *temp;

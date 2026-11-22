@@ -1,28 +1,24 @@
 /* Functions from 0x80331020 to 0x80331C98, a part of text_8032F1C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S_GetCharWidthsFromIndex_80331020: first parameter of GetCharWidthsFromIndex */
+/* S_GetCharWidthsFromIndex_80331020: first parameter of GetCharWidthsFromIndex, fn_80331B90 (merged) */
+struct S_GetCharWidthsInl_80331020;
 #define S_GetCharWidthsFromIndex_80331020_MEMBERS \
     u8 p0[0x14]; \
-    void *f14;
+    struct S_GetCharWidthsInl_80331020 *f14;
 typedef struct S_GetCharWidthsFromIndex_80331020 { S_GetCharWidthsFromIndex_80331020_MEMBERS } S_GetCharWidthsFromIndex_80331020;
 /* S_GetCharWidthsInl_80331020: first parameter of GetCharWidthsInl */
 #define S_GetCharWidthsInl_80331020_MEMBERS \
-    u8 p0[0xC]; \
+    u8 p0[0x8]; \
+    u8 *f8; \
     void *fC;
 typedef struct S_GetCharWidthsInl_80331020 { S_GetCharWidthsInl_80331020_MEMBERS } S_GetCharWidthsInl_80331020;
-/* S803312E0: first parameter of fn_803312E0 */
+/* S803312E0: first parameter of fn_803312E0, fn_80331300 (merged) */
 #define S803312E0_MEMBERS \
     s32 f0; \
     u8 p4[0x6]; \
     u16 fA;
 typedef struct S803312E0 { S803312E0_MEMBERS } S803312E0;
-/* S80331300: first parameter of fn_80331300 */
-#define S80331300_MEMBERS \
-    s32 f0; \
-    u8 p4[0x6]; \
-    u16 fA;
-typedef struct S80331300 { S80331300_MEMBERS } S80331300;
 /* S803313F0: first parameter of fn_803313F0 */
 #define S803313F0_MEMBERS \
     u8 p0[0x10]; \
@@ -35,11 +31,6 @@ typedef struct S803313F0 { S803313F0_MEMBERS } S803313F0;
     u16 fC; \
     u16 fE;
 typedef struct S80331540 { S80331540_MEMBERS } S80331540;
-/* S80331A00: first parameter of fn_80331B90 */
-#define S80331A00_MEMBERS \
-    u8 p0[0x14]; \
-    void *f14;
-typedef struct S80331A00 { S80331A00_MEMBERS } S80331A00;
 /* Obj80425368: vtable lbl_80425368 (auto/text_80331020.c); ctor/dtor fn_80331350 */
 #define Obj80425368_MEMBERS \
     void *f0;
@@ -136,7 +127,7 @@ static inline CharWidths *GetWidthEntry(FontWidth *width, u16 index) {
 static inline CharWidths *GetCharWidthsFromIndex(S_GetCharWidthsFromIndex_80331020 *font, u16 index) {
     void *node;
 
-    for (node = M2C_FIELD(font->f14, void **, 0xC); node != NULL; node = M2C_FIELD(node, void **, 4)) {
+    for (node = font->f14->fC; node != NULL; node = M2C_FIELD(node, void **, 4)) {
         if ((M2C_FIELD(node, u16 *, 0) <= index) && (index <= M2C_FIELD(node, u16 *, 2))) {
             return GetWidthEntry(node, index);
         }
@@ -384,7 +375,7 @@ void *fn_803310D0(Obj80425458 *arg0, s32 arg1) {
     void *temp_r5;
 
     if (arg0 != NULL) {
-        var_r7 = M2C_FIELD(arg0, void **, 4);
+        var_r7 = (void *)arg0->f4;
         while (var_r7 != (void *) ((u8 *) arg0 + 4)) {
             temp_r8 = M2C_FIELD(var_r7, void **, 0);
             temp_r5 = M2C_FIELD(var_r7, void **, 4);
@@ -440,8 +431,8 @@ void *fn_803311B0(s32 *arg0, void *arg1, void *arg2) {
 void fn_803311E0(Obj80425458 *arg0, s16 arg1) {
     arg0->f0 = 0;
     arg0->f4 = 0;
-    M2C_FIELD(arg0, s16 *, 8) = 0;
-    M2C_FIELD(arg0, s16 *, 0xA) = arg1;
+    arg0->f8 = 0;
+    arg0->fA = arg1;
 }
 
 void fn_80331200(Obj80425458 *arg0, s32 arg1) {
@@ -499,7 +490,7 @@ s32 fn_803312E0(S803312E0 *arg0, s32 arg1) {
     return M2C_FIELD((arg1 + arg0->fA), s32 *, 4);
 }
 
-s32 fn_80331300(S80331300 *arg0, s32 arg1) {
+s32 fn_80331300(S803312E0 *arg0, s32 arg1) {
     s32 var_r5;
     s32 var_r6;
 
@@ -607,9 +598,9 @@ void *fn_80331540(void *arg0) {
 
 M2C_UNK fn_80331650(Obj80425458 *arg0);
 M2C_UNK fn_80331650(Obj80425458 *arg0) {
-    M2C_FIELD(arg0, void **, 0) = lbl_804254B0;
+    arg0->f0 = (s32)lbl_804254B0;
     M2C_FIELD(arg0, Triple80425448 *, 4) = lbl_80425448;
-    M2C_FIELD(arg0, void **, 0) = lbl_80425458;
+    arg0->f0 = (s32)lbl_80425458;
     arg0->f10 = 0;
     arg0->f14 = 0;
 }
@@ -728,12 +719,12 @@ extern "C" s32 fn_803318B0(VObj80331 *arg0) {
 }
 #pragma cplusplus reset
 
-CharWidths fn_80331900(void *arg0, u32 arg1) {
+CharWidths fn_80331900(S_GetCharWidthsFromIndex_80331020 *arg0, u32 arg1) {
     s32 fn_80331AC0(void *, void *, u32);
     void *node;
     s32 glyph;
 
-    for (node = M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 0x10); node != NULL; node = M2C_FIELD(node, void **, 8)) {
+    for (node = M2C_FIELD(arg0->f14, void **, 0x10); node != NULL; node = M2C_FIELD(node, void **, 8)) {
         if ((M2C_FIELD(node, u16 *, 0) <= arg1) && (arg1 <= M2C_FIELD(node, u16 *, 2))) {
             glyph = fn_80331AC0(arg0, node, arg1);
             goto found;
@@ -741,18 +732,18 @@ CharWidths fn_80331900(void *arg0, u32 arg1) {
     }
     glyph = 0xFFFF;
 found:
-    return *GetCharWidthsFromIndex(arg0, (u16) glyph != 0xFFFF ? glyph : M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), u16 *, 2));
+    return *GetCharWidthsFromIndex(arg0, (u16) glyph != 0xFFFF ? glyph : M2C_FIELD(arg0->f14, u16 *, 2));
 }
 
 typedef const void *Arg80331B90;
 
-void fn_80331A00(void *arg0, s32 arg1, u32 arg2) {
+void fn_80331A00(S_GetCharWidthsFromIndex_80331020 *arg0, s32 arg1, u32 arg2) {
     s32 fn_80331AC0(void *, void *, u32);
     void fn_80331B90(Arg80331B90, s32, u16);
     s32 glyph;
     void *node;
 
-    for (node = M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 0x10); node != NULL; node = M2C_FIELD(node, void **, 8)) {
+    for (node = M2C_FIELD(arg0->f14, void **, 0x10); node != NULL; node = M2C_FIELD(node, void **, 8)) {
         if ((M2C_FIELD(node, u16 *, 0) <= arg2) && (arg2 <= M2C_FIELD(node, u16 *, 2))) {
             glyph = fn_80331AC0(arg0, node, arg2);
             goto found;
@@ -760,7 +751,7 @@ void fn_80331A00(void *arg0, s32 arg1, u32 arg2) {
     }
     glyph = 0xFFFF;
 found:
-    fn_80331B90(arg0, arg1, (u16) glyph != 0xFFFF ? glyph : M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), u16 *, 2));
+    fn_80331B90(arg0, arg1, (u16) glyph != 0xFFFF ? glyph : M2C_FIELD(arg0->f14, u16 *, 2));
 }
 
 u8 fn_80331AB0(void *arg0) {
@@ -817,7 +808,7 @@ static inline u8 *GetCharWidthsInl(S_GetCharWidthsInl_80331020 *font, u16 code) 
 void fn_80331B90(Arg80331B90 arg0, s32 arg1, u16 arg2);
 void fn_80331B90(Arg80331B90 arg0, s32 arg1, u16 arg2) {
     u8 *widths;
-    void *font;
+    S_GetCharWidthsInl_80331020 *font;
     u8 *sheet;
     u32 cellsPerSheet;
     u32 sheetNo;
@@ -828,8 +819,8 @@ void fn_80331B90(Arg80331B90 arg0, s32 arg1, u16 arg2) {
     u32 cols;
     u32 rem;
 
-    font = ((S80331A00 *)arg0)->f14;
-    sheet = M2C_FIELD(font, u8 **, 8);
+    font = ((S_GetCharWidthsFromIndex_80331020 *)arg0)->f14;
+    sheet = font->f8;
     cols = M2C_FIELD(sheet, u16 *, 0xC);
     cellsPerSheet = cols * M2C_FIELD(sheet, u16 *, 0xE);
     sheetNo = arg2 / cellsPerSheet;

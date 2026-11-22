@@ -6,7 +6,11 @@
 #define S_ManagerBusyFB44C_800FAF68_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
-    s32 f8;
+    s32 f8; \
+    u8 pC[0x4]; \
+    s32 f10; \
+    u8 p14[0x54]; \
+    void *f68;
 typedef struct S_ManagerBusyFB44C_800FAF68 { S_ManagerBusyFB44C_800FAF68_MEMBERS } S_ManagerBusyFB44C_800FAF68;
 /* Obj803F9588: vtable lbl_803F9588 (auto/text_800FAF68.c) */
 #define Obj803F9588_MEMBERS \
@@ -333,10 +337,10 @@ void *temp_r3_2;
     void *var_r3;
 
     fn_803ABC68(arg0);
-    if (!(M2C_FIELD(arg0,s32 *,0x4) & 0x40000000)) {
+    if (!(((s32)arg0->f4) & 0x40000000)) {
         if ((s32) arg0->f3F8 == 9) {
             if ((s32) arg0->f3B4 == 0) {
-                if ((s32) M2C_FIELD(arg0,void **,0x4F0) == 0) {
+                if ((s32) arg0->f4F0 == 0) {
                     if ((void *) arg0->f21C == NULL) {
                         var_r4 = 0;
                     } else {
@@ -357,17 +361,17 @@ void *temp_r3_2;
                             var_r4 = 0;
                         }
                     }
-                    M2C_FIELD(arg0,void **,0x4F0) = fn_801B3700(arg0, var_r4, 0, 0);
-                    fn_801B3040(M2C_FIELD(arg0,void **,0x4F0), arg0->f90, -1);
+                    arg0->f4F0 = (s32)(fn_801B3700(arg0, var_r4, 0, 0));
+                    fn_801B3040((void *)arg0->f4F0, arg0->f90, -1);
                 }
             } else {
                 fn_801B3A84((s32)arg0, 0);
-                M2C_FIELD(arg0,void **,0x4F0) = 0;
+                arg0->f4F0 = 0;
             }
         }
         manager=lbl_8056FFBC;
-temp_r3_2 = M2C_FIELD(manager,void * *,0x68);
-        if (temp_r3_2 == NULL || M2C_FIELD(temp_r3_2,s32 *,0x94) >= 0x3E8 || M2C_FIELD(manager,s32 *,0x10) == 3) goto reset;
+temp_r3_2 = ((S_ManagerBusyFB44C_800FAF68 *)manager)->f68;
+        if (temp_r3_2 == NULL || M2C_FIELD(temp_r3_2,s32 *,0x94) >= 0x3E8 || ((S_ManagerBusyFB44C_800FAF68 *)manager)->f10 == 3) goto reset;
 {
             var_r3_2 = ManagerBusyFB44C(manager);
             if (var_r3_2 == 0) goto animate;

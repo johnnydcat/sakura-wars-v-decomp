@@ -209,7 +209,7 @@ void fn_80280CD4(s32 arg0, s32 arg1, s32 arg2);
 
 s32 fn_80280CE4(s32 arg0, s32 arg1);
 
-s32 fn_80280D10(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 fn_80280D10(Obj803D1F80 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_80272BE8();
     M2C_UNK fn_80272D98();
     s32 count;
@@ -219,8 +219,8 @@ s32 fn_80280D10(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (fn_80272D98() != 0) {
         return fn_80272BE8(0, 0xFF000191);
     }
-    count = ((Obj803D1F80 *)arg0)->f2208;
-    base = ((Obj803D1F80 *)arg0)->f2200;
+    count = arg0->f2208;
+    base = arg0->f2200;
     if (count == 8) {
         return fn_80272BE8(arg0, 0xFF000602);
     }
@@ -261,7 +261,7 @@ s32 fn_80280E78(Obj803D1F80 *arg0) {
 
     p = (u8 *) arg0 + 0x2638;
     zero = 0;
-    M2C_FIELD(arg0, void **, 0x2200) = p;
+    arg0->f2200 = (u8 *)p;
     temp_r27 = arg0->f2208;
     arg0->f2638 = zero;
     q = p + 4;

@@ -166,7 +166,7 @@ void fn_8026C298(void *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *arg4) {
 typedef struct Info8026C31C { u32 words[8]; } Info8026C31C;
 s32 fn_8026C428(S8026C31C *arg0, u8 *arg1, s32 arg2, s32 *arg3, s32 *arg4);
 
-s32 fn_8026C31C(void *arg0, u8 *arg1, s32 arg2, s32 *arg3, s32 *arg4) {
+s32 fn_8026C31C(S8026C31C *arg0, u8 *arg1, s32 arg2, s32 *arg3, s32 *arg4) {
     s32 flags, used, result, index;
     while (arg2 >= 4) {
         result=fn_8026C428(arg0,arg1,arg2,&used,&flags);
@@ -177,10 +177,10 @@ s32 fn_8026C31C(void *arg0, u8 *arg1, s32 arg2, s32 *arg3, s32 *arg4) {
         if (!result) break;
     }
     if (*arg4 & 0x20000) {
-        if (M2C_FIELD(arg0,s32 *,0x30)) index=0;
+        if (arg0->f30) index=0;
         else {
             index=2;
-            if (M2C_FIELD(arg0,s32 *,0x34)) index=1;
+            if (arg0->f34) index=1;
         }
         ((Info8026C31C *)((u8 *)arg0+0x48))[index]=*(Info8026C31C *)((u8 *)arg0+0x28);
     }

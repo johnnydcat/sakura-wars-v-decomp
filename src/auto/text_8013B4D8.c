@@ -225,7 +225,7 @@ void fn_8013B5F0(Obj804005DC *arg0) {
     extern const f32 lbl_80572DA4;
     s32 state;
 
-    if (M2C_FIELD(arg0, u32 *, 0xAC) & 0x80) {
+    if (((u32)arg0->fAC) & 0x80) {
         state = arg0->f4CC;
         if (state >= 0 && M2C_FIELD(arg0, f32 *, 0x4D0) <= lbl_80572DA0) {
             fn_801A1818(state, 0, 0, -1, lbl_80572DA0);
@@ -251,8 +251,8 @@ void *fn_8013B6CC(Obj80400588 *arg0) {
     void *temp_r4;
 
     fn_80192BB8(arg0);
-    M2C_FIELD(arg0, u8 **, 0x10) = ((u8 *)lbl_80400588);
-    M2C_FIELD(arg0, u8 **, 0x34) = ((u8 *)lbl_80400588) + 0x38;
+    arg0->f10 = ((u8 *)lbl_80400588);
+    arg0->f34 = ((u8 *)lbl_80400588) + 0x38;
     arg0->f74 = 0;
     arg0->f78 = lbl_80572DA0;
     temp_r4 = arg0->f4C;

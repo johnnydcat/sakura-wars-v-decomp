@@ -317,8 +317,8 @@ dist=amount-arg0->f4D4;
 vec.v[1]=0;vec.v[0]=0;vec.v[2]=0;vec.v[3]=0;
 *(f32*)&vec.v[1]=dist;
 fn_8039E338(matrix,p,&vec);
-fn_8036B10C(M2C_FIELD(arg0,void**,0x1A8),2,matrix);
-M2C_FIELD(arg0,f32*,0x4D4)=amount;
+fn_8036B10C((void *)arg0->f1A8,2,matrix);
+arg0->f4D4=amount;
 }
 }
 
@@ -468,7 +468,7 @@ if(!(arg0->f4D4<(-2.0f))) return;
                 temp_r0_3 = arg0->f4E0 + 1;
                 arg0->f4E0 = temp_r0_3;
                 if (temp_r0_3 == 2) {
-                    M2C_FIELD(arg0,s32 *,0xB0) = (s32) (M2C_FIELD(arg0,s32 *,0xB0) | 4);
+                    arg0->fB0 = (s32) (arg0->fB0 | 4);
                 }
                 if ((s32) arg0->f4E0 > 0x37) {
                     arg0->f4CC = 5U;

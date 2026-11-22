@@ -126,13 +126,13 @@ M2C_UNK fn_800B071C(void *arg0, void *arg1);
 
 void fn_800B3FA8(Obj803EC3F8 *arg0) {
 
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    arg0->f4 = 0;
     arg0->f8 = 0;
     arg0->fC = 0;
     arg0->f10 = lbl_803EC3F8;
     arg0->f0 = 0x4C444D47;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    arg0->f14 = 0;
+    arg0->f18 = 0;
     arg0->f1C = 0;
     arg0->f20 = 0;
     arg0->f24 = 0;
@@ -148,7 +148,7 @@ void *fn_800B3FE8(Obj803EC3F8 *arg0, s32 arg1) {
         arg0->f10 = lbl_803EC3F8;
         fn_800B4350(arg0);
         if (arg0 != NULL) {
-            M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DF4E0;
+            arg0->f10 = (void *)lbl_803DF4E0;
             arg0->f0 = 0x44414544;
         }
         if (arg1 > 0) {
@@ -210,16 +210,16 @@ s32 fn_800B4068(Obj803EC3F8 *arg0, void *arg1) {
         base += 0x20;
     }
     if (M2C_FIELD(arg0->f18, u8 *, 0xC) != 0) {
-        M2C_FIELD(arg0, void **, 0x20) = (void *) fn_8000D7B8(M2C_FIELD(arg0->f18, u8 *, 0xC) * 4);
-        if (M2C_FIELD(arg0, void **, 0x20) == 0) {
+        arg0->f20 = (s32)((void *) fn_8000D7B8(M2C_FIELD(arg0->f18, u8 *, 0xC) * 4));
+        if (((void *)arg0->f20) == 0) {
             goto fail;
         }
-        M2C_FIELD(arg0, void **, 0x24) = (void *) fn_8000D7B8(M2C_FIELD(arg0->f18, u8 *, 0xC) * 4);
-        if (M2C_FIELD(arg0, void **, 0x24) == 0) {
+        arg0->f24 = (s32)((void *) fn_8000D7B8(M2C_FIELD(arg0->f18, u8 *, 0xC) * 4));
+        if (((void *)arg0->f24) == 0) {
             goto fail;
         }
     }
-    M2C_FIELD(arg0, void **, 0x1C) = base;
+    arg0->f1C = (s32)base;
     end = base + M2C_FIELD(arg0->f18, s32 *, 8) * 0xC;
     for (i = 0; i < M2C_FIELD(arg0->f18, s32 *, 8); i++) {
         if (M2C_FIELD(base, u8 *, 8) != 0) {
@@ -265,12 +265,12 @@ void fn_800B4350(Obj803EC3F8 *arg0) {
     M2C_UNK fn_8000D82C(s32);
     s32 temp_r0;
 
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0x14);
+    temp_r0 = (s32)arg0->f14;
     if (temp_r0 != 0) {
         fn_8000D82C(temp_r0);
-        M2C_FIELD(arg0, s32 *, 0x14) = 0;
+        arg0->f14 = 0;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x18) != 0) {
+    if (((s32)arg0->f18) != 0) {
         if (arg0->f20 != 0) {
             fn_8000D82C(arg0->f20);
             arg0->f20 = 0;
@@ -281,7 +281,7 @@ void fn_800B4350(Obj803EC3F8 *arg0) {
         }
     }
     arg0->f1C = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    arg0->f18 = 0;
 }
 
 void fn_800B43DC(u8 *arg0, u8 arg1, u8 *arg2) {
@@ -441,7 +441,7 @@ s32 fn_800B4718(s32 arg0) {
     s32 fn_80381544(f32);
     s32 fn_8021E40C(s32);
 
-    switch (M2C_FIELD(arg0, s32 *, 4)) {
+    switch (((s32)((Obj803EC3F8 *)arg0)->f4)) {
     case 1:
         return ((Obj803EC3F8 *)arg0)->f0;
     case 2:
@@ -458,7 +458,7 @@ f32 fn_800B4758(s32 arg0) {
     f32 fn_80381560(s32);
     extern const f32 lbl_80571DC8;
 
-    switch (M2C_FIELD(arg0, s32 *, 4)) {
+    switch (((s32)((Obj803EC3F8 *)arg0)->f4)) {
     case 1:
         return fn_80381560(((Obj803EC3F8 *)arg0)->f0);
     case 2:
@@ -471,7 +471,7 @@ f32 fn_800B4758(s32 arg0) {
 }
 
 s32 fn_800B47BC(Obj803EC3F8 *arg0) {
-    if ((s32) M2C_FIELD(arg0, s32 *, 4) == 3) {
+    if ((s32) arg0->f4 == 3) {
         return arg0->f0;
     }
     return 0;
@@ -487,15 +487,15 @@ s32 fn_800B47D8(Obj803EC3F8 *arg0, void *arg1) {
     s32 temp_r31;
     s32 temp_r3;
 
-    if (M2C_FIELD(arg0, s32 *, 4) == 2 || M2C_FIELD(arg1, s32 *, 4) == 2) {
+    if (((s32)arg0->f4) == 2 || ((s32)((Obj803EC3F8 *)arg1)->f4) == 2) {
         temp_f31 = fn_800B4758((s32) arg1);
         temp_f1 = fn_800B4758((s32) arg0);
         return temp_f1 == temp_f31;
     }
-    if (M2C_FIELD(arg0, s32 *, 4) == 3 && M2C_FIELD(arg1, s32 *, 4) == 3) {
+    if (((s32)arg0->f4) == 3 && ((s32)((Obj803EC3F8 *)arg1)->f4) == 3) {
         return fn_8021C530((void *) arg0->f0, (void *) fn_800B47BC(arg1)) == 0;
     }
-    if (M2C_FIELD(arg0, s32 *, 4) != 0) {
+    if (((s32)arg0->f4) != 0) {
         temp_r31 = fn_800B4718((s32) arg1);
         temp_r3 = fn_800B4718((s32) arg0);
         return temp_r3 == temp_r31;

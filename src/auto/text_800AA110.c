@@ -121,7 +121,7 @@ s32 fn_800AA110(S800AA110 *arg0, const void *arg1) {
  v=__rlwimi((v>>8)&0xFF00,v,8,24,31)|__rlwimi((v<<8)&0xFF0000,v,24,0,7);
  source=(u8*)arg1+v;
  for(i=0,offset=0;i<arg0->f14;offset+=128,i++,source+=64){
- record=M2C_FIELD(arg0,u8**,0x18)+offset;
+ record=((u8 *)arg0->f18)+offset;
  for(j=0;j<4;j++)((f32*)record)[j]=((f32*)source)[j];
  for(j=0;j<4;j++)((u32*)(record+16))[j]=((u32*)(source+16))[j];
  for(j=0;j<4;j++)((f32*)(record+32))[j]=((f32*)(source+32))[j];

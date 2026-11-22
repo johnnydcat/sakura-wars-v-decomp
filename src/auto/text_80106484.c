@@ -480,11 +480,11 @@ void *fn_80106BA4(Obj803FADF8 *arg0) {
     fn_80192BB8(arg0);
     p = ((u8 *)lbl_803FADF8);
     v = (*(F32_80572680 *)&lbl_80572680);
-    M2C_FIELD(arg0, u8 **, 0x10) = p;
-    M2C_FIELD(arg0, u8 **, 0x34) = p + 0x38;
+    arg0->f10 = (void *)p;
+    arg0->f34 = (void *)(p + 0x38);
     arg0->f74 = v;
     arg0->f78 = 0;
-    fn_801C19C8(M2C_FIELD(arg0, s32 *, 0x4C), 0x14, p + 0x38);
+    fn_801C19C8((s32)arg0->f4C, 0x14, p + 0x38);
     return arg0;
 }
 

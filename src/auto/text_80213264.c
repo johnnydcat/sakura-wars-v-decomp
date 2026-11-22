@@ -15,7 +15,7 @@ typedef struct S80213264 { S80213264_MEMBERS } S80213264;
     u8 p14[0x8C]; \
     void *fA0;
 typedef struct S802132BC { S802132BC_MEMBERS } S802132BC;
-/* S80213CA4: first parameter of fn_80213CA4 */
+/* S80213CA4: first parameter of fn_80213CA4, fn_80213EF4 (merged) */
 #define S80213CA4_MEMBERS \
     u32 f0; \
     u32 f4; \
@@ -23,14 +23,6 @@ typedef struct S802132BC { S802132BC_MEMBERS } S802132BC;
     u16 fC; \
     u16 fE;
 typedef struct S80213CA4 { S80213CA4_MEMBERS } S80213CA4;
-/* S80213EF4: first parameter of fn_80213EF4 */
-#define S80213EF4_MEMBERS \
-    u32 f0; \
-    u32 f4; \
-    u32 f8; \
-    u16 fC; \
-    u16 fE;
-typedef struct S80213EF4 { S80213EF4_MEMBERS } S80213EF4;
 /* Obj8040B4A4: vtable lbl_8040B4A4 (auto/text_80213264.c) */
 #define Obj8040B4A4_MEMBERS
 typedef struct Obj8040B4A4 { u8 unused; } Obj8040B4A4;
@@ -155,7 +147,7 @@ void fn_80213328(S80213264 *arg0) {
 extern "C" void fn_80213334(S802132BC *arg0, void *) {
     VChild *child;
 
-    child = M2C_FIELD(arg0, VChild **, 0xA0);
+    child = (VChild *)arg0->fA0;
     if (child != NULL) {
         child->destroy();
         arg0->fA0 = NULL;
@@ -202,7 +194,7 @@ arg0->f58=1;
 fn_800179FC(arg0,lbl_803C96B0);
 arg0->f9C=-1;error=-1;fn_8009429C(arg0,&error);return;
 case 0:
-M2C_FIELD(arg0,void**,0x94)=fn_8008F528(3);
+arg0->f94=(u8 *)(fn_8008F528(3));
 capacity=fn_8008F504(3);data=arg0->f94;
 arg0->f98=capacity;arg0->f9C=0;
 if(!data || (u32)capacity<=0x20) {invalid=-1;fn_8009429C(arg0,&invalid);return;}
@@ -252,10 +244,10 @@ copy=arg0->f94+arg0->f9C;
 if((arg0->f9C+=0x10)>arg0->f98)goto fail;
 M2C_FIELD(copy,u32*,0)=0x454f4643;M2C_FIELD(copy,u32*,4)=0;M2C_FIELD(copy,u32*,8)=0x10000000;
 M2C_FIELD(copy,u16*,0xe)=0;M2C_FIELD(copy,u16*,0xc)=0;
-M2C_FIELD(M2C_FIELD(arg0,void**,0x94),u32*,4)=swapSaveWord(arg0->f9C-0x10);
+M2C_FIELD((void *)arg0->f94,u32*,4)=swapSaveWord(arg0->f9C-0x10);
 capacity=fn_800D9760();dest=fn_800D9724();
 if(!dest || capacity<arg0->f9C)goto fail;
-fn_8037EDD0(dest,M2C_FIELD(arg0,void**,0x94),arg0->f9C);
+fn_8037EDD0(dest,(void *)arg0->f94,arg0->f9C);
 success=0;fn_8009429C(arg0,&success);return;
 }
 }
@@ -279,7 +271,7 @@ SaveWord137F0 word,temp,copy,assigned; s32 success,error;void *param;
 void *p;u8 *chunk; s32 manager;u8 *other;void *owner; s32 len;
 switch(arg0->f58){
 case 0:
-M2C_FIELD(arg0,void**,0x94)=fn_800D9724();arg0->f98=fn_800D9760();arg0->f9C=0;
+arg0->f94=(u8 *)(fn_800D9724());arg0->f98=fn_800D9760();arg0->f9C=0;
 p=fn_8001787C(0x94);if(p)p=fn_800C015C(p,arg0,fn_8000FD20(),0xfffe);
 arg0->fA0=p;fn_800C01F0(p,0xff000000,0.0f,0.0f,30.0f);
 fn_800BF478(arg0->fA0,1);fn_800BF484(arg0->fA0);arg0->f58++;
@@ -408,7 +400,7 @@ s32 fn_80213EA0(void) {
 }
 
 #pragma global_optimizer off
-s32 fn_80213EF4(S80213EF4 *arg0, s32 arg1) {
+s32 fn_80213EF4(S80213CA4 *arg0, s32 arg1) {
 s32 fn_800A6B18();
 s32 fn_800A3458(s32,void*,s32);
 s32 fn_80095D1C(s32);

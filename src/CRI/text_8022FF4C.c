@@ -51,15 +51,15 @@ void fn_8022FF4C(S8022CFE0 *arg0, s32 arg1, s32 arg2) {
  s32 b,c,a;
  if(!arg0) {fn_80237FF8((s32)lbl_803CB330);return;}
  fn_80230C80(arg0);
- if(fn_8022C920(arg1,arg2,M2C_FIELD(arg0,s32*,0xAC),(s32)&a,(s32)&b,(s32)&c)==0) {
- if(M2C_FIELD(arg0,s32*,8)==0) {
+ if(fn_8022C920(arg1,arg2,(s32)arg0->fAC,(s32)&a,(s32)&b,(s32)&c)==0) {
+ if(((s32)arg0->f8)==0) {
  fn_802383AC(arg1,arg2,buf,16);
  fn_8023807C((s32)(lbl_803CB330+0x29),(s32)buf);
  arg0->f60=-1;
  arg0->f1=6;
  return;
  }
- arg0->fB0=M2C_FIELD(arg0,s32*,0xAC);
+ arg0->fB0=(s32)arg0->fAC;
  arg0->fB4=a;
  arg0->fB8=b;
  arg0->fBC=c;
@@ -85,7 +85,7 @@ void fn_80230050(S8022CFE0 *arg0, void *arg1) {
     } else {
         fn_80230C80(arg0);
         fn_80249918(arg0->fAC, 0x100, arg1);
-        M2C_FIELD(arg0, void **, 0xB0) = arg0->fAC;
+        arg0->fB0 = (s32)arg0->fAC;
         arg0->fB4 = 0;
         arg0->fB8 = 0;
         arg0->fBC = 0xFFFFF;

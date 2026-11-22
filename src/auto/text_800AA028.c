@@ -93,13 +93,13 @@ s32 fn_8000B214(s32,s32);
 void *fn_800AA028(Obj803EC0D0 *arg0, s32 arg1) {
     M2C_UNK fn_8039E28C();
 
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    arg0->f4 = 0;
     arg0->f8 = 0;
     arg0->fC = 0;
     arg0->f10 = lbl_803EC0D0;
     arg0->f0 = 0x444F4347;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    arg0->f14 = 0;
+    arg0->f18 = 0;
     arg0->f1C = arg1;
     fn_8039E28C((u8 *) arg0 + 0x20);
     return arg0;
@@ -115,7 +115,7 @@ void *fn_800AA090(Obj803EC0D0 *arg0, s32 arg1) {
         arg0->f10 = lbl_803EC0D0;
         fn_800AA45C(arg0);
         if (arg0 != NULL) {
-            M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DF4E0;
+            arg0->f10 = (void *)lbl_803DF4E0;
             arg0->f0 = 0x44414544;
         }
         if (arg1 > 0) {

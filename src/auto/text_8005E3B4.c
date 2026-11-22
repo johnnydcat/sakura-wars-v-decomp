@@ -293,7 +293,7 @@ void fn_8005E8CC(Obj803E6EF8 *arg0, void *arg1) {
             u0 = __lwbrx(&v0, 0);
             sum += *(f32 *) &u0;
         }
-        if (M2C_FIELD(arg0, u32 *, 0x9C) <= 1) {
+        if (((u32)arg0->f9C) <= 1) {
             fn_8002346C((u8 *) arg0 + 0x30, (u8 *) arg0 + 0x6C, 100, -1, sum);
         } else if (arg0->f9C == 2) {
             fn_8002346C((u8 *) arg0 + 0x30, lbl_804396A0, 100, -1, sum);

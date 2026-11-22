@@ -374,20 +374,20 @@ extern "C" void fn_8013BC80(Obj80400748 *arg0) {
         a->v03();
         M2C_FIELD(arg0, void **, 0x4D4) = NULL;
     }
-    b = M2C_FIELD(arg0, ActorVt **, 0x4E0);
+    b = (ActorVt *)arg0->f4E0;
     if (b != NULL) {
         b->v03();
-        M2C_FIELD(arg0, void **, 0x4E0) = NULL;
+        arg0->f4E0 = 0;
     }
-    c = M2C_FIELD(arg0, ActorVt **, 0x4EC);
+    c = (ActorVt *)arg0->f4EC;
     if (c != NULL) {
         c->v03();
-        M2C_FIELD(arg0, void **, 0x4EC) = NULL;
+        arg0->f4EC = 0;
     }
-    d = M2C_FIELD(arg0, ActorVt **, 0x4F8);
+    d = (ActorVt *)arg0->f4F8;
     if (d != NULL) {
         d->v03();
-        M2C_FIELD(arg0, void **, 0x4F8) = NULL;
+        arg0->f4F8 = 0;
     }
 }
 
@@ -604,9 +604,9 @@ extern "C" void *fn_8013C36C(Obj8040071C *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->f10 = ((u8 *)lbl_8040071C);
         arg0->f14 = ((u8 *)lbl_8040071C) + 0xC;
-        fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x2C), 0x2710);
-        fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x2C), 0x271A);
-        M2C_FIELD(arg0, ActorVt **, 0x2C)->v45(0x1A);
+        fn_801B3A84((s32)arg0->f2C, 0x2710);
+        fn_801B3A84((s32)arg0->f2C, 0x271A);
+        ((ActorVt *)arg0->f2C)->v45(0x1A);
         fn_8000ECA8("[SLG][Think] End Train1.");
         fn_80147574(arg0, 0);
         if (arg1 > 0) {
@@ -745,9 +745,9 @@ fc0=20.0f;
 fc1=80.0f;
 fc2=0.0f;
 fc3=1.0f;
-if(M2C_FIELD(arg0,void**,0x3C)!=0){
+if(((void *)arg0->f3C)!=0){
 f1=fn_80381560(0);
-p=M2C_FIELD(arg0,void**,0x3C);
+p=(void *)arg0->f3C;
 M2C_FIELD(p,f32*,0xBC)=fc0+(M2C_FIELD(sp28,f32*,0)+f1);
 M2C_FIELD(p,f32*,0xC0)=fc1;
 M2C_FIELD(p,f32*,0xC4)=fc2;
@@ -784,9 +784,9 @@ g0=20.0f;
 g1=80.0f;
 g2=0.0f;
 g3=1.0f;
-if(M2C_FIELD(arg0,void**,0x3C)!=0){
+if(((void *)arg0->f3C)!=0){
 f1=fn_80381560(0);
-p=M2C_FIELD(arg0,void**,0x3C);
+p=(void *)arg0->f3C;
 M2C_FIELD(p,f32*,0xBC)=g0+f1;
 M2C_FIELD(p,f32*,0xC0)=g1;
 M2C_FIELD(p,f32*,0xC4)=g2;

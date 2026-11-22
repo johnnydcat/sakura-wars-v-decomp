@@ -195,7 +195,7 @@ void fn_800459EC(Obj803E6078 *arg0, f32 farg0) {
         arg0->f34 = arg0->f34 + fn_80381544(lbl_80571380[0] * (arg0->f44 * farg0));
         arg0->f38 = arg0->f38 + fn_80381544(lbl_80571380[0] * (arg0->f48 * farg0));
     }
-    M2C_FIELD(arg0, u32 *, 0) |= 1;
+    arg0->f0 |= 1;
 }
 
 void fn_80045AD4(Obj803E6078 *arg0) {
@@ -210,7 +210,7 @@ void fn_80045B14(Obj803E6078 *arg0, s32 arg1) {
     M2C_UNK fn_8039EA48(s32, s32, M2C_UNK, M2C_UNK, M2C_UNK);
 
     if (arg0->f0 & 0x10000000) {
-        fn_8039EA48(arg1, arg1, arg0->f30, arg0->f34, M2C_FIELD(arg0, s32 *, 0x38));
+        fn_8039EA48(arg1, arg1, arg0->f30, arg0->f34, arg0->f38);
     }
 }
 

@@ -215,7 +215,7 @@ M2C_UNK fn_800BF080(Obj803EC888 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     fn_8036ECD0(var_r31, &spC, &sp8);
     obj = fn_8000D760(0x40);
     if (obj) obj = fn_80370B34(obj, 0, 0, 0xF2000000, 0, 0, 0);
-    M2C_FIELD(arg0, void **, 0x34) = obj;
+    arg0->f34 = (s32)obj;
     arg0->f3C = spC;
     arg0->f40 = sp8;
     arg0->f44 = spC + (sp1C / sp14);
@@ -240,7 +240,7 @@ extern "C" M2C_UNK fn_800BF1D8(Obj803EC888 *arg0, s32 arg1) {
     VChild *child;
 
     if (arg0 != NULL) {
-        child = M2C_FIELD(arg0, VChild **, 0x34);
+        child = (VChild *)arg0->f34;
         arg0->f10 = lbl_803EC888;
         if (child != NULL) {
             child->v03();

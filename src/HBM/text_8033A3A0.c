@@ -1,32 +1,25 @@
 /* Functions from 0x8033A3A0 to 0x8033AC50, a part of text_80337BC4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/S803387F0.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S8033A3A0: first parameter of fn_8033A3A0, fn_8033A520, fn_8033A5C0 */
+/* S8033A3A0: first parameter of fn_8033A3A0, fn_8033A520, fn_8033A5C0, fn_8033A4B0 (merged) */
 #define S8033A3A0_MEMBERS \
     u8 p0[0x4]; \
     u8 *f4; \
     void *f8; \
     u8 fC; \
     u8 fD; \
-    u8 pE[0x12]; \
+    u8 pE[0x2]; \
+    void *f10; \
+    u8 p14[0x4]; \
+    void *f18; \
+    u8 p1C[0x4]; \
     s32 f20; \
     f32 f24; \
     s32 f28; \
     u8 p2C[0x4]; \
     u32 f30;
 typedef struct S8033A3A0 { S8033A3A0_MEMBERS } S8033A3A0;
-/* S8033A4B0: first parameter of fn_8033A4B0 */
-#define S8033A4B0_MEMBERS \
-    u8 p0[0xD]; \
-    u8 fD; \
-    u8 pE[0x2]; \
-    void *f10; \
-    u8 p14[0x4]; \
-    void *f18; \
-    u8 p1C[0x8]; \
-    f32 f24; \
-    s32 f28;
-typedef struct S8033A4B0 { S8033A4B0_MEMBERS } S8033A4B0;
 /* S8033A620: first parameter of fn_8033A620, fn_8033A840, fn_8033A950, fn_8033AA60 */
 #define S8033A620_MEMBERS \
     u8 p0[0x4]; \
@@ -409,7 +402,7 @@ return 1.0f;
 
 #pragma push
 
-void fn_8033A4B0(S8033A4B0 *arg0) {
+void fn_8033A4B0(S8033A3A0 *arg0) {
     s32 temp_r4;
     void *temp_r5;
 
@@ -620,12 +613,12 @@ void fn_8033A950(S8033A620 *arg0) {
     M2C_FIELD(out, s32 *, 0x1C) = (M2C_FIELD(out, s32 *, 0x1C) & 0xFFFF87FF) | 0x8400;
 }
 
-void fn_8033AA60(void *arg0) {
+void fn_8033AA60(S8033A620 *arg0) {
     void fn_8033A620(S8033A620 *);
     void fn_8033A840(S8033A620 *);
     void fn_8033A950(S8033A620 *);
 
-    switch (*M2C_FIELD(arg0, u16 **, 0x18)) {
+    switch (*((u16 *)arg0->f18)) {
     case 0:
         fn_8033A620(arg0);
         break;
@@ -652,8 +645,8 @@ void fn_8033AAA0(u8 *arg0) {
     u8 *p;
 
     entry = arg0;
-    temp_r30 = M2C_FIELD(entry, u8 **, 0x14);
-    idx = fn_803394C0(M2C_FIELD(entry, s32 *, 0x18));
+    temp_r30 = ((S803387F0 *)entry)->f14;
+    idx = fn_803394C0(((S803387F0 *)entry)->f18);
     fn_803394E0(idx);
     row = (u8 *)lbl_804E7AEC[0] + idx * 0x4C;
     fn_803387F0(entry);
@@ -663,7 +656,7 @@ void fn_8033AAA0(u8 *arg0) {
     if (M2C_FIELD(p, u8 **, 0x408) == entry) {
         M2C_FIELD(p, u8 **, 0x408) = NULL;
     }
-    M2C_FIELD(entry, s32 *, 0x8) = 0;
+    ((S803387F0 *)entry)->f8 = 0;
     M2C_FIELD(temp_r30, s32 *, 0x404) = M2C_FIELD(temp_r30, s32 *, 0x404) - 1;
 }
 
@@ -687,20 +680,20 @@ void fn_8033AB60(s32 arg0) {
     u8 *entry;
 
     entry = (u8 *) lbl_804E7AEC[0] + arg0 * 0x4C;
-    owner = M2C_FIELD(entry, struct Owner **, 8);
+    owner = (struct Owner *)((S8033A3A0 *)entry)->f8;
     if (owner != NULL) {
-        if (M2C_FIELD(entry, s32 *, 0x20) == 0 && M2C_FIELD(M2C_FIELD(entry, void **, 4), u16 *, 0x38) == 0) {
-            if (owner->slots[M2C_FIELD(entry, u8 *, 0xC)][M2C_FIELD(entry, u8 *, 0xD)] == entry) {
-                owner->slots[M2C_FIELD(entry, u8 *, 0xC)][M2C_FIELD(entry, u8 *, 0xD)] = NULL;
+        if (((S8033A3A0 *)entry)->f20 == 0 && M2C_FIELD((void *)((S8033A3A0 *)entry)->f4, u16 *, 0x38) == 0) {
+            if (owner->slots[((S8033A3A0 *)entry)->fC][((S8033A3A0 *)entry)->fD] == entry) {
+                owner->slots[((S8033A3A0 *)entry)->fC][((S8033A3A0 *)entry)->fD] = NULL;
             }
-            M2C_FIELD(entry, u32 *, 0x30) = 4;
+            ((S8033A3A0 *)entry)->f30 = 4;
         }
         fn_8033A150(entry);
-        if (M2C_FIELD(entry, u32 *, 0x30) == 4) {
-            M2C_FIELD(entry, void **, 8) = NULL;
-            fn_803387F0(M2C_FIELD(entry, void **, 4));
-            fn_80339510(M2C_FIELD(M2C_FIELD(entry, void **, 4), void **, 0x18));
-            fn_8035A870(M2C_FIELD(entry, void **, 4));
+        if (((S8033A3A0 *)entry)->f30 == 4) {
+            ((S8033A3A0 *)entry)->f8 = NULL;
+            fn_803387F0((void *)((S8033A3A0 *)entry)->f4);
+            fn_80339510(M2C_FIELD((void *)((S8033A3A0 *)entry)->f4, void **, 0x18));
+            fn_8035A870((void *)((S8033A3A0 *)entry)->f4);
             owner->count--;
             return;
         }

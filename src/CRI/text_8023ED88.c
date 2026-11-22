@@ -118,7 +118,7 @@ error: ((Obj80411EE8 *)arg0)->f2=3; lbl_804552C4[4]=3; return;
  ((Obj80411EE8 *)arg0)->f1C=total;
  if(need>limit) {
  excess=need-limit;
- tail=M2C_FIELD(arg0,u8**,8)+size-excess;
+ tail=((u8 *)((Obj80411EE8 *)arg0)->f8)+size-excess;
  memset(tail,0,excess);
  DCStoreRange(tail,excess);
  }

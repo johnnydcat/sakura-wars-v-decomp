@@ -3,9 +3,16 @@
 /* structs of this unit (struct conversion, hgen) */
 /* S_SavedNode8006103C_80061018: first parameter of SavedNode8006103C */
 #define S_SavedNode8006103C_80061018_MEMBERS \
-    u8 p0[0x10]; \
+    s32 f0; \
+    void *f4; \
+    void *f8; \
+    s32 fC; \
     u32 f10; \
-    void *f14;
+    void *f14; \
+    u8 p18[0x94]; \
+    u32 fAC; \
+    s32 fB0; \
+    s32 fB4;
 typedef struct S_SavedNode8006103C_80061018 { S_SavedNode8006103C_80061018_MEMBERS } S_SavedNode8006103C_80061018;
 /* S80061018: first parameter of fn_80061018 */
 #define S80061018_MEMBERS \
@@ -100,7 +107,7 @@ s32 fn_8006103C(void *arg0,s32 arg1) {
     void *end;
     u32 count,offset;
     void *node;
-    void *self;
+    S_SavedNode8006103C_80061018 *self;
     s32 old1;
     s32 old2;
     u32 i;
@@ -108,22 +115,22 @@ s32 fn_8006103C(void *arg0,s32 arg1) {
     void *group;
     self=arg0; context=arg1;
     old1=fn_8035F198();
-    fn_8035F194(M2C_FIELD(self,u32 *,0xAC)&8);
+    fn_8035F194(self->fAC&8);
     old2=fn_8035F190();
-    fn_8035F18C(M2C_FIELD(self,u32 *,0xAC)&16);
-    i=M2C_FIELD(self,u32 *,0x10);
-    count=M2C_FIELD(M2C_FIELD(self,void **,8),u32 *,0);
+    fn_8035F18C(self->fAC&16);
+    i=self->f10;
+    count=M2C_FIELD(self->f8,u32 *,0);
     offset=i*4;
     for(;i<count;offset+=4,i++) {
-        if(M2C_FIELD(self,s32 *,0)<0 || i==M2C_FIELD(self,u32 *,0)) {
-            group=*(void **)((u8 *)M2C_FIELD(M2C_FIELD(self,void **,8),void **,4)+offset);
+        if(self->f0<0 || i==((u32)self->f0)) {
+            group=*(void **)((u8 *)M2C_FIELD(self->f8,void **,4)+offset);
             node=SavedNode8006103C(self,group,i);
             end=(u8 *)group+0x70;
             for(;node!=end;node=M2C_FIELD(node,void **,0x48)) {
-                if(node!=M2C_FIELD(self,void **,4) && M2C_FIELD(node,s32 *,0x40)==2 &&
-                  ((M2C_FIELD(self,u32 *,0xAC)&1) || fn_8035DE9C(context,M2C_FIELD(node,s32 *,0x30),node,M2C_FIELD(self,s32 *,0xB0),M2C_FIELD(self,s32 *,0xC),M2C_FIELD(self,s32 *,0xB4)))) {
-                    M2C_FIELD(self,u32 *,0x10)=i;
-                    M2C_FIELD(self,void **,0x14)=M2C_FIELD(node,void **,0x48);
+                if(node!=self->f4 && M2C_FIELD(node,s32 *,0x40)==2 &&
+                  ((self->fAC&1) || fn_8035DE9C(context,M2C_FIELD(node,s32 *,0x30),node,self->fB0,self->fC,self->fB4))) {
+                    self->f10=i;
+                    self->f14=M2C_FIELD(node,void **,0x48);
                     fn_8035F194(old1);
                     fn_8035F18C(old2);
                     return 1;

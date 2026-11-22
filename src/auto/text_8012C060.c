@@ -172,7 +172,7 @@ void fn_8012C16C(Obj803FE8A0 *arg0)
     fn_8035E844(M2C_FIELD(lbl_805709A0, s32 *, 0x24), info);
     fn_8035E898(cam, pos);
     pos[1] = 0.0f;
-    key = M2C_FIELD(arg0, u32 *, 0x454);
+    key = (u32)arg0->f454;
     if (lbl_8056FF10 != key)
     {
       lbl_8056FF10 = key;

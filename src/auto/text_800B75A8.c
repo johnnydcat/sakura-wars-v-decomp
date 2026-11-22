@@ -4,11 +4,21 @@
 /* structs of this unit (struct conversion, hgen) */
 /* S_DrawRange800B7CC8_800B75A8: first parameter of DrawRange800B7CC8 */
 #define S_DrawRange800B7CC8_800B75A8_MEMBERS \
-    u8 p0[0x44]; \
+    s32 f0; \
+    f32 f4; \
+    f32 f8; \
+    f32 fC; \
+    f32 f10; \
+    f32 f14; \
+    f32 f18; \
+    f32 f1C; \
+    f32 f20; \
+    f32 f24; \
+    u8 p28[0x1C]; \
     s32 f44; \
     s32 f48;
 typedef struct S_DrawRange800B7CC8_800B75A8 { S_DrawRange800B7CC8_800B75A8_MEMBERS } S_DrawRange800B7CC8_800B75A8;
-/* S800B7980: first parameter of fn_800B7980 */
+/* S800B7980: first parameter of fn_800B7980, fn_800B7C78 (merged) */
 #define S800B7980_MEMBERS \
     u8 p0[0x14]; \
     void *f14; \
@@ -16,7 +26,7 @@ typedef struct S_DrawRange800B7CC8_800B75A8 { S_DrawRange800B7CC8_800B75A8_MEMBE
     s32 f1C; \
     f32 f20;
 typedef struct S800B7980 { S800B7980_MEMBERS } S800B7980;
-/* S800B7AC0: first parameter of fn_800B7AC0 */
+/* S800B7AC0: first parameter of fn_800B7AC0, fn_800B7CC8 (merged) */
 #define S800B7AC0_MEMBERS \
     u8 p0[0x14]; \
     u8 *f14; \
@@ -24,20 +34,6 @@ typedef struct S800B7980 { S800B7980_MEMBERS } S800B7980;
     s32 f1C; \
     f32 f20;
 typedef struct S800B7AC0 { S800B7AC0_MEMBERS } S800B7AC0;
-/* S800B7C78: first parameter of fn_800B7C78 */
-#define S800B7C78_MEMBERS \
-    u8 p0[0x1C]; \
-    s32 f1C; \
-    f32 f20;
-typedef struct S800B7C78 { S800B7C78_MEMBERS } S800B7C78;
-/* S800B7CC8: first parameter of fn_800B7CC8 */
-#define S800B7CC8_MEMBERS \
-    u8 p0[0x14]; \
-    u8 *f14; \
-    u8 p18[0x4]; \
-    s32 f1C; \
-    f32 f20;
-typedef struct S800B7CC8 { S800B7CC8_MEMBERS } S800B7CC8;
 /* Obj803EC4A8: vtable lbl_803EC4A8 (auto/text_800B75A8.c); ctor/dtor fn_800B78EC; base Obj803DF4E0 */
 #define Obj803EC4A8_MEMBERS \
     Obj803DF4E0_MEMBERS
@@ -274,7 +270,7 @@ void *fn_800B78EC(Obj803EC4A8 *arg0, s32 arg1) {
     s32 temp_r5;
 
     if (arg0 != NULL) {
-        temp_r5 = M2C_FIELD(arg0, s32 *, 0x14);
+        temp_r5 = (s32)arg0->f14;
         arg0->f10 = lbl_803EC4A8;
         if (temp_r5 != 0) {
             if ((u32)temp_r5 != 0) {
@@ -282,7 +278,7 @@ void *fn_800B78EC(Obj803EC4A8 *arg0, s32 arg1) {
             }
         }
         if (arg0 != NULL) {
-            M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DF4E0;
+            arg0->f10 = (void *)lbl_803DF4E0;
             arg0->f0 = 0x44414544;
         }
         if (arg1 > 0) {
@@ -335,7 +331,7 @@ arg0->f1C++;
 }
 }
 
-s32 fn_800B7C78(S800B7C78 *arg0, f32 farg0) {
+s32 fn_800B7C78(S800B7980 *arg0, f32 farg0) {
     typedef struct Entry {
         u8 pad0[4];
         f32 unk4;
@@ -361,7 +357,7 @@ static inline void DrawRange800B7CC8(u8 *record,s32 c0,s32 c1,s32 mode,f32 z,f32
  c0,c1,mode,z);
 }
 
-void fn_800B7CC8(S800B7CC8 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4, f32 farg0, f32 farg1, f32 farg2) {
+void fn_800B7CC8(S800B7AC0 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4, f32 farg0, f32 farg1, f32 farg2) {
     M2C_UNK fn_80362950(void *);
     M2C_UNK fn_80362968(void *);
     M2C_UNK fn_803629A8(void *,s32,s32);
@@ -386,31 +382,31 @@ void fn_800B7CC8(S800B7CC8 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4, f32 
         off=i*0x4c;
         if (distance > farg1) break;
         record=arg0->f14+off;
-        if (distance+M2C_FIELD(record,f32*,4)<farg0) {
-            distance+=M2C_FIELD(record,f32*,4);
+        if (distance+((S_DrawRange800B7CC8_800B75A8 *)record)->f4<farg0) {
+            distance+=((S_DrawRange800B7CC8_800B75A8 *)record)->f4;
         } else {
             s32 c0;
             if(distance>=farg0) t0=0.0f;
-            else t0=(farg0-distance)/M2C_FIELD(record,f32*,4);
-            c0=fn_800B81E0(arg0,arg1,arg2,farg0,farg1,t0*M2C_FIELD(record,f32*,4)+distance);
+            else t0=(farg0-distance)/((S_DrawRange800B7CC8_800B75A8 *)record)->f4;
+            c0=fn_800B81E0(arg0,arg1,arg2,farg0,farg1,t0*((S_DrawRange800B7CC8_800B75A8 *)record)->f4+distance);
             record=arg0->f14+off;
-            if(distance+M2C_FIELD(record,f32*,4)<=farg1) t1=1.0f;
-            else t1=(farg1-distance)/M2C_FIELD(record,f32*,4);
-            c1=fn_800B81E0(arg0,arg1,arg2,farg0,farg1,t1*M2C_FIELD(record,f32*,4)+distance);
+            if(distance+((S_DrawRange800B7CC8_800B75A8 *)record)->f4<=farg1) t1=1.0f;
+            else t1=(farg1-distance)/((S_DrawRange800B7CC8_800B75A8 *)record)->f4;
+            c1=fn_800B81E0(arg0,arg1,arg2,farg0,farg1,t1*((S_DrawRange800B7CC8_800B75A8 *)record)->f4+distance);
             record=arg0->f14+off;
-            if(M2C_FIELD(record,s32*,0)==0) {
+            if(((S_DrawRange800B7CC8_800B75A8 *)record)->f0==0) {
                 if(arg4==0) {
                     a=one-t0;
-                    plain[0].x=a*M2C_FIELD(record,f32*,8)+t0*M2C_FIELD(record,f32*,24);
-plain[0].y=a*M2C_FIELD(record,f32*,12)+t0*M2C_FIELD(record,f32*,28);
-plain[1].x=a*M2C_FIELD(record,f32*,16)+t0*M2C_FIELD(record,f32*,32);
-plain[1].y=a*M2C_FIELD(record,f32*,20)+t0*M2C_FIELD(record,f32*,36);
+                    plain[0].x=a*((S_DrawRange800B7CC8_800B75A8 *)record)->f8+t0*((S_DrawRange800B7CC8_800B75A8 *)record)->f18;
+plain[0].y=a*((S_DrawRange800B7CC8_800B75A8 *)record)->fC+t0*((S_DrawRange800B7CC8_800B75A8 *)record)->f1C;
+plain[1].x=a*((S_DrawRange800B7CC8_800B75A8 *)record)->f10+t0*((S_DrawRange800B7CC8_800B75A8 *)record)->f20;
+plain[1].y=a*((S_DrawRange800B7CC8_800B75A8 *)record)->f14+t0*((S_DrawRange800B7CC8_800B75A8 *)record)->f24;
 { struct { f32 v; } b2;
 b2.v=one-t1;
-plain[2].x=b2.v*M2C_FIELD(record,f32*,8)+t1*M2C_FIELD(record,f32*,24);
-plain[2].y=b2.v*M2C_FIELD(record,f32*,12)+t1*M2C_FIELD(record,f32*,28);
-plain[3].x=b2.v*M2C_FIELD(record,f32*,16)+t1*M2C_FIELD(record,f32*,32);
-plain[3].y=b2.v*M2C_FIELD(record,f32*,20)+t1*M2C_FIELD(record,f32*,36);
+plain[2].x=b2.v*((S_DrawRange800B7CC8_800B75A8 *)record)->f8+t1*((S_DrawRange800B7CC8_800B75A8 *)record)->f18;
+plain[2].y=b2.v*((S_DrawRange800B7CC8_800B75A8 *)record)->fC+t1*((S_DrawRange800B7CC8_800B75A8 *)record)->f1C;
+plain[3].x=b2.v*((S_DrawRange800B7CC8_800B75A8 *)record)->f10+t1*((S_DrawRange800B7CC8_800B75A8 *)record)->f20;
+plain[3].y=b2.v*((S_DrawRange800B7CC8_800B75A8 *)record)->f14+t1*((S_DrawRange800B7CC8_800B75A8 *)record)->f24;
 }
 plain[0].z=plain[1].z=plain[2].z=plain[3].z=0.0f;
 plain[0].color=plain[1].color=c0;
@@ -425,16 +421,16 @@ plain[2].color=plain[3].color=c1;
                     fn_80362968(lbl_805709A0);
                 } else {
  a=one-t0;
- textured[0].x=a*M2C_FIELD(record,f32*,8)+t0*M2C_FIELD(record,f32*,24);
-textured[0].y=a*M2C_FIELD(record,f32*,12)+t0*M2C_FIELD(record,f32*,28);
-textured[1].x=a*M2C_FIELD(record,f32*,16)+t0*M2C_FIELD(record,f32*,32);
-textured[1].y=a*M2C_FIELD(record,f32*,20)+t0*M2C_FIELD(record,f32*,36);
+ textured[0].x=a*((S_DrawRange800B7CC8_800B75A8 *)record)->f8+t0*((S_DrawRange800B7CC8_800B75A8 *)record)->f18;
+textured[0].y=a*((S_DrawRange800B7CC8_800B75A8 *)record)->fC+t0*((S_DrawRange800B7CC8_800B75A8 *)record)->f1C;
+textured[1].x=a*((S_DrawRange800B7CC8_800B75A8 *)record)->f10+t0*((S_DrawRange800B7CC8_800B75A8 *)record)->f20;
+textured[1].y=a*((S_DrawRange800B7CC8_800B75A8 *)record)->f14+t0*((S_DrawRange800B7CC8_800B75A8 *)record)->f24;
 { struct { f32 v; } b2;
 b2.v=one-t1;
-textured[2].x=b2.v*M2C_FIELD(record,f32*,8)+t1*M2C_FIELD(record,f32*,24);
-textured[2].y=b2.v*M2C_FIELD(record,f32*,12)+t1*M2C_FIELD(record,f32*,28);
-textured[3].x=b2.v*M2C_FIELD(record,f32*,16)+t1*M2C_FIELD(record,f32*,32);
-textured[3].y=b2.v*M2C_FIELD(record,f32*,20)+t1*M2C_FIELD(record,f32*,36);
+textured[2].x=b2.v*((S_DrawRange800B7CC8_800B75A8 *)record)->f8+t1*((S_DrawRange800B7CC8_800B75A8 *)record)->f18;
+textured[2].y=b2.v*((S_DrawRange800B7CC8_800B75A8 *)record)->fC+t1*((S_DrawRange800B7CC8_800B75A8 *)record)->f1C;
+textured[3].x=b2.v*((S_DrawRange800B7CC8_800B75A8 *)record)->f10+t1*((S_DrawRange800B7CC8_800B75A8 *)record)->f20;
+textured[3].y=b2.v*((S_DrawRange800B7CC8_800B75A8 *)record)->f14+t1*((S_DrawRange800B7CC8_800B75A8 *)record)->f24;
 }
 textured[0].z=textured[1].z=textured[2].z=textured[3].z=0.0f;
 textured[0].color=textured[1].color=c0;
@@ -453,7 +449,7 @@ textured[2].color=textured[3].color=c1;
                     fn_80362428(textured,4,arg3);
                     fn_80362968(lbl_805709A0);
                 }
-            } else if(M2C_FIELD(record,s32*,0)==1) {
+            } else if(((S_DrawRange800B7CC8_800B75A8 *)record)->f0==1) {
                 { struct { f32 v; } u0;
                 u0.v=one-t0;
 DrawRange800B7CC8(record,c0,c1,arg3,farg2,t0,one-t1,t1,u0.v);

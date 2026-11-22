@@ -13,7 +13,8 @@ typedef struct S_SelValue8013AC4C_80141A98 { S_SelValue8013AC4C_80141A98_MEMBERS
     s32 f1C; \
     s32 f20; \
     s32 f24; \
-    u8 p28[0xC]; \
+    s32 f28; \
+    u8 p2C[0x8]; \
     f32 f34; \
     f32 f38; \
     s32 f3C; \
@@ -130,7 +131,7 @@ void *fn_80141A98(Obj80401190 *arg0) {
     M2C_UNK fn_801CD6E4(void *);
 
     fn_801CD6E4(arg0);
-    M2C_FIELD(arg0, u8 **, 0x10) = ((u8 *)lbl_80401190);
+    arg0->f10 = ((u8 *)lbl_80401190);
     arg0->f1C = 0;
     arg0->f20 = 0;
     arg0->f24 = 0;
@@ -224,7 +225,7 @@ extern "C" s32 fn_80141BE0(S80141B3C *arg0, void *arg1, s32 arg2, s32 arg3, s32 
     M2C_FIELD(arg0, Pos64_80141BE0 *, 0x14).i.hi = w4.i.hi;
     M2C_FIELD(arg0, Pos64_80141BE0 *, 0x14).i.lo = w4.i.lo;
     for (i = 0, p = (u8 *) arg0; i < 3; i++, p += 4) {
-        M2C_FIELD(p, s32 *, 0x28) = ((Fn99C) fn_801CD99C)(arg0);
+        ((S80141B3C *)p)->f28 = ((Fn99C) fn_801CD99C)(arg0);
     }
     w5.v = fn_803AD5E0((u8 *) arg0 + 0x14, 0);
     M2C_FIELD(arg0, Pos64_80141BE0 *, 0x14).i.lo = w5.i.lo;

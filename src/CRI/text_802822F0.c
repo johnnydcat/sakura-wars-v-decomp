@@ -19,7 +19,7 @@
     u8 p20B0[0x4]; \
     s32 f20B4;
 typedef struct S_criProcess8026E334_802822F0 { S_criProcess8026E334_802822F0_MEMBERS } S_criProcess8026E334_802822F0;
-/* S802822F0: first parameter of fn_802822F0 */
+/* S802822F0: first parameter of fn_802822F0, fn_80282D64 (merged) */
 #define S802822F0_MEMBERS \
     s32 f0; \
     s32 f4; \
@@ -29,11 +29,6 @@ typedef struct S_criProcess8026E334_802822F0 { S_criProcess8026E334_802822F0_MEM
     s32 f14; \
     s32 f18;
 typedef struct S802822F0 { S802822F0_MEMBERS } S802822F0;
-/* S80282D64: first parameter of fn_80282D64 */
-#define S80282D64_MEMBERS \
-    u8 p0[0x10]; \
-    s32 f10;
-typedef struct S80282D64 { S80282D64_MEMBERS } S80282D64;
 /* .bss of this file (0x8048A020-0x8048A028), in ROM order */
 s32 lbl_8048A020[2] = {0};
 
@@ -235,7 +230,7 @@ s32 fn_80282314(Obj803D1C28 *arg0, s32 *arg1) {
  void *p;
  *arg1=arg0->f2680;
  if(arg0->f2680==0) return 0;
- if(M2C_FIELD(arg0,u32 *,0x964)<arg0->f2698) {
+ if(((u32)arg0->f964)<arg0->f2698) {
  p=lbl_8047726C[0];
  if(p) {
  M2C_FIELD(lbl_80415384,void **,0xC)=arg0;
@@ -244,7 +239,7 @@ s32 fn_80282314(Obj803D1C28 *arg0, s32 *arg1) {
  }
  return 1;
  }
- if(M2C_FIELD(arg0,u32 *,0x960)>=arg0->f2688) {
+ if(((u32)arg0->f960)>=arg0->f2688) {
  p=lbl_8047726C[0];
  if(p) {
  M2C_FIELD(lbl_80415384,void **,0xC)=arg0;
@@ -714,7 +709,7 @@ s32 fn_80282D40(S8024D19C *arg0, s32 arg1, s32 *arg2) {
     return 0;
 }
 
-s32 fn_80282D64(S80282D64 *arg0, s32 arg1, s32 *arg2) {
+s32 fn_80282D64(S802822F0 *arg0, s32 arg1, s32 *arg2) {
     s32 fn_80285E3C(void *, s32, s32 *);
     s32 state;
 

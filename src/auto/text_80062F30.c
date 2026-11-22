@@ -194,7 +194,7 @@ void *fn_8006343C(Obj803E70E0 *arg0, u32 arg1) {
         if (obj != 0) {
             obj = (s32) fn_800604DC((void *) obj);
         }
-        *(s32 *) (M2C_FIELD(arg0, u8 **, 4) + off) = obj;
+        *(s32 *) (arg0->f4 + off) = obj;
     }
     return arg0;
 }
@@ -206,7 +206,7 @@ extern "C" void *fn_800634D8(Obj803E70E0 *arg0,s32 arg1){
  s32 zero;
  if(arg0){
  arg0->f8=lbl_803E70E0;
- if(M2C_FIELD(arg0,void **,4)){
+ if(arg0->f4){
  zero=0;
  for(i=0;i<arg0->f0;i++){
  if(M2C_FIELD(arg0,DelObjE0 ***,4)[i]){

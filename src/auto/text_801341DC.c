@@ -366,27 +366,27 @@ if(direction<0) arg0->f78=-0x2000;
 else arg0->f78=0x2000;
 owner=arg0->f4C;
 threshold=fn_80381544(182.04445f);
-if(fn_80381560((s32)fn_8039DF18((f32)(arg0->f78-M2C_FIELD(owner,s32 *,0x4CC))))<(f32)threshold) arg0->f70=1;
+if(fn_80381560((s32)fn_8039DF18((f32)(arg0->f78-((Obj803FF960 *)owner)->f4CC)))<(f32)threshold) arg0->f70=1;
 else {
-fn_801B3A84(M2C_FIELD(arg0,s32 *,0x4C),0x2A94);
+fn_801B3A84((s32)arg0->f4C,0x2A94);
 owner=arg0->f4C;
-if(!M2C_FIELD(owner,void **,0x21C)) id=0;
+if(!((Obj803FF960 *)owner)->f21C) id=0;
 else {
 index=fn_801B2D10(owner,0x28);
-table=M2C_FIELD(owner,void **,0x21C);
+table=((Obj803FF960 *)owner)->f21C;
 if(index>=M2C_FIELD(M2C_FIELD(table,void **,0x18),u32 *,8)) entry=0;
 else entry=M2C_FIELD(table,u8 **,0x1C)+index*12;
 if(entry) { if(!M2C_FIELD(entry,u8 *,9)) id=0; else id=M2C_FIELD(entry,s32 *,4); } else id=0;
 }
 effect=fn_801B3700(arg0->f4C,id,0x2A94,0);
-fn_8039E270((u8 *)effect+0x114,M2C_FIELD(arg0,u8 **,0x4C)+0x368);
+fn_8039E270((u8 *)effect+0x114,((u8 *)arg0->f4C)+0x368);
 M2C_FIELD(effect,u32 *,0xE8)|=0xA;
 if(direction<0) {
 SelectionSet(effect,0x64);
-fn_801B2C3C(M2C_FIELD(arg0,s32 *,0x4C),0x16,0x43);
+fn_801B2C3C((s32)arg0->f4C,0x16,0x43);
 } else {
 SelectionSet(effect,0x65);
-fn_801B2C3C(M2C_FIELD(arg0,s32 *,0x4C),0x16,0x44);
+fn_801B2C3C((s32)arg0->f4C,0x16,0x44);
 }
 ActorVt_v44_19(arg0->f4C);
 }
@@ -676,7 +676,7 @@ extern "C" void *fn_80134EB4(Obj803FF848 *arg0, void *arg1, s32 arg2, s32 arg3, 
     if (fn_80381560((s32) fn_8039DF18((f32) (arg0->f6C - M2C_FIELD(actor, s32 *, 0x4CC)))) < (f32) n) {
         arg0->f68 = 1;
     } else {
-        M2C_FIELD(arg0, ActorVt **, 0x4C)->v44(0x19, 1, -1);
+        ((ActorVt *)arg0->f4C)->v44(0x19, 1, -1);
     }
     return arg0;
 }
@@ -725,7 +725,7 @@ extern "C" void fn_80135088(Obj803FF848 *arg0) {
     case 0:
         p = arg0->f4C;
         if (fn_801341DC(p, arg0->f6C, (u8 *) p + 0x4CC, (u8 *) arg0 + 0x70) != 0) {
-            M2C_FIELD(arg0, ActorVt **, 0x4C)->v45(0x19);
+            ((ActorVt *)arg0->f4C)->v45(0x19);
             arg0->f68 = 1;
         }
         break;

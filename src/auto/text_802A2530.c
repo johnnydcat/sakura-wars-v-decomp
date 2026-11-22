@@ -8,85 +8,21 @@
     u8 p0[0x10]; \
     s32 f10;
 typedef struct S802A2530 { S802A2530_MEMBERS } S802A2530;
-/* S802A25B0: first parameter of fn_802A25B0 */
+/* S802A25B0: first parameter of fn_802A25B0, fn_802A2600, fn_802A2630, fn_802A2640, fn_802A2650, fn_802A2660, fn_802A2670, fn_802A2680, fn_802A2690, fn_802A26A0, fn_802A26B0, fn_802A26C0, fn_802A26E0, fn_802A26F0 (merged) */
+struct S802A2CE0;
 #define S802A25B0_MEMBERS \
     u8 p0[0x4]; \
-    s32 f4;
+    struct S802A2CE0 *f4;
 typedef struct S802A25B0 { S802A25B0_MEMBERS } S802A25B0;
-/* S802A2600: first parameter of fn_802A2600 */
-#define S802A2600_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
-typedef struct S802A2600 { S802A2600_MEMBERS } S802A2600;
 /* S802A2610: first parameter of fn_802A2610 */
 #define S802A2610_MEMBERS \
     u8 p0[0x4]; \
     void *f4;
 typedef struct S802A2610 { S802A2610_MEMBERS } S802A2610;
-/* S802A2630: first parameter of fn_802A2630 */
-#define S802A2630_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
-typedef struct S802A2630 { S802A2630_MEMBERS } S802A2630;
-/* S802A2640: first parameter of fn_802A2640 */
-#define S802A2640_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
-typedef struct S802A2640 { S802A2640_MEMBERS } S802A2640;
-/* S802A2650: first parameter of fn_802A2650 */
-#define S802A2650_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
-typedef struct S802A2650 { S802A2650_MEMBERS } S802A2650;
-/* S802A2660: first parameter of fn_802A2660 */
-#define S802A2660_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
-typedef struct S802A2660 { S802A2660_MEMBERS } S802A2660;
-/* S802A2670: first parameter of fn_802A2670 */
-#define S802A2670_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
-typedef struct S802A2670 { S802A2670_MEMBERS } S802A2670;
-/* S802A2680: first parameter of fn_802A2680 */
-#define S802A2680_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
-typedef struct S802A2680 { S802A2680_MEMBERS } S802A2680;
-/* S802A2690: first parameter of fn_802A2690 */
-#define S802A2690_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
-typedef struct S802A2690 { S802A2690_MEMBERS } S802A2690;
-/* S802A26A0: first parameter of fn_802A26A0 */
-#define S802A26A0_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
-typedef struct S802A26A0 { S802A26A0_MEMBERS } S802A26A0;
-/* S802A26B0: first parameter of fn_802A26B0 */
-#define S802A26B0_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
-typedef struct S802A26B0 { S802A26B0_MEMBERS } S802A26B0;
-/* S802A26C0: first parameter of fn_802A26C0 */
-#define S802A26C0_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
-typedef struct S802A26C0 { S802A26C0_MEMBERS } S802A26C0;
 /* S802A26D0: first parameter of fn_802A26D0 */
 #define S802A26D0_MEMBERS
 typedef struct S802A26D0 { u8 unused; } S802A26D0;
-/* S802A26E0: first parameter of fn_802A26E0 */
-#define S802A26E0_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
-typedef struct S802A26E0 { S802A26E0_MEMBERS } S802A26E0;
-/* S802A26F0: first parameter of fn_802A26F0 */
-#define S802A26F0_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
-typedef struct S802A26F0 { S802A26F0_MEMBERS } S802A26F0;
-/* S802A2BF0: first parameter of fn_802A2BF0 */
+/* S802A2BF0: first parameter of fn_802A2BF0, fn_802A2CD0 (merged) */
 #define S802A2BF0_MEMBERS \
     u8 p0[0x28]; \
     s32 f28; \
@@ -97,32 +33,17 @@ typedef struct S802A26F0 { S802A26F0_MEMBERS } S802A26F0;
     s32 f3C; \
     s32 f40;
 typedef struct S802A2BF0 { S802A2BF0_MEMBERS } S802A2BF0;
-/* S802A2CD0: first parameter of fn_802A2CD0 */
-#define S802A2CD0_MEMBERS \
-    u8 p0[0x28]; \
-    s32 f28;
-typedef struct S802A2CD0 { S802A2CD0_MEMBERS } S802A2CD0;
-/* S802A2CE0: first parameter of fn_802A2CE0, fn_802A2F00, fn_802A2FF0, fn_802A3100 */
+/* S802A2CE0: first parameter of fn_802A2CE0, fn_802A2F00, fn_802A2FF0, fn_802A3100, fn_802A2DD0, fn_802A3A70 (merged) */
 #define S802A2CE0_MEMBERS \
     u8 p0[0x6]; \
     u16 f6;
 typedef struct S802A2CE0 { S802A2CE0_MEMBERS } S802A2CE0;
-/* S802A2DD0: first parameter of fn_802A2DD0 */
-#define S802A2DD0_MEMBERS \
-    u8 p0[0x6]; \
-    u16 f6;
-typedef struct S802A2DD0 { S802A2DD0_MEMBERS } S802A2DD0;
 /* S802A3920: first parameter of fn_802A3920 */
 #define S802A3920_MEMBERS \
     u8 p0[0x2C]; \
     s32 f2C; \
     s32 *f30;
 typedef struct S802A3920 { S802A3920_MEMBERS } S802A3920;
-/* S802A3A70: first parameter of fn_802A3A70 */
-#define S802A3A70_MEMBERS \
-    u8 p0[0x6]; \
-    u16 f6;
-typedef struct S802A3A70 { S802A3A70_MEMBERS } S802A3A70;
 /* S802A3B70: first parameter of fn_802A3B70 */
 #define S802A3B70_MEMBERS \
     u8 p0[0x18]; \
@@ -284,7 +205,7 @@ void fn_802A25E0(Obj804159E8 *arg0) {
     arg0->f9 = 0;
 }
 
-u32 fn_802A2600(S802A2600 *arg0) {
+u32 fn_802A2600(S802A25B0 *arg0) {
     s32 fn_802A3630();
     return fn_802A3630(arg0->f4);
 }
@@ -305,52 +226,52 @@ s32 arg1;
     fn_802A3920(temp_r3, M2C_FIELD(temp_r3, s32 *, 0x34), arg1);
 }
 
-void fn_802A2630(S802A2630 *arg0) {
+void fn_802A2630(S802A25B0 *arg0) {
     M2C_UNK fn_802A2CE0();
     fn_802A2CE0(arg0->f4);
 }
 
-void fn_802A2640(S802A2640 *arg0) {
+void fn_802A2640(S802A25B0 *arg0) {
     s32 fn_802A2DD0();
     fn_802A2DD0(arg0->f4);
 }
 
-s32 fn_802A2650(S802A2650 *arg0, s32 arg1, void *arg2) {
+s32 fn_802A2650(S802A25B0 *arg0, s32 arg1, void *arg2) {
     s32 fn_802A2F00();
     return fn_802A2F00(arg0->f4, arg1, arg2);
 }
 
-void fn_802A2660(S802A2660 *arg0) {
+void fn_802A2660(S802A25B0 *arg0) {
     M2C_UNK fn_802A2FF0();
     fn_802A2FF0(arg0->f4);
 }
 
-void fn_802A2670(S802A2670 *arg0) {
+void fn_802A2670(S802A25B0 *arg0) {
     M2C_UNK fn_802A3100();
     fn_802A3100(arg0->f4);
 }
 
-s32 fn_802A2680(S802A2680 *arg0, u32 index, void *out) {
+s32 fn_802A2680(S802A25B0 *arg0, u32 index, void *out) {
     s32 fn_802A3290();
     return fn_802A3290(arg0->f4, index, out);
 }
 
-s32 fn_802A2690(S802A2690 *arg0, void *arg1) {
+s32 fn_802A2690(S802A25B0 *arg0, void *arg1) {
     s32 fn_802A35A0();
     return fn_802A35A0(arg0->f4, arg1);
 }
 
-s32 fn_802A26A0(S802A26A0 *arg0, s32 arg1, void *arg2) {
+s32 fn_802A26A0(S802A25B0 *arg0, s32 arg1, void *arg2) {
     s32 fn_802A31E0();
     return fn_802A31E0(arg0->f4, arg1, arg2);
 }
 
 s32 fn_802A26B0(void *arg0, s32 arg1, s32 *arg2) {
     M2C_UNK fn_802A3350();
-    return fn_802A3350(((S802A26B0 *)arg0)->f4, arg1, arg2);
+    return fn_802A3350(((S802A25B0 *)arg0)->f4, arg1, arg2);
 }
 
-s32 fn_802A26C0(S802A26C0 *arg0, u32 arg1, u32 arg2, void *out) {
+s32 fn_802A26C0(S802A25B0 *arg0, u32 arg1, u32 arg2, void *out) {
     s32 fn_802A3460();
     return fn_802A3460(arg0->f4, arg1, arg2, out);
 }
@@ -360,12 +281,12 @@ s32 fn_802A26D0(void *arg0) {
     return fn_802A36C0(M2C_FIELD(arg0, const FileView **, 4));
 }
 
-s32 fn_802A26E0(S802A26E0 *arg0, u32 index, void *out) {
+s32 fn_802A26E0(S802A25B0 *arg0, u32 index, void *out) {
     M2C_UNK fn_802A3700();
     return fn_802A3700(arg0->f4, index, out);
 }
 
-s32 fn_802A26F0(S802A26F0 *arg0, u32 index, u32 entry, void *out) {
+s32 fn_802A26F0(S802A25B0 *arg0, u32 index, u32 entry, void *out) {
     s32 fn_802A3800();
     return fn_802A3800(arg0->f4, index, entry, out);
 }
@@ -521,7 +442,7 @@ void fn_802A2C20(RsarHeader *arg0, const RsarHeader *arg1) {
     }
 }
 
-void fn_802A2CD0(S802A2CD0 *arg0, s32 arg1) {
+void fn_802A2CD0(S802A2BF0 *arg0, s32 arg1) {
     arg0->f28 = (s32) (arg1 + 8);
 }
 
@@ -566,7 +487,7 @@ h=arg0->header;
 table=fn_802AFB70(h->unk0,h->unk4,h);
 if(table==NULL) e=NULL;
 else if(arg1>=table->count) e=NULL;
-else if(((S802A2DD0 *)arg0)->f6>=0x101) e=fn_802AFB70(table->refs[arg1].type,table->refs[arg1].offset,arg0->header);
+else if(((S802A2CE0 *)arg0)->f6>=0x101) e=fn_802AFB70(table->refs[arg1].type,table->refs[arg1].offset,arg0->header);
 else { e=(const u8*)table; e=(const u8*)M2C_FIELD(e+arg1*8,s32*,8); e=e+(u32)arg0->header; }
 if(e==NULL) return 0;
 arg2[0]=M2C_FIELD(e,s32*,4);
@@ -575,7 +496,7 @@ arg2[2]=e[0x2A];
 arg2[3]=e[0x15];
 arg2[4]=e[0x14];
 arg2[5]=e[0x17];
-if(((S802A2DD0 *)arg0)->f6>=0x102) { arg2[6]=e[0x28]; arg2[7]=e[0x29]; }
+if(((S802A2CE0 *)arg0)->f6>=0x102) { arg2[6]=e[0x28]; arg2[7]=e[0x29]; }
 else {arg2[6]=1;arg2[7]=0;}
 return 1;
 }
@@ -931,7 +852,7 @@ s32 fn_802A3A70(FileView * __restrict arg0, s32 arg1, void *arg2) {
     if (arg1 >= table->count) {
         return 0;
     }
-    if (((S802A3A70 *)arg0)->f6 >= 0x101) {
+    if (((S802A2CE0 *)arg0)->f6 >= 0x101) {
         entry = &table->refs[arg1];
         e = fn_802AFB70(entry->type, entry->offset, arg0->header);
         if (e == NULL) {
