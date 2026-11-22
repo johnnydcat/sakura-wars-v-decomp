@@ -1,6 +1,12 @@
 /* Functions from 0x800FD364 to 0x800FD7E8, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
+/* Obj803F9AA0_f21C: object pointed to by Obj803F9AA0.f21C (pointee struct, s52) */
+#define Obj803F9AA0_f21C_MEMBERS \
+    u8 p0[0x18]; \
+    void *f18; \
+    u8 *f1C;
+typedef struct Obj803F9AA0_f21C { Obj803F9AA0_f21C_MEMBERS } Obj803F9AA0_f21C;
 /* Obj803F9A40: vtable lbl_803F9A40 (auto/text_800FD364.c) */
 #define Obj803F9A40_MEMBERS \
     u8 p0[0x4C]; \
@@ -15,9 +21,9 @@ typedef struct Obj803F9A40 { Obj803F9A40_MEMBERS } Obj803F9A40;
     u8 p14[0x20]; \
     u8 *f34; \
     u8 p38[0x1E4]; \
-    void *f21C; \
+    struct Obj803F9AA0_f21C *f21C; \
     u8 p220[0x24C]; \
-    void *f46C; \
+    struct S801B3040 *f46C; \
     u8 p470[0x5C]; \
     s32 f4CC;
 typedef struct Obj803F9AA0 { Obj803F9AA0_MEMBERS } Obj803F9AA0;
@@ -177,7 +183,7 @@ s32 fn_800FD468(Obj803F9AA0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_801B3A84(s32, s32);
     extern void *lbl_8056FF68;
     void *p;
-    void *tbl;
+    Obj803F9AA0_f21C *tbl;
     u32 idx;
     s32 val;
     u8 *ent;
@@ -192,10 +198,10 @@ s32 fn_800FD468(Obj803F9AA0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
         } else {
             idx = fn_801B2D10(arg0, 0x2A);
             tbl = arg0->f21C;
-            if (idx >= M2C_FIELD(M2C_FIELD(tbl, void **, 0x18), u32 *, 8)) {
+            if (idx >= M2C_FIELD(tbl->f18, u32 *, 8)) {
                 ent = NULL;
             } else {
-                ent = M2C_FIELD(tbl, u8 **, 0x1C) + idx * 12;
+                ent = tbl->f1C + idx * 12;
             }
             if (ent != NULL) {
                 if (ent[9] == 0) {
@@ -208,7 +214,7 @@ s32 fn_800FD468(Obj803F9AA0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
             }
         }
         p = fn_801B3700(arg0, val, 0x4E20, 0);
-        M2C_FIELD(arg0, void **, 0x4CC) = p;
+        arg0->f4CC = (s32)p;
         fn_801B3040(p, M2C_FIELD(arg0->f46C, s32 *, 0x90), -1);
         break;
     case 14:

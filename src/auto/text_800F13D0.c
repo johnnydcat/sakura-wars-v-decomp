@@ -1,10 +1,17 @@
 /* Functions from 0x800F13D0 to 0x800F1AC0, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/S801B3040.h"
 /* structs of this unit (struct conversion, hgen) */
+/* S_GetParam_800F14E4_800F13D0_f21C: object pointed to by S_GetParam_800F14E4_800F13D0.f21C (pointee struct, s52) */
+#define S_GetParam_800F14E4_800F13D0_f21C_MEMBERS \
+    u8 p0[0x18]; \
+    void *f18; \
+    void *f1C;
+typedef struct S_GetParam_800F14E4_800F13D0_f21C { S_GetParam_800F14E4_800F13D0_f21C_MEMBERS } S_GetParam_800F14E4_800F13D0_f21C;
 /* S_GetParam_800F14E4_800F13D0: first parameter of GetParam_800F14E4 */
 #define S_GetParam_800F14E4_800F13D0_MEMBERS \
     u8 p0[0x21C]; \
-    void *f21C;
+    struct S_GetParam_800F14E4_800F13D0_f21C *f21C;
 typedef struct S_GetParam_800F14E4_800F13D0 { S_GetParam_800F14E4_800F13D0_MEMBERS } S_GetParam_800F14E4_800F13D0;
 /* Obj803F80A0: vtable lbl_803F80A0 (auto/text_800F13D0.c) */
 #define Obj803F80A0_MEMBERS
@@ -168,7 +175,7 @@ static inline void *GetCamera_800F14E4(void) {
 
 static inline s32 GetParam_800F14E4(u8 *owner, s32 key) {
     u32 fn_801B2D10(void *, s32);
-    void *table;
+    S_GetParam_800F14E4_800F13D0_f21C *table;
     void *entry;
     u32 index;
     if (((S_GetParam_800F14E4_800F13D0 *)owner)->f21C == NULL) {
@@ -176,8 +183,8 @@ static inline s32 GetParam_800F14E4(u8 *owner, s32 key) {
     }
     index = fn_801B2D10(owner, key);
     table = ((S_GetParam_800F14E4_800F13D0 *)owner)->f21C;
-    if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) entry = NULL;
-    else entry = (u8 *) M2C_FIELD(table, void **, 0x1C) + index * 12;
+    if (index >= M2C_FIELD(table->f18, u32 *, 8)) entry = NULL;
+    else entry = (u8 *) table->f1C + index * 12;
     if (entry) {
         if (M2C_FIELD(entry, u8 *, 9) == 0) return 0;
         return M2C_FIELD(entry, s32 *, 4);
@@ -218,7 +225,7 @@ void fn_800F14E4(void *arg0) {
     u8 *actor;
 
     Self *self;
-    void *eff;
+    S801B3040 *eff;
     s32 ang;
     u16 raw;
     s32 rawi;
@@ -285,7 +292,7 @@ u8 *src=M2C_FIELD(owner,u8**,0x46C); if(src) {fn_801C8D28(src);matrix=src+0x150;
                 angle, distance, lbl_805723E0);
             eff = fn_801B3700(self->owner, value, self->mode + 0x2774, 0);
             if (eff != NULL) {
-                M2C_FIELD(eff, f32 *, 0xFC) = angle;
+                eff->fFC = angle;
                 fn_801B3040(eff, M2C_FIELD(actor, s32 *, 0x90), -1);
             }
         }

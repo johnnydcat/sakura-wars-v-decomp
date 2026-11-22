@@ -1,6 +1,17 @@
 /* Functions from 0x80031164 to 0x800316E0, a part of text_80031164.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
+/* Obj803E5860_f2C_f8: object pointed to by Obj803E5860_f2C.f8 (pointee struct, s52) */
+#define Obj803E5860_f2C_f8_MEMBERS \
+    u32 f0; \
+    void **f4;
+typedef struct Obj803E5860_f2C_f8 { Obj803E5860_f2C_f8_MEMBERS } Obj803E5860_f2C_f8;
+/* Obj803E5860_f2C: object pointed to by Obj803E5860.f2C (pointee struct, s52) */
+#define Obj803E5860_f2C_MEMBERS \
+    u32 f0; \
+    u32 f4; \
+    struct Obj803E5860_f2C_f8 *f8;
+typedef struct Obj803E5860_f2C { Obj803E5860_f2C_MEMBERS } Obj803E5860_f2C;
 /* S_SetColorRaw_800312B0_80031164: first parameter of SetColorRaw_800312B0 */
 #define S_SetColorRaw_800312B0_80031164_MEMBERS \
     u8 p0[0x30]; \
@@ -15,7 +26,7 @@ typedef struct S_SetColorRaw_800312B0_80031164 { S_SetColorRaw_800312B0_80031164
     void *f4; \
     u8 p8[0x20]; \
     s32 f28; \
-    void *f2C;
+    struct Obj803E5860_f2C *f2C;
 typedef struct Obj803E5860 { Obj803E5860_MEMBERS } Obj803E5860;
 extern void *lbl_803E5860[16];
 
@@ -171,18 +182,18 @@ M2C_UNK fn_8039E528(f32*,void*);
 f32 pos[4];
 void *owner=M2C_FIELD(lbl_805709A0,void**,0x24);
 if(owner) {
-void *track; f32 t,previous; s32 found; s32 i;
+Obj803E5860_f2C_f8 *track; f32 t,previous; s32 found; s32 i;
 fn_8039E528(pos,arg1);
 t=fn_80377728(pos,(u8*)owner+0xC0);
-track=M2C_FIELD(((Obj803E5860 *)arg0)->f2C,void**,8);
+track=(((Obj803E5860 *)arg0)->f2C)->f8;
 previous=0.0f; found=0;
-for(i=0;i<SwapU32_80048E44(M2C_FIELD(track,u32*,0));i++) {
-f32 *p=M2C_FIELD(M2C_FIELD(track,void***,4)[i],f32**,4);
+for(i=0;i<SwapU32_80048E44(track->f0);i++) {
+f32 *p=M2C_FIELD(track->f4[i], f32**, 4);
 if(t<=SwapF32Pair_8005F35C(p)) {
 if(i==0) {
 SetColorRaw_800312B0(arg0,SwapF32Pair_8005F35C(p+1),SwapF32Pair_8005F35C(p+2),SwapF32Pair_8005F35C(p+3),SwapF32Pair_8005F35C(p+4));
 } else {
-f32 *q=M2C_FIELD(M2C_FIELD(track,void***,4)[(u32)(i-1)],f32**,4);
+f32 *q=M2C_FIELD(track->f4[(u32)(i-1)], f32**, 4);
 f32 ratio=(t-previous)/(SwapF32Pair_8005F35C(p)-previous);
 SetColorRaw_800312B0(arg0,
 ratio*(SwapF32Pair_8005F35C(p+1)-SwapF32Pair_8005F35C(q+1))+SwapF32Pair_8005F35C(q+1),
@@ -195,7 +206,7 @@ found=1; break;
 previous=SwapF32Pair_8005F35C(p);
 }
 if(!found) {
-f32 *p=M2C_FIELD(M2C_FIELD(track,void***,4)[(u32)(SwapU32_80048E44(M2C_FIELD(track,u32*,0))-1)],f32**,4);
+f32 *p=M2C_FIELD(track->f4[(u32)(SwapU32_80048E44(track->f0)-1)], f32**, 4);
 SetColorRaw_800312B0(arg0,SwapF32Pair_8005F35C(p+1),SwapF32Pair_8005F35C(p+2),SwapF32Pair_8005F35C(p+3),SwapF32Pair_8005F35C(p+4));
 }
 }
@@ -205,17 +216,17 @@ void fn_80031624(Obj803E5860 *arg0) {
     M2C_UNK fn_80022E7C();
     u32 raw2;
     u32 raw;
-    void *obj;
+    Obj803E5860_f2C *obj;
 
-    if (M2C_FIELD(arg0, s32 *, 0) & 0x10000000) {
+    if ((s32)arg0->f0 & 0x10000000) {
         obj = arg0->f2C;
-        raw = M2C_FIELD(obj, u32 *, 0x0);
+        raw = obj->f0;
         if ((s32) (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 0) {
-            raw2 = M2C_FIELD(obj, u32 *, 0x4);
+            raw2 = obj->f4;
             fn_80022E7C(arg0, arg0->f28, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), (u8 *) arg0 + 0x30, 0);
-            M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), u16 *, 0x58) |= 2;
+            M2C_FIELD((void *)arg0->f28, u16 *, 0x58) |= 2;
         } else {
-            raw2 = M2C_FIELD(obj, u32 *, 0x4);
+            raw2 = obj->f4;
             fn_80022E7C(arg0, arg0->f28 + 0x10, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), (u8 *) arg0 + 0x30, 0);
         }
     }

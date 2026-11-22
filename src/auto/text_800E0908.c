@@ -1,6 +1,29 @@
 /* Functions from 0x800E0908 to 0x800E15CC, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803EDC10.h"
+#include "cls/Obj80439668.h"
+#include "cls/Obj80439418.h"
+/* structs of this unit (struct conversion, hgen) */
+/* R_fn_802B8B90_f0: object pointed to by R_fn_802B8B90.f0 (pointee struct, s52); merged with 1 other struct of this unit with a compatible layout (s52) */
+#define R_fn_802B8B90_f0_MEMBERS \
+    u16 f0; \
+    u16 f2; \
+    s32 f4; \
+    s32 f8; \
+    s32 fC; \
+    s32 f10; \
+    s32 f14; \
+    s32 f18; \
+    f32 f1C; \
+    u8 f20; \
+    u8 f21; \
+    u8 f22;
+typedef struct R_fn_802B8B90_f0 { R_fn_802B8B90_f0_MEMBERS } R_fn_802B8B90_f0;
+/* R_fn_802B8B90: object returned by fn_802B8B90 (s52) */
+#define R_fn_802B8B90_MEMBERS \
+    struct R_fn_802B8B90_f0 *f0; \
+    struct R_fn_802B8B90_f0 *f4;
+typedef struct R_fn_802B8B90 { R_fn_802B8B90_MEMBERS } R_fn_802B8B90;
 extern const u8 lbl_803BA6D8[];
 
 extern u8 lbl_803B9758[];
@@ -195,7 +218,7 @@ void *fn_800E0908(Obj803EDC10 *arg0, s32 arg1) {
  void *fn_8001480C(void *, s32);
  u32 VIGetTvFormat(void);
 
- void *p;
+ Obj803DFCB0 *p;
  fn_800177E8(arg0,arg1);
  arg0->f10=((M2C_UNK *)lbl_803EDC10);
  arg0->f34=0;
@@ -205,7 +228,7 @@ void *fn_800E0908(Obj803EDC10 *arg0, s32 arg1) {
  p=fn_8000D760(0x218);
  if(p) p=fn_8001480C(p,0);
  arg0->f48=p;
- M2C_FIELD(arg0,s32 *,76)=0;
+ arg0->f4C = 0;
 arg0->f50=0;
 arg0->f54=0;
 arg0->f58=0;
@@ -215,8 +238,8 @@ arg0->f64=0;
  arg0->f68=0;
  switch(VIGetTvFormat()){case 0:case 5:arg0->f44=1.0f;break;case 1:arg0->f44=1.20000005f;break;}
  p=arg0->f48;
- M2C_FIELD(p,f32 *,0x30)=26.0f;
- M2C_FIELD(p,f32 *,0x34)=12.0f;
+ p->f30 = 26.0f;
+ p->f34 = 12.0f;
  arg0->f4=0;
  arg0->f4|=0x80000000;
  return arg0;
@@ -228,7 +251,7 @@ extern "C" void *fn_800E09F0(Obj803EDC10 *arg0, s32 arg1) {
     DelObj10 *child;
 
     if (arg0 != 0) {
-        child = M2C_FIELD(arg0, DelObj10 **, 0x48);
+        child = (DelObj10 *)arg0->f48;
         arg0->f10 = ((M2C_UNK *)lbl_803EDC10);
         delete child;
         fn_80010E90(arg0->f58, 0);
@@ -273,8 +296,8 @@ extern "C" void fn_800E0A94(Obj803EDC10 *arg0) {
     case 1:
         if (fn_8037A394(arg0->f4C) != 0) { arg0->f4 |= 0x40000000; arg0->f34 = 0x10; break; }
         p = arg0->f4C;
-        h = M2C_FIELD(p, void **, 0);
-        w = (h != 0) ? (M2C_FIELD(h, u32 *, 4) & 0x80000000) : 0;
+        h = ((Obj80439418 *)p)->f0;
+        w = (h != 0) ? (((Obj80439418 *)h)->f4 & 0x80000000) : 0;
         if (w != 0) break;
         arg0->f50 = fn_8037A468(p);
         if (arg0->f50 == 0) { arg0->f4 |= 0x40000000; arg0->f34 = 0x10; break; }
@@ -287,10 +310,10 @@ extern "C" void fn_800E0A94(Obj803EDC10 *arg0) {
     case 3:
         if (fn_8037A394(arg0->f4C) != 0) { arg0->f4 |= 0x40000000; arg0->f34 = 0x10; break; }
         p = arg0->f4C;
-        p = M2C_FIELD(p, void **, 0);
-        w = (p != 0) ? (M2C_FIELD(p, u32 *, 4) & 0x80000000) : 0;
+        p = ((Obj80439418 *)p)->f0;
+        w = (p != 0) ? (((Obj80439418 *)p)->f4 & 0x80000000) : 0;
         if (w != 0) break;
-        DCFlushRange(M2C_FIELD(arg0, void **, 0x54), M2C_FIELD(arg0, u32 *, 0x50));
+        DCFlushRange((void *)arg0->f54, (u32)arg0->f50);
         fn_802B8A70(arg0->f54);
         resource = (VAtC*)arg0->f4C;
         if(resource) resource->v01(1);
@@ -312,8 +335,8 @@ extern "C" void fn_800E0A94(Obj803EDC10 *arg0) {
     case 6:
         if (fn_8037A394(arg0->f4C) != 0) { arg0->f4 |= 0x40000000; arg0->f34 = 0x10; break; }
         p = arg0->f4C;
-        h = M2C_FIELD(p, void **, 0);
-        w = (h != 0) ? (M2C_FIELD(h, u32 *, 4) & 0x80000000) : 0;
+        h = ((Obj80439418 *)p)->f0;
+        w = (h != 0) ? (((Obj80439418 *)h)->f4 & 0x80000000) : 0;
         if (w != 0) break;
         arg0->f50 = fn_8037A468(p);
         if (arg0->f50 == 0) { arg0->f4 |= 0x40000000; arg0->f34 = 0x10; break; }
@@ -326,10 +349,10 @@ extern "C" void fn_800E0A94(Obj803EDC10 *arg0) {
     case 8:
         if (fn_8037A394(arg0->f4C) != 0) { arg0->f4 |= 0x40000000; arg0->f34 = 0x10; break; }
         p = arg0->f4C;
-        p = M2C_FIELD(p, void **, 0);
-        w = (p != 0) ? (M2C_FIELD(p, u32 *, 4) & 0x80000000) : 0;
+        p = ((Obj80439418 *)p)->f0;
+        w = (p != 0) ? (((Obj80439418 *)p)->f4 & 0x80000000) : 0;
         if (w != 0) break;
-        DCFlushRange(M2C_FIELD(arg0, void **, 0x54), M2C_FIELD(arg0, u32 *, 0x50));
+        DCFlushRange((void *)arg0->f54, (u32)arg0->f50);
         fn_802B8A70(arg0->f54);
         resource = (VAtC*)arg0->f4C;
         if(resource) resource->v01(1);
@@ -427,29 +450,29 @@ M2C_UNK fn_800E11BC(M2C_UNK *arg0, s32 arg1, M2C_UNK arg2) {
     u32 flag;
     u32 var_r5;
     s32 type;
-    void *temp_r3;
-    void *temp_r9;
-    void *temp_r7;
-    void *temp_r6;
+    R_fn_802B8B90 *temp_r3;
+    R_fn_802B8B90_f0 *temp_r9;
+    R_fn_802B8B90_f0 *temp_r7;
+    R_fn_802B8B90_f0 *temp_r6;
 
     var_r5 = arg2;
     if (var_r5 >= M2C_FIELD(arg1, u32 *, 4)) {
         var_r5 = 0;
     }
     temp_r3 = fn_802B8B90((void *) arg1, var_r5);
-    temp_r9 = M2C_FIELD(temp_r3, void **, 0);
-    type = M2C_FIELD(temp_r9, s32 *, 4);
-    flag = M2C_FIELD(temp_r9, u8 *, 0x21) != M2C_FIELD(temp_r9, u8 *, 0x22);
+    temp_r9 = temp_r3->f0;
+    type = temp_r9->f4;
+    flag = temp_r9->f21 != temp_r9->f22;
     if ((u32) (type - 8) <= 1U) {
-        fn_80314F80(arg0, M2C_FIELD(temp_r9, s32 *, 8), M2C_FIELD(temp_r9, u16 *, 2), M2C_FIELD(temp_r9, u16 *, 0), type, M2C_FIELD(temp_r9, s32 *, 0xC), M2C_FIELD(temp_r9, s32 *, 0x10), flag, 0);
-        temp_r6 = M2C_FIELD(temp_r3, void **, 4);
-        GXInitTlutObj(sp10, M2C_FIELD(temp_r6, s32 *, 8), M2C_FIELD(temp_r6, s32 *, 4), M2C_FIELD(temp_r6, u16 *, 0));
+        fn_80314F80(arg0, temp_r9->f8, temp_r9->f2, temp_r9->f0, type, temp_r9->fC, temp_r9->f10, flag, 0);
+        temp_r6 = temp_r3->f4;
+        GXInitTlutObj(sp10, temp_r6->f8, temp_r6->f4, temp_r6->f0);
         GXLoadTlut(sp10, 0);
     } else {
-        fn_80314D70(arg0, M2C_FIELD(temp_r9, s32 *, 8), M2C_FIELD(temp_r9, u16 *, 2), M2C_FIELD(temp_r9, u16 *, 0), type, M2C_FIELD(temp_r9, s32 *, 0xC), M2C_FIELD(temp_r9, s32 *, 0x10), flag);
+        fn_80314D70(arg0, temp_r9->f8, temp_r9->f2, temp_r9->f0, type, temp_r9->fC, temp_r9->f10, flag);
     }
-    temp_r7 = M2C_FIELD(temp_r3, void **, 0);
-    fn_80314FD0(arg0, M2C_FIELD(temp_r7, s32 *, 0x14), M2C_FIELD(temp_r7, s32 *, 0x18), 0, (f32) M2C_FIELD(temp_r7, u8 *, 0x21), (f32) M2C_FIELD(temp_r7, u8 *, 0x22), M2C_FIELD(temp_r7, f32 *, 0x1C), M2C_FIELD(temp_r7, u8 *, 0x20), 0);
+    temp_r7 = temp_r3->f0;
+    fn_80314FD0(arg0, temp_r7->f14, temp_r7->f18, 0, (f32) temp_r7->f21, (f32) temp_r7->f22, temp_r7->f1C, temp_r7->f20, 0);
 }
 
 M2C_UNK fn_800E12F4(void) {

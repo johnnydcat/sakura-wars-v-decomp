@@ -19,7 +19,7 @@ typedef struct Obj80409F7C { Obj80409F7C_MEMBERS } Obj80409F7C;
     u8 p0[0x58]; \
     s32 f58; \
     u8 p5C[0x38]; \
-    void *f94;
+    struct Obj8040A4D0 *f94;
 typedef struct Obj80409F94 { Obj80409F94_MEMBERS } Obj80409F94;
 extern void *lbl_80409EC8[];
 extern void *lbl_80409F30[];
@@ -133,7 +133,7 @@ extern "C" void fn_801FF364(Obj80409F7C *arg0) {
 
     switch (arg0->f58) {
     case 0:
-        child = M2C_FIELD(arg0, VChild **, 0x94);
+        child = (VChild *)arg0->f94;
         if (child == NULL) {
             goto done;
         }

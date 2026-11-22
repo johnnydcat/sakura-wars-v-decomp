@@ -2,6 +2,11 @@
 #include "common.h"
 #include "cls/Obj80406F80.h"
 /* structs of this unit (struct conversion, hgen) */
+/* R_fn_800A6B60: object returned by fn_800A6B60 (s52) */
+#define R_fn_800A6B60_MEMBERS \
+    u8 p0[0x18]; \
+    s32 f18;
+typedef struct R_fn_800A6B60 { R_fn_800A6B60_MEMBERS } R_fn_800A6B60;
 /* S_Actor_ChildFinished_801913E0: first parameter of Actor_ChildFinished */
 #define S_Actor_ChildFinished_801913E0_MEMBERS \
     u8 p0[0x4]; \
@@ -14,20 +19,8 @@ typedef struct S_Actor_ChildFinished_801913E0 { S_Actor_ChildFinished_801913E0_M
     u8 p0[0x4]; \
     u32 f4;
 typedef struct S_Actor_MarkStarted_801913E0 { S_Actor_MarkStarted_801913E0_MEMBERS } S_Actor_MarkStarted_801913E0;
-/* S_Actor_SetPosFrom_801913E0: first parameter of Actor_SetPosFrom */
+/* S_Actor_SetPosFrom_801913E0: first parameter of Actor_SetPosFrom; merged with 1 other struct of this unit with a compatible layout (s52) */
 #define S_Actor_SetPosFrom_801913E0_MEMBERS \
-    u8 p0[0xA4]; \
-    u32 fA4; \
-    u8 pA8[0x8]; \
-    u32 fB0; \
-    u8 pB4[0x38]; \
-    s32 fEC; \
-    s32 fF0; \
-    s32 fF4; \
-    s32 fF8;
-typedef struct S_Actor_SetPosFrom_801913E0 { S_Actor_SetPosFrom_801913E0_MEMBERS } S_Actor_SetPosFrom_801913E0;
-/* S_Actor_SetRotFrom_801913E0: first parameter of Actor_SetRotFrom */
-#define S_Actor_SetRotFrom_801913E0_MEMBERS \
     u8 p0[0xA4]; \
     u32 fA4; \
     u8 pA8[0x8]; \
@@ -36,8 +29,13 @@ typedef struct S_Actor_SetPosFrom_801913E0 { S_Actor_SetPosFrom_801913E0_MEMBERS
     f32 fBC; \
     f32 fC0; \
     f32 fC4; \
-    f32 fC8;
-typedef struct S_Actor_SetRotFrom_801913E0 { S_Actor_SetRotFrom_801913E0_MEMBERS } S_Actor_SetRotFrom_801913E0;
+    f32 fC8; \
+    u8 pCC[0x20]; \
+    s32 fEC; \
+    s32 fF0; \
+    s32 fF4; \
+    s32 fF8;
+typedef struct S_Actor_SetPosFrom_801913E0 { S_Actor_SetPosFrom_801913E0_MEMBERS } S_Actor_SetPosFrom_801913E0;
 /* S_fn_80197728_801913E0: first parameter of fn_80197728 */
 #define S_fn_80197728_801913E0_MEMBERS \
     u8 p0[0x4C]; \
@@ -181,7 +179,7 @@ extern "C" { static inline void Actor_v18(void *p, s32 arg) { ((ActorVt *) p)->v
 extern "C" { static inline s32 Actor_v39(void *p) { return ((ActorVt *) p)->v39(); } }
 extern "C" { static inline s32 Actor_v36(void *p) { return ((ActorVt *) p)->v36(); } }
 
-extern "C" { static inline void Actor_SetRotFrom(S_Actor_SetRotFrom_801913E0 *actor, const void *src) {
+extern "C" { static inline void Actor_SetRotFrom(S_Actor_SetPosFrom_801913E0 *actor, const void *src) {
     actor->fBC = M2C_FIELD(src, f32 *, 0);
     actor->fC0 = M2C_FIELD(src, f32 *, 4);
     actor->fC4 = M2C_FIELD(src, f32 *, 8);
@@ -302,13 +300,13 @@ extern "C" void *fn_801913E0(Obj80405648 *arg0) {
     void *obj;
 
     fn_801BE204(arg0);
-    M2C_FIELD(arg0, u8 **, 0x10) = ((u8 *)lbl_80405648);
-    M2C_FIELD(arg0, u8 **, 0x34) = ((u8 *)lbl_80405648) + 0x38;
+    arg0->f10 = ((u8 *)lbl_80405648);
+    arg0->f34 = ((u8 *)lbl_80405648) + 0x38;
     arg0->f0 = 0x4E544742;
     obj = fn_800A6B60();
-    M2C_FIELD(obj, s32 *, 0x18) = (s32) (M2C_FIELD(obj, s32 *, 0x18) | 0x0EF08000);
-    fn_801B1148(M2C_FIELD(arg0, s32 *, 0x4C), 7, 0, -1);
-    M2C_FIELD(arg0, ActorVt **, 0x4C)->v18(0x3F);
+    ((R_fn_800A6B60 *)obj)->f18 = (s32) (((R_fn_800A6B60 *)obj)->f18 | 0x0EF08000);
+    fn_801B1148((s32)arg0->f4C, 7, 0, -1);
+    ((ActorVt *)arg0->f4C)->v18(0x3F);
     return arg0;
 }
 #pragma cplusplus reset
@@ -316,18 +314,18 @@ extern "C" void *fn_801913E0(Obj80405648 *arg0) {
 void fn_80191470(void *arg0) {
     void *fn_800A6B60(void);
     M2C_UNK fn_801BE2D0(void *);
-    void *obj;
+    R_fn_800A6B60 *obj;
 
     obj = fn_800A6B60();
-    M2C_FIELD(obj, s32 *, 0x18) = (s32) (M2C_FIELD(obj, s32 *, 0x18) & 0xF10F7FFF);
+    obj->f18 = (s32) (obj->f18 & 0xF10F7FFF);
     fn_801BE2D0(arg0);
 }
 
 #pragma cplusplus on
-extern "C" void fn_801914B8(void *arg0) {
-    M2C_FIELD(arg0, ActorVt **, 0x4C)->v45(0);
-    fn_801C19FC(M2C_FIELD(arg0, s32 *, 0x4C));
-    M2C_FIELD(arg0, ActorVt **, 0x4C)->v18(0x40);
+extern "C" void fn_801914B8(Obj803F880C *arg0) {
+    ((ActorVt *)arg0->f4C)->v45(0);
+    fn_801C19FC((s32)arg0->f4C);
+    ((ActorVt *)arg0->f4C)->v18(0x40);
 }
 
 extern "C" void fn_80191518(void *arg0) {

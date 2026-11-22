@@ -10,7 +10,9 @@
     void *f34; \
     u8 p38[0x74]; \
     u32 fAC; \
-    u8 pB0[0xF4]; \
+    u8 pB0[0x40]; \
+    s32 fF0; \
+    u8 pF4[0xB0]; \
     f32 f1A4; \
     u8 p1A8[0x90]; \
     void *f238; \

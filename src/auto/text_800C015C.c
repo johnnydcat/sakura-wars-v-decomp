@@ -212,7 +212,7 @@ void fn_800C01F0(Obj803EC960 *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2) {
     arg0->f80 = farg0;
     arg0->f84 = farg1;
     arg0->f88 = farg2;
-    M2C_FIELD(arg0, s32 *, 0x90) = arg1;
+    arg0->f90 = arg1;
 }
 
 void fn_800C0204(void) {
@@ -232,7 +232,7 @@ f32 time,end;
 state=arg0->f38;
 switch(state) {
 case 0:
-M2C_FIELD(arg0,s32*,0x74)=0;
+arg0->f74 = 0;
 arg0->f78=255;
 arg0->f7C=0;
 arg0->f8C=0.0f;
@@ -244,7 +244,7 @@ if(time<arg0->f80) {
 value=__cvt_fp2unsigned(255.0f*(time/arg0->f80));
 old=arg0->f74;
 arg0->f78=255;
-if(old==255) M2C_FIELD(arg0,u32*,0x7C)=old;
+if(old==255) arg0->f7C = old;
 else {
 delta=value-old; alpha=(delta*255)/(255-old);
 if(alpha>255) alpha=255;
@@ -257,7 +257,7 @@ return;
 end=arg0->f80+arg0->f84;
 if(time<end) { arg0->f78=0; arg0->f7C=255; return; }
 end=arg0->f88+end;
-if(time<end) { arg0->f78=0; M2C_FIELD(arg0,u32*,0x7C)=__cvt_fp2unsigned(255.0f*((end-time)/arg0->f88)); return; }
+if(time<end) { arg0->f78=0; arg0->f7C = __cvt_fp2unsigned(255.0f*((end-time)/arg0->f88)); return; }
 fn_800BF56C(arg0);
 }
 }
@@ -275,7 +275,7 @@ u32 color;
 if (arg0->f78>0 || arg0->f7C>0) {
 fn_8036E2B0();
 if(arg0->f78>0) {
-color=M2C_FIELD(arg0,u32*,0x78)<<24;
+color=(u32)arg0->f78<<24;
 color = (arg0->f90&0xffffff) | (color & 0xff000000);
 fn_8036E4CC(3,1); fn_8036E564(arg0->f34);
 QuadVertex_Set(&tex[0],arg0->f3C,arg0->f40,arg0->f4C,arg0->f50,arg0->f54,color);
@@ -286,7 +286,7 @@ QuadVertex_Set(&tex[3],arg0->f44,arg0->f48,arg0->f4C,arg0->f58,arg0->f5C,color);
 fn_8036E6F8((s32)tex,4,4);
 }
 if(arg0->f7C>0) {
-color=M2C_FIELD(arg0,u32*,0x7c)<<24;
+color=(u32)arg0->f7C<<24;
 color = (arg0->f90&0xffffff) | (color & 0xff000000);
 fn_8036E4CC(4,1);
 ColorVertex_Set(&plain[0],arg0->f3C,arg0->f40,arg0->f4C,color);

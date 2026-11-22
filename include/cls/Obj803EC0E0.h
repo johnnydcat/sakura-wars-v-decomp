@@ -4,16 +4,35 @@
 /* Obj803EC0E0: vtable lbl_803EC0E0 (auto/text_800AA45C.c); ctor/dtor fn_800AA77C, fn_800AA83C; alloc size 0x60; base Obj803DFE00 */
 #define Obj803EC0E0_MEMBERS \
     Obj803DFE00_MEMBERS \
-    void *f34; \
-    void *f38; \
-    void *f3C; \
-    void *f40; \
+    struct Obj803EC724 *f34; \
+    struct Obj803EC724 *f38; \
+    struct Obj803EC0E0_f3C *f3C; \
+    struct Obj803DFE00 *f40; \
     s32 f44; \
     s32 f48; \
-    void *f4C; \
-    void *f50; \
+    struct Obj803EC0E0_f4C *f4C; \
+    struct Obj804026CC *f50; \
     f32 f54; \
     s32 f58; \
     void *f5C;
 typedef struct Obj803EC0E0 { Obj803EC0E0_MEMBERS } Obj803EC0E0;
+/* Obj803EC0E0_f4C: object pointed to by Obj803EC0E0.f4C (pointee struct, s52) */
+#define Obj803EC0E0_f4C_MEMBERS \
+    u8 p0[0xF0]; \
+    s32 fF0;
+typedef struct Obj803EC0E0_f4C { Obj803EC0E0_f4C_MEMBERS } Obj803EC0E0_f4C;
+/* Obj803EC0E0_f3C: object pointed to by Obj803EC0E0.f3C (pointee struct, s52) */
+#define Obj803EC0E0_f3C_MEMBERS \
+    u8 p0[0x24]; \
+    f32 f24; \
+    f32 f28; \
+    f32 f2C; \
+    f32 f30; \
+    u8 p34[0x70]; \
+    f32 fA4; \
+    u8 pA8[0xC]; \
+    f32 fB4; \
+    u8 pB8[0x38]; \
+    s32 fF0;
+typedef struct Obj803EC0E0_f3C { Obj803EC0E0_f3C_MEMBERS } Obj803EC0E0_f3C;
 #endif

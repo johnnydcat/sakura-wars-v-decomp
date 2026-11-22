@@ -1,6 +1,12 @@
 /* Functions from 0x8002AC78 to 0x8002AEFC, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
+/* Obj803E5560_f2C: object pointed to by Obj803E5560.f2C (pointee struct, s52) */
+#define Obj803E5560_f2C_MEMBERS \
+    u32 f0; \
+    u8 p4[0x10]; \
+    u32 f14;
+typedef struct Obj803E5560_f2C { Obj803E5560_f2C_MEMBERS } Obj803E5560_f2C;
 /* Obj803E5560: vtable lbl_803E5560 (auto/text_8002AC78.c); ctor/dtor fn_8002AC78; alloc size 0x30 */
 #define Obj803E5560_MEMBERS \
     u32 f0; \
@@ -8,7 +14,7 @@
     u8 p8[0xC]; \
     s32 f14; \
     u8 p18[0x14]; \
-    void *f2C;
+    struct Obj803E5560_f2C *f2C;
 typedef struct Obj803E5560 { Obj803E5560_MEMBERS } Obj803E5560;
 extern void *lbl_803E5560[16];
 
@@ -141,19 +147,19 @@ extern s32 lbl_805709A0;
 
 s32 a,b,c,ctx;
 s32 sp8[8];
-void *p;
+Obj803E5560_f2C *p;
 u32 raw;
 if (!(arg0->f0&0x40000000)) {
 a=fn_8001BAA0(0); b=fn_8001BAA0(1); c=fn_8001BAA0(2);
 if(a==0 || b==0) return;
 p=arg0->f2C; ctx=lbl_805709A0;
-raw=M2C_FIELD(p,u32 *,0);
+raw=p->f0;
 sp8[0]=ABDA_SWAP32(raw);
 M2C_FIELD(sp8,f32 *,4)=ReadSwapF32((f32*)p+1);
 M2C_FIELD(sp8,f32 *,8)=ReadSwapF32((f32*)p+2);
 M2C_FIELD(sp8,f32 *,12)=ReadSwapF32((f32*)p+3);
 M2C_FIELD(sp8,f32 *,16)=ReadSwapF32((f32*)p+4);
-if(ABDA_SWAP32(M2C_FIELD(p,u32 *,20)) != 0 && !(arg0->f0&1)) sp8[5]=1; else sp8[5]=0;
+if(ABDA_SWAP32(p->f14) != 0 && !(arg0->f0&1)) sp8[5]=1; else sp8[5]=0;
 fn_803629D0(ctx,a,b,0.0f==M2C_FIELD(sp8,f32 *,16)?0:c,sp8);
 arg0->f0|=1;
 }

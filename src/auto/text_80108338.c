@@ -1,7 +1,13 @@
 /* Functions from 0x80108338 to 0x80108880, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj80406F80.h"
+#include "cls/Obj80406808.h"
+#include "cls/Obj80406E20.h"
 /* structs of this unit (struct conversion, hgen) */
+/* Obj80406E20_f398: object pointed to by Obj80406E20.f398 (pointee struct, s52) */
+#define Obj80406E20_f398_MEMBERS \
+    s32 f0;
+typedef struct Obj80406E20_f398 { Obj80406E20_f398_MEMBERS } Obj80406E20_f398;
 /* Obj803FB3F4: vtable lbl_803FB3F4 (auto/text_80108338.c) */
 #define Obj803FB3F4_MEMBERS \
     u8 p0[0x4]; \
@@ -139,11 +145,11 @@ void *fn_80108410(Obj803FB3A0 *arg0) {
     fn_80192BB8(arg0);
     p = ((u8 *)lbl_803FB3A0);
     v = lbl_805726C8;
-    M2C_FIELD(arg0, u8 **, 0x10) = p;
-    M2C_FIELD(arg0, u8 **, 0x34) = p + 0x38;
+    arg0->f10 = p;
+    arg0->f34 = p + 0x38;
     arg0->f74 = v;
     arg0->f78 = 0;
-    fn_801C19C8(M2C_FIELD(arg0, s32 *, 0x4C), 0x14, p + 0x38);
+    fn_801C19C8((s32)arg0->f4C, 0x14, p + 0x38);
     return arg0;
 }
 
@@ -156,8 +162,8 @@ void fn_80108470(Obj803FB3A0 *arg0) {
     extern void *lbl_8056FFC8;
     f32 var_f1;
     void *t;
-    void *obj;
-    void *p;
+    Obj80406E20 *obj;
+    Obj80406E20_f398 *p;
     void *q;
 
     fn_803ABC68(arg0);
@@ -167,13 +173,13 @@ void fn_80108470(Obj803FB3A0 *arg0) {
         var_f1 = M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
     }
     arg0->f74 = arg0->f74 + var_f1;
-    t = M2C_FIELD(arg0->f4C, void **, 0x46C);
+    t = (void *)((Obj80406808 *)arg0->f4C)->f46C;
     obj = (void *)fn_8019F2E8(lbl_8056FFBC + 0x64, 0x7D4, 0);
     if (t == NULL || obj == NULL) {
         return;
     }
     if (arg0->f78 == 0 && arg0->f74 > lbl_805726CC) {
-        switch (M2C_FIELD(arg0->f4C, s32 *, 0x94)) {
+        switch (((Obj80406808 *)arg0->f4C)->f94) {
         case 0x7D5:
             fn_801B2D98((s32)t, 0x6B, 1);
             fn_801B2D98((s32)t, 0x6C, 1);
@@ -200,11 +206,11 @@ void fn_80108470(Obj803FB3A0 *arg0) {
             fn_801B2D98((s32)t, 0x4D, 0);
             break;
         }
-        p = M2C_FIELD(obj, void **, 0x398);
+        p = (void *)obj->f398;
         if (p != NULL) {
-            q = M2C_FIELD(p, void **, 0);
+            q = (void *)p->f0;
             if (q != NULL) {
-                switch (M2C_FIELD(arg0->f4C, s32 *, 0x94)) {
+                switch (((Obj80406808 *)arg0->f4C)->f94) {
                 case 0x7D5:
                     fn_8038DAB0((s32)q + 0x40, 0, 4);
                     break;

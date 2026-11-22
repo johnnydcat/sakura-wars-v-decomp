@@ -7,7 +7,7 @@
 #define Obj803F7CD8_MEMBERS \
     u8 p0[0x48]; \
     s32 f48; \
-    void *f4C; \
+    struct Obj80406E20 *f4C; \
     u8 p50[0x10]; \
     s32 f60;
 typedef struct Obj803F7CD8 { Obj803F7CD8_MEMBERS } Obj803F7CD8;
@@ -251,12 +251,12 @@ void fn_800F07E4(Obj803F7CD8 *arg0) {
 extern "C" void fn_800F09BC(Obj803F7CD8 *arg0) {
     u32 temp_r4;
 
-    temp_r4 = M2C_FIELD(arg0, u32 *, 0x60);
+    temp_r4 = (u32)arg0->f60;
     arg0->f48 |= 0x10;
     if (temp_r4 >= 2U) {
-        M2C_FIELD(arg0, ActorVt **, 0x4C)->v45(temp_r4 + 8);
+        ((ActorVt *)arg0->f4C)->v45(temp_r4 + 8);
     }
-    M2C_FIELD(arg0, ActorVt **, 0x4C)->v44(M2C_FIELD(arg0, u32 *, 0x60) + 0xA, 1, -1);
+    ((ActorVt *)arg0->f4C)->v44((u32)arg0->f60 + 0xA, 1, -1);
 }
 #pragma cplusplus reset
 

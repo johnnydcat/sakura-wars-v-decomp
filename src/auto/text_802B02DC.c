@@ -1,6 +1,23 @@
 /* Functions from 0x802B02E0 to 0x802B06E4, split off text_802B02DC.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
+/* R_fn_802AFB70: object returned by fn_802AFB70 (s52) */
+#define R_fn_802AFB70_MEMBERS \
+    f32 f0; \
+    u8 f4; \
+    u8 f5; \
+    u8 f6; \
+    u8 f7; \
+    u8 f8; \
+    u8 p9[0x3]; \
+    u8 fC; \
+    u8 fD; \
+    u8 fE; \
+    u8 fF; \
+    u8 f10; \
+    u8 p11[0x3]; \
+    s32 f14;
+typedef struct R_fn_802AFB70 { R_fn_802AFB70_MEMBERS } R_fn_802AFB70;
 /* S802B05F0: first parameter of fn_802B05F0 */
 #define S802B05F0_MEMBERS \
     u8 p0[0x8]; \
@@ -80,7 +97,7 @@ s32 fn_802B03B0(const WsdReader *arg0, u8 *arg1, s32 arg2) {
     ref = fn_802AFB70(ref[0xC], M2C_FIELD(ref, s32 *, 0x10), (u8 *)arg0->unk4 + 8);
     info = fn_802AFB70(ref[0], M2C_FIELD(ref, s32 *, 4), (u8 *)arg0->unk4 + 8);
     if (arg0->unk0->version >= 0x102) {
-        M2C_FIELD(arg1, f32 *, 0) = M2C_FIELD(info, f32 *, 0);
+        M2C_FIELD(arg1, f32 *, 0) = ((R_fn_802AFB70 *)info)->f0;
         arg1[4] = info[4];
         arg1[5] = info[5];
         arg1[6] = info[6];
@@ -88,7 +105,7 @@ s32 fn_802B03B0(const WsdReader *arg0, u8 *arg1, s32 arg2) {
         arg1[8] = info[8];
         arg1[9] = info[9];
     } else if (arg0->unk0->version >= 0x101) {
-        M2C_FIELD(arg1, f32 *, 0) = M2C_FIELD(info, f32 *, 0);
+        M2C_FIELD(arg1, f32 *, 0) = ((R_fn_802AFB70 *)info)->f0;
         arg1[4] = info[4];
         arg1[5] = info[5];
         arg1[6] = 0;
@@ -113,25 +130,25 @@ void *fn_802AFB70(u8,s32,void *);
 s32 index=arg3;
 const WsdReader *self=arg0;
 WsdHeader *header;
-void *a; void *b; void *c; void *d; void *base;
+void *a; void *b; R_fn_802AFB70 *c; void *d; void *base;
 a=self->unk4;
 base=(u8 *)a+8;
 b=(u8 *)a+arg2*8;
 c=fn_802AFB70(M2C_FIELD(b,u8 *,0xC),M2C_FIELD(b,s32 *,0x10),base);
-d=(u8 *)fn_802AFB70(M2C_FIELD(c,u8 *,0x10),M2C_FIELD(c,s32 *,0x14),(u8 *)self->unk4+8)+index*8;
+d=(u8 *)fn_802AFB70(c->f10,c->f14,(u8 *)self->unk4+8)+index*8;
 c=fn_802AFB70(M2C_FIELD(d,u8 *,4),M2C_FIELD(d,s32 *,8),(u8 *)self->unk4+8);
 arg1->unk0=M2C_FIELD(c,s32 *,0);
 header=self->unk0;
-arg1->unk4=M2C_FIELD(c,u8 *,4);
-arg1->unk5=M2C_FIELD(c,u8 *,8);
-arg1->unk6=M2C_FIELD(c,u8 *,5);
-arg1->unk7=M2C_FIELD(c,u8 *,6);
-arg1->unk8=M2C_FIELD(c,u8 *,7);
-arg1->unk9=M2C_FIELD(c,u8 *,12);
-arg1->unkC=M2C_FIELD(c,u8 *,13);
+arg1->unk4=c->f4;
+arg1->unk5=c->f8;
+arg1->unk6=c->f5;
+arg1->unk7=c->f6;
+arg1->unk8=c->f7;
+arg1->unk9=c->fC;
+arg1->unkC=c->fD;
 if(header->version>=0x101) {
-arg1->unkA=M2C_FIELD(c,u8 *,14);
-arg1->unkB=M2C_FIELD(c,u8 *,15);
+arg1->unkA=c->fE;
+arg1->unkB=c->fF;
 arg1->unk10=M2C_FIELD(c,f32 *,16);
 } else {
 arg1->unkA=0x40;

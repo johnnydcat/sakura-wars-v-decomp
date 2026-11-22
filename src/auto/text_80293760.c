@@ -9,7 +9,7 @@
     s32 f14; \
     u8 f18;
 typedef struct S80293AE0 { S80293AE0_MEMBERS } S80293AE0;
-/* S80293C80: first parameter of fn_80293C80, fn_802945E0 */
+/* S80293C80: first parameter of fn_80293C80, fn_802945E0; merged with 1 other struct of this unit with a compatible layout (s52) */
 #define S80293C80_MEMBERS \
     u8 p0[0x2C]; \
     f32 f2C; \
@@ -20,7 +20,9 @@ typedef struct S80293AE0 { S80293AE0_MEMBERS } S80293AE0;
     f32 f40; \
     s32 f44; \
     s32 f48; \
-    u8 p4C[0xA8]; \
+    s32 f4C; \
+    s32 f50; \
+    u8 p54[0xA0]; \
     s32 fF4; \
     s32 fF8; \
     s32 fFC;
@@ -44,16 +46,6 @@ typedef struct S80294130 { S80294130_MEMBERS } S80294130;
     s32 f24; \
     s32 f28;
 typedef struct S80294250 { S80294250_MEMBERS } S80294250;
-/* S802946E0: first parameter of fn_802946E0 */
-#define S802946E0_MEMBERS \
-    u8 p0[0x3C]; \
-    f32 f3C; \
-    f32 f40; \
-    s32 f44; \
-    s32 f48; \
-    s32 f4C; \
-    s32 f50;
-typedef struct S802946E0 { S802946E0_MEMBERS } S802946E0;
 /* ---- data moved from dtk auto units (datagen.py) ---- */
 /* ===== .bss : 0x8048BAA0-0x8048BEB0 (auto/text_80293760.c) ===== */
 u8 lbl_8048BAA0[256] = {0};  /* 0x8048BAA0 size 0x100 */
@@ -486,13 +478,13 @@ void fn_802946E0(void *arg0) {
     s32 fn_802D3430(s32);
     void fn_802947B0(void);
 
-    if (((S802946E0 *)arg0)->f4C == 0) {
-        ((S802946E0 *)arg0)->f3C = fn_lerpCurrent3C(arg0);
-        ((S802946E0 *)arg0)->f40 = 0.0f;
-        ((S802946E0 *)arg0)->f44 = 3;
-        ((S802946E0 *)arg0)->f48 = 0;
-        ((S802946E0 *)arg0)->f50 = -1;
-        ((S802946E0 *)arg0)->f4C = fn_802D3430((s32)fn_802947B0);
+    if (((S80293C80 *)arg0)->f4C == 0) {
+        ((S80293C80 *)arg0)->f3C = fn_lerpCurrent3C(arg0);
+        ((S80293C80 *)arg0)->f40 = 0.0f;
+        ((S80293C80 *)arg0)->f44 = 3;
+        ((S80293C80 *)arg0)->f48 = 0;
+        ((S80293C80 *)arg0)->f50 = -1;
+        ((S80293C80 *)arg0)->f4C = fn_802D3430((s32)fn_802947B0);
     }
 }
 

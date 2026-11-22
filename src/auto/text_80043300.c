@@ -1,14 +1,54 @@
 /* Functions from 0x80043300 to 0x80043650, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
+/* R_fn_8001FE80: object returned by fn_8001FE80 (s52) */
+#define R_fn_8001FE80_MEMBERS \
+    u8 p0[0x3C]; \
+    s32 f3C;
+typedef struct R_fn_8001FE80 { R_fn_8001FE80_MEMBERS } R_fn_8001FE80;
+/* Obj803E5E38_f28_f30: object pointed to by Obj803E5E38_f28.f30 (pointee struct, s52) */
+#define Obj803E5E38_f28_f30_MEMBERS \
+    u8 p0[0x18]; \
+    u32 f18; \
+    u32 **f1C;
+typedef struct Obj803E5E38_f28_f30 { Obj803E5E38_f28_f30_MEMBERS } Obj803E5E38_f28_f30;
+/* Obj803E5E38_f28_f20: object pointed to by Obj803E5E38_f28.f20 (pointee struct, s52) */
+#define Obj803E5E38_f28_f20_MEMBERS \
+    u8 p0[0x9C]; \
+    f32 f9C; \
+    f32 fA0; \
+    u8 pA4[0x8]; \
+    f32 fAC; \
+    f32 fB0; \
+    f32 fB4; \
+    f32 fB8;
+typedef struct Obj803E5E38_f28_f20 { Obj803E5E38_f28_f20_MEMBERS } Obj803E5E38_f28_f20;
+/* Obj803E5E38_f28: object pointed to by Obj803E5E38.f28 (pointee struct, s52) */
+#define Obj803E5E38_f28_MEMBERS \
+    u8 p0[0x20]; \
+    struct Obj803E5E38_f28_f20 *f20; \
+    s32 f24; \
+    u8 p28[0x4]; \
+    s32 f2C; \
+    struct Obj803E5E38_f28_f30 *f30; \
+    u8 p34[0x24]; \
+    u16 f58;
+typedef struct Obj803E5E38_f28 { Obj803E5E38_f28_MEMBERS } Obj803E5E38_f28;
+/* Obj803E5E38_f2C: object pointed to by Obj803E5E38.f2C (pointee struct, s52) */
+#define Obj803E5E38_f2C_MEMBERS \
+    u32 f0; \
+    u32 f4; \
+    u32 f8; \
+    u32 fC;
+typedef struct Obj803E5E38_f2C { Obj803E5E38_f2C_MEMBERS } Obj803E5E38_f2C;
 /* Obj803E5E38: vtable lbl_803E5E38 (auto/text_80043300.c); ctor/dtor fn_80043300; alloc size 0x34 */
 #define Obj803E5E38_MEMBERS \
     u32 f0; \
     void *f4; \
     void *f8; \
     u8 pC[0x1C]; \
-    void *f28; \
-    void *f2C; \
+    struct Obj803E5E38_f28 *f28; \
+    struct Obj803E5E38_f2C *f2C; \
     f32 f30;
 typedef struct Obj803E5E38 { Obj803E5E38_MEMBERS } Obj803E5E38;
 extern void *lbl_803E5E38[16];
@@ -105,20 +145,20 @@ void fn_80022D80(void);
 M2C_UNK fn_80043300(Obj803E5E38 *arg0,void *arg1,M2C_UNK arg2,M2C_UNK arg3) {
  void *fn_80022978(void *);
  void *fn_8001FE80(void *,s32);
- void *data; u32 count; void *found;
- u32 index; void *table; u32 raw;
+ Obj803E5E38_f28 *data; u32 count; R_fn_8001FE80 *found;
+ u32 index; Obj803E5E38_f28_f30 *table; u32 raw;
  fn_80022978(arg0);
  data=arg0->f28;
  arg0->f4=lbl_803E5E38;
- if(M2C_FIELD(data,s32 *,0x2C)==0) {
- index=M2C_FIELD(arg0->f2C,u32 *,4);
- table=M2C_FIELD(data,void **,0x30);
- count=M2C_FIELD(table,u32 *,0x18);
+ if(data->f2C==0) {
+ index=arg0->f2C->f4;
+ table=data->f30;
+ count=table->f18;
  if(ABDA_SWAP32(index)<ABDA_SWAP32(count)) {
- raw=*M2C_FIELD(table,u32 ***,0x1C)[ABDA_SWAP32(index)];
+ raw=*table->f1C[ABDA_SWAP32(index)];
  found=fn_8001FE80(arg0->f8,ABDA_SWAP32(raw));
- raw=M2C_FIELD(arg0->f2C,u32 *,8);
- if((s32)ABDA_SWAP32(raw)<M2C_FIELD(found,s32 *,0x3C)) {
+ raw=arg0->f2C->f8;
+ if((s32)ABDA_SWAP32(raw)<found->f3C) {
  VBase4_v13(arg0); return (M2C_UNK)arg0;
  }
  }
@@ -160,27 +200,27 @@ void fn_800434DC(Obj803E5E38 *arg0) {
 void *fn_8001FE80(void *,s32);
 void fn_8036AFA8(void *,u32,void *,u32);
 void *result;
-void *o;
+Obj803E5E38_f28_f20 *o;
 u32 raw;
 u32 raw2;
-if ((arg0->f0&0x40000000) || M2C_FIELD(arg0->f28,s32 *,0x20)==0) return;
+if ((arg0->f0&0x40000000) || arg0->f28->f20==0) return;
 {
-M2C_FIELD(arg0->f28,s32 *,0x24)=3;
-o=M2C_FIELD(arg0->f28,void **,0x20);
-M2C_FIELD(o,f32 *,0x9C)=arg0->f30;
-M2C_FIELD(o,f32 *,0xA0)=0.0f;
-o=M2C_FIELD(arg0->f28,void **,0x20);
-M2C_FIELD(o,f32 *,0xAC)=0.0f;
-M2C_FIELD(o,f32 *,0xB0)=0.0f;
-M2C_FIELD(o,f32 *,0xB4)=1.0f;
-M2C_FIELD(o,f32 *,0xB8)=1.0f;
-raw=*M2C_FIELD(M2C_FIELD(arg0->f28,void **,0x30),u32 ***,0x1C)[ABDA_SWAP32(M2C_FIELD(arg0->f2C,u32 *,0x4))];
+arg0->f28->f24 = 3;
+o=(void *)arg0->f28->f20;
+o->f9C = arg0->f30;
+o->fA0 = 0.0f;
+o=(void *)arg0->f28->f20;
+o->fAC = 0.0f;
+o->fB0 = 0.0f;
+o->fB4 = 1.0f;
+o->fB8 = 1.0f;
+raw=*arg0->f28->f30->f1C[ABDA_SWAP32(arg0->f2C->f4)];
 result=fn_8001FE80(arg0->f8,ABDA_SWAP32(raw));
-raw2=M2C_FIELD(arg0->f2C,u32 *,0x8);
-raw=M2C_FIELD(arg0->f2C,u32 *,0x0);
-fn_8036AFA8((void *)M2C_FIELD(arg0->f28,s32 *,0x20),ABDA_SWAP32(raw),result,ABDA_SWAP32(raw2));
-if (ABDA_SWAP32(M2C_FIELD(arg0->f2C,u32 *,0xC)) != 0) {
-M2C_FIELD(arg0->f28,u16 *,0x58)|=1;
+raw2=arg0->f2C->f8;
+raw=arg0->f2C->f0;
+fn_8036AFA8((void *)arg0->f28->f20,ABDA_SWAP32(raw),result,ABDA_SWAP32(raw2));
+if (ABDA_SWAP32(arg0->f2C->fC) != 0) {
+arg0->f28->f58|=1;
 }
 }
 }

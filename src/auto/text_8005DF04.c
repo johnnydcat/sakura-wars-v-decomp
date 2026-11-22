@@ -1,6 +1,12 @@
 /* Functions from 0x8005DF04 to 0x8005E3B4, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
+/* Obj803E6EB8_f2C: object pointed to by Obj803E6EB8.f2C (pointee struct, s52) */
+#define Obj803E6EB8_f2C_MEMBERS \
+    u8 p0[0x24]; \
+    u32 f24; \
+    u32 f28;
+typedef struct Obj803E6EB8_f2C { Obj803E6EB8_f2C_MEMBERS } Obj803E6EB8_f2C;
 /* S_CenterBounds_8005E058_8005DF04: first parameter of CenterBounds_8005E058 */
 #define S_CenterBounds_8005E058_8005DF04_MEMBERS \
     u8 p0[0x44]; \
@@ -177,7 +183,7 @@ void *fn_8005DF04(Obj803E6EB8 *arg0, void *arg1, s32 arg2, s32 arg3) {
     arg0->f34 = lbl_80571650;
     arg0->f30 = lbl_80571650;
     arg0->f3C = lbl_80571654;
-    raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x24);
+    raw = M2C_FIELD(arg0->f2C, u32 *, 0x24);
     type = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
     if (type == 5 || type == 6) {
         arg0->f0 |= 1;
@@ -251,9 +257,9 @@ void fn_8005E1EC(Obj803E6EB8 *arg0) {
     f32 temp_f2;
     f32 temp_f3;
 
-    raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x20);
+    raw = M2C_FIELD(arg0->f2C, u32 *, 0x20);
     temp_f1 = fn_80022DB8(arg0, ((raw & 0xFF) << 24) | ((raw & 0xFF00) << 8) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
-    sp8 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x1C);
+    sp8 = M2C_FIELD(arg0->f2C, f32 *, 0x1C);
     spC = __lwbrx(&sp8, 0);
     temp_f2 = arg0->f40;
     temp_f3 = *(f32 *) &spC;
@@ -284,7 +290,7 @@ void fn_8005E324(Obj803E6EB8 *arg0, void *arg1) {
     if (((arg0->f0 & 0x10000000) == 0) || ((arg0->f0 & 1) != 0)) {
         return;
     }
-    raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x24);
+    raw = M2C_FIELD(arg0->f2C, u32 *, 0x24);
     type = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
     fn_80022F6C(arg0, arg1, type, (void *) ((char *) arg0 + 0x30), 0);
 }
@@ -300,10 +306,10 @@ void fn_8005E368(Obj803E6EB8 *arg0, void *arg1) {
     if ((arg0->f0 & 0x10000000) == 0) {
         return;
     }
-    obj = M2C_FIELD(arg0, void **, 0x2C);
-    raw = M2C_FIELD(obj, u32 *, 0x24);
+    obj = arg0->f2C;
+    raw = ((Obj803E6EB8_f2C *)obj)->f24;
     type = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
-    raw2 = M2C_FIELD(obj, u32 *, 0x28);
+    raw2 = ((Obj803E6EB8_f2C *)obj)->f28;
     type2 = ((raw2 << 24) & 0xFF000000) | ((raw2 << 8) & 0xFF0000) | ((raw2 >> 8) & 0xFF00) | ((raw2 >> 24) & 0xFF);
     fn_800230DC(arg0, arg1, type, (void *) ((char *) arg0 + 0x30), type2);
 }

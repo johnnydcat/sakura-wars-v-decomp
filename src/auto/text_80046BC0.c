@@ -1,14 +1,40 @@
 /* Functions from 0x80046BC0 to 0x80047370, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
+/* Obj803E6138_f2C: object pointed to by Obj803E6138.f2C (pointee struct, s52) */
+#define Obj803E6138_f2C_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8; \
+    f32 fC; \
+    f32 f10; \
+    f32 f14; \
+    f32 f18; \
+    f32 f1C; \
+    f32 f20; \
+    f32 f24; \
+    f32 f28; \
+    f32 f2C; \
+    f32 f30; \
+    f32 f34; \
+    f32 f38; \
+    f32 f3C; \
+    u32 f40; \
+    u32 f44;
+typedef struct Obj803E6138_f2C { Obj803E6138_f2C_MEMBERS } Obj803E6138_f2C;
+/* Obj803E6138_f28: object pointed to by Obj803E6138.f28 (pointee struct, s52) */
+#define Obj803E6138_f28_MEMBERS \
+    u8 p0[0x56]; \
+    u16 f56;
+typedef struct Obj803E6138_f28 { Obj803E6138_f28_MEMBERS } Obj803E6138_f28;
 /* Obj803E6138: vtable lbl_803E6138 (auto/text_80046BC0.c); ctor/dtor fn_80046BC0; alloc size 0x68 */
 #define Obj803E6138_MEMBERS \
     u32 f0; \
     void *f4; \
     u8 p8[0x1C]; \
     void *f24; \
-    void *f28; \
-    void *f2C; \
+    struct Obj803E6138_f28 *f28; \
+    struct Obj803E6138_f2C *f2C; \
     s32 f30; \
     s32 f34; \
     s32 f38; \
@@ -182,7 +208,7 @@ M2C_UNK fn_8004726C(s32 *);
 
 u32 raw;
 if(((Obj803E6138 *)arg0)->f0&1) {
-raw=M2C_FIELD(((Obj803E6138 *)arg0)->f2C,u32*,0x40);
+raw=(((Obj803E6138 *)arg0)->f2C)->f40;
 if((s32)((raw<<24)|((raw<<8)&0xFF0000)|((raw>>8)&0xFF00)|(raw>>24))==3 && 0.0f!=farg0) fn_80046DF0(arg0);
 fn_8004726C(arg0);
 }
@@ -228,37 +254,37 @@ Ret80046DF0 fn_80046DF0(Obj803E6138 *arg0) {
     f32 x, y, z;
 
     off = 0;
-    raw = M2C_FIELD(arg0->f2C, u32 *, 0x40);
+    raw = arg0->f2C->f40;
     switch ((s32)(((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)))) {
     case 0:
-        tmp = M2C_FIELD(arg0->f28, u16 *, 0x56);
+        tmp = arg0->f28->f56;
         fn_80022D94(arg0);
         r = fn_8038155C();
         off = r + tmp;
         break;
     case 1:
         other = arg0->f24;
-        tmp = M2C_FIELD(arg0->f28, u16 *, 0x56);
+        tmp = arg0->f28->f56;
         r = fn_8038155C(arg0->f28, other, M2C_FIELD(other, f32 *, 0x30));
         off = r + tmp;
         break;
     }
-    arg0->f40 = 360.0f / fn_800471D0(arg0, off, SwapF32p_8004747C(&M2C_FIELD(arg0->f2C, f32 *, 0x0)), SwapF32p_8004747C(&M2C_FIELD(arg0->f2C, f32 *, 0x4)));
+    arg0->f40 = 360.0f / fn_800471D0(arg0, off, SwapF32p_8004747C(&arg0->f2C->f0), SwapF32p_8004747C(&arg0->f2C->f4));
     tmp = 0;
     M2C_FIELD(&spD8, s32 *, 0) = tmp;
     M2C_FIELD(&spD8, s32 *, 4) = tmp;
     M2C_FIELD(&spD8, s32 *, 8) = tmp;
     M2C_FIELD(&spD8, s32 *, 12) = tmp;
-    spD8.x = fn_800471D0(arg0, off + 1, SwapF32p_8004747C(&M2C_FIELD(arg0->f2C, f32 *, 0x10)), SwapF32p_8004747C(&M2C_FIELD(arg0->f2C, f32 *, 0x14)));
-    spD8.y = fn_800471D0(arg0, off + 2, SwapF32p_8004747C(&M2C_FIELD(arg0->f2C, f32 *, 0x20)), SwapF32p_8004747C(&M2C_FIELD(arg0->f2C, f32 *, 0x24)));
-    spD8.z = fn_800471D0(arg0, off + 3, SwapF32p_8004747C(&M2C_FIELD(arg0->f2C, f32 *, 0x30)), SwapF32p_8004747C(&M2C_FIELD(arg0->f2C, f32 *, 0x34)));
+    spD8.x = fn_800471D0(arg0, off + 1, SwapF32p_8004747C(&arg0->f2C->f10), SwapF32p_8004747C(&arg0->f2C->f14));
+    spD8.y = fn_800471D0(arg0, off + 2, SwapF32p_8004747C(&arg0->f2C->f20), SwapF32p_8004747C(&arg0->f2C->f24));
+    spD8.z = fn_800471D0(arg0, off + 3, SwapF32p_8004747C(&arg0->f2C->f30), SwapF32p_8004747C(&arg0->f2C->f34));
     M2C_FIELD(&spC8, s32 *, 0) = tmp;
     M2C_FIELD(&spC8, s32 *, 4) = tmp;
     M2C_FIELD(&spC8, s32 *, 8) = tmp;
     M2C_FIELD(&spC8, s32 *, 12) = tmp;
-    spC8.x = fn_800471D0(arg0, off + 4, SwapF32p_8004747C(&M2C_FIELD(arg0->f2C, f32 *, 0x8)), SwapF32p_8004747C(&M2C_FIELD(arg0->f2C, f32 *, 0xC)));
-    spC8.y = fn_800471D0(arg0, off + 5, SwapF32p_8004747C(&M2C_FIELD(arg0->f2C, f32 *, 0x18)), SwapF32p_8004747C(&M2C_FIELD(arg0->f2C, f32 *, 0x1C)));
-    spC8.z = fn_800471D0(arg0, off + 6, SwapF32p_8004747C(&M2C_FIELD(arg0->f2C, f32 *, 0x28)), SwapF32p_8004747C(&M2C_FIELD(arg0->f2C, f32 *, 0x2C)));
+    spC8.x = fn_800471D0(arg0, off + 4, SwapF32p_8004747C(&arg0->f2C->f8), SwapF32p_8004747C(&arg0->f2C->fC));
+    spC8.y = fn_800471D0(arg0, off + 5, SwapF32p_8004747C(&arg0->f2C->f18), SwapF32p_8004747C(&arg0->f2C->f1C));
+    spC8.z = fn_800471D0(arg0, off + 6, SwapF32p_8004747C(&arg0->f2C->f28), SwapF32p_8004747C(&arg0->f2C->f2C));
     z = 0.5f * fn_8039DF18(spC8.z - spD8.z);
     y = 0.5f * fn_8039DF18(spC8.y - spD8.y);
     x = 0.5f * fn_8039DF18(spC8.x - spD8.x);
@@ -271,20 +297,20 @@ Ret80046DF0 fn_80046DF0(Obj803E6138 *arg0) {
     arg0->f48 = spB8.y;
     arg0->f4C = spB8.z;
     arg0->f50 = spB8.w;
-    arg0->f64 = fn_800471D0(arg0, off + 7, SwapF32p_8004747C(&M2C_FIELD(arg0->f2C, f32 *, 0x38)), SwapF32p_8004747C(&M2C_FIELD(arg0->f2C, f32 *, 0x3C)));
+    arg0->f64 = fn_800471D0(arg0, off + 7, SwapF32p_8004747C(&arg0->f2C->f38), SwapF32p_8004747C(&arg0->f2C->f3C));
 }
 
 f32 fn_800471D0(Obj803E6138 *arg0, s32 arg1, f32 farg0, f32 farg1);
 f32 fn_800471D0(Obj803E6138 *arg0, s32 arg1, f32 farg0, f32 farg1) {
     f32 fn_800233F0(s32);
     f32 fn_8039E128(f32);
-    void *obj;
+    Obj803E6138_f2C *obj;
     u32 raw;
     s32 type;
     f32 diff;
 
     obj = arg0->f2C;
-    raw = M2C_FIELD(obj, u32 *, 0x40);
+    raw = obj->f40;
     type = ((raw & 0xFF) << 24) | ((raw & 0xFF00) << 8) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
     diff = farg1 - farg0;
     switch (type) {
@@ -314,14 +340,14 @@ M2C_UNK fn_8004726C(s32 *arg0) {
     Vec4 sp28;
     Vec4 sp18;
     Vec4 sp8;
-    void *obj;
+    Obj803E6138_f2C *obj;
     u32 raw;
     s32 z;
     s32 y;
     f32 t;
 
     obj = ((Obj803E6138 *)arg0)->f2C;
-    raw = M2C_FIELD(obj, u32 *, 0x44);
+    raw = obj->f44;
     fn_80022DB8(arg0, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
     fn_8039DFA8(fn_80381544(65536.0f));
     ((void (*)(void *, void *)) fn_803A12B0)(&sp18, (char *) arg0 + 0x54);

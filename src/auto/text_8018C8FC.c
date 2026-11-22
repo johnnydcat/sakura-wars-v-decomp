@@ -2,20 +2,8 @@
 #include "common.h"
 #include "cls/Obj80406F80.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S_Actor_SetPosFrom_8018C8FC: first parameter of Actor_SetPosFrom */
+/* S_Actor_SetPosFrom_8018C8FC: first parameter of Actor_SetPosFrom; merged with 1 other struct of this unit with a compatible layout (s52) */
 #define S_Actor_SetPosFrom_8018C8FC_MEMBERS \
-    u8 p0[0xA4]; \
-    u32 fA4; \
-    u8 pA8[0x8]; \
-    u32 fB0; \
-    u8 pB4[0x38]; \
-    s32 fEC; \
-    s32 fF0; \
-    s32 fF4; \
-    s32 fF8;
-typedef struct S_Actor_SetPosFrom_8018C8FC { S_Actor_SetPosFrom_8018C8FC_MEMBERS } S_Actor_SetPosFrom_8018C8FC;
-/* S_Actor_SetRotFrom_8018C8FC: first parameter of Actor_SetRotFrom */
-#define S_Actor_SetRotFrom_8018C8FC_MEMBERS \
     u8 p0[0xA4]; \
     u32 fA4; \
     u8 pA8[0x8]; \
@@ -24,8 +12,13 @@ typedef struct S_Actor_SetPosFrom_8018C8FC { S_Actor_SetPosFrom_8018C8FC_MEMBERS
     f32 fBC; \
     f32 fC0; \
     f32 fC4; \
-    f32 fC8;
-typedef struct S_Actor_SetRotFrom_8018C8FC { S_Actor_SetRotFrom_8018C8FC_MEMBERS } S_Actor_SetRotFrom_8018C8FC;
+    f32 fC8; \
+    u8 pCC[0x20]; \
+    s32 fEC; \
+    s32 fF0; \
+    s32 fF4; \
+    s32 fF8;
+typedef struct S_Actor_SetPosFrom_8018C8FC { S_Actor_SetPosFrom_8018C8FC_MEMBERS } S_Actor_SetPosFrom_8018C8FC;
 /* S_fn_80197728_8018C8FC: first parameter of fn_80197728 */
 #define S_fn_80197728_8018C8FC_MEMBERS \
     u8 p0[0x4C]; \
@@ -144,7 +137,7 @@ extern "C" { static inline void Actor_v18(void *p, s32 arg) { ((ActorVt *) p)->v
 extern "C" { static inline s32 Actor_v39(void *p) { return ((ActorVt *) p)->v39(); } }
 extern "C" { static inline s32 Actor_v36(void *p) { return ((ActorVt *) p)->v36(); } }
 
-extern "C" { static inline void Actor_SetRotFrom(S_Actor_SetRotFrom_8018C8FC *actor, const void *src) {
+extern "C" { static inline void Actor_SetRotFrom(S_Actor_SetPosFrom_8018C8FC *actor, const void *src) {
     actor->fBC = M2C_FIELD(src, f32 *, 0);
     actor->fC0 = M2C_FIELD(src, f32 *, 4);
     actor->fC4 = M2C_FIELD(src, f32 *, 8);
@@ -257,10 +250,10 @@ void *fn_8018C8FC(Obj80405448 *arg0) {
     extern void *lbl_80405448[];
 
     fn_801BE204(arg0);
-    M2C_FIELD(arg0, u8 **, 0x10) = ((u8 *)lbl_80405448);
-    M2C_FIELD(arg0, u8 **, 0x34) = ((u8 *)lbl_80405448) + 0x38;
+    arg0->f10 = ((u8 *)lbl_80405448);
+    arg0->f34 = ((u8 *)lbl_80405448) + 0x38;
     arg0->f0 = 0x434B5441;
-    fn_801B1148(M2C_FIELD(arg0, s32 *, 0x4C), 0x24, 0, -1);
+    fn_801B1148((s32)arg0->f4C, 0x24, 0, -1);
     return arg0;
 }
 

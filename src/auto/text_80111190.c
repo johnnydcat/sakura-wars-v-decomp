@@ -1,7 +1,16 @@
 /* Functions from 0x801110B4 to 0x80111B10, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj80406F80.h"
+#include "cls/Obj80406808.h"
+#include "cls/Obj80406E20.h"
+#include "cls/S801CBC9C.h"
 /* structs of this unit (struct conversion, hgen) */
+/* Obj803FC0FC_f21C: object pointed to by Obj803FC0FC.f21C (pointee struct, s52) */
+#define Obj803FC0FC_f21C_MEMBERS \
+    u8 p0[0x18]; \
+    void *f18; \
+    u8 *f1C;
+typedef struct Obj803FC0FC_f21C { Obj803FC0FC_f21C_MEMBERS } Obj803FC0FC_f21C;
 /* Obj803FC0FC: vtable lbl_803FC0FC (auto/text_80111190.c); ctor/dtor fn_80111190; alloc size 0x4CC */
 #define Obj803FC0FC_MEMBERS \
     u8 p0[0x4]; \
@@ -17,7 +26,7 @@
     u8 p98[0x110]; \
     s32 f1A8; \
     u8 p1AC[0x70]; \
-    s32 f21C; \
+    struct Obj803FC0FC_f21C *f21C; \
     u8 p220[0x24C]; \
     void *f46C;
 typedef struct Obj803FC0FC { Obj803FC0FC_MEMBERS } Obj803FC0FC;
@@ -200,9 +209,9 @@ s32 fn_80111234(Obj803FC0FC *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_8039E270(void *, void *);
     s32 value;
     u32 index;
-    void *table;
+    Obj803FC0FC_f21C *table;
     u8 *entry;
-    void *r;
+    Obj803FC0A8 *r;
     void *owner;
     void *pos;
 
@@ -217,11 +226,11 @@ s32 fn_80111234(Obj803FC0FC *arg0, s32 arg1, s32 arg2, s32 arg3) {
                         value = 0;
                     } else {
                         index = fn_801B2D10(arg0, 0x43);
-                        table = M2C_FIELD(arg0, void **, 0x21C);
-                        if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) {
+                        table = arg0->f21C;
+                        if (index >= M2C_FIELD(table->f18, u32 *, 8)) {
                             entry = NULL;
                         } else {
-                            entry = M2C_FIELD(table, u8 **, 0x1C) + index * 12;
+                            entry = table->f1C + index * 12;
                         }
                         if ((s32)entry != 0) {
                             if (entry[9] == 0) {
@@ -244,7 +253,7 @@ s32 fn_80111234(Obj803FC0FC *arg0, s32 arg1, s32 arg2, s32 arg3) {
                             pos = (u8 *)arg0 + 0x150;
                         }
                         fn_8039E270((u8 *)r + 0x114, pos);
-                        M2C_FIELD(r, u32 *, 0xE8) |= 2;
+                        r->fE8 |= 2;
                     }
                 }
             } else {
@@ -353,13 +362,13 @@ void fn_80111698(Obj803FC0A8 *arg0) {
     M2C_UNK fn_801B3A84(s32, s32);
     u32 fn_800B4718(void *);
     extern s32 lbl_8056FFBC;
-    void *owner;
-    void *obj;
+    Obj80406808 *owner;
+    Obj80406E20 *obj;
     void *table;
     void *entry;
     u32 index;
     s32 value;
-    void *eff;
+    S801CBC9C *eff;
     s32 n;
     f32 dt;
 
@@ -368,7 +377,7 @@ void fn_80111698(Obj803FC0A8 *arg0) {
         if (arg0->f60 == 6) {
             if (arg0->f4 & 1) {
                 owner = arg0->f4C;
-                if ((M2C_FIELD(M2C_FIELD(owner, void **, 0x1A8), s32 *, 0x48) == 0 ? 1 : M2C_FIELD(owner, s32 *, 0xB0) & 0x80000000) == 0) {
+                if ((M2C_FIELD(M2C_FIELD(owner, void **, 0x1A8), s32 *, 0x48) == 0 ? 1 : (s32)owner->fB0 & 0x80000000) == 0) {
                     break;
                 }
                 if (fn_801B3688((s32)owner, 4) == 0) {
@@ -376,11 +385,11 @@ void fn_80111698(Obj803FC0A8 *arg0) {
                 }
             }
             obj = (void *)fn_8019F2E8(lbl_8056FFBC + 0x64, 0x1B58, 0);
-            if (M2C_FIELD(obj, void **, 0x21C) == NULL) {
+            if (obj->f21C == NULL) {
                 value = 0;
             } else {
                 index = fn_801B2D10(obj, 0x43);
-                table = M2C_FIELD(obj, void **, 0x21C);
+                table = obj->f21C;
                 if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) {
                     entry = NULL;
                 } else {
@@ -399,7 +408,7 @@ void fn_80111698(Obj803FC0A8 *arg0) {
             eff = fn_801B3700(obj, value, 0x1ADB0, 0);
             fn_801C8D28(obj);
             fn_8039E270((u8 *)eff + 0x114, (u8 *)obj + 0x150);
-            M2C_FIELD(eff, u32 *, 0xE8) |= 2;
+            eff->fE8 |= 2;
 #pragma cplusplus on
             ((V4 *)((u8 *)fn_801B4334((s32)obj, 100000) + 0x14))->v03(1000, 1);
 #pragma cplusplus reset
@@ -428,11 +437,11 @@ void fn_80111698(Obj803FC0A8 *arg0) {
         fn_80192DD4(arg0);
         break;
     }
-    if (arg0->f80 == 0 && fn_801B4334(M2C_FIELD(arg0, s32 *, 0x4C), 4) != 0) {
+    if (arg0->f80 == 0 && fn_801B4334((s32)arg0->f4C, 4) != 0) {
         obj = (void *)fn_8019F2E8(lbl_8056FFBC + 0x64, 0x1B58, 0);
         if (obj != NULL) {
             eff = (void *)fn_801B4334((s32)obj, 100000);
-            n = fn_800B4718((u8 *)M2C_FIELD(arg0->f4C, void **, 0x238) + 0x7AC);
+            n = fn_800B4718((u8 *)(void *)((Obj80406808 *)arg0->f4C)->f238 + 0x7AC);
             if (eff != NULL && n > 0) {
                 arg0->f80 = 1;
 #pragma cplusplus on

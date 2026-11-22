@@ -122,7 +122,7 @@ extern "C" void fn_8014EB9C(Obj80401D18 *arg0) {
         fn_8000ED4C(lbl_80401CF0);
         p = NULL;
     } else {
-        p = M2C_FIELD(arg0, void ***, 0x58)[idx];
+        p = ((void **)arg0->f58)[idx];
     }
     M2C_FIELD(p, s32 *, 0xA4) &= ~1;
     ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x75);

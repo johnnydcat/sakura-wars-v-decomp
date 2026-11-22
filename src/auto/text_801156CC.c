@@ -1,6 +1,9 @@
 /* Functions from 0x801156CC to 0x80115F28, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj80406F80.h"
+#include "cls/Obj80406808.h"
+#include "cls/S801B3040.h"
+#include "cls/Obj80406E20.h"
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803FC8AC: vtable lbl_803FC8AC (auto/text_801156CC.c) */
 #define Obj803FC8AC_MEMBERS \
@@ -130,8 +133,8 @@ void *fn_80115808(Obj803FC858 *arg0) {
     fn_80192BB8(arg0);
     p = ((u8 *)lbl_803FC858);
     v = lbl_80572838;
-    M2C_FIELD(arg0, u8 **, 0x10) = p;
-    M2C_FIELD(arg0, u8 **, 0x34) = p + 0x38;
+    arg0->f10 = p;
+    arg0->f34 = p + 0x38;
     arg0->f74 = v;
     arg0->f7C = 0;
     arg0->f78 = 0;
@@ -149,12 +152,12 @@ M2C_UNK fn_801B3040(void *,s32,s32); M2C_UNK fn_801B2D98(s32,s32,s32);
 s32 fn_8036B1F4(s32,s32,s32,s32); M2C_UNK fn_8039E750(); M2C_UNK fn_8019F2E8();
 extern void *lbl_8056FF68;
 f32 matrix[12]; DirectionTable15860 table; Vec4i_ED64 input; f32 result[4];
-void *effect; s32 model; s32 *row; s32 chosen,created; f32 delta;
+S801B3040 *effect; s32 model; s32 *row; s32 chosen,created; f32 delta;
 fn_803ABC68(arg0);
-effect=(void*)fn_801B4334(M2C_FIELD(arg0,s32*,0x4C),4);
+effect=(void*)fn_801B4334((s32)arg0->f4C,4);
 if(arg0->f78==0 && effect) {
 fn_8039E28C(matrix);
-switch(M2C_FIELD(arg0->f4C,s32*,0x94)) {
+switch(((Obj80406808 *)arg0->f4C)->f94) {
 case 4006: fn_8039E9C0(matrix,matrix,32768); break;
 case 4007: fn_8039E9C0(matrix,matrix,24576); break;
 case 4008: fn_8039E9C0(matrix,matrix,16384); break;
@@ -164,17 +167,17 @@ case 4011: fn_8039E9C0(matrix,matrix,57344); break;
 case 4012: fn_8039E9C0(matrix,matrix,49152); break;
 case 4013: fn_8039E9C0(matrix,matrix,40960); break;
 }
-fn_801B3040(effect,M2C_FIELD(M2C_FIELD(arg0->f4C,void **,0x46C),s32*,0x90),-1);
+fn_801B3040(effect,((Obj80406E20 *)((Obj80406808 *)arg0->f4C)->f46C)->f90,-1);
 fn_8039E270((u8*)effect+0x114,matrix);
-M2C_FIELD(effect,u32*,0xE8)|=2;
+effect->fE8|=2;
 arg0->f78=1;
 }
 if((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void **,0x5C),u32*,0x18)&0x0ED00000)==0x0ED00000) delta=lbl_80572838;
 else delta=M2C_FIELD(lbl_8056FFC8,f32*,0x50);
 arg0->f74+=delta;
 if(arg0->f7C==0 && arg0->f74>lbl_8057283C) {
-model=M2C_FIELD(arg0->f4C,s32*,0x46C);
-switch(M2C_FIELD(arg0->f4C,s32*,0x94)) {
+model=((Obj80406808 *)arg0->f4C)->f46C;
+switch(((Obj80406808 *)arg0->f4C)->f94) {
 case 4006: fn_801B2D98(model,57,1); fn_801B2D98(model,59,1); break;
 case 4007: fn_801B2D98(model,53,1); fn_801B2D98(model,55,1); break;
 case 4008: fn_801B2D98(model,49,1); fn_801B2D98(model,51,1); break;
@@ -185,7 +188,7 @@ case 4012: fn_801B2D98(model,65,1); fn_801B2D98(model,67,1); break;
 case 4013: fn_801B2D98(model,61,1); fn_801B2D98(model,63,1); break;
 }
 input=lbl_803BCFB8;
-fn_8039E750(result,fn_8036B1F4(M2C_FIELD(M2C_FIELD(arg0->f4C,void **,0x46C),s32*,0x1A8),0x48,0,0),&input);
+fn_8039E750(result,fn_8036B1F4(((Obj80406E20 *)((Obj80406808 *)arg0->f4C)->f46C)->f1A8,0x48,0,0),&input);
 table=lbl_803BCFC8;
 if(result[2]<lbl_80572840) row=table.v;
 else if(result[2]<lbl_80572844 && result[0]>lbl_80572848) row=table.v+7;
@@ -195,15 +198,15 @@ else if(result[2]>lbl_8057284C) row=table.v+4;
 else if(result[2]>lbl_80572848 && result[0]<lbl_80572844) row=table.v+3;
 else if(result[0]<lbl_80572840) row=table.v+2;
 else row=table.v+1;
-chosen=row[M2C_FIELD(arg0->f4C,s32*,0x94)-0xFA6];
+chosen=row[((Obj80406808 *)arg0->f4C)->f94-0xFA6];
 created=fn_8019F2E8(lbl_8056FFBC+0x64,chosen,0);
 if(created) {
 if(chosen>=0xFAE && chosen<=0xFB0) {
 if(lbl_8056FF6C==0) M2C_FIELD(lbl_8056FF68,s32*,0x24C)=1;
-M2C_FIELD(arg0->f4C,s32*,0x4CC)=created;
+((Obj80406808 *)arg0->f4C)->f4CC = created;
 } else if(chosen>=0xFB1 && chosen<=0xFB4) {
 if(lbl_8056FF6C==0) M2C_FIELD(lbl_8056FF68,s32*,0x248)=1;
-M2C_FIELD(arg0->f4C,s32*,0x4CC)=created;
+((Obj80406808 *)arg0->f4C)->f4CC = created;
 } else if(lbl_8056FF6C==0) M2C_FIELD(lbl_8056FF68,s32*,0x244)=1;
 }
 arg0->f7C=1;

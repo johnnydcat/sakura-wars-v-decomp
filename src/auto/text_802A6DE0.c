@@ -287,7 +287,7 @@ if(priority<GetPriority(obj)) {OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11So
 }
 spC=arg0+4; fn_802B1930(arg0,&spC,(s32)arg1+0xF8);
 OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
-for(obj=M2C_FIELD(arg0,u8**,0x10);obj!=(u8*)arg0+0x10;obj=M2C_FIELD(obj,u8**,0)) {
+for(obj=(u8 *)((S802A7230 *)arg0)->f10;obj!=(u8*)arg0+0x10;obj=M2C_FIELD(obj,u8**,0)) {
 sum=M2C_FIELD(obj,u8*,-0x68)+M2C_FIELD(obj,s32*,-0xB0); a=sum>127?127:(sum<0?0:sum);
 sum=M2C_FIELD(arg1,u8*,0x98)+M2C_FIELD(arg1,s32*,0x50); b=sum>127?127:(sum<0?0:sum);
 if(b<a) break;

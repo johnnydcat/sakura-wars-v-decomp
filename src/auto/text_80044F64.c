@@ -1,12 +1,18 @@
 /* Functions from 0x80044F64 to 0x800451CC, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
+/* Obj803E5FF8_f2C: object pointed to by Obj803E5FF8.f2C (pointee struct, s52) */
+#define Obj803E5FF8_f2C_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8;
+typedef struct Obj803E5FF8_f2C { Obj803E5FF8_f2C_MEMBERS } Obj803E5FF8_f2C;
 /* Obj803E5FF8: vtable lbl_803E5FF8 (auto/text_80044F64.c); ctor/dtor fn_80044F64; alloc size 0x40 */
 #define Obj803E5FF8_MEMBERS \
     u32 f0; \
     void *f4; \
     u8 p8[0x24]; \
-    void *f2C; \
+    struct Obj803E5FF8_f2C *f2C; \
     s32 f30; \
     s32 f34; \
     s32 f38;
@@ -137,13 +143,13 @@ void fn_80045080(Obj803E5FF8 *arg0, f32 farg0) {
     s32 r30;
     s32 r31;
 
-    v8 = M2C_FIELD(arg0->f2C, f32 *, 0x8);
+    v8 = arg0->f2C->f8;
     b8 = __lwbrx(&v8, 0);
     r30 = fn_80381544(182.04445f * (farg0 * *(f32 *) &b8));
-    v4 = M2C_FIELD(arg0->f2C, f32 *, 0x4);
+    v4 = arg0->f2C->f4;
     b4 = __lwbrx(&v4, 0);
     r31 = fn_80381544(182.04445f * (farg0 * *(f32 *) &b4));
-    v0 = M2C_FIELD(arg0->f2C, f32 *, 0x0);
+    v0 = arg0->f2C->f0;
     b0 = __lwbrx(&v0, 0);
     arg0->f30 = fn_80381544(182.04445f * (farg0 * *(f32 *) &b0));
     arg0->f34 = r31;
