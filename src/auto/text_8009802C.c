@@ -1,5 +1,6 @@
 /* Functions from 0x8009802C to 0x80098794, found by decomp-toolkit. */
 #include "common.h"
+#include "cls/Obj803EB0B0.h"
 typedef struct { s32 a, b; void *f; } Pmf_98794;
 typedef struct { s32 id; const char *name; Pmf_98794 fn; } Entry_98794;
 extern const Entry_98794 lbl_803EAFC0[];
@@ -27,7 +28,7 @@ struct Obj : ObjBase {
 struct DelObj : ObjBase {
     virtual ~DelObj();
 };
-extern "C" void *fn_8009807C(void *arg0, s32 arg1);
+extern "C" void *fn_8009807C(Obj803EB0B0 *arg0, s32 arg1);
 extern "C" M2C_UNK fn_8000D810(void *);
 extern "C" M2C_UNK fn_8009695C(void *, M2C_UNK);
 extern "C" void fn_8009857C(void *arg0, void *arg1);
@@ -36,26 +37,26 @@ extern "C" M2C_UNK fn_800960FC(void *, M2C_UNK);
 extern "C" M2C_UNK fn_80017884(void *);
 #pragma cplusplus reset
 
-void *fn_8009802C(void *arg0) {
+void *fn_8009802C(Obj803EB0B0 *arg0) {
     M2C_UNK fn_80096928();
 
 
 
     fn_80096928(arg0);
-    M2C_FIELD(arg0, void **, 0x10) = lbl_803EB0B0;
-    M2C_FIELD(arg0, void **, 0x18) = (void *)lbl_803EAFC0;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    arg0->f10 = lbl_803EB0B0;
+    arg0->f18 = (void *)lbl_803EAFC0;
+    arg0->f1C = 0;
     return arg0;
 }
 
 #pragma cplusplus on
-void *fn_8009807C(void *arg0, s32 arg1) {
+void *fn_8009807C(Obj803EB0B0 *arg0, s32 arg1) {
 
     DelObj *child;
 
     if (arg0 != NULL) {
         child = M2C_FIELD(arg0, DelObj **, 0x1C);
-        M2C_FIELD(arg0, void **, 0x10) = lbl_803EB0B0;
+        arg0->f10 = lbl_803EB0B0;
         if (child != NULL) {
             delete child;
             M2C_FIELD(arg0, void **, 0x1C) = NULL;
@@ -302,8 +303,8 @@ void fn_80098704(u32 *arg0) {
     arg0[1] = arg0[1] & 0xBFFFFFFF;
 }
 
-s32 fn_8009878C(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x1C);
+s32 fn_8009878C(Obj803EB0B0 *arg0) {
+    return arg0->f1C;
 }
 
 /* ---- text_80098794.c: the static initialiser (.ctors) at the end of this file, which fills its tables. */

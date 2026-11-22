@@ -1,25 +1,11 @@
 /* Functions from 0x80223A30 to 0x80223C80, a part of texttext_80221E24.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-typedef struct PowData21610 { f64 bp[2], dp_h[2], dp_l[2]; } PowData21610;
 
-#pragma push
-#pragma sdata_threshold 0
-extern f32 lbl_8056F5A4;
-#pragma pop
-extern f64 lbl_8040B780[8];
-f64 fn_80223FFC(f64,f64);
-f64 pow(f64,f64);
 #include "stdarg.h"
-typedef u16 wchar_t;
-extern u8 *lbl_8040B7C0[];
 
-
-extern const char lbl_803C9778[];
-extern const f64 lbl_803CA3C8[2];
 s32 fn_80218968(f64);
 s32 fn_80218980(f64);
-f64 fn_80224240(f64, s32 *);
-f64 fn_802242C8(f64, s32);
+
 void fn_802166B8(void *, s32);
 extern u8 _current_locale[72];
 static inline s32 MslCtypeUpper(s32 c) {
@@ -68,13 +54,7 @@ static inline s32 MslWIsUpper(u16 c) {
 }
 struct decimal;
 void fn_80216344(struct decimal *, const struct decimal *, const struct decimal *);
-u64 fn_80215FCC(f64);
-#pragma function_align 4
-#pragma push
-#pragma sdata_threshold 0
-#pragma sbss_threshold 0
-#pragma pop
-void fn_80292FDC(void);
+
 typedef struct wprint_format {
     u8 justification_options;
     u8 sign_options;
@@ -104,7 +84,7 @@ typedef struct scan_format {
     s32 field_width;
     u8 set[32];
 } scan_format;
-extern const scan_format lbl_803C9D88;
+
 static inline s32 countTrailingBits(u32 value) {
     return 32 - __cntlzw((value - 1) & ~value);
 }
@@ -130,11 +110,8 @@ typedef struct decimal {
         u8 text[36];
     } sig;
 } decimal;
-#pragma push
-#pragma dont_inline off
 static inline void CopyDecimal(decimal *dst, decimal value) { *dst = value; }
 static inline decimal ReadDecimal(const decimal *src) { return *src; }
-#pragma pop
 typedef struct decform {
     char style;
     char unk1;
@@ -171,47 +148,7 @@ static inline void __rounddec(decimal *d, int digits) {
         if (unkBool >= 0) __dorounddecup(d, digits);
     }
 }
-typedef struct U64Pair {
-    u64 a;
-    u64 b;
-} U64Pair;
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-} Unk10;
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    Unk10 unkC[6];
-    s32 unk6C;
-    s32 unk70;
-} Unk74Sub;
-typedef struct {
-    u8 pad0[0x13BC];
-    Unk74Sub unk13BC[3];
-} Unk74Owner;
-typedef struct {
-    u8 data[0x74];
-} Unk74;
-typedef union {
-    s32 word;
-    struct {
-        u32 unk0 : 8;
-        u32 unk1 : 24;
-    } bits;
-} Unk4;
-typedef struct {
-    s32 start;
-    s32 size;
-} BufRange;
-typedef struct {
-    void (*func)(s32, u8 *);
-    s32 arg;
-} MsgHook;
-extern u8 _current_locale[72];
+
 static inline s32 ctypeLower2(s32 c, u8 *table) {
     s32 out;
 
@@ -328,19 +265,7 @@ static inline void HookCounts_Clear(s32 *counts) {
     counts[4] = 0;
     counts[5] = 0;
 }
-typedef struct SavedInfo {
-    u32 words[9];
-} SavedInfo;
-typedef struct SavedState {
-    /* 0x00 */ SavedInfo info;
-    /* 0x24 */ u32 pad24;
-    /* 0x28 */ u8 unk28[8];
-    /* 0x30 */ u8 unk30[0x40];
-    /* 0x70 */ s32 unk70;
-    /* 0x74 */ s32 unk74;
-    /* 0x78 */ s32 unk78;
-    /* 0x7C */ u32 pad7C;
-} SavedState;
+
 typedef struct MslFile {
     /* 0x00 */ u32 handle;
     /* 0x04 */ u32 open_mode : 2;
@@ -370,28 +295,7 @@ typedef struct MslFile {
     /* 0x48 */ void *ref_con;
     /* 0x4C */ struct MslFile *next_file;
 } MslFile;
-typedef struct CallbackPair {
-    /* 0x0 */ void (*func0)(s32);
-    /* 0x4 */ s32 arg0;
-    /* 0x8 */ void (*func1)(s32);
-    /* 0xC */ s32 arg1;
-} CallbackPair;
-typedef struct FragmentInfo {
-    /* 0x0 */ s32 exception_info;
-    /* 0x4 */ s32 toc;
-    /* 0x8 */ s32 active;
-} FragmentInfo;
-typedef struct DBCommTable {
-    /* 0x00 */ void *unk0;
-    /* 0x04 */ void (*unk4)(void);
-    /* 0x08 */ void *unk8;
-    /* 0x0C */ s32 (*unkC)(void);
-    /* 0x10 */ s32 (*unk10)(void *, s32);
-    /* 0x14 */ s32 (*unk14)(void *, s32);
-    /* 0x18 */ void *unk18[4];
-} DBCommTable;
-extern DBCommTable gDBCommTable;
-extern u8 TRK_Use_BBA;
+
 static inline s32 TRKEnableTrace(void) {
     extern u8 gTRKCPUState[1072];
     extern u8 lbl_8044DF58[24];
@@ -473,21 +377,7 @@ static inline void *inline_8023D288(void *table, s8 *name) {
     }
     return NULL;
 }
-typedef struct UnkInner8048A048 {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-} UnkInner8048A048;
-typedef struct Unk8048A038 {
-    s32 unk0;
-    s32 unk4;
-    void *unk8;
-    s32 unkC;
-    UnkInner8048A048 unk10;
-} Unk8048A038;
+
 static inline s32 inline_check_ctx(void *arg0) {
     s32 fn_8025A390();
     return fn_8025A390(arg0);
@@ -513,22 +403,10 @@ static inline void inline_set_period(volatile s32 *timer, s32 period) {
 }
 s32 __register_fragment(s32 exception_info, s32 toc);
 void __unregister_fragment(s32 id);
-void __close_all(void);
 
-s32 fn_802161FC(void);
-
-u64 __div2u(u64, u64);
-u64 __mod2u(u64, u64);
-#pragma push
-#pragma dont_inline on
 void fn_80216268(u8 *d, u64 x);
 
-#pragma push
-#pragma dont_inline off
 void fn_80216344(decimal *out,const decimal *a,const decimal *b);
-#pragma pop
-
-#pragma pop
 
 void fn_802165CC(decimal *d, const char *s, s16 exp);
 
@@ -538,53 +416,32 @@ s32 fn_802169D4(u8 *x, u8 *y);
 
 s32 fn_80216AB8(u8 *x, u8 *y);
 
-#pragma push
-#pragma global_optimizer on
 void fn_80216BB8(decimal *out, const decimal *a, const decimal *b);
-#pragma opt_lifetimes off
 void fn_80217094(decimal *dst, f64 x);
-#pragma opt_lifetimes reset
 void fn_802171F8(const decform *f, f64 x, decimal *d);
 
-#pragma cplusplus reset
 f64 fn_8021739C(const decimal *src);
 void __prep_buffer(MslFile *file);
 
 s32 __flush_buffer(MslFile *file, u32 *bytes_flushed);
 
-#pragma use_lmw_stmw on
-#pragma dont_inline on
-#pragma push
-#pragma opt_lifetimes off
 u32 __fwrite(const u8 *data, u32 arg1, u32 arg2, MslFile *file);
-#pragma pop
-#pragma dont_inline reset
-#pragma use_lmw_stmw reset
 s32 fn_80217ED0(MslFile *file);
 
-#pragma dont_inline on
 s32 fn_80217F8C(MslFile *file);
-#pragma dont_inline reset
 s32 fn_802180C0(MslFile *file);
 
 s32 fn_80218168(MslFile *file);
 
-#pragma push
-#pragma dont_inline on
 s32 _fseek(MslFile *file,u32 offset,s32 whence);
-#pragma pop
-#pragma dont_inline on
 s32 fn_80218330(u16 *arg0, u8 *arg1, s32 arg2);
-#pragma dont_inline reset
 
 s32 fn_80218348(s16 *arg0, u8 *arg1, s32 arg2);
 
 s32 fn_80218394(s8 *arg0, s8 arg1);
 
-#pragma use_lmw_stmw on
 u32 fn_802183B0(u16 *dst, s8 *src, u32 n);
 
-#pragma use_lmw_stmw on
 u32 wcstombs(u8 *dst, u16 *src, u32 n);
 
 void fn_80218698(void* dst, const void* src, unsigned long n);
@@ -597,18 +454,9 @@ void * memchr(const void *ptr, s32 ch, u32 count);
 
 void * __memrchr(const void *ptr, s32 ch, u32 count);
 
-#pragma use_lmw_stmw reset
-
-#pragma use_lmw_stmw reset
-
-#pragma push
-#pragma auto_inline off
 M2C_UNK memcmp(void *arg0, void *arg1, s32 arg2);
-#pragma pop
 
-#pragma opt_common_subs off
 void fn_80218698(void *dst, const void *src, u32 n);
-#pragma opt_common_subs reset
 void fn_80218754(void *dst, const void *src, u32 n);
 
 void fn_802187FC(void *dst, const void *src, u32 n);
@@ -659,24 +507,13 @@ static inline void copy_longs_rev_unaligned_u8(void *dst, const u8 *src, u32 n) 
 
 void fn_802188BC(void *dst, const void *src, u32 n);
 
-void __stdio_atexit(void);
-
 const char * parse_format_80218A0C(const char *format_string, va_list *arg, print_format *format);
 
-#pragma opt_propagation off
 char * long2str(s32 num, char *buff, print_format *format);
 
-#pragma use_lmw_stmw on
 char * longlong2str(s64 value, char *buff, print_format *format);
 
-#pragma push
-#pragma dont_inline on
 char * double2hex(char *buff, print_format formatArg, f64 value);
-#pragma pop
-
-#pragma use_lmw_stmw reset
-
-#pragma opt_propagation reset
 
 s32 fn_80218968(f64 x);
 
@@ -684,23 +521,10 @@ s32 fn_80218980(f64 x);
 
 void fn_80219880(u8 *dec, s32 new_length);
 
-#pragma push
-#pragma readonly_strings on
-#pragma sdata_threshold 0
 char * float2str(f64 value, char *buff, print_format format);
 
-extern const char doubleHexStrings[37];
-#pragma push
-#pragma readonly_strings on
-#pragma sdata_threshold 0
-#pragma use_lmw_stmw on
-#pragma dont_inline on
 s32 __pformatter_8021A144(void *output_fn, void *output_arg, const char *format, va_list arg, s32 check);
-#pragma dont_inline reset
-#pragma use_lmw_stmw reset
-#pragma pop
 
-#pragma pop
 void * __FileWrite(void *file, const void *buf, u32 size);
 
 s32 __StringWrite(void *ctrl, const void *buf, u32 size);
@@ -711,40 +535,24 @@ s32 vprintf(const char *format, va_list args);
 
 s32 vsnprintf(char *s, u32 n, const char *format, va_list arg);
 
-#pragma push
-#pragma auto_inline off
 s32 fn_8021AC84(char *s, const char *format, va_list arg);
 
 s32 fn_8021AD08(char *s, u32 n, const char *format, ...);
 
-#pragma use_lmw_stmw on
 s32 sprintf(char *s, const char *format, ...);
 
-#pragma push
-#pragma opt_pointer_aliasing off
 char * fn_8021AED0(const char *s, scan_format *format);
-#pragma pop
 
-#pragma push
-#pragma auto_inline off
 static inline void MslNegateScanUnsigned(scan_format *spec, u64 *number, s32 *value) {
 if (spec->argument_options == 7) *number = -*number;
 if (spec->argument_options != 7) *value = -*value;
 }
-#pragma push
-#pragma auto_inline off
 s32 fn_8021B564(void *reader,void *context,const char *formatArg,va_list args,s32 secure);
-#pragma pop
-
-#pragma pop
 
 s32 fn_8021C1FC(void *arg0, s32 arg1, s32 arg2);
 
-s32 fn_8021B564(void *, void *, const char *, va_list, s32);
 s32 fn_8021C284(s8 *str, const char *format, ...);
 
-#pragma push
-#pragma auto_inline off
 M2C_UNK strcpy(void *dst, void *src);
 
 s32 strncpy(s32 dst, s32 src, s32 n);
@@ -759,32 +567,15 @@ s32 strncmp(void *str1, s8 *str2, s32 n);
 
 char * strchr(const char *str, int chr);
 
-#pragma pop
-
 u8 * fn_8021C6BC(u8 *str, u8 *pat);
 
 f64 fn_8021C728(s32 arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4);
 
 void fn_8021DA4C(s32 str);
 
-#pragma use_lmw_stmw on
-#pragma use_lmw_stmw on
-#pragma opt_loop_invariants off
 M2C_UNK fn_8021DAA8(s32 base, s32 max_width, void *proc, s32 *ReadProcArg, s32 *chars_scanned, s32 *negative, s32 *overflow);
-#define ReadProc ((s32 (*)(void *, s32, s32))proc)
-#undef ReadProc
-#pragma opt_loop_invariants reset
-#pragma use_lmw_stmw reset
 
-#pragma push
-#pragma use_lmw_stmw on
-#pragma opt_loop_invariants off
 u64 fn_8021DEBC(s32 base, s32 max_width, void *proc, void *ReadProcArg, s32 *chars_scanned, s32 *negative, s32 *overflow);
-#define ReadProc ((s32 (*)(void *, s32, s32))proc)
-#undef ReadProc
-#pragma pop
-
-#pragma use_lmw_stmw reset
 
 s32 fn_8021E364(s32 str, s32 *end, s32 base);
 
@@ -798,32 +589,15 @@ const u16 * fn_8021E500(const u16 *format_string, va_list *arg, wprint_format *f
 
 u16 * fn_8021EA90(s32 num, u16 *buff, wprint_format format);
 
-#pragma use_lmw_stmw on
 u16 * fn_8021ECD4(s64 value, u16 *buff, wprint_format *format);
 
 u16 * fn_8021EF90(u16 *buff,wprint_format *format,f64 value);
-
-#pragma use_lmw_stmw reset
 
 void fn_8021F3E4(u8 *dec, s32 new_length);
 
 u16 * fn_8021F50C(u16 *buff, wprint_format *format, f64 value);
 
-#pragma push
-#pragma readonly_strings on
-#pragma sdata_threshold 0
-#pragma use_lmw_stmw on
-#pragma dont_inline on
-u16 *fn_8021E4D8(u16*,u32,s32);
-u32 fn_802183B0(u16*,s8*,u32);
-s32 fn_80218330(u16*,u8*,s32);
-extern const char lbl_803CA3C0[];
-#pragma global_optimizer on
 s32 fn_8021FC9C(void *output_fn, void *output_arg, void *format, void *arg, s32 check);
-#pragma global_optimizer reset
-#pragma dont_inline reset
-#pragma use_lmw_stmw reset
-#pragma pop
 
 void fn_80220628(void *arg0, s32 arg1, u32 arg2);
 
@@ -843,56 +617,29 @@ s32 fwide(void *file, s32 mode);
 
 s32 fn_80220874(s32 arg0, s32 arg1, s32 *arg2, s32 arg3);
 
-s32 fn_80220944(void);
-
-void __msl_runtime_constraint_violation_s(void);
-
 f64 scalbn(f64 x, s32 arg0);
 
-#pragma fp_contract off
 f64 fn_802209A4(f64 x);
-#pragma fp_contract reset
 
 f64 fn_80220C70(f64 y, f64 x);
 
 f64 fn_80220EC8(f64 x,f64 y);
 
-#pragma push
-#pragma fp_contract off
 f64 fn_80221248(f64 x);
-#pragma pop
 
-#pragma fp_contract off
 f64 fn_802214FC(f64 x);
 
-#pragma push
-#pragma fp_contract off
-#pragma dont_inline on
 f64 __ieee754_pow(f64 x,f64 y);
-#pragma pop
 
-#pragma fp_contract off
 s32 fn_80221E24(f64 x,f64 *y);
-#pragma fp_contract reset
 
-#pragma fp_contract reset
-
-#pragma fp_contract off
 f64 fn_802221A8(f64 x, f64 y);
 
-#pragma use_lmw_stmw on
 long fn_802222B8(double *x, double *y, long e0, long nx, long prec, const long *ipio2);
-#pragma use_lmw_stmw reset
 
-#pragma fp_contract reset
-
-#pragma push
-#pragma fp_contract off
 f64 fn_80223970(f64 x, f64 y, s32 iy);
 
-#pragma cplusplus off
 f64 fn_80223A30(f64 x, f64 y, s32 iy);
-#pragma cplusplus reset
 f64 fn_80223A30(f64 x, f64 y, s32 iy) {
 /* T */
 extern const f64 lbl_803CA5E0[13];
@@ -936,56 +683,6 @@ s = 1.0 + t * z;
 return t + a * (s + t * v);
 }
 }
-
-f64 fn_80223C80(f64 x);
-
-f64 fn_80223EB0(f64 x);
-
-#pragma pop
-
-f64 fn_80223FFC(f64 x, f64 y);
-
-#pragma push
-#pragma dont_inline on
-f64 fn_80224028(f64 x);
-
-f64 fn_802240F0(f64 x);
-
-#pragma pop
-f64 fn_80224240(f64 x, s32 *eptr);
-
-#pragma push
-#pragma dont_inline on
-f64 fn_802242C8(f64 x,s32 n);
-#pragma pop
-
-#pragma push
-#pragma dont_inline on
-f64 fn_80224434(f64 x);
-#pragma pop
-f64 fn_80224500(f64 x);
-
-void fn_80224578(void);
-
-void fn_8022457C(void);
-
-void fn_80224580(void);
-
-void fn_80224584(void);
-
-void fn_80224588(void);
-
-f64 pow(f64 x, f64 y);
-
-#pragma fp_contract off
-#pragma global_optimizer reset
-f64 fn_80224590(f64 x);
-#pragma fp_contract reset
-void fn_802247D8(void);
-
-f64 fn_802247DC(f64 x);
-
-s32 fn_802247E0(s8 *arg0, s8 *arg1);
 
 /* defined after the code so the compiler does not fold the table values into literals */
 const f64 lbl_803CA5E0[13] = {0.3333333333333341, 0.13333333333320124, 0.05396825397622605, 0.021869488294859542, 0.0088632398235993, 0.0035920791075913124, 0.0014562094543252903, 0.0005880412408202641, 0.0002464631348184699, 7.817944429395571e-05, 7.140724913826082e-05, -1.8558637485527546e-05, 2.590730518636337e-05};
