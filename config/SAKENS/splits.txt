@@ -2557,6 +2557,7 @@ CRI/text_8025DE08.c:
 CRI/text_8026B7B4.c:
 	.text       start:0x8026B7B4 end:0x8026C168
 	.rodata     start:0x803D1648 end:0x803D16C8
+	.bss        start:0x80473E58 end:0x80476160
 
 CRI/text_8026C168.c:
 	.text       start:0x8026C168 end:0x8026DA70

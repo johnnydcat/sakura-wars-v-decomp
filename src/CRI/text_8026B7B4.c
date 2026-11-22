@@ -27,13 +27,13 @@ typedef struct CriSub80272890 { u8 pad0[0x14]; s32 check; s32 value; } CriSub802
 #pragma push
 #pragma sdata_threshold 0
 #pragma sbss_threshold 0
-static u32 s_savedInfo[9];
-static u8 s_saved28[8];
-static u8 s_saved30[0x40];
-static s32 s_saved70[1];
-static s32 s_saved74;
-static s32 s_saved78;
-static s32 s_saved7C;
+
+
+
+
+
+
+
 #pragma pop
 typedef struct Cb80249188 { void (*fn)(s32); s32 arg; } Cb80249188;
 
@@ -160,11 +160,11 @@ typedef union CriDoubleWords { f64 value; u32 words[2]; } CriDoubleWords;
 #pragma push
 #pragma pool_data on
 #pragma force_active on
-u8 lbl_80471E28[0x28];
-static u8 table802580C8B[0x50];
-static u8 table802580C8C[0x28];
-static u8 table802580C8D[0x28];
-static u8 table802580C8E[0x28];
+extern u8 lbl_80471E28[0x28];
+
+
+
+
 #pragma pop
 
 
@@ -1222,11 +1222,11 @@ typedef struct HookState {
     /* 0x3F8 */ s32 unk3F8;
 } HookState;
 extern HookState lbl_80460E38;
-static s32 lbl_80460E48[0x46];
-static struct HookSlot s_slots[8][6];
-static HookCallback lbl_804611A0[8];
-static s32 s_running[8];
-static s32 s_counts[8];
+
+
+
+
+
 static inline void HookReportInvoke(void *report, void *message) {
     ((void (*)(s32, void *))M2C_FIELD(report, s32 *, 0))(M2C_FIELD(report, s32 *, 4), message);
 }
@@ -1317,7 +1317,7 @@ typedef struct SavedState {
     /* 0x78 */ s32 unk78;
     /* 0x7C */ u32 pad7C;
   } SavedState;
-  SavedState lbl_80489F58;
+  extern SavedState lbl_80489F58;
 
 typedef struct IsoDirEntry {
     /* 0x00 */ s32 unk0;
@@ -3146,7 +3146,7 @@ typedef struct UnkCallback {
     /* 0xC */ s32 unkC;
 } UnkCallback;
 
-UnkCallback lbl_8045AB88;
+extern UnkCallback lbl_8045AB88;
 
 #pragma push
 #pragma peephole off
@@ -5237,6 +5237,9 @@ static s32 s_coefHandle;
 static f64 s_coefProducts[64];
 static s16 s_coefScaled1[64];
 static s16 s_coefScaled2[64];
+static s16 s_coefWork[0x1000];
+#define lbl_80474060 ((u8 *)s_coefScaled1)
+#define lbl_80474160 s_coefWork
 static inline void CriBuildCoef(void) {
  f64 product,row;
  s32 i,j;
@@ -5275,7 +5278,7 @@ void fn_8026B920(void *arg0);
 #pragma cplusplus reset
 void fn_8026B920(void *arg0) {
     M2C_UNK memcpy();
-    extern u8 lbl_80474060[];
+
 
     memcpy(arg0, lbl_80474060, 0x80);
 }
@@ -5301,8 +5304,8 @@ void fn_8026B944(void);
 #pragma cplusplus reset
 void fn_8026B944(void) {
 M2C_UNK memset(void*,M2C_UNK,M2C_UNK);
-extern s16 lbl_80474160[];
-extern u8 lbl_80474060[];
+
+
 struct { s16 temp[64]; f64 output[64], input[64]; } work;
 s16 *row;
 s32 i,j; struct {s16 *p;} quant; struct {f64 *p;} in,out;
@@ -5343,7 +5346,7 @@ for(j=0;j<64;j++) *--src.p=*dst.p++;
 void fn_8026BCBC(void *arg0, s32 arg1);
 #pragma cplusplus reset
 void fn_8026BCBC(void *arg0, s32 arg1) {
-    extern s16 lbl_80474160[];
+
     u32 *p;
     s16 *q;
     s16 *c;
@@ -5405,17 +5408,65 @@ void fn_8026BCBC(void *arg0, s32 arg1) {
 #pragma cplusplus off
 void fn_8026BE60(s16 *blk);
 #pragma cplusplus reset
+#pragma push
+#pragma opt_propagation off
 void fn_8026BE60(s16 *blk) {
+    s32 k1;
+    s32 k4;
+    s32 b7;
+    s32 b11;
+    s32 a14;
     s32 i;
-    s32 x6, x4, x3, x0;
-    struct {s32 v;} x7, x5, x2;
-    s32 x1;
-    s32 z13, z12, z11, z10, z5;
-    s32 t13, t12, t11, t10, t3, t2, t1, t0;
-    s32 tmp7, tmp6;
-    s16 *p;
-    s32 tmp5, tmp4;
     u32 dc;
+    s32 b19;
+    s32 a7;
+    s32 k2;
+    s32 a6;
+    s32 x1;
+    s32 b13;
+    s32 k3;
+    s32 a21;
+    s32 a4;
+    s32 a1;
+    s32 b24;
+    s32 b12;
+    s32 b1;
+    s32 a10;
+    s32 a3;
+    s32 b23;
+    s32 b18;
+    s32 b15;
+    s32 b6;
+    s32 b20;
+    s32 b10;
+    s32 a17;
+    s32 a16;
+    s32 b5;
+    s32 b21;
+    s32 b22;
+    s32 a18;
+    s32 b3;
+    s32 b8;
+    s32 a20;
+    s32 b2;
+    s32 b16;
+    s32 b4;
+    s32 b14;
+    s32 a12;
+    s32 a5;
+    s32 a11;
+    s32 a13;
+    s32 x0;
+    s32 a2;
+    s32 a19;
+    s32 a9;
+    s32 b9;
+    s32 b17;
+    s32 j;
+    s32 a8;
+    s32 a15;
+    s16 *p;
+
 
     p = blk;
     for (i = 0; i < 8; i++, p += 8) {
@@ -5431,88 +5482,107 @@ void fn_8026BE60(s16 *blk) {
             }
             continue;
         }
-        x7.v = p[7];
-        x3 = p[3];
-        x5.v = p[5];
-        x2.v = p[2];
-        x6 = p[6];
-        x4 = p[4];
-        z12 = x1 - x7.v;
-        z10 = x5.v - x3;
-        z13 = x3 + x5.v;
-        t12 = x2.v - x6;
-        t13 = x6 + x2.v;
-        z5 = (z10 - z12) * 0xC3EF;
-        z11 = x1 + x7.v;
-        tmp7 = (z13 + z11) << 16;
-        tmp6 = z12 * 0x11518 - z5 - tmp7;
-        tmp5 = (z11 - z13) * 0x16A0A - tmp6;
-        tmp4 = -((z5 - z10 * 0x29CF6) + tmp5);
-
-        x0 <<= 16;
-        x4 <<= 16;
-        t10 = x0 + x4;
-        t11 = x0 - x4;
-        t13 <<= 16;
-        t12 = t12 * 0x16A0A - t13;
-        t0 = t10 + t13;
-        t3 = t10 - t13;
-        t1 = t11 + t12;
-        t2 = t11 - t12;
-
-        p[0] = (t0 + tmp7 + 0x8000) >> 16;
-        p[1] = (t1 + tmp6 + 0x8000) >> 16;
-        p[2] = (t2 + tmp5 + 0x8000) >> 16;
-        p[3] = (t3 + tmp4 + 0x8000) >> 16;
-        p[4] = (t3 - tmp4 + 0x8000) >> 16;
-        p[5] = (t2 - tmp5 + 0x8000) >> 16;
-        p[6] = (t1 - tmp6 + 0x8000) >> 16;
-        p[7] = (t0 - tmp7 + 0x8000) >> 16;
+        a5 = p[2];
+        x0 = x0 << 16;
+        a9 = p[4];
+        a1 = p[7];
+        a4 = x1 - a1;
+        a8 = p[6];
+        a11 = a5 - a8;
+        a2 = p[3];
+        k3 = 0x16A0A;
+        a17 = a11 * k3;
+        a3 = p[5];
+        a13 = x1 + a1;
+        a7 = a3 - a2;
+        a8 = a8 + a5;
+        a2 = a2 + a3;
+        a10 = a7 - a4;
+        k1 = 0x11518;
+        a6 = a4 * k1;
+        k4 = 0x29CF6;
+        a7 = a7 * k4;
+        a9 = a9 << 16;
+        a15 = x0 + a9;
+        a8 = a8 << 16;
+        a14 = a13 - a2;
+        k2 = 0xC3EF;
+        a12 = a10 * k2;
+        a2 = a2 + a13;
+        a17 = a17 - a8;
+        a6 = a6 - a12;
+        a16 = a15 + a8;
+        a14 = a14 * k3;
+        a18 = x0 - a9;
+        a2 = a2 << 16;
+        a19 = a18 + a17;
+        a6 = a6 - a2;
+        a18 = a18 - a17;
+        a14 = a14 - a6;
+        p[0] = (a16 + (a2 + 0x8000)) >> 16;
+        a21 = -(a12 - a7) - a14;
+        a20 = a15 - a8;
+        p[1] = (a19 + (a6 + 0x8000)) >> 16;
+        p[2] = (a18 + (a14 + 0x8000)) >> 16;
+        p[3] = (a20 + (a21 + 0x8000)) >> 16;
+        p[4] = ((a20 - a21) + 0x8000) >> 16;
+        p[5] = ((a18 - a14) + 0x8000) >> 16;
+        p[6] = ((a19 - a6) + 0x8000) >> 16;
+        p[7] = ((a16 - a2) + 0x8000) >> 16;
     }
 
     p = blk;
-    i = 9;
-    while (--i) {
-        x1 = p[8];
-        x7.v = p[56];
-        x3 = p[24];
-        x5.v = p[40];
-        x2.v = p[16];
-        x6 = p[48];
-        x0 = p[0] << 16;
-        x4 = p[32] << 16;
-        z12 = x1 - x7.v;
-        z10 = x5.v - x3;
-        z13 = x3 + x5.v;
-        t12 = x2.v - x6;
-        t13 = x6 + x2.v;
-        z5 = (z10 - z12) * 0xC3EF;
-        z11 = x1 + x7.v;
-        tmp7 = (z13 + z11) << 16;
-        tmp6 = z12 * 0x11518 - z5 - tmp7;
-        tmp5 = (z11 - z13) * 0x16A0A - tmp6;
-        tmp4 = -((z5 - z10 * 0x29CF6) + tmp5);
-
-        t10 = x0 + x4;
-        t11 = x0 - x4;
-        t13 <<= 16;
-        t12 = t12 * 0x16A0A - t13;
-        t0 = t10 + t13;
-        t3 = t10 - t13;
-        t1 = t11 + t12;
-        t2 = t11 - t12;
-
-        p[0] = (t0 + tmp7 + 0x200000) >> 22;
-        p[8] = (t1 + tmp6 + 0x200000) >> 22;
-        p[16] = (t2 + tmp5 + 0x200000) >> 22;
-        p[24] = (t3 + tmp4 + 0x200000) >> 22;
-        p[32] = (t3 - tmp4 + 0x200000) >> 22;
-        p[40] = (t2 - tmp5 + 0x200000) >> 22;
-        p[48] = (t1 - tmp6 + 0x200000) >> 22;
-        p[56] = (t0 - tmp7 + 0x200000) >> 22;
+    j = 9;
+    while (--j) {
+        b1 = p[8];
+        b6 = p[16];
+        b2 = p[56];
+        b3 = p[24];
+        b4 = b1 - b2;
+        b9 = p[48];
+        b5 = p[40];
+        b8 = b5 - b3;
+        b3 = b3 + b5;
+        b1 = b1 + b2;
+        b13 = b8 - b4;
+        b11 = b6 - b9;
+        b11 = b11 * 0x16A0A;
+        b10 = p[0];
+        b12 = b1 - b3;
+        b9 = b9 + b6;
+        b14 = b13 * 0xC3EF;
+        b3 = b3 + b1;
+        b15 = p[32];
+        b19 = b8 * 0x29CF6;
+        b10 = b10 << 16;
+        b15 = b15 << 16;
+        b9 = b9 << 16;
+        b17 = b10 + b15;
+        b7 = b4 * 0x11518;
+        b16 = b7 - b14;
+        b12 = b12 * 0x16A0A;
+        b3 = b3 << 16;
+        b20 = b17 + b9;
+        b18 = b10 - b15;
+        b16 = b16 - b3;
+        b11 = b11 - b9;
+        b12 = b12 - b16;
+        b21 = b18 + b11;
+        b23 = b17 - b9;
+        p[0] = (b20 + (b3 + 0x200000)) >> 22;
+        b22 = b18 - b11;
+        b24 = -(b14 - b19) - b12;
+        p[8] = (b21 + (b16 + 0x200000)) >> 22;
+        p[16] = (b22 + (b12 + 0x200000)) >> 22;
+        p[24] = (b23 + (b24 + 0x200000)) >> 22;
+        p[32] = ((b23 - b24) + 0x200000) >> 22;
+        p[40] = ((b22 - b12) + 0x200000) >> 22;
+        p[48] = ((b21 - b16) + 0x200000) >> 22;
+        p[56] = ((b20 - b3) + 0x200000) >> 22;
         p++;
     }
 }
+#pragma pop
 
 s32 fn_8026C168(void);
 
