@@ -3,8 +3,6 @@
 #pragma cplusplus on
 #pragma readonly_strings on
 #pragma pool_strings on
-#pragma dont_inline off
-#pragma inline_depth(8)
 struct SelOpt801EDDF0 {
     const char *name;
     s32 value;
@@ -81,26 +79,9 @@ static SelOpt801EDDF0 debugChoicesFifth[9] = {
     SelOpt801EDDF0("SUBARU", 8),
     SelOpt801EDDF0("RATCHET", 9),
 };
-#pragma cplusplus reset
-
 
 typedef struct { f32 x,y,z; u32 color; } DebugVertexED;
 
-
-
-typedef struct VTable {
-    u8 pad[0x34];
-    void (*destroy)(void *);
-    u8 pad38[4];
-    u64 (*get)(void *);
-} VTable;
-
-typedef struct VObject {
-    u8 pad0[0x10];
-    VTable *vtable;
-} VObject;
-
-#pragma cplusplus on
 struct VChild {
     u8 pad[0x10];
     virtual void v0();
@@ -140,14 +121,6 @@ extern "C" s32 fn_801E9438(void *, s32);
 extern "C" s32 fn_801E6198(void *);
 extern "C" f32 fn_8037F78C(void *, s32);
 #pragma cplusplus off
-
-static inline void VObject_destroy(VObject *obj) {
-    obj->vtable->destroy(obj);
-}
-
-static inline u64 VObject_get(VObject *obj) {
-    return obj->vtable->get(obj);
-}
 
 extern void fn_800074F8();
 void *fn_801ED4F0(void *arg0, s32 arg1);
@@ -242,17 +215,10 @@ extern "C" void *fn_801ED4F0(void *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma cplusplus off
-static inline void *getChild38(void *obj) {
-    return M2C_FIELD(obj, void **, 0x38);
-}
-
 #pragma global_optimizer off
-#pragma opt_common_subs off
 void fn_801ED598(void *arg0) {
     extern void *lbl_8043B948[];
-    
-    
+
     void **objs;
     void *temp_r4;
     void *temp_b;
@@ -300,8 +266,6 @@ void fn_801ED598(void *arg0) {
     }
 }
 
-#pragma opt_common_subs reset
-#pragma cplusplus on
 extern "C" void fn_801ED748(void *arg0) {
  extern void *lbl_8043B948[];
  u64 a,b,c,d,e,f,g,h,i;
@@ -351,12 +315,9 @@ extern "C" void fn_801ED748(void *arg0) {
   }
  }
 }
-#pragma cplusplus reset
 
 #pragma global_optimizer reset
-#pragma cplusplus on
-extern "C" VChild *fn_8006418C(void *, s32);
-extern "C" s32 fn_800B4718(u64 *);
+
 extern "C" s32 fn_801EDA78(void *arg0) {
     void *temp = M2C_FIELD(arg0, void **, 0x34);
     u64 sp8;

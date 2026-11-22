@@ -41,7 +41,6 @@ static vu32 __VIDimmingFlag_SI_IDLE;
 static vu32 __VIDimmingFlag_DEV_IDLE[10];
 static volatile BOOL __VIDimmingState = FALSE;
 
-extern VIVideo Vdac_Flag_Region;
 extern volatile u32 Vdac_Flag_Changed;
 
 static OSThreadQueue retraceQueue;

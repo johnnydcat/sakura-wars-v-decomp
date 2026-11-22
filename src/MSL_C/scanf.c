@@ -470,7 +470,6 @@ static int __sformatter(int (*ReadProc)(void *, int, int), void * ReadProcArg, c
                         case ptrdiff_argument: * (ptrdiff_t *)   arg_ptr = u_long_num; break;
                         case long_long_argument: * (unsigned long long *) arg_ptr = u_long_long_num; break;
 
-
                     }
                     
                     if (!match_failure) items_assigned++;

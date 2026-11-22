@@ -15,9 +15,6 @@ volatile OSContext* __OSCurrentContext;
 volatile OSContext* __OSFPUContext;
 #endif
 
-#pragma push
-#pragma optimization_level 0
-#pragma optimizewithasm off
 static asm void __OSLoadFPUContext(register u32 dummy, register OSContext *pContext) {
     nofralloc
     lhz r5, pContext->state
@@ -100,11 +97,7 @@ norm_fpr:
 _ret:
     blr
 }
-#pragma pop
 
-#pragma push
-#pragma optimization_level 0
-#pragma optimizewithasm off
 static asm void __OSSaveFPUContext(register u32 v0, register u32 v1, register OSContext *pContext) {
     nofralloc
     lhz r3, pContext->state
@@ -187,7 +180,6 @@ static asm void __OSSaveFPUContext(register u32 v0, register u32 v1, register OS
 _ret:
     blr    
 }
-#pragma pop
 
 asm void OSSaveFPUContext(register OSContext *pContext) {
     nofralloc
@@ -494,29 +486,6 @@ void OSDumpContext(OSContext* context) {
     }
 }
 
-inline void SwitchFPUContext(__OSException ex, OSContext *pContext) {
-    PPCMtmsr(PPCMfmsr() | 0x2000);
-    pContext->srr1 |= 0x2000;
-
-    if (__OSFPUContext == pContext) {
-        OSLoadContext(pContext);
-    }
-
-    if (__OSFPUContext) {
-        OSSavepContext((OSContext*)__OSFPUContext);
-    }
-
-    __OSFPUContext = pContext;
-    OSLoadFPUContext((OSContext*)__OSFPUContext);
-    OSLoadContext(pContext);
-}
-
-inline asm void OSLoadFPUContext(register OSContext *pContext) {
-    nofralloc
-    addi r4, pContext, 0
-    b __OSLoadFPUContext
-}
-
 static asm void OSSwitchFPUContext(register __OSException ex, register OSContext *pContext) {
     nofralloc
     mfmsr r5 
@@ -569,9 +538,6 @@ void __OSContextInit(void) {
     DBPrintf("FPU-unavailable handler installed\n");
 }
 
-#pragma push
-#pragma optimization_level 0
-#pragma optimizewithasm off
 asm void OSFillFPUContext(register OSContext* context) {
     nofralloc
     mfmsr   r5
@@ -653,4 +619,3 @@ asm void OSFillFPUContext(register OSContext* context) {
 _return:
     blr
 }
-#pragma pop

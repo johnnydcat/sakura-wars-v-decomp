@@ -42,8 +42,6 @@ extern "C" M2C_UNK fn_8009695C(void *, M2C_UNK);
 void *fn_80097850(void *arg0) {
     M2C_UNK fn_80096928();
 
-
-
     fn_80096928(arg0);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803EAF50;
     M2C_FIELD(arg0, void **, 0x18) = (void *)lbl_803EAE60;
@@ -74,7 +72,6 @@ void *fn_800978B4(void *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma cplusplus on
 extern "C" void fn_8000ED4C(const char *, ...);
 extern "C" s32 fn_800AEC00(s32, s32, s32);
 extern "C" s32 fn_8009794C(void *arg0, void *arg1);
@@ -104,16 +101,12 @@ s32 fn_8009794C(void *arg0, void *arg1) {
     M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), s32 *, 0xF0) &= ~0x8000;
     return 1;
 }
-#pragma cplusplus reset
 
 #pragma cplusplus reset
-#pragma cplusplus on
-extern "C" M2C_UNK fn_80096D40(s32,M2C_UNK,s32 *);
-extern "C" M2C_UNK fn_800AE038(s32,s32);
-extern "C" s32 fn_800AEC00(s32,s32,s32);
-#pragma push
-#pragma optimization_level 3
-extern "C" s32 fn_80097A10(void *arg0, const void *arg1) {
+M2C_UNK fn_80096D40(s32,M2C_UNK,s32 *);
+M2C_UNK fn_800AE038(s32,s32);
+
+s32 fn_80097A10(void *arg0, const void *arg1) {
     M2C_UNK fn_80096D40(s32, M2C_UNK, s32 *);
     M2C_UNK fn_800AE038(s32, s32);
     s32 fn_800AEC00(s32, s32, M2C_UNK);
@@ -135,8 +128,6 @@ extern "C" s32 fn_80097A10(void *arg0, const void *arg1) {
     }
     return 1;
 }
-#pragma pop
-#pragma cplusplus reset
 
 s32 fn_80097AA4(void *arg0, void *arg1) {
     void *temp_r5;
@@ -149,7 +140,6 @@ s32 fn_80097AA4(void *arg0, void *arg1) {
     return 1;
 }
 
-#pragma switch_tables off
 s32 fn_80097AC8(void *arg0, void *arg1) {
 M2C_UNK fn_800AE038(s32,s32);
 M2C_UNK fn_800AE0E4(void *);
@@ -199,7 +189,6 @@ default: fn_8000ED4C((const char *)lbl_803B8890+0x14); return 0;
 M2C_FIELD(arg0,s32*,0x28)=M2C_FIELD(arg1,s32*,8);
 return 1;
 }
-#pragma switch_tables reset
 
 #pragma cplusplus on
 extern "C" s32 fn_80097CA4(void *arg0, void *arg1) {
@@ -301,7 +290,6 @@ s32 fn_80097F08(void *arg0) {
 }
 
 /* .sdata2 80571AB0-80571AE0 */
-#pragma explicit_zero_data on
 const u8 lbl_80571AB0[5] = {
     0x69, 0x6E, 0x69, 0x74, 0
 };
@@ -320,14 +308,7 @@ const u8 lbl_80571ACC[6] = {
 const u8 lbl_80571AD4[6] = {
     0x69, 0x73, 0x65, 0x6E, 0x64, 0
 };
-#pragma explicit_zero_data reset
 /* ---- text_80097F10.c: the static initialiser (.ctors) at the end of this file, which fills its tables. */
-
-
-
-
-
-
 
 typedef struct { u32 a, b, c; } Ptmf_80097F10;
 typedef struct { u32 id; u32 name; Ptmf_80097F10 fn; } Ent_80097F10;
@@ -347,17 +328,6 @@ extern void fn_803ABC80();
 extern void fn_803ABC88();
 extern void fn_800074F8();
 
-
-
-
-
-
-
-
-
-
-
-
 // The file's .data as the game has it. The original is a C++ table {id, name, pointer-to-member} filled at
 // start-up from the PTMF constants after it; the table is const, so mwcc lets the epilogue restores pass its stores.
 __declspec(section ".data") const u32 lbl_803EAE60[0x2D] = { 0x1, (u32)&lbl_80571AB0, 0x0, 0x0, 0x0, 0x2, (u32)&lbl_80571AB8, 0x0, 0x0, 0x0, 0x3, (u32)&lbl_80571ABC, 0x0, 0x0, 0x0, 0x100, (u32)&lbl_80571AC4, 0x0, 0x0, 0x0, 0x104, (u32)&lbl_803B8878, 0x0, 0x0, 0x0, 0x105, (u32)&lbl_803B8884, 0x0, 0x0, 0x0, 0x106, (u32)&lbl_80571ACC, 0x0, 0x0, 0x0, 0x107, (u32)&lbl_80571AD4, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0 };
@@ -374,7 +344,6 @@ static Ptmf_80097F10 lbl_803EAFB4 = { 0x0, 0xFFFFFFFF, (u32)fn_80097D38 };
 
 extern const Ptmf_80097F10 lbl_803C9750;
 
-#pragma use_lmw_stmw on
 void fn_80097F10(void) {
     ((Ent_80097F10 *)lbl_803EAE60)[0].fn = lbl_803EAF60;
     ((Ent_80097F10 *)lbl_803EAE60)[1].fn = lbl_803EAF6C;
@@ -386,17 +355,12 @@ void fn_80097F10(void) {
     ((Ent_80097F10 *)lbl_803EAE60)[7].fn = lbl_803EAFB4;
     ((Ent_80097F10 *)lbl_803EAE60)[8].fn = lbl_803C9750;
 }
-#pragma use_lmw_stmw reset
 
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B3100)(void) = fn_80097F10;
 #pragma force_active reset
 
 /* .rodata 803B8878-803B88C0 */
-#pragma push
-#pragma cplusplus off
-#pragma explicit_zero_data on
 __declspec(section ".rodata") char lbl_803B8878[0x9] = "creation";
 __declspec(section ".rodata") char lbl_803B8884[0xA] = "getstatus";
 __declspec(section ".rodata") u8 lbl_803B8890[0x30] = "[Effect]No Resource\0[Effect]Unknown Status";
-#pragma pop

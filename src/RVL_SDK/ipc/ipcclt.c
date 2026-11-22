@@ -8,8 +8,6 @@
 #include "revolution/ipc.h"
 #include <cstring>
 /* m2c helpers the bodies from strnlen use (as in common.h) */
-typedef s32 M2C_UNK;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 /* a few of these functions were grabbed from debug builds, because many of these are inlined into functions and they are complex */
 
@@ -196,7 +194,6 @@ static void IpcAckHandler(__OSInterrupt interrupt, OSContext* context) {
     }
 }
 
-
 void IPCInterruptHandler(__OSInterrupt interrupt, OSContext* context) {
    if ((IPCReadReg(1) & (1 << 4 | 1 << 2)) == (1 << 4 | 1 << 2)) {
         fn_8033B670(interrupt, context);
@@ -237,7 +234,6 @@ s32 IPCCltInit(void) {
     }
     return var_r30;
 }
-
 
 IOSError IPCCltReInit(void) {
     u32 i;

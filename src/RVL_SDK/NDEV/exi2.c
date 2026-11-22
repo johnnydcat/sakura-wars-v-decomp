@@ -4,15 +4,6 @@
 #define __DBEXIWriteReg fn_80215068
 #define __DBEXIReadRam fn_8021516C
 #define __DBEXIWriteRam fn_8021524C
-#define __DBMtrHandler fn_8021486C
-#define __DBIntrHandler fn_80214890
-#define DBInitComm fn_802148B4
-#define DBInitInterrupts fn_80214910
-#define DBQueryData fn_80214964
-#define DBRead fn_80214A08
-#define DBWrite fn_80214A88
-#define DBOpen fn_80214B98
-#define DBClose fn_80214B9C
 
 /* slight modified from https://github.com/doldecomp/ogws/blob/master/src/revolution/NdevExi2AD/exi2.c */
 

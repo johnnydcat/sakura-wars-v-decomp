@@ -36,26 +36,6 @@ static inline s32 IsValidWsdHeader(WsdHeader *header) {
     return header->version <= 0x103;
 }
 
-static inline s32 HasActiveChild(void *arg0) {
-    s32 flag = 0;
-    void *node = M2C_FIELD(arg0, void **, 0x114);
-
-    if (node != NULL && M2C_FIELD(node, u8 *, 0x36) != 0) {
-        flag = 1;
-    }
-    return flag;
-}
-
-static inline void SetChildFlag(void *arg0, u32 arg1) {
-    M2C_UNK Pause__Q44nw4r3snd6detail5VoiceFb(s32, u32);
-    void *node = M2C_FIELD(arg0, void **, 0x114);
-
-    if (arg1 != (u32) (M2C_FIELD(node, u8 *, 0x35) != 0)) {
-        M2C_FIELD(node, u8 *, 0x35) = arg1;
-        Pause__Q44nw4r3snd6detail5VoiceFb(M2C_FIELD(node, s32 *, 0xD0), arg1);
-    }
-}
-
 void fn_802B02E0(void **arg0) {
     void *temp_r4;
 

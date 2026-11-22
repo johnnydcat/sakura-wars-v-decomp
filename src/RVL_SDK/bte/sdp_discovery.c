@@ -57,9 +57,6 @@
  * local function declarations
  */
 
-static UINT8* sdpu_build_uuid_seq(UINT8* p_out, UINT16 num_uuids, tSDP_UUID* p_uuid_list);
-static void sdp_snd_service_search_req(tCONN_CB* p_ccb, UINT8 cont_len, UINT8* p_cont);
-
 static void process_service_search_rsp(tCONN_CB* p_ccb, UINT8* p_reply, UINT16 len);
 static void process_service_attr_rsp(tCONN_CB* p_ccb, UINT8* p_reply, UINT16 len);
 static void process_service_search_attr_rsp(tCONN_CB* p_ccb, UINT8* p_reply, UINT16 len);

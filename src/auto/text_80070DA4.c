@@ -17,113 +17,11 @@ extern char lbl_803E7F58[10];
 extern char lbl_803E7F68[24];
 extern void *lbl_803E7F80[16];
 
-typedef struct MlogIndex { s32 value; } MlogIndex;
-typedef struct MlogSlot { u8 *value; } MlogSlot;
-
-extern char *lbl_8056EFB0;
-extern char *lbl_8056EFBC;
-extern const char lbl_8056EFC0;
-extern char *lbl_803E81D0[];
-
-
-
-extern u8 lbl_8043B210[];
-
-void fn_800A6B68(void *,s32,s32);
-s32 fn_800914AC(void);
-f32 fn_80091774(void);
-void fn_800BB240(void *,char *);
-void fn_800738BC(void *,void *);
-#pragma push
-#pragma dont_inline off
-static inline void ClearFlags74134(void *p,u32 mask) { M2C_FIELD(p,u32*,4)&=~mask; }
-void fn_8009429C(void *,s32 *);
-static inline void Finish74134(void *p) {
-    s32 zero;
-    M2C_FIELD(p,s32*,0x38C)=0;
-    M2C_FIELD(p,u32*,4)&=~0x6000;
-    M2C_FIELD(p,s32*,0x388)=0;
-    zero=0;
-    fn_8009429C(p,&zero);
-}
-static inline void *AppendCell74134(void *cell, void *v, const char *s, s32 len) {
-    s32 fn_803ACD98(void *, const char *, s32, M2C_UNK);
-    s32 fn_803ACF1C(void *, void *, const char *, s32);
-    if (len <= 0) {
-        return v;
-    }
-    if (v == NULL) {
-        return (void *)fn_803ACD98(cell, s, len, 0);
-    }
-    return (void *)fn_803ACF1C(cell, v, s, len);
-}
-static inline void *CellAt74134(void *p, s32 col, s32 row) {
-    u8 *data=M2C_FIELD(p,u8**,0x368);
-    s32 width;
-    void *result;
-    if(!data || col>(width=M2C_FIELD(p,s32*,0x36C)+2) || row>M2C_FIELD(p,s32*,0x370))result=0;
-    else result=data+(col+row*width)*12;
-    return result;
-}
-static inline void *GetCell74134(void *p) {
-    u8 *data=M2C_FIELD(p,u8**,0x368);
-    s32 row=M2C_FIELD(p,s32*,0x360);
-    s32 col=M2C_FIELD(p,s32*,0x35C);
-    s32 width;
-    void *result;
-    if(!data || col>(width=M2C_FIELD(p,s32*,0x36C)+2) || row>M2C_FIELD(p,s32*,0x370))result=0;
-    else result=data+(col+row*width)*12;
-    return result;
-}
-#pragma pop
-
-typedef struct Obj80071708 {
-    u8 pad0[0x10];
-    void *vtbl;
-    u8 pad14[0x80];
-    s32 unk94;
-    u8 unk98[0xA0];
-    u8 unk138[0x22C];
-    s32 unk364;
-} Obj80071708;
-
-typedef struct Variant738BC {
-    union { s32 i; f32 f; } value;
-    void *obj;
-    u32 unk8, unkC;
-    s32 type;
-} Variant738BC;
-
-typedef struct Iter80073 {
-    void *vtable;
-    u8 unk4[8];
-    u8 unkC[4];
-    s32 unk10;
-    u8 pad[4];
-} Iter80073;
-
-void fn_803AD000(Iter80073 *);
-void fn_803AD01C(Iter80073 *, s32);
-void fn_803AD05C(Iter80073 *, void *);
-void fn_803AD110(Iter80073 *, s32);
-s32 fn_8021C530(void *, void *);
-extern u8 lbl_80439F78[];
-#pragma push
-#pragma dont_inline off
-static inline void InitIter738BC(Iter80073 *it) { fn_803AD000(it); it->vtable=lbl_80439F78; }
-static inline s32 StringEqual738BC(void *a,void *b) { return fn_8021C530(a,b)==0; }
 extern char *lbl_8056FC10;
-static inline char *StringText738BC(void *s) { return s ? (char*)s+0xC : lbl_8056FC10; }
-static inline void ReleaseString738BC(void *p) {
-    M2C_UNK fn_8037D0E8(void*,s32);
-    if(p && --M2C_FIELD(p,s32*,8)==0)fn_8037D0E8(p,0);
-}
-#pragma pop
 
 void *fn_80070DA4(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
     void fn_80070E64(void *);
-    
 
     fn_80093C3C(arg0, arg1, 0x114);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803E7F80;
@@ -136,7 +34,6 @@ void *fn_80070DF8(void *arg0, s32 arg1) {
     M2C_UNK fn_80093D04(void *, s32);
     M2C_UNK fn_80017884(void *);
     void fn_80070E88();
-    
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 0x10) = lbl_803E7F80;
@@ -149,7 +46,6 @@ void *fn_80070DF8(void *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma dont_inline on
 void fn_80070E64(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x94) = 0;
     M2C_FIELD(arg0, s32 *, 0x98) = 0;
@@ -160,7 +56,6 @@ void fn_80070E64(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xAC) = 0;
 }
 
-#pragma dont_inline on
 void fn_80070E88(void *arg0) {
     M2C_UNK fn_802157A0(s32, void *);
     M2C_UNK fn_80007584();
@@ -172,7 +67,6 @@ void fn_80070E88(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0xA4) = 0;
     }
 }
-#pragma dont_inline off
 
 void fn_80070ED4(void *arg0, s32 arg1, u32 arg2) {
     M2C_UNK fn_8001788C(void *, char *, ...);
@@ -195,8 +89,6 @@ void fn_80070ED4(void *arg0, s32 arg1, u32 arg2) {
     fn_8001788C(arg0, "MARS:MesLog Max = %d", M2C_FIELD(arg0, s32 *, 0x98));
 }
 
-#pragma dont_inline off
-
 void fn_80070F78(void *arg0, void *arg1) {
     M2C_UNK fn_8037EDD0(void *, void *, s32);
 
@@ -213,7 +105,6 @@ void fn_80070F78(void *arg0, void *arg1) {
     }
 }
 
-#pragma use_lmw_stmw on
 s32 fn_8007100C(void *arg0, void *arg1) {
     s32 fn_8000D7B8(s32);
     void **fn_80215470(s32, void *, void *, s32, s32);
@@ -267,7 +158,6 @@ s32 fn_8007100C(void *arg0, void *arg1) {
     M2C_FIELD(arg0, s32 *, 0xA8)++;
     return count;
 }
-#pragma use_lmw_stmw reset
 
 void fn_800711B0(s32 *arg0) {
     *arg0 = 0;
@@ -287,7 +177,6 @@ char *fn_800711BC(void *arg0, s32 arg1) {
     return lbl_8056FC10;
 }
 
-#pragma dont_inline on
 s32 fn_800711FC(void *arg0) {
     s32 temp_r4;
     s32 temp_r5;
@@ -299,7 +188,6 @@ s32 fn_800711FC(void *arg0) {
     }
     return temp_r5 + (M2C_FIELD(arg0, s32 *, 0x98) - temp_r4);
 }
-#pragma dont_inline off
 
 u8 *fn_80071224(void *arg0, s32 arg1) {
     
@@ -337,9 +225,6 @@ void fn_800712C0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xA8) = 0;
 }
 
-#pragma push
-#pragma use_lmw_stmw on
-#pragma dont_inline on
 s32 fn_80071328(void *arg0, u32 *arg1) {
     extern char *lbl_8056FC10;
     M2C_UNK fn_8037EDD0(void *, void *, s32);
@@ -395,10 +280,7 @@ s32 fn_80071328(void *arg0, u32 *arg1) {
     }
     }
 }
-#pragma pop
 
-#pragma push
-#pragma dont_inline on
 s32 fn_8007160C(void *arg0, u32 *arg1) {
     
     M2C_UNK fn_800179FC(void *, char *, ...);
@@ -427,97 +309,8 @@ s32 fn_8007160C(void *arg0, u32 *arg1) {
     }
     return 1;
 }
-#pragma pop
-
-void * fn_80071708(Obj80071708 *arg0, M2C_UNK arg1);
-
-void * fn_800717A4(u8 *arg0, s32 arg1);
-
-void fn_80071880(void *arg0);
-
-#pragma dont_inline on
-void fn_80071974(void *arg0);
-#pragma dont_inline off
-
-#pragma dont_inline off
-void * fn_800719DC(void *arg0, s32 arg1);
-
-void fn_80071A54(void *arg0);
-
-void fn_80071B18(void *arg0);
-
-void fn_80071C24(void *arg0);
-
-void fn_80071CA8(void);
-
-void fn_80071CAC(s32 arg0);
-
-s32 fn_80071CB4(void *arg0, char *arg1, void **arg2, s32 arg3);
-
-void fn_800735AC(void *arg0);
-
-s32 fn_800735C0(void *arg0, void *arg1);
-
-#pragma use_lmw_stmw on
-#pragma dont_inline on
-s32 fn_80073678(void *arg0);
-
-void * fn_80073700(void *arg0, s32 arg1);
-
-#pragma use_lmw_stmw reset
-
-void * fn_80073750(void *arg0, s32 arg1);
-
-void fn_800737B8(void *arg0, f32 farg0, f32 farg1);
-
-s32 fn_800737CC(void *arg0, s32 arg1);
-
-void fn_80073830(void *arg0);
-
-#pragma dont_inline off
-#pragma dont_inline off
-#pragma dont_inline off
-#pragma dont_inline off
-#pragma dont_inline off
-#pragma dont_inline off
-#pragma dont_inline off
-#pragma dont_inline off
-#pragma global_optimizer off
-#pragma scheduling 750
-void fn_800738BC(void *arg0,void * __restrict arg1);
-#pragma scheduling reset
-#pragma global_optimizer reset
-#pragma global_optimizer reset
-#pragma global_optimizer reset
-#pragma global_optimizer reset
-#pragma global_optimizer reset
-
-void fn_80073DD0(void *arg0);
-
-void fn_80073DFC(void *arg0);
-
-#pragma global_optimizer off
-void fn_80073FFC(s32 *);
-void *fn_800719DC(void *,s32);
-void fn_80073E44(void *arg0);
-#pragma global_optimizer reset
-
-void fn_80073FFC(s32 *arg0);
-
-void fn_80074008(void *arg0);
-
-#pragma dont_inline off
-#pragma fp_contract off
-#pragma global_optimizer on
-#pragma opt_strength_reduction off
-#pragma opt_common_subs on
-#pragma use_lmw_stmw off
-void fn_80074134(void *arg0);
-void fn_80074690(void *arg0);
 
 /* .data 0x803E7F10-0x803E7FC0 */
-#pragma push
-#pragma cplusplus off
 char lbl_803E7F58[10] = "Error Num";
 char lbl_803E7F68[24] = "MessageLog Binary Error";
 void *lbl_803E7F80[16] = {
@@ -526,4 +319,3 @@ void *lbl_803E7F80[16] = {
     &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
     &fn_803ABC88, &fn_800074F8, &fn_8006B61C, &fn_80093DC0
 };
-#pragma pop

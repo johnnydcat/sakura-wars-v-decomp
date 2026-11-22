@@ -50,8 +50,6 @@
  * local function declarations
  */
 
-static void btu_hcif_store_cmd(BT_HDR* p_buf);
-
 static void btu_hcif_inquiry_comp_evt(UINT8* p, UINT16 evt_len);
 static void btu_hcif_inquiry_result_evt(UINT8* p, UINT16 evt_len);
 static void btu_hcif_inquiry_rssi_result_evt(UINT8* p, UINT16 evt_len);
@@ -68,9 +66,9 @@ static void btu_hcif_read_rmt_version_comp_evt(UINT8* p, UINT16 evt_len);
 static void btu_hcif_qos_setup_comp_evt(UINT8* p, UINT16 evt_len);
 static void btu_hcif_esco_connection_comp_evt(UINT8* p, UINT16 evt_len);
 static void btu_hcif_esco_connection_chg_evt(UINT8* p, UINT16 evt_len);
-static void btu_hcif_hdl_command_complete(UINT16 opcode, UINT8* p, UINT16 evt_len);
+
 static void btu_hcif_command_complete_evt(UINT8* p, UINT16 evt_len);
-static void btu_hcif_hdl_command_status(UINT16 opcode, UINT8 status, UINT8* p_cmd);
+
 static void btu_hcif_command_status_evt(UINT8* p, UINT16 evt_len);
 
 static void btu_hcif_hardware_error_evt(UINT8* p, UINT16 evt_len);

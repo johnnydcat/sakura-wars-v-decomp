@@ -2,8 +2,8 @@
 /* qc1: the rest of the range is defined in its owner units; these two stay here: CRI/text_80230164.c uses
    lbl_80453638 as a CriUpdateState (0x28 bytes, overlapping lbl_80453658) and any definition there that keeps
    lbl_80453658 a separate symbol changes the code of fn_80231E98 / the CriUpdateState users. */
-typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef short s16;
-typedef unsigned long u32; typedef long s32; typedef float f32; typedef double f64;
+typedef unsigned char u8;   
+   
 #pragma force_active on   /* objects nothing references by name must survive the linker's dead-stripping */
 
 /* ===== .bss : 0x80453638-0x80453660 (auto_data/bss_80453638.c) ===== */

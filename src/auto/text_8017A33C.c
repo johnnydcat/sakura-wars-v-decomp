@@ -1,7 +1,5 @@
 /* Functions from 0x8017A33C to 0x8017BE40, found by decomp-toolkit. */
 #include "common.h"
-#pragma cplusplus off
-#pragma cplusplus reset
 extern void *lbl_80403FD8[0x9A];
 extern void *lbl_80404240[0xC];
 static inline f32 ScaleAmountA944(f32 ratio, f32 elapsed) { return ratio * elapsed; }
@@ -16,7 +14,6 @@ typedef struct {
     void *field2B0;
 } Obj_80178FB4;
 
-
 typedef struct {
     union {
         f32 f;
@@ -29,10 +26,6 @@ typedef struct {
 } Variant;
 static inline s32 VariantIntB4F8(Variant *v) { if(v->type==0) return v->value.i; if(v->type==1) return (s32)v->value.f; return 0; }
 static inline f32 VariantFloatB4F8(Variant *v) {  if(v->type==0) return (f32)v->value.i; if(v->type==1) return v->value.f; return 0.0f; }
-
-void fn_8017A33C(s32 arg0);
-
-void fn_8017A344(s32 arg0);
 
 void *fn_8017A34C(s32 arg0) {
     M2C_UNK fn_80215630(void *, void *, void *, s32, s32);
@@ -948,53 +941,21 @@ void *fn_8017BDE4(void *arg0, s32 arg1) {
 
 /* pragma state of the code above reset to the defaults */
 /* ---- text_8017BE40.c: the static initialiser (.ctors) at the end of this file, which fills its tables. */
-#pragma cplusplus off
-extern void fn_8017A400();
-extern void fn_8017A58C();
-extern void fn_8017A6C4();
-extern void fn_8017A7F4();
-extern void fn_8017A944();
-extern void fn_8017AB40();
-extern void fn_8017AC78();
-extern void fn_8017AD40();
-extern void fn_8017AEE4();
-extern void fn_8017AFD8();
-extern void fn_8017B098();
-extern void fn_8017B1C0();
-extern void fn_8017B274();
-extern void fn_8017B38C();
-extern void fn_8017B444();
-extern void fn_8017B4F8();
-extern void fn_8017B6CC();
-extern void fn_8017B828();
-extern void fn_8017B9E4();
-extern void fn_8017BB14();
-extern void fn_8017BBC8();
-#pragma cplusplus reset
-#pragma cplusplus off
-#pragma cplusplus reset
-#pragma cplusplus off
+
 extern void fn_8008CA08();
 extern void fn_8009C750();
 extern void fn_8009CB30();
 extern void fn_800F0240();
 
-
-extern void fn_8017BDCC();
-
-
 extern void fn_8017C100();
 extern void fn_8017C108();
 extern void fn_8019A3D0();
-#pragma cplusplus reset
 /* fn_8017BE40 is the static initialiser (.ctors) of its file: it fills the pointer-to-member fields of the table ((u8 *)lbl_80403FD8)
    from the constants after it, each {this offset, vtable slot (-1: not virtual), function}. The file's .data from
    0x80403FD8, as the game has it; mwcc reaches it all from one base, so it is defined here. */
 typedef struct PtmfConst { u32 a, b, c; } PtmfConst;
-#pragma cplusplus on
 #pragma readonly_strings on
 void *lbl_80403FD8[0x9A] = { (void *)0x43000000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysBgmLoadStart", (void *)0x00000000, (void *)0x43010000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysBgmWaitLoad", (void *)0x00000000, (void *)0x43020000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysBgmCancelPause", (void *)0x00000000, (void *)0x43030000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysBgmStop", (void *)0x00000000, (void *)0x43040800, (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysBgmVolumeSet", (void *)0x00000000, (void *)0x43050000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysSeLoad", (void *)0x00000000, (void *)0x43060000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysSeRelease", (void *)0x00000000, (void *)0x43070800, (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysSePlay", (void *)0x00000000, (void *)0x43080000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysSeStop", (void *)0x00000000, (void *)0x43090000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysSeStopAll", (void *)0x00000000, (void *)0x430A0800, (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysMovieLoadStart", (void *)0x00000000, (void *)0x430B0000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysMovieWaitLoad", (void *)0x00000000, (void *)0x430C0000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysMoviePause", (void *)0x00000000, (void *)0x430D0000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysMovieStop", (void *)0x00000000, (void *)0x430E0000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysMovieWaitPlayEnd", (void *)0x00000000, (void *)0x430F0000, (void *)0x00000005, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysMovieFade", (void *)0x00000000, (void *)0x43100000, (void *)0x00000003, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysSeLinkSimpleNotice", (void *)0x00000000, (void *)0x43110800, (void *)0x00000003, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysSeVolumeSet", (void *)0x00000000, (void *)0x43120800, (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysVibrationPlay", (void *)0x00000000, (void *)0x43130000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysVibrationStop", (void *)0x00000000, (void *)0x43140000, (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"slgSysSeUnLinkSimpleNotice", (void *)0x00000000, (void *)0x7FFF0000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
-#pragma readonly_strings reset
 void *lbl_80404240[0xC] = { (void *)0x00000000, (void *)0x00000000, (void *)((void (*)())fn_8017BCF0), (void *)fn_8017BDCC, (void *)fn_8008CA08, (void *)fn_8009C750, (void *)fn_8009CB30, (void *)0x00000000, (void *)0x00000000, (void *)fn_8017C108, (void *)fn_8019A3D0, (void *)fn_800F0240 };
 void *lbl_80404270[0xA] = { (void *)0x00000000, (void *)0x00000000, (void *)((void (*)())fn_8017BDE4), (void *)((void (*)())fn_8017BDD8), (void *)((void (*)())fn_8017A34C), (void *)0x00000000, (void *)0x00000000, (void *)fn_8017C100, (void *)fn_8019A3D0, (void *)fn_800F0240 };
 static PtmfConst lbl_80403FD8_ptmf2C0 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017A400 };
@@ -1018,44 +979,7 @@ static PtmfConst lbl_80403FD8_ptmf38C = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017B8
 static PtmfConst lbl_80403FD8_ptmf398 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017B9E4 };
 static PtmfConst lbl_80403FD8_ptmf3A4 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017BB14 };
 static PtmfConst lbl_80403FD8_ptmf3B0 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017BBC8 };
-#pragma cplusplus reset
 
-typedef struct Src12 {
-    s32 a;
-    s32 b;
-    s32 c;
-} Src12;
-
-typedef struct Dst28 {
-    u8 pad0[8];
-    s32 a;
-    s32 b;
-    s32 c;
-    s32 pad[2];
-} Dst28;
-
-typedef struct Tbl7 {
-    Dst28 dst[21];
-    u8 pad1[0x74];
-    Src12 src[21];
-} Tbl7;
-
-typedef struct Tbl8017 {
-    Dst28 d0, d1, d2, d3, d4, d5, d6, d7, d8, d9, d10;
-    Dst28 d11, d12, d13, d14, d15, d16, d17, d18, d19, d20;
-    u8 pad1[0x74];
-    Src12 s0, s1, s2, s3, s4, s5, s6, s7, s8, s9, s10;
-    Src12 s11, s12, s13, s14, s15, s16, s17, s18, s19, s20;
-} Tbl8017;
-
-static inline void CopyEntry8017(Dst28 *d, const Src12 *s) {
-    d->a = s->a;
-    d->b = s->b;
-    d->c = s->c;
-}
-
-#pragma use_lmw_stmw on
-#pragma use_lmw_stmw on
 void fn_8017BE40(void) {
     *(PtmfConst *)(((u8 *)lbl_80403FD8) + 0x8) = lbl_80403FD8_ptmf2C0;
     *(PtmfConst *)(((u8 *)lbl_80403FD8) + 0x24) = lbl_80403FD8_ptmf2CC;
@@ -1079,11 +1003,8 @@ void fn_8017BE40(void) {
     *(PtmfConst *)(((u8 *)lbl_80403FD8) + 0x21C) = lbl_80403FD8_ptmf3A4;
     *(PtmfConst *)(((u8 *)lbl_80403FD8) + 0x238) = lbl_80403FD8_ptmf3B0;
 }
-#pragma use_lmw_stmw reset
 
-#pragma use_lmw_stmw reset
 /* ---- moved from auto/text_8017C100.c (functions 0x8017C100-0x8017C110: same original file) ---- */
-#pragma cplusplus off
 void fn_8017C100(s32 arg0) {
     ((M2C_UNK (*)(s32))fn_8017BDE4)(arg0 - 4);
 }
@@ -1091,10 +1012,7 @@ void fn_8017C100(s32 arg0) {
 void fn_8017C108(s32 arg0) {
     ((M2C_UNK (*)(s32))fn_8017BCF0)(arg0 - 0x2C0);
 }
-#pragma cplusplus reset
 /* ---- end of moved functions (pragma state balanced) ---- */
-
 
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B3138)(void) = (void (*)(void))fn_8017BE40;
-#pragma force_active reset
