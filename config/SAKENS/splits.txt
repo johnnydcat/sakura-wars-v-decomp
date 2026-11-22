@@ -1823,6 +1823,7 @@ auto/text_801B5E54.c:
 
 auto/text_801B7410.c:
 	.text       start:0x801B7410 end:0x801B9B68
+	.sdata2     start:0x80573740 end:0x80573748
 
 auto/text_801B9B68.c:
 	.text       start:0x801B9B68 end:0x801B9E38

@@ -71,6 +71,9 @@ SECTIONS
     __ct__12Base801CD6E4Fv = fn_801CD6E4;
     __vt__13Owner801B49EC = lbl_80406AE0;
     fn_801B49EC = __ct__13Owner801B49ECFv;
+    /* auto/text_80168DAC.c: Owner80168DAC constructor (base ctor fn_801CD6E4, vtable lbl_80403580) */
+    __vt__13Owner80168DAC = lbl_80403580;
+    fn_80168DAC = __ct__13Owner80168DACFv;
     /* nw4r::snd::detail::FrameHeap (src/nw4r/snd/snd_FrameHeap.cpp) */
     fn_8029C4B0 = __ct__Q44nw4r3snd6detail9FrameHeapFv;
     fn_8029C4D0 = __dt__Q44nw4r3snd6detail9FrameHeapFv;
