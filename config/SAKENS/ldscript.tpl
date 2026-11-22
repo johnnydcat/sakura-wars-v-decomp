@@ -66,6 +66,10 @@ SECTIONS
     __ct__16AxFxList80293760Fv = fn_80293970;
     __dt__16AxFxList80293760Fv = fn_80293990;
     fn_80293760 = __ct__17AxManager80293760Fv;
+    /* auto/text_801B3688.c: Owner801B49EC constructor (base ctor fn_801CD6E4, vtable lbl_80406AE0) */
+    __ct__12Base801CD6E4Fv = fn_801CD6E4;
+    __vt__13Owner801B49EC = lbl_80406AE0;
+    fn_801B49EC = __ct__13Owner801B49ECFv;
     /* nw4r::snd::detail::FrameHeap (src/nw4r/snd/snd_FrameHeap.cpp) */
     fn_8029C4B0 = __ct__Q44nw4r3snd6detail9FrameHeapFv;
     fn_8029C4D0 = __dt__Q44nw4r3snd6detail9FrameHeapFv;

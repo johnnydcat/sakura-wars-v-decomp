@@ -4098,11 +4098,8 @@ auto/text_803A75E4.c:
 	.text       start:0x803A75E4 end:0x803A7760
 
 auto/text_803A7760.c:
-	.text       start:0x803A7760 end:0x803A7E60
-	.data       start:0x80439EB8 end:0x80439F04
-
-auto/text_803A7E60.c:
-	.text       start:0x803A7E60 end:0x803A87C8
+	.text       start:0x803A7760 end:0x803A87C8
+	.data       start:0x80439EB8 end:0x80439F30
 
 auto/text_803A87C8.c:
 	.text       start:0x803A87C8 end:0x803A966C

@@ -1,4 +1,4 @@
-/* Functions from 0x803A7760 to 0x803A7E60, a part of text_803A5770.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x803A7760 to 0x803A87C8, a part of text_803A5770.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
 typedef u16 *E594Arg;
@@ -5764,27 +5764,240 @@ s32 fn_803A780C(void *, void *, u32);
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
 #pragma push
-#pragma scheduling 604
+#pragma global_optimizer off
 #pragma cplusplus off
 void fn_803A7E60(void *arg0, u32 *arg1, void *arg2);
 #pragma cplusplus reset
 #pragma cplusplus off
 void fn_803A7E60(void *arg0, u32 *arg1, void *arg2);
 #pragma cplusplus reset
+#pragma cplusplus off
 void fn_803A7E60(void *arg0, u32 *arg1, void *arg2);
+#pragma cplusplus reset
+void fn_803A7E60(void *arg0, u32 *arg1, void *arg2) {
+ u32 v3, v2, v1;
+ s32 again;
+ u32 index=0;
+ s32 done=0;
+ u32 size1=M2C_FIELD(arg0,u32*,0x1D0);
+ u32 size2=M2C_FIELD(arg0,u32*,0x1D4);
+ u32 *p; u32 cmd; u32 kind; s32 valid; u32 *q; struct { u32 v; } n1,n3;
+ do {
+  p=arg1+index;
+  cmd=0x9000;
+  if(p) {v1=p[3]; cmd=__lwbrx(&v1,0);}
+  if((cmd&0x9000)==0x9000) done=1;
+  kind=cmd&15;
+  switch(kind) {
+   case 0: goto valid_command;
+   case 1: index+=4; q=(u32 *)((u8 *)arg1+(index<<2)); n1.v=0; if(q) {v2=*q; n1.v=__lwbrx(&v2,0);} index+=n1.v<<2; goto valid_command;
+   case 2: index+=16; goto valid_command;
+   case 3: index+=8; q=(u32 *)((u8 *)arg1+(index<<2)); n3.v=0; if(q) {v3=*q; n3.v=__lwbrx(&v3,0);} index+=n3.v<<4; goto valid_command;
+   case 4: index+=24; goto valid_command;
+   case 8: index+=size1; goto valid_command;
+   case 9: case 10: index+=size2; goto valid_command;
+   default: valid=0; break;
+  }
+  goto checked_command;
+valid_command: valid=1;
+checked_command: if(!valid) break;
+  if(kind-9<=1U) goto do910;
+  if(kind==2) goto do2;
+  if(kind==8) goto do8;
+  goto tail;
+do2: fn_803A780C(arg0,p,cmd); goto tail;
+do8: if(!fn_803A5154(arg0,(s32)p,cmd,0)) return; goto tail;
+do910: if(!fn_803A5154(arg0,(s32)p,cmd,1)) return;
+tail:
+  if(!done && index<0x1000) again=1; else again=0;
+ } while(again);
+}
+
 #pragma pop
 
 #pragma push
 #pragma dont_inline off
 #pragma use_lmw_stmw on
-#pragma scheduling 604
+#pragma opt_propagation off
+#pragma opt_lifetimes off
 #pragma cplusplus off
 void fn_803A8004(void *arg0, u8 *data, u32 size);
 #pragma cplusplus reset
 #pragma cplusplus off
 void fn_803A8004(void *arg0, u8 *data, u32 size);
 #pragma cplusplus reset
+#pragma cplusplus off
 void fn_803A8004(void *arg0, u8 *data, u32 size);
+#pragma cplusplus reset
+void fn_803A8004(void *arg0, u8 *data, u32 size) {
+    u8 buf[0x4008];
+    VifStateA9C20 s;
+    s32 out[9]; u32 colWord,rowWord,maskWord,word;
+    const u8 *src; u8 *dst; s32 *values;
+    u32 hdr; s32 vl,vn,n2,samples,kind,cl;
+    s32 num,valid,more,i,na,nb,ba,bb; s32 wl,q,r,prod,bits,rem;
+    u32 lowa,low2; const u8 *p2; u32 t7,t6,t5,t4,t3,t2,t1,t0,mask;
+    VifStateA9C20 *st;
+    s32 bytes;
+    const u8 *p;
+    register s32 *outp;
+    register s32 *rowvp;
+    register s32 *colvp;
+    register u8 *statep;
+
+    statep = (u8 *)&s;
+    rowvp = (s32 *)s.row;
+    colvp = (s32 *)s.col;
+    
+    s.cl = 1;
+    s.wl = 1;
+    s.cycleSet = 0;
+    s.mode = 0;
+    s.modeSet = 0;
+    s.mask = 0;
+    s.selectors[0] = 0;
+    s.selectors[1] = 0;
+    s.selectors[2] = 0;
+    s.selectors[3] = 0;
+    s.selectors[4] = 0;
+    s.selectors[5] = 0;
+    s.selectors[6] = 0;
+    s.selectors[7] = 0;
+    s.selectors[8] = 0;
+    s.selectors[9] = 0;
+    s.selectors[10] = 0;
+    s.selectors[11] = 0;
+    s.selectors[12] = 0;
+    s.selectors[13] = 0;
+    s.selectors[14] = 0;
+    s.selectors[15] = 0;
+    s.maskSet = 0;
+    s.row[0] = 0;
+    s.row[1] = 0;
+    s.row[2] = 0;
+    s.row[3] = 0;
+    s.rowSet = 0;
+    s.col[0] = 0;
+    s.col[1] = 0;
+    s.col[2] = 0;
+    s.col[3] = 0;
+    s.colSet = 0;
+    s.data = data;
+    s.size = size;
+    s.current = data;
+    s.next = data;
+    st = &s;
+    do {
+p=st->current; word=*(u32*)p; hdr=__lwbrx(&word,0);
+num=(hdr>>16)&255; st->kind=hdr&0x7F000000; st->immediate=hdr&65535;
+if(!num)num=256;
+st->num=num;
+switch(kind=st->kind) {
+case 0: p+=4;goto success;
+case 0x01000000: lowa=st->immediate; st->cycleSet=1; st->cl=lowa&255; st->wl=(lowa>>8)&255; p+=4; goto success;
+case 33554432:p+=4;goto success;
+case 50331648:p+=4;goto success;
+case 67108864:p+=4;goto success;
+case 0x05000000: st->modeSet=1; st->mode=st->immediate&3; p+=4;goto success;
+case 100663296:p+=4;goto success;
+case 117440512:p+=4;goto success;
+case 268435456:p+=4;goto success;
+case 285212672:p+=4;goto success;
+case 318767104:p+=4;goto success;
+case 335544320:p+=4;goto success;
+case 352321536:p+=4;goto success;
+case 385875968:p+=4;goto success;
+case 0x20000000:
+maskWord=*(u32*)(p+4); mask=__lwbrx(&maskWord,0); st->mask=mask;
+t0=mask; t0&=3;
+st->selectors[0]=t0;
+t1=mask; t1>>=2; t1&=3;
+st->selectors[1]=t1;
+t2=mask; t2>>=4; t2&=3;
+st->selectors[2]=t2;
+t3=mask; t3>>=6; t3&=3;
+st->selectors[3]=t3;
+t4=mask; t4>>=8; t4&=3;
+st->selectors[4]=t4;
+t5=mask; t5>>=10; t5&=3;
+st->selectors[5]=t5;
+t6=mask; t6>>=12; t6&=3;
+st->selectors[6]=t6;
+st->selectors[7]=(mask>>14)&3;
+t0=mask; t0>>=16; t0&=3;
+st->selectors[8]=t0;
+t1=mask; t1>>=18; t1&=3;
+st->selectors[9]=t1;
+t2=mask; t2>>=20; t2&=3;
+st->selectors[10]=t2;
+t3=mask; t3>>=22; t3&=3;
+st->selectors[11]=t3;
+t4=mask; t4>>=24; t4&=3;
+st->selectors[12]=t4;
+t5=mask; t5>>=26; t5&=3;
+st->selectors[13]=t5;
+t6=mask; t6>>=28; t6&=3;
+st->selectors[14]=t6;
+t7=mask; t7>>=30;
+st->selectors[15]=t7;
+st->maskSet=1; p+=8;goto success;
+case 0x30000000:
+src=p;dst=statep;values=rowvp;
+for(i=0;i<4;i++){ src+=4; rowWord=*(u32*)src; M2C_FIELD(dst,u32*,0x2C)=rowWord;dst+=4; *values++=__lwbrx(&rowWord,0); }
+st->rowSet=1;p+=20;goto success;
+case 0x31000000:
+src=p;dst=statep;values=colvp;
+for(i=0;i<4;i++){ src+=4; colWord=*(u32*)src; M2C_FIELD(dst,u32*,0x40)=colWord;dst+=4; *values++=__lwbrx(&colWord,0); }
+st->colSet=1;p+=20;goto success;
+case 0x4A000000:p+=4; p+=num*8;goto success;
+case 0x50000000:
+na=st->immediate;if(!na)na=65536; ba=na*16;p+=4;if(ba>0)p+=ba;goto success;
+case 0x51000000:
+nb=st->immediate;if(!nb)nb=65536; bb=nb*16;p+=4;if(bb>0)p+=bb;goto success;
+default:
+outp=out;
+if((hdr&0x60000000)==0x60000000) {
+cl=s.cl;
+low2=st->immediate;n2=st->num;
+outp[0]=kind&0x10000000;outp[1]=kind&0x0F000000;
+vn=(u32)kind>>26&3;vl=(u32)kind>>24&3;outp[2]=vn;outp[3]=vl;
+outp[4]=low2&0x8000;outp[5]=low2&0x4000;outp[6]=low2&1023;outp[7]=(low2<<2)&0xFFC;outp[8]=n2;
+{
+if(cl<0 || (wl=s.wl)<0 || vn<0 || vl<0 || n2<0) { bytes=0; goto size_done; }
+if(cl>=wl) samples=n2;
+else { q=n2/wl; r=n2%wl; samples=cl*q; if(r>cl) r=cl; samples+=r; }
+prod=samples*(32>>vl); bits=prod*(vn+1); rem=bits%32; if(rem) bits+=32-rem; bytes=bits/8;
+size_done:;
+}
+switch(outp[1]){
+case 0:fn_803A2EE8((s32)buf,(s32)&s,(s32)outp,(s32)p);break;
+case 16777216:fn_803A2EFC((s32)buf,(s32)&s,(s32)outp,(s32)p);break;
+case 33554432:fn_803A2F10((s32)buf,(s32)&s,(s32)outp,(s32)p);break;
+case 67108864:fn_803A2F24((s32)buf,(s32)&s,(s32)outp,(s32)p);break;
+case 83886080:fn_803A2F38((s32)buf,(s32)&s,(s32)outp,(s32)p);break;
+case 100663296:fn_803A2F4C((s32)buf,(s32)&s,(s32)outp,(s32)p);break;
+case 134217728:fn_803A2F60((s32)buf,(s32)&s,(s32)outp,(s32)p);break;
+case 150994944:fn_803A2F74((s32)buf,(s32)&s,(s32)outp,(s32)p);break;
+case 167772160:fn_803A2F88((s32)buf,(s32)&s,(s32)outp,(s32)p);break;
+case 201326592:fn_803A2F9C((s32)buf,(s32)&s,(s32)outp,(s32)p);break;
+case 218103808:fn_803A2FB0((s32)buf,(s32)&s,(s32)outp,(s32)p);break;
+case 234881024:fn_803A2FC4((s32)buf,(s32)&s,(s32)outp,(s32)p);break;
+case 251658240:fn_803A2FD8((s32)buf,(s32)&s,(s32)outp,(s32)p);break;
+}
+p+=4;if(bytes>0)p+=bytes;goto success;
+}
+goto failure;
+}
+success:st->next=p;valid=1;goto parsed;
+failure:valid=0;
+parsed:;
+if(!valid)return;
+if(st->kind==0x17000000) fn_803A7E60(arg0,(u32 *)buf,&s);
+p2=st->next;
+if((u32)(p2-st->data)<st->size) {st->current=p2;more=1;}else more=0;
+    } while(more);
+}
+
 #pragma use_lmw_stmw reset
 #pragma pop
 
