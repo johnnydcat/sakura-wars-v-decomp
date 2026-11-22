@@ -569,6 +569,7 @@ struct PmfObj {
 };
 typedef void (PmfObj::*PmfFn)(void *);
 typedef s32 (PmfObj::*PmfFn3)(void *, s32, s32);
+typedef struct { s32 delta; s32 slot; void *fn; } PmfRaw_80061188;
 struct VBase4Update {
     u8 pad[4];
     virtual void v00(); virtual void v01(s32, f32); virtual void v02(s32, f32); virtual void v03(s32, f32);
@@ -7463,15 +7464,15 @@ void fn_80061D18(s32 arg0, s32 arg1, void *arg2) {
 
 #pragma cplusplus on
 extern "C" s32 fn_80061D94(PmfObj *arg0, PmfObj *arg1, s32 arg2, s32 arg3) {
-    extern const PmfFn3 lbl_803B7BF8[][5];
-    return (arg0->*lbl_803B7BF8[arg0->id][arg1->id])(arg1, arg2, arg3);
+    extern const PmfRaw_80061188 lbl_803B7BF8[];
+    return (arg0->*((const PmfFn3 (*)[5])lbl_803B7BF8)[arg0->id][arg1->id])(arg1, arg2, arg3);
 }
 #pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_80061DD8(PmfObj *arg0, void *arg1) {
-    extern const PmfFn lbl_803B7D24[];
-    (arg0->*lbl_803B7D24[arg0->id])(arg1);
+    extern const PmfRaw_80061188 lbl_803B7D24[];
+    (arg0->*((const PmfFn *)lbl_803B7D24)[arg0->id])(arg1);
 }
 
 #pragma global_optimizer off
@@ -8331,4 +8332,45 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 
 #pragma pop
 
+/* the file's .sbss, in address order (folded from the data-only unit auto_data/sbss_8056FD40.c) */
+#pragma cplusplus off
+void * lbl_8056FDD0 = 0;
+void * lbl_8056FDD4 = 0;
 
+/* the file's .rodata: pointer-to-member constants {this delta, vtable slot (-1: not virtual), function},
+   as the game has them (folded from auto_data/rodata_803B7BB8.c); defined after the code */
+#pragma cplusplus off
+const PmfRaw_80061188 lbl_803B7BF8[25] = {
+    { 0, -1, (void *)fn_800615FC },
+    { 0, -1, (void *)fn_800615F8 },
+    { 0, -1, (void *)fn_800615F4 },
+    { 0, -1, (void *)fn_800615F0 },
+    { 0, -1, (void *)fn_800615EC },
+    { 0, -1, (void *)fn_80061574 },
+    { 0, -1, (void *)fn_80061570 },
+    { 0, -1, (void *)fn_8006156C },
+    { 0, -1, (void *)fn_80061568 },
+    { 0, -1, (void *)fn_80061564 },
+    { 0, -1, (void *)fn_800614EC },
+    { 0, -1, (void *)fn_80061474 },
+    { 0, -1, (void *)fn_80061470 },
+    { 0, -1, (void *)fn_8006146C },
+    { 0, -1, (void *)fn_80061468 },
+    { 0, -1, (void *)fn_800613F0 },
+    { 0, -1, (void *)fn_80061378 },
+    { 0, -1, (void *)fn_80061300 },
+    { 0, -1, (void *)fn_800612FC },
+    { 0, -1, (void *)fn_800612F8 },
+    { 0, -1, (void *)fn_800612F4 },
+    { 0, -1, (void *)fn_8006127C },
+    { 0, -1, (void *)fn_80061204 },
+    { 0, -1, (void *)fn_8006118C },
+    { 0, -1, (void *)fn_80061188 }
+};
+const PmfRaw_80061188 lbl_803B7D24[5] = {
+    { 0, -1, (void *)fn_800616FC },
+    { 0, -1, (void *)fn_8006164C },
+    { 0, -1, (void *)fn_80061648 },
+    { 0, -1, (void *)fn_80061624 },
+    { 0, -1, (void *)fn_80061600 }
+};

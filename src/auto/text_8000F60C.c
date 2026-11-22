@@ -7878,4 +7878,37 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 
 #pragma pop
 
-
+/* .data object folded from auto_data/data_803DFBE8.c (defined after its users) */
+#pragma push
+#pragma cplusplus off
+extern unsigned char lbl_803B3B10[];
+extern unsigned char lbl_803B3B30[];
+extern unsigned char lbl_803B3B50[];
+extern unsigned char lbl_803B3B70[];
+extern unsigned char lbl_803B3B90[];
+extern unsigned char lbl_803B3BB0[];
+extern unsigned char lbl_803B3BD0[];
+extern unsigned char lbl_803B3BF0[];
+extern unsigned char lbl_803B3C10[];
+extern unsigned char lbl_803B3C30[];
+extern unsigned char lbl_803B3C50[];
+extern unsigned char lbl_803B3C70[];
+extern unsigned char lbl_803B3C90[];
+extern unsigned char lbl_803B3CB0[];
+extern unsigned char lbl_803B3CD0[];
+extern unsigned char lbl_803B3CF0[];
+extern unsigned char lbl_803B3D10[];
+extern unsigned char lbl_803B3D30[];
+extern unsigned char lbl_803B3D50[];
+extern unsigned char lbl_803B3D70[];
+extern unsigned char lbl_803B3D90[];
+extern unsigned char lbl_803B3DB0[];
+char *lbl_803DFBE8[22] = {
+    (char *)lbl_803B3B10, (char *)lbl_803B3B30, (char *)lbl_803B3B50, (char *)lbl_803B3B70,
+    (char *)lbl_803B3B90, (char *)lbl_803B3BB0, (char *)lbl_803B3BD0, (char *)lbl_803B3BF0,
+    (char *)lbl_803B3C10, (char *)lbl_803B3C30, (char *)lbl_803B3C50, (char *)lbl_803B3C70,
+    (char *)lbl_803B3C90, (char *)lbl_803B3CB0, (char *)lbl_803B3CD0, (char *)lbl_803B3CF0,
+    (char *)lbl_803B3D10, (char *)lbl_803B3D30, (char *)lbl_803B3D50, (char *)lbl_803B3D70,
+    (char *)lbl_803B3D90, (char *)lbl_803B3DB0
+};
+#pragma pop

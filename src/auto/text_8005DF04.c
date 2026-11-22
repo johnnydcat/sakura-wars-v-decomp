@@ -7921,3 +7921,12 @@ void *lbl_803E6EB8[16] = {
     &fn_8005E368, &fn_80022AC4, &fn_800233D8, &fn_80021C54
 };
 #pragma pop
+
+/* the file's .sdata2 constants, as the game has them (folded from the data-only pool unit); defined after the code, which reads them as extern constants */
+#pragma explicit_zero_data on
+const f32 lbl_80571650 = 0.0f;
+const f32 lbl_80571654 = 1.0f;
+const f32 lbl_80571658 = 360.0f;
+const f32 lbl_8057165C = 0.5f;
+__declspec(section ".sdata2") f32 lbl_80571660 = 182.044449f; /* read as a plain (non-const) f32 by fn_8005E1EC */
+#pragma explicit_zero_data reset

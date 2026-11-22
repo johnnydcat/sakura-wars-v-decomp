@@ -594,7 +594,8 @@ extern "C" M2C_UNK fn_8037D388(s32, s32, s32);
 extern "C" s32 lbl_8056FDA0;
 struct PmfObj_8006063C;
 typedef void (PmfObj_8006063C::*PmfFn_8006063C)(void *);
-extern "C" const PmfFn_8006063C lbl_803B7BB8[];
+typedef struct { s32 delta; s32 slot; void *fn; } PmfRaw_8006063C;
+extern "C" const PmfRaw_8006063C lbl_803B7BB8[];
 extern "C" { static inline void DeleteObj10(void *p) { delete (DelObj10 *) p; } }
 extern "C" { static inline void CallObjV01(void *p) { ((Obj *) p)->v01(); } }
 extern "C" { static inline void CallVTask11(void *p) { ((VTask *) p)->v11(); } }
@@ -6800,7 +6801,7 @@ s32 fn_80060628(s32 arg0, s32 arg1);
 
 #pragma cplusplus on
 extern "C" void fn_8006063C(PmfObj_8006063C *arg0, void *arg1) {
-    (arg0->*lbl_803B7BB8[M2C_FIELD(arg1, s32 *, 0x40)])(arg1);
+    (arg0->*((const PmfFn_8006063C *)lbl_803B7BB8)[M2C_FIELD(arg1, s32 *, 0x40)])(arg1);
 }
 #pragma cplusplus reset
 
@@ -8049,3 +8050,14 @@ void *lbl_803E70D0[4] = {
     0, 0, &fn_80060C78, 0
 };
 #pragma pop
+
+/* the file's .rodata: pointer-to-member constants {this delta, vtable slot (-1: not virtual), function},
+   as the game has them (folded from auto_data/rodata_803B7BB8.c); defined after the code */
+#pragma cplusplus off
+const PmfRaw_8006063C lbl_803B7BB8[5] = {
+    { 0, -1, (void *)fn_80060674 },
+    { 0, -1, (void *)fn_800606C4 },
+    { 0, -1, (void *)fn_800607BC },
+    { 0, -1, (void *)fn_8006085C },
+    { 0, -1, (void *)fn_800609A0 }
+};

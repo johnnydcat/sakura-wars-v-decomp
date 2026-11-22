@@ -8987,3 +8987,11 @@ void *lbl_803E50C8[4] = {
     0, 0, &fn_8001BAD4, 0
 };
 #pragma pop
+
+/* the file's .sbss, in address order (folded from the data-only unit auto_data/sbss_8056FD40.c) */
+#pragma cplusplus off
+s32 lbl_8056FD90 = 0;
+s32 lbl_8056FD94 = 0;
+s32 lbl_8056FD98 = 0;
+s32 lbl_8056FD9C = 0;
+s32 lbl_8056FDA0 = 0;

@@ -3587,9 +3587,9 @@ f32 fn_800233F0(s32 arg0) {
 extern "C" f32 fn_80023428(void) {
     f32 fn_80381588(u8);
     
-    extern const u8 lbl_8056FDC0;
+    extern const u8 lbl_8056FDC0[8];
     
-    return 0.00390625f * fn_80381588(lbl_803B7918[++*(u8 *)&lbl_8056FDC0]);
+    return 0.00390625f * fn_80381588(lbl_803B7918[++*(u8 *)lbl_8056FDC0]);
 }
 #pragma cplusplus reset
 #pragma cplusplus reset
@@ -8636,3 +8636,8 @@ __declspec(section ".rodata") u8 lbl_803B7A18[0xE0] =
     "[Abk][Err] -> Kurleen : Ver%8d R%d.\n\0[Abk][Err] -> ABRS    : Ver%8d R%d.\n\0"
     "[Abk][Err]Not found POF0.\n";
 #pragma pop
+
+/* the file's .sbss, in address order (folded from the data-only unit auto_data/sbss_8056FD40.c) */
+#pragma cplusplus off
+__declspec(section ".sdata") const u8 lbl_8056FDC0[8] = {0}; /* an 8-byte LookupState80023428 (index byte first) */
+s32 lbl_8056FDC8 = 0;

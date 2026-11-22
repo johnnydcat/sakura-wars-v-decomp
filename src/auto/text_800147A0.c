@@ -2368,10 +2368,10 @@ void * fn_8001480C(void *arg0, s32 arg1);
 void *fn_8001480C(void *arg0, s32 arg1) {
     void fn_800148F4(void *, void *);
     M2C_UNK fn_8037EF38();
-    extern u8 lbl_803DFCB0[];
+    extern void *lbl_803DFCB0[];
 
     fn_8037EF38();
-    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DFCB0;
+    M2C_FIELD(arg0, u8 **, 0x10) = (void *)lbl_803DFCB0;
     fn_800148F4(arg0, lbl_803DFCB0);
     return arg0;
 }
@@ -2384,10 +2384,10 @@ void *fn_80014850(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0) {
     void fn_800148F4(void *, void *);
     s32 fn_80014B68(void *, s32, f32);
     void fn_80014B64();
-    extern u8 lbl_803DFCB0[];
+    extern void *lbl_803DFCB0[];
 
     fn_8037EF38(arg0);
-    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DFCB0;
+    M2C_FIELD(arg0, u8 **, 0x10) = (void *)lbl_803DFCB0;
     fn_800148F4(arg0, lbl_803DFCB0);
     if (arg2 == 0 || fn_80014B68(arg0, arg3, farg0) != 0) {
         return arg0;
@@ -2491,14 +2491,14 @@ ListNode214 *fn_80014AC0(ListNode214 *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     void fn_80014B64();
     M2C_UNK fn_8037F1A8(void *, s32);
-    extern u8 lbl_803DFCB0[];
+    extern void *lbl_803DFCB0[];
     extern ListNode214 *lbl_8056FD08;
     ListNode214 *temp_r4;
     ListNode214 *temp_r5;
 
     if (arg0 != NULL) {
         temp_r5 = arg0->prev;
-        M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DFCB0;
+        M2C_FIELD(arg0, u8 **, 0x10) = (void *)lbl_803DFCB0;
         if (temp_r5 == NULL) {
             lbl_8056FD08 = arg0->next;
         } else {
@@ -2822,6 +2822,16 @@ void fn_80015570(void) {
 
 #pragma cplusplus off
 void fn_80015574(void *arg0);
+
+/* .data object folded from auto_data/data_803DFBE8.c (defined after its users) */
+#pragma push
+#pragma cplusplus off
+void *lbl_803DFCB0[6] = {
+    0, 0, (void *)fn_80014AC0, (void *)fn_80014FB4,
+    (void *)fn_800152F4, (void *)fn_80015330
+};
+#pragma pop
+
 #pragma cplusplus reset
 void fn_80015574(void *arg0) {
 void fn_8001741C(void);

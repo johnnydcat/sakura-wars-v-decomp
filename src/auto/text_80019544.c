@@ -8449,3 +8449,9 @@ u8 lbl_803E2BE0[0x24C0] = {
 #include "assets/lbl_803E2BE0.inc"
 };
 #pragma pop
+
+/* the file's .sbss, in address order (folded from the data-only unit auto_data/sbss_8056FD40.c) */
+#pragma cplusplus off
+M2C_UNK * lbl_8056FD78[2] = {0};
+s32 lbl_8056FD80[2] = {0};
+void * lbl_8056FD88 = 0;

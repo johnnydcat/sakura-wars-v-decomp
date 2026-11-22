@@ -327,7 +327,7 @@ static inline void CopyVec4_80014FB4(Vec4_8003EB0C *dst, const Vec4_8003EB0C *sr
  dst->x=src->x;dst->y=src->y;dst->z=src->z;dst->w=src->w;
 }
 typedef struct Unk8003EB0C { Vec4_8003EB0C pos, vel, acc; f32 unk30, unk34; u8 pad38[0x18]; s32 unk50; } Unk8003EB0C;
-extern u8 lbl_803DFC78[56];
+extern void *lbl_803DFC78[];
 extern u8 lbl_803E5148[24];
 extern const f32 lbl_803B80B8[2][4];
 extern const f32 lbl_803B80D8[2][4];
@@ -9187,3 +9187,21 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 extern const f32 lbl_80570E78 = 60.0f;
 extern const f32 lbl_80570E7C = 448.0f;
 extern const f32 lbl_80570E80 = 0.1f;
+
+/* .data object folded from auto_data/data_803DFBE8.c (defined after its users) */
+#pragma push
+#pragma cplusplus off
+extern void fn_800074F8();
+extern void fn_803ABC60();
+extern void fn_803ABC64();
+extern void fn_803ABC6C();
+extern void fn_803ABC74();
+extern void fn_803ABC7C();
+extern void fn_803ABC88();
+void *lbl_803DFC78[14] = {
+    0, 0, (void *)fn_80012554, (void *)fn_803ABC60,
+    (void *)fn_803ABC64, (void *)fn_80012738, (void *)fn_803ABC6C, (void *)fn_80012C40,
+    (void *)fn_803ABC74, (void *)fn_80012C90, (void *)fn_803ABC7C, (void *)fn_80012638,
+    (void *)fn_803ABC88, (void *)fn_800074F8
+};
+#pragma pop

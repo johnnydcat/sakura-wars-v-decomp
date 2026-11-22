@@ -8062,4 +8062,8 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 
 #pragma pop
 
-
+/* the file's .sbss, in address order (folded from the data-only unit auto_data/sbss_8056FD40.c) */
+#pragma cplusplus off
+s32 lbl_8056FD40 = 0;
+s32 lbl_8056FD44 = 0;
+s32 lbl_8056FD48 = 0;
