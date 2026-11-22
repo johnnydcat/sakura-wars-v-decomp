@@ -1,6 +1,7 @@
 /* Functions from 0x8017C110 to 0x8017EEC0, found by decomp-toolkit. */
 #include "common.h"
 #include "cls/Obj803ED438.h"
+#include "cls/Obj80405078.h"
 /* structs of this unit (struct conversion, hgen) */
 /* R_fn_8000D760: object returned by fn_8000D760 (s52) */
 #define R_fn_8000D760_MEMBERS \
@@ -420,7 +421,7 @@ extern "C" void fn_8017C630(S8017C1C4 *arg0) {
         return;
     }
     param = lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88, void **, 0x98) : NULL;
-    if (M2C_FIELD(param, s32 *, 0x64) == 0) {
+    if (((Obj80405078 *)param)->f64 == 0) {
         v.obj = NULL;
         v.value.i = 1;
         v.type = 0;

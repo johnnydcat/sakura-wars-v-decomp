@@ -2,6 +2,8 @@
 #include "common.h"
 #include "cls/Obj803FFCDC.h"
 #include "cls/Obj80406808.h"
+#include "cls/Obj803EC3F8.h"
+#include "cls/S801B3040.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_SelValue8013AC4C_8013743C: first parameter of SelValue8013AC4C */
 #define S_SelValue8013AC4C_8013743C_MEMBERS \
@@ -244,9 +246,9 @@ M2C_UNK fn_80137688(s32 arg0_) {
     W4 pos;
     void *src;
     void *obj;
-    void *table;
+    Obj803EC3F8 *table;
     void *entry;
-    void *eff;
+    S801B3040 *eff;
     void *p;
     u32 index;
     s32 value;
@@ -290,10 +292,10 @@ M2C_UNK fn_80137688(s32 arg0_) {
     } else {
         index = fn_801B2D10(arg0, 0x43);
         table = arg0->f21C;
-        if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) {
+        if (index >= M2C_FIELD(table->f18, u32 *, 8)) {
             entry = NULL;
         } else {
-            entry = (u8 *)M2C_FIELD(table, void **, 0x1C) + index * 12;
+            entry = (u8 *)((void *)((Obj803EC3F8 *)table)->f1C) + index * 12;
         }
         if (entry != NULL) {
             if (M2C_FIELD(entry, u8 *, 9) == 0) {
@@ -307,16 +309,16 @@ M2C_UNK fn_80137688(s32 arg0_) {
     }
     eff = fn_801B3700(arg0, value, 0x186A0, 0);
     fn_8039E270((u8 *)eff + 0x114, mtx);
-    M2C_FIELD(eff, u32 *, 0xE8) |= 2;
+    eff->fE8 |= 2;
     if (arg0->f21C == NULL) {
         value = 0;
     } else {
         index = fn_801B2D10(arg0, 0x44);
         table = arg0->f21C;
-        if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) {
+        if (index >= M2C_FIELD(table->f18, u32 *, 8)) {
             entry = NULL;
         } else {
-            entry = (u8 *)M2C_FIELD(table, void **, 0x1C) + index * 12;
+            entry = (u8 *)((void *)((Obj803EC3F8 *)table)->f1C) + index * 12;
         }
         if (entry != NULL) {
             if (M2C_FIELD(entry, u8 *, 9) == 0) {

@@ -2,6 +2,8 @@
 #include "common.h"
 #include "cls/Obj803F8594.h"
 #include "cls/Obj80406F80.h"
+#include "cls/Obj80406808.h"
+#include "cls/S801B3040.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
@@ -432,7 +434,7 @@ void *fn_800F2414(Obj803F8540 *arg0,void *arg1) {
     u32 index;
     s32 value;
     void *entry;
-    void *obj;
+    S801B3040 *obj;
     fn_801978CC(arg0,arg1);
     arg0->f10=((u8 *)lbl_803F8540);
     arg0->f34=((u8 *)lbl_803F8540)+0x38;
@@ -452,7 +454,7 @@ void *fn_800F2414(Obj803F8540 *arg0,void *arg1) {
     obj=fn_801B3700(arg0->f4C,value,0x4E20,0);
     if(obj) {
     fn_801B3040(obj,((Obj80406F80_f4C *)arg0->f4C)->f90,-1);
-    M2C_FIELD(obj,u32*,0xE8)|=1;
+    obj->fE8|=1;
     fn_801B3630(obj,&fn_80198684);
     }
     }
@@ -496,11 +498,11 @@ void *fn_800F25D4(Obj803F84EC *arg0, void *arg1) {
     arg0->f60 = 0;
     fn_801B1148(((s32)((Obj80406F80 *)arg0)->f4C),0x48,0,-1);
     p = arg0->f4C;
-    M2C_FIELD(p,u32 *,0xB0) &= ~0x8000000;
+    p->fB0 &= ~0x8000000;
     list = ((void **)((T_lbl_8056FFBC *)lbl_8056FFBC)->fD40);
     if (list != NULL) p = *list; else p = NULL;
-    M2C_FIELD(p,u32 *,0xB0) |= 4;
-    M2C_FIELD(arg1,s32 *,0x4CC) = p->f90;
+    p->fB0 |= 4;
+    ((Obj80406808 *)arg1)->f4CC = p->f90;
     fn_801BFED8(arg1,0);
     fn_801CBE8C((s32)arg1);
     fn_800F2330(arg1);
@@ -540,9 +542,9 @@ extern "C" void fn_800F2760(Obj803F84EC *arg0) {
         }
         arg0->f60 = 2;
     case 2:
-        M2C_FIELD(arg0, ActorVt **, 0x4C)->v18(0xD);
+        ((ActorVt *)arg0->f4C)->v18(0xD);
         fn_801BFC14(((s32)arg0->f4C));
-        M2C_FIELD(arg0, s32 *, 4) |= 0x08000000;
+        arg0->f4 |= 0x08000000;
         arg0->f60 += 1;
         break;
     }

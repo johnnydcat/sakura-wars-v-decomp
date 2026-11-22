@@ -2,6 +2,7 @@
 #include "common.h"
 #include "cls/Obj80406E20.h"
 #include "cls/Obj80406F80.h"
+#include "cls/S801B3630.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_CopyActor732C_800F6F60: first parameter of CopyActor732C */
 #define S_CopyActor732C_800F6F60_MEMBERS \
@@ -403,15 +404,15 @@ void fn_800F7408(Obj803F8E34 *arg0) {
     if (arg0->f184 != NULL) {
         fn_8039E270(sp8, arg0->f184);
         fn_8039E28C(arg0->f184);
-        M2C_FIELD(arg0, s32 *, 0xA4) |= 0x02000000;
-        M2C_FIELD(arg0, s32 *, 0xB0) |= 0x40;
+        arg0->fA4 |= 0x02000000;
+        arg0->fB0 |= 0x40;
     }
     fn_801B7410(arg0);
     temp_r3 = arg0->f184;
     if (temp_r3 != NULL) {
         fn_8039E270(temp_r3, sp8);
-        M2C_FIELD(arg0, s32 *, 0xA4) |= 0x02000000;
-        M2C_FIELD(arg0, s32 *, 0xB0) |= 0x40;
+        arg0->fA4 |= 0x02000000;
+        arg0->fB0 |= 0x40;
     }
 }
 
@@ -576,7 +577,7 @@ void fn_800F7B00(Obj803F8CCC *arg0) {
     void *temp_r5;
     void *var_r4;
     s32 var_r4_2;
-    void *temp_r31;
+    S801B3630 *temp_r31;
 
     fn_80192DD4(arg0);
     if (arg0->f74 == 0 && (arg0->f4 & 1)) {
@@ -598,7 +599,7 @@ void fn_800F7B00(Obj803F8CCC *arg0) {
         temp_r31 = fn_801B3700(arg0->f4C, var_r4_2, 4, 1);
         fn_801B3040(temp_r31, M2C_FIELD(M2C_FIELD(arg0->f4C, void **, 0x46C), s32 *, 0x90), -1);
         fn_801B3630(temp_r31, &fn_80193834);
-        M2C_FIELD(temp_r31, s32 *, 0xE8) |= 1;
+        temp_r31->fE8 |= 1;
         fn_801A1818(0x20, 0, 1, -1, lbl_80572430);
         arg0->f74 = arg0->f74 + 1;
     }

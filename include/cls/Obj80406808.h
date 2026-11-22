@@ -2,9 +2,14 @@
 #define CLS_OBJ80406808_H
 /* Obj80406808: vtable lbl_80406808 (auto/text_801AC8C0.c) */
 #define Obj80406808_MEMBERS \
-    u8 p0[0x18]; \
+    u8 p0[0x10]; \
+    s32 f10; \
+    u8 p14[0x4]; \
     u32 f18; \
-    u8 p1C[0x38]; \
+    u8 p1C[0x28]; \
+    s32 f44; \
+    s32 f48; \
+    u8 p4C[0x8]; \
     u32 f54; \
     u8 p58[0x16]; \
     s16 f6E; \
@@ -15,15 +20,17 @@
     s16 f7A; \
     s16 f7C; \
     s16 f7E; \
-    u8 p80[0x8]; \
+    void *f80; \
+    u8 p84[0x4]; \
     s32 f88; \
     void *f8C; \
     s32 f90; \
     s32 f94; \
-    u8 p98[0x8]; \
+    u8 p98[0x4]; \
+    s32 f9C; \
     s32 fA0; \
     u32 fA4; \
-    u8 pA8[0x4]; \
+    s32 fA8; \
     u32 fAC; \
     u32 fB0; \
     u8 pB4[0x8]; \
@@ -47,7 +54,10 @@
     s32 f100; \
     s32 f104; \
     s32 f108; \
-    u8 p10C[0x10]; \
+    s32 f10C; \
+    s32 f110; \
+    s32 f114; \
+    s32 f118; \
     f32 f11C; \
     f32 f120; \
     f32 f124; \
@@ -57,13 +67,19 @@
     f32 f134; \
     f32 f138; \
     u8 p13C[0x48]; \
-    void *f184; \
-    u8 p188[0x60]; \
+    struct Obj80405D28 *f184; \
+    u8 p188[0x20]; \
+    void *f1A8; \
+    u8 p1AC[0x38]; \
+    s32 f1E4; \
     s32 f1E8; \
     s32 f1EC; \
     u8 p1F0[0x2C]; \
-    void *f21C; \
-    u8 p220[0x18]; \
+    struct Obj803EC3F8 *f21C; \
+    u8 p220[0x8]; \
+    void *f228; \
+    u8 p22C[0x8]; \
+    void *f234; \
     s32 f238; \
     u8 p23C[0x4]; \
     void *f240; \
@@ -85,7 +101,13 @@
     f32 f2A0; \
     f32 f2A4; \
     f32 f2A8; \
-    u8 p2AC[0x10C]; \
+    u8 p2AC[0xF4]; \
+    f32 f3A0; \
+    f32 f3A4; \
+    f32 f3A8; \
+    f32 f3AC; \
+    u8 p3B0[0x4]; \
+    u32 f3B4; \
     s32 f3B8; \
     f32 f3BC; \
     f32 f3C0; \
@@ -93,7 +115,9 @@
     f32 f3C8; \
     u8 p3CC[0x4]; \
     f32 f3D0; \
-    u8 p3D4[0x60]; \
+    u8 p3D4[0x24]; \
+    s32 f3F8; \
+    u8 p3FC[0x38]; \
     f32 f434; \
     f32 f438; \
     f32 f43C; \
@@ -117,6 +141,8 @@
     s32 f4D8; \
     s32 f4DC; \
     s32 f4E0; \
-    f32 f4E4;
+    f32 f4E4; \
+    f32 f4E8; \
+    s32 f4EC;
 typedef struct Obj80406808 { Obj80406808_MEMBERS } Obj80406808;
 #endif

@@ -76,9 +76,9 @@ void *fn_801D6E78(Obj80407A10 *arg0, s32 arg1) {
 }
 
 void fn_801D6EE4(Obj80407A10 *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    arg0->f38 = 0;
     arg0->f34 = 0;
-    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+    arg0->f3C = 0;
     arg0->f40 = 0;
     arg0->f4 = (s32) (arg0->f4 & 0xFFFF0000);
 }
@@ -121,7 +121,7 @@ void fn_801D6F6C(void *arg0, s32 arg1, s32 arg2) {
     }
     ((Obj80407A10 *)arg0)->f38 = p;
     ((Obj80407A10 *)arg0)->f40 = arg2;
-    M2C_FIELD(arg0, s32 *, 0x3C) = fn_802061C0(arg2);
+    ((Obj80407A10 *)arg0)->f3C = (Obj803EC4D8 *)(fn_802061C0(arg2));
     ((Obj80407A10 *)arg0)->f38->fE8 = 0x60;
     ((Obj80407A10 *)arg0)->f38->fF0 |= 0x1000;
     ((Obj80407A10 *)arg0)->f38->fE4 = 3;

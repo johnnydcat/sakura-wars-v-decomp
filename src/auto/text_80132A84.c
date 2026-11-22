@@ -1,6 +1,8 @@
 /* Functions from 0x80132A84 to 0x80133BF4, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj80406E20.h"
+#include "cls/S8019C7D0.h"
+#include "cls/S8019F2E8.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_SelValue8013AC4C_80132A84: first parameter of SelValue8013AC4C */
 #define S_SelValue8013AC4C_80132A84_MEMBERS \
@@ -300,9 +302,9 @@ M2C_FIELD(M2C_FIELD(arg0,void**,0x4D4),s32*,0x48)=0;
 ((Obj803FF628 *)arg0)->f4E8=0; ((Obj803FF628 *)arg0)->f4CC=7;
 case 7:
 ((Obj803FF628 *)arg0)->fB0|=4;
-M2C_FIELD(arg0,u32*,0xAC)|=0x200;
+((Obj803FF628 *)arg0)->fAC|=0x200;
 AddField24CMaskB(M2C_FIELD(M2C_FIELD(arg0,void**,0x4D4),s32*,0x94));
-fn_801C319C(lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,s32*,0x88):0);
+fn_801C319C(lbl_8056FF88 ? ((s32)((S8019C7D0 *)lbl_8056FF88)->f88):0);
 M2C_FIELD(lbl_8056FFBC,s32*,8)=0; ((Obj803FF628 *)arg0)->f4CC=11;break;
 case 8:
 fn_801B3A84((s32)arg0,20000);
@@ -478,7 +480,7 @@ void fn_80133174(Obj803FF628 *arg0, s32 arg1) {
         return;
     case 0x2C:
         base = (u8 *) lbl_8056FFBC + 0x64;
-        if (M2C_FIELD(base, void **, 4) == arg0) {
+        if (((S8019F2E8 *)base)->f4 == arg0) {
             temp = (void *) fn_8019F2E8(base, arg0->f4D0, 0);
             M2C_FIELD(arg0, void **, 0x4D4) = temp;
             if (temp != NULL) {
@@ -503,9 +505,9 @@ void fn_80133174(Obj803FF628 *arg0, s32 arg1) {
     case 0xF:
         n = 0;
         base = (u8 *) lbl_8056FFBC + 0x64;
-        mgr = M2C_FIELD(base, void **, 4);
+        mgr = ((S8019F2E8 *)base)->f4;
         activeList = (void **) (base + 0x1C4);
-        activeCount = M2C_FIELD(base, s32 *, 0x350);
+        activeCount = ((S8019F2E8 *)base)->f350;
         M2C_FIELD(arg0, void **, 0x4D4) = (void *) fn_8019F2E8(base, arg0->f4D0, 0);
         if (mgr == NULL) {
             return;

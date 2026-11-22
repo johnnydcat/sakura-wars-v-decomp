@@ -2,6 +2,7 @@
 #include "common.h"
 #include "cls/Obj80406F80.h"
 #include "cls/Obj80406E20.h"
+#include "cls/S801B3040.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_Actor_ResetMove_801978CC_f4C: object pointed to by S_Actor_ResetMove_801978CC.f4C (pointee struct, s52) */
 #define S_Actor_ResetMove_801978CC_f4C_MEMBERS \
@@ -685,7 +686,7 @@ void fn_80198684(S80198684 *arg0, void *arg1, void *arg2, s32 arg3) {
     }
     fn_801B3040(arg1, temp->f90, arg3);
     fn_8039E270((u8 *) arg1 + 0x114, (s32) sp8);
-    M2C_FIELD(arg1, u32 *, 0xE8) |= 3;
+    ((S801B3040 *)arg1)->fE8 |= 3;
 }
 #pragma pop
 

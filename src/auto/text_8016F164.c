@@ -174,15 +174,15 @@ return;
 active:
 if(flags & 0x10) {
 if(fn_801887C4()!=0 || lbl_805731F4 != (value=M2C_FIELD(lbl_8056FFBC,f32*,0x30A8))) {
-M2C_FIELD(arg0,s32*,4)&=~0x10;
+arg0->f4&=~0x10;
 fn_8016F840(arg0,M2C_FIELD(arg0->f54,s32*,4));
 }
 } else if((flags & 0x20) && fn_801887C4()==0) {
-M2C_FIELD(arg0,s32*,4)|=0x10;
+arg0->f4|=0x10;
 fn_8016F840(arg0,M2C_FIELD(arg0->f54,s32*,8));
 }
-if(fn_801887C4()==0) M2C_FIELD(arg0,s32*,4)&=~0x20;
-else M2C_FIELD(arg0,s32*,4)|=0x20;
+if(fn_801887C4()==0) arg0->f4&=~0x20;
+else arg0->f4|=0x20;
 data=M2C_FIELD(lbl_8056FFBC,void**,0x50);
 entry=data ? (s32*)(M2C_FIELD(data,u8**,0x20)+M2C_FIELD(lbl_8056FF68,s32*,8)*0x17C) : 0;
 state=entry ? *entry : 0;

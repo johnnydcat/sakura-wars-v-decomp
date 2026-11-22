@@ -1,6 +1,8 @@
 /* Functions from 0x801D2668 to 0x801D4150, found by decomp-toolkit. */
 #include "common.h"
 #include "cls/Obj803EAB08.h"
+#include "cls/Obj80439F90.h"
+#include "cls/S80362BB0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* T801D3A10_r: object behind fn_801D3A10:r, fn_801D3A10:sp10 (inferred from its accesses, s51) */
 #define T801D3A10_r_MEMBERS \
@@ -700,7 +702,7 @@ void fn_801D3A10(S801D3A10 *arg0) {
     flag = arg0->f40;
     switch (arg0->f58) {
     case 0:
-        if (!(M2C_FIELD(arg0, volatile u32 *, 4) & 0x8000)) {
+        if (!(((volatile S801D3A10 *)arg0)->f4 & 0x8000)) {
             fn_800179FC(arg0, lbl_803C4F40 + 0x8B);
             spC = -1;
             fn_8009429C(arg0, &spC);
@@ -791,7 +793,7 @@ void fn_801D3A10(S801D3A10 *arg0) {
         m = lbl_805709A0;
         fn_80362BB0(m);
         zero = 0;
-        M2C_FIELD(M2C_FIELD(m, void **, 0x120), u16 *, 0x42) = (u16)zero;
+        M2C_FIELD(((S80362BB0 *)m)->f120, u16 *, 0x42) = (u16)zero;
         fn_80362998(lbl_805709A0, ((s32)arg0->fB8));
         w = ctx->f94 * ctx->fA4 / (f32)ctx->f9C;
         h = ctx->f98 * ctx->fA4 / (f32)ctx->fA0;
@@ -819,16 +821,16 @@ void fn_801D3A10(S801D3A10 *arg0) {
         }
         sp10 = r;
         obj = (u8 *)arg0 + idx * 4;
-        if (M2C_FIELD(obj, Obj **, 0x98) != NULL) {
-            M2C_FIELD(obj, Obj **, 0x98)->destroy();
-            M2C_FIELD(obj, void **, 0x98) = NULL;
+        if (((Obj80439F90 *)obj)->f98 != NULL) {
+            ((Obj *)((Obj80439F90 *)obj)->f98)->destroy();
+            ((Obj80439F90 *)obj)->f98 = NULL;
         }
         r = fn_8000D760(0x48);
         if (r != NULL) {
             r = fn_8037139C(r, &sp10, 1);
         }
-        M2C_FIELD(obj, void **, 0x98) = r;
-        while (!fn_803718D8(M2C_FIELD(obj, void **, 0x98))) {
+        ((Obj80439F90 *)obj)->f98 = r;
+        while (!fn_803718D8(((Obj80439F90 *)obj)->f98)) {
             fn_80354900((s64)(*(u32 *)0x800000F8 / 4 / 125000) * 5 / 8);
         }
         ((Obj *)sp10)->destroy();

@@ -3,7 +3,16 @@
 /* Obj803D1C28: vtable lbl_803D1C28 (CRI/text_80276504.c) */
 #define Obj803D1C28_MEMBERS \
     void *f0; \
-    u8 p4[0x2C]; \
+    u8 p4[0x4]; \
+    void *f8; \
+    u8 pC[0x4]; \
+    s32 f10; \
+    s32 f14; \
+    s32 f18; \
+    s32 f1C; \
+    s32 f20; \
+    s32 f24; \
+    u8 p28[0x8]; \
     s32 f30; \
     u8 p34[0xC]; \
     s32 f40; \
@@ -51,7 +60,16 @@
     s64 f9B0; \
     s64 f9B8; \
     s64 f9C0; \
-    u8 p9C8[0x4C]; \
+    s32 f9C8; \
+    u32 f9CC; \
+    s32 f9D0; \
+    u32 f9D4; \
+    u8 p9D8[0x8]; \
+    s32 f9E0; \
+    u32 f9E4; \
+    s32 f9E8; \
+    u32 f9EC; \
+    u8 p9F0[0x24]; \
     s32 fA14; \
     s32 fA18; \
     u8 pA1C[0x10]; \
@@ -71,7 +89,8 @@
     s32 fAD4; \
     u8 pAD8[0x290]; \
     s32 fD68; \
-    u8 pD6C[0xC]; \
+    u8 pD6C[0x8]; \
+    void *fD74; \
     s32 fD78; \
     u8 pD7C[0x4]; \
     s32 fD80; \
@@ -146,7 +165,10 @@
     s32 f2074; \
     u8 p2078[0x8]; \
     s32 f2080; \
-    u8 p2084[0x5EC]; \
+    u8 p2084[0x30]; \
+    s32 f20B4; \
+    s32 f20B8; \
+    u8 p20BC[0x5B4]; \
     void *f2670; \
     u8 p2674[0xC]; \
     s32 f2680; \

@@ -1,6 +1,7 @@
 /* Functions from 0x8012B734 to 0x8012BCAC, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj80406E20.h"
+#include "cls/S801C1BB8.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_SelValue8013AC4C_8012B734: first parameter of SelValue8013AC4C */
 #define S_SelValue8013AC4C_8012B734_MEMBERS \
@@ -242,7 +243,7 @@ s32 fn_8012BADC(Obj803FE6D0 *arg0) {
     s32 fn_801C1BB8();
     extern M2C_UNK lbl_8056FF88;
     extern s32 lbl_8056FFBC;
-    void *p;
+    S801C1BB8 *p;
     void *q;
     s32 kind;
 
@@ -262,13 +263,13 @@ s32 fn_8012BADC(Obj803FE6D0 *arg0) {
     }
     p = M2C_FIELD((void *) lbl_8056FFBC, void **, 0x68);
     if (p != NULL) {
-        kind = M2C_FIELD(p, s32 *, 0x94);
+        kind = p->f94;
         if (kind == 0x1B58) {
             if ((u32) (fn_801C1BB8(p) - 0xA) <= 1U) {
                 return 0;
             }
         } else if (kind == 0x1B66) {
-            if (M2C_FIELD(p, s32 *, 0x3F8) == 0x1A) {
+            if (p->f3F8 == 0x1A) {
                 return 0;
             }
             if (fn_801C1BB8(p) == 0xA) {

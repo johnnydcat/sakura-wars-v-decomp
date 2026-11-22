@@ -9,6 +9,7 @@ typedef void Ret801C3E70;
 #include "cls/Obj803F8594.h"
 #include "cls/Obj80406E20.h"
 #include "cls/Obj80438A40.h"
+#include "cls/Obj803EC830.h"
 /* first declared in a C region of the file this was cut from: keeps C linkage */
 M2C_UNK fn_800AF6DC(void *, s32, s32);
 
@@ -181,20 +182,20 @@ extern "C" { static inline s32 Actor_v39(void *p) { return ((ActorVt *) p)->v39(
 extern "C" { static inline s32 Actor_v36(void *p) { return ((ActorVt *) p)->v36(); } }
 
 extern "C" { static inline void Actor_SetRotFrom(void *actor, const void *src) {
-    M2C_FIELD(actor, f32 *, 0xBC) = M2C_FIELD(src, f32 *, 0);
-    M2C_FIELD(actor, f32 *, 0xC0) = M2C_FIELD(src, f32 *, 4);
-    M2C_FIELD(actor, f32 *, 0xC4) = M2C_FIELD(src, f32 *, 8);
-    M2C_FIELD(actor, f32 *, 0xC8) = M2C_FIELD(src, f32 *, 0xC);
-    M2C_FIELD(actor, u32 *, 0xA4) |= 0x02000000;
-    M2C_FIELD(actor, u32 *, 0xB0) |= 0x40;
+    ((Obj80406E20 *)actor)->fBC = M2C_FIELD(src, f32 *, 0);
+    ((Obj80406E20 *)actor)->fC0 = M2C_FIELD(src, f32 *, 4);
+    ((Obj80406E20 *)actor)->fC4 = M2C_FIELD(src, f32 *, 8);
+    ((Obj80406E20 *)actor)->fC8 = M2C_FIELD(src, f32 *, 0xC);
+    ((Obj80406E20 *)actor)->fA4 |= 0x02000000;
+    ((Obj80406E20 *)actor)->fB0 |= 0x40;
 }
 static inline void Actor_SetPosFrom(void *actor, const void *src) {
-    M2C_FIELD(actor, s32 *, 0xEC) = M2C_FIELD(src, s32 *, 0);
-    M2C_FIELD(actor, s32 *, 0xF0) = M2C_FIELD(src, s32 *, 4);
-    M2C_FIELD(actor, s32 *, 0xF4) = M2C_FIELD(src, s32 *, 8);
-    M2C_FIELD(actor, s32 *, 0xF8) = M2C_FIELD(src, s32 *, 0xC);
-    M2C_FIELD(actor, u32 *, 0xA4) |= 0x02000000;
-    M2C_FIELD(actor, u32 *, 0xB0) |= 0x40;
+    ((Obj80406E20 *)actor)->fEC = M2C_FIELD(src, s32 *, 0);
+    ((Obj80406E20 *)actor)->fF0 = M2C_FIELD(src, s32 *, 4);
+    ((Obj80406E20 *)actor)->fF4 = M2C_FIELD(src, s32 *, 8);
+    ((Obj80406E20 *)actor)->fF8 = M2C_FIELD(src, s32 *, 0xC);
+    ((Obj80406E20 *)actor)->fA4 |= 0x02000000;
+    ((Obj80406E20 *)actor)->fB0 |= 0x40;
 } }
 struct FrameActor : ActorVt {
     u8 pad14[0x7A - 0x14];
@@ -760,7 +761,7 @@ block_77:
                         ((Obj80406E20 *)arg0)->f362 = (s16) temp_r3_10;
                     }
                 } else {
-                    temp_r3_11 = (s32)(M2C_FIELD(arg0,volatile s32*,0x90));
+                    temp_r3_11 = (s32)(((volatile Obj80406E20 *)arg0)->f90);
                     ((Obj80406E20 *)arg0)->f360 = (s16) temp_r3_11;
                     if ((s16) ((Obj80406E20 *)arg0)->f362 < 0) {
                         ((Obj80406E20 *)arg0)->f362 = (s16) temp_r3_11;
@@ -862,7 +863,7 @@ void fn_801A47CC(Obj80406E20 *arg0) {
 
     fn_801A4820(arg0);
     fn_8000ECA8(lbl_803C2E68 + 0x64, arg0->f90, arg0->f94);
-    M2C_FIELD(arg0, s32 *, 0x18) |= 0x80000000;
+    arg0->f18 |= 0x80000000;
 }
 
 #pragma cplusplus on
@@ -1172,13 +1173,13 @@ extern "C" void fn_801A54EC(void *arg0) {
     if (((ActorVt*)arg0)->v25()!=0) {
         p=M2C_FIELD(arg0,void**,0x1BC);
         if (M2C_FIELD(p,u8*,8)==0) ready=0;
-        else ready=M2C_FIELD(p,s32*,0);
+        else ready=((Obj80439240 *)p)->f0;
         if (ready!=0) {
             bits=M2C_FIELD(arg0,s32*,0xB0);
             blocked=0;
             if ((bits&0x20000000) && !(bits&0x40000000)) blocked=1;
             p=M2C_FIELD(arg0,void**,0x1A8);
-            if (M2C_FIELD(p,s32*,0x48)!=0) {
+            if (((Obj80439240 *)p)->f48!=0) {
                 if (!(bits&0x04000000) && blocked==0 && (current=M2C_FIELD(p,f32*,0x4C), M2C_FIELD(arg0,f32*,0x1C8)!=current)) {
                     fn_8036AF3C((s32)p,M2C_FIELD(arg0,f32*,0x1C8));
                     M2C_FIELD(arg0,s32*,0xB0)|=0x80;
@@ -1189,7 +1190,7 @@ extern "C" void fn_801A54EC(void *arg0) {
                 }
             }
             p=M2C_FIELD(arg0,void**,0x1A8);
-            if (M2C_FIELD(p,s32*,0x58)!=0 && !(M2C_FIELD(arg0,s32*,0xB0)&0x04000000) && blocked==0 && (current=M2C_FIELD(p,f32*,0x5C), M2C_FIELD(arg0,f32*,0x1D0)!=current)) {
+            if (((Obj80439240 *)p)->f58!=0 && !(M2C_FIELD(arg0,s32*,0xB0)&0x04000000) && blocked==0 && (current=((Obj80439240 *)p)->f5C, M2C_FIELD(arg0,f32*,0x1D0)!=current)) {
                 fn_8036AF68((s32)p,M2C_FIELD(arg0,f32*,0x1D0));
                 M2C_FIELD(arg0,s32*,0xB0)|=0x80;
             }
@@ -1404,7 +1405,7 @@ s32 fn_801A5D48(Obj80406E20 *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     gro = NULL;
     arg0->f22C = 0;
     abd = NULL;
-    n = M2C_FIELD(arg1, u32 *, 0x10);
+    n = ((u32)((Obj803EC830 *)arg1)->f10);
     n = ((n >> 24) | ((n >> 8) & 0xFF00)) | ((n << 24) | ((n << 8) & 0xFF0000));
     for (i = 0; i < n; i++) {
         chunk = fn_800BE474(arg1, i);
@@ -1451,7 +1452,7 @@ s32 fn_801A5D48(Obj80406E20 *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
         u32 j;
         u32 m;
         void *c;
-        m = M2C_FIELD(arg1, u32 *, 0x10);
+        m = ((u32)((Obj803EC830 *)arg1)->f10);
         m = ((m >> 24) | ((m >> 8) & 0xFF00)) | ((m << 24) | ((m << 8) & 0xFF0000));
         for (j = 0; j < m; j++) {
             c = fn_800BE474(arg1, j);

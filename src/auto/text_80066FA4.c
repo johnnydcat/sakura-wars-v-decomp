@@ -283,7 +283,7 @@ extern "C" void *fn_8006729C(Obj803E74C0 *arg0, s32 arg1) {
  fn_8000D82C(((s32)arg0->f144));
  }
  void *p=(u8*)arg0+0x148;
- if(p) { if(p) { M2C_FIELD(p,void **,0x10)=lbl_803DF4E0; M2C_FIELD(p,u32 *,0)=0x44414544; } }
+ if(p) { if(p) { ((Obj803DF4E0 *)p)->f10=lbl_803DF4E0; ((Obj803DF4E0 *)p)->f0=0x44414544; } }
  if(arg0) fn_80063E80(arg0,0);
  if(arg1>0) fn_80017884(arg0);
  }
@@ -407,7 +407,7 @@ break;
 
 void *fn_80067A98(void *arg0, s32 arg1) {
     struct Entry { s32 id; s32 value; };
-    struct Entry *p = M2C_FIELD(arg0, struct Entry **, 0x144);
+    struct Entry *p = ((Obj803E74C0 *)arg0)->f144;
 
     if (arg1 == p[0].id) {
         return &p[0];

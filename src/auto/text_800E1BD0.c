@@ -274,7 +274,7 @@ for(i=0;i<7;i++,buffer++,entry+=3) {
 switch(arg0->f0) {
 case 0: arg0->f0=1;
 case 1: arg0->f1C=0x1800; arg0->f0=2;
-case 2: M2C_FIELD(arg0,void **,0x20)=*buffer; arg0->f0=3;
+case 2: arg0->f20= (s32)(*buffer); arg0->f0=3;
 case 3:
 DCFlushRange(((void *)arg0->f20),((u32)arg0->f1C));
 fn_802B8A70(arg0->f20);
@@ -283,7 +283,7 @@ arg0->f0=4;
 case 4:
 entry[2]=arg0->f20;
 arg0->f20=0;
-M2C_FIELD(arg0,u32 *,0x28)++;
+arg0->f28++;
 entry[1]=1;
 if(((u32)arg0->f28)<7) arg0->f0=0;
 else {

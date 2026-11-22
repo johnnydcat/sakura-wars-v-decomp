@@ -13,11 +13,6 @@
     u8 p0[0x18]; \
     s32 f18;
 typedef struct R_fn_800A6B60 { R_fn_800A6B60_MEMBERS } R_fn_800A6B60;
-/* Obj804054A0_f6C: object pointed to by Obj804054A0.f6C (pointee struct, s52) */
-#define Obj804054A0_f6C_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4;
-typedef struct Obj804054A0_f6C { Obj804054A0_f6C_MEMBERS } Obj804054A0_f6C;
 /* S_Actor_SetPosFrom_8018C9F0: first parameter of Actor_SetPosFrom; merged with 1 other struct of this unit with a compatible layout (s52) */
 #define S_Actor_SetPosFrom_8018C9F0_MEMBERS \
     u8 p0[0xA4]; \
@@ -324,7 +319,7 @@ arg0->f78 = (s32)actor; break;
 }
 }
 p=M2C_FIELD(lbl_8056FFBC,void **,0x50);
-if(p==NULL) value=0; else value=M2C_FIELD(p,s32 *,0x1E4);
+if(p==NULL) value=0; else value=p->f1E4;
 p=arg0->f4C;
 p->fA0+=value;
 fn_801CBE8C(arg0->f4C);
@@ -370,7 +365,7 @@ void fn_8018CC3C(Obj803FF070 *arg0) {
             fn_801B3A84(arg0->f4C, base + i);
             fn_801B3A84(arg0->f4C, i + 0x2774);
         }
-        if ((u32)arg0->f60 < ((Obj804054A0_f6C *)arg0->f6C)->f4) {
+        if ((u32)arg0->f60 < arg0->f6C->f4) {
             Actor_v45(arg0->f4C, (u32)arg0->f60 + 0xA);
         }
         fn_801C19FC(arg0->f4C);
@@ -470,7 +465,7 @@ void fn_8018CEA4(Obj803FF070 *arg0) {
         }
         if (arg0->f64 >= arg0->f68) {
             ok = 1;
-            if (arg0->f74 == 0 && (u32)arg0->f60 < ((Obj804054A0_f6C *)arg0->f6C)->f4 - 1) {
+            if (arg0->f74 == 0 && (u32)arg0->f60 < arg0->f6C->f4 - 1) {
 #pragma cplusplus on
                 if (((VtStageUnit *)arg0->f4C)->v20(1, 1) != 0) {
 #pragma cplusplus reset
@@ -523,7 +518,7 @@ void fn_8018CEA4(Obj803FF070 *arg0) {
                 active = (M2C_FIELD(lbl_8056FF40, u64 *, 0x80) & 0x100010) != 0;
             }
 #pragma cplusplus on
-            if (active != 0 && (u32)arg0->f60 < ((Obj804054A0_f6C *)arg0->f6C)->f4 - 1
+            if (active != 0 && (u32)arg0->f60 < arg0->f6C->f4 - 1
                 && fn_801C128C(arg0->f4C) == 0 && arg0->f74 == 0
                 && 0.0f != arg0->f64
                 && ((VtStageUnit *)arg0->f4C)->v20(1, 1) != 0

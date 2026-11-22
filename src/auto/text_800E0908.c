@@ -3,6 +3,7 @@
 #include "cls/Obj803EDC10.h"
 #include "cls/Obj80439668.h"
 #include "cls/Obj80439418.h"
+#include "cls/S802B8B90.h"
 /* structs of this unit (struct conversion, hgen) */
 /* R_fn_802B8B90_f0: object pointed to by R_fn_802B8B90.f0 (pointee struct, s52); merged with 1 other struct of this unit with a compatible layout (s52) */
 #define R_fn_802B8B90_f0_MEMBERS \
@@ -456,7 +457,7 @@ M2C_UNK fn_800E11BC(M2C_UNK *arg0, s32 arg1, M2C_UNK arg2) {
     R_fn_802B8B90_f0 *temp_r6;
 
     var_r5 = arg2;
-    if (var_r5 >= M2C_FIELD(arg1, u32 *, 4)) {
+    if (var_r5 >= ((S802B8B90 *)arg1)->f4) {
         var_r5 = 0;
     }
     temp_r3 = fn_802B8B90((void *) arg1, var_r5);

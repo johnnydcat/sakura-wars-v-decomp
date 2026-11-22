@@ -901,11 +901,11 @@ extern "C" void fn_801AD3F0(Obj804067B8 *arg0, s32 arg1) {
         case 0: {
             f32 z, t, x, y;
             fn_801C8D28(p);
-            z = 0.5f * (M2C_FIELD(p, f32 *, 0x280) + M2C_FIELD(p, f32 *, 0x290));
-            t = M2C_FIELD(p, f32 *, 0x27C);
-            t = t > M2C_FIELD(p, f32 *, 0x28C) ? t : M2C_FIELD(p, f32 *, 0x28C);
-            y = M2C_FIELD(p, f32 *, 0x298) + t;
-            x = 0.5f * (M2C_FIELD(p, f32 *, 0x278) + M2C_FIELD(p, f32 *, 0x288));
+            z = 0.5f * (((Obj803FBC00 *)p)->f280 + ((Obj803FBC00 *)p)->f290);
+            t = ((Obj803FBC00 *)p)->f27C;
+            t = t > ((Obj803FBC00 *)p)->f28C ? t : ((Obj803FBC00 *)p)->f28C;
+            y = ((Obj803FBC00 *)p)->f298 + t;
+            x = 0.5f * (((Obj803FBC00 *)p)->f278 + ((Obj803FBC00 *)p)->f288);
             arg0->f108 = z;
             arg0->f104 = y;
             arg0->f100 = x;

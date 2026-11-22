@@ -1,6 +1,17 @@
 #ifndef CLS_OBJ803DFC78_H
 #define CLS_OBJ803DFC78_H
 #include "cls/Obj803DFE00.h"
+/* T_Obj803DFC78_44: what Obj803DFC78.f44 points to (struct conversion, step 5) */
+#define T_Obj803DFC78_44_MEMBERS \
+    u8 p0[0x4]; \
+    u32 f4; \
+    u8 p8[0x20]; \
+    s32 f28;
+typedef struct T_Obj803DFC78_44 { T_Obj803DFC78_44_MEMBERS } T_Obj803DFC78_44;
+/* T_Obj803DFC78_6C: what Obj803DFC78.f6C points to (struct conversion, step 5) */
+#define T_Obj803DFC78_6C_MEMBERS \
+    void *f0;
+typedef struct T_Obj803DFC78_6C { T_Obj803DFC78_6C_MEMBERS } T_Obj803DFC78_6C;
 /* Obj803DFC78: vtable lbl_803DFC78 (auto/text_80011DF4.c); ctor/dtor fn_80012208, fn_80012554; alloc size 0x7A0; base Obj803DFE00 */
 #define Obj803DFC78_MEMBERS \
     Obj803DFE00_MEMBERS \
@@ -8,7 +19,7 @@
     s32 f38; \
     s32 f3C; \
     s32 f40; \
-    void *f44; \
+    struct T_Obj803DFC78_44 *f44; \
     s32 f48; \
     s32 f4C; \
     s32 f50; \
@@ -18,7 +29,7 @@
     s32 f60; \
     s32 f64; \
     s32 f68; \
-    void *f6C; \
+    struct T_Obj803DFC78_6C *f6C; \
     s32 f70; \
     s32 f74; \
     s32 f78; \

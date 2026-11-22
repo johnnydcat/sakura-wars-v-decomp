@@ -2,6 +2,7 @@
 #include "common.h"
 #include "cls/Obj804013B8.h"
 #include "cls/Obj80406E20.h"
+#include "cls/S801B3040.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_ActorRatio40024_8013FA10: first parameter of ActorRatio40024 */
 #define S_ActorRatio40024_8013FA10_MEMBERS \
@@ -439,7 +440,7 @@ void fn_8013F7CC(void) {
 
     if (GetFF88Field80() != NULL) {
         cur = GetFF88Field80();
-        index = M2C_FIELD(lbl_8056FF68, u32 *, (M2C_FIELD(lbl_8056FF68, s32 *, 8) + 0xB0) * 4) & 0xF;
+        index = M2C_FIELD(lbl_8056FF68, u32 *, (((T_lbl_8056FF68 *)lbl_8056FF68)->f8 + 0xB0) * 4) & 0xF;
         if (index >= (u32) ((T_fn_8013F7CC_cur *)cur)->f80) {
             slot = 0;
         } else {
@@ -558,7 +559,7 @@ else value=((T_fn_8013FA10_entry *)entry)->f4;
 
 p=fn_801B3700(arg0,value,0x186A1,0);
 fn_801B3040(p,arg0->f90,-1);
-M2C_FIELD(p,s32*,0x110)=3000;
+((S801B3040 *)p)->f110=3000;
 return arg0;
 }
 
@@ -593,7 +594,7 @@ void fn_8013FC7C(Obj80400ED8 *arg0, s32 arg1) {
 
     void *table;
     void *entry;
-    void *p;
+    S801B3040 *p;
     u32 index;
     s32 value;
 
@@ -633,7 +634,7 @@ void fn_8013FC7C(Obj80400ED8 *arg0, s32 arg1) {
         }
         p = fn_801B3700(arg0, value, 0x186A1, 0);
         fn_801B3040(p, arg0->f90, -1);
-        M2C_FIELD(p, s32 *, 0x110) = 0xBB8;
+        p->f110 = 0xBB8;
         fn_80140024(arg0, 0x4E3B);
         fn_80140024(arg0, 0x4E3C);
         fn_80140024(arg0, 0x4E3D);

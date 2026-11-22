@@ -2,6 +2,7 @@
 #include "common.h"
 #include "cls/Obj80406E20.h"
 #include "cls/Obj80406F80.h"
+#include "cls/S801B3040.h"
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803FAE50: vtable lbl_803FAE50 (auto/text_80106484.c) */
 #define Obj803FAE50_MEMBERS \
@@ -346,7 +347,7 @@ void fn_8010681C(Obj803FAEB0 *arg0) {
         if (temp_r3 != NULL) {
             fn_8039EBA4(sp8);
             fn_8039E270((char *) temp_r3 + 0x114, sp8);
-            M2C_FIELD(temp_r3, s32 *, 0xE8) = M2C_FIELD(temp_r3, s32 *, 0xE8) | 2;
+            ((S801B3040 *)temp_r3)->fE8 = ((s32)((S801B3040 *)temp_r3)->fE8) | 2;
             fn_801B3040(temp_r3, M2C_FIELD(M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4), s32 *, 0x90), -1);
         }
     }
@@ -368,8 +369,8 @@ void fn_801068F0(void *arg0) {
     M2C_UNK fn_801C19FC(s32);
 
     fn_8018CC3C();
-    if (M2C_FIELD(arg0, s32 *, 0x4C) != 0) {
-        fn_801C19FC(M2C_FIELD(arg0, s32 *, 0x4C));
+    if (((s32)((Obj803FAE50 *)arg0)->f4C) != 0) {
+        fn_801C19FC(((s32)((Obj803FAE50 *)arg0)->f4C));
     }
 }
 

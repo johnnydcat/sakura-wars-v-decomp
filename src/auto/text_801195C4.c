@@ -253,8 +253,8 @@ void fn_80119850(void *arg0) {
     M2C_UNK fn_801C19FC(s32);
 
     fn_8018CC3C();
-    if (M2C_FIELD(arg0, s32 *, 0x4C) != 0) {
-        fn_801C19FC(M2C_FIELD(arg0, s32 *, 0x4C));
+    if (((s32)((Obj803FD120 *)arg0)->f4C) != 0) {
+        fn_801C19FC(((s32)((Obj803FD120 *)arg0)->f4C));
     }
 }
 

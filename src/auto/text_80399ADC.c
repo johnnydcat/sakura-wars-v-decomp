@@ -1,6 +1,7 @@
 /* Functions from 0x80399ADC to 0x80399D0C, a part of text_80395B64.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/S8039828C.h"
+#include "cls/S80398588.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S80399CA8: first parameter of fn_80399CA8 */
 #define S80399CA8_MEMBERS \
@@ -39,7 +40,7 @@ s32 fn_80399ADC(S8039828C *arg0, s32 arg1, T_fn_80399ADC_arg2 *arg2) {
     s32 flags;
     u32 format, type;
     arg0->f1C=0;
-    M2C_FIELD(arg1,u32*,8)=0;
+    ((S80398588 *)arg1)->f8=0;
     x=arg2->f8;
     x=__lwbrx(&x,0);
     y=arg2->fC;

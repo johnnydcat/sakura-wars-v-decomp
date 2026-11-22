@@ -1,6 +1,7 @@
 /* Functions from 0x8008D290 to 0x8008E224, found by decomp-toolkit. */
 #include "common.h"
 #include "cls/Obj803EAB08.h"
+#include "cls/S800A3B68.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S8008D7D4: first parameter of fn_8008D7D4 */
 #define S8008D7D4_MEMBERS \
@@ -523,7 +524,7 @@ void fn_8008DF74(Obj803EA408 *arg0) {
     const char *msg = (const char *) ((M2C_UNK *)lbl_803EA230);
     Wide sp18;
     s32 sp14, sp10, spC, sp8;
-    void *obj;
+    S800A3B68 *obj;
 
     obj = (void *) fn_800A6B60();
     if (obj == NULL) {
@@ -540,7 +541,7 @@ void fn_8008DF74(Obj803EA408 *arg0) {
     }
     switch (arg0->f58) {
     case 0:
-        M2C_FIELD(obj, u32 *, 4) = M2C_FIELD(obj, u32 *, 4) & 0xFFFF7FFF;
+        obj->f4 = obj->f4 & 0xFFFF7FFF;
         if (arg0->f94 == NULL) {
             sp18.v = fn_803ADAB8((Pair *) ((u8 *) arg0 + 0xA4), lbl_8056F360);
             arg0->f94 = fn_800A3B68(obj, arg0->f98, sp18.w[1], 1, 0);

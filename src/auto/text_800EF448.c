@@ -481,7 +481,7 @@ void *fn_800EF800(Obj803F7B0C *arg0, s32 arg1, s32 arg2, s32 arg3) {
 s32 fn_800EF894(Obj803F7B0C *arg0) {
     if (arg0->fAC & 1) {
         arg0->f4CC = 4;
-        M2C_FIELD(arg0, s32 *, 0x4D4) = 0;
+        arg0->f4D4 = 0;
     }
     return 0;
 }
@@ -542,7 +542,7 @@ s32 projection;
         temp_r31 = ((T_lbl_8056FFBC *)lbl_8056FFBC)->f68;
         switch (temp_r0) {                          /* irregular */
         case 0:
-            if ((temp_r31 != NULL) && ((s32) M2C_FIELD(temp_r31,s32*,0x3F8) == 7) && (temp_r3 = fn_800EFDBC(arg0), arg0->f4D4 = temp_r3, ((temp_r3 == NULL) == 0))) {
+            if ((temp_r31 != NULL) && ((s32) temp_r31->f3F8 == 7) && (temp_r3 = fn_800EFDBC(arg0), arg0->f4D4 = temp_r3, ((temp_r3 == NULL) == 0))) {
                 manager = (void *)lbl_8056FFBC;
                 var_r3 = 0;
                 if (((s32) ((T_lbl_8056FFBC *)manager)->f4 != 0) || ((s32) ((T_lbl_8056FFBC *)manager)->f8 != 0)) {
@@ -705,7 +705,7 @@ extern M2C_UNK lbl_8056FFBC;extern M2C_UNK lbl_8056FF88; extern void *lbl_8056FF
     s32 inactive;
     void *var_r6;
     void *var_r6_2;
-    void *temp_r27;
+    S_SelectionIsInactive_800EF448 *temp_r27;
     u32 var_r26;
     u32 temp_r25;
     void *temp_r27_2;
@@ -747,7 +747,7 @@ for (;var_r26<temp_r25;var_r26++) {
         var_r25 = 0;
 for (; var_r25 < temp_r29; var_r30++, var_r25++) {
         temp_r27 = *var_r30;
-        if (((u32) M2C_FIELD(temp_r27, u32 *, 0x454) == (u32) arg0->f454) && ((inactive = SelectionIsInactive(temp_r27)) != 0 || ((s32) M2C_FIELD(temp_r27, s32 *, 0x94) == 0x4E25)) && (((u32) (fn_801CC084(M2C_FIELD(temp_r27, s32 *, 0x94)) == 0) != 1) || (temp_r27 == temp_r31) || (arg0 == temp_r31)) && (((s32) ((Obj80406808 *)temp_r31)->f94 != 0x75) || (arg0 == temp_r31)) && (M2C_FIELD(temp_r27, u32 *, 0x54) & 0x10000)) {
+        if (((u32) M2C_FIELD(temp_r27, u32 *, 0x454) == (u32) arg0->f454) && ((inactive = SelectionIsInactive(temp_r27)) != 0 || ((s32) temp_r27->f94 == 0x4E25)) && (((u32) (fn_801CC084(temp_r27->f94) == 0) != 1) || (temp_r27 == temp_r31) || (arg0 == temp_r31)) && (((s32) ((Obj80406808 *)temp_r31)->f94 != 0x75) || (arg0 == temp_r31)) && (M2C_FIELD(temp_r27, u32 *, 0x54) & 0x10000)) {
             fn_801C8D28(temp_r27);
             fn_801C8D28(arg0);
             temp_f1 = arg0->f264;
@@ -768,7 +768,7 @@ void *fn_800EFFD0(Obj803F7AB8 *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     arg0->f10 = ((u8 *)lbl_803F7AB8);
     arg0->f34 = ((u8 *)lbl_803F7AB8) + 0x38;
     if (((Obj803F7AB8_f4C *)arg0->f4C)->fAC & 0x40) {
-        M2C_FIELD(arg0, s32 *, 0x48) |= 0x18;
+        arg0->f48 |= 0x18;
     }
     return arg0;
 }

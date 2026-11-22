@@ -165,17 +165,17 @@ extern "C" void fn_801D1CF8(VOwner *arg0) {
     Obj *child;
     DelObj *owned;
 
-    child = M2C_FIELD(arg0, Obj **, 0x94);
+    child = ((Obj *)arg0->child);
     if (child != NULL) {
         child->destroy();
         M2C_FIELD(arg0, void **, 0x94) = NULL;
     }
-    owned = M2C_FIELD(arg0, DelObj **, 0x98);
+    owned = ((DelObj *)arg0->child2);
     if (owned != NULL) {
         delete owned;
         M2C_FIELD(arg0, void **, 0x98) = NULL;
     }
-    child = M2C_FIELD(arg0, Obj **, 0x9C);
+    child = ((Obj *)arg0->child3);
     if (child != NULL) {
         child->destroy();
         M2C_FIELD(arg0, void **, 0x9C) = NULL;

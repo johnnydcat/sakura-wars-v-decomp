@@ -341,7 +341,7 @@ void fn_80098F10(Obj803EB2E0 *arg0, s32 arg1, s32 arg2) {
 
     arg0->f0 = 0;
     temp_r3 = fn_800A5A90(arg1, arg2);
-    M2C_FIELD(arg0, void **, 4) = (u8 *) temp_r3 + temp_r3->fC;
+    arg0->f4 = (u32)((u8 *) temp_r3 + temp_r3->fC);
 }
 
 u32 fn_80098F58(Obj803EB2E0 *arg0) {
@@ -895,7 +895,7 @@ void *fn_8009A154(Obj803EB2A8 *arg0) {
 
     fn_800177E8(arg0);
     arg0->f10 = lbl_803EB2A8;
-    M2C_FIELD(arg0, s32 *, 0x34) = 0;
+    arg0->f34 = 0;
     arg0->f38 = 0x80000000;
     return arg0;
 }
@@ -991,7 +991,7 @@ M2C_UNK fn_8009A2A0(S8009A2A0 *arg0, s32 arg1, s32 arg2, u8 *arg3) {
     }
     fn_803ACC50((u8 *) &temp->unk8);
     temp->unkC = arg0->f34;
-    M2C_FIELD(arg0, void **, 0x34) = temp;
+    arg0->f34 = (s32)(temp);
     return arg2;
 }
 
@@ -1155,7 +1155,7 @@ M2C_UNK fn_8009A680(Obj803EB2E0 *arg0, s32 arg1) {
     arg0->f1E4 = 0;
     arg0->f1E8 = 0;
     fn_8009ABC4(arg0);
-    M2C_FIELD(arg0, s32 *, 4) |= 0x20000000;
+    arg0->f4 |= 0x20000000;
     return (M2C_UNK) arg0;
 }
 

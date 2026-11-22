@@ -1,6 +1,7 @@
 /* Functions from 0x8035CBC0 to 0x8035DB38, the SDK's AXVPB.c (voice parameter blocks; its .bss/.sbss start on 8-byte boundaries after AXSPB's) */
 #include "common.h"
 #include "cls/S8035D440.h"
+#include "cls/S8035CA60.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S8035CBD0: first parameter of fn_8035CBD0 */
 #define S8035CBD0_MEMBERS \
@@ -550,8 +551,8 @@ cycles=((costA+costB)+(cycles+costC))+(lbl_804359A8[(flags2>>8)&3]+lbl_804359A8[
 if((u32)lbl_80570960>cycles)fn_8035CBD0(voice);
 else{
 other=(void*)(lbl_80570948+((S8035CBD0 *)voice)->f18*0x140);
-if(M2C_FIELD(other,u16*,0x10)==1)fn_8035CA60(other);
-((S8035CBD0 *)voice)->f38=0;M2C_FIELD(other,u16*,0x10)=0;fn_8035A7D0((AxVoice*)voice);
+if(((S8035CA60 *)other)->f10==1)fn_8035CA60(other);
+((S8035CBD0 *)voice)->f38=0;((S8035CA60 *)other)->f10=0;fn_8035A7D0((AxVoice*)voice);
 }
 }else fn_8035CBD0(voice);
 ((S8035CBD0 *)voice)->f1C=0;((S8035CBD0 *)voice)->f20=0;

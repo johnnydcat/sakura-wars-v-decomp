@@ -62,7 +62,7 @@ M2C_UNK fn_8021213C(Obj8040B2D0 *arg0, s32 arg1) {
     fn_800177E8(arg0, arg1);
     arg0->f10 = (u8 *)lbl_8040B2D0;
     arg0->f34 = 0;
-    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    arg0->f38 = 0;
     M2C_FIELD(lbl_8044AE00, s32 *, 0xC) = 0;
     fn_800160A8(1, lbl_8044AE00);
     return (s32) arg0;
@@ -82,7 +82,7 @@ extern "C" void *fn_80212198(Obj8040B2D0 *arg0, s32 arg1) {
     DelObj *child;
 
     if (arg0 != NULL) {
-        child = M2C_FIELD(arg0, DelObj **, 0x38);
+        child = ((DelObj *)arg0->f38);
         arg0->f10 = (u8 *)lbl_8040B2D0;
         if (child != NULL) {
             delete child;

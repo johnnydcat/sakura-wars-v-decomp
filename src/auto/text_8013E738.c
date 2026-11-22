@@ -374,7 +374,7 @@ extern "C" M2C_UNK fn_8013E878(Obj80400D3C *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->f10 = ((u8 *)lbl_80400D3C);
         arg0->f14 = ((u8 *)lbl_80400D3C) + 0xC;
-        M2C_FIELD(arg0, ActorVt **, 0x2C)->v45(0x19);
+        ((ActorVt *)arg0->f2C)->v45(0x19);
         fn_8000ECA8("[SLG][Think] End QuickSand.");
         fn_80147574(arg0, 0);
         if (arg1 > 0) {
@@ -668,15 +668,15 @@ s32 fn_8013F3E0(void *arg0, void *arg1) {
     fn_80175364(sp8, 6);
     fn_801C8D28(arg1);
     fn_8037EDD0(&tmp, (u8 *) arg1 + 0x244, 0x24);
-    M2C_FIELD(&info, s32 *, 0x00) = M2C_FIELD(&tmp, s32 *, 0x00);
-    M2C_FIELD(&info, s32 *, 0x04) = M2C_FIELD(&tmp, s32 *, 0x04);
-    M2C_FIELD(&info, s32 *, 0x08) = M2C_FIELD(&tmp, s32 *, 0x08);
-    M2C_FIELD(&info, s32 *, 0x0C) = M2C_FIELD(&tmp, s32 *, 0x0C);
-    M2C_FIELD(&info, s32 *, 0x10) = M2C_FIELD(&tmp, s32 *, 0x10);
-    M2C_FIELD(&info, s32 *, 0x14) = M2C_FIELD(&tmp, s32 *, 0x14);
-    M2C_FIELD(&info, s32 *, 0x18) = M2C_FIELD(&tmp, s32 *, 0x18);
-    M2C_FIELD(&info, s32 *, 0x1C) = M2C_FIELD(&tmp, s32 *, 0x1C);
-    M2C_FIELD(&info, f32 *, 0x20) = M2C_FIELD(&tmp, f32 *, 0x20);
+    info.f00 = tmp.f00;
+    info.f04 = tmp.f04;
+    info.f08 = tmp.f08;
+    info.f0C = tmp.f0C;
+    info.f10 = tmp.f10;
+    info.f14 = tmp.f14;
+    info.f18 = tmp.f18;
+    info.f1C = tmp.f1C;
+    info.f20 = tmp.f20;
     ((T_fn_8013F3E0_work *)work)->f1C = 1;
     fn_8006063C((u8 *) work + 0x28, &info);
     { s32 limit = ((T_fn_8013F3E0_work *)work)->f5E; s32 value = ((Obj80406808 *)arg1)->f90; ((T_fn_8013F3E0_work *)work)->f5C = value; value = (s16)value; if (limit < 0) ((T_fn_8013F3E0_work *)work)->f5E = value; }

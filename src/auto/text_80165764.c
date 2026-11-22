@@ -188,7 +188,7 @@ void fn_801658C8(void *arg0) {
 
     fn_80165FF8(arg0);
     fn_8000ECA8(lbl_803C0978 + 0x22);
-    M2C_FIELD(arg0, s32 *, 0x18) |= 0x80000000;
+    ((Obj80403440 *)arg0)->f18 |= 0x80000000;
 }
 
 void fn_80165914(Obj80403440 *arg0){

@@ -639,7 +639,7 @@ void *fn_8012CF70(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     src = ((Obj803FE9E4 *)arg0)->f4C;
     lo = src->f264;
     ((Obj803FE9E4 *)arg0)->f88 =
-        lbl_80572BB4 * (ang / (M2C_FIELD(src, f32 *, 0x3A4) - lo)) + lbl_80572BB0;
+        lbl_80572BB4 * (ang / (src->f3A4 - lo)) + lbl_80572BB0;
     return arg0;
 }
 

@@ -168,7 +168,7 @@ extern "C" void *fn_800175B8(Obj803DFDC8 *arg0, s32 arg1) {
     DelObj10 *child;
 
     if (arg0 != NULL) {
-        child = M2C_FIELD(arg0, DelObj10 **, 0x48);
+        child = ((DelObj10 *)arg0->f48);
         arg0->f10 = lbl_803DFDC8;
         delete child;
         arg0->f48 = NULL;

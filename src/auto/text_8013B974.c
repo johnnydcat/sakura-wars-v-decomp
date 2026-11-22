@@ -667,7 +667,7 @@ if(*(s32*)&lbl_8056FF88!=0)val=M2C_FIELD(lbl_8056FF88,s32*,0x88); else val=0;
 owner=arg0->f2C;
 effect=fn_801C39F0(val,M2C_FIELD(owner,s32*,0x90),0,M2C_FIELD(owner,s32*,0x454),sp48,sp38,-1);
 M2C_FIELD(arg0,void*volatile*,0x3C)=effect;
-M2C_FIELD(arg0,volatile s32*,0x34)=2;
+((volatile Obj8040071C *)arg0)->f34=2;
 }
 case 2:
 owner=arg0->f2C;

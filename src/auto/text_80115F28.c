@@ -2,6 +2,7 @@
 #include "common.h"
 #include "cls/Obj80406E20.h"
 #include "cls/Obj80406F80.h"
+#include "cls/S801B3040.h"
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803FCA08: vtable lbl_803FCA08 (auto/text_80115F28.c); ctor/dtor fn_80116658; alloc size 0xB8 */
 #define Obj803FCA08_MEMBERS \
@@ -398,7 +399,7 @@ void fn_8011670C(Obj803FCA08 *arg0, s32 arg1) {
     void *table;
     void *entry;
     void *obj;
-    void *p;
+    S801B3040 *p;
     void **list;
     u32 index;
     s32 value;
@@ -443,7 +444,7 @@ void fn_8011670C(Obj803FCA08 *arg0, s32 arg1) {
         if (p != NULL) {
             fn_801B3040(p, M2C_FIELD(M2C_FIELD(arg0->f4C, void **, 0x46C), s32 *, 0x90), -1);
             fn_8039E270((u8 *) p + 0x114, (u8 *) arg0 + 0x88);
-            M2C_FIELD(p, u32 *, 0xE8) |= 2;
+            p->fE8 |= 2;
         }
     }
     obj = arg0->f4C;
@@ -477,7 +478,7 @@ void fn_8011670C(Obj803FCA08 *arg0, s32 arg1) {
     p = M2C_FIELD(g, void **, 0xBB4);
     list = (void **) (g + 0xBB4);
     count = M2C_FIELD(g, s32 *, 0xBB0);
-    f30 = lbl_8057286C - M2C_FIELD(p, f32 *, 0xC0);
+    f30 = lbl_8057286C - p->fC0;
     f31 = lbl_80572854;
     i = 0;
     while (i < count) {

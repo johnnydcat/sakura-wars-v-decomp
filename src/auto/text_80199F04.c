@@ -319,7 +319,7 @@ extern "C" void *fn_80199F04(Obj80405D80 *arg0, s32 arg1, s32 arg2, s32 arg3, s3
     if (p == NULL) {
         value = 0;
     } else {
-        value = M2C_FIELD(p, s32 *, 0x1FC);
+        value = ((Obj80406E20 *)p)->f1FC;
     }
     p = arg0->f4C;
     ((Obj80406808 *)p)->fA0 += value;

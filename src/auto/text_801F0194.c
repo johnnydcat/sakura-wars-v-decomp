@@ -143,16 +143,16 @@ extern "C" void *fn_801F0210(Obj80408AB8 *arg0, s32 arg1) {
     s32 offset;
     s32 i;
     if (arg0 != NULL) {
-        obj = M2C_FIELD(arg0, VChild **, 0x38);
+        obj = ((VChild *)arg0->f38);
         arg0->f10 = lbl_80408AB8;
         if (obj != NULL) {
             obj->destroy();
-            M2C_FIELD(arg0, void **, 0x38) = NULL;
+            arg0->f38 = 0;
         }
-        obj = M2C_FIELD(arg0, VChild **, 0x3C);
+        obj = ((VChild *)arg0->f3C);
         if (obj != NULL) {
             obj->destroy();
-            M2C_FIELD(arg0, void **, 0x3C) = NULL;
+            arg0->f3C = 0;
         }
         for (i = 0, offset = 0; i < 3; i++, offset += 4) {
             obj = M2C_FIELD((u8 *)arg0 + offset, VChild **, 0x40);
@@ -306,7 +306,7 @@ void *fn_801F06B8(S801F06B8 *arg0, s32 arg1) {
 extern "C" void fn_801F072C(S801F0300 *arg0) {
     VChild *child;
 
-    child = M2C_FIELD(arg0, VChild **, 0x38);
+    child = ((VChild *)arg0->f38);
     if (child != NULL) {
         child->destroy();
         arg0->f38 = NULL;
@@ -316,7 +316,7 @@ extern "C" void fn_801F072C(S801F0300 *arg0) {
 extern "C" void fn_801F077C(S801F0328 *arg0) {
     VChild *child;
 
-    child = M2C_FIELD(arg0, VChild **, 0x3C);
+    child = ((VChild *)arg0->f3C);
     if (child != NULL) {
         child->destroy();
         arg0->f3C = NULL;

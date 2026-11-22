@@ -131,7 +131,7 @@ void fn_8001DD18(S8001DD18 *arg0, u32 arg1, s8 arg2) {
 
     if (!(arg0->f0 & 0x40000000) && arg1 < arg0->fAC && arg0->fB0) {
         offset = arg1 * 12;
-        M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xB0) + offset, s8 *, 8) = arg2;
+        M2C_FIELD(((u8 *)arg0->fB0) + offset, s8 *, 8) = arg2;
         if (arg0->f98) {
             fn_8001F110(arg0->f8C, arg1);
             if (arg0->fB0) {
@@ -158,7 +158,7 @@ void fn_8001DE18(S8001DD18 *arg0, u32 arg1, s8 arg2) {
     u32 offset;
     if (!(arg0->f0 & 0x40000000) && arg1 < arg0->fAC && arg0->fB0) {
         offset = arg1 * 12;
-        M2C_FIELD(M2C_FIELD(arg0,u8 **,0xB0)+offset,s8 *,9) = arg2;
+        M2C_FIELD(((u8 *)arg0->fB0)+offset,s8 *,9) = arg2;
         if (arg0->f98) {
             fn_8001F110(arg0->f8C,arg1);
             if (arg0->fB0) {

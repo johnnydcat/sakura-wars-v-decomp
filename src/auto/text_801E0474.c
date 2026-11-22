@@ -1,6 +1,8 @@
 /* Functions from 0x801E0474 to 0x801E234C, a part of text_801E0474.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803EAB08.h"
+#include "cls/Obj803EC450.h"
+#include "cls/S80362BB0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* T801E05BC_flags: object behind fn_801E05BC:data, fn_801E05BC:flags, fn_801E0874:flags, fn_801E0874:kind (+6 more) (inferred from its accesses, s51) */
 #define T801E05BC_flags_MEMBERS \
@@ -242,7 +244,7 @@ for(i=0;i<6;i++,slot+=4) {
 p=fn_8000D760(0x134);
 if(p)p=fn_800B8988(p,arg0->f94);
 M2C_FIELD(slot,void**,0x98)=p;
-M2C_FIELD(p,u32*,0xF0)|=0x1000;
+((Obj803EC4D8 *)p)->fF0|=0x1000;
 }
 p=arg0->fB0;
 if(p) {
@@ -292,7 +294,7 @@ fn_8000FC28(); fn_8000FB90(2);
 flags=self->fD4;
 fn_80362BB0(a);
 mask=0x10000;
-M2C_FIELD(M2C_FIELD(a,void**,0x120),u16*,0x42)=flags&(mask-1);
+M2C_FIELD(((S80362BB0 *)a)->f120,u16*,0x42)=flags&(mask-1);
 p=self->f9C;
 kind=((T801E05BC_flags *)p)->f114;
 equal=((T801E05BC_flags *)p)->f118==((T801E05BC_flags *)p)->f124;

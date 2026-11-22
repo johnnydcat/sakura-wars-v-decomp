@@ -77,7 +77,9 @@
     f32 f144; \
     f32 f148; \
     s32 f14C; \
-    u8 p150[0x78]; \
+    u8 p150[0x58]; \
+    void *f1A8; \
+    u8 p1AC[0x1C]; \
     f32 f1C8; \
     u8 p1CC[0x18]; \
     f32 f1E4; \
@@ -126,7 +128,7 @@
     s32 f454; \
     u8 p458[0x4]; \
     s32 f45C; \
-    void *f460; \
+    struct Obj80406BD0 *f460; \
     void *f464; \
     void *f468; \
     void *f46C; \

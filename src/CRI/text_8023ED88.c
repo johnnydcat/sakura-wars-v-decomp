@@ -1,5 +1,6 @@
 /* Functions from 0x8023ED88 to 0x8023FBA8, a part of text_8023ED88.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/S8026EC24.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_criProcess8026E334_8023ED88: first parameter of criProcess8026E334 */
 #define S_criProcess8026E334_8023ED88_MEMBERS \
@@ -367,7 +368,7 @@ s32 fn_8023F4B4(void *object, s32 arg1, s32 arg2)
   s32 DVDReadPrio(void *, s32, s32, s32, s32);
   void fn_8023FBA4(void);
   u8 *base = (u8 *) lbl_804552B8;
-  void *arg0 = object;
+  Obj80411EE8 *arg0 = object;
   s32 i;
   s32 offset;
   u8 *slot;
@@ -413,7 +414,7 @@ s32 fn_8023F4B4(void *object, s32 arg1, s32 arg2)
     return 0;
   }
   valid = 1;
-  if (((M2C_FIELD(arg0, s8 *, 2)) != 1) && ((M2C_FIELD(arg0, s8 *, 2)) != 0))
+  if (((((s8)((Obj80411EE8 *)arg0)->f2)) != 1) && ((((s8)((Obj80411EE8 *)arg0)->f2)) != 0))
   {
     valid = 0;
   }
@@ -421,7 +422,7 @@ s32 fn_8023F4B4(void *object, s32 arg1, s32 arg2)
   {
     return 0;
   }
-  length = M2C_FIELD(arg0, s32 *, 12);
+  length = arg0->fC;
   valid2 = 1;
   if ((length != 0) && (length != 10))
   {
@@ -437,14 +438,14 @@ s32 fn_8023F4B4(void *object, s32 arg1, s32 arg2)
   }
   if (!arg1)
   {
-    M2C_FIELD(arg0, u8 *, 2) = 1;
+    arg0->f2 = 1;
     sub = lbl_804552C4;
     sub[4] = 1;
     return 0;
   }
-  M2C_FIELD(arg0, s32 *, 0x20) = 0;
-  M2C_FIELD(arg0, s32 *, 8) = arg2;
-  M2C_FIELD(arg0, s32 *, 0x24) = arg1;
+  arg0->f20 = 0;
+  ((Obj80411EE8 *)arg0)->f8 = (void *)(arg2);
+  arg0->f24 = arg1;
   slot = lbl_804552D0;
   for (i = 0; i < 40; i++, slot += 0x64)
   {
@@ -454,16 +455,16 @@ s32 fn_8023F4B4(void *object, s32 arg1, s32 arg2)
     }
   }
 
-  block = M2C_FIELD(arg0, s32 *, 0x10);
-  offset = (M2C_FIELD(arg0, s32 *, 0x1C)) * block;
-  block = (M2C_FIELD(arg0, s32 *, 0x24)) * block;
-  len = M2C_FIELD(arg0, s32 *, 0x14);
+  block = arg0->f10;
+  offset = (arg0->f1C) * block;
+  block = (arg0->f24) * block;
+  len = arg0->f14;
   if ((offset + block) > len)
   {
     block = len - offset;
     if (block < 0)
     {
-      M2C_FIELD(arg0, u8 *, 2) = 1;
+      arg0->f2 = 1;
       sub = lbl_804552C4;
       sub[4] = 1;
       return arg1;
@@ -483,9 +484,9 @@ s32 fn_8023F4B4(void *object, s32 arg1, s32 arg2)
   {
     return 0;
   }
-  M2C_FIELD(arg0, u8 *, 2) = 2;
+  arg0->f2 = 2;
   lbl_804552C4[4] = 2;
-  return M2C_FIELD(arg0, s32 *, 0x24);
+  return arg0->f24;
 }
 #pragma global_optimizer reset
 
@@ -505,13 +506,13 @@ u8 *sub;
 u8 *msg;
 u32 wrap, elapsed, now;
 u32 start;
-void *arg0=object;
+Obj80411EE8 *arg0=object;
 s32 result;
 if (!arg0) {
 msg=lbl_803CD380+0x118;
 cb=(*(void (**)(s32,u8*,void*))lbl_804552BC);
 if(cb) cb(lbl_804552C0[0],msg,0);
-} else if(M2C_FIELD(arg0,u8*,2)>1) {
+} else if(arg0->f2>1) {
 fn_803086D0((u8*)arg0+0x28); fn_803087A0();
 sub=lbl_804552C4; M2C_FIELD(sub,s32*,8)=1;
 result=fn_80308C10((u8*)arg0+0x28);
@@ -523,9 +524,9 @@ if(cb) cb(lbl_804552C0[0],msg,arg0);
 } else {
 start=OSGetTick()/(*(u32*)0x800000F8/4/1000);
 wrap=-1-start;
-while(!CriIdle8023F7E4(state=M2C_FIELD(arg0,s32*,12))) {
+while(!CriIdle8023F7E4(state=arg0->fC)) {
 result=fn_803086D0((u8*)arg0+0x28);
-M2C_FIELD(arg0,s32*,12)=result; M2C_FIELD(lbl_804552C4,s32*,0)=result;
+arg0->fC=result; M2C_FIELD(lbl_804552C4,s32*,0)=result;
 now=OSGetTick()/(*(u32*)0x800000F8/4/1000);
 elapsed=now>=start ? now-start : wrap+now;
 if((elapsed << __cntlzw(elapsed ^ 2000)) >> 31) {
@@ -535,7 +536,7 @@ if(cb) cb(lbl_804552C0[0],msg,arg0);
 break;
 }
 }
-M2C_FIELD(arg0,u8*,2)=0; M2C_FIELD(lbl_804552C4,u8*,4)=0;
+arg0->f2=0; M2C_FIELD(lbl_804552C4,u8*,4)=0;
 fn_803086D0((u8*)arg0+0x28); fn_803087A0();
 }
 }
@@ -751,23 +752,23 @@ static inline s32 criUpdate8026E334(const void *input) {
         result.value = 0;
         return result.value;
     }
-    if (fn_802709D8((s32)arg0, M2C_FIELD(arg0, s32 *, 0x20B8)) == 1) {
+    if (fn_802709D8((s32)arg0, ((S8026EC24 *)arg0)->f20B8) == 1) {
         result.value = 0;
         return result.value;
     }
     result.value = criProcess8026E334(arg0, ofs);
 mid:
-    next = M2C_FIELD(arg0, s32 *, 0x20B8);
-    cur = M2C_FIELD(arg0, s32 *, 0x20B4);
+    next = ((S8026EC24 *)arg0)->f20B8;
+    cur = ((S8026EC24 *)arg0)->f20B4;
     if (fn_802709A0((s32)arg0, next) != 1 && fn_802709A0((s32)arg0, cur) == 1) {
-        diff = criIsReady8026E334(*M2C_FIELD(arg0, void ***, 0x20AC));
+        diff = criIsReady8026E334(*((S8026EC24 *)arg0)->f20AC);
         if (diff) {
             fn_80270988((s32)arg0, next, 1);
         }
     }
     fn_8026EC24((s32)arg0, ofs);
     fn_8026ED68((void *)arg0);
-    vt = M2C_FIELD(arg0, void **, 0x20AC);
+    vt = ((S8026EC24 *)arg0)->f20AC;
     h = M2C_FIELD(vt, void **, 0);
     r = fn_8027E748((s32)arg0, 0x1B);
     if (M2C_FIELD(vt, s32 *, 0x44) != r) {

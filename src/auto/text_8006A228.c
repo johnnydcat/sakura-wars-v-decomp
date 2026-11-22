@@ -490,7 +490,7 @@ void fn_8006A878(S8006A878 *arg0) {
     s32 fn_80095D08();
 
     if (!(arg0->f4 & 0x8000)) {
-        M2C_FIELD(arg0, volatile u32 *, 4) |= 0x8000;
+        ((volatile S8006A878 *)arg0)->f4 |= 0x8000;
         if (fn_80095D08() != 0) {
             fn_80095BD4(fn_80095D08(), lbl_803B83F4, 0x13);
         }
@@ -500,7 +500,7 @@ void fn_8006A878(S8006A878 *arg0) {
 void fn_8006A8CC(S8006A8CC *arg0) {
 M2C_UNK fn_80095C58(s32,const void*,s32);
 s32 fn_80095D08();
-if (M2C_FIELD(arg0,volatile u32*,4)&0x8000) {
+if (((volatile S8006A8CC *)arg0)->f4&0x8000) {
 arg0->f4&=~0x8000;
 if(fn_80095D08()!=0) fn_80095C58(fn_80095D08(),lbl_803B83F4,0x13);
 }

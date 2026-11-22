@@ -3,6 +3,7 @@
 #include "cls/Obj803ED438.h"
 #include "cls/Obj803ECDB8.h"
 #include "cls/Obj80439668.h"
+#include "cls/S80362BB0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S800DA68C: first parameter of fn_800DA68C, fn_800DB120 */
 #define S800DA68C_MEMBERS \
@@ -782,10 +783,10 @@ void fn_800DB058(void *arg0) {
     fn_80362950(mgr);
     fn_80363004(mgr);
     fn_80362BB0(mgr);
-    obj = M2C_FIELD(mgr, void **, 0x120);
+    obj = ((S80362BB0 *)mgr)->f120;
     M2C_FIELD(obj, u32 *, 0x10) &= ~0x40;
     fn_80362BB0(mgr);
-    obj = M2C_FIELD(mgr, void **, 0x120);
+    obj = ((S80362BB0 *)mgr)->f120;
     M2C_FIELD(obj, u16 *, 0x42) = 0xFFFF;
     fn_80362980(mgr);
     fn_8039E28C();

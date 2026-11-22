@@ -160,11 +160,11 @@ void *fn_8009807C(Obj803EB0B0 *arg0, s32 arg1) {
     DelObj *child;
 
     if (arg0 != NULL) {
-        child = M2C_FIELD(arg0, DelObj **, 0x1C);
+        child = ((DelObj *)arg0->f1C);
         arg0->f10 = lbl_803EB0B0;
         if (child != NULL) {
             delete child;
-            M2C_FIELD(arg0, void **, 0x1C) = NULL;
+            arg0->f1C = 0;
         }
         fn_8009695C(arg0, 0);
         if (arg1 > 0) {
@@ -180,7 +180,7 @@ extern "C" s32 fn_800B8A9C(void *, s32);
 extern "C" void fn_8000ED4C(const char *, ...);
 extern "C" s32 fn_80098114(S80098114 *arg0, void *arg1) {
     extern const char lbl_803B88D8[];
-    DelObj *child = M2C_FIELD(arg0, DelObj **, 0x1C);
+    DelObj *child = ((DelObj *)arg0->f1C);
     s32 res;
     void *obj;
     if (child != NULL) {
@@ -265,7 +265,7 @@ s32 fn_80098384(S80098334 *arg0, T_fn_80098384_arg1 *arg1) {
         fn_8000ED4C(lbl_803B88D8 + 0x2A);
         return 0;
     }
-    M2C_FIELD(p, f32 *, 0x11C) = arg1->f8;
+    p->f11C = arg1->f8;
     return 1;
 }
 
@@ -294,12 +294,12 @@ s32 fn_800983D4(S80098334 *arg0, T_fn_800983D4_arg1 *arg1) {
         fn_800B8B6C(arg0->f1C, 0.0f);
         break;
     case 2:
-        M2C_FIELD(obj, s32 *, 0xF0) |= 0x8000;
+        obj->fF0 |= 0x8000;
         ((Obj80409D10 *)arg0->f1C)->f128 &= ~0x8000;
         break;
     case 3:
     case 4:
-        M2C_FIELD(obj, s32 *, 0xF0) &= ~0x8000;
+        obj->fF0 &= ~0x8000;
         break;
     case 5:
         obj->f128 &= 0xBFFF;
@@ -362,7 +362,7 @@ void *fn_80098654(Obj803EB074 *arg0, s32 arg1) {
     Obj *child;
 
     if (arg0 != NULL) {
-        child = M2C_FIELD(arg0, Obj **, 0x38);
+        child = ((Obj *)arg0->f38);
         arg0->f10 = lbl_803EB074;
         if (child != NULL) {
             child->destroy();

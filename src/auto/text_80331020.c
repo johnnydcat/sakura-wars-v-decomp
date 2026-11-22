@@ -536,9 +536,9 @@ u8 *info = 0;
 u8 *block;
 s32 i, count;
 if(arg0->f10) return 0;
-if(M2C_FIELD(arg1,u32*,0)==0x52464E55) {
-block=(u8*)arg1+M2C_FIELD(arg1,u16*,0xC);
-count=M2C_FIELD(arg1,u16*,0xE);
+if(((S80331540 *)arg1)->f0==0x52464E55) {
+block=(u8*)arg1+((S80331540 *)arg1)->fC;
+count=((S80331540 *)arg1)->fE;
 for(i=0;i<count;i++){
 if(M2C_FIELD(block,u32*,0)==0x46494E46) {info=block+8;break;}
 block+=M2C_FIELD(block,u32*,4);

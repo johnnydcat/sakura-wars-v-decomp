@@ -496,7 +496,7 @@ void *fn_80392BF8(s32 arg0) {
     S80392C3C_f4 *p;
 
     p = ((void *(*)(s32))fn_80392BF0)(0x10);
-    M2C_FIELD(p, s32 *, 4) = 0;
+    p->f4 = 0;
     p->f0 = arg0;
     p->f8 = 0;
     p->fC = 0;
@@ -616,9 +616,9 @@ s32 fn_803930D4(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
 
     size = arg3 * arg2;
     p = fn_80392BF8(arg4);
-    M2C_FIELD(p, s32 *, 4) = 0;
+    p->f4 = 0;
     p->f8 = arg2;
-    M2C_FIELD(p, void **, 0xC) = ((void *(*)(s32))fn_80392BF0)(size);
+    p->fC = (s32)(((void *(*)(s32))fn_80392BF0)(size));
     if (p == NULL || ((void *)p->fC) == NULL) {
         return 0;
     }

@@ -495,7 +495,7 @@ retry:
     arg0->f58 = 10;
     mode = -1;
     if ((arg0->f4 & 0x8000) && (arg0->f4 & 0x4000)) {
-        M2C_FIELD(arg0, volatile u32 *, 4) &= ~0x4000;
+        ((volatile Obj803F7040 *)arg0)->f4 &= ~0x4000;
         mode = 2;
         v.obj = NULL;
         v.value.i = 1;

@@ -2,6 +2,8 @@
 #include "common.h"
 #include "cls/Obj80409F88.h"
 #include "cls/Obj803EAB08.h"
+#include "cls/Obj803EC888.h"
+#include "cls/Obj8040A4D0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* Obj80409F70: vtable lbl_80409F70 (auto/text_801FF218.c) */
 #define Obj80409F70_MEMBERS
@@ -108,10 +110,10 @@ void fn_801FF2DC(void *arg0) {
 extern "C" void fn_801FF2E8(void *arg0) {
     VChild *child;
 
-    child = M2C_FIELD(arg0, VChild **, 0x94);
+    child = ((VChild *)((Obj80409F7C *)arg0)->f94);
     if (child != NULL) {
         child->destroy();
-        M2C_FIELD(arg0, void **, 0x94) = NULL;
+        ((Obj80409F7C *)arg0)->f94 = NULL;
     }
 }
 #pragma cplusplus off
@@ -233,13 +235,13 @@ sp1C=-1; fn_8009429C(arg0,&sp1C); break;
 sp18=0; fn_800943B0(b,0x10001001,&sp18);
 arg0->f58++;
 case 1:
-if(!(M2C_FIELD(b,u32*,4)&0x80000000)) {
+if(!(((Obj803EC918 *)b)->f4&0x80000000)) {
 sp14=1; fn_800943B0(a,0x01051006,&sp14);
 arg0->f58++;
 }
 break;
 case 2:
-if(!(M2C_FIELD(a,u32*,4)&0x80000000)) {
+if(!(((Obj8040A4D0 *)a)->f4&0x80000000)) {
 b=fn_8001787C(0x84);
 if(b) b=fn_800BFEDC(b,arg0,fn_8000FD20(),0xFFFF);
 fn_800BFF78(b,20.0f);
@@ -257,7 +259,7 @@ fn_80094348(a,0x01051005);
 fn_80094348(arg0->f94,0x20001001);
 arg0->f58++;
 case 4:
-if(!(M2C_FIELD(arg0->f94,u32*,4)&0x80000000)) { sp8=0; fn_8009429C(arg0,&sp8); }
+if(!(arg0->f94->f4&0x80000000)) { sp8=0; fn_8009429C(arg0,&sp8); }
 break;
 }
 }

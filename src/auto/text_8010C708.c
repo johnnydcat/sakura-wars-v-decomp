@@ -4,6 +4,9 @@
 #include "cls/Obj804013B8.h"
 #include "cls/Obj80406E20.h"
 #include "cls/Obj80406F80.h"
+#include "cls/Obj80406808.h"
+#include "cls/S801B3040.h"
+#include "cls/S801C1BB8.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_GetActorResourceA9B8_8010C708: first parameter of GetActorResourceA9B8 */
 #define S_GetActorResourceA9B8_8010C708_MEMBERS \
@@ -322,7 +325,7 @@ void fn_8010C708(void *arg0) {
     f31 = lbl_80572784;
     for (i = 0; i < count; i++) {
         p = buf.items[i];
-        state = M2C_FIELD(p, s32 *, 0x454);
+        state = ((s32)((Obj80406808 *)p)->f454);
         switch (state) { case 0: t=1; break; case 1: t=2; break; default: continue; }
         obj1 = GetSlot_8010C708(state);
         obj2 = GetSlot_8010C708(t);
@@ -330,21 +333,21 @@ void fn_8010C708(void *arg0) {
         f3 = M2C_FIELD(obj2, f32 *, 0x94);
         y = M2C_FIELD(obj1, f32 *, 0x94);
         f3 -= y;
-        x = M2C_FIELD(p, f32 *, 0xBC);
-        y = M2C_FIELD(p, f32 *, 0xC0);
-        z = M2C_FIELD(p, f32 *, 0xC4);
+        x = ((Obj80406808 *)p)->fBC;
+        y = ((Obj80406808 *)p)->fC0;
+        z = ((Obj80406808 *)p)->fC4;
         xs = x + f30;
-        M2C_FIELD(p, f32 *, 0xBC) = xs;
+        ((Obj80406808 *)p)->fBC = xs;
         y += f3;
-        M2C_FIELD(p, f32 *, 0xC0) = y;
-        M2C_FIELD(p, f32 *, 0xC4) = z + f30;
-        M2C_FIELD(p, f32 *, 0xC8) = f31;
-        M2C_FIELD(p, u32 *, 0xA4) |= 0x02000000;
-        M2C_FIELD(p, u32 *, 0xB0) |= 0x40;
+        ((Obj80406808 *)p)->fC0 = y;
+        ((Obj80406808 *)p)->fC4 = z + f30;
+        ((Obj80406808 *)p)->fC8 = f31;
+        ((Obj80406808 *)p)->fA4 |= 0x02000000;
+        ((Obj80406808 *)p)->fB0 |= 0x40;
         fn_801C8D28(p);
         fn_801CAC58(p);
-        M2C_FIELD(p, u32 *, 0xA4) |= 0x02000000;
-        M2C_FIELD(p, u32 *, 0xB0) |= 0x40;
+        ((Obj80406808 *)p)->fA4 |= 0x02000000;
+        ((Obj80406808 *)p)->fB0 |= 0x40;
         fn_8010C890(p);
         fn_801C8D28(p);
         fn_801CBE8C((s32) p);
@@ -749,7 +752,7 @@ else value = 0;
 effect = fn_801B3700(arg0,value,0x186A2,1);
 fn_801C8D28(arg0);
 fn_8039E270((u8*)effect+0x114,(u8*)arg0+0x150);
-M2C_FIELD(effect,u32*,0xe8) |= 2;
+((S801B3040 *)effect)->fE8 |= 2;
 if (!arg0->f21C) value = 0;
 else {
 index = fn_801B2D10(arg0,0x44);
@@ -913,14 +916,14 @@ s32 fn_8010D9A0(s32 arg0, s32 arg1) {
 s32 fn_8010DA0C(void) {
     s32 fn_801C1BB8();
     extern s32 lbl_8056FFBC;
-    void *p;
+    S801C1BB8 *p;
 
     if (M2C_FIELD((void *) lbl_8056FFBC, s32 *, 0x44) != 0) {
         return 0;
     }
     p = M2C_FIELD((void *) lbl_8056FFBC, void **, 0x68);
-    if (p != NULL && M2C_FIELD(p, s32 *, 0x94) == 0x1B66) {
-        if (M2C_FIELD(p, s32 *, 0x3F8) == 0x1A) {
+    if (p != NULL && p->f94 == 0x1B66) {
+        if (p->f3F8 == 0x1A) {
             return 0;
         }
         if (fn_801C1BB8(p) == 0xA) {
@@ -1175,7 +1178,7 @@ void fn_8010DFFC(Obj803FBB1C *arg0) {
 
     if (!(arg0->f4 & 1)) {
         q = arg0->f4C;
-        M2C_FIELD(arg0, volatile u32 *, 4) |= 1;
+        ((volatile Obj803FBB1C *)arg0)->f4 |= 1;
         q->fB0 |= 4;
         q = arg0->f4C;
         q->fB0 |= 0x80000000;

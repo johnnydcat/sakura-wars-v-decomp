@@ -1,6 +1,7 @@
 /* Functions from 0x800850CC to 0x8008D290, found by decomp-toolkit. */
 #include "common.h"
 #include "cls/Obj803EAB08.h"
+#include "cls/Obj8040A4D0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_VariantFloat86A50_800850CC: first parameter of VariantFloat86A50 */
 #define S_VariantFloat86A50_800850CC_MEMBERS \
@@ -1996,7 +1997,7 @@ param=VariantInt((Variant*)((u8*)arg0+20));
 fn_800943B0(p,0x011F1000,&param);
 arg0->f2C0++;
 next:
-if(!(M2C_FIELD(p,u32*,4)&0x80000000) && arg0->f294->f650->f1C<=0){
+if(!(((Obj803E84A0 *)p)->f4&0x80000000) && arg0->f294->f650->f1C<=0){
 a=VariantInt((Variant*)((u8*)arg0+20));b=VariantInt((Variant*)((u8*)arg0+100));c=VariantInt((Variant*)((u8*)arg0+40));d=VariantInt((Variant*)((u8*)arg0+60));e=VariantInt((Variant*)((u8*)arg0+80));
 second.value.i=fn_8007523C(p,a,b,c,d,e);second.obj=0;second.type=0;
 arg0->f2BC|=0x80;
@@ -2515,7 +2516,7 @@ void fn_80089590(S80089590 *arg0) {
         arg0->f2C0 += 1;
         break;
     case 1:
-        if (!(M2C_FIELD(param, u32 *, 4) & 0x80000000)) {
+        if (!(((Obj8040A4D0 *)param)->f4 & 0x80000000)) {
             q = (S8008578C_q *)((u8 *)arg0->f294->f650);
             if (q->f1C <= 0) {
                 q->f1C += 1;
@@ -2776,7 +2777,7 @@ void fn_80089C18(S80089C18 *arg0) {
         arg0->f2C0 += 1;
         break;
     case 1:
-        if (!(M2C_FIELD(param, u32 *, 4) & 0x80000000)) {
+        if (!(((Obj8040A4D0 *)param)->f4 & 0x80000000)) {
             v.obj = NULL;
             v.value.i = 0;
             v.type = 0;
@@ -2853,7 +2854,7 @@ void fn_80089E10(S800882E8 *arg0) {
         arg0->f2C0++;
         break;
     case 1:
-        if (!(M2C_FIELD(p, u32 *, 4) & 0x80000000)) {
+        if (!(((Obj8040A4D0 *)p)->f4 & 0x80000000)) {
             v.obj = NULL;
             v.value.i = 0;
             v.type = 0;

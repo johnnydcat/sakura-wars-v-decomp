@@ -1,6 +1,7 @@
 /* Functions from 0x8013A974 to 0x8013B4D8, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj804013B8.h"
+#include "cls/Obj80406808.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_SelValue8013AC4C_8013A974: first parameter of SelValue8013AC4C */
 #define S_SelValue8013AC4C_8013A974_MEMBERS \
@@ -410,7 +411,7 @@ extern "C" void fn_8013AC4C(Obj80400474 *arg0) {
         fn_8019C7D0((void *)lbl_8056FF88, M2C_FIELD(arg0->f2C, u32 *, 0x454), 0);
         fn_801A5B18(arg0->f2C, 6, 0, 0, 1, 0.0f);
         p = arg0->f2C;
-        fn_801BFED8(p, M2C_FIELD(p, s16 *, 0x7E));
+        fn_801BFED8(p, ((Obj80406808 *)p)->f7E);
         arg0->f34++;
     case 1:
         fn_801C16CC(arg0->f2C, ((T_lbl_8056FF68 *)lbl_8056FF68)->f244);
@@ -459,9 +460,9 @@ extern "C" void fn_8013AC4C(Obj80400474 *arg0) {
             ((V4 *)((u8 *)p + 0x14))->v03((s32)src, 1);
         }
         if (((T_lbl_8056FF68 *)lbl_8056FF68)->f240 == 0) {
-            M2C_FIELD(arg0, ActorVt **, 0x2C)->v44(0x1B, 1, -1);
+            ((ActorVt *)arg0->f2C)->v44(0x1B, 1, -1);
         } else {
-            M2C_FIELD(arg0, ActorVt **, 0x2C)->v44(0x19, 1, -1);
+            ((ActorVt *)arg0->f2C)->v44(0x19, 1, -1);
         }
         fn_80186504(lbl_8056FF88 ? M2C_FIELD((void *)lbl_8056FF88, void **, 0x80) : 0, 0);
         arg0->f34++;
@@ -509,8 +510,8 @@ extern "C" void fn_8013AC4C(Obj80400474 *arg0) {
                     }
                 }
             }
-        M2C_FIELD(arg0, ActorVt **, 0x2C)->v18(0xC);
-        M2C_FIELD(arg0, ActorVt **, 0x2C)->v18(0x10);
+        ((ActorVt *)arg0->f2C)->v18(0xC);
+        ((ActorVt *)arg0->f2C)->v18(0x10);
         cam = lbl_8056FF88 ? M2C_FIELD((void *)lbl_8056FF88, void **, 0x88) : 0;
         if (cam == NULL) break;
         owner = arg0->f2C;
@@ -558,9 +559,9 @@ extern "C" void fn_8013AC4C(Obj80400474 *arg0) {
         arg0->f34++;
     case 4:
         if (!fn_801B3688(arg0->f2C, 0x2968)) break;
-        M2C_FIELD(arg0, ActorVt **, 0x2C)->v18(0x11);
-        M2C_FIELD(arg0, ActorVt **, 0x2C)->v18(0xD);
-        M2C_FIELD(arg0, ActorVt **, 0x2C)->v18(0xE);
+        ((ActorVt *)arg0->f2C)->v18(0x11);
+        ((ActorVt *)arg0->f2C)->v18(0xD);
+        ((ActorVt *)arg0->f2C)->v18(0xE);
         arg0->f34++;
     case 5:
         if (((T_lbl_8056FFBC *)((void *)lbl_8056FFBC))->f10 != 2) {

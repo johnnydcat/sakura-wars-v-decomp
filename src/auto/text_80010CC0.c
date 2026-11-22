@@ -134,12 +134,12 @@ s32 fn_80010D1C(s32 arg0) {
         lbl_8056FCA8 = (s32)obj;
         if (obj != NULL) {
             if (arg0 != 0) {
-                M2C_FIELD(obj, s32 *, 0x18) = 3;
+                ((Obj80439648 *)obj)->f18 = 3;
                 bytes = (u8 *)lbl_8056FCA8;
                 bytes[0x20] = 0xEA;
                 bytes[0x21] = 0;
             } else {
-                M2C_FIELD(obj, s32 *, 0x18) = 0;
+                ((Obj80439648 *)obj)->f18 = 0;
             }
             return 1;
         }

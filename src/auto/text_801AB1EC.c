@@ -2,6 +2,7 @@
 #include "common.h"
 #include "cls/Obj804069E0.h"
 #include "cls/Obj80406768.h"
+#include "cls/S8019F284.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_Actor_SetPosFrom_801AB1EC: first parameter of Actor_SetPosFrom */
 #define S_Actor_SetPosFrom_801AB1EC_MEMBERS \
@@ -488,9 +489,9 @@ void fn_801AB478(Obj80406768 *arg0){
  fn_803A12B0((struct Quat*)&result,(struct Quat*)&copy,distance);
  step=result;
  {
-x=arg0->f4C+M2C_FIELD(&step,f32*,0);
-y=arg0->f50+M2C_FIELD(&step,f32*,4);
-z=arg0->f54+M2C_FIELD(&step,f32*,8);
+x=arg0->f4C+step.x;
+y=arg0->f50+step.y;
+z=arg0->f54+step.z;
 arg0->f4C=x;arg0->f50=y;arg0->f54=z;
 }
  fn_800AED0C(state,1,0x1B59,0,0);
@@ -510,7 +511,7 @@ arg0->f4C=x;arg0->f50=y;arg0->f54=z;
  if(distance<fn_80377728((u8*)cam+0xC0,(u8*)arg0+0x4C)){
  fn_803A1240((struct Quat*)&direction,(s32)arg0+0x4C,(s32)cam+0xC0);fn_803A1100((struct Quat*)&direction,(struct Quat*)&direction);
  factor=1.1f*distance;
- M2C_FIELD(&direction,f32*,0)*=factor;M2C_FIELD(&direction,f32*,4)*=factor;M2C_FIELD(&direction,f32*,8)*=factor;
+ direction.x*=factor;direction.y*=factor;direction.z*=factor;
  ((void (*)(void*,void*,void*))fn_803A11D0)((u8*)arg0+0x4C,&direction,(u8*)cam+0xC0);
  }
  }
@@ -599,7 +600,7 @@ void fn_801AB8CC(Obj80406768 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     arg0->fD0 = obj;
     if (!obj) {
         fn_8000ED4C((char *) lbl_803C3328 + 0x49);
-        M2C_FIELD(arg0, s32 *, 4) |= 0x40000000;
+        arg0->f4 |= 0x40000000;
         return;
     }
     table = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
@@ -727,7 +728,7 @@ void fn_801ABB94(Obj804069E0 *arg0) {
             fn_801AC3BC(arg0, (struct V4 *)((u8 *)arg0 + 0x5C), (void *)fn_8019F284(mgr, arg0->fD8));
             return;
         }
-        pp = M2C_FIELD(mgr, s32 **, 0xCDC);
+        pp = ((S8019F284 *)mgr)->fCDC;
         other = pp != 0 ? *pp : 0;
         if (other != 0) {
             fn_80061720(ctx);
@@ -964,25 +965,25 @@ s32 fn_801AC2D0(void *arg0, void *arg1, void *arg2, void *arg3) {
     b_g = b->g;
     b_h = b->h;
     b_i = b->i;
-    M2C_FIELD(&req, volatile s32 *, 0x0) = a_a;
-    M2C_FIELD(&req, volatile s32 *, 0x4) = a_b;
-    M2C_FIELD(&req, volatile s32 *, 0x8) = a_c;
-    M2C_FIELD(&req, volatile s32 *, 0xC) = a_d;
-    M2C_FIELD(&req, volatile s32 *, 0x10) = a_e;
-    M2C_FIELD(&req, volatile s32 *, 0x14) = a_f;
-    M2C_FIELD(&req, volatile s32 *, 0x18) = a_g;
-    M2C_FIELD(&req, volatile s32 *, 0x1C) = a_h;
-    M2C_FIELD(&req, volatile s32 *, 0x40) = type;
-    M2C_FIELD(&req, volatile s32 *, 0x44) = b_a;
-    M2C_FIELD(&req, volatile s32 *, 0x48) = b_b;
-    M2C_FIELD(&req, volatile s32 *, 0x4C) = b_c;
-    M2C_FIELD(&req, volatile s32 *, 0x50) = b_d;
-    M2C_FIELD(&req, volatile s32 *, 0x54) = b_e;
-    M2C_FIELD(&req, volatile s32 *, 0x58) = b_f;
-    M2C_FIELD(&req, volatile s32 *, 0x5C) = b_g;
-    M2C_FIELD(&req, volatile s32 *, 0x60) = b_h;
-    M2C_FIELD(&req, volatile f32 *, 0x64) = b_i;
-    M2C_FIELD(&req, volatile s32 *, 0x84) = 1;
+    ((volatile Req *)&req)->a.a = a_a;
+    ((volatile Req *)&req)->a.b = a_b;
+    ((volatile Req *)&req)->a.c = a_c;
+    ((volatile Req *)&req)->a.d = a_d;
+    ((volatile Req *)&req)->a.e = a_e;
+    ((volatile Req *)&req)->a.f = a_f;
+    ((volatile Req *)&req)->a.g = a_g;
+    ((volatile Req *)&req)->a.h = a_h;
+    ((volatile Req *)&req)->type = type;
+    ((volatile Req *)&req)->b.a = b_a;
+    ((volatile Req *)&req)->b.b = b_b;
+    ((volatile Req *)&req)->b.c = b_c;
+    ((volatile Req *)&req)->b.d = b_d;
+    ((volatile Req *)&req)->b.e = b_e;
+    ((volatile Req *)&req)->b.f = b_f;
+    ((volatile Req *)&req)->b.g = b_g;
+    ((volatile Req *)&req)->b.h = b_h;
+    ((volatile Req *)&req)->b.i = b_i;
+    ((volatile Req *)&req)->one = 1;
     return ((s32 (*)(void *, void *, s32, void *))fn_800629C8)(&req.b, &req.a, 0, arg3);
 }
 #pragma global_optimizer reset

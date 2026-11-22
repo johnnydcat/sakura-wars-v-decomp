@@ -3,6 +3,7 @@
 #include "cls/Obj804013B8.h"
 #include "cls/Obj80406E20.h"
 #include "cls/Obj80406F80.h"
+#include "cls/Obj80406808.h"
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803FB838: vtable lbl_803FB838 (auto/text_8010B43C.c) */
 #define Obj803FB838_MEMBERS \
@@ -365,9 +366,9 @@ void fn_8010B7D4(Obj803FB980 *arg0) {
         }
         if (var_r0 != 0) {
             if (fn_8010BA78(arg0) != 0) {
-                M2C_FIELD(arg0, s32 *, 0xA4) &= 0xF7FFFFFF;
+                arg0->fA4 &= 0xF7FFFFFF;
             } else {
-                M2C_FIELD(arg0, s32 *, 0xA4) |= 0x08000000;
+                arg0->fA4 |= 0x08000000;
             }
         }
     }
@@ -437,7 +438,7 @@ s32 fn_8010B9B8(Obj803FB980 *arg0, s32 *arg1) {
 
     if (*arg1 >= 0) {
         temp_r3 = fn_8019F284(lbl_8056FFBC + 0x64, *arg1);
-        if ((M2C_FIELD(arg0, volatile s32 *, 0xAC) & 2) && temp_r3 != 0) {
+        if ((((volatile Obj803FB980 *)arg0)->fAC & 2) && temp_r3 != 0) {
             arg0->fAC &= ~2;
             fn_801BE438((s32) arg0, temp_r3);
         } else {
@@ -742,7 +743,7 @@ extern "C" void fn_8010C2CC(Obj803FB894 *arg0) {
     case 0:
         fn_801A5B18(arg0->f2C,6,0,0,1,lbl_80572758);
         obj=arg0->f2C;
-        fn_801BFED8(obj,M2C_FIELD(obj,s16*,0x7E));
+        fn_801BFED8(obj,((Obj80406808 *)obj)->f7E);
         arg0->f34++;
         break;
     case 1:
@@ -750,7 +751,7 @@ extern "C" void fn_8010C2CC(Obj803FB894 *arg0) {
             angle=-fn_800B4758(M2C_FIELD(arg0->f2C,s32*,0x238)+0x7B4);
             owner=lbl_8056FF88 ? M2C_FIELD((void*)lbl_8056FF88,void**,0x88):0;
             obj=arg0->f2C;
-            fn_801AF724(owner,M2C_FIELD(obj,s32*,0x90),M2C_FIELD(M2C_FIELD(obj,void**,0x46C),s32*,0x90),0,1,lbl_80572758,angle,lbl_80572758);
+            fn_801AF724(owner,((Obj80406808 *)obj)->f90,M2C_FIELD(((void *)((Obj80406808 *)obj)->f46C),s32*,0x90),0,1,lbl_80572758,angle,lbl_80572758);
             obj=arg0->f2C;
             ((ActorVt *)obj)->v18(0xE);
             arg0->f34++;
@@ -759,7 +760,7 @@ extern "C" void fn_8010C2CC(Obj803FB894 *arg0) {
     case 2:
         if(M2C_FIELD((void*)lbl_8056FFBC,s32*,0x10)!=2) {
             fn_801A5B18(arg0->f2C,5,0,0,1,lbl_80572758);
-            M2C_FIELD(arg0,s32*,4)|=0x08000000;
+            arg0->f4|=0x08000000;
             arg0->f34++;
         }
         break;
@@ -790,7 +791,7 @@ s32 fn_8010C434(void *arg0, s32 arg1) {
         if (arg0 != NULL) {
             temp_r4 = (char *)arg0 + 0x34;
         }
-        return fn_8010C1A4(temp_r3, temp_r4, M2C_FIELD(arg0, s32 *, 0x4C));
+        return fn_8010C1A4(temp_r3, temp_r4, ((s32)((Obj803FB838 *)arg0)->f4C));
     }
     return 0;
 out:

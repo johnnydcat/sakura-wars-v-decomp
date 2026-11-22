@@ -578,7 +578,7 @@ state=((Obj80406E20 *)old)->f3F8;saved=((Obj80406E20 *)old)->f3D4;
 hp=((Obj80406E20 *)old)->f6E;mp=((Obj80406E20 *)old)->f74;a=((Obj80406E20 *)old)->f7A;b=((Obj80406E20 *)old)->f7C;
 flags=((s32)((Obj80406E20 *)old)->fA4);status=((Obj80406E20 *)old)->fAC;team=((Obj80406E20 *)old)->f3B4;
 fn_801B3BDC(old);
-enabled=M2C_FIELD(((T_lbl_8056FFBC *)lbl_8056FFBC)->f50->f20,s32*,M2C_FIELD(self,s32*,0xA0)*0x17C)!=0;
+enabled=M2C_FIELD(((T_lbl_8056FFBC *)lbl_8056FFBC)->f50->f20,s32*,((Obj80406FD8 *)self)->fA0*0x17C)!=0;
 fn_801A5D48(old,((Obj80406FD8_f60 *)((Obj80406FD8 *)self)->f60)->f3C,enabled,1,1);
 p=((Obj80406FD8 *)self)->f60;
 if(p){

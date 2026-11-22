@@ -4,6 +4,7 @@
 #include "cls/Obj803ED438.h"
 #include "cls/Obj803EDC10.h"
 #include "cls/Obj80439648.h"
+#include "cls/Obj80439668.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S800DC998: first parameter of fn_800DC998 */
 #define S800DC998_MEMBERS \
@@ -351,8 +352,8 @@ extern "C" M2C_UNK fn_800DB784(Obj803ED728 *arg0, s32 arg1) {
  p=fn_8000D760(0x218);
  if(p) p=fn_8001480C(p,0);
  arg0->f70=p;
- M2C_FIELD(p,f32 *,0x30)=26.0f;
- M2C_FIELD(p,f32 *,0x34)=12.0f;
+ ((Obj803DFCB0 *)p)->f30=26.0f;
+ ((Obj803DFCB0 *)p)->f34=12.0f;
  p=fn_8001787C(0x50);
  if(p) p=fn_800DF564(p,(s32)arg0,0,2);
  arg0->f58=p;
@@ -817,7 +818,7 @@ break;
 case 1:
 p=arg0->f60;
 if((bool)(((Obj803EDC10 *)p)->f4&0x20000000)) {
-M2C_FIELD(p,volatile u32*,4)|=0x10000000;
+((volatile Obj803EDC10 *)p)->f4|=0x10000000;
 arg0->f4C++;
 }
 break;

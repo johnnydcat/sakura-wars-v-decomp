@@ -175,8 +175,8 @@ void *fn_800FAF68(Obj803F95E8 *arg0) {
         flags = arg0->fAC;
         arg0->f48 = 2;
         arg0->fAC = flags | 0x200;
-        M2C_FIELD(arg0, u32 *, 0x54) &= ~0x2000;
-        M2C_FIELD(arg0, u32 *, 0x54) &= ~0x80000;
+        arg0->f54 &= ~0x2000;
+        arg0->f54 &= ~0x80000;
         break;
     case 6:
         fn_801B2D98((s32) arg0, 0x1D, 1);

@@ -129,7 +129,7 @@ void *fn_800B3900(Obj803EC3E8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     arg0->f20 = arg1;
     arg0->f10 = lbl_803EC3E8;
     arg0->f0 = 0x54434D47;
-    M2C_FIELD(arg0, s32 *, 4) |= 0x80000000;
+    arg0->f4 |= 0x80000000;
     arg0->f24 = arg2;
     arg0->f28 = arg3;
     return arg0;

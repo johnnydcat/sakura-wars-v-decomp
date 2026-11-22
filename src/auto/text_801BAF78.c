@@ -654,7 +654,7 @@ loop_4:
         v258.x += v248.x;
         v258.y += v248.y;
         v258.z += v248.z;
-    } else if ((actorZero=fn_801C113C(arg0)==0,actorZero) && (temp_r3_2 = M2C_FIELD(var_r28,void**,0x78), (((M2C_FIELD(temp_r3_2,u32*,0x78) & 1) == 0) == 0)) && ((s16) M2C_FIELD(temp_r3_2,s16*,0x82) >= 0) && (var_r29 = (void*)fn_8019F284((u8*)lbl_8056FFBC + 0x64,M2C_FIELD(temp_r3_2,s16*,0x82)), ((var_r29 == 0) == 0)) && !(M2C_FIELD(var_r29,volatile u32*,0xAC) & 0x80) && ((u32) M2C_FIELD(var_r29->f8C,u32*,4) != (u32) var_r29)) {
+    } else if ((actorZero=fn_801C113C(arg0)==0,actorZero) && (temp_r3_2 = M2C_FIELD(var_r28,void**,0x78), (((M2C_FIELD(temp_r3_2,u32*,0x78) & 1) == 0) == 0)) && ((s16) M2C_FIELD(temp_r3_2,s16*,0x82) >= 0) && (var_r29 = (void*)fn_8019F284((u8*)lbl_8056FFBC + 0x64,M2C_FIELD(temp_r3_2,s16*,0x82)), ((var_r29 == 0) == 0)) && !(((volatile Obj80406808 *)var_r29)->fAC & 0x80) && ((u32) M2C_FIELD(var_r29->f8C,u32*,4) != (u32) var_r29)) {
 var_r29->fAC |= 0x80;
  Vec4Copy_Set((Vec4Copy*)&v1E8,var_r29->f244-v218.x,temp_f28,var_r29->f24C-v218.z,temp_f29);
  temp_f27 = var_r29->f264;

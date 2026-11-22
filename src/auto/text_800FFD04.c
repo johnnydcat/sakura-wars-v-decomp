@@ -2,6 +2,7 @@
 #include "common.h"
 #include "cls/Obj80406E20.h"
 #include "cls/Obj80406F80.h"
+#include "cls/S801B3040.h"
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803F9FA8: vtable lbl_803F9FA8 (auto/text_800FFD04.c) */
 #define Obj803F9FA8_MEMBERS \
@@ -222,7 +223,7 @@ bl_8056FFBC;
   void *p;
   void *table;
   void *entry;
-  void *eff;
+  S801B3040 *eff;
   void *owner;
   u32 index;
   s32 v;
@@ -285,7 +286,7 @@ bl_8056FFBC;
       }
     }
       eff = fn_801B3700(arg0->f4C, v, (arg0->f60) + 0x2774, 0);
-      M2C_FIELD(eff, f32 *, 0xFC) = ((f32 *) (&w))[arg0->f60];
+      eff->fFC = ((f32 *) (&w))[arg0->f60];
       fn_801B3040(eff, M2C_FIELD(p, s32 *, 0x90), -1);
       break;
 
@@ -326,7 +327,7 @@ bl_8056FFBC;
     }
       fn_801B444C(p = M2C_FIELD(((void *) lbl_8056FFBC), void **, 0xBB4), (arg0->f60) + 0x2773, lbl_8056FFBC, ((f32 *) (&w))[arg0->f60]);
       eff = fn_801B3700(arg0->f4C, (s32)owner, (arg0->f60) + 0x2774, 0);
-      M2C_FIELD(eff, f32 *, 0xFC) = 0.0f;
+      eff->fFC = 0.0f;
       fn_801B3040(eff, M2C_FIELD(p, s32 *, 0x90), -1);
       fn_801B4100((s32) (arg0->f4C), 0x1B, -1);
       fn_801B4074((s32) (arg0->f4C), 0x1C, -1, 1);
@@ -369,7 +370,7 @@ bl_8056FFBC;
     }
       fn_801B444C(p = M2C_FIELD(((void *) lbl_8056FFBC), void **, 0xBB4), (arg0->f60) + 0x2773, lbl_8056FFBC, ((f32 *) (&w))[arg0->f60]);
       eff = fn_801B3700(arg0->f4C, (s32)owner, (arg0->f60) + 0x2774, 0);
-      M2C_FIELD(eff, f32 *, 0xFC) = 0.0f;
+      eff->fFC = 0.0f;
       fn_801B3040(eff, M2C_FIELD(p, s32 *, 0x90), -1);
       fn_801B4100((s32) (arg0->f4C), 0x1C, -1);
       fn_801B4074((s32) (arg0->f4C), 0x1D, -1, 1);

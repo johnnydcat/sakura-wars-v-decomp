@@ -2,6 +2,7 @@
 #include "common.h"
 #include "cls/Obj803F7D34.h"
 #include "cls/Obj80406F80.h"
+#include "cls/Obj80406E20.h"
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803F7CD8: vtable lbl_803F7CD8 (auto/text_800F0654.c) */
 #define Obj803F7CD8_MEMBERS \
@@ -223,11 +224,11 @@ void fn_800F07E4(Obj803F7CD8 *arg0) {
             height = M2C_FIELD(actor, f32 *, 0x264);
             height = fn_80377728((void *) (lbl_8056FFBC + 0x550), (u8 *) actor + 0xBC) - height;
             distance = fn_801AFD10(obj, arg0->f4C, actor, 0, arg0->f60, 1);
-            if ((M2C_FIELD(arg0->f4C, s32 *, 0x94) == 0x65 &&
+            if ((arg0->f4C->f94 == 0x65 &&
                  (u32) arg0->f60 <= 1) ||
-                (M2C_FIELD(arg0->f4C, s32 *, 0x94) == 0x6D &&
+                (arg0->f4C->f94 == 0x6D &&
                  (u32) arg0->f60 <= 3)) {
-                fn_801AF724(obj, M2C_FIELD(arg0->f4C, s32 *, 0x90), M2C_FIELD(actor, s32 *, 0x90), 0, 1,
+                fn_801AF724(obj, arg0->f4C->f90, M2C_FIELD(actor, s32 *, 0x90), 0, 1,
                     lbl_803BC278[arg0->f60] + lbl_805723AC * height, distance, lbl_805723B0);
             } else {
                 height = lbl_805723AC * height;
@@ -235,10 +236,10 @@ void fn_800F07E4(Obj803F7CD8 *arg0) {
                 for (j = 0; j < 6; j++, arr++) {
                     y = *arr + height;
                     if (!j) {
-                        fn_801AF724(obj, M2C_FIELD(arg0->f4C, s32 *, 0x90), M2C_FIELD(actor, s32 *, 0x90), 0, 1,
+                        fn_801AF724(obj, arg0->f4C->f90, M2C_FIELD(actor, s32 *, 0x90), 0, 1,
                             y, distance, lbl_805723B0);
                     } else {
-                        fn_801AF724(obj, M2C_FIELD(arg0->f4C, s32 *, 0x90), M2C_FIELD(actor, s32 *, 0x90), 0, 1,
+                        fn_801AF724(obj, arg0->f4C->f90, M2C_FIELD(actor, s32 *, 0x90), 0, 1,
                             y, lbl_805723B0, lbl_805723B0);
                     }
                 }

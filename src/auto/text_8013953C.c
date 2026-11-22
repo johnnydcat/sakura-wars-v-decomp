@@ -6,6 +6,7 @@
 #include "cls/S801B3040.h"
 #include "cls/Obj803EC3F8.h"
 #include "cls/Obj80406E20.h"
+#include "cls/S8019C7D0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* R_fn_801B4334: object returned by fn_801B4334 (s52) */
 #define R_fn_801B4334_MEMBERS \
@@ -689,7 +690,7 @@ s32 fn_80139E24(Obj804001A0 *arg0, void *arg1) {
     obj->fBC = M2C_FIELD(src, f32 *, 0x4DC);
     obj->fC0 = M2C_FIELD(src, f32 *, 0x4E0);
     obj->fC4 = src->f4E4;
-    obj->fC8 = M2C_FIELD(src, f32 *, 0x4E8);
+    obj->fC8 = src->f4E8;
     obj->fA4 |= 0x02000000;
     obj->fB0 |= 0x40;
     fn_801CAC58(obj);
@@ -825,7 +826,7 @@ if (obj == 0) return 0;
 M2C_FIELD(state,Vec4i_ED64*,0x30) = M2C_FIELD(obj,Vec4i_ED64*,0x294);
 M2C_FIELD(state,Vec4i_ED64*,0x40) = M2C_FIELD(obj,Vec4i_ED64*,0x2a4);
 M2C_FIELD(state,f32*,0x50) = M2C_FIELD(obj,f32*,0x2b4);
-res = fn_801866F0(lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,0x80) : 0, M2C_FIELD(state,s32*,8));
+res = fn_801866F0(lbl_8056FF88 ? ((S8019C7D0 *)lbl_8056FF88)->f80 : 0, M2C_FIELD(state,s32*,8));
 if (res == 0) return 0;
 old = M2C_FIELD(lbl_8056FF68,u32*,8);
 if (M2C_FIELD(state,u32*,8) != old) fn_8019C7D0((void*)lbl_8056FF88, M2C_FIELD(state,u32*,8), 0);

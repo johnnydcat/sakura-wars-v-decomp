@@ -3,6 +3,7 @@
 #include "cls/Obj80406F80.h"
 #include "cls/Obj80406808.h"
 #include "cls/Obj80406E20.h"
+#include "cls/S801B3630.h"
 /* structs of this unit (struct conversion, hgen) */
 /* Obj80406E20_f21C: object pointed to by Obj80406E20.f21C (pointee struct, s52); merged with 1 other struct of this unit with a compatible layout (s52) */
 #define Obj80406E20_f21C_MEMBERS \
@@ -435,10 +436,10 @@ extern "C" void fn_80192CE0(void *arg0) {
         fn_8001169C(((Obj80405854 *)arg0)->f6C);
         ((Obj80405854 *)arg0)->f6C = NULL;
     }
-    child = M2C_FIELD(arg0, ActorVt **, 0x64);
+    child = ((ActorVt *)((Obj80405854 *)arg0)->f64);
     if (child != NULL) {
         child->v11();
-        M2C_FIELD(arg0, void **, 0x64) = NULL;
+        ((Obj80405854 *)arg0)->f64 = 0;
     }
 }
 
@@ -628,18 +629,18 @@ c5:
                     ((f32 *)q.v)[1] = lbl_80573424;
                     fn_8039E338(mtx, mtx, &q);
                     fn_8039E270((u8 *)e + 0x114, (s32)mtx);
-                    M2C_FIELD(e, u32 *, 0xE8) |= 2;
+                    ((S801B3630 *)e)->fE8 |= 2;
                 } else if (M2C_FIELD(a, void **, 0x46C) != 0) {
                     a = M2C_FIELD(a, void **, 0x46C);
                 }
                 fn_801B3040(e, M2C_FIELD(a, s32 *, 0x90), -1);
                 fn_801B3630(e, (s32)fn_80193834);
-                M2C_FIELD(e, u32 *, 0xE8) |= 1;
+                ((S801B3630 *)e)->fE8 |= 1;
             }
         } else {
             for (e = fn_801B4334(arg0->f4C, 4); e != 0; e = fn_801B437C(arg0->f4C)) {
                 fn_801B3630(e, (s32)fn_80193834);
-                M2C_FIELD(e, u32 *, 0xE8) |= 1;
+                ((S801B3630 *)e)->fE8 |= 1;
             }
         }
         if (!(arg0->f48 & 0x11)) {
@@ -821,7 +822,7 @@ case -1:
  cursor=(void**)((u8*)lbl_8056FFBC+0x228);
  for(i=0;i<count;cursor++,i++) {
  void *other=*cursor;
- if(obj!=other && M2C_FIELD(other,u32*,0x4C8)==(u32)obj->f90) fn_801CAC58(other);
+ if(obj!=other && ((u32)((Obj80406808 *)other)->f4C8)==(u32)obj->f90) fn_801CAC58(other);
  }
  }
  }

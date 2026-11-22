@@ -3,6 +3,8 @@
 #include "cls/Obj804013B8.h"
 #include "cls/Obj80406E20.h"
 #include "cls/Obj80406F80.h"
+#include "cls/Obj80406808.h"
+#include "cls/S801B27DC.h"
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803F9D28: vtable lbl_803F9D28 (auto/text_800FE48C.c) */
 #define Obj803F9D28_MEMBERS \
@@ -402,7 +404,7 @@ void fn_800FEBF4(Obj803F9E68 *arg0) {
     u32 temp;
     s32 obj;
     s32 var_r30;
-    void *temp_r3 = (void *) fn_800FED50(arg0);
+    S801B27DC *temp_r3 = (void *) fn_800FED50(arg0);
 
     if (temp_r3 != NULL) {
         list = arg0->f220;
@@ -420,20 +422,20 @@ void fn_800FEBF4(Obj803F9E68 *arg0) {
             b.z = M2C_FIELD(owner, f32 *, 0xC4);
             b.w = M2C_FIELD(owner, f32 *, 0xC8);
             fn_803A11D0(&a.x, &a.x, (s32) &b.x);
-            M2C_FIELD(temp_r3, u32 *, 0xAC) &= ~8;
-            M2C_FIELD(temp_r3, u32 *, 0xB0) |= 8;
-            M2C_FIELD(temp_r3, f32 *, 0xBC) = a.x;
-            M2C_FIELD(temp_r3, f32 *, 0xC0) = a.y;
-            M2C_FIELD(temp_r3, f32 *, 0xC4) = a.z;
-            M2C_FIELD(temp_r3, f32 *, 0xC8) = a.w;
-            temp = M2C_FIELD(temp_r3, u32 *, 0xA4);
-            M2C_FIELD(temp_r3, s32 *, 0xEC) = 0;
-            M2C_FIELD(temp_r3, s32 *, 0xF0) = 0;
-            M2C_FIELD(temp_r3, s32 *, 0xF4) = 0;
-            M2C_FIELD(temp_r3, u32 *, 0xA4) = temp | 0x02000000;
-            M2C_FIELD(temp_r3, u32 *, 0xB0) |= 0x40;
+            temp_r3->fAC &= ~8;
+            ((S801B27DC *)temp_r3)->fB0 |= 8;
+            temp_r3->fBC = a.x;
+            temp_r3->fC0 = a.y;
+            temp_r3->fC4 = a.z;
+            temp_r3->fC8 = a.w;
+            temp = ((u32)((S801B27DC *)temp_r3)->fA4);
+            temp_r3->fEC = 0;
+            temp_r3->fF0 = 0;
+            temp_r3->fF4 = 0;
+            ((S801B27DC *)temp_r3)->fA4 = temp | 0x02000000;
+            ((S801B27DC *)temp_r3)->fB0 |= 0x40;
             fn_801B27DC(temp_r3, var_r30);
-            M2C_FIELD(temp_r3, f32 *, 0x1C8) = 0.0f;
+            temp_r3->f1C8 = 0.0f;
             if (lbl_8056FF88) {
                 obj = M2C_FIELD((void *) lbl_8056FF88, s32 *, 0x88);
             } else {
@@ -530,7 +532,7 @@ void *fn_800FEF04(Obj803F9E08 *arg0) {
     arg0->f34 = ((u8 *)lbl_803F9E08) + 0x38;
     arg0->f8C = 0;
     arg0->f90 = 0.0f;
-    M2C_FIELD(arg0, s32 *, 0x48) |= 0x30;
+    arg0->f48 |= 0x30;
     return arg0;
 }
 
@@ -753,7 +755,7 @@ void fn_800FF550(Obj803F9D84 *arg0) {
     void *obj1;
     void *obj2;
     void *cam;
-    void *t;
+    Obj80406808 *t;
     f32 angle;
 
     switch (arg0->f34) {
@@ -793,7 +795,7 @@ void fn_800FF550(Obj803F9D84 *arg0) {
         ((ActorVt *)arg0->f2C)->v44(0x1A, 1, -1);
 #pragma cplusplus reset
         t = arg0->f2C;
-        fn_801BFED8(t, M2C_FIELD(t, s16 *, 0x7E));
+        fn_801BFED8(t, t->f7E);
         arg0->f34 = 1;
     case 1:
         if (++arg0->f38 == 5) {
@@ -816,8 +818,8 @@ void fn_800FF550(Obj803F9D84 *arg0) {
         ((ActorVt *)arg0->f2C)->v18(0xE);
 #pragma cplusplus reset
         t = (void *)arg0->f3C;
-        if ((f32)M2C_FIELD(t, s16 *, 0x6E) <= -angle) {
-            M2C_FIELD(t, u32 *, 0xB0) |= 4;
+        if ((f32)t->f6E <= -angle) {
+            t->fB0 |= 4;
             M2C_FIELD((void *)arg0->f3C, u32 *, 0xAC) &= ~8;
             arg0->f3C = 0;
             M2C_FIELD(arg0->f2C, s32 *, 0x4CC) = 0;
@@ -893,7 +895,7 @@ s32 fn_800FFA38(void *arg0, s32 arg1) {
         if (arg0 != NULL) {
             temp_r4 = (char *) arg0 + 0x34;
         }
-        return fn_800FF440(temp_r3, temp_r4, M2C_FIELD(arg0, s32 *, 0x4C));
+        return fn_800FF440(temp_r3, temp_r4, ((s32)((Obj803F9D28 *)arg0)->f4C));
     }
     return 0;
 out:

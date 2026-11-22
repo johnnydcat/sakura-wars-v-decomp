@@ -377,7 +377,7 @@ void fn_80111698(Obj803FC0A8 *arg0) {
         if (arg0->f60 == 6) {
             if (arg0->f4 & 1) {
                 owner = arg0->f4C;
-                if ((M2C_FIELD(M2C_FIELD(owner, void **, 0x1A8), s32 *, 0x48) == 0 ? 1 : (s32)owner->fB0 & 0x80000000) == 0) {
+                if ((M2C_FIELD(owner->f1A8, s32 *, 0x48) == 0 ? 1 : (s32)owner->fB0 & 0x80000000) == 0) {
                     break;
                 }
                 if (fn_801B3688((s32)owner, 4) == 0) {

@@ -2,6 +2,7 @@
 #include "common.h"
 #include "cls/Obj804013B8.h"
 #include "cls/Obj80406E20.h"
+#include "cls/S801B27DC.h"
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803FA230: vtable lbl_803FA230 (auto/text_8010106C.c) */
 #define Obj803FA230_MEMBERS \
@@ -416,9 +417,9 @@ void fn_80101478(Obj803FA28C *arg0) {
  switch(arg0->f34) {
  case 0:
  owner=arg0->f2C;n=arg0->f38;
- if(!M2C_FIELD(owner,void**,0x21c))item=0;
+ if(!((S801B27DC *)owner)->f21C)item=0;
  else {
- index=fn_801B2D10(owner,0x44);table=M2C_FIELD(owner,void**,0x21c);
+ index=fn_801B2D10(owner,0x44);table=((S801B27DC *)owner)->f21C;
  if(index>=((T_fn_80101478_table *)table)->f18->f8)entry=0;
  else entry=(u8*)((T_fn_80101478_table *)table)->f1C+index*12;
  if(entry) {
@@ -429,7 +430,7 @@ void fn_80101478(Obj803FA28C *arg0) {
  value=((T_fn_80101478_item *)item)->f4;
  owner=M2C_FIELD(arg0->f2C,void**,0x46c);
  if(!value)return;
- if(!(M2C_FIELD(owner,f32*,0x1c8)<2.0f))return;
+ if(!(((S801B27DC *)owner)->f1C8<2.0f))return;
  fn_801B27DC(owner,value);
  arg0->f3C=0;
  arg0->f34=1;
@@ -444,9 +445,9 @@ void fn_80101478(Obj803FA28C *arg0) {
  if(!pressed)break;
  }
  if(arg0->f38==0) {
- owner=arg0->f2C;n=0x4000;M2C_FIELD(owner,s32*,0x4cc)+=0x4000;
+ owner=arg0->f2C;n=0x4000;((S801B27DC *)owner)->f4CC+=0x4000;
  }else {
- owner=arg0->f2C;n=-0x4000;M2C_FIELD(owner,s32*,0x4cc)-=0x4000;
+ owner=arg0->f2C;n=-0x4000;((S801B27DC *)owner)->f4CC-=0x4000;
  }
  h=fn_8036B1F4(M2C_FIELD(M2C_FIELD(arg0->f2C,void**,0x46c),s32*,0x1a8),7,0,0);
  fn_8039E97C(h,h,n);

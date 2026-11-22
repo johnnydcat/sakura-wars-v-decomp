@@ -231,8 +231,8 @@ s32 fn_803AFB88(Obj80439FA0 *arg0) {
         arg0->f30 = 0;
         return 0;
     }
-    M2C_FIELD(arg0, s32 *, 4) |= 1;
-    M2C_FIELD(arg0, s32 *, 4) |= 0x20000000;
+    arg0->f4 |= 1;
+    arg0->f4 |= 0x20000000;
     return 1;
 }
 
@@ -334,7 +334,7 @@ void fn_803AFE98(Obj80439FA0 *arg0) {
             } else {
                 fn_8037D0E8((void *) temp_r4, 0);
             }
-            M2C_FIELD(arg0, s32 *, 4) &= ~1;
+            arg0->f4 &= ~1;
         }
         arg0->f2C = 0;
     }

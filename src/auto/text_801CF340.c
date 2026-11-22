@@ -396,8 +396,8 @@ void *fn_801CF340(Obj80407358 *arg0, s32 arg1, s32 arg2) {
 
     fn_800177E8(arg0, arg1);
     arg0->f10 = lbl_80407358;
-    M2C_FIELD(arg0, s32 *, 0x34) = 0;
-    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    arg0->f34 = 0;
+    arg0->f38 = 0;
     arg0->f40 = arg2;
     arg0->f44 = 0;
     arg0->f48 = 0;
@@ -407,7 +407,7 @@ void *fn_801CF340(Obj80407358 *arg0, s32 arg1, s32 arg2) {
     arg0->f5C = 0.0f;
     arg0->f4C = 1.0f;
     arg0->f60 = -1;
-    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+    arg0->f3C = 0;
     arg0->f64 = 0;
     arg0->f7C = 0;
     arg0->f68 = 0;
@@ -420,7 +420,7 @@ void *fn_801CF340(Obj80407358 *arg0, s32 arg1, s32 arg2) {
     arg0->f8C = 0;
     arg0->f78 = 0;
     arg0->f90 = 0;
-    M2C_FIELD(arg0, s32 *, 4) |= 0x80000000;
+    arg0->f4 |= 0x80000000;
     arg0->f0 = 0x46494341;
     return arg0;
 }
@@ -445,17 +445,17 @@ void *fn_801CF410(Obj80407358 *arg0, s32 arg1) {
 extern "C" void fn_801CF47C(Obj80407358 *arg0, void *arg1) {
     ActorVt *child;
 
-    child = M2C_FIELD(arg0, ActorVt **, 0x34);
+    child = ((ActorVt *)arg0->f34);
     if (child != NULL) {
         child->v11();
         arg0->f34 = NULL;
     }
-    child = M2C_FIELD(arg0, ActorVt **, 0x38);
+    child = ((ActorVt *)arg0->f38);
     if (child != NULL) {
         child->v11();
         arg0->f38 = NULL;
     }
-    child = M2C_FIELD(arg0, ActorVt **, 0x3C);
+    child = ((ActorVt *)arg0->f3C);
     if (child != NULL) {
         child->v11();
         arg0->f3C = NULL;

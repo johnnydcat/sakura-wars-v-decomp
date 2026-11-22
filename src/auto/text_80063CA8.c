@@ -302,11 +302,11 @@ extern "C" void fn_800641FC(Obj803E71D0 *arg0) {
     if (M2C_FIELD(arg0->f38, void **, 4) == arg0) {
         p = arg0->fEC;
         if (p != NULL) {
-            M2C_FIELD(M2C_FIELD(p, void **, 0x38), void **, 4) = p;
+            M2C_FIELD(((Obj803E71D0 *)p)->f38, void **, 4) = p;
         } else {
             p = arg0->fE8;
             if (p != NULL) {
-                M2C_FIELD(M2C_FIELD(p, void **, 0x38), void **, 4) = p;
+                M2C_FIELD(((Obj803E71D0 *)p)->f38, void **, 4) = p;
             } else {
                 M2C_FIELD(*(void * volatile *)((u8 *) arg0 + 0x38), void **, 4) = NULL;
             }
@@ -318,16 +318,16 @@ extern "C" void fn_800641FC(Obj803E71D0 *arg0) {
     }
     if (arg0->f34 != 0) {
         p = arg0->fE0;
-        if (M2C_FIELD(p, void **, 0xE4) == arg0) {
-            M2C_FIELD(p, void **, 0xE4) = arg0->fEC;
+        if (((Obj803E71D0 *)p)->fE4 == arg0) {
+            ((Obj803E71D0 *)p)->fE4 = arg0->fEC;
         } else {
             p = arg0->fE8;
             if (p != NULL) {
-                M2C_FIELD(p, void **, 0xEC) = arg0->fEC;
+                ((Obj803E71D0 *)p)->fEC = arg0->fEC;
             }
             p = arg0->fEC;
             if (p != NULL) {
-                M2C_FIELD(p, void **, 0xE8) = arg0->fE8;
+                ((Obj803E71D0 *)p)->fE8 = arg0->fE8;
             }
         }
     }

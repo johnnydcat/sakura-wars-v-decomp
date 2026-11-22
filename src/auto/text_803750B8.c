@@ -101,7 +101,7 @@ void *fn_803750B8(Obj804393A0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     arg0->f10 = lbl_804393A0;
     arg0->f88 = 0;
     arg0->f84 = 1;
-    M2C_FIELD(arg0, s32 *, 0x8C) = 0;
+    arg0->f8C = 0;
     arg0->f90 = -1;
     arg0->f94 = -1;
     if (arg3 != 0 && ((s32)arg0->f2C) == 2) {
@@ -126,7 +126,7 @@ void *fn_80375144(Obj804393A0 *arg0, Obj804393A0_f8C *arg1, s32 arg2) {
         arg0->f90 = arg1->f28;
     } else {
         arg0->f8C = NULL;
-        M2C_FIELD(arg0, s32 *, 4) |= 0x40000000;
+        arg0->f4 |= 0x40000000;
         arg0->f90 = -1;
     }
     return arg0;

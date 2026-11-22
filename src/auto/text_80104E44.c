@@ -3,6 +3,7 @@
 #include "cls/Obj804013B8.h"
 #include "cls/Obj80406E20.h"
 #include "cls/Obj80406F80.h"
+#include "cls/Obj80406808.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_GetActorAnimationA9B8_80104E44: first parameter of GetActorAnimationA9B8, GetActorEffectId17888 (merged) */
 #define S_GetActorAnimationA9B8_80104E44_MEMBERS \
@@ -295,14 +296,14 @@ void *fn_80104F7C(s32 arg0) {
     void *fn_8001787C(s32);
     M2C_UNK fn_801C61A4(void *, s32);
     
-    void *temp_r3;
+    Obj803FAC88 *temp_r3;
 
     temp_r3 = fn_8001787C(0x298);
     if (temp_r3 != NULL) {
         fn_801C61A4(temp_r3, arg0);
         M2C_FIELD(temp_r3, u8 **, 0x10) = ((u8 *)lbl_803FAC88);
         M2C_FIELD(temp_r3, u8 **, 0x34) = ((u8 *)lbl_803FAC88) + 0x38;
-        M2C_FIELD(temp_r3, s32 *, 0x294) = 0;
+        temp_r3->f294 = 0;
     }
     return temp_r3;
 }
@@ -507,12 +508,12 @@ void **p;
     s32 flag;
     f32 x,z;
     f32 nx,ny;
-    obj=M2C_FIELD(arg0,void**,0x4C);
+    obj=((void *)((Obj803FAC00 *)arg0)->f4C);
     M2C_FIELD(obj,f32*,0xBC)=M2C_FIELD(obj,f32*,0xDC);
     M2C_FIELD(obj,f32*,0xC0)=M2C_FIELD(obj,f32*,0xE0);
     M2C_FIELD(obj,f32*,0xC4)=M2C_FIELD(obj,f32*,0xE4);
     M2C_FIELD(obj,f32*,0xC8)=M2C_FIELD(obj,f32*,0xE8);
-    obj=M2C_FIELD(arg0,void**,0x4C);
+    obj=((void *)((Obj803FAC00 *)arg0)->f4C);
     M2C_FIELD(obj,s32*,0xEC)=M2C_FIELD(obj,s32*,0x10C);
     M2C_FIELD(obj,s32*,0xF0)=M2C_FIELD(obj,s32*,0x110);
     M2C_FIELD(obj,s32*,0xF4)=M2C_FIELD(obj,s32*,0x114);
@@ -681,7 +682,7 @@ void fn_80105B1C(void *arg0) {
     f32 fn_80381560(s32);
     f32 fn_8039E128(f32);
     Self *self = arg0;
-    void *obj;
+    Obj80406808 *obj;
     s32 a;
     void *b;
     s32 held;
@@ -733,7 +734,7 @@ void fn_80105B1C(void *arg0) {
             obj = self->obj;
             self->timer = 0;
             self->state = 2;
-            fn_801BFED8(obj, M2C_FIELD(obj, s16 *, 0x7E));
+            fn_801BFED8(obj, obj->f7E);
         }
         break;
     case 2:
@@ -742,32 +743,32 @@ void fn_80105B1C(void *arg0) {
             f32 z, y, x, k, bz, bx;
             obj = self->obj;
             k = lbl_80572668;
-            bx = M2C_FIELD(obj, f32 *, 0xBC);
-            bz = M2C_FIELD(obj, f32 *, 0xC4);
+            bx = obj->fBC;
+            bz = obj->fC4;
             x = bx + k;
             z = bz + lbl_80572634;
-            y = M2C_FIELD(obj, f32 *, 0xC0) + lbl_80572634;
-            M2C_FIELD(obj, f32 *, 0xBC) = x;
-            M2C_FIELD(obj, f32 *, 0xC0) = y;
-            M2C_FIELD(obj, f32 *, 0xC4) = z;
-            M2C_FIELD(obj, f32 *, 0xC8) = lbl_80572638;
-            M2C_FIELD(obj, u32 *, 0xA4) |= 0x2000000;
-            M2C_FIELD(obj, u32 *, 0xB0) |= 0x40;
+            y = obj->fC0 + lbl_80572634;
+            obj->fBC = x;
+            obj->fC0 = y;
+            obj->fC4 = z;
+            obj->fC8 = lbl_80572638;
+            obj->fA4 |= 0x2000000;
+            obj->fB0 |= 0x40;
         } else {
             f32 z, y, x, k, bz, bx;
             obj = self->obj;
             k = lbl_8057266C;
-            bx = M2C_FIELD(obj, f32 *, 0xBC);
-            bz = M2C_FIELD(obj, f32 *, 0xC4);
+            bx = obj->fBC;
+            bz = obj->fC4;
             x = bx + k;
             z = bz + lbl_80572634;
-            y = M2C_FIELD(obj, f32 *, 0xC0) + lbl_80572634;
-            M2C_FIELD(obj, f32 *, 0xBC) = x;
-            M2C_FIELD(obj, f32 *, 0xC0) = y;
-            M2C_FIELD(obj, f32 *, 0xC4) = z;
-            M2C_FIELD(obj, f32 *, 0xC8) = lbl_80572638;
-            M2C_FIELD(obj, u32 *, 0xA4) |= 0x2000000;
-            M2C_FIELD(obj, u32 *, 0xB0) |= 0x40;
+            y = obj->fC0 + lbl_80572634;
+            obj->fBC = x;
+            obj->fC0 = y;
+            obj->fC4 = z;
+            obj->fC8 = lbl_80572638;
+            obj->fA4 |= 0x2000000;
+            obj->fB0 |= 0x40;
         }
         if (self->timer < 0x50) {
             if (self->timer < 10) {
@@ -792,12 +793,12 @@ void fn_80105B1C(void *arg0) {
         fn_801C8D28(self->obj);
         fn_801CBE8C((s32)self->obj);
         obj = self->obj;
-        M2C_FIELD(obj, u32 *, 0xA4) |= 0x2000000;
-        M2C_FIELD(obj, u32 *, 0xB0) |= 0x40;
+        obj->fA4 |= 0x2000000;
+        obj->fB0 |= 0x40;
         fn_801C6614(self->obj);
         self->flags |= 0x8000000;
         obj = self->obj;
-        if (M2C_FIELD(obj, s16 *, 0x74) == M2C_FIELD(obj, s16 *, 0x72) && fn_801B4334((s32)obj, 0x43)) {
+        if (obj->f74 == obj->f72 && fn_801B4334((s32)obj, 0x43)) {
             fn_801B4074((s32)self->obj, 0x43, 100, 1);
         }
         self->flags |= 0x8000000;

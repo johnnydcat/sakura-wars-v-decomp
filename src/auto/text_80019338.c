@@ -1,5 +1,6 @@
 /* Functions from 0x80019338 to 0x80019544, a part of text_80017464.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/S80019320.h"
 /* structs of this unit (struct conversion, hgen) */
 
 s32 fn_8000D760(s32);
@@ -102,7 +103,7 @@ s32 fn_800193F8(void) {
 s32 fn_8001941C(s32 arg0) {
     extern void *lbl_8056FD70;
     if (lbl_8056FD70 != NULL) {
-        M2C_FIELD(lbl_8056FD70, s32 *, 0x2F64) = 0;
+        ((S80019320 *)lbl_8056FD70)->f2F64 = 0;
         fn_80019320(lbl_8056FD70, arg0);
         return 1;
     }
@@ -112,7 +113,7 @@ s32 fn_8001941C(s32 arg0) {
 s32 fn_80019464(void) {
     extern void *lbl_8056FD70;
     if (lbl_8056FD70 != NULL) {
-        M2C_FIELD(lbl_8056FD70, s32 *, 0x2F70) = 1;
+        ((S80019320 *)lbl_8056FD70)->f2F70 = 1;
         fn_80019320(lbl_8056FD70, 1);
         return 1;
     }

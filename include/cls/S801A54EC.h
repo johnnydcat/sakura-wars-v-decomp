@@ -2,7 +2,9 @@
 #define CLS_S801A54EC_H
 /* S801A54EC: first parameter of fn_801BC0DC, fn_801C11E8, fn_801C123C */
 #define S801A54EC_MEMBERS \
-    u8 p0[0x48]; \
+    u8 p0[0x4]; \
+    u32 f4; \
+    u8 p8[0x40]; \
     s32 f48; \
     u8 p4C[0x20]; \
     s16 f6C; \

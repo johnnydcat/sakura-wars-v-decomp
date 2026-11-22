@@ -4,6 +4,7 @@
 #include "cls/Obj80406808.h"
 #include "cls/S801B3040.h"
 #include "cls/Obj803EC3F8.h"
+#include "cls/Obj803FD3A0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* R_fn_801B4334: object returned by fn_801B4334 (s52) */
 #define R_fn_801B4334_MEMBERS \
@@ -621,9 +622,9 @@ extern "C" void fn_80120950(void *arg0) {
         }
         p += 4;
     }
-    time = M2C_FIELD(self, s32 *, 0xD8);
+    time = ((Obj803FF070 *)self)->fD8;
     if (time >= 0) {
-        M2C_FIELD(self, s32 *, 0xD8) = time + 1;
+        ((Obj803FF070 *)self)->fD8 = time + 1;
         fade = 0.0f;
         k = 0;
         n = 0;
@@ -635,7 +636,7 @@ extern "C" void fn_80120950(void *arg0) {
             case 1:
             case 2:
             case 3:
-                if (M2C_FIELD(self, s32 *, 0xD8) == M2C_FIELD(self + k * 4, s32 *, 0xC4) + 0x1A) {
+                if (((Obj803FF070 *)self)->fD8 == M2C_FIELD(self + k * 4, s32 *, 0xC4) + 0x1A) {
                     for (j = 0; j < 3; j++) {
                         p = self + (n + j) * 4;
                         if (M2C_FIELD(p, void **, 0x88) != NULL) {
@@ -646,7 +647,7 @@ extern "C" void fn_80120950(void *arg0) {
                 }
                 break;
             case 4:
-                if (M2C_FIELD(self, s32 *, 0xD8) == M2C_FIELD(self + k * 4, s32 *, 0xC4) + 0x20) {
+                if (((Obj803FF070 *)self)->fD8 == M2C_FIELD(self + k * 4, s32 *, 0xC4) + 0x20) {
                     for (j = 0; j < 3; j++) {
                         p = self + (n + j) * 4;
                         if (M2C_FIELD(p, void **, 0x88) != NULL) {
@@ -655,10 +656,10 @@ extern "C" void fn_80120950(void *arg0) {
                         }
                     }
                 }
-                if (M2C_FIELD(self, s32 *, 0xD8) == M2C_FIELD(self + k * 4, s32 *, 0xC4) + 0x3A) {
+                if (((Obj803FF070 *)self)->fD8 == M2C_FIELD(self + k * 4, s32 *, 0xC4) + 0x3A) {
                     ActorVt_v44(((Obj803FF070 *)self)->f4C, 0xF, 0);
                 }
-                if (M2C_FIELD(self, s32 *, 0xD8) == M2C_FIELD(self + k * 4, s32 *, 0xC4) + 0x3C) {
+                if (((Obj803FF070 *)self)->fD8 == M2C_FIELD(self + k * 4, s32 *, 0xC4) + 0x3C) {
                     p = self + off;
                     if (M2C_FIELD(p, void **, 0x88) != NULL) {
                         M2C_FIELD(M2C_FIELD(p, void **, 0x88), s32 *, 0x104) = c;
@@ -890,8 +891,8 @@ extern "C" void fn_80120BCC(Obj803FDBC0 *arg0, s32 arg1) {
             fn_8011A72C(*slot, &desc, 1);
             M2C_FIELD(*slot, s32 *, 0xF8) = 0xC350;
             p=*slot;
-            M2C_FIELD(p, s32 *, 0x100) = 0x13;
-            M2C_FIELD(p, s32 *, 0x108) = 0;
+            ((Obj803FD3A0 *)p)->f100 = 0x13;
+            ((Obj803FD3A0 *)p)->f108 = 0;
             fn_8011AFD0(*slot, 0.0f);
             M2C_FIELD(*slot, u32 *, 0x50) |= 4;
         }
@@ -957,8 +958,8 @@ extern "C" void fn_80120BCC(Obj803FDBC0 *arg0, s32 arg1) {
                 fn_8011A72C(M2C_FIELD(slot, void **, 0x88), &desc, 1);
                 M2C_FIELD(M2C_FIELD(slot, void **, 0x88), s32 *, 0xF8) = 0xC350;
                 p=M2C_FIELD(slot,void**,0x88);
-                M2C_FIELD(p, s32 *, 0x100) = 0xF;
-                M2C_FIELD(p, s32 *, 0x108) = 0;
+                ((Obj803FD3A0 *)p)->f100 = 0xF;
+                ((Obj803FD3A0 *)p)->f108 = 0;
                 M2C_FIELD(M2C_FIELD(slot, void **, 0x88), s32 *, 0xFC) = GetActorEffectId17888(OWN, 0x43, 9);
                 actorScale=M2C_FIELD(chara,f32*,0x298);
                 fn_8011AFD0(M2C_FIELD(slot,void**,0x88),actorScale);
@@ -1149,7 +1150,7 @@ void fn_80121F40(Obj803FDB38 *arg0,s32 arg1) {
  }
  if(!manager || !value)return;
  for(i=0,offset=0;i<(u32)arg0->fA8;offset+=4,i++){
- actor=M2C_FIELD(M2C_FIELD(arg0,void**,0xA4),void**,offset);
+ actor=M2C_FIELD(((void *)arg0->fA4),void**,offset);
  fn_801C8D28(actor);
  height=20.0f+M2C_FIELD(actor,f32*,0x298);
  effect=fn_801B3700(arg0->f4C,value,0xC35A,0);

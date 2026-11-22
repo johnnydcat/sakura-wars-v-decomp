@@ -232,7 +232,7 @@ void *fn_800E15CC(Obj803EDC48 *arg0, s32 arg1, s32 arg2) {
     arg0->f38 = arg2;
     arg0->f3C = 0;
     arg0->f40 = 0;
-    M2C_FIELD(arg0, s32 *, 0x44) = 0;
+    arg0->f44 = 0;
     arg0->f48 = 0.0f;
     arg0->f4C = 0.0f;
     arg0->f50 = 0.0f;
@@ -251,7 +251,7 @@ fn_80011CE8(0,arg0->f48);
 fn_80011CE8(1,arg0->f4C);
 value=arg0->f50;
 fn_80294250(fn_802939F0(),0,value);
-obj=M2C_FIELD(arg0,VTask **,0x44);
+obj=((VTask *)arg0->f44);
 if(obj!=NULL) {
 obj->v11();
 arg0->f44=NULL;
@@ -362,9 +362,9 @@ void fn_800E1720(Obj803EDC48 *arg0) {
         p = fn_802939F0();
         r = ((s32)((Obj803ECB10 *)p)->f24);
         if (((Obj803ECB10 *)p)->f28 >= r) {
-            f = M2C_FIELD(p, f32 *, 0x20);
+            f = ((Obj803ECB10 *)p)->f20;
         } else {
-            f = M2C_FIELD(p, f32 *, 0x1C) + ((f32) ((Obj803ECB10 *)p)->f28 * (M2C_FIELD(p, f32 *, 0x20) - M2C_FIELD(p, f32 *, 0x1C))) / (f32) r;
+            f = M2C_FIELD(p, f32 *, 0x1C) + ((f32) ((Obj803ECB10 *)p)->f28 * (((Obj803ECB10 *)p)->f20 - M2C_FIELD(p, f32 *, 0x1C))) / (f32) r;
         }
         arg0->f50 = f;
         fn_80011CE8(0, 0.0f);

@@ -342,7 +342,7 @@ s32 fn_800B7C78(S800B7980 *arg0, f32 farg0) {
 
     t = farg0 * arg0->f20;
     for (i = 0; i < arg0->f1C - 1; i++) {
-        t -= M2C_FIELD(arg0, Entry **, 0x14)[i].unk4;
+        t -= ((Entry *)arg0->f14)[i].unk4;
         if (t < 0.0f) {
             break;
         }

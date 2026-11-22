@@ -379,7 +379,7 @@ extern "C" void fn_80096AF8(Obj803EAD90 *arg0, s32 arg1, void *arg2, s32 arg3) {
     if (arg1 != 0) {
         obj = 0;
         if (M2C_FIELD(arg2, s32 *, 4) >= 0) {
-            obj = (Obj *) fn_80096314(M2C_FIELD(arg1, void **, 0x40), M2C_FIELD(arg2, s32 *, 4));
+            obj = (Obj *) fn_80096314(((Obj803EADA0 *)arg1)->f40, M2C_FIELD(arg2, s32 *, 4));
             if (obj == 0 || obj->accepts(M2C_FIELD(arg2, s32 *, 0)) == 0) {
                 goto fail;
             }
@@ -565,7 +565,7 @@ void *fn_80097004(Obj803EADA0 *arg0, s32 arg1, s32 arg2) {
     }
     arg0->f40 = p;
     for (i = 0; i < arg2; i++) {
-        M2C_FIELD(arg0, struct Slot ***, 0x38)[i] = &M2C_FIELD(arg0, struct Slot **, 0x34)[i];
+        arg0->f38[i] = &M2C_FIELD(arg0, struct Slot **, 0x34)[i];
     }
     return arg0;
 }
@@ -644,7 +644,7 @@ void fn_80097380(Obj803EADA0 *arg0) {
     }
     if (arg0->f160 <= 0.0f) {
         arg0->f160 = 0.0f;
-        M2C_FIELD(arg0, s32 *, 4) &= 0x7FFFFFFF;
+        arg0->f4 &= 0x7FFFFFFF;
     }
 }
 
@@ -681,8 +681,8 @@ void fn_800974A4(void *arg0) {
     s32 start;
 
     for (; i < ((Obj803EADA0 *)arg0)->f3C; i++) {
-        item = fn_80096C94(*(void **) (M2C_FIELD(arg0, u8 **, 0x38) + ofs));
-        start = M2C_FIELD(*(void **) (M2C_FIELD(arg0, u8 **, 0x38) + ofs), s32 *, 0x20);
+        item = fn_80096C94(*(void **) (((u8 *)((Obj803EADA0 *)arg0)->f38) + ofs));
+        start = M2C_FIELD(*(void **) (((u8 *)((Obj803EADA0 *)arg0)->f38) + ofs), s32 *, 0x20);
         if (start >= 0) {
             value = start;
         }

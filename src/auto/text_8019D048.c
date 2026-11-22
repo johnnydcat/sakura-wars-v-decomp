@@ -4,6 +4,7 @@
 #include "cls/S8019E6A8.h"
 #include "cls/Obj80405F50.h"
 #include "cls/Obj80406FD8.h"
+#include "cls/S800951E0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_Actor_SetPosFrom_8019D048: first parameter of Actor_SetPosFrom, Actor_SetRotFrom (merged: same object) */
 #define S_Actor_SetPosFrom_8019D048_MEMBERS \
@@ -985,7 +986,7 @@ arg0->f58=2;
 }
 wait: {
 task=fn_80095D1C(0x1002);
-if(!(M2C_FIELD(task,u32*,4)&0x80000000)){
+if(!(((S800951E0 *)task)->f4&0x80000000)){
 sp18=0.0f;sp1C=0;
 fn_8009442C(task,0x10021000,&sp1C,&sp18);
 arg0->f58=0;arg0->f4|=0x20000002;
@@ -1023,14 +1024,14 @@ index2=arg0->f68;arg0->f4&=~1;list2=arg0->f64;
 if(index2>=0 && (u32)index2<fn_800B0960(list2)){
 task=fn_80095D1C(0x1000);
 text=(char*)fn_800B09F4(list2,arg0->f68);
-old=M2C_FIELD(task,void**,0xBC);
+old=((S800951E0 *)task)->fBC;
 if(old && --M2C_FIELD(old,s32*,8)==0)fn_8037D0E8(old,0);
 if(text && *text){
 len=strlen((char*)text);
 if(!text || len<=0)result=0;
 else result=fn_803ACD98((u8*)task+0xBC,(char*)text,len,0);
-M2C_FIELD(task,void**,0xBC)=result;
-}else M2C_FIELD(task,void**,0xBC)=0;
+((S800951E0 *)task)->fBC=result;
+}else ((S800951E0 *)task)->fBC=0;
 sp8=arg0->f74;spC=0;sp10=0;sp14=0;
 entry=fn_80094540(task,0x10001000,&sp14,&sp10,&spC,&sp8);
 arg0->f5C=entry;

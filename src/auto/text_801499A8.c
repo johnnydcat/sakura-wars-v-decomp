@@ -3,6 +3,7 @@
 #include "cls/Obj804018F0.h"
 #include "cls/Obj80401BA0.h"
 #include "cls/Obj803EC450.h"
+#include "cls/S801A67E0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* T8014A344_p: object behind fn_8014A344:p (inferred from its accesses, s51) */
 #define T8014A344_p_MEMBERS \
@@ -507,7 +508,7 @@ if(!actor_ready(a)) return 0;
 if(fn_801C128C(a)) return 0;
 defaults[0]=1;defaults[1]=1;
 arg1=arg1?arg1:defaults;
-state=M2C_FIELD(a,s32 *,0x3F8);
+state=((S801A67E0 *)a)->f3F8;
 if(arg1[1] && (u32)(state-6)>3 && state!=4) return 0;
 p=lbl_8056FFBC;
 busy=0;

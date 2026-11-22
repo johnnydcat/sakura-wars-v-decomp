@@ -411,12 +411,12 @@ void fn_801CE230(Obj80407208 *arg0);
 
 void fn_801CE230(Obj80407208 *arg0) {
 
-    M2C_FIELD(arg0, s32 *, 0x34) = 0;
+    arg0->f34 = 0;
     arg0->f38 = 0;
     arg0->f50 = 0.0f;
     arg0->f54 = 0;
     arg0->f58 = 0;
-    M2C_FIELD(arg0, s32 *, 0x4C) = 0;
+    arg0->f4C = 0;
 }
 
 #pragma cplusplus on
@@ -437,10 +437,10 @@ extern "C" void fn_801CE254(Obj80407208 *arg0) {
         fn_80010E90(arg0->f38, 0);
         arg0->f38 = 0;
     }
-    child = M2C_FIELD(arg0, ActorVt **, 0x4C);
+    child = ((ActorVt *)arg0->f4C);
     if (child != NULL) {
         child->v11();
-        M2C_FIELD(arg0, s32 *, 0x4C) = 0;
+        arg0->f4C = 0;
     }
     arg0->f4 &= 0xFFFF0000;
 }
@@ -711,7 +711,7 @@ extern "C" void fn_801CEC60(Obj80407208 *arg0) {
         fn_8037EDD0(arg0->f38, fn_800AC05C(arg0->f4C), size);
         fn_803AD26C(sp8);
         fn_803AD27C(sp8, arg0->f38);
-        obj = M2C_FIELD(arg0, V **, 0x4C);
+        obj = ((V *)arg0->f4C);
         if (obj != NULL) {
             obj->v11();
             arg0->f4C = NULL;

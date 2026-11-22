@@ -19,7 +19,7 @@ typedef struct Obj80405DD8 { Obj80405DD8_MEMBERS } Obj80405DD8;
     void *f24; \
     u8 p28[0xC]; \
     void *f34; \
-    void *f38; \
+    struct Obj80406E20 *f38; \
     s16 f3C; \
     s16 f3E; \
     s16 f40; \

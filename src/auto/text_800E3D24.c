@@ -814,7 +814,7 @@ M2C_UNK fn_800C11BC(void*);s32 fn_800C11D4(void*);void fn_800C1188(void*,s32);
 M2C_UNK fn_800C9F70(s32);
 void fn_8009429C(void*,s32*);
 
-if(!(M2C_FIELD(arg0,volatile u32*,4)&0x8000))return;
+if(!(((volatile Obj803F72C0 *)arg0)->f4&0x8000))return;
 switch(((T800E4A6C_arg0 *)arg0)->f58){
 case 0:
 ((Obj803F72C0 *)arg0)->f9C=((Obj803F72C0 *)arg0)->f38/9;

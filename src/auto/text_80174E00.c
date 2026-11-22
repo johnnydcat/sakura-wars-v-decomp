@@ -5,6 +5,7 @@
 #include "cls/S80175A60.h"
 #include "cls/Obj803E70C4.h"
 #include "cls/S800AA4B4.h"
+#include "cls/S8019F284.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S801750D8: first parameter of fn_801750D8, fn_8017515C (merged: same object) */
 #define S801750D8_MEMBERS \
@@ -106,7 +107,7 @@ s32 fn_80174ED8(Obj804038C0 *arg0, void *arg1, void *arg2) {
         if (kind == 2) return 0;
     } else if (firstKind == 0 && arg0->f82 >= 0) {
         void *manager = (u8 *)lbl_8056FFBC + 0x64;
-        if (M2C_FIELD(manager, s32 *, 0x2C) != 0) {
+        if (((S8019F284 *)manager)->f2C != 0) {
             actor = lbl_8056FFE8 ? M2C_FIELD(lbl_8056FFE8, void **, 0x140) : NULL;
         } else {
             actor = fn_8019F284(manager, arg0->f82);

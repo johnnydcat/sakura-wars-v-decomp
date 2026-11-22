@@ -2,6 +2,7 @@
 #include "common.h"
 #include "cls/S800BF544.h"
 #include "cls/Obj803EC888.h"
+#include "cls/S80362BB0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S800BF478: first parameter of fn_800BF478 */
 #define S800BF478_MEMBERS \
@@ -296,9 +297,9 @@ fn_8000FB90(M2C_FIELD(arg0,s32 *,0x6c));
 fn_80363004(lbl_805709A0);
 mgr=lbl_805709A0;
 value=M2C_FIELD(arg0,u32 *,0x70);
-saved=M2C_FIELD(M2C_FIELD(mgr,void* *,0x120),u16 *,0x42);
+saved=M2C_FIELD(((S80362BB0 *)mgr)->f120,u16 *,0x42);
 fn_80362BB0(mgr);
-M2C_FIELD(M2C_FIELD(mgr,void* *,0x120),u16 *,0x42)=value&0xffff;
+M2C_FIELD(((S80362BB0 *)mgr)->f120,u16 *,0x42)=value&0xffff;
 {
 u32 restore=(u32)lbl_805709A0;
 fn_80362BB0((void *)restore);

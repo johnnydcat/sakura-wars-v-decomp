@@ -579,7 +579,7 @@ void fn_800805CC(S8007F7F8 *arg0) {
  if(node->f4&0x80000000)return;
  fn_8007FB18(arg0,arg0->f3C!=0);
  for(node=fn_8007F9D4(arg0,arg0->f44);node;node=fn_8007FA0C(arg0,node,arg0->f44)){
- if(M2C_FIELD(node,volatile u32*,4)&0x8000){
+ if(((volatile T8007F8AC_node *)node)->f4&0x8000){
  node->f4|=0x4000;
  switch(arg0->f34){
  case 0:fn_80094904(arg0,node,0x1061005);break;

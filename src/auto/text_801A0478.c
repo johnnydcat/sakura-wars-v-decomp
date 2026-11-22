@@ -537,7 +537,7 @@ extern "C" M2C_UNK fn_801A0730(s32 arg0) {
     flags = ((Obj80406260 *)arg0)->f4;
     ((Obj80406260 *)arg0)->f4 = flags & ~0x80000000;
     ((Obj80406260 *)arg0)->f48 = 0;
-    M2C_FIELD(arg0, s32 *, 4) &= ~0x20000000;
+    ((Obj80406260 *)arg0)->f4 &= ~0x20000000;
     return flags;
 }
 #pragma cplusplus reset
@@ -679,7 +679,7 @@ extern "C" s32 fn_801A0B1C(S801A0B1C *arg0, s32 arg1) {
     void *obj;
 
     fn_801A0730((s32) arg0);
-    if (!(M2C_FIELD(arg0, volatile u32 *, 4) & 1)) {
+    if (!(((volatile S801A0B1C *)arg0)->f4 & 1)) {
         self->state = 0;
         Actor_MarkStarted(arg0);
         return 0;

@@ -145,7 +145,7 @@ s32 fn_8004EE54(Obj803E6738 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
  fn_80022E60(arg0);
  p=(u32 **)arg0->f2C;
  x=*p[0];
- if(ABDA_SWAP32(x)<1U) { M2C_FIELD(arg0,u32*,0)|=0x40000000; return (s32)arg0; }
+ if(ABDA_SWAP32(x)<1U) { arg0->f0|=0x40000000; return (s32)arg0; }
  arg0->f30=0;
  arg0->f34=0.0f;
  return (s32)arg0;
@@ -215,7 +215,7 @@ void fn_8004F0B8(void *arg0) {
     M2C_UNK fn_80022D84(void *);
 
     if (fn_80022D84(arg0) == 0) {
-        M2C_FIELD(arg0, u32 *, 0) &= 0xEFFFFFFF;
+        ((Obj803E6738 *)arg0)->f0 &= 0xEFFFFFFF;
     }
 }
 

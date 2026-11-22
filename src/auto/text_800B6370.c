@@ -526,7 +526,7 @@ M2C_UNK fn_800B694C(Obj803EC450 *arg0) {
     arg0->f10 = lbl_803EC450;
     fn_800B6AC0(arg0);
     arg0->fF8 = zero;
-    M2C_FIELD(arg0, s32 *, 0xFC) = zero;
+    arg0->fFC = (void *)(zero);
     arg0->f100 = zero;
     arg0->f104 = zero;
     if (lbl_8056FE70 != 0) {
@@ -582,7 +582,7 @@ void fn_800B6AC0(Obj803EC450 *arg0) {
 
     fn_800B6B20((s32)arg0);
     arg0->fE4 = fn_8000FD20();
-    M2C_FIELD(arg0, void **, 0xF0) = (void *)0x8000C000;
+    arg0->fF0 = (u32)((void *)0x8000C000);
     arg0->fE8 = 0x7F;
     arg0->fEC = 0x7F;
     arg0->fDC = -1;
@@ -609,7 +609,7 @@ void fn_800B6B20(s32 arg0) {
        first store and a non-const one is an alias predecessor of that store with latency 2 (it is issued first
        and the store one cycle late). Volatile accesses keep their order with latenare both volatile, so the load is pinned just before the store. */
     z = lbl_80571DF8; o = *(volatile const f32 *)&lbl_80571DFC;
-    M2C_FIELD(arg0, volatile f32 *, 0xA4) = z; ((Obj803EC450 *)arg0)->f9C = ((Obj803EC450 *)arg0)->fA0 = z;
+    ((volatile Obj803EC450 *)arg0)->fA4 = z; ((Obj803EC450 *)arg0)->f9C = ((Obj803EC450 *)arg0)->fA0 = z;
     ((Obj803EC450 *)arg0)->fA8 = o;
     ((Obj803EC450 *)arg0)->fAC = ((Obj803EC450 *)arg0)->fB0 = ((Obj803EC450 *)arg0)->fB4 = z;
     ((Obj803EC450 *)arg0)->fB8 = o;
@@ -663,7 +663,7 @@ u64 value;
 u64 saved;
 void *mgr;
 fn_80362950(lbl_805709A0);
-M2C_FIELD(lbl_8056FE70,s32 *,0x884)=0;
+((S800B6758 *)lbl_8056FE70)->f884=0;
 fn_800B6D98((s32)arg0,1,0,lbl_803B94C0,3,1);
 if(arg0->fF0&0x2000) {
 fn_8000FC28(); fn_8000FB90(arg0->fE4); fn_80362950(lbl_805709A0);

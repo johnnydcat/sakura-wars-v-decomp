@@ -549,7 +549,7 @@ V4_CopyFloats(&player[1],&tempPlayer);
 if(!((ActorSpawnVt*)arg0)->v25()) return;
 if(arg0->f454!=M2C_FIELD(actor,u32*,0x454)) return;
 for(i=0,offset=0;i<arg0->f4D0;offset+=4,i++) {
-item=M2C_FIELD(M2C_FIELD(arg0,u8**,0x4cc),u8**,offset);
+item=M2C_FIELD(arg0->f4CC,u8**,offset);
 if(item[0]&2) continue;
 if(item[0]&1) {
 if(fn_801B3688(arg0,i)) {Actor_fn_801B3A84(arg0,i);fn_801A3434(item);}

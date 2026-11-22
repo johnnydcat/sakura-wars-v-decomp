@@ -1320,7 +1320,7 @@ M2C_UNK fn_803624D8(Obj80362 *arg0, s32 arg1) {
     s32 zero = 0;
     Obj80362 *head;
 
-    M2C_FIELD(arg0, s32 *, 4) = zero;
+    ((S803624D8 *)arg0)->f4 = zero;
     arg0->unk0 = 0x45534142;
     M2C_FIELD(arg0, s32 *, 8) = zero;
     M2C_FIELD(arg0, s32 *, 0xC) = zero;
@@ -1565,10 +1565,10 @@ s32 fn_803629D8(void *arg0) {
     u8 *self = arg0;
 
     fn_8037EDD0((s32) (self + 0xD0), ((T_lbl_805709A4 *)self)->f120, 0x50);
-    M2C_FIELD(self, void **, 0x120) = self + 0xD0;
+    ((T_lbl_805709A4 *)self)->f120 = (s32)(self + 0xD0);
     ((T_lbl_805709A4 *)self)->f124 = 0;
     fn_8037EDD0((s32) (self + 0x134), ((T_lbl_805709A4 *)self)->f180, 0x4C);
-    M2C_FIELD(self, void **, 0x180) = self + 0x134;
+    ((T_lbl_805709A4 *)self)->f180 = (s32)(self + 0x134);
     ((T_lbl_805709A4 *)self)->f184 = 0;
     if (((T_lbl_805709A4 *)self)->f194 != 0) {
         fn_803764B0(self, "Attr stack was left.");
@@ -1599,7 +1599,7 @@ s32 fn_80362AA4(s32 arg,s32 arg1,s32 arg2) {
  p->f0=0;
  m=arg0->unk1AC+(arg0->unk1B0<<1)*0x30;
  p->fC=m;
- M2C_FIELD(p,s32*,8)=arg0->unk1A8+arg0->unk1B0*16;
+ p->f8= (T_fn_80362AA4_p_f8 *)(arg0->unk1A8+arg0->unk1B0*16);
  fn_8039E270(m,M2C_FIELD(arg0->unk190,s32*,0x1C));
  arg0->unk1B0++;
  p->f8->f8=0;
@@ -1624,8 +1624,8 @@ void fn_80362BB0(S80362BB0 *arg0) {
         arg0->f124 = 0;
         temp_r3 = fn_80372F34(0x50);
         if (temp_r3 != 0) {
-            fn_8037EDD0(temp_r3, M2C_FIELD(arg0, s32 *, 0x120), 0x50);
-            M2C_FIELD(arg0, s32 *, 0x120) = temp_r3;
+            fn_8037EDD0(temp_r3, ((s32)arg0->f120), 0x50);
+            arg0->f120 = (void *)(temp_r3);
             return;
         }
         fn_803764B0(arg0, "prim buffer full.");

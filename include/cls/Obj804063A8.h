@@ -32,18 +32,22 @@
     u8 p8C[0x4]; \
     s32 f90; \
     s32 f94; \
-    u8 p98[0x4]; \
+    s32 f98; \
     s32 f9C; \
     s32 fA0; \
     u32 fA4; \
-    u8 pA8[0x8]; \
+    s32 fA8; \
+    s32 fAC; \
     u32 fB0; \
     s32 fB4; \
     s32 fB8; \
     f32 fBC; \
-    u8 pC0[0x10]; \
+    f32 fC0; \
+    f32 fC4; \
+    f32 fC8; \
+    f32 fCC; \
     f32 fD0; \
-    u8 pD4[0x4]; \
+    f32 fD4; \
     f32 fD8; \
     u8 pDC[0x10]; \
     s32 fEC; \
@@ -51,31 +55,44 @@
     s32 fF4; \
     s32 fF8; \
     s32 fFC; \
-    u8 p100[0x4]; \
+    s32 f100; \
     s32 f104; \
-    u8 p108[0x14]; \
+    s32 f108; \
+    u8 p10C[0x10]; \
     f32 f11C; \
-    u8 p120[0x8]; \
+    f32 f120; \
+    f32 f124; \
     f32 f128; \
-    u8 p12C[0x4]; \
+    f32 f12C; \
     f32 f130; \
-    u8 p134[0x4]; \
+    f32 f134; \
     f32 f138; \
-    u8 p13C[0x48]; \
+    u8 p13C[0x44]; \
+    void *f180; \
     void *f184; \
-    u8 p188[0x4]; \
+    f32 f188; \
     f32 f18C; \
     f32 f190; \
-    u8 p194[0x8]; \
+    f32 f194; \
+    f32 f198; \
     f32 f19C; \
-    u8 p1A0[0x4]; \
+    f32 f1A0; \
     f32 f1A4; \
     void *f1A8; \
-    u8 p1AC[0x234]; \
+    u8 p1AC[0x40]; \
+    void *f1EC; \
+    u8 p1F0[0x1C4]; \
+    s32 f3B4; \
+    u8 p3B8[0x28]; \
     void *f3E0; \
     u8 p3E4[0x70]; \
     u32 f454; \
-    u8 p458[0x74]; \
+    s32 f458; \
+    s32 f45C; \
+    u8 p460[0x44]; \
+    s32 f4A4; \
+    s32 f4A8; \
+    u8 p4AC[0x20]; \
     void * *f4CC; \
     u32 f4D0;
 typedef struct Obj804063A8 { Obj804063A8_MEMBERS } Obj804063A8;

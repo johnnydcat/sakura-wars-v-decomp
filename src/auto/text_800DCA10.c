@@ -234,13 +234,13 @@ void *fn_800DCA10(Obj803ED8C0 *arg0, s32 arg1) {
         var_r5 = fn_8001480C(temp_r3, 0);
     }
     arg0->f3C = var_r5;
-    M2C_FIELD(arg0, s32 *, 0x40) = 0;
+    arg0->f40 = 0;
     arg0->f44 = 0;
     arg0->f48 = 0;
     M2C_FIELD(var_r5, f32 *, 0x30) = 26.0f;
     M2C_FIELD(var_r5, f32 *, 0x34) = 12.0f;
     arg0->f4 = 0;
-    M2C_FIELD(arg0, s32 *, 4) |= 0x80000000;
+    arg0->f4 |= 0x80000000;
     return arg0;
 }
 
@@ -344,7 +344,7 @@ if(!fn_8001B544(arg0->f44)) break;
 arg0->f4&=0x7fffffff;
 if(arg0->f48) arg0->f4|=0x04000000;
 lbl_8056FEE8=1;
-M2C_FIELD(arg0,VObj10**,0x40)->v11();
+((VObj10 *)arg0->f40)->v11();
 arg0->f40=0;
 arg0->f34=11;
 }

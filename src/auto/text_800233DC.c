@@ -334,7 +334,7 @@ void *fn_800238DC(Obj803E51C0 *arg0) {
     arg0->f10 = 0;
     arg0->f14 = 0;
     arg0->f18 = 0;
-    M2C_FIELD(arg0, s32 *, 0) &= 0x3FFFFFFF;
+    arg0->f0 &= 0x3FFFFFFF;
     return arg0;
 }
 
@@ -402,7 +402,7 @@ node=(void*)fn_8037D2CC(lbl_8056FDA0,12,0);
 if(node) {
 ((T_fn_80023A38_slot_f8 *)node)->f0=arg1;
 ((T_fn_80023A38_slot *)slot)->f8->f4=arg2();
-M2C_FIELD(((T_fn_80023A38_slot *)slot)->f8,s32*,8)=0;
+((T_fn_80023A38_slot *)slot)->f8->f8=0;
 }
 } else {
 while(((T_fn_80023A38_slot_f8 *)p)->f8) {
@@ -414,7 +414,7 @@ node=(void*)fn_8037D2CC(lbl_8056FDA0,12,0);
 if(node) {
 ((T_fn_80023A38_slot_f8 *)node)->f0=arg1;
 ((T_fn_80023A38_slot_f8 *)p)->f8->f4=arg2();
-M2C_FIELD(((T_fn_80023A38_slot_f8 *)p)->f8,s32*,8)=0;
+((T_fn_80023A38_slot_f8 *)p)->f8->f8=0;
 }
 }
 return 1;

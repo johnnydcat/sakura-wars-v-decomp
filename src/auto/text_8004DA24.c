@@ -184,9 +184,9 @@ void fn_8004DB74(Obj803E6678 *arg0) {
         fn_8004DE4C(arg0);
         raw = M2C_FIELD(arg0->f2C, u32 *, 0x10);
         arg0->f34 = arg0->f38 * fn_80022DB8(arg0, ABDA_SWAP32(raw));
-        M2C_FIELD(arg0, s32 *, 0) |= 0x10000000;
+        arg0->f0 |= 0x10000000;
     } else {
-        M2C_FIELD(arg0, s32 *, 0) |= 0x40000000;
+        arg0->f0 |= 0x40000000;
     }
 }
 
@@ -200,7 +200,7 @@ raw=M2C_FIELD(arg0->f2C,u32 *,0xC);
 if((s32)(((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)))==3 && 0.0f!=farg0) fn_8004DE4C(arg0);
 arg0->f34=arg0->f38*farg0+arg0->f34;
 }
-M2C_FIELD(arg0,s32 *,0)|=1;
+arg0->f0|=1;
 }
 }
 

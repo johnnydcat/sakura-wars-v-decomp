@@ -2,6 +2,9 @@
 #include "common.h"
 #include "cls/S80163DF0.h"
 #include "cls/Obj803DFE00.h"
+#include "cls/Obj803EC450.h"
+#include "cls/Obj803EC830.h"
+#include "cls/Obj80407188.h"
 /* structs of this unit (struct conversion, hgen) */
 /* Obj804033D0: vtable lbl_804033D0 (auto/text_80163DF0.c); ctor/dtor fn_80163F20; alloc size 0x5C; base Obj803DFE00 */
 #define Obj804033D0_MEMBERS \
@@ -60,7 +63,7 @@ void *fn_80163DF0(S80163DF0 *arg0, s32 arg1) {
     extern const f32 lbl_80573150;
     extern const f32 lbl_80573154;
     s32 idx;
-    void *obj;
+    Obj80403420 *obj;
     s32 res;
     u32 key = M2C_FIELD(arg0->f238, u32 *, 0x20);
 
@@ -78,11 +81,11 @@ void *fn_80163DF0(S80163DF0 *arg0, s32 arg1) {
         obj = fn_801645E4(obj, res, -1);
     }
     fn_80164EF0(obj);
-    M2C_FIELD(obj, s32 *, 0xE8) = arg1;
-    M2C_FIELD(obj, s32 *, 0xF0) |= 0x1000;
-    M2C_FIELD(obj, f32 *, 0x1F0) = lbl_80573150;
-    M2C_FIELD(obj, f32 *, 0x1F4) = lbl_80573150;
-    M2C_FIELD(obj, s32 *, 0x13C) |= 0x20;
+    obj->fE8 = arg1;
+    ((Obj80403420 *)obj)->fF0 |= 0x1000;
+    obj->f1F0 = lbl_80573150;
+    obj->f1F4 = lbl_80573150;
+    ((Obj80403420 *)obj)->f13C |= 0x20;
     idx = fn_801C173C(arg0);
     if (idx >= 0 && idx < fn_800B8B4C(obj)) {
         fn_80165394(obj, idx, 0, -1, lbl_80573154, lbl_80573154);
@@ -130,7 +133,7 @@ void *fn_80163FB0(void *arg0, s32 arg1) {
 void fn_80164018(void *arg0) {
     void fn_80164050(void *);
     fn_80164050(arg0);
-    M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) | 0x80000000);
+    ((Obj804033D0 *)arg0)->f18 = (s32) (((s32)((Obj804033D0 *)arg0)->f18) | 0x80000000);
 }
 
 #pragma cplusplus on
@@ -207,9 +210,9 @@ void fn_80164154(ResourceUpdate64154 *arg0) {
  arg0->state++;
  case 2:
  child=arg0->child;
- if(M2C_FIELD(child,u32*,4)&0x80000000) break;
- data=M2C_FIELD(child,s32*,0x3C);
- flags=M2C_FIELD(data,u32*,0x10);
+ if(((Obj80407188 *)child)->f4&0x80000000) break;
+ data=((Obj80407188 *)child)->f3C;
+ flags=((u32)((Obj803EC830 *)data)->f10);
  count=__rlwimi((flags>>8)&0xFF00,flags,8,24,31)|__rlwimi((flags<<8)&0xFF0000,flags,24,0,7);
  arg0->count=count>>1;
  arg0->items=(void**)fn_8000D7B8((count*2)&~3);
@@ -232,7 +235,7 @@ void fn_80164154(ResourceUpdate64154 *arg0) {
  ready=1;
  for(j=0;j<arg0->count;j++){
  child=arg0->items[j];
- if(child && !(M2C_FIELD(child,u32*,4)&0x20000000)){
+ if(child && !(((Obj80407188 *)child)->f4&0x20000000)){
  if(M2C_FIELD(arg0->items[j],u32*,4)&0x40000000){
  fn_8000ED4C(lbl_803C0808+0x49);fn_80164050(arg0);
  }
@@ -252,7 +255,7 @@ void fn_80164154(ResourceUpdate64154 *arg0) {
  break;
  case 5:
  child=arg0->child;
- if(!child || !(M2C_FIELD(child,u32*,4)&0x80000000)) fn_80164050(arg0);
+ if(!child || !(((Obj80407188 *)child)->f4&0x80000000)) fn_80164050(arg0);
  break;
  }
  return;

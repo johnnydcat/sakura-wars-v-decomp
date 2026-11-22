@@ -2,6 +2,7 @@
 #include "common.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj803ED438.h"
+#include "cls/S801A67E0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_Actor_SetPosFrom_801A1A18: first parameter of Actor_SetPosFrom, Actor_SetRotFrom (merged: same object) */
 #define S_Actor_SetPosFrom_801A1A18_MEMBERS \
@@ -450,7 +451,7 @@ s32 fn_801A1DEC(void) {
     BOOL check;
     void *p;
     void *q;
-    void *actor;
+    S801A67E0 *actor;
 
     if (M2C_FIELD(lbl_8056FFBC, s32 *, 0x10) != 0) {
         return 0;
@@ -477,14 +478,14 @@ s32 fn_801A1DEC(void) {
     if (actor == NULL) {
         return 0;
     }
-    check = fn_801CC084(M2C_FIELD(actor, s32 *, 0x94)) == 0;
+    check = fn_801CC084(actor->f94) == 0;
     if (!check) {
         return 0;
     }
     if (fn_801C128C(actor) != 0) {
         return 0;
     }
-    if (M2C_FIELD(actor, s32 *, 0x3F8) != 6 && M2C_FIELD(actor, s32 *, 0x3F8) != 9) {
+    if (actor->f3F8 != 6 && actor->f3F8 != 9) {
         return 0;
     }
     return 1;

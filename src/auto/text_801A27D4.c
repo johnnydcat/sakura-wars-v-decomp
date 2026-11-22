@@ -434,7 +434,7 @@ s32 fn_801A2A88(void *arg0, const char *arg1, s32 arg2, f32 farg0) {
     ((Obj80406370 *)arg0)->f148 = arg2;
     ((Obj80406370 *)arg0)->f144 = fn_80011C60(lbl_803C2D68, (void *) arg1, 1, 0);
     ((Obj80406370 *)arg0)->f3C = farg0;
-    fn_80381444(&M2C_FIELD(arg0, char *, 0x44), arg1);
+    fn_80381444((char *)&((Obj80406370 *)arg0)->f44, arg1);
     ((Obj80406370 *)arg0)->f34 = 1;
     ((Obj80406370 *)arg0)->f38 = 1;
     fn_8000ECA8((const char *) lbl_803C2D68 + 0x39, (s32) arg0 + 0x44, farg0);

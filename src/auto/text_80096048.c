@@ -137,9 +137,9 @@ void *fn_80096184(Obj803EACF8 *arg0, s32 arg1) {
 
     fn_800177E8(arg0, arg1);
     arg0->f10 = lbl_803EACF8;
-    M2C_FIELD(arg0, s32 *, 0x38) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x34) = 0;
-    M2C_FIELD(arg0, s32 *, 4) |= 0x20000000;
+    arg0->f38 = (void *)(arg1);
+    arg0->f34 = 0;
+    arg0->f4 |= 0x20000000;
     arg0->f0 = 0x4D524E4D;
     return arg0;
 }
@@ -198,7 +198,7 @@ s32 fn_80096314(S80096314 *arg0, s32 arg1) {
 #pragma cplusplus on
 void fn_80096344(Obj803EACF8 *arg0, s32 arg1) {
     AttachEntry *prev = 0;
-    AttachEntry *e = M2C_FIELD(arg0, AttachEntry **, 0x34);
+    AttachEntry *e = ((AttachEntry *)arg0->f34);
 
     while (e != 0) {
         if (e->id == arg1) {
@@ -221,7 +221,7 @@ void fn_800963D8(Obj803EACF8 *arg0) {
     AttachEntry *e;
     AttachEntry *next;
 
-    e = M2C_FIELD(arg0, AttachEntry **, 0x34);
+    e = ((AttachEntry *)arg0->f34);
     while (e != 0) {
         next = e->next;
         fn_8009753C(arg0->f38, e->id);
@@ -238,7 +238,7 @@ extern "C" void fn_80096458(Obj803EACF8 *arg0) {
     u32 flags;
 
     if (arg0->f4 & 0x80000000) {
-        e = M2C_FIELD(arg0, AttachEntry **, 0x34);
+        e = ((AttachEntry *)arg0->f34);
         while (e != 0) {
             next = e->next;
             flags = M2C_FIELD(e->obj, u32 *, 4);

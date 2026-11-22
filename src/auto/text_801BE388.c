@@ -2,6 +2,7 @@
 #include "common.h"
 #include "cls/S801BE6E0.h"
 #include "cls/Obj80406E20.h"
+#include "cls/S801A67E0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_ActorHasFlag100_801BE388: first parameter of ActorHasFlag100 */
 #define S_ActorHasFlag100_801BE388_MEMBERS \
@@ -371,8 +372,8 @@ extern "C" void fn_801BE51C(Obj803FB980 *arg0) {
     arg0->fB0 |= 0x40;
     arg0->f46C = NULL;
     arg0->f470 = -1;
-    M2C_FIELD(arg0, u32 *, 0xAC) &= ~2;
-    M2C_FIELD(arg0, u32 *, 0x54) |= 0x10000;
+    arg0->fAC &= ~2;
+    arg0->f54 |= 0x10000;
     if (fn_801BFF68(arg0, 1) != 0) {
         ((ActorVt *) arg0)->v48();
     }
@@ -474,13 +475,13 @@ extern "C" { static inline void Body801C4808(S_Body801C4808_801BE388 *arg0) {
     i = 0;
     for (; i < count; walk++, i++) {
         obj = (void *) fn_8019F284((u8 *) lbl_8056FFBC + 0x64, *walk);
-        offset = M2C_FIELD(obj, s16 *, 0x8A) + fn_80169618(M2C_FIELD(lbl_8056FFBC, s32 *, 0x50), M2C_FIELD(obj, s32 *, 0x94));
-        height = M2C_FIELD(obj, s16 *, 0x84);
+        offset = ((S801A67E0 *)obj)->f8A + fn_80169618(M2C_FIELD(lbl_8056FFBC, s32 *, 0x50), ((S801A67E0 *)obj)->f94);
+        height = ((S801A67E0 *)obj)->f84;
         total = fn_801C0C48(obj) + (height + offset);
         cfg = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
         t = fn_801A64EC(obj, 3);
         cur = (M2C_FIELD(cfg, s32 *, 0x1D4) - total) - fn_800B4718((void *) t);
-        M2C_FIELD(obj, s32 *, 0x98) = cur;
+        ((S801A67E0 *)obj)->f98 = cur;
         if (cur < min) min = cur;
     }
     while ((v = M2C_FIELD(lbl_8056FF68, s32 *, 0x10)) <= min) {
@@ -491,7 +492,7 @@ extern "C" { static inline void Body801C4808(S_Body801C4808_801BE388 *arg0) {
     x = t & ~(t >> 31);
     for (j = 0; j < count; j++) {
         obj = (void *) fn_8019F284((u8 *) lbl_8056FFBC + 0x64, *base);
-        M2C_FIELD(obj, s32 *, 0x98) -= x;
+        ((S801A67E0 *)obj)->f98 -= x;
         base++;
     }
     if (lbl_8056FF6C == 0) M2C_FIELD(lbl_8056FF68, s32 *, 0x10) -= x;

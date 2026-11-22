@@ -299,7 +299,7 @@ arg0->f10 = lbl_80405A08;
 arg0->f34 = &lbl_80405A08[14];
 arg0->f0=0x44525547;
 p=M2C_FIELD(lbl_8056FFBC,void **,0x50);
-if(p==NULL) value=0; else value=M2C_FIELD(p,s32 *,0x1F8);
+if(p==NULL) value=0; else value=((Obj80406E20 *)p)->f1F8;
 p=arg0->f4C;
 ((Obj80406808 *)p)->fA0+=value;
 fn_801B1148((s32)arg0->f4C,20,0,-1);
@@ -346,7 +346,7 @@ void fn_80194F2C(Obj80405A08 *arg0) {
         temp = fn_801C113C((void *)((s32)arg0->f4C)) == 1;
         if (temp == 0) {
             temp_r4 = arg0->f4C;
-            if (M2C_FIELD(M2C_FIELD(temp_r4, void **, 0x1A8), s32 *, 0x48) == 0) {
+            if (M2C_FIELD(temp_r4->f1A8, s32 *, 0x48) == 0) {
                 var_r0 = 1;
             } else {
                 var_r0 = (s32)temp_r4->fB0 & 0x80000000;

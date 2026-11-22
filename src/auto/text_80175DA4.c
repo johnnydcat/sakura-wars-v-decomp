@@ -111,7 +111,7 @@ void *fn_80175E0C(s32 arg0) {
         M2C_FIELD(temp_r3, s32 *, 0x2A0) = 0;
         M2C_FIELD(temp_r3, s32 *, 0x29C) = 0;
         M2C_FIELD(temp_r3, s32 *, 0x2AC) = 0;
-        M2C_FIELD(temp_r3, s32 *, 0x2B0) = 0;
+        ((Obj80403C88 *)temp_r3)->f2B0 = 0;
         fn_8019A248((s32) temp_r3 + 0x2C0, arg0);
         M2C_FIELD(temp_r3, void **, 0) = lbl_80403C88;
         M2C_FIELD(temp_r3, void **, 0x2C0) = (char *) lbl_80403C88 + 0x1C;

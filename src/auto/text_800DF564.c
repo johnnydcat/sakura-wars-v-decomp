@@ -273,7 +273,7 @@ void fn_800DF6A4(Obj803EDB08 *arg0) {
  fn_8001941C(1);
  if(!((void *)arg0->f4C)) {
  p=fn_8001787C(0x80); if(p) p=fn_8000A7C0(p,arg0,0,lbl_803BA678,lbl_803BA678+13,3);
- M2C_FIELD(arg0,void **,0x4C)=p;
+ arg0->f4C= (s32)(p);
  }
  arg0->f34=2; arg0->f38=0;
  case 2:

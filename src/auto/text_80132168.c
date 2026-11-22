@@ -283,8 +283,8 @@ void fn_80132330(Obj803FF400 *arg0) {
             base += step;
         }
         actor->f4CC = base - actor->fF0;
-        fn_8039E9C0(sp8, fn_8036B098(M2C_FIELD(actor, s32 *, 0x1A8), 2), step);
-        fn_8036B10C(M2C_FIELD(actor, s32 *, 0x1A8), 2, sp8);
+        fn_8039E9C0(sp8, fn_8036B098(((s32)actor->f1A8), 2), step);
+        fn_8036B10C(((s32)actor->f1A8), 2, sp8);
     } else {
         if ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000) dt = 0.0f;
         else dt = M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
@@ -338,7 +338,7 @@ arg0->fA8=M2C_FIELD(obj,f32 *,0x4B8);
 d=fn_8039DF9C(M2C_FIELD(obj,f32 *,0xBC)-p->fBC,M2C_FIELD(obj,f32 *,0xC4)-p->fC4);
 p=arg0->f4C;
 base=p->f264;
-arg0->f88=4.0f*(d/(M2C_FIELD(p,f32 *,0x3A4)-base))+1.0f;
+arg0->f88=4.0f*(d/(p->f3A4-base))+1.0f;
 return arg0;
 }
 

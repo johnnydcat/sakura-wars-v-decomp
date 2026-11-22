@@ -823,16 +823,16 @@ f32 fn_80203544(void *arg0, void *arg1, void *arg2) {
     if (arg1 == NULL || arg2 == NULL) {
         return 0.0f;
     }
-    if (M2C_FIELD(arg1, s16 *, 2) == 0 && ((T80203544_arg2 *)arg2)->f2 == 0) {
+    if (((T80203544_arg1 *)arg1)->f2 == 0 && ((T80203544_arg2 *)arg2)->f2 == 0) {
         if (((T80203544_arg1 *)arg1)->f0 == ((T80203544_arg2 *)arg2)->f0) {
             return 14.0f;
         }
         return 27.0f;
     }
-    if (M2C_FIELD(arg1, s16 *, 2) == 0 && ((T80203544_arg2 *)arg2)->f2 == 1) {
+    if (((T80203544_arg1 *)arg1)->f2 == 0 && ((T80203544_arg2 *)arg2)->f2 == 1) {
         return 53.0f;
     }
-    if (M2C_FIELD(arg1, s16 *, 2) == 1 && ((T80203544_arg2 *)arg2)->f2 == 0) {
+    if (((T80203544_arg1 *)arg1)->f2 == 1 && ((T80203544_arg2 *)arg2)->f2 == 0) {
         return 27.0f;
     }
     fn_800179FC(arg0, lbl_803C9200 + 0x37);
@@ -1162,7 +1162,7 @@ reset:
     case 0:
         if (((Obj8040A4DC *)arg0)->f4&0x40000000)goto reset;
         {
-            ((Obj8040A4DC *)arg0)->f4 = M2C_FIELD(arg0, volatile u32 *, 4) | 0x8000;
+            ((Obj8040A4DC *)arg0)->f4 = ((volatile Obj8040A4DC *)arg0)->f4 | 0x8000;
             { s32 textId0,enabled0; enabled0=0; textId0=0;
             fn_80096DC8(M2C_FIELD(M2C_FIELD(((Obj8040A4DC *)arg0)->f98, void **, 0x38), s32 *, 4), 2, &textId0, &enabled0); }
             fn_8000CD34(4, 0, 0);
@@ -1285,7 +1285,7 @@ while (!fn_802027D4(arg0, ((Obj8040A4DC *)arg0)->f1174)) ((Obj8040A4DC *)arg0)->
 
         if(Menu_Repeat(arg0,0x10000000) && (((Obj8040A4DC *)arg0)->f1138!=((Obj8040A4DC *)arg0)->f1150||0.0f!=((Obj8040A4DC *)arg0)->f113C)){
             if(!(((Obj8040A4DC *)arg0)->f4&0x4000)){
-                ((Obj8040A4DC *)arg0)->f4=(M2C_FIELD(arg0,volatile u32*,4)&~0x2000)|0x4000;
+                ((Obj8040A4DC *)arg0)->f4=(((volatile Obj8040A4DC *)arg0)->f4&~0x2000)|0x4000;
                 fn_80203208(arg0,(u8*)arg0+0x16c);
                 { s32 textId,enabled; enabled=1; textId=0x14; fn_80096DC8(M2C_FIELD(M2C_FIELD(((Obj8040A4DC *)arg0)->f98,void**,0x38),s32*,0x24),2,&textId,&enabled); }
 { s32 textId,enabled; enabled=1; textId=0x19; fn_80096DC8(M2C_FIELD(M2C_FIELD(((Obj8040A4DC *)arg0)->f98,void**,0x38),s32*,0x28),2,&textId,&enabled); }
@@ -1295,7 +1295,7 @@ while (!fn_802027D4(arg0, ((Obj8040A4DC *)arg0)->f1174)) ((Obj8040A4DC *)arg0)->
             }
         }else if(Menu_Repeat(arg0,0x20000000) && (((Obj8040A4DC *)arg0)->f1138!=((Obj8040A4DC *)arg0)->f1154||0.0f!=((Obj8040A4DC *)arg0)->f113C)){
             if(!(((Obj8040A4DC *)arg0)->f4&0x2000)){
-                ((Obj8040A4DC *)arg0)->f4=(M2C_FIELD(arg0,volatile u32*,4)&~0x4000)|0x2000;
+                ((Obj8040A4DC *)arg0)->f4=(((volatile Obj8040A4DC *)arg0)->f4&~0x4000)|0x2000;
                 fn_80203208(arg0,(u8*)arg0+0x16c);
                 { s32 textId,enabled; enabled=1; textId=0x14; fn_80096DC8(M2C_FIELD(M2C_FIELD(((Obj8040A4DC *)arg0)->f98,void**,0x38),s32*,0x24),2,&textId,&enabled); }
 { s32 textId,enabled; enabled=1; textId=0x19; fn_80096DC8(M2C_FIELD(M2C_FIELD(((Obj8040A4DC *)arg0)->f98,void**,0x38),s32*,0x28),2,&textId,&enabled); }

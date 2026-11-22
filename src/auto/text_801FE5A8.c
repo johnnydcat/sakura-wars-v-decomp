@@ -235,8 +235,8 @@ extern "C" void fn_801FED8C(void *arg0) {
         a = (s32) (-20.0f * fn_8037F78C(M2C_FIELD(lbl_8043B948, void **, 4), 0));
         b = (s32) (20.0f * fn_8037F78C(M2C_FIELD(lbl_8043B948, void **, 4), 1));
         w = ((CriWork801FED8C *)((Obj80409E90 *)self)->f88);
-        M2C_FIELD(M2C_FIELD(w, CriSub801FED8C**, 0x38), s32 *, 0x10) += b;
-        M2C_FIELD(M2C_FIELD(w, CriSub801FED8C**, 0x38), s32 *, 0x14) += a;
+        M2C_FIELD(w->unk38, s32 *, 0x10) += b;
+        M2C_FIELD(w->unk38, s32 *, 0x14) += a;
     }
     fn_801FF160(self);
     fn_80360E3C();

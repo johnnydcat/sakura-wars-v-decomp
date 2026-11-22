@@ -565,22 +565,22 @@ void *obj;
 p=fn_803AF448(arg1);
 p->unk4=1;
 p->unk10=2;
-s=M2C_FIELD(p,void **,8);
+s=p->str;
 if(s!=NULL && --((T8020923C_temp_r3 *)s)->f8==0) fn_8037D0E8(s,0);
 if(arg2!=NULL && *arg2!=0) {
 len=strlen(arg2);
 if(arg2==NULL || len<=0) s=NULL;
 else s=fn_803ACD98(&p->str,arg2,len,0);
-M2C_FIELD(p,void **,8)=s;
-} else M2C_FIELD(p,void **,8)=NULL;
+p->str=s;
+} else p->str=NULL;
 value=arg0->fD4;
 q=fn_803AF448(p);
 q->unk4=0;
 q->unk10=0;
 q->unkC=value;
-s=M2C_FIELD(q,void **,8);
+s=q->str;
 if(s!=NULL && --((T8020923C_temp_r3 *)s)->f8==0) fn_8037D0E8(s,0);
-M2C_FIELD(q,void **,8)=NULL;
+q->str=NULL;
 obj=arg0->fB0;
 if(obj!=NULL) {
 obj=((T8020923C_temp_r3 *)obj)->f38;
@@ -635,9 +635,9 @@ s32 id, value, delta;
 f32 old, next;
 if (((Obj8040A730 *)arg0)->f4&8) {
 mgr=fn_80095D1C(0x105);
-next=M2C_FIELD(arg0,f32 *,0xA0)+(f32)M2C_FIELD(lbl_8043B210,u32 *,0)*M2C_FIELD(lbl_8043B210,f32 *,0x44);
-delta=(s32)next-(s32)M2C_FIELD(arg0,f32 *,0xA0);
-M2C_FIELD(arg0,f32 *,0xA0)=next;
+next=((Obj8040A730 *)arg0)->fA0+(f32)M2C_FIELD(lbl_8043B210,u32 *,0)*M2C_FIELD(lbl_8043B210,f32 *,0x44);
+delta=(s32)next-(s32)((Obj8040A730 *)arg0)->fA0;
+((Obj8040A730 *)arg0)->fA0=next;
 if(delta>0) fn_8006F7E4((u8*)arg0+0xCC,delta);
 value=fn_8006F794((u8*)arg0+0xCC);
 if(value==6) value=-1;
@@ -648,10 +648,10 @@ if(p) id=M2C_FIELD(p,u16 *,8); else id=0;
 }
 if(id!=-2) fn_8007FFAC(mgr,id,value);
 } else {
-next=M2C_FIELD(arg0,f32 *,0xA0)+(f32)M2C_FIELD(lbl_8043B210,u32 *,0)*M2C_FIELD(lbl_8043B210,f32 *,0x44);
-M2C_FIELD(arg0,f32 *,0xA0)=next;
+next=((Obj8040A730 *)arg0)->fA0+(f32)M2C_FIELD(lbl_8043B210,u32 *,0)*M2C_FIELD(lbl_8043B210,f32 *,0x44);
+((Obj8040A730 *)arg0)->fA0=next;
 if(next>0.0f) {
-M2C_FIELD(arg0,f32 *,0xA0)=next-8.0f;
+((Obj8040A730 *)arg0)->fA0=next-8.0f;
 fn_802061D0(arg0);
 }
 }
@@ -666,7 +666,7 @@ void fn_802063A0(void *arg0) {
     s32 id;
 
     mgr = fn_80095D1C(0x105);
-    id = M2C_FIELD(arg0, s32 *, 0x10C);
+    id = ((Obj8040A7A0 *)arg0)->f10C;
     if (id == 0) {
         q = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0xB0), void **, 0x38), void **, 0xB0);
         if (q != NULL) {
@@ -684,10 +684,10 @@ void fn_8020640C(void *arg0) {
     M2C_UNK fn_80011CA0(s32);
     s32 temp_r0;
 
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0xC8);
+    temp_r0 = ((Obj8040A7A0 *)arg0)->fC8;
     if (temp_r0 != -1) {
         fn_80011CA0(temp_r0);
-        M2C_FIELD(arg0, s32 *, 0xC8) = -1;
+        ((Obj8040A7A0 *)arg0)->fC8 = -1;
     }
 }
 

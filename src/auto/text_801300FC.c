@@ -3,6 +3,7 @@
 #include "cls/Obj803FF070.h"
 #include "cls/Obj80406E20.h"
 #include "cls/Obj80406F80.h"
+#include "cls/S801B3040.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_SelValue8013AC4C_801300FC: first parameter of SelValue8013AC4C */
 #define S_SelValue8013AC4C_801300FC_MEMBERS \
@@ -323,7 +324,7 @@ void fn_80130624(Obj803FF070 *arg0) {
     void *var_r3;
     void *temp_r5;
     void *ctx;
-    void *obj;
+    S801B3040 *obj;
     u32 temp_r3;
     s32 offset;
     u8 *entry;
@@ -359,7 +360,7 @@ void fn_80130624(Obj803FF070 *arg0) {
             temp_r26 = *var_r30;
             obj = fn_801B3700(arg0->f4C, var_r29, arg0->f60 + 0x2774, 0);
             if (obj != NULL) {
-                M2C_FIELD(obj, f32 *, 0xFC) = arg0->f88;
+                obj->fFC = arg0->f88;
                 fn_801B3040(obj, M2C_FIELD(temp_r26, s32 *, 0x90), -1);
             }
             var_r30++;

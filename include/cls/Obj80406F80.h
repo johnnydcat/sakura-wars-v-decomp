@@ -33,6 +33,34 @@ typedef struct Obj803F84EC { Obj803F84EC_MEMBERS } Obj803F84EC;
     s32 f84; \
     s32 f88;
 typedef struct Obj80405360 { Obj80405360_MEMBERS } Obj80405360;
+/* Obj804053F0_f70: object pointed to by Obj804053F0.f70 (pointee struct, s52; moved here in wave 2) */
+#define Obj804053F0_f70_MEMBERS \
+    u8 p0[0x1A]; \
+    s16 f1A; \
+    s16 f1C;
+typedef struct Obj804053F0_f70 { Obj804053F0_f70_MEMBERS } Obj804053F0_f70;
+/* Obj804053F0_f88: object pointed to by Obj804053F0.f88 (pointee struct, s52; moved here in wave 2) */
+#define Obj804053F0_f88_MEMBERS \
+    u8 p0[0x94]; \
+    s32 f94; \
+    u8 p98[0x1A0]; \
+    u8 *f238;
+typedef struct Obj804053F0_f88 { Obj804053F0_f88_MEMBERS } Obj804053F0_f88;
+/* Obj804053F0_f8C: object pointed to by Obj804053F0.f8C (pointee struct, s52; moved here in wave 2) */
+#define Obj804053F0_f8C_MEMBERS \
+    u8 p0[0x94]; \
+    s32 f94; \
+    u8 p98[0x1A0]; \
+    u8 *f238;
+typedef struct Obj804053F0_f8C { Obj804053F0_f8C_MEMBERS } Obj804053F0_f8C;
+/* Obj804053F0_f90: object pointed to by Obj804053F0.f90 (pointee struct, s52; moved here in wave 2) */
+#define Obj804053F0_f90_MEMBERS \
+    u8 p0[0x90]; \
+    s32 f90; \
+    s32 f94; \
+    u8 p98[0x1A0]; \
+    struct Obj80439240 *f238;
+typedef struct Obj804053F0_f90 { Obj804053F0_f90_MEMBERS } Obj804053F0_f90;
 /* Obj804053F0: vtable lbl_804053F0 (auto/text_80189FE0.c); ctor/dtor fn_80189FE0; base Obj80406F80 */
 #define Obj804053F0_MEMBERS \
     Obj80406F80_MEMBERS \
@@ -40,25 +68,55 @@ typedef struct Obj80405360 { Obj80405360_MEMBERS } Obj80405360;
     void *f64; \
     f32 f68; \
     void *f6C; \
-    void *f70; \
+    struct Obj804053F0_f70 *f70; \
     s32 f74; \
     s32 f78; \
-    u8 p7C[0xC]; \
-    void *f88; \
-    void *f8C; \
-    void *f90;
+    s16 f7C; \
+    s16 f7E; \
+    u8 p80[0x8]; \
+    struct Obj804053F0_f88 *f88; \
+    struct Obj804053F0_f8C *f8C; \
+    struct Obj804053F0_f90 *f90; \
+    u8 p94[0x10]; \
+    u32 fA4; \
+    u8 pA8[0x4]; \
+    u32 fAC; \
+    s32 fB0; \
+    u8 pB4[0x8]; \
+    f32 fBC; \
+    f32 fC0; \
+    f32 fC4; \
+    f32 fC8; \
+    u8 pCC[0x150]; \
+    void *f21C; \
+    u8 p220[0x20]; \
+    void *f240; \
+    u8 p244[0x170]; \
+    s32 f3B4; \
+    u8 p3B8[0x1C]; \
+    s32 f3D4; \
+    u8 p3D8[0x20]; \
+    s32 f3F8; \
+    u8 p3FC[0x6C]; \
+    s32 f468; \
+    u8 *f46C;
 typedef struct Obj804053F0 { Obj804053F0_MEMBERS } Obj804053F0;
 /* Obj80405448: vtable lbl_80405448 (auto/text_8018C8FC.c); ctor/dtor fn_8018C8FC; base Obj80406F80 */
 #define Obj80405448_MEMBERS \
     Obj80406F80_MEMBERS
 typedef struct Obj80405448 { Obj80405448_MEMBERS } Obj80405448;
+/* Obj804054A0_f6C: object pointed to by Obj804054A0.f6C (pointee struct, s52; moved here in wave 2) */
+#define Obj804054A0_f6C_MEMBERS \
+    u8 p0[0x4]; \
+    u32 f4;
+typedef struct Obj804054A0_f6C { Obj804054A0_f6C_MEMBERS } Obj804054A0_f6C;
 /* Obj804054A0: vtable lbl_804054A0 (auto/text_8018C9F0.c); ctor/dtor fn_8018C9F0; base Obj80406F80 */
 #define Obj804054A0_MEMBERS \
     Obj80406F80_MEMBERS \
     s32 f60; \
     f32 f64; \
     f32 f68; \
-    void *f6C; \
+    struct Obj804054A0_f6C *f6C; \
     u32 f70; \
     s32 f74; \
     s32 f78; \
@@ -93,7 +151,7 @@ typedef struct Obj80405540 { Obj80405540_MEMBERS } Obj80405540;
     s32 f60; \
     f32 f64; \
     void *f68; \
-    void *f6C; \
+    struct Obj80407188 *f6C; \
     s32 f70; \
     void *f74; \
     void *f78; \
@@ -110,7 +168,7 @@ typedef struct Obj80405648 { Obj80405648_MEMBERS } Obj80405648;
     Obj80406F80_MEMBERS \
     s32 f60; \
     void *f64; \
-    void *f68; \
+    struct Obj803EC830 *f68; \
     s32 f6C;
 typedef struct Obj804056D0 { Obj804056D0_MEMBERS } Obj804056D0;
 /* Obj80405728: vtable lbl_80405728 (auto/text_80192420.c); ctor/dtor fn_80192420; base Obj80406F80 */
@@ -136,7 +194,7 @@ typedef struct Obj80405900 { Obj80405900_MEMBERS } Obj80405900;
 #define Obj80405958_MEMBERS \
     Obj80406F80_MEMBERS \
     s32 f60; \
-    void *f64; \
+    struct Obj80407188 *f64; \
     f32 f68;
 typedef struct Obj80405958 { Obj80405958_MEMBERS } Obj80405958;
 /* Obj804059B0: vtable lbl_804059B0 (auto/text_80194B70.c); ctor/dtor fn_80194B70; base Obj80406F80 */
@@ -567,7 +625,9 @@ typedef struct Obj803FEA40 { Obj803FEA40_MEMBERS } Obj803FEA40;
     f32 f9C; \
     f32 fA0; \
     f32 fA4; \
-    f32 fA8;
+    f32 fA8; \
+    u8 pAC[0x2C]; \
+    s32 fD8;
 typedef struct Obj803FF070 { Obj803FF070_MEMBERS } Obj803FF070;
 /* Obj803FF3A0: vtable lbl_803FF3A0 (auto/text_80132168.c); ctor/dtor fn_8013251C; alloc size 0xAC; base Obj804054A0 */
 #define Obj803FF3A0_MEMBERS \

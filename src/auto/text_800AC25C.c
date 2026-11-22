@@ -364,7 +364,7 @@ void *fn_800AC524(Obj803EC1D8 *arg0, s32 arg1, s32 arg2) {
     arg0->f11C = 0;
     arg0->f120 = 0;
     arg0->f124 = 0;
-    M2C_FIELD(arg0, s32 *, 0x110) = arg1;
+    arg0->f110 = (void *)(arg1);
     child = arg0->f114;
     if (child != NULL) {
         M2C_FIELD(M2C_FIELD(child, u8 **, 0x10), void (**)(void *), 0x14)(child);
@@ -380,7 +380,7 @@ extern "C" void *fn_800AC5A0(Obj803EC1D8 *arg0, s32 arg1) {
     VTask *child;
 
     if (arg0 != NULL) {
-        child = M2C_FIELD(arg0, VTask **, 0x114);
+        child = ((VTask *)arg0->f114);
         arg0->f10 = lbl_803EC1D8;
         if (child != NULL) {
             child->v03();
@@ -808,7 +808,7 @@ void fn_800AD508(void *arg0, void *data)
     {
       obj = fn_800ABAC8(obj, (s32) arg0, (s32) tail, 0, 0);
     }
-    M2C_FIELD(arg0, void **, 0x3C) = obj;
+    ((Obj803EC1F8 *)arg0)->f3C = (s32)(obj);
   }
   group = ((u8 *)((Obj803EC1F8 *)arg0)->f38) + (M2C_FIELD(((u8 *)((Obj803EC1F8 *)arg0)->f38), s32 *, 0x10));
   for (i = 0; i < (M2C_FIELD(((void *)((Obj803EC1F8 *)arg0)->f38), s32 *, 0xC)); group += 8, i++)

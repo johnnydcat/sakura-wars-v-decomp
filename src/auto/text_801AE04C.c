@@ -3,6 +3,7 @@
 #include "cls/Obj804069E0.h"
 #include "cls/Obj80406768.h"
 #include "cls/S801A67E0.h"
+#include "cls/S8019F284.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_Actor_SetPosFrom_801AE04C: first parameter of Actor_SetPosFrom, Actor_SetRotFrom (merged) */
 #define S_Actor_SetPosFrom_801AE04C_MEMBERS \
@@ -904,8 +905,8 @@ if(!(arg0->f4&0x20000000) || (arg0->f4&0x08000000))return;
 {
 if(!(void*)fn_8019F284((u8*)lbl_8056FFBC+0x64,arg0->fD8))return;
 manager=(u8*)lbl_8056FFBC+0x64;
-ref=M2C_FIELD(manager,void***,0xCDC);
-actor=M2C_FIELD(manager,void**,0x4);
+ref=((void **)((S8019F284 *)manager)->fCDC);
+actor=((S8019F284 *)manager)->f4;
 active=ref ? (s32)*ref : 0;
 if(active) {
 check=fn_801C113C((void*)fn_8019F284(manager,arg0->fD8))==0;

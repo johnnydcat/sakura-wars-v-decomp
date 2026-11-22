@@ -1,5 +1,11 @@
 #ifndef CLS_S8027AD7C_H
 #define CLS_S8027AD7C_H
+/* T_S8027AD7C_2670: what S8027AD7C.f2670 points to (struct conversion, step 5) */
+#define T_S8027AD7C_2670_MEMBERS \
+    u8 p0[0xDB8]; \
+    s32 fDB8; \
+    s32 fDBC;
+typedef struct T_S8027AD7C_2670 { T_S8027AD7C_2670_MEMBERS } T_S8027AD7C_2670;
 /* S8027AD7C: first parameter of fn_8027AD7C, fn_8027B220, fn_8027B6A0, fn_8027B9F4, fn_8027BAC8, fn_8027BD80 ... */
 #define S8027AD7C_MEMBERS \
     u8 p0[0x50]; \
@@ -65,7 +71,7 @@
     u8 p2074[0x40]; \
     s32 f20B4; \
     u8 p20B8[0x5B8]; \
-    void *f2670; \
+    struct T_S8027AD7C_2670 *f2670; \
     s32 f2674; \
     u8 p2678[0xC8]; \
     u8 f2740; \

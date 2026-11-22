@@ -337,7 +337,7 @@ void fn_80194C3C(Obj804059B0 *arg0) {
             temp = fn_801C113C((void *)((s32)arg0->f4C)) == 1;
             if (temp == 0) {
                 temp_r4 = arg0->f4C;
-                if (M2C_FIELD(M2C_FIELD(temp_r4, void **, 0x1A8), s32 *, 0x48) == 0) {
+                if (M2C_FIELD(temp_r4->f1A8, s32 *, 0x48) == 0) {
                     var_r0 = 1;
                 } else {
                     var_r0 = (s32)temp_r4->fB0 & 0x80000000;

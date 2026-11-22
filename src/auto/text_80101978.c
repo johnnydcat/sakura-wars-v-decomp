@@ -1,5 +1,6 @@
 /* Functions from 0x80101978 to 0x80102848, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj80406808.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S80101978: first parameter of fn_80101978 */
 #define S80101978_MEMBERS \
@@ -437,8 +438,8 @@ void fn_8010202C(void *arg0) {
     M2C_UNK fn_801996B0(void *);
     M2C_UNK fn_801B3A84(s32, M2C_UNK);
 
-    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x4E20);
-    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x4E21);
+    fn_801B3A84(((s32)((Obj803FA46C *)arg0)->f4C), 0x4E20);
+    fn_801B3A84(((s32)((Obj803FA46C *)arg0)->f4C), 0x4E21);
     fn_801996B0(arg0);
 }
 
@@ -467,7 +468,7 @@ extern void *lbl_8056FF68;
     void *temp_r3_10;
     void *temp_r3_11;
     void *temp_r3_12;
-    void *temp_r3_4;
+    Obj80406808 *temp_r3_4;
     void *temp_r3_5;
     void *temp_r3_6;
     void *temp_r3_7;
@@ -542,7 +543,7 @@ extern void *lbl_8056FF68;
                     fn_801B4074((s32)arg0->f4C, 0x4E20, fn_80102468((s32)arg0, arg0->f70), 1);
                     fn_801B4074((s32)arg0->f4C, 0x4E21, fn_801024F8((s32)arg0, arg0->f70), 1);
                     temp_r3_4 = arg0->f4C;
-                    fn_801BFED8(temp_r3_4, M2C_FIELD(temp_r3_4,s16 *,0x7E));
+                    fn_801BFED8(temp_r3_4, temp_r3_4->f7E);
                     if ((void *) lbl_8056FF88 != NULL) {
                         var_r3_3 = ((T_lbl_8056FF88 *)lbl_8056FF88)->f9C;
                     } else {

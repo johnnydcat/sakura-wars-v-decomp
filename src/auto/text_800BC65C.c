@@ -1028,8 +1028,8 @@ M2C_UNK fn_800BDBD8(M2C_UNK arg0, M2C_UNK arg1) {
     u32 n;
 
     p = (u8 *) arg0;
-    M2C_FIELD(p, u16 *, 0x34) = arg1;
-    M2C_FIELD(p, u16 *, 0x36) = 0;
+    ((S800BD5F4 *)p)->f34 = arg1;
+    ((S800BD5F4 *)p)->f36 = 0;
     for (i = 0; i < 0x1E; i++) {
         M2C_FIELD(p, u8 *, 0x38 + i) = 0;
         M2C_FIELD(p, u8 *, 0x56 + i) = 0;
@@ -1043,8 +1043,8 @@ M2C_UNK fn_800BDBD8(M2C_UNK arg0, M2C_UNK arg1) {
         M2C_FIELD(p + i++, u8 *, 0x56) = 1;
     }
     fn_800BD5F4(p);
-    M2C_FIELD(p, s32 *, 0x84) = 1;
-    M2C_FIELD(p, s32 *, 0x88) = 1;
+    ((S800BD5F4 *)p)->f84 = 1;
+    ((S800BD5F4 *)p)->f88 = 1;
 }
 
 s32 fn_800BDDB8(s32 arg0) {

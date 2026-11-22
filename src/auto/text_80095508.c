@@ -251,8 +251,8 @@ extern "C" void fn_8009598C(Obj803EAC18 *arg0, s32 arg1, s8 *arg2) {
  s32 len;
  Obj *obj;
  data = (Event9598C *)fn_803AF448(arg1);
- M2C_FIELD(data,s32 *,4)=1;
- M2C_FIELD(data,s32 *,0x10)=2;
+ data->unk4=1;
+ data->unk10=2;
  str=data->str;
  if(str != NULL) { if(--M2C_FIELD(str,s32 *,8)==0) fn_8037D0E8(str,0); }
  if(arg2 != NULL && *arg2 != 0) {

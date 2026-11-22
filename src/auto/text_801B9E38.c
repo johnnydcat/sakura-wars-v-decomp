@@ -1,6 +1,7 @@
 /* Functions from 0x801B9E38 to 0x801BAF78, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803DFE00.h"
+#include "cls/Obj80407188.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_Actor_SetPosFrom_801B9E38: first parameter of Actor_SetPosFrom, Actor_SetRotFrom */
 #define S_Actor_SetPosFrom_801B9E38_MEMBERS \
@@ -491,13 +492,13 @@ extern "C" void fn_801BA068(Obj80406BD0 *arg0) {
     case 2:
         if (fn_80188810()) { fn_801BACF8(arg0); break; }
         p = arg0->f54;
-        if (M2C_FIELD(p, u32 *, 4) & 0x80000000) break;
+        if (((Obj80407188 *)p)->f4 & 0x80000000) break;
         if ((s32)arg0->f48->f228 != 0 || (s32)arg0->f48->f234 != 0) {
-            if (!fn_80020690((s32)arg0->f48->f234, (s32)fn_800BE474(M2C_FIELD(p, void **, 0x3C), 3), 0)) break;
+            if (!fn_80020690((s32)arg0->f48->f234, (s32)fn_800BE474(((void *)((Obj80407188 *)p)->f3C), 3), 0)) break;
             if (!fn_800B065C((s32)arg0->f48->f228)) break;
             goto child_block;
         } else {
-            fn_801BA7E0(arg0, M2C_FIELD(p, void **, 0x3C));
+            fn_801BA7E0(arg0, ((void *)((Obj80407188 *)p)->f3C));
             break;
         }
     child_block:
@@ -555,7 +556,7 @@ extern "C" void fn_801BA068(Obj80406BD0 *arg0) {
             p=(void*)(address+0x554);
             st = fn_8019F8C0((u8 *)arg0 + 0x34);
             if (p && st != 0x15 && st != 0x16) {
-                fn_801A2CF0(lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88, void **, 0xA8) : 0, M2C_FIELD(p, s32 *, 0), 0, M2C_FIELD(p, f32 *, 4));
+                fn_801A2CF0(lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88, void **, 0xA8) : 0, ((Obj80407188 *)p)->f0, 0, M2C_FIELD(p, f32 *, 4));
             }
         }
         ((StateObj *)((u8 *)arg0 + 0x34))->SetState(0x5C);

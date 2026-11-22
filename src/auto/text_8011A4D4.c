@@ -2,6 +2,8 @@
 #include "common.h"
 #include "cls/Obj803FD3A0.h"
 #include "cls/Obj803F8594.h"
+#include "cls/Obj80438A40.h"
+#include "cls/S801B3054.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S8011A8CC_entry: pointer type inferred from use (tinf): fn_8011A8CC:entry */
 #define S8011A8CC_entry_MEMBERS \
@@ -109,7 +111,7 @@ struct ActorVt {
 };
 
 extern "C" static inline void ActorVt_ApplyEffect(Obj803FD3A0 *effect) {
-    M2C_FIELD(effect, ActorVt **, 0x48)->v44(effect->f100, effect->f108, -1);
+    ((ActorVt *)effect->f48)->v44(effect->f100, effect->f108, -1);
 }
 
 extern "C" M2C_UNK fn_8000D810(void *);
@@ -145,7 +147,7 @@ void *fn_8011A4D4(Obj803FD3A0 *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4, s
     fn_8019A248((s32)arg0 + 0x34, base);
     arg0->f10 = ((u8 *)lbl_803FD3A0);
     arg0->f34 = ((u8 *)lbl_803FD3A0) + 0x38;
-    M2C_FIELD(arg0, s32 *, 0x48) = arg1;
+    arg0->f48 = (void *)(arg1);
     arg0->f4C = arg2;
     arg0->f50 = 0;
     fn_8039E28C((char *)arg0 + 0x54);
@@ -187,12 +189,12 @@ void *fn_8011A4D4(Obj803FD3A0 *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4, s
     arg0->f100 = -1;
     arg0->f108 = 1;
     arg0->f104 = -1;
-    M2C_FIELD(arg0, s32 *, 0x10C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x110) = 0;
+    arg0->f10C = 0;
+    arg0->f110 = 0;
     arg0->f114 = 0;
     arg0->f118 = 0;
     arg0->f11C = 0;
-    M2C_FIELD(arg0, s32 *, 0x120) = 0;
+    arg0->f120 = 0;
     return arg0;
 }
 
@@ -207,7 +209,7 @@ extern "C" void fn_8011A698(Obj803FD3A0 *arg0) {
         fn_8000D810(p);
         arg0->f10C = NULL;
     }
-    obj = M2C_FIELD(arg0, ActorVt **, 0x110);
+    obj = ((ActorVt *)arg0->f110);
     if (obj != NULL) {
         obj->v03();
         arg0->f110 = NULL;
@@ -263,15 +265,15 @@ extern "C" void fn_8011A72C(Obj803FD3A0 *arg0, void *arg1, s32 arg2) {
                     M2C_FIELD(arg0->f110, s32 *, 0xC8) = 7;
                     ((M2C_UNK (*)(void *, s32, void *, s32))fn_8036AFA8)(arg0->f110, M2C_FIELD(cfg, s32 *, 0x3A0), item, 0);
                     p = arg0->f110;
-                    M2C_FIELD(p, f32 *, 0x9C) = M2C_FIELD(cfg, f32 *, 0x3A4);
+                    ((Obj80439240 *)p)->f9C = M2C_FIELD(cfg, f32 *, 0x3A4);
                     zero = lbl_805728D4;
-                    M2C_FIELD(p, f32 *, 0xA0) = zero;
+                    ((Obj80439240 *)p)->fA0 = zero;
                     one = lbl_805728D0;
                     p = arg0->f110;
-                    M2C_FIELD(p, f32 *, 0xAC) = zero;
-                    M2C_FIELD(p, f32 *, 0xB0) = zero;
-                    M2C_FIELD(p, f32 *, 0xB4) = one;
-                    M2C_FIELD(p, f32 *, 0xB8) = one;
+                    ((Obj80439240 *)p)->fAC = zero;
+                    ((Obj80439240 *)p)->fB0 = zero;
+                    ((Obj80439240 *)p)->fB4 = one;
+                    ((Obj80439240 *)p)->fB8 = one;
                 }
             }
             arg0->f9C = M2C_FIELD(arg0->f10C, f32 *, 8);
@@ -285,7 +287,7 @@ extern "C" void fn_8011A72C(Obj803FD3A0 *arg0, void *arg1, s32 arg2) {
         fn_8000D82C((s32)arg0->f10C);
         arg0->f10C = NULL;
     }
-    child = M2C_FIELD(arg0, ActorVt **, 0x110);
+    child = ((ActorVt *)arg0->f110);
     if (child != NULL) {
         child->v03();
         arg0->f110 = NULL;
@@ -405,7 +407,7 @@ void fn_8011ABC0(Obj803FD3A0 *arg0) {
     f32 var_f2;
     f32 var_f1;
     S8011ABC0_entry *entry;
-    void *p;
+    S801B3054 *p;
     s32 next;
 
     if (arg0->f4 & 0x08000000) {
@@ -431,7 +433,7 @@ void fn_8011ABC0(Obj803FD3A0 *arg0) {
         }
         var_f1 = arg0->f8C * var_f2 + arg0->f88;
         arg0->f88 = var_f1;
-        if (M2C_FIELD(arg0, volatile u32 *, 0x50) & 2) {
+        if (((volatile Obj803FD3A0 *)arg0)->f50 & 2) {
             if (var_f1 >= arg0->f90) {
                 arg0->f8C = lbl_805728E0;
                 arg0->f50 &= ~2;
@@ -477,7 +479,7 @@ void fn_8011ABC0(Obj803FD3A0 *arg0) {
                     if (entry->f4 != 0) {
                         p = fn_801B3700(arg0->f48, entry->f4, arg0->fF0, 0);
                         if (p != NULL) {
-                            M2C_FIELD(p, f32 *, 0xFC) = arg0->f9C;
+                            p->fFC = arg0->f9C;
                             fn_801B3054(p, (s32)arg0->f110, -1);
                         }
                     }

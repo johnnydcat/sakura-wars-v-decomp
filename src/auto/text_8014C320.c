@@ -299,7 +299,7 @@ fn_8014DAE0(arg0);
 break;
 case 0x19:
 if (arg0->f4 & 8) {
-M2C_FIELD(arg0, volatile u32 *, 4) &= ~8u;
+((volatile Obj80401CA0 *)arg0)->f4 &= ~8u;
 arg0->f1E8 = -1;
 arg0->f4C = 2;
 arg0->f54 = 0.0f;
@@ -556,7 +556,7 @@ void fn_8014CDCC(void *arg0) {
         if (fn_8014BFF0(arg0) != 0) {
             ((Obj80401CA0 *)arg0)->f4C = 4;
             ((Obj80401CA0 *)arg0)->f54 = 0.0f;
-            fn_801654C8(M2C_FIELD(arg0, void ***, 0x60)[((Obj80401CA0 *)arg0)->f50 * 2], 0xA, 0, 6.0f, 0.0f, 0.0f);
+            fn_801654C8(((void **)((Obj80401CA0 *)arg0)->f60)[((Obj80401CA0 *)arg0)->f50 * 2], 0xA, 0, 6.0f, 0.0f, 0.0f);
             fn_801654C8(M2C_FIELD(((Obj80401CA0 *)arg0)->f60, void **, (((Obj80401CA0 *)arg0)->f50 * 2 + 1) * 4), 5, 0, 6.0f, 0.0f, 0.0f);
         }
         break;
@@ -777,9 +777,9 @@ void fn_8014D564(void *arg0) {
     s32 i;
 
     for (i = 0; i < ((Obj80401CA0 *)arg0)->f64; i++) {
-        e = M2C_FIELD(arg0, void ***, 0x60)[i];
+        e = ((void **)((Obj80401CA0 *)arg0)->f60)[i];
         M2C_FIELD(e, s32 *, 0xE8) = (i % 2 == 0) ? 0xB4 : 0xBD;
-        M2C_FIELD(M2C_FIELD(arg0, void ***, 0x60)[i], s32 *, 0xF0) |= 0x1000;
+        M2C_FIELD(((void **)((Obj80401CA0 *)arg0)->f60)[i], s32 *, 0xF0) |= 0x1000;
     }
     fn_8014BCB0(arg0);
     for (j = 0; j < ((Obj80401CA0 *)arg0)->f5C; j++) {
@@ -1043,7 +1043,7 @@ fn_8000ED4C(lbl_80401CF0);
 p=NULL;
 } else p=((Obj80401CA0 *)arg0)->f58[offset];
 if(half>i) {
-M2C_FIELD(p,u32*,0xa4)&=~1;
+p->fA4&=~1;
 if(((Obj80401CA0 *)cursor)->f194==1){
 color=(p->fD0&0xffffff)|0x3d000000;
 fn_80168740(p,(p->fD4&0xffffff)|0x3d000000);
@@ -1052,7 +1052,7 @@ fn_80168720(p,color);
 fn_80168720(p,p->fD0);
 fn_80168740(p,p->fD4);
 }
-}else M2C_FIELD(p,u32*,0xa4)|=1;
+}else p->fA4|=1;
 i++;
 cursor+=4;
 }while(i<8);
@@ -1210,8 +1210,8 @@ body:
  {
   f32 v;
   v = fn_80381560(((Obj80401CA0 *)arg0)->f50 + 2);
-  M2C_FIELD(arg0,s32*,0x4C) = 0xF;
-  M2C_FIELD(arg0,f32*,0x54) = 1.0f / (1.0f / v);
+  ((Obj80401CA0 *)arg0)->f4C = 0xF;
+  ((Obj80401CA0 *)arg0)->f54 = 1.0f / (1.0f / v);
  }
 }
 
@@ -1394,7 +1394,7 @@ void fn_8014E918(void *arg0) {
                 }
             }
         }
-        M2C_FIELD(arg0, s32 *, 4) &= ~4;
+        ((Obj80401CA0 *)arg0)->f4 &= ~4;
     }
 }
 

@@ -334,15 +334,15 @@ if(*count==0) {arg0->f34=4;goto update;}
 actor=arg0->f2C;
 fn_801BFED8(actor,((Obj80406808 *)actor)->f7E);
 fn_801B1148(((s32)arg0->f2C),0x43,1,-1);
-M2C_FIELD(arg0,ActorVt**,0x2c)->v18(12);
-M2C_FIELD(arg0,ActorVt**,0x2c)->v18(16);
+((ActorVt *)arg0->f2C)->v18(12);
+((ActorVt *)arg0->f2C)->v18(16);
 owner=lbl_8056FF88?((T_lbl_8056FF88 *)((void*)lbl_8056FF88))->f88:0;
 if(!owner) return;
 angle=-fn_800B4758(((Obj80406808 *)arg0->f2C)->f238+0x7ac);
 for(j=0;j<(u32)*count;selected++,j++) {
 fn_801AF724(owner,((Obj80406808 *)arg0->f2C)->f90,M2C_FIELD(*selected,s32*,0x90),0,1,0.0f,angle,0.0f);
 }
-M2C_FIELD(arg0,ActorVt**,0x2c)->v44(0x19,1,-1);
+((ActorVt *)arg0->f2C)->v44(0x19,1,-1);
 M2C_FIELD(arg0,f32*,0x38)=0.0f;
 arg0->f34++;
 state2:
@@ -352,11 +352,11 @@ if(!lbl_8056FF40 || !fn_80188764()) pressed=0;
 else pressed=(((T_lbl_8056FF40 *)lbl_8056FF40)->f80&0x200020)!=0;
 if(!pressed) goto update;
 }
-M2C_FIELD(arg0,ActorVt**,0x2c)->v45(0x19);
+((ActorVt *)arg0->f2C)->v45(0x19);
 fn_801B3A84(((s32)arg0->f2C),0x43);
-M2C_FIELD(arg0,ActorVt**,0x2c)->v18(17);
-M2C_FIELD(arg0,ActorVt**,0x2c)->v18(13);
-M2C_FIELD(arg0,ActorVt**,0x2c)->v18(14);
+((ActorVt *)arg0->f2C)->v18(17);
+((ActorVt *)arg0->f2C)->v18(13);
+((ActorVt *)arg0->f2C)->v18(14);
 arg0->f34++;
 state3:
 if(((T_lbl_8056FFBC *)((void*)lbl_8056FFBC))->f10==2) goto update;

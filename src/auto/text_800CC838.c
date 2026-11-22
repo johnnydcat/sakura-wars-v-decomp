@@ -274,8 +274,8 @@ void fn_800CC904(Obj803ECDB8 *arg0) {
     arg0->f3C = 0;
     arg0->f48 = 0;
     arg0->f78 = 0;
-    M2C_FIELD(arg0, s32 *, 0x7C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x80) = 0;
+    arg0->f7C = 0;
+    arg0->f80 = 0;
     arg0->f84 = 0;
     arg0->f4C = 0;
     arg0->f50 = 0;
@@ -308,9 +308,9 @@ obj=M2C_FIELD(q,VDeleteC4224**,0x40);
 if(obj) { delete obj; M2C_FIELD(q,void**,0x40)=0; }
 }
 obj=(VDeleteC4224 *)arg0->f48;
-if(obj) { delete obj; M2C_FIELD(arg0,void**,0x48)=0; }
+if(obj) { delete obj; arg0->f48=0; }
 obj=(VDeleteC4224 *)arg0->f78;
-if(obj) { delete obj; M2C_FIELD(arg0,void**,0x78)=0; }
+if(obj) { delete obj; arg0->f78=0; }
 if(arg0->f80) {
 while(!fn_803718D8(arg0->f80))
 fn_80354900((s64)5*((*(u32*)0x800000F8/4)/1000));
@@ -318,10 +318,10 @@ fn_80354900((s64)5*((*(u32*)0x800000F8/4)/1000));
 arg0->f80=0;
 }
 if((VTask *)arg0->f3C) {
-((VTask *)arg0->f3C)->v11(); M2C_FIELD(arg0,void**,0x3C)=0;
+((VTask *)arg0->f3C)->v11(); arg0->f3C=0;
 }
 if(arg0->f7C) {
-M2C_FIELD(arg0,VTask**,0x7C)->v11(); arg0->f7C=0;
+((VTask *)arg0->f7C)->v11(); arg0->f7C=0;
 }
 arg0->f4&=0xFFFF0000;
 }
@@ -346,7 +346,7 @@ case 0:
 if((u32)(arg0->f38-4)<=2 || arg0->f38==13) fn_8000CD34(1,0,0);
 if(arg0->f7C) {
 #pragma cplusplus on
-M2C_FIELD(arg0,VTask**,0x7C)->v11();
+((VTask *)arg0->f7C)->v11();
 #pragma cplusplus reset
 arg0->f7C=0;
 }

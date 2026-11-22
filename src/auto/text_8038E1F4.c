@@ -1,6 +1,7 @@
 /* Functions from 0x8038E1F4 to 0x8038FB08, a part of text_8038E1F4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/S8038E7DC.h"
+#include "cls/S8038F81C.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S8038EE04: first parameter of fn_8038EE04 */
 #define S8038EE04_MEMBERS \
@@ -543,12 +544,12 @@ offset=(s64)(u32)arg2-(s64)arg1;
 p=fn_8039B1D8(p);
 while((u32)fn_8039B1D0((s32*)p)==0x48534850) {
 fn_8039B0F0(fn_8039B1D8(p),offset,1);
-b=M2C_FIELD(p,u32*,8); a=M2C_FIELD(p,u32*,4);
+b=((S8038F81C *)p)->f8; a=((S8038F81C *)p)->f4;
 p=(u8*)((((a>>24)| ((a>>8)&0xff00)) | ((a<<24)| ((a<<8)&0xff0000)))+((((b>>24)| ((b>>8)&0xff00)) | ((b<<24)| ((b<<8)&0xff0000)))+(u32)p));
 }
 fn_8039B0F0(p,offset,1);
 arg0->f30=fn_8039B1D8(p);
-b=M2C_FIELD(p,u32*,8); a=M2C_FIELD(p,u32*,4);
+b=((S8038F81C *)p)->f8; a=((S8038F81C *)p)->f4;
 next=(u8*)((((a>>24)| ((a>>8)&0xff00)) | ((a<<24)| ((a<<8)&0xff0000)))+((((b>>24)| ((b>>8)&0xff00)) | ((b<<24)| ((b<<8)&0xff0000)))+(u32)p));
 b=M2C_FIELD(next,u32*,8); a=M2C_FIELD(next,u32*,4);
 p=(u8*)((((a>>24)| ((a>>8)&0xff00)) | ((a<<24)| ((a<<8)&0xff0000)))+((((b>>24)| ((b>>8)&0xff00)) | ((b<<24)| ((b<<8)&0xff0000)))+(u32)next));

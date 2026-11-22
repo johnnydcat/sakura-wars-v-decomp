@@ -517,7 +517,7 @@ void *fn_80138868(Obj803FFFB8 *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     arg0->f74 = 0;
     arg0->f78 = lbl_80572D58;
     arg0->f7C = lbl_80572D58;
-    M2C_FIELD(arg0, s32 *, 0x48) |= 0x18;
+    arg0->f48 |= 0x18;
     return arg0;
 }
 
@@ -669,8 +669,8 @@ extern "C" void *fn_80138CF4(Obj803FFF8C *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->f10 = ((u8 *)lbl_803FFF8C);
         arg0->f14 = ((u8 *)lbl_803FFF8C) + 0xC;
-        M2C_FIELD(arg0, ActorVt **, 0x2C)->v45(0x19);
-        M2C_FIELD(arg0, ActorVt **, 0x2C)->v45(0x1A);
+        ((ActorVt *)arg0->f2C)->v45(0x19);
+        ((ActorVt *)arg0->f2C)->v45(0x1A);
         fn_8000ECA8(((u8 *)lbl_803BF468) + 0x20);
         fn_80147574(arg0, 0);
         if (arg1 > 0) {

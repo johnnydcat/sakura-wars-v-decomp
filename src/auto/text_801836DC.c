@@ -1,6 +1,10 @@
 /* Functions from 0x801836EC to 0x8018507C, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj80405078.h"
+#include "cls/Obj803ECB00.h"
+#include "cls/Obj80407188.h"
+#include "cls/S800A4098.h"
+#include "cls/S800A40AC.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_Actor_SetPosFrom_801836DC: first parameter of Actor_SetPosFrom, Actor_SetRotFrom (merged) */
 #define S_Actor_SetPosFrom_801836DC_MEMBERS \
@@ -300,7 +304,7 @@ void *fn_801836EC(Obj80405078 *arg0, s32 arg1, void *arg2) {
     extern u8 lbl_80403F68[];
     extern const char lbl_803C1FE0[];
     extern s32 lbl_8056FF38;
-    void *mgr;
+    S800A4098 *mgr;
     void *p;
     s32 parent;
 
@@ -390,7 +394,7 @@ void *fn_801836EC(Obj80405078 *arg0, s32 arg1, void *arg2) {
     if (!(arg0->f90 = fn_800A4098(mgr, p))) goto fail;
 
 success:
-    if (mgr) M2C_FIELD(mgr, void **, 0x40) = (void *)fn_80184C34;
+    if (mgr) mgr->f40 = (void *)fn_80184C34;
     fn_8000ECA8(lbl_803C1FE0);
     return arg0;
 fail:
@@ -421,7 +425,7 @@ handle=arg0->f7C;
 if(handle) {fn_8037D388(fn_803738B4(),handle,0);arg0->f7C=0;}
 fn_80184870(arg0);fn_80184BB8(arg0);fn_80184358(arg0);fn_80184194(arg0);
 manager=fn_800A6B60();
-M2C_FIELD(manager,u32*,0x18)&=0xF10F7FFF;
+((S800A40AC *)manager)->f18&=0xF10F7FFF;
 p=(u8*)arg0;i=0;
 do {s32 item=((Obj80405078 *)p)->f80;if(item)fn_800A40AC(manager,item);i++;p+=4;}while(i<5);
 ActorVt *child=(ActorVt *)arg0->f4C;
@@ -449,7 +453,7 @@ void *fn_800A3CB4(void *,s32);
 extern s32 lbl_8056FFA0;
 extern void *lbl_8056FFC8;
 extern const f32 lbl_805732F0;
-void *p;
+Obj80407188 *p;
 s32 handle;
 M2C_FIELD(lbl_8056FFBC,s32*,0x18)=0;
 fn_80184870(arg0);
@@ -464,8 +468,8 @@ M2C_FIELD(arg0->loader,s32*,0x50)=1;
 arg0->state++;
 case 2:
 p=arg0->loader;
-if(!(M2C_FIELD(p,u32*,4)&0x80000000)) {
-arg0->resource=M2C_FIELD(p,s32*,0x3C);
+if(!(p->f4&0x80000000)) {
+arg0->resource=p->f3C;
 fn_80184E94(arg0,(void*)arg0->resource);
 fn_80184268(arg0,arg0->resource,(s32)lbl_8056FFBC+0x1C);
 p=arg0->loader;
@@ -487,8 +491,8 @@ M2C_FIELD(arg0->loader,s32*,0x50)=1;
 arg0->state++;
 case 4:
 p=arg0->loader;
-if(M2C_FIELD(p,u32*,4)&0x80000000) break;
-arg0->secondary=M2C_FIELD(p,s32*,0x3C);
+if(p->f4&0x80000000) break;
+arg0->secondary=p->f3C;
 if(!fn_800C5DE0(arg0->child,arg0->secondary)) goto fail;
 fn_800C7938(arg0->child,arg0->unk6C);
 p=arg0->loader;
@@ -518,19 +522,19 @@ break;
 }
 p=arg0->child;
 if(p) {
-if(arg0->flags&1) M2C_FIELD(p,u32*,4)&=~0x10000000;
-else M2C_FIELD(p,u32*,4)|=0x10000000;
+if(arg0->flags&1) p->f4&=~0x10000000;
+else p->f4|=0x10000000;
 fn_800C53A8(arg0->child,lbl_805732F0);
 }
 handle=arg0->handle98;
 if(handle) {
 p=fn_800A3CB4(fn_800A6B60(),handle);
-if(p && M2C_FIELD(p,s32*,0x38)<=0) M2C_FIELD(p,s32*,0x38)++;
+if(p && ((s32)((Obj80407188 *)p)->f38)<=0) M2C_FIELD(p,s32*,0x38)++;
 }
 handle=arg0->handleA0;
 if(handle) {
 p=fn_800A3CB4(fn_800A6B60(),handle);
-if(p && M2C_FIELD(p,s32*,0x38)<=0) M2C_FIELD(p,s32*,0x38)++;
+if(p && ((s32)((Obj80407188 *)p)->f38)<=0) M2C_FIELD(p,s32*,0x38)++;
 }
 return;
 fail:
@@ -553,8 +557,8 @@ void fn_80183F94(void *arg0) {
     void fn_800C5698(s32);
     s32 temp;
 
-    temp = M2C_FIELD(arg0, s32 *, 0x58);
-    if (temp != 0 && !(M2C_FIELD(arg0, s32 *, 4) & 2)) {
+    temp = ((s32)((Obj80405078 *)arg0)->f58);
+    if (temp != 0 && !(((s32)((Obj80405078 *)arg0)->f4) & 2)) {
         fn_800C5698(temp);
     }
 }
@@ -788,7 +792,7 @@ void fn_80184590(Obj80405078 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
  fn_80184C40(arg0,arg4);
  strncpy((s32)M2C_FIELD(arg0->f58,void**,0x7C)+0xA0,(s32)fn_801CD0D8(M2C_FIELD(lbl_8056FF68,u32*,0)),31);
  p=arg0->f58;M2C_FIELD(p,s32*,0x64)=10;
- q=M2C_FIELD(p,void**,0x7C);M2C_FIELD(q,s32*,0xD4)=10;
+ q=((void *)((Obj803ECB00 *)p)->f7C);M2C_FIELD(q,s32*,0xD4)=10;
  lbl_8056FE98=fn_80184C18;
  fn_800C7B58(arg0->f58,fn_8000FBB0(0),-1,10000);
  fn_800C7B58(arg0->f58,fn_8000FBB0(1),0,10000);

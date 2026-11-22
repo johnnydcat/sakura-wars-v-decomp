@@ -236,7 +236,7 @@ void fn_800BF750(void *arg0) {
  f32 fn_8039DFA8(s32);
  f32 fn_8039DFF4(s32);
 
- void *self=arg0;
+ Obj803EC8D0 *self=arg0;
  s32 accum;
  f32 *tp;
  s32 angle,k;
@@ -248,9 +248,9 @@ s32 next;
  f32 *pair;
  QuadVertex *vertex;
  s32 i;
- w=M2C_FIELD(self,f32*,0x44);dx=M2C_FIELD(self,f32*,0x74);
+ w=self->f44;dx=self->f74;
  if(dx<w*lbl_80571EE0[0])dx=w-dx;
- h=M2C_FIELD(self,f32*,0x48);dy=M2C_FIELD(self,f32*,0x78);
+ h=self->f48;dy=self->f78;
  if(dy<h*lbl_80571EE0[0])dy=h-dy;
  radius=fn_8039DF20(dx*dx+dy*dy);
  tp=&trig[0][0];k=0;accum=0;
@@ -259,43 +259,43 @@ s32 next;
  tp[0]=fn_8039DFF4(angle);
  tp[1]=fn_8039DFA8(angle);
  }
- if(M2C_FIELD(self,f32*,0x7c)<radius)M2C_FIELD(self,s32*,0x88)=(s32)(radius/M2C_FIELD(self,f32*,0x7c));
- else M2C_FIELD(self,s32*,0x88)=1;
- M2C_FIELD(self,s32*,0x8c)=fn_8000D7B8(M2C_FIELD(self,s32*,0x88)*0x5b0);
- if(!M2C_FIELD(self,void**,0x8c)){
+ if(self->f7C<radius)self->f88=(s32)(radius/self->f7C);
+ else self->f88=1;
+ self->f8C= (void *)(fn_8000D7B8(self->f88*0x5b0));
+ if(!self->f8C){
  fn_800179FC((s32)self,(void *)lbl_803B9770);fn_800BF56C(self);return;
  }
- for(i=0,offset=0;i<M2C_FIELD(self,s32*,0x88);i++,offset+=0x5b0){
- inner=M2C_FIELD(self,f32*,0x7c)*(f32)i;
- outer=M2C_FIELD(self,f32*,0x7c)*(f32)(i+1);
+ for(i=0,offset=0;i<self->f88;i++,offset+=0x5b0){
+ inner=self->f7C*(f32)i;
+ outer=self->f7C*(f32)(i+1);
  pair=&trig[0][0];
  for(j=0,next=1;j<60;j+=2,next+=2,pair+=2){
  c=pair[0];s=pair[1];
- vertex=(QuadVertex*)((M2C_FIELD(self,u8**,0x8c)+offset)+j*24);
- x=inner*c+(M2C_FIELD(self,f32*,0x3c)+M2C_FIELD(self,f32*,0x74));
+ vertex=(QuadVertex*)((((u8 *)((Obj803EC8D0 *)self)->f8C)+offset)+j*24);
+ x=inner*c+(self->f3C+self->f74);
  vertex->x=x;
- y=inner*s+(M2C_FIELD(self,f32*,0x40)+M2C_FIELD(self,f32*,0x78));
+ y=inner*s+(self->f40+self->f78);
  vertex->y=y;vertex->z=0.0f;
- left=M2C_FIELD(self,f32*,0x3c);umax=M2C_FIELD(self,f32*,0x58);u=M2C_FIELD(self,f32*,0x50);
- vertex->u=(umax-u)*((x-left)/(M2C_FIELD(self,f32*,0x44)-left))+u;
- top=M2C_FIELD(self,f32*,0x40);vmax=M2C_FIELD(self,f32*,0x5c);v=M2C_FIELD(self,f32*,0x54);
- vertex->v=(vmax-v)*((y-top)/(M2C_FIELD(self,f32*,0x48)-top))+v;
+ left=self->f3C;umax=self->f58;u=self->f50;
+ vertex->u=(umax-u)*((x-left)/(self->f44-left))+u;
+ top=self->f40;vmax=self->f5C;v=self->f54;
+ vertex->v=(vmax-v)*((y-top)/(self->f48-top))+v;
  vertex->color=0xffffffff;
- vertex=(QuadVertex*)((M2C_FIELD(self,u8**,0x8c)+offset)+next*24);
- x=outer*c+(M2C_FIELD(self,f32*,0x3c)+M2C_FIELD(self,f32*,0x74));
+ vertex=(QuadVertex*)((((u8 *)((Obj803EC8D0 *)self)->f8C)+offset)+next*24);
+ x=outer*c+(self->f3C+self->f74);
  vertex->x=x;
- y=outer*s+(M2C_FIELD(self,f32*,0x40)+M2C_FIELD(self,f32*,0x78));
+ y=outer*s+(self->f40+self->f78);
  vertex->y=y;vertex->z=0.0f;
- left=M2C_FIELD(self,f32*,0x3c);umax=M2C_FIELD(self,f32*,0x58);u=M2C_FIELD(self,f32*,0x50);
- vertex->u=(umax-u)*((x-left)/(M2C_FIELD(self,f32*,0x44)-left))+u;
- top=M2C_FIELD(self,f32*,0x40);vmax=M2C_FIELD(self,f32*,0x5c);v=M2C_FIELD(self,f32*,0x54);
- vertex->v=(vmax-v)*((y-top)/(M2C_FIELD(self,f32*,0x48)-top))+v;
+ left=self->f3C;umax=self->f58;u=self->f50;
+ vertex->u=(umax-u)*((x-left)/(self->f44-left))+u;
+ top=self->f40;vmax=self->f5C;v=self->f54;
+ vertex->v=(vmax-v)*((y-top)/(self->f48-top))+v;
  vertex->color=0xffffffff;
  }
- M2C_FIELD(M2C_FIELD(self,u8**,0x8c)+offset,s32*,0x5a0)=255;
- M2C_FIELD(M2C_FIELD(self,u8**,0x8c)+offset,s32*,0x5a4)=255;
- M2C_FIELD(M2C_FIELD(self,u8**,0x8c)+offset,s32*,0x5a8)=255;
- M2C_FIELD(M2C_FIELD(self,u8**,0x8c)+offset,s32*,0x5ac)=255;
+ M2C_FIELD(((u8 *)((Obj803EC8D0 *)self)->f8C)+offset,s32*,0x5a0)=255;
+ M2C_FIELD(((u8 *)((Obj803EC8D0 *)self)->f8C)+offset,s32*,0x5a4)=255;
+ M2C_FIELD(((u8 *)((Obj803EC8D0 *)self)->f8C)+offset,s32*,0x5a8)=255;
+ M2C_FIELD(((u8 *)((Obj803EC8D0 *)self)->f8C)+offset,s32*,0x5ac)=255;
  }
  fn_800BF56C(self);
 }

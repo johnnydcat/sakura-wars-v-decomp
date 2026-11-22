@@ -2,6 +2,7 @@
 #include "common.h"
 #include "cls/Obj803ED438.h"
 #include "cls/Obj80439668.h"
+#include "cls/S80362BB0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S800D3D50: first parameter of fn_800D3D50, fn_800D3D7C */
 #define S800D3D50_MEMBERS \
@@ -509,10 +510,10 @@ M2C_UNK fn_800D1E4C(void *arg0) {
     fn_80362950(mgr);
     fn_80363004(mgr);
     fn_80362BB0(mgr);
-    obj = M2C_FIELD(mgr, void **, 0x120);
+    obj = ((S80362BB0 *)mgr)->f120;
     M2C_FIELD(obj, u32 *, 0x10) &= ~0x40;
     fn_80362BB0(mgr);
-    obj = M2C_FIELD(mgr, void **, 0x120);
+    obj = ((S80362BB0 *)mgr)->f120;
     M2C_FIELD(obj, u16 *, 0x42) = 50;
     for (i = 0; i < 8; i++) {
         if (p->a[i] != 0) {
@@ -573,7 +574,7 @@ void fn_800D1FEC(Obj803ED0F0 *arg0) {
         return;
     case 1:
         if (M2C_FIELD(arg0, volatile u32 *, 4) & 0x10000000) {
-            M2C_FIELD(arg0, u32 *, 4) |= 0x80000000;
+            arg0->f4 |= 0x80000000;
             *(Triple *) ((u8 *) arg0 + 0x34) = lbl_803ED078;
             arg0->f4C = 0;
         }
@@ -747,7 +748,7 @@ defaultResult:
   return;
  stateCA:
   M2C_FIELD(arg0,Triple*,0x34)=menuStateD2174_9;
-  M2C_FIELD(arg0,s32*,0x4C)=0;
+  ((Obj803ED060 *)arg0)->f4C=0;
   return;
 }
 #pragma global_optimizer reset
@@ -829,7 +830,7 @@ void fn_800D28EC(Obj803ED0F0 *arg0) {
         break;
     case 2:
         if (!(((Obj803ECB10 *)arg0->f468)->f4 & 0x80000000)) {
-            M2C_FIELD(arg0, u32 *, 4) |= 0x08000000;
+            arg0->f4 |= 0x08000000;
             M2C_FIELD(arg0, Vec12 *, 0x34) = *(Vec12 *)lbl_803ED0F0;
             arg0->f4C = 0;
         }
@@ -968,9 +969,9 @@ void fn_800D2C44(Obj803ED060 *arg0) {
 #pragma global_optimizer off
 extern "C" void fn_800D2D08(void *arg0) {
 u8 *row,*p; u32 k,i,j;
-M2C_FIELD(arg0,u32*,0x54)=0;
-M2C_FIELD(arg0,u32*,0x58)=0;
-M2C_FIELD(arg0,u32*,0x5C)=0;
+((Obj803ED060 *)arg0)->f54=0;
+((Obj803ED060 *)arg0)->f58=0;
+((Obj803ED060 *)arg0)->f5C=0;
 p=(u8*)arg0;
 for(i=0;i<8;i++,p+=4) {
 if(M2C_FIELD(p,DelObj4**,0x70)!=0) {
@@ -989,9 +990,9 @@ M2C_FIELD(p,DelObj4**,0x90)=0;
 }
 }
 for(k=0;k<2;k++,arg0=(u8*)arg0+4) {
-if(M2C_FIELD(arg0,DelObj4**,0x450)!=0) {
-delete M2C_FIELD(arg0,DelObj4**,0x450);
-M2C_FIELD(arg0,DelObj4**,0x450)=0;
+if(((DelObj4 *)((Obj803ED060 *)arg0)->f450)!=0) {
+delete ((DelObj4 *)((Obj803ED060 *)arg0)->f450);
+((Obj803ED060 *)arg0)->f450=0;
 }
 }
 }

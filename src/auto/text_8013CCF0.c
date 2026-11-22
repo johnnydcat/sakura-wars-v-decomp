@@ -1,6 +1,8 @@
 /* Functions from 0x8013CCF0 to 0x8013DA50, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj80406E20.h"
+#include "cls/Obj80406808.h"
+#include "cls/S80362BB0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_SelValue8013AC4C_8013CCF0: first parameter of SelValue8013AC4C */
 #define S_SelValue8013AC4C_8013CCF0_MEMBERS \
@@ -280,14 +282,14 @@ f32 matrix[12];
 Vec4i_ED64 vec;
 u32 count;
 void **list;
-void *manager;
+S80362BB0 *manager;
 u32 i;
 void *other;
 f32 dist,amount,nearest;
 void *p;
 manager=(void*)lbl_805709A0;
 fn_80362BB0(manager);
-fn_8035E06C(M2C_FIELD(manager,void**,0x120),-1,0x10);
+fn_8035E06C(manager->f120,-1,0x10);
 arg0->f4E4=0;
 nearest=10000.0f;
 count=M2C_FIELD(lbl_8056FFBC,u32*,0x3B4);
@@ -354,7 +356,7 @@ s32 sum;
     s32 var_r4;
     s32 temp_r0;
     u32 temp_r3_2;
-    void *temp_r31;
+    Obj80406808 *temp_r31;
     void *temp_r3;
     void *temp_r3_3;
     void *temp_r5_2;
@@ -430,25 +432,25 @@ if(!(arg0->f4D4<(-2.0f))) return;
                 if (temp_r3_3 != 0) {
                     fn_801A0C20(M2C_FIELD(temp_r3_3,s32 *,0x48), 0x35, 1, 1, -1, 0.0f);
                 }
-                if (M2C_FIELD(temp_r31,s32 *,0xAC) & 0x400) {
+                if (((s32)((Obj80406808 *)temp_r31)->fAC) & 0x400) {
                     if ((void *) lbl_8056FF88 != 0) {
                         var_r3_2 = M2C_FIELD(lbl_8056FF88,void * *,0x80);
                     } else {
                         var_r3_2 = 0;
                     }
-                    projection=fn_801866F0(var_r3_2, M2C_FIELD(temp_r31,s32 *,0x454));
-                    ((s32 (*)(s32,void *,s32,void *,s32,s32,f32))fn_80142D94)(projection,vec, M2C_FIELD(temp_r31,s32 *,0x238) + 0x294, (u8 *)arg0 + 0xBC, 0, 0, 1.1f);
-                    M2C_FIELD(temp_r31,f32 *,0xBC) = vec[0];
-                    M2C_FIELD(temp_r31,f32 *,0xC0) = vec[1];
-                    M2C_FIELD(temp_r31,f32 *,0xC4) = vec[2];
-                    M2C_FIELD(temp_r31,f32 *,0xC8) = vec[3];
-                    M2C_FIELD(temp_r31,s32 *,0xA4) = (s32) (M2C_FIELD(temp_r31,s32 *,0xA4) | 0x02000000);
-                    M2C_FIELD(temp_r31,s32 *,0xB0) = (s32) (M2C_FIELD(temp_r31,s32 *,0xB0) | 0x40);
+                    projection=fn_801866F0(var_r3_2, ((s32)((Obj80406808 *)temp_r31)->f454));
+                    ((s32 (*)(s32,void *,s32,void *,s32,s32,f32))fn_80142D94)(projection,vec, temp_r31->f238 + 0x294, (u8 *)arg0 + 0xBC, 0, 0, 1.1f);
+                    temp_r31->fBC = vec[0];
+                    temp_r31->fC0 = vec[1];
+                    temp_r31->fC4 = vec[2];
+                    temp_r31->fC8 = vec[3];
+                    ((Obj80406808 *)temp_r31)->fA4 = (s32) (((s32)((Obj80406808 *)temp_r31)->fA4) | 0x02000000);
+                    ((Obj80406808 *)temp_r31)->fB0 = (s32) (((s32)((Obj80406808 *)temp_r31)->fB0) | 0x40);
                     fn_801CAC58(temp_r31);
-                    M2C_FIELD(temp_r31,f32 *,0xDC) = (f32) M2C_FIELD(temp_r31,f32 *,0xBC);
-                    M2C_FIELD(temp_r31,f32 *,0xE0) = (f32) M2C_FIELD(temp_r31,f32 *,0xC0);
-                    M2C_FIELD(temp_r31,f32 *,0xE4) = (f32) M2C_FIELD(temp_r31,f32 *,0xC4);
-                    M2C_FIELD(temp_r31,f32 *,0xE8) = (f32) M2C_FIELD(temp_r31,f32 *,0xC8);
+                    temp_r31->fDC = (f32) temp_r31->fBC;
+                    temp_r31->fE0 = (f32) temp_r31->fC0;
+                    temp_r31->fE4 = (f32) temp_r31->fC4;
+                    temp_r31->fE8 = (f32) temp_r31->fC8;
                     fn_801CBE8C((s32)temp_r31);
                 }
                 #pragma cplusplus on
@@ -459,8 +461,8 @@ if(!(arg0->f4D4<(-2.0f))) return;
                 } else {
                     var_r29 = 0;
                 }
-                fn_801AF724(var_r29, arg0->f90, M2C_FIELD(temp_r31,s32 *,0x90), 0, 1, 0.0f, fn_801AFD10(var_r29, arg0, temp_r31, 0, 0, 1), 0.0f);
-                M2C_FIELD(temp_r31,s32 *,0xA4) = (s32) (M2C_FIELD(temp_r31,s32 *,0xA4) | 0x8000);
+                fn_801AF724(var_r29, arg0->f90, temp_r31->f90, 0, 1, 0.0f, fn_801AFD10(var_r29, arg0, temp_r31, 0, 0, 1), 0.0f);
+                ((Obj80406808 *)temp_r31)->fA4 = (s32) (((s32)((Obj80406808 *)temp_r31)->fA4) | 0x8000);
                 if ((s32) lbl_8056FF6C == 0) {
                     M2C_FIELD(lbl_8056FF68,s32 *,0x3C) = 0;
                 }

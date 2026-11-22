@@ -204,7 +204,7 @@ void fn_80048E44(Obj803E62F8 *arg0) {
         arg0->f34 = y;
         arg0->f3C = 1.0f;
     }
-    M2C_FIELD(arg0, s32 *, 0) |= 0x10000000;
+    arg0->f0 |= 0x10000000;
 }
 #pragma pop
 

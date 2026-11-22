@@ -149,11 +149,11 @@ extern "C" void fn_801684B0(void *arg0) {
         M2C_FIELD(((S80362BB0 *)mgr)->f120, u16 *, 0x42) = val & (u64)0xFFFF;
     }
     if (((Obj80403520 *)self)->fA4 & 4) {
-        M2C_FIELD(self, volatile s32 *, 0xA4) &= ~4;
+        ((volatile Obj80403520 *)self)->fA4 &= ~4;
         fn_800B9CC8(self, 0, 0, ((Obj803EC724 *)self)->f1C, ((Obj803EC724 *)self)->f20, ((s32)((Obj80403520 *)self)->fB4), 0);
     }
     if (((Obj80403520 *)self)->fA4 & 8) {
-        M2C_FIELD(self, volatile s32 *, 0xA4) &= ~8;
+        ((volatile Obj80403520 *)self)->fA4 &= ~8;
         fn_800B9CC8(self, 0, 0, ((Obj803EC724 *)self)->f1C, ((Obj803EC724 *)self)->f20, ((s32)((Obj80403520 *)self)->fB8), 1);
     }
     fn_800BA014(self);
@@ -186,8 +186,8 @@ if(fn_800BC65C(arg0,resource,arg2)==0)return fn_80168760(arg0,((char *)lbl_803C0
 ((Obj80403520 *)arg0)->fCC=arg2;
 ((Obj80403520 *)arg0)->fA8=M2C_FIELD(arg0,f32*,0x24);
 ((Obj80403520 *)arg0)->fAC=M2C_FIELD(arg0,f32*,0x28);
-M2C_FIELD(arg0,s32*,0xD0)=((Obj80403520 *)arg0)->f40;
-M2C_FIELD(arg0,s32*,0xD4)=((Obj80403520 *)arg0)->f44;
+((Obj80403520 *)arg0)->fD0=((Obj80403520 *)arg0)->f40;
+((Obj80403520 *)arg0)->fD4=((Obj80403520 *)arg0)->f44;
 fn_800B071C(tmp,resource);
 ((Obj80403520 *)arg0)->fD8=fn_800B0A58(tmp,arg2,0x13,0);
 result=fn_800B0A58(tmp,arg2,0x14,0);

@@ -10,6 +10,7 @@
 #include "cls/Obj803EC830.h"
 #include "cls/Obj804026CC.h"
 #include "cls/S8036AFC8.h"
+#include "cls/Obj803EC450.h"
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803EC190_f50: object pointed to by Obj803EC190.f50 (pointee struct, s52); merged with 1 other struct of this unit with a compatible layout (s52) */
 #define Obj803EC190_f50_MEMBERS \
@@ -467,7 +468,7 @@ void fn_800AAAB8(Obj803EC0E0 *arg0) {
  p=fn_8000D760(0x110);
  if(p) {
   fn_800B694C(p);
-  M2C_FIELD(p,void**,0x10)=lbl_803EC118;
+  ((Obj803EC450 *)p)->f10=lbl_803EC118;
  }
  arg0->f4C=p;
  fn_800B6BC4(p,arg0->f50);
@@ -523,10 +524,10 @@ void fn_800AADE0(s32 arg0, s32 arg1, s32 arg2) {
     if (arg1 < 0 || arg1 >= lbl_8056F49C) {
         return;
     }
-    fn_800AAE68(arg0, M2C_FIELD(arg0, u8 **, 0x40) + arg1 * 0x1C, arg2);
+    fn_800AAE68(arg0, ((u8 *)((Obj803EC0E0 *)arg0)->f40) + arg1 * 0x1C, arg2);
     if (M2C_FIELD((u8 *) lbl_8056F498 + arg1 * 0xC, s32 *, 4) != 0) {
         fn_800AB0C4((void *) arg0, arg1);
-        M2C_FIELD(arg0, f32 *, 0x54) = 180.0f;
+        ((Obj803EC0E0 *)arg0)->f54 = 180.0f;
     }
 }
 

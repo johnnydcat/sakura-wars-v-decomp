@@ -1,6 +1,7 @@
 /* Functions from 0x800EAD3C to 0x800EB9F4, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803DFE00.h"
+#include "cls/Obj80439668.h"
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803F7748: vtable lbl_803F7748 (auto/text_800EAD3C.c); ctor/dtor fn_800EAD3C; alloc size 0x5C; base Obj803DFE00 */
 #define Obj803F7748_MEMBERS \
@@ -245,12 +246,12 @@ void *fn_800EAD3C(Obj803F7748 *arg0, s32 arg1, s32 arg2) {
     void *fn_8001480C(void *, s32);
     M2C_UNK fn_8037EEDC(s32, u8, s32);
 
-    void *temp_r3;
+    Obj803DFCB0 *temp_r3;
 
     fn_800177E8(arg0, arg1);
     arg0->f10 = ((M2C_UNK *)lbl_803F7748);
     arg0->f34 = 1;
-    M2C_FIELD(arg0, s32 *, 0x38) = arg2;
+    arg0->f38 = (Obj803F7748_f38 *)(arg2);
     arg0->f3C = 0;
     temp_r3 = fn_8000D760(0x218);
     if (temp_r3 != NULL) {
@@ -261,8 +262,8 @@ void *fn_800EAD3C(Obj803F7748 *arg0, s32 arg1, s32 arg2) {
     arg0->f48 = 0;
     fn_8037EEDC((s32) arg0 + 0x4C, 0, 0x10);
     temp_r3 = arg0->f40;
-    M2C_FIELD(temp_r3, f32 *, 0x30) = 26.0f;
-    M2C_FIELD(temp_r3, f32 *, 0x34) = 12.0f;
+    temp_r3->f30 = 26.0f;
+    temp_r3->f34 = 12.0f;
     return arg0;
 }
 
@@ -282,16 +283,16 @@ void *fn_800EADE4(void *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" void fn_800EAE3C(Obj803F7748 *arg0) {
     if (arg0->f40 != NULL) {
-        delete M2C_FIELD(arg0, DelObj10 **, 0x40);
+        delete ((DelObj10 *)arg0->f40);
         arg0->f40 = NULL;
     }
     if (((DelObj4 *)arg0->f3C) != NULL) {
         delete ((DelObj4 *)arg0->f3C);
-        M2C_FIELD(arg0, void **, 0x3C) = NULL;
+        arg0->f3C = 0;
     }
     if (((DelObj10 *)arg0->f48) != NULL) {
         delete ((DelObj10 *)arg0->f48);
-        M2C_FIELD(arg0, void **, 0x48) = NULL;
+        arg0->f48 = 0;
     }
     arg0->f18 |= 0x80000000;
 }
@@ -316,12 +317,12 @@ s32 v;
 s32 i;
 u32 bits;
 DelObj4 *owned;
-if(!(M2C_FIELD(arg0,volatile u32*,4)&0x40000000)) {
+if(!(((volatile Obj803F7748 *)arg0)->f4&0x40000000)) {
 switch(arg0->f34) {
 case 1:
 p=fn_8001BB14(0xD0);
 if(p) p=fn_8001A024(1.0f);
-M2C_FIELD(arg0,void**,0x3c)=p;
+arg0->f3C= (s32)(p);
 o=arg0->f38;
 v=((Obj803F7748_f38 *)o)->f44;
 if(v==0 || ((Obj803F7748_f38 *)o)->f48<=2) v=0;
@@ -329,7 +330,7 @@ else v=((T_fn_800EAEF8_v *)v)->f8;
 fn_8001AC78(((void*)arg0->f3C),v,0,0,0,0);
 p=fn_8000D760(0xA0);
 if(p) p=(void*)fn_800B9868(p,1,1);
-M2C_FIELD(arg0,void**,0x48)=p;
+arg0->f48= (s32)(p);
 o=arg0->f38;
 v=((Obj803F7748_f38 *)o)->f58;
 if(v==0 || ((Obj803F7748_f38 *)o)->f50==0) v=0;
@@ -367,7 +368,7 @@ arg0->f44-=1;
 } else {
 owned=((DelObj4*)arg0->f3C);
 arg0->f4|=0x08000000;
-if(owned) { delete owned; M2C_FIELD(arg0,void**,0x3c)=NULL; }
+if(owned) { delete owned; arg0->f3C= 0; }
 arg0->f34=0;
 }
 break;

@@ -1,6 +1,7 @@
 /* Functions from 0x8019A698 to 0x8019AB38, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj80405DF0.h"
+#include "cls/S80362BB0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_Actor_SetPosFrom_8019A698: first parameter of Actor_SetPosFrom, Actor_SetRotFrom */
 #define S_Actor_SetPosFrom_8019A698_MEMBERS \
@@ -282,17 +283,17 @@ void fn_8019A698(Obj80405DF0 *arg0) {
  if(p && M2C_FIELD(p,s32*,0)==0) ready=1;}
  }
  if(ready) {
- p=M2C_FIELD(ctx,void**,0x120); flags=M2C_FIELD(p,s32*,0x10); value=M2C_FIELD(p,u16*,0x42);
+ p=((S80362BB0 *)ctx)->f120; flags=M2C_FIELD(p,s32*,0x10); value=M2C_FIELD(p,u16*,0x42);
  fn_80362BB0(ctx);
- fn_8035E06C(M2C_FIELD(ctx,s32*,0x120),-1,8);
+ fn_8035E06C(((s32)((S80362BB0 *)ctx)->f120),-1,8);
  if(arg0->f7C) {
- fn_80362BB0(ctx); M2C_FIELD(M2C_FIELD(ctx,void**,0x120),u16*,0x42)=0x157C;
+ fn_80362BB0(ctx); M2C_FIELD(((S80362BB0 *)ctx)->f120,u16*,0x42)=0x157C;
  fn_803633CC(ctx,arg0->f50,0,1);
  }
- fn_80362BB0(ctx); M2C_FIELD(M2C_FIELD(ctx,void**,0x120),u16*,0x42)=0x1770;
+ fn_80362BB0(ctx); M2C_FIELD(((S80362BB0 *)ctx)->f120,u16*,0x42)=0x1770;
  fn_803633CC(ctx,arg0->f50,0,1);
- fn_80362BB0(ctx); mask=0xFFFF; M2C_FIELD(M2C_FIELD(ctx,void**,0x120),u16*,0x42)=value & mask;
- fn_80362BB0(ctx);fn_8035E06C(M2C_FIELD(ctx,s32*,0x120),0,flags);
+ fn_80362BB0(ctx); mask=0xFFFF; M2C_FIELD(((S80362BB0 *)ctx)->f120,u16*,0x42)=value & mask;
+ fn_80362BB0(ctx);fn_8035E06C(((s32)((S80362BB0 *)ctx)->f120),0,flags);
  }
  }
  }

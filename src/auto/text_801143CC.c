@@ -5,6 +5,8 @@
 #include "cls/Obj80406F80.h"
 #include "cls/Obj803EC3F8.h"
 #include "cls/Obj804070A8.h"
+#include "cls/Obj80406808.h"
+#include "cls/S801B3040.h"
 /* structs of this unit (struct conversion, hgen) */
 /* R_fn_800A6B60: object returned by fn_800A6B60 (s52) */
 #define R_fn_800A6B60_MEMBERS \
@@ -641,10 +643,10 @@ extern "C" void fn_80115128(Obj803FC6B4 *arg0) {
  switch(arg0->f34) {
  case 0:
   obj1=arg0->f2C;
-  if(M2C_FIELD(obj1,void**,0x21C)==0) entry=0;
+  if(((Obj80406808 *)obj1)->f21C==0) entry=0;
   else {
    index=fn_801B2D10(obj1,0x44);
-   table=M2C_FIELD(obj1,void**,0x21C);
+   table=((Obj80406808 *)obj1)->f21C;
    if(index>=(((Obj80406E20_f21C *)table)->f18)->f8) entry=0;
    else entry=(u8*)((Obj80406E20_f21C *)table)->f1C+index*12;
    if(entry!=0) {
@@ -662,7 +664,7 @@ extern "C" void fn_80115128(Obj803FC6B4 *arg0) {
    else p=(u8*)((Obj80406E20_f21C *)table)->f1C+index*12;
    if(p!=0) {
     if(M2C_FIELD(p,u8*,9)<=1) namePtr=0;
-    else namePtr=(u8*)M2C_FIELD(p,s32*,4)+0xC;
+    else namePtr=(u8*)((S801B3040 *)p)->f4+0xC;
    } else namePtr=0;
   }
   p=fn_801B3700(arg0->f2C,(s32)namePtr,0x4E20,1);
@@ -673,7 +675,7 @@ extern "C" void fn_80115128(Obj803FC6B4 *arg0) {
   fn_801B3040(p,((Obj80406E20 *)arg0->f2C)->f90,-1);
   arg0->f38=0;
   obj1=arg0->f2C;
-  fn_801BFED8(obj1,M2C_FIELD(obj1,s16*,0x7E));
+  fn_801BFED8(obj1,((Obj80406808 *)obj1)->f7E);
   arg0->f34=1;
  case 1:
   count=arg0->f38+1;

@@ -1,6 +1,7 @@
 /* Functions from 0x800B3FA8 to 0x800B49B4, a part of text_800B3900.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803EC3F8.h"
+#include "cls/Obj803EC338.h"
 
 extern void *lbl_803EC3F8[];
 #pragma cplusplus on
@@ -294,33 +295,33 @@ void fn_800B43DC(u8 *arg0, u8 arg1, u8 *arg2) {
     s32 v;
 
     if (arg2 == NULL) return;
-    for (i = 0; i < M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x18), u32 *, 8); i++) {
-        grp = M2C_FIELD(arg0, u8 **, 0x1C) + i * 0xC;
+    for (i = 0; i < M2C_FIELD(((Obj803EC3F8 *)arg0)->f18, u32 *, 8); i++) {
+        grp = ((u8 *)((Obj803EC3F8 *)arg0)->f1C) + i * 0xC;
         for (j = 0; j < grp[8]; j++) {
             e = M2C_FIELD(grp, u8 **, 0) + j * 0x28;
             if (arg1 == e[0x20] && (idx = e[0x24]) >= 0) {
-                tbl = M2C_FIELD(arg2, s32 **, 0x18);
-                if (tbl == NULL || (u32)idx >= M2C_FIELD(arg2, u32 *, 0x14)) v = 0; else v = tbl[idx];
+                tbl = ((Obj803EC338 *)arg2)->f18;
+                if (tbl == NULL || (u32)idx >= ((u32)((Obj803EC338 *)arg2)->f14)) v = 0; else v = tbl[idx];
                 M2C_FIELD(e, s32 *, 0) = v;
             }
             if (arg1 == e[0x21] && (idx = e[0x25]) >= 0) {
-                tbl = M2C_FIELD(arg2, s32 **, 0x28);
-                if (tbl == NULL || (u32)idx >= M2C_FIELD(arg2, u32 *, 0x24)) v = 0; else v = tbl[idx];
+                tbl = ((s32 *)((Obj803EC338 *)arg2)->f28);
+                if (tbl == NULL || (u32)idx >= ((u32)((Obj803EC338 *)arg2)->f24)) v = 0; else v = tbl[idx];
                 M2C_FIELD(e, s32 *, 4) = v;
             }
             if (arg1 == e[0x22] && (idx = e[0x26]) >= 0) {
-                tbl = M2C_FIELD(arg2, s32 **, 0x38);
-                if (tbl == NULL || (u32)idx >= M2C_FIELD(arg2, u32 *, 0x34)) v = 0; else v = tbl[idx];
+                tbl = ((s32 *)((Obj803EC338 *)arg2)->f38);
+                if (tbl == NULL || (u32)idx >= ((u32)((Obj803EC338 *)arg2)->f34)) v = 0; else v = tbl[idx];
                 M2C_FIELD(e, s32 *, 8) = v;
             }
             if (arg1 == e[0x23] && (idx = e[0x27]) >= 0) {
-                tbl = M2C_FIELD(arg2, s32 **, 0x48);
-                if (tbl == NULL || (u32)idx >= M2C_FIELD(arg2, u32 *, 0x44)) v = 0; else v = tbl[idx];
+                tbl = ((s32 *)((Obj803EC338 *)arg2)->f48);
+                if (tbl == NULL || (u32)idx >= ((u32)((Obj803EC338 *)arg2)->f44)) v = 0; else v = tbl[idx];
                 M2C_FIELD(e, s32 *, 0xC) = v;
             }
         }
     }
-    M2C_FIELD(arg0, u8 ***, 0x24)[arg1] = arg2;
+    ((u8 **)((Obj803EC3F8 *)arg0)->f24)[arg1] = arg2;
 }
 
 void fn_800B4568(Obj803EC3F8 *arg0, u32 arg1) {
@@ -366,7 +367,7 @@ void fn_800B4568(Obj803EC3F8 *arg0, u32 arg1) {
             }
         }
     }
-    M2C_FIELD(arg0, s32 **, 0x24)[(u8) arg1] = 0;
+    ((s32 *)arg0->f24)[(u8) arg1] = 0;
 }
 
 void fn_800B4614(Obj803EC3F8 *arg0, u32 arg1, s32 arg2) {
@@ -402,7 +403,7 @@ void fn_800B4614(Obj803EC3F8 *arg0, u32 arg1, s32 arg2) {
             }
         }
     }
-    M2C_FIELD(arg0, s32 **, 0x20)[(u8) arg1] = arg2;
+    ((s32 *)arg0->f20)[(u8) arg1] = arg2;
 }
 
 void fn_800B469C(Obj803EC3F8 *arg0, u32 arg1) {
@@ -434,7 +435,7 @@ void fn_800B469C(Obj803EC3F8 *arg0, u32 arg1) {
             }
         }
     }
-    M2C_FIELD(arg0, s32 **, 0x20)[(u8) arg1] = 0;
+    ((s32 *)arg0->f20)[(u8) arg1] = 0;
 }
 
 s32 fn_800B4718(s32 arg0) {

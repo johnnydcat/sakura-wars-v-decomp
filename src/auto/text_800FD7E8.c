@@ -2,6 +2,7 @@
 #include "common.h"
 #include "cls/Obj80406E20.h"
 #include "cls/Obj80406F80.h"
+#include "cls/S801B3040.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_ActorSubResFDC48_800FD7E8: first parameter of ActorSubResFDC48 */
 #define S_ActorSubResFDC48_800FD7E8_MEMBERS \
@@ -353,7 +354,7 @@ void fn_800FDC48(Obj803F9BE0 *arg0, s32 arg1)
   u32 count;
   u32 i;
   void **actors;
-  void *eff;
+  S801B3040 *eff;
   void *actor;
   f32 value;
   count = M2C_FIELD(lbl_8056FFBC, u32 *, 0xBB0);
@@ -377,15 +378,15 @@ void fn_800FDC48(Obj803F9BE0 *arg0, s32 arg1)
         value += 6.0f;
       }
       eff = fn_801B3700(arg0->f4C, res, (arg0->f60) + 0x2774, 0);
-      M2C_FIELD(eff, f32 *, 0xFC) = value;
+      eff->fFC = value;
       fn_801B3040(eff, M2C_FIELD((*actors), s32 *, 0x90), -1);
       eff = *actors;
-      M2C_FIELD(eff, f32 *, 0xBC) = saved.v[0];
-      M2C_FIELD(eff, f32 *, 0xC0) = saved.v[1];
-      M2C_FIELD(eff, f32 *, 0xC4) = saved.v[2];
-      M2C_FIELD(eff, f32 *, 0xC8) = saved.v[3];
-      M2C_FIELD(eff, u32 *, 0xA4) |= 0x02000000;
-      M2C_FIELD(eff, u32 *, 0xB0) |= 0x40;
+      eff->fBC = saved.v[0];
+      eff->fC0 = saved.v[1];
+      eff->fC4 = saved.v[2];
+      eff->fC8 = saved.v[3];
+      eff->fA4 |= 0x02000000;
+      eff->fB0 |= 0x40;
     }
 
       break;
@@ -408,18 +409,18 @@ void fn_800FDC48(Obj803F9BE0 *arg0, s32 arg1)
       }
       ((M2C_UNK (*)(void *, s32, f32)) fn_801B444C)(actor, (arg0->f60) + 0x2773, value);
       eff = fn_801B3700(arg0->f4C, res, (arg0->f60) + 0x2774, 0);
-      M2C_FIELD(eff, f32 *, 0xFC) = value;
+      eff->fFC = value;
       fn_801B3040(eff, M2C_FIELD((*actors), s32 *, 0x90), -1);
       fn_8039EBA4(mtxA);
       fn_8039EA04(mtxA, mtxA, -0x238E);
       fn_8039E270(((u8 *) eff) + 0x114, mtxA);
-      M2C_FIELD(eff, u32 *, 0xE8) |= 2;
+      eff->fE8 |= 2;
     }
 
       fn_801B4100((s32)arg0->f4C, 0x1B, -1);
       fn_801B4074((s32)arg0->f4C, 0x1C, -1, 1);
       eff = (void *) fn_801B4334((s32)arg0->f4C, 0x17);
-      M2C_FIELD(eff, f32 *, 0xFC) = 0.0f;
+      eff->fFC = 0.0f;
       break;
 
     case 0x2E:
@@ -440,18 +441,18 @@ void fn_800FDC48(Obj803F9BE0 *arg0, s32 arg1)
       }
       ((M2C_UNK (*)(void *, s32, f32)) fn_801B444C)(actor, (arg0->f60) + 0x2773, value);
       eff = fn_801B3700(arg0->f4C, res, (arg0->f60) + 0x2774, 0);
-      M2C_FIELD(eff, f32 *, 0xFC) = value;
+      eff->fFC = value;
       fn_801B3040(eff, M2C_FIELD((*actors), s32 *, 0x90), -1);
       fn_8039EBA4(mtxB);
       fn_8039EA04(mtxB, mtxB, 0x2888);
       fn_8039E270(((u8 *) eff) + 0x114, mtxB);
-      M2C_FIELD(eff, u32 *, 0xE8) |= 2;
+      eff->fE8 |= 2;
     }
 
       fn_801B4100((s32)arg0->f4C, 0x1C, -1);
       fn_801B4074((s32)arg0->f4C, 0x1D, -1, 1);
       eff = (void *) fn_801B4334((s32)arg0->f4C, 0x18);
-      M2C_FIELD(eff, f32 *, 0xFC) = 0.0f;
+      eff->fFC = 0.0f;
       break;
 
   }

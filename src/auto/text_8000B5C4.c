@@ -2100,7 +2100,7 @@ M2C_UNK fn_8000D868(Obj803DF4D0 *arg0, s32 arg1) {
     arg0->f18 = 0;
     M2C_FIELD(arg0, s16 *, 0x1C) = 0;
     if (arg1 == 0) {
-        M2C_FIELD(arg0, s32 *, 4) |= 0x40000000;
+        arg0->f4 |= 0x40000000;
         return (M2C_UNK) arg0;
     }
     fn_8000DD0C(arg1, arg0);
@@ -2327,10 +2327,10 @@ void fn_8000DDB4(s32 arg0, void *arg1) {
  fn_8000D810(node);
  node=((Obj803DF4C4 *)arg0)->f14;
  } else {
- prev->f4=M2C_FIELD(node,void **,4);
+ prev->f4=(u32)M2C_FIELD(node,void **,4);
  M2C_FIELD(M2C_FIELD(node,void **,0),u16 *,0x1C)|=0x8000;
  fn_8000D810(node);
- node=prev->f4;
+ node=(void *)prev->f4;
  }
  } else {
  prev=node; node=M2C_FIELD(node,void **,4);
@@ -2435,7 +2435,7 @@ void *fn_8000E708(void *arg0, s8 arg1, s32 arg2, s32 arg3) {
     ((Obj803DFB00 *)arg0)->f24 = arg2;
     ((Obj803DFB00 *)arg0)->f28 = arg3;
     ((Obj803DFB00 *)arg0)->f0 = 0x43454E47;
-    M2C_FIELD(arg0, s32 *, 4) |= 0x80000000;
+    ((Obj803DFB00 *)arg0)->f4 |= 0x80000000;
     return arg0;
 }
 
@@ -2467,7 +2467,7 @@ void *fn_8000E82C(void *arg0, s8 arg1, s32 arg2, s32 arg3) {
     ((Obj803DFAF0 *)arg0)->f24 = arg2;
     ((Obj803DFAF0 *)arg0)->f28 = arg3;
     ((Obj803DFAF0 *)arg0)->f0 = 0x43444E47;
-    M2C_FIELD(arg0, s32 *, 4) |= 0x80000000;
+    ((Obj803DFAF0 *)arg0)->f4 |= 0x80000000;
     return arg0;
 }
 

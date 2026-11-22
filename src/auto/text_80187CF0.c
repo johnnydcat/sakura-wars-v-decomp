@@ -784,7 +784,7 @@ M2C_UNK fn_8039E9C0(s32, s32, s32);
 static void fn_80197728(void *arg0) {
     M2C_UNK fn_801B3A84(s32, M2C_UNK);
     M2C_FIELD(arg0, s32 *, 0x60) = 1;
-    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x2A94);
+    fn_801B3A84(((s32)((Obj80405310 *)arg0)->f4C), 0x2A94);
 }
 
 M2C_UNK fn_8019A248(s32 arg0, s32 arg1);

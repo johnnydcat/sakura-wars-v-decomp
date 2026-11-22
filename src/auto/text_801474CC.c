@@ -146,7 +146,7 @@ M2C_UNK fn_801474CC(Obj804013B8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     arg0->f14 = ((u8 *)lbl_804013B8) + 0xC;
     arg0->f0 = 0x42414E53;
     arg0->f28 = zero;
-    M2C_FIELD(arg0, s32 *, 0x2C) = arg3;
+    arg0->f2C = (void *)(arg3);
     arg0->f30 = arg2;
     return (M2C_UNK) arg0;
 }

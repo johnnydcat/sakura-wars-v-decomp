@@ -462,10 +462,10 @@ p->fC0 = p->fE0;
 p->fC4 = p->fE4;
 p->fC8 = p->fE8;
 p=arg0->f4C;
-p->fEC = M2C_FIELD(p,s32*,268);
-p->fF0 = M2C_FIELD(p,s32*,272);
-p->fF4 = M2C_FIELD(p,s32*,276);
-p->fF8 = M2C_FIELD(p,s32*,280);
+p->fEC = p->f10C;
+p->fF0 = p->f110;
+p->fF4 = p->f114;
+p->fF8 = p->f118;
 fn_80112F6C(arg0);
 switch(arg0->f88) {
 case 1: arg0->f94=150; arg0->f90=250; break;

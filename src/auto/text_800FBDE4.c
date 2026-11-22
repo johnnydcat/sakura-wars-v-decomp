@@ -87,8 +87,8 @@ void *fn_800FBDE4(Obj803F97B8 *arg0) {
     temp_r3 = arg0->f184;
     if (temp_r3 != NULL) {
         fn_8039E9C0(temp_r3, temp_r3, 0x8000);
-        M2C_FIELD(arg0, s32 *, 0xA4) |= 0x02000000;
-        M2C_FIELD(arg0, s32 *, 0xB0) |= 0x40;
+        arg0->fA4 |= 0x02000000;
+        arg0->fB0 |= 0x40;
     }
     return arg0;
 }

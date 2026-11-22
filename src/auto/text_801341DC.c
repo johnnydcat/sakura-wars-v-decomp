@@ -3,6 +3,7 @@
 #include "cls/Obj803FF848.h"
 #include "cls/Obj803FF900.h"
 #include "cls/Obj804058A8.h"
+#include "cls/S80362BB0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_SelValue8013AC4C_801341DC: first parameter of SelValue8013AC4C */
 #define S_SelValue8013AC4C_801341DC_MEMBERS \
@@ -474,9 +475,9 @@ void fn_801349E4(Obj803FF900 *arg0) {
     fn_80196964(arg0);
     if (arg0->f68 && ((struct ActorVt *)arg0)->v20()) {
         gfx = lbl_805709A0;
-        saved = M2C_FIELD(M2C_FIELD(gfx, void **, 0x120), u16 *, 0x42);
+        saved = M2C_FIELD(((S80362BB0 *)gfx)->f120, u16 *, 0x42);
         fn_80362BB0((void *)gfx);
-        M2C_FIELD(M2C_FIELD(gfx, void **, 0x120), u16 *, 0x42) = 6000;
+        M2C_FIELD(((S80362BB0 *)gfx)->f120, u16 *, 0x42) = 6000;
         fn_80362950(lbl_805709A0);
         fn_8036298C(lbl_805709A0, (s32)arg0->f4C + 0x368);
         fn_8036AFF0(M2C_FIELD(arg0->f4C, s32 *, 0x1A8), mtx, 2);
@@ -493,7 +494,7 @@ void fn_801349E4(Obj803FF900 *arg0) {
         fn_80362968(lbl_805709A0);
         gfx = lbl_805709A0;
         fn_80362BB0((void *)gfx);
-        M2C_FIELD(M2C_FIELD(gfx, void **, 0x120), u16 *, 0x42) = saved & 0xffff;
+        M2C_FIELD(((S80362BB0 *)gfx)->f120, u16 *, 0x42) = saved & 0xffff;
     }
 }
 

@@ -554,7 +554,7 @@ void fn_8019EA28(Obj80406140 *arg0) {
         if (fn_80011D9C() != 0) {
             if (((s32)arg0->f4) & 2) {
                 fn_80011D80();
-                M2C_FIELD(arg0, s32 *, 4) &= ~2;
+                arg0->f4 &= ~2;
                 if (arg0->f44 >= 0) {
                     arg0->f34 = 1;
                 } else {
@@ -569,7 +569,7 @@ void fn_8019EA28(Obj80406140 *arg0) {
             dt = (((T_lbl_8056FFC8 *)lbl_8056FFC8)->f5C->f18 & 0x0ED00000) == 0x0ED00000 ? 0.0f : ((T_lbl_8056FFC8 *)lbl_8056FFC8)->f50;
             arg0->f40 -= dt;
             if (arg0->f40 <= 0.0f) {
-                M2C_FIELD(arg0, s32 *, 4) &= ~1;
+                arg0->f4 &= ~1;
             }
         }
         break;
@@ -670,7 +670,7 @@ void fn_8019EE44(Obj80406140 *arg0) {
     M2C_UNK fn_80011D80();
 
     if (arg0->f34 == 2) {
-        M2C_FIELD(arg0, s32 *, 4) |= 2;
+        arg0->f4 |= 2;
     } else {
         fn_80011D80();
         arg0->f34 = 0;

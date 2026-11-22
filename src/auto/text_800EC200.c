@@ -2,6 +2,7 @@
 #include "common.h"
 #include "cls/Obj803F7780.h"
 #include "cls/Obj803DFE00.h"
+#include "cls/Obj803EC2F0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803F77B8: vtable lbl_803F77B8 (auto/text_800EC200.c); ctor/dtor fn_800EC924; alloc size 0x5C; base Obj803DFE00 */
 #define Obj803F77B8_MEMBERS \
@@ -473,15 +474,15 @@ void fn_800EC990(Obj803F77B8 *arg0);
 void fn_800EC990(Obj803F77B8 *arg0) {
     arg0->f0 = 0x5352444C;
     arg0->f34 = 0;
-    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    arg0->f38 = 0;
     arg0->f3C = 0;
     arg0->f40 = 0;
     arg0->f44 = 0;
     arg0->f48 = 0;
     arg0->f4C = 0;
     arg0->f50 = 0;
-    M2C_FIELD(arg0, s32 *, 0x54) = 0;
-    M2C_FIELD(arg0, s32 *, 0x58) = 0;
+    arg0->f54 = 0;
+    arg0->f58 = 0;
 }
 
 #pragma cplusplus on
@@ -505,13 +506,13 @@ fn_8000D82C(arg0->f4C); arg0->f4C=0;
 arg0->f50=0;
 }
 if(arg0->f38){
-M2C_FIELD(arg0,VTask**,0x38)->v11();
-M2C_FIELD(arg0,s32*,0x38)=0;
+((VTask *)arg0->f38)->v11();
+arg0->f38=0;
 }
-if(arg0->f58){fn_8000D810(arg0->f58);M2C_FIELD(arg0,s32*,0x58)=0;}
+if(arg0->f58){fn_8000D810(arg0->f58);arg0->f58=0;}
 if(arg0->f54){
-M2C_FIELD(arg0,VTask**,0x54)->v11();
-M2C_FIELD(arg0,s32*,0x54)=0;
+((VTask *)arg0->f54)->v11();
+arg0->f54=0;
 }
 arg0->f18|=0x80000000;
 }
@@ -553,10 +554,10 @@ if(!p) { fn_8000ED4C((char*)lbl_803BBC90); arg0->f34=0; return; }
 arg0->f34++;
 case 3:
 p=arg0->f54;
-flags=M2C_FIELD(p,u32*,4);
+flags=((Obj803EC2F0 *)p)->f4;
 if(flags&0x40000000) { fn_8000ED4C((char*)lbl_803BBC90+0x31); arg0->f34=0; return; }
 if(flags&0x80000000) return;
-arg0->f58=M2C_FIELD(p,s32**,0x48);
+arg0->f58=((s32 *)((Obj803EC2F0 *)p)->f48);
 while((chunk=arg0->f58)!=0) {
 if((u32)*chunk==0x47545041) break;
 arg0->f58=fn_800BE5A4((s32*)M2C_FIELD(arg0,u32*,0x58));
@@ -642,7 +643,7 @@ s32 i=0; void *next;
 while(p) {
 if(*p==0x41424441) {
 next=fn_800BE5A4(p);
-if(!fn_80020690(M2C_FIELD(arg0,s32 ***,0x44)[i],(s32)next,1)) return 0;
+if(!fn_80020690(((s32 **)((Obj803F77B8 *)arg0)->f44)[i],(s32)next,1)) return 0;
 p=next; ++i;
 }
 p=fn_800BE5A4(p);

@@ -2,6 +2,7 @@
 #include "common.h"
 #include "cls/S801AF724.h"
 #include "cls/Obj80406FD8.h"
+#include "cls/S8019C7D0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_Actor_SetPosFrom_801AF724: first parameter of Actor_SetPosFrom */
 #define S_Actor_SetPosFrom_801AF724_MEMBERS \
@@ -1166,7 +1167,7 @@ if(actor==other||actor==selected){zero=0.0f;((S801A54EC *)actor)->f3D8=zero;((S8
 if(!(((S801A54EC *)actor)->fAC&4)&&(((S801A54EC *)actor)->f3D8<0.0f||(0.0f==((S801A54EC *)actor)->f3D8&&((S801A54EC *)actor)->f3DC<0.0f))){
 ok=1;if(((S801A54EC *)actor)->f6C!=0&&-((S801A54EC *)actor)->f3D8>((T_lbl_8056FFBC_f50 *)stage)->fA8*fn_80381560(((S801A54EC *)actor)->f6C))ok=0;
 if(ok)selected=(u8*)((S801A54EC *)actor)->f238+0x58C;else selected=(u8*)((S801A54EC *)actor)->f238+0x594;
-fn_801A2CF0(lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void**,0xA8):0,((T_fn_801B05AC_selected *)selected)->f0,0,((T_fn_801B05AC_selected *)selected)->f4);
+fn_801A2CF0(lbl_8056FF88?((S8019C7D0 *)lbl_8056FF88)->fA8:0,((T_fn_801B05AC_selected *)selected)->f0,0,((T_fn_801B05AC_selected *)selected)->f4);
 }
 fn_801C0774((ActorVt*)actor);
 if(((S801A54EC *)actor)->fAC&0x40)goto state6;
@@ -1181,8 +1182,8 @@ case 3:
 waitHolder=arg0->f48;timeState=lbl_8056FFC8;actorWait=((void*)((Obj80406E20 *)waitHolder)->f8);
 dt=(((T_lbl_8056FFC8 *)timeState)->f5C->f18&0x0ED00000)==0x0ED00000?0.0f:((T_lbl_8056FFC8 *)timeState)->f50;
 arg0->f5C+=dt;
-if(arg0->f5C<3.0f+(f32)((T_801AF724_22 *)M2C_FIELD(lbl_8056FF88,void**,0x8C))->f54->f4)break;
-if(!(M2C_FIELD(lbl_8056FF88,u32*,4)&0x20000000))break;
+if(arg0->f5C<3.0f+(f32)((T_801AF724_22 *)((S8019C7D0 *)lbl_8056FF88)->f8C)->f54->f4)break;
+if(!(((S8019C7D0 *)lbl_8056FF88)->f4&0x20000000))break;
 fn_801B6AC4(((S801A54EC *)actorWait)->f464);fn_801B6AD0(((S801A54EC *)actorWait)->f464);arg0->f70++;
 case 4:
 actorWait=((void*)((Obj80406E20 *)arg0->f48)->f8);
@@ -1200,7 +1201,7 @@ state6:
 case 6:
 arg0->f70=6;
 actorDead=((void*)((Obj80406E20 *)arg0->f48)->f8);
-if(!(M2C_FIELD(actorDead,u32*,4)&0x08000000))break;
+if(!(((S801A54EC *)actorDead)->f4&0x08000000))break;
 deadOther=((void*)((Obj80406E20 *)arg0->f48)->f4);
 if(deadOther&&((Obj80406E20 *)deadOther)->f48==0&&((S801A54EC *)actorDead)->f48==1&&((T_lbl_8056FF68 *)lbl_8056FF68)->f3C==5){
 selected=(u8*)fn_8019F630((u8*)lbl_8056FFBC+0x64,0);

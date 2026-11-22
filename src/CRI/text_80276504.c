@@ -2379,7 +2379,7 @@ void *fn_8027A7E8(Obj803D1C28 *arg0) {
             }
         }
     }
-    if (found == 1 && arg0->f27F0 == 0 && M2C_FIELD(result, s32 *, 0xFC) == 0) {
+    if (found == 1 && arg0->f27F0 == 0 && ((Obj803D1C28 *)result)->fFC == 0) {
         result = NULL;
     }
     fn_80272DD0(lock);

@@ -4,6 +4,8 @@
 #include "cls/S8028B3C0.h"
 #include "cls/Obj803D2AEC.h"
 #include "cls/Obj803D2D98.h"
+#include "cls/S8028AAD4.h"
+#include "cls/S8028AE84.h"
 /* structs of this unit (struct conversion, hgen) */
 /* T_S_criProcess8026E334_8028BC74_20AC: what S_criProcess8026E334_8028BC74.f20AC points to (struct conversion, step 5) */
 #define T_S_criProcess8026E334_8028BC74_20AC_MEMBERS \
@@ -815,8 +817,8 @@ checked_magic:;
     }
     info = (u8 *) (s32)((S80289F34 *)obj)->f10;
     node = fn_80290C60(sp8 + 0xCC);
-    v8 = M2C_FIELD(node, s32 *, 8);
-    v10 = M2C_FIELD(node, s32 *, 0x10);
+    v8 = ((Obj803D2AEC *)node)->f8;
+    v10 = ((s32)((Obj803D2AEC *)node)->f10);
     flag = 0;
     M2C_FIELD(info, s32 *, 8) = 0;
     tmp = fn_8028A230((s32) obj, M2C_FIELD(lbl_80570108, s32 *, 0x48), v8, (s32) info, v10);
@@ -891,7 +893,7 @@ i=0;
 entry=(u8*)lbl_80570108+0x108C;
 for(;i<M2C_FIELD(lbl_80570108,s32 *,4);i++) {
 u32 *other;
-if(M2C_FIELD(entry,s16 *,0x34)!=1 || (other=M2C_FIELD(entry,u32 **,0x1C))==0) {
+if(((S8028AE84 *)entry)->f34!=1 || (other=((S8028AE84 *)entry)->f1C)==0) {
 entry+=0x3C;
 } else {
 if(*other==*(u32*)p) fn_8028AE84(entry);
@@ -1705,10 +1707,10 @@ lbl_8057010C=result;
 }
 return result;
 }return result;}
-ref=M2C_FIELD(request,void**,0x1C);
+ref=((S8028AAD4 *)request)->f1C;
 M2C_FIELD(ref,s16*,0x14)++;
 error=fn_8028AAD4(request);
-ref=M2C_FIELD(request,void**,0x1C);
+ref=((S8028AAD4 *)request)->f1C;
 M2C_FIELD(ref,s16*,0x14)--;
 fn_8028AE84(M2C_FIELD(lbl_80570108,void**,0x20));
 if(error){const u8 *a=lbl_803D2B50+0x1F3,*b=lbl_803D2B50+0x1A;
@@ -1726,17 +1728,17 @@ return result;
 }
 
 void fn_8028FD70(S8028B3C0 *arg0) {
-    void *temp_r4;
+    T_S8028B3C0_1C *temp_r4;
 
     temp_r4 = arg0->f1C;
-    M2C_FIELD(temp_r4, s16 *, 0x14) = (s16) (M2C_FIELD(temp_r4, s16 *, 0x14) + 1);
+    temp_r4->f14 = (s16) (temp_r4->f14 + 1);
 }
 
 void fn_8028FD84(S8028B3C0 *arg0) {
-    void *temp_r4;
+    T_S8028B3C0_1C *temp_r4;
 
     temp_r4 = arg0->f1C;
-    M2C_FIELD(temp_r4, s16 *, 0x14) = (s16) (M2C_FIELD(temp_r4, s16 *, 0x14) - 1);
+    temp_r4->f14 = (s16) (temp_r4->f14 - 1);
 }
 
 s32 fn_8028FD98(const char *arg0,s32 arg1,const char *arg2,s32 arg3,s32 arg4) {

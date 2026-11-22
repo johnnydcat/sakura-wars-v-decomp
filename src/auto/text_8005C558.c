@@ -222,7 +222,7 @@ void *fn_8005C558(Obj803E6DF8 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     arg0->f5C = 1.0f;
     arg0->f64 = 0;
     arg0->f74 = 0.0f;
-    M2C_FIELD(arg0, s32 *, 0x68) = 0;
+    arg0->f68 = 0;
     arg0->f60 = 1;
     fn_8005CAC4(arg0, 1);
     return arg0;

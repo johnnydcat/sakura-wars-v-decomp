@@ -257,7 +257,7 @@ void *fn_8013B6CC(Obj80400588 *arg0) {
     arg0->f78 = lbl_80572DA0;
     temp_r4 = arg0->f4C;
     if (M2C_FIELD(temp_r4, s32 *, 0x94) == 0x4E23 && (M2C_FIELD(temp_r4, s32 *, 0xAC) & 0x40)) {
-        M2C_FIELD(arg0, s32 *, 0x48) |= 0x18;
+        arg0->f48 |= 0x18;
     } else {
         arg0->f74 = 1;
     }

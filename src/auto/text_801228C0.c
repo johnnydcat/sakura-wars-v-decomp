@@ -641,7 +641,7 @@ extern "C" void fn_801230E4(Obj803FDDF0 *arg0) {
 
 #pragma cplusplus on
 extern "C" void fn_801231B4(void *arg0) {
-    M2C_FIELD(arg0, ActorVt **, 0x4C)->v45(0x1A);
+    ((ActorVt *)((Obj803FDDF0 *)arg0)->f4C)->v45(0x1A);
     fn_8018CD3C(arg0);
 }
 #pragma cplusplus reset
@@ -758,7 +758,7 @@ fn_801B3A84(M2C_FIELD(self,s32*,0x4c),0x272e);
 res48=GetActorEffectId17888(M2C_FIELD(self,void**,0x4c),kind48,4);
 effect48=fn_801B3700(M2C_FIELD(self,void**,0x4c),res48,0x2738,0);
 if(effect48)fn_801B3040(effect48,M2C_FIELD(M2C_FIELD(self,void**,0x4c),s32*,0x90),-1);
-if(special){fn_80124424((s32)self,&directionA);M2C_FIELD(M2C_FIELD(self,void**,0x4c),s32*,0xf0)=fn_8039E0C4(M2C_FIELD(&directionA,f32*,0),M2C_FIELD(&directionA,f32*,8));}
+if(special){fn_80124424((s32)self,&directionA);M2C_FIELD(M2C_FIELD(self,void**,0x4c),s32*,0xf0)=fn_8039E0C4(directionA.x,directionA.z);}
 owner48=M2C_FIELD(self,void**,0x4c);M2C_FIELD(owner48,u32*,0xa4)|=0x2000000;M2C_FIELD(owner48,u32*,0xb0)|=0x40;
 n48.v=M2C_FIELD(lbl_8056FFBC,u32*,0xbb0);actors48.v=(void**)(lbl_8056FFBC+0xbb4);
 slot48.v=(u8*)self;i=0;variant48=0;
@@ -806,7 +806,7 @@ fn_801B3A84(M2C_FIELD(self,s32*,0x4c),0x2710);
 fn_801B3A84(M2C_FIELD(self,s32*,0x4c),0x271a);
 fn_801B3A84(M2C_FIELD(self,s32*,0x4c),0x2724);
 fn_801B3A84(M2C_FIELD(self,s32*,0x4c),0x272e);
-if(special){fn_80124424((s32)self,&directionB);M2C_FIELD(M2C_FIELD(self,void**,0x4c),s32*,0xf0)=fn_8039E0C4(-M2C_FIELD(&directionB,f32*,0),-M2C_FIELD(&directionB,f32*,8));}
+if(special){fn_80124424((s32)self,&directionB);M2C_FIELD(M2C_FIELD(self,void**,0x4c),s32*,0xf0)=fn_8039E0C4(-directionB.x,-directionB.z);}
 owner49=M2C_FIELD(self,void**,0x4c);M2C_FIELD(owner49,u32*,0xa4)|=0x2000000;M2C_FIELD(owner49,u32*,0xb0)|=0x40;
 n49=M2C_FIELD(lbl_8056FFBC,u32*,0xbb0);actors49=(void**)(lbl_8056FFBC+0xbb4);cnt=M2C_FIELD(self,u32*,0x60);cnt=(u32)(s32)cnt;total=cnt+1;
 slot49=(u8*)self;j=0;variant49=1;

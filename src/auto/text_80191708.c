@@ -4,6 +4,7 @@
 #include "cls/Obj80406808.h"
 #include "cls/Obj803EC3F8.h"
 #include "cls/Obj80406E20.h"
+#include "cls/S801B3040.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_Actor_MotionRes_80191708_f21C_f18: object pointed to by S_Actor_MotionRes_80191708_f21C.f18 (pointee struct, s52) */
 #define S_Actor_MotionRes_80191708_f21C_f18_MEMBERS \
@@ -493,9 +494,9 @@ LoaderSetState191A08(arg0,0x3D);
 arg0->f60++;
 case 1:
 p=arg0->f4C;
-if(M2C_FIELD(p,u32*,0xAC)&9){arg0->f60=8;return;}
+if(((S801B3040 *)p)->fAC&9){arg0->f60=8;return;}
 if(StageHasPending193BB0(lbl_8056FFBC)){fn_801C0CC0(p);return;}
-strcpy((char*)arg0+0x70,(const char*)fn_801CD344((Arg801CD344)M2C_FIELD(p,s32*,0x21C),2));
+strcpy((char*)arg0+0x70,(const char*)fn_801CD344((Arg801CD344)((s32)((S801B3040 *)p)->f21C),2));
 p=fn_8001787C(0x58);
 if(p)p=fn_801CC8E8(p,arg0,lbl_803C2240,(s32)arg0+0x70);
 arg0->f64=p;
@@ -503,7 +504,7 @@ if(!p)return;
 id=fn_800116AC();fn_801CCE20(arg0->f64,id,0);
 arg0->f60++;
 case 2:
-p=arg0->f64;if(M2C_FIELD(p,u32*,4)&0x80000000)return;
+p=arg0->f64;if(((u32)((S801B3040 *)p)->f4)&0x80000000)return;
 arg0->f68=M2C_FIELD(p,void**,0x3C);
 arg0->f60++;
 case 3:
@@ -525,7 +526,7 @@ arg0->f60++;
 case 5:
 if(!(((Obj80406808 *)arg0->f4C)->fAC&0x20) && fn_800BE474(arg0->f68,4)) {
 p=arg0->f4C;end=M2C_FIELD(p,void**,0x460);
-if(end && (M2C_FIELD(p,u32*,0x54)&1)) {
+if(end && (((S801B3040 *)p)->f54&1)) {
 if(!fn_801BA7E0(end,fn_800BE474(arg0->f68,4)))return;
 M2C_FIELD((void *)((Obj80406E20 *)arg0->f4C)->f460, u32*, 4)|=1;
 }}
@@ -560,7 +561,7 @@ arg0->f60++;return;
 case 9:
 if(StageHasPending193BB0(lbl_8056FFBC)){fn_801C0CC0(arg0->f4C);return;}
 p=arg0->f4C;
-if(M2C_FIELD(p,u32*,0xAC)&9) {
+if(((S801B3040 *)p)->fAC&9) {
 ((void(*)(void*,s32,s32,s32,s32,f32))fn_801BE378)(arg0,5,0,0,0,0.0f);
 arg0->f60=12;return;
 }
@@ -588,8 +589,8 @@ p=(void *)((Obj80406E20 *)arg0->f4C)->f468;
 if(p){fn_801C6608(p);arg0->f60++;break;}
 }
 p=arg0->f4C;
-if(M2C_FIELD(p,u32*,0xAC)&0x20)((void(*)(void*,s32,s32,s32,s32,f32))fn_801BE378)(arg0,0x18,0,0,0,0.0f);
-else if(M2C_FIELD(p,u32*,0x54)&1)((void(*)(void*,s32,s32,s32,s32,f32))fn_801BE378)(arg0,4,0,0,0,0.0f);
+if(((S801B3040 *)p)->fAC&0x20)((void(*)(void*,s32,s32,s32,s32,f32))fn_801BE378)(arg0,0x18,0,0,0,0.0f);
+else if(((S801B3040 *)p)->f54&1)((void(*)(void*,s32,s32,s32,s32,f32))fn_801BE378)(arg0,4,0,0,0,0.0f);
 else fn_801BFC14((s32)p);
 arg0->f60++;
 break;

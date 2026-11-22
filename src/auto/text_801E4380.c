@@ -2,6 +2,7 @@
 #include "common.h"
 #include "cls/Obj803EAB08.h"
 #include "cls/Obj803ED438.h"
+#include "cls/S80362BB0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* T801E61C4_type: object behind fn_801E61C4:type, fn_801E8128:arg1, fn_801E8588:value, fn_801E8A44:temp_r3 (+12 more) (inferred from its accesses, s51) */
 #define T801E61C4_type_MEMBERS \
@@ -1043,8 +1044,8 @@ color[3]=0.829999983f;color[0]=0.0700000003f;color[1]=0.0700000003f;color[2]=0.0
 } else {color[3]=alpha;color[0]=0.0599999987f;color[1]=0.0799999982f;color[2]=0.100000001f;}
 } else {color[3]=0.699999988f;color[0]=0.150000006f;color[1]=0.100000001f;color[2]=0.150000006f;} 
 colorDone:
-fn_80362BB0(arg1);M2C_FIELD(M2C_FIELD(arg1,void**,0x120),u16*,0x42)=0x82;
-if(((Obj80408900 *)arg0)->f468>=4) {fn_80362BB0(arg1);fn_8035E06C(M2C_FIELD(arg1,void**,0x120),-1,0x2000000);}
+fn_80362BB0(arg1);M2C_FIELD(((S80362BB0 *)arg1)->f120,u16*,0x42)=0x82;
+if(((Obj80408900 *)arg0)->f468>=4) {fn_80362BB0(arg1);fn_8035E06C(((S80362BB0 *)arg1)->f120,-1,0x2000000);}
 fn_803632F4(arg1,color,((Obj80408900 *)arg0)->fD4,0,1);
 p=arg0;i=0;
 do {
@@ -1064,7 +1065,7 @@ fn_80362968(lbl_805709A0);
 }
 i++;p+=4;
 }while(i<3);
-if(M2C_FIELD(arg0,s32*,0x468)>=4){fn_80362BB0(arg1);fn_8035E06C(M2C_FIELD(arg1,void**,0x120),0xfdffffff,0);}
+if(((Obj80408900 *)arg0)->f468>=4){fn_80362BB0(arg1);fn_8035E06C(((S80362BB0 *)arg1)->f120,0xfdffffff,0);}
 }
 }
 #pragma pop
@@ -2181,8 +2182,8 @@ extern void *lbl_8056FC10;
         var_r29_2 = arg0;
         var_r27 = 0;
         do {
-            if (((s32) M2C_FIELD(var_r29_2,void **,0xA0) != 0) && (fn_801F50F0(M2C_FIELD(var_r29_2,void **,0xA0)) >= 0) && (fn_801F50F0(M2C_FIELD(var_r29_2,void **,0xA0)) <= 2)) {
-                fn_801F5328(M2C_FIELD(var_r29_2,void **,0xA0), 4);
+            if (((s32) ((Obj80408900 *)var_r29_2)->fA0 != 0) && (fn_801F50F0(((Obj80408900 *)var_r29_2)->fA0) >= 0) && (fn_801F50F0(((Obj80408900 *)var_r29_2)->fA0) <= 2)) {
+                fn_801F5328(((Obj80408900 *)var_r29_2)->fA0, 4);
             }
             var_r27 += 1;
             var_r29_2 = (u8 *)var_r29_2 + 4;

@@ -305,11 +305,11 @@ void *fn_801E234C(Obj80408820 *arg0, s32 arg1) {
     arg0->f10 = lbl_80408820;
     arg0->f0 = 0x4D434D41;
     arg0->f34 = arg1;
-    M2C_FIELD(arg0, s32 *, 0x38) = 0;
-    M2C_FIELD(arg0, s32 *, 0x40) = 0;
-    M2C_FIELD(arg0, s32 *, 0x44) = 0;
-    M2C_FIELD(arg0, s32 *, 0x48) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4C) = 0;
+    arg0->f38 = 0;
+    arg0->f40 = 0;
+    arg0->f44 = 0;
+    arg0->f48 = 0;
+    arg0->f4C = 0;
     arg0->f7C = 0;
     arg0->f70 = 0;
     arg0->f74 = 6;
@@ -351,9 +351,9 @@ if(arg0) {
 arg0->f10=lbl_80408820;
 fn_80010E90(arg0->f48,0);
 fn_80010E90(arg0->f4C,0);
-p=M2C_FIELD(arg0,VDel**,64); if(p) { delete p; arg0->f40=NULL; }
-p=M2C_FIELD(arg0,VDel**,68); if(p) { delete p; arg0->f44=NULL; }
-p=M2C_FIELD(arg0,VDel**,56); if(p) { delete p; arg0->f38=NULL; }
+p=((VDel *)arg0->f40); if(p) { delete p; arg0->f40=NULL; }
+p=((VDel *)arg0->f44); if(p) { delete p; arg0->f44=NULL; }
+p=((VDel *)arg0->f38); if(p) { delete p; arg0->f38=NULL; }
 fn_80017824(arg0,0);
 if(arg1>0) fn_80017884(arg0);
 } return arg0;
@@ -554,7 +554,7 @@ void fn_801E2A08(S801E2A08 *arg0, s32 arg1, s32 arg2) {
 }
 
 void fn_801E2A58(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x98) = 0;
+    ((Obj80408820 *)arg0)->f98 = 0;
 }
 
 void fn_801E2A64(Obj80408820 *arg0){

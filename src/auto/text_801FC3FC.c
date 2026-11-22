@@ -2,6 +2,7 @@
 #include "common.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj803EAB08.h"
+#include "cls/Obj803EC450.h"
 /* structs of this unit (struct conversion, hgen) */
 /* T801FCABC_p: object behind fn_801FC8A4:p, fn_801FCA20:temp_r3_2, fn_801FCA20:temp_r4, fn_801FCABC:p (inferred from its accesses, s51) */
 #define T801FCABC_p_MEMBERS \
@@ -307,7 +308,7 @@ case 2:
 p=fn_8000D760(0x134);
 if(p)p=fn_800B8988(p,arg0->f50);
 arg0->f54=p;
-M2C_FIELD(p,s32*,0xe4)=3;
+((Obj803EC4D8 *)p)->fE4=3;
 M2C_FIELD(arg0->f54,s32*,0xe8)=0x50;
 M2C_FIELD(arg0->f54,u32*,0xf0)|=0x2000;
 M2C_FIELD(arg0->f54,u32*,0xf0)|=0x1000;
@@ -344,7 +345,7 @@ if(arg0->f4&0x40){
 p=arg0->f54;
 if(AnimationAtEnd801F(p)){
 s32 n=arg0->f40;
-if(n==M2C_FIELD(p,s32*,0x114)){
+if(n==((Obj803EC4D8 *)p)->f114){
 arg0->f3C=n;
 fn_800B8B6C(p,16.0f);
 M2C_FIELD(arg0->f54,f32*,0x120)=16.0f;

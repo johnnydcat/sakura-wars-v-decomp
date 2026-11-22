@@ -305,7 +305,7 @@ void fn_80097E80(u32 *arg0) {
 }
 
 s32 fn_80097F08(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x1C);
+    return ((s32)((Obj803EAF50 *)arg0)->f1C);
 }
 
 /* .sdata2 80571AB0-80571AE0 */

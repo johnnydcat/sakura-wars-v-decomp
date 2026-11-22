@@ -284,12 +284,12 @@ void fn_8019A0C4(Obj80405D80 *arg0) {
 extern "C" void fn_801B8538(s32);
 extern "C" void fn_801B7C8C(s32);
 extern "C" void fn_8019A0FC(void *arg0) {
-    fn_801C19FC(M2C_FIELD(arg0, s32 *, 0x4C));
-    M2C_FIELD(arg0, ActorVt **, 0x4C)->v18(0x22);
-    M2C_FIELD(arg0, ActorVt **, 0x4C)->v22();
-    fn_801B8538(M2C_FIELD(arg0, s32 *, 0x4C));
-    M2C_FIELD(arg0, ActorVt **, 0x4C)->v42();
-    fn_801B7C8C(M2C_FIELD(arg0, s32 *, 0x4C));
+    fn_801C19FC(((s32)((Obj80405D80 *)arg0)->f4C));
+    ((ActorVt *)((Obj80405D80 *)arg0)->f4C)->v18(0x22);
+    ((ActorVt *)((Obj80405D80 *)arg0)->f4C)->v22();
+    fn_801B8538(((s32)((Obj80405D80 *)arg0)->f4C));
+    ((ActorVt *)((Obj80405D80 *)arg0)->f4C)->v42();
+    fn_801B7C8C(((s32)((Obj80405D80 *)arg0)->f4C));
 }
 #pragma cplusplus reset
 

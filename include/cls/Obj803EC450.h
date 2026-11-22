@@ -75,7 +75,7 @@ typedef struct Obj803EC290 { Obj803EC290_MEMBERS } Obj803EC290;
     u16 f128; \
     u8 p12A[0x2]; \
     s32 f12C; \
-    void *f130;
+    struct Obj803EC4D8 *f130;
 typedef struct Obj803EC4D8 { Obj803EC4D8_MEMBERS } Obj803EC4D8;
 /* Obj803EC730: vtable lbl_803EC730 (auto/text_800B8F94.c); ctor/dtor fn_800BBE38; alloc size 0x114; base Obj803EC450 */
 #define Obj803EC730_MEMBERS \
@@ -85,7 +85,7 @@ typedef struct Obj803EC730 { Obj803EC730_MEMBERS } Obj803EC730;
 /* Obj80403420: vtable lbl_80403420 (auto/text_801645E4.c); ctor/dtor fn_801645E4, fn_80164720; alloc size 0x200; base Obj803EC4D8 */
 #define Obj80403420_MEMBERS \
     Obj803EC4D8_MEMBERS \
-    s32 f134; \
+    struct Obj80403420 *f134; \
     s32 f138; \
     u32 f13C; \
     s32 f140; \
@@ -123,11 +123,11 @@ typedef struct Obj803EC730 { Obj803EC730_MEMBERS } Obj803EC730;
     f32 f1C0; \
     s32 f1C4; \
     u8 p1C8[0x4]; \
-    void *f1CC; \
+    struct Obj80403420 *f1CC; \
     s32 f1D0; \
-    void *f1D4; \
+    struct Obj80403420 *f1D4; \
     s32 f1D8; \
-    void *f1DC; \
+    struct Obj80403420 *f1DC; \
     s32 f1E0; \
     s32 f1E4; \
     f32 f1E8; \

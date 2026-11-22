@@ -487,7 +487,7 @@ M2C_UNK fn_800C1018(Obj803EC9F0 *arg0, s32 arg1) {
     if (lbl_8056FE90 == 0) {
         lbl_8056FE90 = (s32) arg0;
     }
-    M2C_FIELD(arg0, s32 *, 4) |= 0x20000000;
+    arg0->f4 |= 0x20000000;
     return (M2C_UNK) arg0;
 }
 

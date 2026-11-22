@@ -240,18 +240,18 @@ void *fn_80098C14(Obj803EB1E8 *arg0, void *arg1, T_fn_80098C14_arg2 *arg2, s32 a
     size = (((a << 24) & 0xFF000000) | ((a << 8) & 0xFF0000) | ((a >> 8) & 0xFF00) | ((a >> 24) & 0xFF))
          + (((b << 24) & 0xFF000000) | ((b << 8) & 0xFF0000) | ((b >> 8) & 0xFF00) | ((b >> 24) & 0xFF));
     mem = fn_8000D7B8(size);
-    M2C_FIELD(arg0, void **, 0x38) = mem;
+    arg0->f38 = (s32)(mem);
     if (mem != NULL) {
         fn_8037EDD0(mem, arg2, size);
         obj = fn_8000D760(8);
         if (obj != NULL) {
             obj = fn_800B071C(obj, ((void *)arg0->f38));
         }
-        M2C_FIELD(arg0, void **, 0x3C) = obj;
-        M2C_FIELD(arg0, s32 *, 4) |= 0x20000000;
+        arg0->f3C = (s32)(obj);
+        arg0->f4 |= 0x20000000;
     } else {
-        M2C_FIELD(arg0, void **, 0x3C) = NULL;
-        M2C_FIELD(arg0, s32 *, 4) |= 0x40000000;
+        arg0->f3C = 0;
+        arg0->f4 |= 0x40000000;
     }
     return arg0;
 }

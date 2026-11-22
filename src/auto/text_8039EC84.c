@@ -54,7 +54,7 @@ f32 fn_8039ECE0(const void *arg0, s32 arg1) {
         }
         break;
     case 1:
-        fv = M2C_FIELD(arg0, f32 **, 0xC)[arg1];
+        fv = ((f32 *)((S8039ECE0 *)arg0)->fC)[arg1];
         out.i = __lwbrx(&fv, 0);
         return out.f;
     case 3:

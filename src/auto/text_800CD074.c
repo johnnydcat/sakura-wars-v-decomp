@@ -3,6 +3,7 @@
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj803ED438.h"
 #include "cls/Obj80439418.h"
+#include "cls/Obj80439668.h"
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803ECECC: vtable lbl_803ECECC (auto/text_800CD074.c); ctor/dtor fn_800CE368 */
 #define Obj803ECECC_MEMBERS \
@@ -361,7 +362,7 @@ extern "C" M2C_UNK fn_800CD074(Obj803ECF08 *arg0, s32 arg1) {
         obj = fn_8037D1B4(obj, fn_8000F660(1), b, 0x40);
     }
     arg0->f5C = (s32)obj;
-    M2C_FIELD(obj, s32 *, 0x18) = 0;
+    ((Obj803DFCB0 *)obj)->f18 = 0;
     p = ((VDeleteC4224*)arg0->f58);
     if (p != NULL) {
         delete p;
@@ -372,8 +373,8 @@ extern "C" M2C_UNK fn_800CD074(Obj803ECF08 *arg0, s32 arg1) {
         obj = fn_8001480C(obj, 0);
     }
     arg0->f58 = obj;
-    M2C_FIELD(obj, f32 *, 0x30) = 26.0f;
-    M2C_FIELD(obj, f32 *, 0x34) = 12.0f;
+    ((Obj803DFCB0 *)obj)->f30 = 26.0f;
+    ((Obj803DFCB0 *)obj)->f34 = 12.0f;
     M2C_FIELD(arg0->f58, void **, 0x1B0) = fn_800D88EC();
     p = ((VDeleteC4224*)arg0->f90);
     if (p != NULL) {
@@ -630,7 +631,7 @@ case 201:if(!(arg0->f78->f4&0x80000000))arg0->f4C=300;break;
 case 300:fn_800CED80(arg0);arg0->f4C++;break;
 case 301:
 p=arg0->f80;
-if(p && !(M2C_FIELD(p,volatile u32*,4)&0x80000000)){
+if(p && !(((volatile Obj803ED400 *)p)->f4&0x80000000)){
 ((Obj803ED400 *)p)->f4|=0x10000000;
 next=arg0->f4C+1;
 arg0->f44=30.0f;

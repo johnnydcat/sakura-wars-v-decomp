@@ -1,6 +1,7 @@
 /* Functions from 0x800E927C to 0x800EAD3C, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803DFE00.h"
+#include "cls/Obj80439668.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_TaskIsActive_800E927C: first parameter of TaskIsActive */
 #define S_TaskIsActive_800E927C_MEMBERS \
@@ -278,27 +279,27 @@ M2C_UNK fn_8037EEDC(s32,u8,s32);
 s32 fn_800116AC();
 void fn_800D62F4(void *,s32,s32);
 
-void *p;
+Obj803DFCB0 *p;
 fn_800177E8(arg0,(s32)arg1);
 arg0->f10=((u8 *)lbl_803F7710);
 arg0->f34=1;
 arg0->f38=-1.0f;
-M2C_FIELD(arg0,s32 *,0x44)=arg2;
+arg0->f44= (Obj803F7710_f44 *)(arg2);
 arg0->f48=0;
 p=fn_8000D760(0x218);
 if(p) p=fn_8001480C(p,0);
 arg0->f4C=p;
 arg0->f50=0;
 arg0->f54=1;
-M2C_FIELD(arg0,s32 *,0x64)=0;
+arg0->f64=0;
 arg0->f68=-1;
 fn_8037EEDC((s32)arg0+0x58,0,12);
 arg0->f3C=0;
 p=arg0->f4C;
 arg0->f40=0;
 arg0->f6C=0;
-M2C_FIELD(p,f32 *,0x30)=26.0f;
-M2C_FIELD(p,f32 *,0x34)=12.0f;
+p->f30=26.0f;
+p->f34=12.0f;
 fn_800D62F4(arg0,fn_800116AC(),0);
 arg0->f4&=0xEFFFFFFF;
 return arg0;
@@ -320,15 +321,15 @@ void *fn_800E9368(void *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" void fn_800E93C0(Obj803F7710 *arg0) {
     if (arg0->f4C != NULL) {
-        delete M2C_FIELD(arg0, DelObj10 **, 0x4C);
+        delete ((DelObj10 *)arg0->f4C);
         arg0->f4C = NULL;
     }
     if (((DelObj4 *)arg0->f48) != NULL) {
         delete ((DelObj4 *)arg0->f48);
-        M2C_FIELD(arg0, void **, 0x48) = NULL;
+        arg0->f48 = 0;
     }
     if (arg0->f64 != NULL) {
-        delete M2C_FIELD(arg0, DelObj10 **, 0x64);
+        delete ((DelObj10 *)arg0->f64);
         arg0->f64 = NULL;
     }
     arg0->f18 |= 0x80000000;
@@ -364,7 +365,7 @@ if(fn_800D62DC()!=0 || !(arg0->f4&0x10000000)) break;
 arg0->f6C=fn_800D6754();
 p=fn_8001BB14(0xD0);
 if(p) p=fn_8001A024(1.0f);
-M2C_FIELD(arg0,void**,0x48)=p;
+arg0->f48= (s32)(p);
 o=arg0->f44;
 v=((Obj803F7710_f44 *)o)->f44;
 if(v==0 || ((Obj803F7710_f44 *)o)->f48<=1) v=0;
@@ -439,8 +440,8 @@ arg0->f50=15;
 case 9:
 if(arg0->f50>0) {arg0->f50--;break;}
 owned=((DelObj4*)arg0->f48);
-arg0->f4=M2C_FIELD(arg0,volatile u32*,4)|0x08000000;
-if(owned) {delete owned;M2C_FIELD(arg0,void**,0x48)=0;}
+arg0->f4=((volatile Obj803F7710 *)arg0)->f4|0x08000000;
+if(owned) {delete owned;arg0->f48=0;}
 arg0->f34=0;break;
 }
 if(-1.0f!=arg0->f38) {
@@ -719,7 +720,7 @@ accept: {
 if(arg0->f54<=12){fn_8000CD34(3,0,0);fn_800EA23C(arg0,9);return;}
 if(fn_800EA2E0()==0){fn_8000CD34(1,0,0);arg0->f34=7;arg0->f50=0;return;}
 fn_8000CD34(15,0,0);
-M2C_FIELD(arg0,s32*,0x4)|=0x20000000;
+arg0->f4|=0x20000000;
 fn_8001B480(arg0->f48,2,1,16);
 
 ((VEntry*)arg0->f48)->v01(2);

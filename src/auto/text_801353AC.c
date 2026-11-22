@@ -6,6 +6,7 @@
 #include "cls/Obj803EC3F8.h"
 #include "cls/Obj80406E20.h"
 #include "cls/S801CBC9C.h"
+#include "cls/S8019C7D0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* R_fn_8016CD18: object returned by fn_8016CD18 (s52) */
 #define R_fn_8016CD18_MEMBERS \
@@ -438,12 +439,12 @@ f32 dx,dz;
     temp_r3->fBC = (f32) M2C_FIELD(temp_r29, f32 *, 0x4DC);
     temp_r3->fC0 = (f32) M2C_FIELD(temp_r29, f32 *, 0x4E0);
     temp_r3->fC4 = (f32) temp_r29->f4E4;
-    temp_r3->fC8 = (f32) M2C_FIELD(temp_r29, f32 *, 0x4E8);
+    temp_r3->fC8 = (f32) temp_r29->f4E8;
     temp_r3->fA4 = (s32) ((s32)temp_r3->fA4 | 0x02000000);
     temp_r3->fB0 = (s32) ((s32)temp_r3->fB0 | 0x40);
     fn_801CAC58(temp_r3);
     if ((flag = SelectionStateIs(temp_r3,0))) {
-        temp_r4 = M2C_FIELD(temp_r29, s32 *, 0x4EC);
+        temp_r4 = temp_r29->f4EC;
         if (temp_r4 != 0) {
             fn_803A1240(&t.v[0], (void*)(temp_r4 + 0xBC), (u8*)temp_r3 + 0xBC);
             v=t;
@@ -623,8 +624,8 @@ void fn_80135DD4(s32 arg0) {
 
 #pragma cplusplus on
 extern "C" void fn_80135E0C(void *arg0) {
-    M2C_FIELD(arg0, ActorVt **, 0x4C)->v45(0x1A);
-    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x2C24);
+    ((ActorVt *)((Obj803FFAA4 *)arg0)->f4C)->v45(0x1A);
+    fn_801B3A84(((s32)((Obj803FFAA4 *)arg0)->f4C), 0x2C24);
     fn_80194C34(arg0);
 }
 
@@ -685,7 +686,7 @@ void fn_80135E60(Obj803FFAA4 *arg0) {
  ((Obj80406E20 *)target)->fB0&=~4;
  fn_80194C3C(arg0);break;
  }
- if(arg0->f74 && (M2C_FIELD(lbl_8056FF88,u32*,4)&0x20000000)) {
+ if(arg0->f74 && (((S8019C7D0 *)lbl_8056FF88)->f4&0x20000000)) {
  arg0->f74=0;
  fn_8016FB80(2);fn_8016F954(arg0->f6C);
  }
@@ -736,7 +737,7 @@ extern s32 lbl_8056FFBC; extern s32 lbl_8056FF88;
  M2C_FIELD(state,Vec4i_ED64 *,0x24)=M2C_FIELD(obj,Vec4i_ED64 *,0x294);
  M2C_FIELD(state,Vec4i_ED64 *,0x34)=M2C_FIELD(obj,Vec4i_ED64 *,0x2A4);
  M2C_FIELD(state,f32 *,0x44)=obj->f2B4;
- manager=lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void **,0x80):0;
+ manager=lbl_8056FF88 ? ((S8019C7D0 *)lbl_8056FF88)->f80:0;
  result=fn_801866F0(manager,M2C_FIELD(state,s32 *,8));
  if(result) {
  old=M2C_FIELD(lbl_8056FF68,u32 *,8);

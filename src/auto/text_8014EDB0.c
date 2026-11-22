@@ -7,6 +7,7 @@
 #include "cls/S801A67E0.h"
 #include "cls/S801C0EEC.h"
 #include "cls/S80362BB0.h"
+#include "cls/S801663DC.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_UnitPosition_8014EDB0: first parameter of UnitPosition */
 #define S_UnitPosition_8014EDB0_MEMBERS \
@@ -904,7 +905,7 @@ s32 fn_8014FE34(void *arg0) {
     u32 temp_r3_2;
     u32 var_r0_3;
     u32 var_r29;
-    void *var_r28;
+    S801663DC *var_r28;
     u32 var_r27;
     void *temp_r25;
     void *temp_r3;
@@ -1005,13 +1006,13 @@ s32 fn_8014FE34(void *arg0) {
     if (var_r25 & 8) {
         fn_80152358(arg0, (s32)var_r28);
     }
-    if ((u32) M2C_FIELD(var_r28,s32*,0x454) != (u32) M2C_FIELD(lbl_8056FF68,s32*,0x8)) {
-        fn_8019C7D0(lbl_8056FF88,M2C_FIELD(var_r28,u32*,0x454),0);
+    if ((u32) var_r28->f454 != (u32) M2C_FIELD(lbl_8056FF68,s32*,0x8)) {
+        fn_8019C7D0(lbl_8056FF88,((u32)((S801663DC *)var_r28)->f454),0);
     }
     fn_801A1818(5, 0, 1, -1, 0.0f);
     #pragma cplusplus on
     ((SoundIface*)((u8*)arg0+0x34))->play(0x6F);
-    fn_8000ECA8(((char *)lbl_803BFFA0) + 0x47, fn_801CE0D8(M2C_FIELD(var_r28,s32*,0x94)), M2C_FIELD(var_r28,s32*,0x90));
+    fn_8000ECA8(((char *)lbl_803BFFA0) + 0x47, fn_801CE0D8(var_r28->f94), var_r28->f90);
     return var_r31;
 }
 
@@ -1490,9 +1491,9 @@ void fn_80150E80(Obj80402300 *arg0) {
  if(state>=0x7d5 && ((Obj804026CC *)obj)->f94<=0x7d9) {
  fn_8015351C(arg0,fn_8019F2E8((u8*)lbl_8056FFBC+0x64,0x7d4,0));
  obj=M2C_FIELD((u8*)arg0+arg0->f344*4,void**,0x1b8);
- fn_8016F954(M2C_FIELD(obj,s32*,0x90));
+ fn_8016F954(((Obj804026CC *)obj)->f90);
  obj=M2C_FIELD((u8*)arg0+arg0->f344*4,void**,0x1b8);
- if(lbl_8056FFE8 && obj)M2C_FIELD(lbl_8056FFE8,s32*,0xd8)=M2C_FIELD(obj,s32*,0x90);
+ if(lbl_8056FFE8 && obj)M2C_FIELD(lbl_8056FFE8,s32*,0xd8)=((Obj804026CC *)obj)->f90;
  }
  obj=arg0->f354;
  if(obj) {
@@ -1741,7 +1742,7 @@ void fn_80151718(void *arg0) {
     mgr = lbl_8056FFBC;
     if (M2C_FIELD(mgr, s32 *, 0x90) == 0) {
         p = getScene88(lbl_8056FF88);
-        obj = M2C_FIELD(p, void **, 0x8C);
+        obj = p->f8C;
         busy = (M2C_FIELD(mgr, s32 *, 4) != 0 || M2C_FIELD(mgr, s32 *, 8) != 0);
         if (!busy) {
             M2C_FIELD(obj, u32 *, 4) &= ~0x10;

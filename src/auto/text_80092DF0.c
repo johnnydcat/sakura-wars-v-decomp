@@ -393,14 +393,14 @@ s32 len,i;
 root=fn_803AF448(arg1);
 root->unk4=1;root->unk10=2;
 str=lbl_8056F430;
-obj=M2C_FIELD(root,void **,8);
+obj=root->str;
 if(obj && --obj->f8==0) fn_8037D0E8(obj,0);
 if(str && *str) {
 len=strlen((char *)str);
 if(!str || len<=0) obj=NULL;
 else obj=fn_803ACD98(&root->str,str,len,0);
-M2C_FIELD(root,void **,8)=obj;
-} else M2C_FIELD(root,void **,8)=NULL;
+root->str=obj;
+} else root->str=NULL;
 node=fn_803AF448(root);
 a.value.i=((S800930F8 *)arg0)->f14;a.obj=NULL;a.type=0;
 AssignEvent80093760(node,&a);

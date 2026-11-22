@@ -203,8 +203,8 @@ M2C_UNK fn_80379844(void *arg0, s32 arg1) {
         base = (u8 *) arg0 + 4;
         if (base != NULL) {
             if (base != NULL) {
-                M2C_FIELD(base, void **, 0x10) = lbl_803DF4E0;
-                M2C_FIELD(base, s32 *, 0) = 0x44414544;
+                ((Obj803DF4E0 *)base)->f10 = lbl_803DF4E0;
+                ((Obj803DF4E0 *)base)->f0 = 0x44414544;
             }
         }
         if (arg1 > 0) {
@@ -293,8 +293,8 @@ void fn_80379A38(s32 *arg0, s32 arg1) {
     fn_80379844(sp48, -1);
     obj = sp10;
     if (obj != NULL) {
-        M2C_FIELD(obj, u8 **, 0x10) = lbl_803DF4E0;
-        M2C_FIELD(obj, s32 *, 0) = 0x44414544;
+        ((Obj803DF4E0 *)obj)->f10 = lbl_803DF4E0;
+        ((Obj803DF4E0 *)obj)->f0 = 0x44414544;
     }
 }
 

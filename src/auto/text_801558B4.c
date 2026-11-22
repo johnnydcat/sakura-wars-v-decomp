@@ -1,6 +1,8 @@
 /* Functions from 0x801558B4 to 0x80156ED8, a part of text_80153758.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj804026CC.h"
+#include "cls/Obj803EC450.h"
+#include "cls/S80163DF0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* T_S801566A4_60: what S801566A4.f60 points to (struct conversion, step 5) */
 #define T_S801566A4_60_MEMBERS \
@@ -178,9 +180,9 @@ void fn_80155A90(Obj804026CC *arg0) {
  }
  M2C_FIELD((u8*)arg0+i*4,void**,0x1D4)=obj;
  if(obj) {
- M2C_FIELD(obj,s32*,0xE8)=94;
+ ((Obj80403420 *)obj)->fE8=94;
  obj=M2C_FIELD((u8*)arg0+i*4,void**,0x1D4);
- M2C_FIELD(obj,u32*,0xF0)|=0x1000;
+ ((Obj80403420 *)obj)->fF0|=0x1000;
  }
  }
  fn_80155F00(arg0);
@@ -288,11 +290,11 @@ fn_8014BEA0(arg0);fn_8014B938(arg0,lbl_80402410);
 for(i=0;i<6;i++){obj=M2C_FIELD((u8*)arg0+i*4,void**,0x1d4);if(obj)M2C_FIELD(obj,u32*,0xf0)&=~0x8000;}
 for(i=0;i<5;i++){members[i]=0;ready[i]=0;}
 context=lbl_8056FFBC;
-mainReady=M2C_FIELD(owner,s16*,0x74)>=M2C_FIELD(M2C_FIELD(context,void**,0x50),s16*,0xbc);
+mainReady=((S80163DF0 *)owner)->f74>=M2C_FIELD(M2C_FIELD(context,void**,0x50),s16*,0xbc);
 out=members;rp=ready;
 for(k=0;k<arg0->f1D0;k++){
 obj=M2C_FIELD((u8*)arg0+k*4,void**,0x1b4);
-if(M2C_FIELD(obj,u32*,0x90)!=M2C_FIELD(owner,u32*,0x90)){
+if(M2C_FIELD(obj,u32*,0x90)!=((S80163DF0 *)owner)->f90){
 members[count]=obj;
 ready[count]=M2C_FIELD(obj,s16*,0x74)>=M2C_FIELD(M2C_FIELD(context,void**,0x50),s16*,0xbe);count++;
 }}
@@ -323,7 +325,7 @@ for(i=5,j=0,priority=3;i<10;i++,priority+=4,j++){
 index=priority+17;
 obj=M2C_FIELD((u8*)(void*)arg0->f60+index,void**,0);if(obj){
 M2C_FIELD(obj,f32*,0x9c)=(-800.0f);M2C_FIELD(obj,u32*,0xf0)|=0x80000000;
-level=fn_80169A2C(M2C_FIELD(lbl_8056FFBC,void**,0x50),M2C_FIELD(owner,s32*,0x94),M2C_FIELD(*mp,s32*,0x94));
+level=fn_80169A2C(M2C_FIELD(lbl_8056FFBC,void**,0x50),((S80163DF0 *)owner)->f94,M2C_FIELD(*mp,s32*,0x94));
 if(level>4)level=4;if(level<0)level=0;
 if(level>=4)fn_80165394(M2C_FIELD((u8*)(void*)arg0->f60+index,void**,0),j+20,0,-1,0.0f,0.0f);
 else fn_80165394(M2C_FIELD((u8*)(void*)arg0->f60+index,void**,0),priority-level,0,-1,0.0f,0.0f);
@@ -386,7 +388,7 @@ res=((TagObj**)arg0->f60)[index]->find(key);
 #pragma cplusplus reset
 fn_80164F2C(arg0->f60[index],M2C_FIELD((u8*)arg0+i*4,void**,0x194),res);
 
-if(!ready[i]||M2C_FIELD(owner,u32*,0x454)!=M2C_FIELD(members[i],u32*,0x454)||(M2C_FIELD(members[i],u32*,0xac)&1))
+if(!ready[i]||((S80163DF0 *)owner)->f454!=M2C_FIELD(members[i],u32*,0x454)||(M2C_FIELD(members[i],u32*,0xac)&1))
 M2C_FIELD(M2C_FIELD((u8*)arg0+i*4,void**,0x194),s32*,0x74)=lbl_8056F500;
 }n++;
 }
@@ -597,7 +599,7 @@ extern "C" s32 fn_80156D7C(void *arg0, s32 arg1) {
     s32 ids[5] = {0, 1, 2, 3, 4};
     s32 i;
     for (i = 0; i < 5; i++) {
-        if (M2C_FIELD(arg0, s32 **, 0x60)[ids[i]] != 0 && --arg1 < 0) {
+        if (((Obj804026CC *)arg0)->f60[ids[i]] != 0 && --arg1 < 0) {
             return ids[i];
         }
     }

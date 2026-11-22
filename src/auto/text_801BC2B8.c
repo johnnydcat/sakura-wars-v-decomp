@@ -2,6 +2,7 @@
 #include "common.h"
 #include "cls/S801A67E0.h"
 #include "cls/Obj80406E20.h"
+#include "cls/S8019F284.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_Actor_SetPosFrom_801BC2B8: first parameter of Actor_SetPosFrom, Actor_SetRotFrom, fn_801BCDCC (merged: same object) */
 #define S_Actor_SetPosFrom_801BC2B8_MEMBERS \
@@ -496,7 +497,7 @@ void *entry;
 BOOL cond;
 f32 one,zero;
 group=(u8*)lbl_8056FFBC+0x64;
-first=M2C_FIELD(group,void**,4);
+first=((S8019F284 *)group)->f4;
 if(first==arg0) {
 if(arg0->f3B4==1 && (cond=((u32)__cntlzw(fn_801C113C(arg0))>>5))) {p=(u8*)M2C_FIELD(lbl_8056FFBC,void**,0x50)+(arg0->f94-1)*0x14;
 arg0->fBC=M2C_FIELD(p,f32*,0xa14);

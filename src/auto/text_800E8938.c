@@ -292,7 +292,7 @@ void *fn_800E8938(Obj803F76B0 *arg0, s32 arg1, s32 arg2) {
     arg0->f34 = 1;
     arg0->f38 = arg2;
     arg0->f3C = 0;
-    M2C_FIELD(arg0, s32 *, 0x40) = 0;
+    arg0->f40 = 0;
     temp_r3 = fn_8000D760(0x218);
     var_r4 = temp_r3;
     if (temp_r3 != NULL) {
@@ -301,8 +301,8 @@ void *fn_800E8938(Obj803F76B0 *arg0, s32 arg1, s32 arg2) {
     arg0->f44 = var_r4;
     arg0->f48 = 0;
     arg0->f4C = 0;
-    M2C_FIELD(arg0, s32 *, 0x50) = 0;
-    M2C_FIELD(arg0, s32 *, 0x54) = 0;
+    arg0->f50 = 0;
+    arg0->f54 = 0;
     arg0->f58 = 0;
     M2C_FIELD(var_r4, f32 *, 0x30) = 26.0f;
     M2C_FIELD(var_r4, f32 *, 0x34) = 12.0f;
@@ -325,23 +325,23 @@ void *fn_800E89E4(void *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" void fn_800E8A3C(Obj803F76B0 *arg0) {
     if (arg0->f44 != NULL) {
-        delete M2C_FIELD(arg0, DelObj10 **, 0x44);
+        delete ((DelObj10 *)arg0->f44);
         arg0->f44 = NULL;
     }
     if (((DelObj4 *)arg0->f3C) != NULL) {
         delete ((DelObj4 *)arg0->f3C);
-        M2C_FIELD(arg0, void **, 0x3C) = NULL;
+        arg0->f3C = 0;
     }
     if (arg0->f40 != NULL) {
-        delete M2C_FIELD(arg0, DelObj4 **, 0x40);
+        delete ((DelObj4 *)arg0->f40);
         arg0->f40 = NULL;
     }
     if (arg0->f50 != NULL) {
-        M2C_FIELD(arg0, VTask **, 0x50)->v11();
+        ((VTask *)arg0->f50)->v11();
         arg0->f50 = NULL;
     }
     if (arg0->f54 != NULL) {
-        M2C_FIELD(arg0, VTask **, 0x54)->v11();
+        ((VTask *)arg0->f54)->v11();
         arg0->f54 = NULL;
     }
     arg0->f18 |= 0x80000000;
@@ -546,7 +546,7 @@ void *q=((void *)((Obj803F76B0 *)arg0)->f38);
 void *p=((Obj803F76B0_f38 *)q)->f44;
 if(!p || ((Obj803F76B0_f38 *)q)->f48<=4) value=0;
 else value=((Obj803E50A0 *)p)->f10;
-DelObj4 *owned=M2C_FIELD(arg0,DelObj4 **,0x40);
+DelObj4 *owned=((DelObj4 *)((Obj803F76B0 *)arg0)->f40);
 if(owned) { delete owned; ((Obj803F76B0 *)arg0)->f40=0; }
 p=fn_8001BB14(0xD0);
 if(p) p=fn_8001A024(1.0f);
@@ -582,7 +582,7 @@ void fn_800E918C(void *arg0) {
     fn_8001B480(((Obj803F76B0 *)arg0)->f3C, 4, 1, 1);
     fn_8001B480(((Obj803F76B0 *)arg0)->f3C, 4, 2, 1);
     fn_8001B480(((s32)((Obj803F76B0 *)arg0)->f40), 0, 1, 1);
-    M2C_FIELD(arg0, VObj4 **, 0x40)->v06(1);
+    ((VObj4 *)((Obj803F76B0 *)arg0)->f40)->v06(1);
     ((Obj803F76B0 *)arg0)->f34 = 4;
     ((Obj803F76B0 *)arg0)->f48 = 0x1C;
 }

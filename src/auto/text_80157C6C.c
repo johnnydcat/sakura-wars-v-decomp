@@ -629,8 +629,8 @@ extern "C" M2C_UNK fn_8000ECA8(const char*,...);
 extern "C" void fn_801583F8(Obj80402B20 *arg0){
 extern const char lbl_803C0480[];
 Motion8015 motion;void *obj; S80158268_data *data;f32 inv,x;s16 rem,pad,count,step;s32 start;
-if(M2C_FIELD(arg0,volatile u32*,4)&8)return;
-M2C_FIELD(arg0,volatile u32*,4)|=8;
+if(((volatile Obj80402B20 *)arg0)->f4&8)return;
+((volatile Obj80402B20 *)arg0)->f4|=8;
 data=(S80158268_data *)((void*)fn_8019F284(lbl_8056FFBC+0x64,arg0->f198));
 step=data->f7E;count=data->f78;
 rem=count%step;pad=rem ? rem : step;

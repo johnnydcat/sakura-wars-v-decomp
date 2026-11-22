@@ -195,7 +195,7 @@ void *fn_803696A4(void *);
 s32 off, jj, i, j, v;
 u8 *p;
 if (!(arg0->f0 & 0x40000000)) {
-M2C_FIELD(arg0,void **,0xC)=arg0->f8;
+arg0->fC= (s32)(arg0->f8);
 i=0; off=0;
 while (i<arg0->f10) {
 M2C_FIELD(arg0->f8+off,s32*,0x24)=0;

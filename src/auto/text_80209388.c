@@ -2,6 +2,10 @@
 #include "common.h"
 #include "cls/Obj803EAB08.h"
 #include "cls/Obj80407208.h"
+#include "cls/Obj803ED188.h"
+#include "cls/Obj8040A4D0.h"
+#include "cls/S802063A0.h"
+#include "cls/S80212B20.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_ReleaseObject09AF4_80209388: first parameter of ReleaseObject09AF4 */
 #define S_ReleaseObject09AF4_80209388_MEMBERS \
@@ -1147,7 +1151,7 @@ static inline const char *VariantStr80209388(void *self) {
  extern u32 lbl_8056ED60[2];
  extern void *lbl_8056FC10;
  if (((S_VariantStr80209388_80209388 *)self)->f24 != 2) return (const char *)lbl_8056ED60;
- if (((S_VariantStr80209388_80209388 *)self)->f18 != NULL) return M2C_FIELD(self, const char **, 0x18) + 0xC;
+ if (((S_VariantStr80209388_80209388 *)self)->f18 != NULL) return ((char *)((S_VariantStr80209388_80209388 *)self)->f18) + 0xC;
  return (const char *)lbl_8056FC10;
 }
 
@@ -1246,7 +1250,7 @@ void fn_80209388(S80209388 *arg0) {
         arg0->f2C0++;
         /* fall through */
     case 1:
-        if (M2C_FIELD(q, u32 *, 4) & 0x80000000) {
+        if (((Obj8040A4D0 *)q)->f4 & 0x80000000) {
             break;
         }
         if (((S80209388_p *)p)->fB0 != NULL) {
@@ -1283,9 +1287,9 @@ void fn_80209388(S80209388 *arg0) {
                 len = strlen(name);
                 if (name == NULL || len <= 0) ret = 0;
                 else ret = fn_803ACD98((void *)(p + 0xBC), name, len, 0);
-                M2C_FIELD(p, s32 *, 0xBC) = ret;
+                ((S80209388_p *)p)->fBC = (S_ReleaseObject09AF4_80209388 *)(ret);
             } else {
-                M2C_FIELD(p, s32 *, 0xBC) = 0;
+                ((S80209388_p *)p)->fBC = 0;
             }
         }
         x = arg0->f2B8;
@@ -1516,7 +1520,7 @@ void fn_80209FC4(S80209FC4 *arg0) {
         arg0->f2C0++;
         break;
     case 1:
-        if (!(M2C_FIELD(p, u32 *, 4) & 0x80000000)) {
+        if (!(((Obj8040A4D0 *)p)->f4 & 0x80000000)) {
             v.obj = NULL;
             v.value.i = 0;
             v.type = 0;
@@ -1646,7 +1650,7 @@ void fn_8020A370(S8020A370 *arg0) {
  fn_800944BC(handle,0x10001003,&z,&w,(s32*)&name);
  arg0->f2C0++;
  case 1:
- if(!(M2C_FIELD(handle,u32*,4)&0x80000000)){
+ if(!(((S802063A0 *)handle)->f4&0x80000000)){
  b.obj=NULL;b.value.i=0;b.type=0;
  arg0->f2BC|=0x80;
  fn_8009AE54((s32)arg0+0x29C,&b);
@@ -2233,7 +2237,7 @@ s32 count;
 p=fn_80095D1C(0x1006);
 switch(arg0->f2C0) {
 case 0: fn_80094348(p,1); arg0->f2C0++;
-case 1: if(M2C_FIELD(p,u32*,4)&0x80000000) break;
+case 1: if(((Obj8040A4D0 *)p)->f4&0x80000000) break;
 arg0->f2C0++;
 case 2: if(M2C_FIELD(M2C_FIELD(arg0->f294,void**,0x650),s32*,0x1C)>0) break;
 arg0->f2C0++;
@@ -2318,7 +2322,7 @@ void fn_8020C7F8(S8020A2B4 *arg0) {
     s32 param;
 
     param = fn_80095D1C(0x1006);
-    if (M2C_FIELD(param, u32 *, 4) & 0x80000000) {
+    if (((Obj8040A4D0 *)param)->f4 & 0x80000000) {
         if (arg0->f24 == 0) {
             value = arg0->f14;
         } else if (arg0->f24 == 1) {
@@ -2715,7 +2719,7 @@ void fn_8020D4E8(S80209FC4 *arg0) {
         fn_80094348(p, 2);
         arg0->f2C0++;
     case 1:
-        if (!(M2C_FIELD(p, u32 *, 4) & 0x80000000)) {
+        if (!(((Obj8040A4D0 *)p)->f4 & 0x80000000)) {
             v.obj = NULL;
             v.value.i = 0;
             v.type = 0;
@@ -3270,7 +3274,7 @@ void fn_8020ED2C(S80209FC4 *arg0) {
  fn_8009442C(p,0x100E1000,&a,&b);
  arg0->f2C0++;
  case 2:
- if(M2C_FIELD(p,u32 *,4)&0x80000000) break;
+ if(((Obj8040A4D0 *)p)->f4&0x80000000) break;
  if(VariantInt((Variant *)((u8 *)arg0+0x28))==0) fn_80094348(p,2);
  v.obj=NULL;v.value.i=0;v.type=0;
  arg0->f2BC|=0x80;
@@ -3492,7 +3496,7 @@ void fn_8020F7EC(S8020A2B4 *arg0) {
 
     if (fn_8000CD24() != 0) {
         p = fn_80095D1C(0x100F);
-        if (!(M2C_FIELD(p, u32 *, 4) & 0x80000000)) {
+        if (!(((S80212B20 *)p)->f4 & 0x80000000)) {
             if (arg0->f24 == 0) {
                 value = arg0->f14;
             } else if (arg0->f24 == 1) {
@@ -3897,8 +3901,8 @@ void fn_80210344(S80209FC4 *arg0) {
         fn_80094348(p, 1);
         arg0->f2C0++;
     case 1:
-        if (!(M2C_FIELD(p, volatile u32 *, 4) & 0x80000000)) {
-            M2C_FIELD(p, volatile u32 *, 4) |= 0x8000;
+        if (!(((volatile Obj8040A4D0 *)p)->f4 & 0x80000000)) {
+            ((volatile Obj8040A4D0 *)p)->f4 |= 0x8000;
             v.obj = NULL;
             v.value.i = 0;
             v.type = 0;
@@ -3935,7 +3939,7 @@ void fn_80210418(S80209FC4 *arg0) {
         fn_80094348(p, 0x10121000);
         arg0->f2C0++;
     case 1:
-        if (!(M2C_FIELD(p, u32 *, 4) & 0x80000000)) {
+        if (!(((Obj8040A4D0 *)p)->f4 & 0x80000000)) {
             v.obj = NULL;
             v.value.i = 0;
             v.type = 0;
@@ -3972,7 +3976,7 @@ void fn_802104E4(S80209FC4 *arg0) {
         fn_80094348(p, 2);
         arg0->f2C0++;
     case 1:
-        if (!(M2C_FIELD(p, u32 *, 4) & 0x80000000)) {
+        if (!(((Obj8040A4D0 *)p)->f4 & 0x80000000)) {
             v.obj = NULL;
             v.value.i = 0;
             v.type = 0;
@@ -4277,8 +4281,8 @@ extern "C" void fn_80211448(Obj8040AF4C *arg0) {
         arg0->f2DC = p;
         arg0->f2C0++;
     case 1:
-        p = M2C_FIELD(arg0, VChild **, 0x2DC);
-        if (!(M2C_FIELD(p, u32 *, 4) & 0x80000000)) {
+        p = ((VChild *)arg0->f2DC);
+        if (!(((Obj803ED188 *)p)->f4 & 0x80000000)) {
             p->destroy();
             v.obj = NULL;
             v.value.i = 0;
@@ -4318,7 +4322,7 @@ extern "C" void fn_8021153C(Obj8040AF4C *arg0) {
         arg0->f2C0++;
     case 1:
         if (!(M2C_FIELD(arg0->f2DC, u32 *, 4) & 0x80000000)) {
-            M2C_FIELD(arg0, VChild **, 0x2DC)->destroy();
+            ((VChild *)arg0->f2DC)->destroy();
             v.obj = NULL;
             v.value.i = 0;
             v.type = 0;
@@ -4370,14 +4374,14 @@ extern "C" void *fn_8021163C(void) {
 
 void fn_802116D8(Obj8040AF4C *arg0) {
     arg0->f2C0 = 0;
-    M2C_FIELD(arg0, s32 *, 0x2DC) = 0;
+    arg0->f2DC = 0;
 }
 
 #pragma cplusplus on
 extern "C" void fn_802116E8(Obj8040AF4C *arg0) {
     VChild *child;
 
-    child = M2C_FIELD(arg0, VChild **, 0x2DC);
+    child = ((VChild *)arg0->f2DC);
     if (child != NULL) {
         child->destroy();
         arg0->f2DC = NULL;

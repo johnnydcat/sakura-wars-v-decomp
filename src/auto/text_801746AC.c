@@ -173,7 +173,7 @@ void fn_80174990(Obj804037E8 *arg0) {
     f32 b;
 
     arg0->f130 = arg0->f7C;
-    M2C_FIELD(arg0, s32 *, 4) |= 0x400;
+    arg0->f4 |= 0x400;
     arg0->f7C = 0.0f;
     if (lbl_8056FF88 != NULL) {
         obj = M2C_FIELD(lbl_8056FF88, void **, 0x90);
@@ -258,7 +258,7 @@ void fn_80174BAC(Obj804037E8 *arg0) {
     typedef struct { s32 v[4]; } Rect;
 
     arg0->f60 = 4;
-    M2C_FIELD(arg0, s32 *, 4) |= 0x40;
+    arg0->f4 |= 0x40;
     fn_8016F840(arg0, 5);
     M2C_FIELD(arg0, Rect *, 0x118) = M2C_FIELD(arg0, Rect *, 0x6C);
     arg0->f70 = M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x68), s32 *, 0xF0);
@@ -279,7 +279,7 @@ extern "C" void fn_80174C58(Obj804037E8 *arg0) {
     extern void *lbl_8056FF88;
     VChild *child;
 
-    M2C_FIELD(arg0, s32 *, 4) |= 0x80;
+    arg0->f4 |= 0x80;
     child = M2C_FIELD(lbl_8056FFBC, VChild **, 0x68);
     if (child->slot25() == 0) {
         fn_8019C7D0(lbl_8056FF88, M2C_FIELD(child, s32 *, 0x454), 0);

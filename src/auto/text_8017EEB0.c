@@ -1135,7 +1135,7 @@ if(&b.obj!=NULL) {obj=b.obj;if(obj!=NULL) {count=M2C_FIELD(obj,s32*,8)-1;M2C_FIE
 arg0->f2D4++;
 case 1:fn_801A5B18(value,5,0,0,1,0.0f);arg0->f2D4++;return;
 case 2:
-if(M2C_FIELD(M2C_FIELD(value,void**,0x1a8),s32*,0x48)==0)ready=1;
+if(M2C_FIELD(value->f1A8,s32*,0x48)==0)ready=1;
 else ready=(u32)value->fB0&0x80000000;
 if(ready && fn_801B3688(value,8)) {a.obj=NULL; a.value.i=1; a.type=0;
 if(a.obj!=NULL) {if(--M2C_FIELD(a.obj,s32*,8)==0)fn_8037D0E8(0,0);}

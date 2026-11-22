@@ -735,7 +735,7 @@ void *fn_801C61A4(Obj804070A8 *arg0, s32 arg1) {
     arg0->f48 = 0;
     arg0->f50 = 0;
     arg0->f280 = 0;
-    M2C_FIELD(arg0, s32 *, 0x54) = 0;
+    arg0->f54 = 0;
     arg0->f58 = 0;
     arg0->f5C = ((T_fn_801C61A4_arg1 *)arg1)->f23C;
     fn_8037EEDC((u8 *) arg0 + 0x284, 0, 0x10);
@@ -743,7 +743,7 @@ void *fn_801C61A4(Obj804070A8 *arg0, s32 arg1) {
     if (obj != NULL) {
         obj = fn_801475F8(obj, arg1);
     }
-    M2C_FIELD(arg0, void **, 0x50) = obj;
+    arg0->f50 = (s32)(obj);
     if (obj != NULL) {
         return arg0;
     }
@@ -763,7 +763,7 @@ extern "C" void fn_801C62B0(S801C6278 *arg0) {
     DelObj *child;
 
     fn_801C8B90(arg0);
-    child = M2C_FIELD(arg0, DelObj **, 0x50);
+    child = ((DelObj *)arg0->f50);
     if (child != NULL) {
         delete child;
         arg0->f50 = NULL;
@@ -790,7 +790,7 @@ if(busy) break;
 arg0->f280=0;
 manager=lbl_8056FF88 ? ((T_lbl_8056FF88 *)lbl_8056FF88)->f80:0;
 value=fn_801866F0(manager,arg0->f4C->f454);
-M2C_FIELD(arg0,s32*,0x54)=value;
+arg0->f54= (S801C6278_f54 *)(value);
 if(value && (arg0->f4C->f60&0x40)) {
 fn_8001741C(); if(!fn_80144150(((s32)arg0->f54))) break;
 }
@@ -1842,7 +1842,7 @@ return 0;
 }
 
 extern "C" M2C_UNK fn_801C8B90(void *arg0) {
-    DelObj *child = M2C_FIELD(arg0, DelObj **, 0x58);
+    DelObj *child = ((DelObj *)((S801C6278 *)arg0)->f58);
 
     if (child != NULL) {
         delete child;

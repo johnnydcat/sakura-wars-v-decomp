@@ -408,10 +408,10 @@ void fn_80198AD4(Obj80405C20 *arg0) {
  data=(void *)actor->f238;
  if(((f32 (*)(void *,f32))fn_8039E128)(actor,1.0f)<=M2C_FIELD(data,f32*,0x798)) {
  obj=arg0->f4C;
- if(!M2C_FIELD(obj,void**,0x21C)) check=0;
+ if(!((S801B3040 *)obj)->f21C) check=0;
  else {
  index=fn_801B2D10(obj,0x37);
- table=M2C_FIELD(obj,void**,0x21C);
+ table=((S801B3040 *)obj)->f21C;
  if(index>=M2C_FIELD(M2C_FIELD(table,void**,0x18),u32*,8)) entry=0;
  else entry=(u8*)M2C_FIELD(table,void**,0x1C)+index*12;
  if(entry) { if(!M2C_FIELD(entry,u8*,9)) check=0; else check=M2C_FIELD(entry,void**,4); }
@@ -420,10 +420,10 @@ void fn_80198AD4(Obj80405C20 *arg0) {
  if(check) {
  fn_801B3A84((s32)arg0->f4C,0x37);
  obj=arg0->f4C;
- if(!M2C_FIELD(obj,void**,0x21C)) value=0;
+ if(!((S801B3040 *)obj)->f21C) value=0;
  else {
  index=fn_801B2D10(obj,0x37);
- table=M2C_FIELD(obj,void**,0x21C);
+ table=((S801B3040 *)obj)->f21C;
  if(index>=M2C_FIELD(M2C_FIELD(table,void**,0x18),u32*,8)) entry=0;
  else entry=(u8*)M2C_FIELD(table,void**,0x1C)+index*12;
  if(entry) { if(!M2C_FIELD(entry,u8*,9)) value=0; else value=M2C_FIELD(entry,void**,4); }

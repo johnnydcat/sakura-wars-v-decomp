@@ -1,5 +1,6 @@
 /* Functions from 0x80062F30 to 0x800635A4, a part of text_80062D14.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/S80060C20.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S80062F30: first parameter of fn_80062F30 */
 #define S80062F30_MEMBERS \
@@ -102,7 +103,7 @@ f32 a,b,c,disc,root,t0,t1,inv;
 fn_803A1240(&r0,arg0,arg1);v0=r0;
 a=arg0->f18*arg0->f18+(arg0->f10*arg0->f10+arg0->f14*arg0->f14);
 b=v0.z*arg0->f18+(v0.x*arg0->f10+v0.y*arg0->f14);
-c=v0.z*v0.z+(v0.x*v0.x+v0.y*v0.y)-M2C_FIELD(arg1,f32*,16)*M2C_FIELD(arg1,f32*,16);
+c=v0.z*v0.z+(v0.x*v0.x+v0.y*v0.y)-((S80060C20 *)arg1)->f10*((S80060C20 *)arg1)->f10;
 disc=b*b-a*c;
 if(disc<0.0f){*(s32*)arg2=0;return 0;}
 if(disc>0.0f){
@@ -209,9 +210,9 @@ extern "C" void *fn_800634D8(Obj803E70E0 *arg0,s32 arg1){
  if(arg0->f4){
  zero=0;
  for(i=0;i<arg0->f0;i++){
- if(M2C_FIELD(arg0,DelObjE0 ***,4)[i]){
- delete M2C_FIELD(arg0,DelObjE0 ***,4)[i];
- M2C_FIELD(arg0,s32 **,4)[i]=zero;
+ if(((DelObjE0 **)arg0->f4)[i]){
+ delete ((DelObjE0 **)arg0->f4)[i];
+ ((s32 *)arg0->f4)[i]=zero;
  }
  }
  if(arg0->f4){

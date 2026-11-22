@@ -266,11 +266,11 @@ void fn_801ED598(Obj80408950 *arg0) {
     if ((mask & ((T801EDD38_temp_r4 *)temp_r4)->f18) == 0x0EF08000) {
         return;
     }
-    if (M2C_FIELD(M2C_FIELD(temp_r4, void *volatile *, 0x38), s32 *, 0x48) == 0) {
+    if (M2C_FIELD(((volatile T801EDD38_temp_r4 *)temp_r4)->f38, s32 *, 0x48) == 0) {
         return;
     }
     objs = lbl_8043B948;
-    temp_b = M2C_FIELD(temp_r4, void *volatile *, 0x38);
+    temp_b = ((volatile T801EDD38_temp_r4 *)temp_r4)->f38;
     M2C_FIELD(temp_b, void **, 0x28) = objs[1];
     if (M2C_FIELD(objs[1], s32 *, 0x4C) & 0x400000) {
         v0 = (s32) (-20.0f * fn_8037F78C(objs[1], 0));

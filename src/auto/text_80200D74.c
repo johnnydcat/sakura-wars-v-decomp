@@ -4,6 +4,7 @@
 #include "cls/Obj803B34F0.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj80409E90.h"
+#include "cls/Obj803EC000.h"
 /* structs of this unit (struct conversion, hgen) */
 /* T80201274_o: object behind fn_80201274:o (inferred from its accesses, s51) */
 #define T80201274_o_MEMBERS \
@@ -564,7 +565,7 @@ fn_800783EC();
 fn_801D400C();
 fn_8000A770(1);
 p=(void*)fn_8000A770(5);
-x=M2C_FIELD(p,s32*,8);
+x=((Obj803EC000 *)p)->f8;
 lo=__rlwinm(x,24,16,23);
 lo=__rlwimi(lo,x,8,24,31);
 hi=__rlwinm(x,8,8,15);
@@ -735,7 +736,7 @@ void fn_802020D4(Obj8040A1F0 *arg0) {
     void *child;
     s32 fn_80095D08(void);
 
-    if (!(M2C_FIELD(arg0, volatile u32 *, 4) & 0x8000)) {
+    if (!(((volatile Obj8040A1F0 *)arg0)->f4 & 0x8000)) {
         arg0->f4 |= 0x8000;
         if (fn_80095D08() != 0) {
             fn_80095BD4(fn_80095D08(), (const char *)lbl_803C91C8, 0x13);
@@ -753,7 +754,7 @@ void fn_8006AAF0(void);
 void fn_80095C58(s32, const char *, s32);
 s32 fn_80095D08(void);
 void *child;
-if (M2C_FIELD(arg0, volatile u32 *, 4) & 0x8000) {
+if (((volatile Obj8040A1F0 *)arg0)->f4 & 0x8000) {
 ((Obj8040A1F0 *)arg0)->f4 &= ~0x8000;
 if (fn_80095D08() != 0) fn_80095C58(fn_80095D08(), (const char *)lbl_803C91C8, 0x13);
 fn_8006AAF0();

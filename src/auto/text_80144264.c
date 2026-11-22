@@ -159,10 +159,10 @@ s32 fn_80144264(Obj80401200 *arg0, void *arg1) {
     arg0->f0 = ((u8 *)lbl_80401200);
     arg0->f24 = ((u8 *)lbl_80401200) + 0x14;
     arg0->f34 = arg1;
-    M2C_FIELD(arg0, s32 *, 0x186A54) = M2C_FIELD(arg0, s32 *, 0x186A64) =
-        M2C_FIELD(arg0, s32 *, 0x186A60) = M2C_FIELD(arg0, s32 *, 0x186A5C) =
-        M2C_FIELD(arg0, s32 *, 0x186A58) = M2C_FIELD(arg0, s32 *, 0x44) =
-        M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    arg0->f186A54 = (void *)(arg0->f186A64 =
+        arg0->f186A60 = arg0->f186A5C =
+        arg0->f186A58 = arg0->f44 =
+        arg0->f38 = 0);
     fn_8000ECA8((void *) lbl_803BF800);
     return (s32) arg0;
 }
@@ -418,7 +418,7 @@ if(depth>=M2C_FIELD(cell.ptr,s16*,0xE))goto done;
 }
 }else{
 M2C_FIELD(cell.ptr,u32*,4)|=0x02000000;
-fn_80142AF8(arg0->f34,&pos,x,y,((Obj80406E20 *)arg0->f38)->f45C);
+fn_80142AF8(arg0->f34,&pos,x,y,arg0->f38->f45C);
 if(link){
 if(depth<20){
 if(fn_80145118(arg0,x,y,arg0->f3C,arg0->f3E,0)){
@@ -428,14 +428,14 @@ nx=x+(s16)-((dir>>2)&1);
 nx+=(s16)((dir>>3)&1);
 ny=y+(s16)-(dir&1);
 ny+=(s16)((dir>>1)&1);
-cam=(TileCapsule*)((u8*)((Obj80406E20 *)arg0->f38)->f238+0x294);
+cam=(TileCapsule*)((u8*)arg0->f38->f238+0x294);
 TileVecSet(v.c,TileVecScale(TileVecAdd(cam->a,cam->b),0.5f));
 if(!M2C_FIELD(arg0->f34,s32*,0x7C))v.r=cam->r;
 else {TileVecSubTo(d,cam->b,cam->a); v.r=cam->r+0.5f*TileVecLen(d);}
 if((s16)nx==arg0->f40&&(s16)ny==arg0->f42){
 TileVecSet(buf.a,TileVecAdd(v.c,*(TileVec*)((u8*)arg0->f38+0xBC)));
 }else{
-fn_80142AF8(arg0->f34,&o,nx,(s16)ny,((Obj80406E20 *)arg0->f38)->f45C);
+fn_80142AF8(arg0->f34,&o,nx,(s16)ny,arg0->f38->f45C);
 TileVecSet(buf.a,TileVecAdd(v.c,o));
 }
 TileVecSet(buf.b,TileVecAdd(v.c,pos));
@@ -450,7 +450,7 @@ M2C_FIELD(cell.ptr,u32*,4)|=0x0C000000;
 }
 if(linkedFlags.value&0x08000000)M2C_FIELD(cell.ptr,u32*,4)|=0x08000000;
 if(M2C_FIELD(arg0->f44,u32*,0x5C)&2){
-if(fn_8039DF18(M2C_FIELD(cell.ptr,f32*,8)-((Obj80406E20 *)arg0->f38)->fD0)>0.001f)
+if(fn_8039DF18(M2C_FIELD(cell.ptr,f32*,8)-arg0->f38->fD0)>0.001f)
 M2C_FIELD(cell.ptr,u32*,4)|=0x0C000000;
 }
 }
@@ -470,7 +470,7 @@ mask=1<<(M2C_FIELD(arg0->f50,s32*,4)-1);
 for(n2=*(void***)cell.ptr;n2;n2=(void**)n2[1]){
 ob2=(u8*)n2[0];
 if(M2C_FIELD(ob2,s8*,0x84)==2&&(M2C_FIELD(ob2,u32*,0x78)>>24)==mask){
-cam2=(TileCapsule*)((u8*)((Obj80406E20 *)arg0->f38)->f238+0x294);
+cam2=(TileCapsule*)((u8*)arg0->f38->f238+0x294);
 box=*(TileCapsule*)ob2;
 box.a.y=0.0f;box.b.y=0.0f;
 TileVecSetFlat(seg.a,TileVecAdd(cam2->a,pos),0.0f);
@@ -493,25 +493,25 @@ if(M2C_FIELD(ob3,s16*,0x82)<0)continue;
 r3.v=(void*)fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(ob3,s16*,0x82));
 if(!r3.v)continue;
 if(linkedFlags.value){
-if(((Obj80406E20 *)arg0->f38)->f3B4!=2)fn_801C06D0(arg0->f38,2);
+if(arg0->f38->f3B4!=2)fn_801C06D0(arg0->f38,2);
 if(((TileActor*)arg0->f38)->v43(r3.v)&&(k=ctl.v->v20(r3.v,0))>0){
 fn_801C7A68(ctl.v,r3.v,0,k);continue;
 }
 }
 if(vb){
-if(((Obj80406E20 *)arg0->f38)->f3B4!=3)fn_801C06D0(arg0->f38,3);
+if(arg0->f38->f3B4!=3)fn_801C06D0(arg0->f38,3);
 if(((TileActor*)arg0->f38)->v43(r3.v)&&(k=ctl.v->v20(r3.v,2))>0){
 fn_801C7A68(ctl.v,r3.v,2,k);continue;
 }
 }
 if(vc){
-if(((Obj80406E20 *)arg0->f38)->f3B4!=0)fn_801C06D0(arg0->f38,0);
+if(arg0->f38->f3B4!=0)fn_801C06D0(arg0->f38,0);
 if(((TileActor*)arg0->f38)->v43(r3.v)&&(k=ctl.v->v20(r3.v,1))>0){
 fn_801C7A68(ctl.v,r3.v,1,k);
 }
 }
 }
-if(saved.v!=((Obj80406E20 *)arg0->f38)->f3B4)fn_801C06D0(arg0->f38,saved.v);
+if(saved.v!=arg0->f38->f3B4)fn_801C06D0(arg0->f38,saved.v);
 }
 }
 M2C_FIELD(cell.ptr,s16*,0xE)=depth;
@@ -566,7 +566,7 @@ extern "C" s32 fn_80145118(const void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,
  if(n<0 || n>=((S80142D30 *)map)->f48) cell=0;
  else cell=(u8 *)((S80142D30 *)map)->f4C+n*16;
  if((M2C_FIELD(cell,u32 *,4)&0x227)!=1) return 1;
- if(arg5 && fn_80145AF0((void *const *)cell,((Obj80406E20 *)((Obj80401200 *)arg0)->f38)->f45C)) return 1;
+ if(arg5 && fn_80145AF0((void *const *)cell,((Obj80401200 *)arg0)->f38->f45C)) return 1;
  }
  } return 0;
 }
@@ -598,7 +598,7 @@ s32 fn_8014525C(Obj80401200 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
  n=fn_80142D30(map,x,y);
  if(n<0 || n>=((S80142D30 *)map)->f48) cell=0;
  else cell=(u8 *)((S80142D30 *)map)->f4C+n*16;
- if(fn_80145B7C((void *const *)cell,((Obj80406E20 *)arg0->f38)->f45C,arg5,lbl_8056FF20)) return 1;
+ if(fn_80145B7C((void *const *)cell,arg0->f38->f45C,arg5,lbl_8056FF20)) return 1;
  }
  } return 0;
 }
