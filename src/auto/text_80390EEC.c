@@ -76,6 +76,96 @@ typedef struct { s32 v[3]; } TexSetupTriple;
 typedef struct { TexSetupTriple v[4]; } TexSetupTable;
 typedef struct { s32 stage, coord; u8 *mapping; TexSetupTriple settings; } TexSetupContext;
 typedef struct { TexSetupTable table; TexSetupTriple t80, t40, t20; s32 unk54; TexSetupTable defaults; } Data803DB500;
+/* .rodata 0x803DAFC8-0x803DB498: particle UV-rect tables of fn_803914D0's file (one section base in the target) */
+typedef struct UvRect914D0 { f32 u0, v0, u1, v1; } UvRect914D0;
+const UvRect914D0 lbl_803DAFC8[1] = {
+    { 0.0f, 0.0f, 1.0f, 1.0f }
+};
+static const UvRect914D0 sUvRects1_914D0[16] = {
+    { 0.0f, 0.0f, 0.25f, 0.25f },
+    { 0.25f, 0.0f, 0.5f, 0.25f },
+    { 0.5f, 0.0f, 0.75f, 0.25f },
+    { 0.75f, 0.0f, 1.0f, 0.25f },
+    { 0.0f, 0.25f, 0.25f, 0.5f },
+    { 0.25f, 0.25f, 0.5f, 0.5f },
+    { 0.5f, 0.25f, 0.75f, 0.5f },
+    { 0.75f, 0.25f, 1.0f, 0.5f },
+    { 0.0f, 0.5f, 0.25f, 0.75f },
+    { 0.25f, 0.5f, 0.5f, 0.75f },
+    { 0.5f, 0.5f, 0.75f, 0.75f },
+    { 0.75f, 0.5f, 1.0f, 0.75f },
+    { 0.0f, 0.75f, 0.25f, 1.0f },
+    { 0.25f, 0.75f, 0.5f, 1.0f },
+    { 0.5f, 0.75f, 0.75f, 1.0f },
+    { 0.75f, 0.75f, 1.0f, 1.0f }
+};
+static const UvRect914D0 sUvRects2_914D0[32] = {
+    { 0.0f, 0.0f, 0.125f, 0.25f },
+    { 0.125f, 0.0f, 0.25f, 0.25f },
+    { 0.25f, 0.0f, 0.375f, 0.25f },
+    { 0.375f, 0.0f, 0.5f, 0.25f },
+    { 0.5f, 0.0f, 0.625f, 0.25f },
+    { 0.625f, 0.0f, 0.75f, 0.25f },
+    { 0.75f, 0.0f, 0.875f, 0.25f },
+    { 0.875f, 0.0f, 1.0f, 0.25f },
+    { 0.0f, 0.25f, 0.125f, 0.5f },
+    { 0.125f, 0.25f, 0.25f, 0.5f },
+    { 0.25f, 0.25f, 0.375f, 0.5f },
+    { 0.375f, 0.25f, 0.5f, 0.5f },
+    { 0.5f, 0.25f, 0.625f, 0.5f },
+    { 0.625f, 0.25f, 0.75f, 0.5f },
+    { 0.75f, 0.25f, 0.875f, 0.5f },
+    { 0.875f, 0.25f, 1.0f, 0.5f },
+    { 0.0f, 0.5f, 0.125f, 0.75f },
+    { 0.125f, 0.5f, 0.25f, 0.75f },
+    { 0.25f, 0.5f, 0.375f, 0.75f },
+    { 0.375f, 0.5f, 0.5f, 0.75f },
+    { 0.5f, 0.5f, 0.625f, 0.75f },
+    { 0.625f, 0.5f, 0.75f, 0.75f },
+    { 0.75f, 0.5f, 0.875f, 0.75f },
+    { 0.875f, 0.5f, 1.0f, 0.75f },
+    { 0.0f, 0.75f, 0.125f, 1.0f },
+    { 0.125f, 0.75f, 0.25f, 1.0f },
+    { 0.25f, 0.75f, 0.375f, 1.0f },
+    { 0.375f, 0.75f, 0.5f, 1.0f },
+    { 0.5f, 0.75f, 0.625f, 1.0f },
+    { 0.625f, 0.75f, 0.75f, 1.0f },
+    { 0.75f, 0.75f, 0.875f, 1.0f },
+    { 0.875f, 0.75f, 1.0f, 1.0f }
+};
+static const UvRect914D0 sUvRects3_914D0[8] = {
+    { 0.0f, 0.0f, 0.25f, 0.5f },
+    { 0.25f, 0.0f, 0.5f, 0.5f },
+    { 0.5f, 0.0f, 0.75f, 0.5f },
+    { 0.75f, 0.0f, 1.0f, 0.5f },
+    { 0.0f, 0.5f, 0.25f, 1.0f },
+    { 0.25f, 0.5f, 0.5f, 1.0f },
+    { 0.5f, 0.5f, 0.75f, 1.0f },
+    { 0.75f, 0.5f, 1.0f, 1.0f }
+};
+static const UvRect914D0 sUvRects4_914D0[8] = {
+    { 0.0f, 0.0f, 0.25f, 0.25f },
+    { 0.25f, 0.0f, 0.5f, 0.25f },
+    { 0.0f, 0.25f, 0.25f, 0.5f },
+    { 0.25f, 0.25f, 0.5f, 0.5f },
+    { 0.0f, 0.5f, 0.25f, 0.75f },
+    { 0.25f, 0.5f, 0.5f, 0.75f },
+    { 0.0f, 0.75f, 0.25f, 1.0f },
+    { 0.25f, 0.75f, 0.5f, 1.0f }
+};
+static const UvRect914D0 sUvRects5_914D0[8] = {
+    { 0.5f, 0.0f, 0.75f, 0.25f },
+    { 0.75f, 0.0f, 1.0f, 0.25f },
+    { 0.5f, 0.25f, 0.75f, 0.5f },
+    { 0.75f, 0.25f, 1.0f, 0.5f },
+    { 0.5f, 0.5f, 0.75f, 0.75f },
+    { 0.75f, 0.5f, 1.0f, 0.75f },
+    { 0.5f, 0.75f, 0.75f, 1.0f },
+    { 0.75f, 0.75f, 1.0f, 1.0f }
+};
+static const u32 sUvRectCount914D0[6] = { 1, 16, 32, 8, 8, 8 };
+static const UvRect914D0 * const sUvRectTable914D0[6] = { lbl_803DAFC8, sUvRects1_914D0, sUvRects2_914D0, sUvRects3_914D0, sUvRects4_914D0, sUvRects5_914D0 };
+static const f32 sWhite914D0[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
 /* .rodata 0x803DB500-0x803DB588 of fn_803942C4's file */
 const TexSetupTable lbl_803DB500 = {{{{0, 0, 1}}, {{2, 2, 3}}, {{4, 4, 5}}, {{6, 6, 7}}}};
 const TexSetupTriple lbl_803DB530 = {{10, 19, 60}};
@@ -1571,18 +1661,54 @@ void fn_803914D0(void *arg0,void *arg1,s32 arg2);
 #pragma cplusplus reset
 void fn_803914D0(void *arg0,void *arg1,s32 arg2) {
 f32 fn_8039E128(f32);
-extern u8 lbl_803DAFC8[];
 extern const f32 lbl_80575980,lbl_80575984,lbl_80575988,lbl_8057598C,lbl_80575990,lbl_80575994;
-s32 a84,a80,a74,a2c,a14;
-s32 mode,count,kind;
-u32 limit,amount;
-u8 *start,*end,*particle;
-u8 *table=lbl_803DAFC8;
-f32 angle58,two,scale,r;
+s32 mode;
+s32 a84;
+f32 angle58;
+s32 a80;
+u32 limit;
+s32 count;
+s32 a2c;
+f32 v4;
 struct {f32 value;} amplitude;
+f32 v50;
+f32 v64;
+f32 v10;
+f32 v9c;
+s32 a14;
+f32 v70;
+s32 a74;
+f32 v6c;
+f32 v68;
 s32 randomIndex;
+u32 amount;
+f32 vc;
+f32 two;
+f32 v60;
+f32 c5c;
+f32 scale;
+f32 c58;
+f32 v54;
+f32 v8;
+f32 v4c;
+f32 v48;
+f32 v44;
+u8 * start;
+f32 v40;
+s32 kind;
+f32 v3c;
+f32 v38;
+f32 r;
 struct {f32 value;} sum;
-f32 v4,v8,vc,v10,v9c,v70,v6c,v68,v64,v60,c5c,c58,v54,v50,v4c,v48,v44,v40,v3c,v38,v34,v30,v28,v24,v20,v1c,v18;
+f32 v34;
+f32 v30;
+f32 v28;
+f32 v24;
+f32 v20;
+f32 v1c;
+u8 * end;
+f32 v18;
+u8 * particle;
 f32 inv;
 if(arg0==0 || arg1==0)return;
 start=(u8*)arg0+0x114;
@@ -1602,12 +1728,12 @@ v9c=M2C_FIELD(arg1,f32*,0x9c);
 c58=(f32)(s32)(lbl_80575980*angle58);c5c=(f32)(s32)(lbl_80575980*M2C_FIELD(arg1,f32*,0x5C));
 InitParticle914D0(arg0,start,end,count,v4,v8,vc,v10,v9c,a84,a80,a74,v70,v6c,v68,v64,v60,c5c,c58,v54,v50,v4c,v48,v44,v40,v3c,v38,v34,v30,a2c,v28,v24,v20,v1c,v18,a14);
 kind=M2C_FIELD(arg1,u32*,0x88);
-amount=M2C_FIELD(arg1,u32*,0x8C);limit=M2C_FIELD(table+0x490,u32*,kind*4);
+amount=M2C_FIELD(arg1,u32*,0x8C);limit=sUvRectCount914D0[kind];
 M2C_FIELD(arg0,f32*,0xF8)=lbl_80575984;M2C_FIELD(arg0,f32*,0xF0)=lbl_80575988;M2C_FIELD(arg0,s32*,0x110)=0;
 M2C_FIELD(arg0,u32*,0x94)=amount;if(amount>=limit)M2C_FIELD(arg0,u32*,0x94)=limit;
 r=M2C_FIELD(arg1,f32*,0x90);if(r<lbl_80575984)inv=lbl_8057598C;else inv=lbl_80575988/r;
 kind=M2C_FIELD(arg1,s32*,0x88);mode=arg2&1;scale=lbl_80575980;
-InitAppearance914D0(arg0,inv,kind,M2C_FIELD(table+0x4A8,s32*,kind*4),M2C_FIELD(table,f32*,0x4cc),M2C_FIELD(table,f32*,0x4c8),M2C_FIELD(table,f32*,0x4c4),M2C_FIELD(table,f32*,0x4c0),M2C_FIELD(arg1,f32*,0xdc),M2C_FIELD(arg1,f32*,0xd8),M2C_FIELD(arg1,f32*,0xd4),M2C_FIELD(arg1,f32*,0xd0),M2C_FIELD(arg1,f32*,0xcc),M2C_FIELD(arg1,f32*,0xc8),M2C_FIELD(arg1,f32*,0xc4),M2C_FIELD(arg1,f32*,0xc0),M2C_FIELD(arg1,f32*,0xbc),M2C_FIELD(arg1,f32*,0xb8),M2C_FIELD(arg1,f32*,0xb4),M2C_FIELD(arg1,f32*,0xb0),M2C_FIELD(arg1,f32*,0xac),M2C_FIELD(arg1,f32*,0xa8),scale*M2C_FIELD(arg1,f32*,0xa4));
+InitAppearance914D0(arg0,inv,kind,(s32)sUvRectTable914D0[kind],sWhite914D0[3],sWhite914D0[2],sWhite914D0[1],sWhite914D0[0],M2C_FIELD(arg1,f32*,0xdc),M2C_FIELD(arg1,f32*,0xd8),M2C_FIELD(arg1,f32*,0xd4),M2C_FIELD(arg1,f32*,0xd0),M2C_FIELD(arg1,f32*,0xcc),M2C_FIELD(arg1,f32*,0xc8),M2C_FIELD(arg1,f32*,0xc4),M2C_FIELD(arg1,f32*,0xc0),M2C_FIELD(arg1,f32*,0xbc),M2C_FIELD(arg1,f32*,0xb8),M2C_FIELD(arg1,f32*,0xb4),M2C_FIELD(arg1,f32*,0xb0),M2C_FIELD(arg1,f32*,0xac),M2C_FIELD(arg1,f32*,0xa8),scale*M2C_FIELD(arg1,f32*,0xa4));
 particle=M2C_FIELD(arg0,u8**,0);two=lbl_80575994;
 for(count=0;count<M2C_FIELD(arg0,s32*,4);count++,particle+=0x60){
 M2C_FIELD(particle,s32*,0x40)=0;

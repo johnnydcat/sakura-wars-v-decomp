@@ -8474,32 +8474,42 @@ void fn_8025AF9C(void *arg0);
 void fn_8025AF9C(void *arg0);
 #pragma cplusplus reset
 void fn_8025AF9C(void *arg0) {
-    u32 *out;
-    u8 *a;
-    u8 *b;
-    s32 stride;
-    s32 count;
+    u32 *out; u8 *a; u8 *b; s32 stride; s32 count;
+    u32 prev,cur; u32 p7,p6,p5,p4,p3,p2,p1,p0; u32 x,y;
     a=M2C_FIELD(arg0,u8**,0x24);
     b=M2C_FIELD(arg0,u8**,0x28);
     out=M2C_FIELD(arg0,u32**,0x18);
     stride=M2C_FIELD(arg0,s32*,0x20);
     for(count=0;count<8;count++) {
-        s32 prev,cur,p0,p1,p2,p3,p4,p5,p6,p7;
-        s32 a0=a[0], b0=b[0];
+        x=a[0]; y=b[0]; prev=y+x;
         __dcbt(b,stride);
-        prev=b0+a0;
-        cur=a[1]+b[1]; p0=cur+prev; prev=cur;
-        cur=a[2]+b[2]; p1=cur+prev; prev=cur;
-        cur=a[3]+b[3]; p2=cur+prev; prev=cur;
-        cur=a[4]+b[4]; p3=cur+prev; prev=cur;
-        cur=a[5]+b[5]; p4=cur+prev; prev=cur;
-        cur=a[6]+b[6]; p5=cur+prev; prev=cur;
-        cur=a[7]+b[7]; p6=cur+prev;
-        p7=a[8]+cur+b[8];
-        out[0]=__rlwimi(((p2+2)<<6)&0xFF00,p3+2,30,24,31)
-             | __rlwimi(((p1+2)<<14)&0xFF0000,p0+2,22,0,7);
-        out[1]=__rlwimi(((p6+2)<<6)&0xFF00,p7+2,30,24,31)
-             | __rlwimi(((p5+2)<<14)&0xFF0000,p4+2,22,0,7);
+        x=a[1]; y=b[1]; cur=y+x;
+        p0=cur+prev+2;
+        prev=cur;
+        x=a[2]; y=b[2]; cur=y+x;
+        p1=cur+prev+2;
+        prev=cur;
+        x=a[3]; y=b[3]; cur=y+x;
+        p2=cur+prev+2;
+        prev=cur;
+        x=a[4]; y=b[4]; cur=y+x;
+        p3=cur+prev+2;
+        prev=cur;
+        x=a[5]; y=b[5]; cur=y+x;
+        p4=cur+prev+2;
+        prev=cur;
+        x=a[6]; y=b[6]; cur=y+x;
+        p5=cur+prev+2;
+        prev=cur;
+        x=a[7]; y=b[7]; cur=y+x;
+        p6=cur+prev+2;
+        prev=cur;
+        x=a[8]; y=b[8]; cur=y+x;
+        p7=cur+prev+2;
+        out[0]=__rlwimi(((p2)<<6)&0xFF00,p3,30,24,31)
+             | __rlwimi(((p1)<<14)&0xFF0000,p0,22,0,7);
+        out[1]=__rlwimi(((p6)<<6)&0xFF00,p7,30,24,31)
+             | __rlwimi(((p5)<<14)&0xFF0000,p4,22,0,7);
         a+=stride; b+=stride; out+=2;
     }
 }
