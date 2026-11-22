@@ -21,6 +21,7 @@ SECTIONS
     /* SAKENS symbol aliases: a name the compiler emits (a C++ mangled name, a runtime helper) for a function this
        game's symbols.txt names fn_XXXXXXXX. Lets C/C++ sources keep their real names without renaming functions
        in symbols.txt (the decompdecomp database knows them by the fn_ names). */
+    lbl_80471F20 = lbl_80471F18 + 0x8;
     lbl_8056E020 = sakens_8039B1FC_b0;
     lbl_8056E420 = sakens_8039B1FC_b1;
     lbl_8056E4A0 = sakens_8039B1FC_b2;
