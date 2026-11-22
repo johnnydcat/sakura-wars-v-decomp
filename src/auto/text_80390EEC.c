@@ -1428,10 +1428,12 @@ s32 fn_8039099C(void *arg0, void *const *arg1, void *arg2, f32 t);
 
 s32 fn_80390CDC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4);
 
+#pragma push
+#pragma opt_propagation off
 #pragma cplusplus off
-s32 fn_80390EEC(s32 arg0_, s32 arg1, s32 arg2, s32 arg3_, void *arg4);
+s32 fn_80390EEC(f32 *p0, s32 arg1, f32 *in, u32 n, void *arg4);
 #pragma cplusplus reset
-s32 fn_80390EEC(s32 arg0_, s32 arg1, s32 arg2, s32 arg3_, void *arg4) {
+s32 fn_80390EEC(f32 *p0, s32 arg1, f32 *in, u32 n, void *arg4) {
     typedef struct { s32 m[12]; } Mtx34;
     typedef struct {
         f32 a0, a1; s32 a2; f32 a3, a4, a5, a6, a7, a8; s32 a9, a10;
@@ -1440,15 +1442,50 @@ s32 fn_80390EEC(s32 arg0_, s32 arg1, s32 arg2, s32 arg3_, void *arg4) {
     typedef struct { f32 x, y, z, w; } V4;
     M2C_UNK fn_8039E5C8(f32 *, s32, f32 *);
     extern const f32 lbl_80575978;
-    u32 n;
-    f32 *in;
-    f32 *p0;
-    u32 zero[4];
-    V4 res;
+    s32 r15;
+    s32 r14;
+    s32 r13;
+    s32 r12;
+    s32 r11;
+    s32 r10;
+    s32 r9;
+    s32 r8;
+    s32 r7;
+    s32 r6;
+    s32 r5;
+    s32 r4;
+    s32 r3;
+    s32 r2;
+    s32 r1;
+    s32 r0;
+    f32 a15;
+    f32 a14;
+    f32 a13;
+    f32 a12;
+    f32 a11;
+    s32 a10;
+    s32 a9;
+    f32 a8;
+    f32 a7;
+    f32 a6;
+    f32 a5;
+    f32 a4;
+    f32 a3;
+    s32 a2;
+    f32 a1;
+    f32 a0;
+    s32 m11, m10, m9, m8, m7, m6, m5, m4, m3, m2, m1, m0;
+    f32 w, z, y, x;
+    struct { s32 v; } bar;
+    struct { s32 v; } bar0;
+    s32 zv;
     f32 reciprocal;
+    V4 res;
+    f32 cb[4];
+    f32 c[4];
     V4 v;
-    f32 c[8];
     V4 t;
+    V4 zero;
     Mtx34 mtx;
     Cam cam;
     u32 i;
@@ -1459,13 +1496,8 @@ s32 fn_80390EEC(s32 arg0_, s32 arg1, s32 arg2, s32 arg3_, void *arg4) {
     f64 a, b;
     s32 ret;
     u32 total;
-    p0 = (f32 *)arg0_;
-    in = (f32 *)arg2;
-    n = arg3_;
     {
         Mtx34 *p = (Mtx34 *)arg1;
-        s32 m11, m10, m9, m8, m7, m6, m5, m4, m3, m2, m1, m0;
-        f32 w, z, y, x;
         m0 = p->m[0]; m1 = p->m[1]; m2 = p->m[2]; m3 = p->m[3];
         m4 = p->m[4]; m5 = p->m[5]; m6 = p->m[6]; m7 = p->m[7];
         m8 = p->m[8]; m9 = p->m[9]; m10 = p->m[10]; m11 = p->m[11];
@@ -1475,40 +1507,10 @@ s32 fn_80390EEC(s32 arg0_, s32 arg1, s32 arg2, s32 arg3_, void *arg4) {
         mtx.m[8] = m8; mtx.m[9] = m9; mtx.m[10] = m10; mtx.m[11] = m11;
         v.x = x; v.y = y; v.z = z; v.w = w;
     }
-    {
+    zv = 0;
+    bar0.v = 0;
+    if (bar0.v == 0) {
         Cam *p = (Cam *)arg4;
-        s32 r15;
-        s32 r14;
-        s32 r13;
-        s32 r12;
-        s32 r11;
-        s32 r10;
-        s32 r9;
-        s32 r8;
-        s32 r7;
-        s32 r6;
-        s32 r5;
-        s32 r4;
-        s32 r3;
-        s32 r2;
-        s32 r1;
-        s32 r0;
-        f32 a15;
-        f32 a14;
-        f32 a13;
-        f32 a12;
-        f32 a11;
-        s32 a10;
-        s32 a9;
-        f32 a8;
-        f32 a7;
-        f32 a6;
-        f32 a5;
-        f32 a4;
-        f32 a3;
-        s32 a2;
-        f32 a1;
-        f32 a0;
         a0 = p->a0;
         a1 = p->a1;
         a2 = p->a2;
@@ -1541,28 +1543,32 @@ s32 fn_80390EEC(s32 arg0_, s32 arg1, s32 arg2, s32 arg3_, void *arg4) {
         r13 = p->r[13];
         r14 = p->r[14];
         r15 = p->r[15];
-        zero[0] = 0; zero[1] = 0; zero[2] = 0; zero[3] = 0;
+        *(s32 *)&zero.x = zv; *(s32 *)&zero.y = zv; *(s32 *)&zero.z = zv; *(s32 *)&zero.w = zv;
         cam.a0 = a0; cam.a1 = a1; cam.a2 = a2; cam.a3 = a3; cam.a4 = a4; cam.a5 = a5; cam.a6 = a6; cam.a7 = a7; cam.a8 = a8;
         cam.a9 = a9; cam.a10 = a10; cam.a11 = a11; cam.a12 = a12; cam.a13 = a13; cam.a14 = a14; cam.a15 = a15;
         cam.r[0] = r0; cam.r[1] = r1; cam.r[2] = r2; cam.r[3] = r3; cam.r[4] = r4; cam.r[5] = r5; cam.r[6] = r6; cam.r[7] = r7;
         cam.r[8] = r8; cam.r[9] = r9; cam.r[10] = r10; cam.r[11] = r11; cam.r[12] = r12; cam.r[13] = r13; cam.r[14] = r14; cam.r[15] = r15;
     }
+    bar.v = 0;
+    if (bar.v != 0) return 0;
+    {
     out = p0;
     i = n;
     n22 = 0;
     n21 = 0;
     all = 0xF0;
+    }
     do {
         fn_8039E5C8(&res.x, (s32)&mtx, &v.x);
         flags = 0;
         i--;
         out += 4;
-        { f32 w,z,y,x; x=in[4]; y=in[5]; z=in[6]; w=in[7]; v.x=x; v.y=y; v.z=z; v.w=w; }
+        { f32 w2,z2,y2,x2; x2=in[4]; y2=in[5]; z2=in[6]; w2=in[7]; v.x=x2; v.y=y2; v.z=z2; v.w=w2; }
         reciprocal = cam.a8 / res.z;
         c[1] = res.x;
         c[2] = c[3] = res.y;
-        c[4] = cam.a0 - res.z;
-        c[5] = cam.a1 - res.z;
+        cb[0] = cam.a0 - res.z;
+        cb[1] = cam.a1 - res.z;
         res.w = reciprocal;
         c[0] = cam.a12 * res.x - res.z;
         if (c[0] < lbl_80575978) flags |= 0x80;
@@ -1572,8 +1578,8 @@ s32 fn_80390EEC(s32 arg0_, s32 arg1, s32 arg2, s32 arg3_, void *arg4) {
         if (c[2] < lbl_80575978) flags |= 0x20;
         c[3] = cam.a15 * c[3] - res.z;
         if (c[3] < lbl_80575978) flags |= 0x10;
-        if (c[4] >= lbl_80575978) n21++;
-        if (c[5] < lbl_80575978) n22++;
+        if (cb[0] >= lbl_80575978) n21++;
+        if (cb[1] < lbl_80575978) n22++;
         out[-4] = res.x; out[-3] = res.y; out[-2] = res.z; out[-1] = res.w;
         all &= flags;
         in += 4;
@@ -1635,6 +1641,7 @@ rejected:
 clipped:
     return 3;
 }
+#pragma pop
 
 
 void fn_8039317C(s32 arg0, s32 arg1, s32 arg2);

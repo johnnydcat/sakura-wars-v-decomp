@@ -4594,6 +4594,15 @@ s32 fn_800376BC(void) {
     return 0x64;
 }
 
+extern const f32 lbl_805711B8;
+static inline s32 Angle_800376C4(f32 v) {
+    s32 fn_80381544(f32);
+    return fn_80381544(lbl_805711B8 * v);
+}
+static inline void RotXYZ_800376C4(s32 m, s32 rx, s32 ry, s32 rz) {
+    M2C_UNK fn_8039EA48(s32, s32, s32, s32, s32);
+    fn_8039EA48(m, m, rx, ry, rz);
+}
 #pragma opt_common_subs off
 #pragma cplusplus off
 void fn_800376C4(void *arg0);
@@ -4624,10 +4633,8 @@ void fn_800376C4(void *arg0) {
     u32 count;
     s32 a, b;
     u32 flag;
-    s32 rz, ry;
     s32 offset, out, i;
     f32 *entry;
-    s32 rx;
     void *table;
     void *node;
     f32 one;
@@ -4707,10 +4714,7 @@ void fn_800376C4(void *arg0) {
                     fn_8039E28C((void *) out);
                     SetVec4W_80050C8C(&va, SwapF32p_8004747C(entry), SwapF32p_8004747C(entry + 1), SwapF32p_8004747C(entry + 2));
                     fn_8039E338(out, out, (s32) &va);
-                    rz = fn_80381544(lbl_805711B8 * SwapF32p_8004747C(entry + 5));
-                    ry = fn_80381544(lbl_805711B8 * SwapF32p_8004747C(entry + 4));
-                    rx = fn_80381544(lbl_805711B8 * SwapF32p_8004747C(entry + 3));
-                    fn_8039EA48(out, out, rx, ry, rz);
+                    RotXYZ_800376C4(out, Angle_800376C4(SwapF32p_8004747C(entry + 3)), Angle_800376C4(SwapF32p_8004747C(entry + 4)), Angle_800376C4(SwapF32p_8004747C(entry + 5)));
                     SetVec4W_80050C8C(&vb, SwapF32p_8004747C(entry + 6), SwapF32p_8004747C(entry + 7), SwapF32p_8004747C(entry + 8));
                     fn_8039E3D0(out, out, &vb);
                     offset += 4;
