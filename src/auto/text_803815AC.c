@@ -1,6 +1,7 @@
 /* Functions from 0x803815AC to 0x80381C84, a part of text_803815AC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj804395E4.h"
+/* structs of this unit (struct conversion, hgen) */
 
 M2C_UNK fn_80379EB8(void *, ...);
 
@@ -129,7 +130,7 @@ s32 fn_80381668(Obj804396D0 *arg0) {
     M2C_UNK fn_80379EB8(void *, ...);
     extern const u8 lbl_803DA8A8[];
 
-    if (arg0->fB8 != 0 && M2C_FIELD(arg0, s32 *, 0x2C) == 2) {
+    if (arg0->fB8 != 0 && ((s32)arg0->f2C) == 2) {
         if (DVDClose((u8 *)arg0 + 0x84) == 0) {
             fn_80379EB8((u8 *)lbl_803DA8A8);
             return 0;

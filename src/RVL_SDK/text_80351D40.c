@@ -1,6 +1,15 @@
 /* Functions from 0x80351D40 to 0x8035266C (the SDK's os/OSReset.c), split off text_8033B550.c around the SDK's original files;
    the declarations are that file's. */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
+/* pointee structs (pointer analysis, s58) */
+typedef struct T___OSShutdownDevices_thread T___OSShutdownDevices_thread;
+#define T___OSShutdownDevices_thread_MEMBERS \
+    u8 p0[0x2C8]; \
+    u16 f2C8; \
+    u8 p2CA[0x32]; \
+    struct T___OSShutdownDevices_thread *f2FC;
+struct T___OSShutdownDevices_thread { T___OSShutdownDevices_thread_MEMBERS };
 
 #ifndef GXCOLOR_DEFINED
 #define GXCOLOR_DEFINED
@@ -170,7 +179,7 @@ OSShutdownFunctionInfo *info;
 void *next;
 s32 enabled,recalibrate;
 u32 priority;
-void *thread;
+T___OSShutdownDevices_thread *thread;
 if((u32)(arg0-5)<=1 || arg0==0) recalibrate=0;else recalibrate=1;
 __OSStopAudioSystem();
 if(!recalibrate) enabled=__PADDisableRecalibration(1);
@@ -200,8 +209,8 @@ __OSSyncSram();
 LCDisable();
 if(!recalibrate) __PADDisableRecalibration(enabled);
 for(thread=*(void**)0x800000DC;thread;thread=next) {
-s32 state=M2C_FIELD(thread,u16*,0x2C8);
-next=M2C_FIELD(thread,void**,0x2FC);
+s32 state=thread->f2C8;
+next=thread->f2FC;
 if(state==1 || state==4) OSCancelThread(thread);
 }
 }

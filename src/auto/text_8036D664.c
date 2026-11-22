@@ -29,6 +29,14 @@ typedef struct S8036DAF8 { S8036DAF8_MEMBERS } S8036DAF8;
     u8 p0[0xC]; \
     s32 fC;
 typedef struct S8036E17C { S8036E17C_MEMBERS } S8036E17C;
+#include "cls/S80362BB0.h"
+#include "cls/S8039290C.h"
+/* pointee structs (pointer analysis, s58) */
+typedef struct S80362BB0_f120 S80362BB0_f120;
+#define S80362BB0_f120_MEMBERS \
+    u8 p0[0x20]; \
+    s32 f20;
+struct S80362BB0_f120 { S80362BB0_f120_MEMBERS };
 
 typedef struct { f32 x,y,z,w; } V4_8036DB68;
 
@@ -110,7 +118,7 @@ f32 fn_8039DFF4(s32);
 extern s32 lbl_805709A0;
 
 s32 n;
-void *ctx;
+S80362BB0 *ctx;
 s32 saved,angle;
 f32 *buf;
 s32 total,result;
@@ -139,12 +147,12 @@ p[2]=zero;
 p[0]=buf[0];
 n=((S8036D664 *)arg0)->f8;
 p[1]=buf[1];p[2]=buf[2];p[3]=buf[3];
-saved=M2C_FIELD(M2C_FIELD(ctx,void**,0x120),s32*,0x20);
+saved=((S80362BB0_f120 *)ctx->f120)->f20;
 fn_80362BB0(ctx);
-M2C_FIELD(M2C_FIELD(ctx,void**,0x120),s32*,0x20)=n;
+((S80362BB0_f120 *)ctx->f120)->f20=n;
 result=fn_80362440(buf,total,arg1);
 fn_80362BB0(ctx);
-M2C_FIELD(M2C_FIELD(ctx,void**,0x120),s32*,0x20)=saved;
+((S80362BB0_f120 *)ctx->f120)->f20=saved;
 return result;
 }
 
@@ -166,7 +174,7 @@ s32 fn_8036D7F0(const f32 *arg0, s32 arg1, s32 arg2) {
     params.y = arg0[1];
     params.unkC = 0.0f;
     params.unk10 = 0.0f;
-    params.unk8 = M2C_FIELD(M2C_FIELD(lbl_805709A0, void **, 0x120), s32 *, 0x20);
+    params.unk8 = ((S80362BB0_f120 *)((S80362BB0 *)lbl_805709A0)->f120)->f20;
     params.unk18 = arg1;
     fn_8036D664(&params, arg2);
 }
@@ -175,7 +183,7 @@ s32 fn_8036D84C(S8036D84C *arg0,s32 arg1) {
 s32 fn_80372F34(s32); M2C_UNK fn_8039EBFC(void *,s32,s32);
 s32 fn_80362440(void *,s32,s32); s32 fn_80362438(void *,s32,s32,s32); void fn_80362BB0(void *);
 extern s32 lbl_805709A0;
-f32 low[4],high[4]; void *ctx; s32 color,saved,r1,r2; f32 *buf;
+f32 low[4],high[4]; S80362BB0 *ctx; s32 color,saved,r1,r2; f32 *buf;
 f32 w;
 ctx=(void *)lbl_805709A0;
 buf=(f32 *)fn_80372F34(256);
@@ -216,13 +224,13 @@ SetBoxVertex(buf+56,low[0],high[1],high[2]);
 buf[59]=1.0f;
 SetBoxVertex(buf+60,high[0],high[1],high[2]);
 buf[63]=1.0f;
-saved=M2C_FIELD(M2C_FIELD(ctx,void **,0x120),s32 *,32);
+saved=((S80362BB0_f120 *)ctx->f120)->f20;
 fn_80362BB0(ctx);
-M2C_FIELD(M2C_FIELD(ctx,void **,0x120),s32 *,32)=color;
+((S80362BB0_f120 *)ctx->f120)->f20=color;
 r1=fn_80362440(buf,10,arg1);
 r2=fn_80362438(buf+40,6,2,arg1);
 fn_80362BB0(ctx);
-M2C_FIELD(M2C_FIELD(ctx,void **,0x120),s32 *,32)=saved;
+((S80362BB0_f120 *)ctx->f120)->f20=saved;
 if(r1 && r2) return 1;
 return 0;
 }
@@ -262,7 +270,7 @@ V4_8036DB68 *base,*buf,*tmprow,*src;
 s32 n1,n2,rows,pstep,pos,inner,i,idx,angle,j,r14,r3,tmp,astep;
 struct { f32 v; } x; struct { f32 v; } zc;
 f32 sinv,cosv,fx,y,fy,zc2;
-void *ctx=(void*)lbl_805709A0;
+S80362BB0 *ctx=(void*)lbl_805709A0;
 V4_8036DB68 *dstrow,*dst;
 s32 sp8=arg4;
 f32 sx,sy,sz;
@@ -274,7 +282,7 @@ if(0.0f==((S8036DAF8 *)arg0)->f4)return 0;
 if(0.0f==((S8036DAF8 *)arg0)->f8)return 0;
 tmp=((S8036DAF8 *)arg0)->f10;
 fn_80362BB0(ctx);
-M2C_FIELD(M2C_FIELD(ctx,void**,0x120),s32*,0x20)=tmp;
+((S80362BB0_f120 *)ctx->f120)->f20=tmp;
 n1=((S8036DAF8 *)arg0)->f14+1;
 n2=((S8036DAF8 *)arg0)->f18+1;
 astep=0x10000/n2;
@@ -389,25 +397,25 @@ s32 fn_8036E17C(S8036E17C *arg0,s32 arg1) {
  M2C_UNK fn_80373B24(s32,s32);
  M2C_UNK fn_8039290C(void *,s32);
  M2C_UNK fn_8039FF94(void *,s32);
- u32 lastA,lastB; void *node;
+ u32 lastA,lastB; S8039290C *node;
  node=**(void ***)((u8*)arg0+8);
- if(!M2C_FIELD(node,s32*,0)) return 0;
- fn_80362D40(arg1,M2C_FIELD(node,s32*,8));
- if(M2C_FIELD(node,s32*,12)) fn_80362DC8(arg1,M2C_FIELD(node,s32*,12),0x3ff);
+ if(!node->f0) return 0;
+ fn_80362D40(arg1,node->f8);
+ if(node->fC) fn_80362DC8(arg1,node->fC,0x3ff);
  lastA=0; lastB=0;
  fn_8039FF94(0,0);
- node=M2C_FIELD(node,void**,4);
+ node=node->f4;
  while(node) {
- u32 p=M2C_FIELD(node,u32*,0x50);
+ u32 p=((u32)node->f50);
  if(!p) {
- p=M2C_FIELD(node,u32*,0x4c); lastB=0;
+ p=((u32)node->f4C); lastB=0;
  if(p!=lastA) { lastA=p; if(p) fn_80374E1C(p,1); }
  } else {
  lastA=0;
  if(p!=lastB) {lastB=p;fn_80373B24(p,1);}
  }
  fn_8039290C(node,arg0->fC+0x30);
- node=M2C_FIELD(node,void**,0x48);
+ node=((void*)node->f48);
  }
  return 1;
 }

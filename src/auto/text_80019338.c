@@ -1,5 +1,6 @@
 /* Functions from 0x80019338 to 0x80019544, a part of text_80017464.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* structs of this unit (struct conversion, hgen) */
 
 s32 fn_8000D760(s32);
 

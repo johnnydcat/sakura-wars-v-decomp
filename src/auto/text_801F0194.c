@@ -1,12 +1,12 @@
 /* Functions from 0x801F0194 to 0x801F0B34, a part of text_801EE264.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S801F0300: first parameter of fn_801F0300 */
+/* S801F0300: first parameter of fn_801F0300; merged: S801F0678, S801F072C */
 #define S801F0300_MEMBERS \
     u8 p0[0x38]; \
     void *f38;
 typedef struct S801F0300 { S801F0300_MEMBERS } S801F0300;
-/* S801F0328: first parameter of fn_801F0328 */
+/* S801F0328: first parameter of fn_801F0328; merged: S801F0698, S801F077C */
 #define S801F0328_MEMBERS \
     u8 p0[0x3C]; \
     void *f3C;
@@ -16,31 +16,11 @@ typedef struct S801F0328 { S801F0328_MEMBERS } S801F0328;
     u8 p0[0x38]; \
     s32 f38;
 typedef struct S801F03B8 { S801F03B8_MEMBERS } S801F03B8;
-/* S801F0678: first parameter of fn_801F0678 */
-#define S801F0678_MEMBERS \
-    u8 p0[0x38]; \
-    void *f38;
-typedef struct S801F0678 { S801F0678_MEMBERS } S801F0678;
-/* S801F0698: first parameter of fn_801F0698 */
-#define S801F0698_MEMBERS \
-    u8 p0[0x3C]; \
-    void *f3C;
-typedef struct S801F0698 { S801F0698_MEMBERS } S801F0698;
 /* S801F06B8: first parameter of fn_801F06B8 */
 #define S801F06B8_MEMBERS \
     u8 p0[0x4]; \
     s32 f4;
 typedef struct S801F06B8 { S801F06B8_MEMBERS } S801F06B8;
-/* S801F072C: first parameter of fn_801F072C */
-#define S801F072C_MEMBERS \
-    u8 p0[0x38]; \
-    void *f38;
-typedef struct S801F072C { S801F072C_MEMBERS } S801F072C;
-/* S801F077C: first parameter of fn_801F077C */
-#define S801F077C_MEMBERS \
-    u8 p0[0x3C]; \
-    void *f3C;
-typedef struct S801F077C { S801F077C_MEMBERS } S801F077C;
 /* Obj80408AB8: vtable lbl_80408AB8 (auto/text_801F0194.c); ctor/dtor fn_801F0194, fn_801F0210; alloc size 0x4C */
 #define Obj80408AB8_MEMBERS \
     s32 f0; \
@@ -55,6 +35,27 @@ typedef struct S801F077C { S801F077C_MEMBERS } S801F077C;
     s32 f44; \
     s32 f48;
 typedef struct Obj80408AB8 { Obj80408AB8_MEMBERS } Obj80408AB8;
+/* pointee structs (pointer analysis, s58) */
+typedef struct S801F0300_f38 S801F0300_f38;
+typedef struct S801F0328_f3C S801F0328_f3C;
+typedef struct T_fn_801F05E8_slot T_fn_801F05E8_slot;
+typedef struct T_fn_801F06B8_temp_r3 T_fn_801F06B8_temp_r3;
+#define S801F0300_f38_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4;
+struct S801F0300_f38 { S801F0300_f38_MEMBERS };
+#define S801F0328_f3C_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4;
+struct S801F0328_f3C { S801F0328_f3C_MEMBERS };
+#define T_fn_801F05E8_slot_MEMBERS \
+    u8 p0[0x40]; \
+    s32 f40;
+struct T_fn_801F05E8_slot { T_fn_801F05E8_slot_MEMBERS };
+#define T_fn_801F06B8_temp_r3_MEMBERS \
+    u8 p0[0x4]; \
+    s32 f4;
+struct T_fn_801F06B8_temp_r3 { T_fn_801F06B8_temp_r3_MEMBERS };
 
 /* lbl_803C7708[0..0x35F], kept only so the colours below stay at their original
    offsets (0x370/0x380) from lbl_803C76F8; nothing reads this. */
@@ -169,20 +170,20 @@ extern "C" void *fn_801F0210(Obj80408AB8 *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 s32 fn_801F0300(S801F0300 *arg0) {
-    void *temp_r3;
+    S801F0300_f38 *temp_r3;
 
     temp_r3 = arg0->f38;
-    if ((temp_r3 == NULL) || (M2C_FIELD(temp_r3, s32 *, 4) & 0x80000000)) {
+    if ((temp_r3 == NULL) || (temp_r3->f4 & 0x80000000)) {
         return 0;
     }
     return 1;
 }
 
 s32 fn_801F0328(S801F0328 *arg0) {
-    void *temp_r3;
+    S801F0328_f3C *temp_r3;
 
     temp_r3 = arg0->f3C;
-    if ((temp_r3 != NULL) && (M2C_FIELD(temp_r3, s32 *, 4) & 0x80000000)) {
+    if ((temp_r3 != NULL) && (temp_r3->f4 & 0x80000000)) {
         return 0;
     }
     return 1;
@@ -258,30 +259,30 @@ void fn_801F05E8(void *arg0, s32 arg1, s32 arg2) {
     s32 var_r3;
 
     slot = (s32 *) ((u8 *) arg0 + arg2 * 4);
-    if (M2C_FIELD(slot, s32 *, 0x40) == 0) {
+    if (((T_fn_801F05E8_slot *)slot)->f40 == 0) {
         var_r3 = fn_8001787C(0x168);
         if (var_r3 != 0) {
             var_r3 = fn_800AEEC0(var_r3, arg0, lbl_803C6EC8, (s32)lbl_80408A90[arg1], 0, 0, 0);
         }
-        M2C_FIELD(slot, s32 *, 0x40) = var_r3;
+        ((T_fn_801F05E8_slot *)slot)->f40 = var_r3;
     }
 }
 
-void *fn_801F0678(S801F0678 *arg0) {
-    void *temp_r3;
+void *fn_801F0678(S801F0300 *arg0) {
+    S801F0300_f38 *temp_r3;
 
     temp_r3 = arg0->f38;
-    if ((temp_r3 == NULL) || !(M2C_FIELD(temp_r3, s32 *, 4) & 0x20000000)) {
+    if ((temp_r3 == NULL) || !(temp_r3->f4 & 0x20000000)) {
         return NULL;
     }
     return temp_r3;
 }
 
-void *fn_801F0698(S801F0698 *arg0) {
-    void *temp_r3;
+void *fn_801F0698(S801F0328 *arg0) {
+    S801F0328_f3C *temp_r3;
 
     temp_r3 = arg0->f3C;
-    if ((temp_r3 == NULL) || !(M2C_FIELD(temp_r3, s32 *, 4) & 0x20000000)) {
+    if ((temp_r3 == NULL) || !(temp_r3->f4 & 0x20000000)) {
         return NULL;
     }
     return temp_r3;
@@ -290,10 +291,10 @@ void *fn_801F0698(S801F0698 *arg0) {
 void *fn_801F06B8(S801F06B8 *arg0, s32 arg1) {
     M2C_UNK fn_800179FC(void *, void *, ...);
     extern u8 lbl_803C6EC8[];
-    void *temp_r3;
+    T_fn_801F06B8_temp_r3 *temp_r3;
 
     temp_r3 = M2C_FIELD((u8 *) arg0 + arg1 * 4, void **, 0x40);
-    if (temp_r3 != NULL && (M2C_FIELD(temp_r3, s32 *, 4) & 0x20000000)) {
+    if (temp_r3 != NULL && (temp_r3->f4 & 0x20000000)) {
         return temp_r3;
     }
     fn_800179FC(arg0, lbl_803C6EC8 + 0xA4);
@@ -302,7 +303,7 @@ void *fn_801F06B8(S801F06B8 *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_801F072C(S801F072C *arg0) {
+extern "C" void fn_801F072C(S801F0300 *arg0) {
     VChild *child;
 
     child = M2C_FIELD(arg0, VChild **, 0x38);
@@ -312,7 +313,7 @@ extern "C" void fn_801F072C(S801F072C *arg0) {
     }
 }
 
-extern "C" void fn_801F077C(S801F077C *arg0) {
+extern "C" void fn_801F077C(S801F0328 *arg0) {
     VChild *child;
 
     child = M2C_FIELD(arg0, VChild **, 0x3C);

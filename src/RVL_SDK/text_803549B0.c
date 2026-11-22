@@ -12,6 +12,21 @@ s32 OSDisableInterrupts(void);
 M2C_UNK OSRestoreInterrupts(s32 arg0);
 
 #include "stdarg.h"
+/* structs of this unit (struct conversion, hgen) */
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_80354AB0_out T_fn_80354AB0_out;
+#define T_fn_80354AB0_out_MEMBERS \
+    s32 f0; \
+    s32 f4; \
+    s32 f8; \
+    s32 fC; \
+    s32 f10; \
+    s32 f14; \
+    s32 f18; \
+    s32 f1C; \
+    s32 f20; \
+    s32 f24;
+struct T_fn_80354AB0_out { T_fn_80354AB0_out_MEMBERS };
 
 volatile u32 __IPCRegs[8] : 0xCD000000;
 volatile u32 __SIRegs[64] : 0xCD006400;
@@ -82,7 +97,7 @@ u64 fn_80354A50(u64 time) {
     return result;
 }
 
-void fn_80354AB0(s64 ticks,void *out){
+void fn_80354AB0(s64 ticks,T_fn_80354AB0_out *out){
  u32 frequency;
  s64 seconds;
  s32 days,daySeconds,year,yearDays,leaps,day,month,leap,minutes;
@@ -91,32 +106,32 @@ void fn_80354AB0(s64 ticks,void *out){
  frequency=*(u32*)0x800000F8>>2;
  fraction=ticks%frequency;
  if(fraction<0)fraction+=frequency;
- M2C_FIELD(out,s32*,0x24)=((fraction*8)/(frequency/125000))%1000;
- M2C_FIELD(out,s32*,0x20)=(fraction/((*(u32*)0x800000F8>>2)/1000))%1000;
+ out->f24=((fraction*8)/(frequency/125000))%1000;
+ out->f20=(fraction/((*(u32*)0x800000F8>>2)/1000))%1000;
  seconds=(ticks-fraction)/(*(u32*)0x800000F8>>2);
  days=seconds/86400+0xb2575;
  daySeconds=seconds%86400;
  if(daySeconds<0){days--;daySeconds+=86400;}
- M2C_FIELD(out,s32*,0x18)=(days+6)%7;
+ out->f18=(days+6)%7;
  year=days/365;
  yearDays=year*365;
  while(days < yearDays + (leaps=year>=1 ? (year+3)/4-(year-1)/100+(year-1)/400 : 0)){
  yearDays-=365;year--;
  }
- M2C_FIELD(out,s32*,0x14)=year;
+ out->f14=year;
  day=days-(yearDays+leaps);
- M2C_FIELD(out,s32*,0x1c)=day;
+ out->f1C=day;
  leap=0;
  if((year%4==0 && year%100!=0)||year%400==0)leap=1;
  months=lbl_804293F8;
  if(leap)months=lbl_80429428;
  month=12;
  do{month--;}while(day<months[month]);
- M2C_FIELD(out,s32*,0x10)=month;
- M2C_FIELD(out,s32*,0xc)=day-months[month]+1;
+ out->f10=month;
+ out->fC=day-months[month]+1;
  minutes=daySeconds/60;
- M2C_FIELD(out,s32*,8)=minutes/60;
- M2C_FIELD(out,s32*,4)=minutes%60;
- M2C_FIELD(out,s32*,0)=daySeconds%60;
+ out->f8=minutes/60;
+ out->f4=minutes%60;
+ out->f0=daySeconds%60;
 }
 

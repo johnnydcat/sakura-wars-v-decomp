@@ -1,6 +1,7 @@
 /* Functions from 0x800E21C8 to 0x800E22D4, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/S800E1CC0.h"
+/* structs of this unit (struct conversion, hgen) */
 
 #pragma cplusplus on
 class MenuCFB4C;

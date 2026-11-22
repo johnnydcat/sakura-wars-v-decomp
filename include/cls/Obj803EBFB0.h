@@ -6,14 +6,15 @@
     Obj803DF4E0_MEMBERS \
     u8 p80[0x4A4]; \
     s32 f524; \
-    u8 p528[0x100]; \
+    s32 f528; \
+    u8 p52C[0xFC]; \
     u32 f628; \
     u8 p62C[0x10]; \
     s32 f63C; \
     void *f640; \
     u8 p644[0x8]; \
     s32 f64C; \
-    void *f650; \
+    struct Obj803EBFBC *f650; \
     void *f654; \
     s32 f658; \
     s32 f65C; \

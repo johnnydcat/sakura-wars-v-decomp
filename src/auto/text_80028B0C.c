@@ -11,6 +11,12 @@
     f32 f48; \
     f32 f4C;
 typedef struct Obj803E52E0 { Obj803E52E0_MEMBERS } Obj803E52E0;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_lbl_805709A0 T_lbl_805709A0;
+#define T_lbl_805709A0_MEMBERS \
+    u8 p0[0x24]; \
+    s32 f24;
+struct T_lbl_805709A0 { T_lbl_805709A0_MEMBERS };
 extern void *lbl_803E52E0[16];
 
     M2C_UNK fn_8039E5C8();
@@ -140,7 +146,7 @@ void fn_80028C20(Unk80028C20 *arg0, void *arg1) {
     s32 ctx;
     u32 raw;
 
-    ctx = M2C_FIELD(lbl_805709A0, s32 *, 0x24);
+    ctx = ((T_lbl_805709A0 *)lbl_805709A0)->f24;
     raw = *(u32 *) arg0->unk2C;
     if ((((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) != 0) {
         fn_8035E844(ctx, arg0->unk30);

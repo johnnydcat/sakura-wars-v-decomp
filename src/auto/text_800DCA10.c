@@ -12,6 +12,12 @@
     s32 f44; \
     s32 f48;
 typedef struct Obj803ED8C0 { Obj803ED8C0_MEMBERS } Obj803ED8C0;
+/* pointee structs (pointer analysis, s58) */
+typedef struct Obj803ED8C0_f40 Obj803ED8C0_f40;
+#define Obj803ED8C0_f40_MEMBERS \
+    u8 p0[0x4]; \
+    u32 f4;
+struct Obj803ED8C0_f40 { Obj803ED8C0_f40_MEMBERS };
 extern const char lbl_803BA640[];
 
 #pragma cplusplus on
@@ -233,7 +239,7 @@ void *fn_800DCA10(Obj803ED8C0 *arg0, s32 arg1) {
     arg0->f48 = 0;
     M2C_FIELD(var_r5, f32 *, 0x30) = 26.0f;
     M2C_FIELD(var_r5, f32 *, 0x34) = 12.0f;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    arg0->f4 = 0;
     M2C_FIELD(arg0, s32 *, 4) |= 0x80000000;
     return arg0;
 }
@@ -272,62 +278,62 @@ s32 fn_8001B544(s32);
 void *p;
 #pragma cplusplus on
 if(lbl_8056FEE8 && (M2C_FIELD(arg0->f3C,u64*,0x50)&0x41000)) arg0->f48=1;
-switch(M2C_FIELD(arg0,u32*,0x34)) {
+switch(((u32)arg0->f34)) {
 case 0:
 p=fn_8001787C(0x80);
 if(p) p=fn_8000A7C0(p,arg0,0,lbl_803BA640,lbl_803BA640+13,2);
 arg0->f40=p;
 arg0->f34=1;
 case 1:
-if(!(M2C_FIELD(arg0->f40,u32*,4)&0x20000000)) break;
+if(!(((Obj803ED8C0_f40 *)arg0->f40)->f4&0x20000000)) break;
 arg0->f4|=0x20000000;
 arg0->f34=2;
 case 2:
 if(!(arg0->f4&0x10000000)) break;
-arg0->f44=fn_8000B214(M2C_FIELD(arg0,s32*,0x40),0);
+arg0->f44=fn_8000B214(((s32)arg0->f40),0);
 if(lbl_8056FEE8) arg0->f34=6;
 else arg0->f34=4;
 break;
 case 3:
 if(arg0->f38>0) {arg0->f38--;break;}
-M2C_FIELD(arg0,VEntry**,0x44)->v06(7);
+((VEntry*)arg0->f44)->v06(7);
 arg0->f34=4;
 case 4:
 arg0->f34=6;
 case 5:
 if(arg0->f38>0) {arg0->f38--;break;}
-M2C_FIELD(arg0,VEntry**,0x44)->v06(6);
+((VEntry*)arg0->f44)->v06(6);
 arg0->f34=6;
 case 6:
-M2C_FIELD(arg0,VEntry**,0x44)->v03(1,1);
+((VEntry*)arg0->f44)->v03(1,1);
 arg0->f34=7;
 arg0->f38=30;
 case 7:
 if(--arg0->f38>0) break;
 if(arg0->f48) {
-M2C_FIELD(arg0,VEntry**,0x44)->v06(1);
+((VEntry*)arg0->f44)->v06(1);
 arg0->f34=10;
 break;
 }
 if(!fn_8001B544(arg0->f44)) break;
-M2C_FIELD(arg0,VEntry**,0x44)->v03(2,1);
+((VEntry*)arg0->f44)->v03(2,1);
 arg0->f34=8;
 arg0->f38=30;
 case 8:
 if(--arg0->f38>0) break;
 if(arg0->f48) {
-M2C_FIELD(arg0,VEntry**,0x44)->v06(2);
+((VEntry*)arg0->f44)->v06(2);
 arg0->f34=10;
 break;
 }
 if(!fn_8001B544(arg0->f44)) break;
-M2C_FIELD(arg0,VEntry**,0x44)->v03(8,1);
+((VEntry*)arg0->f44)->v03(8,1);
 arg0->f34=9;
 arg0->f38=30;
 case 9:
 if(--arg0->f38>0) break;
 if(arg0->f48) {
-M2C_FIELD(arg0,VEntry**,0x44)->v06(8);
+((VEntry*)arg0->f44)->v06(8);
 arg0->f34=10;
 break;
 }

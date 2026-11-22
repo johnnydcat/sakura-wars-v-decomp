@@ -12,6 +12,57 @@ typedef struct S8033AF20 { S8033AF20_MEMBERS } S8033AF20;
     u8 p0[0x4]; \
     s32 f4;
 typedef struct S8033B530 { S8033B530_MEMBERS } S8033B530;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_8033AF20_track T_fn_8033AF20_track;
+typedef struct T_fn_8033B120_track T_fn_8033B120_track;
+typedef struct T_fn_8033B3E0_track T_fn_8033B3E0_track;
+typedef struct T_fn_8033AF20_track_f4 T_fn_8033AF20_track_f4;
+typedef struct T_fn_8033AF20_track_f0 T_fn_8033AF20_track_f0;
+#define T_fn_8033AF20_track_MEMBERS \
+    struct T_fn_8033AF20_track_f0 *f0; \
+    struct T_fn_8033AF20_track_f4 *f4; \
+    u8 *f8; \
+    struct T_fn_8033AF20_track_f4 *fC; \
+    u8 p10[0x8]; \
+    s32 f18; \
+    u8 p1C[0x8]; \
+    s32 f24;
+struct T_fn_8033AF20_track { T_fn_8033AF20_track_MEMBERS };
+#define T_fn_8033B120_track_MEMBERS \
+    u8 p0[0xC]; \
+    u8 *fC; \
+    u8 p10[0xC]; \
+    u32 f1C; \
+    u32 f20; \
+    u32 f24;
+struct T_fn_8033B120_track { T_fn_8033B120_track_MEMBERS };
+#define T_fn_8033B3E0_track_MEMBERS \
+    u8 p0[0x4]; \
+    u8 *f4; \
+    u8 p8[0x4]; \
+    u8 *fC; \
+    u8 p10[0x8]; \
+    s32 f18; \
+    s32 f1C; \
+    s32 f20; \
+    s32 f24;
+struct T_fn_8033B3E0_track { T_fn_8033B3E0_track_MEMBERS };
+#define T_fn_8033AF20_track_f4_MEMBERS \
+    u32 f0; \
+    s32 f4;
+struct T_fn_8033AF20_track_f4 { T_fn_8033AF20_track_f4_MEMBERS };
+#define T_fn_8033AF20_track_f0_MEMBERS \
+    u8 p0[0x10]; \
+    s32 f10;
+struct T_fn_8033AF20_track_f0 { T_fn_8033AF20_track_f0_MEMBERS };
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_8033AF20_track_2 T_fn_8033AF20_track_2;
+#define T_fn_8033AF20_track_2_MEMBERS \
+    void *f0; \
+    u8 *f4; \
+    u8 p8[0x4]; \
+    u8 *fC;
+struct T_fn_8033AF20_track_2 { T_fn_8033AF20_track_2_MEMBERS };
 
 typedef struct MidiSequence { u8 pad[10]; s16 division; s32 tracks, done; } MidiSequence;
 typedef struct MidiTrack { MidiSequence *sequence; u8 *start,*end,*cursor; u8 status,pad11[3]; f32 tempo; u32 unk18,tick; u32 unk20,active; } MidiTrack;
@@ -113,17 +164,17 @@ u32 tag;
 s32 count=arg2;
 while(count!=0) {
 next_chunk:
-tag=M2C_FIELD(cursor,u32 *,0);
-size=M2C_FIELD(cursor,s32 *,4);
+tag=((T_fn_8033AF20_track_f4 *)cursor)->f0;
+size=((T_fn_8033AF20_track_f4 *)cursor)->f4;
 cursor+=8;
 if(tag==0x4D54726B) {
-M2C_FIELD(track,void **,0)=arg0;
-M2C_FIELD(track,u8 **,4)=cursor;
-M2C_FIELD(track,u8 **,8)=cursor+size;
-M2C_FIELD(track,u8 **,12)=cursor;
-M2C_FIELD(track,s32 *,0x18)=__cvt_fp2unsigned(65536.0f*(96.0f/(16000.0f/(f32)((S8033AF20 *)arg0)->fA)));
+((T_fn_8033AF20_track_2 *)track)->f0=arg0;
+((T_fn_8033AF20_track_2 *)track)->f4=cursor;
+((T_fn_8033AF20_track *)track)->f8=cursor+size;
+((T_fn_8033AF20_track_2 *)track)->fC=cursor;
+((T_fn_8033AF20_track *)track)->f18=__cvt_fp2unsigned(65536.0f*(96.0f/(16000.0f/(f32)((S8033AF20 *)arg0)->fA)));
 cursor+=size;
-M2C_FIELD(track,s32 *,0x24)=0;
+((T_fn_8033AF20_track *)track)->f24=0;
 } else {cursor+=size;goto next_chunk;}
 count--;
 track+=0x28;
@@ -177,25 +228,25 @@ while(node) {
 if((u32)(node->unk4-1)<=1) {
 track=(u8*)node+0x241C; i=0;
 while(i<node->unk8) {
-if((u32)(M2C_FIELD(track,u32*,0x24)-1)<=1) {
-remaining=M2C_FIELD(track,u32*,0x1C);
-delay=M2C_FIELD(track,u32*,0x20);
-if(delay>remaining) M2C_FIELD(track,u32*,0x20)=delay-remaining;
+if((u32)(((T_fn_8033B120_track *)track)->f24-1)<=1) {
+remaining=((T_fn_8033B120_track *)track)->f1C;
+delay=((T_fn_8033B120_track *)track)->f20;
+if(delay>remaining) ((T_fn_8033B120_track *)track)->f20=delay-remaining;
 else {
-while(remaining>=(delay=M2C_FIELD(track,u32*,0x20))) {
+while(remaining>=(delay=((T_fn_8033B120_track *)track)->f20)) {
 remaining-=delay;
 fn_8033AC50((u8*)node+0x14,track);
-if(!M2C_FIELD(track,s32*,0x24)) break;
-byte=*M2C_FIELD(track,u8**,0xC); value=byte&0x7F;
-while(byte&0x80) { byte=*++M2C_FIELD(track,u8**,0xC); value=(value<<7)+(byte&0x7F); }
-++M2C_FIELD(track,u8**,0xC);
-M2C_FIELD(track,u32*,0x20)=value<<16;
+if(!((s32)((T_fn_8033B120_track *)track)->f24)) break;
+byte=*((T_fn_8033B120_track *)track)->fC; value=byte&0x7F;
+while(byte&0x80) { byte=*++((T_fn_8033B120_track *)track)->fC; value=(value<<7)+(byte&0x7F); }
+++((T_fn_8033B120_track *)track)->fC;
+((T_fn_8033B120_track *)track)->f20=value<<16;
 }
-M2C_FIELD(track,u32*,0x20)-=remaining;
+((T_fn_8033B120_track *)track)->f20-=remaining;
 }}
 track+=0x28; ++i;
 }}
-if(M2C_FIELD(node,s32*,0x10)) {
+if(((T_fn_8033AF20_track_f0 *)node)->f10) {
 if((u32)node->unk4==2) {fn_8033B3E0(node,0);fn_8033B3E0(node,2);} else fn_8033B3E0(node,0);
 }
 node=node->next;
@@ -240,18 +291,18 @@ if(((S8033B3E0 *)arg0)->f4==0) {
 irq=OSDisableInterrupts();
 track=(char *)arg0+0x241C; i=0;
 while(i<(count=((S8033B3E0 *)arg0)->f8)) {
-p=M2C_FIELD(track,u8 **,4); M2C_FIELD(track,u8 **,12)=p;
-M2C_FIELD(track,s32 *,0x1C)=M2C_FIELD(track,s32 *,0x18);
+p=((T_fn_8033B3E0_track *)track)->f4; ((T_fn_8033B3E0_track *)track)->fC=p;
+((T_fn_8033B3E0_track *)track)->f1C=((T_fn_8033B3E0_track *)track)->f18;
 byte=*p; value=byte&0x7F;
 while(byte&0x80) {
-p=M2C_FIELD(track,u8 **,12)+1;
-M2C_FIELD(track,u8 **,12)=p;
+p=((T_fn_8033B3E0_track *)track)->fC+1;
+((T_fn_8033B3E0_track *)track)->fC=p;
 byte=*p;
 value=(value<<7)+(byte&0x7F);
 }
-M2C_FIELD(track,u8 **,12)++;
-M2C_FIELD(track,s32 *,0x20)=value<<16;
-M2C_FIELD(track,s32 *,0x24)=1;
+((T_fn_8033B3E0_track *)track)->fC++;
+((T_fn_8033B3E0_track *)track)->f20=value<<16;
+((T_fn_8033B3E0_track *)track)->f24=1;
 track=(char *)track+0x28; i++;
 }
 ((S8033B3E0 *)arg0)->fC=count;

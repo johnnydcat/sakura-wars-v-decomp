@@ -2,6 +2,37 @@
 #include "common.h"
 #include "cls/S800241D8.h"
 #include "cls/Obj803E50C8.h"
+/* structs of this unit (struct conversion, hgen) */
+/* pointee structs (pointer analysis, s58) */
+typedef struct Obj803E51D0_f8 Obj803E51D0_f8;
+typedef struct S800241D8_f20 S800241D8_f20;
+typedef struct S800241D8_f28 S800241D8_f28;
+typedef struct S800241D8_f28_f8 S800241D8_f28_f8;
+typedef struct T_fn_800240FC_arg1 T_fn_800240FC_arg1;
+#define Obj803E51D0_f8_MEMBERS \
+    u8 p0[0x58]; \
+    s32 f58; \
+    u8 p5C[0x18]; \
+    s32 f74;
+struct Obj803E51D0_f8 { Obj803E51D0_f8_MEMBERS };
+#define S800241D8_f20_MEMBERS \
+    u8 p0[0x44]; \
+    s32 f44;
+struct S800241D8_f20 { S800241D8_f20_MEMBERS };
+#define S800241D8_f28_MEMBERS \
+    u8 p0[0x8]; \
+    struct S800241D8_f28_f8 *f8;
+struct S800241D8_f28 { S800241D8_f28_MEMBERS };
+#define S800241D8_f28_f8_MEMBERS \
+    u8 p0[0x58]; \
+    s32 f58;
+struct S800241D8_f28_f8 { S800241D8_f28_f8_MEMBERS };
+#define T_fn_800240FC_arg1_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8; \
+    f32 fC;
+struct T_fn_800240FC_arg1 { T_fn_800240FC_arg1_MEMBERS };
 extern void *lbl_803E51D0[4];
 
 extern s32 lbl_8056FDA0;
@@ -61,7 +92,7 @@ void *fn_80023EB4(Obj803E51D0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     arg0->f18 = 1.0f;
     arg0->f1C = 1.0f;
     fn_80024060(arg0, arg1, arg3);
-    M2C_FIELD(M2C_FIELD(arg0, void **, 8), s32 *, 0x58) = arg2;
+    ((Obj803E51D0_f8 *)((void *)arg0->f8))->f58 = arg2;
     return arg0;
 }
 
@@ -88,7 +119,7 @@ M2C_UNK fn_80023FAC(Obj803E51D0 *arg0) {
     f32 time;
     s32 temp_r0;
     s32 idx;
-    void *temp_r3;
+    Obj803E51D0_f8 *temp_r3;
 
     temp_r0 = arg0->f8;
     if (temp_r0 == 0) {
@@ -102,10 +133,10 @@ M2C_UNK fn_80023FAC(Obj803E51D0 *arg0) {
     sum = arg0->f2C + arg0->f24;
     time = (sum < arg0->f30) ? sum : arg0->f30;
     fn_8036FDD4(arg0->f8, time);
-    temp_r3 = M2C_FIELD(arg0, void **, 8);
-    M2C_FIELD(temp_r3, s32 *, 0x74) = 1;
+    temp_r3 = ((void *)arg0->f8);
+    temp_r3->f74 = 1;
     fn_803A0C68((u8 *) temp_r3 + 0x5C, (u8 *) arg0 + 0x14);
-    fn_8036FED8(arg0->f8, M2C_FIELD(arg0, s32 *, 0x10));
+    fn_8036FED8(arg0->f8, arg0->f10);
 }
 
 void fn_80024060(Obj803E51D0 *arg0, s32 arg1, s32 arg2);
@@ -129,10 +160,10 @@ void fn_80024060(Obj803E51D0 *arg0, s32 arg1, s32 arg2) {
 
 void fn_800240FC(Obj803E51D0 *arg0, const void *arg1) {
     if (arg0->f8 != 0) {
-        arg0->f14 = M2C_FIELD(arg1, f32 *, 0);
-        arg0->f18 = M2C_FIELD(arg1, f32 *, 4);
-        arg0->f1C = M2C_FIELD(arg1, f32 *, 8);
-        arg0->f20 = M2C_FIELD(arg1, f32 *, 0xC);
+        arg0->f14 = ((T_fn_800240FC_arg1 *)arg1)->f0;
+        arg0->f18 = ((T_fn_800240FC_arg1 *)arg1)->f4;
+        arg0->f1C = ((T_fn_800240FC_arg1 *)arg1)->f8;
+        arg0->f20 = ((T_fn_800240FC_arg1 *)arg1)->fC;
     }
 }
 
@@ -165,10 +196,10 @@ s32 fn_800241D8(S800241D8 *arg0) {
     var_r4 = 0;
     switch (temp_r0) {                              /* irregular */
     case 0:
-        var_r4 = M2C_FIELD(arg0->f20, s32 *, 0x44);
+        var_r4 = ((S800241D8_f20 *)arg0->f20)->f44;
         break;
     case 4:
-        var_r4 = M2C_FIELD(M2C_FIELD(arg0->f28, void **, 8), s32 *, 0x58);
+        var_r4 = ((S800241D8_f28 *)arg0->f28)->f8->f58;
         break;
     case 8:
         var_r4 = arg0->f34;

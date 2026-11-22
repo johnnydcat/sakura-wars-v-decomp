@@ -60,6 +60,19 @@ typedef struct S8036050C { S8036050C_MEMBERS } S8036050C;
     s32 f228; \
     f32 f22C;
 typedef struct Obj80438AC8 { Obj80438AC8_MEMBERS } Obj80438AC8;
+#include "cls/S8039289C.h"
+#include "cls/S8039290C.h"
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_8035FE84_temp_r3_2 T_fn_8035FE84_temp_r3_2;
+typedef struct T_fn_8035FE84_temp_r3_2_f8 T_fn_8035FE84_temp_r3_2_f8;
+#define T_fn_8035FE84_temp_r3_2_MEMBERS \
+    u8 p0[0x8]; \
+    struct T_fn_8035FE84_temp_r3_2_f8 *f8;
+struct T_fn_8035FE84_temp_r3_2 { T_fn_8035FE84_temp_r3_2_MEMBERS };
+#define T_fn_8035FE84_temp_r3_2_f8_MEMBERS \
+    s32 f0; \
+    void *f4;
+struct T_fn_8035FE84_temp_r3_2_f8 { T_fn_8035FE84_temp_r3_2_f8_MEMBERS };
 
 extern u32 lbl_80438A60[26];
 
@@ -264,13 +277,13 @@ void fn_8035FE0C(void) {
 s32 fn_8035FE1C(S8035FE1C *arg0, s32 arg1) {
     M2C_UNK fn_80362D40();
     M2C_UNK fn_8039290C(void *, s32);
-    void *temp_r31;
+    S8039290C *temp_r31;
 
     temp_r31 = *arg0->f8;
     if (temp_r31 == NULL) {
         return 0;
     }
-    fn_80362D40(arg1, M2C_FIELD(temp_r31, s32 *, 0x48));
+    fn_80362D40(arg1, temp_r31->f48);
     fn_8039290C(temp_r31, arg0->fC + 0x30);
     return 1;
 }
@@ -299,8 +312,8 @@ s32 fn_8035FE84(s32 *arg0, s32 *arg1) {
         return 0;
     }
     v = *arg1;
-    M2C_FIELD(M2C_FIELD(temp_r3_2, void **, 8), void **, 4) = (void *) fn_8035FE1C;
-    M2C_FIELD(M2C_FIELD(temp_r3_2, void **, 8), s32 *, 0) = v;
+    ((T_fn_8035FE84_temp_r3_2 *)temp_r3_2)->f8->f4 = (void *) fn_8035FE1C;
+    ((T_fn_8035FE84_temp_r3_2 *)temp_r3_2)->f8->f0 = v;
     return 1;
 }
 
@@ -450,7 +463,7 @@ s32 fn_803603D8(S803603D8 *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 
  fn_80393174(sp8,(s32)vertices,4,4);
  fn_80392908(sp8);
  arg0->f124=1;
- M2C_FIELD(sp8,s32*,0x48)=arg0->f120;
+ ((S8039289C *)sp8)->f48=arg0->f120;
  return 1;
 }
 
@@ -523,7 +536,7 @@ s32 fn_8036050C(S8036050C *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 
     }
     fn_80392908(sp8);
     arg0->f124 = 1;
-    M2C_FIELD(sp8, s32 *, 0x48) = arg0->f120;
+    ((S8039289C *)sp8)->f48 = arg0->f120;
     return 1;
 }
 

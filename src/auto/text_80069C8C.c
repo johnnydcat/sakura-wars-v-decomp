@@ -21,6 +21,25 @@
     s32 f3C; \
     s32 f40;
 typedef struct Obj803E7560 { Obj803E7560_MEMBERS } Obj803E7560;
+#include "cls/S80362BB0.h"
+/* pointee structs (pointer analysis, s58) */
+typedef struct S80362BB0_f120 S80362BB0_f120;
+typedef struct T_fn_80069D28_arg1 T_fn_80069D28_arg1;
+typedef struct T_fn_8006A040_arg2 T_fn_8006A040_arg2;
+#define S80362BB0_f120_MEMBERS \
+    u8 p0[0x10]; \
+    u32 f10; \
+    u8 p14[0xC]; \
+    u32 f20;
+struct S80362BB0_f120 { S80362BB0_f120_MEMBERS };
+#define T_fn_80069D28_arg1_MEMBERS \
+    u8 p0[0x24]; \
+    s32 f24;
+struct T_fn_80069D28_arg1 { T_fn_80069D28_arg1_MEMBERS };
+#define T_fn_8006A040_arg2_MEMBERS \
+    u8 p0[0x24]; \
+    s32 f24;
+struct T_fn_8006A040_arg2 { T_fn_8006A040_arg2_MEMBERS };
 extern void *lbl_803E7560[4];
 extern const f32 lbl_805717E4[1];
 extern const f32 lbl_805717E8[1];
@@ -95,7 +114,7 @@ void * fn_8006723C(void *arg0, s32 arg1);
 
 void fn_80069C8C(Obj803E7560 *arg0) {
 
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    arg0->f4 = 0;
     arg0->f8 = 0;
     arg0->fC = 0;
     arg0->f10 = lbl_803E7560;
@@ -158,14 +177,14 @@ M2C_UNK fn_80069D28(Obj803E7560 *arg0, s32 arg1, s32 arg2) {
  s32 model2, oldCtx;
  u32 oldColor;
  s32 color, flag2, model1, ctx, ctx2, m;
- model1=M2C_FIELD(arg1,s32*,0x24);
- model2=M2C_FIELD(arg2,s32*,0x24);
+ model1=((T_fn_80069D28_arg1 *)arg1)->f24;
+ model2=((S80362BB0 *)arg2)->f24;
  if(!model1 || !model2) return;
  oldCtx=lbl_805709A0; lbl_805709A0=arg2;
- flag=(M2C_FIELD(M2C_FIELD(arg2,void**,0x120),u32*,0x10)>>11)&1;
+ flag=(((S80362BB0_f120 *)((S80362BB0 *)arg2)->f120)->f10>>11)&1;
  fn_80362BB0((void*)arg2);
- fn_8035E06C(M2C_FIELD(arg2,s32*,0x120),-0x801,0);
- oldColor=M2C_FIELD(M2C_FIELD(lbl_805709A0,void**,0x120),u32*,0x20);
+ fn_8035E06C(((s32)((S80362BB0 *)arg2)->f120),-0x801,0);
+ oldColor=((S80362BB0_f120 *)((S80362BB0 *)lbl_805709A0)->f120)->f20;
  fn_8039E750(&offset,fn_8035EB38(model1),(u8*)arg0+0x14);
  fn_8039E414(matrix,fn_8035EB38(model2));
  fn_8039E750(&offset,matrix,&offset);
@@ -177,12 +196,12 @@ M2C_UNK fn_80069D28(Obj803E7560 *arg0, s32 arg1, s32 arg2) {
  if(fn_80362950((void*)lbl_805709A0)) {
  fn_8039E28C((void*)fn_80362980((void*)lbl_805709A0));
  ctx=lbl_805709A0;color=arg0->f34;
- fn_80362BB0((void*)ctx);M2C_FIELD(M2C_FIELD(ctx,void**,0x120),s32*,0x20)=color;
+ fn_80362BB0((void*)ctx);((S80362BB0_f120 *)((S80362BB0 *)ctx)->f120)->f20=color;
  fn_8036D4B0(&pos,&end,0,arg0->f38);
  if(arg0->f4&1) {
- flag2=(M2C_FIELD(M2C_FIELD(arg2,void**,0x120),u32*,0x10)>>9)&1;
+ flag2=(((S80362BB0_f120 *)((S80362BB0 *)arg2)->f120)->f10>>9)&1;
  fn_80362BB0((void*)arg2);
- fn_8035E06C(M2C_FIELD(arg2,s32*,0x120),-1,0x200);
+ fn_8035E06C(((s32)((S80362BB0 *)arg2)->f120),-1,0x200);
  fn_803A1240(&diff,(void*)(model2+0xC0),&pos);
  delta=diff; fn_80371F58(angles,&delta);
  m=fn_80362980((void*)lbl_805709A0);fn_8039E338(m,m,(s32)&pos);
@@ -192,15 +211,15 @@ M2C_UNK fn_80069D28(Obj803E7560 *arg0, s32 arg1, s32 arg2) {
  *(u32*)&box[8]=0xFFC86400;
  fn_8036D84C(box,0);
  fn_80362BB0((void*)arg2);
- m=M2C_FIELD(arg2,s32*,0x120);
+ m=((s32)((S80362BB0 *)arg2)->f120);
  if(flag2)fn_8035E06C(m,-1,0x200);
  else fn_8035E06C(m,-0x201,0);
  }
  fn_80362968((void*)lbl_805709A0);
  }
- ctx2=lbl_805709A0;fn_80362BB0((void*)ctx2);M2C_FIELD(M2C_FIELD(ctx2,void**,0x120),u32*,0x20)=oldColor;
+ ctx2=lbl_805709A0;fn_80362BB0((void*)ctx2);((S80362BB0_f120 *)((S80362BB0 *)ctx2)->f120)->f20=oldColor;
  fn_80362BB0((void*)arg2);
- m=M2C_FIELD(arg2,s32*,0x120);
+ m=((s32)((S80362BB0 *)arg2)->f120);
  if(flag)fn_8035E06C(m,-1,0x800);
  else fn_8035E06C(m,-0x801,0);
  lbl_805709A0=oldCtx;
@@ -233,7 +252,7 @@ M2C_UNK fn_8006A040(void *arg0, s32 arg1, s32 arg2) {
     s32 obj;
     s32 ry;
     f32 t;
-    obj = M2C_FIELD(arg2, s32 *, 0x24);
+    obj = ((T_fn_8006A040_arg2 *)arg2)->f24;
     if (obj != 0) {
     fn_8039E750(v18, fn_8035EB38(obj), (u8 *)arg0 + 0x14);
     switch (fn_8037F970((void *)arg1)) {

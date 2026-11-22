@@ -11,7 +11,7 @@
     f32 f14; \
     f32 f18;
 typedef struct S80396BE0 { S80396BE0_MEMBERS } S80396BE0;
-/* S80396C2C: first parameter of fn_80396C2C */
+/* S80396C2C: first parameter of fn_80396C2C; merged: S80396C50 */
 #define S80396C2C_MEMBERS \
     f32 f0; \
     f32 f4; \
@@ -19,20 +19,21 @@ typedef struct S80396BE0 { S80396BE0_MEMBERS } S80396BE0;
     f32 f10; \
     f32 f14;
 typedef struct S80396C2C { S80396C2C_MEMBERS } S80396C2C;
-/* S80396C50: first parameter of fn_80396C50 */
-#define S80396C50_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    u8 p8[0x8]; \
-    f32 f10; \
-    f32 f14;
-typedef struct S80396C50 { S80396C50_MEMBERS } S80396C50;
 /* S80396C6C: first parameter of fn_80396C6C */
 #define S80396C6C_MEMBERS \
     u8 p0[0x20]; \
     f32 f20; \
     f32 f24;
 typedef struct S80396C6C { S80396C6C_MEMBERS } S80396C6C;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_80396C2C_arg1 T_fn_80396C2C_arg1;
+#define T_fn_80396C2C_arg1_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    u8 p8[0x8]; \
+    f32 f10; \
+    f32 f14;
+struct T_fn_80396C2C_arg1 { T_fn_80396C2C_arg1_MEMBERS };
 
 /* .rodata 0x803DB5C8-0x803DB600 */
 
@@ -75,20 +76,20 @@ void fn_80396BE0(void *arg0, f32 farg0, f32 farg1) {
 }
 
 void fn_80396C2C(S80396C2C *arg0, const void *arg1) {
-    arg0->f0 = M2C_FIELD(arg1, f32 *, 0);
-    arg0->f4 = M2C_FIELD(arg1, f32 *, 4);
-    arg0->f10 = M2C_FIELD(arg1, f32 *, 0x10);
-    arg0->f14 = M2C_FIELD(arg1, f32 *, 0x14);
+    arg0->f0 = ((T_fn_80396C2C_arg1 *)arg1)->f0;
+    arg0->f4 = ((T_fn_80396C2C_arg1 *)arg1)->f4;
+    arg0->f10 = ((T_fn_80396C2C_arg1 *)arg1)->f10;
+    arg0->f14 = ((T_fn_80396C2C_arg1 *)arg1)->f14;
 }
 
 void fn_80396C50(void *arg0) {
     extern const f32 lbl_805759EC;
     extern const f32 lbl_805759F0;
 
-    ((S80396C50 *)arg0)->f0 = lbl_805759EC;
-    ((S80396C50 *)arg0)->f4 = lbl_805759F0;
-    ((S80396C50 *)arg0)->f10 = lbl_805759F0;
-    ((S80396C50 *)arg0)->f14 = lbl_805759EC;
+    ((S80396C2C *)arg0)->f0 = lbl_805759EC;
+    ((S80396C2C *)arg0)->f4 = lbl_805759F0;
+    ((S80396C2C *)arg0)->f10 = lbl_805759F0;
+    ((S80396C2C *)arg0)->f14 = lbl_805759EC;
 }
 
 void fn_80396C6C(S80396C6C *arg0) {

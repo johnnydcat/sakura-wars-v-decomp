@@ -276,7 +276,7 @@ case 0: arg0->f0=1;
 case 1: arg0->f1C=0x1800; arg0->f0=2;
 case 2: M2C_FIELD(arg0,void **,0x20)=*buffer; arg0->f0=3;
 case 3:
-DCFlushRange(M2C_FIELD(arg0,void **,0x20),M2C_FIELD(arg0,u32 *,0x1c));
+DCFlushRange(((void *)arg0->f20),((u32)arg0->f1C));
 fn_802B8A70(arg0->f20);
 DCStoreRange(arg0->f20,arg0->f1C);
 arg0->f0=4;
@@ -285,9 +285,9 @@ entry[2]=arg0->f20;
 arg0->f20=0;
 M2C_FIELD(arg0,u32 *,0x28)++;
 entry[1]=1;
-if(M2C_FIELD(arg0,u32 *,0x28)<7) arg0->f0=0;
+if(((u32)arg0->f28)<7) arg0->f0=0;
 else {
-M2C_FIELD(arg0,u32 *,0x28)=0;
+arg0->f28=0;
 arg0->f0=5;
 fn_800E2288();
 return;
@@ -316,8 +316,8 @@ void fn_800E1CC0(S800E1CC0 *);
         temp_f2 = arg0->f14;
         arg0->f0 = 7U;
         arg0->f24 = 1;
-        M2C_FIELD(arg0,u32*,0x4) = 6;
-        M2C_FIELD(arg0,u32*,0x28) = 6;
+        arg0->f4 = 6;
+        arg0->f28 = 6;
         arg0->f10 = (f32) (temp_f0 / temp_f2);
         arg0->fC = (f32) (60.0f / temp_f2);
         /* fallthrough */
@@ -373,7 +373,7 @@ M2C_UNK GXBegin(M2C_UNK,M2C_UNK,M2C_UNK);
 
 M2C_UNK tex[8];
 u8 alpha;
-if(M2C_FIELD(arg0,s32 *,0x24) && arg0->f4>=0) {
+if(((s32)arg0->f24) && arg0->f4>=0) {
 fn_800E11BC(tex,((s32 *)lbl_803EDC80)[arg0->f28*3+2],0);
 fn_800E12F4();
 GXLoadTexObj(tex,0);

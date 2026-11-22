@@ -11,6 +11,14 @@
     f32 f10; \
     f32 f14;
 typedef struct S80399CA8 { S80399CA8_MEMBERS } S80399CA8;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_80399ADC_arg2 T_fn_80399ADC_arg2;
+#define T_fn_80399ADC_arg2_MEMBERS \
+    u8 p0[0x8]; \
+    u32 f8; \
+    u16 fC; \
+    u16 fE;
+struct T_fn_80399ADC_arg2 { T_fn_80399ADC_arg2_MEMBERS };
 
 typedef struct TextureInfo8F60 { u8 pad0[4];u16 width,height;u8 pad8[12];u32 format;u32 pad18;u32 flags;u8 bits,mips,logw,logh;u8 sizes[7];u8 pad2b;u8 *levels[7];u16 total,offsets[7];u32 unk58; } TextureInfo8F60;
 
@@ -18,7 +26,7 @@ s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2);
 
 M2C_UNK fn_80398F60(TextureInfo8F60 *tex,u32 format,s32 dataArg,s32 widthArg,u32 height,s32 mip);
 
-s32 fn_80399ADC(S8039828C *arg0, s32 arg1, void *arg2) {
+s32 fn_80399ADC(S8039828C *arg0, s32 arg1, T_fn_80399ADC_arg2 *arg2) {
     M2C_UNK fn_80398D20();
     M2C_UNK fn_80398F60();
     void fn_80382D68(s32,s32);
@@ -32,15 +40,15 @@ s32 fn_80399ADC(S8039828C *arg0, s32 arg1, void *arg2) {
     u32 format, type;
     arg0->f1C=0;
     M2C_FIELD(arg1,u32*,8)=0;
-    x=M2C_FIELD(arg2,u32*,8);
+    x=arg2->f8;
     x=__lwbrx(&x,0);
-    y=M2C_FIELD(arg2,u16*,12);
-    M2C_FIELD(arg2,u32*,8)=x;
+    y=arg2->fC;
+    arg2->f8=x;
     y=__lhbrx(&y,0);
-    z=M2C_FIELD(arg2,u16*,14);
-    M2C_FIELD(arg2,u16*,12)=y;
+    z=arg2->fE;
+    arg2->fC=y;
     z=__lhbrx(&z,0);
-    M2C_FIELD(arg2,u16*,14)=z;
+    arg2->fE=z;
     width=y; height=z; data=(u8*)arg2+16;
     low=x&0xff; format=(x>>9)&127; bit=(x>>8)&1; flags=128;
     if(x==0x6010) format=0x37;

@@ -1,5 +1,7 @@
 /* Functions from 0x8035A580 to 0x8035AB1C, the SDK's AXAlloc.c (voice stacks; its .bss/.sbss start on their own 8-byte boundaries). */
 #include "common.h"
+#include "cls/S8035D440.h"
+/* structs of this unit (struct conversion, hgen) */
 
 extern M2C_UNK Control_804EF140[100];
 
@@ -183,7 +185,7 @@ AxVoice *fn_8035A8F0(u32 priority, void (*callback)(AxVoice*), s32 context) {
  v->next=lbl_804F7500[priority];v->prev=NULL;
  if(v->next) {lbl_804F7500[priority]->prev=v;lbl_804F7500[priority]=v;}
  else {lbl_804F7500[priority]=v;lbl_804F7580[priority]=v;}
- v->priority=priority;v->callback=callback;M2C_FIELD(v,s32*,0x14)=context;fn_8035D440(v);
+ v->priority=priority;v->callback=callback;((S8035D440 *)v)->f14=context;fn_8035D440(v);
  }
  OSRestoreInterrupts(level);return v;
 }

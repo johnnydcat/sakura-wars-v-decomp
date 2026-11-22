@@ -13,6 +13,12 @@
     s32 f48; \
     s32 f4C;
 typedef struct Obj803EDB08 { Obj803EDB08_MEMBERS } Obj803EDB08;
+/* pointee structs (pointer analysis, s58) */
+typedef struct Obj803EDB08_f4C Obj803EDB08_f4C;
+#define Obj803EDB08_f4C_MEMBERS \
+    u8 p0[0x4]; \
+    u32 f4;
+struct Obj803EDB08_f4C { Obj803EDB08_f4C_MEMBERS };
 extern const char lbl_803BA678[];
 
 extern u8 lbl_803B9758[];
@@ -231,7 +237,7 @@ extern "C" void *fn_800DF618(Obj803EDB08 *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         temp_r0 = arg0->f3C;
-        M2C_FIELD(arg0, s32 **, 0x10) = ((M2C_UNK *)lbl_803EDB08);
+        arg0->f10 = ((M2C_UNK *)lbl_803EDB08);
         if (temp_r0 != NULL) {
             ((VAt10 *) temp_r0)->v01(1);
         }
@@ -265,13 +271,13 @@ void fn_800DF6A4(Obj803EDB08 *arg0) {
  if(arg0->f40) fn_80011D50(arg0->f44,1,0);
  else fn_80011D50(arg0->f48,1,0);
  fn_8001941C(1);
- if(!M2C_FIELD(arg0,void **,0x4C)) {
+ if(!((void *)arg0->f4C)) {
  p=fn_8001787C(0x80); if(p) p=fn_8000A7C0(p,arg0,0,lbl_803BA678,lbl_803BA678+13,3);
  M2C_FIELD(arg0,void **,0x4C)=p;
  }
  arg0->f34=2; arg0->f38=0;
  case 2:
- if(!(M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),u32 *,4)&0x20000000)) break;
+ if(!(((Obj803EDB08_f4C *)((void *)arg0->f4C))->f4&0x20000000)) break;
  if(!fn_80011D9C()) break;
  flags=arg0->f4;
  arg0->f34=3;

@@ -6,6 +6,12 @@
     u8 p0[0x94]; \
     s32 f94;
 typedef struct Obj803F83B0 { Obj803F83B0_MEMBERS } Obj803F83B0;
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_800F1F00_arg1 T_fn_800F1F00_arg1;
+#define T_fn_800F1F00_arg1_MEMBERS \
+    u8 p0[0x94]; \
+    s32 f94;
+struct T_fn_800F1F00_arg1 { T_fn_800F1F00_arg1_MEMBERS };
 
 extern void *lbl_803F83B0[];
 
@@ -94,7 +100,7 @@ s32 fn_800F1F00(s32 arg0, s32 arg1) {
     s32 temp_r0;
 
     if (((Obj803F83B0 *)arg0)->f94 == 0x73) {
-        temp_r0 = M2C_FIELD(arg1, s32 *, 0x94);
+        temp_r0 = ((T_fn_800F1F00_arg1 *)arg1)->f94;
         if (0x4E3B <= temp_r0 && 0x4E3E >= temp_r0) {
             return 0;
         }

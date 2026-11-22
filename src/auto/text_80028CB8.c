@@ -21,6 +21,13 @@ typedef struct Obj803E5360 { Obj803E5360_MEMBERS } Obj803E5360;
     u8 p8[0xC]; \
     s32 f14;
 typedef struct Obj803E53A0 { Obj803E53A0_MEMBERS } Obj803E53A0;
+#include "cls/S80362BB0.h"
+/* pointee structs (pointer analysis, s58) */
+typedef struct T_fn_80028E60_p T_fn_80028E60_p;
+#define T_fn_80028E60_p_MEMBERS \
+    u8 p0[0x30]; \
+    f32 f30;
+struct T_fn_80028E60_p { T_fn_80028E60_p_MEMBERS };
 
 extern void *lbl_803E5320[16];
 extern void *lbl_803E5360[16];
@@ -178,7 +185,7 @@ void fn_80028DC8(Obj803E5320 *arg0) {
     u32 temp_r4;
     f32 val;
 
-    temp_r30 = M2C_FIELD(lbl_805709A0, s32 *, 0x24);
+    temp_r30 = ((S80362BB0 *)lbl_805709A0)->f24;
     if (temp_r30 != 0) {
         temp_r4 = *arg0->f2C;
         if ((((temp_r4 << 24) & 0xFF000000) | ((temp_r4 << 8) & 0xFF0000) | ((temp_r4 >> 8) & 0xFF00) | ((temp_r4 >> 24) & 0xFF)) != 0) {
@@ -198,8 +205,8 @@ void fn_80028E60(s32 arg0, u32 arg1, f32 farg0) {
 
     if (arg1 < 1U) {
         p = arg0 + (arg1 * 4);
-        f = (f32) M2C_FIELD(p, f32 *, 0x30);
-        M2C_FIELD(p, f32 *, 0x30) = (f32) (f + farg0);
+        f = (f32) ((T_fn_80028E60_p *)p)->f30;
+        ((T_fn_80028E60_p *)p)->f30 = (f32) (f + farg0);
     }
 }
 
@@ -249,7 +256,7 @@ void fn_80028F88(Unk80028F88 *arg0, void *arg1) {
     s32 temp_r31;
     u32 temp_r7;
 
-    temp_r31 = M2C_FIELD(lbl_805709A0, s32 *, 0x24);
+    temp_r31 = ((S80362BB0 *)lbl_805709A0)->f24;
     temp_r7 = *arg0->unk2C;
     if ((((temp_r7 << 24) & 0xFF000000) | ((temp_r7 << 8) & 0xFF0000) | ((temp_r7 >> 8) & 0xFF00) | ((temp_r7 >> 24) & 0xFF)) != 0) {
         fn_8035E898(temp_r31, arg0->unk30);
@@ -300,12 +307,12 @@ void fn_80029128(s32 *arg0) {
     extern s32 lbl_805709A0;
     M2C_UNK fn_8035E06C(s32, s32, s32);
     M2C_UNK fn_80362BB0(void *);
-    void *temp_r31;
+    S80362BB0 *temp_r31;
 
     if (!(*arg0 & 0x40000000)) {
         temp_r31 = (void *)lbl_805709A0;
         fn_80362BB0(temp_r31);
-        fn_8035E06C(M2C_FIELD(temp_r31, s32 *, 0x120), 0xFFBFFFFF, 0);
+        fn_8035E06C(((s32)temp_r31->f120), 0xFFBFFFFF, 0);
     }
 }
 
