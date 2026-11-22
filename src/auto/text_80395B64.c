@@ -29,8 +29,8 @@ static inline u8 SwapByteDC78(u8 value) {
     return value;
 }
 #pragma pop
-const f64 lbl_80575C08 = 6755399441055744.0;
-const f64 lbl_80575A28 = 4503599627370496.0;
+extern const f64 lbl_80575C08;
+extern const f64 lbl_80575A28;
 void fn_8038E6EC(s32, s32, s32, s32, s32);
 static inline u16 MergeHalfwordsE594(u16 a, u16 b) { return a | b; }
 static inline void StoreRGB5A3(u16 *dst, s32 idx, u32 g, u32 b, u32 r, u8 a) {
@@ -632,15 +632,15 @@ typedef struct Color4f {
 const s32 lbl_803DB588[4] = {0x0, 0x0, 0x1, 0x2};
 const s32 lbl_803DB598[8] = {0x1, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7};
 const s32 lbl_803DB5B8[4] = {0x0, 0x1, 0x2, 0x3};
-const u8 lbl_803DB5C8[0x38] = {0x3F,0x80,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x3F,0x80,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x3F,0x80,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00};
-const PaletteDesc98D20 lbl_803DB600[4] = {{0x10, 0x10, 0x10, 0x20}, {0x20, 0x20, 0x10, 0x40}, {0x10, 0x10, 0x100, 0x200}, {0x20, 0x20, 0x100, 0x400}};
-const u16 lbl_803DB640[0x20] = {0x80, 0x80, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x80, 0x40, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x40, 0x40, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x40, 0x20, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
-const u32 lbl_803DB680[0xC] = {0x1, 0x1, 0x1, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x7, 0x0};
-const u16 lbl_803DB6B0[0x20] = {0x0, 0x4, 0x8, 0xC, 0x1, 0x5, 0x9, 0xD, 0x2, 0x6, 0xA, 0xE, 0x3, 0x7, 0xB, 0xF, 0x4, 0x0, 0xC, 0x8, 0x5, 0x1, 0xD, 0x9, 0x6, 0x2, 0xE, 0xA, 0x7, 0x3, 0xF, 0xB};
-const u16 lbl_803DB6F0[0x40] = {0x0, 0x4, 0x8, 0xC, 0x10, 0x14, 0x18, 0x1C, 0x1, 0x5, 0x9, 0xD, 0x11, 0x15, 0x19, 0x1D, 0x2, 0x6, 0xA, 0xE, 0x12, 0x16, 0x1A, 0x1E, 0x3, 0x7, 0xB, 0xF, 0x13, 0x17, 0x1B, 0x1F, 0x4, 0x0, 0xC, 0x8, 0x14, 0x10, 0x1C, 0x18, 0x5, 0x1, 0xD, 0x9, 0x15, 0x11, 0x1D, 0x19, 0x6, 0x2, 0xE, 0xA, 0x16, 0x12, 0x1E, 0x1A, 0x7, 0x3, 0xF, 0xB, 0x17, 0x13, 0x1F, 0x1B};
-const u16 lbl_803DB770[0x10] = {0x0, 0x8, 0x1, 0x9, 0x2, 0xA, 0x3, 0xB, 0x4, 0xC, 0x5, 0xD, 0x6, 0xE, 0x7, 0xF};
-const Color4f lbl_803DB790 = {0.0f, 0.0f, 0.0f, 1.0f};
-const s32 lbl_803DB7A0[12] = {0x3F800000, 0x0, 0x0, 0x0, 0x0, 0x3F800000, 0x0, 0x0, 0x0, 0x0, 0x3F800000, 0x0};
+extern const u8 lbl_803DB5C8[0x38];
+extern const PaletteDesc98D20 lbl_803DB600[4];
+extern const u16 lbl_803DB640[0x20];
+extern const u32 lbl_803DB680[0xC];
+extern const u16 lbl_803DB6B0[0x20];
+extern const u16 lbl_803DB6F0[0x40];
+extern const u16 lbl_803DB770[0x10];
+extern const Color4f lbl_803DB790;
+extern const s32 lbl_803DB7A0[12];
 
 static inline u32 PackColor893C8(const Color4f *c) { extern const f32 lbl_805758EC; u32 lo=(u8)(s32)(lbl_805758EC*c->r); u32 hi=((s32)(lbl_805758EC*c->b)<<16)&0xFF0000; lo=(lo&~0xFF00)|(((s32)(lbl_805758EC*c->g)<<8)&0xFF00); hi=(hi&~0xFF000000)|((s32)(lbl_805758EC*c->a)<<24); return lo|hi; }
 static inline Color4f ScaleColor893C8(const Color4f *c, f32 w) { Color4f r; r.r=c->r*w; r.g=c->g*w; r.b=c->b*w; r.a=c->a*w; return r; }
@@ -1566,7 +1566,8 @@ void fn_80395B20(f32 *arg0, f32 *arg1);
 typedef struct { s32 dst[4]; s32 src[8]; s32 op[4]; } BlendTblShared;
 #pragma push
 #pragma always_inline on
-static inline f32 SwapF32_5B64(f32 v) { u32 out; f32 in; in = v; out = __lwbrx(&in, 0); return *(f32 *)&out; }
+typedef union { u32 u; f32 f; } SwapWord5B64;
+static inline f32 SwapF32_5B64(f32 v) { SwapWord5B64 cv; f32 in; u32 out; in = v; out = __lwbrx(&in, 0); cv.u = out; return cv.f; }
 #pragma pop
 #pragma push
 
@@ -1744,25 +1745,19 @@ void fn_80395B64(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
 #pragma cplusplus off
 void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 count, s32 arg6, f32 z);
 #pragma cplusplus reset
-void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 count, s32 arg6, f32 z) {
-    typedef struct { s32 dst[4]; s32 src[8]; s32 op[4]; } BlendTbl;
-    
+#pragma opt_propagation off
+void fn_80396190(void *p0, void **arg1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, f32 z) {
     struct { f32 x, y, z, u, v; u32 c; } vt[4];
     f32 r[4];
     f32 s[4];
     u32 kw;
-    f32 a0; u32 b0; f32 a1; u32 b1; f32 a2; u32 b2; f32 a3; u32 b3;
-    f32 a4; u32 b4; f32 a5; u32 b5; f32 a6; u32 b6; f32 a7; u32 b7;
     s32 v;
     s32 key;
     struct {u32 value;} color;
-    u32 c2, c3, c0, c1;
     u32 c;
     f32 tmp;
     f32 blend;
     f32 *uv;
-    u8 *seq;
-    u8 *frame;
     u8 *node;
     u32 flags;
     u8 *anim;
@@ -1776,6 +1771,14 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
     s32 src;
     s32 dst;
     s32 op;
+    s32 arg6;
+    s32 count;
+    s32 arg4;
+    u32 *arg3;
+    u8 *arg2;
+    void *arg0;
+    u8 *seq;
+    arg0 = p0; arg2 = (u8 *)p2; arg2 = (u8 *)(u32)arg2; arg3 = (u32 *)p3; arg3 = (u32 *)(u32)arg3; arg4 = p4; count = p5; arg6 = p6;
     cfg = M2C_FIELD(arg1, u32 *, 8);
     vt[3].z = z;
     vt[2].z = z;
@@ -1807,8 +1810,8 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
     fn_80392858((s32)arg0, op);
     fn_80392844((s32)arg0, cull);
     for (; count > 0; arg4 += 2, count--) {
-        node = (u8 *)arg2 + *(s16 *)arg4 * 0xA0;
-        flags = ((u32 *)arg3)[*(s16 *)arg4];
+        node = arg2 + *(s16 *)arg4 * 0xA0;
+        flags = arg3[*(s16 *)arg4];
         if (M2C_FIELD(node, s32 *, 0x94) != 0 || (flags & 0x04000000)) {
             continue;
         }
@@ -1855,9 +1858,7 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
         fn_80395B20((f32 *)&vt[1], (f32 *)node);
         fn_80395B20((f32 *)&vt[2], (f32 *)node);
         fn_80395B20((f32 *)&vt[3], (f32 *)node);
-        seq = M2C_FIELD(node, u8 **, 0x98);
-        frame = M2C_FIELD(anim, u8 **, 0x14);
-        uv = *(f32 **)(frame + M2C_FIELD(seq, u16 *, 0x1C) * 8 + 4);
+        uv = *(f32 **)(M2C_FIELD(anim, u8 **, 0x14) + M2C_FIELD(M2C_FIELD(node, u8 **, 0x98), u16 *, 0x1C) * 8 + 4);
         r[0] = SwapF32_5B64(uv[0]);
         r[2] = SwapF32_5B64(uv[2]);
         r[1] = SwapF32_5B64(uv[1]);
@@ -1868,12 +1869,12 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
             vt[0].v = vt[2].v = r[1];
             vt[1].v = vt[3].v = r[3];
         } else {
-            uv = *(f32 **)(frame + M2C_FIELD(seq, u16 *, 0x1E) * 8 + 4);
+            uv = *(f32 **)(M2C_FIELD(anim, u8 **, 0x14) + M2C_FIELD(M2C_FIELD(node, u8 **, 0x98), u16 *, 0x1E) * 8 + 4);
             s[0] = SwapF32_5B64(uv[0]);
             s[2] = SwapF32_5B64(uv[2]);
             s[1] = SwapF32_5B64(uv[1]);
             s[3] = SwapF32_5B64(uv[3]);
-            blend = M2C_FIELD(seq, f32 *, 0x3C);
+            blend = M2C_FIELD(M2C_FIELD(node, u8 **, 0x98), f32 *, 0x3C);
             vt[0].u = vt[1].u = r[0] + blend * (s[0] - r[0]);
             vt[2].u = vt[3].u = r[2] + blend * (s[2] - r[2]);
             vt[0].v = vt[2].v = r[1] + blend * (s[1] - r[1]);
@@ -2631,13 +2632,13 @@ void fn_8039B1F8(void);
 #pragma cplusplus reset
 void fn_8039B1F8(void);
 
-static u8 b0[0x400];
-static u8 b1[0x80];
-static u8 b2[0x60];
-static u8 b3[0x58];
-static u8 b4[0x60];
-static u8 b5[0xC0];
-static u8 b6[0x378];
+extern u8 b0[0x400];
+extern u8 b1[0x80];
+extern u8 b2[0x60];
+extern u8 b3[0x58];
+extern u8 b4[0x60];
+extern u8 b5[0xC0];
+extern u8 b6[0x378];
 
 #pragma push
 #pragma cplusplus off
@@ -3570,7 +3571,7 @@ void fn_803A5824(void *arg0, u8 arg1);
 
 void fn_803A5854(void *arg0);
 
-const f64 lbl_80575C18 = 4503601774854144.0; /* 0x4330000080000000: signed int->double bias, the game's bytes */
+extern const f64 lbl_80575C18; /* 0x4330000080000000: signed int->double bias, the game's bytes */
 f32 fn_803A58AC(s32 arg0, s32 arg1);
 M2C_UNK fn_803A5904(s32 arg0, s32 arg1, s32 arg2);
 
