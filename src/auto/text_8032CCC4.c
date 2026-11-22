@@ -87,7 +87,6 @@ extern "C" Vec2f8032 fn_8032A1C0(void *arg0, s32 arg1);
 #pragma cplusplus reset
 
 #pragma global_optimizer off
-#pragma cplusplus off
 void *fn_8032CCD0(void *arg0,void *arg1,void *arg2) {
  void fn_8032A2D0(void *,void *,void *);
  void fn_80327390(void *);void fn_803251F0(void *);
@@ -162,7 +161,6 @@ if(arg1>0) fn_8000D810(arg0);
 }
 return arg0;
 }
-#pragma cplusplus on
 
 extern "C" s32 fn_8032D030(void *arg0, s32 arg1, s32 arg2) {
     struct It { u8 *p; } it, end;
@@ -191,7 +189,6 @@ extern "C" s32 fn_8032D030(void *arg0, s32 arg1, s32 arg2) {
     }
     return 0;
 }
-#pragma cplusplus reset
 
 extern "C" s32 fn_8032D130(void *arg0, s32 arg1) {
     s32 ret;
@@ -261,9 +258,7 @@ case 4: ((VObj8032 *)arg0)->slot27(&value,M2C_FIELD(arg0,void **,0xFC),&rect,M2C
 case 8: ((VObj8032 *)arg0)->slot28(&value,M2C_FIELD(arg0,void **,0xFC),&rect,M2C_FIELD(arg0,u8 *,0xCE));break;
 }
 }
-#pragma cplusplus reset
 
-#pragma cplusplus on
 extern "C" void fn_8032D450(void *arg0, s32 arg1) {
     s32 ofs;
     s32 i;
@@ -275,9 +270,7 @@ extern "C" void fn_8032D450(void *arg0, s32 arg1) {
         }
     }
 }
-#pragma cplusplus reset
 
-#pragma cplusplus on
 extern "C" void fn_8032D4E0(void *arg0, s32 arg1) {
     s32 ofs;
     s32 i;
@@ -329,12 +322,6 @@ extern "C" void fn_8032D570(void *arg0, Vec2f8032 *arg1, Rect8032 *arg2, u8 arg3
 
 const f32 lbl_803D84B8[1] = { 0.0f };
 
-#pragma push
-#pragma sdata2_threshold 0
-#pragma push
-#pragma sdata2_threshold 0
-#pragma push
-#pragma cplusplus on
 namespace hbmwnd {
 
 struct VEC2 {
@@ -501,7 +488,6 @@ void GetRBTexCoord(VEC2 *pTexCoords, const Size &rSize, const Size &rTexSize, u8
         rInfo.coords[VERTEXCOLOR_RB][iy] + rSize.height / ((rInfo.coords[VERTEXCOLOR_RT][iy] - rInfo.coords[VERTEXCOLOR_RB][iy]) * texSize[iy]);
 }
 
-
 } // anon
 /* nw4hbm::lyt::Window::DrawFrame */
 extern "C" void fn_8032D680(Window *self, const VEC2 &rBase, const Frame &rFrame, const WindowFrameSize &rFrameSize, u8 alpha) {
@@ -620,16 +606,7 @@ extern "C" void fn_8032E330(Window *self, const VEC2 &rBase, const Frame *pFrame
 }
 
 } // namespace hbmwnd
-#pragma cplusplus reset
-#pragma cplusplus reset
-#pragma cplusplus reset
-#pragma cplusplus reset
-#pragma cplusplus reset
-#pragma cplusplus reset
-#pragma cplusplus reset
-#pragma cplusplus reset
 
-#pragma pop
 extern "C" Rect8032 fn_8032F060(void *arg0, s32 arg1, void *arg2) {
     Rect8032 r = {0.0f, 0.0f, 0.0f, 0.0f};
 
@@ -677,9 +654,6 @@ void *fn_8032F1A0(void) {
     return &lbl_804E73D8;
 }
 
-#pragma push
-#pragma cplusplus off
-#pragma explicit_zero_data on
 extern void fn_8032E330();
 extern void fn_8032DC60();
 extern void fn_8032D680();
@@ -717,12 +691,9 @@ void *lbl_80424204[5] = {
 void *lbl_80424218[2] = {
     &lbl_804241F0, &lbl_80424204
 };
-#pragma pop
 
 /* ---- the former auto/text_8032F1B0.c: this file's static initialiser (.ctors), the last function of the file:
    Window::typeInfo = RuntimeTypeInfo(&Pane::typeInfo). */
-#pragma push
-#pragma cplusplus off
 void fn_8032F1B0(void) {
     extern void *lbl_804E73C0[1]; /* Pane::typeInfo */
     lbl_804E73D8[0] = lbl_804E73C0;
@@ -730,4 +701,3 @@ void fn_8032F1B0(void) {
 
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B31E0)(void) = (void (*)(void))fn_8032F1B0;
-#pragma pop

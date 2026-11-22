@@ -1,45 +1,5 @@
 /* Functions from 0x801FB044 to 0x801FC3FC, a part of text_801FB044.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-static inline u32 SwapWord801FB(u32 value) { return __rlwimi(__rlwimi(__rlwimi(value<<24,value,8,8,15),value,24,16,23),value,8,24,31); }
-#pragma push
-#pragma dont_inline off
-void *fn_803AF448(void *);
-void fn_8037D0E8(void *, s32);
-s32 fn_803ACD98(s32 *, s32, s32, s32);
-s32 strlen(s32);
-static inline void PushIntArg801FD(void *list, s32 v) {
-    u8 *q = (u8 *)fn_803AF448(list);
-    void *str;
-    M2C_FIELD(q, s32 *, 4) = 0; M2C_FIELD(q, s32 *, 0x10) = 0; M2C_FIELD(q, s32 *, 0xC) = v;
-    str = M2C_FIELD(q, void **, 8);
-    if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
-    M2C_FIELD(q, void **, 8) = NULL;
-}
-static inline void PushFloatArg801FD(void *list, f32 v) {
-    u8 *q = (u8 *)fn_803AF448(list);
-    void *str;
-    M2C_FIELD(q, s32 *, 4) = 0; M2C_FIELD(q, s32 *, 0x10) = 1; M2C_FIELD(q, f32 *, 0xC) = v;
-    str = M2C_FIELD(q, void **, 8);
-    if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
-    M2C_FIELD(q, void **, 8) = NULL;
-}
-static inline void *PushStringArg801FD(void *list, const s8 *name) {
-    u8 *q = (u8 *)fn_803AF448(list);
-    void *str;
-    s32 len;
-    M2C_FIELD(q, s32 *, 4) = 1; M2C_FIELD(q, s32 *, 0x10) = 2;
-    str = M2C_FIELD(q, void **, 8);
-    if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
-    if (name && *name) {
-        len = strlen((s32)name);
-        if (!name || len <= 0) str = NULL;
-        else str = (void *)fn_803ACD98((s32 *)(q + 8), (s32)name, len, 0);
-        M2C_FIELD(q, void **, 8) = str;
-    } else M2C_FIELD(q, void **, 8) = NULL;
-    return q;
-}
-static inline s32 AnimationAtEnd801F(void *p) { return M2C_FIELD(p,f32*,0x118)==M2C_FIELD(p,f32*,0x124); }
-#pragma pop
 
 typedef struct Holder801F {
     u8 pad[0x3C];
@@ -74,25 +34,10 @@ struct DelObj801F4 {
 };
 #pragma cplusplus reset
 
-typedef struct Entry801FCCDC {
-    s16 id;
-    s16 value;
-    s32 extra;
-} Entry801FCCDC;
-
-typedef struct Table801FCCDC {
-    u8 pad[0xE8];
-    s32 count;
-    Entry801FCCDC entries[64];
-} Table801FCCDC;
-
 #pragma cplusplus on
-#pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 extern "C" s32 fn_801FC2E4(void *, s32);
-#pragma global_optimizer reset
-#pragma scheduling reset
 extern "C" void fn_800179FC(void *, const char *, ...);
 
 extern const char lbl_803C8CD8[];
@@ -178,8 +123,6 @@ Lwma801FB044::Lwma801FB044(s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_FIELD(this, u32 *, 4) |= 0x40000000;
 }
 
-#pragma scheduling reset
-#pragma opt_propagation reset
 extern "C" void *fn_801FB1C8(void *arg0, s32 arg1) {
     
     M2C_UNK fn_80010E90(void *, s32);
@@ -218,28 +161,10 @@ extern "C" void *fn_801FB1C8(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus reset
-#pragma use_lmw_stmw reset
 #pragma opt_common_subs reset
-#pragma opt_strength_reduction reset
 #pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma opt_common_subs reset
-#pragma opt_strength_reduction reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma opt_common_subs reset
-#pragma opt_strength_reduction reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma opt_common_subs reset
-#pragma opt_strength_reduction reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma opt_common_subs reset
-#pragma opt_strength_reduction reset
-#pragma cplusplus on
 #pragma opt_propagation off
-extern "C" void fn_801FB304(void *arg0) {
+void fn_801FB304(void *arg0) {
 void *fn_8000D760(s32);void *fn_8001787C(s32);void *fn_80010E2C(s32,s32);
 void fn_800179FC(void*,const char*,...);
 void *fn_8001BB14(s32);void *fn_8001A024(void*,f32);void *fn_8001E1F0(void*,void*);
@@ -309,8 +234,6 @@ fn_801FBC30(arg0);return;
 error:
 fn_800179FC(arg0,lbl_803C8CD8+0x25);M2C_FIELD(arg0,s32*,0xA0)=-1;
 }
-#pragma opt_propagation reset
-#pragma cplusplus reset
 void fn_801FB768(void *arg0) {
     M2C_UNK fn_8000FB90(s32);
     void *fn_8000FBB0(s32);
@@ -373,7 +296,6 @@ s32 fn_801FB884(void *arg0) {
     return M2C_FIELD(temp_r3, f32 *, 0x118) >= end - 2.0f;
 }
 
-#pragma use_lmw_stmw off
 void fn_801FB8AC(void *arg0) {
 M2C_UNK fn_800B8A9C(void*,s32); void fn_800B6BC4(void*,void*);
 void fn_801FC23C(Holder801F*,s32,s32,s32,s32,s32);
@@ -412,7 +334,6 @@ result=fn_80095D1C(0x1013);if(result){fn_801E1258(result,2);fn_801E1318(result,0
 }
 
 #pragma push
-#pragma dont_inline on
 #pragma global_optimizer off
 void fn_801FBC30(void *arg0) {
  s32 fn_801E9438(s32,s32);
@@ -463,7 +384,6 @@ void fn_801FBC30(void *arg0) {
  if(M2C_FIELD(pad,u64*,0x50)&0x82000)fn_801E9030(M2C_FIELD(arg0,s32*,0x34));
 }
 
-#pragma use_lmw_stmw off
 void fn_801FBEF8(void *arg0) {
  M2C_UNK fn_800B8A9C(void*,s32); M2C_UNK fn_800B8B6C(void*,f32);
  f32 fn_8036FDB8(s32,s32); void fn_8036FD1C();
@@ -544,9 +464,7 @@ void fn_801FC23C(Holder801F *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
     M2C_FIELD(arg0->items[arg3], f32 *, 0x11C) = 1.0f;
 }
 
-#pragma dont_inline on
 s32 fn_801FC2E4(void *arg0, s32 arg1) {
-    
 
     return lbl_80409CE8[arg1];
 }
@@ -564,90 +482,11 @@ s32 fn_801FC2F8(void *arg0, s32 arg1) {
  }
 }
 
-void * fn_801FC3FC(void *arg0, void *arg1);
+M2C_UNK fn_80017824(void *, s32);
+M2C_UNK fn_80017884(void *);
+u8 lbl_80409DF0[];
+s32 lbl_8043B948[];
 
-#pragma cplusplus on
-extern "C" void fn_8037F988(s32, s32, s32);
-extern "C" M2C_UNK fn_80017824(void *, s32);
-extern "C" M2C_UNK fn_80017884(void *);
-extern "C" u8 lbl_80409DF0[];
-extern "C" s32 lbl_8043B948[];
-extern "C" void * fn_801FC480(void *arg0, s32 arg1);
-
-#pragma cplusplus reset
-#pragma dont_inline off
-void fn_801FC54C(void *arg0);
-s32 fn_801FC84C(void *arg0, s32 arg1, f32 arg2, f32 arg3);
-#pragma global_optimizer reset
-#pragma dont_inline on
-
-void fn_801FC8A4(void *arg0, s32 arg1);
-
-void fn_801FCA20(void *arg0, s32 arg1);
-
-#pragma dont_inline off
-
-void fn_801FCABC(void *arg0);
-
-void * fn_801FCB0C(void *arg0, M2C_UNK arg1);
-
-void * fn_801FCB70(void *arg0, s32 arg1);
-
-void fn_801FCBDC(void *arg0);
-
-#pragma dont_inline on
-#pragma cplusplus on
-extern "C" void fn_801FCC5C(void *arg0);
-#pragma cplusplus reset
-#pragma dont_inline off
-
-void fn_801FCCD0(void *arg0);
-
-typedef struct { s32 hi, lo; } Pair801FDDD4;
-typedef union { u64 v; Pair801FDDD4 i; } Value801FDDD4;
-
-void fn_801FCCDC(Table801FCCDC *arg0, s32 arg1, s16 arg2);
-
-#pragma function_align 4
-void fn_801FCD78(void *arg0, s32 arg1);
-#pragma function_align reset
-
-void fn_801FCE08(void *arg0, s32 arg1, s32 arg2);
-
-#pragma align_loops off
-s32 fn_801FCE64(void *arg0, s32 arg1);
-#pragma align_loops reset
-
-void fn_801FCEDC(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3);
-
-void fn_801FCEF0(void *arg0, f32 arg1, f32 arg2);
-
-#pragma push
-void fn_801FD6E0(void *arg0, void *arg1, s8 *arg2);
-#pragma pop
-
-#pragma dont_inline on
-void fn_801FDCA0(void *arg0);
-#pragma dont_inline off
-void fn_801FDD8C(void *arg0);
-
-void fn_801FDDD4(void *arg0);
-
-void fn_801FE164(void *arg0);
-
-void fn_801FE188(void *arg0);
-
-#pragma dont_inline on
-#pragma fp_contract off
-void fn_801FE1AC(void *arg0);
-#pragma fp_contract reset
-#pragma dont_inline reset
-
-
-#pragma push
-#pragma cplusplus off
-#pragma explicit_zero_data on
 const char lbl_803C8CD8[80] = 
     "[AMV] AMWorld Error (_nAreaFlag = 0)\0"
     "[AMV] AMWorld Error (_PHASE_CREATE_OBJECT)";
-#pragma pop

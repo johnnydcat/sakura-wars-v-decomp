@@ -56,8 +56,6 @@
  * local function declarations
  */
 
-static void btm_cback(UINT16 index, void* p_data);
-
 /*******************************************************************************
  * variables
  */

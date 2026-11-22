@@ -6,16 +6,7 @@ extern void *lbl_80408388[];
 extern void *lbl_804083C8[];
 extern void *lbl_804083D4[];
 extern void *lbl_804083E0[];
-#pragma push /* the file's pragma state at its start, restored for the initialiser */
 
-#pragma cplusplus off
-void *fn_801DBB24(u8 *arg0, s32 arg1);
-void fn_801DBD48(void *arg0);
-void fn_801DC3C0(void *arg0);
-void fn_801DC870(void *arg0);
-void fn_801DC8B0(void *arg0);
-#pragma cplusplus reset
-#pragma cplusplus off
 extern void fn_800074F8();
 extern void fn_8006B61C();
 extern void fn_80093DC0();
@@ -28,80 +19,16 @@ extern void fn_803ABC78();
 extern void fn_803ABC7C();
 extern void fn_803ABC80();
 extern void fn_803ABC88();
-#pragma cplusplus reset
-#pragma push
 #pragma readonly_strings on
 void * const lbl_803C5368[0x108] = { (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)"n", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00020000, (void *)0x00000021, (void *)0xFFFFFFFF, (void *)"u", (void *)0x00004000, (void *)0x00000000, (void *)0x00003800, (void *)0x00001000, (void *)0x00000000, (void *)0x00000022, (void *)0xFFFFFFFF, (void *)"d", (void *)0x0000C000, (void *)0x00000000, (void *)0x0000B800, (void *)0x00001000, (void *)0x00000000, (void *)0x00000023, (void *)0xFFFFFFFF, (void *)"l", (void *)0x00008000, (void *)0x00000000, (void *)0x00007800, (void *)0x00001000, (void *)0x00000000, (void *)0x00000024, (void *)0xFFFFFFFF, (void *)"r", (void *)0x00000000, (void *)0x00000000, (void *)0x0000F800, (void *)0x00001000, (void *)0x00000000, (void *)0x00000025, (void *)0x00000041, (void *)"9ru", (void *)0x00004000, (void *)0xFFFFC000, (void *)0x00004000, (void *)0xFFFFC000, (void *)0x00010000, (void *)0x00000026, (void *)0x00000042, (void *)"9rr", (void *)0x00000000, (void *)0xFFFFC000, (void *)0x00000000, (void *)0xFFFFC000, (void *)0x00010000, (void *)0x00000027, (void *)0x00000043, (void *)"9rd", (void *)0x0000C000, (void *)0xFFFFC000, (void *)0x0000C000, (void *)0xFFFFC000, (void *)0x00010000, (void *)0x00000028, (void *)0x00000044, (void *)"9rl", (void *)0x00008000, (void *)0xFFFFC000, (void *)0x00008000, (void *)0xFFFFC000, (void *)0x00010000, (void *)0x00000029, (void *)0x00000045, (void *)"9lu", (void *)0x00004000, (void *)0x00004000, (void *)0x00004000, (void *)0x00004000, (void *)0x00010000, (void *)0x0000002A, (void *)0x00000048, (void *)"9ll", (void *)0x00008000, (void *)0x00004000, (void *)0x00008000, (void *)0x00004000, (void *)0x00010000, (void *)0x0000002B, (void *)0x00000047, (void *)"9ld", (void *)0x0000C000, (void *)0x00004000, (void *)0x0000C000, (void *)0x00004000, (void *)0x00010000, (void *)0x0000002C, (void *)0x00000046, (void *)"9lr", (void *)0x00000000, (void *)0x00004000, (void *)0x00000000, (void *)0x00004000, (void *)0x00010000, (void *)0x0000002D, (void *)0x00000041, (void *)"hru", (void *)0x00004000, (void *)0xFFFF8000, (void *)0x00004000, (void *)0xFFFF8000, (void *)0x00010000, (void *)0x0000002E, (void *)0x00000042, (void *)"hrr", (void *)0x00000000, (void *)0xFFFF8000, (void *)0x00000000, (void *)0xFFFF8000, (void *)0x00010000, (void *)0x0000002F, (void *)0x00000043, (void *)"hrd", (void *)0x0000C000, (void *)0xFFFF8000, (void *)0x0000C000, (void *)0xFFFF8000, (void *)0x00010000, (void *)0x00000030, (void *)0x00000044, (void *)"hrl", (void *)0x00008000, (void *)0xFFFF8000, (void *)0x00008000, (void *)0xFFFF8000, (void *)0x00010000, (void *)0x00000031, (void *)0x00000045, (void *)"hlu", (void *)0x00004000, (void *)0x00008000, (void *)0x00004000, (void *)0x00008000, (void *)0x00010000, (void *)0x00000032, (void *)0x00000048, (void *)"hll", (void *)0x00008000, (void *)0x00008000, (void *)0x00008000, (void *)0x00008000, (void *)0x00010000, (void *)0x00000033, (void *)0x00000047, (void *)"hld", (void *)0x0000C000, (void *)0x00008000, (void *)0x0000C000, (void *)0x00008000, (void *)0x00010000, (void *)0x00000034, (void *)0x00000046, (void *)"hlr", (void *)0x00000000, (void *)0x00008000, (void *)0x00000000, (void *)0x00008000, (void *)0x00010000, (void *)0x00000035, (void *)0x00000041, (void *)"aru", (void *)0x00004000, (void *)0xFFFF1000, (void *)0x00004000, (void *)0xFFFF1000, (void *)0x00010000, (void *)0x00000036, (void *)0x00000042, (void *)"arr", (void *)0x00000000, (void *)0xFFFF1000, (void *)0x00000000, (void *)0xFFFF1000, (void *)0x00010000, (void *)0x00000037, (void *)0x00000043, (void *)"ard", (void *)0x0000C000, (void *)0xFFFF1000, (void *)0x0000C000, (void *)0xFFFF1000, (void *)0x00010000, (void *)0x00000038, (void *)0x00000044, (void *)"arl", (void *)0x00008000, (void *)0xFFFF1000, (void *)0x00008000, (void *)0xFFFF1000, (void *)0x00010000, (void *)0x00000039, (void *)0x00000045, (void *)"alu", (void *)0x00004000, (void *)0x0000F000, (void *)0x00004000, (void *)0x0000F000, (void *)0x00010000, (void *)0x0000003A, (void *)0x00000048, (void *)"all", (void *)0x00008000, (void *)0x0000F000, (void *)0x00008000, (void *)0x0000F000, (void *)0x00010000, (void *)0x0000003B, (void *)0x00000047, (void *)"ald", (void *)0x0000C000, (void *)0x0000F000, (void *)0x0000C000, (void *)0x0000F000, (void *)0x00010000, (void *)0x0000003C, (void *)0x00000046, (void *)"alr", (void *)0x00000000, (void *)0x0000F000, (void *)0x00000000, (void *)0x0000F000, (void *)0x00010000, (void *)0x0000003D, (void *)0xFFFFFFFF, (void *)"t", (void *)0x00004000, (void *)0x00000000, (void *)0x00003800, (void *)0x00001000, (void *)0x01000000, (void *)0x0000003E, (void *)0xFFFFFFFF, (void *)"y", (void *)0x00008000, (void *)0x00000000, (void *)0x00007800, (void *)0x00001000, (void *)0x01000000, (void *)0x0000003F, (void *)0xFFFFFFFF, (void *)"R", (void *)0x00000000, (void *)0xFFFF0000, (void *)0x00000000, (void *)0xFFFF0000, (void *)0x04010000, (void *)0x00000040, (void *)0xFFFFFFFF, (void *)"L", (void *)0x00000000, (void *)0x00010000, (void *)0x00000000, (void *)0x00010000, (void *)0x04010000 };
-#pragma pop
 const u8 lbl_803C5788[0x58] = { 0x20, 0x00, 0x81, 0x40, 0x00, 0x00, 0x00, 0x53, 0x74, 0x69, 0x63, 0x6B, 0x4C, 0x69, 0x70, 0x73, 0x20, 0x45, 0x72, 0x72, 0x6F, 0x72, 0x20, 0x54, 0x65, 0x78, 0x74, 0x00, 0x2E, 0x00, 0x7C, 0x00, 0x64, 0x65, 0x66, 0x2B, 0x41, 0x44, 0x56, 0x2F, 0x4C, 0x49, 0x50, 0x53, 0x00, 0x41, 0x44, 0x56, 0x5F, 0x53, 0x4C, 0x49, 0x50, 0x53, 0x2E, 0x42, 0x46, 0x58, 0x00, 0x46, 0x61, 0x69, 0x6C, 0x20, 0x4C, 0x6F, 0x61, 0x64, 0x20, 0x46, 0x69, 0x6C, 0x65, 0x00, 0x43, 0x68, 0x75, 0x6E, 0x6B, 0x20, 0x45, 0x72, 0x72, 0x6F, 0x72, 0x00, 0x00, 0x00 };
 void *lbl_80408070[0x86] = { (void *)0x00000005, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000020, (void *)0x00000000, (void *)0x00000002, (void *)0x00000001, (void *)0x00000004, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000005, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000004, (void *)0x00000001, (void *)0x00000050, (void *)0x00000000, (void *)0x00000005, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000004, (void *)0x00000001, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000041, (void *)0x00000009, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000041, (void *)0x0000000A, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000004, (void *)0x00000009, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000004, (void *)0x0000000A, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000008, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000011, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000019, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000021, (void *)0x00000009, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000021, (void *)0x0000000A, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000002, (void *)0x00000001, (void *)0x00000000, (void *)0x00000004, (void *)0x00000001, (void *)0x00000070, (void *)0x00000000, (void *)0x00000002, (void *)0x00000001, (void *)0x00000001, (void *)0x00000004, (void *)0x00000001, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000002, (void *)0x00000001, (void *)0x00000002, (void *)0x00000004, (void *)0x00000001, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000002, (void *)0x00000001, (void *)0x00000003, (void *)0x00000004, (void *)0x00000001, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000002, (void *)0x00000001, (void *)0x00000005, (void *)0x00000004, (void *)0x00000001, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000 };
-#pragma push
-#pragma readonly_strings on
 void *lbl_80408288[0x14] = { (void *)0x00000001, (void *)"start", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000002, (void *)"stop", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x100C1000, (void *)"lips", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
-#pragma pop
 static inline s32 TimerCompleteC8B0(void *p) { return M2C_FIELD(p,f32*,0x3c) >= M2C_FIELD(p,f32*,0x38); }
-typedef struct EntryDBF30 { u32 id, flags; char *name; u8 data[20]; } EntryDBF30;
+
 typedef struct ColorVertex { f32 x, y, z; u32 color; } ColorVertex;
-#define ANGLE_SIGN (~0x7FFFFFFF)
-#define ANGLE_SUB_OK2(t) (!(((t) & ANGLE_SIGN) == ANGLE_SIGN && ((t) & ANGLE_SIGN) != (((t) - 0x8000) & ANGLE_SIGN)))
-#define ANGLE_ADD_OK2(t) (!((((t) - 0x8000) & ANGLE_SIGN) == 0 && (((t) + 0x7FFF) & ANGLE_SIGN) != 0))
-#define ANGLE_WRAP2(v, expr) \
-    v = (expr); \
-    if (v > 0x8000) { \
-        if ((v + 0x7FFF) / 0x10000 > 8) { \
-            s32 ok3 = 0, ok2 = 0, ok1 = 0; \
-            s32 ok; \
-            if (v >= 0x8000) ok1 = 1; \
-            if (ok1) { ok = 1; if (!ANGLE_SUB_OK2((s32)(expr))) ok = 0; if (ok) ok2 = 1; } \
-            if (ok2) { ok = 1; if (!ANGLE_ADD_OK2((s32)(expr))) ok = 0; if (ok) ok3 = 1; } \
-            if (ok3) { while (v > 0x88000) v -= 0x80000; } \
-        } \
-        while (v > 0x8000) v -= 0x10000; \
-    } \
-    while (v < -0x8000) v += 0x10000;
-#define ANGLE_WRAP3(v, expr) \
-    v = (expr); \
-    if (v > 0x8000) { \
-        if ((v + 0x7FFF) / 0x10000 > 8) { \
-            s32 ok3 = 0, ok2 = 0, ok1 = 0; \
-            if (v >= 0x8000) ok1 = 1; \
-            if (ok1) { s32 ok = 1; if (!ANGLE_SUB_OK2((s32)(expr))) ok = 0; if (ok) ok2 = 1; } \
-            if (ok2) { s32 ok = 1; if (!ANGLE_ADD_OK2((s32)(expr))) ok = 0; if (ok) ok3 = 1; } \
-            if (ok3) { while (v > 0x88000) v -= 0x80000; } \
-        } \
-        while (v > 0x8000) v -= 0x10000; \
-    } \
-    while (v < -0x8000) v += 0x10000;
-#define ANGLE_WRAP4(v, expr) \
-    v = (expr); \
-    if (v > 0x8000) { \
-        if ((v + 0x7FFF) / 0x10000 > 8) { \
-            s32 ok1 = 0, ok2 = 0, ok3 = 0; \
-            s32 ok; \
-            if (v >= 0x8000) ok1 = 1; \
-            if (ok1) { ok = 1; if (!ANGLE_SUB_OK2((s32)(expr))) ok = 0; if (ok) ok2 = 1; } \
-            if (ok2) { ok = 1; if (!ANGLE_ADD_OK2((s32)(expr))) ok = 0; if (ok) ok3 = 1; } \
-            if (ok3) { while (v > 0x88000) v -= 0x80000; } \
-        } \
-        while (v > 0x8000) v -= 0x10000; \
-    } \
-    while (v < -0x8000) v += 0x10000;
+
 f32 fn_8039DF18(f32);
-#define ANGLE_SUB_OK(t) (!(((t) & 0x80000000) == 0x80000000 && ((t) & 0x80000000) != (((t) - 0x8000) & 0x80000000)))
-#define ANGLE_ADD_OK(t) (!((((t) - 0x8000) & 0x80000000) == 0 && (((t) + 0x7FFF) & 0x80000000) != 0))
-#define ANGLE_WRAP(v, expr) \
-    v = (expr); \
-    if (v > 0x8000) { \
-        if ((v + 0x7FFF) / 0x10000 > 8) { \
-            s32 ok3 = 0, ok2 = 0, ok1 = 0; \
-            if (v >= 0x8000) ok1 = 1; \
-            if (ok1) { s32 ok = 1; if (!ANGLE_SUB_OK((u32)(expr))) ok = 0; if (ok) ok2 = 1; } \
-            if (ok2) { s32 ok = 1; if (!ANGLE_ADD_OK((u32)(expr))) ok = 0; if (ok) ok3 = 1; } \
-            if (ok3) { while (v > 0x88000) v -= 0x80000; } \
-        } \
-        while (v > 0x8000) v -= 0x10000; \
-    } \
-    while (v < -0x8000) v += 0x10000;
 
 #pragma cplusplus on
 struct ObjBase {
@@ -132,8 +59,7 @@ void fn_801DB44C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
   void fn_80096D40(s32, s32, f32 *);
   void fn_80096DC8(s32, s32, s32 *, s32 *);
   M2C_UNK fn_80096C94(s32);
-  
-  
+
   s32 sp24;
   s32 sp20;
   s32 sp1C;
@@ -232,7 +158,6 @@ void fn_801DB6C4(void *arg0, s32 arg1) {
     }
 }
 
-#pragma dont_inline on
 void fn_801DB7A0(void *arg0) {
  M2C_UNK fn_80096C94(s32);
  void fn_80096DC8(s32,s32,s32*,s32*);
@@ -354,13 +279,10 @@ void fn_801DB7A0(void *arg0) {
         break;
     }
 }
-#pragma dont_inline reset
 void *fn_801DBAC0(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
     void fn_801DBBC8();
     M2C_UNK fn_8009518C(void *, void *);
-    
-    
 
     fn_80093C3C(arg0, arg1, 0x100C);
     M2C_FIELD(arg0, void **, 0x10) = ((M2C_UNK *)lbl_80408388);
@@ -473,9 +395,7 @@ void fn_801DBD48(void *arg0) {
  void fn_801DBECC(void *);
     void fn_80096D40(s32,s32,f32 *);
     extern u8 lbl_8043B210[];
-    
-    
-    
+
     s32 a,b;
     f32 old,next,v;
     if(M2C_FIELD(arg0,s32 *,4)&0x2000) {
@@ -522,8 +442,7 @@ s32 fn_801DBF30(void *arg0,u32 *arg1,u32 *arg2){
  unsigned long strlen(const char*);
  s32 memcmp(const char*,const char*,s32);
  void fn_800179FC(void*,const char*,...);
- 
- 
+
  extern char *lbl_8056FC10;
  
  const u8 *entry,*selected;
@@ -624,8 +543,7 @@ void fn_801DC3C0(void *arg0) {
  s32 fn_80095D1C(s32);
  void fn_800179FC(void*,const char*,...);
  M2C_UNK fn_8009429C(void*,s32*);
- 
- 
+
  s32 fail;
  void (*cb)(s32,s32);
  void *argptr;
@@ -637,15 +555,11 @@ void fn_801DC3C0(void *arg0) {
  case -1:
  reset:
   M2C_FIELD(arg0,s32*,0x58)=-1;
-#pragma dont_inline on
   fn_801DBBF0(arg0);fn_801DBBC8(arg0);
-#pragma dont_inline off
   fail=-1;fn_8009429C(arg0,&fail);
   break;
  case 0:
-#pragma dont_inline on
   fn_801DBBF0(arg0);fn_801DBBC8(arg0);
-#pragma dont_inline off
   p=fn_8001787C(0x168);
   if(p)p=fn_800AEEC0(p,arg0,(char*)((u8 *)lbl_803C5788)+0x20,(char*)((u8 *)lbl_803C5788)+0x2D,1,0,0);
   M2C_FIELD(arg0,void**,0x98)=p;
@@ -710,7 +624,6 @@ void fn_801DC3C0(void *arg0) {
  }
 }
 
-#pragma global_optimizer reset
 void fn_801DC870(void *arg0) {
     M2C_UNK fn_801DBBF0(void *);
     M2C_UNK fn_8009429C(void *, s32 *);
@@ -747,13 +660,10 @@ void fn_801DC8B0(void *arg0) {
     f32 fn_80092C14(s32);
     u32 fn_80092B34(u64);
     void fn_8037EDD0(void*,void*,s32);
-                            
 
     u32 b1,b2,b4,b8;
         
     f32 x,y,old;
-
-
 
     u32 out1,out0;
     s32 v0,v1,t,a,b,c,d,e,f,g,h,j,k,l,m,n,o,q;
@@ -980,9 +890,7 @@ void *lbl_804083E0[0x4] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)fn_8
 #pragma fp_contract reset
 
 s32 fn_801DD798(void *arg0) {
-    
-    
-    
+
     f32 value;
 
     value = M2C_FIELD(arg0, f32 *, 0xB4);
@@ -1000,11 +908,7 @@ s32 fn_801DD798(void *arg0) {
 
 #pragma push
 #pragma opt_common_subs off
-static inline s32 WrapAngleDD7E4(s32 a) {
-    while (a > 0x8000) a -= 0x10000;
-    while (a < -0x8000) a += 0x10000;
-    return a;
-}
+
 #pragma opt_propagation off
 #define SGN7E4 (~0x7FFFFFFF)
 #define NW7E4(v, ok1,ok2,ok3,okA,okB, s24,s20,t,sg,u,ug, r24,r20,t2,u2,g2,w2,h2) \
@@ -1243,7 +1147,6 @@ void fn_801DD7E4(void *arg0, void *o, u32 arg2, f32 x, f32 y) {
     }
 }
 
-#pragma opt_propagation reset
 #pragma pop
 
 void fn_801DE120(void *arg0, s32 *arg1, s32 *arg2, f32 x) {
@@ -1273,7 +1176,6 @@ void fn_801DE210(s32 arg0, s32 arg1) {
 }
 
 #pragma global_optimizer off
-#pragma opt_common_subs off
 void fn_801DE220(void *arg0, s32 arg1) {
     void fn_801DEAE8(void *);
     void fn_801DE7F4(void *, s32, s32, s32, f32);
@@ -1284,8 +1186,7 @@ void fn_801DE220(void *arg0, s32 arg1) {
     M2C_UNK fn_80096C94(s32);
     
     extern u8 lbl_8043B210[];
-                
-                                                
+
     u8 buf[0x20];
     u8 alpha;
     u8 *p;
@@ -1379,11 +1280,8 @@ void fn_801DE220(void *arg0, s32 arg1) {
         }
     }
 }
-#pragma opt_common_subs reset
 #pragma global_optimizer reset
 
-#pragma push
-#pragma function_align 4
 void fn_801DE7F4(void *arg0,s32 arg1,s32 arg2,s32 arg3,f32 phase) {
 s32 fn_803A0C8C(s32,s32,f32);
 void fn_800B75A8(s32,s32,s32,s32,s32,s32,f32);
@@ -1420,7 +1318,6 @@ colors[n]=fn_803A0C8C(0xff8f4730,-0x5f94,blend);
 if(!negative){for(i=0;i<n;i++)fn_800B75A8(arg1,arg2+positions[i],arg2+positions[i+1],colors[i],colors[i+1],1,-0.300000012f);}
 else{for(i=0;i<n;i++)fn_800B75A8(arg1,arg2-positions[i],arg2-positions[i+1],colors[i],colors[i+1],1,-0.300000012f);}
 }
-#pragma dont_inline on
 void fn_801DEAE8(void *arg0) {
 M2C_UNK fn_8036E2B0(void);
 M2C_UNK fn_8036E3A4(void);
@@ -1475,10 +1372,7 @@ v[0].color=v[1].color=v[2].color=v[3].color=v[4].color=v[5].color=color;
 fn_8036E734(v,6,6);
 fn_8036E3A4();
 }
-#pragma dont_inline reset
 
-
-#pragma pop
 /* ---- the file's static initialiser (was auto/text_801DED7C.c) ---- */
 
 typedef struct Vec3 {
@@ -1491,12 +1385,10 @@ typedef struct Entry801DED7C {
 
 extern const Vec3 lbl_803C9750;
 
-
 static inline u32 swap32(u32 value) {
     return __lwbrx(&value, 0);
 }
 
-#pragma use_lmw_stmw on
 void fn_801DED7C(void) {
     *(u32 *) (((u8 *)lbl_80408070) + 0x9C) = swap32('SLPL');
     *(u32 *) (((u8 *)lbl_80408070) + 0xB8) = swap32('SLPR');
@@ -1509,8 +1401,6 @@ void fn_801DED7C(void) {
     ((Entry801DED7C *)((M2C_UNK *)lbl_80408288))[2].pos = (*(Vec3 *)((u8 *)lbl_804083E0));
     ((Entry801DED7C *)((M2C_UNK *)lbl_80408288))[3].pos = lbl_803C9750;
 }
-#pragma use_lmw_stmw reset
 
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B315C)(void) = fn_801DED7C;
-#pragma force_active reset

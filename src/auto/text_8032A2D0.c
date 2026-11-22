@@ -3,16 +3,10 @@
 typedef struct Vec2_8032B1C0 { f32 x, y; } Vec2_8032B1C0;
 typedef struct Pane8032B1C0 { u8 pad[0x4C]; f32 w, h; u8 pad2[0xCC-0x54]; u8 basePos; } Pane8032B1C0;
 void fn_80325CD0(const u64 *, const void *, s32 *);
-#pragma push
-#pragma dont_inline off
 static inline void Position2f32_80325630(f32 x, f32 y) { *(volatile f32 *)0xCC008000=x; *(volatile f32 *)0xCC008000=y; }
-#pragma pop
-typedef struct LayoutGroupList8032 { u32 count; void *next; void *prev; } LayoutGroupList8032;
-typedef struct LayoutGroupNode8032 { struct LayoutGroupNode8032 *next, *prev; } LayoutGroupNode8032;
-typedef struct LayoutGroupHead8032 { u32 count; LayoutGroupNode8032 node; } LayoutGroupHead8032;
+
 typedef struct { u32 a, b, c, d; } Resource80326;
-typedef struct { u32 words[12]; } MatrixWords8032;
-typedef struct AlphaState8032 { s32 changed, saved; } AlphaState8032;
+
 static inline f32 ByteFloat8032(u8 value, const f64 *bias) {
     union { f64 d; struct { u32 hi, lo; } w; } convert;
     convert.w.lo = value;
@@ -20,15 +14,13 @@ static inline f32 ByteFloat8032(u8 value, const f64 *bias) {
     return (f32)(convert.d - *bias);
 }
 typedef struct { u8 pad[0x50]; u8 b7:1; u8 b6:1; u8 rest:6; } Flags8032;
-#pragma cplusplus on
-extern "C" s32 MEMAllocFromAllocator(s32,s32);
-extern "C" void *fn_8032A2D0(void *,void *);
-extern "C" void *fn_8032B2C0(void *,void *,void *);
-extern "C" void *fn_8032B880(void *,void *,void *);
-extern "C" void *fn_8032CCD0(void *,void *,void *);
-extern "C" void *fn_80324FA0(void *,void *,void *);
+s32 MEMAllocFromAllocator(s32,s32);
+void *fn_8032A2D0(void *,void *);
+void *fn_8032B2C0(void *,void *,void *);
+void *fn_8032B880(void *,void *,void *);
+void *fn_8032CCD0(void *,void *,void *);
+void *fn_80324FA0(void *,void *,void *);
 
-#pragma cplusplus reset
 #pragma cplusplus on
 struct Type80326 { Type80326 *parent; u32 info; };
 extern Type80326 lbl_804E73D0[];
@@ -51,12 +43,6 @@ done:
 }
 #pragma cplusplus reset
 int fn_803311B0();
-#pragma cplusplus on
-struct Anim803269 {
- virtual void s0();
- virtual void set(void *, s32);
-};
-#pragma cplusplus reset
 
 static inline void SetPair8032(f32 *p, f32 x, f32 y) { p[0] = x; p[1] = y; }
 typedef union Color32 {
@@ -70,11 +56,7 @@ typedef struct {
     f32 y;
 } Pair32;
 typedef struct { f32 x,y,angle,sx,sy; } Transform32;
-typedef struct { u32 w0, w1; f32 f2; u32 w3, w4; } Entry8032;
-typedef struct { u8 b0, b1, b2, b3; } QuadByte8032;
-typedef struct { u8 b0, b1, b2, b3; u32 w1, w2; u8 b4, b5, b6, b7; } TexEntry8032;
-typedef void *(*VFn8032)(void *, u32, void *, s32);
-#pragma fp_contract off
+
 static inline void BuildMatrix32(f32 *out, f32 *in, Pair32 *origin, f32 c, f32 s) {
 f32 x=in[0]+origin->x, y=in[1]+origin->y;
 f32 nx=-origin->x, ny=-origin->y;
@@ -85,7 +67,6 @@ out[4]=d;out[5]=e;out[6]=z;
 out[3]=b*ny+(x+a*nx);out[7]=e*ny+(y+d*nx);
 out[8]=z;out[9]=z;out[10]=lbl_803D8448[7];out[11]=z;
 }
-#pragma fp_contract reset
 
 typedef struct {
     Pair32 v[4];
@@ -212,13 +193,7 @@ struct VObj80326 {
     virtual void s20(s32, s32, s32);
 };
 static inline void *Lookup80326(void *obj, s32 key) { return ((VObj80326 *)obj)->s13(key, 1); }
-struct VDtor80328 {
-    virtual void s0();
-    virtual void s1();
-    virtual void s2();
-    virtual void s3();
-    virtual void s4();
-};
+
 extern "C" {
 void fn_8000D810(void *);
 M2C_UNK MEMFreeToAllocator(s32, s32);
@@ -285,11 +260,9 @@ struct ListOwner8032 {
 };
 #pragma cplusplus reset
 
-#pragma dont_inline on
 s32 fn_80325120(void *arg0, s32 arg1);
 
 s32 fn_80325150(void *arg0, s32 arg1);
-#pragma dont_inline reset
 
 s32 fn_80325180(void *arg0);
 
@@ -301,159 +274,67 @@ void fn_80325210(void *arg0);
 
 void fn_80325260(void *arg0, u8 arg1);
 
-#pragma push
-#pragma optimize_for_size on
 void fn_803252F0(QuadBuf *arg0, u8 arg1);
-#pragma pop
-#pragma optimization_level 4
-#pragma optimization_level 4
-#pragma optimization_level 4
-#pragma optimize_for_size on
 void fn_803253F0(QuadBuf *arg0, const Quad32 *arg1, s32 arg2);
-#pragma optimize_for_size reset
 s32 fn_80325490(void *arg0, u8 arg1);
 
 void fn_80325500(void *arg0, void *arg1, u8 arg2);
 
 void fn_80325540(s32 arg0, s32 arg1);
 
-#pragma scheduling 7400
 void fn_80325630(s32 a, s32 b, s32 arg2, s32 c, Color32 *colors);
-#pragma scheduling reset
 
 #pragma cplusplus on
-extern "C" void fn_80325630(s32,s32,s32,s32,Color32 *);
-void fn_80325630(s32,s32,s32,s32,Color32 *);
-#pragma cplusplus off
+
 void fn_80325B90(s32 arg0, s32 arg1, s32 arg2, s32 arg3, Color32 *colors, u32 alpha);
 
-#pragma global_optimizer off
 void fn_80325CD0(const u64 *arg0, const void *arg1, s32 *arg2);
-#pragma global_optimizer reset
 void * fn_80325FB0(void *arg0);
 
 void * fn_80326030(void *arg0, s32 arg1);
 
-#pragma cplusplus on
 struct It80326 { void *p; It80326(void *q) : p(q) {} };
-#pragma cplusplus reset
-#pragma cplusplus on
-extern "C" void *memcpy(void *, const void *, unsigned long);
-#pragma cplusplus reset
-#pragma cplusplus off
+
 #pragma cplusplus off
 static inline void PushBack80326(s32 list, void *node) { s32 sp8; int fn_803311B0(); sp8 = list + 4; fn_803311B0(list, &sp8, node); }
-#pragma push
-#pragma global_optimizer off
-#pragma scheduling on
-#pragma push
-#pragma opt_loop_invariants off
-#pragma opt_lifetimes off
 void * fn_80326070(void *arg0, void *arg1, void *arg2);
-#pragma opt_lifetimes reset
-#pragma cplusplus off
-#pragma cplusplus off
-#pragma cplusplus reset
-#pragma cplusplus reset
-#pragma opt_lifetimes off
 void * fn_80326180(struct { void *vtbl; u8 pad[8]; u32 size; void *head; } *arg0, s32 arg1);
-#pragma opt_lifetimes reset
 
-#pragma push
-#pragma opt_strength_reduction off
-#pragma cplusplus on
-extern "C" void * fn_80326230(void *arg0, s32 arg1);
-#pragma cplusplus reset
-#pragma pop
+void * fn_80326230(void *arg0, s32 arg1);
 
-#pragma cplusplus reset
-
-#pragma cplusplus off
 void fn_80326300(s32 arg0, s32 arg1);
 
-#pragma cplusplus off
 void * fn_80326340(struct { u32 size; void *head; } *arg0, s32 arg1);
 
-#pragma inline_depth(3)
-#pragma push
-#pragma cplusplus on
-#pragma opt_lifetimes off
-extern "C" void fn_803263C0(void *arg0,s32 arg1);
-#pragma pop
+void fn_803263C0(void *arg0,s32 arg1);
 
-#pragma cplusplus off
 void fn_80326560(struct { u8 *vtbl; s32 unk4; void *next; void *prev; s32 unk10; s32 unk14; f32 unk18; f32 unk1C; u8 unk20; } *arg0);
 
-#pragma cplusplus on
-extern "C" void *fn_80326230(void *, s32);
-#pragma cplusplus on
-#pragma global_optimizer off
-extern "C" void * fn_803265A0(void *arg0, s32 arg1);
+void * fn_803265A0(void *arg0, s32 arg1);
 
-#pragma global_optimizer reset
-#pragma cplusplus off
-#pragma global_optimizer on
-#pragma dont_inline on
-#pragma scheduling 750
 s32 fn_803266D0(void *arg0, void *arg1, s32 arg2);
-#pragma scheduling reset
-#pragma dont_inline reset
-#pragma global_optimizer off
-#pragma global_optimizer reset
-#pragma cplusplus off
 
-#pragma dont_inline on
-#pragma global_optimizer off
-#pragma cplusplus on
-extern "C" void * fn_803269E0(s32 arg0, void *arg1, s32 arg2);
-#pragma cplusplus reset
-#pragma global_optimizer reset
-#pragma dont_inline reset
+void * fn_803269E0(s32 arg0, void *arg1, s32 arg2);
 
-#pragma cplusplus reset
+void fn_80326B30(void *arg0, s32 arg1);
 
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void fn_80326B30(void *arg0, s32 arg1);
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void fn_80326B60(void *arg0, s32 arg1);
-#pragma cplusplus reset
+void fn_80326B60(void *arg0, s32 arg1);
 
 #pragma cplusplus on
 extern "C" void fn_80326B90(VObj80326 *arg0);
 
-#pragma cplusplus on
 extern "C" void fn_80326BB0(void *arg0, s32 arg1, s32 arg2);
 
-#pragma cplusplus on
 extern "C" void fn_80326BE0(void *arg0);
 
-#pragma cplusplus on
 extern "C" void fn_80326C00(void *arg0);
 
-#pragma cplusplus on
 extern "C" void fn_80326C20(void *arg0);
 
 extern "C" void fn_80326C40(void *arg0, const void *arg1);
 
-#pragma cplusplus on
-#pragma global_optimizer off
 extern "C" void fn_80326CB0(void *arg0, s32 arg1);
-#pragma cplusplus reset
-#pragma global_optimizer reset
-extern "C" s32 MEMAllocFromAllocator(s32,s32);
-extern "C" void *fn_8032A2D0(void *,void *);
-extern "C" void *fn_8032B2C0(void *,void *,void *);
-extern "C" void *fn_8032B880(void *,void *,void *);
-extern "C" void *fn_8032CCD0(void *,void *,void *);
-extern "C" void *fn_80324FA0(void *,void *,void *);
+
 static inline void *New80326A(void *arg1) { void *p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0xD4); if(p){if(p)p=fn_8032A2D0(p,arg1);return p;}return 0; }
 static inline void *New80326B(void *arg1, Resource80326 r) { void *p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0xEC); if(p){if(p)p=fn_8032B2C0(p,arg1,&r);return p;}return 0; }
 static inline void *New80326C(void *arg1, Resource80326 r) { void *p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0x100); if(p){if(p)p=fn_8032B880(p,arg1,&r);return p;}return 0; }
@@ -461,121 +342,57 @@ static inline void *New80326D(void *arg1, Resource80326 r) { void *p=(void *)MEM
 static inline void *New80326E(void *arg1, Resource80326 r) { void *p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0xD4); if(p){if(p)p=fn_80324FA0(p,arg1,&r);return p;}return 0; }
 extern "C" void * fn_80326E60(u32 tag, void *arg1, Resource80326 *arg2);
 
-#pragma cplusplus reset
-#pragma global_optimizer reset
-
-#pragma cplusplus reset
-#pragma global_optimizer reset
-#pragma cplusplus on
-#pragma fp_contract off
-#pragma cplusplus on
-#pragma fp_contract off
-#pragma push
-#pragma opt_propagation off
 extern "C" void fn_80327060(f32 *out, const Transform32 *in);
-#pragma pop
-#pragma cplusplus off
-#pragma cplusplus reset
-extern "C" void GXSetIndTexMtx(s32,f32 *,s8);
+
 extern "C" void fn_80327180(s32 arg0, const f32 *in);
-
-#pragma fp_contract reset
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
 
 void fn_80327390(s32 *arg0);
 
-#pragma cplusplus on
-#pragma push
-#pragma opt_lifetimes on
-extern "C" void * fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2);
-#pragma pop
-#pragma cplusplus reset
+void * fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2);
 
-#pragma cplusplus on
-extern "C" void * fn_80328530(void *arg0, s32 arg1);
+void * fn_80328530(void *arg0, s32 arg1);
 
-extern const f32 lbl_803D8464[];
-#pragma opt_lifetimes off
-extern "C" void fn_803285E0(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, u32 arg6, u32 arg7, u8 arg_sp8, u8 arg_spC, u8 arg_sp10, u8 arg_sp14);
-#pragma opt_lifetimes reset
+void fn_803285E0(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, u32 arg6, u32 arg7, u8 arg_sp8, u8 arg_spC, u8 arg_sp10, u8 arg_sp14);
 
-#pragma cplusplus reset
 s32 fn_80328C80(void *arg0);
 
 u8 * fn_80328CA0(BitObj *arg0);
 
-#pragma push
-#pragma scheduling 750
 s32 fn_80328CC0(void *arg0);
-#pragma pop
 
 void fn_80328D20(BitObj *arg0, u32 arg1);
 
-#pragma cplusplus off
 void fn_80328DB0(BitObj *arg0, u32 arg1);
-#pragma cplusplus reset
 
 void fn_80328F10(BitObj *arg0, u8 arg1, s32 arg2);
 
 void fn_80328FA0(void *arg0, u8 arg1, const s32 *arg2);
 
-#pragma push
-#pragma opt_propagation off
 void fn_80329000(void *arg0, u32 arg1, s16 arg2);
-#pragma pop
 
-#pragma global_optimizer on
-#pragma opt_common_subs on
-#pragma inline_depth(0)
 s32 fn_803291C0(void *arg0, s32 arg1, u8 arg2);
-#pragma inline_depth reset
-#pragma opt_common_subs reset
-#pragma global_optimizer reset
 
-#pragma cplusplus on
-extern "C" void fn_80329FE0(s32 arg0, Handler *arg1);
+void fn_80329FE0(s32 arg0, Handler *arg1);
 #pragma cplusplus off
 
-#pragma opt_lifetimes off
 void fn_8032A000(struct { u8 pad[0x18]; u32 size; void *head; } *arg0, void *arg1);
-#pragma opt_lifetimes reset
 
 #pragma cplusplus on
 extern "C" void fn_8032A080(Handler *arg0);
-#pragma cplusplus off
 
-#pragma cplusplus on
 extern "C" void fn_8032A0A0(void *arg0);
-#pragma cplusplus off
 
 void fn_8032A120(s32 arg0, s32 arg1);
 
 void fn_8032A160(s32 arg0);
 
-#pragma cplusplus on
 extern "C" void fn_8032A170(VNode8032A *arg0, s32 arg1, s32 arg2);
 
-#pragma push
-#pragma sdata2_threshold 0
-#pragma cplusplus on
 extern "C" void fn_8032A1C0(Pair32 *out, BitObj *obj, u32 index);
-#pragma cplusplus on
-#pragma pop
 extern "C" const f32 lbl_803D8478[];
 extern "C" const f32 lbl_803D8490[];
 extern "C" void * lbl_80423F68[];
 extern "C" void strncpy(void *, void *, s32);
-#pragma cplusplus on
 extern "C" void *fn_8032A2D0(void *arg0, void *arg1) {
     u8 v;
 
@@ -613,11 +430,7 @@ extern "C" void *fn_8032A2D0(void *arg0, void *arg1) {
     return arg0;
 }
 
-#pragma opt_loop_invariants off
-#pragma opt_loop_invariants off
-#pragma cplusplus on
 #pragma global_optimizer off
-#pragma opt_loop_invariants off
 extern "C" void *fn_8032A3F0(void *arg0, s32 arg1) {
     extern void * lbl_80423F68[];
     struct It { void *p; } it, end, pos;
@@ -651,8 +464,6 @@ extern "C" void *fn_8032A3F0(void *arg0, s32 arg1) {
     return arg0;
 }
 #pragma global_optimizer reset
-#pragma opt_loop_invariants off
-#pragma cplusplus on
 
 #pragma cplusplus off
 void fn_8032A530(u8 *arg0, u8 *arg1) {
@@ -686,8 +497,6 @@ void fn_8032A580(void *arg0, void *arg1, void * __restrict arg2) {
  neg=d<0.0f;
  if(neg) {M2C_FIELD(arg0,f32 *,4)=-y; M2C_FIELD(arg0,f32 *,12)=-h;}
 }
-
-#pragma cplusplus off
 
 void fn_8032A650(s32 *arg0) {
     *arg0 = -1;
@@ -724,8 +533,7 @@ void fn_8032A6E0(void) {
 }
 
 #pragma cplusplus on
-extern "C" s32 fn_80325120(void *, s32);
-extern "C" s32 fn_80325150(void *, s32);
+
 #pragma push
 #pragma opt_common_subs off
 extern "C" void *fn_8032A6F0(void *arg0, s32 arg1, s32 arg2) {
@@ -751,7 +559,6 @@ extern "C" void *fn_8032A6F0(void *arg0, s32 arg1, s32 arg2) {
 }
 #pragma pop
 
-#pragma cplusplus on
 extern "C" void *fn_8032A7A0(void *arg0, s32 arg1, s32 arg2) {
     struct Obj { u8 pad[0x14]; void *head; u8 pad18[0x10]; void *child; };
     struct It { void *p; } it, end;
@@ -777,12 +584,6 @@ extern "C" void *fn_8032A7A0(void *arg0, s32 arg1, s32 arg2) {
     return NULL;
 }
 
-#pragma global_optimizer off
-#pragma cplusplus off
-#pragma global_optimizer off
-#pragma cplusplus off
-#pragma global_optimizer off
-#pragma cplusplus off
 #pragma global_optimizer off
 #pragma cplusplus off
 void fn_8032A860(void *arg0, void *arg1) {
@@ -855,7 +656,6 @@ node=M2C_FIELD(arg0,void**,0x14);
 while(node!=(u8*)arg0+0x14) {
 #pragma cplusplus on
 ((Handler*)((u8*)node-4))->v2((s32)arg1);
-#pragma cplusplus off
 node=M2C_FIELD(node,void**,0);
 }
 if(changed) {
@@ -863,18 +663,7 @@ M2C_FIELD(arg1,f32*,0x4C)=alpha;
 ((Flags8032*)arg1)->b6=saved;
 }
 }
-#pragma cplusplus on
 }
-#pragma global_optimizer reset
-#pragma global_optimizer reset
-#pragma global_optimizer reset
-#pragma global_optimizer reset
-#pragma global_optimizer reset
-#pragma global_optimizer reset
-#pragma global_optimizer reset
-#pragma global_optimizer reset
-#pragma global_optimizer reset
-#pragma global_optimizer reset
 #pragma global_optimizer reset
 extern "C" void fn_8032AB60(VNode8032A *arg0, s32 arg1) {
     void *node;
@@ -891,7 +680,6 @@ extern "C" void fn_8032AB60(VNode8032A *arg0, s32 arg1) {
     }
 }
 
-#pragma cplusplus on
 extern "C" Vec2_8032B1C0 fn_8032B1C0(const Pane8032B1C0 *);
 
 extern "C" void fn_8032ABF0(VNode8032A *arg0, void *arg1) {
@@ -906,7 +694,6 @@ extern "C" void fn_8032ABF0(VNode8032A *arg0, void *arg1) {
     }
 }
 
-#pragma cplusplus on
 extern "C" void fn_8032AC70(VNode8032A *arg0, s32 arg1) {
     void *node;
     void *end;
@@ -922,7 +709,6 @@ extern "C" void fn_8032AC70(VNode8032A *arg0, s32 arg1) {
     }
 }
 
-#pragma cplusplus on
 extern "C" void fn_8032AD00(void *arg0, s32 arg1) {
     struct It { void *p; } it, end;
     VObj80326 *child;
@@ -942,20 +728,11 @@ extern "C" void fn_8032AD00(void *arg0, s32 arg1) {
         }
     }
 }
-#pragma cplusplus reset
 
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
 extern "C" void fn_8032ADC0(s32 arg0, Handler *arg1) {
     arg1->v2(arg0);
 }
 
-#pragma cplusplus on
 extern "C" void fn_8032ADE0(VObj80326 *arg0, s32 arg1, s32 arg2) {
     void *node;
     void *end;
@@ -971,14 +748,10 @@ extern "C" void fn_8032ADE0(VObj80326 *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-#pragma cplusplus on
 extern "C" void fn_8032AE70(VObj80326 *arg0, s32 arg1) {
     arg0->s16(0, arg1);
 }
 
-#pragma cplusplus reset
-#pragma opt_loop_invariants on
-#pragma opt_loop_invariants on
 extern "C" void fn_8032AE90(ListOwner8032 *arg0, void *arg1) {
     struct It { void *p; } pos;
     void *cur;
@@ -998,15 +771,6 @@ extern "C" void fn_8032AE90(ListOwner8032 *arg0, void *arg1) {
         }
     }
 }
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
 
 #pragma cplusplus reset
 
@@ -1036,7 +800,6 @@ extern "C" void *fn_8032AF70(void *arg0, s32 arg1) {
     return NULL;
 }
 
-#pragma cplusplus on
 extern "C" void fn_8032AFF0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *found;
     VNode8032A *child;
@@ -1107,14 +870,11 @@ Vec2_8032B1C0 fn_8032B1C0(const Pane8032B1C0 *p) {
 
 #pragma cplusplus reset
 
-#pragma cplusplus reset
-
 s32 fn_8032B2A0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x28);
 }
 
 M2C_UNK fn_80325E70(u8 *arg0, s32 arg1, s32 arg2);
-
 
 /* stripped by the game's linker: its literal 1/255 ends the file's pool (0x803D8494) */
 f32 fn_8032A2D0_stripped(f32 alpha) {
@@ -1122,9 +882,6 @@ f32 fn_8032A2D0_stripped(f32 alpha) {
     return inv255 * alpha;
 }
 
-#pragma push
-#pragma cplusplus off
-#pragma explicit_zero_data on
 extern unsigned char __RTTI__Q36nw4hbm3lyt4Pane[];
 extern void fn_80318E60();
 void *lbl_80423F68[26] = {
@@ -1136,12 +893,9 @@ void *lbl_80423F68[26] = {
     &fn_8032AE90, &fn_8032AF70, &fn_8032AFF0, &fn_8032B2A0,
     &fn_8032B0B0, 0
 };
-#pragma pop
 
 /* ---- the former auto/text_8032B2B0.c: this file's static initialiser (.ctors), the last function of the file:
    Pane::typeInfo = RuntimeTypeInfo(NULL). */
-#pragma push
-#pragma cplusplus off
 void *lbl_804E73C0[1]; /* Pane::typeInfo (.bss) */
 
 void fn_8032B2B0(void) {
@@ -1150,4 +904,3 @@ void fn_8032B2B0(void) {
 
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B31D4)(void) = (void (*)(void))fn_8032B2B0;
-#pragma pop

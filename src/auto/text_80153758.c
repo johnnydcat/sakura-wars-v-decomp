@@ -2,19 +2,11 @@
 #include "common.h"
 #pragma readonly_strings on
 #pragma pool_strings on
-static inline s32 ActorStateBlocked(void *self) {
-    if (M2C_FIELD(self, u32 *, 4) & 0x40000000) return 1;
-    if (M2C_FIELD(self, s32 *, 0x4C) == 8) return 1;
-    return 0;
-}
-typedef struct Vec4_801552D0 { f32 x, y, z, w; } Vec4_801552D0;
 
 typedef struct Motion80156A84 {
     s32 type;
     f32 a,b,c,x,y;
 } Motion80156A84;
-
-extern const f32 lbl_80572FF0;
 
 #pragma cplusplus on
 struct ObjBase {
@@ -23,18 +15,9 @@ struct ObjBase {
 struct DelObj : ObjBase {
     virtual ~DelObj();
 };
-struct OwnerObj {
-    u8 pad0[0x194];
-    DelObj *list194[7];
-    u8 pad1[0x1D4 - 0x1B0];
-    DelObj *list1D4[6];
-};
-static inline void DeleteSlot55A90(DelObj **slot) { if (*slot) { delete *slot; *slot = 0; } }
-static inline void DeleteOwnerSlot55A90(OwnerObj *owner) { if (owner->list1D4[0]) { delete owner->list1D4[0]; owner->list1D4[0] = 0; } }
+
 extern "C" void fn_8000D82C(void *);
-extern "C" void fn_801559E4(void *arg0);
-extern "C" void fn_80155DF0(void *arg0);
-extern "C" void fn_80156BDC(void *arg0);
+
 extern "C" M2C_UNK fn_8000ECA8(const char *, ...);
 extern "C" M2C_UNK fn_8014B6A0(void);
 extern "C" M2C_UNK fn_80164E5C(s32);
@@ -46,31 +29,6 @@ struct TagObj : ObjBase {
 };
 #pragma cplusplus off
 
-extern const char lbl_803C01DC[];
-
-extern const f32 lbl_80573008;
-static inline f32 GaugeRatio801566A4(s16 *p, f32 hi, f32 lo) {
-    f32 fn_80381560(s32);
-    s32 maximum = p[0];
-    f32 ratio;
-    if (maximum <= 0) {
-        ratio = lbl_80573008;
-    } else {
-        s32 current = p[1];
-        f32 denom = fn_80381560(maximum);
-        ratio = fn_80381560(current) / denom;
-        if (ratio > hi) ratio = hi;
-        if (ratio < lo) ratio = lo;
-    }
-    return ratio;
-}
-
-
-void fn_80153758(s32 arg0);
-
-void fn_80153760(s32 arg0);
-
-#pragma function_align 4
 void *fn_80153768(void *arg0, s32 arg1, s32 arg2, u32 *arg3, u32 arg4, u32 arg5) {
     M2C_UNK fn_8014B41C(void *,s32,s32,s32);
     
@@ -99,7 +57,6 @@ void *fn_80153768(void *arg0, s32 arg1, s32 arg2, u32 *arg3, u32 arg4, u32 arg5)
     return arg0;
 }
 #pragma push
-#pragma auto_inline off
 M2C_UNK fn_80153940(s32 arg0, s32 arg1) {
     void fn_80154FC4(void *);
     M2C_UNK fn_8014B4FC(void *, s32);
@@ -198,7 +155,6 @@ void fn_801539C8(void *arg0) {
             key = __lwbrx(&tagA, 0);
 #pragma cplusplus on
             res = ((TagObj *)last)->find(key);
-#pragma cplusplus reset
             fn_80164F2C(last, M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void **, 0x10), res);
             y = fn_80372FDC();
             y = (y * lbl_80572FA8 - lbl_80572FAC) - lbl_80572FB0 - lbl_80572FB4 * M2C_FIELD(arg0, f32 *, 0x33C);
@@ -212,9 +168,7 @@ void fn_801539C8(void *arg0) {
         } else {
             tagB = 0x534C5443;
             key = __lwbrx(&tagB, 0);
-#pragma cplusplus on
             res = ((TagObj *)first)->find(key);
-#pragma cplusplus reset
             fn_80164F2C(first, M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void **, 0x10), res);
             y = fn_80372FDC();
             y = (y * lbl_80572FA8 - lbl_80572FAC) - lbl_80572FB0;
@@ -258,7 +212,6 @@ if ((M2C_FIELD(arg0,u32 *,4)&0x40000000) || M2C_FIELD(arg0,s32 *,0x4c)==8) retur
 fn_8014B5B4(arg0);
 }
 
-#pragma global_optimizer on
 void fn_80153D84(void *arg0) {
     s32 off;
     u32 i;
@@ -270,9 +223,7 @@ void fn_80153D84(void *arg0) {
         }
     }
 }
-#pragma global_optimizer reset
 
-#pragma global_optimizer off
 void fn_80153E1C(void *arg0) {
 M2C_UNK fn_8014B7F0();
 if ((M2C_FIELD(arg0,u32 *,4)&0x40000000) || M2C_FIELD(arg0,s32 *,0x4c)==8 || M2C_FIELD(arg0,volatile s32 *,0x4c)==0) return;
@@ -335,7 +286,6 @@ M2C_FIELD(arg0,u32*,0x338)=next;M2C_FIELD(arg0,f32*,0x33C)=fn_80381588(next);
 }
 #pragma global_optimizer reset
 
-#pragma global_optimizer on
 #pragma opt_common_subs off
 void fn_801541F8(void *arg0, s32 arg1) {
     typedef struct Motion801541F8 {
@@ -649,10 +599,7 @@ void fn_801541F8(void *arg0, s32 arg1) {
         }
     }
 }
-#pragma opt_common_subs reset
-#pragma global_optimizer reset
 
-#pragma global_optimizer reset
 void fn_80154E14(void *arg0) {
     typedef struct Motion80154E14 {
         s32 type;
@@ -777,88 +724,7 @@ void fn_801550F4(s32 arg0, s32 arg1) {
     fn_80153940(arg0 - 0x34, arg1);
 }
 
-void * fn_801550FC(void *arg0, s32 arg1, s32 arg2);
-
-void fn_80155170(void *arg0);
-
-void fn_80155180(void *arg0);
-
-void fn_801551D4(void *arg0);
-
-void fn_80155278(void *arg0);
-
-void fn_801552CC(void *arg0);
-
-void fn_801552D0(void *arg0);
-
-void fn_80155788(void *arg0);
-
-M2C_UNK fn_80155844(s32 arg0, s32 arg1);
-
-#pragma cplusplus off
-
-#pragma dont_inline on
-void fn_801558AC(s32 arg0, s32 arg1);
-
-void * fn_801558B4(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-
-#pragma dont_inline off
-
-void * fn_8015598C(void *arg0, s32 arg1);
-
-#pragma cplusplus on
-void fn_801559E4(void *arg0);
-
-#pragma cplusplus off
-void fn_80155A90(void *arg0);
-void fn_80155DCC(void *arg0);
-
-#pragma cplusplus on
-void fn_80155DF0(void *arg0);
-#pragma cplusplus reset
-#pragma cplusplus off
-void fn_80155E9C(void *arg0);
-
-void fn_80155EC8(void *arg0, s32 arg1);
-
-
-#pragma opt_strength_reduction on
-void fn_80155F00(void *arg0);
-#pragma cplusplus on
-#pragma cplusplus reset
-#pragma cplusplus on
-#pragma cplusplus reset
-#pragma cplusplus on
-#pragma cplusplus reset
-#pragma cplusplus on
-#pragma cplusplus reset
-#pragma opt_strength_reduction reset
-void fn_801566A4(void *arg0, void *arg1, void **arg2);
-#pragma cplusplus on
-#pragma cplusplus reset
-#pragma cplusplus on
-#pragma cplusplus reset
-#pragma cplusplus on
-#pragma cplusplus reset
-#pragma cplusplus on
-#pragma cplusplus reset
-
-void fn_80156A84(void *arg0);
-
-#pragma cplusplus on
-void fn_80156BDC(void *arg0);
-
-#pragma cplusplus on
-extern "C" void fn_80156C54(void *arg0,s32 arg1);
-#pragma cplusplus reset
-
-extern "C" s32 fn_80156D7C(void *arg0, s32 arg1);
-
-#pragma cplusplus reset
-
-
 /* data (moved from auto_data/data_80402370.c) */
-#pragma cplusplus off
 extern void fn_803ABC60();
 extern void fn_803ABC64();
 extern void fn_803ABC78();
@@ -868,7 +734,6 @@ extern void fn_803ABC88();
 extern void fn_800074F8();
 extern void fn_8019A3D0();
 extern void fn_800F0240();
-#pragma explicit_zero_data on
 void *lbl_80402370[20] = {
     0, 0, &fn_80153940, &fn_803ABC60,
     &fn_803ABC64, &fn_801539C8, &fn_80153D60, &fn_80153D84,
@@ -876,12 +741,8 @@ void *lbl_80402370[20] = {
     &fn_803ABC88, &fn_800074F8, 0, 0,
     &fn_801550F4, &fn_8019A3D0, &fn_800F0240, 0
 };
-#pragma explicit_zero_data reset
-#pragma cplusplus reset
 
 /* data (moved from auto_data/sdata2_80572F98.c) */
-#pragma cplusplus off
-#pragma explicit_zero_data on
 const f32 lbl_80572F98 = 0.0f;
 const f32 lbl_80572F9C = 8.0f;
 const f32 lbl_80572FA0 = 272.0f;
@@ -903,12 +764,7 @@ const f32 lbl_80572FDC = -22.0f;
 const f32 lbl_80572FE0 = -8.0f;
 const f32 lbl_80572FE4 = -6.0f;
 const f32 lbl_80572FE8 = 30.0f;
-#pragma explicit_zero_data reset
-#pragma cplusplus reset
 
-#pragma push
-#pragma cplusplus off
-#pragma explicit_zero_data on
 s32 lbl_8056F4E0 = -10197916;
 s32 lbl_8056F4E4 = -1;
 s32 lbl_8056F4E8 = -10197916;
@@ -917,4 +773,3 @@ s32 lbl_8056F4F0 = -4919041;
 s32 lbl_8056F4F4 = -4919041;
 s32 lbl_8056F4F8 = -4919041;
 s32 lbl_8056F4FC = -4919041;
-#pragma pop

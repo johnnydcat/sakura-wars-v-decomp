@@ -53,18 +53,8 @@ typedef struct VOwner {
     VObject *child3;
 } VOwner;
 
-#pragma push
 #pragma readonly_strings on
-#pragma cplusplus off
-void *fn_801D1C68(void *arg0, s32 arg1);
-void fn_801D1DA4(void *arg0, void *arg1, char *arg2);
-void fn_801D1ED0(void *arg0);
-void fn_801D1F3C(void *arg0);
-void fn_801D1FD8(void *arg0);
-void fn_801D2020(void *arg0);
-void fn_801D2100(void *arg0);
-#pragma cplusplus reset
-#pragma cplusplus off
+
 extern void fn_800074F8();
 extern void fn_80093DC0();
 extern void fn_80093E54();
@@ -76,15 +66,11 @@ extern void fn_803ABC78();
 extern void fn_803ABC7C();
 extern void fn_803ABC80();
 extern void fn_803ABC88();
-#pragma cplusplus reset
 void *lbl_80407520[0x19] = { (void *)0x00000001, (void *)"start", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000002, (void *)"stop", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000003, (void *)"load", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x100E1000, (void *)"display", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
-#pragma pop
 void *fn_801D1C10(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
     void fn_801D1CD4();
     M2C_UNK fn_8009518C(void *, void *);
-    
-    
 
     fn_80093C3C(arg0, arg1, 0x100E);
     M2C_FIELD(arg0, void **, 0x10) = ((M2C_UNK *)lbl_80407608);
@@ -96,7 +82,6 @@ void *fn_801D1C10(void *arg0, M2C_UNK arg1) {
 void *fn_801D1C68(void *arg0, s32 arg1) {
     M2C_UNK fn_80093D04(void *, s32);
     M2C_UNK fn_80017884(void *);
-    
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 0x10) = ((M2C_UNK *)lbl_80407608);
@@ -231,7 +216,6 @@ void fn_801D1F3C(void *arg0) {
     }
 }
 
-#pragma dont_inline on
 void fn_801D1FD8(void *arg0) {
     void fn_801D1CD4(void *);
     void fn_8009429C(void *, s32 *);
@@ -286,7 +270,6 @@ void fn_801D2020(void *arg0) {
     }
 }
 
-#pragma global_optimizer on
 #pragma fp_contract off
 void fn_801D2100(void *arg0) {
 M2C_UNK fn_80095D1C(M2C_UNK);void fn_8009429C(void*,s32*);
@@ -322,7 +305,6 @@ M2C_FIELD(arg0,s32*,0x58)=15;
 {void *child=M2C_FIELD(arg0,void**,0x9c);if(child){
 #pragma cplusplus on
 ((Obj*)child)->destroy();
-#pragma cplusplus reset
 M2C_FIELD(arg0,void**,0x9c)=0;}}
 str=0;fn_803AC664(&str,lbl_803C4EE0+0x33,M2C_FIELD(arg0,s32*,0xa4));
 p=fn_8001787C(0x48);
@@ -336,9 +318,7 @@ if(status&0x80000000)break;
 if((status&0x40000000)||!(status&0x20000000)){
 fn_800179FC(arg0,lbl_803C4EE0+0x1d,M2C_FIELD(arg0,s32*,0xa4));
 {void *child=M2C_FIELD(arg0,void**,0x9c);if(child){
-#pragma cplusplus on
 ((Obj*)child)->destroy();
-#pragma cplusplus reset
 M2C_FIELD(arg0,void**,0x9c)=0;}}
 error16=-1;fn_8009429C(arg0,&error16);break;
 }
@@ -375,8 +355,6 @@ void *lbl_80407654[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)fn_8
 void *lbl_80407660[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)fn_801D2020 };
 void *lbl_8040766C[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)fn_801D2100 };
 
-
-
 #pragma pop
 /* ---- the file's static initialiser (was auto/text_801D25BC.c) ---- */
 
@@ -396,8 +374,6 @@ typedef struct {
     u8 pad[0xC4];
 } Table801D25BC;
 
-
-#pragma use_lmw_stmw on
 void fn_801D25BC(void) {
     extern const S3 lbl_803C9750;
 
@@ -407,18 +383,13 @@ void fn_801D25BC(void) {
     (*(Table801D25BC *)((M2C_UNK *)lbl_80407520)).entries[3].v = (*(S3 *)((u8 *)lbl_8040766C));
     (*(Table801D25BC *)((M2C_UNK *)lbl_80407520)).entries[4].v = lbl_803C9750;
 }
-#pragma use_lmw_stmw reset
 
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B3148)(void) = (void (*)(void))fn_801D25BC;
 #pragma force_active reset
 
-#pragma push
-#pragma cplusplus off
-#pragma explicit_zero_data on
 const char lbl_803C4EE0[72] = 
     "def+ADV/CAMERA\0"
     "ADV_PHOTO.BFX\0"
     "photoId %d not found.\0"
     "ADV_PHOTO_%04d.HTX\0\0";
-#pragma pop

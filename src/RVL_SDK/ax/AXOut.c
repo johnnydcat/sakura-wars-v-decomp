@@ -73,11 +73,6 @@ static u32 __AXOutBuffer[OUT_RING_MAX][AX_SAMPLES_PER_FRAME] ALIGN(32);
 static DSPTask __AXDSPTask ALIGN(32);
 static u8 __AXDramImage[64] ALIGN(32);
 
-static void __AXDSPInitCallback(DSPTask* task);
-static void __AXDSPResumeCallback(DSPTask* task);
-static void __AXDSPDoneCallback(DSPTask* task);
-static void __AXDSPRequestCallback(DSPTask* task);
-
 u32 fn_8035BED0(void) {
     AXPROFILE* current;
     u32 cycles;
@@ -178,13 +173,11 @@ void fn_8035C130(void) {
 }
 
 static void __AXDSPInitCallback(DSPTask* task) {
-#pragma unused(task)
 
     __AXDSPInitFlag = TRUE;
 }
 
 static void __AXDSPResumeCallback(DSPTask* task) {
-#pragma unused(task)
 
     u32 cycles;
 
@@ -203,14 +196,12 @@ static void __AXDSPResumeCallback(DSPTask* task) {
 }
 
 static void __AXDSPDoneCallback(DSPTask* task) {
-#pragma unused(task)
 
     __AXDSPDoneFlag = TRUE;
     OSWakeupThread(&__AXOutThreadQueue);
 }
 
 static void __AXDSPRequestCallback(DSPTask* task) {
-#pragma unused(task)
 }
 
 void __AXOutInitDSP(void) {

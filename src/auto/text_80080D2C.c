@@ -12,36 +12,13 @@ extern void fn_803ABC7C();
 extern void fn_803ABC80();
 extern void fn_803ABC88();
 extern void *lbl_803E8F20[16];
-extern u8 lbl_803E8FC4[];
-extern const f32 lbl_80571950,lbl_80571954,lbl_80571958,lbl_8057195C,lbl_80571960,lbl_80571964,lbl_80571968;
+
 extern u8 lbl_8043B210[96];
 
 f32 fn_8039E128(f32);
 
-#pragma cplusplus on
-struct ObjBase {
-    u8 pad[0x10];
-};
-struct Obj : ObjBase {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual void slot4();
-    virtual void slot5();
-    virtual void slot6();
-    virtual void slot7();
-    virtual void slot8();
-    virtual void slot9();
-    virtual void slot10();
-    virtual void destroy();
-};
-extern "C" void fn_80081468(void *arg0, void *arg1);
-#pragma cplusplus reset
-
 void *fn_80080D2C(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
-    
 
     fn_80093C3C(arg0, arg1, 0x118);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803E8F20;
@@ -145,7 +122,6 @@ s32 fn_80080FB0(void *arg0, u32 arg1) {
 }
 
 void *fn_8008101C(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4) {
-    
 
     M2C_FIELD(arg0, s32 *, 0x28) = arg1;
     M2C_FIELD(arg0, s32 *, 0) = arg2;
@@ -178,7 +154,6 @@ s32 fn_800810A8(void *arg0) {
 }
 
 void fn_800810D0(void *arg0) {
-#pragma dont_inline on
 #pragma fp_contract off
  s32 fn_80095D1C(s32);
  void *fn_8007F9D4(s32,s32);
@@ -208,7 +183,6 @@ void fn_800810D0(void *arg0) {
  }
 }
 
-#pragma fp_contract reset
 M2C_UNK fn_80081260(void *arg0) {
     s32 fn_80095D1C(s32);
     void *fn_8007F9D4(s32, s32);
@@ -237,36 +211,10 @@ M2C_UNK fn_80081260(void *arg0) {
     }
 }
 
-void * fn_80081320(void *arg0, M2C_UNK arg1);
-
-void * fn_80081378(void *arg0, s32 arg1);
-
-#pragma dont_inline on
-void fn_800813E4(void *arg0);
-
-void fn_800813F0(void *arg0);
-
-#pragma cplusplus on
-void fn_80081468(void *arg0, void *arg1);
-#pragma cplusplus reset
-
-#pragma dont_inline off
-
-void fn_800814D8(void *arg0);
-
-void fn_80081504(void *arg0);
-
-void fn_8008154C(void *arg0);
-
-void fn_800818E4(void *arg0);
-
 /* .data 0x803E8F20-0x803E8F60 */
-#pragma push
-#pragma cplusplus off
 void *lbl_803E8F20[16] = {
     0, 0, &fn_80080D7C, &fn_80093E54,
     &fn_803ABC64, &fn_80080E10, &fn_803ABC6C, &fn_803ABC70,
     &fn_803ABC74, &fn_80080EBC, &fn_803ABC7C, &fn_803ABC80,
     &fn_803ABC88, &fn_800074F8, &fn_8006B61C, &fn_80093DC0
 };
-#pragma pop

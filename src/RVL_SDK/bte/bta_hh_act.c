@@ -54,8 +54,6 @@
  * local function declarations
  */
 
-static void bta_hh_sdp_cback(UINT16 result, UINT16 attr_mask, tHID_DEV_SDP_INFO* sdp_rec);
-
 static void bta_hh_cback(UINT8 dev_handle, UINT8 event, UINT32 data, BT_HDR* pdata);
 static tBTA_HH_STATUS bta_hh_get_trans_status(UINT32 result);
 static char const* bta_hh_get_w4_event(UINT16 event);

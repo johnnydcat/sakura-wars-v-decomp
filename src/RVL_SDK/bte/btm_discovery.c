@@ -23,8 +23,6 @@
  * local function declarations
  */
 
-static void btm_disc_compl_cb(UINT16 result);
-
 /*******************************************************************************
  * functions
  */

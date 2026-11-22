@@ -59,8 +59,6 @@ volatile void* __cpReg = NULL;
 volatile void* __peReg = NULL;
 volatile void* __memReg = NULL;
 
-static void EnableWriteGatherPipe(void);
-
 static GXTlutRegion* __GXDefaultTlutRegionCallback(u32);
 static GXTexRegion* __GXDefaultTexRegionCallback(const GXTexObj*, GXTexMapID);
 

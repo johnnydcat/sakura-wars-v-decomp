@@ -5,7 +5,6 @@
 #include "revolution/os.h"
 #include "revolution/os/OSBootInfo.h"
 
-
 extern DVDErrorInfo __ErrorInfo;
 static DVDCommandBlock* executing;
 
@@ -139,13 +138,12 @@ void StampIntType(u32 intType) {
 
 static void stateDownRotation(DVDCommandBlock*);
 static void stateGettingError(void);
-static void fn_803046D0(void);
+
 static void fn_80307250(void);
 static void stateGoToRetry(void);
 static void stateBusy(DVDCommandBlock*);
 static void stateReadingTOC(DVDCommandBlock*);
-static void stateCheckID2a(DVDCommandBlock*);
-static void stateCheckID3(DVDCommandBlock*);
+
 static void stateReadingPartitionInfo(DVDCommandBlock*);
 static void stateOpenPartition(DVDCommandBlock*);
 static void stateOpenPartition2(DVDCommandBlock*);
@@ -164,19 +162,17 @@ static void cbForStateCheckID3(u32);
 static void cbForStateGettingError(u32);
 static void cbForUnrecoveredErrorRetry(u32);
 static void cbForUnrecoveredError(u32);
-static void cbForStateMotorStopped(u32);
+
 static void fn_80307B20(u32);
-static void cbForStateError(u32);
+
 static void cbForStateDownRotation(u32);
 static void fn_80306A30(u32);
-static void cbForStoreErrorCode1(s32, DVDCommandBlock*);
-static void cbForStoreErrorCode2(s32, DVDCommandBlock*);
+
 static void stateCheckID2(DVDCommandBlock*);
 static void cbForStateCoverClosed(u32);
 static void cbForStateOpenPartition(u32);
 
 static void CoverAlarmHandler(OSAlarm*, OSContext*);
-static void ResetAlarmHandler(OSAlarm*, OSContext*);
 
 void DVDInit(void) {
     DVDDiskID* id;
@@ -959,8 +955,6 @@ static void ResetAlarmHandler(OSAlarm* alarm, OSContext* context) {
     }
 }
 
-#pragma push
-#pragma opt_lifetimes off  /* as the game built it */
 static void fn_80306A30(u32 intType) {
     if (intType == 16) {
         stateTimeout();
@@ -982,16 +976,12 @@ static void fn_80306A30(u32 intType) {
         stateGettingError();
     }
 }
-#pragma pop
-
 
 static void stateDownRotation(DVDCommandBlock* block) {
     fn_8030C880(0);
     fn_803044A0(37, 0, 0);
     DVDLowSetMaximumRotation(0x20000, cbForStateDownRotation);
 }
-
-static void stateCoverClosed_CMD(DVDCommandBlock*);
 
 static void cbForStateDownRotation(u32 intType) {
     StampIntType(intType);
@@ -1030,7 +1020,6 @@ static void stateCoverClosed_CMD(DVDCommandBlock* block) {
     }
 }
 
-void __DVDShowFatalMessageForSystem(u32 command, u32 intType);
 static void stateMotorStopped(void) {
     MotorState = 1;
 
@@ -2040,7 +2029,6 @@ BOOL DVDCancelAllAsync(DVDCBCallback callback) {
 /* this SDK's DVDCancelAll and its callback (the game names them fn_80308CE0, fn_80308E20) */
 static void fn_80308E20(s32 result, DVDCommandBlock* block);
 
-
 s32 fn_80308CE0(void) {
     BOOL result;
     BOOL enabled;
@@ -2236,7 +2224,6 @@ void __DVDPrepareReset(void) {
 }
 
 BOOL fn_8030C9F0(const OSAlarm*);
-static void fn_80307250(void);
 
 BOOL __DVDTestAlarm(const OSAlarm* alarm) {
     if (alarm == &ResetAlarm) {
@@ -2258,7 +2245,4 @@ static BOOL __DVDLowBreak(void) {
     Breaking = TRUE;
     return TRUE;
 }
-
-
-
 

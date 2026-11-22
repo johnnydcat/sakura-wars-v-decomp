@@ -1,14 +1,10 @@
 /* Functions from 0x80076DB4 to 0x80078680, a part of text_80076DB4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#pragma cplusplus off
 void fn_80076E60(void *arg0);
 void *fn_80077424(void *arg0, s32 arg1);
-void *fn_8007752C(u8 *arg0, s32 arg1);
-void fn_800776B4(void *arg0);
-#pragma cplusplus reset
+
 extern void *lbl_803E8588[];
 extern void *lbl_803E8698[];
-#pragma cplusplus off
 extern void fn_800074F8();
 extern void fn_803ABC60();
 extern void fn_803ABC64();
@@ -20,9 +16,8 @@ extern void fn_803ABC78();
 extern void fn_803ABC7C();
 extern void fn_803ABC80();
 extern void fn_803ABC88();
-#pragma cplusplus reset
 void *lbl_803E8588[0xE] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_80077424, (void *)fn_80076E60, (void *)fn_803ABC64, (void *)fn_803ABC68, (void *)fn_803ABC6C, (void *)fn_803ABC70, (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_800074F8 };
-static inline void DecrementCounter(s32 *counter) { --*counter; }
+
 typedef struct ObjBits {
     u32 unk0;
     u32 flag31 : 1;
@@ -32,47 +27,14 @@ typedef struct ObjBits {
     u32 flag13 : 1;
     u32 pad2 : 13;
 } ObjBits;
-#pragma global_optimizer off
-static inline void SetObjectFlags(void *obj, u32 mask) {
-M2C_FIELD(obj,u32*,4) |= mask;
-}
-static inline void ClearObjectFlags(void *obj, u32 mask) {
-M2C_FIELD(obj,u32*,4) &= ~mask;
-}
-#pragma global_optimizer reset
+
 M2C_UNK fn_8037D0E8(void *, s32);
-static inline void RefRelease(void *obj) {
-    if (obj != NULL) {
-        s32 count = M2C_FIELD(obj, s32 *, 8) - 1;
-        M2C_FIELD(obj, s32 *, 8) = count;
-        if (count == 0) {
-            fn_8037D0E8(obj, 0);
-        }
-    }
-}
-static inline void RefAssign(void **dst, void *src) {
-    RefRelease(*dst);
-    if (src != NULL) {
-        M2C_FIELD(src, s32 *, 8)++;
-    }
-    *dst = src;
-}
-static inline void RefSet(void **dst, void **src) {
-    void *obj;
-    RefRelease(*dst);
-    obj = *src;
-    if (obj != NULL) {
-        M2C_FIELD(obj, s32 *, 8)++;
-    }
-    *dst = obj;
-}
+
 #define REF_RELEASE(o) do { void *ref_ = (o); if (ref_ != NULL) { s32 cnt_ = M2C_FIELD(ref_, s32 *, 8) - 1; M2C_FIELD(ref_, s32 *, 8) = cnt_; if (cnt_ == 0) fn_8037D0E8(ref_, 0); } } while (0)
 #define REF_SET(dst, src) do { void *new_; REF_RELEASE(dst); new_ = (src); if (new_ != NULL) M2C_FIELD(new_, s32 *, 8)++; (dst) = new_; } while (0)
 #define REF_STR(o) ((o) != NULL ? (void *)((u8 *)(o) + 0xC) : lbl_8056FC10)
 extern void *lbl_8056FC10;
-static inline void *RefStr(void *obj) {
-    return obj != NULL ? (u8 *)obj + 0xC : lbl_8056FC10;
-}
+
 extern u8 *lbl_8056FE00;
 static inline u32 Swap32_8007823C(u32 x) {
 return ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
@@ -115,8 +77,6 @@ void *fn_80076DB4(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0) {
     M2C_UNK fn_800177E8();
     void fn_8007711C(void *, s32);
     f32 fn_8007738C();
-    
-    
 
     fn_800177E8();
     M2C_FIELD(arg0, f32 *, 0x3C) = farg0;
@@ -131,10 +91,8 @@ void *fn_80076DB4(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0) {
     return arg0;
 }
 
-#pragma opt_propagation off
 void fn_80076E60(void *arg0) {
 f32 fn_800773EC(); f32 fn_8007738C(); f32 fn_80077330(void *); f32 fn_800772DC(void *);
-
 
 s32 flags, mode;
 f32 value;
@@ -186,7 +144,6 @@ M2C_FIELD(arg0,volatile u32*,4)&=~0x8000;
 flags=M2C_FIELD(arg0,s32*,4);
 if((flags&0x4000) && !(flags&0x8000)) M2C_FIELD(arg0,volatile u32*,4)|=0x2000;
 }
-#pragma opt_propagation reset
 
 s32 fn_80077060(void *arg0) {
     extern s32 lbl_8056FDF0;
@@ -259,7 +216,6 @@ s32 fn_800772C8(void *arg0) {
     return ((u32) M2C_FIELD(arg0, u32 *, 4) >> 0xDU) & 1;
 }
 
-#pragma dont_inline on
 f32 fn_800772D4(void) {
     
     return 4.0f;
@@ -276,11 +232,7 @@ f32 fn_80077330(void *arg0) {
 
 f32 fn_8007738C(void) {
     f32 fn_8039E128(f32);
-    
-    
-    
-    
-    
+
     f32 var_f1;
 
     if (fn_8039E128(1.0f) <= 0.699999988f) {
@@ -296,8 +248,6 @@ f32 fn_800773EC(void) {
     return (f32) lbl_8043B210[0] * M2C_FIELD(lbl_8043B210, f32 *, 0x44);
 }
 
-#pragma dont_inline off
-
 void *fn_80077424(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
@@ -311,10 +261,6 @@ void *fn_80077424(void *arg0, s32 arg1) {
     return arg0;
 }
 
-
-
-
-#pragma use_lmw_stmw on
 #pragma opt_common_subs off
 void *fn_8007747C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     M2C_UNK fn_800177E8();
@@ -385,8 +331,6 @@ void *fn_8007752C(u8 *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma use_lmw_stmw reset
-
 #pragma cplusplus on
 extern "C" void fn_8001169C(s32);
 extern "C" void fn_8007761C(void *arg0) {
@@ -411,9 +355,6 @@ extern "C" s32 fn_8007816C(s32);
 extern "C" void *fn_8001787C(s32);
 extern "C" void *fn_800AEEC0(void *, void *, void *, void *, u32, s32, s32);
 extern "C" void *fn_8007823C(void *, s32, u32, u32);
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
 static inline void SetupChild776B4(void *owner, u32 v, void **pt3, void **pt4) {
     s32 y, x;
     void *child;
@@ -438,97 +379,6 @@ static inline void SetupChild776B4(void *owner, u32 v, void **pt3, void **pt4) {
     }
     M2C_FIELD(owner, void **, 0x44) = child;
 }
-#pragma pop
-#pragma dont_inline on
-#pragma optimize_for_size off
-#pragma opt_dead_code on
-#pragma opt_propagation on
-#pragma optimize_for_size off
-#pragma opt_dead_code on
-#pragma opt_propagation on
-#pragma optimize_for_size off
-#pragma opt_dead_code on
-#pragma opt_propagation on
-#pragma optimize_for_size off
-#pragma opt_dead_code on
-#pragma opt_propagation on
-#pragma optimize_for_size off
-#pragma opt_dead_code on
-#pragma opt_propagation on
-#pragma optimize_for_size off
-#pragma opt_dead_code on
-#pragma opt_propagation on
-#pragma optimize_for_size off
-#pragma opt_dead_code on
-#pragma opt_propagation on
-#pragma optimize_for_size off
-#pragma opt_dead_code on
-#pragma opt_propagation on
-#pragma optimize_for_size off
-#pragma opt_dead_code on
-#pragma opt_propagation on
-#pragma dont_inline off
-#pragma always_inline on
-#pragma dont_inline on
-#pragma optimize_for_size off
-#pragma opt_dead_code on
-#pragma opt_propagation on
-#pragma optimize_for_size off
-#pragma opt_dead_code on
-#pragma opt_propagation on
-#pragma optimize_for_size off
-#pragma opt_dead_code on
-#pragma opt_propagation on
-#pragma optimize_for_size off
-#pragma opt_dead_code on
-#pragma opt_propagation on
-#pragma optimize_for_size off
-#pragma opt_dead_code on
-#pragma opt_propagation on
-#pragma optimize_for_size off
-#pragma opt_dead_code on
-#pragma opt_propagation on
-#pragma optimize_for_size off
-#pragma opt_dead_code on
-#pragma opt_propagation on
-#pragma optimize_for_size off
-#pragma opt_dead_code on
-#pragma opt_propagation on
-#pragma optimize_for_size off
-#pragma opt_dead_code on
-#pragma opt_propagation on
-#pragma dont_inline off
-#pragma always_inline on
-#pragma dont_inline on
-#pragma optimize_for_size off
-#pragma opt_dead_code on
-#pragma opt_propagation on
-#pragma optimize_for_size off
-#pragma opt_dead_code on
-#pragma opt_propagation on
-#pragma optimize_for_size off
-#pragma opt_dead_code on
-#pragma opt_propagation on
-#pragma optimize_for_size off
-#pragma opt_dead_code on
-#pragma opt_propagation on
-#pragma optimize_for_size off
-#pragma opt_dead_code on
-#pragma opt_propagation on
-#pragma optimize_for_size off
-#pragma opt_dead_code on
-#pragma opt_propagation on
-#pragma optimize_for_size off
-#pragma opt_dead_code on
-#pragma opt_propagation on
-#pragma optimize_for_size off
-#pragma opt_dead_code on
-#pragma opt_propagation on
-#pragma optimize_for_size off
-#pragma opt_dead_code on
-#pragma opt_propagation on
-#pragma dont_inline off
-#pragma always_inline on
 #pragma opt_common_subs off
 extern "C" void fn_800776B4(void *arg0) {
     extern s32 lbl_8056FDF8;
@@ -721,36 +571,7 @@ extern "C" void fn_800776B4(void *arg0) {
     }
 }
 #pragma opt_common_subs reset
-#pragma optimize_for_size reset
-#pragma optimize_for_size reset
-#pragma optimize_for_size reset
-#pragma optimize_for_size reset
-#pragma optimize_for_size reset
-#pragma optimize_for_size reset
-#pragma optimize_for_size reset
-#pragma optimize_for_size reset
-#pragma optimize_for_size reset
-#pragma optimize_for_size reset
-#pragma optimize_for_size reset
-#pragma optimize_for_size reset
-#pragma optimize_for_size reset
-#pragma optimize_for_size reset
-#pragma optimize_for_size reset
-#pragma optimize_for_size reset
-#pragma optimize_for_size reset
-#pragma optimize_for_size reset
-#pragma optimize_for_size reset
-#pragma optimize_for_size reset
-#pragma optimize_for_size reset
-#pragma optimize_for_size reset
-#pragma optimize_for_size reset
-#pragma optimize_for_size reset
-#pragma optimize_for_size reset
-#pragma optimize_for_size reset
-#pragma optimize_for_size reset
 
-#pragma global_optimizer on
-#pragma dont_inline off
 #pragma cplusplus off
 
 s32 fn_80077FA8(void *arg0) {
@@ -961,34 +782,7 @@ s32 fn_800785A0(s32 arg0) {
     return result;
 }
 
-void * fn_80078680(void *arg0, s32 arg1, s32 arg2);
-
-void fn_80078750(void *arg0, s32 arg1);
-
-s32 fn_800787D8(void *arg0);
-
-u32 fn_800787F8(void *arg0);
-
-#pragma dont_inline on
-void fn_80078818(void *arg0);
-
-#pragma cplusplus on
-extern "C" void fn_800788BC(void);
-extern "C" M2C_UNK fn_8007BB70(void *, void *);
-extern "C" M2C_UNK fn_80093D04(void *, s32);
-extern "C" M2C_UNK fn_80017884(void *);
-extern u8 lbl_803E8748[];
-extern "C" void * fn_80078824(void *arg0, s32 arg1);
-#pragma cplusplus off
-
-void fn_800788BC(void);
-#pragma dont_inline off
-
-void fn_800788C0(void *arg0);
-
-void fn_800788EC(void *arg0);
-
-void fn_80078934(void *arg0);
+M2C_UNK fn_80017884(void *);
 
 /* strings of functions the linker dead-stripped; kept so the file's .data is as in the ROM */
 #pragma force_active on
@@ -999,19 +793,9 @@ char lbl_803E8688[] = "Fail Read File.";
 
 void *lbl_803E8698[0xE] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_8007752C, (void *)fn_803ABC60, (void *)fn_803ABC64, (void *)fn_800776B4, (void *)fn_803ABC6C, (void *)fn_803ABC70, (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_800074F8 };
 
-#pragma push
-#pragma cplusplus off
 u8 *lbl_8056FE00 = 0;
-#pragma pop
 
-#pragma push
-#pragma cplusplus off
 u8 lbl_8043BBF8[264] = {0};
-#pragma pop
 
-#pragma push
-#pragma cplusplus off
-#pragma explicit_zero_data on
 char lbl_8056F048[6] = "%s/%s";
 char lbl_8056F050[7] = "DEF:%s";
-#pragma pop
