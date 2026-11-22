@@ -1,5 +1,12 @@
 /* Functions from 0x80096048 to 0x800977EC, found by decomp-toolkit. */
 #include "common.h"
+extern const u8 lbl_80571AA8[];
+extern void * lbl_803EADD8[];
+extern void * lbl_803EAE18[];
+extern void * lbl_803EAE28[];
+
+
+
 
 #pragma function_align 4
 
@@ -878,9 +885,9 @@ void fn_800975D4(void *arg0, s32 arg1) {
 #pragma dont_inline on
 M2C_UNK fn_80097670(void *arg0, s32 arg1) {
     M2C_UNK fn_800B694C(void *);
-    extern u8 lbl_803EAE18[];
-    extern u8 lbl_803EAE28[];
-    extern u8 lbl_803EADD8[];
+
+
+
     void *p;
 
     fn_80096928(arg0, arg1);
@@ -949,3 +956,53 @@ s32 fn_800977E4(s32 arg0) {
     return arg0 + 0x1C;
 }
 
+/* ---- text_800977EC.c: the static initialiser (.ctors) at the end of this file, which fills its tables. */
+extern void *lbl_803EAE44[];
+extern void *lbl_803EAE50[];
+
+typedef struct { f32 x, y, z; } Vec800977EC;
+typedef struct {
+    u32 unk0, unk4;
+    Vec800977EC v8;
+    u8 pad14[8];
+    Vec800977EC v1C;
+    u8 pad28[8];
+    Vec800977EC v30;
+    u8 pad3C[0x30];
+} Obj800977EC;
+extern const Vec800977EC lbl_803C9750;
+
+#pragma cplusplus off
+
+
+
+
+
+
+extern void fn_800B7230();
+extern void fn_800B74E0();
+extern void fn_800B7520();
+extern u8 lbl_803B8868[];
+
+#pragma cplusplus reset
+void *lbl_803EADD8[0x10] = { (void *)0x00000001, (void *)&lbl_80571AA8, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000100, (void *)&lbl_803B8868, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
+void *lbl_803EAE18[0x4] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_8009773C, (void *)fn_800977E4 };
+void *lbl_803EAE28[0x7] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_800976E4, (void *)fn_800977C8, (void *)fn_800B74E0, (void *)fn_800B7520, (void *)fn_800B7230 };
+void *lbl_803EAE44[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)fn_800977A8 };
+void *lbl_803EAE50[0x4] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)fn_800977B0, (void *)0x00000000 };
+void fn_800977EC(void) {
+    ((Obj800977EC *)((u8 *)lbl_803EADD8))[0].v8 = (*(Vec800977EC *)((u8 *)lbl_803EAE44));
+    ((Obj800977EC *)((u8 *)lbl_803EADD8))[0].v1C = (*(Vec800977EC *)((u8 *)lbl_803EAE50));
+    ((Obj800977EC *)((u8 *)lbl_803EADD8))[0].v30 = lbl_803C9750;
+}
+
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B30FC)(void) = (void (*)(void))fn_800977EC;
+#pragma force_active reset
+
+/* .sdata2 80571AA8-80571AB0 */
+#pragma explicit_zero_data on
+const u8 lbl_80571AA8[5] = {
+    0x69, 0x6E, 0x69, 0x74, 0
+};
+#pragma explicit_zero_data reset

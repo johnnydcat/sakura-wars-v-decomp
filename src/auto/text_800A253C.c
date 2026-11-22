@@ -1,6 +1,47 @@
 // Code of main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+extern const u8 lbl_80571BA8[];
+extern const u8 lbl_80571BB0[];
+extern const u8 lbl_80571BB4[];
+extern const u8 lbl_80571BB8[];
+extern const u8 lbl_80571BBC[];
+extern const u8 lbl_80571BC0[];
+extern const u8 lbl_80571BC4[];
+extern const u8 lbl_80571BC8[];
+extern const u8 lbl_80571BCC[];
+extern const u8 lbl_80571BD4[];
+extern const u8 lbl_80571BD8[];
+extern const u8 lbl_80571BE0[];
+extern const u8 lbl_80571BE8[];
+extern const u8 lbl_80571BF0[];
+extern const u8 lbl_80571BF8[];
+extern const u8 lbl_80571C00[];
+extern const u8 lbl_80571C08[];
+extern const u8 lbl_80571C10[];
+extern const u8 lbl_80571C14[];
+extern const u8 lbl_80571C18[];
+extern const u8 lbl_80571C1C[];
+extern const u8 lbl_80571C20[];
+extern const u8 lbl_80571C24[];
+extern const u8 lbl_80571C28[];
+extern const u8 lbl_80571C2C[];
+extern const u8 lbl_80571C30[];
+extern const u8 lbl_80571C34[];
+extern const u8 lbl_80571C38[];
+extern const char lbl_80571C3C[];
+extern const u8 lbl_80571C40[];
+extern const u8 lbl_80571C44[];
+extern const u8 lbl_80571C48[];
+extern const u8 lbl_80571C4C[];
+extern const u8 lbl_80571C54[];
+extern const u8 lbl_80571C58[];
+extern const u8 lbl_80571C5C[];
+extern const u8 lbl_80571C60[];
+extern const u8 lbl_80571C64[];
+extern const u8 lbl_80571C68[];
+extern const u8 lbl_80571C6C[];
+extern const u8 lbl_80571C70[];
 #pragma cplusplus off
 extern void fn_8009DD18();
 extern void fn_8009DD88();
@@ -98,47 +139,47 @@ extern u8 lbl_803B8B98[];
 extern u8 lbl_803B8BA4[];
 extern u8 lbl_803B8BB0[];
 extern u8 lbl_803B8BBC[];
-extern u8 lbl_80571BA8[];
-extern u8 lbl_80571BB0[];
-extern u8 lbl_80571BB4[];
-extern u8 lbl_80571BB8[];
-extern u8 lbl_80571BBC[];
-extern u8 lbl_80571BC0[];
-extern u8 lbl_80571BC4[];
-extern u8 lbl_80571BC8[];
-extern u8 lbl_80571BCC[];
-extern u8 lbl_80571BD4[];
-extern u8 lbl_80571BD8[];
-extern u8 lbl_80571BE0[];
-extern u8 lbl_80571BE8[];
-extern u8 lbl_80571BF0[];
-extern u8 lbl_80571BF8[];
-extern u8 lbl_80571C00[];
-extern u8 lbl_80571C08[];
-extern u8 lbl_80571C10[];
-extern u8 lbl_80571C14[];
-extern u8 lbl_80571C18[];
-extern u8 lbl_80571C1C[];
-extern u8 lbl_80571C20[];
-extern u8 lbl_80571C24[];
-extern u8 lbl_80571C28[];
-extern u8 lbl_80571C2C[];
-extern u8 lbl_80571C30[];
-extern u8 lbl_80571C34[];
-extern u8 lbl_80571C38[];
-extern u8 lbl_80571C3C[];
-extern u8 lbl_80571C40[];
-extern u8 lbl_80571C44[];
-extern u8 lbl_80571C48[];
-extern u8 lbl_80571C4C[];
-extern u8 lbl_80571C54[];
-extern u8 lbl_80571C58[];
-extern u8 lbl_80571C5C[];
-extern u8 lbl_80571C60[];
-extern u8 lbl_80571C64[];
-extern u8 lbl_80571C68[];
-extern u8 lbl_80571C6C[];
-extern u8 lbl_80571C70[];
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 #pragma cplusplus reset
 /* fn_800A253C is the static initialiser (.ctors) of its file: it fills the pointer-to-member fields of the table ((u8 *)lbl_803EB350)
    from the constants after it, each {this offset, vtable slot (-1: not virtual), function}. The file's .data from
@@ -334,3 +375,128 @@ __declspec(section ".ctors") static void (*const lbl_803B310C)(void) = (void (*)
 /* .data tail 0x803EBF7C-0x803EBFB0: script VM error messages (used by text_8009ED18.c / text_800A2FC0.c) */
 char lbl_803EBF7C[23] = "script: Stack Overflow";
 char lbl_803EBF94[25] = "script: Stack Under Flow";
+
+/* .sdata2 80571BA8-80571C78 */
+#pragma explicit_zero_data on
+const u8 lbl_80571BA8[7] = {
+    0x73, 0x77, 0x69, 0x74, 0x63, 0x68, 0
+};
+const u8 lbl_80571BB0[2] = {
+    0x73, 0
+};
+const u8 lbl_80571BB4[2] = {
+    0x67, 0
+};
+const u8 lbl_80571BB8[2] = {
+    0x77, 0
+};
+const u8 lbl_80571BBC[2] = {
+    0x74, 0
+};
+const u8 lbl_80571BC0[2] = {
+    0x72, 0
+};
+const u8 lbl_80571BC4[2] = {
+    0x6D, 0
+};
+const u8 lbl_80571BC8[3] = {
+    0x6D, 0x64, 0
+};
+const u8 lbl_80571BCC[5] = {
+    0x6A, 0x75, 0x6D, 0x70, 0
+};
+const u8 lbl_80571BD4[3] = {
+    0x69, 0x66, 0
+};
+const u8 lbl_80571BD8[5] = {
+    0x63, 0x61, 0x6C, 0x6C, 0
+};
+const u8 lbl_80571BE0[7] = {
+    0x72, 0x65, 0x74, 0x75, 0x72, 0x6E, 0
+};
+const u8 lbl_80571BE8[7] = {
+    0x6D, 0x6F, 0x64, 0x75, 0x6C, 0x65, 0
+};
+const u8 lbl_80571BF0[6] = {
+    0x53, 0x79, 0x6E, 0x63, 0x68, 0
+};
+const u8 lbl_80571BF8[6] = {
+    0x6C, 0x61, 0x62, 0x65, 0x6C, 0
+};
+const u8 lbl_80571C00[7] = {
+    0x54, 0x68, 0x72, 0x65, 0x61, 0x64, 0
+};
+const u8 lbl_80571C08[8] = {
+    0x50, 0x72, 0x6F, 0x63, 0x65, 0x73, 0x73, 0
+};
+const u8 lbl_80571C10[3] = {
+    0x3D, 0x3D, 0
+};
+const u8 lbl_80571C14[3] = {
+    0x21, 0x3D, 0
+};
+const u8 lbl_80571C18[2] = {
+    0x3E, 0
+};
+const u8 lbl_80571C1C[2] = {
+    0x3C, 0
+};
+const u8 lbl_80571C20[3] = {
+    0x3E, 0x3D, 0
+};
+const u8 lbl_80571C24[3] = {
+    0x3C, 0x3D, 0
+};
+const u8 lbl_80571C28[2] = {
+    0x2B, 0
+};
+const u8 lbl_80571C2C[2] = {
+    0x2D, 0
+};
+const u8 lbl_80571C30[2] = {
+    0x2A, 0
+};
+const u8 lbl_80571C34[2] = {
+    0x2F, 0
+};
+const u8 lbl_80571C38[2] = {
+    0x25, 0
+};
+const char lbl_80571C3C[2] = "&";
+const u8 lbl_80571C40[2] = {
+    0x7C, 0
+};
+const u8 lbl_80571C44[3] = {
+    0x3E, 0x3F, 0
+};
+const u8 lbl_80571C48[3] = {
+    0x3C, 0x3F, 0
+};
+const u8 lbl_80571C4C[7] = {
+    0x52, 0x61, 0x6E, 0x64, 0x6F, 0x6D, 0
+};
+const u8 lbl_80571C54[4] = {
+    0x41, 0x62, 0x73, 0
+};
+const u8 lbl_80571C58[4] = {
+    0x4E, 0x6F, 0x74, 0
+};
+const u8 lbl_80571C5C[4] = {
+    0x41, 0x6E, 0x64, 0
+};
+const u8 lbl_80571C60[3] = {
+    0x4F, 0x72, 0
+};
+const u8 lbl_80571C64[4] = {
+    0x58, 0x6F, 0x72, 0
+};
+const u8 lbl_80571C68[4] = {
+    0x53, 0x69, 0x6E, 0
+};
+const u8 lbl_80571C6C[4] = {
+    0x43, 0x6F, 0x73, 0
+};
+const u8 lbl_80571C70[5] = {
+    0x53, 0x71, 0x72, 0x74, 0
+};
+#pragma explicit_zero_data reset

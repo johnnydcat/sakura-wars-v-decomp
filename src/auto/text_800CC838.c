@@ -1,5 +1,21 @@
 /* Functions from 0x800CC838 to 0x800CD074, a part of text_800CA060.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern const char lbl_803B9CD8[];
+extern const char lbl_803B9CE8[];
+extern const char lbl_803B9CFC[];
+extern const char lbl_803B9D10[];
+extern const char lbl_803B9D28[];
+extern const char lbl_803B9D48[];
+extern const char lbl_803B9D60[];
+extern const char lbl_803B9D78[];
+extern const char lbl_803B9D88[];
+extern const char lbl_803B9DA0[];
+extern const char lbl_803B9DB8[];
+extern const char lbl_803B9DCC[];
+extern const char lbl_803B9DE0[];
+extern const char lbl_803B9DF8[];
+extern const char lbl_803B9E10[];
+extern const char lbl_803B9E24[];
 /* 0x803ECB90..0x803ECBC0: what this file's .data starts with in the game (objects the code here only declares) */
 #pragma cplusplus on
 class MenuCFB4C;
@@ -257,7 +273,7 @@ s32 fn_8039E1C8(s32);
 extern s32 lbl_8056FEE8;
 extern const char lbl_803BA640[];
 extern s32 lbl_803ECCD8[14];
-extern char lbl_803B9E10[], lbl_803B9E24[];
+
 
 
 static inline void CleanupCollectionA5C9C(void *p) { void fn_800A9750(void *); M2C_UNK fn_8009BBE4(void *); fn_800A9750(p); fn_8009BBE4(p); if(p) fn_800A9750(p); }
@@ -3514,20 +3530,20 @@ extern void fn_803ABC60();
 void fn_800CB8B8(void);
 extern void fn_803ABC78();
 extern u32 lbl_803ECCA0[14];
-extern char lbl_803B9CD8[];
-extern char lbl_803B9CE8[];
-extern char lbl_803B9CFC[];
-extern char lbl_803B9D10[];
-extern char lbl_803B9D28[];
-extern char lbl_803B9D48[];
-extern char lbl_803B9D60[];
-extern char lbl_803B9D78[];
-extern char lbl_803B9D88[];
-extern char lbl_803B9DA0[];
-extern char lbl_803B9DB8[];
-extern char lbl_803B9DCC[];
-extern char lbl_803B9DE0[];
-extern char lbl_803B9DF8[];
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 s32 lbl_803ECCD8[14] = { (s32)&lbl_803B9CD8, (s32)&lbl_803B9CE8, (s32)&lbl_803B9CFC, (s32)&lbl_803B9D10, (s32)&lbl_803B9D28, (s32)&lbl_803B9D48, (s32)&lbl_803B9D60, (s32)&lbl_803B9D78, (s32)&lbl_803B9D88, (s32)&lbl_803B9DA0, (s32)&lbl_803B9DB8, (s32)&lbl_803B9DCC, (s32)&lbl_803B9DE0, (s32)&lbl_803B9DF8 };
 #pragma cplusplus reset
 
@@ -3710,7 +3726,7 @@ case 1:
 flags=M2C_FIELD(M2C_FIELD(arg0,void**,0x7C),u32*,4);
 if(flags&0x80000000) break;
 if(!(flags&0x20000000) || (flags&0x40000000)) {
-fn_800179FC((s32)arg0,lbl_803B9E24); goto failed;
+fn_800179FC((s32)arg0,(void *)lbl_803B9E24); goto failed;
 }
 M2C_FIELD(arg0,s32*,0x34)++;
 case 2:
@@ -5617,3 +5633,23 @@ void fn_800CFB4C(void *arg0);
 #pragma cplusplus reset
 #pragma pop
 extern const s32 lbl_803BA698[5];
+
+/* .rodata 803B9CD8-803B9E38 */
+#pragma explicit_zero_data on
+const char lbl_803B9CD8[16] = "SYS_EXP_ADV.htx";
+const char lbl_803B9CE8[18] = "SYS_EXP_ADV_2.htx";
+const char lbl_803B9CFC[20] = "SYS_EXP_ADVMOVE.htx";
+const char lbl_803B9D10[24] = "SYS_EXP_ADVMOVE_1st.htx";
+const char lbl_803B9D28[25] = "SYS_EXP_CAMERA_EVENT.htx";
+const char lbl_803B9D48[24] = "SYS_EXP_CAMERA_FREE.htx";
+const char lbl_803B9D60[20] = "SYS_EXP_BACKLOG.htx";
+const char lbl_803B9D78[16] = "SYS_EXP_SLG.htx";
+const char lbl_803B9D88[21] = "SYS_EXP_SLGEVENT.htx";
+const char lbl_803B9DA0[23] = "SYS_EXP_SLGEVENT_2.htx";
+const char lbl_803B9DB8[17] = "SYS_EXP_LONG.htx";
+const char lbl_803B9DCC[19] = "SYS_EXP_LONG_2.htx";
+const char lbl_803B9DE0[21] = "SYS_EXP_LONGMOVE.htx";
+const char lbl_803B9DF8[22] = "SYS_EXP_EBGVIEWER.htx";
+const char lbl_803B9E10[19] = "def+IF/EXPLANATION";
+const char lbl_803B9E24[15] = "Fail Read File";
+#pragma explicit_zero_data reset

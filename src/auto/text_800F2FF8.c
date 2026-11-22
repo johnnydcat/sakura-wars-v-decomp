@@ -1,7 +1,10 @@
 /* Functions from 0x800F2FF8 to 0x800F5190, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #pragma function_align 4
 #include "common.h"
-extern u8 lbl_803BC2D0[];
+extern const u8 lbl_803BC2D0[];
+extern const u8 lbl_803BC318[];
+extern const u32 lbl_803BC340[];
+
 extern u8 lbl_803BCBA0[];
 extern u8 lbl_803BF418[];
 extern u8 lbl_803BF690[];
@@ -1600,8 +1603,8 @@ extern "C" void fn_800F35AC(void *arg0, s32 arg1) {
     void fn_800F3778(void *, u32, s32);
     M2C_UNK fn_800F3858(void *, s32, s32);
     M2C_UNK fn_8000ECA8(void *, ...);
-    extern u8 lbl_803BC2D0[];
-    extern u8 lbl_803BC318[];
+
+
     extern void *lbl_8056FF68;
     extern const f32 lbl_80572404;
     const s32 *entry;
@@ -1666,7 +1669,7 @@ extern "C" void fn_800F35AC(void *arg0, s32 arg1) {
             } else {
                 fn_800F3858(arg0, i, 0);
             }
-            fn_8000ECA8(lbl_803BC318, i, flag != 0);
+            fn_8000ECA8((char *)lbl_803BC318, i, flag != 0);
             entry += 3;
         }
     }
@@ -1706,7 +1709,7 @@ if (obj) fn_801752C8((void *)obj, (s16)entry[0], 0);
 M2C_UNK fn_800F3858(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 M2C_UNK fn_800F3858(void *arg0, s32 arg1, s32 arg2) {
-    extern u8 lbl_803BC2D0[];
+
     extern void *lbl_8056FF68;
     extern s32 lbl_8056FF6C;
     extern s32 lbl_8056FFBC;
@@ -1717,7 +1720,7 @@ M2C_UNK fn_800F3858(void *arg0, s32 arg1, s32 arg2) {
     u32 v;
 
     if (fn_8019F8C0((s32) ((u8 *) arg0 + 0x34)) == 0xD && (u32) arg1 < 6U) {
-        temp_r31 = lbl_803BC2D0 + arg1 * 0xC;
+        temp_r31 = (char *)lbl_803BC2D0 + arg1 * 0xC;
         if (arg2 == 0) {
             v = M2C_FIELD(lbl_8056FF68, u32 *, 0x248);
             v &= ~M2C_FIELD(temp_r31, u32 *, 8);
@@ -1790,7 +1793,7 @@ void fn_800F3A24(void *arg0) {
     M2C_UNK fn_800A6B68(void *, s32, s32);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     M2C_UNK fn_8019F2E8();
-    extern u8 lbl_803BC2D0[];
+
     extern s32 lbl_8056FFBC;
     Variant v;
     s32 result;
@@ -2383,7 +2386,7 @@ void fn_800F48E8(void *arg0, void *arg1) {
     M2C_UNK fn_8039E28C(void *);
     M2C_UNK fn_8039E544(void *, void *);
     M2C_UNK fn_801CAC58(void *);
-    extern Vec4 lbl_803BC340[3][5];
+
     extern const f32 lbl_80572418;
     s32 idx;
     s32 sel;
@@ -2418,7 +2421,7 @@ void fn_800F48E8(void *arg0, void *arg1) {
         default: return;
         }
     }
-    v = lbl_803BC340[idx][sel];
+    v = ((Vec4 (*)[5])lbl_803BC340)[idx][sel];
     if (M2C_FIELD(arg0, s32 *, 0x94) == 0x138D) {
         v.x = -v.x;
         if (M2C_FIELD(arg1, s32 *, 0x94) == 0x138A) {
@@ -8153,3 +8156,30 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma opt_common_subs reset
 extern f32 lbl_805724C0;
 
+#pragma cplusplus off
+/* .rodata 803BC2D0-803BC430 */
+#pragma explicit_zero_data on
+const u8 lbl_803BC2D0[72] = {
+    0, 0, 0, 0, 0, 0, 0, 0x67, 0, 0, 0, 1, 0, 0, 0, 1,
+    0, 0, 0, 0x68, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0, 0x69,
+    0, 0, 0, 4, 0, 0, 0, 5, 0, 0, 0, 0x64, 0, 0, 0, 8,
+    0, 0, 0, 4, 0, 0, 0, 0x65, 0, 0, 0, 0x10, 0, 0, 0, 3,
+    0, 0, 0, 0x66, 0, 0, 0, 0x20
+};
+const u8 lbl_803BC318[39] = {
+    0x5B, 0x53, 0x4C, 0x47, 0x5D, 0x5B, 0x45, 0x6E, 0x74, 0x5D, 0x20, 0x50, 0x75, 0x74, 0x20, 0x73,
+    0x70, 0x69, 0x72, 0x61, 0x6C, 0x2E, 0x28, 0x4E, 0x6F, 0x3D, 0x25, 0x64, 0x2C, 0x20, 0x50, 0x75,
+    0x74, 0x3D, 0x25, 0x64, 0x29, 0x2E, 0
+};
+const u32 lbl_803BC340[60] = {
+    0xC3918000, 0x44738000, 0x42C20000, 0, 0xC2B80000, 0x42500000, 0x41E80000, 0,
+    0xC3C20000, 0x44700000, 0xC3B38000, 0, 0xC2B80000, 0x42D20000, 0x41A00000, 0,
+    0, 0, 0, 0, 0xC39E8000, 0x4473C000, 0x42740000, 0,
+    0xC2C00000, 0x42200000, 0x43AC8000, 0, 0xC40C4000, 0x446FC000, 0xC3958000, 0,
+    0x42C80000, 0x429E0000, 0x43B10000, 0, 0xC3080000, 0, 0x41600000, 0,
+    0xC3B48000, 0x4473C000, 0x425C0000, 0, 0x43890000, 0xC1D00000, 0x4420C000, 0,
+    0xC4208000, 0x446F0000, 0xC3070000, 0, 0x43FB0000, 0x429A0000, 0x43B10000, 0,
+    0xC3220000, 0, 0x432E0000, 0
+};
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

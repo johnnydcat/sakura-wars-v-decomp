@@ -1,5 +1,6 @@
 /* Functions from 0x800C1374 to 0x800C3114, a part of text_800C1374.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern const u8 lbl_803B97A8[];
 extern u32 lbl_803ECA28[4];
 #define lbl_803ECA28 ((u8 *)lbl_803ECA28)
 extern u32 lbl_803ECA38[3];
@@ -3295,7 +3296,7 @@ void fn_800C1C5C(void *arg0, s32 arg1);
 void fn_800C1C5C(void *arg0, s32 arg1) {
     M2C_UNK fn_8021C4B8(s32, void *);
     M2C_UNK strcpy(s32, s32);
-    extern const u8 lbl_803B97A8[];
+
 
     strcpy(arg1, M2C_FIELD(arg0, s32 *, 0x14) + 0x10);
     fn_8021C4B8(arg1, (void *) lbl_803B97A8);
@@ -3308,7 +3309,7 @@ void fn_800C1CA4(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8021C4B8(s32, void *);
     M2C_UNK strcpy(s32, s32);
     M2C_UNK sprintf(s32, void *, ...);
-    extern const u8 lbl_803B97A8[];
+
     void *temp_r7;
 
     if (arg2 == 0) {
@@ -3327,7 +3328,7 @@ void fn_800C1D2C(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8021C4B8(s32, void *);
     M2C_UNK strcpy(s32, s32);
     M2C_UNK sprintf(s32, void *, ...);
-    extern const u8 lbl_803B97A8[];
+
     void *temp_r7;
 
     if (arg2 == 0) {
@@ -3346,7 +3347,7 @@ void fn_800C1DB4(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8021C4B8(s32, void *);
     M2C_UNK strcpy(s32, s32);
     M2C_UNK sprintf(s32, void *, ...);
-    extern const u8 lbl_803B97A8[];
+
     void *temp_r7;
 
     if (arg2 == 0) {
@@ -3367,7 +3368,7 @@ s32 fn_80020690(s32*,s32,s32);
 void fn_800C2208(void*,s32);
 M2C_UNK fn_80379D08(const char*,...);
 M2C_UNK fn_80379EB8(const char*,...);
-extern const u8 lbl_803B97A8[];
+
 char buf[0x28];
 s32 idx;
 s32 result;
@@ -3400,7 +3401,7 @@ s32 fn_80020690(s32*,s32,s32);
 void fn_800C2208(void*,s32);
 M2C_UNK fn_80379D08(const char*,...);
 M2C_UNK fn_80379EB8(const char*,...);
-extern const u8 lbl_803B97A8[];
+
 char buf[0x28];
 s32 idx;
 s32 result;
@@ -3433,7 +3434,7 @@ s32 fn_80020690(s32*,s32,s32);
 void fn_800C2338(void*,s32);
 M2C_UNK fn_80379D08(const char*,...);
 M2C_UNK fn_80379EB8(const char*,...);
-extern const u8 lbl_803B97A8[];
+
 char buf[0x28];
 s32 idx;
 s32 result;
@@ -3481,7 +3482,7 @@ void fn_800C2208(void *arg0,s32 arg1);
 void fn_800C2208(void *arg0,s32 arg1) {
 M2C_UNK fn_8001FDAC(s32,s32,s32);
 M2C_UNK fn_80379D08(const char *,...);
-extern const u8 lbl_803B97A8[];
+
 void fn_800C2338(void *,s32);
 char buf[0x28];
 if(M2C_FIELD(M2C_FIELD(arg0,void **,0x14),s32 *,0x40)==0) {fn_800C2338(arg0,arg1);return;}
@@ -3497,7 +3498,7 @@ void fn_800C22A8(void *arg0, s32 arg1);
 void fn_800C22A8(void *arg0, s32 arg1) {
     M2C_UNK fn_8001FDAC(s32, s32, s32);
     M2C_UNK fn_80379D08(const char *, ...);
-    extern const u8 lbl_803B97A8[];
+
     char buf[0x28];
     s32 idx;
 
@@ -3514,7 +3515,7 @@ void fn_800C2338(void *arg0, s32 arg1);
 void fn_800C2338(void *arg0, s32 arg1) {
     M2C_UNK fn_8001FDAC(s32, s32, s32);
     M2C_UNK fn_80379D08(const char *, ...);
-    extern const u8 lbl_803B97A8[];
+
     char buf[0x28];
 
     fn_8001FDAC(M2C_FIELD(arg0, s32 *, 0x18), M2C_FIELD(arg0, s32 **, 0x1C)[arg1 * 2], 0);
@@ -3525,7 +3526,7 @@ void fn_800C2338(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" void fn_800C23C0(void *arg0, s32 arg1) {
-    extern const u8 lbl_803B97A8[];
+
     char buf[0x20];
     s32 temp_r0;
 
@@ -3541,7 +3542,7 @@ extern "C" void fn_800C23C0(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 static inline void fn_800C26B8_release(void *arg0, s32 arg1, s32 arg2, s32 value) {
     M2C_UNK fn_80379D08(const char *, ...);
-    extern const u8 lbl_803B97A8[];
+
     char buf[0x28];
 
     if (arg1 == 0) {
@@ -3559,7 +3560,7 @@ void fn_800C2438(void *arg0, s32 arg1, s32 arg2);
 void fn_800C2438(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_800C26B8(void *, s32, s32);
     M2C_UNK fn_80379D08(const char *, ...);
-    extern const u8 lbl_803B97A8[];
+
     char buf[0x28];
     s32 temp_r0;
 
@@ -3598,7 +3599,7 @@ void fn_800C2588(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 void fn_800C2588(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80379D08(const char *, ...);
-    extern const u8 lbl_803B97A8[];
+
     char buf[0x28];
     s32 temp_r0;
     s32 idx;
@@ -3642,7 +3643,7 @@ M2C_UNK fn_800C26B8(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 M2C_UNK fn_800C26B8(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80379D08(const char *, ...);
-    extern const u8 lbl_803B97A8[];
+
     char buf[0x28];
     s32 temp_r0;
     if (M2C_FIELD(arg0, s32 **, 0x2C) == NULL ||
@@ -6605,3 +6606,24 @@ u32 lbl_803ECA74[3] = { 0x0, 0x0, (u32)fn_800C1894 };
 #undef lbl_803ECA80
 u32 lbl_803ECA80[4] = { 0x0, 0x0, (u32)fn_800C3094, 0x0 };
 #pragma cplusplus reset
+
+/* .rodata 803B97A8-803B9898 */
+#pragma explicit_zero_data on
+const u8 lbl_803B97A8[240] = {
+    0x2E, 0x61, 0x62, 0x64, 0, 0x2E, 0x61, 0x62, 0x72, 0, 0x25, 0x73, 0x5F, 0x25, 0x30, 0x33,
+    0x64, 0x2E, 0x61, 0x62, 0x72, 0, 0x5F, 0x6F, 0x2E, 0x61, 0x62, 0x72, 0, 0x25, 0x73, 0x5F,
+    0x25, 0x30, 0x33, 0x64, 0x5F, 0x6F, 0x2E, 0x61, 0x62, 0x72, 0, 0x5F, 0x74, 0x2E, 0x61, 0x62,
+    0x72, 0, 0x25, 0x73, 0x5F, 0x25, 0x30, 0x33, 0x64, 0x5F, 0x74, 0x2E, 0x61, 0x62, 0x72, 0,
+    0x5B, 0x41, 0x62, 0x73, 0x5D, 0x20, 0x41, 0x74, 0x74, 0x61, 0x63, 0x68, 0x52, 0x65, 0x73, 0x6F,
+    0x75, 0x72, 0x63, 0x65, 0x3A, 0x20, 0x41, 0x62, 0x72, 0x20, 0x3D, 0x20, 0x25, 0x73, 0, 0x5B,
+    0x45, 0x72, 0x72, 0x5D, 0x5B, 0x41, 0x62, 0x73, 0x5D, 0x20, 0x43, 0x61, 0x6E, 0x6E, 0x6F, 0x74,
+    0x20, 0x61, 0x74, 0x74, 0x61, 0x63, 0x68, 0x20, 0x72, 0x65, 0x73, 0x6F, 0x75, 0x72, 0x63, 0x65,
+    0x3A, 0x20, 0x41, 0x62, 0x72, 0x20, 0x3D, 0x20, 0x25, 0x73, 0, 0x5B, 0x41, 0x62, 0x73, 0x5D,
+    0x20, 0x44, 0x65, 0x74, 0x61, 0x63, 0x68, 0x52, 0x65, 0x73, 0x6F, 0x75, 0x72, 0x63, 0x65, 0x3A,
+    0x20, 0x41, 0x62, 0x72, 0x20, 0x3D, 0x20, 0x25, 0x73, 0, 0x5B, 0x41, 0x62, 0x73, 0x5D, 0x20,
+    0x52, 0x65, 0x6C, 0x65, 0x61, 0x73, 0x65, 0x52, 0x65, 0x73, 0x6F, 0x75, 0x72, 0x63, 0x65, 0x3A,
+    0x20, 0x41, 0x62, 0x64, 0x20, 0x3D, 0x20, 0x25, 0x73, 0, 0x5B, 0x41, 0x62, 0x73, 0x5D, 0x20,
+    0x52, 0x65, 0x6C, 0x65, 0x61, 0x73, 0x65, 0x52, 0x65, 0x73, 0x6F, 0x75, 0x72, 0x63, 0x65, 0x3A,
+    0x20, 0x41, 0x62, 0x72, 0x20, 0x3D, 0x20, 0x25, 0x73, 0, 0, 0, 0, 0, 0, 0
+};
+#pragma explicit_zero_data reset

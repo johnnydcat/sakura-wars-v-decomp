@@ -1,5 +1,9 @@
 /* Functions from 0x800EC200 to 0x800ED830, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern const u8 lbl_803BBA80[];
+extern const u8 lbl_803BBBD0[];
+extern const u8 lbl_803BBC80[];
+extern const char lbl_803BBC90[];
 extern char lbl_803EC038[];
 extern u8 lbl_803B9758[];
 extern u8 lbl_803ECF08[56];
@@ -327,7 +331,7 @@ static inline void UnkEE7F8_Destroy(UnkEE7F8Obj *obj, u8 *p) {
     fn_800BC1CC(obj->mgr, p);
     fn_800B9C4C(p);
 }
-extern const char lbl_803BBC90[];
+
 M2C_UNK fn_8000FC28();
 M2C_UNK fn_8000FCF8();
 M2C_UNK fn_8000FC40();
@@ -5737,8 +5741,8 @@ const void * fn_800EC4A4(s32 arg0);
 const void * fn_800EC4A4(s32 arg0);
 #pragma cplusplus reset
 const void *fn_800EC4A4(s32 arg0) {
-    extern const u8 lbl_803BBA80[];
-    extern const u8 lbl_803BBBD0[];
+
+
 
     switch (arg0) {
     case 0:
@@ -5957,9 +5961,9 @@ void * fn_800EC918(void);
 void * fn_800EC918(void);
 #pragma cplusplus reset
 void *fn_800EC918(void) {
-    extern u8 lbl_803BBC80[720];
 
-    return &lbl_803BBC80;
+
+    return (void *)&lbl_803BBC80;
 }
 
 #pragma cplusplus off
@@ -6677,3 +6681,46 @@ void fn_800CFB4C(void *arg0);
 #pragma pop
 extern const s32 lbl_803BA698[5];
 
+/* .rodata 803BBA80-803BBD18 */
+#pragma explicit_zero_data on
+const u8 lbl_803BBA80[336] = {
+    0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 1, 0, 0, 0, 1,
+    0, 0, 0, 5, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0, 1,
+    0, 0, 0, 6, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0, 1,
+    0, 0, 0, 2, 0, 0, 0, 8, 0, 0, 0, 1, 0, 0, 0, 1,
+    0, 0, 0, 7, 0, 0, 0, 1, 0, 0, 0, 8, 0, 0, 0, 1,
+    0, 0, 0, 9, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 2,
+    0, 0, 0, 0x0A, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0, 1,
+    0, 0, 0, 3, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1,
+    0, 0, 0, 3, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0, 1,
+    0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0x0B, 0, 0, 0, 1,
+    0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 4, 0, 0, 0, 1,
+    0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 0x0C, 0, 0, 0, 1,
+    0, 0, 0, 4, 0, 0, 0, 1, 0, 0, 0, 3, 0, 0, 0, 1,
+    0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0, 1,
+    0, 0, 0, 4, 0, 0, 0, 1, 0, 0, 0, 0x0D, 0, 0, 0, 1,
+    0, 0, 0, 4, 0, 0, 0, 1, 0, 0, 0, 3, 0, 0, 0, 1,
+    0, 0, 0, 4, 0, 0, 0, 1, 0, 0, 0, 0x0E, 0, 0, 0, 1,
+    0, 0, 0, 4, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1,
+    0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 4, 0, 0, 0, 1,
+    0, 0, 0, 3, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0, 1,
+    0, 0, 0, 0x0F, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 2
+};
+const u8 lbl_803BBBD0[176] = {
+    0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1,
+    0, 0, 0, 0x10, 0, 0, 0, 5, 0, 0, 0, 1, 0, 0, 0, 1,
+    0, 0, 0, 0x11, 0, 0, 0, 1, 0, 0, 0, 0x12, 0, 0, 0, 1,
+    0, 0, 0, 0x13, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 4,
+    0, 0, 0, 0x14, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 8,
+    0, 0, 0, 0x15, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1,
+    0, 0, 0, 0x16, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 2,
+    0, 0, 0, 0x17, 0, 0, 0, 1, 0, 0, 0, 0x18, 0, 0, 0, 1,
+    0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 2,
+    0, 0, 0, 0x19, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 2,
+    0, 0, 0, 0x1A, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 2
+};
+const u8 lbl_803BBC80[16] = {
+    0, 0, 0, 7, 0, 0, 0, 0x0B, 0, 0, 0, 3, 0, 0, 0, 0
+};
+const char lbl_803BBC90[136] = "[Ld][Pot][Res] Retry!! A memory is insufficient.\0[Ld][Pot][Res] Retry!! Read error.\0ld_pot.gtp\0[Ld][Pot][Res] Resource create failed.";
+#pragma explicit_zero_data reset

@@ -1,8 +1,13 @@
 /* Functions from 0x8009CC28 to 0x8009D0A4, a part of text_80098F00.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* .sbss2 80575CA0-80575CB0 */
+const s32 lbl_80575CA0[2] = { 0, 0 };
+#pragma force_active on
+const s32 lbl_80575CA8[2] = { 0, 0 };
+#pragma force_active reset
 typedef struct ScriptProperty { void *str; s32 value,type; } ScriptProperty;
 const u8 lbl_80571B80[8] = { 0, 0, 0, 0, 0, 0, 0, 0x20 };
-extern const s32 lbl_80575CA0[2];
+
 extern void *memset(void *, int, unsigned long);
 #pragma function_align 4
 typedef const void *Arg8009D604;

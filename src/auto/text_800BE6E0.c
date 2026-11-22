@@ -1,5 +1,7 @@
 /* Functions from 0x800BE6E0 to 0x800BF080, a part of text_800BC65C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern const u8 lbl_803B9748[];
+extern void *lbl_803EC840[];
 #pragma cplusplus on
 class MenuCFB4C;
 typedef void (MenuCFB4C::*MenuActionCFB4C)();
@@ -2942,7 +2944,7 @@ void * fn_800BE6E0(void *arg0);
 #pragma cplusplus reset
 void *fn_800BE6E0(void *arg0) {
     M2C_UNK fn_800BF080();
-    extern M2C_UNK lbl_803EC840[18];
+
 
     fn_800BF080(arg0);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803EC840;
@@ -2962,7 +2964,7 @@ extern "C" void fn_8037D0E8(void *, s32);
 #pragma opt_common_subs off
 extern "C" void *fn_800BE734(void *arg0, s32 arg1) {
  VTask *p;
- extern M2C_UNK lbl_803EC840[18];
+
  if(arg0) {
  M2C_FIELD(arg0,void **,0x10)=lbl_803EC840;
  u32 flags=M2C_FIELD(M2C_FIELD(arg0,void **,0x688),u32 *,4);
@@ -3055,7 +3057,7 @@ extern "C" void fn_800BEA34(void *arg0) {
     void *fn_8036C860(void *, s32, s32, void *);
     s32 fn_803718D8(void *);
     void fn_803744FC(s32, s32);
-    extern u8 lbl_803B9748[];
+
     extern void *lbl_8056FC10;
     VTask *t;
     s32 src;
@@ -3068,7 +3070,7 @@ extern "C" void fn_800BEA34(void *arg0) {
     case -1:
     fail:
         M2C_FIELD(arg0, s32 *, 0x38) = -1;
-        fn_800179FC((s32) arg0, lbl_803B9748);
+        fn_800179FC((s32) arg0, (char *)lbl_803B9748);
         fn_800BF56C(arg0);
         break;
     case 0:
@@ -6050,3 +6052,30 @@ void fn_800CFB4C(void *arg0);
 #pragma cplusplus reset
 #pragma pop
 extern const s32 lbl_803BA698[5];
+
+/* .data 803EC840-803EC888 */
+void fn_800074F8();
+void fn_803ABC60();
+void fn_803ABC64();
+void fn_803ABC6C();
+void fn_803ABC74();
+void fn_803ABC78();
+void fn_803ABC7C();
+void fn_803ABC80();
+void fn_803ABC88();
+#pragma explicit_zero_data on
+void *lbl_803EC840[18] = {
+    0, 0, &fn_800BE734, &fn_803ABC60,
+    &fn_803ABC64, &fn_800BF260, &fn_803ABC6C, &fn_800BF2AC,
+    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_800074F8, &fn_800BEA34, &fn_800BED00,
+    &fn_800BEEE8, 0
+};
+#pragma explicit_zero_data reset
+
+/* .rodata 803B9748-803B9758 */
+#pragma explicit_zero_data on
+const u8 lbl_803B9748[13] = {
+    0x46, 0x61, 0x69, 0x6C, 0x20, 0x50, 0x72, 0x65, 0x70, 0x61, 0x72, 0x65, 0
+};
+#pragma explicit_zero_data reset

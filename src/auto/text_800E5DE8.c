@@ -1,5 +1,8 @@
 /* Functions from 0x800E5DE8 to 0x800E6A88, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern const u8 lbl_803BB698[];
+extern const char lbl_803BB6B8[];
+extern const char lbl_803BB6CC[];
 extern char lbl_803EC038[];
 extern u8 lbl_803B9758[];
 extern u8 lbl_803ECF08[56];
@@ -5323,7 +5326,7 @@ void fn_800E62DC(void *arg0);
 #pragma cplusplus reset
 void fn_800E62DC(void *arg0) {
 void fn_8009429C(void *,s32 *);
-extern const u8 lbl_803BB698[];
+
 s32 spC;
 s32 sp8;
 u32 flags;
@@ -6240,3 +6243,13 @@ extern const s32 lbl_803BA698[5];
 const f32 lbl_80572284 = 640.0f;
 const f32 lbl_80572288 = 480.0f;
 #pragma cplusplus reset
+
+/* .rodata 803BB698-803BB6E8 */
+#pragma explicit_zero_data on
+const u8 lbl_803BB698[32] = {
+    0x64, 0x65, 0x66, 0x2B, 0x4C, 0x4F, 0x4E, 0x47, 0x44, 0x41, 0x59, 0x2F, 0x45, 0x42, 0x47, 0,
+    0x4C, 0x44, 0x5F, 0x45, 0x42, 0x47, 0x5F, 0x42, 0x49, 0x47, 0x2E, 0x42, 0x46, 0x58, 0, 0
+};
+const char lbl_803BB6B8[20] = "LD_MOVIE_VIEWER.BF1";
+const char lbl_803BB6CC[21] = "LD_BATTLE_VIEWER.BF1";
+#pragma explicit_zero_data reset

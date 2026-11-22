@@ -3,33 +3,12 @@ typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; ty
 typedef unsigned long u32; typedef long s32; typedef float f32; typedef double f64;
 #pragma force_active on   /* objects nothing references by name must survive the linker's dead-stripping */
 
-/* ===== .sdata2 : 0x80572398-0x80572440 (auto_data/sdata2_80572398.c) ===== */
 #pragma explicit_zero_data on
-const f32 lbl_80572398 = 0.0f;  /* 0x80572398 */
-const f32 lbl_8057239C = 1.10000002f;  /* 0x8057239C */
-const u32 lbl_805723A0[2] = {
-    0x3F99999A, 0
-};  /* 0x805723A0 size 0x8 */
-const f32 lbl_805723A8 = 70.0f;  /* 0x805723A8 */
-const f32 lbl_805723AC = 0.200000003f;  /* 0x805723AC */
-const u32 lbl_805723B0[2] = {
-    0, 0
-};  /* 0x805723B0 size 0x8 */
-const f32 lbl_805723B8 = 95.0f;  /* 0x805723B8 */
-const f32 lbl_805723BC = 0.0f;  /* 0x805723BC */
-const f32 lbl_805723C0 = 137.0f;  /* 0x805723C0 */
-const f32 lbl_805723C4 = 0.0299999993f;  /* 0x805723C4 */
-const f32 lbl_805723C8 = 0.0f;  /* 0x805723C8 */
-const f32 lbl_805723CC = 5.0f;  /* 0x805723CC */
-const f32 lbl_805723D0 = 0.00549316406f;  /* 0x805723D0 */
-const f32 lbl_805723D4 = 11.0f;  /* 0x805723D4 */
-const f32 lbl_805723D8 = 360.0f;  /* 0x805723D8 */
-const f32 lbl_805723DC = 10.0f;  /* 0x805723DC */
-const f32 lbl_805723E0 = 0.0f;  /* 0x805723E0 */
-const f32 lbl_805723E4 = 0.0500000007f;  /* 0x805723E4 */
-const u32 lbl_805723E8[2] = {
-    0, 0
-};  /* 0x805723E8 size 0x8 */
+#pragma explicit_zero_data on
+#pragma explicit_zero_data on
+#pragma explicit_zero_data on
+/* ===== .sdata2 : 0x805723F0-0x80572440 (auto_data/sdata2_805723F0.c) ===== */
+#pragma explicit_zero_data on
 const f32 lbl_805723F0 = 40.0f;  /* 0x805723F0 */
 const f32 lbl_805723F4 = 5.0f;  /* 0x805723F4 */
 const f32 lbl_805723F8 = 0.0f;  /* 0x805723F8 */
@@ -52,4 +31,3 @@ const u32 lbl_80572430[2] = {
 };  /* 0x80572430 size 0x8 */
 const f32 lbl_80572438 = 0.00549316406f;  /* 0x80572438 */
 const f32 lbl_8057243C = 22.0f;  /* 0x8057243C */
-

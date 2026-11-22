@@ -1,5 +1,10 @@
 /* Functions from 0x800D1A60 to 0x800D4234, a part of text_800A2FC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern const char lbl_803B9FB0[];
+extern const char lbl_803B9FD4[];
+extern const char lbl_803BA000[];
+extern s32 lbl_803ED0F0[];
+extern void *lbl_803ED120[];
 #pragma cplusplus on
 class MenuCFB4C;
 typedef void (MenuCFB4C::*MenuActionCFB4C)();
@@ -892,6 +897,7 @@ typedef struct Triple {
     s32 unk8;
 } Triple;
 typedef Triple BteLblType[];
+extern Triple lbl_803ED0D8, lbl_803ED0E4, lbl_803ED0FC, lbl_803ED108, lbl_803ED114;
 void fn_800D8064(s32,void*,s32);
 static inline void SetStateD8064(s32 obj, Triple state) { fn_800D8064(obj,&state,0); }
 #pragma push
@@ -937,7 +943,7 @@ static inline void OpenDialogD2174(void *dialog, void *self) {
  if(M2C_FIELD(self,s32*,0x45C)!=0)mode=1;
  fn_800C9F20(dialog,mode,-1);
 }
-extern Triple lbl_803ED0D8, lbl_803ED0E4;
+
 extern Triple lbl_803ED1CC;
 #pragma push
 #pragma pool_data on
@@ -3793,11 +3799,11 @@ extern "C" s32 fn_800D6754(void);
 extern "C" void *fn_800D88EC(void);
 extern "C" void fn_800D2D08(void*);
 extern "C" void *fn_800D1A60(void *arg0,void *arg1,s32 arg2) {
-extern u8 lbl_803ED120[];
+
 void fn_800D2D08(void*);
 void *fn_8000D760(s32);
 extern const f32 lbl_80572060,lbl_80572064;
-extern const char lbl_803BA000[];
+
 extern s32 lbl_803ED060[3];
 void *p;
 fn_800D7E74(arg0,(s32)arg1);
@@ -3897,11 +3903,11 @@ return arg0;
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" u8 lbl_803ED120[];
+
 extern "C" void fn_800D2D08(void *);
 extern "C" void *fn_800D1CE0(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, u8 **, 0x10) = lbl_803ED120;
+        M2C_FIELD(arg0, void **, 0x10) = lbl_803ED120;
         fn_800D2D08(arg0);
         if (M2C_FIELD(arg0, DelObj10 **, 0x50) != NULL) {
             delete M2C_FIELD(arg0, DelObj10 **, 0x50);
@@ -4301,7 +4307,7 @@ void fn_800D25A8(void *arg0) {
  }
 }
 
-extern s32 lbl_803ED0F0[3];
+
 void fn_800D6630(s32 arg0);
 void fn_800D28EC(void *arg0) {
     switch (M2C_FIELD(arg0, s32 *, 0x4C)) {
@@ -4339,7 +4345,7 @@ void fn_800D29B0(void *arg0) {
     void fn_800D3D7C(s32, s32);
     void fn_800D3BC8(void *, s32);
     void fn_800D63C0(s32);
-    extern Vec lbl_803ED0FC, lbl_803ED108;
+
     s32 temp_r5;
     s32 temp_r3;
 
@@ -4411,10 +4417,10 @@ void fn_800D29B0(void *arg0) {
         break;
     case 0xCA:
         if (M2C_FIELD(arg0, s32 *, 0x460) == 0) {
-            M2C_FIELD(arg0, Vec *, 0x34) = lbl_803ED0FC;
+            M2C_FIELD(arg0, Vec *, 0x34) = *(Vec *)&lbl_803ED0FC;
             M2C_FIELD(arg0, s32 *, 0x4C) = 0;
         } else {
-            M2C_FIELD(arg0, Vec *, 0x34) = lbl_803ED108;
+            M2C_FIELD(arg0, Vec *, 0x34) = *(Vec *)&lbl_803ED108;
             M2C_FIELD(arg0, s32 *, 0x4C) = 0;
         }
         break;
@@ -4423,7 +4429,7 @@ void fn_800D29B0(void *arg0) {
 
 void fn_800D2C44(void *arg0) {
     M2C_UNK fn_8000B2C0(s32, s32);
-    extern Triple lbl_803ED114;
+
     extern f32 lbl_8057206C;
     TaskFlags *flags;
     u32 i;
@@ -4642,7 +4648,7 @@ void fn_800D3434(void *arg0) {
     M2C_UNK fn_8039E338(void*,void*,void*);
     void fn_800D2ECC(void*,s32,u32);
     extern const f32 lbl_80572074,lbl_80572078,lbl_8057207C;
-    extern const char lbl_803B9FB0[];
+
     f32 matrix[12];
     Vec4B111C pos;
     u8 *rowptr,*slot;
@@ -4728,7 +4734,7 @@ extern "C" void fn_800D3784(void *arg0) {
 #pragma cplusplus on
 extern "C" M2C_UNK fn_800D3830(void *arg0) {
 M2C_UNK fn_8001B480(s32,s32,s32,s32);
-extern const char lbl_803B9FB0[];
+
 void *p; void *(*table)[8];
 fn_8001B480(M2C_FIELD((s32*)arg0+M2C_FIELD(arg0,s32*,0x54),s32*,0x70),12,1,1);
 table=(void *(*)[8])((u8*)arg0+0x90);
@@ -4745,8 +4751,8 @@ fn_800D3114(arg0,M2C_FIELD(arg0,s32*,0x5C),M2C_FIELD(arg0,s32*,0x58),M2C_FIELD(a
 }
 #pragma cplusplus on
 extern "C" void fn_800D3968(void *arg0) {
-    extern const char lbl_803B9FB0[];
-    extern const char lbl_803B9FD4[];
+
+
     VMotion **entry;
     s32 i;
     s32 cur;
@@ -4783,7 +4789,7 @@ extern "C" void fn_800D3968(void *arg0) {
 #pragma global_optimizer off
 #pragma opt_propagation off
 extern "C" void fn_800D3AC0(void *arg0, u32 arg1, s32 arg2) {
-    extern const char lbl_803B9FB0[];
+
     void fn_800D2ECC(void *, s32, u32);
     u32 offset=arg1*4;
     u8 *row;
@@ -4807,7 +4813,7 @@ extern "C" void fn_800D3AC0(void *arg0, u32 arg1, s32 arg2) {
 
 #pragma cplusplus on
 extern "C" void fn_800D3BC8(void *arg0, s32 arg1) {
-    extern const char lbl_803B9FD4[];
+
 
     M2C_FIELD((s32 *) arg0 + M2C_FIELD(arg0, s32 *, 0x5C), VMotion **, 0x450)->v03(-1, 1);
     fn_800D3114(arg0, M2C_FIELD(arg0, s32 *, 0x5C), M2C_FIELD(arg0, s32 *, 0x58), M2C_FIELD(arg0, s32 *, 0x54));
@@ -4913,7 +4919,7 @@ void fn_800D3F40(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void fn_800D3F94(void *arg0) {
-extern const char lbl_803B9FB0[],lbl_803B9FD4[];
+
 s32 off;
 u32 j;
 u32 i;
@@ -6373,3 +6379,36 @@ void fn_800CFB4C(void *arg0);
 #pragma cplusplus reset
 #pragma pop
 extern const s32 lbl_803BA698[5];
+
+/* .data 803ED0D8-803ED158 */
+void fn_800074F8();
+void fn_8000C3FC();
+void fn_803ABC64();
+void fn_803ABC6C();
+void fn_803ABC74();
+void fn_803ABC7C();
+void fn_803ABC80();
+void fn_803ABC88();
+#pragma explicit_zero_data on
+Triple lbl_803ED0D8 = { 0, -1, (s32)fn_800D2174 };
+Triple lbl_803ED0E4 = { 0, -1, (s32)fn_800D2174 };
+s32 lbl_803ED0F0[3] = {
+    0, 0xFFFFFFFF, (s32)&fn_800D1FEC
+};
+Triple lbl_803ED0FC = { 0, -1, (s32)fn_800D2174 };
+Triple lbl_803ED108 = { 0, -1, (s32)fn_800D2174 };
+Triple lbl_803ED114 = { 0, -1, (s32)fn_800D1FEC };
+void *lbl_803ED120[14] = {
+    0, 0, &fn_800D1CE0, &fn_800C9FE4,
+    &fn_803ABC64, &fn_800D4194, &fn_803ABC6C, &fn_800D4190,
+    &fn_803ABC74, &fn_8000C3FC, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_800074F8
+};
+#pragma explicit_zero_data reset
+
+/* .rodata 803B9FB0-803BA020 */
+#pragma explicit_zero_data on
+const char lbl_803B9FB0[36] = "\0\0\0" "d\0\0\0" "e\0\0\0" "f\0\0\0g\0\0\0h\0\0\0i\0\0\0j\0\0\0k\xFF\xFF\xFF\xFF";
+const char lbl_803B9FD4[44] = "\0\0\0\xC8\0\0\0\xC9\0\0\0\xCA\0\0\0\xCB\0\0\0\xCC\0\0\0\xCD\0\0\0\xCE\0\0\0\xCF\0\0\0\xD0\0\0\0\xD1\xFF\xFF\xFF\xFF";
+const char lbl_803BA000[32] = "def+IF/ECATCH\0saveload.dia";
+#pragma explicit_zero_data reset

@@ -1,5 +1,7 @@
 /* Functions from 0x800C3114 to 0x800C7EB0, a part of text_800C1374.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern const char lbl_803B9898[];
+extern const char lbl_803B9A80[];
 extern u32 lbl_803ECB00[4];
 #define lbl_803ECB00 ((u8 *)lbl_803ECB00)
 #pragma cplusplus on
@@ -3441,7 +3443,7 @@ M2C_UNK fn_80379D08(const char*,...);
 M2C_UNK fn_80379EB8(const char*,...);
 void fn_800C4360(void*,s32);
 s32 fn_800C43FC(void*);
-extern const char lbl_803B9898[];
+
 void *end,*node,*owner,*sel,*file,*p;
 s32 index;
 u32 busy;
@@ -3539,7 +3541,7 @@ s32 lbl_803ECABC[3] = { 0x0, 0x0, (s32)fn_800C3420 };
 #pragma use_lmw_stmw on
 extern "C" s32 fn_800C3A38(s32 arg0, void *arg1, u32 arg2) {
 M2C_UNK fn_800C3C08(s32,s32,s32);
-extern const char lbl_803B9898[];
+
 void *p, *q, *t;
 s32 offset;
 u32 i, idx;
@@ -3563,7 +3565,7 @@ return 1;
 #pragma use_lmw_stmw on
 extern "C" s32 fn_800C3B1C(s32 arg0, void *arg1, u32 arg2, s32 arg3) {
 M2C_UNK fn_800C3D5C(s32,s32,s32,s32);
-extern const char lbl_803B9898[];
+
 void *p, *q, *t;
 s32 offset;
 u32 i, idx;
@@ -3768,7 +3770,7 @@ void fn_800C42F0(void *arg0);
 void fn_800C42F0(void *arg0) {
     M2C_UNK fn_80379D08(const char *, ...);
     void fn_800C4360(void *, s32);
-    extern const char lbl_803B9898[];
+
 
     fn_800C4360(arg0, 1);
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xEFFFFFFF);
@@ -3783,7 +3785,7 @@ void fn_800C4340(void *arg0);
 #pragma cplusplus reset
 void fn_800C4340(void *arg0) {
     M2C_UNK fn_80379D08(const char *, ...);
-    extern const char lbl_803B9898[];
+
 
     M2C_FIELD(arg0, s32 *, 4) |= 0x10000000;
     fn_80379D08(lbl_803B9898 + 0x187);
@@ -3828,7 +3830,7 @@ extern "C" s32 fn_800C43FC(void *arg0) {
     void *fn_8001BB14(s32);
     s32 *fn_8001E1F0(void *, u32 *);
     M2C_UNK fn_80379EB8(const char *, ...);
-    extern const char lbl_803B9898[];
+
     u32 io3;
     void *elem;
     void *obj;
@@ -4462,7 +4464,7 @@ void fn_800C1CA4(void *, s32, s32);
 void fn_800C1D2C(void *, s32, s32);
 void fn_800C1DB4(void *, s32, s32);
 void fn_8039F0F0(const char *, f32, f32, ...);
-extern const char lbl_803B9A80[];
+
 
 
 #pragma cplusplus on
@@ -4473,7 +4475,7 @@ extern "C" void fn_800C59B0(void *arg0) {
     void fn_800C1DB4(void *, s32, s32);
     void *fn_800C19F8(void *, s32);
     void fn_8039F0F0(const char *, f32, f32, ...);
-    extern const char lbl_803B9A80[];
+
     
     
     char buf[0x20];
@@ -4557,7 +4559,7 @@ s32 fn_800C5DE0(void *arg0, s32 arg1) {
     void *fn_8000D760(M2C_UNK);
     void *fn_800C16A4(void *, Arg800C16A4);
     M2C_UNK fn_80379D08(const char *, ...);
-    extern const char lbl_803B9A80[];
+
     void *temp_r3;
 
     temp_r3 = fn_8000D760(0x24);
@@ -4585,7 +4587,7 @@ extern "C" void fn_800C5F60(void *arg0);
 extern "C" M2C_UNK fn_800C3548(void *);
 extern "C" M2C_UNK fn_800C7DA8(void *arg0);
 extern "C" M2C_UNK fn_80379D08(const char *, ...);
-extern "C" const char lbl_803B9A80[];
+
 extern "C" void fn_800C5EA0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x4C) = -1;
     M2C_FIELD(arg0, s32 *, 0x48) = -1;
@@ -4658,7 +4660,7 @@ void fn_800C6094(void *arg0);
 #pragma cplusplus reset
 void fn_800C6094(void *arg0) {
     M2C_UNK fn_800C3A38();
-    extern const char lbl_803B9A80[];
+
     void *entry;
     void *table;
     s32 id;
@@ -4850,7 +4852,7 @@ s32 fn_800C6740(void *arg0);
 s32 fn_800C6740(void *arg0);
 #pragma cplusplus reset
 s32 fn_800C6740(void *arg0) {
-    extern const char lbl_803B9A80[];
+
     M2C_UNK fn_80379D08(const char *, ...);
     s32 fn_800C79B4(void *);
     void fn_800C685C(void *, M2C_UNK, M2C_UNK, M2C_UNK);
@@ -7827,3 +7829,9 @@ extern const s32 lbl_803BA698[5];
 #undef lbl_803ECB00
 u32 lbl_803ECB00[4] = { 0x0, 0x0, (u32)fn_800C52C8, 0x0 };
 #pragma cplusplus reset
+
+/* .rodata 803B9898-803B9B58 */
+#pragma explicit_zero_data on
+const char lbl_803B9898[488] = "[Abs][LoadFile] Load start: %s.\0[Err][Abs][LoadFile] Cannot allocate memory: IzFile.\0[Err][Abs][LoadFile] Cannot get file size: %s.\0[Err][Abs][LoadFile] File size is zero.\0[Err][Abs][LoadFile] Cannot read file: %s.\0[Abs][LoadFile] Load end: %s.\0[Abs][LoadFile] Load Scene Id: %d.\0[Abs][LoadFile] PreLoad Scene Id: %d.\0[Abs][LoadFile] Start load resource.\0[Abs][LoadFile] Stop load resource.\0[Abs][LoadFile] Resume load resource.\0[Err][Abs][LoadFile] Can't allocate buffer load file: %s.";
+const char lbl_803B9A80[216] = "%s\0%d %d %d %08X\0Play Scene Id: %d\0Next Scene Id: %d\0Link: %d -> %d\0[Abs] Load streaming file complete.\0[Err][Abs] Load streaming file fail.\0[Abs] Release ast.\0[Abs] Play Scene Request: %d.\0[Abs] Play Scene: %d.";
+#pragma explicit_zero_data reset

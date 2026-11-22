@@ -1,5 +1,8 @@
 /* Functions from 0x800B8F94 to 0x800BC65C, a part of text_800A2FC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern const char lbl_803B9588[];
+extern const u32 lbl_803B95BC[];
+extern const char lbl_803B9640[];
 #pragma cplusplus on
 class MenuCFB4C;
 typedef void (MenuCFB4C::*MenuActionCFB4C)();
@@ -2489,7 +2492,7 @@ void *fn_80363E1C(void*,void*,void*,void*,void*);
 void *fn_80363EEC(void *);
 void fn_8036491C(void *,s32);
 extern void *lbl_803EC750[14];
-extern const char lbl_803B9640[];
+
 extern s32 lbl_8056FE78;
 u8 *a,*b;
 struct { u32 v; } sig;
@@ -2557,7 +2560,7 @@ void * fn_800B93D0(void *arg0, s32 arg1);
 void *fn_800B93D0(void *arg0, s32 arg1) {
     M2C_UNK fn_80363EA0(void);
     extern void *lbl_803EC750[14];
-    extern const char lbl_803B9640[];
+
     extern s32 lbl_8056FE78;
 
     if (arg0 != NULL) {
@@ -2687,7 +2690,7 @@ u16 fn_800B97C4(void*,u16*);
 s32 memcmp(void*,s32,s32);
 M2C_UNK fn_8037EDD0(s32,s32,s32);
 M2C_UNK fn_800179FC(s32,void*,...);
-extern const char lbl_803B9640[];
+
 void *entry;
 u16 hash;
 void *p;
@@ -3105,8 +3108,8 @@ s32 fn_800BA140(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     void *fn_80363EEC();
     s32 fn_80365764(void *, f32 *, u32);
     s32 fn_803658C4(void *, f32 *, u32);
-    extern const char lbl_803B9588[];
-    extern const char lbl_803B9640[];
+
+
     extern s32 lbl_8056FE78;
     
     
@@ -3462,7 +3465,7 @@ u8 *fn_800BAA9C(void *arg0, u8 *arg1) {
     M2C_UNK fn_8037EEDC(s32,u8,s32);
     extern s32 lbl_8056FE78;
     extern u8 *lbl_8056F4A8;
-    extern const char lbl_803B9588[];
+
     u8 *p;
     u8 *line;
     u8 *cur;
@@ -7214,3 +7217,16 @@ void *lbl_803EC750[14] = {
 #pragma explicit_zero_data reset
 #pragma cplusplus reset
 /* dm2-tail-end */
+
+/* .rodata 803B9588-803B96E8 */
+#pragma explicit_zero_data on
+const char lbl_803B9588[52] = "\x01\0\0\0\0\0\0\0\0\0\x02\0\0\0\0\0\0\0\0\x01\x09\x01\x01\x01\x01\0\x01\x01\x01\x01\x05\0\x01\0\x01\0\x01\0\x01\0\x02\0\0\0\0\0\0\0\x01";
+const u32 lbl_803B95BC[33] = {
+    0x81408142, 0x81758176, 0x81418145, 0x83928340, 0x83428344, 0x83468348, 0x83838385, 0x83878362,
+    0x815B8341, 0x83438345, 0x83478349, 0x834A834C, 0x834E8350, 0x83528354, 0x83568358, 0x835A835C,
+    0x835E8360, 0x83638365, 0x83678369, 0x836A836B, 0x836C836D, 0x836E8371, 0x83748377, 0x837A837D,
+    0x837E8380, 0x83818382, 0x83848386, 0x83888389, 0x838A838B, 0x838C838D, 0x838F8393, 0x814A814B,
+    0
+};
+const char lbl_803B9640[168] = "[FTL] Font not Loaded.\0[FTL] Font Startup Fail.\0Use List Remain\0Text Info Full\0[ERR] Font Texture Surface Error\0[ERR] GnuText : Buffer Overflow!\0[ERR] Text Format";
+#pragma explicit_zero_data reset

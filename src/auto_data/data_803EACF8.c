@@ -31,22 +31,9 @@ extern void fn_803ABC88();
 extern unsigned char lbl_8056F488[];
 extern unsigned char lbl_8056F490[];
 
-/* ===== .data : 0x803EAC80-0x803EADD8 (auto_data/data_803EAC80.c) ===== */
 #pragma explicit_zero_data on
-void *lbl_803EAC80[10] = {
-    (void *)0x01221000, &lbl_8056F488, 0, 0,
-    0, 0, &lbl_8056F490, 0,
-    0, 0
-};  /* 0x803EAC80 size 0x28 */
-void *lbl_803EACA8[16] = {
-    0, 0, &fn_80095E84, &fn_80093E54,
-    &fn_803ABC64, &fn_803ABC68, &fn_803ABC6C, &fn_803ABC70,
-    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
-    &fn_803ABC88, &fn_800074F8, &fn_8006B61C, &fn_80093DC0
-};  /* 0x803EACA8 size 0x40 */
-void *lbl_803EACE8[4] = {
-    0, (void *)0xFFFFFFFF, &fn_80095EDC, 0
-};  /* 0x803EACE8 size 0x10 */
+/* ===== .data : 0x803EACF8-0x803EADD8 (auto_data/data_803EACF8.c) ===== */
+#pragma explicit_zero_data on
 void *lbl_803EACF8[14] = {
     0, 0, &fn_800961F0, &fn_803ABC60,
     &fn_803ABC64, &fn_80096458, &fn_803ABC6C, &fn_803ABC70,
@@ -74,4 +61,3 @@ void *lbl_803EADA0[14] = {
     &fn_803ABC74, &fn_80097380, &fn_803ABC7C, &fn_803ABC80,
     &fn_803ABC88, &fn_800074F8
 };  /* 0x803EADA0 size 0x38 */
-

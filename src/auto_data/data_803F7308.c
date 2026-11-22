@@ -32,24 +32,11 @@ extern unsigned char lbl_80572258[];
 extern unsigned char lbl_80572260[];
 extern unsigned char lbl_80572268[];
 
-/* ===== .data : 0x803F72C0-0x803F7370 (auto_data/data_803F72C0.c) ===== */
 #pragma explicit_zero_data on
-void *lbl_803F72C0[18] = {
-    0, 0, &fn_800E3FB4, &fn_80093E54,
-    &fn_803ABC64, &fn_800E4204, &fn_803ABC6C, &fn_800E4550,
-    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
-    &fn_803ABC88, &fn_800074F8, &fn_8006B61C, &fn_80093DC0,
-    &fn_800E4A34, &fn_800E4A6C
-};  /* 0x803F72C0 size 0x48 */
+#pragma explicit_zero_data on
+/* ===== .data : 0x803F7308-0x803F7328 (auto_data/data_803F7308.c) ===== */
+#pragma explicit_zero_data on
 void *lbl_803F7308[8] = {
     &lbl_80572234, &lbl_80572238, &lbl_80572240, &lbl_80572248,
     &lbl_80572250, &lbl_80572258, &lbl_80572260, &lbl_80572268
 };  /* 0x803F7308 size 0x20 */
-void *lbl_803F7328[18] = {
-    0, 0, &fn_800E5824, &fn_80093E54,
-    &fn_803ABC64, &fn_800E58E0, &fn_803ABC6C, &fn_800E58E4,
-    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
-    &fn_803ABC88, &fn_800074F8, &fn_8006B61C, &fn_80093DC0,
-    &fn_800E597C, &fn_800E5B48
-};  /* 0x803F7328 size 0x48 */
-

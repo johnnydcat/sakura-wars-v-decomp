@@ -1,5 +1,6 @@
 /* Functions from 0x800DCA10 to 0x800DCE94, a part of text_800DA24C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern const char lbl_803BA640[];
 
 #pragma cplusplus on
 class MenuCFB4C;
@@ -255,7 +256,7 @@ void fn_800D6480(s32);
 s32 fn_800D8794(s32, s32);
 s32 fn_8039E1C8(s32);
 extern s32 lbl_8056FEE8;
-extern const char lbl_803BA640[];
+
 extern s32 lbl_803ECCD8[14];
 extern char lbl_803B9E10[], lbl_803B9E24[];
 
@@ -4543,7 +4544,7 @@ extern "C" void *fn_800DCAA4(void *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         temp_r0 = M2C_FIELD(arg0, void **, 0x3C);
-        M2C_FIELD(arg0, u8 **, 0x10) = (u8 *)lbl_803ED8C0;
+        M2C_FIELD(arg0, void **, 0x10) = lbl_803ED8C0;
         if (temp_r0 != NULL) {
             ((VAt10 *) temp_r0)->v01(1);
         }
@@ -5555,3 +5556,7 @@ extern void fn_803ABC78();
 u32 lbl_803ED8C0[14] = { 0x0, 0x0, (u32)fn_800DCAA4, (u32)fn_803ABC60, (u32)fn_803ABC64, (u32)fn_800DCB30, (u32)fn_803ABC6C, (u32)fn_803ABC70, (u32)fn_803ABC74, (u32)fn_803ABC78, (u32)fn_803ABC7C, (u32)fn_803ABC80, (u32)fn_803ABC88, (u32)fn_800074F8 };
 #pragma cplusplus reset
 
+/* .rodata 803BA640-803BA658 */
+#pragma explicit_zero_data on
+const char lbl_803BA640[24] = "def+IF/TITLE\0logo.dia";
+#pragma explicit_zero_data reset

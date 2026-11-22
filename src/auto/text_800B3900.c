@@ -1,5 +1,7 @@
 /* Functions from 0x800B3900 to 0x800B49B4, a part of text_800A2FC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern void *lbl_803EC3E8[];
+extern void *lbl_803EC3F8[];
 #pragma cplusplus on
 class MenuCFB4C;
 typedef void (MenuCFB4C::*MenuActionCFB4C)();
@@ -2150,7 +2152,7 @@ void * fn_800B3900(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset
 void *fn_800B3900(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_8000D868(void *, s32);
-    extern M2C_UNK lbl_803EC3E8[4];
+
 
     fn_8000D868(arg0, 0);
     M2C_FIELD(arg0, s32 *, 0x20) = arg1;
@@ -2383,12 +2385,12 @@ void fn_800B3EF0(void *arg0, f32 farg0, f32 farg1, f32 farg2) {
 void fn_800B3FA8(void *arg0);
 #pragma cplusplus reset
 void fn_800B3FA8(void *arg0) {
-    extern u8 lbl_803EC3F8[];
+
 
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803EC3F8;
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803EC3F8;
     M2C_FIELD(arg0, s32 *, 0) = 0x4C444D47;
     M2C_FIELD(arg0, s32 *, 0x14) = 0;
     M2C_FIELD(arg0, s32 *, 0x18) = 0;
@@ -2403,11 +2405,11 @@ void * fn_800B3FE8(void *arg0, s32 arg1);
 void *fn_800B3FE8(void *arg0, s32 arg1) {
     void fn_800B4350(void *);
     M2C_UNK fn_8000D810(void *);
-    extern u8 lbl_803EC3F8[];
+
     extern u8 lbl_803DF4E0[];
 
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, u8 **, 0x10) = lbl_803EC3F8;
+        M2C_FIELD(arg0, void **, 0x10) = lbl_803EC3F8;
         fn_800B4350(arg0);
         if (arg0 != NULL) {
             M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DF4E0;
@@ -6141,3 +6143,13 @@ void fn_800CFB4C(void *arg0);
 #pragma cplusplus reset
 #pragma pop
 extern const s32 lbl_803BA698[5];
+
+/* .data 803EC3E8-803EC408 */
+#pragma explicit_zero_data on
+void *lbl_803EC3E8[4] = {
+    0, 0, &fn_800A736C, &fn_800B3988
+};
+void *lbl_803EC3F8[4] = {
+    0, 0, &fn_800B3FE8, 0
+};
+#pragma explicit_zero_data reset

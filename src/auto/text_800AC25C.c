@@ -1,5 +1,8 @@
 /* Functions from 0x800AC25C to 0x800ADB50, a part of text_800A2FC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern const char lbl_803B9100[];
+extern void *lbl_803EC1D8[];
+extern void *lbl_803EC1F8[];
 #pragma cplusplus on
 class MenuCFB4C;
 typedef void (MenuCFB4C::*MenuActionCFB4C)();
@@ -1773,12 +1776,12 @@ void * fn_800AC25C(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 void *fn_800AC25C(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_800177E8(void *, s32);
-    extern u8 lbl_803EC1F8[];
+
     
     
 
     fn_800177E8(arg0, arg1);
-    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803EC1F8;
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803EC1F8;
     M2C_FIELD(arg0, s32 *, 0x38) = 0;
     M2C_FIELD(arg0, s32 *, 0x3C) = 0;
     M2C_FIELD(arg0, s32 *, 0x40) = 0;
@@ -1795,7 +1798,7 @@ void *fn_800AC25C(void *arg0, s32 arg1, s32 arg2) {
 extern "C" void fn_80354900(u64);
 extern "C" s32 fn_803718D8(void *);
 extern "C" void *fn_800AC2D8(void *arg0, s32 arg1) {
-extern u8 lbl_803EC1F8[];
+
 VTask *p;
 if(arg0!=NULL) {
 M2C_FIELD(arg0,void**,0x10)=lbl_803EC1F8;
@@ -1864,7 +1867,7 @@ void * fn_800AC524(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 void *fn_800AC524(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_800B694C(void *);
-    extern u8 lbl_803EC1D8[];
+
     void *child;
 
     fn_800B694C(arg0);
@@ -1885,7 +1888,7 @@ void *fn_800AC524(void *arg0, s32 arg1, s32 arg2) {
 
 #pragma cplusplus on
 extern "C" M2C_UNK fn_800B6A00(void *, s32);
-extern "C" u8 lbl_803EC1D8[];
+
 extern "C" void *fn_800AC5A0(void *arg0, s32 arg1) {
     VTask *child;
 
@@ -1962,7 +1965,7 @@ void fn_800AC6A4(void *arg0) {
     void fn_8039E5C8(s32, void *, s32);
     M2C_UNK fn_8039E6D0();
     extern C16 lbl_803B9088;
-    extern char lbl_803B9100[];
+
     extern s32 lbl_8056FE58;
     V18 verts[128];
     f32 quad[4][4];
@@ -2103,7 +2106,7 @@ void fn_800AC6A4(void *arg0) {
             nquads = n / 2;
             ntris = n % 2;
             if (nquads + ntris > 0x20) {
-                fn_8000ED4C(lbl_803B9100, M2C_FIELD(strip, s32 *, 4));
+                fn_8000ED4C((char *)lbl_803B9100, M2C_FIELD(strip, s32 *, 4));
                 continue;
             }
             if (lastTex != M2C_FIELD(strip, s32 *, 0)) {
@@ -6231,3 +6234,32 @@ void fn_800CFB4C(void *arg0);
 #pragma cplusplus reset
 #pragma pop
 extern const s32 lbl_803BA698[5];
+
+/* .data 803EC1D8-803EC230 */
+void fn_800074F8();
+void fn_803ABC60();
+void fn_803ABC64();
+void fn_803ABC6C();
+void fn_803ABC70();
+void fn_803ABC74();
+void fn_803ABC78();
+void fn_803ABC7C();
+void fn_803ABC80();
+void fn_803ABC88();
+#pragma explicit_zero_data on
+void *lbl_803EC1D8[8] = {
+    0, 0, &fn_800AC5A0, &fn_800AC6A4,
+    &fn_800B74E0, &fn_800B7520, &fn_800B7230, 0
+};
+void *lbl_803EC1F8[14] = {
+    0, 0, &fn_800AC2D8, &fn_803ABC60,
+    &fn_803ABC64, &fn_800AC3D8, &fn_803ABC6C, &fn_803ABC70,
+    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_800074F8
+};
+#pragma explicit_zero_data reset
+
+/* .rodata 803B9100-803B9118 */
+#pragma explicit_zero_data on
+const char lbl_803B9100[24] = "DivCg : Strip Size Over";
+#pragma explicit_zero_data reset

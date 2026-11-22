@@ -1,5 +1,7 @@
 /* Functions from 0x800CA060 to 0x800CC838, a part of text_800CA060.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern const char lbl_803B9C90[];
+extern const char lbl_803B9CB0[];
 /* 0x803ECB90..0x803ECBC0: what this file's .data starts with in the game (objects the code here only declares) */
 #pragma cplusplus on
 class MenuCFB4C;
@@ -3461,7 +3463,7 @@ extern "C" void *fn_800CA170(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" void *fn_8000A7C0(void *, void *, s32, const char *, const char *, s32);
-extern "C" const char lbl_803B9C90[];
+
 extern "C" Triple lbl_803ECB9C;
 extern "C" void fn_800CA210(void *arg0) {
 void *p;
@@ -3944,7 +3946,7 @@ extern "C" void fn_800CB04C(void *);
 #pragma use_lmw_stmw on
 extern "C" void fn_800CB060(const void *input) {
     void *arg0 = (void *)input;
-    extern const char lbl_803B9CB0[];
+
     void *p;
     DelObjC *q;
     VObj10 *v;
@@ -6248,3 +6250,9 @@ void fn_800CFB4C(void *arg0);
 #pragma cplusplus reset
 #pragma pop
 extern const s32 lbl_803BA698[5];
+
+/* .rodata 803B9C90-803B9CD8 */
+#pragma explicit_zero_data on
+const char lbl_803B9C90[32] = "def+IF/TITLE\0" "continue.dia";
+const char lbl_803B9CB0[40] = "def+IF/ECATCH\0" "coop.dia\0" "coopvr.bin";
+#pragma explicit_zero_data reset

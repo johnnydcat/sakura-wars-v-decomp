@@ -1357,11 +1357,11 @@ M2C_UNK fn_800F22C8(s32 arg0, s32 arg1);
 M2C_UNK fn_800F22C8(s32 arg0, s32 arg1) {
     M2C_UNK fn_801BC2B8(s32);
     M2C_UNK fn_801A5B18(void *, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, f32);
-    extern const f32 lbl_805723E8;
+    
 
     fn_801BC2B8(arg0);
     if (arg1 == 2 && M2C_FIELD(arg0, s32 *, 0x3F8) == 7) {
-        fn_801A5B18((void *) arg0, 6, 0, 0, 1, lbl_805723E8);
+        fn_801A5B18((void *) arg0, 6, 0, 0, 1, 0.0f);
     }
 }
 

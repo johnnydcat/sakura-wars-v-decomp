@@ -1,5 +1,6 @@
 /* Functions from 0x800E15CC to 0x800E1BD0, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern const u8 lbl_803BA740[];
 extern char lbl_803EC038[];
 extern u8 lbl_803B9758[];
 extern u8 lbl_803ECF08[56];
@@ -46,6 +47,7 @@ void fn_800C6094(void *);
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
+const u8 lbl_805721B0[4] = { 0x10, 0x10, 0x00, 0x00 };
 static inline void DrawVertexE1084(s16 x, s16 y, u8 *alpha) {
 u8 a;
 *(volatile s16*)0xCC008000=x;
@@ -4805,7 +4807,7 @@ void * fn_800E15CC(void *arg0, s32 arg1, s32 arg2);
 void *fn_800E15CC(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_800177E8(void *, s32);
     
-    extern const f32 lbl_805721B4;
+    
 
     fn_800177E8(arg0, arg1);
     M2C_FIELD(arg0, u8 **, 0x10) = ((u8 *)lbl_803EDC48);
@@ -4814,9 +4816,9 @@ void *fn_800E15CC(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x3C) = 0;
     M2C_FIELD(arg0, s32 *, 0x40) = 0;
     M2C_FIELD(arg0, s32 *, 0x44) = 0;
-    M2C_FIELD(arg0, f32 *, 0x48) = lbl_805721B4;
-    M2C_FIELD(arg0, f32 *, 0x4C) = lbl_805721B4;
-    M2C_FIELD(arg0, f32 *, 0x50) = lbl_805721B4;
+    M2C_FIELD(arg0, f32 *, 0x48) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x4C) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x50) = 0.0f;
     M2C_FIELD(arg0, s32 *, 4) = (M2C_FIELD(arg0, s32 *, 4) | 0x80000000) & 0xEFFFFFFF;
     return arg0;
 }
@@ -4878,8 +4880,7 @@ void fn_800E1720(void *arg0) {
     void *fn_802939F0(void);
     void fn_80294250(void *, s32, f32);
     s32 fn_802C2DB0(s32, u32 *);
-    extern const u8 lbl_803BA740[];
-    extern const f32 lbl_805721B0;    extern const f32 lbl_805721B4;
+
     extern void *lbl_8056FFC8;
     extern const f64 lbl_805721B8;
     u32 sp8;
@@ -4932,7 +4933,7 @@ void fn_800E1720(void *arg0) {
         case 0:
             fn_80202258();
             if (fn_80095D08() != 0) {
-                fn_80095BD4(fn_80095D08(), (void *) &lbl_805721B0, 1);
+                fn_80095BD4(fn_80095D08(), (void *)lbl_805721B0, 1);
             }
             break;
         case 1:
@@ -4955,10 +4956,10 @@ void fn_800E1720(void *arg0) {
             f = M2C_FIELD(p, f32 *, 0x1C) + ((f32) M2C_FIELD(p, s32 *, 0x28) * (M2C_FIELD(p, f32 *, 0x20) - M2C_FIELD(p, f32 *, 0x1C))) / (f32) r;
         }
         M2C_FIELD(arg0, f32 *, 0x50) = f;
-        fn_80011CE8(0, lbl_805721B4);
-        fn_80011CE8(1, lbl_805721B4);
+        fn_80011CE8(0, 0.0f);
+        fn_80011CE8(1, 0.0f);
         p = fn_802939F0();
-        fn_80294250(p, 0x1E, lbl_805721B4);
+        fn_80294250(p, 0x1E, 0.0f);
         fn_80011CAC(0, 1);
         fn_80011CAC(1, 1);
         fn_80011F84(1);
@@ -4978,7 +4979,7 @@ void fn_800E1720(void *arg0) {
         case 0:
             fn_8020226C();
             if (fn_80095D08() != 0) {
-                fn_80095C58(fn_80095D08(), (void *) &lbl_805721B0, 1);
+                fn_80095C58(fn_80095D08(), (void *)lbl_805721B0, 1);
             }
             break;
         case 1:
@@ -6179,3 +6180,10 @@ void fn_800CFB4C(void *arg0);
 #pragma pop
 extern const s32 lbl_803BA698[5];
 
+/* .rodata 803BA740-803BA760 */
+#pragma explicit_zero_data on
+const u8 lbl_803BA740[32] = {
+    0x64, 0x65, 0x66, 0x2B, 0x49, 0x46, 0x2F, 0x43, 0x41, 0x55, 0x54, 0x49, 0x4F, 0x4E, 0, 0x6D,
+    0x63, 0x63, 0x68, 0x65, 0x63, 0x6B, 0x2E, 0x67, 0x74, 0x70, 0, 0, 0, 0, 0, 0
+};
+#pragma explicit_zero_data reset

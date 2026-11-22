@@ -1,5 +1,6 @@
 /* Functions from 0x800DF564 to 0x800DF8CC, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern const char lbl_803BA678[];
 extern char lbl_803EC038[];
 extern u8 lbl_803B9758[];
 extern u8 lbl_803ECF08[56];
@@ -4635,8 +4636,8 @@ void *fn_800DF564(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_8000D760(s32);
     void *fn_8001480C(void *, s32);
     
-    extern const f32 lbl_80572150;
-    extern const f32 lbl_80572154;
+    
+    
     void *temp_r3;
     void *var_r6;
     s32 zero;
@@ -4657,8 +4658,8 @@ void *fn_800DF564(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(arg0, s32 *, 0x44) = arg2;
     M2C_FIELD(arg0, s32 *, 0x48) = arg3;
     M2C_FIELD(arg0, s32 *, 0x4C) = zero;
-    M2C_FIELD(var_r6, f32 *, 0x30) = lbl_80572150;
-    M2C_FIELD(var_r6, f32 *, 0x34) = lbl_80572154;
+    M2C_FIELD(var_r6, f32 *, 0x30) = 26.0f;
+    M2C_FIELD(var_r6, f32 *, 0x34) = 12.0f;
     *(u32 *) &flags = zero;
     flags.hi = 1;
     M2C_FIELD(arg0, u32 *, 4) = *(u32 *) &flags;
@@ -4699,7 +4700,7 @@ void fn_800DF6A4(void *arg0) {
  void *fn_8001787C(s32); void *fn_8000A7C0(void *,void *,s32,const char *,const char *,s32);
  s32 fn_80011D9C(void); M2C_UNK fn_80011D88(s32); s32 fn_8000B214(s32,s32);
  M2C_UNK fn_80011DC0(s32,f32); s32 fn_80011DA4(void); M2C_UNK fn_8000B2C0(s32,s32); M2C_UNK fn_80011D80(void);
- extern const char lbl_803BA678[32]; extern const f32 lbl_80572158;
+ 
  void *p; u32 inputFlags; u32 inputMask; u32 flags; u32 startFlags;
  switch(M2C_FIELD(arg0,s32 *,0x34)) {
  case 0:
@@ -4735,7 +4736,7 @@ void fn_800DF6A4(void *arg0) {
  inputMask=0x41000;
  if(!(inputFlags&inputMask)) goto normal;
  cancel: {
- fn_8000B214(M2C_FIELD(arg0,s32 *,0x4C),0); fn_80011DC0(-960,lbl_80572158);
+ fn_8000B214(M2C_FIELD(arg0,s32 *,0x4C),0); fn_80011DC0(-960,1.5f);
  M2C_FIELD(arg0,s32 *,0x38)=12; M2C_FIELD(arg0,s32 *,0x34)=5;
  } break;
  normal: if(fn_80011DA4()) M2C_FIELD(arg0,s32 *,0x34)=6;
@@ -6087,3 +6088,7 @@ void fn_800CFB4C(void *arg0);
 #pragma pop
 extern const s32 lbl_803BA698[5];
 
+/* .rodata 803BA678-803BA698 */
+#pragma explicit_zero_data on
+const char lbl_803BA678[32] = "def+IF/TITLE\0" "blackout.dia";
+#pragma explicit_zero_data reset

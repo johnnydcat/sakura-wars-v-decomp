@@ -1,5 +1,10 @@
 /* Functions from 0x800B6370 to 0x800B75A8, a part of text_800B49B4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern const u8 lbl_803B94B0[];
+extern const char lbl_803B94C0[];
+extern const char lbl_803B94D0[];
+extern void *lbl_803EC450[];
+extern void *lbl_803EC470[];
 #pragma cplusplus on
 class MenuCFB4C;
 typedef void (MenuCFB4C::*MenuActionCFB4C)();
@@ -2308,7 +2313,7 @@ void * fn_800B6370(void *arg0, s32 arg1);
 void *fn_800B6370(void *arg0, s32 arg1) {
     M2C_UNK fn_800177E8(void *, s32);
     void fn_800B644C(void *);
-    extern M2C_UNK lbl_803EC470[14];
+
     extern s32 lbl_8056FE70;
 
     fn_800177E8(arg0, arg1);
@@ -2499,7 +2504,7 @@ void fn_800B66F4(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 void fn_800B66F4(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8000ED4C(char *, ...);
-    extern const char lbl_803B94D0[];
+
 
     if (M2C_FIELD(arg0, s32 *, 0x884) >= 0x100) {
         fn_8000ED4C((char *) lbl_803B94D0);
@@ -2621,8 +2626,8 @@ M2C_UNK fn_800B694C(void *arg0) {
     s32 fn_800B6514(void *);
     void fn_800B6540(void *, void *);
     void fn_800B6AC0(void *);
-    extern const char lbl_803B94D0[];
-    extern u8 lbl_803EC450[];
+
+
     extern s32 lbl_8056FE70;
     s32 zero = 0;
 
@@ -2630,7 +2635,7 @@ M2C_UNK fn_800B694C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0x45534142;
     M2C_FIELD(arg0, s32 *, 8) = zero;
     M2C_FIELD(arg0, s32 *, 0xC) = zero;
-    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803EC450;
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803EC450;
     fn_800B6AC0(arg0);
     M2C_FIELD(arg0, s32 *, 0xF8) = zero;
     M2C_FIELD(arg0, s32 *, 0xFC) = zero;
@@ -2659,12 +2664,12 @@ M2C_UNK fn_800B6A00(void *arg0, s32 arg1) {
     void fn_800B6B1C(void);
     M2C_UNK fn_800B72FC();
     extern u8 lbl_803DF4E0[];
-    extern u8 lbl_803EC450[];
+
     extern s32 lbl_8056FE70;
     void *p;
 
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, u8 **, 0x10) = lbl_803EC450;
+        M2C_FIELD(arg0, void **, 0x10) = lbl_803EC450;
         fn_800B6B1C();
         fn_800B72FC(arg0);
         p = M2C_FIELD(arg0, void **, 0xFC);
@@ -2781,7 +2786,7 @@ M2C_UNK fn_800B6C20(s32 arg0);
 #pragma cplusplus reset
 M2C_UNK fn_800B6C20(s32 arg0) {
     extern void *lbl_805709A0;
-    extern const u8 lbl_803B94B0[];
+
     M2C_UNK fn_80362950(void *);
     M2C_UNK fn_80362968(void *);
     void fn_800B6D98(s32, s32, s32, const void *, s32, s32);
@@ -2802,7 +2807,7 @@ void fn_800B6C78(void *arg0) {
 #pragma dont_inline on
 extern void *lbl_805709A0;
 extern s32 lbl_8056FE70;
-extern const char lbl_803B94C0[];
+
 M2C_UNK fn_80362950(void *); M2C_UNK fn_80362968(void *);
 M2C_UNK fn_80362BB0(void *);
 M2C_UNK fn_8000FC28(void); M2C_UNK fn_8000FC40(void); M2C_UNK fn_8000FB90(s32);
@@ -6451,3 +6456,37 @@ extern const s32 lbl_803BA698[5];
 /* This file's .sdata2 pool (0x80571DF8-0x80571E00); defined after the code so fn_800B6B20 keeps named references. */
 const f32 lbl_80571DF8 = 0.0f;
 const f32 lbl_80571DFC = 1.0f;
+
+/* .data 803EC450-803EC4A8 */
+void fn_800074F8();
+void fn_803ABC60();
+void fn_803ABC64();
+void fn_803ABC68();
+void fn_803ABC6C();
+void fn_803ABC70();
+void fn_803ABC74();
+void fn_803ABC78();
+void fn_803ABC7C();
+void fn_803ABC80();
+void fn_803ABC88();
+#pragma explicit_zero_data on
+void *lbl_803EC450[8] = {
+    0, 0, &fn_800B6A00, &fn_800B7358,
+    &fn_800B74E0, &fn_800B7520, &fn_800B7230, 0
+};
+void *lbl_803EC470[14] = {
+    0, 0, &fn_800B63DC, &fn_803ABC60,
+    &fn_803ABC64, &fn_803ABC68, &fn_803ABC6C, &fn_803ABC70,
+    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_800074F8
+};
+#pragma explicit_zero_data reset
+
+/* .rodata 803B94B0-803B9500 */
+#pragma explicit_zero_data on
+const u8 lbl_803B94B0[16] = {
+    0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF
+};
+const char lbl_803B94C0[16] = "\xFF\xFF\xFF\xFF\xFF\xFF\xFF\xFF\xFF\xFF\xFF\xFF\xFF\xFF\xFF\xFF";
+const char lbl_803B94D0[48] = "Parts num Full\0GnuPartsManager not Exist";
+#pragma explicit_zero_data reset

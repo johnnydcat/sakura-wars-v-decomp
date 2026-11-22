@@ -1,6 +1,7 @@
 /* Functions from 0x800F6F60 to 0x800F8378, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #pragma function_align 4
 #include "common.h"
+extern const u32 lbl_803BC480[];
 extern u8 lbl_803BCBA0[];
 extern u8 lbl_803BF418[];
 extern u8 lbl_803BF690[];
@@ -425,7 +426,7 @@ typedef struct UnkTblEntry {
     f32 b;
 } UnkTblEntry;
 
-extern const UnkTblEntry lbl_803BC480[];
+
 
 typedef struct UnkOffsetEntry {
     s32 id;
@@ -2392,21 +2393,21 @@ s32 fn_800F7FB4(void *arg0, void *arg1) {
 f32 fn_800F8154(s32 arg0);
 #pragma cplusplus reset
 f32 fn_800F8154(s32 arg0) {
-    return lbl_803BC480[arg0].b;
+    return ((const UnkTblEntry *)lbl_803BC480)[arg0].b;
 }
 
 #pragma cplusplus off
 f32 fn_800F816C(s32 arg0);
 #pragma cplusplus reset
 f32 fn_800F816C(s32 arg0) {
-    return lbl_803BC480[arg0].a;
+    return ((const UnkTblEntry *)lbl_803BC480)[arg0].a;
 }
 
 #pragma cplusplus off
 f32 fn_800F8184(s32 arg0);
 #pragma cplusplus reset
 f32 fn_800F8184(s32 arg0) {
-    return lbl_803BC480[arg0].id;
+    return ((const UnkTblEntry *)lbl_803BC480)[arg0].id;
 }
 
 #pragma cplusplus off
@@ -7726,3 +7727,25 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma opt_common_subs reset
 extern f32 lbl_805724C0;
 
+#pragma cplusplus off
+/* .rodata 803BC480-803BC648 */
+#pragma explicit_zero_data on
+const u32 lbl_803BC480[114] = {
+    0, 0x42F00000, 0x437A0000, 0x0000002D, 0x42F00000, 0x437A0000, 0x0000005A, 0x42F00000,
+    0x43870000, 0x00000087, 0x42F00000, 0x43870000, 0x000000B4, 0x43110000, 0x43910000, 0xFFFFFFD3,
+    0x42F00000, 0x437A0000, 0xFFFFFFA6, 0x42F00000, 0x43870000, 0xFFFFFF79, 0x42F00000, 0x43870000,
+    0, 0x42F60000, 0x43820000, 0x0000002D, 0x42F00000, 0x43820000, 0x0000005A, 0x42F00000,
+    0x43870000, 0x00000087, 0x42F00000, 0x43820000, 0x000000B4, 0x42FA0000, 0x437A0000, 0xFFFFFFD3,
+    0x42F00000, 0x437A0000, 0, 0x42FC0000, 0x43820000, 0x0000002D, 0x42F00000, 0x43870000,
+    0x0000005A, 0x42F00000, 0x43820000, 0x00000087, 0x42F00000, 0x43820000, 0xFFFFFFA6, 0x42FA0000,
+    0x437A0000, 0xFFFFFFD3, 0x42FA0000, 0x43820000, 0, 0x42FA0000, 0x43870000, 0x0000002D,
+    0x42FA0000, 0x43820000, 0x0000005A, 0x42FA0000, 0x43820000, 0, 0x42FA0000, 0x437A0000,
+    0xFFFFFFD3, 0x42F00000, 0x43820000, 0xFFFFFFA6, 0x42FA0000, 0x43870000, 0xFFFFFF79, 0x42FA0000,
+    0x43820000, 0xFFFFFF4C, 0x42F00000, 0x43870000, 0x0000002D, 0x42FA0000, 0x437A0000, 0,
+    0x42FA0000, 0x43820000, 0xFFFFFFD3, 0x42FA0000, 0x43870000, 0xFFFFFFA6, 0x42FA0000, 0x43820000,
+    0xFFFFFF79, 0x42FA0000, 0x43820000, 0x0000005A, 0x42FA0000, 0x437A0000, 0x0000002D, 0x42FA0000,
+    0x43820000, 0, 0x42FA0000, 0x43820000, 0xFFFFFFD3, 0x42FA0000, 0x43820000, 0xFFFFFFA6,
+    0x42F00000, 0x43820000
+};
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

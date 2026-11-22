@@ -1,6 +1,9 @@
 /* Functions from 0x800F0654 to 0x800F0BA0, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #pragma function_align 4
 #include "common.h"
+extern const char lbl_803BC268[];
+extern const f32 lbl_803BC278[];
+extern const f32 lbl_803BC288[];
 extern u8 lbl_803BCBA0[];
 extern u8 lbl_803BF418[];
 extern u8 lbl_803BF690[];
@@ -1045,7 +1048,7 @@ void fn_800F0718(void *arg0);
 #pragma cplusplus reset
 void fn_800F0718(void *arg0) {
     M2C_UNK fn_801BD908(void *, const char *, f32);
-    extern const char lbl_803BC268[];
+
     extern const f32 lbl_805723A8;
     fn_801BD908(arg0, lbl_803BC268, lbl_805723A8);
 }
@@ -1094,8 +1097,8 @@ void fn_800F07E4(void *arg0) {
     f32 fn_80377728(void *, void *);
     extern M2C_UNK lbl_8056FF88;
     extern s32 lbl_8056FFBC;
-    extern const f32 lbl_803BC278[];
-    extern const f32 lbl_803BC288[];
+
+
     extern const f32 lbl_805723AC;    extern const f32 lbl_805723B0;
     void *obj;
     u32 count;
@@ -7167,3 +7170,15 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma opt_common_subs reset
 extern f32 lbl_805724C0;
 
+#pragma cplusplus off
+/* .rodata 803BC268-803BC2A0 */
+#pragma explicit_zero_data on
+const char lbl_803BC268[16] = "\0\0\0\0\0\0\0\0" "C\x12";
+const f32 lbl_803BC278[4] = {
+    20.0f, 21.0f, 20.0f, 21.0f
+};
+const f32 lbl_803BC288[6] = {
+    16.0f, 26.0f, 35.0f, 46.0f, 55.0f, 77.0f
+};
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

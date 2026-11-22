@@ -1,5 +1,6 @@
 /* Functions from 0x800C7EB0 to 0x800CA060, a part of text_800A2FC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern const char lbl_803B9B58[];
 #pragma cplusplus on
 class MenuCFB4C;
 typedef void (MenuCFB4C::*MenuActionCFB4C)();
@@ -1071,7 +1072,7 @@ extern Triple menuStateD6918_7;
 #pragma cplusplus on
 extern "C" {
 extern const f32 lbl_80571F90,lbl_80571F94;
-extern const char lbl_803B9B58[];
+
 extern Triple lbl_803C9750;
 void *fn_8000D760(s32);
 void *fn_8001480C(void *,s32);
@@ -4040,7 +4041,7 @@ extern "C" void fn_800C91EC(void *arg0) {
 extern "C" void fn_800C9264(void *arg0, s32 *arg1, s32 *arg2) {
     M2C_UNK fn_800179FC(void *, const char *, ...);
     s32 fn_800B0A58(s32, s32, M2C_UNK, M2C_UNK);
-    extern const char lbl_803B9B58[];
+
     s32 a;
     s32 b;
     s32 r;
@@ -4192,7 +4193,7 @@ void fn_800C90B4(void *);
 M2C_UNK fn_800179FC(s32, void *, ...);
 M2C_UNK fn_8001B480(s32, s32, s32, s32);
 extern u8 lbl_80570B6C;
-extern const char lbl_803B9B58[];
+
 void *p, *e;
 VSlot10Arg *old;
 void *slot;
@@ -4367,7 +4368,7 @@ void fn_800C9E0C(void *arg0);
 void fn_800C9E0C(void *arg0) {
  M2C_UNK fn_8001788C(s32,void *,...);
  s32 __ptmf_test(s32);
- extern const char lbl_803B9B58[];
+
  Vec12 state = M2C_FIELD(arg0,Vec12 *,0x34);
  if (__ptmf_test((s32)&state)==0) {
  if (M2C_FIELD(arg0,s32 *,0xB0)) {
@@ -4394,7 +4395,7 @@ void fn_800C9F20(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 void fn_800C9F20(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8001788C(s32, void *, ...);
-    extern const char lbl_803B9B58[];
+
     u32 flags;
     s32 valid;
     s32 value;
@@ -4421,7 +4422,7 @@ M2C_UNK fn_800C9F70(void *arg0);
 #pragma cplusplus reset
 M2C_UNK fn_800C9F70(void *arg0) {
     M2C_UNK fn_8001788C(s32, void *, ...);
-    extern const char lbl_803B9B58[];
+
 
     M2C_FIELD(arg0, s32 *, 4) |= 0x80000000;
     M2C_FIELD(arg0, s32 *, 0xB0) = 1;
@@ -6444,3 +6445,7 @@ void fn_800CFB4C(void *arg0);
 #pragma pop
 extern const s32 lbl_803BA698[5];
 
+/* .rodata 803B9B58-803B9C90 */
+#pragma explicit_zero_data on
+const char lbl_803B9B58[312] = "def+IF/CAUTION\0" "caution.dia\0" "CmdPrint(%d) ---.\0" "CmdPrint(%d) Cancel.\0" "CmdPrint(%d) Ret : Ok / Yes.\0" "CmdPrint(%d) Ret : No / Cancel.\0" "CmdPrint(%d) Ret : Error.\0" "CmdPrint(%d) Ret : Delete.\0" "CmdPrint(%d) Error (Bg %d Not Found).\0" "CmdPrint(%d) Error (Caret %d /%d Not Found).\0" "CmdPrint(%d) Skip.\0Req CmdPrint(%d)\0Req CmdClose";
+#pragma explicit_zero_data reset

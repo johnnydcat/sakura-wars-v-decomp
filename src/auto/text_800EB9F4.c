@@ -5607,8 +5607,8 @@ void *fn_8001480C(void *, s32);
 void *fn_8001787C(s32);
 void *fn_800E927C(void *, void *, s32);
 
-extern const f32 lbl_80572310;
-extern const f32 lbl_80572314;
+
+
 void *p;
 void *obj;
 fn_800177E8(arg0,arg1);
@@ -5627,8 +5627,8 @@ M2C_FIELD(arg0,s32 *,0x50)=0;
 M2C_FIELD(arg0,s32 *,0x54)=0;
 M2C_FIELD(arg0,s32 *,0x58)=0;
 M2C_FIELD(arg0,s32 *,0x5C)=0;
-M2C_FIELD(obj,f32 *,0x30)=lbl_80572310;
-M2C_FIELD(obj,f32 *,0x34)=lbl_80572314;
+M2C_FIELD(obj,f32 *,0x30)=26.0f;
+M2C_FIELD(obj,f32 *,0x34)=12.0f;
 p=fn_8001787C(0x70);
 if(p) p=fn_800E927C(p,arg0,M2C_FIELD(arg0,s32 *,0x40));
 M2C_FIELD(arg0,void **,0x54)=p;
@@ -5677,12 +5677,12 @@ void *fn_8001A024(f32);
 void *fn_8001787C(s32);
 M2C_UNK fn_8001AC78(void *,s32,s32,s32,s32,s32);
 M2C_UNK fn_8001A7F8(s32,f32);
-extern const f32 lbl_80572318;
+
 u32 flags; s32 v; void *q,*p;
 switch (M2C_FIELD(arg0,s32*,0x34)) {
 case 1:
 fn_800EAB58();
-p=fn_8001BB14(0xD0); if(p) p=fn_8001A024(lbl_80572318);
+p=fn_8001BB14(0xD0); if(p) p=fn_8001A024(1.0f);
 M2C_FIELD(arg0,void **,0x44)=p;
 p=M2C_FIELD(arg0,void **,0x40);
 q=M2C_FIELD(p,void **,0x44);
@@ -5777,7 +5777,7 @@ void fn_800EC114(void *arg0);
 #pragma cplusplus reset
 void fn_800EC114(void *arg0) {
     extern void *lbl_805709A0;
-    extern const f32 lbl_80572328;
+    
     M2C_UNK fn_8000FC28();
     M2C_UNK fn_8000FC40();
     M2C_UNK fn_8000FCF8();
@@ -5814,7 +5814,7 @@ void fn_800EC114(void *arg0) {
         sp8[0] = 0;
         sp8[1] = 0;
         sp8[3] = 0;
-        M2C_FIELD(sp8, f32 *, 8) = lbl_80572328;
+        M2C_FIELD(sp8, f32 *, 8) = 2.0f;
         fn_8039E338(m, m, sp8);
         fn_80362968(lbl_805709A0);
         temp_r29 = lbl_805709A0;

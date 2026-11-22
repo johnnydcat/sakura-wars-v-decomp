@@ -142,8 +142,8 @@ void fn_80083E58(void *arg0) {
     void fn_80083D58();
     u32 fn_8001FEB8(s32, s32);
     void fn_8009429C(void *, s32 *);
-    extern const u8 lbl_805719B8[8];
-    extern const u8 lbl_805719C0[8];
+    static const u8 lbl_805719B8[8] = { 5, 4, 4, 3, 2, 2, 1, 0 };
+    static const u8 lbl_805719C0[8] = { 1, 2, 0, 1, 2, 0, 1, 0 };
     s32 sp8;
     u32 idx;
     s32 var_r3;

@@ -1,5 +1,7 @@
 /* Functions from 0x800BF600 to 0x800BFEDC, a part of text_800BC65C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern const char lbl_803B9770[];
+extern void *lbl_803EC8D0[];
 #pragma cplusplus on
 class MenuCFB4C;
 typedef void (MenuCFB4C::*MenuActionCFB4C)();
@@ -3067,7 +3069,7 @@ const f32 lbl_80571EE0[1] = {0.5f};
 void *fn_800BF600(void *arg0) {
     M2C_UNK fn_800BF080();
     f32 fn_8039DF20(f32);
-    extern u8 lbl_803EC8D0[];
+
     f32 len;
     f32 dy;
     f32 k;
@@ -3099,7 +3101,7 @@ void * fn_800BF6A0(void *arg0, s32 arg1);
 void * fn_800BF6A0(void *arg0, s32 arg1);
 #pragma cplusplus reset
 void *fn_800BF6A0(void *arg0, s32 arg1) {
-    extern u8 lbl_803EC8D0[];
+
     M2C_UNK fn_8000D82C(s32);
     M2C_UNK fn_80017884(void *);
     M2C_UNK fn_800BF1D8(void *, s32);
@@ -3156,7 +3158,7 @@ void fn_800BF750(void *arg0) {
  f32 fn_8039DF20(f32);
  f32 fn_8039DFA8(s32);
  f32 fn_8039DFF4(s32);
- extern char lbl_803B9770[24];
+
  void *self=arg0;
  s32 accum;
  f32 *tp;
@@ -3184,7 +3186,7 @@ s32 next;
  else M2C_FIELD(self,s32*,0x88)=1;
  M2C_FIELD(self,s32*,0x8c)=fn_8000D7B8(M2C_FIELD(self,s32*,0x88)*0x5b0);
  if(!M2C_FIELD(self,void**,0x8c)){
- fn_800179FC((s32)self,lbl_803B9770);fn_800BF56C(self);return;
+ fn_800179FC((s32)self,(void *)lbl_803B9770);fn_800BF56C(self);return;
  }
  for(i=0,offset=0;i<M2C_FIELD(self,s32*,0x88);i++,offset+=0x5b0){
  inner=M2C_FIELD(self,f32*,0x7c)*(f32)i;
@@ -6011,3 +6013,28 @@ void fn_800CFB4C(void *arg0);
 #pragma cplusplus reset
 #pragma pop
 extern const s32 lbl_803BA698[5];
+
+/* .data 803EC8D0-803EC918 */
+void fn_800074F8();
+void fn_803ABC60();
+void fn_803ABC64();
+void fn_803ABC6C();
+void fn_803ABC74();
+void fn_803ABC78();
+void fn_803ABC7C();
+void fn_803ABC80();
+void fn_803ABC88();
+#pragma explicit_zero_data on
+void *lbl_803EC8D0[18] = {
+    0, 0, &fn_800BF6A0, &fn_803ABC60,
+    &fn_803ABC64, &fn_800BF260, &fn_803ABC6C, &fn_800BF2AC,
+    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_800074F8, &fn_800BF750, &fn_800BFA74,
+    &fn_800BFCB8, 0
+};
+#pragma explicit_zero_data reset
+
+/* .rodata 803B9770-803B9788 */
+#pragma explicit_zero_data on
+const char lbl_803B9770[24] = "Fail Create CircleStrip";
+#pragma explicit_zero_data reset

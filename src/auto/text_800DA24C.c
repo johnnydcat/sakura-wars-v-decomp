@@ -1,5 +1,6 @@
 /* Functions from 0x800DA24C to 0x800DB724, a part of text_800DA24C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern const char lbl_803BA588[];
 
 #pragma cplusplus on
 class MenuCFB4C;
@@ -4392,7 +4393,7 @@ extern "C" void fn_800DA50C(void *arg0) {
 s32 fn_800081A4(void); s32 fn_80008058(void);
 s32 fn_8021AD08(char*,s32,const char*,...);
 void fn_8000B1DC(void*,const char*,char*,s32,s32);
-extern const char lbl_803BA588[];
+
 extern char lbl_8044ADF0[16];
 extern Triple lbl_803ED604;
 void *p;
@@ -4665,7 +4666,7 @@ extern "C" void fn_800DACBC(void *arg0) {
  s32 fn_80008058(void);
  void *fn_800CC838(void *, s32, s32);
  void OSReport(const char *, ...);
- extern const char lbl_803BA588[];
+
  extern s32 lbl_803ED6C8[10];
  void *self = arg0;
  s32 state;
@@ -6010,3 +6011,7 @@ extern void fn_803ABC78();
 extern u32 lbl_803ED8C0[14];
 #pragma cplusplus reset
 
+/* .rodata 803BA588-803BA620 */
+#pragma explicit_zero_data on
+const char lbl_803BA588[152] = "def+IF/SMENU\0startmenu.dia\0" "bg:%s%02d.htx Not Found\0m\0%s%02d.htx\0[SYS]SysStartMenu:error CAMERA Explain\n\0[SYS]SysStartMenu:error BACKLOG Explain\n";
+#pragma explicit_zero_data reset

@@ -1,5 +1,8 @@
 /* Functions from 0x800988B0 to 0x80098DB0, found by decomp-toolkit. */
 #include "common.h"
+extern const u32 lbl_803EB120[];
+extern u32 lbl_803EB1E8[];
+extern u32 lbl_803EB228[];
 
 typedef struct {
     u8 pad[0x18];
@@ -16,7 +19,7 @@ typedef struct {
 } Msg800988B0;
 typedef const Msg800988B0 *MsgArg988BE0;
 
-extern u8 lbl_803EB1E8[];
+
 #pragma push
 #pragma inline all
 #pragma inline_max_size 1000
@@ -28,14 +31,14 @@ Obj800988B0 *fn_800988B0(Obj800988B0 *arg0) {
     M2C_UNK fn_800BBE38(s32);
     M2C_UNK fn_800B9868(s32, M2C_UNK, M2C_UNK);
     M2C_UNK fn_800BC1CC(s32, s32);
-    extern u8 lbl_803EB228[];
-    extern u8 lbl_803EB120[];
+
+
 
     fn_80096928(arg0);
-    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803EB228;
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803EB228;
     fn_800BBE38((s32) arg0->sub1C);
     fn_800B9868((s32) arg0->sub, 1, 1);
-    arg0->unk18 = lbl_803EB120;
+    arg0->unk18 = (u8 *)lbl_803EB120;
     fn_800BC1CC((s32) arg0->sub1C, (s32) arg0->sub);
     return arg0;
 }
@@ -84,14 +87,38 @@ s32 fn_80098A1C(Obj800988B0 *arg0, const Msg800988B0 *arg1) {
     return 1;
 }
 
+/* .sdata2 80571B10-80571B48 */
+#pragma explicit_zero_data on
+const u8 lbl_80571B10[5] = {
+    0x69, 0x6E, 0x69, 0x74, 0
+};
+const u8 lbl_80571B18[4] = {
+    0x70, 0x75, 0x74, 0
+};
+const u8 lbl_80571B1C[7] = {
+    0x73, 0x74, 0x61, 0x74, 0x75, 0x73, 0
+};
+const u8 lbl_80571B24[6] = {
+    0x70, 0x72, 0x69, 0x6E, 0x74, 0
+};
+const u8 lbl_80571B2C[7] = {
+    0x70, 0x75, 0x74, 0x61, 0x6C, 0x6C, 0
+};
+const u8 lbl_80571B34[6] = {
+    0x63, 0x6C, 0x65, 0x61, 0x72, 0
+};
+const u8 lbl_80571B3C[6] = {
+    0x73, 0x70, 0x65, 0x65, 0x64, 0
+};
+#pragma explicit_zero_data reset
 s32 fn_80098A74(void *arg0, void *arg1) {
-    extern const f32 lbl_80571B44;
+
 
     switch (M2C_FIELD(arg1, s32 *, 8)) {
     case 0:
     case 1:
         M2C_FIELD(arg0, s32 *, 0x10C) = M2C_FIELD(arg0, s32 *, 0x10C) | 0x8000;
-        M2C_FIELD(arg0, f32 *, 0x1C4) = lbl_80571B44;
+        M2C_FIELD(arg0, f32 *, 0x1C4) = 0.0f;
         M2C_FIELD(arg0, s32 *, 0x134) = M2C_FIELD(arg0, s32 *, 0x134) | 0x1000;
         break;
     case 2:
@@ -114,10 +141,10 @@ s32 fn_80098AE0(void *arg0) {
 
 s32 fn_80098AF4(Obj800988B0 *arg0, const Msg800988B0 *arg1) {
     M2C_UNK fn_800BB240(void *, s32);
-    extern const f32 lbl_80571B44;
+
 
     fn_800BB240(arg0->sub, arg1->unk8);
-    M2C_FIELD(arg0, f32 *, 0x1C4) = lbl_80571B44;
+    M2C_FIELD(arg0, f32 *, 0x1C4) = 0.0f;
     M2C_FIELD(arg0, s32 *, 0x134) = M2C_FIELD(arg0, s32 *, 0x134) | 0x1000;
     return 0;
 }
@@ -211,7 +238,7 @@ void *fn_80098CFC(void *arg0, s32 arg1) {
     return arg0;
 }
 
-extern u8 lbl_803EB1E8[];
+
 s32 fn_80098D98(M2C_UNK arg0, s32 arg1) {
     return arg1 == 3;
 }
@@ -219,3 +246,78 @@ s32 fn_80098D98(M2C_UNK arg0, s32 arg1) {
 s32 fn_80098DA8(s32 arg0) {
     return arg0 + 0x1C;
 }
+
+/* ---- text_80098DB0.c: the static initialiser (.ctors) at the end of this file, which fills its tables. */
+
+
+
+
+
+
+
+
+typedef struct { u32 a, b, c; } Ptmf_80098DB0;
+typedef struct { u32 id; u32 name; Ptmf_80098DB0 fn; } Ent_80098DB0;
+
+extern char lbl_803B8930[];
+extern char lbl_803B893C[];
+
+extern void fn_803ABC60();
+extern void fn_803ABC64();
+extern void fn_803ABC68();
+extern void fn_803ABC6C();
+extern void fn_803ABC70();
+extern void fn_803ABC74();
+extern void fn_803ABC78();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+extern void fn_800074F8();
+
+
+
+
+
+
+
+
+
+
+
+
+
+// The file's .data as the game has it. The original is a C++ table {id, name, pointer-to-member} filled at
+// start-up from the PTMF constants after it; the table is const, so mwcc lets the epilogue restores pass its stores.
+__declspec(section ".data") const u32 lbl_803EB120[0x32] = { 0x1, (u32)&lbl_80571B10, 0x0, 0x0, 0x0, 0x2, (u32)&lbl_80571B18, 0x0, 0x0, 0x0, 0x3, (u32)&lbl_80571B1C, 0x0, 0x0, 0x0, 0x100, (u32)&lbl_803B8930, 0x0, 0x0, 0x0, 0x101, (u32)&lbl_80571B24, 0x0, 0x0, 0x0, 0x102, (u32)&lbl_80571B2C, 0x0, 0x0, 0x0, 0x103, (u32)&lbl_80571B34, 0x0, 0x0, 0x0, 0x104, (u32)&lbl_80571B3C, 0x0, 0x0, 0x0, 0x105, (u32)&lbl_803B893C, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0 };
+__declspec(section ".data") u32 lbl_803EB1E8[0x10] = { 0x0, 0x0, (u32)fn_80098CFC, (u32)fn_803ABC60, (u32)fn_803ABC64, (u32)fn_803ABC68, (u32)fn_803ABC6C, (u32)fn_803ABC70, (u32)fn_803ABC74, (u32)fn_803ABC78, (u32)fn_803ABC7C, (u32)fn_803ABC80, (u32)fn_803ABC88, (u32)fn_800074F8, (u32)fn_80098D98, 0x0 };
+__declspec(section ".data") u32 lbl_803EB228[0x4] = { 0x0, 0x0, (u32)fn_8009891C, (u32)fn_80098DA8 };
+static Ptmf_80098DB0 lbl_803EB238 = { 0x0, 0xFFFFFFFF, (u32)fn_80098990 };
+static Ptmf_80098DB0 lbl_803EB244 = { 0x0, 0xFFFFFFFF, (u32)fn_80098A1C };
+static Ptmf_80098DB0 lbl_803EB250 = { 0x0, 0xFFFFFFFF, (u32)fn_80098A74 };
+static Ptmf_80098DB0 lbl_803EB25C = { 0x0, 0xFFFFFFFF, (u32)fn_80098AE0 };
+static Ptmf_80098DB0 lbl_803EB268 = { 0x0, 0xFFFFFFFF, (u32)fn_80098AF4 };
+static Ptmf_80098DB0 lbl_803EB274 = { 0x0, 0xFFFFFFFF, (u32)fn_80098B40 };
+static Ptmf_80098DB0 lbl_803EB280 = { 0x0, 0xFFFFFFFF, (u32)fn_80098B54 };
+static Ptmf_80098DB0 lbl_803EB28C = { 0x0, 0xFFFFFFFF, (u32)fn_80098B7C };
+static Ptmf_80098DB0 lbl_803EB298 = { 0x0, 0xFFFFFFFF, (u32)fn_80098BE0 };
+
+extern const Ptmf_80098DB0 lbl_803C9750;
+
+#pragma use_lmw_stmw on
+void fn_80098DB0(void) {
+    ((Ent_80098DB0 *)lbl_803EB120)[0].fn = lbl_803EB238;
+    ((Ent_80098DB0 *)lbl_803EB120)[1].fn = lbl_803EB244;
+    ((Ent_80098DB0 *)lbl_803EB120)[2].fn = lbl_803EB250;
+    ((Ent_80098DB0 *)lbl_803EB120)[3].fn = lbl_803EB25C;
+    ((Ent_80098DB0 *)lbl_803EB120)[4].fn = lbl_803EB268;
+    ((Ent_80098DB0 *)lbl_803EB120)[5].fn = lbl_803EB274;
+    ((Ent_80098DB0 *)lbl_803EB120)[6].fn = lbl_803EB280;
+    ((Ent_80098DB0 *)lbl_803EB120)[7].fn = lbl_803EB28C;
+    ((Ent_80098DB0 *)lbl_803EB120)[8].fn = lbl_803EB298;
+    ((Ent_80098DB0 *)lbl_803EB120)[9].fn = lbl_803C9750;
+}
+#pragma use_lmw_stmw reset
+
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B3108)(void) = fn_80098DB0;
+#pragma force_active reset

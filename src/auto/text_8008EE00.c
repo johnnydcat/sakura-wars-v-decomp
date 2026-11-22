@@ -1,5 +1,40 @@
 /* Functions from 0x8008EE00 to 0x8008F680, found by decomp-toolkit. */
 #include "common.h"
+extern char lbl_803EA5F0[];
+extern char lbl_803EA600[];
+extern char lbl_803EA614[];
+extern char lbl_803EA62C[];
+extern char lbl_803EA638[];
+extern char lbl_803EA648[];
+extern char lbl_803EA660[];
+extern char lbl_803EA674[];
+extern char lbl_803EA688[];
+extern const char *lbl_803EA6A0[][3];
+extern char lbl_803EA6D0[];
+extern char lbl_803EA6E8[];
+extern char lbl_803EA6F8[];
+extern char lbl_803EA708[];
+extern char lbl_803EA718[];
+extern char lbl_803EA724[];
+extern char lbl_803EA738[];
+extern char lbl_803EA748[];
+extern char lbl_803EA758[];
+extern char lbl_803EA770[];
+extern char *lbl_803EA780[];
+extern char lbl_803EA7A4[];
+extern char lbl_803EA7B8[];
+extern char lbl_803EA7D8[];
+extern char lbl_803EA7E4[];
+extern char lbl_803EA7F0[];
+extern char lbl_803EA7FC[];
+extern char lbl_803EA808[];
+extern void *lbl_803EA814[];
+extern M2C_UNK lbl_803EA838[];
+extern char lbl_803EA894[];
+extern u8 lbl_803EA8B0[];
+extern u8 lbl_803EA8D0[];
+extern M2C_UNK lbl_803EA8E8[];
+extern void *lbl_803EA928[];
 typedef struct Rest8008F54C { s32 value; } Rest8008F54C;
 #include "stdarg.h"
 
@@ -37,8 +72,8 @@ s32 fn_803ACD98(void *,const char *,s32,s32);
 s32 strlen(const char *);
 void fn_803AC6F0(void *,const char *,va_list);
 void fn_8037D0E8(void *,s32);
-extern const char *lbl_803EA6A0[4][3];
-extern char lbl_803EA7A4[];
+
+
 extern const char *lbl_8056F3B0,*lbl_8056F3B4,*lbl_8056F3B8,*lbl_8056F3BC;
 va_list ap;
 void *temp=0;
@@ -88,9 +123,9 @@ void fn_8008F074(s32 *arg0,s32 arg1) {
 void fn_8000ED4C(void *,...);
 s32 fn_803ACD98(void *,const char *,s32,s32);
 s32 strlen(const char *);
-extern char lbl_803EA7B8[];
+
 extern char lbl_8056F3C0[8];
-extern char *lbl_803EA780[];
+
 s32 *self=arg0;
 const char *str;
 u32 flag;
@@ -125,8 +160,8 @@ void *fn_8008F1B4(void *arg0, s32 arg1) {
     void *fn_8001787C(s32);
     void *fn_800A81E0(void *, void *);
     void fn_8009518C(void *, void *);
-    extern M2C_UNK lbl_803EA8E8[16];
-    extern M2C_UNK lbl_803EA838[23];
+
+
     extern s32 lbl_8056FE08;
     void *temp_r3;
 
@@ -160,7 +195,7 @@ void *fn_8008F1B4(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 void *fn_8008F27C(void *arg0, s32 arg1) {
-    extern M2C_UNK lbl_803EA8E8[16];
+
     extern s32 lbl_8056FE08;
     Obj *child;
 
@@ -186,7 +221,7 @@ void *fn_8008F27C(void *arg0, s32 arg1) {
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
 void fn_8008F31C(void *arg0) {
-M2C_UNK fn_8001788C(void *, char *, ...); extern char lbl_803EA7D8[];
+M2C_UNK fn_8001788C(void *, char *, ...);
 s32 off; char *base; char **names; s32 i; char *q; s32 count;
 base=lbl_803EA7D8;i=0;off=0;names=(char**)(base+0x48);
 do {
@@ -205,7 +240,7 @@ void fn_8008F3B4(void *arg0) {
     void *fn_80095D1C(s32);
     void fn_80070ED4(void *, u32, u32);
     void fn_800A84D0(void *, u32, u32);
-    extern char lbl_803EA894[];
+
     struct S {
         u8 pad[0x38];
         u32 in[7];
@@ -279,7 +314,7 @@ s32 fn_8008F54C(const s32 *arg0) {
 void fn_8000ED4C(void *, ...);
 extern s32 lbl_8056FE08;
 void fn_80094714(s32,s32,s32*,s32*,s32*,s32*,s32*,s32*,s32*);
-extern u8 lbl_803EA8B0[30], lbl_803EA8D0[24];
+
     s32 sp28;
     s32 sp24;
     s32 sp20;
@@ -307,7 +342,7 @@ return 1;
 s32 fn_8008F638(void) {
     void fn_8000ED4C(void *, ...);
     extern s32 lbl_8056FE08;
-    extern u8 lbl_803EA8B0[30];
+
 
     if (lbl_8056FE08 == 0) {
         fn_8000ED4C(lbl_803EA8B0);
@@ -316,3 +351,113 @@ s32 fn_8008F638(void) {
     return M2C_FIELD(lbl_8056FE08, u32 *, 4) & 0x80000000;
 }
 
+/* ---- text_8008F680.c: the static initialiser (.ctors) at the end of this file, which fills its tables. */
+
+void fn_8008F680(void) {
+    typedef struct {
+        s32 unk0;
+        s32 unk4;
+        s32 unk8;
+    } S3;
+
+    extern S3 lbl_803C9750;
+
+
+    M2C_FIELD(lbl_803EA838, S3 *, 8) = *(S3 *)lbl_803EA928;
+    M2C_FIELD(lbl_803EA838, S3 *, 0x1C) = lbl_803C9750;
+}
+
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B30E8)(void) = (void (*)(void))fn_8008F680;
+#pragma force_active reset
+
+/* .data 803EA5F0-803EA938 */
+void fn_800074F8();
+void fn_8006B61C();
+void fn_80093DC0();
+void fn_80093E54();
+void fn_803ABC64();
+void fn_803ABC68();
+void fn_803ABC6C();
+void fn_803ABC70();
+void fn_803ABC74();
+void fn_803ABC78();
+void fn_803ABC7C();
+void fn_803ABC80();
+void fn_803ABC88();
+extern unsigned char lbl_8056F3C8[];
+extern unsigned char lbl_8056F3D0[];
+#pragma explicit_zero_data on
+char lbl_803EA5F0[15] = "MRS_BG%04d.GRD";
+char lbl_803EA600[20] = "MRS_NC%02d_%02d.GRD";
+char lbl_803EA614[21] = "MRS_KAO%02d_%02d.GRD";
+char lbl_803EA62C[11] = "BG%04d.PLN";
+char lbl_803EA638[16] = "NC%02d_%02d.PLN";
+char lbl_803EA648[22] = "MRS_NBG_DUMMY%01d.GRD";
+char lbl_803EA660[17] = "MRS_NC_DUMMY.GRD";
+char lbl_803EA674[18] = "MRS_KAO_DUMMY.GRD";
+char lbl_803EA688[22] = "MRS_EBG_DUMMY%01d.GRD";
+const char *lbl_803EA6A0[4][3] = {
+    lbl_803EA5F0, lbl_803EA600, lbl_803EA614, lbl_803EA62C,
+    lbl_803EA638, lbl_803EA614, lbl_803EA648, lbl_803EA660,
+    lbl_803EA674, lbl_803EA688, lbl_803EA660, lbl_803EA674
+};
+/* strings of functions the linker strips */
+#pragma force_active on
+char lbl_803EA6D0[17] = "MRS_WIPE%04d.HTX";
+char lbl_803EA6E8[16] = "MRS_LIP%04d.CNK";
+char lbl_803EA6F8[16] = "MRS_EFF%04d.BFX";
+char lbl_803EA708[15] = "MRS_GRBIND.DAT";
+#pragma force_active reset
+char lbl_803EA718[12] = "def+MARS/GR";
+char lbl_803EA724[18] = "def+MARS/GR/DUMMY";
+char lbl_803EA738[16] = "def+MARS/SCRIPT";
+char lbl_803EA748[14] = "def+MARS/WIPE";
+char lbl_803EA758[17] = "def+MARS/LIPSYNC";
+char lbl_803EA770[16] = "def+MARS/EFFECT";
+char *lbl_803EA780[9] = {
+    lbl_803EA718, lbl_803EA718, lbl_803EA724, lbl_803EA724,
+    lbl_803EA718, lbl_803EA738, lbl_803EA748, lbl_803EA758,
+    lbl_803EA770
+};
+char lbl_803EA7A4[18] = "Illegal File Type";
+char lbl_803EA7B8[32] = "MrsGetPathname:outof range";
+char lbl_803EA7D8[11] = "Script    ";
+char lbl_803EA7E4[11] = "Lipsync   ";
+char lbl_803EA7F0[11] = "Mes Log   ";
+char lbl_803EA7FC[11] = "Save Area ";
+char lbl_803EA808[11] = "File Cache";
+#pragma force_active on
+void *lbl_803EA814[9] = {
+    (void *)0x46726565, (void *)0x20417265, (void *)0x61200000, &lbl_803EA7D8,
+    &lbl_803EA7E4, &lbl_803EA7F0, &lbl_803EA7FC, &lbl_803EA808,
+    &lbl_803EA814
+};
+#pragma force_active reset
+M2C_UNK lbl_803EA838[23] = {
+    0x01031000, (M2C_UNK)&lbl_8056F3C8, 0, 0,
+    0, 0, (M2C_UNK)&lbl_8056F3D0, 0,
+    0, 0, 0x4D415253, 0x3A25733A,
+    0x30782530, 0x38782D30, 0x78253038, 0x782C3078,
+    0x25303878, 0, 0x4D415253, 0x3A257320,
+    0x3A204E6F, 0x204D656D, 0x6F727900
+};
+char lbl_803EA894[25] = "MARS Memory Map Changed!";
+u8 lbl_803EA8B0[30] = {
+    0x4D, 0x61, 0x72, 0x73, 0x20, 0x4D, 0x65, 0x6D, 0x6F, 0x72, 0x79, 0x20, 0x4D, 0x61, 0x6E, 0x61,
+    0x67, 0x65, 0x72, 0x20, 0x6E, 0x6F, 0x74, 0x20, 0x45, 0x78, 0x69, 0x73, 0x74, 0
+};
+u8 lbl_803EA8D0[24] = {
+    0x4D, 0x61, 0x72, 0x73, 0x20, 0x4D, 0x65, 0x6D, 0x6F, 0x72, 0x79, 0x20, 0x6E, 0x6F, 0x74, 0x20,
+    0x53, 0x61, 0x74, 0x69, 0x73, 0x66, 0x79, 0
+};
+M2C_UNK lbl_803EA8E8[16] = {
+    0, 0, (M2C_UNK)&fn_8008F27C, (M2C_UNK)&fn_80093E54,
+    (M2C_UNK)&fn_803ABC64, (M2C_UNK)&fn_803ABC68, (M2C_UNK)&fn_803ABC6C, (M2C_UNK)&fn_803ABC70,
+    (M2C_UNK)&fn_803ABC74, (M2C_UNK)&fn_803ABC78, (M2C_UNK)&fn_803ABC7C, (M2C_UNK)&fn_803ABC80,
+    (M2C_UNK)&fn_803ABC88, (M2C_UNK)&fn_800074F8, (M2C_UNK)&fn_8006B61C, (M2C_UNK)&fn_80093DC0
+};
+void *lbl_803EA928[4] = {
+    0, (void *)0xFFFFFFFF, &fn_8008F3B4, 0
+};
+#pragma explicit_zero_data reset

@@ -1,5 +1,8 @@
 /* Functions from 0x800C0510 to 0x800C1374, a part of text_800BC65C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern const u8 lbl_803B9788[];
+extern void *lbl_803EC9A8[];
+extern void *lbl_803EC9F0[];
 #pragma cplusplus on
 class MenuCFB4C;
 typedef void (MenuCFB4C::*MenuActionCFB4C)();
@@ -3173,7 +3176,7 @@ void * fn_800C0510(void *arg0);
 #pragma cplusplus reset
 void *fn_800C0510(void *arg0) {
     M2C_UNK fn_800BF080();
-    extern M2C_UNK lbl_803EC9A8[18];
+
 
     fn_800BF080();
     M2C_FIELD(arg0, void **, 0x10) = lbl_803EC9A8;
@@ -3188,7 +3191,7 @@ void * fn_800C0554(void *arg0, s32 arg1);
 void * fn_800C0554(void *arg0, s32 arg1);
 #pragma cplusplus reset
 void *fn_800C0554(void *arg0, s32 arg1) {
-    extern M2C_UNK lbl_803EC9A8[18];
+
     M2C_UNK fn_8000D82C(s32);
     M2C_UNK fn_80017884(void *);
     M2C_UNK fn_800BF1D8(void *, s32);
@@ -3408,7 +3411,7 @@ s32 fn_800C0DF0(void *arg0, f32 *p, f32 *d, f32 *out);
 s32 fn_800C0DF0(void *arg0, f32 *p, f32 *d, f32 *out) {
     M2C_UNK fn_800179FC(s32, void *, ...);
     extern const f32 lbl_80571F48, lbl_80571F4C;
-    extern u8 lbl_803B9788[];
+
     typedef struct { f32 x, y; } Pt;
     Pt tmp;
     u32 n = 0;
@@ -3452,7 +3455,7 @@ s32 fn_800C0DF0(void *arg0, f32 *p, f32 *d, f32 *out) {
     }
     if (n == 0) return 0;
     if (n != 2) {
-        fn_800179FC((s32)arg0, lbl_803B9788);
+        fn_800179FC((s32)arg0, (void *)lbl_803B9788);
         return 0;
     }
     if (out[2] < out[0] || (out[0] == out[2] && out[3] < out[1])) {
@@ -3476,13 +3479,13 @@ M2C_UNK fn_800C1018(void *arg0, s32 arg1) {
     void *fn_8001787C(s32);
     s32 fn_8000FD20();
     M2C_UNK fn_800BF080();
-    extern u8 lbl_803EC9F0[];
+
     extern s32 lbl_8056FE90;
     void *temp_r3;
     void *var_r31;
 
     fn_800177E8(arg0, arg1);
-    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803EC9F0;
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803EC9F0;
     M2C_FIELD(arg0, void **, 0x34) = NULL;
     temp_r3 = fn_8001787C(0x74);
     var_r31 = temp_r3;
@@ -3499,7 +3502,7 @@ M2C_UNK fn_800C1018(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" void *fn_800C10C0(void *arg0,s32 arg1) {
-extern u8 lbl_803EC9F0[];
+
 extern s32 lbl_8056FE90;
 VTask *p;
 if(arg0) {
@@ -6204,3 +6207,38 @@ void fn_800CFB4C(void *arg0);
 #pragma cplusplus reset
 #pragma pop
 extern const s32 lbl_803BA698[5];
+
+/* .data 803EC9A8-803ECA28 */
+void fn_800074F8();
+void fn_803ABC60();
+void fn_803ABC64();
+void fn_803ABC6C();
+void fn_803ABC70();
+void fn_803ABC74();
+void fn_803ABC78();
+void fn_803ABC7C();
+void fn_803ABC80();
+void fn_803ABC88();
+#pragma explicit_zero_data on
+void *lbl_803EC9A8[18] = {
+    0, 0, &fn_800C0554, &fn_803ABC60,
+    &fn_803ABC64, &fn_800BF260, &fn_803ABC6C, &fn_800BF2AC,
+    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_800074F8, &fn_800C0658, &fn_800C0A58,
+    &fn_800C0C98, 0
+};
+void *lbl_803EC9F0[14] = {
+    0, 0, &fn_800C10C0, &fn_803ABC60,
+    &fn_803ABC64, &fn_800C12B8, &fn_803ABC6C, &fn_803ABC70,
+    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_800074F8
+};
+#pragma explicit_zero_data reset
+
+/* .rodata 803B9788-803B97A8 */
+#pragma explicit_zero_data on
+const u8 lbl_803B9788[26] = {
+    0x4C, 0x69, 0x6E, 0x65, 0x20, 0x57, 0x69, 0x70, 0x65, 0x3A, 0x43, 0x61, 0x6C, 0x63, 0x75, 0x6C,
+    0x61, 0x74, 0x65, 0x20, 0x4C, 0x69, 0x6E, 0x65, 0x2E, 0
+};
+#pragma explicit_zero_data reset

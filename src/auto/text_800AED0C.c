@@ -1,5 +1,7 @@
 /* Functions from 0x800AED0C to 0x800AF588, a part of text_800A2FC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern const char lbl_803B9168[];
+extern void *lbl_803EC2F0[];
 #pragma cplusplus on
 class MenuCFB4C;
 typedef void (MenuCFB4C::*MenuActionCFB4C)();
@@ -421,7 +423,7 @@ extern "C" s32 fn_8037D194(void *, s32);
 extern "C" s32 fn_8001167C(s32, s32);
 extern "C" M2C_UNK sprintf(s32, void *, ...);
 #pragma cplusplus reset
-extern const char lbl_803B9168[];
+
 void *fn_800C7C00(void *, u32);
 extern const f32 lbl_80572010, lbl_80572014, lbl_80572018;
 extern s32 lbl_803ECECC[3];
@@ -1889,6 +1891,13 @@ void fn_800AECB8(void *arg0, u32 arg1);
 #pragma opt_common_subs off
 #pragma cplusplus off
 M2C_UNK fn_800AED0C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 fn_800AEDE4(void *arg0, s32 arg1);
+/* .data 803EC2B0-803EC2C0 */
+#pragma explicit_zero_data on
+void *lbl_803EC2B0[4] = {
+    0, 0, &fn_800AEDE4, 0
+};
+#pragma explicit_zero_data reset
 #pragma cplusplus reset
 M2C_UNK fn_800AED0C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_8000FC28();
@@ -1896,7 +1905,7 @@ M2C_UNK fn_800AED0C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_80362BB0(void *);
     M2C_UNK fn_80362950(void *);
     M2C_UNK fn_80363004(void *);
-    extern u8 lbl_803EC2B0[];
+
     extern void *lbl_805709A0;
     void *mgr;
     u64 value;
@@ -1929,7 +1938,7 @@ M2C_UNK fn_800AED0C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 s32 fn_800AEDE4(void *arg0, s32 arg1);
 #pragma cplusplus reset
 s32 fn_800AEDE4(void *arg0, s32 arg1) {
-extern u8 lbl_803EC2B0[], lbl_803DF4E0[];
+extern u8 lbl_803DF4E0[];
 extern void *lbl_805709A0;
 M2C_UNK fn_80363074(void *); M2C_UNK fn_80362968(void *); M2C_UNK fn_80362BB0(void *); M2C_UNK fn_8000FC40(void); M2C_UNK fn_8000D810(void *);
 u64 value;
@@ -1960,7 +1969,7 @@ void *fn_800AEEC0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
     s32 fn_80010E2C(s32, s32);
     M2C_UNK strcpy(s32, s32);
     s32 strlen(s32);
-    extern u8 lbl_803EC2F0[];
+
     void *var_r3;
     union {
         u32 word;
@@ -1972,7 +1981,7 @@ void *fn_800AEEC0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
     } flags;
 
     fn_800177E8(arg0, arg1);
-    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803EC2F0;
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803EC2F0;
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
     M2C_FIELD(arg0, s32 *, 0x38) = arg4;
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
@@ -2010,7 +2019,7 @@ void *fn_800AEEC0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
 
 #pragma cplusplus on
 extern "C" void *fn_800AEFCC(void *arg0, s32 arg1) {
-    extern u8 lbl_803EC2F0[];
+
     void *p;
 
     if (arg0 != NULL) {
@@ -2197,7 +2206,7 @@ extern "C" void fn_800AF0D8(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void fn_800AF4F4(void *arg0) {
-    extern const char lbl_803B9168[];
+
     DelObjC *owned = M2C_FIELD(arg0, DelObjC **, 0x5C);
     void *p;
 
@@ -5810,3 +5819,28 @@ void fn_800CFB4C(void *arg0);
 #pragma cplusplus reset
 #pragma pop
 extern const s32 lbl_803BA698[5];
+
+/* .data 803EC2F0-803EC328 */
+void fn_800074F8();
+void fn_803ABC60();
+void fn_803ABC64();
+void fn_803ABC6C();
+void fn_803ABC70();
+void fn_803ABC74();
+void fn_803ABC78();
+void fn_803ABC7C();
+void fn_803ABC80();
+void fn_803ABC88();
+#pragma explicit_zero_data on
+void *lbl_803EC2F0[14] = {
+    0, 0, &fn_800AEFCC, &fn_803ABC60,
+    &fn_803ABC64, &fn_800AF0D8, &fn_803ABC6C, &fn_803ABC70,
+    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_800074F8
+};
+#pragma explicit_zero_data reset
+
+/* .rodata 803B9168-803B91D8 */
+#pragma explicit_zero_data on
+const char lbl_803B9168[112] = "%s/%s\0[GnuFile][War]Cache write error.\0[GnuFile]Critical error.\0[Gnk][War] %s File Read Error...Retrying.";
+#pragma explicit_zero_data reset

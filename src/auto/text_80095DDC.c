@@ -1,5 +1,8 @@
 /* Functions from 0x80095DDC to 0x80096004, found by decomp-toolkit. */
 #include "common.h"
+extern M2C_UNK lbl_803EAC80[];
+extern M2C_UNK lbl_803EACA8[];
+extern void *lbl_803EACE8[];
 
 
 void fn_80095DDC(void *arg0) {
@@ -21,8 +24,8 @@ void fn_80095E08(void *arg0) {
 void *fn_80095E34(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
     M2C_UNK fn_8009518C(void *, void *);
-    extern M2C_UNK lbl_803EACA8[16];
-    extern M2C_UNK lbl_803EAC80[10];
+
+
 
     fn_80093C3C(arg0, arg1, 0x122);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803EACA8;
@@ -51,7 +54,7 @@ s32 fn_80092B6C(s32,s32);
 void fn_8009429C(void *,s32 *);
 void *fn_800A6B60(void);
 void *fn_800A3CB4(void *,s32);
-extern const f32 lbl_80571A88;
+
 extern u8 lbl_8043B210[];
 s32 sp8;
 s32 mask;
@@ -63,7 +66,7 @@ switch(M2C_FIELD(arg0,s32 *,0x58)) {
 case 0:
 if(M2C_FIELD(arg0,s32 *,0x34)<2) M2C_FIELD(arg0,s32 *,0x3C)=0;
 if(M2C_FIELD(arg0,s32 *,0x34)<3) M2C_FIELD(arg0,s32 *,0x40)=0;
-M2C_FIELD(arg0,f32 *,0x94)=lbl_80571A88;
+M2C_FIELD(arg0,f32 *,0x94)=0.0f;
 M2C_FIELD(arg0,s32 *,0x58)++;
 break;
 case 1:
@@ -82,3 +85,56 @@ break;
 }
 }
 #pragma pop
+
+/* ---- text_80096004.c: the static initialiser (.ctors) at the end of this file, which fills its tables. */
+
+void fn_80096004(void) {
+    typedef struct {
+        s32 unk0;
+        s32 unk4;
+        s32 unk8;
+    } S3;
+
+    extern S3 lbl_803C9750;
+
+
+    M2C_FIELD(lbl_803EAC80, S3 *, 8) = (*(S3 *)lbl_803EACE8);
+    M2C_FIELD(lbl_803EAC80, S3 *, 0x1C) = lbl_803C9750;
+}
+
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B30F8)(void) = (void (*)(void))fn_80096004;
+#pragma force_active reset
+
+/* .data 803EAC80-803EACF8 */
+void fn_800074F8();
+void fn_8006B61C();
+void fn_80093DC0();
+void fn_80093E54();
+void fn_803ABC64();
+void fn_803ABC68();
+void fn_803ABC6C();
+void fn_803ABC70();
+void fn_803ABC74();
+void fn_803ABC78();
+void fn_803ABC7C();
+void fn_803ABC80();
+void fn_803ABC88();
+extern unsigned char lbl_8056F488[];
+extern unsigned char lbl_8056F490[];
+#pragma explicit_zero_data on
+M2C_UNK lbl_803EAC80[10] = {
+    0x01221000, (M2C_UNK)&lbl_8056F488, 0, 0,
+    0, 0, (M2C_UNK)&lbl_8056F490, 0,
+    0, 0
+};
+M2C_UNK lbl_803EACA8[16] = {
+    0, 0, (M2C_UNK)&fn_80095E84, (M2C_UNK)&fn_80093E54,
+    (M2C_UNK)&fn_803ABC64, (M2C_UNK)&fn_803ABC68, (M2C_UNK)&fn_803ABC6C, (M2C_UNK)&fn_803ABC70,
+    (M2C_UNK)&fn_803ABC74, (M2C_UNK)&fn_803ABC78, (M2C_UNK)&fn_803ABC7C, (M2C_UNK)&fn_803ABC80,
+    (M2C_UNK)&fn_803ABC88, (M2C_UNK)&fn_800074F8, (M2C_UNK)&fn_8006B61C, (M2C_UNK)&fn_80093DC0
+};
+void *lbl_803EACE8[4] = {
+    0, (void *)0xFFFFFFFF, &fn_80095EDC, 0
+};
+#pragma explicit_zero_data reset

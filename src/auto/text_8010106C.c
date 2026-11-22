@@ -2467,8 +2467,8 @@ void *fn_8010131C(void *arg0, void *arg1, s32 arg2) {
     void *fn_800A6B60();
     
     extern u8 lbl_803BC8F8[];
-    extern const f32 lbl_80572580;
-    extern const f32 lbl_80572584;
+    
+    
     s32 zero;
     void *temp_r3;
 
@@ -2479,7 +2479,7 @@ void *fn_8010131C(void *arg0, void *arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0) = 0x43524742;
     M2C_FIELD(arg0, s32 *, 0x34) = zero;
     M2C_FIELD(arg0, s32 *, 0x3C) = zero;
-    if (fn_8039E128(lbl_80572580) < lbl_80572584) {
+    if (fn_8039E128(100.0f) < 50.0f) {
         M2C_FIELD(arg0, s32 *, 0x38) = zero;
     } else {
         M2C_FIELD(arg0, s32 *, 0x38) = 1;
@@ -2527,7 +2527,7 @@ void fn_80101478(void *arg0) {
  u32 fn_801B2D10(void*,s32); M2C_UNK fn_801B27DC(void*,s32); M2C_UNK fn_801B28A4(s32);
  s32 fn_8036B1F4(s32,s32,s32,s32); M2C_UNK fn_8039E97C(s32,s32,s32); void fn_8039E9C0(void*,void*,s32);
  M2C_UNK fn_8019F2E8(s32, s32, s32);
- extern const f32 lbl_80572588;
+ 
  s32 n,pressed,h,value;
  void *owner,*table,*entry,*item,*obj,*mat,*last;
  u32 index;
@@ -2547,7 +2547,7 @@ void fn_80101478(void *arg0) {
  value=M2C_FIELD(item,s32*,4);
  owner=M2C_FIELD(M2C_FIELD(arg0,void**,0x2c),void**,0x46c);
  if(!value)return;
- if(!(M2C_FIELD(owner,f32*,0x1c8)<lbl_80572588))return;
+ if(!(M2C_FIELD(owner,f32*,0x1c8)<2.0f))return;
  fn_801B27DC(owner,value);
  M2C_FIELD(arg0,s32*,0x3c)=0;
  M2C_FIELD(arg0,s32*,0x34)=1;

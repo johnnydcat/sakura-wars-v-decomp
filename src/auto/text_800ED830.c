@@ -1,5 +1,34 @@
 /* Functions from 0x800ED830 to 0x800EE378, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern u8 *lbl_803F77F0[];
+extern const u32 lbl_803BBD18[];
+extern const u32 lbl_803BBD24[];
+extern const u32 lbl_803BBD30[];
+extern const u8 lbl_803BBD3C[];
+extern const u8 lbl_803BBD4C[];
+extern const u32 lbl_803BBD5C[];
+extern const u32 lbl_803BBD70[];
+extern const u32 lbl_803BBD80[];
+extern const u32 lbl_803BBD94[];
+extern const u32 lbl_803BBDA8[];
+extern const u8 lbl_803BBDBC[];
+extern const u8 lbl_803BBDD4[];
+extern const u8 lbl_803BBDEC[];
+extern const u32 lbl_803BBE04[];
+extern const u32 lbl_803BBE20[];
+extern const u32 lbl_803BBE3C[];
+extern const u32 lbl_803BBE58[];
+extern const u8 lbl_803BBE74[];
+extern const u32 lbl_803BBE94[];
+extern const u32 lbl_803BBEB8[];
+extern const u32 lbl_803BBED8[];
+extern const u32 lbl_803BBEFC[];
+extern const u32 lbl_803BBF20[];
+extern const u8 lbl_803BBF44[];
+extern const u8 lbl_803BBF6C[];
+extern const u8 lbl_803BBF94[];
+extern const u32 lbl_803BBFBC[];
+extern const M2C_UNK lbl_803BC040[];
 
 
 /* 0x803ED5F8..0x803ED61C: what this file's .data starts with in the game (objects the code here only declares) */
@@ -5829,9 +5858,9 @@ void fn_800ED830(u8 *src, s32 count, u8 *dst, s32 dstLen);
 void fn_800ED830(u8 *src, s32 count, u8 *dst, s32 dstLen);
 #pragma cplusplus reset
 void fn_800ED830(u8 *src, s32 count, u8 *dst, s32 dstLen) {
-extern M2C_UNK lbl_803BC040[18];
-extern const u32 lbl_803BBFBC[];
-extern u8 *lbl_803F77F0[];
+
+
+
 M2C_UNK fn_8037EEDC(s32,u8,s32);
 s32 nib; s32 r2; s32 m2; s32 j2; s32 i; u8 k; u8 n; s32 r; s32 j; s32 c; u32 carryCount; u32 limit; s32 m; u8 q;
 if(count==0) return;
@@ -5943,7 +5972,7 @@ s32 fn_800EE1A4();
 s32 fn_800EE1A4(arg0)
 s32 arg0;
 {
-    extern M2C_UNK lbl_803BC040[18];
+
 
     return lbl_803BC040[arg0];
 }
@@ -6121,3 +6150,117 @@ void fn_800CFB4C(void *arg0);
 #pragma cplusplus reset
 #pragma pop
 extern const s32 lbl_803BA698[5];
+
+/* .rodata 803BBD18-803BC088 */
+#pragma explicit_zero_data on
+const u32 lbl_803BBD18[3] = {
+    0x02060804, 0x03050405, 0x06000000
+};
+const u32 lbl_803BBD24[3] = {
+    0x04020904, 0x09060702, 0x09060000
+};
+const u32 lbl_803BBD30[3] = {
+    0x06080701, 0x09040706, 0x07030600
+};
+const u8 lbl_803BBD3C[13] = { 0x01, 0x00, 0x09, 0x09, 0x05, 0x01, 0x01, 0x06, 0x02, 0x07, 0x07, 0x07, 0x06 };
+const u8 lbl_803BBD4C[14] = { 0x01, 0x07, 0x05, 0x09, 0x02, 0x01, 0x08, 0x06, 0x00, 0x04, 0x04, 0x04, 0x01, 0x06 };
+const u32 lbl_803BBD5C[5] = {
+    0x02080104, 0x07040907, 0x06070100, 0x06050600, 0
+};
+const u32 lbl_803BBD70[4] = {
+    0x04050003, 0x05090906, 0x02070307, 0x00040906
+};
+const u32 lbl_803BBD80[5] = {
+    0x07020005, 0x07050904, 0x00030709, 0x02070903, 0x06000000
+};
+const u32 lbl_803BBD94[5] = {
+    0x01010502, 0x09020105, 0x00040600, 0x06080406, 0x09070600
+};
+const u32 lbl_803BBDA8[5] = {
+    0x01080404, 0x06070404, 0x00070307, 0x00090505, 0x01060106
+};
+const u8 lbl_803BBDBC[21] = { 0x02, 0x09, 0x05, 0x01, 0x04, 0x07, 0x09, 0x00, 0x05, 0x01, 0x07, 0x09, 0x03, 0x05, 0x02, 0x08, 0x02, 0x05, 0x08, 0x05, 0x06 };
+const u8 lbl_803BBDD4[22] = { 0x04, 0x07, 0x02, 0x02, 0x03, 0x06, 0x06, 0x04, 0x08, 0x02, 0x08, 0x06, 0x09, 0x06, 0x04, 0x05, 0x02, 0x01, 0x03, 0x06, 0x09, 0x06 };
+const u8 lbl_803BBDEC[23] = { 0x07, 0x05, 0x05, 0x05, 0x07, 0x08, 0x06, 0x03, 0x07, 0x02, 0x05, 0x09, 0x01, 0x04, 0x03, 0x02, 0x03, 0x04, 0x01, 0x09, 0x01, 0x03, 0x06 };
+const u32 lbl_803BBE04[7] = {
+    0x01020008, 0x09020508, 0x01090601, 0x04060209, 0x01070407, 0x00060107, 0x06000000
+};
+const u32 lbl_803BBE20[7] = {
+    0x01090304, 0x02080103, 0x01010308, 0x03040006, 0x06070905, 0x02090808, 0x01060000
+};
+const u32 lbl_803BBE3C[7] = {
+    0x03000904, 0x08050000, 0x09080201, 0x03040500, 0x06080702, 0x04070801, 0x00050600
+};
+const u32 lbl_803BBE58[7] = {
+    0x04090501, 0x07060001, 0x05070104, 0x01050201, 0x00090905, 0x09060409, 0x06080906
+};
+const u8 lbl_803BBE74[29] = { 0x07, 0x09, 0x02, 0x02, 0x08, 0x01, 0x06, 0x02, 0x05, 0x01, 0x04, 0x02, 0x06, 0x04, 0x03, 0x03, 0x07, 0x05, 0x09, 0x03, 0x05, 0x04, 0x03, 0x09, 0x05, 0x00, 0x03, 0x03, 0x06 };
+const u32 lbl_803BBE94[9] = {
+    0x01020607, 0x06050006, 0x00000202, 0x08020209, 0x04000104, 0x09060700, 0x03020005, 0x03070600,
+    0
+};
+const u32 lbl_803BBEB8[8] = {
+    0x02000208, 0x02040009, 0x06000306, 0x05010607, 0x00040203, 0x09040702, 0x05010208, 0x06000106
+};
+const u32 lbl_803BBED8[9] = {
+    0x03020405, 0x01080505, 0x03060508, 0x04020607, 0x02060708, 0x03010506, 0x00020005, 0x07060205,
+    0x06000000
+};
+const u32 lbl_803BBEFC[9] = {
+    0x05010902, 0x02090608, 0x05080503, 0x04080207, 0x06020805, 0x03000409, 0x06030209, 0x02020000,
+    0x09060000
+};
+const u32 lbl_803BBF20[9] = {
+    0x08030007, 0x06070409, 0x07030605, 0x05070204, 0x02000506, 0x04080709, 0x04010206, 0x07050201,
+    0x05030600
+};
+const u8 lbl_803BBF44[37] = { 0x01, 0x03, 0x02, 0x09, 0x02, 0x02, 0x07, 0x09, 0x09, 0x05, 0x07, 0x08, 0x04, 0x09, 0x01, 0x05, 0x08, 0x07, 0x02, 0x09, 0x00, 0x03, 0x08, 0x00, 0x07, 0x00, 0x06, 0x00, 0x02, 0x08, 0x00, 0x03, 0x04, 0x04, 0x05, 0x07, 0x06 };
+const u8 lbl_803BBF6C[38] = { 0x02, 0x01, 0x02, 0x06, 0x07, 0x06, 0x04, 0x07, 0x09, 0x03, 0x02, 0x05, 0x05, 0x08, 0x06, 0x05, 0x03, 0x09, 0x06, 0x06, 0x04, 0x06, 0x00, 0x09, 0x01, 0x02, 0x09, 0x06, 0x04, 0x04, 0x08, 0x05, 0x05, 0x01, 0x03, 0x02, 0x01, 0x06 };
+const u8 lbl_803BBF94[39] = { 0x03, 0x04, 0x00, 0x02, 0x08, 0x02, 0x03, 0x06, 0x06, 0x09, 0x02, 0x00, 0x09, 0x03, 0x08, 0x04, 0x06, 0x03, 0x04, 0x06, 0x03, 0x03, 0x07, 0x04, 0x06, 0x00, 0x07, 0x04, 0x03, 0x01, 0x07, 0x06, 0x08, 0x02, 0x01, 0x01, 0x04, 0x05, 0x06 };
+const u32 lbl_803BBFBC[33] = {
+    1, 2, 3, 4, 5, 7, 8, 9,
+    0x0000000A, 0x0000000B, 0x0000000D, 0x0000000E, 0x0000000F, 0x00000010, 0x00000011, 0x00000013,
+    0x00000014, 0x00000015, 0x00000016, 0x00000017, 0x00000019, 0x0000001A, 0x0000001B, 0x0000001C,
+    0x0000001D, 0x0000001F, 0x00000020, 0x00000021, 0x00000022, 0x00000023, 0x00000025, 0x00000026,
+    0x00000027
+};
+const M2C_UNK lbl_803BC040[18] = {
+    0, 3, 5, 8, 10, 13, 15, 17,
+    20, 22, 25, 27, 29, 32, 34, 37,
+    39, 0
+};
+#pragma explicit_zero_data reset
+
+extern const u8 lbl_80572330[], lbl_80572334[], lbl_80572338[], lbl_8057233C[], lbl_80572340[], lbl_80572348[], lbl_80572350[];
+/* .data 803F77F0-803F7878 */
+
+
+
+
+
+
+
+#pragma explicit_zero_data on
+u8 *lbl_803F77F0[34] = {
+    (u8 *)lbl_80572330, (u8 *)lbl_80572334, (u8 *)lbl_80572338, (u8 *)lbl_8057233C,
+    (u8 *)lbl_80572340, (u8 *)lbl_80572348, (u8 *)lbl_80572350, (u8 *)lbl_803BBD18,
+    (u8 *)lbl_803BBD24, (u8 *)lbl_803BBD30, (u8 *)lbl_803BBD3C, (u8 *)lbl_803BBD4C,
+    (u8 *)lbl_803BBD5C, (u8 *)lbl_803BBD70, (u8 *)lbl_803BBD80, (u8 *)lbl_803BBD94,
+    (u8 *)lbl_803BBDA8, (u8 *)lbl_803BBDBC, (u8 *)lbl_803BBDD4, (u8 *)lbl_803BBDEC,
+    (u8 *)lbl_803BBE04, (u8 *)lbl_803BBE20, (u8 *)lbl_803BBE3C, (u8 *)lbl_803BBE58,
+    (u8 *)lbl_803BBE74, (u8 *)lbl_803BBE94, (u8 *)lbl_803BBEB8, (u8 *)lbl_803BBED8,
+    (u8 *)lbl_803BBEFC, (u8 *)lbl_803BBF20, (u8 *)lbl_803BBF44, (u8 *)lbl_803BBF6C,
+    (u8 *)lbl_803BBF94, 0
+};
+#pragma explicit_zero_data reset
+
+/* .sdata2 80572330-80572358 */
+#pragma explicit_zero_data on
+const u8 lbl_80572330[1] = { 1 };
+const u8 lbl_80572334[2] = { 1, 6 };
+const u8 lbl_80572338[3] = { 2, 5, 6 };
+const u8 lbl_8057233C[4] = { 4, 0, 9, 6 };
+const u8 lbl_80572340[5] = { 6, 5, 5, 3, 6 };
+const u8 lbl_80572348[7] = { 1, 0, 4, 8, 5, 7, 6 };
+const u8 lbl_80572350[8] = { 1, 6, 7, 7, 7, 2, 1, 6 };
+#pragma explicit_zero_data reset

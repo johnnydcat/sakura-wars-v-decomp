@@ -1,5 +1,8 @@
 /* Functions from 0x800ADEE0 to 0x800AED0C, a part of text_800A2FC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern const char lbl_803B9120[];
+extern void *lbl_803EC258[];
+extern void *lbl_803EC290[];
 #pragma cplusplus on
 class MenuCFB4C;
 typedef void (MenuCFB4C::*MenuActionCFB4C)();
@@ -1821,7 +1824,7 @@ void * fn_800ADEE0(void *arg0,s32 arg1,s32 arg2,s32 arg3);
 void *fn_800ADEE0(void *arg0,s32 arg1,s32 arg2,s32 arg3) {
 M2C_UNK fn_800B694C(void *);
 void fn_800AE038(void *,s32);
-extern u8 lbl_803EC290[];
+
 f32 y,x;
 fn_800B694C(arg0);
 x=1.0f; y=0.0f;
@@ -1839,7 +1842,7 @@ return arg0;
 
 #pragma cplusplus on
 extern "C" void *fn_800ADF8C(void *arg0,s32 arg1) {
-extern u8 lbl_803EC290[];
+
 DelObj4 *p;
 if(arg0) {
 p=M2C_FIELD(arg0,DelObj4 **,0x120);
@@ -1961,8 +1964,8 @@ void *fn_800AE3C4(void *arg0, s32 arg1, u32 *arg2, u32 *arg3) {
     M2C_UNK fn_800177E8(void *, s32);
     void fn_800AE5C0(void *);
     M2C_UNK fn_800B694C(void *);
-    extern u8 lbl_803EC258[];
-    extern char lbl_803B9120[];
+
+
 
     fn_800177E8(arg0, arg1);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803EC258;
@@ -1971,7 +1974,7 @@ void *fn_800AE3C4(void *arg0, s32 arg1, u32 *arg2, u32 *arg3) {
     M2C_FIELD(arg0, u32 **, 0x38) = arg2;
     M2C_FIELD(arg0, u32 **, 0x3C) = arg3;
     if (arg2 == NULL || arg3 == NULL || *arg2 != 0x41424441 || *arg3 != 0x41425253) {
-        fn_800179FC((s32) arg0, lbl_803B9120);
+        fn_800179FC((s32) arg0, (void *)lbl_803B9120);
         M2C_FIELD(arg0, u32 *, 0x4) |= 0x40000000;
         return arg0;
     }
@@ -1988,7 +1991,7 @@ void *fn_800AE494(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     void fn_800AE5C0(void *);
     void *fn_800AEEC0();
     M2C_UNK fn_800B694C(void *);
-    extern u8 lbl_803EC258[];
+
     void *temp_r3;
     void *var_r4;
 
@@ -2014,7 +2017,7 @@ void *fn_800AE548(void *arg0, s32 arg1) {
     M2C_UNK fn_80017884(void *);
     void fn_800AE5E8(void *);
     M2C_UNK fn_800B6A00(void *, s32);
-    extern u8 lbl_803EC258[];
+
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 0x10) = lbl_803EC258;
@@ -2100,7 +2103,7 @@ void fn_800AE768(void *arg0, void **arg1) {
 s32 fn_800AE780(void *arg0, u32 *arg1, u32 *arg2);
 #pragma cplusplus reset
 s32 fn_800AE780(void *arg0, u32 *arg1, u32 *arg2) {
-    extern char lbl_803B9120[];
+
     void *fn_8001BB14(s32);
     s32 *fn_8001E1F0(void *, u32 *);
     s32 fn_8001FB40(s32 *, u32 *, s32);
@@ -2129,7 +2132,7 @@ s32 fn_800AE780(void *arg0, u32 *arg1, u32 *arg2) {
 void fn_800AE84C(void *arg0);
 #pragma cplusplus reset
 void fn_800AE84C(void *arg0) {
- extern char lbl_803B9120[];
+
  s32 fn_80010E2C(s32,s32);
  void *p; u32 flags,a,b,size; s32 memory;
  if(M2C_FIELD(arg0,u32*,4)&0x20000000)return;
@@ -2152,7 +2155,7 @@ void fn_800AE84C(void *arg0) {
  M2C_FIELD(arg0,void**,0x38)=((void*(*)(void*,u32,s32))fn_800A8C9C)(M2C_FIELD(p,void**,0x48),0x41424441,M2C_FIELD(p,s32*,0x4C));
  p=M2C_FIELD(arg0,void**,0x48);
  M2C_FIELD(arg0,void**,0x3C)=((void*(*)(void*,u32,s32))fn_800A8C9C)(M2C_FIELD(p,void**,0x48),0x41425253,M2C_FIELD(p,s32*,0x4C));
- if(!M2C_FIELD(arg0,void**,0x38)||!M2C_FIELD(arg0,void**,0x3C)) {fn_800179FC((s32)arg0,lbl_803B9120+0x23);goto error;}
+ if(!M2C_FIELD(arg0,void**,0x38)||!M2C_FIELD(arg0,void**,0x3C)) {fn_800179FC((s32)arg0,(char *)lbl_803B9120+0x23);goto error;}
  M2C_FIELD(arg0,s32*,0x4C)++;
  case 2:
  stage2:
@@ -2164,7 +2167,7 @@ void fn_800AE84C(void *arg0) {
  case 3:
  p=M2C_FIELD(arg0,void**,0x40);flags=M2C_FIELD(p,u32*,4);
  if(flags&0x80000000)break;
- if((flags&0x40000000)||!(flags&0x20000000)){fn_800179FC((s32)arg0,lbl_803B9120+0x37);goto error;}
+ if((flags&0x40000000)||!(flags&0x20000000)){fn_800179FC((s32)arg0,(char *)lbl_803B9120+0x37);goto error;}
  M2C_FIELD(arg0,s32*,0x38)=fn_800AC05C(p);M2C_FIELD(arg0,s32*,0x4C)++;
  case 4:
  stage4:
@@ -2176,7 +2179,7 @@ void fn_800AE84C(void *arg0) {
  case 5:
  p=M2C_FIELD(arg0,void**,0x44);flags=M2C_FIELD(p,u32*,4);
  if(flags&0x80000000)break;
- if((flags&0x40000000)||!(flags&0x20000000)){fn_800179FC((s32)arg0,lbl_803B9120+0x37);goto error;}
+ if((flags&0x40000000)||!(flags&0x20000000)){fn_800179FC((s32)arg0,(char *)lbl_803B9120+0x37);goto error;}
  M2C_FIELD(arg0,s32*,0x3C)=fn_800AC05C(p);M2C_FIELD(arg0,s32*,0x4C)++;
  case 6:
  stage6:
@@ -5896,3 +5899,31 @@ void fn_800CFB4C(void *arg0);
 #pragma cplusplus reset
 #pragma pop
 extern const s32 lbl_803BA698[5];
+
+/* .data 803EC258-803EC2B0 */
+void fn_800074F8();
+void fn_803ABC60();
+void fn_803ABC64();
+void fn_803ABC6C();
+void fn_803ABC74();
+void fn_803ABC78();
+void fn_803ABC7C();
+void fn_803ABC80();
+void fn_803ABC88();
+#pragma explicit_zero_data on
+void *lbl_803EC258[14] = {
+    0, 0, &fn_800AE548, &fn_803ABC60,
+    &fn_803ABC64, &fn_800AE84C, &fn_803ABC6C, &fn_800AEBF8,
+    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_800074F8
+};
+void *lbl_803EC290[8] = {
+    0, 0, &fn_800ADF8C, &fn_800AE144,
+    &fn_800B74E0, &fn_800B7520, &fn_800B7230, 0
+};
+#pragma explicit_zero_data reset
+
+/* .rodata 803B9120-803B9168 */
+#pragma explicit_zero_data on
+const char lbl_803B9120[72] = "illigal chunk\0" "effect chunk illigal\0illigal effect file\0" "Fail Melt";
+#pragma explicit_zero_data reset

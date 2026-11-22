@@ -1,5 +1,7 @@
 /* Functions from 0x800DF8CC to 0x800E0908, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern const s32 lbl_803BA698[];
+extern const u8 lbl_803BA6AC[];
 extern char lbl_803EC038[];
 extern u8 lbl_803B9758[];
 extern u8 lbl_803ECF08[56];
@@ -4745,8 +4747,8 @@ void *fn_800DF998(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     void fn_800DFDE8(s32);
     void fn_800DFDF0(void *);
     
-extern const s32 lbl_803BA698[5];
-    extern f32 lbl_80572160;
+
+    
     u8 *obj = (u8 *)arg0;
     s32 *p;
     s32 off;
@@ -4778,7 +4780,7 @@ extern const s32 lbl_803BA698[5];
         q = fn_8001480C(q, 0);
     }
     M2C_FIELD(obj, void **, 0x3C) = q;
-    zero = lbl_80572160;
+    zero = 35.0f;
     M2C_FIELD(q, f32 *, 0x30) = zero;
     M2C_FIELD(q, f32 *, 0x34) = zero;
     M2C_FIELD(M2C_FIELD(obj, void **, 0x3C), void **, 0x1B0) = fn_800D88EC();
@@ -4965,7 +4967,7 @@ extern "C" void fn_800DFDFC(void *arg0) {
     M2C_UNK fn_8001FEC0(s32, s32, s32, s32);
     M2C_UNK fn_8000B2C0(s32, s32);
     M2C_UNK fn_800C9F70(s32);
-    extern u8 lbl_803BA6AC[];
+
     void *p;
     void *h;
     u32 w;
@@ -6402,5 +6404,16 @@ void fn_800CFB4C(void *arg0);
 #pragma cplusplus on
 #pragma cplusplus reset
 #pragma pop
-extern const s32 lbl_803BA698[5];
 
+
+/* .rodata 803BA698-803BA6D8 */
+#pragma explicit_zero_data on
+const s32 lbl_803BA698[5] = {
+    2, 3, 4, 5, 6
+};
+const u8 lbl_803BA6AC[44] = {
+    0x64, 0x65, 0x66, 0x2B, 0x49, 0x46, 0x2F, 0x45, 0x43, 0x41, 0x54, 0x43, 0x48, 0, 0x74, 0x72,
+    0x75, 0x73, 0x74, 0x63, 0x68, 0x61, 0x72, 0x74, 0x2E, 0x64, 0x69, 0x61, 0, 0x74, 0x63, 0x76,
+    0x72, 0x2E, 0x62, 0x69, 0x6E, 0, 0, 0, 0, 0, 0, 0
+};
+#pragma explicit_zero_data reset

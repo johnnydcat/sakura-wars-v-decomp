@@ -1,6 +1,7 @@
 /* Functions from 0x800F13D0 to 0x800F1AC0, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #pragma function_align 4
 #include "common.h"
+extern const f32 lbl_803BC2B8[];
 extern u8 lbl_803BCBA0[];
 extern u8 lbl_803BF418[];
 extern u8 lbl_803BF690[];
@@ -1210,7 +1211,7 @@ void fn_800F14E4(void *arg0) {
     M2C_UNK fn_8039E750(void *, void *, void *);
     M2C_UNK fn_803A1240(void *, void *, void *);
     extern s32 lbl_8056FFBC;
-    extern const f32 lbl_803BC2B8[];
+
     extern const f32 lbl_805723D0;    extern const f32 lbl_805723D4;    extern const f32 lbl_805723D8;    extern const f32 lbl_805723DC;    extern const f32 lbl_805723E0;    extern const f32 lbl_805723E4;
     Vec4 dir;
     Vec4 tmp;
@@ -7190,3 +7191,11 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma opt_common_subs reset
 extern f32 lbl_805724C0;
 
+#pragma cplusplus off
+/* .rodata 803BC2B8-803BC2D0 */
+#pragma explicit_zero_data on
+const f32 lbl_803BC2B8[6] = {
+    10.0f, 10.0f, 10.0f, 10.0f, 51.0f, 0.0f
+};
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

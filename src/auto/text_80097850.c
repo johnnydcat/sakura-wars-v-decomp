@@ -1,5 +1,8 @@
 /* Functions from 0x80097850 to 0x80097F10, found by decomp-toolkit. */
 #include "common.h"
+extern const u32 lbl_803EAE60[];
+extern u32 lbl_803EAF14[];
+extern u32 lbl_803EAF50[];
 
 #pragma cplusplus on
 struct QueryBase { u32 unk0; };
@@ -38,12 +41,12 @@ extern "C" M2C_UNK fn_8009695C(void *, M2C_UNK);
 
 void *fn_80097850(void *arg0) {
     M2C_UNK fn_80096928();
-    extern u8 lbl_803EAE60[];
-    extern u8 lbl_803EAF50[];
+
+
 
     fn_80096928(arg0);
-    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803EAF50;
-    M2C_FIELD(arg0, u8 **, 0x18) = lbl_803EAE60;
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803EAF50;
+    M2C_FIELD(arg0, void **, 0x18) = (void *)lbl_803EAE60;
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     M2C_FIELD(arg0, s32 *, 0x20) = 0;
     M2C_FIELD(arg0, s32 *, 0x24) = -1;
@@ -53,12 +56,12 @@ void *fn_80097850(void *arg0) {
 
 #pragma cplusplus on
 void *fn_800978B4(void *arg0, s32 arg1) {
-    extern u8 lbl_803EAF50[];
+
     Obj *child;
 
     if (arg0 != NULL) {
         child = M2C_FIELD(arg0, Obj **, 0x1C);
-        M2C_FIELD(arg0, u8 **, 0x10) = lbl_803EAF50;
+        M2C_FIELD(arg0, void **, 0x10) = lbl_803EAF50;
         if (child != NULL) {
             delete child;
             M2C_FIELD(arg0, void **, 0x1C) = NULL;
@@ -234,12 +237,12 @@ void *fn_80097D50(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     void *fn_8001787C(s32, void *);
     M2C_UNK fn_80096048(void *, s32, s32);
     void *fn_800AE3C4(void *, void *, s32, s32);
-    extern u8 lbl_803EAF14[];
+
     void *temp_r3;
     void *var_r4;
 
     fn_80096048(arg0, arg1, arg4);
-    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803EAF14;
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803EAF14;
     temp_r3 = fn_8001787C(0x164, lbl_803EAF14);
     var_r4 = temp_r3;
     if (temp_r3 != NULL) {
@@ -252,7 +255,7 @@ void *fn_80097D50(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
 #pragma cplusplus on
 void *fn_80097DE0(void *arg0, s32 arg1) {
-    extern u8 lbl_803EAF14[];
+
     VObj *child;
 
     if (arg0 != NULL) {
@@ -297,3 +300,94 @@ s32 fn_80097F08(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x1C);
 }
 
+/* .sdata2 80571AB0-80571AE0 */
+#pragma explicit_zero_data on
+const u8 lbl_80571AB0[5] = {
+    0x69, 0x6E, 0x69, 0x74, 0
+};
+const u8 lbl_80571AB8[4] = {
+    0x70, 0x75, 0x74, 0
+};
+const u8 lbl_80571ABC[7] = {
+    0x73, 0x74, 0x61, 0x74, 0x75, 0x73, 0
+};
+const u8 lbl_80571AC4[6] = {
+    0x73, 0x70, 0x65, 0x65, 0x64, 0
+};
+const u8 lbl_80571ACC[6] = {
+    0x67, 0x65, 0x74, 0x69, 0x64, 0
+};
+const u8 lbl_80571AD4[6] = {
+    0x69, 0x73, 0x65, 0x6E, 0x64, 0
+};
+#pragma explicit_zero_data reset
+/* ---- text_80097F10.c: the static initialiser (.ctors) at the end of this file, which fills its tables. */
+
+
+
+
+
+
+
+typedef struct { u32 a, b, c; } Ptmf_80097F10;
+typedef struct { u32 id; u32 name; Ptmf_80097F10 fn; } Ent_80097F10;
+
+extern char lbl_803B8878[];
+extern char lbl_803B8884[];
+
+extern void fn_803ABC60();
+extern void fn_803ABC64();
+
+extern void fn_803ABC6C();
+extern void fn_803ABC70();
+extern void fn_803ABC74();
+extern void fn_803ABC78();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+extern void fn_800074F8();
+
+
+
+
+
+
+
+
+
+
+
+
+// The file's .data as the game has it. The original is a C++ table {id, name, pointer-to-member} filled at
+// start-up from the PTMF constants after it; the table is const, so mwcc lets the epilogue restores pass its stores.
+__declspec(section ".data") const u32 lbl_803EAE60[0x2D] = { 0x1, (u32)&lbl_80571AB0, 0x0, 0x0, 0x0, 0x2, (u32)&lbl_80571AB8, 0x0, 0x0, 0x0, 0x3, (u32)&lbl_80571ABC, 0x0, 0x0, 0x0, 0x100, (u32)&lbl_80571AC4, 0x0, 0x0, 0x0, 0x104, (u32)&lbl_803B8878, 0x0, 0x0, 0x0, 0x105, (u32)&lbl_803B8884, 0x0, 0x0, 0x0, 0x106, (u32)&lbl_80571ACC, 0x0, 0x0, 0x0, 0x107, (u32)&lbl_80571AD4, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0 };
+__declspec(section ".data") u32 lbl_803EAF14[0xF] = { 0x0, 0x0, (u32)fn_80097DE0, (u32)fn_803ABC60, (u32)fn_803ABC64, (u32)fn_80097E80, (u32)fn_803ABC6C, (u32)fn_803ABC70, (u32)fn_803ABC74, (u32)fn_803ABC78, (u32)fn_803ABC7C, (u32)fn_803ABC80, (u32)fn_803ABC88, (u32)fn_800074F8, (u32)fn_80097E70 };
+__declspec(section ".data") u32 lbl_803EAF50[0x4] = { 0x0, 0x0, (u32)fn_800978B4, (u32)fn_80097F08 };
+static Ptmf_80097F10 lbl_803EAF60 = { 0x0, 0xFFFFFFFF, (u32)fn_8009794C };
+static Ptmf_80097F10 lbl_803EAF6C = { 0x0, 0xFFFFFFFF, (u32)fn_80097A10 };
+static Ptmf_80097F10 lbl_803EAF78 = { 0x0, 0xFFFFFFFF, (u32)fn_80097AC8 };
+static Ptmf_80097F10 lbl_803EAF84 = { 0x0, 0xFFFFFFFF, (u32)fn_80097AA4 };
+static Ptmf_80097F10 lbl_803EAF90 = { 0x0, 0xFFFFFFFF, (u32)fn_80097CA4 };
+static Ptmf_80097F10 lbl_803EAF9C = { 0x0, 0xFFFFFFFF, (u32)fn_80097D28 };
+static Ptmf_80097F10 lbl_803EAFA8 = { 0x0, 0xFFFFFFFF, (u32)fn_80097D30 };
+static Ptmf_80097F10 lbl_803EAFB4 = { 0x0, 0xFFFFFFFF, (u32)fn_80097D38 };
+
+extern const Ptmf_80097F10 lbl_803C9750;
+
+#pragma use_lmw_stmw on
+void fn_80097F10(void) {
+    ((Ent_80097F10 *)lbl_803EAE60)[0].fn = lbl_803EAF60;
+    ((Ent_80097F10 *)lbl_803EAE60)[1].fn = lbl_803EAF6C;
+    ((Ent_80097F10 *)lbl_803EAE60)[2].fn = lbl_803EAF78;
+    ((Ent_80097F10 *)lbl_803EAE60)[3].fn = lbl_803EAF84;
+    ((Ent_80097F10 *)lbl_803EAE60)[4].fn = lbl_803EAF90;
+    ((Ent_80097F10 *)lbl_803EAE60)[5].fn = lbl_803EAF9C;
+    ((Ent_80097F10 *)lbl_803EAE60)[6].fn = lbl_803EAFA8;
+    ((Ent_80097F10 *)lbl_803EAE60)[7].fn = lbl_803EAFB4;
+    ((Ent_80097F10 *)lbl_803EAE60)[8].fn = lbl_803C9750;
+}
+#pragma use_lmw_stmw reset
+
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B3100)(void) = fn_80097F10;
+#pragma force_active reset

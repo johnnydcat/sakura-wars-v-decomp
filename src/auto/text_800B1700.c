@@ -1,5 +1,8 @@
 /* Functions from 0x800B1700 to 0x800B3900, a part of text_800A2FC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern const char lbl_803B91E0[];
+extern void *lbl_803EC370[];
+extern u8 lbl_803EC3A8[];
 #pragma cplusplus on
 class MenuCFB4C;
 typedef void (MenuCFB4C::*MenuActionCFB4C)();
@@ -2041,8 +2044,8 @@ M2C_UNK fn_800B1700(void *arg0, s32 arg1) {
 M2C_UNK fn_800177E8(void *,s32);
 s32 NANDInit(void);
 M2C_UNK fn_8001788C(s32,void *,...);
-extern M2C_UNK lbl_803EC370[14];
-extern const char lbl_803B91E0[];
+
+
 extern s32 lbl_8056FE60;
 extern s32 lbl_8056FE64, lbl_8056FE6C;
 s32 i;
@@ -2072,7 +2075,7 @@ void * fn_800B17F4(void *arg0, s32 arg1);
 #pragma cplusplus reset
 void *fn_800B17F4(void *arg0, s32 arg1) {
     M2C_UNK fn_800B18EC();
-    extern M2C_UNK lbl_803EC370[14];
+
     extern s32 lbl_8056FE60;
 
     if (arg0 != NULL) {
@@ -2319,7 +2322,7 @@ s32 fn_80347AC0(void*,void*,void*,void*);
 s32 fn_80347020(void*,void (*)(s32),void*);
 s32 fn_80348EE0(s32,s32,void*,void*,void*);
 M2C_UNK sprintf(s32,void*,...);
-extern const char lbl_803B91E0[];
+
 extern char lbl_8043BD00[],lbl_8043BD40[];
 extern s32 lbl_8056FE64,lbl_8056FE68,lbl_8056FE6C;
 s32 pa[16], pb[16], pc[16], pd[16], pe[16];
@@ -2518,7 +2521,7 @@ s32 fn_80346CB0(void*,s32,s32,void*,void*);
 s32 fn_80347700(void*,void*,void*,void*);
 s32 NANDOpenAsync(void*,void*,s32,void*,void*);s32 fn_80347320(void*,void*,s32,void*,void*);s32 NANDCloseAsync(void*,void*,void*);
 M2C_UNK sprintf(s32,void*,...);
-extern const char lbl_803B91E0[];extern char lbl_8043BD00[],lbl_8043BD40[];extern s32 lbl_8056FE64,lbl_8056FE68,lbl_8056FE6C;
+extern char lbl_8043BD00[],lbl_8043BD40[];extern s32 lbl_8056FE64,lbl_8056FE68,lbl_8056FE6C;
 switch(M2C_FIELD(arg0,s32*,0x3C)){
 case 0:
 fn_800B1898(arg0);
@@ -2641,7 +2644,7 @@ void fn_800B1898(void*);s32 fn_803489A0(void*);s32 fn_800B379C(void*,s32);void f
 void fn_800B36FC(s32);void fn_800B371C(s32);void fn_800B3744(s32);
 s32 NANDOpenAsync(void*,void*,s32,void*,void*);s32 fn_80347230(void*,s32,s32,void*,void*);s32 NANDCloseAsync(void*,void*,void*);
 M2C_UNK sprintf(s32,void*,...);
-extern const char lbl_803B91E0[];extern char lbl_8043BD00[];extern s32 lbl_8056FE64,lbl_8056FE68,lbl_8056FE6C;
+extern char lbl_8043BD00[];extern s32 lbl_8056FE64,lbl_8056FE68,lbl_8056FE6C;
 switch(M2C_FIELD(arg0,s32*,0x3C)){
 case 0:
 fn_800B1898(arg0);
@@ -2702,7 +2705,7 @@ void fn_800B3584(void*,s32);
 M2C_UNK fn_8001788C(s32,void*,...);
 M2C_UNK sprintf(s32,void*,...);
 extern char lbl_8043BD00[];
-extern const char lbl_803B91E0[];
+
 extern s32 lbl_8056FE64,lbl_8056FE6C;
 switch(M2C_FIELD(arg0,s32*,0x3C)) {
 case 0:
@@ -2841,7 +2844,7 @@ void fn_800B3604(void *arg0, void *arg1, void **arg2);
 #pragma cplusplus reset
 void fn_800B3604(void *arg0, void *arg1, void **arg2) {
     M2C_UNK fn_80348E00(void *, s32, void *, void *);
-    extern u8 lbl_803EC3A8[];
+
     s32 i;
     s32 n;
 
@@ -2957,7 +2960,7 @@ void fn_800B378C(s32 arg0) {
 s32 fn_800B379C(void *arg0, s32 arg1);
 #pragma cplusplus reset
 s32 fn_800B379C(void *arg0, s32 arg1) {
-extern const char lbl_803B91E0[];
+
 M2C_UNK fn_8001788C(s32,void *,...);
 
 s32 result = 1;
@@ -6338,3 +6341,34 @@ void fn_800CFB4C(void *arg0);
 #pragma cplusplus reset
 #pragma pop
 extern const s32 lbl_803BA698[5];
+
+/* .data 803EC370-803EC3E8 */
+void fn_800074F8();
+void fn_803ABC60();
+void fn_803ABC64();
+void fn_803ABC6C();
+void fn_803ABC70();
+void fn_803ABC74();
+void fn_803ABC78();
+void fn_803ABC7C();
+void fn_803ABC80();
+void fn_803ABC88();
+#pragma explicit_zero_data on
+void *lbl_803EC370[14] = {
+    0, 0, &fn_800B17F4, &fn_803ABC60,
+    &fn_803ABC64, &fn_800B1AF8, &fn_803ABC6C, &fn_803ABC70,
+    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_800074F8
+};
+u8 lbl_803EC3A8[64] = {
+    0, 0x53, 0, 0x61, 0, 0x6B, 0, 0x75, 0, 0x72, 0, 0x61, 0, 0x20, 0, 0x57,
+    0, 0x61, 0, 0x72, 0, 0x73, 0, 0, 0xFF, 0x5E, 0, 0x53, 0, 0x6F, 0, 0x20,
+    0, 0x4C, 0, 0x6F, 0, 0x6E, 0, 0x67, 0, 0x2C, 0, 0x20, 0, 0x4D, 0, 0x79,
+    0, 0x20, 0, 0x4C, 0, 0x6F, 0, 0x76, 0, 0x65, 0xFF, 0x5E, 0, 0, 0, 0
+};
+#pragma explicit_zero_data reset
+
+/* .rodata 803B91E0-803B9430 */
+#pragma explicit_zero_data on
+const char lbl_803B91E0[592] = "[MEMC]NANDInit : succeed\0%s/%s\0" "banner.bin\0[MEMC]Your request will exceed limit of home directory (16MB).\n\0[MEMC]Your request will exceed limit of home directory (32 i-nodes).\n\0[MEMC]Your request will invade space of system area.\n\0[MEMC]Your request will invade i-nodes of system area.\n\0[MEMC]Fail Check File\0[MEMC]Fail Banner File. Read Error.\0[MEMC]'Save'Command must after 'ChecFile'Command succeed\0/tmp/%s\0[MEMC]Fail Save File\0[MEMC]Fail Save File. Write Error.\0[MEMC]'Load'Command must after 'ChecFile'Command succeed\0[MEMC]Fail Delete File\0NAND Application Error : %d\n\0SDK Error : %d\n";
+#pragma explicit_zero_data reset

@@ -1,5 +1,7 @@
 /* Functions from 0x800EE378 to 0x800EF33C, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern const s32 lbl_803BC088[][2];
+extern const char lbl_803BC1A8[];
 extern char lbl_803EC038[];
 extern u8 lbl_803B9758[];
 extern u8 lbl_803ECF08[56];
@@ -5942,7 +5944,7 @@ void fn_800EE55C(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_800BC29C(s32, s32, s32);
     M2C_UNK fn_800BC65C(s32, s32, s32);
     void fn_800B9C4C();
-    extern const s32 lbl_803BC088[][2];
+
     s32 idx;
     s32 obj;
     s32 v;
@@ -5997,7 +5999,7 @@ void fn_800EE678(void *arg0) {
     void fn_800B9C4C();
     M2C_UNK fn_800BB240(void *, void *);
     void fn_8037D0E8(void *, s32);
-    extern const char lbl_803BC1A8[];
+
     extern void *lbl_8056FC10;
     void *str;
     void *text;
@@ -6071,7 +6073,7 @@ void fn_800EE7F8(void *arg0);
 void fn_800EE7F8(void *arg0);
 #pragma cplusplus reset
 void fn_800EE7F8(void *arg0) {
-    extern const char lbl_803BC1A8[];
+
     void *fn_8001787C(s32);
     void fn_8009429C(void *, s32 *);
     s32 fn_80010E2C(s32, s32);
@@ -6178,8 +6180,8 @@ void fn_800EEAD8(void *arg0) {
     void fn_800943B0(s32, s32, s32 *);
     void fn_8009429C(void *, s32 *);
     extern M2C_UNK lbl_8043B210[24];
-    extern const f32 lbl_80572358;    extern const f32 lbl_8057235C;    extern const f32 lbl_80572360;    extern const f32 lbl_80572364;    extern const f32 lbl_80572368;
-    extern const s32 lbl_803BC088[][2];
+                    
+
     s32 j;
     u8 *q;
     void *obj;
@@ -6303,7 +6305,7 @@ void fn_800EEAD8(void *arg0) {
             }
         }
         }
-        M2C_FIELD(arg0, f32 *, 0x6D8) = lbl_80572358;
+        M2C_FIELD(arg0, f32 *, 0x6D8) = 0.0f;
         obj = M2C_FIELD(M2C_FIELD(arg0, void **, 0x98), void **, 0x120);
         if (obj != NULL) {
 #pragma cplusplus on
@@ -6319,8 +6321,8 @@ void fn_800EEAD8(void *arg0) {
         {
         s32 j;
         for (j = 0, q = (u8 *) arg0 + 0xA8; j < 6; j++, q += 0xA0) {
-            t1 = lbl_80572360 * (f32) j + lbl_8057235C;
-            t2 = lbl_80572360 * (f32) j + lbl_80572364;
+            t1 = 2.0f * (f32) j + 1.0f;
+            t2 = 2.0f * (f32) j + 15.0f;
             if (old < t1 && M2C_FIELD(arg0, f32 *, 0x6D8) >= t1) {
                 fn_800B9C4C(q);
             }
@@ -6329,7 +6331,7 @@ void fn_800EEAD8(void *arg0) {
             }
         }
         }
-        if (M2C_FIELD(arg0, f32 *, 0x6D8) < lbl_80572368) break;
+        if (M2C_FIELD(arg0, f32 *, 0x6D8) < 26.0f) break;
         {
         s32 c;
         while ((k = (c = M2C_FIELD(arg0, s32 *, 0x6C0)) + M2C_FIELD(arg0, s32 *, 0x6BC) * 6) < 0 || (u32) k >= 0x24) {
@@ -6466,3 +6468,18 @@ void fn_800CFB4C(void *arg0);
 #pragma pop
 extern const s32 lbl_803BA698[5];
 
+/* .rodata 803BC088-803BC1E0 */
+#pragma explicit_zero_data on
+const s32 lbl_803BC088[36][2] = {
+    1, 1, 2, 2, 3, 3, 4, 4,
+    5, 5, 6, 6, 7, 7, 8, 8,
+    9, 9, 10, 10, 11, 11, 12, 12,
+    13, 13, 14, 14, 15, 15, 16, 16,
+    17, 17, 18, 18, 19, 19, 20, 20,
+    21, 21, 22, 22, 23, 23, 24, 24,
+    25, 25, 26, 26, 27, 27, 28, 28,
+    29, 29, 30, 30, 31, 31, 32, 32,
+    33, 33, 34, 34, 35, 35, 36, 36
+};
+const char lbl_803BC1A8[56] = "%d/%d\0" "def+LONGDAY/SOUND\0LD_SOUND_VIEWER.BFX\0" "Chunk Error";
+#pragma explicit_zero_data reset

@@ -1,5 +1,6 @@
 /* Functions from 0x800CF5F4 to 0x800D1A60, a part of text_800A2FC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern const char lbl_803B9F90[];
 /* 0x803ECFA0..0x803ECFAC: what this file's .data starts with in the game (objects the code here only declares) */
 #pragma cplusplus on
 class MenuCFB4C;
@@ -3748,7 +3749,7 @@ extern "C" void *fn_800CF70C(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" void fn_8000B440(void *, s32);
-extern "C" const char lbl_803B9F90[];
+
 extern "C" Triple lbl_803ECFAC;
 extern "C" void fn_800CF81C(void *arg0) {
 void *p;
@@ -6268,3 +6269,8 @@ s32 fn_800BA140(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4);
 #pragma global_optimizer reset
 
 extern const s32 lbl_803BA698[5];
+
+/* .rodata 803B9F90-803B9FB0 */
+#pragma explicit_zero_data on
+const char lbl_803B9F90[32] = "def+IF/ECATCH\0option.dia";
+#pragma explicit_zero_data reset

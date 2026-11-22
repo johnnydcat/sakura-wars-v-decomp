@@ -1,18 +1,24 @@
 /* Functions from 0x8008E224 to 0x8008ED1C, found by decomp-toolkit. */
 #include "common.h"
+extern const u32 lbl_803EA4A0[];
+extern u32 lbl_803EA52C[];
+extern u32 lbl_803EA538[];
+extern u32 lbl_803EA548[];
+extern u32 lbl_803EA558[];
+extern u32 lbl_803EA568[];
 
 void *fn_8008E224(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
     M2C_UNK fn_8009518C(void *, void *);
-    extern M2C_UNK lbl_803EA568[34];
-    extern M2C_UNK lbl_803EA4A0[35];
-    extern const f32 lbl_80571A00;
+
+
+    
 
     fn_80093C3C(arg0, arg1, 0x120);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803EA568;
-    M2C_FIELD(arg0, f32 *, 0x9C) = lbl_80571A00;
+    M2C_FIELD(arg0, f32 *, 0x9C) = 1.0f;
     M2C_FIELD(arg0, s32 *, 0xA0) = -1;
-    fn_8009518C(arg0, lbl_803EA4A0);
+    fn_8009518C(arg0, (void *)lbl_803EA4A0);
     return arg0;
 }
 
@@ -20,7 +26,7 @@ void *fn_8008E284(void *arg0, s32 arg1) {
     M2C_UNK fn_80011E6C(s32);
     M2C_UNK fn_80017884(void *);
     M2C_UNK fn_80093D04(void *, M2C_UNK);
-    extern M2C_UNK lbl_803EA568[34];
+
     s32 temp_r0;
 
     if (arg0 != NULL) {
@@ -115,7 +121,7 @@ M2C_UNK fn_80011EB8(s32);
 M2C_UNK fn_800179FC(void *,char *,...);
 void fn_8009429C(void *,s32 *);
 void fn_80094DF4(void *,s32);
-extern char lbl_803EA52C[],lbl_803EA538[];
+
 s32 sp10,spC,sp8;
 s32 state,result,flags;
 state=M2C_FIELD(arg0,s32*,0x58);
@@ -123,7 +129,7 @@ switch(state) {
 case 0:
 flags=M2C_FIELD(arg0,s32*,4);
 if(flags&0x4000) {
-fn_800179FC(arg0,lbl_803EA52C);
+fn_800179FC(arg0,(char *)lbl_803EA52C);
 sp10=-1; fn_8009429C(arg0,&sp10); return;
 }
 if(flags&0x8000) {
@@ -135,7 +141,7 @@ case 1:
 result=fn_80011DF4(M2C_FIELD(arg0,s32*,0x38),0,1,0);
 M2C_FIELD(arg0,s32*,0xa0)=result;
 if(result==-1) {
-fn_800179FC(arg0,lbl_803EA538);
+fn_800179FC(arg0,(char *)lbl_803EA538);
 spC=-1; fn_8009429C(arg0,&spC); return;
 }
 M2C_FIELD(arg0,s32*,0x58)++;
@@ -158,8 +164,8 @@ M2C_UNK fn_800179FC(void *,char *,...);
 void fn_8009429C(void *,s32 *);
 void fn_800A6B68(void *,s32,s32);
 M2C_UNK fn_8037D0E8(void *,s32);
-extern char lbl_803EA52C[];
-extern const f32 lbl_80571A00,lbl_80571A04;
+
+
 extern u8 lbl_8043B210[];
 s32 value[5];
 s32 sp10,spC,sp8;
@@ -170,9 +176,9 @@ state=M2C_FIELD(arg0,s32*,0x58);
 switch(state) {
 case 0:
 flags=M2C_FIELD(arg0,s32*,4);
-if(flags&0x4000) { fn_800179FC(arg0,lbl_803EA52C); sp10=-1; fn_8009429C(arg0,&sp10); return; }
+if(flags&0x4000) { fn_800179FC(arg0,(char *)lbl_803EA52C); sp10=-1; fn_8009429C(arg0,&sp10); return; }
 if(!(flags&0x8000)) { spC=0; fn_8009429C(arg0,&spC); return; }
-M2C_FIELD(arg0,f32*,0x94)=lbl_80571A04;
+M2C_FIELD(arg0,f32*,0x94)=0.0f;
 M2C_FIELD(arg0,s32*,0x58)=state+1;
 case 1:
 if(M2C_FIELD(arg0,s32*,0x34)>=1) duration=M2C_FIELD(arg0,f32*,0x38);
@@ -180,19 +186,19 @@ else {
 fn_800A6B68(value,2,0x1A);
 if(value[4]==0) duration=(f32)value[0];
 else if(value[4]==1) duration=*(f32*)value;
-else duration=lbl_80571A04;
+else duration=0.0f;
 if((u32)&value[1]!=0) {
 obj=(void*)value[1];
 if(obj && --M2C_FIELD(obj,s32*,8)==0) fn_8037D0E8(obj,0);
 }
 }
-if(duration<lbl_80571A00) duration=lbl_80571A00;
+if(duration<1.0f) duration=1.0f;
 elapsed=M2C_FIELD(arg0,f32*,0x94)+(f32)M2C_FIELD(lbl_8043B210,u32*,0)*M2C_FIELD(lbl_8043B210,f32*,0x44);
 M2C_FIELD(arg0,f32*,0x94)=elapsed;
 duration=M2C_FIELD(arg0,f32*,0x9C)-elapsed/duration;
-if(duration<lbl_80571A04) duration=lbl_80571A04;
+if(duration<0.0f) duration=0.0f;
 fn_80011F1C(M2C_FIELD(arg0,s32*,0xA0),duration);
-if(duration>lbl_80571A04) break;
+if(duration>0.0f) break;
 M2C_FIELD(arg0,s32*,0x58)++;
 case 2:
 fn_80011E6C(M2C_FIELD(arg0,s32*,0xA0));
@@ -209,7 +215,7 @@ M2C_UNK fn_80011F1C(s32,f32);
 void fn_8009429C(void *,s32 *);
 void fn_800A6B68(void *,s32,s32);
 M2C_UNK fn_8037D0E8(void *,s32);
-extern const f32 lbl_80571A00,lbl_80571A04;
+
 extern u8 lbl_8043B210[];
 s32 temp[5],zero0,zero2;
 f32 duration,target,delta,rate,current,elapsed,ticks;
@@ -221,7 +227,7 @@ case 0:
 if(M2C_FIELD(arg0,f32*,0x9C)==M2C_FIELD(arg0,f32*,0x38) || !(M2C_FIELD(arg0,s32*,4)&0x8000)) {
 M2C_FIELD(arg0,f32*,0x9C)=M2C_FIELD(arg0,f32*,0x38); zero0=0; fn_8009429C(arg0,&zero0); return;
 }
-M2C_FIELD(arg0,f32*,0x94)=lbl_80571A04;
+M2C_FIELD(arg0,f32*,0x94)=0.0f;
 M2C_FIELD(arg0,s32*,0x58)=state+1;
 case 1:
 if(M2C_FIELD(arg0,s32*,0x34)>=2) duration=M2C_FIELD(arg0,f32*,0x3C);
@@ -229,13 +235,13 @@ else {
 fn_800A6B68(temp,2,0x1A);
 if(temp[4]==0) duration=(f32)temp[0];
 else if(temp[4]==1) duration=*(f32*)temp;
-else duration=lbl_80571A04;
+else duration=0.0f;
 if((u32)&temp[1]!=0) {
 str=(void*)temp[1];
 if(str && --M2C_FIELD(str,s32*,8)==0) fn_8037D0E8(str,0);
 }
 }
-if(duration<lbl_80571A00) duration=lbl_80571A00;
+if(duration<1.0f) duration=1.0f;
 done=0;
 target=M2C_FIELD(arg0,f32*,0x38);
 current=M2C_FIELD(arg0,f32*,0x9C);
@@ -265,7 +271,7 @@ s32 fn_80011F10(s32);
 M2C_UNK fn_800179FC(void *,char *,...);
 void fn_8009429C(void *,s32 *);
 void fn_80094DF4(void *,s32);
-extern char lbl_803EA548[];
+
 s32 spC,sp8;
 s32 state, result;
 state=M2C_FIELD(arg0,s32 *,0x58);
@@ -280,7 +286,7 @@ case 1:
 result=fn_80011DF4(M2C_FIELD(arg0,s32 *,0x38),0,1,0);
 M2C_FIELD(arg0,s32 *,0xA0)=result;
 if(result==-1) {
-fn_800179FC(arg0,lbl_803EA548);
+fn_800179FC(arg0,(char *)lbl_803EA548);
 spC=-1; fn_8009429C(arg0,&spC); return;
 }
 M2C_FIELD(arg0,s32 *,0x98)=M2C_FIELD(arg0,s32 *,0x38);
@@ -298,14 +304,14 @@ void fn_8008EB50(void *arg0) {
     M2C_UNK fn_80011F1C(s32, f32);
     M2C_UNK fn_800179FC(void *, char *, ...);
     void fn_8009429C(void *, s32 *);
-    extern char lbl_803EA558[];
+
     s32 spC;
     s32 sp8;
 
     switch (M2C_FIELD(arg0, s32 *, 0x58)) {
     case 0:
         if (!(M2C_FIELD(arg0, s32 *, 4) & 0x4000)) {
-            fn_800179FC(arg0, lbl_803EA558);
+            fn_800179FC(arg0, (char *)lbl_803EA558);
             spC = -1;
             fn_8009429C(arg0, &spC);
             return;
@@ -348,3 +354,68 @@ case 1: zero=0; fn_8009429C(arg0,&zero); break;
 }
 }
 
+/* ---- text_8008ED1C.c: the static initialiser (.ctors) at the end of this file, which fills its tables. */
+
+typedef struct { u32 a, b, c; } Ptmf_8008ED1C;
+typedef struct { u32 id; u32 name; Ptmf_8008ED1C fn; } Ent_8008ED1C;
+
+extern char lbl_8056F368[];
+extern char lbl_8056F370[];
+extern char lbl_8056F378[];
+extern char lbl_8056F380[];
+extern char lbl_8056F388[];
+
+extern void fn_80093E54();
+extern void fn_803ABC64();
+extern void fn_803ABC68();
+extern void fn_803ABC6C();
+extern void fn_803ABC70();
+extern void fn_803ABC74();
+extern void fn_803ABC78();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+extern void fn_800074F8();
+
+extern void fn_80093DC0();
+
+
+
+
+
+
+
+// The file's .data as the game has it. The original is a C++ table {id, name, pointer-to-member} filled at
+// start-up from the PTMF constants after it; the table is const, so mwcc lets the epilogue restores pass its stores.
+__declspec(section ".data") u32 lbl_803EA488[0x3] = { 0x42474D56, 0x6F6C756D, 0x65000000 };
+__declspec(section ".data") u32 lbl_803EA494[0x3] = { 0x42474D4C, 0x6F616450, 0x6C617900 };
+__declspec(section ".data") const u32 lbl_803EA4A0[0x23] = { 0x3, (u32)&lbl_8056F368, 0x0, 0x0, 0x0, 0x1201000, (u32)&lbl_8056F370, 0x0, 0x0, 0x0, 0x1201001, (u32)&lbl_8056F378, 0x0, 0x0, 0x0, 0x1201002, (u32)&lbl_803EA488, 0x0, 0x0, 0x0, 0x1201003, (u32)&lbl_8056F380, 0x0, 0x0, 0x0, 0x1201004, (u32)&lbl_803EA494, 0x0, 0x0, 0x0, 0x0, (u32)&lbl_8056F388, 0x0, 0x0, 0x0 };
+__declspec(section ".data") u32 lbl_803EA52C[0x3] = { 0x42474D20, 0x4572726F, 0x72000000 };
+__declspec(section ".data") u32 lbl_803EA538[0x4] = { 0x506C6179, 0x2042474D, 0x20457272, 0x6F720000 };
+__declspec(section ".data") u32 lbl_803EA548[0x4] = { 0x4C6F6164, 0x2042474D, 0x20457272, 0x6F720000 };
+__declspec(section ".data") u32 lbl_803EA558[0x4] = { 0x42474D20, 0x4E6F7420, 0x4C6F6164, 0x65640000 };
+__declspec(section ".data") u32 lbl_803EA568[0x10] = { 0x0, 0x0, (u32)fn_8008E284, (u32)fn_80093E54, (u32)fn_803ABC64, (u32)fn_803ABC68, (u32)fn_803ABC6C, (u32)fn_803ABC70, (u32)fn_803ABC74, (u32)fn_803ABC78, (u32)fn_803ABC7C, (u32)fn_803ABC80, (u32)fn_803ABC88, (u32)fn_800074F8, (u32)fn_8008E31C, (u32)fn_80093DC0 };
+static Ptmf_8008ED1C lbl_803EA5A8 = { 0x0, 0xFFFFFFFF, (u32)fn_8008EC04 };
+static Ptmf_8008ED1C lbl_803EA5B4 = { 0x0, 0xFFFFFFFF, (u32)fn_8008E4E8 };
+static Ptmf_8008ED1C lbl_803EA5C0 = { 0x0, 0xFFFFFFFF, (u32)fn_8008E634 };
+static Ptmf_8008ED1C lbl_803EA5CC = { 0x0, 0xFFFFFFFF, (u32)fn_8008E838 };
+static Ptmf_8008ED1C lbl_803EA5D8 = { 0x0, 0xFFFFFFFF, (u32)fn_8008EA48 };
+static Ptmf_8008ED1C lbl_803EA5E4 = { 0x0, 0xFFFFFFFF, (u32)fn_8008EB50 };
+
+extern const Ptmf_8008ED1C lbl_803C9750;
+
+#pragma use_lmw_stmw on
+void fn_8008ED1C(void) {
+    ((Ent_8008ED1C *)lbl_803EA4A0)[0].fn = lbl_803EA5A8;
+    ((Ent_8008ED1C *)lbl_803EA4A0)[1].fn = lbl_803EA5B4;
+    ((Ent_8008ED1C *)lbl_803EA4A0)[2].fn = lbl_803EA5C0;
+    ((Ent_8008ED1C *)lbl_803EA4A0)[3].fn = lbl_803EA5CC;
+    ((Ent_8008ED1C *)lbl_803EA4A0)[4].fn = lbl_803EA5D8;
+    ((Ent_8008ED1C *)lbl_803EA4A0)[5].fn = lbl_803EA5E4;
+    ((Ent_8008ED1C *)lbl_803EA4A0)[6].fn = lbl_803C9750;
+}
+#pragma use_lmw_stmw reset
+
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B30E4)(void) = fn_8008ED1C;
+#pragma force_active reset

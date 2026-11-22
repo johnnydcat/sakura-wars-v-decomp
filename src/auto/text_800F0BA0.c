@@ -1096,8 +1096,8 @@ void fn_800F0CA8(void *arg0, s32 arg1) {
     M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
     extern M2C_UNK lbl_8056FF88;
     extern M2C_UNK lbl_8056FFBC;
-    extern const f32 lbl_805723B8;
-    extern const f32 lbl_805723BC;
+    
+    
     void *other;
     void *obj;
     s32 type;
@@ -1119,7 +1119,7 @@ void fn_800F0CA8(void *arg0, s32 arg1) {
     }
     if (p != NULL) {
         fn_801AF724(p, M2C_FIELD(obj, s32 *, 0x90), M2C_FIELD(other, s32 *, 0x90), 0, 1,
-                    lbl_805723B8, lbl_805723BC, lbl_805723BC);
+                    95.0f, 0.0f, 0.0f);
     }
 out:
     return;

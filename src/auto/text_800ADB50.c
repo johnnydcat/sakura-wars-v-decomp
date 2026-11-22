@@ -1,5 +1,6 @@
 /* Functions from 0x800ADB50 to 0x800ADEE0, a part of text_800A2FC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern const char lbl_803B9118[];
 #pragma cplusplus on
 class MenuCFB4C;
 typedef void (MenuCFB4C::*MenuActionCFB4C)();
@@ -325,7 +326,7 @@ static inline void SetXY_800AC6A4(f32 *p, f32 x, f32 y) {
     p[1] = y;
 }
 extern const f32 lbl_80571D50,lbl_80571D54,lbl_80571D58,lbl_80571D5C,lbl_80571D60,lbl_80571D64,lbl_80571D68,lbl_80571D6C;
-extern const char lbl_803B9118[];
+
 void *fn_800CF168(void *, s32);
 void *fn_8000E708(void *, s32, s32, s32);
 s32 fn_8000CB44(void *);
@@ -5559,3 +5560,8 @@ void fn_800CFB4C(void *arg0);
 #pragma cplusplus reset
 #pragma pop
 extern const s32 lbl_803BA698[5];
+
+/* .rodata 803B9118-803B9120 */
+#pragma explicit_zero_data on
+const char lbl_803B9118[4] = "%c\n";
+#pragma explicit_zero_data reset

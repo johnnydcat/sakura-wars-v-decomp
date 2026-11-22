@@ -1,5 +1,6 @@
 /* Functions from 0x800E8938 to 0x800E927C, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern const char lbl_803BB9F8[];
 extern char lbl_803EC038[];
 extern u8 lbl_803B9758[];
 extern u8 lbl_803ECF08[56];
@@ -277,7 +278,7 @@ static inline void SetXY_800AC6A4(f32 *p, f32 x, f32 y) {
     p[0] = x;
     p[1] = y;
 }
-extern const f32 lbl_80571D50;extern const f32 lbl_80571D54;extern const f32 lbl_80571D58;extern const f32 lbl_80571D5C;extern const f32 lbl_80571D60;extern const f32 lbl_80571D64;extern const f32 lbl_80571D68;extern const f32 lbl_80571D6C;
+
 extern const char lbl_803B9118[];
 void *fn_800CF168(void *, s32);
 void *fn_8000E708(void *, s32, s32, s32);
@@ -291,8 +292,8 @@ extern s32 lbl_8056FEE8;
 extern const char lbl_803BA640[];
 extern s32 lbl_803ECCD8[14];
 extern char lbl_803B9E10[];extern char lbl_803B9E24[];
-extern const f32 lbl_80571FD8;extern const f32 lbl_80571FE0;
-extern const f32 lbl_80571CF8;extern const f32 lbl_80571CFC;
+
+
 static inline void CleanupCollectionA5C9C(void *p) { void fn_800A9750(void *); M2C_UNK fn_8009BBE4(void *); fn_800A9750(p); fn_8009BBE4(p); if(p) fn_800A9750(p); }
 static inline u32 SwapWordAD508(u32 value) { return __lwbrx(&value,0); }
 static inline u16 SwapHalfAD508(u16 value) { return __lhbrx(&value,0); }
@@ -375,7 +376,7 @@ extern "C" M2C_UNK sprintf(s32, void *, ...);
 #pragma cplusplus reset
 extern const char lbl_803B9168[];
 void *fn_800C7C00(void *, u32);
-extern const f32 lbl_80572010;extern const f32 lbl_80572014;extern const f32 lbl_80572018;
+
 extern s32 lbl_803ECECC[3];
 #pragma cplusplus on
 extern "C" M2C_UNK fn_80007508();
@@ -398,7 +399,7 @@ extern "C" s32 fn_800D89B8(void);
 
 #pragma cplusplus reset
 M2C_UNK fn_8039E270();
-extern const f32 lbl_80571FDC;extern const f32 lbl_80571FE4;extern const f32 lbl_80571FF0;extern const f32 lbl_80571FF4;
+
 void *fn_800DF8F8(void *, s32);
 #pragma push
 #pragma inline on
@@ -565,29 +566,29 @@ typedef struct RenderMaskCCE88 { u8 pad[0x42]; u16 flags:16; } RenderMaskCCE88;
 typedef union QuadColorCCE88 { u32 value; struct { u32 alpha:8, red:8, green:8, blue:8; } c; } QuadColorCCE88;
 typedef struct QuadVertex { f32 x, y, z, u, v; u32 color; } QuadVertex;
 static inline void InitQuadC0658(QuadVertex *v,void *obj,f32 x,f32 y) {
-extern const f32 lbl_80571F4C;
+
   f32 w=M2C_FIELD(obj,f32*,0x44)-M2C_FIELD(obj,f32*,0x3C);
  f32 h=M2C_FIELD(obj,f32*,0x48)-M2C_FIELD(obj,f32*,0x40);
- v->x=x;v->y=y;v->z=lbl_80571F4C;
+ v->x=x;v->y=y;v->z=0.0f;
  v->u=(M2C_FIELD(obj,f32*,0x58)-M2C_FIELD(obj,f32*,0x50))*((x-M2C_FIELD(obj,f32*,0x3C))/w)+M2C_FIELD(obj,f32*,0x50);
  v->v=(M2C_FIELD(obj,f32*,0x5C)-M2C_FIELD(obj,f32*,0x54))*((y-M2C_FIELD(obj,f32*,0x40))/h)+M2C_FIELD(obj,f32*,0x54);
  v->color=-1;
 }
 static inline void InitQuad2C0658(QuadVertex *v,void *obj,f32 x,f32 y) {
-extern const f32 lbl_80571F4C;
+
 f32 w=M2C_FIELD(obj,f32*,0x44)-M2C_FIELD(obj,f32*,0x3C);
 f32 h=M2C_FIELD(obj,f32*,0x48)-M2C_FIELD(obj,f32*,0x40);
 f32 dy=y-M2C_FIELD(obj,f32*,0x40);
-v->x=x;v->y=y;v->z=lbl_80571F4C;
+v->x=x;v->y=y;v->z=0.0f;
 v->u=(M2C_FIELD(obj,f32*,0x58)-M2C_FIELD(obj,f32*,0x50))*((x-M2C_FIELD(obj,f32*,0x3C))/w)+M2C_FIELD(obj,f32*,0x50);
 v->v=(M2C_FIELD(obj,f32*,0x5C)-M2C_FIELD(obj,f32*,0x54))*(dy/h)+M2C_FIELD(obj,f32*,0x54);
 v->color=-1;
 }
 static inline void InitQuad3C0658(QuadVertex *v,void *obj,const f32 *p) {
-extern const f32 lbl_80571F4C;
+
  f32 w=M2C_FIELD(obj,f32*,0x44)-M2C_FIELD(obj,f32*,0x3C);
  f32 h=M2C_FIELD(obj,f32*,0x48)-M2C_FIELD(obj,f32*,0x40);
- v->x=p[0];v->y=p[1];v->z=lbl_80571F4C;
+ v->x=p[0];v->y=p[1];v->z=0.0f;
  v->u=(M2C_FIELD(obj,f32*,0x58)-M2C_FIELD(obj,f32*,0x50))*((p[0]-M2C_FIELD(obj,f32*,0x3C))/w)+M2C_FIELD(obj,f32*,0x50);
  v->v=(M2C_FIELD(obj,f32*,0x5C)-M2C_FIELD(obj,f32*,0x54))*((p[1]-M2C_FIELD(obj,f32*,0x40))/h)+M2C_FIELD(obj,f32*,0x54);
  v->color=-1;
@@ -595,12 +596,12 @@ extern const f32 lbl_80571F4C;
 static inline void InitQuadPointC0658(QuadVertex *v,void *obj,const f32 *p) { InitQuadC0658(v,obj,p[0],p[1]); }
 static inline void CopyQuadC0658(QuadVertex *d,const QuadVertex *s) { d->x=s->x;d->y=s->y;d->z=s->z;d->u=s->u;d->v=s->v;d->color=s->color; }
 static inline void RingVertexBF750(void *self, QuadVertex *vertex, f32 radius, f32 c, f32 s) {
- extern const f32 lbl_80571EE8;
+ 
  f32 x=radius*c+(M2C_FIELD(self,f32*,0x3C)+M2C_FIELD(self,f32*,0x74));
  f32 y;
  vertex->x=x;
  y=radius*s+(M2C_FIELD(self,f32*,0x40)+M2C_FIELD(self,f32*,0x78));
- vertex->y=y;vertex->z=lbl_80571EE8;
+ vertex->y=y;vertex->z=0.0f;
  vertex->u=(M2C_FIELD(self,f32*,0x58)-M2C_FIELD(self,f32*,0x50))*((x-M2C_FIELD(self,f32*,0x3C))/(M2C_FIELD(self,f32*,0x44)-M2C_FIELD(self,f32*,0x3C)))+M2C_FIELD(self,f32*,0x50);
  vertex->v=(M2C_FIELD(self,f32*,0x5C)-M2C_FIELD(self,f32*,0x54))*((y-M2C_FIELD(self,f32*,0x40))/(M2C_FIELD(self,f32*,0x48)-M2C_FIELD(self,f32*,0x40)))+M2C_FIELD(self,f32*,0x54);
  vertex->color=0xFFFFFFFF;
@@ -908,8 +909,8 @@ typedef struct Vec12 {
 extern Vec12 lbl_803ED664;
 typedef struct { u8 pad0[0x44]; f32 timer; u32 unk48; u32 state; u8 pad50[0x6C]; f32 duration, elapsed; } StateDAAB4;
 extern void *lbl_8056FEDC;
-extern f32 lbl_805720B0;extern f32 lbl_805720B4;extern f32 lbl_805720C0;extern f32 lbl_805720C4;
-extern const f32 lbl_805720B8;extern const f32 lbl_805720BC;
+
+
 
 typedef struct Pair {
     s32 unk0;
@@ -984,7 +985,7 @@ extern Triple menuStateD6918_7;
 
 #pragma cplusplus on
 extern "C" {
-extern const f32 lbl_80571F90;extern const f32 lbl_80571F94;
+
 extern const char lbl_803B9B58[];
 extern Triple lbl_803C9750;
 void *fn_8000D760(s32);
@@ -5344,12 +5345,12 @@ static inline void PlayUiSound105(void *self) {
     M2C_UNK fn_8009497C(void *, s32, s32, f32 *);
     M2C_UNK fn_80094904(void *, s32, s32);
     s32 fn_80095D1C(s32);
-    extern const f32 lbl_805722A0;
+    
     s32 handle;
     f32 volume;
 
     handle = fn_80095D1C(0x105);
-    volume = lbl_805722A0;
+    volume = 0.0f;
     fn_8009497C(self, handle, 0x1051002, &volume);
     fn_80094904(self, handle, 0x1051005);
 }
@@ -5409,8 +5410,8 @@ void *fn_800E8938(void *arg0, s32 arg1, s32 arg2) {
     void *fn_8000D760(s32);
     void *fn_8001480C(void *, s32);
     
-    extern const f32 lbl_805722B8;
-    extern const f32 lbl_805722BC;
+    
+    
     void *temp_r3;
     void *var_r4;
 
@@ -5431,8 +5432,8 @@ void *fn_800E8938(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x50) = 0;
     M2C_FIELD(arg0, s32 *, 0x54) = 0;
     M2C_FIELD(arg0, s32 *, 0x58) = 0;
-    M2C_FIELD(var_r4, f32 *, 0x30) = lbl_805722B8;
-    M2C_FIELD(var_r4, f32 *, 0x34) = lbl_805722BC;
+    M2C_FIELD(var_r4, f32 *, 0x30) = 26.0f;
+    M2C_FIELD(var_r4, f32 *, 0x34) = 12.0f;
     return arg0;
 }
 
@@ -5494,8 +5495,8 @@ extern "C" void fn_800E8B40(PotPage *arg0)
   M2C_UNK fn_8001B8D0(s32, s32, s32, s32);
   M2C_UNK fn_8001A7F8(s32, f32);
   M2C_UNK fn_8000CD34(s32, s32, s32);
-  extern const f32 lbl_805722C0;
-  extern char lbl_803BB9F8[];
+  
+
   extern s32 lbl_8056FEF8;
   char buf[64];
   void *p;
@@ -5512,7 +5513,7 @@ extern "C" void fn_800E8B40(PotPage *arg0)
       p = fn_8001BB14(0xD0);
       if (p)
       {
-        p = fn_8001A024(lbl_805722C0);
+        p = fn_8001A024(1.0f);
       }
       arg0->unk3C = p;
       if ((!(M2C_FIELD(arg0->unk38, void **, 0x44))) || ((M2C_FIELD(arg0->unk38, u32 *, 0x48)) <= 3))
@@ -5590,7 +5591,7 @@ extern "C" void fn_800E8B40(PotPage *arg0)
         arg0->prev = 0;
       }
       arg0->prev = arg0->cur;
-      fn_8021AD08(buf, 0x3F, lbl_803BB9F8, lbl_803BB9F8 + 0xB, arg0->page);
+      fn_8021AD08(buf, 0x3F, (char *)lbl_803BB9F8, lbl_803BB9F8 + 0xB, arg0->page);
     load:
       p = fn_8001787C(0x168);
       if (p)
@@ -5598,7 +5599,7 @@ extern "C" void fn_800E8B40(PotPage *arg0)
       arg0->cur = (VTask *) p;
       if (p == 0)
       {
-        fn_8000ED4C(lbl_803BB9F8 + 0x2D);
+        fn_8000ED4C((char *)lbl_803BB9F8 + 0x2D);
         break;
       }
       arg0->sub++;
@@ -5607,7 +5608,7 @@ extern "C" void fn_800E8B40(PotPage *arg0)
       bits = M2C_FIELD(arg0->cur, s32 *, 4);
       if (bits & 0x40000000)
       {
-        fn_8000ED4C(lbl_803BB9F8 + 0x5F);
+        fn_8000ED4C((char *)lbl_803BB9F8 + 0x5F);
         arg0->sub = 1;
         if (arg0->cur != 0)
         {
@@ -5683,7 +5684,7 @@ void *fn_8001A024(f32);
 M2C_UNK fn_8001AC78(void *,s32,s32,s32,s32,s32);
 M2C_UNK fn_8001B480(void *,s32,s32,s32);
 M2C_UNK fn_8001FEC0(s32,s32,s32,s32);
-extern const f32 lbl_805722C0;
+
 s32 value;
 void *q=M2C_FIELD(arg0,void **,0x38);
 void *p=M2C_FIELD(q,void **,0x44);
@@ -5692,7 +5693,7 @@ else value=M2C_FIELD(p,s32 *,0x10);
 DelObj4 *owned=M2C_FIELD(arg0,DelObj4 **,0x40);
 if(owned) { delete owned; M2C_FIELD(arg0,void **,0x40)=0; }
 p=fn_8001BB14(0xD0);
-if(p) p=fn_8001A024(lbl_805722C0);
+if(p) p=fn_8001A024(1.0f);
 M2C_FIELD(arg0,void **,0x40)=p;
 fn_8001AC78(p,value,0,0,0,0);
 if(M2C_FIELD(arg0,u32 *,4)&1) fn_8001B480(M2C_FIELD(arg0,void **,0x40),0,1,2);
@@ -6274,3 +6275,8 @@ void fn_800CFB4C(void *arg0);
 extern const s32 lbl_803BA698[5];
 
 void *lbl_803F76B0[0xE] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_800E89E4, (void *)fn_803ABC60, (void *)fn_803ABC64, (void *)fn_800E8B40, (void *)fn_803ABC6C, (void *)fn_800E8F80, (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_800E8A3C };
+
+/* .rodata 803BB9F8-803BBA80 */
+#pragma explicit_zero_data on
+const char lbl_803BB9F8[136] = "%s%02d.htx\0gzr_int_pass_page\0" "def+LONGDAY/POT\0[Ld][Pot][Help] Retry!! A memory is insufficient.\0[Ld][Pot][Help] Retry!! Read error.";
+#pragma explicit_zero_data reset

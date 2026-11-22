@@ -1,5 +1,6 @@
 /* Functions from 0x800E85D8 to 0x800E8938, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern const u8 lbl_803BB9D8[];
 extern char lbl_803EC038[];
 extern u8 lbl_803B9758[];
 extern u8 lbl_803ECF08[56];
@@ -5432,7 +5433,7 @@ extern "C" void *fn_800E8620(void *arg0, s32 arg1) {
 extern "C" void fn_8009429C(void *,s32 *);
 extern "C" void *fn_800EC924(void *,s32,s32,s32);
 extern "C" void fn_800E86DC(void *arg0) {
-extern const u8 lbl_803BB9D8[];
+
 s32 spC;
 s32 sp8;
 u32 flags;
@@ -6078,3 +6079,10 @@ void fn_800CFB4C(void *arg0);
 #pragma pop
 extern const s32 lbl_803BA698[5];
 
+/* .rodata 803BB9D8-803BB9F8 */
+#pragma explicit_zero_data on
+const u8 lbl_803BB9D8[32] = {
+    0x64, 0x65, 0x66, 0x2B, 0x4C, 0x4F, 0x4E, 0x47, 0x44, 0x41, 0x59, 0x2F, 0x50, 0x4F, 0x54, 0,
+    0x6C, 0x64, 0x5F, 0x70, 0x6F, 0x74, 0x5F, 0x6D, 0x65, 0x6E, 0x75, 0x2E, 0x62, 0x66, 0x31, 0
+};
+#pragma explicit_zero_data reset

@@ -1,5 +1,6 @@
 /* Functions from 0x8008F6C4 to 0x80091F3C, a part of text_8008F6C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern char lbl_803EA938[];
 void *fn_803AF448(void *);
 M2C_UNK fn_8037D0E8(void *, M2C_UNK);
 s32 fn_803ACD98(s32 *, s32, s32, M2C_UNK);
@@ -824,7 +825,7 @@ s32 fn_8009094C(void *arg0) {
 f32 fn_800909CC(void *arg0) {
  M2C_UNK fn_8000ED4C(const char *,...);
  M2C_UNK fn_803AD110(void *,s32);
- extern char lbl_803EA938[];
+
  extern const f32 lbl_80571A18,lbl_80571A28,lbl_80571A2C;
  f32 result=lbl_80571A18;
  f32 scale=lbl_80571A28;
@@ -1315,3 +1316,8 @@ void fn_8009202C(void *arg0);
 #pragma fp_contract off
 void fn_80092178(void *arg0);
 #pragma fp_contract reset
+
+/* .data 803EA938-803EA948 */
+#pragma explicit_zero_data on
+char lbl_803EA938[15] = "Too many dots!";
+#pragma explicit_zero_data reset

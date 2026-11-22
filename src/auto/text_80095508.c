@@ -1,5 +1,12 @@
 /* Functions from 0x80095508 to 0x80095D3C, found by decomp-toolkit. */
 #include "common.h"
+extern const u32 lbl_803EAB48[];
+extern u32 lbl_803EAB98[];
+extern u32 lbl_803EABAC[];
+extern u32 lbl_803EABC8[];
+extern u32 lbl_803EABF8[];
+extern u32 lbl_803EAC08[];
+extern u32 lbl_803EAC18[];
 
 #pragma function_align 4
 typedef struct { s32 unk0, unk4; void *str; s32 unkC, unk10; } Event9598C;
@@ -20,8 +27,8 @@ M2C_UNK fn_80095508(void *arg0, void *arg1) {
     M2C_UNK fn_80093C3C(void *, void *, s32);
     M2C_UNK fn_803AD26C(void *, void *);
     M2C_UNK fn_8009518C(void *, void *);
-    extern M2C_UNK lbl_803EAC18[26];
-    extern M2C_UNK lbl_803EAB48[20];
+
+
     extern s32 lbl_8056FE20;
 
     fn_80093C3C(arg0, arg1, 0x102);
@@ -33,7 +40,7 @@ M2C_UNK fn_80095508(void *arg0, void *arg1) {
     M2C_FIELD(arg0, s32 *, 0x94) = 0;
     M2C_FIELD(arg0, s32 *, 0x98) = 0;
     M2C_FIELD(arg0, s32 *, 0) = 0x52474D4D;
-    fn_8009518C(arg0, lbl_803EAB48);
+    fn_8009518C(arg0, (void *)lbl_803EAB48);
     return (s32) arg0;
 }
 #pragma dont_inline reset
@@ -43,7 +50,7 @@ void *fn_80095588(void *arg0, s32 arg1) {
     M2C_UNK fn_800957B4(void *);
     M2C_UNK fn_80093D04(void *, s32);
     M2C_UNK fn_80017884(void *);
-    extern M2C_UNK lbl_803EAC18[26];
+
     extern s32 lbl_8056FE20;
 
     if (arg0 != NULL) {
@@ -85,10 +92,10 @@ extern "C" M2C_UNK fn_8000ECA8(char *, ...);
 extern "C" M2C_UNK fn_8000ED4C(char *, ...);
 extern "C" void *fn_8000D760(s32);
 extern "C" void *fn_8000D7B8(s32);
-extern "C" char lbl_803EABAC[];
+
 extern "C" M2C_UNK fn_8000D82C(void *);
 extern "C" M2C_UNK fn_8000D810(void *);
-extern "C" char lbl_803EAB98[];
+
 
 extern "C" void fn_8009560C(void *arg0) {
     s32 ofs4;
@@ -98,7 +105,7 @@ extern "C" void fn_8009560C(void *arg0) {
     Obj *obj;
 
     node = M2C_FIELD(arg0, void **, 0x94);
-    fn_8000ECA8(lbl_803EAB98);
+    fn_8000ECA8((char *)lbl_803EAB98);
     while (node != NULL) {
         for (i = 0, ofs4 = 0, ofs = 0; i < M2C_FIELD(node, s32 *, 0x4); ofs4 += 4, ofs += 0xC, i++) {
             obj = *(Obj **) (M2C_FIELD(node, u8 **, 0x8) + ofs4);
@@ -118,7 +125,7 @@ extern "C" s32 fn_800956C0(void *arg0, void *arg1, s32 arg2) {
     void *next;
 
     if (arg1 == NULL || arg2 < 0) {
-        fn_8000ED4C(lbl_803EABAC);
+        fn_8000ED4C((char *)lbl_803EABAC);
         return 0;
     }
     node = fn_8000D760(0x10);
@@ -167,7 +174,7 @@ extern "C" M2C_UNK fn_800957B4(void *arg0) {
 }
 
 extern "C" M2C_UNK fn_8000ED4C(char *, ...);
-extern "C" char lbl_803EABC8[];
+
 #pragma push
 #pragma auto_inline off
 extern "C" s32 fn_80095848(void *arg0, u32 arg1) {
@@ -191,7 +198,7 @@ extern "C" s32 fn_80095848(void *arg0, u32 arg1) {
             }
         }
     }
-    fn_8000ED4C(lbl_803EABC8);
+    fn_8000ED4C((char *)lbl_803EABC8);
     return 0;
 }
 #pragma pop
@@ -201,15 +208,15 @@ extern "C" s32 fn_80095848(void *arg0, u32 arg1) {
 s32 fn_800958D0(void *arg0, s32 arg1) {
     M2C_UNK fn_8000ED4C(char *, ...);
     s32 fn_8021C530(s32, s32);
-    extern char lbl_803EABF8[];
-    extern char lbl_803EAC08[];
+
+
     s32 ofs;
     s32 count;
     void *node;
     s32 i;
 
     if (arg1 == 0) {
-        fn_8000ED4C(lbl_803EABF8);
+        fn_8000ED4C((char *)lbl_803EABF8);
         return 0;
     }
     for (node = M2C_FIELD(arg0, void **, 0x94); node != NULL; node = M2C_FIELD(node, void **, 0xC)) {
@@ -220,7 +227,7 @@ s32 fn_800958D0(void *arg0, s32 arg1) {
             }
         }
     }
-    fn_8000ED4C(lbl_803EAC08);
+    fn_8000ED4C((char *)lbl_803EAC08);
     return 0;
 }
 
@@ -368,3 +375,56 @@ s32 fn_80095D1C(s32 arg0) {
     }
     return 0;
 }
+
+/* ---- text_80095D3C.c: the static initialiser (.ctors) at the end of this file, which fills its tables. */
+
+typedef struct { u32 a, b, c; } Ptmf_80095D3C;
+typedef struct { u32 id; u32 name; Ptmf_80095D3C fn; } Ent_80095D3C;
+
+extern char lbl_8056F468[];
+extern char lbl_8056F470[];
+extern char lbl_8056F478[];
+extern char lbl_8056F480[];
+
+extern void fn_80093E54();
+extern void fn_803ABC64();
+extern void fn_803ABC68();
+extern void fn_803ABC6C();
+extern void fn_803ABC70();
+extern void fn_803ABC74();
+extern void fn_803ABC78();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+extern void fn_800074F8();
+
+extern void fn_80093DC0();
+extern void fn_80095DDC();
+extern void fn_80095E08();
+
+
+// The file's .data as the game has it. The original is a C++ table {id, name, pointer-to-member} filled at
+// start-up from the PTMF constants after it; the table is const, so mwcc lets the epilogue restores pass its stores.
+__declspec(section ".data") const u32 lbl_803EAB48[0x14] = { 0x1, (u32)&lbl_8056F468, 0x0, 0x0, 0x0, 0x2, (u32)&lbl_8056F470, 0x0, 0x0, 0x0, 0x3, (u32)&lbl_8056F478, 0x0, 0x0, 0x0, 0x0, (u32)&lbl_8056F480, 0x0, 0x0, 0x0 };
+__declspec(section ".data") u32 lbl_803EAB98[0x5] = { 0x5B414456, 0x20554E49, 0x54205354, 0x41545553, 0x5D000000 };
+__declspec(section ".data") u32 lbl_803EABAC[0x7] = { 0x4661696C, 0x20496E69, 0x74204D72, 0x73556E69, 0x744D616E, 0x61676572, 0x0 };
+__declspec(section ".data") u32 lbl_803EABC8[0xC] = { 0x556E6974, 0x20496420, 0x6E6F7420, 0x666F756E, 0x64000000, 0x556E6974, 0x204E756D, 0x62657220, 0x6F757420, 0x6F662072, 0x616E6765, 0x0 };
+__declspec(section ".data") u32 lbl_803EABF8[0x4] = { 0x696C6C65, 0x67616C20, 0x6E616D65, 0x0 };
+__declspec(section ".data") u32 lbl_803EAC08[0x4] = { 0x6E6F7420, 0x666F756E, 0x64000000, 0x0 };
+__declspec(section ".data") u32 lbl_803EAC18[0x10] = { 0x0, 0x0, (u32)fn_80095588, (u32)fn_80093E54, (u32)fn_803ABC64, (u32)fn_803ABC68, (u32)fn_803ABC6C, (u32)fn_803ABC70, (u32)fn_803ABC74, (u32)fn_803ABC78, (u32)fn_803ABC7C, (u32)fn_803ABC80, (u32)fn_803ABC88, (u32)fn_800074F8, (u32)fn_8009598C, (u32)fn_80093DC0 };
+static Ptmf_80095D3C lbl_803EAC58 = { 0x0, 0xFFFFFFFF, (u32)fn_80095DDC };
+static Ptmf_80095D3C lbl_803EAC64 = { 0x0, 0xFFFFFFFF, (u32)fn_80095E08 };
+static Ptmf_80095D3C lbl_803EAC70 = { 0x0, 0xFFFFFFFF, (u32)fn_80095AB4 };
+
+extern const Ptmf_80095D3C lbl_803C9750;
+
+void fn_80095D3C(void) {
+    ((Ent_80095D3C *)lbl_803EAB48)[0].fn = lbl_803EAC58;
+    ((Ent_80095D3C *)lbl_803EAB48)[1].fn = lbl_803EAC64;
+    ((Ent_80095D3C *)lbl_803EAB48)[2].fn = lbl_803EAC70;
+    ((Ent_80095D3C *)lbl_803EAB48)[3].fn = lbl_803C9750;
+}
+
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B30F4)(void) = fn_80095D3C;
+#pragma force_active reset

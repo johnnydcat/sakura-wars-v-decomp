@@ -1,5 +1,6 @@
 /* Functions from 0x800DB724 to 0x800DCA10, a part of text_800DA24C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern const char lbl_803BA620[];
 
 #pragma cplusplus on
 class MenuCFB4C;
@@ -4653,7 +4654,7 @@ s32 lbl_803ED770[3] = { 0x0, -1, (s32)fn_800DC104 };
 void fn_800DBD68(void *arg0);
 #pragma cplusplus reset
 void fn_800DBD68(void *arg0) {
-    extern char lbl_803BA620[];
+
     extern s32 lbl_803ED764[];
     extern s32 lbl_803ED770[];
     
@@ -4819,7 +4820,7 @@ void fn_8001595C();
 void fn_80011EB8(s32);
 s32 fn_8000F1B8();
 M2C_UNK fn_800160A8(s32);
-extern char lbl_803BA620[];
+
 
 extern Triple lbl_803ED808,lbl_803ED814;
 struct St { u8 pad[0x34]; Triple pos; u8 pad2[0x4C-0x40]; s32 state; };
@@ -6001,3 +6002,7 @@ extern void fn_803ABC78();
 extern u32 lbl_803ED8C0[14];
 #pragma cplusplus reset
 
+/* .rodata 803BA620-803BA640 */
+#pragma explicit_zero_data on
+const char lbl_803BA620[32] = "def+IF/TITLE\0maintitle.dia";
+#pragma explicit_zero_data reset

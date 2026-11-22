@@ -1,6 +1,7 @@
 /* Functions from 0x800F0E94 to 0x800F13D0, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #pragma function_align 4
 #include "common.h"
+extern const f32 lbl_803BC2A0[];
 extern u8 lbl_803BCBA0[];
 extern u8 lbl_803BF418[];
 extern u8 lbl_803BF690[];
@@ -1121,7 +1122,7 @@ M2C_UNK fn_800F0F58(s32 arg0,s32 arg1) {
  M2C_UNK fn_8019A3D0(void *,s32);
  M2C_UNK fn_801BC388(s32);
  extern s32 lbl_8056FFBC;
- extern f32 lbl_805723C0;
+ 
  f32 matrix[12]; s32 v[4];
  void *owner; void *temp; s32 base;
  if(arg1==0x10) {
@@ -1129,7 +1130,7 @@ M2C_UNK fn_800F0F58(s32 arg0,s32 arg1) {
  temp=M2C_FIELD(owner,void **,0x46C);
  if(temp) owner=temp;
  fn_8039E28C(matrix);
- v[2]=0;v[0]=0;v[1]=0;v[3]=0;*(f32 *)&v[2]=lbl_805723C0;
+ v[2]=0;v[0]=0;v[1]=0;v[3]=0;*(f32 *)&v[2]=137.0f;
  fn_8039E338(matrix,matrix,v);
  fn_8039E9C0(matrix,matrix,0x8000);
  base=lbl_8056FFBC;
@@ -1170,8 +1171,8 @@ void fn_800F10B8(void *arg0) {
     f32 fn_8039E128(f32);
     extern M2C_UNK lbl_8056FF88;
     extern s32 lbl_8056FFBC;
-    extern const f32 lbl_803BC2A0[];
-    extern const f32 lbl_805723C4;    extern const f32 lbl_805723C8;    extern const f32 lbl_805723CC;
+
+            
     void **list;
     u32 count;
     void *obj;
@@ -1189,7 +1190,7 @@ void fn_800F10B8(void *arg0) {
     }
     if (obj != NULL) {
         fn_801AF97C(obj, 0);
-        scale = lbl_805723C4;
+        scale = 0.0299999993f;
         base = lbl_803BC2A0[4];
         for (i = 0; i < count; list++, i++) {
             actor = *list;
@@ -1200,10 +1201,10 @@ void fn_800F10B8(void *arg0) {
                 height = M2C_FIELD(actor, f32 *, 0x264);
                 fn_801AF724(obj, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(actor, s32 *, 0x90), 0, 1,
                     lbl_803BC2A0[M2C_FIELD(arg0, s32 *, 0x60)] + scale * (fn_80377728((void *) (lbl_8056FFBC + 0x550), (u8 *) actor + 0xBC) - height),
-                    distance, lbl_805723C8);
+                    distance, 0.0f);
             } else {
                 fn_801AF724(obj, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(actor, s32 *, 0x90), 0, 1,
-                    base + fn_8039E128(lbl_805723CC), distance, lbl_805723C8);
+                    base + fn_8039E128(5.0f), distance, 0.0f);
             }
         }
     }
@@ -7160,3 +7161,11 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma opt_common_subs reset
 extern f32 lbl_805724C0;
 
+#pragma cplusplus off
+/* .rodata 803BC2A0-803BC2B8 */
+#pragma explicit_zero_data on
+const f32 lbl_803BC2A0[6] = {
+    8.0f, 8.0f, 8.0f, 8.0f, 130.0f, 0.0f
+};
+#pragma explicit_zero_data reset
+#pragma cplusplus reset

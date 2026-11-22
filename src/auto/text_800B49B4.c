@@ -1,5 +1,8 @@
 /* Functions from 0x800B49B4 to 0x800B6370, a part of text_800B49B4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern const char lbl_803B9430[];
+extern void *lbl_803EC408[];
+extern void *lbl_803EC440[];
 #pragma cplusplus on
 class MenuCFB4C;
 typedef void (MenuCFB4C::*MenuActionCFB4C)();
@@ -2199,7 +2202,7 @@ void * fn_800B48D4(struct { union { f32 f; s32 i; } v; s32 type; } *arg0, s32 ar
 void * fn_800B4944(struct { union { f32 f; s32 i; } v; s32 type; } *arg0, s32 arg1);
 
 void *fn_800B49B4(struct { void *vt; f32 unk4; s32 unk8; s32 unkC; s32 unk10; } *arg0) {
-    extern u8 lbl_803EC440[];
+
 
     arg0->unk4 = 0.0f;
     arg0->vt = lbl_803EC440;
@@ -2213,7 +2216,7 @@ void *fn_800B49B4(struct { void *vt; f32 unk4; s32 unk8; s32 unkC; s32 unk10; } 
 void * fn_800B49DC(void *arg0, s32 arg1);
 #pragma cplusplus reset
 void *fn_800B49DC(void *arg0, s32 arg1) {
-    extern u8 lbl_803EC440[];
+
     M2C_UNK fn_8000D82C(s32);
     M2C_UNK fn_8000D810(void *);
     s32 temp_r0;
@@ -2257,7 +2260,7 @@ s32 fn_800B4AC8(void *arg0, f32 start, f32 end, f32 a, f32 b, f32 blend) {
     M2C_UNK fn_8000D82C(s32);
     M2C_UNK fn_8037EDD0(s32,s32,s32);
     M2C_UNK fn_8000ED4C(char*,...);
-    extern char lbl_803B9430[];
+
     s32 buffer;
     s32 count;
     if(M2C_FIELD(arg0,s32*,0x10)>=M2C_FIELD(arg0,s32*,0xC)) {
@@ -2271,10 +2274,10 @@ s32 fn_800B4AC8(void *arg0, f32 start, f32 end, f32 a, f32 b, f32 blend) {
         M2C_FIELD(arg0,s32*,0xC)+=8;
     }
     if(start==end) return 0;
-    if(start>end) { fn_8000ED4C(lbl_803B9430); return 0; }
+    if(start>end) { fn_8000ED4C((char *)lbl_803B9430); return 0; }
     count=M2C_FIELD(arg0,s32*,0x10);
     if(count>0 && M2C_FIELD(M2C_FIELD(arg0,u8**,8)+(count-1)*20,f32*,16)>start) {
-        fn_8000ED4C(lbl_803B9430); return 0;
+        fn_8000ED4C((char *)lbl_803B9430); return 0;
     }
     if(blend<0.0f) blend=0.0f;
     if(blend>1.0f) blend=1.0f;
@@ -2294,14 +2297,14 @@ f32 fn_800B4CC0(void *arg0, f32 t);
 f32 fn_800B4CC0(void *arg0, f32 t) {
 M2C_UNK fn_8000ED4C(char *,...);
 f32 fn_800B4E48(void *,Arg800B4E48T,f32);
-extern char lbl_803B9430[];
+
 u8 *base;
 s32 off;
 u8 *p;
 s32 count,i,n;
 f32 d,duration,end,start;
 count=M2C_FIELD(arg0,s32*,16);
-if(count==0) {fn_8000ED4C(lbl_803B9430+24); return 0.0f;}
+if(count==0) {fn_8000ED4C((char *)lbl_803B9430+24); return 0.0f;}
 if(t<0.0f) t=0.0f;
 duration=M2C_FIELD(arg0,f32*,4);
 if(t>duration) {
@@ -2346,7 +2349,7 @@ void * fn_800B4E80(void *arg0, s32 arg1);
 void *fn_800B4E80(void *arg0, s32 arg1) {
     M2C_UNK fn_800177E8(void *, s32);
     void fn_800B4F3C(void *);
-    extern M2C_UNK lbl_803EC408[14];
+
 
     fn_800177E8(arg0, arg1);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803EC408;
@@ -2362,7 +2365,7 @@ void *fn_800B4ED0(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
     void fn_800B4F78();
-    extern M2C_UNK lbl_803EC408[14];
+
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 0x10) = lbl_803EC408;
@@ -2515,7 +2518,7 @@ void * fn_800B5224(void *arg0, u32 arg1);
 #pragma cplusplus reset
 void *fn_800B5224(void *arg0, u32 arg1) {
     M2C_UNK fn_8000ED4C(char *, ...);
-    extern char lbl_803B9430[];
+
     void *var_r3;
 
     for (var_r3 = M2C_FIELD(arg0, void **, 0x34); var_r3 != NULL; var_r3 = M2C_FIELD(var_r3, void **, 0x24)) {
@@ -2523,7 +2526,7 @@ void *fn_800B5224(void *arg0, u32 arg1) {
             return var_r3;
         }
     }
-    fn_8000ED4C(lbl_803B9430 + 0x38);
+    fn_8000ED4C((char *)lbl_803B9430 + 0x38);
     return NULL;
 }
 
@@ -2533,7 +2536,7 @@ void fn_800B527C(void *arg0, TransformB527C *obj, u32 arg2, u32 arg3, f32 farg0)
 #pragma cplusplus reset
 void fn_800B527C(void *arg0, TransformB527C *obj, u32 arg2, u32 arg3, f32 farg0)
 {
-  extern char lbl_803B9430[];
+
   u32 temp_r0;
   temp_r0 = arg2 - 4;
   switch (arg2)
@@ -2684,7 +2687,7 @@ void fn_800B527C(void *arg0, TransformB527C *obj, u32 arg2, u32 arg3, f32 farg0)
     }
   }
 
-  fn_8000ED4C(lbl_803B9430 + 0x52);
+  fn_8000ED4C((char *)lbl_803B9430 + 0x52);
 }
 #pragma pop
 #pragma push
@@ -2730,7 +2733,7 @@ void fn_800B5660(void *arg0) {
 void fn_800B5738(void *arg0, void *arg1, const char *arg2);
 #pragma cplusplus reset
 void fn_800B5738(void *arg0, void *arg1, const char *arg2) {
-    extern char lbl_803B9430[];
+
     void *group, *item, *node;
     struct {const char *p;} actionName,keyName;
     s32 i;
@@ -2790,7 +2793,7 @@ u64 fn_803AD6E0(void*,s32,s32);
 u64 fn_803AD7F8(void*);
 s32 fn_803AD36C(void*);
 void *fn_8000D760(s32);
-extern char lbl_803B9430[];
+
 ScriptValue outer,inner,element;
 ScriptValue t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12,t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30,t31,t32,t33,t34,t35,t36,t37,t38,t39;
 void *node;
@@ -6337,3 +6340,31 @@ void fn_800CFB4C(void *arg0);
 #pragma cplusplus reset
 #pragma pop
 extern const s32 lbl_803BA698[5];
+
+/* .data 803EC408-803EC450 */
+void fn_800074F8();
+void fn_803ABC64();
+void fn_803ABC68();
+void fn_803ABC6C();
+void fn_803ABC70();
+void fn_803ABC74();
+void fn_803ABC78();
+void fn_803ABC7C();
+void fn_803ABC80();
+void fn_803ABC88();
+#pragma explicit_zero_data on
+void *lbl_803EC408[14] = {
+    0, 0, &fn_800B4ED0, &fn_800B5660,
+    &fn_803ABC64, &fn_803ABC68, &fn_803ABC6C, &fn_803ABC70,
+    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_800074F8
+};
+void *lbl_803EC440[4] = {
+    0, 0, &fn_800B49DC, 0
+};
+#pragma explicit_zero_data reset
+
+/* .rodata 803B9430-803B94B0 */
+#pragma explicit_zero_data on
+const char lbl_803B9430[128] = "KeyFrame - Time Invalid\0KeyFrame -GetFrame Key Not Set.\0parts action:id not found\0parts action:type not found\0" "Action\0Key";
+#pragma explicit_zero_data reset

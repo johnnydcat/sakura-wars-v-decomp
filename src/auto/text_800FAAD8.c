@@ -2017,7 +2017,7 @@ void fn_800FAC98(s32 arg0, s32 arg1) {
     s32 fn_801B4334(s32,s32);
     f64 fn_802240F0(f64);
     f32 fn_80381560(s32);
-    extern const f32 lbl_80572470;    extern const f32 lbl_80572474;    extern const f32 lbl_80572478;    extern const f32 lbl_8057247C;
+                
     f32 total;
     f32 delta;
     f32 value;
@@ -2027,17 +2027,17 @@ void fn_800FAC98(s32 arg0, s32 arg1) {
     fn_801BC2B8((void *)arg0,arg1);
     if (arg1 == 14) {
         value = M2C_FIELD(arg0,f32 *,0x3D8);
-        if (value < lbl_80572470) delta = -(f32)fn_802240F0(-value);
+        if (value < 0.0f) delta = -(f32)fn_802240F0(-value);
         else delta = (f32)fn_802240F0(value);
         total = fn_80381560(M2C_FIELD(arg0,s16 *,0x6E));
         total += delta;
-        if (total <= lbl_80572470) state = 3;
+        if (total <= 0.0f) state = 3;
         else {
             ratio = total / fn_80381560(M2C_FIELD(arg0,s16 *,0x6C));
-            if (ratio > lbl_80572474) ratio = lbl_80572474;
-            if (ratio < lbl_80572470) ratio = lbl_80572470;
-            if (lbl_80572478 >= ratio) state = 2;
-            else state = lbl_8057247C >= ratio;
+            if (ratio > 1.0f) ratio = 1.0f;
+            if (ratio < 0.0f) ratio = 0.0f;
+            if (0.333333343f >= ratio) state = 2;
+            else state = 0.666666687f >= ratio;
         }
         if (M2C_FIELD(arg0,s32 *,0x4CC) != state) {
             obj = fn_801B4334(arg0,0xEA60);

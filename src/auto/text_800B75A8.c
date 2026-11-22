@@ -1,5 +1,7 @@
 /* Functions from 0x800B75A8 to 0x800B8218, a part of text_800B49B4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern const u8 lbl_803B9500[];
+extern void *lbl_803EC4A8[];
 #pragma cplusplus on
 class MenuCFB4C;
 typedef void (MenuCFB4C::*MenuActionCFB4C)();
@@ -2568,7 +2570,7 @@ void fn_800B75A8(Arc800B75A8 *arc, s32 start, s32 end, s32 color0, s32 color1, s
     f32 fn_8039DFA8(s32);
     f32 fn_8039DFF4(s32);
     s32 fn_803A0C8C(s32, s32, f32);
-    extern u8 lbl_803B9500[];
+
     extern void *lbl_805709A0;
     s32 verts;
     ArcVtx800B75A8 *buf;
@@ -2649,7 +2651,7 @@ void fn_800B75A8(Arc800B75A8 *arc, s32 start, s32 end, s32 color0, s32 color1, s
 void *fn_800B784C(struct { s32 unk0; s32 unk4; s32 unk8; s32 unkC; void *unk10; s32 unk14; s32 unk18; s32 unk1C; f32 unk20; } *arg0, s32 arg1) {
     s32 fn_8000D7B8(s32);
     s32 fn_80215470(s32, s32, s32, s32, s32);
-    extern u8 lbl_803EC4A8[];
+
 
     arg0->unk0 = 0x45534142;
     arg0->unk4 = 0;
@@ -2673,7 +2675,7 @@ void * fn_800B78EC(void *arg0, s32 arg1);
 void *fn_800B78EC(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     M2C_UNK fn_8000D82C(s32);
-    extern u8 lbl_803EC4A8[];
+
     extern u8 lbl_803DF4E0[];
     s32 temp_r5;
 
@@ -6068,3 +6070,17 @@ void fn_800CFB4C(void *arg0);
 #pragma cplusplus reset
 #pragma pop
 extern const s32 lbl_803BA698[5];
+
+/* .data 803EC4A8-803EC4B8 */
+#pragma explicit_zero_data on
+void *lbl_803EC4A8[4] = {
+    0, 0, &fn_800B78EC, 0
+};
+#pragma explicit_zero_data reset
+
+/* .rodata 803B9500-803B9510 */
+#pragma explicit_zero_data on
+const u8 lbl_803B9500[12] = {
+    0x50, 0x6F, 0x6F, 0x72, 0x20, 0x4D, 0x65, 0x6D, 0x6F, 0x72, 0x79, 0
+};
+#pragma explicit_zero_data reset

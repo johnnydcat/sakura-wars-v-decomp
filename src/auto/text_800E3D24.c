@@ -1,5 +1,9 @@
 /* Functions from 0x800E3D24 to 0x800E57D4, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+extern const u8 lbl_803BA9F8[];
+extern const s32 lbl_803BAA10[];
+extern const char lbl_803BAA1C[];
+extern void *lbl_803F72C0[];
 
 
 /* 0x803ED5F8..0x803ED61C: what this file's .data starts with in the game (objects the code here only declares) */
@@ -5007,8 +5011,8 @@ void *fn_800E3D24(void *arg0, void *arg1, const char *arg2, s32 arg3, void *arg4
     M2C_UNK fn_8037EDD0(s32, s32, s32);
     void fn_800E3FA8(void *);
     void *fn_8001787C(s32);
-    extern u8 lbl_803F72C0[];
-    extern u8 lbl_803BA9F8[];
+
+
 
     typedef struct { s32 a, b, c; } T3;
     s32 count;
@@ -5116,7 +5120,7 @@ void *fn_800E3FB4(void *arg0, s32 arg1) {
     M2C_UNK fn_80017884(void *);
     M2C_UNK fn_80215728(void *, void *, s32, s32);
     void fn_800E4040(void *);
-    extern u8 lbl_803F72C0[];
+
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 0x10) = lbl_803F72C0;
@@ -5193,7 +5197,7 @@ extern "C" void fn_800E4204(void *arg0)
   s32 *new_var;
   void *fn_80370FFC(void *, s32, s32);
   void fn_800E4040(void *);
-  extern const char lbl_803BAA1C[];
+
   u32 hi;
   s32 off;
   s32 row;
@@ -5385,7 +5389,7 @@ void fn_800E45D0(u8 *arg0, s32 arg1) {
     M2C_UNK fn_8001B480(s32, s32, s32, s32);
     M2C_UNK fn_8001FFA0();
     s32 fn_800E49F4(void *arg0, s32 arg1, s32 arg2);
-    extern const s32 lbl_803BAA10[3];
+
     s32 res;
     const s32 *table;
     s32 nine, four, column, rowoff;
@@ -5478,7 +5482,7 @@ void fn_800E47B8(void *arg0) {
     void fn_800B9C4C();
     M2C_UNK fn_800BB240(void *, void *);
     void fn_8037D0E8(void *, s32);
-    extern const char lbl_803BAA1C[];
+
     extern void *lbl_8056FC10;
     void *str;
     void *text;
@@ -5585,7 +5589,7 @@ void fn_800E486C(void*);void fn_800E476C(void*);void fn_800E47B8(void*);
 void *p;
 s32 i,value,busy,old,result0,result1;
 s32 idx;
-extern const char lbl_803BAA1C[];
+
 
 void *fn_8001787C(s32);
 s32 fn_80092B34(u64);s32 fn_80092B6C(s32,s32);
@@ -6614,3 +6618,36 @@ void fn_800CFB4C(void *arg0);
 #pragma pop
 extern const s32 lbl_803BA698[5];
 
+/* .data 803F72C0-803F7308 */
+void fn_800074F8();
+void fn_8006B61C();
+void fn_80093DC0();
+void fn_80093E54();
+void fn_803ABC64();
+void fn_803ABC6C();
+void fn_803ABC74();
+void fn_803ABC78();
+void fn_803ABC7C();
+void fn_803ABC80();
+void fn_803ABC88();
+#pragma explicit_zero_data on
+void *lbl_803F72C0[18] = {
+    0, 0, &fn_800E3FB4, &fn_80093E54,
+    &fn_803ABC64, &fn_800E4204, &fn_803ABC6C, &fn_800E4550,
+    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
+    &fn_803ABC88, &fn_800074F8, &fn_8006B61C, &fn_80093DC0,
+    &fn_800E4A34, &fn_800E4A6C
+};
+#pragma explicit_zero_data reset
+
+/* .rodata 803BA9F8-803BAA60 */
+#pragma explicit_zero_data on
+const u8 lbl_803BA9F8[24] = {
+    0, 0, 0, 2, 0, 0, 0, 0x0E, 0, 0, 0, 0x17, 0, 0, 0, 2,
+    0, 0, 0, 0x0F, 0, 0, 0, 0x18
+};
+const s32 lbl_803BAA10[3] = {
+    0, -1, 1
+};
+const char lbl_803BAA1C[68] = "FileRead\0" "Chunk Error\0HeapAllocFail\0%d/%d\0" "def+IF/CAUTION\0mccheck.gtp";
+#pragma explicit_zero_data reset
