@@ -386,12 +386,12 @@ config.libs = [
             Object(Matching, "auto_data/bss_804E5ED0.c", extra_cflags=["-sdata 0", "-sdata2 0"]),
 
 
-            Object(Matching, "auto_data/sbss_8056FC20.c", extra_cflags=["-sdata 4096", "-sdata2 4096"]),
 
 
 
 
-            Object(Matching, "auto/text_800067A0.c", extra_cflags=cflags_game_extra),
+            Object(Matching, "auto/text_800067A0.cpp", extra_cflags=cflags_game_extra),
+            Object(Matching, "auto/text_80009D9C.cpp", extra_cflags=cflags_game_extra),
             Object(Matching, "auto/text_8000B448.c", extra_cflags=cflags_game_extra),
             Object(Matching, "auto/text_8000B5C4.c", extra_cflags=cflags_game_extra),
             Object(Matching, "auto/text_8000CD24.c", extra_cflags=cflags_game_extra),
@@ -995,8 +995,8 @@ config.libs = [
             Object(Matching, "Izumi/text_8035FB58.c", extra_cflags=cflags_align4),
             Object(Matching, "Izumi/text_80360E08.c", extra_cflags=[*cflags_align4, "-inline off"]),
             Object(Matching, "Izumi/text_80361024.c", extra_cflags=[*cflags_align4, "-use_lmw_stmw on", "-str reuse,pool,readonly"]),
-            Object(Matching, "Izumi/text_80363E1C.c", extra_cflags=cflags_align4),
-            Object(Matching, "auto/text_80366F68.c", extra_cflags=cflags_align4),
+            Object(Matching, "Izumi/text_80363E1C.c", extra_cflags=[*cflags_align4, "-use_lmw_stmw on", "-inline noauto"]),
+            Object(Matching, "auto/text_80366F68.c", extra_cflags=[*cflags_align4, "-str reuse,pool,readonly", "-use_lmw_stmw on"]),
             Object(Matching, "auto/text_803698A0.c", extra_cflags=[*cflags_align4, "-use_lmw_stmw on", "-opt level=3"]),
             Object(Matching, "auto/text_8036A04C.c", extra_cflags=cflags_align4),
             Object(Matching, "auto/text_8036A5C0.c", extra_cflags=[*cflags_align4, "-inline off", "-use_lmw_stmw on"]),
@@ -1158,7 +1158,7 @@ config.libs = [
             Object(Matching, "MSL_C/e_log.c", cflags=cflags_ss_msl, mw_version="Wii/1.1"),
             Object(Matching, "MSL_C/e_log10.c", cflags=cflags_ss_msl, mw_version="Wii/1.1"),
             Object(Matching, "MSL_C/e_pow.c", cflags=cflags_ogws, mw_version="Wii/1.0"),
-            Object(Matching, "MSL_C/texttext_80221E24.c", extra_cflags=cflags_align4, mw_version="Wii/1.1"),
+            Object(Matching, "MSL_C/texttext_80221E24.c", extra_cflags=[*cflags_align4, "-fp_contract off"], mw_version="Wii/1.1"),
             Object(Matching, "MSL_C/text_802221A8.c", extra_cflags=[*cflags_align4, "-fp_contract off"], mw_version="Wii/1.1"),
             Object(Matching, "MSL_C/text_802222B8.c", extra_cflags=[*cflags_align4, "-fp_contract off", "-use_lmw_stmw on"], mw_version="Wii/1.1"),
             Object(Matching, "MSL_C/text_80223970.c", extra_cflags=[*cflags_align4, "-fp_contract off"], mw_version="Wii/1.1"),
@@ -1272,7 +1272,7 @@ config.libs = [
             Object(Matching, "CRI/text_80249700.c", extra_cflags=[*cflags_align4, "-sdata 0"]),
             Object(Matching, "CRI/text_8024985C.c", extra_cflags=cflags_align4),
             Object(Matching, "CRI/text_80249904.c", extra_cflags=cflags_align4),
-            Object(Matching, "CRI/text_80249CF4.c", extra_cflags=cflags_cri_nosdata),
+            Object(Matching, "CRI/text_80249CF4.c", extra_cflags=[*cflags_cri_nosdata, "-use_lmw_stmw on"]),
             Object(Matching, "CRI/text_8024B788.c", extra_cflags=cflags_cri_nosdata),
             Object(Matching, "CRI/text_8024B954.c", extra_cflags=cflags_cri_nosdata),
             Object(Matching, "CRI/text_8024BC5C.c", extra_cflags=cflags_cri_nosdata),

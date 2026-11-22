@@ -13,15 +13,20 @@ Sections:
 	.sdata2     type:rodata align:16
 	.sbss2      type:bss align:32
 
-auto_data/sbss_8056FC20.c:
-	.sbss       start:0x8056FC20 end:0x8056FC30
+auto/text_800067A0.cpp:
+	.text       start:0x800067A0 end:0x80009D9C
+	.rodata     start:0x803B3220 end:0x803B3368
+	.data       start:0x803DC9E0 end:0x803DCA40
+	.sbss       start:0x8056FC20 end:0x8056FC28
+	.sdata2     start:0x80570C40 end:0x80570C48
 
-auto/text_800067A0.c:
-	.text       start:0x800067A0 end:0x8000B448
-	.rodata     start:0x803B3220 end:0x803B34A0
-	.data       start:0x803DC9E0 end:0x803DCE08
+auto/text_80009D9C.cpp:
+	.text       start:0x80009D9C end:0x8000B448
+	.rodata     start:0x803B3368 end:0x803B34A0
+	.data       start:0x803DCA40 end:0x803DCE08
 	.bss        start:0x8043A180 end:0x8043A1C8
-	.sdata2     start:0x80570C40 end:0x80570C78
+	.sbss       start:0x8056FC28 end:0x8056FC30
+	.sdata2     start:0x80570C48 end:0x80570C78
 
 auto/text_8000B448.c:
 	.text       start:0x8000B448 end:0x8000B5C4
