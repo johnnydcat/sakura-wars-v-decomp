@@ -31,13 +31,13 @@ typedef void Ret80247EFC;
 typedef struct CriSub80272890 { u8 pad0[0x14]; s32 check; s32 value; } CriSub80272890;
 #pragma push
 #pragma sdata_threshold 0
-static u32 s_savedInfo[9];
-static u8 s_saved28[8];
-static u8 s_saved30[0x40];
-static s32 s_saved70[1];
-static s32 s_saved74;
-static s32 s_saved78;
-static s32 s_saved7C;
+
+
+
+
+
+
+
 #pragma pop
 typedef struct Cb80249188 { void (*fn)(s32); s32 arg; } Cb80249188;
 
@@ -156,11 +156,11 @@ typedef union CriDoubleWords { f64 value; u32 words[2]; } CriDoubleWords;
 #pragma push
 #pragma pool_data on
 #pragma force_active on
-u8 lbl_80471E28[0x28];
-static u8 table802580C8B[0x50];
-static u8 table802580C8C[0x28];
-static u8 table802580C8D[0x28];
-static u8 table802580C8E[0x28];
+extern u8 lbl_80471E28[0x28];
+
+
+
+
 #pragma pop
 
 
@@ -1184,11 +1184,11 @@ typedef struct HookState {
     /* 0x3F8 */ s32 unk3F8;
 } HookState;
 extern HookState lbl_80460E38;
-static s32 lbl_80460E48[0x46];
-static struct HookSlot s_slots[8][6];
-static HookCallback lbl_804611A0[8];
-static s32 s_running[8];
-static s32 s_counts[8];
+
+
+
+
+
 static inline void HookReportInvoke(void *report, void *message) {
     ((void (*)(s32, void *))M2C_FIELD(report, s32 *, 0))(M2C_FIELD(report, s32 *, 4), message);
 }
@@ -1279,7 +1279,7 @@ typedef struct SavedState {
     /* 0x78 */ s32 unk78;
     /* 0x7C */ u32 pad7C;
   } SavedState;
-  SavedState lbl_80489F58;
+  extern SavedState lbl_80489F58;
 
 typedef struct IsoDirEntry {
     /* 0x00 */ s32 unk0;
@@ -2710,7 +2710,7 @@ typedef struct UnkCallback {
     /* 0xC */ s32 unkC;
 } UnkCallback;
 
-UnkCallback lbl_8045AB88;
+extern UnkCallback lbl_8045AB88;
 
 Ret80240B80 fn_80240B80(s32 unused);
 void fn_80240BA8(u8 *arg0, s32 arg1);
@@ -6052,6 +6052,17 @@ s32 fn_8027F458(void *, s32 *, s32 *);
 s32 fn_8027F494(void *, s32 *, s32 *);
 s32 fn_8027F518(void *, s32 *, s32 *);
 #pragma push
+#pragma always_inline on
+#pragma dont_inline off
+typedef struct { s32 v; } W_E92C; static inline W_E92C Wr_E92C(s32 x) { W_E92C w; w.v = x; return w; }
+#pragma pop
+/* fn_8027E92C: byte-exact hack form (hidden 100-instruction block splits + scheduling):
+   - x2AC is a volatile member pair (store + reload); the volatile chain from x200 keeps the store in place and
+     must START the hidden block (target block starts at the x200 store);
+   - the five `+ Wr_E92C(0).v` offsets add pre-optimisation instructions (folded away later) and the chained
+     `a = b = 0` assignments remove some, so the hidden splits fall at the x200 store and after the x2D8 load. */
+struct E92C_V { volatile s32 w[0x600 / 4]; };
+#pragma push
 #pragma cplusplus off
 void fn_8027E92C();
 #pragma cplusplus reset
@@ -6163,15 +6174,13 @@ s32 fn_8027F518(void *, s32 *, s32 *);
     M2C_FIELD(arg1, s32 *, 0x164) = 0;
     M2C_FIELD(arg1, s32 *, 0x168) = 0;
     M2C_FIELD(arg1, s32 *, 0x16C) = 0;
-    M2C_FIELD(arg1, s32 *, 0x170) = 0;
-    M2C_FIELD(arg1, s32 *, 0x174) = 0;
-    M2C_FIELD(arg1, s32 *, 0x178) = 0;
-    M2C_FIELD(arg1, s32 *, 0x17C) = 0;
-    M2C_FIELD(arg1, s32 *, 0x180) = 0;
-    M2C_FIELD(arg1, s32 *, 0x184) = 0;
-    M2C_FIELD(arg1, s32 *, 0x188) = 0;
-    M2C_FIELD(arg1, s32 *, 0x18C) = 0;
-    M2C_FIELD(arg1, s32 *, 0x190) = 0;
+    *(s32 *)((u8 *)arg1 + (0x170 + Wr_E92C(0).v)) = 0;
+    *(s32 *)((u8 *)arg1 + (0x174 + Wr_E92C(0).v)) = 0;
+    *(s32 *)((u8 *)arg1 + (0x178 + Wr_E92C(0).v)) = 0;
+    *(s32 *)((u8 *)arg1 + (0x17C + Wr_E92C(0).v)) = 0;
+    *(s32 *)((u8 *)arg1 + (0x180 + Wr_E92C(0).v)) = 0;
+    M2C_FIELD(arg1, s32 *, 0x188) = M2C_FIELD(arg1, s32 *, 0x184) = 0;
+    M2C_FIELD(arg1, s32 *, 0x190) = M2C_FIELD(arg1, s32 *, 0x18C) = 0;
     M2C_FIELD(arg1, s32 *, 0x194) = 0;
     M2C_FIELD(arg1, s32 *, 0x198) = 0;
     M2C_FIELD(arg1, s32 *, 0x19C) = 0;
@@ -6199,40 +6208,24 @@ s32 fn_8027F518(void *, s32 *, s32 *);
     M2C_FIELD(arg1, s32 *, 0x1F4) = 0;
     M2C_FIELD(arg1, s32 *, 0x1F8) = 0;
     M2C_FIELD(arg1, s32 *, 0x1FC) = 0;
-    M2C_FIELD(arg1, s32 *, 0x200) = 0;
-    M2C_FIELD(arg1, s32 *, 0x204) = 0;
-    M2C_FIELD(arg1, s32 *, 0x208) = 0;
-    M2C_FIELD(arg1, s32 *, 0x20C) = 0;
-    M2C_FIELD(arg1, s32 *, 0x210) = 0;
-    M2C_FIELD(arg1, s32 *, 0x214) = 0;
-    M2C_FIELD(arg1, s32 *, 0x218) = 0;
-    M2C_FIELD(arg1, s32 *, 0x21C) = 0;
-    M2C_FIELD(arg1, s32 *, 0x220) = 0;
-    M2C_FIELD(arg1, s32 *, 0x224) = 0;
-    M2C_FIELD(arg1, s32 *, 0x228) = 0;
-    M2C_FIELD(arg1, s32 *, 0x22C) = 0;
-    M2C_FIELD(arg1, s32 *, 0x230) = 0;
-    M2C_FIELD(arg1, s32 *, 0x234) = 0;
-    M2C_FIELD(arg1, s32 *, 0x238) = 0;
-    M2C_FIELD(arg1, s32 *, 0x23C) = 0;
-    M2C_FIELD(arg1, s32 *, 0x240) = 0;
-    M2C_FIELD(arg1, s32 *, 0x244) = 0;
-    M2C_FIELD(arg1, s32 *, 0x248) = 0;
-    M2C_FIELD(arg1, s32 *, 0x24C) = 0;
-    M2C_FIELD(arg1, s32 *, 0x250) = 0;
-    M2C_FIELD(arg1, s32 *, 0x254) = 0;
-    M2C_FIELD(arg1, s32 *, 0x258) = 0;
-    M2C_FIELD(arg1, s32 *, 0x25C) = 0;
-    M2C_FIELD(arg1, s32 *, 0x260) = 0;
-    M2C_FIELD(arg1, s32 *, 0x264) = 0;
-    M2C_FIELD(arg1, s32 *, 0x268) = 0;
-    M2C_FIELD(arg1, s32 *, 0x26C) = 0;
-    M2C_FIELD(arg1, s32 *, 0x270) = 0;
-    M2C_FIELD(arg1, s32 *, 0x274) = 0;
-    M2C_FIELD(arg1, s32 *, 0x278) = 0;
-    M2C_FIELD(arg1, s32 *, 0x27C) = 0;
-    M2C_FIELD(arg1, s32 *, 0x2AC) = 0;
-    M2C_FIELD(arg1, s32 *, 0x2D4) = -1;
+    ((struct E92C_V *)arg1)->w[0x204 / 4] = ((struct E92C_V *)arg1)->w[0x200 / 4] = 0;
+    ((struct E92C_V *)arg1)->w[0x20C / 4] = ((struct E92C_V *)arg1)->w[0x208 / 4] = 0;
+    ((struct E92C_V *)arg1)->w[0x214 / 4] = ((struct E92C_V *)arg1)->w[0x210 / 4] = 0;
+    ((struct E92C_V *)arg1)->w[0x21C / 4] = ((struct E92C_V *)arg1)->w[0x218 / 4] = 0;
+    ((struct E92C_V *)arg1)->w[0x224 / 4] = ((struct E92C_V *)arg1)->w[0x220 / 4] = 0;
+    ((struct E92C_V *)arg1)->w[0x22C / 4] = ((struct E92C_V *)arg1)->w[0x228 / 4] = 0;
+    ((struct E92C_V *)arg1)->w[0x234 / 4] = ((struct E92C_V *)arg1)->w[0x230 / 4] = 0;
+    ((struct E92C_V *)arg1)->w[0x23C / 4] = ((struct E92C_V *)arg1)->w[0x238 / 4] = 0;
+    ((struct E92C_V *)arg1)->w[0x244 / 4] = ((struct E92C_V *)arg1)->w[0x240 / 4] = 0;
+    ((struct E92C_V *)arg1)->w[0x24C / 4] = ((struct E92C_V *)arg1)->w[0x248 / 4] = 0;
+    ((struct E92C_V *)arg1)->w[0x254 / 4] = ((struct E92C_V *)arg1)->w[0x250 / 4] = 0;
+    ((struct E92C_V *)arg1)->w[0x25C / 4] = ((struct E92C_V *)arg1)->w[0x258 / 4] = 0;
+    ((struct E92C_V *)arg1)->w[0x264 / 4] = ((struct E92C_V *)arg1)->w[0x260 / 4] = 0;
+    ((struct E92C_V *)arg1)->w[0x26C / 4] = ((struct E92C_V *)arg1)->w[0x268 / 4] = 0;
+    ((struct E92C_V *)arg1)->w[0x274 / 4] = ((struct E92C_V *)arg1)->w[0x270 / 4] = 0;
+    ((struct E92C_V *)arg1)->w[0x27C / 4] = ((struct E92C_V *)arg1)->w[0x278 / 4] = 0;
+    ((struct E92C_V *)arg1)->w[0x2AC / 4] = 0;
+    ((struct E92C_V *)arg1)->w[0x2D4 / 4] = -1;
     M2C_FIELD(arg1, s32 *, 0x2E8) = -5;
     M2C_FIELD(arg1, s32 *, 0x2EC) = 0;
     M2C_FIELD(arg1, s32 *, 0x2F0) = 1;
@@ -6256,7 +6249,7 @@ s32 fn_8027F518(void *, s32 *, s32 *);
     M2C_FIELD(arg1, s32 *, 0x2C8) = -1;
     M2C_FIELD(arg1, s32 *, 0x2CC) = 0;
     M2C_FIELD(arg1, s32 *, 0x2D0) = -1;
-    M2C_FIELD(arg1, s32 *, 0x2D8) = (s32) M2C_FIELD(arg1, s32 *, 0x2AC);
+    M2C_FIELD(arg1, s32 *, 0x2D8) = ((struct E92C_V *)arg1)->w[0x2AC / 4];
     M2C_FIELD(arg1, s32 *, 0x2E4) = 0;
     M2C_FIELD(arg1, s32 *, 0x2F4) = -1;
     M2C_FIELD(arg1, s32 *, 0x2F8) = 0;

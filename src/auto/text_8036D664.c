@@ -235,12 +235,12 @@ static inline void SetSphereVertex(V4_8036DB68 *v, f32 x, f32 y, f32 z, f32 w) {
 #pragma cplusplus on
 struct InitHeap726DC { u8 pad[16]; virtual void destroy(s32); };
 #pragma cplusplus reset
-extern const f32 lbl_80575788,lbl_8057578C,lbl_80575790,lbl_80575794,lbl_80575798,lbl_8057579C,lbl_805757A0;
+
 M2C_UNK fn_80379EB8(void *, ...);
 extern u8 lbl_8056CF70[1536];
 typedef struct { u32 words[12]; } MatrixWords48;
 extern const MatrixWords48 lbl_803D9FC8[3];
-extern const f32 lbl_80575870;
+
 void fn_8038B6A8(void *, void *, void *);
 void *fn_80388CAC(s32);
 static inline void ClearTextureSlots(void **p, s32 n) { while(n>0){ *p++=0; --n; } }
@@ -251,7 +251,7 @@ typedef struct QuadRenderFlags { u8 pad[0x4D]; u8 upper:5; u8 mode:3; } QuadRend
 extern u8 lbl_803D89E0[];
 M2C_UNK fn_8039F0F0(void *, ...);
 u32 fn_8037EF34(u32);
-extern const f32 lbl_8057571C;
+
 static inline void SetBoxVertex(f32 *v, f32 x, f32 y, f32 z) {
  v[0]=x; v[1]=y; v[2]=z;
 }
@@ -343,7 +343,7 @@ extern class StreamTarget;;
 typedef s32 (StreamTarget::*StreamMethod)();
 class StreamTarget { public: u8 pad[0x3C]; StreamMethod method; };
 #pragma cplusplus reset
-extern const f32 lbl_80575740;
+
 void fn_8039E5C8(f32 *);
 
 typedef struct {
@@ -518,7 +518,7 @@ typedef struct CollVec4 {
 static inline void SetCollisionVector(CollVec4 *dst, f32 w, f32 z, f32 y, f32 x) { dst->x=x;dst->y=y;dst->z=z;dst->w=w; }
 static inline void CopyCollisionVectorRef(CollVec4 *dst, const CollVec4 *src) { f32 w,z,y,x; x=src->x;y=src->y;z=src->z;w=src->w;dst->x=x;dst->y=y;dst->z=z;dst->w=w; }
 static inline void CopyCollisionVector(CollVec4 *dst, f32 x, f32 y, f32 z, f32 w) { dst->x=x;dst->y=y;dst->z=z;dst->w=w; }
-static inline CollVec4 MakeCollisionVector(f32 x,f32 y,f32 z) { CollVec4 v; extern const f32 lbl_805757B4; v.x=x;v.y=y;v.z=z;v.w=lbl_805757B4;return v; }
+static inline CollVec4 MakeCollisionVector(f32 x,f32 y,f32 z) { CollVec4 v;  v.x=x;v.y=y;v.z=z;v.w=1.0f;return v; }
 
 typedef struct CollSphere {
     CollVec4 center;
@@ -549,8 +549,8 @@ typedef struct Color4b {
 } Color4b;
 
 extern Color4f lbl_8056D5E0;
-extern f32 lbl_80575768;
-extern f32 lbl_8057576C;
+
+
 
 typedef struct RpshBody {
     u8 pad0[0x1C];
@@ -574,10 +574,10 @@ typedef struct RpshObj {
     s32 unk74;
     s32 unk78;
 } RpshObj;
-extern const f32 lbl_80575898;
+
 
 extern u8 lbl_804392E0[];
-extern f32 lbl_80575760;
+
 
 typedef struct StreamCmdHead {
     s32 words[3];
@@ -781,7 +781,7 @@ typedef struct {
 
 f32 fn_8039DF20(f32 farg0);
 
-extern f32 lbl_805757D0;
+
 
 typedef struct {
     f32 x;
@@ -1769,7 +1769,7 @@ s32 fn_80372F34(s32);
 f32 fn_8039DFA8(s32);
 f32 fn_8039DFF4(s32);
 extern s32 lbl_805709A0;
-extern const f32 lbl_80575718;
+
 s32 n;
 void *ctx;
 s32 saved,angle;
@@ -1781,8 +1781,8 @@ f32 zero,x,y;
 ctx=(void*)lbl_805709A0;
 n=M2C_FIELD(arg0,s32*,0x18);
 if(n<=2) return 0;
-if(lbl_80575718==M2C_FIELD(arg0,f32*,0)) return 0;
-if(lbl_80575718==M2C_FIELD(arg0,f32*,4)) return 0;
+if(0.0f==M2C_FIELD(arg0,f32*,0)) return 0;
+if(0.0f==M2C_FIELD(arg0,f32*,4)) return 0;
 total=n+1;
 buf=(f32*)fn_80372F34(total*16);
 if(!buf) return 0;
@@ -1791,7 +1791,7 @@ x=M2C_FIELD(arg0,f32*,0);
 p=buf;
 step=0x10000/n;
 y=M2C_FIELD(arg0,f32*,4);
-zero=lbl_80575718;
+zero=0.0f;
 for(i=0,angle=0;i<n;i++,angle+=step,p+=4) {
 p[0]=x*fn_8039DFA8(angle);
 p[1]=y*fn_8039DFF4(angle);
@@ -1828,12 +1828,12 @@ s32 fn_8036D7F0(const f32 *arg0, s32 arg1, s32 arg2) {
     } params;
     s32 fn_8036D664(void *, s32);
     extern s32 lbl_805709A0;
-    extern const f32 lbl_80575718;
+    
 
     params.x = arg0[0];
     params.y = arg0[1];
-    params.unkC = lbl_80575718;
-    params.unk10 = lbl_80575718;
+    params.unkC = 0.0f;
+    params.unk10 = 0.0f;
     params.unk8 = M2C_FIELD(M2C_FIELD(lbl_805709A0, void **, 0x120), s32 *, 0x20);
     params.unk18 = arg1;
     fn_8036D664(&params, arg2);
@@ -1858,40 +1858,40 @@ buf=(f32 *)fn_80372F34(256);
 if(!buf) return 0;
 fn_8039EBFC(low,(s32)arg0,16);
 fn_8039EBFC(high,(s32)arg0+16,16);
-w=lbl_8057571C;
+w=1.0f;
 SetBoxVertex(buf+0,low[0],low[1],low[2]);
 buf[3]=w;
 SetBoxVertex(buf+4,low[0],low[1],high[2]);
 buf[7]=w;
 SetBoxVertex(buf+8,low[0],high[1],high[2]);
-buf[11]=lbl_8057571C;
+buf[11]=1.0f;
 SetBoxVertex(buf+12,low[0],high[1],low[2]);
-buf[15]=lbl_8057571C;
+buf[15]=1.0f;
 SetBoxVertex(buf+16,low[0],low[1],low[2]);
-buf[19]=lbl_8057571C;
+buf[19]=1.0f;
 SetBoxVertex(buf+20,high[0],low[1],low[2]);
-buf[23]=lbl_8057571C;
+buf[23]=1.0f;
 SetBoxVertex(buf+24,high[0],low[1],high[2]);
-buf[27]=lbl_8057571C;
+buf[27]=1.0f;
 SetBoxVertex(buf+28,high[0],high[1],high[2]);
-buf[31]=lbl_8057571C;
+buf[31]=1.0f;
 SetBoxVertex(buf+32,high[0],high[1],low[2]);
-buf[35]=lbl_8057571C;
+buf[35]=1.0f;
 SetBoxVertex(buf+36,high[0],low[1],low[2]);
-buf[39]=lbl_8057571C;
+buf[39]=1.0f;
 SetBoxVertex(buf+40,low[0],low[1],high[2]);
-buf[43]=lbl_8057571C;
+buf[43]=1.0f;
 SetBoxVertex(buf+44,high[0],low[1],high[2]);
-buf[47]=lbl_8057571C;
+buf[47]=1.0f;
 SetBoxVertex(buf+48,low[0],high[1],low[2]);
 color=M2C_FIELD(arg0,s32 *,32);
-buf[51]=lbl_8057571C;
+buf[51]=1.0f;
 SetBoxVertex(buf+52,high[0],high[1],low[2]);
-buf[55]=lbl_8057571C;
+buf[55]=1.0f;
 SetBoxVertex(buf+56,low[0],high[1],high[2]);
-buf[59]=lbl_8057571C;
+buf[59]=1.0f;
 SetBoxVertex(buf+60,high[0],high[1],high[2]);
-buf[63]=lbl_8057571C;
+buf[63]=1.0f;
 saved=M2C_FIELD(M2C_FIELD(ctx,void **,0x120),s32 *,32);
 fn_80362BB0(ctx);
 M2C_FIELD(M2C_FIELD(ctx,void **,0x120),s32 *,32)=color;
@@ -1916,13 +1916,13 @@ s32 fn_8036DAF8(const s32 *arg0, s32 arg1) {
     void fn_80362BB0(void *);
     s32 fn_8036DB68(const s32 *, s32, s32, s32, s32, f32);
     extern s32 lbl_805709A0;
-    extern const f32 lbl_80575718;
+    
     s32 saved;
     Obj *obj = (Obj *) lbl_805709A0;
     s32 ret;
 
     saved = obj->unk120->unk20;
-    ret = fn_8036DB68(arg0, arg1, 0, arg0[5] + 1, 0, lbl_80575718);
+    ret = fn_8036DB68(arg0, arg1, 0, arg0[5] + 1, 0, 0.0f);
     fn_80362BB0(obj);
     obj->unk120->unk20 = saved;
     return ret;
@@ -1936,8 +1936,11 @@ void fn_80362BB0(void*);
 f32 fn_8039DFA8(s32);
 f32 fn_8039DFF4(s32);
 extern s32 lbl_805709A0;
-extern const f32 lbl_80575718,lbl_8057571C;
+
 s32 nv;
+s32 k,m,flag;
+V4_8036DB68 *e0,*e1,*e2,*e3,*e4,*e5,*e6,*e7;
+struct{s32 v;}n2w;
 V4_8036DB68 *base,*buf,*tmprow,*src;
 s32 n1,n2,rows,pstep,pos,inner,i,idx,angle,j,r14,r3,tmp,astep;
 struct { f32 v; } x; struct { f32 v; } zc;
@@ -1949,9 +1952,9 @@ f32 sx,sy,sz;
 
 if(M2C_FIELD(arg0,s32*,0x14)<1)return 0;
 if(M2C_FIELD(arg0,s32*,0x18)<1)return 0;
-if(lbl_80575718==M2C_FIELD(arg0,f32*,0))return 0;
-if(lbl_80575718==M2C_FIELD(arg0,f32*,4))return 0;
-if(lbl_80575718==M2C_FIELD(arg0,f32*,8))return 0;
+if(0.0f==M2C_FIELD(arg0,f32*,0))return 0;
+if(0.0f==M2C_FIELD(arg0,f32*,4))return 0;
+if(0.0f==M2C_FIELD(arg0,f32*,8))return 0;
 tmp=M2C_FIELD(arg0,s32*,0x10);
 fn_80362BB0(ctx);
 M2C_FIELD(M2C_FIELD(ctx,void**,0x120),s32*,0x20)=tmp;
@@ -1991,13 +1994,35 @@ idx=i-arg2;
 if(i==0||i==n1-1){
 tmp=(i==0)?1:-1;
 zc.v=sz*(f32)tmp+farg0;
-for(j=0;j<n2;j++){
+/* hand-unrolled 8x (named per-copy pointers, declared in colour order); the one-trip k loop makes the
+   frontend unroller mark the remainder so the backend does not unroll it again */
+j=0;
+if(n2>0){
+n2w.v=n2;m=n2-8;
+if(n2>8){
+flag=0;
+if(n2>=0){if(*(s32*)&n2w<=0x7FFFFFFE)flag++;}
+if(flag){
+for(;j<m;j+=8){
+e0=(V4_8036DB68*)((u8*)base+idx*16);e0->x=0.0f;e0->y=0.0f;e0->z=zc.v;e0->w=1.0f;idx+=rows;
+e1=(V4_8036DB68*)((u8*)base+idx*16);e1->x=0.0f;e1->y=0.0f;e1->z=zc.v;e1->w=1.0f;idx+=rows;
+e2=(V4_8036DB68*)((u8*)base+idx*16);e2->x=0.0f;e2->y=0.0f;e2->z=zc.v;e2->w=1.0f;idx+=rows;
+e3=(V4_8036DB68*)((u8*)base+idx*16);e3->x=0.0f;e3->y=0.0f;e3->z=zc.v;e3->w=1.0f;idx+=rows;
+e4=(V4_8036DB68*)((u8*)base+idx*16);e4->x=0.0f;e4->y=0.0f;e4->z=zc.v;e4->w=1.0f;idx+=rows;
+e5=(V4_8036DB68*)((u8*)base+idx*16);e5->x=0.0f;e5->y=0.0f;e5->z=zc.v;e5->w=1.0f;idx+=rows;
+e6=(V4_8036DB68*)((u8*)base+idx*16);e6->x=0.0f;e6->y=0.0f;e6->z=zc.v;e6->w=1.0f;idx+=rows;
+e7=(V4_8036DB68*)((u8*)base+idx*16);e7->x=0.0f;e7->y=0.0f;e7->z=zc.v;e7->w=1.0f;idx+=rows;
+}
+}
+}
+for(;j<n2;j++){
 dst=(V4_8036DB68*)((u8*)base+idx*16);
-dst->x=lbl_80575718;
-dst->y=lbl_80575718;
+dst->x=0.0f;
+dst->y=0.0f;
 dst->z=zc.v;
-dst->w=lbl_8057571C;
-idx+=rows;
+dst->w=1.0f;
+for(k=0;k<1;k++){idx+=rows;}
+}
 }
 }else{
 sinv=fn_8039DFA8(pos);
@@ -2013,7 +2038,7 @@ x.v*=sx*sinv; y*=fy;
 tmprow->x=x.v;
 tmprow->y=y;
 tmprow->z=zc2;
-tmprow->w=lbl_8057571C;
+tmprow->w=1.0f;
 base[idx].x=tmprow->x;
 base[idx].y=tmprow->y;
 base[idx].z=tmprow->z;
@@ -2435,7 +2460,7 @@ void fn_8036F7C0(s32 arg0);
 void fn_8036F7C0(s32 arg0);
 
 extern u8 lbl_804392E0[];
-extern f32 lbl_80575760;
+
 #pragma cplusplus off
 void fn_8036F7C8(s32 arg0, s32 arg1);
 #pragma cplusplus reset
@@ -3793,7 +3818,7 @@ void fn_8037E968(void *arg0, void *arg1, void *arg2);
 #pragma opt_strength_reduction off
 void fn_8037E9B4(void *arg0);
 #pragma pop
-extern f32 lbl_805757E8;
+
 void fn_8037EB04(void *,f32 *,f32 *,f32 *,f32);
 void fn_8037EAF8(void *arg0, void *arg1, f32 t);
 

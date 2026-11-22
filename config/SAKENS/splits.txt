@@ -1989,6 +1989,7 @@ auto/text_801F3EF4.c:
 
 auto/text_801F72B8.c:
 	.text       start:0x801F72B8 end:0x801F99C4
+	.rodata     start:0x803C7AF8 end:0x803C8AF8
 
 auto/text_801F99C4.c:
 	.text       start:0x801F99C4 end:0x801FABD8
@@ -2568,13 +2569,13 @@ CRI/text_80274FD8.c:
 
 CRI/text_80276504.c:
 	.text       start:0x80276504 end:0x8027B0F4
-	.rodata     start:0x803D1EE0 end:0x803D1F80
 
 CRI/text_8027B0F4.c:
 	.text       start:0x8027B0F4 end:0x8027DE08
 
 CRI/text_8027DE08.c:
 	.text       start:0x8027DE08 end:0x802813A4
+	.rodata     start:0x803D1EE0 end:0x803D1F80
 
 CRI/text_802813A4.c:
 	.text       start:0x802813A4 end:0x802822F0
@@ -3861,6 +3862,7 @@ auto/text_80369938.c:
 
 auto/text_8036D664.c:
 	.text       start:0x8036D664 end:0x8036E288
+	.sdata2     start:0x80575718 end:0x80575728
 
 auto/text_8036E288.c:
 	.text       start:0x8036E288 end:0x80372610
