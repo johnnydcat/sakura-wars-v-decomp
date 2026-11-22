@@ -1,8 +1,7 @@
-/* Functions from 0x80175DA4 to 0x80179104, a part of text_80161938.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x80175DA4 to 0x80179580, a part of text_80161938.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 extern void *lbl_804038D0[0xEE];
 extern void *lbl_80403C88[0xC];
-#include "stdarg.h"
 
     typedef struct {
         s32 f0;
@@ -2604,7 +2603,6 @@ void *fn_801790A8(void *arg0, s32 arg1) {
     return arg0;
 }
 
-/* pragma state of the code above reset to the defaults */
 /* ---- text_80179104.c: the static initialiser (.ctors) at the end of this file, which fills its tables. */
 
 extern void fn_8008CA08();
@@ -2701,7 +2699,7 @@ void fn_80179570(s32 arg0) {
 void fn_80179578(s32 arg0) {
     ((M2C_UNK (*)(s32))fn_80178FB4)(arg0 - 0x2C0);
 }
-/* ---- end of moved functions (pragma state balanced) ---- */
+/* ---- end of moved functions ---- */
 
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B3130)(void) = (void (*)(void))fn_80179104;

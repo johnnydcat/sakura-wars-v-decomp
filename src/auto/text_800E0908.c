@@ -6,8 +6,6 @@ extern u8 lbl_803B9758[];
 
 extern void *lbl_803EDC10[];
 
-/* 0x803ED5F8..0x803ED61C: what this file's .data starts with in the game (objects the code here only declares) */
-
 #pragma cplusplus on
 class MenuCFB4C;
 typedef void (MenuCFB4C::*MenuActionCFB4C)();
@@ -118,7 +116,8 @@ extern Triple lbl_803ECFAC;
 
 #pragma cplusplus on
 extern "C" {
-extern const f32 lbl_80571F90;extern const f32 lbl_80571F94;
+extern const f32 lbl_80571F90;
+extern const f32 lbl_80571F94;
 extern const char lbl_803B9B58[];
 extern Triple lbl_803C9750;
 void *fn_8000D760(s32);

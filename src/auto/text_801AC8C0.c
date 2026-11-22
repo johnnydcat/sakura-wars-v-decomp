@@ -7,7 +7,6 @@ typedef void Ret801BC2B8;
 
 #define SWCALL_801C9A28 fn_801C9A28
 
-#include "ActorSpawnVt.h"
 /* first declared in a C region of the file this was cut from: keeps C linkage */
 
 s32 fn_8019F284(void *, s32);
@@ -281,8 +280,6 @@ extern "C" M2C_UNK fn_8000D82C(void *);
 extern "C" void fn_801A47CC(void *);
 
 extern "C" s32 fn_801BD9DC(void *, u8 *);
-
-#include "ActorSpawnVt.h"
 
 extern "C" M2C_UNK fn_8000ED4C(char *, ...);
 

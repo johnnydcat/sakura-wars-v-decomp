@@ -11,7 +11,9 @@ static s32 IDSerialPort1;
 
 u64 OSGetTime(void);
 
-extern s32 DVDInitialized_805704E0, __DVDVersion, __OSInIPL;
+extern s32 DVDInitialized_805704E0;
+extern s32 __DVDVersion;
+extern s32 __OSInIPL;
 
 volatile s32 __EXITimeBase[0x1000] : 0x80000000;
 
@@ -59,7 +61,6 @@ extern "C" { static inline void CallSlot20(void *p, void *a, s32 b, s32 c) { ((V
 
 s32 __EXIProbe(s32 chan);
 
-#pragma scheduling off
 void SetExiInterruptMask(s32 arg0, void *arg1) {
     void __OSMaskInterrupts(u32);
     M2C_UNK __OSUnmaskInterrupts(M2C_UNK);
@@ -652,7 +653,8 @@ void UnlockedHandler(s32 arg0, void *arg1) {
 }
 
 s32 EXIGetID(s32 chan,s32 dev,u32 *id) {
-extern u8 Ecb_804E6320[]; extern s32 IDSerialPort1_80570590;
+extern u8 Ecb_804E6320[];
+extern s32 IDSerialPort1_80570590;
 s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
 s32 EXISelect(s32,s32,s32); s32 EXIImm(s32,s32*,s32,s32,M2C_UNK); s32 EXISync(s32);
 void __OSMaskInterrupts(u32); void SetExiInterruptMask(s32,void*); void *memmove(void*,void*,u32);

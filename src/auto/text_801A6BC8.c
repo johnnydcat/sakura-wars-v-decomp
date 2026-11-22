@@ -1,7 +1,6 @@
 /* Functions from 0x801A6BC8 to 0x801A789C, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "ActorSpawnVt.h"
 /* first declared in a C region of the file this was cut from: keeps C linkage */
 
 s32 fn_8001BB14(s32);
@@ -288,8 +287,6 @@ const char lbl_803C2BB0[];
 void *fn_8036A790(void *);
 M2C_UNK fn_8036AE90(void *, s32);
 
-#include "ActorSpawnVt.h"
-
 #pragma cplusplus on
 
 extern "C" s32 fn_8001A024(void*,f32);
@@ -444,7 +441,8 @@ M2C_UNK fn_803A1100(struct Quat*,struct Quat*);
 f32 fn_803A1194(struct Quat*);
 M2C_UNK fn_803A12B0(struct Quat*,struct Quat*,f32);
 
-extern void *lbl_8056FFBC,*lbl_8056FFC8;
+extern void *lbl_8056FFBC;
+extern void *lbl_8056FFC8;
 f32 mat[12];
 struct Quat direction,center;
 s32 rot[4];

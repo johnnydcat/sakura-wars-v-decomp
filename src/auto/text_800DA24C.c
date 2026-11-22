@@ -273,7 +273,6 @@ M2C_FIELD(arg0,s32 *,0x4C)=0;
 return arg0;
 }
 
-#pragma opt_strength_reduction off
 #pragma opt_common_subs off
 extern "C" void *fn_800DA3B0(void *arg0, s32 arg1) {
     extern u32 lbl_803ED6F0[];

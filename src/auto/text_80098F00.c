@@ -942,7 +942,6 @@ void *fn_8009A790(u8 *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma fp_contract off
 void fn_8009A870(void *arg0) {
 M2C_UNK fn_8009AAB0(void*);
 void fn_8009AC14(void*);

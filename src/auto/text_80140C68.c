@@ -2,9 +2,6 @@
 #include "common.h"
 M2C_UNK fn_801C19C8(void *, s32);
 
-/* One row of the actor placement tables pooled in .rodata (0x1C bytes); the
-   tables of fn_8012233C and fn_80128778 are built of these. */
-
 extern s32 lbl_8056FFBC;
 
 #pragma cplusplus on
@@ -422,4 +419,4 @@ M2C_UNK fn_80140C68(void *arg0, s32 arg1, s32 arg2, const void *arg3, const Cmd4
     }
 #undef CALL
 }
-/* ---- end of moved functions (pragma state balanced) ---- */
+/* ---- end of moved functions ---- */

@@ -1,8 +1,6 @@
 /* Functions from 0x80191708 to 0x80192420, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "ActorSpawnVt.h"
-
 typedef const void *Arg801CD344;
 s32 fn_801CD344(Arg801CD344, s32);
 void *fn_801CC8E8(void *, void *, const char *, s32);
@@ -606,8 +604,6 @@ M2C_UNK fn_801A0730(s32 arg0);
 s32 fn_801A0BFC(void *arg0);
 
 s32 fn_801A16F8(s32 arg0, s32 arg1, s32 arg2);
-
-#include "ActorSpawnVt.h"
 
 M2C_UNK fn_8000ED4C(char *, ...);
 

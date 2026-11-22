@@ -1,10 +1,6 @@
 /* Functions from 0x80224590 to 0x802247D8, a part of text_80224590.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "stdarg.h"
-
-#pragma fp_contract off
-
 f64 fn_80224590(f64 x) {
  extern s32 errno;
  extern f32 __float_nan[];

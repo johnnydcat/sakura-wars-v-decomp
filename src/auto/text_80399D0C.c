@@ -5,8 +5,6 @@ extern s32 lbl_8056E020[];
 
 extern s32 lbl_8056E500[];
 
-#include "stdarg.h"
-
 typedef void *const *ObjRef;
 
 typedef struct Color4f {
@@ -15,7 +13,7 @@ typedef struct Color4f {
     f32 b;
     f32 a;
 } Color4f;
-/* .rodata 0x803DB588-0x803DB7D0 in ROM order (the lightDefault tables of fn_8039... follow) */
+/* .rodata 0x803DB790-0x803DB7D0, in ROM order */
 
 const Color4f lbl_803DB790 = {0.0f, 0.0f, 0.0f, 1.0f};
 const f32 lbl_803DB7A0[3][4] = { { 1.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 1.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 1.0f, 0.0f } }; /* identity Mtx, used by other files */
@@ -38,8 +36,6 @@ void fn_8038D6C0(ObjRef arg0, ObjRef arg1, ObjRef arg2, f32 farg0, f32 farg1, f3
 M2C_UNK fn_8038D85C(void *arg0, void *arg1);
 
 s32 fn_80392878(s32 arg0);
-
-#pragma auto_inline off
 
 s32 fn_80398648(void);
 
@@ -215,8 +211,6 @@ fn_803169F0(1);fn_80316A20(1);fn_80316A50(1,lbl_8056FBD0,1);
 }
 u8 lbl_80570BA8;
 
-#pragma global_optimizer off
-
 void fn_8039A484(s32 arg0,s32 arg1,s32 arg2) {
 s32 __cvt_fp2unsigned();
 M2C_UNK fn_803133F0(void);
@@ -229,8 +223,11 @@ void fn_803169F0(s32);
 void fn_80316A20(s32);
 void fn_80316A50(s32,s32,s32);
 M2C_UNK fn_803864E0();
-extern u8 lbl_8056DF70[],lbl_8056DFE8[];
-extern s32 lbl_80570B98,lbl_80570B9C,lbl_8056FBD0;
+extern u8 lbl_8056DF70[];
+extern u8 lbl_8056DFE8[];
+extern s32 lbl_80570B98;
+extern s32 lbl_80570B9C;
+extern s32 lbl_8056FBD0;
 
 f32 v[6];
 Color4f c;

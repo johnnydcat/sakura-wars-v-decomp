@@ -1,6 +1,5 @@
-/* Functions from 0x801D78C8 to 0x801D9B80, a part of text_801D6E34.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x801D78C8 to 0x801D9CC8, a part of text_801D6E34.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#pragma readonly_strings on
 #pragma pool_strings on
 extern void *lbl_80407A80[];
 extern void *lbl_80407C98[];
@@ -413,7 +412,6 @@ void fn_801D8350(void *arg0) {
 typedef struct { s32 v; } W801D8390; static inline W801D8390 Zero801D8390(void) { W801D8390 w; w.v = 0; return w; }
 #pragma push
 #pragma opt_common_subs off
-#pragma opt_strength_reduction off
 
 void fn_801D8390(void *arg0) {
     s32 fn_80095D1C(s32);

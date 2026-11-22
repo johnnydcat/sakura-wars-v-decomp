@@ -73,9 +73,6 @@ s32 lbl_80409580[52] = {
     0x00002AAA, 0x00001C71, 0xFFFFF1C8, 0xFFFFF8E4
 };  /* 0x80409580 size 0xD0 */
 
-/* lbl_803C7708[0..0x35F], kept only so the colours below stay at their original
-   offsets (0x370/0x380) from lbl_803C76F8; nothing reads this. */
-
 #pragma cplusplus on
 
 extern "C" M2C_UNK lbl_80408AB8[14];

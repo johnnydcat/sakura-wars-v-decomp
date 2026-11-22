@@ -7,7 +7,11 @@ void fn_80362BB0(void *);
 ;
 ;
 
-extern s32 lbl_80570A58,lbl_80570A5C,lbl_80570A64,lbl_80570A68,lbl_8056FAC0;
+extern s32 lbl_80570A58;
+extern s32 lbl_80570A5C;
+extern s32 lbl_80570A64;
+extern s32 lbl_80570A68;
+extern s32 lbl_8056FAC0;
 extern void *lbl_80570A60;
 
 #pragma cplusplus on
@@ -23,8 +27,6 @@ void fn_8039289C(s32, s32, s32);
 ;
 ;
 ;
-
-#include "stdarg.h"
 
 typedef struct ChainOwner {
     u8 pad0[0x1C];
@@ -50,8 +52,6 @@ struct V2Sub68 { virtual void b0(); virtual void b1(); virtual void b2(); virtua
 struct V2Derived68 : V2Base68, V2Sub68 {};
 extern "C" { static inline void CallV2Sub68b10(void *p) { ((V2Derived68 *) p)->b10(); } }
 #pragma cplusplus reset
-
-#pragma dont_inline on
 
 void fn_8036D040(s32 arg0) {
     s32 fn_8036D058(s32, s32, s32);
@@ -163,7 +163,9 @@ void fn_8039EA48(s32,s32,s32,s32,s32);
 s32 fn_803623E8(void *,s32,s32);
 void fn_80362968(void *);
 extern s32 lbl_805709A0;
-extern const f32 lbl_8057570C,lbl_80575710,lbl_80575714;
+extern const f32 lbl_8057570C;
+extern const f32 lbl_80575710;
+extern const f32 lbl_80575714;
 f32 delta[4];
 s32 angles[4];
 void *ctx;
@@ -224,7 +226,6 @@ void fn_8036D4B0(s32 arg0, s32 arg1, s32 arg2, f32 farg0) {
     fn_8036D2D0(arg0, &sp8, arg2);
 }
 
-#pragma use_lmw_stmw on
 s32 fn_8036D508(void *arg0, void *arg1, s32 arg2, void *arg3) {
     s32 fn_80362950(void *);
     void fn_80362968(void *);

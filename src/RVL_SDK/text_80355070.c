@@ -12,8 +12,6 @@ s32 OSDisableInterrupts(void);
 
 M2C_UNK OSRestoreInterrupts(s32 arg0);
 
-#include "stdarg.h"
-
 volatile u32 __IPCRegs[8] : 0xCD000000;
 volatile u32 __SIRegs[64] : 0xCD006400;
 
@@ -250,6 +248,4 @@ return 0;
 }
 
 static u8 *const ControlPtr_587B0 = (u8 *)Control_804EF140;
-
-/* SI transfer compilation settings. */
 

@@ -6,7 +6,11 @@ typedef void Fn_8037D88C_t(void *, s32);
 /* This file's .bss from 0x80510450. The game is C++, where mwcc lays .bss out in declaration order (in C it
    uses the order the code first names each object). */
 
-extern s32 lbl_80570A58,lbl_80570A5C,lbl_80570A64,lbl_80570A68,lbl_8056FAC0;
+extern s32 lbl_80570A58;
+extern s32 lbl_80570A5C;
+extern s32 lbl_80570A64;
+extern s32 lbl_80570A68;
+extern s32 lbl_8056FAC0;
 extern void *lbl_80570A60;
 
 #pragma cplusplus on
@@ -20,8 +24,6 @@ class StreamTarget { public: u8 pad[0x3C]; StreamMethod method; };
 ;
 ;
 ;
-
-#include "stdarg.h"
 
 typedef struct ChainOwner {
     u8 pad0[0x1C];
@@ -66,8 +68,6 @@ extern "C" void *lbl_80570A60;
 s32 fn_80379B6C(void);
 
 M2C_UNK fn_80379D08(void *fmt, ...);
-
-#pragma use_lmw_stmw on
 
 void fn_8037CE98(void) {
     extern u8 lbl_80510680[0x20];
@@ -124,8 +124,6 @@ void fn_8037CF5C(s8 arg0, s8 arg1) {
     lbl_80570A90 = arg0;
     lbl_80570A91 = arg1;
 }
-
-#pragma dont_inline on
 
 void fn_8037CF68(s32 arg0) {
     extern s32 lbl_80570A94;

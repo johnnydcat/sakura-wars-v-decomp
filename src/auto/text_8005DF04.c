@@ -8,13 +8,12 @@ s32 fn_80381544(f32);
 
 extern s32 lbl_8056FDA0;
 
-#include "stdarg.h"
-
 f32 fn_8039DFA8(s32);
 
 #pragma cplusplus on
 
-extern "C" const f32 lbl_80571500, lbl_80571504;
+extern "C" const f32 lbl_80571500;
+extern "C" const f32 lbl_80571504;
 
 extern "C" u8 lbl_803E7960[];
 
@@ -60,7 +59,8 @@ static inline void SetVec4WX_8005E058(f32 *dst, f32 w, f32 x, f32 y, f32 z) {
 }
 
 static inline void CenterBounds_8005E058(void *arg0, f32 x, f32 y, f32 z) {
- extern const f32 lbl_80571654, lbl_8057165C;
+ extern const f32 lbl_80571654;
+ extern const f32 lbl_8057165C;
  f32 dx=M2C_FIELD(arg0,f32 *,0x54)-x;
  f32 dy=M2C_FIELD(arg0,f32 *,0x58)-y;
  f32 dz=M2C_FIELD(arg0,f32 *,0x5C)-z;
@@ -123,16 +123,6 @@ void fn_800230DC(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4);
 
 void fn_800233D8(void);
 
-/* Constructor uses the offset loop form. */
-
-/* Restore the surrounding C compilation state. */
-
-/* vtable setup for lbl_803E5A20 */
-
-/* vtable setup for lbl_803E5D18 */
-
-/* vtable setup for lbl_803E5F78 */
-
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
     f32 v;
@@ -193,7 +183,9 @@ s32 fn_8005E050(void) {
 
 void fn_8005E058(void *arg0) {
  f32 fn_8039DF18(f32);
- extern const f32 lbl_80571654,lbl_80571658,lbl_8057165C;
+ extern const f32 lbl_80571654;
+ extern const f32 lbl_80571658;
+ extern const f32 lbl_8057165C;
  f32 rx,ry,rz;
  M2C_FIELD(arg0,f32 *,0x40)=lbl_80571658/SwapF32p_8004747C(&M2C_FIELD(arg0,f32 **,0x2C)[0]);
  SetVec4WX_8005E058(&M2C_FIELD(arg0,f32 *,0x54),One_8005E058(),SwapF32p_8004747C(&M2C_FIELD(arg0,f32 **,0x2C)[1]),SwapF32p_8004747C(&M2C_FIELD(arg0,f32 **,0x2C)[3]),SwapF32p_8004747C(&M2C_FIELD(arg0,f32 **,0x2C)[5]));
@@ -284,10 +276,6 @@ void fn_8005E368(void *arg0, void *arg1) {
     type2 = ((raw2 << 24) & 0xFF000000) | ((raw2 << 8) & 0xFF0000) | ((raw2 >> 8) & 0xFF00) | ((raw2 >> 24) & 0xFF);
     fn_800230DC(arg0, arg1, type, (void *) ((char *) arg0 + 0x30), type2);
 }
-
-/* vtable setup for lbl_803E6F38 */
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 /* .data 0x803E6EB8-0x803E6EF8 */
 void *lbl_803E6EB8[16] = {

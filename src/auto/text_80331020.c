@@ -23,7 +23,6 @@ typedef struct TexKeyFields { s32 a; u32 b; s32 c; s32 d; } TexKeyFields;
 static inline void CopyTexKeyFields(TexKeyFields *dst, const TexKeyFields *src) { *dst = *src; }
 typedef struct Triple80331020 { s32 a; s32 b; s32 c; } Triple80331020;
 static inline void CopyTriple80331020(Triple80331020 *dst, const Triple80331020 *src) { *dst = *src; }
-/* lbl_803D84F8 (0.0f), lbl_803D84FC (1.0f), lbl_803D8508 (0.5f), 4503599627370496.0: this file's literals */
 
 M2C_UNK fn_8032F9B0();
 static inline f32 UnsignedFloat8032F1C4(u32 value) {
@@ -103,7 +102,6 @@ static inline void Triple_Set(Triple *dst, const Triple *src) {
     dst->a = a;
     dst->c = src->c;
 }
-#include "stdarg.h"
 
 #pragma cplusplus on
 struct VObj80331 {

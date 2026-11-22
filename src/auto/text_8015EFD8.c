@@ -1,4 +1,4 @@
-/* Functions from 0x8015EFD8 to 0x801617AC, found by decomp-toolkit. */
+/* Functions from 0x8015EFE8 to 0x80161938, found by decomp-toolkit. */
 #include "common.h"
 
 typedef struct { u32 v[4]; } UIInitVec;
@@ -608,7 +608,8 @@ void fn_80160178(void *arg0, u32 arg1) {
 
 #pragma opt_propagation off
 void fn_801605A4(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
-extern void *lbl_8056FF88; extern void *lbl_8056FFBC;
+extern void *lbl_8056FF88;
+extern void *lbl_8056FFBC;
 void *g88; void *other; void *obj; void *g; void *p;
 s32 mode,flag,test; s16 den,num,n,rem,num2,n2,rem2;
 g88=lbl_8056FF88;
@@ -945,7 +946,8 @@ return result;
 s32 fn_80161574(void *arg0, s32 arg1) {
 f32 fn_801AFD10(void *,void *,s32,s32,s32,s32);
 f32 fn_8039DF18(f32);
-extern void *lbl_8056FF88; extern void *lbl_8056FFBC;
+extern void *lbl_8056FF88;
+extern void *lbl_8056FFBC;
 f32 zero; f32 limit; f32 total; s32 mode; s32 i; void *p;
 if(arg1==0) return -1;
 limit=(f32)M2C_FIELD(arg1,s16 *,0x6E);

@@ -30,8 +30,6 @@ M2C_FIELD(*(void **)obj,void (**)(void *),0xC)(obj);
 }
 }
 
-#include "stdarg.h"
-
 typedef struct HookCallback {
     /* 0x00 */ void (*fn)(s32);
     /* 0x04 */ s32 arg;
@@ -68,15 +66,6 @@ void fn_8024BC5C(void) {
 void fn_8024BC70(void) {
 
 }
-
-/* CRI Sofdec, MPEG video: the 8x8 block decoders (fn_802609C4 and fn_80264004 intra, fn_80267624 non-intra). The coefficient
-   VLCs are MPEG-2 table B.14; the switch takes the next 8 bits, so most cases decode one or
-
-/* the dequantised (forced odd) coefficient of a constant level+ 1 at prm->last */
-
-/* the same for the decoded run/level/sign in prm */
-
-/* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
 
 #pragma cplusplus on
 extern "C" {
@@ -232,6 +221,6 @@ s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2);
 
 void fn_8026EC24(s32 arg0, s32 arg1);
 
-/* .rodata of this file (0x803CE9F0-0x803CEA50), in ROM order; after the code so that the functions see only their extern declarations */
+/* .rodata of this file (0x803CE9F8-0x803CEA50), in ROM order; after the code so that the functions see only their extern declarations */
 
 __declspec(section ".rodata") u8 lbl_803CE9F8[0x58] = "\nCRI CFT/WII Ver.2.15 Build:Oct 28 2009 11:37:48\n\0Append: MW4302 WII30Jul2008Patch04\n\0\0";

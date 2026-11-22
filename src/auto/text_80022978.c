@@ -17,13 +17,13 @@ extern s32 lbl_805709A0;
 extern s32 lbl_8056FDA0;
 
 typedef struct UpdateState80022AC8 { u8 pad[0xC]; void *data; u32 unk10; s32 flags; f32 time; } UpdateState80022AC8;
-#include "stdarg.h"
 
 f32 fn_8039DFA8(s32);
 
 #pragma cplusplus on
 
-extern "C" const f32 lbl_80571500, lbl_80571504;
+extern "C" const f32 lbl_80571500;
+extern "C" const f32 lbl_80571504;
 
 extern "C" u8 lbl_803E7960[];
 
@@ -458,19 +458,9 @@ void fn_800233D8(void) {
 
 void fn_80023824(void *arg0, f32 farg0, f32 farg1, f32 farg2);
 
-/* Constructor uses the offset loop form. */
-
-/* Restore the surrounding C compilation state. */
-
-/* vtable setup for lbl_803E5A20 */
-
 #define U(o) M2C_FIELD(arg0,u32*,o)
 
 #undef U
-
-/* vtable setup for lbl_803E5D18 */
-
-/* vtable setup for lbl_803E5F78 */
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
@@ -481,13 +471,9 @@ static f32 fn_80059F90(f32 arg0) {
     return *(f32 *) &u;
 }
 
-/* vtable setup for lbl_803E6F38 */
-
 M2C_UNK fn_80369C2C(s32,f32*);
 
 s32 fn_80369D44(void *);
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 /* .data 0x803E5180-0x803E51C0 */
 void *lbl_803E5180[16] = {

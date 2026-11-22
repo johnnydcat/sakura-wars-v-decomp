@@ -1,8 +1,6 @@
 /* Functions from 0x802247E0 to 0x80224880, a part of text_80224590.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "stdarg.h"
-
 extern u8 _current_locale[72];
 
 static inline s32 ctypeLower2(s32 c, u8 *table) {

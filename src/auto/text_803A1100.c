@@ -7,10 +7,6 @@ void fn_8039EF84(s32, s32, f32, f32);
 
 typedef struct { f32 x, y, z; } Vec8039318C;
 
-#include "stdarg.h"
-
-/* .rodata 0x803DB588-0x803DB7D0 in ROM order (the lightDefault tables of fn_8039... follow) */
-
 static inline s16 SwapS16(s16 v) {
     return __lhbrx(&v, 0);
 }
@@ -34,8 +30,6 @@ static inline u64 SwapU64LocalA(u64 v) {
 s32 fn_80388C88(void);
 
 void fn_8038D90C(void *arg0);
-
-#pragma auto_inline off
 
 void fn_8039AFEC(u8 *arg0, s32 arg1);
 
@@ -316,8 +310,6 @@ void fn_803A15F8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
 }
-
-#pragma opt_propagation off
 
 s32 fn_803A1608(u32 *arg0, u8 *arg1) {
  s32 fn_8039B1D0(s32 *); u8 *fn_8039B1D8(u8 *); void fn_8039AFEC(u8 *, s32); void fn_80382D68(s32,s32);
@@ -608,8 +600,6 @@ void fn_803A1D6C(void *arg0, s32 arg1) {
 
 void fn_803A1DDC(void *arg0, s32 arg1) {
 }
-
-#pragma use_lmw_stmw on
 
 void fn_803A1DE0(void *arg0, u32 arg1) {
     void fn_803A1DDC(void *, s32);

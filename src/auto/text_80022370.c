@@ -7,11 +7,10 @@ extern s32 lbl_805709A0;
 
 extern s32 lbl_8056FDA0;
 
-#include "stdarg.h"
-
 #pragma cplusplus on
 
-extern "C" const f32 lbl_80571500, lbl_80571504;
+extern "C" const f32 lbl_80571500;
+extern "C" const f32 lbl_80571504;
 struct ObjBase {
     u8 pad[0x10];
 };
@@ -282,32 +281,6 @@ s32 fn_80022970(void) {
     return lbl_8056FDB8;
 }
 
-/* Constructor uses the offset loop form. */
-
-/* Restore the surrounding C compilation state. */
-
-/* vtable setup fo
-
-#define SWF(o) SwapF32Pair_8005F35C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f
-
-#undef SWF
-
-f32 fn_8003FB24(const f32 *arg0);
-
-u32 fn_8003FD4C
-
-#define DEF(o) ((u8 *) M2C_FIELD(arg0, void **, 0x2C) + (o))
-
-#undef DEF
-
-f32 fn_800415F4(f32 farg0, 
-
-s32 fn_80041670(void *arg0, s32 arg1, s32 
-
-/* vtable set
-
-/* vtable setup for lbl_803E5F78 */
-
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
     f32 v;
@@ -317,15 +290,11 @@ static f32 fn_80059F90(f32 arg0) {
     return *(f32 *) &u;
 }
 
-/* vtable setup for lbl_803E6F38 */
-
 void fn_800643CC(void *arg0);
 
 M2C_UNK fn_80369C2C(s32,f32*);
 
 s32 fn_80369D44(void *);
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 /* the file's .sbss, in address order (folded from the data-only unit auto_data/sbss_8056FD40.c) */
 s32 lbl_8056FDB8 = 0;

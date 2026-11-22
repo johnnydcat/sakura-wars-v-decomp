@@ -40,7 +40,6 @@ public:
     }
 };
 
-#pragma use_lmw_stmw on
 extern "C" void *fn_80215470(u8 *base, ConstructorDestructor ctor, ConstructorDestructor dtor, u32 size, u32 count) {
     u8 *result = base;
     if (base) {

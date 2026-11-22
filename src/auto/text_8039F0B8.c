@@ -3,8 +3,6 @@
 
 #include "stdarg.h"
 
-/* .rodata 0x803DB588-0x803DB7D0 in ROM order (the lig.. follow) */
-
 f32 fn_8039C84C(void);
 
 f32 fn_8039C854(void);
@@ -99,8 +97,6 @@ s32 fn_8039F23C(void) {
     extern s32 lbl_80570BE8;
     return lbl_80570BE8;
 }
-
-#pragma use_lmw_stmw on
 
 void fn_8039F244(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9) {
     int GXBegin(s32, s32, s32);
@@ -199,7 +195,6 @@ void fn_8039F3DC(void) {
  GXSetVtxAttrFmt(0,9,1,3,0);GXSetVtxAttrFmt(0,11,1,5,0);GXSetVtxAttrFmt(0,13,1,3,0);
 }
 
-#pragma dont_inline on
 s32 fn_8039F59C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u8 *str);
 
 s32 fn_8039F59C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u8 *str) {

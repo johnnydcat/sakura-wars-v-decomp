@@ -1,4 +1,4 @@
-/* Functions from 0x80082D1C to 0x80083BC4, found by decomp-toolkit. */
+/* Functions from 0x80082D1C to 0x80083C64, found by decomp-toolkit. */
 #include "common.h"
 
 typedef struct DrawVertex_800834D4 {
@@ -445,7 +445,6 @@ p++;
 /* ---- functions from auto/text_80083BC4.c (same original file: merged) ---- */
 // Code of main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
-#include "common.h"
 
 typedef struct { u32 a, b, c; } Ptmf_80083BC4;
 typedef struct { u32 id; u32 name; Ptmf_80083BC4 fn; } Ent_80083BC4;

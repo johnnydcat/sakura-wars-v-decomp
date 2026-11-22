@@ -89,7 +89,8 @@ extern Triple lbl_803ECFAC;
 
 #pragma cplusplus on
 extern "C" {
-extern const f32 lbl_80571F90,lbl_80571F94;
+extern const f32 lbl_80571F90;
+extern const f32 lbl_80571F94;
 extern const char lbl_803B9B58[];
 extern Triple lbl_803C9750;
 void *fn_8000D760(s32);
@@ -133,7 +134,8 @@ s32 NANDInit(void);
 M2C_UNK fn_8001788C(s32,void *,...);
 
 extern s32 lbl_8056FE60;
-extern s32 lbl_8056FE64, lbl_8056FE6C;
+extern s32 lbl_8056FE64;
+extern s32 lbl_8056FE6C;
 s32 i;
 fn_800177E8(arg0,arg1);
 M2C_FIELD(arg0,void**,0x10)=lbl_803EC370;
@@ -351,8 +353,11 @@ s32 fn_80347020(void*,void (*)(s32),void*);
 s32 fn_80348EE0(s32,s32,void*,void*,void*);
 M2C_UNK sprintf(s32,void*,...);
 
-extern char lbl_8043BD00[],lbl_8043BD40[];
-extern s32 lbl_8056FE64,lbl_8056FE68,lbl_8056FE6C;
+extern char lbl_8043BD00[];
+extern char lbl_8043BD40[];
+extern s32 lbl_8056FE64;
+extern s32 lbl_8056FE68;
+extern s32 lbl_8056FE6C;
 s32 pa[16], pb[16], pc[16], pd[16], pe[16];
 s32 result;
 s32 res1,res2,res3,res4,res5;
@@ -546,7 +551,11 @@ s32 fn_80346CB0(void*,s32,s32,void*,void*);
 s32 fn_80347700(void*,void*,void*,void*);
 s32 NANDOpenAsync(void*,void*,s32,void*,void*);s32 fn_80347320(void*,void*,s32,void*,void*);s32 NANDCloseAsync(void*,void*,void*);
 M2C_UNK sprintf(s32,void*,...);
-extern char lbl_8043BD00[],lbl_8043BD40[];extern s32 lbl_8056FE64,lbl_8056FE68,lbl_8056FE6C;
+extern char lbl_8043BD00[];
+extern char lbl_8043BD40[];
+extern s32 lbl_8056FE64;
+extern s32 lbl_8056FE68;
+extern s32 lbl_8056FE6C;
 switch(M2C_FIELD(arg0,s32*,0x3C)){
 case 0:
 fn_800B1898(arg0);
@@ -664,7 +673,10 @@ void fn_800B1898(void*);s32 fn_803489A0(void*);s32 fn_800B379C(void*,s32);void f
 void fn_800B36FC(s32);void fn_800B371C(s32);void fn_800B3744(s32);
 s32 NANDOpenAsync(void*,void*,s32,void*,void*);s32 fn_80347230(void*,s32,s32,void*,void*);s32 NANDCloseAsync(void*,void*,void*);
 M2C_UNK sprintf(s32,void*,...);
-extern char lbl_8043BD00[];extern s32 lbl_8056FE64,lbl_8056FE68,lbl_8056FE6C;
+extern char lbl_8043BD00[];
+extern s32 lbl_8056FE64;
+extern s32 lbl_8056FE68;
+extern s32 lbl_8056FE6C;
 switch(M2C_FIELD(arg0,s32*,0x3C)){
 case 0:
 fn_800B1898(arg0);
@@ -723,7 +735,8 @@ M2C_UNK fn_8001788C(s32,void*,...);
 M2C_UNK sprintf(s32,void*,...);
 extern char lbl_8043BD00[];
 
-extern s32 lbl_8056FE64,lbl_8056FE6C;
+extern s32 lbl_8056FE64;
+extern s32 lbl_8056FE6C;
 switch(M2C_FIELD(arg0,s32*,0x3C)) {
 case 0:
 fn_800B1898(arg0);

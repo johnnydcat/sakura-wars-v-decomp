@@ -6,7 +6,11 @@ M2C_UNK fn_80379EB8(void *, ...);
 /* This file's .bss from 0x80510450. The game is C++, where mwcc lays .bss out in declaration order (in C it
    uses the order the code first names each object). */
 
-extern s32 lbl_80570A58,lbl_80570A5C,lbl_80570A64,lbl_80570A68,lbl_8056FAC0;
+extern s32 lbl_80570A58;
+extern s32 lbl_80570A5C;
+extern s32 lbl_80570A64;
+extern s32 lbl_80570A68;
+extern s32 lbl_8056FAC0;
 extern void *lbl_80570A60;
 
 #pragma cplusplus on
@@ -20,8 +24,6 @@ class StreamTarget { public: u8 pad[0x3C]; StreamMethod method; };
 ;
 ;
 ;
-
-#include "stdarg.h"
 
 typedef struct ChainOwner {
     u8 pad0[0x1C];
@@ -71,13 +73,12 @@ extern "C" void *lbl_80570A60;
 
 #pragma cplusplus reset
 
-#pragma use_lmw_stmw on
-
 void *fn_8037A0D0(void *arg0,char *arg1,s32 arg2,s32 arg3){
  s32 fn_8037BF84(void); M2C_UNK fn_80379EB8(void*,...);
  void fn_8037C520(void*,u8*,char*);s32 fn_8037CA3C(void*,s32);
  void *fn_8000D760(s32);void *fn_803815B8(void*);
- extern void *lbl_80439418[4]; extern const u8 lbl_803DA0D8[];
+ extern void *lbl_80439418[4];
+ extern const u8 lbl_803DA0D8[];
  u8 key[17];char name[17];
  s32 ctx,type; char *src,*dst;char ch;s32 n;void *obj;
  M2C_FIELD(arg0,void**,0xC)=((u8 *)lbl_80439418);

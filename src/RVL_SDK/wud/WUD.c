@@ -171,8 +171,6 @@ if(!lbl_804AA480[12] && !lbl_804AA480[13] && lbl_804AA480[15]==4 && lbl_804AA480
 OSRestoreInterrupts(level);return 1;
 }
 
-#include "stdarg.h"
-
 static inline u8 *WudGetDev802COfs(u32 i, s32 ofs) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
@@ -1832,8 +1830,6 @@ M2C_UNK WUDSetSyncSimpleCallback(s32 pCallback) {
 
 /* ---- text_802D0180.c */
 /* Functions from 0x802D0180 to 0x802D2DE4, a part of text_802D0180.c cut where an original source file begins (its data is first in its sections). */
-
-#include "stdarg.h"
 
 s32 fn_802D0180(s8 a, s8 b, s8 c, s32 d) {
 s32 OSDisableInterrupts(void);

@@ -1,9 +1,6 @@
 /* Functions from 0x80361024 to 0x80363E1C, a part of text_80361024.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#pragma readonly_strings on
-#pragma pool_strings on
 
-#include "stdarg.h"
 typedef struct SortEntry803634 { u64 key; u32 value; u32 extra; } SortEntry803634;
 
 s32 lbl_8056FAB0 = 1;
@@ -567,7 +564,6 @@ s32 fn_80361B54(void *arg0, s32 arg1) {
     return 1;
 }
 
-#pragma use_lmw_stmw on
 #pragma global_optimizer off
 
 s32 fn_80361BE4(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {

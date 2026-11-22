@@ -1,9 +1,5 @@
 /* Functions from 0x80280D10 to 0x80280F58, a part of text_8027DE08.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-/* .bss of this file (0x80489FE8-0x8048A008), in ROM order */
-
-/* This file's .rodata from 0x803D1EE0: the frame rates (x1000) by stream kind, the timecode converters by kind and
-   field mode, then the functions' literal constants. */
 
 s32 fn_80272BE8();
 
@@ -20,8 +16,6 @@ M2C_FIELD(*(void **)obj,void (**)(void *),0xC)(obj);
 }
 }
 
-#include "stdarg.h"
-
 typedef struct HookCallback {
     /* 0x00 */ void (*fn)(s32);
     /* 0x04 */ s32 arg;
@@ -34,15 +28,6 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
 s32 fn_80230D1C(void *arg0);
 
 void fn_802316D0(void *arg0,s32 arg1);
-
-/* CRI Sofdec, MPEG video: the 8x8 block decoders (fn_802609C4 and fn_80264004 intra, fn_80267624 non-intra). The coefficient
-   VLCs are MPEG-2 table B.14; the switch takes the next 8 
-
-/* the dequantised (forced odd) coefficient of a constant level factor f = 2 * level + 1 at prm->last */
-
-/* the same for the decoded run/level/sign in prm */
-
-/* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
 
 #pragma cplusplus on
 extern "C" {
@@ -201,14 +186,6 @@ s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2);
 
 s32 fn_80272D98(void *arg0);
 
-#pragma use_lmw_stmw on
-
-/* fn_8027E92C: byte-exact hack form (hidden 100-instruction block splits + scheduling):
-   - x2AC is a volatile member pair (store + reload); the volatile chain from x200 keeps the store in place and
-     must START the hidden block (target block starts at the x200 store);
-   - the five `+ Wr_E92C(0).v` offsets add pre-optimisation instructions (folded away later) and the chained
-     `a = b = 0` assignments remove some, so the hidden splits fall at the x200 store and after the x2D8 load. */
-
 void fn_80280CB4(s32 arg0, s32 arg1, s32 arg2);
 
 s32 fn_80280CC4(s32 arg0, s32 arg1);
@@ -331,7 +308,7 @@ s32 fn_80280F50(void) {
 
 void fn_8026EC24(s32 arg0, s32 arg1);
 
-/* .rodata 0x803D1F80-0x803D2000: two function tables of this file (used by text_802519D4.c) */
+/* .rodata 0x803D1F80-0x803D1FC0: a function table of this file (used by text_802519D4.c) */
 const void *const lbl_803D1F80[16] = {
     (const void *)fn_80280DD0, (const void *)fn_80280DD8, (const void *)fn_80280DE0, (const void *)fn_80280E78,
     (const void *)fn_80280EF8, (const void *)fn_80280F00, (const void *)fn_80280F08, (const void *)fn_80280F10,

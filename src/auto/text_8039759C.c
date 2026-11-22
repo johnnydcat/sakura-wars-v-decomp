@@ -1,12 +1,6 @@
 /* Functions from 0x8039759C to 0x80398158, a part of text_80396AC8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "stdarg.h"
-
-/* .rodata 0x803DB588-0x803DB7D0 in ROM order (the lightDeollow) */
-
-#pragma dont_inline on
-
 void fn_8039759C(void *arg0, const f32 *arg1) {
     void fn_8039EB40(void *arg0, const void *arg1);
     extern const f32 lbl_80575A10;
@@ -373,8 +367,7 @@ void fn_8039EB40(void *arg0, const void *arg1);
 u8 lbl_80439F68[];
 u8 lbl_803DF4E0[];
 
-/* .sdata2 tail 0x805759EC-0x80575A20 (defined after every function = after the literal pool).
-   0x805759F8-0x80575A08 are declared non-const by the code (section forced). 0x805759F4 and 0x80575A0C hold a zero word nothing references (kept with force_active). */
+/* .sdata2 0x80575A10-0x80575A20 (defined after every function = after the literal pool) */
 #pragma force_active on
 
 const f32 lbl_80575A10 = 0.0f;

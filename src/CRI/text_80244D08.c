@@ -99,7 +99,7 @@ typedef struct HookState {
     /* 0x3E8 */ HookCallback extra[2];
     /* 0x3F8 */ s32 unk3F8;
 } HookState;
-/* SVM .bss (0x80460E38-0x80461238), the ROM's objects in its order */
+/* SVM .bss (0x80460E38-0x80461240), the ROM's objects in its order */
 volatile s32 lbl_80460E38 = 0;            /* +0x000: unk0 */
 volatile s32 lbl_80460E3C = 0;            /* +0x004: depth */
 volatile s32 lbl_80460E40 = 0;            /* +0x008: state */
@@ -221,8 +221,6 @@ void fn_80244ED8(s32 arg0) {
         }
     }
 }
-
-#pragma use_lmw_stmw on
 
 s32 fn_80244F60(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
  s32 fn_80245058(s32,s32,s32,s32);
@@ -481,7 +479,6 @@ s32 fn_80245C60(void) {
     return RunSlots(&lbl_80460F60[0][0], lbl_804611E0, lbl_80461200, 7);
 }
 
-#pragma opt_propagation off
 void fn_80245CF0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     struct { s32 *p; } counts;
@@ -546,13 +543,6 @@ return result;
 void fn_80249920(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3);
 
 void fn_802499D0(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3);
-
-/* CRI Sofdec, MPEG video: the 8x8 block decoders (fn_802609C4 and fn_80264004 intra, fn_80267624 non-intra). The coefficient
-   VLCs a
-
-/* the dequantised (forced odd) coefficient of a constant level factor f = 2 * level + 1 at prm->last */
-
-/* the same for the decoded run/level/sign in prm */
 
 #pragma cplusplus on
 extern "C" {

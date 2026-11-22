@@ -1,4 +1,4 @@
-/* Functions from 0x80095508 to 0x80095D3C, found by decomp-toolkit. */
+/* Functions from 0x80095508 to 0x80095DDC, found by decomp-toolkit. */
 #include "common.h"
 extern const u32 lbl_803EAB48[];
 extern u32 lbl_803EAB98[];

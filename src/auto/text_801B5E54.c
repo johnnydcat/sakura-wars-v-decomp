@@ -43,7 +43,6 @@ const f32 lbl_805736EC[1] = {64.0f};
 
 typedef void Ret801C8D28;
 
-#include "ActorSpawnVt.h"
 /* first declared in a C region of the file this was cut from: keeps C linkage */
 
 extern void *lbl_8056FFBC;
@@ -296,8 +295,6 @@ void fn_8019A3D0(void *arg0, s32 arg1);
 
 const char lbl_803C2BB0[];
 
-#include "ActorSpawnVt.h"
-
 #pragma cplusplus on
 
 extern "C" M2C_UNK fn_8000FB90(M2C_UNK);
@@ -412,12 +409,12 @@ M2C_FIELD(v,f32*,16)=x0;M2C_FIELD(v,f32*,20)=y1;M2C_FIELD(v,f32*,24)=z;v->words[
 M2C_FIELD(v,f32*,32)=x1;M2C_FIELD(v,f32*,36)=y0;M2C_FIELD(v,f32*,40)=z;v->words[11]=c1;
 M2C_FIELD(v,f32*,48)=x1;M2C_FIELD(v,f32*,52)=y1;M2C_FIELD(v,f32*,56)=z;v->words[15]=c1;
 }
-#pragma opt_common_subs off
 u32 lbl_80406AF0[6] = { 0xFF4F7D23, 0xFFFAFFA1, 0xFF2481D5, 0xFF94FDFE, 0xFF4D438D, 0xFF9985FE };
 u32 lbl_80406B08[6] = { 0xFFA54C5E, 0xFFFF98BC, 0xFF9A4177, 0xFFFF82EE, 0xFF752B7C, 0xFFD06BDA };
 
 void fn_801B618C(void *arg0) {
-extern u32 lbl_80406AF0[],lbl_80406B08[];
+extern u32 lbl_80406AF0[];
+extern u32 lbl_80406B08[];
 extern s32 lbl_805709A0;
 extern void *lbl_8056FFC8;
 M2C_UNK fn_8000FC28(); M2C_UNK fn_8000FC40(); M2C_UNK fn_8000FB90(s32);
@@ -721,7 +718,6 @@ s32 fn_801B6EE0(void *arg0) {
  if(mode!=2&&M2C_FIELD(manager,s32*,0x84)!=0)return 0;
  return 1;
 }
-#pragma opt_propagation off
 
 void fn_801B7178(void *arg0) {
 void *fn_8000FBB0(s32);
@@ -816,6 +812,13 @@ extern "C" s32 lbl_8056FF6C;
 extern void *lbl_80406B44[];
 
 #pragma cplusplus off
-extern void fn_803ABC64(); extern void fn_803ABC6C(); extern void fn_803ABC74(); extern void fn_803ABC78();
-extern void fn_803ABC7C(); extern void fn_803ABC80(); extern void fn_803ABC88(); extern void fn_800074F8(); extern void fn_800F0240();
+extern void fn_803ABC64();
+extern void fn_803ABC6C();
+extern void fn_803ABC74();
+extern void fn_803ABC78();
+extern void fn_803ABC7C();
+extern void fn_803ABC80();
+extern void fn_803ABC88();
+extern void fn_800074F8();
+extern void fn_800F0240();
 void * lbl_80406B44[19] = { 0x0, 0x0, (void *)fn_801B73A0, (void *)fn_803ABC60, (void *)fn_803ABC64, (void *)fn_801B5FE4, (void *)fn_803ABC6C, (void *)fn_801B618C, (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_800074F8, 0x0, 0x0, (void *)fn_801B7408, (void *)fn_8019A3D0, (void *)fn_800F0240 };

@@ -254,7 +254,8 @@ M2C_UNK fn_801BE204();
 void fn_801A5B18(void *,s32,s32,s32,s32,f32);
 extern void *lbl_804054A0[];
 
-extern s32 lbl_8056FF68,lbl_8056FF6C;
+extern s32 lbl_8056FF68;
+extern s32 lbl_8056FF6C;
 void *other; void **list; u32 count,i; void *actor; void *p; s32 value; f32 zero; u8 *vtable;
 fn_801BE204(arg0,arg1,arg2);
 vtable=((u8 *)lbl_804054A0);
@@ -354,7 +355,8 @@ void fn_8018CD3C(Obj803FF070 *arg0) {
 void fn_801A2FA0(void *,s32);
 void fn_801A5B18(void *,s32,s32,s32,s32,f32);
 void fn_801AF97C(void *, s32);
-extern void *lbl_8056FF88, *lbl_8056FFBC;
+extern void *lbl_8056FF88;
+extern void *lbl_8056FFBC;
 extern s32 lbl_8056FF68;
 
 void *p; void *mgr; s32 *q;
@@ -396,7 +398,9 @@ void fn_8018CEA4(Obj803FF070 *arg0) {
     s32 fn_8039E1C8(s32);
     void fn_801B42C4(void *, s32, s32, s32, s32);
     void fn_8018D7CC();
-    extern void *lbl_8056FF40, *lbl_8056FF88, *lbl_8056FFBC;
+    extern void *lbl_8056FF40;
+    extern void *lbl_8056FF88;
+    extern void *lbl_8056FFBC;
 
     s32 active;
     s32 ok;

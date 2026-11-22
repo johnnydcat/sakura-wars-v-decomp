@@ -2,8 +2,6 @@
 /* Functions from 0x80226438 to 0x8022646C, a part of text_80224880.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "stdarg.h"
-
 M2C_UNK UnreserveEXI2Port(void);
 
 s32 TRKTargetContinue(void) {

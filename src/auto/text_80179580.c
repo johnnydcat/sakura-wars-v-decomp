@@ -1,4 +1,4 @@
-/* Functions from 0x80179580 to 0x8017A274, a part of text_80179570.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x80179580 to 0x8017A34C, a part of text_80179570.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 void fn_80179634(void *arg0);
 void fn_8017980C(void *arg0);
@@ -168,7 +168,9 @@ void *fn_80179580(s32 arg0) {
 void fn_80179634(void *arg0) {
 M2C_UNK fn_8009AE54(s32,Variant*); M2C_UNK fn_8037D0E8(void*,M2C_UNK);
 M2C_UNK fn_8016FB80(s32); M2C_UNK fn_8016F954(s32); void *fn_8019F1A4(void*,s32); M2C_UNK fn_8019C7D0(void*,u32,s32);
-extern void *lbl_8056FF88,*lbl_8056FFBC,*lbl_8056FF68;
+extern void *lbl_8056FF88;
+extern void *lbl_8056FFBC;
+extern void *lbl_8056FF68;
 Variant b;Variant a;void *obj; s32 count,value;u32 param=lbl_8056FF88?M2C_FIELD(lbl_8056FF88,u32*,0x8C):0;
 if(!param) {b.obj=NULL; b.value.i=0; b.type=0;
 if(b.obj!=NULL) {if(--M2C_FIELD(b.obj,s32*,8)==0) fn_8037D0E8(0,0);}
@@ -372,7 +374,8 @@ void fn_80179C40(void *arg0){
  M2C_UNK fn_8016F840(u32,s32);
  M2C_UNK fn_8016F920(u32,s32);
  s32 __cvt_fp2unsigned(f32);
- extern void *lbl_8056FF88,*lbl_8056FFC8;
+ extern void *lbl_8056FF88;
+ extern void *lbl_8056FFC8;
  
  Cmd_80179C40 *self=(Cmd_80179C40*)arg0;
  f32 f0;
@@ -512,7 +515,7 @@ void fn_8017A33C(s32 arg0) {
 void fn_8017A344(s32 arg0) {
     ((M2C_UNK (*)(s32))fn_8017A124)(arg0 - 0x2C0);
 }
-/* ---- end of moved functions (pragma state balanced) ---- */
+/* ---- end of moved functions ---- */
 
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B3134)(void) = (void (*)(void))fn_8017A274;

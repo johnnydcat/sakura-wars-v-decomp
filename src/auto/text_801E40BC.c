@@ -1,4 +1,4 @@
-/* Functions from 0x801E40BC to 0x801E4214, a part of text_801E234C.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x801E40BC to 0x801E4380, a part of text_801E234C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
 #pragma cplusplus on
@@ -20,11 +20,7 @@ struct VChild {
 
 extern "C" M2C_UNK fn_8000D810(void *);
 
-  /* 0x80408820: text_801E234C.c's */
-
 #pragma cplusplus off
-  /* 0x803C5C50: text_801E234C.c's */
-  /* 0x803C5C60: text_801E234C.c's */
 
 void *fn_801E40BC(void *arg0, s32 arg1) {
     void *fn_8000D760(s32);
@@ -79,8 +75,6 @@ extern "C" void *fn_801E417C(void *arg0, s32 arg1) {
 void *fn_8000D760(s32);
 
 /* ---- functions from auto/text_801E4214.c (same original file: merged) ---- */
-/* pragma state as at the start of a file: the first half leaves pragma stacks set, and this half resets more than it sets */
-#include "common.h"
 
 void fn_801E4214(void *arg0) {
     M2C_UNK fn_8000FB90(s32);

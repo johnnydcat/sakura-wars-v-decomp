@@ -5,14 +5,8 @@ typedef u16 *E594Arg;
 
 void fn_8038E6EC(s32, s32, s32, s32, s32);
 
-/* .rodata 0x803DB500-0x803DB588 of fn_803942C4's file */
-
-#include "stdarg.h"
-
 s32 fn_8039AE3C(f32 farg0);
 f32 fn_8039AE58(s32 arg0);
-
-/* .rodata 0x803DB588-0x803DB7D0 in ROM order (the lightDeollow) */
 
 extern const s32 lbl_803DB7A0[12];
 
@@ -103,7 +97,10 @@ s32 fn_8038FCA4(void *arg0, void *arg1, const void *arg2, f32 farg0) {
 s32 fn_8038FD28(s32 arg0, void *arg1, void *arg2, s32 *arg3, f32 farg0);
 
 s32 fn_8038FD28(s32 arg0, void *arg1, void *arg2, s32 *arg3, f32 farg0) {
-extern const f32 lbl_80575960,lbl_80575964,lbl_80575968,lbl_8057596C;
+extern const f32 lbl_80575960;
+extern const f32 lbl_80575964;
+extern const f32 lbl_80575968;
+extern const f32 lbl_8057596C;
 s32 fn_8039006C(s32*,s32);
 u32 flags=M2C_FIELD(arg2,u32*,0);
 f32 weights[2]={1.0f,0.0f}; u8 *curves[2]; s32 missing[2]; s32 indices[2];
@@ -190,7 +187,6 @@ s32 fn_803900E0(void *arg0, void *const *arg1) {
     return 1;
 }
 
-#pragma use_lmw_stmw on
 s32 fn_80390154(void *arg0, void *const *arg1, void *const *arg2, f32 farg0) {
     M2C_UNK fn_8038DE88(s32, void *const *, void *const *, s32, f32);
     s32 fn_8038E7DC(void *, void *);
@@ -435,8 +431,6 @@ u8 lbl_803DF4E0[];
 
 const f32 lbl_80575968 = 1.0f;  /* 0x80575968 */
 const f32 lbl_8057596C = 0.0f;  /* 0x8057596C */
-  /* 0x80575970 */
-  /* 0x80575974 */
 
 #pragma force_active on
 s32 lbl_80570B48 = 0;  /* 0x80570B48 */

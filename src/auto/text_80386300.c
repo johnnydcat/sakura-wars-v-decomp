@@ -1,10 +1,14 @@
-/* Functions from 0x80386300 to 0x8038669C, a part of text_80375B94.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x80386300 to 0x803866D0, a part of text_80375B94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
 /* This file's .bss from 0x80510450. The game is C++, where mwcc lays .bss out in declaration order (in C it
    uses the order the code first names each object). */
 
-extern s32 lbl_80570A58,lbl_80570A5C,lbl_80570A64,lbl_80570A68,lbl_8056FAC0;
+extern s32 lbl_80570A58;
+extern s32 lbl_80570A5C;
+extern s32 lbl_80570A64;
+extern s32 lbl_80570A68;
+extern s32 lbl_8056FAC0;
 extern void *lbl_80570A60;
 
 #pragma cplusplus on
@@ -18,8 +22,6 @@ class StreamTarget { public: u8 pad[0x3C]; StreamMethod method; };
 ;
 ;
 ;
-
-#include "stdarg.h"
 
 typedef struct ChainOwner {
     u8 pad0[0x1C];
@@ -99,7 +101,8 @@ M2C_UNK GXSetScissor(s32,s32,s32,s32);
 void *fn_8039C840(void);
 f32 fn_8039C84C(void);
 f32 fn_8039C854(void);
-extern f32 lbl_8056FAD0,lbl_80570AC8;
+extern f32 lbl_8056FAD0;
+extern f32 lbl_80570AC8;
 
 f32 height,x,y;
 void *p;

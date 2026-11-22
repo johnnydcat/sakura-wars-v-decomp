@@ -1,7 +1,6 @@
 /* Functions from 0x801A27D4 to 0x801A31F0, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "ActorSpawnVt.h"
 /* first declared in a C region of the file this was cut from: keeps C linkage */
 
 void fn_801A2FA0(void *, s32);
@@ -580,8 +579,6 @@ void *fn_801A3198(void *arg0, s32 arg1) {
     }
     return arg0;
 }
-
-#include "ActorSpawnVt.h"
 
 M2C_UNK fn_8000ED4C(char *, ...);
 

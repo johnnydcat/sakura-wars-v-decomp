@@ -1,7 +1,6 @@
 /* Functions from 0x8019AB38 to 0x8019AFF0, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "ActorSpawnVt.h"
 /* first declared in a C region of the file this was cut from: keeps C linkage */
 
 M2C_UNK fn_8037EDD0(s32, s32, s32);
@@ -255,7 +254,8 @@ M2C_UNK fn_800A6B68(void*,s32,s32);
 M2C_UNK fn_8037D0E8(void*,s32);
 void fn_8037EEDC(void*,s32,s32);
 void fn_8019ADEC(void);
-extern s32 lbl_8056FF68,lbl_8056FF6C;
+extern s32 lbl_8056FF68;
+extern s32 lbl_8056FF6C;
 extern const char lbl_803C2540[120];
 Variant a,b;
 s32 value;
@@ -311,7 +311,8 @@ u8 fn_8019AD50(u32 arg0) {
 
 void fn_8019AD9C(u32 arg0, s32 arg1) {
 M2C_UNK fn_8000ED4C(char *, ...);
-extern s32 lbl_8056FF68,lbl_8056FF6C;
+extern s32 lbl_8056FF68;
+extern s32 lbl_8056FF6C;
 extern const char lbl_803C2540[120];
 u8 *p;
 if(lbl_8056FF6C==0) {
@@ -458,8 +459,6 @@ void fn_8019AFE8(s32 arg0, s32 arg1) {
 #pragma cplusplus on
 
 extern "C" const char lbl_803C2BB0[];
-
-#include "ActorSpawnVt.h"
 
 extern "C" M2C_UNK fn_8000ED4C(char *, ...);
 

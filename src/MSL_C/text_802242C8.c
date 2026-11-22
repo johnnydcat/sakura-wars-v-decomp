@@ -3,8 +3,6 @@
 
 f64 fn_80223FFC(f64,f64);
 
-#include "stdarg.h"
-
 s32 fn_80218980(f64);
 
 f64 fn_802242C8(f64 x,s32 n){

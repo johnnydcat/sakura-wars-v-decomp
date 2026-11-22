@@ -6,13 +6,12 @@ extern void *lbl_803E5AE0[16];
 
 extern s32 lbl_8056FDA0;
 
-#include "stdarg.h"
-
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
 #pragma cplusplus on
 
-extern "C" const f32 lbl_80571500, lbl_80571504;
+extern "C" const f32 lbl_80571500;
+extern "C" const f32 lbl_80571504;
 
 extern "C" u8 lbl_803E7960[];
 
@@ -107,12 +106,6 @@ s32 fn_80022D84(void *arg0);
 
 void fn_800233D8(void);
 
-/* Constructor uses the offset loop form. */
-
-/* Restore the surrounding C compilation state. */
-
-/* vtable setup for lbl_803E5A20 */
-
 void *fn_80034410(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
 
     fn_80022978(arg0);
@@ -165,9 +158,6 @@ void fn_80034574(void *arg0) {
         M2C_FIELD(arg0, u32 *, 0) &= 0xEFFFFFFF;
     }
 }
-
-#pragma opt_common_subs off
-#pragma opt_propagation off
 
 void fn_800345B4(void *arg0, f32 dt) {
     void *fn_8001FE80(void *,s32);
@@ -342,10 +332,6 @@ void fn_80034AF8(void *arg0, s32 arg1) {
     fn_80034A10();
 }
 
-/* vtable setup for lbl_803E5D18 */
-
-/* vtable setup for lbl_803E5F78 */
-
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
     f32 v;
@@ -355,19 +341,7 @@ static f32 fn_80059F90(f32 arg0) {
     return *(f32 *) &u;
 }
 
-/* vtable setup for
-
-ollisionNode80060E50 { u8 pad; };
-
-typedef struct Quat_61D18 { f32 x, y, z, w; } Quat_61D18;
-
-void fn_800643CC(void *arg0);
-
-s32 fn_80369D44(void *);
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
-
-/* .data 0x803E5AA0-0x803E5B60 */
+/* .data 0x803E5AA0-0x803E5B20 */
 void *lbl_803E5AA0[16] = {
     0, 0, &fn_8003447C, &fn_8003453C,
     &fn_80022C40, &fn_80022C44, &fn_80034574, &fn_800345B4,

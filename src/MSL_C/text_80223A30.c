@@ -1,8 +1,6 @@
 /* Functions from 0x80223A30 to 0x80223C80, a part of texttext_80221E24.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#include "stdarg.h"
-
 f64 fn_80223A30(f64 x, f64 y, s32 iy) {
 /* T */
 extern const f64 lbl_803CA5E0[13];

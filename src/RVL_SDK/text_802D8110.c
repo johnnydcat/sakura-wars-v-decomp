@@ -8,8 +8,6 @@
 void fn_802B9A60(s32,s32,u32,s32,s32,s32);
 void fn_802B99E0(s32,s32,s32,s32,s32,s32,M2C_UNK);
 
-#include "stdarg.h"
-
 #pragma cplusplus on
 struct VSlotsArg {
     virtual void s00();

@@ -65,9 +65,8 @@ extern s32 lbl_805709A0;
 
 extern s32 lbl_8056FDA0;
 
-extern const char lbl_803E5C48[], lbl_803E5C20[];
-
-#include "stdarg.h"
+extern const char lbl_803E5C48[];
+extern const char lbl_803E5C20[];
 
 typedef struct Vec4_8003EB0C { f32 x, y, z, w; } Vec4_8003EB0C;
 
@@ -207,16 +206,6 @@ void fn_800233D8(void);
 f32 fn_80023428(void);
 
 s32 fn_800241D8(void *arg0);
-
-/* Constructor uses the offset loop form. */
-
-/* Restore the surrounding C compilation state. */
-
-/* vtable setup for lbl_803E5A20 */
-
-/* vtable setup for lbl_803E5D18 */
-
-/* vtable setup for lbl_803E5F78 */
 
 void *fn_80051248(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
 void *fn_80022978();
@@ -1200,11 +1189,7 @@ static f32 fn_80059F90(f32 arg0) {
     return *(f32 *) &u;
 }
 
-/* vtable setup for lbl_803E6F38 */
-
 void fn_800643CC(void *arg0);
-
-/* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 /* .data 0x803E6978-0x803E69B8 */
 void *lbl_803E6978[16] = {

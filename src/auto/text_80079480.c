@@ -1,10 +1,11 @@
-/* Functions from 0x80079480 to 0x8007BD18, found by decomp-toolkit. */
+/* Functions from 0x80079480 to 0x8007BEA0, found by decomp-toolkit. */
 #include "common.h"
 void *fn_803AF448(void *);
 void fn_8037D0E8(void *,s32);
 void *fn_803ACD98(void *,const char *,s32,s32);
 s32 strlen(const char *);
-extern char lbl_803E891C[12],lbl_8056F0E0[8];
+extern char lbl_803E891C[12];
+extern char lbl_8056F0E0[8];
 
 /* ---- types and data of the file's static initialiser (defined at the end; merged from auto/text_8007BD18.c) ---- */
 extern const u32 lbl_803E8840[0x37];

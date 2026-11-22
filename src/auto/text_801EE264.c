@@ -1,9 +1,6 @@
 /* Functions from 0x801EE264 to 0x801F0194, a part of text_801EE264.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-/* lbl_803C7708[0..0x35F], kept only so the colours below stay at their original
-   offsets (0x370/0x380) from lbl_803C76F8; nothing reads this. */
-
 extern u8 lbl_803C6B18[];
 
 typedef union { u64 v; struct { s32 hi; s32 lo; } i; } Word;

@@ -1,4 +1,4 @@
-/* Functions from 0x80157C6C to 0x8015B674, a part of text_80157C6C.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x80157C7C to 0x8015B674, a part of text_80157C6C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
 typedef struct Obj8015 { u8 pad[0x60]; void **nodes; u8 pad2[0x1B4]; s32 rot; s32 pad3; s32 dir; } Obj8015;
@@ -1540,8 +1540,6 @@ s32 fn_8015B594(const void *arg0) {
         return 2;
     }
 }
-
-/* fn_8015B674 is built with dont_inline on (its callees stay calls), so these are macros. */
 
 void fn_8015B60C(void *arg0) {
     void *temp_r4;

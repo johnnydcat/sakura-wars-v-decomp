@@ -50,7 +50,6 @@ void *fn_802ABEA0(void *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma opt_propagation off
 void *fn_802ABEE0(void) {
     M2C_UNK __register_global_object(void *, void *, void *);
     M2C_UNK OSInitThreadQueue(void *);
@@ -212,7 +211,6 @@ s32 fn_802AC360(void *arg0) {
 extern "C" M2C_UNK fn_802B1890(void *, void **);
 extern "C" M2C_UNK OSSleepThread(void *);
 
-#pragma opt_strength_reduction off
 extern "C" void fn_802AC3E0(void *arg0, VJob *arg1) {
     typedef struct { u32 count; ListNode head; } JobList;
     typedef struct { JobList lists[3]; VJob *current; u8 unk28; u8 pad29[3]; u8 unk2C[8]; u8 unk34[8]; } Self;

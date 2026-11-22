@@ -1,4 +1,4 @@
-/* Functions from 0x80128778 to 0x8012AB4C, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x80128CFC to 0x8012B42C, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 extern void *lbl_803FE440[0x18];
 extern void *lbl_803FE4A0[0x18];
@@ -1353,7 +1353,10 @@ M2C_UNK fn_8039E28C();
 M2C_UNK fn_8039E338();
 M2C_UNK fn_8039E270();
 extern s32 lbl_8056FFBC;
-extern const f32 lbl_80572B48; extern const f32 lbl_80572B3C; extern const f32 lbl_80572B40; extern const f32 lbl_80572B44;
+extern const f32 lbl_80572B48;
+extern const f32 lbl_80572B3C;
+extern const f32 lbl_80572B40;
+extern const f32 lbl_80572B44;
 f32 mat[12];
 f32 a[4], b[4], c[4], d[4];
 void *obj;
@@ -1445,15 +1448,11 @@ extern "C" void fn_8001B480(void *, s32, s32, s32);
 
 #pragma cplusplus off
 
-/* pragma state of the code above reset to the defaults */
 /* ---- functions from auto/text_8012AB4C.c (same original file: merged) ---- */
 
 extern void *lbl_803FE3B8[];
 
 M2C_UNK fn_801C19C8(void *, s32);
-
-/* One row of the actor placement tables pooled in .rodata (0x1C bytes); the
-   tables of fn_8012233C and fn_80128778 are built of these. */
 
 extern void fn_8018D4E0();
 extern void fn_8018D50C();
@@ -1667,7 +1666,6 @@ extern "C" void fn_8012ADA0(void *arg0) {
     }
 }
 
-#pragma opt_loop_invariants off
 extern "C" void fn_8012AE5C(void *arg0) {
  void fn_80186400(s32,f32,f32);
  void fn_801C3994(s32,f32,f32);
@@ -1678,8 +1676,16 @@ extern "C" void fn_8012AE5C(void *arg0) {
  M2C_UNK fn_801C8D28(void*);
  M2C_UNK fn_8039E270(void*,void*);
  void *fn_801B437C(s32);
- extern M2C_UNK lbl_8056FF88; extern M2C_UNK lbl_8056FFBC;
- extern const f32 lbl_80572B04; extern const f32 lbl_80572B30; extern const f32 lbl_80572B4C; extern const f32 lbl_80572B50; extern const f32 lbl_80572B54; extern const f32 lbl_80572B58; extern const f32 lbl_80572B5C; extern const f32 lbl_80572B60;
+ extern M2C_UNK lbl_8056FF88;
+ extern M2C_UNK lbl_8056FFBC;
+ extern const f32 lbl_80572B04;
+ extern const f32 lbl_80572B30;
+ extern const f32 lbl_80572B4C;
+ extern const f32 lbl_80572B50;
+ extern const f32 lbl_80572B54;
+ extern const f32 lbl_80572B58;
+ extern const f32 lbl_80572B5C;
+ extern const f32 lbl_80572B60;
  s32 b;
  void *obj;
  s32 a;

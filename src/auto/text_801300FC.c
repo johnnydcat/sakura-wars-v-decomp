@@ -6,9 +6,6 @@ extern void *lbl_803FF070[];
 extern void *lbl_803FF0D0[];
 M2C_UNK fn_801C19C8(void *, s32);
 
-/* One row of the actor placement tables pooled in .rodata (0x1C bytes); the
-   tables of fn_8012233C and fn_80128778 are built of these. */
-
 s32 fn_800F02DC(void);
 s32 fn_800F02E4(void);
 s32 fn_800F02EC(void);
@@ -203,7 +200,9 @@ M2C_UNK fn_801C8D28(void *);
 f32 fn_8039DF9C(f32, f32);
 
 extern s32 lbl_8056FFBC;
-extern const f32 lbl_80572C18;extern const f32 lbl_80572C1C;extern const f32 lbl_80572C20;
+extern const f32 lbl_80572C18;
+extern const f32 lbl_80572C1C;
+extern const f32 lbl_80572C20;
 void *obj; void *p; f32 d; f32 base;
 fn_8018C9F0(arg0);
 arg0->f10=((u8 *)lbl_803FF070);
@@ -232,8 +231,14 @@ return arg0;
 #pragma global_optimizer off
 
 void fn_80130404(Obj803FF070 *arg0, s32 arg1) {
- extern s32 lbl_8056FF88; extern s32 lbl_8056FFBC;
- extern const f32 lbl_80572C10; extern const f32 lbl_80572C1C; extern const f32 lbl_80572C24; extern const f32 lbl_80572C28; extern const f32 lbl_80572C2C; extern const f32 lbl_80572C30;
+ extern s32 lbl_8056FF88;
+ extern s32 lbl_8056FFBC;
+ extern const f32 lbl_80572C10;
+ extern const f32 lbl_80572C1C;
+ extern const f32 lbl_80572C24;
+ extern const f32 lbl_80572C28;
+ extern const f32 lbl_80572C2C;
+ extern const f32 lbl_80572C30;
  M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
  f32 fn_8039E128(f32);
  f32 x;
@@ -292,8 +297,6 @@ void fn_80130524(Obj803FF070 *arg0) {
     M2C_FIELD(temp_r4, f32 *, 0x8C) = (f32) arg0->fA8;
     M2C_FIELD(temp_r4, s32 *, 0xAC) = 1;
 }
-
-#pragma opt_propagation off
 
 void fn_80130624(Obj803FF070 *arg0) {
     u32 fn_801B2D10(void *, s32);
