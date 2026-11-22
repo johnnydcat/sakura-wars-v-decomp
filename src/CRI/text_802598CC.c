@@ -6037,161 +6037,161 @@ void fn_8025AD5C(void *arg0);
 #pragma cplusplus off
 void fn_8025AD5C(void *arg0);
 #pragma cplusplus reset
-asm void fn_8025AD5C(void *arg0) {
-    nofralloc
-    lwz r7, 0x24(r3)
-    lis r5, 0xfeff
-    lis r4, 0x101
-    lwz r6, 0x18(r3)
-    clrlwi. r0, r7, 30
-    lwz r3, 0x20(r3)
-    subi r11, r5, 0x102
-    addi r12, r4, 0x101
-    beq L_8025AD9C
-    cmplwi r0, 0x1
-    beq L_8025AE10
-    cmplwi r0, 0x2
-    beq L_8025AE98
-    cmplwi r0, 0x3
-    beq L_8025AF24
-    blr
-L_8025AD9C:
-    li r0, 0x8
-    mtctr r0
-L_8025ADA4:
-    dcbt r7, r3
-    lwz r4, 0x0(r7)
-    lwz r8, 0x4(r7)
-    lbz r9, 0x8(r7)
-    slwi r5, r4, 8
-    rlwimi r5, r8, 8, 24, 31
-    rlwimi r9, r8, 8, 0, 23
-    xor r10, r4, r5
-    add r7, r7, r3
-    and r4, r4, r5
-    xor r0, r8, r9
-    and r5, r10, r11
-    and r10, r10, r12
-    and r8, r8, r9
-    and r9, r0, r11
-    and r0, r0, r12
-    srwi r5, r5, 1
-    add r4, r4, r10
-    srwi r9, r9, 1
-    add r4, r4, r5
-    add r8, r8, r0
-    stw r4, 0x0(r6)
-    add r8, r8, r9
-    stw r8, 0x4(r6)
-    addi r6, r6, 0x8
-    bdnz L_8025ADA4
-    blr
-L_8025AE10:
-    li r0, 0x8
-    mtctr r0
-    subi r7, r7, 0x1
-L_8025AE1C:
-    dcbt r7, r3
-    lwz r8, 0x4(r7)
-    lwz r5, 0x0(r7)
-    lhz r9, 0x8(r7)
-    srwi r4, r8, 24
-    rlwimi r4, r5, 8, 0, 23
-    rlwimi r5, r8, 0, 0, 15
-    rotlwi r5, r5, 16
-    rlwimi r9, r8, 16, 0, 15
-    xor r10, r4, r5
-    slwi r8, r8, 8
-    rlwimi r8, r9, 24, 24, 31
-    and r4, r4, r5
-    and r5, r10, r11
-    and r10, r10, r12
-    xor r0, r8, r9
-    and r8, r8, r9
-    and r9, r0, r11
-    srwi r5, r5, 1
-    add r4, r4, r10
-    and r0, r0, r12
-    add r4, r4, r5
-    stw r4, 0x0(r6)
-    srwi r9, r9, 1
-    add r8, r8, r0
-    add r8, r8, r9
-    stw r8, 0x4(r6)
-    add r7, r7, r3
-    addi r6, r6, 0x8
-    bdnz L_8025AE1C
-    blr
-L_8025AE98:
-    li r0, 0x8
-    mtctr r0
-    subi r7, r7, 0x2
-L_8025AEA4:
-    dcbt r7, r3
-    lwz r4, 0x0(r7)
-    lwz r8, 0x4(r7)
-    slwi r5, r4, 24
-    slwi r4, r4, 16
-    lwz r0, 0x8(r7)
-    slwi r9, r8, 24
-    rlwimi r5, r8, 24, 8, 31
-    rlwimi r4, r8, 16, 16, 31
-    xor r10, r4, r5
-    slwi r8, r8, 16
-    and r4, r4, r5
-    rlwimi r9, r0, 24, 8, 31
-    and r5, r10, r11
-    rlwimi r8, r0, 16, 16, 31
-    and r10, r10, r12
-    add r7, r7, r3
-    xor r0, r8, r9
-    and r8, r8, r9
-    and r9, r0, r11
-    srwi r5, r5, 1
-    add r4, r4, r10
-    and r0, r0, r12
-    add r4, r4, r5
-    stw r4, 0x0(r6)
-    srwi r9, r9, 1
-    add r8, r8, r0
-    add r8, r8, r9
-    stw r8, 0x4(r6)
-    addi r6, r6, 0x8
-    bdnz L_8025AEA4
-    blr
-L_8025AF24:
-    li r0, 0x8
-    mtctr r0
-    subi r7, r7, 0x3
-L_8025AF30:
-    dcbt r7, r3
-    lwz r5, 0x4(r7)
-    lwbrx r4, r0, r7
-    rlwimi r4, r5, 24, 8, 31
-    lwz r9, 0x8(r7)
-    xor r10, r4, r5
-    slwi r8, r5, 24
-    rlwimi r8, r9, 24, 8, 31
-    and r4, r4, r5
-    and r5, r10, r11
-    and r10, r10, r12
-    xor r0, r8, r9
-    and r8, r8, r9
-    and r9, r0, r11
-    srwi r5, r5, 1
-    add r4, r4, r10
-    and r0, r0, r12
-    add r4, r4, r5
-    stw r4, 0x0(r6)
-    srwi r9, r9, 1
-    add r8, r8, r0
-    add r8, r8, r9
-    stw r8, 0x4(r6)
-    add r7, r7, r3
-    addi r6, r6, 0x8
-    bdnz L_8025AF30
-    blr
+/* fn_8025AD5C: half-pel (horizontal) rounding average of an 8x8 block, (x & y) + ((x ^ y) & 0x01010101) +
+ * (((x ^ y) & 0xFEFEFEFE) >> 1) per byte, the source word-aligned down by cases. Byte-exact C (rf4): the target is
+ * unscheduled code (scheduling off: every instruction in statement order), opt_propagation off keeps the constant
+ * halves as variables before the switch (lis..addi split), opt_lifetimes off keeps each named variable ONE allocator
+ * node across all cases. The variables are named after their target registers and declared in that order, so the
+ * colouring (declaration order, lowest free register) reproduces the allocation. Masked-or forms give rlwimi on the
+ * named variable without a temporary; __rlwimi only where the base needs no mask (case 1 swap, case 3). */
+#pragma push
+#pragma scheduling off
+#pragma opt_propagation off
+#pragma opt_lifetimes off
+void fn_8025AD5C(void *arg0) {
+    u32 v0; s32 v3; u32 v4, v5; u32 *v6; u8 *v7; u32 v8, v9, v10, v11, v12;
+    u32 k, l, h;
+    s32 i;
+    v7 = M2C_FIELD(arg0, u8 **, 0x24);
+    h = 0xFEFF0000;
+    l = 0x01010000;
+    v6 = M2C_FIELD(arg0, u32 **, 0x18);
+    k = (u32)v7 & 3;
+    v3 = M2C_FIELD(arg0, s32 *, 0x20);
+    v11 = h - 0x102;
+    v12 = l + 0x101;
+    switch (k) {
+    case 0:
+        for (i = 0; i < 8; i++) {
+            __dcbt(v7, v3);
+            v4 = *(u32 *)v7;
+            v8 = *(u32 *)(v7 + 4);
+            v9 = v7[8];
+            v5 = v4 << 8;
+            v5 = (v5 & 0xFFFFFF00) | (v8 >> 24);
+            v9 = (v9 & 0xFF) | (v8 << 8);
+            v10 = v4 ^ v5;
+            v7 += v3;
+            v4 = v4 & v5;
+            v0 = v8 ^ v9;
+            v5 = v10 & v11;
+            v10 = v10 & v12;
+            v8 = v8 & v9;
+            v9 = v0 & v11;
+            v0 = v0 & v12;
+            v5 = v5 >> 1;
+            v4 = v4 + v10;
+            v9 = v9 >> 1;
+            v4 = v4 + v5;
+            v8 = v8 + v0;
+            v6[0] = v4;
+            v8 = v8 + v9;
+            v6[1] = v8;
+            v6 += 2;
+        }
+        break;
+    case 1:
+        v7 -= 1;
+        for (i = 0; i < 8; i++) {
+            __dcbt(v7, v3);
+            v8 = *(u32 *)(v7 + 4);
+            v5 = *(u32 *)v7;
+            v9 = *(u16 *)(v7 + 8);
+            v4 = v8 >> 24;
+            v4 = (v4 & 0xFF) | (v5 << 8);
+            v5 = __rlwimi(v5, v8, 0, 0, 15);
+            v5 = (v5 << 16) | (v5 >> 16);
+            v9 = (v9 & 0xFFFF) | (v8 << 16);
+            v10 = v4 ^ v5;
+            v8 = v8 << 8;
+            v8 = (v8 & 0xFFFFFF00) | ((v9 >> 8) & 0xFF);
+            v4 = v4 & v5;
+            v5 = v10 & v11;
+            v10 = v10 & v12;
+            v0 = v8 ^ v9;
+            v8 = v8 & v9;
+            v9 = v0 & v11;
+            v5 = v5 >> 1;
+            v4 = v4 + v10;
+            v0 = v0 & v12;
+            v4 = v4 + v5;
+            v6[0] = v4;
+            v9 = v9 >> 1;
+            v8 = v8 + v0;
+            v8 = v8 + v9;
+            v6[1] = v8;
+            v7 += v3;
+            v6 += 2;
+        }
+        break;
+    case 2:
+        v7 -= 2;
+        for (i = 0; i < 8; i++) {
+            __dcbt(v7, v3);
+            v4 = *(u32 *)v7;
+            v8 = *(u32 *)(v7 + 4);
+            v5 = v4 << 24;
+            v4 = v4 << 16;
+            v0 = *(u32 *)(v7 + 8);
+            v9 = v8 << 24;
+            v5 = (v5 & 0xFF000000) | (v8 >> 8);
+            v4 = (v4 & 0xFFFF0000) | (v8 >> 16);
+            v10 = v4 ^ v5;
+            v8 = v8 << 16;
+            v4 = v4 & v5;
+            v9 = (v9 & 0xFF000000) | (v0 >> 8);
+            v5 = v10 & v11;
+            v8 = (v8 & 0xFFFF0000) | (v0 >> 16);
+            v10 = v10 & v12;
+            v7 += v3;
+            v0 = v8 ^ v9;
+            v8 = v8 & v9;
+            v9 = v0 & v11;
+            v5 = v5 >> 1;
+            v4 = v4 + v10;
+            v0 = v0 & v12;
+            v4 = v4 + v5;
+            v6[0] = v4;
+            v9 = v9 >> 1;
+            v8 = v8 + v0;
+            v8 = v8 + v9;
+            v6[1] = v8;
+            v6 += 2;
+        }
+        break;
+    case 3:
+        v7 -= 3;
+        for (i = 0; i < 8; i++) {
+            __dcbt(v7, v3);
+            v5 = *(u32 *)(v7 + 4);
+            v4 = __lwbrx(v7, 0);
+            v4 = __rlwimi(v4, v5, 24, 8, 31);
+            v9 = *(u32 *)(v7 + 8);
+            v10 = v4 ^ v5;
+            v8 = v5 << 24;
+            v8 = (v8 & 0xFF000000) | (v9 >> 8);
+            v4 = v4 & v5;
+            v5 = v10 & v11;
+            v10 = v10 & v12;
+            v0 = v8 ^ v9;
+            v8 = v8 & v9;
+            v9 = v0 & v11;
+            v5 = v5 >> 1;
+            v4 = v4 + v10;
+            v0 = v0 & v12;
+            v4 = v4 + v5;
+            v6[0] = v4;
+            v9 = v9 >> 1;
+            v8 = v8 + v0;
+            v8 = v8 + v9;
+            v6[1] = v8;
+            v7 += v3;
+            v6 += 2;
+        }
+        break;
+    }
 }
+#pragma pop
 
 #pragma push
 #pragma cplusplus off
