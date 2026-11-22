@@ -78,7 +78,6 @@ SoundArchivePlayer::SoundArchivePlayer() :
 	detail::DisposeCallbackManager::GetInstance().RegisterDisposeCallback(this);
 }
 
-
 SoundArchivePlayer::SeqNoteOnCallback::~SeqNoteOnCallback() {}
 SoundArchivePlayer::WsdCallback::~WsdCallback() {}
 
@@ -600,7 +599,7 @@ SoundPlayer &SoundArchivePlayer::GetSoundPlayer(u32 playerId)
 /* SoundArchivePlayer::GetSoundPlayer(char const *)
  * ([R89JEL]:/bin/RVL/Debug/mainD.MAP:14216)
  */
-DECOMP_FORCE(NW4RAssertPointerNonnull_String(mSoundArchive));
+
 #endif
 
 void const *SoundArchivePlayer::detail_GetFileAddress(u32 fileId) const
@@ -704,8 +703,7 @@ void const *SoundArchivePlayer::GetGroupAddress(u32 groupId) const
 
 #if 0
 // SoundArchivePlayer::SetGroupAddress ([R89JEL]:/bin/RVL/Debug/mainD.MAP:14220)
-DECOMP_FORCE("Failed to SoundArchivePlayer::SetGroupAddress because group "
-             "table is not allocated.\n");
+
 #endif
 
 void SoundArchivePlayer::SetGroupAddress(u32 id, const void* pAddr)
@@ -746,20 +744,13 @@ void SoundArchivePlayer::SetGroupWaveDataAddress(u32 id, const void* pAddr)
 /* SoundArchivePlayer::SetGroupWaveDataAddress
  * ([R89JEL]:/bin/RVL/Debug/mainD.MAP:14222)
  */
-DECOMP_FORCE(NW4RAssertHeaderClampedLValue_String(groupId));
-DECOMP_FORCE("Failed to SoundArchivePlayer::SetGroupWaveDataAddress because "
-             "group table is not allocated.\n");
 
 // SoundArchivePlayer::SetFileAddress ([R89JEL]:/bin/RVL/Debug/mainD.MAP:14224)
-DECOMP_FORCE("Failed to SoundArchivePlayer::SetFileAddress because file table "
-             "is not allocated.\n");
 
 /* SoundArchivePlayer::SetFileWaveDataAddress
  * ([R89JEL]:/bin/RVL/Debug/mainD.MAP:14226)
  */
-DECOMP_FORCE(NW4RAssertHeaderClampedLValue_String(fileId));
-DECOMP_FORCE("Failed to SoundArchivePlayer::SetFileWaveDataAddress because "
-             "file table is not allocated.\n");
+
 #endif
 
 void const *SoundArchivePlayer::GetFileAddress(u32 fileId) const
@@ -1428,7 +1419,7 @@ void SoundArchivePlayer::UpdateCommonSoundParam(
 /* SoundArchivePlayer::LoadGroup(u32, SoundMemoryAllocatable *, u32)
  * ([R89JEL]:/bin/RVL/Debug/mainD.MAP:14234)
  */
-DECOMP_FORCE(NW4RAssertAligned_String(loadBlockSize, 32));
+
 #endif
 
 bool SoundArchivePlayer::LoadGroup(u32 id, SoundMemoryAllocatable* pAllocatable,

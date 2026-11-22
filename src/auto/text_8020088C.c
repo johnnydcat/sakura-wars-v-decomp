@@ -6,7 +6,6 @@ const char lbl_80574780[5] = "stop";
 const char lbl_80574788[8] = "destroy";
 #pragma explicit_zero_data on
 const char lbl_80574790[4] = "";
-#pragma explicit_zero_data reset
 /* the fade constants are named objects (read in this order, not folded into literals) */
 const volatile f32 lbl_80574794 = 100.0f;
 const volatile f32 lbl_80574798 = 1.0f;
@@ -38,13 +37,6 @@ struct DelObj : ObjBase {
 
 #pragma cplusplus reset
 
-s32 fn_802007B8(s32 arg0);
-
-s32 fn_80200808(s32 arg0, s32 arg1);
-
-#pragma cplusplus off
-void * fn_8020088C(void *arg0, M2C_UNK arg1);
-#pragma cplusplus reset
 void *fn_8020088C(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
     void fn_80200950();
@@ -57,9 +49,6 @@ void *fn_8020088C(void *arg0, M2C_UNK arg1) {
     return arg0;
 }
 
-#pragma cplusplus off
-void * fn_802008E4(void *arg0, s32 arg1);
-#pragma cplusplus reset
 void *fn_802008E4(void *arg0, s32 arg1) {
     M2C_UNK fn_80093D04(void *, s32);
     M2C_UNK fn_80017884(void *);
@@ -76,10 +65,7 @@ void *fn_802008E4(void *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma dont_inline on
-#pragma cplusplus off
 void fn_80200950(void *arg0);
-#pragma cplusplus reset
 void fn_80200950(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x94) = 0;
     M2C_FIELD(arg0, s32 *, 0x98) = 0;
@@ -103,11 +89,7 @@ extern "C" void fn_80200960(void *arg0, void *) {
     M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 4) & 0xFFFF0000;
 }
 #pragma cplusplus reset
-#pragma dont_inline off
 
-#pragma cplusplus off
-void fn_802009E8(void *arg0);
-#pragma cplusplus reset
 void fn_802009E8(void *arg0) {
 void *fn_80095D1C(s32); void fn_800B6C20(void *); void fn_800B8B6C(void *, f32); s32 fn_801D5200(void *, f32 *);
 f32 sp8; f32 temp; s32 flags;
@@ -121,9 +103,6 @@ fn_800B8B6C(M2C_FIELD(arg0, void **, 0x98), lbl_80574794 * (temp * lbl_8057479C)
 fn_800B6C20(M2C_FIELD(arg0, void **, 0x98));
 }
 
-#pragma cplusplus off
-void fn_80200A78(void *arg0);
-#pragma cplusplus reset
 void fn_80200A78(void *arg0) {
     M2C_UNK fn_800179FC(void *, const char *, ...);
     void *fn_8001787C(s32);
@@ -190,9 +169,6 @@ void fn_80200A78(void *arg0) {
     }
 }
 
-#pragma cplusplus off
-void fn_80200C04(void *arg0, M2C_UNK arg1);
-#pragma cplusplus reset
 void fn_80200C04(void *arg0, M2C_UNK arg1) {
     void fn_80200960(void *, void *);
     void fn_80200950();
@@ -205,9 +181,6 @@ void fn_80200C04(void *arg0, M2C_UNK arg1) {
     fn_8009429C(arg0, &sp8);
 }
 
-#pragma cplusplus off
-void fn_80200C4C(void *arg0);
-#pragma cplusplus reset
 void fn_80200C4C(void *arg0) {
     M2C_UNK fn_8009429C(void *, s32 *);
     s32 sp8;
@@ -269,11 +242,7 @@ void fn_80200CD4(void) {
 __declspec(section ".ctors") static void (*const lbl_803B3184)(void) = fn_80200CD4;
 #pragma force_active reset
 
-#pragma push
-#pragma cplusplus off
-#pragma explicit_zero_data on
 __declspec(section ".rodata") char lbl_803C9090[48] = 
     "File load fail\0"
     "def+ADV/FURO\0"
     "ADV_FURO_SUBARU.BFX";
-#pragma pop

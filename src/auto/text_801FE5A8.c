@@ -28,14 +28,7 @@ extern u8 lbl_8043B948[16];
 extern char lbl_803C8DD8[];
 #pragma cplusplus on
 struct VChild { u8 pad[0x10]; virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual u64 get(); };
-struct VCtrl801FED8C {
-    u8 pad[0x10];
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14();
-    virtual u64 get();
-};
+
 extern "C" M2C_UNK fn_80017824(void*,M2C_UNK);
 extern "C" M2C_UNK fn_80017884(void*);
 extern "C" s32 fn_800B4718(u64*);
@@ -185,7 +178,6 @@ extern "C" void *fn_801FE5A8(void *arg0) {
 
 extern "C" void *fn_801FEBB8(void *arg0,s32 arg1) {
 
-
 extern s32 lbl_80570020;
 extern s32 lbl_80570024;
 extern s32 lbl_80570028;
@@ -205,9 +197,7 @@ obj=M2C_FIELD(arg0,VChild**,100); g=obj->get(); lbl_80570034=fn_800B4718(&g)!=0;
 fn_80017824(arg0,0);if(arg1>0)fn_80017884(arg0);
 } return arg0; }
 
-#pragma push
 #pragma opt_common_subs off
-#pragma opt_propagation off
 extern "C" void fn_801FED8C(void *arg0) {
     void *self = arg0;
     CriWork801FED8C *w;
@@ -318,16 +308,11 @@ extern "C" void fn_801FED8C(void *arg0) {
     }
 }
 #pragma cplusplus off
-void *fn_801FEBB8(void *arg0,s32 arg1);
-void fn_801FED8C(void *arg0);
+
 void fn_801FF164(void);
-#pragma cplusplus reset
-#pragma cplusplus off
 #pragma cplusplus reset
 void *lbl_80409E90[0xE] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_801FEBB8, (void *)fn_801FED8C, (void *)fn_803ABC64, (void *)fn_803ABC68, (void *)fn_803ABC6C, (void *)fn_801FF164, (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_800074F8 };
 
-
-#pragma pop
 #pragma cplusplus reset
 void fn_801FF160(void *arg0) {
 
@@ -342,17 +327,7 @@ void fn_801FF164(void) {
 NameEntryTable lbl_8044BB58;
 #define lbl_8044BB58 lbl_8044BB58.e
 
-static inline void NameEntry_init(char *name, s32 id, s32 flag, NameEntry *e) {
-    e->name = name;
-    e->id = id;
-    e->flag = flag;
-}
-
-#pragma use_lmw_stmw on
-#pragma use_lmw_stmw on
 #pragma opt_propagation off
-#pragma global_optimizer off
-#pragma global_optimizer on
 void fn_801FF168(void)
 {
   extern char lbl_803C8DD8[];
@@ -388,14 +363,10 @@ void fn_801FF168(void)
   lbl_8044BB58[6].id = 7;
   lbl_8044BB58[6].flag = 1;
 }
-#pragma global_optimizer off
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B3178)(void) = (void (*)(void))fn_801FF168;
 #pragma force_active reset
 
-#pragma push
-#pragma cplusplus off
-#pragma explicit_zero_data on
 __declspec(section ".rodata") char lbl_803C8DD8[496] = 
     "Adv Debug Main Menu\0"
     "Debug Package\0"
@@ -438,10 +409,7 @@ __declspec(section ".rodata") char lbl_803C8DD8[496] =
     "DIANA  \0"
     "SUBARU \0"
     "RATCHET\0\0\0\0\0";
-#pragma pop
 
-#pragma push
-#pragma cplusplus off
 s32 lbl_80570020 = 0;
 s32 lbl_80570024 = 0;
 s32 lbl_80570028 = 0;
@@ -449,4 +417,3 @@ s32 lbl_8057002C = 0;
 s32 lbl_80570030 = 0;
 s32 lbl_80570034 = 0;
 s32 lbl_80570038 = 0;
-#pragma pop

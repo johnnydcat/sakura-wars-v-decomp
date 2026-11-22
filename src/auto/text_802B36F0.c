@@ -11,13 +11,9 @@ s8 lbl_80570229 = 0;
 /* nothing in the game calls most of these (nw4r::ut::TextWriterBase<char>/<wchar_t> instantiations), but the game
    kept them: keep them from being dead-stripped */
 #pragma force_active on
-#pragma push
-#pragma always_inline on
-#pragma fp_contract off
 static inline f32 WriterScale7CB0(f32 value, f32 scale) { return value * scale; }
 static inline f32 WriterAdvance7CB0(s32 value, f32 scale) { return (f32)-value * scale; }
-#pragma pop
-typedef struct TextureState3470 { s32 kind; u32 image; s32 wrapS,wrapT; } TextureState3470;
+
 #include "stdarg.h"
 typedef struct ColorBytes2B { u8 r,g,b,a; } ColorBytes2B;
 typedef union Color2B { u32 value; ColorBytes2B c; } Color2B;
@@ -31,41 +27,9 @@ typedef struct TextState2B {
  f32 width;
  void *font;
 } TextState2B;
-static inline void CopyColor2B(ColorBytes2B *d,const ColorBytes2B *s) {
- d->r=s->r;d->g=s->g;d->b=s->b;d->a=s->a;
-}
-static inline void UpdateTextColors2B(TextState2B *s) {
- CopyColor2B(&s->colors[2].c,&s->colors[6].c);
- CopyColor2B(&s->colors[3].c,s->gradient!=1?&s->colors[6].c:&s->colors[7].c);
- CopyColor2B(&s->colors[4].c,s->gradient!=2?&s->colors[6].c:&s->colors[7].c);
- CopyColor2B(&s->colors[5].c,s->gradient==0?&s->colors[6].c:&s->colors[7].c);
- s->colors[2].c.a=(s->colors[2].c.a*s->alpha)/255;
- s->colors[3].c.a=(s->colors[3].c.a*s->alpha)/255;
- s->colors[4].c.a=(s->colors[4].c.a*s->alpha)/255;
- s->colors[5].c.a=(s->colors[5].c.a*s->alpha)/255;
-}
+
 #pragma cplusplus on
-struct Font802B3340 {
-virtual void v0();
-virtual void v1();
-virtual void v2();
-virtual void v3();
-virtual void v4();
-virtual void v5();
-virtual void v6();
-virtual void v7();
-virtual void v8();
-virtual void v9();
-virtual void v10();
-virtual void v11();
-virtual void v12();
-virtual void v13();
-virtual void v14();
-virtual void v15();
-virtual void v16();
-virtual void v17();
-virtual void glyph(void *,s32);
-};
+
 struct Font802B6110 {
 virtual s32 v0();
 virtual s32 v1();
@@ -82,21 +46,7 @@ virtual s32 v11();
 virtual s32 v12();
 virtual s32 v13();
 };
-struct Font802B75C0 {
-virtual s32 v0(); virtual s32 v1(); virtual s32 v2(); virtual s32 v3();
-virtual s32 v4(); virtual s32 v5(); virtual s32 v6(); virtual s32 v7();
-virtual s32 v8(); virtual s32 v9(); virtual s32 v10(); virtual s32 v11();
-virtual s32 v12(); virtual s32 v13(); virtual s32 v14(); virtual s32 v15();
-virtual s32 charWidth(u16);
-};
-struct TagProc802B75C0 {
-virtual void v0(); virtual void v1();
-virtual s32 calcRect(f32 *rect, u16 code, void *ctx);
-};
-struct Reader802B75C0 {
-const char *pos;
-u16 (Reader802B75C0::*next)();
-};
+
 struct Reader4C60 { const char *p; u16 (Reader4C60::*next)(); };
 struct Font4C60 {
 virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -115,7 +65,6 @@ extern "C" Reader4C60 fn_80293280(void *);
 #pragma cplusplus reset
 
 extern const f32 lbl_80575240, lbl_80575244;
-
 
 typedef struct {
     s32 v[16];
@@ -141,47 +90,17 @@ typedef struct {
 } Obj802B42E0;
 
 typedef struct {
-    s32 v[7];
-} Vec7_802B47E0;
-
-typedef struct {
     s32 v[2];
 } Pair802B47E0;
 
-
-#pragma global_optimizer off
-#pragma dont_inline off
-#pragma cplusplus off
-
 M2C_UNK __ct__Q34nw4r2ut10CharWriterFv(TextState2B *s);
-#pragma dont_inline on
-#pragma global_optimizer reset
 
 M2C_UNK __dt__Q44nw4r2ut10CharWriter12ColorMappingFv(void *arg0, s32 arg1);
 
-f32 GetFontWidth__Q34nw4r2ut10CharWriterCFv(void *arg0);
-#pragma cplusplus on
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" f32 GetFontHeight__Q34nw4r2ut10CharWriterCFv(void *arg0);
-#pragma cplusplus reset
 f32 GetFontAscent__Q34nw4r2ut10CharWriterCFv(void *arg0);
-#pragma cplusplus on
-#pragma cplusplus reset
 
-#pragma cplusplus on
 #pragma fp_contract off
-extern "C" f32 Print__Q34nw4r2ut10CharWriterFUs(void *arg0,s32 arg1);
-
-#pragma cplusplus on
-#pragma push
-#pragma fp_contract off
-#pragma global_optimizer off
-extern "C" void PrintGlyph__Q34nw4r2ut10CharWriterFfffRCQ34nw4r2ut5Glyph(void *arg0,void *arg1,f32 x,f32 y,f32 z);
-#pragma pop
-#pragma cplusplus reset
-#pragma cplusplus reset
+f32 Print__Q34nw4r2ut10CharWriterFUs(void *arg0,s32 arg1);
 
 void *fn_802B36F0(void *arg0) {
     M2C_UNK __ct__Q34nw4r2ut10CharWriterFv();
@@ -231,7 +150,6 @@ void fn_802B37B0(void *arg0, f32 farg0) {
     M2C_FIELD(arg0, f32 *, 0x54) = farg0 - (f * m);
 }
 
-#pragma opt_lifetimes off
 f32 fn_802B3840(const void *arg0) {
     s32 var_r3;
     void *temp_r0;
@@ -251,11 +169,9 @@ f32 fn_802B3840(const void *arg0) {
     temp = f * m;
     return M2C_FIELD(arg0, f32 *, 0x54) + temp;
 }
-#pragma opt_lifetimes reset
 
 #pragma push
 #pragma opt_propagation off
-#pragma scheduling 750
 f32 fn_802B38C0(const Obj802B42E0 *arg0, char *fmt, ...) {
 extern void *lbl_80570218;
 extern s32 lbl_8056F5D8;
@@ -579,7 +495,6 @@ __dt__Q44nw4r2ut10CharWriter12ColorMappingFv(&obj, 0);
 }
 #pragma opt_propagation reset
 
-#pragma opt_lifetimes off
 void fn_802B3EC0(Obj802B42E0 *arg0, s32 arg1, char *fmt, void *ap) {
     extern void *lbl_80570218;
     extern s32 lbl_8056F5D8;
@@ -681,9 +596,6 @@ void fn_802B3EC0(Obj802B42E0 *arg0, s32 arg1, char *fmt, void *ap) {
     __dt__Q44nw4r2ut10CharWriter12ColorMappingFv(&obj, 0);
 }
 
-#pragma opt_lifetimes reset
-
-#pragma global_optimizer reset
 f32 fn_802B4040(const Obj802B42E0 *arg0, s32 arg1, s32 arg2) {
 void fn_802B5230();
 extern const f32 lbl_80575244;
@@ -711,8 +623,6 @@ obj.tail.unk60 = arg0->tail.unk60;
 __dt__Q44nw4r2ut10CharWriter12ColorMappingFv(&obj, 0);
 return rect[2] - rect[0];
 }
-#pragma push
-#pragma scheduling 750
 f32 fn_802B4190(const Obj802B42E0 *arg0, s32 arg1, s32 arg2) {
 void fn_802B5230();
 extern const f32 lbl_80575244;
@@ -740,7 +650,6 @@ obj.tail.unk60 = arg0->tail.unk60;
 __dt__Q44nw4r2ut10CharWriter12ColorMappingFv(&obj, 0);
 return rect[3] - rect[1];
 }
-#pragma pop
 #pragma scheduling off
 #pragma global_optimizer off
 void fn_802B42E0(Obj802B42E0 *arg0,f32 *out,s32 text,s32 count) {
@@ -1065,7 +974,7 @@ f32 fn_802B4B00(Obj802B42E0 *arg0, char *arg1, s32 arg2) {
 }
 
 #pragma cplusplus on
-extern "C" M2C_UNK __dt__Q44nw4r2ut10CharWriter12ColorMappingFv(void *, s32);
+
 extern "C" M2C_UNK fn_802B4C60(void *a0, void *a1, void *a2, s32 len) {
 extern const f32 lbl_80575240;
 extern const f32 lbl_80575244;
@@ -1200,9 +1109,7 @@ out[3]=out[3]<box[3]?box[3]:out[3];
 
 f32 fn_802B5B50(Obj802B42E0 *, f32 *, f32 *, s32, s32);
 #pragma push
-#pragma fp_contract off
 #pragma cplusplus on
-#pragma dont_inline off
 extern "C" f32 fn_802B5340(void *arg0, char *str, s32 len, s32 keepY) {
 extern const f32 lbl_80575240;
 extern const f32 lbl_80575244;
@@ -1407,7 +1314,6 @@ return result;
 }
 #pragma pop
 
-#pragma fp_contract off
 f32 fn_802B5B50(Obj802B42E0 *arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 arg4) {
 void fn_802B5230();
 M2C_UNK fn_802B4C60(void *, void *, void *, s32);
@@ -1530,7 +1436,6 @@ if((u32)(arg0->tail.unk5C&0x300)==0x300) M2C_FIELD(arg0,f32 *,0x30)=*arg2;
 else M2C_FIELD(arg0,f32 *,0x30)=*arg2+GetFontAscent__Q34nw4r2ut10CharWriterCFv(arg0);
 return width;
 }
-#pragma fp_contract reset
 s32 fn_802B6030(void *arg0, s32 arg1, s32 arg2) {
     return arg2 == (M2C_FIELD(arg0, s32 *, 0x5C) & arg1);
 }
@@ -1605,7 +1510,6 @@ f32 fn_802B61A0(const void *arg0) {
 
 #pragma push
 #pragma opt_propagation off
-#pragma scheduling 750
 f32 fn_802B6220(const Obj802B42E0 *arg0, char *fmt, ...) {
 extern void *lbl_80570220;
 extern s32 lbl_8056F5DC;
@@ -1717,7 +1621,6 @@ return rect[2] - rect[0];
 
 #pragma push
 #pragma opt_propagation off
-#pragma scheduling 750
 f32 fn_802B6430(const Obj802B42E0 *arg0, char *fmt, ...) {
 extern void *lbl_80570220;
 extern s32 lbl_8056F5DC;
@@ -1829,7 +1732,6 @@ return rect[3] - rect[1];
 
 #pragma push
 #pragma opt_propagation off
-#pragma scheduling 750
 void fn_802B6640(const Obj802B42E0 *arg0, void *arg1, char *fmt, ...) {
 extern void *lbl_80570220;
 extern s32 lbl_8056F5DC;
@@ -1932,9 +1834,6 @@ __dt__Q44nw4r2ut10CharWriter12ColorMappingFv(&obj, 0);
 }
 #pragma pop
 
-#pragma push
-#pragma opt_propagation off
-#pragma scheduling 750
 void fn_802B6820(Obj802B42E0 *arg0, s32 arg1, char *fmt, void *ap) {
     extern void *lbl_80570220;
     extern s32 lbl_8056F5DC;
@@ -2035,7 +1934,6 @@ void fn_802B6820(Obj802B42E0 *arg0, s32 arg1, char *fmt, void *ap) {
     ((M2C_UNK (*)(void *, s32, char *, s32))fn_802B7B90)(&obj, arg1, buf, n);
     __dt__Q44nw4r2ut10CharWriter12ColorMappingFv(&obj, 0);
 }
-#pragma pop
 
 f32 fn_802B69A0(const Obj802B42E0 *arg0, s32 arg1, s32 arg2) {
 void fn_802B7B90();
@@ -2549,9 +2447,7 @@ out[3]=out[3]<box[3]?box[3]:out[3];
 
 f32 fn_802B84E0(Obj802B42E0 *, f32 *, f32 *, s32, s32);
 #pragma push
-#pragma fp_contract off
 #pragma cplusplus on
-#pragma dont_inline off
 extern "C" f32 fn_802B7CB0(void *arg0, char *str, s32 len, s32 keepY) {
 extern const f32 lbl_80575240;
 extern const f32 lbl_80575244;
@@ -2883,18 +2779,12 @@ s32 fn_802B89C0(void *arg0, s32 arg1, s32 arg2) {
     return arg2 == (M2C_FIELD(arg0, s32 *, 0x5C) & arg1);
 }
 
-
-#pragma cplusplus off
 const f32 lbl_80575250 = 0.5f;
-#pragma cplusplus reset
 
 /* ---- 0x802B89E0: static initializer of this file (was auto/text_802B89E0.c) ---- */
-#pragma cplusplus off
 u8 lbl_804A65D0[0xC] = { 0 };
 u8 lbl_804A65DC[0xC] = { 0 };
 
-#pragma push
-#pragma pool_data off
 void fn_802B89E0(void) {
     M2C_UNK __register_global_object(void *, void *, void *);
     M2C_UNK fn_802B1990(void *);
@@ -2918,14 +2808,7 @@ void fn_802B89E0(void) {
         lbl_80570229 = 1;
     }
 }
-#pragma pop
-#pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B31CC)(void) = fn_802B89E0;
-#pragma force_active reset
 
-#pragma push
-#pragma cplusplus off
-#pragma explicit_zero_data on
 s32 lbl_8056F5D8 = 256;
 s32 lbl_8056F5DC = 256;
-#pragma pop

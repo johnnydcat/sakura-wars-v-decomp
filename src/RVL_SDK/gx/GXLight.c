@@ -219,8 +219,6 @@ void GXLoadLightObjImm(const GXLightObj* lt_obj, GXLightID light) {
     gx->bpSentNot = GX_TRUE;
 }
 
-#pragma optimizewithasm reset
-
 void GXSetChanAmbColor(GXChannelID chan, GXColor amb_color) {
     u32 reg = 0, rgb, colIdx;
     switch (chan) {

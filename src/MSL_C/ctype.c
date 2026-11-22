@@ -1,9 +1,8 @@
 /* ctype.c: MSL's character classification tables (.rodata 0x803C9858-0x803C9C58: the C locale's ctype,
    lower and upper maps); the file has no code in this game. */
-typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef short s16;
-typedef unsigned long u32; typedef long s32; typedef float f32; typedef double f64;
+   
+typedef unsigned long u32;   
 #pragma force_active on   /* objects nothing references by name must survive the linker's dead-stripping */
-#pragma explicit_zero_data on
 
 const u32 lbl_803C9858[128] = {
     0x00040004, 0x00040004, 0x00040004, 0x00040004, 0x00040106, 0x01040104, 0x01040104, 0x00040004,

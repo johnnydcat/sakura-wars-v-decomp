@@ -66,7 +66,6 @@
 #define H4_TYPE_COMMAND			1
 #define H4_TYPE_ACL_DATA		2
 #define H4_TYPE_SCO_DATA		3
-#define H4_TYPE_EVENT			4
 
 #undef STREAM_TO_UINT16
 
@@ -107,10 +106,6 @@ typedef struct
  */
 
 // forgotten to be given internal linkage? these aren't used anywhere else
-extern void hcisu_h2_usb_cback(UINT8, INT8);
-extern UINT16 hcisu_h2_receive_msg(UINT16, tHCISU_H2_CB *p_cb);
-extern void hcisu_h2_send_msg_now(tHCISU_H2_CB *cb, HC_BT_HDR *p_msg);
-extern void hcisu_h2_send_msg(tHCISU_H2_CB *p_cb, HC_BT_HDR *p_msg);
 
 /*******************************************************************************
  * variables

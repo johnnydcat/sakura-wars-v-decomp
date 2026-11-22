@@ -22,7 +22,6 @@ void fn_802011B4(s32 arg0);
 void fn_802011F4(s32 arg0);
 void fn_80201234(s32 arg0);
 typedef struct { u32 id; void (*fn)(s32); const char *name; } Cmd80200D74;
-#pragma push
 #pragma readonly_strings on
 const Cmd80200D74 lbl_803C90D8[20] = {
     { 0x10000000, fn_80200D74, "message" },
@@ -47,11 +46,8 @@ const Cmd80200D74 lbl_803C90D8[20] = {
     { 0x10140000, fn_80201234, "move" },
 };
 const u16 lbl_803C91C8[20] = { 0x1000, 0x1003, 0x1004, 0x1005, 0x100B, 0x1007, 0x1008, 0x1006, 0x100A, 0x100C, 0x1002, 0x100D, 0x1009, 0x100E, 0x100F, 0x1011, 0x1012, 0x1013, 0x1014, 0x0 };
-#pragma pop
 const u16 lbl_80574830[4] = { 0x1000, 0x1002, 0x0, 0x0 };
-extern const f32 lbl_8057486C, lbl_80574870;
-typedef struct { s32 hi; s32 lo; } Pair;
-typedef union { u64 v; Pair i; } Word;
+
 typedef struct { union { f32 f; s32 i; } value; void *obj; s32 unk8; s32 unkC; s32 type; } Variant;
 
 #pragma cplusplus on
@@ -81,83 +77,7 @@ extern "C" M2C_UNK fn_80094348(s32, s32);
 extern "C" s32 fn_80095D1C(s32);
 #pragma cplusplus reset
 
-
-
-#pragma always_inline on
-static inline u32 fn_getFlag8000(void *obj) {
-    return M2C_FIELD(obj, u32 *, 4) & 0x8000;
-}
-#pragma always_inline reset
-
 M2C_UNK fn_8037D0E8(void *, s32);
-s32 strlen(s8 *);
-void *fn_803ACD98(void *, s8 *, s32, s32);
-
-static inline void RcStr_Release(void **pstr) {
-    void *str = *pstr;
-    if (str != NULL && --M2C_FIELD(str, s32 *, 8) == 0) {
-        fn_8037D0E8(str, 0);
-    }
-}
-
-static inline void RcStr_Set(void **pstr, s8 *s) {
-    s32 len;
-    if (s != NULL && *s != 0) {
-        void *r;
-        len = strlen(s);
-        if (s == NULL || len <= 0) {
-            r = NULL;
-        } else {
-            r = fn_803ACD98(pstr, s, len, 0);
-        }
-        *pstr = r;
-    } else {
-        *pstr = NULL;
-    }
-}
-
-static inline void RcStr_Assign(void **pstr, s8 *s) {
-    RcStr_Release(pstr);
-    RcStr_Set(pstr, s);
-}
-
-static inline void RcStr_Init(void **pstr, s8 *s) {
-    void *r;
-    s32 len;
-    if (s != NULL && *s != 0) {
-        len = strlen(s);
-        if (s == NULL || len <= 0) {
-            r = NULL;
-        } else {
-            r = fn_803ACD98(pstr, s, len, 0);
-        }
-    } else {
-        r = NULL;
-    }
-    *pstr = r;
-}
-
-static inline void RcStr_InitFlag(void **pstr, s8 *s) {
-    void *r;
-    s32 len;
-    u32 flag;
-
-    flag = s != NULL;
-    if (flag != 0) {
-        flag = *s != 0;
-    }
-    if (flag != 0) {
-        len = strlen(s);
-        if (s == NULL || len <= 0) {
-            r = NULL;
-        } else {
-            r = fn_803ACD98(pstr, s, len, 0);
-        }
-    } else {
-        r = NULL;
-    }
-    *pstr = r;
-}
 
 #pragma cplusplus on
 extern "C" { static inline void CallObjV08(void *p, s32 a) { ((ObjBase10 *) p)->v08(a); } }
@@ -742,7 +662,6 @@ void fn_80201F28(void *arg0) {
     }
 }
 
-#pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C" void fn_80202154(void *);
 extern "C" M2C_UNK fn_800A40AC(void *, void *);
@@ -785,7 +704,6 @@ extern "C" void *fn_80201FF8(u8 *arg0, s32 arg1) {
     return arg0;
 }
 #pragma cplusplus reset
-#pragma use_lmw_stmw reset
 
 void fn_802020D4(void *arg0) {
     void fn_8006AADC(void);
@@ -806,8 +724,6 @@ void fn_802020D4(void *arg0) {
     }
 }
 
-#pragma push
-#pragma opt_propagation off
 void fn_80202154(void *arg0) {
 void fn_8006AAF0(void);
 void fn_80095C58(s32, const char *, s32);
@@ -821,7 +737,6 @@ child=M2C_FIELD(arg0, void **, 0x3C);
 if(child != NULL) M2C_FIELD(child,u32*,0x18)&=0xF10F7FFF;
 }
 }
-#pragma pop
 void fn_802021D8(s32 arg0) {
     void *fn_8001787C(s32);
     M2C_UNK fn_80201274(void *, s32);
@@ -844,7 +759,6 @@ void fn_80202218(s32 arg0) {
     }
 }
 
-#pragma dont_inline on
 void fn_80202258(void) {
     void fn_802020D4(void *);
     extern s32 lbl_80570040;
@@ -865,113 +779,4 @@ void fn_8020226C(void) {
 
 void * fn_80202280(void *arg0, s32 arg1);
 
-#pragma dont_inline off
-
-void * fn_80202344(void *arg0, s32 arg1);
-
-void fn_802023F0(void *arg0);
-
-#pragma use_lmw_stmw on
-#pragma cplusplus on
-extern "C" M2C_UNK fn_8020244C(void *arg0);
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-
-void fn_802025B8(void *arg0, u32 arg1, u16 arg2);
-
-void fn_80202628(void *arg0, u32 arg1);
-
-#pragma function_align 4
-void fn_802026A8(void *arg0, void *arg1);
-#pragma function_align reset
-
-void fn_80202730(void *arg0);
-
-void fn_80202744(void *arg0, s32 arg1);
-
-void fn_80202790(void *arg0);
-
-s32 fn_802027D4(void *arg0, s32 arg1);
-
-void fn_80202838(void *arg0);
-
-void fn_80202930(u8 *arg0);
-
-void fn_802029A8(s32 arg0);
-
-void fn_802029FC(s32 arg0, s32 arg1);
-
-#pragma global_optimizer off
-void fn_802030EC(void *arg0, void *arg1);
-#pragma global_optimizer reset
-
-#pragma global_optimizer off
-void fn_80203208(void *arg0,void *arg1);
-
-void fn_80203324(s32 arg0);
-
-#pragma global_optimizer reset
-f32 fn_80203544(void *arg0, void *arg1, void *arg2);
-f32 fn_80203464(void *arg0, s32 arg1, s32 arg2);
-
-f32 fn_80203544(void *arg0, void *arg1, void *arg2);
-
-#pragma push
-#pragma opt_common_subs off
-void fn_80203600(void *arg0, s32 arg1);
-#pragma pop
-
-#pragma cplusplus on
-extern "C" { static inline void CallObjV34(void *p) { ((ObjBase10 *) p)->v34(); } }
-#pragma cplusplus reset
-
-#pragma push
-#pragma global_optimizer off
-void fn_80203768(void *arg0);
-#pragma pop
-
-#pragma use_lmw_stmw on
-void fn_8020396C(void *arg0, void *arg1, s8 *arg2);
-#pragma use_lmw_stmw reset
-#pragma use_lmw_stmw on
-#pragma dont_inline on
-void fn_80203AE8(void *arg0);
-#pragma cplusplus on
-#pragma cplusplus reset
-#pragma cplusplus on
-#pragma cplusplus reset
-#pragma dont_inline reset
-
-void fn_80203EC4(void *arg0);
-
-void fn_80203F10(void *arg0);
-
-s32 fn_80092B6C(u64);
-s32 fn_80092B34(u64);
-static inline f32 Menu_FrameDelta(void) {
-    extern u32 lbl_8043B210[];
-    return (f32)lbl_8043B210[0] * M2C_FIELD(lbl_8043B210,f32*,0x44);
-}
-static inline s32 Menu_Trigger(void *self, u64 mask) {
-    if (M2C_FIELD(self, u32 *, 4) & 0x400) return 0;
-    return fn_80092B6C(mask);
-}
-static inline s32 Menu_Repeat(void *self, u64 mask) {
-    if (M2C_FIELD(self, u32 *, 4) & 0x400) return 0;
-    return fn_80092B34(mask);
-}
-
-#pragma push
-#pragma opt_common_subs off
-void fn_80204020(void *arg0);
-#pragma pop
-
-void fn_802054BC(s32 arg0);
-
-void fn_8020552C(s16 arg0, s32 arg1, s32 arg2);
-
-
-#pragma push
-#pragma cplusplus off
 s32 lbl_80570040 = 0;
-#pragma pop

@@ -44,4 +44,3 @@ void fn_802B2420(void) {
 
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B31C0)(void) = (void (*)(void))fn_802B2420;
-#pragma force_active reset

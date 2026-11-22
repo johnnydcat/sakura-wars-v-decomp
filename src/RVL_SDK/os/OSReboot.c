@@ -4,7 +4,6 @@
 #define __OSBootDol fn_8034E630
 #include "revolution/os.h"
 
-extern OSExecParams __OSRebootParams;
 extern u32 __OSNextPartitionType;
 vu32 __OSLaunchPartitionType : 0x80003194;
 static void* SaveStart = NULL;

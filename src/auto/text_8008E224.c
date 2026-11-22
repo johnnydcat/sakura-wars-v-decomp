@@ -11,9 +11,6 @@ void *fn_8008E224(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
     M2C_UNK fn_8009518C(void *, void *);
 
-
-    
-
     fn_80093C3C(arg0, arg1, 0x120);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803EA568;
     M2C_FIELD(arg0, f32 *, 0x9C) = 1.0f;
@@ -165,7 +162,6 @@ void fn_8009429C(void *,s32 *);
 void fn_800A6B68(void *,s32,s32);
 M2C_UNK fn_8037D0E8(void *,s32);
 
-
 extern u8 lbl_8043B210[];
 s32 value[5];
 s32 sp10,spC,sp8;
@@ -208,8 +204,6 @@ sp8=0; fn_8009429C(arg0,&sp8);
 break;
 }
 }
-#pragma global_optimizer on
-#pragma fp_contract off
 void fn_8008E838(void *arg0) {
 M2C_UNK fn_80011F1C(s32,f32);
 void fn_8009429C(void *,s32 *);
@@ -379,12 +373,6 @@ extern void fn_800074F8();
 
 extern void fn_80093DC0();
 
-
-
-
-
-
-
 // The file's .data as the game has it. The original is a C++ table {id, name, pointer-to-member} filled at
 // start-up from the PTMF constants after it; the table is const, so mwcc lets the epilogue restores pass its stores.
 __declspec(section ".data") u32 lbl_803EA488[0x3] = { 0x42474D56, 0x6F6C756D, 0x65000000 };
@@ -404,7 +392,6 @@ static Ptmf_8008ED1C lbl_803EA5E4 = { 0x0, 0xFFFFFFFF, (u32)fn_8008EB50 };
 
 extern const Ptmf_8008ED1C lbl_803C9750;
 
-#pragma use_lmw_stmw on
 void fn_8008ED1C(void) {
     ((Ent_8008ED1C *)lbl_803EA4A0)[0].fn = lbl_803EA5A8;
     ((Ent_8008ED1C *)lbl_803EA4A0)[1].fn = lbl_803EA5B4;
@@ -414,14 +401,11 @@ void fn_8008ED1C(void) {
     ((Ent_8008ED1C *)lbl_803EA4A0)[5].fn = lbl_803EA5E4;
     ((Ent_8008ED1C *)lbl_803EA4A0)[6].fn = lbl_803C9750;
 }
-#pragma use_lmw_stmw reset
 
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B30E4)(void) = fn_8008ED1C;
 #pragma force_active reset
 
-#pragma push
-#pragma cplusplus off
 #pragma explicit_zero_data on
 char lbl_8056F368[8] = "loadhsl";
 char lbl_8056F370[8] = "BGMPlay";
@@ -434,4 +418,3 @@ char lbl_8056F398[7] = "Volume";  /* 0x8056F398 */  /* no declaration in owner *
 s32 lbl_8056F3A0 = (s32)&lbl_8056F398;
 char lbl_8056F3A4[7] = "Status";  /* 0x8056F3A4 */  /* no declaration in owner */
 s32 lbl_8056F3AC = (s32)&lbl_8056F3A4;
-#pragma pop

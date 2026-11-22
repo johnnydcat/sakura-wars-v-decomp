@@ -1,6 +1,5 @@
 /* Functions from 0x8007CB78 to 0x8007E770, found by decomp-toolkit. */
 #include "common.h"
-#pragma push /* the file's pragma state at its start, restored for the initialiser */
 extern char lbl_8056F118[], lbl_8056F120[], lbl_8056F128[], lbl_8056F130[], lbl_8056F138[];
 M2C_UNK lbl_803E8AF8[25] = {
     1, (M2C_UNK)lbl_8056F118, 0, 0, 0,
@@ -161,7 +160,6 @@ M2C_FIELD(arg0,u32*,4)&=0xFFFF3FFF;
 #pragma cplusplus reset
 
 #pragma cplusplus on
-#pragma dont_inline on
 extern "C" void fn_8007CEE4(void *arg0, void *arg1) {
     Node8007E *temp_r3;
 
@@ -173,7 +171,6 @@ extern "C" void fn_8007CEE4(void *arg0, void *arg1) {
 }
 #pragma cplusplus reset
 
-#pragma dont_inline reset
 s32 fn_8007CF30(void *arg0, s32 arg1, s32 arg2) {
     void *p;
 
@@ -190,8 +187,6 @@ s32 fn_8007CF30(void *arg0, s32 arg1, s32 arg2) {
     return 0;
 }
 
-#pragma push
-#pragma dont_inline on
 void fn_8007CF80(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8000D810(void *);
     void *e;
@@ -224,7 +219,6 @@ void fn_8007CF80(void *arg0, s32 arg1, s32 arg2) {
         }
     }
 }
-#pragma pop
 
 void fn_8007D044(void *arg0) {
     void fn_8009429C(void *, s32 *);
@@ -247,18 +241,6 @@ void fn_8007D070(void *arg0) {
 }
 
 #pragma opt_propagation off
-#pragma dont_inline off
-#pragma opt_propagation off
-#pragma dont_inline off
-#pragma opt_propagation off
-#pragma dont_inline off
-#pragma opt_propagation off
-#pragma dont_inline off
-#pragma opt_propagation off
-#pragma dont_inline off
-#pragma opt_propagation off
-#pragma dont_inline off
-#pragma auto_inline off
 void fn_8007D0B8(void *arg0){
 void *fn_8001787C(s32);void *fn_8000D760(s32);void *fn_80010E2C(s32,s32);void *fn_80077FA8(void*);
 void *fn_8007747C(void*,void*,s32,s32,s32,s32);void *fn_800AC25C(void*,void*,void*);void *fn_800AE3C4(void*,void*,void*,void*);
@@ -445,9 +427,7 @@ M2C_FIELD(obj,void**,0x538)=0;}
 M2C_FIELD(obj,u32*,4)|=0x8000;resultDone=0;fn_8009429C(obj,&resultDone);break;
 }
 }
-#pragma auto_inline reset
 
-#pragma opt_propagation off
 void fn_8007DF10(void *arg0_) {
     void *fn_8001787C(s32);
     void *fn_8000D760(s32);
@@ -632,7 +612,6 @@ void fn_8007DF10(void *arg0_) {
         break;
     }
 }
-#pragma opt_propagation reset
 void *fn_8007E4F0(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
 
@@ -670,8 +649,6 @@ void fn_8007E5E0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) | 0x80000000);
 }
 
-#pragma dont_inline on
-#pragma function_align 4
 void *fn_8007E5F0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_8001787C(s32);
     void *var_r3;
@@ -696,8 +673,6 @@ void *fn_8007E5F0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(var_r7, s32 *, 0x548) += 1;
     return var_r7;
 }
-#pragma function_align reset
-#pragma dont_inline reset
 
 #pragma cplusplus on
 void fn_8007E6CC(void *arg0, Node8007E *arg1) {
@@ -739,7 +714,6 @@ s32 fn_8007E744(void *arg0, void *arg1) {
     return 0;
 }
 
-#pragma pop
 /* ---- the file's vtables, PTMF constants and static initialiser (was auto/text_8007E770.c) ---- */
 /* C++ source: lbl_803E8AF8 is a {id, name, pointer-to-member} table whose PTMFs were cast from a derived class, so
    mwcc keeps them as .data temporaries copied in by the initialiser (cf. text_801D2668). */
@@ -764,7 +738,6 @@ static Ptmf8007E770 lbl_803E8CA8 = { 0, -1, (u32)fn_8007D0B8 };
 static Ptmf8007E770 lbl_803E8CB4 = { 0, -1, (u32)fn_8007DF10 };
 extern const Ptmf8007E770 lbl_803C9750; /* __ptmf_null */
 
-#pragma use_lmw_stmw on
 void fn_8007E770(void) {
 #define tbl ((Entry8007E770 *)lbl_803E8AF8)
     tbl[0].fn = lbl_803E8C90;
@@ -774,18 +747,14 @@ void fn_8007E770(void) {
     tbl[4].fn = lbl_803C9750;
 #undef tbl
 }
-#pragma use_lmw_stmw reset
 
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B30B4)(void) = fn_8007E770;
 #pragma force_active reset
 
-#pragma push
-#pragma cplusplus off
 #pragma explicit_zero_data on
 char lbl_8056F118[6] = "start";
 char lbl_8056F120[5] = "stop";
 char lbl_8056F128[5] = "load";
 char lbl_8056F130[5] = "face";
 char lbl_8056F138[8] = "\0\0\0\0\0\0\0";
-#pragma pop
