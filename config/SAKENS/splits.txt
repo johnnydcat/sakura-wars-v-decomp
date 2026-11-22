@@ -3958,7 +3958,13 @@ auto/text_8038E1F4.c:
 	.sdata2     start:0x80575960 end:0x80575968
 
 auto/text_80390EEC.c:
-	.text       start:0x80390EEC end:0x803926FC
+	.text       start:0x80390EEC end:0x803914D0
+	.sdata2     start:0x80575978 end:0x80575980
+
+auto/text_803914D0.c:
+	.text       start:0x803914D0 end:0x803926FC
+	.rodata     start:0x803DAFC8 end:0x803DB500
+	.sdata2     start:0x80575980 end:0x805759B0
 
 auto/text_803926FC.c:
 	.text       start:0x803926FC end:0x803942C4
