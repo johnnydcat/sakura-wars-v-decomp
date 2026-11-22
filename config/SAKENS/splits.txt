@@ -3866,6 +3866,11 @@ auto/text_80365A94.c:
 
 auto/text_80366F68.c:
 	.text       start:0x80366F68 end:0x803698A0
+	.rodata     start:0x803D8840 end:0x803D8D38
+	.data       start:0x80438B08 end:0x80438C40
+	.sdata      start:0x8056FAB8 end:0x8056FAC0
+	.sbss       start:0x805709B8 end:0x805709E0
+	.sdata2     start:0x805756A8 end:0x805756D8
 
 auto/text_803698A0.c:
 	.text       start:0x803698A0 end:0x80369938
