@@ -6,7 +6,6 @@ const char lbl_80573E38[5] = "stop";
 const char lbl_80573E40[5] = "lips";
 #pragma explicit_zero_data on
 const char lbl_80573E48[4] = "";
-#pragma explicit_zero_data reset
 /* the window rectangle: named objects, read in this order */
 const volatile f32 lbl_80573E4C = 120.0f;
 const volatile f32 lbl_80573E50 = 150.0f;
@@ -25,13 +24,6 @@ const DrawQuad lbl_803C57E0 = {{
 }};
 extern void *lbl_805709A0;
 
-
-
-
-
-
-
-
 typedef struct Obj801DEE7C {
     u8 pad0[0x10];
     void *vt;
@@ -42,8 +34,6 @@ typedef struct Obj801DEE7C {
     f32 c4;
     f32 c8;
 } Obj801DEE7C;
-
-
 
 void *fn_801DEE7C(Obj801DEE7C *arg0, s32 arg1) {
     M2C_UNK fn_80093C3C(void *, s32, s32);
@@ -134,7 +124,6 @@ void fn_801DF114(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
-#pragma use_lmw_stmw on
 #pragma global_optimizer off
 void fn_801DF164(void *arg0) {
     extern void *lbl_803C5820[];
@@ -212,8 +201,6 @@ L_ten:
 L_end:
     ;
 }
-#pragma global_optimizer reset
-#pragma use_lmw_stmw reset
 
 /* .sdata2 names of the rotation menu lbl_803C5820 */
 const char lbl_80573E68[8] = "\x91\xE5\x8E\xB8\x94s\n";
@@ -263,4 +250,3 @@ void fn_801DF368(void) {
 
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B3160)(void) = fn_801DF368;
-#pragma force_active reset

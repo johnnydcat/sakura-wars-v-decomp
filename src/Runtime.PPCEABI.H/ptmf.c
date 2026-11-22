@@ -64,4 +64,3 @@ asm void __ptmf_scall(...) {
     bctr
 }
 
-

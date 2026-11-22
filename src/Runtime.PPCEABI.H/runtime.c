@@ -90,8 +90,7 @@ void _restgpr_31(void);
 #define ENTRY_RESTORE_FPR(reg) entry RESTORE_FPR(reg)
 #define ENTRY_SAVE_GPR(reg) entry SAVE_GPR(reg)
 #define ENTRY_RESTORE_GPR(reg) entry RESTORE_GPR(reg)
-#define SAVE_FPR2(reg) _savef ## reg
-#define RESTORE_FPR2(reg) _restf ## reg
+
 #define ENTRY_SAVE_FPR2(reg)
 #define ENTRY_RESTORE_FPR2(reg)
 
@@ -410,9 +409,6 @@ asm unsigned long long __div2u(unsigned long long a, unsigned long long b)
        blr						
 }
 
-#pragma push
-#pragma optimization_level 0
-#pragma optimizewithasm off
 asm s64 __div2i(s64 numerator, s64 denominator)
 {
 	   nofralloc
@@ -510,11 +506,7 @@ positive2:
 	   addi     r1,r1,16
        blr
 }
-#pragma pop
 
-#pragma push
-#pragma optimization_level 0
-#pragma optimizewithasm off
 asm unsigned long long __mod2u(unsigned long long dividend, unsigned long long divisor)
 {
 	   nofralloc
@@ -585,11 +577,7 @@ asm unsigned long long __mod2u(unsigned long long dividend, unsigned long long d
  lab9: 
        blr
 }
-#pragma pop
 
-#pragma push
-#pragma optimization_level 0
-#pragma optimizewithasm off
 asm s64 fn_80215D48(s64 a, s64 b)
 {
 	   nofralloc

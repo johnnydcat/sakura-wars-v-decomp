@@ -2,11 +2,10 @@
 /* qc1: the rest of the range is defined in CRI/text_80286B6C.c, text_80287830.c. These two floats stay here: they
    come before CRI/text_80287E20.c's own literal (0x803D2508), so a definition there would have to precede its code,
    and a visible definition changes that code (fn_80287EEC...); the code reads lbl_803D2504 through lbl_803D2500. */
-typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef short s16;
-typedef unsigned long u32; typedef long s32; typedef float f32; typedef double f64;
+   
+  typedef float f32; 
 #pragma force_active on   /* objects nothing references by name must survive the linker's dead-stripping */
 
 /* ===== .rodata : 0x803D2500-0x803D2508 (auto_data/rodata_803D2500.c) ===== */
-#pragma explicit_zero_data on
 const f32 lbl_803D2500 = 0.0f;  /* 0x803D2500 */
 const f32 lbl_803D2504 = 1.164f;  /* 0x803D2504 */

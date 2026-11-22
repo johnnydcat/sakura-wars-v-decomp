@@ -1,23 +1,11 @@
 /* Functions from 0x8017C100 to 0x8017EA44, found by decomp-toolkit. */
 #include "common.h"
-#pragma cplusplus off
-#pragma cplusplus reset
 extern u32 lbl_80404398[0xEE];
 extern void *lbl_80404750[0xC];
-extern const f64 lbl_805732D0;
-static inline f32 VariantSignedFloat8017(s32 value) {
- union { f64 d; u32 words[2]; } bits;
- bits.words[0]=0x43300000; bits.words[1]=(u32)value^0x80000000;
- return (f32)(bits.d-lbl_805732D0);
-}
+
 static inline s32 AnyPendingSlots8017E0D8(void **slots) {
  s32 i;
  for(i=0;i<4;i++) {if(slots[i] && M2C_FIELD(slots[i],u32*,0x3C)==1 && M2C_FIELD(slots[i],s32*,0x40)==0)return 1;}
- return 0;
-}
-static inline s32 AnyPending8017E0D8(void) {
- extern void *lbl_8044AE00[4]; void *p; s32 i; void **slots=lbl_8044AE00;
- for(i=0;i<4;i++) {p=slots[i];if(p && M2C_FIELD(p,u32*,0x3C)==1 && M2C_FIELD(p,s32*,0x40)==0)return 1;}
  return 0;
 }
 
@@ -38,7 +26,7 @@ static inline s32 VariantInt(const Variant *v) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_8017E66C(void *);
+
 extern "C" void *fn_8001787C(s32);
 extern "C" void *fn_801C1D1C(void *,s32,void *);
 extern "C" void fn_8019C7D0(void *,s32,s32);
@@ -81,10 +69,6 @@ typedef struct {
     u8 pad2[0x1C];
     void *child;
 } Obj_8017E8B0;
-
-void fn_8017C100(s32 arg0);
-
-void fn_8017C108(s32 arg0);
 
 void *fn_8017C110(s32 arg0) {
     M2C_UNK fn_80215630(void *, void *, void *, s32, s32);
@@ -381,7 +365,6 @@ extern "C" void fn_8017C630(void *arg0) {
     }
 }
 
-#pragma cplusplus on
 extern "C" void fn_8017C7CC(void *arg0) {
 M2C_UNK fn_8009AE54(s32, Variant *);
 M2C_UNK fn_8037D0E8(void *, M2C_UNK);
@@ -408,9 +391,7 @@ fn_8009AE54((s32)arg0 + 0x29C, &a);
 if (&a.obj != NULL) { obj = a.obj; if (obj != NULL) { count = M2C_FIELD(obj,s32 *,8)-1; M2C_FIELD(obj,s32 *,8)=count; if(count==0) fn_8037D0E8(obj,0); } }
 }
 }
-#pragma cplusplus reset
 
-#pragma cplusplus on
 extern "C" void fn_8017C928(void *arg0) {
 M2C_UNK fn_8009AE54(s32, Variant *);
 M2C_UNK fn_8037D0E8(void *, M2C_UNK);
@@ -437,7 +418,6 @@ fn_8009AE54((s32)arg0 + 0x29C, &a);
 if (&a.obj != NULL) { obj = a.obj; if (obj != NULL) { count = M2C_FIELD(obj,s32 *,8)-1; M2C_FIELD(obj,s32 *,8)=count; if(count==0) fn_8037D0E8(obj,0); } }
 }
 }
-#pragma cplusplus reset
 
 #pragma cplusplus reset
 void fn_8017CA90(void *arg0) {
@@ -889,8 +869,7 @@ void fn_8017D6BC(void *arg0) {
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     extern s32 lbl_8056FF88;
     extern void *lbl_8056FFC8;
-    
-    
+
     Variant v;
     void *obj;
     s32 count;
@@ -1533,60 +1512,19 @@ void *fn_8017E9E8(void *arg0, s32 arg1) {
 
 /* pragma state of the code above reset to the defaults */
 /* ---- text_8017EA44.c: the static initialiser (.ctors) at the end of this file, which fills its tables. */
-#pragma cplusplus off
 extern void fn_8008CA08();
 extern void fn_8009C750();
 extern void fn_8009CB30();
 extern void fn_800F0240();
 
-
-extern void fn_8017E9C8();
-
-
 extern void fn_8017EEB0();
 extern void fn_8017EEB8();
 extern void fn_8019A3D0();
-#pragma cplusplus reset
 /* fn_8017EA44 is the static initialiser (.ctors) of its file: it fills the pointer-to-member fields of the table lbl_80404398
    from the constants after it, each {this offset, vtable slot (-1: not virtual), function}. The file's .data from
    0x80404398, as the game has it; mwcc reaches it all from one base, so it is defined here. */
 typedef struct PtmfConst { u32 a, b, c; } PtmfConst;
-#pragma cplusplus on
-#pragma cplusplus off
-extern void fn_8017C1C4();
-extern void fn_8017C2BC();
-extern void fn_8017C350();
-extern void fn_8017C3E4();
-extern void fn_8017C554();
-extern void fn_8017C630();
-extern void fn_8017C7CC();
-extern void fn_8017C928();
-extern void fn_8017CA90();
-extern void fn_8017CB34();
-extern void fn_8017CC28();
-extern void fn_8017CD04();
-extern void fn_8017CDEC();
-extern void fn_8017CFB0();
-extern void fn_8017D240();
-extern void fn_8017D334();
-extern void fn_8017D428();
-extern void fn_8017D4C0();
-extern void fn_8017D564();
-extern void fn_8017D6BC();
-extern void fn_8017D814();
-extern void fn_8017D954();
-extern void fn_8017D9FC();
-extern void fn_8017DAA0();
-extern void fn_8017DB80();
-extern void fn_8017DC74();
-extern void fn_8017DD8C();
-extern void fn_8017DFA0();
-extern void fn_8017E044();
-extern void fn_8017E0D8();
-extern void fn_8017E4C8();
-extern void fn_8017E66C();
-extern void fn_8017E810();
-#pragma cplusplus reset
+
 #pragma readonly_strings on
 u32 lbl_80404398[0xEE] = { /* 34 records of 7 words: {tag, n, ptmf (3 words, filled by fn_8017EA44), name, 0} */
     0x40000000, 0x00000001, 0x00000000, 0x00000000, 0x00000000, (u32)"slgSysEndSlg", 0x00000000,
@@ -1624,7 +1562,6 @@ u32 lbl_80404398[0xEE] = { /* 34 records of 7 words: {tag, n, ptmf (3 words, fil
     0x40200000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, (u32)"slgSysStartEventBootCheck", 0x00000000,
     0x7FFF0000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
 };
-#pragma readonly_strings reset
 void *lbl_80404750[0xC] = { (void *)0x00000000, (void *)0x00000000, (void *)((void (*)())fn_8017E8B0), (void *)fn_8017E9C8, (void *)fn_8008CA08, (void *)fn_8009C750, (void *)fn_8009CB30, (void *)0x00000000, (void *)0x00000000, (void *)fn_8017EEB8, (void *)fn_8019A3D0, (void *)fn_800F0240 };
 void *lbl_80404780[0xA] = { (void *)0x00000000, (void *)0x00000000, (void *)((void (*)())fn_8017E9E8), (void *)((void (*)())fn_8017E9DC), (void *)((void (*)())fn_8017C110), (void *)0x00000000, (void *)0x00000000, (void *)fn_8017EEB0, (void *)fn_8019A3D0, (void *)fn_800F0240 };
 static PtmfConst lbl_80404398_ptmf410 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017C1C4 };
@@ -1660,17 +1597,13 @@ static PtmfConst lbl_80404398_ptmf56C = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017E0
 static PtmfConst lbl_80404398_ptmf578 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017E4C8 };
 static PtmfConst lbl_80404398_ptmf584 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017E66C };
 static PtmfConst lbl_80404398_ptmf590 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8017E810 };
-#pragma cplusplus reset
-typedef struct Record17EA44 { u32 a,b,c; } Record17EA44;
+
 #pragma cplusplus on
 class TableOwner17EA44 {};
 typedef void (TableOwner17EA44::*Member17EA44)();
-typedef struct Dst17EA44 { Member17EA44 m; u8 pad[16]; } Dst17EA44;
-typedef struct Tab17EA44 { u8 head[8]; Dst17EA44 d[33]; u8 gap[0x6C]; Member17EA44 s[33]; } Tab17EA44;
+
 #pragma cplusplus reset
 
-#pragma use_lmw_stmw on
-#pragma use_lmw_stmw on
 void fn_8017EA44(void) {
     *(PtmfConst *)((u8 *)lbl_80404398 + 0x8) = lbl_80404398_ptmf410;
     *(PtmfConst *)((u8 *)lbl_80404398 + 0x24) = lbl_80404398_ptmf41C;
@@ -1706,11 +1639,8 @@ void fn_8017EA44(void) {
     *(PtmfConst *)((u8 *)lbl_80404398 + 0x36C) = lbl_80404398_ptmf584;
     *(PtmfConst *)((u8 *)lbl_80404398 + 0x388) = lbl_80404398_ptmf590;
 }
-#pragma use_lmw_stmw reset
 
-#pragma use_lmw_stmw reset
 /* ---- moved from auto/text_8017EEB0.c (functions 0x8017EEB0-0x8017EEC0: same original file) ---- */
-#pragma cplusplus off
 void fn_8017EEB0(s32 arg0) {
     ((M2C_UNK (*)(s32))fn_8017E9E8)(arg0 - 4);
 }
@@ -1718,16 +1648,10 @@ void fn_8017EEB0(s32 arg0) {
 void fn_8017EEB8(s32 arg0) {
     ((M2C_UNK (*)(s32))fn_8017E8B0)(arg0 - 0x2C0);
 }
-#pragma cplusplus reset
 /* ---- end of moved functions (pragma state balanced) ---- */
-
 
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B313C)(void) = (void (*)(void))fn_8017EA44;
 #pragma force_active reset
 /* data (moved from auto_data/rodata_803C0250.c) */
-#pragma cplusplus off
-#pragma explicit_zero_data on
 const char lbl_803C1AC0[336] = "[Error][SLG][Script] Already in battle.\000[SLG][Halt] %d %d\000slg_event_scr_inst_sys.cpp\000[Error][SLG][Script] Not in battle.\000[Error][SLG][Script] Already exec scirpt event.\000[Error][SLG][Script] Don't exec scirpt event.\000[Error][SLG][Save] Failed write. size: 0x%08X limit: 0x%08X\000[SLG][Save] Success write. size: 0x%08X limit: 0x%08X";
-#pragma explicit_zero_data reset
-#pragma cplusplus reset

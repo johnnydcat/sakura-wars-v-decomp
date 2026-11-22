@@ -4,7 +4,6 @@
 
 #include "stdarg.h"
 
-
 s32 fn_80225864(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3);
 
 s32 fn_80226794(void *arg0) {
@@ -24,8 +23,4 @@ s32 fn_80226794(void *arg0) {
     return 0;
 }
 
-
-#pragma push
-#pragma cplusplus off
 u16 lbl_805700C8 = 0;
-#pragma pop

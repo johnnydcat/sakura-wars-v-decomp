@@ -101,7 +101,7 @@ static BOOLEAN bta_dm_l2cap_server_compress_cback(BD_ADDR peer_addr, unk_t, unk_
 static void bta_dm_init_compress(void);
 static void bta_dm_compress_cback(tBTA_SYS_CONN_STATUS status, UINT8 id, UINT8 app_id, BD_ADDR peer_addr);
 static void bta_dm_rm_cback(tBTA_SYS_CONN_STATUS status, UINT8 id, UINT8 app_id, BD_ADDR peer_addr);
-static void bta_dm_adjust_roles(BOOLEAN delay_role_switch);
+
 static char* bta_dm_get_remname(void);
 
 /*******************************************************************************

@@ -30,7 +30,6 @@
 
 #include "revolution/types.h"
 
-#define IS_BTE
 #include "context_rvl.h"
 
 /*******************************************************************************
@@ -84,16 +83,8 @@ typedef struct {
  * local function declarations
  */
 
-static void uusb_ReleaseCmdBufferPool(void);
-static void uusb_ReleaseAclBufferPool(void);
-static void uusb_CloseDeviceCB(long result, void* p_data);
-static void uusb_ReadIntrDataCB(long result, void* p_data);
- void uusb_ReadBulkDataCB(long result, void* p_data);
 static void uusb_issue_bulk_read(void);
 void uusb_issue_intr_read(void) NO_INLINE;
- void uusb_WriteCtrlDataCB(long result, void* p_data);
- void uusb_WriteBulkDataCB(long result, void* p_data);
-static long uusb_get_devId(int vid, int pid);
 
 /*******************************************************************************
  * variables

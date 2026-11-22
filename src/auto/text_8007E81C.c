@@ -228,8 +228,6 @@ void fn_8007ECA8(void) {
 }
 
 #pragma push
-#pragma dont_inline on
-#pragma global_optimizer off
 s32 fn_8007ECAC(void *arg0) {
  void fn_8000FC28(void);void fn_8000FC40(void);
  void fn_80362980(void*);void fn_8039E28C(void);
@@ -279,7 +277,6 @@ s32 fn_8007ECAC(void *arg0) {
  M2C_FIELD(M2C_FIELD(drawContext,void**,0x120),u8*,0x4C)=3;
 #pragma cplusplus on
  M2C_FIELD(arg0,RenderObj7ECAC**,0xAC)->render(M2C_FIELD(arg0,void**,0xC4),M2C_FIELD(arg0,void**,0xC8),1,0,1);
-#pragma cplusplus reset
  fn_8000FC40();M2C_FIELD(arg0,u32*,4)|=0x40;
  }
  return M2C_FIELD(arg0,s32*,0xC4);
@@ -324,7 +321,6 @@ void fn_8007F210(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
-#pragma dont_inline on
 void fn_8007F23C(void *arg0) {
     typedef union {
         u64 v;
@@ -384,7 +380,6 @@ void fn_8007F23C(void *arg0) {
     sp8 = 0;
     fn_8009429C(arg0, &sp8);
 }
-#pragma dont_inline reset
 
 /* ---- the file's data and static initialiser (merged from auto/text_8007F3BC.c) ---- */
 typedef struct { u32 a, b, c; } Ptmf_8007F3BC;
@@ -421,7 +416,6 @@ __declspec(section ".ctors") static void (*const lbl_803B30B8)(void) = fn_8007F3
 #pragma force_active reset
 
 /* the file's .sdata2 constants, as the game has them (folded from the data-only pool unit); defined after the code, which reads them as extern constants */
-#pragma explicit_zero_data on
 const f32 lbl_80571918 = 256.0f;
 const f32 lbl_8057191C = 192.0f;
 const f32 lbl_80571920 = 1.0f;
@@ -430,19 +424,11 @@ const f32 lbl_80571928 = 0.0f;
 const f32 lbl_8057192C = 640.0f;
 const f32 lbl_80571930 = 480.0f;
 const f32 lbl_80571934 = 448.0f;
-#pragma explicit_zero_data reset
 
-#pragma push
-#pragma cplusplus off
-#pragma explicit_zero_data on
 const RenderQuad7ECAC lbl_803B85B8 = { { 0.0f, 0.0f, 0.0f, -1.70141183e+38f, 0.0f, 0.0f, 0.0f, -1.70141183e+38f, 0.0f, 0.0f, 0.0f, -1.70141183e+38f, 0.0f, 0.0f, 0.0f, -1.70141183e+38f } };
-#pragma pop
 
-#pragma push
-#pragma cplusplus off
 #pragma explicit_zero_data on
 char lbl_8056F140[6] = "start";
 char lbl_8056F148[5] = "stop";
 char lbl_8056F150[5] = "load";
 char lbl_8056F158[8] = "\0\0\0\0\0\0\0";
-#pragma pop

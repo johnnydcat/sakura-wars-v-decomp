@@ -359,4 +359,3 @@ void __GXSetMatrixIndex(GXAttr matIdxAttr) {
     gx->bpSentNot = GX_TRUE;
 }
 
-#pragma optimizewithasm reset
