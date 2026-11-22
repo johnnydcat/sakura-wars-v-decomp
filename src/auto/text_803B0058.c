@@ -264,9 +264,9 @@ M2C_UNK fn_803B00E4(void *arg0, s32 arg1);
 #pragma cplusplus reset
 M2C_UNK fn_803B00E4(void *arg0, s32 arg1) {
     extern u8 lbl_80439FD0[];
-    extern const f32 lbl_80575C60;
-    extern const f32 lbl_80575C64;
-    extern const f32 lbl_80575C68;
+    
+    
+    
     M2C_UNK fn_803B1ECC(void *);
     u32 fn_8037EF34(u32);
     f32 fn_80372FDC(void);
@@ -283,14 +283,14 @@ M2C_UNK fn_803B00E4(void *arg0, s32 arg1) {
     x = fn_8037EF34(0x53464444);
     M2C_FIELD(M2C_FIELD(arg0, void **, 0), u32 *, 0) = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
     M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, f32 *, 8) = lbl_80575C60;
-    M2C_FIELD(arg0, f32 *, 0xC) = lbl_80575C60;
+    M2C_FIELD(arg0, f32 *, 8) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0xC) = 0.0f;
     M2C_FIELD(arg0, f32 *, 0x10) = fn_80372FDC();
     M2C_FIELD(arg0, f32 *, 0x14) = fn_80372FEC();
-    M2C_FIELD(arg0, f32 *, 0x18) = lbl_80575C60;
-    M2C_FIELD(arg0, f32 *, 0x1C) = lbl_80575C60;
-    M2C_FIELD(arg0, f32 *, 0x20) = lbl_80575C64;
-    M2C_FIELD(arg0, f32 *, 0x24) = lbl_80575C68;
+    M2C_FIELD(arg0, f32 *, 0x18) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x1C) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x20) = -10.1000004f;
+    M2C_FIELD(arg0, f32 *, 0x24) = 1.0f;
     M2C_FIELD(arg0, s32 *, 0x28) = -1;
     M2C_FIELD(arg0, s32 *, 0x2C) = -1;
     M2C_FIELD(arg0, s32 *, 0x30) = -1;
@@ -411,9 +411,9 @@ void fn_803B0354(void *arg0);
 #pragma cplusplus reset
 void fn_803B0354(void *arg0) {
     extern void *lbl_805709A0;
-    extern const f32 lbl_80575C60;
-    extern const f32 lbl_80575C6C;
-    extern const f32 lbl_80575C70;
+    
+    
+    
     M2C_UNK fn_8035E06C(void *, s32, s32);
     M2C_UNK fn_80362950(void *);
     M2C_UNK fn_80362968(void *);
@@ -442,7 +442,7 @@ void fn_803B0354(void *arg0) {
     f32 d1[4];
     f32 d0[4];
     union {s32 word[4];f32 value[4];} vec;
-    struct {u32 value;} x1, x0, x3, x2;
+    u32 x0v, x1v, x2v, x3v;
     f32 component0, component1, component2, component3;
     f32 a,c,b,d;
     u32 flags, color0, color1, color2, color3;
@@ -452,40 +452,37 @@ void fn_803B0354(void *arg0) {
     s32 flag;
     struct {void *value;} obj;
     f32 vx, vy, vz;
+    f32 *q;
     s32 value;
 
     flags = M2C_FIELD(M2C_FIELD(arg0, void **, 0), u32 *, 4);
     if (!(flags & 0x40000000) && (flags & 0x20000000)) {
-        x0.value = M2C_FIELD(arg0, u32 *, 0x28);
-        x1.value = M2C_FIELD(arg0, u32 *, 0x2C);
-        a = (f32)(x0.value >> 24);
-        b = (f32)((x0.value >> 16) & 0xFF);
-        c = (f32)((x0.value >> 8) & 0xFF);
-        d = (f32)(x0.value & 0xFF);
-        c0[2]=lbl_80575C6C*b;
-        c0[3]=lbl_80575C6C*a;
-        c0[0]=lbl_80575C6C*d;
-        c0[1]=lbl_80575C6C*c;
-        c1[3] = lbl_80575C6C * (f32)(x1.value >> 24);
-        c1[2] = lbl_80575C6C * (f32)((x1.value >> 16) & 0xFF);
-        c1[1] = lbl_80575C6C * (f32)((x1.value >> 8) & 0xFF);
-        c1[0] = lbl_80575C6C * (f32)(x1.value & 0xFF);
-        x2.value = M2C_FIELD(arg0, u32 *, 0x30);
-        d0[3] = lbl_80575C6C * (f32)(x2.value >> 24);
-        d0[2] = lbl_80575C6C * (f32)((x2.value >> 16) & 0xFF);
-        d0[1] = lbl_80575C6C * (f32)((x2.value >> 8) & 0xFF);
-        d0[0] = lbl_80575C6C * (f32)(x2.value & 0xFF);
+        x0v = M2C_FIELD(arg0, u32 *, 0x28);
+        x1v = M2C_FIELD(arg0, u32 *, 0x2C);
+        c0[3] = 0.00392156886f * (f32)(x0v >> 24);
+        c0[2] = 0.00392156886f * (f32)((x0v >> 16) & 0xFF);
+        c0[1] = 0.00392156886f * (f32)((x0v >> 8) & 0xFF);
+        c0[0] = 0.00392156886f * (f32)(x0v & 0xFF);
+        c1[3] = 0.00392156886f * (f32)(x1v >> 24);
+        c1[2] = 0.00392156886f * (f32)((x1v >> 16) & 0xFF);
+        c1[1] = 0.00392156886f * (f32)((x1v >> 8) & 0xFF);
+        c1[0] = 0.00392156886f * (f32)(x1v & 0xFF);
+        x2v = M2C_FIELD(arg0, u32 *, 0x30);
+        d0[3] = 0.00392156886f * (f32)(x2v >> 24);
+        d0[2] = 0.00392156886f * (f32)((x2v >> 16) & 0xFF);
+        d0[1] = 0.00392156886f * (f32)((x2v >> 8) & 0xFF);
+        d0[0] = 0.00392156886f * (f32)(x2v & 0xFF);
         w = M2C_FIELD(arg0, f32 *, 0x10);
         h = M2C_FIELD(arg0, f32 *, 0x14);
-        x3.value = M2C_FIELD(arg0, u32 *, 0x34);
-        component2 = (f32)((x3.value >> 16) & 0xFF);
-        component3 = (f32)(x3.value >> 24);
-        component0 = (f32)(x3.value & 0xFF);
-        component1 = (f32)((x3.value >> 8) & 0xFF);
-        d1[2] = lbl_80575C6C * component2;
-        d1[3] = lbl_80575C6C * component3;
-        d1[0] = lbl_80575C6C * component0;
-        d1[1] = lbl_80575C6C * component1;
+        x3v = M2C_FIELD(arg0, u32 *, 0x34);
+        d1[3] = 0.00392156886f * (f32)(x3v >> 24);
+        d1[2] = 0.00392156886f * (f32)((x3v >> 16) & 0xFF);
+        d1[1] = 0.00392156886f * (f32)((x3v >> 8) & 0xFF);
+        d1[0] = 0.00392156886f * (f32)(x3v & 0xFF);
+        /* The next dead address stores only add pre-optimisation instructions: they move mwcc's hidden
+           100-instruction block splits to where the original's fall (no code is generated for them). */
+        q = d0; q = d0; q = d0; q = d0; q = d0; q = d0; q = d0; q = d0; q = d0;
+        q = d0; q = d0; q = d0; q = d0; q = d0; q = d0; q = d0; q = d0;
         d0[0] -= c0[0];
         d0[1] -= c0[1];
         d0[2] -= c0[2];
@@ -503,34 +500,35 @@ void fn_803B0354(void *arg0) {
         s1[2] = c1[2] + d1[2];
         s1[3] = c1[3] + d1[3];
         v = M2C_FIELD(arg0, f32 *, 0xC);
-        color0 = ((u8)(s32)(lbl_80575C70 * c0[0]) & 0xFF) | (((u8)(s32)(lbl_80575C70 * c0[1]) & 0xFF) << 8) | (((u8)(s32)(lbl_80575C70 * c0[3]) << 24) | (((u8)(s32)(lbl_80575C70 * c0[2]) & 0xFF) << 16));
-        verts[0].x = lbl_80575C60;
+        color0 = ((u8)(s32)(255.0f * c0[0]) & 0xFF) | (((u8)(s32)(255.0f * c0[1]) & 0xFF) << 8) | (((u8)(s32)(255.0f * c0[3]) << 24) | (((u8)(s32)(255.0f * c0[2]) & 0xFF) << 16));
+        verts[0].x = 0.0f;
         verts[0].y = h;
-        verts[0].z = lbl_80575C60;
-        verts[0].u = lbl_80575C60;
+        verts[0].z = 0.0f;
+        verts[0].u = 0.0f;
         verts[0].v = v;
         verts[0].color = color0;
-        color1 = ((u8)(s32)(lbl_80575C70 * c1[0]) & 0xFF) | (((u8)(s32)(lbl_80575C70 * c1[1]) & 0xFF) << 8) | (((u8)(s32)(lbl_80575C70 * c1[3]) << 24) | (((u8)(s32)(lbl_80575C70 * c1[2]) & 0xFF) << 16));
-        verts[1].x = lbl_80575C60;
-        verts[1].y = lbl_80575C60;
-        verts[1].z = lbl_80575C60;
-        verts[1].u = lbl_80575C60;
-        verts[1].v = lbl_80575C60;
+        color1 = ((u8)(s32)(255.0f * c1[0]) & 0xFF) | (((u8)(s32)(255.0f * c1[1]) & 0xFF) << 8) | (((u8)(s32)(255.0f * c1[3]) << 24) | (((u8)(s32)(255.0f * c1[2]) & 0xFF) << 16));
+        verts[1].x = 0.0f;
+        q = d0; /* block-split lever, see above */
+        verts[1].y = 0.0f;
+        verts[1].z = 0.0f;
+        verts[1].u = 0.0f;
+        verts[1].v = 0.0f;
         verts[1].color = color1;
         u = M2C_FIELD(arg0, f32 *, 0x8);
-        color2 = ((u8)(s32)(lbl_80575C70 * s0[0]) & 0xFF) | (((u8)(s32)(lbl_80575C70 * s0[1]) & 0xFF) << 8) | (((u8)(s32)(lbl_80575C70 * s0[3]) << 24) | (((u8)(s32)(lbl_80575C70 * s0[2]) & 0xFF) << 16));
+        color2 = ((u8)(s32)(255.0f * s0[0]) & 0xFF) | (((u8)(s32)(255.0f * s0[1]) & 0xFF) << 8) | (((u8)(s32)(255.0f * s0[3]) << 24) | (((u8)(s32)(255.0f * s0[2]) & 0xFF) << 16));
         verts[2].x = w;
         verts[2].y = h;
-        verts[2].z = lbl_80575C60;
+        verts[2].z = 0.0f;
         verts[2].u = u;
         verts[2].v = v;
         verts[2].color = color2;
-        color3 = ((u8)(s32)(lbl_80575C70 * s1[0]) & 0xFF) | (((u8)(s32)(lbl_80575C70 * s1[1]) & 0xFF) << 8) | (((u8)(s32)(lbl_80575C70 * s1[3]) << 24) | (((u8)(s32)(lbl_80575C70 * s1[2]) & 0xFF) << 16));
+        color3 = ((u8)(s32)(255.0f * s1[0]) & 0xFF) | (((u8)(s32)(255.0f * s1[1]) & 0xFF) << 8) | (((u8)(s32)(255.0f * s1[3]) << 24) | (((u8)(s32)(255.0f * s1[2]) & 0xFF) << 16));
         verts[3].x = w;
-        verts[3].y = lbl_80575C60;
-        verts[3].z = lbl_80575C60;
+        verts[3].y = 0.0f;
+        verts[3].z = 0.0f;
         verts[3].u = u;
-        verts[3].v = lbl_80575C60;
+        verts[3].v = 0.0f;
         verts[3].color = color3;
         saved = lbl_805709A0;
         cur = saved;
@@ -605,7 +603,7 @@ s32 fn_803B09DC(void *arg0) {
     void *fn_8000D760(s32);
     void *fn_80370B34(void *,s32,u32,u32,s32,s32,s32);
     s32 fn_803B27B0(s32);
-    extern const f32 lbl_80575C68;
+    
     s32 width;
     u32 height;
     void *obj;
@@ -631,8 +629,8 @@ s32 fn_803B09DC(void *arg0) {
         break;
     }
     for(size=16;size<height;size*=2) {}
-    M2C_FIELD(arg0,f32 *,8)=lbl_80575C68;
-    M2C_FIELD(arg0,f32 *,12)=lbl_80575C68;
+    M2C_FIELD(arg0,f32 *,8)=1.0f;
+    M2C_FIELD(arg0,f32 *,12)=1.0f;
     return 1;
 fail:
     return 0;

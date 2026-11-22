@@ -4918,21 +4918,13 @@ void fn_8025F81C(void *arg0) {
 void fn_8025FE6C(void *arg0);
 #pragma cplusplus reset
 void fn_8025FE6C(void *arg0) {
-    u32 y1;
-    u32 x1;
-    u32 x3;
-    u32 x0;
-    u32 x2;
-    u32 y3;
-    u32 y2;
-    u32 y0;
-u32 *out; u8 *a,*b; s32 stride,i;
-struct {s32 row;} loop;
+u32 a4,b4; s32 i; u32 a0,b0,a1,b1,a2,b2,a3,b3; u32 y3,x3;
+u32 *out; u8 *a,*b; s32 stride;
 b=M2C_FIELD(arg0,u8**,0x28); a=M2C_FIELD(arg0,u8**,0x24);
 out=M2C_FIELD(arg0,u32**,0x18); stride=M2C_FIELD(arg0,s32*,0x20);
 __dcbt(b,0);
 switch((u32)a&3) {
-case 0: { u32 a0,b0,b1,a1,a2,b2,a3,b3; for(i=0;i<16;i++) {
+case 0: { for(i=0;i<16;i++) {
 __dcbt(b,stride);
 a0=*(u32*)a; b0=*(u32*)b; a1=*(u32*)(a+4); b1=*(u32*)(b+4);
 a2=*(u32*)(a+8); b2=*(u32*)(b+8); a3=*(u32*)(a+12); b3=*(u32*)(b+12);
@@ -4940,43 +4932,44 @@ out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(a1,b1);
 out[16]=AvgPel8025A8D0(a2,b2); out[17]=AvgPel8025A8D0(a3,b3);
 a+=stride; b+=stride; out+=2; if(i==7) out+=16;
 } break; }
-case 1: { u32 a0,b0,a1,b1,a3,b3,a2,b2; a-=1; b-=1; for(i=0;i<16;i++) {
+case 1: { a-=1; b-=1; for(i=0;i<16;i++) {
 __dcbt(b,stride);
 a0=*(u32*)a; b0=*(u32*)b; a1=*(u32*)(a+4); b1=*(u32*)(b+4);
 a2=*(u32*)(a+8); b2=*(u32*)(b+8); a3=*(u32*)(a+12); b3=*(u32*)(b+12);
+
 a0=(a0<<8)|(a1>>24); b0=(b0<<8)|(b1>>24);
 a1=(a1<<8)|(a2>>24); b1=(b1<<8)|(b2>>24);
 a2=(a2<<8)|(a3>>24); b2=(b2<<8)|(b3>>24);
-a3=(a3<<8)|*(u8*)(a+16); b3=(b3<<8)|*(u8*)(b+16);
+x3=(a3<<8)|*(u8*)(a+16); y3=(b3<<8)|*(u8*)(b+16);
 out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(a1,b1);
-out[16]=AvgPel8025A8D0(a2,b2); out[17]=AvgPel8025A8D0(a3,b3);
+out[16]=AvgPel8025A8D0(a2,b2); out[17]=AvgPel8025A8D0(x3,y3);
 a+=stride; b+=stride; out+=2; if(i==7) out+=16;
 } break; }
-case 2: { u32 a0,b0,a1,b1,a2,b2,a3,b3; a-=2; b-=2; for(i=0;i<16;i++) {
+case 2: { a-=2; b-=2; for(i=0;i<16;i++) {
 __dcbt(b,stride);
 a0=*(u16*)(a+2); b0=*(u16*)(b+2); a1=*(u32*)(a+4); b1=*(u32*)(b+4);
 a2=*(u32*)(a+8); b2=*(u32*)(b+8); a3=*(u32*)(a+12); b3=*(u32*)(b+12);
+
 a0=(a0<<16)|(a1>>16); b0=(b0<<16)|(b1>>16);
 a1=(a1<<16)|(a2>>16); b1=(b1<<16)|(b2>>16);
 a2=(a2<<16)|(a3>>16); b2=(b2<<16)|(b3>>16);
-a3=(a3<<16)|*(u16*)(a+16); b3=(b3<<16)|*(u16*)(b+16);
+x3=(a3<<16)|*(u16*)(a+16); y3=(b3<<16)|*(u16*)(b+16);
 out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(a1,b1);
-out[16]=AvgPel8025A8D0(a2,b2); out[17]=AvgPel8025A8D0(a3,b3);
+out[16]=AvgPel8025A8D0(a2,b2); out[17]=AvgPel8025A8D0(x3,y3);
 a+=stride; b+=stride; out+=2; if(i==7) out+=16;
 } break; }
-case 3: { u32 a0,b0,a1,b1,a2,b2,a3,b3,a4; a-=3; b-=3; for(loop.row=0;loop.row<16;loop.row++) {
+case 3: { a-=3; b-=3; for(i=0;i<16;i++) {
 __dcbt(b,stride);
 a0=*(u32*)a; b0=*(u32*)b; a1=*(u32*)(a+4); b1=*(u32*)(b+4);
 a2=*(u32*)(a+8); b2=*(u32*)(b+8); a3=*(u32*)(a+12); b3=*(u32*)(b+12);
-a4=*(u32*)(a+16);
-x0=(a0<<24)|(a1>>8); y0=(b0<<24)|(b1>>8);
-x1=(a1<<24)|(a2>>8); y1=(b1<<24)|(b2>>8);
-x2=(a2<<24)|(a3>>8); y2=(b2<<24)|(b3>>8);
-y3=(b3<<24)|(*(u32*)(b+16)>>8);
-out[0]=AvgPel8025A8D0(x0,y0); out[1]=AvgPel8025A8D0(x1,y1);
-out[16]=AvgPel8025A8D0(x2,y2);
-out[17]=AvgPel8025A8D0((a3<<24)|(a4>>8),y3);
-a+=stride; b+=stride; out+=2; if(loop.row==7) out+=16;
+a4=*(u32*)(a+16); a4=(u32)(u32)a4; b4=*(u32*)(b+16); b4=(u32)(u32)b4; 
+a0=(a0<<24)|(a1>>8); b0=(b0<<24)|(b1>>8);
+a1=(a1<<24)|(a2>>8); b1=(b1<<24)|(b2>>8);
+a2=(a2<<24)|(a3>>8); b2=(b2<<24)|(b3>>8);
+x3=(a3<<24)|(a4>>8); y3=(b3<<24)|(b4>>8);
+out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(a1,b1);
+out[16]=AvgPel8025A8D0(a2,b2); out[17]=AvgPel8025A8D0(x3,y3);
+a+=stride; b+=stride; out+=2; if(i==7) out+=16;
 } break; }
 }
 }
