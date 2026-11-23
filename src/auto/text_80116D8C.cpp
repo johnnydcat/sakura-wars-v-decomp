@@ -7,6 +7,7 @@
 #include "cls/SlgFreeCursorUnit.h"
 #include "cls/SlgThinkCtrl.h"
 #include "cls/S801B3040.h"
+#include "cls/S801A67E0.h"
 #include "cpp/SlgUnit.hpp"
 
 extern "C" {
@@ -33,13 +34,12 @@ typedef struct S_GetActorEffectId17888_80116D8C { S_GetActorEffectId17888_80116D
 /* SlgUnitUkikumo4014Thinker: vtable SlgUnitUkikumo4014Thinker_vtbl (auto/text_80116D8C.c) */
 #define Obj803FCB90_MEMBERS \
     u8 p0[0x4C]; \
-    struct Obj803FCB90_f4C *f4C;
+    struct SlgUnit *f4C; /* the owning actor */
 typedef struct SlgUnitUkikumo4014Thinker { Obj803FCB90_MEMBERS } SlgUnitUkikumo4014Thinker;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
-typedef struct Obj803FCB90_f4C Obj803FCB90_f4C;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 #define T_lbl_8056FFC8_MEMBERS \
     u8 p0[0x50]; \
@@ -57,10 +57,6 @@ struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
     u8 p0[0x80]; \
     u64 f80;
 struct T_lbl_8056FF40 { T_lbl_8056FF40_MEMBERS };
-#define Obj803FCB90_f4C_MEMBERS \
-    u8 p0[0x238]; \
-    void *f238;
-struct Obj803FCB90_f4C { Obj803FCB90_f4C_MEMBERS };
 #define T_lbl_8056FFC8_f5C_MEMBERS \
     u8 p0[0x18]; \
     u32 f18;
@@ -597,10 +593,10 @@ void SlgUnitUkikumo4014StateGenerate_Phase1Pre(SlgUnitUkikumo4014StateGenerate *
         if (b == NULL) return;
         SlgUnit_DeleteAbk((s32)arg0->f4C, 0x2B5C);
         IzMtx_Identity(mtx);
-        SlgUnitAbk_AttachToUnit(a, ((SlgUnit *)arg0->f4C->f46C)->f90, -1);
+        SlgUnitAbk_AttachToUnit(a, arg0->f4C->f46C_p->f90, -1);
         IzMtx_Copy(&a->f114, arg0->f64);
         a->fE8 |= 2;
-        SlgUnitAbk_AttachToUnit(b, ((SlgUnit *)arg0->f4C->f46C)->f90, -1);
+        SlgUnitAbk_AttachToUnit(b, arg0->f4C->f46C_p->f90, -1);
         ActorVt_v44((Obj80406E20V *)arg0->f4C, 0x19, 1);
         arg0->f98 = 1;
     case 1:
@@ -610,7 +606,7 @@ void SlgUnitUkikumo4014StateGenerate_Phase1Pre(SlgUnitUkikumo4014StateGenerate *
         a = (S801B3040 *)SlgUnit_CreateAbkFromDesc(arg0->f4C, GetActorEffectId17888((S_GetActorEffectId17888_80116D8C *)arg0->f4C, 0x44, 2), 0x4E20, 0);
         if (a == NULL) return;
         IzMtx_Identity(mtx);
-        SlgUnitAbk_AttachToUnit(a, ((SlgUnit *)arg0->f4C->f46C)->f90, -1);
+        SlgUnitAbk_AttachToUnit(a, arg0->f4C->f46C_p->f90, -1);
         IzMtx_Copy(a->f114, arg0->f64);
         a->fE8 |= 2;
         SlgSePlay(0x28, 0, 1, -1, lbl_805728AC);
@@ -724,7 +720,7 @@ s32 SlgUnitUkikumo4014Thinker_IsThinkEnabled(SlgUnitUkikumo4014Thinker *arg0, s3
     s32 SlgThinkCtrl_IsThinkEnabled(void *, s32);
     extern T_lbl_8056FFBC *gSlgWork;
 
-    if (arg1 == 9 && gSlgWork->f3B4 > GnuValue_GetInt((u8 *) arg0->f4C->f238 + 0x7AC)) {
+    if (arg1 == 9 && gSlgWork->f3B4 > GnuValue_GetInt(arg0->f4C->f238_p->f7AC[0])) {
         return 0;
     }
     return SlgThinkCtrl_IsThinkEnabled(arg0, arg1);

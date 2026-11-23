@@ -42,17 +42,11 @@ typedef struct T800847F0_record {
     struct Obj803DFE00V *f114;
 typedef struct T80084CEC_p { T80084CEC_p_MEMBERS } T80084CEC_p;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_800847F0_scan T_fn_800847F0_scan;
 typedef struct T_fn_800847F0_entry T_fn_800847F0_entry;
 typedef struct T_fn_80084CEC_mgr T_fn_80084CEC_mgr;
-typedef struct T_800843A8_3 T_800843A8_3;
 typedef struct T_800843A8_4 T_800843A8_4;
-#define T_fn_800847F0_scan_MEMBERS \
-    s32 f0;
-struct T_fn_800847F0_scan { T_fn_800847F0_scan_MEMBERS };
 #define T_fn_800847F0_entry_MEMBERS \
-    s16 f0; \
-    u8 p2[0x2]; \
+    union { s16 f0; s32 f0_w; /* the scan compares the whole word */ }; \
     s32 f4; \
     s32 f8; \
     s32 fC; \
@@ -62,21 +56,15 @@ struct T_fn_800847F0_entry { T_fn_800847F0_entry_MEMBERS };
     u8 p0[0x4]; \
     s32 f4;
 struct T_fn_80084CEC_mgr { T_fn_80084CEC_mgr_MEMBERS };
-#define T_800843A8_3_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4;
-struct T_800843A8_3 { T_800843A8_3_MEMBERS };
+/* T_800843A8_4: a 16-byte motion record of MrsFace.fD0 (fCC of them; f2 = id, f4/f6 = MrsFace.fD4/fD6) */
 #define T_800843A8_4_MEMBERS \
-    u8 p0[0x2]; \
-    s16 f2;
+    s16 f0; \
+    s16 f2; \
+    s16 f4; \
+    s16 f6; \
+    u8 p8[0x8];
 struct T_800843A8_4 { T_800843A8_4_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_800847F0_entry_2 T_fn_800847F0_entry_2;
-#define T_fn_800847F0_entry_2_MEMBERS \
-    u8 p0[0x4]; \
-    s16 f4; \
-    s16 f6;
-struct T_fn_800847F0_entry_2 { T_fn_800847F0_entry_2_MEMBERS };
 void MrsFace_start(void *arg0);
 void MrsFace_stop(MrsFace *arg0);
 void MrsFace_load(MrsFace *arg0);
@@ -241,7 +229,11 @@ void MrsFace_Phase2Pre(MrsFace *arg0) {
         if ((s32) arg0->fC0 >= temp_r4) {
             arg0->fC0 = (s32) (temp_r4 - 1);
         }
-        ((T8008462C_temp_r4_2 *)arg0->fDC)->f11C = (s32) ((arg0->fC0 * arg0->fD6) + MrsBlink_GetFrame(arg0->fE4));
+        {
+            s32 frame = (s32) ((arg0->fC0 * arg0->fD6) + MrsBlink_GetFrame(arg0->fE4));
+            T8008462C_temp_r4_2 *face = (T8008462C_temp_r4_2 *)arg0->fDC;
+            face->f11C = frame;
+        }
     }
     temp_r4_2 = (T8008462C_temp_r4_2 *)arg0->fDC;
     if (temp_r4_2 != NULL) {
@@ -290,10 +282,13 @@ void MrsFace_stop(MrsFace *arg0) {
     MrsUnit_SetResult(arg0, &sp8);
 }
 
-typedef struct V_fn_800847F0_owner_index_4 {
-    u8 p0[0xE8];
-    T800847F0_record *fE8;
-} V_fn_800847F0_owner_index_4;
+/* MrsFaceOwner800847F0: the MrsFace owner (arg0->f38): its face records from 0xE8, indexed by arg0->f40 (count not known: [1]) */
+typedef struct MrsFaceOwner800847F0 {
+    s32 f0;
+    u32 f4; /* flags (b14 tested by MrsFace_load) */
+    u8 p8[0xE0];
+    T800847F0_record *fE8[1];
+} MrsFaceOwner800847F0;
 void MrsFace_load(MrsFace *arg0) {
  void *GnkNew(s32); void *GnkTask_New(s32);
  void GnkTagErrorf(void*,...);
@@ -309,20 +304,19 @@ void MrsFace_load(MrsFace *arg0) {
 
  s32 sp18,sp14,sp10,spC,sp8;
  s32 index=arg0->f40;
- void *owner; T800847F0_record *record; T80084CEC_p *request; void *obj;
- T_fn_800847F0_scan *scan;
+ MrsFaceOwner800847F0 *owner; T800847F0_record *record; T80084CEC_p *request; void *obj;
+ T_fn_800847F0_entry *scan;
  s32 i,n;
- u8 *table; T_fn_800847F0_entry *entry;
+ T_fn_800847F0_entry *table; T_fn_800847F0_entry *entry;
  switch(arg0->f58) {
  case 0:
  MrsFace_Release(arg0);
- owner=((void *)arg0->f38);
+ owner=((MrsFaceOwner800847F0 *)arg0->f38);
  arg0->fE0=(s32)owner;
- table=((u8 *)arg0->f48);
+ table=((T_fn_800847F0_entry *)arg0->f48);
  arg0->fD8=arg0->f3C;
  n=arg0->f44;
- V_fn_800847F0_owner_index_4 *vV_fn_800847F0_owner_index_4 = (V_fn_800847F0_owner_index_4 *)((u8*)owner+index*4);
- record=vV_fn_800847F0_owner_index_4->fE8;
+ record=owner->fE8[index];
  arg0->fB4=record->f4;
  arg0->fCC=record->f8;
  arg0->fD0=record->fC;
@@ -330,9 +324,9 @@ void MrsFace_load(MrsFace *arg0) {
  arg0->fBC=3;
  arg0->fC0=arg0->fC4;
  arg0->fEC=0.0f;
- for(i=0,scan=(T_fn_800847F0_scan *)table;i<n;scan = (T_fn_800847F0_scan *)((u8 *)scan + 20),i++) {
- if(arg0->fB4==scan->f0) {
- entry=(T_fn_800847F0_entry *)(table+i*20);
+ for(i=0,scan=table;i<n;scan++,i++) {
+ if(arg0->fB4==scan->f0_w) {
+ entry=&table[i];
  arg0->fB8=arg0->fC8=entry->f4;
  arg0->fBC=entry->f8;
  arg0->fC0=arg0->fC4=entry->fC;
@@ -340,26 +334,26 @@ void MrsFace_load(MrsFace *arg0) {
  break;
  }
  }
- T_800843A8_3 *vT_800843A8_3 = (T_800843A8_3 *)arg0->fE0;
- if(vT_800843A8_3->f4&0x4000)
- arg0->fC8=((T_800843A8_4 *)arg0->fD0)->f2;
+ MrsFaceOwner800847F0 *vOwner = (MrsFaceOwner800847F0 *)arg0->fE0;
+ if(vOwner->f4&0x4000)
+ { T_800843A8_4 *motion=(T_800843A8_4 *)arg0->fD0; arg0->fC8=motion->f2; }
  n=arg0->fCC;
  for(i=0;i<n;i++) {
- T_800843A8_4 *vT_800843A8_42 = (T_800843A8_4 *)(((u8 *)arg0->fD0)+i*16);
- if(arg0->fC8==vT_800843A8_42->f2)break;
+ T_800843A8_4 *motion = (T_800843A8_4 *)arg0->fD0;
+ if(arg0->fC8==motion[i].f2)break;
  }
  if(i==n) {
  GnkTagErrorf(arg0,lbl_803E94C0,arg0->fB4,arg0->fB8);
  i=0;
- T_800843A8_4 *vT_800843A8_4 = (T_800843A8_4 *)arg0->fD0;
- arg0->fC8=vT_800843A8_4->f2;
+ T_800843A8_4 *motion = (T_800843A8_4 *)arg0->fD0;
+ arg0->fC8=motion->f2;
  arg0->f4|=0x2000;
  }
- entry=(T_fn_800847F0_entry *)(((u8 *)arg0->fD0)+i*16);
- if(entry->f0==1) {
- T_fn_800847F0_entry_2 *vT_fn_800847F0_entry_2 = (T_fn_800847F0_entry_2 *)entry;
- arg0->fD4=vT_fn_800847F0_entry_2->f4;
- arg0->fD6=vT_fn_800847F0_entry_2->f6;
+ T_800843A8_4 *motions=(T_800843A8_4 *)arg0->fD0;
+ T_800843A8_4 *motion=&motions[i];
+ if(motion->f0==1) {
+ arg0->fD4=motion->f4;
+ arg0->fD6=motion->f6;
  }
  arg0->f58++;
  case 1:

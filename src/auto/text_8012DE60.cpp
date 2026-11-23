@@ -5,6 +5,7 @@
 #include "cls/Obj803E70C4.h"
 #include "cls/S801B27DC.h"
 #include "cls/S80362BB0.h"
+#include "cls/S801A67E0.h"
 #include "cpp/SlgUnit.hpp"
 
 extern "C" {
@@ -320,7 +321,9 @@ typedef struct {
     f32 w;
 } Vec4;
 
-extern const u32 lbl_803BF048[];
+/* Spots803BF048: the 25 meteorite target points (Vec4), stored as their bit patterns */
+typedef union Spots803BF048 { u32 w[100]; Vec4 v[25]; } Spots803BF048;
+extern const Spots803BF048 lbl_803BF048;
 extern const f32 lbl_80572BC8;
     extern const f32 lbl_80572C00; extern const f32 lbl_80572C04;
 
@@ -1055,7 +1058,7 @@ void SlgThinkMeteorite_Execute(SlgThinkMeteorite *arg0) {
         if (ActorSubResFDC48((S_ActorSubResFDC48_8012DE60 *)arg0->f2C, (long)0x43) == 0) return;
         obj = (T8012ED10_obj *)SlgUnit_CreateAbkFromDesc(arg0->f2C, ActorSubResFDC48((S_ActorSubResFDC48_8012DE60 *)arg0->f2C, (long)0x43), 0x4E20, 0);
         if (obj == NULL) return;
-        SlgUnitAbk_AttachToUnit(obj, ((T8012EAAC_e *)arg0->f2C)->f90, -1);
+        SlgUnitAbk_AttachToUnit(obj, arg0->f2C_a->f90, -1);
         IzMtx_SetIdentity(matrix);
         fv = arg0->f58_f;
         v1.f0_1 = 0;
@@ -1071,7 +1074,7 @@ void SlgThinkMeteorite_Execute(SlgThinkMeteorite *arg0) {
         actor = (T8012ED10_actor *)arg0->f2C;
         actor->f54 |= 0x4000;
         SlgCameraSysSetMode(2);
-        SlgCameraSysSetTargetUnit(((T8012EAAC_e *)arg0->f2C)->f90);
+        SlgCameraSysSetTargetUnit(arg0->f2C_a->f90);
         f30 = lbl_80572BC8;
         value = (T_fn_8012ED10_value *)(lbl_803BEFD0[arg0->f50] - 1);
         f31 = lbl_803BF038[((s32)value)];
@@ -1137,7 +1140,7 @@ void SlgThinkMeteorite_Execute(SlgThinkMeteorite *arg0) {
         obj = (T8012ED10_obj *)SlgUnit_CreateAbkFromDesc(arg0->f2C, GetActorEffectId17888((S_ActorSubResFDC48_8012DE60 *)arg0->f2C, (long)0x43, (unsigned long)1), 0x4E21, 0);
         if (obj == NULL) return;
         fn_801B4100((s32)arg0->f2C, 0x4E20, -1);
-        SlgUnitAbk_AttachToUnit(obj, ((T8012EAAC_e *)arg0->f2C)->f90, -1);
+        SlgUnitAbk_AttachToUnit(obj, arg0->f2C_a->f90, -1);
         IzMtx_SetIdentity(matrix);
         fv = arg0->f58_f;
         v0.f0_1 = 0;
@@ -1226,12 +1229,12 @@ void SlgThinkMeteorite_Execute(SlgThinkMeteorite *arg0) {
             o8 = (T_fn_8012ED10_o8 *)actors.p[j];
             if (o8 != arg0->f2C && o8->f94 != 0x1F40 && (o8->fA4 & 0x01000000)) {
                 switch (arg0->f54) {
-                case 1: damage = GnuValue_GetFloat(((T8012EAAC_e *)arg0->f2C)->f238 + 0x7AC); break;
-                case 2: damage = GnuValue_GetFloat(((T8012EAAC_e *)arg0->f2C)->f238 + 0x7B4); break;
-                case 3: damage = GnuValue_GetFloat(((T8012EAAC_e *)arg0->f2C)->f238 + 0x7BC); break;
+                case 1: damage = GnuValue_GetFloat((s32)arg0->f2C_a->f238_p->f7AC[0]); break;
+                case 2: damage = GnuValue_GetFloat((s32)arg0->f2C_a->f238_p->f7AC[1]); break;
+                case 3: damage = GnuValue_GetFloat((s32)arg0->f2C_a->f238_p->f7AC[2]); break;
                 }
                 cam = (T_fn_8012ED10_cam *)(gSlgMain ? gSlgMain->f88 : 0);
-                SlgUnitSys_AddDamage(cam, ((T8012EAAC_e *)arg0->f2C)->f90, o8->f90, 0, 1, lbl_80572BC8, damage, lbl_80572BC8);
+                SlgUnitSys_AddDamage(cam, arg0->f2C_a->f90, o8->f90, 0, 1, lbl_80572BC8, damage, lbl_80572BC8);
                 o8->fA4 |= 0x8000;
             }
         }
@@ -1289,7 +1292,7 @@ void fn_8012FB20(T8012FB20_a *arg0, T_Cam8CSub50_c_f50 *p1) {
     best = lbl_80572C00;
     if (pos[0] < lbl_80572BC8) {
         lim = lbl_80572C04;
-        entry = ((const Vec4 *)lbl_803BF048);
+        entry = lbl_803BF048.v;
         sel = (T8012FB20_sel *)p0;
         for (i = 0; i < 25; i++) {
             if (sel->f5C == 0) {
@@ -1317,7 +1320,7 @@ void fn_8012FB20(T8012FB20_a *arg0, T_Cam8CSub50_c_f50 *p1) {
     } else {
         lim = lbl_80572C04;
         sel2 = (T_fn_8012FB20_sel2 *)((u8 *)p0 + 0x60);
-        entry2 = ((const Vec4 *)lbl_803BF048) + 24;
+        entry2 = &lbl_803BF048.v[24];
         for (i = 24; i >= 0; i--) {
             if (sel2->f5C == 0) {
                 p1->fBC = entry2->x;
@@ -1634,7 +1637,7 @@ extern const s32 lbl_803BEFD0[26] = {
 extern const f32 lbl_803BF038[4] = {
     40.0f, 68.0f, 90.0f, 0.0f
 };
-extern const u32 lbl_803BF048[100] = {
+extern const Spots803BF048 lbl_803BF048 = {
     0xC38C0000, 0x3FD9999A, 0x42200000, 0, 0xC35C0000, 0x40B9999A, 0xC26ECCCD, 0,
     0xC36A0000, 0x40A00000, 0x425A0000, 0, 0xC31A0000, 0, 0xC20D3333, 0,
     0xC3170000, 0x40E9999A, 0x42953333, 0, 0xC316CCCD, 0x40600000, 0x4356999A, 0,

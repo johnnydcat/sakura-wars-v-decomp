@@ -1,5 +1,6 @@
 /* Functions from 0x801B5E54 to 0x801B7410, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HyBase.h"
 #include "local/offsetof.h"
 #include "cls/GameGlobals.h"
 #include "cls/SlgUnit.h"
@@ -27,25 +28,40 @@ typedef struct S801B6AAC { S801B6AAC_MEMBERS } S801B6AAC;
     s32 fB0;
 typedef struct S801B6AB8 { S801B6AB8_MEMBERS } S801B6AB8;
 /* SlgUnitStatusGauge: vtable SlgUnitStatusGauge_vtbl (auto/text_801B5E54.c); ctor/dtor SlgUnitStatusGauge_ctor; alloc size 0xB4; base GnkTask */
+/* Bar801B5E54: one of the two 0x18-byte gauge bars of SlgUnitStatusGauge (0x4C: hp, 0x64: the second gauge) */
+typedef struct Bar801B5E54 {
+    f32 f0;
+    f32 f4;
+    f32 f8; /* target value */
+    f32 fC;
+    f32 f10;
+    s16 f14;
+    u8 p16[0x2];
+} Bar801B5E54;
 #define Obj80406B44_MEMBERS \
     Obj803DFE00_MEMBERS \
     void *f34; \
     u8 p38[0x10]; \
     struct Obj80406B44_f48 *f48; \
-    f32 f4C; \
-    f32 f50; \
-    f32 f54; \
-    f32 f58; \
-    f32 f5C; \
-    s16 f60; \
-    u8 p62[0x2]; \
-    f32 f64; \
-    f32 f68; \
-    f32 f6C; \
-    f32 f70; \
-    f32 f74; \
-    s16 f78; \
-    u8 p7A[0x2]; \
+    union { \
+        struct { \
+            f32 f4C; \
+            f32 f50; \
+            f32 f54; \
+            f32 f58; \
+            f32 f5C; \
+            s16 f60; \
+            u8 p62[0x2]; \
+            f32 f64; \
+            f32 f68; \
+            f32 f6C; \
+            f32 f70; \
+            f32 f74; \
+            s16 f78; \
+            u8 p7A[0x2]; \
+        }; \
+        Bar801B5E54 f4C_a[2]; \
+    }; \
     s32 f7C; \
     s32 f80; \
     f32 f84; \
@@ -71,11 +87,9 @@ typedef struct T_lbl_8056FF88_f88 T_lbl_8056FF88_f88;
 typedef struct T_lbl_8056FF88_f88_f80 T_lbl_8056FF88_f88_f80;
 typedef struct T_lbl_8056FFBC_f68 T_lbl_8056FFBC_f68;
 typedef struct T_lbl_8056FFBC_f68_f8C T_lbl_8056FFBC_f68_f8C;
-typedef struct T_fn_801B5FE4_p T_fn_801B5FE4_p;
 typedef struct T_fn_801B618C_ctx T_fn_801B618C_ctx;
 typedef struct T_fn_801B618C_ctx_f120 T_fn_801B618C_ctx_f120;
 typedef struct T_fn_801B69D8_p T_fn_801B69D8_p;
-typedef struct T_fn_801B6ADC_p T_fn_801B6ADC_p;
 typedef struct T_fn_801B6D88_p T_fn_801B6D88_p;
 typedef struct T_fn_801B7178_camera T_fn_801B7178_camera;
 typedef struct T_fn_801B7178_other T_fn_801B7178_other;
@@ -152,17 +166,10 @@ typedef struct T_lbl_8056FFBC_f68 {
     u32 f454;
 } T_lbl_8056FFBC_f68;
 #define T_lbl_8056FFBC_f68_f8C_MEMBERS \
-    u8 p0[0x350]; \
+    u8 p0[0x1C4]; \
+    struct T_fn_801B7178_other *f1C4[0x63]; /* the units, f350 of them */ \
     u32 f350;
 struct T_lbl_8056FFBC_f68_f8C { T_lbl_8056FFBC_f68_f8C_MEMBERS };
-#define T_fn_801B5FE4_p_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8; \
-    f32 fC; \
-    f32 f10; \
-    u8 p14[0x4];
-struct T_fn_801B5FE4_p { T_fn_801B5FE4_p_MEMBERS };
 #define T_fn_801B618C_ctx_MEMBERS \
     u8 p0[0x120]; \
     struct T_fn_801B618C_ctx_f120 *f120;
@@ -177,14 +184,6 @@ struct T_fn_801B618C_ctx_f120 { T_fn_801B618C_ctx_f120_MEMBERS };
     f32 f8; \
     u8 pC[0xC];
 struct T_fn_801B69D8_p { T_fn_801B69D8_p_MEMBERS };
-#define T_fn_801B6ADC_p_MEMBERS \
-    u8 p0[0x4C]; \
-    f32 f4C; \
-    f32 f50; \
-    f32 f54; \
-    f32 f58; \
-    f32 f5C;
-struct T_fn_801B6ADC_p { T_fn_801B6ADC_p_MEMBERS };
 typedef struct T_fn_801B6D88_p {
     u8 p0[0x5C];
     u8 f5C[0x18];
@@ -192,7 +191,7 @@ typedef struct T_fn_801B6D88_p {
 } T_fn_801B6D88_p;
 #define T_fn_801B7178_camera_MEMBERS \
     u8 p0[0x24]; \
-    void *f24; \
+    struct HyCamera *f24; \
     void *f28;
 struct T_fn_801B7178_camera { T_fn_801B7178_camera_MEMBERS };
 typedef struct T_fn_801B7178_other {
@@ -361,7 +360,7 @@ void SlgUnitStatusGauge_Phase2Pre(SlgUnitStatusGauge *arg0) {
 extern T_lbl_8056FFC8 *gSlgRoot;
 f32 IzFAbs(f32);
 f32 limit, rate, threshold, zero, dt, start, value, end, current, progress;
-T_fn_801B5FE4_p *p;
+Bar801B5E54 *p;
 s32 i;
 if (!(arg0->f4&0x40000000) && arg0->fAC!=0) {
 current=arg0->f94;
@@ -372,7 +371,7 @@ arg0->f94-=zero;
 return;
 }
 rate=lbl_805736D0[0];
-p=(T_fn_801B5FE4_p *)&arg0->f4C;
+p=arg0->f4C_a;
 limit=lbl_805736D4[0];
 i=0;
 threshold=lbl_805736CC[0];
@@ -572,17 +571,17 @@ void SlgUnitStatusGauge_Show(S801B6AB8 *arg0) {
 }
 
 void fn_801B6ADC(SlgUnitStatusGauge *arg0, s32 arg1, f32 farg0) {
-    T_fn_801B6ADC_p *p;
+    Bar801B5E54 *p;
     f32 zero;
 
-    p = (T_fn_801B6ADC_p *)((u8 *) arg0 + (arg1 * 0x18));
-    if (p->f54 != farg0) {
-        p->f50 = p->f4C;
+    p = &arg0->f4C_a[arg1];
+    if (p->f8 != farg0) {
+        p->f4 = p->f0;
         zero = lbl_805736C0[0];
-        p->f54 = farg0;
-        p->f58 = zero;
-        if (zero == p->f5C) {
-            p->f5C = lbl_805736E4[0];
+        p->f8 = farg0;
+        p->fC = zero;
+        if (zero == p->f10) {
+            p->f10 = lbl_805736E4[0];
         }
     }
 }
@@ -718,10 +717,6 @@ s32 fn_801B6EE0(SlgUnitStatusGauge *arg0) {
  return 1;
 }
 
-typedef struct V_fn_801B7178_owner__f8C_offset {
-    u8 p0[0x1C4];
-    void * f1C4;
-} V_fn_801B7178_owner__f8C_offset;
 void fn_801B7178(SlgUnitStatusGauge *arg0) {
 void *GnkEnvGet(s32);
 f32 IzVecDistance(void *,void *);
@@ -731,7 +726,6 @@ M2C_UNK HyScreen_ProjectToVec(s32,void *,void *,void *);
 Vec4Copy pos;
 T_fn_801B7178_camera *camera;
 void *context;
-s32 offset;
 u32 count;
 void *eye;
 u32 i;
@@ -744,16 +738,15 @@ camera=(T_fn_801B7178_camera *)GnkEnvGet(1);
 arg0->fA0=lbl_80573710[0];
 actor=(T_lbl_8056FFBC_f68 *)arg0->f48;
 manager=actor->f8C;
-eye=(u8*)camera->f24+0xC0;
+eye=&camera->f24->fC0; /* the eye position */
 count=manager->f350;
 distance=IzVecDistance(actor->fBC,eye);
-i=0; offset=0;
+i=0;
 while(i<count) {
 owner=(T_lbl_8056FFBC_f68 *)arg0->f48;
-V_fn_801B7178_owner__f8C_offset *vV_fn_801B7178_owner__f8C_offset = (V_fn_801B7178_owner__f8C_offset *)((u8*)owner->f8C+offset);
-other=(T_fn_801B7178_other *)(vV_fn_801B7178_owner__f8C_offset->f1C4);
+other=owner->f8C->f1C4[i];
 if(other->f464 && ((void *)other)!=owner && IzVecDistance(other->fBC,eye)<distance) arg0->fA0-=lbl_805736FC[0];
-offset+=4; i++;
+i++;
 }
 actor=(T_lbl_8056FFBC_f68 *)arg0->f48;
 SlgUnit_UpdateTransform(actor);

@@ -12,7 +12,6 @@ typedef void Ret801C8D28;
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
 typedef struct Vfn_801A7A0C_0 { u8 p0[0x222]; s16 f222; } Vfn_801A7A0C_0;
-typedef struct Vfn_801A8368_0 { u8 p0[0x74]; s16 f74; } Vfn_801A8368_0;
 typedef struct Vfn_801A78F0_0 { u8 p0[0x220]; s16 f220; } Vfn_801A78F0_0;
 /* S801A7D74: first parameter of fn_801A7D74 */
 #define S801A7D74_MEMBERS \
@@ -404,7 +403,7 @@ struct Vt10Actor {
 
 #include "cls/Variant.h"
 
-void * fn_8019F630(void *arg0, s32 arg1);
+SlgUnit *fn_8019F630(void *arg0, s32 arg1); /* the group leader (SlgUnits_FindById) */
 
 extern const char lbl_803C2BB0[];
 
@@ -721,7 +720,7 @@ rem=count%step;
 adjust=rem?(s32)rem:(s32)step;
 if((s16)((s16)(count+(step-adjust))/step)<other->f1A) return 0;
 T_lbl_8056FFBC_f50 *vT_lbl_8056FFBC_f502 = (T_lbl_8056FFBC_f50 *)stats;
-if(((Vfn_801A8368_0 *)(fn_8019F630(group,0)))->f74<vT_lbl_8056FFBC_f502->fBC) return 0;
+if(fn_8019F630(group,0)->f74<vT_lbl_8056FFBC_f502->fBC) return 0;
 } else {
 ids=(s32*)group->f2EF0;
 found=0;

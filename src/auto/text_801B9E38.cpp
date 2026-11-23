@@ -6,6 +6,7 @@
 #include "cls/SlgFile.h"
 #include "cpp/SlgUnit.hpp"
 #include "cls/Obj803EC830.h"
+#include "cls/S801B3040.h"
 typedef struct StrPool_803C3550 { char s0[13]; char sD[30]; char s2B[65]; char s6C[36]; } StrPool_803C3550;
 
 extern "C" {
@@ -601,7 +602,7 @@ M2C_UNK fn_8001B480(void *, s32, s32, s32);
 
 void fn_801BACF8(SlgMyTurnNc *arg0) {
     
-    void *temp_r3;
+    S801B3040 *temp_r3;
     s32 state;
 
     state = arg0->f50;
@@ -614,10 +615,10 @@ void fn_801BACF8(SlgMyTurnNc *arg0) {
             break;
         default:
             arg0->f50 = 6;
-            temp_r3 = SlgUnit_FindFirstAbk(arg0->f48, 0x2904);
+            temp_r3 = (S801B3040 *)SlgUnit_FindFirstAbk(arg0->f48, 0x2904);
             if (temp_r3 != NULL) {
                 arg0->f58 = 10.0f;
-                fn_8001B480((u8 *) temp_r3 + 0x14, 0xA, 0, 1);
+                fn_8001B480(&temp_r3->f14, 0xA, 0, 1);
                 StateObj *vStateObj4 = (StateObj *)(&arg0->f34);
                 vStateObj4->SetState(0x5E);
             }

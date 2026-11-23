@@ -739,6 +739,8 @@ M2C_UNK CollResult_Init(void*);void fn_80060C20(void*,s32);void __register_globa
 f32 IzLinePlaneIntersect(void*,void*,void*);f32 IzVecDistance(void*,void*);void IzRender_SetModelMtx(void*);void *IzCollCache_QuerySegment(void*,void*,s32);
 void IzVec4_Lerp(void*,void*,s32,f32);M2C_UNK IzVec_Cross(f32*,void*,void*);M2C_UNK IzVec_Normalize(struct Quat*,struct Quat*);f32 IzVec_Dot(f32*,void*);
 void HyPrim_AddTexVerts(void*,s32,s32);
+/* TexVert801B0EA0: a 0x18-byte HyPrim_AddTexVerts vertex {position, uv, packed colour} */
+typedef struct TexVert801B0EA0 { f32 x, y, z; f32 u, v; u32 color; } TexVert801B0EA0;
 
 extern T_lbl_8044AE5C lbl_8044AE5C;
 extern u8 lbl_8044AE50[];
@@ -746,7 +748,7 @@ extern struct V4 lbl_803C3430[];
 extern u8 lbl_803C4948[];
 extern s8 lbl_8056FFF0;
 T_fn_801B1B48_query query;
-f32 vertices[24];
+TexVert801B0EA0 vertices[4];
 ReqB shape;
 struct V4 ray[2];
 f32 sphere[8];
@@ -790,10 +792,10 @@ if(!resource){SlgCollisionObj_ctor2(&query,-1);return;}
 tag=0x53484457;GnuCcol_SelectGroupById(resource,IzFourCC(__lwbrx(&tag,0)));
 count=((u32)resource->f1C);
 if(!count){SlgCollisionObj_ctor2(&query,-1);return;}
-vertices[3]=0.0f;vertices[4]=0.0f;
-vertices[9]=0.0f;vertices[10]=1.0f;
-vertices[15]=1.0f;vertices[16]=0.0f;
-vertices[21]=1.0f;vertices[22]=1.0f;
+vertices[0].u=0.0f;vertices[0].v=0.0f;
+vertices[1].u=0.0f;vertices[1].v=1.0f;
+vertices[2].u=1.0f;vertices[2].v=0.0f;
+vertices[3].u=1.0f;vertices[3].v=1.0f;
 if((varg0->fB0&0x40)&&!gSlgWork->f44){ /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
  stage=gSlgWork->f60;
  if(!stage||!(stage->f4&0x20000000)){SlgCollisionObj_ctor2(&query,-1);return;}
@@ -866,10 +868,10 @@ rg=(u8)red;rg=(rg&~0xFF00)|((gS.v<<8)&0xFF00);ba=(blue<<16)&0xFF0000;ba=(aS.v<<2
  IzVec_Cross((f32*)&cross,&hit->f10,&side);IzVec_Normalize((struct Quat*)&cross,(struct Quat*)&cross);
  *(V4Words *)&diagonal1 = V4_Add(&side,&cross);IzVec_Normalize((struct Quat*)&diagonal1,(struct Quat*)&diagonal1);diagonal1.x*=width;diagonal1.y*=width;diagonal1.z*=width;
  *(V4Words *)&diagonal2 = V4_Sub(&side,&cross);IzVec_Normalize((struct Quat*)&diagonal2,(struct Quat*)&diagonal2);diagonal2.x*=width;diagonal2.y*=width;diagonal2.z*=width;
- *(V4Words *)&t140 = V4_Sub(&point,&diagonal2);V4_CopyFloats(&vertex,&t140);vertices[0]=vertex.x;vertices[1]=vertex.y;vertices[2]=vertex.z;((u32*)vertices)[5]=packed;
- *(V4Words *)&t130 = V4_Sub(&point,&diagonal1);V4_CopyFloats(&vertex,&t130);vertices[6]=vertex.x;vertices[7]=vertex.y;vertices[8]=vertex.z;((u32*)vertices)[11]=packed;
- *(V4Words *)&t120 = V4_Add(&end,&diagonal1);V4_CopyFloats(&vertex,&t120);vertices[12]=vertex.x;vertices[13]=vertex.y;vertices[14]=vertex.z;((u32*)vertices)[17]=packed;
- *(V4Words *)&t110 = V4_Add(&end,&diagonal2);V4_CopyFloats(&vertex,&t110);vertices[18]=vertex.x;vertices[19]=vertex.y;vertices[20]=vertex.z;((u32*)vertices)[23]=packed;
+ *(V4Words *)&t140 = V4_Sub(&point,&diagonal2);V4_CopyFloats(&vertex,&t140);vertices[0].x=vertex.x;vertices[0].y=vertex.y;vertices[0].z=vertex.z;vertices[0].color=packed;
+ *(V4Words *)&t130 = V4_Sub(&point,&diagonal1);V4_CopyFloats(&vertex,&t130);vertices[1].x=vertex.x;vertices[1].y=vertex.y;vertices[1].z=vertex.z;vertices[1].color=packed;
+ *(V4Words *)&t120 = V4_Add(&end,&diagonal1);V4_CopyFloats(&vertex,&t120);vertices[2].x=vertex.x;vertices[2].y=vertex.y;vertices[2].z=vertex.z;vertices[2].color=packed;
+ *(V4Words *)&t110 = V4_Add(&end,&diagonal2);V4_CopyFloats(&vertex,&t110);vertices[3].x=vertex.x;vertices[3].y=vertex.y;vertices[3].z=vertex.z;vertices[3].color=packed;
  HyPrim_AddTexVerts(vertices,4,4);
 }
 }

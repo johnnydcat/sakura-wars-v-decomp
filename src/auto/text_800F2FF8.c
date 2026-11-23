@@ -1,7 +1,8 @@
 /* Functions from 0x800F2FF8 to 0x800F5190, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/GameState.h"
-typedef struct StrPool_803BC2D0 { char s0[72]; } StrPool_803BC2D0;
+/* SpiralEntry800F2FF8: a row of SlgUnitEntSpiralTable {field object id, AbkPlayer action, gSlgFlag->f248 bit} */
+typedef struct SpiralEntry800F2FF8 { s32 f0; s32 f4; u32 f8; } SpiralEntry800F2FF8;
 #include "cls/S800F4BA8.h"
 #include "cls/S800F4EEC.h"
 #include "cls/SlgUnitEntAx.h"
@@ -32,7 +33,6 @@ typedef struct Obj803F8860_f4C Obj803F8860_f4C;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_lbl_8056FFBC_f68 T_lbl_8056FFBC_f68;
 typedef struct T_fn_800F35AC_var_r3 T_fn_800F35AC_var_r3;
-typedef struct T_fn_800F3858_temp_r31 T_fn_800F3858_temp_r31;
 typedef struct T_fn_800F47DC_obj T_fn_800F47DC_obj;
 #define T_lbl_8056FFC8_MEMBERS \
     u8 p0[0x50]; \
@@ -79,18 +79,13 @@ struct T_lbl_8056FFBC_f68 { T_lbl_8056FFBC_f68_MEMBERS };
     u8 p8[0x1]; \
     u8 f9;
 struct T_fn_800F35AC_var_r3 { T_fn_800F35AC_var_r3_MEMBERS };
-#define T_fn_800F3858_temp_r31_MEMBERS \
-    s32 f0; \
-    s32 f4; \
-    u32 f8;
-struct T_fn_800F3858_temp_r31 { T_fn_800F3858_temp_r31_MEMBERS };
 #define T_fn_800F47DC_obj_MEMBERS \
     u8 p0[0x90]; \
     s32 f90; \
     u8 p94[0x188]; \
     struct GnuMdlInfo *f21C;
 struct T_fn_800F47DC_obj { T_fn_800F47DC_obj_MEMBERS };
-extern const StrPool_803BC2D0 SlgUnitEntSpiralTable;
+extern const SpiralEntry800F2FF8 SlgUnitEntSpiralTable[6];
 extern const u8 SlgUnitEnt_strings[];
 extern const u32 SlgUnitEntAxPoseTable[];
 
@@ -525,7 +520,7 @@ extern "C" void SlgUnitEnt_PutSpiral(SlgUnitEnt *arg0, s32 arg1) {
 
     extern T_lbl_8056FF68 *gSlgFlag;
     extern const f32 lbl_80572404;
-    const s32 *entry;
+    const SpiralEntry800F2FF8 *entry;
     void *temp_r3;
     GnuMdlInfo *temp_r5;
     T_fn_800F35AC_var_r3 *var_r3;
@@ -572,7 +567,7 @@ extern "C" void SlgUnitEnt_PutSpiral(SlgUnitEnt *arg0, s32 arg1) {
             vObj803E50A0->fA4 = 1;
             }
         }
-        entry = (const s32 *) SlgUnitEntSpiralTable.s0;
+        entry = SlgUnitEntSpiralTable;
         for (i = 0; i < 6U; i++) {
             flag = 0;
             switch (arg1) {
@@ -580,11 +575,8 @@ extern "C" void SlgUnitEnt_PutSpiral(SlgUnitEnt *arg0, s32 arg1) {
                 flag = 1;
                 break;
             case 1:
-                {
-                GnuMdlInfo_f18 *vObj803EC3F8_f18 = (GnuMdlInfo_f18 *)entry;
-                if (gSlgFlag->f248 & vObj803EC3F8_f18->f8) {
+                if (gSlgFlag->f248 & entry->f8) {
                     flag = 1;
-                }
                 }
                 break;
             }
@@ -594,7 +586,7 @@ extern "C" void SlgUnitEnt_PutSpiral(SlgUnitEnt *arg0, s32 arg1) {
                 SlgUnitEnt_ClearSpiral(arg0, i, 0);
             }
             GnkPrintf((char *)SlgUnitEnt_strings, i, flag != 0);
-            entry += 3;
+            entry++;
         }
     }
 }
@@ -607,21 +599,21 @@ s32 SlgGetBattleIndex(s32);
 extern T_lbl_8056FF68 *gSlgFlag;
 extern s32 lbl_8056FF6C;
 extern T_lbl_8056FFBC *gSlgWork;
-const s32 *entry;
+const SpiralEntry800F2FF8 *entry;
 s32 obj;
 void *selection;
 if (SlgGetBattleIndex((s32)arg0 + 0x34) == 13 && arg1 < 6) {
-entry = (const s32 *)(SlgUnitEntSpiralTable.s0 + arg1 * 12);
+entry = &SlgUnitEntSpiralTable[arg1];
 if (arg2 == 0) {
 T_lbl_8056FF68 *save = gSlgFlag;
 u32 flags = save->f248;
-flags |= entry[2];
+flags |= entry->f8;
 if (lbl_8056FF6C == 0) save->f248 = flags;
 selection = (void *)arg0->f4CC;
-if (selection) CallUnk4CCV03(selection, entry[1], 1);
+if (selection) CallUnk4CCV03(selection, entry->f4, 1);
 }
 obj = SlgCollision_GetFieldObject(gSlgWork->f60, arg0->f454, 0);
-if (obj) fn_801752C8((void *)obj, (s16)entry[0], 0);
+if (obj) fn_801752C8((void *)obj, (s16)entry->f0, 0);
 }
 }
 
@@ -632,13 +624,13 @@ M2C_UNK SlgUnitEnt_ClearSpiral(SlgUnitEnt *arg0, s32 arg1, s32 arg2) {
     extern s32 lbl_8056FF6C;
     extern T_lbl_8056FFBC *gSlgWork;
     s32 SlgGetBattleIndex(s32);
-    T_fn_800F3858_temp_r31 *temp_r31;
+    const SpiralEntry800F2FF8 *temp_r31;
     void *temp_r3;
     s32 obj;
     u32 v;
 
     if (SlgGetBattleIndex((s32) (&arg0->f34)) == 0xD && (u32) arg1 < 6U) {
-        temp_r31 = (T_fn_800F3858_temp_r31 *)((char *)SlgUnitEntSpiralTable.s0 + arg1 * 0xC);
+        temp_r31 = &SlgUnitEntSpiralTable[arg1];
         if (arg2 == 0) {
             v = gSlgFlag->f248;
             v &= ~temp_r31->f8;
@@ -710,7 +702,7 @@ void SlgUnitEnt_SetupSpirals(SlgUnitEnt *arg0) {
     extern T_lbl_8056FFBC *gSlgWork;
     Variant v;
     s32 result;
-    const s32 *entry;
+    const SpiralEntry800F2FF8 *entry;
     S801752C8 *obj;
     u32 i;
 
@@ -718,11 +710,11 @@ void SlgUnitEnt_SetupSpirals(SlgUnitEnt *arg0) {
         obj = (S801752C8 *)(SlgCollision_GetFieldObject(gSlgWork->f60, arg0->f454, 0));
         if (obj != 0) {
             i = 0;
-            entry = (const s32 *) SlgUnitEntSpiralTable.s0;
+            entry = SlgUnitEntSpiralTable;
             do {
-                fn_801752C8((void *) obj, (s16) entry[0], 1);
+                fn_801752C8((void *) obj, (s16) entry->f0, 1);
                 i++;
-                entry += 3;
+                entry++;
             } while (i < 6);
         }
     }
@@ -902,7 +894,7 @@ s32 SlgUnitEnt_FindGround(SlgUnitEnt *arg0, SlgFreeCursorUnit *arg1, s32 arg2, V
     obj = SlgMapSys_GetFieldGrid((void *) var_r3, (s32)arg1->f454);
     if (obj == 0) return 0;
     pos = *(Vec4 *)(&arg1->fBC);
-    if (((s32 (*)(void *,Vec4 *,void *,s32,s32,s32,f32))SlgGrid_FindFreePos)((void *)obj, &res, (u8 *)arg1->f238+0x294, arg2,0,arg1->f45C,lbl_8057240C)==0) return 0;
+    if (((s32 (*)(void *,Vec4 *,void *,s32,s32,s32,f32))SlgGrid_FindFreePos)((void *)obj, &res, &arg1->f238_p->f294, arg2,0,arg1->f45C,lbl_8057240C)==0) return 0;
     if (pos.y < res.y) return 0;
     arg3->x=res.x;
     arg3->y=res.y;
@@ -1425,7 +1417,7 @@ void SlgUnitEntAx_StartArmMotion(S800F4EEC *arg0) {
  s32 SlgUnitEntAx_GetSpiralIndex(SlgUnitEntAx *); M2C_UNK SlgUnit_SetMotion(void *,s32);
  u32 SlgUnit_RemapResId(void *,s32); void *SlgUnit_CreateAbkFromDesc(void *,s32,s32,s32); M2C_UNK SlgUnitAbk_AttachToUnit(void *,s32,s32);
  M2C_UNK SlgUnit_UpdateTransform(void *); M2C_UNK IzMtx_Copy(void *,void *);
- GnuMdlInfo *table; GnuMdlInfo_entry *entry; u32 index; s32 value; GnuMdlInfo_item *item; s32 type; S801B3040 *effect; void *parent; void *pos; S801B27DC *owner;
+ GnuMdlInfo *table; GnuMdlInfo_entry *entry; u32 index; s32 value; GnuMdlInfo_item *item; s32 type; S801B3040 *effect; SlgUnit *parent; void *pos; S801B27DC *owner;
  type=SlgUnitEntAx_GetSpiralIndex((SlgUnitEntAx *)arg0); if(type>2) type=2; if(type<0) type=0;
  if(!arg0->f21C) entry=NULL; else {index=SlgUnit_RemapResId(arg0,0x45); table=arg0->f21C;
  if(index>=table->f18->f8) entry=NULL;
@@ -1441,7 +1433,7 @@ void SlgUnitEntAx_StartArmMotion(S800F4EEC *arg0) {
  }
  effect=SlgUnit_CreateAbkFromDesc(arg0,value,0x55F2,1);
  parent=arg0->f46C;
- if(parent) { SlgUnit_UpdateTransform(parent); pos=(u8 *)parent+0x150; } else { SlgUnit_UpdateTransform(arg0); pos=arg0->f150; }
+ if(parent) { SlgUnit_UpdateTransform(parent); pos=parent->f150; } else { SlgUnit_UpdateTransform(arg0); pos=arg0->f150; }
  IzMtx_Copy(&effect->f114,pos); effect->fE8|=2;
  #pragma cplusplus on
  if(arg0->f94==0x138C) ((V4 *)&effect->f14)->v03(type+500,1);
@@ -1477,7 +1469,9 @@ f32 GnuValue_GetFloat(s32);
 s32 SlgGrid_FindFreePos(void *arg0, Vec4 *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, f32 angle);
 
 /* .rodata 803BC2D0-803BC430 */
-const StrPool_803BC2D0 SlgUnitEntSpiralTable = { "\000\000\000\000\000\000\000g\000\000\000\001\000\000\000\001\000\000\000h\000\000\000\002\000\000\000\002\000\000\000i\000\000\000\004\000\000\000\005\000\000\000d\000\000\000\010\000\000\000\004\000\000\000e\000\000\000\020\000\000\000\003\000\000\000f\000\000\000 " };
+const SpiralEntry800F2FF8 SlgUnitEntSpiralTable[6] = {
+    { 0, 0x67, 0x01 }, { 1, 0x68, 0x02 }, { 2, 0x69, 0x04 }, { 5, 0x64, 0x08 }, { 4, 0x65, 0x10 }, { 3, 0x66, 0x20 }
+};
 const u8 SlgUnitEnt_strings[39] = {
     0x5B, 0x53, 0x4C, 0x47, 0x5D, 0x5B, 0x45, 0x6E, 0x74, 0x5D, 0x20, 0x50, 0x75, 0x74, 0x20, 0x73,
     0x70, 0x69, 0x72, 0x61, 0x6C, 0x2E, 0x28, 0x4E, 0x6F, 0x3D, 0x25, 0x64, 0x2C, 0x20, 0x50, 0x75,

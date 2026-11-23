@@ -26,9 +26,11 @@ struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
     u8 p54[0xC]; \
     s32 f60;
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
+/* Field80187714: a 0x17C-byte field record of gSlgWork->f50->f20 (indexed by gSlgFlag->f8); GnuCcol_GetShapeWorld takes its 0xD0 block */
+typedef struct Field80187714 { u8 p0[0xD0]; u8 fD0[0xAC]; } Field80187714;
 #define T_lbl_8056FFBC_f50_MEMBERS \
     u8 p0[0x20]; \
-    void *f20;
+    Field80187714 *f20;
 struct T_lbl_8056FFBC_f50 { T_lbl_8056FFBC_f50_MEMBERS };
 
 typedef void VOID;
@@ -94,10 +96,7 @@ void *SlgMapCollision_dtor(SlgMapCollision *arg0, s32 arg1) {
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-typedef struct T_fn_801877E8_deref_offset {
-    u8 pad0[0x78];
-    s32 f78;
-} T_fn_801877E8_deref_offset;
+
 s32 SlgMapCollision_Load(SlgMapCollision *arg0) {
 s32 GnuCcol_Setup(void*);
 s32 GnuCcol_GetShapeAttr(void*,u32);
@@ -113,7 +112,7 @@ u32 count;
 u32 offset;
 u32 i;
 s32 size;
-void *p, *entry; SlgCollisionObj *dest; T_lbl_8056FFBC_f50 *world;
+void *p; Field80187714 *entry; SlgCollisionObj *dest; T_lbl_8056FFBC_f50 *world;
 if(!GnuCcol_Setup(arg0->f14)) return 0;
 count=arg0->f30;
 size=count*4;
@@ -126,11 +125,11 @@ p=GnkNew(0x88);
 if(p) p=((void *(*)(void*,s32))SlgCollisionObj_ctor)(p,2);
 *(void**)((u8*)arg0->f3C+offset)=p;
 if(!*(void**)((u8*)arg0->f3C+offset)) goto fail;
-((T_fn_801877E8_deref_offset *)(*(void**)((u8*)arg0->f3C+offset)))->f78=GnuCcol_GetShapeAttr(arg0->f14,i);
+(*(SlgCollisionObj **)((u8*)arg0->f3C+offset))->f78=GnuCcol_GetShapeAttr(arg0->f14,i);
 world=gSlgWork->f50;
-if(world) entry=(u8*)world->f20+gSlgFlag->f8*0x17C;
+if(world) entry=&world->f20[gSlgFlag->f8];
 else entry=0;
-if(GnuCcol_GetShapeWorld(arg0->f14,&value,i,entry ? (u8*)entry+0xD0 : 0)) {
+if(GnuCcol_GetShapeWorld(arg0->f14,&value,i,entry ? entry->fD0 : 0)) {
 dest=*(void**)((u8*)arg0->f3C+offset);
 *(ReqA*)dest=*(ReqA*)&value;
 dest->f20=value.i;
@@ -158,7 +157,7 @@ M2C_UNK SlgMapCollision_Release(SlgMapCollision *arg0) {
         for (i = 0; i < count; i++) {
             if (arg0->f3C_a[i] != NULL) {
                 SlgCollisionObj_ctor2(arg0->f3C_a[i], 1);
-                ((s32*)arg0->f3C)[i] = zero;
+                arg0->f3C_a[i] = (SlgCollisionObj *)zero;
             }
         }
         if (arg0->f3C != NULL) {
@@ -184,7 +183,7 @@ VOID SlgMapCollision_Attach(SlgMapCollision *arg0, s32 arg1) {
     if ((arg0->f3C) != NULL) {
         count = arg0->f30;
         for (i = 0; i < count; i++) {
-            SlgCollision_AddObject(gSlgWork->f60, ((u8**)arg0->f3C)[i], 1, arg1);
+            SlgCollision_AddObject(gSlgWork->f60, arg0->f3C_a[i], 1, arg1);
         }
         obj = gSlgMain != NULL ? gSlgMain->f80 : NULL;
         if (obj != NULL) {
@@ -218,7 +217,7 @@ void SlgMapCollision_Detach(SlgMapCollision *arg0) {
     if ((arg0->f3C) != NULL) {
         count = arg0->f30;
         for (i = 0; i < count; i++) {
-            SlgCollision_RemoveObject(gSlgWork->f60, ((u8**)arg0->f3C)[i], 1);
+            SlgCollision_RemoveObject(gSlgWork->f60, (u8 *)arg0->f3C_a[i], 1);
         }
         obj = gSlgMain != NULL ? gSlgMain->f80 : NULL;
         if (obj != NULL && SlgMapSys_GetFieldGrid(obj, gSlgFlag->f8) != 0) {
@@ -243,13 +242,13 @@ ReqB value;
 u32 offset;
 u32 count=arg0->f30;
 u32 i;
-T_lbl_8056FFBC_f50 *p; void *entry; SlgCollisionObj *dest;
+T_lbl_8056FFBC_f50 *p; Field80187714 *entry; SlgCollisionObj *dest;
 for(i=0,offset=0;i<count;offset+=4,i++) {
 p=gSlgWork->f50;
-if(p) entry=(u8*)p->f20+gSlgFlag->f8*0x17C;
+if(p) entry=&p->f20[gSlgFlag->f8];
 else entry=0;
 
-if(GnuCcol_GetShapeWorld(arg0->f14,&value,i,entry ? (u8*)entry+0xD0 : 0)) {
+if(GnuCcol_GetShapeWorld(arg0->f14,&value,i,entry ? entry->fD0 : 0)) {
 dest=*(void**)((u8*)arg0->f3C+offset);
 *(ReqA*)dest=*(ReqA*)&value;
 dest->f20=value.i;

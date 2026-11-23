@@ -449,7 +449,7 @@ s32 IzPose_GetNodeMatrix(S8036F7C8 *arg0, s32 arg1) {
     return arg0->f4 + (arg1 * 0x30);
 }
 
-void IzPose_UpdateChildren(u8 *arg0,T_fn_803907B8_node *node,u8 *arg2,s32 flags,u8 *arg4) {
+void IzPose_UpdateChildren(u8 *arg0,T_fn_803907B8_node *node,u8 *arg2,u16 *flags,u8 *arg4) {
 void IzMtx_Copy();
 void IzMtx_Translate(s32,s32);
 M2C_UNK IzMtx_Scale(s32,s32);
@@ -463,7 +463,7 @@ u16 mask;
 s32 dst; T_fn_803907B8_src *src; s32 index;
 while(node) {
 index=node->f0;
-mask=((u16*)flags)[index];
+mask=flags[index];
 dst=(s32)arg0+index*0x30;
 src=(T_fn_803907B8_src *)((s32)arg2+index*0x30);
 IzMtx_Copy(dst,arg4);
@@ -491,7 +491,7 @@ node=node->f10;
 
 s32 IzPose_UpdateNodeTree(S8036F914 *arg0,const T_fn_803908F0_arg1 *arg1, s32 arg2, s32 arg3) {
     void IzMtx_Copy(void);
-    void IzPose_UpdateChildren(u8 *, T_fn_803907B8_node *, u8 *, s32, u8 *);
+    void IzPose_UpdateChildren(u8 *, T_fn_803907B8_node *, u8 *, u16 *, u8 *);
     extern s32 gIzNodeCallback;
     u8 *base;
     u8 *p;
@@ -512,7 +512,7 @@ s32 IzPose_UpdateNodeTree(S8036F914 *arg0,const T_fn_803908F0_arg1 *arg1, s32 ar
         ((void (*)(s32, u8 *, s32))gIzNodeCallback)(idx, p, entry->f50);
     }
     if (entry->fC != 0) {
-        IzPose_UpdateChildren(base, entry->fC, p2, arg0->f8, p);
+        IzPose_UpdateChildren(base, entry->fC, p2, (u16 *)arg0->f8, p);
     }
     return 1;
 }

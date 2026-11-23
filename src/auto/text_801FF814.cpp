@@ -93,8 +93,13 @@ typedef struct Obj8040A0DC { Obj8040A0DC_MEMBERS } Obj8040A0DC;
     s32 f58; \
     u8 p5C[0x3C]; \
     struct Obj8040A0E8_f98 *f98; \
-    s32 *f9C;
+    struct V_AdvFace_State4_arg0_f9C_arg0_f38 *f9C;
 typedef struct Obj8040A0E8 { Obj8040A0E8_MEMBERS } Obj8040A0E8;
+/* V_AdvFace_State4_arg0_f9C_arg0_f38: the face unit behind AdvFace (Obj8040A0E8).f9C: an s32 per face part from 0xD4, indexed by f38 */
+typedef struct V_AdvFace_State4_arg0_f9C_arg0_f38 {
+    u8 p0[0xD4];
+    s32 fD4[1];
+} V_AdvFace_State4_arg0_f9C_arg0_f38;
 /* Obj8040A0F4: vtable lbl_8040A0F4 (auto/text_801FF814.c) */
 #define Obj8040A0F4_MEMBERS \
     u8 p0[0x58]; \
@@ -499,10 +504,7 @@ void *lbl_8040A0E8[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvF
 void *lbl_8040A0F4[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvFace_State5 };
 void *lbl_8040A100[0x4] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvFace_StateRelease, (void *)0x00000000 };
 
-typedef struct V_AdvFace_State4_arg0_f9C_arg0_f38 {
-    u8 p0[0xD4];
-    s32 fD4;
-} V_AdvFace_State4_arg0_f9C_arg0_f38;
+
 void AdvFace_State4(Obj8040A0E8 *arg0) {
     M2C_UNK MrsUnit_SetResult(void *, s32 *);
     M2C_UNK MrsUnit_PostCommandWait5(void *, s32, s32, s32 *, s32 *, s32 *, s32 *, s32 *);
@@ -535,7 +537,7 @@ void AdvFace_State4(Obj8040A0E8 *arg0) {
         sp18 = arg0->f40;
         sp1C = arg0->f3C;
         MrsUnit_PostCommandWait5(arg0, p->f38, 0x01131000, &sp1C, &sp18, &sp14, &sp10, &spC);
-        ((V_AdvFace_State4_arg0_f9C_arg0_f38 *)(arg0->f9C + arg0->f38))->fD4 = arg0->f4C;
+        arg0->f9C->fD4[arg0->f38] = arg0->f4C;
         arg0->f58 = arg0->f58 + 1;
         break;
     case 1:

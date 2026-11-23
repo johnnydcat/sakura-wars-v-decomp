@@ -5,6 +5,7 @@
 #include "cls/SysExplanation.h"
 #include "cpp/GnkTask.hpp"
 #include "cls/HyBase.h"
+#include "cls/GnuFile.h"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -203,12 +204,6 @@ arg0->f7C->m800074F8(); arg0->f7C=0;
 arg0->f4&=0xFFFF0000;
 }
 
-typedef struct V_SysExplanation_Phase2Pre_arg0_f7C {
-    u8 p0[0x4];
-    u32 f4;
-    u8 p8[0x40];
-    void * f48;
-} V_SysExplanation_Phase2Pre_arg0_f7C;
 void SysExplanation_Phase2Pre(SysExplanation *arg0) {
 extern T_800CC838_1 *gGnkPads[4];
 Obj803DFE00V *p; u32 flags; f32 dt;
@@ -244,7 +239,7 @@ case 2:
 p=(Obj803DFE00V *)arg0->f80;
 if(!p) {
 p=(Obj803DFE00V *)GnkNew(0x48);
-if(p) p=(Obj803DFE00V *)(HyTexture_ctor(p,(s32)((V_SysExplanation_Phase2Pre_arg0_f7C *)arg0->f7C)->f48,0));
+if(p) { GnuFile *file=(GnuFile *)arg0->f7C; p=(Obj803DFE00V *)(HyTexture_ctor(p,file->f48,0)); }
 arg0->f80=(HyTexture *)p;
 break;
 }

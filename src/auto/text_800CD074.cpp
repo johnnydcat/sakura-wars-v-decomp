@@ -533,11 +533,14 @@ case 201:if(!(arg0->f78->f4&0x80000000))arg0->f4C=300;break;
 case 300:fn_800CED80(arg0);arg0->f4C++;break;
 case 301:
 p=arg0->f80;
-if(p && !(((volatile SysSaveLoadBase *)p)->f4&0x80000000)){ /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+{
+volatile SysSaveLoadBase *v=p; /* volatile read: keeps the target's load/store order */
+if(p && !(v->f4&0x80000000)){
 p->f4|=0x10000000;
 next=arg0->f4C+1;
 arg0->f44=30.0f;
 arg0->f4C=next;
+}
 }break;
 case 302:fn_800CEFAC(arg0);arg0->f4C++;break;
 case 303:
@@ -562,7 +565,7 @@ case 0: {fn_800CED80(arg0); arg0->f4C++;} break;
 case 1: {
 p=arg0->f7C;
 if(p && !(p->f4&0x80000000)) {
-p->f4=((volatile Obj803ECECC_f7C *)p)->f4|0x10000000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+{ volatile Obj803ECECC_f7C *v=p; p->f4=v->f4|0x10000000; } /* volatile read: keeps the target's load/store order */
 next=arg0->f4C+1;
 arg0->f44=30.0f;
 arg0->f4C=next;
@@ -594,7 +597,7 @@ p=arg0->f84;
 if(p==0) break;
 if(p->f4&0x80000000) break;
 {
-((volatile Obj803ECECC_f7C *)p)->f4|=0x10000000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+volatile Obj803ECECC_f7C *v=p; v->f4|=0x10000000; /* volatile: keeps the target's load/store order */
 next=arg0->f4C+1;
 arg0->f44=30.0f;
 arg0->f4C=next;
@@ -625,7 +628,7 @@ p=arg0->f88;
 if(p==0) break;
 if(p->f4&0x80000000) break;
 {
-((volatile Obj803ECECC_f7C *)p)->f4|=0x10000000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+volatile Obj803ECECC_f7C *v=p; v->f4|=0x10000000; /* volatile: keeps the target's load/store order */
 next=arg0->f4C+1;
 arg0->f44=30.0f;
 arg0->f4C=next;

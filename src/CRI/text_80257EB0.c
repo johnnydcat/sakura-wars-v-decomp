@@ -29,14 +29,18 @@ s32 fn_80257EB0(void *arg0, void *arg1) {
     } Block80;
     M2C_UNK fn_80257BE8();
     s32 fn_8025A390();
+    typedef struct {
+        u8 p0[0xB5C];
+        Block80 fB5C; /* the 0x80-byte block fn_80257EB0 copies out */
+    } Context80257EB0;
     Block80 *out;
-    void *context;
+    Context80257EB0 *context;
 
     out = arg1;
     if (fn_8025A390(context = arg0) != 0) {
         return fn_80257BE8(NULL, 0xFF03020C);
     }
-    *out = *(Block80 *) ((u8 *) context + 0xB5C);
+    *out = context->fB5C;
     return 0;
 }
 

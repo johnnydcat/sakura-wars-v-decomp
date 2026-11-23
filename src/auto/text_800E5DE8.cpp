@@ -343,7 +343,8 @@ if(((s32 (*)(u64))MrsPad_IsTrigger)(((u64)0<<32)|0x100010)){
 q=(T_LdEbgViewer_StateMain_q *)((arg0->f9C)+arg0->fA4[arg0->fAC].f0*14);
 if(q->fC>0){
 SysRequestAdvSE(1,0,0);
-if(!(((volatile LdEbgViewer *)arg0)->f4&0x4000)){ /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+volatile LdEbgViewer *v=arg0; /* volatile read: keeps the target's load/store order */
+if(!(v->f4&0x4000)){
 arg0->f4|=0x4000;a=q->fC;b=-1;MrsUnit_PostCommandWait2(arg0,arg0->fA0,0x1051000,&b,&a);
 }else{
 arg0->f4&=~0x4000;c=q->fA;d=-1;MrsUnit_PostCommandWait2(arg0,arg0->fA0,0x1051000,&d,&c);

@@ -22,7 +22,6 @@ typedef struct Obj803FA2B8_f46C Obj803FA2B8_f46C;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
 typedef struct T_fn_801012B8_p T_fn_801012B8_p;
 typedef struct T_fn_8010131C_temp_r3 T_fn_8010131C_temp_r3;
-typedef struct T_fn_80101478_item T_fn_80101478_item;
 typedef struct T_fn_80101478_obj T_fn_80101478_obj;
 typedef struct T_fn_80101478_last T_fn_80101478_last;
 #define Obj803FA2B8_f46C_MEMBERS \
@@ -41,11 +40,6 @@ struct T_fn_801012B8_p { T_fn_801012B8_p_MEMBERS };
     u8 p0[0x18]; \
     u32 f18;
 struct T_fn_8010131C_temp_r3 { T_fn_8010131C_temp_r3_MEMBERS };
-#define T_fn_80101478_item_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x20];
-struct T_fn_80101478_item { T_fn_80101478_item_MEMBERS };
 #define T_fn_80101478_obj_MEMBERS \
     u8 p0[0x184]; \
     void *f184;
@@ -348,7 +342,7 @@ void SlgThinkGaranRevolveCustom1_Execute(SlgThinkGaranRevolveCustom1 *arg0) {
  M2C_UNK SlgUnits_FindByCharId(s32, s32, s32);
  
  s32 n,pressed,h,value;
- SlgFreeCursorUnit *owner; GnuMdlInfo *table; GnuMdlInfo_entry *entry; T_fn_80101478_item *item; T_fn_80101478_obj *obj; void *mat; T_fn_80101478_last *last;
+ SlgFreeCursorUnit *owner; GnuMdlInfo *table; GnuMdlInfo_entry *entry; GnuMdlInfo_item *item; T_fn_80101478_obj *obj; void *mat; T_fn_80101478_last *last;
  u32 index;
  switch(arg0->f34) {
  case 0:
@@ -360,7 +354,7 @@ void SlgThinkGaranRevolveCustom1_Execute(SlgThinkGaranRevolveCustom1 *arg0) {
  else entry=&table->f1C[index];
  if(entry) {
  if((u8)n>=entry->f8)item=0;
- else item=&((T_fn_80101478_item *)entry->f0)[(u8)n];
+ else item=&entry->f0[(u8)n];
  }else item=0;
  }
  value=item->f4;

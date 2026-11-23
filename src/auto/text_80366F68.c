@@ -1025,7 +1025,10 @@ void *HyLight_ctor(HyLight *arg0) {
     arg0->f1C = 0;
     /* hack: the volatile read makes the target reload the flags word after the 0x1C store (`|=` reuses the
        earlier load, 4 bytes shorter) */
-    arg0->f4 = (s32) (((volatile HyLight *)arg0)->f4 | 0x20000000);
+    {
+        volatile HyLight *v = arg0;
+        arg0->f4 = (s32) (v->f4 | 0x20000000);
+    }
     return arg0;
 }
 

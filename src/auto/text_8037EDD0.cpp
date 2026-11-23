@@ -9,8 +9,6 @@ typedef struct Str803DA6D8 {
 } Str803DA6D8;
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* T_fn_8037EF38_chan: the words IzPadClient_ctor reads from the pad server's channel record (arg0->f14 + f20 * 0x118) */
-typedef struct T_fn_8037EF38_chan { u8 p0[0x20]; s32 f20; u8 p24[0x40]; s32 f64; } T_fn_8037EF38_chan;
 /* S8037F63C: first parameter of IzPadAxis_Normalize */
 #define S8037F63C_MEMBERS \
     s16 f0; \
@@ -26,9 +24,6 @@ typedef struct S8037F864 { S8037F864_MEMBERS } S8037F864;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_803DA528 T_lbl_803DA528;
 typedef struct Obj80439668_f14 Obj80439668_f14;
-typedef struct T_fn_8037F260_entry T_fn_8037F260_entry;
-typedef struct T_fn_8037F874_temp_r4 T_fn_8037F874_temp_r4;
-typedef struct T_fn_8037F934_temp_r3 T_fn_8037F934_temp_r3;
 #define T_lbl_803DA528_MEMBERS \
     s16 f0; \
     s16 f2; \
@@ -39,25 +34,32 @@ typedef struct T_fn_8037F934_temp_r3 T_fn_8037F934_temp_r3;
     u32 f10; \
     u32 f14;
 struct T_lbl_803DA528 { T_lbl_803DA528_MEMBERS };
+/* PadChan8037: one 0x118-byte channel record of the pad server (four of them from 0x18; IzPadClient.f14_p views
+   them from the server base, i.e. 0x18 bytes early) */
+typedef struct PadChan8037 {
+    struct { u8 p0[0x2]; u8 f2; /* b6: connected */ u8 p3[0x5]; s32 f8; u8 pC[0x4]; } f0; /* sub-object (IzKPadSetDPD) */
+    s64 f10; /* raw buttons */
+    s16 f18[12]; /* raw axes */
+    u8 f30[8]; /* axis present */
+    u8 p38[0x10];
+    s32 f48; /* channel age, compared with IzPadClient.f1B4 */
+    s32 f4C;
+    u8 p50[0x5C];
+    u8 fAC; /* device type */
+    u8 pAD[0x53];
+    f32 f100; /* pointer x */
+    f32 f104; /* pointer y */
+    s32 f108; /* pointer valid */
+    s32 f10C;
+    s32 f110;
+    u8 p114[0x4];
+} PadChan8037;
 #define Obj80439668_f14_MEMBERS \
-    u8 p0[0x488]; \
+    u8 p0[0x18]; \
+    PadChan8037 f18[4]; \
+    u8 p478[0x10]; \
     struct IzPadClient *f488;
 struct Obj80439668_f14 { Obj80439668_f14_MEMBERS };
-#define T_fn_8037F260_entry_MEMBERS \
-    u8 p0[0x60]; \
-    s32 f60;
-struct T_fn_8037F260_entry { T_fn_8037F260_entry_MEMBERS };
-#define T_fn_8037F874_temp_r4_MEMBERS \
-    u8 p0[0x1A]; \
-    u8 f1A; \
-    u8 p1B[0x45]; \
-    s32 f60;
-struct T_fn_8037F874_temp_r4 { T_fn_8037F874_temp_r4_MEMBERS };
-#define T_fn_8037F934_temp_r3_MEMBERS \
-    u8 p0[0x118]; \
-    f32 f118; \
-    f32 f11C;
-struct T_fn_8037F934_temp_r3 { T_fn_8037F934_temp_r3_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
@@ -67,9 +69,9 @@ M2C_UNK IzWarning(void *, ...);
 
 extern const u8 lbl_803DA678[];
 
-static inline s32 PadReset8037(const u8 *config) { return config[2]&0x20; }
+static inline s32 PadReset8037(const PadChan8037 *config) { return config->f0.f2&0x20; }
 
-static inline void PadClearReset8037(u8 *config) { config[2]&=0xDF; }
+static inline void PadClearReset8037(PadChan8037 *config) { config->f0.f2&=0xDF; }
 struct PadVirtual8037 {
 u8 pad[16];
 virtual void v0();
@@ -150,7 +152,7 @@ void *IzPadClient_ctor(IzPadClient *arg0,u32 arg1) {
  void IzPadAxis_Reset(Obj80439668_axis *);s32 IzPadServer_Get(void);
  extern void * IzPadClient_vtbl[]; extern const T_lbl_803DA528 lbl_803DA528[]; extern const u8 lbl_803DA5E8[]; extern const Str803DA6D8 lbl_803DA6D8;
 
- Obj80439668_axis *end, *axis; u8 *p;IzPadClient *prev; Obj80439668_f14 *mgr; s32 i,zero;
+ Obj80439668_axis *end, *axis; PadChan8037 *p;IzPadClient *prev; Obj80439668_f14 *mgr; s32 i,zero;
     Obj80439668_f14 *self;
  axis=arg0->f70;end=&arg0->f70[8];
  arg0->f0=0x45534142;arg0->f4=0;
@@ -186,8 +188,8 @@ arg0->f70[i].maskNeg_w[0]=lbl_803DA528[i].f10;
  if(prev)prev->f1C=arg0;
     self = (Obj80439668_f14 *)arg0->f14;
  self->f488=arg0;
- p=((u8 *)arg0->f14)+((u32)arg0->f20)*0x118;
- arg0->f1B4=((T_fn_8037EF38_chan *)p)->f64;arg0->f38=((T_fn_8037EF38_chan *)p)->f20;
+ mgr=(Obj80439668_f14 *)arg0->f14; p=&mgr->f18[(u32)arg0->f20];
+ arg0->f1B4=p->f4C;arg0->f38=p->f0.f8;
  ((Obj803DFE00V*)arg0)->m803ABC60();
  return arg0;
 }
@@ -232,27 +234,23 @@ void *IzPadClient_dtor(IzPadClient *arg0, s32 arg1) {
     return arg0;
 }
 
-typedef struct T_fn_8037F260_i {
-    u8 pad0[0x30];
-    u8 f30;
-} T_fn_8037F260_i;
 
 s32 IzPadClient_Update(IzPadClient *arg0) {
 u64 IzPadClient_MapButtons(IzPadClient *,u64);
 u64 IzPadAxis_ToButtons(Obj80439668_axis *);
 void IzPadAxis_CalcFloat(Obj80439668_axis *,s32);
 
-u8 *config;
-Obj80439668_axis *axis; T_fn_8037F260_entry *entry;
+PadChan8037 *config;
+Obj80439668_axis *axis; Obj80439668_f14 *server;
 s16 neutral;
 const u8 *table;
 s32 enabled,active,i;
 u64 mask,trigger;
 f32 oldRepeat; PadVirtual8037 *obj = (PadVirtual8037 *)arg0;
 if(((u32)arg0->f4)&0x40000000) return 0;
-entry=(T_fn_8037F260_entry *)(((u8 *)arg0->f14)+arg0->f20*0x118);
-config=((u8 *)entry)+0x18;
-enabled=arg0->f1B4<=entry->f60 && arg0->f40;
+server=(Obj80439668_f14 *)arg0->f14;
+config=&server->f18[arg0->f20];
+enabled=arg0->f1B4<=config->f48 && arg0->f40;
 active=enabled|arg0->f44;
 arg0->f68=arg0->f48;
 if(active) {
@@ -260,7 +258,7 @@ arg0->f48=obj->buttons();
 } else arg0->f48=0;
 axis=arg0->f70;mask=0;table=lbl_803DA678;
 for(i=0;i<8;i++,axis++,table+=12) {
-if(((T_fn_8037F260_i *)(config+i))->f30 && active) {
+if(config->f30[i] && active) {
 arg0->f70[i].raw=obj->axis(i);
 mask|=IzPadAxis_ToButtons(axis);
 } else {
@@ -415,16 +413,18 @@ s32 fn_8037F864(S8037F864 *arg0, s32 arg1) {
 }
 
 s32 IzPadClient_IsConnected(IzPadClient *arg0) {
-    T_fn_8037F874_temp_r4 *temp_r4;
+    Obj80439668_f14 *server;
+    PadChan8037 *temp_r4;
 
     if (arg0->f4 & 0x40000000) {
         return 0;
     }
-    temp_r4 = (T_fn_8037F874_temp_r4 *)(arg0->f14 + (arg0->f20 * 0x118));
-    if (arg0->f1B4 > temp_r4->f60) {
+    server = (Obj80439668_f14 *)arg0->f14;
+    temp_r4 = &server->f18[arg0->f20];
+    if (arg0->f1B4 > temp_r4->f48) {
         return 0;
     }
-    return temp_r4->f1A & 0x40;
+    return temp_r4->f0.f2 & 0x40;
 }
 
 s32 IzPadClient_HasAxis(IzPadClient *arg0, s32 arg1) {
@@ -443,19 +443,17 @@ s16 IzPadClient_GetRawAxis(IzPadClient *arg0, s32 arg1) {
 }
 
 void IzPadClient_GetPointerPos(IzPadClient *arg0, f32 *arg1, f32 *arg2) {
-    T_fn_8037F934_temp_r3 *temp_r3;
+    PadChan8037 *temp_r3;
 
-    temp_r3 = (T_fn_8037F934_temp_r3 *)(arg0->f14 + (arg0->f20 * 0x118));
-    *arg1 = temp_r3->f118;
-    *arg2 = temp_r3->f11C;
+    Obj80439668_f14 *server = (Obj80439668_f14 *)arg0->f14;
+    temp_r3 = &server->f18[arg0->f20];
+    *arg1 = temp_r3->f100;
+    *arg2 = temp_r3->f104;
 }
 
-typedef struct T_fn_8037F958_x118 {
-    u8 pad0[0x120];
-    s32 f120;
-} T_fn_8037F958_x118;
 s32 IzPadClient_IsPointerValid(IzPadClient *arg0) {
-    return ((T_fn_8037F958_x118 *)(arg0->f14 + (arg0->f20 * 0x118)))->f120;
+    Obj80439668_f14 *server = (Obj80439668_f14 *)arg0->f14;
+    return server->f18[arg0->f20].f108;
 }
 
 u8 IzPadClient_GetDeviceType(IzPadClient *arg0) {
@@ -467,20 +465,14 @@ void IzPadClient_SetDPD(IzPadClient *arg0, s32 arg1, s32 arg2) {
     IzKPadSetDPD(arg0->f14_p[arg0->f20].f18, arg1, arg2);
 }
 
-typedef struct T_fn_8037F9A0_x118 {
-    u8 pad0[0x124];
-    s32 f124;
-} T_fn_8037F9A0_x118;
 s32 fn_8037F9A0(IzPadClient *arg0) {
-    return ((T_fn_8037F9A0_x118 *)(arg0->f14 + (arg0->f20 * 0x118)))->f124;
+    Obj80439668_f14 *server = (Obj80439668_f14 *)arg0->f14;
+    return server->f18[arg0->f20].f10C;
 }
 
-typedef struct T_fn_8037F9B8_x118 {
-    u8 pad0[0x128];
-    s32 f128;
-} T_fn_8037F9B8_x118;
 void fn_8037F9B8(IzPadClient *arg0, s32 arg1) {
-    ((T_fn_8037F9B8_x118 *)(arg0->f14 + (arg0->f20 * 0x118)))->f128 = arg1;
+    Obj80439668_f14 *server = (Obj80439668_f14 *)arg0->f14;
+    server->f18[arg0->f20].f110 = arg1;
 }
 
 s32 IzPadServer_Get(void);

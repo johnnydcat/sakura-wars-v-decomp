@@ -279,7 +279,7 @@ SlgUnit_CheckMdlNumber(((s32)arg0->f2C),0x43,1,-1);
 ((Obj80406E20V *)arg0->f2C)->m8019A3D0(16);
 owner=(SlgFreeCursorUnit *)(gSlgMain?gSlgMain->f88:0);
 if(!owner) return;
-angle=-GnuValue_GetFloat(arg0->f2C->f238+0x7ac);
+angle=-GnuValue_GetFloat((s32)arg0->f2C->f238_p->f7AC[0]);
 for(j=0;j<(u32)*count;selected++,j++) {
 SlgFreeCursorUnit *vObj80406808 = (SlgFreeCursorUnit *)(*selected);
 SlgUnitSys_AddDamage(owner,arg0->f2C->f90,vObj80406808->f90,0,1,0.0f,angle,0.0f);

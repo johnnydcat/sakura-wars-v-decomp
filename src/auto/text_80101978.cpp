@@ -402,7 +402,7 @@ extern T_lbl_8056FF68 *gSlgFlag;
     Obj80406E20V *temp_r3_12;
     SlgFreeCursorUnit *temp_r3_4;
     T_lbl_8056FFBC_f50 *temp_r3_5;
-    void *temp_r3_6;
+    SlgFreeCursorUnit *temp_r3_6;
     T80101E0C_r *temp_r3_7;
     SlgFreeCursorUnit *temp_r3_8;
     SlgFreeCursorUnit *temp_r3_9;
@@ -496,7 +496,7 @@ extern T_lbl_8056FF68 *gSlgFlag;
                         var_r4_3 = temp_r3_5->f200;
                     }
                     temp_r3_6 = arg0->f4C;
-                    ((SlgFreeCursorUnit *)temp_r3_6)->fA0 = (s32) (((SlgFreeCursorUnit *)temp_r3_6)->fA0 + var_r4_3);
+                    temp_r3_6->fA0 += var_r4_3;
                     temp_f31 = IzItoF(arg0->f70->f6C);
  temp_f31 *= 0.25f;
                     SlgUnit_CreateStatusGauge(arg0->f70);
@@ -510,7 +510,7 @@ extern T_lbl_8056FF68 *gSlgFlag;
                     temp_r3_9 = arg0->f4C;
                     temp_r4 = gSlgWork->f50;
                     temp_f1 = (f32) -temp_r4->f250;
-                    ((SlgFreeCursorUnit *)temp_r3_9)->f3DC = (f32) (((SlgFreeCursorUnit *)temp_r3_9)->f3DC + temp_f1);
+                    temp_r3_9->f3DC += temp_f1;
                     SlgUnit_ApplyDamage(arg0->f4C);
                     temp_r3_10 = (Obj80406E20V *)arg0->f4C;
                     

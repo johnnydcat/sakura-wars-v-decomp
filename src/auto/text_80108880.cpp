@@ -817,7 +817,7 @@ if(p && arg0->fF0){
 work.offset.x=lbl_805726E4;work.offset.y=lbl_805726E8;work.offset.z=lbl_805726EC;work.offset.w=lbl_805726DC;
 o=(SlgUnitSys *)(gSlgMain?gSlgMain->f80:NULL);
 o=(SlgUnitSys *)SlgMapSys_GetFieldGrid(o,4);
-((s32 (*)(void*,void*,void*,void*,s32,s32,f32))SlgGrid_FindFreePos)(o,&work.position,(u8*)p->f238+0x294,&work.offset,0,2,lbl_805726F0);
+((s32 (*)(void*,void*,void*,void*,s32,s32,f32))SlgGrid_FindFreePos)(o,&work.position,&p->f238_p->f294,&work.offset,0,2,lbl_805726F0);
 work.position.x+=lbl_805726F4;
 p->fBC=work.position.x;
 p->fC0=work.position.y;
@@ -830,7 +830,7 @@ if(p && arg0->fF4){
 work.offset.x=lbl_805726F8;work.offset.y=lbl_805726FC;work.offset.z=lbl_80572700;work.offset.w=lbl_805726DC;
 o=(SlgUnitSys *)(gSlgMain?gSlgMain->f80:NULL);
 o=(SlgUnitSys *)SlgMapSys_GetFieldGrid(o,4);
-((s32 (*)(void*,void*,void*,void*,s32,s32,f32))SlgGrid_FindFreePos)(o,&work.position,(u8*)p->f238+0x294,&work.offset,0,2,lbl_805726F0);
+((s32 (*)(void*,void*,void*,void*,s32,s32,f32))SlgGrid_FindFreePos)(o,&work.position,&p->f238_p->f294,&work.offset,0,2,lbl_805726F0);
 work.position.x+=lbl_805726F4;
 p->fBC=work.position.x;
 p->fC0=work.position.y;
@@ -843,7 +843,7 @@ if(p && arg0->fF8){
 work.offset.x=lbl_80572704;work.offset.y=lbl_80572708;work.offset.z=lbl_8057270C;work.offset.w=lbl_805726DC;
 o=(SlgUnitSys *)(gSlgMain?gSlgMain->f80:NULL);
 o=(SlgUnitSys *)SlgMapSys_GetFieldGrid(o,4);
-((s32 (*)(void*,void*,void*,void*,s32,s32,f32))SlgGrid_FindFreePos)(o,&work.position,(u8*)p->f238+0x294,&work.offset,0,2,lbl_805726F0);
+((s32 (*)(void*,void*,void*,void*,s32,s32,f32))SlgGrid_FindFreePos)(o,&work.position,&p->f238_p->f294,&work.offset,0,2,lbl_805726F0);
 work.position.x+=lbl_805726F4;
 p->fBC=work.position.x;
 p->fC0=work.position.y;

@@ -288,7 +288,7 @@ if(arg3) {
 p=arg3;
 handle=HyColl_GetBackfaceCull();
 segment[0].x=self->f0;segment[0].y=self->f4;segment[0].z=self->f8;segment[0].w=self->fC;
-IzVec_Sub(&dirTmp,&((Vec4_80048EF0 *) self)[1],self);
+IzVec_Sub(&dirTmp,&self->f10,self);
 dir=dirTmp;
 segment[1].x=dir.x;segment[1].y=dir.y;segment[1].z=dir.z;segment[1].w=dir.w;
 while(p) {
@@ -296,7 +296,7 @@ next=p->f80;
 IzPointSegmentDistance(&point,p,segment);
 IzVec_Sub(&tmp,&point,p);
 copy=tmp;
-p->f74 = IzVec_Dot(&((Vec4_80048EF0 *) p)[1],&copy);
+p->f74 = IzVec_Dot(&p->f10,&copy);
 if(handle && !(p->f74>0.0f)) {
 if(!p->f7C) {
 S80060C20 *nx=p->f80;

@@ -1184,7 +1184,7 @@ arg1->f0=0x53535645;
 arg1->f8=0x10000000;
 arg1->fE=0;
 arg1->fC=0;
-arg0->f4C= (s32)((u8*)arg1+16);
+arg0->f4C= (s32)(arg1+1); /* the data after the 0x10-byte header */
 arg0->f5C=arg1;
 arg0->f50=arg2-16;
 arg0->f54=0;
@@ -1726,7 +1726,7 @@ again:
         if(p) {
             if(arg0->f650->f1C<=0 || (p->f2BC&0x1000))
                 (p->*p->state)();
-            if(((ScriptCommand5720*)arg0->f1C)->f2BC&0x40) arg0->f4|=0x08000000;
+            { ScriptCommand5720 *cmd=(ScriptCommand5720*)arg0->f1C; if(cmd->f2BC&0x40) arg0->f4|=0x08000000; }
             p=((ScriptCommand5720*)arg0->f1C);
             if(p->f2BC&0x80) {
                 if(arg0->f654==0) {
@@ -2387,7 +2387,7 @@ if(base+0x118>buffer+arg0->f38)base=buffer;
 }
 dst=(T_fn_800A7038_dst *)(((u32)base+15)&~15);
 hdr[4]=((u32)arg1->f34);hdr[5]=((u32)arg1->f38);hdr[0]=0;
-IzMemCopy(hdr+6,((T800A6D68_cur *)arg1)->f3C,0x100);
+IzMemCopy(hdr+6,arg1->name,0x100);
 n=arg1->f14C;base=((u8*)arg0->f34);
 overflow=(((u8 *)dst)+n+0x118)-(base+arg0->f38);
 if(overflow<=0){hdr[1]=n;hdr[2]=0;hdr[3]=0;}
@@ -2511,16 +2511,16 @@ end=(T_fn_800A8570_p *)arg0->f3C;
 if(!end)arg0->f3C=((u8 *)dst);
 else{while((next=end->f0)!=0)end = (T_fn_800A8570_p *)((u8 *)end + next);end->f0=((u8 *)dst)-(u8 *)end;}
 IzMemCopy(dst,hdr,0x118);
-if(dst->fC==0 && ((T_fn_800A8570_p *)src)->fC!=0){
+if(dst->fC==0 && vfn_800A8570_p->fC!=0){
 p=(GnuMemCopyTask *)GnkNew(0x2C);if(p)p=(GnuMemCopyTask *)GnuMemCopyTask_ctor(p,(s32)(((u8 *)dst)+0x118),(s32)(src+0x118),dst->f4);arg1->f150=p;
 }
 if(dst->fC>0){
 p=(GnuMemCopyTask *)GnkNew(0x2C);if(p)p=(GnuMemCopyTask *)GnuMemCopyTask_ctor(p,(s32)(((u8 *)dst)+0x118),(s32)(src+0x118),dst->f4);arg1->f150=p;
 p=(GnuMemCopyTask *)GnkNew(0x2C);if(p)p=(GnuMemCopyTask *)GnuMemCopyTask_ctor(p,(s32)(((u8 *)dst)+dst->fC),(s32)(src+dst->f4+0x118),dst->f8);arg1->f154=p;
 }
-if(((T_fn_800A8570_p *)src)->fC>0){
-p=(GnuMemCopyTask *)GnkNew(0x2C);if(p)p=(GnuMemCopyTask *)GnuMemCopyTask_ctor(p,(s32)(((u8 *)dst)+0x118),(s32)(src+0x118),((T_fn_800A8570_p *)src)->f4);arg1->f150=p;
-p=(GnuMemCopyTask *)GnkNew(0x2C);if(p)p=(GnuMemCopyTask *)GnuMemCopyTask_ctor(p,(s32)(((u8 *)dst)+((T_fn_800A8570_p *)src)->f4+0x118),(s32)(src+((T_fn_800A8570_p *)src)->fC),((T_fn_800A8570_p *)src)->f8);arg1->f154=p;
+if(vfn_800A8570_p->fC>0){
+p=(GnuMemCopyTask *)GnkNew(0x2C);if(p)p=(GnuMemCopyTask *)GnuMemCopyTask_ctor(p,(s32)(((u8 *)dst)+0x118),(s32)(src+0x118),vfn_800A8570_p->f4);arg1->f150=p;
+p=(GnuMemCopyTask *)GnkNew(0x2C);if(p)p=(GnuMemCopyTask *)GnuMemCopyTask_ctor(p,(s32)(((u8 *)dst)+vfn_800A8570_p->f4+0x118),(s32)(src+vfn_800A8570_p->fC),vfn_800A8570_p->f8);arg1->f154=p;
 }
 arg1->f140++;return;
 state2:
@@ -2606,7 +2606,7 @@ M2C_UNK GnuFileCache_FinishRequest(s32,GnuFileCacheReq *,s32);
 s32 GnuFileCache_EntryInBuffer(GnuFileCache *,u32,s32,GnuFileCache_f3C *);
 GnuFileCache_f3C *node;
 s32 base,size;
-GnuFileCache_f3C *prev; u8 *end; GnuFileCache_f3C *next;
+GnuFileCache_f3C *prev; union { u8 *b; GnuFileCache_f3C *e; } end; /* the last entry: walked by its byte offsets */ GnuFileCache_f3C *next;
 s32 delta;
 u32 newBase,newSize;
 void *p;
@@ -2646,11 +2646,11 @@ case 10:
 shrink:
 arg1->f140=10;
 node=(GnuFileCache_f3C *)arg0->f3C;
-end=((u8 *)node);
-while(((GnuFileCache_f3C *)end)->f0)end+=((GnuFileCache_f3C *)end)->f0;
+end.e=node;
+while(end.e->f0)end.b+=end.e->f0;
 base=arg0->f34;size=arg1->f14C;
-if(!((GnuFileCache_f3C *)end)->f8)end=(end+((GnuFileCache_f3C *)end)->f4)+0x118;
-if((u32)end>(u32)(base+size))base=(s32)end-size;
+if(!end.e->f8)end.b=(end.b+end.e->f4)+0x118;
+if((u32)end.b>(u32)(base+size))base=(s32)end.b-size;
 prev=0;
 do {
 delta=node->f0;

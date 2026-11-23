@@ -48,7 +48,7 @@ struct T_LdCatalog_Phase2Pre_atlas { T_LdCatalog_Phase2Pre_atlas_MEMBERS };
     u32 f3C; \
     s32 f40;
 struct T_LdCatalog_StateMain_value { T_LdCatalog_StateMain_value_MEMBERS };
-extern const u8 lbl_803BA9F8[];
+extern const s32 lbl_803BA9F8[2][3]; /* the catalog id tables (f21C): normal, then arg9 != 0 */
 extern const s32 lbl_803BAA10[];
 extern const StrPool_803BAA1C lbl_803BAA1C;
 extern void *LdCatalog_vtbl[];
@@ -212,9 +212,9 @@ void *LdCatalog_ctor(LdCatalog *arg0, void *arg1, const char *arg2, s32 arg3, vo
     arg0->fA4 = 0.0f;
     if (arg9 != 0) {
         arg0->f4 |= 0x1000;
-        arg0->f21C = (s32 *)(lbl_803BA9F8 + 0xC);
+        arg0->f21C = (s32 *)lbl_803BA9F8[1];
     } else {
-        arg0->f21C = (s32 *)lbl_803BA9F8;
+        arg0->f21C = (s32 *)lbl_803BA9F8[0];
     }
     if (arg5 > 0) {
         size = arg5 * 0x10;
@@ -878,9 +878,9 @@ void *LdCatalog_vtbl[18] = {
 };
 
 /* .rodata 803BA9F8-803BAA60 */
-extern const u8 lbl_803BA9F8[24] = {
-    0, 0, 0, 2, 0, 0, 0, 0x0E, 0, 0, 0, 0x17, 0, 0, 0, 2,
-    0, 0, 0, 0x0F, 0, 0, 0, 0x18
+extern const s32 lbl_803BA9F8[2][3] = {
+    { 2, 0x0E, 0x17 },
+    { 2, 0x0F, 0x18 }
 };
 extern const s32 lbl_803BAA10[3] = {
     0, -1, 1

@@ -378,10 +378,6 @@ typedef struct T_fn_801882C0_temp_r5 {
     s32 f4C;
 } T_fn_801882C0_temp_r5;
 
-typedef struct T_fn_801882C0_f4C {
-    u8 pad0[0x4C];
-    u32 f4C;
-} T_fn_801882C0_f4C;
 void SlgPadSys_CalcStick(SlgPadSys *arg0) {
 f64 acos(f64);
 void *HyCamera_GetViewMatrixPtr(void *);
@@ -491,7 +487,7 @@ extern const f32 lbl_8057331C;
 
  goto mode_done;
  mode1:
-            if (((T_fn_801882C0_f4C *)arg0->f4C)->f4C & 0x20) {
+            if (arg0->f4C->f48_w[1] & 0x20) {
                 temp_f31_2 = IzPadClient_GetAxisF(arg0->f4C,0);
                 temp_r30->f0 = IzPadClient_GetAxisF(arg0->f4C, 1);
                 temp_r30->f4 = temp_f31_2;
