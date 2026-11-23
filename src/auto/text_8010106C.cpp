@@ -15,7 +15,6 @@ extern "C" {
 typedef struct Obj803FA230 { Obj803FA230_MEMBERS } Obj803FA230;
 #include "cls/Obj804070A8.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj803FA2B8_f8C Obj803FA2B8_f8C;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct Obj803FA2B8_f46C Obj803FA2B8_f46C;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
@@ -26,10 +25,6 @@ typedef struct T_fn_80101478_table_f18 T_fn_80101478_table_f18;
 typedef struct T_fn_80101478_item T_fn_80101478_item;
 typedef struct T_fn_80101478_obj T_fn_80101478_obj;
 typedef struct T_fn_80101478_last T_fn_80101478_last;
-#define Obj803FA2B8_f8C_MEMBERS \
-    u8 p0[0x4]; \
-    void *f4;
-struct Obj803FA2B8_f8C { Obj803FA2B8_f8C_MEMBERS };
 #define T_lbl_8056FFBC_MEMBERS \
     u8 p0[0x10]; \
     s32 f10;
@@ -232,7 +227,7 @@ s32 fn_80101124(Obj803FA2B8 *arg0, s32 arg1) {
         return 0;
     }
     old = arg0->f4D0;
-    if (((Obj803FA2B8_f8C *)arg0->f8C)->f4 == arg0
+    if (arg0->f8C->f4 == arg0
         && lbl_8056FFBC->f10 != 2) {
         if ((u32) (arg1 - 3) <= 3U || arg1 == 9) {
             arg0->f4D0 = 0x182B8;

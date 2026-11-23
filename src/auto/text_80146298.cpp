@@ -8,7 +8,6 @@ extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
 typedef struct Vfn_80147230_0 { u8 p0[0x400]; struct Obj804053F0_f400 *f400; } Vfn_80147230_0;
-typedef struct Vfn_80146C3C_arg0 { u8 p0[0x40]; f32 f40; } Vfn_80146C3C_arg0;
 typedef struct Vfn_80146798_arg0 { u8 p0[0x44]; f32 f44; f32 f48; f32 f4C; f32 f50; } Vfn_80146798_arg0;
 typedef struct Vfn_80146798_p4 {
     u8 p0[0x7C];
@@ -278,7 +277,7 @@ void *fn_80146690(Obj80401334 *arg0, s32 arg1, s32 arg2) {
     arg0->f14 = ((u8 *)lbl_80401334) + 0xC;
     arg0->f0 = 0x4E41414E;
     arg0->f34 = 0;
-    ((Vfn_80146C3C_arg0 *)arg0)->f40 = 0.0f;
+    arg0->f40_f = 0.0f;
     arg0->f3C = 0;
     arg0->f38 = 0;
     fn_8000ECA8((void *) (lbl_803BF8B0 + 0x6C));
@@ -434,7 +433,7 @@ void fn_80146C3C(Obj80401334 *arg0) {
     if (arg0->f34 == 4) {
         masked = lbl_8056FFC8->f5C->f18 & 0x0ED00000;
         step = masked == 0x0ED00000 ? 0.0f : lbl_8056FFC8->f50;
-        ((Vfn_80146C3C_arg0 *)arg0)->f40 += step;
+        arg0->f40_f += step;
     }
 }
 

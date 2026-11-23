@@ -127,25 +127,20 @@ typedef struct Vec12 {
 /* Vec12 as words: C copies it with integer loads, C++ member by member */
 typedef struct Vec12Words { u32 w[sizeof(Vec12) / 4]; } Vec12Words;
 
-typedef struct Triple {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-} Triple;
-typedef Triple BteLblType[];
-/* a Triple {0, -1, fn} is a pointer-to-member-function constant; C++ copies a PMF the way C copies the struct */
+typedef Obj803ED438_Ptmf BteLblType[];
+/* a Obj803ED438_Ptmf {0, -1, fn} is a pointer-to-member-function constant; C++ copies a PMF the way C copies the struct */
 struct PmfClass800CA060;
 typedef void (PmfClass800CA060::*Pmf800CA060)();
 void fn_800CA210(Obj803ECCA0 *arg0);
 void fn_800CA2F0(Obj803ECCA0 *arg0);
 void fn_800CA368(Obj803ECCA0 *arg0);
 void fn_800CA540(S800CA540 *arg0);
-Triple lbl_803ECB90[1] = { { 0, -1, (s32)fn_800CA210 } };
-Triple lbl_803ECB9C = { 0, -1, (s32)fn_800CA2F0 };
-Triple lbl_803ECBA8 = { 0, -1, (s32)fn_800CA368 };
-Triple lbl_803ECBB4 = { 0, -1, (s32)fn_800CA540 };
+Obj803ED438_Ptmf lbl_803ECB90[1] = { { 0, -1, (s32)fn_800CA210 } };
+Obj803ED438_Ptmf lbl_803ECB9C = { 0, -1, (s32)fn_800CA2F0 };
+Obj803ED438_Ptmf lbl_803ECBA8 = { 0, -1, (s32)fn_800CA368 };
+Obj803ED438_Ptmf lbl_803ECBB4 = { 0, -1, (s32)fn_800CA540 };
 
-extern Triple lbl_803ECFAC;
+extern Obj803ED438_Ptmf lbl_803ECFAC;
 
 void *fn_8000D760(s32);
 void *fn_8001480C(void *,s32);
@@ -238,7 +233,7 @@ void fn_800CA210(Obj803ECCA0 *arg0) {
 void *p;
 switch(arg0->f4C) {
 case 0:
-if((Obj803DFE00V *)arg0->f60) {
+if(arg0->f60) {
 ((Obj803DFE00V *)arg0->f60)->m800074F8();
 arg0->f60=NULL;
 }
@@ -259,7 +254,7 @@ break;
 
 void fn_800CA2F0(Obj803ECCA0 *arg0) {
     V_fn_800CA210_arg0 *self = (V_fn_800CA210_arg0 *)arg0;
-    extern Triple lbl_803ECBA8;
+    extern Obj803ED438_Ptmf lbl_803ECBA8;
     s32 flags;
     s32 state = arg0->f4C;
 
@@ -287,7 +282,7 @@ void fn_800CA368(Obj803ECCA0 *arg0) {
     u32 fn_800D9D00(u32);
     
     typedef struct { s32 x, y, z; } Vec;
-    extern Triple lbl_803ECBB4;
+    extern Obj803ED438_Ptmf lbl_803ECBB4;
     u32 temp_r28, temp_r29;
 
     switch (arg0->f4C) {
@@ -322,10 +317,10 @@ s32 fn_8000C308(void);
 void fn_800CA67C(Obj803ECCA0 *);
 void fn_800CA81C(Obj803ECCA0 *);
 void fn_800CA9D8(Obj803ECCA0 *);
-static Triple ptmf_StateA = { 0, -1, (s32)fn_800CA67C };
-static Triple ptmf_StateB = { 0, -1, (s32)fn_800CA81C };
-static Triple ptmf_StateC = { 0, -1, (s32)fn_800CA9D8 };
-static Triple ptmf_StateD = { 0, -1, (s32)fn_800CA9D8 };
+static Obj803ED438_Ptmf ptmf_StateA = { 0, -1, (s32)fn_800CA67C };
+static Obj803ED438_Ptmf ptmf_StateB = { 0, -1, (s32)fn_800CA81C };
+static Obj803ED438_Ptmf ptmf_StateC = { 0, -1, (s32)fn_800CA9D8 };
+static Obj803ED438_Ptmf ptmf_StateD = { 0, -1, (s32)fn_800CA9D8 };
 void fn_800CA540(S800CA540 *arg0) {
 s32 fn_8000C308(void);
 StateObj34 *obj = (StateObj34 *)arg0;
@@ -353,11 +348,11 @@ obj->unk4C=0;
 } break;
 }
 }
-Triple lbl_803ECBF0 = { 0x0, -1, (s32)fn_800CA540 };
-Triple lbl_803ECBFC = { 0x0, -1, (s32)fn_800CA9D8 };
-Triple lbl_803ECC08 = { 0x0, -1, (s32)fn_800CA540 };
-Triple lbl_803ECC14 = { 0x0, -1, (s32)fn_800CA9D8 };
-Triple lbl_803ECC20 = { 0x0, -1, (s32)fn_800CA2F0 };
+Obj803ED438_Ptmf lbl_803ECBF0 = { 0x0, -1, (s32)fn_800CA540 };
+Obj803ED438_Ptmf lbl_803ECBFC = { 0x0, -1, (s32)fn_800CA9D8 };
+Obj803ED438_Ptmf lbl_803ECC08 = { 0x0, -1, (s32)fn_800CA540 };
+Obj803ED438_Ptmf lbl_803ECC14 = { 0x0, -1, (s32)fn_800CA9D8 };
+Obj803ED438_Ptmf lbl_803ECC20 = { 0x0, -1, (s32)fn_800CA2F0 };
 extern void fn_803ABC64();
 void fn_800CAB0C(void *arg0);
 extern void fn_803ABC6C();
@@ -385,8 +380,8 @@ void fn_800CA67C(Obj803ECCA0 *arg0) {
             u32 rest : 28;
         } bits;
     } Flags;
-    extern Triple lbl_803ECBF0;
-    extern Triple lbl_803ECBFC;
+    extern Obj803ED438_Ptmf lbl_803ECBF0;
+    extern Obj803ED438_Ptmf lbl_803ECBFC;
     Flags f;
 
     switch (arg0->f4C) {
@@ -448,8 +443,8 @@ void fn_800CA81C(Obj803ECCA0 *arg0) {
     M2C_UNK fn_800C9F70(s32);
     void fn_800D66FC(void);
     void fn_800D63C0(s32);
-    extern Triple lbl_803ECC08;
-    extern Triple lbl_803ECC14;
+    extern Obj803ED438_Ptmf lbl_803ECC08;
+    extern Obj803ED438_Ptmf lbl_803ECC14;
 
     switch (arg0->f4C) {
     case 0:
@@ -510,7 +505,7 @@ void fn_800CA9D8(Obj803ECCA0 *arg0) {
     M2C_UNK fn_8001B480(s32, s32, s32, s32);
     M2C_UNK fn_8000B2C0(s32, s32);
     void fn_800CAABC(Obj803ECCA0 *);
-    extern Triple lbl_803ECC20;
+    extern Obj803ED438_Ptmf lbl_803ECC20;
     
     s32 temp_r5;
 

@@ -156,7 +156,7 @@ M2C_UNK fn_80187980(Obj80405118 *arg0) {
     u32 i;
     u32 count;
 
-    if (((void**)arg0->f3C) != NULL) {
+    if ((arg0->f3C) != NULL) {
         count = arg0->f30;
         zero = 0;
         for (i = 0; i < count; i++) {
@@ -185,7 +185,7 @@ VOID fn_80187A18(Obj80405118 *arg0, s32 arg1) {
     u32 count2;
     Obj804038C0 *temp;
 
-    if (((u8**)arg0->f3C) != NULL) {
+    if ((arg0->f3C) != NULL) {
         count = arg0->f30;
         for (i = 0; i < count; i++) {
             fn_80175CA0(lbl_8056FFBC->f60, ((u8**)arg0->f3C)[i], 1, arg1);
@@ -219,7 +219,7 @@ void fn_80187B08(Obj80405118 *arg0) {
     Obj804038C0 *temp;
     void *obj;
 
-    if (((u8**)arg0->f3C) != NULL) {
+    if ((arg0->f3C) != NULL) {
         count = arg0->f30;
         for (i = 0; i < count; i++) {
             fn_80175CB0(lbl_8056FFBC->f60, ((u8**)arg0->f3C)[i], 1);

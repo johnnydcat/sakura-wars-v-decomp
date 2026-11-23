@@ -123,7 +123,7 @@ s32 fn_8039E1C8(s32);
 typedef struct { union { s32 i; f32 f; } value; void *obj; s32 unk8, unkC, type; } Variant;
 /* word array: C++ would copy a multi-member struct member by member (different code) */
 struct Unk803ED228 { s32 w[3]; };
-extern struct Triple lbl_803ED158;
+extern struct Obj803ED438_Ptmf lbl_803ED158;
 extern u32 lbl_803ED188[14];
 
 extern s32 lbl_8044AE00[4];
@@ -144,16 +144,13 @@ struct DelObj10 {
 M2C_UNK fn_800179FC(s32, void *, ...);
 
 /* word array: C++ would copy a multi-member struct member by member (different code) */
-typedef struct Triple {
-    s32 w[3];
-} Triple;
 typedef struct Obj803ED1D8 {
     u8 p0[0x4];
     s32 f4;
     u8 p8[0x8];
     M2C_UNK *f10;
     u8 p14[0x20];
-    Triple f34;
+    Obj803ED438_Ptmf f34;
     u8 p40[0xC];
     s32 f4C;
     u8 p50[0x20];
@@ -163,15 +160,15 @@ typedef struct Obj803ED1D8 {
 
 void fn_800D8064(s32,void*,s32);
 
-extern Triple lbl_803ECFAC;
+extern Obj803ED438_Ptmf lbl_803ECFAC;
 
 void fn_800D43A0(Obj803ED188 *); void fn_800D4AD4(S800D4AD4 *); void fn_800D4C6C(S800D4C6C *); void fn_800D4A24(Obj803ED188 *);
-Triple lbl_803ED158={0,-1,(s32)fn_800D43A0};
-static Triple menuStateD43A0_1={0,-1,(s32)fn_800D4AD4};
-static Triple menuStateD43A0_2={0,-1,(s32)fn_800D4C6C};
-static Triple menuStateD43A0_3={0,-1,(s32)fn_800D4A24};
+Obj803ED438_Ptmf lbl_803ED158={0,-1,(s32)fn_800D43A0};
+static Obj803ED438_Ptmf menuStateD43A0_1={0,-1,(s32)fn_800D4AD4};
+static Obj803ED438_Ptmf menuStateD43A0_2={0,-1,(s32)fn_800D4C6C};
+static Obj803ED438_Ptmf menuStateD43A0_3={0,-1,(s32)fn_800D4A24};
 
-extern Triple lbl_803ED1CC;
+extern Obj803ED438_Ptmf lbl_803ED1CC;
 
 M2C_UNK fn_8037EDD0(s32,s32,s32);
 
@@ -269,7 +266,7 @@ s32 fn_800D62DC(void); s32 fn_800D6754(void); s32 fn_8000C308(void);
 void *fn_800D6868(void *,s32,s32,s32,s32);
 void *fn_800D992C(void *,s32,s32);
 void fn_800DB770(void);
-Triple tmp1,tmp2,tmp3; Obj803DFE00V *obj; void *p;
+Obj803ED438_Ptmf tmp1,tmp2,tmp3; Obj803DFE00V *obj; void *p;
 switch(arg0->f4C) {
 case 0: if(fn_800D62DC()==0) { arg0->f70= (Obj803ECB10 *)(fn_800D6754()); arg0->f4C=100; } break;
 case 100: tmp1=menuStateD43A0_1; fn_800D8064((s32)arg0,&tmp1,0); arg0->f4C++; break;
@@ -450,7 +447,7 @@ void *fn_800D4DB0(Obj803ED1D8 *arg0) {
     s32 fn_800116AC(M2C_UNK *);
     void fn_800D62F4(void *, s32, M2C_UNK);
     M2C_UNK fn_800D7FE8(void *arg0, s32 arg1);
-    extern Triple lbl_803ED1C0;
+    extern Obj803ED438_Ptmf lbl_803ED1C0;
     extern M2C_UNK lbl_803ED1D8[14];
 
     ((M2C_UNK (*)(void))fn_800D7FE8)();
@@ -470,7 +467,7 @@ void *fn_800D992C(void *,s32,s32);
 
 void fn_800D4E40(Obj803ED188 *arg0) {
 M2C_UNK __ptmf_test(s32);
-Triple tmp; Obj803DFE00V *obj; void *p;
+Obj803ED438_Ptmf tmp; Obj803DFE00V *obj; void *p;
 switch(arg0->f4C) {
 case 0: if(fn_800D62DC()==0) { arg0->f70= (Obj803ECB10 *)(fn_800D6754()); arg0->f4C=100; } break;
 case 100: fn_800C9F20(arg0->f70,0,0x57); arg0->f4C++; break;
@@ -557,10 +554,10 @@ void *fn_800D53F0(void *arg0, s32 arg1) {
 void *fn_800D5450(Obj803ED288 *arg0, void *arg1) {
     M2C_UNK fn_800D7FE8(void *arg0, s32 arg1);
     void fn_800D8064(s32, void *, s32);
-    extern Triple lbl_803ED210;
+    extern Obj803ED438_Ptmf lbl_803ED210;
     extern M2C_UNK lbl_803ED288[14];
     extern s32 lbl_8056FEB0;
-    Triple tmp;
+    Obj803ED438_Ptmf tmp;
 
     fn_800D7FE8((void *)arg0, (long)arg1);
     arg0->f10 = lbl_803ED288;
@@ -894,8 +891,8 @@ M2C_UNK fn_800179FC(s32, void *, ...);
 M2C_UNK fn_8001788C(s32, void *, ...);
 void fn_800D8064(s32, void *, s32);
 
-extern Triple lbl_803ED21C;
-Triple tmp;
+extern Obj803ED438_Ptmf lbl_803ED21C;
+Obj803ED438_Ptmf tmp;
     Obj803ED288 *obj = (Obj803ED288 *)arg0;
 if (__ptmf_test(arg0+0x50)!=0 || obj->f84!=0) {
 fn_800179FC(arg0,(void *)(lbl_803BA020+0x80));
@@ -913,8 +910,8 @@ M2C_UNK __ptmf_test(s32);
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_800D6068(s32 arg0) {
 
-    extern Triple lbl_803ED228;
-    Triple tmp;
+    extern Obj803ED438_Ptmf lbl_803ED228;
+    Obj803ED438_Ptmf tmp;
     Obj803DFE00V *obj;
     Obj803ED288 *self = (Obj803ED288 *)arg0;
     if (__ptmf_test(arg0 + 0x50) != 0 || self->f84 == 0) {
@@ -940,8 +937,8 @@ M2C_UNK fn_800D6134(s32 arg0, s32 arg1) { Obj803ED288 *obj = (Obj803ED288 *)arg0
     M2C_UNK fn_8001788C(s32, void *, ...);
     void fn_800D8064(s32, void *, s32);
 
-    extern Triple lbl_803ED234;
-    Triple tmp;
+    extern Obj803ED438_Ptmf lbl_803ED234;
+    Obj803ED438_Ptmf tmp;
 
     if (__ptmf_test(arg0 + 0x50) != 0 || obj->f84 == 0) {
         fn_800179FC(arg0, (void *) (lbl_803BA020 + 0xC0));
@@ -959,8 +956,8 @@ void fn_800D61E8(s32 arg0, s32 arg1) { Obj803ED288 *obj = (Obj803ED288 *)arg0;
     M2C_UNK fn_8001788C(s32, void *, ...);
     void fn_800D8064(s32, void *, s32);
 
-    extern Triple lbl_803ED240;
-    Triple tmp;
+    extern Obj803ED438_Ptmf lbl_803ED240;
+    Obj803ED438_Ptmf tmp;
 
     if (__ptmf_test(arg0 + 0x50) != 0 || obj->f84 == 0) {
         fn_800179FC(arg0, (void *) (lbl_803BA020 + 0xE4));
@@ -1228,15 +1225,15 @@ extern void fn_803ABC80();
 extern void fn_803ABC88();
 extern void fn_800074F8();
 u32 lbl_803ED188[14] = { 0x0, 0x0, (u32)fn_800D4D50, (u32)fn_8000C47C, (u32)fn_803ABC64, (u32)fn_8000C41C, (u32)fn_803ABC6C, (u32)fn_8000C40C, (u32)fn_803ABC74, (u32)fn_8000C3FC, (u32)fn_803ABC7C, (u32)fn_803ABC80, (u32)fn_803ABC88, (u32)fn_800074F8 };
-Triple lbl_803ED1C0 = { 0x0, -1, (s32)fn_800D4E40 };
-Triple lbl_803ED1CC = { 0x0, -1, (s32)fn_800D530C };
+Obj803ED438_Ptmf lbl_803ED1C0 = { 0x0, -1, (s32)fn_800D4E40 };
+Obj803ED438_Ptmf lbl_803ED1CC = { 0x0, -1, (s32)fn_800D530C };
 
 s32 lbl_803ED1D8[14] = { 0x0, 0x0, (s32)fn_800D53F0, (s32)fn_8000C47C, (s32)fn_803ABC64, (s32)fn_8000C41C, (s32)fn_803ABC6C, (s32)fn_8000C40C, (s32)fn_803ABC74, (s32)fn_8000C3FC, (s32)fn_803ABC7C, (s32)fn_803ABC80, (s32)fn_803ABC88, (s32)fn_800074F8 };
-Triple lbl_803ED210 = { 0x0, -1, (s32)fn_800D5694 };
-Triple lbl_803ED21C = { 0x0, -1, (s32)fn_800D5774 };
-Triple lbl_803ED228 = { 0x0, -1, (s32)fn_800D591C };
-Triple lbl_803ED234 = { 0x0, -1, (s32)fn_800D59B0 };
-Triple lbl_803ED240 = { 0x0, -1, (s32)fn_800D5D28 };
+Obj803ED438_Ptmf lbl_803ED210 = { 0x0, -1, (s32)fn_800D5694 };
+Obj803ED438_Ptmf lbl_803ED21C = { 0x0, -1, (s32)fn_800D5774 };
+Obj803ED438_Ptmf lbl_803ED228 = { 0x0, -1, (s32)fn_800D591C };
+Obj803ED438_Ptmf lbl_803ED234 = { 0x0, -1, (s32)fn_800D59B0 };
+Obj803ED438_Ptmf lbl_803ED240 = { 0x0, -1, (s32)fn_800D5D28 };
 extern void fn_803ABC60();
 
 extern void fn_803ABC68();

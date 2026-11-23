@@ -24,11 +24,6 @@ typedef struct R_fn_801B4334 {
     u8 f114[0x30];
     s32 f144;
 } R_fn_801B4334;
-/* Obj80406E20_f8C: object pointed to by Obj80406E20.f8C (pointee struct, s52) */
-#define Obj80406E20_f8C_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4;
-typedef struct Obj80406E20_f8C { Obj80406E20_f8C_MEMBERS } Obj80406E20_f8C;
 /* S_GetActorEffectId17888_80116D8C: first parameter of GetActorEffectId17888 */
 #define S_GetActorEffectId17888_80116D8C_MEMBERS \
     u8 p0[0x21C]; \
@@ -256,7 +251,7 @@ s32 fn_80116ED0(Obj803FCC94 *arg0, s32 arg1, s32 arg2, s32 arg3) {
         return 0;
     }
     temp_r6 = arg0->f4CC;
-    if ((u32) ((Obj80406E20_f8C *)arg0->f8C)->f4 == (u32) arg0 &&
+    if ((u32) arg0->f8C->f4 == (u32) arg0 &&
         lbl_8056FFBC->f10 != 2) {
         if ((u32) (arg1 - 3) <= 3U || arg1 == 9) {
             arg0->f4CC = 0x182B8;

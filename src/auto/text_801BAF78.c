@@ -14,7 +14,6 @@ typedef struct S_fn_80197728_801BAF78 { S_fn_80197728_801BAF78_MEMBERS } S_fn_80
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct Obj80406808_f8C Obj80406808_f8C;
 typedef struct Obj80406808_f238 Obj80406808_f238;
 typedef struct T_lbl_8056FFBC_f68 T_lbl_8056FFBC_f68;
 typedef struct T_lbl_8056FF88_f98 T_lbl_8056FF88_f98;
@@ -44,10 +43,6 @@ typedef struct T_lbl_8056FFBC {
     u8 f64[0x4];
     struct T_lbl_8056FFBC_f68 *f68;
 } T_lbl_8056FFBC;
-#define Obj80406808_f8C_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4;
-struct Obj80406808_f8C { Obj80406808_f8C_MEMBERS };
 #define Obj80406808_f238_MEMBERS \
     u8 p0[0x2EC]; \
     f32 f2EC;
@@ -537,7 +532,7 @@ loop_4:
         v258.x += v248.x;
         v258.y += v248.y;
         v258.z += v248.z;
-    } else if ((actorZero=fn_801C113C(arg0)==0,actorZero) && (temp_r3_2 = var_r28->f78, (((temp_r3_2->f78 & 1) == 0) == 0)) && ((s16) temp_r3_2->f82 >= 0) && (var_r29 = (void*)fn_8019F284(lbl_8056FFBC->f64,temp_r3_2->f82), ((var_r29 == 0) == 0)) && !(((volatile Obj80406808 *)var_r29)->fAC & 0x80) && ((u32) ((Obj80406808_f8C *)var_r29->f8C)->f4 != (u32) var_r29)) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+    } else if ((actorZero=fn_801C113C(arg0)==0,actorZero) && (temp_r3_2 = var_r28->f78, (((temp_r3_2->f78 & 1) == 0) == 0)) && ((s16) temp_r3_2->f82 >= 0) && (var_r29 = (void*)fn_8019F284(lbl_8056FFBC->f64,temp_r3_2->f82), ((var_r29 == 0) == 0)) && !(((volatile Obj80406808 *)var_r29)->fAC & 0x80) && ((u32) var_r29->f8C->f4 != (u32) var_r29)) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 var_r29->fAC |= 0x80;
  Vec4Copy_Set((Vec4Copy*)&v1E8,var_r29->f244-v218.x,temp_f28,var_r29->f24C-v218.z,temp_f29);
  temp_f27 = var_r29->f264;

@@ -17,7 +17,6 @@ typedef struct Vfn_80108E04_1 { u8 p0[0x90]; s32 f90; u8 p94[0x3D8]; union { str
 typedef struct Vfn_80108E04_arg0 { u8 p0[0x38]; union { f32 f38; f32 f38_1; }; } Vfn_80108E04_arg0;
 typedef struct Vfn_80108E04_3 { u8 p0[0x46C]; s32 f46C; } Vfn_80108E04_3;
 typedef struct Vfn_80108E04_o { u8 p0[0x40]; f32 f40; f32 f44; f32 f48; f32 f4C; u8 p50[0x54]; u32 fA4; u8 pA8[0x8]; u32 fB0; } Vfn_80108E04_o;
-typedef struct Vfn_80108C0C_arg0 { u8 p0[0x38]; f32 f38; } Vfn_80108C0C_arg0;
 /* Obj80406808: first parameter of NudgeActorPos80108E04 */
 /* Obj803FB504: vtable lbl_803FB504 (auto/text_80108880.c) */
 typedef struct Obj803FB504 {
@@ -372,7 +371,7 @@ arg0->f10=lbl_803FB560;
 arg0->f14=&lbl_803FB560[3];
 arg0->f0=0x4C544B42;
 arg0->f34=0;
-((Vfn_80108C0C_arg0 *)arg0)->f38=lbl_805726D0;
+arg0->f38_f=lbl_805726D0;
 arg0->f3C=0;
 obj=(T_lbl_8056FFC8_f5C *)fn_8019F2E8((s32)lbl_8056FFBC + 0x64,1,0);
 if(obj && SelectionStateIs(obj,0)) arg0->fF0=1; else arg0->fF0=0;

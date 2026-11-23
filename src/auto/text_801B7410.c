@@ -937,7 +937,7 @@ void fn_801B8538(Obj803FBC00 *arg0) {
 blockA:
     if (arg0->f3B8 == 3) {
         fn_801C8D28(self);
-        fn_8039E270((u8 *) self + 0x368, (s32) &self->f150);
+        fn_8039E270(self->f368, (s32) &self->f150);
         return;
     }
     other = (S8019F284_fCDC *)(((S8019F284 *)((Obj803FBC00 *)((void*)arg0))->f8C)->fCDC);
@@ -945,7 +945,7 @@ blockA:
         p = other->f0;
         cond = fn_801C113C(self) == 0;
         if (cond) {
-            if (((S8019F284_fCDC_2 *)((S8019F284 *)self->f8C)->fCDC)->f0 == self
+            if (((S8019F284_fCDC_2 *)self->f8C->fCDC)->f0 == self
                 || ((mask = (flags = self->fA4) & 0x20000000) && !(((u32)self->f54) & 4))) {
                 if (self->f94 == 0x44C) {
                     q = self->f46C;
@@ -956,21 +956,21 @@ blockA:
                         fn_801C8D28(self);
                         src = &self->f150;
                     }
-                    fn_8039E270((u8 *) self + 0x368, (s32) src);
+                    fn_8039E270(self->f368, (s32) src);
                     return;
                 }
-                fn_8039E28C((s32) ((u8 *) self + 0x368));
+                fn_8039E28C((s32)self->f368);
                 fn_801C8D28(self);
-                fn_8039E544((s32) ((u8 *) self + 0x368), &self->f29C);
-                fn_8039EA48((s32) ((u8 *) self + 0x368), (s32) ((u8 *) self + 0x368),
+                fn_8039E544((s32)self->f368, &self->f29C);
+                fn_8039EA48((s32)self->f368, (s32)self->f368,
                             self->fEC, self->fF0, self->fF4);
                 return;
             } else if ((flags & 0x40000000) || !mask) {
-                fn_8039E28C((s32) ((u8 *) self + 0x368));
-                anglesA = fn_80371F58((u8 *) ((S8019F284 *)self->f8C)->fCDC + 4);
+                fn_8039E28C((s32)self->f368);
+                anglesA = fn_80371F58((u8 *) self->f8C->fCDC + 4);
                 fn_801C8D28(p);
-                fn_8039E544((s32) ((u8 *) self + 0x368), &p->f29C);
-                fn_8039EA48((s32) ((u8 *) self + 0x368), (s32) ((u8 *) self + 0x368), anglesA.a, anglesA.b, anglesA.c);
+                fn_8039E544((s32)self->f368, &p->f29C);
+                fn_8039EA48((s32)self->f368, (s32)self->f368, anglesA.a, anglesA.b, anglesA.c);
                 return;
             } else {
                 q = self->f46C;
@@ -981,7 +981,7 @@ blockA:
                     fn_801C8D28(self);
                     src = &self->f150;
                 }
-                fn_8039E270((u8 *) self + 0x368, (s32) src);
+                fn_8039E270(self->f368, (s32) src);
                 return;
             }
         }
@@ -994,8 +994,8 @@ blockA:
                 } else {
                     src = (u8 *) fn_801C116C(self) + 0xA0;
                 }
-                fn_8039E270((u8 *) self + 0x368, (s32) src);
-                fn_8039E544((s32) ((u8 *) self + 0x368), &self->f444);
+                fn_8039E270(self->f368, (s32) src);
+                fn_8039E544((s32)self->f368, &self->f444);
                 return;
             }
         }
@@ -1017,29 +1017,29 @@ blockA:
                 fn_801C8D28(self);
                 src = &self->f150;
             }
-            fn_8039E270((u8 *) self + 0x368, (s32) src);
+            fn_8039E270(self->f368, (s32) src);
             return;
         }
         flags2 = self->fA4;
         if (flags2 & 0x10000000) {
             fn_801C8D28(self);
-            fn_8039E270((u8 *) self + 0x368, (s32) ((u8 *) self + 0x404));
+            fn_8039E270(self->f368, (s32)self->f404);
             return;
         }
-        if (((S8019F284_fCDC_2 *)((S8019F284 *)self->f8C)->fCDC)->f0 == self
+        if (((S8019F284_fCDC_2 *)self->f8C->fCDC)->f0 == self
             || ((mask2 = flags2 & 0x20000000) && !(((u32)self->f54) & 4))) {
-            fn_8039E28C((s32) ((u8 *) self + 0x368));
+            fn_8039E28C((s32)self->f368);
             fn_801C8D28(self);
-            fn_8039E544((s32) ((u8 *) self + 0x368), &self->f29C);
-            fn_8039EA48((s32) ((u8 *) self + 0x368), (s32) ((u8 *) self + 0x368), rot[0], rot[1], rot[2]);
+            fn_8039E544((s32)self->f368, &self->f29C);
+            fn_8039EA48((s32)self->f368, (s32)self->f368, rot[0], rot[1], rot[2]);
             return;
         }
         if ((flags2 & 0x40000000) || !mask2) {
 
-            fn_8039E28C((s32) ((u8 *) self + 0x368));
+            fn_8039E28C((s32)self->f368);
             fn_801C8D28(p);
-            fn_8039E544((s32) ((u8 *) self + 0x368), &p->f29C);
-            fn_8039EA48((s32) ((u8 *) self + 0x368), (s32) ((u8 *) self + 0x368), rot[0], rot[1], rot[2]);
+            fn_8039E544((s32)self->f368, &p->f29C);
+            fn_8039EA48((s32)self->f368, (s32)self->f368, rot[0], rot[1], rot[2]);
             
             fa = -p->f298;
             litA.i[0] = 0;
@@ -1047,7 +1047,7 @@ blockA:
             litA.i[2] = 0;
             litA.i[3] = 0;
             litA.v.z = fa;
-            fn_8039E338((u8 *) self + 0x368, (u8 *) self + 0x368, &litA.v);
+            fn_8039E338(self->f368, self->f368, &litA.v);
             return;
         }
         if (self->f45C == 0) {
@@ -1059,7 +1059,7 @@ blockA:
                 fn_801C8D28(self);
                 src = &self->f150;
             }
-            fn_8039E270((u8 *) self + 0x368, (s32) src);
+            fn_8039E270(self->f368, (s32) src);
             return;
         }
         fn_801C8D28(self);
@@ -1067,10 +1067,10 @@ blockA:
         ((void (*)(struct V4 *, const void *, const void *))fn_803A1240)(&result1, (struct V4 *)&p->f29C, &self->f4AC);
         rel = result1;
         anglesB = fn_80371F58(&rel);
-        fn_8039E28C((s32) ((u8 *) self + 0x368));
+        fn_8039E28C((s32)self->f368);
         fn_801C8D28(self);
-        fn_8039E544((s32) ((u8 *) self + 0x368), &self->f4AC);
-        fn_8039EA48((s32) ((u8 *) self + 0x368), (s32) ((u8 *) self + 0x368), anglesB.a, anglesB.b, anglesB.c);
+        fn_8039E544((s32)self->f368, &self->f4AC);
+        fn_8039EA48((s32)self->f368, (s32)self->f368, anglesB.a, anglesB.b, anglesB.c);
         return;
     }
     if (arg0->fA4 & 0x20000000) {
@@ -1082,7 +1082,7 @@ blockA:
             fn_801C8D28(self);
             src = &self->f150;
         }
-        fn_8039E270((u8 *) self + 0x368, (s32) src);
+        fn_8039E270(self->f368, (s32) src);
         return;
     }
     q = arg0->f46C;
@@ -1093,7 +1093,7 @@ blockA:
         fn_801C8D28(self);
         src = &self->f150;
     }
-    fn_8039E270((u8 *) self + 0x368, (s32) src);
+    fn_8039E270(self->f368, (s32) src);
     {
 
         fb = self->f3A4;
@@ -1102,7 +1102,7 @@ blockA:
         litB.i[2] = 0;
         litB.i[3] = 0;
         litB.v.z = fb;
-        fn_8039E338((u8 *) self + 0x368, (u8 *) self + 0x368, &litB.v);
+        fn_8039E338(self->f368, self->f368, &litB.v);
     }
     return;
 
@@ -1111,7 +1111,7 @@ blockB:
     if ((s32) p != 0) {
         p = fn_8019F630(self->f8C, 0);
         x29 = (S801B7A40_f8C *)lbl_8056FFBC->f50;
-        ((S8019F284 *)self->f8C)->f2F58 =
+        self->f8C->f2F58 =
             (u8 *) x29 + fn_80169A2C((s32) x29, self->f94, p->f94) * 0x24 + 0xC8;
     }
     p = fn_8019F630(self->f8C, 0);
@@ -1122,7 +1122,7 @@ blockB:
     fn_801C8D28(self);
     ((void (*)(struct V4 *, const void *, const void *))fn_803A1240)(&result2, (struct V4 *)&self->f29C, &p->f29C);
         delta = result2;
-    t8c.p = self->f8C;
+    t8c.p = (S801B7A40_f8C *)self->f8C;
     t8c.p->f2F48 = delta.x;
     t8c.p->f2F4C = delta.y;
     t8c.p->f2F50 = delta.z;
@@ -1142,7 +1142,7 @@ blockB:
     }
     fn_803A1100((struct Quat *) ((u8 *) self->f8C + 0x2F48),
                 (struct Quat *) ((u8 *) self->f8C + 0x2F48));
-    x29 = self->f8C;
+    x29 = (S801B7A40_f8C *)self->f8C;
     fn_801C8D28(p);
     x29->f2F24 = p->f29C;
     x29->f2F28 = p->f2A0;
@@ -1152,7 +1152,7 @@ blockB:
         scaled = result3;
     ((void (*)(struct V4 *, const void *, const void *))fn_803A11D0)(&result4, (struct V4 *) ((u8 *) self->f8C + 0x2F24), &scaled);
         addv = result4;
-    t8d.p = self->f8C;
+    t8d.p = (S801B7A40_f8C *)self->f8C;
     t8d.p->f2F34 = addv.x;
     t8d.p->f2F38 = addv.y;
     t8d.p->f2F3C = addv.z;
@@ -1170,11 +1170,11 @@ blockB:
         corner = ((S801B7A40_f8C *)self->f8C)->f2F64;
         q = lbl_8056FFBC->f68;
         fn_801C8D28(q);
-        posQ=(u8*)q+0x29C;
+        posQ=&q->f29C;
         p = fn_8019F630(lbl_8056FFBC->f64, 0);
         fn_801C8D28(p);
         p=(V_fn_801B7C8C_arg0 *)&p->f29C;
-        f30 = f30 < fn_80377728((u8*)q+0x29C,p) ? f30 : fn_80377728(posQ,p);
+        f30 = f30 < fn_80377728(&q->f29C,p) ? f30 : fn_80377728(posQ,p);
         ((S801B7A40_f8C *)self->f8C)->f2FE4 = 0.5f * f30;
         ((void (*)(struct V4 *, const void *, const void *))fn_803A1240)(&result5, (struct V4 *) (posQ), p);
         pos = result5;
@@ -1385,7 +1385,7 @@ extern "C" s32 fn_801B9138(Obj803FBC00 *arg0, void *arg1, struct V4 *arg2, f32 *
     fn_801C8D28(arg1);
     r30 = (T_fn_801B9138_r30 *)((u8 *)arg1 + 0x278);
     cond = fn_801C113C(arg0) == 1;
-    if (cond && arg0->f3B8 == 2 && ((s32 *)self->f398) && *((s32 *)self->f398) != 0) {
+    if (cond && arg0->f3B8 == 2 && (self->f398) && *((s32 *)self->f398) != 0) {
         if (*fn_801C116C(arg0) == 1) {
             m = (u8 *)fn_801C116C(arg0) + 0xD0;
         } else {
@@ -1395,9 +1395,9 @@ extern "C" s32 fn_801B9138(Obj803FBC00 *arg0, void *arg1, struct V4 *arg2, f32 *
         fn_8039E544((s32)sp1B8, &arg0->f444);
         if (fn_801B8264(arg1, *((s32 *)self->f398), sp1B8) == 0) goto end; /* goto ladder: a switch compiles to a different compare sequence */
         goto ok;
-    } else if ((arg0->fA4 & 0x20000000) && !(arg0->f54 & 4) && ((s32 *)self->f398) && *((s32 *)self->f398) != 0) {
+    } else if ((arg0->fA4 & 0x20000000) && !(arg0->f54 & 4) && (self->f398) && *((s32 *)self->f398) != 0) {
         if (((s32)arg0->f184) != 0 && arg0->f94 != 0x3F5) {
-            obj = ((void *)arg0->f46C);
+            obj = (arg0->f46C);
             if (obj) {
                 fn_801C8D28(obj);
                 m = (u8 *)obj + 0x150;
@@ -1407,7 +1407,7 @@ extern "C" s32 fn_801B9138(Obj803FBC00 *arg0, void *arg1, struct V4 *arg2, f32 *
             }
             fn_8039E2A8((s32)sp188, (s32)m, arg0->f184);
         } else {
-            obj = ((void *)arg0->f46C);
+            obj = (arg0->f46C);
             if (obj) {
                 fn_801C8D28(obj);
                 m = (u8 *)obj + 0x150;
@@ -1531,7 +1531,7 @@ void *fn_801B99F0(Obj80406B90 *arg0, s32 arg1) {
     arg0->f4 = 0;
     arg0->f8 = 0;
     arg0->fC = 0;
-    fn_8019A248((s32) arg0 + 0x14, arg1);
+    fn_8019A248((s32)&arg0->f14, arg1);
     arg0->f10 = lbl_80406B90;
     arg0->f14 = lbl_80406B90 + 3;
     arg0->f0 = 0x524D5553;
@@ -1564,7 +1564,7 @@ void *fn_801B9A90(Obj80406B90 *arg0, s32 arg1) {
         lbl_80570008 = 0;
         arg0->f44 = 0;
         fn_8000ECA8(lbl_803C3518 + 0x1E);
-        fn_8019A2F0((void *) ((s32) arg0 + 0x14), 0);
+        fn_8019A2F0((void *) ((s32)&arg0->f14), 0);
         if (arg0 != NULL) {
             arg0->f10 = lbl_803DF4E0;
             arg0->f0 = 0x44414544;

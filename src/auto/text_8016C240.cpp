@@ -351,31 +351,31 @@ void *fn_8037D2CC(s32,s32,s32);
 M2C_UNK fn_8037EDD0(s32,s32,s32);
 extern s32 lbl_8056FF98;
 DelObj10 *x;
-if (((s32 *)arg0->f24) != 0 && ((s32 *)arg0->f24)[arg1] != 0) {
+if ((arg0->f24) != 0 && ((s32 *)arg0->f24)[arg1] != 0) {
 if (((DelObj10 **)arg0->f24)[arg1] != 0) {
 delete ((DelObj10 **)arg0->f24)[arg1];
 ((DelObj10 **)arg0->f24)[arg1]=0;
 }
 }
-if (((s32 *)arg0->f20) != 0 && arg0->f20[arg1] != 0) {
+if ((arg0->f20) != 0 && arg0->f20[arg1] != 0) {
 if (arg0->f20[arg1] != 0) {
 fn_8000D810(arg0->f20[arg1]);
 arg0->f20[arg1]=0;
 }
 }
-if (((s32 *)arg0->f2C) != 0 && ((s32 *)arg0->f2C)[arg1] != 0) {
+if ((arg0->f2C) != 0 && ((s32 *)arg0->f2C)[arg1] != 0) {
 if (((DelObj4 **)arg0->f2C)[arg1] != 0) {
 delete ((DelObj4 **)arg0->f2C)[arg1];
 ((DelObj4 **)arg0->f2C)[arg1]=0;
 }
 }
-if (((s32 *)arg0->f28) != 0 && arg0->f28[arg1] != 0) {
+if ((arg0->f28) != 0 && arg0->f28[arg1] != 0) {
 if (arg0->f28[arg1] != 0) {
 fn_8000D810(arg0->f28[arg1]);
 arg0->f28[arg1]=0;
 }
 }
-if (arg2 != 0 && ((s32 *)arg0->f30) != 0) {
+if (arg2 != 0 && (arg0->f30) != 0) {
 u32 a2,b2,s2;
 if (arg0->f30[arg1] != 0) {
 fn_8000D810(arg0->f30[arg1]);
@@ -387,7 +387,7 @@ arg0->f30[arg1]=fn_8037D2CC(lbl_8056FF98,s2,0);
 if(!arg0->f30[arg1]) return 0;
 fn_8037EDD0((s32)arg0->f30[arg1],(s32)arg2,s2);
 }
-if (arg3 != 0 && ((s32 *)arg0->f20) != 0) {
+if (arg3 != 0 && (arg0->f20) != 0) {
 u32 a3,b3,s3;
 s32 off3;
 off3=arg1<<2;
@@ -397,14 +397,14 @@ s3=(((((a3>>24)|((a3>>8)&0xFF00))|((a3<<24)|((a3<<8)&0xFF0000)))+(((b3>>24)|((b3
 if(!*(void**)((u8*)arg0->f20+off3)) return 0;
 fn_8037EDD0(*(s32*)((u8*)arg0->f20+off3),(s32)arg3,s3);
 }
-if (((s32 *)arg0->f24) != 0 && ((s32 *)arg0->f20) != 0 && arg0->f20[arg1] != 0) {
+if ((arg0->f24) != 0 && (arg0->f20) != 0 && arg0->f20[arg1] != 0) {
 x=(DelObj10 *)fn_8000D760(0x7C);
 if(x) x=(DelObj10 *)fn_800AF588(x,(s32)arg0->f20[arg1],0);
 ((DelObj10 **)arg0->f24)[arg1]=x;
 if(!((DelObj10 **)arg0->f24)[arg1]) return 0;
 if(arg5) *arg5=(s32)((DelObj10 **)arg0->f24)[arg1];
 }
-if (arg4 != 0 && ((s32 *)arg0->f28) != 0) {
+if (arg4 != 0 && (arg0->f28) != 0) {
 u32 a4,b4,s4;
 b4=arg4->f8; a4=arg4->f4;
 s4=(((((a4>>24)|((a4>>8)&0xFF00))|((a4<<24)|((a4<<8)&0xFF0000)))+(((b4>>24)|((b4>>8)&0xFF00))|((b4<<24)|((b4<<8)&0xFF0000))))+15)&~15;
@@ -412,7 +412,7 @@ arg0->f28[arg1]=fn_8037D2CC(lbl_8056FF98,s4,0);
 if(!arg0->f28[arg1]) return 0;
 fn_8037EDD0((s32)arg0->f28[arg1],(s32)arg4,s4);
 }
-if (((s32 *)arg0->f2C) != 0 && ((s32 *)arg0->f28) != 0 && arg0->f28[arg1] != 0) {
+if ((arg0->f2C) != 0 && (arg0->f28) != 0 && arg0->f28[arg1] != 0) {
 x=(DelObj10 *)fn_8001BB14(0x3C);
 if(x) x=(DelObj10 *)fn_8001E1F0(x,arg0->f28[arg1]);
 ((DelObj4 **)arg0->f2C)[arg1]=(DelObj4*)x;
@@ -1066,8 +1066,8 @@ fn_8037EEDC(arg0->f38,0,arg0->f3C*4);
 for(i=0,offset=0;i<arg0->f3C;offset+=4,i++) {
 obj=(DelObj10 *)fn_8000D760(0x804);
 if(obj) obj=(DelObj10 *)fn_801B49EC(obj);
-*(void**)((u8*)arg0->f38+offset)=obj;
-if(!*(void**)((u8*)arg0->f38+offset)) goto fail;
+*(void**)(arg0->f38+offset)=obj;
+if(!*(void**)(arg0->f38+offset)) goto fail;
 p=(Obj803EC830 *)fn_800BE474((s32)input,i);
 a=p->f8; b=p->f4;
 size=(((a>>24)|((a>>8)&0xFF00))|((a<<24)|((a<<8)&0xFF0000)))+(((b>>24)|((b>>8)&0xFF00))|((b<<24)|((b<<8)&0xFF0000)));
@@ -1076,7 +1076,7 @@ buf=fn_8037CF7C(size,0);
 if(!buf) goto fail;
 fn_8037EDD0((s32)buf,(s32)p,size);
 fn_8000E67C(0x95,(s32)buf);
-fn_801B4B80(*(void**)((u8*)arg0->f38+offset),buf);
+fn_801B4B80(*(void**)(arg0->f38+offset),buf);
 if(buf) {fn_8037D0E8(buf,0);buf=0;}
 }
 return 1;
@@ -1134,9 +1134,9 @@ if(!*(void**)((u8*)arg0->f20+offset)) goto fail;
 fn_8037EDD0(*(s32*)((u8*)arg0->f20+offset),(s32)arg1,size);
 mem=fn_8000D760(0x7C);
 if(mem) mem=fn_800AF588(mem,0,0);
-*(void**)((u8*)arg0->f24+offset)=mem;
-if(!*(void**)((u8*)arg0->f24+offset)) goto fail;
-fn_800AF6DC(*(void**)((u8*)arg0->f24+offset),*(void**)((u8*)arg0->f20+offset),0);
+*(void**)(arg0->f24+offset)=mem;
+if(!*(void**)(arg0->f24+offset)) goto fail;
+fn_800AF6DC(*(void**)(arg0->f24+offset),*(void**)((u8*)arg0->f20+offset),0);
 offset+=4; arg1=(Obj803EC830 *)fn_800BE5A4((s32*)arg1);
 }
 return 1;
@@ -1171,7 +1171,7 @@ end=size.value+(u32)p;
 if(arg0->f24){
 offset=0;
 while(p && (u32)p<end){
-void *obj=*(void**)((u8*)arg0->f24+offset);
+void *obj=*(void**)(arg0->f24+offset);
 if(!obj) goto fail;
 fn_800AF6DC(obj,p,0);
 offset+=4;
@@ -1225,8 +1225,8 @@ if(!*(void**)((u8*)arg0->f28+offset)) goto fail;
 fn_8037EDD0(*(s32*)((u8*)arg0->f28+offset),(s32)arg1,size);
 mem=fn_8001BB14(0x3C);
 if(mem) mem=fn_8001E1F0(mem,*(void**)((u8*)arg0->f28+offset));
-*(void**)((u8*)arg0->f2C+offset)=mem;
-if(!*(void**)((u8*)arg0->f2C+offset)) goto fail;
+*(void**)(arg0->f2C+offset)=mem;
+if(!*(void**)(arg0->f2C+offset)) goto fail;
 offset+=4; arg1=(Obj803EC830 *)fn_800BE5A4((s32*)arg1);
 }
 return 1;
@@ -1262,7 +1262,7 @@ end=size.value+(u32)p;
 if(arg0->f2C){
 offset=0;
 while(p && (u32)p<end){
-void *obj=*(void**)((u8*)arg0->f2C+offset);
+void *obj=*(void**)(arg0->f2C+offset);
 if(!obj) goto fail;
 fn_8001FB40(obj,p,0);
 offset+=4;
@@ -1301,7 +1301,7 @@ s32 fn_8016E8D0(Obj80403590 *arg0, Obj803EC830 *arg1) {
         }
     }
     fn_8000ED4C((const char *)lbl_803C0D70 + 0x243);
-    if (((DelObj10 *)arg0->f6C) != 0) {
+    if ((arg0->f6C) != 0) {
         delete ((DelObj10 *)arg0->f6C);
         arg0->f6C = 0;
     }
@@ -1342,7 +1342,7 @@ s32 fn_8016EA70(Obj80403590 *arg0, Obj803EC830 *arg1) {
         }
     }
     fn_8000ED4C((const char *)lbl_803C0D70 + 0x2A7);
-    if (((DelObj4 *)arg0->f70) != 0) {
+    if ((arg0->f70) != 0) {
         delete ((DelObj4 *)arg0->f70);
         arg0->f70 = 0;
     }
@@ -1383,7 +1383,7 @@ s32 fn_8016EBF0(Obj80403590 *arg0, Obj803EC830 *arg1) {
         }
     }
     fn_8000ED4C((const char *)lbl_803C0D70 + 0x313);
-    if (((DelObj4 *)arg0->f74) != 0) {
+    if ((arg0->f74) != 0) {
         delete ((DelObj4 *)arg0->f74);
         arg0->f74 = 0;
     }
@@ -1498,7 +1498,7 @@ s32 fn_8016EF98(Obj80403590 *arg0, Obj803EC830 *arg1) {
         }
     }
     fn_8000ED4C((const char *)lbl_803C0D70 + 0x3A1);
-    if (((DelObj10 *)arg0->f78) != 0) {
+    if ((arg0->f78) != 0) {
         delete ((DelObj10 *)arg0->f78);
         arg0->f78 = 0;
     }

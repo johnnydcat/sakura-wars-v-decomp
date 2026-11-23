@@ -59,7 +59,6 @@ typedef struct T_fn_801C3C78_arg2 T_fn_801C3C78_arg2;
 typedef struct T_fn_801C3EDC_arg1 T_fn_801C3EDC_arg1;
 typedef struct T_fn_801C410C_p T_fn_801C410C_p;
 typedef struct T_fn_801C42F8_list T_fn_801C42F8_list;
-typedef struct T_fn_801C42F8_obj T_fn_801C42F8_obj;
 typedef struct T_fn_801C43D8_temp_r3 T_fn_801C43D8_temp_r3;
 typedef struct T_fn_801C43D8_temp_r30 T_fn_801C43D8_temp_r30;
 typedef struct T_fn_801C43D8_temp_r3_5 T_fn_801C43D8_temp_r3_5;
@@ -267,10 +266,6 @@ struct T_fn_801C410C_p { T_fn_801C410C_p_MEMBERS };
     u8 p0[0x1C0]; \
     u32 f1C0;
 struct T_fn_801C42F8_list { T_fn_801C42F8_list_MEMBERS };
-#define T_fn_801C42F8_obj_MEMBERS \
-    u8 p0[0x4A4]; \
-    s32 f4A4;
-struct T_fn_801C42F8_obj { T_fn_801C42F8_obj_MEMBERS };
 #define T_fn_801C43D8_temp_r3_MEMBERS \
     u8 p0[0x1C0]; \
     s32 f1C0;
@@ -1724,7 +1719,7 @@ extern "C" s32 fn_801C42F8(void *arg0, u8 *arg1) {
         } else {
             obj = M2C_FIELD((u8 *) list + offset, Obj80406E20V **, 0x34);
         }
-        if (((T_fn_801C42F8_obj *)obj)->f4A4 >= 0) {
+        if (obj->f4A4 >= 0) {
             *arg1 += 1;
         }
         pos += (obj->m801BD9DC(arg1 + pos) + 0xF) & ~0xF;

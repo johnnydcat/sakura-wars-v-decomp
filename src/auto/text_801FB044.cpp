@@ -165,18 +165,18 @@ void *fn_801FB1C8(Obj80409D10 *arg0, s32 arg1) {
                 ((T801FB1C8_e_2 *)((u8 *)arg0 + off))->f3C = 0;
             }
         }
-        if ((DelObj801F4 *)arg0->f9C) {
+        if (arg0->f9C) {
             delete (DelObj801F4 *)arg0->f9C;
             arg0->f9C = 0;
         }
-        if ((DelObj801F4 *)arg0->f94) {
+        if (arg0->f94) {
             delete (DelObj801F4 *)arg0->f94;
             arg0->f94 = 0;
         }
         if (arg0->f98) {
             fn_80010E90(arg0->f98, 0);
         }
-        if ((Obj803DFE00V *)arg0->f38) {
+        if (arg0->f38) {
             ((Obj803DFE00V *)arg0->f38)->m800074F8();
             arg0->f38 = 0;
         }

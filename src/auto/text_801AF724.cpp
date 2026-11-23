@@ -869,14 +869,14 @@ type6:ok=fn_801CC084(actor->f94)==5;goto selected_type;
 selected_type:;
 if(ok){((T_fn_801B05AC_f48 *)arg0->f48_actor)->f8=actor;arg0->f68=actor->f90;actor->fA4&=~0x8000;break;}
 }}
-loopHolder=arg0->f48_actor;if(((void*)loopHolder->f8))break;
+loopHolder=arg0->f48_actor;if((loopHolder->f8))break;
 }
-if(!((void*)loopHolder->f8)){
-other=(Obj80406E20 *)(((void*)loopHolder->f4));
+if(!(loopHolder->f8)){
+other=(Obj80406E20 *)((loopHolder->f4));
 if(other&&lbl_8056FF68->f8!=((u32)other->f454))fn_8019C7D0(lbl_8056FF88,other->f454,0);
 fn_8016FB80(1);
 other=arg0->f48_actor;
-if(((void*)other->f4)&&lbl_8056FF68->f3C==5&&(other->f2F5C||other->f2F60))fn_8000CD34(0x1B,0,0);
+if((other->f4)&&lbl_8056FF68->f3C==5&&(other->f2F5C||other->f2F60))fn_8000CD34(0x1B,0,0);
 arg0->f70=8;self->state.m8019A3D0(15);break;
 }
 arg0->f70++;
@@ -901,7 +901,7 @@ ok=Actor_IsOne(actor);if(ok&&lbl_8056FF30)lbl_8056FF30->f70=0;
 fn_8016FB80(2);fn_8016F954(actor->f90);
 nextState=arg0->f70;arg0->f5C=0.0f;arg0->f70=nextState+1;
 case 3:
-waitHolder=arg0->f48_actor;timeState=lbl_8056FFC8;actorWait=(S801A54EC *)(((void*)waitHolder->f8));
+waitHolder=arg0->f48_actor;timeState=lbl_8056FFC8;actorWait=(S801A54EC *)((waitHolder->f8));
 dt=(timeState->f5C->f18&0x0ED00000)==0x0ED00000?0.0f:timeState->f50;
 arg0->f5C+=dt;
 if(arg0->f5C<3.0f+(f32)(lbl_8056FF88->f8C)->f54->f4)break;

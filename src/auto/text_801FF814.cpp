@@ -324,7 +324,7 @@ void fn_801FFAA0(Obj8040A078 *arg0) {
     Obj *child;
 
     fn_80093DC0(arg0);
-    p = (T_fn_802002D8_p *)(((void *)arg0->f98));
+    p = (T_fn_802002D8_p *)((arg0->f98));
     if (p != NULL) {
         child = (Obj *)p->f38;
         if (child != NULL) {

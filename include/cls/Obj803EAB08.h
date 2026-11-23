@@ -1,6 +1,7 @@
 #ifndef CLS_OBJ803EAB08_H
 #define CLS_OBJ803EAB08_H
 #include "cls/Obj803DFE00.h"
+#include "cls/Obj803EC724.h"
 /* Obj803EAB08: vtable lbl_803EAB08 (auto/text_80092DF0.c); ctor/dtor fn_80093C3C, fn_80093D04; base Obj803DFE00 */
 #define Obj803EAB08_MEMBERS \
     Obj803DFE00_MEMBERS \
@@ -546,17 +547,16 @@ typedef struct Obj80408388 { Obj80408388_MEMBERS } Obj80408388;
     u8 p91[0x1B]; \
     s32 fAC;
 typedef struct Obj80408758 { Obj80408758_MEMBERS } Obj80408758;
-/* Obj804087E0: vtable lbl_804087E0 (auto/text_801E0474.cpp); ctor/dtor fn_801E0474, fn_801E0550; alloc size 0x104; base Obj803EAB08 */
+/* Obj804087E0: vtable lbl_804087E0 (auto/text_801E0474.cpp); ctor/dtor fn_801E0474, fn_801E0550; alloc size 0x104; base Obj803EAB08.
+ * f98..fAC are six child objects (Obj803DFE00 family) that fn_801E2010 deletes in a loop (f98_child) */
 #define Obj804087E0_MEMBERS \
     Obj803EAB08_MEMBERS \
     u8 p91[0x3]; \
     void *f94; \
-    void *f98; \
-    void *f9C; \
-    void *fA0; \
-    void *fA4; \
-    void *fA8; \
-    void *fAC; \
+    union { \
+        struct { void *f98; void *f9C; void *fA0; void *fA4; void *fA8; void *fAC; }; \
+        struct Obj803DFE00 *f98_child[6]; \
+    }; \
     void *fB0; \
     s32 fB4; \
     s32 fB8; \
@@ -715,7 +715,7 @@ typedef struct Obj8040A078 { Obj8040A078_MEMBERS } Obj8040A078;
     Obj803EAB08_MEMBERS \
     u8 p91[0x3]; \
     void *f94; \
-    void *f98;
+    struct Obj803EC4D8 *f98;
 typedef struct Obj8040A188 { Obj8040A188_MEMBERS } Obj8040A188;
 /* Obj8040A478: vtable lbl_8040A478 (auto/text_80202280.cpp); ctor/dtor fn_80202280, fn_80202344; alloc size 0x1184; base Obj803EAB08 */
 #define Obj8040A478_MEMBERS \
@@ -855,12 +855,7 @@ typedef struct Obj803F7158 { Obj803F7158_MEMBERS } Obj803F7158;
     struct Obj803F72C0_fC0 *fC0; \
     s32 fC4; \
     s32 fC8; \
-    u8 pCC[0xC4]; \
-    f32 f190; \
-    f32 f194; \
-    f32 f198; \
-    f32 f19C; \
-    u8 p1A0[0x6C]; \
+    Obj803EC724 fCC[2]; /* built by __construct_array(fn_800E3FA8, fn_800B9988, 0xA0, 2) */ \
     s32 f20C; \
     s32 f210; \
     s32 f214; \

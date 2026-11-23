@@ -411,7 +411,7 @@ if(!(arg0->f4D4<(-2.0f))) return;
                 return;
             }
         state3:
-            if ((void *) arg0->f21C == 0) {
+            if (arg0->f21C == 0) {
                 var_r4 = 0;
             } else {
                 temp_r3_2 = fn_801B2D10(arg0, 0x43);
@@ -605,13 +605,13 @@ void fn_8013D7E0(Obj80400830 *arg0) {
             temp_r3 = fn_801866F0((void *) var_r3, arg0->f454);
             if (temp_r3 != 0) {
                 if (self->m800F02F4() != 0) {
-                    ret = fn_80143794(temp_r3, (char *) arg0 + 0x2E0, 1, 1, 0x2000);
+                    ret = fn_80143794(temp_r3, &arg0->f2E0, 1, 1, 0x2000);
                     arg0->f350 = temp_r3;
                     if (ret != 0) {
                         arg0->fB4 |= 0x20;
                     }
                 } else {
-                    fn_80143794(temp_r3, (char *) arg0 + 0x2E0, 0, 1, 0x2000);
+                    fn_80143794(temp_r3, &arg0->f2E0, 0, 1, 0x2000);
                     arg0->f350 = 0;
                     arg0->fB4 = arg0->fB4 & 0xFFFFFFDF;
                 }
@@ -635,7 +635,7 @@ void fn_8013D8CC(Obj80400830 *arg0) {
         if (var_r3 != 0) {
             temp_r3 = fn_801866F0((void *) var_r3, arg0->f454);
             if (temp_r3 != 0) {
-                fn_80143794(temp_r3, (char *) arg0 + 0x2E0, 0, 1, 0x2000);
+                fn_80143794(temp_r3, &arg0->f2E0, 0, 1, 0x2000);
                 arg0->f350 = 0;
                 arg0->fB4 = arg0->fB4 & 0xFFFFFFDF;
             }

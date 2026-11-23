@@ -733,12 +733,12 @@ void *fn_8012CF70(Obj803FE9E4 *arg0, Obj803FEAF4 *arg1, s32 arg2, s32 arg3, s32 
     } else if (id == 0x2722) {
         data = GetData8056FF88();
         v = (Vec4f *)GetPos8056FF88((S_GetPos8056FF88_8012C514 *)data);
-        d = (Vec4f *)((u8 *)arg0 + 0x8C);
+        d = (Vec4f *)(&arg0->f8C);
         d->x = v->x; d->y = v->y; d->z = v->z; d->w = v->w;
         v = (Vec4f *)GetRot8056FF88((S_GetPos8056FF88_8012C514 *)data);
         d = (Vec4f *)&arg0->fAC;
         d->x = v->x; d->y = v->y; d->z = v->z; d->w = v->w;
-        v = (Vec4f *)((u8 *)arg0 + 0x8C);
+        v = (Vec4f *)(&arg0->f8C);
         d = (Vec4f *)&arg0->f9C;
         d->x = v->x; d->y = v->y; d->z = v->z; d->w = v->w;
         arg0->fA0 = lbl_80572BAC + arg0->f4C->fC0;
@@ -804,7 +804,7 @@ g=(T_fn_8012D144_g *)(lbl_8056FF88?lbl_8056FF88->f8C:0);
 dst=g->f50;
 delta=arg0->f5C-arg0->f88;
 t=lbl_80572BB8<delta?lbl_80572BB8:delta;
-fn_803A1308(&b,(u8 *)arg0+0x8C,&arg0->f9C,t/lbl_80572BB8);
+fn_803A1308(&b,&arg0->f8C,&arg0->f9C,t/lbl_80572BB8);
 dst->f30=b.v[0];
 dst->f34=b.v[1];
 dst->f38=b.v[2];

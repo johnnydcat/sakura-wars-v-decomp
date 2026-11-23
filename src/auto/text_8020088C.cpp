@@ -64,7 +64,7 @@ void fn_80200960(Obj8040A188 *arg0, void *) {
     owned = ((Obj803DFE00V *)arg0->f98);
     if (owned != NULL) {
         delete owned;
-        arg0->f98 = NULL;
+        arg0->f98 = 0;
     }
     arg0->f4 = arg0->f4 & 0xFFFF0000;
 }
@@ -132,12 +132,12 @@ void fn_80200A78(Obj8040A188 *arg0) {
         if (p != NULL) {
             p = fn_800B8988(p, arg0->f94);
         }
-        arg0->f98 = p;
+        arg0->f98 = (Obj803EC4D8 *)p;
         fn_800B8A9C(p, 0);
-        ((Obj803EC4D8 *)arg0->f98)->fE4 = 3;
-        ((Obj803EC4D8 *)arg0->f98)->fE8 = 0;
-        ((Obj803EC4D8 *)arg0->f98)->fF0 |= 0x2000;
-        ((Obj803EC4D8 *)arg0->f98)->fF0 |= 0x1000;
+        arg0->f98->fE4 = 3;
+        arg0->f98->fE8 = 0;
+        arg0->f98->fF0 |= 0x2000;
+        arg0->f98->fF0 |= 0x1000;
         fn_801D5200(fn_80095D1C(0x1005), &sp10);
         temp = lbl_80574798 - sp10;
         fn_800B8B6C(arg0->f98, lbl_80574794 * (temp * lbl_8057479C));
@@ -168,12 +168,12 @@ void fn_80200C4C(Obj8040A188 *arg0) {
 
     switch (arg0->f58) {
     case 0:
-        obj = (Obj803EC4D8 *)arg0->f98;
+        obj = arg0->f98;
         obj->f128 |= 0x8000;
         arg0->f4 |= 0x4000;
         arg0->f58 += 1;
     case 1:
-        obj = (Obj803EC4D8 *)arg0->f98;
+        obj = arg0->f98;
         done = obj->f118 == obj->f124;
         if (done) {
             sp8 = 0;

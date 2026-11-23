@@ -84,12 +84,12 @@ void *fn_80380FF4(Obj80439690 *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4){
  }
  if(arg4){
  arg0->f20 = (s32)(fn_8037CF7C(arg4*28,0));
- if(!(void*)arg0->f20){
+ if(!arg0->f20){
  fn_803765CC((unsigned long *)arg0,1,(u8  *)lbl_803DA888+15);arg0->f4|=0x40000000;return arg0;
  }
- for(i=0;i<arg4-1;i++)((Vfn_80380FF4_0 *)((u8*)arg0->f20+i*28))->f10=(u8*)arg0->f20+((u32)i+1)*28;
- ((Vfn_80380FF4_0 *)((u8*)arg0->f20+(arg4-1)*28))->f10=0;
- arg0->f24 = (s32)((void*)arg0->f20);
+ for(i=0;i<arg4-1;i++)((Vfn_80380FF4_0 *)(arg0->f20+i*28))->f10=(u8*)arg0->f20+((u32)i+1)*28;
+ ((Vfn_80380FF4_0 *)(arg0->f20+(arg4-1)*28))->f10=0;
+ arg0->f24 = (s32)(arg0->f20);
  }
  p=fn_803813EC(arg0);
  if(!p){arg0->f4|=0x40000000;return arg0;}

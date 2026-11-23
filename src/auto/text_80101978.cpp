@@ -446,7 +446,7 @@ extern T_lbl_8056FF68 *lbl_8056FF68;
         } else { arg0->f74=3; return; }
         case 1:
             temp_r29 = arg0->f4C;
-            if ((void *) temp_r29->f21C == NULL) {
+            if (temp_r29->f21C == NULL) {
                 var_r4 = 0;
             } else {
                 temp_r3_2 = fn_801B2D10(temp_r29, 0x13);
@@ -471,7 +471,7 @@ extern T_lbl_8056FF68 *lbl_8056FF68;
                     fn_801B3040(temp_r3, temp_r30->f90, -1);
                     fn_801B3A84((s32)arg0->f4C, 0x2B5C);
                     temp_r29_2 = arg0->f4C;
-                    if ((void *) temp_r29_2->f21C == NULL) {
+                    if (temp_r29_2->f21C == NULL) {
                         var_r4_2 = 0;
                     } else {
                         temp_r3_3 = fn_801B2D10(temp_r29_2, 0x44);

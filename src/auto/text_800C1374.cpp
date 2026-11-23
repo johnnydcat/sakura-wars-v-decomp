@@ -370,16 +370,16 @@ if(*(void**)((u8 *)arg0->f18+off)==0) goto fail;
 }
 if((u32)src->f18!=0) {
 arg0->f1C = (s32)((void*)fn_8000D7B8((u32)src->f18*4));
-if((void *)arg0->f1C==0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
+if(arg0->f1C==0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
 fn_8037EEDC(arg0->f1C,0,(u32)((Obj803ECAB0 *)arg0->f14)->f18*4);
 for(arg1=0,off=0;(u32)arg1<(u32)((Obj803ECAB0 *)arg0->f14)->f18;off+=4,arg1++){
 obj=(Obj803ECA68 *)(fn_8000D760(0x24));
 if(obj!=0) obj=(Obj803ECA68 *)(fn_800C29F0((Obj803ECA44 *)obj,(Obj803ECAB0 *)(*(void**)((u8 *)((Obj803ECAB0 *)arg0->f14)->f1C+off))));
-*(void**)((u8 *)arg0->f1C+off)=obj;
-if(*(void**)((u8 *)arg0->f1C+off)==0) goto fail;
+*(void**)(arg0->f1C+off)=obj;
+if(*(void**)(arg0->f1C+off)==0) goto fail;
 }
 arg0->f20 = (s32)((void*)fn_8000D7B8((u32)((Obj803ECAB0 *)arg0->f14)->f18*4));
-if((void *)arg0->f20==0) goto fail;
+if(arg0->f20==0) goto fail;
 fn_8037EEDC(arg0->f20,0,(u32)((Obj803ECAB0 *)arg0->f14)->f18*4);
 }
 return arg0;
@@ -395,13 +395,13 @@ VSlot10Arg *child;
 u32 i;
 if(arg0) {
 arg0->f10 = lbl_803ECA74;
-if((VSlot10Arg **)arg0->f18) {
+if(arg0->f18) {
 for(i=0;i<(u32)((Obj803ECAB0 *)arg0->f14)->f10 && (child=((VSlot10Arg **)arg0->f18)[i])!=NULL;i++) {
 if(child) child->v00(1);
 }
 fn_8000D82C((s32)arg0->f18);
 }
-if((VSlot10Arg **)arg0->f1C) {
+if(arg0->f1C) {
 for(i=0;i<(u32)((Obj803ECAB0 *)arg0->f14)->f18 && (child=((VSlot10Arg **)arg0->f1C)[i])!=NULL;i++) {
 if(child) child->v00(1);
 }

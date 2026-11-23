@@ -202,7 +202,7 @@ s32 fn_8035DC68(Obj804389A0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
  fn_80383F1C(p,size);
  fn_8039FE84((void*)arg2);
  result=fn_80383E68(((void *)arg0->f3C),arg1+0x40,arg3,arg4);
- arg0->f48=((Obj80438A40_f3C *)((void *)arg0->f3C))->f8;
+ arg0->f48=((Obj80438A40_f3C *)(arg0->f3C))->f8;
  flags=arg0->f4|0x20000000;
  arg0->f4=flags;
  if(result==0) arg0->f4=flags|0x40000000;
@@ -281,7 +281,7 @@ extern "C" s32 fn_8035DE9C(Obj804389A0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 
         return 0;
     }
     ret = fn_8035DC68(var_r3, arg1, arg2, arg3, arg4, arg5);
-    if (((Obj80438A40_f3C *)((void *)arg0->f3C))->f4 & 0x40000000) {
+    if (((Obj80438A40_f3C *)(arg0->f3C))->f4 & 0x40000000) {
         arg0->f4 |= 0x40000000;
     }
     arg0->f4 |= 0x20000000;

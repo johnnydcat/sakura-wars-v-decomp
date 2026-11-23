@@ -8,7 +8,6 @@ extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
 typedef struct Vfn_801404FC_arg0 { u8 p0[0x38]; f32 f38; } Vfn_801404FC_arg0;
-typedef struct Vfn_8014026C_obj { u8 p0[0xE8]; u32 fE8; } Vfn_8014026C_obj;
 /* S_SelValue8013AC4C_8013FA10: first parameter of SelValue8013AC4C */
 #define S_SelValue8013AC4C_8013FA10_MEMBERS \
     u8 p0[0x21C]; \
@@ -689,7 +688,7 @@ void *fn_8014026C(Obj80400EAC *arg0, s32 arg1, s32 arg2) {
     arg0->f10 = ((u8 *)lbl_80400EAC);
     arg0->f14 = &lbl_80400EAC[3];
     arg0->f34 = 0;
-    ((Vfn_801404FC_arg0 *)arg0)->f38 = 0.0f;
+    arg0->f38_f = 0.0f;
     obj = (Obj80406808 *)arg0->f2C;
     if (obj->f21C == NULL) {
         value = 0;
@@ -715,7 +714,7 @@ void *fn_8014026C(Obj80400EAC *arg0, s32 arg1, s32 arg2) {
     actor = arg0->f2C;
     fn_801C8D28(actor);
     fn_8039E270(&obj->f114, (u8 *) actor + 0x150);
-    ((Vfn_8014026C_obj *)obj)->fE8 |= 2;
+    obj->fE8_1 |= 2;
     if (((u32)((Obj80406808 *)arg0->f2C)->f9C) == 4U) {
         val = 2;
     } else {
@@ -826,7 +825,7 @@ M2C_UNK fn_80140680(Obj80400ED8 *arg0, s32 arg1) {
     M2C_UNK fn_80017884(void *);
     if (arg0 != NULL) {
         if (arg0 != NULL) {
-            fn_80174E6C((char *)arg0 + 0x2E0, -1);
+            fn_80174E6C(&arg0->f2E0, -1);
             fn_8019A2F0(&arg0->f34, 0);
             fn_80017824(arg0, 0);
         }

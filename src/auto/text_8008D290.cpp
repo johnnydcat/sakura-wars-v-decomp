@@ -396,7 +396,7 @@ void fn_8008D8F0(Obj803EA408 *arg0) {
         str = arg0->fB0;
         if (str && --str->f8 == 0) fn_8037D0E8(str, 0);
         if (name && *name) {
-            arg0->fB0 = (Obj803EA408_fB0 *)StrCreate((void *)((u32)arg0 + 0xB0), name, strlen(name));
+            arg0->fB0 = (Obj803EA408_fB0 *)StrCreate((void *)((u32)&arg0->fB0), name, strlen(name));
         } else arg0->fB0 = 0;
         arg0->f58++;
     }

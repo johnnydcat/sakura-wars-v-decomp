@@ -262,13 +262,8 @@ M2C_UNK fn_800DF138(PmfState800DCE94 *);
 s32 fn_8000B214(s32, s32);
 
 
-typedef struct Triple {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-} Triple;
 
-extern Triple lbl_803ECFAC;
+extern Obj803ED438_Ptmf lbl_803ECFAC;
 
             
 

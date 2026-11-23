@@ -162,7 +162,7 @@ void *fn_8011A4D4(Obj803FD3A0 *arg0, s32 arg1, Obj803F8594 *arg2, s32 arg3, s32 
     arg0->fB0 = 0;
     fn_801C8D28(arg2);
     fn_801C8D28(arg2);
-    fn_803A11D0(&sp18.v[0], (f32 *)((char *)arg2 + 0x278), (s32)((char *)arg2 + 0x288));
+    fn_803A11D0(&sp18.v[0], (f32 *)&arg2->f278, (s32)&arg2->f288);
     sp28 = sp18;
     fn_803A12B0(&sp8, &sp28, lbl_805728DC);
     sp38 = sp8;
@@ -361,7 +361,7 @@ void fn_8011AA04(Obj803FD3A0 *arg0) {
  }
  obj=arg0->f4C;
  fn_801C8D28(obj);
- if(fn_80063374(&arg0->fD0,(u8*)obj+0x278,0)<lbl_805728D4) {
+ if(fn_80063374(&arg0->fD0,&obj->f278,0)<lbl_805728D4) {
  fn_8011AE58(arg0);
  if(arg0->f98==1) arg0->f11C=1;
  }
@@ -538,7 +538,7 @@ void fn_8011AFD0(Obj803FD3A0 *arg0, f32 arg1) {
 
     p = arg0->f4C;
     fn_801C8D28(p);
-    r = M2C_FIELD(p, f32 *, 0x298) < arg1 ? arg1 : (p = arg0->f4C, fn_801C8D28(p), M2C_FIELD(p, f32 *, 0x298));
+    r = p->f298 < arg1 ? arg1 : (p = arg0->f4C, fn_801C8D28(p), p->f298);
     z = arg0->fC8 + fn_8039E128(lbl_805728E4 * r) - r;
     y = arg0->fC4 + fn_8039E128(lbl_805728E4 * r) - r;
     x = arg0->fC0 + fn_8039E128(lbl_805728E4 * r) - r;
@@ -614,10 +614,10 @@ void fn_8011B300(Obj803FD3A0 *arg0) {
     temp_r31 = arg0->f4C;
     arg0->f50 = (s32) ((s32)arg0->f50 | 1);
     fn_801C8D28(temp_r31);
-    arg0->fD0 = (f32) M2C_FIELD(temp_r31, f32 *, 0x29C);
-    arg0->fD4 = (f32) M2C_FIELD(temp_r31, f32 *, 0x2A0);
-    arg0->fD8 = (f32) M2C_FIELD(temp_r31, f32 *, 0x2A4);
-    arg0->fDC = (f32) M2C_FIELD(temp_r31, f32 *, 0x2A8);
+    arg0->fD0 = (f32) temp_r31->f29C;
+    arg0->fD4 = (f32) temp_r31->f2A0;
+    arg0->fD8 = (f32) temp_r31->f2A4;
+    arg0->fDC = (f32) temp_r31->f2A8;
     fn_8011AE58(arg0);
 }
 

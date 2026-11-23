@@ -109,7 +109,7 @@ typedef struct Obj803DFAF0 { Obj803DFAF0_MEMBERS } Obj803DFAF0;
     s32 f78; \
     s32 f7C;
 typedef struct Obj803DFB00 { Obj803DFB00_MEMBERS } Obj803DFB00;
-/* Obj803EC1C8: vtable lbl_803EC1C8 (auto/text_800AA45C.cpp); ctor/dtor fn_800AB698; alloc size 0x2038; base Obj803DF4D0 */
+/* Obj803EC1C8: vtable lbl_803EC1C8 (auto/text_800AA45C.cpp); ctor/dtor fn_800AB698; alloc size 0x2038; base Obj803DF4D0 (the base members from 0x34 are this class's window) */
 #define Obj803EC1C8_MEMBERS \
     /* Obj803DF4D0 (cls) members, with a union as this class uses them */ \
     s32 f0; \
@@ -125,26 +125,7 @@ typedef struct Obj803DFB00 { Obj803DFB00_MEMBERS } Obj803DFB00;
     s32 f28; \
     void *f2C; \
     s32 f30; \
-    s32 f34; \
-    s32 f38; \
-    s32 f3C; \
-    s32 f40; \
-    s32 f44; \
-    s32 f48; \
-    s32 f4C; \
-    s32 f50; \
-    s32 f54; \
-    s32 f58; \
-    f32 f5C; \
-    s32 f60; \
-    f32 f64; \
-    f32 f68; \
-    s32 f6C; \
-    s32 f70; \
-    s32 f74; \
-    s32 f78; \
-    s32 f7C; \
-    u8 p80[0x1FB4]; \
+    u8 f34[0x2000]; /* the decoder's 8 KB sliding window */ \
     u8 f2034; \
     u8 f2035;
 typedef struct Obj803EC1C8 { Obj803EC1C8_MEMBERS } Obj803EC1C8;

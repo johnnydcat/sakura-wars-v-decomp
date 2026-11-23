@@ -433,7 +433,7 @@ void fn_8010B7D4(Obj803FB980 *arg0) {
     s32 var_r0;
 
     fn_801BF250(arg0);
-    if (((Obj803FB980_f8C *)arg0->f8C)->f4 == arg0) {
+    if (arg0->f8C->f4 == arg0) {
         temp_r3 = lbl_8056FFBC->fD40;
         if (temp_r3 != NULL) {
             var_r0 = *temp_r3;

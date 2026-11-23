@@ -28,7 +28,6 @@ typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
 typedef struct S801A54EC_f1BC S801A54EC_f1BC;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
-typedef struct Obj80406E20_f8C Obj80406E20_f8C;
 typedef struct Obj80406E20_f240 Obj80406E20_f240;
 typedef struct T_lbl_8056FFBC_f64 T_lbl_8056FFBC_f64;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
@@ -89,10 +88,6 @@ struct S801A54EC_f1BC { S801A54EC_f1BC_MEMBERS };
     u8 p54[0x8]; \
     struct T_lbl_8056FFC8_f5C *f5C;
 struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
-#define Obj80406E20_f8C_MEMBERS \
-    u8 p0[0x4]; \
-    void *f4;
-struct Obj80406E20_f8C { Obj80406E20_f8C_MEMBERS };
 #define Obj80406E20_f240_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
@@ -423,9 +418,9 @@ extern u8 lbl_80406E20[];extern const char lbl_803C2E68[];
     fn_8019A248((s32)&arg0->f34, arg2);
     arg0->f10 = lbl_80406E20;
     arg0->f34 = (void *) (lbl_80406E20 + 0x38);
-    fn_80174E00((u8*)arg0 + 0x2E0, 0);
+    fn_80174E00(&arg0->f2E0, 0);
     arg0->f0 = 0x544E5553;
-    arg0->f8C = (void **) &lbl_8056FFBC->f64;
+    arg0->f8C = (S8019F284 *) &lbl_8056FFBC->f64;
     arg0->f90 = arg3;
     arg0->f3F8 = 0;
     arg0->f3FC = 0;
@@ -498,9 +493,9 @@ extern u8 lbl_80406E20[];extern const char lbl_803C2E68[];
     arg0->f448 = (f32) 0.0f;
     arg0->f444 = (f32) 0.0f;
     arg0->f450 = (f32) 1.0f;
-    fn_8039E28C((s32)((u8*)arg0 + 0x404));
+    fn_8039E28C((s32)arg0->f404);
     fn_8039E28C((s32)&arg0->f150);
-    fn_8039E28C((s32)((u8*)arg0 + 0x368));
+    fn_8039E28C((s32)arg0->f368);
     fn_8037EEDC((u8*)arg0 + 0x1F0, 0, 0x28);
     flags=arg0->fA4;
     temp_r4 = (void **)(arg0->f8C);
@@ -1174,7 +1169,7 @@ void fn_801A54EC(Obj80406E20V *arg0) {
             if ((bits&0x20000000) && !(bits&0x40000000)) blocked=1;
             p=self->f1A8;
             if (p->f48!=0) {
-                if (!(bits&0x04000000) && blocked==0 && (current=((S801A54EC_f1BC *)p)->f4C, self->f1C8!=current)) {
+                if (!(bits&0x04000000) && blocked==0 && (current=p->f4C_1, self->f1C8!=current)) {
                     fn_8036AF3C((s32)p,self->f1C8);
                     self->fB0|=0x80;
                 }
@@ -1210,7 +1205,7 @@ void fn_801A5624(Obj803FBC00 *arg0) {
  void *q;
  if (ActorCheck25((Obj80406E20V *)arg0)) {
  if(((s32)arg0->f46C)|| (arg0->fA4&0x02000000)) fn_801C8D28(arg0);
- if(((Obj80406E20_f8C *)arg0->f8C)->f4==arg0 && *fn_801C116C(arg0)==2) {
+ if(arg0->f8C->f4==arg0 && *fn_801C116C(arg0)==2) {
  dt=(lbl_8056FFC8->f5C->f18&0x0ED00000)==0x0ED00000?0.0f:lbl_8056FFC8->f50;
  p=lbl_8056FFBC->f50;
  if(p) { idx=M2C_FIELD(lbl_8056FF68,u32*,(lbl_8056FF68->f8+0xB0)*4)&15; q=(u8*)p->f40+idx*0x28; }

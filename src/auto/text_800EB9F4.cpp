@@ -279,7 +279,7 @@ arg0->f4C=60; arg0->f34=4;
 }
 break;
 }
-if((void *)arg0->f44) {
+if(arg0->f44) {
 fn_8000FC28(); fn_8000FCF8();
 fn_8001A7F8(arg0->f44,(f32)(u32)((M2C_UNK *)&lbl_8043B210)[0]*lbl_8043B210.f44);
 fn_8000FC40();

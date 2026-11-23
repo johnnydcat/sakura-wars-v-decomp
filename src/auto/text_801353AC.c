@@ -237,7 +237,7 @@ static inline void *SelectionEntry36434(u32 index,u32 variant) {
  else entry=(u8*)list+index*16;
  if(!entry)return 0;
  id=((u32*)entry)[variant+1];
- if(!((void*)data->f38) || id>=data->f3C)return 0;
+ if(!(data->f38) || id>=data->f3C)return 0;
  return ((void**)data->f38)[id];
 }
 static inline void SelectionVec36434(S_SelectionVec36434_801353AC *p,f32 x,f32 y,f32 z,f32 w) {

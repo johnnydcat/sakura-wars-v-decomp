@@ -238,7 +238,7 @@ if(p) p=(Obj803DFE00V *)fn_800AEEC0(p,(s32)arg0,(s32)lbl_803B9E10,lbl_803ECCD8[a
 arg0->f7C=p;
 arg0->f34++;
 case 1:
-flags=((V_fn_800CCB2C_arg0_f7C *)arg0->f7C)->f4;
+flags=arg0->f7C->f4;
 if(flags&0x80000000) break;
 if(!(flags&0x20000000) || (flags&0x40000000)) {
 fn_800179FC((s32)arg0,(void *)lbl_803B9E24); goto failed;

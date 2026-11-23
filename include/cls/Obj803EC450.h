@@ -44,8 +44,8 @@
     s32 f94; \
     s32 f98; \
     f32 f9C; \
-    f32 fA0; \
-    f32 fA4; \
+    union { f32 fA0; struct Obj80403420 *fA0_p; /* Obj80403420: the next sibling */ }; \
+    union { f32 fA4; u32 fA4_u; }; \
     f32 fA8; \
     f32 fAC; \
     f32 fB0; \

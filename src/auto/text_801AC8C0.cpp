@@ -417,7 +417,7 @@ M2C_UNK fn_801AC9B4(Obj80406808 *arg0, s32 arg1) {
 }
 
 void fn_801ACA64(Obj80406E20V *arg0) {
-    switch (((Obj80406808 *)arg0)->f4CC) {
+    switch (arg0->f4CC) {
     case 0:
         fn_801ACBC8(((Obj80406808 *)arg0));
         break;
@@ -501,7 +501,7 @@ void fn_801ACBDC(Obj80406808 *arg0) {
  }
  *(V4Words *)&t = V4_Add((struct V4 *)(&arg0->fBC), &dir);
  pos.x = t.x; pos.y = t.y; pos.z = t.z; pos.w = t.w;
- fn_801CAD48((s32)arg0, &pos, (s32)((void *)arg0) + 0x444, (s32)((void *)arg0) + 0x434, (s32)((void *)arg0) + 0x404);
+ fn_801CAD48((s32)arg0, &pos, (s32)((void *)arg0) + 0x444, (s32)&arg0->f434, (s32)((void *)arg0) + 0x404);
  check = fn_801C113C(arg0) == 0;
  if (check) {
   flag = 0;

@@ -299,7 +299,7 @@ M2C_UNK fn_8012BBB4(Obj803FE6D0 *arg0, s32 arg1) {
     M2C_UNK fn_80017884(void *);
     if (arg0 != NULL) {
         if (arg0 != NULL) {
-            fn_80174E6C((char *)arg0 + 0x2E0, -1);
+            fn_80174E6C(&arg0->f2E0, -1);
             fn_8019A2F0(&arg0->f34, 0);
             fn_80017824(arg0, 0);
         }

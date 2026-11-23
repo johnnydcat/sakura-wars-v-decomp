@@ -1710,7 +1710,7 @@ M2C_UNK fn_8009AE54(void *, Elem14 *);
     if(!(flags & 0x20000000) || (flags & 0x08000000)) return;
     arg0->f65C=arg1;
 again:
-        if(!((void*)arg0->f1C)) {
+        if(!(arg0->f1C)) {
             code=fn_80098F94(&arg0->f628);
             value=0;
             if(code & 0x8000) { value=code & 0xFFF; code &= 0xF000; }
@@ -3159,7 +3159,7 @@ p=fn_803AB4EC(p,0);
 if(!p) return 0;
 if(p->f4!=2) return 0;
 if(!fn_803AB520(arg1,p)) return 0;
-if(((void*)arg0->f20) && p->f8>=0) {
+if((arg0->f20) && p->f8>=0) {
 fn_8036B194(((void*)arg0->f20),matrix,arg3,p->f8);
 fn_8039E5C8(arg1,matrix,arg1);
 fn_8039E5C8(arg1+0x10,matrix,arg1+0x10);

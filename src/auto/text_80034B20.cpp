@@ -685,7 +685,7 @@ case 7:
         index=arg0->f58;
         if(index>=0) {
             manager=(S80362C34 *)lbl_805709A0;
-            if(((T_fn_80035AAC_index *)(((u8 *)manager->f180)+index*4))->fC==arg0->f6C) {
+            if(((T_fn_80035AAC_index *)((manager->f180)+index*4))->fC==arg0->f6C) {
                 fn_80362C34(manager);
                 fn_80369EA0(manager->f180,index,0);
             }

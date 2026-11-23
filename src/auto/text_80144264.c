@@ -401,7 +401,7 @@ if(One80144624().v)field.v=arg0->f34; /* hack: opaque constant keeps the fronten
 x=self->f8;
 depth=self->fC;
 dir=self->fE;
-link=(Obj80406E20_f4 *)(((void*)arg1->f4));
+link=(Obj80406E20_f4 *)((arg1->f4));
 idx=fn_80142D30(field.v,x,y);
 if(idx<0||idx>=((V_fn_80144624_field_v *)field.v)->f48)cell.ptr=NULL;
 else cell.ptr=(u8*)((V_fn_80144624_field_v *)field.v)->f4C+idx*0x10;
@@ -457,8 +457,8 @@ if(fn_8039DF18(((V_fn_80144624_cell_ptr *)cell.ptr)->f8-arg0->f38->fD0)>0.001f)
 }
 }
 p=((Obj80406E20V*)arg0->f38);
-ctl.v=((TileActor*)((Obj80406E20 *)p)->f468);
-if(((Obj80406E20 *)p)->f94==0x74&&(tflags&0x10)&&!p->m800F02EC(0,0)){
+ctl.v=((TileActor*)p->f468);
+if(p->f94==0x74&&(tflags&0x10)&&!p->m800F02EC(0,0)){
 for(n1=*(void***)cell.ptr;n1;n1=(void**)n1[1]){
 ob1=(T_fn_80144624_n1 *)n1[0];
 if(!ob1->f84&&ob1->f82>=0){
@@ -484,7 +484,7 @@ if(fn_803767F0(&box,(s32)&seg)){fn_801C7B98(ctl.v,x,y,10000);break;}
 }
 if(tflags&0x10){
 p=((Obj80406E20V*)arg0->f38);
-saved.v=((Obj80406E20 *)p)->f3B4;
+saved.v=p->f3B4;
 linkedFlags.value=p->m801A7B10(0,0);
 vc=((Obj80406E20V*)arg0->f38)->m801A8000(0,0);
 vb=0;if(One80144624().v)vb=((Obj80406E20V*)arg0->f38)->m801A80F4(0,0,1); /* hack: opaque constant keeps the frontend from folding this; no natural form found */
@@ -583,7 +583,7 @@ s32 fn_8014525C(Obj80401200 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
  S80142D30 *map; void *cell; s32 n;
  s16 ymax,y,x,xmin,xmax;
  if(++lbl_8056FF20==0) lbl_8056FF20++;
- map=(S80142D30 *)(((void**)arg0->f34));
+ map=(S80142D30 *)((arg0->f34));
  xmin=arg1-arg3;
  xmax=arg1+arg3;
  arg1=map->f7C;
@@ -596,7 +596,7 @@ s32 fn_8014525C(Obj80401200 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
  y=lo<0?0:lo; ymax=limit<hi?limit:hi;}
  for(;y<=ymax;y++) {
  for(x=xmin;x<=xmax;x++) {
- map=(S80142D30 *)(((void**)arg0->f34));
+ map=(S80142D30 *)((arg0->f34));
  n=fn_80142D30(map,x,y);
  if(n<0 || n>=map->f48) cell=0;
  else cell=(u8 *)map->f4C+n*16;
@@ -629,7 +629,7 @@ s32 fn_801453A0(Obj80401200 *arg0, s16 arg1, s16 arg2, s8 arg3, s32 arg4, s16 ar
             *(u8 **)arg0->f186A5C = node;
         }
         arg0->f186A5C = node;
-        if (((u8*)arg0->f186A58) == NULL) {
+        if ((arg0->f186A58) == NULL) {
             arg0->f186A58 = (void *)node;
         }
     } else {
@@ -637,7 +637,7 @@ s32 fn_801453A0(Obj80401200 *arg0, s16 arg1, s16 arg2, s8 arg3, s32 arg4, s16 ar
             *(u8 **)arg0->f186A64 = node;
         }
         arg0->f186A64 = node;
-        if (((u8*)arg0->f186A60) == NULL) {
+        if ((arg0->f186A60) == NULL) {
             arg0->f186A60 = (void *)node;
         }
     }

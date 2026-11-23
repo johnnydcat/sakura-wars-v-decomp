@@ -243,7 +243,7 @@ s32 sp10,spC,sp8;
 s16 *entry;
 s32 id;
 T800E63AC_position *obj,*p;
-entry=(s16 *)((u8 *)arg0->f9C+arg0->fA4[arg0->fAC].f0*14);
+entry=(s16 *)(arg0->f9C+arg0->fA4[arg0->fAC].f0*14);
 id=entry[1];
 if(id<=0) id=entry[0];
 id=fn_8007F764(arg0->fA0,id,0,0);
@@ -346,7 +346,7 @@ if(((s32 (*)(u64))fn_80092B6C)(((u64)0<<32)|8)||(fn_80092D70(0)==2&&((s32 (*)(u6
 }
 if(((s32 (*)(u64))fn_80092B6C)(((u64)0<<32)|0x200020)){fn_8000CD34(2,0,0);goto state50;}
 if(((s32 (*)(u64))fn_80092B6C)(((u64)0<<32)|0x100010)){
-q=(T_fn_800E63AC_q *)(((u8 *)arg0->f9C)+arg0->fA4[arg0->fAC].f0*14);
+q=(T_fn_800E63AC_q *)((arg0->f9C)+arg0->fA4[arg0->fAC].f0*14);
 if(q->fC>0){
 fn_8000CD34(1,0,0);
 if(!(((volatile Obj803F7440 *)arg0)->f4&0x4000)){ /* hack: volatile keeps the target's load/store order; the plain access compiles differently */

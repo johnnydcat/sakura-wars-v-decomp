@@ -564,7 +564,7 @@ fn_8019CE94(lbl_8056FF88,1.0f,0.0f);
 ((Obj80406E20V *)arg0->f4C)->m8019A3D0(0x3C);
 if(arg0->f78) {
 Obj80406E20V *obj=(Obj80406E20V *)arg0->f4C;
-if(((Obj80406E20 *)obj)->fA4&0x80000000)obj->m8019A3D0(0x11);
+if(obj->fA4&0x80000000)obj->m8019A3D0(0x11);
 }
 ((Obj80406E20V *)arg0->f4C)->m8019A3D0(0xD);
 ((Obj80406E20V *)arg0->f4C)->m8019A3D0(0xE);
@@ -1070,7 +1070,7 @@ void fn_8018A8E0(Obj804053F0 *arg0) {
                     fn_8036AFF0(M2C_FIELD(cursor13,void**,0x94),matAnim,0);
                     p=lbl_8056FFBC->fBB4;linked=p->f46C;
                     if(linked){fn_801C8D28(linked);transform=(u8*)linked+0x150;}
-                    else{fn_801C8D28(p);transform=(u8*)p+0x150;}
+                    else{fn_801C8D28(p);transform=p->f150;}
                     {f32 h=fn_8018C6A8(arg0);
                     offset3.i[0]=0;offset3.i[1]=0;offset3.i[2]=0;offset3.i[3]=0;offset3.f[1]=h;}
                     fn_8039E338(matOffset,transform,offset3.f);
@@ -1094,7 +1094,7 @@ void fn_8018A8E0(Obj804053F0 *arg0) {
         }
         if(Actor_IsZero(arg0->f4C)) {
             mgr=arg0->f4C;
-            if(((T_GetUnk9C_ret *)mgr->f1A8)->f48==0) ready=1;
+            if(mgr->f1A8->f48==0) ready=1;
             else ready=mgr->fB0&0x80000000;
             if(!ready)break;
         }

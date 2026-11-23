@@ -17,7 +17,6 @@ typedef struct S_ActorSubResFDC48_800FD7E8 { S_ActorSubResFDC48_800FD7E8_MEMBERS
     s32 f60;
 typedef struct Obj803F9BE0 { Obj803F9BE0_MEMBERS } Obj803F9BE0;
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj803F9C40_f8C Obj803F9C40_f8C;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct Obj803F9C40_f46C Obj803F9C40_f46C;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
@@ -26,10 +25,6 @@ typedef struct Obj803F9B88_f4C Obj803F9B88_f4C;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_fn_800FDA78_actor T_fn_800FDA78_actor;
 typedef struct T_fn_800FDC48_actor T_fn_800FDC48_actor;
-#define Obj803F9C40_f8C_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4;
-struct Obj803F9C40_f8C { Obj803F9C40_f8C_MEMBERS };
 #define T_lbl_8056FFBC_MEMBERS \
     u8 p0[0x10]; \
     s32 f10; \
@@ -251,7 +246,7 @@ s32 fn_800FD840(Obj803F9C40 *arg0, s32 arg1, s32 arg2, s32 arg3) {
         return 0;
     }
     temp_r6 = arg0->f4CC;
-    if ((u32) ((Obj803F9C40_f8C *)arg0->f8C)->f4 == (u32) arg0 &&
+    if ((u32) arg0->f8C->f4 == (u32) arg0 &&
         lbl_8056FFBC->f10 != 2) {
         if ((u32) (arg1 - 3) <= 3U || arg1 == 9) {
             arg0->f4CC = 0x182B8;
@@ -288,7 +283,7 @@ s32 fn_800FD840(Obj803F9C40 *arg0, s32 arg1, s32 arg2, s32 arg3) {
             }
             result = fn_801B3700(arg0, var_r4, 0x2B5C, 1);
             if (result != NULL) {
-                fn_801B3040(result, ((Obj803F9C40_f46C *)arg0->f46C)->f90, -1);
+                fn_801B3040(result, arg0->f46C->f90, -1);
             }
         }
     }
@@ -542,9 +537,9 @@ void fn_800FE1E8(Obj803F9B88 *arg0) {
     }
     arg0->f74 += var_f1;
     if (arg0->f78 == 0 && arg0->f74 > 90.0f) {
-        fn_801B2D98(((Obj803F9B88_f4C *)arg0->f4C)->f46C, 0x49, 1);
-        fn_801B2D98(((Obj803F9B88_f4C *)arg0->f4C)->f46C, 0x3B, 1);
-        fn_801B2D98(((Obj803F9B88_f4C *)arg0->f4C)->f46C, 0x3D, 1);
+        fn_801B2D98(arg0->f4C->f46C, 0x49, 1);
+        fn_801B2D98(arg0->f4C->f46C, 0x3B, 1);
+        fn_801B2D98(arg0->f4C->f46C, 0x3D, 1);
         arg0->f78 = 1;
     }
 }

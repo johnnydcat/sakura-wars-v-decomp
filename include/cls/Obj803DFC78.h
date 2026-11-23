@@ -57,9 +57,12 @@ typedef struct T_Obj803DFC78_6C { T_Obj803DFC78_6C_MEMBERS } T_Obj803DFC78_6C;
     u8 p12C[0x20]; \
     s32 f14C; \
     f32 f150; \
-    u8 p154[0x124]; \
+    u8 f154[0x124]; /* nw4r::snd::DvdSoundArchive (0x154-0x2E0) */ \
     s32 f278; \
-    u8 p27C[0x17C]; \
+    u8 p27C[0x64]; \
+    u8 f2E0[0xC]; /* nw4r::snd::SoundArchivePlayer (0x2E0-0x3CC), its SoundStartable base at 0x2EC */ \
+    u8 f2EC[0xE0]; \
+    u8 f3CC[0x2C]; /* nw4r::snd::SoundHeap (0x3CC-0x418) */ \
     s32 f3F8; \
     s32 f3FC; \
     s32 f400; \
@@ -68,21 +71,22 @@ typedef struct T_Obj803DFC78_6C { T_Obj803DFC78_6C_MEMBERS } T_Obj803DFC78_6C;
     s32 f40C; \
     s32 f410; \
     s32 f414; \
-    u8 p418[0x20]; \
+    void *f418[8]; /* sound handles (__construct_array 4 x 8) */ \
     s32 f438; \
     s32 f43C; \
     s32 f440; \
     s32 f444; \
     s32 f448; \
     s32 f44C; \
-    u8 p450[0x230]; \
+    u8 p450[0x18]; \
+    char f468[0x218]; /* file name buffer */ \
     s32 f680; \
     s32 f684; \
     u32 f688; \
     f32 f68C; \
     f32 f690; \
     f32 f694; \
-    u8 p698[0x100]; \
+    char f698[0x100]; /* message text */ \
     s32 f798; \
     s32 f79C;
 typedef struct Obj803DFC78 { Obj803DFC78_MEMBERS } Obj803DFC78;

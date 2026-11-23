@@ -1257,7 +1257,7 @@ s32 fn_8027CDF8(S8026E948 *arg0) {
         }
         prev = info[5];
     }
-    fn_80271E0C((u8 *)arg0 + 0x88);
+    fn_80271E0C(&arg0->f88);
     fn_8026FE60(arg0);
     s300 = arg0->f64;
     blk = ((View8027CDF8 *)arg0)->fD3C;

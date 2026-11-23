@@ -171,7 +171,7 @@ void fn_8006F0B0(Obj803E7C28 *arg0) {
  p=arg0->f98;flags=p->f4;
  if(flags&0x80000000)break;
  if(!(flags&0x20000000)||(flags&0x40000000)) {fn_800179FC(arg0,base+0x64,arg0->f38);goto fail;}
- hdr=(Obj803EC2F0_f48 *)(((void*)p->f48));
+ hdr=(Obj803EC2F0_f48 *)((p->f48));
  if(!hdr || hdr->f0!=0x474C4950) {fn_800179FC(arg0,base+0x80);goto fail;}
  q=hdr->f8;
  hdr=(Obj803EC2F0_f48 *)((u8*)hdr+(((u32)q>>24)|(((u32)q>>8)&0xFF00)|(((u32)q<<24)|(((u32)q<<8)&0xFF0000))));

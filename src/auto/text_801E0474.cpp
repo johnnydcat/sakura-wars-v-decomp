@@ -974,13 +974,8 @@ void fn_801E1F7C(Obj804087E0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 M2C_UNK fn_8001788C(void *, const char *, ...);
-typedef struct V_fn_801E2010_slots {
-    u8 p0[0x98];
-    Obj803DFE00V* f98;
-} V_fn_801E2010_slots;
 void fn_801E2010(Obj804087E0 *arg0) {
 
-    Obj803DFE00V **slots;
     s32 i;
     Obj803DFE00V *child;
 
@@ -988,13 +983,11 @@ void fn_801E2010(Obj804087E0 *arg0) {
         delete ((Obj803DFE00V *)arg0->fB0);
         arg0->fB0 = NULL;
     }
-    slots = (Obj803DFE00V **)arg0;
     for (i = 0; i < 6; i++) {
-        if (((V_fn_801E2010_slots *)slots)->f98 != NULL) {
-            delete ((V_fn_801E2010_slots *)slots)->f98;
-            M2C_FIELD(slots, void **, 0x98) = NULL;
+        if (arg0->f98_child[i] != 0) {
+            delete (Obj803DFE00V *)arg0->f98_child[i];
+            arg0->f98_child[i] = 0;
         }
-        slots++;
     }
     child = ((Obj803DFE00V *)arg0->f94);
     if (child != NULL) {

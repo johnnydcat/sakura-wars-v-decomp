@@ -12,6 +12,8 @@
     f32 f20; \
     f32 f24; \
     u8 p28[0x4]; \
-    f32 f2C;
+    f32 f2C; \
+    u8 p30[0x48]; \
+    struct CollVec4 *f78; /* three vectors: two points and the radius (fn_80382F54) */
 typedef struct Obj80439B38 { Obj80439B38_MEMBERS } Obj80439B38;
 #endif

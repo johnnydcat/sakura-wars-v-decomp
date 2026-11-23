@@ -220,7 +220,7 @@ void fn_8035E8E0(Obj804389C0 *arg0, s32 arg1) {
 
 void fn_8035E8EC(Obj804389C0 *arg0) {
     M2C_UNK fn_803A1010(s32);
-    fn_803A1010((s32) arg0 + 0xE0);
+    fn_803A1010((s32)&arg0->fE0);
     arg0->fF4 = 1;
 }
 

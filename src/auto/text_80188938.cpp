@@ -337,11 +337,11 @@ s32 zero;
 if(!arg0->f80) {
 if(!arg0->f88) arg0->f4C->fAC&=~0x20;
 p=(Obj80406E20V *)arg0->f4C;
-if(((Obj80406E20 *)p)->f3B4==1 && !p->m801A8368(0,0)) fn_801C04AC(arg0->f4C,0,1);
+if(p->f3B4==1 && !p->m801A8368(0,0)) fn_801C04AC(arg0->f4C,0,1);
 arg0->f4C->f3D4 = 0;
 p=(Obj80406E20V *)arg0->f4C;
 if(ActorHasFlag10((const_void_80188938 *)p)) {
-((Obj80406E20 *)p)->fAC&=~0x10;
+p->fAC&=~0x10;
 ((Obj80406E20V *)arg0->f4C)->m8019A3D0(14);
 }
 }
@@ -437,7 +437,7 @@ void fn_80188C68(Obj80405360 *arg0) {
                     arg0->f60 = 5;
                     return;
                 }
-                if ((void *)arg0->f80 != 0) {
+                if (arg0->f80 != 0) {
                     arg0->f60 = 5;
                     return;
                 }
@@ -457,7 +457,7 @@ void fn_80188C68(Obj80405360 *arg0) {
                     arg0->f60 = 5;
                     return;
                 }
-                if ((void *)arg0->f80 != 0) {
+                if (arg0->f80 != 0) {
                     arg0->f60 = 5;
                     return;
                 }
@@ -501,7 +501,7 @@ advance3:
             /* fall through */
         case 5:
             r31 = lbl_8056FF88 != 0 ? lbl_8056FF88->f88 : 0;
-            if ((void *)arg0->f80 == 0 && arg0->f88 == 0) {
+            if (arg0->f80 == 0 && arg0->f88 == 0) {
                 r3 = (Obj80406FD8 *)arg0->f4C;
                 r3->fBC = r3->f474;
                 r3->fC0 = r3->f478;
@@ -524,7 +524,7 @@ advance3:
             if (lbl_80570010 != 0) lbl_80570010->f58 &= ~2;
             fn_801B3A84((s32) arg0->f4C, arg0->f6C);
             fn_801B3A84((s32) arg0->f4C, arg0->f74);
-            if ((void *)arg0->f80 != 0) {
+            if (arg0->f80 != 0) {
                 r3 = (Obj80406FD8 *)arg0->f4C;
                 r3->fAC_u |= 0x10;
                 r3 = (Obj80406FD8 *)arg0->f4C;
@@ -716,8 +716,8 @@ f32 value;
 if(arg0->f70<0)fn_8019FC44(lbl_805738F8,1,lbl_80573320);
 else {
 if(!arg0->f88){
-Actor_SetRotFrom((S_Actor_SetPosFrom_80188938 *)arg0->f4C,(T_Actor_SetRotFrom_src *)((u8 *)(arg0->f4C)->f3D4+0x10));
-Actor_SetPosFrom((S_Actor_SetPosFrom_80188938 *)arg0->f4C,(T_Actor_SetPosFrom_src *)((u8 *)(arg0->f4C)->f3D4+0x40));
+Actor_SetRotFrom((S_Actor_SetPosFrom_80188938 *)arg0->f4C,(T_Actor_SetRotFrom_src *)((arg0->f4C)->f3D4+0x10));
+Actor_SetPosFrom((S_Actor_SetPosFrom_80188938 *)arg0->f4C,(T_Actor_SetPosFrom_src *)((arg0->f4C)->f3D4+0x40));
 }
 if(!arg0->f64){arg0->f6C=0x39;kind=0x12;}
 else {arg0->f6C=0x3B;kind=0x14;}
@@ -792,8 +792,8 @@ fn_8019C7D0(lbl_8056FF88,((Obj80406E20_f3D4 *)(arg0->f4C)->f3D4)->f84,0);
 fn_801A62EC(arg0->f4C,(void *)(arg0->f4C)->f3D4);
 if(arg0->f4C->fAC&0x100) fn_801BE754((s32)arg0->f4C);
 else fn_801C16CC((Obj80406E20V *)arg0->f4C,((Obj80406E20_f3D4 *)(arg0->f4C)->f3D4)->f84);
-Actor_SetRotFrom((S_Actor_SetPosFrom_80188938 *)arg0->f4C,(T_Actor_SetRotFrom_src *)((u8 *)(arg0->f4C)->f3D4+0x20));
-Actor_SetPosFrom((S_Actor_SetPosFrom_80188938 *)arg0->f4C,(T_Actor_SetPosFrom_src *)((u8 *)(arg0->f4C)->f3D4+0x50));
+Actor_SetRotFrom((S_Actor_SetPosFrom_80188938 *)arg0->f4C,(T_Actor_SetRotFrom_src *)((arg0->f4C)->f3D4+0x20));
+Actor_SetPosFrom((S_Actor_SetPosFrom_80188938 *)arg0->f4C,(T_Actor_SetPosFrom_src *)((arg0->f4C)->f3D4+0x50));
 fn_801CBE8C(arg0->f4C);
 if(arg0->f78<0) {
 fn_8019FC44(lbl_805738F0,1,lbl_80573338);

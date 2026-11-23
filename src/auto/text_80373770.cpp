@@ -48,9 +48,6 @@ typedef struct Vfn_8037486C_arg0 {
     void *f64;
 } Vfn_8037486C_arg0;
 typedef struct Vfn_803745D0_1 { u64 f0; } Vfn_803745D0_1;
-typedef struct Vfn_80374378_0 { u8 p0[0x48]; union { s32 f48; void *f48_1; }; } Vfn_80374378_0;
-typedef struct Vfn_80374204_0 { u8 p0[0x48]; union { s32 f48; u8*f48_1; }; } Vfn_80374204_0;
-typedef struct Vfn_8037413C_0 { u8 p0[0x48]; s32 *f48; } Vfn_8037413C_0;
 typedef struct Vfn_8037404C_temp_r4 { u8 p0[0x34]; void *f34; } Vfn_8037404C_temp_r4;
 typedef struct Vfn_80373D78_1 { s64 f0; } Vfn_80373D78_1;
 typedef struct Vfn_80373B24_0 { u8 p0[0x4]; s32 f4; } Vfn_80373B24_0;
@@ -638,7 +635,7 @@ s32 fn_8037413C(Obj80439390 *arg0, s32 arg1, s32 arg2) {
         return 0;
     }
     fn_803740C0((ChainObj *)arg0);
-    p = ((Vfn_8037413C_0 *)((u8 *) arg0 + arg0->f44 * 4))->f48;
+    p = (s32 *)arg0->f48_buf[arg0->f44];
     if (p == NULL) {
 error:
         fn_8036A57C(3, 0x32);
@@ -646,7 +643,7 @@ error:
     }
     *p = arg1;
     if (((u32)arg0->f40 & 0xF0000) == 0x10000) {
-        p = ((Vfn_8037413C_0 *)((u8 *) arg0 + (1 - arg0->f44) * 4))->f48;
+        p = (s32 *)arg0->f48_buf[1 - arg0->f44];
         if (p == NULL) {
             goto error;
         }
@@ -665,7 +662,7 @@ s32 fn_80374204(Obj80439390 *arg0,void *arg1,void *arg2) {
  s32 sizeB,sizeA;
  s32 height;
  u8 *data;
- if(!(u32)arg0->f40 || !((Vfn_80374204_0 *)((u8*)arg0+(u32)arg0->f44*4))->f48) {fn_8036A57C(3,0x2B);return 0;}
+ if(!(u32)arg0->f40 || !arg0->f48_buf[(u32)arg0->f44]) {fn_8036A57C(3,0x2B);return 0;}
  if(arg1 && (arg0->f4&0x8000)) {fn_8036A57C(3,0x1F);return 0;}
  if(arg2 && (arg0->f4&0x4000)) {fn_8036A57C(3,0x1F);return 0;}
  if(((u32)arg0->f40&0xF0000)!=0x10000) fn_803740C0((ChainObj*)arg0);
@@ -673,7 +670,7 @@ s32 fn_80374204(Obj80439390 *arg0,void *arg1,void *arg2) {
  sizeB=arg0->fDE*fn_803983B8(&arg0->f68);
  height=fn_803983C0(&arg0->f68);
  sizeB=(u32)(height*sizeB)>>3;
- data=((Vfn_80374204_0 *)((u8*)arg0+(u32)arg0->f44*4))->f48_1;
+ data=arg0->f48_buf[(u32)arg0->f44];
  if(((u32)arg0->f40&0xFF000000)==0xF4000000) data=*(u8**)data;
  if(sizeA && arg2) fn_8037EDD0(data,arg2,sizeA);
  if(sizeB && arg1) fn_8037EDD0(data+sizeA,arg1,sizeB);
@@ -691,7 +688,7 @@ s32 fn_80374378(Obj80439390 *arg0) {
     DisplayObj *obj;
 
     if (arg0->f40 == 0
-        || ((Vfn_80374378_0 *)((u8 *) arg0 + arg0->f44 * 4))->f48 == 0) {
+        || arg0->f48_buf[arg0->f44] == 0) {
         fn_8036A57C(3, 0x2C);
         return 0;
     }
@@ -710,7 +707,7 @@ s32 fn_80374378(Obj80439390 *arg0) {
         fn_803740C0((ChainObj *) arg0);
     }
     arg0->f4 |= 0x8000;
-    p = ((Vfn_80374378_0 *)((u8 *) arg0 + arg0->f44 * 4))->f48_1;
+    p = arg0->f48_buf[arg0->f44];
     if (((u32)arg0->f40 & 0xFF000000) == 0xF4000000) {
         p = *(void **) p;
     }

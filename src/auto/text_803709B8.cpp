@@ -302,7 +302,7 @@ void *fn_80370E24(Obj80439330 *arg0, s32 arg1) {
     s32 count;
 
     if (arg0 != NULL) {
-        ref = (Obj80439330_f3C *)((void *)arg0->f3C);
+        ref = (Obj80439330_f3C *)(arg0->f3C);
         arg0->f10 = lbl_80439330;
         if (ref != NULL) {
             count = ref->f38 - 1;
@@ -590,13 +590,13 @@ typedef struct N_fn_8037195C_temp_r4 { N_fn_8037195C_temp_r4_MEMBERS } N_fn_8037
 void fn_8037195C(Obj80439390 *arg0) {
     N_fn_8037195C_temp_r4 *temp_r4;
 
-    temp_r4 = (N_fn_8037195C_temp_r4 *)(((T_fn_8037195C_temp_r4_f3C *)((void *)arg0->f3C))->f18);
+    temp_r4 = (N_fn_8037195C_temp_r4 *)(((T_fn_8037195C_temp_r4_f3C *)(arg0->f3C))->f18);
     arg0->f28 = (s32)(temp_r4);
     if (temp_r4 != NULL) {
         temp_r4->f2C = arg0;
     }
     arg0->f2C = 0;
-    ((Vfn_8037195C_0 *)(((void *)arg0->f3C)))->f18 = arg0;
+    ((Vfn_8037195C_0 *)((arg0->f3C)))->f18 = arg0;
 }
 
 void fn_80371988(void *arg0, void *arg1) {

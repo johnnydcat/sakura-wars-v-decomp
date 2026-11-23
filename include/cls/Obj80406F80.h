@@ -2,6 +2,7 @@
 #define CLS_OBJ80406F80_H
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj80406E20.h"
+#include "cls/Obj80406808.h"
 /* Obj80406F80: vtable lbl_80406F80 (auto/text_801BE204.c); ctor/dtor fn_801BE204; base Obj803DFE00 */
 #define Obj80406F80_MEMBERS \
     Obj803DFE00_MEMBERS \
@@ -174,8 +175,8 @@ typedef struct Obj80405540 { Obj80405540_MEMBERS } Obj80405540;
     void *f68; \
     struct Obj80407188 *f6C; \
     s32 f70; \
-    void *f74; \
-    void *f78; \
+    struct Obj80406808 *f74; \
+    struct Obj80406808 *f78; \
     void *f7C; \
     void *f80; \
     s32 f84;
@@ -605,7 +606,8 @@ typedef struct Obj803FD268 { Obj803FD268_MEMBERS } Obj803FD268;
     s32 f78; \
     s32 f7C; \
     s32 *f80; \
-    s32 f84;
+    s32 f84; \
+    struct Obj80406E20 *f88[5];
 typedef struct Obj803FD720 { Obj803FD720_MEMBERS } Obj803FD720;
 /* Obj803FDAB0: vtable lbl_803FDAB0 (auto/text_8011FEEC.cpp); ctor/dtor fn_8012233C; alloc size 0xA8; base Obj80405540 */
 #define Obj803FDAB0_MEMBERS \
@@ -669,7 +671,10 @@ typedef struct Obj803FE440 { Obj803FE440_MEMBERS } Obj803FE440;
 #define Obj803FE9E4_MEMBERS \
     Obj804054A0_MEMBERS \
     f32 f88; \
-    u8 p8C[0x10]; \
+    f32 f8C; \
+    f32 f90; \
+    f32 f94; \
+    f32 f98; \
     f32 f9C; \
     f32 fA0; \
     f32 fA4; \

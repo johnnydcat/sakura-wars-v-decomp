@@ -29,7 +29,6 @@ typedef struct Obj803FC0FC {
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803FC0FC_f8C Obj803FC0FC_f8C;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct Obj80406808_f1A8 Obj80406808_f1A8;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 #define Obj803FC0FC_f8C_MEMBERS \
@@ -40,10 +39,6 @@ struct Obj803FC0FC_f8C { Obj803FC0FC_f8C_MEMBERS };
     u8 p0[0x10]; \
     s32 f10;
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
-#define Obj80406808_f1A8_MEMBERS \
-    u8 p0[0x48]; \
-    s32 f48;
-struct Obj80406808_f1A8 { Obj80406808_f1A8_MEMBERS };
 #define T_lbl_8056FFC8_MEMBERS \
     u8 p0[0x50]; \
     f32 f50; \
@@ -387,7 +382,7 @@ void fn_80111698(Obj803FC0A8 *arg0) {
         if (arg0->f60 == 6) {
             if (arg0->f4 & 1) {
                 owner = arg0->f4C;
-                if ((((Obj80406808_f1A8 *)owner->f1A8)->f48 == 0 ? 1 : (s32)owner->fB0 & 0x80000000) == 0) {
+                if ((owner->f1A8->f48 == 0 ? 1 : (s32)owner->fB0 & 0x80000000) == 0) {
                     break;
                 }
                 if (fn_801B3688((s32)owner, 4) == 0) {

@@ -37,7 +37,6 @@ typedef struct Obj803FAC00 { Obj803FAC00_MEMBERS } Obj803FAC00;
     s32 f294;
 typedef struct Obj803FAC88 { Obj803FAC88_MEMBERS } Obj803FAC88;
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj803FAD10_f8C Obj803FAD10_f8C;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
@@ -47,10 +46,6 @@ typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_fn_801056B0_obj T_fn_801056B0_obj;
 typedef struct T_GetActorAnimationA9B8_ret T_GetActorAnimationA9B8_ret;
-#define Obj803FAD10_f8C_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4;
-struct Obj803FAD10_f8C { Obj803FAD10_f8C_MEMBERS };
 #define T_lbl_8056FFBC_MEMBERS \
     u8 p0[0x10]; \
     s32 f10; \
@@ -401,7 +396,7 @@ s32 fn_80104FE8(Obj803FAD10 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     if (arg0->f4 & 0x40000000) return 0;
     temp_r6 = arg0->f4CC;
-    if ((u32) ((Obj803FAD10_f8C *)arg0->f8C)->f4 == (u32) arg0 &&
+    if ((u32) arg0->f8C->f4 == (u32) arg0 &&
         ((T_lbl_8056FFBC *)((void *) lbl_8056FFBC))->f10 != 2) {
         if ((u32) (arg1 - 3) <= 3U || arg1 == 9) {
             arg0->f4CC = 0x182B8;

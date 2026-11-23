@@ -39,7 +39,7 @@ typedef struct S801A67E0_f238 {
     s16 f86; \
     s16 f88; \
     s16 f8A; \
-    void *f8C; \
+    struct S8019F284 *f8C; \
     s32 f90; \
     s32 f94; \
     s32 f98; \

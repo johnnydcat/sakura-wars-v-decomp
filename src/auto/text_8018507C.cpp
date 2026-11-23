@@ -768,9 +768,9 @@ void fn_8018609C(s32 arg0) {
  ActorSpawnVt *p;
  void **arr;
  fn_801867F0(a0);
- if(((void*)a0->f54)) {fn_8000D82C(((void*)a0->f54));a0->f54 = 0;}
- if(((void*)a0->f58)) {fn_8000D82C(((void*)a0->f58));a0->f58 = 0;}
- if(((void*)a0->f60)) {
+ if((a0->f54)) {fn_8000D82C((a0->f54));a0->f54 = 0;}
+ if((a0->f58)) {fn_8000D82C((a0->f58));a0->f58 = 0;}
+ if((a0->f60)) {
   delete (DelObj4*)a0->f60;
   a0->f60 = 0;
  }
@@ -784,7 +784,7 @@ void fn_8018609C(s32 arg0) {
    p=(ActorSpawnVt *)a0->f84[i];
    if(p) {fn_8000D810(p);a0->f84[i]=0;}
   }
-  if(((void*)a0->f84)) {fn_8000D82C(((void*)a0->f84));a0->f84 = 0;}
+  if((a0->f84)) {fn_8000D82C((a0->f84));a0->f84 = 0;}
  }
  arr=a0->fD4;
  a0->f80=0;
@@ -795,7 +795,7 @@ void fn_8018609C(s32 arg0) {
     p->v03();
     a0->fD4[i]=0;}
   }
-  if(((void*)a0->fD4)) {fn_8000D82C(((void*)a0->fD4));a0->fD4 = 0;}
+  if((a0->fD4)) {fn_8000D82C((a0->fD4));a0->fD4 = 0;}
  }
  p=(ActorSpawnVt *)a0->fD8;
  a0->fD0=0;
@@ -808,7 +808,7 @@ void fn_8018609C(s32 arg0) {
     a0->fE0[i]=0;
    }
   }
-  if(((void*)a0->fE0)) {fn_8000D82C(((void*)a0->fE0));a0->fE0 = 0;}
+  if((a0->fE0)) {fn_8000D82C((a0->fE0));a0->fE0 = 0;}
  }
  if(a0->fE4) {fn_8037D0E8(a0->fE4,0);a0->fE4=0;}
  arr=a0->fF0;
@@ -820,7 +820,7 @@ void fn_8018609C(s32 arg0) {
     p->v11();
     a0->fF0[i]=0;}
   }
-  if(((void*)a0->fF0)) {fn_8000D82C(((void*)a0->fF0));a0->fF0 = 0;}
+  if((a0->fF0)) {fn_8000D82C((a0->fF0));a0->fF0 = 0;}
  }
  p=(ActorSpawnVt *)a0->f6C;
  a0->fE8=0;
@@ -1039,7 +1039,7 @@ void fn_801867F0(Obj804050C8 *arg0) {
     u32 i;
 
     zero = 0;
-    if (((DelObj4**)arg0->f54) != NULL) {
+    if ((arg0->f54) != NULL) {
         for (i = 0; i < arg0->f5C; i++) {
             obj = ((DelObj4**)arg0->f54)[i];
             if (obj != NULL) {
@@ -1102,7 +1102,7 @@ void fn_801869F4(Obj804050C8 *arg0) {
     u32 i;
 
     zero = 0;
-    if (((DelObj4**)arg0->f54) != NULL) {
+    if ((arg0->f54) != NULL) {
         for (i = 0; i < arg0->f5C; i++) {
             if ((arg0->f58[i] >> 24) == 0) {
                 obj = ((DelObj4**)arg0->f54)[i];
@@ -1160,7 +1160,7 @@ void fn_80186BEC(Obj804050C8 *arg0) {
     u32 i;
 
     zero = 0;
-    if (((DelObj4**)arg0->f54) != NULL) {
+    if ((arg0->f54) != NULL) {
         for (i = 0; i < arg0->f5C; i++) {
             if ((arg0->f58[i] >> 24) == 4) {
                 obj = ((DelObj4**)arg0->f54)[i];
@@ -1223,7 +1223,7 @@ void fn_80186E04(Obj804050C8 *arg0) {
     u32 i;
 
     zero = 0;
-    if (((DelObj4**)arg0->f54) != NULL) {
+    if ((arg0->f54) != NULL) {
         for (i = 0; i < arg0->f5C; i++) {
             if ((arg0->f58[i] >> 24) == 0xA) {
                 obj = ((DelObj4**)arg0->f54)[i];
@@ -1280,10 +1280,10 @@ void fn_80186FD8(Obj804050C8 *arg0) {
  extern const f32 lbl_8057330C;
  typedef struct { u8 pad[0x9A4]; struct { f32 x,y,z,w; } c[4]; } ColTbl;
  s32 ctx; u64 old; S80362BB0_f120 *p; Obj803E50A0 *q; f32 w,z,y,x,delta;
- if(((void*)arg0->fB8)) {
+ if((arg0->fB8)) {
  ctx=lbl_805709A0;
  old=(((S80362BB0 *)ctx)->f120)->f42;
- if(arg0->f68 && ((void*)arg0->fC8)) {
+ if(arg0->f68 && (arg0->fC8)) {
  fn_80362BB0((void *)((s32)ctx));
  (((S80362BB0 *)ctx)->f120)->f42=0x157C;
  p=lbl_8056FFBC->f50;
@@ -1298,7 +1298,7 @@ void fn_80186FD8(Obj804050C8 *arg0) {
  ctx=lbl_805709A0;
  fn_80362BB0((void *)((s32)ctx));
  (((S80362BB0 *)ctx)->f120)->f42=0x1770;
- q=(Obj803E50A0 *)(arg0->f64==3 ? ((void*)arg0->fCC):((void*)arg0->fB8));
+ q=(Obj803E50A0 *)(arg0->f64==3 ? (arg0->fCC):(arg0->fB8));
  if(q) {
  f32 w2,z2,y2,x2;
  ColTbl *t=((ColTbl *)lbl_8056FFBC->f50);

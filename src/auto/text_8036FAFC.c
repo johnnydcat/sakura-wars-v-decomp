@@ -325,7 +325,7 @@ arg0->f74=0;fn_8036FDE4(arg0);}
 if(!(arg0->f4&0x20000000))return 0;
 handle=(S8039289C *)fn_80372F34(0x58);if(!handle)return 0;
 fn_8039289C(((s32)handle),3,(mode=0,arg1&&(mode=2),mode));
-if(!((void *)arg0->f78))
+if(!(arg0->f78))
 fn_803967D4(handle,&arg0->f3C,((void *)arg0->f70),&arg0->f5C,arg0->f6C,lbl_80575768);
 else fn_80396A64(handle,&arg0->f3C,((void *)arg0->f78),lbl_80575768);
 fn_80392908(((s32)handle));

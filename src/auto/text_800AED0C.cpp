@@ -203,7 +203,7 @@ void *fn_800AEFCC(Obj803EC2F0 *arg0, s32 arg1) {
             arg0->f3C = (s32)NULL;
         }
         if ((void *)arg0->f40 != NULL) {
-            fn_80010E90((s32) (void *)arg0->f40, 0);
+            fn_80010E90((s32) arg0->f40, 0);
             arg0->f40 = (s32)NULL;
         }
         if ((void *)arg0->f48 != NULL) {
@@ -215,7 +215,7 @@ void *fn_800AEFCC(Obj803EC2F0 *arg0, s32 arg1) {
             delete p;
             arg0->f5C = 0;
         }
-        if ((Obj803DFE00V *)arg0->f58 != NULL) {
+        if (arg0->f58 != NULL) {
             ((Obj803DFE00V *)arg0->f58)->m800074F8();
             arg0->f58 = NULL;
         }

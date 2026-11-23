@@ -280,7 +280,7 @@ snprintf(textB,511,lbl_803B8BCC+1,arg0->f294->f650->f34);
 memset(padB,0x23,0x80);
 if(arg1<0x80){padB[arg1]=0;strcat(textB,padB);}else strcat(textB,lbl_803B8BCC+5);
 strcat(textB,lbl_803B8BCC+0xe);
-fn_8009AFF8(&first,(s32)arg0+0x14);
+fn_8009AFF8(&first,(s32)&arg0->f14);
 strcat(textB,(const char*)ScriptEntryName(first));StrRef_release(&first);
 strcat(textB,(const char*)ScriptEntryName(arg0->f2B0));
 fn_8009AFF8(&second,(s32)arg0+0x28);

@@ -29,11 +29,6 @@ typedef struct R_fn_801B4334 { R_fn_801B4334_MEMBERS } R_fn_801B4334;
     u8 p0[0x1A8]; \
     struct Obj803FC734 *f1A8;
 typedef struct Obj803FCE9C_f4C_f46C { Obj803FCE9C_f4C_f46C_MEMBERS } Obj803FCE9C_f4C_f46C;
-/* Obj80406E20_f8C: object pointed to by Obj80406E20.f8C (pointee struct, s52) */
-#define Obj80406E20_f8C_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4;
-typedef struct Obj80406E20_f8C { Obj80406E20_f8C_MEMBERS } Obj80406E20_f8C;
 /* Obj80406E20_f220: object pointed to by Obj80406E20.f220 (pointee struct, s52) */
 #define Obj80406E20_f220_MEMBERS \
     u8 p0[0x14]; \
@@ -362,7 +357,7 @@ void *fn_80118B5C(Obj803FCDF4 *arg0, void *unused1, s32 unused2, s32 unused3, s3
         return 0;
     }
     temp_r6 = arg0->f4CC;
-    if ((u32) ((Obj80406E20_f8C *)arg0->f8C)->f4 == (u32) arg0 &&
+    if ((u32) arg0->f8C->f4 == (u32) arg0 &&
         ((T_lbl_8056FFBC *)((void *) lbl_8056FFBC))->f10 != 2) {
         if ((u32) (arg1 - 3) <= 3U || arg1 == 9) {
             arg0->f4CC = 0x182B8;
@@ -381,7 +376,7 @@ void *fn_80118B5C(Obj803FCDF4 *arg0, void *unused1, s32 unused2, s32 unused3, s3
                 var_r4 = 0;
             } else {
                 temp_r3 = fn_801B2D10(arg0, 0x43);
-                temp_r5 = (Obj803EC3F8 *)arg0->f21C;
+                temp_r5 = arg0->f21C;
                 if (temp_r3 >= temp_r5->f18->f8) {
                     var_r3_2 = (Obj803EC3F8_entry *)NULL;
                 } else {
@@ -399,7 +394,7 @@ void *fn_80118B5C(Obj803FCDF4 *arg0, void *unused1, s32 unused2, s32 unused3, s3
             }
             result = fn_801B3700(arg0, var_r4, 0x2B5C, 1);
             if (result != NULL) {
-                fn_801B3040(result, ((Obj80406E20 *)arg0->f46C)->f90, -1);
+                fn_801B3040(result, arg0->f46C->f90, -1);
             }
         }
     }

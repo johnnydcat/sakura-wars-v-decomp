@@ -20,11 +20,6 @@ typedef struct Vfn_801147B0_arg0 { u8 p0[0x4D4]; s32 f4D4; } Vfn_801147B0_arg0;
     u8 p0[0x18]; \
     s32 f18;
 typedef struct R_fn_800A6B60 { R_fn_800A6B60_MEMBERS } R_fn_800A6B60;
-/* Obj80406E20_f8C: object pointed to by Obj80406E20.f8C (pointee struct, s52) */
-#define Obj80406E20_f8C_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4;
-typedef struct Obj80406E20_f8C { Obj80406E20_f8C_MEMBERS } Obj80406E20_f8C;
 /* S80114900: first parameter of fn_80114900 */
 #define S80114900_MEMBERS \
     u8 p0[0x4CC]; \
@@ -250,7 +245,7 @@ s32 fn_801145F0(Obj803FC734 *arg0, s32 arg1, s32 arg2, s32 arg3) {
         return 0;
     }
     old = arg0->f4D0;
-    if ((void *)((Obj80406E20_f8C *)arg0->f8C)->f4 == arg0 && lbl_8056FFBC->f10 != 2) {
+    if ((void *)arg0->f8C->f4 == arg0 && lbl_8056FFBC->f10 != 2) {
         if ((u32)(arg1 - 3) <= 3 || arg1 == 9) {
             arg0->f4D0 = 0x182B8;
         } else {

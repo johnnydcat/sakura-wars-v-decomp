@@ -1115,7 +1115,7 @@ Obj803D1778_f20AC *state;
 u8 *data;
 void *handle;
 u8 *entry;
-data=(u8 *)arg0->f2670;
+data=arg0->f2670;
 state=arg0->f20AC;
 if(data==NULL) entry=NULL;
 else if(state->f40>0) entry=NULL;

@@ -77,7 +77,6 @@ typedef struct Obj803DE048 { Obj803DE048_MEMBERS } Obj803DE048;
     Obj803DF4E0_MEMBERS
 typedef struct Obj803DF4C4 { Obj803DF4C4_MEMBERS } Obj803DF4C4;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FC30 T_lbl_8056FC30;
 typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct T_fn_8000B7A4_temp_r31 T_fn_8000B7A4_temp_r31;
 typedef struct T_fn_8000B914_temp_r31 T_fn_8000B914_temp_r31;
@@ -86,20 +85,6 @@ typedef struct T_fn_8000C884_p T_fn_8000C884_p;
 typedef struct T_fn_8000C9CC_p T_fn_8000C9CC_p;
 typedef struct T_fn_8000CB78_entry T_fn_8000CB78_entry;
 typedef struct T_fn_8000CB78_tail T_fn_8000CB78_tail;
-#define T_lbl_8056FC30_MEMBERS \
-    u8 p0[0x64]; \
-    s32 f64; \
-    u8 p68[0x8]; \
-    s32 f70; \
-    s32 f74; \
-    s32 f78; \
-    s32 f7C; \
-    s32 f80; \
-    s32 f84; \
-    s32 f88; \
-    u8 p8C[0x4C]; \
-    s64 fD8;
-struct T_lbl_8056FC30 { T_lbl_8056FC30_MEMBERS };
 #define T_lbl_8043B210_MEMBERS \
     u8 p0[0x44]; \
     f32 f44;
@@ -687,7 +672,7 @@ void fn_8000BA20(Obj803DDC78 *arg0) {
     arg0->f6C++; break;
     case 1:
     if(fn_800B193C((long)temp_r31)==0) {
-    fn_800B19B0((long)temp_r31,arg0->f84,arg0->f88,(u8 *)arg0+0x8C,(u8 *)arg0+0xB0); arg0->f6C++;
+    fn_800B19B0((long)temp_r31,arg0->f84,arg0->f88,arg0->f8C,arg0->fB0); arg0->f6C++;
     } break;
     case 2:
     if(fn_800B193C((long)temp_r31)==0) {
@@ -774,7 +759,7 @@ if(p->f4&0x40000000) arg0->f64=1;
 if(fn_800B1948((long)p)) arg0->f70=1;
 arg0->f74=fn_800B1950((long)p);
 arg0->f78=fn_800B1958((long)p);
-if(M2C_FIELD(arg0,s64*,0xD8)==0) {
+if(arg0->fD8_64==0) {
 value=p->f1F4;
 arg0->fDC=value;arg0->fD8=value>>31;
 }
@@ -843,8 +828,8 @@ int i;
 lbl_8056FC30->f84=a;
 lbl_8056FC30->f88=b;
 for(i=0;i<9;i++) {
-((s32 *)((u8 *)lbl_8056FC30+0x8C))[i]=c[i];
-((s32 *)((u8 *)lbl_8056FC30+0xB0))[i]=d[i];
+lbl_8056FC30->f8C[i]=c[i];
+lbl_8056FC30->fB0[i]=d[i];
 }
 tmp[1]=lbl_803DDC54;
 tmp[0]=tmp[1];
@@ -1005,7 +990,7 @@ s32 fn_8000C3A8(void) {
 
 s64 fn_8000C3EC(void) {
     extern Obj803DDC78 *lbl_8056FC30;
-    return ((T_lbl_8056FC30 *)lbl_8056FC30)->fD8;
+    return lbl_8056FC30->fD8_64;
 }
 
 void fn_8000C3FC(T_fn_8000C3FC_arg0 *arg0) {

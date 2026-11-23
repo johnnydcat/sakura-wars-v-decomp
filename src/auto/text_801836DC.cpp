@@ -674,7 +674,7 @@ void fn_80184590(Obj80405078 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
  fn_80184C40(arg0,arg4);
  strncpy((s32)((void*)((Obj803ECB00 *)arg0->f58)->f7C)+0xA0,(s32)fn_801CD0D8(lbl_8056FF68->f0),31);
  p=(Obj803ECB00 *)arg0->f58;p->f64=10;
- q=(Obj803ECB00_f7C *)(((void *)p->f7C));q->fD4=10;
+ q=(Obj803ECB00_f7C *)((p->f7C));q->fD4=10;
  lbl_8056FE98=fn_80184C18;
  fn_800C7B58(arg0->f58,fn_8000FBB0(0),-1,10000);
  fn_800C7B58(arg0->f58,fn_8000FBB0(1),0,10000);

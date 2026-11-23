@@ -415,7 +415,7 @@ void fn_80102EAC(Obj803FA7D8 *arg0) {
             break;
         }
         for (j = 0, off = 0; j < arg0->f4F0; off += 4, j++) {
-            p = (T_fn_80102EAC_p *)(*(u8 **)((u8 *)arg0->f4EC + off));
+            p = (T_fn_80102EAC_p *)(*(u8 **)(arg0->f4EC + off));
             if (p->f94 == lbl_8056FF68->f284 ||
                 p->f94 == lbl_8056FF68->f288) {
                 continue;
@@ -425,7 +425,7 @@ void fn_80102EAC(Obj803FA7D8 *arg0) {
             pos[1] = p->fC0;
             pos[2] = p->fC4;
             pos[3] = p->fC8;
-            fn_803A1240(dir, *(u8 **)((u8 *)arg0->f4EC + off) + 0xBC, ((u8 *)arg0) + 0xBC);
+            fn_803A1240(dir, *(u8 **)(arg0->f4EC + off) + 0xBC, &arg0->fBC);
             fn_803A1100(dir, dir);
             fn_803A12B0(dir, dir, scale);
             fn_803A12B0(tmp, dir, fn_80381560(10 - arg0->f504));
@@ -436,8 +436,8 @@ void fn_80102EAC(Obj803FA7D8 *arg0) {
                 (lbl_805725EC < tmp[2] && tmp[2] < lbl_805725F0)) {
                 fn_803A12B0(dir, dir, lbl_805725F4);
             }
-            if (fn_80103810((s32)arg0, (T_fn_80103810_arg1 *)*(u8 **)((u8 *)arg0->f4EC + off), (s32)dir) == 0) {
-                p = (T_fn_80102EAC_p *)(*(u8 **)((u8 *)arg0->f4EC + off));
+            if (fn_80103810((s32)arg0, (T_fn_80103810_arg1 *)*(u8 **)(arg0->f4EC + off), (s32)dir) == 0) {
+                p = (T_fn_80102EAC_p *)(*(u8 **)(arg0->f4EC + off));
                 x = dir[0]; z = dir[2]; y = dir[1];
                 sumX = p->fBC + x;
                 z = p->fC4 + z;
@@ -501,7 +501,7 @@ void fn_80102EAC(Obj803FA7D8 *arg0) {
         }
         i = obj->f50;
         for (effect = 0, off = 0; effect < arg0->f4F0; off += 4, effect++) {
-            p = (T_fn_80102EAC_p *)(*(u8 **)((u8 *)arg0->f4EC + off));
+            p = (T_fn_80102EAC_p *)(*(u8 **)(arg0->f4EC + off));
             if (!(p->fAC & 1) && (p->fAC & 0x20)) {
                 vec[0] = p->fBC;
                 vec[1] = p->fC0;
@@ -513,12 +513,12 @@ void fn_80102EAC(Obj803FA7D8 *arg0) {
         arg0->f500 = 3;
     case 3:
         for (off = 0, i = 0; off < arg0->f4F0; i += 4, off++) {
-            p = (T_fn_80102EAC_p *)(*(u8 **)((u8 *)arg0->f4EC + i));
+            p = (T_fn_80102EAC_p *)(*(u8 **)(arg0->f4EC + i));
             if (!(p->fAC & 1) && (p->fAC & 0x20)) {
-                fn_803A1240(dir, ((u8 *)p) + 0xBC, ((u8 *)arg0) + 0xBC);
+                fn_803A1240(dir, ((u8 *)p) + 0xBC, &arg0->fBC);
                 dir[1] = lbl_80572600;
                 fn_803A1100(dir, dir);
-                p = (T_fn_80102EAC_p *)(*(u8 **)((u8 *)arg0->f4EC + i));
+                p = (T_fn_80102EAC_p *)(*(u8 **)(arg0->f4EC + i));
                 x = dir[0]; z = dir[1];
                 z = p->fC4 + z;
                 y = p->fC0 + lbl_80572604;
@@ -537,11 +537,11 @@ void fn_80102EAC(Obj803FA7D8 *arg0) {
         if (arg0->f504 >= 30) {
             for (off = 0, i = 0; off < arg0->f4F0; i += 4, off++) {
                 u32 flags;
-                p = (T_fn_80102EAC_p *)(*(u8 **)((u8 *)arg0->f4EC + i));
+                p = (T_fn_80102EAC_p *)(*(u8 **)(arg0->f4EC + i));
                 flags = p->fAC;
                 if (!(flags & 1) && (flags & 0x20)) {
                     ((T80102EAC_a *)arg0)->f4CC[p->f94] = 2;
-                    fn_80103ABC((s32)arg0, (Actor80103ABC *)*(u8 **)((u8 *)arg0->f4EC + i));
+                    fn_80103ABC((s32)arg0, (Actor80103ABC *)*(u8 **)(arg0->f4EC + i));
                 }
             }
             lbl_8056FFBC->f8 = 0;
@@ -850,7 +850,7 @@ void fn_80103C40(Obj803FA778 *arg0) {
     }
     handle = table->fE4;
     for (i = 0; i < arg0->f8C; i++) {
-        item = (T_fn_80102EAC_p *)(*(void **) ((u8 *) arg0->f88 + i * 4));
+        item = (T_fn_80102EAC_p *)(*(void **) (arg0->f88 + i * 4));
         if (item->f94 == lbl_8056FF68->f284) {
             continue;
         }
@@ -975,7 +975,7 @@ void fn_80103FD8(Obj803FA6F0 *arg0) {
         }
         handle = table->fE4;
         for (i = 0; i < arg0->fAC; i++) {
-            item = (T_fn_80102EAC_p *)(*(void **) ((u8 *) arg0->fA4 + i * 4));
+            item = (T_fn_80102EAC_p *)(*(void **) (arg0->fA4 + i * 4));
             if (item->f94 == lbl_8056FF68->f284) {
                 continue;
             }

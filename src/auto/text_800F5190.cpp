@@ -378,7 +378,7 @@ void fn_800F5770(Obj803F8B8C *arg0, s32 arg1) {
             dst->z = tbl[idx + i].z;
             dst->w = tbl[idx + i].w;
         }
-        obj = (Obj80406E20 *)(void *)arg0->f46C;
+        obj = (Obj80406E20 *)arg0->f46C;
         arg0->fC0 = arg0->f8C->f4F0 + obj->fC0;
         fn_801C8D28(obj);
         fn_801C8D28(arg0);
@@ -498,7 +498,7 @@ Obj80406808 *obj; Obj803EC3F8 *table; Obj803EC3F8_entry *entry; S801CBC9C *p;
 u32 index;
 s32 value;
 fn_803ABC60();
-if(!(arg0->f4&0x40000000) && !arg0->f70 && fn_801B4334((s32)arg0->f4C,16) && !((Obj80406E20 *)arg0->f4C)->f3B4) {
+if(!(arg0->f4&0x40000000) && !arg0->f70 && fn_801B4334((s32)arg0->f4C,16) && !arg0->f4C->f3B4) {
 fn_8039E28C(matrix);
 fn_8039E9C0(matrix,matrix,fn_800F4E98(arg0->f4C));
 fn_801B3A84((s32)arg0->f4C,16);
@@ -729,10 +729,6 @@ s32 fn_800F6100(Obj803F8998 *arg0, s32 arg1) {
     return fn_801C8110(arg0, arg1);
 }
 
-typedef struct Obj803F89F4_800F5190 {
-    u8 p0[0x38];
-    f32 f38;
-} Obj803F89F4_800F5190;
 s32 fn_800F6230(Obj803F89F4 *arg0, void *arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_801474CC(void *, s32, s32, s32);
     s32 fn_800F6AA4(void *);
@@ -760,7 +756,7 @@ s32 fn_800F6230(Obj803F89F4 *arg0, void *arg1, s32 arg2, s32 arg3) {
     owner = (S800F4EEC *)arg0->f2C;
     arg0->f14 = (u8 *)lbl_803F89F4 + 0xC;
     arg0->f34 = 0;
-    ((Obj803F89F4_800F5190 *)arg0)->f38 = lbl_80572420;
+    arg0->f38_f = lbl_80572420;
     arg0->f3C = 0;
     arg0->f40 = arg3;
     arg0->f44 = 0;

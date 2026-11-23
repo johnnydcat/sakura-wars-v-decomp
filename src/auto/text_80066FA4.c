@@ -284,7 +284,7 @@ extern "C" void fn_80067390(Obj803E74C0 *arg0) {
  if(obj) {
  fn_800687F4(arg0,id,value);
  if(arg0->fFC) { u64 e=((Obj803E71D0V*)arg0->fFC)->m80063C40(); fn_80068830(arg0,fn_800B4758(&e)); }
- if(((void*)arg0->f100)) {
+ if((arg0->f100)) {
  u64 e,f,g,h;
  h=((Obj803E71D0V*)arg0->f10C)->m80063C40(); f32 w=fn_800B4758(&h);
  g=((Obj803E71D0V*)arg0->f108)->m80063C40(); f32 z=fn_800B4758(&g);
@@ -530,7 +530,7 @@ e[1].name=n41;e[1].value=2;e[1].one=1;
 e[2].name=n50;e[2].value=4;e[2].one=1;
 e[3].name=n56;e[3].value=6;e[3].one=1;
 gFour7EE0=1;}
-if(!((void*)self->fF8)){
+if(!(self->fF8)){
 p=fn_8001787C(0x140);
 if(p) p=fn_80065304(p,(s32)self,-0x283B,(s32)(lbl_803B8170+0x45),1);
 self->fF8 = (s32)p;

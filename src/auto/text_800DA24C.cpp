@@ -134,20 +134,17 @@ M2C_UNK fn_8000CD34(s32, s32, s32);
 
 s32 fn_8000B214(s32, s32);
 
-extern struct Triple lbl_803ED664;
+extern struct Obj803ED438_Ptmf lbl_803ED664;
 extern Obj803DFE00V *lbl_8056FEDC;
 
-typedef struct Triple {
-    s32 w[3]; /* {0, -1, fn}: a pointer to member; the array member makes C++ block-copy it like C */
-} Triple;
 void fn_800DA50C(Obj803ED5F8 *arg0);
 void fn_800DA68C(S800DA68C *arg0);
 void fn_800DA7B8(Obj803ED658 *input);
 s32 lbl_803ED5F8[3] = { 0, -1, (s32)fn_800DA50C };
-Triple lbl_803ED604 = { 0, -1, (s32)fn_800DA68C };
-Triple lbl_803ED610 = { 0, -1, (s32)fn_800DA7B8 };
+Obj803ED438_Ptmf lbl_803ED604 = { 0, -1, (s32)fn_800DA68C };
+Obj803ED438_Ptmf lbl_803ED610 = { 0, -1, (s32)fn_800DA7B8 };
 
-extern Triple lbl_803ECFAC;
+extern Obj803ED438_Ptmf lbl_803ECFAC;
 
 void *fn_8000A7C0(void *,void *,s32,const char *,const char *,s32);
 void fn_8000B440(void *,s32);
@@ -185,7 +182,7 @@ void * fn_800D8E94(void *arg0, void *parent);
 
 typedef struct Obj803ED5F8_800DA24C {
     u8 p0[0x34];
-    Triple f34;
+    Obj803ED438_Ptmf f34;
     u8 p40[0x1C];
     s32 f5C[1];
     u8 p60[0x10];
@@ -225,7 +222,7 @@ p->f34=12.0f;
 arg0->f4=(arg0->f4&0xDFFFFFFF)|0x80000000;
 lbl_8056FED8=(s32)arg0;
 arg0->f40=1;
-obj->f34 = *(Triple *)lbl_803ED5F8;
+obj->f34 = *(Obj803ED438_Ptmf *)lbl_803ED5F8;
 arg0->f4C=0;
 return arg0;
 }
@@ -270,7 +267,7 @@ s32 snprintf(char*,s32,const char*,...);
 void fn_8000B1DC(void*,const char*,char*,s32,s32);
 
 extern char lbl_8044ADF0[16];
-extern Triple lbl_803ED604;
+extern Obj803ED438_Ptmf lbl_803ED604;
 void *p;
 s32 n;
 switch(arg0->f4C) {
@@ -291,7 +288,7 @@ arg0->f4C++;
 } break;
 case 2:
 if(((Obj803ED5F8_f5C *)arg0->f5C)->f4&0x20000000) {
-((Obj803ED5F8_800DA24C *)arg0)->f34=lbl_803ED604;
+arg0->f34=lbl_803ED604;
 arg0->f4C=0;
 } break;
 }
@@ -300,7 +297,7 @@ arg0->f4C=0;
 void fn_800DB120(S800DA68C *);
 typedef struct S800DA68C_800DA24C {
     u8 p0[0x34];
-    Triple f34;
+    Obj803ED438_Ptmf f34;
     u8 p40[0x4];
     f32 timer;
     u32 unk48;
@@ -311,7 +308,7 @@ typedef struct S800DA68C_800DA24C {
 } S800DA68C_800DA24C;
 void fn_800DA68C(S800DA68C *arg0) {
 
-extern Triple lbl_803ED610;
+extern Obj803ED438_Ptmf lbl_803ED610;
 s32 state; VMotion *p; f32 time;
 state=arg0->f4C;
 switch(state) {
@@ -347,7 +344,7 @@ void fn_800DAF28(Obj803ED658 *arg0);
 void fn_800DA9C4(Obj803ED658 *arg0);
 void fn_800DAAB4(S800DA68C_800DA24C *arg0);
 void fn_800DACBC(Obj803ED658 *arg0);
-static Triple stateDA7B8_0={0,-1,(s32)fn_800DAF28}, stateDA7B8_1={0,-1,(s32)fn_800DA9C4}, stateDA7B8_2={0,-1,(s32)fn_800DAAB4}, stateDA7B8_3={0,-1,(s32)fn_800DACBC}, stateDA7B8_4={0,-1,(s32)fn_800DAF28};
+static Obj803ED438_Ptmf stateDA7B8_0={0,-1,(s32)fn_800DAF28}, stateDA7B8_1={0,-1,(s32)fn_800DA9C4}, stateDA7B8_2={0,-1,(s32)fn_800DAAB4}, stateDA7B8_3={0,-1,(s32)fn_800DACBC}, stateDA7B8_4={0,-1,(s32)fn_800DAF28};
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_800DA7B8(Obj803ED658 *input) {
     M2C_UNK fn_8000CD34(s32,s32,s32);
@@ -450,14 +447,14 @@ void fn_800DA9C4(Obj803ED658 *arg0) {
         arg0->f4C = next;
         break;
     case 3:
-        ((S800DA68C_800DA24C *)arg0)->f34 = *(Triple *)lbl_803ED658;
+        ((S800DA68C_800DA24C *)arg0)->f34 = *(Obj803ED438_Ptmf *)lbl_803ED658;
         arg0->f4C = 0;
         break;
     }
 }
 
 s32 lbl_803ED658[3] = { 0x0, -1, (s32)fn_800DA7B8 };
-Triple lbl_803ED664 = { 0, -1, (s32)fn_800DA7B8 };
+Obj803ED438_Ptmf lbl_803ED664 = { 0, -1, (s32)fn_800DA7B8 };
 void fn_800DAAB4(S800DA68C_800DA24C *arg0) {
 M2C_UNK fn_800DB2A4(Obj803ED658 *);
 void fn_800DB414(Obj803ED658 *);
@@ -608,7 +605,7 @@ case 3:
   self->f4C=next;
   return;
 case 4:
-  ((S800DA68C_800DA24C *)self)->f34 = *(Triple *)lbl_803ED6C8;
+  ((S800DA68C_800DA24C *)self)->f34 = *(Obj803ED438_Ptmf *)lbl_803ED6C8;
   self->f4C=0;
  }
 }

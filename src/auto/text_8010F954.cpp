@@ -535,7 +535,7 @@ void *fn_801100C0(const Obj803FBF70 *arg0) {
     s32 manager;
  Obj80406808 *p;
  u32 w,z,y,x;
-    fn_803A11D0(&tmp.x, (f32 *)((u8 *)(arg0->f4C)->f46C+0xBC), (s32)(lbl_803BCCB0 + arg0->f6C*5+1));
+    fn_803A11D0(&tmp.x, (f32 *)((arg0->f4C)->f46C+0xBC), (s32)(lbl_803BCCB0 + arg0->f6C*5+1));
     p = (Obj80406808 *)lbl_8056FF88;
     x=((u32 *)&tmp)[0]; y=((u32 *)&tmp)[1]; z=((u32 *)&tmp)[2]; w=((u32 *)&tmp)[3]; ((u32 *)&vec)[0]=x; ((u32 *)&vec)[1]=y; ((u32 *)&vec)[2]=z; ((u32 *)&vec)[3]=w;
     rot[2] = 0;

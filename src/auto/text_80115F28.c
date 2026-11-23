@@ -17,17 +17,12 @@
     u8 f88[0x30];
 typedef struct Obj803FCA08 { Obj803FCA08_MEMBERS } Obj803FCA08;
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj803FCA68_f8C Obj803FCA68_f8C;
 typedef struct Obj803FCA08_f4C Obj803FCA08_f4C;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct Obj803FCA08_f4C_f46C Obj803FCA08_f4C_f46C;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_fn_80116A08_p T_fn_80116A08_p;
-#define Obj803FCA68_f8C_MEMBERS \
-    u8 p0[0x4]; \
-    void *f4;
-struct Obj803FCA68_f8C { Obj803FCA68_f8C_MEMBERS };
 #define Obj803FCA08_f4C_MEMBERS \
     u8 p0[0xA4]; \
     u32 fA4; \
@@ -202,7 +197,7 @@ extern T_lbl_8056FFBC *lbl_8056FFBC;
 s32 old,value,allocated;u32 index;Obj803EC3F8 *table; Obj803EC3F8_entry *entry; S801B3040 *result; S801B3040 *result9;
 if(arg0->f4&0x40000000)return 0;
 old=arg0->f4CC;
-if(((Obj803FCA68_f8C *)arg0->f8C)->f4==arg0 && ((T_lbl_8056FFBC *)((void*)lbl_8056FFBC))->f10!=2) {
+if(arg0->f8C->f4==arg0 && ((T_lbl_8056FFBC *)((void*)lbl_8056FFBC))->f10!=2) {
 if((u32)(arg1-3)<=3U || arg1==9 || arg1==14)arg0->f4CC=0x182b8;
 else arg0->f4CC=-1;
 }else arg0->f4CC=-1;

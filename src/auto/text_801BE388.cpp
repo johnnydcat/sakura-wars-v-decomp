@@ -221,26 +221,26 @@ s32 fn_801BE694(Obj803FB980 *arg0, T_fn_801BE694_arg1 *arg1) {
 
 void fn_801BE6E0(Obj80406E20V *arg0) {
     if (ActorHasFlag100(((VActorHasFlag100_arg0 *)arg0)) == 0) {
-        ((S801BE6E0 *)arg0)->f48 = 2;
-        ((S801BE6E0 *)arg0)->fAC |= 0x120;
-        fn_801C16CC(arg0, ((S801BE6E0_f3D4 *)((S801BE6E0 *)arg0)->f3D4)->f84);
+        arg0->f48 = 2;
+        arg0->fAC |= 0x120;
+        fn_801C16CC(arg0, ((S801BE6E0_f3D4 *)arg0->f3D4)->f84);
         arg0->m801C01AC();
-        ((S801BE6E0 *)arg0)->f54 &= 0xFFFEFFFF;
+        arg0->f54 &= 0xFFFEFFFF;
     }
 }
 
 void fn_801BE754(Obj80406E20V *arg0) {
-    if (((S801BE6E0 *)arg0)->fAC & 0x100) {
-        fn_801C16CC(arg0, ((S801BE6E0 *)arg0)->f458);
-        ((S801BE6E0 *)arg0)->f48 = 0;
-        ((S801BE6E0 *)arg0)->fAC &= ~0x100;
-        ((S801BE6E0 *)arg0)->fAC &= ~0x20;
-        ((S801BE6E0 *)arg0)->f54 |= 0x10000;
+    if (arg0->fAC & 0x100) {
+        fn_801C16CC(arg0, arg0->f458);
+        arg0->f48 = 0;
+        arg0->fAC &= ~0x100;
+        arg0->fAC &= ~0x20;
+        arg0->f54 |= 0x10000;
         if (fn_801BFF68(arg0, 0) != 0) {
             arg0->m801BFFF8();
         }
-        ((S801BE6E0 *)arg0)->f3D8 = ((S801BE6E0 *)arg0)->f6C;
-        ((S801BE6E0 *)arg0)->f3DC = ((S801BE6E0 *)arg0)->f72;
+        arg0->f3D8 = arg0->f6C;
+        arg0->f3DC = arg0->f72;
         fn_801C0774(arg0);
     }
 }

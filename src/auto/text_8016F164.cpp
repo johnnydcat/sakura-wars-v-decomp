@@ -314,7 +314,7 @@ void fn_8016F50C(void *unused,Obj803FBC00 *actor,S8037686C *out,T_fn_8016F50C_po
  }
  if(pos){pos->f0=p.x;pos->f4=p.y;pos->f8=p.z;pos->fC=p.w;}
  if(out){
- fn_801C8D28(actor);fn_8039E270(mat,(s32)actor+0x404);
+ fn_801C8D28(actor);fn_8039E270(mat,(s32)&actor->f404);
  if(flip)fn_8039E9C0(mat,mat,0x8000);
  fn_8039E544(mat,&p);
  depth=entry->f30;zero=lbl_805731F4;

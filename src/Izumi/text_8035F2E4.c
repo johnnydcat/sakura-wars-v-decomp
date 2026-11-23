@@ -340,7 +340,7 @@ f32 fn_8035FA74(Obj80438A00 *arg0) {
 
     temp_f1 = 0.0f;
     if (arg0->f44 != 0) {
-        temp_f1 = ((Obj80438A00_f3C *)((void *)arg0->f3C))->f8;
+        temp_f1 = ((Obj80438A00_f3C *)(arg0->f3C))->f8;
     }
     return temp_f1;
 }

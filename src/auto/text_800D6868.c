@@ -31,25 +31,20 @@ M2C_UNK fn_8037D388(s32, s32, s32);
 M2C_UNK fn_80017824(void *, s32);
 M2C_UNK fn_80017884(void *);
 
-typedef struct Triple {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-} Triple;
 
 void fn_800D8064(s32,void*,s32);
 
-extern Triple lbl_803ECFAC;
+extern Obj803ED438_Ptmf lbl_803ECFAC;
 
 void fn_800D6918(void*); void fn_800D74F0(S800D74F0 *); void fn_800D7588(S800D74F0 *); void fn_800D7A74(void*); void fn_800D7A78(S800D74F0 *); void fn_800D7B60(S800D74F0 *);
-Triple lbl_803ED2E8={0,-1,(s32)fn_800D6918};
-static Triple menuStateD6918_1={0,-1,(s32)fn_800D74F0};
-static Triple menuStateD6918_2={0,-1,(s32)fn_800D7588};
-static Triple menuStateD6918_3={0,-1,(s32)fn_800D7A74};
-static Triple menuStateD6918_4={0,-1,(s32)fn_800D7A78};
-static Triple menuStateD6918_5={0,-1,(s32)fn_800D7B60};
-static Triple menuStateD6918_6={0,-1,(s32)fn_800D6918};
-static Triple menuStateD6918_7={0,-1,(s32)fn_800D6918};
+Obj803ED438_Ptmf lbl_803ED2E8={0,-1,(s32)fn_800D6918};
+static Obj803ED438_Ptmf menuStateD6918_1={0,-1,(s32)fn_800D74F0};
+static Obj803ED438_Ptmf menuStateD6918_2={0,-1,(s32)fn_800D7588};
+static Obj803ED438_Ptmf menuStateD6918_3={0,-1,(s32)fn_800D7A74};
+static Obj803ED438_Ptmf menuStateD6918_4={0,-1,(s32)fn_800D7A78};
+static Obj803ED438_Ptmf menuStateD6918_5={0,-1,(s32)fn_800D7B60};
+static Obj803ED438_Ptmf menuStateD6918_6={0,-1,(s32)fn_800D6918};
+static Obj803ED438_Ptmf menuStateD6918_7={0,-1,(s32)fn_800D6918};
 
 u8 lbl_803EC7C0[];
 
@@ -83,13 +78,9 @@ void fn_800D6588(void);
 
 void fn_800D65D0(void);
 
-typedef struct Obj803ED348_800D6868 {
-    u8 p0[0x34];
-    Triple f34;
-} Obj803ED348_800D6868;
 void *fn_800D6868(Obj803ED348 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_800D7FE8(void *, s32);
-    extern Triple lbl_803ED2E8;
+    extern Obj803ED438_Ptmf lbl_803ED2E8;
 
     fn_800D7FE8(arg0, arg1);
     arg0->f70 = arg2;
@@ -99,7 +90,7 @@ void *fn_800D6868(Obj803ED348 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     arg0->f78 = arg4;
     arg0->f7C = 0;
     arg0->f80 = 0;
-    ((Obj803ED348_800D6868 *)arg0)->f34 = lbl_803ED2E8;
+    arg0->f34 = lbl_803ED2E8;
     arg0->f4C = 0;
     arg0->f4 |= 0x80000000;
     return arg0;
@@ -115,7 +106,7 @@ typedef struct T_fn_800D6918_arg0 {
     u8 p1[0x3];
     s32 f4;
     u8 p8[0x2C];
-    Triple f34;
+    Obj803ED438_Ptmf f34;
     s32 f40;
     f32 f44;
     u8 p48[0x4];
@@ -129,11 +120,11 @@ typedef struct T_fn_800D6918_arg0 {
 } T_fn_800D6918_arg0;
 void fn_800D6918(void *self) {
 
-extern Triple lbl_803ED2E8;
+extern Obj803ED438_Ptmf lbl_803ED2E8;
 
 T_fn_800D6918_arg0 *arg0=self;
 u8 *data=(u8*)&lbl_803ED2E8;
-Triple tmp0,tmp1,tmp2,tmp3,tmp4;
+Obj803ED438_Ptmf tmp0,tmp1,tmp2,tmp3,tmp4;
 s32 __ptmf_test(s32);
 void fn_8000BE78(void); void fn_8000BF20(void); s32 fn_8000C10C(void); u64 fn_8000C3EC(void);
 void fn_800D8064(s32,void*,s32);

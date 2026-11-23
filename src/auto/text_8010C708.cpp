@@ -68,7 +68,6 @@ typedef struct Obj803FBB1C { Obj803FBB1C_MEMBERS } Obj803FBB1C;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
-typedef struct Obj803FBC00_f8C Obj803FBC00_f8C;
 typedef struct Obj803FBBA0_f4C Obj803FBBA0_f4C;
 typedef struct T_lbl_803C4918 T_lbl_803C4918;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
@@ -133,10 +132,6 @@ struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
     struct Obj803EC3F8_f18 *f18; \
     u8 *f1C;
 struct Obj803FBC00_f21C_2 { Obj803FBC00_f21C_2_MEMBERS };
-#define Obj803FBC00_f8C_MEMBERS \
-    u8 p0[0x4]; \
-    void *f4;
-struct Obj803FBC00_f8C { Obj803FBC00_f8C_MEMBERS };
 #define Obj803FBBA0_f4C_MEMBERS \
     u8 p0[0xE8]; \
     u32 fE8; \
@@ -669,7 +664,7 @@ s32 fn_8010CC1C(Obj803FBC00 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg0->f4 & 0x40000000) {
         return 0;
     }
-    if (((Obj803FBC00_f8C *)arg0->f8C)->f4 == arg0 &&
+    if (arg0->f8C->f4 == arg0 &&
         lbl_8056FFBC->f10 != 2) {
         if ((u32)(arg1 - 5) <= 1 || arg1 == 3 || arg1 == 9) {
             if (fn_801B4334((s32)arg0, 0x186A3) == 0) {
@@ -778,7 +773,7 @@ void fn_8010CF00(Obj803FBC00 *arg0, s32 arg1) {
         break;
     case 0x10:
         fn_801B3A84((s32) arg0, 100000);
-        if (((Obj803FBC00_f8C *)arg0->f8C)->f4 == arg0) {
+        if (arg0->f8C->f4 == arg0) {
             return;
         }
         break;

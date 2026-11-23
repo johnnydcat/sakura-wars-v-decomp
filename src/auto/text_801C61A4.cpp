@@ -656,7 +656,7 @@ Ret801C8D28 fn_801C8D28(void*);f32 fn_80377728(void*,void*);f32 fn_80381560(s32)
 T_lbl_8044AF00 *base; Obj80406E20_f23C *config; void **list; u32 count; s32 old; void **p;
 s32 paired,kind;
 f32 margin,radius,range,distance;
-config=(Obj80406E20_f23C *)(((u8*)arg0->f23C));
+config=(Obj80406E20_f23C *)((arg0->f23C));
 count=lbl_8056FFBC->f3B4;
 list=(void**)(lbl_8056FFBC->f228);
 if(!fn_801C6B74(arg0))return 0;

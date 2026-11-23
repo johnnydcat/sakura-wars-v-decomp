@@ -479,12 +479,12 @@ node=(T8007E744_p *)((u8*)fn_8000D760(20));node->f0=entry->f4;node->f4=items->f2
 p=(V_fn_8007D0B8_p *)((u8*)fn_8001787C(0x50));if(p)p=(V_fn_8007D0B8_p *)((u8*)fn_800AC25C(p,obj,found));node->f8=(T8007E744_p *)p;
 node->fC=1;node->f10=obj->fD4;obj->fD4=node;
 }else if(obj->f34>=2){
-count=obj->f38;p=(V_fn_8007D0B8_p *)(((u8 *)obj->f3C));
+count=obj->f38;p=(V_fn_8007D0B8_p *)((obj->f3C));
 for(i=0;i<count;p = (V_fn_8007D0B8_p *)((u8 *)p + 20),i++){id1=((T8007E744_p *)p)->f0;id2=((T8007E744_p *)p)->f4;if(((s32)(entry)->f4)==id1)break;}
 if(i<count){
 count=entry->f8;p=items;for(j=0;j<count;p = (V_fn_8007D0B8_p *)((u8 *)p + 16),j++)if(id2==p->f2)break;
 if(j==count){j=0;id2=items->f2;}
-for(p=(V_fn_8007D0B8_p *)obj->fD4;p;p=(V_fn_8007D0B8_p *)(((T8007E744_p *)p)->f10)){if(((T8007E744_p *)p)->f0==id1&&((T8007E744_p *)p)->f4==id2)break;}
+for(p=obj->fD4;p;p=(V_fn_8007D0B8_p *)(((T8007E744_p *)p)->f10)){if(((T8007E744_p *)p)->f0==id1&&((T8007E744_p *)p)->f4==id2)break;}
 if(!p){
 found=(u8*)fn_800A8D38((u8 *)entry+entry->f0,0x4d444347,j,0);
 node=(T8007E744_p *)((u8*)fn_8000D760(20));node->f0=id1;node->f4=id2;
@@ -502,15 +502,15 @@ case 21:
 flags=((u32)((T8007E744_p *)obj->fD0)->f4);if(flags&0x80000000)break;
 if(flags&0x40000000){
 fn_800179FC(obj,"Fail Read Body(%d,%d)",obj->f94,obj->f98);
-p=(V_fn_8007D0B8_p *)obj->fD0;if(p){
+p=obj->fD0;if(p){
 #pragma cplusplus on
 ((Node8007E*)p)->destroy();
 #pragma cplusplus reset
 obj->fD0=0;}}
-node=(T8007E744_p *)obj->fD4;prev=(T8007E744_p *)0;while(node){flags=((u32)node->f8->f4);if(flags&0x80000000)return;
+node=obj->fD4;prev=(T8007E744_p *)0;while(node){flags=((u32)node->f8->f4);if(flags&0x80000000)return;
 if(flags&0x40000000){fn_800179FC(obj,"Fail Read Face(%d,%d)",obj->f94,obj->f98);
 if(prev)prev->f10=node->f10;else obj->fD4=node->f10;
-fn_8007CEE4(obj,node);if(node)fn_8000D810(node);if(prev)node=(T8007E744_p *)prev->f10;else node=(T8007E744_p *)obj->fD4;
+fn_8007CEE4(obj,node);if(node)fn_8000D810(node);if(prev)node=(T8007E744_p *)prev->f10;else node=obj->fD4;
 }else{prev=node;node=(T8007E744_p *)node->f10;}}
 obj->f540=ChunkNext((S_ChunkNext_8007CB78 *)obj->f540);goto dispatch;
 case 30:
@@ -554,7 +554,7 @@ obj->f52C=M2C_FIELD(header,f32*,0);obj->f530=((TChunkSize_p_ *)header)->f4;
 obj->f540=ChunkNext((S_ChunkNext_8007CB78 *)obj->f540);goto dispatch;
 case 100:
 done:
-obj->f58=100;p=(V_fn_8007D0B8_p *)obj->f538;if(p){
+obj->f58=100;p=obj->f538;if(p){
 #pragma cplusplus on
 ((Node8007E*)p)->destroy();
 #pragma cplusplus reset
@@ -804,7 +804,7 @@ void *fn_8007E5F0(Obj803E8C50 *arg0, s32 arg1, s32 arg2, s32 arg3) {
         var_r7 = var_r3;
         var_r3->f98 = arg2;
         var_r3->f9C = arg3;
-        var_r3->f54C = (s32)((void *)arg0->f94);
+        var_r3->f54C = (s32)(arg0->f94);
         arg0->f94 = (s32)var_r3;
     }
     var_r7->f548 += 1;

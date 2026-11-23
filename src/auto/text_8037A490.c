@@ -171,7 +171,7 @@ fn_80379EB8((u8 *)lbl_803DA160);
 arg0->f4|=0x40000000;
 return arg0;
 }
-result=fn_8037CBC0(ctx,(s32)arg0+0x20,arg1,arg2);
+result=fn_8037CBC0(ctx,(s32)&arg0->f20,arg1,arg2);
 arg0->f2C= (void *)(result);
 if(result==-1) {
 arg0->f4|=0x40000000;

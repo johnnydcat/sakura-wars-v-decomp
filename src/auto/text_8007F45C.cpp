@@ -596,7 +596,7 @@ void fn_800805CC(Obj803E8E68 *arg0) {
  next=(Obj803E8960 *)fn_8007FA0C(arg0,node,-1);fn_8007F7F8((V_fn_8007F7F8_arg0 *)arg0,node->fA0);node=next;
  }else{node->f4&=~0x4000;node=(Obj803E8960 *)fn_8007FA0C(arg0,node,-1);}
  }
- node=(Obj803E8960 *)((void *)arg0->f48);
+ node=(Obj803E8960 *)(arg0->f48);
  if(node){object=(Obj803E8960 *)fn_800A3CB4(fn_800A6B60(),(s32)node);if(object)object->f1C--;}
  zero=0;fn_8009429C(arg0,&zero);break;
  }

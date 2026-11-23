@@ -1,6 +1,8 @@
 #ifndef CLS_OBJ80406808_H
 #define CLS_OBJ80406808_H
 #include "cls/Obj803EC3F8.h"
+#include "cls/S8019F284.h"
+#include "cls/Obj80438A40.h"
 /* Obj80406808: vtable lbl_80406808 (auto/text_801AC8C0.cpp) */
 #define Obj80406808_MEMBERS \
     u8 p0[0x10]; \
@@ -24,7 +26,7 @@
     void *f80; \
     u8 p84[0x4]; \
     s32 f88; \
-    void *f8C; \
+    struct S8019F284 *f8C; \
     s32 f90; \
     s32 f94; \
     u8 p98[0x4]; \
@@ -72,7 +74,7 @@
     struct Obj80405D28 *f184; \
     u8 p188[0x1C]; \
     f32 f1A4; \
-    void *f1A8; \
+    struct Obj80439240 *f1A8; \
     u8 p1AC[0x1C]; \
     f32 f1C8; \
     u8 p1CC[0x4]; \
@@ -146,7 +148,9 @@
     u32 f454; \
     u8 p458[0x4]; \
     s32 f45C; \
-    u8 p460[0xC]; \
+    u8 p460[0x4]; \
+    s32 f464; \
+    u8 p468[0x4]; \
     s32 f46C; \
     u8 p470[0x3C]; \
     f32 f4AC; \

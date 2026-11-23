@@ -96,7 +96,7 @@ arg0->f4=(s32)arg1+((x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0
 } else {
 x=arg1->f8;
 arg0->f4=(s32)arg1+((x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000)));
-x=((T_fn_800B071C_base *)((void *)arg0->f4))->f0;
+x=((T_fn_800B071C_base *)(arg0->f4))->f0;
 count=(x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000));
 for(i=0,n=0;i<count;i++,n+=4){
 base=((u32 *)arg0->f4);
@@ -499,7 +499,7 @@ void fn_800B13AC(Obj803EC338 *arg0) {
 void fn_800B14F4(Obj803EC338 *arg0) {
 
 f32 temp_f1,temp_f2,temp_f3,temp_f4,temp_f5,temp_f6,temp_f7,temp_f8;
-if(((Obj803DFE00V *)arg0->fE8)) {
+if((arg0->fE8)) {
 ((Obj803DFE00V *)arg0->fE8)->m803ABC68();
 arg0->fE8=0;
 }

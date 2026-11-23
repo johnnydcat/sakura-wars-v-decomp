@@ -239,7 +239,7 @@ void fn_801647BC(Obj80403420 *arg0) {
         if (arg0->f160 != 0 && same) {
             arg0->f168 += 1;
             if ((u32)arg0->f164 > arg0->f168) {
-                fn_80165394(arg0, ((Vfn_801647BC_0 *)((u8 *) arg0->f160 + arg0->f168 * 4))->f0, 0, -1, 0.0f, 0.0f);
+                fn_80165394(arg0, ((Vfn_801647BC_0 *)(arg0->f160 + arg0->f168 * 4))->f0, 0, -1, 0.0f, 0.0f);
             } else {
                 arg0->f168 = 0;
                 arg0->f164 = 0;
@@ -330,13 +330,13 @@ void fn_801647BC(Obj80403420 *arg0) {
             n = arg0->f1D4;
             if (f) {
                 while (n != NULL) {
-                    if (((Vfn_801647BC_n *)n)->fA4 & 0x40) ((Vfn_801647BC_n *)n)->fA4_1 &= ~1; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
-                    n = ((Vfn_801647BC_n *)n)->fA0;
+                    if (n->fA4_u & 0x40) ((Vfn_801647BC_n *)n)->fA4_1 &= ~1; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+                    n = n->fA0_p;
                 }
             } else {
                 while (n != NULL) {
-                    if (((Vfn_801647BC_n *)n)->fA4 & 0x40) ((Vfn_801647BC_n *)n)->fA4_1 |= 1; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
-                    n = ((Vfn_801647BC_n *)n)->fA0;
+                    if (n->fA4_u & 0x40) ((Vfn_801647BC_n *)n)->fA4_1 |= 1; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+                    n = n->fA0_p;
                 }
             }
             n2 = arg0->f1DC;
@@ -370,7 +370,7 @@ void fn_801647BC(Obj80403420 *arg0) {
             q = arg0->f1D4;
             while (q != NULL) {
                 fn_801683D0(q);
-                q = ((Vfn_80165234_p *)q)->fA0;
+                q = q->fA0_p;
             }
         }
     }

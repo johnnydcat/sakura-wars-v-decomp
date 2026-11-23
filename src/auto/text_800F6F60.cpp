@@ -289,7 +289,7 @@ void *fn_800F6FAC(Obj803F8E34 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg0->f4 & 0x40000000) {
         return NULL;
     }
-    if (((S_CopyActor732C_800F6F60 *)arg0->f8C)->f4 == arg0 &&
+    if (arg0->f8C->f4 == arg0 &&
         lbl_8056FFBC->f10 != 2) {
         if ((u32) (arg1 - 5) <= 1 || arg1 == 3 || arg1 == 9) {
             if (fn_801B4334((s32) arg0, 0x7530) == 0) {

@@ -1,7 +1,6 @@
 /* Functions from 0x80382E3C to 0x80383FE0, a part of text_80382E3C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj80439B58.h"
-/* Obj80439B38: local copy of cls/Obj80439B38.h (this unit declares more of its fields) */
 #include "cls/Obj80439B38.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S803838E4: first parameter of fn_803838E4 */
@@ -167,7 +166,7 @@ f32 *out;
 CollVec4 *a,*b,*radius;
 s32 i;
 f32 r1,r2,scale;
-a=M2C_FIELD(arg0,CollVec4**,0x78);b=a+1;radius=a+2;
+a=arg0->f78;b=a+1;radius=a+2;
 fn_803A1240(&raw1,(s32)(arg1+1),(s32)arg1);t1=raw1;edge1.x=t1.x;edge1.y=t1.y;edge1.z=t1.z;edge1.w=t1.w;
 fn_803A1240(&raw2,(s32)(arg1+2),(s32)arg1);t2=raw2;edge2.x=t2.x;edge2.y=t2.y;edge2.z=t2.z;edge2.w=t2.w;
 fn_803A1018((s32)&normal,&edge1,&edge2);normal.w=lbl_80575858;fn_803A1100(&normal.x,&normal.x);

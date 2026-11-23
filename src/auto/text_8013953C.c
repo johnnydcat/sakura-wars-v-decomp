@@ -688,13 +688,6 @@ arg0->f68+=delta;
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 s32 fn_80139E24(Obj804001A0 *arg0, void *arg1);
-typedef struct V_fn_80139E24_src {
-    u8 p0[0x4D0];
-    s32 f4D0;
-    u8 p4D4[0x8];
-    f32 f4DC;
-    f32 f4E0;
-} V_fn_80139E24_src;
 s32 fn_80139E24(Obj804001A0 *arg0, void *arg1) {
     typedef struct Vec4f {
         f32 x, y, z, w;
@@ -719,13 +712,13 @@ s32 fn_80139E24(Obj804001A0 *arg0, void *arg1) {
 
     src = arg0->f4C;
     obj = fn_801C39F0(lbl_8056FF88 != 0 ? ((s32)lbl_8056FF88->f88) : 0,
-                      src->f90, ((V_fn_80139E24_src *)src)->f4D0,
+                      src->f90, src->f4D0_1,
                       (s32)src->f4D4, &src->f4DC, &src->f4EC, -1);
     if (!obj) {
         return 0;
     }
-    obj->fBC = ((V_fn_80139E24_src *)src)->f4DC;
-    obj->fC0 = ((V_fn_80139E24_src *)src)->f4E0;
+    obj->fBC = src->f4DC_1;
+    obj->fC0 = src->f4E0_1;
     obj->fC4 = src->f4E4;
     obj->fC8 = src->f4E8;
     obj->fA4 |= 0x02000000;

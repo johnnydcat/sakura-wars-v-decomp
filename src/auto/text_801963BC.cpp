@@ -592,7 +592,7 @@ if(arg0->f4C->f94==6 && Actor_IsOne(arg0->f4C) && arg0->f4C->f3B8==1 && *count>3
 }
 }
 if(special>0){p=(Obj80439240 *)(*list);*list=list[special];list[special]=p;}
-p=(lbl_8056FFBC->f50);if(p)p=(Obj80439240 *)((u8*)p->f20+lbl_8056FF68->f8*0x17C);else p=0;
+p=(lbl_8056FFBC->f50);if(p)p=(Obj80439240 *)(p->f20+lbl_8056FF68->f8*0x17C);else p=0;
 mode=p?p->f0:0;
 if(mode!=2){u32 i;S801CBC9C *candidate;for(i=0;i<*count;list++,i++){candidate=(S801CBC9C *)(*list);p=(Obj80439240 *)arg0->f4C;if(p!=((void *)candidate) && (candidate->f54&4)){fn_801C8D28(p);fn_801CBC9C(candidate,(u8*)p+0x29C);}}
 }
@@ -695,7 +695,7 @@ selected:
     mgr = lbl_8056FFBC->f50;
     list2 = (void **) (lbl_8056FFBC->fBB4);
     m = lbl_8056FFBC->fBB0;
-    p = (Obj80406E20_f398 *)(mgr != NULL ? (u8 *) mgr->f20 + lbl_8056FF68->f8 * 0x17C : (u8 *) 0);
+    p = (Obj80406E20_f398 *)(mgr != NULL ? mgr->f20 + lbl_8056FF68->f8 * 0x17C : (u8 *) 0);
     state = p != NULL ? p->f0 : 0;
     if (state != 2) {
         for (j = 0; j < m; list2++, j++) {

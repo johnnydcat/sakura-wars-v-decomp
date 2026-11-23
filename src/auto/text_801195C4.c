@@ -20,19 +20,13 @@ typedef struct Obj803FD120 { Obj803FD120_MEMBERS } Obj803FD120;
 typedef struct S8011988C_p { S8011988C_p_MEMBERS } S8011988C_p;
 #include "cls/S801C19C8.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj803FD180_f8C Obj803FD180_f8C;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct Obj803FD180_f46C Obj803FD180_f46C;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
-typedef struct Obj803FD0C8_f4C Obj803FD0C8_f4C;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_fn_80119944_p T_fn_80119944_p;
 typedef struct T_fn_80119B6C_obj T_fn_80119B6C_obj;
-#define Obj803FD180_f8C_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4;
-struct Obj803FD180_f8C { Obj803FD180_f8C_MEMBERS };
 #define T_lbl_8056FFBC_MEMBERS \
     u8 p0[0x10]; \
     s32 f10; \
@@ -53,10 +47,6 @@ struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
     u8 p54[0x8]; \
     struct T_lbl_8056FFC8_f5C *f5C;
 struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
-#define Obj803FD0C8_f4C_MEMBERS \
-    u8 p0[0x46C]; \
-    s32 f46C;
-struct Obj803FD0C8_f4C { Obj803FD0C8_f4C_MEMBERS };
 #define T_lbl_8056FFC8_f5C_MEMBERS \
     u8 p0[0x18]; \
     u32 f18;
@@ -237,7 +227,7 @@ s32 fn_8011961C(Obj803FD180 *arg0, s32 arg1, s32 arg2, s32 arg3) {
         return 0;
     }
     temp_r6 = arg0->f4CC;
-    if ((u32) ((Obj803FD180_f8C *)arg0->f8C)->f4 == (u32) arg0 &&
+    if ((u32) arg0->f8C->f4 == (u32) arg0 &&
         lbl_8056FFBC->f10 != 2) {
         if ((u32) (arg1 - 3) <= 3U || arg1 == 9) {
             arg0->f4CC = 0x182B8;
@@ -274,7 +264,7 @@ s32 fn_8011961C(Obj803FD180 *arg0, s32 arg1, s32 arg2, s32 arg3) {
             }
             result = fn_801B3700(arg0, var_r4, 0x2B5C, 1);
             if (result != NULL) {
-                fn_801B3040(result, ((Obj803FD180_f46C *)arg0->f46C)->f90, -1);
+                fn_801B3040(result, arg0->f46C->f90, -1);
             }
         }
     }
@@ -453,7 +443,7 @@ void fn_80119B6C(Obj803FD0C8 *arg0) {
         }
     }
     if (arg0->f78 == 0 && arg0->f74 > lbl_805728C4) {
-        fn_801B2D98(((Obj803FD0C8_f4C *)arg0->f4C)->f46C, 1, 1);
+        fn_801B2D98(arg0->f4C->f46C, 1, 1);
         arg0->f78 = 1;
     }
 }

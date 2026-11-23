@@ -113,7 +113,7 @@ void fn_8019A17C(Obj80405D80 *arg0) {
 
     fn_803ABC60();
     if (!((s32)arg0->f48 & 3) && fn_801B3688((const void *)arg0->f4C, 0x15) != 0) {
-        temp = fn_801C113C((void *)arg0->f4C) == 1;
+        temp = fn_801C113C(arg0->f4C) == 1;
         if (temp == 0) {
             temp_r4 = (V_fn_8019A17C_temp_r4 *)arg0->f4C;
             if (temp_r4->f1A8->f48 == 0) {
@@ -189,22 +189,22 @@ M2C_UNK fn_8019A248(s32 arg0,V_fn_8019A248_arg1 *arg1) {
     obj->f4 = (void *)arg1;
     obj->f8 = 0;
     if (arg1 == 0) {
-        obj->fC = NULL;
-        obj->f10 = (void *)0;
+        obj->fC = 0;
+        obj->f10 = 0;
         lbl_8056FF60 = (struct UpdateObj *) arg0;
     } else {
         var_r3 = (V_fn_8019A248_var_r3 *)arg1->f8;
         if (var_r3 == NULL) {
             arg1->f8 = arg0;
-            obj->fC = NULL;
+            obj->fC = 0;
         } else {
             while ((temp_r0 = var_r3->f10) != NULL) {
                 var_r3 = temp_r0;
             }
-            obj->fC = var_r3;
+            obj->fC = (Obj80405DD8 *)var_r3;
             var_r3->f10_1 = arg0;
         }
-        obj->f10 = (void *)0;
+        obj->f10 = 0;
     }
     return arg0;
 }
@@ -219,10 +219,10 @@ M2C_UNK fn_8019A2F0(Obj80405DD8 *arg0, s32 arg1) {
             lbl_8056FF60 = (UpdateObj *)NULL;
         }
         if (arg0->f10 != NULL) {
-            ((Obj80405DD8_f10 *)arg0->f10)->fC = (Obj80405DD8_fC *)arg0->fC;
+            arg0->f10->fC = arg0->fC;
         }
         if (arg0->fC != NULL) {
-            ((Obj80405DD8_fC *)arg0->fC)->f10 = (Obj80405DD8_f10 *)arg0->f10;
+            arg0->fC->f10 = arg0->f10;
         } else if (arg0->f4 != NULL) {
             ((Obj80405DD8_f4 *)arg0->f4)->f8 = (Obj80405DD8_f10 *)arg0->f10;
         }

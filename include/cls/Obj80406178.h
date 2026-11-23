@@ -9,8 +9,8 @@ typedef struct Obj80406178 { Obj80406178_MEMBERS } Obj80406178;
     Obj80406178_MEMBERS \
     void *f4; \
     s32 f8; \
-    void *fC; \
-    void *f10;
+    struct Obj80405DD8 *fC; \
+    struct Obj80405DD8 *f10;
 typedef struct Obj80405DD8 { Obj80405DD8_MEMBERS } Obj80405DD8;
 /* Obj80401200_f34: object pointed to by Obj80401200.f34 (moved here from text_80144264.c) */
 typedef struct Obj80401200_f34 {

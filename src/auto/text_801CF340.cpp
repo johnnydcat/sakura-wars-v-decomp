@@ -305,7 +305,7 @@ arg0->f3C=0;
 arg0->f48++;
 state2:
 p=arg0->f34;
-if(((Obj803DFE00_f40 *)M2C_FIELD(p,void**,0x40))->f4&0x80000000)return;
+if(((Obj803DFE00_f40 *)p->f40)->f4&0x80000000)return;
 fn_800972B8(p,10,lbl_80407240,3,3);
 i=0;offset=0;do{mode=3;fn_80096D40(M2C_FIELD(M2C_FIELD(arg0->f34,void**,0x38),s32*,offset),3,&mode);i++;offset+=4;}while(i<10);
 self=(s32)arg0;callback=(s32)fn_801CFFDC;

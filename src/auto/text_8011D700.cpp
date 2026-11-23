@@ -535,7 +535,6 @@ void *fn_8011DCFC(Obj804054A0 *arg0, void *unused1, s32 unused2, s32 unused3, s3
 }
 
 void fn_8011DD50(Obj803FD720 *arg0) {
-    u8 *p;
     s32 i;
 
     fn_801B3A84(((s32)arg0->f4C), 0x2710);
@@ -544,13 +543,11 @@ void fn_8011DD50(Obj803FD720 *arg0) {
     fn_801B3A84(((s32)arg0->f4C), 0x272E);
     fn_801B3A84(((s32)arg0->f4C), 0x2738);
     fn_801B3A84(((s32)arg0->f4C), 0xC350);
-    p = (u8 *) arg0;
     for (i = 0; i < 5; i++) {
-        if (M2C_FIELD(p, Obj80406E20V **, 0x88) != 0) {
-            M2C_FIELD(p, Obj80406E20V **, 0x88)->m800074F8();
-            M2C_FIELD(p, Obj80406E20V **, 0x88) = 0;
+        if (arg0->f88[i] != 0) {
+            ((Obj80406E20V *)arg0->f88[i])->m800074F8();
+            arg0->f88[i] = 0;
         }
-        p += 4;
     }
     fn_8018CC3C(arg0);
 }
@@ -725,7 +722,7 @@ L=slot1->f88;++i1;anim1+=2;L->f50|=4;slot1 = (T_fn_8011DEB4_slot1 *)slot1->f4;
 }while(i1<4);
 oC=(Obj80406E20V *)self->f4C;
 oC->m801BE074(0x1A,1,-1);
-M2C_FIELD(M2C_FIELD((u8 *)self+selected*4,void**,0x88),s32*,0x104)=14;
+self->f88[selected]->f104=14;
 fn_801B4100(self->f4C,0x16,0x190);
 fn_801B4100(self->f4C,0x16,0x1A4);
 fn_801B4074(self->f4C,0x16,0x1B8,1);
@@ -779,7 +776,7 @@ fn_8011AFD0(slot2->f88,35.0f);
 L=slot2->f88;anim2+=2;++i2;L->f50|=4;
 slot2->f88->f8C=1.0f;slot2 = (T_fn_8011DEB4_slot1 *)&slot2->f4;
 }
-M2C_FIELD(M2C_FIELD((u8 *)self+selected*4,void**,0x88),s32*,0x104)=count2+9;
+self->f88[selected]->f104=count2+9;
 fn_801B4100(self->f4C,0x16,0x190);
 fn_801B4100(self->f4C,0x16,0x1A4);
 fn_801B4074(self->f4C,0x16,0x1C2,1);

@@ -18,15 +18,10 @@ extern "C" {
 typedef struct S_fn_80197728_80194D98 { S_fn_80197728_80194D98_MEMBERS } S_fn_80197728_80194D98;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
-typedef struct T_80194D98_2 T_80194D98_2;
 #define T_lbl_8056FF88_MEMBERS \
     u8 p0[0x9C]; \
     void *f9C;
 struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
-#define T_80194D98_2_MEMBERS \
-    u8 p0[0x48]; \
-    s32 f48;
-struct T_80194D98_2 { T_80194D98_2_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFBC_2 T_lbl_8056FFBC_2;
 typedef struct T_lbl_8056FFBC_2 {
@@ -151,10 +146,10 @@ void fn_80194F2C(Obj80405A08 *arg0) {
 
     fn_803ABC60();
     if (!((s32)arg0->f48 & 3) && fn_801B3688((const void *)arg0->f4C, (long)0x14) != 0) {
-        temp = fn_801C113C((void *)arg0->f4C) == 1;
+        temp = fn_801C113C(arg0->f4C) == 1;
         if (temp == 0) {
             temp_r4 = arg0->f4C;
-            if (((T_80194D98_2 *)temp_r4->f1A8)->f48 == 0) {
+            if (temp_r4->f1A8->f48 == 0) {
                 var_r0 = 1;
             } else {
                 var_r0 = (s32)temp_r4->fB0 & 0x80000000;

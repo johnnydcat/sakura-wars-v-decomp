@@ -514,13 +514,6 @@ typedef void ActorDeltaReturn;
 static inline void ActorUpdate22(Obj80406E20V *p) { p->m801BF250(); } 
 static inline void ActorUpdate23(Obj80406E20V *p) { p->m801BFB38(); } 
 
-struct FrameActor : Obj80406E20V {
-    u8 pad38[0x7A - 0x38];
-    s16 unk7A;
-    s16 unk7C;
-    s16 unk7E;
-};
-
 static inline s16 RoundUpToMultiple(s16 value, s16 unit) {
     s16 rem = value % unit;
 
@@ -1143,19 +1136,19 @@ void fn_801BFC14(Obj803FBC00 *arg0) {
 
 #pragma push
 M2C_UNK fn_801BFED8(S801A67E0 *arg0, s32 arg1) {
-    FrameActor *self;
+    Obj80406E20V *self;
     s16 unit;
     s16 limit;
 
-    self = (FrameActor *) arg0;
-    unit = self->unk7E;
-    limit = RoundUpToMultiple(self->unk7C, unit);
+    self = (Obj80406E20V *) arg0;
+    unit = self->f7E;
+    limit = RoundUpToMultiple(self->f7C, unit);
     if (arg1 >= limit) {
-        self->unk7A = 0;
+        self->f7A = 0;
     } else {
-        self->unk7A = RoundUpToMultiple(limit - arg1, unit);
+        self->f7A = RoundUpToMultiple(limit - arg1, unit);
     }
-    self->unk7C = self->unk7A;
+    self->f7C = self->f7A;
     self->m8019A3D0(0x54);
 }
 #pragma pop
@@ -1372,7 +1365,7 @@ if(p) p->f4C&=~4;
 arg0->f3B4=arg1;
 if(arg1==1) {
 ((T_fn_801BF250_e *)arg0->f8C)->f2F14=0;
-((T_fn_801BF250_e *)arg0->f8C)->f2F58=0;
+arg0->f8C->f2F58=0;
 ((T_fn_801BF250_e *)arg0->f8C)->f2F10=0;
 fn_801C548C(lbl_8056FF88 ? lbl_8056FF88->f88:NULL);
 }
@@ -1412,7 +1405,7 @@ void fn_801C06D0(Obj80406E20V *arg0, s32 arg1) {
     obj->f3B4 = arg1;
     if (arg1 == 1) {
         ((T_801BE824_43 *)obj->f8C)->f2F14 = 0;
-        ((T_801BE824_43 *)obj->f8C)->f2F58 = 0;
+        obj->f8C->f2F58 = 0;
         ((T_801BE824_43 *)obj->f8C)->f2F10 = 0;
         fn_801C548C(lbl_8056FF88 != NULL ? lbl_8056FF88->f88 : NULL);
     }

@@ -190,7 +190,7 @@ actor=(Obj80406E20V *)(*list);
 other=(T_fn_8018C9F0_other *)actor->m801A8EBC();
 if(other) {
 fn_801A5B18(actor,0x13,0,0,1,0.0f);
-value=((Obj803F8594 *)actor)->f94;
+value=actor->f94;
 if(!lbl_8056FF6C) lbl_8056FF68->f280=value;
 value=other->f94;
 if(!lbl_8056FF6C) lbl_8056FF68->f29C=value;
@@ -206,12 +206,12 @@ fn_801CBE8C(arg0->f4C);
 value=arg0->f4C->f3B8;
 if(!lbl_8056FF6C) lbl_8056FF68->f3C=value;
 ((Obj80406E20V *)arg0->f4C)->m8019A3D0(12);
-if((void *)arg0->f78) {
+if(arg0->f78) {
 fn_801A5B18(arg0->f4C,0x1C,0,0,1,0.0f);
 return arg0;
 }
 actor=(Obj80406E20V *)arg0->f4C;
-if(((Obj803F8594 *)actor)->fA4&0x80000000) actor->m8019A3D0(16);
+if(actor->fA4&0x80000000) actor->m8019A3D0(16);
 value=lbl_8056FF68->f284;
 if(value) fn_801A5B18(fn_8019F2E8((u8*)&lbl_8056FFBC->f64,value,0),0x17,0,0,1,0.0f);
 return arg0;

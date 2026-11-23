@@ -112,7 +112,7 @@ void *fn_80199F04(Obj80405D80 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     t = fn_801A64EC(actor, 2);
     actor->f3DC += (f32) (actor->f76 + fn_800B4718((void *) t));
     fn_801C0774((Obj80406E20V *) arg0->f4C);
-    fn_801B6AC4((void *)((Obj80406E20 *)arg0->f4C)->f464);
+    fn_801B6AC4((void *)arg0->f4C->f464);
     fn_801B1148((s32)arg0->f4C, 0x15, 0, -1);
     p = (Obj80406E20 *)arg0->f4C;
     p->fA4 |= 2;

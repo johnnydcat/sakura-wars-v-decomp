@@ -436,10 +436,10 @@ void fn_801D062C(Obj80407488 *arg0) {
     }
     if (((s32)arg0->f4) & 0x100) {
         if (arg0->fD4 == 0) {
-            fn_8000CD34(0x4E73, (s32) arg0 + 0xD4, 0);
+            fn_8000CD34(0x4E73, (s32)&arg0->fD4, 0);
         }
     } else {
-        fn_80011F78((s32) arg0 + 0xD4);
+        fn_80011F78((s32)&arg0->fD4);
     }
     child = (Obj80407488_fC8 *)arg0->fC8;
     if (child != NULL) {
@@ -771,10 +771,6 @@ void fn_801D0F50(Obj804074EC *arg0) {
 
 void *fn_800CC838(void *, s32, s32);
 
-typedef struct V_fn_801D0FF0_ent {
-    u8 p0[0x20];
-    f32 f20;
-} V_fn_801D0FF0_ent;
 typedef struct V_fn_801D0FF0_arg0 {
     u8 p0[0xA4];
     f32 fA4;
@@ -855,7 +851,7 @@ void fn_801D0FF0(Obj804074E0 *arg0) {
                 } else if (ent->f30 == 0) {
                     v = ent->f20;
                 } else if (ent->f30 == 1) {
-                    v = ((V_fn_801D0FF0_ent *)ent)->f20;
+                    v = ent->f20_f;
                 } else {
                     v = 0;
                 }

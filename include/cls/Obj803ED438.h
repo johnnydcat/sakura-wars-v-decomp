@@ -1,10 +1,13 @@
 #ifndef CLS_OBJ803ED438_H
 #define CLS_OBJ803ED438_H
 #include "cls/Obj803DFE00.h"
+/* Obj803ED438_Ptmf: the state handler at 0x34, a pointer to member {0, -1, fn}; the array member makes C++ block-copy
+ * it like C (the units' local `Triple`) */
+typedef struct Obj803ED438_Ptmf { s32 w[3]; } Obj803ED438_Ptmf;
 /* Obj803ED438: vtable lbl_803ED438 (auto/text_800D7E74.cpp); ctor/dtor fn_800D7E74; base Obj803DFE00 */
 #define Obj803ED438_MEMBERS \
     Obj803DFE00_MEMBERS \
-    u8 p34[0xC]; \
+    Obj803ED438_Ptmf f34; \
     s32 f40; \
     f32 f44; \
     s32 f48; \
@@ -242,9 +245,10 @@ typedef struct Obj803ED8F8 { Obj803ED8F8_MEMBERS } Obj803ED8F8;
     s32 f80; \
     s32 f84; \
     s32 f88; \
-    u8 p8C[0x4C]; \
-    s32 fD8; \
-    s32 fDC; \
+    s32 f8C[9]; \
+    s32 fB0[9]; \
+    u8 pD4[0x4]; \
+    union { s64 fD8_64; struct { s32 fD8; s32 fDC; }; }; \
     s32 fE0;
 typedef struct Obj803DDC78 { Obj803DDC78_MEMBERS } Obj803DDC78;
 /* Obj803ED348: vtable lbl_803ED348 (auto/text_800D6868.c); ctor/dtor fn_800D6868; alloc size 0x84; base Obj803ED400 */

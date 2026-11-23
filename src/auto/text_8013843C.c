@@ -527,10 +527,6 @@ s32 fn_80138B2C(Obj803FFF30 *arg0, s32 arg1) {
     return fn_801C8110(arg0, arg1);
 }
 
-typedef struct V_fn_80138B60_arg0 {
-    u8 p0[0x38];
-    f32 f38;
-} V_fn_80138B60_arg0;
 #pragma cplusplus on
 extern "C" void *fn_80138B60(Obj803FFF8C *arg0, void *arg1, s32 arg2) {
     M2C_UNK fn_801474CC(void *, s32, s32, s32);
@@ -551,7 +547,7 @@ extern "C" void *fn_80138B60(Obj803FFF8C *arg0, void *arg1, s32 arg2) {
     arg0->f10 = ((u8 *)lbl_803FFF8C);
     arg0->f14 = ((u8 *)lbl_803FFF8C) + 0xC;
     arg0->f34 = 0;
-    ((V_fn_80138B60_arg0 *)arg0)->f38 = lbl_80572D58;
+    arg0->f38_f = lbl_80572D58;
     obj = (Obj80406808 *)arg0->f2C;
     count = obj->f9C;
     ret = fn_801B4334((s32) obj, 0x2710);
@@ -626,9 +622,9 @@ extern "C" void fn_80138DA8(Obj803FFF8C *arg0) {
         fn_801A5B18(arg0->f2C, 6, 0, 0, 1, lbl_80572D58);
         fn_801BFED8(arg0->f2C, ((Obj80406808 *)arg0->f2C)->f7E);
         arg0->f34++;
-        ((V_fn_80138B60_arg0 *)arg0)->f38 = lbl_80572D58;
+        arg0->f38_f = lbl_80572D58;
     case 1:
-        if (((V_fn_80138B60_arg0 *)arg0)->f38 >= lbl_80572D70) {
+        if (arg0->f38_f >= lbl_80572D70) {
             if (!lbl_8056FF40 || !fn_80188764()) flag = 0;
             else flag = (lbl_8056FF40->f80 & 0x200020) != 0;
             if (flag) {
@@ -639,7 +635,7 @@ extern "C" void fn_80138DA8(Obj803FFF8C *arg0) {
                 break;
             }
         }
-        if (((V_fn_80138B60_arg0 *)arg0)->f38 < lbl_80572D74) break;
+        if (arg0->f38_f < lbl_80572D74) break;
         arg0->f34++;
     case 2:
         arg0->f4 |= 0x08000000;
@@ -648,7 +644,7 @@ extern "C" void fn_80138DA8(Obj803FFF8C *arg0) {
     }
     if ((lbl_8056FFC8->f5C->f18 & 0x0ED00000) == 0x0ED00000U) dt = lbl_80572D58;
     else dt = lbl_8056FFC8->f50;
-    ((V_fn_80138B60_arg0 *)arg0)->f38 += dt;
+    arg0->f38_f += dt;
 }
 
 #pragma pop

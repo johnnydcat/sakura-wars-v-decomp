@@ -58,7 +58,6 @@ typedef struct S_fn_80197728_801C8D28 { S_fn_80197728_801C8D28_MEMBERS } S_fn_80
 #include "cls/S800AA4B4.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct Obj80406808_f8C Obj80406808_f8C;
 typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
 typedef struct T_lbl_8056FFBC_f60 T_lbl_8056FFBC_f60;
@@ -89,10 +88,6 @@ typedef struct T_801C8D28_24 T_801C8D28_24;
     u8 p22C[0x188]; \
     u32 f3B4;
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
-#define Obj80406808_f8C_MEMBERS \
-    u8 p0[0x4]; \
-    void *f4;
-struct Obj80406808_f8C { Obj80406808_f8C_MEMBERS };
 #define T_lbl_8056FF68_MEMBERS \
     s32 f0; \
     u8 p4[0x4AC]; \
@@ -510,7 +505,7 @@ else fn_801BB434(actor,(u8*)actor+0x2E0,&actor->f3BC,&pos,flags,1,-1);
 }
 }
 sum=V4_Add((struct V4*)&actor->fBC,(struct V4*)&actor->f3BC);V4_CopyFloats(&pos,&sum);
-if(((T_fn_801C8D28_mgr *)actor->f8C)->f4!=actor){
+if(actor->f8C->f4!=actor){
 ((struct V4*)&actor->fBC)->x=pos.x;((struct V4*)&actor->fBC)->y=pos.y;((struct V4*)&actor->fBC)->z=pos.z;((struct V4*)&actor->fBC)->w=pos.w;fn_801CAC58(actor);
 }else {
 health=fn_801BEDF0(actor,(f32*)&pos);
@@ -782,7 +777,7 @@ void fn_801CAC58(Obj80406808 *arg0) {
         v.z = arg0->fC4;
         v.w = arg0->fC8;
     }
-    fn_801CAD48((s32) arg0, (s32) &v, (s32) ((void *)arg0) + 0x444, (s32) ((void *)arg0) + 0x434, (s32) ((void *)arg0) + 0x404);
+    fn_801CAD48((s32) arg0, (s32) &v, (s32) ((void *)arg0) + 0x444, (s32)&arg0->f434, (s32) ((void *)arg0) + 0x404);
     temp = ((s32 (*)(void *)) fn_801C113C)(arg0) == 1;
     if (!temp || arg0->f45C != 0) {
         arg0->fBC = v.x;
@@ -1095,7 +1090,7 @@ arg0->f128=v11;
 arg0->fA4|=0x02000000;
 arg0->fB0|=0x40;
 fn_801CAC58(arg0);
-if(((T_fn_801C8D28_mgr *)arg0->f8C)->f4==arg0) {
+if(arg0->f8C->f4==arg0) {
 arg0->f7C=arg0->f7A;
 fn_801B8538((s32)arg0);
 fn_801BFC14((s32)arg0);
@@ -1123,7 +1118,7 @@ extern "C" void fn_801CBE8C(Obj80406808 *arg0) {
     arg0->f130 = arg0->f120;
     arg0->f134 = arg0->f124;
     arg0->f138 = arg0->f128;
-    if (((Obj80406808_f8C *)arg0->f8C)->f4 == arg0) {
+    if (arg0->f8C->f4 == arg0) {
         fn_801BFED8(arg0, 0);
         self->v18(0x45);
     }

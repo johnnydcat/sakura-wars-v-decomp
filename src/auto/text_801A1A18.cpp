@@ -193,10 +193,6 @@ void fn_801A1B04(Obj804062B0 *arg0) {
     arg0->f18 |= 0x80000000;
 }
 
-typedef struct Obj803ED5F8_801A1A18 {
-    u8 p0[0x3F8];
-    s32 f3F8;
-} Obj803ED5F8_801A1A18;
 void fn_801A1B70(Obj804062B0 *arg0) {
     StateHolder *self = (StateHolder *)arg0;
 s32 fn_801A1DEC(void); void fn_801A1F48(void); void fn_801A1FB8(void);
@@ -223,7 +219,7 @@ if(size>(u32)fn_800D97D4()) { fn_8000ED4C((char*)lbl_803C2CC0+0x35,size,fn_800D9
 fn_8000ECA8(lbl_803C2CC0+0x71,size,fn_800D97D4());
 }
 p=lbl_8056FFBC->f68;
-if(((Obj803ED5F8_801A1A18 *)p)->f3F8!=6) fn_801A5B18(p,6,0,0,1,0.0f);
+if(p->f3F8!=6) fn_801A5B18(p,6,0,0,1,0.0f);
 p=(Obj80406E20V *)fn_8001787C(0xCC);
 if(p) p=(Obj80406E20V *)fn_800DA24C(p,arg0,fn_800116AC(),4,1);
 arg0->f4C=(Obj80406E20V *)(((Obj803ED5F8 *)p));

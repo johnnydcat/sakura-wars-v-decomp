@@ -204,10 +204,6 @@ void *fn_80137D60(s32 arg0) {
     return temp_r3;
 }
 
-typedef struct T_fn_80137DC4_arg0 {
-    u8 pad0[0x38];
-    f32 f38;
-} T_fn_80137DC4_arg0;
 void *fn_80137DC4(Obj803FFE1C *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_801474CC(void *, s32, s32, s32);
     M2C_UNK fn_8000ECA8(void *, ...);
@@ -216,7 +212,7 @@ void *fn_80137DC4(Obj803FFE1C *arg0, s32 arg1, s32 arg2) {
     arg0->f10 = ((u8 *)lbl_803FFE1C);
     arg0->f14 = &lbl_803FFE1C[3];
     arg0->f34 = 0;
-    ((T_fn_80137DC4_arg0 *)arg0)->f38 = 0.0f;
+    arg0->f38_f = 0.0f;
     fn_8000ECA8((void *)("[SLG][Think] Start Hell damage."));
     return arg0;
 }
@@ -257,7 +253,7 @@ Obj80406808 *owner;
 Obj80406808 *actor;
 f32 angle,delta;
 s32 pressed;
-s32 state=arg0->f34; T_fn_80137DC4_arg0 *obj = (T_fn_80137DC4_arg0 *)arg0;
+s32 state=arg0->f34;
 switch (state) {
 default: goto update;
 case 0:
@@ -294,11 +290,11 @@ for(j=0;j<(u32)*count;selected++,j++) {
 fn_801AF724(owner,((Obj80406808 *)arg0->f2C)->f90,((Obj80406808 *)(*selected))->f90,0,1,0.0f,angle,0.0f);
 }
 ((Obj80406E20V *)arg0->f2C)->m801BE074(0x19,1,-1);
-obj->f38=0.0f;
+arg0->f38_f=0.0f;
 arg0->f34++;
 case 2:
 if(!fn_801B3688(((s32)arg0->f2C),0x43)) {
-if(!(10.0f<=obj->f38)) goto update;
+if(!(10.0f<=arg0->f38_f)) goto update;
 if(!lbl_8056FF40 || !fn_80188764()) pressed=0;
 else pressed=(lbl_8056FF40->f80&0x200020)!=0;
 if(!pressed) goto update;
@@ -317,7 +313,7 @@ arg0->f4|=0x08000000;
 update:
 if((lbl_8056FFC8->f5C->f18&0x0ed00000)==0x0ed00000) delta=0.0f;
 else delta=lbl_8056FFC8->f50;
-obj->f38+=delta;
+arg0->f38_f+=delta;
 }
 }
 #pragma pop

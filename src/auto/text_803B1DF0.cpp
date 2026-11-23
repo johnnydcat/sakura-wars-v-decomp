@@ -419,7 +419,7 @@ if(flags&0x40000000) return 0;
 if(flags&0x10000000) return 0;
 if(flags&0x80000000) return 0;
 if(!arg1) return 0;
-if(!(void *)arg0->f20) return 0;
+if(!arg0->f20) return 0;
 fn_803B2CF8(arg0);
 fn_803B2C28((s32)arg0);
 VLoad_reset((Obj803DFE00V *)arg0);

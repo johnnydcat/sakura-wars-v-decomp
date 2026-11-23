@@ -287,12 +287,12 @@ fn_801BD148(arg0);
 fn_801BD164(arg0);
         break;
     case 69:
-if (((S8019F284 *)arg0->f8C)->f4 != arg0 && (((s32)arg0->f54) & 2)) {
+if (arg0->f8C->f4 != arg0 && (((s32)arg0->f54) & 2)) {
             fn_801CBE8C(arg0);
         }
         break;
     case 70:
-if (((S8019F284 *)arg0->f8C)->f4 == ((void *)arg0) || (((s32)arg0->f54) & 2)) {
+if (arg0->f8C->f4 == ((void *)arg0) || (((s32)arg0->f54) & 2)) {
             fn_801CBD98(arg0);
         }
         break;
@@ -451,7 +451,7 @@ arg0->fF4=p->fF4;
 arg0->fF8=p->fF8;} arg0->fA4|=0x02000000;arg0->fB0|=0x40;
 } else if(arg0->fA4&0x01000000) {
 { V_fn_801BC4F8_it *it; s32 md; V_fn_801BC4F8_mem *mem; u32 k;
-mem=arg0->f8C;
+mem=(V_fn_801BC4F8_mem *)arg0->f8C;
 for(k=0,it=(V_fn_801BC4F8_it *)mem;arg0!=it->fB50 && k<mem->fB4C;it=(V_fn_801BC4F8_it *)it->f4,k++){}
 md=mem->f4E4;
 i=k; mode=md; members=mem; }
@@ -532,7 +532,7 @@ void fn_801BCD04(S801A67E0 *arg0) {
     s32 fn_801CC084(s32);
     s32 flag;
 
-    if (((S8019F284 *)arg0->f8C)->f4 != arg0) {
+    if (arg0->f8C->f4 != arg0) {
         flag = (fn_801CC084(arg0->f94) - 6) == 0;
         if (!flag && (u32) (arg0->f94 - 0x4E3A) > 5) {
             arg0->fB0 = arg0->fB0 | 1;
@@ -546,7 +546,7 @@ void fn_801BCD70(S801A67E0 *arg0) {
     s32 fn_801CC084(s32);
     s32 flag;
 
-    if (((S8019F284 *)arg0->f8C)->f4 != arg0) {
+    if (arg0->f8C->f4 != arg0) {
         flag = (fn_801CC084(arg0->f94) - 6) == 0;
         if (!flag) {
             arg0->fB0 = arg0->fB0 & 0xFFFFFFFE;
@@ -634,10 +634,10 @@ extern "C" void fn_801CBF44(void *);
 
 extern "C" void fn_801BD03C(S801A67E0 *arg0) {
     fn_801CBF44(arg0);
-    if (((S8019F284 *)arg0->f8C)->f4 != arg0 && (((s32)arg0->fA4) & 0x01000000)) {
+    if (arg0->f8C->f4 != arg0 && (((s32)arg0->fA4) & 0x01000000)) {
         fn_801B41DC(arg0, 0x283C);
     }
-    if (((Obj80406E20V *)arg0->f464) != NULL) {
+    if ((arg0->f464) != NULL) {
         ((Obj80406E20V *)arg0->f464)->m800074F8();
         arg0->f464 = NULL;
     }
@@ -651,7 +651,7 @@ void fn_801BD0B4(S801A67E0 *arg0) {
     void fn_801CBFB4(void *);
     extern T_lbl_8056FFBC *lbl_8056FFBC;
 
-    if (((S8019F284 *)arg0->f8C)->f4 == arg0) {
+    if (arg0->f8C->f4 == arg0) {
         lbl_8056FFBC->fBB0 = 0;
     }
     fn_801CBFB4(arg0);
@@ -660,10 +660,10 @@ void fn_801BD0B4(S801A67E0 *arg0) {
 #pragma cplusplus on
 
 extern "C" void fn_801BD0D4(S801A67E0 *arg0) {
-    if (((S8019F284 *)arg0->f8C)->f4 != arg0 && (((s32)arg0->fA4) & 0x01000000)) {
+    if (arg0->f8C->f4 != arg0 && (((s32)arg0->fA4) & 0x01000000)) {
         fn_801B4214(arg0, 0x283C);
     }
-    if (((Obj80406E20V *)arg0->f464) != NULL) {
+    if ((arg0->f464) != NULL) {
         ((Obj80406E20V *)arg0->f464)->m800074F8();
         arg0->f464 = NULL;
     }
@@ -682,7 +682,7 @@ void fn_801BD148(S801A67E0 *arg0);
 void fn_801BD148(S801A67E0 *arg0) {
     M2C_UNK fn_801B43D8(void *, s32);
 
-    if (((S8019F284 *)arg0->f8C)->f4 == arg0) {
+    if (arg0->f8C->f4 == arg0) {
         fn_801B43D8(arg0, 0x258);
     }
 }
@@ -697,7 +697,7 @@ void fn_801BD164(S801A67E0 *arg0) {
     s32 check;
     void *obj;
 
-    if (((S8019F284 *)arg0->f8C)->f4 == arg0) {
+    if (arg0->f8C->f4 == arg0) {
         check = fn_801CC084(arg0->f94) == 3;
         if (!check && arg0->f3B4 == 3) {
             fn_801B3A84(arg0, 0x27D8);

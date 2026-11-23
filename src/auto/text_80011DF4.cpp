@@ -1138,8 +1138,8 @@ s32 fn_80012208(Obj803DFC78 *arg0, s32 arg1) {
  u8 *buf2; f32 zero;
  fn_800177E8(arg0);
  arg0->f10=lbl_803DFC78;
- __ct__Q34nw4r3snd15DvdSoundArchiveFv((u8*)arg0+0x154); __ct__Q34nw4r3snd18SoundArchivePlayerFv((u8*)arg0+0x2E0); __ct__Q34nw4r3snd9SoundHeapFv((u8*)arg0+0x3CC);
- __construct_array((u8*)arg0+0x418,fn_800124F4,fn_80012500,4,8);
+ __ct__Q34nw4r3snd15DvdSoundArchiveFv(arg0->f154); __ct__Q34nw4r3snd18SoundArchivePlayerFv(arg0->f2E0); __ct__Q34nw4r3snd9SoundHeapFv(arg0->f3CC);
+ __construct_array(arg0->f418,fn_800124F4,fn_80012500,4,8);
  arg0->f34=0;
  arg0->f38=0;
  arg0->f3C=0;
@@ -1170,14 +1170,14 @@ s32 fn_80012208(Obj803DFC78 *arg0, s32 arg1) {
  arg0->fD8=0;
  AIInit(0); AXInit(); MIXInit(); AXRegisterCallback(fn_80011C48); InitSoundSystem__Q34nw4r3snd11SoundSystemFll(3,4);
  if(GetOutputMode__Q44nw4r3snd6detail9AxManagerFv(GetInstance__Q44nw4r3snd6detail9AxManagerFv())==2) { arg0->f40=1; SetOutputMode__Q44nw4r3snd6detail9AxManagerFQ34nw4r3snd10OutputMode(GetInstance__Q44nw4r3snd6detail9AxManagerFv(),0); }
- base=fn_8000F660(13); size2=fn_8000F60C(13); zero=(0.0f); p=(Vfn_80012208_p *)arg0; buf=(u8*)arg0+0x468; size=size2>>1;
+ base=fn_8000F660(13); size2=fn_8000F60C(13); zero=(0.0f); p=(Vfn_80012208_p *)arg0; buf=(u8 *)&arg0->f468; size=size2>>1;
  for(i=0;i<2;i++) {
  p->f450=0; p->f454=base+i*size; p->f458=size;
  p->f45C=zero; p->f460=zero; p->f464=zero;
  memset(buf,0,0x100); p = (Vfn_80012208_p *)(p->f118); buf+=0x118;
  }
  base2=fn_8000F660(12); size2=fn_8000F60C(12);
- p=(Vfn_80012208_p *)arg0; buf2=(u8*)arg0+0x698;
+ p=(Vfn_80012208_p *)arg0; buf2=(u8 *)&arg0->f698;
  for(k=0;k<1;k++) {
  p->f680=0; p->f684=base2+k*size2; p->f688=size2;
  p->f68C=(0.0f); p->f690=(0.0f); p->f694=(0.0f);
@@ -1236,10 +1236,10 @@ void *fn_80012554(Obj803DFC78 *arg0, s32 arg1) {
  arg0->f444=0;
  fn_8000D82C(arg0->f128);
  arg0->f128=0;
- __destroy_arr((u8 *)arg0+0x418,fn_80012500,4,8);
- __dt__Q34nw4r3snd9SoundHeapFv((u8 *)arg0+0x3CC,-1);
- __dt__Q34nw4r3snd18SoundArchivePlayerFv((u8 *)arg0+0x2E0,-1);
- __dt__Q34nw4r3snd15DvdSoundArchiveFv((u8 *)arg0+0x154,-1);
+ __destroy_arr(arg0->f418,fn_80012500,4,8);
+ __dt__Q34nw4r3snd9SoundHeapFv(arg0->f3CC,-1);
+ __dt__Q34nw4r3snd18SoundArchivePlayerFv(arg0->f2E0,-1);
+ __dt__Q34nw4r3snd15DvdSoundArchiveFv(arg0->f154,-1);
  fn_80017824(arg0,0);
  if(arg1>0) fn_80017884(arg0);
  }
@@ -1260,7 +1260,7 @@ case 1:
 obj->m803ABC68();
 obj->m803ABC78();
 if(arg0->f38 && fn_803B0F64()==0) {
-if((Obj803DF4E0V *)arg0->f44) {
+if(arg0->f44) {
 delete (Obj803DF4E0V *)arg0->f44;
 arg0->f44=0;
 }
@@ -1279,7 +1279,7 @@ void fn_80012738(Obj803DFC78 *arg0) {
 
     arg0->f38 = 1;
     fn_80012D2C(arg0);
-    Update__Q34nw4r3snd18SoundArchivePlayerFv((s32)((u8 *)arg0 + 0x2E0));
+    Update__Q34nw4r3snd18SoundArchivePlayerFv((s32)arg0->f2E0);
     if (arg0->f48 == 0 && arg0->f50 != 0) {
         switch ((u32)arg0->f64) {
         case 0:
@@ -1990,8 +1990,8 @@ s32 fn_80013A44(Obj803DFC78 *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
     if(ADXT_GetStat(arg0->f680)==5 || ADXT_GetStat(arg0->f680)==0)
         fn_80013BF8((void*)arg0,0);
     sprintf(((Msg80013A44 *)arg0)->text,lbl_803B6F6C+0x61,arg1,arg2);
-    if(arg4) ADXT_StartFnameRangeLp(arg0->f680,(u8*)arg0+0x698);
-    else ADXT_StartFnameRange(arg0->f680,(u8*)arg0+0x698);
+    if(arg4) ADXT_StartFnameRangeLp(arg0->f680,arg0->f698);
+    else ADXT_StartFnameRange(arg0->f680,arg0->f698);
     ADXT_Pause(arg0->f680,arg3);
     if(arg0->f40==0) {
         ADXT_SetOutPan(arg0->f680,0,0);
@@ -2194,15 +2194,15 @@ s32 result; Obj803DFC78 *obj = arg0;
     Unk800142F0 *self = (Unk800142F0 *)arg0;
 opts[0]=0; opts[6]=0; opts[7]=0;
 if(arg1) fn_800140C0((s32)arg0,(s32)arg1);
-else {fn_800142F0(self); fn_800140C0((s32)arg0,(s32)((u8*)arg0+obj->f43C*4+0x418));}
+else {fn_800142F0(self); fn_800140C0((s32)arg0,(s32)&obj->f418[obj->f43C]);}
 opts[0]=4; opts[4]=arg3;
 if(arg1) {
 fn_800142F0(self);
-result=detail_StartSound__Q34nw4r3snd14SoundStartableFPQ34nw4r3snd11SoundHandleUlPCQ44nw4r3snd14SoundStartable9StartInfo((u8*)arg0+0x2EC,(void *)arg1,arg2,opts);
+result=detail_StartSound__Q34nw4r3snd14SoundStartableFPQ34nw4r3snd11SoundHandleUlPCQ44nw4r3snd14SoundStartable9StartInfo(arg0->f2EC,(void *)arg1,arg2,opts);
 ((void **)((u8 *)arg0+obj->f438*4))[0x3F8/4]=(void *)arg1;
 if(++obj->f438>=8) obj->f438=0;
 } else {
-result=detail_StartSound__Q34nw4r3snd14SoundStartableFPQ34nw4r3snd11SoundHandleUlPCQ44nw4r3snd14SoundStartable9StartInfo((u8*)arg0+0x2EC,(u8*)arg0+obj->f43C*4+0x418,arg2,opts);
+result=detail_StartSound__Q34nw4r3snd14SoundStartableFPQ34nw4r3snd11SoundHandleUlPCQ44nw4r3snd14SoundStartable9StartInfo(arg0->f2EC,&obj->f418[obj->f43C],arg2,opts);
 if(++obj->f43C>=8) obj->f43C=0;
 }
 return result==0;
@@ -2326,24 +2326,24 @@ void fn_80014458(Obj803DFC78 *arg0) {
 
     if (lbl_8056FD04 == 0) {
         lbl_8056FD04 = 1;
-        if (Open__Q34nw4r3snd15DvdSoundArchiveFPCc((u8 *) arg0 + 0x154, lbl_803B6F6C + 0x74) == 0) {
+        if (Open__Q34nw4r3snd15DvdSoundArchiveFPCc(arg0->f154, lbl_803B6F6C + 0x74) == 0) {
             OSPanic(lbl_803B6F6C + 0x91, 0xE9B, lbl_803B6F6C + 0xA4);
         }
         t1 = arg0->f278;
         y = fn_8000D7B8(t1);
         arg0->f44C = y;
-        LoadHeader__Q34nw4r3snd15DvdSoundArchiveFPvUl((u8 *) arg0 + 0x154, (void *) y, t1);
-        t1 = GetRequiredMemSize__Q34nw4r3snd18SoundArchivePlayerFPCQ34nw4r3snd12SoundArchive((u8 *) arg0 + 0x2E0, (u8 *) arg0 + 0x154);
-        t2 = GetRequiredStrmBufferSize__Q34nw4r3snd18SoundArchivePlayerFPCQ34nw4r3snd12SoundArchive((u8 *) arg0 + 0x2E0, (u8 *) arg0 + 0x154);
+        LoadHeader__Q34nw4r3snd15DvdSoundArchiveFPvUl(arg0->f154, (void *) y, t1);
+        t1 = GetRequiredMemSize__Q34nw4r3snd18SoundArchivePlayerFPCQ34nw4r3snd12SoundArchive(arg0->f2E0, arg0->f154);
+        t2 = GetRequiredStrmBufferSize__Q34nw4r3snd18SoundArchivePlayerFPCQ34nw4r3snd12SoundArchive(arg0->f2E0, arg0->f154);
         arg0->f440 = fn_8000D7B8(t1);
         s = fn_8000D7B8(t2);
         arg0->f444 = s;
-        Setup__Q34nw4r3snd18SoundArchivePlayerFPCQ34nw4r3snd12SoundArchivePvUlPvUl((u8 *) arg0 + 0x2E0, (u8 *) arg0 + 0x154, arg0->f440, t1, s, t2);
-        if (IsAvailable__Q34nw4r3snd12SoundArchiveCFv((u8 *) arg0 + 0x154) == 0) {
+        Setup__Q34nw4r3snd18SoundArchivePlayerFPCQ34nw4r3snd12SoundArchivePvUlPvUl(arg0->f2E0, arg0->f154, arg0->f440, t1, s, t2);
+        if (IsAvailable__Q34nw4r3snd12SoundArchiveCFv(arg0->f154) == 0) {
             OSPanic(lbl_803B6F6C + 0x91, 0xEB0, lbl_803B6F6C + 0xD3);
         }
         arg0->f448 = fn_8000F660(0xB);
-        if (Create__Q34nw4r3snd9SoundHeapFPvUl((u8 *) arg0 + 0x3CC, arg0->f448, fn_8000F60C(0xB)) == 0) {
+        if (Create__Q34nw4r3snd9SoundHeapFPvUl(arg0->f3CC, arg0->f448, fn_8000F60C(0xB)) == 0) {
             OSPanic(lbl_803B6F6C + 0x91, 0xEBB, lbl_803B6F6C + 0xF6);
         }
     }

@@ -298,10 +298,10 @@ void fn_80174C58(Obj804037E8 *arg0) {
     arg0->f4 |= 0x80;
     child = ((Obj80406E20V *)lbl_8056FFBC->f68);
     if (child->m801C03C4() == 0) {
-        fn_8019C7D0(lbl_8056FF88, ((T_lbl_8056FFBC_f68 *)child)->f454, 0);
+        fn_8019C7D0(lbl_8056FF88, child->f454, 0);
     }
     fn_8016FB80(1);
-    arg0->f70 = ((T_lbl_8056FFBC_f68 *)child)->fF0;
+    arg0->f70 = child->fF0;
 }
 
 void fn_80174CD8(Obj804037E8 *arg0) {

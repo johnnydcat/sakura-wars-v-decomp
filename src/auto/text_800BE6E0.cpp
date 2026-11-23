@@ -277,7 +277,7 @@ void fn_800BED00(Obj803EC840 *arg0) {
             p->f74 = v;
             arg0->f274[((((i << 1) & 0x10) | ((i >> 1) & 8)) | (i & 0xE7))] = (s32) (r << 24);
         }
-        fn_8036CDEC(((void *)((Obj80439350 *)((void *)arg0->f684))->f3C), (u8 *)&arg0->f274);
+        fn_8036CDEC(((void *)((Obj80439350 *)(arg0->f684))->f3C), (u8 *)&arg0->f274);
         if (arg0->f674 == arg0->f678) {
             arg0->f38++;
         }

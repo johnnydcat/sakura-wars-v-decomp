@@ -1192,7 +1192,7 @@ void fn_80121EE8(Obj803FDB38 *arg0) {
     if (arg0->fAC >= 0) {
         if (--arg0->fAC < 0) {
             if ((s32)arg0->f4C != 0) {
-                fn_801C19C8((void *)arg0->f4C, 0x14);
+                fn_801C19C8(arg0->f4C, 0x14);
             }
         }
     }
@@ -1219,7 +1219,7 @@ void fn_80121F40(Obj803FDB38 *arg0,s32 arg1) {
  }
  if(!manager || !value)return;
  for(i=0,offset=0;i<(u32)arg0->fA8;offset+=4,i++){
- actor=(T_fn_80120BCC_obj *)M2C_FIELD(((void *)arg0->fA4),void**,offset);
+ actor=(T_fn_80120BCC_obj *)M2C_FIELD((arg0->fA4),void**,offset);
  fn_801C8D28(actor);
  height=20.0f+actor->f298;
  effect=(S801B3040 *)fn_801B3700(arg0->f4C,value,0xC35A,0);
@@ -1352,7 +1352,7 @@ void fn_80122434(Obj803FDAB0 *arg0) {
     if (arg0->fA4 >= 0) {
         if (--arg0->fA4 < 0) {
             if ((s32)arg0->f4C != 0) {
-                fn_801C19C8((void *)arg0->f4C, 0x14);
+                fn_801C19C8(arg0->f4C, 0x14);
             }
         }
     }

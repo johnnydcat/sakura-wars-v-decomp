@@ -1012,7 +1012,7 @@ for(i=0,offset=0;i<(u32)arg0->f1B0;offset+=12,i++) {
 entry=(T_fn_801B1148_slot *)(arg0->f1AC+offset);
 fn_801B2934(arg0,entry->f0);
 flag=entry->f8;
-if(flag!=0 && (void *)arg0->f3EC!=0 && entry->f4>=0)
+if(flag!=0 && arg0->f3EC!=0 && entry->f4>=0)
 fn_8036298C(lbl_805709A0,fn_800AA4B4((void *)arg0->f3EC,entry->f4,0));
 else if(flag==0 && entry->f4>=0)
 fn_8036298C(lbl_805709A0,fn_8036B098((void *)arg0->f1A8,entry->f4));
@@ -1029,7 +1029,7 @@ s32 fn_801B2C3C(Obj803FB980 *arg0, s32 arg1, s32 arg2) {
     T_fn_801B2C3C_prev *e;
 
     prev = (T_fn_801B2C3C_prev *)NULL;
-    for (e = (T_fn_801B2C3C_prev *)((void *)arg0->f180); e != NULL; e = e->f0) {
+    for (e = (T_fn_801B2C3C_prev *)(arg0->f180); e != NULL; e = e->f0) {
         if (e->f4 == arg1) {
             if (arg1 == arg2) {
                 if (prev != NULL) {
@@ -1049,7 +1049,7 @@ s32 fn_801B2C3C(Obj803FB980 *arg0, s32 arg1, s32 arg2) {
     if (temp_r3 == NULL) {
         return 0;
     }
-    temp_r3->f0 = (T_fn_801B2C3C_prev *)((void *)arg0->f180);
+    temp_r3->f0 = (T_fn_801B2C3C_prev *)(arg0->f180);
     temp_r3->f4 = arg1;
     temp_r3->f8 = arg2;
     arg0->f180 = (s32)(temp_r3);

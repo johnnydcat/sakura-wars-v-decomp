@@ -6,11 +6,6 @@
 #include "cls/Obj80406808.h"
 #include "cls/S801B3040.h"
 /* structs of this unit (struct conversion, hgen) */
-/* Obj80406E20_f8C: object pointed to by Obj80406E20.f8C (pointee struct, s52) */
-#define Obj80406E20_f8C_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4;
-typedef struct Obj80406E20_f8C { Obj80406E20_f8C_MEMBERS } Obj80406E20_f8C;
 #include "cls/S801C19C8.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
@@ -176,7 +171,7 @@ s32 fn_800FC034(Obj803F9958 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *result;
 
     temp_r6 = arg0->f4CC;
-    if ((u32) ((Obj80406E20_f8C *)arg0->f8C)->f4 == (u32) arg0 &&
+    if ((u32) arg0->f8C->f4 == (u32) arg0 &&
         ((T_lbl_8056FFBC *)((void *) lbl_8056FFBC))->f10 != 2) {
         if ((u32) (arg1 - 3) <= 3U || arg1 == 9) {
             arg0->f4CC = 0x182B8;
@@ -213,7 +208,7 @@ s32 fn_800FC034(Obj803F9958 *arg0, s32 arg1, s32 arg2, s32 arg3) {
             }
             result = fn_801B3700(arg0, var_r4, 0x2B5C, 1);
             if (result != NULL) {
-                fn_801B3040(result, ((Obj80406E20 *)arg0->f46C)->f90, -1);
+                fn_801B3040(result, arg0->f46C->f90, -1);
             }
         }
     }
@@ -288,15 +283,15 @@ void fn_800FC24C(Obj803F9958 *arg0) {
         }
         switch (arg0->f94) {
         case 0x3EF:
-            fn_801B3040(p, ((Obj80406E20 *)arg0->f46C)->f90, -1);
+            fn_801B3040(p, arg0->f46C->f90, -1);
             fn_801B4074((s32)arg0, 0x28, 0xA, 1);
             break;
         case 0x3F1:
-            fn_801B3040(p, ((Obj80406E20 *)arg0->f46C)->f90, -1);
+            fn_801B3040(p, arg0->f46C->f90, -1);
             fn_801B4074((s32)arg0, 0x28, 0x14, 1);
             break;
         case 0x3F2:
-            fn_801B3040(p, ((Obj80406E20 *)arg0->f46C)->f90, -1);
+            fn_801B3040(p, arg0->f46C->f90, -1);
             fn_801B4074((s32)arg0, 0x28, 0x1E, 1);
             break;
         }

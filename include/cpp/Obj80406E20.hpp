@@ -49,6 +49,9 @@ struct Obj80406E20V : Obj803DFE00V, Sub34V {
     virtual s32 m801BDD0C(void *);                          /* 52 */
     virtual s32 m800F02E4(void *);                          /* 53: buffer, pairs with 51 */
     virtual s32 m800F054C(void *);                          /* 54: buffer, pairs with 52 */
+    /* the data from 0x38 (after Obj803DFE00V, 0x34 bytes, and the Sub34V vptr at 0x34), as in the cls struct */
+    Obj80406E20_HEAD38_MEMBERS
+    Obj80406E20_TAIL_MEMBERS
 };
 #endif
 #endif

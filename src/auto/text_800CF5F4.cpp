@@ -114,22 +114,19 @@ M2C_UNK fn_8000CD34(s32, s32, s32);
 
 s32 fn_8000B214(s32, s32);
 
-typedef struct Triple {
-    s32 w[3]; /* {0, -1, fn}: a pointer to member; the array member makes C++ block-copy it like C */
-} Triple;
 
 void fn_800CF910(Obj803ED028 *); void fn_800CF984(Obj803ED028 *); void fn_800CFB4C(Obj803ED028 *);
 
 void fn_800D0180(Obj803ED028 *);
 void fn_800CF81C(Obj803ED028 *);
-Triple lbl_803ECFA0={0,-1,(s32)fn_800CF81C};
-Triple lbl_803ECFAC={0,-1,(s32)fn_800CF910};
-Triple lbl_803ECFB8={0,-1,(s32)fn_800CF984};
-Triple lbl_803ECFC4={0,-1,(s32)fn_800CFB4C};
-static Triple stateCFB4C_4={0,-1,(s32)fn_800D0180};
-static Triple stateCFB4C_5={0,-1,(s32)fn_800D0180};
-static Triple stateCFB4C_6={0,-1,(s32)fn_800D0180};
-Triple lbl_803ECFF4={0,-1,(s32)fn_800CF910};
+Obj803ED438_Ptmf lbl_803ECFA0={0,-1,(s32)fn_800CF81C};
+Obj803ED438_Ptmf lbl_803ECFAC={0,-1,(s32)fn_800CF910};
+Obj803ED438_Ptmf lbl_803ECFB8={0,-1,(s32)fn_800CF984};
+Obj803ED438_Ptmf lbl_803ECFC4={0,-1,(s32)fn_800CFB4C};
+static Obj803ED438_Ptmf stateCFB4C_4={0,-1,(s32)fn_800D0180};
+static Obj803ED438_Ptmf stateCFB4C_5={0,-1,(s32)fn_800D0180};
+static Obj803ED438_Ptmf stateCFB4C_6={0,-1,(s32)fn_800D0180};
+Obj803ED438_Ptmf lbl_803ECFF4={0,-1,(s32)fn_800CF910};
 
 void *fn_8000A7C0(void *,void *,s32,const char *,const char *,s32);
 void fn_8000B440(void *,s32);
@@ -154,14 +151,14 @@ void fn_8037A3D8(void *);
 void fn_8037A3FC(void *, s32, s32, s32);
 s32 fn_8037A468(void *);
 
-typedef struct Vfn_800CF5F4_arg0 { u8 p0[0x34]; Triple f34; } Vfn_800CF5F4_arg0;
+typedef struct Vfn_800CF5F4_arg0 { u8 p0[0x34]; Obj803ED438_Ptmf f34; } Vfn_800CF5F4_arg0;
 void *fn_800CF5F4(Obj803ED028 *arg0,void *arg1,s32 arg2) {
  void *fn_800D7E74(void *,s32);
  void fn_800D02A8(Obj803ED028 *);
  void *fn_8000D760(s32);
  void *fn_8001480C(void *,s32);
  extern u32 lbl_803ED028[];
- extern Triple lbl_803ECFA0;
+ extern Obj803ED438_Ptmf lbl_803ECFA0;
  
  void *fn_800D88EC(void);
  Obj803DFCB0 *p;
@@ -186,7 +183,7 @@ void *fn_800CF5F4(Obj803ED028 *arg0,void *arg1,s32 arg2) {
  p->f34=10.0f;
  arg0->f58->f1B0=fn_800D88EC();
  arg0->f40=1;
- ((Vfn_800CF5F4_arg0 *)arg0)->f34 = *&lbl_803ECFA0;
+ arg0->f34 = *&lbl_803ECFA0;
  arg0->f4C=0;
  arg0->f4|=0x80000000;
  return arg0;
@@ -233,7 +230,7 @@ case 1:
 if(((Obj803ED028_f60 *)arg0->f60)->f4&0x20000000) {
 arg0->f64=((Obj803ED028_f60 *)arg0->f60)->f64;
 arg0->f4|=0x20000000;
-((Vfn_800CF5F4_arg0 *)arg0)->f34=lbl_803ECFAC;
+arg0->f34=lbl_803ECFAC;
 arg0->f4C=0;
 }
 break;
@@ -241,7 +238,7 @@ break;
 }
 
 void fn_800CF910(Obj803ED028 *arg0) {
- extern Triple lbl_803ECFB8;
+ extern Obj803ED438_Ptmf lbl_803ECFB8;
  s32 flags;
  s32 state=arg0->f4C;
  switch(state) {
@@ -253,7 +250,7 @@ void fn_800CF910(Obj803ED028 *arg0) {
  case 1:
  if(((volatile Obj803ED028 *)arg0)->f4&0x10000000) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
  arg0->f4|=0x80000000;
- ((Vfn_800CF5F4_arg0 *)arg0)->f34=lbl_803ECFB8;
+ arg0->f34=lbl_803ECFB8;
  arg0->f4C=0;
  }
  return;
@@ -262,7 +259,7 @@ void fn_800CF910(Obj803ED028 *arg0) {
 
 void fn_800CF984(Obj803ED028 *arg0) {
 
-extern Triple lbl_803ECFC4;
+extern Obj803ED438_Ptmf lbl_803ECFC4;
 VEntry *p;
 switch(arg0->f4C) {
 case 0:
@@ -283,7 +280,7 @@ case 2:
 fn_8001B480((s32)arg0->f68,3,1,1);fn_800D125C((S800D125C *)arg0,1);
 arg0->f44=15.0f;arg0->f4C++;break;
 case 3:
-((Vfn_800CF5F4_arg0 *)arg0)->f34=lbl_803ECFC4;arg0->f4C=0;break;
+arg0->f34=lbl_803ECFC4;arg0->f4C=0;break;
 }
 }
 
@@ -321,9 +318,9 @@ void fn_800CFB4C(Obj803ED028 *arg0) {
     void *fn_800D861C(void *, s32);
     extern s32 lbl_8056FEA8;
 
-    extern Triple stateCFB4C_4;
-    extern Triple stateCFB4C_5;
-    extern Triple stateCFB4C_6;
+    extern Obj803ED438_Ptmf stateCFB4C_4;
+    extern Obj803ED438_Ptmf stateCFB4C_5;
+    extern Obj803ED438_Ptmf stateCFB4C_6;
     s32 dir;
     s32 v;
     s32 saved;
@@ -557,10 +554,10 @@ void fn_800CFB4C(Obj803ED028 *arg0) {
 }
 #pragma pop
 
-typedef struct Vfn_800D0180_arg0 { u8 p0[0x4]; TaskFlags f4; u8 p8[0x2C]; Triple f34; } Vfn_800D0180_arg0;
+typedef struct Vfn_800D0180_arg0 { u8 p0[0x4]; TaskFlags f4; u8 p8[0x2C]; Obj803ED438_Ptmf f34; } Vfn_800D0180_arg0;
 void fn_800D0180(Obj803ED028 *arg0) {
 
-extern Triple lbl_803ECFF4;
+extern Obj803ED438_Ptmf lbl_803ECFF4;
 VObj4 *p; Vfn_800D0180_arg0 *obj = (Vfn_800D0180_arg0 *)arg0;
 switch(arg0->f4C) {
 case 0:
@@ -762,7 +759,7 @@ if (__rlwnm(1, __cntlzw(node->f34),31,31)) value=-1;
 else value=((Vfn_800D1594_0 *)(fn_800D85C8(node,node->f1C)))->f14;
 switch(arg1) {
 case 0:
-obj=(VEntry *)(((void*)arg0->f68));
+obj=(VEntry *)((arg0->f68));
 obj->v03(4,1);
 fn_8001B480((s32)arg0->f68,4,1,0);
 break;
@@ -993,7 +990,7 @@ list=arg0->f50;
 if(list->f34<=0) e=0;
 else e=(Obj803ED3F0 *)fn_800D861C(list,6);
 fn_800D82F8(e,fn_800D8640(e,fn_80009A94()));
-for(p=(S800D85C8 *)(((void *)e->f30));p;p=p->f3C) (p)->f18=fn_80009B5C(p->f14);
+for(p=(S800D85C8 *)((e->f30));p;p=p->f3C) (p)->f18=fn_80009B5C(p->f14);
 }
 
 void fn_80009360(s32);

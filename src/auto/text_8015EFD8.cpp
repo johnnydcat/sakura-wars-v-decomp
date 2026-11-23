@@ -832,14 +832,14 @@ s32 mode,color,index,n,resource,kind=0;
 T_lbl_8056FFBC_f68 *current; Obj80403420 *p; T_fn_80160744_q *q;
 current=lbl_8056FFBC->f68;
 arg0->f4 &= ~2;
-if(!current || !(p=(Obj80403420 *)(((void *)arg0->f198)))) return;
+if(!current || !(p=(Obj80403420 *)((arg0->f198)))) return;
 if(current->f3B4==1) { bool valid=fn_801CC084(p->f94)==0; if(!valid) return; }
 mode=arg0->f19C;
 switch(mode) {
 case 0:
 q=(T_fn_80160744_q *)fn_8000FBB0(1);
 vec=*&lbl_8056B6A0;
-p=(Obj80403420 *)(((void *)arg0->f198));
+p=(Obj80403420 *)((arg0->f198));
 fn_801C8D28(p);
 resource=q->f28;
 fn_8036EEEC(resource,fn_8035EB38(q->f24), (u8*)p+0x29C,&vec);
@@ -908,7 +908,7 @@ colors=*(const UIInitColors*)lbl_803C0608;
 fn_800B7980(((void *)((T_8015EFD8_17 *)arg0->f70)->f0),colors.v,colors.v+2,colors.v+4,colors.v+6);
 ((T_8015EFD8_18 *)arg0->f68)->f0->f1C=((T_8015EFD8_17 *)arg0->f70)->f0;
 ((T_8015EFD8_18 *)arg0->f68)->f4->f1C=((T_8015EFD8_17 *)arg0->f70)->f0;
-p=(Obj80403420 *)(((void *)arg0->f198));
+p=(Obj80403420 *)((arg0->f198));
 n=((T80160744_p *)p)->f6C;
 if(n<=0) ratio=0.0f;
 else { s32 total=((T80160744_p *)p)->f6E;denom=fn_80381560(n);ratio=fn_80381560(total)/denom;
@@ -916,7 +916,7 @@ if(ratio>1.0f)ratio=1.0f;
 if(ratio<0.0f)ratio=0.0f;
 }
 fn_8015D1F0(((T_8015EFD8_18 *)arg0->f68)->f0,0xC9,((void *)arg0->f198),ratio);
-p=(Obj80403420 *)(((void *)arg0->f198));
+p=(Obj80403420 *)((arg0->f198));
 n=((T80160744_p *)p)->f72;
 if(n<=0) ratio=0.0f;
 else { s32 total=((T80160744_p *)p)->f74;denom=fn_80381560(n);ratio=fn_80381560(total)/denom;

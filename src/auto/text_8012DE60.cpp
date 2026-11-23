@@ -890,12 +890,12 @@ void *fn_8012EAAC(Obj803FEF5C *arg0, void *arg1, s32 arg2) {
         if (temp->f18 == 0) {
             f31 = lbl_80572BDC + fn_8039E128(lbl_80572BE0);
             fn_8039EBFC(&arg0->f38, (void *) temp, 0x10);
-            ((Obj803FEF5C_8012DE60 *)arg0)->f3C = ((Obj803FEF5C_8012DE60 *)arg0)->f3C + f31;
+            arg0->f3C_f = arg0->f3C_f + f31;
             mgr = (T8012EAAC_mgr *)arg0->f2C;
-            mgr->fBC = ((Obj803FEF5C_8012DE60 *)arg0)->f38;
-            mgr->fC0 = ((Obj803FEF5C_8012DE60 *)arg0)->f3C;
-            mgr->fC4 = ((Obj803FEF5C_8012DE60 *)arg0)->f40;
-            mgr->fC8 = ((Obj803FEF5C_8012DE60 *)arg0)->f44;
+            mgr->fBC = arg0->f38_f;
+            mgr->fC0 = arg0->f3C_f;
+            mgr->fC4 = arg0->f40_f;
+            mgr->fC8 = arg0->f44_f;
             mgr->fA4 |= 0x02000000;
             mgr->fB0 |= 0x40;
             fn_801C8D28(arg0->f2C);
@@ -908,13 +908,13 @@ void *fn_8012EAAC(Obj803FEF5C *arg0, void *arg1, s32 arg2) {
             if (type == 3) goto case3;
             goto done;
         case1:
-            ((Obj803FEF5C_8012DE60 *)arg0)->f58 = lbl_80572BCC;
+            arg0->f58_f = lbl_80572BCC;
             goto done;
         case2:
-            ((Obj803FEF5C_8012DE60 *)arg0)->f58 = lbl_80572BE4;
+            arg0->f58_f = lbl_80572BE4;
             goto done;
         case3:
-            ((Obj803FEF5C_8012DE60 *)arg0)->f58 = lbl_80572BE8;
+            arg0->f58_f = lbl_80572BE8;
             goto done;
         done:
             break;

@@ -223,7 +223,7 @@ for(i=0;i<4;i++){
 value=0;
 index=arg0->f26C+i;
 if(i+arg0->f260*4<arg0->f268){
-p=(T800E74D4_p *)((void *)arg0->f25C);
+p=(T800E74D4_p *)(arg0->f25C);
 if(index<=7)value=(p->f98[index]);else value=0;
 }
 if(value==0){

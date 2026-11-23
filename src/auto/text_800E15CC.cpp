@@ -75,13 +75,8 @@ void *fn_8001787C(s32);
 M2C_UNK fn_80017824(void *, s32);
 M2C_UNK fn_80017884(void *);
 
-typedef struct Triple {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-} Triple;
 
-extern Triple lbl_803ECFAC;
+extern Obj803ED438_Ptmf lbl_803ECFAC;
 
 s32 fn_800A6B60(void);
 

@@ -1271,7 +1271,7 @@ u8 *fn_803AB86C(Obj80439F30 *arg0, T_fn_803AB86C_arg1 *arg1) {
     }
     arg0->f30 = (s32)arg1;
     arg0->f14 = (void *)(++arg1->f14);
-    owner = (T_fn_803AB86C_arg0_f30 *)(((u8 *)arg0->f30));
+    owner = (T_fn_803AB86C_arg0_f30 *)((arg0->f30));
     tail = (T803AE6B4_p *)(((u8 *)owner->f18));
     if (tail == NULL) {
         arg0->f28 = (s32)NULL;
@@ -1342,13 +1342,13 @@ extern "C" void *fn_803ABA38(Obj80439F30 *arg0, s32 arg1) {
  if (!(node->f18&0x80000000)) ((VNode *)node)->onRemove();
  delete (VNode *)node; node=next;
  }
- prev=(T803ABA38_prev *)(((void *)arg0->f28));
+ prev=(T803ABA38_prev *)((arg0->f28));
  arg0->f20=(s32)NULL;
  if((s32)prev != 0) {
  if(prev->f20==arg0) (prev)->f20=((void *)arg0->f24);
  else prev->f24=((void *)arg0->f24);
  } else ((V_fn_803ABA38_arg0_f30 *)arg0->f30)->f18=((void *)arg0->f24);
- after=(T_fn_803ABA38_after *)(((void *)arg0->f24));
+ after=(T_fn_803ABA38_after *)((arg0->f24));
  if((s32)after != 0) after->f28=((void *)arg0->f28);
  if((s32)arg0 != 0) {
  arg0->f10=lbl_803DF4E0;

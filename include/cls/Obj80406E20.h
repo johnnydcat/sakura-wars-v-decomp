@@ -2,11 +2,18 @@
 #define CLS_OBJ80406E20_H
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj803EC3F8.h"
+#include "cls/S8019F284.h"
+#include "cls/Obj803E70C4.h"
+#include "cls/Obj80438A40.h"
 /* Obj80406E20: vtable lbl_80406E20 (auto/text_801BD224.cpp); ctor/dtor fn_801A3E10; base Obj803DFE00 */
 /* Obj80406E20_HEAD_MEMBERS: the members of the actor base, 0x0-0x4CC */
 #define Obj80406E20_HEAD_MEMBERS \
     Obj803DFE00_MEMBERS \
     void *f34; \
+    Obj80406E20_HEAD38_MEMBERS
+/* Obj80406E20_HEAD38_MEMBERS: the actor base's members from 0x38, after the second base's vptr at 0x34 (also the
+ * data of the C++ view Obj80406E20V, cpp/Obj80406E20.hpp) */
+#define Obj80406E20_HEAD38_MEMBERS \
     s32 f38; \
     u8 p3C[0x4]; \
     void *f40; \
@@ -36,7 +43,7 @@
     s16 f86; \
     s16 f88; \
     s16 f8A; \
-    void *f8C; \
+    struct S8019F284 *f8C; \
     s32 f90; \
     s32 f94; \
     s32 f98; \
@@ -143,14 +150,16 @@
     f32 f2A0; \
     f32 f2A4; \
     f32 f2A8; \
-    u8 p2AC[0xA4]; \
+    u8 p2AC[0x34]; \
+    struct Obj803E70C4 f2E0; \
     s32 f350; \
     u8 p354[0x4]; \
     s32 f358; \
     u8 p35C[0x4]; \
     s16 f360; \
     s16 f362; \
-    u8 p364[0x34]; \
+    u8 p364[0x4]; \
+    f32 f368[3][4]; \
     s32 f398; \
     s32 f39C; \
     f32 f3A0; \
@@ -178,7 +187,7 @@
     s32 f3F8; \
     s32 f3FC; \
     void *f400; \
-    u8 p404[0x30]; \
+    f32 f404[3][4]; \
     f32 f434; \
     f32 f438; \
     f32 f43C; \

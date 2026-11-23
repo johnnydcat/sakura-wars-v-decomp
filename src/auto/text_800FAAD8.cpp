@@ -6,11 +6,6 @@
 
 extern "C" {
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj803F94A4_f46C Obj803F94A4_f46C;
-#define Obj803F94A4_f46C_MEMBERS \
-    u8 p0[0x90]; \
-    s32 f90;
-struct Obj803F94A4_f46C { Obj803F94A4_f46C_MEMBERS };
 
 extern void *lbl_803F9450[];
 extern void *lbl_803F94A4[];
@@ -152,7 +147,7 @@ void *fn_800FAAD8(Obj803F94A4 *arg0) {
         }
     }
     p = fn_801B3700(arg0, var_r4, 0xEA60, 0);
-    fn_801B3040(p, ((Obj803F94A4_f46C *)arg0->f46C)->f90, -1);
+    fn_801B3040(p, arg0->f46C->f90, -1);
     return arg0;
 }
 

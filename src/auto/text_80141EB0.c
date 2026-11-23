@@ -185,7 +185,7 @@ s32 fn_80142058(Obj804011A0 *arg0, void *arg1, s32 a2, s32 a3, s32 a4) {
     arg0->f14 = w5.w[0];
     arg0->f18 = w5.w[1];
     for (j = 0, off = 0; j < arg0->f28; off += 0x20, j++) {
-        q = (T_fn_80142058_q *)(((u8 *)arg0->f24) + off);
+        q = (T_fn_80142058_q *)((arg0->f24) + off);
         w6.v = fn_803AD5E0(&arg0->f14, 0);
         arg0->f14 = w6.w[0];
         arg0->f18 = w6.w[1];
@@ -211,7 +211,7 @@ s32 fn_80142058(Obj804011A0 *arg0, void *arg1, s32 a2, s32 a3, s32 a4) {
     arg0->f14 = w7.w[0];
     arg0->f18 = w7.w[1];
     for (j = 0, offset.n = 0; j < arg0->f30; offset.n += 8, j++) {
-        q = (T_fn_80142058_q *)(((u8 *)arg0->f2C) + offset.n);
+        q = (T_fn_80142058_q *)((arg0->f2C) + offset.n);
         w8.v = fn_803AD5E0(&arg0->f14, 0);
         arg0->f14 = w8.w[0];
         arg0->f18 = w8.w[1];

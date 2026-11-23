@@ -169,16 +169,11 @@ typedef struct Vec12 {
     f32 z;
 } Vec12;
 
-typedef struct Triple {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-} Triple;
 typedef struct Obj803ECB3C {
     u8 p0[0x4];
     u32 f4;
     u8 p8[0x2C];
-    union { Triple f34; Vec12 f34_1; };
+    union { Obj803ED438_Ptmf f34; Vec12 f34_1; };
     u8 p40[0x4];
     f32 f44;
     u8 p48[0x4];
@@ -209,7 +204,7 @@ typedef struct Obj803ECB3C {
     s32 fBC[3];
 } Obj803ECB3C;
 
-extern Triple lbl_803ECFAC;
+extern Obj803ED438_Ptmf lbl_803ECFAC;
 
 extern Pmf lbl_803C9750;
 void *fn_8000D760(s32);
@@ -224,7 +219,7 @@ s32 fn_8037D2CC(s32,s32,s32);
 void *fn_8000A7C0(void *,void *,s32,const char *,const char *,s32);
 void fn_8000B440(void *,s32);
 
-static inline void SetStateDA7B8(StateObj34 *obj, const Triple *state) {
+static inline void SetStateDA7B8(StateObj34 *obj, const Obj803ED438_Ptmf *state) {
  typedef void (StateObj34::*State)();
  obj->state=*(const State*)state;
  obj->unk4C=0;
@@ -537,7 +532,7 @@ arg0->fBC=1;
 arg0->fC0=1;
 arg0->fC4=1;
 arg0->f40=1;
-*(Pmf *)&M2C_FIELD(arg0, Vec12 *, 0x34) = *(Pmf *)lbl_803ECB10;
+*(Pmf *)&arg0->f34 = *(Pmf *)lbl_803ECB10;
 arg0->f4C=0;
 arg0->f4|=0x80000000;
 return arg0;
@@ -608,7 +603,7 @@ void fn_800C8680(Obj803ECB10 *arg0) {
   arg0->f4C++;
   return;
  case 0x66:
-  if(((void*)arg0->f84)!=0 && ((void*)arg0->fA0)!=0) {
+  if((arg0->f84)!=0 && (arg0->fA0)!=0) {
    fn_8037D388(arg0->f84,arg0->fA0,0);
    arg0->fA0 = 0;
   }
@@ -659,7 +654,7 @@ void fn_800C8680(Obj803ECB10 *arg0) {
    w=arg0->f4;
    w|=0x20000000;
    arg0->f4=w;
-   *(Pmf *)&(M2C_FIELD(arg0,Triple*,0x34)) = lbl_803C9750;
+   *(Pmf *)&(arg0->f34) = lbl_803C9750;
    arg0->f4C=0;
   }
   break;
@@ -673,7 +668,7 @@ s32 a,b,count,direction,old,id;S800D85C8 *node;u32 flags;
 switch(arg0->f4C){
 case 0:if(((s32)arg0->fA8)){fn_800C91EC(arg0);arg0->f44=10.0f;}arg0->f4C++;break;
 case 1:
-if(arg0->f50==0 && arg0->f54==-1){SetStateDA7B8((StateObj34 *)arg0,(Triple *)&lbl_803C9750);break;}
+if(arg0->f50==0 && arg0->f54==-1){SetStateDA7B8((StateObj34 *)arg0,(Obj803ED438_Ptmf *)&lbl_803C9750);break;}
 arg0->f4C++;break;
 case 2:
 if(arg0->f58){
@@ -684,7 +679,7 @@ case 3:if(!arg0->f58){fn_800C93A0(arg0);arg0->f44=15.0f;}arg0->f4C++;break;
 case 4:fn_800C9640(arg0);arg0->f44=15.0f;arg0->f4C++;break;
 case 5:
 node=(S800D85C8 *)arg0->f68;count=(s32)node->f34;count=count<=0?0:count;
-if(!count){fn_8001788C((s32)arg0,(void*)(lbl_803B9B58+0x1b),arg0->f54);SetStateDA7B8((StateObj34 *)arg0,(Triple *)&lbl_803C9750);break;}
+if(!count){fn_8001788C((s32)arg0,(void*)(lbl_803B9B58+0x1b),arg0->f54);SetStateDA7B8((StateObj34 *)arg0,(Obj803ED438_Ptmf *)&lbl_803C9750);break;}
 switch(arg0->f50){
 case 0:arg0->f7C=fn_800B0A58(arg0->fA4,((u32)arg0->f54),22,0)!=0;break;
 case 1:case 2:case 3:case 4:arg0->f7C=1;break;
@@ -706,7 +701,7 @@ fn_800C9B68(arg0);arg0->f44=10.0f;arg0->f4C++;break;}
 direction=0;flags=arg0->f80->f64;if(flags&0x10000000)direction=-1;if(flags&0x20000000)direction++;
 node=(S800D85C8 *)arg0->f68;count=(s32)node->f34;count=count<=0?0:count;
 if(count>=2 && direction){old=node->f1C;fn_800D8434(node,direction);if(old!=arg0->f68->f1C){fn_800C9C98(arg0);}arg0->f44=6.0f;}break;
-case 7:lbl_80570B6C &= 0x10;SetStateDA7B8((StateObj34 *)arg0,(Triple *)&lbl_803C9750);break;
+case 7:lbl_80570B6C &= 0x10;SetStateDA7B8((StateObj34 *)arg0,(Obj803ED438_Ptmf *)&lbl_803C9750);break;
 }
 }
 void *lbl_803ECB3C[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)fn_800C8A48 };

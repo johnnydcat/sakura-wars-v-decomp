@@ -28,15 +28,10 @@ typedef struct Obj803FAE50 { Obj803FAE50_MEMBERS } Obj803FAE50;
 typedef struct Obj803FAEB0 { Obj803FAEB0_MEMBERS } Obj803FAEB0;
 #include "cls/S801C19C8.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj803FAF10_f8C Obj803FAF10_f8C;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
-#define Obj803FAF10_f8C_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4;
-struct Obj803FAF10_f8C { Obj803FAF10_f8C_MEMBERS };
 #define T_lbl_8056FFBC_MEMBERS \
     u8 p0[0x10]; \
     s32 f10; \
@@ -246,7 +241,7 @@ void *fn_80106484(Obj803FAF10 *arg0) {
     arg0->f10 = ((u8 *)lbl_803FAF10);
     arg0->f34 = ((u8 *)lbl_803FAF10) + 0x38;
     arg0->f4CC = -1;
-    temp_r3 = (u8 *) arg0 + 0x404;
+    temp_r3 = arg0->f404;
     fn_8039E9C0(temp_r3, temp_r3, 0x8000);
     return arg0;
 }
@@ -273,7 +268,7 @@ s32 fn_801064E4(Obj803FAF10 *arg0, s32 arg1, s32 arg2, s32 arg3) {
         return 0;
     }
     temp_r6 = arg0->f4CC;
-    if ((u32) ((Obj803FAF10_f8C *)arg0->f8C)->f4 == (u32) arg0 &&
+    if ((u32) arg0->f8C->f4 == (u32) arg0 &&
         lbl_8056FFBC->f10 != 2) {
         if ((u32) (arg1 - 3) <= 3U || arg1 == 9) {
             arg0->f4CC = 0x182B8;

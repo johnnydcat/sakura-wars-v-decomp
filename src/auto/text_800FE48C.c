@@ -22,7 +22,6 @@ typedef struct T800FF550_owner { T800FF550_owner_MEMBERS } T800FF550_owner;
 typedef struct Obj803F9D28 { Obj803F9D28_MEMBERS } Obj803F9D28;
 #include "cls/Obj804070A8.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj803F9E68_f8C Obj803F9E68_f8C;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
@@ -33,10 +32,6 @@ typedef struct T_fn_800FE830_obj T_fn_800FE830_obj;
 typedef struct T_fn_800FE830_obj_f0 T_fn_800FE830_obj_f0;
 typedef struct T_fn_800FEA48_p T_fn_800FEA48_p;
 typedef struct T_fn_800FEBF4_list T_fn_800FEBF4_list;
-#define Obj803F9E68_f8C_MEMBERS \
-    u8 p0[0x4]; \
-    void *f4;
-struct Obj803F9E68_f8C { Obj803F9E68_f8C_MEMBERS };
 #define T_lbl_8056FFBC_MEMBERS \
     u8 p0[0x8]; \
     s32 f8; \
@@ -303,7 +298,7 @@ extern T_lbl_8056FFBC *lbl_8056FFBC;
 s32 old,value,allocated;u32 index;Obj803EC3F8_entry *entry; void *result; Obj803EC3F8 *table;
 if(arg0->f4&0x40000000)return 0;
 old=arg0->f4D4;
-if(((Obj803F9E68_f8C *)arg0->f8C)->f4==arg0 && lbl_8056FFBC->f10!=2) {
+if(arg0->f8C->f4==arg0 && lbl_8056FFBC->f10!=2) {
 if((u32)(arg1-3)<=3U || arg1==9)arg0->f4D4=0x182b8;
 else arg0->f4D4=-1;
 }else arg0->f4D4=-1;
@@ -705,7 +700,7 @@ void fn_800FF260(Obj803F9DB0 *arg0) {
     
     fn_80192CA0(arg0);
     if (arg0->f78 != 0) {
-        fn_800FED64((void *)arg0->f4C, 1);
+        fn_800FED64(arg0->f4C, 1);
     }
 }
 

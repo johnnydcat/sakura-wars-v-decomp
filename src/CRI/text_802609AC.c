@@ -2727,7 +2727,7 @@ void fn_8026B214(S80256B18 *arg0, void **arg1, void *arg2, s16 arg3) {
     t27=arg0->fBE8;
     arg0->fD48=arg0->fB50;
     t26=arg0->fBEC;
-    ((V_fn_8026B214_arg1 *)*arg1)->f18(arg1,1,0x7FFFFFFF,(u8*)arg0+0xD2C);
+    ((V_fn_8026B214_arg1 *)*arg1)->f18(arg1,1,0x7FFFFFFF,&arg0->fD2C);
     addr=arg0->fD2C;
     aligned=(u32*)(addr&~3);
     bits=(addr-(u32)aligned)*8;
@@ -2779,8 +2779,8 @@ void fn_8026B214(S80256B18 *arg0, void **arg1, void *arg2, s16 arg3) {
     }
     mask=bits&7;
     arg0->fD34=mask;
-    SJ_SplitChunk((BufRange*)((u8*)arg0+0xD2C),((u32)p+((bits-mask+7)>>3)-8)-arg0->fD2C,(BufRange*)((u8*)arg0+0xD2C),&sp8);
-    ((V_fn_8026B214_arg1 *)*arg1)->f20(arg1,0,(u8*)arg0+0xD2C);
+    SJ_SplitChunk((BufRange*)(&arg0->fD2C),((u32)p+((bits-mask+7)>>3)-8)-arg0->fD2C,(BufRange*)(&arg0->fD2C),&sp8);
+    ((V_fn_8026B214_arg1 *)*arg1)->f20(arg1,0,&arg0->fD2C);
     ((V_fn_8026B214_arg1 *)*arg1)->f1C(arg1,1,&sp8);
     ((V_fn_8026B214_arg0 *)arg0)->fC60(arg0,arg1);
     if(arg0->fCD8>=arg0->fCE4) ((s32 *)arg2)[5]=1;
