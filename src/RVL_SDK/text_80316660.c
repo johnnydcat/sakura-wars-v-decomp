@@ -1,28 +1,28 @@
 /* Functions from 0x80316660 to 0x80316E84, split off text_80302D10.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S803169A0_gx: first parameter of pointer type inferred from use (tinf): fn_803169A0:gx, pointer type inferred from use (tinf): fn_803169F0:gx, pointer type inferred from use (tinf): fn_80316A20:gx, pointer type inferred from use (tinf): fn_80316B70:gx */
+/* S803169A0_gx: first parameter of pointer type inferred from use (tinf): GXSetBlendMode:gx, pointer type inferred from use (tinf): GXSetColorUpdate:gx, pointer type inferred from use (tinf): GXSetAlphaUpdate:gx, pointer type inferred from use (tinf): GXSetDither:gx */
 #define S803169A0_gx_MEMBERS \
     u8 p0[0x2]; \
     u16 f2; \
     u8 p4[0x21C]; \
     u32 f220;
 typedef struct S803169A0_gx { S803169A0_gx_MEMBERS } S803169A0_gx;
-/* S80316A50_gx: pointer type inferred from use (tinf): fn_80316A50:gx */
+/* S80316A50_gx: pointer type inferred from use (tinf): GXSetZMode:gx */
 #define S80316A50_gx_MEMBERS \
     u8 p0[0x2]; \
     u16 f2; \
     u8 p4[0x224]; \
     u32 f228;
 typedef struct S80316A50_gx { S80316A50_gx_MEMBERS } S80316A50_gx;
-/* S80316A90_gx: pointer type inferred from use (tinf): fn_80316A90:gx */
+/* S80316A90_gx: pointer type inferred from use (tinf): GXSetZCompLoc:gx */
 #define S80316A90_gx_MEMBERS \
     u8 p0[0x2]; \
     u16 f2; \
     u8 p4[0x228]; \
     u32 f22C;
 typedef struct S80316A90_gx { S80316A90_gx_MEMBERS } S80316A90_gx;
-/* S80316AC0_gx: pointer type inferred from use (tinf): fn_80316AC0:gx */
+/* S80316AC0_gx: pointer type inferred from use (tinf): GXSetPixelFmt:gx */
 #define S80316AC0_gx_MEMBERS \
     u8 p0[0x2]; \
     u16 f2; \
@@ -35,14 +35,14 @@ typedef struct S80316A90_gx { S80316A90_gx_MEMBERS } S80316A90_gx;
     u8 p258[0x3A4]; \
     u32 f5FC;
 typedef struct S80316AC0_gx { S80316AC0_gx_MEMBERS } S80316AC0_gx;
-/* S80316BC0_gx: pointer type inferred from use (tinf): fn_80316BC0:gx */
+/* S80316BC0_gx: pointer type inferred from use (tinf): GXSetDstAlpha:gx */
 #define S80316BC0_gx_MEMBERS \
     u8 p0[0x2]; \
     u16 f2; \
     u8 p4[0x220]; \
     u32 f224;
 typedef struct S80316BC0_gx { S80316BC0_gx_MEMBERS } S80316BC0_gx;
-/* S80316CA0_fifo: pointer type inferred from use (tinf): fn_80316CA0:fifo */
+/* S80316CA0_fifo: pointer type inferred from use (tinf): GXBeginDisplayList:fifo */
 #define S80316CA0_fifo_MEMBERS \
     s32 f0; \
     s32 f4; \
@@ -52,7 +52,7 @@ typedef struct S80316BC0_gx { S80316BC0_gx_MEMBERS } S80316BC0_gx;
     s32 f18; \
     s32 f1C;
 typedef struct S80316CA0_fifo { S80316CA0_fifo_MEMBERS } S80316CA0_fifo;
-/* S80316CA0_gx: pointer type inferred from use (tinf): fn_80316CA0:gx */
+/* S80316CA0_gx: pointer type inferred from use (tinf): GXBeginDisplayList:gx */
 #define S80316CA0_gx_MEMBERS \
     u8 p0[0x5F8]; \
     u8 f5F8; \
@@ -60,18 +60,18 @@ typedef struct S80316CA0_fifo { S80316CA0_fifo_MEMBERS } S80316CA0_fifo;
     u8 p5FA[0x2]; \
     s32 f5FC;
 typedef struct S80316CA0_gx { S80316CA0_gx_MEMBERS } S80316CA0_gx;
-/* S80316D60_gx: pointer type inferred from use (tinf): fn_80316D60:gx */
+/* S80316D60_gx: pointer type inferred from use (tinf): GXEndDisplayList:gx */
 #define S80316D60_gx_MEMBERS \
     u8 p0[0x5F8]; \
     u8 f5F8; \
     u8 f5F9;
 typedef struct S80316D60_gx { S80316D60_gx_MEMBERS } S80316D60_gx;
-/* S80316D60_gx2: pointer type inferred from use (tinf): fn_80316D60:gx2 */
+/* S80316D60_gx2: pointer type inferred from use (tinf): GXEndDisplayList:gx2 */
 #define S80316D60_gx2_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
 typedef struct S80316D60_gx2 { S80316D60_gx2_MEMBERS } S80316D60_gx2;
-/* S80316E10_gx: pointer type inferred from use (tinf): fn_80316E10:gx */
+/* S80316E10_gx: pointer type inferred from use (tinf): GXCallDisplayList:gx */
 #define S80316E10_gx_MEMBERS \
     s32 f0; \
     u8 p4[0x5F8]; \
@@ -85,7 +85,7 @@ extern GXDataPointer const __GXData;
 
 volatile s32 __EXITimeBase[0x1000] : 0x80000000;
 
-static u8 lbl_804E6AA8[0x80];
+static u8 DisplayListFifo[0x80];
 static u8 lbl_804E6B28[0x600];
 static u8 lbl_804E7128[0x80];
 
@@ -94,14 +94,14 @@ volatile u32 __EXIStore[16] : 0xCD006800;
 
 void GXSetCPUFifo(void *arg0);
 
-s32 fn_80312060(void *arg0);
+s32 GXGetCPUFifo(void *arg0);
 
-s32 fn_803120F0(void *arg0);
+s32 GXGetFifoCount(void *arg0);
 
-u8 fn_80312100(void *arg0);
+u8 GXGetFifoWrap(void *arg0);
 
-void fn_80312F50(void);
-void fn_80312FB0(void);
+void GXFlush(void);
+void GXResetWriteGatherPipe(void);
 
 void __GXSetDirtyState(void);
 
@@ -113,7 +113,7 @@ typedef struct T_fn_80316660___GXData {
     u8 pad0[0x2];
     u16 f2;
 } T_fn_80316660___GXData;
-void fn_80316660(u32 arg0, u32 *arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3)
+void GXSetFog(u32 arg0, u32 *arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3)
 {
   u32 __cvt_fp2unsigned(f32);
 
@@ -215,7 +215,7 @@ typedef struct T_fn_80316890___GXData {
     u8 pad0[0x2];
     u16 f2;
 } T_fn_80316890___GXData;
-void fn_80316890(s32 arg0,s32 arg1,const u16 * __restrict arg2){
+void GXSetFogRangeAdj(s32 arg0,s32 arg1,const u16 * __restrict arg2){
 
 u32 reg;
 if(arg0){
@@ -238,7 +238,7 @@ reg=__rlwimi(reg,0xE8,24,0,7);
 ((T_fn_80316890___GXData *)__GXData)->f2=0;
 }
 
-void fn_803169A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void GXSetBlendMode(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern GXDataPointer const __GXData;
     S803169A0_gx *gx = __GXData;
     u32 reg = gx->f220;
@@ -255,7 +255,7 @@ void fn_803169A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     gx->f2 = 0;
 }
 
-void fn_803169F0(u32 arg0) {
+void GXSetColorUpdate(u32 arg0) {
     extern GXDataPointer const __GXData;
     S803169A0_gx *gx = __GXData;
     u32 reg = gx->f220;
@@ -267,7 +267,7 @@ void fn_803169F0(u32 arg0) {
     gx->f2 = 0;
 }
 
-void fn_80316A20(s32 arg0) {
+void GXSetAlphaUpdate(s32 arg0) {
     extern GXDataPointer const __GXData;
     S803169A0_gx *gx = __GXData;
     u32 reg = gx->f220;
@@ -279,7 +279,7 @@ void fn_80316A20(s32 arg0) {
     gx->f2 = 0;
 }
 
-void fn_80316A50(s32 arg0, s32 arg1, s32 arg2) {
+void GXSetZMode(s32 arg0, s32 arg1, s32 arg2) {
     extern GXDataPointer const __GXData;
     S80316A50_gx *gx = __GXData;
     u32 reg = gx->f228;
@@ -293,7 +293,7 @@ void fn_80316A50(s32 arg0, s32 arg1, s32 arg2) {
     gx->f2 = 0;
 }
 
-void fn_80316A90(u32 arg0) {
+void GXSetZCompLoc(u32 arg0) {
     extern GXDataPointer const __GXData;
     S80316A90_gx *gx = __GXData;
 
@@ -305,7 +305,7 @@ void fn_80316A90(u32 arg0) {
 
 static u32 lbl_804227A8[8] = {0, 1, 2, 3, 4, 4, 4, 5};
 
-void fn_80316AC0(s32 arg0, s32 arg1) {
+void GXSetPixelFmt(s32 arg0, s32 arg1) {
 extern GXDataPointer const __GXData;
 u32 old, reg, format;
 u32 *gx=(u32*)__GXData;
@@ -328,7 +328,7 @@ if(lbl_804227A8[arg0]==4){
 ((S80316AC0_gx *)gx)->f2=0;
 }
 
-M2C_UNK fn_80316B70(M2C_UNK arg0) {
+M2C_UNK GXSetDither(M2C_UNK arg0) {
     extern GXDataPointer const __GXData;
     S803169A0_gx *gx = __GXData;
     u32 reg = __rlwimi(gx->f220, arg0, 2, 29, 29);
@@ -343,12 +343,12 @@ typedef struct T_fn_80316BA0___GXData {
     u8 pad0[0x220];
     u32 f220;
 } T_fn_80316BA0___GXData;
-void fn_80316BA0(s8 *arg0){
+void GXGetDither(s8 *arg0){
  extern GXDataPointer const __GXData;
  *arg0=(((T_fn_80316BA0___GXData *)__GXData)->f220>>2)&1;
 }
 
-M2C_UNK fn_80316BC0(M2C_UNK arg0, M2C_UNK arg1) {
+M2C_UNK GXSetDstAlpha(M2C_UNK arg0, M2C_UNK arg1) {
     extern GXDataPointer const __GXData;
     S80316BC0_gx *gx = __GXData;
     u32 reg = gx->f224;
@@ -365,7 +365,7 @@ typedef struct T_fn_80316BF0___GXData {
     u8 pad0[0x2];
     u16 f2;
 } T_fn_80316BF0___GXData;
-void fn_80316BF0(s32 arg0, s32 arg1) {
+void GXSetFieldMask(s32 arg0, s32 arg1) {
 
     u32 reg = 0;
 
@@ -381,7 +381,7 @@ typedef struct T_fn_80316C30___GXData {
     u8 pad0[0x7C];
     u32 f7C;
 } T_fn_80316C30___GXData;
-void fn_80316C30(u32 arg0, u32 arg1) {
+void GXSetFieldMode(u32 arg0, u32 arg1) {
 
     void __GXFlushTextureState(void);
 
@@ -394,10 +394,10 @@ void fn_80316C30(u32 arg0, u32 arg1) {
     __GXFlushTextureState();
 }
 
-void fn_80316CA0(s32 arg0, s32 arg1) {
-    void fn_80312F50(void);
-    M2C_UNK fn_80312060(void *);
-    void fn_80312FB0(void);
+void GXBeginDisplayList(s32 arg0, s32 arg1) {
+    void GXFlush(void);
+    M2C_UNK GXGetCPUFifo(void *);
+    void GXResetWriteGatherPipe(void);
     void __GXSetDirtyState(void);
     void GXSetCPUFifo(void *);
     void *memcpy(void *, const void *, u32);
@@ -406,7 +406,7 @@ void fn_80316CA0(s32 arg0, s32 arg1) {
     S80316CA0_fifo *fifo;
 
     gx = (S80316CA0_gx *)__GXData;
-    fifo = (S80316CA0_fifo *)lbl_804E6AA8;
+    fifo = (S80316CA0_fifo *)DisplayListFifo;
     if (gx->f5FC != 0) {
         __GXSetDirtyState();
     }
@@ -420,16 +420,16 @@ void fn_80316CA0(s32 arg0, s32 arg1) {
     fifo->f14 = arg0;
     fifo->f18 = arg0;
     gx->f5F8 = 1;
-    fn_80312F50();
-    fn_80312060(lbl_804E7128);
-    GXSetCPUFifo(lbl_804E6AA8);
-    fn_80312FB0();
+    GXFlush();
+    GXGetCPUFifo(lbl_804E7128);
+    GXSetCPUFifo(DisplayListFifo);
+    GXResetWriteGatherPipe();
 }
-s32 fn_80316D60(void) {
-    void fn_80312F50(void);
-    M2C_UNK fn_80312060(void *);
-    u8 fn_80312100(void *);
-    s32 fn_803120F0(void *);
+s32 GXEndDisplayList(void) {
+    void GXFlush(void);
+    M2C_UNK GXGetCPUFifo(void *);
+    u8 GXGetFifoWrap(void *);
+    s32 GXGetFifoCount(void *);
     void GXSetCPUFifo(void *);
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -441,9 +441,9 @@ s32 fn_80316D60(void) {
     M2C_UNK level;
     s32 fifo;
 
-    fn_80312F50();
-    fn_80312060(lbl_804E6AA8);
-    empty = fn_80312100(lbl_804E6AA8);
+    GXFlush();
+    GXGetCPUFifo(DisplayListFifo);
+    empty = GXGetFifoWrap(DisplayListFifo);
     GXSetCPUFifo(lbl_804E7128);
     gx = __GXData;
     if (gx->f5F9 != 0) {
@@ -456,11 +456,11 @@ s32 fn_80316D60(void) {
     }
     gx->f5F8 = 0;
     if (empty == 0) {
-        return fn_803120F0(lbl_804E6AA8);
+        return GXGetFifoCount(DisplayListFifo);
     }
     return 0;
 }
-void fn_80316E10(s32 arg0, s32 arg1) {
+void GXCallDisplayList(s32 arg0, s32 arg1) {
 
     void __GXSetDirtyState(void);
     void __GXSendFlushPrim(void);

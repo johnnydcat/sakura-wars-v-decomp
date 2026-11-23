@@ -2156,7 +2156,7 @@ s32 fn_801E8128(Obj80408900_801E4380 *arg0, s32 arg1) {
  s32 fn_801F1B68(void*,s32);
  void fn_801EF154(s32,void**);
  void fn_803AC2D4(void**,void**,s32);
- s32 fn_8021C530(const void *, const void *);
+ s32 strcmp(const void *, const void *);
  void fn_801ECF10(Obj80408900_801E4380 *,s32);
  
  extern void *lbl_8056FC10;
@@ -2187,7 +2187,7 @@ s32 fn_801E8128(Obj80408900_801E4380 *arg0, s32 arg1) {
  }
  fn_803AC2D4(&sp8,&sp10,2);
  str=(void *)"NW";
- equal=fn_8021C530(sp8?(u8*)sp8+12:lbl_8056FC10,str)==0;
+ equal=strcmp(sp8?(u8*)sp8+12:lbl_8056FC10,str)==0;
  {T801E8128_ref *ref=(T801E8128_ref *)sp8;if(ref && --ref->f8==0)fn_8037D0E8(ref,0);}
  if(equal){fn_801E9400(arg0,20,1);arg0->f534=2;arg0->f500=18;}
  else{fn_801E9400(arg0,20,0);if(arg0->f98)fn_801ECF10(arg0,arg1);arg0->f500=14;}
@@ -2201,7 +2201,7 @@ void fn_801E8588(Obj80408900_801E4380 *arg0,void *arg1){
 M2C_UNK fn_8001788C(void *, const char *, ...);
 M2C_UNK fn_803AC664(const void *,const void *,...);
 void fn_801EF154(s32,void**);
-s32 fn_8021C530(const void *, const void *);
+s32 strcmp(const void *, const void *);
 s32 fn_800A6B60(void);
 s32 fn_800A3B68(s32,s32,s32,s32,s32);
 
@@ -2219,19 +2219,19 @@ if(fn_801E9438(arg0,2)){fn_8001788C(arg0,"[AMV] SetModuleName(%s) Failed.",arg1)
 ref=(T801E8588_ref *)text;
 length=ref?ref->f4:0;
 if(!length){fn_8001788C(arg0,"[AMV] Auto Move End.");{T801E8588_ref *ref=(T801E8588_ref *)text;if(ref && --ref->f8==0)fn_8037D0E8(ref,0);}return;}
-if((name="RadioShow", ((u32)__cntlzw((u32)fn_8021C530((ref?(u8*)ref+12:lbl_8056FC10),name))>>5))||(name="CameraTheater", ((u32)__cntlzw((u32)fn_8021C530((ref?(u8*)ref+12:lbl_8056FC10),name))>>5))||(name="CameraFinish", ((u32)__cntlzw((u32)fn_8021C530((ref?(u8*)ref+12:lbl_8056FC10),name))>>5))||((u32)__cntlzw((u32)fn_8021C530((ref?(u8*)ref+12:lbl_8056FC10),(arg0->f4F8?(u8*)arg0->f4F8+12:lbl_8056FC10)))>>5)){
-if(((u32)__cntlzw((u32)fn_8021C530((ref?(u8*)ref+12:lbl_8056FC10),(arg0->f4F8?(u8*)arg0->f4F8+12:lbl_8056FC10)))>>5))fn_803AC664((void**)((u8*)arg0+0x4F8),"");
+if((name="RadioShow", ((u32)__cntlzw((u32)strcmp((ref?(u8*)ref+12:lbl_8056FC10),name))>>5))||(name="CameraTheater", ((u32)__cntlzw((u32)strcmp((ref?(u8*)ref+12:lbl_8056FC10),name))>>5))||(name="CameraFinish", ((u32)__cntlzw((u32)strcmp((ref?(u8*)ref+12:lbl_8056FC10),name))>>5))||((u32)__cntlzw((u32)strcmp((ref?(u8*)ref+12:lbl_8056FC10),(arg0->f4F8?(u8*)arg0->f4F8+12:lbl_8056FC10)))>>5)){
+if(((u32)__cntlzw((u32)strcmp((ref?(u8*)ref+12:lbl_8056FC10),(arg0->f4F8?(u8*)arg0->f4F8+12:lbl_8056FC10)))>>5))fn_803AC664((void**)((u8*)arg0+0x4F8),"");
 else{void *p=text;if(p)++((T801E8588_ref *)p)->f8;copy=p;fn_801EF154(arg0->fB0,&copy);{T801E8588_ref *ref=(T801E8588_ref *)copy;if(ref && --ref->f8==0)fn_8037D0E8(ref,0);}}
 arg0->f47C=6;arg0->f500=18;
 value=fn_801E7A9C(arg0);{s32 i;for(i=0;i<3;i++){void *p=(u8*)arg0+i*0x24;if(((T801E8588_ref *)p)->f48C!=-1 && ((T801E8588_ref *)p)->f490!=6)((T801E8588_ref *)p)->f494=value;}}
-}else if((name="CameraTron", ((u32)__cntlzw((u32)fn_8021C530((ref?(u8*)ref+12:lbl_8056FC10),name))>>5))){
+}else if((name="CameraTron", ((u32)__cntlzw((u32)strcmp((ref?(u8*)ref+12:lbl_8056FC10),name))>>5))){
 arg0->f47C=7;
 fn_801E68A0((s32)arg0,(T801E68A0_arg1 *)pos);
 value=fn_801F1B7C(arg0->f98,pos)/10;
 {s32 i;for(i=0;i<3;i++){void *p=(u8*)arg0+i*0x24;if(((T801E8588_ref *)p)->f48C!=-1 && ((T801E8588_ref *)p)->f490!=6)((T801E8588_ref *)p)->f494=value;}}
 arg0->f500=14;
 }else{
-if(((u32)__cntlzw((u32)fn_8021C530((ref?(u8*)ref+12:lbl_8056FC10),(arg0->f4FC?(u8*)arg0->f4FC+12:lbl_8056FC10)))>>5))fn_803AC664((void**)((u8*)arg0+0x4FC),"");
+if(((u32)__cntlzw((u32)strcmp((ref?(u8*)ref+12:lbl_8056FC10),(arg0->f4FC?(u8*)arg0->f4FC+12:lbl_8056FC10)))>>5))fn_803AC664((void**)((u8*)arg0+0x4FC),"");
 arg0->f47C=1;arg0->f500=14;
 }
 length=(s32)(text?(u8*)text+12:lbl_8056FC10);

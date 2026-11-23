@@ -1,6 +1,6 @@
 #ifndef CLS_S80233FB0_H
 #define CLS_S80233FB0_H
-/* S80233FB0: first parameter of fn_80233FB0, fn_802342D0, fn_80234650, fn_80235B20, fn_80235CA8, fn_80235F98 ... */
+/* S80233FB0: first parameter of ADXB_ExecOneAiff16, ADXB_ExecOneAiff8, ADXB_ExecOneAiff, ADXB_EvokeDecode, fn_80235CA8, ADXB_ExecOneAdx ... */
 #define S80233FB0_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \

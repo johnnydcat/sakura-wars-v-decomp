@@ -1291,7 +1291,7 @@ void fn_801F32E8(Obj804096C8 *arg0, s32 arg1) {
     void *fn_8000D760(s32);
     s32 fn_800BE474(s32, s32);
     s32 fn_801E7A80(s32);
-    s32 fn_80354900(s32, s32);
+    s32 OSSleepTicks(s32, s32);
     void *fn_8035F4FC(void *, s32);
     void *fn_8035F900(void *, s32);
     void *fn_8036A87C(void *, void *);
@@ -1320,10 +1320,10 @@ void fn_801F32E8(Obj804096C8 *arg0, s32 arg1) {
         if (obj != NULL) obj = fn_80370FFC(obj, fn_800BE474(arg1, idx + 1), 0);
         arg0->f1D4 = obj;
         while (((u32)((Obj80439350 *)arg0->f1D0)->f90) != 0) {
-            fn_80354900(0, (*(u32 *)0x800000F8 >> 2) / 1000000);
+            OSSleepTicks(0, (*(u32 *)0x800000F8 >> 2) / 1000000);
         }
         while (fn_803718D8(arg0->f1D4) == 0) {
-            fn_80354900(0, (*(u32 *)0x800000F8 >> 2) / 1000000);
+            OSSleepTicks(0, (*(u32 *)0x800000F8 >> 2) / 1000000);
         }
         ep = (Obj804096C8 *)((u8 *)arg0);
         for (i = 0; i < 2; i++) {
@@ -1359,7 +1359,7 @@ void fn_801F32E8(Obj804096C8 *arg0, s32 arg1) {
         if (obj != NULL) obj = fn_8035F4FC(obj, fn_800BE474(arg1, idx));
         arg0->f1D0 = (S801E417C *)obj;
         while (((u32)((Obj80439350 *)arg0->f1D0)->f90) != 0) {
-            fn_80354900(0, (*(u32 *)0x800000F8 >> 2) / 1000000);
+            OSSleepTicks(0, (*(u32 *)0x800000F8 >> 2) / 1000000);
         }
         obj = fn_8000D760(0x48);
         if (obj != NULL) obj = fn_8035F900(obj, fn_800BE474(arg1, idx + 1));

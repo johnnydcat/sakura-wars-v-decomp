@@ -738,7 +738,7 @@ M2C_UNK fn_8039E750(void *,void *,void *);
 void fn_8039E338(void *,void *,void *);
 void fn_8039E5C8(void *,void *,void *);
 void fn_8039EA04(void *,void *,s32);
-f64 fn_8022457C(f32,f32);
+f64 asin(f32,f32);
 s32 fn_80381544(f32);
 
 f32 m[12];
@@ -771,7 +771,7 @@ out=*(struct Quat*)&neg2;
 fn_8039E414(m,obj+0xA0);
 fn_8039E750(&out,m,&out);
 y=((struct V4*)&out)->y; x=((struct V4*)&out)->x;
-angle=-fn_80381544(10430.3779f*(f32)fn_8022457C(x,y));
+angle=-fn_80381544(10430.3779f*(f32)asin(x,y));
 *arg2=angle;
 fn_8039EA04(m,obj+0xA0,angle);
 height=((T_fn_8019F690_obj *)obj)->f6C;

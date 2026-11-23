@@ -302,14 +302,14 @@ void fn_803A0088(void) {
     void DVDInit();
     s32 OSGetMEM1ArenaHi(), OSGetMEM1ArenaLo(), OSGetMEM2ArenaHi(), OSGetMEM2ArenaLo();
     void OSSetMEM1ArenaLo(s32), OSSetMEM2ArenaLo(s32);
-    void fn_8021AAB4(void *, ...);
+    void printf(void *, ...);
     M2C_UNK VIInit(), VIWaitForRetrace();
-    s32 fn_80342050(s32, u32, s32);
-    s32 fn_803422B0(s32, s32);
+    s32 MEMCreateExpHeapEx(s32, u32, s32);
+    s32 MEMGetAllocatableSizeForExpHeapEx(s32, s32);
     s32 MEMAllocFromAllocator(void *, s32);
     void MEMInitAllocatorForExpHeap(void *, s32, s32);
-    u16 fn_8034F730();
-    void fn_803503F0(), fn_8039C770();
+    u16 OSGetFontEncode();
+    void OSInitFont(), fn_8039C770();
     extern const u32 lbl_803DB890[10];
     extern void *lbl_80570BEC;
     extern s32 lbl_80570C10;
@@ -322,18 +322,18 @@ void fn_803A0088(void) {
     s32 base, remaining, next;
     DVDInit(); VIInit(); VIWaitForRetrace();
     lo=OSGetMEM1ArenaLo(); hi=OSGetMEM1ArenaHi(); size=hi-lo;
-    fn_8021AAB4(((u8 *)lbl_803DB890),lo,hi,size,size>>20);
-    lo=fn_80342050(lo,size,4); OSSetMEM1ArenaLo(hi);
+    printf(((u8 *)lbl_803DB890),lo,hi,size,size>>20);
+    lo=MEMCreateExpHeapEx(lo,size,4); OSSetMEM1ArenaLo(hi);
     MEMInitAllocatorForExpHeap(sp18,lo,32);
-    lbl_80570C14=fn_803422B0(lo,4);
+    lbl_80570C14=MEMGetAllocatableSizeForExpHeapEx(lo,4);
     lbl_80570C10=MEMAllocFromAllocator(sp18,lbl_80570C14);
     lo=OSGetMEM2ArenaLo(); hi=OSGetMEM2ArenaHi(); size=hi-lo;
-    fn_8021AAB4(((u8 *)lbl_803DB890)+20,lo,hi,size,size>>20);
-    lo=fn_80342050(lo,size,4); OSSetMEM2ArenaLo(hi);
+    printf(((u8 *)lbl_803DB890)+20,lo,hi,size,size>>20);
+    lo=MEMCreateExpHeapEx(lo,size,4); OSSetMEM2ArenaLo(hi);
     MEMInitAllocatorForExpHeap(sp8,lo,32);
-    lbl_80570C1C=fn_803422B0(lo,4);
+    lbl_80570C1C=MEMGetAllocatableSizeForExpHeapEx(lo,4);
     lbl_80570C18=MEMAllocFromAllocator(sp8,lbl_80570C1C);
-    if(fn_8034F730()==1) {
+    if(OSGetFontEncode()==1) {
         base=lbl_80570C18;
         remaining=lbl_80570C1C;
         next=base+0x120000;
@@ -350,7 +350,7 @@ void fn_803A0088(void) {
         remaining-=0x20000;
         lbl_80570C1C=remaining-0x120;
     }
-    fn_803503F0(); fn_8039C770();
+    OSInitFont(); fn_8039C770();
 }
 #pragma global_optimizer reset
 

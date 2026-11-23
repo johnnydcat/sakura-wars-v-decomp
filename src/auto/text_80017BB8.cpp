@@ -286,10 +286,10 @@ void fn_80017DB8(S80017D64 *arg0) {
  s32 fn_8037A468(void*);
  M2C_UNK fn_8037A3FC(void*,s32,s32,s32);
  s32 fn_80010E2C(s32,s32);
- void fn_802B8A70(void*);
+ void TPLBind(void*);
  void fn_80018A4C(void*,S80017D64 *);
  M2C_UNK fn_80019290(S80017D64 *,s32,s32);
- M2C_UNK fn_8031B710(void*);
+ M2C_UNK HBMCreate(void*);
  void fn_80018AD0(S80017D64 *);
  void OSReport(const char *,...);
  extern u8 lbl_803B7618[];
@@ -340,7 +340,7 @@ void fn_80017DB8(S80017D64 *arg0) {
       case 2: arg0->f8=arg0->f2FA4; break;
       case 3: arg0->fC=arg0->f2FA4; arg0->f28=(arg0->f2FA0+0x1f)&~0x1f; break;
       case 4: arg0->f2FAC=arg0->f2FA4; break;
-      case 5: fn_802B8A70((void*)arg0->f2FA4); arg0->f2FB0=arg0->f2FA4; arg0->f2F98=6; break;
+      case 5: TPLBind((void*)arg0->f2FA4); arg0->f2FB0=arg0->f2FA4; arg0->f2F98=6; break;
      }
     }
    }
@@ -358,7 +358,7 @@ void fn_80017DB8(S80017D64 *arg0) {
   arg0->f2FA4=0;
   fn_80018A4C(arg0,arg0);
   fn_80019290(arg0,arg0->f2F84,arg0->f2F88);
-  fn_8031B710(arg0);
+  HBMCreate(arg0);
   fn_80018AD0(arg0);
   break;
  }
@@ -408,11 +408,11 @@ void fn_800182E4(S80017D64 *arg0) {
     
     s32 fn_80019FEC(void); void fn_800189D0(S80017D64 *); void fn_80018B60(void*); void fn_800192D8(S80017D64 *);
     s32 fn_800BDBBC(void); void fn_800BDB70(void);
-    s32 fn_802939F0(void); void fn_80294250(s32,s32,f32); void fn_80294480(s32,s32,s32);
-    void GXSetTevKAlphaSel(s32,s32); void fn_8031B830(void); void fn_8031BA70(void); void fn_8031BA80(void);
-    s32 fn_8031B8D0(void*); s32 fn_8031B940(void); s32 fn_8031B9E0(void);
-    u16 fn_8035BE50(void);u16 fn_8035BE60(void);u16 fn_8035BE70(void);
-    void fn_8035BEA0(u16);void fn_8035BEB0(u16);void fn_8035BEC0(u16);
+    s32 GetInstance__Q44nw4r3snd6detail9AxManagerFv(void); void SetMasterVolume__Q44nw4r3snd6detail9AxManagerFfi(s32,s32,f32); void ClearEffect__Q44nw4r3snd6detail9AxManagerFQ34nw4r3snd6AuxBusi(s32,s32,s32);
+    void GXSetTevKAlphaSel(s32,s32); void HBMDelete(void); void HBMDeleteSound(void); void HBMUpdateSound(void);
+    s32 HBMCalc(void*); s32 HBMGetSelectBtnNum(void); s32 HBMIsReassignedControllers(void);
+    u16 AXGetAuxAReturnVolume(void);u16 AXGetAuxBReturnVolume(void);u16 AXGetAuxCReturnVolume(void);
+    void AXSetAuxAReturnVolume(u16);void AXSetAuxBReturnVolume(u16);void AXSetAuxCReturnVolume(u16);
     void fn_8037F988(void*,s32,s32);u32 fn_8037F9A0(void*);
     f32 temp_f1;
     f32 temp_f2;
@@ -453,7 +453,7 @@ void fn_800182E4(S80017D64 *arg0) {
                 arg0->f2FB4 = ((f32(*)(s32))fn_80011F28)(0);
                 arg0->f2FB8 = (f32) fn_80011CF4(0);
                 arg0->f2FBC = (f32) fn_80011CF4(1);
-                temp_r3 = (S800182E4_temp_r3 *)(void*)fn_802939F0();
+                temp_r3 = (S800182E4_temp_r3 *)(void*)GetInstance__Q44nw4r3snd6detail9AxManagerFv();
                 temp_r4 = temp_r3->f24;
                 temp_r0_2 = temp_r3->f28;
                 if (temp_r0_2 >= temp_r4) {
@@ -462,15 +462,15 @@ void fn_800182E4(S80017D64 *arg0) {
                     var_f0 = temp_r3->f1C + (((f32) temp_r0_2 * (temp_r3->f20 - temp_r3->f1C)) / (f32) temp_r4);
                 }
                 arg0->f2FC0 = var_f0;
-                arg0->f2FC4 = fn_8035BE50();
-                arg0->f2FC6 = fn_8035BE60();
-                arg0->f2FC8 = fn_8035BE70();
+                arg0->f2FC4 = AXGetAuxAReturnVolume();
+                arg0->f2FC6 = AXGetAuxBReturnVolume();
+                arg0->f2FC8 = AXGetAuxCReturnVolume();
                 fn_80011CE8(0, 0.0f);
                 fn_80011CE8(1, 0.0f);
-                fn_80294250(fn_802939F0(),0x1E, 0.0f);
-                fn_80294480(fn_802939F0(),0, 0x19);
-                fn_80294480(fn_802939F0(),1, 0x19);
-                fn_80294480(fn_802939F0(),2, 0x19);
+                SetMasterVolume__Q44nw4r3snd6detail9AxManagerFfi(GetInstance__Q44nw4r3snd6detail9AxManagerFv(),0x1E, 0.0f);
+                ClearEffect__Q44nw4r3snd6detail9AxManagerFQ34nw4r3snd6AuxBusi(GetInstance__Q44nw4r3snd6detail9AxManagerFv(),0, 0x19);
+                ClearEffect__Q44nw4r3snd6detail9AxManagerFQ34nw4r3snd6AuxBusi(GetInstance__Q44nw4r3snd6detail9AxManagerFv(),1, 0x19);
+                ClearEffect__Q44nw4r3snd6detail9AxManagerFQ34nw4r3snd6AuxBusi(GetInstance__Q44nw4r3snd6detail9AxManagerFv(),2, 0x19);
                 if (fn_80011EF0(0) != 0) {
                     arg0->f2FCC = 1;
                 } else {
@@ -494,12 +494,12 @@ void fn_800182E4(S80017D64 *arg0) {
                 arg0->f2F68 = 1;
                 arg0->f2F6C = 2;
             case 2:                                 /* switch 1 */
-                fn_8031BA80();
+                HBMUpdateSound();
                 fn_80018B60(arg0);
-                if (fn_8031B8D0((u8*)arg0 + 0x40) >= 0) {
-                    OSReport((char*)lbl_803B7618 + 0x179, fn_8031B940());
-                    OSReport((char*)lbl_803B7618 + 0x188, fn_8031B9E0());
-                    temp_r3_2 = fn_8031B940();
+                if (HBMCalc((u8*)arg0 + 0x40) >= 0) {
+                    OSReport((char*)lbl_803B7618 + 0x179, HBMGetSelectBtnNum());
+                    OSReport((char*)lbl_803B7618 + 0x188, HBMIsReassignedControllers());
+                    temp_r3_2 = HBMGetSelectBtnNum();
                     switch (temp_r3_2) {            /* switch 2; irregular */
                     case 0:                         /* switch 2 */
                         arg0->f2F68 = 0;
@@ -507,10 +507,10 @@ void fn_800182E4(S80017D64 *arg0) {
                         fn_80011CE8(0, arg0->f2FB8);
                         fn_80011CE8(1, arg0->f2FBC);
                         temp_f31 = arg0->f2FC0;
-                        fn_80294250(fn_802939F0(),0, temp_f31);
-                        fn_8035BEA0(arg0->f2FC4);
-                        fn_8035BEB0(arg0->f2FC6);
-                        fn_8035BEC0(arg0->f2FC8);
+                        SetMasterVolume__Q44nw4r3snd6detail9AxManagerFfi(GetInstance__Q44nw4r3snd6detail9AxManagerFv(),0, temp_f31);
+                        AXSetAuxAReturnVolume(arg0->f2FC4);
+                        AXSetAuxBReturnVolume(arg0->f2FC6);
+                        AXSetAuxCReturnVolume(arg0->f2FC8);
                         if ((s32) arg0->f2FCC == 0) {
                             fn_80011EB8(0);
                         }
@@ -544,8 +544,8 @@ void fn_800182E4(S80017D64 *arg0) {
                         goto block_43;
                     default:                        /* switch 2 */
 block_43:
-                        fn_8031B830();
-                        fn_8031BA70();
+                        HBMDelete();
+                        HBMDeleteSound();
                         fn_80010E90(arg0->f2FA8, 0);
                         fn_80010E90(arg0->f2FAC, 0);
                         fn_80010E90(arg0->f10, 0);
@@ -616,10 +616,10 @@ void fn_8001895C(S80017D64 *arg0);
 void fn_8001895C(S80017D64 *arg0) {
     M2C_UNK fn_80018F30();
     void fn_8001906C(S80017D64 *, u8);
-    M2C_UNK fn_8031B910();
+    M2C_UNK HBMDraw();
     if ((s32) arg0->f2F68 != 0) {
         fn_80018F30();
-        fn_8031B910();
+        HBMDraw();
         return;
     }
     if (((s32) arg0->f2F90 != 0) && ((s32) arg0->f2F74 != 0) && ((s32) arg0->f2F70 != 0)) {
@@ -633,8 +633,8 @@ void fn_800189D0(S80017D64 *arg0);
 void fn_800189D0(S80017D64 *arg0) {
     void fn_80018B24(S80017D64 *);
     M2C_UNK fn_80019290(S80017D64 *, s32, s32);
-    M2C_UNK fn_8031B8A0();
-    M2C_UNK fn_8031B970(s32);
+    M2C_UNK HBMInit();
+    M2C_UNK HBMSetAdjustFlag(s32);
     s32 temp_r6;
 
     memset((u8 *) arg0 + 0x80, 0, 0x2C0);
@@ -645,8 +645,8 @@ void fn_800189D0(S80017D64 *arg0) {
     arg0->f70 = temp_r6 + 0x210;
     fn_80018B24(arg0);
     fn_80019290(arg0, arg0->f2F84, arg0->f2F88);
-    fn_8031B8A0();
-    fn_8031B970(1);
+    HBMInit();
+    HBMSetAdjustFlag(1);
 }
 
 void fn_80018A4C(void *arg0, S80017D64 *arg1);
@@ -681,11 +681,11 @@ void fn_80018AD0(S80017D64 *arg0);
 
 void fn_80018AD0(S80017D64 *arg0) {
     s32 fn_80010E2C(s32, s32);
-    M2C_UNK fn_8031BA10(s32, s32, s32);
+    M2C_UNK HBMCreateSound(s32, s32, s32);
     s32 size = 0x18700;
 
     arg0->f2FA8 = fn_80010E2C(size, 0);
-    fn_8031BA10(arg0->f2FAC, arg0->f2FA8, size);
+    HBMCreateSound(arg0->f2FAC, arg0->f2FA8, size);
 }
 
 void fn_80018B24(S80017D64 *arg0);
@@ -738,8 +738,8 @@ typedef struct V_fn_80018B60_p1_i_0x10__f40 {
     f32 f70;
 } V_fn_80018B60_p1_i_0x10__f40;
 void fn_80018B60(void *arg0) {
-    s32 fn_802C2DB0(s32, s32 *);
-    s32 fn_80340070(s32, void *, s32);
+    s32 WPADProbe(s32, s32 *);
+    s32 KPADRead(s32, void *, s32);
     s32 fn_80018DA0(s32, S80018CE8 *);
     s32 fn_80018CE8(S80018CE8 *, void *, f32, f32);
     void VISetBlack(s32);
@@ -765,9 +765,9 @@ void fn_80018B60(void *arg0) {
     p2 = (u8 *) arg0 + 0x80;
     p3 = (u8 *) arg0 + 0x44;
     for (i = 0; i < 4; i++) {
-        ((V_fn_80018B60_p0_i_4 *)(p0 + i * 4))->f2F50 = fn_802C2DB0(i, &sp8[i]);
+        ((V_fn_80018B60_p0_i_4 *)(p0 + i * 4))->f2F50 = WPADProbe(i, &sp8[i]);
         ((V_fn_80018B60_p1_i_0x10 *)(p1 + i * 0x10))->f4C = sp8[i];
-        status = fn_80340070(i, pA + i * 0xB00, 0x10);
+        status = KPADRead(i, pA + i * 0xB00, 0x10);
         ((V_fn_80018B60_p0_i_4 *)(p0 + i * 4))->f2F40 = status;
         if (status != 0) {
             memcpy(p2 + i * 0xB0, pA + i * 0xB00, 0xB0);
@@ -872,20 +872,20 @@ M2C_UNK GXSetNumChans(s32);
 M2C_UNK GXSetNumTexGens(s32);
 M2C_UNK GXSetTevOrder(s32,s32,s32,s32);
 M2C_UNK GXSetTevOp(s32,s32);
-M2C_UNK fn_803169A0(s32,s32,s32,s32);
-M2C_UNK fn_80316A50(s32,s32,s32);
-M2C_UNK fn_80345F00(void*);
+M2C_UNK GXSetBlendMode(s32,s32,s32,s32);
+M2C_UNK GXSetZMode(s32,s32,s32);
+M2C_UNK PSMTXIdentity(void*);
 M2C_UNK GXLoadPosMtxImm(void*,s32);
-M2C_UNK fn_80346660(void*,f32,f32,f32,f32,f32,f32);
+M2C_UNK C_MTXOrtho(void*,f32,f32,f32,f32,f32,f32);
 M2C_UNK GXSetProjection(void*,s32);
 
 f32 sp48[12];
 f32 sp8[16];
 GXSetTevSwapModeTable(0,0,1,2,3);
 GXSetTevSwapMode(0,0,0);
-fn_80345F00(sp48);
+PSMTXIdentity(sp48);
 GXLoadPosMtxImm(sp48,3);
-fn_80346660(sp8,228.0f,-228.0f,-304.0f,304.0f,0.0f,5e+02f);
+C_MTXOrtho(sp8,228.0f,-228.0f,-304.0f,304.0f,0.0f,5e+02f);
 GXSetProjection(sp8,1);
 GXSetCullMode(0);
 GXClearVtxDesc();
@@ -898,8 +898,8 @@ GXSetNumTexGens(0);
 GXSetNumTevStages(1);
 GXSetTevOrder(0,255,255,4);
 GXSetTevOp(0,4);
-fn_803169A0(0,0,0,0);
-fn_80316A50(1,3,1);
+GXSetBlendMode(0,0,0,0);
+GXSetZMode(1,3,1);
 GXSetCurrentMtx(3);
 }
 
@@ -920,13 +920,13 @@ M2C_UNK GXSetTevColorIn(s32,s32,s32,s32,s32);
 M2C_UNK GXSetTevColorOp(s32,s32,s32,s32,s32,s32);
 M2C_UNK GXSetTevAlphaIn(s32,s32,s32,s32,s32);
 M2C_UNK GXSetTevAlphaOp(s32,s32,s32,s32,s32,s32);
-M2C_UNK fn_803169A0(s32,s32,s32,s32);
-M2C_UNK fn_80316A50(s32,s32,s32);
+M2C_UNK GXSetBlendMode(s32,s32,s32,s32);
+M2C_UNK GXSetZMode(s32,s32,s32);
 M2C_UNK GXSetCurrentMtx(s32);
 void GXBegin(u32,u32,u32);
 void GXLoadTexObj(void *,u32);
 M2C_UNK GXSetTevColor(s32,void *);
-M2C_UNK fn_802B8BB0(s32,void *,s32);
+M2C_UNK TPLGetGXTexObjFromPalette(s32,void *,s32);
 u8 texture[32];
 u32 copy;
 u32 color;
@@ -949,10 +949,10 @@ GXSetTevColorIn(0,15,15,15,8);
 GXSetTevColorOp(0,0,0,0,1,0);
 GXSetTevAlphaIn(0,7,1,4,7);
 GXSetTevAlphaOp(0,0,0,0,1,0);
-fn_803169A0(1,4,5,0);
-fn_80316A50(0,3,0);
+GXSetBlendMode(1,4,5,0);
+GXSetZMode(0,3,0);
 GXSetCurrentMtx(3);
-fn_802B8BB0(arg0->f2FB0,texture,0);
+TPLGetGXTexObjFromPalette(arg0->f2FB0,texture,0);
 GXLoadTexObj(texture,0);
 GXBegin(0x80,5,4);
 *(volatile s16*)0xCC008000=-256;

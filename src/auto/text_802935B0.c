@@ -19,7 +19,7 @@ extern const f32 lbl_80574FA8[2]; /* {65536.0f, 65536.0f} */
 
 /* nw4r::math::MTX34RotXYZFIdx (paired-single version: three table lookups, then the rotation matrix) */
 
-f32 *fn_802935B0(register f32 *pMtx, register f32 fx, register f32 fy, register f32 fz) {
+f32 *MTX34RotXYZFIdx__Q24nw4r4mathFPQ34nw4r4math5MTX34fff(register f32 *pMtx, register f32 fx, register f32 fy, register f32 fz) {
     register f32 c_max, sc_x, c_negmax, sc_y, c_zero, sc_z, m0, abs_xy, tval, m4, abs_z, m1, fxy, m3, frac, m2, tdel,
         tneg;
     register const f32 *pConst = lbl_80574FA8;
@@ -128,7 +128,7 @@ f32 *fn_802935B0(register f32 *pMtx, register f32 fx, register f32 fy, register 
 
 /* nw4r::math::MTX44Identity */
 
-f32 *fn_80293720(register f32 *pMtx) {
+f32 *MTX44Identity__Q24nw4r4mathFPQ34nw4r4math5MTX44(register f32 *pMtx) {
     register f32 c_zero = lbl_80574FA0, c_one = lbl_80574FA4;
     register f32 c_01, c_10;
 

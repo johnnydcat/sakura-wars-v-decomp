@@ -1,6 +1,6 @@
 #ifndef CLS_S8032FA00_H
 #define CLS_S8032FA00_H
-/* S8032FA00: first parameter of fn_8032FA00, fn_80330680, fn_80330690, fn_80330850, fn_803308C0, fn_803308D0 ... */
+/* S8032FA00: first parameter of GetFont__Q36nw4hbm2ut10CharWriterCFv, GetScaleH__Q36nw4hbm2ut10CharWriterCFv, GetScaleV__Q36nw4hbm2ut10CharWriterCFv, GetFontAscent__Q36nw4hbm2ut10CharWriterCFv, IsWidthFixed__Q36nw4hbm2ut10CharWriterCFv, GetFixedWidth__Q36nw4hbm2ut10CharWriterCFv ... */
 #define S8032FA00_MEMBERS \
     s32 f0; \
     s32 f4; \

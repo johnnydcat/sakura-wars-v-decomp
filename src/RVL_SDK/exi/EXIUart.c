@@ -1,8 +1,6 @@
 /* Wii SDK: 0x8030ECA0 to 0x8030EFDC. From the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0);
    identical code here (every function in it matches). */
 /* names this game's symbols.txt has for these functions */
-#define EXIAttach fn_8030DD50
-#define EXIDetach fn_8030DE70
 #include "revolution/exi.h"
 
 static s32 Chan;

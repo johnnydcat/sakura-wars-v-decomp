@@ -1,10 +1,5 @@
 /* MSL_C wstring.c from the Skyward Sword decomp (zeldaret/ss, CC0): its code is the game's (0x80220720-0x802207FC,
    built with the MSL flags cflags_ss_msl). The game's names for its functions: */
-#define wcslen fn_80220720
-#define wcscpy fn_8022073C
-#define wcsncpy fn_80220758
-#define wcscmp fn_8022079C
-#define wcschr fn_802207D0
 
 #include "wstring.h"
 

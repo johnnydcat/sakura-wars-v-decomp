@@ -1,7 +1,7 @@
 /* Functions from 0x802AFB70 to 0x802AFF20, a part of text_802AF000.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S802AFCE0_out: pointer type inferred from use (tinf): fn_802AFCE0:out */
+/* S802AFCE0_out: pointer type inferred from use (tinf): ReadWaveInfo__Q44nw4r3snd6detail14WaveFileReaderCFPQ44nw4r3snd6detail8WaveInfoPCv:out */
 #define S802AFCE0_out_MEMBERS \
     u8 p0[0x24]; \
     u16 f24; \
@@ -12,7 +12,7 @@
     u16 f2E; \
     u16 f30;
 typedef struct S802AFCE0_out { S802AFCE0_out_MEMBERS } S802AFCE0_out;
-/* S802AFCE0_p1: pointer type inferred from use (tinf): fn_802AFCE0:arg1 */
+/* S802AFCE0_p1: pointer type inferred from use (tinf): ReadWaveInfo__Q44nw4r3snd6detail14WaveFileReaderCFPQ44nw4r3snd6detail8WaveInfoPCv:arg1 */
 #define S802AFCE0_p1_MEMBERS \
     s32 f0; \
     u8 f4; \
@@ -22,7 +22,7 @@ typedef struct S802AFCE0_out { S802AFCE0_out_MEMBERS } S802AFCE0_out;
     s32 f10; \
     s32 f14;
 typedef struct S802AFCE0_p1 { S802AFCE0_p1_MEMBERS } S802AFCE0_p1;
-/* S802AFCE0_src: pointer type inferred from use (tinf): fn_802AFCE0:src */
+/* S802AFCE0_src: pointer type inferred from use (tinf): ReadWaveInfo__Q44nw4r3snd6detail14WaveFileReaderCFPQ44nw4r3snd6detail8WaveInfoPCv:src */
 #define S802AFCE0_src_MEMBERS \
     u8 p0[0x20]; \
     u16 f20; \
@@ -33,7 +33,7 @@ typedef struct S802AFCE0_p1 { S802AFCE0_p1_MEMBERS } S802AFCE0_p1;
     u16 f2A; \
     u16 f2C;
 typedef struct S802AFCE0_src { S802AFCE0_src_MEMBERS } S802AFCE0_src;
-/* S802AFEB0_hdr: pointer type inferred from use (tinf): fn_802AFEB0:hdr */
+/* S802AFEB0_hdr: pointer type inferred from use (tinf): GetWaveDataAddress__Q44nw4r3snd6detail14WaveFileReaderCFPCQ54nw4r3snd6detail8WaveFile15WaveChannelInfoPCv:hdr */
 #define S802AFEB0_hdr_MEMBERS \
     u8 p0[0x6]; \
     u8 f6; \
@@ -129,10 +129,10 @@ static inline s32 IsValidArchiveHeader(ArchiveHeader *header) {
     return header->version <= 0x100;
 }
 
-struct VJob *fn_802AC0F0(void *arg0); /* text_802ABE5C's */
-s32 fn_802AC360(void *arg0); /* text_802ABE5C's */
+struct VJob *PopTask__Q44nw4r3snd6detail11TaskManagerFv(void *arg0); /* text_802ABE5C's */
+s32 ExecuteTask__Q44nw4r3snd6detail11TaskManagerFv(void *arg0); /* text_802ABE5C's */
 
-s32 fn_802AFB70(s32 arg0, s32 arg1, s32 arg2) {
+s32 GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(s32 arg0, s32 arg1, s32 arg2) {
     s32 result;
 
     if (arg0 == 1) {
@@ -145,7 +145,7 @@ s32 fn_802AFB70(s32 arg0, s32 arg1, s32 arg2) {
     return result;
 }
 
-void fn_802AFBA0(ArchiveReader *arg0, ArchiveHeader *arg1) {
+void __ct__Q44nw4r3snd6detail17WaveArchiveReaderFPCv(ArchiveReader *arg0, ArchiveHeader *arg1) {
     arg0->unk0 = NULL;
     arg0->unk4 = NULL;
     if (IsValidArchiveHeader(arg1)) {
@@ -159,8 +159,8 @@ void fn_802AFBA0(ArchiveReader *arg0, ArchiveHeader *arg1) {
 
 #pragma dont_inline on
 
-s32 fn_802AFC20(const void *arg0, s32 arg1) {
-    s32 fn_802AFB70(s32, s32, s32);
+s32 GetWaveFile__Q44nw4r3snd6detail17WaveArchiveReaderCFi(const void *arg0, s32 arg1) {
+    s32 GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(s32, s32, s32);
     struct Entry {
         u8 a;
         s32 b;
@@ -183,22 +183,22 @@ s32 fn_802AFC20(const void *arg0, s32 arg1) {
         return 0;
     }
     e = *(struct Entry *) (p + arg1 * 0xC + 0xC);
-    return fn_802AFB70(e.a, e.b, s);
+    return GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(e.a, e.b, s);
 }
 
-void fn_802AFCB0(void ** __restrict arg0, void * __restrict arg1) {
+void __ct__Q44nw4r3snd6detail14WaveFileReaderFPCQ54nw4r3snd6detail8WaveFile10FileHeader(void ** __restrict arg0, void * __restrict arg1) {
     *arg0 = NULL;
     if (((u32 *) arg1)[4] + (u32) arg1 != 0) {
         *arg0 = (char *) (((u32 *) arg1)[4] + (u32) arg1) + 8;
     }
 }
 
-void fn_802AFCD0(s32 *arg0, s32 arg1) {
+void __ct__Q44nw4r3snd6detail14WaveFileReaderFPCQ54nw4r3snd6detail8WaveFile8WaveInfo(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
 }
 
 s32 GetSampleByDspAddress__Q44nw4r3snd6detail7AxVoiceFPCvUlQ34nw4r3snd12SampleFormat(s32, s32, s32);
-s32 fn_802AFEB0(s32 *, s32 *, s32);
+s32 GetWaveDataAddress__Q44nw4r3snd6detail14WaveFileReaderCFPCQ54nw4r3snd6detail8WaveFile15WaveChannelInfoPCv(s32 *, s32 *, s32);
 
 typedef struct Vfn_802AFCE0_0 { u8 f0; u8 f1; u8 f2; u8 f3; u16 f4; u8 p6[0x2]; s32 f8; s32 fC; } Vfn_802AFCE0_0;
 typedef struct Vfn_802AFCE0_out { u8 p0[0x4]; ArchivePair f4; u8 p8[0x4]; ArchivePair fC; u8 p10[0x4]; ArchivePair f14; u8 p18[0x4]; ArchivePair f1C; } Vfn_802AFCE0_out;
@@ -209,7 +209,7 @@ typedef struct Vfn_802AFCE0_2_out { u8 p0[0x14]; ArchivePair f14; u8 p18[0x4]; A
 typedef struct Vfn_802AFCE0_2_src { u8 p0[0x10]; ArchivePair f10; u8 p14[0x4]; ArchivePair f18; } Vfn_802AFCE0_2_src;
 typedef struct Vfn_802AFCE0_3_out { u8 p0[0x1C]; ArchivePair f1C; } Vfn_802AFCE0_3_out;
 typedef struct Vfn_802AFCE0_3_src { u8 p0[0x18]; ArchivePair f18; } Vfn_802AFCE0_3_src;
-s32 fn_802AFCE0(void **arg0, void *arg1, s32 arg2) {
+s32 ReadWaveInfo__Q44nw4r3snd6detail14WaveFileReaderCFPQ44nw4r3snd6detail8WaveInfoPCv(void **arg0, void *arg1, s32 arg2) {
  s32 mode;
  u8 *out;
  s32 *entries;
@@ -250,13 +250,13 @@ s32 fn_802AFCE0(void **arg0, void *arg1, s32 arg2) {
 ((S802AFCE0_out *)out)->f30=((S802AFCE0_src *)src)->f2C;
 
  }
- *(s32*)out=fn_802AFEB0((s32*)arg0,(s32*)entry,arg2);
+ *(s32*)out=GetWaveDataAddress__Q44nw4r3snd6detail14WaveFileReaderCFPCQ54nw4r3snd6detail8WaveFile15WaveChannelInfoPCv((s32*)arg0,(s32*)entry,arg2);
  }
  }
  return 1;
 }
 
-s32 fn_802AFEB0(s32 *arg0, s32 *arg1, s32 arg2) {
+s32 GetWaveDataAddress__Q44nw4r3snd6detail14WaveFileReaderCFPCQ54nw4r3snd6detail8WaveFile15WaveChannelInfoPCv(s32 *arg0, s32 *arg1, s32 arg2) {
     s32 flag;
     s32 base;
     S802AFEB0_hdr *hdr;

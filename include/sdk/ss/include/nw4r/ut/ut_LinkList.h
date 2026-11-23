@@ -39,7 +39,7 @@
 #endif
 
 #ifdef SAKENS_FN
-extern "C" void fn_802B1800(void *, int);
+extern "C" void __dt__Q44nw4r2ut6detail12LinkListImplFv(void *, int);
 #endif
 
 namespace nw4r {
@@ -331,7 +331,7 @@ public:
 #ifndef SAKENS_FN
     ~LinkList() {}
 #else
-    ~LinkList() { fn_802B1800(this, 0); } // = LinkListImpl::~LinkListImpl() (see nw4r/sakens_fn.h)
+    ~LinkList() { __dt__Q44nw4r2ut6detail12LinkListImplFv(this, 0); } // = LinkListImpl::~LinkListImpl() (see nw4r/sakens_fn.h)
 #endif
 
     Iterator GetBeginIter() {

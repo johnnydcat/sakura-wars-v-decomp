@@ -207,9 +207,9 @@ static inline s32 RunSlots(struct HookSlot *slots, s32 *running, s32 *counts, s3
 
   ;
 
-s32 fn_80230D1C(void *arg0);
+s32 ADXT_GetStat(void *arg0);
 
-void fn_802316D0(void *arg0,s32 arg1);
+void ADXT_SetSvrFreq(void *arg0,s32 arg1);
 
 M2C_UNK fn_80244D08(void) {
  if (lbl_80460E48.fn) {
@@ -220,12 +220,12 @@ M2C_UNK fn_80244D08(void) {
 }
 
 M2C_UNK fn_80244D70(void) {
-    void fn_80244E00(const u8 *, ...);
+    void SVM_CallErr(const u8 *, ...);
     if (lbl_80460E50.fn != NULL) {
         lbl_80460E3C = lbl_80460E3C - 1;
         if (lbl_80460E3C == 0) {
             if (lbl_80460E40 != 1) {
-                fn_80244E00(lbl_803CE0E0, lbl_80460E40, 1);
+                SVM_CallErr(lbl_803CE0E0, lbl_80460E40, 1);
             }
             lbl_80460E40 = 0;
         }
@@ -233,9 +233,9 @@ M2C_UNK fn_80244D70(void) {
     }
 }
 
-void fn_80244E00(const u8 *fmt, ...);
+void SVM_CallErr(const u8 *fmt, ...);
 
-void fn_80244E00(const u8 *fmt, ...) {
+void SVM_CallErr(const u8 *fmt, ...) {
  void fn_802499D0(s32,M2C_UNK,s32,s32);
  va_list ap;
  memset(lbl_80460E58, 0, 0x100);
@@ -244,7 +244,7 @@ void fn_80244E00(const u8 *fmt, ...) {
  if (lbl_80460F58.fn != NULL) lbl_80460F58.fn(lbl_80460F58.arg, lbl_80460E58);
 }
 
-void fn_80244ED8(s32 arg0) {
+void SVM_CallErr1(s32 arg0) {
     void fn_80249920(s32, M2C_UNK, s32, s32);
 
     if (arg0 == 0) {
@@ -257,7 +257,7 @@ void fn_80244ED8(s32 arg0) {
     }
 }
 
-s32 fn_80244F60(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
+s32 SVM_SetCbSvr(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
  s32 fn_80245058(s32,s32,s32,s32);
  s32 result;
  if(lbl_80460E48.fn) {
@@ -269,7 +269,7 @@ s32 fn_80244F60(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
  if(lbl_80460E50.fn) {
  --lbl_80460E3C;
  if(lbl_80460E3C==0) {
- if(lbl_80460E40!=1) fn_80244E00(lbl_803CE0E0,lbl_80460E40,1);
+ if(lbl_80460E40!=1) SVM_CallErr(lbl_803CE0E0,lbl_80460E40,1);
  lbl_80460E40=0;
  }
  lbl_80460E50.fn(lbl_80460E50.arg);
@@ -303,8 +303,8 @@ i=-1;
 return i;
 }
 
-void fn_802451B4(M2C_UNK arg0, s32 arg1) {
-void fn_80244E00(const u8 *, ...);
+void SVM_DelCbSvr(M2C_UNK arg0, s32 arg1) {
+void SVM_CallErr(const u8 *, ...);
 struct HookSlot *slots;
 struct HookSlot *row;
 HookCallback *cb;
@@ -323,15 +323,15 @@ lbl_80460F60[arg0][arg1].unk8=0;
 if (lbl_80460E50.fn != NULL) {
 lbl_80460E3C = lbl_80460E3C - 1;
 if (lbl_80460E3C == 0) {
-if (lbl_80460E40 != 1) fn_80244E00(lbl_803CE0E0, lbl_80460E40, 1);
+if (lbl_80460E40 != 1) SVM_CallErr(lbl_803CE0E0, lbl_80460E40, 1);
 lbl_80460E40 = 0;
 }
 lbl_80460E50.fn(lbl_80460E50.arg);
 }
 }
 
-M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    void fn_80244E00(const u8 *, ...);
+M2C_UNK SVM_SetCbSvrId(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    void SVM_CallErr(const u8 *, ...);
     void fn_80245488(s32, s32, s32, s32, s32);
     if (lbl_80460E48.fn != NULL) {
         lbl_80460E48.fn(lbl_80460E48.arg);
@@ -342,7 +342,7 @@ M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     if (lbl_80460E50.fn != NULL) {
         lbl_80460E3C = lbl_80460E3C - 1;
         if (lbl_80460E3C == 0) {
-            if (lbl_80460E40 != 1) fn_80244E00(lbl_803CE0E0, lbl_80460E40, 1);
+            if (lbl_80460E40 != 1) SVM_CallErr(lbl_803CE0E0, lbl_80460E40, 1);
             lbl_80460E40 = 0;
         }
         lbl_80460E50.fn(lbl_80460E50.arg);
@@ -374,8 +374,8 @@ void fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
 #pragma opt_common_subs off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
-void fn_80245634(s32 arg0, void (*arg1)(s32), s32 arg2) {
-void fn_80244E00(const u8*,...);
+void SVM_SetCbBdr(s32 arg0, void (*arg1)(s32), s32 arg2) {
+void SVM_CallErr(const u8*,...);
 HookCallback *entry;
 void (*unlock)(s32);
 s32 offset;
@@ -393,21 +393,21 @@ entry->arg=arg2;
 if(unlock) {
 lbl_80460E3C--;
 if(lbl_80460E3C==0) {
-if(lbl_80460E40!=1) fn_80244E00(lbl_803CE0E0,lbl_80460E40,1);
+if(lbl_80460E40!=1) SVM_CallErr(lbl_803CE0E0,lbl_80460E40,1);
 lbl_80460E40=0;
 }
 lbl_80460E50.fn(lbl_80460E50.arg);
 }
 }
 
-M2C_UNK fn_80245738(M2C_UNK arg0) {
+M2C_UNK SVM_GotoSvrBorder(M2C_UNK arg0) {
     if (lbl_804611A0[arg0].fn != NULL) {
         lbl_804611A0[arg0].fn(lbl_804611A0[arg0].arg);
     }
 }
 
-void fn_80245764(void (*arg0)(s32, void *), s32 arg1) {
-void fn_80244E00(const u8 *, ...);
+void SVM_SetCbErr(void (*arg0)(s32, void *), s32 arg1) {
+void SVM_CallErr(const u8 *, ...);
 if (lbl_80460E48.fn != NULL) {
 HookCallback_Invoke(&lbl_80460E48);
 if (lbl_80460E3C == 0) lbl_80460E40 = 1;
@@ -418,19 +418,19 @@ lbl_80460F58.arg = arg1;
 if (lbl_80460E50.fn != NULL) {
 --lbl_80460E3C;
 if (lbl_80460E3C == 0) {
-if (lbl_80460E40 != 1) fn_80244E00(lbl_803CE0E0, lbl_80460E40, 1);
+if (lbl_80460E40 != 1) SVM_CallErr(lbl_803CE0E0, lbl_80460E40, 1);
 lbl_80460E40 = 0;
 }
 HookCallback_Invoke(&lbl_80460E50);
 }
 }
 
-void fn_80245854(s32 arg0, s32 arg1) {
+void SVM_SetCbLock(s32 arg0, s32 arg1) {
     lbl_80460E48.fn = (void (*)(s32))arg0;
     lbl_80460E48.arg = arg1;
 }
 
-void fn_80245868(s32 arg0, s32 arg1) {
+void SVM_SetCbUnlock(s32 arg0, s32 arg1) {
 
     lbl_80460E50.fn = (void (*)(s32))arg0;
     lbl_80460E50.arg = arg1;
@@ -514,7 +514,7 @@ s32 fn_80245C60(void) {
     return RunSlots(&lbl_80460F60[0][0], lbl_804611E0, lbl_80461200, 7);
 }
 
-void fn_80245CF0(void) {
+void SVM_Init(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     struct { s32 *p; } counts;
 
@@ -536,7 +536,7 @@ void fn_80245CF0(void) {
     lbl_80460E38++;
 }
 
-void fn_80245DA8(void) {
+void SVM_Finish(void) {
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
  struct { s32 *p; } counts;
  lbl_80460E38--;
@@ -553,7 +553,7 @@ void fn_80245DA8(void) {
  memset(&lbl_80460F58,0,8);
 }
 
-s32 fn_80245E70(s32 *arg0) {
+s32 SVM_TestAndSet(s32 *arg0) {
 s32 result; s32 old;
 if(lbl_80461230[0]) result=((s32 (*)(s32 *))lbl_80461230[0])(arg0);
 else {
@@ -566,7 +566,7 @@ old=*arg0; *arg0=1; result=old!=1;
 if(lbl_80460E50.fn) {
 lbl_80460E3C--;
 if(lbl_80460E3C==0) {
-if(lbl_80460E40!=1) fn_80244E00(lbl_803CE0E0,lbl_80460E40,1);
+if(lbl_80460E40!=1) SVM_CallErr(lbl_803CE0E0,lbl_80460E40,1);
 lbl_80460E40=0;
 }
 lbl_80460E50.fn(lbl_80460E50.arg);
@@ -589,8 +589,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -638,8 +638,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
 }
 
 static inline s32 criIsReady8026E334(void *arg0) {
-    s32 fn_80230D1C(void *);
-    return fn_80230D1C(arg0) == 3;
+    s32 ADXT_GetStat(void *);
+    return ADXT_GetStat(arg0) == 3;
 }
 static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_8027E748(s32, s32);
@@ -651,8 +651,8 @@ static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -697,7 +697,7 @@ mid:
     r = fn_8027E748((s32)arg0, 0x1B);
     if (vt->f44 != r) {
         vt->f44 = r;
-        fn_802316D0(h, r);
+        ADXT_SetSvrFreq(h, r);
     }
     return result.value;
 }

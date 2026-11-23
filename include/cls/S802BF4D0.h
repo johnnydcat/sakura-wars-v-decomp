@@ -1,6 +1,6 @@
 #ifndef CLS_S802BF4D0_H
 #define CLS_S802BF4D0_H
-/* S802BF4D0: first parameter of fn_802BF4D0 */
+/* S802BF4D0: first parameter of WBCRead */
 #define S802BF4D0_MEMBERS \
     u8 p0[0x2A]; \
     u16 f2A; \

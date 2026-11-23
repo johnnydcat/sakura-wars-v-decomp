@@ -378,7 +378,7 @@ static inline void RcStr_InitFlag(void **pstr, s8 *s) {
 void *fn_80202280(Obj8040A478 *arg0, s32 arg1) {
     M2C_UNK fn_80093C3C(void *, s32, s32);
     M2C_UNK fn_800BBE38(void *);
-    M2C_UNK fn_80215630(void *, void *, void *, s32, s32);
+    M2C_UNK __construct_array(void *, void *, void *, s32, s32);
     void *fn_800E3FA8(void *);
     void *fn_800B9988(void *, s32);
     void fn_802023F0(Obj8040A4B8 *);
@@ -389,8 +389,8 @@ void *fn_80202280(Obj8040A478 *arg0, s32 arg1) {
     fn_80093C3C(arg0, arg1, 0x1003);
     arg0->f10 = ((M2C_UNK *)lbl_8040A478);
     fn_800BBE38((u8 *) arg0 + 0x25C);
-    fn_80215630((u8 *) arg0 + 0x370, fn_800E3FA8, fn_800B9988, 0xA0, 0xB);
-    fn_80215630((u8 *) arg0 + 0xA50, fn_800E3FA8, fn_800B9988, 0xA0, 0xB);
+    __construct_array((u8 *) arg0 + 0x370, fn_800E3FA8, fn_800B9988, 0xA0, 0xB);
+    __construct_array((u8 *) arg0 + 0xA50, fn_800E3FA8, fn_800B9988, 0xA0, 0xB);
     fn_802023F0((Obj8040A4B8 *)arg0);
     fn_80202930((unsigned char *)arg0);
     arg0->f1170 = 0;
@@ -401,7 +401,7 @@ void *fn_80202280(Obj8040A478 *arg0, s32 arg1) {
 
 void *fn_80202344(Obj8040A478 *arg0, s32 arg1) {
     M2C_UNK fn_8020244C(Obj8040A4C4 *);
-    M2C_UNK fn_80215728(void *, void *, s32, s32);
+    M2C_UNK __destroy_arr(void *, void *, s32, s32);
     M2C_UNK fn_800BBE84(void *, s32);
     M2C_UNK fn_80093D04(void *, s32);
     M2C_UNK fn_80017884(void *);
@@ -410,8 +410,8 @@ void *fn_80202344(Obj8040A478 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->f10 = ((M2C_UNK *)lbl_8040A478);
         fn_8020244C((Obj8040A4C4 *)arg0);
-        fn_80215728((u8 *) arg0 + 0xA50, fn_800B9988, 0xA0, 0xB);
-        fn_80215728((u8 *) arg0 + 0x370, fn_800B9988, 0xA0, 0xB);
+        __destroy_arr((u8 *) arg0 + 0xA50, fn_800B9988, 0xA0, 0xB);
+        __destroy_arr((u8 *) arg0 + 0x370, fn_800B9988, 0xA0, 0xB);
         fn_800BBE84((u8 *) arg0 + 0x25C, -1);
         fn_80093D04(arg0, 0);
         if (arg1 > 0) {

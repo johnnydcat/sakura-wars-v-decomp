@@ -29,38 +29,38 @@
 /* Link names: the game's symbols.txt names these methods fn_ (their units are C pieces); they are
    defined here as inline forwarders to C-linkage declarations with the same ABI (objdiff ignores relocation names). */
 namespace nw4r { namespace snd { namespace detail {
-extern "C" void fn_8029B410(Channel *); /* Channel::FreeChannel */
-extern "C" void fn_8029AF60(Channel *); /* Channel::Stop */
-extern "C" void fn_8029B0D0(Channel *, int, f32); /* Channel::SetBiquadFilter */
-extern "C" void fn_8029B0B0(Channel *, f32, int, bool); /* Channel::SetSweepParam */
-extern "C" void fn_8029B090(Channel *, int); /* Channel::UpdateSweep */
-extern "C" void fn_8029AE70(Channel *); /* Channel::Release */
-extern "C" void fn_8029AEE0(Channel *); /* Channel::NoteOff */
-extern "C" f32 fn_80298960(const BasicPlayer *, int); /* BasicPlayer::GetRemoteOutVolume */
-extern "C" f32 fn_80298920(const BasicPlayer *, AuxBus); /* BasicPlayer::GetFxSend */
-extern "C" void fn_8029CF10(LfoParam *); /* LfoParam::Init */
-extern "C" Channel * fn_802A0830(SeqPlayer *, int, NoteOnInfo const &); /* SeqPlayer::NoteOn */
-extern "C" void fn_8029C050(EnvGenerator *, int); /* EnvGenerator::SetAttack */
-extern "C" void fn_8029C070(EnvGenerator *, int); /* EnvGenerator::SetHold */
-extern "C" void fn_8029C090(EnvGenerator *, int); /* EnvGenerator::SetDecay */
-extern "C" void fn_8029C130(EnvGenerator *, int); /* EnvGenerator::SetSustain */
-extern "C" void fn_8029C140(EnvGenerator *, int); /* EnvGenerator::SetRelease */
-inline void Channel::FreeChannel(Channel * channel) { fn_8029B410(channel); }
-inline void Channel::Stop() { fn_8029AF60(this); }
-inline void Channel::SetBiquadFilter(int type, f32 value) { fn_8029B0D0(this, type, value); }
-inline void Channel::SetSweepParam(f32 sweepPitch, int sweepTime, bool autoUpdate) { fn_8029B0B0(this, sweepPitch, sweepTime, autoUpdate); }
-inline void Channel::UpdateSweep(int count) { fn_8029B090(this, count); }
-inline void Channel::Release() { fn_8029AE70(this); }
-inline void Channel::NoteOff() { fn_8029AEE0(this); }
-inline f32 BasicPlayer::GetRemoteOutVolume(int remote) const { return fn_80298960(this, remote); }
-inline f32 BasicPlayer::GetFxSend(AuxBus bus) const { return fn_80298920(this, bus); }
-inline void LfoParam::Init() { fn_8029CF10(this); }
-inline Channel * SeqPlayer::NoteOn(int bankNo, NoteOnInfo const & noteOnInfo) { return fn_802A0830(this, bankNo, noteOnInfo); }
-inline void EnvGenerator::SetAttack(int attack) { fn_8029C050(this, attack); }
-inline void EnvGenerator::SetHold(int hold) { fn_8029C070(this, hold); }
-inline void EnvGenerator::SetDecay(int decay) { fn_8029C090(this, decay); }
-inline void EnvGenerator::SetSustain(int sustain) { fn_8029C130(this, sustain); }
-inline void EnvGenerator::SetRelease(int release) { fn_8029C140(this, release); }
+extern "C" void FreeChannel__Q44nw4r3snd6detail7ChannelFPQ44nw4r3snd6detail7Channel(Channel *); /* Channel::FreeChannel */
+extern "C" void Stop__Q44nw4r3snd6detail7ChannelFv(Channel *); /* Channel::Stop */
+extern "C" void SetBiquadFilter__Q44nw4r3snd6detail7ChannelFif(Channel *, int, f32); /* Channel::SetBiquadFilter */
+extern "C" void SetSweepParam__Q44nw4r3snd6detail7ChannelFfib(Channel *, f32, int, bool); /* Channel::SetSweepParam */
+extern "C" void UpdateSweep__Q44nw4r3snd6detail7ChannelFi(Channel *, int); /* Channel::UpdateSweep */
+extern "C" void Release__Q44nw4r3snd6detail7ChannelFv(Channel *); /* Channel::Release */
+extern "C" void NoteOff__Q44nw4r3snd6detail7ChannelFv(Channel *); /* Channel::NoteOff */
+extern "C" f32 GetRemoteOutVolume__Q44nw4r3snd6detail11BasicPlayerCFi(const BasicPlayer *, int); /* BasicPlayer::GetRemoteOutVolume */
+extern "C" f32 GetFxSend__Q44nw4r3snd6detail11BasicPlayerCFQ34nw4r3snd6AuxBus(const BasicPlayer *, AuxBus); /* BasicPlayer::GetFxSend */
+extern "C" void Init__Q44nw4r3snd6detail8LfoParamFv(LfoParam *); /* LfoParam::Init */
+extern "C" Channel * NoteOn__Q44nw4r3snd6detail9SeqPlayerFiRCQ44nw4r3snd6detail10NoteOnInfo(SeqPlayer *, int, NoteOnInfo const &); /* SeqPlayer::NoteOn */
+extern "C" void SetAttack__Q44nw4r3snd6detail12EnvGeneratorFi(EnvGenerator *, int); /* EnvGenerator::SetAttack */
+extern "C" void SetHold__Q44nw4r3snd6detail12EnvGeneratorFi(EnvGenerator *, int); /* EnvGenerator::SetHold */
+extern "C" void SetDecay__Q44nw4r3snd6detail12EnvGeneratorFi(EnvGenerator *, int); /* EnvGenerator::SetDecay */
+extern "C" void SetSustain__Q44nw4r3snd6detail12EnvGeneratorFi(EnvGenerator *, int); /* EnvGenerator::SetSustain */
+extern "C" void SetRelease__Q44nw4r3snd6detail12EnvGeneratorFi(EnvGenerator *, int); /* EnvGenerator::SetRelease */
+inline void Channel::FreeChannel(Channel * channel) { FreeChannel__Q44nw4r3snd6detail7ChannelFPQ44nw4r3snd6detail7Channel(channel); }
+inline void Channel::Stop() { Stop__Q44nw4r3snd6detail7ChannelFv(this); }
+inline void Channel::SetBiquadFilter(int type, f32 value) { SetBiquadFilter__Q44nw4r3snd6detail7ChannelFif(this, type, value); }
+inline void Channel::SetSweepParam(f32 sweepPitch, int sweepTime, bool autoUpdate) { SetSweepParam__Q44nw4r3snd6detail7ChannelFfib(this, sweepPitch, sweepTime, autoUpdate); }
+inline void Channel::UpdateSweep(int count) { UpdateSweep__Q44nw4r3snd6detail7ChannelFi(this, count); }
+inline void Channel::Release() { Release__Q44nw4r3snd6detail7ChannelFv(this); }
+inline void Channel::NoteOff() { NoteOff__Q44nw4r3snd6detail7ChannelFv(this); }
+inline f32 BasicPlayer::GetRemoteOutVolume(int remote) const { return GetRemoteOutVolume__Q44nw4r3snd6detail11BasicPlayerCFi(this, remote); }
+inline f32 BasicPlayer::GetFxSend(AuxBus bus) const { return GetFxSend__Q44nw4r3snd6detail11BasicPlayerCFQ34nw4r3snd6AuxBus(this, bus); }
+inline void LfoParam::Init() { Init__Q44nw4r3snd6detail8LfoParamFv(this); }
+inline Channel * SeqPlayer::NoteOn(int bankNo, NoteOnInfo const & noteOnInfo) { return NoteOn__Q44nw4r3snd6detail9SeqPlayerFiRCQ44nw4r3snd6detail10NoteOnInfo(this, bankNo, noteOnInfo); }
+inline void EnvGenerator::SetAttack(int attack) { SetAttack__Q44nw4r3snd6detail12EnvGeneratorFi(this, attack); }
+inline void EnvGenerator::SetHold(int hold) { SetHold__Q44nw4r3snd6detail12EnvGeneratorFi(this, hold); }
+inline void EnvGenerator::SetDecay(int decay) { SetDecay__Q44nw4r3snd6detail12EnvGeneratorFi(this, decay); }
+inline void EnvGenerator::SetSustain(int sustain) { SetSustain__Q44nw4r3snd6detail12EnvGeneratorFi(this, sustain); }
+inline void EnvGenerator::SetRelease(int release) { SetRelease__Q44nw4r3snd6detail12EnvGeneratorFi(this, release); }
 }}} // namespace nw4r::snd::detail
 
 extern "C" void fn_8000D810(void *); /* the game's operator delete */

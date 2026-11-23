@@ -1,10 +1,5 @@
 /* MSL_C printf.c from the Skyward Sword decomp (zeldaret/ss, CC0): its code is the game's (0x80218A0C-0x8021AED0,
    built with the MSL flags cflags_ss_msl). The game's names for its functions: */
-#define round_decimal fn_80219880
-#define printf fn_8021AAB4
-#define vsprintf fn_8021AC84
-#define snprintf fn_8021AD08
-#define __num2dec fn_802171F8
 
 #define __lconv lbl_8040B7C0
 

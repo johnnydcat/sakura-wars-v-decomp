@@ -51,7 +51,7 @@ if(obj) {
 }
 }
 
-void fn_802308DC(void *, s32);
+void adxt_start_sj(void *, s32);
 
 typedef struct HookCallback {
     /* 0x00 */ void (*fn)(s32);
@@ -62,28 +62,28 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
 
-void fn_802371DC(void);
-void fn_802371E0(void);
+void ADXCRS_Lock(void);
+void ADXCRS_Unlock(void);
 
 typedef struct T8022CFE0_vt {
     u8 p0[0x14];
     void (*f14)(void *, void *);
 } T8022CFE0_vt;
-void fn_8022CFE0(S8022CFE0 *arg0, void *arg1) {
-    void fn_802308DC(void *, s32);
-    M2C_UNK fn_80230BA8(s32);
-    void fn_802320CC(void *, s32);
-    void fn_802371DC(void);
-    void fn_802371E0(void);
-    void fn_802371E4(void);
-    void fn_802371E8(void);
-    M2C_UNK fn_80237FF8(s32);
-    M2C_UNK fn_8023807C(s32, s32);
+void ADXT_StartFnameRangeLp(S8022CFE0 *arg0, void *arg1) {
+    void adxt_start_sj(void *, s32);
+    M2C_UNK ADXT_StopWithoutLsc(s32);
+    void ADXT_SetLnkSw(void *, s32);
+    void ADXCRS_Lock(void);
+    void ADXCRS_Unlock(void);
+    void ADXCRS_Enter(void);
+    void ADXCRS_Leave(void);
+    M2C_UNK ADXERR_CallErrFunc1(s32);
+    M2C_UNK ADXERR_CallErrFunc2(s32, s32);
     s32 fn_802404C0(s32, s32, s32, s32, s32);
-    void fn_80240744(s32);
-    M2C_UNK fn_80240878(s32);
-    M2C_UNK fn_80240AF0(void *, s32);
-    void fn_80240BA8(u8 *, s32);
+    void LSC_Start(s32);
+    M2C_UNK LSC_Stop(s32);
+    M2C_UNK LSC_SetFlowLimit(void *, s32);
+    void LSC_SetLpFlg(u8 *, s32);
     void fn_80249918(void *, s32, void *);
     extern const char lbl_803CB0A0[];
     s32 h94;
@@ -93,67 +93,67 @@ void fn_8022CFE0(S8022CFE0 *arg0, void *arg1) {
     S8022CFE0_f14 *obj;
     T8022CFE0_vt *vt;
 
-    fn_802371E4();
+    ADXCRS_Enter();
     if (arg0 == NULL || arg1 == NULL) {
-        fn_80237FF8((s32) (lbl_803CB0A0 + 0xF5));
+        ADXERR_CallErrFunc1((s32) (lbl_803CB0A0 + 0xF5));
     } else {
         fn_80249918(arg0->fAC, 0x100, arg1);
         arg0->fB0 = (s32)arg0->fAC;
         h94 = arg0->f94;
-        fn_80240878(h94);
+        LSC_Stop(h94);
         b0 = arg0->fB0;
         p94 = arg0->f94;
         if (arg0 == NULL) {
-            fn_80237FF8((s32) lbl_803CB0A0);
+            ADXERR_CallErrFunc1((s32) lbl_803CB0A0);
         } else if (fn_802404C0(p94, b0, 0, 0, 0xFFFFF) < 0) {
-            fn_8023807C((s32) (lbl_803CB0A0 + 0x30), b0);
+            ADXERR_CallErrFunc2((s32) (lbl_803CB0A0 + 0x30), b0);
         }
-        fn_80240BA8((u8 *) h94, 1);
+        LSC_SetLpFlg((u8 *) h94, 1);
         c94 = arg0->f94;
         if (arg0 == NULL) {
-            fn_80237FF8((s32) (lbl_803CB0A0 + 0x99));
+            ADXERR_CallErrFunc1((s32) (lbl_803CB0A0 + 0x99));
         } else {
-            fn_80230BA8((s32) arg0);
-            fn_802371DC();
+            ADXT_StopWithoutLsc((s32) arg0);
+            ADXCRS_Lock();
             arg0->f2 = 4;
-            fn_802308DC(arg0, arg0->f10);
+            adxt_start_sj(arg0, arg0->f10);
             obj = arg0->f14;
             vt = obj->f0;
             vt->f14(obj, vt);
-            fn_80240AF0((void *) c94, arg0->f3E << 11);
-            fn_80240744(c94);
-            fn_802320CC(arg0, 1);
-            fn_802371E0();
+            LSC_SetFlowLimit((void *) c94, arg0->f3E << 11);
+            LSC_Start(c94);
+            ADXT_SetLnkSw(arg0, 1);
+            ADXCRS_Unlock();
         }
     }
-    fn_802371E8();
+    ADXCRS_Leave();
 }
 
-M2C_UNK fn_80230BA8(s32 arg0);
+M2C_UNK ADXT_StopWithoutLsc(s32 arg0);
 
-s32 fn_80230D1C(void *arg0);
+s32 ADXT_GetStat(void *arg0);
 
-void fn_802316D0(void *arg0,s32 arg1);
+void ADXT_SetSvrFreq(void *arg0,s32 arg1);
 
-void fn_802320CC(void *arg0, s32 arg1);
+void ADXT_SetLnkSw(void *arg0, s32 arg1);
 
-void fn_802371E4(void);
+void ADXCRS_Enter(void);
 
-void fn_802371E8(void);
+void ADXCRS_Leave(void);
 
-M2C_UNK fn_80237FF8(s32 arg0);
+M2C_UNK ADXERR_CallErrFunc1(s32 arg0);
 
-M2C_UNK fn_8023807C(s32 arg0, s32 arg1);
+M2C_UNK ADXERR_CallErrFunc2(s32 arg0, s32 arg1);
 
 s32 fn_802404C0(s32,s32,s32,s32,s32);
 
-void fn_80240744(s32 arg);
+void LSC_Start(s32 arg);
 
-M2C_UNK fn_80240878(s32 arg0);
+M2C_UNK LSC_Stop(s32 arg0);
 
-M2C_UNK fn_80240AF0(void *arg0, s32 arg1);
+M2C_UNK LSC_SetFlowLimit(void *arg0, s32 arg1);
 
-void fn_80240BA8(u8 *arg0, s32 arg1);
+void LSC_SetLpFlg(u8 *arg0, s32 arg1);
 
 void fn_80249918(void *arg0, s32 arg1, void *arg2);
 
@@ -171,8 +171,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -219,8 +219,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
 }
 
 static inline s32 criIsReady8026E334(void *arg0) {
-    s32 fn_80230D1C(void *);
-    return fn_80230D1C(arg0) == 3;
+    s32 ADXT_GetStat(void *);
+    return ADXT_GetStat(arg0) == 3;
 }
 static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_8027E748(s32, s32);
@@ -232,8 +232,8 @@ static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -281,7 +281,7 @@ mid:
     r = fn_8027E748((s32)arg0, 0x1B);
     if (vt->f44 != r) {
         vt->f44 = r;
-        fn_802316D0(h, r);
+        ADXT_SetSvrFreq(h, r);
     }
     return result.value;
 }

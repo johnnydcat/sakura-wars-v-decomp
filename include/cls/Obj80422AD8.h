@@ -1,6 +1,6 @@
 #ifndef CLS_OBJ80422AD8_H
 #define CLS_OBJ80422AD8_H
-/* Obj80422AD8: vtable lbl_80422AD8 (HBM/text_80317E70.c) */
+/* Obj80422AD8: vtable __vt__Q310homebutton3gui9Component (HBM/text_80317E70.c) */
 #define Obj80422AD8_MEMBERS \
     u8 *f0; \
     s8 f4; \
@@ -22,7 +22,7 @@
     u8 p25[0x3]; \
     s32 f28;
 typedef struct Obj80422AD8 { Obj80422AD8_MEMBERS } Obj80422AD8;
-/* Obj80422920: vtable lbl_80422920 (HBM/text_80317E70.c); ctor/dtor HBM/text_80317BB0.c::HBMConstructNode, HBM/text_80317D60.c::HBMConstructNode, HBM/text_80317E70.c::HBMConstructNode, HBM/text_80319690.c::HBMConstructNode; base Obj80422AD8 */
+/* Obj80422920: vtable __vt__Q310homebutton3gui13PaneComponent (HBM/text_80317E70.c); ctor/dtor HBM/text_80317BB0.c::HBMConstructNode, HBM/text_80317D60.c::HBMConstructNode, HBM/text_80317E70.c::HBMConstructNode, HBM/text_80319690.c::HBMConstructNode; base Obj80422AD8 */
 #define Obj80422920_MEMBERS \
     Obj80422AD8_MEMBERS \
     s32 f2C;

@@ -1,9 +1,5 @@
 /* MSL_C mem.c from the Skyward Sword decomp (zeldaret/ss, CC0): its code is the game's (0x80218528-0x80218698,
    built with the MSL flags cflags_ss_msl). The game's names for its functions: */
-#define __copy_longs_aligned fn_80218698
-#define __copy_longs_rev_aligned fn_80218754
-#define __copy_longs_unaligned fn_802187FC
-#define __copy_longs_rev_unaligned fn_802188BC
 
 #include "mem_funcs.h"
 #include <cstring>

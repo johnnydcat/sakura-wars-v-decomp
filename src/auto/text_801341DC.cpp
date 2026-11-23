@@ -401,7 +401,7 @@ s32 fn_801341DC(S801341DC *arg0, s32 arg1, void *arg2, void *arg3) {
 
 s32 fn_80134374(Obj803FF960 *arg0, T_fn_801345D8_other *arg1) {
     M2C_UNK fn_801C8D28(void *);
-    f64 fn_8022457C(f32, f32);
+    f64 asin(f32, f32);
     s32 fn_80381544(f32);
     
     f32 dy;
@@ -411,7 +411,7 @@ s32 fn_80134374(Obj803FF960 *arg0, T_fn_801345D8_other *arg1) {
     fn_801C8D28(arg0);
     dy = arg1->f2A4 - arg0->f2A4;
     dx = arg1->f29C - arg0->f29C;
-    return fn_80381544(10430.378f * (f32) fn_8022457C(dx, dy));
+    return fn_80381544(10430.378f * (f32) asin(dx, dy));
 }
 
 void *fn_801343E4(void *arg0) {

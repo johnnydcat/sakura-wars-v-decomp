@@ -285,7 +285,7 @@ out:
     return rv;
 }
 
-s32 fn_8030CF50(ESTicketId ticketId, ESLpEntry* entries, u32* nEntries) {
+s32 ESP_GetConsumption(ESTicketId ticketId, ESLpEntry* entries, u32* nEntries) {
     s32 rv = 0;
     u8 __esBuf[256] __attribute__ ((aligned(32)));
     IOSIoVector* v = (IOSIoVector *)(__esBuf + 256 - 6 * sizeof(IOSIoVector));

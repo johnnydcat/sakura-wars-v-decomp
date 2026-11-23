@@ -1,7 +1,5 @@
 /* MSL_C e_log10.c from the Skyward Sword decomp (zeldaret/ss, CC0): its code is the game's (0x802214FC-0x80221610,
    built with the MSL flags cflags_ss_msl). The game's names for its functions: */
-#define __ieee754_log10 fn_802214FC
-#define __ieee754_log fn_80221248
 
 /* @(#)e_log10.c 1.3 95/01/18 */
 /*

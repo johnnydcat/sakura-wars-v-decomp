@@ -285,18 +285,18 @@ static void fn_800B1B48(Obj803EC370 *arg0) { fn_800B3584(arg0, 1); }
 void fn_800B1B50(Obj803EC370 *arg0){
 
 void fn_800B1898(Obj803EC370 *);
-s32 fn_803489A0(void*);
+s32 NANDGetHomeDir(void*);
 s32 fn_800B379C(Obj803EC370 *,s32);
 void fn_800B3568(Obj803EC370 *);
 void fn_800B3584(Obj803EC370 *,s32);
 M2C_UNK fn_8001788C(s32,void*,...);
 void fn_800B36FC(s32);void fn_800B370C(s32);void fn_800B371C(s32);void fn_800B3744(s32);void fn_800B376C(s32);void fn_800B377C(s32);
 s32 NANDOpenAsync(void*,void*,s32,void*,void*);
-s32 fn_80347230(void*,s32,s32,void*,void*);
+s32 NANDReadAsync(void*,s32,s32,void*,void*);
 s32 NANDCloseAsync(void*,void*,void*);
-s32 fn_80347AC0(void*,void*,void*,void*);
-s32 fn_80347020(void*,void (*)(s32),void*);
-s32 fn_80348EE0(s32,s32,void*,void*,void*);
+s32 NANDGetStatusAsync(void*,void*,void*,void*);
+s32 NANDDeleteAsync(void*,void (*)(s32),void*);
+s32 NANDCheckAsync(s32,s32,void*,void*,void*);
 M2C_UNK sprintf(s32,void*,...);
 
 extern char lbl_8043BD00[];
@@ -318,7 +318,7 @@ switch(arg0->f3C){
 case 0:
 fn_800B1898(arg0);
 arg0->f1E4=0;
-if(fn_800B379C(arg0,fn_803489A0(lbl_8043BD00)))goto error;
+if(fn_800B379C(arg0,NANDGetHomeDir(lbl_8043BD00)))goto error;
 case 10:
 arg0->f3C=10;
 {res1=-128;
@@ -326,7 +326,7 @@ pa[0]=0;pa[1]=0;pa[2]=0;pa[3]=0;pa[4]=0;pa[5]=0;pa[6]=0;pa[7]=0;pa[8]=0;pa[9]=0;
 lbl_8056FE64=res1;
 lbl_8056FE6C=0;
 sprintf((s32)pa,(void*)(lbl_803B91E0+0x19),lbl_8043BD00,lbl_803B91E0+0x1F);
-if(fn_800B379C(arg0,fn_80347AC0(pa,(u8*)arg0+0x1F8,fn_800B370C,(u8*)arg0+0xD0)))goto error;
+if(fn_800B379C(arg0,NANDGetStatusAsync(pa,(u8*)arg0+0x1F8,fn_800B370C,(u8*)arg0+0xD0)))goto error;
 arg0->f3C++;
 }
 case 11:
@@ -350,7 +350,7 @@ if(fn_800B379C(arg0,lbl_8056FE64))goto error;
 arg0->f3C++;
 case 22:
 lbl_8056FE64=-128;lbl_8056FE6C=0;
-if(fn_800B379C(arg0,fn_80347230((u8*)arg0+0x40,(s32)lbl_8043BD40,((Obj803EC370_f34 *)arg0->f34)->f1C,fn_800B3744,(u8*)arg0+0xD0)))goto close;
+if(fn_800B379C(arg0,NANDReadAsync((u8*)arg0+0x40,(s32)lbl_8043BD40,((Obj803EC370_f34 *)arg0->f34)->f1C,fn_800B3744,(u8*)arg0+0xD0)))goto close;
 arg0->f3C++;
 case 23:
 if(lbl_8056FE6C!=1)break;
@@ -371,7 +371,7 @@ pc[0]=0;pc[1]=0;pc[2]=0;pc[3]=0;pc[4]=0;pc[5]=0;pc[6]=0;pc[7]=0;pc[8]=0;pc[9]=0;
 lbl_8056FE64=res3;
 lbl_8056FE6C=0;
 sprintf((s32)pc,(void*)(lbl_803B91E0+0x19),lbl_8043BD00,((s32)((Obj803EC370_f34 *)arg0->f34)->f10));
-if(fn_800B379C(arg0,fn_80347020(pc,fn_800B376C,(u8*)arg0+0xD0)))goto error;
+if(fn_800B379C(arg0,NANDDeleteAsync(pc,fn_800B376C,(u8*)arg0+0xD0)))goto error;
 arg0->f3C++;
 }
 case 31:
@@ -387,7 +387,7 @@ pd[0]=0;pd[1]=0;pd[2]=0;pd[3]=0;pd[4]=0;pd[5]=0;pd[6]=0;pd[7]=0;pd[8]=0;pd[9]=0;
 lbl_8056FE64=res4;
 lbl_8056FE6C=0;
 sprintf((s32)pd,(void*)(lbl_803B91E0+0x19),lbl_8043BD00,((s32)((Obj803EC370_f34 *)arg0->f34)->f10));
-if(fn_800B379C(arg0,fn_80347AC0(pd,(u8*)arg0+0x1F8,fn_800B370C,(u8*)arg0+0xD0)))goto error;
+if(fn_800B379C(arg0,NANDGetStatusAsync(pd,(u8*)arg0+0x1F8,fn_800B370C,(u8*)arg0+0xD0)))goto error;
 arg0->f3C++;
 }
 case 41:
@@ -410,7 +410,7 @@ pe[0]=0;pe[1]=0;pe[2]=0;pe[3]=0;pe[4]=0;pe[5]=0;pe[6]=0;pe[7]=0;pe[8]=0;pe[9]=0;
 lbl_8056FE64=res5;
 lbl_8056FE6C=0;
 sprintf((s32)pe,(void*)(lbl_803B91E0+0x19),lbl_8043BD00,((s32)((Obj803EC370_f34 *)arg0->f34)->f10));
-if(fn_800B379C(arg0,fn_80347020(pe,fn_800B376C,(u8*)arg0+0xD0)))goto error;
+if(fn_800B379C(arg0,NANDDeleteAsync(pe,fn_800B376C,(u8*)arg0+0xD0)))goto error;
 arg0->f3C++;
 }
 case 51:
@@ -429,7 +429,7 @@ lo+=(((u32)base->f14)*0x1200+0xA09F)>>14;
 lbl_8056FE64=res6;lbl_8056FE6C=clear;
 arg0->fCC=-1;
 fail=0;
-if(fn_800B379C(arg0,fn_80348EE0((s32)lo,type,&arg0->fCC,fn_800B377C,(u8*)arg0+0xD0))){
+if(fn_800B379C(arg0,NANDCheckAsync((s32)lo,type,&arg0->fCC,fn_800B377C,(u8*)arg0+0xD0))){
 arg0->f1E8=fail;
 goto error;
 }
@@ -490,12 +490,12 @@ out:
 #pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void fn_800B24E8(Obj803EC370 *arg0){
-void fn_800B1898(Obj803EC370 *);s32 fn_803489A0(void*);s32 fn_800B379C(Obj803EC370 *,s32);void fn_800B3568(Obj803EC370 *);void fn_800B3584(Obj803EC370 *,s32);M2C_UNK fn_8001788C(s32,void*,...);
+void fn_800B1898(Obj803EC370 *);s32 NANDGetHomeDir(void*);s32 fn_800B379C(Obj803EC370 *,s32);void fn_800B3568(Obj803EC370 *);void fn_800B3584(Obj803EC370 *,s32);M2C_UNK fn_8001788C(s32,void*,...);
 void fn_800B36EC(s32);void fn_800B36FC(s32);void fn_800B371C(s32);void fn_800B378C(s32);
 void fn_800B3604(S800B3604 *,Obj803EC370_f34 *,void**);
-s32 fn_80346CB0(void*,s32,s32,void*,void*);
-s32 fn_80347700(void*,void*,void*,void*);
-s32 NANDOpenAsync(void*,void*,s32,void*,void*);s32 fn_80347320(void*,void*,s32,void*,void*);s32 NANDCloseAsync(void*,void*,void*);
+s32 NANDCreateAsync(void*,s32,s32,void*,void*);
+s32 NANDMoveAsync(void*,void*,void*,void*);
+s32 NANDOpenAsync(void*,void*,s32,void*,void*);s32 NANDWriteAsync(void*,void*,s32,void*,void*);s32 NANDCloseAsync(void*,void*,void*);
 M2C_UNK sprintf(s32,void*,...);
 extern char lbl_8043BD00[];
 extern char lbl_8043BD40[];
@@ -506,14 +506,14 @@ switch(arg0->f3C){
 case 0:
 fn_800B1898(arg0);
 if(!arg0->f1E8){fn_8001788C((s32)arg0,(void*)(lbl_803B91E0+0x158));goto error;}
-if(fn_800B379C(arg0,fn_803489A0(lbl_8043BD00)))goto error;
+if(fn_800B379C(arg0,NANDGetHomeDir(lbl_8043BD00)))goto error;
 case 20: arg0->f3C=20;
 {s32 path[16];s32 result=-128;
 path[0]=0;path[1]=0;path[2]=0;path[3]=0;path[4]=0;path[5]=0;path[6]=0;path[7]=0;path[8]=0;path[9]=0;path[10]=0;path[11]=0;path[12]=0;path[13]=0;path[14]=0;path[15]=0;
 lbl_8056FE64=result;
 lbl_8056FE6C=0;
 sprintf((s32)path,(void*)(lbl_803B91E0+0x191),((Obj803EC370_f34 *)arg0->f34)->f10);
-if(fn_800B379C(arg0,fn_80346CB0(path,0x30,0,fn_800B36EC,(u8*)arg0+0xD0)))goto error;
+if(fn_800B379C(arg0,NANDCreateAsync(path,0x30,0,fn_800B36EC,(u8*)arg0+0xD0)))goto error;
 arg0->f3C++;
 }
 case 21: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto error;
@@ -530,7 +530,7 @@ arg0->f3C++;
 case 31: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto error;
 case 40: arg0->f3C=40;
 lbl_8056FE64=-128;lbl_8056FE6C=0;
-if(fn_800B379C(arg0,fn_80347320((u8*)arg0+0x40,((void *)arg0->f1B8),arg0->f1E0,fn_800B371C,(u8*)arg0+0xD0)))goto closeError;
+if(fn_800B379C(arg0,NANDWriteAsync((u8*)arg0+0x40,((void *)arg0->f1B8),arg0->f1E0,fn_800B371C,(u8*)arg0+0xD0)))goto closeError;
 arg0->f3C++;
 
 case 41: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto closeError;
@@ -546,7 +546,7 @@ path[0]=0;path[1]=0;path[2]=0;path[3]=0;path[4]=0;path[5]=0;path[6]=0;path[7]=0;
 lbl_8056FE64=result;
 lbl_8056FE6C=0;
 sprintf((s32)path,(void*)(lbl_803B91E0+0x191),((Obj803EC370_f34 *)arg0->f34)->f10);
-if(fn_800B379C(arg0,fn_80347700(path,lbl_8043BD00,fn_800B378C,(u8*)arg0+0xD0)))goto error;
+if(fn_800B379C(arg0,NANDMoveAsync(path,lbl_8043BD00,fn_800B378C,(u8*)arg0+0xD0)))goto error;
 arg0->f3C++;
 }
 case 61: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto error;
@@ -558,7 +558,7 @@ path[0]=0;path[1]=0;path[2]=0;path[3]=0;path[4]=0;path[5]=0;path[6]=0;path[7]=0;
 lbl_8056FE64=result;
 lbl_8056FE6C=0;
 sprintf((s32)path,(void*)(lbl_803B91E0+0x191),lbl_803B91E0+0x1F);
-if(fn_800B379C(arg0,fn_80346CB0(path,0x30,0,fn_800B36EC,(u8*)arg0+0xD0)))goto error;
+if(fn_800B379C(arg0,NANDCreateAsync(path,0x30,0,fn_800B36EC,(u8*)arg0+0xD0)))goto error;
 arg0->f3C++;
 }
 case 121: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto error;
@@ -576,7 +576,7 @@ case 131: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto error;
 case 140: arg0->f3C=140;
 lbl_8056FE64=-128;lbl_8056FE6C=0;
 fn_800B3604((S800B3604 *)lbl_8043BD40,arg0->f34,(void**)((u8*)arg0+0x194));
-if(fn_800B379C(arg0,fn_80347320((u8*)arg0+0x40,lbl_8043BD40,((Obj803EC370_f34 *)arg0->f34)->f1C,fn_800B371C,(u8*)arg0+0xD0)))goto closeError;
+if(fn_800B379C(arg0,NANDWriteAsync((u8*)arg0+0x40,lbl_8043BD40,((Obj803EC370_f34 *)arg0->f34)->f1C,fn_800B371C,(u8*)arg0+0xD0)))goto closeError;
 arg0->f3C++;
 
 case 141: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto closeError;
@@ -592,7 +592,7 @@ path[0]=0;path[1]=0;path[2]=0;path[3]=0;path[4]=0;path[5]=0;path[6]=0;path[7]=0;
 lbl_8056FE64=result;
 lbl_8056FE6C=0;
 sprintf((s32)path,(void*)(lbl_803B91E0+0x191),lbl_803B91E0+0x1F);
-if(fn_800B379C(arg0,fn_80347700(path,lbl_8043BD00,fn_800B378C,(u8*)arg0+0xD0)))goto error;
+if(fn_800B379C(arg0,NANDMoveAsync(path,lbl_8043BD00,fn_800B378C,(u8*)arg0+0xD0)))goto error;
 arg0->f3C++;
 }
 case 161: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto error;
@@ -615,9 +615,9 @@ fn_800B3584(arg0,0);break;
 #pragma opt_propagation reset
 
 void fn_800B2EC4(Obj803EC370 *arg0){
-void fn_800B1898(Obj803EC370 *);s32 fn_803489A0(void*);s32 fn_800B379C(Obj803EC370 *,s32);void fn_800B3568(Obj803EC370 *);void fn_800B3584(Obj803EC370 *,s32);M2C_UNK fn_8001788C(s32,void*,...);
+void fn_800B1898(Obj803EC370 *);s32 NANDGetHomeDir(void*);s32 fn_800B379C(Obj803EC370 *,s32);void fn_800B3568(Obj803EC370 *);void fn_800B3584(Obj803EC370 *,s32);M2C_UNK fn_8001788C(s32,void*,...);
 void fn_800B36FC(s32);void fn_800B371C(s32);void fn_800B3744(s32);
-s32 NANDOpenAsync(void*,void*,s32,void*,void*);s32 fn_80347230(void*,s32,s32,void*,void*);s32 NANDCloseAsync(void*,void*,void*);
+s32 NANDOpenAsync(void*,void*,s32,void*,void*);s32 NANDReadAsync(void*,s32,s32,void*,void*);s32 NANDCloseAsync(void*,void*,void*);
 M2C_UNK sprintf(s32,void*,...);
 extern char lbl_8043BD00[];
 extern s32 lbl_8056FE64;
@@ -627,7 +627,7 @@ switch(arg0->f3C){
 case 0:
 fn_800B1898(arg0);
 if(arg0->f1EC==0){fn_8001788C((s32)arg0,(void*)(lbl_803B91E0+0x1D1));goto error;}
-if(fn_800B379C(arg0,fn_803489A0(lbl_8043BD00)))goto error;
+if(fn_800B379C(arg0,NANDGetHomeDir(lbl_8043BD00)))goto error;
 case 20:
 arg0->f3C=20;
 {
@@ -642,7 +642,7 @@ if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto error;
 case 30:
 arg0->f3C=30;
 lbl_8056FE64=-128;lbl_8056FE6C=0;
-if(fn_800B379C(arg0,fn_80347230((u8*)arg0+0x40,arg0->f1B8,arg0->f1E0,fn_800B3744,(u8*)arg0+0xD0)))goto closeError;
+if(fn_800B379C(arg0,NANDReadAsync((u8*)arg0+0x40,arg0->f1B8,arg0->f1E0,fn_800B3744,(u8*)arg0+0xD0)))goto closeError;
 arg0->f3C++;
 case 31:
 if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto closeError;
@@ -671,8 +671,8 @@ fn_800B3584(arg0,0);break;
 
 void fn_800B329C(Obj803EC370 *arg0) {
 void fn_800B1898(Obj803EC370 *);
-s32 fn_803489A0(void*);
-s32 fn_80347020(void*,void (*)(s32),void*);
+s32 NANDGetHomeDir(void*);
+s32 NANDDeleteAsync(void*,void (*)(s32),void*);
 void fn_800B376C(s32);
 s32 fn_800B379C(Obj803EC370 *,s32);
 void fn_800B3568(Obj803EC370 *);
@@ -686,14 +686,14 @@ extern s32 lbl_8056FE6C;
 switch(arg0->f3C) {
 case 0:
 fn_800B1898(arg0);
-if(fn_800B379C(arg0,fn_803489A0(lbl_8043BD00))) goto error;
+if(fn_800B379C(arg0,NANDGetHomeDir(lbl_8043BD00))) goto error;
 case 20:
 arg0->f3C=20;
 {
 char path[64]={0};
 lbl_8056FE64=-128; lbl_8056FE6C=0;
 sprintf((s32)path,(void*)(lbl_803B91E0+0x19),lbl_8043BD00,lbl_803B91E0+0x1F);
-if(fn_800B379C(arg0,fn_80347020(path,fn_800B376C,(u8*)arg0+0xD0))) goto error;
+if(fn_800B379C(arg0,NANDDeleteAsync(path,fn_800B376C,(u8*)arg0+0xD0))) goto error;
 arg0->f3C++;
 }
 case 21:
@@ -705,7 +705,7 @@ arg0->f3C=30;
 char path[64]={0};
 lbl_8056FE64=-128; lbl_8056FE6C=0;
 sprintf((s32)path,(void*)(lbl_803B91E0+0x19),lbl_8043BD00,((Obj803EC370_f34 *)arg0->f34)->f10);
-if(fn_800B379C(arg0,fn_80347020(path,fn_800B376C,(u8*)arg0+0xD0))) goto error;
+if(fn_800B379C(arg0,NANDDeleteAsync(path,fn_800B376C,(u8*)arg0+0xD0))) goto error;
 arg0->f3C++;
 }
 case 31:
@@ -792,12 +792,12 @@ s32 fn_800B35FC(void) {
 
 void fn_800B3604(S800B3604 *arg0, Obj803EC370_f34 *arg1, void **arg2);
 void fn_800B3604(S800B3604 *arg0, Obj803EC370_f34 *arg1, void **arg2) {
-    M2C_UNK fn_80348E00(void *, s32, void *, void *);
+    M2C_UNK NANDInitBanner(void *, s32, void *, void *);
 
     s32 i;
     s32 n;
 
-    fn_80348E00(arg0, arg1->f24, lbl_803EC3A8, lbl_803EC3A8 + 0x18);
+    NANDInitBanner(arg0, arg1->f24, lbl_803EC3A8, lbl_803EC3A8 + 0x18);
     memcpy((u8 *)arg0 + 0xA0, arg2[8], 0x6000);
     for (i = 0; i < arg1->f14; i++) {
         memcpy((u8 *)arg0 + 0x60A0 + i * 0x1200, arg2[i], 0x1200);

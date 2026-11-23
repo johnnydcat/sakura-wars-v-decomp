@@ -34,7 +34,7 @@ u8 lbl_80439320[];
 void fn_80376478(void *arg0, u32 arg1);
 
 void fn_803764B0(u32 *arg0,void *fmt,...){
-M2C_UNK fn_8021AC84(char *,void *,va_list);
+M2C_UNK vsprintf(char *,void *,va_list);
 M2C_UNK sprintf(char *,const char *,...);
 s32 strlen(s32);
 void fn_80379BA0(s32);
@@ -48,7 +48,7 @@ raw=*arg0;
 fn_80376478(buf,((raw>>24)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000)));
 fn_80379BA0((s32)buf);
 __builtin_va_info(&ap);
-fn_8021AC84(buf,fmt,ap);
+vsprintf(buf,fmt,ap);
 fn_80379BA0((s32)buf);
 fn_80379BA0((s32)lbl_803D9FB8);
 }
@@ -58,7 +58,7 @@ void fn_80379BA0(s32);
 void fn_80379BCC(char *,s32);
 M2C_UNK sprintf(char *,const char *,...);
 s32 strlen(s32);
-M2C_UNK fn_8021AC84(char *,void *,va_list);
+M2C_UNK vsprintf(char *,void *,va_list);
 extern const char lbl_803D9FB8[];
 va_list ap;
 char buf[0x200];
@@ -71,7 +71,7 @@ fn_80379BA0((s32)buf);
 fn_80379BCC(buf,arg1);
 fn_80379BA0((s32)buf);
 __builtin_va_info(&ap);
-fn_8021AC84(buf,fmt,ap);
+vsprintf(buf,fmt,ap);
 fn_80379BA0((s32)buf);
 fn_80379BA0((s32)lbl_803D9FB8);
 }

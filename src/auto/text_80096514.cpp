@@ -558,7 +558,7 @@ void *fn_80097004(Obj803EADA0 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_800177E8(void *, s32);
     void *fn_8001787C(s32);
     M2C_UNK fn_800B694C(void *);
-    void *fn_80215470(s32, void *, void *, s32, s32);
+    void *__construct_new_array(s32, void *, void *, s32, s32);
     extern void *lbl_803EADA0[];
     struct Slot { u8 pad[0x28]; };
     s32 i;
@@ -568,7 +568,7 @@ void *fn_80097004(Obj803EADA0 *arg0, s32 arg1, s32 arg2) {
     arg0->f10 = (u8 *)lbl_803EADA0;
     fn_800B694C((char *) arg0 + 0x50);
     arg0->f3C = arg2;
-    arg0->f34 = (s32)(fn_80215470(fn_8000D7B8(arg2 * 0x28 + 0x10), fn_800969BC, fn_800969F4, 0x28, arg2));
+    arg0->f34 = (s32)(__construct_new_array(fn_8000D7B8(arg2 * 0x28 + 0x10), fn_800969BC, fn_800969F4, 0x28, arg2));
     arg0->f38 = (void **)(fn_8000D7B8(arg2 * 4));
     arg0->f44 = 0;
     p = fn_8001787C(0x3C);
@@ -586,7 +586,7 @@ void *fn_80097208(Obj803EADA0 *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
     M2C_UNK fn_800B6A00(void *, s32);
-    M2C_UNK fn_802157A0(s32, void *);
+    M2C_UNK __destroy_new_array(s32, void *);
     extern void *lbl_803EADA0[];
 
     if (arg0 != NULL) {
@@ -596,7 +596,7 @@ void *fn_80097208(Obj803EADA0 *arg0, s32 arg1) {
             arg0->f38 = 0;
         }
         if (arg0->f34 != 0) {
-            fn_802157A0(arg0->f34, fn_800969F4);
+            __destroy_new_array(arg0->f34, fn_800969F4);
             arg0->f34 = 0;
         }
         fn_800B6A00((char *) arg0 + 0x50, -1);

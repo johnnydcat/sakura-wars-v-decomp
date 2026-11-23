@@ -3,7 +3,7 @@
 
 static volatile u16 __VIRegsBA380[59] : 0xCC002000;
 
-s32 fn_802D33D0(void) {
+s32 bta_dm_co_get_compress_memory(void) {
     return 0;
 }
 

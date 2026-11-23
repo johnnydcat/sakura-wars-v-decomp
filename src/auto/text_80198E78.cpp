@@ -64,7 +64,7 @@ extern T_lbl_8056FF88 *lbl_8056FF88;
 s32 fn_80020690(s32,s32,s32);
 s32 fn_800B065C(s32);
 void *fn_800BE474(void *,u32);
-void fn_80354900(s64);
+void OSSleepTicks(s64);
 
 static inline BOOL Actor_IsZero(void *p) { s32 fn_801C113C(void *); return fn_801C113C(p)==0; }
 
@@ -187,8 +187,8 @@ if(q)q=fn_8001E1F0(q,fn_800BE474(resource,1));
 ((Obj80406E20 *)arg0->f4C)->f234 = (s32)q;
 part=fn_800BE474(resource,3);
 fn_8001FB40(((Obj80406E20 *)arg0->f4C)->f234,(s32)part,0);
-while(!fn_800B065C(((Obj80406E20 *)arg0->f4C)->f228))fn_80354900((u32)(*(u32*)0x800000F8/4)/1000000);
-while(!fn_80020690(((Obj80406E20 *)arg0->f4C)->f234,(s32)fn_800BE474(resource,3),1))fn_80354900((u32)(*(u32*)0x800000F8/4)/1000000);
+while(!fn_800B065C(((Obj80406E20 *)arg0->f4C)->f228))OSSleepTicks((u32)(*(u32*)0x800000F8/4)/1000000);
+while(!fn_80020690(((Obj80406E20 *)arg0->f4C)->f234,(s32)fn_800BE474(resource,3),1))OSSleepTicks((u32)(*(u32*)0x800000F8/4)/1000000);
 obj=(Obj80406808 *)arg0->f4C;fn_800B43DC(obj->f21C,4,obj->f228);
 obj=(Obj80406808 *)arg0->f4C;fn_800B4614(obj->f21C,4,obj->f234);
 actor=(Obj80406808 *)arg0->f4C;

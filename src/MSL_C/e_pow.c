@@ -61,7 +61,6 @@ static  char sccsid[] = "@(#)e_pow.c 1.5 04/04/22 SMI";
  */
 
 /* names this game's symbols.txt has for these functions */
-#define sqrt fn_802247DC
 #include <internal/fdlibm.h>
 #include <math.h>
 #include <errno.h>

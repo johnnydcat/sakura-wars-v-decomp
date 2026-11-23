@@ -120,7 +120,7 @@ s32 fn_801B3688(const void *, s32);
 s32 fn_80020690(s32,s32,s32);
 s32 fn_800B065C(s32);
 void *fn_800BE474(void *,u32);
-void fn_80354900(s64);
+void OSSleepTicks(s64);
 
 void *fn_8001787C(s32);
 
@@ -267,10 +267,10 @@ if(p) {
 handle=(void *)p->f3C;
 if(((Obj80406E20 *)arg0->f4C)->f228)
 while(!fn_800B065C(((Obj80406E20 *)arg0->f4C)->f228))
-fn_80354900(((s64)5*((*(u32*)0x800000F8/4)/125000))/8);
+OSSleepTicks(((s64)5*((*(u32*)0x800000F8/4)/125000))/8);
 if(handle && ((Obj80406E20 *)arg0->f4C)->f234)
 while(!fn_80020690(((Obj80406E20 *)arg0->f4C)->f234,(s32)fn_800BE474(handle,3),0))
-fn_80354900(((s64)5*((*(u32*)0x800000F8/4)/125000))/8);
+OSSleepTicks(((s64)5*((*(u32*)0x800000F8/4)/125000))/8);
 }
 }
 Actor_fn_801B3A84(arg0->f4C,0x2A30);

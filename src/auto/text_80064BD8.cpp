@@ -276,7 +276,7 @@ void fn_800650C0(Obj803E72F0 *arg0) {
     f32 fn_800B4758(void *);
     void fn_80063F18(void *, void *, ...);
     s32 fn_8038155C(f64);
-    M2C_UNK fn_8021C4E4(void *, void *, s32);
+    M2C_UNK strncat(void *, void *, s32);
     u32 strlen(const char *);
     
     Unk80064A44 *self = (Unk80064A44 *)arg0;
@@ -305,7 +305,7 @@ void fn_800650C0(Obj803E72F0 *arg0) {
         }
         *p++ = '|';
         *p = 0;
-        fn_8021C4E4(buf, (u8 *)arg0 + 0x7C, 0x3F - strlen(buf));
+        strncat(buf, (u8 *)arg0 + 0x7C, 0x3F - strlen(buf));
         fn_80063F04(arg0);
         fn_80063F18(arg0, buf, fn_800B4758(&self->current));
         temp_r4 = (Obj803E73C8_f38 *)arg0->f38;

@@ -2,7 +2,6 @@
    game's SDK (Feb 2009): bulk transfers above 0xFFFF bytes go through the new __LongBlkMsgInt, IoctlvAsync errors are
    reported, IUSB_GetAsciiStr lost its "GetStr" log, IUSB_RegisterInsertionNotifyWithIdAsync is new. Functions the
    game's linker strips stay (their strings are in the game's .data); functions it keeps have their symbols.txt names. */
-#define snprintf fn_8021AD08
 #include "revolution/usb.h"
 #include "private/iosrestypes.h"
 #include "private/iostypes.h"
@@ -134,7 +133,7 @@ IOSError IUSB_CloseLib(void) {
     return IOS_ERROR_OK;
 }
 
-IOSError fn_802B8F00(IOSError ret, void* ctxt) {
+IOSError _intrBlkCtrlIsoCb(IOSError ret, void* ctxt) {
     u32 i;
     IOSError rv = ret;
     iusb_ctxt* req = (iusb_ctxt*)ctxt;
@@ -165,7 +164,7 @@ IOSError fn_802B8F00(IOSError ret, void* ctxt) {
     return rv;
 }
 
-IOSError fn_802B90A0(const char* did, u16 vid, u16 pid, IOSFd* fd) {
+IOSError IUSB_OpenDeviceIds(const char* did, u16 vid, u16 pid, IOSFd* fd) {
     IOSError rv = IOS_ERROR_OK;
     iusb_ctxt* req = 0;
 
@@ -213,7 +212,7 @@ IOSError IUSB_OpenDeviceIdsAsync(const char* did, u16 vid, u16 pid, USBCallbackF
 
     snprintf(req->u.path, 64, "/dev/usb/%s/%x/%x", did, vid, pid);
     USB_LOG("OpenDevice - %s\n", req->u.path);
-    rv = IOS_OpenAsync(req->u.path, 0, fn_802B8F00, req);
+    rv = IOS_OpenAsync(req->u.path, 0, _intrBlkCtrlIsoCb, req);
     USB_LOG("OpenDevice returned: %d\n", rv);
     if (rv < 0) {
         IOSFree(req);
@@ -235,7 +234,7 @@ out:
     return rv;
 }
 
-IOSError fn_802B91F0(IOSFd fd, USBCallbackFunc cb, void* cbArg) {
+IOSError IUSB_CloseDeviceAsync(IOSFd fd, USBCallbackFunc cb, void* cbArg) {
     IOSError rv = IOS_ERROR_OK;
     iusb_ctxt* req;
 
@@ -253,7 +252,7 @@ IOSError fn_802B91F0(IOSFd fd, USBCallbackFunc cb, void* cbArg) {
     req->cbArg = cbArg;
     req->nclean = 0;
 
-    rv = IOS_CloseAsync(fd, fn_802B8F00, req);
+    rv = IOS_CloseAsync(fd, _intrBlkCtrlIsoCb, req);
     USB_LOG("CloseDevice returned: %d\n", rv);
     if (rv < 0) {
         IOSFree(req);
@@ -348,7 +347,7 @@ void poolfill_usb_0(void) {
     OSReport("__LongBlkMsgInt");
 }
 
-IOSError fn_802B9320(IOSFd fd, u32 ep, u32 buflen, char* buf, USBCallbackFunc cb, void* cbArg, u8 async) {
+IOSError __LongBlkMsgInt(IOSFd fd, u32 ep, u32 buflen, char* buf, USBCallbackFunc cb, void* cbArg, u8 async) {
     IOSError rv = IOS_ERROR_OK;
     IOSIoVector* vector = IOSAlloc(0x60);
     u8* sep = IOSAlloc(0x20);
@@ -396,7 +395,7 @@ IOSError fn_802B9320(IOSFd fd, u32 ep, u32 buflen, char* buf, USBCallbackFunc cb
         ((IntBlkCtrlReq*)req->u.reqBuf)->data = buf;
         ((IntBlkCtrlReq*)req->u.reqBuf)->wLength = (u16)buflen;
 
-        rv = IOS_IoctlvAsync(fd, 10, 2, 1, vector, fn_802B8F00, req);
+        rv = IOS_IoctlvAsync(fd, 10, 2, 1, vector, _intrBlkCtrlIsoCb, req);
         if (rv < 0) {
             if (rv == IOS_ERROR_FAIL_ALLOC) {
                 OSReport("%s: IoctlvAsync returned error %d\n", "__LongBlkMsgInt", rv);
@@ -422,7 +421,7 @@ void poolfill_usb_1(void) {
     OSReport("__IntrBlkMsgInt");
 }
 
-IOSError fn_802B9680(IOSFd fd, u32 ep, u32 buflen, char* buf, u8 typ, USBCallbackFunc cb, void* cbArg, u8 async) {
+IOSError __IntrBlkMsgInt(IOSFd fd, u32 ep, u32 buflen, char* buf, u8 typ, USBCallbackFunc cb, void* cbArg, u8 async) {
     IOSError rv = IOS_ERROR_OK;
     IOSIoVector* vector = IOSAlloc(0x60);
     u8* sep = IOSAlloc(0x20);
@@ -470,7 +469,7 @@ IOSError fn_802B9680(IOSFd fd, u32 ep, u32 buflen, char* buf, u8 typ, USBCallbac
         ((IntBlkCtrlReq*)req->u.reqBuf)->data = buf;
         ((IntBlkCtrlReq*)req->u.reqBuf)->wLength = (u16)buflen;
 
-        rv = IOS_IoctlvAsync(fd, typ, 2, 1, vector, fn_802B8F00, req);
+        rv = IOS_IoctlvAsync(fd, typ, 2, 1, vector, _intrBlkCtrlIsoCb, req);
         if (rv < 0) {
             if (rv == IOS_ERROR_FAIL_ALLOC) {
                 OSReport("%s: IoctlvAsync returned error %d\n", "__IntrBlkMsgInt", rv);
@@ -494,7 +493,7 @@ IOSError IUSB_ReadIntrMsg(IOSFd fd, u32 ep, u32 buflen, char* buf) {
     IOSError rv;
 
     DCInvalidateRange(buf, buflen);
-    rv = fn_802B9680(fd, ep, buflen, buf, 2, NULL, NULL, 0);
+    rv = __IntrBlkMsgInt(fd, ep, buflen, buf, 2, NULL, NULL, 0);
     if (rv < 0)
         goto out;
 
@@ -502,58 +501,58 @@ out:
     return rv;
 }
 
-IOSError fn_802B99E0(IOSFd fd, u32 ep, u32 buflen, char* buf, USBCallbackFunc cb, void* cbArg) {
+IOSError IUSB_ReadIntrMsgAsync(IOSFd fd, u32 ep, u32 buflen, char* buf, USBCallbackFunc cb, void* cbArg) {
     DCInvalidateRange(buf, buflen);
-    return fn_802B9680(fd, ep, buflen, buf, 2, cb, cbArg, 1);
+    return __IntrBlkMsgInt(fd, ep, buflen, buf, 2, cb, cbArg, 1);
 }
 
 IOSError IUSB_WriteIntrMsg(IOSFd fd, u32 ep, u32 buflen, char* buf) {
     DCFlushRange((void*)buf, buflen);
-    return fn_802B9680(fd, ep, buflen, buf, 2, NULL, NULL, 0);
+    return __IntrBlkMsgInt(fd, ep, buflen, buf, 2, NULL, NULL, 0);
 }
 
 IOSError IUSB_WriteIntrMsgAsync(IOSFd fd, u32 ep, u32 buflen, char* buf, USBCallbackFunc cb, void* cbArg) {
     DCFlushRange((void*)buf, buflen);
-    return fn_802B9680(fd, ep, buflen, buf, 2, cb, cbArg, 1);
+    return __IntrBlkMsgInt(fd, ep, buflen, buf, 2, cb, cbArg, 1);
 }
 
 IOSError IUSB_ReadBlkMsg(IOSFd fd, u32 ep, u32 buflen, char* buf) {
     DCInvalidateRange(buf, buflen);
     if (buflen <= 0xFFFF) {
         USB_LOG("calling short blk transfer fn: buflen = %u limit = %u\n", buflen, 0xFFFF);
-        return fn_802B9680(fd, ep, buflen, buf, 1, NULL, NULL, 0);
+        return __IntrBlkMsgInt(fd, ep, buflen, buf, 1, NULL, NULL, 0);
     }
     USB_LOG("calling long blk transfer fn: buflen = %u limit = %u\n", buflen, 0xFFFF);
-    return fn_802B9320(fd, ep, buflen, buf, NULL, NULL, 0);
+    return __LongBlkMsgInt(fd, ep, buflen, buf, NULL, NULL, 0);
 }
 
-IOSError fn_802B9A60(IOSFd fd, u32 ep, u32 buflen, char* buf, USBCallbackFunc cb, void* cbArg) {
+IOSError IUSB_ReadBlkMsgAsync(IOSFd fd, u32 ep, u32 buflen, char* buf, USBCallbackFunc cb, void* cbArg) {
     DCInvalidateRange(buf, buflen);
     if (buflen <= 0xFFFF) {
-        return fn_802B9680(fd, ep, buflen, buf, 1, cb, cbArg, 1);
+        return __IntrBlkMsgInt(fd, ep, buflen, buf, 1, cb, cbArg, 1);
     }
-    return fn_802B9320(fd, ep, buflen, buf, cb, cbArg, 1);
+    return __LongBlkMsgInt(fd, ep, buflen, buf, cb, cbArg, 1);
 }
 
 IOSError IUSB_WriteBlkMsg(IOSFd fd, u32 ep, u32 buflen, char* buf) {
     DCFlushRange((void*)buf, buflen);
     if (buflen <= 0xFFFF) {
         USB_LOG("calling short blk transfer fn: buflen = %u limit = %u\n", buflen, 0xFFFF);
-        return fn_802B9680(fd, ep, buflen, buf, 1, NULL, NULL, 0);
+        return __IntrBlkMsgInt(fd, ep, buflen, buf, 1, NULL, NULL, 0);
     }
     USB_LOG("calling long blk transfer fn: buflen = %u limit = %u\n", buflen, 0xFFFF);
-    return fn_802B9320(fd, ep, buflen, buf, NULL, NULL, 0);
+    return __LongBlkMsgInt(fd, ep, buflen, buf, NULL, NULL, 0);
 }
 
-IOSError fn_802B9B00(IOSFd fd, u32 ep, u32 buflen, char* buf, USBCallbackFunc cb, void* cbArg) {
+IOSError IUSB_WriteBlkMsgAsync(IOSFd fd, u32 ep, u32 buflen, char* buf, USBCallbackFunc cb, void* cbArg) {
     DCFlushRange((void*)buf, buflen);
     if (buflen <= 0xFFFF) {
-        return fn_802B9680(fd, ep, buflen, buf, 1, cb, cbArg, 1);
+        return __IntrBlkMsgInt(fd, ep, buflen, buf, 1, cb, cbArg, 1);
     }
-    return fn_802B9320(fd, ep, buflen, buf, cb, cbArg, 1);
+    return __LongBlkMsgInt(fd, ep, buflen, buf, cb, cbArg, 1);
 }
 
-IOSError fn_802B9BA0(IOSFd fd, u8 reqType, u8 request, u16 value, u16 index, u16 length, char* data, USBCallbackFunc cb, void* cbArg, u8 async) {
+IOSError __CtrlMsgInt(IOSFd fd, u8 reqType, u8 request, u16 value, u16 index, u16 length, char* data, USBCallbackFunc cb, void* cbArg, u8 async) {
     IOSError rv = IOS_ERROR_OK;
     IOSIoVector* vector;
     u8 *sreqType, *srequest, *sep;
@@ -636,7 +635,7 @@ IOSError fn_802B9BA0(IOSFd fd, u8 reqType, u8 request, u16 value, u16 index, u16
         ((IntBlkCtrlReq*)req->u.reqBuf)->data = data;
         ((IntBlkCtrlReq*)req->u.reqBuf)->wLength = length;
 
-        rv = IOS_IoctlvAsync(fd, 0, 6, 1, vector, fn_802B8F00, req);
+        rv = IOS_IoctlvAsync(fd, 0, 6, 1, vector, _intrBlkCtrlIsoCb, req);
 
         USB_LOG("Ctrl Msg async returned: %d\n", rv);
 
@@ -663,22 +662,22 @@ out:
 
 IOSError IUSB_ReadCtrlMsg(IOSFd fd, u8 reqType, u8 request, u16 value, u16 index, u16 buflen, char* buf) {
     DCInvalidateRange(buf, buflen);
-    return fn_802B9BA0(fd, reqType, request, value, index, buflen, buf, NULL, NULL, 0);
+    return __CtrlMsgInt(fd, reqType, request, value, index, buflen, buf, NULL, NULL, 0);
 }
 
 IOSError IUSB_ReadCtrlMsgAsync(IOSFd fd, u8 reqType, u8 request, u16 value, u16 index, u16 buflen, char* buf, USBCallbackFunc cb, void* cbArg) {
     DCInvalidateRange(buf, buflen);
-    return fn_802B9BA0(fd, reqType, request, value, index, buflen, buf, cb, cbArg, 1);
+    return __CtrlMsgInt(fd, reqType, request, value, index, buflen, buf, cb, cbArg, 1);
 }
 
 IOSError IUSB_WriteCtrlMsg(IOSFd fd, u8 reqType, u8 request, u16 value, u16 index, u16 buflen, char* buf) {
     DCFlushRange((void*)buf, buflen);
-    return fn_802B9BA0(fd, reqType, request, value, index, buflen, buf, NULL, NULL, 0);
+    return __CtrlMsgInt(fd, reqType, request, value, index, buflen, buf, NULL, NULL, 0);
 }
 
-IOSError fn_802BA150(IOSFd fd, u8 reqType, u8 request, u16 value, u16 index, u16 buflen, char* buf, USBCallbackFunc cb, void* cbArg) {
+IOSError IUSB_WriteCtrlMsgAsync(IOSFd fd, u8 reqType, u8 request, u16 value, u16 index, u16 buflen, char* buf, USBCallbackFunc cb, void* cbArg) {
     DCFlushRange((void*)buf, buflen);
-    return fn_802B9BA0(fd, reqType, request, value, index, buflen, buf, cb, cbArg, 1);
+    return __CtrlMsgInt(fd, reqType, request, value, index, buflen, buf, cb, cbArg, 1);
 }
 
 static s8 unicode2ascii(char* tbuf, int buflen) {
@@ -739,7 +738,7 @@ IOSError IUSB_GetAsciiStr(IOSFd fd, u8 ep, u16 index, u16 langId, char* buf, u16
     s8 len;
 
     DCInvalidateRange(buf, (u32)buflen);
-    rv = fn_802B9BA0(fd, 0x80, 0x06, (u16)((0x03 << 8) + index), langId, buflen, buf, NULL, NULL, 0);
+    rv = __CtrlMsgInt(fd, 0x80, 0x06, (u16)((0x03 << 8) + index), langId, buflen, buf, NULL, NULL, 0);
     if (rv <= 0) {
         USB_ERR("Failed __CtrlMsg: %d", rv);
         goto out;
@@ -773,7 +772,7 @@ IOSError IUSB_GetAsciiStrAsync(IOSFd fd, u8 ep, u16 index, u16 langId, char* buf
     ((IntBlkCtrlReq*)req->u.reqBuf)->data = buf;
     ((IntBlkCtrlReq*)req->u.reqBuf)->wLength = buflen;
     DCInvalidateRange(buf, buflen);
-    rv = fn_802B9BA0(fd, 0x80, 0x06, (u16)((0x03 << 8) + index), langId, buflen, buf, _GetStrCb, req, 1);
+    rv = __CtrlMsgInt(fd, 0x80, 0x06, (u16)((0x03 << 8) + index), langId, buflen, buf, _GetStrCb, req, 1);
     if (rv < 0) {
         USB_ERR("__CtrlMsgInt failed %d\n", rv);
         IOSFree(req);
@@ -815,7 +814,7 @@ IOSError IUSB_GetDevDescr(IOSFd fd, USB_DevDescr* des) {
 
     memset(req, 0, sizeof(iusb_ctxt));
     DCInvalidateRange(req->u.des, (u32)sizeof(*des));
-    rv = fn_802B9BA0(fd, 0x80, 0x06, SWAP16(0x01), 0, sizeof(*des), req->u.des, NULL, NULL, 0);
+    rv = __CtrlMsgInt(fd, 0x80, 0x06, SWAP16(0x01), 0, sizeof(*des), req->u.des, NULL, NULL, 0);
     if (rv < 0) {
         USB_ERR("Failed __CtrlMsg: %d", rv);
         goto out;
@@ -1049,7 +1048,7 @@ IOSError IUSB_IsoMsgAsync(IOSFd fd, u8 ep, IsoTransfer* xfer, USBIsoCallbackFunc
     req->clean[2] = snumPackets;
     req->clean[3] = vector;
 
-    rv = IOS_IoctlvAsync(fd, 9, 3, 2, vector, fn_802B8F00, req);
+    rv = IOS_IoctlvAsync(fd, 9, 3, 2, vector, _intrBlkCtrlIsoCb, req);
     if (rv < 0) {
         IOSFree(req);
         goto clean;
@@ -1112,7 +1111,7 @@ IOSError IUSB_DeviceInsertionNotifyAsync(const char* path, u16 vid, u16 pid, USB
     req->clean[1] = spid;
     req->clean[2] = vector;
 
-    rv = IOS_IoctlvAsync(fd, 27, 2, 0, vector, fn_802B8F00, req);
+    rv = IOS_IoctlvAsync(fd, 27, 2, 0, vector, _intrBlkCtrlIsoCb, req);
     if (rv < 0) {
         goto clean;
     }
@@ -1162,7 +1161,7 @@ IOSError IUSB_DeviceClassInsertionNotifyAsync(const char* path, u8 devClass, USB
     req->clean[0] = sdevClass;
     req->clean[1] = vector;
 
-    rv = IOS_IoctlvAsync(fd, 28, 1, 0, vector, fn_802B8F00, req);
+    rv = IOS_IoctlvAsync(fd, 28, 1, 0, vector, _intrBlkCtrlIsoCb, req);
     IOS_Close(fd);
 
 done:
@@ -1192,7 +1191,7 @@ IOSError IUSB_RegisterInsertionNotifyWithIdAsync(const char* path, u16 vid, u16 
     req->cbArg = cbArg;
     *(u16*)req->u.reqBuf = vid;
     *(u16*)(req->u.reqBuf + 2) = pid;
-    rv = IOS_IoctlAsync(fd, 30, req->u.reqBuf, 4, NULL, 0, fn_802B8F00, req);
+    rv = IOS_IoctlAsync(fd, 30, req->u.reqBuf, 4, NULL, 0, _intrBlkCtrlIsoCb, req);
     IOS_Close(fd);
 
 done:

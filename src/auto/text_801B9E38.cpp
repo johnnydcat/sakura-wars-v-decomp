@@ -175,7 +175,7 @@ extern T_lbl_8056FF88 *lbl_8056FF88;
 s32 fn_80020690(s32,s32,s32);
 s32 fn_800B065C(s32);
 void *fn_800BE474(void *,u32);
-void fn_80354900(s64);
+void OSSleepTicks(s64);
 
 void *fn_8001787C(s32);
 
@@ -299,9 +299,9 @@ void fn_801B9ECC(Obj80406BD0 *arg0) {
  if(p->f228!=0 || p->f234!=0) {
  handle=((void *)q->f3C);
  while(!fn_80020690((s32)arg0->f48->f234,(s32)fn_800BE474(handle,3),0))
- fn_80354900(((s64)5*((*(u32 *)0x800000F8/4)/125000))/8);
+ OSSleepTicks(((s64)5*((*(u32 *)0x800000F8/4)/125000))/8);
  while(!fn_800B065C((s32)arg0->f48->f228))
- fn_80354900(((s64)5*((*(u32 *)0x800000F8/4)/125000))/8);
+ OSSleepTicks(((s64)5*((*(u32 *)0x800000F8/4)/125000))/8);
  }
  }
  }
@@ -591,7 +591,7 @@ p=(S_Actor_SetPosFrom_801B9E38 *)arg0->f54;
 if(p) {
 handle=p->f3C;
 if(handle) while(!fn_80020690((s32)arg0->f48->f234,(s32)fn_800BE474(handle,3),0))
-fn_80354900(((s64)5*((*(u32*)0x800000F8/4)/125000))/8);
+OSSleepTicks(((s64)5*((*(u32*)0x800000F8/4)/125000))/8);
 }
 p=(S_Actor_SetPosFrom_801B9E38 *)arg0->f48;
 fn_801B3B30(p,p->f234);
@@ -601,7 +601,7 @@ if(p) { delete (DelObj4*)p; arg0->f48->f234=0; }
 }
 if(arg0->f48->f228) {
 while(!fn_800B065C((s32)arg0->f48->f228))
-fn_80354900(((s64)5*((*(u32*)0x800000F8/4)/125000))/8);
+OSSleepTicks(((s64)5*((*(u32*)0x800000F8/4)/125000))/8);
 fn_800B4568((void*)arg0->f48->f21C,7);
 p=(S_Actor_SetPosFrom_801B9E38 *)arg0->f48->f228;
 if(p) { delete (DelObj*)p; arg0->f48->f228=0; }

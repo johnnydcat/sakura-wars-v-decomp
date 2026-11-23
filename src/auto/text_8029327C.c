@@ -1,7 +1,7 @@
 /* Functions from 0x80293280 to 0x802932C0, found by decomp-toolkit. */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S80293280: first parameter of fn_80293280 */
+/* S80293280: first parameter of GetCharStrmReader__Q34nw4r2ut4FontCFv */
 #define S80293280_MEMBERS \
     s32 f0; \
     s32 f4; \
@@ -17,7 +17,7 @@ typedef struct T_fn_80293280_arg1 T_fn_80293280_arg1;
     s32 fC;
 struct T_fn_80293280_arg1 { T_fn_80293280_arg1_MEMBERS };
 
-void fn_80293280(S80293280 *arg0, T_fn_80293280_arg1 *arg1) {
+void GetCharStrmReader__Q34nw4r2ut4FontCFv(S80293280 *arg0, T_fn_80293280_arg1 *arg1) {
 volatile s32 sp10,spC,sp8; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 s32 b,a,c;
 a=arg1->f4;

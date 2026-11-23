@@ -1,22 +1,5 @@
 /* MSL_C wprintf.c from the Skyward Sword decomp (zeldaret/ss, CC0): its code is the game's (0x8021E500-0x80220720,
    built with the MSL flags cflags_ss_msl); this MSL has vswprintf where ss has vsnwprintf_s. The game's names: */
-#define parse_format fn_8021E500
-#define long2str fn_8021EA90
-#define longlong2str fn_8021ECD4
-#define double2hex fn_8021EF90
-#define round_decimal fn_8021F3E4
-#define float2str fn_8021F50C
-#define __wpformatter fn_8021FC9C
-#define __wStringWrite fn_80220628
-#define vswprintf fn_80220694
-#define __num2dec fn_802171F8
-#define mbtowc fn_80218330
-#define mbstowcs fn_802183B0
-#define wmemcpy fn_8021E4D0
-#define wmemchr fn_8021E4D8
-#define wcslen fn_80220720
-#define wcscpy fn_8022073C
-#define wcschr fn_802207D0
 #define __lconv lbl_8040B7C0
 
 #include <wprintf.h>

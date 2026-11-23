@@ -205,7 +205,7 @@ s32 fn_80095848(void *arg0, u32 arg1) {
 
 s32 fn_800958D0(Obj803EAC18 *arg0, s32 arg1) {
     M2C_UNK fn_8000ED4C(char *, ...);
-    s32 fn_8021C530(s32, s32);
+    s32 strcmp(s32, s32);
 
     s32 ofs;
     s32 count;
@@ -219,7 +219,7 @@ s32 fn_800958D0(Obj803EAC18 *arg0, s32 arg1) {
     for (node = (T8009598C_node *)arg0->f94; node != NULL; node = (T8009598C_node *)node->fC) {
         count = node->f4;
         for (i = 0, ofs = 0; i < count; ofs += 0xC, i++) {
-            if (fn_8021C530(M2C_FIELD(node->f0 + ofs, s32 *, 0x8), arg1) == 0) {
+            if (strcmp(M2C_FIELD(node->f0 + ofs, s32 *, 0x8), arg1) == 0) {
                 return ((s32 *)node->f8)[i];
             }
         }

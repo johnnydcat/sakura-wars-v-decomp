@@ -51,67 +51,67 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
 }
 
 void fn_80229AA0(void) {
-    void fn_8023D360(void *, void *, M2C_UNK);
+    void cvFsAddDev(void *, void *, M2C_UNK);
     extern M2C_UNK fn_80289220[];
     extern u8 lbl_803CA7C0[];
 
-    fn_8023D360(lbl_803CA7C0, fn_80289220, 0);
+    cvFsAddDev(lbl_803CA7C0, fn_80289220, 0);
 }
 
 void fn_80229AB8(void) {
     extern u8 lbl_803CA7C0[];
-    void fn_8023D5C8(s32);
+    void cvFsDelDev(s32);
 
-    fn_8023D5C8((s32) &lbl_803CA7C0);
+    cvFsDelDev((s32) &lbl_803CA7C0);
 }
 
 s32 fn_80229AC4(s32 arg0, s32 arg1, s32 arg2) {
- s32 fn_8021C530(const s8 *, s32);
- s32 fn_8023D7BC(s32,s32,s32);
- s32 fn_8023E874(void *,s32,s32,s32);
- void fn_8023DE84(s32);
+ s32 strcmp(const s8 *, s32);
+ s32 cvFsOpen(s32,s32,s32);
+ s32 cvFsAddVolumeEx(void *,s32,s32,s32);
+ void cvFsClose(s32);
  extern u8 lbl_803CA7C0[];
  s32 p;
  if(arg0==0) return -3;
  if(arg1==0) return -3;
- if(fn_8021C530((const s8 *)arg0,(s32)lbl_803CA7C0)==0) return -3;
- p=fn_8023D7BC(arg1,0,0);
+ if(strcmp((const s8 *)arg0,(s32)lbl_803CA7C0)==0) return -3;
+ p=cvFsOpen(arg1,0,0);
  if(p==0) return -1;
- if(fn_8023E874(lbl_803CA7C0,arg0,p,arg2)<0) {
- fn_8023DE84(p); return -1;
+ if(cvFsAddVolumeEx(lbl_803CA7C0,arg0,p,arg2)<0) {
+ cvFsClose(p); return -1;
  }
  return 0;
 }
 
 void fn_80229B9C(s32 arg0) {
-    void fn_8023DE84(s32);
-    M2C_UNK fn_8023EA24(u8 *, s32);
-    s32 fn_8023EB8C(u8 *, s32, s32 *);
+    void cvFsClose(s32);
+    M2C_UNK cvFsDelVolume(u8 *, s32);
+    s32 cvFsGetVolumeInfo(u8 *, s32, s32 *);
     extern u8 lbl_803CA7C0[];
     s32 info[2];
 
-    if (arg0 != 0 && fn_8023EB8C(lbl_803CA7C0, arg0, info) >= 0) {
-        fn_8023EA24(lbl_803CA7C0, arg0);
-        fn_8023DE84(info[1]);
+    if (arg0 != 0 && cvFsGetVolumeInfo(lbl_803CA7C0, arg0, info) >= 0) {
+        cvFsDelVolume(lbl_803CA7C0, arg0);
+        cvFsClose(info[1]);
     }
 }
 
-s32 fn_80230D1C(void *arg0);
+s32 ADXT_GetStat(void *arg0);
 
-void fn_802316D0(void *arg0,s32 arg1);
+void ADXT_SetSvrFreq(void *arg0,s32 arg1);
 
-void fn_8023D360(void *arg0, void *arg1, M2C_UNK arg2);
-void fn_8023D5C8(s32 arg0);
+void cvFsAddDev(void *arg0, void *arg1, M2C_UNK arg2);
+void cvFsDelDev(s32 arg0);
 
-s32 fn_8023D7BC(s32 a0, s32 arg1, s32 arg2);
+s32 cvFsOpen(s32 a0, s32 arg1, s32 arg2);
 
-void fn_8023DE84(s32 arg);
+void cvFsClose(s32 arg);
 
-s32 fn_8023E874(void *name, s32 arg1, s32 arg2, s32 arg3);
+s32 cvFsAddVolumeEx(void *name, s32 arg1, s32 arg2, s32 arg3);
 
-s32 fn_8023EA24(u8 *arg0,s32 arg1);
+s32 cvFsDelVolume(u8 *arg0,s32 arg1);
 
-s32 fn_8023EB8C(u8 *arg0,s32 arg1,s32 *arg2);
+s32 cvFsGetVolumeInfo(u8 *arg0,s32 arg1,s32 *arg2);
 
 /* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
 
@@ -125,8 +125,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -174,8 +174,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
 }
 
 static inline s32 criIsReady8026E334(void *arg0) {
-    s32 fn_80230D1C(void *);
-    return fn_80230D1C(arg0) == 3;
+    s32 ADXT_GetStat(void *);
+    return ADXT_GetStat(arg0) == 3;
 }
 static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_8027E748(s32, s32);
@@ -187,8 +187,8 @@ static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -237,7 +237,7 @@ mid:
     r = fn_8027E748((s32)arg0, 0x1B);
     if (((Obj803D1C28_f20AC *)vt)->f44 != r) {
         ((Obj803D1C28_f20AC *)vt)->f44 = r;
-        fn_802316D0(h, r);
+        ADXT_SetSvrFreq(h, r);
     }
     return result.value;
 }

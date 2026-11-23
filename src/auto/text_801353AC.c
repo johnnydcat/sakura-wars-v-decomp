@@ -491,7 +491,7 @@ M2C_UNK fn_801CBE8C(s32);
 s32 fn_801CE0D8(s32);
 M2C_UNK fn_8000ECA8(const void*,...);
 M2C_UNK fn_803A1240(void*,void*,void*);
-f64 fn_8022457C(f32,f32);
+f64 asin(f32,f32);
 s32 fn_80381544(f32);
 
 s32 rot[4]; Vec4f_ED64 v,t;
@@ -530,7 +530,7 @@ f32 dx,dz;
             fn_803A1240(&t.v[0], (void*)(temp_r4 + 0xBC), (u8*)temp_r3 + 0xBC);
             v=t;
             dx=v.v[0]; dz=v.v[2];
-            rot[1] = fn_80381544(10430.378f * (f32) ((f64 (*)(f64,f64))fn_8022457C)(dx, dz));
+            rot[1] = fn_80381544(10430.378f * (f32) ((f64 (*)(f64,f64))asin)(dx, dz));
             temp_r3->fEC = rot[0];
             temp_r3->fF0 = rot[1];
             temp_r3->fF4 = rot[2];

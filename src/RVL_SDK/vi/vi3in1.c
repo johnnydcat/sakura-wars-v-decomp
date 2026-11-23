@@ -1,16 +1,8 @@
 /* Wii SDK: 0x802BD4A0 to 0x802BEBD0. From the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0), updated to this
-   game's SDK (Feb 2009): new __VISetGamma1_0; __VISetRevolutionModeSimple also clears lbl_805702FC; VISetCGMS (stripped
+   game's SDK (Feb 2009): new __VISetGamma1_0; __VISetRevolutionModeSimple also clears __current_3in1_video_mode; VISetCGMS (stripped
    by the linker, its strings are in the game's .data); __VISetYUVSEL is inlined into __VISetRevolutionModeSimple.
    The I2C functions it calls (WaitMicroTime, __VISendI2CData) are in their own file before it (text_802BCB80.c). */
 /* names this game's symbols.txt has for these functions */
-#define WaitMicroTime fn_802BCB80
-#define __VISendI2CData fn_802BCF60
-#define __VISetGamma1_0 fn_802BE5A0
-#define __VISetGamma fn_802BE5B0
-#define __VISetTrapFilter fn_802BE5D0
-#define __VISetRGBOverDrive fn_802BE630
-#define VISetRGBModeImm fn_802BE6C0
-#define __VISetRevolutionModeSimple fn_802BE720
 #include "revolution/vi.h"
 #include "revolution/os.h"
 
@@ -888,7 +880,7 @@ void __VISetRGBModeImm(void) {
 }
 
 /* new in this SDK, cleared after the encoder is set up (no use left in this game) */
-static u32 lbl_805702FC;
+static u32 __current_3in1_video_mode;
 
 void __VISetRevolutionModeSimple(void) {
     u32 dtv;
@@ -910,5 +902,5 @@ void __VISetRevolutionModeSimple(void) {
     __VISetRGBOverDrive();
     __VISetTrapFilterImm(VI_DISABLE);
     __VISetGammaImm(&gammaSet[VI_GM_1_0]);
-    lbl_805702FC = 0;
+    __current_3in1_video_mode = 0;
 }

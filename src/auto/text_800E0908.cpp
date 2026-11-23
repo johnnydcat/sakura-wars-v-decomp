@@ -23,7 +23,7 @@ extern "C" {
     u8 f21; \
     u8 f22;
 typedef struct R_fn_802B8B90_f0 { R_fn_802B8B90_f0_MEMBERS } R_fn_802B8B90_f0;
-/* R_fn_802B8B90: object returned by fn_802B8B90 (s52) */
+/* R_fn_802B8B90: object returned by TPLGet (s52) */
 #define R_fn_802B8B90_MEMBERS \
     struct R_fn_802B8B90_f0 *f0; \
     struct R_fn_802B8B90_f0 *f4;
@@ -142,7 +142,7 @@ void fn_800E0A94(Obj803EDC10 *arg0) {
     s32 fn_8037A468(void *);
     s32 fn_80010E2C(s32, s32);
     void fn_8037A3FC(void *, s32, s32, s32);
-    M2C_UNK fn_802B8A70(s32);
+    M2C_UNK TPLBind(s32);
 
     u8 buf[0x20];
     u8 buf2[0x20];
@@ -182,7 +182,7 @@ void fn_800E0A94(Obj803EDC10 *arg0) {
         w = (p != 0) ? (p->f4 & 0x80000000) : 0;
         if (w != 0) break;
         DCFlushRange((void *)arg0->f54, (u32)arg0->f50);
-        fn_802B8A70(arg0->f54);
+        TPLBind(arg0->f54);
         resource = (VAtC*)arg0->f4C;
         if(resource) resource->v01(1);
         arg0->f4C = 0;
@@ -221,7 +221,7 @@ void fn_800E0A94(Obj803EDC10 *arg0) {
         w = (p != 0) ? (p->f4 & 0x80000000) : 0;
         if (w != 0) break;
         DCFlushRange((void *)arg0->f54, (u32)arg0->f50);
-        fn_802B8A70(arg0->f54);
+        TPLBind(arg0->f54);
         resource = (VAtC*)arg0->f4C;
         if(resource) resource->v01(1);
         arg0->f4C = 0;
@@ -307,10 +307,10 @@ DrawVertexE1084(0,480,&arg0->f68);
 }}
 
 M2C_UNK fn_800E11BC(M2C_UNK *arg0, s32 arg1, M2C_UNK arg2) {
-    void *fn_802B8B90(void *, u32);
-    M2C_UNK fn_80314D70(void *, s32, u16, u16, s32, s32, s32, M2C_UNK);
-    M2C_UNK fn_80314F80(void *, s32, u16, u16, s32, s32, s32, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_80314FD0(void *, s32, s32, s32, f32, f32, f32, u8, s32);
+    void *TPLGet(void *, u32);
+    M2C_UNK GXInitTexObj(void *, s32, u16, u16, s32, s32, s32, M2C_UNK);
+    M2C_UNK GXInitTexObjCI(void *, s32, u16, u16, s32, s32, s32, M2C_UNK, M2C_UNK);
+    M2C_UNK GXInitTexObjLOD(void *, s32, s32, s32, f32, f32, f32, u8, s32);
     M2C_UNK GXInitTlutObj(void *, s32, s32, u16);
     M2C_UNK GXLoadTlut(void *, s32);
     s32 sp10[4];
@@ -326,20 +326,20 @@ M2C_UNK fn_800E11BC(M2C_UNK *arg0, s32 arg1, M2C_UNK arg2) {
     if (var_r5 >= ((S802B8B90 *)arg1)->f4) {
         var_r5 = 0;
     }
-    temp_r3 = (R_fn_802B8B90 *)fn_802B8B90((void *) arg1, var_r5);
+    temp_r3 = (R_fn_802B8B90 *)TPLGet((void *) arg1, var_r5);
     temp_r9 = temp_r3->f0;
     type = temp_r9->f4;
     flag = temp_r9->f21 != temp_r9->f22;
     if ((u32) (type - 8) <= 1U) {
-        fn_80314F80(arg0, temp_r9->f8, temp_r9->f2, temp_r9->f0, type, temp_r9->fC, temp_r9->f10, flag, 0);
+        GXInitTexObjCI(arg0, temp_r9->f8, temp_r9->f2, temp_r9->f0, type, temp_r9->fC, temp_r9->f10, flag, 0);
         temp_r6 = temp_r3->f4;
         GXInitTlutObj(sp10, temp_r6->f8, temp_r6->f4, temp_r6->f0);
         GXLoadTlut(sp10, 0);
     } else {
-        fn_80314D70(arg0, temp_r9->f8, temp_r9->f2, temp_r9->f0, type, temp_r9->fC, temp_r9->f10, flag);
+        GXInitTexObj(arg0, temp_r9->f8, temp_r9->f2, temp_r9->f0, type, temp_r9->fC, temp_r9->f10, flag);
     }
     temp_r7 = temp_r3->f0;
-    fn_80314FD0(arg0, temp_r7->f14, temp_r7->f18, 0, (f32) temp_r7->f21, (f32) temp_r7->f22, temp_r7->f1C, temp_r7->f20, 0);
+    GXInitTexObjLOD(arg0, temp_r7->f14, temp_r7->f18, 0, (f32) temp_r7->f21, (f32) temp_r7->f22, temp_r7->f1C, temp_r7->f20, 0);
 }
 
 M2C_UNK fn_800E12F4(void) {
@@ -352,31 +352,31 @@ M2C_UNK fn_800E12F4(void) {
     M2C_UNK GXSetTevOp(M2C_UNK, M2C_UNK);
     M2C_UNK GXSetTevOrder(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK GXSetNumTevStages(M2C_UNK);
-    M2C_UNK fn_803169A0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_80316A50(M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK GXSetBlendMode(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK GXSetZMode(M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK GXSetProjection(void *, M2C_UNK);
     M2C_UNK GXLoadPosMtxImm(void *, M2C_UNK);
     M2C_UNK GXSetCurrentMtx(M2C_UNK);
     M2C_UNK GXLoadTexMtxImm(void *, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_80345F00(void *);
-    M2C_UNK fn_80346350(void *, f32, f32, f32);
-    M2C_UNK fn_80346660(void *, f32, f32, f32, f32, f32, f32);
+    M2C_UNK PSMTXIdentity(void *);
+    M2C_UNK PSMTXScale(void *, f32, f32, f32);
+    M2C_UNK C_MTXOrtho(void *, f32, f32, f32, f32, f32, f32);
 
     u8 sp68[0x40];
     u8 sp38[0x30];
     u8 sp8[0x30];
 
-    fn_80346660(sp68, 0.0f, 480.0f, 0.0f, 640.0f, 0.0f, -100.0f);
+    C_MTXOrtho(sp68, 0.0f, 480.0f, 0.0f, 640.0f, 0.0f, -100.0f);
     GXSetProjection(sp68, 1);
-    fn_80345F00(sp38);
+    PSMTXIdentity(sp38);
     GXLoadPosMtxImm(sp38, 0);
     GXSetCurrentMtx(0);
-    fn_80316A50(1, 7, 1);
+    GXSetZMode(1, 7, 1);
     GXSetNumChans(1);
     GXSetNumTevStages(1);
     GXSetTevOp(0, 0);
     GXSetTevOrder(0, 0, 0, 4);
-    fn_803169A0(1, 4, 5, 0);
+    GXSetBlendMode(1, 4, 5, 0);
     GXClearVtxDesc();
     GXSetVtxDesc(9, 1);
     GXSetVtxDesc(0xB, 1);
@@ -384,28 +384,28 @@ M2C_UNK fn_800E12F4(void) {
     GXSetVtxAttrFmt(0, 9, 1, 3, 0);
     GXSetVtxAttrFmt(0, 0xB, 1, 5, 0);
     GXSetVtxAttrFmt(0, 0xD, 1, 3, 0);
-    fn_80346350(sp8, 0.00156250002f, 0.00208333344f, 1.0f);
+    PSMTXScale(sp8, 0.00156250002f, 0.00208333344f, 1.0f);
     GXLoadTexMtxImm(sp8, 0x1E, 1);
     GXSetNumTexGens(1);
     GXSetTexCoordGen2(0, 1, 4, 0x1E, 0, 0x7D);
 }
 void fn_800E1464(s32 arg0,s32 arg1) {
 M2C_UNK strcpy(s32,s32);
-M2C_UNK fn_8021C4B8(s32,void *);
+M2C_UNK strcat(s32,void *);
 u8 SCGetLanguage(void);
 if(arg1==0) strcpy(arg0,(s32)(lbl_803BA6D8+0xD));
 else strcpy(arg0,(s32)(lbl_803BA6D8+0x15));
 switch(SCGetLanguage()) {
-case 0: fn_8021C4B8(arg0,(char *)lbl_803BA6D8+29); break;
-case 1: fn_8021C4B8(arg0,(char *)lbl_803BA6D8+37); break;
-case 2: fn_8021C4B8(arg0,(char *)lbl_803BA6D8+45); break;
-case 3: fn_8021C4B8(arg0,(char *)lbl_803BA6D8+53); break;
-case 4: fn_8021C4B8(arg0,(char *)lbl_803BA6D8+61); break;
-case 5: fn_8021C4B8(arg0,(char *)lbl_803BA6D8+69); break;
-case 6: fn_8021C4B8(arg0,(char *)lbl_803BA6D8+77); break;
-case 7: fn_8021C4B8(arg0,(char *)lbl_803BA6D8+85); break;
-case 9: fn_8021C4B8(arg0,(char *)lbl_803BA6D8+93); break;
-default: fn_8021C4B8(arg0,(char *)lbl_803BA6D8+0x1D); break;
+case 0: strcat(arg0,(char *)lbl_803BA6D8+29); break;
+case 1: strcat(arg0,(char *)lbl_803BA6D8+37); break;
+case 2: strcat(arg0,(char *)lbl_803BA6D8+45); break;
+case 3: strcat(arg0,(char *)lbl_803BA6D8+53); break;
+case 4: strcat(arg0,(char *)lbl_803BA6D8+61); break;
+case 5: strcat(arg0,(char *)lbl_803BA6D8+69); break;
+case 6: strcat(arg0,(char *)lbl_803BA6D8+77); break;
+case 7: strcat(arg0,(char *)lbl_803BA6D8+85); break;
+case 9: strcat(arg0,(char *)lbl_803BA6D8+93); break;
+default: strcat(arg0,(char *)lbl_803BA6D8+0x1D); break;
 }
 }
 

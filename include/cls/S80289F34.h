@@ -6,7 +6,7 @@
     u8 p4[0x4]; \
     s32 f8;
 typedef struct T_S80289F34_10 { T_S80289F34_10_MEMBERS } T_S80289F34_10;
-/* S80289F34: first parameter of fn_80289F34, fn_8028C220, fn_8028F9B0 */
+/* S80289F34: first parameter of fn_80289F34, fn_8028C220, RFMAI_ReadWG */
 #define S80289F34_MEMBERS \
     s32 f0; \
     s32 f4; \

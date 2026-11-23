@@ -881,7 +881,7 @@ s32 fn_801CC868(s32,s32);
 s32 fn_80142D94(void *, Vec4 *, void *, s32, s32, s32, s32, s32, s32, s32, f32);
 s32 fn_801CC49C(void*,void*);
 M2C_UNK fn_803A1240(void*,void*,void*);
-f64 fn_8022457C(f32,f32);
+f64 asin(f32,f32);
 s32 fn_80381544(f32);
 s32 fn_8039E1C8(s32);
 extern T_lbl_8056FFBC *lbl_8056FFBC;extern S8019C7D0 *lbl_8056FF88;
@@ -934,7 +934,7 @@ fn_803A1240(&d, (u8*)obj+0xbc, state+0x10);
 e = d;
 x = e.x;
 z = e.z;
-((T_fn_8013A178_state *)state)->f24 = fn_80381544(10430.378f * (f32) fn_8022457C(x, z));
+((T_fn_8013A178_state *)state)->f24 = fn_80381544(10430.378f * (f32) asin(x, z));
 }
 }
 return 1;

@@ -181,7 +181,7 @@ typedef struct T80048578_e {
 } T80048578_e;
 void fn_80048578(Obj803E6278 *arg0) {
     f32 fn_80022DB8(void *, u32);
-    f64 fn_80224580(f32, f32);
+    f64 atan2(f32, f32);
     
     T_T_Obj803E6278_2C_0 *p;
     T_Obj803E6278_2C *q;
@@ -216,7 +216,7 @@ void fn_80048578(Obj803E6278 *arg0) {
     }
     if (ok != 0) {
         if (!(arg0->f6C <= sum)) {
-            v0 = fn_80224580(arg0->f6C, sum);
+            v0 = atan2(arg0->f6C, sum);
             arg0->f6C = v0 + sum;
         }
     }

@@ -884,40 +884,40 @@ void fn_8039384C(s32 arg0) {
     extern s32 lbl_8056FB98;
     extern s32 lbl_80570B78;
     extern s32 lbl_8056FB9C;
-    M2C_UNK fn_803169A0(s32, s32, s32, s32);
+    M2C_UNK GXSetBlendMode(s32, s32, s32, s32);
 
     ((T_lbl_8056DE54 *)lbl_8056DE54)->f98 = arg0;
     switch (arg0) {
     case 1:
-        fn_803169A0(1, 0, 0, 0);
+        GXSetBlendMode(1, 0, 0, 0);
         break;
     case 2:
-        fn_803169A0(1, 1, 0, 0);
+        GXSetBlendMode(1, 1, 0, 0);
         break;
     case 3:
-        fn_803169A0(1, 4, 5, 0);
+        GXSetBlendMode(1, 4, 5, 0);
         break;
     case 4:
-        fn_803169A0(1, 4, 1, 0);
+        GXSetBlendMode(1, 4, 1, 0);
         break;
     case 5:
-        fn_803169A0(lbl_8056FB98, lbl_80570B78, lbl_8056FB9C, 0);
+        GXSetBlendMode(lbl_8056FB98, lbl_80570B78, lbl_8056FB9C, 0);
         break;
     case 6:
-        fn_803169A0(1, 1, 1, 0);
+        GXSetBlendMode(1, 1, 1, 0);
         break;
     case 7:
-        fn_803169A0(1, 5, 5, 0);
+        GXSetBlendMode(1, 5, 5, 0);
         break;
     default:
-        fn_803169A0(1, 4, 5, 0);
+        GXSetBlendMode(1, 4, 5, 0);
         break;
     }
 }
 
 void fn_80393934(s32 arg0) {
     extern u8 lbl_8056DE54[156];
-    M2C_UNK fn_80315110(u8 *, s32, s32);
+    M2C_UNK GXInitTexObjFilter(u8 *, s32, s32);
     M2C_UNK GXLoadTexObj(u8 *, M2C_UNK);
     T_lbl_8056DE54 *base;
     u8 *p;
@@ -951,7 +951,7 @@ void fn_80393934(s32 arg0) {
     p = (u8 *)base + 8;
     q = p;
     for (; i < ((u32)base->f90); i++) {
-        fn_80315110(p, a, b);
+        GXInitTexObjFilter(p, a, b);
         GXLoadTexObj(q, i);
         p += 0x20;
         q += 0x20;
@@ -960,7 +960,7 @@ void fn_80393934(s32 arg0) {
 
 void fn_803939FC(s32 arg0) {
     extern u8 lbl_8056DE54[156];
-    M2C_UNK fn_803150E0(u8 *, s32, s32);
+    M2C_UNK GXInitTexObjWrapMode(u8 *, s32, s32);
     M2C_UNK GXLoadTexObj(u8 *, M2C_UNK);
     T_lbl_8056DE54 *base;
     u8 *p;
@@ -994,7 +994,7 @@ void fn_803939FC(s32 arg0) {
     p = (u8 *)base + 8;
     q = p;
     for (; i < ((u32)base->f90); i++) {
-        fn_803150E0(p, a, b);
+        GXInitTexObjWrapMode(p, a, b);
         GXLoadTexObj(q, i);
         p += 0x20;
         q += 0x20;
@@ -1019,25 +1019,25 @@ void fn_80393AC4(s32 arg0) {
 
 M2C_UNK fn_80393AFC(s32 arg0);
 M2C_UNK fn_80393AFC(s32 arg0) {
-    void fn_80316A50(s32, s32, s32);
+    void GXSetZMode(s32, s32, s32);
     void GXSetAlphaCompare(s32, s32, s32, s32, s32);
-    void fn_80316A90(s32);
+    void GXSetZCompLoc(s32);
     extern s32 lbl_8056E020[];
     s32 *p = lbl_8056E020;
 
-    fn_80316A50((u8) p[arg0 + 26], 3, (u8) (p[arg0 + 1] == 0));
+    GXSetZMode((u8) p[arg0 + 26], 3, (u8) (p[arg0 + 1] == 0));
     switch (arg0) {
     case 0:
         GXSetAlphaCompare(7, 0, 0, 7, 0);
-        fn_80316A90(1);
+        GXSetZCompLoc(1);
         break;
     case 1:
         GXSetAlphaCompare(6, ((u8 *) p)[0x54], 0, 7, 0);
-        fn_80316A90(0);
+        GXSetZCompLoc(0);
         break;
     case 2:
         GXSetAlphaCompare(4, 8, 0, 7, 0);
-        fn_80316A90(0);
+        GXSetZCompLoc(0);
         break;
     }
 }
@@ -1297,9 +1297,9 @@ extern const f32 lbl_805759D0[2];
 #pragma opt_common_subs off
 void fn_803942C4(s32 arg0, T_fn_803942C4_arg1_2 *arg1, u32 arg2) {
 M2C_UNK GXSetTexCoordGen2(s32, s32, s32, s32, s32, s32);
-M2C_UNK fn_80314D70(u8 *, s32, u16, u16, s32, s32, s32, s32);
-M2C_UNK fn_80314F80(void *, s32, u16, u16, s32, s32, s32, s32, s32);
-M2C_UNK fn_80314FD0(u8 *, s32, s32, f32, f32, f32, s32, s32, s32);
+M2C_UNK GXInitTexObj(u8 *, s32, u16, u16, s32, s32, s32, s32);
+M2C_UNK GXInitTexObjCI(void *, s32, u16, u16, s32, s32, s32, s32, s32);
+M2C_UNK GXInitTexObjLOD(u8 *, s32, s32, f32, f32, f32, s32, s32, s32);
 M2C_UNK GXLoadTexObj(u8 *, s32);
 M2C_UNK GXInitTlutObj(void *, s32, s32, u16);
 M2C_UNK GXLoadTlut(void *, s32);
@@ -1392,11 +1392,11 @@ t20=lbl_803DB548;ctx->settings=t20;} else {
                 GXLoadTlut(&sp1C, mapping->f4);
                 GXLoadTlut(&sp10, mapping->f8);
                 sp8 = mapping->f4;
-                fn_80314F80(temp_r30, temp_r25->f2C, temp_r25->f4, temp_r25->f6, temp_r25->f14, var_r29, var_r28, 0, sp8);
+                GXInitTexObjCI(temp_r30, temp_r25->f2C, temp_r25->f4, temp_r25->f6, temp_r25->f14, var_r29, var_r28, 0, sp8);
                 sp8 = mapping->f8;
-                fn_80314F80(temp_r30 + 0x20, temp_r25->f2C, temp_r25->f4, temp_r25->f6, temp_r25->f14, var_r29, var_r28, 0, sp8);
-                fn_80314FD0(temp_r30, var_r27, var_r26, lbl_805759B0, lbl_805759B0, lbl_805759B0, 1, 1, 0);
-                fn_80314FD0(temp_r30 + 0x20, var_r27, var_r26, lbl_805759B0, lbl_805759B0, lbl_805759B0, 1, 1, 0);
+                GXInitTexObjCI(temp_r30 + 0x20, temp_r25->f2C, temp_r25->f4, temp_r25->f6, temp_r25->f14, var_r29, var_r28, 0, sp8);
+                GXInitTexObjLOD(temp_r30, var_r27, var_r26, lbl_805759B0, lbl_805759B0, lbl_805759B0, 1, 1, 0);
+                GXInitTexObjLOD(temp_r30 + 0x20, var_r27, var_r26, lbl_805759B0, lbl_805759B0, lbl_805759B0, 1, 1, 0);
                 GXLoadTexObj(temp_r30, fn_80393C04(mapping->f0, 0));
                 GXLoadTexObj(temp_r30 + 0x20, fn_80393C04(mapping->f0, 1));
                 temp_r8 = ((T_lbl_8056DE54 *)lbl_8056DE54)->f90;
@@ -1432,8 +1432,8 @@ t20=lbl_803DB548;ctx->settings=t20;} else {
                 mapping=(T_fn_803942C4_mapping *)ctx->mapping;
                 GXLoadTlut(&sp1C, mapping->f4);
                 sp8 = mapping->f4;
-                fn_80314F80(temp_r30, temp_r25->f2C, temp_r25->f4, temp_r25->f6, temp_r25->f14, var_r29, var_r28, 0, sp8);
-                fn_80314FD0(temp_r30, var_r27, var_r26, lbl_805759B0, lbl_805759B0, lbl_805759B0, 1, 1, 0);
+                GXInitTexObjCI(temp_r30, temp_r25->f2C, temp_r25->f4, temp_r25->f6, temp_r25->f14, var_r29, var_r28, 0, sp8);
+                GXInitTexObjLOD(temp_r30, var_r27, var_r26, lbl_805759B0, lbl_805759B0, lbl_805759B0, 1, 1, 0);
                 GXLoadTexObj(temp_r30, fn_80393C04(mapping->f0, 0));
                 ((T_lbl_8056DE54 *)lbl_8056DE54)->f90 = (s32) (((T_lbl_8056DE54 *)lbl_8056DE54)->f90 + 1);
                 GXSetTevOrder(ctx->stage, coordLocal.value, fn_80393C04(mapping->f0, 0), 0xFF);
@@ -1443,11 +1443,11 @@ t20=lbl_803DB548;ctx->settings=t20;} else {
             }
         } else {
             if (temp_r25->f1C & 0x4000) {
-                fn_80314D70(temp_r30, lbl_8056EAF0.f14, temp_r25->f4, temp_r25->f6, lbl_8056EAF0.f8, 0, 0, 0);
+                GXInitTexObj(temp_r30, lbl_8056EAF0.f14, temp_r25->f4, temp_r25->f6, lbl_8056EAF0.f8, 0, 0, 0);
             } else {
-                fn_80314D70(temp_r30, temp_r25->f2C, temp_r25->f4, temp_r25->f6, temp_r25->f14, 0, 0, 0);
+                GXInitTexObj(temp_r30, temp_r25->f2C, temp_r25->f4, temp_r25->f6, temp_r25->f14, 0, 0, 0);
             }
-            fn_80314FD0(temp_r30, var_r27, var_r26, lbl_805759B0, lbl_805759B0, lbl_805759B0, 1, 1, 0);
+            GXInitTexObjLOD(temp_r30, var_r27, var_r26, lbl_805759B0, lbl_805759B0, lbl_805759B0, 1, 1, 0);
             mapping3=(T_fn_803942C4_mapping3 *)ctx->mapping;
             GXLoadTexObj(temp_r30, fn_80393C04(mapping3->f0, 0));
             ((T_lbl_8056DE54 *)lbl_8056DE54)->f90 = (s32) (((T_lbl_8056DE54 *)lbl_8056DE54)->f90 + 1);
@@ -1466,9 +1466,9 @@ t20=lbl_803DB548;ctx->settings=t20;} else {
 #pragma opt_lifetimes off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 M2C_UNK fn_80394B80(s32 arg0) {
 void *fn_8039C840(void);
-f64 fn_80223C80(f64);
-void fn_80346570(void *,f32,f32,f32,f32);
-M2C_UNK fn_80346660(u8 *,f32,f32,f32,f32,f32,f32);
+f64 atan(f64);
+void C_MTXPerspective(void *,f32,f32,f32,f32);
+M2C_UNK C_MTXOrtho(u8 *,f32,f32,f32,f32,f32,f32);
 M2C_UNK GXSetProjection(u8 *,s32);
 f32 sx,sy,x,y,aspect,near,far,angle,ox,oy;
 f32 *p;
@@ -1477,7 +1477,7 @@ p=(f32*)lbl_8056E500;
 x=p[2]/p[19]; y=p[3]/p[20];
 if(arg0) {
 aspect=x/y; near=-p[15]; far=-p[16];
-angle=lbl_805759BC*(lbl_805759B8*(f32)fn_80223C80((y*lbl_805759B4)/p[14]));
+angle=lbl_805759BC*(lbl_805759B8*(f32)atan((y*lbl_805759B4)/p[14]));
 if(lbl_80570B6C) angle=lbl_805759C0;
 {f32 ty, q20, tx, k8, k19, k4;
  k4=lbl_8056FBC4; k8=lbl_8056FBC8; k19=p[19]; q20=p[20]; tx=p[10]; ty=p[11];
@@ -1486,13 +1486,13 @@ if(lbl_80570B6C) angle=lbl_805759C0;
  oy=lbl_805759B4-(lbl_805759C4-k8/y);
  k8 *= q20; k19 = k4 * k19;
  x=ty/k8; y=tx/k19;}
-fn_80346570(lbl_8056DF30,angle,aspect,near,far);
+C_MTXPerspective(lbl_8056DF30,angle,aspect,near,far);
 lbl_8056DF30[2]=ox-y; lbl_8056DF30[6]=oy-x;
 GXSetProjection((u8*)lbl_8056DF30,0);
 } else {
 f32 z=lbl_805759B0;
 f32 a=lbl_8056FBBC;
-fn_80346660((u8*)lbl_8056DEF0,z,y,z,x,lbl_8056FBB8,a);
+C_MTXOrtho((u8*)lbl_8056DEF0,z,y,z,x,lbl_8056FBB8,a);
 GXSetProjection((u8*)lbl_8056DEF0,1);
 }
 }

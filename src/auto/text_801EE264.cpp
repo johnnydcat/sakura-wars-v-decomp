@@ -79,8 +79,8 @@ extern u8 lbl_803C6B18[];
 typedef union { u64 v; struct { s32 hi; s32 lo; } i; } Word;
 
 static inline s32 StringEquals(s32 a, s32 b) {
-    s32 fn_8021C530(s32, s32);
-    return fn_8021C530(a, b) == 0;
+    s32 strcmp(s32, s32);
+    return strcmp(a, b) == 0;
 }
 
 M2C_UNK fn_80017824(void *, s32);
@@ -208,7 +208,7 @@ typedef struct V_fn_801EE3FC_fn_800119B4 {
 } V_fn_801EE3FC_fn_800119B4;
 void fn_801EE3FC(Obj80408A00 *arg0) {
  s32 fn_801E61B4(s32); s32 fn_801E6190(s32); void *fn_800119B4(void);
- void strncpy(void*,s32,s32); void fn_8021C4B8(void*,void*);
+ void strncpy(void*,s32,s32); void strcat(void*,void*);
  s32 strlen(const char*); s32 fn_8000D848(void*,s32); s32 fn_8000D860(s32);
  void fn_8000D858(s32,s32,s32); void fn_8000D850(s32);
  s32 fn_8001167C(s32,s32); s32 fn_8001787C(s32);
@@ -230,8 +230,8 @@ void fn_801EE3FC(Obj80408A00 *arg0) {
  strncpy(path,((V_fn_801EE3FC_fn_800119B4 *)(fn_800119B4()))->fC,256);
  end=strlen((char*)((V_fn_801EE3FC_fn_800119B4 *)(fn_800119B4()))->fC);
  buf=path;
- if((s32)M2C_FIELD(end+(s32)buf,u8*,-1)!='\\') fn_8021C4B8(buf,lbl_803C6B18);
- fn_8021C4B8(path,(void*)lbl_80408988[arg0->f44]);
+ if((s32)M2C_FIELD(end+(s32)buf,u8*,-1)!='\\') strcat(buf,lbl_803C6B18);
+ strcat(path,(void*)lbl_80408988[arg0->f44]);
  handle=fn_8000D848(path,2); size=fn_8000D860(handle);
  p=fn_8001167C(size,0); arg0->f64=p;
  if(!p) goto error;
@@ -826,7 +826,7 @@ M2C_UNK fn_803AD26C(void *);
 u64 fn_803AD5E0(s32,s32);
 u64 fn_803ADAB8(u64 *,void *);
 s32 fn_803AD4A0(u64 *);
-s32 fn_8021C530(s32,s32);
+s32 strcmp(s32,s32);
 extern u8 lbl_803C6B18[];
 extern void *lbl_8056FC10;
 Word list, group, entries, item, result;

@@ -14,7 +14,7 @@ struct SoundHandle802A6AB0 {
     Sound802A6AB0 *sound;
 };
 
-/* the object fn_802A6B50 constructs: vtable lbl_80415DA8, a mutex at +4, the task list at +0x1C */
+/* the object __ct__Q34nw4r3snd9SoundHeapFv constructs: vtable lbl_80415DA8, a mutex at +4, the task list at +0x1C */
 typedef struct TaskList802A6B50 {
     void **vtable;
     u8 mutex[0x18];
@@ -34,17 +34,17 @@ void fn_802A6AA0(s32 arg0) {
     __dt__Q34nw4r3snd18SoundArchivePlayerFv(arg0 - 0xC);
 }
 
-void fn_802A6AB0(SoundHandle802A6AB0 *arg0, Sound802A6AB0 *arg1) {
-    s32 fn_80299F00(void *);
-    M2C_UNK fn_80299F20(void *);
+void detail_AttachSound__Q34nw4r3snd11SoundHandleFPQ44nw4r3snd6detail10BasicSound(SoundHandle802A6AB0 *arg0, Sound802A6AB0 *arg1) {
+    s32 IsAttachedGeneralHandle__Q44nw4r3snd6detail10BasicSoundFv(void *);
+    M2C_UNK DetachGeneralHandle__Q44nw4r3snd6detail10BasicSoundFv(void *);
     arg0->sound = arg1;
-    if (fn_80299F00(arg1) != 0) {
-        fn_80299F20(arg0->sound);
+    if (IsAttachedGeneralHandle__Q44nw4r3snd6detail10BasicSoundFv(arg1) != 0) {
+        DetachGeneralHandle__Q44nw4r3snd6detail10BasicSoundFv(arg0->sound);
     }
     arg0->sound->f8 = arg0;
 }
 
-void fn_802A6B00(SoundHandle802A6AB0 *arg0) {
+void DetachSound__Q34nw4r3snd11SoundHandleFv(SoundHandle802A6AB0 *arg0) {
     Sound802A6AB0 *temp;
 
     temp = arg0->sound;
@@ -62,27 +62,27 @@ void fn_802A6B00(SoundHandle802A6AB0 *arg0) {
     }
 }
 
-void *fn_802A6B50(TaskList802A6B50 *arg0) {
+void *__ct__Q34nw4r3snd9SoundHeapFv(TaskList802A6B50 *arg0) {
     extern void * lbl_80415DA8[];
-    M2C_UNK fn_8029C4B0(void *);
+    M2C_UNK __ct__Q44nw4r3snd6detail9FrameHeapFv(void *);
     M2C_UNK OSInitMutex(void *);
 
     arg0->vtable = lbl_80415DA8;
-    fn_8029C4B0(&arg0->list);
+    __ct__Q44nw4r3snd6detail9FrameHeapFv(&arg0->list);
     OSInitMutex(arg0->mutex);
     return arg0;
 }
 
-void *fn_802A6BA0(TaskList802A6B50 *arg0, s32 arg1) {
+void *__dt__Q34nw4r3snd9SoundHeapFv(TaskList802A6B50 *arg0, s32 arg1) {
     extern void * lbl_80415DA8[];
-    M2C_UNK fn_8029C780(void *);
-    M2C_UNK fn_8029C4D0(void *, s32);
+    M2C_UNK Destroy__Q44nw4r3snd6detail9FrameHeapFv(void *);
+    M2C_UNK __dt__Q44nw4r3snd6detail9FrameHeapFv(void *, s32);
     M2C_UNK fn_8000D810(void *);
 
     if (arg0 != NULL) {
         arg0->vtable = lbl_80415DA8;
-        fn_8029C780(&arg0->list);
-        fn_8029C4D0(&arg0->list, -1);
+        Destroy__Q44nw4r3snd6detail9FrameHeapFv(&arg0->list);
+        __dt__Q44nw4r3snd6detail9FrameHeapFv(&arg0->list, -1);
         if (arg1 > 0) {
             fn_8000D810(arg0);
         }
@@ -90,28 +90,28 @@ void *fn_802A6BA0(TaskList802A6B50 *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_802A6C10(TaskList802A6B50 *arg0) {
-    M2C_UNK fn_8029C5E0(void *);
-    fn_8029C5E0(&arg0->list);
+void Create__Q34nw4r3snd9SoundHeapFPvUl(TaskList802A6B50 *arg0) {
+    M2C_UNK Create__Q44nw4r3snd6detail9FrameHeapFPvUl(void *);
+    Create__Q44nw4r3snd6detail9FrameHeapFPvUl(&arg0->list);
 }
 
-s32 fn_802A6C20(TaskList802A6B50 *arg0, s32 arg1) {
-    s32 fn_8029C870(void *, s32, void (*)(), s32);
+s32 Alloc__Q34nw4r3snd9SoundHeapFUl(TaskList802A6B50 *arg0, s32 arg1) {
+    s32 Alloc__Q44nw4r3snd6detail9FrameHeapFUlPFPvUlPv_vPv(void *, s32, void (*)(), s32);
     M2C_UNK OSLockMutex(s32);
     M2C_UNK OSUnlockMutex(s32);
-    void fn_802A6D70();
+    void DisposeCallbackFunc__Q34nw4r3snd9SoundHeapFPvUlPv();
     s32 lock;
     s32 ret;
 
     lock = (s32) arg0->mutex;
     OSLockMutex(lock);
-    ret = fn_8029C870(&arg0->list, arg1, fn_802A6D70, 0);
+    ret = Alloc__Q44nw4r3snd6detail9FrameHeapFUlPFPvUlPv_vPv(&arg0->list, arg1, DisposeCallbackFunc__Q34nw4r3snd9SoundHeapFPvUlPv, 0);
     OSUnlockMutex(lock);
     return ret;
 }
 
-s32 fn_802A6C90(TaskList802A6B50 *arg0) {
-    s32 fn_8029C920(void *);
+s32 SaveState__Q34nw4r3snd9SoundHeapFv(TaskList802A6B50 *arg0) {
+    s32 SaveState__Q44nw4r3snd6detail9FrameHeapFv(void *);
     M2C_UNK OSLockMutex(s32);
     M2C_UNK OSUnlockMutex(s32);
     s32 lock;
@@ -119,13 +119,13 @@ s32 fn_802A6C90(TaskList802A6B50 *arg0) {
 
     lock = (s32) arg0->mutex;
     OSLockMutex(lock);
-    ret = fn_8029C920(&arg0->list);
+    ret = SaveState__Q44nw4r3snd6detail9FrameHeapFv(&arg0->list);
     OSUnlockMutex(lock);
     return ret;
 }
 
-void fn_802A6CF0(TaskList802A6B50 *arg0, s32 arg1) {
-    M2C_UNK fn_8029C9F0(void *, s32);
+void LoadState__Q34nw4r3snd9SoundHeapFi(TaskList802A6B50 *arg0, s32 arg1) {
+    M2C_UNK LoadState__Q44nw4r3snd6detail9FrameHeapFi(void *, s32);
     s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv();
     M2C_UNK OSLockMutex(s32);
     M2C_UNK OSUnlockMutex(s32);
@@ -134,23 +134,23 @@ void fn_802A6CF0(TaskList802A6B50 *arg0, s32 arg1) {
     temp_r31 = (s32) arg0->mutex;
     OSLockMutex(temp_r31);
     OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
-    fn_8029C9F0(&arg0->list, arg1);
+    LoadState__Q44nw4r3snd6detail9FrameHeapFi(&arg0->list, arg1);
     OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
     OSUnlockMutex(temp_r31);
 }
 
-void fn_802A6D70(s32 arg0, s32 arg1, s32 arg2) {
-    s32 fn_8029B430();
-    M2C_UNK fn_8029B560(s32, s32, s32, s32);
-    M2C_UNK fn_8029B690(s32, s32, s32, s32);
+void DisposeCallbackFunc__Q34nw4r3snd9SoundHeapFPvUlPv(s32 arg0, s32 arg1, s32 arg2) {
+    s32 GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv();
+    M2C_UNK Dispose__Q44nw4r3snd6detail22DisposeCallbackManagerFPvUlPv(s32, s32, s32, s32);
+    M2C_UNK DisposeWave__Q44nw4r3snd6detail22DisposeCallbackManagerFPvUlPv(s32, s32, s32, s32);
 
-    fn_8029B560(fn_8029B430(), arg0, arg1, arg2);
-    fn_8029B690(fn_8029B430(), arg0, arg1, arg2);
+    Dispose__Q44nw4r3snd6detail22DisposeCallbackManagerFPvUlPv(GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv(), arg0, arg1, arg2);
+    DisposeWave__Q44nw4r3snd6detail22DisposeCallbackManagerFPvUlPv(GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv(), arg0, arg1, arg2);
 }
 
 /* ---- was auto/text_802A7AD0.c ---- */
 
 void *lbl_80415DA8[4] = {
-    0, 0, &fn_802A6BA0, &fn_802A6C20
+    0, 0, &__dt__Q34nw4r3snd9SoundHeapFv, &Alloc__Q34nw4r3snd9SoundHeapFUl
 };
 

@@ -291,9 +291,9 @@ M2C_UNK fn_803A1100(f32 *arg0, const f32 *arg1) {
 }
 
 f32 fn_803A1194(const f32 *arg0) {
-    f64 fn_802247DC(f32);
+    f64 sqrt(f32);
 
-    return fn_802247DC(arg0[0] * arg0[0] + arg0[1] * arg0[1] + arg0[2] * arg0[2]);
+    return sqrt(arg0[0] * arg0[0] + arg0[1] * arg0[1] + arg0[2] * arg0[2]);
 }
 
 void fn_803A11D0(f32 *arg0, const f32 *arg1, const f32 *arg2) {

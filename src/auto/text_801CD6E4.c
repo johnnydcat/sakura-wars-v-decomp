@@ -442,9 +442,9 @@ s32 fn_801CD99C(void *arg0);
 #pragma cplusplus reset
 s32 fn_801CD99C(void *arg0) {
     M2C_UNK fn_801CD7AC();
-    s32 fn_8021E40C(s32);
+    s32 atoi(s32);
 
-    return fn_8021E40C(fn_801CD7AC(arg0));
+    return atoi(fn_801CD7AC(arg0));
 }
 
 #pragma cplusplus off
@@ -452,9 +452,9 @@ f32 fn_801CD9C0(void *arg0);
 #pragma cplusplus reset
 f32 fn_801CD9C0(void *arg0) {
     M2C_UNK fn_801CD7AC();
-    f64 fn_8021DA4C(s32);
+    f64 atof(s32);
 
-    return fn_8021DA4C(fn_801CD7AC(arg0));
+    return atof(fn_801CD7AC(arg0));
 }
 
 #pragma cplusplus off
@@ -462,10 +462,10 @@ void fn_801CD9E8(void *arg0, f32 *arg1);
 #pragma cplusplus reset
 void fn_801CD9E8(void *arg0, f32 *arg1) {
     M2C_UNK fn_801CD7AC();
-    M2C_UNK fn_8021C284(s32, const char *, ...);
+    M2C_UNK sscanf(s32, const char *, ...);
     extern const char lbl_803C4C58[];
 
-    fn_8021C284(fn_801CD7AC(arg0), lbl_803C4C58 + 0x31, arg1, arg1 + 1, arg1 + 2, arg1 + 3);
+    sscanf(fn_801CD7AC(arg0), lbl_803C4C58 + 0x31, arg1, arg1 + 1, arg1 + 2, arg1 + 3);
 }
 
 void fn_801CDF8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4);

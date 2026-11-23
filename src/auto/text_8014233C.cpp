@@ -243,10 +243,10 @@ extern s32 lbl_8056FFBC;
 typedef struct MapCellVisit4342C { u32 value; u32 highFlags:13; u32 visited:1; u32 lowFlags:18; } MapCellVisit4342C;
 M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
 
-f64 fn_80223EB0(f64);
+f64 ceil(f64);
 
 #define ClampPos80142D94(v) (0.0f > (v) ? 0.0f : (v))
-#define RoundAway80142D94(v) ((v) < 0.0f ? -(f32)fn_80223EB0(-(v)) : (f32)fn_80223EB0(v))
+#define RoundAway80142D94(v) ((v) < 0.0f ? -(f32)ceil(-(v)) : (f32)ceil(v))
 
 typedef struct { s32 v[4]; } Vec4i_ED64;
 
@@ -480,8 +480,8 @@ typedef struct V_fn_801428B4_copy {
     f32 f8;
 } V_fn_801428B4_copy;
 void fn_801428B4(const void *arg0,s16 *arg1,s16 *arg2,T_fn_80143794_posA *arg3) {
-f64 fn_802240F0(f64);
-f64 fn_80223EB0(f64);
+f64 floor(f64);
+f64 ceil(f64);
 s32 fn_80381544(f32);
 f32 fn_80381560(s32);
 void fn_8019F690(s32,void *,s32 *);
@@ -494,8 +494,8 @@ if(!((const s32*)arg0)[31]) {
 if(arg3->f0<((S801428B4 *)arg0)->f68) *arg1=0;
 else {
 value=(arg3->f0-((S801428B4 *)arg0)->f68)/((S801428B4 *)arg0)->f70;
-if(value<0.0f) value=-(f32)fn_802240F0(-value);
-else value=(f32)fn_802240F0(value);
+if(value<0.0f) value=-(f32)floor(-value);
+else value=(f32)floor(value);
 result=(s16)fn_80381544(value);
 limit=((S801428B4 *)arg0)->f78;
 *arg1=result;
@@ -504,8 +504,8 @@ if(result>=limit) *arg1=limit-1;
 if(arg3->f8<((S801428B4 *)arg0)->f6C) *arg2=0;
 else {
 value=(arg3->f8-((S801428B4 *)arg0)->f6C)/((S801428B4 *)arg0)->f74;
-if(value<0.0f) value=-(f32)fn_802240F0(-value);
-else value=(f32)fn_802240F0(value);
+if(value<0.0f) value=-(f32)floor(-value);
+else value=(f32)floor(value);
 result=(s16)fn_80381544(value);
 limit=((S801428B4 *)arg0)->f7A;
 *arg2=result;
@@ -516,18 +516,18 @@ if(result>=limit) *arg2=limit-1;
 fn_8019F690(t,&copy,&angle); }
 value=(0.005493164f*fn_80381560(angle))/((S801428B4 *)arg0)->f70;
 if(value<0.0f) {
-if(value<0.0f) value=-(f32)fn_80223EB0(-value);
-else value=(f32)fn_80223EB0(value);
+if(value<0.0f) value=-(f32)ceil(-value);
+else value=(f32)ceil(value);
 } else {
-if(value<0.0f) value=-(f32)fn_802240F0(-value);
-else value=(f32)fn_802240F0(value);
+if(value<0.0f) value=-(f32)floor(-value);
+else value=(f32)floor(value);
 }
 *arg1=fn_80381544(value);
 if(((V_fn_801428B4_copy *)&copy)->f8<0.0f) *arg2=0;
 else {
 value=((V_fn_801428B4_copy *)&copy)->f8/((S801428B4 *)arg0)->f74;
-if(value<0.0f) value=-(f32)fn_802240F0(-value);
-else value=(f32)fn_802240F0(value);
+if(value<0.0f) value=-(f32)floor(-value);
+else value=(f32)floor(value);
 result=(s16)fn_80381544(value);
 limit=((S801428B4 *)arg0)->f7A;
 *arg2=result;

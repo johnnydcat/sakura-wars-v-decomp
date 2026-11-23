@@ -458,15 +458,15 @@ return (s32)arg0;
 }
 
 void fn_800C1C5C(S800C1C5C *arg0, s32 arg1) {
-    M2C_UNK fn_8021C4B8(s32, void *);
+    M2C_UNK strcat(s32, void *);
     M2C_UNK strcpy(s32, s32);
 
     strcpy(arg1, arg0->f14 + 0x10);
-    fn_8021C4B8(arg1, (void *) lbl_803B97A8);
+    strcat(arg1, (void *) lbl_803B97A8);
 }
 
 void fn_800C1CA4(S800C1CA4 *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_8021C4B8(s32, void *);
+    M2C_UNK strcat(s32, void *);
     M2C_UNK strcpy(s32, s32);
     M2C_UNK sprintf(s32, void *, ...);
 
@@ -474,7 +474,7 @@ void fn_800C1CA4(S800C1CA4 *arg0, s32 arg1, s32 arg2) {
 
     if (arg2 == 0) {
         strcpy(arg1, arg0->f14 + 0x10);
-        fn_8021C4B8(arg1, (void *) (lbl_803B97A8 + 5));
+        strcat(arg1, (void *) (lbl_803B97A8 + 5));
         return;
     }
     temp_r7 = (S800C1CA4_f14 *)(void *)arg0->f14;
@@ -482,7 +482,7 @@ void fn_800C1CA4(S800C1CA4 *arg0, s32 arg1, s32 arg2) {
 }
 
 void fn_800C1D2C(S800C1D2C *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_8021C4B8(s32, void *);
+    M2C_UNK strcat(s32, void *);
     M2C_UNK strcpy(s32, s32);
     M2C_UNK sprintf(s32, void *, ...);
 
@@ -490,7 +490,7 @@ void fn_800C1D2C(S800C1D2C *arg0, s32 arg1, s32 arg2) {
 
     if (arg2 == 0) {
         strcpy(arg1, arg0->f14 + 0x10);
-        fn_8021C4B8(arg1, (void *) (lbl_803B97A8 + 0x16));
+        strcat(arg1, (void *) (lbl_803B97A8 + 0x16));
         return;
     }
     temp_r7 = (T_fn_800C1D2C_temp_r7 *)((void *)arg0->f14);
@@ -498,7 +498,7 @@ void fn_800C1D2C(S800C1D2C *arg0, s32 arg1, s32 arg2) {
 }
 
 void fn_800C1DB4(S800C1CA4 *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_8021C4B8(s32, void *);
+    M2C_UNK strcat(s32, void *);
     M2C_UNK strcpy(s32, s32);
     M2C_UNK sprintf(s32, void *, ...);
 
@@ -506,7 +506,7 @@ void fn_800C1DB4(S800C1CA4 *arg0, s32 arg1, s32 arg2) {
 
     if (arg2 == 0) {
         strcpy(arg1, arg0->f14 + 0x10);
-        fn_8021C4B8(arg1, (void *) (lbl_803B97A8 + 0x2B));
+        strcat(arg1, (void *) (lbl_803B97A8 + 0x2B));
         return;
     }
     temp_r7 = (S800C1CA4_f14 *)(void *)arg0->f14;

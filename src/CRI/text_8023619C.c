@@ -71,16 +71,16 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
 
 M2C_UNK memcmp(void *arg0, void *arg1, s32 arg2);
 
-s32 fn_80230D1C(void *arg0);
+s32 ADXT_GetStat(void *arg0);
 
-void fn_802316D0(void *arg0,s32 arg1);
+void ADXT_SetSvrFreq(void *arg0,s32 arg1);
 
-s32 fn_802335FC(void *arg0);
+s32 ADXPD_GetStat(void *arg0);
 
 #pragma use_lmw_stmw on
 #pragma opt_propagation off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
-s32 fn_8023619C(s32 arg0, s32 arg1, s16 *arg2, void *arg3, void *arg4, void *arg5, void *arg6, void *arg7, void *arg8, void *arg9, void *arg10) {
+s32 ADX_DecodeInfoWav(s32 arg0, s32 arg1, s16 *arg2, void *arg3, void *arg4, void *arg5, void *arg6, void *arg7, void *arg8, void *arg9, void *arg10) {
     M2C_UNK memcpy(void *, const void *, unsigned long);
     extern char * const lbl_8040C408[];
     extern char * const lbl_8040C40C[];
@@ -139,11 +139,11 @@ s32 fn_8023619C(s32 arg0, s32 arg1, s16 *arg2, void *arg3, void *arg4, void *arg
 }
 #pragma opt_propagation reset
 
-s32 fn_80236408(Unk80236408 *arg0,s32 arg1,s32 arg2) {
+s32 ADXB_DecodeHeaderWav(Unk80236408 *arg0,s32 arg1,s32 arg2) {
 s16 value;
 s32 result;
 arg0->unk2=1;
-result=fn_8023619C(arg1,arg2,&value,&arg0->unkC,&arg0->unkD,&arg0->unkF,&arg0->unkE,&arg0->unk14,&arg0->unk18,&arg0->unk10,&arg0->unk9C);
+result=ADX_DecodeInfoWav(arg1,arg2,&value,&arg0->unkC,&arg0->unkD,&arg0->unkF,&arg0->unkE,&arg0->unk14,&arg0->unk18,&arg0->unk10,&arg0->unk9C);
 if(result<0) return result;
 arg0->unk1C=0;
 arg0->unk26=0;
@@ -165,14 +165,14 @@ arg0->unk98=1;
 return value;
 }
 
-void fn_802364F4(S80233FB0 *arg0) {
- s32 fn_802335FC();
+void ADXB_ExecOneWav16(S80233FB0 *arg0) {
+ s32 ADXPD_GetStat();
  u16 *src=((u16 *)arg0->f48);
  s16 *left,*right;
  s32 offset;
  u16 *base;
  s32 i,n;
- if(arg0->f4==1 && fn_802335FC(arg0->f8)==0){
+ if(arg0->f4==1 && ADXPD_GetStat(arg0->f8)==0){
  ((void (*)(s32,void *,void *,void *))arg0->f78)(arg0->f7C,&((s32 *)arg0)[26],&((s32 *)arg0)[27],&((s32 *)arg0)[28]);
  offset=arg0->f68;
  n=arg0->f60-offset;
@@ -194,14 +194,14 @@ void fn_802364F4(S80233FB0 *arg0) {
  }
 }
 
-void fn_80236860(S80233FB0 *arg0) {
- s32 fn_802335FC();
+void ADXB_ExecOneWav8(S80233FB0 *arg0) {
+ s32 ADXPD_GetStat();
  u8 *src=arg0->f48;
  u16 *left,*right;
  s32 offset;
  u16 *base;
  s32 i,n;
- if(arg0->f4==1 && fn_802335FC(arg0->f8)==0){
+ if(arg0->f4==1 && ADXPD_GetStat(arg0->f8)==0){
  ((void (*)(s32,void *,void *,void *))arg0->f78)(arg0->f7C,&((s32 *)arg0)[26],&((s32 *)arg0)[27],&((s32 *)arg0)[28]);
  offset=arg0->f68;
  n=arg0->f60-offset;
@@ -223,14 +223,14 @@ void fn_80236860(S80233FB0 *arg0) {
  }
 }
 
-void fn_80236C4C(S80233FB0 *arg0) {
- s32 fn_802335FC();
+void ADXB_ExecOneWav4(S80233FB0 *arg0) {
+ s32 ADXPD_GetStat();
  u8 *src=arg0->f48;
  u16 *left,*right;
  s32 offset;
  u16 *base;
  s32 i,n;
- if(arg0->f4==1 && fn_802335FC(arg0->f8)==0){
+ if(arg0->f4==1 && ADXPD_GetStat(arg0->f8)==0){
  ((void (*)(s32,void *,void *,void *))arg0->f78)(arg0->f7C,&((s32 *)arg0)[26],&((s32 *)arg0)[27],&((s32 *)arg0)[28]);
  offset=arg0->f68;
  n=arg0->f60-offset;
@@ -252,7 +252,7 @@ void fn_80236C4C(S80233FB0 *arg0) {
  }
 }
 
-s32 fn_80237044(s32 arg0) {
+s32 ADXB_CheckWav(s32 arg0) {
     M2C_UNK memcmp(void *, void *, s32);
     extern u8 lbl_803CC5A8[16];
 
@@ -263,21 +263,21 @@ s32 fn_80237044(s32 arg0) {
     return 0;
 }
 
-void fn_802370B4(S80233FB0 *arg0) {
-    void fn_80236C4C(S80233FB0 *);
-    void fn_802364F4(S80233FB0 *);
+void ADXB_ExecOneWav(S80233FB0 *arg0) {
+    void ADXB_ExecOneWav4(S80233FB0 *);
+    void ADXB_ExecOneWav16(S80233FB0 *);
     s32 mode = arg0->f9C;
 
     if (mode == 2) {
-        fn_80236C4C(arg0);
+        ADXB_ExecOneWav4(arg0);
         return;
     }
     if (mode == 1) {
-        fn_80236860(arg0);
+        ADXB_ExecOneWav8(arg0);
         return;
     }
     if (mode == 0) {
-        fn_802364F4(arg0);
+        ADXB_ExecOneWav16(arg0);
         return;
     }
 }
@@ -321,8 +321,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -370,8 +370,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
 }
 
 static inline s32 criIsReady8026E334(void *arg0) {
-    s32 fn_80230D1C(void *);
-    return fn_80230D1C(arg0) == 3;
+    s32 ADXT_GetStat(void *);
+    return ADXT_GetStat(arg0) == 3;
 }
 static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_8027E748(s32, s32);
@@ -383,8 +383,8 @@ static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -433,7 +433,7 @@ mid:
     r = fn_8027E748((s32)arg0, 0x1B);
     if (((Obj803D1C28_f20AC *)vt)->f44 != r) {
         ((Obj803D1C28_f20AC *)vt)->f44 = r;
-        fn_802316D0(h, r);
+        ADXT_SetSvrFreq(h, r);
     }
     return result.value;
 }

@@ -1,9 +1,5 @@
 /* MSL_C string.c from the Skyward Sword decomp (zeldaret/ss, CC0): its code is the game's (0x8021C3B4-0x8021C728,
    built with the MSL flags cflags_ss_msl). The game's names for its functions: */
-#define strcat fn_8021C4B8
-#define strncat fn_8021C4E4
-#define strcmp fn_8021C530
-#define strstr fn_8021C6BC
 
 #include <cstring>
 

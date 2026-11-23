@@ -14,7 +14,7 @@
     u8 p20B0[0x4]; \
     s32 f20B4;
 typedef struct S_criProcess8026E334_80233404 { S_criProcess8026E334_80233404_MEMBERS } S_criProcess8026E334_80233404;
-/* S80233568: first parameter of fn_80233568, fn_8023358C */
+/* S80233568: first parameter of ADXPD_SetDly, ADXPD_GetDly */
 #define S80233568_MEMBERS \
     u8 p0[0x28]; \
     s16 f28; \
@@ -22,19 +22,19 @@ typedef struct S_criProcess8026E334_80233404 { S_criProcess8026E334_80233404_MEM
     s16 f2C; \
     s16 f2E;
 typedef struct S80233568 { S80233568_MEMBERS } S80233568;
-/* S802335B0: first parameter of fn_802335B0, fn_802335C0 */
+/* S802335B0: first parameter of ADXPD_SetExtPrm, ADXPD_GetExtPrm */
 #define S802335B0_MEMBERS \
     u8 p0[0x34]; \
     s16 f34; \
     s16 f36; \
     s16 f38;
 typedef struct S802335B0 { S802335B0_MEMBERS } S802335B0;
-/* S802335FC: first parameter of fn_802335FC; merged: S802336C0, S802336D8 */
+/* S802335FC: first parameter of ADXPD_GetStat; merged: S802336C0, S802336D8 */
 #define S802335FC_MEMBERS \
     u8 p0[0xC]; \
     s32 fC;
 typedef struct S802335FC { S802335FC_MEMBERS } S802335FC;
-/* S80233604: first parameter of fn_80233604, fn_80233638, fn_8023366C */
+/* S80233604: first parameter of ADXPD_EntryMono, ADXPD_EntrySte, ADXPD_EntryPl2 */
 #define S80233604_MEMBERS \
     u8 p0[0xC]; \
     s32 fC; \
@@ -45,18 +45,18 @@ typedef struct S802335FC { S802335FC_MEMBERS } S802335FC;
     s32 f20; \
     s32 f24;
 typedef struct S80233604 { S80233604_MEMBERS } S80233604;
-/* S802336A0: first parameter of fn_802336A0 */
+/* S802336A0: first parameter of ADXPD_Start */
 #define S802336A0_MEMBERS \
     u8 p0[0xC]; \
     s32 fC; \
     s32 f10;
 typedef struct S802336A0 { S802336A0_MEMBERS } S802336A0;
-/* S802336F0: first parameter of fn_802336F0 */
+/* S802336F0: first parameter of ADXPD_GetNumBlk */
 #define S802336F0_MEMBERS \
     u8 p0[0x10]; \
     s32 f10;
 typedef struct S802336F0 { S802336F0_MEMBERS } S802336F0;
-/* S802336F8: first parameter of fn_802336F8 */
+/* S802336F8: first parameter of ADXPD_ExecHndl */
 #define S802336F8_MEMBERS \
     u8 p0[0xC]; \
     s32 fC; \
@@ -73,14 +73,14 @@ typedef struct S802336F0 { S802336F0_MEMBERS } S802336F0;
     s16 f36; \
     s16 f38;
 typedef struct S802336F8 { S802336F8_MEMBERS } S802336F8;
-/* S80233418_result: pointer type inferred from use (tinf): fn_80233418:result */
+/* S80233418_result: pointer type inferred from use (tinf): ADXPD_Create:result */
 #define S80233418_result_MEMBERS \
     s32 f0; \
     s32 f4; \
     s32 f8; \
     s32 fC;
 typedef struct S80233418_result { S80233418_result_MEMBERS } S80233418_result;
-/* S80233568_p1: first parameter of pointer type inferred from use (tinf): fn_80233568:arg1, pointer type inferred from use (tinf): fn_80233568:arg2, pointer type inferred from use (tinf): fn_8023358C:arg1, pointer type inferred from use (tinf): fn_8023358C:arg2 */
+/* S80233568_p1: first parameter of pointer type inferred from use (tinf): ADXPD_SetDly:arg1, pointer type inferred from use (tinf): ADXPD_SetDly:arg2, pointer type inferred from use (tinf): ADXPD_GetDly:arg1, pointer type inferred from use (tinf): ADXPD_GetDly:arg2 */
 #define S80233568_p1_MEMBERS \
     s16 f0; \
     s16 f2;
@@ -134,18 +134,18 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
 
-s32 fn_80230D1C(void *arg0);
+s32 ADXT_GetStat(void *arg0);
 
-void fn_802316D0(void *arg0,s32 arg1);
+void ADXT_SetSvrFreq(void *arg0,s32 arg1);
 
-void fn_80233404(void) {
+void ADXPD_Init(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 
     memset(lbl_804536C8, 0, 0x3C0);
 }
 
-void *fn_80233418(void) {
-    M2C_UNK fn_802378A4(s32, s32, s32, s32);
+void *ADXPD_Create(void) {
+    M2C_UNK ADX_GetCoefficient(s32, s32, s32, s32);
     s32 count;
     u8 *result;
     u8 *p;
@@ -170,44 +170,44 @@ done:
     ((S80233418_result *)result)->f4 = count;
     ((S80233418_result *)result)->f8 = 0;
     ((S80233418_result *)result)->fC = 0;
-    fn_802378A4(0x1F4, 0xAC44, (s32) (result + 0x30), (s32) (result + 0x32));
+    ADX_GetCoefficient(0x1F4, 0xAC44, (s32) (result + 0x30), (s32) (result + 0x32));
     memset(result + 0x28, 0, 8);
     return result;
 }
 
-void fn_80233554(s32 arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_802378A4(s32, s32, s32, s32);
+void ADXPD_SetCoef(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK ADX_GetCoefficient(s32, s32, s32, s32);
 
-    fn_802378A4(arg2, arg1, arg0 + 0x30, arg0 + 0x32);
+    ADX_GetCoefficient(arg2, arg1, arg0 + 0x30, arg0 + 0x32);
 }
 
-void fn_80233568(S80233568 *arg0, S80233568_p1 *arg1, S80233568_p1 *arg2) {
+void ADXPD_SetDly(S80233568 *arg0, S80233568_p1 *arg1, S80233568_p1 *arg2) {
     arg0->f28 = (s16) arg1->f0;
     arg0->f2A = (s16) arg2->f0;
     arg0->f2C = (s16) arg1->f2;
     arg0->f2E = (s16) arg2->f2;
 }
 
-void fn_8023358C(S80233568 *arg0, S80233568_p1 *arg1, S80233568_p1 *arg2) {
+void ADXPD_GetDly(S80233568 *arg0, S80233568_p1 *arg1, S80233568_p1 *arg2) {
     arg1->f0 = (s16) arg0->f28;
     arg2->f0 = (s16) arg0->f2A;
     arg1->f2 = (s16) arg0->f2C;
     arg2->f2 = (s16) arg0->f2E;
 }
 
-void fn_802335B0(S802335B0 *arg0, s16 arg1, s16 arg2, s16 arg3) {
+void ADXPD_SetExtPrm(S802335B0 *arg0, s16 arg1, s16 arg2, s16 arg3) {
     arg0->f34 = arg1;
     arg0->f36 = arg2;
     arg0->f38 = arg3;
 }
 
-void fn_802335C0(S802335B0 *arg0, s16 *arg1, s16 *arg2, s16 *arg3) {
+void ADXPD_GetExtPrm(S802335B0 *arg0, s16 *arg1, s16 *arg2, s16 *arg3) {
     *arg1 = arg0->f34;
     *arg2 = arg0->f36;
     *arg3 = arg0->f38;
 }
 
-void fn_802335DC(s32 *arg0) {
+void ADXPD_Destroy(s32 *arg0) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 
     if (arg0 == NULL) {
@@ -217,11 +217,11 @@ void fn_802335DC(s32 *arg0) {
     memset(arg0, 0, 0x3C);
 }
 
-s32 fn_802335FC(S802335FC *arg0) {
+s32 ADXPD_GetStat(S802335FC *arg0) {
     return arg0->fC;
 }
 
-s32 fn_80233604(S80233604 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+s32 ADXPD_EntryMono(S80233604 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     if ((s32) arg0->fC == 0) {
         arg0->f14 = 1;
         arg0->f18 = arg1;
@@ -233,7 +233,7 @@ s32 fn_80233604(S80233604 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return 0;
 }
 
-s32 fn_80233638(S80233604 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+s32 ADXPD_EntrySte(S80233604 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     if ((s32) arg0->fC == 0) {
         arg0->f14 = 2;
         arg0->f18 = arg1;
@@ -245,7 +245,7 @@ s32 fn_80233638(S80233604 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return 0;
 }
 
-s32 fn_8023366C(S80233604 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+s32 ADXPD_EntryPl2(S80233604 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     if ((s32) arg0->fC == 0) {
         arg0->f14 = 1;
         arg0->f18 = arg1;
@@ -257,31 +257,31 @@ s32 fn_8023366C(S80233604 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return 0;
 }
 
-void fn_802336A0(S802336A0 *arg0) {
+void ADXPD_Start(S802336A0 *arg0) {
     if ((s32) arg0->fC == 0) {
         arg0->f10 = 0;
         arg0->fC = 1;
     }
 }
 
-void fn_802336C0(S802335FC *arg0) {
+void ADXPD_Stop(S802335FC *arg0) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 
     arg0->fC = 0;
     memset((u8 *)arg0 + 0x28, 0, 8);
 }
 
-void fn_802336D8(S802335FC *arg0) {
+void ADXPD_Reset(S802335FC *arg0) {
     if ((s32) arg0->fC == 3) {
         arg0->fC = 0;
     }
 }
 
-s32 fn_802336F0(S802336F0 *arg0) {
+s32 ADXPD_GetNumBlk(S802336F0 *arg0) {
     return arg0->f10;
 }
 
-void fn_802336F8(u8 *p) {
+void ADXPD_ExecHndl(u8 *p) {
  s32 fn_802371EC(s32,s32,s32,void *,s16,s16,void *,s16,s16);
  void fn_80237848(s32,s32,s32,s32,s32,s32,s32,s32,s32,s16,s16);
  s32 result;
@@ -318,8 +318,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -366,8 +366,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
 }
 
 static inline s32 criIsReady8026E334(void *arg0) {
-    s32 fn_80230D1C(void *);
-    return fn_80230D1C(arg0) == 3;
+    s32 ADXT_GetStat(void *);
+    return ADXT_GetStat(arg0) == 3;
 }
 static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_8027E748(s32, s32);
@@ -379,8 +379,8 @@ static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -425,7 +425,7 @@ mid:
     fn_8026EC24((s32)arg0, ofs);
     if (vt->f44 != r) {
         vt->f44 = r;
-        fn_802316D0(h, r);
+        ADXT_SetSvrFreq(h, r);
     }
     return result.value;
 }
@@ -450,5 +450,5 @@ s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2);
 
 void fn_8026EC24(s32 arg0, s32 arg1);
 
-s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
+s32 ADX_GetCoefficient(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 

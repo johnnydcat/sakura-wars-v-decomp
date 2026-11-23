@@ -24,7 +24,7 @@ s32 SCFindS8Item(s8 *arg0, M2C_UNK arg1);
 
 static u8 *const ControlPtr_587B0 = (u8 *)Control_804EF140;
 
-s8 fn_80358D10(void) {
+s8 SCGetDisplayOffsetH(void) {
     s32 SCFindS8Item(s8 *, M2C_UNK);
     s8 sp8;
 
@@ -38,7 +38,7 @@ s8 fn_80358D10(void) {
     return sp8 & ~1;
 }
 
-void fn_80358D90(M2C_UNK arg0) {
+void SCGetIdleMode(M2C_UNK arg0) {
     M2C_UNK SCFindByteArrayItem(M2C_UNK, M2C_UNK, M2C_UNK);
     SCFindByteArrayItem(arg0, 2, 9);
 }

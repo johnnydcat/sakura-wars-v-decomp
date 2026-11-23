@@ -127,7 +127,7 @@ s32 fn_801C128C(void *);
 s32 fn_80020690(s32,s32,s32);
 s32 fn_800B065C(s32);
 void *fn_800BE474(void *,u32);
-void fn_80354900(s64);
+void OSSleepTicks(s64);
 s32 fn_801BA994(void *,s32);
 void *fn_8001787C(s32);
 
@@ -274,14 +274,14 @@ void fn_8019183C(Obj804056D0 *arg0) {
  void *handle;
  if(arg0->f60==7) {
  while(!fn_80020690(((Obj80406E20 *)arg0->f4C)->f230,(s32)fn_800BE474(arg0->f68,3),0))
- fn_80354900((s64)5*((*(u32 *)0x800000F8/4)/1000));
+ OSSleepTicks((s64)5*((*(u32 *)0x800000F8/4)/1000));
  if(fn_800BE474(arg0->f68,4) && (void *)((Obj80406E20 *)arg0->f4C)->f460) {
  while((handle=(void *)((Obj80406E20 *)arg0->f4C)->f460, !fn_801BA994(handle,(s32)fn_800BE474(arg0->f68,4)))) {
- fn_80354900((s64)5*((*(u32 *)0x800000F8/4)/1000));
+ OSSleepTicks((s64)5*((*(u32 *)0x800000F8/4)/1000));
  }
  }
  while(!fn_800B065C(((Obj80406E20 *)arg0->f4C)->f224))
- fn_80354900((s64)5*((*(u32 *)0x800000F8/4)/1000));
+ OSSleepTicks((s64)5*((*(u32 *)0x800000F8/4)/1000));
  }
  p=(Obj80406E20V *)arg0->f64; if(p) {p->m800074F8(); arg0->f64=0;}
  ((void (*)(void *))fn_801BE2D0)(arg0);

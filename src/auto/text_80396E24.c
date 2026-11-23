@@ -250,7 +250,7 @@ void fn_8039722C(s32 arg0, s32 arg1, void *obj, f32 time) {
     void fn_8039ADDC(s32 *, const f32 *);
     void fn_8039AE10(f32 *, const u32 *);
     void fn_8039EBFC();
-    f64 fn_80224580(f64, f64);
+    f64 atan2(f64, f64);
     s32 frame;
     u32 duration;
     f32 length;
@@ -288,7 +288,7 @@ void fn_8039722C(s32 arg0, s32 arg1, void *obj, f32 time) {
                     fn_8039AE10(&length,&duration);
                     cycle = length;
                     index=(u32)frame%duration;
-                    t=fn_80224580(time,cycle);
+                    t=atan2(time,cycle);
                 }
                 switch(channel) {
                 case 0: case 1: case 2: case 3: case 4: *dst=fn_80396E24(track,index,t); break;

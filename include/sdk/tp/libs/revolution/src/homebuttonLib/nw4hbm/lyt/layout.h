@@ -18,7 +18,7 @@
 #include "macros.h"
 
 #ifdef SAKENS_FN
-extern "C" MEMAllocator* lbl_804E73B8; /* nw4hbm::lyt::Layout::mspAllocator */
+extern "C" MEMAllocator* mspAllocator__Q36nw4hbm3lyt6Layout; /* nw4hbm::lyt::Layout::mspAllocator */
 #endif
 
 namespace nw4hbm {
@@ -50,9 +50,9 @@ namespace nw4hbm {
             static void SetAllocator(MEMAllocator* allocator) { mspAllocator = allocator; }
 
 #ifdef SAKENS_FN
-            /* SAKENS: the game's symbols name mspAllocator lbl_804E73B8 */
-            static void* AllocMemory(u32 size) { return MEMAllocFromAllocator(lbl_804E73B8, size); }
-            static void FreeMemory(void* ptr) { MEMFreeToAllocator(lbl_804E73B8, ptr); }
+            /* SAKENS: the game's symbols name mspAllocator mspAllocator__Q36nw4hbm3lyt6Layout */
+            static void* AllocMemory(u32 size) { return MEMAllocFromAllocator(mspAllocator__Q36nw4hbm3lyt6Layout, size); }
+            static void FreeMemory(void* ptr) { MEMFreeToAllocator(mspAllocator__Q36nw4hbm3lyt6Layout, ptr); }
 #else
             static void* AllocMemory(u32 size) { return MEMAllocFromAllocator(mspAllocator, size); }
             static void FreeMemory(void* ptr) { MEMFreeToAllocator(mspAllocator, ptr); }

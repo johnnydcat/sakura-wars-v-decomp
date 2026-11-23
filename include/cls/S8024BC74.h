@@ -1,6 +1,6 @@
 #ifndef CLS_S8024BC74_H
 #define CLS_S8024BC74_H
-/* S8024BC74: first parameter of fn_8024BC74, fn_8024BF14, fn_8024C39C, fn_8024C51C, fn_8024C8CC, fn_8024CACC ... */
+/* S8024BC74: first parameter of mwPlyGetCurFrm, fn_8024BF14, fn_8024C39C, mwPlyRelCurFrm, fn_8024C8CC, fn_8024CACC ... */
 #define S8024BC74_MEMBERS \
     s32 f0; \
     s32 f4; \

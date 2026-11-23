@@ -705,7 +705,7 @@ void fn_801D3A10(S801D3A10 *arg0) {
     void fn_80362980(s32);
     void fn_80362BB0(s32);
     void fn_8039E28C(void);
-    void fn_80354900(s64);
+    void OSSleepTicks(s64);
     void fn_801D2CA8(void *, void *, f32, f32, f32);
     s32 strlen(const char *);
     extern u8 lbl_803E7A88[];
@@ -864,7 +864,7 @@ void fn_801D3A10(S801D3A10 *arg0) {
         }
         ((Obj80439F90 *)obj)->f98 = r;
         while (!fn_803718D8(((Obj80439F90 *)obj)->f98)) {
-            fn_80354900((s64)(*(u32 *)0x800000F8 / 4 / 125000) * 5 / 8);
+            OSSleepTicks((s64)(*(u32 *)0x800000F8 / 4 / 125000) * 5 / 8);
         }
         sp10->m803ABC68();
         if (arg0->f94 != NULL) {

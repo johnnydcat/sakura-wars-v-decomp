@@ -88,11 +88,11 @@ void GXSetDispCopySrc(s32,u16,u16,u16);
 void GXSetDispCopyDst(u32,u32);
 void GXSetDispCopyYScale(f32);
 void GXSetCopyFilter(u8,void*,s32,void*);
-void fn_803169A0(s32,s32,s32,s32);
-void fn_803169F0(s32);
-void fn_80316A50(s32,s32,s32);
-void fn_80316AC0(s32,s32);
-void fn_80316C30(u8,s32);
+void GXSetBlendMode(s32,s32,s32,s32);
+void GXSetColorUpdate(s32);
+void GXSetZMode(s32,s32,s32);
+void GXSetPixelFmt(s32,s32);
+void GXSetFieldMode(u8,s32);
 M2C_UNK GXSetViewport(f32,f32,f32,f32,f32,f32);
 M2C_UNK GXSetScissor(s32,s32,s32,s32);
 void *fn_8039C840(void);
@@ -117,9 +117,9 @@ GXSetDispCopySrc(0,(u16)x,p->f4,(u16)y);
 GXSetDispCopyDst(p->f4,p->f8);
 GXSetDispCopyYScale((f32)p->f8/y);
 GXSetCopyFilter(p->f19,(u8*)p+0x1A,1,(u8*)p+0x32);
-if(p->f19)fn_80316AC0(2,0);else fn_80316AC0(1,0);
-if(p->f8<p->f10)fn_80316C30(p->f18,1);else fn_80316C30(p->f18,0);
-fn_803169A0(1,4,5,0);fn_80316A50(1,3,1);fn_803169F0(1);
+if(p->f19)GXSetPixelFmt(2,0);else GXSetPixelFmt(1,0);
+if(p->f8<p->f10)GXSetFieldMode(p->f18,1);else GXSetFieldMode(p->f18,0);
+GXSetBlendMode(1,4,5,0);GXSetZMode(1,3,1);GXSetColorUpdate(1);
 }
 
 void fn_803864E0(const Color4f *arg0) {
@@ -161,7 +161,7 @@ void fn_803865B8(void) {
     M2C_UNK GXSetTexCopySrc(s32, u16, u16, u16);
     M2C_UNK GXSetTexCopyDst(u16, u16, s32, s32);
     M2C_UNK GXCopyTex(s32, s32);
-    M2C_UNK fn_803133F0(void);
+    M2C_UNK GXPixModeSync(void);
     M2C_UNK fn_8039EBF0(void *, s32);
     s32 width;
     s32 height;
@@ -175,7 +175,7 @@ void fn_803865B8(void) {
     GXSetTexCopySrc(0, lbl_80570AC8, width, height);
     GXSetTexCopyDst(width, height, a, 0);
     GXCopyTex(b, 1);
-    fn_803133F0();
+    GXPixModeSync();
     fn_8039EBF0(lbl_8056D580, 0x5C);
     fn_8039EBF0(lbl_8056D570, 0x10);
     ((T_lbl_8056D580 *)lbl_8056D580)->f4 = width;

@@ -411,7 +411,7 @@ s32 fn_8015F510(Obj80402ED0 *arg0,void *arg1) {
 void *fn_800BE5A4(void*);
 void *fn_8000D7B8(s32);void *fn_8001787C(s32);void *fn_8000D760(s32);void *fn_8001BB14(s32);
 void *fn_800B82D0(void*,void*,s32,s32);void *fn_800AF588(void*,s32,s32);void *fn_8001E1F0(void*,s32);
-void fn_8001FB40(void*,s32,s32);s32 fn_80020690(void*,s32,s32);s32 fn_800B065C(void*);void fn_80354900(s64);
+void fn_8001FB40(void*,s32,s32);s32 fn_80020690(void*,s32,s32);s32 fn_800B065C(void*);void OSSleepTicks(s64);
 void *fn_8037EEDC(void*,s32,u32);
 void *p=arg1, *next; Obj803E5148 *obj; void *scan;
 s32 a,b,c,d;
@@ -461,7 +461,7 @@ case 0x47524F33:
 obj=(Obj803E5148 *)fn_8000D760(0x7C);
 if(obj)obj=(Obj803E5148 *)fn_800AF588(obj,(s32)p,0);
 arg0->f44[b]=obj;
-while(!fn_800B065C(arg0->f44[b]))fn_80354900((s64)((*(u32*)0x800000F8/4)/125000)*5/8);
+while(!fn_800B065C(arg0->f44[b]))OSSleepTicks((s64)((*(u32*)0x800000F8/4)/125000)*5/8);
 b++;break;
 case 0x41424441:
 next=fn_800BE5A4(p);
@@ -471,7 +471,7 @@ arg0->f4C[c]=obj;
 if(!arg0->f4C[c])goto fail;
 fn_8001FB40(arg0->f4C[c],(s32)next,0);
 p=next;
-while(!fn_80020690(arg0->f4C[c],(s32)next,1))fn_80354900((s64)((*(u32*)0x800000F8/4)/125000)*5/8);
+while(!fn_80020690(arg0->f4C[c],(s32)next,1))OSSleepTicks((s64)((*(u32*)0x800000F8/4)/125000)*5/8);
 c++;break;
 default:((void**)arg0->f54)[d]=p;d++;break;
 }
@@ -485,7 +485,7 @@ fail:fn_8000ED4C(lbl_803C05A0+0x33);return 0;
 s32 fn_8015F8A0(Obj80402ED0 *arg0,s32 arg1,s32 arg2) {
 void *fn_8000D7B8(s32);void *fn_8001787C(s32);void *fn_8000D760(s32);void *fn_8001BB14(s32);
 void *fn_800B82D0(void*,void*,s32,s32);void *fn_800AF588(void*,s32,s32);void *fn_8001E1F0(void*,s32);
-void fn_8001FB40(void*,s32,s32);s32 fn_80020690(void*,s32,s32);s32 fn_800B065C(void*);void fn_80354900(s64);
+void fn_8001FB40(void*,s32,s32);s32 fn_80020690(void*,s32,s32);s32 fn_800B065C(void*);void OSSleepTicks(s64);
 Obj803E5148 *obj;
 u32 tag=*(u32*)arg1;
 switch(tag) {case 0x48535052:
@@ -502,7 +502,7 @@ if(!arg0->f44)goto fail;
 obj=(Obj803E5148 *)fn_8000D760(0x7C);if(obj)obj=(Obj803E5148 *)fn_800AF588(obj,arg1,arg2);
 *arg0->f44=obj;
 if(!*arg0->f44)goto fail;
-while(!fn_800B065C(*arg0->f44))fn_80354900((s64)((*(u32*)0x800000F8/4)/125000)*5/8);
+while(!fn_800B065C(*arg0->f44))OSSleepTicks((s64)((*(u32*)0x800000F8/4)/125000)*5/8);
 break;case 0x41424441:
 arg0->f50=1;
 arg0->f4C=(Obj803E5148 **)fn_8000D7B8(4);
@@ -511,7 +511,7 @@ obj=(Obj803E5148 *)fn_8001BB14(0x3C);if(obj)obj=(Obj803E5148 *)fn_8001E1F0(obj,a
 *arg0->f4C=obj;
 if(!*arg0->f4C)goto fail;
 fn_8001FB40(*arg0->f4C,arg2,0);
-while(!fn_80020690(*arg0->f4C,arg2,1))fn_80354900((s64)((*(u32*)0x800000F8/4)/125000)*5/8);
+while(!fn_80020690(*arg0->f4C,arg2,1))OSSleepTicks((s64)((*(u32*)0x800000F8/4)/125000)*5/8);
 break;default:
 arg0->f58=(arg2!=0)+1;
 arg0->f54=(long *)fn_8000D7B8(arg0->f58*4);

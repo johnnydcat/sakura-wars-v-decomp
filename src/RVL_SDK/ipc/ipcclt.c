@@ -89,7 +89,7 @@ static inline void __ipcSendRequest(void) {
     IPCWriteReg(1, (IPCReadReg(1) & (1 << 5 | 1 << 4)) | 1 << 0);
 }
 
-void fn_8033B670(__OSInterrupt interrupt, OSContext* context) {
+void IpcReplyHandler(__OSInterrupt interrupt, OSContext* context) {
     OSContext exceptionContext;
     IOSResourceRequest* req;
     IOSRpcRequest* rep;
@@ -195,7 +195,7 @@ static void IpcAckHandler(__OSInterrupt interrupt, OSContext* context) {
 
 void IPCInterruptHandler(__OSInterrupt interrupt, OSContext* context) {
    if ((IPCReadReg(1) & (1 << 4 | 1 << 2)) == (1 << 4 | 1 << 2)) {
-        fn_8033B670(interrupt, context);
+        IpcReplyHandler(interrupt, context);
    }
 
    if ((IPCReadReg(1)

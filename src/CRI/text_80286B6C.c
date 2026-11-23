@@ -99,7 +99,7 @@ s32 fn_8027E748(s32, s32);
 
 extern u8 lbl_803D2230[];
 
-void fn_80287340(void *, void *, void *);
+void sfxcnv_MakeCftSrcBuf(void *, void *, void *);
 
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 
@@ -127,9 +127,9 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
 
-s32 fn_80230D1C(void *arg0);
+s32 ADXT_GetStat(void *arg0);
 
-void fn_802316D0(void *arg0,s32 arg1);
+void ADXT_SetSvrFreq(void *arg0,s32 arg1);
 
 typedef struct V_criProcess8026E334_vt {
     u8 p0[0x3C];
@@ -145,8 +145,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -194,8 +194,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
 }
 
 static inline s32 criIsReady8026E334(void *arg0) {
-    s32 fn_80230D1C(void *);
-    return fn_80230D1C(arg0) == 3;
+    s32 ADXT_GetStat(void *);
+    return ADXT_GetStat(arg0) == 3;
 }
 static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_8027E748(s32, s32);
@@ -207,8 +207,8 @@ static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -257,7 +257,7 @@ mid:
     r = fn_8027E748((s32)arg0, 0x1B);
     if (((Obj803D1C28_f20AC *)vt)->f44 != r) {
         ((Obj803D1C28_f20AC *)vt)->f44 = r;
-        fn_802316D0(h, r);
+        ADXT_SetSvrFreq(h, r);
     }
     return result.value;
 }
@@ -291,7 +291,7 @@ typedef struct V_fn_80286B6C_arg0 {
     u8 p0[0x70];
     void (*f70)(s32);
 } V_fn_80286B6C_arg0;
-void fn_80286B6C(S802869F0 *arg0, T_fn_80287340_arg1 *arg1, s32 arg2) {
+void sfxcnv_MakeTable(S802869F0 *arg0, T_fn_80287340_arg1 *arg1, s32 arg2) {
 s32 fn_80287C20(s32,s32,s32);
 s32 fn_80287E18(void*);
 void fn_80287D68(void*,s32,s32);
@@ -353,40 +353,40 @@ void fn_80287000(S80287000 *arg0, s32 arg1) {
     arg0->f70 = arg1;
 }
 
-void fn_80287008(S802869F0 *arg0,void *arg1,void *arg2) {
+void sfxcnv_ChkCompoByCbFunc(S802869F0 *arg0,void *arg1,void *arg2) {
  s32 fn_80287828();
- void fn_80287204(S802869F0 *,void *,void *,s32);
- void fn_802874A4(S802869F0 *,s32 *,s32 *);
+ void sfxcnv_ExecCnvByCbFunc(S802869F0 *,void *,void *,s32);
+ void sfxcnv_ExecCopyAlphaByCbFunc(S802869F0 *,s32 *,s32 *);
  s32 fn_80287C20(s32,s32,s32);
  s32 mode=arg0->f4; s32 kind;
  if(mode==0) { s32 value=fn_80287828(arg1,lbl_803D2230+0xBA); mode=value; arg0->f4=value; }
  switch(mode) {
  case 0x11:
- if(((T_fn_80287340_arg1 *)arg1)->f90!=1) {fn_80287204(arg0,arg1,arg2,0);return;}
+ if(((T_fn_80287340_arg1 *)arg1)->f90!=1) {sfxcnv_ExecCnvByCbFunc(arg0,arg1,arg2,0);return;}
  case 0x1001:
- fn_80286B6C(arg0,arg1,0x15); fn_80287204(arg0,arg1,arg2,1); return;
+ sfxcnv_MakeTable(arg0,arg1,0x15); sfxcnv_ExecCnvByCbFunc(arg0,arg1,arg2,1); return;
  case 0x21:
- fn_80286B6C(arg0,arg1,1); fn_80287204(arg0,arg1,arg2,0);fn_802874A4(arg0,arg1,arg2);return;
+ sfxcnv_MakeTable(arg0,arg1,1); sfxcnv_ExecCnvByCbFunc(arg0,arg1,arg2,0);sfxcnv_ExecCopyAlphaByCbFunc(arg0,arg1,arg2);return;
  case 0x31:
- fn_80286B6C(arg0,arg1,2); fn_80287204(arg0,arg1,arg2,1);return;
+ sfxcnv_MakeTable(arg0,arg1,2); sfxcnv_ExecCnvByCbFunc(arg0,arg1,arg2,1);return;
  case 0x51: case 0x61: case 0x41:
  if(mode==0x51) kind=4; else if(mode==0x61) kind=5; else {kind=5;if(((T_fn_80287340_arg1 *)arg1)->f94==0x51)kind=4;}
- fn_80286B6C(arg0,arg1,kind);fn_80287204(arg0,arg1,arg2,1);return;
- case 0x101: fn_80287204(arg0,arg1,arg2,0);return;
+ sfxcnv_MakeTable(arg0,arg1,kind);sfxcnv_ExecCnvByCbFunc(arg0,arg1,arg2,1);return;
+ case 0x101: sfxcnv_ExecCnvByCbFunc(arg0,arg1,arg2,0);return;
  default: fn_80287C20((s32)arg0,(s32)arg1,(s32)(lbl_803D2230+0xC0));return;
  }
 }
 
 s32 fn_80287C20(s32,s32,s32);
-void fn_80287204(S802869F0 *arg0, void *arg1, void *arg2, s32 arg3);
+void sfxcnv_ExecCnvByCbFunc(S802869F0 *arg0, void *arg1, void *arg2, s32 arg3);
 
-void fn_80287204(S802869F0 *arg0, void *arg1, void *arg2, s32 arg3) {
+void sfxcnv_ExecCnvByCbFunc(S802869F0 *arg0, void *arg1, void *arg2, s32 arg3) {
 u8 info[0x64];
 s32 params[8];
 s32 value;
 void (*callback)(void *,void *,void *);
 memset(info,0,0x64);
-fn_80287340(arg0,arg1,info);
+sfxcnv_MakeCftSrcBuf(arg0,arg1,info);
 params[0] = arg3 == 1 ? arg0->f38 : 0;
 params[1] = arg0->f50;
 value=arg0->fC;
@@ -403,7 +403,7 @@ callback=*(void (**)(void *,void *,void *))((u8*)arg0+0x68);
 if(callback) callback(info,arg2,params);
 }
 
-void fn_80287340(void *arg0, void *src, void *dst) {
+void sfxcnv_MakeCftSrcBuf(void *arg0, void *src, void *dst) {
     s32 fn_80287C20(s32, s32, s32);
     s32 *arg2 = dst;
     s32 *arg1 = src;
@@ -445,15 +445,15 @@ void fn_80287340(void *arg0, void *src, void *dst) {
 }
 
 s32 fn_80287C54(void);
-void fn_802874A4(S802869F0 *arg0, s32 *arg1, s32 *arg2);
+void sfxcnv_ExecCopyAlphaByCbFunc(S802869F0 *arg0, s32 *arg1, s32 *arg2);
 
-void fn_802874A4(S802869F0 *arg0, s32 *arg1, s32 *arg2) {
+void sfxcnv_ExecCopyAlphaByCbFunc(S802869F0 *arg0, s32 *arg1, s32 *arg2) {
  s32 info[25];
  s32 output[25];
  s32 params[8];
  s32 half, quarter, stride, value;
  void (*callback)(void *,void *,void *);
- fn_80287340(arg0,arg1,info);
+ sfxcnv_MakeCftSrcBuf(arg0,arg1,info);
  if ((u32)(arg1[0]-1)>1) {
  if(arg1[0]==3) {
  half=(info[4]*info[3])/2;

@@ -1,6 +1,6 @@
 /* Functions from 0x80356180 to 0x8035665C: the OS library's private copies of the WiiConnect24 shutdown, scheduler and RTC
    calls that __OSInitNet uses (one file: its .data names them, NWC24iSynchronizeRtcCounter calls NWC24iSetRtcCounter_ =
-   fn_80356510). Folded from text_80356180.c, nwc24/NWC24Time.c (Petari) and text_803562E0.c; split off text_8033B550.c
+   NWC24iSetRtcCounter_). Folded from text_80356180.c, nwc24/NWC24Time.c (Petari) and text_803562E0.c; split off text_8033B550.c
    around the SDK's original files; the declarations are that file's. */
 #include "common.h"
 
@@ -65,26 +65,26 @@ s32 lbl_805707E4;
 s32 lbl_805707E0;
 s32 lbl_805707DC;
 s32 lbl_805707D8;
-s32 lbl_804EF040[8];
+s32 ShutdownFuncInfo[8];
 s32 lbl_804EF060[8];
 s32 lbl_804EF080[8];
 s32 lbl_804EF0A0[8];
-s32 lbl_804EF0C0[8];
-s32 lbl_804EF0E0[8];
+s32 nwc24TimeCommonBuffer[8];
+s32 nwc24TimeCommonResult[8];
 s32 SCGetCounterBias(void);
-s32 fn_80356510(s32 arg0, s32 arg1);
+s32 NWC24iSetRtcCounter_(s32 arg0, s32 arg1);
 s32 NWC24iPrepareShutdown(void) {
     void OSRegisterShutdownFunction(void *);
-    M2C_UNK fn_80356450();
-    extern s32 lbl_804EF040[8];
+    M2C_UNK NWC24Shutdown_();
+    extern s32 ShutdownFuncInfo[8];
     extern s32 lbl_8056F968;
     extern s32 lbl_805707D8;
     s32 result;
 
     result = 0;
-    lbl_804EF040[0] = (s32) fn_80356450;
-    lbl_804EF040[1] = 0x6E;
-    OSRegisterShutdownFunction(lbl_804EF040);
+    ShutdownFuncInfo[0] = (s32) NWC24Shutdown_;
+    ShutdownFuncInfo[1] = 0x6E;
+    OSRegisterShutdownFunction(ShutdownFuncInfo);
     if (lbl_8056F968 < 0) {
         result = NWC24iOpenResourceManager("/dev/net/kd/request", &lbl_8056F968, 1);
     }
@@ -132,7 +132,7 @@ s32 NWC24iSynchronizeRtcCounter(s32 forceSave) {
         return result;
     }
 
-    return fn_80356510(rtc, forceSave ? 1 : 0);
+    return NWC24iSetRtcCounter_(rtc, forceSave ? 1 : 0);
 }
 
 #pragma global_optimizer off
@@ -187,23 +187,23 @@ s32 NWC24SuspendScheduler(void) {
 
 #pragma pop
 
-s32 fn_803563E0(s32 arg0, s32 arg1) {
+s32 NWC24iRequestShutdown(s32 arg0, s32 arg1) {
     s32 IOS_IoctlAsync(s32, M2C_UNK, void *, M2C_UNK, void *, M2C_UNK, void *, M2C_UNK);
-    s32 fn_80356640(s32 arg0, s32 *arg1);
+    s32 CallbackAsyncIpc(s32 arg0, s32 *arg1);
     extern s32 lbl_804EF080[8];
     extern s32 lbl_804EF0A0[8];
     extern s32 lbl_8056F968;
     extern s32 lbl_805707DC;
 
     lbl_804EF080[0] = arg0;
-    if (IOS_IoctlAsync(lbl_8056F968, 0x28, lbl_804EF080, 0x20, lbl_804EF0A0, 0x20, (void *) fn_80356640, arg1) < 0) {
+    if (IOS_IoctlAsync(lbl_8056F968, 0x28, lbl_804EF080, 0x20, lbl_804EF0A0, 0x20, (void *) CallbackAsyncIpc, arg1) < 0) {
         return -0x2A;
     }
     lbl_805707DC = 1;
     return 0;
 }
 
-s32 fn_80356450(s32 arg0, s32 arg1) {
+s32 NWC24Shutdown_(s32 arg0, s32 arg1) {
     void OSReport(const char *, ...);
     extern char l_805707D8;
     extern s32 lbl_805707DC;
@@ -227,7 +227,7 @@ s32 fn_80356450(s32 arg0, s32 arg1) {
             OSReport(lbl_804354EC);
             return 1;
         }
-    } else if (fn_803563E0(arg1, (s32) &lbl_805707E4) >= 0) {
+    } else if (NWC24iRequestShutdown(arg1, (s32) &lbl_805707E4) >= 0) {
         lbl_805707E0 = 1;
     }
     return 0;
@@ -235,13 +235,13 @@ s32 fn_80356450(s32 arg0, s32 arg1) {
 
 #pragma push
 #pragma global_optimizer off
-s32 fn_80356510(s32 arg0, s32 arg1) {
+s32 NWC24iSetRtcCounter_(s32 arg0, s32 arg1) {
     s32 IOS_Open(const char *, s32);
     s32 IOS_Close(s32);
     s32 IOS_Ioctl(s32, u32, void *, u32, void *, u32);
     extern char lbl_80435520[];
-    extern s32 lbl_804EF0C0[8];
-    extern s32 lbl_804EF0E0[8];
+    extern s32 nwc24TimeCommonBuffer[8];
+    extern s32 nwc24TimeCommonResult[8];
     s32 ret;
     s32 fd;
     s32 check;
@@ -266,15 +266,15 @@ s32 fn_80356510(s32 arg0, s32 arg1) {
         ret = 0;
     }
     if (ret >= 0) {
-        lbl_804EF0C0[0] = arg0;
-        lbl_804EF0C0[1] = arg1;
-        if (IOS_Ioctl(fd, 0x17, lbl_804EF0C0, 0x20, lbl_804EF0E0, 0x20) < 0) {
+        nwc24TimeCommonBuffer[0] = arg0;
+        nwc24TimeCommonBuffer[1] = arg1;
+        if (IOS_Ioctl(fd, 0x17, nwc24TimeCommonBuffer, 0x20, nwc24TimeCommonResult, 0x20) < 0) {
             ret = -0x2A;
         } else {
             ret = 0;
         }
         if (ret >= 0) {
-            ret = lbl_804EF0E0[0];
+            ret = nwc24TimeCommonResult[0];
         }
         if (IOS_Close(fd) < 0) {
             closeRet = -0x2A;
@@ -289,7 +289,7 @@ s32 fn_80356510(s32 arg0, s32 arg1) {
 }
 #pragma pop
 
-s32 fn_80356640(s32 arg0, s32 *arg1) {
+s32 CallbackAsyncIpc(s32 arg0, s32 *arg1) {
     extern s32 lbl_805707DC;
     if (arg1 != NULL) {
         *arg1 = arg0;

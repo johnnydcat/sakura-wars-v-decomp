@@ -310,7 +310,7 @@ struct Obj80439F30_f30_2 { Obj80439F30_f30_2_MEMBERS };
     u8 *f18;
 struct T_fn_803AB86C_owner { T_fn_803AB86C_owner_MEMBERS };
 
-static inline u32 StrNodeDifferent(u8 *a, s32 b) { s32 fn_8021C530(u8 *,s32); return fn_8021C530(a,b)!=0; }
+static inline u32 StrNodeDifferent(u8 *a, s32 b) { s32 strcmp(u8 *,s32); return strcmp(a,b)!=0; }
 
 static inline void ReleaseRefAEFF4(void **slot) {
  M2C_UNK fn_8037D0E8(s32,M2C_UNK);
@@ -557,8 +557,8 @@ s32 fn_803AA668(void *arg0, u32 arg1, s32 arg2) {
 
 s32 fn_803AA760(s32 arg0, s32 arg1, s32 arg2) {
     void DCInvalidateRange(void *, u32);
-    M2C_UNK fn_80316CA0(void *, u32);
-    s32 fn_80316D60();
+    M2C_UNK GXBeginDisplayList(void *, u32);
+    s32 GXEndDisplayList();
     s32 fn_803A27C4(s32);
     void fn_8039EBFC();
     void DCFlushRange(void *, u32);
@@ -573,7 +573,7 @@ s32 fn_803AA760(s32 arg0, s32 arg1, s32 arg2) {
     count = ((T_fn_803AA760_arg0 *)((void *)arg0))->f1C;
     GXClearVtxDesc();
     DCInvalidateRange((void *)arg1, arg2);
-    fn_80316CA0((void *)arg1, arg2);
+    GXBeginDisplayList((void *)arg1, arg2);
     if (((T_fn_803AA760_arg0 *)((void *)arg0))->f8 != 0) {
         GXSetVtxAttrFmt(0, 9, 1, 4, 0);
         GXSetVtxDesc(9, 3);
@@ -613,7 +613,7 @@ s32 fn_803AA760(s32 arg0, s32 arg1, s32 arg2) {
             *(volatile u16 *)0xCC008000 = v;
         }
     }
-    rv = fn_80316D60();
+    rv = GXEndDisplayList();
     ((T_fn_803AA760_arg0 *)((void *)arg0))->f2C = rv;
     if (rv != 0) {
         ((T_fn_803AA760_arg0 *)((void *)arg0))->f30 = fn_803A27C4(rv);
@@ -2433,7 +2433,7 @@ s32 fn_803AD524(s32 *arg0, u8 *arg1) {
     s32 fn_803ADD20(s32 *, s32 *, s32);
     s32 fn_803ADEE8(s32 *, s32 *, s32);
     void *fn_803ADFC8(void *, u32);
-    s32 fn_8021C530(u8 *, s32);
+    s32 strcmp(u8 *, s32);
     s32 info[4];
     s32 entry[6];
     s32 n;
@@ -2449,7 +2449,7 @@ s32 fn_803AD524(s32 *arg0, u8 *arg1) {
             break;
         }
         if (entry[0] == 0) {
-            s32 match = fn_8021C530(arg1, (s32) fn_803ADFC8(arg0, entry[1])) == 0;
+            s32 match = strcmp(arg1, (s32) fn_803ADFC8(arg0, entry[1])) == 0;
 
             if (match) {
                 n++;
@@ -2501,7 +2501,7 @@ u64 fn_803AD5E0(s32 *arg0, s32 arg1) {
 
 u64 fn_803AD6E0(s32 *arg0, s32 arg1, s32 arg2) {
     void *fn_803ADFC8(void *, u32);
-    s32 fn_8021C530(u8 *, s32);
+    s32 strcmp(u8 *, s32);
     s32 fn_803ADD20(s32 *, s32 *, s32);
     s32 fn_803ADEE8(s32 *, s32 *, s32);
     union { u64 v; s32 w[2]; } ret;
@@ -2519,7 +2519,7 @@ u64 fn_803AD6E0(s32 *arg0, s32 arg1, s32 arg2) {
     for (;;) {
         if (fn_803ADEE8(arg0, entry, next) == 0 || entry[0] == 0xC0) break;
         if (entry[0] == 0) {
-            s32 match = fn_8021C530((u8 *)arg1, (s32)fn_803ADFC8(arg0, entry[1])) == 0;
+            s32 match = strcmp((u8 *)arg1, (s32)fn_803ADFC8(arg0, entry[1])) == 0;
             if (match) {
             if (n == arg2) {
                 fn_803AD26C(&ret);
@@ -2559,7 +2559,7 @@ u64 fn_803AD7F8(s32 *arg0) {
 
 u64 fn_803AD888(s32 *arg0, s32 arg1) {
  void *fn_803ADFC8(void *,u32);
- s32 fn_8021C530(u8 *,s32);
+ s32 strcmp(u8 *,s32);
  s32 fn_803ADEE8(s32 *,s32 *,s32);
  union {u64 v; s32 w[2];} ret;
  u64 a,b,c,d;
@@ -2572,7 +2572,7 @@ u64 fn_803AD888(s32 *arg0, s32 arg1) {
  if(!fn_803ADEE8(arg0,entry,next)) return *(u64*)fn_803AD26C(&c);
  if(entry[0]==0xC0) return *(u64*)fn_803AD26C(&d);
  if(entry[0]==0) {
- s32 match=fn_8021C530((u8*)fn_803ADFC8(arg0,entry[1]),arg1)==0;
+ s32 match=strcmp((u8*)fn_803ADFC8(arg0,entry[1]),arg1)==0;
  if(match) {
  fn_803AD26C(&ret);
  ret.w[0]=next;
@@ -2636,7 +2636,7 @@ s64 fn_803ADAB8(s32 *arg0, s32 arg1) {
     s32 fn_803ADD20(s32 *, s32 *, s32);
     s32 fn_803ADE54(u8 **, s32 *, u8 *);
     void *fn_803ADFC8(void *, u32);
-    s32 fn_8021C530(u8 *, s32);
+    s32 strcmp(u8 *, s32);
     void fn_803ADC1C(u8 **, void *, s32, u8 *);
     union {
         s64 v;
@@ -2660,7 +2660,7 @@ s64 fn_803ADAB8(s32 *arg0, s32 arg1) {
             break;
         }
         {
-            s32 match = fn_8021C530(fn_803ADFC8(arg0, entry[1]), arg1) == 0;
+            s32 match = strcmp(fn_803ADFC8(arg0, entry[1]), arg1) == 0;
 
             if (match) {
                 fn_803ADC1C((u8 **) arg0, &ret, entry[0], (u8 *) entry[2]);
@@ -2676,7 +2676,7 @@ s32 fn_803ADB7C(s32 *arg0, s32 arg1) {
     s32 fn_803ADD20(s32 *, s32 *, s32);
     s32 fn_803ADE54(u8 **, s32 *, u8 *);
     void *fn_803ADFC8(void *, u32);
-    s32 fn_8021C530(u8 *, s32);
+    s32 strcmp(u8 *, s32);
     s32 info[4];
     s32 entry[4];
     u8 *next;
@@ -2690,7 +2690,7 @@ s32 fn_803ADB7C(s32 *arg0, s32 arg1) {
             return 0;
         }
         {
-            s32 match = fn_8021C530(fn_803ADFC8(arg0, entry[1]), arg1) == 0;
+            s32 match = strcmp(fn_803ADFC8(arg0, entry[1]), arg1) == 0;
 
             if (match) {
                 return 1;
@@ -2986,7 +2986,7 @@ s32 fn_803AE348(StringBucketTable *arg0, u8 *arg1) {
 
 s32 fn_803AE4B4(S803AE4B4 *arg0, void *arg1) {
     void *fn_8000D760(s32);
-    s32 fn_8021C530(u8 *, s32);
+    s32 strcmp(u8 *, s32);
     unsigned long strlen(const char *);
     extern u8 *lbl_8056FC10;
     s32 *node;

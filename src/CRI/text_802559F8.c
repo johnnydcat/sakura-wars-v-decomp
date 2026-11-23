@@ -56,21 +56,21 @@ typedef struct {
     s32 size;
 } BufRange;
 
-s32 fn_80230D1C(void *arg0);
+s32 ADXT_GetStat(void *arg0);
 
-void fn_802316D0(void *arg0,s32 arg1);
+void ADXT_SetSvrFreq(void *arg0,s32 arg1);
 
-void fn_802449D0(BufRange *src, s32 max, BufRange *out, BufRange *rest);
+void SJ_SplitChunk(BufRange *src, s32 max, BufRange *out, BufRange *rest);
 
 #pragma use_lmw_stmw on
 
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 s32 fn_802560E0(s32 arg0, u32 arg1, s32 arg2) {
-    s32 fn_8021C530(const s8 *, s32);
+    s32 strcmp(const s8 *, s32);
     extern const s8 lbl_803D1320[];
 
-    if (fn_8021C530(lbl_803D1320, arg0) != 0) {
+    if (strcmp(lbl_803D1320, arg0) != 0) {
         return -1;
     }
     if (arg1 != 0xDAC) {
@@ -162,7 +162,7 @@ mask=bits&7;
 skip=(u32)p+((bits-mask+7)>>3)-8-arg0->fD2C;
 acc=arg0->f980;next=arg0->f984;
 if(arg0->fD30-skip>0x800)continue;
-fn_802449D0((BufRange*)((u8*)arg0+0xD2C),skip,(BufRange*)((u8*)arg0+0xD2C),&sp10);
+SJ_SplitChunk((BufRange*)((u8*)arg0+0xD2C),skip,(BufRange*)((u8*)arg0+0xD2C),&sp10);
 ((T_fn_80256158_deref_arg1 *)(*arg1))->f20(arg1,0,(u8*)arg0+0xD2C);
 ((T_fn_80256158_deref_arg1 *)(*arg1))->f1C(arg1,1,&sp10);
 ((T_fn_80256158_deref_arg1 *)(*arg1))->f18(arg1,1,0x7fffffff,(u8*)arg0+0xD2C);
@@ -170,7 +170,7 @@ addr=arg0->fD2C;refill=(u32*)(addr&~3);
 bits=(addr-(u32)refill)*8;acc=refill[0]<<bits;next=refill[1];p=refill+2;
 bits+=mask;if(bits>=32){bits-=32;acc=next<<bits;next=*p++;}else acc<<=mask;
 }
-fn_802449D0((BufRange*)((u8*)arg0+0xD2C),(u32)p+((bits+7)>>3)-8-arg0->fD2C,(BufRange*)((u8*)arg0+0xD2C),&sp8);
+SJ_SplitChunk((BufRange*)((u8*)arg0+0xD2C),(u32)p+((bits+7)>>3)-8-arg0->fD2C,(BufRange*)((u8*)arg0+0xD2C),&sp8);
 ((T_fn_80256158_deref_arg1 *)(*arg1))->f20(arg1,0,(u8*)arg0+0xD2C);
 ((T_fn_80256158_deref_arg1 *)(*arg1))->f1C(arg1,1,&sp8);
 fn_80259608((s32)arg1);
@@ -310,7 +310,7 @@ mask=bits&7;
 skip=(u32)p+((bits-mask+7)>>3)-8-arg0->fD2C;
 acc=arg0->f980;next=arg0->f984;
 if(arg0->fD30-skip<=0x800){
-fn_802449D0((BufRange*)((u8*)arg0+0xD2C),skip,(BufRange*)((u8*)arg0+0xD2C),&sp10);
+SJ_SplitChunk((BufRange*)((u8*)arg0+0xD2C),skip,(BufRange*)((u8*)arg0+0xD2C),&sp10);
 ((T_fn_80256540_deref_arg1 *)(*arg1))->f20(arg1,0,(u8*)arg0+0xD2C);
 ((T_fn_80256540_deref_arg1 *)(*arg1))->f1C(arg1,1,&sp10);
 ((T_fn_80256540_deref_arg1 *)(*arg1))->f18(arg1,1,0x7fffffff,(u8*)arg0+0xD2C);
@@ -325,7 +325,7 @@ if(bits>=32){bits-=32;acc=next<<bits;next=*p++;}else acc<<=mask;
 }
 flag=0;
 }
-fn_802449D0((BufRange*)((u8*)arg0+0xD2C),(u32)p+((bits+7)>>3)-8-arg0->fD2C,(BufRange*)((u8*)arg0+0xD2C),&sp8);
+SJ_SplitChunk((BufRange*)((u8*)arg0+0xD2C),(u32)p+((bits+7)>>3)-8-arg0->fD2C,(BufRange*)((u8*)arg0+0xD2C),&sp8);
 ((T_fn_80256540_deref_arg1 *)(*arg1))->f20(arg1,0,(u8*)arg0+0xD2C);
 ((T_fn_80256540_deref_arg1 *)(*arg1))->f1C(arg1,1,&sp8);
 fn_80259608((s32)arg1);
@@ -541,7 +541,7 @@ mask=bits&7;
 skip=(u32)p+((bits-mask+7)>>3)-8-arg0->fD2C;
 acc=arg0->f980;next=arg0->f984;
 if(arg0->fD30-skip<=0x800){
-fn_802449D0((BufRange*)((u8*)arg0+0xD2C),skip,(BufRange*)((u8*)arg0+0xD2C),&sp10);
+SJ_SplitChunk((BufRange*)((u8*)arg0+0xD2C),skip,(BufRange*)((u8*)arg0+0xD2C),&sp10);
 ((T_fn_80256CB8_deref_arg1 *)(*arg1))->f20(arg1,0,(u8*)arg0+0xD2C);
 ((T_fn_80256CB8_deref_arg1 *)(*arg1))->f1C(arg1,1,&sp10);
 ((T_fn_80256CB8_deref_arg1 *)(*arg1))->f18(arg1,1,0x7fffffff,(u8*)arg0+0xD2C);
@@ -556,7 +556,7 @@ if(bits>=32){bits-=32;acc=next<<bits;next=*p++;}else acc<<=mask;
 }
 flag=0;
 }
-fn_802449D0((BufRange*)((u8*)arg0+0xD2C),(u32)p+((bits+7)>>3)-8-arg0->fD2C,(BufRange*)((u8*)arg0+0xD2C),&sp8);
+SJ_SplitChunk((BufRange*)((u8*)arg0+0xD2C),(u32)p+((bits+7)>>3)-8-arg0->fD2C,(BufRange*)((u8*)arg0+0xD2C),&sp8);
 ((T_fn_80256CB8_deref_arg1 *)(*arg1))->f20(arg1,0,(u8*)arg0+0xD2C);
 ((T_fn_80256CB8_deref_arg1 *)(*arg1))->f1C(arg1,1,&sp8);
 fn_80259608((s32)arg1);
@@ -578,8 +578,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -627,8 +627,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
 }
 
 static inline s32 criIsReady8026E334(void *arg0) {
-    s32 fn_80230D1C(void *);
-    return fn_80230D1C(arg0) == 3;
+    s32 ADXT_GetStat(void *);
+    return ADXT_GetStat(arg0) == 3;
 }
 static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_8027E748(s32, s32);
@@ -640,8 +640,8 @@ static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -687,7 +687,7 @@ mid:
     r = fn_8027E748((s32)arg0, 0x1B);
     if (vt->f44 != r) {
         vt->f44 = r;
-        fn_802316D0(h, r);
+        ADXT_SetSvrFreq(h, r);
     }
     return result.value;
 }

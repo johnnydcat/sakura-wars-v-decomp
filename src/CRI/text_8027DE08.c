@@ -92,7 +92,7 @@ struct T_fn_8027E224_temp_r3 { T_fn_8027E224_temp_r3_MEMBERS };
     s32 fDD4;
 struct T_fn_8027E31C_temp_r31 { T_fn_8027E31C_temp_r31_MEMBERS };
 
-s32 fn_80272BE8();
+s32 SFLIB_SetErr();
 
 s32 fn_8027E748(s32, s32);
 
@@ -124,9 +124,9 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
 
 s32 fn_802865DC(s32, s32, s32);
 
-s32 fn_80230D1C(void *arg0);
+s32 ADXT_GetStat(void *arg0);
 
-void fn_802316D0(void *arg0,s32 arg1);
+void ADXT_SetSvrFreq(void *arg0,s32 arg1);
 
 typedef struct TcriProcess8026E334_vt {
     u8 p0[0x3C];
@@ -142,8 +142,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -191,8 +191,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
 }
 
 static inline s32 criIsReady8026E334(void *arg0) {
-    s32 fn_80230D1C(void *);
-    return fn_80230D1C(arg0) == 3;
+    s32 ADXT_GetStat(void *);
+    return ADXT_GetStat(arg0) == 3;
 }
 static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_8027E748(s32, s32);
@@ -204,8 +204,8 @@ static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -254,7 +254,7 @@ mid:
     r = fn_8027E748((s32)arg0, 0x1B);
     if (((Obj803D1C28_f20AC *)vt)->f44 != r) {
         ((Obj803D1C28_f20AC *)vt)->f44 = r;
-        fn_802316D0(h, r);
+        ADXT_SetSvrFreq(h, r);
     }
     return result.value;
 }
@@ -282,7 +282,7 @@ s32 fn_80270BDC(s32 arg0);
 
 s32 fn_80272868(void *arg0);
 
-s32 fn_80272D98(void *arg0);
+s32 SFLIB_CheckHn(void *arg0);
 
 void fn_8027DE08(void *arg0) {
     M2C_UNK fn_8027DE48();
@@ -366,13 +366,13 @@ s32 fn_8027DE48(void *arg0) {
 }
 
 s32 fn_8027E03C(S8026E948 *arg0, s32 arg1) {
-    s32 fn_80272BE8(M2C_UNK, M2C_UNK);
-    s32 fn_80272D98();
+    s32 SFLIB_SetErr(M2C_UNK, M2C_UNK);
+    s32 SFLIB_CheckHn();
     void fn_8027E31C(void *);
     u8 *p;
 
-    if (fn_80272D98() != 0) {
-        return fn_80272BE8(0, 0xFF000159);
+    if (SFLIB_CheckHn() != 0) {
+        return SFLIB_SetErr(0, 0xFF000159);
     }
     p = arg0->f2670;
     if (p == NULL) {
@@ -384,13 +384,13 @@ s32 fn_8027E03C(S8026E948 *arg0, s32 arg1) {
 }
 
 s32 fn_8027E0B4(S8026E948 *arg0, s32 arg1, s32 arg2) {
-    s32 fn_80272BE8(M2C_UNK, M2C_UNK);
-    s32 fn_80272D98();
+    s32 SFLIB_SetErr(M2C_UNK, M2C_UNK);
+    s32 SFLIB_CheckHn();
     void fn_8027E31C(void *);
     u8 *p;
 
-    if (fn_80272D98() != 0) {
-        return fn_80272BE8(0, 0xFF00015A);
+    if (SFLIB_CheckHn() != 0) {
+        return SFLIB_SetErr(0, 0xFF00015A);
     }
     p = arg0->f2670;
     if (p == NULL) {
@@ -403,13 +403,13 @@ s32 fn_8027E0B4(S8026E948 *arg0, s32 arg1, s32 arg2) {
 }
 
 s32 fn_8027E13C(S8026E948 *arg0, s32 arg1) {
-    s32 fn_80272BE8(M2C_UNK, M2C_UNK);
-    s32 fn_80272D98();
+    s32 SFLIB_SetErr(M2C_UNK, M2C_UNK);
+    s32 SFLIB_CheckHn();
     void fn_8027E31C(void *);
     u8 *p;
 
-    if (fn_80272D98() != 0) {
-        return fn_80272BE8(0, 0xFF00015B);
+    if (SFLIB_CheckHn() != 0) {
+        return SFLIB_SetErr(0, 0xFF00015B);
     }
     p = arg0->f2670;
     if (p == NULL) {
@@ -421,12 +421,12 @@ s32 fn_8027E13C(S8026E948 *arg0, s32 arg1) {
 }
 
 s32 fn_8027E1B4(S8026E948 *arg0, s32 arg1) {
-    s32 fn_80272BE8(M2C_UNK, M2C_UNK);
-    s32 fn_80272D98();
+    s32 SFLIB_SetErr(M2C_UNK, M2C_UNK);
+    s32 SFLIB_CheckHn();
     u8 *p;
 
-    if (fn_80272D98() != 0) {
-        return fn_80272BE8(0, 0xFF00015C);
+    if (SFLIB_CheckHn() != 0) {
+        return SFLIB_SetErr(0, 0xFF00015C);
     }
     p = arg0->f2670;
     if (p == NULL) {
@@ -539,11 +539,11 @@ void fn_8027E31C(void *arg0) {
 }
 
 s32 fn_8027E3D0(S8027E3D0 *arg0) {
-    s32 fn_80272BE8(M2C_UNK, M2C_UNK);
-    s32 fn_80272D98();
+    s32 SFLIB_SetErr(M2C_UNK, M2C_UNK);
+    s32 SFLIB_CheckHn();
 
-    if (fn_80272D98() != 0) {
-        fn_80272BE8(0, 0xFF000111);
+    if (SFLIB_CheckHn() != 0) {
+        SFLIB_SetErr(0, 0xFF000111);
     }
     return arg0->f54;
 }
@@ -554,26 +554,26 @@ typedef struct T8027E418_a {
     u8 pA20[0x18C];
     s32 fBAC[1];
 } T8027E418_a;
-s32 fn_8027E418(s32 arg0,s32 arg1,s32 arg2) {
+s32 SFD_SetCond(s32 arg0,s32 arg1,s32 arg2) {
  extern u8 lbl_80477270[];
  s32 fn_80280CF4(s32,s32);
  void *obj; s32 i; s32 *p; s32 offset; s32 ok;
  if(!arg0) {
  offset=arg1*4; i=0; p=(s32*)(lbl_80477270+0x1FC);
  do { obj=(void*)*p;
- if(fn_80272D98(obj)==0) { if(arg1==6 && arg2==1 && fn_80280CF4((s32)obj,3)==0) ok=0; else if(arg1==5 && arg2==1 && fn_80280CF4((s32)obj,2)==0) ok=0; else ok=1; if(ok) M2C_FIELD(obj,s32*,offset+0xA1C)=arg2; }
+ if(SFLIB_CheckHn(obj)==0) { if(arg1==6 && arg2==1 && fn_80280CF4((s32)obj,3)==0) ok=0; else if(arg1==5 && arg2==1 && fn_80280CF4((s32)obj,2)==0) ok=0; else ok=1; if(ok) M2C_FIELD(obj,s32*,offset+0xA1C)=arg2; }
  i++; p++;
  } while(i<8);
  M2C_FIELD(lbl_80477270,s32*,offset)=arg2;
  } else {
- if(fn_80272D98((void*)arg0)!=0) return fn_80272BE8(0,0xFF000112);
+ if(SFLIB_CheckHn((void*)arg0)!=0) return SFLIB_SetErr(0,0xFF000112);
  if(arg1==6 && arg2==1 && fn_80280CF4((s32)arg0,3)==0) ok=0; else if(arg1==5 && arg2==1 && fn_80280CF4((s32)arg0,2)==0) ok=0; else ok=1; if(ok) ((T8027E418_a *)arg0)->fA1C[arg1]=arg2;
  if(arg1==6 && arg2==1 && fn_80280CF4((s32)arg0,3)==0) ok=0; else if(arg1==5 && arg2==1 && fn_80280CF4((s32)arg0,2)==0) ok=0; else ok=1; if(ok) ((T8027E418_a *)arg0)->fBAC[arg1]=arg2;
  }
  return 0;
 }
 
-void fn_8027E608(s32 arg0, s32 arg1, s32 arg2) {
+void SFSET_SetCond(s32 arg0, s32 arg1, s32 arg2) {
     s32 fn_80280CF4(s32, s32);
     s32 var_r0;
 
@@ -593,16 +593,16 @@ typedef struct T8027E6B4_a {
     u8 p0[0xA1C];
     s32 fA1C[1];
 } T8027E6B4_a;
-s32 fn_8027E6B4(s32 arg0, s32 arg1, s32 *arg2) {
-    s32 fn_80272BE8(M2C_UNK, M2C_UNK);
-    s32 fn_80272D98();
+s32 SFD_GetCond(s32 arg0, s32 arg1, s32 *arg2) {
+    s32 SFLIB_SetErr(M2C_UNK, M2C_UNK);
+    s32 SFLIB_CheckHn();
     extern u8 lbl_80477270[804];
 
     if (arg0 == 0) {
         *arg2 = ((s32 *) lbl_80477270)[arg1];
     } else {
-        if (fn_80272D98() != 0) {
-            return fn_80272BE8(0, 0xFF000113);
+        if (SFLIB_CheckHn() != 0) {
+            return SFLIB_SetErr(0, 0xFF000113);
         }
         *arg2 = ((T8027E6B4_a *)arg0)->fA1C[arg1];
     }
@@ -619,8 +619,8 @@ void fn_8027E758(S8027E758 *arg0, s32 arg1, s32 arg2) {
 }
 
 s32 fn_8027E764(void *arg0, void *arg1) {
- s32 fn_80272BE8(s32,s32);
- if(fn_80272D98(arg0)!=0) return fn_80272BE8(0,0xFF000114);
+ s32 SFLIB_SetErr(s32,s32);
+ if(SFLIB_CheckHn(arg0)!=0) return SFLIB_SetErr(0,0xFF000114);
  *(CriInfo64 *)arg1 = *(CriInfo64 *)((u8 *)arg0+0x91C);
  return 0;
 }
@@ -634,12 +634,12 @@ typedef struct T8027E83C_a {
     T8027E83C_a_elem f1FE0[1];
 } T8027E83C_a;
 s32 fn_8027E83C(void *arg0, s32 arg1, s32 *arg2) {
-    s32 fn_80272BE8(M2C_UNK, M2C_UNK);
-    s32 fn_80272D98();
+    s32 SFLIB_SetErr(M2C_UNK, M2C_UNK);
+    s32 SFLIB_CheckHn();
     s32 *temp_r3;
 
-    if (fn_80272D98() != 0) {
-        return fn_80272BE8(0, 0xFF000117);
+    if (SFLIB_CheckHn() != 0) {
+        return SFLIB_SetErr(0, 0xFF000117);
     }
     temp_r3 = ((T8027E83C_a *)arg0)->f1FE0[arg1].f0;
     if (temp_r3 == NULL) {

@@ -1,7 +1,7 @@
 /* Functions from 0x802AF6C0 to 0x802AFB70, a part of text_802AF000.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S802AF8D0: first parameter of fn_802AF8D0 */
+/* S802AF8D0: first parameter of CalcPanRatio__Q44nw4r3snd6detail4UtilFfRCQ54nw4r3snd6detail4Util7PanInfo */
 #define S802AF8D0_MEMBERS \
     u8 p0[0x4]; \
     u8 f4; \
@@ -45,10 +45,10 @@ static inline s32 ClampIndex(s32 x) {
     return x < 0 ? 0 : x;
 }
 
-struct VJob *fn_802AC0F0(void *arg0); /* text_802ABE5C's */
-s32 fn_802AC360(void *arg0); /* text_802ABE5C's */
+struct VJob *PopTask__Q44nw4r3snd6detail11TaskManagerFv(void *arg0); /* text_802ABE5C's */
+s32 ExecuteTask__Q44nw4r3snd6detail11TaskManagerFv(void *arg0); /* text_802ABE5C's */
 
-f32 fn_802AF6C0(s32 arg0) {
+f32 CalcPitchRatio__Q44nw4r3snd6detail4UtilFi(s32 arg0) {
     extern const f32 lbl_803D5660[];
     extern const f32 lbl_803D5690[];
     f32 r;
@@ -84,7 +84,7 @@ f32 fn_802AF6C0(s32 arg0) {
     return r;
 }
 
-f32 fn_802AF870(f32 farg0) {
+f32 CalcVolumeRatio__Q44nw4r3snd6detail4UtilFf(f32 farg0) {
     extern const f32 lbl_803D5A90[];
     extern const f32 lbl_805751C4;
     extern const f32 lbl_805751C8;
@@ -97,7 +97,7 @@ f32 fn_802AF870(f32 farg0) {
     return lbl_803D5A90[idx];
 }
 
-f32 fn_802AF8D0(S802AF8D0 *arg0, f32 arg1) {
+f32 CalcPanRatio__Q44nw4r3snd6detail4UtilFfRCQ54nw4r3snd6detail4Util7PanInfo(S802AF8D0 *arg0, f32 arg1) {
     extern const f32 lbl_805751D0;
     f32 x = ClampF32(arg1, lbl_805751D0, lbl_805751B8);
     const f32 *table = lbl_80415EE8[*(s32 *)arg0];
@@ -114,7 +114,7 @@ f32 fn_802AF8D0(S802AF8D0 *arg0, f32 arg1) {
     return ClampF32(value, lbl_805751D8, lbl_805751BC);
 }
 
-f32 fn_802AF9B0(s32 *arg0, f32 arg1) {
+f32 CalcSurroundPanRatio__Q44nw4r3snd6detail4UtilFfRCQ54nw4r3snd6detail4Util7PanInfo(s32 *arg0, f32 arg1) {
  f32 x = ClampF32(arg1, lbl_805751D8, lbl_805751BC);
  f32 scaled;
  arg1 = x * lbl_805751C0;
@@ -122,7 +122,7 @@ f32 fn_802AF9B0(s32 *arg0, f32 arg1) {
  return ClampF32(lbl_80415EE8[*arg0][(s32)(lbl_805751C0 + scaled)], lbl_805751D8, lbl_805751BC);
 }
 
-u16 fn_802AFA50(f32 arg0) {
+u16 CalcLpfFreq__Q44nw4r3snd6detail4UtilFf(f32 arg0) {
     f32 x = ClampF32(arg0, lbl_805751D8, lbl_805751B8);
 
     if (x < lbl_805751DC) {
@@ -134,7 +134,7 @@ u16 fn_802AFA50(f32 arg0) {
     return lbl_803D7AB0[(s32) ((x - lbl_805751DC) / lbl_805751E4)];
 }
 
-void fn_802AFAE0(s32 arg0, u16 *arg1, u16 *arg2, u16 *arg3, u16 *arg4, u16 *arg5) {
+void GetRemoteFilterCoefs__Q44nw4r3snd6detail4UtilFiPUsPUsPUsPUsPUs(s32 arg0, u16 *arg1, u16 *arg2, u16 *arg3, u16 *arg4, u16 *arg5) {
     s32 i = ClampIndex(arg0);
 
     *arg1 = lbl_803D75B0[i].unk0;
@@ -144,7 +144,7 @@ void fn_802AFAE0(s32 arg0, u16 *arg1, u16 *arg2, u16 *arg3, u16 *arg4, u16 *arg5
     *arg5 = lbl_803D75B0[i].unk8;
 }
 
-u32 fn_802AFB40(void)
+u32 CalcRandom__Q44nw4r3snd6detail4UtilFv(void)
 {
   extern u32 lbl_8056F5D0;
   u32 temp_r0;

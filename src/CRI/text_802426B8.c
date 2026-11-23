@@ -92,65 +92,65 @@ if(obj) {
 }
 }
 
-s32 fn_80230D1C(void *arg0);
+s32 ADXT_GetStat(void *arg0);
 
-void fn_802316D0(void *arg0,s32 arg1);
+void ADXT_SetSvrFreq(void *arg0,s32 arg1);
 
-void fn_802426B8(void) {
-    void fn_80244D04(void *);
+void SJRBF_Error(void) {
+    void SJERR_CallErr(void *);
     extern u8 lbl_803CDD58[552];
 
-    fn_80244D04(lbl_803CDD58);
+    SJERR_CallErr(lbl_803CDD58);
 }
 
-void fn_802426C4(void) {
-    void fn_80244C38(void);
-    void fn_80244C90();
-    void fn_80244CD8();
+void SJRBF_Init(void) {
+    void SJCRS_Init(void);
+    void SJCRS_Lock();
+    void SJCRS_Unlock();
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 
-    fn_80244C38();
-    fn_80244C90();
+    SJCRS_Init();
+    SJCRS_Lock();
     if (lbl_8045BA18[0] == 0) {
         memset(lbl_8045BA20, 0, 0x4800);
     }
     lbl_8045BA18[0]++;
-    fn_80244CD8();
+    SJCRS_Unlock();
 }
 
-M2C_UNK fn_80242720(void) {
-    void fn_80244C90();
-    void fn_80244CD8();
-    void fn_80244C64(void);
+M2C_UNK SJRBF_Finish(void) {
+    void SJCRS_Lock();
+    void SJCRS_Unlock();
+    void SJCRS_Finish(void);
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     s32 temp_r0;
 
-    fn_80244C90();
+    SJCRS_Lock();
     temp_r0 = lbl_8045BA18[0] - 1;
     lbl_8045BA18[0] = temp_r0;
     if (temp_r0 == 0) {
         memset(lbl_8045BA20, 0, 0x4800);
     }
-    fn_80244CD8();
-    fn_80244C64();
+    SJCRS_Unlock();
+    SJCRS_Finish();
 }
 
-s32 fn_80242770(s32 arg0, s32 arg1, s32 arg2) {
-    void fn_80244C90();
-    void fn_80244CD8();
+s32 SJRBF_Create(s32 arg0, s32 arg1, s32 arg2) {
+    void SJCRS_Lock();
+    void SJCRS_Unlock();
     s32 fn_802427D0(s32, s32, s32);
     s32 temp_r31;
 
-    fn_80244C90();
+    SJCRS_Lock();
     temp_r31 = fn_802427D0(arg0, arg1, arg2);
-    fn_80244CD8();
+    SJCRS_Unlock();
     return temp_r31;
 }
 
 s32 fn_802427D0(s32 arg0, s32 arg1, s32 arg2);
 
 s32 fn_802427D0(s32 arg0, s32 arg1, s32 arg2) {
-    void fn_80242BA0(s32);
+    void sjrbf_Reset(s32);
     extern void *lbl_80411FE8[];
     extern u8 lbl_803CDD48[];
     u8 *p;
@@ -176,46 +176,46 @@ s32 fn_802427D0(s32 arg0, s32 arg1, s32 arg2) {
         ((Obj80411FE8 *)result)->f20 = arg1;
         ((Obj80411FE8 *)result)->f24 = arg2;
         ((Obj80411FE8 *)result)->f8 = lbl_803CDD48;
-        ((Obj80411FE8 *)result)->f38 = (void *) fn_802426B8;
+        ((Obj80411FE8 *)result)->f38 = (void *) SJRBF_Error;
         ((Obj80411FE8 *)result)->f3C = (s32)(result);
         ((Obj80411FE8 *)result)->f40 = 0;
         ((Obj80411FE8 *)result)->f44 = 0;
-        fn_80242BA0((s32) result);
+        sjrbf_Reset((s32) result);
     }
     return (s32) result;
 }
 
-void fn_80242904(Obj80411FE8 *arg0) {
+void SJRBF_Destroy(Obj80411FE8 *arg0) {
 M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
-void fn_80244C90(); void fn_80244CD8();
-void fn_80244D04(void *);
+void SJCRS_Lock(); void SJCRS_Unlock();
+void SJERR_CallErr(void *);
 void fn_80249918(void *,s32,void *);
 void fn_8024992C(void *,s32,void *);
 extern u8 lbl_803CDD58[552];
 u8 sp48[64], sp8[64];
 
 u8 *message;
-fn_80244C90();
+SJCRS_Lock();
 if(!arg0) {
 message=lbl_803CDD58+12;
 fn_80249918(sp8,64,lbl_803CDD58+0x6B);
 fn_8024992C(sp8,64,message);
-fn_80244D04(sp8);
+SJERR_CallErr(sp8);
 
 } else if(!arg0->f4) {
 message=lbl_803CDD58+0x77;
 fn_80249918(sp48,64,lbl_803CDD58+0x97);
 fn_8024992C(sp48,64,message);
-fn_80244D04(sp48);
+SJERR_CallErr(sp48);
 
 } else { memset(arg0,0,0x48); arg0->f4=0; }
-fn_80244CD8();
+SJCRS_Unlock();
 
 }
 
-s32 fn_802429D0(Obj80411FE8 *arg0) {
-    void fn_80244C90(); void fn_80244CD8();
-    void fn_80244D04(void *);
+s32 SJRBF_GetUuid(Obj80411FE8 *arg0) {
+    void SJCRS_Lock(); void SJCRS_Unlock();
+    void SJERR_CallErr(void *);
     void fn_80249918(void *, s32, void *);
     void fn_8024992C(void *, s32, void *);
     extern u8 lbl_803CDD58[552];
@@ -224,71 +224,71 @@ s32 fn_802429D0(Obj80411FE8 *arg0) {
     u8 *message;
     u8 *arg;
 
-    fn_80244C90();
+    SJCRS_Lock();
     if (!arg0) {
         message = lbl_803CDD58 + 12;
         arg = lbl_803CDD58 + 0xA3;
         fn_80249918(sp8, 64, arg);
         fn_8024992C(sp8, 64, message);
-        fn_80244D04(sp8);
+        SJERR_CallErr(sp8);
         result = 0;
     } else if (!arg0->f4) {
         message = lbl_803CDD58 + 0x77;
         arg = lbl_803CDD58 + 0xAF;
         fn_80249918(sp48, 64, arg);
         fn_8024992C(sp48, 64, message);
-        fn_80244D04(sp48);
+        SJERR_CallErr(sp48);
         result = 0;
     } else {
         result = ((s32)arg0->f8);
     }
-    fn_80244CD8();
+    SJCRS_Unlock();
     return result;
 }
 
-void fn_80242A94(Obj80411FE8 *arg0, s32 arg1, s32 arg2) {
-void fn_80244C90(); void fn_80244CD8();
-void fn_80244D04(void *);
+void SJRBF_EntryErrFunc(Obj80411FE8 *arg0, s32 arg1, s32 arg2) {
+void SJCRS_Lock(); void SJCRS_Unlock();
+void SJERR_CallErr(void *);
 void fn_80249918(void *,s32,void *);
 void fn_8024992C(void *,s32,void *);
 extern u8 lbl_803CDD58[552];
 u8 sp48[64], sp8[64];
 u8 *message;
 u8 *arg;
-fn_80244C90();
+SJCRS_Lock();
 if(!arg0) {
 message=lbl_803CDD58+12;
 arg=lbl_803CDD58+0xBB;
 fn_80249918(sp8,64,arg);
 fn_8024992C(sp8,64,message);
-fn_80244D04(sp8);
+SJERR_CallErr(sp8);
 } else if(!arg0->f4) {
 message=lbl_803CDD58+0x77;
 arg=lbl_803CDD58+0xC7;
 fn_80249918(sp48,64,arg);
 fn_8024992C(sp48,64,message);
-fn_80244D04(sp48);
+SJERR_CallErr(sp48);
 } else {
 arg0->f38= (void *)(arg1);
 arg0->f3C=arg2;
 }
-fn_80244CD8();
+SJCRS_Unlock();
 }
 
-M2C_UNK fn_80242B68(s32 arg0) {
-    void fn_80244C90();
-    void fn_80244CD8();
-    void fn_80242BA0(s32);
+M2C_UNK SJRBF_Reset(s32 arg0) {
+    void SJCRS_Lock();
+    void SJCRS_Unlock();
+    void sjrbf_Reset(s32);
 
-    fn_80244C90();
-    fn_80242BA0(arg0);
-    fn_80244CD8();
+    SJCRS_Lock();
+    sjrbf_Reset(arg0);
+    SJCRS_Unlock();
 }
 
-void fn_80242BA0(s32 arg0);
+void sjrbf_Reset(s32 arg0);
 
-void fn_80242BA0(s32 arg0) {
-    void fn_80244D04(void *);
+void sjrbf_Reset(s32 arg0) {
+    void SJERR_CallErr(void *);
     void fn_80249918(void *, s32, void *);
     void fn_8024992C(void *, s32, void *);
     extern u8 lbl_803CDD58[552];
@@ -303,13 +303,13 @@ void fn_80242BA0(s32 arg0) {
         arg = lbl_803CDD58 + 0xEB;
         fn_80249918(sp48, 64, arg);
         fn_8024992C(sp48, 64, message);
-        fn_80244D04(sp48);
+        SJERR_CallErr(sp48);
     } else if (!((Obj80411FE8 *)arg0)->f4) {
         message = lbl_803CDD58 + 0x77;
         arg = lbl_803CDD58 + 0xF7;
         fn_80249918(sp8, 64, arg);
         fn_8024992C(sp8, 64, message);
-        fn_80244D04(sp8);
+        SJERR_CallErr(sp8);
     } else {
         v = ((Obj80411FE8 *)arg0)->f20;
         z = 0;
@@ -328,9 +328,9 @@ typedef struct T_fn_80242C70_arg0 {
     u8 pad0[0x38];
     void (*f38)(s32,s32);
 } T_fn_80242C70_arg0;
-s32 fn_80242C70(Obj80411FE8 *arg0, s32 arg1) {
-void fn_80244C90(); void fn_80244CD8();
-void fn_80244D04(void *);
+s32 SJRBF_GetNumData(Obj80411FE8 *arg0, s32 arg1) {
+void SJCRS_Lock(); void SJCRS_Unlock();
+void SJERR_CallErr(void *);
 void fn_80249918(void *,s32,void *);
 void fn_8024992C(void *,s32,void *);
 extern u8 lbl_803CDD58[552];
@@ -338,18 +338,18 @@ u8 sp48[64], sp8[64];
 s32 result;
 u8 *message;
 void (*cb)(s32, s32);
-fn_80244C90();
+SJCRS_Lock();
 if(!arg0) {
 message=lbl_803CDD58+0xC;
 fn_80249918(sp8,64,lbl_803CDD58+0x103);
 fn_8024992C(sp8,64,message);
-fn_80244D04(sp8);
+SJERR_CallErr(sp8);
 result=0;
 } else if(!arg0->f4) {
 message=lbl_803CDD58+0x77;
 fn_80249918(sp48,64,lbl_803CDD58+0x10F);
 fn_8024992C(sp48,64,message);
-fn_80244D04(sp48);
+SJERR_CallErr(sp48);
 result=0;
 } else if(arg1==1) {
 result=arg0->fC;
@@ -360,25 +360,25 @@ cb=((T_fn_80242C70_arg0 *)arg0)->f38;
 if(cb) cb(arg0->f3C,-3);
 result=0;
 }
-fn_80244CD8();
+SJCRS_Unlock();
 return result;
 }
 
-void fn_80242D7C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void fn_80244C90();
-    void fn_80244CD8();
-    void fn_80242DE4(void *, s32, s32, void *);
+void SJRBF_GetChunk(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void SJCRS_Lock();
+    void SJCRS_Unlock();
+    void sjrbf_GetChunk(void *, s32, s32, void *);
 
-    fn_80244C90();
-    fn_80242DE4((void *)arg0, arg1, arg2, (void *)arg3);
-    fn_80244CD8();
+    SJCRS_Lock();
+    sjrbf_GetChunk((void *)arg0, arg1, arg2, (void *)arg3);
+    SJCRS_Unlock();
 }
 
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
-void fn_80242DE4(void *arg0,s32 arg1,s32 arg2,void *arg3);
+void sjrbf_GetChunk(void *arg0,s32 arg1,s32 arg2,void *arg3);
 
-void fn_80242DE4(void *arg0,s32 arg1,s32 arg2,void *arg3) {
-void fn_80244D04(void *);
+void sjrbf_GetChunk(void *arg0,s32 arg1,s32 arg2,void *arg3) {
+void SJERR_CallErr(void *);
 void fn_80249918(void *,s32,void *);
 void fn_8024992C(void *,s32,void *);
 extern u8 lbl_803CDD58[552];
@@ -389,10 +389,10 @@ s32 size,available,limit;
 s32 oldAvailable,remainder,capacity,newPosition;
 void (*cb)(s32,s32);
 struct { s32 v; } oldTotal;
-if(!arg0) {message=lbl_803CDD58+0xC;fn_80249918(sp88,64,lbl_803CDD58+0x11B);fn_8024992C(sp88,64,message);fn_80244D04(sp88);return;}
-if(!state->active) {message=lbl_803CDD58+0x77;fn_80249918(sp48,64,lbl_803CDD58+0x127);fn_8024992C(sp48,64,message);fn_80244D04(sp48);return;}
+if(!arg0) {message=lbl_803CDD58+0xC;fn_80249918(sp88,64,lbl_803CDD58+0x11B);fn_8024992C(sp88,64,message);SJERR_CallErr(sp88);return;}
+if(!state->active) {message=lbl_803CDD58+0x77;fn_80249918(sp48,64,lbl_803CDD58+0x127);fn_8024992C(sp48,64,message);SJERR_CallErr(sp48);return;}
 size=state->size;
-if(!size) {message=lbl_803CDD58+0x133;fn_80249918(sp8,64,lbl_803CDD58+0x14B);fn_8024992C(sp8,64,message);fn_80244D04(sp8);return;}
+if(!size) {message=lbl_803CDD58+0x133;fn_80249918(sp8,64,lbl_803CDD58+0x14B);fn_8024992C(sp8,64,message);SJERR_CallErr(sp8);return;}
 if(arg1==0) {
 available=state->extra+(size-state->position14);
 limit=state->available10;
@@ -426,17 +426,17 @@ if(cb) cb(state->context,-3);
 }
 #pragma global_optimizer reset
 
-void fn_80243010(void *arg0, s32 arg1, s32 arg2) {
-    void fn_80244C90();
-    void fn_80244CD8();
-    void fn_80243068(Obj80411FE8 *, s32, void *);
+void SJRBF_PutChunk(void *arg0, s32 arg1, s32 arg2) {
+    void SJCRS_Lock();
+    void SJCRS_Unlock();
+    void sjrbf_PutChunk(Obj80411FE8 *, s32, void *);
 
-    fn_80244C90();
-    fn_80243068(arg0, arg1, (void*)arg2);
-    fn_80244CD8();
+    SJCRS_Lock();
+    sjrbf_PutChunk(arg0, arg1, (void*)arg2);
+    SJCRS_Unlock();
 }
 
-void fn_80243068(Obj80411FE8 *arg0,s32 mode,void *arg2);
+void sjrbf_PutChunk(Obj80411FE8 *arg0,s32 mode,void *arg2);
 
 typedef struct T_fn_80243068_arg0 {
     u8 pad0[0x38];
@@ -444,15 +444,15 @@ typedef struct T_fn_80243068_arg0 {
     u8 pad3C[0x4];
     void (*f40)(s32,void*);
 } T_fn_80243068_arg0;
-void fn_80243068(Obj80411FE8 *arg0,s32 mode,void *arg2) {
- void fn_80249918(void*,s32,void*);void fn_8024992C(void*,s32,void*);void fn_80244D04(void*);M2C_UNK memcpy();
+void sjrbf_PutChunk(Obj80411FE8 *arg0,s32 mode,void *arg2) {
+ void fn_80249918(void*,s32,void*);void fn_8024992C(void*,s32,void*);void SJERR_CallErr(void*);M2C_UNK memcpy();
  extern u8 lbl_803CDD58[552];
  u8 first[64],second[64];u8 *message;
  s32 limit,dest,source,n,count,base,offset,end;
  void (*callback)(s32,void*);
  void (*error)(s32,s32);
- if(!arg0) {message=lbl_803CDD58+12;fn_80249918(first,64,lbl_803CDD58+0x157);fn_8024992C(first,64,message);fn_80244D04(first);return;}
- if(!arg0->f4) {message=lbl_803CDD58+0x77;fn_80249918(second,64,lbl_803CDD58+0x163);fn_8024992C(second,64,message);fn_80244D04(second);return;}
+ if(!arg0) {message=lbl_803CDD58+12;fn_80249918(first,64,lbl_803CDD58+0x157);fn_8024992C(first,64,message);SJERR_CallErr(first);return;}
+ if(!arg0->f4) {message=lbl_803CDD58+0x77;fn_80249918(second,64,lbl_803CDD58+0x163);fn_8024992C(second,64,message);SJERR_CallErr(second);return;}
  if(((s32*)arg2)[1]<=0 || !((s32*)arg2)[0]) {return;} else {
  if(mode==1) {
  callback=((T_fn_80243068_arg0 *)arg0)->f40;
@@ -477,24 +477,24 @@ void fn_80243068(Obj80411FE8 *arg0,s32 mode,void *arg2) {
  }
 }}
 
-void fn_8024324C(s32 arg0, s32 arg1, s32 arg2) {
-    void fn_80244C90();
-    void fn_80244CD8();
-    void fn_802432A4(s32, s32, s32);
+void SJRBF_UngetChunk(s32 arg0, s32 arg1, s32 arg2) {
+    void SJCRS_Lock();
+    void SJCRS_Unlock();
+    void sjrbf_UngetChunk(s32, s32, s32);
 
-    fn_80244C90();
-    fn_802432A4(arg0, arg1, arg2);
-    fn_80244CD8();
+    SJCRS_Lock();
+    sjrbf_UngetChunk(arg0, arg1, arg2);
+    SJCRS_Unlock();
 }
 
-void fn_802432A4(s32 arg0, s32 arg1, s32 arg2);
+void sjrbf_UngetChunk(s32 arg0, s32 arg1, s32 arg2);
 
 typedef struct T_fn_802432A4_arg0 {
     u8 pad0[0x38];
     void (*f38)(s32,s32);
 } T_fn_802432A4_arg0;
-void fn_802432A4(s32 arg0, s32 arg1, s32 arg2) {
-void fn_80244D04(void *);
+void sjrbf_UngetChunk(s32 arg0, s32 arg1, s32 arg2) {
+void SJERR_CallErr(void *);
 void fn_80249918(void *,s32,void *);
 void fn_8024992C(void *,s32,void *);
 extern u8 lbl_803CDD58[552];
@@ -506,14 +506,14 @@ if(!arg0) {
 message=lbl_803CDD58+0xc;
 fn_80249918(sp88,64,lbl_803CDD58+0x16f);
 fn_8024992C(sp88,64,message);
-fn_80244D04(sp88);
+SJERR_CallErr(sp88);
 return;
 }
 if(!((Obj80411FE8 *)arg0)->f4) {
 message=lbl_803CDD58+0x77;
 fn_80249918(sp48,64,lbl_803CDD58+0x17b);
 fn_8024992C(sp48,64,message);
-fn_80244D04(sp48);
+SJERR_CallErr(sp48);
 return;
 }
 count=((Obj80411FE8 *)arg0)->f20;
@@ -521,7 +521,7 @@ if(!count) {
 message=lbl_803CDD58+0x133;
 fn_80249918(sp8,64,lbl_803CDD58+0x187);
 fn_8024992C(sp8,64,message);
-fn_80244D04(sp8);
+SJERR_CallErr(sp8);
 return;
 }
 if(((T_fn_802432A4_arg2 *)arg2)->f4<=0 || !(total=((T_fn_802432A4_arg2 *)arg2)->f0)) {
@@ -557,15 +557,15 @@ if(cb) cb(((Obj80411FE8 *)arg0)->f3C,-3);
 }
 }
 
-s32 fn_802434EC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void fn_80244C90();
-    void fn_80244CD8();
+s32 SJRBF_IsGetChunk(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void SJCRS_Lock();
+    void SJCRS_Unlock();
     s32 fn_8024355C(s32, s32, s32, s32);
     s32 temp_r31;
 
-    fn_80244C90();
+    SJCRS_Lock();
     temp_r31 = fn_8024355C(arg0, arg1, arg2, arg3);
-    fn_80244CD8();
+    SJCRS_Unlock();
     return temp_r31;
 }
 
@@ -576,7 +576,7 @@ typedef struct T_fn_8024355C_arg0 {
     void (*f38)(s32,s32);
 } T_fn_8024355C_arg0;
 s32 fn_8024355C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-void fn_80244D04(void *);
+void SJERR_CallErr(void *);
 void fn_80249918(void *,s32,void *);
 void fn_8024992C(void *,s32,void *);
 extern u8 lbl_803CDD58[552];
@@ -588,14 +588,14 @@ if(!arg0) {
 message=lbl_803CDD58+0xC;
 fn_80249918(sp48,64,lbl_803CDD58+0x193);
 fn_8024992C(sp48,64,message);
-fn_80244D04(sp48);
+SJERR_CallErr(sp48);
 return 0;
 }
 if(!((Obj80411FE8 *)arg0)->f4) {
 message=lbl_803CDD58+0x77;
 fn_80249918(sp8,64,lbl_803CDD58+0x19F);
 fn_8024992C(sp8,64,message);
-fn_80244D04(sp8);
+SJERR_CallErr(sp8);
 return 0;
 }
 if(arg1==0) {
@@ -619,9 +619,9 @@ if(cb) cb(((Obj80411FE8 *)arg0)->f3C,-3);
 return result==arg2;
 }
 
-s32 fn_802436D4(Obj80411FE8 *arg0) {
-void fn_80244C90(); void fn_80244CD8();
-void fn_80244D04(void *);
+s32 SJRBF_GetBufPtr(Obj80411FE8 *arg0) {
+void SJCRS_Lock(); void SJCRS_Unlock();
+void SJERR_CallErr(void *);
 void fn_80249918(void *,s32,void *);
 void fn_8024992C(void *,s32,void *);
 extern u8 lbl_803CDD58[552];
@@ -629,83 +629,83 @@ u8 sp48[64],sp8[64];
 s32 result;
 u8 *message;
 u8 *prefix;
-fn_80244C90();
+SJCRS_Lock();
 if(!arg0) {
 message=lbl_803CDD58+12;
 prefix=lbl_803CDD58+0x1AB;
 fn_80249918(sp8,64,prefix);
 fn_8024992C(sp8,64,message);
-fn_80244D04(sp8);
+SJERR_CallErr(sp8);
 result=0;
 } else if(!arg0->f4) {
 message=lbl_803CDD58+0x77;
 prefix=lbl_803CDD58+0x1B7;
 fn_80249918(sp48,64,prefix);
 fn_8024992C(sp48,64,message);
-fn_80244D04(sp48);
+SJERR_CallErr(sp48);
 result=0;
 } else result=arg0->f1C;
-fn_80244CD8();
+SJCRS_Unlock();
 return result;
 }
 
-s32 fn_80243798(Obj80411FE8 *arg0) {
-void fn_80244C90(); void fn_80244CD8();
-void fn_80244D04(void *);
+s32 SJRBF_GetBufSize(Obj80411FE8 *arg0) {
+void SJCRS_Lock(); void SJCRS_Unlock();
+void SJERR_CallErr(void *);
 void fn_80249918(void *,s32,void *);
 void fn_8024992C(void *,s32,void *);
 extern u8 lbl_803CDD58[552];
 u8 sp48[64], sp8[64];
 s32 result;
 u8 *message;
-fn_80244C90();
+SJCRS_Lock();
 if(!arg0) {
 message=lbl_803CDD58+12;
 fn_80249918(sp8,64,lbl_803CDD58+0x1C3);
 fn_8024992C(sp8,64,message);
-fn_80244D04(sp8);
+SJERR_CallErr(sp8);
 result=0;
 } else if(!arg0->f4) {
 message=lbl_803CDD58+0x77;
 fn_80249918(sp48,64,lbl_803CDD58+0x1CF);
 fn_8024992C(sp48,64,message);
-fn_80244D04(sp48);
+SJERR_CallErr(sp48);
 result=0;
 } else result=arg0->f20;
-fn_80244CD8();
+SJCRS_Unlock();
 return result;
 }
 
-s32 fn_8024385C(Obj80411FE8 *arg0) {
-void fn_80244C90(); void fn_80244CD8();
-void fn_80244D04(void *);
+s32 SJRBF_GetXtrSize(Obj80411FE8 *arg0) {
+void SJCRS_Lock(); void SJCRS_Unlock();
+void SJERR_CallErr(void *);
 void fn_80249918(void *,s32,void *);
 void fn_8024992C(void *,s32,void *);
 extern u8 lbl_803CDD58[552];
 u8 sp48[64], sp8[64];
 s32 result;
 u8 *message;
-fn_80244C90();
+SJCRS_Lock();
 if(!arg0) {
 message=lbl_803CDD58+12;
 fn_80249918(sp8,64,lbl_803CDD58+0x1DB);
 fn_8024992C(sp8,64,message);
-fn_80244D04(sp8);
+SJERR_CallErr(sp8);
 result=0;
 } else if(!arg0->f4) {
 message=lbl_803CDD58+0x77;
 fn_80249918(sp48,64,lbl_803CDD58+0x1E7);
 fn_8024992C(sp48,64,message);
-fn_80244D04(sp48);
+SJERR_CallErr(sp48);
 result=0;
 } else { result=arg0->f24; }
-fn_80244CD8();
+SJCRS_Unlock();
 return result;
 }
 
-s32 fn_80243920(S80243920 *arg0, s32 arg1, s32 arg2) {
-void fn_80244C90(); void fn_80244CD8();
-void fn_80244D04(void *);
+s32 SJRBF_GetFlowCnt(S80243920 *arg0, s32 arg1, s32 arg2) {
+void SJCRS_Lock(); void SJCRS_Unlock();
+void SJERR_CallErr(void *);
 void fn_80249918(void *,s32,void *);
 void fn_8024992C(void *,s32,void *);
 extern u8 lbl_803CDD58[552];
@@ -713,37 +713,37 @@ u8 sp48[64], sp8[64];
 u8 *message;
 u8 *arg;
 s32 result;
-fn_80244C90();
+SJCRS_Lock();
 if(!arg0) {
 message=lbl_803CDD58+12;
 arg=lbl_803CDD58+0x20B;
 fn_80249918(sp8,64,arg);
 fn_8024992C(sp8,64,message);
-fn_80244D04(sp8);
+SJERR_CallErr(sp8);
 result=0;
 } else if(!arg0->f4) {
 message=lbl_803CDD58+0x77;
 arg=lbl_803CDD58+0x217;
 fn_80249918(sp48,64,arg);
 fn_8024992C(sp48,64,message);
-fn_80244D04(sp48);
+SJERR_CallErr(sp48);
 result=0;
 } else {
 result=((s32 *)((u8 *)arg0+arg1*8+0x28))[arg2];
 }
-fn_80244CD8();
+SJCRS_Unlock();
 return result;
 }
 
-void fn_80244C38(void);
+void SJCRS_Init(void);
 
-void fn_80244C64(void);
+void SJCRS_Finish(void);
 
-void fn_80244C90(void);
+void SJCRS_Lock(void);
 
-void fn_80244CD8(void);
+void SJCRS_Unlock(void);
 
-void fn_80244D04(void *arg0);
+void SJERR_CallErr(void *arg0);
 
 void fn_80249918(void *arg0, s32 arg1, void *arg2);
 
@@ -763,8 +763,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -812,8 +812,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
 }
 
 static inline s32 criIsReady8026E334(void *arg0) {
-    s32 fn_80230D1C(void *);
-    return fn_80230D1C(arg0) == 3;
+    s32 ADXT_GetStat(void *);
+    return ADXT_GetStat(arg0) == 3;
 }
 static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_8027E748(s32, s32);
@@ -825,8 +825,8 @@ static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -875,7 +875,7 @@ mid:
     r = fn_8027E748((s32)arg0, 0x1B);
     if (vt->f44 != r) {
         vt->f44 = r;
-        fn_802316D0(h, r);
+        ADXT_SetSvrFreq(h, r);
     }
     return result.value;
 }
@@ -904,4 +904,4 @@ void fn_8026EC24(s32 arg0, s32 arg1);
 __declspec(section ".rodata") u8 lbl_803CDD48[16] = { 0x3b, 0x9a, 0x9e, 0x81, 0xd, 0xbb, 0x11, 0xd2, 0xa6, 0xbf, 0x44, 0x45, 0x53, 0x54, 0, 0 };
 __declspec(section ".rodata") u8 lbl_803CDD58[0x228] = "SJRBF Error\0 : NULL pointer is passed.\0E2005120201\0 : Work area size is too short.\0E2005120202\0E2005120203\0E2004090201\0 : Specified handle is invalid.\0E2004090202\0E2004090203\0E2004090204\0E2004090205\0E2004090206\0E2006120701\0E2006120702\0E2004090207\0E2004090208\0E2004090209\0E2004090210\0E2004090211\0E2004090212\0 : Illegal buffer size.\0E2004090219\0E2004090213\0E2004090214\0E2004090215\0E2004090216\0E2004090220\0E2004090217\0E2004090218\0E2004090221\0E2004090222\0E2004090223\0E2004090224\0E2004090225\0E2004090226\0E2004090227\0E2004090228\0E2004090229\0E2004090230\0\0\0\0\0";
 
-__declspec(section ".data") void *lbl_80411FE8[12] = { 0, 0, 0, &fn_80242904, &fn_802429D0, &fn_80242B68, &fn_80242D7C, &fn_8024324C, &fn_80243010, &fn_80242C70, &fn_802434EC, &fn_80242A94 };
+__declspec(section ".data") void *lbl_80411FE8[12] = { 0, 0, 0, &SJRBF_Destroy, &SJRBF_GetUuid, &SJRBF_Reset, &SJRBF_GetChunk, &SJRBF_UngetChunk, &SJRBF_PutChunk, &SJRBF_GetNumData, &SJRBF_IsGetChunk, &SJRBF_EntryErrFunc };

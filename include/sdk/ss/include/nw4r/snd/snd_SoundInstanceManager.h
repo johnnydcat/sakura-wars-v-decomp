@@ -23,8 +23,8 @@
  */
 
 #ifdef SAKENS_FN
-extern "C" void fn_80215630(void *, void *, void *, u32, u32); // __construct_array
-extern "C" void fn_80215728(void *, void *, u32, u32); // __destroy_arr
+extern "C" void __construct_array(void *, void *, void *, u32, u32); // __construct_array
+extern "C" void __destroy_arr(void *, void *, u32, u32); // __destroy_arr
 namespace nw4r { namespace snd { namespace detail { template <class T> struct SakensPriorityListFns; }}}
 #endif
 
@@ -160,7 +160,7 @@ namespace nw4r { namespace snd { namespace detail
 			typedef typename Sound::PriorityLinkList TmpList;
 			u32 tmpListArea[Sound::PRIORITY_MAX + 1][sizeof(TmpList) / 4];
 #define tmpList (reinterpret_cast<TmpList *>(tmpListArea))
-			fn_80215630(tmpList, SakensPriorityListFns<Sound>::Ctor(), SakensPriorityListFns<Sound>::Dtor(), sizeof(TmpList), Sound::PRIORITY_MAX + 1);
+			__construct_array(tmpList, SakensPriorityListFns<Sound>::Ctor(), SakensPriorityListFns<Sound>::Dtor(), sizeof(TmpList), Sound::PRIORITY_MAX + 1);
 #endif
 
 			while (!mPriorityList.IsEmpty())
@@ -182,7 +182,7 @@ namespace nw4r { namespace snd { namespace detail
 				}
 			}
 #ifdef SAKENS_FN
-			fn_80215728(tmpList, SakensPriorityListFns<Sound>::Dtor(), sizeof(TmpList), Sound::PRIORITY_MAX + 1);
+			__destroy_arr(tmpList, SakensPriorityListFns<Sound>::Dtor(), sizeof(TmpList), Sound::PRIORITY_MAX + 1);
 #undef tmpList
 #endif
 		}

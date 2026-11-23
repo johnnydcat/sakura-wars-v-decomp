@@ -454,12 +454,12 @@ void OSExitThread(void* val) {
     OSRestoreInterrupts(enabled);
 }
 
-void fn_8034B520(OSThread* thread);
+void __OSCancelInternalAlarms(OSThread* thread);
 
 void OSCancelThread(OSThread* thread) {
     BOOL enabled = OSDisableInterrupts();
 
-    fn_8034B520(thread);
+    __OSCancelInternalAlarms(thread);
     switch (thread->state) {
     case OS_THREAD_STATE_READY:
         if (!IsSuspended(thread->suspend)) {
@@ -499,7 +499,7 @@ void OSCancelThread(OSThread* thread) {
     OSRestoreInterrupts(enabled);
 }
 
-BOOL OSJoinThread(OSThread* thread, void** val) {
+BOOL OSJoinThread(OSThread*thread, void** val) {
     BOOL enabled = OSDisableInterrupts();
 
     if (!(thread->attr & 1) && thread->state != OS_THREAD_STATE_MORIBUND && thread->queueJoin.head == NULL) {
@@ -510,7 +510,7 @@ BOOL OSJoinThread(OSThread* thread, void** val) {
         }
     }
 
-    if (((OSThread*)thread)->state == OS_THREAD_STATE_MORIBUND) {
+    if (thread->state == OS_THREAD_STATE_MORIBUND) {
         if (val) {
             *val = thread->value;
         }
@@ -657,7 +657,7 @@ static void OSClearStack(u8 val) {
 }
 
 /* OSSetThreadPriority */
-BOOL fn_803546C0(OSThread* thread, OSPriority priority) {
+BOOL OSSetThreadPriority(OSThread* thread, OSPriority priority) {
     BOOL enabled;
 
     if (!(0 <= priority && priority <= 31)) {
@@ -677,7 +677,7 @@ BOOL fn_803546C0(OSThread* thread, OSPriority priority) {
 }
 
 /* OSGetThreadPriority */
-OSPriority fn_803547B0(OSThread* thread) {
+OSPriority OSGetThreadPriority(OSThread* thread) {
     return thread->base;
 }
 
@@ -685,7 +685,7 @@ OSPriority fn_803547B0(OSThread* thread) {
 static OSThread IdleThread;
 
 /* OSSetIdleFunction */
-OSThread* fn_803547C0(void (*idleFunction)(void*), void* param, void* stack, u32 stackSize) {
+OSThread* OSSetIdleFunction(void (*idleFunction)(void*), void* param, void* stack, u32 stackSize) {
     if (idleFunction) {
         if (IdleThread.state == 0) {
             OSCreateThread(&IdleThread, (void* (*)(void*))idleFunction, param, stack, stackSize, 31, 1);
@@ -699,21 +699,21 @@ OSThread* fn_803547C0(void (*idleFunction)(void*), void* param, void* stack, u32
 }
 
 /* OSGetIdleFunction */
-OSThread* fn_80354860(void) {
+OSThread* OSGetIdleThread(void) {
     return (IdleThread.state != 0) ? &IdleThread : NULL;
 }
 
 /* SleepAlarmHandler */
-void fn_80354880(OSAlarm* alarm, OSContext* context) {
+void SleepAlarmHandler(OSAlarm* alarm, OSContext* context) {
     if (__OSIsThreadActive((OSThread*)OSGetAlarmUserData(alarm))) {
         OSResumeThread((OSThread*)OSGetAlarmUserData(alarm));
     }
 }
 
-void fn_8034B510(OSAlarm* alarm, OSThread* thread);
+void __OSSetInternalAlarmUserData(OSAlarm* alarm, OSThread* thread);
 
 /* OSSleepTicks */
-void fn_80354900(OSTime tick) {
+void OSSleepTicks(OSTime tick) {
     BOOL enabled;
     OSThread* current;
     OSAlarm sleepAlarm;
@@ -727,8 +727,8 @@ void fn_80354900(OSTime tick) {
     }
 
     OSCreateAlarm(&sleepAlarm);
-    fn_8034B510(&sleepAlarm, current);
-    OSSetAlarm(&sleepAlarm, tick, fn_80354880);
+    __OSSetInternalAlarmUserData(&sleepAlarm, current);
+    OSSetAlarm(&sleepAlarm, tick, SleepAlarmHandler);
     OSSuspendThread(current);
     OSCancelAlarm(&sleepAlarm);
     OSRestoreInterrupts(enabled);

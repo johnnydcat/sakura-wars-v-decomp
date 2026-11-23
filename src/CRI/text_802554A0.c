@@ -35,7 +35,7 @@ typedef struct S_criProcess8026E334_vt { S_criProcess8026E334_vt_MEMBERS } S_cri
 
 s32 fn_8027E748(s32, s32);
 
-M2C_UNK fn_8024E658(s32, ...);
+M2C_UNK MWSFSVM_Error(s32, ...);
 
 static void ReleaseSlot_8026FE60(s32 type, void **slot) {
 void *obj;
@@ -57,16 +57,16 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
 
-s32 fn_80230D1C(void *arg0);
+s32 ADXT_GetStat(void *arg0);
 
-void fn_802316D0(void *arg0,s32 arg1);
+void ADXT_SetSvrFreq(void *arg0,s32 arg1);
 
 s32 fn_80251760(void *arg0, s32 arg1);
 
 void fn_80251794(s32 arg0);
 
-s32 fn_802554A0(S8024BC74 *arg0, s32 arg1) {
-    M2C_UNK fn_8024E658(s32, ...);
+s32 MWSFD_Malloc(S8024BC74 *arg0, s32 arg1) {
+    M2C_UNK MWSFSVM_Error(s32, ...);
     
     s32 result;
 
@@ -74,7 +74,7 @@ s32 fn_802554A0(S8024BC74 *arg0, s32 arg1) {
         return 0;
     }
     if (arg0->f554 >= 0x20) {
-        fn_8024E658((s32) "E2053001 MWSFD_Malloc: cnt over.");
+        MWSFSVM_Error((s32) "E2053001 MWSFD_Malloc: cnt over.");
         return 0;
     }
     if (arg0->f540 != 0) {
@@ -83,7 +83,7 @@ s32 fn_802554A0(S8024BC74 *arg0, s32 arg1) {
         result = ((s32 (*)(s32)) fn_80251794)(arg1);
     }
     if (result == 0) {
-        fn_8024E658((s32) "E2053001 MWSFD_Malloc: cnt over.");
+        MWSFSVM_Error((s32) "E2053001 MWSFD_Malloc: cnt over.");
         return 0;
     }
     ((s32 *) ((u8 *) arg0 + 0x558))[arg0->f554] = result;
@@ -113,8 +113,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -162,8 +162,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
 }
 
 static inline s32 criIsReady8026E334(void *arg0) {
-    s32 fn_80230D1C(void *);
-    return fn_80230D1C(arg0) == 3;
+    s32 ADXT_GetStat(void *);
+    return ADXT_GetStat(arg0) == 3;
 }
 static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_8027E748(s32, s32);
@@ -175,8 +175,8 @@ static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -225,7 +225,7 @@ mid:
     r = fn_8027E748((s32)arg0, 0x1B);
     if (vt->f44 != r) {
         vt->f44 = r;
-        fn_802316D0(h, r);
+        ADXT_SetSvrFreq(h, r);
     }
     return result.value;
 }

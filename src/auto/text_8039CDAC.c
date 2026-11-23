@@ -313,7 +313,7 @@ void fn_8039D0B4(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 void fn_8039D0D4(void) {
-void fn_80316660(s32, Color4b, f32,f32,f32,f32);
+void GXSetFog(s32, Color4b, f32,f32,f32,f32);
 extern const s32 lbl_8056FC00;
 extern s32 lbl_8056FC04;
 extern f32 lbl_8056FC08;
@@ -334,15 +334,15 @@ if(lbl_8056FC04) {
 lbl_8056FC08=base->f28;
 lbl_80570BC4=base->f24;
 }
-fn_80316660(base->f20,color,lbl_80570BC4,lbl_8056FC08,-view->f3C,-view->f40);
+GXSetFog(base->f20,color,lbl_80570BC4,lbl_8056FC08,-view->f3C,-view->f40);
 } else {
 color.r=color.g=color.b=color.a=0;
-fn_80316660(0,color,0.0f,0.0f,0.0f,0.0f);
+GXSetFog(0,color,0.0f,0.0f,0.0f,0.0f);
 }
 } else {
 Color4b color;
 color.r=color.g=color.b=color.a=0;
-fn_80316660(0,color,0.0f,0.0f,0.0f,0.0f);
+GXSetFog(0,color,0.0f,0.0f,0.0f,0.0f);
 }
 }
 

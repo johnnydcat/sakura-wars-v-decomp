@@ -40,7 +40,7 @@ public:
     }
 };
 
-extern "C" void *fn_80215470(u8 *base, ConstructorDestructor ctor, ConstructorDestructor dtor, u32 size, u32 count) {
+extern "C" void *__construct_new_array(u8 *base, ConstructorDestructor ctor, ConstructorDestructor dtor, u32 size, u32 count) {
     u8 *result = base;
     if (base) {
         *(u32 *)base = size;
@@ -58,7 +58,7 @@ extern "C" void *fn_80215470(u8 *base, ConstructorDestructor ctor, ConstructorDe
     return result;
 }
 
-extern "C" void fn_80215630(u8 *base, ConstructorDestructor ctor, ConstructorDestructor dtor, u32 size, u32 count) {
+extern "C" void __construct_array(u8 *base, ConstructorDestructor ctor, ConstructorDestructor dtor, u32 size, u32 count) {
     __partial_array_destructor pa(base, size, count, dtor);
     u8 *p;
     for (pa.done = 0, p = base; pa.done < count; pa.done++) {
@@ -67,7 +67,7 @@ extern "C" void fn_80215630(u8 *base, ConstructorDestructor ctor, ConstructorDes
     }
 }
 
-extern "C" void fn_80215728(u8 *block, ConstructorDestructor dtor, s32 size, s32 count) {
+extern "C" void __destroy_arr(u8 *block, ConstructorDestructor dtor, s32 size, s32 count) {
     u8 *p = block + size * count;
     s32 n = count;
     while (n != 0) {
@@ -77,7 +77,7 @@ extern "C" void fn_80215728(u8 *block, ConstructorDestructor dtor, s32 size, s32
     }
 }
 
-extern "C" void fn_802157A0(void *block, ConstructorDestructor dtor) {
+extern "C" void __destroy_new_array(void *block, ConstructorDestructor dtor) {
     u32 i;
     u32 count;
     s32 stride;
@@ -101,7 +101,7 @@ extern "C" void fn_802157A0(void *block, ConstructorDestructor dtor) {
 #pragma exceptions reset
 
 /* The game's symbols call __partial_array_destructor::~__partial_array_destructor() (emitted above, weak, after
- * fn_80215470) "dtor_80215574". This unreferenced C-named copy of the same code is dead-stripped by the linker; it
+ * __construct_new_array) "dtor_80215574". This unreferenced C-named copy of the same code is dead-stripped by the linker; it
  * only lets objdiff pair the game's name with its code. */
 extern "C" __partial_array_destructor *dtor_80215574(__partial_array_destructor *self, s32 flag) {
     if (self != NULL) {

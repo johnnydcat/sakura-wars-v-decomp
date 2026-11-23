@@ -245,13 +245,13 @@ extern "C" void *fn_8035DDBC(Obj80438980 *arg0, s32 arg1) {
 #pragma push
 #pragma cplusplus on
 extern "C" void fn_8035F48C(s32);
-extern "C" void fn_8035DE44(void *arg0) {
+extern "C" void fn_8035DE44(Obj80438980 *arg0) {
     Slot3Obj *child;
 
-    child = ((Slot3Obj *)((Obj80438980 *)arg0)->f3C);
+    child = ((Slot3Obj *)arg0->f3C);
     if (child != NULL) {
         child->slot3();
-        ((Obj80438980 *)arg0)->f3C = 0;
+        arg0->f3C = 0;
     }
     fn_8035F48C((s32) arg0);
 }

@@ -2658,7 +2658,7 @@ void fn_80089590(S80089590 *arg0) {
 }
 
 void fn_80089728(S80088614 *arg0) {
-u64 fn_80215E54(u64,s32);
+u64 __shl2i(u64,s32);
 s32 fn_80092B34(void);
 s32 fn_80092B6C(void);
 s32 fn_80092BA4(void);
@@ -2674,7 +2674,7 @@ Variant *v;
 if(arg0->f38==0) x=arg0->f28;
 else if(arg0->f38==1) x=(s32)arg0->f28_f;
 else x=0;
-fn_80215E54(1,x);
+__shl2i(1,x);
 if(arg0->f24==0) x=arg0->f14;
 else if(arg0->f24==1) x=(s32)arg0->f14_f;
 else x=0;
@@ -3891,7 +3891,7 @@ void *fn_8008C8AC(void) {
 }
 
 void *fn_8008C8B8(void) {
-    M2C_UNK fn_80215630(void *, void *, void *, s32, s32);
+    M2C_UNK __construct_array(void *, void *, void *, s32, s32);
     void *fn_8000D760(s32);
     extern M2C_UNK fn_800735AC[];
     extern M2C_UNK fn_80007508[];
@@ -3902,7 +3902,7 @@ void *fn_8008C8B8(void) {
     temp_r3 = fn_8000D760(0x2D8);
     if (temp_r3 != NULL) {
         temp_r3->f0 = lbl_803EB318;
-        fn_80215630((char *) temp_r3 + 0x14, fn_800735AC, fn_80007508, 0x14, 0x20);
+        __construct_array((char *) temp_r3 + 0x14, fn_800735AC, fn_80007508, 0x14, 0x20);
         temp_r3->f2A0 = 0;
         temp_r3->f29C = 0;
         temp_r3->f2AC = 0;
@@ -3915,7 +3915,7 @@ void *fn_8008C8B8(void) {
 void *fn_8008C940(Obj *arg0, s32 arg1) {
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     void fn_8000D810();
-    M2C_UNK fn_80215728(void *, void *, s32, s32);
+    M2C_UNK __destroy_arr(void *, void *, s32, s32);
     M2C_UNK fn_80007508();
     S8008C940_obj *obj;
     s32 count;
@@ -3943,7 +3943,7 @@ void *fn_8008C940(Obj *arg0, s32 arg1) {
                 }
             }
         }
-        fn_80215728(&arg0->unk14, (void *) fn_80007508, 0x14, 0x20);
+        __destroy_arr(&arg0->unk14, (void *) fn_80007508, 0x14, 0x20);
         if (arg1 > 0) {
             fn_8000D810(arg0);
         }
@@ -3962,7 +3962,7 @@ void fn_8008CA0C(Obj803E9F7C *arg0) {
 void *fn_8008CA18(Obj *arg0, s32 arg1) {
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     void fn_8000D810();
-    M2C_UNK fn_80215728(void *, void *, s32, s32);
+    M2C_UNK __destroy_arr(void *, void *, s32, s32);
     M2C_UNK fn_80007508();
     S8008CA18_obj *obj;
     s32 count;
@@ -3991,7 +3991,7 @@ void *fn_8008CA18(Obj *arg0, s32 arg1) {
                     }
                 }
             }
-            fn_80215728(&arg0->unk14, (void *) fn_80007508, 0x14, 0x20);
+            __destroy_arr(&arg0->unk14, (void *) fn_80007508, 0x14, 0x20);
         }
         if (arg1 > 0) {
             fn_8000D810(arg0);

@@ -1,6 +1,6 @@
 #ifndef CLS_S8022CFE0_H
 #define CLS_S8022CFE0_H
-/* S8022CFE0: first parameter of fn_8022CFE0, fn_8022FF4C, fn_80230050, fn_802308DC, fn_802309E4, fn_80230AA8 ... */
+/* S8022CFE0: first parameter of ADXT_StartFnameRangeLp, adxt_StartAfs, ADXT_StartFnameRange, adxt_start_sj, adxt_start_stm, ADXT_StartSj ... */
 #define S8022CFE0_MEMBERS \
     u8 p0[0x1]; \
     u8 f1; \

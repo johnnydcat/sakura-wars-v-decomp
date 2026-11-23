@@ -1,6 +1,6 @@
 #ifndef CLS_OBJ804228D8_H
 #define CLS_OBJ804228D8_H
-/* Obj804228D8: vtable lbl_804228D8 (HBM/text_80317D60.c); ctor/dtor fn_80317D60 */
+/* Obj804228D8: vtable __vt__Q210homebutton18GroupAnmController (HBM/text_80317D60.c); ctor/dtor __ct__Q210homebutton18GroupAnmControllerFv */
 #define Obj804228D8_MEMBERS \
     u8 *f0; \
     f32 f4; \

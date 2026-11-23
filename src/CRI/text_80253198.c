@@ -21,7 +21,7 @@ typedef struct VReleaseSlot_8026FE60_0 { u8 p0[0xC]; void (*fC)(void *); } VRele
     u8 p20B0[0x4]; \
     s32 f20B4;
 typedef struct S_criProcess8026E334_80253198 { S_criProcess8026E334_80253198_MEMBERS } S_criProcess8026E334_80253198;
-/* S802531F0: first parameter of fn_802531F0, fn_80253264 */
+/* S802531F0: first parameter of mwPlySetAudioCh, mwPlySetVideoCh */
 #define S802531F0_MEMBERS \
     s32 f0; \
     u8 p4[0x54]; \
@@ -40,7 +40,7 @@ typedef struct S802532F0 { S802532F0_MEMBERS } S802532F0;
     u8 p644[0x8]; \
     s32 f64C;
 typedef struct S80253370 { S80253370_MEMBERS } S80253370;
-/* S802533D8: first parameter of fn_802533D8, fn_802537B4 */
+/* S802533D8: first parameter of mwPlyGetStat, fn_802537B4 */
 #define S802533D8_MEMBERS \
     s32 f0; \
     s32 f4; \
@@ -51,7 +51,7 @@ typedef struct S80253370 { S80253370_MEMBERS } S80253370;
     u8 p5DC[0x24]; \
     s32 f600;
 typedef struct S802533D8 { S802533D8_MEMBERS } S802533D8;
-/* S80253520: first parameter of fn_80253520 */
+/* S80253520: first parameter of mwPlyGetTime */
 #define S80253520_MEMBERS \
     s32 f0; \
     u8 p4[0x54]; \
@@ -78,9 +78,9 @@ typedef struct S_criProcess8026E334_vt { S_criProcess8026E334_vt_MEMBERS } S_cri
 
 s32 fn_8027E748(s32, s32);
 
-s32 fn_80251E60(s32);
-M2C_UNK fn_8024E658(s32, ...);
-M2C_UNK fn_8027E418(s32, M2C_UNK, s32);
+s32 MWSFLIB_SetErrCode(s32);
+M2C_UNK MWSFSVM_Error(s32, ...);
+M2C_UNK SFD_SetCond(s32, M2C_UNK, s32);
 
 static void ReleaseSlot_8026FE60(s32 type, void **slot) {
 void *obj;
@@ -102,9 +102,9 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
 
-s32 fn_80230D1C(void *arg0);
+s32 ADXT_GetStat(void *arg0);
 
-void fn_802316D0(void *arg0,s32 arg1);
+void ADXT_SetSvrFreq(void *arg0,s32 arg1);
 
 void fn_8024D4BC(void *arg0, s32 arg1);
 
@@ -112,64 +112,64 @@ M2C_UNK fn_8024DEF4(void *arg0, s32 arg1);
 
 M2C_UNK fn_8024E82C(s32 arg0, s32 arg1);
 
-s32 fn_80252228(void *arg0);
+s32 mwPlySfdStart(void *arg0);
 
-void fn_80252C80(void *arg0, s32 arg1);
+void mwPlyPause(void *arg0, s32 arg1);
 
 void poolfill_80253198_6(void) {
-    fn_8024E658((s32)"E1122617 mwPlySetAudioSw: handle is invalid.");
-    fn_8024E658((s32)"E6042001 mwPlySetVideoSw: handle is invalid.");
+    MWSFSVM_Error((s32)"E1122617 mwPlySetAudioSw: handle is invalid.");
+    MWSFSVM_Error((s32)"E6042001 mwPlySetVideoSw: handle is invalid.");
 }
 
-s32 fn_80253198(S8024BC74 *arg0) {
-    M2C_UNK fn_8024E658(s32, ...);
+s32 mwPlyGetSfdHn(S8024BC74 *arg0) {
+    M2C_UNK MWSFSVM_Error(s32, ...);
 
     if ((arg0 == NULL ? 0 : arg0->f0) != 1) {
-        fn_8024E658((s32) ("E1122640 mwPlyGetSfdHn: handle is invalid."));
+        MWSFSVM_Error((s32) ("E1122640 mwPlyGetSfdHn: handle is invalid."));
         return 0;
     }
     return arg0->f58;
 }
 
 void poolfill_80253198_5(void) {
-    fn_8024E658((s32)"E1122639 mwPlyGetAdxtHn: handle is invalid.");
-    fn_8024E658((s32)"E202232 mwPlyGetNumDropFrm: handle is invalid.");
-    fn_8024E658((s32)"E1122619 mwPlyGetNumSkipDec: handle is invalid.");
-    fn_8024E658((s32)"E1122628 mwPlySetBpicSkip mwPlySetPpicSkip: handle is invalid.");
+    MWSFSVM_Error((s32)"E1122639 mwPlyGetAdxtHn: handle is invalid.");
+    MWSFSVM_Error((s32)"E202232 mwPlyGetNumDropFrm: handle is invalid.");
+    MWSFSVM_Error((s32)"E1122619 mwPlyGetNumSkipDec: handle is invalid.");
+    MWSFSVM_Error((s32)"E1122628 mwPlySetBpicSkip mwPlySetPpicSkip: handle is invalid.");
 }
 
-void fn_802531F0(S802531F0 *arg0) {
-    M2C_UNK fn_8024E658(s32, ...);
+void mwPlySetAudioCh(S802531F0 *arg0) {
+    M2C_UNK MWSFSVM_Error(s32, ...);
     s32 fn_8027B024();
 
     if ((arg0 == NULL ? 0 : arg0->f0) != 1) {
-        fn_8024E658((s32) ("E1122616 mwPlySetAudioCh: handle is invalid."));
+        MWSFSVM_Error((s32) ("E1122616 mwPlySetAudioCh: handle is invalid."));
         return;
     }
     if (fn_8027B024(arg0->f58) != 0) {
-        fn_8024E658((s32) ("E10911A mwPlySetAudioCh: Invalid ch no."));
+        MWSFSVM_Error((s32) ("E10911A mwPlySetAudioCh: Invalid ch no."));
     }
 }
 
 void poolfill_80253198_4(void) {
-    fn_8024E658((s32)"E2080801 mwPlyGetNumAudioCh: handle is invalid.");
+    MWSFSVM_Error((s32)"E2080801 mwPlyGetNumAudioCh: handle is invalid.");
 }
 
-void fn_80253264(S802531F0 *arg0) {
-    M2C_UNK fn_8024E658(s32, ...);
+void mwPlySetVideoCh(S802531F0 *arg0) {
+    M2C_UNK MWSFSVM_Error(s32, ...);
     s32 fn_8027B08C();
 
     if ((arg0 == NULL ? 0 : arg0->f0) != 1) {
-        fn_8024E658((s32) ("E2080601 mwPlySetVideoCh: handle is invalid."));
+        MWSFSVM_Error((s32) ("E2080601 mwPlySetVideoCh: handle is invalid."));
         return;
     }
     if (fn_8027B08C(arg0->f58) != 0) {
-        fn_8024E658((s32) ("E2080602 mwPlySetVideoCh: Invalid ch no."));
+        MWSFSVM_Error((s32) ("E2080602 mwPlySetVideoCh: Invalid ch no."));
     }
 }
 
-void fn_802532D8(S8024BC74 *arg0, M2C_UNK arg1, s32 arg2) {
-    M2C_UNK fn_8027E418(s32, M2C_UNK, s32);
+void MWSFD_SetCond(S8024BC74 *arg0, M2C_UNK arg1, s32 arg2) {
+    M2C_UNK SFD_SetCond(s32, M2C_UNK, s32);
     s32 var_r3;
 
     if (arg0 != NULL) {
@@ -177,11 +177,11 @@ void fn_802532D8(S8024BC74 *arg0, M2C_UNK arg1, s32 arg2) {
     } else {
         var_r3 = 0;
     }
-    fn_8027E418(var_r3, arg1, arg2);
+    SFD_SetCond(var_r3, arg1, arg2);
 }
 
 void fn_802532F0(S802532F0 *arg0, M2C_UNK arg1, s32 *arg2) {
-    M2C_UNK fn_8027E6B4(s32, M2C_UNK, s32 *);
+    M2C_UNK SFD_GetCond(s32, M2C_UNK, s32 *);
     s32 var_r3;
 
     if (arg0 != NULL) {
@@ -189,20 +189,20 @@ void fn_802532F0(S802532F0 *arg0, M2C_UNK arg1, s32 *arg2) {
     } else {
         var_r3 = 0;
     }
-    fn_8027E6B4(var_r3, arg1, arg2);
+    SFD_GetCond(var_r3, arg1, arg2);
 }
 
 s32 fn_80253308(S8024BC74 *arg0) {
     return arg0->f5C;
 }
 
-void fn_80253310(S8024BC74 *arg0, s32 arg1) {
+void MWSFD_SetFlowLimit(S8024BC74 *arg0, s32 arg1) {
     M2C_UNK fn_8024DEF4(void *, s32);
     fn_8024E82C(arg0->f5C, arg1);
     fn_8024DEF4(arg0, arg1);
 }
 
-s32 fn_80253358(s32 *arg0) {
+s32 MWSFD_IsEnableHndl(s32 *arg0) {
     if (arg0 == NULL) {
         return 0;
     }
@@ -210,27 +210,27 @@ s32 fn_80253358(s32 *arg0) {
 }
 
 s32 fn_80253370(S80253370 *arg0) {
-    s32 fn_802533D8();
+    s32 mwPlyGetStat();
     s32 var_r3;
 
-    var_r3 = fn_802533D8();
+    var_r3 = mwPlyGetStat();
     if (((s32) arg0->f63C == 1) && ((s32) arg0->f640 == 1) && ((u32) (arg0->f64C - 2) <= 1U) && ((var_r3 == 1) || (var_r3 == 3))) {
         var_r3 = 2;
     }
     return var_r3;
 }
 
-s32 fn_802533D8(S802533D8 *arg0);
+s32 mwPlyGetStat(S802533D8 *arg0);
 
 void poolfill_80253198_3(void) {
-    fn_8024E658((s32)"E2080802 mwPlyGetNumVideoCh: handle is invalid.");
-    fn_8024E658((s32)"E1122625 mwPlySetLimitTime: handle is invalid.");
-    fn_8024E658((s32)"E5090601 mwPlyGetLimitTime: handle is invalid.");
+    MWSFSVM_Error((s32)"E2080802 mwPlyGetNumVideoCh: handle is invalid.");
+    MWSFSVM_Error((s32)"E1122625 mwPlySetLimitTime: handle is invalid.");
+    MWSFSVM_Error((s32)"E5090601 mwPlyGetLimitTime: handle is invalid.");
 }
 
-s32 fn_802533D8(S802533D8 *arg0) {
-    M2C_UNK fn_8024E658(s32, ...);
-    s32 fn_80251E60(s32);
+s32 mwPlyGetStat(S802533D8 *arg0) {
+    M2C_UNK MWSFSVM_Error(s32, ...);
+    s32 MWSFLIB_SetErrCode(s32);
     s32 fn_802537B4(void *);
     s32 fn_8027E3D0(void *);
 
@@ -238,8 +238,8 @@ s32 fn_802533D8(S802533D8 *arg0) {
     s32 mode;
 
     if ((arg0 == NULL ? 0 : arg0->f0) != 1) {
-        fn_80251E60(-0xC);
-        fn_8024E658((s32) ("W200401 mwPlyGetStat: handle is invalid"));
+        MWSFLIB_SetErrCode(-0xC);
+        MWSFSVM_Error((s32) ("W200401 mwPlyGetStat: handle is invalid"));
         return 0;
     }
     temp = fn_8027E3D0(arg0->f58);
@@ -284,59 +284,59 @@ void fn_802534A4(S8024BC74 *arg0) {
 #pragma optimization_level 1 /* kept (removing it changes the object): per-function optimisation level; no C form reproduces it */
 
 void poolfill_80253198_2(void) {
-    fn_8024E658((s32)"E1122644 mwPlySetFrameOutputCycle: handle is invalid.");
-    fn_8024E658((s32)"E1122626 mwPlySetSyncMode: handle is invalid.");
-    fn_8024E658((s32)"E6020801 syncmode is invalid.");
-    fn_8024E658((s32)"E2010802 mwPlyGetSyncMode: handle is invalid.");
-    fn_8024E658((s32)"E1122621 mwPlyGetNumDecPool: handle is invalid.");
-    fn_8024E658((s32)"E1121601 mwPlyGetNumDecPool");
-    fn_8024E658((s32)"E1122620 mwPlyGetNumTotalDec: handle is invalid.");
+    MWSFSVM_Error((s32)"E1122644 mwPlySetFrameOutputCycle: handle is invalid.");
+    MWSFSVM_Error((s32)"E1122626 mwPlySetSyncMode: handle is invalid.");
+    MWSFSVM_Error((s32)"E6020801 syncmode is invalid.");
+    MWSFSVM_Error((s32)"E2010802 mwPlyGetSyncMode: handle is invalid.");
+    MWSFSVM_Error((s32)"E1122621 mwPlyGetNumDecPool: handle is invalid.");
+    MWSFSVM_Error((s32)"E1121601 mwPlyGetNumDecPool");
+    MWSFSVM_Error((s32)"E1122620 mwPlyGetNumTotalDec: handle is invalid.");
 }
 
-void fn_80253520(S80253520 *arg0, s32 *arg1, s32 *arg2) {
-M2C_UNK fn_8024E658(s32,...);
+void mwPlyGetTime(S80253520 *arg0, s32 *arg1, s32 *arg2) {
+M2C_UNK MWSFSVM_Error(s32,...);
 s32 fn_8027F204(void *,s32 *,s32 *);
 
 void *p;
 *arg1=0; *arg2=1;
-if((arg0 == NULL ? 0 : arg0->f0)!=1) { fn_8024E658((s32)("E1122603 mwPlyGetTime; handle is invalid.")); return; }
+if((arg0 == NULL ? 0 : arg0->f0)!=1) { MWSFSVM_Error((s32)("E1122603 mwPlyGetTime; handle is invalid.")); return; }
 p=arg0->f58;
 if(p) {
 if(fn_8027F204(p,arg1,arg2)) {
-fn_80251E60(-0x135);
-fn_8024E658((s32)("E200601 mwPlyGetTime; can't get time"));
+MWSFLIB_SetErrCode(-0x135);
+MWSFSVM_Error((s32)("E200601 mwPlyGetTime; can't get time"));
 }
 if(*arg1<0) { *arg1=0; *arg2=1; }
 }
 }
 #pragma pop
 
-void fn_802535F0(S8024D4BC *arg0, s32 arg1) {
-    M2C_UNK fn_8024E658(s32, ...);
-    void fn_80254B6C(void *, s32);
+void mwPlySetOutVol(S8024D4BC *arg0, s32 arg1) {
+    M2C_UNK MWSFSVM_Error(s32, ...);
+    void MWSST_SetOutVol(void *, s32);
 
     if ((arg0 == NULL ? 0 : arg0->f0) != 1) {
-        fn_8024E658((s32) ("E1122605 mwPlySetOutVol: handle is invalid."));
+        MWSFSVM_Error((s32) ("E1122605 mwPlySetOutVol: handle is invalid."));
         return;
     }
     fn_8024D4BC(arg0, arg1);
-    fn_80254B6C((char *) arg0 + 0x5D8, arg1);
-    fn_80254B6C((char *) arg0 + 0x600, arg1);
+    MWSST_SetOutVol((char *) arg0 + 0x5D8, arg1);
+    MWSST_SetOutVol((char *) arg0 + 0x600, arg1);
 }
 
 void poolfill_80253198_1(void) {
-    fn_8024E658((s32)"E1122606 mwPlyGetOutVol: handle is invalid.");
-    fn_8024E658((s32)"E1122607 mwPlySetOutPan: handle is invalid.");
-    fn_8024E658((s32)"E1122608 mwPlyGetOutPan: handle is invalid.");
-    fn_8024E658((s32)"E1122623 mwPlyGetNumSkipEmptyB: handle is invalid.");
-    fn_8024E658((s32)"E1122627 mwPlySetEmptyBpicSkip: handle is invalid.");
+    MWSFSVM_Error((s32)"E1122606 mwPlyGetOutVol: handle is invalid.");
+    MWSFSVM_Error((s32)"E1122607 mwPlySetOutPan: handle is invalid.");
+    MWSFSVM_Error((s32)"E1122608 mwPlyGetOutPan: handle is invalid.");
+    MWSFSVM_Error((s32)"E1122623 mwPlyGetNumSkipEmptyB: handle is invalid.");
+    MWSFSVM_Error((s32)"E1122627 mwPlySetEmptyBpicSkip: handle is invalid.");
 }
 
-s32 fn_8025367C(S8024BC74 *arg0) {
-    M2C_UNK fn_8024E658(s32, ...);
+s32 mwPlyGetInputSj(S8024BC74 *arg0) {
+    M2C_UNK MWSFSVM_Error(s32, ...);
 
     if ((arg0 == NULL ? 0 : arg0->f0) != 1) {
-        fn_8024E658((s32) ("E1122624 mwPlyGetInputSj: handle is invalid."));
+        MWSFSVM_Error((s32) ("E1122624 mwPlyGetInputSj: handle is invalid."));
         return 0;
     }
     return arg0->f504;
@@ -359,28 +359,28 @@ void fn_802536D4(S8024BC74 *arg0, f32 arg1) {
 }
 
 void fn_80253774(s32 arg0) {
-    M2C_UNK fn_8027E418(s32, M2C_UNK, s32);
-    fn_8027E418(0, 0x3D, arg0);
+    M2C_UNK SFD_SetCond(s32, M2C_UNK, s32);
+    SFD_SetCond(0, 0x3D, arg0);
 }
 
 s32 fn_80253784(void) {
-    M2C_UNK fn_8027E6B4(s32, M2C_UNK, s32 *);
+    M2C_UNK SFD_GetCond(s32, M2C_UNK, s32 *);
     s32 sp8;
 
-    fn_8027E6B4(0, 0x3D, &sp8);
+    SFD_GetCond(0, 0x3D, &sp8);
     return sp8;
 }
 
 s32 fn_802537B4(void *arg0);
-/* fn_802537B4: two state words (each the head of an object passed to fn_80254A50) */
+/* fn_802537B4: two state words (each the head of an object passed to MWSST_GetStat) */
 typedef struct V_802537B4 { u8 p0[0x5D8]; s32 f5D8; u8 p5DC[0x24]; s32 f600; } V_802537B4;
 
 s32 fn_802537B4(void *arg0) {
-    s32 fn_80254A50(void *);
-    if (((V_802537B4 *)arg0)->f5D8 == 1 && fn_80254A50(&((V_802537B4 *)arg0)->f5D8) == 4) {
+    s32 MWSST_GetStat(void *);
+    if (((V_802537B4 *)arg0)->f5D8 == 1 && MWSST_GetStat(&((V_802537B4 *)arg0)->f5D8) == 4) {
         return 1;
     }
-    if (((V_802537B4 *)arg0)->f600 == 1 && fn_80254A50(&((V_802537B4 *)arg0)->f600) == 4) {
+    if (((V_802537B4 *)arg0)->f600 == 1 && MWSST_GetStat(&((V_802537B4 *)arg0)->f600) == 4) {
         return 1;
     }
     return 0;
@@ -390,36 +390,36 @@ s32 fn_802537B4(void *arg0) {
 
 void fn_8025382C(S8024BC74 *arg0) {
  s32 fn_8027E3D0(void *);
- s32 fn_80254A50(void *);
- void fn_80252C80(void *,s32);
- void fn_80254AF4(s32 *,s32);
+ s32 MWSST_GetStat(void *);
+ void mwPlyPause(void *,s32);
+ void MWSST_Pause(s32 *,s32);
  S8025382C_sub *sub;
  S8025382C_obj *obj;
  void *vt;
  if(fn_8027E3D0((void *)arg0->f58)!=3)return;
  sub=(S8025382C_sub *)((u8*)arg0+0x5D8);
- if(sub->f0==1 && fn_80254A50(sub)!=2) {
+ if(sub->f0==1 && MWSST_GetStat(sub)!=2) {
  obj=sub->f14; vt=obj->f0;
  if(((Vfn_8025382C_vt *)vt)->f24(obj,1,vt)!=0)return;
  }
  sub=(S8025382C_sub *)((u8*)arg0+0x600);
- if(sub->f0==1 && fn_80254A50(sub)!=2) {
+ if(sub->f0==1 && MWSST_GetStat(sub)!=2) {
  obj=sub->f14; vt=obj->f0;
  if(((Vfn_8025382C_vt *)vt)->f24(obj,1,vt)!=0)return;
  }
- fn_80252228(arg0);
- if((s8)arg0->f92==0)fn_80252C80(arg0,0);
+ mwPlySfdStart(arg0);
+ if((s8)arg0->f92==0)mwPlyPause(arg0,0);
  if((s8)arg0->f92==0) {
- fn_80254AF4((s32*)((u8*)arg0+0x5D8),0);
- fn_80254AF4((s32*)((u8*)arg0+0x600),0);
+ MWSST_Pause((s32*)((u8*)arg0+0x5D8),0);
+ MWSST_Pause((s32*)((u8*)arg0+0x600),0);
  }
 }
 
-s32 fn_80254A50(void *arg0_);
+s32 MWSST_GetStat(void *arg0_);
 
-void fn_80254AF4(s32 *arg0, s32 arg1);
+void MWSST_Pause(s32 *arg0, s32 arg1);
 
-void fn_80254B6C(void *arg0_, s32 arg1);
+void MWSST_SetOutVol(void *arg0_, s32 arg1);
 
 /* the same for the decoded run/level/sign in prm */
 
@@ -433,8 +433,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -482,8 +482,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
 }
 
 static inline s32 criIsReady8026E334(void *arg0) {
-    s32 fn_80230D1C(void *);
-    return fn_80230D1C(arg0) == 3;
+    s32 ADXT_GetStat(void *);
+    return ADXT_GetStat(arg0) == 3;
 }
 static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_8027E748(s32, s32);
@@ -495,8 +495,8 @@ static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -545,7 +545,7 @@ mid:
     r = fn_8027E748((s32)arg0, 0x1B);
     if (vt->f44 != r) {
         vt->f44 = r;
-        fn_802316D0(h, r);
+        ADXT_SetSvrFreq(h, r);
     }
     return result.value;
 }
@@ -575,7 +575,7 @@ s32 fn_8027B08C(s32 arg0, s32 arg1);
 
 s32 fn_8027E3D0(void *arg0);
 
-s32 fn_8027E6B4(s32 arg0, s32 arg1, s32 *arg2);
+s32 SFD_GetCond(s32 arg0, s32 arg1, s32 *arg2);
 
 s32 fn_8027F204(void *arg0, s32 *arg1, s32 *arg2);
 
@@ -588,11 +588,11 @@ void fn_80280434(s32 arg0, s32 *arg1, s32 *arg2);
 void fn_8026EC24(s32 arg0, s32 arg1);
 
 void poolfill_80253198_7(void) {
-    fn_8024E658((s32)"E202191 mwPlyGetPlyInf: handle is invalid.");
-    fn_8024E658((s32)"E1122643 mwPlyGetFlowInf: handle is invalid.");
-    fn_8024E658((s32)"E302251 mwPlySetSpeedRational: handle is invalid.");
-    fn_8024E658((s32)"E302251 mwPlySetSpeed: handle is invalid.");
-    fn_8024E658((s32)"E211051 mwPlySetFloatSpeed: handle is invalid.");
-    fn_8024E658((s32)"E5060801 mwPlySetUpdateTimeAuto: handle is invalid.");
+    MWSFSVM_Error((s32)"E202191 mwPlyGetPlyInf: handle is invalid.");
+    MWSFSVM_Error((s32)"E1122643 mwPlyGetFlowInf: handle is invalid.");
+    MWSFSVM_Error((s32)"E302251 mwPlySetSpeedRational: handle is invalid.");
+    MWSFSVM_Error((s32)"E302251 mwPlySetSpeed: handle is invalid.");
+    MWSFSVM_Error((s32)"E211051 mwPlySetFloatSpeed: handle is invalid.");
+    MWSFSVM_Error((s32)"E5060801 mwPlySetUpdateTimeAuto: handle is invalid.");
 }
 

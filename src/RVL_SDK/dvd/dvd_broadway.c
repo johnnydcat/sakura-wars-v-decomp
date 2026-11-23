@@ -1267,12 +1267,12 @@ u32 DVDLowGetCoverRegister(void) {
     return diRegValCache.CoverRegVal;
 }
 
-u32 fn_8030C3E0(void) {
+u32 DVDLowGetStatusRegister(void) {
     return statusRegister[0];
 }
 
-/* this SDK's: the game's symbols call it DVDLowGetStatusRegister; it reads the control register buffer */
-u32 DVDLowGetStatusRegister(void) {
+/* this SDK's: the game's symbols call it DVDLowGetControlRegister; it reads the control register buffer */
+u32 DVDLowGetControlRegister(void) {
     return controlRegister[0];
 }
 
@@ -1318,8 +1318,8 @@ bool DVDLowPrepareStatusRegister(DVDLowCallback callback) {
     return true;
 }
 
-/* DVDLowPrepareControlRegister: this SDK's, not in Petari (the game names it fn_8030C6E0) */
-bool fn_8030C6E0(DVDLowCallback callback) {
+/* DVDLowPrepareControlRegister: this SDK's, not in Petari (the game names it DVDLowPrepareControlRegister) */
+bool DVDLowPrepareControlRegister(DVDLowCallback callback) {
     dvdContext_t* dvdContext;
     IOSError rv;
 
@@ -1352,7 +1352,7 @@ bool DVDLowMaskCoverInterrupt(void) {
     return true;
 }
 
-bool fn_8030C880(DVDLowCallback callback) {
+bool DVDLowClearCoverInterrupt(DVDLowCallback callback) {
     dvdContext_t* dvdContext;
     IOSError rv;
 
@@ -1372,7 +1372,7 @@ bool fn_8030C880(DVDLowCallback callback) {
     return true;
 }
 
-BOOL fn_8030C9F0(const OSAlarm*) {
+BOOL __DVDLowTestAlarm(const OSAlarm*) {
     return FALSE;
 }
 

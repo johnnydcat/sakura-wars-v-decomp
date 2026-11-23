@@ -239,7 +239,7 @@ void fn_801D47D4(Plaa801D4150 *);
 
 void *fn_801D4150(Plaa801D4150 *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
-    M2C_UNK fn_80215630(void *, void *, void *, s32, s32);
+    M2C_UNK __construct_array(void *, void *, void *, s32, s32);
     void fn_801D4290(Plaa801D4150 *);
     void fn_801D48D8(Plaa801D4150 *);
     M2C_UNK fn_8009518C(void *, void *);
@@ -248,7 +248,7 @@ void *fn_801D4150(Plaa801D4150 *arg0, M2C_UNK arg1) {
 
     fn_80093C3C(arg0, arg1, 0x1005);
     arg0->f10 = ((M2C_UNK *)lbl_804079A8);
-    fn_80215630(arg0->fD0, fn_800711B0, fn_80007584, 4, 5);
+    __construct_array(arg0->fD0, fn_800711B0, fn_80007584, 4, 5);
     arg0->f1F0 = 0;
     arg0->f1F4 = 0;
     fn_801D4290(arg0);
@@ -261,8 +261,8 @@ void *fn_801D4150(Plaa801D4150 *arg0, M2C_UNK arg1) {
 
 void *fn_801D41F4(Plaa801D4150 *arg0, s32 arg1) {
     M2C_UNK fn_801D42DC(Plaa801D4150 *);
-    M2C_UNK fn_802A6B00(void *);
-    M2C_UNK fn_80215728(void *, void *, s32, s32);
+    M2C_UNK DetachSound__Q34nw4r3snd11SoundHandleFv(void *);
+    M2C_UNK __destroy_arr(void *, void *, s32, s32);
     M2C_UNK fn_80093D04(void *, s32);
     M2C_UNK fn_80017884(void *);
     void fn_80007584();
@@ -271,12 +271,12 @@ void *fn_801D41F4(Plaa801D4150 *arg0, s32 arg1) {
         arg0->f10 = ((M2C_UNK *)lbl_804079A8);
         fn_801D42DC(arg0);
         if (&arg0->f1F4 != NULL) {
-            fn_802A6B00(&arg0->f1F4);
+            DetachSound__Q34nw4r3snd11SoundHandleFv(&arg0->f1F4);
         }
         if (&arg0->f1F0 != NULL) {
-            fn_802A6B00(&arg0->f1F0);
+            DetachSound__Q34nw4r3snd11SoundHandleFv(&arg0->f1F0);
         }
-        fn_80215728(arg0->fD0, fn_80007584, 4, 5);
+        __destroy_arr(arg0->fD0, fn_80007584, 4, 5);
         fn_80093D04(arg0, 0);
         if (arg1 > 0) {
             fn_80017884(arg0);

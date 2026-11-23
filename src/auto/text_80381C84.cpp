@@ -392,7 +392,7 @@ void *fn_8038215C(Obj8043978C *arg0, void *arg1, s32 arg2, s32 arg3) {
     extern char lbl_804397B0[];
     void *memset(void *, s32, u32);
     s32 fn_8000D6E4(s32);
-    M2C_UNK fn_8021AAB4(void *, ...);
+    M2C_UNK printf(void *, ...);
     void fn_80382370(Obj8043978C *);
     void fn_803823E0(Obj8043978C *, s32);
     void fn_803828B0(Obj8043978C *);
@@ -409,7 +409,7 @@ void *fn_8038215C(Obj8043978C *arg0, void *arg1, s32 arg2, s32 arg3) {
     arg0->f60 = arg2;
     memset(arg1, 0xAA, arg2);
     temp_r31 = fn_8000D6E4(0x318);
-    fn_8021AAB4(lbl_804397B0, temp_r31);
+    printf(lbl_804397B0, temp_r31);
     arg0->f54 = temp_r31;
     if (temp_r31 == 0) {
         fn_803828B0(arg0);
@@ -436,7 +436,7 @@ s32 fn_803827A4(void *);
 void fn_803828B0(Obj8043978C *);
 M2C_UNK OSCancelThread(s32);
 M2C_UNK fn_8000D744(s32);
-M2C_UNK fn_8021AAB4(void *,...);
+M2C_UNK printf(void *,...);
 s32 thread;
 if(arg0){
 arg0->f10=lbl_8043978C;
@@ -449,7 +449,7 @@ fn_80382704(arg0);
 if(arg0->f54){
 if(!fn_803827A4(arg0))OSCancelThread(arg0->f54);
 thread=arg0->f54;
-fn_8021AAB4(lbl_804397BC,thread);
+printf(lbl_804397BC,thread);
 fn_8000D744(thread);
 arg0->f54=0;
 }
@@ -718,13 +718,13 @@ void fn_80382880(V_fn_80382880_arg0 *arg0) {
 
 void fn_803828B0(Obj8043978C *arg0) {
     M2C_UNK fn_8000D744(s32);
-    M2C_UNK fn_8021AAB4(void *, ...);
+    M2C_UNK printf(void *, ...);
     extern char lbl_804397BC[];
     s32 temp_r31;
 
     if (arg0->f5C != 0) {
         temp_r31 = arg0->f58;
-        fn_8021AAB4(lbl_804397BC, temp_r31);
+        printf(lbl_804397BC, temp_r31);
         fn_8000D744(temp_r31);
         arg0->f58 = 0;
         arg0->f5C = 0;

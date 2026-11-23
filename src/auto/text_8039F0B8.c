@@ -175,35 +175,35 @@ void fn_8039F244(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
 }
 
 void fn_8039F364(s32 arg0) {
-    M2C_UNK fn_80314D70(u8 *, s32, u16, u16, s32, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_80314FD0(u8 *, M2C_UNK, M2C_UNK, f32, f32, f32, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK GXInitTexObj(u8 *, s32, u16, u16, s32, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK GXInitTexObjLOD(u8 *, M2C_UNK, M2C_UNK, f32, f32, f32, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK GXLoadTexObj(u8 *, M2C_UNK);
     extern void *lbl_80570BEC;
     
     u8 obj[0x20];
 
-    fn_80314D70(obj, arg0, ((T_lbl_80570BEC *)lbl_80570BEC)->f1E, ((T_lbl_80570BEC *)lbl_80570BEC)->f20, ((T_lbl_80570BEC *)lbl_80570BEC)->f18, 0, 0, 0);
-    fn_80314FD0(obj, 1, 1, 0.0f, 0.0f, 0.0f, 0, 0, 0);
+    GXInitTexObj(obj, arg0, ((T_lbl_80570BEC *)lbl_80570BEC)->f1E, ((T_lbl_80570BEC *)lbl_80570BEC)->f20, ((T_lbl_80570BEC *)lbl_80570BEC)->f18, 0, 0, 0);
+    GXInitTexObjLOD(obj, 1, 1, 0.0f, 0.0f, 0.0f, 0, 0, 0);
     GXLoadTexObj(obj, 0);
 }
 
 void fn_8039F3DC(void) {
- M2C_UNK GXSetProjection(u8*,s32); M2C_UNK fn_80345F00(); void fn_80316A50(s32,s32,s32); M2C_UNK GXSetNumTexGens(u8); M2C_UNK GXSetNumTevStages(u8); M2C_UNK GXSetNumChans(s32); M2C_UNK GXSetTexCoordGen2(s32,s32,s32,s32,s32,s32); M2C_UNK GXSetTevOrder(s32,s32,s32,s32); M2C_UNK fn_803169A0(s32,s32,s32,s32);
- M2C_UNK fn_80346660(u8*,f32,f32,f32,f32,f32,f32);
- M2C_UNK fn_80346350(void*,f32,f32,f32);
+ M2C_UNK GXSetProjection(u8*,s32); M2C_UNK PSMTXIdentity(); void GXSetZMode(s32,s32,s32); M2C_UNK GXSetNumTexGens(u8); M2C_UNK GXSetNumTevStages(u8); M2C_UNK GXSetNumChans(s32); M2C_UNK GXSetTexCoordGen2(s32,s32,s32,s32,s32,s32); M2C_UNK GXSetTevOrder(s32,s32,s32,s32); M2C_UNK GXSetBlendMode(s32,s32,s32,s32);
+ M2C_UNK C_MTXOrtho(u8*,f32,f32,f32,f32,f32,f32);
+ M2C_UNK PSMTXScale(void*,f32,f32,f32);
  f32 fn_8039C84C(); f32 fn_8039C854();
  extern void *lbl_80570BEC;
  
  u8 sp68[0x40],sp38[0x30],sp8[0x30];
  f32 y, x;
  f32 width=fn_8039C84C();
- fn_80346660(sp68,0.0f,fn_8039C854(),0.0f,width,0.0f,-100.0f);
- GXSetProjection(sp68,1);fn_80345F00(sp38);GXLoadPosMtxImm(sp38,0);GXSetCurrentMtx(0);fn_80316A50(1,7,1);
+ C_MTXOrtho(sp68,0.0f,fn_8039C854(),0.0f,width,0.0f,-100.0f);
+ GXSetProjection(sp68,1);PSMTXIdentity(sp38);GXLoadPosMtxImm(sp38,0);GXSetCurrentMtx(0);GXSetZMode(1,7,1);
  y=1.0f/(f32)((T_lbl_80570BEC *)lbl_80570BEC)->f20;
  x=1.0f/(f32)((T_lbl_80570BEC *)lbl_80570BEC)->f1E;
- fn_80346350(sp8,x,y,1.0f);
+ PSMTXScale(sp8,x,y,1.0f);
  GXLoadTexMtxImm(sp8,30,1);GXSetNumTexGens(1);GXSetTexCoordGen2(0,1,4,30,0,125);
- GXSetNumChans(1);GXSetNumTevStages(1);GXSetTevOp(0,0);GXSetTevOrder(0,0,0,4);fn_803169A0(1,4,5,0);GXClearVtxDesc();
+ GXSetNumChans(1);GXSetNumTevStages(1);GXSetTevOp(0,0);GXSetTevOrder(0,0,0,4);GXSetBlendMode(1,4,5,0);GXClearVtxDesc();
  GXSetVtxDesc(9,1);GXSetVtxDesc(11,1);GXSetVtxDesc(13,1);
  GXSetVtxAttrFmt(0,9,1,3,0);GXSetVtxAttrFmt(0,11,1,5,0);GXSetVtxAttrFmt(0,13,1,3,0);
 }
@@ -211,7 +211,7 @@ void fn_8039F3DC(void) {
 s32 fn_8039F59C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u8 *str);
 
 s32 fn_8039F59C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u8 *str) {
-    u8 *fn_803505D0(u8 *, s32 *, s32 *, s32 *, s32 *);
+    u8 *OSGetFontTexture(u8 *, s32 *, s32 *, s32 *, s32 *);
     void fn_8039F244(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
     void fn_8039F364(s32);
     void fn_8039F3DC();
@@ -224,7 +224,7 @@ s32 fn_8039F59C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
     total = 0;
     fn_8039F3DC();
     while ((s8) *str != 0) {
-        str = fn_803505D0(str, &a, &b, &c, &d);
+        str = OSGetFontTexture(str, &a, &b, &c, &d);
         fn_8039F364(a);
         fn_8039F244(arg0 + total, arg1, arg2, arg3, arg4, arg5, arg6, arg7, b, c);
         total += (d * arg2) / 24;

@@ -1,8 +1,5 @@
 /* Wii SDK: 0x802D89D0 to 0x802D8E14. From the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0);
    identical code here (every function in it matches). */
-/* data the game's other units name by address */
-#define _btu_g_count lbl_80570440
-#define _btu_last_timer_tick lbl_80570444
 #include <bt_types.h>
 #include <bta_sys.h>
 #include <bte.h>

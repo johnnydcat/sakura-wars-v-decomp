@@ -54,7 +54,7 @@ void OSInitMutex(OSMutex* mutex) {
     mutex->count = 0;
 }
 
-void OSLockMutex(OSMutex* mutex) {
+void OSLockMutex(OSMutex*mutex) {
     BOOL enabled;
     OSThread* currentThread, *ownerThread;
 
@@ -62,7 +62,7 @@ void OSLockMutex(OSMutex* mutex) {
     currentThread = OSGetCurrentThread();
 
     for (;;) {
-        ownerThread = ((OSMutex*)mutex)->thread;
+        ownerThread = mutex->thread;
 
         if (ownerThread == NULL) {
             mutex->thread = currentThread;

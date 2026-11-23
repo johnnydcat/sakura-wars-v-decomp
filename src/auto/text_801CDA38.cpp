@@ -67,7 +67,7 @@ u64 fn_801CD824(void *arg0, const void *arg1);
 
 void fn_801CDA38(void *arg0, f32 *arg1) {
     M2C_UNK fn_801CD7AC(void *arg0);
-    M2C_UNK fn_8021C284(s32, const char *, ...);
+    M2C_UNK sscanf(s32, const char *, ...);
     extern const char lbl_803C4C58[];
     extern const f32 lbl_80573920;
     f32 sp10;
@@ -77,7 +77,7 @@ void fn_801CDA38(void *arg0, f32 *arg1) {
     f32 y;
     f32 z;
 
-    fn_8021C284(fn_801CD7AC(arg0), lbl_803C4C58 + 0x55, &sp10, &spC, &sp8);
+    sscanf(fn_801CD7AC(arg0), lbl_803C4C58 + 0x55, &sp10, &spC, &sp8);
     z = sp8;
     y = spC;
     x = sp10;
@@ -89,7 +89,7 @@ void fn_801CDA38(void *arg0, f32 *arg1) {
 
 void fn_801CDAA4(void *arg0, s32 *arg1) {
     M2C_UNK fn_801CD7AC(void *arg0);
-    M2C_UNK fn_8021C284(s32, const char *, ...);
+    M2C_UNK sscanf(s32, const char *, ...);
     extern const char lbl_803C4C58[];
     f32 sp10;
     f32 spC;
@@ -97,7 +97,7 @@ void fn_801CDAA4(void *arg0, s32 *arg1) {
     s32 temp_r31;
     s32 temp_r30;
 
-    fn_8021C284(fn_801CD7AC(arg0), lbl_803C4C58 + 0x55, &sp10, &spC, &sp8);
+    sscanf(fn_801CD7AC(arg0), lbl_803C4C58 + 0x55, &sp10, &spC, &sp8);
     temp_r30 = ScaleToInt(sp8);
     temp_r31 = ScaleToInt(spC);
     arg1[0] = ScaleToInt(sp10);
@@ -107,23 +107,23 @@ void fn_801CDAA4(void *arg0, s32 *arg1) {
 
 void fn_801CDB44(void *arg0, f32 *arg1) {
     M2C_UNK fn_801CD7AC(void *arg0);
-    M2C_UNK fn_8021C284(s32, const char *, ...);
+    M2C_UNK sscanf(s32, const char *, ...);
     extern const char lbl_803C4C58[];
 
-    fn_8021C284(fn_801CD7AC(arg0), lbl_803C4C58 + 0x60, arg1, arg1 + 1, arg1 + 2, arg1 + 4);
+    sscanf(fn_801CD7AC(arg0), lbl_803C4C58 + 0x60, arg1, arg1 + 1, arg1 + 2, arg1 + 4);
 }
 
 void fn_801CDB94(void *arg0, f32 *arg1) {
     M2C_UNK fn_801CD7AC(void *arg0);
-    M2C_UNK fn_8021C284(s32, const char *, ...);
+    M2C_UNK sscanf(s32, const char *, ...);
     extern const char lbl_803C4C58[];
 
-    fn_8021C284(fn_801CD7AC(arg0), lbl_803C4C58 + 0x70, arg1, arg1 + 1, arg1 + 2, arg1 + 4, arg1 + 5, arg1 + 6, arg1 + 8);
+    sscanf(fn_801CD7AC(arg0), lbl_803C4C58 + 0x70, arg1, arg1 + 1, arg1 + 2, arg1 + 4, arg1 + 5, arg1 + 6, arg1 + 8);
 }
 
 void fn_801CDBF4(void *arg0, f32 *arg1) {
     M2C_UNK fn_801CD7AC(void *arg0);
-    M2C_UNK fn_8021C284(s32, const char *, ...);
+    M2C_UNK sscanf(s32, const char *, ...);
     extern const char lbl_803C4C58[];
     extern const f32 lbl_80573920;
     f32 sp14;
@@ -134,7 +134,7 @@ void fn_801CDBF4(void *arg0, f32 *arg1) {
     f32 y;
     f32 z;
 
-    fn_8021C284(fn_801CD7AC(arg0), lbl_803C4C58 + 0x8C, &sp14, &sp10, &spC, &sp8);
+    sscanf(fn_801CD7AC(arg0), lbl_803C4C58 + 0x8C, &sp14, &sp10, &spC, &sp8);
     z = spC;
     y = sp10;
     x = sp14;

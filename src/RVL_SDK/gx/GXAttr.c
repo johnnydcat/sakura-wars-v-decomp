@@ -6,10 +6,6 @@
 #include "revolution/gx.h"
 #include "revolution/gx/GXRegs.h"
 #include "revolution/gx/shortcut_xf_mem.h"
-extern void *lbl_80422418[];
-extern void *lbl_80422454[];
-extern void *lbl_80422490[];
-extern void *lbl_804224CC[];
 
 static inline void __GXXfVtxSpecs(void) {
     u32 nCols, nNrm, nTex, reg;
@@ -463,10 +459,15 @@ void GXSetTexCoordGen2(GXTexCoordID dst_coord, GXTexGenType func, GXTexGenSrc sr
     mtxIdAttr = (GXAttr)(GX_VA_TEX0MTXIDX + (dst_coord - GX_TEXCOORD0));
     gx->dirtyState |= 0x4000000;
 }
-void *lbl_80422418[0xF] __attribute__((aligned(8))) = { (void *)0x00000000, (void *)0x028001E0, (void *)0x01E00028, (void *)0x00000280, (void *)0x01E00000, (void *)0x00000001, (void *)0x00000606, (void *)0x06060606, (void *)0x06060606, (void *)0x06060606, (void *)0x06060606, (void *)0x06060606, (void *)0x06060808, (void *)0x0A0C0A08, (void *)0x08000000 };
-void *lbl_80422454[0xF] = { (void *)0x00000008, (void *)0x028001E0, (void *)0x01E00028, (void *)0x00000280, (void *)0x01E00000, (void *)0x00000001, (void *)0x00000606, (void *)0x06060606, (void *)0x06060606, (void *)0x06060606, (void *)0x06060606, (void *)0x06060606, (void *)0x06060808, (void *)0x0A0C0A08, (void *)0x08000000 };
-void *lbl_80422490[0xF] = { (void *)0x00000004, (void *)0x02800210, (void *)0x02100028, (void *)0x00170280, (void *)0x02100000, (void *)0x00000001, (void *)0x00000606, (void *)0x06060606, (void *)0x06060606, (void *)0x06060606, (void *)0x06060606, (void *)0x06060606, (void *)0x06060808, (void *)0x0A0C0A08, (void *)0x08000000 };
-void *lbl_804224CC[0xF] = { (void *)0x00000014, (void *)0x028001E0, (void *)0x01E00028, (void *)0x00000280, (void *)0x01E00000, (void *)0x00000001, (void *)0x00000606, (void *)0x06060606, (void *)0x06060606, (void *)0x06060606, (void *)0x06060606, (void *)0x06060606, (void *)0x06060808, (void *)0x0A0C0A08, (void *)0x08000000 };
+/* the render modes of GXFrameBuf.c (the split put this file's .data here) */
+GXRenderModeObj GXNtsc480IntDf __attribute__((aligned(8))) = {
+    0, 640, 480, 480, 40, 0, 640, 480, 1, 0, 0, {6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6}, {8, 8, 10, 12, 10, 8, 8}};
+GXRenderModeObj GXMpal480IntDf = {
+    8, 640, 480, 480, 40, 0, 640, 480, 1, 0, 0, {6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6}, {8, 8, 10, 12, 10, 8, 8}};
+GXRenderModeObj GXPal528IntDf = {
+    4, 640, 528, 528, 40, 23, 640, 528, 1, 0, 0, {6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6}, {8, 8, 10, 12, 10, 8, 8}};
+GXRenderModeObj GXEurgb60Hz480IntDf = {
+    20, 640, 480, 480, 40, 0, 640, 480, 1, 0, 0, {6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6}, {8, 8, 10, 12, 10, 8, 8}};
 
 void GXSetNumTexGens(u8 nTexGens) {
     SC_GEN_MODE_SET_NTEX(gx->genMode, nTexGens);

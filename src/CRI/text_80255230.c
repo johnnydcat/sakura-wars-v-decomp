@@ -28,7 +28,7 @@ typedef struct S_criProcess8026E334_vt { S_criProcess8026E334_vt_MEMBERS } S_cri
 
 s32 fn_8027E748(s32, s32);
 
-M2C_UNK fn_8024E658(s32, ...);
+M2C_UNK MWSFSVM_Error(s32, ...);
 
 typedef struct T_ReleaseSlot_8026FE60_deref_obj {
     u8 pad0[0xC];
@@ -54,27 +54,27 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
 
-s32 fn_80230104(s32 arg0, s32 arg1, s32 arg2);
+s32 ADXT_Create(s32 arg0, s32 arg1, s32 arg2);
 
-M2C_UNK fn_802305E0(s32 arg0);
+M2C_UNK ADXT_Destroy(s32 arg0);
 
-M2C_UNK fn_80230AA8(void *arg0, s32 arg1);
+M2C_UNK ADXT_StartSj(void *arg0, s32 arg1);
 
-M2C_UNK fn_80230C80(void *arg0);
+M2C_UNK ADXT_Stop(void *arg0);
 
-s32 fn_80230D1C(void *arg0);
+s32 ADXT_GetStat(void *arg0);
 
-void fn_802315AC(u8 *arg0, s32 arg1);
+void ADXT_SetOutVol(u8 *arg0, s32 arg1);
 
-s32 fn_80231638(s32 arg0);
+s32 ADXT_GetOutVol(s32 arg0);
 
-void fn_802316D0(void *arg0,s32 arg1);
+void ADXT_SetSvrFreq(void *arg0,s32 arg1);
 
-M2C_UNK fn_80231B9C(s32 arg0, s32 arg1);
+M2C_UNK ADXT_Pause(s32 arg0, s32 arg1);
 
-M2C_UNK fn_80231F3C(void *arg0);
+M2C_UNK ADXT_TermSupply(void *arg0);
 
-void fn_802320CC(void *arg0, s32 arg1);
+void ADXT_SetLnkSw(void *arg0, s32 arg1);
 
 s32 fn_80238474(s32 arg0, s32 arg1, s32 arg2);
 
@@ -97,13 +97,13 @@ void fn_802517D4(void);
 M2C_UNK fn_802517D8(s32 arg0);
 
 s32 fn_80255230(s32 arg0, s32 arg1) {
-    M2C_UNK fn_8024E658(s32, ...);
+    M2C_UNK MWSFSVM_Error(s32, ...);
     M2C_UNK fn_80238474(s32, s32, s32);
     
-    s32 temp_r3 = fn_80230104(2, arg0, arg1 - 0x2000);
+    s32 temp_r3 = ADXT_Create(2, arg0, arg1 - 0x2000);
 
     if (temp_r3 == 0) {
-        fn_8024E658((s32) "E2009051802: Fatal error MWAHX_CreateCoreHn.");
+        MWSFSVM_Error((s32) "E2009051802: Fatal error MWAHX_CreateCoreHn.");
         return 0;
     }
     fn_80238474(temp_r3, arg1 + arg0 - 0x2000, 0x2000);
@@ -111,24 +111,24 @@ s32 fn_80255230(s32 arg0, s32 arg1) {
 }
 
 void fn_802552B4(void) {
-    M2C_UNK fn_802305E0();
-    fn_802305E0();
+    M2C_UNK ADXT_Destroy();
+    ADXT_Destroy();
 }
 
 void fn_802552B8(void) {
-    M2C_UNK fn_80230AA8();
-    fn_80230AA8();
+    M2C_UNK ADXT_StartSj();
+    ADXT_StartSj();
 }
 
 void fn_802552BC(void) {
-    M2C_UNK fn_80230C80();
-    fn_80230C80();
+    M2C_UNK ADXT_Stop();
+    ADXT_Stop();
 }
 
 s32 fn_802552C0(void) {
-    s32 fn_80230D1C();
+    s32 ADXT_GetStat();
 
-    switch (fn_80230D1C()) {
+    switch (ADXT_GetStat()) {
     case 0:
         return 0;
     case 1:
@@ -145,29 +145,29 @@ s32 fn_802552C0(void) {
 }
 
 void fn_80255330(void) {
-    M2C_UNK fn_80231B9C();
-    fn_80231B9C();
+    M2C_UNK ADXT_Pause();
+    ADXT_Pause();
 }
 
-void fn_802315AC();
+void ADXT_SetOutVol();
 
 void fn_80255334(void) {
-    fn_802315AC();
+    ADXT_SetOutVol();
 }
 
 void fn_80255338(void) {
-    M2C_UNK fn_80231638();
-    fn_80231638();
+    M2C_UNK ADXT_GetOutVol();
+    ADXT_GetOutVol();
 }
 
 void fn_8025533C(void) {
-    void fn_802320CC();
-    fn_802320CC();
+    void ADXT_SetLnkSw();
+    ADXT_SetLnkSw();
 }
 
 void fn_80255340(void) {
-    M2C_UNK fn_80231F3C();
-    fn_80231F3C();
+    M2C_UNK ADXT_TermSupply();
+    ADXT_TermSupply();
 }
 
 void fn_80255344(S8024BC74 *arg0, s32 arg1, s32 arg2) {
@@ -228,8 +228,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -277,8 +277,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
 }
 
 static inline s32 criIsReady8026E334(void *arg0) {
-    s32 fn_80230D1C(void *);
-    return fn_80230D1C(arg0) == 3;
+    s32 ADXT_GetStat(void *);
+    return ADXT_GetStat(arg0) == 3;
 }
 static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_8027E748(s32, s32);
@@ -290,8 +290,8 @@ static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -340,7 +340,7 @@ mid:
     r = fn_8027E748((s32)arg0, 0x1B);
     if (vt->f44 != r) {
         vt->f44 = r;
-        fn_802316D0(h, r);
+        ADXT_SetSvrFreq(h, r);
     }
     return result.value;
 }

@@ -585,8 +585,8 @@ s32 fn_8000ED4C(const char *,...);
 void fn_8009D7EC(void);
 
 void fn_8009D888(Obj803EBBD0 *arg0,s32 arg1) {
-s32 fn_8021C530(s32,s32);s32 fn_8021AD08(char*,u32,const char*,...);
-char *fn_8021C4B8(char*,const char*);
+s32 strcmp(s32,s32);s32 snprintf(char*,u32,const char*,...);
+char *strcat(char*,const char*);
 s32 fn_800A6B60(void);M2C_UNK fn_800A40B4(s32,const char*);
 void fn_8009AFF8(void**,s32);
 extern const char lbl_803B8BCC[];
@@ -595,29 +595,29 @@ void *first,*second,*replacement;
 s32 str;const char *name;S8009D888_obj *obj;s32 count,v; s32 eq;
 str=(s32)lbl_803B8BCC;
 obj=arg0->f2B0;
-eq=fn_8021C530(obj?(s32)((void *)obj)+0xc:lbl_8056FC10,str)==0;
+eq=strcmp(obj?(s32)((void *)obj)+0xc:lbl_8056FC10,str)==0;
 if(!eq) {
 if(arg0->f2BC&0x4000) {
 padA[511]=0;textA[511]=0;
-fn_8021AD08(textA,511,lbl_803B8BCC+1,((S800A1670_ctx *)arg0->f294)->f650->f34);
+snprintf(textA,511,lbl_803B8BCC+1,((S800A1670_ctx *)arg0->f294)->f650->f34);
 memset(padA,0x23,0x80);
-if(arg1<0x80){padA[arg1]=0;fn_8021C4B8(textA,padA);}else fn_8021C4B8(textA,lbl_803B8BCC+5);
+if(arg1<0x80){padA[arg1]=0;strcat(textA,padA);}else strcat(textA,lbl_803B8BCC+5);
 v=Variant_GetInt((Variant*)((u8*)arg0+0x28));
-fn_8021AD08(padA,511,lbl_803B8BCC+7,(const char*)ScriptEntryName(arg0->f2B0),v);
-fn_8021C4B8(textA,padA);fn_800A40B4(fn_800A6B60(),textA);return;
+snprintf(padA,511,lbl_803B8BCC+7,(const char*)ScriptEntryName(arg0->f2B0),v);
+strcat(textA,padA);fn_800A40B4(fn_800A6B60(),textA);return;
 }
 if(arg0->f2BC&0x2000) {
 padB[511]=0;textB[511]=0;
-fn_8021AD08(textB,511,lbl_803B8BCC+1,((S800A1670_ctx *)arg0->f294)->f650->f34);
+snprintf(textB,511,lbl_803B8BCC+1,((S800A1670_ctx *)arg0->f294)->f650->f34);
 memset(padB,0x23,0x80);
-if(arg1<0x80){padB[arg1]=0;fn_8021C4B8(textB,padB);}else fn_8021C4B8(textB,lbl_803B8BCC+5);
-fn_8021C4B8(textB,lbl_803B8BCC+0xe);
+if(arg1<0x80){padB[arg1]=0;strcat(textB,padB);}else strcat(textB,lbl_803B8BCC+5);
+strcat(textB,lbl_803B8BCC+0xe);
 fn_8009AFF8(&first,(s32)arg0+0x14);
-fn_8021C4B8(textB,(const char*)ScriptEntryName(first));StrRef_release(&first);
-fn_8021C4B8(textB,(const char*)ScriptEntryName(arg0->f2B0));
+strcat(textB,(const char*)ScriptEntryName(first));StrRef_release(&first);
+strcat(textB,(const char*)ScriptEntryName(arg0->f2B0));
 fn_8009AFF8(&second,(s32)arg0+0x28);
-fn_8021C4B8(textB,(const char*)ScriptEntryName(second));StrRef_release(&second);
-fn_8021C4B8(textB,lbl_803B8BCC+0x10);
+strcat(textB,(const char*)ScriptEntryName(second));StrRef_release(&second);
+strcat(textB,lbl_803B8BCC+0x10);
 fn_800A40B4(fn_800A6B60(),textB);return;
 }
 if((s32)arg0->f2B4==0x45) {
@@ -636,7 +636,7 @@ fn_8009C750(arg0,arg1,0);
 
 void fn_8009DC94(Obj803EBBD0 *arg0) {
     s32 fn_800A6B60(void);
-    s32 fn_8021C530(s32, s32);
+    s32 strcmp(s32, s32);
     M2C_UNK fn_800A40B4(s32, const char *);
     void fn_8009CB30(void *);
     extern const char lbl_803B8BCC[];
@@ -644,7 +644,7 @@ void fn_8009DC94(Obj803EBBD0 *arg0) {
     s32 eq;
 
     str = (s32) lbl_803B8BCC;
-    eq = fn_8021C530(ScriptEntryName(arg0->f2B0), str) == 0;
+    eq = strcmp(ScriptEntryName(arg0->f2B0), str) == 0;
     if (!eq) {
         if (arg0->f2BC & 0x8000) {
             fn_800A40B4(fn_800A6B60(), lbl_803B8BCC + 0x12);
@@ -1502,7 +1502,7 @@ if(&b.obj!=0 && b.obj!=0){void *obj=b.obj;s32 n=((S8009F50C_obj *)obj)->f8-1;((S
 
 void fn_8009F690(S8009ED18 *arg0) {
 M2C_UNK fn_8009AE54(s32,Variant *);
-s32 fn_8021C530(s32,s32);
+s32 strcmp(s32,s32);
 Variant *a=(Variant*)((u8*)arg0+0x14);
 Variant *b=(Variant*)((u8*)arg0+0x28);
 Variant v,w,x;
@@ -1512,7 +1512,7 @@ s32 result;
 Variant *vp;
 s32 ta=arg0->f24,tb=arg0->f38;
 if(ta==2 || tb==2) {
-result=fn_8021C530((s32)VariantFormatString(a),(s32)VariantFormatString(b));
+result=strcmp((s32)VariantFormatString(a),(s32)VariantFormatString(b));
 vp=VariantInitInt(&v,result==0);
 arg0->f2BC|=0x80;
 fn_8009AE54((s32)arg0+0x29C,vp);
@@ -1534,7 +1534,7 @@ if(&x.obj!=NULL) { obj=x.obj; if(obj) { count=obj->f8-1;obj->f8=count;if(count==
 
 void fn_8009F958(S8009ED18 *arg0) {
 M2C_UNK fn_8009AE54(s32,Variant *);
-s32 fn_8021C530(s32,s32);
+s32 strcmp(s32,s32);
 Variant *a=(Variant*)((u8*)arg0+0x14);
 Variant *b=(Variant*)((u8*)arg0+0x28);
 Variant v,w,x;
@@ -1544,7 +1544,7 @@ s32 result;
 Variant *vp;
 s32 ta=arg0->f24,tb=arg0->f38;
 if(ta==2 || tb==2) {
-result=fn_8021C530((s32)VariantFormatString(a),(s32)VariantFormatString(b));
+result=strcmp((s32)VariantFormatString(a),(s32)VariantFormatString(b));
 vp=VariantInitInt(&v,result!=0);
 arg0->f2BC|=0x80;
 fn_8009AE54((s32)arg0+0x29C,vp);
@@ -2848,7 +2848,7 @@ void *fn_800A239C(void) {
 }
 
 void *fn_800A23A8(void) {
-    M2C_UNK fn_80215630(void *, void *, void *, s32, s32);
+    M2C_UNK __construct_array(void *, void *, void *, s32, s32);
     void *fn_8000D760(s32);
     extern M2C_UNK fn_800735AC[];
     extern M2C_UNK fn_80007508[];
@@ -2859,7 +2859,7 @@ void *fn_800A23A8(void) {
     temp_r3 = fn_8000D760(0x2C0);
     if (temp_r3 != NULL) {
         temp_r3->f0 = lbl_803EB318;
-        fn_80215630((char *) temp_r3 + 0x14, fn_800735AC, fn_80007508, 0x14, 0x20);
+        __construct_array((char *) temp_r3 + 0x14, fn_800735AC, fn_80007508, 0x14, 0x20);
         temp_r3->f2A0 = 0;
         temp_r3->f29C = 0;
         temp_r3->f2AC = 0;
@@ -2872,7 +2872,7 @@ void *fn_800A23A8(void) {
 void *fn_800A2430(Obj *arg0, s32 arg1) {
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     void fn_8000D810();
-    M2C_UNK fn_80215728(void *, void *, s32, s32);
+    M2C_UNK __destroy_arr(void *, void *, s32, s32);
     M2C_UNK fn_80007508();
     S800A2430_obj *obj;
     s32 count;
@@ -2901,7 +2901,7 @@ void *fn_800A2430(Obj *arg0, s32 arg1) {
                     }
                 }
             }
-            fn_80215728(&arg0->unk14, (void *) fn_80007508, 0x14, 0x20);
+            __destroy_arr(&arg0->unk14, (void *) fn_80007508, 0x14, 0x20);
         }
         if (arg1 > 0) {
             fn_8000D810(arg0);

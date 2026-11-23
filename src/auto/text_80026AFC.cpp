@@ -356,7 +356,7 @@ arg0->f0|=0x40000000;
 #pragma opt_lifetimes off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_800271A4(Obj803E52A0 *arg0,s32 arg1,f32 dt) {
  void fn_80027540(Obj803E52A0 *, f32); void fn_80027A10(Obj803E52A0 *,s32,f32);
- void fn_800282CC(Obj803E52A0 *); f64 fn_802240F0(f64);
+ void fn_800282CC(Obj803E52A0 *); f64 floor(f64);
  void *owner; T_Obj803E52A0_2C *data; T_Obj803E52A0_2C *dataB; T_Obj803E52A0_2C *data2; f32 time;
  if((arg0->f0&0x40000000) || !(owner=arg0->f24->f40)) return;
  data=arg0->f2C;
@@ -369,7 +369,7 @@ void fn_800271A4(Obj803E52A0 *arg0,s32 arg1,f32 dt) {
  if(time<SwapF32p_8004747C(&dataB->f4))return;
  if(time<=0.0001f+SwapF32p_8004747C(&dataB->f4))fn_80027540(arg0,time);
  }
- arg0->f7C=(f32)fn_802240F0(arg0->f78);
+ arg0->f7C=(f32)floor(arg0->f78);
  data2=arg0->f2C;
  time=arg0->f78+dt;
  arg0->f78=time;
@@ -513,7 +513,7 @@ void fn_80028380(Obj803E52A0 *,s32,s32,s32);void fn_80028578(Obj803E52A0 *,s32,v
 void fn_800286B0(Obj803E52A0 *,s32,s32,s32);void fn_80028794(Obj803E52A0 *,s32,s32,s32);
 M2C_UNK fn_803A1240(void*,void*,void*);void fn_803A1100(s32,s32);
 void fn_8037E458(void*,void*,u32);M2C_UNK fn_8035E844(s32,f32*);
-f64 fn_80223EB0(f64);f64 fn_802240F0(f64);f32 fn_80381560(s32);
+f64 ceil(f64);f64 floor(f64);f32 fn_80381560(s32);
 SplineState27A10 *self=(SplineState27A10*)arg0;
 Vec80036E70 a,b,dir,camera,uvdir;
 f32 u0,v0,u1,v1;
@@ -534,7 +534,7 @@ return;
 }
 time=self->time-SwapF32p_8004747C(&((Vfn_80027A10_0 *)(self->data))->f4);
 if(farg0<0.0001f)time+=1.0f;
-if(time<0.0f)frac=time-(f32)fn_80223EB0(time);else frac=time-(f32)fn_802240F0(time);
+if(time<0.0f)frac=time-(f32)ceil(time);else frac=time-(f32)floor(time);
 if(frac)self->index=fn_80381544(time)+1;
 else self->index=fn_80381544(time);
 for(i=1;i<self->index;i++)if(!self->valid[i])self->index=i;

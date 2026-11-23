@@ -710,7 +710,7 @@ s32 result = 0;
 extern S80362BB0 *lbl_805709A0;
 
 f32 fn_8039E128(f32);
-f64 fn_802240F0(f64);
+f64 floor(f64);
 f32 fn_8037775C(f32 *, f32 *);
 M2C_UNK fn_8035E844(s32, f32 *);
 M2C_UNK fn_8039E528(f32 *, void *);
@@ -723,8 +723,8 @@ if (distance < arg1->f30) goto near;
 if (distance > arg1->f34) {
  if (fn_8039E128(1e+02f) > arg1->f38) goto done;
  if (arg1->f40 < 0.0f) result = fn_80381544(arg1->f3C);
- else { if (fn_8039E128(1.0f + (arg1->f40 - arg1->f3C)) < 0.0f) value = -(f32)fn_802240F0(-fn_8039E128(1.0f + (arg1->f40 - arg1->f3C)));
-else value = (f32)fn_802240F0(fn_8039E128(1.0f + (arg1->f40 - arg1->f3C)));
+ else { if (fn_8039E128(1.0f + (arg1->f40 - arg1->f3C)) < 0.0f) value = -(f32)floor(-fn_8039E128(1.0f + (arg1->f40 - arg1->f3C)));
+else value = (f32)floor(fn_8039E128(1.0f + (arg1->f40 - arg1->f3C)));
 result = fn_80381544(arg1->f3C + value);
 if (result < 0) result = 0; }
 } else {
@@ -734,8 +734,8 @@ if (result < 0) result = 0; }
  else {
  low = arg1->f28 - ratio * (arg1->f28 - arg1->f3C);
  high = arg1->f2C - ratio * (arg1->f2C - arg1->f40);
- if (fn_8039E128(1.0f + (high - low)) < 0.0f) value = -(f32)fn_802240F0(-fn_8039E128(1.0f + (high - low)));
-else value = (f32)fn_802240F0(fn_8039E128(1.0f + (high - low)));
+ if (fn_8039E128(1.0f + (high - low)) < 0.0f) value = -(f32)floor(-fn_8039E128(1.0f + (high - low)));
+else value = (f32)floor(fn_8039E128(1.0f + (high - low)));
 result = fn_80381544(low + value);
 if (result < 0) result = 0;
  }
@@ -744,8 +744,8 @@ goto done;
 near:
 if (fn_8039E128(1e+02f) > arg1->f24) goto done;
 if (arg1->f2C < 0.0f) result = fn_80381544(arg1->f28);
-else { if (fn_8039E128(1.0f + (arg1->f2C - arg1->f28)) < 0.0f) value = -(f32)fn_802240F0(-fn_8039E128(1.0f + (arg1->f2C - arg1->f28)));
-else value = (f32)fn_802240F0(fn_8039E128(1.0f + (arg1->f2C - arg1->f28)));
+else { if (fn_8039E128(1.0f + (arg1->f2C - arg1->f28)) < 0.0f) value = -(f32)floor(-fn_8039E128(1.0f + (arg1->f2C - arg1->f28)));
+else value = (f32)floor(fn_8039E128(1.0f + (arg1->f2C - arg1->f28)));
 result = fn_80381544(arg1->f28 + value);
 if (result < 0) result = 0; }
 done:

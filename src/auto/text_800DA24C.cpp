@@ -278,7 +278,7 @@ void *fn_800DA3B0(Obj803ED6F0 *arg0, s32 arg1) {
 #pragma opt_common_subs reset
 void fn_800DA50C(Obj803ED5F8 *arg0) {
 s32 fn_800081A4(void); s32 fn_80008058(void);
-s32 fn_8021AD08(char*,s32,const char*,...);
+s32 snprintf(char*,s32,const char*,...);
 void fn_8000B1DC(void*,const char*,char*,s32,s32);
 
 extern char lbl_8044ADF0[16];
@@ -297,7 +297,7 @@ case 1:
 if(((Obj803ED5F8_f5C *)arg0->f5C)->f4&0x20000000) {
 n=fn_800081A4()?0:fn_80008058();
 if(n<0 || 8<n) { fn_800179FC((s32)arg0,(void*)(lbl_803BA588+0x1b),lbl_803BA588+0x33,n); n=0; }
-fn_8021AD08(lbl_8044ADF0,15,lbl_803BA588+0x35,lbl_803BA588+0x33,n);
+snprintf(lbl_8044ADF0,15,lbl_803BA588+0x35,lbl_803BA588+0x33,n);
 fn_8000B1DC(arg0->f5C,lbl_803BA588,lbl_8044ADF0,1,0);
 arg0->f4C++;
 } break;

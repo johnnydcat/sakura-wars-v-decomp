@@ -1,7 +1,6 @@
 /* Wii SDK: 0x8034AD00 to 0x8034B5C8. From the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0);
    identical code here (every function in it matches). */
 /* names this game's symbols.txt has for these functions */
-#define __OSTimeToSystemTime fn_80354A50
 #include "revolution/os/OSAlarm.h"
 #include "revolution/dvd.h"
 #include "revolution/os.h"
@@ -264,12 +263,12 @@ void* OSGetAlarmUserData(const OSAlarm* alarm) {
 }
 /* new in this SDK (from the game): alarms a thread owns (tag 0xFFFFFFFF, the thread in userData), which
    OSCancelThread cancels */
-void fn_8034B510(OSAlarm* alarm, OSThread* thread) {
+void __OSSetInternalAlarmUserData(OSAlarm* alarm, OSThread* thread) {
     alarm->userData = thread;
     alarm->tag = 0xFFFFFFFF;
 }
 
-void fn_8034B520(OSThread* thread) {
+void __OSCancelInternalAlarms(OSThread* thread) {
     BOOL enabled;
     OSAlarm* alarm;
     OSAlarm* next;

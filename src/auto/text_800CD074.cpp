@@ -385,7 +385,7 @@ s32 fn_80011F10(s32); void fn_80011EB8(s32);
 void fn_800DA1F0(s32); s32 fn_800DA230(void);
 s32 fn_800121E8(void); void fn_800D88F8(s32); s32 fn_800D8970(void);
 s32 fn_80008090(void); s32 fn_80008058(void);
-s32 fn_8021AD08(char*,s32,const char*,...);
+s32 snprintf(char*,s32,const char*,...);
 void fn_8000B1DC(void*,const char*,char*,s32,s32);
 
 extern char lbl_8044ADE0[16];
@@ -434,7 +434,7 @@ case 8:
 if(((Obj803ECF08_f78 *)arg0->f60)->f4&0x20000000) {
 n=fn_80008058()+(fn_80008090()!=0);
 if(n<1 || n>8) { fn_800179FC((s32)arg0,(void*)(lbl_803B9E38+0x1b),lbl_803B9E38+0x33,n); n=1; }
-fn_8021AD08(lbl_8044ADE0,15,lbl_803B9E38+0x35,lbl_803B9E38+0x33,n);
+snprintf(lbl_8044ADE0,15,lbl_803B9E38+0x35,lbl_803B9E38+0x33,n);
 fn_8000B1DC(arg0->f60,lbl_803B9E38,lbl_8044ADE0,1,0);
 arg0->f4C++;
 } break;
@@ -1162,8 +1162,8 @@ void fn_800CF2D4(Obj803ECF68 *arg0) {
  s32 fn_8037A468(void *);
  void fn_8037A3FC(void *,s32,s32,s32);
  s32 fn_80010E2C(s32,s32);
- M2C_UNK fn_802B8A70(s32);
- void *fn_802B8B90(void *,u32);
+ M2C_UNK TPLBind(s32);
+ void *TPLGet(void *,u32);
  void OSReport(const char *,...);
 
  Obj80439418 *obj; Obj80439418_f0 *p;
@@ -1205,9 +1205,9 @@ void fn_800CF2D4(Obj803ECF68 *arg0) {
  delete (DelObjC*)obj;
  arg0->f38=NULL;arg0->f34++;
  case 4:
- fn_802B8A70(arg0->f40);
+ TPLBind(arg0->f40);
  ((T800CF168_a *)arg0)->f8C[arg0->fB0]=arg0->f40;
- p=(Obj80439418_f0 *)fn_802B8B90(((T800CF2D4_a_2 *)arg0)->f8C[arg0->fB0],0);
+ p=(Obj80439418_f0 *)TPLGet(((T800CF2D4_a_2 *)arg0)->f8C[arg0->fB0],0);
  ((T800CF168_a *)arg0)->f44[arg0->fB0]=p->f0->f8;
  index=arg0->fB0;
  if(index==8){arg0->f4=(arg0->f4|0x20000000)&0x7fffffff;arg0->f34++;return;}

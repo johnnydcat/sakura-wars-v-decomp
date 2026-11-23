@@ -77,11 +77,11 @@ struct T_fn_80286AA8_arg1 { T_fn_80286AA8_arg1_MEMBERS };
 
 s32 fn_8027E748(s32, s32);
 
-s32 fn_80230D1C(void *arg0);
+s32 ADXT_GetStat(void *arg0);
 
-void fn_802316D0(void *arg0,s32 arg1);
+void ADXT_SetSvrFreq(void *arg0,s32 arg1);
 
-s32 fn_80244A28(s32 *arg0, const u8 *arg1, const u8 *arg2, s32 *arg3);
+s32 SJ_SearchTag(s32 *arg0, const u8 *arg1, const u8 *arg2, s32 *arg3);
 
 typedef struct T_criProcess8026E334_vt {
     u8 pad0[0x3C];
@@ -97,8 +97,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -146,8 +146,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
 }
 
 static inline s32 criIsReady8026E334(void *arg0) {
-    s32 fn_80230D1C(void *);
-    return fn_80230D1C(arg0) == 3;
+    s32 ADXT_GetStat(void *);
+    return ADXT_GetStat(arg0) == 3;
 }
 static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_8027E748(s32, s32);
@@ -159,8 +159,8 @@ static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -209,7 +209,7 @@ mid:
     r = fn_8027E748((s32)arg0, 0x1B);
     if (((Obj803D1C28_f20AC *)vt)->f44 != r) {
         ((Obj803D1C28_f20AC *)vt)->f44 = r;
-        fn_802316D0(h, r);
+        ADXT_SetSvrFreq(h, r);
     }
     return result.value;
 }
@@ -259,7 +259,7 @@ void fn_8028690C(S8028690C *arg0, s32 arg1) {
 }
 
 void fn_80286914(S80286914 *arg0, s32 arg1, s32 arg2) {
-    s32 fn_80244A28(s32 *, const u8 *, const u8 *, s32 *);
+    s32 SJ_SearchTag(s32 *, const u8 *, const u8 *, s32 *);
     void fn_80287F10(void *, s32, s32);
     extern const u8 lbl_803D2210[16];
     s32 sp10[2];
@@ -271,7 +271,7 @@ void fn_80286914(S80286914 *arg0, s32 arg1, s32 arg2) {
     temp_r31 = arg0->f24;
     sp10[0] = arg1;
     sp10[1] = arg2;
-    if (fn_80244A28(sp10, lbl_803D2210, lbl_803D2210 + 5, sp8) == 0) {
+    if (SJ_SearchTag(sp10, lbl_803D2210, lbl_803D2210 + 5, sp8) == 0) {
         fn_80287F10(temp_r31, 0, 0);
     } else {
         fn_80287F10(temp_r31, sp8[0], sp8[1]);

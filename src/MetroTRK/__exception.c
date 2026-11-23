@@ -5,7 +5,7 @@
    gTRKInterruptVectorTableEnd is at +0x1F34; the 0xC bytes after it are padding before __start.c. */
 
 void TRKInterruptHandler(void);
-void fn_80225588(void);
+void __TRKreset(void);
 
 __declspec(section ".init") asm void gTRKInterruptVectorTable(void) {
     nofralloc
@@ -73,7 +73,7 @@ __declspec(section ".init") asm void gTRKInterruptVectorTable(void) {
     opword 0x00000000
     opword 0x00000000
     opword 0x00000000
-    b fn_80225588
+    b __TRKreset
     opword 0x00000000
     opword 0x00000000
     opword 0x00000000

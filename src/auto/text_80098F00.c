@@ -319,7 +319,7 @@ s32 fn_800990F8(s32 *arg0, s32 arg1) {
     s32 fn_800A6B60(void);
     u8 *fn_800A414C(s32, s32);
     s32 fn_80099074(s32 *, s32);
-    s32 fn_8021C530(s32, s32);
+    s32 strcmp(s32, s32);
     u8 *temp_r3;
     u8 *entries;
     s32 lo;
@@ -336,7 +336,7 @@ s32 fn_800990F8(s32 *arg0, s32 arg1) {
     hi = ((T_fn_800990F8_temp_r3 *)temp_r3)->f14 - 1;
     while (lo <= hi) {
         mid = (lo + hi) / 2;
-        cmp = fn_8021C530(fn_80099074(arg0, *(s32 *)(entries + mid * 16)), arg1);
+        cmp = strcmp(fn_80099074(arg0, *(s32 *)(entries + mid * 16)), arg1);
         if (cmp == 0) {
             return mid;
         }
@@ -599,7 +599,7 @@ s32 fn_80099BC4(s32 arg0, s32 arg1) {
 }
 
 void *fn_80099BD4(void **arg0,s32 arg1) {
-s32 fn_8021C530(s32,s32);
+s32 strcmp(s32,s32);
 M2C_UNK fn_8000ED4C(const char*,...);
 M2C_UNK fn_8037EDD0(s32,void*,u32);
 extern const char lbl_803B8960[];
@@ -619,7 +619,7 @@ while((step=((T_fn_8009920C_dest *)entry)->f20)!=0) {
 const char *str;
 s32 equal;
 if(name) str=(const char*)name+0xc; else str=(const char*)empty;
-equal=fn_8021C530((s32)str,(s32)entry)==0;
+equal=strcmp((s32)str,(s32)entry)==0;
 if(equal) {
 s32 len;
 if(((T_fn_8009920C_dest *)entry)->f18==id) {

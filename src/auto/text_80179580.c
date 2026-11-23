@@ -287,7 +287,7 @@ static inline void SetColors_80179C40(Cmd_80179C40 *self, void *temp){
 }
 
 void *fn_80179580(s32 arg0) {
-    M2C_UNK fn_80215630(void *, void *, void *, s32, s32);
+    M2C_UNK __construct_array(void *, void *, void *, s32, s32);
     M2C_UNK fn_8019A248(s32, s32);
     void *fn_8000D760(s32);
     extern M2C_UNK fn_800735AC[];
@@ -302,7 +302,7 @@ void *fn_80179580(s32 arg0) {
             arg0 += 4;
         }
         temp_r3->f0 = lbl_803EB318;
-        fn_80215630(temp_r3->f14, fn_800735AC, fn_80007508, 0x14, 0x20);
+        __construct_array(temp_r3->f14, fn_800735AC, fn_80007508, 0x14, 0x20);
         temp_r3->f2A0 = 0;
         temp_r3->f29C = 0;
         temp_r3->f2AC = 0;
@@ -634,7 +634,7 @@ void *fn_8017A124(Obj80403F38 *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     M2C_UNK fn_8000D810(void *);
-    M2C_UNK fn_80215728(void *, void *, s32, s32);
+    M2C_UNK __destroy_arr(void *, void *, s32, s32);
     M2C_UNK fn_80007508();
     Obj80403F38_f2B0 *obj;
     s32 count;
@@ -664,7 +664,7 @@ void *fn_8017A124(Obj80403F38 *arg0, s32 arg1) {
                     }
                 }
             }
-            fn_80215728(arg0->f14, (void *) fn_80007508, 0x14, 0x20);
+            __destroy_arr(arg0->f14, (void *) fn_80007508, 0x14, 0x20);
         }
         if (arg1 > 0) {
             fn_8000D810(arg0);

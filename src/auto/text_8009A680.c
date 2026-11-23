@@ -259,7 +259,7 @@ M2C_UNK fn_8009A680(Obj803EB2E0 *arg0, s32 arg1);
 #pragma cplusplus reset
 M2C_UNK fn_8009A680(Obj803EB2E0 *arg0, s32 arg1) {
     M2C_UNK fn_800177E8(void *);
-    M2C_UNK fn_80215630(void *, void *, void *, s32, s32);
+    M2C_UNK __construct_array(void *, void *, void *, s32, s32);
     void fn_8009ABC4(Obj803EB2E0 *);
     extern void *lbl_803EB2E0[];
     extern s32 lbl_8056FE30;
@@ -268,7 +268,7 @@ M2C_UNK fn_8009A680(Obj803EB2E0 *arg0, s32 arg1) {
 
     fn_800177E8(arg0);
     arg0->f10 = (M2C_UNK *)lbl_803EB2E0;
-    fn_80215630((u8 *) arg0 + 0xF0, fn_800735AC, fn_80007508, 0x14, 0xA);
+    __construct_array((u8 *) arg0 + 0xF0, fn_800735AC, fn_80007508, 0x14, 0xA);
     arg0->f1F4 = 0;
     arg0->f1F0 = 0;
     arg0->f200 = 0;
@@ -295,7 +295,7 @@ void * fn_8009A790(Obj803EB2E0 *arg0, s32 arg1);
 #pragma cplusplus reset
 void *fn_8009A790(Obj803EB2E0 *arg0, s32 arg1) {
     void fn_8009AC10();
-    M2C_UNK fn_80215728(void *, void *, s32, s32);
+    M2C_UNK __destroy_arr(void *, void *, s32, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
@@ -329,7 +329,7 @@ void *fn_8009A790(Obj803EB2E0 *arg0, s32 arg1) {
         }
         ref = ((u8 *)arg0) + 0xA0;
         if (ref != NULL) {
-            fn_80215728(ref + 0x50, (void *) fn_80007508, 0x14, 0xA);
+            __destroy_arr(ref + 0x50, (void *) fn_80007508, 0x14, 0xA);
         }
         fn_80017824(arg0, 0);
         if (arg1 > 0) {

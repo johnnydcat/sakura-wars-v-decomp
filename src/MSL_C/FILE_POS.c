@@ -1,7 +1,5 @@
 /* MSL_C FILE_POS.c from the Skyward Sword decomp (zeldaret/ss, CC0): its code is the game's (0x802180C0-0x80218330,
    built with the MSL flags cflags_ss_msl). The game's names for its functions: */
-#define _ftell fn_802180C0
-#define ftell fn_80218168
 
 #include "FILE_POS.h"
 #include "critical_regions.h"

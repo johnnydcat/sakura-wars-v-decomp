@@ -1,7 +1,5 @@
 /* MSL_C math_api.c from the Skyward Sword decomp (zeldaret/ss, CC0): its code is the game's (0x80218968-0x802189FC,
    built with the MSL flags cflags_ss_msl). The game's names for its functions: */
-#define __signbitd fn_80218968
-#define __fpclassifyd fn_80218980
 
 // I think this TU didn't include the header or used a different header
 // allowing for both the inline definition and these symbols to exist

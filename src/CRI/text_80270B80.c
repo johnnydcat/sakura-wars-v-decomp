@@ -49,13 +49,13 @@ struct T_fn_80270D38_base { T_fn_80270D38_base_MEMBERS };
     s32 f1FC;
 struct T_fn_80270DE8_base { T_fn_80270DE8_base_MEMBERS };
 
-s32 fn_80272BE8();
+s32 SFLIB_SetErr();
 
 s32 fn_8027E748(s32, s32);
 
-s32 fn_80230D1C(void *arg0);
+s32 ADXT_GetStat(void *arg0);
 
-void fn_802316D0(void *arg0,s32 arg1);
+void ADXT_SetSvrFreq(void *arg0,s32 arg1);
 
 s32 fn_8026E334(const void *input);
 
@@ -72,8 +72,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
        s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s64, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -121,8 +121,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
 }
 
 static inline s32 criIsReady8026E334(void *arg0) {
-    s32 fn_80230D1C(void *);
-    return fn_80230D1C(arg0) == 3;
+    s32 ADXT_GetStat(void *);
+    return ADXT_GetStat(arg0) == 3;
 }
 static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_8027E748(s32, s32);
@@ -134,8 +134,8 @@ static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s64, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -184,7 +184,7 @@ mid:
     r = fn_8027E748((s32)arg0, 0x1B);
     if (vt->f44 != r) {
         vt->f44 = r;
-        fn_802316D0(h, r);
+        ADXT_SetSvrFreq(h, r);
     }
     return result.value;
 }
@@ -210,14 +210,14 @@ void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2);
 s64 fn_80270B2C(s64 cur, u32 newlo);
 
 s32 fn_80270B80(s32 arg0) {
-    s32 fn_80272BE8(M2C_UNK, M2C_UNK);
-    s32 fn_80272D98();
-    void fn_8027E608(s32, s32, s32);
+    s32 SFLIB_SetErr(M2C_UNK, M2C_UNK);
+    s32 SFLIB_CheckHn();
+    void SFSET_SetCond(s32, s32, s32);
 
-    if (fn_80272D98() != 0) {
-        return fn_80272BE8(0, 0xFF000161);
+    if (SFLIB_CheckHn() != 0) {
+        return SFLIB_SetErr(0, 0xFF000161);
     }
-    fn_8027E608(arg0, 0x31, 1);
+    SFSET_SetCond(arg0, 0x31, 1);
     return 0;
 }
 
@@ -246,26 +246,26 @@ s32 fn_80270C64(s32 arg0) {
 }
 
 void fn_80270CBC(s32 arg0, s32 arg1) {
-    M2C_UNK fn_80272DCC();
-    M2C_UNK fn_80272DD0();
+    M2C_UNK SFLIB_LockCs();
+    M2C_UNK SFLIB_UnlockCs();
     u8 sp8[8];
     u8 *base;
     s32 count;
     s32 total;
 
     base = (u8 *)arg0 + 0xD98;
-    fn_80272DCC(sp8);
+    SFLIB_LockCs(sp8);
     count = ((T_fn_80270CBC_base *)base)->f168 + 1;
     total = ((T_fn_80270CBC_base *)base)->f164 + arg1;
     ((T_fn_80270CBC_base *)base)->f164 = total;
     ((s32 *)(base + 0x16C))[count % 32] = total;
     ((T_fn_80270CBC_base *)base)->f168 = count;
-    fn_80272DD0(sp8);
+    SFLIB_UnlockCs(sp8);
 }
 
 M2C_UNK fn_80270D38(s32 arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_80272DCC();
-    M2C_UNK fn_80272DD0();
+    M2C_UNK SFLIB_LockCs();
+    M2C_UNK SFLIB_UnlockCs();
     u8 sp8[8];
     u8 *base;
     s32 count;
@@ -273,7 +273,7 @@ M2C_UNK fn_80270D38(s32 arg0, s32 arg1, s32 arg2) {
     s32 read;
 
     base = (u8 *) arg0 + 0xD98;
-    fn_80272DCC(sp8);
+    SFLIB_LockCs(sp8);
     read = ((T_fn_80270D38_base *)base)->f1FC;
     count = ((T_fn_80270D38_base *)base)->f1F8;
     if (count - read >= 0x20) {
@@ -289,19 +289,19 @@ M2C_UNK fn_80270D38(s32 arg0, s32 arg1, s32 arg2) {
         total += arg1;
         ((T_fn_80270D38_base *)base)->f1F0 = total;
     }
-    fn_80272DD0(sp8);
+    SFLIB_UnlockCs(sp8);
     return arg2;
 }
 
 s32 fn_80270DE8(s32 arg0, s32 *arg1, s32 *arg2) {
-    M2C_UNK fn_80272DCC();
-    M2C_UNK fn_80272DD0();
+    M2C_UNK SFLIB_LockCs();
+    M2C_UNK SFLIB_UnlockCs();
     u8 sp8[8];
     u8 *base;
     s32 result;
 
     base = (u8 *) arg0 + 0xD98;
-    fn_80272DCC(sp8);
+    SFLIB_LockCs(sp8);
     if (((T_fn_80270DE8_base *)base)->f1F8 - ((T_fn_80270DE8_base *)base)->f1FC <= 0) {
         *arg1 = -1;
         result = 0;
@@ -311,14 +311,14 @@ s32 fn_80270DE8(s32 arg0, s32 *arg1, s32 *arg2) {
         *arg1 = ((s32 *) (base + 0x200))[((T_fn_80270DE8_base *)base)->f1FC % 32];
         ((T_fn_80270DE8_base *)base)->f1FC = ((T_fn_80270DE8_base *)base)->f1FC + 1;
     }
-    fn_80272DD0(sp8);
+    SFLIB_UnlockCs(sp8);
     return result;
 }
 
-s32 fn_80272D98(void *arg0);
+s32 SFLIB_CheckHn(void *arg0);
 
-M2C_UNK fn_80272DCC(M2C_UNK *arg0);
+M2C_UNK SFLIB_LockCs(M2C_UNK *arg0);
 
-M2C_UNK fn_80272DD0(M2C_UNK *arg0);
+M2C_UNK SFLIB_UnlockCs(M2C_UNK *arg0);
 
-void fn_8027E608(s32 arg0, s32 arg1, s32 arg2);
+void SFSET_SetCond(s32 arg0, s32 arg1, s32 arg2);

@@ -294,7 +294,7 @@ void *fn_801D0128(Obj80407488 *arg0, M2C_UNK arg1) {
 void *fn_801D0194(Obj80407488 *arg0, s32 arg1) {
     M2C_UNK fn_80093D04(void *, s32);
     M2C_UNK fn_80017884(void *);
-    M2C_UNK fn_802A6B00(void *);
+    M2C_UNK DetachSound__Q34nw4r3snd11SoundHandleFv(void *);
     M2C_UNK fn_801D0244(Obj804074C8 *);
     
     void *temp_r3;
@@ -304,7 +304,7 @@ void *fn_801D0194(Obj80407488 *arg0, s32 arg1) {
         fn_801D0244((Obj804074C8 *)arg0);
         temp_r3 = (u8 *) arg0 + 0xD4;
         if (temp_r3 != NULL) {
-            fn_802A6B00(temp_r3);
+            DetachSound__Q34nw4r3snd11SoundHandleFv(temp_r3);
         }
         fn_80093D04(arg0, 0);
         if (arg1 > 0) {

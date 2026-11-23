@@ -1,7 +1,6 @@
 /* Wii SDK: 0x80313EE0 to 0x80314728. From the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0);
    identical code here (every function in it matches). */
 /* names this game's symbols.txt has for these functions */
-#define __GetImageTileCount fn_80314CB0
 #include "private/gen_reg.h"
 #include "private/pe_reg.h"
 #include "revolution/gx.h"
@@ -417,17 +416,13 @@ void GXClearBoundingBox(void) {
     BP_SENT();
 }
 
-GXRenderModeObj GXNtsc480IntDf = {
-    0, 640, 480, 480, 40, 0, 640, 480, 1, 0, 0, {6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6}, {8, 8, 10, 12, 10, 8, 8}};
+/* GXNtsc480IntDf: this SDK's render mode is defined in gx/GXAttr.c (this copy was dead-stripped) */
 
 GXRenderModeObj GXNtsc480Int = {
     0, 640, 480, 480, 40, 0, 640, 480, 1, 0, 0, {6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6}, {0, 0, 21, 22, 21, 0, 0}};
 
-GXRenderModeObj GXMpal480IntDf = {
-    8, 640, 480, 480, 40, 0, 640, 480, 1, 0, 0, {6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6}, {8, 8, 10, 12, 10, 8, 8}};
+/* GXMpal480IntDf: this SDK's render mode is defined in gx/GXAttr.c (this copy was dead-stripped) */
 
-GXRenderModeObj GXPal528IntDf = {
-    4, 640, 528, 528, 40, 23, 640, 528, 1, 0, 0, {6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6}, {8, 8, 10, 12, 10, 8, 8}};
+/* GXPal528IntDf: this SDK's render mode is defined in gx/GXAttr.c (this copy was dead-stripped) */
 
-GXRenderModeObj GXEurgb60Hz480IntDf = {
-    20, 640, 480, 480, 40, 0, 640, 480, 1, 0, 0, {6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6}, {8, 8, 10, 12, 10, 8, 8}};
+/* GXEurgb60Hz480IntDf: this SDK's render mode is defined in gx/GXAttr.c (this copy was dead-stripped) */

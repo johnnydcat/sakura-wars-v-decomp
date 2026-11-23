@@ -1,9 +1,5 @@
 /* MSL_C mbstring.c from the Skyward Sword decomp (zeldaret/ss, CC0): its code is the game's (0x80218330-0x80218528,
    built with the MSL flags cflags_ss_msl). The game's names for its functions: */
-#define mbtowc fn_80218330
-#define __mbtowc_noconv fn_80218348
-#define __wctomb_noconv fn_80218394
-#define mbstowcs fn_802183B0
 
 #include "mbstring.h"
 #include <cstring>

@@ -1082,8 +1082,8 @@ void fn_8000905C(s32 arg0) {
     s32 fn_8000997C(void);
     void fn_80009A1C(s32);
     s32 fn_80009A94(void);
-    M2C_UNK fn_802939F0();
-    s32 fn_80294240();
+    M2C_UNK GetInstance__Q44nw4r3snd6detail9AxManagerFv();
+    s32 GetOutputMode__Q44nw4r3snd6detail9AxManagerFv();
     s32 var_r31;
     s32 var_r30;
     s32 var_r29;
@@ -1096,8 +1096,8 @@ void fn_8000905C(s32 arg0) {
         var_r31 = 0;
         var_r30 = 0;
         var_r29 = 1;
-        fn_802939F0();
-        var_r28 = fn_80294240() == 3;
+        GetInstance__Q44nw4r3snd6detail9AxManagerFv();
+        var_r28 = GetOutputMode__Q44nw4r3snd6detail9AxManagerFv() == 3;
         var_r27 = 0;
         var_r26 = 1;
         var_r25 = 0;

@@ -1,11 +1,5 @@
 /* Wii SDK: from the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0); here its functions from 0x803117F0 to 0x80312058
    are identical to the game's. */
-/* data the game's other units name by address */
-#define CPGPLinked lbl_80570600
-#define CPUFifo lbl_804E6A84
-#define GPFifo lbl_804E6A60
-#define GPFifoReady lbl_805705E9
-#define __GXCurrentBP lbl_805705F0
 #include "revolution/gx/GXFifo.h"
 #include "private/cp_reg.h"
 #include "revolution/gx/GXEnum.h"
@@ -347,19 +341,7 @@ void GXGetGPStatus(GXBool* overhi, GXBool* underlow, GXBool* readIdle, GXBool* c
     *brkpt = (u8)CP_REG_STATUS_GET_FIFOBRK(gx->cpStatus);
 }
 
-GXBool GXGetCPUFifo(GXFifoObj *fifo) {
-    __GXFifoObj* realFifo = (__GXFifoObj*)fifo;
-    if (!CPUFifoReady) {
-        return GX_FALSE;
-    }
-
-#if (VERSION == RMGJ01 || VERSION == RMGE01 || VERSION == RMGP01)
-    GXFlush();
-#endif
-    __GXSaveFifo();
-    *realFifo = CPUFifo;
-    return GX_TRUE;
-}
+/* GXGetCPUFifo: this SDK's version is in text_80312060.c (this copy was dead-stripped) */
 
 void GXGetFifoPtrs(const GXFifoObj* fifo, void** readPtr, void** writePtr) {
     __GXFifoObj* realFifo = (__GXFifoObj*) fifo;
@@ -367,23 +349,11 @@ void GXGetFifoPtrs(const GXFifoObj* fifo, void** readPtr, void** writePtr) {
     *writePtr = realFifo->wrPtr;
 }
 
-u32 GXGetFifoCount(const GXFifoObj* fifo) {
-    __GXFifoObj* realFifo = (__GXFifoObj*)fifo;
-    return (u32)realFifo->count;
-}
+/* GXGetFifoCount: this SDK's version is in text_80312060.c (this copy was dead-stripped) */
 
-GXBool GXGetFifoWrap(const GXFifoObj* fifo) {
-    __GXFifoObj* realFifo = (__GXFifoObj*) fifo;
-    return realFifo->wrap;
-}
+/* GXGetFifoWrap: this SDK's version is in text_80312060.c (this copy was dead-stripped) */
 
-GXBreakPtCallback GXSetBreakPtCallback(GXBreakPtCallback cb) {
-    GXBreakPtCallback oldcb = BreakPointCB;
-    BOOL enabled = OSDisableInterrupts();
-    BreakPointCB = cb;
-    OSRestoreInterrupts(enabled);
-    return oldcb;
-}
+/* GXSetBreakPtCallback: this SDK's version is in text_80312060.c (this copy was dead-stripped) */
 
 void GXEnableBreakPt(void* break_pt) {
     BOOL enabled = OSDisableInterrupts();
@@ -410,48 +380,7 @@ void GXDisableBreakPt(void) {
     OSRestoreInterrupts(enabled);
 }
 
-void __GXCleanGPFifo (void)
-{
-    BOOL enabled;
-
-    if ( !GPFifoReady) {
-        return;
-    }
-
-    enabled = OSDisableInterrupts();
-    __GXFifoReadDisable();
-    __GXWriteFifoIntEnable(GX_FALSE, GX_FALSE);
-    GPFifo.rdPtr = GPFifo.wrPtr;
-    GPFifo.count = 0;
-    GX_CP_REG_WRITE_U16(CP_FIFO_COUNTL, GPFifo.count);
-    GX_CP_REG_WRITE_U16(CP_FIFO_WPTRL, TOPHYSICAL(GPFifo.wrPtr));
-    GX_CP_REG_WRITE_U16(CP_FIFO_RPTRL, TOPHYSICAL(GPFifo.rdPtr));
-    GX_CP_REG_WRITE_U16(CP_FIFO_COUNTH, GPFifo.count>>16);
-    GX_CP_REG_WRITE_U16(CP_FIFO_WPTRH, TOPHYSICAL(GPFifo.wrPtr)>>16);
-    GX_CP_REG_WRITE_U16(CP_FIFO_RPTRH, TOPHYSICAL(GPFifo.rdPtr)>>16);
-
-    PPCSync();
-
-    if (CPGPLinked) {
-        u32 reg = 0;
-        CPUFifo.rdPtr = GPFifo.rdPtr;
-        CPUFifo.wrPtr = GPFifo.wrPtr;
-        CPUFifo.count = GPFifo.count;
-        SC_PI_CPWRT_REG_SET_CPWRT(reg, (GX_PHY_ADDR(TOPHYSICAL(CPUFifo.wrPtr)) >> 5));
-        SC_PI_CPWRT_REG_SET_CPWRAP(reg, 0);
-        GX_PI_REG_WRITE_U32(PI_REG_CPWRT, reg);
-        __GXWriteFifoIntEnable(GX_TRUE, GX_FALSE);
-        __GXFifoLink(GX_TRUE);
-    }
-
-    SC_CP_REG_ENABLE_SET_FIFOBRK(gx->cpEnable, 0);
-    SC_CP_REG_ENABLE_SET_FIFOBRKINT(gx->cpEnable, 0);
-    GX_CP_REG_WRITE_U16(CP_ENABLE, gx->cpEnable);
-    __GXCurrentBP = 0;
-    __GXWriteFifoIntReset(GX_TRUE, GX_TRUE);
-    __GXFifoReadEnable();
-    OSRestoreInterrupts(enabled);
-}
+/* __GXCleanGPFifo: this SDK's version is in text_80312060.c (this copy was dead-stripped) */
 
 static void __GXWriteFifoIntEnable(GXBool hi, GXBool lo) {
     SC_CP_REG_ENABLE_SET_OVFLINT(gx->cpEnable, hi);

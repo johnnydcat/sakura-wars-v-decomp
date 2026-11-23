@@ -1,10 +1,4 @@
 /* mem_frameHeap.c: Wii Sports decomp (doldecomp/ogws) source. */
-#define MEMCreateFrmHeapEx fn_80342390
-#define MEMDestroyFrmHeap fn_80342420
-#define MEMAllocFromFrmHeapEx fn_80342450
-#define MEMFreeToFrmHeap fn_80342570
-#define MEMRecordStateForFrmHeap fn_80342610
-#define MEMFreeByStateToFrmHeap fn_803426F0
 #include <revolution/MEM.h>
 #include <revolution/OS.h>
 

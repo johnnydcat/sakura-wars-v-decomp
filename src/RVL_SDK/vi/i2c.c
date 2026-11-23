@@ -1,19 +1,19 @@
 #include "revolution/os.h"
 
-static volatile u32 lbl_8056F618  = 1;
-static volatile u32 lbl_805702F0 = 0;
+static volatile u32 __i2c_ident_flag  = 1;
+static volatile u32 __i2c_ident_first = 0;
 
 #define busRd32(addr) (*(volatile u32 *)(addr))
 #define busWrt32(addr, val) (*(volatile u32 *)(addr)) = (val)
 
-void fn_802BCB80(s32 usec) {
+void WaitMicroTime(s32 usec) {
     OSTime t = __OSGetSystemTime();
 
     while ((s64)(((__OSGetSystemTime() - t) * 8) / 486) < usec);
 }
 
 static void VICheckI2C(void) {
-    lbl_8056F618 = 1;
+    __i2c_ident_flag = 1;
 }
 
 static BOOL __VISetSCL(u32 value) {
@@ -50,26 +50,26 @@ static void __VIOpenI2C(u32 dir) {
 }
 
 static int wait4ClkHigh(void) {
-    fn_802BCB80(2);
+    WaitMicroTime(2);
     return 1;
 }
 
-static s32 fn_802BCC10(u8 slaveAddr) {
+static s32 sendSlaveAddr(u8 slaveAddr) {
     int i;
 
-    if (0 == lbl_8056F618) {
+    if (0 == __i2c_ident_flag) {
         __VISetSDA(1); 
     }
     else {
         __VISetSDA(0);  
     }
 
-    fn_802BCB80(2);
+    WaitMicroTime(2);
     __VISetSCL(0);
 
     for (i = 0; i < 8; i++) {
         if (slaveAddr & 0x80) {
-            if (0 == lbl_8056F618) {
+            if (0 == __i2c_ident_flag) {
                 __VISetSDA(0);
             }
             else {
@@ -77,7 +77,7 @@ static s32 fn_802BCC10(u8 slaveAddr) {
             }
         }
         else {
-            if (0 == lbl_8056F618) {
+            if (0 == __i2c_ident_flag) {
                 __VISetSDA(1); 
             }
             else {
@@ -85,7 +85,7 @@ static s32 fn_802BCC10(u8 slaveAddr) {
             }
         }
 
-        fn_802BCB80(2);
+        WaitMicroTime(2);
         __VISetSCL(1);
 
         if (!wait4ClkHigh()) {
@@ -97,20 +97,20 @@ static s32 fn_802BCC10(u8 slaveAddr) {
     }
 
     __VIOpenI2C(0);
-    fn_802BCB80(2);
+    WaitMicroTime(2);
     __VISetSCL(1);
 
     if (!wait4ClkHigh()) {
         return 0;
     }
     
-    if (1 == lbl_8056F618) {
+    if (1 == __i2c_ident_flag) {
         if (__VIGetSDA() != 0) {
             return 0;
         }
     }
     
-    if (0 == lbl_8056F618) {
+    if (0 == __i2c_ident_flag) {
         __VISetSDA(1);
     }
     else {
@@ -123,14 +123,14 @@ static s32 fn_802BCC10(u8 slaveAddr) {
     return 1;
 }
 
-s32 fn_802BCF60(u8 slaveAddr, u8 *pData, s32 nBytes) {
+s32 __VISendI2CData(u8 slaveAddr, u8 *pData, s32 nBytes) {
     int i;
     u8 data;
     BOOL enabled;
 
-    if (lbl_805702F0 == 0) {
+    if (__i2c_ident_first == 0) {
         VICheckI2C();
-        lbl_805702F0 = 1;
+        __i2c_ident_first = 1;
     }
     
     enabled = OSDisableInterrupts();
@@ -138,17 +138,17 @@ s32 fn_802BCF60(u8 slaveAddr, u8 *pData, s32 nBytes) {
     __VIOpenI2C(1);
     __VISetSCL(1);
 
-    if(0 == lbl_8056F618) {
+    if(0 == __i2c_ident_flag) {
         __VISetSDA(0); 
     }
     else {
         __VISetSDA(1);  
     }
 
-    fn_802BCB80(2);
-    fn_802BCB80(2);
+    WaitMicroTime(2);
+    WaitMicroTime(2);
 
-    if (!fn_802BCC10(slaveAddr)) {
+    if (!sendSlaveAddr(slaveAddr)) {
         OSRestoreInterrupts(enabled);
         return 0;
     }
@@ -160,7 +160,7 @@ s32 fn_802BCF60(u8 slaveAddr, u8 *pData, s32 nBytes) {
         
         for (i = 0; i < 8; i++) {
             if (data & 0x80) {
-                if (0 == lbl_8056F618) {
+                if (0 == __i2c_ident_flag) {
                     __VISetSDA(0); 
                 }
                 else {
@@ -168,7 +168,7 @@ s32 fn_802BCF60(u8 slaveAddr, u8 *pData, s32 nBytes) {
                 }
             }
             else {
-                if (0 == lbl_8056F618) {
+                if (0 == __i2c_ident_flag) {
                     __VISetSDA(1); 
                 }
                 else {
@@ -176,7 +176,7 @@ s32 fn_802BCF60(u8 slaveAddr, u8 *pData, s32 nBytes) {
                 }
             }
 
-            fn_802BCB80(2);
+            WaitMicroTime(2);
             __VISetSCL(1);
 
             if (!wait4ClkHigh()) {
@@ -188,7 +188,7 @@ s32 fn_802BCF60(u8 slaveAddr, u8 *pData, s32 nBytes) {
         }
 
         __VIOpenI2C(0);
-        fn_802BCB80(2);
+        WaitMicroTime(2);
         __VISetSCL(1);
 
         if (!wait4ClkHigh()) {
@@ -196,14 +196,14 @@ s32 fn_802BCF60(u8 slaveAddr, u8 *pData, s32 nBytes) {
             return 0;
         }
 
-        if (1 == lbl_8056F618) {
+        if (1 == __i2c_ident_flag) {
             if (__VIGetSDA() != 0) {
                 OSRestoreInterrupts(enabled);
                 return 0;
             }
         }
 
-        if (0 == lbl_8056F618) {
+        if (0 == __i2c_ident_flag) {
             __VISetSDA(1);
         }
         else {
@@ -217,18 +217,18 @@ s32 fn_802BCF60(u8 slaveAddr, u8 *pData, s32 nBytes) {
 
     __VIOpenI2C(1);
 
-    if (0 == lbl_8056F618) {
+    if (0 == __i2c_ident_flag) {
         __VISetSDA(1);
     }
     else {
         __VISetSDA(0);
     }
 
-    fn_802BCB80(2);
+    WaitMicroTime(2);
     __VISetSCL(1);
-    fn_802BCB80(2);
+    WaitMicroTime(2);
 
-    if(0 == lbl_8056F618) {
+    if(0 == __i2c_ident_flag) {
         __VISetSDA(0);
     }
     else {

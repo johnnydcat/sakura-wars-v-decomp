@@ -725,7 +725,7 @@ M2C_UNK fn_8000EDF0(s32 arg0, s32 arg1, void *arg2, void *arg3) {
 extern const u8 *lbl_8056EC58;
 extern s32 lbl_8056EC5C;
 extern char lbl_803B3AC0[];
-s32 fn_8021AD08(char *, u32, const char *, ...);
+s32 snprintf(char *, u32, const char *, ...);
 M2C_UNK vsnprintf(char *, M2C_UNK, const char *, void *);
 u32 strlen(const char *);
 char buffer[512];
@@ -734,7 +734,7 @@ u32 len=0;
 s32 prefix=1;
 if(lbl_8056EC58 && arg0>=0 && arg0<lbl_8056EC5C && *(s32*)(lbl_8056EC58+arg0*8+4)==0) prefix=0;
 if(prefix) {
-fn_8021AD08(buffer,511,lbl_803B3AC0+3,arg1);
+snprintf(buffer,511,lbl_803B3AC0+3,arg1);
 buffer[511]=0;
 len=strlen(buffer);
 }

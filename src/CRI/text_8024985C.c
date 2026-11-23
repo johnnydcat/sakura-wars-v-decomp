@@ -46,135 +46,135 @@ if(obj) {
 
   ;
 
-s32 fn_80230D1C(void *arg0);
+s32 ADXT_GetStat(void *arg0);
 
-void fn_802316D0(void *arg0,s32 arg1);
+void ADXT_SetSvrFreq(void *arg0,s32 arg1);
 
-void fn_80247580(void);
+void AXRNA_EntryErrFunc(void);
 
-void fn_80247584(void);
+void AXRNA_Init(void);
 
-void fn_802475DC(void);
+void AXRNA_Finish(void);
 
-s32 fn_802476F4(s32 *arg0, s32 arg1, s32 arg2);
+s32 AXRNA_Create(s32 *arg0, s32 arg1, s32 arg2);
 
-M2C_UNK fn_80247B38(s32 arg0);
+M2C_UNK AXRNA_Destroy(s32 arg0);
 
-void fn_80247BFC(s32 arg0,s32 arg1);
+void AXRNA_SetTransSw(s32 arg0,s32 arg1);
 
-Ret80247EFC fn_80247EFC();
+Ret80247EFC AXRNA_SetPlaySw();
 
-s32 fn_8024808C(u8 *arg0);
+s32 AXRNA_GetNumData(u8 *arg0);
 
-s32 fn_80248100(u8 *arg0);
+s32 AXRNA_GetNumRoom(u8 *arg0);
 
-void fn_802489F4(void);
+void AXRNA_ExecServer(void);
 
-void fn_80248AF8(void *arg0, s32 arg1);
+void AXRNA_SetNumChan(void *arg0, s32 arg1);
 
-void fn_80248B08(void *arg0,s32 arg1);
+void AXRNA_SetSfreq(void *arg0,s32 arg1);
 
-void fn_80248BF4(void *arg0, s32 arg1);
+void AXRNA_SetOutVol(void *arg0, s32 arg1);
 
-void fn_80248CA4(void *arg0, s32 arg1, s32 arg2);
+void AXRNA_SetOutPan(void *arg0, s32 arg1, s32 arg2);
 
-void fn_80248D5C(void *arg0, s32 arg1);
+void AXRNA_SetBitPerSmpl(void *arg0, s32 arg1);
 
-s32 fn_80248D6C(void);
+s32 AXRNA_SetStmHdInfo(void);
 
-s32 fn_80248D74(void);
+s32 AXRNA_DiscardData(void);
 
-void fn_8024985C(void) {
-    void fn_80247584(void);
-    fn_80247584();
+void ADXRNA_Init(void) {
+    void AXRNA_Init(void);
+    AXRNA_Init();
 }
 
-void fn_80249860(void) {
-    void fn_802475DC(void);
-    fn_802475DC();
+void ADXRNA_Finish(void) {
+    void AXRNA_Finish(void);
+    AXRNA_Finish();
 }
 
-void fn_80249864(void) {
-    fn_80247580();
+void ADXRNA_EntryErrFunc(void) {
+    AXRNA_EntryErrFunc();
 }
 
-void fn_80249868(void) {
-    M2C_UNK fn_802476F4();
-    fn_802476F4();
+void ADXRNA_Create(void) {
+    M2C_UNK AXRNA_Create();
+    AXRNA_Create();
 }
 
-void fn_8024986C(s32 arg0) {
-    Ret80247EFC fn_80247EFC();
-    void fn_80247BFC(s32, s32);
-    M2C_UNK fn_80247B38(s32);
+void ADXRNA_Destroy(s32 arg0) {
+    Ret80247EFC AXRNA_SetPlaySw();
+    void AXRNA_SetTransSw(s32, s32);
+    M2C_UNK AXRNA_Destroy(s32);
 
-    fn_80247EFC(arg0, 0);
-    fn_80247BFC(arg0, 0);
-    fn_80247B38(arg0);
+    AXRNA_SetPlaySw(arg0, 0);
+    AXRNA_SetTransSw(arg0, 0);
+    AXRNA_Destroy(arg0);
 }
 
-void fn_802498B0(void) {
-    void fn_80247BFC();
-    fn_80247BFC();
+void ADXRNA_SetTransSw(void) {
+    void AXRNA_SetTransSw();
+    AXRNA_SetTransSw();
 }
 
-void fn_802498B4(void) {
-    Ret80247EFC fn_80247EFC();
-    fn_80247EFC();
+void ADXRNA_SetPlaySw(void) {
+    Ret80247EFC AXRNA_SetPlaySw();
+    AXRNA_SetPlaySw();
 }
 
-void fn_802498B8(void) {
-    M2C_UNK fn_8024808C();
-    fn_8024808C();
+void ADXRNA_GetNumData(void) {
+    M2C_UNK AXRNA_GetNumData();
+    AXRNA_GetNumData();
 }
 
-void fn_802498BC(void) {
-    M2C_UNK fn_80248100();
-    fn_80248100();
+void ADXRNA_GetNumRoom(void) {
+    M2C_UNK AXRNA_GetNumRoom();
+    AXRNA_GetNumRoom();
 }
 
-void fn_802498C0(void) {
-    void fn_802489F4(void);
-    fn_802489F4();
+void ADXRNA_ExecServer(void) {
+    void AXRNA_ExecServer(void);
+    AXRNA_ExecServer();
 }
 
-void fn_802498C4(void) {
-    void fn_80248AF8();
-    fn_80248AF8();
+void ADXRNA_SetNumChan(void) {
+    void AXRNA_SetNumChan();
+    AXRNA_SetNumChan();
 }
 
-void fn_802498C8(void) {
-    void fn_80248B08();
-    fn_80248B08();
+void ADXRNA_SetSfreq(void) {
+    void AXRNA_SetSfreq();
+    AXRNA_SetSfreq();
 }
 
-void fn_802498CC(s32 arg0, s32 arg1) {
-    void fn_80248BF4();
-    fn_80248BF4(arg0, arg1);
+void ADXRNA_SetOutVol(s32 arg0, s32 arg1) {
+    void AXRNA_SetOutVol();
+    AXRNA_SetOutVol(arg0, arg1);
 }
 
-void fn_802498D0(void) {
-    void fn_80248CA4();
-    fn_80248CA4();
+void ADXRNA_SetOutPan(void) {
+    void AXRNA_SetOutPan();
+    AXRNA_SetOutPan();
 }
 
-void fn_802498D4(void) {
-    void fn_80248D5C();
-    fn_80248D5C();
+void ADXRNA_SetBitPerSmpl(void) {
+    void AXRNA_SetBitPerSmpl();
+    AXRNA_SetBitPerSmpl();
 }
 
-s32 fn_802498D8(s32 arg0, s32 arg1) {
-    s32 fn_80248D74();
-    return fn_80248D74(arg0, arg1);
+s32 ADXRNA_DiscardData(s32 arg0, s32 arg1) {
+    s32 AXRNA_DiscardData();
+    return AXRNA_DiscardData(arg0, arg1);
 }
 
-void fn_802498DC(void) {
+void ADXRNA_SetTotalNumSmpl(void) {
 
 }
 
-s32 fn_802498E0(void) {
-    M2C_UNK fn_80248D6C();
-    fn_80248D6C();
+s32 ADXRNA_SetStmHdInfo(void) {
+    M2C_UNK AXRNA_SetStmHdInfo();
+    AXRNA_SetStmHdInfo();
     return 0;
 }
 
@@ -192,8 +192,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -241,8 +241,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
 }
 
 static inline s32 criIsReady8026E334(void *arg0) {
-    s32 fn_80230D1C(void *);
-    return fn_80230D1C(arg0) == 3;
+    s32 ADXT_GetStat(void *);
+    return ADXT_GetStat(arg0) == 3;
 }
 static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_8027E748(s32, s32);
@@ -254,8 +254,8 @@ static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -304,7 +304,7 @@ mid:
     r = fn_8027E748((s32)arg0, 0x1B);
     if (((Obj803D1C28_f20AC *)vt)->f44 != r) {
         ((Obj803D1C28_f20AC *)vt)->f44 = r;
-        fn_802316D0(h, r);
+        ADXT_SetSvrFreq(h, r);
     }
     return result.value;
 }

@@ -201,7 +201,7 @@ s32 fn_800499FC(void) {
 
 void fn_80049A04(Obj803E6378 *arg0) {
     f32 fn_80022DB8(void *, u32);
-    f64 fn_80224580(f32, f32);
+    f64 atan2(f32, f32);
     
     Obj803E6378_f2C_f0 *p;
     Obj803E6378_f2C *q;
@@ -236,7 +236,7 @@ void fn_80049A04(Obj803E6378 *arg0) {
     }
     if (ok != 0) {
         if (!(arg0->f70 <= sum)) {
-            v0 = fn_80224580(arg0->f70, sum);
+            v0 = atan2(arg0->f70, sum);
             arg0->f70 = v0 + sum;
         }
     }

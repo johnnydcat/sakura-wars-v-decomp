@@ -1,6 +1,6 @@
 #ifndef CLS_OBJ80423F68_H
 #define CLS_OBJ80423F68_H
-/* Obj80423F68: vtable lbl_80423F68 (auto/text_8032A2D0.c); ctor/dtor fn_8032A2D0, fn_8032A3F0 */
+/* Obj80423F68: vtable __vt__Q36nw4hbm3lyt4Pane (auto/text_8032A2D0.c); ctor/dtor __ct__Q36nw4hbm3lyt4PaneFPCQ46nw4hbm3lyt3res4Pane, __dt__Q36nw4hbm3lyt4PaneFv */
 #define Obj80423F68_MEMBERS \
     void *f0; \
     f32 f4; \
@@ -30,7 +30,7 @@
     u8 fCF; \
     u8 fD0;
 typedef struct Obj80423F68 { Obj80423F68_MEMBERS } Obj80423F68;
-/* Obj80423FD0: vtable lbl_80423FD0 (auto/text_8032B2C0.c); ctor/dtor fn_8032B2C0, fn_8032B3F0; base Obj80423F68 */
+/* Obj80423FD0: vtable __vt__Q36nw4hbm3lyt7Picture (auto/text_8032B2C0.c); ctor/dtor __ct__Q36nw4hbm3lyt7PictureFPCQ46nw4hbm3lyt3res7PictureRCQ36nw4hbm3lyt11ResBlockSet, __dt__Q36nw4hbm3lyt7PictureFv; base Obj80423F68 */
 #define Obj80423FD0_MEMBERS \
     Obj80423F68_MEMBERS \
     u8 pD1[0x3]; \
@@ -43,7 +43,7 @@ typedef struct Obj80423F68 { Obj80423F68_MEMBERS } Obj80423F68;
     u8 pE6[0x2]; \
     s32 fE8;
 typedef struct Obj80423FD0 { Obj80423FD0_MEMBERS } Obj80423FD0;
-/* Obj80424174: vtable lbl_80424174 (auto/text_8032CCC4.c); ctor/dtor fn_8032CCD0, fn_8032CEE0; base Obj80423F68 */
+/* Obj80424174: vtable __vt__Q36nw4hbm3lyt6Window (auto/text_8032CCC4.c); ctor/dtor __ct__Q36nw4hbm3lyt6WindowFPCQ46nw4hbm3lyt3res6WindowRCQ36nw4hbm3lyt11ResBlockSet, __dt__Q36nw4hbm3lyt6WindowFv; base Obj80423F68 */
 #define Obj80424174_MEMBERS \
     Obj80423F68_MEMBERS \
     u8 pD1[0x3]; \

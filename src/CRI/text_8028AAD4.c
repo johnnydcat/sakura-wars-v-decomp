@@ -18,7 +18,7 @@
     u8 p20B0[0x4]; \
     s32 f20B4;
 typedef struct S_criProcess8026E334_8028AAD4 { S_criProcess8026E334_8028AAD4_MEMBERS } S_criProcess8026E334_8028AAD4;
-/* S80289258: first parameter of fn_8028AEDC, fn_8028B004 (merged) */
+/* S80289258: first parameter of ROFS_Seek, ROFS_Tell (merged) */
 #define S80289258_MEMBERS \
     u8 p0[0x14]; \
     s32 f14; \
@@ -26,7 +26,7 @@ typedef struct S_criProcess8026E334_8028AAD4 { S_criProcess8026E334_8028AAD4_MEM
     u8 p1C[0x18]; \
     s16 f34;
 typedef struct S80289258 { S80289258_MEMBERS } S80289258;
-/* S8028ABDC: first parameter of fn_8028ABDC, fn_8028AC9C, fn_8028AD0C, fn_8028B2B4, fn_8028B330, fn_8028B4C8 (merged) */
+/* S8028ABDC: first parameter of fn_8028ABDC, fn_8028AC9C, fn_8028AD0C, RFHN_GetStatG, ROFS_GetNumTr, RFHN_IsAvailableRetryG (merged) */
 #define S8028ABDC_MEMBERS \
     u32 f0; \
     s32 f4; \
@@ -163,9 +163,9 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
 
-s32 fn_80230D1C(void *arg0);
+s32 ADXT_GetStat(void *arg0);
 
-void fn_802316D0(void *arg0,s32 arg1);
+void ADXT_SetSvrFreq(void *arg0,s32 arg1);
 
 typedef struct T_criProcess8026E334_vt {
     u8 pad0[0x3C];
@@ -181,8 +181,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -230,8 +230,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
 }
 
 static inline s32 criIsReady8026E334(void *arg0) {
-    s32 fn_80230D1C(void *);
-    return fn_80230D1C(arg0) == 3;
+    s32 ADXT_GetStat(void *);
+    return ADXT_GetStat(arg0) == 3;
 }
 static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_8027E748(s32, s32);
@@ -243,8 +243,8 @@ static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -293,7 +293,7 @@ mid:
     r = fn_8027E748((s32)arg0, 0x1B);
     if (((Obj803D1C28_f20AC *)vt)->f44 != r) {
         ((Obj803D1C28_f20AC *)vt)->f44 = r;
-        fn_802316D0(h, r);
+        ADXT_SetSvrFreq(h, r);
     }
     return result.value;
 }
@@ -461,18 +461,18 @@ s32 fn_8028ADD4(S8028ADD4 *arg0, u32 arg1) {
 }
 
 M2C_UNK fn_8028AE48(s32 arg0) {
-    M2C_UNK fn_8028BA38(s32, M2C_UNK, M2C_UNK);
+    M2C_UNK ROFS_LoadDir(s32, M2C_UNK, M2C_UNK);
     void fn_8028FE80(void);
 
     fn_8028FE80();
-    fn_8028BA38(arg0, 0, 0);
+    ROFS_LoadDir(arg0, 0, 0);
 }
 
 void fn_8028AE84(S8028AE84 *arg0) {
-    M2C_UNK fn_8028B3C0();
+    M2C_UNK RFHN_StopTrG();
     if ((arg0 != NULL) && ((s16) arg0->f34 != 0)) {
         if ((s16) arg0->f38 == 2) {
-            fn_8028B3C0();
+            RFHN_StopTrG();
         }
         arg0->f34 = 0;
         arg0->f36 = 0;
@@ -481,7 +481,7 @@ void fn_8028AE84(S8028AE84 *arg0) {
 
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
-s32 fn_8028AEDC(S80289258 *arg0,s32 arg1,s32 arg2) {
+s32 ROFS_Seek(S80289258 *arg0,s32 arg1,s32 arg2) {
  s32 size;
  void fn_8028FE80(void);
  s32 fn_8028FD98(con32,s32);
@@ -504,7 +504,7 @@ s32 fn_8028AEDC(S80289258 *arg0,s32 arg1,s32 arg2) {
 }
 #pragma global_optimizer reset
 
-s32 fn_8028B004(S80289258 *arg0) {
+s32 ROFS_Tell(S80289258 *arg0) {
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
     void fn_8028FE80();
     extern const char lbl_803D28B0[];
@@ -523,7 +523,7 @@ typedef struct T_fn_8028B088_f38 {
     u8 pad0[0x30];
     s32 (*f30)(s32, s32, s32, s32, s32);
 } T_fn_8028B088_f38;
-s32 fn_8028B088(void *h, s32 arg1, s32 arg2) {
+s32 RFHN_ReqRdG(void *h, s32 arg1, s32 arg2) {
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
     extern const char lbl_803D28B0[];
     T_fn_8028B088_arg0 *arg0 = (void *)h;
@@ -614,7 +614,7 @@ done:
     return -0xCC;
 }
 
-s32 fn_8028B2B4(S8028ABDC *arg0) {
+s32 RFHN_GetStatG(S8028ABDC *arg0) {
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
     extern const char lbl_803D28B0[];
 
@@ -629,7 +629,7 @@ s32 fn_8028B2B4(S8028ABDC *arg0) {
     return arg0->f38;
 }
 
-s32 fn_8028B330(S8028ABDC *arg0) {
+s32 ROFS_GetNumTr(S8028ABDC *arg0) {
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
     void fn_8028FE80();
     extern const char lbl_803D28B0[];
@@ -644,13 +644,13 @@ s32 fn_8028B330(S8028ABDC *arg0) {
     return arg0->f28 + (arg0->f24 << 11);
 }
 
-M2C_UNK fn_8028B3C0(S8028B3C0 *arg0);
+M2C_UNK RFHN_StopTrG(S8028B3C0 *arg0);
 
 typedef struct T_fn_8028B3C0_table {
     u8 pad0[0x14];
     void (*f14)(s32,void *,s32 *);
 } T_fn_8028B3C0_table;
-M2C_UNK fn_8028B3C0(S8028B3C0 *arg0) {
+M2C_UNK RFHN_StopTrG(S8028B3C0 *arg0) {
 void fn_8028FD70(void *);
 void fn_8028FD84(void *);
 s32 fn_8028FD98(const char *,s32,const char *,s32,s32);
@@ -674,7 +674,7 @@ typedef struct T_fn_8028B4C8_temp {
     u8 pad0[0x3C];
     s32 (*f3C)(s32, void *);
 } T_fn_8028B4C8_temp;
-s32 fn_8028B4C8(S8028ABDC *arg0) {
+s32 RFHN_IsAvailableRetryG(S8028ABDC *arg0) {
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
     extern const char lbl_803D28B0[];
     T_fn_8028B4C8_temp *temp;
@@ -693,7 +693,7 @@ s32 fn_8028B4C8(S8028ABDC *arg0) {
 
 void fn_8028B868(void);
 
-s32 fn_8028BA38(s32 arg0, s32 arg1, s32 arg2);
+s32 ROFS_LoadDir(s32 arg0, s32 arg1, s32 arg2);
 
 void fn_8028E498(void);
 

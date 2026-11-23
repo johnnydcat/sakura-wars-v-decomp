@@ -93,7 +93,7 @@ M2C_UNK fn_80010E90(s32, s32);
 
 void *fn_800B9988(void *, s32);
 void *fn_800BBE84(void *, s32);
-M2C_UNK fn_80215728(void *, void *, s32, s32);
+M2C_UNK __destroy_arr(void *, void *, s32, s32);
 
 typedef struct Triple {
     s32 unk0;
@@ -160,12 +160,12 @@ void fn_8009429C(void *,s32 *);
 void *fn_800EE378(Obj803F7948 *arg0) {
     M2C_UNK fn_800BBE38(void *);
     M2C_UNK fn_800EF33C(void *arg0, M2C_UNK arg1);
-    M2C_UNK fn_80215630(void *, void *, void *, s32, s32);
+    M2C_UNK __construct_array(void *, void *, void *, s32, s32);
     void fn_800E3FA8(void *);
 
     ((M2C_UNK (*)(void *))fn_800EF33C)(arg0);
     arg0->f10 = ((u8 *)lbl_803F7948);
-    fn_80215630((u8 *) arg0 + 0xA8, fn_800E3FA8, fn_800B9988, 0xA0, 8);
+    __construct_array((u8 *) arg0 + 0xA8, fn_800E3FA8, fn_800B9988, 0xA0, 8);
     fn_800BBE38((u8 *) arg0 + 0x5A8);
     arg0->f98 = 0;
     arg0->f94 = 0;
@@ -191,7 +191,7 @@ q=((Obj803DFE00V *)arg0->f9C);
 if(q) {q->m800074F8(); arg0->f9C=0;}
 if(arg0->fA4) {fn_80010E90(arg0->fA4,0); arg0->fA4=0;}
 fn_800BBE84((u8 *)arg0+0x5a8,-1);
-fn_80215728((u8 *)arg0+0xa8,fn_800B9988,0xa0,8);
+__destroy_arr((u8 *)arg0+0xa8,fn_800B9988,0xa0,8);
 if(arg0) fn_80093D04(arg0,0);
 if(arg1>0) fn_80017884(arg0);
 }

@@ -77,13 +77,13 @@ void fn_80070E64(Obj803E7F80 *arg0) {
 }
 
 void fn_80070E88(Obj803E7F80 *arg0) {
-    M2C_UNK fn_802157A0(s32, void *);
+    M2C_UNK __destroy_new_array(s32, void *);
     M2C_UNK fn_80007584();
     s32 temp_r0;
 
     temp_r0 = arg0->fA4;
     if (temp_r0 != 0) {
-        fn_802157A0(temp_r0, fn_80007584);
+        __destroy_new_array(temp_r0, fn_80007584);
         arg0->fA4 = 0;
     }
 }
@@ -173,8 +173,8 @@ void fn_80070F78(Obj803E7F80 *arg0, void *arg1) {
 typedef struct Obj803E7F80Ex { Obj803E7F80Ex_MEMBERS } Obj803E7F80Ex;
 s32 fn_8007100C(Obj803E7F80 *arg0, void *arg1) {
     s32 fn_8000D7B8(s32);
-    void **fn_80215470(s32, void *, void *, s32, s32);
-    M2C_UNK fn_802157A0(s32, void *);
+    void **__construct_new_array(s32, void *, void *, s32, s32);
+    M2C_UNK __destroy_new_array(s32, void *);
     M2C_UNK fn_80007584();
     void fn_800711B0(s32 *);
     M2C_UNK fn_8037D0E8(void *, s32);
@@ -193,7 +193,7 @@ s32 fn_8007100C(Obj803E7F80 *arg0, void *arg1) {
     count = arg0->fA8;
     if (count == arg0->fAC) {
         n = arg0->fAC + 10;
-        arr = fn_80215470(fn_8000D7B8(n * 4 + 0x10), fn_800711B0, fn_80007584, 4, n);
+        arr = __construct_new_array(fn_8000D7B8(n * 4 + 0x10), fn_800711B0, fn_80007584, 4, n);
         dst = arr;
         for (i = 0, offset = 0; i < arg0->fA8; offset += 4, dst++, i++) {
             str = *dst;
@@ -204,7 +204,7 @@ s32 fn_8007100C(Obj803E7F80 *arg0, void *arg1) {
             *dst = str;
         }
         if (arg0->fA4 != 0) {
-            fn_802157A0(arg0->fA4, fn_80007584);
+            __destroy_new_array(arg0->fA4, fn_80007584);
             arg0->fA4 = 0;
         }
         arg0->fA4 = (s32)arr;
@@ -277,14 +277,14 @@ u8 *fn_80071224(Obj803E7F80 *arg0, s32 arg1) {
 }
 
 void fn_800712C0(Obj803E7F80 *arg0) {
-    M2C_UNK fn_802157A0(s32, void *);
+    M2C_UNK __destroy_new_array(s32, void *);
     M2C_UNK fn_80007584();
     s32 zero = 0;
 
     arg0->fA0 = zero;
     arg0->f9C = zero;
     if (arg0->fA4 != 0) {
-        fn_802157A0(arg0->fA4, fn_80007584);
+        __destroy_new_array(arg0->fA4, fn_80007584);
         arg0->fA4 = zero;
     }
     arg0->fAC = 0;

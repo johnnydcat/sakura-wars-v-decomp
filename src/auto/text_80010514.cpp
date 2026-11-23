@@ -327,7 +327,7 @@ s32 fn_80010730(void) {
 s32 fn_80010738(const u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 fn_80010738(const u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 fn_80010738(const u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-s32 fn_8021AD08(char *, u32, const char *, ...);
+s32 snprintf(char *, u32, const char *, ...);
 s32 fn_8037C0A0(const u8 *, s32, char *, s32);
 extern const u8 lbl_803B3F30[];
 char buffer[256];
@@ -335,11 +335,11 @@ const char *name;
 if(arg1==3) name=fn_8000D61C(arg3,arg4);
 else name=(const char*)lbl_803B3F30+0x62;
 if((u32)fn_8000D5C4()==2) {
-if(arg2==2) fn_8021AD08(buffer,255,(const char*)lbl_803B3F30+0x63,arg4);
-else fn_8021AD08(buffer,255,(const char*)lbl_803B3F30+0x5B);
+if(arg2==2) snprintf(buffer,255,(const char*)lbl_803B3F30+0x63,arg4);
+else snprintf(buffer,255,(const char*)lbl_803B3F30+0x5B);
 } else {
-if(arg2==2) fn_8021AD08(buffer,255,(const char*)lbl_803B3F30+0x70,name,arg3+1,arg4);
-else fn_8021AD08(buffer,255,(const char*)lbl_803B3F30+0x8C,name,arg3+1);
+if(arg2==2) snprintf(buffer,255,(const char*)lbl_803B3F30+0x70,name,arg3+1,arg4);
+else snprintf(buffer,255,(const char*)lbl_803B3F30+0x8C,name,arg3+1);
 }
 if(fn_8037C0A0(arg0,arg1,buffer,arg2)) {
 fn_8000ECA8(lbl_803B3F30+0x97,arg0,buffer);

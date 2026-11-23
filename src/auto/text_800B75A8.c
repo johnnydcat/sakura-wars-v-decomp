@@ -207,7 +207,7 @@ void fn_800B75A8(Arc800B75A8 *arc, s32 start, s32 end, s32 color0, s32 color1, s
 
 void *fn_800B784C(struct { s32 unk0; s32 unk4; s32 unk8; s32 unkC; void *unk10; s32 unk14; s32 unk18; s32 unk1C; f32 unk20; } *arg0, s32 arg1) {
     s32 fn_8000D7B8(s32);
-    s32 fn_80215470(s32, s32, s32, s32, s32);
+    s32 __construct_new_array(s32, s32, s32, s32, s32);
 
     arg0->unk0 = 0x45534142;
     arg0->unk4 = 0;
@@ -216,7 +216,7 @@ void *fn_800B784C(struct { s32 unk0; s32 unk4; s32 unk8; s32 unkC; void *unk10; 
     arg0->unk10 = lbl_803EC4A8;
     arg0->unk18 = arg1;
     arg0->unk1C = 0;
-    arg0->unk14 = fn_80215470(fn_8000D7B8(arg1 * 0x4C + 0x10), 0, 0, 0x4C, arg1);
+    arg0->unk14 = __construct_new_array(fn_8000D7B8(arg1 * 0x4C + 0x10), 0, 0, 0x4C, arg1);
     arg0->unk20 = 0.0f;
     arg0->unk0 = 0x45475047;
     return arg0;

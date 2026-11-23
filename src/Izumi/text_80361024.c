@@ -2178,7 +2178,7 @@ s32 fn_80363B04(S80363B04 *arg0) {
  M2C_UNK fn_80386D80(void*,void*,void*,void*,void*,s32);
  M2C_UNK fn_80387F70(void*,s32);
  s32 fn_80392878(s32);
- M2C_UNK fn_80316B70(u8);
+ M2C_UNK GXSetDither(u8);
  u32 buf[2];
  S80363B04_f8_f0 *obj;
  void *p;
@@ -2192,7 +2192,7 @@ s32 fn_80363B04(S80363B04 *arg0) {
  } else p=NULL;
  fn_80386D80(buf,(u8*)obj->f0->f3C+0x68,(u8*)obj->f4->f3C+0x68,p,(u8*)obj+12,2);
  fn_80387F70(buf,2);
- if(fn_80392878(2)) {if(lbl_8056FAB0) fn_80316B70(lbl_8056FAB4);else fn_80316B70(1);}
+ if(fn_80392878(2)) {if(lbl_8056FAB0) GXSetDither(lbl_8056FAB4);else GXSetDither(1);}
  return 1;
 }
 
@@ -2202,7 +2202,7 @@ s32 fn_80363C18(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 fn_80372F34(s32);
     void fn_8037EDD0(s32, s32, s32);
     s32 fn_80392878(s32);
-    M2C_UNK fn_80316B70(u8);
+    M2C_UNK GXSetDither(u8);
     M2C_UNK fn_80363B04();
     extern u8 lbl_805709A8;
     T_fn_80363C18_buf *buf;
@@ -2219,9 +2219,9 @@ s32 fn_80363C18(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     fn_8037EDD0(((s32)buf) + 0xC, arg4, 0x20);
     if (fn_80392878(2) != 0) {
         if (lbl_8056FAB0 != 0) {
-            fn_80316B70(lbl_805709A8);
+            GXSetDither(lbl_805709A8);
         } else {
-            fn_80316B70(1);
+            GXSetDither(1);
         }
     }
     obj->f8->f4 = fn_80363B04;

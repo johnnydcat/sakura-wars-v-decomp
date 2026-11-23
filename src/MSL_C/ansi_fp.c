@@ -1,32 +1,24 @@
 /* MSL_C ansi_fp.c from the Skyward Sword decomp (zeldaret/ss, CC0): its code is the game's (0x80216268-0x80217AE8,
    built with the MSL flags cflags_ss_msl). The game's names for its functions: */
-#define copysign fn_80223FFC
 #define __float_huge lbl_8056F5A4
-#define __ull2dec fn_80216268
-#define __timesdec fn_80216344
-#define __str2dec fn_802165CC
-#define __two_exp fn_802166B8
-#define __equals_dec fn_802169D4
-#define __less_dec fn_80216AB8
-#define __minus_dec fn_80216BB8
-#define __num2dec_internal fn_80217094
-#define __num2dec fn_802171F8
-#define __dec2num fn_8021739C
-#define frexp fn_80224240
-#define ldexp fn_802242C8
+/* float.h's inline __fpclassifyd is renamed away: this MSL calls math_api.c's out-of-line one */
+#define __fpclassifyd __fpclassifyd_inline
 
 #include "ansi_fp.h"
 #include "ansi_fp.h"
 #include <climits>
 #include <cmath>
 
-/* in this game's MSL these call math_api.c's __signbitd / __fpclassifyd (fn_80218968 / fn_80218980) */
-int fn_80218968(double x);
-int fn_80218980(double x);
+/* in this game's MSL these call math_api.c's out-of-line __signbitd / __fpclassifyd (float.h has a macro / an
+   inline of the same names) */
+#undef __signbitd
+#undef __fpclassifyd
+int __signbitd(double x);
+int __fpclassifyd(double x);
 #undef signbit
 #undef fpclassify
-#define signbit(x) fn_80218968(x)
-#define fpclassify(x) fn_80218980(x)
+#define signbit(x) __signbitd(x)
+#define fpclassify(x) __fpclassifyd(x)
 
 /* this game's MSL counts trailing zeros with cntlzw */
 static inline int __count_trailing_zerol(unsigned long x) {

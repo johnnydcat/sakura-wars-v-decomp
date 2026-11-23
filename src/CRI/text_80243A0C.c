@@ -179,62 +179,62 @@ typedef struct {
 
   ;
 
-s32 fn_80230D1C(void *arg0);
+s32 ADXT_GetStat(void *arg0);
 
-void fn_802316D0(void *arg0,s32 arg1);
+void ADXT_SetSvrFreq(void *arg0,s32 arg1);
 
-void fn_80243A0C(void) {
-    void fn_80244D04(void *);
+void SJUNI_Error(void) {
+    void SJERR_CallErr(void *);
     extern u8 lbl_803CDF90[336];
 
-    fn_80244D04(lbl_803CDF90);
+    SJERR_CallErr(lbl_803CDF90);
 }
 
-void fn_80243A18(void) {
-    void fn_80244C38(void);
-    void fn_80244C90();
-    void fn_80244CD8();
+void SJUNI_Init(void) {
+    void SJCRS_Init(void);
+    void SJCRS_Lock();
+    void SJCRS_Unlock();
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 
-    fn_80244C38();
-    fn_80244C90();
+    SJCRS_Init();
+    SJCRS_Lock();
     if (lbl_80460220[0] == 0) {
         memset(lbl_80460228, 0, 0xC00);
     }
     lbl_80460220[0]++;
-    fn_80244CD8();
+    SJCRS_Unlock();
 }
 
-void fn_80243A74(void) {
-    void fn_80244C90();
-    void fn_80244CD8();
-    void fn_80244C64(void);
+void SJUNI_Finish(void) {
+    void SJCRS_Lock();
+    void SJCRS_Unlock();
+    void SJCRS_Finish(void);
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 
-    fn_80244C90();
+    SJCRS_Lock();
     if (--lbl_80460220[0] == 0) {
         memset(lbl_80460228, 0, 0xC00);
     }
-    fn_80244CD8();
-    fn_80244C64();
+    SJCRS_Unlock();
+    SJCRS_Finish();
 }
 
-s32 fn_80243AC4(s32 arg0, s32 arg1, s32 arg2) {
-    void fn_80244C90();
-    void fn_80244CD8();
+s32 SJUNI_Create(s32 arg0, s32 arg1, s32 arg2) {
+    void SJCRS_Lock();
+    void SJCRS_Unlock();
     s32 fn_80243B24(s32, s32, s32);
     s32 temp_r31;
 
-    fn_80244C90();
+    SJCRS_Lock();
     temp_r31 = fn_80243B24(arg0, arg1, arg2);
-    fn_80244CD8();
+    SJCRS_Unlock();
     return temp_r31;
 }
 
 s32 fn_80243B24(s32 arg0, s32 arg1, s32 arg2);
 
 s32 fn_80243B24(s32 arg0, s32 arg1, s32 arg2) {
-void fn_80243EF0(s32);
+void sjuni_Reset(s32);
 extern void *lbl_80412018[];
 extern const u8 lbl_803CDF80[16];
 s32 i;
@@ -250,114 +250,114 @@ e = lbl_80460228 + i * 0x30;
 ((T_fn_80243B24_e *)e)->f8 = lbl_803CDF80;
 ((Obj80412018 *)e)->fC = arg1;
 ((Obj80412018 *)e)->f10 = arg2 / 16;
-((Obj80412018 *)e)->f28 = fn_80243A0C;
+((Obj80412018 *)e)->f28 = SJUNI_Error;
 ((Obj80412018 *)e)->f2C = (s32)e;
-fn_80243EF0((s32)e);
+sjuni_Reset((s32)e);
 return (s32)e;
 }
 
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
-void fn_80243C54(Obj80412018 *arg0) {
+void SJUNI_Destroy(Obj80412018 *arg0) {
 M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
-void fn_80244C90(); void fn_80244CD8();
-void fn_80244D04(void *);
+void SJCRS_Lock(); void SJCRS_Unlock();
+void SJERR_CallErr(void *);
 void fn_80249918(void *,s32,void *);
 void fn_8024992C(void *,s32,void *);
 extern u8 lbl_803CDF90[336];
 u8 sp48[64],sp8[64];
 u8 *msg;
-fn_80244C90();
+SJCRS_Lock();
 if(!arg0) {
 msg=lbl_803CDF90+12;
 fn_80249918(sp8,64,lbl_803CDF90+0x27);
 fn_8024992C(sp8,64,msg);
-fn_80244D04(sp8);
+SJERR_CallErr(sp8);
 } else if(!arg0->f4) {
 msg=lbl_803CDF90+0x33;
 fn_80249918(sp48,64,lbl_803CDF90+0x53);
 fn_8024992C(sp48,64,msg);
-fn_80244D04(sp48);
+SJERR_CallErr(sp48);
 } else {
 memset(arg0,0,0x30);
 arg0->f4=0;
 }
-fn_80244CD8();
+SJCRS_Unlock();
 }
 
-s32 fn_80243D20(Obj80412018 *arg0) {
-void fn_80244C90(); void fn_80244CD8();
-void fn_80244D04(void *);
+s32 SJUNI_GetUuid(Obj80412018 *arg0) {
+void SJCRS_Lock(); void SJCRS_Unlock();
+void SJERR_CallErr(void *);
 void fn_80249918(void *,s32,void *);
 void fn_8024992C(void *,s32,void *);
 extern u8 lbl_803CDF90[336];
 u8 sp48[64], sp8[64];
 s32 result;
 u8 *message;
-fn_80244C90();
+SJCRS_Lock();
 if(!arg0) {
 message=lbl_803CDF90+12;
 fn_80249918(sp8,64,lbl_803CDF90+0x5F);
 fn_8024992C(sp8,64,message);
-fn_80244D04(sp8);
+SJERR_CallErr(sp8);
 result=0;
 } else if(!arg0->f4) {
 message=lbl_803CDF90+0x33;
 fn_80249918(sp48,64,lbl_803CDF90+0x6B);
 fn_8024992C(sp48,64,message);
-fn_80244D04(sp48);
+SJERR_CallErr(sp48);
 result=0;
 } else result=(s32)arg0->f8;
-fn_80244CD8();
+SJCRS_Unlock();
 return result;
 }
 
-void fn_80243DE4(Obj80412018 *arg0,s32 arg1,s32 arg2) {
-void fn_80244C90(); void fn_80244CD8();
-void fn_80244D04(void *);
+void SJUNI_EntryErrFunc(Obj80412018 *arg0,s32 arg1,s32 arg2) {
+void SJCRS_Lock(); void SJCRS_Unlock();
+void SJERR_CallErr(void *);
 void fn_80249918(void *,s32,void *);
 void fn_8024992C(void *,s32,void *);
 extern u8 lbl_803CDF90[336];
 u8 sp48[64],sp8[64];
 u8 *message;
-fn_80244C90();
+SJCRS_Lock();
 if(!arg0) {
 message=lbl_803CDF90+12;
 fn_80249918(sp8,64,lbl_803CDF90+0x77);
 fn_8024992C(sp8,64,message);
-fn_80244D04(sp8);
+SJERR_CallErr(sp8);
 } else if(!arg0->f4) {
 message=lbl_803CDF90+0x33;
 fn_80249918(sp48,64,lbl_803CDF90+0x83);
 fn_8024992C(sp48,64,message);
-fn_80244D04(sp48);
+SJERR_CallErr(sp48);
 } else {
 arg0->f28=(void *)arg1;
 arg0->f2C=arg2;
 }
-fn_80244CD8();
+SJCRS_Unlock();
 }
 
-M2C_UNK fn_80243EB8(s32 arg0) {
-    void fn_80244C90();
-    void fn_80244CD8();
-    void fn_80243EF0(s32);
+M2C_UNK SJUNI_Reset(s32 arg0) {
+    void SJCRS_Lock();
+    void SJCRS_Unlock();
+    void sjuni_Reset(s32);
 
-    fn_80244C90();
-    fn_80243EF0(arg0);
-    fn_80244CD8();
+    SJCRS_Lock();
+    sjuni_Reset(arg0);
+    SJCRS_Unlock();
 }
 
-void fn_80243EF0(s32 arg0);
+void sjuni_Reset(s32 arg0);
 
 typedef struct T_fn_80243EF0_offset {
     u8 pad0[0x8];
     s32 f8;
     s32 fC;
 } T_fn_80243EF0_offset;
-void fn_80243EF0(s32 arg0) {
+void sjuni_Reset(s32 arg0) {
     struct Entry { void *next; s32 unk4; s32 unk8; s32 unkC; };
-    void fn_80244D04(void *);
+    void SJERR_CallErr(void *);
     void fn_80249918(void *, s32, void *);
     void fn_8024992C(void *, s32, void *);
     extern u8 lbl_803CDF90[336];
@@ -372,13 +372,13 @@ void fn_80243EF0(s32 arg0) {
         message = lbl_803CDF90 + 12;
         fn_80249918(sp48, 64, lbl_803CDF90 + 0x8F);
         fn_8024992C(sp48, 64, message);
-        fn_80244D04(sp48);
+        SJERR_CallErr(sp48);
         return;
     } else if (!((Obj80412018 *)arg0)->f4) {
         message = lbl_803CDF90 + 0x33;
         fn_80249918(sp8, 64, lbl_803CDF90 + 0x9B);
         fn_8024992C(sp8, 64, message);
-        fn_80244D04(sp8);
+        SJERR_CallErr(sp8);
         return;
     }
     ptr = (struct Entry *)((Obj80412018 *)arg0)->fC;
@@ -401,15 +401,15 @@ void fn_80243EF0(s32 arg0) {
     ((Obj80412018 *)arg0)->f24 = 0;
 }
 
-s32 fn_80244008(s32 arg0, s32 arg1) {
-    void fn_80244C90();
-    void fn_80244CD8();
+s32 SJUNI_GetNumData(s32 arg0, s32 arg1) {
+    void SJCRS_Lock();
+    void SJCRS_Unlock();
     M2C_UNK fn_80244058(s32, s32);
     s32 temp_r31;
 
-    fn_80244C90();
+    SJCRS_Lock();
     temp_r31 = fn_80244058(arg0, arg1);
-    fn_80244CD8();
+    SJCRS_Unlock();
     return temp_r31;
 }
 
@@ -420,7 +420,7 @@ typedef struct T_fn_80244058_arg0 {
     void * f18[1];
 } T_fn_80244058_arg0;
 M2C_UNK fn_80244058(s32 arg0, s32 arg1) {
-    void fn_80244D04(void *);
+    void SJERR_CallErr(void *);
     void fn_80249918(void *, s32, void *);
     void fn_8024992C(void *, s32, void *);
     extern u8 lbl_803CDF90[336];
@@ -433,13 +433,13 @@ M2C_UNK fn_80244058(s32 arg0, s32 arg1) {
         message = lbl_803CDF90 + 12;
         fn_80249918(sp48, 64, lbl_803CDF90 + 0xA7);
         fn_8024992C(sp48, 64, message);
-        fn_80244D04(sp48);
+        SJERR_CallErr(sp48);
         return 0;
     } else if (!((Obj80412018 *)arg0)->f4) {
         message = lbl_803CDF90 + 0x33;
         fn_80249918(sp8, 64, lbl_803CDF90 + 0xB3);
         fn_8024992C(sp8, 64, message);
-        fn_80244D04(sp8);
+        SJERR_CallErr(sp8);
         return 0;
     } else if (arg1 > 3U) {
         if (((Obj80412018 *)arg0)->f28 != 0) {
@@ -457,14 +457,14 @@ M2C_UNK fn_80244058(s32 arg0, s32 arg1) {
     return result;
 }
 
-void fn_80244160(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void fn_80244C90();
-    void fn_80244CD8();
+void SJUNI_GetChunk(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void SJCRS_Lock();
+    void SJCRS_Unlock();
     void fn_802441C8(s32, s32, s32, s32);
 
-    fn_80244C90();
+    SJCRS_Lock();
     fn_802441C8(arg0, arg1, arg2, arg3);
-    fn_80244CD8();
+    SJCRS_Unlock();
 }
 
 void fn_802441C8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -478,10 +478,10 @@ typedef struct T_fn_802441C8_arg3_6 {
     BufRange f0;
 } T_fn_802441C8_arg3_6;
 void fn_802441C8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-void fn_802449D0(BufRange *,s32,BufRange *,BufRange *);
+void SJ_SplitChunk(BufRange *,s32,BufRange *,BufRange *);
 void fn_80249918(void *,s32,void *);
 void fn_8024992C(void *,s32,void *);
-void fn_80244D04(void *);
+void SJERR_CallErr(void *);
 extern u8 lbl_803CDF90[336];
 u8 sp58[64],sp18[64];
 BufRange range,rest;
@@ -493,14 +493,14 @@ if(!arg0) {
 message=lbl_803CDF90+12;
 fn_80249918(sp58,64,lbl_803CDF90+0xBF);
 fn_8024992C(sp58,64,message);
-fn_80244D04(sp58);
+SJERR_CallErr(sp58);
 return;
 }
 if(!((Obj80412018 *)arg0)->f4) {
 message=lbl_803CDF90+0x33;
 fn_80249918(sp18,64,lbl_803CDF90+0xCB);
 fn_8024992C(sp18,64,message);
-fn_80244D04(sp18);
+SJERR_CallErr(sp18);
 return;
 }
 if((u32)arg1>3) {
@@ -519,7 +519,7 @@ if(range.size<=arg2) {
 return;
 }
 if((s32)((Obj80412018 *)arg0)->f5==1) {
-fn_802449D0(&range,arg2,&range,&rest);
+SJ_SplitChunk(&range,arg2,&range,&rest);
 start=range.start; size=range.size;
 ((T_fn_802441C8_arg3 *)arg3)->f4=size;
 ((T_fn_802441C8_arg3 *)arg3)->f0=start;
@@ -529,14 +529,14 @@ return;
 ((T_fn_802441C8_arg3 *)arg3)->f0=0; ((T_fn_802441C8_arg3 *)arg3)->f4=0;
 }
 
-void fn_8024435C(s32 arg0, s32 arg1, s32 arg2) {
-    void fn_80244C90();
-    void fn_80244CD8();
+void SJUNI_PutChunk(s32 arg0, s32 arg1, s32 arg2) {
+    void SJCRS_Lock();
+    void SJCRS_Unlock();
     void fn_802443B4(s32, s32, s32);
 
-    fn_80244C90();
+    SJCRS_Lock();
     fn_802443B4(arg0, arg1, arg2);
-    fn_80244CD8();
+    SJCRS_Unlock();
 }
 
 void fn_802443B4(s32 arg0,s32 arg1,s32 arg2);
@@ -546,7 +546,7 @@ typedef struct T_fn_802443B4_arg0 {
     void (*f28)(s32,s32);
 } T_fn_802443B4_arg0;
 void fn_802443B4(s32 arg0,s32 arg1,s32 arg2) {
-void fn_80244D04(void *);
+void SJERR_CallErr(void *);
 void fn_80249918(void *,s32,void *);
 void fn_8024992C(void *,s32,void *);
 extern u8 lbl_803CDF90[336];
@@ -554,8 +554,8 @@ u8 sp48[64],sp8[64]; u8 *message;
 u32 data; s32 count; T_fn_802443B4_link *prev; void **link; void *next; T_fn_802443B4_node *node;
 s32 size; u8 *start; s32 length; s32 address;
 void (*cb)(s32,s32);
-if(!arg0) { message=lbl_803CDF90+12; fn_80249918(sp48,64,lbl_803CDF90+0xD7); fn_8024992C(sp48,64,message); fn_80244D04(sp48); return; }
-if(!((Obj80412018 *)arg0)->f4) { message=lbl_803CDF90+0x33; fn_80249918(sp8,64,lbl_803CDF90+0xE3); fn_8024992C(sp8,64,message); fn_80244D04(sp8); return; }
+if(!arg0) { message=lbl_803CDF90+12; fn_80249918(sp48,64,lbl_803CDF90+0xD7); fn_8024992C(sp48,64,message); SJERR_CallErr(sp48); return; }
+if(!((Obj80412018 *)arg0)->f4) { message=lbl_803CDF90+0x33; fn_80249918(sp8,64,lbl_803CDF90+0xE3); fn_8024992C(sp8,64,message); SJERR_CallErr(sp8); return; }
 if((u32)arg1>3) { cb=((T_fn_802443B4_arg0 *)arg0)->f28; if(cb) cb(((Obj80412018 *)arg0)->f2C,-3); }
 else {
 count=((T_fn_802443B4_arg2 *)arg2)->f4;
@@ -582,14 +582,14 @@ node->fC=length;
 }
 }
 
-void fn_8024454C(s32 arg0, s32 arg1, s32 arg2) {
-    void fn_80244C90();
-    void fn_80244CD8();
+void SJUNI_UngetChunk(s32 arg0, s32 arg1, s32 arg2) {
+    void SJCRS_Lock();
+    void SJCRS_Unlock();
     void fn_802445A4(s32, s32, s32);
 
-    fn_80244C90();
+    SJCRS_Lock();
     fn_802445A4(arg0, arg1, arg2);
-    fn_80244CD8();
+    SJCRS_Unlock();
 }
 
 void fn_802445A4(s32 arg0,s32 arg1,s32 arg2);
@@ -604,11 +604,11 @@ typedef struct T_fn_802445A4_node_2 {
     Unk8027E224Sub f8;
 } T_fn_802445A4_node_2;
 void fn_802445A4(s32 arg0,s32 arg1,s32 arg2) {
-void fn_80244D04(void *); void fn_80249918(void *,s32,void *); void fn_8024992C(void *,s32,void *);
+void SJERR_CallErr(void *); void fn_80249918(void *,s32,void *); void fn_8024992C(void *,s32,void *);
 extern u8 lbl_803CDF90[];
 u8 sp48[64],sp8[64]; void *message; void *slot,*node; s32 size; u8 *data; T_fn_802445A4_node *head;
-if(!arg0) {message=lbl_803CDF90+0xC;fn_80249918(sp48,64,lbl_803CDF90+0xEF);fn_8024992C(sp48,64,message);fn_80244D04(sp48);return;}
-if(((Obj80412018 *)arg0)->f4==0) {message=lbl_803CDF90+0x33;fn_80249918(sp8,64,lbl_803CDF90+0xFB);fn_8024992C(sp8,64,message);fn_80244D04(sp8);return;}
+if(!arg0) {message=lbl_803CDF90+0xC;fn_80249918(sp48,64,lbl_803CDF90+0xEF);fn_8024992C(sp48,64,message);SJERR_CallErr(sp48);return;}
+if(((Obj80412018 *)arg0)->f4==0) {message=lbl_803CDF90+0x33;fn_80249918(sp8,64,lbl_803CDF90+0xFB);fn_8024992C(sp8,64,message);SJERR_CallErr(sp8);return;}
 if((u32)arg1>3) {if(((T_fn_802445A4_arg0 *)arg0)->f28)((T_fn_802445A4_arg0 *)arg0)->f28(((Obj80412018 *)arg0)->f2C,-3);}
 else {
 size=((T_fn_802445A4_arg2 *)arg2)->f4;
@@ -631,15 +631,15 @@ else {
 }
 }
 
-s32 fn_80244730(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void fn_80244C90();
-    void fn_80244CD8();
+s32 SJUNI_IsGetChunk(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void SJCRS_Lock();
+    void SJCRS_Unlock();
     s32 fn_802447A0(s32, s32, s32, s32);
     s32 temp_r31;
 
-    fn_80244C90();
+    SJCRS_Lock();
     temp_r31 = fn_802447A0(arg0, arg1, arg2, arg3);
-    fn_80244CD8();
+    SJCRS_Unlock();
     return temp_r31;
 }
 
@@ -655,7 +655,7 @@ typedef struct T_fn_802447A0_node_2 {
     BufRange f8;
 } T_fn_802447A0_node_2;
 s32 fn_802447A0(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
-void fn_80244D04(void *);
+void SJERR_CallErr(void *);
 void fn_80249918(void *,s32,void *);
 void fn_8024992C(void *,s32,void *);
 extern u8 lbl_803CDF90[336];
@@ -667,14 +667,14 @@ if(!arg0) {
 message=lbl_803CDF90+0xC;
 fn_80249918(buf1,64,lbl_803CDF90+0x107);
 fn_8024992C(buf1,64,message);
-fn_80244D04(buf1);
+SJERR_CallErr(buf1);
 return 0;
 }
 if(!((Obj80412018 *)arg0)->f4) {
 message=lbl_803CDF90+0x33;
 fn_80249918(buf2,64,lbl_803CDF90+0x113);
 fn_8024992C(buf2,64,message);
-fn_80244D04(buf2);
+SJERR_CallErr(buf2);
 return 0;
 }
 *(s32*)arg3=0;
@@ -696,8 +696,8 @@ typedef struct T_fn_802448E0_arg0 {
     void * f18[1];
 } T_fn_802448E0_arg0;
 s32 fn_802448E0(S802448E0 *arg0, s32 arg1) {
-void fn_80244C90(); void fn_80244CD8();
-void fn_80244D04(void *);
+void SJCRS_Lock(); void SJCRS_Unlock();
+void SJERR_CallErr(void *);
 void fn_80249918(void *,s32,void *);
 void fn_8024992C(void *,s32,void *);
 extern u8 lbl_803CDF90[336];
@@ -705,38 +705,38 @@ u8 sp48[64], sp8[64];
 s32 result;
 u8 *message;
 void *node;
-fn_80244C90();
+SJCRS_Lock();
 if(!arg0) {
 message=lbl_803CDF90+12;
 fn_80249918(sp8,64,lbl_803CDF90+0x11F);
 fn_8024992C(sp8,64,message);
-fn_80244D04(sp8);
+SJERR_CallErr(sp8);
 result=0;
 } else if(!arg0->f4) {
 message=lbl_803CDF90+0x33;
 fn_80249918(sp48,64,lbl_803CDF90+0x12B);
 fn_8024992C(sp48,64,message);
-fn_80244D04(sp48);
+SJERR_CallErr(sp48);
 result=0;
 } else {
 result=0;
 node=(((T_fn_802448E0_arg0 *)arg0)->f18[arg1]);
 while(node) {node=*(void **)node;result++;}
 }
-fn_80244CD8();
+SJCRS_Unlock();
 return result;
 }
-void fn_802449D0(BufRange *src, s32 max, BufRange *out, BufRange *rest);
+void SJ_SplitChunk(BufRange *src, s32 max, BufRange *out, BufRange *rest);
 
-void fn_80244C38(void);
+void SJCRS_Init(void);
 
-void fn_80244C64(void);
+void SJCRS_Finish(void);
 
-void fn_80244C90(void);
+void SJCRS_Lock(void);
 
-void fn_80244CD8(void);
+void SJCRS_Unlock(void);
 
-void fn_80244D04(void *arg0);
+void SJERR_CallErr(void *arg0);
 
 void fn_80249918(void *arg0, s32 arg1, void *arg2);
 
@@ -756,8 +756,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -805,8 +805,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
 }
 
 static inline s32 criIsReady8026E334(void *arg0) {
-    s32 fn_80230D1C(void *);
-    return fn_80230D1C(arg0) == 3;
+    s32 ADXT_GetStat(void *);
+    return ADXT_GetStat(arg0) == 3;
 }
 static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_8027E748(s32, s32);
@@ -818,8 +818,8 @@ static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -868,7 +868,7 @@ mid:
     r = fn_8027E748((s32)arg0, 0x1B);
     if (((Obj803D1C28_f20AC *)vt)->f44 != r) {
         ((Obj803D1C28_f20AC *)vt)->f44 = r;
-        fn_802316D0(h, r);
+        ADXT_SetSvrFreq(h, r);
     }
     return result.value;
 }
@@ -899,4 +899,4 @@ void fn_8026EC24(s32 arg0, s32 arg1);
 const u8 lbl_803CDF80[16] = { 0x2e, 0x53, 0x4f, 0xa3, 0xaf, 0x97, 0x11, 0xd2, 0xa5, 0x27, 0, 0x60, 8, 0x94, 0x48, 0xbc };
 __declspec(section ".rodata") u8 lbl_803CDF90[0x150] = "SJUNI Error\0 : NULL pointer is passed.\0E2004090261\0 : Specified handle is invalid.\0E2004090262\0E2004090263\0E2004090264\0E2004090265\0E2004090266\0E2004090267\0E2004090268\0E2004090269\0E2004090270\0E2004090271\0E2004090272\0E2004090273\0E2004090274\0E2004090275\0E2004090276\0E2004090277\0E2004090278\0E2004090279\0E2004090280\0E2004090281\0E2004090282\0";
 
-__declspec(section ".data") void *lbl_80412018[12] = { 0, 0, 0, &fn_80243C54, &fn_80243D20, &fn_80243EB8, &fn_80244160, &fn_8024454C, &fn_8024435C, &fn_80244008, &fn_80244730, &fn_80243DE4 };
+__declspec(section ".data") void *lbl_80412018[12] = { 0, 0, 0, &SJUNI_Destroy, &SJUNI_GetUuid, &SJUNI_Reset, &SJUNI_GetChunk, &SJUNI_UngetChunk, &SJUNI_PutChunk, &SJUNI_GetNumData, &SJUNI_IsGetChunk, &SJUNI_EntryErrFunc };

@@ -91,7 +91,7 @@ void fn_800555E4(Obj803E69F8 *arg0) {
 void *fn_80370B34(void *,s32,s32,u32,s32,s32,s32);
 void *fn_8037139C(void *,void *,s32);
 s32 fn_803718D8(void *);
-void fn_80354900(u64);
+void OSSleepTicks(u64);
 void fn_8005583C(Obj803E69F8 *);
 void fn_8036AFA8(void *,u32,void *,u32);
 M2C_UNK fn_8036AF20(s32,s32);
@@ -109,7 +109,7 @@ if(obj) obj=fn_8037139C(obj,slot,1);
 arg0->f30=obj;
 if(obj) {
 while(!fn_803718D8(arg0->f30))
-fn_80354900(((s64)((*(u32 *)0x800000f8/4)/125000)*5)/8);
+OSSleepTicks(((s64)((*(u32 *)0x800000f8/4)/125000)*5)/8);
 parent=arg0->f28;
 if(parent->f2C==8) {
 parent->f34=arg0->f30;

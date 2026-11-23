@@ -120,7 +120,7 @@ M2C_UNK fn_80010E90(s32, s32);
 
 void *fn_800B9988(void *, s32);
 
-M2C_UNK fn_80215728(void *, void *, s32, s32);
+M2C_UNK __destroy_arr(void *, void *, s32, s32);
 
 typedef struct Triple {
     s32 unk0;
@@ -153,7 +153,7 @@ void * fn_800A8C9C(u32 *arg0, u32 arg1);
 
 void * fn_800A8D38(u32 *arg0, u32 arg1, s32 arg2, s32 arg3);
 
-void fn_80354900(u64);
+void OSSleepTicks(u64);
 s32 fn_803718D8(void *);
 
 void *fn_80370FFC(void *, s32, s32);
@@ -214,7 +214,7 @@ s32 fn_800C9FA4(void *arg0);
 
 void *fn_800E3D24(Obj803F72C0 *arg0, void *arg1, const char *arg2, s32 arg3, void *arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, s32 arg11) {
     M2C_UNK fn_800EF33C(void *arg0, M2C_UNK arg1);
-    M2C_UNK fn_80215630(void *, void *, void *, s32, s32);
+    M2C_UNK __construct_array(void *, void *, void *, s32, s32);
     s32 fn_8000D7B8(s32);
     M2C_UNK fn_8037EDD0(s32, s32, s32);
     void fn_800E3FA8(void *);
@@ -231,7 +231,7 @@ void *fn_800E3D24(Obj803F72C0 *arg0, void *arg1, const char *arg2, s32 arg3, voi
 
     fn_800EF33C((void *)arg0, (long)arg1);
     arg0->f10 = lbl_803F72C0;
-    fn_80215630((u8 *) arg0 + 0xCC, fn_800E3FA8, fn_800B9988, 0xA0, 2);
+    __construct_array((u8 *) arg0 + 0xCC, fn_800E3FA8, fn_800B9988, 0xA0, 2);
     arg0->f94 = 0;
     arg0->f98 = 0;
     arg0->f9C = 0;
@@ -314,13 +314,13 @@ void fn_800E3FA8(void *arg0) {
 void *fn_800E3FB4(Obj803F72C0 *arg0, s32 arg1) {
     M2C_UNK fn_80093D04(void *, s32);
     M2C_UNK fn_80017884(void *);
-    M2C_UNK fn_80215728(void *, void *, s32, s32);
+    M2C_UNK __destroy_arr(void *, void *, s32, s32);
     void fn_800E4040(Obj803F72C0 *);
 
     if (arg0 != NULL) {
         arg0->f10 = lbl_803F72C0;
         fn_800E4040(arg0);
-        fn_80215728((u8 *) arg0 + 0xCC, fn_800B9988, 0xA0, 2);
+        __destroy_arr((u8 *) arg0 + 0xCC, fn_800B9988, 0xA0, 2);
         if (arg0 != NULL) {
             fn_80093D04(arg0, 0);
         }
@@ -496,7 +496,7 @@ void fn_800E4204(Obj803F72C0 *arg0)
       M2C_FIELD((arg0->fBC), void **, slot) = p;
       while (!fn_803718D8(*((void **) ((*new_var) + (((u32)arg0->fBC))))))
       {
-        fn_80354900((u64) (((*((u32 *) 0x800000f8)) / 4) / 1000000));
+        OSSleepTicks((u64) (((*((u32 *) 0x800000f8)) / 4) / 1000000));
       }
 
     }

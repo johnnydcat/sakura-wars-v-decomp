@@ -13,10 +13,9 @@ extern const f32 lbl_80575548;
 extern const f32 lbl_8057554C;
 
 /* the game's libm tan (0x80224500) */
-f64 fn_80224500(f64);
-#define tan fn_80224500
+f64 tan(f64);
 
-void fn_80346570(Mtx44 m, f32 fovY, f32 aspect, f32 n, f32 f) {
+void C_MTXPerspective(Mtx44 m, f32 fovY, f32 aspect, f32 n, f32 f) {
     f32 angle;
     f32 cot;
     f32 tmp;
@@ -48,7 +47,7 @@ void fn_80346570(Mtx44 m, f32 fovY, f32 aspect, f32 n, f32 f) {
     m[3][3] = lbl_80575540;
 }
 
-void fn_80346660(Mtx44 m, f32 t, f32 b, f32 l, f32 r, f32 n, f32 f) {
+void C_MTXOrtho(Mtx44 m, f32 t, f32 b, f32 l, f32 r, f32 n, f32 f) {
     f32 tmp;
     tmp = lbl_80575538 / (r - l);
     m[0][0] = lbl_8057553C * tmp;
@@ -78,7 +77,7 @@ void fn_80346660(Mtx44 m, f32 t, f32 b, f32 l, f32 r, f32 n, f32 f) {
 // clang-format off
 
 // clang-format off
-asm void fn_80346700( const register Mtx44 src, register Mtx44 dst )
+asm void PSMTX44Copy( const register Mtx44 src, register Mtx44 dst )
 {
     nofralloc;
     psq_l       fp1,  0(src), 0, 0;
@@ -124,12 +123,12 @@ void PSMTX44Identity( register Mtx44 m )
 #define SWAPF(a, b) { f32 tmp; tmp = (a); (a) = (b); (b) = tmp; }
 
 /* C_MTX44Inverse: Gauss-Jordan elimination with partial pivoting */
-u32 fn_80346750(const Mtx44 src, Mtx44 inv) {
+u32 C_MTX44Inverse(const Mtx44 src, Mtx44 inv) {
     Mtx44 gjm;
     s32 i, j, k;
     f32 w;
 
-    fn_80346700(src, gjm);
+    PSMTX44Copy(src, gjm);
     PSMTX44Identity(inv);
 
     for (i = 0; i < 4; i++) {
@@ -178,7 +177,7 @@ u32 fn_80346750(const Mtx44 src, Mtx44 inv) {
 }
 
 /* PSMTX44Scale: C with an asm block, the form of the SDK's PSMTX44Identity/PSMTXScale (Petari mtx/mtx44.c, mtx/mtx.c) */
-void fn_80346A20(register Mtx44 m, register f32 xS, register f32 yS, register f32 zS) {
+void PSMTX44Scale(register Mtx44 m, register f32 xS, register f32 yS, register f32 zS) {
     register f32 c0 = lbl_80575540;
     register f32 c1 = lbl_80575538;
 

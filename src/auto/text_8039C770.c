@@ -64,41 +64,41 @@ extern u8 lbl_8056E420[128];
 void fn_8039C770(void) {
     u32 VIGetScanMode(void);
     u32 VIGetTvFormat(void);
-    void fn_80313D80(void *, void *, s32, s32);
-    void fn_802BBA30(void *);
-    extern u8 lbl_80422418[];
-    extern u8 lbl_80422490[];
-    extern u8 lbl_804224CC[];
+    void GXAdjustForOverscan(void *, void *, s32, s32);
+    void VIConfigure(void *);
+    extern u8 GXNtsc480IntDf[];
+    extern u8 GXPal528IntDf[];
+    extern u8 GXEurgb60Hz480IntDf[];
     extern u8 lbl_8056E9F0[0x40];
     void *cfg;
 
     if (VIGetScanMode() == 2) {
         switch (VIGetTvFormat()) {
         case 0:
-            cfg = lbl_80422418;
+            cfg = GXNtsc480IntDf;
             break;
         case 1:
-            cfg = lbl_80422490;
+            cfg = GXPal528IntDf;
             break;
         case 5:
-            cfg = lbl_804224CC;
+            cfg = GXEurgb60Hz480IntDf;
             break;
         }
     } else {
         switch (VIGetTvFormat()) {
         case 0:
-            cfg = lbl_80422418;
+            cfg = GXNtsc480IntDf;
             break;
         case 1:
-            cfg = lbl_80422490;
+            cfg = GXPal528IntDf;
             break;
         case 5:
-            cfg = lbl_804224CC;
+            cfg = GXEurgb60Hz480IntDf;
             break;
         }
     }
-    fn_80313D80(cfg, lbl_8056E9F0, 0, 0);
-    fn_802BBA30(lbl_8056E9F0);
+    GXAdjustForOverscan(cfg, lbl_8056E9F0, 0, 0);
+    VIConfigure(lbl_8056E9F0);
 }
 
 void *fn_8039C840(void) {

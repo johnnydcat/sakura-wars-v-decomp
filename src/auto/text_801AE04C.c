@@ -801,7 +801,7 @@ M2C_UNK fn_801AEC50(Obj80406990 *arg0, void *arg1, void *arg2);
 M2C_UNK fn_801AEC50(Obj80406990 *arg0, void *arg1, void *arg2) {
     void *fn_8000FBB0(s32);
     Ret801C8D28 fn_801C8D28(void *);
-    f64 fn_8022457C(f32, f32);
+    f64 asin(f32, f32);
     void *fn_8035EB38(void *);
     M2C_UNK fn_8036EEEC(s32, void *, void *, void *);
     s32 fn_80381544(f32);
@@ -823,7 +823,7 @@ M2C_UNK fn_801AEC50(Obj80406990 *arg0, void *arg1, void *arg2) {
     fn_803A1240((struct Quat *)&d, (s32)&a, (s32)&b);
     y = d.y;
     x = d.x;
-    arg0->f74 = fn_80381544(10430.378f * (f32) fn_8022457C(x, y)) + 0x4000;
+    arg0->f74 = fn_80381544(10430.378f * (f32) asin(x, y)) + 0x4000;
     arg0->f6C = 0;
     arg0->f70 = 0;
     fn_801AC3BC(arg0, (struct V4 *)((u8 *)arg0 + 0x5C), (void *)fn_8019F284((u8 *)lbl_8056FFBC + 0x64, arg0->fD8));

@@ -64,19 +64,19 @@ if(obj) {
 
 M2C_UNK memcmp(void *arg0, void *arg1, s32 arg2);
 
-s32 fn_80230D1C(void *arg0);
+s32 ADXT_GetStat(void *arg0);
 
-void fn_802316D0(void *arg0,s32 arg1);
+void ADXT_SetSvrFreq(void *arg0,s32 arg1);
 
-s32 fn_802335FC(void *arg0);
+s32 ADXPD_GetStat(void *arg0);
 
-void fn_80244C90(void);
+void SJCRS_Lock(void);
 
-void fn_80244CD8(void);
+void SJCRS_Unlock(void);
 
 /* ---- moved from CRI/text_802464B0.c ---- */
 
-s32 fn_802464E4(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5, s32 *arg6) {
+s32 AU_GetInfo(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5, s32 *arg6) {
     u8 *p = (u8 *) arg0;
     u32 raw;
     u32 magic;
@@ -133,7 +133,7 @@ s32 fn_802464E4(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5, 
 }
 /* ---- end of moved functions ---- */
 
-s32 fn_802466FC(void *arg0) {
+s32 ADXB_CheckAu(void *arg0) {
     M2C_UNK memcmp(void *, void *, s32);
     extern u8 lbl_803CE2A0[16];
 
@@ -143,14 +143,14 @@ s32 fn_802466FC(void *arg0) {
     return 0;
 }
 
-s32 fn_8024676C(s32 arg0, s32 arg1, s16 *arg2, s8 *arg3, s8 *arg4, s8 *arg5, s8 *arg6, s32 *arg7, s32 *arg_sp8, s32 *arg_spC, s32 *arg_sp10) {
-s32 fn_802464E4(s32, s32, s32 *,s32 *,s32 *,s32 *,s32 *);
+s32 adxb_DecodeInfoAu(s32 arg0, s32 arg1, s16 *arg2, s8 *arg3, s8 *arg4, s8 *arg5, s8 *arg6, s32 *arg7, s32 *arg_sp8, s32 *arg_spC, s32 *arg_sp10) {
+s32 AU_GetInfo(s32, s32, s32 *,s32 *,s32 *,s32 *,s32 *);
 s32 sp14,sp10,spC,sp8;
 s16 temp_r0;
 s32 temp_r3;
 sp14=0; sp10=0; spC=0; sp8=0;
 if(arg1<8) { *arg2=0; return -1; }
-temp_r3=fn_802464E4(arg0,arg1,&sp14,&sp10,&spC,&sp8,arg_sp10);
+temp_r3=AU_GetInfo(arg0,arg1,&sp14,&sp10,&spC,&sp8,arg_sp10);
 if(temp_r3==0) return -1;
 temp_r0=temp_r3-arg0; *arg2=temp_r0;
 if(temp_r0<=0) return -1;
@@ -159,12 +159,12 @@ if(temp_r0<=0) return -1;
 return 0;
 }
 
-s16 fn_80246874(Unk80236408 *arg0,s32 arg1,s32 arg2) {
-s32 fn_8024676C(s32,s32,s16 *,s8 *,s8 *,s8 *,s8 *,s32 *,s32 *,s32 *,s32 *);
+s16 ADXB_DecodeHeaderAu(Unk80236408 *arg0,s32 arg1,s32 arg2) {
+s32 adxb_DecodeInfoAu(s32,s32,s16 *,s8 *,s8 *,s8 *,s8 *,s32 *,s32 *,s32 *,s32 *);
 s32 extra;
 s16 value;
 arg0->unk2=1;
-if(fn_8024676C(arg1,arg2,&value,&arg0->unkC,&arg0->unkD,&arg0->unkF,&arg0->unkE,&arg0->unk14,&arg0->unk18,&arg0->unk10,&extra)<0) return 0;
+if(adxb_DecodeInfoAu(arg1,arg2,&value,&arg0->unkC,&arg0->unkD,&arg0->unkF,&arg0->unkE,&arg0->unk14,&arg0->unk18,&arg0->unk10,&extra)<0) return 0;
 arg0->unk1C=0;
 arg0->unk26=0;
 arg0->unk24=0;
@@ -186,15 +186,15 @@ arg0->unk98=4;
 return value;
 }
 
-void fn_80246968(S80233FB0 *arg0) {
- s32 fn_802335FC();
+void ADXB_ExecOneAu16(S80233FB0 *arg0) {
+ s32 ADXPD_GetStat();
  u16 *src=((u16 *)arg0->f48);
  u16 *left,*right;
  s32 offset;
  u16 *base;
  s32 i,n;
  u16 v;
- if(arg0->f4==1 && fn_802335FC(arg0->f8)==0){
+ if(arg0->f4==1 && ADXPD_GetStat(arg0->f8)==0){
  ((void (*)(s32,void *,void *,void *))arg0->f78)(arg0->f7C,&((s32 *)arg0)[26],&((s32 *)arg0)[27],&((s32 *)arg0)[28]);
  offset=arg0->f68;
  n=arg0->f60-offset;
@@ -216,14 +216,14 @@ void fn_80246968(S80233FB0 *arg0) {
  }
 }
 
-void fn_80246D60(S80233FB0 *arg0) {
- s32 fn_802335FC();
+void ADXB_ExecOneAu8(S80233FB0 *arg0) {
+ s32 ADXPD_GetStat();
  u8 *src=arg0->f48;
  u16 *left,*right;
  s32 offset;
  u16 *base;
  s32 i,n;
- if(arg0->f4==1 && fn_802335FC(arg0->f8)==0){
+ if(arg0->f4==1 && ADXPD_GetStat(arg0->f8)==0){
  ((void (*)(s32,void *,void *,void *))arg0->f78)(arg0->f7C,&((s32 *)arg0)[26],&((s32 *)arg0)[27],&((s32 *)arg0)[28]);
  offset=arg0->f68;
  n=arg0->f60-offset;
@@ -245,14 +245,14 @@ void fn_80246D60(S80233FB0 *arg0) {
  }
 }
 
-void fn_802470E0(S80233FB0 *arg0) {
- s32 fn_802335FC();
+void ADXB_ExecOneAuUlaw(S80233FB0 *arg0) {
+ s32 ADXPD_GetStat();
  u8 *src=arg0->f48;
  u16 *left,*right;
  s32 offset;
  u16 *base;
  s32 i,n;
- if(arg0->f4==1 && fn_802335FC(arg0->f8)==0){
+ if(arg0->f4==1 && ADXPD_GetStat(arg0->f8)==0){
  ((void (*)(s32,void *,void *,void *))arg0->f78)(arg0->f7C,&((s32 *)arg0)[26],&((s32 *)arg0)[27],&((s32 *)arg0)[28]);
  offset=arg0->f68;
  n=arg0->f60-offset;
@@ -274,30 +274,30 @@ void fn_802470E0(S80233FB0 *arg0) {
  }
 }
 
-void fn_802474EC(S80233FB0 *arg0) {
-    void fn_802470E0(S80233FB0 *);
-    void fn_80246968(S80233FB0 *);
+void ADXB_ExecOneAu(S80233FB0 *arg0) {
+    void ADXB_ExecOneAuUlaw(S80233FB0 *);
+    void ADXB_ExecOneAu16(S80233FB0 *);
     s32 mode = arg0->f9C;
 
     if (mode == 2) {
-        fn_802470E0(arg0);
+        ADXB_ExecOneAuUlaw(arg0);
         return;
     }
     if (mode == 1) {
-        fn_80246D60(arg0);
+        ADXB_ExecOneAu8(arg0);
         return;
     }
-    fn_80246968(arg0);
+    ADXB_ExecOneAu16(arg0);
 }
 
-void fn_8024750C(void) {
-    void fn_80244C90();
-    fn_80244C90();
+void GCRNA_LockCs(void) {
+    void SJCRS_Lock();
+    SJCRS_Lock();
 }
 
-void fn_80247510(void) {
-    void fn_80244CD8();
-    fn_80244CD8();
+void GCRNA_UnlockCs(void) {
+    void SJCRS_Unlock();
+    SJCRS_Unlock();
 }
 
 typedef struct T_criProcess8026E334_vt {
@@ -314,8 +314,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -363,8 +363,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
 }
 
 static inline s32 criIsReady8026E334(void *arg0) {
-    s32 fn_80230D1C(void *);
-    return fn_80230D1C(arg0) == 3;
+    s32 ADXT_GetStat(void *);
+    return ADXT_GetStat(arg0) == 3;
 }
 static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_8027E748(s32, s32);
@@ -376,8 +376,8 @@ static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -426,7 +426,7 @@ mid:
     r = fn_8027E748((s32)arg0, 0x1B);
     if (((Obj803D1C28_f20AC *)vt)->f44 != r) {
         ((Obj803D1C28_f20AC *)vt)->f44 = r;
-        fn_802316D0(h, r);
+        ADXT_SetSvrFreq(h, r);
     }
     return result.value;
 }

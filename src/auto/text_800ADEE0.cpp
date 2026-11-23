@@ -136,7 +136,7 @@ s32 fn_800AC05C(void *arg0);
 
 s32 fn_800AC12C(void *arg0);
 
-void fn_80354900(u64);
+void OSSleepTicks(u64);
 
 void *fn_8000D760(s32);
 
@@ -347,7 +347,7 @@ Obj803DFE00V *p;
 DelObj4 *obj;
 if(arg0->f4C==7) {
 while(!fn_80020690(arg0->f34,arg0->f3C,0))
-fn_80354900((s64)5 * ((*(u32 *)0x800000F8 / 4) / 1000));
+OSSleepTicks((s64)5 * ((*(u32 *)0x800000F8 / 4) / 1000));
 }
 p=(Obj803DFE00V *)arg0->f48;
 if(p) {p->m800074F8(); arg0->f48=0;}

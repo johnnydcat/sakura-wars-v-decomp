@@ -304,11 +304,11 @@ void fn_80168740(Obj80403520Ex *arg0, u32 arg1) {
 }
 
 s32 fn_80168760(Obj803EC724 *arg0, void *fmt, ...) {
-M2C_UNK fn_8021AC84(char *, void *, va_list);
+M2C_UNK vsprintf(char *, void *, va_list);
 va_list ap;
 char buf[0x200];
 __builtin_va_info(&ap);
-fn_8021AC84(buf,fmt,ap);
+vsprintf(buf,fmt,ap);
 fn_8000ED4C(buf);
 arg0->f4|=0x40000000;
 return 0;

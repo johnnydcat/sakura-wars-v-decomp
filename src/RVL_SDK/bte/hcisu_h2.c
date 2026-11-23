@@ -1,11 +1,6 @@
 /* Wii SDK: 0x802D7270 to 0x802D792C. From the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0);
    identical code here (every function in it matches). */
 /* names this game's symbols.txt has for these functions */
-#define UUSB_Close fn_802D84C0
-#define UUSB_Open fn_802D8110
-#define UUSB_Read fn_802D82A0
-#define UUSB_Unregister fn_802D8570
-#define UUSB_Write fn_802D82B0
 /* data the game's other units name by address */
 #define hcisu_h2_cb lbl_804D5108
 #include <hci.h>

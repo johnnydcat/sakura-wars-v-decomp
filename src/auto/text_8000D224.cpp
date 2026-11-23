@@ -712,9 +712,9 @@ void fn_8000D2C8(Obj803DE048 *arg0) {
 
 void fn_8001169C(s32);
 s32 fn_80011F48(s32,s32);
-s32 fn_80354860();
-void fn_80308CE0();
-s32 fn_803547C0(s32,s32,s32,s32);
+s32 OSGetIdleThread();
+void DVDCancelAll();
+s32 OSSetIdleFunction(s32,s32,s32,s32);
 void OSReport(const char *,...);
 void *fn_8000D2F0(Obj803DE048 *arg0,s32 arg1) {
 extern void *lbl_8056FC40;
@@ -732,7 +732,7 @@ arg0->f4C=0;
 }
 if(lbl_8056FC40==arg0) {
 if(arg0->f34==2) {
-if(fn_80354860()!=0) { fn_80308CE0(); fn_803547C0(0,0,0,0); }
+if(OSGetIdleThread()!=0) { DVDCancelAll(); OSSetIdleFunction(0,0,0,0); }
 fn_80011F48(arg0->f58,0);
 OSReport(lbl_803DE080,arg0->f58);
 arg0->f34=5;
@@ -751,13 +751,13 @@ void fn_8000D418(Unk8000D224 *arg0) {
     case 0:
         if (lbl_8056FC40 == 0) {
             lbl_8056FC40 = arg0;
-            if (fn_80354860() != 0) fn_803547C0(0, 0, 0, 0);
-            arg0->unk64 = fn_803547C0((s32)fn_8000D544, (s32)&arg0->unk58, (s32)(lbl_8043A210 + 0x1000), 0x1000);
+            if (OSGetIdleThread() != 0) OSSetIdleFunction(0, 0, 0, 0);
+            arg0->unk64 = OSSetIdleFunction((s32)fn_8000D544, (s32)&arg0->unk58, (s32)(lbl_8043A210 + 0x1000), 0x1000);
             arg0->unk34 = 2;
         }
         break;
     case 2:
-        if (fn_80354860() == 0) {
+        if (OSGetIdleThread() == 0) {
             if (((Obj803DE048 *)arg0)->f60 != 0) {
                 OSReport(lbl_803DE080 + 0x2E, arg0->unk58.unk0);
                 arg0->unk34 = 5;

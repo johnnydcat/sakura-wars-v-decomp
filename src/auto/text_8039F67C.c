@@ -62,7 +62,7 @@ void fn_8039F728(f32 *arg0, const f32 *arg1, const f32 *arg2) {
 }
 
 void fn_8039F7B4(f32 *arg0, const f32 *arg1) {
-    void fn_80346B60(f32 *, f32 *);
+    void PSQUATNormalize(f32 *, f32 *);
     f32 q[4];
     f32 w;
     f32 z;
@@ -77,7 +77,7 @@ void fn_8039F7B4(f32 *arg0, const f32 *arg1) {
     q[1] = y;
     q[2] = z;
     q[3] = w;
-    fn_80346B60(q, q);
+    PSQUATNormalize(q, q);
     arg0[0] = q[0];
     arg0[1] = q[1];
     arg0[2] = q[2];

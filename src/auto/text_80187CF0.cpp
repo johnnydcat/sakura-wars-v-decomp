@@ -387,7 +387,7 @@ typedef struct T_fn_801882C0_f4C {
     u32 f4C;
 } T_fn_801882C0_f4C;
 void fn_801882C0(Obj80405310 *arg0) {
-f64 fn_80224578(f64);
+f64 acos(f64);
 void *fn_8035EB38(void *);
 f32 fn_8037F7C4(void *,s32);
 u8 fn_8037F970(void *,void *);
@@ -465,7 +465,7 @@ extern const f32 lbl_8057331C;
     if ((lbl_80573310 == arg0->f64 && lbl_80573310 != ((Obj80405310_f48 *)arg0->f48)->f20) || (lbl_80573310 != arg0->f64 && lbl_80573310 == ((Obj80405310_f48 *)arg0->f48)->f20)) {
         var_r28 = 1;
     } else {
-        if ((s32) (lbl_8057331C * (f32) fn_80224578(fn_803A10FC(&arg0->f54, temp_r30))) > (s32) temp_r31->fB98) {
+        if ((s32) (lbl_8057331C * (f32) acos(fn_803A10FC(&arg0->f54, temp_r30))) > (s32) temp_r31->fB98) {
             var_r28 = 1;
         }
     }

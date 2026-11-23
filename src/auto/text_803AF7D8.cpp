@@ -205,7 +205,7 @@ arg0->f4|=0x40000000;
 return 0;
 }
 
-M2C_UNK fn_80251818(s32, s32, void *);
+M2C_UNK mwPlyGetHdrInf(s32, s32, void *);
 void fn_803AFD60(Obj80439FA0 *arg0) {
     Obj803DF4E0V *child;
     u32 flags;
@@ -233,7 +233,7 @@ void fn_803AFD60(Obj80439FA0 *arg0) {
             arg0->f4 = (arg0->f4 & ~0x80000000) | 2;
         }
         if (arg0->f4 & 2) {
-            fn_80251818((s32)arg0->f2C, arg0->f30, &arg0->f40);
+            mwPlyGetHdrInf((s32)arg0->f2C, arg0->f30, &arg0->f40);
             fn_803AFE98(arg0);
             arg0->f4 |= 0x08000000;
         }

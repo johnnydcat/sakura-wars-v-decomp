@@ -239,7 +239,7 @@ void fn_800E8B40(PotPage *arg0)
   void fn_800E918C(Obj803F76B0 *);
   void fn_800E8FE4(Obj803F76B0 *);
   void fn_800E9134(Obj803F76B0 *, s32);
-  M2C_UNK fn_8021AD08(char *, s32, char *, ...);
+  M2C_UNK snprintf(char *, s32, char *, ...);
   void *fn_8001787C(s32);
   M2C_UNK fn_8001B8D0(s32, s32, s32, s32);
   M2C_UNK fn_8001A7F8(s32, f32);
@@ -339,7 +339,7 @@ void fn_800E8B40(PotPage *arg0)
         arg0->prev = 0;
       }
       arg0->prev = arg0->cur;
-      fn_8021AD08(buf, 0x3F, (char *)lbl_803BB9F8, lbl_803BB9F8 + 0xB, arg0->page);
+      snprintf(buf, 0x3F, (char *)lbl_803BB9F8, lbl_803BB9F8 + 0xB, arg0->page);
     load:
       p = fn_8001787C(0x168);
       if (p)

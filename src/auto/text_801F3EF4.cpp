@@ -330,7 +330,7 @@ return arg0;
 }
 
 void fn_800121FC(void*);
-void fn_802A6B00(void*);
+void DetachSound__Q34nw4r3snd11SoundHandleFv(void*);
 #pragma push
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 typedef struct T_fn_801F40D8_offset {
@@ -358,7 +358,7 @@ child=((VChild*)arg0->f38);if(child){child->v3();arg0->f38=0;}
 child=((VChild*)arg0->f5C);if(child){child->v3();arg0->f5C=0;}
 child=arg0->f3C;if(child){child->v3();arg0->f3C=0;}
  fn_800121FC(&arg0->f84);
- if(&arg0->f84)fn_802A6B00(&arg0->f84);
+ if(&arg0->f84)DetachSound__Q34nw4r3snd11SoundHandleFv(&arg0->f84);
  fn_80017824(arg0,0);if(arg1>0)fn_80017884(arg0);
  }
  return arg0;
@@ -387,7 +387,7 @@ void fn_801E96B8(s32,s32,s32);M2C_UNK fn_801E98FC(s32,s32,s32,s32);
 s32 fn_801F0FB4(f32*);void fn_801F4F70(Obj80409700 *,s32,s32);s32 fn_801F4FE8(void*,s32);void fn_801F4FFC(Obj80409700 *,s32,s32,s32);
 void fn_801F552C(Obj80409700 *);
 void fn_801F50B4(Obj80409700 *);void fn_801F5328(Obj80409700 *,s32);void fn_801F5564(Obj80409700 *);void fn_801F56C8(Obj80409700 *);void fn_801F5948(Obj80409700 *,f32*);void fn_801F6468(Obj80409700 *);
-s32 fn_801F7A94(void*);s32 fn_801F7AC4(void*);s32 fn_80354900(s32,s32);
+s32 fn_801F7A94(void*);s32 fn_801F7AC4(void*);s32 OSSleepTicks(s32,s32);
 void *fn_8035F4FC(void*,s32);void *fn_8035F900(void*,s32);void *fn_803696A4(void*);void *fn_8036A7EC(void*,void*);void *fn_8036A918(void*,void*,void*);void *fn_80370FFC(void*,s32,s32);s32 fn_803718D8(void*);
 M2C_UNK fn_803A1100(f32*,f32*);extern const f32 lbl_80574488,lbl_80574490;
     f32 sp8[4];
@@ -458,13 +458,13 @@ M2C_UNK fn_803A1100(f32*,f32*);extern const f32 lbl_80574488,lbl_80574490;
                 goto block_49;
             }
 while ((s32) ((T_fn_801F42B4_f38 *)arg0->f38)->f90 != 0) {
-fn_80354900(0, (*(u32*)0x800000F8>>2)/1000000);
+OSSleepTicks(0, (*(u32*)0x800000F8>>2)/1000000);
 }
 while ((s32) ((T_fn_801F42B4_f3C *)arg0->f3C)->f90 != 0) {
-fn_80354900(0, (*(u32*)0x800000F8>>2)/1000000);
+OSSleepTicks(0, (*(u32*)0x800000F8>>2)/1000000);
 }
 while (fn_803718D8(arg0->f40) == 0) {
-fn_80354900(0, (*(u32*)0x800000F8>>2)/1000000);
+OSSleepTicks(0, (*(u32*)0x800000F8>>2)/1000000);
 }
             var_r29 = 3;
             if ((s32) arg0->f7C <= 2) {

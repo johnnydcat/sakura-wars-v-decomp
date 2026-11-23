@@ -603,7 +603,7 @@ fn_801B7C8C((s32)actor);
 s32 fn_801C9A28(S_Actor_SetPosFrom_801C8D28 *actor, const struct V4 *pointArg, void *dirArg) {
 void fn_80174E00(void*,s32);M2C_UNK fn_80174E6C(void*,s32);void fn_80175364(void*,s32);void fn_8006063C(void*,void*);
 void *fn_80060E00(void*,void*,void*,void*,s32);
-f32 fn_803A10FC(f32*,void*);f64 fn_80224578(f64);
+f32 fn_803A10FC(f32*,void*);f64 acos(f64);
 M2C_UNK fn_803A1100(struct Quat*,struct Quat*);
 s32 fn_801CC084(s32);s32 fn_801CA40C(const S_Actor_SetPosFrom_801C8D28 *,const f32*);
 extern f32 lbl_805738BC;
@@ -638,7 +638,7 @@ fn_803A1100(&dir,&dir);
 fn_803A1100(&a,(struct Quat*)&delta);
 if(fn_803A10FC((f32*)&a,&dir)<lbl_805738BC){neg=V4_NegateXYZ((struct V4*)&dir);V4_CopyFloats((struct V4*)&dir,&neg);}
 fn_803A1100(&b,(struct Quat*)dirArg);
-raw=(s32)(lbl_805738C4*(f32)fn_80224578(fn_803A10FC((f32*)&b,&dir)));
+raw=(s32)(lbl_805738C4*(f32)acos(fn_803A10FC((f32*)&b,&dir)));
 ang=(WrapAngleSplit(raw)>=0)?WrapAngleSplit(raw):-WrapAngleSplit(raw);
 if(ang>lbl_8056FFBC->f50->f1CC){fn_80174E6C(query,-1);return 0;}
 scale=actor->f264;
@@ -1085,7 +1085,7 @@ void fn_801CBC9C(S801CBC9C *arg0,const T_fn_801CBC9C_arg1 *arg1) {
     extern f32 lbl_805738C0;
     extern f32 lbl_805738C4;
     f32 fn_803A10FC(f32 *, void *);
-    f64 fn_80224578(f64);
+    f64 acos(f64);
     M2C_UNK fn_803A1018(f32 *, void *, void *);
     M2C_UNK fn_800B3EF0(s32 *, f32, f32, f32);
     f32 dir[4];
@@ -1103,7 +1103,7 @@ void fn_801CBC9C(S801CBC9C *arg0,const T_fn_801CBC9C_arg1 *arg1) {
     dir[3] = lbl_805738C0;
     isOne = fn_801C113C() == 1;
     if (isOne && arg0->f45C == 2) {
-        if ((s32) (lbl_805738C4 * (f32) fn_80224578(fn_803A10FC(dir, ((Obj *) arg0)->pos))) < 0x12) {
+        if ((s32) (lbl_805738C4 * (f32) acos(fn_803A10FC(dir, ((Obj *) arg0)->pos))) < 0x12) {
             return;
         }
         fn_803A1018(tmp, dir, ((Obj *) arg0)->pos);

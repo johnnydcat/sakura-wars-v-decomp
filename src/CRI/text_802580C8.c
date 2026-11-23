@@ -148,13 +148,13 @@ typedef struct {
 
 s32 strncmp(void *str1, s8 *str2, s32 n);
 
-s32 fn_80230D1C(void *arg0);
+s32 ADXT_GetStat(void *arg0);
 
-void fn_802316D0(void *arg0,s32 arg1);
+void ADXT_SetSvrFreq(void *arg0,s32 arg1);
 
-s32 fn_80241950(s32 arg0, s32 arg1);
+s32 SJMEM_Create(s32 arg0, s32 arg1);
 
-void fn_802449D0(BufRange *src, s32 max, BufRange *out, BufRange *rest);
+void SJ_SplitChunk(BufRange *src, s32 max, BufRange *out, BufRange *rest);
 
 #pragma use_lmw_stmw on
 
@@ -269,7 +269,7 @@ s32 fn_80258420(s32 arg0, s32 *arg1, s32 *arg2) {
     s32 ret;
     void *obj;
 
-    obj = (void *)fn_80241950(arg1[0], arg1[1]);
+    obj = (void *)SJMEM_Create(arg1[0], arg1[1]);
     if (obj == NULL) {
         return -1;
     }
@@ -314,7 +314,7 @@ s32 fn_802584D4(S802584D4 *arg0, void *arg1) {
 s32 fn_80258594(S802581F8 *arg0, void **arg1);
 
 s32 fn_80258594(S802581F8 *arg0, void **arg1) {
-    void fn_802449D0(BufRange *, s32, BufRange *, BufRange *);
+    void SJ_SplitChunk(BufRange *, s32, BufRange *, BufRange *);
     void fn_802864A0(s32 *, s32 *, u32);
     void fn_80286564(void *, s32, u32);
     extern s32 *lbl_80471DE8[];
@@ -533,7 +533,7 @@ s32 fn_80258594(S802581F8 *arg0, void **arg1) {
     arg0->fBA8 = ((s32)arg0->fC4C);
     arg0->fBB5 = ((s32)arg0->fC44);
     arg0->fBB6 = ((s32)arg0->fC50);
-    fn_802449D0((BufRange *) ((u8 *) arg0 + 0xD2C), (u32) p + ((bits + 7) >> 3) - 8 - arg0->fD2C, (BufRange *) ((u8 *) arg0 + 0xD2C), &sp8);
+    SJ_SplitChunk((BufRange *) ((u8 *) arg0 + 0xD2C), (u32) p + ((bits + 7) >> 3) - 8 - arg0->fD2C, (BufRange *) ((u8 *) arg0 + 0xD2C), &sp8);
     ((Vfn_80258D30_0 *)(*arg1))->f20(arg1, 0, (u8 *) arg0 + 0xD2C);
     ((Vfn_80258D30_0 *)(*arg1))->f1C(arg1, 1, &sp8);
     return 0;
@@ -567,7 +567,7 @@ s32 fn_80258B68(S802581F8 *arg0, void **arg1) {
  if(bits==31) {word=next;bits=0;p++;} else {word<<=1;bits++;}
  arg0->fC58=word>>31;
  if(bits==31) {bits=0;p++;} else bits++;
- fn_802449D0((BufRange*)((u8*)arg0+0xD2C),((u32)p+((bits+7)>>3)-8)-arg0->fD2C,(BufRange*)((u8*)arg0+0xD2C),&out);
+ SJ_SplitChunk((BufRange*)((u8*)arg0+0xD2C),((u32)p+((bits+7)>>3)-8)-arg0->fD2C,(BufRange*)((u8*)arg0+0xD2C),&out);
  ((Vfn_80258B68_0 *)(*arg1))->f20(arg1,0,(u8*)arg0+0xD2C);
  ((Vfn_80258B68_0 *)(*arg1))->f1C(arg1,1,&out);
  return 0;
@@ -577,7 +577,7 @@ s32 fn_80258D30(Obj803D1470 *arg0, void **arg1);
 
 s32 fn_80258D30(Obj803D1470 *arg0, void **arg1)
 {
-  void fn_802449D0(BufRange *, s32, BufRange *, BufRange *);
+  void SJ_SplitChunk(BufRange *, s32, BufRange *, BufRange *);
   extern const u32 lbl_803D1470[6];
   BufRange sp8;
   u32 next;
@@ -820,7 +820,7 @@ s32 fn_80258D30(Obj803D1470 *arg0, void **arg1)
     }
   }
 
-  fn_802449D0((BufRange *) (((u8 *) arg0) + 0xD2C), ((((u32) p) + ((bits + 7) >> 3)) - 8) - (arg0->fD2C), (BufRange *) (((u8 *) arg0) + 0xD2C), &sp8);
+  SJ_SplitChunk((BufRange *) (((u8 *) arg0) + 0xD2C), ((((u32) p) + ((bits + 7) >> 3)) - 8) - (arg0->fD2C), (BufRange *) (((u8 *) arg0) + 0xD2C), &sp8);
   (((Vfn_80258D30_0 *)((*arg1)))->f20)(arg1, 0, ((u8 *) arg0) + 0xD2C);
   (((Vfn_80258D30_0 *)((*arg1)))->f1C)(arg1, 1, &sp8);
   return 0;
@@ -836,7 +836,7 @@ s32 ptr, aligned;
 ((void (*)(void *,s32,s32,void *))((Vfn_80259608_0 *)(*arg1))->f18)(arg1,1,0x7FFFFFFF,&arg0->range);
 ptr=arg0->range.start;
 aligned=ptr&~3;
-fn_802449D0((BufRange *)(&arg0->range),aligned+(((ptr-aligned)*8+7)>>3)+4-ptr,(BufRange *)(&arg0->range),&rest);
+SJ_SplitChunk((BufRange *)(&arg0->range),aligned+(((ptr-aligned)*8+7)>>3)+4-ptr,(BufRange *)(&arg0->range),&rest);
 ((void (*)(void *,s32,void *))((Vfn_80259608_0 *)(*arg1))->f20)(arg1,0,&arg0->range);
 ((void (*)(void *,s32,void *))((Vfn_80259608_0 *)(*arg1))->f1C)(arg1,1,&rest);
 fn_80259608((s32)arg1);
@@ -854,7 +854,7 @@ s32 ptr, aligned, result;
 ptr=arg0->range.start;
 aligned=ptr&~3;
 result=fn_80259358(arg0,ptr,arg0->range.size);
-fn_802449D0(&arg0->range,aligned+(((ptr-aligned)*8+7)>>3)+4-arg0->range.start,&arg0->range,&rest);
+SJ_SplitChunk(&arg0->range,aligned+(((ptr-aligned)*8+7)>>3)+4-arg0->range.start,&arg0->range,&rest);
 ((void (*)(void *,s32,void *))((Vfn_80259608_0 *)(*arg1))->f20)(arg1,0,&arg0->range);
 ((void (*)(void *,s32,void *))((Vfn_80259608_0 *)(*arg1))->f1C)(arg1,1,&rest);
 fn_80259608((s32)arg1);
@@ -955,7 +955,7 @@ s32 fn_80259508(void *arg0, u8 *arg1, s32 arg2);
 
 s32 fn_80259508(void *arg0, u8 *arg1, s32 arg2) {
  s32 strncmp(void *, s8 *, s32);
- s32 fn_8021E40C(u8 *);
+ s32 atoi(u8 *);
  extern s8 lbl_803D1488[16];
  u8 *p;
  s32 ret;
@@ -964,13 +964,13 @@ s32 fn_80259508(void *arg0, u8 *arg1, s32 arg2) {
  for (i = 0; i < arg2 - 4; i++) {
   p = &i[arg1 + 4];
   if (strncmp(p, lbl_803D1488, 7) == 0) {
-   if (fn_8021E40C(p + 0x10) == 0) ((S802581F8 *)arg0)->fD38 = 0;
+   if (atoi(p + 0x10) == 0) ((S802581F8 *)arg0)->fD38 = 0;
    else ((S802581F8 *)arg0)->fD38 = 3;
   }
   if (strncmp(p, lbl_803D1488 + 8, 7) == 0) {
-   ((S802581F8 *)arg0)->fD00 = fn_8021E40C(p + 0x10);
-   ((S802581F8 *)arg0)->fD04 = fn_8021E40C(p + 0x18);
-   ((S802581F8 *)arg0)->fD08 = fn_8021E40C(p + 0x20);
+   ((S802581F8 *)arg0)->fD00 = atoi(p + 0x10);
+   ((S802581F8 *)arg0)->fD04 = atoi(p + 0x18);
+   ((S802581F8 *)arg0)->fD08 = atoi(p + 0x20);
   }
   if (fn_802573D0(p) != 0) break;
  }
@@ -993,13 +993,13 @@ break;
 }
 found=fn_80257470(range.start,range.size,-1);
 if(!found) {
-fn_802449D0(&range,range.size-3,&range,&rest);
+SJ_SplitChunk(&range,range.size-3,&range,&rest);
 ((void (*)(s32,s32,void *))((Vfn_80259608_0 *)(*(void **)arg0))->f20)(arg0,0,&range);
 ((void (*)(s32,s32,void *))((Vfn_80259608_0 *)(*(void **)arg0))->f1C)(arg0,1,&rest);
 continue;
 }
 result=fn_802573D0((u8 *)found);
-fn_802449D0(&range,found-range.start,&range,&rest);
+SJ_SplitChunk(&range,found-range.start,&range,&rest);
 ((void (*)(s32,s32,void *))((Vfn_80259608_0 *)(*(void **)arg0))->f20)(arg0,0,&range);
 ((void (*)(s32,s32,void *))((Vfn_80259608_0 *)(*(void **)arg0))->f1C)(arg0,1,&rest);
 break;
@@ -1071,8 +1071,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -1120,8 +1120,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
 }
 
 static inline s32 criIsReady8026E334(void *arg0) {
-    s32 fn_80230D1C(void *);
-    return fn_80230D1C(arg0) == 3;
+    s32 ADXT_GetStat(void *);
+    return ADXT_GetStat(arg0) == 3;
 }
 static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_8027E748(s32, s32);
@@ -1133,8 +1133,8 @@ static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -1183,7 +1183,7 @@ mid:
     r = fn_8027E748((s32)arg0, 0x1B);
     if (vt->f44 != r) {
         vt->f44 = r;
-        fn_802316D0(h, r);
+        ADXT_SetSvrFreq(h, r);
     }
     return result.value;
 }

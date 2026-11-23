@@ -358,7 +358,7 @@ void fn_80379BA0(s32 arg0) {
 }
 
 void fn_80379BCC(char *arg0, s32 arg1) {
-    M2C_UNK fn_8021C4B8(char *, const char *);
+    M2C_UNK strcat(char *, const char *);
     M2C_UNK sprintf(char *, const char *, ...);
     M2C_UNK strcpy(void *, s32);
     extern const ErrName80379 lbl_803DA090[];
@@ -368,7 +368,7 @@ void fn_80379BCC(char *arg0, s32 arg1) {
     for (i = 0; lbl_803DA090[i].id != 5; i++) {
         if (arg1 == lbl_803DA090[i].id) {
             strcpy(arg0, (s32) lbl_803DA090[i].name);
-            fn_8021C4B8(arg0, lbl_803DA0B8);
+            strcat(arg0, lbl_803DA0B8);
             return;
         }
     }
@@ -376,17 +376,17 @@ void fn_80379BCC(char *arg0, s32 arg1) {
 }
 
 M2C_UNK fn_80379C6C(void *fmt, ...) {
-    M2C_UNK fn_8021AC84(char *, void *, va_list);
+    M2C_UNK vsprintf(char *, void *, va_list);
     va_list ap;
     char buf[0x200];
 
     __builtin_va_info(&ap);
-    fn_8021AC84(buf, fmt, ap);
+    vsprintf(buf, fmt, ap);
     fn_80379BA0((s32) buf);
 }
 
 M2C_UNK fn_80379D08(void *fmt, ...) {
-    M2C_UNK fn_8021AC84(char *, void *, va_list);
+    M2C_UNK vsprintf(char *, void *, va_list);
     extern s32 lbl_80510670[];
     extern const char lbl_803DA0B8[];
     va_list ap;
@@ -394,14 +394,14 @@ M2C_UNK fn_80379D08(void *fmt, ...) {
 
     if (lbl_80510670[2] >= 3) {
         __builtin_va_info(&ap);
-        fn_8021AC84(buf, fmt, ap);
+        vsprintf(buf, fmt, ap);
         fn_80379BA0((s32) buf);
         fn_80379BA0((s32) (lbl_803DA0B8 + 0xD));
     }
 }
 
 M2C_UNK fn_80379DBC(void *fmt, ...) {
-    M2C_UNK fn_8021AC84(char *, void *, va_list);
+    M2C_UNK vsprintf(char *, void *, va_list);
     M2C_UNK sprintf(char *, const char *, ...);
     s32 strlen(s32);
     extern s32 lbl_80510670[];
@@ -413,14 +413,14 @@ M2C_UNK fn_80379DBC(void *fmt, ...) {
         sprintf(buf, lbl_803DA0B8 + 0xF, 0);
         fn_80379BA0((s32) (buf + strlen((s32) buf) - 9));
         __builtin_va_info(&ap);
-        fn_8021AC84(buf, fmt, ap);
+        vsprintf(buf, fmt, ap);
         fn_80379BA0((s32) buf);
         fn_80379BA0((s32) (lbl_803DA0B8 + 0xD));
     }
 }
 
 M2C_UNK fn_80379EB8(void *fmt, ...) {
-    M2C_UNK fn_8021AC84(char *, void *, va_list);
+    M2C_UNK vsprintf(char *, void *, va_list);
     M2C_UNK sprintf(char *, const char *, ...);
     s32 strlen(s32);
     extern s32 lbl_80510670[];
@@ -432,7 +432,7 @@ M2C_UNK fn_80379EB8(void *fmt, ...) {
         sprintf(buf, lbl_803DA0B8 + 0xF, 0);
         fn_80379BA0((s32) (buf + strlen((s32) buf) - 9));
         __builtin_va_info(&ap);
-        fn_8021AC84(buf, fmt, ap);
+        vsprintf(buf, fmt, ap);
         fn_80379BA0((s32) buf);
         fn_80379BA0((s32) (lbl_803DA0B8 + 0xD));
     }

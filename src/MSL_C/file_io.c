@@ -1,11 +1,7 @@
 /* MSL_C file_io.c from the Skyward Sword decomp (zeldaret/ss, CC0): its code is the game's (0x80217ED0-0x802180C0,
    built with the MSL flags cflags_ss_msl). The game's names for its functions: */
 #define free fn_8000D744
-#define fclose fn_80217ED0
-#define fflush fn_80217F8C
-#define __flush_all fn_802161FC
 
-#define ftell fn_80218168
 
 #include "alloc.h"
 #include "buffer_io.h"

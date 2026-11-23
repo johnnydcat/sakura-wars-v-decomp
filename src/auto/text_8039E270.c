@@ -83,18 +83,18 @@ void fn_8039E270(arg0, arg1)
 u32 arg0;
 u32 arg1;
 {
-    M2C_UNK fn_80345F30(u32, u32);
+    M2C_UNK PSMTXCopy(u32, u32);
 
     if (arg1 != arg0) {
-        fn_80345F30(arg1, arg0);
+        PSMTXCopy(arg1, arg0);
     }
 }
 
 void fn_8039E28C(void);
 void fn_8039E28C(void);
 void fn_8039E28C(void) {
-    M2C_UNK fn_80345F00();
-    fn_80345F00();
+    M2C_UNK PSMTXIdentity();
+    PSMTXIdentity();
 }
 
 void fn_8039E290(void *arg0) {
@@ -110,8 +110,8 @@ void fn_8039E29C(void *arg0) {
 }
 
 void fn_8039E2A8(s32 arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_80345F70(s32, s32, s32);
-    fn_80345F70(arg1, arg2, arg0);
+    M2C_UNK PSMTXConcat(s32, s32, s32);
+    PSMTXConcat(arg1, arg2, arg0);
 }
 
 #pragma scheduling off /* kept (removing it changes the object): instruction scheduling setting for this code; no C form reproduces it */
@@ -159,8 +159,8 @@ void fn_8039E338(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 M2C_UNK fn_8039E37C(s32 arg0, T_fn_8039E37C_arg1 *arg1) {
-    M2C_UNK fn_80346350(void *, f32, f32, f32);
-    M2C_UNK fn_80345F70(M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK PSMTXScale(void *, f32, f32, f32);
+    M2C_UNK PSMTXConcat(M2C_UNK, M2C_UNK, M2C_UNK);
     u8 sp8[0x30];
     f32 z;
     f32 y;
@@ -170,8 +170,8 @@ M2C_UNK fn_8039E37C(s32 arg0, T_fn_8039E37C_arg1 *arg1) {
         z = arg1->f8;
         y = arg1->f4;
         x = arg1->f0;
-        fn_80346350(sp8, x, y, z);
-        fn_80345F70(arg0, (M2C_UNK) sp8, arg0);
+        PSMTXScale(sp8, x, y, z);
+        PSMTXConcat(arg0, (M2C_UNK) sp8, arg0);
     }
 }
 
@@ -183,7 +183,7 @@ void fn_8039E3D0(s32 arg0, s32 arg1, T_fn_8039E37C_arg1 *arg2) {
     fn_8039E37C(arg0, arg2);
 }
 
-void fn_80346090(f32 *a, f32 *b);
+void PSMTXInverse(f32 *a, f32 *b);
 
 void fn_8039E414(f32 *arg0, const f32 *arg1) {
 f32 res[12];
@@ -213,7 +213,7 @@ tmp[8]=v8;
 tmp[9]=v9;
 tmp[10]=v10;
 tmp[11]=v11;
-fn_80346090(tmp,res);
+PSMTXInverse(tmp,res);
 arg0[0]=res[0];
 arg0[1]=res[1];
 arg0[2]=res[2];
@@ -229,12 +229,12 @@ arg0[11]=res[11];
 }
 
 void fn_8039E508(void *arg0, void *arg1) {
-    void fn_80346040(void *, void *);
+    void PSMTXTranspose(void *, void *);
 
     if (arg1 != NULL) {
-        fn_80346040(arg1, arg0);
+        PSMTXTranspose(arg1, arg0);
     } else {
-        fn_80346040(arg0, arg0);
+        PSMTXTranspose(arg0, arg0);
     }
 }
 
@@ -339,39 +339,39 @@ void fn_8039E750(f32 *arg0, f32 *arg1, f32 *arg2) {
 }
 
 M2C_UNK fn_8039E820(s32 arg0, s32 arg1) {
-    M2C_UNK fn_802935B0(void *, f32, f32, f32, f32);
-    M2C_UNK fn_80345F70(M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK MTX34RotXYZFIdx__Q24nw4r4mathFPQ34nw4r4math5MTX34fff(void *, f32, f32, f32, f32);
+    M2C_UNK PSMTXConcat(M2C_UNK, M2C_UNK, M2C_UNK);
 
     u8 sp8[0x30];
     f32 temp_f4;
 
     temp_f4 = (f32) arg1;
-    fn_802935B0(sp8, 40.7436638f * (9.58738019e-05f * temp_f4), 0.0f, 0.0f, temp_f4);
-    fn_80345F70(arg0, (M2C_UNK) sp8, arg0);
+    MTX34RotXYZFIdx__Q24nw4r4mathFPQ34nw4r4math5MTX34fff(sp8, 40.7436638f * (9.58738019e-05f * temp_f4), 0.0f, 0.0f, temp_f4);
+    PSMTXConcat(arg0, (M2C_UNK) sp8, arg0);
 }
 
 M2C_UNK fn_8039E894(s32 arg0, s32 arg1) {
-    M2C_UNK fn_802935B0(void *, f32, f32, f32, f32);
-    M2C_UNK fn_80345F70(M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK MTX34RotXYZFIdx__Q24nw4r4mathFPQ34nw4r4math5MTX34fff(void *, f32, f32, f32, f32);
+    M2C_UNK PSMTXConcat(M2C_UNK, M2C_UNK, M2C_UNK);
 
     u8 sp8[0x30];
     f32 temp_f4;
 
     temp_f4 = (f32) arg1;
-    fn_802935B0(sp8, 0.0f, 40.7436638f * (9.58738019e-05f * temp_f4), 0.0f, temp_f4);
-    fn_80345F70(arg0, (M2C_UNK) sp8, arg0);
+    MTX34RotXYZFIdx__Q24nw4r4mathFPQ34nw4r4math5MTX34fff(sp8, 0.0f, 40.7436638f * (9.58738019e-05f * temp_f4), 0.0f, temp_f4);
+    PSMTXConcat(arg0, (M2C_UNK) sp8, arg0);
 }
 
 M2C_UNK fn_8039E908(s32 arg0, s32 arg1) {
-    M2C_UNK fn_802935B0(void *, f32, f32, f32, f32);
-    M2C_UNK fn_80345F70(M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK MTX34RotXYZFIdx__Q24nw4r4mathFPQ34nw4r4math5MTX34fff(void *, f32, f32, f32, f32);
+    M2C_UNK PSMTXConcat(M2C_UNK, M2C_UNK, M2C_UNK);
 
     u8 sp8[0x30];
     f32 temp_f4;
 
     temp_f4 = (f32) arg1;
-    fn_802935B0(sp8, 0.0f, 0.0f, 40.7436638f * (9.58738019e-05f * temp_f4), temp_f4);
-    fn_80345F70(arg0, (M2C_UNK) sp8, arg0);
+    MTX34RotXYZFIdx__Q24nw4r4mathFPQ34nw4r4math5MTX34fff(sp8, 0.0f, 0.0f, 40.7436638f * (9.58738019e-05f * temp_f4), temp_f4);
+    PSMTXConcat(arg0, (M2C_UNK) sp8, arg0);
 }
 
 void fn_8039E97C(s32 arg0, s32 arg1, s32 arg2) {

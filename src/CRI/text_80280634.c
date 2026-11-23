@@ -92,7 +92,7 @@ struct T_fn_80280BE8_var_r29 { T_fn_80280BE8_var_r29_MEMBERS };
     s32 f20;
 struct T_fn_802807A4_src { T_fn_802807A4_src_MEMBERS };
 
-s32 fn_80272BE8();
+s32 SFLIB_SetErr();
 
 s32 fn_8027E748(s32, s32);
 
@@ -122,9 +122,9 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
 
-s32 fn_80230D1C(void *arg0);
+s32 ADXT_GetStat(void *arg0);
 
-void fn_802316D0(void *arg0,s32 arg1);
+void ADXT_SetSvrFreq(void *arg0,s32 arg1);
 
 /* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
 
@@ -142,8 +142,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -191,8 +191,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
 }
 
 static inline s32 criIsReady8026E334(void *arg0) {
-    s32 fn_80230D1C(void *);
-    return fn_80230D1C(arg0) == 3;
+    s32 ADXT_GetStat(void *);
+    return ADXT_GetStat(arg0) == 3;
 }
 static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_8027E748(s32, s32);
@@ -204,8 +204,8 @@ static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -254,7 +254,7 @@ mid:
     r = fn_8027E748((s32)arg0, 0x1B);
     if (vt->f44 != r) {
         vt->f44 = r;
-        fn_802316D0(h, r);
+        ADXT_SetSvrFreq(h, r);
     }
     return result.value;
 }
@@ -278,7 +278,7 @@ void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2);
 
 s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2);
 
-void fn_8027E608(s32 arg0, s32 arg1, s32 arg2);
+void SFSET_SetCond(s32 arg0, s32 arg1, s32 arg2);
 
 s32 fn_80280634(void *arg0, s32 arg1) {
 s32 result=0;
@@ -319,7 +319,7 @@ loop_1:
 
 s32 fn_802807A4(s32 arg0, s32 *arg1, s32 **arg2) {
 s32 fn_80280898(S_criProcess8026E334_80280634 *, void *);
-s32 fn_80272BE8(s32,s32);
+s32 SFLIB_SetErr(s32,s32);
 s32 *src;
 s32 *base=*arg2;
 s32 i;
@@ -333,7 +333,7 @@ arg1[3]=value;
 arg1[4]=8;arg1[5]=8;arg1[6]=8;arg1[7]=8;
 arg1[8]=-1;
 }
-if(fn_80280898((void*)arg0,base)!=0) return fn_80272BE8(arg0,0xFF000302);
+if(fn_80280898((void*)arg0,base)!=0) return SFLIB_SetErr(arg0,0xFF000302);
 return 0;
 }
 
@@ -363,7 +363,7 @@ arg0->f2180=5;
 arg0->f1564=6;
 arg0->f2180=3;
 }
-fn_8027E608((s32)arg0,6,0);
+SFSET_SetCond((s32)arg0,6,0);
 arg0->fBC4=0;
 } else if(((T_fn_802807A4_src *)arg1)->fC) {
 arg0->f1FEC=2;
@@ -383,15 +383,15 @@ arg0->f21C4=6;
 arg0->f15D8=7;
 arg0->f21C4=4;
 }
-fn_8027E608((s32)arg0,5,0);
+SFSET_SetCond((s32)arg0,5,0);
 arg0->fBC0=0;
 } else if(((T_fn_802807A4_src *)arg1)->f20) {
 arg0->f1FEC=7;
 arg0->f1730=0;
 arg0->f1734=8;
 arg0->f2208=7;
-fn_8027E608((s32)arg0,6,0);
-fn_8027E608((s32)arg0,5,0);
+SFSET_SetCond((s32)arg0,6,0);
+SFSET_SetCond((s32)arg0,5,0);
 arg0->fBC4=0;
 arg0->fBC0=0;
 } else return -1;
@@ -406,12 +406,12 @@ if(((T_fn_802807A4_src *)arg1)->f8) {
 arg0->f2030=1; arg0->f1478=1; arg0->f147C=2; arg0->f2070=1; arg0->f2074=3; arg0->f1560=2;
 if(((T_fn_802807A4_src *)arg1)->f10) { arg0->f1564=4; arg0->f20F8=3; arg0->f20FC=5; arg0->f1648=4; arg0->f164C=6; arg0->f2180=5; }
 else {arg0->f1564=6;arg0->f2180=3;}
-} else { fn_8027E608((s32)arg0,5,0); arg0->fBC0=0; }
+} else { SFSET_SetCond((s32)arg0,5,0); arg0->fBC0=0; }
 if(((T_fn_802807A4_src *)arg1)->fC) {
 arg0->f2034=2;arg0->f14EC=1;arg0->f14F0=3;arg0->f20B4=2;arg0->f20B8=4;arg0->f15D4=3;
 if(((T_fn_802807A4_src *)arg1)->f14) {arg0->f15D8=5;arg0->f213C=4;arg0->f2140=6;arg0->f16BC=5;arg0->f16C0=7;arg0->f21C4=6;}
 else {arg0->f15D8=7;arg0->f21C4=4;}
-} else {fn_8027E608((s32)arg0,6,0);arg0->fBC4=0;}
+} else {SFSET_SetCond((s32)arg0,6,0);arg0->fBC4=0;}
 if(((T_fn_802807A4_src *)arg1)->f20) {arg0->f2038=7;arg0->f1730=1;arg0->f1734=8;arg0->f2208=7;}
 }
 

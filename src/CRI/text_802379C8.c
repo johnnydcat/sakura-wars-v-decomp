@@ -15,7 +15,7 @@
     u8 p20B0[0x4]; \
     s32 f20B4;
 typedef struct S_criProcess8026E334_802379C8 { S_criProcess8026E334_802379C8_MEMBERS } S_criProcess8026E334_802379C8;
-/* S80237F68_p: first parameter of pointer type inferred from use (tinf): fn_80237F68:p, pointer type inferred from use (tinf): fn_80237FB0:p, pointer type inferred from use (tinf): fn_80237FF8:base, pointer type inferred from use (tinf): fn_8023807C:base */
+/* S80237F68_p: first parameter of pointer type inferred from use (tinf): ADXERR_Init:p, pointer type inferred from use (tinf): ADXERR_Finish:p, pointer type inferred from use (tinf): ADXERR_CallErrFunc1:base, pointer type inferred from use (tinf): ADXERR_CallErrFunc2:base */
 #define S80237F68_p_MEMBERS \
     s32 f0; \
     s32 f4;
@@ -60,11 +60,11 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
 
-s32 fn_80230D1C(void *arg0);
+s32 ADXT_GetStat(void *arg0);
 
-void fn_802316D0(void *arg0,s32 arg1);
+void ADXT_SetSvrFreq(void *arg0,s32 arg1);
 
-void fn_80237F68(void) {
+void ADXERR_Init(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     S80237F68_p *p;
 
@@ -74,7 +74,7 @@ void fn_80237F68(void) {
     p->f4 = 0;
 }
 
-void fn_80237FB0(void) {
+void ADXERR_Finish(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     S80237F68_p *p;
 
@@ -87,46 +87,46 @@ void fn_80237FB0(void) {
 typedef struct T80237FF8_base {
     void (*f0)(s32, u8 *);
 } T80237FF8_base;
-M2C_UNK fn_80237FF8(s32 arg0) {
+M2C_UNK ADXERR_CallErrFunc1(s32 arg0) {
     void fn_80249920(s32, M2C_UNK, s32, s32);
-    void fn_80244E00(const u8 *, ...);
+    void SVM_CallErr(const u8 *, ...);
     extern u8 lbl_803CC628[];
     u8 *base = (u8 *) lbl_80454AC8;
 
     if (arg0 == 0) {
-        fn_80244E00(lbl_803CC628);
+        SVM_CallErr(lbl_803CC628);
     } else {
         fn_80249920((s32) (base + 8), 0x100, arg0, 0xFF);
         if (((S80237F68_p *)base)->f0 != 0) {
             ((T80237FF8_base *)base)->f0(((S80237F68_p *)base)->f4, base + 8);
         }
-        fn_80244E00(base + 8);
+        SVM_CallErr(base + 8);
     }
 }
 
 typedef struct T8023807C_base {
     void (*f0)(s32, u8 *);
 } T8023807C_base;
-M2C_UNK fn_8023807C(s32 arg0, s32 arg1) {
+M2C_UNK ADXERR_CallErrFunc2(s32 arg0, s32 arg1) {
     void fn_80249920(s32, M2C_UNK, s32, s32);
     void fn_80249934(s32, M2C_UNK, s32, s32);
-    void fn_80244E00(const u8 *, ...);
+    void SVM_CallErr(const u8 *, ...);
     extern u8 lbl_803CC628[];
     u8 *base = (u8 *) lbl_80454AC8;
 
     if (arg0 == 0 || arg1 == 0) {
-        fn_80244E00(lbl_803CC628);
+        SVM_CallErr(lbl_803CC628);
     } else {
         fn_80249920((s32) (base + 8), 0x100, arg0, 0xFF);
         fn_80249934((s32) (base + 8), 0x100, arg1, 0xFF);
         if (((S80237F68_p *)base)->f0 != 0) {
             ((T8023807C_base *)base)->f0(((S80237F68_p *)base)->f4, base + 8);
         }
-        fn_80244E00(base + 8);
+        SVM_CallErr(base + 8);
     }
 }
 
-void fn_80238128(s32 value, s8 *dst, s32 capacity) {
+void adxerr_itoa(s32 value, s8 *dst, s32 capacity) {
 u32 strlen(s8 *);
 
 s32 count;
@@ -144,20 +144,20 @@ for(j=0;j<count;j++) dst[j]=lbl_80454BD0[count-1-j];
 dst[j]=0;
 }
 
-void fn_802383AC(s32 arg0, s32 arg1, s8 *arg2, s32 arg3) {
-    void fn_80238128(s32, s8 *, s32);
+void ADXERR_ItoA2(s32 arg0, s32 arg1, s8 *arg2, s32 arg3) {
+    void adxerr_itoa(s32, s8 *, s32);
     void fn_80249934(s32, M2C_UNK, s32, s32);
     u32 strlen(s8 *);
     extern u8 lbl_803CC628[];
     s32 len;
 
-    fn_80238128(arg0, arg2, arg3);
+    adxerr_itoa(arg0, arg2, arg3);
     fn_80249934((s32) arg2, arg3, (s32) (lbl_803CC628 + 6), arg3 - strlen(arg2) - 1);
     len = 4 - strlen(arg2);
-    fn_80238128(arg1, arg2 + strlen(arg2), len);
+    adxerr_itoa(arg1, arg2 + strlen(arg2), len);
 }
 
-void fn_80244E00(const u8 *fmt, ...);
+void SVM_CallErr(const u8 *fmt, ...);
 
 void fn_80249920(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3);
 
@@ -179,8 +179,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -228,8 +228,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
 }
 
 static inline s32 criIsReady8026E334(void *arg0) {
-    s32 fn_80230D1C(void *);
-    return fn_80230D1C(arg0) == 3;
+    s32 ADXT_GetStat(void *);
+    return ADXT_GetStat(arg0) == 3;
 }
 static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_8027E748(s32, s32);
@@ -241,8 +241,8 @@ static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -291,7 +291,7 @@ mid:
     r = fn_8027E748((s32)arg0, 0x1B);
     if (vt->f44 != r) {
         
-        fn_802316D0(h, r);
+        ADXT_SetSvrFreq(h, r);
     }
     return result.value;
 }

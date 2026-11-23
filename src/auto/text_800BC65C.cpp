@@ -184,7 +184,7 @@ s32 fn_800AC05C(void *arg0);
 
 s32 fn_800AC12C(void *arg0);
 
-void fn_80354900(u64);
+void OSSleepTicks(u64);
 s32 fn_803718D8(void *);
 
 void *fn_80370FFC(void *, s32, s32);
@@ -324,7 +324,7 @@ void fn_800BC90C(Obj803EC788 *arg0, void *unused) {
  Obj803DFE00V *p;
  if(arg0->f44==5) {
  while(fn_803718D8(arg0->f3C)==0)
- fn_80354900(((s64)5 * ((*(u32 *)0x800000F8 / 4) / 125000))/8);
+ OSSleepTicks(((s64)5 * ((*(u32 *)0x800000F8 / 4) / 125000))/8);
  }
  p=((Obj803DFE00V *)arg0->f34);
  if(p) {p->m800074F8(); arg0->f34=0;}
@@ -761,21 +761,21 @@ void fn_800BD5F4(void *arg0) {
 }
 
 void fn_800BD600(S800BD5F4 *arg0, s32 arg1) {
-    M2C_UNK fn_802C3350(s32, M2C_UNK);
+    M2C_UNK WPADControlMotor(s32, M2C_UNK);
     s32 var_r31;
 
     var_r31 = 0;
     arg0->f78 = 3;
     do {
-        fn_802C3350(var_r31, 0);
+        WPADControlMotor(var_r31, 0);
         var_r31 += 1;
     } while (var_r31 < 4);
 }
 
 void fn_800BD648(Obj803EC7F8 *arg0) {
     void fn_800BDAF4(Obj803EC7F8 *);
-    M2C_UNK fn_802C3350(s32, s32);
-    s32 fn_802C3460(void);
+    M2C_UNK WPADControlMotor(s32, s32);
+    s32 WPADIsMotorEnabled(void);
     s32 fn_8037F874(s32);
     u8 fn_8037F970(s32);
     const u32 *timing = (const u32 *)lbl_8043B210;
@@ -812,8 +812,8 @@ void fn_800BD648(Obj803EC7F8 *arg0) {
             entry = (u8 *)arg0 + arg0->f7D;
             if (lbl_8056F4B0[0] != entry[0x56] || lbl_8056F4B0[1] != entry[0x38]) {
                 if (arg0->f80 != 0) {
-                    if (fn_802C3460() != 0) {
-                        for (i = 0; i < 4; i++) fn_802C3350(i,1);
+                    if (WPADIsMotorEnabled() != 0) {
+                        for (i = 0; i < 4; i++) WPADControlMotor(i,1);
                     } else fn_800BDAF4(arg0);
                 }
             } else fn_800BDAF4(arg0);
@@ -918,13 +918,13 @@ void fn_800BDAA0(Obj803EC7F8 *arg0, s32 arg1) {
 }
 
 void fn_800BDAF4(Obj803EC7F8 *arg0) {
-    M2C_UNK fn_802C3350(s32, M2C_UNK);
+    M2C_UNK WPADControlMotor(s32, M2C_UNK);
     s32 i;
 
     fn_800BD5E8(arg0);
     i = 0;
     do {
-        fn_802C3350(i, 0);
+        WPADControlMotor(i, 0);
         i++;
     } while (i < 4);
     arg0->f88 = 0;

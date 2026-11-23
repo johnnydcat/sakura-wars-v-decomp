@@ -56,8 +56,8 @@ extern const u8 lbl_805721B0[4] = { 0x10, 0x10, 0x00, 0x00 };
 M2C_UNK fn_8037D388(s32, s32, s32);
 
 void fn_80011CE8(s32, f32);
-void *fn_802939F0(void);
-void fn_80294250(void *, s32, f32);
+void *GetInstance__Q44nw4r3snd6detail9AxManagerFv(void);
+void SetMasterVolume__Q44nw4r3snd6detail9AxManagerFfi(void *, s32, f32);
 
 void *fn_8001787C(s32);
 
@@ -100,7 +100,7 @@ s32 fn_800C9FA4(void *arg0);
 
 s32 fn_800D6754(void);
 
-s32 fn_802C2DB0(s32, u32 *);
+s32 WPADProbe(s32, u32 *);
 
 s32 fn_80010EB0(void);
 
@@ -130,7 +130,7 @@ if(arg0->f44!=NULL) {
 fn_80011CE8(0,arg0->f48);
 fn_80011CE8(1,arg0->f4C);
 value=arg0->f50;
-fn_80294250(fn_802939F0(),0,value);
+SetMasterVolume__Q44nw4r3snd6detail9AxManagerFfi(GetInstance__Q44nw4r3snd6detail9AxManagerFv(),0,value);
 obj=((Obj803DFE00V *)arg0->f44);
 if(obj!=NULL) {
 obj->m800074F8();
@@ -171,9 +171,9 @@ void fn_800E1720(Obj803EDC48 *arg0) {
     s32 fn_800D6754(void);
     void fn_80202258(void);
     void fn_8020226C(void);
-    void *fn_802939F0(void);
-    void fn_80294250(void *, s32, f32);
-    s32 fn_802C2DB0(s32, u32 *);
+    void *GetInstance__Q44nw4r3snd6detail9AxManagerFv(void);
+    void SetMasterVolume__Q44nw4r3snd6detail9AxManagerFfi(void *, s32, f32);
+    s32 WPADProbe(s32, u32 *);
 
     extern T_lbl_8056FFC8 *lbl_8056FFC8;
     extern const f64 lbl_805721B8;
@@ -191,7 +191,7 @@ void fn_800E1720(Obj803EDC48 *arg0) {
         arg0->f34 = 1;
     case 1:
         if (fn_800193C0() != 1) return;
-        r = fn_802C2DB0(0, &sp8);
+        r = WPADProbe(0, &sp8);
         if (r == 0) {
             if (sp8 != 0xFD) return;
         } else if (r != -1) {
@@ -241,7 +241,7 @@ void fn_800E1720(Obj803EDC48 *arg0) {
         }
         arg0->f48 = (f32) fn_80011CF4(0);
         arg0->f4C = (f32) fn_80011CF4(1);
-        p = (Obj803ECB10 *)fn_802939F0();
+        p = (Obj803ECB10 *)GetInstance__Q44nw4r3snd6detail9AxManagerFv();
         r = ((s32)p->f24);
         if (p->f28 >= r) {
             f = p->f20;
@@ -251,8 +251,8 @@ void fn_800E1720(Obj803EDC48 *arg0) {
         arg0->f50 = f;
         fn_80011CE8(0, 0.0f);
         fn_80011CE8(1, 0.0f);
-        p = (Obj803ECB10 *)fn_802939F0();
-        fn_80294250(p, 0x1E, 0.0f);
+        p = (Obj803ECB10 *)GetInstance__Q44nw4r3snd6detail9AxManagerFv();
+        SetMasterVolume__Q44nw4r3snd6detail9AxManagerFfi(p, 0x1E, 0.0f);
         fn_80011CAC(0, 1);
         fn_80011CAC(1, 1);
         fn_80011F84(1);
@@ -288,8 +288,8 @@ void fn_800E1720(Obj803EDC48 *arg0) {
         fn_80011CE8(0, arg0->f48);
         fn_80011CE8(1, arg0->f4C);
         f31 = arg0->f50;
-        p = (Obj803ECB10 *)fn_802939F0();
-        fn_80294250(p, 0, f31);
+        p = (Obj803ECB10 *)GetInstance__Q44nw4r3snd6detail9AxManagerFv();
+        SetMasterVolume__Q44nw4r3snd6detail9AxManagerFfi(p, 0, f31);
         fn_80011CAC(0, 0);
         fn_80011CAC(1, 0);
         fn_80011F84(0);

@@ -348,7 +348,7 @@ s32 fn_80398588(S80398588 *arg0, s32 arg1) {
 }
 
 s32 fn_803985B8(S80398170 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s32 fn_80314B80(u16, u16, s32, u8, s32);
+    s32 GXGetTexBufferSize(u16, u16, s32, u8, s32);
     M2C_UNK fn_80398170(S80398170 *, s32, s32);
 
     fn_80398170(arg0, arg1, arg4);
@@ -356,7 +356,7 @@ s32 fn_803985B8(S80398170 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     arg0->f4 = arg2;
     arg0->f6 = arg3;
     arg0->f18 = 0;
-    arg0->fC = fn_80314B80(arg2, arg3, arg0->f14, arg4, 0);
+    arg0->fC = GXGetTexBufferSize(arg2, arg3, arg0->f14, arg4, 0);
     return 1;
 }
 

@@ -965,7 +965,7 @@ return 1;
 s32 fn_800534DC(Obj803E6978 *arg0, f32 *arg1) {
 f32 fn_803A10FC(void*,void*);
 void fn_803A1100(s32,s32);
-f64 fn_80224578(f32);
+f64 acos(f32);
 void fn_802930B4(const char*,s32,const char*,...);
 s32 fn_80381544(f32);
 f32 fn_8039DF18(f32);
@@ -984,7 +984,7 @@ if((s32)SwapU32_80048E44(v)==1) {
 valid=0;
 if(angle<=lbl_805714EC[0] && angle>=lbl_8057150C[0]) valid=1;
 if(!valid) fn_802930B4(lbl_803E5C48,0xEF,lbl_803E5C20);
-return (s32)(lbl_80571510[0]*(f32)fn_80224578(angle));
+return (s32)(lbl_80571510[0]*(f32)acos(angle));
 }
 a=fn_8039DF18(angle);
 if(x*y>lbl_805714E8[0]) {

@@ -1,12 +1,12 @@
 #ifndef CLS_OBJ804158D0_H
 #define CLS_OBJ804158D0_H
-/* Obj804158D0: vtable lbl_804158D0 (auto/text_80298770.c); ctor/dtor fn_80298840 */
+/* Obj804158D0: vtable __vt__Q44nw4r3snd6detail11BasicPlayer (auto/text_80298770.c); ctor/dtor __ct__Q44nw4r3snd6detail11BasicPlayerFv */
 #define Obj804158D0_MEMBERS \
     void *f0; \
     u8 p4[0xAC]; \
     s32 fB0;
 typedef struct Obj804158D0 { Obj804158D0_MEMBERS } Obj804158D0;
-/* Obj80415C70: vtable lbl_80415C70 (auto/text_8029F370.c); ctor/dtor fn_8029F3C0, fn_8029F510; base Obj804158D0 */
+/* Obj80415C70: vtable lbl_80415C70 (auto/text_8029F370.c); ctor/dtor __ct__Q44nw4r3snd6detail9SeqPlayerFv, __dt__Q44nw4r3snd6detail9SeqPlayerFv; base Obj804158D0 */
 #define Obj80415C70_MEMBERS \
     Obj804158D0_MEMBERS \
     s32 fB4; \

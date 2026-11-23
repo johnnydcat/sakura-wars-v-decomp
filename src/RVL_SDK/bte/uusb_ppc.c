@@ -1,13 +1,6 @@
 /* Wii SDK: from the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0); here its functions from 0x802D7B90 to 0x802D8108
    are identical to the game's. */
 /* names this game's symbols.txt has for these functions */
-#define IUSB_OpenDeviceIds fn_802B90A0
-#define IUSB_ReadBlkMsgAsync fn_802B9A60
-#define IUSB_WriteBlkMsgAsync fn_802B9B00
-#define IUSB_WriteCtrlMsgAsync fn_802BA150
-/* data the game's other units name by address */
-#define __uusb_ppc_stack1 lbl_804D51A0
-#define uusb_g_usb_devid_found lbl_80570418
 #include <uusb.h>
 
 /*******************************************************************************
@@ -141,16 +134,7 @@ int __ntd_get_usb_file_descriptor(void) {
     return __ntd_ios_file_descriptor;
 }
 
-UINT32 __ntd_get_allocated_mem_size(void) {
-    UINT32 size = 0;
-
-    // TODO: what are these the sizes of?
-    size += 0x07620;
-    size += 0x10000;
-    size -= 0x02BA8;
-
-    return size;
-}
+/* __ntd_get_allocated_mem_size: this SDK's version is in text_802D7930.c / text_802D8110.c (this copy was dead-stripped) */
 
 void uusb_set_trace_state(UINT8 state) {
     usb.trace_state = state;
@@ -518,33 +502,9 @@ void UUSB_Register(tUUSB* uusb) {
     wait4hci = TRUE;
 }
 
-void UUSB_Open(tUUSB* uusb, tUUSB_CBACK* cback) {
-    /* Use efficient coding to avoid pipeline stalls */
-    if (usb.state != 4)
-        return;
+/* UUSB_Open: this SDK's version is in text_802D7930.c / text_802D8110.c (this copy was dead-stripped) */
 
-    if (usb.cmd_buffer_pool == GKI_INVALID_POOL || usb.acl_buffer_pool == GKI_INVALID_POOL) {
-        return;
-    }
-
-    GKI_disable();
-
-    usb.cback = cback;
-    usb.state = 2;
-
-    GKI_enable();
-
-    uusb_issue_intr_read();
-    uusb_issue_bulk_read();
-
-    wait4hci = FALSE;
-
-    (void)uusb;
-}
-
-UINT16 UUSB_Read(UINT8 param_1, void* param_2, UINT16 param_3) {
-    return 0;
-}
+/* UUSB_Read: this SDK's version is in text_802D7930.c / text_802D8110.c (this copy was dead-stripped) */
 
 void UUSB_ReadBuf(/* ... */) {
     /* ... */
@@ -554,148 +514,15 @@ unk_t UUSB_WriteBuf(/* ... */) {
     return 0;
 }
 
-UINT16 UUSB_Write(UINT8 param_1, void* p_data, UINT16 len, void* param_4) {
-    unk2_t sp18 = 0;
-    IPCResult ret = 0;
-    void* p_buffer = NULL;
-    unk4_t sp_0x1c = 0;
-    HC_BT_HDR* p_buf = NULL;
-
-    if (usb.state != 2)
-        return 0;
-
-    switch (param_1) {
-    case 0:
-        p_buf = GKI_getpoolbuf(usb.cmd_buffer_pool);
-
-        if (p_buf == NULL)
-            return 0;
-
-        p_buf->len = len;
-
-        p_buffer = ROUND_UP_PTR((UINT8*)(p_buf + 1), 32);
-
-        p_buf->offset = (UINT8*)p_buffer - (UINT8*)(p_buf + 1);
-
-        memcpy(p_buffer, p_data, len);
-
-        if (usb.at_0x48 < 5 && usb.intr_buffer_q.count == 0) {
-            ret = IUSB_WriteCtrlMsgAsync(usb.fd, 0x20, 0, 0, 0, len, p_buffer, uusb_WriteCtrlDataCB, p_buf);
-        } else {
-            GKI_enqueue(&usb.intr_buffer_q, p_buf);
-
-            return 0;
-        }
-
-        if (ret != 0) {
-            if (ret != -22)
-                UUSBDBG("ret was not negative twenty two: %d", ret);
-
-            if (ret == -8)
-                UUSBDBG("ret was negative eight: %d (8, eight)", ret);
-
-            GKI_freebuf(p_buf);
-            p_buf = NULL;
-        } else {
-            GKI_disable();
-
-            ++usb.at_0x48;
-
-            GKI_enable();
-        }
-
-        break;
-
-    case 2:
-        p_buf = GKI_getpoolbuf(usb.acl_buffer_pool);
-
-        if (p_buf == NULL)
-            return 0;
-
-        p_buf->len = len;
-
-        p_buffer = ROUND_UP_PTR((UINT8*)(p_buf + 1), 32);
-
-        p_buf->offset = (UINT8*)p_buffer - (UINT8*)(p_buf + 1);
-
-        memcpy(p_buffer, p_data, len);
-
-        if (len > 190)
-            UUSBDBG(" woah ! thats pretty Big ! :%d", param_3);
-
-        if (usb.at_0x38 < 5 && usb.bulk_buffer_q.count == 0) {
-            ret = IUSB_WriteBlkMsgAsync(usb.fd, usb.bulkEndpoint1, len, p_buffer, uusb_WriteBulkDataCB, p_buf);
-        } else {
-            GKI_enqueue(&usb.bulk_buffer_q, p_buf);
-
-            return 0;
-        }
-
-        if (ret != 0) {
-            if (ret != -22)
-                UUSBDBG("ret was negative 2wenty 2wo: %d", ret);
-
-            if (ret == -8)
-                ;
-            UUSBDBG("rat was negative eight: %d", ret);
-
-            GKI_freebuf(p_buf);
-            p_buf = NULL;
-        } else {
-            GKI_disable();
-
-            ++usb.at_0x38;
-
-            GKI_enable();
-        }
-
-        break;
-
-    case 3:
-        break;
-    }
-
-    (void)param_4;
-
-    return ret;
-}
+/* UUSB_Write: this SDK's version is in text_802D7930.c / text_802D8110.c (this copy was dead-stripped) */
 
 void UUSB_Ioctl(tUUSB_IOCTL_OP op, void* p_data) {
     /* ... */
 }
 
-void UUSB_Close(void) {
-    GKI_disable();
+/* UUSB_Close: this SDK's version is in text_802D7930.c / text_802D8110.c (this copy was dead-stripped) */
 
-    usb.state = 0;
-
-    GKI_enable();
-
-    if (usb.bulk_buffer_q.count) {
-        while (usb.bulk_buffer_q.count)
-            GKI_freebuf(GKI_dequeue(&usb.bulk_buffer_q));
-    }
-
-    if (usb.intr_buffer_q.count) {
-        while (usb.intr_buffer_q.count)
-            GKI_freebuf(GKI_dequeue(&usb.intr_buffer_q));
-    }
-
-    IUSB_CloseDeviceAsync(usb.fd, uusb_CloseDeviceCB, NULL);
-}
-
-void UUSB_Unregister(void) {
-    IUSB_CloseLib();
-
-    GKI_disable();
-
-    usb.state = 5;
-    usb.trace_state = 0;
-
-    uusb_g_trace_state_initialized = FALSE;
-
-    GKI_enable();
-}
+/* UUSB_Unregister: this SDK's version is in text_802D7930.c / text_802D8110.c (this copy was dead-stripped) */
 
 unk_t UUSB_Feature(void) {
     return 0;

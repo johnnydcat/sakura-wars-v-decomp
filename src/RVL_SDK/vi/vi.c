@@ -1,20 +1,13 @@
 /* Wii SDK: 0x802BA1E0 to 0x802BCB80. From the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0);
    identical code here (every function in it matches). */
 /* names this game's symbols.txt has for these functions */
-#define SCGetDisplayOffsetH fn_80358D10
-#define VISetRGBModeImm fn_802BE6C0
-#define __OSSetVIForceDimming fn_80355470
-#define __VISetGamma fn_802BE5B0
-#define __VISetRGBOverDrive fn_802BE630
-#define __VISetRevolutionModeSimple fn_802BE720
-#define __VISetTrapFilter fn_802BE5D0
 #include "private/flipper.h"
 #include "revolution/dvd.h"
 #include "revolution/os.h"
 #include "revolution/sc.h"
 #include "revolution/vi.h"
-/* __shl2i: the game's symbols name it fn_80215E54 (variable 64-bit shifts call it) */
-u64 fn_80215E54(u64, int);
+/* __shl2i: the game's symbols name it __shl2i (variable 64-bit shifts call it) */
+u64 __shl2i(u64, int);
 
 const char* __VIVersion = "<< RVL_SDK - VI \trelease build: Feb 27 2009 10:04:46 (0x4302_145) >>";
 
@@ -173,11 +166,11 @@ GXRenderModeObj GXPal524ProgAa = {
     {4, 8, 12, 16, 12, 8, 4},
 };
 
-static BOOL fn_802BA1E0(BOOL final, u32 event);
-void fn_802BE5A0(void);
-static OSShutdownFunctionInfo ShutdownFunctionInfo = {fn_802BA1E0, 127};
+static BOOL OnShutdown(BOOL final, u32 event);
+void __VISetGamma1_0(void);
+static OSShutdownFunctionInfo ShutdownFunctionInfo = {OnShutdown, 127};
 
-BOOL fn_802BA1E0(BOOL final, u32 event) {
+BOOL OnShutdown(BOOL final, u32 event) {
     BOOL retval;
     static BOOL first = TRUE;
     static u32 count;
@@ -206,7 +199,7 @@ BOOL fn_802BA1E0(BOOL final, u32 event) {
         case 0:
         case 6:
         case 5:
-            fn_802BE5A0();  /* this SDK: a vi3in1 gamma reset first */
+            __VISetGamma1_0();  /* this SDK: a vi3in1 gamma reset first */
             retval = TRUE;
             break;
         }
@@ -242,7 +235,7 @@ static BOOL VISetRegs(void) {
         while (shdwChanged) {
             regIndex = cntlzd(shdwChanged);
             __VIRegs[regIndex] = shdwRegs[regIndex];
-            shdwChanged &= ~fn_80215E54(1, 63 - (regIndex));
+            shdwChanged &= ~__shl2i(1, 63 - (regIndex));
         }
 
         shdwChangeMode = 0;
@@ -1085,7 +1078,7 @@ void setVerticalRegs(u16 dispPosY, u16 dispSizeY, u8 equ, u16 acv, u16 prbOdd, u
     changed |= (1ull << (63 - (0x08)));
 }
 
-void fn_802BBA30(const GXRenderModeObj* rm) {
+void VIConfigure(const GXRenderModeObj* rm) {
     timing_s* tm;
     u32 regDspCfg, regClksel;
     BOOL enabled;
@@ -1226,7 +1219,7 @@ void VIFlush(void) {
     while (changed) {
         regIndex = cntlzd(changed);
         shdwRegs[regIndex] = regs[regIndex];
-        changed &= ~fn_80215E54(1, 63 - (regIndex));
+        changed &= ~__shl2i(1, 63 - (regIndex));
     }
 
     flushFlag = 1;
@@ -1465,7 +1458,7 @@ BOOL VIEnableDimming(BOOL enable) {
     return old;
 }
 
-VITimeToDIM fn_802BCA50(VITimeToDIM time) {
+VITimeToDIM VISetTimeToDimming(VITimeToDIM time) {
     VITimeToDIM old_time = g_current_time_to_dim;
     g_current_time_to_dim = time;
 
@@ -1500,11 +1493,11 @@ VITimeToDIM fn_802BCA50(VITimeToDIM time) {
     return old_time;
 }
 
-BOOL fn_802BCB50(void) {
+BOOL VIResetDimmingCount(void) {
     return __VIResetDev0Idle();
 }
 
-BOOL fn_802BCB70(void) {
+BOOL __VIResetRFIdle(void) {
     __VIDimmingFlag_RF_IDLE = 0;
     return TRUE;
 }

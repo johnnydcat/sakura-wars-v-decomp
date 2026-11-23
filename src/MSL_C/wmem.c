@@ -1,7 +1,5 @@
 /* MSL_C wmem.c from the Skyward Sword decomp (zeldaret/ss, CC0): its code is the game's (0x8021E4D0-0x8021E500,
    built with the MSL flags cflags_ss_msl). The game's names for its functions: */
-#define wmemcpy fn_8021E4D0
-#define wmemchr fn_8021E4D8
 
 #include <wmem.h>
 

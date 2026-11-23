@@ -92,19 +92,19 @@ if(obj) {
 
   ;
 
-s32 fn_80230D1C(void *arg0);
+s32 ADXT_GetStat(void *arg0);
 
-void fn_802316D0(void *arg0,s32 arg1);
+void ADXT_SetSvrFreq(void *arg0,s32 arg1);
 
-void fn_80244ED8(s32 arg0);
+void SVM_CallErr1(s32 arg0);
 
-void fn_80245634(s32 arg0, void (*arg1)(s32), s32 arg2);
+void SVM_SetCbBdr(s32 arg0, void (*arg1)(s32), s32 arg2);
 
-void fn_80245764(void (*arg0)(s32, void *), s32 arg1);
+void SVM_SetCbErr(void (*arg0)(s32, void *), s32 arg1);
 
-void fn_80245854(s32 arg0, s32 arg1);
+void SVM_SetCbLock(s32 arg0, s32 arg1);
 
-void fn_80245868(s32 arg0, s32 arg1);
+void SVM_SetCbUnlock(s32 arg0, s32 arg1);
 
 M2C_UNK fn_80245990(s32 arg0, s32 arg1);
 
@@ -112,9 +112,9 @@ M2C_UNK fn_80245AB0(s32 arg0);
 
 s32 fn_80245BD0(void);
 
-void fn_80245CF0(void);
+void SVM_Init(void);
 
-void fn_80245DA8(void);
+void SVM_Finish(void);
 
 void fn_80248F88(void) {
     M2C_UNK OSDisableInterrupts(void);
@@ -122,8 +122,8 @@ void fn_80248F88(void) {
     M2C_UNK OSDisableScheduler();
     M2C_UNK OSEnableScheduler();
     s32 OSGetCurrentThread();
-    s32 fn_803547B0();
-    M2C_UNK fn_803546C0(s32, s32);
+    s32 OSGetThreadPriority();
+    M2C_UNK OSSetThreadPriority(s32, s32);
     M2C_UNK OSResumeThread(volatile void *);
     s32 priority;
     M2C_UNK level;
@@ -134,8 +134,8 @@ void fn_80248F88(void) {
         OSDisableScheduler();
         lbl_80462208[0] = 1;
         thread = OSGetCurrentThread();
-        priority = fn_803547B0();
-        fn_803546C0(thread, lbl_804621A8[0]);
+        priority = OSGetThreadPriority();
+        OSSetThreadPriority(thread, lbl_804621A8[0]);
         lbl_8046220C[0] = priority;
         lbl_80462208[0] = 0;
         OSEnableScheduler();
@@ -148,7 +148,7 @@ void fn_80248F88(void) {
 void fn_80249034(void) {
     s32 OSGetCurrentThread();
     M2C_UNK OSSuspendThread(void *);
-    M2C_UNK fn_803546C0(s32, s32);
+    M2C_UNK OSSetThreadPriority(s32, s32);
     extern volatile s32 lbl_80462198[];
     volatile s32 *base = lbl_80462198;
     s32 thread;
@@ -157,14 +157,14 @@ void fn_80249034(void) {
     if (base[0x10] == 0) {
         thread = OSGetCurrentThread();
         OSSuspendThread((void *) (base + 0x1E));
-        fn_803546C0(thread, base[0x1D]);
+        OSSetThreadPriority(thread, base[0x1D]);
     }
 }
 
 void fn_8024909C(void) {
-    M2C_UNK fn_803546C0(s32, s32);
+    M2C_UNK OSSetThreadPriority(s32, s32);
     M2C_UNK OSResumeThread(volatile void *);
-    void fn_80244ED8();
+    void SVM_CallErr1();
     extern const char lbl_803CE864[];
     s32 old;
     s32 i;
@@ -172,7 +172,7 @@ void fn_8024909C(void) {
     if (lbl_80462528[0] != 1) {
         old = lbl_804621A8[6];
         lbl_804621DC[0] = 1;
-        fn_803546C0((s32)lbl_80462530, lbl_804621A8[0]);
+        OSSetThreadPriority((s32)lbl_80462530, lbl_804621A8[0]);
         i = 0;
         do {
             OSResumeThread(lbl_80462530);
@@ -182,9 +182,9 @@ void fn_8024909C(void) {
             i++;
         } while (i < 200000000);
         if (i == 200000000) {
-            fn_80244ED8((s32) lbl_803CE864);
+            SVM_CallErr1((s32) lbl_803CE864);
         }
-        fn_803546C0((s32)lbl_80462530, old);
+        OSSetThreadPriority((s32)lbl_80462530, old);
     }
 }
 
@@ -246,7 +246,7 @@ void fn_80249288(void) {
   s32 fn_80245BD0(void);
   M2C_UNK OSResumeThread(volatile void *);
   M2C_UNK OSSuspendThread(void *);
-  M2C_UNK fn_803546C0(s32,s32);
+  M2C_UNK OSSetThreadPriority(s32,s32);
   extern volatile s32 lbl_80462198[];
   void (*func)(s32);
   volatile s32 *callback;
@@ -266,7 +266,7 @@ void fn_80249288(void) {
   if(ret==0 || p[0x44/4]==1) {
   if(p[0x44/4]==1) {
   p[0x44/4]=zero;
-  fn_803546C0((s32)(p+0x398/4),settings[6]);
+  OSSetThreadPriority((s32)(p+0x398/4),settings[6]);
   }
   func=(void (*)(s32))p[0x68/4];
   if(func) func(callback[1]);
@@ -279,7 +279,7 @@ void fn_80249288(void) {
 #pragma pop
 
 void fn_80249358(void) {
-    ((M2C_UNK (*)())fn_80245764)();
+    ((M2C_UNK (*)())SVM_SetCbErr)();
 }
 
 s32 OSCreateThread(void *, void *, s32, void *, s32, s32, s32);
@@ -294,8 +294,8 @@ void fn_8024935C(void) {
     extern void fn_80249230();
     extern void fn_80249288();
     s32 OSGetCurrentThread();
-    s32 fn_803547B0();
-    M2C_UNK fn_803546C0(s32, s32);
+    s32 OSGetThreadPriority();
+    M2C_UNK OSSetThreadPriority(s32, s32);
     s32 OSDisableInterrupts(void);
     M2C_UNK OSDisableScheduler(void);
     M2C_UNK OSEnableScheduler(void);
@@ -312,8 +312,8 @@ void fn_8024935C(void) {
         enabled = OSDisableInterrupts();
         OSDisableScheduler();
         lbl_80462208[0] = 1;
-        priority = fn_803547B0(lbl_8046A1C0[0]);
-        fn_803546C0(lbl_8046A1C0[0], priority);
+        priority = OSGetThreadPriority(lbl_8046A1C0[0]);
+        OSSetThreadPriority(lbl_8046A1C0[0], priority);
         lbl_8046A1C4[0] = priority;
         lbl_80462208[0] = 0;
         OSEnableScheduler();
@@ -322,19 +322,19 @@ void fn_8024935C(void) {
 }
 
 void fn_802494A4(s32 arg0) {
-    void fn_80245CF0(void);
-    void fn_80245854(s32, s32);
-    void fn_80245868(s32, s32);
+    void SVM_Init(void);
+    void SVM_SetCbLock(s32, s32);
+    void SVM_SetCbUnlock(s32, s32);
     void fn_8024935C(void);
-    void fn_80245634(s32, void (*)(s32), s32);
+    void SVM_SetCbBdr(s32, void (*)(s32), s32);
     M2C_UNK OSResumeThread(volatile void *);
     extern void *const volatile lbl_803CE860[];
 
     (void) lbl_803CE860[0];
     if (lbl_8046219C[0] == 0) {
-        fn_80245CF0();
-        fn_80245854((s32) fn_80248F88, 0);
-        fn_80245868((s32) fn_80249034, 0);
+        SVM_Init();
+        SVM_SetCbLock((s32) fn_80248F88, 0);
+        SVM_SetCbUnlock((s32) fn_80249034, 0);
         if (arg0 == 0) {
             lbl_804621A8[5] = 0x10;
             lbl_804621A8[0] = 1;
@@ -364,7 +364,7 @@ void fn_802494A4(s32 arg0) {
         OSResumeThread(lbl_80463B90);
         OSResumeThread(lbl_80465EA8);
         OSResumeThread(lbl_80462530);
-        fn_80245634(6, (void (*)(s32)) fn_8024909C, 0);
+        SVM_SetCbBdr(6, (void (*)(s32)) fn_8024909C, 0);
     }
     lbl_8046219C[0]++;
 }
@@ -376,11 +376,11 @@ s32 fn_802495F0(void) {
 
 void fn_80249608(void) {
     extern s32 lbl_8046A1C0[]; extern s32 lbl_8046A1C4[];
-    M2C_UNK fn_803546C0(s32,s32); M2C_UNK OSResumeThread(volatile void *); void OSCancelThread(void *); s32 OSDisableInterrupts(void); M2C_UNK OSDisableScheduler(void); M2C_UNK OSEnableScheduler(void); M2C_UNK OSRestoreInterrupts(s32);
+    M2C_UNK OSSetThreadPriority(s32,s32); M2C_UNK OSResumeThread(volatile void *); void OSCancelThread(void *); s32 OSDisableInterrupts(void); M2C_UNK OSDisableScheduler(void); M2C_UNK OSEnableScheduler(void); M2C_UNK OSRestoreInterrupts(s32);
     s32 enabled;
     if (--lbl_8046219C[0] == 0) {
         lbl_80462B80[0] = 0;
-        fn_803546C0((s32)lbl_80462530, 1);
+        OSSetThreadPriority((s32)lbl_80462530, 1);
         while (lbl_80462528[0] == 0) OSResumeThread(lbl_80462530);
         OSCancelThread(lbl_80463B90);
         OSCancelThread(lbl_80465EA8);
@@ -389,10 +389,10 @@ void fn_80249608(void) {
         while (lbl_80462B6C[0] == 0) OSResumeThread(lbl_80462210);
         if (lbl_804621A8[5] != 0x10) {
             enabled = OSDisableInterrupts(); OSDisableScheduler();
-            lbl_80462208[0] = 1; fn_803546C0(lbl_8046A1C0[0], lbl_8046A1C4[0]); lbl_80462208[0] = 0;
+            lbl_80462208[0] = 1; OSSetThreadPriority(lbl_8046A1C0[0], lbl_8046A1C4[0]); lbl_80462208[0] = 0;
             OSEnableScheduler(); OSRestoreInterrupts(enabled);
         }
-        fn_80245DA8();
+        SVM_Finish();
     }
 }
 
@@ -410,8 +410,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -459,8 +459,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
 }
 
 static inline s32 criIsReady8026E334(void *arg0) {
-    s32 fn_80230D1C(void *);
-    return fn_80230D1C(arg0) == 3;
+    s32 ADXT_GetStat(void *);
+    return ADXT_GetStat(arg0) == 3;
 }
 typedef struct const_void_80248F88 {
     u8 p0[0x20AC];
@@ -480,8 +480,8 @@ static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -528,7 +528,7 @@ mid:
     r = fn_8027E748((s32)arg0, 0x1B);
     if (((Obj803D1C28_f20AC *)vt)->f44 != r) {
         ((Obj803D1C28_f20AC *)vt)->f44 = r;
-        fn_802316D0(h, r);
+        ADXT_SetSvrFreq(h, r);
     }
     return result.value;
 }

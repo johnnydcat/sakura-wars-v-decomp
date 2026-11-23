@@ -5,8 +5,8 @@
 typedef unsigned long u32;   
 #pragma force_active on   /* objects nothing references by name must survive the linker's dead-stripping */
 #pragma explicit_zero_data on
-extern void fn_80218348();
-extern void fn_80218394();
+extern void __mbtowc_noconv();
+extern void __wctomb_noconv();
 extern unsigned char lbl_803C9858[];
 extern unsigned char lbl_803C9A58[];
 extern unsigned char lbl_803C9B58[];
@@ -34,7 +34,7 @@ void *lbl_8040B7C0[14] = {
 void *lbl_8040B7F8[10] = {
     (void *)0x43000000, 0, &lbl_803C9858, &lbl_803C9B58,
     &lbl_803C9A58, &lbl_803C9DC0, &lbl_803CA1C0, &lbl_803C9FC0,
-    &fn_80218348, &fn_80218394
+    &__mbtowc_noconv, &__wctomb_noconv
 };  /* 0x8040B7F8 size 0x28 */
 u32 lbl_8040B820[48] = {
     0x00010002, 0x00030004, 0x00050006, 0x00070008, 0x0009000A, 0x000B000C, 0x000D000E, 0x000F0010,

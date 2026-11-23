@@ -44,7 +44,7 @@ typedef struct V_fn_801E40BC_arg0_f0 {
 } V_fn_801E40BC_arg0_f0;
 void *fn_801E40BC(S801E40BC *arg0, s32 arg1) {
     void *fn_8000D760(s32);
-    void fn_80354900(u64);
+    void OSSleepTicks(u64);
     void fn_8035F18C(s32);
     void fn_8035F19C(f32);
     void *fn_8035F4FC(void *, s32);
@@ -57,7 +57,7 @@ void *fn_801E40BC(S801E40BC *arg0, s32 arg1) {
     }
     arg0->f0 = obj;
     while (((V_fn_801E40BC_arg0_f0 *)arg0->f0)->f90 != 0) {
-        fn_80354900(*(u32 *) 0x800000F8 / 4 / 1000000);
+        OSSleepTicks(*(u32 *) 0x800000F8 / 4 / 1000000);
     }
     obj = fn_8000D760(0x150);
     if (obj != NULL) {

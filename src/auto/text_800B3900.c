@@ -219,36 +219,36 @@ void fn_800B3C3C(S800B3BD8 *arg0, T_fn_800B3CA0_arg3 *arg1) {
 void fn_800B3CA0(void *arg0,s32 arg1,s32 arg2,void *arg3,void *arg4) {
 void fn_8035EAF4(s32,void*);
 M2C_UNK fn_8039E28C();
-void fn_80293720(void*);
-void fn_80346750(void*,void*);
+void MTX44Identity__Q24nw4r4mathFPQ34nw4r4math5MTX44(void*);
+void C_MTX44Inverse(void*,void*);
 M2C_UNK fn_8036ED10(s32,f32*,f32*);
 void fn_80381A0C(void*,void*);
-void fn_80346A20(void*,f32,f32,f32);
+void PSMTX44Scale(void*,f32,f32,f32);
 extern const f32 lbl_80571DBC;
 f32 sp200[16],sp1C0[16],sp180[16],sp140[16],sp100[16],spC0[16],sp80[16],sp40[16],sp10[12];
 f32 spC,sp8;
 fn_8035EAF4(arg2,sp10);
 fn_8039E28C(arg0);
-fn_80293720(sp40);
-fn_80293720(sp180);
-fn_80293720(sp1C0);
-fn_80293720(sp140);
-fn_80293720(sp80);
-fn_80293720(spC0);
+MTX44Identity__Q24nw4r4mathFPQ34nw4r4math5MTX44(sp40);
+MTX44Identity__Q24nw4r4mathFPQ34nw4r4math5MTX44(sp180);
+MTX44Identity__Q24nw4r4mathFPQ34nw4r4math5MTX44(sp1C0);
+MTX44Identity__Q24nw4r4mathFPQ34nw4r4math5MTX44(sp140);
+MTX44Identity__Q24nw4r4mathFPQ34nw4r4math5MTX44(sp80);
+MTX44Identity__Q24nw4r4mathFPQ34nw4r4math5MTX44(spC0);
 fn_800B3C3C((S800B3BD8 *)sp140,(T_fn_800B3CA0_arg3 *)sp10);
 fn_800B3C3C((S800B3BD8 *)spC0,arg4);
 fn_800B3C3C((S800B3BD8 *)sp80,arg3);
-fn_80346750(sp140,sp180);
+C_MTX44Inverse(sp140,sp180);
 fn_800B39D0(sp200,arg1);
 fn_800B3ACC(sp1C0,arg1);
 fn_8036ED10(arg1,&spC,&sp8);
-fn_80293720(sp100);
+MTX44Identity__Q24nw4r4mathFPQ34nw4r4math5MTX44(sp100);
 fn_80381A0C(sp100,sp180);
 fn_80381A0C(sp100,sp1C0);
-fn_80346A20(sp40,spC,sp8,lbl_80571DBC);
+PSMTX44Scale(sp40,spC,sp8,lbl_80571DBC);
 fn_80381A0C(sp100,sp40);
 fn_80381A0C(sp100,spC0);
-fn_80346A20(sp40,lbl_80571DBC/spC,lbl_80571DBC/sp8,lbl_80571DBC);
+PSMTX44Scale(sp40,lbl_80571DBC/spC,lbl_80571DBC/sp8,lbl_80571DBC);
 fn_80381A0C(sp100,sp40);
 fn_80381A0C(sp100,sp200);
 fn_80381A0C(sp100,sp140);
@@ -283,13 +283,13 @@ void fn_800B3E2C(T_fn_800B3E2C_arg0 *arg0, s32 arg1) {
 }
 
 void fn_800B3EF0(Obj803EC3E8 *arg0, f32 farg0, f32 farg1, f32 farg2) {
-    f64 fn_8022457C(f32, f32);
+    f64 asin(f32, f32);
     s32 fn_80381544(f32);
     f32 fn_8039DF20(f32);
     extern const f32 lbl_80571DC4;
 
-    arg0->f4 = fn_80381544(lbl_80571DC4 * (f32) fn_8022457C(farg0, farg2));
-    arg0->f0 = -fn_80381544(lbl_80571DC4 * (f32) fn_8022457C(farg1, fn_8039DF20(farg0 * farg0 + farg2 * farg2)));
+    arg0->f4 = fn_80381544(lbl_80571DC4 * (f32) asin(farg0, farg2));
+    arg0->f0 = -fn_80381544(lbl_80571DC4 * (f32) asin(farg1, fn_8039DF20(farg0 * farg0 + farg2 * farg2)));
     arg0->f8 = 0;
 }
 

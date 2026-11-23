@@ -2,7 +2,7 @@
 #include "common.h"
 #include "cls/S80233FB0.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S80234E54: first parameter of fn_80234E54, fn_80234E84, fn_802350A0, fn_80235478, fn_80235798, fn_802353C0, fn_802353CC, fn_802355A8, fn_8023562C, fn_802356B0, fn_802356B8, fn_802356D0, fn_802356E0, fn_802356E8, fn_80235AC8, fn_802355C0, fn_80235A74 */
+/* S80234E54: first parameter of adxb_DefGetWr, adxb_DefAddWr, ADXB_DecodeHeaderAdx, ADXB_DecodeHeader, adxb_SetKey, fn_802353C0, ADXB_SetDefPrm, ADXB_GetPcmBuf, ADXB_GetOutBps, ADXB_GetLpStartPos, ADXB_GetLpStartOfst, ADXB_GetLpEndPos, ADXB_GetAinfLen, ADXB_GetDefOutVol, ADXB_Reset, ADXB_GetNumChan, ADXB_Stop */
 #define S80234E54_MEMBERS \
     u8 p0[0x2]; \
     s16 f2; \
@@ -60,7 +60,7 @@
     u8 fEC; \
     u8 fED;
 typedef struct S80234E54 { S80234E54_MEMBERS } S80234E54;
-/* S80235044: first parameter of fn_80235044 */
+/* S80235044: first parameter of ADXB_Destroy */
 #define S80235044_MEMBERS \
     s16 f0; \
     u8 p2[0x6]; \
@@ -71,13 +71,13 @@ typedef struct S80235044 { S80235044_MEMBERS } S80235044;
     u8 p0[0x98]; \
     u16 f98;
 typedef struct S802353B4 { S802353B4_MEMBERS } S802353B4;
-/* S8023559C: first parameter of fn_8023559C */
+/* S8023559C: first parameter of ADXB_EntryGetWrFunc */
 #define S8023559C_MEMBERS \
     u8 p0[0x78]; \
     s32 f78; \
     s32 f7C;
 typedef struct S8023559C { S8023559C_MEMBERS } S8023559C;
-/* S802355B8: first parameter of fn_802355B8 */
+/* S802355B8: first parameter of ADXB_GetSfreq */
 #define S802355B8_MEMBERS \
     u8 p0[0x14]; \
     s32 f14;
@@ -87,22 +87,22 @@ typedef struct S802355B8 { S802355B8_MEMBERS } S802355B8;
     u8 p0[0xD]; \
     s8 fD;
 typedef struct S80235620 { S80235620_MEMBERS } S80235620;
-/* S80235698: first parameter of fn_80235698 */
+/* S80235698: first parameter of ADXB_GetBlkSmpl */
 #define S80235698_MEMBERS \
     u8 p0[0x10]; \
     s32 f10;
 typedef struct S80235698 { S80235698_MEMBERS } S80235698;
-/* S802356A0: first parameter of fn_802356A0 */
+/* S802356A0: first parameter of ADXB_GetTotalNumSmpl */
 #define S802356A0_MEMBERS \
     u8 p0[0x18]; \
     s32 f18;
 typedef struct S802356A0 { S802356A0_MEMBERS } S802356A0;
-/* S80235700: first parameter of fn_80235700 */
+/* S80235700: first parameter of ADXB_TakeSnapshot */
 #define S80235700_MEMBERS \
     u8 p0[0x8]; \
     void *f8;
 typedef struct S80235700 { S80235700_MEMBERS } S80235700;
-/* S8023574C: first parameter of fn_8023574C */
+/* S8023574C: first parameter of ADXB_RestoreSnapshot */
 #define S8023574C_MEMBERS \
     u8 p0[0x8]; \
     void *f8; \
@@ -116,17 +116,17 @@ typedef struct S8023574C { S8023574C_MEMBERS } S8023574C;
     u8 p0[0xAC]; \
     s32 fAC;
 typedef struct S802359C0 { S802359C0_MEMBERS } S802359C0;
-/* S802359E0: first parameter of fn_802359E0; merged: S80235A5C */
+/* S802359E0: first parameter of ADXB_GetStat; merged: S80235A5C */
 #define S802359E0_MEMBERS \
     u8 p0[0x4]; \
     s32 f4;
 typedef struct S802359E0 { S802359E0_MEMBERS } S802359E0;
-/* S80235B10: first parameter of fn_80235B10 */
+/* S80235B10: first parameter of ADXB_GetDecDtLen */
 #define S80235B10_MEMBERS \
     u8 p0[0x94]; \
     s32 f94;
 typedef struct S80235B10 { S80235B10_MEMBERS } S80235B10;
-/* S80235B18: first parameter of fn_80235B18 */
+/* S80235B18: first parameter of ADXB_GetDecNumSmpl */
 #define S80235B18_MEMBERS \
     u8 p0[0x90]; \
     s32 f90;
@@ -316,52 +316,52 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
 
-void fn_802371DC(void);
-void fn_802371E0(void);
+void ADXCRS_Lock(void);
+void ADXCRS_Unlock(void);
 
-void fn_80233404(void);
+void ADXPD_Init(void);
 
-void * fn_80233418(void);
+void * ADXPD_Create(void);
 
-void fn_80233554(s32 arg0, s32 arg1, s32 arg2);
+void ADXPD_SetCoef(s32 arg0, s32 arg1, s32 arg2);
 
-void fn_80233568(void *arg0, void *arg1, void *arg2);
+void ADXPD_SetDly(void *arg0, void *arg1, void *arg2);
 
-void fn_8023358C(void *arg0, void *arg1, void *arg2);
+void ADXPD_GetDly(void *arg0, void *arg1, void *arg2);
 
-void fn_802335B0(void *arg0, s16 arg1, s16 arg2, s16 arg3);
+void ADXPD_SetExtPrm(void *arg0, s16 arg1, s16 arg2, s16 arg3);
 
-void fn_802335C0(void *arg0, s16 *arg1, s16 *arg2, s16 *arg3);
+void ADXPD_GetExtPrm(void *arg0, s16 *arg1, s16 *arg2, s16 *arg3);
 
-void fn_802335DC(s32 *arg0);
+void ADXPD_Destroy(s32 *arg0);
 
-s32 fn_802335FC(void *arg0);
+s32 ADXPD_GetStat(void *arg0);
 
-s32 fn_80233604(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 ADXPD_EntryMono(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
-s32 fn_80233638(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 ADXPD_EntrySte(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
-s32 fn_8023366C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 ADXPD_EntryPl2(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
-void fn_802336A0(void *arg0);
+void ADXPD_Start(void *arg0);
 
-void fn_802336C0(void *arg0);
+void ADXPD_Stop(void *arg0);
 
-void fn_802336D8(void *arg0);
+void ADXPD_Reset(void *arg0);
 
-s32 fn_802336F0(void *arg0);
+s32 ADXPD_GetNumBlk(void *arg0);
 
-void fn_802336F8(u8 *p);
+void ADXPD_ExecHndl(u8 *p);
 
-void fn_80233AA4(s32 arg0);
+void ADXB_ExecOneAhx(s32 arg0);
 
-s32 fn_80233D38(s32 arg0);
+s32 ADXB_CheckAiff(s32 arg0);
 
-s16 fn_80233EA8(Unk80236408 *arg0,s32 arg1,s32 arg2);
+s16 ADXB_DecodeHeaderAiff(Unk80236408 *arg0,s32 arg1,s32 arg2);
 
-void fn_80234650(void *arg0);
+void ADXB_ExecOneAiff(void *arg0);
 
-s32 fn_80234664(char *arg0, s32 arg1, s16 *arg2, s16 *arg3, s16 *arg4) {
+s32 SKG_MakeKey(char *arg0, s32 arg1, s16 *arg2, s16 *arg3, s16 *arg4) {
     s32 i;
     s16 v0, v1, v2;
 
@@ -401,24 +401,24 @@ M2C_UNK *fn_80234DF4(void) {
 
 #pragma opt_propagation off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
-void fn_80234E00(void) {
+void ADXB_Init(void) {
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 s32 *p = lbl_80453AA0;
-fn_80233404();
+ADXPD_Init();
 p[0]++;
 memset(p+8,0,0x1000);
 p[6]=0;
 }
 #pragma opt_propagation reset
 
-s32 fn_80234E54(S80234E54 *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
+s32 adxb_DefGetWr(S80234E54 *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
     *arg1 = arg0->f8C;
     *arg2 = arg0->f40 - arg0->f8C;
     *arg3 = arg0->f18 - arg0->f88;
     return arg0->f3C;
 }
 
-void fn_80234E84(S80234E54 *arg0, s32 arg1, s32 arg2) {
+void adxb_DefAddWr(S80234E54 *arg0, s32 arg1, s32 arg2) {
     arg0->f8C += arg2;
     arg0->f88 += arg2;
 }
@@ -429,7 +429,7 @@ typedef struct T80234EA0_p {
     u8 p80[0x4];
     void *f84;
 } T80234EA0_p;
-void *fn_80234EA0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void *ADXB_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 i;
     u8 *p;
     s32 *h;
@@ -445,12 +445,12 @@ void *fn_80234EA0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     p = lbl_80453AC0 + (i << 8);
     memset(p, 0, 0x100);
     ((T_fn_80234EA0_p *)p)->f0 = 1;
-    h = fn_80233418();
+    h = ADXPD_Create();
     ((T_fn_80234EA0_p *)p)->f8 = h;
     if (h == NULL) {
         if (p != NULL) {
             ((T_fn_80234EA0_p_2 *)p)->f8 = 0;
-            fn_802335DC(h);
+            ADXPD_Destroy(h);
             memset(p, 0, 0x100);
             ((T_fn_80234EA0_p *)p)->f0 = 0;
         }
@@ -460,9 +460,9 @@ void *fn_80234EA0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     ((T_fn_80234EA0_p *)p)->f3C = arg1;
     ((T_fn_80234EA0_p *)p)->f40 = arg2;
     ((T_fn_80234EA0_p *)p)->f44 = arg3;
-    ((T_fn_80234EA0_p *)p)->f78 = (void *)fn_80234E54;
+    ((T_fn_80234EA0_p *)p)->f78 = (void *)adxb_DefGetWr;
     ((T80234EA0_p *)p)->f7C = p;
-    ((T_fn_80234EA0_p *)p)->f80 = (void *)fn_80234E84;
+    ((T_fn_80234EA0_p *)p)->f80 = (void *)adxb_DefAddWr;
     ((T80234EA0_p *)p)->f84 = p;
     ((T_fn_80234EA0_p *)p)->fC4 = 0;
     ((T_fn_80234EA0_p *)p)->fD8 = 0;
@@ -472,14 +472,14 @@ void *fn_80234EA0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return p;
 }
 
-void fn_80235044(S80235044 *arg0) {
+void ADXB_Destroy(S80235044 *arg0) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     s32 *temp_r3;
 
     if (arg0 != NULL) {
         temp_r3 = arg0->f8;
         arg0->f8 = 0;
-        fn_802335DC(temp_r3);
+        ADXPD_Destroy(temp_r3);
         memset(arg0, 0, 0x100);
         arg0->f0 = 0;
     }
@@ -487,40 +487,40 @@ void fn_80235044(S80235044 *arg0) {
 
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
-s32 fn_802350A0(S80234E54 *p,void *data,s32 size){
+s32 ADXB_DecodeHeaderAdx(S80234E54 *p,void *data,s32 size){
 extern const u8 lbl_803CC4C0[];
-s32 fn_80237A40(u16*,s32,s16*,u8*,u8*,u8*,u8*,s32*,s32*,s32*);
-s32 fn_80237B70(u16*,s32,u8*,u8*);
-s32 fn_80237B28(u16*,s32,s16*);
-s32 fn_80237BC0(u16*,s32,s16*,s16*);
-s32 fn_80235798(S80234E54 *,s32,s16*,s16*,s16*);
-s32 fn_80237C90(void*,s32,s32*,s16*,s16*,s32*,s32*,s32*,s32*);
-s32 fn_80237DAC(u8*,s32,s32*,void*,s16*,s16*);
-M2C_UNK fn_8023807C(s32,s32);
+s32 ADX_DecodeInfo(u16*,s32,s16*,u8*,u8*,u8*,u8*,s32*,s32*,s32*);
+s32 ADX_DecodeInfoExVer(u16*,s32,u8*,u8*);
+s32 ADX_DecodeInfoExADPCM2(u16*,s32,s16*);
+s32 ADX_DecodeInfoExIdly(u16*,s32,s16*,s16*);
+s32 adxb_SetKey(S80234E54 *,s32,s16*,s16*,s16*);
+s32 ADX_DecodeInfoExLoop(void*,s32,s32*,s16*,s16*,s32*,s32*,s32*,s32*);
+s32 ADX_DecodeInfoAinf(u8*,s32,s32*,void*,s16*,s16*);
+M2C_UNK ADXERR_CallErrFunc2(s32,s32);
 s16 params[4]; s32 a,b; s16 result,x,y,z;
-if(((u32)data&1)&&!*(s32*)lbl_80453AB8){fn_8023807C((s32)lbl_803CC4C0,(s32)(lbl_803CC4C0+0x1f));return -1;}
+if(((u32)data&1)&&!*(s32*)lbl_80453AB8){ADXERR_CallErrFunc2((s32)lbl_803CC4C0,(s32)(lbl_803CC4C0+0x1f));return -1;}
 p->f2=1;
-if(fn_80237A40(data,size,&result,(u8*)p+12,(u8*)p+13,(u8*)p+15,(u8*)p+14,(s32*)((u8*)p+20),(s32*)((u8*)p+24),(s32*)((u8*)p+16))<0)return 0;
+if(ADX_DecodeInfo(data,size,&result,(u8*)p+12,(u8*)p+13,(u8*)p+15,(u8*)p+14,(s32*)((u8*)p+20),(s32*)((u8*)p+24),(s32*)((u8*)p+16))<0)return 0;
 if(*(s8*)((u8*)p+12)>4){
-if(!p->fB8){fn_8023807C((s32)(lbl_803CC4C0+0x3e),(s32)(lbl_803CC4C0+0x5e));return -1;}
+if(!p->fB8){ADXERR_CallErrFunc2((s32)(lbl_803CC4C0+0x3e),(s32)(lbl_803CC4C0+0x5e));return -1;}
 ((u8*)p)[13]=8;((u8*)p)[15]=((u8*)p)[14]*0xc0;p->f10=0x60;
 p->f98=10;
 p->f1C=0;p->f24=0;p->f26=0;
 p->f20=0;p->f28=0;p->f2C=0;p->f30=0;p->f34=0;p->f88=0;
-if(fn_80237B70(data,size,(u8*)p+0xec,(u8*)p+0xed)<0)return 0;
+if(ADX_DecodeInfoExVer(data,size,(u8*)p+0xec,(u8*)p+0xed)<0)return 0;
 params[0]=0;
-if(fn_80235798(p,p->f18,params+1,params+2,params+3)<0)return -1;
+if(adxb_SetKey(p,p->f18,params+1,params+2,params+3)<0)return -1;
 if(lbl_80453AA4[0])((void(*)(s32,s16*))lbl_80453AA4[0])(p->fB8,params);
 }else{
-if(fn_80237B70(data,size,(u8*)p+0xec,(u8*)p+0xed)<0)return 0;
-if(fn_80235798(p,p->f18,&x,&y,&z)<0)return -1;
-fn_802335B0(p->f8,x,y,z);
-if(fn_80237B28(data,size,(s16*)((u8*)p+0x1c))<0)return 0;
-if(fn_80237BC0(data,size,(s16*)&a,(s16*)&b)<0)return 0;
-fn_80233554(((s32)p->f8),p->f14,p->f1C);
-fn_80233568(p->f8,&a,&b);
-fn_80237C90(data,size,(s32*)((u8*)p+0x20),(s16*)((u8*)p+0x24),(s16*)((u8*)p+0x26),(s32*)((u8*)p+0x28),(s32*)((u8*)p+0x2c),(s32*)((u8*)p+0x30),(s32*)((u8*)p+0x34));
-fn_80237DAC((u8*)data,size,(s32*)((u8*)p+0xc4),(u8*)p+0xc8,(s16*)((u8*)p+0xd8),(s16*)((u8*)p+0xda));
+if(ADX_DecodeInfoExVer(data,size,(u8*)p+0xec,(u8*)p+0xed)<0)return 0;
+if(adxb_SetKey(p,p->f18,&x,&y,&z)<0)return -1;
+ADXPD_SetExtPrm(p->f8,x,y,z);
+if(ADX_DecodeInfoExADPCM2(data,size,(s16*)((u8*)p+0x1c))<0)return 0;
+if(ADX_DecodeInfoExIdly(data,size,(s16*)&a,(s16*)&b)<0)return 0;
+ADXPD_SetCoef(((s32)p->f8),p->f14,p->f1C);
+ADXPD_SetDly(p->f8,&a,&b);
+ADX_DecodeInfoExLoop(data,size,(s32*)((u8*)p+0x20),(s16*)((u8*)p+0x24),(s16*)((u8*)p+0x26),(s32*)((u8*)p+0x28),(s32*)((u8*)p+0x2c),(s32*)((u8*)p+0x30),(s32*)((u8*)p+0x34));
+ADX_DecodeInfoAinf((u8*)data,size,(s32*)((u8*)p+0xc4),(u8*)p+0xc8,(s16*)((u8*)p+0xd8),(s16*)((u8*)p+0xda));
 p->f98=0;
 }
 p->f50=*(s8*)((u8*)p+14);
@@ -539,14 +539,14 @@ void fn_802353B4(S802353B4 *arg0) {
 }
 
 void fn_802353C0(S80234E54 *arg0) {
-    M2C_UNK fn_802353CC();
+    M2C_UNK ADXB_SetDefPrm();
     arg0->f98 = (s16) arg0->f9A;
-    fn_802353CC();
+    ADXB_SetDefPrm();
 }
 
-M2C_UNK fn_802353CC(S80234E54 *arg0);
+M2C_UNK ADXB_SetDefPrm(S80234E54 *arg0);
 
-M2C_UNK fn_802353CC(S80234E54 *arg0) {
+M2C_UNK ADXB_SetDefPrm(S80234E54 *arg0) {
     arg0->f2 = 1;
     arg0->f14 = 0xBB80;
     arg0->fE = 2;
@@ -574,17 +574,17 @@ M2C_UNK fn_802353CC(S80234E54 *arg0) {
     arg0->fED = 0;
 }
 
-s32 fn_80235478(S80234E54 *arg0, T_fn_80235478_arg1 *arg1, s32 arg2) {
+s32 ADXB_DecodeHeader(S80234E54 *arg0, T_fn_80235478_arg1 *arg1, s32 arg2) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    s32 fn_802350A0(S80234E54 *, void *, s32);
-    s32 fn_802464B0(void *);
-    s32 fn_802460A4(Unk80236408 *, s32, s32);
-    s32 fn_80237044(s32);
-    s32 fn_80236408(Unk80236408 *, s32, s32);
-    s32 fn_80233D38(s32);
-    s16 fn_80233EA8(Unk80236408 *, s32, s32);
-    s32 fn_802466FC(void *);
-    s16 fn_80246874(Unk80236408 *, s32, s32);
+    s32 ADXB_DecodeHeaderAdx(S80234E54 *, void *, s32);
+    s32 ADXB_CheckSpsd(void *);
+    s32 ADXB_DecodeHeaderSpsd(Unk80236408 *, s32, s32);
+    s32 ADXB_CheckWav(s32);
+    s32 ADXB_DecodeHeaderWav(Unk80236408 *, s32, s32);
+    s32 ADXB_CheckAiff(s32);
+    s16 ADXB_DecodeHeaderAiff(Unk80236408 *, s32, s32);
+    s32 ADXB_CheckAu(void *);
+    s16 ADXB_DecodeHeaderAu(Unk80236408 *, s32, s32);
 
     arg0->fC4 = 0;
     arg0->fD8 = 0;
@@ -592,42 +592,42 @@ s32 fn_80235478(S80234E54 *arg0, T_fn_80235478_arg1 *arg1, s32 arg2) {
     arg0->fDC = -0x80;
     memset((u8 *) arg0 + 0xC8, 0, 0x10);
     if ((u32) ((arg1->f1 & ~0xFF00) | ((arg1->f0 << 8) & 0xFF00)) == 0x8000U) {
-        return fn_802350A0(arg0, arg1, arg2);
+        return ADXB_DecodeHeaderAdx(arg0, arg1, arg2);
     }
-    if (fn_802464B0(arg1) != 0) {
-        return fn_802460A4((Unk80236408 *) arg0, (s32) arg1, arg2);
+    if (ADXB_CheckSpsd(arg1) != 0) {
+        return ADXB_DecodeHeaderSpsd((Unk80236408 *) arg0, (s32) arg1, arg2);
     }
-    if (fn_80237044((s32) arg1) != 0) {
-        return fn_80236408((Unk80236408 *) arg0, (s32) arg1, arg2);
+    if (ADXB_CheckWav((s32) arg1) != 0) {
+        return ADXB_DecodeHeaderWav((Unk80236408 *) arg0, (s32) arg1, arg2);
     }
-    if (fn_80233D38((s32) arg1) != 0) {
-        return ((s32 (*)(Unk80236408 *, s32, s32)) fn_80233EA8)((Unk80236408 *) arg0, (s32) arg1, arg2);
+    if (ADXB_CheckAiff((s32) arg1) != 0) {
+        return ((s32 (*)(Unk80236408 *, s32, s32)) ADXB_DecodeHeaderAiff)((Unk80236408 *) arg0, (s32) arg1, arg2);
     }
-    if (fn_802466FC(arg1) != 0) {
-        return ((s32 (*)(Unk80236408 *, s32, s32)) fn_80246874)((Unk80236408 *) arg0, (s32) arg1, arg2);
+    if (ADXB_CheckAu(arg1) != 0) {
+        return ((s32 (*)(Unk80236408 *, s32, s32)) ADXB_DecodeHeaderAu)((Unk80236408 *) arg0, (s32) arg1, arg2);
     }
     return -1;
 }
 
-void fn_8023559C(S8023559C *arg0, s32 arg1, s32 arg2) {
+void ADXB_EntryGetWrFunc(S8023559C *arg0, s32 arg1, s32 arg2) {
     arg0->f78 = arg1;
     arg0->f7C = arg2;
 }
 
-s32 fn_802355A8(S80234E54 *arg0) {
+s32 ADXB_GetPcmBuf(S80234E54 *arg0) {
     return arg0->f3C;
 }
 
-M2C_UNK fn_802355B0(s32 arg0) {
+M2C_UNK ADXB_GetFormat(s32 arg0) {
     return ((T_fn_802355B0_arg0 *)((void *)arg0))->f98;
 }
 
-s32 fn_802355B8(S802355B8 *arg0) {
+s32 ADXB_GetSfreq(S802355B8 *arg0) {
     return arg0->f14;
 }
 
-M2C_UNK fn_802355C0(s32 arg0) {
-    M2C_UNK fn_80237FF8(s32);
+M2C_UNK ADXB_GetNumChan(s32 arg0) {
+    M2C_UNK ADXERR_CallErrFunc1(s32);
     extern const u8 lbl_803CC4C0[];
     u8 temp_r4;
 
@@ -636,7 +636,7 @@ M2C_UNK fn_802355C0(s32 arg0) {
         return 2;
     }
     if (arg0 == 0) {
-        fn_80237FF8((s32) (lbl_803CC4C0 + 0x81));
+        ADXERR_CallErrFunc1((s32) (lbl_803CC4C0 + 0x81));
         return -1;
     }
     return (s8) temp_r4;
@@ -646,7 +646,7 @@ s32 fn_80235620(S80235620 *arg0) {
     return arg0->fD;
 }
 
-M2C_UNK fn_8023562C(s32 arg0) {
+M2C_UNK ADXB_GetOutBps(s32 arg0) {
     if (((S80234E54 *)arg0)->f98 == 0) {
         return 0x10;
     }
@@ -668,42 +668,42 @@ M2C_UNK fn_8023562C(s32 arg0) {
     return 0x10;
 }
 
-s32 fn_80235698(S80235698 *arg0) {
+s32 ADXB_GetBlkSmpl(S80235698 *arg0) {
     return arg0->f10;
 }
 
-s32 fn_802356A0(S802356A0 *arg0) {
+s32 ADXB_GetTotalNumSmpl(S802356A0 *arg0) {
     return arg0->f18;
 }
 
-M2C_UNK fn_802356A8(s32 arg0) {
+M2C_UNK ADXB_GetNumLoop(s32 arg0) {
     return ((T_fn_802356A8_arg0 *)((void *)arg0))->f24;
 }
 
-s32 fn_802356B0(S80234E54 *arg0) {
+s32 ADXB_GetLpStartPos(S80234E54 *arg0) {
     return arg0->f28;
 }
 
-s32 fn_802356B8(S80234E54 *arg0) {
+s32 ADXB_GetLpStartOfst(S80234E54 *arg0) {
     if (arg0 == NULL) {
         return 0;
     }
     return arg0->f2C;
 }
 
-s32 fn_802356D0(s32 arg0) {
+s32 ADXB_GetLpEndPos(s32 arg0) {
     return ((S80234E54 *)arg0)->f30;
 }
 
-M2C_UNK fn_802356D8(s32 arg0) {
+M2C_UNK ADXB_GetLpEndOfst(s32 arg0) {
     return ((T_fn_802356D8_arg0 *)((void *)arg0))->f34;
 }
 
-s32 fn_802356E0(S80234E54 *arg0) {
+s32 ADXB_GetAinfLen(S80234E54 *arg0) {
     return arg0->fC4;
 }
 
-s16 fn_802356E8(S80234E54 *arg0) {
+s16 ADXB_GetDefOutVol(S80234E54 *arg0) {
     return arg0->fD8;
 }
 
@@ -711,26 +711,26 @@ typedef struct T802356F0_a {
     u8 p0[0xDA];
     s16 fDA[1];
 } T802356F0_a;
-s16 fn_802356F0(s32 arg0, s32 arg1) {
+s16 ADXB_GetDefPan(s32 arg0, s32 arg1) {
     return ((T802356F0_a *)arg0)->fDA[arg1];
 }
 
-M2C_UNK fn_80235700(s32 arg0) {
-    fn_8023358C(((S80235700 *)arg0)->f8, (u8 *) arg0 + 0xB0, (u8 *) arg0 + 0xB4);
-    fn_802335C0(((S80235700 *)arg0)->f8, (s16 *) ((u8 *) arg0 + 0xA6), (s16 *) ((u8 *) arg0 + 0xA8), (s16 *) ((u8 *) arg0 + 0xAA));
+M2C_UNK ADXB_TakeSnapshot(s32 arg0) {
+    ADXPD_GetDly(((S80235700 *)arg0)->f8, (u8 *) arg0 + 0xB0, (u8 *) arg0 + 0xB4);
+    ADXPD_GetExtPrm(((S80235700 *)arg0)->f8, (s16 *) ((u8 *) arg0 + 0xA6), (s16 *) ((u8 *) arg0 + 0xA8), (s16 *) ((u8 *) arg0 + 0xAA));
 }
 
-void fn_8023574C(S8023574C *arg0) {
-    fn_80233568(arg0->f8, (u8 *)arg0 + 0xB0, (u8 *)arg0 + 0xB4);
-    fn_802335B0(arg0->f8, arg0->fA6, arg0->fA8, arg0->fAA);
+void ADXB_RestoreSnapshot(S8023574C *arg0) {
+    ADXPD_SetDly(arg0->f8, (u8 *)arg0 + 0xB0, (u8 *)arg0 + 0xB4);
+    ADXPD_SetExtPrm(arg0->f8, arg0->fA6, arg0->fA8, arg0->fAA);
 }
 
-s32 fn_80235798(S80234E54 *arg0, s32 arg1, s16 *arg2, s16 *arg3, s16 *arg4);
+s32 adxb_SetKey(S80234E54 *arg0, s32 arg1, s16 *arg2, s16 *arg3, s16 *arg4);
 
-s32 fn_80235798(S80234E54 *arg0, s32 arg1, s16 *arg2, s16 *arg3, s16 *arg4) {
-    M2C_UNK fn_80237FF8(s32);
+s32 adxb_SetKey(S80234E54 *arg0, s32 arg1, s16 *arg2, s16 *arg3, s16 *arg4) {
+    M2C_UNK ADXERR_CallErrFunc1(s32);
     void fn_80249940(s32, s32, s32, ...);
-    M2C_UNK fn_80234664(char *, s32, s16 *, s16 *, s16 *);
+    M2C_UNK SKG_MakeKey(char *, s32, s16 *, s16 *, s16 *);
     extern const u8 lbl_803CC4C0[];
     extern s32 lbl_8040C400[];
     char buf[0x10];
@@ -743,7 +743,7 @@ s32 fn_80235798(S80234E54 *arg0, s32 arg1, s16 *arg2, s16 *arg3, s16 *arg4) {
             *arg4 = 0;
         } else if (arg0->fED >= 0x10) {
             fn_80249940((s32)buf, 0x10, (s32)(lbl_803CC4C0 + 0xA7), arg1);
-            fn_80234664(buf, 8, arg2, arg3, arg4);
+            SKG_MakeKey(buf, 8, arg2, arg3, arg4);
         } else if (arg0->fED >= 8) {
             if (arg0->fA0 == 0 && arg0->fA2 == 0 && arg0->fA4 == 0) {
                 arg0->fA0 = def[8];
@@ -769,7 +769,7 @@ s32 fn_80235798(S80234E54 *arg0, s32 arg1, s16 *arg2, s16 *arg3, s16 *arg4) {
         *arg2 = -0x1000;
         *arg3 = -0x7F24;
         *arg4 = 0x7FFF;
-        fn_80237FF8((s32)(lbl_803CC4C0 + 0xAC));
+        ADXERR_CallErrFunc1((s32)(lbl_803CC4C0 + 0xAC));
         return -1;
     } else {
         if (arg0->fA0 == 0 && arg0->fA2 == 0 && arg0->fA4 == 0) {
@@ -792,11 +792,11 @@ void fn_802359C0(S802359C0 *arg0, s32 arg1) {
     arg0->fAC = 1;
 }
 
-s32 fn_802359E0(S802359E0 *arg0) {
+s32 ADXB_GetStat(S802359E0 *arg0) {
     return arg0->f4;
 }
 
-void fn_802359E8(void *arg0, s32 arg1, s32 arg2) {
+void ADXB_EntryData(void *arg0, s32 arg1, s32 arg2) {
     if ((s16) (*(s16 *)((char *)(arg0) + 0x98)) == 0) {
         (*(s32 *)((char *)(arg0) + 0x48)) = arg1;
         (*(s32 *)((char *)(arg0) + 0x4C)) = (s32) (arg2 / (s8) (*(u8 *)((char *)(arg0) + 0xF)));
@@ -812,40 +812,40 @@ void fn_802359E8(void *arg0, s32 arg1, s32 arg2) {
     (*(s32 *)((char *)(arg0) + 0xF0)) = 0;
 }
 
-void fn_80235A5C(S802359E0 *arg0) {
+void ADXB_Start(S802359E0 *arg0) {
     if ((s32) arg0->f4 == 0) {
         arg0->f4 = 1;
     }
 }
 
-void fn_80235A74(S80234E54 *arg0) {
+void ADXB_Stop(S80234E54 *arg0) {
 
     if (arg0->fE0 != 0) {
         lbl_80453AAC[0](arg0);
     }
-    fn_802336C0(arg0->f8);
+    ADXPD_Stop(arg0->f8);
     arg0->f4 = 0;
 }
 
-void fn_80235AC8(S80234E54 *arg0) {
+void ADXB_Reset(S80234E54 *arg0) {
     if (arg0->f4 == 3) {
-        fn_802336D8(arg0->f8);
+        ADXPD_Reset(arg0->f8);
         arg0->f8C = 0;
         arg0->f4 = 0;
     }
 }
 
-s32 fn_80235B10(S80235B10 *arg0) {
+s32 ADXB_GetDecDtLen(S80235B10 *arg0) {
     return arg0->f94;
 }
 
-s32 fn_80235B18(S80235B18 *arg0) {
+s32 ADXB_GetDecNumSmpl(S80235B18 *arg0) {
     return arg0->f90;
 }
 
 #pragma opt_common_subs off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
-void fn_80235B20(S80233FB0 *arg0)
+void ADXB_EvokeDecode(S80233FB0 *arg0)
 {
   s32 count;
   s32 b;
@@ -899,28 +899,28 @@ void fn_80235B20(S80233FB0 *arg0)
   {
     a = (void *) (arg0->f8);
     b = (((s32)arg0->f5C)) + ((arg0->f68) * 2);
-    fn_80233638(a, ((s32)arg0->f48), count * 2, b, b + ((arg0->f64) * 2));
-    fn_802336A0(a);
+    ADXPD_EntrySte(a, ((s32)arg0->f48), count * 2, b, b + ((arg0->f64) * 2));
+    ADXPD_Start(a);
   }
   else
     if ((arg0->fE0) != 0)
   {
     a = (void *) (arg0->f8);
     b = (((s32)arg0->f5C)) + ((arg0->f68) * 2);
-    fn_8023366C(a, ((s32)arg0->f48), count, b, b + ((arg0->f64) * 2));
-    fn_802336A0(a);
+    ADXPD_EntryPl2(a, ((s32)arg0->f48), count, b, b + ((arg0->f64) * 2));
+    ADXPD_Start(a);
   }
   else
   {
     a = (void *) (arg0->f8);
     b = (((s32)arg0->f5C)) + ((arg0->f68) * 2);
-    fn_80233604(a, ((s32)arg0->f48), count, b, 0);
-    fn_802336A0(a);
+    ADXPD_EntryMono(a, ((s32)arg0->f48), count, b, 0);
+    ADXPD_Start(a);
   }
 }
 
 void fn_80235CA8(S80233FB0 *arg0) {
- s32 fn_802336F0(void *);
+ s32 ADXPD_GetNumBlk(void *);
  s32 total,c,a,rem,t23,ret,delta,h,q,i; s16 *src,*dst;
  {
  s32 b; s32 e; s16 *base; s32 f; s32 g;
@@ -933,7 +933,7 @@ void fn_80235CA8(S80233FB0 *arg0) {
  f=arg0->f40;
  g=arg0->f44;
  total=a+c-1; rem=total%a; t23=a-1-rem;
- ret=fn_802336F0(((void *)arg0->f8));
+ ret=ADXPD_GetNumBlk(((void *)arg0->f8));
  h=arg0->f50;
  q=total/a; delta=ret*a/h; if(q*h<=ret) delta-=t23;
 
@@ -962,52 +962,52 @@ typedef struct S80233FB0_80234664 {
     u8 p84[0x74];
     void (*fF8)(s32,s32,s32);
 } S80233FB0_80234664;
-void fn_80235F98(S80233FB0 *arg0) {
-    void fn_80235B20(S80233FB0 *);
+void ADXB_ExecOneAdx(S80233FB0 *arg0) {
+    void ADXB_EvokeDecode(S80233FB0 *);
     void fn_80235CA8(S80233FB0 *);
-    void fn_802371DC(void);
-    void fn_802371E0(void);
+    void ADXCRS_Lock(void);
+    void ADXCRS_Unlock(void);
     s32 i;
     u8 *info;
 
-    if (arg0->f4 == 1 && fn_802335FC(((void *)arg0->f8)) == 0) {
+    if (arg0->f4 == 1 && ADXPD_GetStat(((void *)arg0->f8)) == 0) {
         ((S80233FB0_80234664 *)arg0)->f78(((void *)arg0->f7C), (u8 *)arg0 + 0x68, (u8 *)arg0 + 0x6C, (u8 *)arg0 + 0x70);
-        fn_80235B20(arg0);
+        ADXB_EvokeDecode(arg0);
         arg0->f4 = 2;
     }
     if (arg0->f4 == 2) {
-        fn_802336F8(((u8 *)arg0->f8));
-        if (fn_802335FC(((void *)arg0->f8)) == 3) {
+        ADXPD_ExecHndl(((u8 *)arg0->f8));
+        if (ADXPD_GetStat(((void *)arg0->f8)) == 3) {
             if (arg0->fE0 != 0) {
                 info = ((u8 *)arg0->f8);
-                fn_802371DC();
+                ADXCRS_Lock();
                 for (i = 0; i < ((S80233FB0_f8 *)info)->f10 * 32; i++) {
                     lbl_80453AA8(arg0, ((S80233FB0_f8 *)info)->f20[i], &((S80233FB0_f8 *)info)->f20[i], &((S80233FB0_f8 *)info)->f24[i]);
                 }
-                fn_802371E0();
+                ADXCRS_Unlock();
             }
             fn_80235CA8(arg0);
-            fn_802336D8(((void *)arg0->f8));
+            ADXPD_Reset(((void *)arg0->f8));
             ((S80233FB0_80234664 *)arg0)->f80(((void *)arg0->f84), arg0->f94, arg0->f90);
             arg0->f4 = 3;
         }
     }
 }
 
-void fn_802370B4(void *);
-void fn_80246190(void *);
-void fn_802474EC(void *);
+void ADXB_ExecOneWav(void *);
+void ADXB_ExecOneSpsd(void *);
+void ADXB_ExecOneAu(void *);
 
-void fn_802360C0(S80233FB0 *arg0) {
+void ADXB_ExecHndl(S80233FB0 *arg0) {
 s16 type = arg0->f98;
 void (*cb)(s32,s32,s32);
 s32 size, current, prev, delta;
-if(type==0) fn_80235F98(arg0);
-else if(type==10) fn_80233AA4((s32)arg0);
-else if(type==2) fn_80246190(arg0);
-else if(type==3) fn_80234650(arg0);
-else if(type==4) fn_802474EC(arg0);
-else if(type==1) fn_802370B4(arg0);
+if(type==0) ADXB_ExecOneAdx(arg0);
+else if(type==10) ADXB_ExecOneAhx((s32)arg0);
+else if(type==2) ADXB_ExecOneSpsd(arg0);
+else if(type==3) ADXB_ExecOneAiff(arg0);
+else if(type==4) ADXB_ExecOneAu(arg0);
+else if(type==1) ADXB_ExecOneWav(arg0);
 cb = ((S80233FB0_80234664 *)arg0)->fF8;
 if(cb) {
 prev=arg0->fF0;
@@ -1020,33 +1020,33 @@ arg0->fF0=arg0->f94;
 }
 }
 
-s32 fn_80236408(Unk80236408 *arg0,s32 arg1,s32 arg2);
+s32 ADXB_DecodeHeaderWav(Unk80236408 *arg0,s32 arg1,s32 arg2);
 
-s32 fn_80237044(s32 arg0);
+s32 ADXB_CheckWav(s32 arg0);
 
-s32 fn_80237A40(u16 *arg0, s32 arg1, s16 *arg2, u8 *arg3, u8 *arg4, u8 *arg5, u8 *arg6, s32 *arg7, s32 *arg8, s32 *arg9);
+s32 ADX_DecodeInfo(u16 *arg0, s32 arg1, s16 *arg2, u8 *arg3, u8 *arg4, u8 *arg5, u8 *arg6, s32 *arg7, s32 *arg8, s32 *arg9);
 
-s32 fn_80237B28(u16 *arg0, s32 arg1, s16 *arg2);
+s32 ADX_DecodeInfoExADPCM2(u16 *arg0, s32 arg1, s16 *arg2);
 
-s32 fn_80237B70(u16 *arg0, s32 arg1, u8 *arg2, u8 *arg3);
+s32 ADX_DecodeInfoExVer(u16 *arg0, s32 arg1, u8 *arg2, u8 *arg3);
 
-s32 fn_80237BC0(u16 *arg0, s32 arg1, s16 *arg2, s16 *arg3);
+s32 ADX_DecodeInfoExIdly(u16 *arg0, s32 arg1, s16 *arg2, s16 *arg3);
 
-s32 fn_80237C90(void *arg0,s32 arg1,s32 *arg2,s16 *arg3,s16 *arg4,s32 *arg5,s32 *arg6,s32 *arg7,s32 *arg8);
+s32 ADX_DecodeInfoExLoop(void *arg0,s32 arg1,s32 *arg2,s16 *arg3,s16 *arg4,s32 *arg5,s32 *arg6,s32 *arg7,s32 *arg8);
 
-s32 fn_80237DAC(u8 *arg0, s32 arg1, s32 *arg2, void *arg3, s16 *arg4, s16 *arg5);
+s32 ADX_DecodeInfoAinf(u8 *arg0, s32 arg1, s32 *arg2, void *arg3, s16 *arg4, s16 *arg5);
 
-M2C_UNK fn_80237FF8(s32 arg0);
+M2C_UNK ADXERR_CallErrFunc1(s32 arg0);
 
-M2C_UNK fn_8023807C(s32 arg0, s32 arg1);
+M2C_UNK ADXERR_CallErrFunc2(s32 arg0, s32 arg1);
 
-s32 fn_802460A4(Unk80236408 *arg0,s32 arg1,s32 arg2);
+s32 ADXB_DecodeHeaderSpsd(Unk80236408 *arg0,s32 arg1,s32 arg2);
 
-s32 fn_802464B0(void *arg0);
+s32 ADXB_CheckSpsd(void *arg0);
 
-s32 fn_802466FC(void *arg0);
+s32 ADXB_CheckAu(void *arg0);
 
-s16 fn_80246874(Unk80236408 *arg0,s32 arg1,s32 arg2);
+s16 ADXB_DecodeHeaderAu(Unk80236408 *arg0,s32 arg1,s32 arg2);
 
 void fn_80249940(s32 buf, s32 size, s32 fmt, ...);
 

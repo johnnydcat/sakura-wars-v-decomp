@@ -616,7 +616,7 @@ void fn_80170570(S80170570 *arg0, void *arg1) {
     s32 fn_80381544(f32);
     M2C_UNK fn_800B167C(s32, void *);
     M2C_UNK fn_800B15F8(s32, void *);
-    f64 fn_8022457C(f32, f32);
+    f64 asin(f32, f32);
     u32 flags;
     QuatA040 *res;
     void *w, *p;
@@ -733,7 +733,7 @@ void fn_80170570(S80170570 *arg0, void *arg1) {
     fn_800B15F8(arg0->f50, &pos);
     dz = pos.z - rot.z;
     dx = pos.x - rot.x;
-    arg0->f70 = fn_80381544(10430.3779f * (f32)fn_8022457C(dx, dz));
+    arg0->f70 = fn_80381544(10430.3779f * (f32)asin(dx, dz));
     fn_80174E6C(shape, -1);
 }
 
@@ -917,7 +917,7 @@ void fn_801711A0(S80170BC4 *arg0) {
     void fn_80171E40(S80170BC4 *, Obj803FBC00 *, void *, void *);
     void fn_80171EE4(S80170BC4 *, T_fn_801711A0_cam *, void *, S8039E528 *);
     M2C_UNK fn_801C8D28(void *);
-    double fn_8022457C(f32, f32);
+    double asin(f32, f32);
     s32 fn_80381544(f32);
     extern T_lbl_8056FF68 *lbl_8056FF68;
     extern T_lbl_8056FFBC *lbl_8056FFBC;
@@ -969,7 +969,7 @@ void fn_801711A0(S80170BC4 *arg0) {
         f32 dz, dx;
         dz = b[2] - a[2];
         dx = b[0] - a[0];
-        arg0->f70 = fn_80381544(10430.3779f * (f32)fn_8022457C(dx, dz));
+        arg0->f70 = fn_80381544(10430.3779f * (f32)asin(dx, dz));
     }
 }
 

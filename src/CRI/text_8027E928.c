@@ -401,7 +401,7 @@ CriTimecodeFn const lbl_803D1F08[9][2] = { { 0, 0 }, { (CriTimecodeFn)fn_8027F95
 
 extern const s32 lbl_803D1EE0[];
 
-s32 fn_80272BE8();
+s32 SFLIB_SetErr();
 
 s32 fn_8027E748(s32, s32);
 
@@ -427,9 +427,9 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
 
 s32 fn_802865DC(s32, s32, s32);
 
-s32 fn_80230D1C(void *arg0);
+s32 ADXT_GetStat(void *arg0);
 
-void fn_802316D0(void *arg0,s32 arg1);
+void ADXT_SetSvrFreq(void *arg0,s32 arg1);
 
 static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
     s32 fn_8027E748(s32, s32);
@@ -441,8 +441,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -490,8 +490,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
 }
 
 static inline s32 criIsReady8026E334(void *arg0) {
-    s32 fn_80230D1C(void *);
-    return fn_80230D1C(arg0) == 3;
+    s32 ADXT_GetStat(void *);
+    return ADXT_GetStat(arg0) == 3;
 }
 static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_8027E748(s32, s32);
@@ -503,8 +503,8 @@ static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -553,7 +553,7 @@ mid:
     r = fn_8027E748((s32)arg0, 0x1B);
     if (vt->f44 != r) {
         vt->f44 = r;
-        fn_802316D0(h, r);
+        ADXT_SetSvrFreq(h, r);
     }
     return result.value;
 }
@@ -577,11 +577,11 @@ void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2);
 
 s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2);
 
-s32 fn_80272D98(void *arg0);
+s32 SFLIB_CheckHn(void *arg0);
 
-M2C_UNK fn_80272DCC(M2C_UNK *arg0);
+M2C_UNK SFLIB_LockCs(M2C_UNK *arg0);
 
-M2C_UNK fn_80272DD0(M2C_UNK *arg0);
+M2C_UNK SFLIB_UnlockCs(M2C_UNK *arg0);
 
 void fn_8027E928(void *arg0) {
 
@@ -877,9 +877,9 @@ s32 fn_8027ED88(S8027ECEC *arg0, s32 arg1) {
 #pragma opt_propagation off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
 void fn_8027EDBC(void) {
-    s32 fn_80272D98(void *);
-    M2C_UNK fn_80272DCC(M2C_UNK *);
-    M2C_UNK fn_80272DD0(M2C_UNK *);
+    s32 SFLIB_CheckHn(void *);
+    M2C_UNK SFLIB_LockCs(M2C_UNK *);
+    M2C_UNK SFLIB_UnlockCs(M2C_UNK *);
     s32 fn_8027F380(void *, s32 *, s32 *);
     extern void *lbl_8047726C[];
     extern u8 lbl_80477270[804];
@@ -910,7 +910,7 @@ void fn_8027EDBC(void) {
     message=lbl_80415534;
     for (i = 0; i < 8; i++, slots++) {
         p = *slots;
-        if (fn_80272D98(p) == -1) continue;
+        if (SFLIB_CheckHn(p) == -1) continue;
         step = p->f1048 * ((T_lbl_80477270 *)state)->f1AC / p->f104C;
         if (p->f54 != 4) ok = 0;
         else if (p->f5C != 0) ok = 0;
@@ -918,7 +918,7 @@ void fn_8027EDBC(void) {
         if (ok) {
             p->f1044 += step;
             if (p->f1384 != 0) {
-                fn_80272DCC(&lockA);
+                SFLIB_LockCs(&lockA);
                 if ((n = p->f138C) != -1) {
                     p->f138C = ++n;
                     if (n >= p->f1384) {
@@ -926,18 +926,18 @@ void fn_8027EDBC(void) {
                         p->f1388 = 0;
                     }
                 }
-                fn_80272DD0(&lockA);
+                SFLIB_UnlockCs(&lockA);
             }
         }
         if (p->f106C == -1) ok = 0;
         else ok = p->f58 == 4;
         if (ok) p->f106C += step;
         if (fn_8027E748((s32) p, 0x47) != 1) continue;
-        fn_80272DCC(&lockB);
+        SFLIB_LockCs(&lockB);
         cb = ((s32 (**)(void *, s32 *, s32 *)) ((u8 *) p + 0xD98))[fn_8027E748((s32) p, 0xF)];
         if (cb == NULL) cb = fn_8027F380;
         cb(p, &x, &y);
-        fn_80272DD0(&lockB);
+        SFLIB_UnlockCs(&lockB);
         if (p->f1028 != x || p->f102C != y) {
             if (fn_8027E748((s32) p, 0x47) == 1) p->f1070 = p->f1044;
             else p->f1070 = p->f1084;
@@ -961,7 +961,7 @@ void fn_8027EDBC(void) {
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 s32 fn_8027EFFC(S8027AD7C *arg0) {
-M2C_UNK fn_80272BE8();
+M2C_UNK SFLIB_SetErr();
 extern u8 lbl_80477270[804];
 s32 limit, result, delta, start, divisor;
 if(fn_8027E748((s32)arg0,6)==0) result=0;
@@ -981,7 +981,7 @@ delta=delta-start;
 result=limit < delta/divisor;
 }
 }
-if(result) { fn_80272BE8(arg0,0xFF000222); return 1; }
+if(result) { SFLIB_SetErr(arg0,0xFF000222); return 1; }
 return 0;
 }
 #pragma pop
@@ -1035,14 +1035,14 @@ void fn_8027F1F8(S8027F1F8 *arg0, s32 arg1, s32 arg2) {
 
 s32 fn_8027F204(S8027F204 *arg0, s32 *arg1, s32 *arg2)
 {
-  s32 fn_80272BE8(M2C_UNK, M2C_UNK);
-  s32 fn_80272D98();
+  s32 SFLIB_SetErr(M2C_UNK, M2C_UNK);
+  s32 SFLIB_CheckHn();
   s32 fn_802865DC(s32, s32, s32);
   s32 value;
   struct { s32 *p; } sub;
-  if (fn_80272D98() != 0)
+  if (SFLIB_CheckHn() != 0)
   {
-    return fn_80272BE8(0, 0xFF000121);
+    return SFLIB_SetErr(0, 0xFF000121);
   }
   sub.p = (s32 *) (((char *) arg0) + 0xEB0);
   *arg1 = arg0->f1028;
@@ -1239,22 +1239,22 @@ s32 fn_8027F670(S8026F228 *arg0, s32 *arg1, s32 *arg2) {
 }
 
 s32 fn_8027F6B4(S8026E948 *arg0, s32 arg1) {
-    s32 fn_80272BE8(M2C_UNK, M2C_UNK);
-    s32 fn_80272D98();
+    s32 SFLIB_SetErr(M2C_UNK, M2C_UNK);
+    s32 SFLIB_CheckHn();
 
-    if (fn_80272D98() != 0) {
-        return fn_80272BE8(0, 0xFF000124);
+    if (SFLIB_CheckHn() != 0) {
+        return SFLIB_SetErr(0, 0xFF000124);
     }
     arg0->fDB0 = arg1;
     return 0;
 }
 
 s32 fn_8027F710(S8026E948 *arg0, s32 arg1, s32 arg2) {
-    s32 fn_80272BE8(M2C_UNK, M2C_UNK);
-    s32 fn_80272D98();
+    s32 SFLIB_SetErr(M2C_UNK, M2C_UNK);
+    s32 SFLIB_CheckHn();
 
-    if (fn_80272D98() != 0) {
-        return fn_80272BE8(0, 0xFF000123);
+    if (SFLIB_CheckHn() != 0) {
+        return SFLIB_SetErr(0, 0xFF000123);
     }
     arg0->f1074 = arg1;
     arg0->f1078 = arg2;
@@ -1262,11 +1262,11 @@ s32 fn_8027F710(S8026E948 *arg0, s32 arg1, s32 arg2) {
 }
 
 s32 fn_8027F77C(S8026E948 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 fn_80272BE8(M2C_UNK, M2C_UNK);
-    s32 fn_80272D98();
+    s32 SFLIB_SetErr(M2C_UNK, M2C_UNK);
+    s32 SFLIB_CheckHn();
 
-    if (fn_80272D98() != 0) {
-        return fn_80272BE8(0, 0xFF000129);
+    if (SFLIB_CheckHn() != 0) {
+        return SFLIB_SetErr(0, 0xFF000129);
     }
     if (arg1 != 0) {
         arg0->f107C = arg1;
@@ -1285,14 +1285,14 @@ void fn_8027F814(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 void fn_8027F824(s32 *arg0, s32 *arg1, s32 *arg2) {
-    s32 fn_80272BE8(M2C_UNK, M2C_UNK);
+    s32 SFLIB_SetErr(M2C_UNK, M2C_UNK);
     extern void (*const lbl_803D1F08[][2])(s32, s32 *, s32 *, s32 *, s32);
     extern const s32 lbl_803D1EE0[];
     void (*cb)(s32, s32 *, s32 *, s32 *, s32);
 
     cb = lbl_803D1F08[arg0[0]][arg0[1]];
     if (cb == NULL) {
-        fn_80272BE8(0, 0xFF000221);
+        SFLIB_SetErr(0, 0xFF000221);
         *arg1 = 0;
         *arg2 = 1;
         return;
@@ -1414,14 +1414,14 @@ index=arg0->f930;
 if(index==0) {scale=0;rate=0x7512;}
 else {scale=1000;rate=lbl_803D1EE0[index];}
 result=fn_802865DC(((T_lbl_80477270 *)lbl_80477270)->f1A8,scale,rate);
-fn_80272DCC(&lock1);
+SFLIB_LockCs(&lock1);
 ((volatile S8027AD7C *)arg0)->f1044=((volatile S8027AD7C *)arg0)->f1044+result;
 ((volatile S8027AD7C *)arg0)->f106C=((volatile S8027AD7C *)arg0)->f106C+result;
-fn_80272DD0(&lock1);
+SFLIB_UnlockCs(&lock1);
 result=fn_802865DC(arg0->f1088,scale,rate);
-fn_80272DCC(&lock2);
+SFLIB_LockCs(&lock2);
 arg0->f1084=arg0->f1084+result;
-fn_80272DD0(&lock2);
+SFLIB_UnlockCs(&lock2);
 }
 }
 
@@ -1439,14 +1439,14 @@ void fn_8027FDE8(Obj803D1778 *arg0, s32 *arg1, s32 *arg2) {
 }
 
 s32 fn_8027FE28(S8027FE28 *arg0, s32 *arg1) {
-    s32 fn_80272BE8(M2C_UNK, M2C_UNK);
-    s32 fn_80272D98();
+    s32 SFLIB_SetErr(M2C_UNK, M2C_UNK);
+    s32 SFLIB_CheckHn();
     extern const s32 lbl_803D1EE0[];
     s32 value;
 
     *arg1 = -1;
-    if (fn_80272D98() != 0) {
-        return fn_80272BE8(0, 0xFF00011B);
+    if (SFLIB_CheckHn() != 0) {
+        return SFLIB_SetErr(0, 0xFF00011B);
     }
     value = arg0->f930;
     if (value == 0) {
@@ -1599,33 +1599,33 @@ void fn_802802F8(Obj803D1C28 *arg0, s32 *arg1, s32 *arg2) {
 }
 
 s32 fn_8028030C(S8026E948 *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_80272BE8();
-    M2C_UNK fn_80272D98();
-    M2C_UNK fn_80272DCC(M2C_UNK *);
-    M2C_UNK fn_80272DD0(M2C_UNK *);
+    M2C_UNK SFLIB_SetErr();
+    M2C_UNK SFLIB_CheckHn();
+    M2C_UNK SFLIB_LockCs(M2C_UNK *);
+    M2C_UNK SFLIB_UnlockCs(M2C_UNK *);
     M2C_UNK sp8[2];
 
-    if (fn_80272D98() != 0) {
-        return fn_80272BE8(0, 0xFF00012B);
+    if (SFLIB_CheckHn() != 0) {
+        return SFLIB_SetErr(0, 0xFF00012B);
     }
-    fn_80272DCC(sp8);
+    SFLIB_LockCs(sp8);
     arg0->f1380 = arg1;
     arg0->f1384 = arg2;
     if (arg2 != 0) {
         arg0->f138C = -1;
     }
-    fn_80272DD0(sp8);
+    SFLIB_UnlockCs(sp8);
     return 0;
 }
 
 s32 fn_80280398(Obj803D1C28 *arg0) {
-    M2C_UNK fn_80272DCC(M2C_UNK *);
-    M2C_UNK fn_80272DD0(M2C_UNK *);
+    M2C_UNK SFLIB_LockCs(M2C_UNK *);
+    M2C_UNK SFLIB_UnlockCs(M2C_UNK *);
     M2C_UNK sp8[2];
     s32 var_r31;
 
     if (arg0->f1384 != 0) {
-        fn_80272DCC(sp8);
+        SFLIB_LockCs(sp8);
         if (arg0->f138C == -1) {
             arg0->f138C = 0;
             arg0->f1388 = 0;
@@ -1636,7 +1636,7 @@ s32 fn_80280398(Obj803D1C28 *arg0) {
         } else {
             var_r31 = 0;
         }
-        fn_80272DD0(sp8);
+        SFLIB_UnlockCs(sp8);
     } else {
         var_r31 = 1;
     }

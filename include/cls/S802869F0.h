@@ -1,6 +1,6 @@
 #ifndef CLS_S802869F0_H
 #define CLS_S802869F0_H
-/* S802869F0: first parameter of fn_802869F0, fn_80286B6C, fn_80287008, fn_80287204, fn_802874A4 */
+/* S802869F0: first parameter of fn_802869F0, sfxcnv_MakeTable, sfxcnv_ChkCompoByCbFunc, sfxcnv_ExecCnvByCbFunc, sfxcnv_ExecCopyAlphaByCbFunc */
 #define S802869F0_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \

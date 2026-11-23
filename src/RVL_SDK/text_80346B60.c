@@ -65,7 +65,7 @@ volatile u32 __SIRegs[64] : 0xCD006400;
 /* quat.c PSQUATNormalize: C with a paired-single asm block, as in the Wii Sports / Mario Kart Wii decomps
    (doldecomp/ogws MTX/quat.c, doldecomp/mkw rvlQuat.c, CC0) */
 typedef struct { f32 x, y, z, w; } QuatF80346B60;
-void fn_80346B60(register const QuatF80346B60 *src, register QuatF80346B60 *unit) {
+void PSQUATNormalize(register const QuatF80346B60 *src, register QuatF80346B60 *unit) {
     register f32 vv1, vv2, vv3;
     register f32 vv4, vv5, vv6;
     register f32 vv7, vv8;
@@ -99,8 +99,8 @@ s32 NANDPrivateCreate(void *arg0, s32 arg1, s32 arg2) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized(void);
     void nandGenerateAbsPath(char *, const char *);
-    void fn_803477E0(s32, s32 *, s32 *, s32 *);
-    s32 fn_8030FF70(const char *, s32, s32, s32, s32);
+    void nandSplitPerm(s32, s32 *, s32 *, s32 *);
+    s32 ISFS_CreateFile(const char *, s32, s32, s32, s32);
 
     if (nandIsInitialized() == 0) {
         return -0x80;
@@ -118,21 +118,21 @@ s32 NANDPrivateCreate(void *arg0, s32 arg1, s32 arg2) {
         if (!(arg1 & 0x10)) {
             rc = -0x65;
         } else {
-            fn_803477E0(arg1, &owner, &group, &other);
-            rc = fn_8030FF70(path, arg2, owner, group, other);
+            nandSplitPerm(arg1, &owner, &group, &other);
+            rc = ISFS_CreateFile(path, arg2, owner, group, other);
         }
         return nandConvertErrorCode(rc);
     }
 }
 
-s32 fn_80346CB0(void *arg0, s32 arg1, s32 arg2, s32 arg3, T_fn_80346CB0_arg4 *arg4) {
+s32 NANDCreateAsync(void *arg0, s32 arg1, s32 arg2, s32 arg3, T_fn_80346CB0_arg4 *arg4) {
 s32 nandConvertErrorCode();
 s32 nandIsInitialized(void);
 s32 nandIsPrivatePath(const char*);
 void nandGenerateAbsPath(char*,const char*);
-void fn_803477E0(s32,s32*,s32*,s32*);
-s32 fn_80310070(const char*,s32,s32,s32,s32,void*,void*);
-M2C_UNK fn_80348A00();
+void nandSplitPerm(s32,s32*,s32*,s32*);
+s32 ISFS_CreateFileAsync(const char*,s32,s32,s32,s32,void*,void*);
+M2C_UNK nandCallback();
 if(!nandIsInitialized()) return -0x80;
 arg4->f4=arg3;
 {
@@ -143,8 +143,8 @@ nandGenerateAbsPath(path,arg0);
 if(nandIsPrivatePath(path)) rc=-0x66;
 else if(!(arg1&0x10)) rc=-0x65;
 else {
-fn_803477E0(arg1,&owner,&group,&other);
-rc=fn_80310070(path,arg2,owner,group,other,(void*)fn_80348A00,arg4);
+nandSplitPerm(arg1,&owner,&group,&other);
+rc=ISFS_CreateFileAsync(path,arg2,owner,group,other,(void*)nandCallback,arg4);
 }
 return nandConvertErrorCode(rc);
 }
@@ -154,13 +154,13 @@ typedef struct T_fn_80346DD0_arg4 {
     u8 pad0[0x4];
     s32 f4;
 } T_fn_80346DD0_arg4;
-__declspec(noinline) s32 fn_80346DD0(void *arg0, s32 arg1, s32 arg2, s32 arg3, T_fn_80346DD0_arg4 *arg4) {
+__declspec(noinline) s32 NANDPrivateCreateAsync(void *arg0, s32 arg1, s32 arg2, s32 arg3, T_fn_80346DD0_arg4 *arg4) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized(void);
     void nandGenerateAbsPath(char *, const char *);
-    void fn_803477E0(s32, s32 *, s32 *, s32 *);
-    s32 fn_80310070(const char *, s32, s32, s32, s32, void *, void *);
-    M2C_UNK fn_80348A00();
+    void nandSplitPerm(s32, s32 *, s32 *, s32 *);
+    s32 ISFS_CreateFileAsync(const char *, s32, s32, s32, s32, void *, void *);
+    M2C_UNK nandCallback();
 
     if (nandIsInitialized() == 0) {
         return -0x80;
@@ -180,19 +180,19 @@ __declspec(noinline) s32 fn_80346DD0(void *arg0, s32 arg1, s32 arg2, s32 arg3, T
         if (!(arg1 & 0x10)) {
             rc = -0x65;
         } else {
-            fn_803477E0(arg1, &owner, &group, &other);
-            rc = fn_80310070(path, arg2, owner, group, other, (void *) fn_80348A00, arg4);
+            nandSplitPerm(arg1, &owner, &group, &other);
+            rc = ISFS_CreateFileAsync(path, arg2, owner, group, other, (void *) nandCallback, arg4);
         }
         return nandConvertErrorCode(rc);
     }
 }
 
-s32 fn_80346ED0(const char *arg0) {
+s32 NANDDelete(const char *arg0) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized(void);
     void nandGenerateAbsPath(char *, const char *);
     s32 nandIsPrivatePath(const char *);
-    s32 fn_8030FA70(const char *);
+    s32 ISFS_Delete(const char *);
     s32 ret;
 
     if (nandIsInitialized() == 0) {
@@ -205,7 +205,7 @@ s32 fn_80346ED0(const char *arg0) {
         if (nandIsPrivatePath(path) != 0) {
             ret = -0x66;
         } else {
-            ret = fn_8030FA70(path);
+            ret = ISFS_Delete(path);
         }
     }
     return nandConvertErrorCode(ret);
@@ -215,7 +215,7 @@ s32 NANDPrivateDelete(void *arg0) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized(void);
     void nandGenerateAbsPath(char *, const char *);
-    s32 fn_8030FA70(const char *);
+    s32 ISFS_Delete(const char *);
 
     if (nandIsInitialized() == 0) {
         return -0x80;
@@ -224,17 +224,17 @@ s32 NANDPrivateDelete(void *arg0) {
         char path[64] = "";
 
         nandGenerateAbsPath(path, arg0);
-        return nandConvertErrorCode(fn_8030FA70(path));
+        return nandConvertErrorCode(ISFS_Delete(path));
     }
 }
 
-s32 fn_80347020(const char *arg0, s32 arg1, T_fn_80347020_arg2 *arg2) {
+s32 NANDDeleteAsync(const char *arg0, s32 arg1, T_fn_80347020_arg2 *arg2) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized(void);
     s32 nandIsPrivatePath(const char *);
     void nandGenerateAbsPath(char *, const char *);
-    s32 fn_8030FB50(const char *, void *, void *);
-    M2C_UNK fn_80348A00();
+    s32 ISFS_DeleteAsync(const char *, void *, void *);
+    M2C_UNK nandCallback();
 
     if (nandIsInitialized() == 0) {
         return -0x80;
@@ -248,7 +248,7 @@ s32 fn_80347020(const char *arg0, s32 arg1, T_fn_80347020_arg2 *arg2) {
         if (nandIsPrivatePath(path) != 0) {
             ret = -0x66;
         } else {
-            ret = fn_8030FB50(path, (void *) fn_80348A00, arg2);
+            ret = ISFS_DeleteAsync(path, (void *) nandCallback, arg2);
         }
         return nandConvertErrorCode(ret);
     }
@@ -258,12 +258,12 @@ typedef struct T_fn_80347100_arg2 {
     u8 pad0[0x4];
     s32 f4;
 } T_fn_80347100_arg2;
-__declspec(noinline) s32 fn_80347100(const char *arg0, s32 arg1, T_fn_80347100_arg2 *arg2) {
+__declspec(noinline) s32 NANDPrivateDeleteAsync(const char *arg0, s32 arg1, T_fn_80347100_arg2 *arg2) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized(void);
     void nandGenerateAbsPath(char *, const char *);
-    s32 fn_8030FB50(const char *, void *, void *);
-    M2C_UNK fn_80348A00();
+    s32 ISFS_DeleteAsync(const char *, void *, void *);
+    M2C_UNK nandCallback();
 
     if (nandIsInitialized() == 0) {
         return -0x80;
@@ -273,42 +273,42 @@ __declspec(noinline) s32 fn_80347100(const char *arg0, s32 arg1, T_fn_80347100_a
         char path[64] = "";
 
         nandGenerateAbsPath(path, arg0);
-        return nandConvertErrorCode(fn_8030FB50(path, (void *) fn_80348A00, arg2));
+        return nandConvertErrorCode(ISFS_DeleteAsync(path, (void *) nandCallback, arg2));
     }
 }
 
-s32 fn_803471C0(s32 *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_80310390(s32, s32, s32);
+s32 NANDRead(s32 *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK ISFS_Read(s32, s32, s32);
     s32 nandConvertErrorCode();
     s32 nandIsInitialized(void);
 
     if (nandIsInitialized() != 0) {
-        fn_80310390(*arg0, arg1, arg2);
+        ISFS_Read(*arg0, arg1, arg2);
         return nandConvertErrorCode();
     }
     return -0x80;
 }
 
-s32 fn_80347230(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, T_fn_80347230_arg4 *arg4) {
-    M2C_UNK fn_803103B0(s32, s32, s32, void *, void *);
+s32 NANDReadAsync(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, T_fn_80347230_arg4 *arg4) {
+    M2C_UNK ISFS_ReadAsync(s32, s32, s32, void *, void *);
     s32 nandConvertErrorCode();
     s32 nandIsInitialized(void);
-    M2C_UNK fn_80348A00();
+    M2C_UNK nandCallback();
 
     if (nandIsInitialized() == 0) {
         return -0x80;
     }
     arg4->f4 = arg3;
-    fn_803103B0(*arg0, arg1, arg2, (void *) fn_80348A00, arg4);
+    ISFS_ReadAsync(*arg0, arg1, arg2, (void *) nandCallback, arg4);
     return nandConvertErrorCode();
 }
 s32 NANDWrite(s32 *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_80310460(s32, s32, s32);
+    M2C_UNK ISFS_Write(s32, s32, s32);
     s32 nandConvertErrorCode();
     s32 nandIsInitialized(void);
 
     if (nandIsInitialized() != 0) {
-        fn_80310460(*arg0, arg1, arg2);
+        ISFS_Write(*arg0, arg1, arg2);
         return nandConvertErrorCode();
     }
     return -0x80;
@@ -318,25 +318,25 @@ typedef struct T_fn_80347320_arg4 {
     u8 pad0[0x4];
     s32 f4;
 } T_fn_80347320_arg4;
-__declspec(noinline) s32 fn_80347320(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, T_fn_80347320_arg4 *arg4) {
-    M2C_UNK fn_80310480(s32, s32, s32, void *, void *);
+__declspec(noinline) s32 NANDWriteAsync(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, T_fn_80347320_arg4 *arg4) {
+    M2C_UNK ISFS_WriteAsync(s32, s32, s32, void *, void *);
     s32 nandConvertErrorCode();
     s32 nandIsInitialized(void);
-    M2C_UNK fn_80348A00();
+    M2C_UNK nandCallback();
 
     if (nandIsInitialized() == 0) {
         return -0x80;
     }
     arg4->f4 = arg3;
-    fn_80310480(*arg0, arg1, arg2, (void *) fn_80348A00, arg4);
+    ISFS_WriteAsync(*arg0, arg1, arg2, (void *) nandCallback, arg4);
     return nandConvertErrorCode();
 }
 
-s32 fn_803473A0(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, T_fn_803473A0_arg4 *arg4) {
+s32 NANDSeekAsync(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, T_fn_803473A0_arg4 *arg4) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized();
-    s32 fn_80310300(s32, s32, s32, void *, void *);
-    M2C_UNK fn_80348A00();
+    s32 ISFS_SeekAsync(s32, s32, s32, void *, void *);
+    M2C_UNK nandCallback();
     s32 var_r5;
     s32 temp;
 
@@ -357,20 +357,20 @@ s32 fn_803473A0(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, T_fn_803473A0_arg4 *arg
         var_r5 = 2;
         break;
     }
-    return nandConvertErrorCode(fn_80310300(temp, arg1, var_r5, (void *) fn_80348A00, arg4));
+    return nandConvertErrorCode(ISFS_SeekAsync(temp, arg1, var_r5, (void *) nandCallback, arg4));
 }
 
 typedef struct T_fn_80347450_arg4 {
     u8 pad0[0x4];
     void * f4;
 } T_fn_80347450_arg4;
-__declspec(noinline) s32 fn_80347450(void *arg0, s32 arg1, s32 arg2, void *arg3, T_fn_80347450_arg4 *arg4) {
+__declspec(noinline) s32 NANDPrivateCreateDirAsync(void *arg0, s32 arg1, s32 arg2, void *arg3, T_fn_80347450_arg4 *arg4) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized(void);
     void nandGenerateAbsPath(char *, const char *);
-    void fn_803477E0(s32, s32 *, s32 *, s32 *);
-    s32 fn_8030F420(const char *, s32, s32, s32, s32, void *, void *);
-    M2C_UNK fn_80348A00();
+    void nandSplitPerm(s32, s32 *, s32 *, s32 *);
+    s32 ISFS_CreateDirAsync(const char *, s32, s32, s32, s32, void *, void *);
+    M2C_UNK nandCallback();
 
     if (nandIsInitialized() == 0) {
         return -0x80;
@@ -391,56 +391,56 @@ __declspec(noinline) s32 fn_80347450(void *arg0, s32 arg1, s32 arg2, void *arg3,
             owner = 0;
             group = 0;
             other = 0;
-            fn_803477E0(arg1, &owner, &group, &other);
-            rc = fn_8030F420(path, arg2, owner, group, other, (void *) fn_80348A00, arg4);
+            nandSplitPerm(arg1, &owner, &group, &other);
+            rc = ISFS_CreateDirAsync(path, arg2, owner, group, other, (void *) nandCallback, arg4);
         }
         return nandConvertErrorCode(rc);
     }
 }
 
-s32 fn_80347550(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4) {
+s32 nandMove(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4) {
     void nandGenerateAbsPath(char *, const char *);
-    void fn_803482B0(char *, const char *);
-    s32 fn_8021C530(const char *, const char *);
-    s32 fn_8021C4B8(char *, const char *);
+    void nandGetRelativeName(char *, const char *);
+    s32 strcmp(const char *, const char *);
+    s32 strcat(char *, const char *);
     int sprintf(char *, const char *, ...);
     s32 nandIsPrivatePath(const char *);
-    s32 fn_8030FD30(const char *, const char *, void *, void *);
-    s32 fn_8030FC20(const char *, const char *);
-    extern M2C_UNK fn_80348A00();
+    s32 ISFS_RenameAsync(const char *, const char *, void *, void *);
+    s32 ISFS_Rename(const char *, const char *);
+    extern M2C_UNK nandCallback();
     char path[64] = "";
     char path2[64] = "";
     char name[13] = "";
 
     nandGenerateAbsPath(path, arg0);
-    fn_803482B0(name, path);
+    nandGetRelativeName(name, path);
     nandGenerateAbsPath(path2, arg1);
-    if (fn_8021C530(path2, "/") == 0) {
+    if (strcmp(path2, "/") == 0) {
         sprintf(path2, "/%s", name);
     } else {
-        fn_8021C4B8(path2, "/");
-        fn_8021C4B8(path2, name);
+        strcat(path2, "/");
+        strcat(path2, name);
     }
     if (arg4 == 0 && (nandIsPrivatePath(path) != 0 || nandIsPrivatePath(path2) != 0)) {
         return -0x66;
     }
     if (arg3 != 0) {
-        return fn_8030FD30(path, path2, (void *) fn_80348A00, arg2);
+        return ISFS_RenameAsync(path, path2, (void *) nandCallback, arg2);
     }
-    return fn_8030FC20(path, path2);
+    return ISFS_Rename(path, path2);
 }
 
-s32 fn_80347700(s32 arg0, s32 arg1, s32 arg2, T_fn_80347700_arg3 *arg3) {
+s32 NANDMoveAsync(s32 arg0, s32 arg1, s32 arg2, T_fn_80347700_arg3 *arg3) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized();
     if (nandIsInitialized() == 0) {
         return -0x80;
     }
     arg3->f4 = arg2;
-    return nandConvertErrorCode(fn_80347550((void *) arg0, (void *) arg1, arg3, 1, 0));
+    return nandConvertErrorCode(nandMove((void *) arg0, (void *) arg1, arg3, 1, 0));
 }
 
-void fn_80347780(u8 *arg0, u32 arg1, u32 arg2, u32 arg3) {
+void nandComposePerm(u8 *arg0, u32 arg1, u32 arg2, u32 arg3) {
     s32 var_r7;
 
     var_r7 = 0;
@@ -465,7 +465,7 @@ void fn_80347780(u8 *arg0, u32 arg1, u32 arg2, u32 arg3) {
     *arg0 = var_r7;
 }
 
-void fn_803477E0(s32 arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
+void nandSplitPerm(s32 arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
     *arg1 = 0;
     *arg2 = 0;
     *arg3 = 0;
@@ -489,27 +489,27 @@ void fn_803477E0(s32 arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
     }
 }
 
-s32 fn_80347870(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
+s32 nandGetStatus(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     void nandGenerateAbsPath(char *, const char *);
-    s32 fn_803484D0(const char *);
-    s32 fn_8030F930(const char *, void *, void *, void *, void *, void *, void *, void *, void *);
-    s32 fn_8030F7D0(const char *, void *, void *, u32 *, u32 *, u32 *, u32 *);
-    void fn_803479D0(s32, void *);
+    s32 nandIsUnderPrivatePath(const char *);
+    s32 ISFS_GetAttrAsync(const char *, void *, void *, void *, void *, void *, void *, void *, void *);
+    s32 ISFS_GetAttr(const char *, void *, void *, u32 *, u32 *, u32 *, u32 *);
+    void nandGetStatusCallback(s32, void *);
     char path[64] = "";
 
     nandGenerateAbsPath(path, arg0);
-    if (arg4 == 0 && fn_803484D0(path) != 0) {
+    if (arg4 == 0 && nandIsUnderPrivatePath(path) != 0) {
         return -0x66;
     }
     if (arg3 != 0) {
-        return fn_8030F930(path, arg1, (u8 *) arg1 + 4, (u8 *) arg2 + 0x20, (u8 *) arg2 + 0x24, (u8 *) arg2 + 0x28, (u8 *) arg2 + 0x2C, (void *) fn_803479D0, (void *) arg2);
+        return ISFS_GetAttrAsync(path, arg1, (u8 *) arg1 + 4, (u8 *) arg2 + 0x20, (u8 *) arg2 + 0x24, (u8 *) arg2 + 0x28, (u8 *) arg2 + 0x2C, (void *) nandGetStatusCallback, (void *) arg2);
     } else {
         u32 a = 0, b = 0, c = 0, d = 0;
         s32 ret;
 
-        ret = fn_8030F7D0(path, arg1, (u8 *) arg1 + 4, &a, &b, &c, &d);
+        ret = ISFS_GetAttr(path, arg1, (u8 *) arg1 + 4, &a, &b, &c, &d);
         if (ret == 0) {
-            fn_80347780((u8 *) arg1 + 7, b, c, d);
+            nandComposePerm((u8 *) arg1 + 7, b, c, d);
             ((u8 *) arg1)[6] = a;
         }
         return ret;
@@ -520,15 +520,15 @@ typedef struct T_fn_803479D0_arg1_2 {
     u8 pad0[0x4];
     void (*f4)(s32, void *);
 } T_fn_803479D0_arg1_2;
-void fn_803479D0(s32 arg0, void *arg1) {
+void nandGetStatusCallback(s32 arg0, void *arg1) {
     s32 nandConvertErrorCode();
-    void fn_80347780(u8 *, u32, u32, u32);
+    void nandComposePerm(u8 *, u32, u32, u32);
     u8 *temp_r3;
 
     if (arg0 == 0) {
         temp_r3 = ((T_fn_803479D0_arg1 *)arg1)->f14;
         temp_r3[6] = ((T_fn_803479D0_arg1 *)arg1)->f20;
-        fn_80347780(temp_r3 + 7, ((T_fn_803479D0_arg1 *)arg1)->f24, ((T_fn_803479D0_arg1 *)arg1)->f28, ((T_fn_803479D0_arg1 *)arg1)->f2C);
+        nandComposePerm(temp_r3 + 7, ((T_fn_803479D0_arg1 *)arg1)->f24, ((T_fn_803479D0_arg1 *)arg1)->f28, ((T_fn_803479D0_arg1 *)arg1)->f2C);
     }
     ((T_fn_803479D0_arg1_2 *)arg1)->f4(nandConvertErrorCode(arg0), arg1);
 }
@@ -536,45 +536,45 @@ void fn_803479D0(s32 arg0, void *arg1) {
 s32 NANDPrivateGetStatus(void *arg0, void *arg1) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized();
-    s32 fn_80347870(void *, void *, s32, s32, s32);
+    s32 nandGetStatus(void *, void *, s32, s32, s32);
 
     if (nandIsInitialized() != 0) {
-        return nandConvertErrorCode(fn_80347870(arg0, arg1, 0, 0, 1));
+        return nandConvertErrorCode(nandGetStatus(arg0, arg1, 0, 0, 1));
     }
     return -0x80;
 }
 
-s32 fn_80347AC0(void *arg0, void *arg1, s32 arg2, T_fn_80347AC0_arg3 *arg3) {
+s32 NANDGetStatusAsync(void *arg0, void *arg1, s32 arg2, T_fn_80347AC0_arg3 *arg3) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized();
-    s32 fn_80347870(void *, void *, s32, s32, s32);
+    s32 nandGetStatus(void *, void *, s32, s32, s32);
 
     if (nandIsInitialized() == 0) {
         return -0x80;
     }
     arg3->f4 = arg2;
     arg3->f14 = arg1;
-    return nandConvertErrorCode(fn_80347870(arg0, arg1, (s32) arg3, 1, 0));
+    return nandConvertErrorCode(nandGetStatus(arg0, arg1, (s32) arg3, 1, 0));
 }
 
-s32 fn_80347B50(void *arg0, void *arg1, s32 arg2, T_fn_80347B50_arg3 *arg3) {
+s32 NANDPrivateGetStatusAsync(void *arg0, void *arg1, s32 arg2, T_fn_80347B50_arg3 *arg3) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized();
-    s32 fn_80347870(void *, void *, s32, s32, s32);
+    s32 nandGetStatus(void *, void *, s32, s32, s32);
 
     if (nandIsInitialized() == 0) {
         return -0x80;
     }
     arg3->f4 = arg2;
     arg3->f14 = arg1;
-    return nandConvertErrorCode(fn_80347870(arg0, arg1, (s32) arg3, 1, 1));
+    return nandConvertErrorCode(nandGetStatus(arg0, arg1, (s32) arg3, 1, 1));
 }
 
-void fn_803482B0(char *dst, const char *path);
+void nandGetRelativeName(char *dst, const char *path);
 
 s32 nandIsPrivatePath(const char *path);
 
-s32 fn_803484D0(const char *path);
+s32 nandIsUnderPrivatePath(const char *path);
 
 s32 nandIsInitialized(void);
 
@@ -582,7 +582,7 @@ s32 nandConvertErrorCode(s32 arg0);
 
 void nandGenerateAbsPath(char *absPath, const char *path);
 
-M2C_UNK fn_80348A00(s32 arg0, void *arg1);
+M2C_UNK nandCallback(s32 arg0, void *arg1);
 
 void (*OSSetErrorHandler(u16 error, void (*handler)(u16,void*,...)))(u16,void*,...);
 

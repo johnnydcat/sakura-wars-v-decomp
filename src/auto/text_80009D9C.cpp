@@ -243,7 +243,7 @@ struct DelObj4 {
 };
 struct DelObjC { u8 pad[0xC]; virtual ~DelObjC(); };
 void fn_8000AFF4(Obj803DCDA0 *);
-void fn_80354900(s64);
+void OSSleepTicks(s64);
 s32 fn_800BE548(s32,s32);
 s32 fn_80020690(s32,s32,s32);
 M2C_UNK fn_80010E90(void *,s32);
@@ -932,7 +932,7 @@ DelObj4 *entry;
 arg0->f18|=0x80000000;
 if(((T_fn_8000AFF4_arg0 *)arg0)->f38==4 && arg0->f7C) {
 while(!fn_80020690(arg0->f64,fn_800BE548(((T_fn_8000AFF4_arg0 *)arg0)->f54,1),0)) {
-fn_80354900((s64)((*(u32 *)0x800000F8/4)/125000)*5/8);
+OSSleepTicks((s64)((*(u32 *)0x800000F8/4)/125000)*5/8);
 }
 }
 obj=((Vfn_8000AFF4_arg0 *)arg0)->f4C;

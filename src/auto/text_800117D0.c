@@ -243,12 +243,12 @@ void fn_800119BC(void);
 void fn_800119BC(void) {
     s32 fn_800193A4();
     void fn_80019518();
-    M2C_UNK fn_8031B9B0();
+    M2C_UNK HBMStartBlackOut();
     extern s32 lbl_8056FCD8;
 
     if (lbl_8056FCD8 == 0) {
         if (fn_800193A4() != 0) {
-            fn_8031B9B0();
+            HBMStartBlackOut();
         } else {
             fn_80019518();
             lbl_8056FCD8 = 1;
@@ -272,8 +272,8 @@ void fn_80011A1C(void);
 void fn_80011A1C(void);
 #pragma cplusplus reset
 void fn_80011A1C(void) {
-    M2C_UNK fn_80355070(void (*)(void));
-    M2C_UNK fn_80355160(void (*)(void));
+    M2C_UNK OSSetResetCallback(void (*)(void));
+    M2C_UNK OSSetPowerCallback(void (*)(void));
     void fn_800119BC(void);
     void fn_80011A04(void);
     extern s32 lbl_8056FCD8;
@@ -285,8 +285,8 @@ void fn_80011A1C(void) {
     lbl_8056FCDC = 0;
     lbl_8056FCE0 = 0;
     lbl_8056FCE8 = 0;
-    fn_80355070(fn_800119BC);
-    fn_80355160(fn_80011A04);
+    OSSetResetCallback(fn_800119BC);
+    OSSetPowerCallback(fn_80011A04);
 }
 
 void fn_80011A64(void);
@@ -296,12 +296,12 @@ void fn_80011A64(void);
 #pragma cplusplus reset
 void fn_80011A64(void) {
     M2C_UNK fn_80011B58();
-    M2C_UNK fn_80352120(s32);
+    M2C_UNK OSRestart(s32);
     extern s32 lbl_8056FCD8;
     extern s32 lbl_8056FCE8;
     if (((s32) lbl_8056FCD8 != 0) && ((s32) lbl_8056FCE8 == 0)) {
         fn_80011B58();
-        fn_80352120(0);
+        OSRestart(0);
     }
 }
 
@@ -311,13 +311,13 @@ void fn_80011AA4(void);
 void fn_80011AA4(void);
 #pragma cplusplus reset
 void fn_80011AA4(void) {
-    M2C_UNK fn_80352000();
+    M2C_UNK OSShutdownSystem();
     M2C_UNK fn_80011B58();
     extern s32 lbl_8056FCDC;
     extern s32 lbl_8056FCE8;
     if (((s32) lbl_8056FCDC != 0) && ((s32) lbl_8056FCE8 == 0)) {
         fn_80011B58();
-        fn_80352000();
+        OSShutdownSystem();
     }
 }
 
@@ -344,40 +344,40 @@ void fn_80011B1C(void);
 #pragma cplusplus reset
 void fn_80011B1C(void) {
     M2C_UNK fn_80011B58();
-    M2C_UNK fn_803524D0();
+    M2C_UNK OSReturnToDataManager();
     extern s32 lbl_8056FCE4;
     extern s32 lbl_8056FCE8;
     if (((s32) lbl_8056FCE4 != 0) && ((s32) lbl_8056FCE8 == 0)) {
         fn_80011B58();
-        fn_803524D0();
+        OSReturnToDataManager();
     }
 }
 #pragma cplusplus off
 M2C_UNK fn_80011B58();
 #pragma cplusplus reset
 M2C_UNK fn_80011B58() {
-    void fn_80313320(void);
+    void GXDrawDone(void);
     void VISetBlack(s32);
     void VIFlush(void);
     void VIWaitForRetrace(void);
-    s32 fn_802939F0(void);
-    void fn_802946E0(void);
-    void fn_802A7A50(void);
-    void fn_8035A520(void);
+    s32 GetInstance__Q44nw4r3snd6detail9AxManagerFv(void);
+    void PrepareReset__Q44nw4r3snd6detail9AxManagerFv(void);
+    void WaitForResetReady__Q34nw4r3snd11SoundSystemFv(void);
+    void AXQuit(void);
     s32 var_r31;
 
-    fn_80313320();
+    GXDrawDone();
     VISetBlack(1);
     VIFlush();
     VIWaitForRetrace();
-    fn_802939F0();
-    fn_802946E0();
-    fn_802A7A50();
+    GetInstance__Q44nw4r3snd6detail9AxManagerFv();
+    PrepareReset__Q44nw4r3snd6detail9AxManagerFv();
+    WaitForResetReady__Q34nw4r3snd11SoundSystemFv();
     for (var_r31 = 0; var_r31 < 4; var_r31++) {
-        fn_802C3350(var_r31, 0);
+        WPADControlMotor(var_r31, 0);
     }
-    fn_802D3430(0);
-    fn_8035A520();
+    AIRegisterDMACallback(0);
+    AXQuit();
 }
 
 void fn_80011BC4(s32 arg0);

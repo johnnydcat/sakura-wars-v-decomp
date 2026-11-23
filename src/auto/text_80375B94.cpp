@@ -84,7 +84,7 @@ void *fn_8037CF7C(s32,s32);
 s32 fn_80375B94(Init75B94 *arg0,s32 arg1) {
 void *fn_8000D760(s32); void *fn_80375F08(Obj804393E8 *); M2C_UNK fn_8037EEDC(void *,s32,s32);
 M2C_UNK fn_80379EB8(void *,...); M2C_UNK strcpy(void *,s32);
-void fn_803814D0(void *,s32,s32,s32); void fn_8022CDB0(void); void fn_80375EE8(void *,s32); void fn_80249358(void (*)(void *,s32),s32); void fn_8022FEB0(s32);
+void fn_803814D0(void *,s32,s32,s32); void ADXT_Init(void); void fn_80375EE8(void *,s32); void fn_80249358(void (*)(void *,s32),s32); void fn_8022FEB0(s32);
 void *fn_8037CF7C(s32,s32); void fn_8028C410(void *); void fn_80229AA0(s32); void fn_803760F8(void);
 struct {s32 n,m,k; void *memory;} cfg;
 
@@ -106,7 +106,7 @@ init75B94.k=arg0->k;
 init75B94.flags=arg0->flags;
 if(arg0->a) {strcpy((char *)lbl_80510450,(s32)arg0->a); a=(char *)lbl_80510450;}
 if(arg0->b) {strcpy((char *)lbl_80510550,(s32)arg0->b); b=(char *)lbl_80510550;}
-fn_803814D0(a,(s32)b,arg1,arg0->flags); fn_8022CDB0(); fn_80249358(fn_80375EE8,0); fn_8022FEB0(-1);
+fn_803814D0(a,(s32)b,arg1,arg0->flags); ADXT_Init(); fn_80249358(fn_80375EE8,0); fn_8022FEB0(-1);
 if(arg0->enabled) {
 n=arg0->n; cfg.n=n; m=arg0->m; cfg.m=m; k=arg0->k; cfg.k=k;
 if(arg0->memory) {cfg.memory=arg0->memory; lbl_80570A5C=1;}
@@ -121,14 +121,14 @@ lbl_80570A58=1; lbl_8056FAC0=arg1; return 1;
 }
 #pragma global_optimizer reset
 
-void fn_8022CEE0(void);
+void ADXT_Finish(void);
 void fn_80249608(void);
 void fn_80229AB8(void);
 void fn_8028B574(void);
 
 void fn_80375DD0(void) {
     if (lbl_80570A58 != 0) {
-        fn_8022CEE0();
+        ADXT_Finish();
         if (lbl_8056FAC0 != 0) {
             fn_80249608();
         }

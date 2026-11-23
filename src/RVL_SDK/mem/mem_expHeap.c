@@ -1,13 +1,4 @@
 /* mem_expHeap.c: SMG decomp (Petari) source, updated to this SDK (useMarginOfAlign check, MEMFreeToExpHeap order). */
-#define AllocUsedBlockFromFreeBlock_ fn_80341B00
-#define AllocFromHead_ fn_80341D30
-#define AllocFromTail_ fn_80341E10
-#define RecycleRegion_ fn_80341EE0
-#define MEMCreateExpHeapEx fn_80342050
-#define MEMDestroyExpHeap fn_80342100
-#define MEMAllocFromExpHeapEx fn_80342130
-#define MEMFreeToExpHeap fn_803421E0
-#define MEMGetAllocatableSizeForExpHeapEx fn_803422B0
 #include "revolution/mem/expHeap.h"
 
 #define FillFreeMemory(pHeapHd, address, size) ((void)0)

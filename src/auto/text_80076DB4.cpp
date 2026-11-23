@@ -678,7 +678,7 @@ obj=(T_fn_80077FC4_obj *)sp8; if(obj != NULL) { if(--obj->f8==0) fn_8037D0E8(obj
 
 s32 fn_8007816C(s32 arg0) {
     u32 fn_8000D5CC();
-    s32 fn_8028BB6C(void *);
+    s32 ROFS_IsExistFile(void *);
     M2C_UNK fn_8037D0E8(void *, s32);
     M2C_UNK fn_803AC664(void **, char *, ...);
     extern char lbl_8056F050[7];
@@ -692,7 +692,7 @@ s32 fn_8007816C(s32 arg0) {
     }
     sp8 = NULL;
     fn_803AC664(&sp8, lbl_8056F050, arg0);
-    if (fn_8028BB6C(sp8 != NULL ? (char *) sp8 + 0xC : lbl_8056FC10) != 0) {
+    if (ROFS_IsExistFile(sp8 != NULL ? (char *) sp8 + 0xC : lbl_8056FC10) != 0) {
         obj = (T_fn_8007816C_obj *)sp8;
         if (obj != NULL) {
             count = obj->f8 - 1;

@@ -1,8 +1,6 @@
 /* Wii SDK: 0x80358DA0 to 0x803590F8. From the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0);
    identical code here (every function in it matches). */
 /* names this game's symbols.txt has for these functions */
-#define SCGetProductArea fn_80359270
-#define SCReplaceU8Item fn_80358690
 #include "revolution/sc.h"
 
 u8 SCGetAspectRatio(void) {
@@ -19,22 +17,7 @@ u8 SCGetAspectRatio(void) {
     return ratio;
 }
 
-s8 SCGetDisplayOffsetH(void) {
-    s8 offset;
-
-    if (!SCFindS8Item(&offset, 5)) {
-        offset = 0;
-    } else {
-        if (offset < -32) {
-            offset = -32;
-        } else if (offset > 32) {
-            offset = 32;
-        }
-    }
-
-    offset &= ~1;
-    return offset;
-}
+/* SCGetDisplayOffsetH: this SDK's version is in text_80358D10.c (this copy was dead-stripped) */
 
 u8 SCGetEuRgb60Mode(void) {
     u8 mode;
@@ -50,9 +33,7 @@ u8 SCGetEuRgb60Mode(void) {
     return mode;
 }
 
-BOOL SCGetIdleMode(SCIdleModeInfo* info) {
-    return SCFindByteArrayItem(info, sizeof(*info), 9);
-}
+/* SCGetIdleMode: this SDK's version is in text_80358D10.c (this copy was dead-stripped) */
 
 u8 SCGetLanguage(void) {
     u8 lang;

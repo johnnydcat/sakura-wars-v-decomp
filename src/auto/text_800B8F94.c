@@ -1489,7 +1489,7 @@ f32 fn_800BB44C(Obj803EC724 *arg0, u8 **arg1) {
     
     extern s32 lbl_8056FE78;
     extern u8 lbl_80439F78[];
-    s32 fn_8021C530(void *, void *);
+    s32 strcmp(void *, void *);
     void fn_803AD000(void *);
     void fn_803AD01C(void *, s32);
     void fn_803AD05C(void *, void *);
@@ -1552,7 +1552,7 @@ f32 fn_800BB44C(Obj803EC724 *arg0, u8 **arg1) {
         }
         fn_803AD0C0(&it);
         while (it.state != 2) {
-            if (fn_8021C530(it.name, buf) == 0) {
+            if (strcmp(it.name, buf) == 0) {
                 total -= adv + prev;
                 break;
             }

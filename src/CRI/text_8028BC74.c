@@ -278,9 +278,9 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
 
-s32 fn_80230D1C(void *arg0);
+s32 ADXT_GetStat(void *arg0);
 
-void fn_802316D0(void *arg0,s32 arg1);
+void ADXT_SetSvrFreq(void *arg0,s32 arg1);
 
 void fn_80249918(void *arg0, s32 arg1, void *arg2);
 
@@ -298,8 +298,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -347,8 +347,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
 }
 
 static inline s32 criIsReady8026E334(void *arg0) {
-    s32 fn_80230D1C(void *);
-    return fn_80230D1C(arg0) == 3;
+    s32 ADXT_GetStat(void *);
+    return ADXT_GetStat(arg0) == 3;
 }
 static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_8027E748(s32, s32);
@@ -360,8 +360,8 @@ static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -410,7 +410,7 @@ mid:
     r = fn_8027E748((s32)arg0, 0x1B);
     if (vt->f44 != r) {
         vt->f44 = r;
-        fn_802316D0(h, r);
+        ADXT_SetSvrFreq(h, r);
     }
     return result.value;
 }
@@ -461,7 +461,7 @@ s32 fn_8028ADD4(void *arg0, u32 arg1);
 
 void fn_8028AE84(void *arg0);
 
-s32 fn_8028B088(void *h, s32 arg1, s32 arg2);
+s32 RFHN_ReqRdG(void *h, s32 arg1, s32 arg2);
 
 s32 fn_8028B55C(s32 arg0);
 
@@ -518,7 +518,7 @@ return 1;
 u8 *fn_8028BF1C(s32 arg0, s32 arg1) {
  extern void *lbl_80570108;
  extern u8 lbl_803D2B50[];
- s32 fn_8021C530(const s8 *, s32);
+ s32 strcmp(const s8 *, s32);
  u8 *cur;
  s32 i;
  s32 n;
@@ -532,7 +532,7 @@ u8 *fn_8028BF1C(s32 arg0, s32 arg1) {
   } else {
    return NULL;
   }
- } else if (fn_8021C530((const s8 *)arg0, (s32)lbl_803D2B50) == 0) {
+ } else if (strcmp((const s8 *)arg0, (s32)lbl_803D2B50) == 0) {
   p = ((u8 *)((T_lbl_80570108 *)lbl_80570108)->f2C);
   if (p == NULL) arg0 = 0; else arg0 = (s32)(p + 0x16);
   if (arg0 == 0) return NULL;
@@ -541,7 +541,7 @@ u8 *fn_8028BF1C(s32 arg0, s32 arg1) {
  base = ((u8 *)((T_lbl_80570108 *)lbl_80570108)->f28);
  n = ((T_lbl_80570108 *)lbl_80570108)->f8;
  for (cur = base; i < n; cur += 0x34, i++) {
-  if (fn_8021C530((const s8 *)arg0, (s32)(cur + 0x16)) == 0) return base + i * 0x34;
+  if (strcmp((const s8 *)arg0, (s32)(cur + 0x16)) == 0) return base + i * 0x34;
  }
  return NULL;
 }
@@ -618,18 +618,18 @@ typedef struct T8028C220_a {
     s32 f70[1];
 } T8028C220_a;
 s32 fn_8028C220(void *arg0, void *arg1, void *arg2, s32 *arg3) {
-s32 fn_8028F9B0(void *, s32, s32, s32 *);
+s32 RFMAI_ReadWG(void *, s32, s32, s32 *);
 M2C_UNK fn_80292A0C(s32 *, s32, void *);
 extern void *lbl_80570108;
 s32 handle; s32 status; s32 result; s32 *ctx;
 ctx=((s32 *)((T_lbl_80570108 *)lbl_80570108)->f48);
-result=fn_8028F9B0(arg0,0,1,ctx);
+result=RFMAI_ReadWG(arg0,0,1,ctx);
 if(result!=1) { if(result==0) result=-0xCF; return result; }
 if(fn_802896F8(ctx,arg1)!=0) return -0x69;
 handle=((T8028C220_a *)arg1)->f70[((T_fn_8028C220_arg1 *)arg1)->f68];
 ((S80289F34 *)arg0)->f20=((T_fn_8028C220_arg1 *)arg1)->f14;
 fn_80292A0C(ctx,*arg3,(u8 *)arg0+0x24);
-result=fn_8028F9B0(arg0,handle,1,ctx);
+result=RFMAI_ReadWG(arg0,handle,1,ctx);
 if(result!=1) { if(result==0) result=-0xCF; return result; }
 status=fn_802897BC(ctx,arg2);
 result=0;
@@ -783,7 +783,7 @@ lbl_80570108 = NULL;
 }
 }
 
-s32 fn_8028C868(s32 arg0) {
+s32 RFMAI_SetPfsFuncTblG(s32 arg0) {
 extern void *lbl_80570108;
 extern s32 lbl_8057010C;
 extern u8 lbl_803D2B50[];
@@ -805,8 +805,8 @@ fn_80291C20(arg0);
 return 0;
 }
 
-s32 fn_8028C934(s32 arg0,s32 arg1,s32 arg2) {
-s32 fn_8021C530(const s8*,s32); s32 fn_8028CABC(s32,s32,s32*);
+s32 RFMAI_MountG(s32 arg0,s32 arg1,s32 arg2) {
+s32 strcmp(const s8*,s32); s32 fn_8028CABC(s32,s32,s32*);
 extern s32 lbl_8057010C; extern u8 lbl_803D2B50[]; extern void *lbl_80570108;
 if(!arg0 || !arg1 || !arg2) {const u8 *a=lbl_803D2B50+0x32; const u8 *b=lbl_803D2B50+0x1A;
 if(!lbl_80570108){lbl_8057010C=-203;return -203;}
@@ -814,7 +814,7 @@ if(((T_lbl_80570108 *)lbl_80570108)->f40) {
 fn_80249940((s32)lbl_8048A910,256,(s32)(lbl_803D2B50+0x25),-100,a,b,993);
 ((void (*)(s32,void *,s32))((void *)((T_lbl_80570108 *)lbl_80570108)->f40))(((T_lbl_80570108 *)lbl_80570108)->f44,lbl_8048A910,-100);
 }lbl_8057010C=-100;return -100;}
-if(fn_8021C530((const s8*)arg0,(s32)lbl_803D2B50)==0) {const u8 *a=lbl_803D2B50+0x32; const u8 *b=lbl_803D2B50+0x1A;
+if(strcmp((const s8*)arg0,(s32)lbl_803D2B50)==0) {const u8 *a=lbl_803D2B50+0x32; const u8 *b=lbl_803D2B50+0x1A;
 if(!lbl_80570108){lbl_8057010C=-203;return -203;}
 if(((T_lbl_80570108 *)lbl_80570108)->f40) {
 fn_80249940((s32)lbl_8048A910,256,(s32)(lbl_803D2B50+0x25),-103,a,b,997);
@@ -832,9 +832,9 @@ s32 fn_8028CABC(s32 arg0, s32 arg1, s32 *arg2) {
     extern u8 lbl_803D2B50[];
     extern void *lbl_80570108;
     u8 *fn_80290C60(u8 *);
-    s32 fn_80291BC8(void);
+    s32 RFPFS_PfsLock(void);
     void fn_80291C14(void);
-    s32 fn_8028F9B0(void *, s32, s32, s32 *);
+    s32 RFMAI_ReadWG(void *, s32, s32, s32 *);
     s32 fn_80290738(s32, s32, s32 *);
     void fn_802907E8(u8 *, u8 *);
     M2C_UNK fn_80292B24(s32, s32, M2C_UNK, s32, s32, M2C_UNK);
@@ -904,7 +904,7 @@ s32 fn_8028CABC(s32 arg0, s32 arg1, s32 *arg2) {
         lbl_8057010C = -0xC8;
         return -0xC8;
     }
-    dev = fn_80291BC8();
+    dev = RFPFS_PfsLock();
     if (dev != 0) {
         if (obj != NULL) memset(obj, 0, 0x34);
         if (obj == ((void *)((T_lbl_80570108 *)lbl_80570108)->f2C)) ((T_lbl_80570108 *)lbl_80570108)->f2C = NULL;
@@ -957,7 +957,7 @@ s32 fn_8028CABC(s32 arg0, s32 arg1, s32 *arg2) {
     memcpy(obj + 0x2C, sp8 + 0x838, 8);
     n = CriReadOffsetCABC(((S80289F34 *)obj)->f4, ((T_fn_8028CABC_sp8 *)sp8)->f24);
     node = (u8 *) ((T_lbl_80570108 *)lbl_80570108)->f48;
-    tmp = fn_8028F9B0(obj, n, 1, (s32 *) node);
+    tmp = RFMAI_ReadWG(obj, n, 1, (s32 *) node);
     if (tmp != 1) {
         res = NULL;
     } else {
@@ -1067,11 +1067,11 @@ checked_magic:;
 }
 #pragma opt_propagation reset
 
-s32 fn_8028D5F8(s32);
+s32 getVolume(s32);
 
-s32 fn_8028D4A0(s32 arg0) { s32 fn_8021C530(const s8*,s32); extern s32 lbl_8057010C; extern u8 lbl_803D2B50[]; extern void *lbl_80570108; if(!arg0) { const u8 *a=lbl_803D2B50+0xAB; const u8 *b=lbl_803D2B50+0x1A; if(!lbl_80570108) { lbl_8057010C=-203; return -203; } if(((T_lbl_80570108 *)lbl_80570108)->f40) { fn_80249940((s32)lbl_8048A910,256,(s32)(lbl_803D2B50+0x25),-100,a,b,1179); ((void (*)(s32,void *,s32))((void *)((T_lbl_80570108 *)lbl_80570108)->f40))(((T_lbl_80570108 *)lbl_80570108)->f44,lbl_8048A910,-100); } lbl_8057010C=-100; return -100; } if(fn_8021C530((const s8*)arg0,(s32)lbl_803D2B50)==0) { const u8 *a=lbl_803D2B50+0xAB; const u8 *b=lbl_803D2B50+0x1A; if(!lbl_80570108) { lbl_8057010C=-203; return -203; } if(((T_lbl_80570108 *)lbl_80570108)->f40) { fn_80249940((s32)lbl_8048A910,256,(s32)(lbl_803D2B50+0x25),-103,a,b,1184); ((void (*)(s32,void *,s32))((void *)((T_lbl_80570108 *)lbl_80570108)->f40))(((T_lbl_80570108 *)lbl_80570108)->f44,lbl_8048A910,-103); } lbl_8057010C=-103; return -103; } return fn_8028D5F8(arg0); }
+s32 RFMAI_UnMountG(s32 arg0) { s32 strcmp(const s8*,s32); extern s32 lbl_8057010C; extern u8 lbl_803D2B50[]; extern void *lbl_80570108; if(!arg0) { const u8 *a=lbl_803D2B50+0xAB; const u8 *b=lbl_803D2B50+0x1A; if(!lbl_80570108) { lbl_8057010C=-203; return -203; } if(((T_lbl_80570108 *)lbl_80570108)->f40) { fn_80249940((s32)lbl_8048A910,256,(s32)(lbl_803D2B50+0x25),-100,a,b,1179); ((void (*)(s32,void *,s32))((void *)((T_lbl_80570108 *)lbl_80570108)->f40))(((T_lbl_80570108 *)lbl_80570108)->f44,lbl_8048A910,-100); } lbl_8057010C=-100; return -100; } if(strcmp((const s8*)arg0,(s32)lbl_803D2B50)==0) { const u8 *a=lbl_803D2B50+0xAB; const u8 *b=lbl_803D2B50+0x1A; if(!lbl_80570108) { lbl_8057010C=-203; return -203; } if(((T_lbl_80570108 *)lbl_80570108)->f40) { fn_80249940((s32)lbl_8048A910,256,(s32)(lbl_803D2B50+0x25),-103,a,b,1184); ((void (*)(s32,void *,s32))((void *)((T_lbl_80570108 *)lbl_80570108)->f40))(((T_lbl_80570108 *)lbl_80570108)->f44,lbl_8048A910,-103); } lbl_8057010C=-103; return -103; } return getVolume(arg0); }
 
-s32 fn_8028D5F8(s32 arg0) {
+s32 getVolume(s32 arg0) {
 extern void *lbl_80570108;
 extern s32 lbl_8057010C;
 extern u8 lbl_803D2B50[];
@@ -1112,8 +1112,8 @@ typedef struct T8028D764_lbl_80570108 {
     u8 p0[0x2C];
     u8 *f2C;
 } T8028D764_lbl_80570108;
-s32 fn_8028D764(s32 arg0) {
-    s32 fn_8021C530(const s8 *, s32);
+s32 RFMAI_SetDefVolumeG(s32 arg0) {
+    s32 strcmp(const s8 *, s32);
     u8 *fn_8028BF1C(s32, s32);
     extern s32 lbl_8057010C;
     extern u8 lbl_803D2B50[];
@@ -1131,7 +1131,7 @@ s32 fn_8028D764(s32 arg0) {
         lbl_8057010C = -100;
         return -100;
     }
-    if (fn_8021C530((const s8 *) arg0, (s32) lbl_803D2B50) == 0) {
+    if (strcmp((const s8 *) arg0, (s32) lbl_803D2B50) == 0) {
         const u8 *a = lbl_803D2B50 + 0xC4;
         const u8 *b = lbl_803D2B50 + 0x1A;
         if (!lbl_80570108) { lbl_8057010C = -203; return -203; }
@@ -1170,7 +1170,7 @@ u8 *fn_8028D954(void) {
 }
 
 void *fn_8028D974(void *arg0,s32 arg1){
-s32 fn_8021C530(const s8*,s32);
+s32 strcmp(const s8*,s32);
 u8 *fn_8028BF1C(s32,s32);
 extern s32 lbl_8057010C;
 extern u8 lbl_803D2B50[];
@@ -1201,7 +1201,7 @@ fn_80249940((s32)lbl_8048A910,256,(s32)(lbl_803D2B50+0x25),-105,a,b,1284);
 }lbl_8057010C=-105;
 }}return 0;}
 if(!arg1)arg1=((s32)((T_lbl_80570108_f2C *)entry)->f10);
-else if(fn_8021C530((const s8*)lbl_803D2B50+0xE4,arg1+12)&&fn_8021C530((const s8*)entry+0x16,arg1+12)){
+else if(strcmp((const s8*)lbl_803D2B50+0xE4,arg1+12)&&strcmp((const s8*)entry+0x16,arg1+12)){
 {
 const u8 *a=lbl_803D2B50+237,*b=lbl_803D2B50+0x1A;
 if(!lbl_80570108)lbl_8057010C=-203;
@@ -1255,7 +1255,7 @@ fn_80249940((s32)lbl_8048A910,256,(s32)(lbl_803D2B50+0x25),-102,a,b,1339);
 return 0;
 }
 
-void *fn_8028DDD8(s32 arg0,s32 arg1,s32 arg2){
+void *RFMAI_OpenRangeG(s32 arg0,s32 arg1,s32 arg2){
 u8 *fn_8028BF1C(s32,s32);
 extern s32 lbl_8057010C;
 extern u8 lbl_803D2B50[];
@@ -1505,7 +1505,7 @@ s64 fn_8028E6AC(s32 arg0, s32 arg1) {
 s32 fn_8028E734(s32 arg0,s32 arg1,u32 **arg2);
 
 s32 fn_8028E734(s32 arg0,s32 arg1,u32 **arg2){
-s32 fn_8021C530(const s8*,s32);
+s32 strcmp(const s8*,s32);
 u8 *fn_8028BF1C(s32,s32);
 extern s32 lbl_8057010C;
 extern u8 lbl_803D2B50[];
@@ -1534,7 +1534,7 @@ fn_80249940((s32)lbl_8048A910,256,(s32)(lbl_803D2B50+0x25),-105,a,b,0x6AC);
 lbl_8057010C=-105;return -105;
 }
 if(!arg1) arg1=((s32)((T_lbl_80570108_f2C *)p)->f10);
-else if(fn_8021C530((const s8*)(lbl_803D2B50+0xE4),arg1+12)&&fn_8021C530((const s8*)(p+0x16),arg1+12)) {
+else if(strcmp((const s8*)(lbl_803D2B50+0xE4),arg1+12)&&strcmp((const s8*)(p+0x16),arg1+12)) {
 const u8 *a=lbl_803D2B50+0x15D, *b=lbl_803D2B50+0x1A;
 if(!lbl_80570108){lbl_8057010C=-203;return -203;}
 if(((T_lbl_80570108 *)lbl_80570108)->f40){
@@ -1559,7 +1559,7 @@ entries=(u32 *)(arg1+24);
 *arg2+=(n-1)*12;return 0;
 }
 
-s32 fn_8028EA4C(s32 arg0, T_fn_8028EA4C_arg1 *arg1) {
+s32 RFMAI_GetVolumeInfG(s32 arg0, T_fn_8028EA4C_arg1 *arg1) {
 extern void *lbl_80570108;
 extern s32 lbl_8057010C;
 extern u8 lbl_803D2B50[];
@@ -1672,7 +1672,7 @@ s32 fn_8028EB38(void *arg0, void *arg1, s32 arg2) {
 }
 
 s32 fn_8028EFCC(s32 arg0, u8 *arg1) {
-s32 fn_8021C530(const s8 *, s32);
+s32 strcmp(const s8 *, s32);
 u8 *fn_8028BF1C(s32,s32);
 s32 fn_80290738(s32,s32,s32 *);
 extern s32 lbl_8057010C;
@@ -1703,7 +1703,7 @@ lbl_8057010C = -105; return -105;
 }
 fn_80290738(0,0,&mode);
 if (mode==1) { ((T_lbl_80570108_2_f2C *)p)->f10=arg1; return 0; }
-if (fn_8021C530((const s8 *)(lbl_803D2B50+0xE4),(s32)(arg1+0xC)) && fn_8021C530((const s8 *)(p+0x16),(s32)(arg1+0xC))) {
+if (strcmp((const s8 *)(lbl_803D2B50+0xE4),(s32)(arg1+0xC)) && strcmp((const s8 *)(p+0x16),(s32)(arg1+0xC))) {
 const u8 *a = lbl_803D2B50 + 0xED;
 const u8 *b = lbl_803D2B50 + 0x1A;
 if (!lbl_80570108) { lbl_8057010C = -203; return -203; }
@@ -1827,7 +1827,7 @@ lbl_8057010C=-105; return -105;
 return **(s32 **)(p+0x10)-2;
 }
 
-s32 fn_8028F684(s32 arg0,u8 *out,s32 max) {
+s32 RFMAI_GetDirInfG(s32 arg0,u8 *out,s32 max) {
 extern s32 lbl_8057010C;extern u8 lbl_803D2B50[];extern void *lbl_80570108;
 u8 *fn_8028BF1C(s32,s32);
 s32 i,n; u8 *entry,*p; u8 *header;
@@ -1864,9 +1864,9 @@ void fn_8028F994(s32 arg0, s32 arg1) {
     }
 }
 
-s32 fn_8028F9B0(void *arg0,s32 arg1,s32 arg2,s32 *arg3);
+s32 RFMAI_ReadWG(void *arg0,s32 arg1,s32 arg2,s32 *arg3);
 
-s32 fn_8028F9B0(void *arg0,s32 arg1,s32 arg2,s32 *arg3){
+s32 RFMAI_ReadWG(void *arg0,s32 arg1,s32 arg2,s32 *arg3){
 extern s32 lbl_8057010C; extern u8 lbl_803D2B50[]; extern void *lbl_80570108;
 s32 fn_80290738(s32,s32,s32*);
 void *request,*ref; s32 mode,result,error;
@@ -1898,7 +1898,7 @@ fn_80249940((s32)lbl_8048A910,256,(s32)(lbl_803D2B50+0x25),-200,a,b,0x81B);
 }
 lbl_8057010C=-200;return -200;
 }return -200;}
-result=fn_8028B088(request,arg2,(s32)arg3);
+result=RFHN_ReqRdG(request,arg2,(s32)arg3);
 if(result<0){
 fn_8028AE84(((T_lbl_80570108 *)lbl_80570108)->f20);
 fn_80290738(0,2,&mode);
@@ -1987,11 +1987,11 @@ void fn_8028FE8C(u8 *arg0) {
 
 s32 fn_8028FEF0(s32 op,s32 type,s32 *arg2,void *arg3) {
  u32 *src=(u32*)arg2, *dst=(u32*)arg3;
- s64 fn_80215D48(s64,s64);
+ s64 __mod2i(s64,s64);
  if(type==1) {
  s64 a=((s64)dst[1]<<32)+dst[0];
  s64 b=((s64)src[1]<<32)+src[0];
- switch(op) {case 0:a=b;break;case 1:a+=b;break;case 2:a-=b;break;case 3:a*=b;break;case 4:a/=b;break;case 5:a=fn_80215D48(a,b);break;default:return -1;}
+ switch(op) {case 0:a=b;break;case 1:a+=b;break;case 2:a-=b;break;case 3:a*=b;break;case 4:a/=b;break;case 5:a=__mod2i(a,b);break;default:return -1;}
  dst[1]=(u32)a;dst[0]=(u32)(a>>32);
  } else {
  u32 a=dst[0],b;
@@ -2015,7 +2015,7 @@ void fn_802900A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 typedef struct T_fn_802900BC_arg1_2_8028BC74 {
     u8* f0;
 } T_fn_802900BC_arg1_2_8028BC74;
-s32 fn_802900BC(s32 arg0, T_fn_802900BC_arg1_2 *arg1) {
+s32 RFMAI_GetScrambleInfG(s32 arg0, T_fn_802900BC_arg1_2 *arg1) {
 extern s32 lbl_8057010C;
 extern u8 lbl_803D2B50[];
 extern void *lbl_80570108;
@@ -2074,7 +2074,7 @@ tbl+=r-1;
 return 0;
 }
 
-s32 fn_802903D4(s32 arg0, s32 arg1, T_fn_802903D4_arg2 *arg2) {
+s32 RFMAI_CancelScrambleG(s32 arg0, s32 arg1, T_fn_802903D4_arg2 *arg2) {
 M2C_UNK fn_80292B24(s32,s32,M2C_UNK,s32,s32,M2C_UNK);
 extern s32 lbl_8057010C;
 extern u8 lbl_803D2B50[];
@@ -2322,7 +2322,7 @@ void *fn_80290E2C(s32 arg0) {
     return dst;
 }
 
-s32 fn_80291BC8(void);
+s32 RFPFS_PfsLock(void);
 
 void fn_80291C14(void);
 

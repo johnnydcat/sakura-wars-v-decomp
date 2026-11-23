@@ -3,12 +3,10 @@
    the SS decomp (zeldaret_ss src/PowerPC_EABI_Support/Runtime/Src/runtime.c; CC0). These are assembly functions in
    the original runtime as well (compiler helpers with non-ABI register conventions and multiple entry points).
    Adapted: this game's symbols name __constants lbl_803C9760 and the helpers
-   __mod2i/__shl2i/__cvt_sll_flt/__cvt_ull_flt/__cvt_dbl_ull fn_80215D48/fn_80215E54/fn_80215E78/fn_80215F2C/
-   fn_80215FCC (the __mod2i name stays as an entry label: mwcc calls it by that name); __shr2u/__shr2i are not in
+   __mod2i/__shl2i/__cvt_sll_flt/__cvt_ull_flt/__cvt_dbl_ull; __shr2u/__shr2i are not in
    this game's binary (dead-stripped). */
 #include "common.h"
 /* entry points inside __save_fpr/__restore_fpr/__save_gpr/__restore_gpr */
-void __mod2i(void);
 void _savefpr_14(void);
 void _savefpr_15(void);
 void _savefpr_16(void);
@@ -578,10 +576,9 @@ asm unsigned long long __mod2u(unsigned long long dividend, unsigned long long d
        blr
 }
 
-asm s64 fn_80215D48(s64 a, s64 b)
+asm s64 __mod2i(s64 a, s64 b)
 {
 	   nofralloc
-	   entry __mod2i
        
        cmpwi	cr7,r3,0
        bge	cr7,positive1
@@ -664,7 +661,7 @@ positive2:
        blr
 }
 
-asm s32 fn_80215E54(s32 arg0, u32 arg1, s32 arg2) /* __shl2i */
+asm s32 __shl2i(s32 arg0, u32 arg1, s32 arg2) /* __shl2i */
 {
 	nofralloc
 	subfic	r8,r5,32
@@ -678,7 +675,7 @@ asm s32 fn_80215E54(s32 arg0, u32 arg1, s32 arg2) /* __shl2i */
 	blr
 }
 
-asm f32 fn_80215E78(s64 value) /* __cvt_sll_flt */
+asm f32 __cvt_sll_flt(s64 value) /* __cvt_sll_flt */
 {
 #ifdef __MWERKS__ // clang-format off
 	nofralloc
@@ -735,7 +732,7 @@ lbl_80362758:
 }
 
 /* __cvt_ull_flt: the unsigned twin of __cvt_sll_flt (no decomp has it; same routine without the sign steps) */
-asm f32 fn_80215F2C(u32 hi, u32 lo) {
+asm f32 __cvt_ull_flt(u32 hi, u32 lo) {
     nofralloc
     stwu r1, -0x10(r1)
     or. r7, r3, r4
@@ -782,7 +779,7 @@ L_80215FB4:
     blr
 }
 
-asm u64 fn_80215FCC(f64 value) /* __cvt_dbl_ull */
+asm u64 __cvt_dbl_ull(f64 value) /* __cvt_dbl_ull */
 {
     nofralloc
     stwu r1, -0x10(r1)

@@ -3,8 +3,6 @@
 /* Link names: the game's symbols.txt names these functions fn_ (their units are C pieces), so this file calls
    them by those names: AX functions are #define'd before the headers declare them, the ut::LinkListImpl methods are
    defined here as inline forwarders to C-linkage declarations with the same ABI (objdiff ignores relocation names). */
-#define AXAcquireVoice fn_8035A8F0
-#define AXFreeVoice fn_8035A870
 #include "nw4r/snd/snd_AxVoiceManager.h"
 
 /* Original source:
@@ -30,12 +28,12 @@
 #include "nw4r/NW4RAssert.hpp"
 
 namespace nw4r { namespace ut { namespace detail {
-extern "C" LinkListImpl::Iterator fn_802B1890(LinkListImpl *, LinkListImpl::Iterator); /* Erase(Iterator) */
-extern "C" LinkListImpl::Iterator fn_802B1930(LinkListImpl *, LinkListImpl::Iterator, LinkListNode *); /* Insert */
-extern "C" LinkListImpl::Iterator fn_802B1960(LinkListImpl *, LinkListNode *); /* Erase(LinkListNode *) */
-inline LinkListImpl::Iterator LinkListImpl::Erase(Iterator it) { return fn_802B1890(this, it); }
-inline LinkListImpl::Iterator LinkListImpl::Insert(Iterator it, LinkListNode *node) { return fn_802B1930(this, it, node); }
-inline LinkListImpl::Iterator LinkListImpl::Erase(LinkListNode *node) { return fn_802B1960(this, node); }
+extern "C" LinkListImpl::Iterator Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8Iterator(LinkListImpl *, LinkListImpl::Iterator); /* Erase(Iterator) */
+extern "C" LinkListImpl::Iterator Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(LinkListImpl *, LinkListImpl::Iterator, LinkListNode *); /* Insert */
+extern "C" LinkListImpl::Iterator Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(LinkListImpl *, LinkListNode *); /* Erase(LinkListNode *) */
+inline LinkListImpl::Iterator LinkListImpl::Erase(Iterator it) { return Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8Iterator(this, it); }
+inline LinkListImpl::Iterator LinkListImpl::Insert(Iterator it, LinkListNode *node) { return Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(this, it, node); }
+inline LinkListImpl::Iterator LinkListImpl::Erase(LinkListNode *node) { return Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(this, node); }
 }}} // namespace nw4r::ut::detail
 
 extern "C" void fn_8000D810(void *); /* the game's operator delete */

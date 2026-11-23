@@ -121,9 +121,9 @@ typedef struct IsoDirEntry {
     /* 0x0E */ char name[0x22];
 } IsoDirEntry;
 
-s32 fn_80230D1C(void *arg0);
+s32 ADXT_GetStat(void *arg0);
 
-void fn_802316D0(void *arg0,s32 arg1);
+void ADXT_SetSvrFreq(void *arg0,s32 arg1);
 
 void fn_80249918(void *arg0, s32 arg1, void *arg2);
 
@@ -143,8 +143,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -192,8 +192,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
 }
 
 static inline s32 criIsReady8026E334(void *arg0) {
-    s32 fn_80230D1C(void *);
-    return fn_80230D1C(arg0) == 3;
+    s32 ADXT_GetStat(void *);
+    return ADXT_GetStat(arg0) == 3;
 }
 static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_8027E748(s32, s32);
@@ -205,8 +205,8 @@ static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -255,7 +255,7 @@ mid:
     r = fn_8027E748((s32)arg0, 0x1B);
     if (vt->f44 != r) {
         vt->f44 = r;
-        fn_802316D0(h, r);
+        ADXT_SetSvrFreq(h, r);
     }
     return result.value;
 }
@@ -331,9 +331,9 @@ s32 fn_80289DCC(u8 *arg0, void *arg1) {
 }
 
 s32 fn_80289F34(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
- s32 fn_8021C530(const s8*,s32);
+ s32 strcmp(const s8*,s32);
  void fn_80249918(void*,s32,void*);
- s32 fn_8028F9B0(void*,s32,s32,s32*);
+ s32 RFMAI_ReadWG(void*,s32,s32,s32*);
  s32 fn_80290738(s32,s32,s32*);
  M2C_UNK memcpy();
  s32 fn_8028FD98(const char*,s32,const char*,s32,s32);
@@ -352,7 +352,7 @@ s32 fn_80289F34(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
  if(!arg0 || !arg1 || !arg3) {
  fn_8028FD98((const char*)lbl_803D2880,0x14A,(const char*)lbl_803D2880+11,0,-100);return -100;
  }
- if(((T_fn_80289F34_arg3 *)arg3)->f8==arg2 && fn_8021C530((const s8*)arg3+12,(s32)((u8*)arg0+22))==0) return 0;
+ if(((T_fn_80289F34_arg3 *)arg3)->f8==arg2 && strcmp((const s8*)arg3+12,(s32)((u8*)arg0+22))==0) return 0;
  cache=((S80289F34 *)arg0)->f10;
  if(cache->f8==arg2) {
  s32 n,err;
@@ -371,7 +371,7 @@ s32 fn_80289F34(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
  while(remaining>0) {
  blocks=2;
  if((s32)(((u32)remaining+2047)>>11)<2) blocks=((u32)remaining+2047)>>11;
- result=fn_8028F9B0((void*)arg0,arg2,blocks,(s32*)arg1);
+ result=RFMAI_ReadWG((void*)arg0,arg2,blocks,(s32*)arg1);
  if(result!=blocks) {
  ((T_fn_80289F34_arg3 *)arg3)->f8=0;fn_80290738(0,2,&mode);
  if(mode==1) return fn_8028FD98((const char*)lbl_803D2880,0x18C,(const char*)lbl_803D2880+11,0,result);
@@ -409,12 +409,12 @@ s32 fn_80289F34(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
 s32 fn_8028A230(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 fn_80289F34(s32, s32, s32, s32, s32);
-    s32 fn_80291BC8();
+    s32 RFPFS_PfsLock();
     void fn_80291C14(void);
     s32 temp_r31;
     s32 temp_r3;
 
-    temp_r3 = fn_80291BC8();
+    temp_r3 = RFPFS_PfsLock();
     if (temp_r3 != 0) {
         fn_80291C14();
         return temp_r3;
@@ -468,7 +468,7 @@ return result;
 
 s32 fn_8028A3D0(s32 arg0, s32 arg1, void *arg2) {
     extern u8 lbl_803D2880[];
-    s32 fn_8021C530(const s8 *, s32);
+    s32 strcmp(const s8 *, s32);
     void fn_80249918(void *, s32, void *);
     void fn_8024992C(void *, s32, void *);
     void fn_8028FE8C(u8 *);
@@ -484,8 +484,8 @@ s32 fn_8028A3D0(s32 arg0, s32 arg1, void *arg2) {
     base = (u8 *)arg1 + 0x18;
     hi = ((T_fn_8028A3D0_arg1 *)((u8 *)arg1))->f0;
     if (arg0 == 0 || arg1 == 0) return 0;
-    if (fn_8021C530((const s8 *)arg0, (s32)(lbl_803D2880 + 0x15)) == 0) return 1;
-    if (fn_8021C530((const s8 *)arg0, (s32)(lbl_803D2880 + 0x17)) == 0) return 2;
+    if (strcmp((const s8 *)arg0, (s32)(lbl_803D2880 + 0x15)) == 0) return 1;
+    if (strcmp((const s8 *)arg0, (s32)(lbl_803D2880 + 0x17)) == 0) return 2;
     lo = 2;
     mid = 0;
     found = 0;
@@ -505,11 +505,11 @@ done:
     while (lo <= hi) {
         mid = (lo + hi) >> 1;
         entry = base + mid * 0x30;
-        cmp = fn_8021C530((const s8 *)(entry + 0xE), (s32)sp8);
+        cmp = strcmp((const s8 *)(entry + 0xE), (s32)sp8);
         if (((T_fn_8028A3D0_entry *)entry)->fC & 2)
-            cmp = fn_8021C530((const s8 *)(entry + 0xE), (s32)sp208);
+            cmp = strcmp((const s8 *)(entry + 0xE), (s32)sp208);
         else
-            cmp = fn_8021C530((const s8 *)(entry + 0xE), (s32)sp8);
+            cmp = strcmp((const s8 *)(entry + 0xE), (s32)sp8);
         if (cmp == 0) { found = 1; break; }
         if (cmp < 0) lo = mid + 1;
         if (cmp >= 0) hi = mid - 1;
@@ -520,7 +520,7 @@ done:
 
 s32 fn_8028A560(s32 arg0, s32 arg1, void *arg2) {
     extern u8 lbl_803D2880[];
-    s32 fn_8021C530(const s8 *, s32);
+    s32 strcmp(const s8 *, s32);
     u32 hash;
     u8 *entry;
     s32 count;
@@ -551,10 +551,10 @@ s32 fn_8028A560(s32 arg0, s32 arg1, void *arg2) {
         sum += (u8) ch;
     }
     hash = ((u32) sum >> 2) & 0xFF;
-    if (fn_8021C530((const s8 *) arg0, (s32) (lbl_803D2880 + 0x15)) == 0) {
+    if (strcmp((const s8 *) arg0, (s32) (lbl_803D2880 + 0x15)) == 0) {
         return 1;
     }
-    if (fn_8021C530((const s8 *) arg0, (s32) (lbl_803D2880 + 0x17)) == 0) {
+    if (strcmp((const s8 *) arg0, (s32) (lbl_803D2880 + 0x17)) == 0) {
         return 2;
     }
     index = 0;
@@ -675,7 +675,7 @@ s32 fn_8028A7C8(s32 arg0, s32 arg1, T_fn_8028A7C8_arg2 *arg2) {
 
 s32 fn_8028A7F0(s32 arg0, s32 arg1, s32 sector, s32 limit, s32 arg4) {
     extern u8 lbl_803D2880[];
-    s32 fn_8028F9B0(void *, s32, s32, s32 *);
+    s32 RFMAI_ReadWG(void *, s32, s32, s32 *);
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
     void fn_802900A0(s32, s32, s32, s32);
     void *fn_80290E2C(s32);
@@ -702,7 +702,7 @@ s32 fn_8028A7F0(s32 arg0, s32 arg1, s32 sector, s32 limit, s32 arg4) {
             n = end - cur;
             memcpy((u8 *)arg1 - n, cur, n);
             cur = (u8 *)arg1 - n;
-            ret = fn_8028F9B0((void *)arg0, sector, 1, (s32 *)arg1);
+            ret = RFMAI_ReadWG((void *)arg0, sector, 1, (s32 *)arg1);
             if (ret != 1) {
                 return fn_8028FD98((const char *)lbl_803D2880, 0x334, (const char *)lbl_803D2880 + 0x1A, 0, ret);
             }
@@ -733,12 +733,12 @@ s32 fn_8028A7F0(s32 arg0, s32 arg1, s32 sector, s32 limit, s32 arg4) {
 
 s32 fn_8028AA5C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 fn_8028A7F0(s32, s32, s32, s32, s32);
-    s32 fn_80291BC8();
+    s32 RFPFS_PfsLock();
     void fn_80291C14(void);
     s32 temp_r31;
     s32 temp_r3;
 
-    temp_r3 = fn_80291BC8();
+    temp_r3 = RFPFS_PfsLock();
     if (temp_r3 != 0) {
         fn_80291C14();
         return temp_r3;
@@ -748,7 +748,7 @@ s32 fn_8028AA5C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return temp_r31;
 }
 
-s32 fn_8028F9B0(void *arg0,s32 arg1,s32 arg2,s32 *arg3);
+s32 RFMAI_ReadWG(void *arg0,s32 arg1,s32 arg2,s32 *arg3);
 
 s32 fn_8028FD98(const char *arg0,s32 arg1,const char *arg2,s32 arg3,s32 arg4);
 
@@ -762,7 +762,7 @@ u8 * fn_80290C60(u8 *arg0);
 
 void * fn_80290E2C(s32 arg0);
 
-s32 fn_80291BC8(void);
+s32 RFPFS_PfsLock(void);
 
 void fn_80291C14(void);
 

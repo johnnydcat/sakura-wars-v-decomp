@@ -278,7 +278,7 @@ void *fn_8000D224(void *, void *, void *, void *);
 M2C_UNK fn_80017824(void *, s32);
 M2C_UNK fn_80017884(void *);
 M2C_UNK fn_800121FC(void *);
-M2C_UNK fn_802A6B00(void *);
+M2C_UNK DetachSound__Q34nw4r3snd11SoundHandleFv(void *);
 
 M2C_UNK fn_800179FC(s32, void *, ...);
 
@@ -1000,7 +1000,7 @@ void *fn_800D8DDC(Obj803ED3B8 *arg0, s32 arg1) {
         }
         temp = (s32) arg0 + 0x3C;
         if (temp != 0) {
-            fn_802A6B00((void *) temp);
+            DetachSound__Q34nw4r3snd11SoundHandleFv((void *) temp);
         }
         fn_80017824(arg0, 0);
         if (arg1 > 0) {

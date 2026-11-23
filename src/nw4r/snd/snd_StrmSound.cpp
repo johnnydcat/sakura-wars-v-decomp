@@ -39,11 +39,11 @@ namespace nw4r { namespace ut { class FileStream; }}
  * variables
  */
 
-/* StrmSound::typeInfo = RuntimeTypeInfo(&BasicSound::typeInfo): the file's static initialiser (fn_802ABE50, the
-   former auto/text_802ABE50.c). BasicSound::typeInfo is the game's lbl_80570178 (defined by snd_BasicSound's C pieces). */
-extern "C" nw4r::ut::detail::RuntimeTypeInfo const lbl_80570178;
-namespace nw4r { namespace snd { namespace detail {
-ut::detail::RuntimeTypeInfo const StrmSound::typeInfo(&lbl_80570178);
+namespace nw4r { namespace snd { namespace detail
+{
+	// .sbss
+	ut::detail::RuntimeTypeInfo const StrmSound::typeInfo(
+		&BasicSound::typeInfo);
 }}} // namespace nw4r::snd::detail
 
 /*******************************************************************************

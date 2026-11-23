@@ -509,7 +509,7 @@ void fn_80391A9C(S80391A9C *arg0,S80391A00 *arg1,Arg2_80391A9C arg2,s32 arg3,f32
 
 void fn_80391A9C(S80391A9C *arg0,S80391A00 *arg1,Arg2_80391A9C arg2,s32 arg3,f32 time) {
 s32 __cvt_fp2unsigned();
-f64 fn_80224580(f64,f64);
+f64 atan2(f64,f64);
 void fn_803922EC(S80391A9C *,S80391A00 *,u32,s32);
 void fn_80391CBC(f32 *,f32 *,f32 *,S80391A9C *,S80391A00 *,f32);
 void fn_80391F84(f32 *,f32 *,f32 *,f32 *,S80391A9C *,S80391A00 *,f32);
@@ -528,7 +528,7 @@ if(t<0.0f) return;
 cycle=__cvt_fp2unsigned(t/period);
 limit=arg1->f14;
 if(limit>0.0f && t>=limit && (f32)cycle*arg0->f50>=limit) return;
-t=fn_80224580(t,arg0->f50);
+t=atan2(t,arg0->f50);
 if(t<0.0f) t+=arg0->f50;
 out=(T_fn_80391A9C_out *)((u8*)arg1->f8+arg1->fC*0x30);
 flags=arg0->f40;

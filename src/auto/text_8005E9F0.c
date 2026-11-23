@@ -273,7 +273,7 @@ void fn_8039E9C0(void*,void*,s32);
 void fn_8039EA04(void*,void*,s32);
 void fn_803A1100(s32,s32);
 void fn_803A12B0(void *,void *,f32);
-f64 fn_8022457C(f32,f32);
+f64 asin(f32,f32);
 s32 fn_80381544(f32);
 extern T_lbl_805709A0 *lbl_805709A0;
 
@@ -294,9 +294,9 @@ p=arg0->f2C;
 scale=SwapF32p_8004747C(&p->f4);
 n=p->f8;
 axis=__rlwimi((n>>8)&0xFF00,n,8,24,31)|__rlwimi((n<<8)&0xFF0000,n,24,0,7);
-if(axis==0) { y=sp60.z; x=sp60.y; angle=fn_80381544(10430.378f*(f32)fn_8022457C(x,y)); fn_8039E97C(arg1,arg1,-angle); }
-else if(axis==1) { y=sp60.z; x=sp60.x; fn_8039E9C0(arg1,arg1,fn_80381544(10430.378f*(f32)fn_8022457C(x,y))); }
-else { y=sp60.x; x=sp60.y; fn_8039EA04(arg1,arg1,fn_80381544(10430.378f*(f32)fn_8022457C(x,y))); }
+if(axis==0) { y=sp60.z; x=sp60.y; angle=fn_80381544(10430.378f*(f32)asin(x,y)); fn_8039E97C(arg1,arg1,-angle); }
+else if(axis==1) { y=sp60.z; x=sp60.x; fn_8039E9C0(arg1,arg1,fn_80381544(10430.378f*(f32)asin(x,y))); }
+else { y=sp60.x; x=sp60.y; fn_8039EA04(arg1,arg1,fn_80381544(10430.378f*(f32)asin(x,y))); }
 if(0.0f!=scale) {
 fn_803A1100((s32)&sp70,(s32)&sp70);
 fn_803A12B0(&sp10,&sp70,scale);

@@ -16,17 +16,17 @@
     u8 p20B0[0x4]; \
     s32 f20B4;
 typedef struct S_criProcess8026E334_80253930 { S_criProcess8026E334_80253930_MEMBERS } S_criProcess8026E334_80253930;
-/* S80253128: first parameter of fn_802544AC; merged: S8025449C */
+/* S80253128: first parameter of MWSFSVR_IsSvrBdrHndl; merged: S8025449C */
 #define S80253128_MEMBERS \
     u8 p0[0x7C]; \
     s32 f7C;
 typedef struct S80253128 { S80253128_MEMBERS } S80253128;
-/* S802544A4: first parameter of fn_802544A4 */
+/* S802544A4: first parameter of MWSFSVR_SetHnMwplySvrFlg */
 #define S802544A4_MEMBERS \
     u8 p0[0x80]; \
     s32 f80;
 typedef struct S802544A4 { S802544A4_MEMBERS } S802544A4;
-/* S80254510: first parameter of fn_80254510 */
+/* S80254510: first parameter of mwsfd_SetSleepBdr */
 #define S80254510_MEMBERS \
     u8 p0[0x78]; \
     s32 f78;
@@ -41,14 +41,14 @@ typedef struct S80254510 { S80254510_MEMBERS } S80254510;
     s32 f5F4; \
     s32 f5F8;
 typedef struct S80254798 { S80254798_MEMBERS } S80254798;
-/* S80253C20_p: pointer type inferred from use (tinf): fn_80253C20:p */
+/* S80253C20_p: pointer type inferred from use (tinf): MWSFSVR_MainThrdProc:p */
 #define S80253C20_p_MEMBERS \
     u8 p0[0x524]; \
     void *f524; \
     u8 p528[0x10]; \
     s32 f538;
 typedef struct S80253C20_p { S80253C20_p_MEMBERS } S80253C20_p;
-/* S80253F7C_w: pointer type inferred from use (tinf): fn_80253F7C:w */
+/* S80253F7C_w: pointer type inferred from use (tinf): MWSFSVR_DecodeServer:w */
 #define S80253F7C_w_MEMBERS \
     u8 p0[0x44]; \
     s32 f44; \
@@ -155,8 +155,8 @@ void *lbl_80471D90[2] = {0};
 
 s32 fn_8027E748(s32, s32);
 
-s32 fn_80251E60(s32);
-M2C_UNK fn_8024E658(s32, ...);
+s32 MWSFLIB_SetErrCode(s32);
+M2C_UNK MWSFSVM_Error(s32, ...);
 
 typedef struct T_ReleaseSlot_8026FE60_deref_obj {
     u8 pad0[0xC];
@@ -184,11 +184,11 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
 
-s32 fn_80230D1C(void *arg0);
+s32 ADXT_GetStat(void *arg0);
 
-void fn_802316D0(void *arg0,s32 arg1);
+void ADXT_SetSvrFreq(void *arg0,s32 arg1);
 
-s32 fn_80240A94(void *arg0);
+s32 LSC_GetNumStm(void *arg0);
 
 s32 fn_802448E0(void *arg0, s32 arg1);
 
@@ -204,43 +204,43 @@ M2C_UNK fn_8024DF08(void *arg0, s32 arg1);
 
 void fn_8024DF94(void *arg0);
 
-void fn_8024E654(void);
+void MWSFSVM_TestAndSet(void);
 
-void fn_8024E774(void);
+void MWSFSVM_GotoIdleBorder(void);
 
-s32 fn_8024E800(void *arg0);
+s32 MWSTM_IsFsStatErr(void *arg0);
 
 s32 fn_8024E83C(s32 arg0);
 
-void fn_8024E84C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+void MWSTM_SetFileRange(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 s32 fn_8024E8B8(s32 arg0);
 
-void fn_8024E8BC(s32 arg0);
+void MWSTM_ReqStop(s32 arg0);
 
-s32 fn_8024E8F0(s32 arg0);
+s32 MWSTM_GetStat(s32 arg0);
 
-void fn_8024FBDC(void *arg0);
+void MWSFCRE_SetSupplySj(void *arg0);
 
-void * fn_802519D4(void);
+void * MWSFLIB_GetLibWorkPtr(void);
 
-s32 fn_80252228(void *arg0);
+s32 mwPlySfdStart(void *arg0);
 
 void fn_8025227C(void *arg0);
 
 void fn_80252AF8(void *arg0);
 
-void fn_80252C80(void *arg0, s32 arg1);
+void mwPlyPause(void *arg0, s32 arg1);
 
 void fn_80252F64(void *arg0);
 
 s32 fn_80253128(s32 arg0);
 
-s32 fn_80253198(void *arg0);
+s32 mwPlyGetSfdHn(void *arg0);
 
 s32 fn_80253308(void *arg0);
 
-s32 fn_80253358(s32 *arg0);
+s32 MWSFD_IsEnableHndl(s32 *arg0);
 
 void fn_802534A4(void *arg0);
 
@@ -251,30 +251,30 @@ typedef struct T_fn_80253930_deref_p {
     void * f14;
 } T_fn_80253930_deref_p;
 s32 fn_80253930(void *arg0) {
- M2C_UNK fn_8024E658(s32, ...);
- void fn_8024FBDC(void *);
+ M2C_UNK MWSFSVM_Error(s32, ...);
+ void MWSFCRE_SetSupplySj(void *);
  
  void *p;
- if(fn_8024E8F0(((S8024BC74 *)arg0)->f5C)==2) return -1;
+ if(MWSTM_GetStat(((S8024BC74 *)arg0)->f5C)==2) return -1;
  if(((S8024BC74 *)arg0)->f678==1) return 1;
  p=(void *)((S8024BC74 *)arg0)->f500;
  if(p) ((void (*)(void *))((T_fn_80253930_deref_p *)(*(void **)p))->f14)(p);
- fn_8024E84C(((S8024BC74 *)arg0)->f5C,((S8024BC74 *)arg0)->f4E8,((S8024BC74 *)arg0)->f4F4,((S8024BC74 *)arg0)->f4F8,((S8024BC74 *)arg0)->f4FC);
+ MWSTM_SetFileRange(((S8024BC74 *)arg0)->f5C,((S8024BC74 *)arg0)->f4E8,((S8024BC74 *)arg0)->f4F4,((S8024BC74 *)arg0)->f4F8,((S8024BC74 *)arg0)->f4FC);
  if(fn_8024E8B8(((S8024BC74 *)arg0)->f5C)==-1) {
  ((S8024BC74 *)arg0)->f4=4;
- fn_80251E60(-102);
- fn_8024E658((s32)"E211141 MWSTM_ReqStart: can't start '%s'",((S8024BC74 *)arg0)->f4E8);
+ MWSFLIB_SetErrCode(-102);
+ MWSFSVM_Error((s32)"E211141 MWSTM_ReqStart: can't start '%s'",((S8024BC74 *)arg0)->f4E8);
  ((S8024BC74 *)arg0)->f4F0=0;
  return -1;
  }
- fn_8024FBDC(arg0);
+ MWSFCRE_SetSupplySj(arg0);
  return 1;
 }
 
 void fn_80253A08(S8024BC74 *arg0) {
     s32 fn_8027E3D0(void *);
     s32 fn_8025493C(s32, s32);
-    s32 fn_80254A50(void *);
+    s32 MWSST_GetStat(void *);
     void *temp_r3;
     s32 temp_r31;
     s32 var_r30;
@@ -286,10 +286,10 @@ void fn_80253A08(S8024BC74 *arg0) {
         var_r30 = 4;
         var_r29 = 4;
         if (fn_8025493C((s32) arg0, 0) != 0) {
-            var_r30 = fn_80254A50((char *) arg0 + 0x5D8);
+            var_r30 = MWSST_GetStat((char *) arg0 + 0x5D8);
         }
         if (fn_8025493C((s32) arg0, 1) != 0) {
-            var_r29 = fn_80254A50((char *) arg0 + 0x600);
+            var_r29 = MWSST_GetStat((char *) arg0 + 0x600);
         }
         if (temp_r31 == 6 && var_r30 != 2 && var_r29 != 2) {
             arg0->f4 = 3;
@@ -301,7 +301,7 @@ typedef struct T_fn_80253AC8_deref_obj {
     u8 pad0[0x24];
     void (*f24)(void *,void *);
 } T_fn_80253AC8_deref_obj;
-s32 fn_80253AC8(void) {
+s32 MWSFSVR_VsyncThrdProc(void) {
 void fn_8027B104(void);
 extern void *lbl_8041361C[];
 extern void *lbl_804131F8[];
@@ -317,8 +317,8 @@ if(obj) ((T_fn_80253AC8_deref_obj *)(*(void **)obj))->f24(obj,((u8 *)lbl_8041361
 lbl_80471D88++;
 lbl_80471D8C++;
 if(lbl_8046E734==1) {
-p=(s32)fn_802519D4();
-if(((s32 (*)(void *))fn_8024E654)((void *)(p+0x5C))==1) {
+p=(s32)MWSFLIB_GetLibWorkPtr();
+if(((s32 (*)(void *))MWSFSVM_TestAndSet)((void *)(p+0x5C))==1) {
 if(lbl_8046E734==1) fn_8027B104();
 ((T_fn_80253AC8_p *)p)->f5C=0;
 }
@@ -348,10 +348,10 @@ typedef struct T_fn_80253C20_fn_802519D4 {
     u8 pad14[0x34DC];
     s32 f34F0;
 } T_fn_80253C20_fn_802519D4;
-s32 fn_80253C20(s32 arg0) {
+s32 MWSFSVR_MainThrdProc(s32 arg0) {
  void fn_8024DF94(void *);
  void fn_802546D4(s32);
- s32 fn_80253F7C(s32);
+ s32 MWSFSVR_DecodeServer(s32);
  extern void *lbl_80413474[];
  extern void *lbl_804132CC[];
  extern s32 lbl_8046E734;
@@ -365,8 +365,8 @@ s32 fn_80253C20(s32 arg0) {
  if(obj) ((T_fn_80253C20_deref_obj *)(*(void **)obj))->f24(obj,((u8 *)lbl_804132CC)+4);
  result=0;
  if(lbl_8046E734==1) {
- base=fn_802519D4();
- if(((T_fn_80253C20_fn_802519D4 *)fn_802519D4())->f34F0!=1) {
+ base=MWSFLIB_GetLibWorkPtr();
+ if(((T_fn_80253C20_fn_802519D4 *)MWSFLIB_GetLibWorkPtr())->f34F0!=1) {
  p=base+0x70;
  for(i=0;i<8;i++,p+=0x690) {
  if(p) {
@@ -386,17 +386,17 @@ s32 fn_80253C20(s32 arg0) {
  }
  }
  if(lbl_8046E734==1) {
- base=fn_802519D4();
- if(((T_fn_80253C20_fn_802519D4 *)fn_802519D4())->f34F0!=1) {
+ base=MWSFLIB_GetLibWorkPtr();
+ if(((T_fn_80253C20_fn_802519D4 *)MWSFLIB_GetLibWorkPtr())->f34F0!=1) {
  p=base+0x70;
  for(i=0;i<8;i++,p+=0x690) if(p) fn_8024DF94(p);
  }
  }
  fn_802546D4(arg0);
- if(((T_fn_80253C20_fn_802519D4 *)fn_802519D4())->f10==1) {
+ if(((T_fn_80253C20_fn_802519D4 *)MWSFLIB_GetLibWorkPtr())->f10==1) {
  obj=lbl_8046E738[0];
  if(obj) ((T_fn_80253C20_deref_obj *)(*(void **)obj))->f24(obj,((u8 *)lbl_80413474)+4);
- inner=fn_80253F7C(arg0);
+ inner=MWSFSVR_DecodeServer(arg0);
  obj=lbl_8046E738[0];
  if(obj) {
  ((T_lbl_80413474 *)((u8 *)lbl_80413474))->f74=&inner;
@@ -421,8 +421,8 @@ typedef struct T_fn_80253E64_fn_802519D4 {
     u8 pad0[0x10];
     s32 f10;
 } T_fn_80253E64_fn_802519D4;
-s32 fn_80253E64(s32 arg0) {
- s32 fn_80253F7C(s32);
+s32 MWSFSVR_IdleThrdProc(s32 arg0) {
+ s32 MWSFSVR_DecodeServer(s32);
  extern void *lbl_80413474[];
  extern void *lbl_804133A0[];
  extern void *lbl_8046E738[];
@@ -431,10 +431,10 @@ s32 fn_80253E64(s32 arg0) {
  obj=lbl_8046E738[0];
  if(obj) ((T_fn_80253E64_deref_obj *)(*(void **)obj))->f24(obj,((u8 *)lbl_804133A0)+4);
  result=0;
- if(((T_fn_80253E64_fn_802519D4 *)fn_802519D4())->f10!=1) {
+ if(((T_fn_80253E64_fn_802519D4 *)MWSFLIB_GetLibWorkPtr())->f10!=1) {
  obj=lbl_8046E738[0];
  if(obj) ((T_fn_80253E64_deref_obj *)(*(void **)obj))->f24(obj,((u8 *)lbl_80413474)+4);
- inner=fn_80253F7C(arg0);
+ inner=MWSFSVR_DecodeServer(arg0);
  obj=lbl_8046E738[0];
  if(obj) {
  ((T_lbl_80413474 *)((u8 *)lbl_80413474))->f74=&inner;
@@ -450,8 +450,8 @@ s32 fn_80253E64(s32 arg0) {
  return result;
 }
 
-s32 fn_802540AC(void *arg0);
-s32 fn_80253F7C(s32 arg0);
+s32 mwPlyExecSvrHndl(void *arg0);
+s32 MWSFSVR_DecodeServer(s32 arg0);
 
 typedef struct T_fn_80253F7C_w {
     u8 pad0[0x40];
@@ -468,7 +468,7 @@ typedef struct T_fn_80253F7C_fn_802519D4 {
     u8 pad28[0x34C8];
     s32 f34F0;
 } T_fn_80253F7C_fn_802519D4;
-s32 fn_80253F7C(s32 arg0) {
+s32 MWSFSVR_DecodeServer(s32 arg0) {
     extern s32 lbl_8046E734;
     u8 *p;
     s32 i;
@@ -478,28 +478,28 @@ s32 fn_80253F7C(s32 arg0) {
     s32 cbarg;
 
     if (lbl_8046E734 != 1) return 0;
-    p = fn_802519D4();
-    if (((s32 (*)(void *))fn_8024E654)(p + 0x58) != 1) return 0;
-    w = fn_802519D4();
+    p = MWSFLIB_GetLibWorkPtr();
+    if (((s32 (*)(void *))MWSFSVM_TestAndSet)(p + 0x58) != 1) return 0;
+    w = MWSFLIB_GetLibWorkPtr();
     cb = ((T_fn_80253F7C_w *)w)->f40;
     cbarg = ((S80253F7C_w *)w)->f44;
     if (cb != NULL) cb(cbarg);
     found = 0;
-    if (((T_fn_80253F7C_fn_802519D4 *)fn_802519D4())->f34F0 != 1) {
+    if (((T_fn_80253F7C_fn_802519D4 *)MWSFLIB_GetLibWorkPtr())->f34F0 != 1) {
         p += 0x70;
         for (i = 0; i < 8; i++) {
-            if (p != NULL && fn_802540AC(p) == 1) found = 1;
+            if (p != NULL && mwPlyExecSvrHndl(p) == 1) found = 1;
             p += 0x690;
         }
     }
-    w = fn_802519D4();
+    w = MWSFLIB_GetLibWorkPtr();
     ((S80253F7C_w *)w)->f58 = 0;
-    w = fn_802519D4();
+    w = MWSFLIB_GetLibWorkPtr();
     cb = ((T_fn_80253F7C_w *)w)->f48;
     cbarg = ((S80253F7C_w *)w)->f4C;
     if (cb != NULL) cb(cbarg);
-    if (found != 1 && ((T_fn_80253F7C_fn_802519D4 *)fn_802519D4())->f24 != 1) {
-        w = fn_802519D4();
+    if (found != 1 && ((T_fn_80253F7C_fn_802519D4 *)MWSFLIB_GetLibWorkPtr())->f24 != 1) {
+        w = MWSFLIB_GetLibWorkPtr();
         cb = ((T_fn_80253F7C_w *)w)->f50;
         cbarg = ((S80253F7C_w *)w)->f54;
         if (cb != NULL) cb(cbarg);
@@ -516,10 +516,10 @@ typedef struct T_fn_802540AC_deref_p {
     u8 pad0[0x24];
     void (*f24)(void *, u8 *);
 } T_fn_802540AC_deref_p;
-s32 fn_802540AC(void *arg0) {
-    M2C_UNK fn_8024E658(s32, ...);
-    void *fn_802519D4(void);
-    s32 fn_802541D8(S8024BC74 *);
+s32 mwPlyExecSvrHndl(void *arg0) {
+    M2C_UNK MWSFSVM_Error(s32, ...);
+    void *MWSFLIB_GetLibWorkPtr(void);
+    s32 mwSfdExecSvrHndl(S8024BC74 *);
     
     extern void *lbl_80413548[];
     extern s32 lbl_8046E734;
@@ -527,17 +527,17 @@ s32 fn_802540AC(void *arg0) {
     s32 ret;
     void *p;
     if (lbl_8046E734 != 1) return 0;
-    if (arg0 == NULL) { fn_8024E658((s32)("E1071901 mwPlyExecSvrHndl: NULL handle.")); return 0; }
+    if (arg0 == NULL) { MWSFSVM_Error((s32)("E1071901 mwPlyExecSvrHndl: NULL handle.")); return 0; }
     if (((S8024BC74 *)arg0)->f0 != 1) return 0;
     if (((S8024BC74 *)arg0)->f7C == 1) return 0;
-    if (((T_fn_802540AC_fn_802519D4 *)fn_802519D4())->f24 == 1) return 0;
+    if (((T_fn_802540AC_fn_802519D4 *)MWSFLIB_GetLibWorkPtr())->f24 == 1) return 0;
     if (((S8024BC74 *)arg0)->f678 == 1) return 0;
     p = lbl_8046E738[0];
     if (p != NULL) {
         ((T_lbl_80413548 *)((u8 *)lbl_80413548))->fC = arg0;
         ((T_fn_802540AC_deref_p *)(*(void **)p))->f24(p, ((u8 *)lbl_80413548) + 4);
     }
-    ret = fn_802541D8(arg0);
+    ret = mwSfdExecSvrHndl(arg0);
     p = lbl_8046E738[0];
     if (p != NULL) {
         ((T_lbl_80413548 *)((u8 *)lbl_80413548))->f74 = &ret;
@@ -546,9 +546,9 @@ s32 fn_802540AC(void *arg0) {
     return ret;
 }
 
-s32 fn_802541D8(S8024BC74 *arg0);
+s32 mwSfdExecSvrHndl(S8024BC74 *arg0);
 
-s32 fn_802541D8(S8024BC74 *arg0) {
+s32 mwSfdExecSvrHndl(S8024BC74 *arg0) {
  s32 fn_8027B170(s32); s32 fn_8027B134(void *); s32 fn_8027E3D0(void *);
  s32 fn_8027C098(void *); s32 fn_8025493C(s32,s32); void fn_80254C5C(s32 *);
  void *handle, *other;
@@ -573,8 +573,8 @@ s32 fn_802541D8(S8024BC74 *arg0) {
  if(arg0->f4F0!=1) {
  if(arg0->f5D8==1 || arg0->f600==1)fn_8025382C(arg0);
  else if(fn_8027E3D0((void *)arg0->f58)==3) {
- fn_80252228(arg0);
- if((s8)arg0->f92==0)fn_80252C80(arg0,0);
+ mwPlySfdStart(arg0);
+ if((s8)arg0->f92==0)mwPlyPause(arg0,0);
  }
  result=fn_8027E3D0(other);
  if(result==4 || result==6)arg0->f4=2;
@@ -582,17 +582,17 @@ s32 fn_802541D8(S8024BC74 *arg0) {
  break;
  case 2:fn_80253A08(arg0);break;
  }
- if((void *)arg0->f5C && fn_8024E800((void *)arg0->f5C)!=0)arg0->f4=4;
+ if((void *)arg0->f5C && MWSTM_IsFsStatErr((void *)arg0->f5C)!=0)arg0->f4=4;
  if((void *)arg0->f64 && fn_8024DEC8((void *)arg0->f64)==1)arg0->f4=4;
  if((u32)(arg0->f4-1)<=1) {
- if((s32)arg0->f91==1 && fn_80240A94((void *)arg0->f64)==0) {
+ if((s32)arg0->f91==1 && LSC_GetNumStm((void *)arg0->f64)==0) {
  fn_8025227C(arg0);arg0->f91=0;
  }
- if((s8)arg0->f90==0 && (s8)arg0->f91==0 && fn_80240A94((void *)arg0->f64)==0)fn_80252F64(arg0);
+ if((s8)arg0->f90==0 && (s8)arg0->f91==0 && LSC_GetNumStm((void *)arg0->f64)==0)fn_80252F64(arg0);
  }
  state=arg0->f4;
  if(state!=0 && state!=3) {
- if(fn_8027C098((void*)fn_80253198(arg0))==1) {
+ if(fn_8027C098((void*)mwPlyGetSfdHn(arg0))==1) {
  if(fn_8025493C((s32)arg0,0))fn_80254C5C((s32*)((u8*)arg0+0x5D8));
  if(fn_8025493C((s32)arg0,1))fn_80254C5C((s32*)((u8*)arg0+0x600));
  }
@@ -608,38 +608,38 @@ typedef struct T_fn_8025446C_fn_802519D4 {
     s32 f58;
 } T_fn_8025446C_fn_802519D4;
 void fn_8025446C(s32 arg0) {
-    ((T_fn_8025446C_fn_802519D4 *)fn_802519D4())->f58 = arg0;
+    ((T_fn_8025446C_fn_802519D4 *)MWSFLIB_GetLibWorkPtr())->f58 = arg0;
 }
 
 void fn_8025449C(S80253128 *arg0, s32 arg1) {
     arg0->f7C = arg1;
 }
 
-void fn_802544A4(S802544A4 *arg0, s32 arg1) {
+void MWSFSVR_SetHnMwplySvrFlg(S802544A4 *arg0, s32 arg1) {
     arg0->f80 = arg1;
 }
 
-s32 fn_802544AC(S80253128 *arg0) {
-    M2C_UNK fn_8024E658(s32, ...);
+s32 MWSFSVR_IsSvrBdrHndl(S80253128 *arg0) {
+    M2C_UNK MWSFSVM_Error(s32, ...);
 
-    if (fn_80253358((s32 *) arg0) != 1) {
-        fn_8024E658((s32) ("E2011101 MWSFSVR_IsSvrBdrHndl: handle is invalid."));
+    if (MWSFD_IsEnableHndl((s32 *) arg0) != 1) {
+        MWSFSVM_Error((s32) ("E2011101 MWSFSVR_IsSvrBdrHndl: handle is invalid."));
         return 0;
     }
     return arg0->f7C != 1;
 }
 
-void fn_80254510(S80254510 *arg0, s32 arg1) {
+void mwsfd_SetSleepBdr(S80254510 *arg0, s32 arg1) {
     T_fn_80254510_temp_r3 *temp_r3;
 
-    temp_r3 = fn_802519D4();
+    temp_r3 = MWSFLIB_GetLibWorkPtr();
     if (arg0 != NULL) {
         arg0->f78 = arg1;
     }
     temp_r3->f24 = arg1;
 }
 
-void fn_80254558(S8024BC74 *arg0) {
+void mwlSfdSleepDecSvr(S8024BC74 *arg0) {
     s32 var_r29;
     T_fn_80254558_temp_r3 *temp_r3;
     T_fn_80254558_temp_r3_2 *temp_r3_2;
@@ -647,13 +647,13 @@ void fn_80254558(S8024BC74 *arg0) {
     T_fn_80254558_temp_r3_4 *temp_r3_4;
 
     fn_8024D4C8();
-    temp_r3 = fn_802519D4();
+    temp_r3 = MWSFLIB_GetLibWorkPtr();
     if (arg0 != NULL) {
         arg0->f78 = 1;
     }
     temp_r3->f24 = 1;
-    fn_8024E774();
-    temp_r3_2 = fn_802519D4();
+    MWSFSVM_GotoIdleBorder();
+    temp_r3_2 = MWSFLIB_GetLibWorkPtr();
     if (arg0 != NULL) {
         arg0->f78 = 0;
     }
@@ -662,13 +662,13 @@ void fn_80254558(S8024BC74 *arg0) {
     if ((s32) arg0->f7C == 1) {
         var_r29 = 0;
 loop_6:
-        temp_r3_3 = fn_802519D4();
+        temp_r3_3 = MWSFLIB_GetLibWorkPtr();
         if (arg0 != NULL) {
             arg0->f78 = 1;
         }
         temp_r3_3->f24 = 1;
         fn_80248F78();
-        temp_r3_4 = fn_802519D4();
+        temp_r3_4 = MWSFLIB_GetLibWorkPtr();
         if (arg0 != NULL) {
             arg0->f78 = 0;
         }
@@ -684,7 +684,7 @@ loop_6:
 
 void fn_80254634(void *arg0) {
     fn_8024DF08(arg0, 1);
-    fn_8024E8BC(fn_80253308(arg0));
+    MWSTM_ReqStop(fn_80253308(arg0));
 }
 
 s32 fn_80254670(void *arg0) {
@@ -696,7 +696,7 @@ typedef struct T_fn_802546A4_fn_802519D4 {
     s32 f34F0;
 } T_fn_802546A4_fn_802519D4;
 void fn_802546A4(s32 arg0) {
-    ((T_fn_802546A4_fn_802519D4 *)fn_802519D4())->f34F0 = arg0;
+    ((T_fn_802546A4_fn_802519D4 *)MWSFLIB_GetLibWorkPtr())->f34F0 = arg0;
 }
 
 void fn_802546D4(s32 arg0);
@@ -706,7 +706,7 @@ typedef struct T_fn_802546D4_fn_802519D4 {
     s32 f34F0;
 } T_fn_802546D4_fn_802519D4;
 void fn_802546D4(s32 arg0) {
- void *fn_802519D4(void);
+ void *MWSFLIB_GetLibWorkPtr(void);
  void fn_80252AF8();
  s32 fn_80253930(void *);
  extern s32 lbl_8046E734;
@@ -714,8 +714,8 @@ void fn_802546D4(s32 arg0) {
  u8 *p;
  s32 i;
  if(lbl_8046E734==1) {
- base=fn_802519D4();
- if(((T_fn_802546D4_fn_802519D4 *)fn_802519D4())->f34F0!=1) {
+ base=MWSFLIB_GetLibWorkPtr();
+ if(((T_fn_802546D4_fn_802519D4 *)MWSFLIB_GetLibWorkPtr())->f34F0!=1) {
  p=(u8*)base+0x70;
  for(i=0;i<8;i++,p+=0x690) {
  if(p) {
@@ -788,7 +788,7 @@ s32 fn_8025493C(s32 arg0, s32 arg1) {
     return ((T_fn_8025493C_x28 *)(arg0 + (arg1 * 0x28)))->f5FC;
 }
 
-s32 fn_80254A50(void *arg0_);
+s32 MWSST_GetStat(void *arg0_);
 
 void fn_80254C5C(s32 *arg0);
 
@@ -806,8 +806,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -855,8 +855,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
 }
 
 static inline s32 criIsReady8026E334(void *arg0) {
-    s32 fn_80230D1C(void *);
-    return fn_80230D1C(arg0) == 3;
+    s32 ADXT_GetStat(void *);
+    return ADXT_GetStat(arg0) == 3;
 }
 static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_8027E748(s32, s32);
@@ -868,8 +868,8 @@ static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -918,7 +918,7 @@ mid:
     r = fn_8027E748((s32)arg0, 0x1B);
     if (vt->f44 != r) {
         vt->f44 = r;
-        fn_802316D0(h, r);
+        ADXT_SetSvrFreq(h, r);
     }
     return result.value;
 }
@@ -957,7 +957,7 @@ s32 fn_8027E3D0(void *arg0);
 void fn_8026EC24(s32 arg0, s32 arg1);
 
 void poolfill_80253930_1(void) {
-    fn_8024E658((s32)"E211142 mwPlyIsDecoderWaiting: can't use on multi thread.");
+    MWSFSVM_Error((s32)"E211142 mwPlyIsDecoderWaiting: can't use on multi thread.");
 }
 
 extern u8 lbl_803CFF10[];

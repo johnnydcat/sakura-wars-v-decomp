@@ -553,7 +553,7 @@ M2C_UNK __cvt_fp2unsigned();
 M2C_UNK GXSetTexCopySrc(s32,u16,u16,u16);
 M2C_UNK GXSetTexCopyDst(u16,u16,s32,s32);
 M2C_UNK GXCopyTex(s32,s32);
-M2C_UNK fn_803133F0(void);
+M2C_UNK GXPixModeSync(void);
 M2C_UNK GXSetViewport(f32,f32,f32,f32,f32,f32);
 M2C_UNK GXSetScissor(s32,s32,s32,s32);
 M2C_UNK fn_8039FE44(s32);
@@ -563,7 +563,7 @@ if(lbl_80570A44){p=&lbl_80570A44->f3C->f68;
 if(p->f2C){
 GXSetTexCopySrc(0,(u16)state->fC8,p->f4,p->f6);
 GXSetTexCopyDst(p->f4,p->f6,p->f14,0);
-GXCopyTex(p->f2C,0);fn_803133F0();
+GXCopyTex(p->f2C,0);GXPixModeSync();
 }}
 fn_8037307C(lbl_80570A40);fn_8037300C(lbl_80570A38);fn_80373044(lbl_80570A3C);
 GXSetViewport(lbl_8050D920[0],lbl_8050D920[1],lbl_8050D920[2],lbl_8050D920[3],lbl_8050D920[4],lbl_8050D920[5]);
@@ -622,7 +622,7 @@ static inline void OSInitFastCast(void) {
         mtspr 0x395, r3
     }
 }
-void fn_80354900(u64);
+void OSSleepTicks(u64);
 s32 fn_8035F774(ModelLoad **);
 void *fn_80375028(TexLoad **);
 extern PendingEntry lbl_8050D938[0x200];
@@ -650,7 +650,7 @@ void *fn_8037343C(void *arg) {
                 break;
             }
         }
-        fn_80354900((s64)10 * ((*(u32 *)0x800000F8 / 4) / 1000));
+        OSSleepTicks((s64)10 * ((*(u32 *)0x800000F8 / 4) / 1000));
     }
     return 0;
 }
@@ -672,7 +672,7 @@ void fn_80373558(void) {
 }
 
 void fn_803735D4(void) {
-void fn_80354900(u64);
+void OSSleepTicks(u64);
 s32 OSIsThreadTerminated(s32);
 M2C_UNK OSResumeThread(s32);
 void fn_8037D0E8(s32,s32);
@@ -687,11 +687,11 @@ busy=1;
 while(busy) {
 busy=0;
 for(i=0;i<512;i++) { if(lbl_8050D938[i].active) {busy=1;break;} }
-fn_80354900((s64)100*((*(u32*)0x800000F8/4)/1000));
+OSSleepTicks((s64)100*((*(u32*)0x800000F8/4)/1000));
 }
 lbl_80570A50=0;
 while(!OSIsThreadTerminated((s32)lbl_80510138))
-fn_80354900((s64)100*((*(u32*)0x800000F8/4)/1000));
+OSSleepTicks((s64)100*((*(u32*)0x800000F8/4)/1000));
 fn_8037D0E8((s32)lbl_80570A4C,0);
 }
 

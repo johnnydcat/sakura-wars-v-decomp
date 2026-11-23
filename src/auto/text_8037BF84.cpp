@@ -412,7 +412,7 @@ s32 fn_8037C52C(Obj80439638 *arg0, s32 name, s32 arg2, s32 arg3, s32 arg4) {
 extern const u8 lbl_803DA1F8[];
 s32 strlen(s32);
 M2C_UNK strcpy(void *,s32);
-s32 fn_8021C530(s32,u8 *);
+s32 strcmp(s32,u8 *);
 M2C_UNK fn_80229B9C(s32);
 s32 fn_80229AC4(char *,char *,s32);
 void fn_8037D0E8(s32,s32);
@@ -447,7 +447,7 @@ while((s8)*(char*)arg3){u8 c=*(char*)arg3;*out=c;arg3++;if((s8)c=='\\')*out='/';
 }
 *out=0;
 link=(MountNode8037* *)&arg0->f18;
-while((node=*link)!=0){if(fn_8021C530((s32)node->name,buf)==0)break;link=&node->next;}
+while((node=*link)!=0){if(strcmp((s32)node->name,buf)==0)break;link=&node->next;}
 if(node){
 fn_80379D08((u8 *)lbl_803DA1F8+0x9C);
 entry->next=(*link)->next;
@@ -475,7 +475,7 @@ s32 fn_8037C8E0(s32 arg0, s32 arg1);
 s32 fn_8037C8E0(s32 arg0, s32 arg1) {
 extern const u8 lbl_803DA1F8[];
 s32 strlen(s32);
-s32 fn_8021C530(s32,u8 *);
+s32 strcmp(s32,u8 *);
 M2C_UNK fn_80229B9C(s32);
 void fn_8037D0E8(s32,s32);
 u8 buf[17];
@@ -485,7 +485,7 @@ if ((u32)strlen(arg1)>16) { fn_80379EB8((u8 *)lbl_803DA1F8+0x36); return 0; }
 fn_8037C4C8(buf,(const char*)arg1);
 link=(void**)((u8*)arg0+0x18);
 while ((node=(T_fn_8037C8E0_node *)(*link))!=0) {
-if(fn_8021C530(node->f0,buf)==0) break;
+if(strcmp(node->f0,buf)==0) break;
 link=(void* *)&node->f10;
 }
 if(node) {
@@ -513,7 +513,7 @@ s32 fn_8037CA3C(void *arg0, s32 arg1) {
     extern const u8 lbl_803DA1F8[];
     s32 strlen(s32);
     M2C_UNK fn_80379EB8(void *, ...);
-    s32 fn_8021C530(s32, u8 *);
+    s32 strcmp(s32, u8 *);
     u8 buf[0x11];
     NameNode **link;
     NameNode *node;
@@ -525,7 +525,7 @@ s32 fn_8037CA3C(void *arg0, s32 arg1) {
     fn_8037C4C8(buf, (const char *)arg1);
     link = (NameNode **)((u8 *)arg0 + 0x18);
     while ((node = *link) != NULL) {
-        if (fn_8021C530(node->key, buf) == 0) {
+        if (strcmp(node->key, buf) == 0) {
             break;
         }
         link = &node->next;
@@ -574,7 +574,7 @@ s32 fn_8037CBC0(S8037CBC0 *arg0,s32 arg1,s32 arg2,s32 arg3);
 s32 fn_8037CBC0(S8037CBC0 *arg0,s32 arg1,s32 arg2,s32 arg3) {
 s32 strlen(s32);
 M2C_UNK strcpy(void *,s32);
-s32 fn_8021C530(s32,u8 *);
+s32 strcmp(s32,u8 *);
 void *fn_8037CF7C(s32,s32);
 M2C_UNK fn_80379EB8(void *,...);
 extern const u8 lbl_803DA1F8[];
@@ -606,7 +606,7 @@ a=n+arg2;
 arg2=a+1;
 fn_8037C4C8(key,buf);
 node=arg0->f18;
-while(node){if(fn_8021C530(node->f0,key)==0)break;node=node->f10;}
+while(node){if(strcmp(node->f0,key)==0)break;node=node->f10;}
 if(!node){fn_80379EB8((u8 *)lbl_803DA1F8+0x16B);*(char**)arg1=(char *)NULL;return -1;}
 if(node->f4==5)size=32;
 else if(node->f8==2){size=strlen(node->fC)+strlen((s32)arg3)+3;}

@@ -1,8 +1,5 @@
 /* MSL_C uart_console_io_gcn.c from the Skyward Sword decomp (zeldaret/ss, CC0): its code is the game's (0x80220874-0x8022094C,
    built with the MSL flags cflags_ss_msl). The game's names for its functions: */
-#define __TRK_write_console fn_80227FF0
-#define __write_console fn_80220874
-#define __close_console fn_80220944
 
 #include "uart_console_io_gcn.h"
 #include <rvl/OS.h>

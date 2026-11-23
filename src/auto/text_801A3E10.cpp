@@ -246,7 +246,7 @@ extern T_lbl_8056FF40 *lbl_8056FF40;
 s32 fn_80020690(s32,s32,s32);
 s32 fn_800B065C(s32);
 void *fn_800BE474(void *,u32);
-void fn_80354900(s64);
+void OSSleepTicks(s64);
 
 void *fn_8001787C(s32);
 
@@ -1435,7 +1435,7 @@ s32 fn_801A5D48(Obj80406E20 *arg0, Obj803EC830 *arg1, s32 arg2, s32 arg3, s32 ar
                         fn_800AF6DC(spC, (s32)c, 0);
                         for (;;) {
                             if (fn_800B065C((s32)spC)) break;
-                            fn_80354900((s64)10 * ((*(u32 *)0x800000F8 / 4) / 1000));
+                            OSSleepTicks((s64)10 * ((*(u32 *)0x800000F8 / 4) / 1000));
                         }
                     }
                     break;
@@ -1444,7 +1444,7 @@ s32 fn_801A5D48(Obj80406E20 *arg0, Obj803EC830 *arg1, s32 arg2, s32 arg3, s32 ar
                         fn_8001FB40((s32)sp8, (s32)c, 0);
                         for (;;) {
                             if (fn_80020690((s32)sp8, (s32)c, 0)) break;
-                            fn_80354900((s64)10 * ((*(u32 *)0x800000F8 / 4) / 1000));
+                            OSSleepTicks((s64)10 * ((*(u32 *)0x800000F8 / 4) / 1000));
                         }
                     }
                     break;

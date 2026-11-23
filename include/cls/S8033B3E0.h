@@ -1,6 +1,6 @@
 #ifndef CLS_S8033B3E0_H
 #define CLS_S8033B3E0_H
-/* S8033B3E0: first parameter of fn_8033B3E0 */
+/* S8033B3E0: first parameter of HBMSEQSetState */
 #define S8033B3E0_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \

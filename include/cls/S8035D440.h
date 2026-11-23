@@ -1,6 +1,6 @@
 #ifndef CLS_S8035D440_H
 #define CLS_S8035D440_H
-/* S8035D440: first parameter of fn_8035D440 */
+/* S8035D440: first parameter of __AXSetPBDefault */
 #define S8035D440_MEMBERS \
     u8 p0[0x14]; \
     s32 f14; \

@@ -34,8 +34,8 @@ namespace nw4hbm {
 
 #ifdef SAKENS_FN
         /* SAKENS: the game's names of Material::GetTexSRTAry / GetIndTexSRTAry (lyt_material.cpp) */
-        extern "C" const TexSRT* fn_80328C80(const Material* self);
-        extern "C" const TexSRT* fn_80328CC0(const Material* self);
+        extern "C" const TexSRT* GetTexSRTAry__Q36nw4hbm3lyt8MaterialFv(const Material* self);
+        extern "C" const TexSRT* GetIndTexSRTAry__Q36nw4hbm3lyt8MaterialFv(const Material* self);
 #endif
 
         class Material {
@@ -121,7 +121,7 @@ namespace nw4hbm {
             void SetTexSRTElement(u32 texSRTIdx, u32 eleIdx, f32 value) {
                 NW4HBM_ASSERT(293, texSRTIdx < mGXMemNum.texSRT);
 #ifdef SAKENS_FN
-                f32* srtAry = reinterpret_cast<f32*>(const_cast<TexSRT*>(&fn_80328C80(this)[texSRTIdx]));
+                f32* srtAry = reinterpret_cast<f32*>(const_cast<TexSRT*>(&GetTexSRTAry__Q36nw4hbm3lyt8MaterialFv(this)[texSRTIdx]));
 #else
                 f32* srtAry = reinterpret_cast<f32*>(&GetTexSRTAry()[texSRTIdx]);
 #endif
@@ -131,7 +131,7 @@ namespace nw4hbm {
             void SetIndTexSRTElement(u32 texSRTIdx, u32 eleIdx, f32 value) {
                 NW4HBM_ASSERT(309, texSRTIdx < mGXMemNum.indSRT);
 #ifdef SAKENS_FN
-                f32* srtAry = reinterpret_cast<f32*>(const_cast<TexSRT*>(&fn_80328CC0(this)[texSRTIdx]));
+                f32* srtAry = reinterpret_cast<f32*>(const_cast<TexSRT*>(&GetIndTexSRTAry__Q36nw4hbm3lyt8MaterialFv(this)[texSRTIdx]));
 #else
                 f32* srtAry = reinterpret_cast<f32*>(&GetIndTexSRTAry()[texSRTIdx]);
 #endif

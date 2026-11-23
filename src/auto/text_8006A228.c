@@ -613,7 +613,7 @@ void *fn_8006ABC0(Obj803E76D0 *arg0, void *parent) {
 }
 
 void *fn_8006AC30(Obj803E76D0 *arg0, s32 arg1) {
-    M2C_UNK fn_802157A0(s32, void *(*)(void *, s32));
+    M2C_UNK __destroy_new_array(s32, void *(*)(void *, s32));
     void *fn_8006ACBC(void *, s32);
     s32 temp_r0;
 
@@ -621,7 +621,7 @@ void *fn_8006AC30(Obj803E76D0 *arg0, s32 arg1) {
         temp_r0 = arg0->f34;
         arg0->f10 = lbl_803E76D0;
         if (temp_r0 != 0) {
-            fn_802157A0(temp_r0, fn_8006ACBC);
+            __destroy_new_array(temp_r0, fn_8006ACBC);
             arg0->f34 = 0;
         }
         fn_80017824(arg0, 0);
@@ -656,21 +656,21 @@ void *fn_8006ACBC(void *arg0, s32 arg1) {
 
 void fn_8006AD34(Obj803E76D0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 fn_8000D7B8(s32);
-    M2C_UNK fn_802157A0(s32, void *(*)(void *, s32));
-    s32 fn_80215470(s32, void (*)(s32 *), void *(*)(void *, s32), s32, s32);
+    M2C_UNK __destroy_new_array(s32, void *(*)(void *, s32));
+    s32 __construct_new_array(s32, void (*)(s32 *), void *(*)(void *, s32), s32, s32);
     void *fn_8006ACBC(void *, s32);
     void fn_8006ADF4(s32 *);
     s32 p;
 
     p = arg0->f34;
     if (p != 0) {
-        fn_802157A0(p, fn_8006ACBC);
+        __destroy_new_array(p, fn_8006ACBC);
         arg0->f34 = 0;
     }
     if (arg1 <= 0) {
         arg0->f38 = 0;
     } else {
-        arg0->f34 = fn_80215470(fn_8000D7B8((arg1 * 8) + 0x10), fn_8006ADF4, fn_8006ACBC, 8, arg1);
+        arg0->f34 = __construct_new_array(fn_8000D7B8((arg1 * 8) + 0x10), fn_8006ADF4, fn_8006ACBC, 8, arg1);
         arg0->f38 = arg1;
     }
     arg0->f3C = 0;

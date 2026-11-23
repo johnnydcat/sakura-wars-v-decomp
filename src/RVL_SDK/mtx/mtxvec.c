@@ -4,7 +4,7 @@
 
 // clang-format off
 
-asm void fn_80346510
+asm void PSMTXMultVec
 (
     const register Mtx m,
     const register Vec *src,

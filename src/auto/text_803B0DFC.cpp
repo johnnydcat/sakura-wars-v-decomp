@@ -313,7 +313,7 @@ s32 fn_803B0F64(void) {
 void *fn_803B0F7C(Obj8043A088 *arg0, s32 arg1, f32 arg2) {
     u32 fn_8037EF34(u32);
     M2C_UNK fn_8037EEDC(void *, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_802519EC(void *);
+    M2C_UNK mwPlyInitSfdFx(void *);
     M2C_UNK fn_80253774(s32);
     s32 fn_80253784(void);
     M2C_UNK fn_80379D08(const char *, ...);
@@ -343,7 +343,7 @@ void *fn_803B0F7C(Obj8043A088 *arg0, s32 arg1, f32 arg2) {
     cfg.a = arg1;
     cfg.b = 2;
     cfg.c = 0;
-    fn_802519EC(&cfg);
+    mwPlyInitSfdFx(&cfg);
     fn_80253774(1);
     fn_80379D08(((const char *)lbl_803DBEC0));
     fn_80379D08(((const char *)lbl_803DBEC0) + 0x13, arg2);
@@ -364,7 +364,7 @@ typedef struct T803B10D4_e {
 } T803B10D4_e;
 ItemList *fn_803B10D4(Obj8043A088 *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
-    M2C_UNK fn_80251D28();
+    M2C_UNK mwPlyFinishSfdFx();
     M2C_UNK fn_80379EB8(const char *, ...);
     extern void *lbl_8043A088[4];
     extern const u32 lbl_803DBEC0[58];
@@ -383,7 +383,7 @@ ItemList *fn_803B10D4(Obj8043A088 *arg0, s32 arg1) {
             off += 4;
             i++;
         }
-        fn_80251D28();
+        mwPlyFinishSfdFx();
         if (arg0 != NULL) {
             arg0->f10 = (void *)lbl_803DF4E0;
             arg0->f0 = 0x44414544;

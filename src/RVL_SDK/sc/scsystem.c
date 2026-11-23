@@ -1,13 +1,6 @@
 /* Wii SDK: from the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0); here its functions from 0x80357C40 to 0x80358684
    are identical to the game's. */
 /* names this game's symbols.txt has for these functions */
-#define NANDPrivateCreateAsync fn_80346DD0
-#define NANDPrivateCreateDirAsync fn_80347450
-#define NANDPrivateDeleteAsync fn_80347100
-#define NANDPrivateGetStatusAsync fn_80347B50
-#define NANDPrivateGetTypeAsync fn_80348D20
-#define NANDReadAsync fn_80347230
-#define NANDWriteAsync fn_80347320
 #include <cstring>
 #include <mem.h>
 #include "revolution/sc.h"
@@ -83,13 +76,13 @@ static u32 ItemRestSize;
 static SCControl Control;
 
 static void OpenCallbackFromReload(s32, NANDCommandBlock*);
-static void fn_80357730(s32 result, NANDCommandBlock* block);
-static void fn_803579E0(s32 result, NANDCommandBlock* block);
-static void fn_80357820(s32 result, NANDCommandBlock* block);
+static void ReadCallbackFromReload(s32 result, NANDCommandBlock* block);
+static void CloseCallbackFromReloadError(s32 result, NANDCommandBlock* block);
+static void CloseCallbackFromReload(s32 result, NANDCommandBlock* block);
 static void ErrorFromReload(s32 result);
-void fn_803578B0(void);
+void FinishFromReload(void);
 static BOOL UnpackItem(const u8*, SCItem*);
-u32 fn_803579F0(u8* bufp, u32 bufSize);
+u32 ParseConfBuf(u8* bufp, u32 bufSize);
 
 static u8* __SCGetConfBuf(void) {
     return ConfBuf;
@@ -174,7 +167,7 @@ u32 SCCheckStatus(void) {
         SetBgJobStatus(1);
         OSRestoreInterrupts(enabled);
 
-        if (fn_803579F0(Control.reloadBufp[0], Control.reloadedSize[0]) == 0) {
+        if (ParseConfBuf(Control.reloadBufp[0], Control.reloadedSize[0]) == 0) {
             enabled = OSDisableInterrupts();
 
             if (__SCGetConfBuf() != Control.reloadBufp[0]) {
@@ -235,7 +228,7 @@ void OpenCallbackFromReload(s32 result, NANDCommandBlock* block) {
         Control.nandNeedClose = TRUE;
 
         if (NANDReadAsync(&Control.nandFileInfo, Control.reloadBufp[Control.reloadFileCount], Control.reloadSizeExpected[Control.reloadFileCount],
-                          fn_80357730, &Control.nandCommandBlock) == 0) {
+                          ReadCallbackFromReload, &Control.nandCommandBlock) == 0) {
             return;
         }
     }
@@ -243,12 +236,12 @@ void OpenCallbackFromReload(s32 result, NANDCommandBlock* block) {
     ErrorFromReload(result);
 }
 
-void fn_80357730(s32 result, NANDCommandBlock* block) {
+void ReadCallbackFromReload(s32 result, NANDCommandBlock* block) {
     if (result == Control.reloadSizeExpected[Control.reloadFileCount]) {
         Control.reloadedSize[Control.reloadFileCount] = (u32)result;
         Control.nandNeedClose = FALSE;
 
-        if (NANDCloseAsync(&Control.nandFileInfo, fn_80357820, &Control.nandCommandBlock) == 0) {
+        if (NANDCloseAsync(&Control.nandFileInfo, CloseCallbackFromReload, &Control.nandCommandBlock) == 0) {
             return;
         }
     }
@@ -256,16 +249,16 @@ void fn_80357730(s32 result, NANDCommandBlock* block) {
     ErrorFromReload((s32)((result == 0) ? -128 : result));
 }
 
-void fn_80357820(s32 result, NANDCommandBlock* block) {
+void CloseCallbackFromReload(s32 result, NANDCommandBlock* block) {
     if (result == 0) {
-        fn_803578B0();
+        FinishFromReload();
         return;
     }
 
     ErrorFromReload(result);
 }
 
-void fn_803578B0(void) {
+void FinishFromReload(void) {
     u32 status;
 
 nextFile:
@@ -312,19 +305,19 @@ static void ErrorFromReload(s32 result) {
     Control.reloadedSize[Control.reloadFileCount] = 0;
 
     if (Control.nandNeedClose) {
-        if (NANDCloseAsync(&Control.nandFileInfo, fn_803579E0, &Control.nandCommandBlock) == 0) {
+        if (NANDCloseAsync(&Control.nandFileInfo, CloseCallbackFromReloadError, &Control.nandCommandBlock) == 0) {
             return;
         }
     }
 
-    fn_803578B0();
+    FinishFromReload();
 }
 
-void fn_803579E0(s32 result, NANDCommandBlock* block) {
-    fn_803578B0();
+void CloseCallbackFromReloadError(s32 result, NANDCommandBlock* block) {
+    FinishFromReload();
 }
 
-u32 fn_803579F0(u8* bufp, u32 bufSize) {
+u32 ParseConfBuf(u8* bufp, u32 bufSize) {
     u8 *bufTop, *bufEndp;
     u32 numItems, loopItem;
     SCItem item;
@@ -715,7 +708,7 @@ BOOL SCFindU32Item(u32* data, SCItemID id) {
 }
 
 /* this SDK's: no Petari counterpart (was the piece text_80358690) */
-s32 fn_80358690(s32 arg0,u32 arg1) {
+BOOL SCReplaceU8Item(u8 arg0, SCItemID arg1) {
 u8 buf[0x20];
 s8 value=arg0;
 u8 *base;
@@ -787,7 +780,7 @@ enum {
     MY_STEP_FLUSH_CLOSE_FILE_FROM_ERROR
 };
 
-/* Petari's SCReplaceIntegerItem/SCReplaceU8Item: this game's SCReplaceU8Item is fn_80358690, SCReplaceIntegerItem inlined into it; __SCIsDirty is inlined */
+/* Petari's SCReplaceIntegerItem/SCReplaceU8Item: this game's SCReplaceU8Item is SCReplaceU8Item, SCReplaceIntegerItem inlined into it; __SCIsDirty is inlined */
 
 void SCFlushAsync(SCFlushCallback callback) {
     SCControl* cp = &Control;

@@ -312,7 +312,7 @@ BOOL DVDLowGetNoDiscBufferSizes(const u32 partitionWordOffset, u32* numTmdBytes,
 BOOL DVDLowGetNoDiscOpenPartitionParams(const u32 partitionWordOffset, ESTicket* eTicket, u32* numTmdBytes, ESTitleMeta* tmd, u32* numCertBytes, u8* certificates, u32* dataWordOffset, u8* h3HashPtr, DVDLowCallback callback);
 BOOL DVDLowReportKey(DVDVideoReportKey* reportKey, u32 format, u32 lsn, DVDLowCallback callback);
 u32 DVDLowGetControlRegister(void);
-u32 DVDLowGetStatusRegister(void);
+u32 DVDLowGetControlRegister(void);
 BOOL DVDLowPrepareControlRegister(DVDLowCallback callback);
 BOOL DVDLowPrepareStatusRegister(DVDLowCallback callback);
 BOOL DVDLowUnencryptedRead(void*, u32, u32, DVDLowCallback);

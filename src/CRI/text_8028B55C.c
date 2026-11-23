@@ -48,9 +48,9 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
 
-s32 fn_80230D1C(void *arg0);
+s32 ADXT_GetStat(void *arg0);
 
-void fn_802316D0(void *arg0,s32 arg1);
+void ADXT_SetSvrFreq(void *arg0,s32 arg1);
 
 /* unit-local structs (m2 fork A) */
 #define N_criProcess8026E334_vt_MEMBERS \
@@ -67,8 +67,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -116,8 +116,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
 }
 
 static inline s32 criIsReady8026E334(void *arg0) {
-    s32 fn_80230D1C(void *);
-    return fn_80230D1C(arg0) == 3;
+    s32 ADXT_GetStat(void *);
+    return ADXT_GetStat(arg0) == 3;
 }
 /* unit-local structs (m2 fork A) */
 #define N_criUpdate8026E334_arg0_MEMBERS \
@@ -134,8 +134,8 @@ static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -184,7 +184,7 @@ mid:
     r = fn_8027E748((s32)arg0, 0x1B);
     if (((Obj803D1C28_f20AC *)vt)->f44 != r) {
         ((Obj803D1C28_f20AC *)vt)->f44 = r;
-        fn_802316D0(h, r);
+        ADXT_SetSvrFreq(h, r);
     }
     return result.value;
 }
@@ -210,13 +210,13 @@ s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2);
 
 void fn_8028AE84(void *arg0);
 
-s32 fn_8028B088(void *h, s32 arg1, s32 arg2);
+s32 RFHN_ReqRdG(void *h, s32 arg1, s32 arg2);
 
-s32 fn_8028B2B4(void *arg0);
+s32 RFHN_GetStatG(void *arg0);
 
-M2C_UNK fn_8028B3C0(void *arg0);
+M2C_UNK RFHN_StopTrG(void *arg0);
 
-s32 fn_8028B4C8(void *arg0);
+s32 RFHN_IsAvailableRetryG(void *arg0);
 
 /* unit-local structs (m2 fork A) */
 #define N_fn_8028B55C_table_MEMBERS \
@@ -254,7 +254,7 @@ void fn_8028B574(void) {
     u8 p0[0x18]; \
     s32 (*f18)(s32, s32, s32);
 typedef struct N_fn_8028B5B4_lbl_80570100 { N_fn_8028B5B4_lbl_80570100_MEMBERS } N_fn_8028B5B4_lbl_80570100;
-s32 fn_8028B5B4(s32 arg0, s32 arg1, s32 arg2) {
+s32 ROFS_AddVolume(s32 arg0, s32 arg1, s32 arg2) {
     void fn_8028FE80(void);
     M2C_UNK fn_80292F18();
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
@@ -281,7 +281,7 @@ s32 fn_8028B5B4(s32 arg0, s32 arg1, s32 arg2) {
     u8 p0[0x1C]; \
     void (*f1C)(s32);
 typedef struct N_fn_8028B660_lbl_80570100 { N_fn_8028B660_lbl_80570100_MEMBERS } N_fn_8028B660_lbl_80570100;
-M2C_UNK fn_8028B660(s32 arg0) {
+M2C_UNK ROFS_DelVolume(s32 arg0) {
     void fn_8028FE80(void);
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
     extern const void *lbl_80570100;
@@ -300,7 +300,7 @@ M2C_UNK fn_8028B660(s32 arg0) {
     u8 p0[0x20]; \
     void (*f20)(s32);
 typedef struct N_fn_8028B6C8_lbl_80570100 { N_fn_8028B6C8_lbl_80570100_MEMBERS } N_fn_8028B6C8_lbl_80570100;
-M2C_UNK fn_8028B6C8(s32 arg0) {
+M2C_UNK ROFS_SetDefVolume(s32 arg0) {
     void fn_8028FE80(void);
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
     extern const void *lbl_80570100;
@@ -319,7 +319,7 @@ M2C_UNK fn_8028B6C8(s32 arg0) {
     u8 p0[0x28]; \
     s32 (*f28)(s32, s32);
 typedef struct N_fn_8028B730_lbl_80570100 { N_fn_8028B730_lbl_80570100_MEMBERS } N_fn_8028B730_lbl_80570100;
-s32 fn_8028B730(s32 arg0, s32 arg1) {
+s32 ROFS_Open(s32 arg0, s32 arg1) {
     void fn_8028FE80(void);
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
     extern const void *lbl_80570100;
@@ -343,18 +343,18 @@ M2C_UNK fn_8028B7AC(void *arg0) {
 
 M2C_UNK fn_8028B7E0(s32 arg0, s32 arg1, s32 arg2) {
     void fn_8028FE80(void);
-    s32 fn_8028B088(void *, s32, s32);
+    s32 RFHN_ReqRdG(void *, s32, s32);
 
     fn_8028FE80();
-    fn_8028B088((void *)arg0, arg1, arg2);
+    RFHN_ReqRdG((void *)arg0, arg1, arg2);
 }
 
 M2C_UNK fn_8028B834(void *arg0) {
     void fn_8028FE80(void);
-    M2C_UNK fn_8028B3C0();
+    M2C_UNK RFHN_StopTrG();
 
     fn_8028FE80();
-    fn_8028B3C0(arg0);
+    RFHN_StopTrG(arg0);
 }
 
 /* unit-local structs (m2 fork A) */
@@ -372,10 +372,10 @@ void fn_8028B868(void) {
 
 M2C_UNK fn_8028B884(void *arg0) {
     void fn_8028FE80(void);
-    s32 fn_8028B2B4(void *);
+    s32 RFHN_GetStatG(void *);
 
     fn_8028FE80();
-    fn_8028B2B4(arg0);
+    RFHN_GetStatG(arg0);
 }
 
 /* unit-local structs (m2 fork A) */
@@ -447,7 +447,7 @@ M2C_UNK fn_8028B9C0(s32 arg0, s32 arg1) {
     u8 p0[0x3C]; \
     s32 (*f3C)(s32, s32, s32);
 typedef struct N_fn_8028BA38_lbl_80570100 { N_fn_8028BA38_lbl_80570100_MEMBERS } N_fn_8028BA38_lbl_80570100;
-s32 fn_8028BA38(s32 arg0, s32 arg1, s32 arg2) {
+s32 ROFS_LoadDir(s32 arg0, s32 arg1, s32 arg2) {
     void fn_8028FE80(void);
     M2C_UNK fn_80292F18();
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
@@ -492,7 +492,7 @@ M2C_UNK fn_8028BAE4(s32 arg0, s32 arg1, s32 arg2) {
     u8 p0[0x48]; \
     s32 (*f48)(s32);
 typedef struct N_fn_8028BB6C_lbl_80570100 { N_fn_8028BB6C_lbl_80570100_MEMBERS } N_fn_8028BB6C_lbl_80570100;
-s32 fn_8028BB6C(s32 arg0) {
+s32 ROFS_IsExistFile(s32 arg0) {
     void fn_8028FE80(void);
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
     extern const void *lbl_80570100;
@@ -511,7 +511,7 @@ s32 fn_8028BB6C(s32 arg0) {
     u8 p0[0x4C]; \
     void (*f4C)(s32);
 typedef struct N_fn_8028BBD8_lbl_80570100 { N_fn_8028BBD8_lbl_80570100_MEMBERS } N_fn_8028BBD8_lbl_80570100;
-M2C_UNK fn_8028BBD8(s32 arg0) {
+M2C_UNK ROFS_GetNumFiles(s32 arg0) {
     void fn_8028FE80(void);
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
     extern const void *lbl_80570100;
@@ -527,29 +527,29 @@ M2C_UNK fn_8028BBD8(s32 arg0) {
 
 M2C_UNK fn_8028BC40(void *arg0) {
     void fn_8028FE80(void);
-    s32 fn_8028B4C8(void *);
+    s32 RFHN_IsAvailableRetryG(void *);
 
     fn_8028FE80();
-    fn_8028B4C8(arg0);
+    RFHN_IsAvailableRetryG(arg0);
 }
 
 s32 fn_8028C42C(s32 *arg0,s32 arg1);
 
 void fn_8028C764(void);
 
-s32 fn_8028C868(s32 arg0);
+s32 RFMAI_SetPfsFuncTblG(s32 arg0);
 
-s32 fn_8028C934(s32 arg0,s32 arg1,s32 arg2);
+s32 RFMAI_MountG(s32 arg0,s32 arg1,s32 arg2);
 
-s32 fn_8028D4A0(s32 arg0);
+s32 RFMAI_UnMountG(s32 arg0);
 
-s32 fn_8028D764(s32 arg0);
+s32 RFMAI_SetDefVolumeG(s32 arg0);
 
 u8 * fn_8028D954(void);
 
 void * fn_8028D974(void *arg0,s32 arg1);
 
-void * fn_8028DDD8(s32 arg0,s32 arg1,s32 arg2);
+void * RFMAI_OpenRangeG(s32 arg0,s32 arg1,s32 arg2);
 
 void fn_8028E3D0(void);
 
@@ -557,7 +557,7 @@ s32 fn_8028E5E0(s32 arg0, s32 arg1);
 
 s64 fn_8028E6AC(s32 arg0, s32 arg1);
 
-s32 fn_8028EA4C(s32 arg0, void *arg1);
+s32 RFMAI_GetVolumeInfG(s32 arg0, void *arg1);
 
 s32 fn_8028EB38(void *arg0, void *arg1, s32 arg2);
 
@@ -569,7 +569,7 @@ s32 fn_8028F3BC(s32 arg0);
 
 s32 fn_8028F530(s32 arg0);
 
-s32 fn_8028F684(s32 arg0,u8 *out,s32 max);
+s32 RFMAI_GetDirInfG(s32 arg0,u8 *out,s32 max);
 
 void fn_8028F994(s32 arg0, s32 arg1);
 
@@ -577,9 +577,9 @@ s32 fn_8028FD98(const char *arg0,s32 arg1,const char *arg2,s32 arg3,s32 arg4);
 
 void fn_8028FE80(void);
 
-s32 fn_802900BC(s32 arg0, u8 *arg1);
+s32 RFMAI_GetScrambleInfG(s32 arg0, u8 *arg1);
 
-s32 fn_802903D4(s32 arg0, s32 arg1, void *arg2);
+s32 RFMAI_CancelScrambleG(s32 arg0, s32 arg1, void *arg2);
 
 M2C_UNK fn_80292F18(void);
 
@@ -611,6 +611,6 @@ const u32 lbl_803D2A98[21] = {
     0x32303039, 0x2032313A, 0x31323A32, 0x370A0041, 0x7070656E, 0x643A204D, 0x57343330, 0x32205749,
     0x4933304A, 0x756C3230, 0x30385061, 0x74636830, 0x340A0000
 };  /* 0x803D2A98 size 0x54 */  /* no declaration in owner */
-__declspec(section ".rodata") void *lbl_803D2AEC[25] = { 0, 0, 0, &fn_8028C42C, &fn_8028C764, &fn_8028C868, &fn_8028C934, &fn_8028D4A0, &fn_8028D764, &fn_8028D954, &fn_8028D974, &fn_8028DDD8, &fn_8028E3D0, &fn_8028E5E0, &fn_8028EA4C, &fn_8028EB38, &fn_8028EFCC, &fn_8028F258, &fn_8028F3BC, &fn_8028F530, &fn_8028F684, &fn_8028F994, &fn_8028E6AC, &fn_802900BC, &fn_802903D4 };
+__declspec(section ".rodata") void *lbl_803D2AEC[25] = { 0, 0, 0, &fn_8028C42C, &fn_8028C764, &RFMAI_SetPfsFuncTblG, &RFMAI_MountG, &RFMAI_UnMountG, &RFMAI_SetDefVolumeG, &fn_8028D954, &fn_8028D974, &RFMAI_OpenRangeG, &fn_8028E3D0, &fn_8028E5E0, &RFMAI_GetVolumeInfG, &fn_8028EB38, &fn_8028EFCC, &fn_8028F258, &fn_8028F3BC, &fn_8028F530, &RFMAI_GetDirInfG, &fn_8028F994, &fn_8028E6AC, &RFMAI_GetScrambleInfG, &RFMAI_CancelScrambleG };
 
 __declspec(section ".sdata") const void *lbl_80570100 = 0;

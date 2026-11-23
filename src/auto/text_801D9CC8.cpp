@@ -210,7 +210,7 @@ struct ActorOwner {
 
 void *fn_801D9CC8(Obj80408008 *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
-    M2C_UNK fn_80215630(void *, void *, void *, s32, s32);
+    M2C_UNK __construct_array(void *, void *, void *, s32, s32);
     void fn_801D9E48(void *);
     M2C_UNK fn_8009518C(void *, void *);
     void fn_801D9D40(s32 *);
@@ -218,7 +218,7 @@ void *fn_801D9CC8(Obj80408008 *arg0, M2C_UNK arg1) {
 
     fn_80093C3C(arg0, arg1, 0x1007);
     arg0->f10 = ((M2C_UNK *)lbl_80408008);
-    fn_80215630((u8 *) arg0 + 0xA0, fn_801D9D40, fn_801D9D4C, 8, 3);
+    __construct_array((u8 *) arg0 + 0xA0, fn_801D9D40, fn_801D9D4C, 8, 3);
     fn_801D9E48(arg0);
     fn_8009518C(arg0, ((M2C_UNK *)lbl_80407F50));
     return arg0;
@@ -252,14 +252,14 @@ void *fn_801D9D4C(S801D9D4C *arg0, s32 arg1) {
 void *fn_801D9DC4(Obj80408008 *arg0, s32 arg1) {
     M2C_UNK fn_80093D04(void *, s32);
     M2C_UNK fn_80017884(void *);
-    M2C_UNK fn_80215728(void *, void *, s32, s32);
+    M2C_UNK __destroy_arr(void *, void *, s32, s32);
     void fn_801D9E6C(void *);
     void *fn_801D9D4C(S801D9D4C *, s32);
 
     if (arg0 != NULL) {
         arg0->f10 = ((M2C_UNK *)lbl_80408008);
         fn_801D9E6C(arg0);
-        fn_80215728((u8 *) arg0 + 0xA0, fn_801D9D4C, 8, 3);
+        __destroy_arr((u8 *) arg0 + 0xA0, fn_801D9D4C, 8, 3);
         fn_80093D04(arg0, 0);
         if (arg1 > 0) {
             fn_80017884(arg0);

@@ -1,12 +1,6 @@
 /* MSL_C ansi_files.c from the Skyward Sword decomp (zeldaret/ss, CC0): its code is the game's (0x80216158-0x80216268,
    built with the MSL flags cflags_ss_msl). The game's names for its functions: */
 #define free fn_8000D744
-#define __flush_all fn_802161FC
-#define fclose fn_80217ED0
-#define fflush fn_80217F8C
-#define __read_console fn_80227F88
-#define __write_console fn_80220874
-#define __close_console fn_80220944
 
 #include "alloc.h"
 #include "ansi_files.h"

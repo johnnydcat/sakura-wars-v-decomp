@@ -1,6 +1,5 @@
 /* Wii SDK: 0x80302E10 to 0x803030AC. From the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0);
    identical code here (every function in it matches); DSPCheckInit..DSPAssertTask added from this SDK. */
-#define __DSPHandler fn_80303100
 #include "revolution/dsp.h"
 #include "revolution/dsp/dsp_debug.h"
 #include "revolution/dsp/dsp_task.h"
@@ -73,33 +72,33 @@ void DSPInit(void) {
 /* DSPCheckInit, DSPAddTask, DSPCancelTask, DSPAssertTask (this SDK's dsp.c; the game names them by address) */
 extern DSPTaskInfo *__DSP_rude_task;
 extern BOOL __DSP_rude_task_pending;
-void fn_80303870(DSPTaskInfo *task); /* __DSP_insert_task */
-void fn_803036E0(DSPTaskInfo *task); /* __DSP_boot_task */
+void __DSP_insert_task(DSPTaskInfo *task); /* __DSP_insert_task */
+void __DSP_boot_task(DSPTaskInfo *task); /* __DSP_boot_task */
 
-BOOL fn_80302F30(void) {
+BOOL DSPCheckInit(void) {
     return __DSP_init_flag;
 }
 
-DSPTaskInfo* fn_80302F40(DSPTaskInfo* task) {
+DSPTaskInfo* DSPAddTask(DSPTaskInfo* task) {
     BOOL old = OSDisableInterrupts();
-    fn_80303870(task);
+    __DSP_insert_task(task);
     task->state = 0;
     task->flags = 1;
     OSRestoreInterrupts(old);
     if (task == __DSP_first_task) {
-        fn_803036E0(task);
+        __DSP_boot_task(task);
     }
     return task;
 }
 
-DSPTaskInfo* fn_80302FB0(DSPTaskInfo* task) {
+DSPTaskInfo* DSPCancelTask(DSPTaskInfo* task) {
     BOOL old = OSDisableInterrupts();
     task->flags |= 2;
     OSRestoreInterrupts(old);
     return task;
 }
 
-DSPTaskInfo* fn_80302FF0(DSPTaskInfo* task) {
+DSPTaskInfo* DSPAssertTask(DSPTaskInfo* task) {
     BOOL old = OSDisableInterrupts();
     if (__DSP_curr_task == task) {
         __DSP_rude_task = task;

@@ -235,7 +235,7 @@ fn_8036ED10(lbl_805709A0->f28,&spC,&sp8);
 }
 
 f32 fn_80023768(s32 arg0, f32 farg0, f32 farg1, f32 farg2) {
-    f64 fn_80224580(f32, f32);
+    f64 atan2(f32, f32);
     f32 temp_f0;
     f32 var_f29;
 
@@ -249,7 +249,7 @@ f32 fn_80023768(s32 arg0, f32 farg0, f32 farg1, f32 farg2) {
         }
         break;
     case 2:
-        temp_f0 = (f32) fn_80224580(farg0 - farg1, farg2 - farg1);
+        temp_f0 = (f32) atan2(farg0 - farg1, farg2 - farg1);
         if (var_f29 < farg1) {
             var_f29 = farg2 - temp_f0;
         } else if (var_f29 > farg2) {
@@ -261,12 +261,12 @@ f32 fn_80023768(s32 arg0, f32 farg0, f32 farg1, f32 farg2) {
 }
 
 void fn_80023824(T_fn_80023824_arg0 *arg0, f32 farg0, f32 farg1, f32 farg2) {
-    f64 fn_8022457C(f32, f32);
+    f64 asin(f32, f32);
     s32 fn_80381544(f32);
     f32 fn_8039DF20(f32);
 
-    arg0->f4 = fn_80381544(10430.378f * (f32) fn_8022457C(farg0, farg2));
-    arg0->f0 = -fn_80381544(10430.378f * (f32) fn_8022457C(farg1, fn_8039DF20(farg0 * farg0 + farg2 * farg2)));
+    arg0->f4 = fn_80381544(10430.378f * (f32) asin(farg0, farg2));
+    arg0->f0 = -fn_80381544(10430.378f * (f32) asin(farg1, fn_8039DF20(farg0 * farg0 + farg2 * farg2)));
     arg0->f8 = 0;
 }
 

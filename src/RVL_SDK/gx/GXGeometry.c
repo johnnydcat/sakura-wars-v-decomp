@@ -68,6 +68,8 @@ inline void __GXSetTexGen(u32 tgState) {
     }
 }
 
+static void __GXSetGenModeInline(void);
+
 void __GXSetDirtyState() {
     u32 dState = gx->dirtyState;
 
@@ -80,7 +82,7 @@ void __GXSetDirtyState() {
     }
 
     if (dState & 0x00000004) {
-        __GXSetGenMode();
+        __GXSetGenModeInline();
     }
 
     if (dState & 0x00000008) {
@@ -195,15 +197,10 @@ void GXSetCullMode(GXCullMode mode) {
     gx->dirtyState |= 4;
 }
 
-void GXSetCoPlanar(GXBool enable) {
-    u32 reg;
-    SC_GEN_MODE_SET_ZFREEZE(gx->genMode, enable);
-    reg = SU_SSMASK(0x80000, 0xFE);
-    GX_WRITE_RA_REG(reg);
-    GX_WRITE_RA_REG(gx->genMode);
-}
+/* GXSetCoPlanar: this SDK's version is in text_80313D10.c (this copy was dead-stripped) */
 
-void __GXSetGenMode(void) {
+/* this SDK's __GXSetGenMode is in text_80313D10.c; __GXSetDirtyState inlines this file's copy of it */
+static void __GXSetGenModeInline(void) {
     GX_WRITE_RA_REG(gx->genMode);
     gx->bpSentNot = GX_FALSE;
 }

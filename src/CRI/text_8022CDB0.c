@@ -67,108 +67,108 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
 
-void fn_80229948(void);
+void ADXF_Init(void);
 
-void fn_802299FC(void);
+void ADXF_Finish(void);
 
-void fn_802371DC(void);
-void fn_802371E0(void);
+void ADXCRS_Lock(void);
+void ADXCRS_Unlock(void);
 
-void fn_8022CD34(s32 arg0, s32 arg1);
+void adxini_rnaerr_cbfn(s32 arg0, s32 arg1);
 
-void fn_8022CD3C(s32 arg0, s32 arg1);
+void adxini_lscerr_cbfn(s32 arg0, s32 arg1);
 
-s32 fn_8022CD44(void);
+s32 adxt_exec_main_thrd(void);
 
-s32 fn_8022CD68(void);
+s32 adxt_exec_tsvr(void);
 
-s32 fn_8022CD8C(void);
+s32 adxt_exec_fssvr(void);
 
-void fn_80237184(void);
-void fn_80243A18(void);
-void fn_802426C4(void);
-void fn_802418A4(void);
-void fn_80237F68(void);
-void fn_8022D278(void);
-void fn_8024985C(void);
-void fn_8023FCAC(void);
+void ADXCRS_Init(void);
+void SJUNI_Init(void);
+void SJRBF_Init(void);
+void SJMEM_Init(void);
+void ADXERR_Init(void);
+void ADXSJD_Init(void);
+void ADXRNA_Init(void);
+void LSC_Init(void);
 s32 fn_80249904(void);
-void fn_80231690(s32);
-void fn_8023FBB4(s32,s32);
-void fn_80249864(void);
-s32 fn_8022E780(void);
-void fn_80245CF0(void);
-M2C_UNK fn_80245390(M2C_UNK,s32,s32,s32,s32);
-s32 fn_80244F60(s32,s32,s32,s32,s32);
+void ADXT_SetDefSvrFreq(s32);
+void LSC_EntryErrFunc(s32,s32);
+void ADXRNA_EntryErrFunc(void);
+s32 ADXSTM_Init(void);
+void SVM_Init(void);
+M2C_UNK SVM_SetCbSvrId(M2C_UNK,s32,s32,s32,s32);
+s32 SVM_SetCbSvr(s32,s32,s32,s32,s32);
 
-void fn_8022CDB0(void) {
+void ADXT_Init(void) {
  lbl_80450E28[0] = (s32)lbl_803CAFA0;
  fn_80249904();
  if (lbl_80450E10[0] == 0) {
- fn_80237184(); fn_802371DC(); fn_80243A18(); fn_802426C4();
- fn_802418A4(); fn_80237F68(); fn_8022E780(); fn_8022D278();
- fn_80229948(); fn_8024985C(); fn_8023FCAC(); fn_80245CF0();
- ((void (*)(s32,s32))fn_80249864)((s32)fn_8022CD34,0);
- fn_8023FBB4((s32)fn_8022CD3C,0);
+ ADXCRS_Init(); ADXCRS_Lock(); SJUNI_Init(); SJRBF_Init();
+ SJMEM_Init(); ADXERR_Init(); ADXSTM_Init(); ADXSJD_Init();
+ ADXF_Init(); ADXRNA_Init(); LSC_Init(); SVM_Init();
+ ((void (*)(s32,s32))ADXRNA_EntryErrFunc)((s32)adxini_rnaerr_cbfn,0);
+ LSC_EntryErrFunc((s32)adxini_lscerr_cbfn,0);
  memset(lbl_80450E30,0,0xC40);
- fn_80245390(2,1,(s32)fn_8022CD68,0,(s32)lbl_803CAFF8);
- lbl_80450E20[0] = ((s32 (*)(s32,s32,s32,void *))fn_80244F60)(4,(s32)fn_8022CD8C,0,lbl_803CAFF8+0xF);
- lbl_80450E18[0] = ((s32 (*)(s32,s32,s32,void *))fn_80244F60)(5,(s32)fn_8022CD44,0,lbl_803CAFF8+0x1F);
+ SVM_SetCbSvrId(2,1,(s32)adxt_exec_tsvr,0,(s32)lbl_803CAFF8);
+ lbl_80450E20[0] = ((s32 (*)(s32,s32,s32,void *))SVM_SetCbSvr)(4,(s32)adxt_exec_fssvr,0,lbl_803CAFF8+0xF);
+ lbl_80450E18[0] = ((s32 (*)(s32,s32,s32,void *))SVM_SetCbSvr)(5,(s32)adxt_exec_main_thrd,0,lbl_803CAFF8+0x1F);
  lbl_80450E24[0]=0; lbl_80450E1C[0]=0;
- fn_80231690(0x3C); fn_802371E0();
+ ADXT_SetDefSvrFreq(0x3C); ADXCRS_Unlock();
  }
  lbl_80450E10[0]++;
 
 }
 
-void fn_8022CEE0(void) {
-void fn_80230878(void);
-void fn_80249860(void);
-void fn_8022E7CC(void);
-void fn_8023FD20(void);
-void fn_802371DC(void);
-void fn_802451B4(M2C_UNK,s32);
-void fn_80245DA8(void);
-void fn_8022D2CC(void);
-void fn_80237FB0(void);
-void fn_80241900(void);
-M2C_UNK fn_80242720(void);
-void fn_80243A74(void);
-void fn_802371E0(void);
-void fn_802371B0(void);
-void fn_80244ED8(s32);
-M2C_UNK fn_802305E0(s32);
+void ADXT_Finish(void) {
+void ADXT_DestroyAll(void);
+void ADXRNA_Finish(void);
+void ADXSTM_Finish(void);
+void LSC_Finish(void);
+void ADXCRS_Lock(void);
+void SVM_DelCbSvr(M2C_UNK,s32);
+void SVM_Finish(void);
+void ADXSJD_Finish(void);
+void ADXERR_Finish(void);
+void SJMEM_Finish(void);
+M2C_UNK SJRBF_Finish(void);
+void SJUNI_Finish(void);
+void ADXCRS_Unlock(void);
+void ADXCRS_Finish(void);
+void SVM_CallErr1(s32);
+M2C_UNK ADXT_Destroy(s32);
 
 u8 *p;
 s32 i;
 if(lbl_80450E10[0]<=0) {
-fn_80244ED8((s32)(lbl_803CAFF8+0x33));
+SVM_CallErr1((s32)(lbl_803CAFF8+0x33));
 return;
 }
 if(--lbl_80450E10[0]==0) {
-fn_80230878();
-fn_80249860();
-fn_802299FC();
-fn_8022E7CC();
-fn_8023FD20();
-fn_802371DC();
-fn_802451B4(2,1);
-fn_802451B4(4,lbl_80450E20[0]);
-fn_802451B4(5,lbl_80450E18[0]);
-fn_80245DA8();
-fn_8022D2CC();
-fn_80237FB0();
-fn_80241900();
-fn_80242720();
-fn_80243A74();
-fn_802371E0();
-fn_802371B0();
+ADXT_DestroyAll();
+ADXRNA_Finish();
+ADXF_Finish();
+ADXSTM_Finish();
+LSC_Finish();
+ADXCRS_Lock();
+SVM_DelCbSvr(2,1);
+SVM_DelCbSvr(4,lbl_80450E20[0]);
+SVM_DelCbSvr(5,lbl_80450E18[0]);
+SVM_Finish();
+ADXSJD_Finish();
+ADXERR_Finish();
+SJMEM_Finish();
+SJRBF_Finish();
+SJUNI_Finish();
+ADXCRS_Unlock();
+ADXCRS_Finish();
 p=lbl_80450E30[0];
 i=0;
 do {
 if((s8)*p!=0) {
-fn_80244ED8((s32)(lbl_803CAFF8+0x7E));
-fn_802305E0((s32)p);
+SVM_CallErr1((s32)(lbl_803CAFF8+0x7E));
+ADXT_Destroy((s32)p);
 }
 i++;
 p+=0xC4;
@@ -176,37 +176,37 @@ p+=0xC4;
 }
 }
 
-void fn_8022D2CC(void);
+void ADXSJD_Finish(void);
 
-void fn_8022E7CC(void);
+void ADXSTM_Finish(void);
 
-M2C_UNK fn_802305E0(s32 arg0);
+M2C_UNK ADXT_Destroy(s32 arg0);
 
-void fn_80230878(void);
+void ADXT_DestroyAll(void);
 
-s32 fn_80230D1C(void *arg0);
+s32 ADXT_GetStat(void *arg0);
 
-void fn_802316D0(void *arg0,s32 arg1);
+void ADXT_SetSvrFreq(void *arg0,s32 arg1);
 
-void fn_802371B0(void);
+void ADXCRS_Finish(void);
 
-void fn_80237FB0(void);
+void ADXERR_Finish(void);
 
-void fn_8023FD20(void);
+void LSC_Finish(void);
 
-void fn_80241900(void);
+void SJMEM_Finish(void);
 
-M2C_UNK fn_80242720(void);
+M2C_UNK SJRBF_Finish(void);
 
-void fn_80243A74(void);
+void SJUNI_Finish(void);
 
-void fn_80244ED8(s32 arg0);
+void SVM_CallErr1(s32 arg0);
 
-void fn_802451B4(M2C_UNK arg0, s32 arg1);
+void SVM_DelCbSvr(M2C_UNK arg0, s32 arg1);
 
-void fn_80245DA8(void);
+void SVM_Finish(void);
 
-void fn_80249860(void);
+void ADXRNA_Finish(void);
 
 typedef struct V_criProcess8026E334_vt {
     u8 p0[0x3C];
@@ -222,8 +222,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -271,8 +271,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
 }
 
 static inline s32 criIsReady8026E334(void *arg0) {
-    s32 fn_80230D1C(void *);
-    return fn_80230D1C(arg0) == 3;
+    s32 ADXT_GetStat(void *);
+    return ADXT_GetStat(arg0) == 3;
 }
 static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_8027E748(s32, s32);
@@ -284,8 +284,8 @@ static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -334,7 +334,7 @@ mid:
     r = fn_8027E748((s32)arg0, 0x1B);
     if (((Obj803D1C28_f20AC *)vt)->f44 != r) {
         ((Obj803D1C28_f20AC *)vt)->f44 = r;
-        fn_802316D0(h, r);
+        ADXT_SetSvrFreq(h, r);
     }
     return result.value;
 }

@@ -1,6 +1,6 @@
 #ifndef CLS_S8024D4BC_H
 #define CLS_S8024D4BC_H
-/* S8024D4BC: first parameter of fn_8024D4BC, fn_802535F0 */
+/* S8024D4BC: first parameter of fn_8024D4BC, mwPlySetOutVol */
 #define S8024D4BC_MEMBERS \
     s32 f0; \
     u8 p4[0x54]; \

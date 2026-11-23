@@ -1,6 +1,6 @@
 #ifndef CLS_OBJ80415D10_H
 #define CLS_OBJ80415D10_H
-/* Obj80415D10: vtable lbl_80415D10 (auto/text_802A0890.c); ctor/dtor fn_802A0890 */
+/* Obj80415D10: vtable __vt__Q54nw4r3snd6detail8SeqSound11SeqLoadTask (auto/text_802A0890.c); ctor/dtor __ct__Q44nw4r3snd6detail8SeqSoundFPQ44nw4r3snd6detail49SoundInstanceManager<Q44nw4r3snd6detail8SeqSound>ii */
 #define Obj80415D10_MEMBERS \
     u8 *f0; \
     void *f4; \

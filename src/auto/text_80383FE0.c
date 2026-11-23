@@ -643,9 +643,9 @@ void fn_803861A0(void) {
 
 void fn_803861A4(void) {
     s32 fn_80392878();
-    void fn_803169F0(s32);
-    void fn_80316A20(s32);
-    void fn_80316A50(s32, s32, s32);
+    void GXSetColorUpdate(s32);
+    void GXSetAlphaUpdate(s32);
+    void GXSetZMode(s32, s32, s32);
     void *fn_8039C840();
     void *fn_8039ADC0();
     void GXSetDispCopyDst(u32, u32);
@@ -654,24 +654,24 @@ void fn_803861A4(void) {
     T_fn_803861A4_temp_r31 *temp_r31;
 
     if (fn_80392878() != 0) {
-        fn_803169F0(0);
-        fn_80316A20(0);
-        fn_80316A50(1, 7, 1);
+        GXSetColorUpdate(0);
+        GXSetAlphaUpdate(0);
+        GXSetZMode(1, 7, 1);
         temp_r30 = fn_8039C840();
         temp_r31 = fn_8039ADC0();
         GXSetDispCopyDst(0, 0);
         GXCopyDisp(((s32 *)temp_r31)[temp_r31->f8], 1);
         GXSetDispCopyDst(temp_r30->f4, temp_r30->f8);
-        fn_803169F0(1);
-        fn_80316A20(1);
-        fn_80316A50(1, 3, 1);
+        GXSetColorUpdate(1);
+        GXSetAlphaUpdate(1);
+        GXSetZMode(1, 3, 1);
     }
 }
 
 void fn_80386258(void) {
-    void fn_803169F0(s32);
-    void fn_80316A20(s32);
-    void fn_80316A50(s32, s32, s32);
+    void GXSetColorUpdate(s32);
+    void GXSetAlphaUpdate(s32);
+    void GXSetZMode(s32, s32, s32);
     void *fn_8039C840();
     void *fn_8039ADC0();
     void GXSetDispCopyDst(u32, u32);
@@ -679,17 +679,17 @@ void fn_80386258(void) {
     S803861A4_temp_r30 *temp_r30;
     T_fn_803861A4_temp_r31 *temp_r31;
 
-    fn_803169F0(0);
-    fn_80316A20(1);
-    fn_80316A50(0, 7, 0);
+    GXSetColorUpdate(0);
+    GXSetAlphaUpdate(1);
+    GXSetZMode(0, 7, 0);
     temp_r30 = fn_8039C840();
     temp_r31 = fn_8039ADC0();
     GXSetDispCopyDst(0, 0);
     GXCopyDisp(((s32 *)temp_r31)[temp_r31->f8], 1);
     GXSetDispCopyDst(temp_r30->f4, temp_r30->f8);
-    fn_803169F0(1);
-    fn_80316A20(1);
-    fn_80316A50(1, 3, 1);
+    GXSetColorUpdate(1);
+    GXSetAlphaUpdate(1);
+    GXSetZMode(1, 3, 1);
 }
 
 const f32 lbl_80575870 = 3.40282347e+38f;

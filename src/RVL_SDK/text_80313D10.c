@@ -29,7 +29,7 @@ volatile s32 __EXITimeBase[0x1000] : 0x80000000;
 volatile u32 __EXIRegs[0x1A10] : 0xCD000000;
 volatile u32 __EXIStore[16] : 0xCD006800;
 
-void fn_80313D10(u32 arg0) {
+void GXSetCoPlanar(u32 arg0) {
     extern GXDataPointer __GXData;
     T_fn_80313D10_gx *gx = __GXData;
 
@@ -41,7 +41,7 @@ void fn_80313D10(u32 arg0) {
     gx->f2 = 0;
 }
 
-void fn_80313D50(void) {
+void __GXSetGenMode(void) {
     extern GXDataPointer __GXData;
     T_fn_80313D50_gx *gx;
 
@@ -51,7 +51,7 @@ void fn_80313D50(void) {
     gx->f2 = 0;
 }
 
-void fn_80313D80(const RenderMode80313 *src, RenderMode80313 *dst, u16 x, u16 y) {
+void GXAdjustForOverscan(const RenderMode80313 *src, RenderMode80313 *dst, u16 x, u16 y) {
 u16 dx = x * 2;
 u16 dy = y * 2;
 u32 scaled;

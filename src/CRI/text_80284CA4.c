@@ -69,11 +69,11 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
 
-u8 *fn_8021C6BC(u8 *str, u8 *pat);
+u8 *strstr(u8 *str, u8 *pat);
 
-s32 fn_80230D1C(void *arg0);
+s32 ADXT_GetStat(void *arg0);
 
-void fn_802316D0(void *arg0,s32 arg1);
+void ADXT_SetSvrFreq(void *arg0,s32 arg1);
 
 typedef struct T_criProcess8026E334_vt {
     u8 pad0[0x3C];
@@ -89,8 +89,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -138,8 +138,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
 }
 
 static inline s32 criIsReady8026E334(void *arg0) {
-    s32 fn_80230D1C(void *);
-    return fn_80230D1C(arg0) == 3;
+    s32 ADXT_GetStat(void *);
+    return ADXT_GetStat(arg0) == 3;
 }
 static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_8027E748(s32, s32);
@@ -151,8 +151,8 @@ static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -201,7 +201,7 @@ mid:
     r = fn_8027E748((s32)arg0, 0x1B);
     if (((Obj803D1C28_f20AC *)vt)->f44 != r) {
         ((Obj803D1C28_f20AC *)vt)->f44 = r;
-        fn_802316D0(h, r);
+        ADXT_SetSvrFreq(h, r);
     }
     return result.value;
 }
@@ -277,7 +277,7 @@ x=0;y=0;
 memset(buf,0,64);
 memcpy(buf,arg0->f4+64,64);
 major=0;minor=0;
-p=(s8*)fn_8021C6BC(buf,lbl_803D21E8+0x19);
+p=(s8*)strstr(buf,lbl_803D21E8+0x19);
 if(!p) ok=0;
 else {
 p+=4;major=0;
@@ -421,7 +421,7 @@ s32 digit,digit2;
 memset(buf,0,64);
 memcpy(buf,arg0->f4+0x40,64);
 major=0; minor=0;
-p=(s8*)fn_8021C6BC(buf,lbl_803D21E8+0x19);
+p=(s8*)strstr(buf,lbl_803D21E8+0x19);
 if(!p) ok=0;
 else {
 p+=4; major=0;

@@ -1,7 +1,6 @@
 /* MSL_C e_fmod.c (fdlibm) from the Wii Sports decomp (doldecomp/ogws, CC0), built with cflags_ss_msl; this game's MSL
    has a newer __ieee754_fmod (an extra exact-zero test in its fixed-point loop), written from the game's code below.
    The game's name for its function: */
-#define __ieee754_fmod fn_80220EC8
 
 /* @(#)e_fmod.c 1.3 95/01/18 */
 /*

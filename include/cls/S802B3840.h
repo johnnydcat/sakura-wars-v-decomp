@@ -1,6 +1,6 @@
 #ifndef CLS_S802B3840_H
 #define CLS_S802B3840_H
-/* S802B3840: first parameter of fn_802B3840 */
+/* S802B3840: first parameter of GetLineHeight__Q34nw4r2ut17TextWriterBase<c>CFv */
 #define S802B3840_MEMBERS \
     u8 p0[0x28]; \
     f32 f28; \

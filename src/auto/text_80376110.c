@@ -172,7 +172,7 @@ void *fn_803762A4(Obj804393F8 *arg0, s32 arg1) {
 #pragma optimization_level 0 /* kept (removing it changes the object): per-function optimisation level; no C form reproduces it */
 
 void fn_8037638C(Obj804393F8 *arg0) {
-M2C_UNK fn_80229C04(s32,s32,s32,s32);
+M2C_UNK ADXF_LoadPartitionNw(s32,s32,s32,s32);
 s32 a,b;u32 flags;
 if(arg0->f4&0x20000000)return;
 flags=arg0->f4;
@@ -181,7 +181,7 @@ flags|=0x80000000;
 b=arg0->f30;
 flags&=~0x40000000;
 arg0->f4=flags;
-fn_80229C04(arg0->f28,a,0,b);
+ADXF_LoadPartitionNw(arg0->f28,a,0,b);
 }
 #pragma optimization_level reset
 
@@ -190,13 +190,13 @@ s32 fn_803763C0(S803763C0 *arg0) {
 }
 
 void fn_803763D4(Obj804393F8 *arg0) {
-    s32 fn_8022A338(s32);
+    s32 ADXF_GetPtStat(s32);
     M2C_UNK fn_80379EB8(void *, ...);
     M2C_UNK fn_80379D08(void *, ...);
     extern const char lbl_803D9F30[];
 
     if (arg0->f4 & 0x80000000) {
-        switch (fn_8022A338(arg0->f28)) {
+        switch (ADXF_GetPtStat(arg0->f28)) {
         case 4:
             fn_80379EB8((u8 *)lbl_803D9F30 + 0x1C, arg0->f28);
             arg0->f4 = (arg0->f4 & 0x7FFFFFFF) | 0x60000000;

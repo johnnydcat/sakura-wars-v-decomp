@@ -5,7 +5,7 @@
     u8 p0[0x14]; \
     s16 f14;
 typedef struct T_S8028B3C0_1C { T_S8028B3C0_1C_MEMBERS } T_S8028B3C0_1C;
-/* S8028B3C0: first parameter of fn_8028B3C0, fn_8028FD70, fn_8028FD84 */
+/* S8028B3C0: first parameter of RFHN_StopTrG, fn_8028FD70, fn_8028FD84 */
 #define S8028B3C0_MEMBERS \
     u8 p0[0x8]; \
     void *f8; \

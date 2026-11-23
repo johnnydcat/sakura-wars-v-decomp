@@ -1090,7 +1090,7 @@ s32 fn_8003B87C(Obj803E5BE0 *arg0, f32 *arg1) {
  f32 fn_803A10FC(void*,void*);
  void fn_803A1100(s32,s32);
  f32 fn_8039DF18(f32);
- f64 fn_80224578(f32);
+ f64 acos(f32);
  void fn_802930B4(const char*,s32,const char*,...);
  s32 fn_80381544(f32);
 
@@ -1110,7 +1110,7 @@ s32 fn_8003B87C(Obj803E5BE0 *arg0, f32 *arg1) {
   ok=0;
   if(f31<=lbl_805711C8[0] && f31>=lbl_805711F8[0]) ok=1;
   if(ok==0) fn_802930B4(lbl_803E5C48,0xef,lbl_803E5C20);
-  return (s32)(lbl_805711E8[0]*(f32)fn_80224578(f31));
+  return (s32)(lbl_805711E8[0]*(f32)acos(f31));
  }
  f1=fn_8039DF18(f31);
  f2=f29*f30;

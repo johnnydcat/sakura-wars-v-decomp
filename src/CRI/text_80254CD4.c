@@ -61,11 +61,11 @@ struct T_fn_80254F70_entry { T_fn_80254F70_entry_MEMBERS };
 /* ---- data moved from CRI/text_80253930.c ---- */
 void *lbl_80471D98[4] = {0};
 
-s32 fn_80242770(s32, s32, s32);
+s32 SJRBF_Create(s32, s32, s32);
 
 s32 fn_8027E748(s32, s32);
 
-M2C_UNK fn_8024E658(s32, ...);
+M2C_UNK MWSFSVM_Error(s32, ...);
 
 typedef struct TReleaseSlot_8026FE60_vt {
     u8 p0[0xC];
@@ -91,15 +91,15 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
 
-void fn_8022CDB0(void);
+void ADXT_Init(void);
 
-void fn_8022CEE0(void);
+void ADXT_Finish(void);
 
-s32 fn_80230D1C(void *arg0);
+s32 ADXT_GetStat(void *arg0);
 
-void fn_802316D0(void *arg0,s32 arg1);
+void ADXT_SetSvrFreq(void *arg0,s32 arg1);
 
-void fn_8024E774(void);
+void MWSFSVM_GotoIdleBorder(void);
 
 void fn_80252AF8(void *arg0);
 
@@ -111,7 +111,7 @@ typedef struct T8025494C_temp_r5 {
     u8 p0[0x14];
     void (*f14)(s32, s32);
 } T8025494C_temp_r5;
-void fn_8025494C(s32 *arg0) {
+void MWSST_StartSj(s32 *arg0) {
     void (*temp_r12)(s32, s32);
     s32 var_r0;
     s32 temp_r5;
@@ -142,7 +142,7 @@ typedef struct T802549CC_temp_r5 {
     u8 p0[0x18];
     void (*f18)(s32);
 } T802549CC_temp_r5;
-void fn_802549CC(s32 *arg0) {
+void MWSST_Stop(s32 *arg0) {
     void (*temp_r12)(s32);
     s32 var_r0;
     s32 temp_r5;
@@ -171,7 +171,7 @@ typedef struct T80254A50_temp_r4 {
     u8 p0[0x1C];
     s32 (*f1C)(s32);
 } T80254A50_temp_r4;
-s32 fn_80254A50(void *arg0_) {
+s32 MWSST_GetStat(void *arg0_) {
     s32 *arg0 = arg0_;
     s32 (*temp_r12)(s32);
     s32 var_r0;
@@ -205,7 +205,7 @@ typedef struct T80254AF4_temp_r4 {
     u8 p0[0x24];
     void (*f24)(s32, s32);
 } T80254AF4_temp_r4;
-void fn_80254AF4(s32 *arg0, s32 arg1) {
+void MWSST_Pause(s32 *arg0, s32 arg1) {
     void (*temp_r12)(s32, s32);
     s32 var_r0;
     s32 temp_r4;
@@ -234,7 +234,7 @@ typedef struct T80254B6C_temp_r4 {
     u8 p0[0x28];
     void (*f28)(s32, s32);
 } T80254B6C_temp_r4;
-void fn_80254B6C(void *arg0_, s32 arg1) {
+void MWSST_SetOutVol(void *arg0_, s32 arg1) {
     s32 *arg0 = arg0_;
     void (*temp_r12)(s32, s32);
     s32 var_r0;
@@ -264,7 +264,7 @@ typedef struct T80254BE4_temp_r4 {
     u8 p0[0x30];
     void (*f30)(s32, s32);
 } T80254BE4_temp_r4;
-void fn_80254BE4(s32 *arg0, s32 arg1) {
+void MWSST_GetOutVol(s32 *arg0, s32 arg1) {
     void (*temp_r12)(s32, s32);
     s32 var_r0;
     s32 temp_r4;
@@ -325,7 +325,7 @@ typedef struct T80254CD4_table {
     s32 (*f8)(s32*,s32*,s32*);
     s32 (*fC)(s32,s32);
 } T80254CD4_table;
-s32 fn_80254CD4(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
+s32 MWSST_Create(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
  extern void *lbl_80471D98[];
  s32 a,b,c; void *obj; T80254CD4_table *table; void **entry; s32 result;
  entry=&lbl_80471D98[arg1*2];table=*entry;
@@ -341,15 +341,15 @@ s32 fn_80254CD4(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
  result=0;
  table=*entry;
  if(table) {s32 (*size)(s32*,s32*,s32*)=table->f8;if(size)result=size(&a,&b,&c);}
- if(result>arg3) {fn_8024E658((s32)"E303111 MWSST_Create: worksize is short.");return 0;}
- result=fn_80242770(arg2+a,b,c);
- if(!result) {fn_8024E658((s32)("E303112 MWSST_Create: can't create SJ."));return 0;}
+ if(result>arg3) {MWSFSVM_Error((s32)"E303111 MWSST_Create: worksize is short.");return 0;}
+ result=SJRBF_Create(arg2+a,b,c);
+ if(!result) {MWSFSVM_Error((s32)("E303112 MWSST_Create: can't create SJ."));return 0;}
  ((T_fn_80254CD4_obj *)obj)->f5EC=result;result=0;
  table=*entry;
  {s32 offset=a;
  if(table) {s32 (*create)(s32,s32)=table->fC;if(create)result=create(arg2,offset);}
  }
- if(!result) {fn_8024E658((s32)("E303112 MWSST_Create: can't create corehn."));return 0;}
+ if(!result) {MWSFSVM_Error((s32)("E303112 MWSST_Create: can't create corehn."));return 0;}
  ((T_fn_80254CD4_obj *)obj)->f5FC=result;((T_fn_80254CD4_obj *)obj)->f5D8=1;return result;
 }
 
@@ -405,7 +405,7 @@ void fn_80254F70(s32 arg0) {
  if(valid==1) {
  handle=((void*)((S80254F70 *)arg0)->f24);resource=((S80254F70 *)arg0)->f14;
  if(handle) {
- fn_8024E774();
+ MWSFSVM_GotoIdleBorder();
  if(!lbl_80471D98[((S80254F70 *)arg0)->f4*2])valid=0;else if(((S80254F70 *)arg0)->f0!=1)valid=0;else valid=((S80254F70 *)arg0)->f24!=0;
  if(valid==1) {
  void *h=((void*)((S80254F70 *)arg0)->f24);table=((S80254F70 *)arg0)->f8;
@@ -438,12 +438,12 @@ M2C_UNK fn_8025511C(void *arg0, s32 arg1) {
 void fn_80255130(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_8025511C(void *, s32);
     void fn_80252AF8();
-    M2C_UNK fn_80254CD4(s32, s32, s32, s32, s32);
+    M2C_UNK MWSST_Create(s32, s32, s32, s32, s32);
     extern void *lbl_804136F0[];
 
     fn_8025511C(((u8 *)lbl_804136F0), 1);
     fn_80252AF8(arg0);
-    fn_80254CD4(arg0, 1, arg1, arg2, arg3);
+    MWSST_Create(arg0, 1, arg1, arg2, arg3);
 }
 
 void fn_802551AC(s32 arg0) {
@@ -464,12 +464,12 @@ void fn_802551EC(s32 arg0, s32 arg1) {
 }
 
 void fn_802551F8(void) {
-    fn_8022CDB0();
+    ADXT_Init();
 }
 
 void fn_802551FC(void) {
-    void fn_8022CEE0(void);
-    fn_8022CEE0();
+    void ADXT_Finish(void);
+    ADXT_Finish();
 }
 
 s32 fn_80255200(s32 *arg0, s32 *arg1, s32 *arg2) {
@@ -513,8 +513,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -562,8 +562,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
 }
 
 static inline s32 criIsReady8026E334(void *arg0) {
-    s32 fn_80230D1C(void *);
-    return fn_80230D1C(arg0) == 3;
+    s32 ADXT_GetStat(void *);
+    return ADXT_GetStat(arg0) == 3;
 }
 typedef struct const_void_80254CD4 {
     u8 p0[0x20AC];
@@ -583,8 +583,8 @@ static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -629,7 +629,7 @@ mid:
     r = fn_8027E748((s32)arg0, 0x1B);
     if (((Obj803D1C28_f20AC *)vt)->f44 != r) {
         ((Obj803D1C28_f20AC *)vt)->f44 = r;
-        fn_802316D0(h, r);
+        ADXT_SetSvrFreq(h, r);
     }
     return result.value;
 }

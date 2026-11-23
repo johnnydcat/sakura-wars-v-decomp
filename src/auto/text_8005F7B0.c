@@ -105,7 +105,7 @@ void fn_8005F8B8(void) {
 }
 
 void fn_8005F8BC(Obj803E6FB8 *arg0, f32 farg0) {
-    f64 fn_80224580(f32,f32);
+    f64 atan2(f32,f32);
     
     u32 u0; f32 v0;
     u32 u1; f32 v1;
@@ -117,9 +117,9 @@ void fn_8005F8BC(Obj803E6FB8 *arg0, f32 farg0) {
         raw=((T_8005F7B0_0 *)arg0->f2C)->fC;
         t=fn_80022DB8(arg0,__rlwimi((raw>>8)&0xFF00,raw,8,24,31) | __rlwimi((raw<<8)&0xFF0000,raw,24,0,7));
         v0=((T_8005F7B0_0 *)arg0->f2C)->f0; u0=__lwbrx(&v0,0);
-        x=((f64 (*)(f64,f64))fn_80224580)(t * *(f32*)&u0,1.0);
+        x=((f64 (*)(f64,f64))atan2)(t * *(f32*)&u0,1.0);
         v1=((T_8005F7B0_0 *)arg0->f2C)->f4; u1=__lwbrx(&v1,0);
-        y=((f64 (*)(f64,f64))fn_80224580)(t * *(f32*)&u1,1.0);
+        y=((f64 (*)(f64,f64))atan2)(t * *(f32*)&u1,1.0);
         arg0->f0|=0x10000000;
     } else {
         v2=((T_8005F7B0_0 *)arg0->f2C)->f0; u2=__lwbrx(&v2,0);

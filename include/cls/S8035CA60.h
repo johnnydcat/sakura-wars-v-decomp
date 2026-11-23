@@ -1,6 +1,6 @@
 #ifndef CLS_S8035CA60_H
 #define CLS_S8035CA60_H
-/* S8035CA60: first parameter of fn_8035CA60 */
+/* S8035CA60: first parameter of __AXDepopVoice */
 #define S8035CA60_MEMBERS \
     u8 p0[0x10]; \
     u16 f10; \

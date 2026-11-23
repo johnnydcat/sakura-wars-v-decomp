@@ -1,16 +1,6 @@
 /* Wii SDK: from the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0); ConfigureVideo has this SDK's EURGB60
    progressive case. Names: the game's symbols.txt. */
-/* the game's symbols.txt has OSGetFontTexel as fn_8034FEF0 */
-#define OSGetFontTexel fn_8034FEF0
-#define ConfigureVideo fn_8034EB40
-#define VIConfigure fn_802BBA30
-#define EXISetExiCallback fn_8030DB40
-#define GXAbortFrame fn_80313160
-#define __OSCallShutdownFunctions fn_80351DD0
-#define OSLoadFont fn_8034FB10
-#define FatalContext lbl_804EE020
-#define FatalParam lbl_804EE2E8
-#define Halt fn_8034EE50
+/* the game's symbols.txt has OSGetFontTexel as OSGetFontTexel */
 #include "revolution/os.h"
 #include "revolution/exi.h"
 #include "revolution/os/OSBootInfo.h"

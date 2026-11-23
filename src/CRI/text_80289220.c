@@ -56,12 +56,12 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
 
-s32 fn_80230D1C(void *arg0);
+s32 ADXT_GetStat(void *arg0);
 
-void fn_802316D0(void *arg0,s32 arg1);
+void ADXT_SetSvrFreq(void *arg0,s32 arg1);
 
-void fn_8023D360(void *arg0, void *arg1, M2C_UNK arg2);
-void fn_8023D5C8(s32 arg0);
+void cvFsAddDev(void *arg0, void *arg1, M2C_UNK arg2);
+void cvFsDelDev(s32 arg0);
 
 /* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
 
@@ -80,8 +80,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -129,8 +129,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
 }
 
 static inline s32 criIsReady8026E334(void *arg0) {
-    s32 fn_80230D1C(void *);
-    return fn_80230D1C(arg0) == 3;
+    s32 ADXT_GetStat(void *);
+    return ADXT_GetStat(arg0) == 3;
 }
 /* unit-local structs (m2 fork A) */
 #define N_criUpdate8026E334_arg0_MEMBERS \
@@ -147,8 +147,8 @@ static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -197,7 +197,7 @@ mid:
     r = fn_8027E748((s32)arg0, 0x1B);
     if (((Obj803D1C28_f20AC *)vt)->f44 != r) {
         ((Obj803D1C28_f20AC *)vt)->f44 = r;
-        fn_802316D0(h, r);
+        ADXT_SetSvrFreq(h, r);
     }
     return result.value;
 }
@@ -252,8 +252,8 @@ void fn_8028924C(void) {
 }
 
 void fn_80289250(void) {
-    M2C_UNK fn_8028B730();
-    fn_8028B730();
+    M2C_UNK ROFS_Open();
+    ROFS_Open();
 }
 
 void fn_80289254(void) {
@@ -262,7 +262,7 @@ void fn_80289254(void) {
 }
 
 s32 fn_80289258(s32 arg0, s32 arg1, s32 arg2) {
-    s32 fn_8028AEDC(s32, s32, s32);
+    s32 ROFS_Seek(s32, s32, s32);
     s32 var_r5;
 
     switch (arg2) {
@@ -278,12 +278,12 @@ s32 fn_80289258(s32 arg0, s32 arg1, s32 arg2) {
     default:
         return -0xCD;
     }
-    return fn_8028AEDC(arg0, arg1, var_r5);
+    return ROFS_Seek(arg0, arg1, var_r5);
 }
 
 void fn_8028929C(void) {
-    M2C_UNK fn_8028B004();
-    fn_8028B004();
+    M2C_UNK ROFS_Tell();
+    ROFS_Tell();
 }
 
 void fn_802892A0(void) {
@@ -319,8 +319,8 @@ void fn_80289300(void) {
 }
 
 void fn_80289304(void) {
-    M2C_UNK fn_8028B330();
-    fn_8028B330();
+    M2C_UNK ROFS_GetNumTr();
+    ROFS_GetNumTr();
 }
 
 s32 fn_80289308(void) {
@@ -332,8 +332,8 @@ s32 fn_80289308(void) {
 }
 
 void fn_80289334(void) {
-    M2C_UNK fn_8028BB6C();
-    fn_8028BB6C();
+    M2C_UNK ROFS_IsExistFile();
+    ROFS_IsExistFile();
 }
 
 s32 fn_80289338(void) {
@@ -351,14 +351,14 @@ void fn_80289344(void) {
 }
 
 s32 fn_80289348(T_fn_80289348_arg0 *arg0, s32 arg1) {
-    s32 fn_8021C530(const s8 *, s32);
-    void fn_8023D360(void *, void *, M2C_UNK);
-    void fn_8023D5C8(s32);
-    s32 fn_8028B5B4(s32, s32, s32);
-    s32 fn_8028B660(s32);
-    s32 fn_8028B6C8(s32);
+    s32 strcmp(const s8 *, s32);
+    void cvFsAddDev(void *, void *, M2C_UNK);
+    void cvFsDelDev(s32);
+    s32 ROFS_AddVolume(s32, s32, s32);
+    s32 ROFS_DelVolume(s32);
+    s32 ROFS_SetDefVolume(s32);
     s32 fn_8028B9C0(s32, s32);
-    s32 fn_8028BBD8(s32);
+    s32 ROFS_GetNumFiles(s32);
     M2C_UNK fn_8028BC40(void *);
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     u32 strlen(s8 *);
@@ -381,15 +381,15 @@ s32 fn_80289348(T_fn_80289348_arg0 *arg0, s32 arg1) {
         c = arg0->f8;
         memset(&sp8, 0, 4);
         sp8 = c;
-        if (fn_8021C530((const s8 *) b, (s32) lbl_803D27DC) == 0) {
+        if (strcmp((const s8 *) b, (s32) lbl_803D27DC) == 0) {
             r = -1;
         } else if (strlen((s8 *) b) > 8) {
             r = -1;
         } else {
-            fn_8023D360((void *) b, (void *) fn_80289238, 0);
-            r = fn_8028B5B4(b, a, (s32) &sp8);
+            cvFsAddDev((void *) b, (void *) fn_80289238, 0);
+            r = ROFS_AddVolume(b, a, (s32) &sp8);
             if (r != 0 && r != -0x68) {
-                fn_8023D5C8(b);
+                cvFsDelDev(b);
             }
         }
         return r;
@@ -403,14 +403,14 @@ s32 fn_80289348(T_fn_80289348_arg0 *arg0, s32 arg1) {
         if (b == 0) {
             return -1;
         }
-        if (fn_8021C530((const s8 *) b, (s32) lbl_803D27DC) == 0) {
+        if (strcmp((const s8 *) b, (s32) lbl_803D27DC) == 0) {
             return -1;
         }
-        r = fn_8028B660(b);
+        r = ROFS_DelVolume(b);
         if (r != 0) {
             return r;
         }
-        fn_8023D5C8(b);
+        cvFsDelDev(b);
         return 0;
     }
     case 4: {
@@ -422,7 +422,7 @@ s32 fn_80289348(T_fn_80289348_arg0 *arg0, s32 arg1) {
         if (b == 0) {
             return -1;
         }
-        return fn_8028BBD8(b);
+        return ROFS_GetNumFiles(b);
     }
     case 5: {
         s32 b;
@@ -444,7 +444,7 @@ s32 fn_80289348(T_fn_80289348_arg0 *arg0, s32 arg1) {
         if (b == 0) {
             return -1;
         }
-        return fn_8028B6C8(b);
+        return ROFS_SetDefVolume(b);
     }
     case 0x64:
         return 1;
@@ -456,19 +456,19 @@ s32 fn_80289348(T_fn_80289348_arg0 *arg0, s32 arg1) {
 
 M2C_UNK fn_8028AE48(s32 arg0);
 
-s32 fn_8028AEDC(s32 arg0,s32 arg1,s32 arg2);
+s32 ROFS_Seek(s32 arg0,s32 arg1,s32 arg2);
 
-s32 fn_8028B004(void *arg0);
+s32 ROFS_Tell(void *arg0);
 
-s32 fn_8028B330(void *arg0);
+s32 ROFS_GetNumTr(void *arg0);
 
-s32 fn_8028B5B4(s32 arg0, s32 arg1, s32 arg2);
+s32 ROFS_AddVolume(s32 arg0, s32 arg1, s32 arg2);
 
-M2C_UNK fn_8028B660(s32 arg0);
+M2C_UNK ROFS_DelVolume(s32 arg0);
 
-M2C_UNK fn_8028B6C8(s32 arg0);
+M2C_UNK ROFS_SetDefVolume(s32 arg0);
 
-s32 fn_8028B730(s32 arg0, s32 arg1);
+s32 ROFS_Open(s32 arg0, s32 arg1);
 
 M2C_UNK fn_8028B7AC(void *arg0);
 
@@ -490,9 +490,9 @@ M2C_UNK fn_8028B9C0(s32 arg0, s32 arg1);
 
 M2C_UNK fn_8028BAE4(s32 arg0, s32 arg1, s32 arg2);
 
-s32 fn_8028BB6C(s32 arg0);
+s32 ROFS_IsExistFile(s32 arg0);
 
-M2C_UNK fn_8028BBD8(s32 arg0);
+M2C_UNK ROFS_GetNumFiles(s32 arg0);
 
 M2C_UNK fn_8028BC40(void *arg0);
 

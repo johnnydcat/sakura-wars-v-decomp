@@ -2,7 +2,7 @@
 #include "common.h"
 #include "cls/Obj804158D0.h"
 /* structs of this unit (struct conversion, hgen) */
-/* T8029D1D0_arg1: object behind fn_8029D1D0:arg1, fn_8029E1F0:arg3 (inferred from its accesses, s51) */
+/* T8029D1D0_arg1: object behind Parse__Q44nw4r3snd6detail9MmlParserCFPQ44nw4r3snd6detail11MmlSeqTrackb:arg1, ReadArg__Q44nw4r3snd6detail9MmlParserCFPPCUcPQ44nw4r3snd6detail9SeqPlayerPQ44nw4r3snd6detail8SeqTrackQ54nw4r3snd6detail9MmlParser10SeqArgType:arg3 (inferred from its accesses, s51) */
 #define T8029D1D0_arg1_MEMBERS \
     u8 p0[0x20]; \
     u8 *f20; \
@@ -19,7 +19,7 @@
     u8 p8D[0x37]; \
     void *fC4;
 typedef struct T8029D1D0_arg1 { T8029D1D0_arg1_MEMBERS } T8029D1D0_arg1;
-/* T8029EE30_entry: object behind fn_8029EC30:entry, fn_8029ED40:info, fn_8029EE30:entry (inferred from its accesses, s51) */
+/* T8029EE30_entry: object behind SpeakerOnCallback__Q34nw4r3snd13RemoteSpeakerFll:entry, SpeakerPlayCallback__Q34nw4r3snd13RemoteSpeakerFll:info, SpeakerOffCallback__Q34nw4r3snd13RemoteSpeakerFll:entry (inferred from its accesses, s51) */
 #define T8029EE30_entry_MEMBERS \
     u8 p0[0x3]; \
     u8 f3; \
@@ -32,22 +32,22 @@ typedef struct T8029D1D0_arg1 { T8029D1D0_arg1_MEMBERS } T8029D1D0_arg1;
     u8 p14[0x24]; \
     void *f38;
 typedef struct T8029EE30_entry { T8029EE30_entry_MEMBERS } T8029EE30_entry;
-/* S8029E460: first parameter of fn_8029E460 */
+/* S8029E460: first parameter of AllocTrack__Q44nw4r3snd6detail20MmlSeqTrackAllocatorFPQ44nw4r3snd6detail9SeqPlayer */
 #define S8029E460_MEMBERS \
     u8 p0[0x4]; \
     s32 f4;
 typedef struct S8029E460 { S8029E460_MEMBERS } S8029E460;
-/* S8029E7A0: first parameter of fn_8029E7A0 */
+/* S8029E7A0: first parameter of AttachSound__Q44nw4r3snd6detail10PlayerHeapFPQ44nw4r3snd6detail10BasicSound */
 #define S8029E7A0_MEMBERS \
     u8 p0[0x4]; \
     s32 f4;
 typedef struct S8029E7A0 { S8029E7A0_MEMBERS } S8029E7A0;
-/* S8029E7B0: first parameter of fn_8029E7B0 */
+/* S8029E7B0: first parameter of DetachSound__Q44nw4r3snd6detail10PlayerHeapFPQ44nw4r3snd6detail10BasicSound */
 #define S8029E7B0_MEMBERS \
     u8 p0[0x4]; \
     s32 f4;
 typedef struct S8029E7B0 { S8029E7B0_MEMBERS } S8029E7B0;
-/* S8029E840: first parameter of fn_8029E840, fn_8029E880, fn_8029E920 */
+/* S8029E840: first parameter of Update__Q34nw4r3snd13RemoteSpeakerFv, ExecCommand__Q34nw4r3snd13RemoteSpeakerFQ44nw4r3snd13RemoteSpeaker14SpeakerCommand, UpdateStreamData__Q34nw4r3snd13RemoteSpeakerFPCs */
 #define S8029E840_MEMBERS \
     u8 p0[0x4]; \
     u8 f4; \
@@ -62,7 +62,7 @@ typedef struct S8029E7B0 { S8029E7B0_MEMBERS } S8029E7B0;
     u8 p38[0x68]; \
     u64 fA0;
 typedef struct S8029E840 { S8029E840_MEMBERS } S8029E840;
-/* Obj80415C38: vtable lbl_80415C38 (auto/text_8029D120.c); ctor/dtor fn_8029E3A0 */
+/* Obj80415C38: vtable lbl_80415C38 (auto/text_8029D120.c); ctor/dtor __ct__Q44nw4r3snd6detail11MmlSeqTrackFv */
 #define Obj80415C38_MEMBERS \
     u8 *f0; \
     u8 p4[0xC0]; \
@@ -70,7 +70,7 @@ typedef struct S8029E840 { S8029E840_MEMBERS } S8029E840;
     u8 pC8[0x4]; \
     s32 fCC;
 typedef struct Obj80415C38 { Obj80415C38_MEMBERS } Obj80415C38;
-/* Obj80415C60: vtable lbl_80415C60 (auto/text_8029D120.c); ctor/dtor fn_8029E5A0, fn_8029E5D0 */
+/* Obj80415C60: vtable lbl_80415C60 (auto/text_8029D120.c); ctor/dtor __ct__Q44nw4r3snd6detail10PlayerHeapFv, __dt__Q44nw4r3snd6detail10PlayerHeapFv */
 #define Obj80415C60_MEMBERS \
     void *f0; \
     s32 f4; \
@@ -146,9 +146,9 @@ typedef struct T_fn_8029D860_seq_2 T_fn_8029D860_seq_2;
 struct T_fn_8029D860_seq_2 { T_fn_8029D860_seq_2_MEMBERS };
 
 static inline s16 *SeqCommandRegister(void *snd, void *obj, s32 index) {
-u16 *fn_802A01D0(void*,s32);
+u16 *GetVariablePtr__Q44nw4r3snd6detail9SeqPlayerFi(void*,s32);
 s32 GetVariablePtr__Q44nw4r3snd6detail8SeqTrackFi(void*,s32);
-if(index<32)return (s16*)fn_802A01D0(snd,index);
+if(index<32)return (s16*)GetVariablePtr__Q44nw4r3snd6detail9SeqPlayerFi(snd,index);
 if(index<48)return (s16*)GetVariablePtr__Q44nw4r3snd6detail8SeqTrackFi(obj,index-32);
 return 0;
 }
@@ -189,7 +189,7 @@ struct FxObj {
     virtual void slot16();
 };
 
-extern "C" void fn_8029CEC0(s32, void *);
+extern "C" void FreeImpl__Q44nw4r3snd6detail8PoolImplFPv(s32, void *);
 
 typedef struct AlarmOwner {
     u8 flags[6];
@@ -206,55 +206,55 @@ typedef struct AlarmOwner {
     u8 padA0[8];
 } AlarmOwner;
 
-extern "C" void * fn_8029B430(void);
+extern "C" void * GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv(void);
 
 typedef void Ret8029B690;
 #pragma cplusplus off
 
-s32 fn_8029CC20(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 CreateImpl__Q44nw4r3snd6detail8PoolImplFPvUlUl(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 
-s32 fn_8029CE00(s32 arg0);
+s32 CountImpl__Q44nw4r3snd6detail8PoolImplCFv(s32 arg0);
 
-void * fn_8029CE60(s32 arg0);
+void * AllocImpl__Q44nw4r3snd6detail8PoolImplFv(s32 arg0);
 
-void fn_8029D120(void);
+void OnUpdateFrameSoundThread__Q44nw4r3snd6detail9SeqPlayerFv(void);
 
-void fn_8029D120(void) {
-    void fn_802A0210();
-    fn_802A0210();
+void OnUpdateFrameSoundThread__Q44nw4r3snd6detail9SeqPlayerFv(void) {
+    void Update__Q44nw4r3snd6detail9SeqPlayerFv();
+    Update__Q44nw4r3snd6detail9SeqPlayerFv();
 }
 
 #pragma cplusplus on
-extern "C" M2C_UNK fn_8029D130(s32 arg0) {
+extern "C" M2C_UNK OnShutdownSoundThread__Q44nw4r3snd6detail9SeqPlayerFv(s32 arg0) {
     return ((SeqCommandParser *)arg0)->slot2();
 }
 #pragma cplusplus reset
-void fn_8029D140(s32 arg0);
-void fn_8029D140(s32 arg0) {
+void InvalidateWaveData__Q44nw4r3snd6detail9SeqPlayerFPCvPCv(s32 arg0);
+void InvalidateWaveData__Q44nw4r3snd6detail9SeqPlayerFPCvPCv(s32 arg0) {
 
 }
 
-void fn_8029D150(void);
+void OnUpdateVoiceSoundThread__Q54nw4r3snd6detail11SoundThread14PlayerCallbackFv(void);
 
-void fn_8029D150(void) {
+void OnUpdateVoiceSoundThread__Q54nw4r3snd6detail11SoundThread14PlayerCallbackFv(void) {
 
 }
 
-u8 fn_8029D160(Obj80415C70 *arg0);
+u8 IsPause__Q44nw4r3snd6detail9SeqPlayerCFv(Obj80415C70 *arg0);
 
-u8 fn_8029D160(Obj80415C70 *arg0) {
+u8 IsPause__Q44nw4r3snd6detail9SeqPlayerCFv(Obj80415C70 *arg0) {
     return arg0->fCE;
 }
 
-u8 fn_8029D170(Obj80415C70 *arg0);
+u8 IsStarted__Q44nw4r3snd6detail9SeqPlayerCFv(Obj80415C70 *arg0);
 
-u8 fn_8029D170(Obj80415C70 *arg0) {
+u8 IsStarted__Q44nw4r3snd6detail9SeqPlayerCFv(Obj80415C70 *arg0) {
     return arg0->fCD;
 }
 
-u8 fn_8029D180(Obj80415C70 *arg0);
+u8 IsActive__Q44nw4r3snd6detail9SeqPlayerCFv(Obj80415C70 *arg0);
 
-u8 fn_8029D180(Obj80415C70 *arg0) {
+u8 IsActive__Q44nw4r3snd6detail9SeqPlayerCFv(Obj80415C70 *arg0) {
     return arg0->fCC;
 }
 
@@ -262,35 +262,35 @@ u8 fn_8029D180(Obj80415C70 *arg0) {
 void fn_8029D190(s32 arg0);
 
 void fn_8029D190(s32 arg0) {
-    fn_8029D140(arg0 - 0xB4);
+    InvalidateWaveData__Q44nw4r3snd6detail9SeqPlayerFPCvPCv(arg0 - 0xB4);
 }
 
 void fn_8029D1A0(s32 arg0);
 
 void fn_8029D1A0(s32 arg0) {
-    M2C_UNK fn_8029FEC0(s32);
-    fn_8029FEC0(arg0 - 0xB4);
+    M2C_UNK InvalidateData__Q44nw4r3snd6detail9SeqPlayerFPCvPCv(s32);
+    InvalidateData__Q44nw4r3snd6detail9SeqPlayerFPCvPCv(arg0 - 0xB4);
 }
 
 void fn_8029D1B0(s32 arg0);
 
 void fn_8029D1B0(s32 arg0) {
   
-    fn_8029D130(arg0 - 0xC0);
+    OnShutdownSoundThread__Q44nw4r3snd6detail9SeqPlayerFv(arg0 - 0xC0);
 }
 
 void fn_8029D1C0(s32 arg0);
 
 void fn_8029D1C0(s32 arg0) {
-    void fn_8029D120();
-    fn_8029D120(arg0 - 0xC0);
+    void OnUpdateFrameSoundThread__Q44nw4r3snd6detail9SeqPlayerFv();
+    OnUpdateFrameSoundThread__Q44nw4r3snd6detail9SeqPlayerFv(arg0 - 0xC0);
 }
 
-s32 fn_8029E1F0(s32, u8 **, void *, void *, s32);
+s32 ReadArg__Q44nw4r3snd6detail9MmlParserCFPPCUcPQ44nw4r3snd6detail9SeqPlayerPQ44nw4r3snd6detail8SeqTrackQ54nw4r3snd6detail9MmlParser10SeqArgType(s32, u8 **, void *, void *, s32);
 
 #pragma cplusplus on
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
-extern "C" s32 fn_8029D1D0(s32 arg0, void *arg1, s32 arg2) {
+extern "C" s32 Parse__Q44nw4r3snd6detail9MmlParserCFPQ44nw4r3snd6detail11MmlSeqTrackb(s32 arg0, void *arg1, s32 arg2) {
  void *bank = ((T8029D1D0_arg1 *)arg1)->fC4;
  s32 mode=0, type, override=0, active=1;
  u32 cmd = *((T8029D1D0_arg1 *)arg1)->f20++;
@@ -305,7 +305,7 @@ s32 v81,vE; u32 last,w;
  else if(cmd==0xA1){type=5; override=1; cmd=*((T8029D1D0_arg1 *)arg1)->f20++;}
  if(!(cmd&0x80)){
  a=*((T8029D1D0_arg1 *)arg1)->f20++;
- velocity=fn_8029E1F0(arg0,(u8**) ((u8*)arg1+0x20),bank,arg1,override?type:3);
+ velocity=ReadArg__Q44nw4r3snd6detail9MmlParserCFPPCUcPQ44nw4r3snd6detail9SeqPlayerPQ44nw4r3snd6detail8SeqTrackQ54nw4r3snd6detail9MmlParser10SeqArgType(arg0,(u8**) ((u8*)arg1+0x20),bank,arg1,override?type:3);
  note=cmd+((T8029D1D0_arg1 *)arg1)->f8C;
  if(!active)return 0;
  pitch=note>127?127:note<0?0:note;
@@ -330,10 +330,10 @@ switch ((u32)(cmd)) {
 default: goto end_0;
 
  case 0x80:
- value=fn_8029E1F0(arg0,(u8**)((u8*)arg1+0x20),bank,arg1,override?type:3);
+ value=ReadArg__Q44nw4r3snd6detail9MmlParserCFPPCUcPQ44nw4r3snd6detail9SeqPlayerPQ44nw4r3snd6detail8SeqTrackQ54nw4r3snd6detail9MmlParser10SeqArgType(arg0,(u8**)((u8*)arg1+0x20),bank,arg1,override?type:3);
  if(active)((T8029D1D0_arg1 *)arg1)->f44=value;goto end_0;
  case 0x81:
- v81=fn_8029E1F0(arg0,(u8**)((u8*)arg1+0x20),bank,arg1,override?type:3);
+ v81=ReadArg__Q44nw4r3snd6detail9MmlParserCFPPCUcPQ44nw4r3snd6detail9SeqPlayerPQ44nw4r3snd6detail8SeqTrackQ54nw4r3snd6detail9MmlParser10SeqArgType(arg0,(u8**)((u8*)arg1+0x20),bank,arg1,override?type:3);
  if(active)((SeqCommandParser*)arg0)->command(arg1,cmd,v81,0);goto end_0;
  case 0x88:
  velocity=*((T8029D1D0_arg1 *)arg1)->f20++;
@@ -356,13 +356,13 @@ end_0:;
 }
 }goto end_3;
  case_3_0xB0:case_3_0xC0:case_3_0xD0:
- a=fn_8029E1F0(arg0,(u8**)((u8*)arg1+0x20),bank,arg1,override?type:1);
- if(mode)b=fn_8029E1F0(arg0,(u8**)((u8*)arg1+0x20),bank,arg1,mode);
+ a=ReadArg__Q44nw4r3snd6detail9MmlParserCFPPCUcPQ44nw4r3snd6detail9SeqPlayerPQ44nw4r3snd6detail8SeqTrackQ54nw4r3snd6detail9MmlParser10SeqArgType(arg0,(u8**)((u8*)arg1+0x20),bank,arg1,override?type:1);
+ if(mode)b=ReadArg__Q44nw4r3snd6detail9MmlParserCFPPCUcPQ44nw4r3snd6detail9SeqPlayerPQ44nw4r3snd6detail8SeqTrackQ54nw4r3snd6detail9MmlParser10SeqArgType(arg0,(u8**)((u8*)arg1+0x20),bank,arg1,mode);
  if(active) { byte=(u8)a; ((SeqCommandParser*)arg0)->command(arg1,cmd,(u32)(cmd-0xC3)<=1?*(const s8 *)&byte:(u8)a,b); }
  goto end_3;
  case_3_0x90:if(active)((SeqCommandParser*)arg0)->command(arg1,cmd,0,0);goto end_3;
  case_3_0xE0:
- vE=(s16)fn_8029E1F0(arg0,(u8**)((u8*)arg1+0x20),bank,arg1,override?type:2);
+ vE=(s16)ReadArg__Q44nw4r3snd6detail9MmlParserCFPPCUcPQ44nw4r3snd6detail9SeqPlayerPQ44nw4r3snd6detail8SeqTrackQ54nw4r3snd6detail9MmlParser10SeqArgType(arg0,(u8**)((u8*)arg1+0x20),bank,arg1,override?type:2);
  if(active)((SeqCommandParser*)arg0)->command(arg1,cmd,vE,0);goto end_3;
  case_3_0xF0:
  {
@@ -380,11 +380,11 @@ if((u32)(a&0xF0)==0x90)goto case_1_0x90;
 goto end_1;
 
  case_1_0xE0:
- velocity=(u16)fn_8029E1F0(arg0,(u8**)((u8*)arg1+0x20),bank,arg1,override?type:2);
+ velocity=(u16)ReadArg__Q44nw4r3snd6detail9MmlParserCFPPCUcPQ44nw4r3snd6detail9SeqPlayerPQ44nw4r3snd6detail8SeqTrackQ54nw4r3snd6detail9MmlParser10SeqArgType(arg0,(u8**)((u8*)arg1+0x20),bank,arg1,override?type:2);
  if(active)((SeqCommandParser*)arg0)->command(arg1,(cmd<<8)+a,velocity,0);goto end_1;
  case_1_0x80:case_1_0x90:
  velocity=*((T8029D1D0_arg1 *)arg1)->f20++;
- b=(s16)fn_8029E1F0(arg0,(u8**)((u8*)arg1+0x20),bank,arg1,override?type:2);
+ b=(s16)ReadArg__Q44nw4r3snd6detail9MmlParserCFPPCUcPQ44nw4r3snd6detail9SeqPlayerPQ44nw4r3snd6detail8SeqTrackQ54nw4r3snd6detail9MmlParser10SeqArgType(arg0,(u8**)((u8*)arg1+0x20),bank,arg1,override?type:2);
  if(active)((SeqCommandParser*)arg0)->command(arg1,(cmd<<8)+a,velocity,b);goto end_1;
  
 end_1:;
@@ -404,10 +404,10 @@ end_3:;
 
 #pragma dont_inline off
 extern "C" void fn_8029D860(void *arg0, void *obj, u32 cmd, s32 a, s32 value) {
-u16 *fn_802A01D0(void*,s32);s32 GetVariablePtr__Q44nw4r3snd6detail8SeqTrackFi(void*,s32);u16 fn_802AFB40(void);
+u16 *GetVariablePtr__Q44nw4r3snd6detail9SeqPlayerFi(void*,s32);s32 GetVariablePtr__Q44nw4r3snd6detail8SeqTrackFi(void*,s32);u16 CalcRandom__Q44nw4r3snd6detail4UtilFv(void);
 void SetMute__Q44nw4r3snd6detail8SeqTrackFQ34nw4r3snd7SeqMute(void*,s32);M2C_UNK ReleaseAllChannel__Q44nw4r3snd6detail8SeqTrackFi(void*,s32);M2C_UNK FreeAllChannel__Q44nw4r3snd6detail8SeqTrackFv(void*);
-s32 fn_802A0080(s32,s32);M2C_UNK Close__Q44nw4r3snd6detail8SeqTrackFv(void*);M2C_UNK SetSeqData__Q44nw4r3snd6detail8SeqTrackFPCvl(s32,s32,s32);M2C_UNK Open__Q44nw4r3snd6detail8SeqTrackFv(s32);
-void fn_8029FE20(void*,s32,void*);void OSReport(const char*,...);
+s32 GetPlayerTrack__Q44nw4r3snd6detail9SeqPlayerFi(s32,s32);M2C_UNK Close__Q44nw4r3snd6detail8SeqTrackFv(void*);M2C_UNK SetSeqData__Q44nw4r3snd6detail8SeqTrackFPCvl(s32,s32,s32);M2C_UNK Open__Q44nw4r3snd6detail8SeqTrackFv(s32);
+void CallSeqUserprocCallback__Q44nw4r3snd6detail9SeqPlayerFUsPQ44nw4r3snd6detail8SeqTrack(void*,s32,void*);void OSReport(const char*,...);
 void *snd=((T_fn_8029D860_obj *)obj)->fC4;
 u8 *seq=(u8*)obj+0x1C;
 if(cmd<=255){switch(cmd){case 0xe1: ((Obj80415C70 *)snd)->fEC = a > 1023 ? 1023 : (a < 0 ? 0 : a); break;
@@ -452,7 +452,7 @@ case 0xda: seq[0x7c]=a; break;
 case 0xde: seq[0x7d]=a; break;
 case 0xdb: seq[0x7a]=a; break;
 case 0xd6: if(lbl_80570190){s16 *p; p=SeqCommandRegister(snd,obj,a); {s32 index=a>=32?a-32:a>=16?a-16:a;char *name;if(a>=32)name=lbl_8056F5B8;else if(a>=16)name=lbl_8056F5BC;else name=lbl_8056F5C0;OSReport(lbl_80415A08,snd,((T_fn_8029D860_obj *)obj)->f4,name,index,a,*p);}} break;
-case 0x88: {void *child=(void*)fn_802A0080((s32)snd,a);if(child!=0 && child!=obj){Close__Q44nw4r3snd6detail8SeqTrackFv(child);SetSeqData__Q44nw4r3snd6detail8SeqTrackFPCvl((s32)child,((s32)((T_fn_8029D860_seq *)seq)->f0),value);Open__Q44nw4r3snd6detail8SeqTrackFv((s32)child);}} break;
+case 0x88: {void *child=(void*)GetPlayerTrack__Q44nw4r3snd6detail9SeqPlayerFi((s32)snd,a);if(child!=0 && child!=obj){Close__Q44nw4r3snd6detail8SeqTrackFv(child);SetSeqData__Q44nw4r3snd6detail8SeqTrackFPCvl((s32)child,((s32)((T_fn_8029D860_seq *)seq)->f0),value);Open__Q44nw4r3snd6detail8SeqTrackFv((s32)child);}} break;
 case 0x89: ((T_fn_8029D860_seq_2 *)seq)->f4=((T_fn_8029D860_seq *)seq)->f0+a; break;
 case 0x8a: if(seq[0x24]<3){u8 *p=seq+seq[0x24]*8;((S8029D860_p *)p)->f10=((T_fn_8029D860_seq *)seq)->f4;((S8029D860_p *)p)->fC=0;seq[0x24]++;((T_fn_8029D860_seq_2 *)seq)->f4=((T_fn_8029D860_seq *)seq)->f0+a;} break;
 case 0xfd: {u8 *p=0;while(seq[0x24]){u8 *q;seq[0x24]--;q=seq+seq[0x24]*8;if(!((T_fn_8029D860_q *)q)->fC){p=q+12;break;}}if(p)((T_fn_8029D860_seq *)seq)->f4=((S8029D860_p *)p)->f4;} break;
@@ -467,7 +467,7 @@ case 0x82:*p=*p-value;break;
 case 0x83:*p=*p*value;break;
 case 0x84:if(value)*p/=value;break;
 case 0x85:if(value>=0)*p<<=value;else *p>>=-value;break;
-case 0x86:{s32 n;s32 neg=0;if(value<0){neg=1;value=(s16)-value;}n=fn_802AFB40();n*=value+1;n>>=16;if(neg)n=-n;*p=n;break;}
+case 0x86:{s32 n;s32 neg=0;if(value<0){neg=1;value=(s16)-value;}n=CalcRandom__Q44nw4r3snd6detail4UtilFv();n*=value+1;n>>=16;if(neg)n=-n;*p=n;break;}
 case 0x87:*p=*p&value;break;
 case 0x88:*p=*p|value;break;
 case 0x89:*p=*p^value;break;
@@ -479,14 +479,14 @@ case 0x92:M2C_FIELD(seq,bool*,8)=*p>value;break;
 case 0x93:M2C_FIELD(seq,bool*,8)=*p<=value;break;
 case 0x94:M2C_FIELD(seq,bool*,8)=*p<value;break;
 case 0x95:M2C_FIELD(seq,bool*,8)=*p!=value;break;
-case 0xE0:fn_8029FE20(snd,(u16)a,obj);break;
+case 0xE0:CallSeqUserprocCallback__Q44nw4r3snd6detail9SeqPlayerFUsPQ44nw4r3snd6detail8SeqTrack(snd,(u16)a,obj);break;
 }}}
 #pragma dont_inline reset
 
 #pragma cplusplus reset
-void fn_8029E1D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+void NoteOnCommandProc__Q44nw4r3snd6detail9MmlParserCFPQ44nw4r3snd6detail11MmlSeqTrackiilb(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 
-void fn_8029E1D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+void NoteOnCommandProc__Q44nw4r3snd6detail9MmlParserCFPQ44nw4r3snd6detail11MmlSeqTrackiilb(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     M2C_UNK NoteOn__Q44nw4r3snd6detail8SeqTrackFiilb(s32, s32, s32, s32, s32);
 
     NoteOn__Q44nw4r3snd6detail8SeqTrackFiilb(arg1, arg2, arg3, arg4, arg5);
@@ -495,10 +495,10 @@ void fn_8029E1D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 #pragma push
 #pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
-s32 fn_8029E1F0(s32 arg0, u8 **arg1, void *arg2, void *arg3, s32 arg4) {
-    u16 *fn_802A01D0(void *, s32);
+s32 ReadArg__Q44nw4r3snd6detail9MmlParserCFPPCUcPQ44nw4r3snd6detail9SeqPlayerPQ44nw4r3snd6detail8SeqTrackQ54nw4r3snd6detail9MmlParser10SeqArgType(s32 arg0, u8 **arg1, void *arg2, void *arg3, s32 arg4) {
+    u16 *GetVariablePtr__Q44nw4r3snd6detail9SeqPlayerFi(void *, s32);
     s32 GetVariablePtr__Q44nw4r3snd6detail8SeqTrackFi(void *, s32);
-    u16 fn_802AFB40(void);
+    u16 CalcRandom__Q44nw4r3snd6detail4UtilFv(void);
     s16 lo;
     u16 hi;
     s32 val;
@@ -525,7 +525,7 @@ s32 fn_8029E1F0(s32 arg0, u8 **arg1, void *arg2, void *arg3, s32 arg4) {
     case 5:
         idx = *(*arg1)++;
         if (idx < 0x20) {
-            p = (s16 *)fn_802A01D0(arg2, idx);
+            p = (s16 *)GetVariablePtr__Q44nw4r3snd6detail9SeqPlayerFi(arg2, idx);
         } else if (idx < 0x30) {
             p = (s16 *)GetVariablePtr__Q44nw4r3snd6detail8SeqTrackFi(arg3, idx - 0x20);
         } else {
@@ -542,7 +542,7 @@ s32 fn_8029E1F0(s32 arg0, u8 **arg1, void *arg2, void *arg3, s32 arg4) {
         word|=second.value;
         lo=word;
         hi = (u16)((*(*arg1)++ << 8) | *(*arg1)++);
-        val = fn_802AFB40();
+        val = CalcRandom__Q44nw4r3snd6detail4UtilFv();
         val *= (s16)hi - lo + 1;
         val >>= 16;
         return val + lo;
@@ -551,9 +551,9 @@ s32 fn_8029E1F0(s32 arg0, u8 **arg1, void *arg2, void *arg3, s32 arg4) {
 }
 #pragma pop
 
-s32 fn_8029E360(s32 arg0, s32 arg1, s32 *arg2);
+s32 ParseAllocTrack__Q44nw4r3snd6detail9MmlParserFPCvUlPUl(s32 arg0, s32 arg1, s32 *arg2);
 
-s32 fn_8029E360(s32 arg0, s32 arg1, s32 *arg2) {
+s32 ParseAllocTrack__Q44nw4r3snd6detail9MmlParserFPCvUlPUl(s32 arg0, s32 arg1, s32 *arg2) {
     u8 *p;
     s32 hi;
     s32 lo;
@@ -571,9 +571,9 @@ s32 fn_8029E360(s32 arg0, s32 arg1, s32 *arg2) {
     return arg1 + 3;
 }
 
-void * fn_8029E3A0(Obj80415C38 *arg0);
+void * __ct__Q44nw4r3snd6detail11MmlSeqTrackFv(Obj80415C38 *arg0);
 
-void *fn_8029E3A0(Obj80415C38 *arg0) {
+void *__ct__Q44nw4r3snd6detail11MmlSeqTrackFv(Obj80415C38 *arg0) {
     M2C_UNK __ct__Q44nw4r3snd6detail8SeqTrackFv();
     extern void *lbl_80415C38[];
 
@@ -582,16 +582,16 @@ void *fn_8029E3A0(Obj80415C38 *arg0) {
     return arg0;
 }
 
-void fn_8029E3E0(Obj80415C38 *arg0, s32 arg1);
+void Parse__Q44nw4r3snd6detail11MmlSeqTrackFb(Obj80415C38 *arg0, s32 arg1);
 
-void fn_8029E3E0(Obj80415C38 *arg0, s32 arg1) {
-    M2C_UNK fn_8029D1D0(s32, void *, s32);
-    fn_8029D1D0(arg0->fCC, arg0, arg1);
+void Parse__Q44nw4r3snd6detail11MmlSeqTrackFb(Obj80415C38 *arg0, s32 arg1) {
+    M2C_UNK Parse__Q44nw4r3snd6detail9MmlParserCFPQ44nw4r3snd6detail11MmlSeqTrackb(s32, void *, s32);
+    Parse__Q44nw4r3snd6detail9MmlParserCFPQ44nw4r3snd6detail11MmlSeqTrackb(arg0->fCC, arg0, arg1);
 }
 
-void * fn_8029E400(void *arg0, s32 arg1);
+void * __dt__Q44nw4r3snd6detail11MmlSeqTrackFv(void *arg0, s32 arg1);
 
-void *fn_8029E400(void *arg0, s32 arg1) {
+void *__dt__Q44nw4r3snd6detail11MmlSeqTrackFv(void *arg0, s32 arg1) {
     M2C_UNK __dt__Q44nw4r3snd6detail8SeqTrackFv(void *, s32);
     M2C_UNK fn_8000D810(void *);
 
@@ -604,17 +604,17 @@ void *fn_8029E400(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_8029E460(S8029E460 *arg0, s32 arg1);
+void AllocTrack__Q44nw4r3snd6detail20MmlSeqTrackAllocatorFPQ44nw4r3snd6detail9SeqPlayer(S8029E460 *arg0, s32 arg1);
 
-void fn_8029E460(S8029E460 *arg0, s32 arg1) {
-    void *fn_8029CE60(s32);
+void AllocTrack__Q44nw4r3snd6detail20MmlSeqTrackAllocatorFPQ44nw4r3snd6detail9SeqPlayer(S8029E460 *arg0, s32 arg1) {
+    void *AllocImpl__Q44nw4r3snd6detail8PoolImplFv(s32);
     Obj80415C38 *p;
 
-    p = fn_8029CE60((s32) arg0 + 8);
+    p = AllocImpl__Q44nw4r3snd6detail8PoolImplFv((s32) arg0 + 8);
     if (p == NULL) {
         p = NULL;
     } else if (p != NULL) {
-        p = fn_8029E3A0(p);
+        p = __ct__Q44nw4r3snd6detail11MmlSeqTrackFv(p);
     }
     if (p != NULL) {
         p->fC4 = arg1;
@@ -623,33 +623,33 @@ void fn_8029E460(S8029E460 *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_8029E4D0(s32 arg0, FxObj *arg1) {
+extern "C" void FreeTrack__Q44nw4r3snd6detail20MmlSeqTrackAllocatorFPQ44nw4r3snd6detail8SeqTrack(s32 arg0, FxObj *arg1) {
     ((T_fn_8029E4D0_arg1 *)arg1)->fC4 = 0;
     if (arg1 != NULL) {
         arg1->destroy(-1);
-        fn_8029CEC0(arg0 + 8, arg1);
+        FreeImpl__Q44nw4r3snd6detail8PoolImplFPv(arg0 + 8, arg1);
     }
 }
 #pragma cplusplus off
 
-void fn_8029E540(s32 arg0, s32 arg1, s32 arg2);
+void Create__Q44nw4r3snd6detail20MmlSeqTrackAllocatorFPvUl(s32 arg0, s32 arg1, s32 arg2);
 
-void fn_8029E540(s32 arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_8029CC20(s32, s32, s32, s32);
+void Create__Q44nw4r3snd6detail20MmlSeqTrackAllocatorFPvUl(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK CreateImpl__Q44nw4r3snd6detail8PoolImplFPvUlUl(s32, s32, s32, s32);
 
-    fn_8029CC20(arg0 + 8, arg1, arg2, 0xD0);
+    CreateImpl__Q44nw4r3snd6detail8PoolImplFPvUlUl(arg0 + 8, arg1, arg2, 0xD0);
 }
 
-void fn_8029E550(s32 arg0);
+void Destroy__Q44nw4r3snd6detail20MmlSeqTrackAllocatorFPvUl(s32 arg0);
 
-void fn_8029E550(s32 arg0) {
-    M2C_UNK fn_8029CE00(s32);
-    fn_8029CE00(arg0 + 8);
+void Destroy__Q44nw4r3snd6detail20MmlSeqTrackAllocatorFPvUl(s32 arg0) {
+    M2C_UNK CountImpl__Q44nw4r3snd6detail8PoolImplCFv(s32);
+    CountImpl__Q44nw4r3snd6detail8PoolImplCFv(arg0 + 8);
 }
 
-void * fn_8029E560(void *arg0, s32 arg1);
+void * __dt__Q44nw4r3snd6detail20MmlSeqTrackAllocatorFv(void *arg0, s32 arg1);
 
-void *fn_8029E560(void *arg0, s32 arg1) {
+void *__dt__Q44nw4r3snd6detail20MmlSeqTrackAllocatorFv(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
 
     if ((arg0 != NULL) && (arg1 > 0)) {
@@ -658,9 +658,9 @@ void *fn_8029E560(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_8029E5A0(Obj80415C60 *arg0);
+void __ct__Q44nw4r3snd6detail10PlayerHeapFv(Obj80415C60 *arg0);
 
-void fn_8029E5A0(Obj80415C60 *arg0) {
+void __ct__Q44nw4r3snd6detail10PlayerHeapFv(Obj80415C60 *arg0) {
     extern void *lbl_80415C60[];
 
     arg0->f0 = ((u8 *)lbl_80415C60);
@@ -673,14 +673,14 @@ void fn_8029E5A0(Obj80415C60 *arg0) {
     arg0->f1C = 0;
 }
 
-void * fn_8029E5D0(Obj80415C60 *arg0, s32 arg1);
-void fn_8029B560(void *arg0, s32 start, s32 size, s32 unused);
+void * __dt__Q44nw4r3snd6detail10PlayerHeapFv(Obj80415C60 *arg0, s32 arg1);
+void Dispose__Q44nw4r3snd6detail22DisposeCallbackManagerFPvUlPv(void *arg0, s32 start, s32 size, s32 unused);
 
-void *fn_8029E5D0(Obj80415C60 *arg0, s32 arg1) {
+void *__dt__Q44nw4r3snd6detail10PlayerHeapFv(Obj80415C60 *arg0, s32 arg1) {
     s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv();
     M2C_UNK OSLockMutex(s32);
     M2C_UNK OSUnlockMutex(s32);
-    Ret8029B690 fn_8029B690(void *, s32, s32, s32);
+    Ret8029B690 DisposeWave__Q44nw4r3snd6detail22DisposeCallbackManagerFPvUlPv(void *, s32, s32, s32);
     M2C_UNK fn_8000D810(void *);
     extern void *lbl_80415C60[];
     s32 start;
@@ -689,9 +689,9 @@ void *fn_8029E5D0(Obj80415C60 *arg0, s32 arg1) {
         arg0->f0 = ((u8 *)lbl_80415C60);
         OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
         start = arg0->fC;
-        fn_8029B560(fn_8029B430(), start, arg0->f14 - start, 0);
+        Dispose__Q44nw4r3snd6detail22DisposeCallbackManagerFPvUlPv(GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv(), start, arg0->f14 - start, 0);
         start = arg0->fC;
-        fn_8029B690(fn_8029B430(), start, arg0->f14 - start, 0);
+        DisposeWave__Q44nw4r3snd6detail22DisposeCallbackManagerFPvUlPv(GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv(), start, arg0->f14 - start, 0);
         arg0->f14 = arg0->fC;
         OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
         arg0->f14 = 0;
@@ -701,9 +701,9 @@ void *fn_8029E5D0(Obj80415C60 *arg0, s32 arg1) {
     }
     return arg0;
 }
-s32 fn_8029E6A0(Obj80415C60 *arg0, s32 arg1, s32 arg2);
+s32 Create__Q44nw4r3snd6detail10PlayerHeapFPvUl(Obj80415C60 *arg0, s32 arg1, s32 arg2);
 
-s32 fn_8029E6A0(Obj80415C60 *arg0, s32 arg1, s32 arg2) {
+s32 Create__Q44nw4r3snd6detail10PlayerHeapFPvUl(Obj80415C60 *arg0, s32 arg1, s32 arg2) {
     u32 temp_r0;
     u32 temp_r4;
 
@@ -718,9 +718,9 @@ s32 fn_8029E6A0(Obj80415C60 *arg0, s32 arg1, s32 arg2) {
     return 1;
 }
 
-s32 fn_8029E6D0(Obj80415C60 *arg0, s32 arg1);
+s32 Alloc__Q44nw4r3snd6detail10PlayerHeapFUl(Obj80415C60 *arg0, s32 arg1);
 
-s32 fn_8029E6D0(Obj80415C60 *arg0, s32 arg1) {
+s32 Alloc__Q44nw4r3snd6detail10PlayerHeapFUl(Obj80415C60 *arg0, s32 arg1) {
     s32 temp_r5;
     u32 temp_r4;
 
@@ -733,45 +733,45 @@ s32 fn_8029E6D0(Obj80415C60 *arg0, s32 arg1) {
     return temp_r5;
 }
 
-void fn_8029E700(Obj80415C60 *arg0);
+void Clear__Q44nw4r3snd6detail10PlayerHeapFv(Obj80415C60 *arg0);
 
-void fn_8029E700(Obj80415C60 *arg0) {
+void Clear__Q44nw4r3snd6detail10PlayerHeapFv(Obj80415C60 *arg0) {
     s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv();
     M2C_UNK OSLockMutex(s32);
     M2C_UNK OSUnlockMutex(s32);
-    Ret8029B690 fn_8029B690(void *, s32, s32, s32);
+    Ret8029B690 DisposeWave__Q44nw4r3snd6detail22DisposeCallbackManagerFPvUlPv(void *, s32, s32, s32);
     s32 start;
 
     OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
     start = arg0->fC;
-    fn_8029B560(fn_8029B430(), start, arg0->f14 - start, 0);
+    Dispose__Q44nw4r3snd6detail22DisposeCallbackManagerFPvUlPv(GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv(), start, arg0->f14 - start, 0);
     start = arg0->fC;
-    fn_8029B690(fn_8029B430(), start, arg0->f14 - start, 0);
+    DisposeWave__Q44nw4r3snd6detail22DisposeCallbackManagerFPvUlPv(GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv(), start, arg0->f14 - start, 0);
     arg0->f14 = arg0->fC;
     OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
 }
 
-s32 fn_8029E790(Obj80415C60 *arg0);
+s32 GetFreeSize__Q44nw4r3snd6detail10PlayerHeapCFv(Obj80415C60 *arg0);
 
-s32 fn_8029E790(Obj80415C60 *arg0) {
+s32 GetFreeSize__Q44nw4r3snd6detail10PlayerHeapCFv(Obj80415C60 *arg0) {
     return arg0->f10 - arg0->f14;
 }
 
-void fn_8029E7A0(S8029E7A0 *arg0, s32 arg1);
+void AttachSound__Q44nw4r3snd6detail10PlayerHeapFPQ44nw4r3snd6detail10BasicSound(S8029E7A0 *arg0, s32 arg1);
 
-void fn_8029E7A0(S8029E7A0 *arg0, s32 arg1) {
+void AttachSound__Q44nw4r3snd6detail10PlayerHeapFPQ44nw4r3snd6detail10BasicSound(S8029E7A0 *arg0, s32 arg1) {
     arg0->f4 = arg1;
 }
 
-void fn_8029E7B0(S8029E7B0 *arg0);
+void DetachSound__Q44nw4r3snd6detail10PlayerHeapFPQ44nw4r3snd6detail10BasicSound(S8029E7B0 *arg0);
 
-void fn_8029E7B0(S8029E7B0 *arg0) {
+void DetachSound__Q44nw4r3snd6detail10PlayerHeapFPQ44nw4r3snd6detail10BasicSound(S8029E7B0 *arg0) {
     arg0->f4 = 0;
 }
 
-AlarmOwner * fn_8029E7C0(AlarmOwner *arg0);
+AlarmOwner * __ct__Q34nw4r3snd13RemoteSpeakerFv(AlarmOwner *arg0);
 
-AlarmOwner *fn_8029E7C0(AlarmOwner *arg0) {
+AlarmOwner *__ct__Q34nw4r3snd13RemoteSpeakerFv(AlarmOwner *arg0) {
     M2C_UNK OSCreateAlarm(void *);
     M2C_UNK OSSetAlarmUserData(void *, void *);
 
@@ -792,10 +792,10 @@ AlarmOwner *fn_8029E7C0(AlarmOwner *arg0) {
     return arg0;
 }
 
-void fn_8029E840(S8029E840 *arg0);
+void Update__Q34nw4r3snd13RemoteSpeakerFv(S8029E840 *arg0);
 
-void fn_8029E840(S8029E840 *arg0) {
-    void fn_8029E880(S8029E840 *, s32);
+void Update__Q34nw4r3snd13RemoteSpeakerFv(S8029E840 *arg0) {
+    void ExecCommand__Q34nw4r3snd13RemoteSpeakerFQ44nw4r3snd13RemoteSpeaker14SpeakerCommand(S8029E840 *, s32);
     s32 next;
 
     if (arg0->f5 == 0) {
@@ -806,36 +806,36 @@ void fn_8029E840(S8029E840 *arg0) {
         }
         arg0->fC = 0;
         arg0->f10 = 0;
-        fn_8029E880(arg0, next);
+        ExecCommand__Q34nw4r3snd13RemoteSpeakerFQ44nw4r3snd13RemoteSpeaker14SpeakerCommand(arg0, next);
     }
 }
 
-void fn_8029E880(S8029E840 *arg0, s32 arg1);
+void ExecCommand__Q34nw4r3snd13RemoteSpeakerFQ44nw4r3snd13RemoteSpeaker14SpeakerCommand(S8029E840 *arg0, s32 arg1);
 
-void fn_8029E880(S8029E840 *arg0, s32 arg1) {
-    void fn_802C3C90(s32, s32, void *);
-    void fn_8029EC30(s32, s32);
-    void fn_8029ED40(s32, s32);
-    void fn_8029EE30(s32, s32);
+void ExecCommand__Q34nw4r3snd13RemoteSpeakerFQ44nw4r3snd13RemoteSpeaker14SpeakerCommand(S8029E840 *arg0, s32 arg1) {
+    void WPADControlSpeaker(s32, s32, void *);
+    void SpeakerOnCallback__Q34nw4r3snd13RemoteSpeakerFll(s32, s32);
+    void SpeakerPlayCallback__Q34nw4r3snd13RemoteSpeakerFll(s32, s32);
+    void SpeakerOffCallback__Q34nw4r3snd13RemoteSpeakerFll(s32, s32);
 
     switch (arg1) {
     case 1:
         arg0->f4 = 1;
         arg0->f5 = 1;
         arg0->f8 = 1;
-        fn_802C3C90(arg0->f34, 1, fn_8029EC30);
+        WPADControlSpeaker(arg0->f34, 1, SpeakerOnCallback__Q34nw4r3snd13RemoteSpeakerFll);
         break;
     case 2:
         arg0->f4 = 1;
         arg0->f5 = 1;
         arg0->f8 = 3;
-        fn_802C3C90(arg0->f34, 4, fn_8029ED40);
+        WPADControlSpeaker(arg0->f34, 4, SpeakerPlayCallback__Q34nw4r3snd13RemoteSpeakerFll);
         break;
     case 3:
         arg0->f4 = 1;
         arg0->f5 = 1;
         arg0->f8 = 5;
-        fn_802C3C90(arg0->f34, 0, fn_8029EE30);
+        WPADControlSpeaker(arg0->f34, 0, SpeakerOffCallback__Q34nw4r3snd13RemoteSpeakerFll);
         break;
     }
 }
@@ -853,19 +853,19 @@ static inline void AlarmOwner_StopAlarm1(AlarmOwner *owner) {
 }
 
 #pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
-void fn_8029E920(AlarmOwner *arg0, void *arg1);
+void UpdateStreamData__Q34nw4r3snd13RemoteSpeakerFPCs(AlarmOwner *arg0, void *arg1);
 
-void fn_8029E920(AlarmOwner *arg0, void *arg1) {
+void UpdateStreamData__Q34nw4r3snd13RemoteSpeakerFPCs(AlarmOwner *arg0, void *arg1) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
-    s32 fn_802C5460(s32);
-    s32 fn_802C54F0(s32, void *, s32);
-    M2C_UNK fn_802BF754(void *, s32, void *, s32, void *);
+    s32 WPADCanSendStreamData(s32);
+    s32 WPADSendStreamData(s32, void *, s32);
+    M2C_UNK WENCGetEncodeData(void *, s32, void *, s32, void *);
     void OSCancelAlarm(void *);
     M2C_UNK OSSetAlarm(void *, s64, void *);
     u64 OSGetTime();
-    void fn_8029EF20(s32);
-    void fn_8029EF70(s32);
+    void ContinueAlarmHandler__Q34nw4r3snd13RemoteSpeakerFP7OSAlarmP9OSContext(s32);
+    void IntervalAlarmHandler__Q34nw4r3snd13RemoteSpeakerFP7OSAlarmP9OSContext(s32);
     u8 buf[0x14];
     s32 i;
     s32 empty;
@@ -907,15 +907,15 @@ void fn_8029E920(AlarmOwner *arg0, void *arg1) {
     }
     if (active) {
         level = OSDisableInterrupts();
-        if (fn_802C5460(((S8029E840 *)arg0)->f34) == 0) {
+        if (WPADCanSendStreamData(((S8029E840 *)arg0)->f34) == 0) {
             OSRestoreInterrupts(level);
             return;
         }
         zero = 0;
         empty = arg0->flags[3] == 0;
         arg0->flags[3] = zero;
-        fn_802BF754(arg0->pad14, empty, arg1, 0x28, buf);
-        if (fn_802C54F0(((S8029E840 *)arg0)->f34, buf, 0x14) != 0) {
+        WENCGetEncodeData(arg0->pad14, empty, arg1, 0x28, buf);
+        if (WPADSendStreamData(((S8029E840 *)arg0)->f34, buf, 0x14) != 0) {
             arg0->unk10 = 1;
             arg0->unk8 = zero;
             arg0->flags[1] = zero;
@@ -936,7 +936,7 @@ void fn_8029E920(AlarmOwner *arg0, void *arg1) {
     if (start) {
         level = OSDisableInterrupts();
         if (((S8029E840 *)arg0)->f6 == 0) {
-            OSSetAlarm(arg0->alarm0, (s64)(*(u32 *)0x800000F8 / 4) * 480, fn_8029EF20);
+            OSSetAlarm(arg0->alarm0, (s64)(*(u32 *)0x800000F8 / 4) * 480, ContinueAlarmHandler__Q34nw4r3snd13RemoteSpeakerFP7OSAlarmP9OSContext);
             ((S8029E840 *)arg0)->fA0 = OSGetTime();
             ((S8029E840 *)arg0)->f6 = 1;
         }
@@ -948,21 +948,21 @@ void fn_8029E920(AlarmOwner *arg0, void *arg1) {
         stopLevel = OSDisableInterrupts();
         ((S8029E840 *)arg0)->f7 = 1;
         OSCancelAlarm(arg0->alarm1);
-        OSSetAlarm(arg0->alarm1, *(u32 *)0x800000F8 / 4, fn_8029EF70);
+        OSSetAlarm(arg0->alarm1, *(u32 *)0x800000F8 / 4, IntervalAlarmHandler__Q34nw4r3snd13RemoteSpeakerFP7OSAlarmP9OSContext);
         OSRestoreInterrupts(stopLevel);
     }
     arg0->flags[1] = active;
 }
-void fn_8029EC30(s32 arg0, s32 arg1);
+void SpeakerOnCallback__Q34nw4r3snd13RemoteSpeakerFll(s32 arg0, s32 arg1);
 
-void fn_8029EC30(s32 arg0, s32 arg1) {
-    void *fn_8029EFE0(void);
-    s32 fn_8029F080(s32, s32);
+void SpeakerOnCallback__Q34nw4r3snd13RemoteSpeakerFll(s32 arg0, s32 arg1) {
+    void *GetInstance__Q44nw4r3snd6detail20RemoteSpeakerManagerFv(void);
+    s32 GetRemoteSpeaker__Q44nw4r3snd6detail20RemoteSpeakerManagerFi(s32, s32);
     void *memset(void *, s32, s32);
     void (*callback)(s32, s32);
     T8029EE30_entry *entry;
 
-    entry = (T8029EE30_entry *) fn_8029F080((s32) fn_8029EFE0(), arg0);
+    entry = (T8029EE30_entry *) GetRemoteSpeaker__Q44nw4r3snd6detail20RemoteSpeakerManagerFi((s32) GetInstance__Q44nw4r3snd6detail20RemoteSpeakerManagerFv(), arg0);
     switch (arg1) {
     case 0:
         entry->f3 = 1;
@@ -993,15 +993,15 @@ void fn_8029EC30(s32 arg0, s32 arg1) {
     entry->f5 = 0;
 }
 
-void fn_8029ED40(s32 arg0, s32 arg1);
+void SpeakerPlayCallback__Q34nw4r3snd13RemoteSpeakerFll(s32 arg0, s32 arg1);
 
-void fn_8029ED40(s32 arg0, s32 arg1) {
-    void *fn_8029EFE0(void);
-    s32 fn_8029F080(s32, s32);
+void SpeakerPlayCallback__Q34nw4r3snd13RemoteSpeakerFll(s32 arg0, s32 arg1) {
+    void *GetInstance__Q44nw4r3snd6detail20RemoteSpeakerManagerFv(void);
+    s32 GetRemoteSpeaker__Q44nw4r3snd6detail20RemoteSpeakerManagerFi(s32, s32);
     T8029EE30_entry *info;
     void (*callback)(s32, s32);
 
-    info = (T8029EE30_entry *) fn_8029F080((s32) fn_8029EFE0(), arg0);
+    info = (T8029EE30_entry *) GetRemoteSpeaker__Q44nw4r3snd6detail20RemoteSpeakerManagerFi((s32) GetInstance__Q44nw4r3snd6detail20RemoteSpeakerManagerFv(), arg0);
     switch (arg1) {
     case 0:
         info->f8 = 4;
@@ -1029,15 +1029,15 @@ void fn_8029ED40(s32 arg0, s32 arg1) {
     info->f5 = 0;
 }
 
-void fn_8029EE30(s32 arg0, s32 arg1);
+void SpeakerOffCallback__Q34nw4r3snd13RemoteSpeakerFll(s32 arg0, s32 arg1);
 
-void fn_8029EE30(s32 arg0, s32 arg1) {
-    void *fn_8029EFE0(void);
-    s32 fn_8029F080(s32, s32);
+void SpeakerOffCallback__Q34nw4r3snd13RemoteSpeakerFll(s32 arg0, s32 arg1) {
+    void *GetInstance__Q44nw4r3snd6detail20RemoteSpeakerManagerFv(void);
+    s32 GetRemoteSpeaker__Q44nw4r3snd6detail20RemoteSpeakerManagerFi(s32, s32);
     void (*callback)(s32, s32);
     T8029EE30_entry *entry;
 
-    entry = (T8029EE30_entry *) fn_8029F080((s32) fn_8029EFE0(), arg0);
+    entry = (T8029EE30_entry *) GetRemoteSpeaker__Q44nw4r3snd6detail20RemoteSpeakerManagerFi((s32) GetInstance__Q44nw4r3snd6detail20RemoteSpeakerManagerFv(), arg0);
     switch (arg1) {
     case 0:
         entry->f8 = 6;
@@ -1065,9 +1065,9 @@ void fn_8029EE30(s32 arg0, s32 arg1) {
     entry->f5 = 0;
 }
 
-void fn_8029EF20(s32 arg0);
+void ContinueAlarmHandler__Q34nw4r3snd13RemoteSpeakerFP7OSAlarmP9OSContext(s32 arg0);
 
-void fn_8029EF20(s32 arg0) {
+void ContinueAlarmHandler__Q34nw4r3snd13RemoteSpeakerFP7OSAlarmP9OSContext(s32 arg0) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
     M2C_UNK OSGetAlarmUserData(s32);
@@ -1078,9 +1078,9 @@ void fn_8029EF20(s32 arg0) {
     OSRestoreInterrupts(temp_r31);
 }
 
-void fn_8029EF70(s32 arg0);
+void IntervalAlarmHandler__Q34nw4r3snd13RemoteSpeakerFP7OSAlarmP9OSContext(s32 arg0);
 
-void fn_8029EF70(s32 arg0) {
+void IntervalAlarmHandler__Q34nw4r3snd13RemoteSpeakerFP7OSAlarmP9OSContext(s32 arg0) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
     M2C_UNK OSGetAlarmUserData(s32);
@@ -1100,7 +1100,7 @@ void fn_8029EF70(s32 arg0) {
     OSRestoreInterrupts(level);
 }
 
-void * fn_8029EFE0(void);
+void * GetInstance__Q44nw4r3snd6detail20RemoteSpeakerManagerFv(void);
 
 struct Timers {
     u8 unk0;
@@ -1108,32 +1108,32 @@ struct Timers {
     AlarmOwner entries[4];
 };
 
-s32 fn_8029F080(s32 arg0, s32 arg1);
+s32 GetRemoteSpeaker__Q44nw4r3snd6detail20RemoteSpeakerManagerFi(s32 arg0, s32 arg1);
 
-void fn_8029FE20(void *arg0, s32 arg1, void *arg2);
+void CallSeqUserprocCallback__Q44nw4r3snd6detail9SeqPlayerFUsPQ44nw4r3snd6detail8SeqTrack(void *arg0, s32 arg1, void *arg2);
 
-s32 fn_802A0080(s32 arg0, s32 arg1);
+s32 GetPlayerTrack__Q44nw4r3snd6detail9SeqPlayerFi(s32 arg0, s32 arg1);
 
-u16 * fn_802A01D0(void *arg0, s32 arg1);
+u16 * GetVariablePtr__Q44nw4r3snd6detail9SeqPlayerFi(void *arg0, s32 arg1);
 
-void fn_802A0210(void *arg0);
+void Update__Q44nw4r3snd6detail9SeqPlayerFv(void *arg0);
 
 M2C_UNK OSLockMutex(s32);
 M2C_UNK OSUnlockMutex(s32);
 
 /* .data after the parser's jump table: the vtables  the data-only auto_data/data_80415C24.c) */
 void *__vt__Q44nw4r3snd6detail9MmlParser[4] = {
-    0, 0, (void *)&fn_8029D860, (void *)&fn_8029E1D0
+    0, 0, (void *)&fn_8029D860, (void *)&NoteOnCommandProc__Q44nw4r3snd6detail9MmlParserCFPQ44nw4r3snd6detail11MmlSeqTrackiilb
 };
 void *lbl_80415C38[4] = {
-    0, 0, (void *)&fn_8029E400, (void *)&fn_8029E3E0
+    0, 0, (void *)&__dt__Q44nw4r3snd6detail11MmlSeqTrackFv, (void *)&Parse__Q44nw4r3snd6detail11MmlSeqTrackFb
 };
 void *__vt__Q44nw4r3snd6detail20MmlSeqTrackAllocator[6] = {
-    0, 0, (void *)&fn_8029E560, (void *)&fn_8029E460,
-    (void *)&fn_8029E4D0, (void *)&fn_8029E550
+    0, 0, (void *)&__dt__Q44nw4r3snd6detail20MmlSeqTrackAllocatorFv, (void *)&AllocTrack__Q44nw4r3snd6detail20MmlSeqTrackAllocatorFPQ44nw4r3snd6detail9SeqPlayer,
+    (void *)&FreeTrack__Q44nw4r3snd6detail20MmlSeqTrackAllocatorFPQ44nw4r3snd6detail8SeqTrack, (void *)&Destroy__Q44nw4r3snd6detail20MmlSeqTrackAllocatorFPvUl
 };
 void *lbl_80415C60[4] = {
-    0, 0, (void *)&fn_8029E5D0, (void *)&fn_8029E6D0
+    0, 0, (void *)&__dt__Q44nw4r3snd6detail10PlayerHeapFv, (void *)&Alloc__Q44nw4r3snd6detail10PlayerHeapFUl
 };
 
 #pragma explicit_zero_data on

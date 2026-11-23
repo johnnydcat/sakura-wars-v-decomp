@@ -41,8 +41,8 @@ void fn_80381444(void *arg0, s32 arg1) {
 }
 
 void fn_80381448(void) {
-    M2C_UNK fn_8021C530();
-    fn_8021C530();
+    M2C_UNK strcmp();
+    strcmp();
 }
 
 void fn_803A0434(void *, u32);

@@ -62,7 +62,7 @@ s32 NANDPrivateOpen(s32 arg0, void *arg1, s32 arg2);
 
 s32 NANDClose(void *arg0);
 
-u8 fn_8034ACE0(void);
+u8 OSGetAppType(void);
 
 void OSCreateAlarm(void *arg0);
 
@@ -90,16 +90,16 @@ typedef struct GXColor { u8 r, g, b, a; } GXColor;
 
 void OSReturnToMenu(void);
 
-void fn_80352510(void);
+void __OSReturnToMenuForError(void);
 
-void fn_803525C0(void);
+void __OSHotResetForError(void);
 
 s32 OSCreateThread(void *arg0, void *arg1, void *arg2, void *arg3, u32 arg4, s32 arg5, s32 arg6);
 
 s32 OSResumeThread(void *arg0);
 s32 OSSuspendThread(s32 arg0);
 
-s32 fn_80355470(s32 arg0,u32 arg1,u32 arg2);
+s32 __OSSetVIForceDimming(s32 arg0,u32 arg1,u32 arg2);
 
 M2C_UNK __OSWriteStateFlags(void *arg0);
 
@@ -112,54 +112,54 @@ u8 __OSExpireAlarm[48] __attribute__((aligned(8)));
 s64 __OSExpireTime;
 void (*__OSExpireCallback)(void);
 s32 __OSExpireSetExpiredFlag;
-void *lbl_805707E8 = NULL;
+void *__OSExpireAIFade = NULL;
 char lbl_80435558[17] = "/shared2/expired";
 
 BOOL OSPlayTimeIsLimited(void) {
     return __OSExpireTime != 0;
 }
 
-void fn_80356890(void) {
+void __OSPlayTimeFadeLastAIDCallback(void) {
 
  M2C_UNK DCFlushRange(void *,s32); void DCInvalidateRange(void *,u32);
- s32 fn_802D3550(void); s32 fn_802D3570(void);
- M2C_UNK fn_802D3480(void *,s32);
+ s32 AIGetDMAStartAddr(void); s32 AIGetDMALength(void);
+ M2C_UNK AIInitDMA(void *,s32);
  void (*callback)(void);
  s16 *source;
  u8 *buffer;
  s16 *cursor;
  s32 size,remaining;
  f32 decay;
- callback=((Vfn_80356890_lbl_805707E8 *)lbl_805707E8)->f490;
+ callback=((Vfn_80356890_lbl_805707E8 *)__OSExpireAIFade)->f490;
  if(callback) callback();
- if(((T_lbl_805707E8 *)lbl_805707E8)->f488==0) ((T_lbl_805707E8 *)lbl_805707E8)->f484=(s16 *)(fn_802D3550()+0x80000000);
- if(((u32)((T_lbl_805707E8 *)lbl_805707E8)->f488)==1) {
- DCInvalidateRange(((T_lbl_805707E8 *)lbl_805707E8)->f484,4);
- ((T_lbl_805707E8 *)lbl_805707E8)->f48C=*((T_lbl_805707E8 *)lbl_805707E8)->f484++;
- ((T_lbl_805707E8 *)lbl_805707E8)->f48E=*((T_lbl_805707E8 *)lbl_805707E8)->f484;
+ if(((T_lbl_805707E8 *)__OSExpireAIFade)->f488==0) ((T_lbl_805707E8 *)__OSExpireAIFade)->f484=(s16 *)(AIGetDMAStartAddr()+0x80000000);
+ if(((u32)((T_lbl_805707E8 *)__OSExpireAIFade)->f488)==1) {
+ DCInvalidateRange(((T_lbl_805707E8 *)__OSExpireAIFade)->f484,4);
+ ((T_lbl_805707E8 *)__OSExpireAIFade)->f48C=*((T_lbl_805707E8 *)__OSExpireAIFade)->f484++;
+ ((T_lbl_805707E8 *)__OSExpireAIFade)->f48E=*((T_lbl_805707E8 *)__OSExpireAIFade)->f484;
  }
- if(((u32)((T_lbl_805707E8 *)lbl_805707E8)->f488)>=1) {
- buffer=(u8 *)lbl_805707E8+((T_lbl_805707E8 *)lbl_805707E8)->f480*0x240;
+ if(((u32)((T_lbl_805707E8 *)__OSExpireAIFade)->f488)>=1) {
+ buffer=(u8 *)__OSExpireAIFade+((T_lbl_805707E8 *)__OSExpireAIFade)->f480*0x240;
  cursor=(s16 *)buffer;
- size=fn_802D3570();
+ size=AIGetDMALength();
  decay=0.995f;
  remaining=size;
  while(remaining!=0) {
  remaining-=4;
- cursor[0]=((T_lbl_805707E8 *)lbl_805707E8)->f48C;
- cursor[1]=((T_lbl_805707E8 *)lbl_805707E8)->f48E;
+ cursor[0]=((T_lbl_805707E8 *)__OSExpireAIFade)->f48C;
+ cursor[1]=((T_lbl_805707E8 *)__OSExpireAIFade)->f48E;
  cursor+=2;
- ((T_lbl_805707E8 *)lbl_805707E8)->f48C=(f32)((T_lbl_805707E8 *)lbl_805707E8)->f48C*decay;
- ((T_lbl_805707E8 *)lbl_805707E8)->f48E=(f32)((T_lbl_805707E8 *)lbl_805707E8)->f48E*decay;
+ ((T_lbl_805707E8 *)__OSExpireAIFade)->f48C=(f32)((T_lbl_805707E8 *)__OSExpireAIFade)->f48C*decay;
+ ((T_lbl_805707E8 *)__OSExpireAIFade)->f48E=(f32)((T_lbl_805707E8 *)__OSExpireAIFade)->f48E*decay;
  }
- DCFlushRange(buffer,size); fn_802D3480(buffer,size);
- ((T_lbl_805707E8 *)lbl_805707E8)->f480++;
- ((T_lbl_805707E8 *)lbl_805707E8)->f480&=1;
+ DCFlushRange(buffer,size); AIInitDMA(buffer,size);
+ ((T_lbl_805707E8 *)__OSExpireAIFade)->f480++;
+ ((T_lbl_805707E8 *)__OSExpireAIFade)->f480&=1;
  }
- ((T_lbl_805707E8 *)lbl_805707E8)->f488++;
+ ((T_lbl_805707E8 *)__OSExpireAIFade)->f488++;
 }
 
-s32 fn_80356A50(void) {
+s32 __OSWriteExpiredFlag(void) {
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 s32 ESP_InitLib(void);
 s32 ESP_GetTitleId(void *);
@@ -190,19 +190,19 @@ return 0;
 }
 s32 __OSWriteExpiredFlagIfSet(void) {
     if (__OSExpireSetExpiredFlag != 0) {
-        return fn_80356A50();
+        return __OSWriteExpiredFlag();
     }
     return 0;
 }
 
-s32 fn_80356B90(void) {
+s32 __OSPlayTimeRebootThread(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_802D3430(s32);
+    M2C_UNK AIRegisterDMACallback(s32);
     void VIWaitForRetrace(void);
-    s32 fn_80355470(s32, u32, u32);
+    s32 __OSSetVIForceDimming(s32, u32, u32);
     void VISetBlack(s32);
     void VIFlush(void);
-    void fn_80356890(void);
+    void __OSPlayTimeFadeLastAIDCallback(void);
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
        u8 buf[0x494] __attribute__((aligned(32)));
@@ -210,23 +210,23 @@ s32 fn_80356B90(void) {
     u32 i;
     u32 level;
 
-    lbl_805707E8 = buf;
+    __OSExpireAIFade = buf;
     memset(buf, 0, 0x494);
-    *(s32 *)((u8 *)lbl_805707E8 + 0x490) = fn_802D3430((s32)fn_80356890);
+    *(s32 *)((u8 *)__OSExpireAIFade + 0x490) = AIRegisterDMACallback((s32)__OSPlayTimeFadeLastAIDCallback);
     for (i = 0; i < 20; i++) {
         level = i / 5 + 1;
         if (level > 7) {
             level = 7;
         }
         VIWaitForRetrace();
-        fn_80355470(1, level, level);
+        __OSSetVIForceDimming(1, level, level);
     }
-    fn_802D3430(0);
+    AIRegisterDMACallback(0);
     VISetBlack(1);
     VIFlush();
     intr = OSDisableInterrupts();
     if (__OSExpireSetExpiredFlag != 0) {
-        fn_80356A50();
+        __OSWriteExpiredFlag();
     }
     OSRestoreInterrupts(intr);
     OSReturnToMenu();
@@ -235,7 +235,7 @@ s32 fn_80356B90(void) {
 
 void __OSPlayTimeAlarmExpired(void) {
 extern void (*__OSExpireCallback)(void);
-s32 OSSuspendThread(s32); void fn_803525C0(void);
+s32 OSSuspendThread(s32); void __OSHotResetForError(void);
 s32 OSCreateThread(void *, void *, void *, void *, u32, s32, s32);
 s32 OSResumeThread(void *);
 s32 thread; u32 memSize; void *arenaHi; void *stack;
@@ -247,13 +247,13 @@ arenaHi = (void *)((u32)arenaHi - memSize);
 thread = (s32)arenaHi;
 arenaHi = (void *)((u32)arenaHi + 0x320);
 stack = arenaHi;
-if (!OSCreateThread((void *)thread,fn_80356B90,NULL,(void *)((u32)stack + 0x1000),0x1000,0,0)) fn_803525C0();
+if (!OSCreateThread((void *)thread,__OSPlayTimeRebootThread,NULL,(void *)((u32)stack + 0x1000),0x1000,0,0)) __OSHotResetForError();
 OSResumeThread((void *)thread);
 }
 
 M2C_UNK __OSGetPlayTime(void *arg0, s32 *arg1, s32 *arg2) {
     M2C_UNK memcpy(void*,void*,s32);
-    s32 fn_8030CF50(u32,u32,void*,s32*);
+    s32 ESP_GetConsumption(u32,u32,void*,s32*);
     s32 count __attribute__((aligned(32)));
     u32 usage[8][2] __attribute__((aligned(32)));
     u8 buffer[216] __attribute__((aligned(32)));
@@ -261,11 +261,11 @@ M2C_UNK __OSGetPlayTime(void *arg0, s32 *arg1, s32 *arg2) {
     s32 result, i;
     count=0; last=0;
     if((u32)arg0 & 31) { memcpy(buffer,arg0,216); arg0=buffer; }
-    result=fn_8030CF50(((S___OSGetPlayTime *)arg0)->f4,((S___OSGetPlayTime *)arg0)->f8,0,&count);
+    result=ESP_GetConsumption(((S___OSGetPlayTime *)arg0)->f4,((S___OSGetPlayTime *)arg0)->f8,0,&count);
     if(result>0) goto checked;
     switch(result) {
     case 0:
-        if(count) { result=fn_8030CF50(((S___OSGetPlayTime *)arg0)->f4,((S___OSGetPlayTime *)arg0)->f8,usage,&count); switch(result) {case 0: break;} }
+        if(count) { result=ESP_GetConsumption(((S___OSGetPlayTime *)arg0)->f4,((S___OSGetPlayTime *)arg0)->f8,usage,&count); switch(result) {case 0: break;} }
         break;
     }
 checked:
@@ -331,7 +331,7 @@ done:
 }
 
 #pragma dont_inline on
-void fn_80357050(s32 arg0) {
+void __OSRelaunchTitle(s32 arg0) {
  M2C_UNK memset(void*,M2C_UNK,M2C_UNK);M2C_UNK memcpy(void*,void*,s32);
  s32 ESP_InitLib(void);s32 ESP_GetTitleId(void*);
  s32 ESP_DiGetTicketView(s32,void*);BOOL OSPlayTimeIsLimited(void);
@@ -344,33 +344,33 @@ void fn_80357050(s32 arg0) {
  void *ticket,*views,*buffer;
  u8 *params;
  OSSetArenaLo(0x81280000);OSSetArenaHi(0x812F0000);
- if(ESP_InitLib()!=0)fn_80352510();
- if(ESP_GetTitleId(title)!=0)fn_80352510();
+ if(ESP_InitLib()!=0)__OSReturnToMenuForError();
+ if(ESP_GetTitleId(title)!=0)__OSReturnToMenuForError();
  ticket=OSAllocFromMEM1ArenaLo(0xE0,32);
- if(ticket==NULL)fn_80352510();
+ if(ticket==NULL)__OSReturnToMenuForError();
  memset(ticket,0,0xE0);
  ret=ESP_DiGetTicketView(0,ticket);
  if(ret==-1017){
- if(ESP_GetTicketViews(title[0],NULL,&count)!=0)fn_80352510();
+ if(ESP_GetTicketViews(title[0],NULL,&count)!=0)__OSReturnToMenuForError();
  views=OSAllocFromMEM1ArenaLo((count*0xD8+31)&~31,32);
- if(views==NULL)fn_80352510();
- if(ESP_GetTicketViews(title[0],views,&count)!=0)fn_80352510();
+ if(views==NULL)__OSReturnToMenuForError();
+ if(ESP_GetTicketViews(title[0],views,&count)!=0)__OSReturnToMenuForError();
  memcpy(ticket,views,0xD8);
- }else if(ret!=0)fn_80352510();
+ }else if(ret!=0)__OSReturnToMenuForError();
  else if(OSPlayTimeIsLimited()){
  expired=0;remain=-1;
  __OSGetPlayTime(ticket,&expired,&remain);
- if(remain==0){fn_80356A50();fn_80352510();}
+ if(remain==0){__OSWriteExpiredFlag();__OSReturnToMenuForError();}
  }
  buffer=OSAllocFromMEM1ArenaLo(0x2000,64);params=(u8*)buffer+0xFE0;
  memset(buffer,0,0x2000);
  ((T_fn_80357050_params *)params)->f18=title[0];
- ((T_fn_80357050_params *)params)->fA=fn_8034ACE0();
+ ((T_fn_80357050_params *)params)->fA=OSGetAppType();
  ((T_fn_80357050_params *)params)->fB=1;
  ((T_fn_80357050_params *)params)->fC=arg0|0x80000000;
  __OSCreateNandbootInfo();__OSWriteNandbootInfo((s32*)params);
  __OSReadStateFlags(flags);flags[5]=3;__OSWriteStateFlags(flags);
- if(ESP_LaunchTitle(title[0],ticket)!=0)fn_80352510();
+ if(ESP_LaunchTitle(title[0],ticket)!=0)__OSReturnToMenuForError();
  for(;;){}
 }
 

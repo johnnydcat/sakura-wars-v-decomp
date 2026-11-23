@@ -178,7 +178,7 @@ extern void *lbl_8056FF40;
 s32 fn_80020690(s32,s32,s32);
 
 void *fn_800BE474(void *,u32);
-void fn_80354900(s64);
+void OSSleepTicks(s64);
 
 void *fn_8001787C(s32);
 
@@ -564,7 +564,7 @@ s32 fn_80185888(Obj804050C8 *arg0, s32 arg1) {
     void fn_80142588(void *, void *, s32, s32);
     void *fn_80187714(void *, s32);
     s32 fn_801877E8(void *);
-    void fn_80354900(s64);
+    void OSSleepTicks(s64);
     void *fn_8035F4FC(void *, void *);
     void *fn_8037CF7C(s32, s32);
     M2C_UNK fn_8037EDD0(s32, s32, s32);
@@ -660,7 +660,7 @@ s32 fn_80185888(Obj804050C8 *arg0, s32 arg1) {
                     goto fail;
                 }
                 while (((V_fn_80185888_arg0_fD4_k *)(arg0->fD4[k]))->f90 != 0) {
-                    fn_80354900((u32)(*(u32 *)0x800000F8 / 4) / 1000000);
+                    OSSleepTicks((u32)(*(u32 *)0x800000F8 / 4) / 1000000);
                 }
             }
         }

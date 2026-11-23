@@ -585,7 +585,7 @@ void fn_800DD168(PmfState800DCE94 *arg0) {
 #pragma push
 void fn_8000BECC(void);
 s32 fn_8000C3A8(void);
-s32 fn_802C2DB0(s32, u32 *);
+s32 WPADProbe(s32, u32 *);
 typedef struct V_fn_800DD498_fn_800D85C8_list_list_f1 {
     u8 p0[0x14];
     s32 f14;
@@ -620,7 +620,7 @@ void fn_800DD498(T_fn_800DD498_arg0 *arg0) {
         break;
     case 2:
         if (lbl_8056F4C0 != 0) {
-            if (fn_802C2DB0(0, &x) == 0) {
+            if (WPADProbe(0, &x) == 0) {
                 if (x - 1 <= 1) {
                     arg0->f4C = 6;
                 } else {
@@ -637,7 +637,7 @@ void fn_800DD498(T_fn_800DD498_arg0 *arg0) {
         arg0->f4C++;
         break;
     case 4:
-        if (fn_802C2DB0(0, &y) == 0 && y - 1 <= 1) {
+        if (WPADProbe(0, &y) == 0 && y - 1 <= 1) {
             fn_800C9F70(((s32)arg0->f74));
             arg0->f4C++;
         }

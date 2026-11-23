@@ -960,8 +960,8 @@ void fn_800267E0(S800265B4 *arg0, void *arg1, void *arg2) {
 void fn_80026868(Obj803E5260 *arg0, s32 arg1, s32 arg2);
 
 void fn_80026868(Obj803E5260 *arg0, s32 arg1, s32 arg2) {
- f64 fn_80223EB0(f64);
- f64 fn_802240F0(f64);
+ f64 ceil(f64);
+ f64 floor(f64);
  f32 fn_80381560(s32);
  M2C_UNK fn_8039EBFC(s32, void *, s32);
  M2C_UNK fn_803A11D0(void *, void *, void *);
@@ -975,10 +975,10 @@ void fn_80026868(Obj803E5260 *arg0, s32 arg1, s32 arg2) {
  ratio=fn_80381560(arg0->f3C)/first;
  t=(f32)arg0->f3C-ratio*(f32)arg2;
  if(t<0.0f) { fn_8039EBFC(arg1,(void *)arg0->f84,0x10); return; }
- index=(s32)(f32)fn_802240F0(t);
+ index=(s32)(f32)floor(t);
  next=index+1;
- if(t<0.0f) t=t-(f32)fn_80223EB0(t);
- else t=t-(f32)fn_802240F0(t);
+ if(t<0.0f) t=t-(f32)ceil(t);
+ else t=t-(f32)floor(t);
  fn_803A12B0(a,(u8 *)arg0->f84+index*16,lbl_80571010[0]-t);
  fn_803A12B0(b,(u8 *)arg0->f84+next*16,t);
  fn_803A11D0((void *)arg1, a, b);

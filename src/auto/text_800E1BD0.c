@@ -122,7 +122,7 @@ void fn_800E1CC0(S800E1CC0 *arg0) {
 
 void fn_800E1D9C(S800E1CC0 *arg0) {
 void fn_800E2288(void);
-M2C_UNK fn_802B8A70(s32);
+M2C_UNK TPLBind(s32);
 M2C_UNK DCStoreRange(s32,s32);
 
 void **buffer=lbl_8044AE10;
@@ -135,7 +135,7 @@ case 1: arg0->f1C=0x1800; arg0->f0=2;
 case 2: arg0->f20= (s32)(*buffer); arg0->f0=3;
 case 3:
 DCFlushRange(((void *)arg0->f20),((u32)arg0->f1C));
-fn_802B8A70(arg0->f20);
+TPLBind(arg0->f20);
 DCStoreRange(arg0->f20,arg0->f1C);
 arg0->f0=4;
 case 4:

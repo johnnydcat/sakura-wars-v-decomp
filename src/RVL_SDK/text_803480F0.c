@@ -1,6 +1,7 @@
 /* Functions from 0x803480F0 to 0x803491C4 (the SDK's nand/NANDCore.c), split off text_8033B550.c around the SDK's original
    files; the declarations are that file's. */
 #include "common.h"
+#include "revolution/nand.h"
 #include "cls/S800B3604.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
@@ -83,8 +84,8 @@ char *__NANDVersion = lbl_80427720;
 s32 s_libState_805706A8;
 char s_currentDir_80427780[64] __attribute__((aligned(32))) = "/";
 u8 s_homeDir_804EDC00[64] __attribute__((aligned(32)));
-s32 fn_803488C0(s32 arg0, u32 arg1);
-void *lbl_804277C0[4] = {(void *) fn_803488C0, (void *) 255, 0, 0};
+s32 nandOnShutdown(s32 arg0, u32 arg1);
+void *s_shutdownFuncInfo[4] = {(void *) nandOnShutdown, (void *) 255, 0, 0};
 char lbl_804277D0[] = "/shared2";
 char lbl_804277DC[] = "/shared2/";
 char lbl_804277E8[] = "ISFS error code: %d";
@@ -101,7 +102,7 @@ char lbl_804278D0[] = "/title/00010007";
 char lbl_804278E0[] = "/shared2/title";
 #pragma pop
 
-void fn_803480F0(char *dst, const char *path) {
+void nandRemoveTailToken(char *dst, const char *path) {
     void strncpy(char *, const char *, s32);
     u32 strlen(const char *);
     s32 i;
@@ -125,7 +126,7 @@ void fn_803480F0(char *dst, const char *path) {
     }
 }
 
-void fn_803481D0(char *dir, char *rest, const char *path) {
+void nandGetHeadToken(char *dir, char *rest, const char *path) {
     void strncpy(char *, const char *, s32);
     u32 strlen(const char *);
     char *strcpy(char *, const char *);
@@ -153,13 +154,13 @@ void fn_803481D0(char *dir, char *rest, const char *path) {
     }
 }
 
-void fn_803482B0(char *dst, const char *path) {
-    s32 fn_8021C530(const char *, const char *);
+void nandGetRelativeName(char *dst, const char *path) {
+    s32 strcmp(const char *, const char *);
     u32 strlen(const char *);
     char *strcpy(char *, const char *);
     s32 i;
 
-    if (fn_8021C530("/", path) == 0) {
+    if (strcmp("/", path) == 0) {
         strcpy(dst, "");
         return;
     }
@@ -174,10 +175,10 @@ void fn_803482B0(char *dst, const char *path) {
 void nandConvertPath(char *out, const char *cur, const char *path) {
     u32 strlen(const char *);
     char *strcpy(char *, const char *);
-    s32 fn_8021C530(const char *, const char *);
+    s32 strcmp(const char *, const char *);
     int sprintf(char *, const char *, ...);
-    void fn_803481D0(char *, char *, const char *);
-    void fn_803480F0(char *, const char *);
+    void nandGetHeadToken(char *, char *, const char *);
+    void nandRemoveTailToken(char *, const char *);
     char head[128];
     char rest[128];
     char parent[128];
@@ -187,18 +188,18 @@ void nandConvertPath(char *out, const char *cur, const char *path) {
         strcpy(out, cur);
         return;
     }
-    fn_803481D0(head, rest, path);
-    if (fn_8021C530(head, ".") == 0) {
+    nandGetHeadToken(head, rest, path);
+    if (strcmp(head, ".") == 0) {
         nandConvertPath(out, cur, rest);
         return;
     }
-    if (fn_8021C530(head, "..") == 0) {
-        fn_803480F0(parent, cur);
+    if (strcmp(head, "..") == 0) {
+        nandRemoveTailToken(parent, cur);
         nandConvertPath(out, parent, rest);
         return;
     }
     if (head[0] != 0) {
-        if (fn_8021C530(cur, "/") == 0) {
+        if (strcmp(cur, "/") == 0) {
             sprintf(buf, "/%s", head);
         } else {
             sprintf(buf, "%s/%s", cur, head);
@@ -214,7 +215,7 @@ s32 nandIsPrivatePath(const char *path) {
     return strncmp(path, lbl_804277D0, 8) == 0;
 }
 
-s32 fn_803484D0(const char *path) {
+s32 nandIsUnderPrivatePath(const char *path) {
     s32 strncmp(const char *, const char *, s32);
     if (strncmp(path, lbl_804277DC, 9) == 0 && path[9] != 0) {
         return 1;
@@ -295,10 +296,10 @@ OSRegisterVersion(__NANDVersion); return 0;
 enabled=OSDisableInterrupts(); s_libState_805706A8=0; OSRestoreInterrupts(enabled);
 return nandConvertErrorCode(ret);
 }
-s32 fn_803488C0(s32 arg0, u32 arg1) {
+s32 nandOnShutdown(s32 arg0, u32 arg1) {
     u64 OSGetTime(void);
-    M2C_UNK fn_803105D0(void (*)(s32, s32 *), s32 *);
-    void fn_80348990(s32, s32 *);
+    M2C_UNK ISFS_ShutdownAsync(void (*)(s32, s32 *), s32 *);
+    void nandShutdownCallback(s32, s32 *);
     s32 done;
     s64 start;
 
@@ -306,7 +307,7 @@ s32 fn_803488C0(s32 arg0, u32 arg1) {
         if (arg1 == 2) {
             done = 0;
             start = OSGetTime();
-            fn_803105D0(fn_80348990, &done);
+            ISFS_ShutdownAsync(nandShutdownCallback, &done);
             while ((s64) (((s64) (OSGetTime)() - start) / ((*(u32 *) 0x800000F8 / 4) / 1000)) < 500) {
                 if (done != 0) {
                     break;
@@ -318,11 +319,11 @@ s32 fn_803488C0(s32 arg0, u32 arg1) {
     return 1;
 }
 
-void fn_80348990(s32 arg0, s32 *arg1) {
+void nandShutdownCallback(s32 arg0, s32 *arg1) {
     *arg1 = 1;
 }
 
-s32 fn_803489A0(char *arg0) {
+s32 NANDGetHomeDir(char *arg0) {
 char *strcpy(char *,const char *);
 s32 ready;
 if(s_libState_805706A8==2) ready=1; else ready=0;
@@ -334,17 +335,17 @@ typedef struct V_fn_80348A00_arg1 {
     u8 p0[0x4];
     void (*f4)(s32, void *);
 } V_fn_80348A00_arg1;
-M2C_UNK fn_80348A00(s32 arg0, V_fn_80348A00_arg1 *arg1) {
+M2C_UNK nandCallback(s32 arg0, V_fn_80348A00_arg1 *arg1) {
     s32 nandConvertErrorCode();
 
     arg1->f4(nandConvertErrorCode(arg0), arg1);
 }
 
-s32 fn_80348A40(const char *arg0,s8 *arg1,T_fn_80348A40_arg2 *arg2,s32 arg3,s32 arg4) {
+s32 nandGetType(const char *arg0,s8 *arg1,T_fn_80348A40_arg2 *arg2,s32 arg3,s32 arg4) {
 u32 strlen(const char*);
-s32 fn_8030F520(const char*,s32,u32*);
-s32 fn_8030F680(const char*,s32,void*,void (*)(s32,void*),void*);
-void fn_80348D70(s32,void*);
+s32 ISFS_ReadDir(const char*,s32,u32*);
+s32 ISFS_ReadDirAsync(const char*,s32,void*,void (*)(s32,void*),void*);
+void nandGetTypeCallback(s32,void*);
 char *strcpy(char*,const char*);
 s32 result;
 s32 relative,len;
@@ -362,9 +363,9 @@ len=strlen(((char*)arg2+0x34));
 if(len!=0 && (((char*)arg2+0x34))[len-1]=='/' && len-1!=0) (((char*)arg2+0x34))[len-1]=0;
 }
 }
-if(!arg4 && fn_803484D0((char*)arg2+0x34)) return -102;
+if(!arg4 && nandIsUnderPrivatePath((char*)arg2+0x34)) return -102;
 arg2->f88=arg1;
-return fn_8030F680((char*)arg2+0x34,0,(u8*)arg2+0x30,fn_80348D70,arg2);
+return ISFS_ReadDirAsync((char*)arg2+0x34,0,(u8*)arg2+0x30,nandGetTypeCallback,arg2);
 } else {
 path.w[0]=0;path.w[1]=0;path.w[2]=0;path.w[3]=0;path.w[4]=0;path.w[5]=0;path.w[6]=0;path.w[7]=0;
 path.w[8]=0;path.w[9]=0;path.w[10]=0;path.w[11]=0;path.w[12]=0;path.w[13]=0;path.w[14]=0;path.w[15]=0;
@@ -378,30 +379,30 @@ len=strlen((char*)&path);
 if(len!=0 && ((char*)&path)[len-1]=='/' && len-1!=0) ((char*)&path)[len-1]=0;
 }
 }
-if(!arg4 && fn_803484D0((char*)&path)) return -102;
+if(!arg4 && nandIsUnderPrivatePath((char*)&path)) return -102;
 count=0;
-result=fn_8030F520((char*)&path,0,&count);
+result=ISFS_ReadDir((char*)&path,0,&count);
 if(result==0 || result==-102) {*arg1=2;return 0;}
 if(result==-101) {*arg1=1;return 0;}
 return result;
 }
 }
-__declspec(noinline) s32 fn_80348D20(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
+__declspec(noinline) s32 NANDPrivateGetTypeAsync(s32 arg0, s32 arg1, s32 arg2, NANDCommandBlock *block) {
     s32 nandConvertErrorCode();
-    s32 fn_80348A40();
+    s32 nandGetType();
 
     if (s_libState_805706A8 != 2) {
         return -0x80;
     }
-    M2C_FIELD(arg3, s32 *, 4) = arg2;
-    return nandConvertErrorCode(fn_80348A40(arg0, arg1, arg3, 1, 1));
+    block->callback = (void *)arg2;
+    return nandConvertErrorCode(nandGetType(arg0, arg1, block, 1, 1));
 }
 
 typedef struct V_fn_80348D70_arg1 {
     u8 p0[0x4];
     void (*f4)(s32, void *);
 } V_fn_80348D70_arg1;
-void fn_80348D70(s32 arg0, void *arg1) {
+void nandGetTypeCallback(s32 arg0, void *arg1) {
     s32 nandConvertErrorCode();
 
     if (arg0 == 0 || arg0 == -0x66) {
@@ -414,47 +415,47 @@ void fn_80348D70(s32 arg0, void *arg1) {
     ((V_fn_80348D70_arg1 *)arg1)->f4(nandConvertErrorCode(arg0), arg1);
 }
 
-void *fn_80348DF0(void) {
+void *nandGetHomeDir(void) {
 
     return &s_homeDir_804EDC00;
 }
 
 /* L"" and L" " */
 
-void fn_80348E00(S800B3604 *arg0, s32 arg1, char *arg2, char *arg3) {
+void NANDInitBanner(S800B3604 *arg0, s32 arg1, char *arg2, char *arg3) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    s32 fn_8022079C(const char *, const char *);
-    M2C_UNK fn_80220758(void *, const char *, s32);
+    s32 wcscmp(const char *, const char *);
+    M2C_UNK wcsncpy(void *, const char *, s32);
 
     memset(arg0, 0, 0xF0A0);
     arg0->f4 = arg1;
     arg0->f0 = 0x5749424E;
-    if (fn_8022079C(arg2, (const char *) L"") == 0) {
-        fn_80220758((u8 *)arg0 + 0x20, (const char *) L" ", 0x20);
+    if (wcscmp(arg2, (const char *) L"") == 0) {
+        wcsncpy((u8 *)arg0 + 0x20, (const char *) L" ", 0x20);
     } else {
-        fn_80220758((u8 *)arg0 + 0x20, arg2, 0x20);
+        wcsncpy((u8 *)arg0 + 0x20, arg2, 0x20);
     }
-    if (fn_8022079C(arg3, (const char *) L"") == 0) {
-        fn_80220758((u8 *)arg0 + 0x60, (const char *) L" ", 0x20);
+    if (wcscmp(arg3, (const char *) L"") == 0) {
+        wcsncpy((u8 *)arg0 + 0x60, (const char *) L" ", 0x20);
     } else {
-        fn_80220758((u8 *)arg0 + 0x60, arg3, 0x20);
+        wcsncpy((u8 *)arg0 + 0x60, arg3, 0x20);
     }
 }
 
 char lbl_8056F8D0[] = "/meta";
 char lbl_8056F8D8[] = "/ticket";
 /* the directories whose usage NANDCheck adds up */
-const char *lbl_804278F0[11] = {lbl_8056F8D0, lbl_8056F8D8, lbl_80427870, lbl_80427880, lbl_80427890, lbl_804278A0,
+const char *USER_DIR_LIST[11] = {lbl_8056F8D0, lbl_8056F8D8, lbl_80427870, lbl_80427880, lbl_80427890, lbl_804278A0,
                                 lbl_804278B0, lbl_804278C0, lbl_804278D0, lbl_804278E0, 0};
 char lbl_8042791C[] = "nandUserAreaCallback";
 char lbl_80427934[] = "Illegal status is detected at %s()";
 
 #pragma dont_inline on
-s32 fn_80348EE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, T_fn_80348EE0_arg4 *arg4) {
+s32 NANDCheckAsync(s32 arg0, s32 arg1, s32 arg2, s32 arg3, T_fn_80348EE0_arg4 *arg4) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized();
-    s32 fn_8030FE40(void *, void *, void *, void *, void *);
-    void fn_80348F90();
+    s32 ISFS_GetUsageAsync(void *, void *, void *, void *, void *);
+    void nandUserAreaCallback();
 
     if (nandIsInitialized() == 0) {
         return -0x80;
@@ -467,17 +468,17 @@ s32 fn_80348EE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, T_fn_80348EE0_arg4 *arg4
     arg4->fA8 = 0;
     arg4->fAC = 0;
     arg4->fB0 = 0;
-    arg4->fB4 = lbl_804278F0;
+    arg4->fB4 = USER_DIR_LIST;
     arg4->f7C = 0x14;
-    return nandConvertErrorCode(fn_8030FE40(fn_80348DF0(), (u8 *) arg4 + 0x9C, (u8 *) arg4 + 0xA0, (void *) fn_80348F90, arg4));
+    return nandConvertErrorCode(ISFS_GetUsageAsync(nandGetHomeDir(), (u8 *) arg4 + 0x9C, (u8 *) arg4 + 0xA0, (void *) nandUserAreaCallback, arg4));
 }
 
 typedef struct V_fn_80348F90_arg1 {
     u8 p0[0x4];
     void (*f4)(s32, void *);
 } V_fn_80348F90_arg1;
-void fn_80348F90(s32 arg0, void *arg) {
-s32 fn_8030FE40(void *,void *,void *,void *,void *);
+void nandUserAreaCallback(s32 arg0, void *arg) {
+s32 ISFS_GetUsageAsync(void *,void *,void *,void *,void *);
 void OSReport(const char *, ...);
 u8 *arg1=(u8 *)arg;
 u32 path;
@@ -486,7 +487,7 @@ path=*((T_fn_80348F90_arg1 *)arg1)->fB4;
 if(arg0==0) { ((T_fn_80348F90_arg1 *)arg1)->fA4+=((T_fn_80348F90_arg1 *)arg1)->fAC; ((T_fn_80348F90_arg1 *)arg1)->fA8+=((T_fn_80348F90_arg1 *)arg1)->fB0; }
 if(path) {
 ((T_fn_80348F90_arg1_2 *)arg1)->fB4 += 4;
-arg0=fn_8030FE40((void*)path,arg1+0xAC,(u8*)arg+0xB0,(void*)fn_80348F90,arg1);
+arg0=ISFS_GetUsageAsync((void*)path,arg1+0xAC,(u8*)arg+0xB0,(void*)nandUserAreaCallback,arg1);
 if(arg0) ((V_fn_80348F90_arg1 *)arg1)->f4(nandConvertErrorCode(arg0),arg1);
 } else if(((T_fn_80348F90_arg1 *)arg1)->f7C==20) {
 u32 a,b,e,d,f,c; u32 bits=0;

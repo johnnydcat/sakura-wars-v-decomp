@@ -26,29 +26,29 @@ void fn_8039DF9C(f32 farg0, f32 farg1) {
 }
 
 f32 fn_8039DFA8(s32 arg0) {
-    f32 fn_80293300(f32, f32);
+    f32 SinFIdx__Q24nw4r4mathFf(f32, f32);
     f32 temp_f2;
     f32 rad;
 
     temp_f2 = (f32) arg0;
     rad = 9.58738019e-05f * temp_f2;
-    return fn_80293300(40.7436638f * rad, temp_f2);
+    return SinFIdx__Q24nw4r4mathFf(40.7436638f * rad, temp_f2);
 }
 
 f32 fn_8039DFF4(s32 arg0) {
-    f32 fn_80293370(f32, f32);
+    f32 CosFIdx__Q24nw4r4mathFf(f32, f32);
     f32 temp_f2;
 
     temp_f2 = (f32) arg0;
-    return fn_80293370(40.7436638f * (9.58738019e-05f * temp_f2), temp_f2);
+    return CosFIdx__Q24nw4r4mathFf(40.7436638f * (9.58738019e-05f * temp_f2), temp_f2);
 }
 
 M2C_UNK fn_8039E040(f32 *arg0, f32 *arg1, s32 arg2) {
-    M2C_UNK fn_802933D0(f32 *, f32 *, f32, f32);
+    M2C_UNK Lock__Q34nw4r2ut2LCFv(f32 *, f32 *, f32, f32);
     f32 temp_f2;
 
     temp_f2 = (f32) arg2;
-    fn_802933D0(arg0, arg1, 40.7436638f * (9.58738019e-05f * temp_f2), temp_f2);
+    Lock__Q34nw4r2ut2LCFv(arg0, arg1, 40.7436638f * (9.58738019e-05f * temp_f2), temp_f2);
 }
 
 f32 fn_8039E08C(s32 arg0) {
@@ -61,8 +61,8 @@ f32 fn_8039E08C(s32 arg0) {
 }
 
 s32 fn_8039E0C4(void) {
-    f64 fn_8022457C();
-    return (s32) ((10430.3779f) * (f32) fn_8022457C());
+    f64 asin();
+    return (s32) ((10430.3779f) * (f32) asin());
 }
 
 s32 fn_8039E0FC(s32 arg0) {

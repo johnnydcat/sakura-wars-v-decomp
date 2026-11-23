@@ -26,7 +26,7 @@ extern const f32 lbl_80574F98;
 
 /* nw4r::math::SinFIdx */
 
-f32 fn_80293300(f32 fidx) {
+f32 SinFIdx__Q24nw4r4mathFf(f32 fidx) {
     f32 abs_fidx;
     f32 val;
     f32 r;
@@ -48,7 +48,7 @@ f32 fn_80293300(f32 fidx) {
 
 /* nw4r::math::CosFIdx */
 
-f32 fn_80293370(f32 fidx) {
+f32 CosFIdx__Q24nw4r4mathFf(f32 fidx) {
     u16 idx;
     f32 r;
 
@@ -66,7 +66,7 @@ f32 fn_80293370(f32 fidx) {
 
 /* nw4r::math::SinCosFIdx (paired-single asm block in nw4r itself) */
 
-void fn_802933D0(register f32 *pSin, register f32 *pCos, register f32 fidx) {
+void Lock__Q34nw4r2ut2LCFv(register f32 *pSin, register f32 *pCos, register f32 fidx) {
     register u32 idx;
     register f32 abs_fidx;
     register f32 r;

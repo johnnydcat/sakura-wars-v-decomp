@@ -518,13 +518,13 @@ s32 fn_8037FAA4(void) {
 
 void *fn_8037FAEC(s32 arg0) {
     void *fn_8037CF7C(s32, s32);
-    s32 fn_802C1A40();
+    s32 WPADGetWorkMemorySize();
     M2C_UNK fn_80379C6C(void *, ...);
     extern const u8 lbl_803DA708[];
     void *p;
 
     p = fn_8037CF7C(arg0, 0);
-    fn_80379C6C((u8 *)lbl_803DA708 + 0x6D, p, arg0, fn_802C1A40(), (u8 *)lbl_803DA708);
+    fn_80379C6C((u8 *)lbl_803DA708 + 0x6D, p, arg0, WPADGetWorkMemorySize(), (u8 *)lbl_803DA708);
     return p;
 }
 
@@ -577,7 +577,7 @@ s32 fn_8037FB84(S8037FB84 *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
 s32 fn_8037FD54(Obj80439680 *arg0);
 
 s32 fn_8037FD54(Obj80439680 *arg0) {
-    M2C_UNK fn_80215630(void *, void *, void *, s32, s32);
+    M2C_UNK __construct_array(void *, void *, void *, s32, s32);
     void *memset(void *, s32, u32);
     void *fn_8038059C(S8038059C *);
     void *fn_8038064C(void *, s32);
@@ -591,7 +591,7 @@ s32 fn_8037FD54(Obj80439680 *arg0) {
     arg0->f8 = 0;
     arg0->fC = 0;
     arg0->f10 = lbl_80439680;
-    fn_80215630(&arg0->f18, fn_8038059C, fn_8038064C, 0x118, 4);
+    __construct_array(&arg0->f18, fn_8038059C, fn_8038064C, 0x118, 4);
     arg0->f0 = 0x53444150;
     entry = (T_fn_8037F9D8_temp_r3 *)((void *)arg0);
     buf = (u8 *) arg0 + 0x490;
@@ -613,7 +613,7 @@ void *fn_8037FE2C(Obj80439680 *arg0, s32 arg1) {
     extern void * lbl_80439680[];
     extern u8 lbl_803DF4E0[];
     M2C_UNK fn_8000D810(void *);
-    M2C_UNK fn_80215728(void *, void *, s32, s32);
+    M2C_UNK __destroy_arr(void *, void *, s32, s32);
     extern u8 fn_8038064C[];
     T_fn_8037FE2C_arg0 *entry;
     s32 i;
@@ -630,7 +630,7 @@ void *fn_8037FE2C(Obj80439680 *arg0, s32 arg1) {
         if (arg0->f47C & 0x80000000) {
             arg0->f47C = ((T_fn_8037FE2C_arg0_2 *)arg0)->f47C & 0x7FFFFFFF;
         }
-        fn_80215728(&arg0->f18, fn_8038064C, 0x118, 4);
+        __destroy_arr(&arg0->f18, fn_8038064C, 0x118, 4);
         if (arg0 != NULL) {
             arg0->f10 = lbl_803DF4E0;
             arg0->f0 = 0x44414544;
@@ -645,17 +645,17 @@ void *fn_8037FE2C(Obj80439680 *arg0, s32 arg1) {
 s32 fn_8037FF10(Obj80439680 *arg0);
 
 s32 fn_8037FF10(Obj80439680 *arg0) {
- M2C_UNK fn_802C1A30(void*,void*);
- M2C_UNK fn_802C6C00(void*);
- M2C_UNK fn_803407C0(void);
- M2C_UNK fn_80340E10(s32,void*);
- M2C_UNK fn_8033D670(s32,f32,f32);
- M2C_UNK fn_80340DD0(s32);
- M2C_UNK fn_80341670(void);
- M2C_UNK fn_80341680(void);
- M2C_UNK fn_8033D650(s32,s32);
- M2C_UNK fn_802C2CF0(s32);
- s32 fn_80340080(s32,void*,s32,void*);
+ M2C_UNK WPADRegisterAllocator(void*,void*);
+ M2C_UNK WPADRegisterBLCWorkarea(void*);
+ M2C_UNK KPADInit(void);
+ M2C_UNK KPADSetControlDpdCallback(s32,void*);
+ M2C_UNK KPADSetPosParam(s32,f32,f32);
+ M2C_UNK KPADDisableDPD(s32);
+ M2C_UNK KPADEnableStickCrossClamp(void);
+ M2C_UNK KPADDisableStickCrossClamp(void);
+ M2C_UNK KPADSetFSStickClamp(s32,s32);
+ M2C_UNK WPADDisconnect(s32);
+ s32 KPADReadEx(s32,void*,s32,void*);
  s32 fn_8038068C(S8038068C *);
  extern u8 lbl_805106A0[0x4B000];
  extern const u8 lbl_803DA708[];
@@ -675,15 +675,15 @@ s32 fn_8037FF10(Obj80439680 *arg0) {
  arg0->f30B0=clear;
  arg0->f480=next;
  case 501:
- fn_802C1A30(fn_8037FAEC,fn_8037FB50);
- fn_802C6C00(lbl_805106A0);
- fn_803407C0();
- fn_80340E10(0,fn_8037FB80);
- fn_8033D670(0,0.100000001f,1.0f);
+ WPADRegisterAllocator(fn_8037FAEC,fn_8037FB50);
+ WPADRegisterBLCWorkarea(lbl_805106A0);
+ KPADInit();
+ KPADSetControlDpdCallback(0,fn_8037FB80);
+ KPADSetPosParam(0,0.100000001f,1.0f);
  arg0->f47C|=0x80000000;
  for(i=0;i<arg0->f478;i++){
  M2C_FIELD((u8*)arg0+i*0x118,u8*,0x1A)|=0x80;
- fn_80340DD0(i);
+ KPADDisableDPD(i);
  }
  arg0->f480++;
  break;
@@ -691,12 +691,12 @@ s32 fn_8037FF10(Obj80439680 *arg0) {
  arg0->f480=1000;
  all=1;
  for(i=0;i<arg0->f478;i++){
- M2C_FIELD((u8*)arg0+i*4,s32*,0x3090)=fn_80340080(i,(u8*)arg0+i*0xB00+0x490,16,(u8*)arg0+i*4+0x30A0);
+ M2C_FIELD((u8*)arg0+i*4,s32*,0x3090)=KPADReadEx(i,(u8*)arg0+i*0xB00+0x490,16,(u8*)arg0+i*4+0x30A0);
  }
  switch(arg0->f30B0){
  case 0:break;
- case 1:fn_80341670();fn_8033D650(0,-128);break;
- case 2:fn_80341680();fn_8033D650(0,-128);break;
+ case 1:KPADEnableStickCrossClamp();KPADSetFSStickClamp(0,-128);break;
+ case 2:KPADDisableStickCrossClamp();KPADSetFSStickClamp(0,-128);break;
  }
  status=arg0->f4ED;
  switch(status){
@@ -711,7 +711,7 @@ s32 fn_8037FF10(Obj80439680 *arg0) {
  for(i=1;i<arg0->f478;i++){
  switch(M2C_FIELD((u8*)arg0+i*0xB00,s8*,0x4ED)){
  case -7:break; case -3:case -2:break;
- case 0:fn_802C2CF0(i);
+ case 0:WPADDisconnect(i);
  case -1:
  ResetCopyPadSample((S_ResetCopyPadSample_8037F9D0 *)((u8*)arg0+i*0x118),(u8*)arg0+i*0xB00);break;
  }
@@ -1055,15 +1055,15 @@ void fn_80380E48(S8038068C *arg0) {
 }
 
 void fn_80380F88(S8038059C *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_80340DD0(s32);
-    M2C_UNK fn_80340DF0(s32);
+    M2C_UNK KPADDisableDPD(s32);
+    M2C_UNK KPADEnableDPD(s32);
     if (arg1 != 0) {
         if ((s32) arg0->f10C == 0) {
-            fn_80340DF0(arg2);
+            KPADEnableDPD(arg2);
             arg0->f10C = 1;
         }
     } else if ((s32) arg0->f10C != 0) {
-        fn_80340DD0(arg2);
+        KPADDisableDPD(arg2);
         arg0->f10C = 0;
     }
 }

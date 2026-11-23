@@ -235,7 +235,7 @@ s32 fn_8002F1D8(void) {
 
 void fn_8002F1E0(Obj803E5720 *arg0) {
 f32 fn_80022DB8(void*,u32);
-f64 fn_80224580(f32,f32);
+f64 atan2(f32,f32);
 
 u32 u0; f32 v0;
 f32 sum;
@@ -262,7 +262,7 @@ if(ABDA_SWAP32(raw)==0) {ok=0;break;}
 v0=obj->f8; u0=__lwbrx(&v0,0); sum+=*(f32*)&u0; off+=4;
 }
 if(ok && !(dst->f18<=sum)) {
-v0=fn_80224580(dst->f18,sum);
+v0=atan2(dst->f18,sum);
 dst->f18=v0+sum;
 }
 i++;dst=(T_fn_8002F1E0_dst *)((u8*)((void *)dst)+0x1C);offset+=4;

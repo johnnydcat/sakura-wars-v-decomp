@@ -56,27 +56,27 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
 
-s32 fn_80230D1C(void *arg0);
+s32 ADXT_GetStat(void *arg0);
 
-void fn_802316D0(void *arg0,s32 arg1);
+void ADXT_SetSvrFreq(void *arg0,s32 arg1);
 
-s32 fn_8023DF44(void *arg0);
+s32 cvFsTell(void *arg0);
 
-s32 fn_8023E004(s32 arg, s32 arg1, s32 arg2);
+s32 cvFsSeek(s32 arg, s32 arg1, s32 arg2);
 
-M2C_UNK fn_8023E0C4(void *arg0, s32 arg1, s32 arg2);
+M2C_UNK cvFsReqRd(void *arg0, s32 arg1, s32 arg2);
 
-void fn_8023E184(void *arg0);
+void cvFsStopTr(void *arg0);
 
-void fn_8023E210(void);
+void cvFsExecServer(void);
 
-s32 fn_8023E278(void *arg0);
+s32 cvFsGetStat(void *arg0);
 
-s32 fn_8023E6C0(void *arg0);
+s32 cvFsGetSctLen(void *arg0);
 
-s32 fn_8023E780(void *arg0);
+s32 cvFsGetNumTr(void *arg0);
 
-s32 fn_8023ECFC(void *arg0);
+s32 cvFsIsAvailableRetry(void *arg0);
 
 static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
     s32 fn_8027E748(s32, s32);
@@ -88,8 +88,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -137,8 +137,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
 }
 
 static inline s32 criIsReady8026E334(void *arg0) {
-    s32 fn_80230D1C(void *);
-    return fn_80230D1C(arg0) == 3;
+    s32 ADXT_GetStat(void *);
+    return ADXT_GetStat(arg0) == 3;
 }
 static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_8027E748(s32, s32);
@@ -150,8 +150,8 @@ static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -200,7 +200,7 @@ mid:
     r = fn_8027E748((s32)arg0, 0x1B);
     if (vt->f44 != r) {
         vt->f44 = r;
-        fn_802316D0(h, r);
+        ADXT_SetSvrFreq(h, r);
     }
     return result.value;
 }
@@ -224,8 +224,8 @@ void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2);
 
 s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2);
 
-void fn_80289CB0(s32 arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_8023E004(s32, s32, s32);
+void pfsCvfsSeek(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK cvFsSeek(s32, s32, s32);
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
     extern const char lbl_803D2868[24];
     s32 mode;
@@ -244,28 +244,28 @@ void fn_80289CB0(s32 arg0, s32 arg1, s32 arg2) {
         fn_8028FD98(lbl_803D2868, 0x8A, lbl_803D2868 + 0xB, 0, -100);
         return;
     }
-    fn_8023E004(arg0, arg1, mode);
+    cvFsSeek(arg0, arg1, mode);
 }
 
 void fn_80289D04(void) {
-    M2C_UNK fn_8023DF44();
-    fn_8023DF44();
+    M2C_UNK cvFsTell();
+    cvFsTell();
 }
 
 void fn_80289D08(void) {
-    M2C_UNK fn_8023E0C4();
-    fn_8023E0C4();
+    M2C_UNK cvFsReqRd();
+    cvFsReqRd();
 }
 
 void fn_80289D0C(void *arg0) {
-    fn_8023E184(arg0);
+    cvFsStopTr(arg0);
 }
 
 s32 fn_80289D10(void) {
-    s32 fn_8023E278();
+    s32 cvFsGetStat();
     s32 temp_r3;
 
-    temp_r3 = fn_8023E278();
+    temp_r3 = cvFsGetStat();
     switch (temp_r3) {                              /* irregular */
     case 0:
         return 0;
@@ -279,31 +279,31 @@ s32 fn_80289D10(void) {
 }
 
 void fn_80289D68(void) {
-    M2C_UNK fn_8023E6C0();
-    fn_8023E6C0();
+    M2C_UNK cvFsGetSctLen();
+    cvFsGetSctLen();
 }
 
 void fn_80289D6C(void) {
-    M2C_UNK fn_8023E780();
-    fn_8023E780();
+    M2C_UNK cvFsGetNumTr();
+    cvFsGetNumTr();
 }
 
 s64 fn_80289D70(void) {
-    s32 fn_8023E780();
+    s32 cvFsGetNumTr();
 
-    return fn_8023E780();
+    return cvFsGetNumTr();
 }
 
 void fn_80289D98(void) {
-    void fn_8023E210(void);
+    void cvFsExecServer(void);
 
-    fn_8023E210();
+    cvFsExecServer();
     fn_80292FDC();
 }
 
 void fn_80289DBC(void) {
-    M2C_UNK fn_8023ECFC();
-    fn_8023ECFC();
+    M2C_UNK cvFsIsAvailableRetry();
+    cvFsIsAvailableRetry();
 }
 
 void *fn_80289DC0(void) {
@@ -317,7 +317,7 @@ s32 fn_8028FD98(const char *arg0,s32 arg1,const char *arg2,s32 arg3,s32 arg4);
 
 void fn_8026EC24(s32 arg0, s32 arg1);
 
-__declspec(section ".rodata") void *lbl_803D27F8[28] = { &fn_80289D98, 0, 0, 0, 0, 0, &fn_80289CB0, &fn_80289D04, &fn_80289D08, 0, &fn_80289D0C, &fn_80289D10, &fn_80289D68, 0, &fn_80289D6C, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, &fn_80289D70, &fn_80289DBC };
+__declspec(section ".rodata") void *lbl_803D27F8[28] = { &fn_80289D98, 0, 0, 0, 0, 0, &pfsCvfsSeek, &fn_80289D04, &fn_80289D08, 0, &fn_80289D0C, &fn_80289D10, &fn_80289D68, 0, &fn_80289D6C, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, &fn_80289D70, &fn_80289DBC };
 const char lbl_803D2868[24] = 
     "pfs_cvfs.c\0"
     "pfsCvfsSeek\0";

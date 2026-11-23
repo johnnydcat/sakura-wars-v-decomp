@@ -1,5 +1,5 @@
 /* Wii SDK: from the Wii Sports decomp (doldecomp/ogws, CC0); the whole file (0x8035AB20-0x8035B3D4);
-   fn_8035AC40 (__AXAuxQuit, new in this SDK) added. */
+   __AXAuxQuit (__AXAuxQuit, new in this SDK) added. */
 #include <revolution/AX.h>
 #include <revolution/OS.h>
 #include <string.h>
@@ -98,7 +98,7 @@ void __AXAuxInit(void) {
     memset(__clearAuxC, FALSE, AUX_RING_MAX);
 }
 
-void fn_8035AC40(void) {
+void __AXAuxQuit(void) {
     __AXCallbackAuxA = NULL;
     __AXCallbackAuxB = NULL;
     __AXCallbackAuxC = NULL;

@@ -131,13 +131,13 @@ typedef struct Obj804393A0_803750B8 {
     s16 f16;
 } Obj804393A0_803750B8;
 s32 fn_80375250(Obj804393A0 *arg0, void *unused1) {
-    M2C_UNK fn_8022B7E4(s32);
+    M2C_UNK ADXF_Close(s32);
     void fn_80375EC0(void);
     s32 handle;
 
     handle = arg0->f88;
     if (handle != 0) {
-        fn_8022B7E4(handle);
+        ADXF_Close(handle);
         arg0->f88 = 0;
         arg0->f84 = 1;
         ((Obj804393A0_803750B8 *)arg0)->f16 = 0;
@@ -152,10 +152,10 @@ typedef struct Obj804393A0_803750B8_2 {
     u16 f16;
 } Obj804393A0_803750B8_2;
 s32 fn_803752B0(Obj804393A0 *arg0) {
-s32 fn_8022B2A0(s32,s32);
+s32 ADXF_Open(s32,s32);
 s32 fn_8022B43C(s32);
-s32 fn_8022B49C(s32,s32);
-s32 fn_8022C808(s32);
+s32 ADXF_OpenAfs(s32,s32);
+s32 ADXF_GetStat(s32);
 s32 fn_80375EA0(void);
 void fn_80375EB0(void);
 void fn_80375EC0(void);
@@ -180,15 +180,15 @@ else { fn_8037C364(((void*)arg0->f30)); return 0; }
 case 2:
 if(arg0->f8C) {
 if(arg0->f94==-1) { fn_80375EC0(); return fn_8037AA3C(arg0,10); }
-arg0->f88=fn_8022B49C(arg0->f90,arg0->f94);
+arg0->f88=ADXF_OpenAfs(arg0->f90,arg0->f94);
 } else {
-arg0->f88=fn_8022B2A0(arg0->f20,arg0->f98);
+arg0->f88=ADXF_Open(arg0->f20,arg0->f98);
 if(!arg0->f88) { fn_80375EC0(); return fn_8037AA3C(arg0,10); }
 }
 arg0->f38++;
 case 3:
 if(!fn_8022B43C(arg0->f88)) {
-if(fn_8022C808(arg0->f88)==4) {
+if(ADXF_GetStat(arg0->f88)==4) {
 fn_80375EC0();
 return fn_8037AA3C(arg0,10);
 }
@@ -205,7 +205,7 @@ s32 fn_80375474(void) {
 
 s32 fn_8037547C(Obj804393A0 *arg0) {
     s32 fn_8037AA3C(void *, s32);
-    s32 fn_8022C70C(s32);
+    s32 ADXF_GetFsizeSct(s32);
     Obj804393A0_f8C *p;
     s32 size;
 
@@ -222,7 +222,7 @@ s32 fn_8037547C(Obj804393A0 *arg0) {
         }
         arg0->f38++;
     case 1:
-        size = fn_8022C70C(arg0->f88) << 11;
+        size = ADXF_GetFsizeSct(arg0->f88) << 11;
         arg0->f28 = size;
         if (size < 0) {
             return fn_8037AA3C(arg0, 0xB);
@@ -234,7 +234,7 @@ s32 fn_8037547C(Obj804393A0 *arg0) {
 s32 fn_80375530(Obj804393A0 *arg0) {
     s32 fn_8037AA3C(void *, s32);
     M2C_UNK fn_80379EB8(void *, ...);
-    M2C_UNK fn_8022C420(s32, u32, s32);
+    M2C_UNK ADXF_Seek(s32, u32, s32);
     extern const char lbl_803D9E58[];
     Obj804393A0_f8C *p;
 
@@ -251,7 +251,7 @@ s32 fn_80375530(Obj804393A0 *arg0) {
             if (arg0->f50 & 0x7FF) {
                 fn_80379EB8((u8 *)lbl_803D9E58);
             }
-            fn_8022C420(arg0->f88, (u32)(arg0->f50 + 0x7FF) >> 11, 0);
+            ADXF_Seek(arg0->f88, (u32)(arg0->f50 + 0x7FF) >> 11, 0);
         }
         arg0->f38++;
     case 1:
@@ -263,7 +263,7 @@ s32 fn_803755E0(Obj804393A0 *arg0) {
 s32 fn_8037AA3C(void *,s32);
 M2C_UNK fn_80379EB8(void *,...);
 void fn_8022BEFC(s32,u32,s32);
-s32 fn_8022C808(s32);
+s32 ADXF_GetStat(s32);
 extern const char lbl_803D9E58[];
 Obj804393A0_f8C *p;
 switch(arg0->f38) {
@@ -279,7 +279,7 @@ fn_8022BEFC(arg0->f88,(((u32)arg0->f54)+0x7FF)>>11,arg0->f4C);
 }
 arg0->f38++;
 case 1:
-switch(fn_8022C808(arg0->f88)) {
+switch(ADXF_GetStat(arg0->f88)) {
 default: arg0->f84=-1; return fn_8037AA3C(arg0,12);
 case 1: arg0->f84=1; return 1;
 case 2: arg0->f84=2; return 0;
@@ -296,7 +296,7 @@ s32 fn_8037571C(void) {
 s32 fn_80375724(Obj804393A0 *arg0) {
 s32 fn_8037AA3C(void *,s32);
 void fn_8022BEFC(s32,u32,s32);
-s32 fn_8022C808(s32);
+s32 ADXF_GetStat(s32);
 s32 fn_8037A088(void *);
 s32 fn_80379FB4(void *,u8 *,u32);
 Obj804393A0_f24 *p=(Obj804393A0_f24 *)((void *)arg0->f24);
@@ -319,7 +319,7 @@ p->f4=size;
 fn_8022BEFC(arg0->f88,(size+0x7FF)>>11,(s32)((u8*)p+0x40));
 arg0->f38++;
 case 1:
-switch(fn_8022C808(arg0->f88)) {
+switch(ADXF_GetStat(arg0->f88)) {
 default: arg0->f84=-1; return fn_8037AA3C(arg0,12);
 case 1: arg0->f84=1; return 1;
 case 2: arg0->f84=2; return 0;
@@ -333,10 +333,10 @@ return 0;
 }
 
 s32 fn_803758C0(Obj804393A0 *arg0) {
-s32 fn_8022B2A0(s32,s32);
+s32 ADXF_Open(s32,s32);
 s32 fn_8022B43C(s32);
-s32 fn_8022B49C(s32,s32);
-s32 fn_8022C808(s32);
+s32 ADXF_OpenAfs(s32,s32);
+s32 ADXF_GetStat(s32);
 M2C_UNK fn_80248F78(void);
 M2C_UNK fn_80248F7C(void);
 void fn_80375EC0(void);
@@ -352,15 +352,15 @@ arg0->f38++;
 case 1:
 if(arg0->f8C) {
 if(arg0->f94==-1) return fn_8037AA3C(arg0,10);
-arg0->f88=fn_8022B49C(arg0->f90,arg0->f94);
+arg0->f88=ADXF_OpenAfs(arg0->f90,arg0->f94);
 } else {
-arg0->f88=fn_8022B2A0(arg0->f20,0);
+arg0->f88=ADXF_Open(arg0->f20,0);
 if(!arg0->f88) return fn_8037AA3C(arg0,10);
 }
 arg0->f38++;
 case 2:
 if(!fn_8022B43C(arg0->f88)) {
-if(fn_8022C808(arg0->f88)==4) {
+if(ADXF_GetStat(arg0->f88)==4) {
 fn_80375EC0();
 return fn_8037AA3C(arg0,10);
 }
@@ -388,7 +388,7 @@ s32 fn_80375A38(Obj804393A0 *arg0) {
 s32 fn_8037AA3C(void *,s32);
 M2C_UNK fn_80379EB8(void *,...);
 void fn_8022BEFC(s32,u32,s32);
-s32 fn_8022C808(s32);
+s32 ADXF_GetStat(s32);
 M2C_UNK fn_80248F78();
 M2C_UNK fn_80248F7C();
 extern const char lbl_803D9E58[];
@@ -407,7 +407,7 @@ fn_8022BEFC(arg0->f88,(((u32)arg0->f54)+0x7FF)>>11,arg0->f4C);
 }
 arg0->f38++;
 case 1:
-switch(fn_8022C808(arg0->f88)) {
+switch(ADXF_GetStat(arg0->f88)) {
 default: arg0->f84=-1; return fn_8037AA3C(arg0,12);
 case 1: arg0->f84=1; ret=1; break;
 case 2: arg0->f84=2; break;

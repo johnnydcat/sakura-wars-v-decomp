@@ -2,9 +2,6 @@
    the IOS version check in OSInit (ERROR #002), version strings, OSPanic lines. InquiryCallback and OSInit are
    compiled without the global optimizer in this game (unsimplified switch branches, `bne; bne` of the IOS check);
    OSInit is written to match that code. Names: the game's symbols.txt. */
-#define __OSGetDIConfig fn_8034AC30
-#define OSGetAppGamename fn_8034AC50
-#define OSGetAppType fn_8034ACE0
 #include "revolution/os.h"
 #include "revolution/dvd.h"
 #include "revolution/db.h"

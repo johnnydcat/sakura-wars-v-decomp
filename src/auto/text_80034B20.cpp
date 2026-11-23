@@ -811,7 +811,7 @@ void fn_80035C10(Obj803E5B20 *arg0, s32 arg1) {
     f32 fn_8035FA74(void *); f32 fn_8036F7A4(void *); f32 fn_8036FD98(void *);
     f32 fn_8035F120(void *); f32 fn_8036F618(void *);
     f32 fn_8039DF18(f32); f32 fn_80022DB8(void *,u32);
-    f64 fn_80224580(f32,f32); f64 fn_802240F0(f64);
+    f64 atan2(f32,f32); f64 floor(f64);
 
     f32 length, end, advance;
     f32 start;
@@ -906,10 +906,10 @@ void fn_80035C10(Obj803E5B20 *arg0, s32 arg1) {
     advance=0.0f;
     if(SwapU32_80048E44(((T_fn_80035C10_f3C *)((T_fn_80035C10_arg0 *)arg0)->f3C)->f18)) {
         advance=arg0->f4C*fn_80022DB8(arg0,SwapU32_80048E44(((T_fn_80035C10_f3C *)((T_fn_80035C10_arg0 *)arg0)->f3C)->f18));
-        arg0->f40+=(f32)fn_80224580(advance,length);
+        arg0->f40+=(f32)atan2(advance,length);
     }
     if(SwapU32_80048E44(((T_fn_80035C10_f3C *)((T_fn_80035C10_arg0 *)arg0)->f3C)->f1C)) {
-#define CYC fn_80381544(advance/length<0.0f ? -(f32)fn_802240F0(-(advance/length)) : (f32)fn_802240F0(advance/length))
+#define CYC fn_80381544(advance/length<0.0f ? -(f32)floor(-(advance/length)) : (f32)floor(advance/length))
         if(CYC>=0) cycles=CYC;else cycles=-CYC;
         if(cycles>arg0->f50) { arg0->f50=0;arg0->f40=end; }
         else arg0->f50-=cycles;

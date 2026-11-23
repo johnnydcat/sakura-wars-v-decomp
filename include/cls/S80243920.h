@@ -1,6 +1,6 @@
 #ifndef CLS_S80243920_H
 #define CLS_S80243920_H
-/* S80243920: first parameter of fn_80243920, fn_80270A2C */
+/* S80243920: first parameter of SJRBF_GetFlowCnt, fn_80270A2C */
 #define S80243920_MEMBERS \
     void *f0; \
     s32 f4;

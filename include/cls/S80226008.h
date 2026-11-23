@@ -1,6 +1,6 @@
 #ifndef CLS_S80226008_H
 #define CLS_S80226008_H
-/* S80226008: first parameter of fn_80226794, fn_80226900, fn_80226928, fn_802271DC, fn_80227410, fn_80227620 ... */
+/* S80226008: first parameter of TRK_MessageSend, TRKResetBuffer, TRK_SetBufferPosition, TRKDoReadMemory, TRKDoWriteMemory, TRKDoReadRegisters ... */
 #define S80226008_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \

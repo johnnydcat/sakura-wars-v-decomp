@@ -208,7 +208,7 @@ void *fn_800FABF4(Obj803F94A4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 void fn_800FAC98(s32 arg0, s32 arg1) {
     M2C_UNK fn_801BC2B8(void *, s32);
     s32 fn_801B4334(s32,s32);
-    f64 fn_802240F0(f64);
+    f64 floor(f64);
     f32 fn_80381560(s32);
                 
     f32 total;
@@ -220,8 +220,8 @@ void fn_800FAC98(s32 arg0, s32 arg1) {
     fn_801BC2B8((void *)arg0,arg1);
     if (arg1 == 14) {
         value = ((Obj803F94A4 *)arg0)->f3D8;
-        if (value < 0.0f) delta = -(f32)fn_802240F0(-value);
-        else delta = (f32)fn_802240F0(value);
+        if (value < 0.0f) delta = -(f32)floor(-value);
+        else delta = (f32)floor(value);
         total = fn_80381560(((Obj803F94A4 *)arg0)->f6E);
         total += delta;
         if (total <= 0.0f) state = 3;

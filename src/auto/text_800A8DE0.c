@@ -244,7 +244,7 @@ M2C_UNK fn_800A9274(S800A9274 *arg0, s32 * __restrict arg1, s32 arg2, s32 arg3) 
     void fn_800A9750(S800A9274 *);
     s32 fn_8000D7B8(s32);
     M2C_UNK fn_8000D82C(s32);
-    s32 fn_80215470(s32, s32, s32, s32, s32);
+    s32 __construct_new_array(s32, s32, s32, s32, s32);
     f32 fn_8039E128(f32);
     s32 fn_800A9A78(void *, s32);
     M2C_UNK fn_800A9720();
@@ -260,7 +260,7 @@ M2C_UNK fn_800A9274(S800A9274 *arg0, s32 * __restrict arg1, s32 arg2, s32 arg3) 
     if (arg3 > 0) {
         tmp = fn_8000D7B8((s32)fn_8039E128((f32)arg3));
     }
-    arg0->f8 = fn_80215470(fn_8000D7B8(total * 8 + 0x10), (s32)fn_800A9720, 0, 8, total);
+    arg0->f8 = __construct_new_array(fn_8000D7B8(total * 8 + 0x10), (s32)fn_800A9720, 0, 8, total);
     arg0->f0 = (s32 *)(fn_8000D7B8(arg2 * 16));
     arg0->f4 = arg2;
     for (i = 0; i < arg2; i++) {

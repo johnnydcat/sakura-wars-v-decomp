@@ -1,13 +1,5 @@
 /* MSL_C scanf.c from the Skyward Sword decomp (zeldaret/ss, CC0): its code is the game's (0x8021AED0-0x8021C3B4,
    built with the MSL flags cflags_ss_msl). The game's names for its functions: */
-#define parse_format fn_8021AED0
-#define __sformatter fn_8021B564
-#define __StringRead fn_8021C1FC
-#define sscanf fn_8021C284
-#define __strtoul fn_8021DAA8
-#define __strtoull fn_8021DEBC
-#define __strtold fn_8021C728
-#define mbtowc fn_80218330
 
 #include "scanf.h"
 #include <cctype>

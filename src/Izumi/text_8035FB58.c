@@ -373,7 +373,7 @@ void fn_803600DC(Obj80438AC8 *arg0) {
 
 void fn_8036011C(Obj80438AC8 *arg0);
 void fn_8036011C(Obj80438AC8 *arg0) {
-    f32 fn_80215F2C();
+    f32 __cvt_ull_flt();
     f32 fn_80372FC0();
     f32 fn_80381560(s32);
     u64 fn_80382C3C(void);
@@ -385,7 +385,7 @@ void fn_8036011C(Obj80438AC8 *arg0) {
     temp_f31 = fn_80381560(arg0->f20C);
     temp_f30_2 = fn_80372FC0() / temp_f30;
     fn_80382C3C();
-    arg0->f22C = (f32) (fn_80215F2C() / (temp_f31 * temp_f30_2));
+    arg0->f22C = (f32) (__cvt_ull_flt() / (temp_f31 * temp_f30_2));
 }
 
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */

@@ -2616,7 +2616,7 @@ extern "C" s32 fn_801535BC(void*,S801C0EEC *);
 extern "C" s32 fn_80153604(s32,S801C0EEC *);
 extern "C" s32 fn_80370FFC(s32,void*,s32);
 extern "C" s32 fn_803718D8(s32);
-extern "C" void fn_80354900(u64);
+extern "C" void OSSleepTicks(u64);
 extern "C" s32 fn_8019F284(void*,s32);
 extern "C" void *fn_8001787C(s32);
 extern "C" void *fn_80166244(s32);
@@ -2650,7 +2650,7 @@ s32 fn_80152990(Obj80402300 *arg0) {
  }
  arg0->f364=stream;
  if(!stream)return 0;
- while(!fn_803718D8(arg0->f364))fn_80354900((u32)((*(u32*)0x800000F8/4)/1000000));
+ while(!fn_803718D8(arg0->f364))OSSleepTicks((u32)((*(u32*)0x800000F8/4)/1000000));
  obj=(Obj804023C0 *)fn_8001787C(0x5C);
  if(obj){Obj80402300 *p = arg0;if(arg0)p=(Obj80402300 *)(&arg0->vt34);obj=(Obj804023C0 *)fn_801550FC(obj,((s32)arg0),p);}
  arg0->f360=obj;

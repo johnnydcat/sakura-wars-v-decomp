@@ -1,7 +1,6 @@
 /* Wii SDK (bte, Bluetooth stack): 0x802D95A4 to 0x802DB8E0. From the Super Mario Galaxy decomp (SMGCommunity/Petari,
    CC0), which adapted Broadcom's bluedroid (notice below); identical code here, built with GC/3.0a3. */
 /* names this game's symbols.txt has for these functions */
-#define bta_dm_co_get_compress_memory fn_802D33D0
 #include <bta_dm_int.h>
 
 /* Original source:

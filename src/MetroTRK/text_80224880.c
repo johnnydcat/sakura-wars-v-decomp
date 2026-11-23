@@ -5,25 +5,25 @@
 /* TRKAccessFile, TRKOpenFile, TRKCloseFile, TRKPositionFile: assembly in MetroTRK (Petari
    Processor/ppc/Export/targsupp.s, CC0, `twui r0,0`; mwcc spells it twi 31): a trap the debugger services */
 #pragma force_active on
-asm void fn_80224880(void) {
+asm void TRKAccessFile(void) {
     nofralloc
     twi 31, r0, 0x0
     blr
 }
 
-asm void fn_80224888(void) {
+asm void TRKOpenFile(void) {
     nofralloc
     twi 31, r0, 0x0
     blr
 }
 
-asm void fn_80224890(void) {
+asm void TRKCloseFile(void) {
     nofralloc
     twi 31, r0, 0x0
     blr
 }
 
-asm void fn_80224898(void) {
+asm void TRKPositionFile(void) {
     nofralloc
     twi 31, r0, 0x0
     blr

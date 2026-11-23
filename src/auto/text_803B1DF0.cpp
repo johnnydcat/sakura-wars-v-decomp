@@ -198,7 +198,7 @@ struct VChild {
     virtual void v9(s32);
 };
 M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-M2C_UNK fn_80251514(s32);
+M2C_UNK mwSfdDestroy(s32);
 s32 fn_803AFB88(void *);
 s32 fn_803AFC18(void *);
 s32 fn_803B27F4(Obj8043A0E0 *);
@@ -224,7 +224,7 @@ static inline s32 VLoad_load(Obj803DFE00V *obj) {
     return obj->m803ABC70();
 }
 
-s32 fn_8024F868(void *);
+s32 mwPlyCalcWorkCprmSfd(void *);
 s32 fn_80250A2C(void *);
 M2C_UNK fn_80251710(void (*)(VStream *, void *), void (*)(VStream *, void *), void *);
 
@@ -415,10 +415,10 @@ s32 fn_803B2C7C(Obj8043A0E0 *);
 s32 fn_803B2D4C(Obj8043A0E0 *);
 s32 fn_803B2E14(Obj8043A0E0 *);
 void fn_802536D4(s32,f32);
-void fn_802531F0(s32,s32);
+void mwPlySetAudioCh(s32,s32);
 void fn_802551EC(s32,s32);
 void fn_80254798(s32,s32);
-void fn_80253264(s32,s32);
+void mwPlySetVideoCh(s32,s32);
 M2C_UNK fn_8037EEDC(void *,s32,s32);
 extern f32 lbl_80575C80;
 u32 flags=arg0->f4;
@@ -443,11 +443,11 @@ if(!fn_803B2C7C(arg0)) return 0;
 fn_802536D4(arg0->f7C,lbl_80575C80);
 fn_8037EEDC((u8*)arg0+0x80,0,0xa8);
 switch(arg0->f24) {
-case 0:fn_802531F0(arg0->f7C,arg0->f128);break;
+case 0:mwPlySetAudioCh(arg0->f7C,arg0->f128);break;
 case 1:fn_802551EC(arg0->f7C,arg0->f128);break;
 case 2:fn_80254798(arg0->f7C,arg0->f128);break;
 }
-fn_80253264(arg0->f7C,arg0->f12C);
+mwPlySetVideoCh(arg0->f7C,arg0->f12C);
 if(arg2) arg0->f4|=0x4000;
 if(!((T_803B1DF0_6 *)(void *)arg0->f20)->f20) {
 if(!fn_803B2D4C(arg0)) return 0;
@@ -477,18 +477,18 @@ void fn_803B256C(Obj8043A0E0 *arg0) {
 }
 
 void fn_803B25D8(S803B25D8 *arg0) {
-    void fn_80252C80(s32);
+    void mwPlyPause(s32);
     s32 temp;
 
     temp = arg0->f7C;
     if (temp == 0) {
         return;
     }
-    fn_80252C80(temp);
+    mwPlyPause(temp);
 }
 
 f32 fn_803B25EC(S803B25D8 *arg0, s32 arg1) {
-    M2C_UNK fn_80253520(s32, s32 *, s32 *);
+    M2C_UNK mwPlyGetTime(s32, s32 *, s32 *);
     s32 num;
     s32 den;
     f32 result;
@@ -497,7 +497,7 @@ f32 fn_803B25EC(S803B25D8 *arg0, s32 arg1) {
     num = 0;
     den = 0;
     if (arg0->f7C != 0) {
-        fn_80253520(arg0->f7C, &num, &den);
+        mwPlyGetTime(arg0->f7C, &num, &den);
         if (arg1 != 0) {
             result = num / den;
         } else {
@@ -508,10 +508,10 @@ f32 fn_803B25EC(S803B25D8 *arg0, s32 arg1) {
 }
 
 void fn_803B269C(S803B25D8 *arg0, s32 arg1) {
-    M2C_UNK fn_802535F0(s32, s32);
+    M2C_UNK mwPlySetOutVol(s32, s32);
 
     if (arg0->f7C != 0) {
-        fn_802535F0(arg0->f7C, ClampS32(arg1, -0x3C0, 0));
+        mwPlySetOutVol(arg0->f7C, ClampS32(arg1, -0x3C0, 0));
     }
 }
 
@@ -647,7 +647,7 @@ s32 fn_803B2A54(VStream *arg0) {
     s32 heap;
     s32 ptr;
 
-    size = fn_8024F868((char *) arg0 + 0x30);
+    size = mwPlyCalcWorkCprmSfd((char *) arg0 + 0x30);
     if (arg0->slot24((void *) size) == 0) {
         ((Obj8043A0E0 *)arg0)->f4C = size;
         ptr = arg0->slot28((void *) size, 0x40);
@@ -684,7 +684,7 @@ s32 fn_803B2B8C(VOpen *arg0) {
     if (arg0->handle != 0) {
         return 0;
     }
-    if (arg0->slot24(fn_8024F868(arg0->file)) != 0) {
+    if (arg0->slot24(mwPlyCalcWorkCprmSfd(arg0->file)) != 0) {
         fn_80251710(fn_803B1DF0, fn_803B1E60, arg0);
     }
     arg0->handle = fn_80250A2C(arg0->file);
@@ -697,7 +697,7 @@ s32 fn_803B2B8C(VOpen *arg0) {
 void fn_803B2C28(VChild *arg0) {
     if (((Obj8043A0E0 *)arg0)->f7C != 0) {
         arg0->v4();
-        fn_80251514(((Obj8043A0E0 *)arg0)->f7C);
+        mwSfdDestroy(((Obj8043A0E0 *)arg0)->f7C);
         ((Obj8043A0E0 *)arg0)->f7C = 0;
     }
 }
@@ -733,25 +733,25 @@ M2C_UNK fn_803B2CF8(Obj8043A0E0 *arg0) {
 s32 fn_803B2D4C(Obj8043A0E0 *arg0);
 
 s32 fn_803B2D4C(Obj8043A0E0 *arg0) {
-    M2C_UNK fn_8024D7D4(s32, s32);
+    M2C_UNK mwPlyStartFnameLp(s32, s32);
     M2C_UNK fn_8024DB5C(s32, s32, s32);
-    M2C_UNK fn_80252554(s32, s32);
+    M2C_UNK mwPlyStartFname(s32, s32);
     M2C_UNK fn_80252708(s32, s32, s32);
-    M2C_UNK fn_80252DB8(s32, s32, s32);
+    M2C_UNK mwPlyStartAfs(s32, s32, s32);
     S8024BC74 *p;
 
     p = (S8024BC74 *)(void *)arg0->f20;
     switch (p->f0) {
     case 0:
         if (!((s32)arg0->f4 & 0x4000)) {
-            fn_80252554(arg0->f7C, p->fC);
+            mwPlyStartFname(arg0->f7C, p->fC);
         } else {
-            fn_8024D7D4(arg0->f7C, p->fC);
+            mwPlyStartFnameLp(arg0->f7C, p->fC);
         }
         break;
     case 1:
         if (!((s32)arg0->f4 & 0x4000)) {
-            fn_80252DB8(arg0->f7C, ((S8024BC74_f10 *)((void *)p->f10))->f28, ((Vfn_803B2D4C_p *)p)->f14);
+            mwPlyStartAfs(arg0->f7C, ((S8024BC74_f10 *)((void *)p->f10))->f28, ((Vfn_803B2D4C_p *)p)->f14);
         } else {
             fn_8024DB5C(arg0->f7C, ((S8024BC74_f10 *)((void *)p->f10))->f28, ((Vfn_803B2D4C_p *)p)->f14);
         }
@@ -768,39 +768,39 @@ s32 fn_803B2D4C(Obj8043A0E0 *arg0) {
 s32 fn_803B2E14(Obj8043A0E0 *arg0);
 
 s32 fn_803B2E14(Obj8043A0E0 *arg0) {
-    M2C_UNK fn_8024D4D0(s32, s32);
-    M2C_UNK fn_8024D5F4(s32);
-    M2C_UNK fn_8024D714(s32, M2C_UNK);
-    M2C_UNK fn_8024D99C(s32);
-    M2C_UNK fn_8024DA88(s32, s32, s32);
+    M2C_UNK mwPlyEntryFname(s32, s32);
+    M2C_UNK mwPlyStartSeamless(s32);
+    M2C_UNK mwPlySetLpFlg(s32, M2C_UNK);
+    M2C_UNK mwPlyReleaseSeamless(s32);
+    M2C_UNK mwPlyEntryAfs(s32, s32, s32);
     S8024BC74 *temp_r5;
     S8024BC74 *i;
 
     for (i = (S8024BC74 *)(void *)arg0->f20; i != NULL; i = ((Vfn_803B2E14_var_r31 *)i)->f20) {
         switch (i->f0) {
         case 0:
-            fn_8024D4D0(arg0->f7C, i->fC);
+            mwPlyEntryFname(arg0->f7C, i->fC);
             break;
         case 1:
             temp_r5 = (S8024BC74 *)(void *)arg0->f20;
-            fn_8024DA88(arg0->f7C, ((S8024BC74_f10 *)((void *)temp_r5->f10))->f28, ((Vfn_803B2E14_temp_r5 *)temp_r5)->f14);
+            mwPlyEntryAfs(arg0->f7C, ((S8024BC74_f10 *)((void *)temp_r5->f10))->f28, ((Vfn_803B2E14_temp_r5 *)temp_r5)->f14);
             break;
         }
     }
     if ((s32)arg0->f4 & 0x4000) {
-        fn_8024D714(arg0->f7C, 1);
+        mwPlySetLpFlg(arg0->f7C, 1);
     } else {
-        fn_8024D714(arg0->f7C, 0);
+        mwPlySetLpFlg(arg0->f7C, 0);
     }
-    fn_8024D5F4(arg0->f7C);
-    fn_8024D99C(arg0->f7C);
+    mwPlyStartSeamless(arg0->f7C);
+    mwPlyReleaseSeamless(arg0->f7C);
     return 1;
 }
 
-void fn_8024C51C(s32);
-void fn_8024BC74(s32,void *);
-void fn_8024D278(s32,void *);
-void fn_8024EB58(s32,s32,s32);
+void mwPlyRelCurFrm(s32);
+void mwPlyGetCurFrm(s32,void *);
+void mwPlyGetPlayingHdrInf(s32,void *);
+void MWSFSFX_SetOutBufSize(s32,s32,s32);
 void fn_80255344(s32,void *,void *);
 void DCFlushRangeNoSync(void *,u32);
 void *memset(void *,int,u32);
@@ -811,11 +811,11 @@ void fn_803B2ED4(VStream *arg0) {
  s32 info[18];
  void *buffer;
  if(((u32)((S8024BC74 *)arg0)->f4&0x10000000) && (arg0->state==2 || arg0->state==0)) {
- if(((S8024BC74 *)arg0)->f80) fn_8024C51C(arg0->handle);
- fn_8024BC74(arg0->handle,arg0->frame);
+ if(((S8024BC74 *)arg0)->f80) mwPlyRelCurFrm(arg0->handle);
+ mwPlyGetCurFrm(arg0->handle,arg0->frame);
  if(((S8024BC74 *)arg0)->f80){
- fn_8024D278(arg0->handle,info);
- fn_8024EB58(arg0->handle,info[2]*4,info[3]);
+ mwPlyGetPlayingHdrInf(arg0->handle,info);
+ MWSFSFX_SetOutBufSize(arg0->handle,info[2]*4,info[3]);
  memset(arg0->buffer,0,0x12C000);
  fn_80255344(arg0->handle,arg0->frame,arg0->buffer);
  DCFlushRangeNoSync(arg0->buffer,0x12C000);
@@ -825,7 +825,7 @@ void fn_803B2ED4(VStream *arg0) {
  }
  if(((S8024BC74 *)arg0)->f4&0x80000000)
  ((S8024BC74 *)arg0)->f4=(((Vfn_803B2ED4_arg0 *)arg0)->f4&0x7fffffff)|0x20000000; /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
- fn_8024C51C(arg0->handle);
+ mwPlyRelCurFrm(arg0->handle);
  }
  }
 }

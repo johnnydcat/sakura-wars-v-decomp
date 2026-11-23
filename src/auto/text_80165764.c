@@ -332,7 +332,7 @@ extern "C" s32 fn_80165A94(S80165A94 *arg0, const void *arg1c) {
     void *fn_8015F098(void *, void *, s32, s32);
     void *fn_80370FFC(void *, s32, s32);
     s32 fn_803718D8(void *);
-    M2C_UNK fn_80354900(s32, u32);
+    M2C_UNK OSSleepTicks(s32, u32);
     extern const char lbl_803C0978[];
     u8 *p;
     s32 i;
@@ -372,7 +372,7 @@ extern "C" s32 fn_80165A94(S80165A94 *arg0, const void *arg1c) {
     }
     arg0->f74 = obj;
     while (fn_803718D8(arg0->f74) == 0) {
-        fn_80354900(0, (*(u32 *)0x800000F8 / 4) / 1000000);
+        OSSleepTicks(0, (*(u32 *)0x800000F8 / 4) / 1000000);
     }
     obj = fn_8001787C(0x5C);
     if (obj != NULL) {
@@ -586,7 +586,7 @@ Ramp_set((u8*)sub+0x90,y,((T_fn_80166294_sub *)sub)->fB4,0.0f,0.25f);
 }
 void fn_801663DC(S801663DC *arg0) {
 s32 *fn_801C116C(void *);
-f64 fn_8022457C(f32,f32);
+f64 asin(f32,f32);
 s32 fn_80381544(f32);
 f32 fn_80381560(s32);
 M2C_UNK fn_8039E414(void*,void*);
@@ -610,7 +610,7 @@ sub=(u8*)fn_801C116C(arg0)+0xA0;
 fn_8039E414(mat,sub);
 fn_8039E750(&q,mat,&q);
 y=q.y; x=q.x;
-dir=fn_80381544(10430.378f*(f32)fn_8022457C(x,y));
+dir=fn_80381544(10430.378f*(f32)asin(x,y));
 angle=(s32)(0.005493164f*fn_80381560(arg0->fF0));
 if(-dir<0) { if((u32)(angle-90)<=179) flag=1;else flag=0; }
 else if((u32)(angle-90)<=179 || angle<=-90) flag=0;else flag=1;

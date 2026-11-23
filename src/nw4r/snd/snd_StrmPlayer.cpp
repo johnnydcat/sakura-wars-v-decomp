@@ -1,7 +1,6 @@
 /* NW4R: from the Skyward Sword decomp (zeldaret/ss, CC0); here its functions from 0x802A8CA0 to 0x802AB768
    are identical to the game's. */
 #define SAKENS_FN 1
-#define DVDGetDriveStatus fn_803087A0
 #include "nw4r/snd/snd_StrmPlayer.h"
 
 /* Original source:
@@ -74,10 +73,10 @@ namespace nw4r { namespace snd { namespace detail {
    definition with a vtable's name replaces the compiler's own, and its thunks): the PlayerCallback part's thunk
    entries are the game's fn_802AB770... (auto/text_802AB770.c). */
 extern "C" {
-void fn_80298840(void *);					// BasicPlayer::BasicPlayer()
-void fn_802ABEA0(void *, int);				// Task::~Task()
-void fn_80215630(void *, void *, void *, u32, u32);	// __construct_array
-void fn_80215728(void *, void *, u32, u32);	// __destroy_arr
+void __ct__Q44nw4r3snd6detail11BasicPlayerFv(void *);					// BasicPlayer::BasicPlayer()
+void __dt__Q44nw4r3snd6detail4TaskFv(void *, int);				// Task::~Task()
+void __construct_array(void *, void *, void *, u32, u32);	// __construct_array
+void __destroy_arr(void *, void *, u32, u32);	// __destroy_arr
 extern void *__vt__Q44nw4r3snd6detail10StrmPlayer[];
 extern void *__vt__Q54nw4r3snd6detail10StrmPlayer16StrmDataLoadTask[];
 extern void *__vt__Q54nw4r3snd6detail10StrmPlayer18StrmHeaderLoadTask[];
@@ -122,7 +121,7 @@ extern "C" void *__ct__Q44nw4r3snd6detail10StrmPlayerFv(void *p)
 	using namespace nw4r::snd::detail;
 	StrmPlayerLayout *self = static_cast<StrmPlayerLayout *>(p);
 
-	fn_80298840(self);
+	__ct__Q44nw4r3snd6detail11BasicPlayerFv(self);
 	self->callbackNext = nullptr;
 	self->vtable = __vt__Q44nw4r3snd6detail10StrmPlayer;
 	self->callbackPrev = nullptr;
@@ -139,7 +138,7 @@ extern "C" void *__ct__Q44nw4r3snd6detail10StrmPlayerFv(void *p)
 	self->taskListSize = 0;
 	{ void *node = &self->taskListNext; self->taskListNext = node; self->taskListPrev = node; }
 	self->taskPoolNext = nullptr;
-	fn_80215630(self->taskArea, (void *)&__ct__Q54nw4r3snd6detail10StrmPlayer16StrmDataLoadTaskFv,
+	__construct_array(self->taskArea, (void *)&__ct__Q54nw4r3snd6detail10StrmPlayer16StrmDataLoadTaskFv,
 	            (void *)&__dt__Q54nw4r3snd6detail10StrmPlayer16StrmDataLoadTaskFv, 0x34, 0x20);
 	self->fileStream = nullptr;
 
@@ -149,7 +148,7 @@ extern "C" void *__ct__Q44nw4r3snd6detail10StrmPlayerFv(void *p)
 		sStaticInitFlag__Q44nw4r3snd6detail10StrmPlayer = true;
 	}
 
-	fn_8029CC20(reinterpret_cast<PoolImpl *>(&self->taskPoolNext), self->taskArea, sizeof self->taskArea, 0x34);	// mStrmDataLoadTaskPool.Create()
+	CreateImpl__Q44nw4r3snd6detail8PoolImplFPvUlUl(reinterpret_cast<PoolImpl *>(&self->taskPoolNext), self->taskArea, sizeof self->taskArea, 0x34);	// mStrmDataLoadTaskPool.Create()
 	return self;
 }
 
@@ -158,7 +157,7 @@ extern "C" void *__dt__Q54nw4r3snd6detail10StrmPlayer18StrmHeaderLoadTaskFv(void
 {
 	if (p)
 	{
-		fn_802ABEA0(p, 0);
+		__dt__Q44nw4r3snd6detail4TaskFv(p, 0);
 		if (flag > 0)
 			fn_8000D810(p);
 	}
@@ -170,7 +169,7 @@ extern "C" void *__dt__Q54nw4r3snd6detail10StrmPlayer16StrmDataLoadTaskFv(void *
 {
 	if (p)
 	{
-		fn_802ABEA0(p, 0);
+		__dt__Q44nw4r3snd6detail4TaskFv(p, 0);
 		if (flag > 0)
 			fn_8000D810(p);
 	}
@@ -185,11 +184,11 @@ extern "C" void *__dt__Q44nw4r3snd6detail10StrmPlayerFv(void *p, int flag)
 		SAKENS_W(p, 0x0) = (u32)__vt__Q44nw4r3snd6detail10StrmPlayer;
 		SAKENS_W(p, 0xBC) = (u32)&__vt__Q44nw4r3snd6detail10StrmPlayer[9];
 		static_cast<nw4r::snd::detail::StrmPlayer *>(p)->Shutdown();
-		fn_80215728((u8 *)p + 0x184, (void *)&__dt__Q54nw4r3snd6detail10StrmPlayer16StrmDataLoadTaskFv, 0x34, 0x20);
+		__destroy_arr((u8 *)p + 0x184, (void *)&__dt__Q54nw4r3snd6detail10StrmPlayer16StrmDataLoadTaskFv, 0x34, 0x20);
 		if ((u8 *)p + 0x174)
-			fn_802B1800((u8 *)p + 0x174, 0);
+			__dt__Q44nw4r2ut6detail12LinkListImplFv((u8 *)p + 0x174, 0);
 		if ((u8 *)p + 0x154)
-			fn_802ABEA0((u8 *)p + 0x154, 0);
+			__dt__Q44nw4r3snd6detail4TaskFv((u8 *)p + 0x154, 0);
 		if (flag > 0)
 			fn_8000D810(p);
 	}

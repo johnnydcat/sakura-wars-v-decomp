@@ -1,17 +1,18 @@
+/* the header declares PSMTXRotRad weak (a Petari override); this SDK's is an ordinary global */
+#define PSMTXRotRad PSMTXRotRad_weak_decl
 #include "revolution/mtx.h"
+#undef PSMTXRotRad
+void PSMTXRotRad(Mtx m, char axis, f32 rad);
 
 /* the game's libm names (sin 0x80224434, cos 0x80224028, tan 0x80224500) */
-f64 fn_80224434(f64);
-f64 fn_80224028(f64);
-f64 fn_80224500(f64);
-#define sin fn_80224434
-#define cos fn_80224028
-#define tan fn_80224500
+f64 sin(f64);
+f64 cos(f64);
+f64 tan(f64);
 
-static f32 lbl_8056F898[] = {0.0f, 1.0f};
+static f32 Unit01[] = {0.0f, 1.0f};
 
 // clang-format off
-void fn_80345F00(register Mtx m) {
+void PSMTXIdentity(register Mtx m) {
     register f32 c_zero;
     register f32 c_one;
     register f32 c_01;
@@ -33,7 +34,7 @@ void fn_80345F00(register Mtx m) {
     }
 }
 
-asm void fn_80345F30(const register Mtx src,register Mtx dst) {
+asm void PSMTXCopy(const register Mtx src,register Mtx dst) {
     nofralloc
     
     psq_l       fp0, 0(src),   0, 0
@@ -52,7 +53,7 @@ asm void fn_80345F30(const register Mtx src,register Mtx dst) {
     blr
 }
 
-asm void fn_80345F70
+asm void PSMTXConcat
 (
     const register Mtx mA,
     const register Mtx mB,
@@ -88,10 +89,10 @@ asm void fn_80345F70
     psq_l   A00_A01, 0(mA), 0, 0
     stfd    fp14, 8(r1)
     psq_l   B00_B01, 0(mB), 0, 0
-    addis   r6, 0, lbl_8056F898@ha
+    addis   r6, 0, Unit01@ha
     psq_l   B02_B03, 8(mB), 0, 0
     stfd    fp15, 16(r1)
-    addi    r6, r6, lbl_8056F898@l
+    addi    r6, r6, Unit01@l
     stfd    fp31, 40(r1)
     psq_l   B10_B11, 16(mB), 0, 0
     ps_muls0 D00_D01, B00_B01, A00_A01
@@ -160,7 +161,7 @@ asm void fn_80345F70
 #undef UNIT01 
 }
 
-void fn_80346040(const register Mtx src, register Mtx xPose) {
+void PSMTXTranspose(const register Mtx src, register Mtx xPose) {
     register f32 c_zero = 0.0F;
     register f32 row0a, row1a, row0b, row1b;
     register f32 trns0, trns1, trns2;
@@ -188,7 +189,7 @@ void fn_80346040(const register Mtx src, register Mtx xPose) {
     }
 }
 
-asm u32 fn_80346090(const register Mtx src, register Mtx inv) {
+asm u32 PSMTXInverse(const register Mtx src, register Mtx inv) {
     nofralloc
     psq_l f0, 0x0(r3), 1, 0
     psq_l f1, 0x4(r3), 0, 0
@@ -255,17 +256,17 @@ L_80346104:
     blr
 }
 
-void fn_80346210(register Mtx m, register char axis, register f32 sinA, register f32 cosA);
+void PSMTXRotTrig(register Mtx m, register char axis, register f32 sinA, register f32 cosA);
 
-void fn_80346190(Mtx m, char axis, f32 rad) {
+void PSMTXRotRad(Mtx m, char axis, f32 rad) {
     f32 sinA, cosA;
 
     sinA = sin(rad);
     cosA = cos(rad);
-    fn_80346210(m, axis, sinA, cosA);
+    PSMTXRotTrig(m, axis, sinA, cosA);
 }
 
-void fn_80346210 (
+void PSMTXRotTrig (
     register Mtx    m,
     register char   axis,
     register f32    sinA,
@@ -336,7 +337,7 @@ void fn_80346210 (
     }
 }
 
-void fn_803462C0(
+void PSMTXTrans(
     register Mtx m,
     register f32 xT,
     register f32 yT,
@@ -361,7 +362,7 @@ void fn_803462C0(
     }
 }
 
-asm void fn_80346300(
+asm void PSMTXTransApply(
     const register Mtx src,
     register Mtx dst,
     register f32 xT,
@@ -390,7 +391,7 @@ asm void fn_80346300(
     blr;
 }
 
-void fn_80346350(
+void PSMTXScale(
     register Mtx m,
     register f32 xS,
     register f32 yS,
@@ -439,7 +440,7 @@ void C_MTXLightFrustum(Mtx m, f32 t, f32 b, f32 l, f32 r, f32 n, f32 scaleS, f32
     m[2][3] = 0.0f;
 }
 
-void fn_80346380(Mtx m, f32 fovY, f32 aspect, float scaleS, float scaleT, float transS, float transT) {
+void C_MTXLightPerspective(Mtx m, f32 fovY, f32 aspect, float scaleS, float scaleT, float transS, float transT) {
     f32 angle;
     f32 cot;
     angle = fovY * 0.5f;
@@ -460,7 +461,7 @@ void fn_80346380(Mtx m, f32 fovY, f32 aspect, float scaleS, float scaleT, float 
     m[2][3] = 0.0f;
 }
 
-void fn_80346480(Mtx m, f32 t, f32 b, f32 l, f32 r, float scaleS, float scaleT, float transS, float transT) {
+void C_MTXLightOrtho(Mtx m, f32 t, f32 b, f32 l, f32 r, float scaleS, float scaleT, float transS, float transT) {
     f32 tmp;
     tmp = 1.0f / (r - l);
     m[0][0] = (2.0f * tmp * scaleS);

@@ -575,12 +575,12 @@ void fn_8014BEA0(Obj80403330 *arg0) {
 }
 
 s32 fn_8014BF38(Obj804026CC *arg0, s32 arg1, ...) {
-M2C_UNK fn_8021AC84(M2C_UNK *,s32,void*);
+M2C_UNK vsprintf(M2C_UNK *,s32,void*);
 M2C_UNK fn_8000ED4C(void*,...);
 va_list ap;
 char buf[0x200];
 __builtin_va_info(&ap);
-fn_8021AC84((M2C_UNK*)buf,arg1,ap);
+vsprintf((M2C_UNK*)buf,arg1,ap);
 fn_8000ED4C(buf);
 arg0->f4|=0x40000000;
 return 0;

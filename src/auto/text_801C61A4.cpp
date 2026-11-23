@@ -1493,7 +1493,7 @@ s32 fn_80145D54(void *, s32, s32);
 
 typedef struct TileSearchC835C { u8 pad[0x4C]; struct PartnerVt * actor; s32 unk50; struct Vfn_801C835C_0 * map; void *path; } TileSearchC835C;
 void fn_801428B4(void *,s16 *,s16 *,void *);
-f64 fn_80223EB0(f64);
+f64 ceil(f64);
 M2C_UNK fn_80142AF8(s32,s32,s16,s16,M2C_UNK);
 
 #pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
@@ -1555,10 +1555,10 @@ radius=arg1->f298;
 radius=scale+radius;
 fn_801428B4(arg0->map,&bx,&by,rect);
 f=radius/((arg0->map))->f54;
-if(f<lbl_8057388C) f=-(f32)fn_80223EB0(-f);else f=(f32)fn_80223EB0(f);
+if(f<lbl_8057388C) f=-(f32)ceil(-f);else f=(f32)ceil(f);
 dx=fn_80381544(f);
 f=radius/((arg0->map))->f74;
-if(f<lbl_8057388C) f=-(f32)fn_80223EB0(-f);else f=(f32)fn_80223EB0(f);
+if(f<lbl_8057388C) f=-(f32)ceil(-f);else f=(f32)ceil(f);
 dy=fn_80381544(f);
 lx=bx-dx;rx=bx+dx;ly=by-dy<0?0:by-dy;
 mode=by+dy;wrap=(arg0->map)->f7A-1;

@@ -75,7 +75,7 @@ typedef struct Triple {
 
 extern Triple lbl_803ECFAC;
 
-void fn_80354900(u64);
+void OSSleepTicks(u64);
 s32 fn_803718D8(void *);
 
 void *fn_80370FFC(void *, s32, s32);
@@ -201,7 +201,7 @@ obj=(Obj803DFE00V *)arg0->f78;
 if(obj) { delete obj; arg0->f78=0; }
 if(arg0->f80) {
 while(!fn_803718D8(arg0->f80))
-fn_80354900((s64)5*((*(u32*)0x800000F8/4)/1000));
+OSSleepTicks((s64)5*((*(u32*)0x800000F8/4)/1000));
 ((Obj803DFE00V *)arg0->f80)->m803ABC68();
 arg0->f80=0;
 }

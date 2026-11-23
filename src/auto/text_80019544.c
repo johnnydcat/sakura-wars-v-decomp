@@ -125,7 +125,7 @@ void fn_80019614(S800195F0 *arg0);
 
 void fn_80019614(S800195F0 *arg0) {
 void DCFlushRange(void *, u32);
-void fn_802B8A70(void *);
+void TPLBind(void *);
 void DCStoreRange(void *, u32);
 extern M2C_UNK *lbl_8056FD78[2];
 extern s32 lbl_8056FD80[2];
@@ -142,14 +142,14 @@ case 4:
 switch(arg0->f18) {
 case 0:
 DCFlushRange(arg0->f28,arg0->f24);
-fn_802B8A70(arg0->f28);
+TPLBind(arg0->f28);
 DCStoreRange(arg0->f28,arg0->f24);
 arg0->f2C=arg0->f28;
 arg0->f1C=5;
 break;
 case 1:
 DCFlushRange(arg0->f28,arg0->f24);
-fn_802B8A70(arg0->f28);
+TPLBind(arg0->f28);
 DCStoreRange(arg0->f28,arg0->f24);
 arg0->f30=arg0->f28;
 arg0->f1C=6;
@@ -175,7 +175,7 @@ void fn_80019774(S800195F0 *arg0) {
 
 extern s32 lbl_8043B210[24];
 void fn_80019A58(S800195F0 *);
-s32 fn_803087A0(void);
+s32 DVDGetDriveStatus(void);
 s32 fn_800BDBBC(void);
 void fn_800BDBA0(s32);
 void GXSetCopyClear(void *, u32);
@@ -185,7 +185,7 @@ u32 packed;
 s32 state;
 f32 time;
 if (fn_800193A4() != 0) return;
-state = fn_803087A0();
+state = DVDGetDriveStatus();
 switch(state) {
 case 4: case 6: arg0->f8 = 0; arg0->f4=1; break;
 case 11: arg0->f8 = 1; arg0->f4=1; break;
@@ -294,10 +294,10 @@ alpha=arg0->fD;
 void fn_80019C60(void *arg0, S802B8B90 *arg1, u32 arg2);
 
 void fn_80019C60(void *arg0,S802B8B90 *arg1, u32 arg2) {
-    void *fn_802B8B90(void *, u32);
-    M2C_UNK fn_80314D70(void *, s32, u16, u16, s32, s32, s32, M2C_UNK);
-    M2C_UNK fn_80314F80(void *, s32, u16, u16, s32, s32, s32, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_80314FD0(void *, s32, s32, s32, f32, f32, f32, u8, s32);
+    void *TPLGet(void *, u32);
+    M2C_UNK GXInitTexObj(void *, s32, u16, u16, s32, s32, s32, M2C_UNK);
+    M2C_UNK GXInitTexObjCI(void *, s32, u16, u16, s32, s32, s32, M2C_UNK, M2C_UNK);
+    M2C_UNK GXInitTexObjLOD(void *, s32, s32, s32, f32, f32, f32, u8, s32);
     M2C_UNK GXInitTlutObj(void *, s32, s32, u16);
     M2C_UNK GXLoadTlut(void *, s32);
     s32 sp10[4];
@@ -313,20 +313,20 @@ void fn_80019C60(void *arg0,S802B8B90 *arg1, u32 arg2) {
     if (var_r5 >= arg1->f4) {
         var_r5 = 0;
     }
-    temp_r3 = fn_802B8B90(arg1, var_r5);
+    temp_r3 = TPLGet(arg1, var_r5);
     temp_r9 = temp_r3->f0;
     type = temp_r9->f4;
     flag = temp_r9->f21 != temp_r9->f22;
     if ((u32) (type - 8) <= 1U) {
-        fn_80314F80(arg0, temp_r9->f8, temp_r9->f2, temp_r9->f0, type, temp_r9->fC, temp_r9->f10, flag, 0);
+        GXInitTexObjCI(arg0, temp_r9->f8, temp_r9->f2, temp_r9->f0, type, temp_r9->fC, temp_r9->f10, flag, 0);
         temp_r6 = temp_r3->f4;
         GXInitTlutObj(sp10, temp_r6->f8, temp_r6->f4, temp_r6->f0);
         GXLoadTlut(sp10, 0);
     } else {
-        fn_80314D70(arg0, temp_r9->f8, temp_r9->f2, temp_r9->f0, type, temp_r9->fC, temp_r9->f10, flag);
+        GXInitTexObj(arg0, temp_r9->f8, temp_r9->f2, temp_r9->f0, type, temp_r9->fC, temp_r9->f10, flag);
     }
     temp_r7 = temp_r3->f0;
-    fn_80314FD0(arg0, temp_r7->f14, temp_r7->f18, 0, (f32) temp_r7->f21, (f32) temp_r7->f22, temp_r7->f1C, temp_r7->f20, 0);
+    GXInitTexObjLOD(arg0, temp_r7->f14, temp_r7->f18, 0, (f32) temp_r7->f21, (f32) temp_r7->f22, temp_r7->f1C, temp_r7->f20, 0);
 }
 
 void fn_80019D98(f32 farg0, f32 farg1);
@@ -345,15 +345,15 @@ void fn_80019D98(f32 farg0, f32 farg1) {
     M2C_UNK GXSetTevSwapModeTable(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK GXSetTevOrder(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK GXSetNumTevStages(M2C_UNK);
-    M2C_UNK fn_803169A0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_80316A50(M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK GXSetBlendMode(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK GXSetZMode(M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK GXSetProjection(void *, M2C_UNK);
     M2C_UNK GXLoadPosMtxImm(void *, M2C_UNK);
     M2C_UNK GXSetCurrentMtx(M2C_UNK);
     M2C_UNK GXLoadTexMtxImm(void *, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_80345F00(void *);
-    M2C_UNK fn_80346350(void *, f32, f32, f32);
-    M2C_UNK fn_80346660(void *, f32, f32, f32, f32, f32, f32);
+    M2C_UNK PSMTXIdentity(void *);
+    M2C_UNK PSMTXScale(void *, f32, f32, f32);
+    M2C_UNK C_MTXOrtho(void *, f32, f32, f32, f32, f32, f32);
 
     u8 sp68[0x40];
     u8 sp38[0x30];
@@ -361,18 +361,18 @@ void fn_80019D98(f32 farg0, f32 farg1) {
 
     GXSetTevSwapModeTable(0, 0, 1, 2, 3);
     GXSetTevSwapMode(0, 0, 0);
-    fn_80346660(sp68, 0.0f, 4.8e+02f, 0.0f, 6.4e+02f, 0.0f, -1e+02f);
+    C_MTXOrtho(sp68, 0.0f, 4.8e+02f, 0.0f, 6.4e+02f, 0.0f, -1e+02f);
     GXSetProjection(sp68, 1);
-    fn_80345F00(sp38);
+    PSMTXIdentity(sp38);
     GXLoadPosMtxImm(sp38, 0);
     GXSetCurrentMtx(0);
-    fn_80316A50(1, 7, 1);
+    GXSetZMode(1, 7, 1);
     GXSetNumChans(1);
     GXSetNumTevStages(1);
     GXSetTevOp(0, 0);
     GXSetChanCtrl(4, 0, 1, 1, 0, 0, 2);
     GXSetTevOrder(0, 0, 0, 4);
-    fn_803169A0(1, 4, 5, 0);
+    GXSetBlendMode(1, 4, 5, 0);
     GXClearVtxDesc();
     GXSetVtxDesc(9, 1);
     GXSetVtxDesc(0xB, 1);
@@ -380,7 +380,7 @@ void fn_80019D98(f32 farg0, f32 farg1) {
     GXSetVtxAttrFmt(0, 9, 1, 3, 0);
     GXSetVtxAttrFmt(0, 0xB, 1, 5, 0);
     GXSetVtxAttrFmt(0, 0xD, 1, 3, 0);
-    fn_80346350(sp8, 1.0f / farg0, 1.0f / farg1, 1.0f);
+    PSMTXScale(sp8, 1.0f / farg0, 1.0f / farg1, 1.0f);
     GXLoadTexMtxImm(sp8, 0x1E, 1);
     GXSetNumTexGens(1);
     GXSetTexCoordGen2(0, 1, 4, 0x1E, 0, 0x7D);

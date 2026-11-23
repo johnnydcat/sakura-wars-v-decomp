@@ -52,7 +52,7 @@ private:
 #ifndef SAKENS_FN
     const SoundArchive &mArc; // at 0x18
 #else
-    const SoundArchive *mArc; // at 0x18 (the constructor is fn_802A3B70: see nw4r/sakens_fn.h)
+    const SoundArchive *mArc; // at 0x18 (the constructor is __ct__Q44nw4r3snd6detail18SoundArchiveLoaderFRCQ34nw4r3snd12SoundArchive: see nw4r/sakens_fn.h)
 #endif
     u8 mStreamArea[512];      // at 0x1C
     ut::FileStream *mStream;  // at 0x21C

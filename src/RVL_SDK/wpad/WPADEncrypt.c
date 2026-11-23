@@ -1,12 +1,7 @@
 /* Wii SDK: from the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0); here its functions from 0x802CB6F0 to 0x802CC7B0
    are identical to the game's. */
 /* names this game's symbols.txt has for these functions */
-#define DEBUGPrint fn_802CC980
 /* data the game's other units name by address */
-#define NUM_A lbl_805703A2
-#define NUM_B lbl_805703A1
-#define NUM_C lbl_805703A0
-#define SEED lbl_805703A3
 #define _wpdcb lbl_804A6CD0
 #include "revolution/wpad.h"
 #include <cstdio>

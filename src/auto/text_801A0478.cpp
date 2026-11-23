@@ -166,7 +166,7 @@ extern void *lbl_8056FF88;
 
 void fn_801A0DC8(s32,s32);
 
-static inline void SoundRequest_Clear(void *p) { M2C_UNK fn_802A6B00(void *); if (p) fn_802A6B00(p); }
+static inline void SoundRequest_Clear(void *p) { M2C_UNK DetachSound__Q34nw4r3snd11SoundHandleFv(void *); if (p) DetachSound__Q34nw4r3snd11SoundHandleFv(p); }
 static inline s32 SoundRequest_Type(void *p, s32 id, s32 kind) { s32 fn_801A1444(Arg801A1444,s32); if(kind>=0) return kind; return fn_801A1444(p,id); }
 
 void *fn_8001787C(s32);
@@ -270,7 +270,7 @@ M2C_UNK fn_800177E8(void*,s32);
 M2C_UNK fn_8019A248(s32,s32);
 void fn_801A0678(void*);
 void *fn_801A0684(void*,s32);
-void fn_80215630(void*,void (*)(void*),void *(*)(void*,s32),s32,s32);
+void __construct_array(void*,void (*)(void*),void *(*)(void*,s32),s32,s32);
 void memset(void*,s32,u32);
 
 extern s32 lbl_8056F520;
@@ -280,7 +280,7 @@ fn_800177E8(arg0,(s32)arg1);
 fn_8019A248((s32)arg0+0x34,(s32)arg2);
 arg0->f10=lbl_80406260;
 arg0->f34=lbl_80406260 + 14;
-fn_80215630(&arg0->f54,fn_801A0678,fn_801A0684,0x18,8);
+__construct_array(&arg0->f54,fn_801A0678,fn_801A0684,0x18,8);
 arg0->f0=0x44534753;
 arg0->f48=0;
 arg0->f50 = (void *)0;
@@ -343,14 +343,14 @@ void fn_801A0678(void *arg0) {
 void * fn_801A0684(void *arg0, s32 arg1);
 
 void *fn_801A0684(void *arg0, s32 arg1) {
-    M2C_UNK fn_802A6B00(void *);
+    M2C_UNK DetachSound__Q34nw4r3snd11SoundHandleFv(void *);
     M2C_UNK fn_8000D810(void *);
     void *list;
 
     if (arg0 != NULL) {
         list = (u8 *) arg0 + 4;
         if (list != NULL) {
-            fn_802A6B00(list);
+            DetachSound__Q34nw4r3snd11SoundHandleFv(list);
         }
         if (arg1 > 0) {
             fn_8000D810(arg0);
@@ -583,7 +583,7 @@ s32 fn_801A0C20(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,f32 farg0) {
  s32 fn_80011F5C(s32,s32,s32);
  M2C_UNK fn_80011F78(s32);
  M2C_UNK Pause__Q44nw4r3snd6detail10BasicSoundFbi(s32,s32,s32);
- M2C_UNK fn_802A6B00(void *);
+ M2C_UNK DetachSound__Q34nw4r3snd11SoundHandleFv(void *);
  
  extern s32 lbl_8056F520;
  s32 req[6];
@@ -985,11 +985,11 @@ s32 fn_801A1918(s32 arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
     M2C_UNK fn_8019A2F0(void *, s32);
-    M2C_UNK fn_80215728(void *, void *, s32, s32);
+    M2C_UNK __destroy_arr(void *, void *, s32, s32);
     void *fn_801A0684(void *, s32);
 
     if (arg0 != 0) {
-        fn_80215728((char *) arg0 + 0x54, fn_801A0684, 0x18, 8);
+        __destroy_arr((char *) arg0 + 0x54, fn_801A0684, 0x18, 8);
         fn_8019A2F0((char *) arg0 + 0x34, 0);
         fn_80017824((void *) arg0, 0);
         if (arg1 > 0) {

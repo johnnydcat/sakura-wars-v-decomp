@@ -812,7 +812,7 @@ s16 fn_801BEDF0(Obj803FBC00 *arg0,V4 *arg1) {
     f32 fn_8039DF18(f32);
     M2C_UNK fn_803A1100(struct Quat *, struct Quat *);
     f32 fn_803A10FC(f32 *, void *);
-    f64 fn_80224578(f64);
+    f64 acos(f64);
     f32 fn_80381560(s32);
     s32 fn_80381544(f32);
     
@@ -854,7 +854,7 @@ s16 fn_801BEDF0(Obj803FBC00 *arg0,V4 *arg1) {
         }
         fn_803A1100((struct Quat *)&a, (struct Quat *)&a);
         fn_803A1100((struct Quat *)&b, (struct Quat *)&b);
-        ang = (s32)(10430.3779f * (f32)fn_80224578(fn_803A10FC((f32 *)&a, &b)));
+        ang = (s32)(10430.3779f * (f32)acos(fn_803A10FC((f32 *)&a, &b)));
         ang = (WrapAngle801BEDF0(ang) >= 0) ? WrapAngle801BEDF0(ang) : -WrapAngle801BEDF0(ang);
         angle = fn_8039DF9C(6.28318548f * ((T_fn_801C1198_ret *)fn_801C1198(arg0))->f20 * AngleToDeg801BEDF0(ang) / 360.0f, d);
         break;
@@ -1469,7 +1469,7 @@ ActorDeltaReturn fn_801C0774(T_fn_801C0774_arg0 *actor) {
     void *p, *linked;
     settings = lbl_8056FFBC->f50;
     
-    f64 fn_802240F0(f32);
+    f64 floor(f32);
     s32 fn_801CC084(s32);
     s32 fn_801CC724(s32);
     if (arg0->f3D8 < 0.0f) {
@@ -1481,7 +1481,7 @@ ActorDeltaReturn fn_801C0774(T_fn_801C0774_arg0 *actor) {
         arg0->f3DC -= arg0->f3D8*scale;
     }
     f=arg0->f3D8;
-    f=f<0.0f ? -(f32)fn_802240F0(-f) : (f32)fn_802240F0(f);
+    f=f<0.0f ? -(f32)floor(-f) : (f32)floor(f);
     dx=fn_80381544(f);
     first=arg0->f6E+dx;
     limit=arg0->f6C;
@@ -1490,7 +1490,7 @@ ActorDeltaReturn fn_801C0774(T_fn_801C0774_arg0 *actor) {
     arg0->f6E=value;
     f=arg0->f3DC;
     arg0->f3D8=0.0f;
-    f=f<0.0f ? -(f32)fn_802240F0(-f) : (f32)fn_802240F0(f);
+    f=f<0.0f ? -(f32)floor(-f) : (f32)floor(f);
     dy=fn_80381544(f);
     next=arg0->f74+dy;
     limit=arg0->f72;

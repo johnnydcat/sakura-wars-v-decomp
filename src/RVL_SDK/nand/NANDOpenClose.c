@@ -1,8 +1,6 @@
 /* Wii SDK: 0x80347BE0 to 0x803480EC. From the Super Mario Galaxy decomp (SMGCommunity/Petari, CC0);
    identical code here (every function in it matches). */
 /* names this game's symbols.txt has for these functions */
-#define ISFS_Close fn_80310530
-#define ISFS_CloseAsync fn_80310540
 #include "revolution/nand.h"
 #include "revolution/fs.h"
 #include <cstdio>

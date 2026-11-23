@@ -265,7 +265,7 @@ fn_8000EC04(1,(s32)buffer);
 }
 
 M2C_UNK fn_800179FC(void *arg0,void *fmt,...) {
-s32 fn_8021AD08(char *,u32,const char *,...);
+s32 snprintf(char *,u32,const char *,...);
 M2C_UNK vsnprintf(char *,M2C_UNK,const char *,void *);
 u32 strlen(const char *);
 extern const char lbl_803B75B8[];
@@ -280,7 +280,7 @@ s32 zero=0;
 s8 c1,c4;
 u8 c2,c3;
 buffer[511]=zero;
-fn_8021AD08(buffer,511,lbl_803B75B8,0);
+snprintf(buffer,511,lbl_803B75B8,0);
 buffer[511]=zero;
 end=(char *)strlen(buffer);
 base=buffer;

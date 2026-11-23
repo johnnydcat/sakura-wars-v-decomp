@@ -1,23 +1,5 @@
 /* OSFont.c: SMG decomp (Petari, CC0) source; ExpandFontSheet, OSInitFont and OSGetFontTexture (newer SDK) ported
    from the Wii Sports decomp (doldecomp/ogws, CC0). Names: the game's symbols.txt. */
-#define GetFontCode fn_8034F440
-#define Decode fn_8034F580
-#define OSGetFontEncode fn_8034F730
-#define ReadFont fn_8034F800
-#define OSLoadFont fn_8034FB10
-#define ParseStringS fn_8034FC30
-#define ParseStringW fn_8034FD30
-#define OSGetFontTexel fn_8034FEF0
-#define ExpandFontSheet fn_80350180
-#define OSInitFont fn_803503F0
-#define OSGetFontTexture fn_803505D0
-#define HankakuToCode lbl_80428640
-#define Zenkaku2Code lbl_804287C0
-#define FontEncode lbl_8056F948
-#define ParseString lbl_80570730
-#define FixedPitch lbl_80570734
-#define FontDataSjis lbl_80570738
-#define FontDataAnsi lbl_8057073C
 #include "revolution/os.h"
 #include "private/flipper.h"
 

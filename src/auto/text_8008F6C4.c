@@ -719,7 +719,7 @@ M2C_UNK fn_803AD064(void *,void *);
 M2C_UNK fn_803AD110(void *,s32);
 M2C_UNK fn_8037D0E8(void *,M2C_UNK);
 s32 fn_803ACD98(s32 *,s32,s32,M2C_UNK);
-s32 fn_8021C530(void *,void *);
+s32 strcmp(void *,void *);
 s32 strlen(s32);
 extern u8 lbl_80439F78[];
 s32 a[5], b[5]; void *sp8; u32 flag; s32 len; void *ret;
@@ -730,7 +730,7 @@ if(flag) {len=strlen(arg1); if(!arg1 || len<=0) ret=0; else ret=(void *)fn_803AC
 sp8=ret; fn_803AD05C(b,(s32)&sp8); fn_803AD064(a,arg0);
 while(b[4]!=2) {
 if(a[4]==2) {{ void *obj=sp8; if (obj) { s32 count = ((T_fn_80090750_obj *)obj)->f8-1; ((T_fn_80090750_obj *)obj)->f8=count; if (!count) fn_8037D0E8(obj,0); }} fn_803AD01C(b,0); fn_803AD01C(a,0); return 0;}
-if(fn_8021C530(&a[3],&b[3])) {{ void *obj=sp8; if (obj) { s32 count = ((T_fn_80090750_obj *)obj)->f8-1; ((T_fn_80090750_obj *)obj)->f8=count; if (!count) fn_8037D0E8(obj,0); }} fn_803AD01C(b,0); fn_803AD01C(a,0); return 0;}
+if(strcmp(&a[3],&b[3])) {{ void *obj=sp8; if (obj) { s32 count = ((T_fn_80090750_obj *)obj)->f8-1; ((T_fn_80090750_obj *)obj)->f8=count; if (!count) fn_8037D0E8(obj,0); }} fn_803AD01C(b,0); fn_803AD01C(a,0); return 0;}
 fn_803AD110(a,1); fn_803AD110(b,1);
 }
 fn_803AD064(arg0,a); { void *obj=sp8; if (obj) { s32 count = ((T_fn_80090750_obj *)obj)->f8-1; ((T_fn_80090750_obj *)obj)->f8=count; if (!count) fn_8037D0E8(obj,0); }} fn_803AD01C(b,0); fn_803AD01C(a,0); return 1;

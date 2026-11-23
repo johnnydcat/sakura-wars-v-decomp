@@ -139,9 +139,9 @@ extern "C" void *__dt__Q34nw4r3snd18SoundArchivePlayerFv(void *p, int flag)
 		*(void **)((u8 *)p + 0xC) = &__vt__Q34nw4r3snd18SoundArchivePlayer[5];
 		nw4r::snd::detail::DisposeCallbackManager::GetInstance().UnregisterDisposeCallback(
 			static_cast<nw4r::snd::detail::DisposeCallback *>(static_cast<nw4r::snd::SoundArchivePlayer *>(p)));
-		{ u8 *m = (u8 *)p + 0x94; if (m) { u8 *l = m + 4; if (l) fn_802B1800(l, 0); } }
-		{ u8 *m = (u8 *)p + 0x6C; if (m) { u8 *l = m + 4; if (l) fn_802B1800(l, 0); } }
-		{ u8 *m = (u8 *)p + 0x44; if (m) { u8 *l = m + 4; if (l) fn_802B1800(l, 0); } }
+		{ u8 *m = (u8 *)p + 0x94; if (m) { u8 *l = m + 4; if (l) __dt__Q44nw4r2ut6detail12LinkListImplFv(l, 0); } }
+		{ u8 *m = (u8 *)p + 0x6C; if (m) { u8 *l = m + 4; if (l) __dt__Q44nw4r2ut6detail12LinkListImplFv(l, 0); } }
+		{ u8 *m = (u8 *)p + 0x44; if (m) { u8 *l = m + 4; if (l) __dt__Q44nw4r2ut6detail12LinkListImplFv(l, 0); } }
 		if (flag > 0)
 			fn_8000D810(p);
 	}
@@ -348,7 +348,7 @@ detail::PlayerHeap *SoundArchivePlayer::CreatePlayerHeap(void **buffer,
 
 	detail::PlayerHeap *playerHeap = static_cast<detail::PlayerHeap *>(buf); // new (buf) detail::PlayerHeap
 	if (buf)
-		playerHeap = static_cast<detail::PlayerHeap *>(fn_8029E5A0(buf));
+		playerHeap = static_cast<detail::PlayerHeap *>(__ct__Q44nw4r3snd6detail10PlayerHeapFv(buf));
 	*buffer = ut::RoundUp(*buffer, 32);
 
 	ep = ut::RoundUp(ut::AddOffsetToPtr(*buffer, heapSize), 4);
@@ -389,7 +389,7 @@ bool SoundArchivePlayer::SetupSoundPlayer(SoundArchive const *arc,
 	{
 		SoundPlayer *player = reinterpret_cast<SoundPlayer *>(ptr); // new (ptr) SoundPlayer
 		if (ptr)
-			player = static_cast<SoundPlayer *>(fn_802A6DE0(ptr));
+			player = static_cast<SoundPlayer *>(__ct__Q34nw4r3snd11SoundPlayerFv(ptr));
 
 		SoundArchive::PlayerInfo playerInfo;
 		if (!arc->ReadPlayerInfo(playerId, &playerInfo))
@@ -423,7 +423,7 @@ bool SoundArchivePlayer::SetupSoundPlayer(SoundArchive const *arc,
 bool SoundArchivePlayer::CreateGroupAddressTable(SoundArchive const *arc,
                                                  void **buffer, void *endp)
 {
-	u32 requireSize = sizeof(u32) + sizeof(GroupAddress) * fn_802A2610(arc); // arc->GetGroupCount() (called directly: through the inline forwarder the sum gets folded)
+	u32 requireSize = sizeof(u32) + sizeof(GroupAddress) * GetGroupCount__Q34nw4r3snd12SoundArchiveCFv(arc); // arc->GetGroupCount() (called directly: through the inline forwarder the sum gets folded)
 
 	void *ep = ut::RoundUp(ut::AddOffsetToPtr(*buffer, requireSize), 4);
 
@@ -448,7 +448,7 @@ bool SoundArchivePlayer::CreateFileAddressTable(SoundArchive const *arc,
                                                 void **buffer, void *endp)
 {
 	u32 requireSize =
-		sizeof(u32) + sizeof(FileAddress) * fn_802A26D0(arc); // arc->detail_GetFileCount()
+		sizeof(u32) + sizeof(FileAddress) * detail_GetFileCount__Q34nw4r3snd12SoundArchiveCFv(arc); // arc->detail_GetFileCount()
 
 	void *ep = ut::RoundUp(ut::AddOffsetToPtr(*buffer, requireSize), 4);
 
@@ -1093,7 +1093,7 @@ SoundStartable::StartResult SoundArchivePlayer::PrepareSeqImpl(
 				return START_ERR_INVALID_SEQ_START_LOCATION_LABEL;
 		}
 
-		seqOffset = fn_8029E360( // detail::MmlParser::ParseAllocTrack( (called directly: argument order)
+		seqOffset = ParseAllocTrack__Q44nw4r3snd6detail9MmlParserFPCvUlPUl( // detail::MmlParser::ParseAllocTrack( (called directly: argument order)
 			seqFileReader.GetBaseAddress(), seqOffset, &allocTrack);
 	}
 
@@ -1129,7 +1129,7 @@ SoundStartable::StartResult SoundArchivePlayer::PrepareSeqImpl(
 		if (!fileStream)
 			return START_ERR_CANNOT_OPEN_FILE;
 
-		if (fn_8029E790(heap) < fileStream->GetSize()) // heap->GetFreeSize() (called directly: evaluation order)
+		if (GetFreeSize__Q44nw4r3snd6detail10PlayerHeapCFv(heap) < fileStream->GetSize()) // heap->GetFreeSize() (called directly: evaluation order)
 		{
 			fileStream->Close();
 			return SoundStartable::START_ERR_NOT_ENOUGH_PLAYER_HEAP;
@@ -1226,7 +1226,7 @@ SoundStartable::StartResult SoundArchivePlayer::PrepareSeqImpl(
 	{
 		detail::SeqFileReader seqFileReader(seqFile);
 
-		fn_802A0A50(sound, seqFileReader.GetBaseAddress(), seqOffset, seqOffsetType, // sound->Prepare( (called directly: argument order)
+		Prepare__Q44nw4r3snd6detail8SeqSoundFPCvlQ54nw4r3snd6detail9SeqPlayer10OffsetTypei(sound, seqFileReader.GetBaseAddress(), seqOffset, seqOffsetType, // sound->Prepare( (called directly: argument order)
 		            startOffset);
 	}
 	else

@@ -1,10 +1,5 @@
 /* MSL_C strtoul.c from the Skyward Sword decomp (zeldaret/ss, CC0): its code is the game's (0x8021DAA8-0x8021E4D0,
    built with the MSL flags cflags_ss_msl). The game's names for its functions: */
-#define __strtoul fn_8021DAA8
-#define __strtoull fn_8021DEBC
-#define strtoul fn_8021E364
-#define atoi fn_8021E40C
-#define __StringRead fn_8021C1FC
 
 #include "strtoul.h"
 #include <cctype>

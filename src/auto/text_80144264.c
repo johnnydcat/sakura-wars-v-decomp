@@ -111,7 +111,7 @@ extern s32 lbl_8056FFBC;
 
 M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
 
-f64 fn_80223EB0(f64);
+f64 ceil(f64);
 
 void fn_801BFED8(void *, s16);
 
@@ -660,7 +660,7 @@ s32 fn_801453A0(Obj80401200 *arg0, s16 arg1, s16 arg2, s8 arg3, s32 arg4, s16 ar
 #pragma cplusplus on
 extern "C" void fn_8014549C(const void *arg0, const void *arg1, s16 *arg2, s16 *arg3) {
 
-    f64 fn_80223EB0(f64);
+    f64 ceil(f64);
     s32 fn_80381544(f32);
     const void *hand;
     s32 mode;
@@ -686,9 +686,9 @@ extern "C" void fn_8014549C(const void *arg0, const void *arg1, s16 *arg2, s16 *
     f0 = f1 < f0 ? f1 : f0;
     f1 = ((Obj80406E20 *)obj)->f264 / f3;
     if (f1 < 0.0f) {
-        f1 = -(f32) fn_80223EB0(-f1);
+        f1 = -(f32) ceil(-f1);
     } else {
-        f1 = (f32) fn_80223EB0(f1);
+        f1 = (f32) ceil(f1);
     }
     *arg2 = fn_80381544(f1);
     hand = ((Obj80401200 *)arg0)->f34;
@@ -700,9 +700,9 @@ extern "C" void fn_8014549C(const void *arg0, const void *arg1, s16 *arg2, s16 *
     f1 = f1 > f0 ? f1 : f0;
     f1 = f1 / ((Obj80401200_f34 *)hand)->f74;
     if (f1 < 0.0f) {
-        f1 = -(f32) fn_80223EB0(-f1);
+        f1 = -(f32) ceil(-f1);
     } else {
-        f1 = (f32) fn_80223EB0(f1);
+        f1 = (f32) ceil(f1);
     }
     *arg3 = fn_80381544(f1);
 }

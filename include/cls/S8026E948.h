@@ -1,6 +1,6 @@
 #ifndef CLS_S8026E948_H
 #define CLS_S8026E948_H
-/* S8026E948: first parameter of fn_8026E948, fn_80272868, fn_80272D28, fn_80274EA8, fn_80274F40, fn_8027CC84 ... */
+/* S8026E948: first parameter of fn_8026E948, fn_80272868, SFD_SetErrFn, fn_80274EA8, fn_80274F40, SFD_Stop ... */
 #define S8026E948_MEMBERS \
     u8 p0[0x50]; \
     s32 f50; \

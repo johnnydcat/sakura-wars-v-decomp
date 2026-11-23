@@ -272,7 +272,7 @@ void *fn_800AC25C(Obj803EC1F8 *arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_80354900(u64);
+extern "C" void OSSleepTicks(u64);
 extern "C" s32 fn_803718D8(void *);
 extern "C" void *fn_800AC2D8(Obj803EC1F8 *arg0, s32 arg1) {
 
@@ -281,7 +281,7 @@ if(arg0!=NULL) {
 arg0->f10=lbl_803EC1F8;
 if(arg0->f4C==2) {
 while(fn_803718D8((void *)arg0->f40)==0)
-fn_80354900((s64)5 * ((*(u32 *)0x800000F8 / 4) / 1000));
+OSSleepTicks((s64)5 * ((*(u32 *)0x800000F8 / 4) / 1000));
 }
 if(arg0->f38!=0) fn_8000D82C(arg0->f38);
 p=(VTask *)arg0->f3C;
@@ -496,7 +496,7 @@ void fn_800AC6A4(Obj803EC1D8 *arg0) {
         }
         arg0->f114 = obj;
         while (fn_803718D8(arg0->f114) == 0) {
-            fn_80354900((s64)5 * ((*(u32 *)0x800000F8 / 4) / 1000));
+            OSSleepTicks((s64)5 * ((*(u32 *)0x800000F8 / 4) / 1000));
         }
         if (arg0->f118 != 0) {
             void *o;

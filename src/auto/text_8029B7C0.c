@@ -11,7 +11,7 @@
     u8 p54[0x44]; \
     u8 f98;
 typedef struct S_GetPriority_8029B7C0 { S_GetPriority_8029B7C0_MEMBERS } S_GetPriority_8029B7C0;
-/* S_initVoice_8029B7C0: first parameter of initVoice, fn_8029BE60, fn_8029C050, fn_8029C070, fn_8029C140 (merged: same object) */
+/* S_initVoice_8029B7C0: first parameter of initVoice, Init__Q44nw4r3snd6detail12EnvGeneratorFf, SetAttack__Q44nw4r3snd6detail12EnvGeneratorFi, SetHold__Q44nw4r3snd6detail12EnvGeneratorFi, SetRelease__Q44nw4r3snd6detail12EnvGeneratorFi (merged: same object) */
 #define S_initVoice_8029B7C0_MEMBERS \
     s32 f0; \
     f32 f4; \
@@ -22,13 +22,13 @@ typedef struct S_GetPriority_8029B7C0 { S_GetPriority_8029B7C0_MEMBERS } S_GetPr
     u8 p15[0x1]; \
     s16 f16;
 typedef struct S_initVoice_8029B7C0 { S_initVoice_8029B7C0_MEMBERS } S_initVoice_8029B7C0;
-/* S8029BB70: first parameter of fn_8029BB70 */
+/* S8029BB70: first parameter of LoadHeader__Q34nw4r3snd15DvdSoundArchiveFPvUl */
 #define S8029BB70_MEMBERS \
     u8 p0[0x120]; \
     u32 f120; \
     u32 f124;
 typedef struct S8029BB70 { S8029BB70_MEMBERS } S8029BB70;
-/* S8029BEF0: first parameter of fn_8029BEF0 */
+/* S8029BEF0: first parameter of Update__Q44nw4r3snd6detail12EnvGeneratorFi */
 #define S8029BEF0_MEMBERS \
     s32 f0; \
     f32 f4; \
@@ -40,7 +40,7 @@ typedef struct S8029BB70 { S8029BB70_MEMBERS } S8029BB70;
     u16 f16; \
     u16 f18;
 typedef struct S8029BEF0 { S8029BEF0_MEMBERS } S8029BEF0;
-/* S8029C130: first parameter of fn_8029C130 */
+/* S8029C130: first parameter of SetSustain__Q44nw4r3snd6detail12EnvGeneratorFi */
 #define S8029C130_MEMBERS \
     u8 p0[0x14]; \
     s8 f14;
@@ -75,7 +75,7 @@ typedef struct Obj804159E8_f4_2 Obj804159E8_f4_2;
     u8 unused;
 struct Obj804159E8_f4_2 { Obj804159E8_f4_2_MEMBERS };
 const volatile f32 VOLUME_INIT__Q44nw4r3snd6detail12EnvGenerator = -90.4f; /* nw4r::snd::detail::EnvGenerator::VOLUME_INIT */
-M2C_UNK fn_802B1960(s32, s32); /* C linkage for the C++ code below too */
+M2C_UNK Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(s32, s32); /* C linkage for the C++ code below too */
  /* C linkage: the game calls these symbols by these names */
 
 extern s8 lbl_80570188;
@@ -87,7 +87,7 @@ extern u8 lbl_8048BF18[12];
 #pragma cplusplus on
 
 extern "C" {
-void *fn_8029B4C0(void *,s32);
+void *__dt__Q44nw4r3snd6detail22DisposeCallbackManagerFv(void *,s32);
 s32 OSDisableInterrupts(void);
 M2C_UNK OSRestoreInterrupts(s32);
 M2C_UNK __register_global_object(void *,void *,void *);
@@ -128,11 +128,11 @@ extern "C" inline void UpdatePriorityObj(void *obj) { ((FxObj*)obj)->slot2(); }
 s32 DVDConvertPathToEntrynum(s32);
 
 void Seek__Q34nw4r2ut13DvdFileStreamFlUl(void *, s32, s32);
-void fn_802B2A70(void *, s32);
+void __ct__Q34nw4r2ut19DvdLockedFileStreamFl(void *, s32);
 extern void *lbl_80415980[];
 
 static inline void *MemStream_ctor(Obj80415980 *self, s32 handle, s32 base, s32 size) {
-    fn_802B2A70(self, handle);
+    __ct__Q34nw4r2ut19DvdLockedFileStreamFl(self, handle);
     self->f70 = base;
     self->f0 = (void *)lbl_80415980;
     self->f74 = size;
@@ -140,22 +140,22 @@ static inline void *MemStream_ctor(Obj80415980 *self, s32 handle, s32 base, s32 
     return self;
 }
 
-void *fn_8029B7C0(Obj804159E8 *arg0) {
-    M2C_UNK fn_802A2540(void *);
-    M2C_UNK fn_802A2BF0(void *);
+void *__ct__Q34nw4r3snd15DvdSoundArchiveFv(Obj804159E8 *arg0) {
+    M2C_UNK __ct__Q34nw4r3snd12SoundArchiveFv(void *);
+    M2C_UNK __ct__Q44nw4r3snd6detail22SoundArchiveFileReaderFv(void *);
     extern void *lbl_804159E8[];
 
-    fn_802A2540(arg0);
+    __ct__Q34nw4r3snd12SoundArchiveFv(arg0);
     arg0->f0 = (void *)lbl_804159E8;
-    fn_802A2BF0((u8 *) arg0 + 0x108);
+    __ct__Q44nw4r3snd6detail22SoundArchiveFileReaderFv((u8 *) arg0 + 0x108);
     arg0->f188 = 0;
     return arg0;
 }
 
-void *fn_8029B810(Obj804159E8 *arg0, s32 arg1) {
+void *__dt__Q34nw4r3snd15DvdSoundArchiveFv(Obj804159E8 *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
-    M2C_UNK fn_802A2570(void *, s32);
-    M2C_UNK fn_802A25E0(void *);
+    M2C_UNK __dt__Q34nw4r3snd12SoundArchiveFv(void *, s32);
+    M2C_UNK Shutdown__Q34nw4r3snd12SoundArchiveFv(void *);
     M2C_UNK DVDClose(void *);
     extern void *lbl_804159E8[];
 
@@ -165,8 +165,8 @@ void *fn_8029B810(Obj804159E8 *arg0, s32 arg1) {
             DVDClose((u8 *) arg0 + 0x14C);
             arg0->f188 = 0;
         }
-        fn_802A25E0(arg0);
-        fn_802A2570(arg0, 0);
+        Shutdown__Q34nw4r3snd12SoundArchiveFv(arg0);
+        __dt__Q34nw4r3snd12SoundArchiveFv(arg0, 0);
         if (arg1 > 0) {
             fn_8000D810(arg0);
         }
@@ -176,13 +176,13 @@ void *fn_8029B810(Obj804159E8 *arg0, s32 arg1) {
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-s32 fn_8029B8A0(S8029B8A0 *arg0, const char *arg1) {
+s32 Open__Q34nw4r3snd15DvdSoundArchiveFPCc(S8029B8A0 *arg0, const char *arg1) {
  s32 DVDConvertPathToEntrynum(s32);
  s32 DVDFastOpen(s32, void *);
  u32 DVDReadPrio(void *, void *, u32, u32, s32);
- void fn_802A2C20(void *, void *);
- void fn_802A25D0(void *, void *);
- void fn_802A2B70(void *, const char *);
+ void Init__Q44nw4r3snd6detail22SoundArchiveFileReaderFPCv(void *, void *);
+ void Setup__Q34nw4r3snd12SoundArchiveFPQ44nw4r3snd6detail22SoundArchiveFileReader(void *, void *);
+ void SetExternalFileRoot__Q34nw4r3snd12SoundArchiveFPCc(void *, const char *);
  void *strncpy(void *, const void *, u32);
  u32 strlen(const char *);
  char path[256];
@@ -197,8 +197,8 @@ s32 fn_8029B8A0(S8029B8A0 *arg0, const char *arg1) {
  aligned=(void *)(((u32)buffer+31)&~31);
  if(DVDReadPrio((u8 *)arg0+0x14C,aligned,0x40,0,2)!=0x40) ok=0;
  else {
- fn_802A2C20((u8 *)arg0+0x108,aligned);
- fn_802A25D0(arg0,(u8 *)arg0+0x108);
+ Init__Q44nw4r3snd6detail22SoundArchiveFileReaderFPCv((u8 *)arg0+0x108,aligned);
+ Setup__Q34nw4r3snd12SoundArchiveFPQ44nw4r3snd6detail22SoundArchiveFileReader(arg0,(u8 *)arg0+0x108);
  ok=1;
  }
  }
@@ -208,7 +208,7 @@ s32 fn_8029B8A0(S8029B8A0 *arg0, const char *arg1) {
  if(i>=256) return 0;
  strncpy(path,arg1,i);
  path[i]=0;
- fn_802A2B70(arg0,path);
+ SetExternalFileRoot__Q34nw4r3snd12SoundArchiveFPCc(arg0,path);
  break;
  }
  }
@@ -216,8 +216,8 @@ s32 fn_8029B8A0(S8029B8A0 *arg0, const char *arg1) {
 }
 #pragma global_optimizer reset
 
-void *fn_8029B9F0(Obj804159E8 *arg0, void *arg1, u32 arg2, s32 arg3, s32 arg4) {
-    M2C_UNK fn_802B2B00(void *, void *, s32);
+void *OpenStream__Q34nw4r3snd15DvdSoundArchiveCFPviUlUl(Obj804159E8 *arg0, void *arg1, u32 arg2, s32 arg3, s32 arg4) {
+    M2C_UNK __ct__Q34nw4r2ut19DvdLockedFileStreamFPC11DVDFileInfob(void *, void *, s32);
     void Seek__Q34nw4r2ut13DvdFileStreamFlUl(void *, s32, s32);
     extern void *lbl_80415980[];
 
@@ -228,7 +228,7 @@ void *fn_8029B9F0(Obj804159E8 *arg0, void *arg1, u32 arg2, s32 arg3, s32 arg4) {
         return NULL;
     }
     if (arg1 != NULL) {
-        fn_802B2B00(arg1, (u8 *) arg0 + 0x14C, 0);
+        __ct__Q34nw4r2ut19DvdLockedFileStreamFPC11DVDFileInfob(arg1, (u8 *) arg0 + 0x14C, 0);
         ((Obj80416020 *)arg1)->f70 = arg3;
         ((Obj80416020 *)arg1)->f0 = (void *)lbl_80415980;
         ((Obj80416020 *)arg1)->f74 = arg4;
@@ -237,7 +237,7 @@ void *fn_8029B9F0(Obj804159E8 *arg0, void *arg1, u32 arg2, s32 arg3, s32 arg4) {
     return arg1;
 }
 
-void *fn_8029BAA0(const void *arg0, void *arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+void *OpenExtStream__Q34nw4r3snd15DvdSoundArchiveCFPviPCcUlUl(const void *arg0, void *arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 handle;
     void *obj;
 
@@ -258,13 +258,13 @@ void *fn_8029BAA0(const void *arg0, void *arg1, u32 arg2, s32 arg3, s32 arg4, s3
     return obj;
 }
 
-s32 fn_8029BB60(void) {
+s32 detail_GetRequiredStreamBufferSize__Q34nw4r3snd15DvdSoundArchiveCFv(void) {
     return 0x78;
 }
 
-s32 fn_8029BB70(S8029BB70 *arg0, void *arg1, u32 arg2) {
+s32 LoadHeader__Q34nw4r3snd15DvdSoundArchiveFPvUl(S8029BB70 *arg0, void *arg1, u32 arg2) {
     u32 DVDReadPrio(void *, void *, u32, u32, s32);
-    void fn_802A2CD0(void *, void *, u32);
+    void SetInfoChunk__Q44nw4r3snd6detail22SoundArchiveFileReaderFPCvUl(void *, void *, u32);
     u32 size;
     u32 offset;
     u32 result;
@@ -278,12 +278,12 @@ s32 fn_8029BB70(S8029BB70 *arg0, void *arg1, u32 arg2) {
     if (result != size) {
         return 0;
     }
-    fn_802A2CD0((u8 *)arg0 + 0x108, arg1, size);
+    SetInfoChunk__Q44nw4r3snd6detail22SoundArchiveFileReaderFPCvUl((u8 *)arg0 + 0x108, arg1, size);
     return 1;
 }
 
-void fn_8029BC00(void *arg0, void *arg1, u32 arg2) {
-    void fn_802B2C30(void *, void *, u32);
+void Read__Q44nw4r3snd15DvdSoundArchive13DvdFileStreamFPvUl(void *arg0, void *arg1, u32 arg2) {
+    void Read__Q34nw4r2ut19DvdLockedFileStreamFPvUl(void *, void *, u32);
     u32 offset;
     u32 end;
 
@@ -292,10 +292,10 @@ void fn_8029BC00(void *arg0, void *arg1, u32 arg2) {
     if (offset + arg2 > end) {
         arg2 = (end - offset + 0x1F) & ~0x1F;
     }
-    fn_802B2C30(arg0, arg1, arg2);
+    Read__Q34nw4r2ut19DvdLockedFileStreamFPvUl(arg0, arg1, arg2);
 }
 
-void fn_8029BC30(Obj80415980 *arg0, s32 arg1, u32 arg2) {
+void Seek__Q44nw4r3snd15DvdSoundArchive13DvdFileStreamFlUl(Obj80415980 *arg0, s32 arg1, u32 arg2) {
     void Seek__Q34nw4r2ut13DvdFileStreamFlUl(void *, s32, s32);
 
     switch (arg2) {
@@ -319,77 +319,77 @@ void fn_8029BC30(Obj80415980 *arg0, s32 arg1, u32 arg2) {
     Seek__Q34nw4r2ut13DvdFileStreamFlUl(arg0, arg1, 0);
 }
 
-s32 fn_8029BCB0(void) {
+s32 GetBufferAlign__Q34nw4r2ut13DvdFileStreamCFv(void) {
     return 0x20;
 }
 
-s32 fn_8029BCC0(void) {
+s32 GetSizeAlign__Q34nw4r2ut13DvdFileStreamCFv(void) {
     return 0x20;
 }
 
-s32 fn_8029BCD0(void) {
+s32 GetOffsetAlign__Q34nw4r2ut13DvdFileStreamCFv(void) {
     return 4;
 }
 
-s32 fn_8029BCE0(void) {
+s32 CanCancel__Q34nw4r2ut13DvdFileStreamCFv(void) {
     return 1;
 }
 
-s32 fn_8029BCF0(void) {
+s32 CanWrite__Q34nw4r2ut13DvdFileStreamCFv(void) {
     return 0;
 }
 
-s32 fn_8029BD00(void) {
+s32 CanRead__Q34nw4r2ut13DvdFileStreamCFv(void) {
     return 1;
 }
 
-s32 fn_8029BD10(void) {
+s32 CanSeek__Q34nw4r2ut13DvdFileStreamCFv(void) {
     return 1;
 }
 
-u8 fn_8029BD20(Obj80416020 *arg0) {
+u8 IsBusy__Q34nw4r2ut13DvdFileStreamCFv(Obj80416020 *arg0) {
     return arg0->f6C;
 }
 
-s32 fn_8029BD30(void) {
+s32 CanAsync__Q34nw4r2ut19DvdLockedFileStreamCFv(void) {
     return 0;
 }
 
-s32 fn_8029BD40(void) {
+s32 PeekAsync__Q34nw4r2ut19DvdLockedFileStreamFPvUlPFlPQ34nw4r2ut8IOStreamPv_vPv(void) {
     return 0;
 }
 
-s32 fn_8029BD50(void) {
+s32 ReadAsync__Q34nw4r2ut19DvdLockedFileStreamFPvUlPFlPQ34nw4r2ut8IOStreamPv_vPv(void) {
     return 0;
 }
 
-M2C_UNK *fn_8029BD60(void) {
-    extern M2C_UNK lbl_80570200;
-    return &lbl_80570200;
+M2C_UNK *GetRuntimeTypeInfo__Q34nw4r2ut19DvdLockedFileStreamCFv(void) {
+    extern M2C_UNK typeInfo__Q34nw4r2ut19DvdLockedFileStream;
+    return &typeInfo__Q34nw4r2ut19DvdLockedFileStream;
 }
 
-s32 fn_8029BD70(Obj80415980 *arg0) {
+s32 GetSize__Q44nw4r3snd15DvdSoundArchive13DvdFileStreamCFv(Obj80415980 *arg0) {
     return arg0->f74;
 }
 
-s32 fn_8029BD80(Obj80415980 *arg0) {
+s32 Tell__Q44nw4r3snd15DvdSoundArchive13DvdFileStreamCFv(Obj80415980 *arg0) {
     return arg0->f18 - arg0->f70;
 }
 
-s32 fn_8029BD90(void) {
+s32 detail_GetWaveDataFileAddress__Q34nw4r3snd15DvdSoundArchiveCFUl(void) {
     return 0;
 }
 
-s32 fn_8029BDA0(void) {
+s32 detail_GetFileAddress__Q34nw4r3snd15DvdSoundArchiveCFUl(void) {
     return 0;
 }
 
-void *fn_8029BDB0(void *arg0, s32 arg1) {
-    M2C_UNK fn_802B2B90(void *, s32);
+void *__dt__Q44nw4r3snd15DvdSoundArchive13DvdFileStreamFv(void *arg0, s32 arg1) {
+    M2C_UNK __dt__Q34nw4r2ut19DvdLockedFileStreamFv(void *, s32);
     M2C_UNK fn_8000D810(void *);
 
     if (arg0 != NULL) {
-        fn_802B2B90(arg0, 0);
+        __dt__Q34nw4r2ut19DvdLockedFileStreamFv(arg0, 0);
         if (arg1 > 0) {
             fn_8000D810(arg0);
         }
@@ -451,13 +451,13 @@ static inline void initVoice(S_initVoice_8029B7C0 *arg0, f32 arg1) {
     arg0->f0 = 0;
 }
 
-void fn_8029BE10(void *arg0) {
+void __ct__Q44nw4r3snd6detail12EnvGeneratorFv(void *arg0) {
     extern const volatile f32 VOLUME_INIT__Q44nw4r3snd6detail12EnvGenerator; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 
     initVoice(arg0, VOLUME_INIT__Q44nw4r3snd6detail12EnvGenerator);
 }
 
-void fn_8029BE60(S_initVoice_8029B7C0 *arg0, f32 arg1) {
+void Init__Q44nw4r3snd6detail12EnvGeneratorFf(S_initVoice_8029B7C0 *arg0, f32 arg1) {
 
     arg0->f10 = lbl_803D5410[0x7F];
     arg0->f16 = 0;
@@ -468,13 +468,13 @@ void fn_8029BE60(S_initVoice_8029B7C0 *arg0, f32 arg1) {
     arg0->f0 = 0;
 }
 
-void fn_8029BEA0(T_fn_8029BEA0_arg0 *arg0, f32 farg0) {
+void Reset__Q44nw4r3snd6detail12EnvGeneratorFf(T_fn_8029BEA0_arg0 *arg0, f32 farg0) {
     
     arg0->f4 = 10.0f * farg0;
     arg0->f0 = 0;
 }
 
-f32 fn_8029BEC0(Obj804159E8 *arg0) {
+f32 GetValue__Q44nw4r3snd6detail12EnvGeneratorCFv(Obj804159E8 *arg0) {
 
     if (((s32) ((s32)arg0->f0) != 0) || (0.0f != arg0->f10)) {
         return M2C_FIELD(arg0, f32 *, 4) / 10.0f;
@@ -482,7 +482,7 @@ f32 fn_8029BEC0(Obj804159E8 *arg0) {
     return 0.0f;
 }
 
-void fn_8029BEF0(S8029BEF0 *arg0,s32 arg1){
+void Update__Q44nw4r3snd6detail12EnvGeneratorFi(S8029BEF0 *arg0,s32 arg1){
 
 f32 value,limit;
 s32 i;
@@ -522,19 +522,19 @@ break;
 }
 }
 
-void fn_8029C050(S_initVoice_8029B7C0 *arg0, s32 arg1) {
+void SetAttack__Q44nw4r3snd6detail12EnvGeneratorFi(S_initVoice_8029B7C0 *arg0, s32 arg1) {
     
     arg0->f10 = lbl_803D5410[arg1];
 }
 
-void fn_8029C070(S_initVoice_8029B7C0 *arg0, s32 arg1) {
+void SetHold__Q44nw4r3snd6detail12EnvGeneratorFi(S_initVoice_8029B7C0 *arg0, s32 arg1) {
     s32 temp_r0;
 
     temp_r0 = arg1 + 1;
     arg0->f16 = (s16) ((s32) (temp_r0 * temp_r0) / 4);
 }
 
-void fn_8029C090(void *arg0, s32 arg1)
+void SetDecay__Q44nw4r3snd6detail12EnvGeneratorFi(void *arg0, s32 arg1)
 {
 
   int new_var;
@@ -563,11 +563,11 @@ void fn_8029C090(void *arg0, s32 arg1)
   *((f32 *) (((char *) arg0) + 8)) = var_f0;
 }
 
-void fn_8029C130(S8029C130 *arg0, s8 arg1) {
+void SetSustain__Q44nw4r3snd6detail12EnvGeneratorFi(S8029C130 *arg0, s8 arg1) {
     arg0->f14 = arg1;
 }
 
-void fn_8029C140(S_initVoice_8029B7C0 *arg0, s32 arg1) {
+void SetRelease__Q44nw4r3snd6detail12EnvGeneratorFi(S_initVoice_8029B7C0 *arg0, s32 arg1) {
 
     s32 odd;
     f32 var_f0;
@@ -585,9 +585,9 @@ void fn_8029C140(S_initVoice_8029B7C0 *arg0, s32 arg1) {
     arg0->fC = var_f0;
 }
 void AttachExternalSoundPlayer__Q44nw4r3snd6detail10BasicSoundFPQ44nw4r3snd6detail19ExternalSoundPlayer(void*,void*);
-M2C_UNK fn_802B1930(s32,s32*,void*);
+M2C_UNK Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(s32,s32*,void*);
 
-s32 fn_8029C1E0(Obj804159E8 *arg0, void *arg1)
+s32 AppendSound__Q44nw4r3snd6detail19ExternalSoundPlayerFPQ44nw4r3snd6detail10BasicSound(Obj804159E8 *arg0, void *arg1)
 {
   u8 *node;
   u8 *new_var;
@@ -638,21 +638,21 @@ s32 fn_8029C1E0(Obj804159E8 *arg0, void *arg1)
   }
 
   pos = ((s32) arg0) + 4;
-  fn_802B1930((s32) arg0, &pos, ((u8 *) arg1) + 0x108);
+  Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode((s32) arg0, &pos, ((u8 *) arg1) + 0x108);
   AttachExternalSoundPlayer__Q44nw4r3snd6detail10BasicSoundFPQ44nw4r3snd6detail19ExternalSoundPlayer(arg1, arg0);
   OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
   return 1;
 }
 
-void fn_8029C390(s32 arg0, s32 arg1) {
-    M2C_UNK fn_802B1960(s32, s32);
+void RemoveSound__Q44nw4r3snd6detail19ExternalSoundPlayerFPQ44nw4r3snd6detail10BasicSound(s32 arg0, s32 arg1) {
+    M2C_UNK Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(s32, s32);
     M2C_UNK DetachExternalSoundPlayer__Q44nw4r3snd6detail10BasicSoundFPQ44nw4r3snd6detail19ExternalSoundPlayer(s32, s32);
 
-    fn_802B1960(arg0, arg1 + 0x108);
+    Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(arg0, arg1 + 0x108);
     DetachExternalSoundPlayer__Q44nw4r3snd6detail10BasicSoundFPQ44nw4r3snd6detail19ExternalSoundPlayer(arg1, arg0);
 }
 
-s32 fn_8029C3E0(Obj804159E8 *arg0, s32 arg1) {
+s32 detail_CanPlaySound__Q44nw4r3snd6detail19ExternalSoundPlayerFi(Obj804159E8 *arg0, s32 arg1) {
     u8 *node;
     s32 sum;
     u8 *best;
@@ -697,21 +697,21 @@ M2C_UNK OSUnlockMutex(s32);
 
 /* vtables of this file's classes */
 void CancelAsync__Q34nw4r2ut13DvdFileStreamFPFlPQ34nw4r2ut8IOStreamPv_vPv();
-void fn_802B22F0();
-void fn_802B2300();
-void fn_802B2BF0();
-void fn_802B2D10();
-void fn_802B2DF0();
+void Write__Q34nw4r2ut8IOStreamFPCvUl();
+void WriteAsync__Q34nw4r2ut8IOStreamFPCvUlPFlPQ34nw4r2ut8IOStreamPv_vPv();
+void Close__Q34nw4r2ut19DvdLockedFileStreamFv();
+void Peek__Q34nw4r2ut19DvdLockedFileStreamFPvUl();
+void Cancel__Q34nw4r2ut19DvdLockedFileStreamFv();
 void *lbl_80415980[26] = {
-    0, 0, &fn_8029BD60, &fn_8029BDB0,
-    &fn_802B2BF0, &fn_8029BC00, &fn_8029BD50, &fn_802B22F0,
-    &fn_802B2300, &fn_8029BD20, &fn_8029BD30, &fn_8029BD00,
-    &fn_8029BCF0, &fn_8029BCD0, &fn_8029BCC0, &fn_8029BCB0,
-    &fn_8029BD70, &fn_8029BC30, &fn_802B2DF0, &CancelAsync__Q34nw4r2ut13DvdFileStreamFPFlPQ34nw4r2ut8IOStreamPv_vPv,
-    &fn_8029BD10, &fn_8029BCE0, &fn_8029BD80, &fn_802B2D10,
-    &fn_8029BD40, 0
+    0, 0, &GetRuntimeTypeInfo__Q34nw4r2ut19DvdLockedFileStreamCFv, &__dt__Q44nw4r3snd15DvdSoundArchive13DvdFileStreamFv,
+    &Close__Q34nw4r2ut19DvdLockedFileStreamFv, &Read__Q44nw4r3snd15DvdSoundArchive13DvdFileStreamFPvUl, &ReadAsync__Q34nw4r2ut19DvdLockedFileStreamFPvUlPFlPQ34nw4r2ut8IOStreamPv_vPv, &Write__Q34nw4r2ut8IOStreamFPCvUl,
+    &WriteAsync__Q34nw4r2ut8IOStreamFPCvUlPFlPQ34nw4r2ut8IOStreamPv_vPv, &IsBusy__Q34nw4r2ut13DvdFileStreamCFv, &CanAsync__Q34nw4r2ut19DvdLockedFileStreamCFv, &CanRead__Q34nw4r2ut13DvdFileStreamCFv,
+    &CanWrite__Q34nw4r2ut13DvdFileStreamCFv, &GetOffsetAlign__Q34nw4r2ut13DvdFileStreamCFv, &GetSizeAlign__Q34nw4r2ut13DvdFileStreamCFv, &GetBufferAlign__Q34nw4r2ut13DvdFileStreamCFv,
+    &GetSize__Q44nw4r3snd15DvdSoundArchive13DvdFileStreamCFv, &Seek__Q44nw4r3snd15DvdSoundArchive13DvdFileStreamFlUl, &Cancel__Q34nw4r2ut19DvdLockedFileStreamFv, &CancelAsync__Q34nw4r2ut13DvdFileStreamFPFlPQ34nw4r2ut8IOStreamPv_vPv,
+    &CanSeek__Q34nw4r2ut13DvdFileStreamCFv, &CanCancel__Q34nw4r2ut13DvdFileStreamCFv, &Tell__Q44nw4r3snd15DvdSoundArchive13DvdFileStreamCFv, &Peek__Q34nw4r2ut19DvdLockedFileStreamFPvUl,
+    &PeekAsync__Q34nw4r2ut19DvdLockedFileStreamFPvUlPFlPQ34nw4r2ut8IOStreamPv_vPv, 0
 };  /* 0x80415980 size 0x68 */
 void *lbl_804159E8[8] = {
-    0, 0, &fn_8029B810, &fn_8029BDA0,
-    &fn_8029BD90, &fn_8029BB60, &fn_8029B9F0, &fn_8029BAA0
+    0, 0, &__dt__Q34nw4r3snd15DvdSoundArchiveFv, &detail_GetFileAddress__Q34nw4r3snd15DvdSoundArchiveCFUl,
+    &detail_GetWaveDataFileAddress__Q34nw4r3snd15DvdSoundArchiveCFUl, &detail_GetRequiredStreamBufferSize__Q34nw4r3snd15DvdSoundArchiveCFv, &OpenStream__Q34nw4r3snd15DvdSoundArchiveCFPviUlUl, &OpenExtStream__Q34nw4r3snd15DvdSoundArchiveCFPviPCcUlUl
 };  /* 0x804159E8 size 0x20 */

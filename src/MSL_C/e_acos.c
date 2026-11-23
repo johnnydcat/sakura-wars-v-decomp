@@ -1,6 +1,4 @@
 /* Wii SDK: from the Wii Sports decomp (doldecomp/ogws, CC0), built like e_pow.c; the game's name for its function: */
-#define __ieee754_acos fn_802209A4
-#define sqrt fn_802247DC
 
 /* @(#)e_acos.c 1.3 95/01/18 */
 /*

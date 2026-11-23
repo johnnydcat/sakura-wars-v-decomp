@@ -1,6 +1,6 @@
 #ifndef CLS_OBJ80416020_H
 #define CLS_OBJ80416020_H
-/* Obj80416020: vtable lbl_80416020 (auto/text_802B2A6C.c); ctor/dtor fn_802B2A70, fn_802B2B00 */
+/* Obj80416020: vtable __vt__Q34nw4r2ut19DvdLockedFileStream (auto/text_802B2A6C.c); ctor/dtor __ct__Q34nw4r2ut19DvdLockedFileStreamFl, __ct__Q34nw4r2ut19DvdLockedFileStreamFPC11DVDFileInfob */
 #define Obj80416020_MEMBERS \
     u8 *f0; \
     u8 p4[0x14]; \

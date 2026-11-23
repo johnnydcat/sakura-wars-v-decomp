@@ -31,12 +31,12 @@ s32 fn_8039AA1C(const s32 *arg0) {
 void *fn_8039C840(void);
 f32 fn_8039C84C(void);
 f32 fn_8039C854(void);
-s32 fn_80314B80(u16,u16,s32,u8,s32);
+s32 GXGetTexBufferSize(u16,u16,s32,u8,s32);
 extern u8 lbl_8056EAF0[720];
 u8 *base; T_fn_8039AA1C_rmode *rmode; s32 size;
 rmode=fn_8039C840();base=lbl_8056EAF0;
 ((T_lbl_8056EAF0 *)base)->f8=6;
-((T_lbl_8056EAF0 *)base)->fC=fn_80314B80(fn_8039C84C(),fn_8039C854(),((T_lbl_8056EAF0 *)base)->f8,0,0);
+((T_lbl_8056EAF0 *)base)->fC=GXGetTexBufferSize(fn_8039C84C(),fn_8039C854(),((T_lbl_8056EAF0 *)base)->f8,0,0);
 size=((T_lbl_8056EAF0 *)base)->fC;
 size += ((rmode->f4+0xF)&0xFFF0)*rmode->f8*4;
 size += arg0[1];
@@ -131,9 +131,9 @@ void fn_8039AC5C(u32 arg0) {
 void fn_8039ACBC(s32 arg0) {
     M2C_UNK fn_8039B318();
     M2C_UNK GXCopyDisp(s32, s32);
-    void fn_80316A50(s32, s32, s32);
+    void GXSetZMode(s32, s32, s32);
     M2C_UNK fn_803865B8();
-    M2C_UNK fn_80313320();
+    M2C_UNK GXDrawDone();
     M2C_UNK VISetBlack(s32);
     M2C_UNK VISetNextFrameBuffer(s32);
     M2C_UNK VIFlush();
@@ -156,9 +156,9 @@ void fn_8039ACBC(s32 arg0) {
     p[4] = zero;
     fn_803A0560();
     GXCopyDisp(p[p[2]], 0);
-    fn_80316A50(1, 7, 1);
+    GXSetZMode(1, 7, 1);
     fn_803865B8();
-    fn_80313320();
+    GXDrawDone();
     if (lbl_80570BB4 != 0) {
         VISetBlack(0);
         lbl_80570BB4 = zero;

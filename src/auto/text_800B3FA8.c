@@ -410,7 +410,7 @@ void fn_800B469C(Obj803EC3F8 *arg0, u32 arg1) {
 
 s32 fn_800B4718(Obj803EC3F8 *arg0) {
     s32 fn_80381544(f32);
-    s32 fn_8021E40C(s32);
+    s32 atoi(s32);
 
     switch (((s32)arg0->f4)) {
     case 1:
@@ -418,14 +418,14 @@ s32 fn_800B4718(Obj803EC3F8 *arg0) {
     case 2:
         return fn_80381544(((T_fn_800B4718_arg0 *)arg0)->f0);
     case 3:
-        return fn_8021E40C(arg0->f0);
+        return atoi(arg0->f0);
     default:
         return 0;
     }
 }
 
 f32 fn_800B4758(Obj803EC3F8 *arg0) {
-    f64 fn_8021DA4C(s32);
+    f64 atof(s32);
     f32 fn_80381560(s32);
     extern const f32 lbl_80571DC8;
 
@@ -435,7 +435,7 @@ f32 fn_800B4758(Obj803EC3F8 *arg0) {
     case 2:
         return ((T_fn_800B4718_arg0 *)arg0)->f0;
     case 3:
-        return fn_8021DA4C(arg0->f0);
+        return atof(arg0->f0);
     default:
         return lbl_80571DC8;
     }
@@ -452,7 +452,7 @@ s32 fn_800B47D8(Obj803EC3F8 *arg0, Obj803EC3F8 *arg1) {
     s32 fn_800B4718(Obj803EC3F8 *);
     f32 fn_800B4758(Obj803EC3F8 *);
     s32 fn_800B47BC(Obj803EC3F8 *);
-    s32 fn_8021C530(void *, void *);
+    s32 strcmp(void *, void *);
     f32 temp_f31;
     f32 temp_f1;
     s32 temp_r31;
@@ -464,7 +464,7 @@ s32 fn_800B47D8(Obj803EC3F8 *arg0, Obj803EC3F8 *arg1) {
         return temp_f1 == temp_f31;
     }
     if (((s32)arg0->f4) == 3 && ((s32)arg1->f4) == 3) {
-        return fn_8021C530((void *) arg0->f0, (void *) fn_800B47BC(arg1)) == 0;
+        return strcmp((void *) arg0->f0, (void *) fn_800B47BC(arg1)) == 0;
     }
     if (((s32)arg0->f4) != 0) {
         temp_r31 = fn_800B4718((Obj803EC3F8 *)((s32) arg1));

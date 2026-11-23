@@ -1,7 +1,7 @@
 /* Functions from 0x80293760 to 0x80294920, a part of text_802932CC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S80293AE0: first parameter of fn_80293AE0 */
+/* S80293AE0: first parameter of Init__Q44nw4r3snd6detail9AxManagerFv */
 #define S80293AE0_MEMBERS \
     u8 p0[0x4]; \
     void *f4; \
@@ -9,7 +9,7 @@
     s32 f14; \
     u8 f18;
 typedef struct S80293AE0 { S80293AE0_MEMBERS } S80293AE0;
-/* S80293C80: first parameter of fn_80293C80, fn_802945E0; merged with 1 other struct of this unit with a compatible layout (s52) */
+/* S80293C80: first parameter of Update__Q44nw4r3snd6detail9AxManagerFv, ShutdownEffect__Q44nw4r3snd6detail9AxManagerFQ34nw4r3snd6AuxBus; merged with 1 other struct of this unit with a compatible layout (s52) */
 #define S80293C80_MEMBERS \
     u8 p0[0x2C]; \
     f32 f2C; \
@@ -36,18 +36,18 @@ typedef struct S80293AE0 { S80293AE0_MEMBERS } S80293AE0;
     s32 fF8; \
     s32 fFC;
 typedef struct S80293C80 { S80293C80_MEMBERS } S80293C80;
-/* S80294050: first parameter of fn_80294050 */
+/* S80294050: first parameter of GetZeroBufferAddress__Q44nw4r3snd6detail9AxManagerFv */
 #define S80294050_MEMBERS \
     u8 p0[0x4]; \
     s32 f4;
 typedef struct S80294050 { S80294050_MEMBERS } S80294050;
-/* S80294130: first parameter of fn_80294130 */
+/* S80294130: first parameter of SetOutputMode__Q44nw4r3snd6detail9AxManagerFQ34nw4r3snd10OutputMode */
 #define S80294130_MEMBERS \
     s32 f0; \
     u8 p4[0xF8]; \
     s32 fFC;
 typedef struct S80294130 { S80294130_MEMBERS } S80294130;
-/* S80294250: first parameter of fn_80294250 */
+/* S80294250: first parameter of SetMasterVolume__Q44nw4r3snd6detail9AxManagerFfi */
 #define S80294250_MEMBERS \
     u8 p0[0x1C]; \
     f32 f1C; \
@@ -211,11 +211,11 @@ void fn_80293970(void *arg0) {
 }
 
 void *fn_80293990(void *arg0, s32 arg1) {
-    M2C_UNK fn_802B1800(void *, s32);
+    M2C_UNK __dt__Q44nw4r2ut6detail12LinkListImplFv(void *, s32);
     M2C_UNK fn_8000D810(void *);
 
     if (arg0 != NULL) {
-        fn_802B1800(arg0, 0);
+        __dt__Q44nw4r2ut6detail12LinkListImplFv(arg0, 0);
         if (arg1 > 0) {
             fn_8000D810(arg0);
         }
@@ -223,30 +223,30 @@ void *fn_80293990(void *arg0, s32 arg1) {
     return arg0;
 }
 
-u8 *fn_802939F0(void) {
+u8 *GetInstance__Q44nw4r3snd6detail9AxManagerFv(void) {
     M2C_UNK __register_global_object(void *, void *, void *);
     M2C_UNK fn_80293760(void *);
-    M2C_UNK fn_80293A60();
+    M2C_UNK __dt__Q44nw4r3snd6detail9AxManagerFv();
     if (lbl_8057016C == 0) {
         fn_80293760(lbl_8048BDB0);
-        __register_global_object(lbl_8048BDB0, fn_80293A60, lbl_8048BDA0);
+        __register_global_object(lbl_8048BDB0, __dt__Q44nw4r3snd6detail9AxManagerFv, lbl_8048BDA0);
         lbl_8057016C = 1;
     }
     return lbl_8048BDB0;
 }
 
-M2C_UNK fn_80293A60(s32 arg0, s32 arg1);
-M2C_UNK fn_80293A60(s32 arg0, s32 arg1) {
+M2C_UNK __dt__Q44nw4r3snd6detail9AxManagerFv(s32 arg0, s32 arg1);
+M2C_UNK __dt__Q44nw4r3snd6detail9AxManagerFv(s32 arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
-    M2C_UNK fn_80215728(void *, void *(*)(void *, s32), s32, s32);
-    M2C_UNK fn_802B1800(void *, s32);
+    M2C_UNK __destroy_arr(void *, void *(*)(void *, s32), s32, s32);
+    M2C_UNK __dt__Q44nw4r2ut6detail12LinkListImplFv(void *, s32);
     void *temp_r3;
 
     if (arg0 != 0) {
-        fn_80215728((void *) (arg0 + 0xB4), fn_80293990, 0xC, 3);
+        __destroy_arr((void *) (arg0 + 0xB4), fn_80293990, 0xC, 3);
         temp_r3 = (void *) (arg0 + 8);
         if (temp_r3 != NULL) {
-            fn_802B1800(temp_r3, 0);
+            __dt__Q44nw4r2ut6detail12LinkListImplFv(temp_r3, 0);
         }
         if (arg1 > 0) {
             fn_8000D810((void *) arg0);
@@ -255,7 +255,7 @@ M2C_UNK fn_80293A60(s32 arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_80293AE0(S80293AE0 *arg0) {
+void Init__Q44nw4r3snd6detail9AxManagerFv(S80293AE0 *arg0) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
@@ -266,8 +266,8 @@ void fn_80293AE0(S80293AE0 *arg0) {
     void AXRegisterAuxACallback(s32, s32);
     void AXRegisterAuxBCallback(s32, s32);
     void AXRegisterAuxCCallback(s32, s32);
-    s32 fn_8035C5D0(s32);
-    void fn_80294320(void);
+    s32 AXRegisterCallback(s32);
+    void AxCallbackFunc__Q44nw4r3snd6detail9AxManagerFv(void);
     s32 sp8;
     s32 *p;
 
@@ -283,7 +283,7 @@ void fn_80293AE0(S80293AE0 *arg0) {
         AXRegisterAuxACallback(0, 0);
         AXRegisterAuxBCallback(0, 0);
         AXRegisterAuxCCallback(0, 0);
-        arg0->f14 = fn_8035C5D0((s32) fn_80294320);
+        arg0->f14 = AXRegisterCallback((s32) AxCallbackFunc__Q44nw4r3snd6detail9AxManagerFv);
         memset(sBiquadFilterCallbackTable__Q44nw4r3snd6detail9AxManager, 0, 0x200);
         M2C_FIELD(sBiquadFilterCallbackTable__Q44nw4r3snd6detail9AxManager, void **, 4) = &lbl_80570158;
         M2C_FIELD(sBiquadFilterCallbackTable__Q44nw4r3snd6detail9AxManager, void **, 8) = &lbl_8057015C;
@@ -297,7 +297,7 @@ void fn_80293AE0(S80293AE0 *arg0) {
     }
 }
 
-f32 fn_80293C10(const u8 *arg0) {
+f32 GetOutputVolume__Q44nw4r3snd6detail9AxManagerCFv(const u8 *arg0) {
     s32 max = *(const s32 *)(arg0 + 0x24);
     s32 cur = *(const s32 *)(arg0 + 0x28);
     if (cur >= max) {
@@ -306,9 +306,9 @@ f32 fn_80293C10(const u8 *arg0) {
     return *(const f32 *)(arg0 + 0x1C) + ((f32)cur * (*(const f32 *)(arg0 + 0x20) - *(const f32 *)(arg0 + 0x1C))) / (f32)max;
 }
 
-void fn_80293C80(void *arg0){
-void fn_802945E0(S80293C80 *,s32);void *fn_802AF000(void);M2C_UNK fn_802AF640(void*,s32);
-void fn_8035BE80(u16);void fn_8035BEA0(u16);void fn_8035BEB0(u16);void fn_8035BEC0(u16);
+void Update__Q44nw4r3snd6detail9AxManagerFv(void *arg0){
+void ShutdownEffect__Q44nw4r3snd6detail9AxManagerFQ34nw4r3snd6AuxBus(S80293C80 *,s32);void *GetInstance__Q44nw4r3snd6detail12VoiceManagerFv(void);M2C_UNK UpdateAllVoicesSync__Q44nw4r3snd6detail12VoiceManagerFUl(void*,s32);
+void AXSetMasterVolume(u16);void AXSetAuxAReturnVolume(u16);void AXSetAuxBReturnVolume(u16);void AXSetAuxCReturnVolume(u16);
 
 f32 scale=32768.0f,lo=0.0f,hi=1.0f;
 u8 *p;s32 i,changed,max,cur,volume;f32 v,w,total;
@@ -316,7 +316,7 @@ for(i=0,p=arg0;i<3;i++,p+=16){
 changed=0;
 if(!FadeDone80293C80((Fade80294480 *)((u8 *)p+132))){AdvanceFade80293C80((Fade80294480 *)((u8 *)p+132));changed=1;}
 if(!FadeDone80293C80((Fade80294480 *)((u8 *)p+84))){AdvanceFade80293C80((Fade80294480 *)((u8 *)p+84));
-if(((S80293C80 *)p)->f60>=((S80293C80 *)p)->f5C)fn_802945E0(arg0,i);
+if(((S80293C80 *)p)->f60>=((S80293C80 *)p)->f5C)ShutdownEffect__Q44nw4r3snd6detail9AxManagerFQ34nw4r3snd6AuxBus(arg0,i);
 changed=1;}
 if(changed){
 total=1.0f;
@@ -329,9 +329,9 @@ if(cur>=max)v=((S80293C80 *)p)->f58;
 else v=((S80293C80 *)p)->f54+(f32)cur*(((S80293C80 *)p)->f58-((S80293C80 *)p)->f54)/(f32)max;if(v>hi)v=hi;else if(v<lo)v=lo;
 total*=v;
 volume=(s32)(scale*total);
-switch(i){case 0:fn_8035BEA0((u16)volume);break;case 1:fn_8035BEB0((u16)volume);break;case 2:fn_8035BEC0((u16)volume);break;}
+switch(i){case 0:AXSetAuxAReturnVolume((u16)volume);break;case 1:AXSetAuxBReturnVolume((u16)volume);break;case 2:AXSetAuxCReturnVolume((u16)volume);break;}
 }}
-if(!FadeDone80293C80((Fade80294480 *)((u8 *)arg0+28))){AdvanceFade80293C80((Fade80294480 *)((u8 *)arg0+28));fn_802AF640(fn_802AF000(),8);}
+if(!FadeDone80293C80((Fade80294480 *)((u8 *)arg0+28))){AdvanceFade80293C80((Fade80294480 *)((u8 *)arg0+28));UpdateAllVoicesSync__Q44nw4r3snd6detail12VoiceManagerFUl(GetInstance__Q44nw4r3snd6detail12VoiceManagerFv(),8);}
 if(!FadeDone80293C80((Fade80294480 *)((u8 *)arg0+60))){AdvanceFade80293C80((Fade80294480 *)((u8 *)arg0+60));}
 if(!FadeDone80293C80((Fade80294480 *)((u8 *)arg0+44))){AdvanceFade80293C80((Fade80294480 *)((u8 *)arg0+44));}
 max=((S80293C80 *)arg0)->f34;cur=((S80293C80 *)arg0)->f38;
@@ -342,46 +342,46 @@ if(cur>=max)v=((S80293C80 *)arg0)->f40;
 else v=((S80293C80 *)arg0)->f3C+(f32)cur*(((S80293C80 *)arg0)->f40-((S80293C80 *)arg0)->f3C)/(f32)max;
 v=w*v;
 w=ClampFade80293C80(v);
-fn_8035BE80((u16)(32768.0f*w));
+AXSetMasterVolume((u16)(32768.0f*w));
 }
 
-s32 fn_80294050(S80294050 *arg0) {
+s32 GetZeroBufferAddress__Q44nw4r3snd6detail9AxManagerFv(S80294050 *arg0) {
     return arg0->f4;
 }
 
-void fn_80294060(s32 arg0, s32 *arg1, s32 arg2) {
+void RegisterCallback__Q44nw4r3snd6detail9AxManagerFPQ54nw4r3snd6detail9AxManager16CallbackListNodePFv_v(s32 arg0, s32 *arg1, s32 arg2) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
-    M2C_UNK fn_802B1930(s32, s32 *, s32 *);
+    M2C_UNK Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(s32, s32 *, s32 *);
     s32 sp8;
     s32 level;
 
     level = OSDisableInterrupts();
     arg1[2] = arg2;
     sp8 = arg0 + 0xC;
-    fn_802B1930(arg0 + 8, &sp8, arg1);
+    Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(arg0 + 8, &sp8, arg1);
     OSRestoreInterrupts(level);
 }
 
-void fn_802940D0(s32 arg0, s32 arg1) {
+void UnregisterCallback__Q44nw4r3snd6detail9AxManagerFPQ54nw4r3snd6detail9AxManager16CallbackListNode(s32 arg0, s32 arg1) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
-    M2C_UNK fn_802B1960(s32, s32);
+    M2C_UNK Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(s32, s32);
     s32 temp_r31;
 
     temp_r31 = OSDisableInterrupts();
-    fn_802B1960(arg0 + 8, arg1);
+    Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(arg0 + 8, arg1);
     OSRestoreInterrupts(temp_r31);
 }
 
-void fn_80294130(S80294130 *arg0,s32 arg1) {
+void SetOutputMode__Q44nw4r3snd6detail9AxManagerFQ34nw4r3snd10OutputMode(S80294130 *arg0,s32 arg1) {
 s32 OSDisableInterrupts(); M2C_UNK OSRestoreInterrupts(s32);
-void fn_8035BE40(s32); void *fn_802AF000(void); M2C_UNK fn_802AF640(void *,s32);
+void AXSetMode(s32); void *GetInstance__Q44nw4r3snd6detail12VoiceManagerFv(void); M2C_UNK UpdateAllVoicesSync__Q44nw4r3snd6detail12VoiceManagerFUl(void *,s32);
 s32 irq; void *node; void *end; char *list; s32 i;
 if(arg0->f0!=arg1){
 irq=OSDisableInterrupts(); arg0->f0=arg1;
-switch(arg1){case 0: fn_8035BE40(0); break; case 1: fn_8035BE40(1); break; case 2: fn_8035BE40(2); break; case 3: fn_8035BE40(0); break;}
-fn_802AF640(fn_802AF000(),0x10);
+switch(arg1){case 0: AXSetMode(0); break; case 1: AXSetMode(1); break; case 2: AXSetMode(2); break; case 3: AXSetMode(0); break;}
+UpdateAllVoicesSync__Q44nw4r3snd6detail12VoiceManagerFUl(GetInstance__Q44nw4r3snd6detail12VoiceManagerFv(),0x10);
 list=(char *)arg0+0xB4;
 for(i=0;i<3;i++,list+=12){
 node=((T_fn_80294130_list *)list)->f4; end=list+4;
@@ -392,49 +392,49 @@ OSRestoreInterrupts(irq);
 }
 }
 
-s32 fn_80294240(s32 *arg0) {
+s32 GetOutputMode__Q44nw4r3snd6detail9AxManagerFv(s32 *arg0) {
     return *arg0;
 }
 
-void fn_80294250(void *arg0, s32 arg1, f32 arg2) {
-    void *fn_802AF000(void);
-    M2C_UNK fn_802AF640(void *, s32);
+void SetMasterVolume__Q44nw4r3snd6detail9AxManagerFfi(void *arg0, s32 arg1, f32 arg2) {
+    void *GetInstance__Q44nw4r3snd6detail12VoiceManagerFv(void);
+    M2C_UNK UpdateAllVoicesSync__Q44nw4r3snd6detail12VoiceManagerFUl(void *, s32);
 
     if (arg2 < 0.0f) {
         arg2 = 0.0f;
     }
-    ((S80294250 *)arg0)->f1C = fn_80293C10(arg0);
+    ((S80294250 *)arg0)->f1C = GetOutputVolume__Q44nw4r3snd6detail9AxManagerCFv(arg0);
     ((S80294250 *)arg0)->f20 = arg2;
     ((S80294250 *)arg0)->f24 = (arg1 + 2) / 3;
     ((S80294250 *)arg0)->f28 = 0;
     if (arg1 == 0) {
-        fn_802AF640(fn_802AF000(), 8);
+        UpdateAllVoicesSync__Q44nw4r3snd6detail12VoiceManagerFUl(GetInstance__Q44nw4r3snd6detail12VoiceManagerFv(), 8);
     }
 }
 
-void fn_80294320(void);
-void fn_80294320(void) {
+void AxCallbackFunc__Q44nw4r3snd6detail9AxManagerFv(void);
+void AxCallbackFunc__Q44nw4r3snd6detail9AxManagerFv(void) {
 struct It { void *p; } it;
 void *p; void *cur;
-p=fn_802939F0();
+p=GetInstance__Q44nw4r3snd6detail9AxManagerFv();
 it=*(struct It *)((u8 *)p+0xC);
-while(it.p!=(void *)(fn_802939F0()+0xC)){
+while(it.p!=(void *)(GetInstance__Q44nw4r3snd6detail9AxManagerFv()+0xC)){
 cur=it.p; it=*(struct It *)it.p;
 M2C_FIELD(cur,void (**)(void *),8)(cur);
 }
-if(M2C_FIELD(fn_802939F0(),void (**)(void *),0x14)!=NULL){
-p=fn_802939F0();
+if(M2C_FIELD(GetInstance__Q44nw4r3snd6detail9AxManagerFv(),void (**)(void *),0x14)!=NULL){
+p=GetInstance__Q44nw4r3snd6detail9AxManagerFv();
 M2C_FIELD(p,void (**)(void *),0x14)(p);
 }
 }
 
-void fn_80294480(void *arg0,s32 arg1,s32 arg2) {
+void ClearEffect__Q44nw4r3snd6detail9AxManagerFQ34nw4r3snd6AuxBusi(void *arg0,s32 arg1,s32 arg2) {
 
-void fn_802945E0(S80293C80 *,s32);
+void ShutdownEffect__Q44nw4r3snd6detail9AxManagerFQ34nw4r3snd6AuxBus(S80293C80 *,s32);
 Fade80294480 *p;
 f32 v;
 if(arg2==0) {
-fn_802945E0(arg0,arg1);
+ShutdownEffect__Q44nw4r3snd6detail9AxManagerFQ34nw4r3snd6AuxBus(arg0,arg1);
 p=&((Fade80294480 *)((u8 *)arg0+0x54))[arg1];
 if(p->cur < p->max) {
 s32 max=p->max; s32 cur=p->cur;
@@ -450,11 +450,11 @@ p->start=v; p->end=0.0f; p->max=(arg2+2)/3; p->cur=0;
 }
 }
 
-void fn_802945E0(S80293C80 *arg0, s32 arg1);
-void fn_802945E0(S80293C80 *arg0, s32 arg1) {
+void ShutdownEffect__Q44nw4r3snd6detail9AxManagerFQ34nw4r3snd6AuxBus(S80293C80 *arg0, s32 arg1);
+void ShutdownEffect__Q44nw4r3snd6detail9AxManagerFQ34nw4r3snd6AuxBus(S80293C80 *arg0, s32 arg1) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
-    void fn_802B18E0(void *);
+    void Clear__Q44nw4r2ut6detail12LinkListImplFv(void *);
     void AXRegisterAuxACallback(s32, s32);
     void AXRegisterAuxBCallback(s32, s32);
     void AXRegisterAuxCCallback(s32, s32);
@@ -473,7 +473,7 @@ void fn_802945E0(S80293C80 *arg0, s32 arg1) {
     for (node = ((S802B18E0 *)list)->f4; node != end; node = ((S802B18E0_f4 *)node)->f0) {
         ListObj802945_release((u8 *) node - 4);
     }
-    fn_802B18E0(list);
+    Clear__Q44nw4r2ut6detail12LinkListImplFv(list);
     switch (arg1) {
     case 0:
         AXRegisterAuxACallback(0, 0);
@@ -491,9 +491,9 @@ void fn_802945E0(S80293C80 *arg0, s32 arg1) {
     OSRestoreInterrupts(irq);
 }
 
-void fn_802946E0(void *arg0) {
-    s32 fn_802D3430(s32);
-    void fn_802947B0(void);
+void PrepareReset__Q44nw4r3snd6detail9AxManagerFv(void *arg0) {
+    s32 AIRegisterDMACallback(s32);
+    void AiDmaCallbackFunc__Q44nw4r3snd6detail9AxManagerFv(void);
 
     if (((S80293C80 *)arg0)->f4C == 0) {
         ((S80293C80 *)arg0)->f3C = fn_lerpCurrent3C(arg0);
@@ -501,30 +501,30 @@ void fn_802946E0(void *arg0) {
         ((S80293C80 *)arg0)->f44 = 3;
         ((S80293C80 *)arg0)->f48 = 0;
         ((S80293C80 *)arg0)->f50 = -1;
-        ((S80293C80 *)arg0)->f4C = fn_802D3430((s32)fn_802947B0);
+        ((S80293C80 *)arg0)->f4C = AIRegisterDMACallback((s32)AiDmaCallbackFunc__Q44nw4r3snd6detail9AxManagerFv);
     }
 }
 
-void fn_802947B0(void);
-void fn_802947B0(void) {
+void AiDmaCallbackFunc__Q44nw4r3snd6detail9AxManagerFv(void);
+void AiDmaCallbackFunc__Q44nw4r3snd6detail9AxManagerFv(void) {
     M2C_UNK __register_global_object(void *, void *, void *);
     M2C_UNK fn_80293760(void *);
-    M2C_UNK fn_80293A60();
-    M2C_UNK fn_8035DAD0(M2C_UNK);
+    M2C_UNK __dt__Q44nw4r3snd6detail9AxManagerFv();
+    M2C_UNK AXSetMaxDspCycles(M2C_UNK);
     f32 var_f1;
     
     u8 *p;
 
     if (!lbl_8057016C) {
         fn_80293760(lbl_8048BDB0);
-        __register_global_object(lbl_8048BDB0, fn_80293A60, lbl_8048BDA0);
+        __register_global_object(lbl_8048BDB0, __dt__Q44nw4r3snd6detail9AxManagerFv, lbl_8048BDA0);
         lbl_8057016C = 1;
     }
     p = lbl_8048BDB0;
     M2C_FIELD(p, M2C_UNK (**)(), 0x4C)();
     if (lbl_8057016D) {
         if (((T_lbl_8048BDB0 *)p)->f50 < 0) {
-            fn_8035DAD0(0);
+            AXSetMaxDspCycles(0);
             ((T_lbl_8048BDB0 *)p)->f50 = 6;
         }
     } else {
@@ -540,11 +540,11 @@ void fn_802947B0(void) {
 
 /* ---- the static initializer (fn_802948E0, .ctors) at the end of this file: it fills this file's .sbss pointers */
 
-extern u8 lbl_80415930[16];
-extern u8 lbl_80415940[16];
-extern u8 lbl_80415950[16];
-extern u8 lbl_80415960[16];
-extern u8 lbl_80415970[16];
+extern u8 __vt__Q44nw4r3snd6detail19BiquadFilterBpf2048[16];
+extern u8 __vt__Q44nw4r3snd6detail19BiquadFilterBpf1024[16];
+extern u8 __vt__Q44nw4r3snd6detail18BiquadFilterBpf512[16];
+extern u8 __vt__Q44nw4r3snd6detail15BiquadFilterHpf[16];
+extern u8 __vt__Q44nw4r3snd6detail15BiquadFilterLpf[16];
 extern void *lbl_80570158;
 extern void *lbl_8057015C;
 extern void *lbl_80570160;
@@ -552,11 +552,11 @@ extern void *lbl_80570164;
 extern void *lbl_80570168;
 
 void fn_802948E0(void) {
-    lbl_80570158 = lbl_80415970;
-    lbl_8057015C = lbl_80415960;
-    lbl_80570160 = lbl_80415950;
-    lbl_80570164 = lbl_80415940;
-    lbl_80570168 = lbl_80415930;
+    lbl_80570158 = __vt__Q44nw4r3snd6detail15BiquadFilterLpf;
+    lbl_8057015C = __vt__Q44nw4r3snd6detail15BiquadFilterHpf;
+    lbl_80570160 = __vt__Q44nw4r3snd6detail18BiquadFilterBpf512;
+    lbl_80570164 = __vt__Q44nw4r3snd6detail19BiquadFilterBpf1024;
+    lbl_80570168 = __vt__Q44nw4r3snd6detail19BiquadFilterBpf2048;
 }
 
 #pragma force_active on

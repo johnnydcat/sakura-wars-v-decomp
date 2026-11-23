@@ -255,7 +255,7 @@ s32 fn_8002FD20(void) {
 
 void fn_8002FD28(Obj803E57A0 *arg0) {
 f32 fn_80022DB8(void*,u32);
-f64 fn_80224580(f32,f32);
+f64 atan2(f32,f32);
 
 u32 u0; f32 v0;
 f32 sum;
@@ -283,7 +283,7 @@ if(ABDA_SWAP32(raw)==0) {ok=0;break;}
 v0=((T_fn_8002FD28_obj *)obj)->f10; u0=__lwbrx(&v0,0); sum+=*(f32*)&u0; off+=4;
 }
 if(ok && !(((T_fn_8002FD28_dst *)dst)->f1C<=sum)) {
-v0=fn_80224580(((T_fn_8002FD28_dst *)dst)->f1C,sum);
+v0=atan2(((T_fn_8002FD28_dst *)dst)->f1C,sum);
 ((T_fn_8002FD28_dst *)dst)->f1C=v0+sum;
 }
 i++;dst=(u8*)dst+0x24;offset+=4;

@@ -1,7 +1,5 @@
 /* MSL_C e_atan2.c from the Skyward Sword decomp (zeldaret/ss, CC0): its code is the game's (0x80220C70-0x80220EC8,
    built with the MSL flags cflags_ss_msl). The game's names for its functions: */
-#define atan fn_80223C80
-#define __ieee754_atan2 fn_80220C70
 
 /* @(#)e_atan2.c 1.3 95/01/18 */
 /*

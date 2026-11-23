@@ -1323,7 +1323,7 @@ void fn_8001BAB4(void*);
 void fn_80020A60(Obj803E5160 *,s8,s8);
 void fn_800210EC(Obj803E5160 *arg0, u16 unused1, u16 unused2);
 M2C_UNK fn_8039E28C(void*);
-f32 fn_8039E128(f32); f64 fn_802240F0(f64);
+f32 fn_8039E128(f32); f64 floor(f64);
 extern void *lbl_803E5160[];
 
 T_fn_8001F808_obj *data; T_fn_80020754_p *p; s32 a,b; f32 value;
@@ -1370,8 +1370,8 @@ if(data->fC<0.0f) arg0->fC4=-1.0f;
 else if(data->f10<0.0f) arg0->fC4=data->fC;
 else {
 if(fn_8039E128(1.0f+(data->f10-data->fC))<0.0f)
-value=-(f32)fn_802240F0(-fn_8039E128(1.0f+(data->f10-data->fC)));
-else value=(f32)fn_802240F0(fn_8039E128(1.0f+(data->f10-data->fC)));
+value=-(f32)floor(-fn_8039E128(1.0f+(data->f10-data->fC)));
+else value=(f32)floor(fn_8039E128(1.0f+(data->f10-data->fC)));
 arg0->fC4=data->fC+value;
 }
 arg0->f98=0;
@@ -1432,7 +1432,7 @@ typedef struct T_fn_80020AB4_f44 {
     s32 f0;
 } T_fn_80020AB4_f44;
 void fn_80020AB4(Obj803E5160 *arg0,s8 arg1,s8 arg2) {
-void fn_80354900(u64);
+void OSSleepTicks(u64);
 void fn_80020C60(Obj803E5160 *);
 void *fn_8036A918(void *,void *,void *);
 s32 offset,i;
@@ -1449,12 +1449,12 @@ data=(T_fn_8001F808_obj *)arg0->f94;
 flag=ABDA_SWAP32(data->f9C);
 if(flag) second=(T_fn_80020AB4_second *)fn_8001FE80((Obj803E5148Ex *)arg0->fC0,ABDA_SWAP32(*data->fA0[arg2]));
 if(first) {
-while(!first->f90) fn_80354900((*(u32*)0x800000F8/4)/1000000);
+while(!first->f90) OSSleepTicks((*(u32*)0x800000F8/4)/1000000);
 }
 if(second) {
 i=0;offset=0;
 while(i<second->f3C){
-while(((T_fn_80020AB4_f44 *)((u8*)offset+(u32)second->f44))->f0==0) fn_80354900((*(u32*)0x800000F8/4)/1000000);
+while(((T_fn_80020AB4_f44 *)((u8*)offset+(u32)second->f44))->f0==0) OSSleepTicks((*(u32*)0x800000F8/4)/1000000);
 offset+=4;i++;
 }
 }
@@ -1503,7 +1503,7 @@ typedef struct T_fn_80020D7C_f44 {
     s32 f0;
 } T_fn_80020D7C_f44;
 void fn_80020D7C(Obj803E5160 *arg0,s8 arg1) {
-void fn_80354900(u64);
+void OSSleepTicks(u64);
 void fn_80020F0C(Obj803E5160 *);
 void *fn_80023EB4(void *,s32,s32,s32);
 s32 offset,i;
@@ -1528,7 +1528,7 @@ if(second) {
 i=0; offset=0;
 while(i<second->f3C) {
 while(((T_fn_80020D7C_f44 *)((u8 *)offset+(u32)second->f44))->f0==0)
-fn_80354900((*(u32 *)0x800000f8/4)/1000000);
+OSSleepTicks((*(u32 *)0x800000f8/4)/1000000);
 offset+=4; i++;
 }}
 if(first && second) {
@@ -1565,7 +1565,7 @@ typedef struct T_fn_80020FC8_f44 {
     s32 f0;
 } T_fn_80020FC8_f44;
 void fn_80020FC8(Obj803E5160 *arg0,s8 arg1) {
-    void fn_80354900(u64);
+    void OSSleepTicks(u64);
 
     s32 offset;
     s32 i;
@@ -1584,7 +1584,7 @@ void fn_80020FC8(Obj803E5160 *arg0,s8 arg1) {
             while(i<obj->f3C) {
                 while((obj=(T_fn_80020FC8_obj *)arg0->f6C,
                        ((T_fn_80020FC8_f44 *)((u8*)offset+(u32)obj->f44))->f0)==0) {
-                    fn_80354900((*(u32*)0x800000F8/4)/1000000);
+                    OSSleepTicks((*(u32*)0x800000F8/4)/1000000);
                 }
                 offset+=4; i++;
             }

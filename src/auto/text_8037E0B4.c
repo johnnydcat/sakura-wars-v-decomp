@@ -581,7 +581,7 @@ typedef struct T8037EB04_e_2 {
     f32 f58;
 } T8037EB04_e_2;
 void fn_8037EB04(Obj80439658 *arg0,f32 *arg1,f32 *arg2,f32 *arg3,f32 t) {
- f64 fn_80224580(f32,f32);
+ f64 atan2(f32,f32);
  f32 h[4],t2,t3,threeT2,startTime,endTime;
  
  f32 *pos; struct { f32 v; } numerator; f32 denominator;
@@ -591,7 +591,7 @@ void fn_8037EB04(Obj80439658 *arg0,f32 *arg1,f32 *arg2,f32 *arg3,f32 t) {
  if(arg0->f20||arg0->f24) {
  struct { u8 *v; } wrapBase;
  wrapBase.v=((u8*)arg0->f14);
- t=((T8037EB04_e *)wrapBase.v)->f0+(f32)fn_80224580(t,((T8037E640_a_elem *)wrapBase.v)[arg0->f1C].f0-((T8037EB04_e *)wrapBase.v)->f0);
+ t=((T8037EB04_e *)wrapBase.v)->f0+(f32)atan2(t,((T8037E640_a_elem *)wrapBase.v)[arg0->f1C].f0-((T8037EB04_e *)wrapBase.v)->f0);
  }
  base=((u8*)arg0->f14);
  if(t<((Obj80439658_f14 *)base)->f0) {

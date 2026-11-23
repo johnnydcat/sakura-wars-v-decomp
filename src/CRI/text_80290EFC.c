@@ -53,9 +53,9 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
 
-s32 fn_80230D1C(void *arg0);
+s32 ADXT_GetStat(void *arg0);
 
-void fn_802316D0(void *arg0,s32 arg1);
+void ADXT_SetSvrFreq(void *arg0,s32 arg1);
 
 /* the same for the decoded run/level/sign in prm */
 
@@ -73,8 +73,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -122,8 +122,8 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
 }
 
 static inline s32 criIsReady8026E334(void *arg0) {
-    s32 fn_80230D1C(void *);
-    return fn_80230D1C(arg0) == 3;
+    s32 ADXT_GetStat(void *);
+    return ADXT_GetStat(arg0) == 3;
 }
 static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_8027E748(s32, s32);
@@ -135,8 +135,8 @@ static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
     s64 fn_80270B2C(s32, u32, u32);
-    s32 fn_80230D1C(void *);
-    void fn_802316D0(void *, s32);
+    s32 ADXT_GetStat(void *);
+    void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
@@ -185,7 +185,7 @@ mid:
     r = fn_8027E748((s32)arg0, 0x1B);
     if (vt->f44 != r) {
         vt->f44 = r;
-        fn_802316D0(h, r);
+        ADXT_SetSvrFreq(h, r);
     }
     return result.value;
 }
@@ -227,7 +227,7 @@ typedef struct T80290F08_lbl_80570120 {
     u8 p0[0x18];
     s32 (*f18)(s32, s32, s32);
 } T80290F08_lbl_80570120;
-s32 fn_80290F08(s32 arg0, s32 arg1, s32 arg2) {
+s32 dcfSeek(s32 arg0, s32 arg1, s32 arg2) {
     extern s32 lbl_80570120;
     extern const char lbl_803D2DD8[];
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
@@ -246,7 +246,7 @@ typedef struct T80290F44_lbl_80570120 {
     u8 p0[0x1C];
     s32 (*f1C)(s32);
 } T80290F44_lbl_80570120;
-s32 fn_80290F44(s32 arg0) {
+s32 dcfTell(s32 arg0) {
     extern s32 lbl_80570120;
     extern const char lbl_803D2DD8[];
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
@@ -265,7 +265,7 @@ typedef struct T80290F80_lbl_80570120 {
     u8 p0[0x20];
     s32 (*f20)(s32, s32, s32);
 } T80290F80_lbl_80570120;
-s32 fn_80290F80(s32 arg0, s32 arg1, s32 arg2) {
+s32 dcfReqRd(s32 arg0, s32 arg1, s32 arg2) {
     extern s32 lbl_80570120;
     extern const char lbl_803D2DD8[];
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
@@ -315,7 +315,7 @@ typedef struct T80291004_lbl_80570120 {
     u8 p0[0x2C];
     s32 (*f2C)(s32);
 } T80291004_lbl_80570120;
-s32 fn_80291004(s32 arg0) {
+s32 dcfGetStat(s32 arg0) {
     extern s32 lbl_80570120;
     extern const char lbl_803D2DD8[];
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
@@ -335,7 +335,7 @@ typedef struct T80291064_lbl_80570120 {
     u8 p0[0x30];
     s32 (*f30)(s32);
 } T80291064_lbl_80570120;
-s32 fn_80291064(s32 arg0) {
+s32 dcfGetSctLen(s32 arg0) {
     extern s32 lbl_80570120;
     extern const char lbl_803D2DD8[];
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
@@ -354,7 +354,7 @@ typedef struct T802910A0_lbl_80570120 {
     u8 p0[0x38];
     s32 (*f38)(s32);
 } T802910A0_lbl_80570120;
-s32 fn_802910A0(s32 arg0) {
+s32 dcfGetNumTr(s32 arg0) {
     extern s32 lbl_80570120;
     extern const char lbl_803D2DD8[];
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
@@ -616,7 +616,7 @@ void fn_80291BC4(void) {
     fn_80292F18();
 }
 
-s32 fn_80291BC8(void) {
+s32 RFPFS_PfsLock(void) {
     s32 fn_80292EF0();
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
     extern const char lbl_803D2DD8[];
@@ -666,7 +666,7 @@ M2C_UNK fn_80292F18(void);
 
 void fn_8026EC24(s32 arg0, s32 arg1);
 
-__declspec(section ".rodata") void *lbl_803D2D98[16] = { &fn_80290EFC, &fn_80290F04, &fn_80290F08, &fn_80290F44, &fn_80290F80, &fn_80290FBC, &fn_80290FE0, &fn_80291004, &fn_80291064, &fn_802910A0, &fn_8029118C, &fn_8029137C, &fn_80291690, &fn_80291884, &fn_802910DC, &fn_80291B9C };
+__declspec(section ".rodata") void *lbl_803D2D98[16] = { &fn_80290EFC, &fn_80290F04, &dcfSeek, &dcfTell, &dcfReqRd, &fn_80290FBC, &fn_80290FE0, &dcfGetStat, &dcfGetSctLen, &dcfGetNumTr, &fn_8029118C, &fn_8029137C, &fn_80291690, &fn_80291884, &fn_802910DC, &fn_80291B9C };
 const char lbl_803D2DD8[152] = 
     "rofs_pfs.c\0"
     "dcfSeek\0"
